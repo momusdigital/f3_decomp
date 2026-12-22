@@ -347,6 +347,7 @@ void Owner21::FUN_00881db0() {
 }   // namespace f3m_00881db0
 
 // @f3 0x0088ef50
+// Proposed name (inferred, low confidence): NiD3DPass::DisableUnusedStages
 struct Dispatch22 {
     virtual void unknown000();
     virtual void unknown004();
@@ -988,6 +989,7 @@ int O89feb0::FUN_0089feb0() { if (!h) return -1; int r = f3m_0089feb0::DAT_00d9b
 }   // namespace f3m_0089feb0
 
 // @f3 0x00888e70
+// Proposed name (inferred, low confidence): NiD3DPass::ShutdownPool
 namespace f3m_00888e70 {
 namespace f3m_00888e70 { struct Heap { void FUN_0086ba60(void* p); }; extern Heap DAT_01090a78; struct O { ~O(); static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); } }; extern O* DAT_01091928; }
 void __cdecl FUN_00888e70() { delete f3m_00888e70::DAT_01091928; f3m_00888e70::DAT_01091928 = 0; }
@@ -1126,6 +1128,7 @@ void FUN_00a2e460_cls::FUN_0089b8d0()
 }   // namespace f3m_0089b8d0
 
 // @f3 0x00898080
+// Proposed name (inferred, medium confidence): NiTStringTemplateMap::~NiTStringTemplateMap
 namespace f3m_00898080 {
 namespace task0837 {
 void FUN_0089e890(void*) throw();
@@ -1256,6 +1259,7 @@ FUN_00886df0::FUN_00886df0(unsigned int a)
 }   // namespace f3m_00886df0
 
 // @f3 0x008866f0
+// Proposed name (inferred, medium confidence): NiD3DPass::SetVertexShader
 namespace f3m_008866f0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -1375,6 +1379,7 @@ bool __stdcall FUN_0089ba60(Obj89ba60* object) {
 }
 
 // @f3 0x0088b900
+// Proposed name (inferred, low confidence): NiDX9TextureManager::PrepareTextureForRendering
 namespace f3m_0088b900 {
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
@@ -1779,6 +1784,7 @@ void FUN_00888350(unsigned int value)
 }   // namespace f3m_00888350
 
 // @f3 0x0088d410
+// Proposed name (inferred, low confidence): InitializeShaderPassPools
 namespace f3m_0088d410 {
 void FUN_00888bd0();
 void FUN_0088fdf0();
@@ -1791,6 +1797,7 @@ void FUN_0088d410()
 }   // namespace f3m_0088d410
 
 // @f3 0x0088d420
+// Proposed name (inferred, low confidence): ShutdownShaderPassPools
 namespace f3m_0088d420 {
 void FUN_00888e70();
 void FUN_0088fee0();

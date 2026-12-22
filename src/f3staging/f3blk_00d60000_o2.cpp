@@ -3,11 +3,13 @@
 #include <windows.h>
 #include <stdlib.h>
 // src/f3staging/f3blk_00d60000_o2.cpp: functions whose original source file is not known yet
+// Compiler-made start-up code in this file: 5 functions that set static variables, 1 registration of such a clean-up.
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00d7ac40
+// Start-up code: registers the class names of Havok-3.1.0.
 #include <stdlib.h>
 
 namespace f3m_00d7ac40 {
@@ -28,6 +30,7 @@ void __cdecl FUN_00d7ac40()
 }
 
 // @f3 0x00d63f20
+// Start-up code: registers the class names of Havok-4.0.0-b2.
 // Registers one table entry on the global registrar, then publishes it.
 
 class F3Registrar_9b0c90
@@ -50,6 +53,7 @@ void __cdecl FUN_00d63f20()
 }
 
 // @f3 0x00d67c50
+// Start-up code: registers the class names of Havok-4.0.0-b1.
 extern F3Registrar_9b0c90 DAT_01153c7c;
 extern int DAT_00e6e048;
 extern int DAT_00e6d2c0;
@@ -74,6 +78,7 @@ void __cdecl FUN_00d67c50()
 }   // namespace f3m_00d67c50
 
 // @f3 0x00d6b120
+// Start-up code: registers the class names of Havok-3.3.0-r1.
 extern F3Registrar_9b0c90 DAT_01157024;
 extern int DAT_00e6f2c8;
 extern int DAT_00e6e910;
@@ -98,6 +103,7 @@ void __cdecl FUN_00d6b120()
 }   // namespace f3m_00d6b120
 
 // @f3 0x00d6e5f0
+// Start-up code: registers the class names of Havok-3.3.0-b2.
 extern F3Registrar_9b0c90 DAT_0115a3cc;
 extern int DAT_00e700e8;
 extern int DAT_00e6f730;
@@ -122,6 +128,7 @@ void __cdecl FUN_00d6e5f0()
 }   // namespace f3m_00d6e5f0
 
 // @f3 0x00d71a90
+// Start-up code: registers the class names of Havok-3.3.0-b1.
 extern F3Registrar_9b0c90 DAT_0115d744;
 extern int DAT_00e70ee0;
 extern int DAT_00e70538;
@@ -146,6 +153,7 @@ void __cdecl FUN_00d71a90()
 }   // namespace f3m_00d71a90
 
 // @f3 0x00d74f00
+// Start-up code: registers the class names of Havok-3.3.0-a2.
 extern F3Registrar_9b0c90 DAT_01160a8c;
 extern int DAT_00e71d28;
 extern int DAT_00e713b8;
@@ -170,6 +178,7 @@ void __cdecl FUN_00d74f00()
 }   // namespace f3m_00d74f00
 
 // @f3 0x00d77fe0
+// Start-up code: registers the class names of Havok-3.2.0.
 extern F3Registrar_9b0c90 DAT_01163a44;
 extern int DAT_00e72d60;
 extern int DAT_00e72468;
@@ -194,6 +203,7 @@ void __cdecl FUN_00d77fe0()
 }   // namespace f3m_00d77fe0
 
 // @f3 0x00d7d800
+// Start-up code: registers the class names of Havok-3.0.0.
 extern F3Registrar_9b0c90 DAT_011690e4;
 extern int DAT_00e743c0;
 extern int DAT_00e73e20;
@@ -1098,6 +1108,7 @@ void FUN_00d7dbd0() {
 }
 
 // @f3 0x00d69130
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShape.
 extern char DAT_00e54fb8, DAT_01154dd4, DAT_00e6ed64, DAT_0103c4a0;
 namespace f3m_00d69130 {
 namespace f3m_00d69130 {
@@ -1113,6 +1124,7 @@ void __cdecl FUN_00d69130()
 }   // namespace f3m_00d69130
 
 // @f3 0x00d6b6b0
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamStringMap.
 namespace f3m_00d6b6b0 {
 struct Registry_d6b6b0 {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -1128,6 +1140,7 @@ void __cdecl FUN_00d6b6b0()
 }
 
 // @f3 0x00d6d680
+// Start-up code: builds Havok's type description (hkClass) of hkThinBoxMotion.
 struct Registry_d6d680 { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                                           int f, const void* g, int h, int i, int j, int k); };
 extern Registry_d6d680 DAT_0115949c;
@@ -1139,6 +1152,7 @@ void __cdecl FUN_00d6d680()
 }
 
 // @f3 0x00d64f30
+// Start-up code: builds Havok's type description (hkClass) of hkxAttributeGroup.
 struct Registry_d64f30 { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                                           int f, const void* g, int h, int i, int j, int k); };
 extern Registry_d64f30 DAT_0115100c;
@@ -1150,6 +1164,7 @@ void __cdecl FUN_00d64f30()
 }
 
 // @f3 0x00d6b6f0
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamFrameInfo.
 namespace f3m_00d6b6f0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -1165,6 +1180,7 @@ void __cdecl FUN_00d6b6f0()
 }
 
 // @f3 0x00d61a80
+// Start-up code: builds Havok's type description (hkClass) of hkMeshMaterial.
 struct f3m_00d61a80_Registry { void FUN_009b08a0(const void* a, int b, int c, int d, int e, int f, int g,
                                     const void* h, int i, int j, int k, int l); };
 extern f3m_00d61a80_Registry DAT_0114dd24;
@@ -1176,6 +1192,7 @@ void __cdecl FUN_00d61a80()
 }
 
 // @f3 0x00d7cbb0
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedBoxMotion.
 namespace f3m_00d7cbb0 {
 struct Registry_00d7cbb0 {
     void FUN_009b08a0(const char* name, const void* parent, int size, const void* interfaces,
@@ -1194,6 +1211,7 @@ void __cdecl FUN_00d7cbb0()
 }
 
 // @f3 0x00d698a0
+// Start-up code: builds Havok's type description (hkClass) of hkParametricCurve.
 namespace f3m_00d698a0 {
 
 struct Registry {
@@ -1212,6 +1230,7 @@ void __cdecl FUN_00d698a0() {
 }
 
 // @f3 0x00d7f4c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHingeConstraintDataAtomsClass''
 namespace f3m_00d7f4c0 {
 struct Registry { void FUN_009b08a0(const void* name, const void* parent, int size, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, int defaults, int attributes, int flags); };
 extern Registry DAT_0116a474;
@@ -1223,6 +1242,7 @@ void __cdecl FUN_00d7f4c0()
 }
 
 // @f3 0x00d6d6b0
+// Start-up code: builds Havok's type description (hkClass) of hkAabbPhantom.
 namespace f3m_00d6d6b0 {
 struct Registry_00d6d6b0 {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d,
@@ -1240,6 +1260,7 @@ void __cdecl FUN_00d6d6b0()
 }
 
 // @f3 0x00d614e0
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollectionFilter.
 namespace f3m_00d614e0 {
 struct InitObj_0114d784 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1254,6 +1275,7 @@ void __cdecl FUN_00d614e0()
 }
 
 // @f3 0x00d61540
+// Start-up code: builds Havok's type description (hkClass) of hkCollidableCollidableFilter.
 namespace f3m_00d61540 {
 struct InitObj_0114d7e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1268,6 +1290,7 @@ void __cdecl FUN_00d61540()
 }
 
 // @f3 0x00d615a0
+// Start-up code: builds Havok's type description (hkClass) of hkRayCollidableFilter.
 namespace f3m_00d615a0 {
 struct InitObj_0114d844 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1282,6 +1305,7 @@ void __cdecl FUN_00d615a0()
 }
 
 // @f3 0x00d74870
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDataWheelComponentParams.
 extern char DAT_00e56184, DAT_0104ef58;
 namespace f3m_00d74870 {
 namespace f3m_00d74870 {
@@ -1300,6 +1324,7 @@ void __cdecl FUN_00d74870()
 }   // namespace f3m_00d74870
 
 // @f3 0x00d61660
+// Start-up code: builds Havok's type description (hkClass) of hkRayShapeCollectionFilter.
 namespace f3m_00d61660 {
 struct InitObj_0114d904 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1314,6 +1339,7 @@ void __cdecl FUN_00d61660()
 }
 
 // @f3 0x00d616c0
+// Start-up code: builds Havok's type description (hkClass) of hkShapeContainer.
 namespace f3m_00d616c0 {
 struct InitObj_0114d964 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1328,6 +1354,7 @@ void __cdecl FUN_00d616c0()
 }
 
 // @f3 0x00d65680
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollectionFilter.
 namespace f3m_00d65680 {
 struct InitObj_0115172c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1342,6 +1369,7 @@ void __cdecl FUN_00d65680()
 }
 
 // @f3 0x00d656e0
+// Start-up code: builds Havok's type description (hkClass) of hkCollidableCollidableFilter.
 namespace f3m_00d656e0 {
 struct InitObj_0115178c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1356,6 +1384,7 @@ void __cdecl FUN_00d656e0()
 }
 
 // @f3 0x00d6f3a0
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileSectionHeader.
 namespace f3m_00d6f3a0 {
 namespace f3m_00d6f3a0 {
 
@@ -1378,6 +1407,7 @@ void __cdecl FUN_00d6f3a0()
 }   // namespace f3m_00d6f3a0
 
 // @f3 0x00d65740
+// Start-up code: builds Havok's type description (hkClass) of hkRayCollidableFilter.
 namespace f3m_00d65740 {
 struct InitObj_011517ec {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1392,6 +1422,7 @@ void __cdecl FUN_00d65740()
 }
 
 // @f3 0x00d65800
+// Start-up code: builds Havok's type description (hkClass) of hkRayShapeCollectionFilter.
 namespace f3m_00d65800 {
 struct InitObj_011518ac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1406,6 +1437,7 @@ void __cdecl FUN_00d65800()
 }
 
 // @f3 0x00d65860
+// Start-up code: builds Havok's type description (hkClass) of hkShapeContainer.
 namespace f3m_00d65860 {
 struct InitObj_0115190c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1420,6 +1452,7 @@ void __cdecl FUN_00d65860()
 }
 
 // @f3 0x00d68080
+// Start-up code: builds Havok's type description (hkClass) of hkBaseObject.
 namespace f3m_00d68080 {
 struct InitObj_01154084 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1434,6 +1467,7 @@ void __cdecl FUN_00d68080()
 }
 
 // @f3 0x00d68b80
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollectionFilter.
 namespace f3m_00d68b80 {
 struct InitObj_01154b04 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1448,6 +1482,7 @@ void __cdecl FUN_00d68b80()
 }
 
 // @f3 0x00d68be0
+// Start-up code: builds Havok's type description (hkClass) of hkCollidableCollidableFilter.
 namespace f3m_00d68be0 {
 struct InitObj_01154b64 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1462,6 +1497,7 @@ void __cdecl FUN_00d68be0()
 }
 
 // @f3 0x00d68c40
+// Start-up code: builds Havok's type description (hkClass) of hkRayCollidableFilter.
 namespace f3m_00d68c40 {
 struct InitObj_01154bc4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1476,6 +1512,7 @@ void __cdecl FUN_00d68c40()
 }
 
 // @f3 0x00d68d00
+// Start-up code: builds Havok's type description (hkClass) of hkRayShapeCollectionFilter.
 namespace f3m_00d68d00 {
 struct InitObj_01154c84 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1490,6 +1527,7 @@ void __cdecl FUN_00d68d00()
 }
 
 // @f3 0x00d6b550
+// Start-up code: builds Havok's type description (hkClass) of hkBaseObject.
 namespace f3m_00d6b550 {
 struct InitObj_0115742c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1504,6 +1542,7 @@ void __cdecl FUN_00d6b550()
 }
 
 // @f3 0x00d6c050
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollectionFilter.
 namespace f3m_00d6c050 {
 struct InitObj_01157eac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1518,6 +1557,7 @@ void __cdecl FUN_00d6c050()
 }
 
 // @f3 0x00d6c0b0
+// Start-up code: builds Havok's type description (hkClass) of hkCollidableCollidableFilter.
 namespace f3m_00d6c0b0 {
 struct InitObj_01157f0c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1532,6 +1572,7 @@ void __cdecl FUN_00d6c0b0()
 }
 
 // @f3 0x00d6c110
+// Start-up code: builds Havok's type description (hkClass) of hkRayCollidableFilter.
 namespace f3m_00d6c110 {
 struct InitObj_01157f6c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1546,6 +1587,7 @@ void __cdecl FUN_00d6c110()
 }
 
 // @f3 0x00d6c1d0
+// Start-up code: builds Havok's type description (hkClass) of hkRayShapeCollectionFilter.
 namespace f3m_00d6c1d0 {
 struct InitObj_0115802c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1560,6 +1602,7 @@ void __cdecl FUN_00d6c1d0()
 }
 
 // @f3 0x00d76a90
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintDataConstraintBasisA.
 namespace f3m_00d76a90 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* parent, int size, const void* interfaces,
@@ -1576,6 +1619,7 @@ void __cdecl FUN_00d76a90()
 }
 
 // @f3 0x00d6ea20
+// Start-up code: builds Havok's type description (hkClass) of hkBaseObject.
 namespace f3m_00d6ea20 {
 struct InitObj_0115a7d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1590,6 +1634,7 @@ void __cdecl FUN_00d6ea20()
 }
 
 // @f3 0x00d6f520
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollectionFilter.
 namespace f3m_00d6f520 {
 struct InitObj_0115b254 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1604,6 +1649,7 @@ void __cdecl FUN_00d6f520()
 }
 
 // @f3 0x00d6d590
+// Start-up code: builds Havok's type description (hkClass) of hkKeyframedRigidMotion.
 namespace f3m_00d6d590 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* parent, int size, const void* interfaces, int numInterfaces,
@@ -1619,6 +1665,7 @@ void __cdecl FUN_00d6d590()
 }
 
 // @f3 0x00d732d0
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldBvTreeShape.
 namespace f3m_00d732d0 {
 struct Obj_0115eecc {
     void __thiscall FUN_009b08a0(const void* a0, const void* a1, int a2, const void* a3, int a4, const void* a5, int a6, const void* a7, int a8, const void* a9, const void* a10, int a11);
@@ -1633,6 +1680,7 @@ void __cdecl FUN_00d732d0() {
 }
 
 // @f3 0x00d6f580
+// Start-up code: builds Havok's type description (hkClass) of hkCollidableCollidableFilter.
 namespace f3m_00d6f580 {
 struct InitObj_0115b2b4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1647,6 +1695,7 @@ void __cdecl FUN_00d6f580()
 }
 
 // @f3 0x00d6f5e0
+// Start-up code: builds Havok's type description (hkClass) of hkRayCollidableFilter.
 namespace f3m_00d6f5e0 {
 struct InitObj_0115b314 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1661,6 +1710,7 @@ void __cdecl FUN_00d6f5e0()
 }
 
 // @f3 0x00d6f6a0
+// Start-up code: builds Havok's type description (hkClass) of hkRayShapeCollectionFilter.
 namespace f3m_00d6f6a0 {
 struct InitObj_0115b3d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1675,6 +1725,7 @@ void __cdecl FUN_00d6f6a0()
 }
 
 // @f3 0x00d71ec0
+// Start-up code: builds Havok's type description (hkClass) of hkBaseObject.
 namespace f3m_00d71ec0 {
 struct InitObj_0115db4c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1689,6 +1740,7 @@ void __cdecl FUN_00d71ec0()
 }
 
 // @f3 0x00d729c0
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollectionFilter.
 namespace f3m_00d729c0 {
 struct InitObj_0115e5cc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1703,6 +1755,7 @@ void __cdecl FUN_00d729c0()
 }
 
 // @f3 0x00d72a20
+// Start-up code: builds Havok's type description (hkClass) of hkCollidableCollidableFilter.
 namespace f3m_00d72a20 {
 struct InitObj_0115e62c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1717,6 +1770,7 @@ void __cdecl FUN_00d72a20()
 }
 
 // @f3 0x00d72a80
+// Start-up code: builds Havok's type description (hkClass) of hkRayCollidableFilter.
 namespace f3m_00d72a80 {
 struct InitObj_0115e68c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1731,6 +1785,7 @@ void __cdecl FUN_00d72a80()
 }
 
 // @f3 0x00d70e90
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintDataConstraintBasisA.
 class F3Registrar_9b08a0 {
   public:
     void FUN_009b08a0(const void* a1, int a2, int a3, int a4, int a5, int a6, int a7,
@@ -1747,6 +1802,7 @@ void FUN_00d70e90()
 }
 
 // @f3 0x00d72b40
+// Start-up code: builds Havok's type description (hkClass) of hkRayShapeCollectionFilter.
 namespace f3m_00d72b40 {
 struct InitObj_0115e74c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1761,6 +1817,7 @@ void __cdecl FUN_00d72b40()
 }
 
 // @f3 0x00d64fc0
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedInt.
 namespace f3m_00d64fc0 {
 struct Registry_00d64fc0 {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -1776,6 +1833,7 @@ void __cdecl FUN_00d64fc0()
 }
 
 // @f3 0x00d75330
+// Start-up code: builds Havok's type description (hkClass) of hkBaseObject.
 namespace f3m_00d75330 {
 struct InitObj_01160e94 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1790,6 +1848,7 @@ void __cdecl FUN_00d75330()
 }
 
 // @f3 0x00d75e30
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollectionFilter.
 namespace f3m_00d75e30 {
 struct InitObj_01161914 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1804,6 +1863,7 @@ void __cdecl FUN_00d75e30()
 }
 
 // @f3 0x00d75e90
+// Start-up code: builds Havok's type description (hkClass) of hkCollidableCollidableFilter.
 namespace f3m_00d75e90 {
 struct InitObj_01161974 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1818,6 +1878,7 @@ void __cdecl FUN_00d75e90()
 }
 
 // @f3 0x00d75ef0
+// Start-up code: builds Havok's type description (hkClass) of hkRayCollidableFilter.
 namespace f3m_00d75ef0 {
 struct InitObj_011619d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1832,6 +1893,7 @@ void __cdecl FUN_00d75ef0()
 }
 
 // @f3 0x00d75fb0
+// Start-up code: builds Havok's type description (hkClass) of hkRayShapeCollectionFilter.
 namespace f3m_00d75fb0 {
 struct InitObj_01161a94 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1846,6 +1908,7 @@ void __cdecl FUN_00d75fb0()
 }
 
 // @f3 0x00d78400
+// Start-up code: builds Havok's type description (hkClass) of hkBaseObject.
 namespace f3m_00d78400 {
 struct InitObj_01163e4c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1860,6 +1923,7 @@ void __cdecl FUN_00d78400()
 }
 
 // @f3 0x00d78b80
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollectionFilter.
 namespace f3m_00d78b80 {
 struct InitObj_0116459c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1874,6 +1938,7 @@ void __cdecl FUN_00d78b80()
 }
 
 // @f3 0x00d78be0
+// Start-up code: builds Havok's type description (hkClass) of hkCollidableCollidableFilter.
 namespace f3m_00d78be0 {
 struct InitObj_011645fc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1888,6 +1953,7 @@ void __cdecl FUN_00d78be0()
 }
 
 // @f3 0x00d78c40
+// Start-up code: builds Havok's type description (hkClass) of hkRayCollidableFilter.
 namespace f3m_00d78c40 {
 struct InitObj_0116465c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1902,6 +1968,7 @@ void __cdecl FUN_00d78c40()
 }
 
 // @f3 0x00d78d00
+// Start-up code: builds Havok's type description (hkClass) of hkRayShapeCollectionFilter.
 namespace f3m_00d78d00 {
 struct InitObj_0116471c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1916,6 +1983,7 @@ void __cdecl FUN_00d78d00()
 }
 
 // @f3 0x00d7aee0
+// Start-up code: builds Havok's type description (hkClass) of hkBaseObject.
 namespace f3m_00d7aee0 {
 struct InitObj_01166864 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1930,6 +1998,7 @@ void __cdecl FUN_00d7aee0()
 }
 
 // @f3 0x00d7b690
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollectionFilter.
 namespace f3m_00d7b690 {
 struct InitObj_01166fe4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1944,6 +2013,7 @@ void __cdecl FUN_00d7b690()
 }
 
 // @f3 0x00d7b6f0
+// Start-up code: builds Havok's type description (hkClass) of hkCollidableCollidableFilter.
 namespace f3m_00d7b6f0 {
 struct InitObj_01167044 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1958,6 +2028,7 @@ void __cdecl FUN_00d7b6f0()
 }
 
 // @f3 0x00d7b750
+// Start-up code: builds Havok's type description (hkClass) of hkRayCollidableFilter.
 namespace f3m_00d7b750 {
 struct InitObj_011670a4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1972,6 +2043,7 @@ void __cdecl FUN_00d7b750()
 }
 
 // @f3 0x00d7b810
+// Start-up code: builds Havok's type description (hkClass) of hkRayShapeCollectionFilter.
 namespace f3m_00d7b810 {
 struct InitObj_01167164 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -1986,6 +2058,7 @@ void __cdecl FUN_00d7b810()
 }
 
 // @f3 0x00d7fe30
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeContainerClass''
 namespace f3m_00d7fe30 {
 struct InitObj_0116ac94 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -2000,6 +2073,7 @@ void __cdecl FUN_00d7fe30()
 }
 
 // @f3 0x00d6be10
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4W4I4C1Q2.
 namespace f3m_00d6be10 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* parent, int size, const void* interfaces,
@@ -2015,6 +2089,7 @@ void __cdecl FUN_00d6be10()
 }
 
 // @f3 0x00d7fec0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeCollectionFilterClass''
 namespace f3m_00d7fec0 {
 struct InitObj_0116ad04 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -2029,6 +2104,7 @@ void __cdecl FUN_00d7fec0()
 }
 
 // @f3 0x00d7ff50
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRayShapeCollectionFilterClass''
 namespace f3m_00d7ff50 {
 struct InitObj_0116ad94 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -2043,6 +2119,7 @@ void __cdecl FUN_00d7ff50()
 }
 
 // @f3 0x00d7ff80
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRayCollidableFilterClass''
 namespace f3m_00d7ff80 {
 struct InitObj_0116adc4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -2057,6 +2134,7 @@ void __cdecl FUN_00d7ff80()
 }
 
 // @f3 0x00d62e80
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivator.
 namespace f3m_00d62e80 {
 struct Registry { void FUN_009b08a0(const void* a1, const void* a2, int a3, int a4, int a5, int a6, int a7, const void* a8, int a9, int a10, int a11, int a12); };
 extern Registry DAT_0114f0a4;
@@ -2070,6 +2148,7 @@ void __cdecl FUN_00d62e80()
 }
 
 // @f3 0x00d63bc0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatusAxisStatus.
 namespace f3m_00d63bc0 {
 struct Registry_00d63bc0 {
     void FUN_009b08a0(const char* name, const void* parent, int size, const void* interfaces,
@@ -2086,6 +2165,7 @@ void __cdecl FUN_00d63bc0()
 }
 
 // @f3 0x00d70da0
+// Start-up code: builds Havok's type description (hkClass) of hkBroadPhaseHandle.
 class F3Registrar_9b08a0_d70da0
 {
   public:
@@ -2101,6 +2181,7 @@ void __cdecl FUN_00d70da0()
 }
 
 // @f3 0x00d74ea0
+// Start-up code: builds Havok's type description (hkClass) of hkRejectRayChassisListener.
 namespace f3m_00d74ea0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* parent, int size, const void* interfaces, int numInterfaces,
@@ -2119,6 +2200,7 @@ void __cdecl FUN_00d74ea0()
 }
 
 // @f3 0x00d61ec0
+// Start-up code: builds Havok's type description (hkClass) of hkBridgeConstraintAtom.
 namespace f3m_00d61ec0 {
 extern const char DAT_00e552b4[];
 extern const char DAT_0114e114[];
@@ -2154,6 +2236,7 @@ void __cdecl FUN_00d7df80()
 }
 
 // @f3 0x00d65440
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4W4I4C1Q2.
 namespace f3m_00d65440 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -2168,6 +2251,7 @@ void __cdecl FUN_00d65440()
 }
 
 // @f3 0x00d60190
+// Start-up code: builds Havok's type description (hkClass) of hkbCharacterData.
 class F3Registrar_a190
 {
   public:
@@ -2184,6 +2268,7 @@ void __cdecl FUN_00d60190()
 }
 
 // @f3 0x00d7cca0
+// Start-up code: builds Havok's type description (hkClass) of hkShapePhantom.
 namespace f3m_00d7cca0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* parent, int size,
@@ -2202,6 +2287,7 @@ void __cdecl FUN_00d7cca0()
 }
 
 // @f3 0x00d719a0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleVelocityDamper.
 struct F3m_d719a0_Reg { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k); };
 extern F3m_d719a0_Reg DAT_0115d654;
 extern char DAT_00e564d8;
@@ -2212,6 +2298,7 @@ void __cdecl FUN_00d719a0()
 }
 
 // @f3 0x00d65c90
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShape.
 namespace f3m_00d65c90 {
 struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                                     int f, const void* g, int h, int i, int j, int k); };
@@ -2225,6 +2312,7 @@ void __cdecl FUN_00d65c90()
 }
 
 // @f3 0x00d785c0
+// Start-up code: builds Havok's type description (hkClass) of hkMotionState.
 namespace f3m_00d785c0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k);
@@ -2239,6 +2327,7 @@ void __cdecl FUN_00d785c0()
 }
 
 // @f3 0x00d7a460
+// Start-up code: builds Havok's type description (hkClass) of hkConstrainedSystemFilter.
 namespace f3m_00d7a460 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -2254,6 +2343,7 @@ void __cdecl FUN_00d7a460()
 using f3m_00d7a460::FUN_00d7a460;
 
 // @f3 0x00d655c0
+// Start-up code: builds Havok's type description (hkClass) of hkVersioningExceptionsArray.
 namespace f3m_00d655c0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -2269,6 +2359,7 @@ void __cdecl FUN_00d655c0()
 }
 
 // @f3 0x00d79060
+// Start-up code: builds Havok's type description (hkClass) of hkListShapeChildInfo.
 namespace f3m_00d79060 {
 struct Registry {
     void FUN_009b08a0(int a1, int a2, int a3, int a4, int a5,
@@ -2285,6 +2376,7 @@ void __cdecl FUN_00d79060()
 }
 
 // @f3 0x00d71520
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleBrake.
 namespace f3m_00d71520 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k);
@@ -2300,6 +2392,7 @@ void __cdecl FUN_00d71520()
 }
 
 // @f3 0x00d66a10
+// Start-up code: builds Havok's type description (hkClass) of hkEntity.
 namespace f3m_00d66a10 {
 struct hkClassObj {
     void FUN_009b08a0(const void *name, const void *parent, int size,
@@ -2324,6 +2417,7 @@ void __cdecl FUN_00d66a10()
 }
 
 // @f3 0x00d6ee30
+// Start-up code: builds Havok's type description (hkClass) of hkxAttributeGroup.
 namespace f3m_00d6ee30 {
 struct Registry {
     void FUN_009b08a0(const void* name, int a, int b, int c, int d, int e, int f,
@@ -2339,6 +2433,7 @@ void __cdecl FUN_00d6ee30()
 }
 
 // @f3 0x00d7a490
+// Start-up code: builds Havok's type description (hkClass) of hkDisableEntityCollisionFilter.
 namespace f3m_00d7a490 {
 struct hkClassRegistry {
     void FUN_009b08a0(const char* name, const void* parent, int a, int b, int c,
@@ -2356,6 +2451,7 @@ void __cdecl FUN_00d7a490()
 }
 
 // @f3 0x00d6d170
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainData.
 #include <windows.h>
 #include <stdlib.h>
 
@@ -2373,6 +2469,7 @@ void __cdecl FUN_00d6d170()
 }
 
 // @f3 0x00d6bcf0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexBuffer.
 namespace f3m_00d6bcf0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -2389,6 +2486,7 @@ void __cdecl FUN_00d6bcf0()
 }
 
 // @f3 0x00d7bc40
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShape.
 namespace f3m_00d7bc40 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d,
@@ -2405,6 +2503,7 @@ void __cdecl FUN_00d7bc40()
 }
 
 // @f3 0x00d7aca0
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationBinding.
 namespace f3m_00d7aca0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* parent, int size,
@@ -2424,6 +2523,7 @@ void __cdecl FUN_00d7aca0()
 }
 
 // @f3 0x00d7a090
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsSystem.
 namespace f3m_00d7a090 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -2439,6 +2539,7 @@ void __cdecl FUN_00d7a090()
 }
 
 // @f3 0x00d6dae0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollLimitsData.
 namespace f3m_00d6dae0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -2454,6 +2555,7 @@ void __cdecl FUN_00d6dae0()
 }
 
 // @f3 0x00d79f40
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedBoxMotion.
 namespace f3m_00d79f40 {
 struct Registry { void FUN_009b08a0(const void* a, const char* name, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k); };
 extern Registry DAT_0116591c;
@@ -2466,6 +2568,7 @@ void __cdecl FUN_00d79f40()
 }
 
 // @f3 0x00d79030
+// Start-up code: builds Havok's type description (hkClass) of hkHeightFieldShape.
 namespace f3m_00d79030 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -2482,6 +2585,7 @@ void __cdecl FUN_00d79030()
 }
 
 // @f3 0x00d7a910
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultEngine.
 class F3Registrar_9b08a0_d7a910
 {
   public:
@@ -2495,6 +2599,7 @@ void __cdecl FUN_00d7a910()
 }
 
 // @f3 0x00d77b60
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrakeWheelBrakingProperties.
 namespace f3m_00d77b60 {
 struct F9b08a0 {
     void __thiscall method(int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13);
@@ -2507,6 +2612,7 @@ void __cdecl FUN_00d77b60()
 }   // namespace f3m_00d77b60
 
 // @f3 0x00d79810
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintDataConstraintBasisB.
 namespace f3m_00d79810 {
 struct Registry {
     void FUN_009b08a0(const void* name, int a, int b, int c, int d, int e, int f, const void* g, int h, int i, int j, int k);
@@ -2523,6 +2629,7 @@ void __cdecl FUN_00d79810()
 }
 
 // @f3 0x00d72810
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileHeader.
 namespace f3m_00d72810 {
 struct Registry {
     void FUN_009b08a0(const void* name, int a, int b, int c, int d, int e, int f,
@@ -2541,6 +2648,7 @@ void __cdecl FUN_00d72810()
 }
 
 // @f3 0x00d6d900
+// Start-up code: builds Havok's type description (hkClass) of hkBroadPhaseHandle.
 namespace f3m_d6d900 {
 struct Registry_d6d900 {
     void FUN_009b08a0(const char* name, int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k);
@@ -2554,6 +2662,7 @@ void __cdecl FUN_00d6d900()
 }
 
 // @f3 0x00d79310
+// Start-up code: builds Havok's type description (hkClass) of hkSphereShape.
 extern char DAT_0116489c, DAT_00e55124;
 namespace f3m_00d79310 {
 namespace f3m_00d79310 {
@@ -2569,6 +2678,7 @@ void __cdecl FUN_00d79310()
 }   // namespace f3m_00d79310
 
 // @f3 0x00d6f670
+// Start-up code: builds Havok's type description (hkClass) of hkNullCollisionFilter.
 namespace f3_00d6f670 {
 struct Obj_0115b3a4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -2582,6 +2692,7 @@ void __cdecl FUN_00d6f670() {
 }
 
 // @f3 0x00d74390
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintDataConstraintBasisA.
 namespace f3m_00d74390 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k);
@@ -2596,6 +2707,7 @@ void __cdecl FUN_00d74390()
 }
 
 // @f3 0x00d7b8a0
+// Start-up code: builds Havok's type description (hkClass) of hkBoxShape.
 struct Registry_00d7b8a0 { void __thiscall FUN_009b08a0(void* a1, void* a2, int a3, int a4, int a5, int a6, int a7, void* a8, int a9, int a10, int a11, int a12); };
 extern Registry_00d7b8a0 DAT_011671f4;
 extern char DAT_00e54dd0;
@@ -2607,6 +2719,7 @@ void __cdecl FUN_00d7b8a0()
 }
 
 // @f3 0x00d7af40
+// Start-up code: builds Havok's type description (hkClass) of hkClass.
 namespace f3m_00d7af40 {
 struct Registry_d7af40 { void FUN_009b08a0(const char* name, const void* parent, int size, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags); };
 extern Registry_d7af40 DAT_011668c4;
@@ -2618,6 +2731,7 @@ void __cdecl FUN_00d7af40()
 }
 
 // @f3 0x00d740b0
+// Start-up code: builds Havok's type description (hkClass) of hkPhantom.
 struct f3m_00d740b0_Registry { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                                     int f, const void* g, int h, int i, int j, int k); };
 extern f3m_00d740b0_Registry DAT_0115fc7c;
@@ -2628,6 +2742,7 @@ void __cdecl FUN_00d740b0()
 }
 
 // @f3 0x00d62620
+// Start-up code: builds Havok's type description (hkClass) of hkBallAndSocketConstraintData.
 namespace f3m_00d62620 {
 struct Registry_00d62620 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -2642,6 +2757,7 @@ void __cdecl FUN_00d62620() {
 }
 
 // @f3 0x00d741d0
+// Start-up code: builds Havok's type description (hkClass) of hkWorldCinfo.
 namespace f3m_00d741d0 {
 struct EnumInfo;
 struct MemberInfo;
@@ -2672,6 +2788,7 @@ void __cdecl FUN_00d741d0()
 }
 
 // @f3 0x00d60980
+// Start-up code: builds Havok's type description (hkClass) of hkBaseObject.
 namespace base_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -2696,6 +2813,7 @@ void __cdecl FUN_00d60980()
 }
 
 // @f3 0x00d74210
+// Start-up code: builds Havok's type description (hkClass) of hkWorldObject.
 namespace f3m_00d74210 {
 namespace f3m_00d74210 {
 struct EnumInfo;
@@ -2727,6 +2845,7 @@ void __cdecl FUN_00d74210()
 }   // namespace f3m_00d74210
 
 // @f3 0x00d70030
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInstance.
 namespace f3m_00d70030 {
 // Declaration-only view of the actual reflection-class initializer operation.
 // External storage remains owned by the original project; no layout is invented.
@@ -2750,6 +2869,7 @@ void __cdecl FUN_00d70030()
 }   // namespace f3m_00d70030
 
 // @f3 0x00d64b20
+// Start-up code: builds Havok's type description (hkClass) of hkBaseObject.
 namespace descriptor_reflection {
 struct EnumInfo; struct MemberInfo; struct Defaults;
 struct ClassInfo {
@@ -2768,6 +2888,7 @@ void __cdecl FUN_00d64b20()
 }
 
 // @f3 0x00d77400
+// Start-up code: builds Havok's type description (hkClass) of hkWorldCinfo.
 namespace f3m_00d77400 {
 struct EnumInfo;
 struct MemberInfo;
@@ -2798,6 +2919,7 @@ void __cdecl FUN_00d77400()
 }
 
 // @f3 0x00d60010
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperDataChainMapping.
 namespace chain_mapping_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -2822,6 +2944,7 @@ void __cdecl FUN_00d60010()
 }
 
 // @f3 0x00d60040
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperData.
 namespace mapper_data_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -2846,6 +2969,7 @@ void __cdecl FUN_00d60040()
 }
 
 // @f3 0x00d70060
+// Start-up code: builds Havok's type description (hkClass) of hkRelativeOrientationConstraintData.
 // Declaration-only view of the actual reflection-class initializer operation.
 // External storage remains owned by the original project; no layout is invented.
 class F3ClassMetadata {
@@ -2866,6 +2990,7 @@ void __cdecl FUN_00d70060()
 }
 
 // @f3 0x00d64020
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletalAnimation.
 namespace f3m_00d64020 {
 namespace descriptor_reflection {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -2885,6 +3010,7 @@ void __cdecl FUN_00d64020() {
 }   // namespace f3m_00d64020
 
 // @f3 0x00d60070
+// Start-up code: builds Havok's type description (hkClass) of hkAnimatedReferenceFrame.
 namespace animated_frame_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -2909,6 +3035,7 @@ void __cdecl FUN_00d60070()
 }
 
 // @f3 0x00d600d0
+// Start-up code: builds Havok's type description (hkClass) of hkBone.
 namespace bone_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -2933,6 +3060,7 @@ void __cdecl FUN_00d600d0()
 }
 
 // @f3 0x00d64050
+// Start-up code: builds Havok's type description (hkClass) of hkDeltaCompressedSkeletalAnimationQuantizationFormat.
 namespace f3m_00d64050 {
 namespace descriptor_reflection {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -2952,6 +3080,7 @@ void __cdecl FUN_00d64050() {
 }   // namespace f3m_00d64050
 
 // @f3 0x00d70090
+// Start-up code: builds Havok's type description (hkClass) of hkBallAndSocketConstraintData.
 extern F3ClassMetadata DAT_0115bd94;
 extern const F3ClassMetadata DAT_0115bcd4;
 extern const char DAT_00e556c0[];
@@ -2974,6 +3103,7 @@ void __cdecl FUN_00d70090()
 }   // namespace f3m_00d70090
 
 // @f3 0x00d64080
+// Start-up code: builds Havok's type description (hkClass) of hkDeltaCompressedSkeletalAnimation.
 namespace f3m_00d64080 {
 namespace descriptor_reflection {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -2993,6 +3123,7 @@ void __cdecl FUN_00d64080() {
 }   // namespace f3m_00d64080
 
 // @f3 0x00d700c0
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintDataConstraintBasisA.
 extern F3ClassMetadata DAT_0115bdc4;
 extern const char DAT_00e6e5f4[];
 extern const unsigned char DAT_01047ac0[];
@@ -3014,6 +3145,7 @@ void __cdecl FUN_00d700c0()
 }   // namespace f3m_00d700c0
 
 // @f3 0x00d60100
+// Start-up code: builds Havok's type description (hkClass) of hkBoneAttachment.
 namespace bone_attachment_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -3038,6 +3170,7 @@ void __cdecl FUN_00d60100()
 }
 
 // @f3 0x00d700f0
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintDataConstraintBasisB.
 extern F3ClassMetadata DAT_0115bdf4;
 extern const char DAT_00e6e61c[];
 extern const unsigned char DAT_01047b08[];
@@ -3059,6 +3192,7 @@ void __cdecl FUN_00d700f0()
 }   // namespace f3m_00d700f0
 
 // @f3 0x00d60130
+// Start-up code: builds Havok's type description (hkClass) of hkSkeleton.
 namespace skeleton_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -3083,6 +3217,7 @@ void __cdecl FUN_00d60130()
 }
 
 // @f3 0x00d640b0
+// Start-up code: builds Havok's type description (hkClass) of hkInterleavedSkeletalAnimation.
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
 struct ClassInfo { void FUN_009b08a0(const char*, const ClassInfo*, int, const void*, int, const EnumInfo*, int, const MemberInfo*, int, const Defaults*, const void*, unsigned); };
@@ -3097,6 +3232,7 @@ void __cdecl FUN_00d640b0() {
 }
 
 // @f3 0x00d70120
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintData.
 extern F3ClassMetadata DAT_0115be24;
 extern const F3ClassMetadata DAT_0115bcd4;
 extern const char DAT_00e556fc[];
@@ -3119,6 +3255,7 @@ void __cdecl FUN_00d70120()
 }   // namespace f3m_00d70120
 
 // @f3 0x00d640e0
+// Start-up code: builds Havok's type description (hkClass) of hkWaveletSkeletalAnimationQuantizationFormat.
 namespace f3m_00d640e0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -3134,6 +3271,7 @@ void __cdecl FUN_00d640e0() {
 }   // namespace f3m_00d640e0
 
 // @f3 0x00d601c0
+// Start-up code: builds Havok's type description (hkClass) of hkbEvent.
 namespace event_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -3158,6 +3296,7 @@ void __cdecl FUN_00d601c0()
 }
 
 // @f3 0x00d64110
+// Start-up code: builds Havok's type description (hkClass) of hkWaveletSkeletalAnimation.
 namespace f3m_00d64110 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -3174,6 +3313,7 @@ void __cdecl FUN_00d64110() {
 }   // namespace f3m_00d64110
 
 // @f3 0x00d70150
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintDataConstraintBasisA.
 extern F3ClassMetadata DAT_0115be54;
 extern const char DAT_00e6e644[];
 extern const unsigned char DAT_01047b68[];
@@ -3195,6 +3335,7 @@ void __cdecl FUN_00d70150()
 }   // namespace f3m_00d70150
 
 // @f3 0x00d601f0
+// Start-up code: builds Havok's type description (hkClass) of hkbEventManagerName.
 namespace event_manager_name_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -3219,6 +3360,7 @@ void __cdecl FUN_00d601f0()
 }
 
 // @f3 0x00d64140
+// Start-up code: builds Havok's type description (hkClass) of hkMeshBindingMapping.
 namespace f3m_00d64140 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -3234,6 +3376,7 @@ void __cdecl FUN_00d64140() {
 }   // namespace f3m_00d64140
 
 // @f3 0x00d70180
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintDataConstraintBasisB.
 extern F3ClassMetadata DAT_0115be84;
 extern const char DAT_00e6e674[];
 extern const unsigned char DAT_01047bc8[];
@@ -3255,6 +3398,7 @@ void __cdecl FUN_00d70180()
 }   // namespace f3m_00d70180
 
 // @f3 0x00d60220
+// Start-up code: builds Havok's type description (hkClass) of hkbEventManager.
 namespace event_manager_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -3279,6 +3423,7 @@ void __cdecl FUN_00d60220()
 }
 
 // @f3 0x00d6a360
+// Start-up code: builds Havok's type description (hkClass) of hkWorldCinfo.
 namespace f3m_00d6a360 {
 struct EnumInfo;
 struct MemberInfo;
@@ -3309,6 +3454,7 @@ void __cdecl FUN_00d6a360()
 }
 
 // @f3 0x00d701b0
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintData.
 extern F3ClassMetadata DAT_0115beb4;
 extern const F3ClassMetadata DAT_0115bcd4;
 extern const char DAT_00e55738[];
@@ -3332,6 +3478,7 @@ void __cdecl FUN_00d701b0()
 }   // namespace f3m_00d701b0
 
 // @f3 0x00d60250
+// Start-up code: builds Havok's type description (hkClass) of hkbGenerator.
 namespace generator_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -3356,6 +3503,7 @@ void __cdecl FUN_00d60250()
 }
 
 // @f3 0x00d6d830
+// Start-up code: builds Havok's type description (hkClass) of hkWorldCinfo.
 namespace f3m_00d6d830 {
 struct EnumInfo;
 struct MemberInfo;
@@ -3386,6 +3534,7 @@ void __cdecl FUN_00d6d830()
 }
 
 // @f3 0x00d64170
+// Start-up code: builds Havok's type description (hkClass) of hkMeshBinding.
 namespace f3m_00d64170 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -3401,6 +3550,7 @@ void __cdecl FUN_00d64170() {
 }   // namespace f3m_00d64170
 
 // @f3 0x00d701e0
+// Start-up code: builds Havok's type description (hkClass) of hkLinearParametricCurve.
 extern F3ClassMetadata DAT_0115bee4;
 extern const F3ClassMetadata DAT_0115bf14;
 extern const char DAT_00e55758[];
@@ -3423,6 +3573,7 @@ void __cdecl FUN_00d701e0()
 }   // namespace f3m_00d701e0
 
 // @f3 0x00d7a0f0
+// Start-up code: builds Havok's type description (hkClass) of hkWorldCinfo.
 namespace f3m_00d7a0f0 {
 struct EnumInfo;
 struct MemberInfo;
@@ -3453,6 +3604,7 @@ void __cdecl FUN_00d7a0f0()
 }
 
 // @f3 0x00d641a0
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapper.
 namespace f3m_00d641a0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -3558,6 +3710,7 @@ void __cdecl FUN_00d7f080()
 }
 
 // @f3 0x00d70210
+// Start-up code: builds Havok's type description (hkClass) of hkParametricCurve.
 namespace f3m_00d70210 {
 // Declaration-only view of the actual reflection-class initializer operation.
 // External storage remains owned by the original project; no layout is invented.
@@ -3578,6 +3731,7 @@ void __cdecl FUN_00d70210()
 }   // namespace f3m_00d70210
 
 // @f3 0x00d7fb20
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWorldObjectClass''
 namespace f3m_00d7fb20 {
 struct EnumInfo;
 struct MemberInfo;
@@ -3607,6 +3761,7 @@ void __cdecl FUN_00d7fb20()
 }
 
 // @f3 0x00d70250
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPathConstraintData.
 extern F3ClassMetadata DAT_0115bf44;
 extern const F3ClassMetadata DAT_0115bcd4;
 extern const char DAT_00e55784[];
@@ -3630,6 +3785,7 @@ void __cdecl FUN_00d70250()
 }   // namespace f3m_00d70250
 
 // @f3 0x00d641d0
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperDataSimpleMapping.
 namespace f3m_00d641d0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -3645,6 +3801,7 @@ void __cdecl FUN_00d641d0() {
 }   // namespace f3m_00d641d0
 
 // @f3 0x00d7fc30
+// Start-up code: builds Havok's type description (hkClass) of hkpMotion.
 namespace f3m_00d7fc30 {
 struct EnumInfo;
 struct MemberInfo;
@@ -3674,6 +3831,7 @@ void __cdecl FUN_00d7fc30()
 }
 
 // @f3 0x00d64200
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperDataChainMapping.
 namespace f3m_00d64200 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -3689,6 +3847,7 @@ void __cdecl FUN_00d64200() {
 }   // namespace f3m_00d64200
 
 // @f3 0x00d602b0
+// Start-up code: builds Havok's type description (hkClass) of hkbAdditiveBinaryBlenderGenerator.
 namespace additive_blender_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -3713,6 +3872,7 @@ void __cdecl FUN_00d602b0()
 }
 
 // @f3 0x00d70280
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPlaneConstraintData.
 extern F3ClassMetadata DAT_0115bf74;
 extern const F3ClassMetadata DAT_0115bcd4;
 extern const char DAT_00e557c4[];
@@ -3735,6 +3895,7 @@ void __cdecl FUN_00d70280()
 }   // namespace f3m_00d70280
 
 // @f3 0x00d602e0
+// Start-up code: builds Havok's type description (hkClass) of hkbBlenderGeneratorChild.
 namespace blender_child_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -3759,6 +3920,7 @@ void __cdecl FUN_00d602e0()
 }
 
 // @f3 0x00d64230
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperData.
 namespace f3m_00d64230 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -3774,6 +3936,7 @@ void __cdecl FUN_00d64230() {
 }   // namespace f3m_00d64230
 
 // @f3 0x00d702b0
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredHingeConstraintData.
 namespace f3m_00d702b0 {
 // Declaration-only view of the actual reflection-class initializer operation.
 // External storage remains owned by the original project; no layout is invented.
@@ -3796,6 +3959,7 @@ void __cdecl FUN_00d702b0()
 }   // namespace f3m_00d702b0
 
 // @f3 0x00d64260
+// Start-up code: builds Havok's type description (hkClass) of hkAnimatedReferenceFrame.
 namespace f3m_00d64260 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -3811,6 +3975,7 @@ void __cdecl FUN_00d64260() {
 }   // namespace f3m_00d64260
 
 // @f3 0x00d60340
+// Start-up code: builds Havok's type description (hkClass) of hkbClipTrigger.
 namespace clip_trigger_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -3835,6 +4000,7 @@ void __cdecl FUN_00d60340()
 }
 
 // @f3 0x00d64290
+// Start-up code: builds Havok's type description (hkClass) of hkDefaultAnimatedReferenceFrame.
 namespace f3m_00d64290 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -3851,6 +4017,7 @@ void __cdecl FUN_00d64290() {
 }   // namespace f3m_00d64290
 
 // @f3 0x00d7abb0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleWheelCollide.
 namespace f3m_00d7abb0 {
 struct hkClassInit {
     void FUN_009b08a0(
@@ -3883,6 +4050,7 @@ void __cdecl FUN_00d7abb0()
 }
 
 // @f3 0x00d702e0
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintDataConstraintBasisA.
 extern F3ClassMetadata DAT_0115bfd4;
 extern const char DAT_00e6e6c4[];
 extern const unsigned char DAT_01047dc8[];
@@ -3904,6 +4072,7 @@ void __cdecl FUN_00d702e0()
 }   // namespace f3m_00d702e0
 
 // @f3 0x00d60420
+// Start-up code: builds Havok's type description (hkClass) of hkbModifier.
 namespace modifier_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -3928,6 +4097,7 @@ void __cdecl FUN_00d60420()
 }
 
 // @f3 0x00d642c0
+// Start-up code: builds Havok's type description (hkClass) of hkBone.
 namespace f3m_00d642c0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -3943,6 +4113,7 @@ void __cdecl FUN_00d642c0() {
 }   // namespace f3m_00d642c0
 
 // @f3 0x00d70310
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintDataConstraintBasisB.
 extern F3ClassMetadata DAT_0115c004;
 extern const char DAT_00e6e6f0[];
 extern const unsigned char DAT_01047e10[];
@@ -3964,6 +4135,7 @@ void __cdecl FUN_00d70310()
 }   // namespace f3m_00d70310
 
 // @f3 0x00d605f0
+// Start-up code: builds Havok's type description (hkClass) of hkbPoweredRagdollControlData.
 namespace powered_ragdoll_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -3988,6 +4160,7 @@ void __cdecl FUN_00d605f0()
 }
 
 // @f3 0x00d704f0
+// Start-up code: builds Havok's type description (hkClass) of hkBallSocketChainDataConstraintInfo.
 namespace f3m_00d704f0 {
 
 struct TypeRegistryEntry {
@@ -4012,6 +4185,7 @@ void __cdecl FUN_00d704f0()
 }
 
 // @f3 0x00d76370
+// Start-up code: builds Havok's type description (hkClass) of hkMeshMaterial.
 namespace f3m_00d76370 {
 
 
@@ -4043,6 +4217,7 @@ void __cdecl FUN_00d76370()
 }   // namespace f3m_00d76370
 
 // @f3 0x00d6eb50
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamStringMapStringMap.
 #include <windows.h>
 #include <stdlib.h>
 
@@ -4076,6 +4251,7 @@ void __cdecl FUN_00d6eb50()
 }
 
 // @f3 0x00d79b80
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintData.
 #include <windows.h>
 #include <stdlib.h>
 
@@ -4094,6 +4270,7 @@ void __cdecl FUN_00d79b80() {
 }
 
 // @f3 0x00d642f0
+// Start-up code: builds Havok's type description (hkClass) of hkBoneAttachment.
 namespace f3m_00d642f0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -4109,6 +4286,7 @@ void __cdecl FUN_00d642f0() {
 }   // namespace f3m_00d642f0
 
 // @f3 0x00d70340
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintData.
 extern F3ClassMetadata DAT_0115c034;
 extern const F3ClassMetadata DAT_0115bcd4;
 extern const char DAT_00e55804[];
@@ -4131,6 +4309,7 @@ void __cdecl FUN_00d70340()
 }   // namespace f3m_00d70340
 
 // @f3 0x00d606d0
+// Start-up code: builds Havok's type description (hkClass) of hkbRigidBodyRagdollControlData.
 namespace rigid_body_ragdoll_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -4155,6 +4334,7 @@ void __cdecl FUN_00d606d0()
 }
 
 // @f3 0x00d64380
+// Start-up code: builds Havok's type description (hkClass) of hkbCharacterData.
 namespace f3m_00d64380 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -4170,6 +4350,7 @@ void __cdecl FUN_00d64380() {
 }   // namespace f3m_00d64380
 
 // @f3 0x00d70370
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringConstraintData.
 extern F3ClassMetadata DAT_0115c064;
 extern const F3ClassMetadata DAT_0115bcd4;
 extern const char DAT_00e5587c[];
@@ -4192,6 +4373,7 @@ void __cdecl FUN_00d70370()
 }   // namespace f3m_00d70370
 
 // @f3 0x00d607c0
+// Start-up code: builds Havok's type description (hkClass) of hkbStateMachineTransitionInfo.
 namespace transition_info_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -4216,6 +4398,7 @@ void __cdecl FUN_00d607c0()
 }
 
 // @f3 0x00d643b0
+// Start-up code: builds Havok's type description (hkClass) of hkbEvent.
 namespace f3m_00d643b0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -4231,6 +4414,7 @@ void __cdecl FUN_00d643b0() {
 }   // namespace f3m_00d643b0
 
 // @f3 0x00d703a0
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintDataConstraintBasisA.
 extern F3ClassMetadata DAT_0115c094;
 extern const char DAT_00e6e71c[];
 extern const unsigned char DAT_01047f48[];
@@ -4252,6 +4436,7 @@ void __cdecl FUN_00d703a0()
 }   // namespace f3m_00d703a0
 
 // @f3 0x00d607f0
+// Start-up code: builds Havok's type description (hkClass) of hkbStateMachineStateInfo.
 namespace state_info_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -4276,6 +4461,7 @@ void __cdecl FUN_00d607f0()
 }
 
 // @f3 0x00d643e0
+// Start-up code: builds Havok's type description (hkClass) of hkbEventManagerName.
 namespace f3m_00d643e0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -4291,6 +4477,7 @@ void __cdecl FUN_00d643e0() {
 }   // namespace f3m_00d643e0
 
 // @f3 0x00d703d0
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintDataConstraintBasisB.
 extern F3ClassMetadata DAT_0115c0c4;
 extern const char DAT_00e6e744[];
 extern const unsigned char DAT_01047f78[];
@@ -4312,6 +4499,7 @@ void __cdecl FUN_00d703d0()
 }   // namespace f3m_00d703d0
 
 // @f3 0x00d60880
+// Start-up code: builds Havok's type description (hkClass) of hkbTransitionContext.
 namespace transition_context_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -4336,6 +4524,7 @@ void __cdecl FUN_00d60880()
 }
 
 // @f3 0x00d64410
+// Start-up code: builds Havok's type description (hkClass) of hkbEventManager.
 namespace f3m_00d64410 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -4351,6 +4540,7 @@ void __cdecl FUN_00d64410() {
 }   // namespace f3m_00d64410
 
 // @f3 0x00d70400
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintData.
 extern F3ClassMetadata DAT_0115c0f4;
 extern const F3ClassMetadata DAT_0115bcd4;
 extern const char DAT_00e558b4[];
@@ -4373,6 +4563,7 @@ void __cdecl FUN_00d70400()
 }   // namespace f3m_00d70400
 
 // @f3 0x00d608f0
+// Start-up code: builds Havok's type description (hkClass) of hkbVariableSetTarget.
 namespace variable_set_target_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -4397,6 +4588,7 @@ void __cdecl FUN_00d608f0()
 }
 
 // @f3 0x00d64440
+// Start-up code: builds Havok's type description (hkClass) of hkbGenerator.
 namespace f3m_00d64440 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -4412,6 +4604,7 @@ void __cdecl FUN_00d64440() {
 }   // namespace f3m_00d64440
 
 // @f3 0x00d70430
+// Start-up code: builds Havok's type description (hkClass) of hkBreakableConstraintData.
 extern F3ClassMetadata DAT_0115c124;
 extern const F3ClassMetadata DAT_0115bcd4;
 extern const char DAT_00e558cc[];
@@ -4434,6 +4627,7 @@ void __cdecl FUN_00d70430()
 }   // namespace f3m_00d70430
 
 // @f3 0x00d609b0
+// Start-up code: builds Havok's type description (hkClass) of hkReferencedObject.
 namespace referenced_object_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -4459,6 +4653,7 @@ void __cdecl FUN_00d609b0()
 }
 
 // @f3 0x00d64470
+// Start-up code: builds Havok's type description (hkClass) of hkbBinaryBlenderGenerator.
 namespace f3m_00d64470 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -4475,6 +4670,7 @@ void __cdecl FUN_00d64470() {
 }   // namespace f3m_00d64470
 
 // @f3 0x00d70460
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainData.
 extern F3ClassMetadata DAT_0115c154;
 extern const F3ClassMetadata DAT_0115bcd4;
 extern const char DAT_00e558e8[];
@@ -4495,6 +4691,7 @@ void __cdecl FUN_00d70460()
 }   // namespace f3m_00d70460
 
 // @f3 0x00d60a10
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnumItem.
 namespace class_enum_item_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -4519,6 +4716,7 @@ void __cdecl FUN_00d60a10()
 }
 
 // @f3 0x00d70490
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainInstance.
 extern F3ClassMetadata DAT_0115c184;
 extern const F3ClassMetadata DAT_0115bd34;
 extern const char DAT_00e55900[];
@@ -4541,6 +4739,7 @@ void __cdecl FUN_00d70490()
 }   // namespace f3m_00d70490
 
 // @f3 0x00d644a0
+// Start-up code: builds Havok's type description (hkClass) of hkbAdditiveBinaryBlenderGenerator.
 namespace f3m_00d644a0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -4556,6 +4755,7 @@ void __cdecl FUN_00d644a0() {
 }   // namespace f3m_00d644a0
 
 // @f3 0x00d60a40
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnum.
 namespace class_enum_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -4580,6 +4780,7 @@ void __cdecl FUN_00d60a40()
 }
 
 // @f3 0x00d644d0
+// Start-up code: builds Havok's type description (hkClass) of hkbBlenderGeneratorChild.
 namespace f3m_00d644d0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -4595,6 +4796,7 @@ void __cdecl FUN_00d644d0() {
 }   // namespace f3m_00d644d0
 
 // @f3 0x00d704c0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainInstanceAction.
 extern F3ClassMetadata DAT_0115c1b4;
 extern const F3ClassMetadata DAT_0115bb84;
 extern const char DAT_00e5591c[];
@@ -4617,6 +4819,7 @@ void __cdecl FUN_00d704c0()
 }   // namespace f3m_00d704c0
 
 // @f3 0x00d60ab0
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamStringMapStringMap.
 namespace monitor_string_map_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -4641,6 +4844,7 @@ void __cdecl FUN_00d60ab0()
 }
 
 // @f3 0x00d64500
+// Start-up code: builds Havok's type description (hkClass) of hkbBlenderGenerator.
 namespace f3m_00d64500 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -4657,6 +4861,7 @@ void __cdecl FUN_00d64500() {
 }   // namespace f3m_00d64500
 
 // @f3 0x00d70520
+// Start-up code: builds Havok's type description (hkClass) of hkBallSocketChainData.
 namespace f3m_00d70520 {
 // Declaration-only view of the actual reflection-class initializer operation.
 // External storage remains owned by the original project; no layout is invented.
@@ -4679,6 +4884,7 @@ void __cdecl FUN_00d70520()
 }   // namespace f3m_00d70520
 
 // @f3 0x00d60ae0
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamStringMap.
 namespace monitor_string_map_container_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -4703,6 +4909,7 @@ void __cdecl FUN_00d60ae0()
 }
 
 // @f3 0x00d64530
+// Start-up code: builds Havok's type description (hkClass) of hkbClipTrigger.
 namespace f3m_00d64530 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -4718,6 +4925,7 @@ void __cdecl FUN_00d64530() {
 }   // namespace f3m_00d64530
 
 // @f3 0x00d70550
+// Start-up code: builds Havok's type description (hkClass) of hkHingeLimitsDataConstraintBasisA.
 extern F3ClassMetadata DAT_0115c244;
 extern const char DAT_00e6e76c[];
 extern const unsigned char DAT_01048248[];
@@ -4739,6 +4947,7 @@ void __cdecl FUN_00d70550()
 }   // namespace f3m_00d70550
 
 // @f3 0x00d60b50
+// Start-up code: builds Havok's type description (hkClass) of hkAabb.
 namespace aabb_second_descriptor_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -4763,6 +4972,7 @@ void __cdecl FUN_00d60b50()
 }
 
 // @f3 0x00d64570
+// Start-up code: builds Havok's type description (hkClass) of hkbClipGenerator.
 namespace f3m_00d64570 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -4781,6 +4991,7 @@ void __cdecl FUN_00d64570() {
 }   // namespace f3m_00d64570
 
 // @f3 0x00d70580
+// Start-up code: builds Havok's type description (hkClass) of hkHingeLimitsDataConstraintBasisB.
 extern F3ClassMetadata DAT_0115c274;
 extern const char DAT_00e6e790[];
 extern const unsigned char DAT_01048290[];
@@ -4802,6 +5013,7 @@ void __cdecl FUN_00d70580()
 }   // namespace f3m_00d70580
 
 // @f3 0x00d795b0
+// Start-up code: builds Havok's type description (hkClass) of hkAction.
 namespace f3m_00d795b0 {
 struct Registry {
     void FUN_009b08a0(int a, const void* b, int c, int d, int e, int f, int g, const void* h,
@@ -4817,6 +5029,7 @@ void __cdecl FUN_00d795b0()
 }
 
 // @f3 0x00d60b80
+// Start-up code: builds Havok's type description (hkClass) of hkContactPoint.
 namespace contact_point_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -4841,6 +5054,7 @@ void __cdecl FUN_00d60b80()
 }
 
 // @f3 0x00d645b0
+// Start-up code: builds Havok's type description (hkClass) of hkbModifiedGenerator.
 namespace f3m_00d645b0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -4857,6 +5071,7 @@ void __cdecl FUN_00d645b0() {
 }   // namespace f3m_00d645b0
 
 // @f3 0x00d66020
+// Start-up code: builds Havok's type description (hkClass) of hkAction.
 namespace f3m_00d66020 {
 struct Registry00d66020 {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -4874,6 +5089,7 @@ void __cdecl FUN_00d66020()
 }
 
 // @f3 0x00d705b0
+// Start-up code: builds Havok's type description (hkClass) of hkHingeLimitsData.
 extern F3ClassMetadata DAT_0115c2a4;
 extern const F3ClassMetadata DAT_0115bcd4;
 extern const char DAT_00e55990[];
@@ -4896,6 +5112,7 @@ void __cdecl FUN_00d705b0()
 }   // namespace f3m_00d705b0
 
 // @f3 0x00d60be0
+// Start-up code: builds Havok's type description (hkClass) of hkMotionState.
 namespace motion_state_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -4920,6 +5137,7 @@ void __cdecl FUN_00d60be0()
 }
 
 // @f3 0x00d645e0
+// Start-up code: builds Havok's type description (hkClass) of hkbReferencePoseGenerator.
 namespace f3m_00d645e0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -4936,6 +5154,7 @@ void __cdecl FUN_00d645e0() {
 }   // namespace f3m_00d645e0
 
 // @f3 0x00d705e0
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainDataConstraintInfo.
 extern F3ClassMetadata DAT_0115c2d4;
 extern const char DAT_00e559a4[];
 extern const unsigned char DAT_01048350[];
@@ -4957,6 +5176,7 @@ void __cdecl FUN_00d705e0()
 }   // namespace f3m_00d705e0
 
 // @f3 0x00d60c10
+// Start-up code: builds Havok's type description (hkClass) of hkSphere.
 namespace sphere_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -4981,6 +5201,7 @@ void __cdecl FUN_00d60c10()
 }
 
 // @f3 0x00d64610
+// Start-up code: builds Havok's type description (hkClass) of hkbSharedGenerator.
 namespace f3m_00d64610 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -4997,6 +5218,7 @@ void __cdecl FUN_00d64610() {
 }   // namespace f3m_00d64610
 
 // @f3 0x00d70610
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainData.
 namespace f3m_00d70610 {
 // Declaration-only view of the actual reflection-class initializer operation.
 // External storage remains owned by the original project; no layout is invented.
@@ -5019,6 +5241,7 @@ void __cdecl FUN_00d70610()
 }   // namespace f3m_00d70610
 
 // @f3 0x00d60c40
+// Start-up code: builds Havok's type description (hkClass) of hkSweptTransform.
 namespace swept_transform_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -5043,6 +5266,7 @@ void __cdecl FUN_00d60c40()
 }
 
 // @f3 0x00d646a0
+// Start-up code: builds Havok's type description (hkClass) of hkbFootPoseExtractionModifier.
 namespace f3m_00d646a0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -5059,6 +5283,7 @@ void __cdecl FUN_00d646a0() {
 }   // namespace f3m_00d646a0
 
 // @f3 0x00d70640
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringChainDataConstraintInfo.
 extern F3ClassMetadata DAT_0115c334;
 extern const char DAT_00e55a0c[];
 extern const unsigned char DAT_01048458[];
@@ -5080,6 +5305,7 @@ void __cdecl FUN_00d70640()
 }   // namespace f3m_00d70640
 
 // @f3 0x00d69490
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldBvTreeShape.
 namespace f3m_00d69490 {
 struct hkClass_00d69490 {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, int e, int f, const void* g, int h, int i, int j, int k);
@@ -5097,6 +5323,7 @@ void __cdecl FUN_00d69490()
 }
 
 // @f3 0x00d60c80
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedFloat.
 namespace animated_float_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -5121,6 +5348,7 @@ void __cdecl FUN_00d60c80()
 }
 
 // @f3 0x00d646d0
+// Start-up code: builds Havok's type description (hkClass) of hkbGetUpModifier.
 namespace f3m_00d646d0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -5137,6 +5365,7 @@ void __cdecl FUN_00d646d0() {
 }   // namespace f3m_00d646d0
 
 // @f3 0x00d70670
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringChainData.
 namespace f3m_00d70670 {
 // Declaration-only view of the actual reflection-class initializer operation.
 // External storage remains owned by the original project; no layout is invented.
@@ -5159,6 +5388,7 @@ void __cdecl FUN_00d70670()
 }   // namespace f3m_00d70670
 
 // @f3 0x00d60cc0
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedMatrix.
 namespace animated_matrix_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -5183,6 +5413,7 @@ void __cdecl FUN_00d60cc0()
 }
 
 // @f3 0x00d64700
+// Start-up code: builds Havok's type description (hkClass) of hkbHandIkModifier.
 namespace f3m_00d64700 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -5199,6 +5430,7 @@ void __cdecl FUN_00d64700() {
 }   // namespace f3m_00d64700
 
 // @f3 0x00d706a0
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintData.
 extern F3ClassMetadata DAT_0115c394;
 extern const F3ClassMetadata DAT_0115bcd4;
 extern const char DAT_00e55a4c[];
@@ -5221,6 +5453,7 @@ void __cdecl FUN_00d706a0()
 }   // namespace f3m_00d706a0
 
 // @f3 0x00d60cf0
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedQuaternion.
 namespace animated_quaternion_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -5245,6 +5478,7 @@ void __cdecl FUN_00d60cf0()
 }
 
 // @f3 0x00d64730
+// Start-up code: builds Havok's type description (hkClass) of hkbLookAtModifier.
 namespace f3m_00d64730 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -5261,6 +5495,7 @@ void __cdecl FUN_00d64730() {
 }   // namespace f3m_00d64730
 
 // @f3 0x00d774a0
+// Start-up code: builds Havok's type description (hkClass) of hkLinkedCollidable.
 namespace f3m_00d774a0 {
 struct Registry00d774a0 {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -5278,6 +5513,7 @@ void __cdecl FUN_00d774a0()
 }
 
 // @f3 0x00d706d0
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintDataScheme.
 extern F3ClassMetadata DAT_0115c3c4;
 extern const char DAT_00e55a90[];
 extern const unsigned char DAT_01048518[];
@@ -5299,6 +5535,7 @@ void __cdecl FUN_00d706d0()
 }   // namespace f3m_00d706d0
 
 // @f3 0x00d60d30
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedVector.
 namespace animated_vector_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -5323,6 +5560,7 @@ void __cdecl FUN_00d60d30()
 }
 
 // @f3 0x00d727b0
+// Start-up code: builds Havok's type description (hkClass) of hkxScene.
 namespace f3m_00d727b0 {
 struct Registry {
     void FUN_009b08a0(const void*, int, int, int, int, int, int, const void*, int, const void*, int, int);
@@ -5337,6 +5575,7 @@ void __cdecl FUN_00d727b0()
 }
 
 // @f3 0x00d64760
+// Start-up code: builds Havok's type description (hkClass) of hkbControlLookAtModifier.
 namespace f3m_00d64760 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -5353,6 +5592,7 @@ void __cdecl FUN_00d64760() {
 }   // namespace f3m_00d64760
 
 // @f3 0x00d70700
+// Start-up code: builds Havok's type description (hkClass) of hkMalleableConstraintData.
 extern F3ClassMetadata DAT_0115c3f4;
 extern const F3ClassMetadata DAT_0115bcd4;
 extern const char DAT_00e55ab0[];
@@ -5375,6 +5615,7 @@ void __cdecl FUN_00d70700()
 }   // namespace f3m_00d70700
 
 // @f3 0x00d752d0
+// Start-up code: builds Havok's type description (hkClass) of hkBoneAttachment.
 extern F3Registrar_9b08a0 DAT_01160e34;
 extern int DAT_01050c40;
 namespace f3m_00d752d0 {
@@ -5397,6 +5638,7 @@ void __cdecl FUN_00d752d0()
 }   // namespace f3m_00d752d0
 
 // @f3 0x00d69550
+// Start-up code: builds Havok's type description (hkClass) of hkBinaryAction.
 struct hkClassInit_00d69550 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
 };
@@ -5411,6 +5653,7 @@ void __cdecl FUN_00d69550()
 }
 
 // @f3 0x00d6a490
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCodeCodeInfo.
 namespace f3m_00d6a490 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -5426,6 +5669,7 @@ void __cdecl FUN_00d6a490()
 }
 
 // @f3 0x00d60d90
+// Start-up code: builds Havok's type description (hkClass) of hkxAttributeGroup.
 namespace f3m_00d60d90 {
 namespace attribute_group_reflection {
 struct EnumInfo;
@@ -5452,6 +5696,7 @@ void __cdecl FUN_00d60d90()
 }   // namespace f3m_00d60d90
 
 // @f3 0x00d79190
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShapeRay.
 namespace f3m_00d79190 {
 struct Registry { void FUN_009b08a0(const void* a1, const void* a2, int a3, int a4, int a5,
                                     const void* a6, int a7, const void* a8, int a9, int a10, int a11, int a12); };
@@ -5465,6 +5710,7 @@ void __cdecl FUN_00d79190()
 }
 
 // @f3 0x00d647a0
+// Start-up code: builds Havok's type description (hkClass) of hkbPoseMatchingModifier.
 namespace f3m_00d647a0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -5483,6 +5729,7 @@ void __cdecl FUN_00d647a0() {
 }   // namespace f3m_00d647a0
 
 // @f3 0x00d70730
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintMotor.
 namespace f3m_00d70730 {
 // Declaration-only view of the actual reflection-class initializer operation.
 // External storage remains owned by the original project; no layout is invented.
@@ -5505,6 +5752,7 @@ void __cdecl FUN_00d70730()
 }   // namespace f3m_00d70730
 
 // @f3 0x00d60dc0
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedBool.
 namespace sparsely_animated_bool_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -5529,6 +5777,7 @@ void __cdecl FUN_00d60dc0()
 }
 
 // @f3 0x00d647e0
+// Start-up code: builds Havok's type description (hkClass) of hkbKeyframeData.
 namespace f3m_00d647e0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -5546,6 +5795,7 @@ void __cdecl FUN_00d647e0() {
 }   // namespace f3m_00d647e0
 
 // @f3 0x00d7cd50
+// Start-up code: builds Havok's type description (hkClass) of hkWorldCinfo.
 struct hkClassInit_clm_a90ae7b560ea4e47bfe4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
 };
@@ -5561,6 +5811,7 @@ void __cdecl FUN_00d7cd50()
 }
 
 // @f3 0x00d70760
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedForceConstraintMotor.
 extern F3ClassMetadata DAT_0115c454;
 extern const F3ClassMetadata DAT_0115c424;
 extern const char DAT_00e55ae0[];
@@ -5583,6 +5834,7 @@ void __cdecl FUN_00d70760()
 }   // namespace f3m_00d70760
 
 // @f3 0x00d755c0
+// Start-up code: builds Havok's type description (hkClass) of hkSphere.
 struct hkClassInit_e093902178bf4683bdca {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
 };
@@ -5596,6 +5848,7 @@ void __cdecl FUN_00d755c0()
 }
 
 // @f3 0x00d60e20
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedInt.
 namespace sparsely_animated_int_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -5620,6 +5873,7 @@ void __cdecl FUN_00d60e20()
 }
 
 // @f3 0x00d64820
+// Start-up code: builds Havok's type description (hkClass) of hkbPoweredRagdollModifier.
 namespace f3m_00d64820 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -5638,6 +5892,7 @@ void __cdecl FUN_00d64820() {
 }   // namespace f3m_00d64820
 
 // @f3 0x00d70790
+// Start-up code: builds Havok's type description (hkClass) of hkPositionConstraintMotor.
 namespace f3m_00d70790 {
 // Declaration-only view of the actual reflection-class initializer operation.
 // External storage remains owned by the original project; no layout is invented.
@@ -5660,6 +5915,7 @@ void __cdecl FUN_00d70790()
 }   // namespace f3m_00d70790
 
 // @f3 0x00d60e50
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedStringStringType.
 namespace sparse_string_type_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -5684,6 +5940,7 @@ void __cdecl FUN_00d60e50()
 }
 
 // @f3 0x00d64860
+// Start-up code: builds Havok's type description (hkClass) of hkbRigidBodyRagdollModifierControlData.
 namespace f3m_00d64860 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -5699,6 +5956,7 @@ void __cdecl FUN_00d64860() {
 }   // namespace f3m_00d64860
 
 // @f3 0x00d685e0
+// Start-up code: builds Havok's type description (hkClass) of hkxNodeAnnotationData.
 namespace f3m_00d685e0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d,
@@ -5738,6 +5996,7 @@ void __cdecl FUN_00d7ef00()
 }
 
 // @f3 0x00d71340
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarker.
 namespace f3m_00d71340 {
 struct Registry { void FUN_009b08a0(const char* name, const void* parent, int size, int interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, int defaults, int attributes, int flags); };
 extern Registry DAT_0115cff4;
@@ -5751,6 +6010,7 @@ void __cdecl FUN_00d71340()
 }
 
 // @f3 0x00d707c0
+// Start-up code: builds Havok's type description (hkClass) of hkSpringDamperConstraintMotor.
 namespace f3m_00d707c0 {
 // Declaration-only view of the actual reflection-class initializer operation.
 // External storage remains owned by the original project; no layout is invented.
@@ -5773,6 +6033,7 @@ void __cdecl FUN_00d707c0()
 }   // namespace f3m_00d707c0
 
 // @f3 0x00d78f10
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTransformShape.
 // FUN_00d78f10 — 44 B, /MT /O2 /GS /EHsc /Gy
 // ORIG: 12 pushes (0,0,0,2,0x1057058,0,0,0,0,0,0x116489c,0xe54e58), mov ecx,0x116492c, call 0x9b08a0, ret
 namespace f3m_00d78f10 {
@@ -5794,6 +6055,7 @@ void __cdecl FUN_00d78f10() {
 }
 
 // @f3 0x00d7b2d0
+// Start-up code: builds Havok's type description (hkClass) of hkxMesh.
 // FUN_00d7b2d0 — 41 B, /MT /O2 /GS /EHsc /Gy
 // ORIG: 12 pushes (0,0,0,0,1,0x105ad98,0,0,0,0,0,0xe31b98), mov ecx,0x1166c24, call 0x9b08a0, ret
 namespace f3m_00d7b2d0 {
@@ -5813,6 +6075,7 @@ void __cdecl FUN_00d7b2d0() {
 }
 
 // @f3 0x00d6dc00
+// Start-up code: builds Havok's type description (hkClass) of hkCharacterProxyCinfo.
 // FUN_00d6dc00 — 41 B, /MT /O2 /GS /EHsc /Gy
 // ORIG: 12 pushes (0,0,0,0x11,0x1043bd0,0,0,0,0,0,0,0xe55ee4), mov ecx,0x11599dc, call 0x9b08a0, ret
 namespace f3m_00d6dc00 {
@@ -5832,6 +6095,7 @@ void __cdecl FUN_00d6dc00() {
 }
 
 // @f3 0x00d7a310
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintData.
 // FUN_00d7a310 — 44 B, /MT /O2 /GS /EHsc /Gy
 // ORIG: 12 pushes (0,0,0,9,0x1058a58,0,0,0,0,0,0x116510c,0xe55840), mov ecx,0x1165cac, call 0x9b08a0, ret
 namespace f3m_00d7a310 {
@@ -5853,6 +6117,7 @@ void __cdecl FUN_00d7a310() {
 }
 
 // @f3 0x00d62900
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintData.
 // FUN_00d62900 — generated by tools/registrar_gen.py
 namespace f3m_00d62900 {
 struct Obj_0114eb34 {
@@ -5871,6 +6136,7 @@ void __cdecl FUN_00d62900() {
 }
 
 // @f3 0x00d63230
+// Start-up code: builds Havok's type description (hkClass) of hkWorldObject.
 // FUN_00d63230 — generated by tools/registrar_gen.py
 namespace f3m_00d63230 {
 struct Obj_0114f404 {
@@ -5890,6 +6156,7 @@ void __cdecl FUN_00d63230() {
 }
 
 // @f3 0x00d7ce10
+// Start-up code: builds Havok's type description (hkClass) of hkBroadPhaseHandle.
 // FUN_00d7ce10 — generated by tools/registrar_gen.py
 namespace f3m_00d7ce10 {
 struct Obj_011686f4 {
@@ -5907,6 +6174,7 @@ void __cdecl FUN_00d7ce10() {
 }
 
 // @f3 0x00d72690
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexFormat.
 // FUN_00d72690 — generated by tools/registrar_gen.py
 namespace f3m_00d72690 {
 struct Obj_0115e29c {
@@ -5924,6 +6192,7 @@ void __cdecl FUN_00d72690() {
 }
 
 // @f3 0x00d76be0
+// Start-up code: builds Havok's type description (hkClass) of hkParametricCurve.
 // FUN_00d76be0 — generated by tools/registrar_gen.py
 namespace f3m_00d76be0 {
 struct Obj_01162694 {
@@ -5941,6 +6210,7 @@ void __cdecl FUN_00d76be0() {
 }
 
 // @f3 0x00d6b5b0
+// Start-up code: builds Havok's type description (hkClass) of hkClass.
 namespace f3m_00d6b5b0 {
 struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k); };
 extern Registry DAT_0115748c;
@@ -5953,6 +6223,7 @@ void __cdecl FUN_00d6b5b0()
 }
 
 // @f3 0x00d77710
+// Start-up code: builds Havok's type description (hkClass) of hkSpringAction.
 namespace f3m_00d77710 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k);
@@ -5970,6 +6241,7 @@ void __cdecl FUN_00d77710()
 }
 
 // @f3 0x00d6ba20
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedStringStringType.
 // FUN_00d6ba20 — generated by tools/registrar_gen.py
 namespace f3m_00d6ba20 {
 struct Obj_011578ac {
@@ -5987,6 +6259,7 @@ void __cdecl FUN_00d6ba20() {
 }
 
 // @f3 0x00d6b4c0
+// Start-up code: builds Havok's type description (hkClass) of hkBone.
 // FUN_00d6b4c0 — generated by tools/registrar_gen.py
 namespace f3m_00d6b4c0 {
 struct Obj_0115739c {
@@ -6004,6 +6277,7 @@ void __cdecl FUN_00d6b4c0() {
 }
 
 // @f3 0x00d78280
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperDataSimpleMapping.
 // FUN_00d78280 — generated by tools/registrar_gen.py
 namespace f3m_00d78280 {
 struct Obj_01163ccc {
@@ -6021,6 +6295,7 @@ void __cdecl FUN_00d78280() {
 }
 
 // @f3 0x00d6af40
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleTransmission.
 // FUN_00d6af40 — generated by tools/registrar_gen.py
 namespace f3m_00d6af40 {
 struct Obj_01156e44 {
@@ -6038,6 +6313,7 @@ void __cdecl FUN_00d6af40() {
 }
 
 // @f3 0x00d67c20
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleRaycastWheelCollide.
 namespace f3m_00d67c20 {
 struct Registry_00d67c20 {
     void FUN_009b08a0(const char* name, const void* parent, int size,
@@ -6056,6 +6332,7 @@ void __cdecl FUN_00d67c20()
 }
 
 // @f3 0x00d709d0
+// Start-up code: builds Havok's type description (hkClass) of hkBoxMotion.
 namespace f3m_00d709d0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -6072,6 +6349,7 @@ void __cdecl FUN_00d709d0()
 }
 
 // @f3 0x00d7c040
+// Start-up code: builds Havok's type description (hkClass) of hkSolverResults.
 namespace f3m_00d7c040 {
 struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                                     int f, const void* g, int h, int i, int j, int k); };
@@ -6085,6 +6363,7 @@ void __cdecl FUN_00d7c040()
 }
 
 // @f3 0x00d60160
+// Start-up code: builds Havok's type description (hkClass) of hkbCharacterBoneInfo.
 // FUN_00d60160 — generated by tools/registrar_gen.py
 namespace f3m_00d60160 {
 struct Obj_0114c4f4 {
@@ -6103,6 +6382,7 @@ void __cdecl FUN_00d60160() {
 }
 
 // @f3 0x00d73180
+// Start-up code: builds Havok's type description (hkClass) of hkSphereRepShape.
 // FUN_00d73180 — generated by tools/registrar_gen.py
 namespace f3m_00d73180 {
 struct Obj_0115ed7c {
@@ -6120,6 +6400,7 @@ void __cdecl FUN_00d73180() {
 }
 
 // @f3 0x00d60790
+// Start-up code: builds Havok's type description (hkClass) of hkbNode.
 namespace f3m_00d60790 {
 struct Registry { void FUN_009b08a0(const void* a, const void* b, int c, int d, int e, int f,
                                     int g, const void* h, int i, int j, int k, int l); };
@@ -6133,6 +6414,7 @@ void __cdecl FUN_00d60790()
 }
 
 // @f3 0x00d7a940
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSteering.
 namespace f3m_00d7a940 {
 struct Registry { void FUN_009b08a0(const void* a, const void* b, int c, int d, int e, const void* f,
                                     int g, int h, int i, int j, int k, int l); };
@@ -6147,6 +6429,7 @@ void __cdecl FUN_00d7a940()
 }
 
 // @f3 0x00d7f550
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpGenericConstraintDataSchemeConstraintInfoClass''
 // FUN_00d7f550 — generated by tools/registrar_gen.py
 namespace f3m_00d7f550 {
 struct Obj_0116a4e4 {
@@ -6164,6 +6447,7 @@ void __cdecl FUN_00d7f550() {
 }
 
 // @f3 0x00d6ff60
+// Start-up code: builds Havok's type description (hkClass) of hkPropertyValue.
 namespace f3m_00d6ff60 {
 struct HkClassReg_00d6ff60 {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k);
@@ -6178,6 +6462,7 @@ void __cdecl FUN_00d6ff60()
 }
 
 // @f3 0x00d60a80
+// Start-up code: builds Havok's type description (hkClass) of hkClassMember.
 // FUN_00d60a80 — generated by tools/registrar_gen.py
 namespace f3m_00d60a80 {
 struct Obj_0114cd94 {
@@ -6196,6 +6481,7 @@ void __cdecl FUN_00d60a80() {
 }
 
 // @f3 0x00d67200
+// Start-up code: builds Havok's type description (hkClass) of hkReorientAction.
 // FUN_00d67200 — generated by tools/registrar_gen.py
 namespace f3m_00d67200 {
 struct Obj_0115322c {
@@ -6214,6 +6500,7 @@ void __cdecl FUN_00d67200() {
 }
 
 // @f3 0x00d7c010
+// Start-up code: builds Havok's type description (hkClass) of hkVelocityAccumulator.
 namespace f3m_00d7c010 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a2, int a3, int a4, int a5,
@@ -6230,6 +6517,7 @@ void __cdecl FUN_00d7c010()
 }
 
 // @f3 0x00d7b450
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4W4I4C1Q2.
 // FUN_00d7b450 — generated by tools/registrar_gen.py
 namespace f3m_00d7b450 {
 struct Obj_01166da4 {
@@ -6247,6 +6535,7 @@ void __cdecl FUN_00d7b450() {
 }
 
 // @f3 0x00d7ca90
+// Start-up code: builds Havok's type description (hkClass) of hkMotion.
 // FUN_00d7ca90 — generated by tools/registrar_gen.py
 namespace f3m_00d7ca90 {
 struct Obj_01168394 {
@@ -6266,6 +6555,7 @@ void __cdecl FUN_00d7ca90() {
 }
 
 // @f3 0x00d794f0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescriptionAxisDescription.
 // FUN_00d794f0 — generated by tools/registrar_gen.py
 namespace f3m_00d794f0 {
 struct Obj_01164efc {
@@ -6283,6 +6573,7 @@ void __cdecl FUN_00d794f0() {
 }
 
 // @f3 0x00d6d990
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCode.
 namespace f3m_00d6d990 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -6298,6 +6589,7 @@ void __cdecl FUN_00d6d990()
 }
 
 // @f3 0x00d7a7c0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrakeWheelBrakingProperties.
 // FUN_00d7a7c0 — generated by tools/registrar_gen.py
 namespace f3m_00d7a7c0 {
 struct Obj_0116615c {
@@ -6315,6 +6607,7 @@ void __cdecl FUN_00d7a7c0() {
 }
 
 // @f3 0x00d629f0
+// Start-up code: builds Havok's type description (hkClass) of hkBallSocketChainDataConstraintInfo.
 // FUN_00d629f0 — generated by tools/registrar_gen.py
 namespace f3m_00d629f0 {
 struct Obj_0114ec24 {
@@ -6332,6 +6625,7 @@ void __cdecl FUN_00d629f0() {
 }
 
 // @f3 0x00d70fb0
+// Start-up code: builds Havok's type description (hkClass) of hkAngularDashpotAction.
 namespace f3m_00d70fb0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d,
@@ -6347,6 +6641,7 @@ void __cdecl FUN_00d70fb0()
 }
 
 // @f3 0x00d6bc60
+// Start-up code: builds Havok's type description (hkClass) of hkxIndexBuffer.
 namespace f3m_00d6bc60 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k);
@@ -6363,6 +6658,7 @@ void __cdecl FUN_00d6bc60()
 }
 
 // @f3 0x00d60bb0
+// Start-up code: builds Havok's type description (hkClass) of hkContactPointMaterial.
 namespace f3m_00d60bb0 {
 struct HkClassCtor { void FUN_009b08a0(const char *name, const void *parent, int objectSize, const void *interfaces, int numInterfaces, const void *enums, int numEnums, const void *members, int numMembers, const void *defaults, const void *attributes, int flags); };
 extern HkClassCtor DAT_0114ceb4;
@@ -6376,6 +6672,7 @@ void __cdecl FUN_00d60bb0()
 }
 
 // @f3 0x00d67110
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollLimitsDataConstraintBasisB.
 namespace f3m_d561abe4 {
 struct Obj_0115313c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6391,6 +6688,7 @@ void __cdecl FUN_00d67110()
 }
 
 // @f3 0x00d64de0
+// Start-up code: builds Havok's type description (hkClass) of hkSweptTransform.
 namespace f3m_00d64de0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* parent, int size, const void* interfaces,
@@ -6409,6 +6707,7 @@ void __cdecl FUN_00d64de0()
 }
 
 // @f3 0x00d74de0
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksInfo.
 namespace f3m_00d74de0 {
 struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                                     int f, const void* g, int h, int i, int j, int k); };
@@ -6422,6 +6721,7 @@ void __cdecl FUN_00d74de0()
 }
 
 // @f3 0x00d66a70
+// Start-up code: builds Havok's type description (hkClass) of hkFakeRigidBodyDeactivator.
 struct Obj_01152adc {
     void __thiscall FUN_009b08a0(void*, void*, int, int, int, int, int, void*, int, int, int, int);
 };
@@ -6433,6 +6733,7 @@ void __cdecl FUN_00d66a70()
 }
 
 // @f3 0x00d7a1f0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceStreamData.
 namespace f3m_00d7a1f0 {
 struct Obj_01165b8c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6453,6 +6754,7 @@ void __cdecl FUN_00d7a1f0()
 }
 
 // @f3 0x00d63dd0
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksWheel.
 // FUN_00d63dd0 — generated by tools/registrar_gen.py
 namespace f3m_00d63dd0 {
 struct Obj_0114ffa4 {
@@ -6471,6 +6773,7 @@ void __cdecl FUN_00d63dd0() {
 }
 
 // @f3 0x00d60920
+// Start-up code: builds Havok's type description (hkClass) of hkbVariableSetVariable.
 namespace f3m_00d60920 {
 struct InitObj_0114cc44 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6486,6 +6789,7 @@ void __cdecl FUN_00d60920()
 }
 
 // @f3 0x00d63160
+// Start-up code: builds Havok's type description (hkClass) of hkMultiThreadLock.
 // FUN_00d63160 — generated by tools/registrar_gen.py
 namespace f3m_00d63160 {
 struct Obj_0114f374 {
@@ -6504,6 +6808,7 @@ void __cdecl FUN_00d63160() {
 }
 
 // @f3 0x00d60950
+// Start-up code: builds Havok's type description (hkClass) of hkbVariableSet.
 namespace f3m_00d60950 {
 struct InitObj_0114cc74 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6519,6 +6824,7 @@ void __cdecl FUN_00d60950()
 }
 
 // @f3 0x00d61210
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4C1T2.
 namespace f3m_00d61210 {
 struct InitObj_0114d4b4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6534,6 +6840,7 @@ void __cdecl FUN_00d61210()
 }
 
 // @f3 0x00d61240
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4C1Q2.
 namespace f3m_00d61240 {
 struct InitObj_0114d4e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6549,6 +6856,7 @@ void __cdecl FUN_00d61240()
 }
 
 // @f3 0x00d61270
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4Q4.
 namespace f3m_00d61270 {
 struct InitObj_0114d514 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6564,6 +6872,7 @@ void __cdecl FUN_00d61270()
 }
 
 // @f3 0x00d612a0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4W4I4C1Q2.
 namespace f3m_00d612a0 {
 struct InitObj_0114d544 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6579,6 +6888,7 @@ void __cdecl FUN_00d612a0()
 }
 
 // @f3 0x00d61300
+// Start-up code: builds Havok's type description (hkClass) of hkxSkinBinding.
 namespace f3m_00d61300 {
 struct InitObj_0114d5a4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6594,6 +6904,7 @@ void __cdecl FUN_00d61300()
 }
 
 // @f3 0x00d64f60
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedBool.
 // FUN_00d64f60 — generated by tools/registrar_gen.py
 namespace f3m_00d64f60 {
 struct Obj_0115103c {
@@ -6611,6 +6922,7 @@ void __cdecl FUN_00d64f60() {
 }
 
 // @f3 0x00d61330
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileHeader.
 namespace f3m_00d61330 {
 struct InitObj_0114d5d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6626,6 +6938,7 @@ void __cdecl FUN_00d61330()
 }
 
 // @f3 0x00d632c0
+// Start-up code: builds Havok's type description (hkClass) of hkBroadPhaseHandle.
 // FUN_00d632c0 — generated by tools/registrar_gen.py
 namespace f3m_00d632c0 {
 struct Obj_0114f494 {
@@ -6643,6 +6956,7 @@ void __cdecl FUN_00d632c0() {
 }
 
 // @f3 0x00d61360
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileSectionHeader.
 namespace f3m_00d61360 {
 struct InitObj_0114d604 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6658,6 +6972,7 @@ void __cdecl FUN_00d61360()
 }
 
 // @f3 0x00d79250
+// Start-up code: builds Havok's type description (hkClass) of hkPlaneShape.
 // FUN_00d79250 — generated by tools/registrar_gen.py
 namespace f3m_00d79250 {
 struct Obj_01164c5c {
@@ -6676,6 +6991,7 @@ void __cdecl FUN_00d79250() {
 }
 
 // @f3 0x00d61390
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainerNamedVariant.
 namespace f3m_00d61390 {
 struct InitObj_0114d634 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6691,6 +7007,7 @@ void __cdecl FUN_00d61390()
 }
 
 // @f3 0x00d613c0
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainer.
 namespace f3m_00d613c0 {
 struct InitObj_0114d664 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6706,6 +7023,7 @@ void __cdecl FUN_00d613c0()
 }
 
 // @f3 0x00d613f0
+// Start-up code: builds Havok's type description (hkClass) of hkVersioningExceptionsArrayVersioningException.
 namespace f3m_00d613f0 {
 struct InitObj_0114d694 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6721,6 +7039,7 @@ void __cdecl FUN_00d613f0()
 }
 
 // @f3 0x00d7ee70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleShapePhantomCollisionDetailClass''
 // FUN_00d7ee70 — generated by tools/registrar_gen.py
 namespace f3m_00d7ee70 {
 struct Obj_01169f84 {
@@ -6738,6 +7057,7 @@ void __cdecl FUN_00d7ee70() {
 }
 
 // @f3 0x00d61420
+// Start-up code: builds Havok's type description (hkClass) of hkVersioningExceptionsArray.
 namespace f3m_00d61420 {
 struct InitObj_0114d6c4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6753,6 +7073,7 @@ void __cdecl FUN_00d61420()
 }
 
 // @f3 0x00d61480
+// Start-up code: builds Havok's type description (hkClass) of hkCdBody.
 namespace f3m_00d61480 {
 struct InitObj_0114d724 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6768,6 +7089,7 @@ void __cdecl FUN_00d61480()
 }
 
 // @f3 0x00d61570
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilter.
 namespace f3m_00d61570 {
 struct InitObj_0114d814 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -6783,6 +7105,7 @@ void __cdecl FUN_00d61570()
 }
 
 // @f3 0x00d61b50
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShapeRay.
 namespace f3m_00d61b50 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* parent, int size,
@@ -6803,6 +7126,7 @@ void __cdecl FUN_00d61b50()
 }
 
 // @f3 0x00d61630
+// Start-up code: builds Havok's type description (hkClass) of hkNullCollisionFilter.
 namespace f3m_00d61630 {
 struct InitObj_0114d8d4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -6818,6 +7142,7 @@ void __cdecl FUN_00d61630()
 }
 
 // @f3 0x00d61720
+// Start-up code: builds Havok's type description (hkClass) of hkShapeRayCastInput.
 namespace f3m_00d61720 {
 struct InitObj_0114d9c4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6833,6 +7158,7 @@ void __cdecl FUN_00d61720()
 }
 
 // @f3 0x00d61930
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShapeFourVectors.
 namespace f3m_00d61930 {
 struct InitObj_0114dbd4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6848,6 +7174,7 @@ void __cdecl FUN_00d61930()
 }
 
 // @f3 0x00d67560
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransformsDisplayTransformPair.
 namespace f3m_00d67560 {
 class F3Registrar_9b08a0
 {
@@ -6863,6 +7190,7 @@ void __cdecl FUN_00d67560()
 }   // namespace f3m_00d67560
 
 // @f3 0x00d619c0
+// Start-up code: builds Havok's type description (hkClass) of hkFastMeshShape.
 namespace f3m_00d619c0 {
 struct InitObj_0114dc64 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -6878,6 +7206,7 @@ void __cdecl FUN_00d619c0()
 }
 
 // @f3 0x00d619f0
+// Start-up code: builds Havok's type description (hkClass) of hkHeightFieldShape.
 namespace f3m_00d619f0 {
 struct InitObj_0114dc94 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -6893,6 +7222,7 @@ void __cdecl FUN_00d619f0()
 }
 
 // @f3 0x00d61a20
+// Start-up code: builds Havok's type description (hkClass) of hkListShapeChildInfo.
 namespace f3m_00d61a20 {
 struct InitObj_0114dcc4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6908,6 +7238,7 @@ void __cdecl FUN_00d61a20()
 }
 
 // @f3 0x00d61ac0
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShapeSubpart.
 namespace f3m_00d61ac0 {
 struct InitObj_0114dd54 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6923,6 +7254,7 @@ void __cdecl FUN_00d61ac0()
 }
 
 // @f3 0x00d61be0
+// Start-up code: builds Havok's type description (hkClass) of hkPhantomCallbackShape.
 namespace f3m_00d61be0 {
 struct InitObj_0114de74 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -6938,6 +7270,7 @@ void __cdecl FUN_00d61be0()
 }
 
 // @f3 0x00d7b0d0
+// Start-up code: builds Havok's type description (hkClass) of hkSweptTransform.
 namespace f3m_00d7b0d0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* parent, int size, const void* interfaces,
@@ -6956,6 +7289,7 @@ void __cdecl FUN_00d7b0d0()
 }
 
 // @f3 0x00d61c70
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShapeTriangle.
 namespace f3m_00d61c70 {
 struct InitObj_0114df04 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -6971,6 +7305,7 @@ void __cdecl FUN_00d61c70()
 }
 
 // @f3 0x00d6e840
+// Start-up code: builds Havok's type description (hkClass) of hkMeshBinding.
 namespace ReflectionRegistrationD6E840 {
 struct ClassMember;
 class ReflectionClass {
@@ -6992,6 +7327,7 @@ void __cdecl FUN_00d6e840()
 }
 
 // @f3 0x00d61cd0
+// Start-up code: builds Havok's type description (hkClass) of hkSphereShape.
 namespace f3m_00d61cd0 {
 struct InitObj_0114df64 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7007,6 +7343,7 @@ void __cdecl FUN_00d61cd0()
 }
 
 // @f3 0x00d61d00
+// Start-up code: builds Havok's type description (hkClass) of hkSphereRepShape.
 namespace f3m_00d61d00 {
 struct InitObj_0114df94 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7022,6 +7359,7 @@ void __cdecl FUN_00d61d00()
 }
 
 // @f3 0x00d61f20
+// Start-up code: builds Havok's type description (hkClass) of hkBallSocketConstraintAtom.
 namespace f3m_00d61f20 {
 struct InitObj_0114e1a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7037,6 +7375,7 @@ void __cdecl FUN_00d61f20()
 }
 
 // @f3 0x00d6a150
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedBoxMotion.
 namespace ReflectionRegistrationD6A150 {
 struct ClassMember;
 class ReflectionClass {
@@ -7058,6 +7397,7 @@ void __cdecl FUN_00d6a150()
 }
 
 // @f3 0x00d62390
+// Start-up code: builds Havok's type description (hkClass) of hkViscousSurfaceModifierConstraintAtom.
 namespace f3m_00d62390 {
 struct InitObj_0114e5f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7073,6 +7413,7 @@ void __cdecl FUN_00d62390()
 }
 
 // @f3 0x00d62520
+// Start-up code: builds Havok's type description (hkClass) of hkProperty.
 namespace f3m_00d62520 {
 struct InitObj_0114e774 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7088,6 +7429,7 @@ void __cdecl FUN_00d62520()
 }
 
 // @f3 0x00d62580
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInfo.
 namespace f3m_00d62580 {
 struct InitObj_0114e7d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7103,6 +7445,7 @@ void __cdecl FUN_00d62580()
 }
 
 // @f3 0x00d7c1c0
+// Start-up code: builds Havok's type description (hkClass) of hkUnaryAction.
 namespace f3m_00d7c1c0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -7120,6 +7463,7 @@ void __cdecl FUN_00d7c1c0()
 }
 
 // @f3 0x00d625f0
+// Start-up code: builds Havok's type description (hkClass) of hkBallAndSocketConstraintDataAtoms.
 namespace f3m_00d625f0 {
 struct InitObj_0114e834 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7135,6 +7479,7 @@ void __cdecl FUN_00d625f0()
 }
 
 // @f3 0x00d62740
+// Start-up code: builds Havok's type description (hkClass) of hkParametricCurve.
 namespace f3m_00d62740 {
 struct InitObj_0114e984 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7150,6 +7495,7 @@ void __cdecl FUN_00d62740()
 }
 
 // @f3 0x00d66120
+// Start-up code: builds Havok's type description (hkClass) of hkPropertyValue.
 namespace ReflectionRegistrationD66120 {
 struct ClassMember;
 class ReflectionClass {
@@ -7171,6 +7517,7 @@ void __cdecl FUN_00d66120()
 }
 
 // @f3 0x00d627b0
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPlaneConstraintDataAtoms.
 namespace f3m_00d627b0 {
 struct InitObj_0114e9e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7186,6 +7533,7 @@ void __cdecl FUN_00d627b0()
 }
 
 // @f3 0x00d62870
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringConstraintDataAtoms.
 namespace f3m_00d62870 {
 struct InitObj_0114eaa4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7201,6 +7549,7 @@ void __cdecl FUN_00d62870()
 }
 
 // @f3 0x00d62960
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainData.
 namespace f3m_00d62960 {
 struct InitObj_0114eb94 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7216,6 +7565,7 @@ void __cdecl FUN_00d62960()
 }
 
 // @f3 0x00d62ab0
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainDataConstraintInfo.
 namespace f3m_00d62ab0 {
 struct InitObj_0114ece4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7231,6 +7581,7 @@ void __cdecl FUN_00d62ab0()
 }
 
 // @f3 0x00d62b10
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringChainDataConstraintInfo.
 namespace f3m_00d62b10 {
 struct InitObj_0114ed44 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7246,6 +7597,7 @@ void __cdecl FUN_00d62b10()
 }
 
 // @f3 0x00d6fe90
+// Start-up code: builds Havok's type description (hkClass) of hkArrayAction.
 namespace f3m_00d6fe90 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k);
@@ -7261,6 +7613,7 @@ void __cdecl FUN_00d6fe90()
 }
 
 // @f3 0x00d62ba0
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintDataScheme.
 namespace f3m_00d62ba0 {
 struct InitObj_0114edd4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7276,6 +7629,7 @@ void __cdecl FUN_00d62ba0()
 }
 
 // @f3 0x00d62d00
+// Start-up code: builds Havok's type description (hkClass) of hkPulleyConstraintDataAtoms.
 namespace f3m_00d62d00 {
 struct InitObj_0114ef24 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7291,6 +7645,7 @@ void __cdecl FUN_00d62d00()
 }
 
 // @f3 0x00d62d90
+// Start-up code: builds Havok's type description (hkClass) of hkEntityDeactivator.
 namespace f3m_00d62d90 {
 struct InitObj_0114efb4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7306,6 +7661,7 @@ void __cdecl FUN_00d62d90()
 }
 
 // @f3 0x00d62dc0
+// Start-up code: builds Havok's type description (hkClass) of hkFakeRigidBodyDeactivator.
 namespace f3m_00d62dc0 {
 struct InitObj_0114efe4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7321,6 +7677,7 @@ void __cdecl FUN_00d62dc0()
 }
 
 // @f3 0x00d62df0
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBody.
 namespace f3m_00d62df0 {
 struct InitObj_0114f014 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7336,6 +7693,7 @@ void __cdecl FUN_00d62df0()
 }
 
 // @f3 0x00d62e50
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivatorSample.
 namespace f3m_00d62e50 {
 struct InitObj_0114f074 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7351,6 +7709,7 @@ void __cdecl FUN_00d62e50()
 }
 
 // @f3 0x00d62ef0
+// Start-up code: builds Havok's type description (hkClass) of hkBoxMotion.
 namespace f3m_00d62ef0 {
 struct InitObj_0114f104 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7366,6 +7725,7 @@ void __cdecl FUN_00d62ef0()
 }
 
 // @f3 0x00d62f20
+// Start-up code: builds Havok's type description (hkClass) of hkFixedRigidMotion.
 namespace f3m_00d62f20 {
 struct InitObj_0114f134 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7381,6 +7741,7 @@ void __cdecl FUN_00d62f20()
 }
 
 // @f3 0x00d6ebf0
+// Start-up code: builds Havok's type description (hkClass) of hkAabb.
 namespace ReflectionRegistrationD6EBF0 {
 struct ClassMember;
 class ReflectionClass {
@@ -7402,6 +7763,7 @@ void __cdecl FUN_00d6ebf0()
 }
 
 // @f3 0x00d697b0
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintData.
 class F3_C_d697b0 {
 public:
     void FUN_009b08a0(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, void* a8, int a9, int a10, int a11, int a12);
@@ -7415,6 +7777,7 @@ void __cdecl FUN_00d697b0()
 }
 
 // @f3 0x00d62f80
+// Start-up code: builds Havok's type description (hkClass) of hkMaxSizeMotion.
 namespace f3m_00d62f80 {
 struct InitObj_0114f194 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7430,6 +7793,7 @@ void __cdecl FUN_00d62f80()
 }
 
 // @f3 0x00d62fb0
+// Start-up code: builds Havok's type description (hkClass) of hkSphereMotion.
 namespace f3m_00d62fb0 {
 struct InitObj_0114f1c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7445,6 +7809,7 @@ void __cdecl FUN_00d62fb0()
 }
 
 // @f3 0x00d62fe0
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedBoxMotion.
 namespace f3m_00d62fe0 {
 struct InitObj_0114f1f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7460,6 +7825,7 @@ void __cdecl FUN_00d62fe0()
 }
 
 // @f3 0x00d79b50
+// Start-up code: builds Havok's type description (hkClass) of hkBreakableConstraintData.
 namespace f3m_00d79b50 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* parent, int size, const void* interfaces, int numInterfaces,
@@ -7475,6 +7841,7 @@ void __cdecl FUN_00d79b50()
 }
 
 // @f3 0x00d63010
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedSphereMotion.
 namespace f3m_00d63010 {
 struct InitObj_0114f224 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7490,6 +7857,7 @@ void __cdecl FUN_00d63010()
 }
 
 // @f3 0x00d63040
+// Start-up code: builds Havok's type description (hkClass) of hkThinBoxMotion.
 namespace f3m_00d63040 {
 struct InitObj_0114f254 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7505,6 +7873,7 @@ void __cdecl FUN_00d63040()
 }
 
 // @f3 0x00d63320
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCodeCodeInfo.
 namespace f3m_00d63320 {
 struct InitObj_0114f4f4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7520,6 +7889,7 @@ void __cdecl FUN_00d63320()
 }
 
 // @f3 0x00d635f0
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilterCollisionPair.
 namespace f3m_00d635f0 {
 struct InitObj_0114f7c4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7535,6 +7905,7 @@ void __cdecl FUN_00d635f0()
 }
 
 // @f3 0x00d63650
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainMapperTarget.
 namespace f3m_00d63650 {
 struct InitObj_0114f824 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7550,6 +7921,7 @@ void __cdecl FUN_00d63650()
 }
 
 // @f3 0x00d63680
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainMapperLinkInfo.
 namespace f3m_00d63680 {
 struct InitObj_0114f854 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7565,6 +7937,7 @@ void __cdecl FUN_00d63680()
 }
 
 // @f3 0x00d63710
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBodyDisplayBinding.
 namespace f3m_00d63710 {
 struct InitObj_0114f8e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7580,6 +7953,7 @@ void __cdecl FUN_00d63710()
 }
 
 // @f3 0x00d63740
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsSystemDisplayBinding.
 namespace f3m_00d63740 {
 struct InitObj_0114f914 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7595,6 +7969,7 @@ void __cdecl FUN_00d63740()
 }
 
 // @f3 0x00d63770
+// Start-up code: builds Havok's type description (hkClass) of hkDisplayBindingData.
 namespace f3m_00d63770 {
 struct InitObj_0114f944 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7610,6 +7985,7 @@ void __cdecl FUN_00d63770()
 }
 
 // @f3 0x00d63830
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransformsDisplayTransformPair.
 namespace f3m_00d63830 {
 struct InitObj_0114fa04 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7625,6 +8001,7 @@ void __cdecl FUN_00d63830()
 }
 
 // @f3 0x00d63890
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDataWheelComponentParams.
 namespace f3m_00d63890 {
 struct InitObj_0114fa64 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7640,6 +8017,7 @@ void __cdecl FUN_00d63890()
 }
 
 // @f3 0x00d638f0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstanceWheelInfo.
 namespace f3m_00d638f0 {
 struct InitObj_0114fac4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7655,6 +8033,7 @@ void __cdecl FUN_00d638f0()
 }
 
 // @f3 0x00d63950
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleAerodynamics.
 namespace f3m_00d63950 {
 struct InitObj_0114fb24 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7670,6 +8049,7 @@ void __cdecl FUN_00d63950()
 }
 
 // @f3 0x00d639b0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleBrake.
 namespace f3m_00d639b0 {
 struct InitObj_0114fb84 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7685,6 +8065,7 @@ void __cdecl FUN_00d639b0()
 }
 
 // @f3 0x00d639e0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrakeWheelBrakingProperties.
 namespace f3m_00d639e0 {
 struct InitObj_0114fbb4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7700,6 +8081,7 @@ void __cdecl FUN_00d639e0()
 }
 
 // @f3 0x00d63a40
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputStatus.
 namespace f3m_00d63a40 {
 struct InitObj_0114fc14 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7715,6 +8097,7 @@ void __cdecl FUN_00d63a40()
 }
 
 // @f3 0x00d63a70
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInput.
 namespace f3m_00d63a70 {
 struct InitObj_0114fc44 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7730,6 +8113,7 @@ void __cdecl FUN_00d63a70()
 }
 
 // @f3 0x00d63b00
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleEngine.
 namespace f3m_00d63b00 {
 struct InitObj_0114fcd4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7745,6 +8129,7 @@ void __cdecl FUN_00d63b00()
 }
 
 // @f3 0x00d63b60
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescriptionAxisDescription.
 namespace f3m_00d63b60 {
 struct InitObj_0114fd34 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7760,6 +8145,7 @@ void __cdecl FUN_00d63b60()
 }
 
 // @f3 0x00d63b90
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescription.
 namespace f3m_00d63b90 {
 struct InitObj_0114fd64 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7775,6 +8161,7 @@ void __cdecl FUN_00d63b90()
 }
 
 // @f3 0x00d63bf0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatus.
 namespace f3m_00d63bf0 {
 struct InitObj_0114fdc4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7790,6 +8177,7 @@ void __cdecl FUN_00d63bf0()
 }
 
 // @f3 0x00d63c20
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSteering.
 namespace f3m_00d63c20 {
 struct InitObj_0114fdf4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7805,6 +8193,7 @@ void __cdecl FUN_00d63c20()
 }
 
 // @f3 0x00d63c80
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspensionSuspensionWheelParameters.
 namespace f3m_00d63c80 {
 struct InitObj_0114fe54 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7820,6 +8209,7 @@ void __cdecl FUN_00d63c80()
 }
 
 // @f3 0x00d63ce0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspensionWheelSpringSuspensionParameters.
 namespace f3m_00d63ce0 {
 struct InitObj_0114feb4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7835,6 +8225,7 @@ void __cdecl FUN_00d63ce0()
 }
 
 // @f3 0x00d63d40
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleTransmission.
 namespace f3m_00d63d40 {
 struct InitObj_0114ff14 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7850,6 +8241,7 @@ void __cdecl FUN_00d63d40()
 }
 
 // @f3 0x00d63da0
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarkPoint.
 namespace f3m_00d63da0 {
 struct InitObj_0114ff74 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7865,6 +8257,7 @@ void __cdecl FUN_00d63da0()
 }
 
 // @f3 0x00d63e30
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleVelocityDamper.
 namespace f3m_00d63e30 {
 struct InitObj_01150004 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7880,6 +8273,7 @@ void __cdecl FUN_00d63e30()
 }
 
 // @f3 0x00d63f50
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationContainer.
 namespace f3m_00d63f50 {
 struct InitObj_0115010c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7895,6 +8289,7 @@ void __cdecl FUN_00d63f50()
 }
 
 // @f3 0x00d63fc0
+// Start-up code: builds Havok's type description (hkClass) of hkAnnotationTrackAnnotation.
 namespace f3m_00d63fc0 {
 struct InitObj_0115016c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7910,6 +8305,7 @@ void __cdecl FUN_00d63fc0()
 }
 
 // @f3 0x00d63ff0
+// Start-up code: builds Havok's type description (hkClass) of hkAnnotationTrack.
 namespace f3m_00d63ff0 {
 struct InitObj_0115019c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7925,6 +8321,7 @@ void __cdecl FUN_00d63ff0()
 }
 
 // @f3 0x00d6ed20
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedFloat.
 namespace ReflectionRegistration00D6ED20 {
 struct ClassMember;
 class ReflectionClass {
@@ -7947,6 +8344,7 @@ void __cdecl FUN_00d6ed20()
 }
 
 // @f3 0x00d64be0
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnum.
 namespace f3m_00d64be0 {
 struct InitObj_01150d0c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7962,6 +8360,7 @@ void __cdecl FUN_00d64be0()
 }
 
 // @f3 0x00d6ed60
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedMatrix.
 namespace ReflectionRegistration00D6ED60 {
 struct ClassMember;
 class ReflectionClass {
@@ -7984,6 +8383,7 @@ void __cdecl FUN_00d6ed60()
 }
 
 // @f3 0x00d64c50
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamStringMapStringMap.
 namespace f3m_00d64c50 {
 struct InitObj_01150d6c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -7999,6 +8399,7 @@ void __cdecl FUN_00d64c50()
 }
 
 // @f3 0x00d6ed90
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedQuaternion.
 namespace ReflectionRegistration00D6ED90 {
 struct ClassMember;
 class ReflectionClass {
@@ -8021,6 +8422,7 @@ void __cdecl FUN_00d6ed90()
 }
 
 // @f3 0x00d6edd0
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedVector.
 namespace ReflectionRegistration00D6EDD0 {
 struct ClassMember;
 class ReflectionClass {
@@ -8043,6 +8445,7 @@ void __cdecl FUN_00d6edd0()
 }
 
 // @f3 0x00d6ee60
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedBool.
 namespace ReflectionRegistration00D6EE60 {
 struct ClassMember;
 class ReflectionClass {
@@ -8065,6 +8468,7 @@ void __cdecl FUN_00d6ee60()
 }
 
 // @f3 0x00d6eec0
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedInt.
 namespace ReflectionRegistration00D6EEC0 {
 struct ClassMember;
 class ReflectionClass {
@@ -8087,6 +8491,7 @@ void __cdecl FUN_00d6eec0()
 }
 
 // @f3 0x00d64c80
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamStringMap.
 namespace f3m_00d64c80 {
 struct InitObj_01150d9c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -8102,6 +8507,7 @@ void __cdecl FUN_00d64c80()
 }
 
 // @f3 0x00d6eef0
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedStringStringType.
 namespace ReflectionRegistration00D6EEF0 {
 struct ClassMember;
 class ReflectionClass {
@@ -8124,6 +8530,7 @@ void __cdecl FUN_00d6eef0()
 }
 
 // @f3 0x00d6ef20
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedString.
 namespace ReflectionRegistration00D6EF20 {
 struct ClassMember;
 class ReflectionClass {
@@ -8146,6 +8553,7 @@ void __cdecl FUN_00d6ef20()
 }
 
 // @f3 0x00d64cf0
+// Start-up code: builds Havok's type description (hkClass) of hkAabb.
 namespace f3m_00d64cf0 {
 struct InitObj_01150dfc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -8161,6 +8569,7 @@ void __cdecl FUN_00d64cf0()
 }
 
 // @f3 0x00d6ef50
+// Start-up code: builds Havok's type description (hkClass) of hkxCamera.
 namespace ReflectionRegistration00D6EF50 {
 struct ClassMember;
 class ReflectionClass {
@@ -8183,6 +8592,7 @@ void __cdecl FUN_00d6ef50()
 }
 
 // @f3 0x00d64d20
+// Start-up code: builds Havok's type description (hkClass) of hkContactPoint.
 namespace f3m_00d64d20 {
 struct InitObj_01150e2c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -8198,6 +8608,7 @@ void __cdecl FUN_00d64d20()
 }
 
 // @f3 0x00d6ef80
+// Start-up code: builds Havok's type description (hkClass) of hkxNodeAnnotationData.
 namespace ReflectionRegistration00D6EF80 {
 struct ClassMember;
 class ReflectionClass {
@@ -8220,6 +8631,7 @@ void __cdecl FUN_00d6ef80()
 }
 
 // @f3 0x00d67950
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSteering.
 namespace f3m_00d67950 {
 
 struct hkClass_009b08a0 {
@@ -8241,6 +8653,7 @@ void __cdecl FUN_00d67950()
 }
 
 // @f3 0x00d64d80
+// Start-up code: builds Havok's type description (hkClass) of hkMotionState.
 namespace f3m_00d64d80 {
 struct InitObj_01150e8c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -8256,6 +8669,7 @@ void __cdecl FUN_00d64d80()
 }
 
 // @f3 0x00d64db0
+// Start-up code: builds Havok's type description (hkClass) of hkSphere.
 namespace f3m_00d64db0 {
 struct InitObj_01150ebc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -8271,6 +8685,7 @@ void __cdecl FUN_00d64db0()
 }
 
 // @f3 0x00d6f190
+// Start-up code: builds Havok's type description (hkClass) of hkxMeshSection.
 namespace ReflectionRegistration00D6F190 {
 struct ClassMember;
 class ReflectionClass {
@@ -8293,6 +8708,7 @@ void __cdecl FUN_00d6f190()
 }
 
 // @f3 0x00d6f1c0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexBuffer.
 namespace ReflectionRegistration00D6F1C0 {
 struct ClassMember;
 class ReflectionClass {
@@ -8315,6 +8731,7 @@ void __cdecl FUN_00d6f1c0()
 }
 
 // @f3 0x00d64e20
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedFloat.
 namespace f3m_00d64e20 {
 struct InitObj_01150f1c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -8330,6 +8747,7 @@ void __cdecl FUN_00d64e20()
 }
 
 // @f3 0x00d6f1f0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexFormat.
 namespace ReflectionRegistration00D6F1F0 {
 struct ClassMember;
 class ReflectionClass {
@@ -8352,6 +8770,7 @@ void __cdecl FUN_00d6f1f0()
 }
 
 // @f3 0x00d64e60
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedMatrix.
 namespace f3m_00d64e60 {
 struct InitObj_01150f4c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -8367,6 +8786,7 @@ void __cdecl FUN_00d64e60()
 }
 
 // @f3 0x00d6f220
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4C1T2.
 namespace ReflectionRegistration00D6F220 {
 struct ClassMember;
 class ReflectionClass {
@@ -8389,6 +8809,7 @@ void __cdecl FUN_00d6f220()
 }
 
 // @f3 0x00d64e90
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedQuaternion.
 namespace f3m_00d64e90 {
 struct InitObj_01150f7c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -8404,6 +8825,7 @@ void __cdecl FUN_00d64e90()
 }
 
 // @f3 0x00d6f250
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4C1T2.
 namespace ReflectionRegistration00D6F250 {
 struct ClassMember;
 class ReflectionClass {
@@ -8426,6 +8848,7 @@ void __cdecl FUN_00d6f250()
 }
 
 // @f3 0x00d6f280
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4C1Q2.
 namespace ReflectionRegistration00D6F280 {
 struct ClassMember;
 class ReflectionClass {
@@ -8448,6 +8871,7 @@ void __cdecl FUN_00d6f280()
 }
 
 // @f3 0x00d6f2b0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4Q4.
 namespace ReflectionRegistration00D6F2B0 {
 struct ClassMember;
 class ReflectionClass {
@@ -8470,6 +8894,7 @@ void __cdecl FUN_00d6f2b0()
 }
 
 // @f3 0x00d6f2e0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4W4I4C1Q2.
 namespace ReflectionRegistration00D6F2E0 {
 struct ClassMember;
 class ReflectionClass {
@@ -8492,6 +8917,7 @@ void __cdecl FUN_00d6f2e0()
 }
 
 // @f3 0x00d64ed0
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedVector.
 namespace f3m_00d64ed0 {
 struct InitObj_01150fac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -8507,6 +8933,7 @@ void __cdecl FUN_00d64ed0()
 }
 
 // @f3 0x00d6f340
+// Start-up code: builds Havok's type description (hkClass) of hkxSkinBinding.
 namespace ReflectionRegistration00D6F340 {
 struct ClassMember;
 class ReflectionClass {
@@ -8529,6 +8956,7 @@ void __cdecl FUN_00d6f340()
 }
 
 // @f3 0x00d65050
+// Start-up code: builds Havok's type description (hkClass) of hkxCamera.
 namespace f3m_00d65050 {
 struct InitObj_0115112c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -8544,6 +8972,7 @@ void __cdecl FUN_00d65050()
 }
 
 // @f3 0x00d7ffe0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHeightFieldShapeClass''
 namespace f3_00d7ffe0 {
 struct Obj_0116ae24 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -8557,6 +8986,7 @@ void __cdecl FUN_00d7ffe0() {
 }
 
 // @f3 0x00d6f370
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileHeader.
 namespace ReflectionRegistration00D6F370 {
 struct ClassMember;
 class ReflectionClass {
@@ -8579,6 +9009,7 @@ void __cdecl FUN_00d6f370()
 }
 
 // @f3 0x00d7ffb0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPhantomCallbackShapeClass''
 namespace f3_00d7ffb0 {
 struct Obj_0116adf4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -8592,6 +9023,7 @@ void __cdecl FUN_00d7ffb0() {
 }
 
 // @f3 0x00d7ff20
+// Start-up code: builds Havok's type description (hkClass) of hkpShape.
 namespace f3_00d7ff20 {
 struct Obj_0116ad64 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8606,6 +9038,7 @@ void __cdecl FUN_00d7ff20() {
 }
 
 // @f3 0x00d65080
+// Start-up code: builds Havok's type description (hkClass) of hkxEnvironmentVariable.
 namespace f3m_00d65080 {
 struct InitObj_0115115c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -8621,6 +9054,7 @@ void __cdecl FUN_00d65080()
 }
 
 // @f3 0x00d7fef0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeCollectionClass''
 namespace f3_00d7fef0 {
 struct Obj_0116ad34 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8649,6 +9083,7 @@ void __cdecl FUN_00d7fe90() {
 }
 
 // @f3 0x00d7fe00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSphereRepShapeClass''
 namespace f3_00d7fe00 {
 struct Obj_0116ac64 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -8662,6 +9097,7 @@ void __cdecl FUN_00d7fe00() {
 }
 
 // @f3 0x00d650b0
+// Start-up code: builds Havok's type description (hkClass) of hkxEnvironment.
 namespace f3m_00d650b0 {
 struct InitObj_0115118c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -8677,6 +9113,7 @@ void __cdecl FUN_00d650b0()
 }
 
 // @f3 0x00d6f700
+// Start-up code: builds Havok's type description (hkClass) of hkShapeRayCastInput.
 namespace ReflectionRegistration00D6F700 {
 struct ClassMember;
 class ReflectionClass {
@@ -8699,6 +9136,7 @@ void __cdecl FUN_00d6f700()
 }
 
 // @f3 0x00d7fdd0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkWorldMemoryAvailableWatchDogClass''
 namespace f3_00d7fdd0 {
 struct Obj_0116ac34 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8713,6 +9151,7 @@ void __cdecl FUN_00d7fdd0() {
 }
 
 // @f3 0x00d7fda0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpArrayActionClass''
 namespace f3_00d7fda0 {
 struct Obj_0116ac04 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8727,6 +9166,7 @@ void __cdecl FUN_00d7fda0() {
 }
 
 // @f3 0x00d6f910
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShapeFourVectors.
 namespace ReflectionRegistration00D6F910 {
 struct ClassMember;
 class ReflectionClass {
@@ -8749,6 +9189,7 @@ void __cdecl FUN_00d6f910()
 }
 
 // @f3 0x00d650e0
+// Start-up code: builds Havok's type description (hkClass) of hkxNodeAnnotationData.
 namespace f3m_00d650e0 {
 struct InitObj_011511bc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -8764,6 +9205,7 @@ void __cdecl FUN_00d650e0()
 }
 
 // @f3 0x00d7fd70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBinaryActionClass''
 namespace f3_00d7fd70 {
 struct Obj_0116abd4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8778,6 +9220,7 @@ void __cdecl FUN_00d7fd70() {
 }
 
 // @f3 0x00d7fd40
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintChainDataClass''
 namespace f3_00d7fd40 {
 struct Obj_0116aba4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -8791,6 +9234,7 @@ void __cdecl FUN_00d7fd40() {
 }
 
 // @f3 0x00d6f9a0
+// Start-up code: builds Havok's type description (hkClass) of hkFastMeshShape.
 namespace ReflectionRegistration00D6F9A0 {
 struct ClassMember;
 class ReflectionClass {
@@ -8813,6 +9257,7 @@ void __cdecl FUN_00d6f9a0()
 }
 
 // @f3 0x00d7fd10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintDataClass''
 namespace f3_00d7fd10 {
 struct Obj_0116ab74 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8828,6 +9273,7 @@ void __cdecl FUN_00d7fd10() {
 }
 
 // @f3 0x00d65110
+// Start-up code: builds Havok's type description (hkClass) of hkxNode.
 namespace f3m_00d65110 {
 struct InitObj_011511ec {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -8843,6 +9289,7 @@ void __cdecl FUN_00d65110()
 }
 
 // @f3 0x00d7fce0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintMotorClass''
 namespace f3_00d7fce0 {
 struct Obj_0116ab44 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8858,6 +9305,7 @@ void __cdecl FUN_00d7fce0() {
 }
 
 // @f3 0x00d6f9d0
+// Start-up code: builds Havok's type description (hkClass) of hkHeightFieldShape.
 namespace ReflectionRegistration00D6F9D0 {
 struct ClassMember;
 class ReflectionClass {
@@ -8880,6 +9328,7 @@ void __cdecl FUN_00d6f9d0()
 }
 
 // @f3 0x00d7fca0
+// Start-up code: builds Havok's type description (hkClass) of hkpEntityDeactivator.
 namespace f3_00d7fca0 {
 struct Obj_0116ab14 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -8893,6 +9342,7 @@ void __cdecl FUN_00d7fca0() {
 }
 
 // @f3 0x00d7fc70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLimitedForceConstraintMotorClass''
 namespace f3_00d7fc70 {
 struct Obj_0116aae4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8907,6 +9357,7 @@ void __cdecl FUN_00d7fc70() {
 }
 
 // @f3 0x00d65180
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterialTextureStage.
 namespace f3m_00d65180 {
 struct InitObj_0115124c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -8922,6 +9373,7 @@ void __cdecl FUN_00d65180()
 }
 
 // @f3 0x00d6fa00
+// Start-up code: builds Havok's type description (hkClass) of hkListShapeChildInfo.
 namespace ReflectionRegistration00D6FA00 {
 struct ClassMember;
 class ReflectionClass {
@@ -8944,6 +9396,7 @@ void __cdecl FUN_00d6fa00()
 }
 
 // @f3 0x00d7fbf0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpParametricCurveClass''
 namespace f3_00d7fbf0 {
 struct Obj_0116aa84 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -8957,6 +9410,7 @@ void __cdecl FUN_00d7fbf0() {
 }
 
 // @f3 0x00d7b100
+// Start-up code: builds Havok's type description (hkClass) of hkxCamera.
 namespace f3m_00d7b100 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* parent, int size, const void* interfaces,
@@ -8989,6 +9443,7 @@ void __cdecl FUN_00d7fbc0() {
 }
 
 // @f3 0x00d6fa60
+// Start-up code: builds Havok's type description (hkClass) of hkMeshMaterial.
 namespace ReflectionRegistration00D6FA60 {
 struct ClassMember;
 class ReflectionClass {
@@ -9011,6 +9466,7 @@ void __cdecl FUN_00d6fa60()
 }
 
 // @f3 0x00d7fb90
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapePhantomClass''
 namespace f3_00d7fb90 {
 struct Obj_0116aa24 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9025,6 +9481,7 @@ void __cdecl FUN_00d7fb90() {
 }
 
 // @f3 0x00d65220
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureFile.
 namespace f3m_00d65220 {
 struct InitObj_011512dc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -9040,6 +9497,7 @@ void __cdecl FUN_00d65220()
 }
 
 // @f3 0x00d7fb60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpUnaryActionClass''
 namespace f3_00d7fb60 {
 struct Obj_0116a9f4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9054,6 +9512,7 @@ void __cdecl FUN_00d7fb60() {
 }
 
 // @f3 0x00d6faa0
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShapeSubpart.
 namespace ReflectionRegistration00D6FAA0 {
 struct ClassMember;
 class ReflectionClass {
@@ -9076,6 +9535,7 @@ void __cdecl FUN_00d6faa0()
 }
 
 // @f3 0x00d7faf0
+// Start-up code: builds Havok's type description (hkClass) of hkClass.
 namespace f3_00d7faf0 {
 struct Obj_0116a994 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9090,6 +9550,7 @@ void __cdecl FUN_00d7faf0() {
 }
 
 // @f3 0x00d7fab0
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnum.
 namespace f3_00d7fab0 {
 struct Obj_0116a964 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9104,6 +9565,7 @@ void __cdecl FUN_00d7fab0() {
 }
 
 // @f3 0x00d6fb30
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShapeRay.
 namespace ReflectionRegistration00D6FB30 {
 struct ClassMember;
 class ReflectionClass {
@@ -9126,6 +9588,7 @@ void __cdecl FUN_00d6fb30()
 }
 
 // @f3 0x00d7fa40
+// Start-up code: builds Havok's type description (hkClass) of hkpCdBody.
 namespace f3_00d7fa40 {
 struct Obj_0116a904 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9139,6 +9602,7 @@ void __cdecl FUN_00d7fa40() {
 }
 
 // @f3 0x00d7fa10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollidableClass''
 namespace f3_00d7fa10 {
 struct Obj_0116a8d4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9154,6 +9618,7 @@ void __cdecl FUN_00d7fa10() {
 }
 
 // @f3 0x00d6fbc0
+// Start-up code: builds Havok's type description (hkClass) of hkPhantomCallbackShape.
 namespace ReflectionRegistration00D6FBC0 {
 struct ClassMember;
 class ReflectionClass {
@@ -9176,6 +9641,7 @@ void __cdecl FUN_00d6fbc0()
 }
 
 // @f3 0x00d7f9e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollidableBoundingVolumeDataClass''
 namespace f3_00d7f9e0 {
 struct Obj_0116a8a4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9189,6 +9655,7 @@ void __cdecl FUN_00d7f9e0() {
 }
 
 // @f3 0x00d65250
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureInplace.
 namespace f3m_00d65250 {
 struct InitObj_0115130c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -9218,6 +9685,7 @@ void __cdecl FUN_00d7f9b0() {
 }
 
 // @f3 0x00d6fc50
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShapeTriangle.
 namespace ReflectionRegistration00D6FC50 {
 struct ClassMember;
 class ReflectionClass {
@@ -9240,6 +9708,7 @@ void __cdecl FUN_00d6fc50()
 }
 
 // @f3 0x00d7f950
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConvexVerticesShapeFourVectorsClass''
 namespace f3_00d7f950 {
 struct Obj_0116a834 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9267,6 +9736,7 @@ void __cdecl FUN_00d7f920() {
 }
 
 // @f3 0x00d652c0
+// Start-up code: builds Havok's type description (hkClass) of hkxMesh.
 namespace f3m_00d652c0 {
 struct InitObj_0115136c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -9296,6 +9766,7 @@ void __cdecl FUN_00d7f8c0() {
 }
 
 // @f3 0x00d70ec0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintDataConstraintBasisB.
 namespace ReflectionRegistration00D70EC0 {
 struct ClassMember;
 class ReflectionClass {
@@ -9318,6 +9789,7 @@ void __cdecl FUN_00d70ec0()
 }
 
 // @f3 0x00d7f890
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMeshMaterialClass''
 namespace f3_00d7f890 {
 struct Obj_0116a794 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9345,6 +9817,7 @@ void __cdecl FUN_00d7f860() {
 }
 
 // @f3 0x00d652f0
+// Start-up code: builds Havok's type description (hkClass) of hkxMeshSection.
 namespace f3m_00d652f0 {
 struct InitObj_0115139c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -9360,6 +9833,7 @@ void __cdecl FUN_00d652f0()
 }
 
 // @f3 0x00d70f20
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollLimitsDataConstraintBasisA.
 namespace ReflectionRegistration00D70F20 {
 struct ClassMember;
 class ReflectionClass {
@@ -9382,6 +9856,7 @@ void __cdecl FUN_00d70f20()
 }
 
 // @f3 0x00d7f800
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMultiRayShapeRayClass''
 namespace f3_00d7f800 {
 struct Obj_0116a724 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9395,6 +9870,7 @@ void __cdecl FUN_00d7f800() {
 }
 
 // @f3 0x00d7f7d0
+// Start-up code: builds Havok's type description (hkClass) of hkpShapeRayCastInput.
 namespace f3_00d7f7d0 {
 struct Obj_0116a6f4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9408,6 +9884,7 @@ void __cdecl FUN_00d7f7d0() {
 }
 
 // @f3 0x00d70f50
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollLimitsDataConstraintBasisB.
 namespace ReflectionRegistration00D70F50 {
 struct ClassMember;
 class ReflectionClass {
@@ -9445,6 +9922,7 @@ void __cdecl FUN_00d7f7a0() {
 }
 
 // @f3 0x00d65380
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4C1T2.
 namespace f3m_00d65380 {
 struct InitObj_0115142c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -9460,6 +9938,7 @@ void __cdecl FUN_00d65380()
 }
 
 // @f3 0x00d7f730
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleMeshShapeTriangleClass''
 namespace f3_00d7f730 {
 struct Obj_0116a684 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9473,6 +9952,7 @@ void __cdecl FUN_00d7f730() {
 }
 
 // @f3 0x00d710a0
+// Start-up code: builds Havok's type description (hkClass) of hkCharacterProxyCinfo.
 namespace ReflectionRegistration00D710A0 {
 struct ClassMember;
 class ReflectionClass {
@@ -9510,6 +9990,7 @@ void __cdecl FUN_00d7f700() {
 }
 
 // @f3 0x00d653b0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4C1T2.
 namespace f3m_00d653b0 {
 struct InitObj_0115145c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -9525,6 +10006,7 @@ void __cdecl FUN_00d653b0()
 }
 
 // @f3 0x00d7f6d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWeldingUtilityClass''
 namespace f3_00d7f6d0 {
 struct Obj_0116a624 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -9538,6 +10020,7 @@ void __cdecl FUN_00d7f6d0() {
 }
 
 // @f3 0x00d71160
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilterCollisionPair.
 namespace ReflectionRegistration00D71160 {
 struct ClassMember;
 class ReflectionClass {
@@ -9574,6 +10057,7 @@ void __cdecl FUN_00d7f6a0() {
 }
 
 // @f3 0x00d7f640
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBallAndSocketConstraintDataAtomsClass''
 namespace f3_00d7f640 {
 struct Obj_0116a5b4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9587,6 +10071,7 @@ void __cdecl FUN_00d7f640() {
 }
 
 // @f3 0x00d653e0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4C1Q2.
 namespace f3m_00d653e0 {
 struct InitObj_0115148c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -9602,6 +10087,7 @@ void __cdecl FUN_00d653e0()
 }
 
 // @f3 0x00d711c0
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainMapperTarget.
 namespace ReflectionRegistration00D711C0 {
 struct ClassMember;
 class ReflectionClass {
@@ -9652,6 +10138,7 @@ void __cdecl FUN_00d7f5b0() {
 }
 
 // @f3 0x00d711f0
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainMapperLinkInfo.
 namespace ReflectionRegistration00D711F0 {
 struct ClassMember;
 class ReflectionClass {
@@ -9674,6 +10161,7 @@ void __cdecl FUN_00d711f0()
 }
 
 // @f3 0x00d7f580
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpGenericConstraintDataSchemeClass''
 namespace f3_00d7f580 {
 struct Obj_0116a514 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9687,6 +10175,7 @@ void __cdecl FUN_00d7f580() {
 }
 
 // @f3 0x00d65410
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4Q4.
 namespace f3m_00d65410 {
 struct InitObj_011514bc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -9716,6 +10205,7 @@ void __cdecl FUN_00d7f520() {
 }
 
 // @f3 0x00d71280
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBodyDisplayBinding.
 namespace ReflectionRegistration00D71280 {
 struct ClassMember;
 class ReflectionClass {
@@ -9752,6 +10242,7 @@ void __cdecl FUN_00d7f490() {
 }
 
 // @f3 0x00d7f430
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHingeLimitsDataAtomsClass''
 namespace f3_00d7f430 {
 struct Obj_0116a404 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9766,6 +10257,7 @@ void __cdecl FUN_00d7f430() {
 }
 
 // @f3 0x00d654a0
+// Start-up code: builds Havok's type description (hkClass) of hkxSkinBinding.
 namespace f3m_00d654a0 {
 struct InitObj_0115154c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -9781,6 +10273,7 @@ void __cdecl FUN_00d654a0()
 }
 
 // @f3 0x00d712b0
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsSystemDisplayBinding.
 namespace ReflectionRegistration00D712B0 {
 struct ClassMember;
 class ReflectionClass {
@@ -9817,6 +10310,7 @@ void __cdecl FUN_00d7f400() {
 }
 
 // @f3 0x00d7f3a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLimitedHingeConstraintDataAtomsClass''
 namespace f3_00d7f3a0 {
 struct Obj_0116a394 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9831,6 +10325,7 @@ void __cdecl FUN_00d7f3a0() {
 }
 
 // @f3 0x00d712e0
+// Start-up code: builds Havok's type description (hkClass) of hkDisplayBindingData.
 namespace ReflectionRegistration00D712E0 {
 struct ClassMember;
 class ReflectionClass {
@@ -9853,6 +10348,7 @@ void __cdecl FUN_00d712e0()
 }
 
 // @f3 0x00d7f370
+// Start-up code: builds Havok's type description (hkClass) of hkpMaterial.
 namespace f3_00d7f370 {
 struct Obj_0116a364 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9881,6 +10377,7 @@ void __cdecl FUN_00d7f330() {
 }
 
 // @f3 0x00d7f2d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPointToPlaneConstraintDataAtomsClass''
 namespace f3_00d7f2d0 {
 struct Obj_0116a2f4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -9923,6 +10420,7 @@ void __cdecl FUN_00d7f240() {
 }
 
 // @f3 0x00d654d0
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileHeader.
 namespace f3m_00d654d0 {
 struct InitObj_0115157c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -9938,6 +10436,7 @@ void __cdecl FUN_00d654d0()
 }
 
 // @f3 0x00d71d70
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperDataChainMapping.
 namespace ReflectionRegistration00D71D70 {
 struct ClassMember;
 class ReflectionClass {
@@ -9974,6 +10473,7 @@ void __cdecl FUN_00d7f210() {
 }
 
 // @f3 0x00d71da0
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperData.
 namespace ReflectionRegistration00D71DA0 {
 struct ClassMember;
 class ReflectionClass {
@@ -9996,6 +10496,7 @@ void __cdecl FUN_00d71da0()
 }
 
 // @f3 0x00d65500
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileSectionHeader.
 namespace f3m_00d65500 {
 struct InitObj_011515ac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10011,6 +10512,7 @@ void __cdecl FUN_00d65500()
 }
 
 // @f3 0x00d71dd0
+// Start-up code: builds Havok's type description (hkClass) of hkAnimatedReferenceFrame.
 namespace ReflectionRegistration00D71DD0 {
 struct ClassMember;
 class ReflectionClass {
@@ -10033,6 +10535,7 @@ void __cdecl FUN_00d71dd0()
 }
 
 // @f3 0x00d65530
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainerNamedVariant.
 namespace f3m_00d65530 {
 struct InitObj_011515dc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10048,6 +10551,7 @@ void __cdecl FUN_00d65530()
 }
 
 // @f3 0x00d71e30
+// Start-up code: builds Havok's type description (hkClass) of hkBone.
 namespace ReflectionRegistration00D71E30 {
 struct ClassMember;
 class ReflectionClass {
@@ -10070,6 +10574,7 @@ void __cdecl FUN_00d71e30()
 }
 
 // @f3 0x00d71e60
+// Start-up code: builds Havok's type description (hkClass) of hkBoneAttachment.
 namespace ReflectionRegistration00D71E60 {
 struct ClassMember;
 class ReflectionClass {
@@ -10092,6 +10597,7 @@ void __cdecl FUN_00d71e60()
 }
 
 // @f3 0x00d7f1b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPrismaticConstraintDataAtomsClass''
 namespace f3_00d7f1b0 {
 struct Obj_0116a214 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -10106,6 +10612,7 @@ void __cdecl FUN_00d7f1b0() {
 }
 
 // @f3 0x00d65560
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainer.
 namespace f3m_00d65560 {
 struct InitObj_0115160c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10121,6 +10628,7 @@ void __cdecl FUN_00d65560()
 }
 
 // @f3 0x00d71e90
+// Start-up code: builds Havok's type description (hkClass) of hkSkeleton.
 namespace ReflectionRegistration00D71E90 {
 struct ClassMember;
 class ReflectionClass {
@@ -10143,6 +10651,7 @@ void __cdecl FUN_00d71e90()
 }
 
 // @f3 0x00d71f50
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnumItem.
 namespace ReflectionRegistration00D71F50 {
 struct ClassMember;
 class ReflectionClass {
@@ -10165,6 +10674,7 @@ void __cdecl FUN_00d71f50()
 }
 
 // @f3 0x00d65590
+// Start-up code: builds Havok's type description (hkClass) of hkVersioningExceptionsArrayVersioningException.
 namespace f3m_00d65590 {
 struct InitObj_0115163c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10180,6 +10690,7 @@ void __cdecl FUN_00d65590()
 }
 
 // @f3 0x00d71f80
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnum.
 namespace ReflectionRegistration00D71F80 {
 struct ClassMember;
 class ReflectionClass {
@@ -10202,6 +10713,7 @@ void __cdecl FUN_00d71f80()
 }
 
 // @f3 0x00d65710
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilter.
 namespace f3m_00d65710 {
 struct InitObj_011517bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -10217,6 +10729,7 @@ void __cdecl FUN_00d65710()
 }
 
 // @f3 0x00d71ff0
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamStringMapStringMap.
 namespace ReflectionRegistration00D71FF0 {
 struct ClassMember;
 class ReflectionClass {
@@ -10239,6 +10752,7 @@ void __cdecl FUN_00d71ff0()
 }
 
 // @f3 0x00d72020
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamStringMap.
 namespace ReflectionRegistration00D72020 {
 struct ClassMember;
 class ReflectionClass {
@@ -10261,6 +10775,7 @@ void __cdecl FUN_00d72020()
 }
 
 // @f3 0x00d657d0
+// Start-up code: builds Havok's type description (hkClass) of hkNullCollisionFilter.
 namespace f3m_00d657d0 {
 struct InitObj_0115187c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -10276,6 +10791,7 @@ void __cdecl FUN_00d657d0()
 }
 
 // @f3 0x00d658c0
+// Start-up code: builds Havok's type description (hkClass) of hkShapeRayCastInput.
 namespace f3m_00d658c0 {
 struct InitObj_0115196c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10291,6 +10807,7 @@ void __cdecl FUN_00d658c0()
 }
 
 // @f3 0x00d721c0
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedFloat.
 namespace ReflectionRegistration00D721C0 {
 struct ClassMember;
 class ReflectionClass {
@@ -10313,6 +10830,7 @@ void __cdecl FUN_00d721c0()
 }
 
 // @f3 0x00d72200
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedMatrix.
 namespace ReflectionRegistration00D72200 {
 struct ClassMember;
 class ReflectionClass {
@@ -10335,6 +10853,7 @@ void __cdecl FUN_00d72200()
 }
 
 // @f3 0x00d72230
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedQuaternion.
 namespace ReflectionRegistration00D72230 {
 struct ClassMember;
 class ReflectionClass {
@@ -10357,6 +10876,7 @@ void __cdecl FUN_00d72230()
 }
 
 // @f3 0x00d72270
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedVector.
 namespace ReflectionRegistration00D72270 {
 struct ClassMember;
 class ReflectionClass {
@@ -10379,6 +10899,7 @@ void __cdecl FUN_00d72270()
 }
 
 // @f3 0x00d65ad0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShapeFourVectors.
 namespace f3m_00d65ad0 {
 struct InitObj_01151b7c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10394,6 +10915,7 @@ void __cdecl FUN_00d65ad0()
 }
 
 // @f3 0x00d65b60
+// Start-up code: builds Havok's type description (hkClass) of hkFastMeshShape.
 namespace f3m_00d65b60 {
 struct InitObj_01151c0c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -10409,6 +10931,7 @@ void __cdecl FUN_00d65b60()
 }
 
 // @f3 0x00d65b90
+// Start-up code: builds Havok's type description (hkClass) of hkHeightFieldShape.
 namespace f3m_00d65b90 {
 struct InitObj_01151c3c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -10424,6 +10947,7 @@ void __cdecl FUN_00d65b90()
 }
 
 // @f3 0x00d65bc0
+// Start-up code: builds Havok's type description (hkClass) of hkListShapeChildInfo.
 namespace f3m_00d65bc0 {
 struct InitObj_01151c6c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10439,6 +10963,7 @@ void __cdecl FUN_00d65bc0()
 }
 
 // @f3 0x00d65cf0
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShapeRay.
 namespace f3m_00d65cf0 {
 struct InitObj_01151d8c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10454,6 +10979,7 @@ void __cdecl FUN_00d65cf0()
 }
 
 // @f3 0x00d72780
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4W4I4C1Q2.
 namespace ReflectionRegistration00D72780 {
 struct ClassMember;
 class ReflectionClass {
@@ -10476,6 +11002,7 @@ void __cdecl FUN_00d72780()
 }
 
 // @f3 0x00d65d80
+// Start-up code: builds Havok's type description (hkClass) of hkPhantomCallbackShape.
 namespace f3m_00d65d80 {
 struct InitObj_01151e1c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -10491,6 +11018,7 @@ void __cdecl FUN_00d65d80()
 }
 
 // @f3 0x00d727e0
+// Start-up code: builds Havok's type description (hkClass) of hkxSkinBinding.
 namespace ReflectionRegistration00D727E0 {
 struct ClassMember;
 class ReflectionClass {
@@ -10513,6 +11041,7 @@ void __cdecl FUN_00d727e0()
 }
 
 // @f3 0x00d65e10
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShapeTriangle.
 namespace f3m_00d65e10 {
 struct InitObj_01151eac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10528,6 +11057,7 @@ void __cdecl FUN_00d65e10()
 }
 
 // @f3 0x00d65e70
+// Start-up code: builds Havok's type description (hkClass) of hkSphereShape.
 namespace f3m_00d65e70 {
 struct InitObj_01151f0c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -10543,6 +11073,7 @@ void __cdecl FUN_00d65e70()
 }
 
 // @f3 0x00d65ea0
+// Start-up code: builds Havok's type description (hkClass) of hkSphereRepShape.
 namespace f3m_00d65ea0 {
 struct InitObj_01151f3c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -10558,6 +11089,7 @@ void __cdecl FUN_00d65ea0()
 }
 
 // @f3 0x00d66150
+// Start-up code: builds Havok's type description (hkClass) of hkProperty.
 namespace f3m_00d66150 {
 struct InitObj_011521dc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10573,6 +11105,7 @@ void __cdecl FUN_00d66150()
 }
 
 // @f3 0x00d661b0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInfo.
 namespace f3m_00d661b0 {
 struct InitObj_0115223c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10588,6 +11121,7 @@ void __cdecl FUN_00d661b0()
 }
 
 // @f3 0x00d66280
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintDataConstraintBasisA.
 namespace f3m_00d66280 {
 struct InitObj_011522fc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10603,6 +11137,7 @@ void __cdecl FUN_00d66280()
 }
 
 // @f3 0x00d662b0
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintDataConstraintBasisB.
 namespace f3m_00d662b0 {
 struct InitObj_0115232c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10618,6 +11153,7 @@ void __cdecl FUN_00d662b0()
 }
 
 // @f3 0x00d66310
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintDataConstraintBasisA.
 namespace f3m_00d66310 {
 struct InitObj_0115238c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10633,6 +11169,7 @@ void __cdecl FUN_00d66310()
 }
 
 // @f3 0x00d66340
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintDataConstraintBasisB.
 namespace f3m_00d66340 {
 struct InitObj_011523bc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10648,6 +11185,7 @@ void __cdecl FUN_00d66340()
 }
 
 // @f3 0x00d75930
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterialTextureStage.
 namespace f3m_00d75930 {
 struct Registry {
     void FUN_009b08a0(const void* name, const void* a, int b, int c, int d, const void* e,
@@ -10663,6 +11201,7 @@ void __cdecl FUN_00d75930()
 }
 
 // @f3 0x00d663d0
+// Start-up code: builds Havok's type description (hkClass) of hkParametricCurve.
 namespace f3m_00d663d0 {
 struct InitObj_0115244c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -10678,6 +11217,7 @@ void __cdecl FUN_00d663d0()
 }
 
 // @f3 0x00d664a0
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintDataConstraintBasisA.
 namespace f3m_00d664a0 {
 struct InitObj_0115250c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10693,6 +11233,7 @@ void __cdecl FUN_00d664a0()
 }
 
 // @f3 0x00d664d0
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintDataConstraintBasisB.
 namespace f3m_00d664d0 {
 struct InitObj_0115253c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10708,6 +11249,7 @@ void __cdecl FUN_00d664d0()
 }
 
 // @f3 0x00d66560
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintDataConstraintBasisA.
 namespace f3m_00d66560 {
 struct InitObj_011525cc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10723,6 +11265,7 @@ void __cdecl FUN_00d66560()
 }
 
 // @f3 0x00d66590
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintDataConstraintBasisB.
 namespace f3m_00d66590 {
 struct InitObj_011525fc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10738,6 +11281,7 @@ void __cdecl FUN_00d66590()
 }
 
 // @f3 0x00d66620
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainData.
 namespace f3m_00d66620 {
 struct InitObj_0115268c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -10753,6 +11297,7 @@ void __cdecl FUN_00d66620()
 }
 
 // @f3 0x00d666b0
+// Start-up code: builds Havok's type description (hkClass) of hkBallSocketChainDataConstraintInfo.
 namespace f3m_00d666b0 {
 struct InitObj_0115271c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10768,6 +11313,7 @@ void __cdecl FUN_00d666b0()
 }
 
 // @f3 0x00d66710
+// Start-up code: builds Havok's type description (hkClass) of hkHingeLimitsDataConstraintBasisA.
 namespace f3m_00d66710 {
 struct InitObj_0115277c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10783,6 +11329,7 @@ void __cdecl FUN_00d66710()
 }
 
 // @f3 0x00d667a0
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainDataConstraintInfo.
 namespace f3m_00d667a0 {
 struct InitObj_0115280c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10798,6 +11345,7 @@ void __cdecl FUN_00d667a0()
 }
 
 // @f3 0x00d66800
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringChainDataConstraintInfo.
 namespace f3m_00d66800 {
 struct InitObj_0115286c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10813,6 +11361,7 @@ void __cdecl FUN_00d66800()
 }
 
 // @f3 0x00d66890
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintDataScheme.
 namespace f3m_00d66890 {
 struct InitObj_011528fc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10828,6 +11377,7 @@ void __cdecl FUN_00d66890()
 }
 
 // @f3 0x00d66a40
+// Start-up code: builds Havok's type description (hkClass) of hkEntityDeactivator.
 namespace f3m_00d66a40 {
 struct InitObj_01152aac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -10843,6 +11393,7 @@ void __cdecl FUN_00d66a40()
 }
 
 // @f3 0x00d66aa0
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBody.
 namespace f3m_00d66aa0 {
 struct InitObj_01152b0c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -10858,6 +11409,7 @@ void __cdecl FUN_00d66aa0()
 }
 
 // @f3 0x00d66b00
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivatorSample.
 namespace f3m_00d66b00 {
 struct InitObj_01152b6c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10873,6 +11425,7 @@ void __cdecl FUN_00d66b00()
 }
 
 // @f3 0x00d66bc0
+// Start-up code: builds Havok's type description (hkClass) of hkFixedRigidMotion.
 namespace f3m_00d66bc0 {
 struct InitObj_01152c2c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -10888,6 +11441,7 @@ void __cdecl FUN_00d66bc0()
 }
 
 // @f3 0x00d66c50
+// Start-up code: builds Havok's type description (hkClass) of hkSphereMotion.
 namespace f3m_00d66c50 {
 struct InitObj_01152cbc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -10903,6 +11457,7 @@ void __cdecl FUN_00d66c50()
 }
 
 // @f3 0x00d66c80
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedBoxMotion.
 namespace f3m_00d66c80 {
 struct InitObj_01152cec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -10918,6 +11473,7 @@ void __cdecl FUN_00d66c80()
 }
 
 // @f3 0x00d66cb0
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedSphereMotion.
 namespace f3m_00d66cb0 {
 struct InitObj_01152d1c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -10933,6 +11489,7 @@ void __cdecl FUN_00d66cb0()
 }
 
 // @f3 0x00d66ce0
+// Start-up code: builds Havok's type description (hkClass) of hkThinBoxMotion.
 namespace f3m_00d66ce0 {
 struct InitObj_01152d4c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -10948,6 +11505,7 @@ void __cdecl FUN_00d66ce0()
 }
 
 // @f3 0x00d66f60
+// Start-up code: builds Havok's type description (hkClass) of hkBroadPhaseHandle.
 namespace f3m_00d66f60 {
 struct InitObj_01152f8c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10963,6 +11521,7 @@ void __cdecl FUN_00d66f60()
 }
 
 // @f3 0x00d66fc0
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCodeCodeInfo.
 namespace f3m_00d66fc0 {
 struct InitObj_01152fec {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10978,6 +11537,7 @@ void __cdecl FUN_00d66fc0()
 }
 
 // @f3 0x00d67050
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintDataConstraintBasisA.
 namespace f3m_00d67050 {
 struct InitObj_0115307c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -10993,6 +11553,7 @@ void __cdecl FUN_00d67050()
 }
 
 // @f3 0x00d67080
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintDataConstraintBasisB.
 namespace f3m_00d67080 {
 struct InitObj_011530ac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11008,6 +11569,7 @@ void __cdecl FUN_00d67080()
 }
 
 // @f3 0x00d670e0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollLimitsDataConstraintBasisA.
 namespace f3m_00d670e0 {
 struct InitObj_0115310c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11023,6 +11585,7 @@ void __cdecl FUN_00d670e0()
 }
 
 // @f3 0x00d67260
+// Start-up code: builds Havok's type description (hkClass) of hkCharacterProxyCinfo.
 namespace f3m_00d67260 {
 struct InitObj_0115328c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11038,6 +11601,7 @@ void __cdecl FUN_00d67260()
 }
 
 // @f3 0x00d67320
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilterCollisionPair.
 namespace f3m_00d67320 {
 struct InitObj_0115334c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11053,6 +11617,7 @@ void __cdecl FUN_00d67320()
 }
 
 // @f3 0x00d67380
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainMapperTarget.
 namespace f3m_00d67380 {
 struct InitObj_011533ac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11068,6 +11633,7 @@ void __cdecl FUN_00d67380()
 }
 
 // @f3 0x00d673b0
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainMapperLinkInfo.
 namespace f3m_00d673b0 {
 struct InitObj_011533dc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11083,6 +11649,7 @@ void __cdecl FUN_00d673b0()
 }
 
 // @f3 0x00d67440
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBodyDisplayBinding.
 namespace f3m_00d67440 {
 struct InitObj_0115346c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11098,6 +11665,7 @@ void __cdecl FUN_00d67440()
 }
 
 // @f3 0x00d67470
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsSystemDisplayBinding.
 namespace f3m_00d67470 {
 struct InitObj_0115349c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11113,6 +11681,7 @@ void __cdecl FUN_00d67470()
 }
 
 // @f3 0x00d674a0
+// Start-up code: builds Havok's type description (hkClass) of hkDisplayBindingData.
 namespace f3m_00d674a0 {
 struct InitObj_011534cc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11128,6 +11697,7 @@ void __cdecl FUN_00d674a0()
 }
 
 // @f3 0x00d675c0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDataWheelComponentParams.
 namespace f3m_00d675c0 {
 struct InitObj_011535ec {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11143,6 +11713,7 @@ void __cdecl FUN_00d675c0()
 }
 
 // @f3 0x00d67620
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstanceWheelInfo.
 namespace f3m_00d67620 {
 struct InitObj_0115364c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11158,6 +11729,7 @@ void __cdecl FUN_00d67620()
 }
 
 // @f3 0x00d67680
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleAerodynamics.
 namespace f3m_00d67680 {
 struct InitObj_011536ac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -11173,6 +11745,7 @@ void __cdecl FUN_00d67680()
 }
 
 // @f3 0x00d676e0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleBrake.
 namespace f3m_00d676e0 {
 struct InitObj_0115370c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -11188,6 +11761,7 @@ void __cdecl FUN_00d676e0()
 }
 
 // @f3 0x00d67710
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrakeWheelBrakingProperties.
 namespace f3m_00d67710 {
 struct InitObj_0115373c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11203,6 +11777,7 @@ void __cdecl FUN_00d67710()
 }
 
 // @f3 0x00d67770
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputStatus.
 namespace f3m_00d67770 {
 struct InitObj_0115379c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -11218,6 +11793,7 @@ void __cdecl FUN_00d67770()
 }
 
 // @f3 0x00d67830
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleEngine.
 namespace f3m_00d67830 {
 struct InitObj_0115385c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -11233,6 +11809,7 @@ void __cdecl FUN_00d67830()
 }
 
 // @f3 0x00d67890
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescriptionAxisDescription.
 namespace f3m_00d67890 {
 struct InitObj_011538bc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11248,6 +11825,7 @@ void __cdecl FUN_00d67890()
 }
 
 // @f3 0x00d678c0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescription.
 namespace f3m_00d678c0 {
 struct InitObj_011538ec {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11263,6 +11841,7 @@ void __cdecl FUN_00d678c0()
 }
 
 // @f3 0x00d678f0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatusAxisStatus.
 namespace f3m_00d678f0 {
 struct InitObj_0115391c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11278,6 +11857,7 @@ void __cdecl FUN_00d678f0()
 }
 
 // @f3 0x00d67920
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatus.
 namespace f3m_00d67920 {
 struct InitObj_0115394c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11293,6 +11873,7 @@ void __cdecl FUN_00d67920()
 }
 
 // @f3 0x00d679b0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspensionSuspensionWheelParameters.
 namespace f3m_00d679b0 {
 struct InitObj_011539dc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11308,6 +11889,7 @@ void __cdecl FUN_00d679b0()
 }
 
 // @f3 0x00d67a10
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspensionWheelSpringSuspensionParameters.
 namespace f3m_00d67a10 {
 struct InitObj_01153a3c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11323,6 +11905,7 @@ void __cdecl FUN_00d67a10()
 }
 
 // @f3 0x00d67a70
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleTransmission.
 namespace f3m_00d67a70 {
 struct InitObj_01153a9c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -11338,6 +11921,7 @@ void __cdecl FUN_00d67a70()
 }
 
 // @f3 0x00d67ad0
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarkPoint.
 namespace f3m_00d67ad0 {
 struct InitObj_01153afc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11353,6 +11937,7 @@ void __cdecl FUN_00d67ad0()
 }
 
 // @f3 0x00d67b60
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleVelocityDamper.
 namespace f3m_00d67b60 {
 struct InitObj_01153b8c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -11368,6 +11953,7 @@ void __cdecl FUN_00d67b60()
 }
 
 // @f3 0x00d67c80
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationContainer.
 namespace f3m_00d67c80 {
 struct InitObj_01153c94 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11383,6 +11969,7 @@ void __cdecl FUN_00d67c80()
 }
 
 // @f3 0x00d6c560
+// Start-up code: builds Havok's type description (hkClass) of hkListShape.
 namespace f3m_00d6c560 {
 
 struct Registrar {
@@ -11395,6 +11982,7 @@ void __cdecl FUN_00d6c560() {
 }   // namespace f3m_00d6c560
 
 // @f3 0x00d67cf0
+// Start-up code: builds Havok's type description (hkClass) of hkAnnotationTrackAnnotation.
 namespace f3m_00d67cf0 {
 struct InitObj_01153cf4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11410,6 +11998,7 @@ void __cdecl FUN_00d67cf0()
 }
 
 // @f3 0x00d67d20
+// Start-up code: builds Havok's type description (hkClass) of hkAnnotationTrack.
 namespace f3m_00d67d20 {
 struct InitObj_01153d24 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11425,6 +12014,7 @@ void __cdecl FUN_00d67d20()
 }
 
 // @f3 0x00d633e0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollLimitsDataAtoms.
 namespace f3m_00d633e0 {
 struct Ctor {
     void FUN_009b08a0(const char* a, const void* b, int c, int d, int e, const void* f, int g, const void* h, int i, int j, int k, int l);
@@ -11440,6 +12030,7 @@ void __cdecl FUN_00d633e0()
 }
 
 // @f3 0x00d67d80
+// Start-up code: builds Havok's type description (hkClass) of hkDeltaCompressedSkeletalAnimationQuantizationFormat.
 namespace f3m_00d67d80 {
 struct InitObj_01153d84 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11455,6 +12046,7 @@ void __cdecl FUN_00d67d80()
 }
 
 // @f3 0x00d67e10
+// Start-up code: builds Havok's type description (hkClass) of hkWaveletSkeletalAnimationQuantizationFormat.
 namespace f3m_00d67e10 {
 struct InitObj_01153e14 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11470,6 +12062,7 @@ void __cdecl FUN_00d67e10()
 }
 
 // @f3 0x00d67e70
+// Start-up code: builds Havok's type description (hkClass) of hkMeshBindingMapping.
 namespace f3m_00d67e70 {
 struct InitObj_01153e74 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11485,6 +12078,7 @@ void __cdecl FUN_00d67e70()
 }
 
 // @f3 0x00d67ea0
+// Start-up code: builds Havok's type description (hkClass) of hkMeshBinding.
 namespace f3m_00d67ea0 {
 struct InitObj_01153ea4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11500,6 +12094,7 @@ void __cdecl FUN_00d67ea0()
 }
 
 // @f3 0x00d67f00
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperDataSimpleMapping.
 namespace f3m_00d67f00 {
 struct InitObj_01153f04 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11515,6 +12110,7 @@ void __cdecl FUN_00d67f00()
 }
 
 // @f3 0x00d67f30
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperDataChainMapping.
 namespace f3m_00d67f30 {
 struct InitObj_01153f34 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11530,6 +12126,7 @@ void __cdecl FUN_00d67f30()
 }
 
 // @f3 0x00d67f60
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperData.
 namespace f3m_00d67f60 {
 struct InitObj_01153f64 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11545,6 +12142,7 @@ void __cdecl FUN_00d67f60()
 }
 
 // @f3 0x00d67f90
+// Start-up code: builds Havok's type description (hkClass) of hkAnimatedReferenceFrame.
 namespace f3m_00d67f90 {
 struct InitObj_01153f94 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -11560,6 +12158,7 @@ void __cdecl FUN_00d67f90()
 }
 
 // @f3 0x00d67ff0
+// Start-up code: builds Havok's type description (hkClass) of hkBone.
 namespace f3m_00d67ff0 {
 struct InitObj_01153ff4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11575,6 +12174,7 @@ void __cdecl FUN_00d67ff0()
 }
 
 // @f3 0x00d68020
+// Start-up code: builds Havok's type description (hkClass) of hkBoneAttachment.
 namespace f3m_00d68020 {
 struct InitObj_01154024 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11590,6 +12190,7 @@ void __cdecl FUN_00d68020()
 }
 
 // @f3 0x00d68050
+// Start-up code: builds Havok's type description (hkClass) of hkSkeleton.
 namespace f3m_00d68050 {
 struct InitObj_01154054 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11605,6 +12206,7 @@ void __cdecl FUN_00d68050()
 }
 
 // @f3 0x00d68110
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnumItem.
 namespace f3m_00d68110 {
 struct InitObj_01154114 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11620,6 +12222,7 @@ void __cdecl FUN_00d68110()
 }
 
 // @f3 0x00d68140
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnum.
 namespace f3m_00d68140 {
 struct InitObj_01154144 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11635,6 +12238,7 @@ void __cdecl FUN_00d68140()
 }
 
 // @f3 0x00d78010
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationContainer.
 namespace f3m_00d78010 {
 struct TypeRegistry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -11649,6 +12253,7 @@ void __cdecl FUN_00d78010()
 }
 
 // @f3 0x00d681b0
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamStringMapStringMap.
 namespace f3m_00d681b0 {
 struct InitObj_011541a4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11664,6 +12269,7 @@ void __cdecl FUN_00d681b0()
 }
 
 // @f3 0x00d681e0
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamStringMap.
 namespace f3m_00d681e0 {
 struct InitObj_011541d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11679,6 +12285,7 @@ void __cdecl FUN_00d681e0()
 }
 
 // @f3 0x00d68250
+// Start-up code: builds Havok's type description (hkClass) of hkAabb.
 namespace f3m_00d68250 {
 struct InitObj_01154234 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11694,6 +12301,7 @@ void __cdecl FUN_00d68250()
 }
 
 // @f3 0x00d68280
+// Start-up code: builds Havok's type description (hkClass) of hkContactPoint.
 namespace f3m_00d68280 {
 struct InitObj_01154264 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11709,6 +12317,7 @@ void __cdecl FUN_00d68280()
 }
 
 // @f3 0x00d682e0
+// Start-up code: builds Havok's type description (hkClass) of hkMotionState.
 namespace f3m_00d682e0 {
 struct InitObj_011542c4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11724,6 +12333,7 @@ void __cdecl FUN_00d682e0()
 }
 
 // @f3 0x00d68310
+// Start-up code: builds Havok's type description (hkClass) of hkSphere.
 namespace f3m_00d68310 {
 struct InitObj_011542f4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11739,6 +12349,7 @@ void __cdecl FUN_00d68310()
 }
 
 // @f3 0x00d68340
+// Start-up code: builds Havok's type description (hkClass) of hkSweptTransform.
 namespace f3m_00d68340 {
 struct InitObj_01154324 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11754,6 +12365,7 @@ void __cdecl FUN_00d68340()
 }
 
 // @f3 0x00d68380
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedFloat.
 namespace f3m_00d68380 {
 struct InitObj_01154354 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11769,6 +12381,7 @@ void __cdecl FUN_00d68380()
 }
 
 // @f3 0x00d683c0
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedMatrix.
 namespace f3m_00d683c0 {
 struct InitObj_01154384 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11784,6 +12397,7 @@ void __cdecl FUN_00d683c0()
 }
 
 // @f3 0x00d683f0
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedQuaternion.
 namespace f3m_00d683f0 {
 struct InitObj_011543b4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11799,6 +12413,7 @@ void __cdecl FUN_00d683f0()
 }
 
 // @f3 0x00d7ec30
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWheelConstraintDataAtomsClass''
 namespace f3m_00d7ec30 {
 struct Registry {
     void FUN_009b08a0(const void* a, int b, int c, int d, int e, const void* f,
@@ -11817,6 +12432,7 @@ void __cdecl FUN_00d7ec30()
 }
 
 // @f3 0x00d78530
+// Start-up code: builds Havok's type description (hkClass) of hkAabb.
 struct Registry_f3m_00d78530 {
     void FUN_009b08a0(int name, int a, int b, int c, int d, int e, int g, int h, int i, int j, int k, int l);
 };
@@ -11830,6 +12446,7 @@ void FUN_00d78530()
 }
 
 // @f3 0x00d68430
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedVector.
 namespace f3m_00d68430 {
 struct InitObj_011543e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11845,6 +12462,7 @@ void __cdecl FUN_00d68430()
 }
 
 // @f3 0x00d68490
+// Start-up code: builds Havok's type description (hkClass) of hkxAttributeGroup.
 namespace f3m_00d68490 {
 struct InitObj_01154444 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11860,6 +12478,7 @@ void __cdecl FUN_00d68490()
 }
 
 // @f3 0x00d68520
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedInt.
 namespace f3m_00d68520 {
 struct InitObj_011544d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11875,6 +12494,7 @@ void __cdecl FUN_00d68520()
 }
 
 // @f3 0x00d68550
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedStringStringType.
 namespace f3m_00d68550 {
 struct InitObj_01154504 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11890,6 +12510,7 @@ void __cdecl FUN_00d68550()
 }
 
 // @f3 0x00d68580
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedString.
 namespace f3m_00d68580 {
 struct InitObj_01154534 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11905,6 +12526,7 @@ void __cdecl FUN_00d68580()
 }
 
 // @f3 0x00d685b0
+// Start-up code: builds Havok's type description (hkClass) of hkxCamera.
 namespace f3m_00d685b0 {
 struct InitObj_01154564 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11920,6 +12542,7 @@ void __cdecl FUN_00d685b0()
 }
 
 // @f3 0x00d6f090
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterialEffect.
 struct hkClassInit_clm_b000f5f556b94e9c948c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
 };
@@ -11933,6 +12556,7 @@ void __cdecl FUN_00d6f090()
 }
 
 // @f3 0x00d68610
+// Start-up code: builds Havok's type description (hkClass) of hkxNode.
 namespace f3m_00d68610 {
 struct InitObj_011545c4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11948,6 +12572,7 @@ void __cdecl FUN_00d68610()
 }
 
 // @f3 0x00d68680
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterialTextureStage.
 namespace f3m_00d68680 {
 struct InitObj_01154624 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11963,6 +12588,7 @@ void __cdecl FUN_00d68680()
 }
 
 // @f3 0x00d616f0
+// Start-up code: builds Havok's type description (hkClass) of hkSingleShapeContainer.
 namespace f3m_00d616f0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k);
@@ -11978,6 +12604,7 @@ void __cdecl FUN_00d616f0()
 }
 
 // @f3 0x00d68720
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureFile.
 namespace f3m_00d68720 {
 struct InitObj_011546b4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -11993,6 +12620,7 @@ void __cdecl FUN_00d68720()
 }
 
 // @f3 0x00d7c390
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintDataConstraintBasisB.
 namespace f3m_00d7c390 {
 struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                                    int f, const void* g, int h, int i, int j, int k); };
@@ -12007,6 +12635,7 @@ void __cdecl FUN_00d7c390()
 }
 
 // @f3 0x00d68750
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureInplace.
 namespace f3m_00d68750 {
 struct InitObj_011546e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12022,6 +12651,7 @@ void __cdecl FUN_00d68750()
 }
 
 // @f3 0x00d687c0
+// Start-up code: builds Havok's type description (hkClass) of hkxMesh.
 namespace f3m_00d687c0 {
 struct InitObj_01154744 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12037,6 +12667,7 @@ void __cdecl FUN_00d687c0()
 }
 
 // @f3 0x00d687f0
+// Start-up code: builds Havok's type description (hkClass) of hkxMeshSection.
 namespace f3m_00d687f0 {
 struct InitObj_01154774 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12052,6 +12683,7 @@ void __cdecl FUN_00d687f0()
 }
 
 // @f3 0x00d68820
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexBuffer.
 namespace f3m_00d68820 {
 struct InitObj_011547a4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12067,6 +12699,7 @@ void __cdecl FUN_00d68820()
 }
 
 // @f3 0x00d68850
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexFormat.
 namespace f3m_00d68850 {
 struct InitObj_011547d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12082,6 +12715,7 @@ void __cdecl FUN_00d68850()
 }
 
 // @f3 0x00d69970
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintDataConstraintBasisA.
 namespace f3m_00d69970 {
 namespace f3m_00d69970 {
 struct Registry { void FUN_009b08a0(const char* name, int a, int b, int c, int d, int e, int f,
@@ -12098,6 +12732,7 @@ void __cdecl FUN_00d69970()
 }   // namespace f3m_00d69970
 
 // @f3 0x00d68880
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4C1T2.
 namespace f3m_00d68880 {
 struct InitObj_01154804 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12113,6 +12748,7 @@ void __cdecl FUN_00d68880()
 }
 
 // @f3 0x00d688b0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4C1T2.
 namespace f3m_00d688b0 {
 struct InitObj_01154834 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12128,6 +12764,7 @@ void __cdecl FUN_00d688b0()
 }
 
 // @f3 0x00d688e0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4C1Q2.
 namespace f3m_00d688e0 {
 struct InitObj_01154864 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12143,6 +12780,7 @@ void __cdecl FUN_00d688e0()
 }
 
 // @f3 0x00d68910
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4Q4.
 namespace f3m_00d68910 {
 struct InitObj_01154894 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12158,6 +12796,7 @@ void __cdecl FUN_00d68910()
 }
 
 // @f3 0x00d68940
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4W4I4C1Q2.
 namespace f3m_00d68940 {
 struct InitObj_011548c4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12173,6 +12812,7 @@ void __cdecl FUN_00d68940()
 }
 
 // @f3 0x00d689a0
+// Start-up code: builds Havok's type description (hkClass) of hkxSkinBinding.
 namespace f3m_00d689a0 {
 struct InitObj_01154924 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12188,6 +12828,7 @@ void __cdecl FUN_00d689a0()
 }
 
 // @f3 0x00d689d0
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileHeader.
 namespace f3m_00d689d0 {
 struct InitObj_01154954 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12203,6 +12844,7 @@ void __cdecl FUN_00d689d0()
 }
 
 // @f3 0x00d68a00
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileSectionHeader.
 namespace f3m_00d68a00 {
 struct InitObj_01154984 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12218,6 +12860,7 @@ void __cdecl FUN_00d68a00()
 }
 
 // @f3 0x00d68a30
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainerNamedVariant.
 namespace f3m_00d68a30 {
 struct InitObj_011549b4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12233,6 +12876,7 @@ void __cdecl FUN_00d68a30()
 }
 
 // @f3 0x00d6c630
+// Start-up code: builds Havok's type description (hkClass) of hkMoppBvTreeShape.
 struct hkClassInit_00d6c630 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
 };
@@ -12247,6 +12891,7 @@ void __cdecl FUN_00d6c630()
 }
 
 // @f3 0x00d68a60
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainer.
 namespace f3m_00d68a60 {
 struct InitObj_011549e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12262,6 +12907,7 @@ void __cdecl FUN_00d68a60()
 }
 
 // @f3 0x00d68a90
+// Start-up code: builds Havok's type description (hkClass) of hkVersioningExceptionsArrayVersioningException.
 namespace f3m_00d68a90 {
 struct InitObj_01154a14 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12277,6 +12923,7 @@ void __cdecl FUN_00d68a90()
 }
 
 // @f3 0x00d68ac0
+// Start-up code: builds Havok's type description (hkClass) of hkVersioningExceptionsArray.
 namespace f3m_00d68ac0 {
 struct InitObj_01154a44 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12292,6 +12939,7 @@ void __cdecl FUN_00d68ac0()
 }
 
 // @f3 0x00d77040
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBodyDeactivator.
 namespace f3m_00d77040 {
 struct Registry { void FUN_009b08a0(const void* a1, const void* a2, int a3, int a4, int a5, const void* a6,
                                     int a7, int a8, int a9, int a10, int a11, int a12); };
@@ -12305,6 +12953,7 @@ void __cdecl FUN_00d77040()
 }
 
 // @f3 0x00d68b20
+// Start-up code: builds Havok's type description (hkClass) of hkCdBody.
 namespace f3m_00d68b20 {
 struct InitObj_01154aa4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12320,6 +12969,7 @@ void __cdecl FUN_00d68b20()
 }
 
 // @f3 0x00d68c10
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilter.
 namespace f3m_00d68c10 {
 struct InitObj_01154b94 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -12335,6 +12985,7 @@ void __cdecl FUN_00d68c10()
 }
 
 // @f3 0x00d68cd0
+// Start-up code: builds Havok's type description (hkClass) of hkNullCollisionFilter.
 namespace f3m_00d68cd0 {
 struct InitObj_01154c54 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -12350,6 +13001,7 @@ void __cdecl FUN_00d68cd0()
 }
 
 // @f3 0x00d68d60
+// Start-up code: builds Havok's type description (hkClass) of hkShapeRayCastInput.
 namespace f3m_00d68d60 {
 struct InitObj_01154ce4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12365,6 +13017,7 @@ void __cdecl FUN_00d68d60()
 }
 
 // @f3 0x00d6be40
+// Start-up code: builds Havok's type description (hkClass) of hkxScene.
 struct Registry_d6be40 {
     void FUN_009b08a0(const char* name, int a, int b, int c, int d, int e, int f, const void* g, int h, const void* i, int j, int k);
 };
@@ -12379,6 +13032,7 @@ void __cdecl FUN_00d6be40()
 }
 
 // @f3 0x00d68f70
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShapeFourVectors.
 namespace f3m_00d68f70 {
 struct InitObj_01154ef4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12394,6 +13048,7 @@ void __cdecl FUN_00d68f70()
 }
 
 // @f3 0x00d69000
+// Start-up code: builds Havok's type description (hkClass) of hkFastMeshShape.
 namespace f3m_00d69000 {
 struct InitObj_01154f84 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -12409,6 +13064,7 @@ void __cdecl FUN_00d69000()
 }
 
 // @f3 0x00d69030
+// Start-up code: builds Havok's type description (hkClass) of hkHeightFieldShape.
 namespace f3m_00d69030 {
 struct InitObj_01154fb4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -12424,6 +13080,7 @@ void __cdecl FUN_00d69030()
 }
 
 // @f3 0x00d69060
+// Start-up code: builds Havok's type description (hkClass) of hkListShapeChildInfo.
 namespace f3m_00d69060 {
 struct InitObj_01154fe4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12439,6 +13096,7 @@ void __cdecl FUN_00d69060()
 }
 
 // @f3 0x00d690c0
+// Start-up code: builds Havok's type description (hkClass) of hkMeshMaterial.
 namespace f3m_00d690c0 {
 struct InitObj_01155044 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12454,6 +13112,7 @@ void __cdecl FUN_00d690c0()
 }
 
 // @f3 0x00d69100
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShapeSubpart.
 namespace f3m_00d69100 {
 struct InitObj_01155074 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12469,6 +13128,7 @@ void __cdecl FUN_00d69100()
 }
 
 // @f3 0x00d69190
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShapeRay.
 namespace f3m_00d69190 {
 struct InitObj_01155104 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12484,6 +13144,7 @@ void __cdecl FUN_00d69190()
 }
 
 // @f3 0x00d69220
+// Start-up code: builds Havok's type description (hkClass) of hkPhantomCallbackShape.
 namespace f3m_00d69220 {
 struct InitObj_01155194 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -12499,6 +13160,7 @@ void __cdecl FUN_00d69220()
 }
 
 // @f3 0x00d692b0
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShapeTriangle.
 namespace f3m_00d692b0 {
 struct InitObj_01155224 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12514,6 +13176,7 @@ void __cdecl FUN_00d692b0()
 }
 
 // @f3 0x00d69310
+// Start-up code: builds Havok's type description (hkClass) of hkSphereShape.
 namespace f3m_00d69310 {
 struct InitObj_01155284 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -12529,6 +13192,7 @@ void __cdecl FUN_00d69310()
 }
 
 // @f3 0x00d69340
+// Start-up code: builds Havok's type description (hkClass) of hkSphereRepShape.
 namespace f3m_00d69340 {
 struct InitObj_011552b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -12544,6 +13208,7 @@ void __cdecl FUN_00d69340()
 }
 
 // @f3 0x00d69370
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShapeSubpartStorage.
 namespace f3m_00d69370 {
 struct InitObj_011552e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12559,6 +13224,7 @@ void __cdecl FUN_00d69370()
 }
 
 // @f3 0x00d69460
+// Start-up code: builds Havok's type description (hkClass) of hkTriPatchTriangle.
 namespace f3m_00d69460 {
 struct InitObj_011553d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12574,6 +13240,7 @@ void __cdecl FUN_00d69460()
 }
 
 // @f3 0x00d695f0
+// Start-up code: builds Havok's type description (hkClass) of hkPropertyValue.
 namespace f3m_00d695f0 {
 struct InitObj_01155554 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12589,6 +13256,7 @@ void __cdecl FUN_00d695f0()
 }
 
 // @f3 0x00d69620
+// Start-up code: builds Havok's type description (hkClass) of hkProperty.
 namespace f3m_00d69620 {
 struct InitObj_01155584 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12604,6 +13272,7 @@ void __cdecl FUN_00d69620()
 }
 
 // @f3 0x00d69680
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInfo.
 namespace f3m_00d69680 {
 struct InitObj_011555e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12619,6 +13288,7 @@ void __cdecl FUN_00d69680()
 }
 
 // @f3 0x00d69750
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintDataConstraintBasisA.
 namespace f3m_00d69750 {
 struct InitObj_011556a4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12634,6 +13304,7 @@ void __cdecl FUN_00d69750()
 }
 
 // @f3 0x00d69780
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintDataConstraintBasisB.
 namespace f3m_00d69780 {
 struct InitObj_011556d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12649,6 +13320,7 @@ void __cdecl FUN_00d69780()
 }
 
 // @f3 0x00d73240
+// Start-up code: builds Havok's type description (hkClass) of hkTransformShape.
 struct Registry_00d73240 {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                       int f, const void* g, int h, int i, int j, int k);
@@ -12664,6 +13336,7 @@ void __cdecl FUN_00d73240()
 }
 
 // @f3 0x00d697e0
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintDataConstraintBasisA.
 namespace f3m_00d697e0 {
 struct InitObj_01155734 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12679,6 +13352,7 @@ void __cdecl FUN_00d697e0()
 }
 
 // @f3 0x00d69810
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintDataConstraintBasisB.
 namespace f3m_00d69810 {
 struct InitObj_01155764 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12694,6 +13368,7 @@ void __cdecl FUN_00d69810()
 }
 
 // @f3 0x00d699a0
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintDataConstraintBasisB.
 namespace f3m_00d699a0 {
 struct InitObj_011558e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12709,6 +13384,7 @@ void __cdecl FUN_00d699a0()
 }
 
 // @f3 0x00d69a30
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintDataConstraintBasisA.
 namespace f3m_00d69a30 {
 struct InitObj_01155974 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12724,6 +13400,7 @@ void __cdecl FUN_00d69a30()
 }
 
 // @f3 0x00d69a60
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintDataConstraintBasisB.
 namespace f3m_00d69a60 {
 struct InitObj_011559a4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12739,6 +13416,7 @@ void __cdecl FUN_00d69a60()
 }
 
 // @f3 0x00d69af0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainData.
 namespace f3m_00d69af0 {
 struct InitObj_01155a34 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -12754,6 +13432,7 @@ void __cdecl FUN_00d69af0()
 }
 
 // @f3 0x00d69b80
+// Start-up code: builds Havok's type description (hkClass) of hkBallSocketChainDataConstraintInfo.
 namespace f3m_00d69b80 {
 struct InitObj_01155ac4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12769,6 +13448,7 @@ void __cdecl FUN_00d69b80()
 }
 
 // @f3 0x00d69be0
+// Start-up code: builds Havok's type description (hkClass) of hkHingeLimitsDataConstraintBasisA.
 namespace f3m_00d69be0 {
 struct InitObj_01155b24 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12784,6 +13464,7 @@ void __cdecl FUN_00d69be0()
 }
 
 // @f3 0x00d69c10
+// Start-up code: builds Havok's type description (hkClass) of hkHingeLimitsDataConstraintBasisB.
 namespace f3m_00d69c10 {
 struct InitObj_01155b54 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12799,6 +13480,7 @@ void __cdecl FUN_00d69c10()
 }
 
 // @f3 0x00d69c70
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainDataConstraintInfo.
 namespace f3m_00d69c70 {
 struct InitObj_01155bb4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12814,6 +13496,7 @@ void __cdecl FUN_00d69c70()
 }
 
 // @f3 0x00d69cd0
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringChainDataConstraintInfo.
 namespace f3m_00d69cd0 {
 struct InitObj_01155c14 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12829,6 +13512,7 @@ void __cdecl FUN_00d69cd0()
 }
 
 // @f3 0x00d69d60
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintDataScheme.
 namespace f3m_00d69d60 {
 struct InitObj_01155ca4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12844,6 +13528,7 @@ void __cdecl FUN_00d69d60()
 }
 
 // @f3 0x00d69f10
+// Start-up code: builds Havok's type description (hkClass) of hkEntityDeactivator.
 namespace f3m_00d69f10 {
 struct InitObj_01155e54 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -12859,6 +13544,7 @@ void __cdecl FUN_00d69f10()
 }
 
 // @f3 0x00d69f40
+// Start-up code: builds Havok's type description (hkClass) of hkFakeRigidBodyDeactivator.
 namespace f3m_00d69f40 {
 struct InitObj_01155e84 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -12874,6 +13560,7 @@ void __cdecl FUN_00d69f40()
 }
 
 // @f3 0x00d69f70
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBody.
 namespace f3m_00d69f70 {
 struct InitObj_01155eb4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -12889,6 +13576,7 @@ void __cdecl FUN_00d69f70()
 }
 
 // @f3 0x00d69fd0
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivatorSample.
 namespace f3m_00d69fd0 {
 struct InitObj_01155f14 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12904,6 +13592,7 @@ void __cdecl FUN_00d69fd0()
 }
 
 // @f3 0x00d6a090
+// Start-up code: builds Havok's type description (hkClass) of hkFixedRigidMotion.
 namespace f3m_00d6a090 {
 struct InitObj_01155fd4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -12919,6 +13608,7 @@ void __cdecl FUN_00d6a090()
 }
 
 // @f3 0x00d6a120
+// Start-up code: builds Havok's type description (hkClass) of hkSphereMotion.
 namespace f3m_00d6a120 {
 struct InitObj_01156064 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -12934,6 +13624,7 @@ void __cdecl FUN_00d6a120()
 }
 
 // @f3 0x00d6a180
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedSphereMotion.
 namespace f3m_00d6a180 {
 struct InitObj_011560c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -12949,6 +13640,7 @@ void __cdecl FUN_00d6a180()
 }
 
 // @f3 0x00d74360
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredRagdollConstraintData.
 struct f3m_00d74360_Registry {
     void FUN_009b08a0(const char *name, const void *a, int b, int c, int d, const void *e,
                       int f, const void *g, int h, int i, int j, int k);
@@ -12964,6 +13656,7 @@ void __cdecl FUN_00d74360()
 }
 
 // @f3 0x00d6a1b0
+// Start-up code: builds Havok's type description (hkClass) of hkThinBoxMotion.
 namespace f3m_00d6a1b0 {
 struct InitObj_011560f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -12979,6 +13672,7 @@ void __cdecl FUN_00d6a1b0()
 }
 
 // @f3 0x00d6a430
+// Start-up code: builds Havok's type description (hkClass) of hkBroadPhaseHandle.
 namespace f3m_00d6a430 {
 struct InitObj_01156334 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -12994,6 +13688,7 @@ void __cdecl FUN_00d6a430()
 }
 
 // @f3 0x00d6a520
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintDataConstraintBasisA.
 namespace f3m_00d6a520 {
 struct InitObj_01156424 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13009,6 +13704,7 @@ void __cdecl FUN_00d6a520()
 }
 
 // @f3 0x00d6a550
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintDataConstraintBasisB.
 namespace f3m_00d6a550 {
 struct InitObj_01156454 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13024,6 +13720,7 @@ void __cdecl FUN_00d6a550()
 }
 
 // @f3 0x00d6a5b0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollLimitsDataConstraintBasisA.
 namespace f3m_00d6a5b0 {
 struct InitObj_011564b4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13039,6 +13736,7 @@ void __cdecl FUN_00d6a5b0()
 }
 
 // @f3 0x00d6a5e0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollLimitsDataConstraintBasisB.
 namespace f3m_00d6a5e0 {
 struct InitObj_011564e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13054,6 +13752,7 @@ void __cdecl FUN_00d6a5e0()
 }
 
 // @f3 0x00d6a730
+// Start-up code: builds Havok's type description (hkClass) of hkCharacterProxyCinfo.
 namespace f3m_00d6a730 {
 struct InitObj_01156634 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13069,6 +13768,7 @@ void __cdecl FUN_00d6a730()
 }
 
 // @f3 0x00d6a7f0
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilterCollisionPair.
 namespace f3m_00d6a7f0 {
 struct InitObj_011566f4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13084,6 +13784,7 @@ void __cdecl FUN_00d6a7f0()
 }
 
 // @f3 0x00d6a850
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainMapperTarget.
 namespace f3m_00d6a850 {
 struct InitObj_01156754 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13099,6 +13800,7 @@ void __cdecl FUN_00d6a850()
 }
 
 // @f3 0x00d6a880
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainMapperLinkInfo.
 namespace f3m_00d6a880 {
 struct InitObj_01156784 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13114,6 +13816,7 @@ void __cdecl FUN_00d6a880()
 }
 
 // @f3 0x00d6a910
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBodyDisplayBinding.
 namespace f3m_00d6a910 {
 struct InitObj_01156814 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13129,6 +13832,7 @@ void __cdecl FUN_00d6a910()
 }
 
 // @f3 0x00d6a940
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsSystemDisplayBinding.
 namespace f3m_00d6a940 {
 struct InitObj_01156844 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13144,6 +13848,7 @@ void __cdecl FUN_00d6a940()
 }
 
 // @f3 0x00d6a970
+// Start-up code: builds Havok's type description (hkClass) of hkDisplayBindingData.
 namespace f3m_00d6a970 {
 struct InitObj_01156874 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13159,6 +13864,7 @@ void __cdecl FUN_00d6a970()
 }
 
 // @f3 0x00d6aa30
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransformsDisplayTransformPair.
 namespace f3m_00d6aa30 {
 struct InitObj_01156934 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13174,6 +13880,7 @@ void __cdecl FUN_00d6aa30()
 }
 
 // @f3 0x00d6aa90
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDataWheelComponentParams.
 namespace f3m_00d6aa90 {
 struct InitObj_01156994 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13189,6 +13896,7 @@ void __cdecl FUN_00d6aa90()
 }
 
 // @f3 0x00d6aaf0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstanceWheelInfo.
 namespace f3m_00d6aaf0 {
 struct InitObj_011569f4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13204,6 +13912,7 @@ void __cdecl FUN_00d6aaf0()
 }
 
 // @f3 0x00d6ab50
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleAerodynamics.
 namespace f3m_00d6ab50 {
 struct InitObj_01156a54 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -13219,6 +13928,7 @@ void __cdecl FUN_00d6ab50()
 }
 
 // @f3 0x00d6abb0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleBrake.
 namespace f3m_00d6abb0 {
 struct InitObj_01156ab4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -13234,6 +13944,7 @@ void __cdecl FUN_00d6abb0()
 }
 
 // @f3 0x00d6abe0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrakeWheelBrakingProperties.
 namespace f3m_00d6abe0 {
 struct InitObj_01156ae4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13249,6 +13960,7 @@ void __cdecl FUN_00d6abe0()
 }
 
 // @f3 0x00d6ac40
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputStatus.
 namespace f3m_00d6ac40 {
 struct InitObj_01156b44 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -13264,6 +13976,7 @@ void __cdecl FUN_00d6ac40()
 }
 
 // @f3 0x00d6ac70
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInput.
 namespace f3m_00d6ac70 {
 struct InitObj_01156b74 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -13279,6 +13992,7 @@ void __cdecl FUN_00d6ac70()
 }
 
 // @f3 0x00d6ad00
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleEngine.
 namespace f3m_00d6ad00 {
 struct InitObj_01156c04 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -13294,6 +14008,7 @@ void __cdecl FUN_00d6ad00()
 }
 
 // @f3 0x00d6ad90
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescription.
 namespace f3m_00d6ad90 {
 struct InitObj_01156c94 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13309,6 +14024,7 @@ void __cdecl FUN_00d6ad90()
 }
 
 // @f3 0x00d6adc0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatusAxisStatus.
 namespace f3m_00d6adc0 {
 struct InitObj_01156cc4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13324,6 +14040,7 @@ void __cdecl FUN_00d6adc0()
 }
 
 // @f3 0x00d6adf0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatus.
 namespace f3m_00d6adf0 {
 struct InitObj_01156cf4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13339,6 +14056,7 @@ void __cdecl FUN_00d6adf0()
 }
 
 // @f3 0x00d6ae20
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSteering.
 namespace f3m_00d6ae20 {
 struct InitObj_01156d24 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -13354,6 +14072,7 @@ void __cdecl FUN_00d6ae20()
 }
 
 // @f3 0x00d6ae80
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspensionSuspensionWheelParameters.
 namespace f3m_00d6ae80 {
 struct InitObj_01156d84 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13369,6 +14088,7 @@ void __cdecl FUN_00d6ae80()
 }
 
 // @f3 0x00d6aee0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspensionWheelSpringSuspensionParameters.
 namespace f3m_00d6aee0 {
 struct InitObj_01156de4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13384,6 +14104,7 @@ void __cdecl FUN_00d6aee0()
 }
 
 // @f3 0x00d6afa0
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarkPoint.
 namespace f3m_00d6afa0 {
 struct InitObj_01156ea4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13399,6 +14120,7 @@ void __cdecl FUN_00d6afa0()
 }
 
 // @f3 0x00d6b030
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleVelocityDamper.
 namespace f3m_00d6b030 {
 struct InitObj_01156f34 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -13414,6 +14136,7 @@ void __cdecl FUN_00d6b030()
 }
 
 // @f3 0x00d6b150
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationContainer.
 namespace f3m_00d6b150 {
 struct InitObj_0115703c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13429,6 +14152,7 @@ void __cdecl FUN_00d6b150()
 }
 
 // @f3 0x00d6b1c0
+// Start-up code: builds Havok's type description (hkClass) of hkAnnotationTrackAnnotation.
 namespace f3m_00d6b1c0 {
 struct InitObj_0115709c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13444,6 +14168,7 @@ void __cdecl FUN_00d6b1c0()
 }
 
 // @f3 0x00d6b250
+// Start-up code: builds Havok's type description (hkClass) of hkDeltaCompressedSkeletalAnimationQuantizationFormat.
 namespace f3m_00d6b250 {
 struct InitObj_0115712c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13459,6 +14184,7 @@ void __cdecl FUN_00d6b250()
 }
 
 // @f3 0x00d76530
+// Start-up code: builds Havok's type description (hkClass) of hkSampledHeightFieldShape.
 namespace f3m_00d76530 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -13475,6 +14201,7 @@ void __cdecl FUN_00d76530()
 }
 
 // @f3 0x00d6b2e0
+// Start-up code: builds Havok's type description (hkClass) of hkWaveletSkeletalAnimationQuantizationFormat.
 namespace f3m_00d6b2e0 {
 struct InitObj_011571bc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13490,6 +14217,7 @@ void __cdecl FUN_00d6b2e0()
 }
 
 // @f3 0x00d6b340
+// Start-up code: builds Havok's type description (hkClass) of hkMeshBindingMapping.
 namespace f3m_00d6b340 {
 struct InitObj_0115721c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13505,6 +14233,7 @@ void __cdecl FUN_00d6b340()
 }
 
 // @f3 0x00d6b370
+// Start-up code: builds Havok's type description (hkClass) of hkMeshBinding.
 namespace f3m_00d6b370 {
 struct InitObj_0115724c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13520,6 +14249,7 @@ void __cdecl FUN_00d6b370()
 }
 
 // @f3 0x00d630d0
+// Start-up code: builds Havok's type description (hkClass) of hkPhantom.
 struct Registry_00d630d0 { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k); };
 extern Registry_00d630d0 DAT_0114f2e4;
 extern char DAT_00e55d64;
@@ -13532,6 +14262,7 @@ void __cdecl FUN_00d630d0()
 }
 
 // @f3 0x00d6b3d0
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperDataSimpleMapping.
 namespace f3m_00d6b3d0 {
 struct InitObj_011572ac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13547,6 +14278,7 @@ void __cdecl FUN_00d6b3d0()
 }
 
 // @f3 0x00d6bc20
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureInplace.
 namespace f3m_00d6bc20 {
 
 struct Registry { void FUN_009b08a0(const void* name, const void* a, int b, int c, int d, const void* e,
@@ -13561,6 +14293,7 @@ void __cdecl FUN_00d6bc20()
 }
 
 // @f3 0x00d6b400
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperDataChainMapping.
 namespace f3m_00d6b400 {
 struct InitObj_011572dc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13576,6 +14309,7 @@ void __cdecl FUN_00d6b400()
 }
 
 // @f3 0x00d6b460
+// Start-up code: builds Havok's type description (hkClass) of hkAnimatedReferenceFrame.
 namespace f3m_00d6b460 {
 struct InitObj_0115733c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -13591,6 +14325,7 @@ void __cdecl FUN_00d6b460()
 }
 
 // @f3 0x00d6b610
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnum.
 namespace f3m_00d6b610 {
 struct InitObj_011574ec {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13606,6 +14341,7 @@ void __cdecl FUN_00d6b610()
 }
 
 // @f3 0x00d6b720
+// Start-up code: builds Havok's type description (hkClass) of hkAabb.
 namespace f3m_00d6b720 {
 struct InitObj_011575dc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13621,6 +14357,7 @@ void __cdecl FUN_00d6b720()
 }
 
 // @f3 0x00d6b750
+// Start-up code: builds Havok's type description (hkClass) of hkContactPoint.
 namespace f3m_00d6b750 {
 struct InitObj_0115760c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13636,6 +14373,7 @@ void __cdecl FUN_00d6b750()
 }
 
 // @f3 0x00d6b7b0
+// Start-up code: builds Havok's type description (hkClass) of hkMotionState.
 namespace f3m_00d6b7b0 {
 struct InitObj_0115766c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13651,6 +14389,7 @@ void __cdecl FUN_00d6b7b0()
 }
 
 // @f3 0x00d6b7e0
+// Start-up code: builds Havok's type description (hkClass) of hkSphere.
 namespace f3m_00d6b7e0 {
 struct InitObj_0115769c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13666,6 +14405,7 @@ void __cdecl FUN_00d6b7e0()
 }
 
 // @f3 0x00d6b890
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedMatrix.
 namespace f3m_00d6b890 {
 struct InitObj_0115772c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13681,6 +14421,7 @@ void __cdecl FUN_00d6b890()
 }
 
 // @f3 0x00d6b900
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedVector.
 namespace f3m_00d6b900 {
 struct InitObj_0115778c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13696,6 +14437,7 @@ void __cdecl FUN_00d6b900()
 }
 
 // @f3 0x00d6b960
+// Start-up code: builds Havok's type description (hkClass) of hkxAttributeGroup.
 namespace f3m_00d6b960 {
 struct InitObj_011577ec {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13711,6 +14453,7 @@ void __cdecl FUN_00d6b960()
 }
 
 // @f3 0x00d6b9f0
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedInt.
 namespace f3m_00d6b9f0 {
 struct InitObj_0115787c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13726,6 +14469,7 @@ void __cdecl FUN_00d6b9f0()
 }
 
 // @f3 0x00d6ba50
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedString.
 namespace f3m_00d6ba50 {
 struct InitObj_011578dc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13741,6 +14485,7 @@ void __cdecl FUN_00d6ba50()
 }
 
 // @f3 0x00d6ba80
+// Start-up code: builds Havok's type description (hkClass) of hkxCamera.
 namespace f3m_00d6ba80 {
 struct InitObj_0115790c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13756,6 +14501,7 @@ void __cdecl FUN_00d6ba80()
 }
 
 // @f3 0x00d6bab0
+// Start-up code: builds Havok's type description (hkClass) of hkxNodeAnnotationData.
 namespace f3m_00d6bab0 {
 struct InitObj_0115793c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13771,6 +14517,7 @@ void __cdecl FUN_00d6bab0()
 }
 
 // @f3 0x00d6bae0
+// Start-up code: builds Havok's type description (hkClass) of hkxNode.
 namespace f3m_00d6bae0 {
 struct InitObj_0115796c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13786,6 +14533,7 @@ void __cdecl FUN_00d6bae0()
 }
 
 // @f3 0x00d736b0
+// Start-up code: builds Havok's type description (hkClass) of hkLinearParametricCurve.
 namespace f3m_00d736b0 {
 struct hkClass_clm_d2177c2600bc4fafa52f {
     void FUN_009b08a0(const char* name, const void* parent, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k);
@@ -13801,6 +14549,7 @@ void __cdecl FUN_00d736b0()
 }
 
 // @f3 0x00d6bbf0
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureFile.
 namespace f3m_00d6bbf0 {
 struct InitObj_01157a5c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13816,6 +14565,7 @@ void __cdecl FUN_00d6bbf0()
 }
 
 // @f3 0x00d6bcc0
+// Start-up code: builds Havok's type description (hkClass) of hkxMeshSection.
 namespace f3m_00d6bcc0 {
 struct InitObj_01157b1c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13831,6 +14581,7 @@ void __cdecl FUN_00d6bcc0()
 }
 
 // @f3 0x00d6bd50
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4C1T2.
 namespace f3m_00d6bd50 {
 struct InitObj_01157bac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13846,6 +14597,7 @@ void __cdecl FUN_00d6bd50()
 }
 
 // @f3 0x00d6bd80
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4C1T2.
 namespace f3m_00d6bd80 {
 struct InitObj_01157bdc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13861,6 +14613,7 @@ void __cdecl FUN_00d6bd80()
 }
 
 // @f3 0x00d6bde0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4Q4.
 namespace f3m_00d6bde0 {
 struct InitObj_01157c3c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13876,6 +14629,7 @@ void __cdecl FUN_00d6bde0()
 }
 
 // @f3 0x00d6bed0
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileSectionHeader.
 namespace f3m_00d6bed0 {
 struct InitObj_01157d2c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13891,6 +14645,7 @@ void __cdecl FUN_00d6bed0()
 }
 
 // @f3 0x00d65b00
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShape.
 namespace f3m_00d65b00 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k);
@@ -13906,6 +14661,7 @@ void __cdecl FUN_00d65b00()
 }
 
 // @f3 0x00d6bf00
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainerNamedVariant.
 namespace f3m_00d6bf00 {
 struct InitObj_01157d5c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13921,6 +14677,7 @@ void __cdecl FUN_00d6bf00()
 }
 
 // @f3 0x00d6bf30
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainer.
 namespace f3m_00d6bf30 {
 struct InitObj_01157d8c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13936,6 +14693,7 @@ void __cdecl FUN_00d6bf30()
 }
 
 // @f3 0x00d6bf90
+// Start-up code: builds Havok's type description (hkClass) of hkVersioningExceptionsArray.
 namespace f3m_00d6bf90 {
 struct InitObj_01157dec {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13951,6 +14709,7 @@ void __cdecl FUN_00d6bf90()
 }
 
 // @f3 0x00d6c0e0
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilter.
 namespace f3m_00d6c0e0 {
 struct InitObj_01157f3c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -13966,6 +14725,7 @@ void __cdecl FUN_00d6c0e0()
 }
 
 // @f3 0x00d6c230
+// Start-up code: builds Havok's type description (hkClass) of hkShapeRayCastInput.
 namespace f3m_00d6c230 {
 struct InitObj_0115808c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -13981,6 +14741,7 @@ void __cdecl FUN_00d6c230()
 }
 
 // @f3 0x00d6c4d0
+// Start-up code: builds Havok's type description (hkClass) of hkFastMeshShape.
 namespace f3m_00d6c4d0 {
 struct InitObj_0115832c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -13996,6 +14757,7 @@ void __cdecl FUN_00d6c4d0()
 }
 
 // @f3 0x00d6c500
+// Start-up code: builds Havok's type description (hkClass) of hkHeightFieldShape.
 namespace f3m_00d6c500 {
 struct InitObj_0115835c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14011,6 +14773,7 @@ void __cdecl FUN_00d6c500()
 }
 
 // @f3 0x00d6c590
+// Start-up code: builds Havok's type description (hkClass) of hkMeshMaterial.
 namespace f3m_00d6c590 {
 struct InitObj_011583ec {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14026,6 +14789,7 @@ void __cdecl FUN_00d6c590()
 }
 
 // @f3 0x00d6c5d0
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShapeSubpart.
 namespace f3m_00d6c5d0 {
 struct InitObj_0115841c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14041,6 +14805,7 @@ void __cdecl FUN_00d6c5d0()
 }
 
 // @f3 0x00d6c660
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShapeRay.
 namespace f3m_00d6c660 {
 struct InitObj_011584ac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14056,6 +14821,7 @@ void __cdecl FUN_00d6c660()
 }
 
 // @f3 0x00d62ec0
+// Start-up code: builds Havok's type description (hkClass) of hkMotion.
 namespace f3m_00d62ec0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k);
@@ -14072,6 +14838,7 @@ void __cdecl FUN_00d62ec0()
 }
 
 // @f3 0x00d6c6f0
+// Start-up code: builds Havok's type description (hkClass) of hkPhantomCallbackShape.
 namespace f3m_00d6c6f0 {
 struct InitObj_0115853c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14087,6 +14854,7 @@ void __cdecl FUN_00d6c6f0()
 }
 
 // @f3 0x00d6c7e0
+// Start-up code: builds Havok's type description (hkClass) of hkSphereShape.
 namespace f3m_00d6c7e0 {
 struct InitObj_0115862c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14102,6 +14870,7 @@ void __cdecl FUN_00d6c7e0()
 }
 
 // @f3 0x00d6c840
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShapeSubpartStorage.
 namespace f3m_00d6c840 {
 struct InitObj_0115868c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14117,6 +14886,7 @@ void __cdecl FUN_00d6c840()
 }
 
 // @f3 0x00d6c930
+// Start-up code: builds Havok's type description (hkClass) of hkTriPatchTriangle.
 namespace f3m_00d6c930 {
 struct InitObj_0115877c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14132,6 +14902,7 @@ void __cdecl FUN_00d6c930()
 }
 
 // @f3 0x00d6cac0
+// Start-up code: builds Havok's type description (hkClass) of hkPropertyValue.
 namespace f3m_00d6cac0 {
 struct InitObj_011588fc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14147,6 +14918,7 @@ void __cdecl FUN_00d6cac0()
 }
 
 // @f3 0x00d63b30
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultEngine.
 // FUN_00d63b30 — generated by tools/registrar_gen.py
 namespace f3m_00d63b30 {
 struct Obj_0114fd04 {
@@ -14165,6 +14937,7 @@ void __cdecl FUN_00d63b30() {
 }
 
 // @f3 0x00d6cb50
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInfo.
 namespace f3m_00d6cb50 {
 struct InitObj_0115898c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14180,6 +14953,7 @@ void __cdecl FUN_00d6cb50()
 }
 
 // @f3 0x00d6cc20
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintDataConstraintBasisA.
 namespace f3m_00d6cc20 {
 struct InitObj_01158a4c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14195,6 +14969,7 @@ void __cdecl FUN_00d6cc20()
 }
 
 // @f3 0x00d6cc50
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintDataConstraintBasisB.
 namespace f3m_00d6cc50 {
 struct InitObj_01158a7c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14210,6 +14985,7 @@ void __cdecl FUN_00d6cc50()
 }
 
 // @f3 0x00d6cce0
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintDataConstraintBasisB.
 namespace f3m_00d6cce0 {
 struct InitObj_01158b0c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14225,6 +15001,7 @@ void __cdecl FUN_00d6cce0()
 }
 
 // @f3 0x00d6cd70
+// Start-up code: builds Havok's type description (hkClass) of hkParametricCurve.
 namespace f3m_00d6cd70 {
 struct InitObj_01158b9c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14240,6 +15017,7 @@ void __cdecl FUN_00d6cd70()
 }
 
 // @f3 0x00d672f0
+// Start-up code: builds Havok's type description (hkClass) of hkGroupCollisionFilter.
 // FUN_00d672f0 — generated by tools/registrar_gen.py
 namespace f3m_00d672f0 {
 struct Obj_0115331c {
@@ -14258,6 +15036,7 @@ void __cdecl FUN_00d672f0() {
 }
 
 // @f3 0x00d6ce40
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintDataConstraintBasisA.
 namespace f3m_00d6ce40 {
 struct InitObj_01158c5c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14273,6 +15052,7 @@ void __cdecl FUN_00d6ce40()
 }
 
 // @f3 0x00d6ce70
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintDataConstraintBasisB.
 namespace f3m_00d6ce70 {
 struct InitObj_01158c8c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14288,6 +15068,7 @@ void __cdecl FUN_00d6ce70()
 }
 
 // @f3 0x00d6fce0
+// Start-up code: builds Havok's type description (hkClass) of hkSphereRepShape.
 // FUN_00d6fce0 — generated by tools/registrar_gen.py
 namespace f3m_00d6fce0 {
 struct Obj_0115ba04 {
@@ -14305,6 +15086,7 @@ void __cdecl FUN_00d6fce0() {
 }
 
 // @f3 0x00d6cf00
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintDataConstraintBasisA.
 namespace f3m_00d6cf00 {
 struct InitObj_01158d1c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14320,6 +15102,7 @@ void __cdecl FUN_00d6cf00()
 }
 
 // @f3 0x00d6cf30
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintDataConstraintBasisB.
 namespace f3m_00d6cf30 {
 struct InitObj_01158d4c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14335,6 +15118,7 @@ void __cdecl FUN_00d6cf30()
 }
 
 // @f3 0x00d6d050
+// Start-up code: builds Havok's type description (hkClass) of hkBallSocketChainDataConstraintInfo.
 namespace f3m_00d6d050 {
 struct InitObj_01158e6c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14350,6 +15134,7 @@ void __cdecl FUN_00d6d050()
 }
 
 // @f3 0x00d6d140
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainDataConstraintInfo.
 namespace f3m_00d6d140 {
 struct InitObj_01158f5c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14365,6 +15150,7 @@ void __cdecl FUN_00d6d140()
 }
 
 // @f3 0x00d6d3e0
+// Start-up code: builds Havok's type description (hkClass) of hkEntityDeactivator.
 namespace f3m_00d6d3e0 {
 struct InitObj_011591fc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14380,6 +15166,7 @@ void __cdecl FUN_00d6d3e0()
 }
 
 // @f3 0x00d6d440
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBody.
 namespace f3m_00d6d440 {
 struct InitObj_0115925c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14395,6 +15182,7 @@ void __cdecl FUN_00d6d440()
 }
 
 // @f3 0x00d6d560
+// Start-up code: builds Havok's type description (hkClass) of hkFixedRigidMotion.
 namespace f3m_00d6d560 {
 struct InitObj_0115937c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14410,6 +15198,7 @@ void __cdecl FUN_00d6d560()
 }
 
 // @f3 0x00d6d5f0
+// Start-up code: builds Havok's type description (hkClass) of hkSphereMotion.
 namespace f3m_00d6d5f0 {
 struct InitObj_0115940c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14425,6 +15214,7 @@ void __cdecl FUN_00d6d5f0()
 }
 
 // @f3 0x00d6d620
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedBoxMotion.
 namespace f3m_00d6d620 {
 struct InitObj_0115943c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14440,6 +15230,7 @@ void __cdecl FUN_00d6d620()
 }
 
 // @f3 0x00d6d650
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedSphereMotion.
 namespace f3m_00d6d650 {
 struct InitObj_0115946c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14455,6 +15246,7 @@ void __cdecl FUN_00d6d650()
 }
 
 // @f3 0x00d6d960
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCodeCodeInfo.
 namespace f3m_00d6d960 {
 struct InitObj_0115973c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14470,6 +15262,7 @@ void __cdecl FUN_00d6d960()
 }
 
 // @f3 0x00d6da80
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollLimitsDataConstraintBasisA.
 namespace f3m_00d6da80 {
 struct InitObj_0115985c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14485,6 +15278,7 @@ void __cdecl FUN_00d6da80()
 }
 
 // @f3 0x00d6dcc0
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilterCollisionPair.
 namespace f3m_00d6dcc0 {
 struct InitObj_01159a9c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14500,6 +15294,7 @@ void __cdecl FUN_00d6dcc0()
 }
 
 // @f3 0x00d6dd20
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainMapperTarget.
 namespace f3m_00d6dd20 {
 struct InitObj_01159afc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14515,6 +15310,7 @@ void __cdecl FUN_00d6dd20()
 }
 
 // @f3 0x00d6dde0
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBodyDisplayBinding.
 namespace f3m_00d6dde0 {
 struct InitObj_01159bbc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14530,6 +15326,7 @@ void __cdecl FUN_00d6dde0()
 }
 
 // @f3 0x00d6de10
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsSystemDisplayBinding.
 namespace f3m_00d6de10 {
 struct InitObj_01159bec {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14545,6 +15342,7 @@ void __cdecl FUN_00d6de10()
 }
 
 // @f3 0x00d6df00
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransformsDisplayTransformPair.
 namespace f3m_00d6df00 {
 struct InitObj_01159cdc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14560,6 +15358,7 @@ void __cdecl FUN_00d6df00()
 }
 
 // @f3 0x00d6df60
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDataWheelComponentParams.
 namespace f3m_00d6df60 {
 struct InitObj_01159d3c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14575,6 +15374,7 @@ void __cdecl FUN_00d6df60()
 }
 
 // @f3 0x00d6dfc0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstanceWheelInfo.
 namespace f3m_00d6dfc0 {
 struct InitObj_01159d9c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14590,6 +15390,7 @@ void __cdecl FUN_00d6dfc0()
 }
 
 // @f3 0x00d6e020
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleAerodynamics.
 namespace f3m_00d6e020 {
 struct InitObj_01159dfc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14605,6 +15406,7 @@ void __cdecl FUN_00d6e020()
 }
 
 // @f3 0x00d6e080
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleBrake.
 namespace f3m_00d6e080 {
 struct InitObj_01159e5c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14620,6 +15422,7 @@ void __cdecl FUN_00d6e080()
 }
 
 // @f3 0x00d6e110
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputStatus.
 namespace f3m_00d6e110 {
 struct InitObj_01159eec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14635,6 +15438,7 @@ void __cdecl FUN_00d6e110()
 }
 
 // @f3 0x00d6e140
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInput.
 namespace f3m_00d6e140 {
 struct InitObj_01159f1c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14650,6 +15454,7 @@ void __cdecl FUN_00d6e140()
 }
 
 // @f3 0x00d6e230
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescriptionAxisDescription.
 namespace f3m_00d6e230 {
 struct InitObj_0115a00c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14665,6 +15470,7 @@ void __cdecl FUN_00d6e230()
 }
 
 // @f3 0x00d6e260
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescription.
 namespace f3m_00d6e260 {
 struct InitObj_0115a03c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14680,6 +15486,7 @@ void __cdecl FUN_00d6e260()
 }
 
 // @f3 0x00d6e2c0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatus.
 namespace f3m_00d6e2c0 {
 struct InitObj_0115a09c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14695,6 +15502,7 @@ void __cdecl FUN_00d6e2c0()
 }
 
 // @f3 0x00d6e2f0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSteering.
 namespace f3m_00d6e2f0 {
 struct InitObj_0115a0cc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14710,6 +15518,7 @@ void __cdecl FUN_00d6e2f0()
 }
 
 // @f3 0x00d6e350
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspensionSuspensionWheelParameters.
 namespace f3m_00d6e350 {
 struct InitObj_0115a12c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14725,6 +15534,7 @@ void __cdecl FUN_00d6e350()
 }
 
 // @f3 0x00d78490
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnumItem.
 namespace f3m_00d78490 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d,
@@ -14741,6 +15551,7 @@ void __cdecl FUN_00d78490()
 }
 
 // @f3 0x00d6e3b0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspensionWheelSpringSuspensionParameters.
 namespace f3m_00d6e3b0 {
 struct InitObj_0115a18c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14756,6 +15567,7 @@ void __cdecl FUN_00d6e3b0()
 }
 
 // @f3 0x00d6a700
+// Start-up code: builds Havok's type description (hkClass) of hkSpringAction.
 struct hkClassInit_clm_150a342392294b3b9049 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
 };
@@ -14770,6 +15582,7 @@ void __cdecl FUN_00d6a700()
 }
 
 // @f3 0x00d6e410
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleTransmission.
 namespace f3m_00d6e410 {
 struct InitObj_0115a1ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14785,6 +15598,7 @@ void __cdecl FUN_00d6e410()
 }
 
 // @f3 0x00d6e470
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarkPoint.
 namespace f3m_00d6e470 {
 struct InitObj_0115a24c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14800,6 +15614,7 @@ void __cdecl FUN_00d6e470()
 }
 
 // @f3 0x00d6e500
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleVelocityDamper.
 namespace f3m_00d6e500 {
 struct InitObj_0115a2dc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14815,6 +15630,7 @@ void __cdecl FUN_00d6e500()
 }
 
 // @f3 0x00d6e6c0
+// Start-up code: builds Havok's type description (hkClass) of hkAnnotationTrack.
 namespace f3m_00d6e6c0 {
 struct InitObj_0115a474 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14830,6 +15646,7 @@ void __cdecl FUN_00d6e6c0()
 }
 
 // @f3 0x00d6e720
+// Start-up code: builds Havok's type description (hkClass) of hkDeltaCompressedSkeletalAnimationQuantizationFormat.
 namespace f3m_00d6e720 {
 struct InitObj_0115a4d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14845,6 +15662,7 @@ void __cdecl FUN_00d6e720()
 }
 
 // @f3 0x00d6e810
+// Start-up code: builds Havok's type description (hkClass) of hkMeshBindingMapping.
 namespace f3m_00d6e810 {
 struct InitObj_0115a5c4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14860,6 +15678,7 @@ void __cdecl FUN_00d6e810()
 }
 
 // @f3 0x00d6e8a0
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperDataSimpleMapping.
 namespace f3m_00d6e8a0 {
 struct InitObj_0115a654 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14875,6 +15694,7 @@ void __cdecl FUN_00d6e8a0()
 }
 
 // @f3 0x00d6e900
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperData.
 namespace f3m_00d6e900 {
 struct InitObj_0115a6b4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14890,6 +15710,7 @@ void __cdecl FUN_00d6e900()
 }
 
 // @f3 0x00d63470
+// Start-up code: builds Havok's type description (hkClass) of hkDashpotAction.
 struct hkClassInit_clm_34a3199be62740338012 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
 };
@@ -14904,6 +15725,7 @@ void __cdecl FUN_00d63470()
 }
 
 // @f3 0x00d6e930
+// Start-up code: builds Havok's type description (hkClass) of hkAnimatedReferenceFrame.
 namespace f3m_00d6e930 {
 struct InitObj_0115a6e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -14919,6 +15741,7 @@ void __cdecl FUN_00d6e930()
 }
 
 // @f3 0x00d6e990
+// Start-up code: builds Havok's type description (hkClass) of hkBone.
 namespace f3m_00d6e990 {
 struct InitObj_0115a744 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14934,6 +15757,7 @@ void __cdecl FUN_00d6e990()
 }
 
 // @f3 0x00d6e9c0
+// Start-up code: builds Havok's type description (hkClass) of hkBoneAttachment.
 namespace f3m_00d6e9c0 {
 struct InitObj_0115a774 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14949,6 +15773,7 @@ void __cdecl FUN_00d6e9c0()
 }
 
 // @f3 0x00d72cf0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexListShape.
 namespace f3m_00d72cf0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k);
@@ -14965,6 +15790,7 @@ void __cdecl FUN_00d72cf0()
 }
 
 // @f3 0x00d6e9f0
+// Start-up code: builds Havok's type description (hkClass) of hkSkeleton.
 namespace f3m_00d6e9f0 {
 struct InitObj_0115a7a4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14980,6 +15806,7 @@ void __cdecl FUN_00d6e9f0()
 }
 
 // @f3 0x00d6eab0
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnumItem.
 namespace f3m_00d6eab0 {
 struct InitObj_0115a864 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -14995,6 +15822,7 @@ void __cdecl FUN_00d6eab0()
 }
 
 // @f3 0x00d713d0
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransforms.
 namespace f3m_00d713d0 {
 struct hkClassInit_00d713d0 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15011,6 +15839,7 @@ void __cdecl FUN_00d713d0()
 }   // namespace f3m_00d713d0
 
 // @f3 0x00d6ec20
+// Start-up code: builds Havok's type description (hkClass) of hkContactPoint.
 namespace f3m_00d6ec20 {
 struct InitObj_0115a9b4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15026,6 +15855,7 @@ void __cdecl FUN_00d6ec20()
 }
 
 // @f3 0x00d6ecb0
+// Start-up code: builds Havok's type description (hkClass) of hkSphere.
 namespace f3m_00d6ecb0 {
 struct InitObj_0115aa44 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15041,6 +15871,7 @@ void __cdecl FUN_00d6ecb0()
 }
 
 // @f3 0x00d6ece0
+// Start-up code: builds Havok's type description (hkClass) of hkSweptTransform.
 namespace f3m_00d6ece0 {
 struct InitObj_0115aa74 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15056,6 +15887,7 @@ void __cdecl FUN_00d6ece0()
 }
 
 // @f3 0x00d6f020
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterialTextureStage.
 namespace f3m_00d6f020 {
 struct InitObj_0115ad74 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15071,6 +15903,7 @@ void __cdecl FUN_00d6f020()
 }
 
 // @f3 0x00d6f0c0
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureFile.
 namespace f3m_00d6f0c0 {
 struct InitObj_0115ae04 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15086,6 +15919,7 @@ void __cdecl FUN_00d6f0c0()
 }
 
 // @f3 0x00d6f0f0
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureInplace.
 namespace f3m_00d6f0f0 {
 struct InitObj_0115ae34 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15101,6 +15935,7 @@ void __cdecl FUN_00d6f0f0()
 }
 
 // @f3 0x00d7d320
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAerodynamics.
 namespace f3m_00d7d320 {
 struct Registry_00d7d320 {
     void FUN_009b08a0(const void* a1, const void* a2, int a3, int a4, int a5, int a6, int a7, const void* a8, int a9, int a10, int a11, int a12);
@@ -15116,6 +15951,7 @@ void __cdecl FUN_00d7d320()
 }
 
 // @f3 0x00d6f160
+// Start-up code: builds Havok's type description (hkClass) of hkxMesh.
 namespace f3m_00d6f160 {
 struct InitObj_0115ae94 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15131,6 +15967,7 @@ void __cdecl FUN_00d6f160()
 }
 
 // @f3 0x00d6f3d0
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainerNamedVariant.
 namespace f3m_00d6f3d0 {
 struct InitObj_0115b104 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15146,6 +15983,7 @@ void __cdecl FUN_00d6f3d0()
 }
 
 // @f3 0x00d6f400
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainer.
 namespace f3m_00d6f400 {
 struct InitObj_0115b134 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15161,6 +15999,7 @@ void __cdecl FUN_00d6f400()
 }
 
 // @f3 0x00d6f460
+// Start-up code: builds Havok's type description (hkClass) of hkVersioningExceptionsArray.
 namespace f3m_00d6f460 {
 struct InitObj_0115b194 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15176,6 +16015,7 @@ void __cdecl FUN_00d6f460()
 }
 
 // @f3 0x00d74bd0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatus.
 struct hkClassInit_clm_5d2e9f5ae1c34c539d28 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
 };
@@ -15189,6 +16029,7 @@ void __cdecl FUN_00d74bd0()
 }
 
 // @f3 0x00d6f4c0
+// Start-up code: builds Havok's type description (hkClass) of hkCdBody.
 namespace f3m_00d6f4c0 {
 struct InitObj_0115b1f4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15204,6 +16045,7 @@ void __cdecl FUN_00d6f4c0()
 }
 
 // @f3 0x00d6fcb0
+// Start-up code: builds Havok's type description (hkClass) of hkSphereShape.
 namespace f3m_00d6fcb0 {
 struct InitObj_0115b9d4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -15219,6 +16061,7 @@ void __cdecl FUN_00d6fcb0()
 }
 
 // @f3 0x00d6fd10
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShapeSubpartStorage.
 namespace f3m_00d6fd10 {
 struct InitObj_0115ba34 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15234,6 +16077,7 @@ void __cdecl FUN_00d6fd10()
 }
 
 // @f3 0x00d6fff0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInfo.
 namespace f3m_00d6fff0 {
 struct InitObj_0115bd04 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15249,6 +16093,7 @@ void __cdecl FUN_00d6fff0()
 }
 
 // @f3 0x00d68fd0
+// Start-up code: builds Havok's type description (hkClass) of hkCylinderShape.
 #include <windows.h>
 #include <stdlib.h>
 
@@ -15274,6 +16119,7 @@ void __cdecl FUN_00d68fd0()
 using f3m_00d68fd0::FUN_00d68fd0;
 
 // @f3 0x00d70ac0
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedBoxMotion.
 namespace f3m_00d70ac0 {
 struct InitObj_0115c7b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -15289,6 +16135,7 @@ void __cdecl FUN_00d70ac0()
 }
 
 // @f3 0x00d70af0
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedSphereMotion.
 namespace f3m_00d70af0 {
 struct InitObj_0115c7e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -15304,6 +16151,7 @@ void __cdecl FUN_00d70af0()
 }
 
 // @f3 0x00d70b20
+// Start-up code: builds Havok's type description (hkClass) of hkThinBoxMotion.
 namespace f3m_00d70b20 {
 struct InitObj_0115c814 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -15319,6 +16167,7 @@ void __cdecl FUN_00d70b20()
 }
 
 // @f3 0x00d71400
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDataWheelComponentParams.
 namespace f3m_00d71400 {
 struct InitObj_0115d0b4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15334,6 +16183,7 @@ void __cdecl FUN_00d71400()
 }
 
 // @f3 0x00d71460
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstanceWheelInfo.
 namespace f3m_00d71460 {
 struct InitObj_0115d114 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15349,6 +16199,7 @@ void __cdecl FUN_00d71460()
 }
 
 // @f3 0x00d71550
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrakeWheelBrakingProperties.
 namespace f3m_00d71550 {
 struct InitObj_0115d204 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15364,6 +16215,7 @@ void __cdecl FUN_00d71550()
 }
 
 // @f3 0x00d691f0
+// Start-up code: builds Havok's type description (hkClass) of hkMultiSphereShape.
 struct f3m_00d691f0_Registry {
     void FUN_009b08a0(const void* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k);
 };
@@ -15376,6 +16228,7 @@ void __cdecl FUN_00d691f0()
 }
 
 // @f3 0x00d715b0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputStatus.
 namespace f3m_00d715b0 {
 struct InitObj_0115d264 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -15391,6 +16244,7 @@ void __cdecl FUN_00d715b0()
 }
 
 // @f3 0x00d71670
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleEngine.
 namespace f3m_00d71670 {
 struct InitObj_0115d324 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -15406,6 +16260,7 @@ void __cdecl FUN_00d71670()
 }
 
 // @f3 0x00d716d0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescriptionAxisDescription.
 namespace f3m_00d716d0 {
 struct InitObj_0115d384 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15421,6 +16276,7 @@ void __cdecl FUN_00d716d0()
 }
 
 // @f3 0x00d7c730
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintDataConstraintBasisA.
 namespace f3m_00d7c730 {
 namespace f3m_00d7c730 {
 struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -15437,6 +16293,7 @@ void __cdecl FUN_00d7c730()
 }   // namespace f3m_00d7c730
 
 // @f3 0x00d71700
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescription.
 namespace f3m_00d71700 {
 struct InitObj_0115d3b4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15452,6 +16309,7 @@ void __cdecl FUN_00d71700()
 }
 
 // @f3 0x00d71730
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatusAxisStatus.
 namespace f3m_00d71730 {
 struct InitObj_0115d3e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15467,6 +16325,7 @@ void __cdecl FUN_00d71730()
 }
 
 // @f3 0x00d71790
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSteering.
 namespace f3m_00d71790 {
 struct InitObj_0115d444 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -15482,6 +16341,7 @@ void __cdecl FUN_00d71790()
 }
 
 // @f3 0x00d7c230
+// Start-up code: builds Havok's type description (hkClass) of hkPropertyValue.
 namespace f3m_00d7c230 {
 struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                                     int f, const void* g, int h, int i, int j, int k); };
@@ -15495,6 +16355,7 @@ void __cdecl FUN_00d7c230()
 }
 
 // @f3 0x00d717f0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspensionSuspensionWheelParameters.
 namespace f3m_00d717f0 {
 struct InitObj_0115d4a4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15510,6 +16371,7 @@ void __cdecl FUN_00d717f0()
 }
 
 // @f3 0x00d718b0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleTransmission.
 namespace f3m_00d718b0 {
 struct InitObj_0115d564 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -15525,6 +16387,7 @@ void __cdecl FUN_00d718b0()
 }
 
 // @f3 0x00d71910
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarkPoint.
 namespace f3m_00d71910 {
 struct InitObj_0115d5c4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15540,6 +16403,7 @@ void __cdecl FUN_00d71910()
 }
 
 // @f3 0x00d71b30
+// Start-up code: builds Havok's type description (hkClass) of hkAnnotationTrackAnnotation.
 namespace f3m_00d71b30 {
 struct InitObj_0115d7bc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15555,6 +16419,7 @@ void __cdecl FUN_00d71b30()
 }
 
 // @f3 0x00d71b60
+// Start-up code: builds Havok's type description (hkClass) of hkAnnotationTrack.
 namespace f3m_00d71b60 {
 struct InitObj_0115d7ec {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15570,6 +16435,7 @@ void __cdecl FUN_00d71b60()
 }
 
 // @f3 0x00d61d60
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShape.
 namespace f3m_00d61d60 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d,
@@ -15588,6 +16454,7 @@ void __cdecl FUN_00d61d60()
 }
 
 // @f3 0x00d71bc0
+// Start-up code: builds Havok's type description (hkClass) of hkDeltaCompressedSkeletalAnimationQuantizationFormat.
 namespace f3m_00d71bc0 {
 struct InitObj_0115d84c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15603,6 +16470,7 @@ void __cdecl FUN_00d71bc0()
 }
 
 // @f3 0x00d71c50
+// Start-up code: builds Havok's type description (hkClass) of hkWaveletSkeletalAnimationQuantizationFormat.
 namespace f3m_00d71c50 {
 struct InitObj_0115d8dc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15618,6 +16486,7 @@ void __cdecl FUN_00d71c50()
 }
 
 // @f3 0x00d71ce0
+// Start-up code: builds Havok's type description (hkClass) of hkMeshBinding.
 namespace f3m_00d71ce0 {
 struct InitObj_0115d96c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15633,6 +16502,7 @@ void __cdecl FUN_00d71ce0()
 }
 
 // @f3 0x00d7be20
+// Start-up code: builds Havok's type description (hkClass) of hkSphereShape.
 namespace f3m_00d7be20 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -15648,6 +16518,7 @@ void __cdecl FUN_00d7be20()
 }
 
 // @f3 0x00d71d40
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperDataSimpleMapping.
 namespace f3m_00d71d40 {
 struct InitObj_0115d9cc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15663,6 +16534,7 @@ void __cdecl FUN_00d71d40()
 }
 
 // @f3 0x00d720c0
+// Start-up code: builds Havok's type description (hkClass) of hkContactPoint.
 namespace f3m_00d720c0 {
 struct InitObj_0115dd2c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15678,6 +16550,7 @@ void __cdecl FUN_00d720c0()
 }
 
 // @f3 0x00d72120
+// Start-up code: builds Havok's type description (hkClass) of hkMotionState.
 namespace f3m_00d72120 {
 struct InitObj_0115dd8c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15693,6 +16566,7 @@ void __cdecl FUN_00d72120()
 }
 
 // @f3 0x00d72180
+// Start-up code: builds Havok's type description (hkClass) of hkSweptTransform.
 namespace f3m_00d72180 {
 struct InitObj_0115ddec {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15708,6 +16582,7 @@ void __cdecl FUN_00d72180()
 }
 
 // @f3 0x00d72300
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedBool.
 namespace f3m_00d72300 {
 struct InitObj_0115df3c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15723,6 +16598,7 @@ void __cdecl FUN_00d72300()
 }
 
 // @f3 0x00d72360
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedInt.
 namespace f3m_00d72360 {
 struct InitObj_0115df9c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15738,6 +16614,7 @@ void __cdecl FUN_00d72360()
 }
 
 // @f3 0x00d72390
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedStringStringType.
 namespace f3m_00d72390 {
 struct InitObj_0115dfcc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15753,6 +16630,7 @@ void __cdecl FUN_00d72390()
 }
 
 // @f3 0x00d723f0
+// Start-up code: builds Havok's type description (hkClass) of hkxCamera.
 namespace f3m_00d723f0 {
 struct InitObj_0115e02c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15768,6 +16646,7 @@ void __cdecl FUN_00d723f0()
 }
 
 // @f3 0x00d72420
+// Start-up code: builds Havok's type description (hkClass) of hkxNodeAnnotationData.
 namespace f3m_00d72420 {
 struct InitObj_0115e05c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15783,6 +16662,7 @@ void __cdecl FUN_00d72420()
 }
 
 // @f3 0x00d724c0
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterialTextureStage.
 namespace f3m_00d724c0 {
 struct InitObj_0115e0ec {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15798,6 +16678,7 @@ void __cdecl FUN_00d724c0()
 }
 
 // @f3 0x00d72560
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureFile.
 namespace f3m_00d72560 {
 struct InitObj_0115e17c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15813,6 +16694,7 @@ void __cdecl FUN_00d72560()
 }
 
 // @f3 0x00d72630
+// Start-up code: builds Havok's type description (hkClass) of hkxMeshSection.
 namespace f3m_00d72630 {
 struct InitObj_0115e23c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15828,6 +16710,7 @@ void __cdecl FUN_00d72630()
 }
 
 // @f3 0x00d72660
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexBuffer.
 namespace f3m_00d72660 {
 struct InitObj_0115e26c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15843,6 +16726,7 @@ void __cdecl FUN_00d72660()
 }
 
 // @f3 0x00d72720
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4C1Q2.
 namespace f3m_00d72720 {
 struct InitObj_0115e32c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15858,6 +16742,7 @@ void __cdecl FUN_00d72720()
 }
 
 // @f3 0x00d775c0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintDataConstraintBasisA.
 namespace f3m_00d775c0 {
 struct hkClass {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -15874,6 +16759,7 @@ void __cdecl FUN_00d775c0()
 }
 
 // @f3 0x00d72750
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4Q4.
 namespace f3m_00d72750 {
 struct InitObj_0115e35c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15889,6 +16775,7 @@ void __cdecl FUN_00d72750()
 }
 
 // @f3 0x00d72870
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainerNamedVariant.
 namespace f3m_00d72870 {
 struct InitObj_0115e47c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15904,6 +16791,7 @@ void __cdecl FUN_00d72870()
 }
 
 // @f3 0x00d728a0
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainer.
 namespace f3m_00d728a0 {
 struct InitObj_0115e4ac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15919,6 +16807,7 @@ void __cdecl FUN_00d728a0()
 }
 
 // @f3 0x00d72900
+// Start-up code: builds Havok's type description (hkClass) of hkVersioningExceptionsArray.
 namespace f3m_00d72900 {
 struct InitObj_0115e50c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15934,6 +16823,7 @@ void __cdecl FUN_00d72900()
 }
 
 // @f3 0x00d72960
+// Start-up code: builds Havok's type description (hkClass) of hkCdBody.
 namespace f3m_00d72960 {
 struct InitObj_0115e56c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15949,6 +16839,7 @@ void __cdecl FUN_00d72960()
 }
 
 // @f3 0x00d72b10
+// Start-up code: builds Havok's type description (hkClass) of hkNullCollisionFilter.
 namespace f3m_00d72b10 {
 struct InitObj_0115e71c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -15964,6 +16855,7 @@ void __cdecl FUN_00d72b10()
 }
 
 // @f3 0x00d72ba0
+// Start-up code: builds Havok's type description (hkClass) of hkShapeRayCastInput.
 namespace f3m_00d72ba0 {
 struct InitObj_0115e7ac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15979,6 +16871,7 @@ void __cdecl FUN_00d72ba0()
 }
 
 // @f3 0x00d72db0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShapeFourVectors.
 namespace f3m_00d72db0 {
 struct InitObj_0115e9bc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -15994,6 +16887,7 @@ void __cdecl FUN_00d72db0()
 }
 
 // @f3 0x00d72e40
+// Start-up code: builds Havok's type description (hkClass) of hkFastMeshShape.
 namespace f3m_00d72e40 {
 struct InitObj_0115ea4c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16009,6 +16903,7 @@ void __cdecl FUN_00d72e40()
 }
 
 // @f3 0x00d72ea0
+// Start-up code: builds Havok's type description (hkClass) of hkListShapeChildInfo.
 namespace f3m_00d72ea0 {
 struct InitObj_0115eaac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16024,6 +16919,7 @@ void __cdecl FUN_00d72ea0()
 }
 
 // @f3 0x00d72f00
+// Start-up code: builds Havok's type description (hkClass) of hkMeshMaterial.
 namespace f3m_00d72f00 {
 struct InitObj_0115eb0c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16039,6 +16935,7 @@ void __cdecl FUN_00d72f00()
 }
 
 // @f3 0x00d73060
+// Start-up code: builds Havok's type description (hkClass) of hkPhantomCallbackShape.
 namespace f3m_00d73060 {
 struct InitObj_0115ec5c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16054,6 +16951,7 @@ void __cdecl FUN_00d73060()
 }
 
 // @f3 0x00d730f0
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShapeTriangle.
 namespace f3m_00d730f0 {
 struct InitObj_0115ecec {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16069,6 +16967,7 @@ void __cdecl FUN_00d730f0()
 }
 
 // @f3 0x00d731b0
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShapeSubpartStorage.
 namespace f3m_00d731b0 {
 struct InitObj_0115edac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16084,6 +16983,7 @@ void __cdecl FUN_00d731b0()
 }
 
 // @f3 0x00d732a0
+// Start-up code: builds Havok's type description (hkClass) of hkTriPatchTriangle.
 namespace f3m_00d732a0 {
 struct InitObj_0115ee9c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16099,6 +16999,7 @@ void __cdecl FUN_00d732a0()
 }
 
 // @f3 0x00d73430
+// Start-up code: builds Havok's type description (hkClass) of hkPropertyValue.
 namespace f3m_00d73430 {
 struct InitObj_0115f01c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16114,6 +17015,7 @@ void __cdecl FUN_00d73430()
 }
 
 // @f3 0x00d73460
+// Start-up code: builds Havok's type description (hkClass) of hkProperty.
 namespace f3m_00d73460 {
 struct InitObj_0115f04c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16129,6 +17031,7 @@ void __cdecl FUN_00d73460()
 }
 
 // @f3 0x00d73590
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintDataConstraintBasisA.
 namespace f3m_00d73590 {
 struct InitObj_0115f16c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16144,6 +17047,7 @@ void __cdecl FUN_00d73590()
 }
 
 // @f3 0x00d735c0
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintDataConstraintBasisB.
 namespace f3m_00d735c0 {
 struct InitObj_0115f19c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16159,6 +17063,7 @@ void __cdecl FUN_00d735c0()
 }
 
 // @f3 0x00d73650
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintDataConstraintBasisB.
 namespace f3m_00d73650 {
 struct InitObj_0115f22c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16174,6 +17079,7 @@ void __cdecl FUN_00d73650()
 }
 
 // @f3 0x00d736e0
+// Start-up code: builds Havok's type description (hkClass) of hkParametricCurve.
 namespace f3m_00d736e0 {
 struct InitObj_0115f2bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16189,6 +17095,7 @@ void __cdecl FUN_00d736e0()
 }
 
 // @f3 0x00d737e0
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintDataConstraintBasisB.
 namespace f3m_00d737e0 {
 struct InitObj_0115f3ac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16204,6 +17111,7 @@ void __cdecl FUN_00d737e0()
 }
 
 // @f3 0x00d73870
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintDataConstraintBasisA.
 namespace f3m_00d73870 {
 struct InitObj_0115f43c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16219,6 +17127,7 @@ void __cdecl FUN_00d73870()
 }
 
 // @f3 0x00d738a0
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintDataConstraintBasisB.
 namespace f3m_00d738a0 {
 struct InitObj_0115f46c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16234,6 +17143,7 @@ void __cdecl FUN_00d738a0()
 }
 
 // @f3 0x00d73930
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainData.
 namespace f3m_00d73930 {
 struct InitObj_0115f4fc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16249,6 +17159,7 @@ void __cdecl FUN_00d73930()
 }
 
 // @f3 0x00d73a80
+// Start-up code: builds Havok's type description (hkClass) of hkHingeLimitsDataConstraintBasisA.
 namespace f3m_00d73a80 {
 struct InitObj_0115f64c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16264,6 +17175,7 @@ void __cdecl FUN_00d73a80()
 }
 
 // @f3 0x00d7b420
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4Q4.
 namespace f3m_00d7b420 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -16278,6 +17190,7 @@ void __cdecl FUN_00d7b420()
 }
 
 // @f3 0x00d73b10
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainDataConstraintInfo.
 namespace f3m_00d73b10 {
 struct InitObj_0115f6dc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16293,6 +17206,7 @@ void __cdecl FUN_00d73b10()
 }
 
 // @f3 0x00d73c60
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintMotor.
 namespace f3m_00d73c60 {
 struct InitObj_0115f82c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16308,6 +17222,7 @@ void __cdecl FUN_00d73c60()
 }
 
 // @f3 0x00d73d80
+// Start-up code: builds Havok's type description (hkClass) of hkEntityDeactivator.
 namespace f3m_00d73d80 {
 struct InitObj_0115f94c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16323,6 +17238,7 @@ void __cdecl FUN_00d73d80()
 }
 
 // @f3 0x00d73de0
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBody.
 namespace f3m_00d73de0 {
 struct InitObj_0115f9ac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16338,6 +17254,7 @@ void __cdecl FUN_00d73de0()
 }
 
 // @f3 0x00d73e40
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivatorSample.
 namespace f3m_00d73e40 {
 struct InitObj_0115fa0c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16353,6 +17270,7 @@ void __cdecl FUN_00d73e40()
 }
 
 // @f3 0x00d73f00
+// Start-up code: builds Havok's type description (hkClass) of hkFixedRigidMotion.
 namespace f3m_00d73f00 {
 struct InitObj_0115facc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16368,6 +17286,7 @@ void __cdecl FUN_00d73f00()
 }
 
 // @f3 0x00d73f90
+// Start-up code: builds Havok's type description (hkClass) of hkSphereMotion.
 namespace f3m_00d73f90 {
 struct InitObj_0115fb5c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16383,6 +17302,7 @@ void __cdecl FUN_00d73f90()
 }
 
 // @f3 0x00d73ff0
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedSphereMotion.
 namespace f3m_00d73ff0 {
 struct InitObj_0115fbbc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16398,6 +17318,7 @@ void __cdecl FUN_00d73ff0()
 }
 
 // @f3 0x00d74020
+// Start-up code: builds Havok's type description (hkClass) of hkThinBoxMotion.
 namespace f3m_00d74020 {
 struct InitObj_0115fbec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16413,6 +17334,7 @@ void __cdecl FUN_00d74020()
 }
 
 // @f3 0x00d74300
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCodeCodeInfo.
 namespace f3m_00d74300 {
 struct InitObj_0115fe8c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16428,6 +17350,7 @@ void __cdecl FUN_00d74300()
 }
 
 // @f3 0x00d743c0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintDataConstraintBasisB.
 namespace f3m_00d743c0 {
 struct InitObj_0115ff4c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16443,6 +17366,7 @@ void __cdecl FUN_00d743c0()
 }
 
 // @f3 0x00d74450
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollLimitsDataConstraintBasisB.
 namespace f3m_00d74450 {
 struct InitObj_0115ffdc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16458,6 +17382,7 @@ void __cdecl FUN_00d74450()
 }
 
 // @f3 0x00d745a0
+// Start-up code: builds Havok's type description (hkClass) of hkCharacterProxyCinfo.
 namespace f3m_00d745a0 {
 struct InitObj_0116012c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16473,6 +17398,7 @@ void __cdecl FUN_00d745a0()
 }
 
 // @f3 0x00d74660
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilterCollisionPair.
 namespace f3m_00d74660 {
 struct InitObj_011601ec {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16488,6 +17414,7 @@ void __cdecl FUN_00d74660()
 }
 
 // @f3 0x00d746f0
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBodyDisplayBinding.
 namespace f3m_00d746f0 {
 struct InitObj_0116027c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16503,6 +17430,7 @@ void __cdecl FUN_00d746f0()
 }
 
 // @f3 0x00d74750
+// Start-up code: builds Havok's type description (hkClass) of hkDisplayBindingData.
 namespace f3m_00d74750 {
 struct InitObj_011602dc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16518,6 +17446,7 @@ void __cdecl FUN_00d74750()
 }
 
 // @f3 0x00d74810
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransformsDisplayTransformPair.
 namespace f3m_00d74810 {
 struct InitObj_0116039c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16533,6 +17462,7 @@ void __cdecl FUN_00d74810()
 }
 
 // @f3 0x00d74930
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleAerodynamics.
 namespace f3m_00d74930 {
 struct InitObj_011604bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16548,6 +17478,7 @@ void __cdecl FUN_00d74930()
 }
 
 // @f3 0x00d74990
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleBrake.
 namespace f3m_00d74990 {
 struct InitObj_0116051c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16563,6 +17494,7 @@ void __cdecl FUN_00d74990()
 }
 
 // @f3 0x00d74a20
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputStatus.
 namespace f3m_00d74a20 {
 struct InitObj_011605ac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16578,6 +17510,7 @@ void __cdecl FUN_00d74a20()
 }
 
 // @f3 0x00d74a50
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInput.
 namespace f3m_00d74a50 {
 struct InitObj_011605dc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16593,6 +17526,7 @@ void __cdecl FUN_00d74a50()
 }
 
 // @f3 0x00d74ae0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleEngine.
 namespace f3m_00d74ae0 {
 struct InitObj_0116066c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16608,6 +17542,7 @@ void __cdecl FUN_00d74ae0()
 }
 
 // @f3 0x00d74b40
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescriptionAxisDescription.
 namespace f3m_00d74b40 {
 struct InitObj_011606cc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16623,6 +17558,7 @@ void __cdecl FUN_00d74b40()
 }
 
 // @f3 0x00d74ba0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatusAxisStatus.
 namespace f3m_00d74ba0 {
 struct InitObj_0116072c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16638,6 +17574,7 @@ void __cdecl FUN_00d74ba0()
 }
 
 // @f3 0x00d74c00
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSteering.
 namespace f3m_00d74c00 {
 struct InitObj_0116078c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16653,6 +17590,7 @@ void __cdecl FUN_00d74c00()
 }
 
 // @f3 0x00d74cc0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspensionWheelSpringSuspensionParameters.
 namespace f3m_00d74cc0 {
 struct InitObj_0116084c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16668,6 +17606,7 @@ void __cdecl FUN_00d74cc0()
 }
 
 // @f3 0x00d74d20
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleTransmission.
 namespace f3m_00d74d20 {
 struct InitObj_011608ac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16683,6 +17622,7 @@ void __cdecl FUN_00d74d20()
 }
 
 // @f3 0x00d74e10
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleVelocityDamper.
 namespace f3m_00d74e10 {
 struct InitObj_0116099c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16698,6 +17638,7 @@ void __cdecl FUN_00d74e10()
 }
 
 // @f3 0x00d74f30
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationContainer.
 namespace f3m_00d74f30 {
 struct InitObj_01160aa4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16713,6 +17654,7 @@ void __cdecl FUN_00d74f30()
 }
 
 // @f3 0x00d74fa0
+// Start-up code: builds Havok's type description (hkClass) of hkAnnotationTrackAnnotation.
 namespace f3m_00d74fa0 {
 struct InitObj_01160b04 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16728,6 +17670,7 @@ void __cdecl FUN_00d74fa0()
 }
 
 // @f3 0x00d74fd0
+// Start-up code: builds Havok's type description (hkClass) of hkAnnotationTrack.
 namespace f3m_00d74fd0 {
 struct InitObj_01160b34 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16743,6 +17686,7 @@ void __cdecl FUN_00d74fd0()
 }
 
 // @f3 0x00d750c0
+// Start-up code: builds Havok's type description (hkClass) of hkWaveletSkeletalAnimationQuantizationFormat.
 namespace f3m_00d750c0 {
 struct InitObj_01160c24 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -16758,6 +17702,7 @@ void __cdecl FUN_00d750c0()
 }
 
 // @f3 0x00d60e80
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedString.
 namespace sparsely_animated_string_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -16782,6 +17727,7 @@ void __cdecl FUN_00d60e80()
 }
 
 // @f3 0x00d64890
+// Start-up code: builds Havok's type description (hkClass) of hkbRigidBodyRagdollModifier.
 namespace f3m_00d64890 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -16799,6 +17745,7 @@ void __cdecl FUN_00d64890() {
 }   // namespace f3m_00d64890
 
 // @f3 0x00d707f0
+// Start-up code: builds Havok's type description (hkClass) of hkVelocityConstraintMotor.
 extern F3ClassMetadata DAT_0115c4e4;
 extern const char DAT_00e55b58[];
 extern const unsigned char DAT_01048680[];
@@ -16814,6 +17761,7 @@ void __cdecl FUN_00d707f0()
 }   // namespace f3m_00d707f0
 
 // @f3 0x00d60eb0
+// Start-up code: builds Havok's type description (hkClass) of hkxCamera.
 namespace camera_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -16838,6 +17786,7 @@ void __cdecl FUN_00d60eb0()
 }
 
 // @f3 0x00d648c0
+// Start-up code: builds Havok's type description (hkClass) of hkbReachModifier.
 namespace f3m_00d648c0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -16854,6 +17803,7 @@ void __cdecl FUN_00d648c0() {
 }   // namespace f3m_00d648c0
 
 // @f3 0x00d70820
+// Start-up code: builds Havok's type description (hkClass) of hkPulleyConstraintData.
 extern F3ClassMetadata DAT_0115c514;
 extern const F3ClassMetadata DAT_0115bcd4;
 extern const char DAT_00e55b90[];
@@ -16876,6 +17826,7 @@ void __cdecl FUN_00d70820()
 }   // namespace f3m_00d70820
 
 // @f3 0x00d60ee0
+// Start-up code: builds Havok's type description (hkClass) of hkxEnvironmentVariable.
 namespace environment_variable_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -16900,6 +17851,7 @@ void __cdecl FUN_00d60ee0()
 }
 
 // @f3 0x00d64900
+// Start-up code: builds Havok's type description (hkClass) of hkbSharedModifier.
 namespace f3m_00d64900 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -16917,6 +17869,7 @@ void __cdecl FUN_00d64900() {
 }   // namespace f3m_00d64900
 
 // @f3 0x00d60f10
+// Start-up code: builds Havok's type description (hkClass) of hkxEnvironment.
 namespace environment_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -16941,6 +17894,7 @@ void __cdecl FUN_00d60f10()
 }
 
 // @f3 0x00d70850
+// Start-up code: builds Havok's type description (hkClass) of hkEntity.
 extern F3ClassMetadata DAT_0115c544;
 extern const F3ClassMetadata DAT_0115c9c4;
 extern const char DAT_00e55bf0[];
@@ -16964,6 +17918,7 @@ void __cdecl FUN_00d70850()
 }   // namespace f3m_00d70850
 
 // @f3 0x00d64930
+// Start-up code: builds Havok's type description (hkClass) of hkbNode.
 namespace f3m_00d64930 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -16980,6 +17935,7 @@ void __cdecl FUN_00d64930() {
 }   // namespace f3m_00d64930
 
 // @f3 0x00d70880
+// Start-up code: builds Havok's type description (hkClass) of hkEntityDeactivator.
 namespace f3m_00d70880 {
 // Declaration-only view of the actual reflection-class initializer operation.
 // External storage remains owned by the original project; no layout is invented.
@@ -17001,6 +17957,7 @@ void __cdecl FUN_00d70880()
 }   // namespace f3m_00d70880
 
 // @f3 0x00d60f40
+// Start-up code: builds Havok's type description (hkClass) of hkxNodeAnnotationData.
 namespace node_annotation_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -17025,6 +17982,7 @@ void __cdecl FUN_00d60f40()
 }
 
 // @f3 0x00d64960
+// Start-up code: builds Havok's type description (hkClass) of hkbStateMachineTransitionInfo.
 namespace f3m_00d64960 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -17040,6 +17998,7 @@ void __cdecl FUN_00d64960() {
 }   // namespace f3m_00d64960
 
 // @f3 0x00d708b0
+// Start-up code: builds Havok's type description (hkClass) of hkFakeRigidBodyDeactivator.
 extern F3ClassMetadata DAT_0115c5a4;
 extern const F3ClassMetadata DAT_0115c604;
 extern const char DAT_00e55c10[];
@@ -17061,6 +18020,7 @@ void __cdecl FUN_00d708b0()
 }   // namespace f3m_00d708b0
 
 // @f3 0x00d60f70
+// Start-up code: builds Havok's type description (hkClass) of hkxNode.
 namespace node_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -17085,6 +18045,7 @@ void __cdecl FUN_00d60f70()
 }
 
 // @f3 0x00d649f0
+// Start-up code: builds Havok's type description (hkClass) of hkbTransition.
 namespace f3m_00d649f0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -17101,6 +18062,7 @@ void __cdecl FUN_00d649f0() {
 }   // namespace f3m_00d649f0
 
 // @f3 0x00d708e0
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBody.
 namespace f3m_00d708e0 {
 // Declaration-only view of the actual reflection-class initializer operation.
 // External storage remains owned by the original project; no layout is invented.
@@ -17122,6 +18084,7 @@ void __cdecl FUN_00d708e0()
 }   // namespace f3m_00d708e0
 
 // @f3 0x00d60fe0
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterialTextureStage.
 namespace material_texture_stage_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -17146,6 +18109,7 @@ void __cdecl FUN_00d60fe0()
 }
 
 // @f3 0x00d64a20
+// Start-up code: builds Havok's type description (hkClass) of hkbTransitionContext.
 namespace f3m_00d64a20 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -17161,6 +18125,7 @@ void __cdecl FUN_00d64a20() {
 }   // namespace f3m_00d64a20
 
 // @f3 0x00d70910
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBodyDeactivator.
 namespace f3m_00d70910 {
 // Declaration-only view of the actual reflection-class initializer operation.
 // External storage remains owned by the original project; no layout is invented.
@@ -17183,6 +18148,7 @@ void __cdecl FUN_00d70910()
 }   // namespace f3m_00d70910
 
 // @f3 0x00d61080
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureFile.
 namespace texture_file_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -17207,6 +18173,7 @@ void __cdecl FUN_00d61080()
 }
 
 // @f3 0x00d64a60
+// Start-up code: builds Havok's type description (hkClass) of hkbBlendingTransition.
 namespace f3m_00d64a60 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -17224,6 +18191,7 @@ void __cdecl FUN_00d64a60() {
 }   // namespace f3m_00d64a60
 
 // @f3 0x00d70940
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivatorSample.
 extern F3ClassMetadata DAT_0115c634;
 extern const char DAT_00e55c50[];
 extern const unsigned char DAT_0104890c[];
@@ -17245,6 +18213,7 @@ void __cdecl FUN_00d70940()
 }   // namespace f3m_00d70940
 
 // @f3 0x00d610b0
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureInplace.
 namespace texture_inplace_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -17269,6 +18238,7 @@ void __cdecl FUN_00d610b0()
 }
 
 // @f3 0x00d64a90
+// Start-up code: builds Havok's type description (hkClass) of hkbVariableSetTarget.
 namespace f3m_00d64a90 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -17284,6 +18254,7 @@ void __cdecl FUN_00d64a90() {
 }   // namespace f3m_00d64a90
 
 // @f3 0x00d70970
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivator.
 extern F3ClassMetadata DAT_0115c664;
 extern const F3ClassMetadata DAT_0115c604;
 extern const char DAT_00e55c74[];
@@ -17306,6 +18277,7 @@ void __cdecl FUN_00d70970()
 }   // namespace f3m_00d70970
 
 // @f3 0x00d61120
+// Start-up code: builds Havok's type description (hkClass) of hkxMesh.
 namespace mesh_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -17330,6 +18302,7 @@ void __cdecl FUN_00d61120()
 }
 
 // @f3 0x00d64ac0
+// Start-up code: builds Havok's type description (hkClass) of hkbVariableSetVariable.
 namespace f3m_00d64ac0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -17345,6 +18318,7 @@ void __cdecl FUN_00d64ac0() {
 }   // namespace f3m_00d64ac0
 
 // @f3 0x00d709a0
+// Start-up code: builds Havok's type description (hkClass) of hkMotion.
 namespace f3m_00d709a0 {
 // Declaration-only view of the actual reflection-class initializer operation.
 // External storage remains owned by the original project; no layout is invented.
@@ -17368,6 +18342,7 @@ void __cdecl FUN_00d709a0()
 }   // namespace f3m_00d709a0
 
 // @f3 0x00d61150
+// Start-up code: builds Havok's type description (hkClass) of hkxMeshSection.
 namespace mesh_section_second_descriptor_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -17392,6 +18367,7 @@ void __cdecl FUN_00d61150()
 }
 
 // @f3 0x00d64af0
+// Start-up code: builds Havok's type description (hkClass) of hkbVariableSet.
 namespace f3m_00d64af0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -17407,6 +18383,7 @@ void __cdecl FUN_00d64af0() {
 }   // namespace f3m_00d64af0
 
 // @f3 0x00d70a00
+// Start-up code: builds Havok's type description (hkClass) of hkFixedRigidMotion.
 extern F3ClassMetadata DAT_0115c6f4;
 extern const F3ClassMetadata DAT_0115c724;
 extern const char DAT_00e55cac[];
@@ -17428,6 +18405,7 @@ void __cdecl FUN_00d70a00()
 }   // namespace f3m_00d70a00
 
 // @f3 0x00d61180
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexBuffer.
 namespace vertex_buffer_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -17452,6 +18430,7 @@ void __cdecl FUN_00d61180()
 }
 
 // @f3 0x00d64b50
+// Start-up code: builds Havok's type description (hkClass) of hkReferencedObject.
 namespace f3m_00d64b50 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -17468,6 +18447,7 @@ void __cdecl FUN_00d64b50() {
 }   // namespace f3m_00d64b50
 
 // @f3 0x00d70a30
+// Start-up code: builds Havok's type description (hkClass) of hkKeyframedRigidMotion.
 namespace f3m_00d70a30 {
 // Declaration-only view of the actual reflection-class initializer operation.
 // External storage remains owned by the original project; no layout is invented.
@@ -17490,6 +18470,7 @@ void __cdecl FUN_00d70a30()
 }   // namespace f3m_00d70a30
 
 // @f3 0x00d611b0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexFormat.
 namespace vertex_format_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -17514,6 +18495,7 @@ void __cdecl FUN_00d611b0()
 }
 
 // @f3 0x00d64b80
+// Start-up code: builds Havok's type description (hkClass) of hkClass.
 namespace f3m_00d64b80 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -17530,6 +18512,7 @@ void __cdecl FUN_00d64b80() {
 }   // namespace f3m_00d64b80
 
 // @f3 0x00d70a60
+// Start-up code: builds Havok's type description (hkClass) of hkRigidMotion.
 extern F3ClassMetadata DAT_0115c754;
 extern const F3ClassMetadata DAT_0115c694;
 extern const char DAT_00e6e7b4[];
@@ -17552,6 +18535,7 @@ void __cdecl FUN_00d70a60()
 }   // namespace f3m_00d70a60
 
 // @f3 0x00d611e0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4C1T2.
 namespace vertex_p4n4c1t2_reflection {
 struct EnumInfo;
 struct MemberInfo;
@@ -17576,6 +18560,7 @@ void __cdecl FUN_00d611e0()
 }
 
 // @f3 0x00d64bb0
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnumItem.
 namespace f3m_00d64bb0 {
 namespace reflection_native {
 struct EnumInfo; struct MemberInfo; struct Defaults;
@@ -17591,6 +18576,7 @@ void __cdecl FUN_00d64bb0() {
 }   // namespace f3m_00d64bb0
 
 // @f3 0x00d70a90
+// Start-up code: builds Havok's type description (hkClass) of hkSphereMotion.
 namespace f3m_00d70a90 {
 // Declaration-only view of the actual reflection-class initializer operation.
 // External storage remains owned by the original project; no layout is invented.
@@ -17612,6 +18598,7 @@ void __cdecl FUN_00d70a90()
 }   // namespace f3m_00d70a90
 
 // @f3 0x00d65c60
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShapeSubpart.
 namespace f3_00d65c60 {
 struct Obj_01151cfc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17625,6 +18612,7 @@ void __cdecl FUN_00d65c60() {
 }
 
 // @f3 0x00d66740
+// Start-up code: builds Havok's type description (hkClass) of hkHingeLimitsDataConstraintBasisB.
 namespace f3_00d66740 {
 struct Obj_011527ac {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17638,6 +18626,7 @@ void __cdecl FUN_00d66740() {
 }
 
 // @f3 0x00d684c0
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedBool.
 namespace f3_00d684c0 {
 struct Obj_01154474 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17651,6 +18640,7 @@ void __cdecl FUN_00d684c0() {
 }
 
 // @f3 0x00d6e690
+// Start-up code: builds Havok's type description (hkClass) of hkAnnotationTrackAnnotation.
 namespace f3_00d6e690 {
 struct Obj_0115a444 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17664,6 +18654,7 @@ void __cdecl FUN_00d6e690() {
 }
 
 // @f3 0x00d722d0
+// Start-up code: builds Havok's type description (hkClass) of hkxAttributeGroup.
 namespace f3_00d722d0 {
 struct Obj_0115df0c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17677,6 +18668,7 @@ void __cdecl FUN_00d722d0() {
 }
 
 // @f3 0x00d75530
+// Start-up code: builds Havok's type description (hkClass) of hkContactPoint.
 namespace f3_00d75530 {
 struct Obj_01161074 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17690,6 +18682,7 @@ void __cdecl FUN_00d75530() {
 }
 
 // @f3 0x00d7aac0
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarkPoint.
 namespace f3_00d7aac0 {
 struct Obj_0116645c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17703,6 +18696,7 @@ void __cdecl FUN_00d7aac0() {
 }
 
 // @f3 0x00d61450
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollInstance.
 namespace f3_00d61450 {
 struct Obj_0114d6f4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17717,6 +18711,7 @@ void __cdecl FUN_00d61450() {
 }
 
 // @f3 0x00d67aa0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultTransmission.
 namespace f3_00d67aa0 {
 struct Obj_01153acc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17731,6 +18726,7 @@ void __cdecl FUN_00d67aa0() {
 }
 
 // @f3 0x00d6b000
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksInfo.
 namespace f3_00d6b000 {
 struct Obj_01156f04 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17745,6 +18741,7 @@ void __cdecl FUN_00d6b000() {
 }
 
 // @f3 0x00d6f760
+// Start-up code: builds Havok's type description (hkClass) of hkBvShape.
 namespace f3_00d6f760 {
 struct Obj_0115b494 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17759,6 +18756,7 @@ void __cdecl FUN_00d6f760() {
 }
 
 // @f3 0x00d76e00
+// Start-up code: builds Havok's type description (hkClass) of hkBreakableConstraintData.
 namespace f3_00d76e00 {
 struct Obj_011628a4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17773,6 +18771,7 @@ void __cdecl FUN_00d76e00() {
 }
 
 // @f3 0x00d77e90
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksWheel.
 namespace f3_00d77e90 {
 struct Obj_011638f4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17802,6 +18801,7 @@ void __cdecl FUN_00d7e8e0() {
 }
 
 // @f3 0x00d61ef0
+// Start-up code: builds Havok's type description (hkClass) of hkBridgeAtoms.
 namespace f3_00d61ef0 {
 struct Obj_0114e174 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17815,6 +18815,7 @@ void __cdecl FUN_00d61ef0() {
 }
 
 // @f3 0x00d624f0
+// Start-up code: builds Havok's type description (hkClass) of hkPropertyValue.
 namespace f3_00d624f0 {
 struct Obj_0114e744 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17828,6 +18829,7 @@ void __cdecl FUN_00d624f0() {
 }
 
 // @f3 0x00d6ad60
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescriptionAxisDescription.
 namespace f3_00d6ad60 {
 struct Obj_01156c64 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17841,6 +18843,7 @@ void __cdecl FUN_00d6ad60() {
 }
 
 // @f3 0x00d6b430
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperData.
 namespace f3_00d6b430 {
 struct Obj_0115730c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17854,6 +18857,7 @@ void __cdecl FUN_00d6b430() {
 }
 
 // @f3 0x00d6b5e0
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnumItem.
 namespace f3_00d6b5e0 {
 struct Obj_011574bc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17867,6 +18871,7 @@ void __cdecl FUN_00d6b5e0() {
 }
 
 // @f3 0x00d6b680
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamStringMapStringMap.
 namespace f3_00d6b680 {
 struct Obj_0115754c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17880,6 +18885,7 @@ void __cdecl FUN_00d6b680() {
 }
 
 // @f3 0x00d6b850
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedFloat.
 namespace f3_00d6b850 {
 struct Obj_011576fc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17893,6 +18899,7 @@ void __cdecl FUN_00d6b850() {
 }
 
 // @f3 0x00d6b8c0
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedQuaternion.
 namespace f3_00d6b8c0 {
 struct Obj_0115775c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17906,6 +18913,7 @@ void __cdecl FUN_00d6b8c0() {
 }
 
 // @f3 0x00d6b990
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedBool.
 namespace f3_00d6b990 {
 struct Obj_0115781c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17919,6 +18927,7 @@ void __cdecl FUN_00d6b990() {
 }
 
 // @f3 0x00d6bc90
+// Start-up code: builds Havok's type description (hkClass) of hkxMesh.
 namespace f3_00d6bc90 {
 struct Obj_01157aec {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17932,6 +18941,7 @@ void __cdecl FUN_00d6bc90() {
 }
 
 // @f3 0x00d6bd20
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexFormat.
 namespace f3_00d6bd20 {
 struct Obj_01157b7c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17945,6 +18955,7 @@ void __cdecl FUN_00d6bd20() {
 }
 
 // @f3 0x00d6bdb0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4C1Q2.
 namespace f3_00d6bdb0 {
 struct Obj_01157c0c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17958,6 +18969,7 @@ void __cdecl FUN_00d6bdb0() {
 }
 
 // @f3 0x00d6bf60
+// Start-up code: builds Havok's type description (hkClass) of hkVersioningExceptionsArrayVersioningException.
 namespace f3_00d6bf60 {
 struct Obj_01157dbc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17971,6 +18983,7 @@ void __cdecl FUN_00d6bf60() {
 }
 
 // @f3 0x00d6bff0
+// Start-up code: builds Havok's type description (hkClass) of hkCdBody.
 namespace f3_00d6bff0 {
 struct Obj_01157e4c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17984,6 +18997,7 @@ void __cdecl FUN_00d6bff0() {
 }
 
 // @f3 0x00d6c1a0
+// Start-up code: builds Havok's type description (hkClass) of hkNullCollisionFilter.
 namespace f3_00d6c1a0 {
 struct Obj_01157ffc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17997,6 +19011,7 @@ void __cdecl FUN_00d6c1a0() {
 }
 
 // @f3 0x00d6c440
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShapeFourVectors.
 namespace f3_00d6c440 {
 struct Obj_0115829c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18010,6 +19025,7 @@ void __cdecl FUN_00d6c440() {
 }
 
 // @f3 0x00d6c530
+// Start-up code: builds Havok's type description (hkClass) of hkListShapeChildInfo.
 namespace f3_00d6c530 {
 struct Obj_0115838c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18023,6 +19039,7 @@ void __cdecl FUN_00d6c530() {
 }
 
 // @f3 0x00d6c810
+// Start-up code: builds Havok's type description (hkClass) of hkSphereRepShape.
 namespace f3_00d6c810 {
 struct Obj_0115865c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18036,6 +19053,7 @@ void __cdecl FUN_00d6c810() {
 }
 
 // @f3 0x00d6caf0
+// Start-up code: builds Havok's type description (hkClass) of hkProperty.
 namespace f3_00d6caf0 {
 struct Obj_0115892c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18049,6 +19067,7 @@ void __cdecl FUN_00d6caf0() {
 }
 
 // @f3 0x00d6ccb0
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintDataConstraintBasisA.
 namespace f3_00d6ccb0 {
 struct Obj_01158adc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18062,6 +19081,7 @@ void __cdecl FUN_00d6ccb0() {
 }
 
 // @f3 0x00d6cfc0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainData.
 namespace f3_00d6cfc0 {
 struct Obj_01158ddc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18075,6 +19095,7 @@ void __cdecl FUN_00d6cfc0() {
 }
 
 // @f3 0x00d6d230
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintDataScheme.
 namespace f3_00d6d230 {
 struct Obj_0115904c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18088,6 +19109,7 @@ void __cdecl FUN_00d6d230() {
 }
 
 // @f3 0x00d6d1a0
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringChainDataConstraintInfo.
 namespace f3_00d6d1a0 {
 struct Obj_01158fbc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18101,6 +19123,7 @@ void __cdecl FUN_00d6d1a0() {
 }
 
 // @f3 0x00d6d410
+// Start-up code: builds Havok's type description (hkClass) of hkFakeRigidBodyDeactivator.
 namespace f3_00d6d410 {
 struct Obj_0115922c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18114,6 +19137,7 @@ void __cdecl FUN_00d6d410() {
 }
 
 // @f3 0x00d6d4a0
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivatorSample.
 namespace f3_00d6d4a0 {
 struct Obj_011592bc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18127,6 +19151,7 @@ void __cdecl FUN_00d6d4a0() {
 }
 
 // @f3 0x00d6dab0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollLimitsDataConstraintBasisB.
 namespace f3_00d6dab0 {
 struct Obj_0115988c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18140,6 +19165,7 @@ void __cdecl FUN_00d6dab0() {
 }
 
 // @f3 0x00d6dd50
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainMapperLinkInfo.
 namespace f3_00d6dd50 {
 struct Obj_01159b2c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18153,6 +19179,7 @@ void __cdecl FUN_00d6dd50() {
 }
 
 // @f3 0x00d6de40
+// Start-up code: builds Havok's type description (hkClass) of hkDisplayBindingData.
 namespace f3_00d6de40 {
 struct Obj_01159c1c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18166,6 +19193,7 @@ void __cdecl FUN_00d6de40() {
 }
 
 // @f3 0x00d6e0b0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrakeWheelBrakingProperties.
 namespace f3_00d6e0b0 {
 struct Obj_01159e8c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18179,6 +19207,7 @@ void __cdecl FUN_00d6e0b0() {
 }
 
 // @f3 0x00d6e1d0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleEngine.
 namespace f3_00d6e1d0 {
 struct Obj_01159fac {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18192,6 +19221,7 @@ void __cdecl FUN_00d6e1d0() {
 }
 
 // @f3 0x00d6e290
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatusAxisStatus.
 namespace f3_00d6e290 {
 struct Obj_0115a06c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18205,6 +19235,7 @@ void __cdecl FUN_00d6e290() {
 }
 
 // @f3 0x00d6e620
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationContainer.
 namespace f3_00d6e620 {
 struct Obj_0115a3e4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18218,6 +19249,7 @@ void __cdecl FUN_00d6e620() {
 }
 
 // @f3 0x00d6e7b0
+// Start-up code: builds Havok's type description (hkClass) of hkWaveletSkeletalAnimationQuantizationFormat.
 namespace f3_00d6e7b0 {
 struct Obj_0115a564 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18231,6 +19263,7 @@ void __cdecl FUN_00d6e7b0() {
 }
 
 // @f3 0x00d6e8d0
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperDataChainMapping.
 namespace f3_00d6e8d0 {
 struct Obj_0115a684 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18244,6 +19277,7 @@ void __cdecl FUN_00d6e8d0() {
 }
 
 // @f3 0x00d6eae0
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnum.
 namespace f3_00d6eae0 {
 struct Obj_0115a894 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18257,6 +19291,7 @@ void __cdecl FUN_00d6eae0() {
 }
 
 // @f3 0x00d6ec80
+// Start-up code: builds Havok's type description (hkClass) of hkMotionState.
 namespace f3_00d6ec80 {
 struct Obj_0115aa14 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18270,6 +19305,7 @@ void __cdecl FUN_00d6ec80() {
 }
 
 // @f3 0x00d6efb0
+// Start-up code: builds Havok's type description (hkClass) of hkxNode.
 namespace f3_00d6efb0 {
 struct Obj_0115ad14 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18283,6 +19319,7 @@ void __cdecl FUN_00d6efb0() {
 }
 
 // @f3 0x00d6f430
+// Start-up code: builds Havok's type description (hkClass) of hkVersioningExceptionsArrayVersioningException.
 namespace f3_00d6f430 {
 struct Obj_0115b164 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18296,6 +19333,7 @@ void __cdecl FUN_00d6f430() {
 }
 
 // @f3 0x00d6f5b0
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilter.
 namespace f3_00d6f5b0 {
 struct Obj_0115b2e4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18309,6 +19347,7 @@ void __cdecl FUN_00d6f5b0() {
 }
 
 // @f3 0x00d6ff90
+// Start-up code: builds Havok's type description (hkClass) of hkProperty.
 namespace f3_00d6ff90 {
 struct Obj_0115bca4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18322,6 +19361,7 @@ void __cdecl FUN_00d6ff90() {
 }
 
 // @f3 0x00d70e00
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCodeCodeInfo.
 namespace f3_00d70e00 {
 struct Obj_0115cab4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18335,6 +19375,7 @@ void __cdecl FUN_00d70e00() {
 }
 
 // @f3 0x00d714c0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleAerodynamics.
 namespace f3_00d714c0 {
 struct Obj_0115d174 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18348,6 +19389,7 @@ void __cdecl FUN_00d714c0() {
 }
 
 // @f3 0x00d715e0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInput.
 namespace f3_00d715e0 {
 struct Obj_0115d294 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18361,6 +19403,7 @@ void __cdecl FUN_00d715e0() {
 }
 
 // @f3 0x00d71760
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatus.
 namespace f3_00d71760 {
 struct Obj_0115d414 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18374,6 +19417,7 @@ void __cdecl FUN_00d71760() {
 }
 
 // @f3 0x00d71850
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspensionWheelSpringSuspensionParameters.
 namespace f3_00d71850 {
 struct Obj_0115d504 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18387,6 +19431,7 @@ void __cdecl FUN_00d71850() {
 }
 
 // @f3 0x00d71ac0
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationContainer.
 namespace f3_00d71ac0 {
 struct Obj_0115d75c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18400,6 +19445,7 @@ void __cdecl FUN_00d71ac0() {
 }
 
 // @f3 0x00d71cb0
+// Start-up code: builds Havok's type description (hkClass) of hkMeshBindingMapping.
 namespace f3_00d71cb0 {
 struct Obj_0115d93c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18413,6 +19459,7 @@ void __cdecl FUN_00d71cb0() {
 }
 
 // @f3 0x00d72090
+// Start-up code: builds Havok's type description (hkClass) of hkAabb.
 namespace f3_00d72090 {
 struct Obj_0115dcfc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18426,6 +19473,7 @@ void __cdecl FUN_00d72090() {
 }
 
 // @f3 0x00d72150
+// Start-up code: builds Havok's type description (hkClass) of hkSphere.
 namespace f3_00d72150 {
 struct Obj_0115ddbc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18439,6 +19487,7 @@ void __cdecl FUN_00d72150() {
 }
 
 // @f3 0x00d723c0
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedString.
 namespace f3_00d723c0 {
 struct Obj_0115dffc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18452,6 +19501,7 @@ void __cdecl FUN_00d723c0() {
 }
 
 // @f3 0x00d72450
+// Start-up code: builds Havok's type description (hkClass) of hkxNode.
 namespace f3_00d72450 {
 struct Obj_0115e08c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18465,6 +19515,7 @@ void __cdecl FUN_00d72450() {
 }
 
 // @f3 0x00d72590
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureInplace.
 namespace f3_00d72590 {
 struct Obj_0115e1ac {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18478,6 +19529,7 @@ void __cdecl FUN_00d72590() {
 }
 
 // @f3 0x00d72840
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileSectionHeader.
 namespace f3_00d72840 {
 struct Obj_0115e44c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18491,6 +19543,7 @@ void __cdecl FUN_00d72840() {
 }
 
 // @f3 0x00d728d0
+// Start-up code: builds Havok's type description (hkClass) of hkVersioningExceptionsArrayVersioningException.
 namespace f3_00d728d0 {
 struct Obj_0115e4dc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18504,6 +19557,7 @@ void __cdecl FUN_00d728d0() {
 }
 
 // @f3 0x00d72a50
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilter.
 namespace f3_00d72a50 {
 struct Obj_0115e65c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18517,6 +19571,7 @@ void __cdecl FUN_00d72a50() {
 }
 
 // @f3 0x00d72e70
+// Start-up code: builds Havok's type description (hkClass) of hkHeightFieldShape.
 namespace f3_00d72e70 {
 struct Obj_0115ea7c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18530,6 +19585,7 @@ void __cdecl FUN_00d72e70() {
 }
 
 // @f3 0x00d72f40
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShapeSubpart.
 namespace f3_00d72f40 {
 struct Obj_0115eb3c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18543,6 +19599,7 @@ void __cdecl FUN_00d72f40() {
 }
 
 // @f3 0x00d73150
+// Start-up code: builds Havok's type description (hkClass) of hkSphereShape.
 namespace f3_00d73150 {
 struct Obj_0115ed4c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18556,6 +19613,7 @@ void __cdecl FUN_00d73150() {
 }
 
 // @f3 0x00d734c0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInfo.
 namespace f3_00d734c0 {
 struct Obj_0115f0ac {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18569,6 +19627,7 @@ void __cdecl FUN_00d734c0() {
 }
 
 // @f3 0x00d73620
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintDataConstraintBasisA.
 namespace f3_00d73620 {
 struct Obj_0115f1fc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18582,6 +19641,7 @@ void __cdecl FUN_00d73620() {
 }
 
 // @f3 0x00d737b0
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintDataConstraintBasisA.
 namespace f3_00d737b0 {
 struct Obj_0115f37c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18595,6 +19655,7 @@ void __cdecl FUN_00d737b0() {
 }
 
 // @f3 0x00d739c0
+// Start-up code: builds Havok's type description (hkClass) of hkBallSocketChainDataConstraintInfo.
 namespace f3_00d739c0 {
 struct Obj_0115f58c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18608,6 +19669,7 @@ void __cdecl FUN_00d739c0() {
 }
 
 // @f3 0x00d73ab0
+// Start-up code: builds Havok's type description (hkClass) of hkHingeLimitsDataConstraintBasisB.
 namespace f3_00d73ab0 {
 struct Obj_0115f67c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18621,6 +19683,7 @@ void __cdecl FUN_00d73ab0() {
 }
 
 // @f3 0x00d73c00
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintDataScheme.
 namespace f3_00d73c00 {
 struct Obj_0115f7cc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18634,6 +19697,7 @@ void __cdecl FUN_00d73c00() {
 }
 
 // @f3 0x00d73a20
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainDriverDataTarget.
 namespace f3_00d73a20 {
 struct Obj_0115f5ec {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18647,6 +19711,7 @@ void __cdecl FUN_00d73a20() {
 }
 
 // @f3 0x00d73b70
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringChainDataConstraintInfo.
 namespace f3_00d73b70 {
 struct Obj_0115f73c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18660,6 +19725,7 @@ void __cdecl FUN_00d73b70() {
 }
 
 // @f3 0x00d73db0
+// Start-up code: builds Havok's type description (hkClass) of hkFakeRigidBodyDeactivator.
 namespace f3_00d73db0 {
 struct Obj_0115f97c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18673,6 +19739,7 @@ void __cdecl FUN_00d73db0() {
 }
 
 // @f3 0x00d73fc0
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedBoxMotion.
 namespace f3_00d73fc0 {
 struct Obj_0115fb8c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18686,6 +19753,7 @@ void __cdecl FUN_00d73fc0() {
 }
 
 // @f3 0x00d742a0
+// Start-up code: builds Havok's type description (hkClass) of hkBroadPhaseHandle.
 namespace f3_00d742a0 {
 struct Obj_0115fe2c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18699,6 +19767,7 @@ void __cdecl FUN_00d742a0() {
 }
 
 // @f3 0x00d74420
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollLimitsDataConstraintBasisA.
 namespace f3_00d74420 {
 struct Obj_0115ffac {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18712,6 +19781,7 @@ void __cdecl FUN_00d74420() {
 }
 
 // @f3 0x00d74720
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsSystemDisplayBinding.
 namespace f3_00d74720 {
 struct Obj_011602ac {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18725,6 +19795,7 @@ void __cdecl FUN_00d74720() {
 }
 
 // @f3 0x00d748d0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstanceWheelInfo.
 namespace f3_00d748d0 {
 struct Obj_0116045c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18738,6 +19809,7 @@ void __cdecl FUN_00d748d0() {
 }
 
 // @f3 0x00d749c0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrakeWheelBrakingProperties.
 namespace f3_00d749c0 {
 struct Obj_0116054c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18751,6 +19823,7 @@ void __cdecl FUN_00d749c0() {
 }
 
 // @f3 0x00d74b70
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescription.
 namespace f3_00d74b70 {
 struct Obj_011606fc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18764,6 +19837,7 @@ void __cdecl FUN_00d74b70() {
 }
 
 // @f3 0x00d74c60
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspensionSuspensionWheelParameters.
 namespace f3_00d74c60 {
 struct Obj_011607ec {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18777,6 +19851,7 @@ void __cdecl FUN_00d74c60() {
 }
 
 // @f3 0x00d74d80
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarkPoint.
 namespace f3_00d74d80 {
 struct Obj_0116090c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18790,6 +19865,7 @@ void __cdecl FUN_00d74d80() {
 }
 
 // @f3 0x00d75030
+// Start-up code: builds Havok's type description (hkClass) of hkDeltaCompressedSkeletalAnimationQuantizationFormat.
 namespace f3_00d75030 {
 struct Obj_01160b94 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18803,6 +19879,7 @@ void __cdecl FUN_00d75030() {
 }
 
 // @f3 0x00d75150
+// Start-up code: builds Havok's type description (hkClass) of hkMeshBinding.
 namespace f3_00d75150 {
 struct Obj_01160cb4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18816,6 +19893,7 @@ void __cdecl FUN_00d75150() {
 }
 
 // @f3 0x00d75210
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperData.
 namespace f3_00d75210 {
 struct Obj_01160d74 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18829,6 +19907,7 @@ void __cdecl FUN_00d75210() {
 }
 
 // @f3 0x00d753f0
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnum.
 namespace f3_00d753f0 {
 struct Obj_01160f54 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18842,6 +19921,7 @@ void __cdecl FUN_00d753f0() {
 }
 
 // @f3 0x00d75500
+// Start-up code: builds Havok's type description (hkClass) of hkAabb.
 namespace f3_00d75500 {
 struct Obj_01161044 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18855,6 +19935,7 @@ void __cdecl FUN_00d75500() {
 }
 
 // @f3 0x00d75630
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedFloat.
 namespace f3_00d75630 {
 struct Obj_01161164 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18868,6 +19949,7 @@ void __cdecl FUN_00d75630() {
 }
 
 // @f3 0x00d75120
+// Start-up code: builds Havok's type description (hkClass) of hkMeshBindingMapping.
 namespace f3m_00d75120 {
 struct InitObj_01160c84 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -18883,6 +19965,7 @@ void __cdecl FUN_00d75120()
 }
 
 // @f3 0x00d751b0
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperDataSimpleMapping.
 namespace f3m_00d751b0 {
 struct InitObj_01160d14 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -18898,6 +19981,7 @@ void __cdecl FUN_00d751b0()
 }
 
 // @f3 0x00d751e0
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperDataChainMapping.
 namespace f3m_00d751e0 {
 struct InitObj_01160d44 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -18913,6 +19997,7 @@ void __cdecl FUN_00d751e0()
 }
 
 // @f3 0x00d75740
+// Start-up code: builds Havok's type description (hkClass) of hkxAttributeGroup.
 namespace f3_00d75740 {
 struct Obj_01161254 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18926,6 +20011,7 @@ void __cdecl FUN_00d75740() {
 }
 
 // @f3 0x00d75240
+// Start-up code: builds Havok's type description (hkClass) of hkAnimatedReferenceFrame.
 namespace f3m_00d75240 {
 struct InitObj_01160da4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -18941,6 +20027,7 @@ void __cdecl FUN_00d75240()
 }
 
 // @f3 0x00d752a0
+// Start-up code: builds Havok's type description (hkClass) of hkBone.
 namespace f3m_00d752a0 {
 struct InitObj_01160e04 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -18956,6 +20043,7 @@ void __cdecl FUN_00d752a0()
 }
 
 // @f3 0x00d75300
+// Start-up code: builds Havok's type description (hkClass) of hkSkeleton.
 namespace f3m_00d75300 {
 struct InitObj_01160e64 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -18971,6 +20059,7 @@ void __cdecl FUN_00d75300()
 }
 
 // @f3 0x00d75800
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedStringStringType.
 namespace f3_00d75800 {
 struct Obj_01161314 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18984,6 +20073,7 @@ void __cdecl FUN_00d75800() {
 }
 
 // @f3 0x00d753c0
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnumItem.
 namespace f3m_00d753c0 {
 struct InitObj_01160f24 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -18999,6 +20089,7 @@ void __cdecl FUN_00d753c0()
 }
 
 // @f3 0x00d75460
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamStringMapStringMap.
 namespace f3m_00d75460 {
 struct InitObj_01160fb4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19014,6 +20105,7 @@ void __cdecl FUN_00d75460()
 }
 
 // @f3 0x00d75890
+// Start-up code: builds Havok's type description (hkClass) of hkxNodeAnnotationData.
 namespace f3_00d75890 {
 struct Obj_011613a4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19027,6 +20119,7 @@ void __cdecl FUN_00d75890() {
 }
 
 // @f3 0x00d75490
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamStringMap.
 namespace f3m_00d75490 {
 struct InitObj_01160fe4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19042,6 +20135,7 @@ void __cdecl FUN_00d75490()
 }
 
 // @f3 0x00d75590
+// Start-up code: builds Havok's type description (hkClass) of hkMotionState.
 namespace f3m_00d75590 {
 struct InitObj_011610d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19057,6 +20151,7 @@ void __cdecl FUN_00d75590()
 }
 
 // @f3 0x00d755f0
+// Start-up code: builds Havok's type description (hkClass) of hkSweptTransform.
 namespace f3m_00d755f0 {
 struct InitObj_01161134 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19072,6 +20167,7 @@ void __cdecl FUN_00d755f0()
 }
 
 // @f3 0x00d75670
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedMatrix.
 namespace f3m_00d75670 {
 struct InitObj_01161194 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19087,6 +20183,7 @@ void __cdecl FUN_00d75670()
 }
 
 // @f3 0x00d75aa0
+// Start-up code: builds Havok's type description (hkClass) of hkxMeshSection.
 namespace f3_00d75aa0 {
 struct Obj_01161584 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19100,6 +20197,7 @@ void __cdecl FUN_00d75aa0() {
 }
 
 // @f3 0x00d756a0
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedQuaternion.
 namespace f3m_00d756a0 {
 struct InitObj_011611c4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19115,6 +20213,7 @@ void __cdecl FUN_00d756a0()
 }
 
 // @f3 0x00d756e0
+// Start-up code: builds Havok's type description (hkClass) of hkxAnimatedVector.
 namespace f3m_00d756e0 {
 struct InitObj_011611f4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19130,6 +20229,7 @@ void __cdecl FUN_00d756e0()
 }
 
 // @f3 0x00d75b30
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4C1T2.
 namespace f3_00d75b30 {
 struct Obj_01161614 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19143,6 +20243,7 @@ void __cdecl FUN_00d75b30() {
 }
 
 // @f3 0x00d75710
+// Start-up code: builds Havok's type description (hkClass) of hkxAttribute.
 namespace f3m_00d75710 {
 struct InitObj_01161224 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19158,6 +20259,7 @@ void __cdecl FUN_00d75710()
 }
 
 // @f3 0x00d75770
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedBool.
 namespace f3m_00d75770 {
 struct InitObj_01161284 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19173,6 +20275,7 @@ void __cdecl FUN_00d75770()
 }
 
 // @f3 0x00d75bc0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4Q4.
 namespace f3_00d75bc0 {
 struct Obj_011616a4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19186,6 +20289,7 @@ void __cdecl FUN_00d75bc0() {
 }
 
 // @f3 0x00d757d0
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedInt.
 namespace f3m_00d757d0 {
 struct InitObj_011612e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19201,6 +20305,7 @@ void __cdecl FUN_00d757d0()
 }
 
 // @f3 0x00d75830
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedString.
 namespace f3m_00d75830 {
 struct InitObj_01161344 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19216,6 +20321,7 @@ void __cdecl FUN_00d75830()
 }
 
 // @f3 0x00d75860
+// Start-up code: builds Havok's type description (hkClass) of hkxCamera.
 namespace f3m_00d75860 {
 struct InitObj_01161374 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19231,6 +20337,7 @@ void __cdecl FUN_00d75860()
 }
 
 // @f3 0x00d75ce0
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainerNamedVariant.
 namespace f3_00d75ce0 {
 struct Obj_011617c4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19244,6 +20351,7 @@ void __cdecl FUN_00d75ce0() {
 }
 
 // @f3 0x00d758c0
+// Start-up code: builds Havok's type description (hkClass) of hkxNode.
 namespace f3m_00d758c0 {
 struct InitObj_011613d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19259,6 +20367,7 @@ void __cdecl FUN_00d758c0()
 }
 
 // @f3 0x00d759d0
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureFile.
 namespace f3m_00d759d0 {
 struct InitObj_011614c4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19274,6 +20383,7 @@ void __cdecl FUN_00d759d0()
 }
 
 // @f3 0x00d75a00
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureInplace.
 namespace f3m_00d75a00 {
 struct InitObj_011614f4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19289,6 +20399,7 @@ void __cdecl FUN_00d75a00()
 }
 
 // @f3 0x00d75d70
+// Start-up code: builds Havok's type description (hkClass) of hkVersioningExceptionsArray.
 namespace f3_00d75d70 {
 struct Obj_01161854 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19302,6 +20413,7 @@ void __cdecl FUN_00d75d70() {
 }
 
 // @f3 0x00d75a70
+// Start-up code: builds Havok's type description (hkClass) of hkxMesh.
 namespace f3m_00d75a70 {
 struct InitObj_01161554 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19317,6 +20429,7 @@ void __cdecl FUN_00d75a70()
 }
 
 // @f3 0x00d75ad0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexBuffer.
 namespace f3m_00d75ad0 {
 struct InitObj_011615b4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19332,6 +20445,7 @@ void __cdecl FUN_00d75ad0()
 }
 
 // @f3 0x00d75f80
+// Start-up code: builds Havok's type description (hkClass) of hkNullCollisionFilter.
 namespace f3_00d75f80 {
 struct Obj_01161a64 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19345,6 +20459,7 @@ void __cdecl FUN_00d75f80() {
 }
 
 // @f3 0x00d6aa00
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarkerList.
 struct hkClassInit_clm_1340fe7c187d49db8cf8 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
 };
@@ -19359,6 +20474,7 @@ void __cdecl FUN_00d6aa00()
 }
 
 // @f3 0x00d75b00
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexFormat.
 namespace f3m_00d75b00 {
 struct InitObj_011615e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19374,6 +20490,7 @@ void __cdecl FUN_00d75b00()
 }
 
 // @f3 0x00d79460
+// Start-up code: builds Havok's type description (hkClass) of hkTriPatchTriangle.
 struct hkClassInit_00d79460 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
 };
@@ -19387,6 +20504,7 @@ void __cdecl FUN_00d79460()
 }
 
 // @f3 0x00d75b60
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4C1T2.
 namespace f3m_00d75b60 {
 struct InitObj_01161644 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19402,6 +20520,7 @@ void __cdecl FUN_00d75b60()
 }
 
 // @f3 0x00d75b90
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4C1Q2.
 namespace f3m_00d75b90 {
 struct InitObj_01161674 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19417,6 +20536,7 @@ void __cdecl FUN_00d75b90()
 }
 
 // @f3 0x00d76310
+// Start-up code: builds Havok's type description (hkClass) of hkListShapeChildInfo.
 namespace f3_00d76310 {
 struct Obj_01161df4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19430,6 +20550,7 @@ void __cdecl FUN_00d76310() {
 }
 
 // @f3 0x00d75bf0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4W4I4C1Q2.
 namespace f3m_00d75bf0 {
 struct InitObj_011616d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19445,6 +20566,7 @@ void __cdecl FUN_00d75bf0()
 }
 
 // @f3 0x00d75c50
+// Start-up code: builds Havok's type description (hkClass) of hkxSkinBinding.
 namespace f3m_00d75c50 {
 struct InitObj_01161734 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19460,6 +20582,7 @@ void __cdecl FUN_00d75c50()
 }
 
 // @f3 0x00d75c80
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileHeader.
 namespace f3m_00d75c80 {
 struct InitObj_01161764 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19475,6 +20598,7 @@ void __cdecl FUN_00d75c80()
 }
 
 // @f3 0x00d764d0
+// Start-up code: builds Havok's type description (hkClass) of hkPhantomCallbackShape.
 namespace f3_00d764d0 {
 struct Obj_01161fa4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19488,6 +20612,7 @@ void __cdecl FUN_00d764d0() {
 }
 
 // @f3 0x00d75cb0
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileSectionHeader.
 namespace f3m_00d75cb0 {
 struct InitObj_01161794 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19503,6 +20628,7 @@ void __cdecl FUN_00d75cb0()
 }
 
 // @f3 0x00d75d10
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainer.
 namespace f3m_00d75d10 {
 struct InitObj_011617f4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19518,6 +20644,7 @@ void __cdecl FUN_00d75d10()
 }
 
 // @f3 0x00d765f0
+// Start-up code: builds Havok's type description (hkClass) of hkSphereRepShape.
 namespace f3_00d765f0 {
 struct Obj_011620c4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19531,6 +20658,7 @@ void __cdecl FUN_00d765f0() {
 }
 
 // @f3 0x00d75d40
+// Start-up code: builds Havok's type description (hkClass) of hkVersioningExceptionsArrayVersioningException.
 namespace f3m_00d75d40 {
 struct InitObj_01161824 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19546,6 +20674,7 @@ void __cdecl FUN_00d75d40()
 }
 
 // @f3 0x00d75dd0
+// Start-up code: builds Havok's type description (hkClass) of hkCdBody.
 namespace f3m_00d75dd0 {
 struct InitObj_011618b4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19561,6 +20690,7 @@ void __cdecl FUN_00d75dd0()
 }
 
 // @f3 0x00d75ec0
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilter.
 namespace f3m_00d75ec0 {
 struct InitObj_011619a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -19576,6 +20706,7 @@ void __cdecl FUN_00d75ec0()
 }
 
 // @f3 0x00d76830
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatus.
 namespace f3_00d76830 {
 struct Obj_01162304 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19589,6 +20720,7 @@ void __cdecl FUN_00d76830() {
 }
 
 // @f3 0x00d76010
+// Start-up code: builds Havok's type description (hkClass) of hkShapeRayCastInput.
 namespace f3m_00d76010 {
 struct InitObj_01161af4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19604,6 +20736,7 @@ void __cdecl FUN_00d76010()
 }
 
 // @f3 0x00d76220
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShapeFourVectors.
 namespace f3m_00d76220 {
 struct InitObj_01161d04 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19619,6 +20752,7 @@ void __cdecl FUN_00d76220()
 }
 
 // @f3 0x00d762b0
+// Start-up code: builds Havok's type description (hkClass) of hkFastMeshShape.
 namespace f3m_00d762b0 {
 struct InitObj_01161d94 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -19634,6 +20768,7 @@ void __cdecl FUN_00d762b0()
 }
 
 // @f3 0x00d769f0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInfo.
 namespace f3_00d769f0 {
 struct Obj_011624b4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19647,6 +20782,7 @@ void __cdecl FUN_00d769f0() {
 }
 
 // @f3 0x00d762e0
+// Start-up code: builds Havok's type description (hkClass) of hkHeightFieldShape.
 namespace f3m_00d762e0 {
 struct InitObj_01161dc4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -19662,6 +20798,7 @@ void __cdecl FUN_00d762e0()
 }
 
 // @f3 0x00d763b0
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShapeSubpart.
 namespace f3m_00d763b0 {
 struct InitObj_01161e84 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19677,6 +20814,7 @@ void __cdecl FUN_00d763b0()
 }
 
 // @f3 0x00d76b50
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintDataConstraintBasisB.
 namespace f3_00d76b50 {
 struct Obj_01162604 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19690,6 +20828,7 @@ void __cdecl FUN_00d76b50() {
 }
 
 // @f3 0x00d76440
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShapeRay.
 namespace f3m_00d76440 {
 struct InitObj_01161f14 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19705,6 +20844,7 @@ void __cdecl FUN_00d76440()
 }
 
 // @f3 0x00d76560
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShapeTriangle.
 namespace f3m_00d76560 {
 struct InitObj_01162034 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19720,6 +20860,7 @@ void __cdecl FUN_00d76560()
 }
 
 // @f3 0x00d765c0
+// Start-up code: builds Havok's type description (hkClass) of hkSphereShape.
 namespace f3m_00d765c0 {
 struct InitObj_01162094 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -19735,6 +20876,7 @@ void __cdecl FUN_00d765c0()
 }
 
 // @f3 0x00d76e60
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintDataScheme.
 namespace f3_00d76e60 {
 struct Obj_01162904 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19748,6 +20890,7 @@ void __cdecl FUN_00d76e60() {
 }
 
 // @f3 0x00d76620
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShapeSubpartStorage.
 namespace f3m_00d76620 {
 struct InitObj_011620f4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19763,6 +20906,7 @@ void __cdecl FUN_00d76620()
 }
 
 // @f3 0x00d76710
+// Start-up code: builds Havok's type description (hkClass) of hkTriPatchTriangle.
 namespace f3m_00d76710 {
 struct InitObj_011621e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19778,6 +20922,7 @@ void __cdecl FUN_00d76710()
 }
 
 // @f3 0x00d767a0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescriptionAxisDescription.
 namespace f3m_00d767a0 {
 struct InitObj_01162274 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19793,6 +20938,7 @@ void __cdecl FUN_00d767a0()
 }
 
 // @f3 0x00d76fe0
+// Start-up code: builds Havok's type description (hkClass) of hkFakeRigidBodyDeactivator.
 namespace f3_00d76fe0 {
 struct Obj_01162a84 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19806,6 +20952,7 @@ void __cdecl FUN_00d76fe0() {
 }
 
 // @f3 0x00d767d0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescription.
 namespace f3m_00d767d0 {
 struct InitObj_011622a4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19821,6 +20968,7 @@ void __cdecl FUN_00d767d0()
 }
 
 // @f3 0x00d76960
+// Start-up code: builds Havok's type description (hkClass) of hkPropertyValue.
 namespace f3m_00d76960 {
 struct InitObj_01162424 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19836,6 +20984,7 @@ void __cdecl FUN_00d76960()
 }
 
 // @f3 0x00d77130
+// Start-up code: builds Havok's type description (hkClass) of hkFixedRigidMotion.
 namespace f3_00d77130 {
 struct Obj_01162bd4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19849,6 +20998,7 @@ void __cdecl FUN_00d77130() {
 }
 
 // @f3 0x00d76990
+// Start-up code: builds Havok's type description (hkClass) of hkProperty.
 namespace f3m_00d76990 {
 struct InitObj_01162454 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19864,6 +21014,7 @@ void __cdecl FUN_00d76990()
 }
 
 // @f3 0x00d76ac0
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintDataConstraintBasisB.
 namespace f3m_00d76ac0 {
 struct InitObj_01162574 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19879,6 +21030,7 @@ void __cdecl FUN_00d76ac0()
 }
 
 // @f3 0x00d76b20
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintDataConstraintBasisA.
 namespace f3m_00d76b20 {
 struct InitObj_011625d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19894,6 +21046,7 @@ void __cdecl FUN_00d76b20()
 }
 
 // @f3 0x00d77370
+// Start-up code: builds Havok's type description (hkClass) of hkMultiThreadLock.
 namespace f3_00d77370 {
 struct Obj_01162e14 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19907,6 +21060,7 @@ void __cdecl FUN_00d77370() {
 }
 
 // @f3 0x00d76cb0
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintDataConstraintBasisA.
 namespace f3m_00d76cb0 {
 struct InitObj_01162754 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19922,6 +21076,7 @@ void __cdecl FUN_00d76cb0()
 }
 
 // @f3 0x00d76ce0
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintDataConstraintBasisB.
 namespace f3m_00d76ce0 {
 struct InitObj_01162784 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19937,6 +21092,7 @@ void __cdecl FUN_00d76ce0()
 }
 
 // @f3 0x00d76d70
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintDataConstraintBasisA.
 namespace f3m_00d76d70 {
 struct InitObj_01162814 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19952,6 +21108,7 @@ void __cdecl FUN_00d76d70()
 }
 
 // @f3 0x00d775f0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintDataConstraintBasisB.
 namespace f3_00d775f0 {
 struct Obj_01163054 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19965,6 +21122,7 @@ void __cdecl FUN_00d775f0() {
 }
 
 // @f3 0x00d76da0
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintDataConstraintBasisB.
 namespace f3m_00d76da0 {
 struct InitObj_01162844 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -19980,6 +21138,7 @@ void __cdecl FUN_00d76da0()
 }
 
 // @f3 0x00d76ec0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintMotor.
 namespace f3m_00d76ec0 {
 struct InitObj_01162964 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -19995,6 +21154,7 @@ void __cdecl FUN_00d76ec0()
 }
 
 // @f3 0x00d77890
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBodyDisplayBinding.
 namespace f3_00d77890 {
 struct Obj_011632f4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20008,6 +21168,7 @@ void __cdecl FUN_00d77890() {
 }
 
 // @f3 0x00d76fb0
+// Start-up code: builds Havok's type description (hkClass) of hkEntityDeactivator.
 namespace f3m_00d76fb0 {
 struct InitObj_01162a54 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -20023,6 +21184,7 @@ void __cdecl FUN_00d76fb0()
 }
 
 // @f3 0x00d77010
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBody.
 namespace f3m_00d77010 {
 struct InitObj_01162ab4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -20038,6 +21200,7 @@ void __cdecl FUN_00d77010()
 }
 
 // @f3 0x00d77070
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivatorSample.
 namespace f3m_00d77070 {
 struct InitObj_01162b14 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20053,6 +21216,7 @@ void __cdecl FUN_00d77070()
 }
 
 // @f3 0x00d77a70
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstanceWheelInfo.
 namespace f3_00d77a70 {
 struct Obj_011634d4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20066,6 +21230,7 @@ void __cdecl FUN_00d77a70() {
 }
 
 // @f3 0x00d771c0
+// Start-up code: builds Havok's type description (hkClass) of hkSphereMotion.
 namespace f3m_00d771c0 {
 struct InitObj_01162c64 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -20081,6 +21246,7 @@ void __cdecl FUN_00d771c0()
 }
 
 // @f3 0x00d771f0
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedBoxMotion.
 namespace f3m_00d771f0 {
 struct InitObj_01162c94 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -20096,6 +21262,7 @@ void __cdecl FUN_00d771f0()
 }
 
 // @f3 0x00d7bd30
+// Start-up code: builds Havok's type description (hkClass) of hkPhantomCallbackShape.
 namespace f3m_00d7bd30 {
 struct hkClassRegistry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -20111,6 +21278,7 @@ void __cdecl FUN_00d7bd30()
 }
 
 // @f3 0x00d77220
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedSphereMotion.
 namespace f3m_00d77220 {
 struct InitObj_01162cc4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -20126,6 +21294,7 @@ void __cdecl FUN_00d77220()
 }
 
 // @f3 0x00d77bc0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputStatus.
 namespace f3_00d77bc0 {
 struct Obj_01163624 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20139,6 +21308,7 @@ void __cdecl FUN_00d77bc0() {
 }
 
 // @f3 0x00d77250
+// Start-up code: builds Havok's type description (hkClass) of hkThinBoxMotion.
 namespace f3m_00d77250 {
 struct InitObj_01162cf4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -20154,6 +21324,7 @@ void __cdecl FUN_00d77250()
 }
 
 // @f3 0x00d774d0
+// Start-up code: builds Havok's type description (hkClass) of hkBroadPhaseHandle.
 namespace f3m_00d774d0 {
 struct InitObj_01162f34 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20169,6 +21340,7 @@ void __cdecl FUN_00d774d0()
 }
 
 // @f3 0x00d61960
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShape.
 namespace f3m_00d61960 {
 struct Registry {
     void FUN_009b08a0(int a1, int a2, int a3, int a4, int a5, int a6,
@@ -20185,6 +21357,7 @@ void __cdecl FUN_00d61960()
 }
 
 // @f3 0x00d77ce0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSteering.
 namespace f3_00d77ce0 {
 struct Obj_01163744 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20198,6 +21371,7 @@ void __cdecl FUN_00d77ce0() {
 }
 
 // @f3 0x00d77530
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCodeCodeInfo.
 namespace f3m_00d77530 {
 struct InitObj_01162f94 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20213,6 +21387,7 @@ void __cdecl FUN_00d77530()
 }
 
 // @f3 0x00d77740
+// Start-up code: builds Havok's type description (hkClass) of hkCharacterProxyCinfo.
 namespace f3m_00d77740 {
 struct InitObj_011631a4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20228,6 +21403,7 @@ void __cdecl FUN_00d77740()
 }
 
 // @f3 0x00d77800
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilterCollisionPair.
 namespace f3m_00d77800 {
 struct InitObj_01163264 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20243,6 +21419,7 @@ void __cdecl FUN_00d77800()
 }
 
 // @f3 0x00d77ef0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleVelocityDamper.
 namespace f3_00d77ef0 {
 struct Obj_01163954 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20256,6 +21433,7 @@ void __cdecl FUN_00d77ef0() {
 }
 
 // @f3 0x00d778c0
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsSystemDisplayBinding.
 namespace f3m_00d778c0 {
 struct InitObj_01163324 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20271,6 +21449,7 @@ void __cdecl FUN_00d778c0()
 }
 
 // @f3 0x00d778f0
+// Start-up code: builds Havok's type description (hkClass) of hkDisplayBindingData.
 namespace f3m_00d778f0 {
 struct InitObj_01163354 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20286,6 +21465,7 @@ void __cdecl FUN_00d778f0()
 }
 
 // @f3 0x00d779b0
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransformsDisplayTransformPair.
 namespace f3m_00d779b0 {
 struct InitObj_01163414 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20301,6 +21481,7 @@ void __cdecl FUN_00d779b0()
 }
 
 // @f3 0x00d780a0
+// Start-up code: builds Havok's type description (hkClass) of hkAnnotationTrack.
 namespace f3_00d780a0 {
 struct Obj_01163aec {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20314,6 +21495,7 @@ void __cdecl FUN_00d780a0() {
 }
 
 // @f3 0x00d77a10
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDataWheelComponentParams.
 namespace f3m_00d77a10 {
 struct InitObj_01163474 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20329,6 +21511,7 @@ void __cdecl FUN_00d77a10()
 }
 
 // @f3 0x00d77ad0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleAerodynamics.
 namespace f3m_00d77ad0 {
 struct InitObj_01163534 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -20344,6 +21527,7 @@ void __cdecl FUN_00d77ad0()
 }
 
 // @f3 0x00d781f0
+// Start-up code: builds Havok's type description (hkClass) of hkMeshBindingMapping.
 namespace f3_00d781f0 {
 struct Obj_01163c3c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20357,6 +21541,7 @@ void __cdecl FUN_00d781f0() {
 }
 
 // @f3 0x00d61d90
+// Start-up code: builds Havok's type description (hkClass) of hkStorageSampledHeightFieldShape.
 namespace f3m_00d61d90 {
 
 struct hkRegistry {
@@ -20374,6 +21559,7 @@ void __cdecl FUN_00d61d90()
 }
 
 // @f3 0x00d77b30
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleBrake.
 namespace f3m_00d77b30 {
 struct InitObj_01163594 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -20389,6 +21575,7 @@ void __cdecl FUN_00d77b30()
 }
 
 // @f3 0x00d77bf0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInput.
 namespace f3m_00d77bf0 {
 struct InitObj_01163654 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -20404,6 +21591,7 @@ void __cdecl FUN_00d77bf0()
 }
 
 // @f3 0x00d77c80
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleEngine.
 namespace f3m_00d77c80 {
 struct InitObj_011636e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -20419,6 +21607,7 @@ void __cdecl FUN_00d77c80()
 }
 
 // @f3 0x00d78370
+// Start-up code: builds Havok's type description (hkClass) of hkBone.
 namespace f3_00d78370 {
 struct Obj_01163dbc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20432,6 +21621,7 @@ void __cdecl FUN_00d78370() {
 }
 
 // @f3 0x00d77d40
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspensionSuspensionWheelParameters.
 namespace f3m_00d77d40 {
 struct InitObj_011637a4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20447,6 +21637,7 @@ void __cdecl FUN_00d77d40()
 }
 
 // @f3 0x00d77da0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspensionWheelSpringSuspensionParameters.
 namespace f3m_00d77da0 {
 struct InitObj_01163804 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20462,6 +21653,7 @@ void __cdecl FUN_00d77da0()
 }
 
 // @f3 0x00d77e00
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleTransmission.
 namespace f3m_00d77e00 {
 struct InitObj_01163864 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -20477,6 +21669,7 @@ void __cdecl FUN_00d77e00()
 }
 
 // @f3 0x00d78460
+// Start-up code: builds Havok's type description (hkClass) of hkClass.
 namespace f3_00d78460 {
 struct Obj_01163eac {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20490,6 +21683,7 @@ void __cdecl FUN_00d78460() {
 }
 
 // @f3 0x00d77e60
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarkPoint.
 namespace f3m_00d77e60 {
 struct InitObj_011638c4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20505,6 +21699,7 @@ void __cdecl FUN_00d77e60()
 }
 
 // @f3 0x00d78040
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationBinding.
 namespace f3m_00d78040 {
 struct InitObj_01163a8c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20520,6 +21715,7 @@ void __cdecl FUN_00d78040()
 }
 
 // @f3 0x00d785f0
+// Start-up code: builds Havok's type description (hkClass) of hkSphere.
 namespace f3_00d785f0 {
 struct Obj_0116402c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20533,6 +21729,7 @@ void __cdecl FUN_00d785f0() {
 }
 
 // @f3 0x00d78070
+// Start-up code: builds Havok's type description (hkClass) of hkAnnotationTrackAnnotation.
 namespace f3m_00d78070 {
 struct InitObj_01163abc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20548,6 +21745,7 @@ void __cdecl FUN_00d78070()
 }
 
 // @f3 0x00d78100
+// Start-up code: builds Havok's type description (hkClass) of hkDeltaCompressedSkeletalAnimationQuantizationFormat.
 namespace f3m_00d78100 {
 struct InitObj_01163b4c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20563,6 +21761,7 @@ void __cdecl FUN_00d78100()
 }
 
 // @f3 0x00d78190
+// Start-up code: builds Havok's type description (hkClass) of hkWaveletSkeletalAnimationQuantizationFormat.
 namespace f3m_00d78190 {
 struct InitObj_01163bdc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20578,6 +21777,7 @@ void __cdecl FUN_00d78190()
 }
 
 // @f3 0x00d786b0
+// Start-up code: builds Havok's type description (hkClass) of hkxNode.
 namespace f3_00d786b0 {
 struct Obj_011640ec {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20591,6 +21791,7 @@ void __cdecl FUN_00d786b0() {
 }
 
 // @f3 0x00d78220
+// Start-up code: builds Havok's type description (hkClass) of hkMeshBinding.
 namespace f3m_00d78220 {
 struct InitObj_01163c6c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20606,6 +21807,7 @@ void __cdecl FUN_00d78220()
 }
 
 // @f3 0x00d782b0
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperDataChainMapping.
 namespace f3m_00d782b0 {
 struct InitObj_01163cfc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20621,6 +21823,7 @@ void __cdecl FUN_00d782b0()
 }
 
 // @f3 0x00d782e0
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapperData.
 namespace f3m_00d782e0 {
 struct InitObj_01163d2c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20636,6 +21839,7 @@ void __cdecl FUN_00d782e0()
 }
 
 // @f3 0x00d787b0
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureInplace.
 namespace f3_00d787b0 {
 struct Obj_011641dc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20649,6 +21853,7 @@ void __cdecl FUN_00d787b0() {
 }
 
 // @f3 0x00d78310
+// Start-up code: builds Havok's type description (hkClass) of hkAnimatedReferenceFrame.
 namespace f3m_00d78310 {
 struct InitObj_01163d5c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -20664,6 +21869,7 @@ void __cdecl FUN_00d78310()
 }
 
 // @f3 0x00d783a0
+// Start-up code: builds Havok's type description (hkClass) of hkBoneAttachment.
 namespace f3m_00d783a0 {
 struct InitObj_01163dec {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20679,6 +21885,7 @@ void __cdecl FUN_00d783a0()
 }
 
 // @f3 0x00d78880
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexBuffer.
 namespace f3_00d78880 {
 struct Obj_0116429c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20692,6 +21899,7 @@ void __cdecl FUN_00d78880() {
 }
 
 // @f3 0x00d783d0
+// Start-up code: builds Havok's type description (hkClass) of hkSkeleton.
 namespace f3m_00d783d0 {
 struct InitObj_01163e1c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20707,6 +21915,7 @@ void __cdecl FUN_00d783d0()
 }
 
 // @f3 0x00d784c0
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnum.
 namespace f3m_00d784c0 {
 struct InitObj_01163f0c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20722,6 +21931,7 @@ void __cdecl FUN_00d784c0()
 }
 
 // @f3 0x00d78560
+// Start-up code: builds Havok's type description (hkClass) of hkContactPoint.
 namespace f3m_00d78560 {
 struct InitObj_01163f9c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20737,6 +21947,7 @@ void __cdecl FUN_00d78560()
 }
 
 // @f3 0x00d789a0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4W4I4C1Q2.
 namespace f3_00d789a0 {
 struct Obj_011643bc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20750,6 +21961,7 @@ void __cdecl FUN_00d789a0() {
 }
 
 // @f3 0x00d78620
+// Start-up code: builds Havok's type description (hkClass) of hkSweptTransform.
 namespace f3m_00d78620 {
 struct InitObj_0116405c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20765,6 +21977,7 @@ void __cdecl FUN_00d78620()
 }
 
 // @f3 0x00d6b090
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleWheelCollide.
 namespace f3m_00d6b090 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -20783,6 +21996,7 @@ void __cdecl FUN_00d6b090()
 }
 
 // @f3 0x00d78650
+// Start-up code: builds Havok's type description (hkClass) of hkxCamera.
 namespace f3m_00d78650 {
 struct InitObj_0116408c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20798,6 +22012,7 @@ void __cdecl FUN_00d78650()
 }
 
 // @f3 0x00d78680
+// Start-up code: builds Havok's type description (hkClass) of hkxNodeAnnotationData.
 namespace f3m_00d78680 {
 struct InitObj_011640bc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20813,6 +22028,7 @@ void __cdecl FUN_00d78680()
 }
 
 // @f3 0x00d78a30
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileHeader.
 namespace f3_00d78a30 {
 struct Obj_0116444c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20826,6 +22042,7 @@ void __cdecl FUN_00d78a30() {
 }
 
 // @f3 0x00d78720
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterialTextureStage.
 namespace f3m_00d78720 {
 struct InitObj_0116414c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20841,6 +22058,7 @@ void __cdecl FUN_00d78720()
 }
 
 // @f3 0x00d78780
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureFile.
 namespace f3m_00d78780 {
 struct InitObj_011641ac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20856,6 +22074,7 @@ void __cdecl FUN_00d78780()
 }
 
 // @f3 0x00d78ac0
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainer.
 namespace f3_00d78ac0 {
 struct Obj_011644dc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20869,6 +22088,7 @@ void __cdecl FUN_00d78ac0() {
 }
 
 // @f3 0x00d78820
+// Start-up code: builds Havok's type description (hkClass) of hkxMesh.
 namespace f3m_00d78820 {
 struct InitObj_0116423c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20884,6 +22104,7 @@ void __cdecl FUN_00d78820()
 }
 
 // @f3 0x00d78850
+// Start-up code: builds Havok's type description (hkClass) of hkxMeshSection.
 namespace f3m_00d78850 {
 struct InitObj_0116426c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20899,6 +22120,7 @@ void __cdecl FUN_00d78850()
 }
 
 // @f3 0x00d788b0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexFormat.
 namespace f3m_00d788b0 {
 struct InitObj_011642cc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20914,6 +22136,7 @@ void __cdecl FUN_00d788b0()
 }
 
 // @f3 0x00d78f70
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShapeFourVectors.
 namespace f3_00d78f70 {
 struct Obj_0116498c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20927,6 +22150,7 @@ void __cdecl FUN_00d78f70() {
 }
 
 // @f3 0x00d788e0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4C1T2.
 namespace f3m_00d788e0 {
 struct InitObj_011642fc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20942,6 +22166,7 @@ void __cdecl FUN_00d788e0()
 }
 
 // @f3 0x00d78910
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4C1T2.
 namespace f3m_00d78910 {
 struct InitObj_0116432c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20957,6 +22182,7 @@ void __cdecl FUN_00d78910()
 }
 
 // @f3 0x00d79a30
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintDataConstraintBasisB.
 class StandIn_9b08a0 {
 public:
     void FUN_009b08a0(void* p1, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11, int i12);
@@ -20970,6 +22196,7 @@ void __cdecl FUN_00d79a30()
 }
 
 // @f3 0x00d78940
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4C1Q2.
 namespace f3m_00d78940 {
 struct InitObj_0116435c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -20985,6 +22212,7 @@ void __cdecl FUN_00d78940()
 }
 
 // @f3 0x00d79100
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShapeSubpart.
 namespace f3_00d79100 {
 struct Obj_01164b0c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20998,6 +22226,7 @@ void __cdecl FUN_00d79100() {
 }
 
 // @f3 0x00d78970
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4Q4.
 namespace f3m_00d78970 {
 struct InitObj_0116438c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21013,6 +22242,7 @@ void __cdecl FUN_00d78970()
 }
 
 // @f3 0x00d789d0
+// Start-up code: builds Havok's type description (hkClass) of hkxScene.
 namespace f3m_00d789d0 {
 struct InitObj_011643ec {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21028,6 +22258,7 @@ void __cdecl FUN_00d789d0()
 }
 
 // @f3 0x00d79340
+// Start-up code: builds Havok's type description (hkClass) of hkSphereRepShape.
 namespace f3_00d79340 {
 struct Obj_01164d4c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -21041,6 +22272,7 @@ void __cdecl FUN_00d79340() {
 }
 
 // @f3 0x00d78a00
+// Start-up code: builds Havok's type description (hkClass) of hkxSkinBinding.
 namespace f3m_00d78a00 {
 struct InitObj_0116441c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21056,6 +22288,7 @@ void __cdecl FUN_00d78a00()
 }
 
 // @f3 0x00d78a60
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileSectionHeader.
 namespace f3m_00d78a60 {
 struct InitObj_0116447c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21071,6 +22304,7 @@ void __cdecl FUN_00d78a60()
 }
 
 // @f3 0x00d78a90
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainerNamedVariant.
 namespace f3m_00d78a90 {
 struct InitObj_011644ac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21086,6 +22320,7 @@ void __cdecl FUN_00d78a90()
 }
 
 // @f3 0x00d796b0
+// Start-up code: builds Havok's type description (hkClass) of hkPropertyValue.
 namespace f3_00d796b0 {
 struct Obj_011650ac {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -21099,6 +22334,7 @@ void __cdecl FUN_00d796b0() {
 }
 
 // @f3 0x00d78b20
+// Start-up code: builds Havok's type description (hkClass) of hkCdBody.
 namespace f3m_00d78b20 {
 struct InitObj_0116453c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21114,6 +22350,7 @@ void __cdecl FUN_00d78b20()
 }
 
 // @f3 0x00d78c10
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilter.
 namespace f3m_00d78c10 {
 struct InitObj_0116462c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -21129,6 +22366,7 @@ void __cdecl FUN_00d78c10()
 }
 
 // @f3 0x00d78cd0
+// Start-up code: builds Havok's type description (hkClass) of hkNullCollisionFilter.
 namespace f3m_00d78cd0 {
 struct InitObj_011646ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -21144,6 +22382,7 @@ void __cdecl FUN_00d78cd0()
 }
 
 // @f3 0x00d797e0
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintDataConstraintBasisA.
 namespace f3_00d797e0 {
 struct Obj_011651cc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -21157,6 +22396,7 @@ void __cdecl FUN_00d797e0() {
 }
 
 // @f3 0x00d78d60
+// Start-up code: builds Havok's type description (hkClass) of hkShapeRayCastInput.
 namespace f3m_00d78d60 {
 struct InitObj_0116477c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21172,6 +22412,7 @@ void __cdecl FUN_00d78d60()
 }
 
 // @f3 0x00d79000
+// Start-up code: builds Havok's type description (hkClass) of hkFastMeshShape.
 namespace f3m_00d79000 {
 struct InitObj_01164a1c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -21187,6 +22428,7 @@ void __cdecl FUN_00d79000()
 }
 
 // @f3 0x00d790c0
+// Start-up code: builds Havok's type description (hkClass) of hkMeshMaterial.
 namespace f3m_00d790c0 {
 struct InitObj_01164adc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21202,6 +22444,7 @@ void __cdecl FUN_00d790c0()
 }
 
 // @f3 0x00d79220
+// Start-up code: builds Havok's type description (hkClass) of hkPhantomCallbackShape.
 namespace f3m_00d79220 {
 struct InitObj_01164c2c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -21217,6 +22460,7 @@ void __cdecl FUN_00d79220()
 }
 
 // @f3 0x00d792b0
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShapeTriangle.
 namespace f3m_00d792b0 {
 struct InitObj_01164cbc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21232,6 +22476,7 @@ void __cdecl FUN_00d792b0()
 }
 
 // @f3 0x00d79370
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShapeSubpartStorage.
 namespace f3m_00d79370 {
 struct InitObj_01164d7c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21247,6 +22492,7 @@ void __cdecl FUN_00d79370()
 }
 
 // @f3 0x00d79520
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescription.
 namespace f3m_00d79520 {
 struct InitObj_01164f2c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21262,6 +22508,7 @@ void __cdecl FUN_00d79520()
 }
 
 // @f3 0x00d79550
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatusAxisStatus.
 namespace f3m_00d79550 {
 struct InitObj_01164f5c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21277,6 +22524,7 @@ void __cdecl FUN_00d79550()
 }
 
 // @f3 0x00d796e0
+// Start-up code: builds Havok's type description (hkClass) of hkProperty.
 namespace f3m_00d796e0 {
 struct InitObj_011650dc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21292,6 +22540,7 @@ void __cdecl FUN_00d796e0()
 }
 
 // @f3 0x00d79740
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInfo.
 namespace f3m_00d79740 {
 struct InitObj_0116513c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21307,6 +22556,7 @@ void __cdecl FUN_00d79740()
 }
 
 // @f3 0x00d79870
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintDataConstraintBasisA.
 namespace f3m_00d79870 {
 struct InitObj_0116525c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21322,6 +22572,7 @@ void __cdecl FUN_00d79870()
 }
 
 // @f3 0x00d798a0
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintDataConstraintBasisB.
 namespace f3m_00d798a0 {
 struct InitObj_0116528c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21337,6 +22588,7 @@ void __cdecl FUN_00d798a0()
 }
 
 // @f3 0x00d79a00
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintDataConstraintBasisA.
 namespace f3m_00d79a00 {
 struct InitObj_011653dc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21352,6 +22604,7 @@ void __cdecl FUN_00d79a00()
 }
 
 // @f3 0x00d79ac0
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintDataConstraintBasisA.
 namespace f3m_00d79ac0 {
 struct InitObj_0116549c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21367,6 +22620,7 @@ void __cdecl FUN_00d79ac0()
 }
 
 // @f3 0x00d79af0
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintDataConstraintBasisB.
 namespace f3m_00d79af0 {
 struct InitObj_011654cc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21382,6 +22636,7 @@ void __cdecl FUN_00d79af0()
 }
 
 // @f3 0x00d79bb0
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintDataScheme.
 namespace f3m_00d79bb0 {
 struct InitObj_0116558c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21397,6 +22652,7 @@ void __cdecl FUN_00d79bb0()
 }
 
 // @f3 0x00d79d00
+// Start-up code: builds Havok's type description (hkClass) of hkEntityDeactivator.
 namespace f3m_00d79d00 {
 struct InitObj_011656dc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -21412,6 +22668,7 @@ void __cdecl FUN_00d79d00()
 }
 
 // @f3 0x00d79d30
+// Start-up code: builds Havok's type description (hkClass) of hkFakeRigidBodyDeactivator.
 namespace f3m_00d79d30 {
 struct InitObj_0116570c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -21427,6 +22684,7 @@ void __cdecl FUN_00d79d30()
 }
 
 // @f3 0x00d79dc0
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivatorSample.
 namespace f3m_00d79dc0 {
 struct InitObj_0116579c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21442,6 +22700,7 @@ void __cdecl FUN_00d79dc0()
 }
 
 // @f3 0x00d79e80
+// Start-up code: builds Havok's type description (hkClass) of hkFixedRigidMotion.
 namespace f3m_00d79e80 {
 struct InitObj_0116585c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -21457,6 +22716,7 @@ void __cdecl FUN_00d79e80()
 }
 
 // @f3 0x00d79f70
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedSphereMotion.
 namespace f3m_00d79f70 {
 struct InitObj_0116594c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -21472,6 +22732,7 @@ void __cdecl FUN_00d79f70()
 }
 
 // @f3 0x00d7a1c0
+// Start-up code: builds Havok's type description (hkClass) of hkBroadPhaseHandle.
 namespace f3m_00d7a1c0 {
 struct InitObj_01165b5c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21487,6 +22748,7 @@ void __cdecl FUN_00d7a1c0()
 }
 
 // @f3 0x00d7a220
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCodeCodeInfo.
 namespace f3m_00d7a220 {
 struct InitObj_01165bbc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21502,6 +22764,7 @@ void __cdecl FUN_00d7a220()
 }
 
 // @f3 0x00d7a2b0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintDataConstraintBasisA.
 namespace f3m_00d7a2b0 {
 struct InitObj_01165c4c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21517,6 +22780,7 @@ void __cdecl FUN_00d7a2b0()
 }
 
 // @f3 0x00d7a4f0
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilterCollisionPair.
 namespace f3m_00d7a4f0 {
 struct InitObj_01165e8c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21532,6 +22796,7 @@ void __cdecl FUN_00d7a4f0()
 }
 
 // @f3 0x00d7a610
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransformsDisplayTransformPair.
 namespace f3m_00d7a610 {
 struct InitObj_01165fac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21547,6 +22812,7 @@ void __cdecl FUN_00d7a610()
 }
 
 // @f3 0x00d7a6d0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstanceWheelInfo.
 namespace f3m_00d7a6d0 {
 struct InitObj_0116606c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21562,6 +22828,7 @@ void __cdecl FUN_00d7a6d0()
 }
 
 // @f3 0x00d7a730
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleAerodynamics.
 namespace f3m_00d7a730 {
 struct InitObj_011660cc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -21577,6 +22844,7 @@ void __cdecl FUN_00d7a730()
 }
 
 // @f3 0x00d7a820
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputStatus.
 namespace f3m_00d7a820 {
 struct InitObj_011661bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -21592,6 +22860,7 @@ void __cdecl FUN_00d7a820()
 }
 
 // @f3 0x00d7a850
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInput.
 namespace f3m_00d7a850 {
 struct InitObj_011661ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -21607,6 +22876,7 @@ void __cdecl FUN_00d7a850()
 }
 
 // @f3 0x00d7a8e0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleEngine.
 namespace f3m_00d7a8e0 {
 struct InitObj_0116627c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -21622,6 +22892,7 @@ void __cdecl FUN_00d7a8e0()
 }
 
 // @f3 0x00d7a9a0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspensionSuspensionWheelParameters.
 namespace f3m_00d7a9a0 {
 struct InitObj_0116633c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21637,6 +22908,7 @@ void __cdecl FUN_00d7a9a0()
 }
 
 // @f3 0x00d7aa60
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleTransmission.
 namespace f3m_00d7aa60 {
 struct InitObj_011663fc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -21652,6 +22924,7 @@ void __cdecl FUN_00d7aa60()
 }
 
 // @f3 0x00d7ab50
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleVelocityDamper.
 namespace f3m_00d7ab50 {
 struct InitObj_011664ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -21667,6 +22940,7 @@ void __cdecl FUN_00d7ab50()
 }
 
 // @f3 0x00d69ac0
+// Start-up code: builds Havok's type description (hkClass) of hkBreakableConstraintData.
 namespace f3m_00d69ac0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -21683,6 +22957,7 @@ void __cdecl FUN_00d69ac0()
 }
 
 // @f3 0x00d7acd0
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationTrackAnnotation.
 namespace f3m_00d7acd0 {
 struct InitObj_01166654 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21698,6 +22973,7 @@ void __cdecl FUN_00d7acd0()
 }
 
 // @f3 0x00d7ad00
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationTrack.
 namespace f3m_00d7ad00 {
 struct InitObj_01166684 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21713,6 +22989,7 @@ void __cdecl FUN_00d7ad00()
 }
 
 // @f3 0x00d7adf0
+// Start-up code: builds Havok's type description (hkClass) of hkWaveletCompressedAnimationQuantizationFormat.
 namespace f3m_00d7adf0 {
 struct InitObj_01166774 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21728,6 +23005,7 @@ void __cdecl FUN_00d7adf0()
 }
 
 // @f3 0x00d7ae50
+// Start-up code: builds Havok's type description (hkClass) of hkMeshBinding.
 namespace f3m_00d7ae50 {
 struct InitObj_011667d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21743,6 +23021,7 @@ void __cdecl FUN_00d7ae50()
 }
 
 // @f3 0x00d7ae80
+// Start-up code: builds Havok's type description (hkClass) of hkExtractedMotion.
 namespace f3m_00d7ae80 {
 struct InitObj_01166804 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -21758,6 +23037,7 @@ void __cdecl FUN_00d7ae80()
 }
 
 // @f3 0x00d7af70
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnumItem.
 namespace f3m_00d7af70 {
 struct InitObj_011668f4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21773,6 +23053,7 @@ void __cdecl FUN_00d7af70()
 }
 
 // @f3 0x00d7b010
+// Start-up code: builds Havok's type description (hkClass) of hkAabb.
 namespace f3m_00d7b010 {
 struct InitObj_01166984 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21788,6 +23069,7 @@ void __cdecl FUN_00d7b010()
 }
 
 // @f3 0x00d7b040
+// Start-up code: builds Havok's type description (hkClass) of hkContactPoint.
 namespace f3m_00d7b040 {
 struct InitObj_011669b4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21803,6 +23085,7 @@ void __cdecl FUN_00d7b040()
 }
 
 // @f3 0x00d7b0a0
+// Start-up code: builds Havok's type description (hkClass) of hkSphere.
 namespace f3m_00d7b0a0 {
 struct InitObj_01166a14 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21818,6 +23101,7 @@ void __cdecl FUN_00d7b0a0()
 }
 
 // @f3 0x00d7b130
+// Start-up code: builds Havok's type description (hkClass) of hkxNodeAnnotationData.
 namespace f3m_00d7b130 {
 struct InitObj_01166aa4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21833,6 +23117,7 @@ void __cdecl FUN_00d7b130()
 }
 
 // @f3 0x00d7b1d0
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterialTextureStage.
 namespace f3m_00d7b1d0 {
 struct InitObj_01166b34 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21848,6 +23133,7 @@ void __cdecl FUN_00d7b1d0()
 }
 
 // @f3 0x00d7b230
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureFile.
 namespace f3m_00d7b230 {
 struct InitObj_01166b94 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21863,6 +23149,7 @@ void __cdecl FUN_00d7b230()
 }
 
 // @f3 0x00d7b260
+// Start-up code: builds Havok's type description (hkClass) of hkxTextureInplace.
 namespace f3m_00d7b260 {
 struct InitObj_01166bc4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21878,6 +23165,7 @@ void __cdecl FUN_00d7b260()
 }
 
 // @f3 0x00d7b300
+// Start-up code: builds Havok's type description (hkClass) of hkxMeshSection.
 namespace f3m_00d7b300 {
 struct InitObj_01166c54 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21893,6 +23181,7 @@ void __cdecl FUN_00d7b300()
 }
 
 // @f3 0x00d7b360
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexFormat.
 namespace f3m_00d7b360 {
 struct InitObj_01166cb4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21908,6 +23197,7 @@ void __cdecl FUN_00d7b360()
 }
 
 // @f3 0x00d7b390
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4C1T2.
 namespace f3m_00d7b390 {
 struct InitObj_01166ce4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21923,6 +23213,7 @@ void __cdecl FUN_00d7b390()
 }
 
 // @f3 0x00d7b3f0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4W4I4C1Q2.
 namespace f3m_00d7b3f0 {
 struct InitObj_01166d44 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21938,6 +23229,7 @@ void __cdecl FUN_00d7b3f0()
 }
 
 // @f3 0x00d7b480
+// Start-up code: builds Havok's type description (hkClass) of hkBone.
 namespace f3m_00d7b480 {
 struct InitObj_01166dd4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21953,6 +23245,7 @@ void __cdecl FUN_00d7b480()
 }
 
 // @f3 0x00d7b4e0
+// Start-up code: builds Havok's type description (hkClass) of hkSkeleton.
 namespace f3m_00d7b4e0 {
 struct InitObj_01166e34 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21968,6 +23261,7 @@ void __cdecl FUN_00d7b4e0()
 }
 
 // @f3 0x00d7b510
+// Start-up code: builds Havok's type description (hkClass) of hkxScene.
 namespace f3m_00d7b510 {
 struct InitObj_01166e64 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21983,6 +23277,7 @@ void __cdecl FUN_00d7b510()
 }
 
 // @f3 0x00d7b540
+// Start-up code: builds Havok's type description (hkClass) of hkxSkinBinding.
 namespace f3m_00d7b540 {
 struct InitObj_01166e94 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -21998,6 +23293,7 @@ void __cdecl FUN_00d7b540()
 }
 
 // @f3 0x00d7b570
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileHeader.
 namespace f3m_00d7b570 {
 struct InitObj_01166ec4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22013,6 +23309,7 @@ void __cdecl FUN_00d7b570()
 }
 
 // @f3 0x00d7b5d0
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainerNamedVariant.
 namespace f3m_00d7b5d0 {
 struct InitObj_01166f24 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22028,6 +23325,7 @@ void __cdecl FUN_00d7b5d0()
 }
 
 // @f3 0x00d7b600
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainer.
 namespace f3m_00d7b600 {
 struct InitObj_01166f54 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22043,6 +23341,7 @@ void __cdecl FUN_00d7b600()
 }
 
 // @f3 0x00d7b720
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilter.
 namespace f3m_00d7b720 {
 struct InitObj_01167074 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -22058,6 +23357,7 @@ void __cdecl FUN_00d7b720()
 }
 
 // @f3 0x00d7b7e0
+// Start-up code: builds Havok's type description (hkClass) of hkNullCollisionFilter.
 namespace f3m_00d7b7e0 {
 struct InitObj_01167134 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -22073,6 +23373,7 @@ void __cdecl FUN_00d7b7e0()
 }
 
 // @f3 0x00d7ba80
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShapeFourVectors.
 namespace f3m_00d7ba80 {
 struct InitObj_011673d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22088,6 +23389,7 @@ void __cdecl FUN_00d7ba80()
 }
 
 // @f3 0x00d7bb10
+// Start-up code: builds Havok's type description (hkClass) of hkFastMeshShape.
 namespace f3m_00d7bb10 {
 struct InitObj_01167464 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -22103,6 +23405,7 @@ void __cdecl FUN_00d7bb10()
 }
 
 // @f3 0x00d7bb40
+// Start-up code: builds Havok's type description (hkClass) of hkHeightFieldShape.
 namespace f3m_00d7bb40 {
 struct InitObj_01167494 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -22118,6 +23421,7 @@ void __cdecl FUN_00d7bb40()
 }
 
 // @f3 0x00d7bb70
+// Start-up code: builds Havok's type description (hkClass) of hkListShapeChildInfo.
 namespace f3m_00d7bb70 {
 struct InitObj_011674c4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22133,6 +23437,7 @@ void __cdecl FUN_00d7bb70()
 }
 
 // @f3 0x00d7bc10
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShapeSubpart.
 namespace f3m_00d7bc10 {
 struct InitObj_01167554 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22148,6 +23453,7 @@ void __cdecl FUN_00d7bc10()
 }
 
 // @f3 0x00d7bca0
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShapeRay.
 namespace f3m_00d7bca0 {
 struct InitObj_011675e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22163,6 +23469,7 @@ void __cdecl FUN_00d7bca0()
 }
 
 // @f3 0x00d7be50
+// Start-up code: builds Havok's type description (hkClass) of hkSphereRepShape.
 namespace f3m_00d7be50 {
 struct InitObj_01167794 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -22178,6 +23485,7 @@ void __cdecl FUN_00d7be50()
 }
 
 // @f3 0x00d7be80
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShapeSubpartStorage.
 namespace f3m_00d7be80 {
 struct InitObj_011677c4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22193,6 +23501,7 @@ void __cdecl FUN_00d7be80()
 }
 
 // @f3 0x00d7c070
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescriptionAxisDescription.
 namespace f3m_00d7c070 {
 struct InitObj_011679a4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22208,6 +23517,7 @@ void __cdecl FUN_00d7c070()
 }
 
 // @f3 0x00d7c0a0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionDescription.
 namespace f3m_00d7c0a0 {
 struct InitObj_011679d4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22223,6 +23533,7 @@ void __cdecl FUN_00d7c0a0()
 }
 
 // @f3 0x00d7c0d0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatusAxisStatus.
 namespace f3m_00d7c0d0 {
 struct InitObj_01167a04 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22238,6 +23549,7 @@ void __cdecl FUN_00d7c0d0()
 }
 
 // @f3 0x00d7c100
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatus.
 namespace f3m_00d7c100 {
 struct InitObj_01167a34 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22253,6 +23565,7 @@ void __cdecl FUN_00d7c100()
 }
 
 // @f3 0x00d7c2c0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInfo.
 namespace f3m_00d7c2c0 {
 struct InitObj_01167be4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22268,6 +23581,7 @@ void __cdecl FUN_00d7c2c0()
 }
 
 // @f3 0x00d7c360
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintDataConstraintBasisA.
 namespace f3m_00d7c360 {
 struct InitObj_01167c74 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22283,6 +23597,7 @@ void __cdecl FUN_00d7c360()
 }
 
 // @f3 0x00d7c420
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintDataConstraintBasisB.
 namespace f3m_00d7c420 {
 struct InitObj_01167d34 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22298,6 +23613,7 @@ void __cdecl FUN_00d7c420()
 }
 
 // @f3 0x00d7c5a0
+// Start-up code: builds Havok's type description (hkClass) of hkParametricCurve.
 namespace f3m_00d7c5a0 {
 struct InitObj_01167eb4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -22313,6 +23629,7 @@ void __cdecl FUN_00d7c5a0()
 }
 
 // @f3 0x00d7c6d0
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintDataConstraintBasisB.
 namespace f3m_00d7c6d0 {
 struct InitObj_01167fd4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22328,6 +23645,7 @@ void __cdecl FUN_00d7c6d0()
 }
 
 // @f3 0x00d7c760
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintDataConstraintBasisB.
 namespace f3m_00d7c760 {
 struct InitObj_01168064 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22343,6 +23661,7 @@ void __cdecl FUN_00d7c760()
 }
 
 // @f3 0x00d7c7f0
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintDataConstraintBasisA.
 namespace f3m_00d7c7f0 {
 struct InitObj_011680f4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22358,6 +23677,7 @@ void __cdecl FUN_00d7c7f0()
 }
 
 // @f3 0x00d7c820
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintDataConstraintBasisB.
 namespace f3m_00d7c820 {
 struct InitObj_01168124 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22373,6 +23693,7 @@ void __cdecl FUN_00d7c820()
 }
 
 // @f3 0x00d7c970
+// Start-up code: builds Havok's type description (hkClass) of hkEntityDeactivator.
 namespace f3m_00d7c970 {
 struct InitObj_01168274 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -22388,6 +23709,7 @@ void __cdecl FUN_00d7c970()
 }
 
 // @f3 0x00d7c9a0
+// Start-up code: builds Havok's type description (hkClass) of hkFakeRigidBodyDeactivator.
 namespace f3m_00d7c9a0 {
 struct InitObj_011682a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -22403,6 +23725,7 @@ void __cdecl FUN_00d7c9a0()
 }
 
 // @f3 0x00d7ca30
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivatorSample.
 namespace f3m_00d7ca30 {
 struct InitObj_01168334 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22418,6 +23741,7 @@ void __cdecl FUN_00d7ca30()
 }
 
 // @f3 0x00d7caf0
+// Start-up code: builds Havok's type description (hkClass) of hkFixedRigidMotion.
 namespace f3m_00d7caf0 {
 struct InitObj_011683f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -22433,6 +23757,7 @@ void __cdecl FUN_00d7caf0()
 }
 
 // @f3 0x00d7cbe0
+// Start-up code: builds Havok's type description (hkClass) of hkStabilizedSphereMotion.
 namespace f3m_00d7cbe0 {
 struct InitObj_011684e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -22448,6 +23773,7 @@ void __cdecl FUN_00d7cbe0()
 }
 
 // @f3 0x00d7ce40
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceStreamData.
 namespace f3m_00d7ce40 {
 struct InitObj_01168724 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22463,6 +23789,7 @@ void __cdecl FUN_00d7ce40()
 }
 
 // @f3 0x00d7ce70
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCodeCodeInfo.
 namespace f3m_00d7ce70 {
 struct InitObj_01168754 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22478,6 +23805,7 @@ void __cdecl FUN_00d7ce70()
 }
 
 // @f3 0x00d7cfc0
+// Start-up code: builds Havok's type description (hkClass) of hkCharacterProxyCinfo.
 namespace f3m_00d7cfc0 {
 struct InitObj_011688a4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22493,6 +23821,7 @@ void __cdecl FUN_00d7cfc0()
 }
 
 // @f3 0x00d7d080
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilterCollisionPair.
 namespace f3m_00d7d080 {
 struct InitObj_01168964 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22508,6 +23837,7 @@ void __cdecl FUN_00d7d080()
 }
 
 // @f3 0x00d7d1d0
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransformsDisplayTransformPair.
 namespace f3m_00d7d1d0 {
 struct InitObj_01168ab4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22523,6 +23853,7 @@ void __cdecl FUN_00d7d1d0()
 }
 
 // @f3 0x00d7d290
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstanceWheelInfo.
 namespace f3m_00d7d290 {
 struct InitObj_01168b74 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22538,6 +23869,7 @@ void __cdecl FUN_00d7d290()
 }
 
 // @f3 0x00d7d2f0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleAerodynamics.
 namespace f3m_00d7d2f0 {
 struct InitObj_01168bd4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -22553,6 +23885,7 @@ void __cdecl FUN_00d7d2f0()
 }
 
 // @f3 0x00d7d380
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrakeWheelBrakingProperties.
 namespace f3m_00d7d380 {
 struct InitObj_01168c64 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22568,6 +23901,7 @@ void __cdecl FUN_00d7d380()
 }
 
 // @f3 0x00d7d3e0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputStatus.
 namespace f3m_00d7d3e0 {
 struct InitObj_01168cc4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -22583,6 +23917,7 @@ void __cdecl FUN_00d7d3e0()
 }
 
 // @f3 0x00d7d410
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInput.
 namespace f3m_00d7d410 {
 struct InitObj_01168cf4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -22598,6 +23933,7 @@ void __cdecl FUN_00d7d410()
 }
 
 // @f3 0x00d7d4a0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleEngine.
 namespace f3m_00d7d4a0 {
 struct InitObj_01168d84 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -22613,6 +23949,7 @@ void __cdecl FUN_00d7d4a0()
 }
 
 // @f3 0x00d7d560
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspensionSuspensionWheelParameters.
 namespace f3m_00d7d560 {
 struct InitObj_01168e44 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22628,6 +23965,7 @@ void __cdecl FUN_00d7d560()
 }
 
 // @f3 0x00d7d5c0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspensionWheelSpringSuspensionParameters.
 namespace f3m_00d7d5c0 {
 struct InitObj_01168ea4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22643,6 +23981,7 @@ void __cdecl FUN_00d7d5c0()
 }
 
 // @f3 0x00d7d680
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarkPoint.
 namespace f3m_00d7d680 {
 struct InitObj_01168f64 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22658,6 +23997,7 @@ void __cdecl FUN_00d7d680()
 }
 
 // @f3 0x00d7d710
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleVelocityDamper.
 namespace f3m_00d7d710 {
 struct InitObj_01168ff4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -22673,6 +24013,7 @@ void __cdecl FUN_00d7d710()
 }
 
 // @f3 0x00d7e390
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainerNamedVariant.
 namespace f3m_00d7e390 {
 struct InitObj_01169754 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22688,6 +24029,7 @@ void __cdecl FUN_00d7e390()
 }
 
 // @f3 0x00d7e3c0
+// Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainer.
 namespace f3m_00d7e3c0 {
 struct InitObj_01169784 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22735,6 +24077,7 @@ void __cdecl FUN_00d7e5b0()
 }
 
 // @f3 0x00d7e750
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMoppCodeReindexedTerminalClass''
 namespace f3m_00d7e750 {
 struct InitObj_011699b4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22750,6 +24093,7 @@ void __cdecl FUN_00d7e750()
 }
 
 // @f3 0x00d7e780
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMoppCodeCodeInfoClass''
 namespace f3m_00d7e780 {
 struct InitObj_011699e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22829,6 +24173,7 @@ void __cdecl FUN_00d7ea80()
 }
 
 // @f3 0x00d7eab0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPoweredChainMapperTargetClass''
 namespace f3m_00d7eab0 {
 struct InitObj_01169cf4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22844,6 +24189,7 @@ void __cdecl FUN_00d7eab0()
 }
 
 // @f3 0x00d7eae0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPoweredChainMapperLinkInfoClass''
 namespace f3m_00d7eae0 {
 struct InitObj_01169cc4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22859,6 +24205,7 @@ void __cdecl FUN_00d7eae0()
 }
 
 // @f3 0x00d7ecc0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpStiffSpringConstraintDataAtomsClass''
 namespace f3m_00d7ecc0 {
 struct InitObj_01169e34 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22874,6 +24221,7 @@ void __cdecl FUN_00d7ecc0()
 }
 
 // @f3 0x00d61010
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterial.
 #include <windows.h>
 #include <stdlib.h>
 
@@ -22909,6 +24257,7 @@ void __cdecl FUN_00d7ed50()
 }
 
 // @f3 0x00d7f0c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPulleyConstraintDataAtomsClass''
 namespace f3m_00d7f0c0 {
 struct InitObj_0116a144 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22924,6 +24273,7 @@ void __cdecl FUN_00d7f0c0()
 }
 
 // @f3 0x00d7f150
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPropertyValueClass''
 namespace f3m_00d7f150 {
 struct InitObj_0116a1b4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -22939,6 +24289,7 @@ void __cdecl FUN_00d7f150()
 }
 
 // @f3 0x00d77c20
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputAnalogStatus.
 namespace f3m_00d77c20 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -22956,6 +24307,7 @@ void __cdecl FUN_00d77c20()
 }
 
 // @f3 0x00d6d500
+// Start-up code: builds Havok's type description (hkClass) of hkMotion.
 namespace f3m_00d6d500 {
 struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k); };
 extern Registry DAT_0115931c;
@@ -22967,6 +24319,7 @@ void __cdecl FUN_00d6d500()
 }
 
 // @f3 0x00d6e440
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultTransmission.
 namespace f3m_00d6e440 {
 struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                                     int f, const void* g, int h, int i, int j, int k); };
@@ -22980,6 +24333,7 @@ void __cdecl FUN_00d6e440()
 }
 
 // @f3 0x00d77d70
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspension.
 struct hkClassInit_e440077286434746b6c0 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
 };
@@ -22994,6 +24348,7 @@ void __cdecl FUN_00d77d70()
 }
 
 // @f3 0x00d65150
+// Start-up code: builds Havok's type description (hkClass) of hkxLight.
 namespace f3m_00d65150 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* parent, int size, int interfaces,
@@ -23011,6 +24366,7 @@ void __cdecl FUN_00d65150()
 }
 
 // @f3 0x00d632f0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceStreamData.
 namespace f3m_00d632f0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k);
@@ -23025,6 +24381,7 @@ void __cdecl FUN_00d632f0()
 }
 
 // @f3 0x00d7bd90
+// Start-up code: builds Havok's type description (hkClass) of hkSampledHeightFieldBase.
 class F3Init_00d7bd90
 {
   public:
@@ -23039,6 +24396,7 @@ void __cdecl FUN_00d7bd90()
 }
 
 // @f3 0x00d61810
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollection.
 namespace f3m_00d61810 {
 
 struct Registry { void __thiscall FUN_009b08a0(const char* name, const void* parent, int size, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags); };
@@ -23067,6 +24425,7 @@ void __cdecl FUN_00d61810()
 }  // namespace f3m_00d61810
 
 // @f3 0x00d73cc0
+// Start-up code: builds Havok's type description (hkClass) of hkSpringDamperConstraintMotor.
 struct S_00d73cc0_Reg {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                       int f, const void* g, int h, int i, int j, int k);
@@ -23079,6 +24438,7 @@ void __cdecl FUN_00d73cc0()
 }
 
 // @f3 0x00d6c8a0
+// Start-up code: builds Havok's type description (hkClass) of hkStorageSampledHeightFieldShape.
 namespace f3m_00d6c8a0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -23094,6 +24454,7 @@ void __cdecl FUN_00d6c8a0()
 }
 
 // @f3 0x00d600a0
+// Start-up code: builds Havok's type description (hkClass) of hkDefaultAnimatedReferenceFrame.
 namespace f3m_00d600a0 {
 struct InitObj_0114c434 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -23110,6 +24471,7 @@ void __cdecl FUN_00d600a0()
 }
 
 // @f3 0x00d79930
+// Start-up code: builds Havok's type description (hkClass) of hkParametricCurve.
 namespace f3_00d79930 {
 struct Obj_0116531c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23123,6 +24485,7 @@ void __cdecl FUN_00d79930() {
 }
 
 // @f3 0x00d79c10
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintMotor.
 namespace f3_00d79c10 {
 struct Obj_011655ec {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23136,6 +24499,7 @@ void __cdecl FUN_00d79c10() {
 }
 
 // @f3 0x00d79d60
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBody.
 namespace f3_00d79d60 {
 struct Obj_0116573c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23149,6 +24513,7 @@ void __cdecl FUN_00d79d60() {
 }
 
 // @f3 0x00d79f10
+// Start-up code: builds Havok's type description (hkClass) of hkSphereMotion.
 namespace f3_00d79f10 {
 struct Obj_011658ec {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23162,6 +24527,7 @@ void __cdecl FUN_00d79f10() {
 }
 
 // @f3 0x00d7a2e0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintDataConstraintBasisB.
 namespace f3_00d7a2e0 {
 struct Obj_01165c7c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23175,6 +24541,7 @@ void __cdecl FUN_00d7a2e0() {
 }
 
 // @f3 0x00d7a670
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDataWheelComponentParams.
 namespace f3_00d7a670 {
 struct Obj_0116600c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23188,6 +24555,7 @@ void __cdecl FUN_00d7a670() {
 }
 
 // @f3 0x00d7a790
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleBrake.
 namespace f3_00d7a790 {
 struct Obj_0116612c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23201,6 +24569,7 @@ void __cdecl FUN_00d7a790() {
 }
 
 // @f3 0x00d7aa00
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspensionWheelSpringSuspensionParameters.
 namespace f3_00d7aa00 {
 struct Obj_0116639c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23214,6 +24583,7 @@ void __cdecl FUN_00d7aa00() {
 }
 
 // @f3 0x00d7ac70
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationContainer.
 namespace f3_00d7ac70 {
 struct Obj_011665f4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23227,6 +24597,7 @@ void __cdecl FUN_00d7ac70() {
 }
 
 // @f3 0x00d7ad60
+// Start-up code: builds Havok's type description (hkClass) of hkDeltaCompressedAnimationQuantizationFormat.
 namespace f3_00d7ad60 {
 struct Obj_011666e4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23240,6 +24611,7 @@ void __cdecl FUN_00d7ad60() {
 }
 
 // @f3 0x00d7afa0
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnum.
 namespace f3_00d7afa0 {
 struct Obj_01166924 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23253,6 +24625,7 @@ void __cdecl FUN_00d7afa0() {
 }
 
 // @f3 0x00d7b070
+// Start-up code: builds Havok's type description (hkClass) of hkMotionState.
 namespace f3_00d7b070 {
 struct Obj_011669e4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23266,6 +24639,7 @@ void __cdecl FUN_00d7b070() {
 }
 
 // @f3 0x00d7b160
+// Start-up code: builds Havok's type description (hkClass) of hkxNode.
 namespace f3_00d7b160 {
 struct Obj_01166ad4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23279,6 +24653,7 @@ void __cdecl FUN_00d7b160() {
 }
 
 // @f3 0x00d7b330
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexBuffer.
 namespace f3_00d7b330 {
 struct Obj_01166c84 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23292,6 +24667,7 @@ void __cdecl FUN_00d7b330() {
 }
 
 // @f3 0x00d7b3c0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4C1T2.
 namespace f3_00d7b3c0 {
 struct Obj_01166d14 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23305,6 +24681,7 @@ void __cdecl FUN_00d7b3c0() {
 }
 
 // @f3 0x00d7b4b0
+// Start-up code: builds Havok's type description (hkClass) of hkBoneAttachment.
 namespace f3_00d7b4b0 {
 struct Obj_01166e04 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23318,6 +24695,7 @@ void __cdecl FUN_00d7b4b0() {
 }
 
 // @f3 0x00d7b5a0
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileSectionHeader.
 namespace f3_00d7b5a0 {
 struct Obj_01166ef4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23331,6 +24709,7 @@ void __cdecl FUN_00d7b5a0() {
 }
 
 // @f3 0x00d7b630
+// Start-up code: builds Havok's type description (hkClass) of hkCdBody.
 namespace f3_00d7b630 {
 struct Obj_01166f84 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23344,6 +24723,7 @@ void __cdecl FUN_00d7b630() {
 }
 
 // @f3 0x00d7b870
+// Start-up code: builds Havok's type description (hkClass) of hkShapeRayCastInput.
 namespace f3_00d7b870 {
 struct Obj_011671c4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23357,6 +24737,7 @@ void __cdecl FUN_00d7b870() {
 }
 
 // @f3 0x00d7bbd0
+// Start-up code: builds Havok's type description (hkClass) of hkMeshMaterial.
 namespace f3_00d7bbd0 {
 struct Obj_01167524 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23370,6 +24751,7 @@ void __cdecl FUN_00d7bbd0() {
 }
 
 // @f3 0x00d7bdc0
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShapeTriangle.
 namespace f3_00d7bdc0 {
 struct Obj_01167704 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23383,6 +24765,7 @@ void __cdecl FUN_00d7bdc0() {
 }
 
 // @f3 0x00d7bf40
+// Start-up code: builds Havok's type description (hkClass) of hkTriPatchTriangle.
 namespace f3_00d7bf40 {
 struct Obj_01167884 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23396,6 +24779,7 @@ void __cdecl FUN_00d7bf40() {
 }
 
 // @f3 0x00d7c260
+// Start-up code: builds Havok's type description (hkClass) of hkProperty.
 namespace f3_00d7c260 {
 struct Obj_01167b84 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23409,6 +24793,7 @@ void __cdecl FUN_00d7c260() {
 }
 
 // @f3 0x00d7c3f0
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintDataConstraintBasisA.
 namespace f3_00d7c3f0 {
 struct Obj_01167d04 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23422,6 +24807,7 @@ void __cdecl FUN_00d7c3f0() {
 }
 
 // @f3 0x00d7c6a0
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintDataConstraintBasisA.
 namespace f3_00d7c6a0 {
 struct Obj_01167fa4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23435,6 +24821,7 @@ void __cdecl FUN_00d7c6a0() {
 }
 
 // @f3 0x00d7c8e0
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintDataScheme.
 namespace f3_00d7c8e0 {
 struct Obj_011681e4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23448,6 +24835,7 @@ void __cdecl FUN_00d7c8e0() {
 }
 
 // @f3 0x00d7c9d0
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBody.
 namespace f3_00d7c9d0 {
 struct Obj_011682d4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23461,6 +24849,7 @@ void __cdecl FUN_00d7c9d0() {
 }
 
 // @f3 0x00d7cb80
+// Start-up code: builds Havok's type description (hkClass) of hkSphereMotion.
 namespace f3_00d7cb80 {
 struct Obj_01168484 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23474,6 +24863,7 @@ void __cdecl FUN_00d7cb80() {
 }
 
 // @f3 0x00d7cff0
+// Start-up code: builds Havok's type description (hkClass) of hkConstrainedSystemFilter.
 namespace f3_00d7cff0 {
 struct Obj_011688d4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23487,6 +24877,7 @@ void __cdecl FUN_00d7cff0() {
 }
 
 // @f3 0x00d7d230
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDataWheelComponentParams.
 namespace f3_00d7d230 {
 struct Obj_01168b14 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23500,6 +24891,7 @@ void __cdecl FUN_00d7d230() {
 }
 
 // @f3 0x00d7d350
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleBrake.
 namespace f3_00d7d350 {
 struct Obj_01168c34 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23513,6 +24905,7 @@ void __cdecl FUN_00d7d350() {
 }
 
 // @f3 0x00d7d500
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSteering.
 namespace f3_00d7d500 {
 struct Obj_01168de4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23526,6 +24919,7 @@ void __cdecl FUN_00d7d500() {
 }
 
 // @f3 0x00d7d620
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleTransmission.
 namespace f3_00d7d620 {
 struct Obj_01168f04 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23539,6 +24933,7 @@ void __cdecl FUN_00d7d620() {
 }
 
 // @f3 0x00d7e090
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeSubpartClass''
 namespace f3_00d7e090 {
 struct Obj_01169554 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23566,6 +24961,7 @@ void __cdecl FUN_00d7e5e0() {
 }
 
 // @f3 0x00d7e850
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBroadPhaseHandleClass''
 namespace f3_00d7e850 {
 struct Obj_01169a84 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23607,6 +25003,7 @@ void __cdecl FUN_00d7eb70() {
 }
 
 // @f3 0x00d7ede0
+// Start-up code: builds Havok's type description (hkClass) of hkpSpatialRigidBodyDeactivatorSample.
 namespace f3_00d7ede0 {
 struct Obj_01169f14 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23620,6 +25017,7 @@ void __cdecl FUN_00d7ede0() {
 }
 
 // @f3 0x00d68d30
+// Start-up code: builds Havok's type description (hkClass) of hkShape.
 // FUN_00d68d30 — generated by tools/registrar_gen.py
 namespace f3m_00d68d30 {
 struct Obj_01154cb4 {
@@ -23638,6 +25036,7 @@ void __cdecl FUN_00d68d30() {
 }
 
 // @f3 0x00d7f180
+// Start-up code: builds Havok's type description (hkClass) of hkpProperty.
 namespace f3_00d7f180 {
 struct Obj_0116a1e4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23651,6 +25050,7 @@ void __cdecl FUN_00d7f180() {
 }
 
 // @f3 0x00d72600
+// Start-up code: builds Havok's type description (hkClass) of hkxMesh.
 namespace f3_00d72600 {
 struct Obj_0115e20c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23664,6 +25064,7 @@ void __cdecl FUN_00d72600() {
 }
 
 // @f3 0x00d79580
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatus.
 namespace f3_00d79580 {
 struct Obj_01164f8c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23677,6 +25078,7 @@ void __cdecl FUN_00d79580() {
 }
 
 // @f3 0x00d7fa70
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnumItem.
 namespace f3_00d7fa70 {
 struct Obj_0116a934 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -23690,6 +25092,7 @@ void __cdecl FUN_00d7fa70() {
 }
 
 // @f3 0x00d617b0
+// Start-up code: builds Havok's type description (hkClass) of hkBvTreeShape.
 namespace work_d617b0 {
 struct ClassMember;
 struct ClassMetadata {
@@ -23721,6 +25124,7 @@ void __cdecl FUN_00d617b0() {
 }
 
 // @f3 0x00d61780
+// Start-up code: builds Havok's type description (hkClass) of hkBvShape.
 namespace work_d61780 {
 struct ClassMember;
 struct ClassMetadata {
@@ -23752,6 +25156,7 @@ void __cdecl FUN_00d61780() {
 }
 
 // @f3 0x00d61750
+// Start-up code: builds Havok's type description (hkClass) of hkBoxShape.
 namespace work_d61750 {
 struct ClassMember;
 struct ClassMetadata {
@@ -23783,6 +25188,7 @@ void __cdecl FUN_00d61750() {
 }
 
 // @f3 0x00d61690
+// Start-up code: builds Havok's type description (hkClass) of hkShape.
 namespace work_d61690 {
 struct ClassMember;
 struct ClassMetadata {
@@ -23808,6 +25214,7 @@ void __cdecl FUN_00d61690() {
 }
 
 // @f3 0x00d61600
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilterList.
 namespace work_d61600 {
 struct ClassMember;
 struct ClassMetadata {
@@ -23839,6 +25246,7 @@ void __cdecl FUN_00d61600() {
 }
 
 // @f3 0x00d615d0
+// Start-up code: builds Havok's type description (hkClass) of hkGroupFilter.
 namespace work_d615d0 {
 struct ClassMember;
 struct ClassMetadata {
@@ -23864,6 +25272,7 @@ void __cdecl FUN_00d615d0() {
 }
 
 // @f3 0x00d61510
+// Start-up code: builds Havok's type description (hkClass) of hkTypedBroadPhaseHandle.
 namespace work_d61510 {
 struct ClassMember;
 struct ClassMetadata {
@@ -23895,6 +25304,7 @@ void __cdecl FUN_00d61510() {
 }
 
 // @f3 0x00d60310
+// Start-up code: builds Havok's type description (hkClass) of hkbBlenderGenerator.
 namespace f3m_00d60310 {
 struct InitObj_0114c6a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -23911,6 +25321,7 @@ void __cdecl FUN_00d60310()
 }
 
 // @f3 0x00d603c0
+// Start-up code: builds Havok's type description (hkClass) of hkbModifiedGenerator.
 namespace f3m_00d603c0 {
 struct InitObj_0114c734 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -23927,6 +25338,7 @@ void __cdecl FUN_00d603c0()
 }
 
 // @f3 0x00d603f0
+// Start-up code: builds Havok's type description (hkClass) of hkbReferencePoseGenerator.
 namespace f3m_00d603f0 {
 struct InitObj_0114c764 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -23943,6 +25355,7 @@ void __cdecl FUN_00d603f0()
 }
 
 // @f3 0x00d60480
+// Start-up code: builds Havok's type description (hkClass) of hkbFootPoseExtractionModifier.
 namespace f3m_00d60480 {
 struct InitObj_0114c7f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -23959,6 +25372,7 @@ void __cdecl FUN_00d60480()
 }
 
 // @f3 0x00d604b0
+// Start-up code: builds Havok's type description (hkClass) of hkbGetUpModifier.
 namespace f3m_00d604b0 {
 struct InitObj_0114c824 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -23975,6 +25389,7 @@ void __cdecl FUN_00d604b0()
 }
 
 // @f3 0x00d604e0
+// Start-up code: builds Havok's type description (hkClass) of hkbHandIkModifier.
 namespace f3m_00d604e0 {
 struct InitObj_0114c854 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -23991,6 +25406,7 @@ void __cdecl FUN_00d604e0()
 }
 
 // @f3 0x00d60510
+// Start-up code: builds Havok's type description (hkClass) of hkbLookAtModifier.
 namespace f3m_00d60510 {
 struct InitObj_0114c884 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24007,6 +25423,7 @@ void __cdecl FUN_00d60510()
 }
 
 // @f3 0x00d60540
+// Start-up code: builds Havok's type description (hkClass) of hkbControlLookAtModifier.
 namespace f3m_00d60540 {
 struct InitObj_0114c8b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24023,6 +25440,7 @@ void __cdecl FUN_00d60540()
 }
 
 // @f3 0x00d60670
+// Start-up code: builds Havok's type description (hkClass) of hkbPoweredRagdollControlsModifier.
 namespace f3m_00d60670 {
 struct InitObj_0114c9a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24039,6 +25457,7 @@ void __cdecl FUN_00d60670()
 }
 
 // @f3 0x00d60730
+// Start-up code: builds Havok's type description (hkClass) of hkbRigidBodyRagdollControlsModifier.
 namespace f3m_00d60730 {
 struct InitObj_0114ca64 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24055,6 +25474,7 @@ void __cdecl FUN_00d60730()
 }
 
 // @f3 0x00d60760
+// Start-up code: builds Havok's type description (hkClass) of hkbReachModifier.
 namespace f3m_00d60760 {
 struct InitObj_0114ca94 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24071,6 +25491,7 @@ void __cdecl FUN_00d60760()
 }
 
 // @f3 0x00d60850
+// Start-up code: builds Havok's type description (hkClass) of hkbTransition.
 namespace f3m_00d60850 {
 struct InitObj_0114cb84 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -24087,6 +25508,7 @@ void __cdecl FUN_00d60850()
 }
 
 // @f3 0x00d609e0
+// Start-up code: builds Havok's type description (hkClass) of hkClass.
 namespace f3m_00d609e0 {
 struct InitObj_0114cd04 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24103,6 +25525,7 @@ void __cdecl FUN_00d609e0()
 }
 
 // @f3 0x00d60b20
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamFrameInfo.
 namespace f3m_00d60b20 {
 struct InitObj_0114ce24 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24119,6 +25542,7 @@ void __cdecl FUN_00d60b20()
 }
 
 // @f3 0x00d60d60
+// Start-up code: builds Havok's type description (hkClass) of hkxAttribute.
 namespace f3m_00d60d60 {
 struct InitObj_0114d034 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24135,6 +25559,7 @@ void __cdecl FUN_00d60d60()
 }
 
 // @f3 0x00d60df0
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedEnum.
 namespace f3m_00d60df0 {
 struct InitObj_0114d0c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24151,6 +25576,7 @@ void __cdecl FUN_00d60df0()
 }
 
 // @f3 0x00d60fb0
+// Start-up code: builds Havok's type description (hkClass) of hkxLight.
 namespace f3m_00d60fb0 {
 struct InitObj_0114d274 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24167,6 +25593,7 @@ void __cdecl FUN_00d60fb0()
 }
 
 // @f3 0x00d61050
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterialEffect.
 namespace f3m_00d61050 {
 struct InitObj_0114d304 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24183,6 +25610,7 @@ void __cdecl FUN_00d61050()
 }
 
 // @f3 0x00d610f0
+// Start-up code: builds Havok's type description (hkClass) of hkxIndexBuffer.
 namespace f3m_00d610f0 {
 struct InitObj_0114d394 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24199,6 +25627,7 @@ void __cdecl FUN_00d610f0()
 }
 
 // @f3 0x00d612d0
+// Start-up code: builds Havok's type description (hkClass) of hkxScene.
 namespace f3m_00d612d0 {
 struct InitObj_0114d574 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -24215,6 +25644,7 @@ void __cdecl FUN_00d612d0()
 }
 
 // @f3 0x00d61840
+// Start-up code: builds Havok's type description (hkClass) of hkConvexShape.
 namespace f3m_00d61840 {
 struct InitObj_0114dae4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24231,6 +25661,7 @@ void __cdecl FUN_00d61840()
 }
 
 // @f3 0x00d61870
+// Start-up code: builds Havok's type description (hkClass) of hkConvexListShape.
 namespace f3m_00d61870 {
 struct InitObj_0114db14 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24247,6 +25678,7 @@ void __cdecl FUN_00d61870()
 }
 
 // @f3 0x00d618a0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceMeshShape.
 namespace f3m_00d618a0 {
 struct InitObj_0114db44 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24263,6 +25695,7 @@ void __cdecl FUN_00d618a0()
 }
 
 // @f3 0x00d618d0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTransformShape.
 namespace f3m_00d618d0 {
 struct InitObj_0114db74 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24279,6 +25712,7 @@ void __cdecl FUN_00d618d0()
 }
 
 // @f3 0x00d61900
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTranslateShape.
 namespace f3m_00d61900 {
 struct InitObj_0114dba4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24295,6 +25729,7 @@ void __cdecl FUN_00d61900()
 }
 
 // @f3 0x00d61a50
+// Start-up code: builds Havok's type description (hkClass) of hkListShape.
 namespace f3m_00d61a50 {
 struct InitObj_0114dcf4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24311,6 +25746,7 @@ void __cdecl FUN_00d61a50()
 }
 
 // @f3 0x00d61b20
+// Start-up code: builds Havok's type description (hkClass) of hkMoppBvTreeShape.
 namespace f3m_00d61b20 {
 struct InitObj_0114ddb4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24327,6 +25763,7 @@ void __cdecl FUN_00d61b20()
 }
 
 // @f3 0x00d61b80
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShape.
 namespace f3m_00d61b80 {
 struct InitObj_0114de14 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24343,6 +25780,7 @@ void __cdecl FUN_00d61b80()
 }
 
 // @f3 0x00d61bb0
+// Start-up code: builds Havok's type description (hkClass) of hkMultiSphereShape.
 namespace f3m_00d61bb0 {
 struct InitObj_0114de44 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24359,6 +25797,7 @@ void __cdecl FUN_00d61bb0()
 }
 
 // @f3 0x00d61c10
+// Start-up code: builds Havok's type description (hkClass) of hkPlaneShape.
 namespace f3m_00d61c10 {
 struct InitObj_0114dea4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24375,6 +25814,7 @@ void __cdecl FUN_00d61c10()
 }
 
 // @f3 0x00d61c40
+// Start-up code: builds Havok's type description (hkClass) of hkSampledHeightFieldShape.
 namespace f3m_00d61c40 {
 struct InitObj_0114ded4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24391,6 +25831,7 @@ void __cdecl FUN_00d61c40()
 }
 
 // @f3 0x00d61ca0
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShape.
 namespace f3m_00d61ca0 {
 struct InitObj_0114df34 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24407,6 +25848,7 @@ void __cdecl FUN_00d61ca0()
 }
 
 // @f3 0x00d61d30
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShapeSubpartStorage.
 namespace f3m_00d61d30 {
 struct InitObj_0114dfc4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24423,6 +25865,7 @@ void __cdecl FUN_00d61d30()
 }
 
 // @f3 0x00d61dc0
+// Start-up code: builds Havok's type description (hkClass) of hkTransformShape.
 namespace f3m_00d61dc0 {
 struct InitObj_0114e054 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24439,6 +25882,7 @@ void __cdecl FUN_00d61dc0()
 }
 
 // @f3 0x00d61df0
+// Start-up code: builds Havok's type description (hkClass) of hkTriangleShape.
 namespace f3m_00d61df0 {
 struct InitObj_0114e084 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24455,6 +25899,7 @@ void __cdecl FUN_00d61df0()
 }
 
 // @f3 0x00d61e20
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldBvTreeShape.
 namespace f3m_00d61e20 {
 struct InitObj_0114e0b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24471,6 +25916,7 @@ void __cdecl FUN_00d61e20()
 }
 
 // @f3 0x00d61f50
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringConstraintAtom.
 namespace f3m_00d61f50 {
 struct InitObj_0114e1d4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24487,6 +25933,7 @@ void __cdecl FUN_00d61f50()
 }
 
 // @f3 0x00d61f80
+// Start-up code: builds Havok's type description (hkClass) of hkSetLocalTransformsConstraintAtom.
 namespace f3m_00d61f80 {
 struct InitObj_0114e204 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24503,6 +25950,7 @@ void __cdecl FUN_00d61f80()
 }
 
 // @f3 0x00d61fb0
+// Start-up code: builds Havok's type description (hkClass) of hkSetLocalTranslationsConstraintAtom.
 namespace f3m_00d61fb0 {
 struct InitObj_0114e234 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24519,6 +25967,7 @@ void __cdecl FUN_00d61fb0()
 }
 
 // @f3 0x00d61fe0
+// Start-up code: builds Havok's type description (hkClass) of hkSetLocalRotationsConstraintAtom.
 namespace f3m_00d61fe0 {
 struct InitObj_0114e264 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24535,6 +25984,7 @@ void __cdecl FUN_00d61fe0()
 }
 
 // @f3 0x00d62010
+// Start-up code: builds Havok's type description (hkClass) of hkOverwritePivotConstraintAtom.
 namespace f3m_00d62010 {
 struct InitObj_0114e294 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24551,6 +26001,7 @@ void __cdecl FUN_00d62010()
 }
 
 // @f3 0x00d62040
+// Start-up code: builds Havok's type description (hkClass) of hkLinConstraintAtom.
 namespace f3m_00d62040 {
 struct InitObj_0114e2c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24567,6 +26018,7 @@ void __cdecl FUN_00d62040()
 }
 
 // @f3 0x00d62070
+// Start-up code: builds Havok's type description (hkClass) of hkLinSoftConstraintAtom.
 namespace f3m_00d62070 {
 struct InitObj_0114e2f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24583,6 +26035,7 @@ void __cdecl FUN_00d62070()
 }
 
 // @f3 0x00d620a0
+// Start-up code: builds Havok's type description (hkClass) of hkLinLimitConstraintAtom.
 namespace f3m_00d620a0 {
 struct InitObj_0114e324 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24599,6 +26052,7 @@ void __cdecl FUN_00d620a0()
 }
 
 // @f3 0x00d620d0
+// Start-up code: builds Havok's type description (hkClass) of hk2dAngConstraintAtom.
 namespace f3m_00d620d0 {
 struct InitObj_0114e354 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24615,6 +26069,7 @@ void __cdecl FUN_00d620d0()
 }
 
 // @f3 0x00d62100
+// Start-up code: builds Havok's type description (hkClass) of hkAngConstraintAtom.
 namespace f3m_00d62100 {
 struct InitObj_0114e384 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24631,6 +26086,7 @@ void __cdecl FUN_00d62100()
 }
 
 // @f3 0x00d621e0
+// Start-up code: builds Havok's type description (hkClass) of hkAngFrictionConstraintAtom.
 namespace f3m_00d621e0 {
 struct InitObj_0114e444 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24647,6 +26103,7 @@ void __cdecl FUN_00d621e0()
 }
 
 // @f3 0x00d62210
+// Start-up code: builds Havok's type description (hkClass) of hkAngMotorConstraintAtom.
 namespace f3m_00d62210 {
 struct InitObj_0114e474 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24663,6 +26120,7 @@ void __cdecl FUN_00d62210()
 }
 
 // @f3 0x00d62270
+// Start-up code: builds Havok's type description (hkClass) of hkLinFrictionConstraintAtom.
 namespace f3m_00d62270 {
 struct InitObj_0114e4d4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24679,6 +26137,7 @@ void __cdecl FUN_00d62270()
 }
 
 // @f3 0x00d622a0
+// Start-up code: builds Havok's type description (hkClass) of hkLinMotorConstraintAtom.
 namespace f3m_00d622a0 {
 struct InitObj_0114e504 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24695,6 +26154,7 @@ void __cdecl FUN_00d622a0()
 }
 
 // @f3 0x00d622d0
+// Start-up code: builds Havok's type description (hkClass) of hkPulleyConstraintAtom.
 namespace f3m_00d622d0 {
 struct InitObj_0114e534 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24711,6 +26171,7 @@ void __cdecl FUN_00d622d0()
 }
 
 // @f3 0x00d62300
+// Start-up code: builds Havok's type description (hkClass) of hkModifierConstraintAtom.
 namespace f3m_00d62300 {
 struct InitObj_0114e564 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24727,6 +26188,7 @@ void __cdecl FUN_00d62300()
 }
 
 // @f3 0x00d62330
+// Start-up code: builds Havok's type description (hkClass) of hkSoftContactModifierConstraintAtom.
 namespace f3m_00d62330 {
 struct InitObj_0114e594 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24743,6 +26205,7 @@ void __cdecl FUN_00d62330()
 }
 
 // @f3 0x00d62240
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollMotorConstraintAtom.
 namespace f3m_00d62240 {
 struct Registry_d62240 {
     void FUN_009b08a0(const void* name, const void* parent, int size, const void* interfaces,
@@ -24759,6 +26222,7 @@ void __cdecl FUN_00d62240()
 }
 
 // @f3 0x00d71190
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilter.
 namespace ReflectionRegistration00D71190 {
 struct ClassMember;
 class ReflectionClass {
@@ -24781,6 +26245,7 @@ void __cdecl FUN_00d71190()
 }
 
 // @f3 0x00d62360
+// Start-up code: builds Havok's type description (hkClass) of hkMassChangerModifierConstraintAtom.
 namespace f3m_00d62360 {
 struct InitObj_0114e5c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24797,6 +26262,7 @@ void __cdecl FUN_00d62360()
 }
 
 // @f3 0x00d623c0
+// Start-up code: builds Havok's type description (hkClass) of hkMovingSurfaceModifierConstraintAtom.
 namespace f3m_00d623c0 {
 struct InitObj_0114e624 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24813,6 +26279,7 @@ void __cdecl FUN_00d623c0()
 }
 
 // @f3 0x00d623f0
+// Start-up code: builds Havok's type description (hkClass) of hkAction.
 namespace f3m_00d623f0 {
 struct InitObj_0114e654 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24829,6 +26296,7 @@ void __cdecl FUN_00d623f0()
 }
 
 // @f3 0x00d62420
+// Start-up code: builds Havok's type description (hkClass) of hkArrayAction.
 namespace f3m_00d62420 {
 struct InitObj_0114e684 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24845,6 +26313,7 @@ void __cdecl FUN_00d62420()
 }
 
 // @f3 0x00d62450
+// Start-up code: builds Havok's type description (hkClass) of hkBinaryAction.
 namespace f3m_00d62450 {
 struct InitObj_0114e6b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24861,6 +26330,7 @@ void __cdecl FUN_00d62450()
 }
 
 // @f3 0x00d62480
+// Start-up code: builds Havok's type description (hkClass) of hkUnaryAction.
 namespace f3m_00d62480 {
 struct InitObj_0114e6e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24877,6 +26347,7 @@ void __cdecl FUN_00d62480()
 }
 
 // @f3 0x00d624c0
+// Start-up code: builds Havok's type description (hkClass) of hkMaterial.
 namespace f3m_00d624c0 {
 struct InitObj_0114e714 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24893,6 +26364,7 @@ void __cdecl FUN_00d624c0()
 }
 
 // @f3 0x00d69dc0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintMotor.
 namespace f3m_00d69dc0 {
 struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                                     int f, const void* g, int h, int i, int j, int k); };
@@ -24906,6 +26378,7 @@ void __cdecl FUN_00d69dc0()
 }
 
 // @f3 0x00d62650
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintDataAtoms.
 namespace f3m_00d62650 {
 struct InitObj_0114e894 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24922,6 +26395,7 @@ void __cdecl FUN_00d62650()
 }
 
 // @f3 0x00d62680
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintData.
 namespace f3m_00d62680 {
 struct InitObj_0114e8c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24938,6 +26412,7 @@ void __cdecl FUN_00d62680()
 }
 
 // @f3 0x00d6b3a0
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapper.
 namespace f3m_00d6b3a0 {
 struct InitObj_0115727c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24953,6 +26428,7 @@ void __cdecl FUN_00d6b3a0()
 }
 
 // @f3 0x00d626b0
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintDataAtoms.
 namespace f3m_00d626b0 {
 struct InitObj_0114e8f4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24969,6 +26445,7 @@ void __cdecl FUN_00d626b0()
 }
 
 // @f3 0x00d626e0
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintData.
 namespace f3m_00d626e0 {
 struct InitObj_0114e924 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -24985,6 +26462,7 @@ void __cdecl FUN_00d626e0()
 }
 
 // @f3 0x00d62710
+// Start-up code: builds Havok's type description (hkClass) of hkLinearParametricCurve.
 namespace f3m_00d62710 {
 struct InitObj_0114e954 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25001,6 +26479,7 @@ void __cdecl FUN_00d62710()
 }
 
 // @f3 0x00d627e0
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPlaneConstraintData.
 namespace f3m_00d627e0 {
 struct InitObj_0114ea14 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25017,6 +26496,7 @@ void __cdecl FUN_00d627e0()
 }
 
 // @f3 0x00d62810
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintDataAtoms.
 namespace f3m_00d62810 {
 struct InitObj_0114ea44 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25033,6 +26513,7 @@ void __cdecl FUN_00d62810()
 }
 
 // @f3 0x00d62840
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintData.
 namespace f3m_00d62840 {
 struct InitObj_0114ea74 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25049,6 +26530,7 @@ void __cdecl FUN_00d62840()
 }
 
 // @f3 0x00d62930
+// Start-up code: builds Havok's type description (hkClass) of hkBreakableConstraintData.
 namespace f3m_00d62930 {
 struct InitObj_0114eb64 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25065,6 +26547,7 @@ void __cdecl FUN_00d62930()
 }
 
 // @f3 0x00d6ec50
+// Start-up code: builds Havok's type description (hkClass) of hkContactPointMaterial.
 namespace f3m_00d6ec50 {
 struct HkClassCtor { void FUN_009b08a0(const char *name, const void *parent, int objectSize, const void *interfaces, int numInterfaces, const void *enums, int numEnums, const void *members, int numMembers, const void *defaults, const void *attributes, int flags); };
 extern HkClassCtor DAT_0115a9e4;
@@ -25078,6 +26561,7 @@ void __cdecl FUN_00d6ec50()
 }
 
 // @f3 0x00d62990
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainInstance.
 namespace f3m_00d62990 {
 struct InitObj_0114ebc4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25094,6 +26578,7 @@ void __cdecl FUN_00d62990()
 }
 
 // @f3 0x00d629c0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainInstanceAction.
 namespace f3m_00d629c0 {
 struct InitObj_0114ebf4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25110,6 +26595,7 @@ void __cdecl FUN_00d629c0()
 }
 
 // @f3 0x00d62a20
+// Start-up code: builds Havok's type description (hkClass) of hkBallSocketChainData.
 namespace f3m_00d62a20 {
 struct InitObj_0114ec54 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25126,6 +26612,7 @@ void __cdecl FUN_00d62a20()
 }
 
 // @f3 0x00d62a50
+// Start-up code: builds Havok's type description (hkClass) of hkHingeLimitsDataAtoms.
 namespace f3m_00d62a50 {
 struct InitObj_0114ec84 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25142,6 +26629,7 @@ void __cdecl FUN_00d62a50()
 }
 
 // @f3 0x00d62a80
+// Start-up code: builds Havok's type description (hkClass) of hkHingeLimitsData.
 namespace f3m_00d62a80 {
 struct InitObj_0114ecb4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25158,6 +26646,7 @@ void __cdecl FUN_00d62a80()
 }
 
 // @f3 0x00d62b40
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringChainData.
 namespace f3m_00d62b40 {
 struct InitObj_0114ed74 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25174,6 +26663,7 @@ void __cdecl FUN_00d62b40()
 }
 
 // @f3 0x00d62b70
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintData.
 namespace f3m_00d62b70 {
 struct InitObj_0114eda4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25190,6 +26680,7 @@ void __cdecl FUN_00d62b70()
 }
 
 // @f3 0x00d62bd0
+// Start-up code: builds Havok's type description (hkClass) of hkMalleableConstraintData.
 namespace f3m_00d62bd0 {
 struct InitObj_0114ee04 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25206,6 +26697,7 @@ void __cdecl FUN_00d62bd0()
 }
 
 // @f3 0x00d62c40
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedForceConstraintMotor.
 namespace f3m_00d62c40 {
 struct InitObj_0114ee64 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25222,6 +26714,7 @@ void __cdecl FUN_00d62c40()
 }
 
 // @f3 0x00d62c70
+// Start-up code: builds Havok's type description (hkClass) of hkPositionConstraintMotor.
 namespace f3m_00d62c70 {
 struct InitObj_0114ee94 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25238,6 +26731,7 @@ void __cdecl FUN_00d62c70()
 }
 
 // @f3 0x00d62ca0
+// Start-up code: builds Havok's type description (hkClass) of hkSpringDamperConstraintMotor.
 namespace f3m_00d62ca0 {
 struct InitObj_0114eec4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25254,6 +26748,7 @@ void __cdecl FUN_00d62ca0()
 }
 
 // @f3 0x00d62cd0
+// Start-up code: builds Havok's type description (hkClass) of hkVelocityConstraintMotor.
 namespace f3m_00d62cd0 {
 struct InitObj_0114eef4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25270,6 +26765,7 @@ void __cdecl FUN_00d62cd0()
 }
 
 // @f3 0x00d62d30
+// Start-up code: builds Havok's type description (hkClass) of hkPulleyConstraintData.
 namespace f3m_00d62d30 {
 struct InitObj_0114ef54 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25286,6 +26782,7 @@ void __cdecl FUN_00d62d30()
 }
 
 // @f3 0x00d62e20
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBodyDeactivator.
 namespace f3m_00d62e20 {
 struct InitObj_0114f044 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -25302,6 +26799,7 @@ void __cdecl FUN_00d62e20()
 }
 
 // @f3 0x00d7d140
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsData.
 struct Registry_d7d140 {
     void FUN_009b08a0(const void* name, const void* parent, int size,
                       const void* interfaces, int numInterfaces,
@@ -25319,6 +26817,7 @@ void __cdecl FUN_00d7d140()
 }
 
 // @f3 0x00d62f50
+// Start-up code: builds Havok's type description (hkClass) of hkKeyframedRigidMotion.
 namespace f3m_00d62f50 {
 struct InitObj_0114f164 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25335,6 +26834,7 @@ void __cdecl FUN_00d62f50()
 }
 
 // @f3 0x00d63070
+// Start-up code: builds Havok's type description (hkClass) of hkAabbPhantom.
 namespace f3m_00d63070 {
 struct InitObj_0114f284 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25351,6 +26851,7 @@ void __cdecl FUN_00d63070()
 }
 
 // @f3 0x00d630a0
+// Start-up code: builds Havok's type description (hkClass) of hkCachingShapePhantom.
 namespace f3m_00d630a0 {
 struct InitObj_0114f2b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25367,6 +26868,7 @@ void __cdecl FUN_00d630a0()
 }
 
 // @f3 0x00d63100
+// Start-up code: builds Havok's type description (hkClass) of hkShapePhantom.
 namespace f3m_00d63100 {
 struct InitObj_0114f314 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25383,6 +26885,7 @@ void __cdecl FUN_00d63100()
 }
 
 // @f3 0x00d63130
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleShapePhantom.
 namespace f3m_00d63130 {
 struct InitObj_0114f344 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25399,6 +26902,7 @@ void __cdecl FUN_00d63130()
 }
 
 // @f3 0x00d63260
+// Start-up code: builds Havok's type description (hkClass) of hkWorldMemoryWatchDog.
 namespace f3m_00d63260 {
 struct InitObj_0114f434 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25415,6 +26919,7 @@ void __cdecl FUN_00d63260()
 }
 
 // @f3 0x00d63290
+// Start-up code: builds Havok's type description (hkClass) of hkLinkedCollidable.
 namespace f3m_00d63290 {
 struct InitObj_0114f464 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25431,6 +26936,7 @@ void __cdecl FUN_00d63290()
 }
 
 // @f3 0x00d63350
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCode.
 namespace f3m_00d63350 {
 struct InitObj_0114f524 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25447,6 +26953,7 @@ void __cdecl FUN_00d63350()
 }
 
 // @f3 0x00d63380
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintDataAtoms.
 namespace f3m_00d63380 {
 struct InitObj_0114f554 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25463,6 +26970,7 @@ void __cdecl FUN_00d63380()
 }
 
 // @f3 0x00d63410
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollLimitsData.
 namespace f3m_00d63410 {
 struct InitObj_0114f5e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25479,6 +26987,7 @@ void __cdecl FUN_00d63410()
 }
 
 // @f3 0x00d63440
+// Start-up code: builds Havok's type description (hkClass) of hkAngularDashpotAction.
 namespace f3m_00d63440 {
 struct InitObj_0114f614 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25495,6 +27004,7 @@ void __cdecl FUN_00d63440()
 }
 
 // @f3 0x00d634a0
+// Start-up code: builds Havok's type description (hkClass) of hkMotorAction.
 namespace f3m_00d634a0 {
 struct InitObj_0114f674 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25511,6 +27021,7 @@ void __cdecl FUN_00d634a0()
 }
 
 // @f3 0x00d634d0
+// Start-up code: builds Havok's type description (hkClass) of hkReorientAction.
 namespace f3m_00d634d0 {
 struct InitObj_0114f6a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25527,6 +27038,7 @@ void __cdecl FUN_00d634d0()
 }
 
 // @f3 0x00d63500
+// Start-up code: builds Havok's type description (hkClass) of hkSpringAction.
 namespace f3m_00d63500 {
 struct InitObj_0114f6d4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25543,6 +27055,7 @@ void __cdecl FUN_00d63500()
 }
 
 // @f3 0x00d63530
+// Start-up code: builds Havok's type description (hkClass) of hkCharacterProxyCinfo.
 namespace f3m_00d63530 {
 struct InitObj_0114f704 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -25559,6 +27072,7 @@ void __cdecl FUN_00d63530()
 }
 
 // @f3 0x00d63560
+// Start-up code: builds Havok's type description (hkClass) of hkConstrainedSystemFilter.
 namespace f3m_00d63560 {
 struct InitObj_0114f734 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25575,6 +27089,7 @@ void __cdecl FUN_00d63560()
 }
 
 // @f3 0x00d63590
+// Start-up code: builds Havok's type description (hkClass) of hkDisableEntityCollisionFilter.
 namespace f3m_00d63590 {
 struct InitObj_0114f764 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25591,6 +27106,7 @@ void __cdecl FUN_00d63590()
 }
 
 // @f3 0x00d635c0
+// Start-up code: builds Havok's type description (hkClass) of hkGroupCollisionFilter.
 namespace f3m_00d635c0 {
 struct InitObj_0114f794 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25607,6 +27123,7 @@ void __cdecl FUN_00d635c0()
 }
 
 // @f3 0x00d63620
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilter.
 namespace f3m_00d63620 {
 struct InitObj_0114f7f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25623,6 +27140,7 @@ void __cdecl FUN_00d63620()
 }
 
 // @f3 0x00d636b0
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainMapper.
 namespace f3m_00d636b0 {
 struct InitObj_0114f884 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25639,6 +27157,7 @@ void __cdecl FUN_00d636b0()
 }
 
 // @f3 0x00d636e0
+// Start-up code: builds Havok's type description (hkClass) of hkMouseSpringAction.
 namespace f3m_00d636e0 {
 struct InitObj_0114f8b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25655,6 +27174,7 @@ void __cdecl FUN_00d636e0()
 }
 
 // @f3 0x00d637a0
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsData.
 namespace f3m_00d637a0 {
 struct InitObj_0114f974 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25671,6 +27191,7 @@ void __cdecl FUN_00d637a0()
 }
 
 // @f3 0x00d637d0
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarker.
 namespace f3m_00d637d0 {
 struct InitObj_0114f9a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25687,6 +27208,7 @@ void __cdecl FUN_00d637d0()
 }
 
 // @f3 0x00d63800
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarkerList.
 namespace f3m_00d63800 {
 struct InitObj_0114f9d4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25703,6 +27225,7 @@ void __cdecl FUN_00d63800()
 }
 
 // @f3 0x00d63860
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransforms.
 namespace f3m_00d63860 {
 struct InitObj_0114fa34 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25719,6 +27242,7 @@ void __cdecl FUN_00d63860()
 }
 
 // @f3 0x00d638c0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleData.
 namespace f3m_00d638c0 {
 struct InitObj_0114fa94 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25735,6 +27259,7 @@ void __cdecl FUN_00d638c0()
 }
 
 // @f3 0x00d63920
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstance.
 namespace f3m_00d63920 {
 struct InitObj_0114faf4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25751,6 +27276,7 @@ void __cdecl FUN_00d63920()
 }
 
 // @f3 0x00d63980
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAerodynamics.
 namespace f3m_00d63980 {
 struct InitObj_0114fb54 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25767,6 +27293,7 @@ void __cdecl FUN_00d63980()
 }
 
 // @f3 0x00d63a10
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrake.
 namespace f3m_00d63a10 {
 struct InitObj_0114fbe4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25783,6 +27310,7 @@ void __cdecl FUN_00d63a10()
 }
 
 // @f3 0x00d63aa0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputAnalogStatus.
 namespace f3m_00d63aa0 {
 struct InitObj_0114fc74 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25799,6 +27327,7 @@ void __cdecl FUN_00d63aa0()
 }
 
 // @f3 0x00d63ad0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAnalogDriverInput.
 namespace f3m_00d63ad0 {
 struct InitObj_0114fca4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25815,6 +27344,7 @@ void __cdecl FUN_00d63ad0()
 }
 
 // @f3 0x00d63c50
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSteering.
 namespace f3m_00d63c50 {
 struct InitObj_0114fe24 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25831,6 +27361,7 @@ void __cdecl FUN_00d63c50()
 }
 
 // @f3 0x00d63cb0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspension.
 namespace f3m_00d63cb0 {
 struct InitObj_0114fe84 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25847,6 +27378,7 @@ void __cdecl FUN_00d63cb0()
 }
 
 // @f3 0x00d63d10
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspension.
 namespace f3m_00d63d10 {
 struct InitObj_0114fee4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25863,6 +27395,7 @@ void __cdecl FUN_00d63d10()
 }
 
 // @f3 0x00d63d70
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultTransmission.
 namespace f3m_00d63d70 {
 struct InitObj_0114ff44 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25879,6 +27412,7 @@ void __cdecl FUN_00d63d70()
 }
 
 // @f3 0x00d7cf60
+// Start-up code: builds Havok's type description (hkClass) of hkReorientAction.
 namespace f3m_00d7cf60 {
 struct Obj_01168844 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -25896,6 +27430,7 @@ void __cdecl FUN_00d7cf60() {
 }
 
 // @f3 0x00d63e00
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksInfo.
 namespace f3m_00d63e00 {
 struct InitObj_0114ffd4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25912,6 +27447,7 @@ void __cdecl FUN_00d63e00()
 }
 
 // @f3 0x00d63e60
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultVelocityDamper.
 namespace f3m_00d63e60 {
 struct InitObj_01150034 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25928,6 +27464,7 @@ void __cdecl FUN_00d63e60()
 }
 
 // @f3 0x00d63e90
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleWheelCollide.
 namespace f3m_00d63e90 {
 struct InitObj_01150064 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25944,6 +27481,7 @@ void __cdecl FUN_00d63e90()
 }
 
 // @f3 0x00d63ec0
+// Start-up code: builds Havok's type description (hkClass) of hkRejectRayChassisListener.
 namespace f3m_00d63ec0 {
 struct InitObj_01150094 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25960,6 +27498,7 @@ void __cdecl FUN_00d63ec0()
 }
 
 // @f3 0x00d63ef0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleRaycastWheelCollide.
 namespace f3m_00d63ef0 {
 struct InitObj_011500c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25976,6 +27515,7 @@ void __cdecl FUN_00d63ef0()
 }
 
 // @f3 0x00d64c20
+// Start-up code: builds Havok's type description (hkClass) of hkClassMember.
 namespace f3m_00d64c20 {
 struct InitObj_01150d3c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -25992,6 +27532,7 @@ void __cdecl FUN_00d64c20()
 }
 
 // @f3 0x00d64cc0
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamFrameInfo.
 namespace f3m_00d64cc0 {
 struct InitObj_01150dcc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26008,6 +27549,7 @@ void __cdecl FUN_00d64cc0()
 }
 
 // @f3 0x00d64d50
+// Start-up code: builds Havok's type description (hkClass) of hkContactPointMaterial.
 namespace f3m_00d64d50 {
 struct InitObj_01150e5c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26024,6 +27566,7 @@ void __cdecl FUN_00d64d50()
 }
 
 // @f3 0x00d64f00
+// Start-up code: builds Havok's type description (hkClass) of hkxAttribute.
 namespace f3m_00d64f00 {
 struct InitObj_01150fdc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26040,6 +27583,7 @@ void __cdecl FUN_00d64f00()
 }
 
 // @f3 0x00d64f90
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedEnum.
 namespace f3m_00d64f90 {
 struct InitObj_0115106c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26056,6 +27600,7 @@ void __cdecl FUN_00d64f90()
 }
 
 // @f3 0x00d651b0
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterial.
 namespace f3m_00d651b0 {
 struct InitObj_0115127c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26072,6 +27617,7 @@ void __cdecl FUN_00d651b0()
 }
 
 // @f3 0x00d651f0
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterialEffect.
 namespace f3m_00d651f0 {
 struct InitObj_011512ac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26088,6 +27634,7 @@ void __cdecl FUN_00d651f0()
 }
 
 // @f3 0x00d65290
+// Start-up code: builds Havok's type description (hkClass) of hkxIndexBuffer.
 namespace f3m_00d65290 {
 struct InitObj_0115133c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26104,6 +27651,7 @@ void __cdecl FUN_00d65290()
 }
 
 // @f3 0x00d65470
+// Start-up code: builds Havok's type description (hkClass) of hkxScene.
 namespace f3m_00d65470 {
 struct InitObj_0115151c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -26120,6 +27668,7 @@ void __cdecl FUN_00d65470()
 }
 
 // @f3 0x00d655f0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollInstance.
 namespace f3m_00d655f0 {
 struct InitObj_0115169c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26136,6 +27685,7 @@ void __cdecl FUN_00d655f0()
 }
 
 // @f3 0x00d656b0
+// Start-up code: builds Havok's type description (hkClass) of hkTypedBroadPhaseHandle.
 namespace f3m_00d656b0 {
 struct InitObj_0115175c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26152,6 +27702,7 @@ void __cdecl FUN_00d656b0()
 }
 
 // @f3 0x00d65770
+// Start-up code: builds Havok's type description (hkClass) of hkGroupFilter.
 namespace f3m_00d65770 {
 struct InitObj_0115181c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26168,6 +27719,7 @@ void __cdecl FUN_00d65770()
 }
 
 // @f3 0x00d657a0
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilterList.
 namespace f3m_00d657a0 {
 struct InitObj_0115184c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26184,6 +27736,7 @@ void __cdecl FUN_00d657a0()
 }
 
 // @f3 0x00d65830
+// Start-up code: builds Havok's type description (hkClass) of hkShape.
 namespace f3m_00d65830 {
 struct InitObj_011518dc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26200,6 +27753,7 @@ void __cdecl FUN_00d65830()
 }
 
 // @f3 0x00d65890
+// Start-up code: builds Havok's type description (hkClass) of hkSingleShapeContainer.
 namespace f3m_00d65890 {
 struct InitObj_0115193c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26216,6 +27770,7 @@ void __cdecl FUN_00d65890()
 }
 
 // @f3 0x00d658f0
+// Start-up code: builds Havok's type description (hkClass) of hkBoxShape.
 namespace f3m_00d658f0 {
 struct InitObj_0115199c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26232,6 +27787,7 @@ void __cdecl FUN_00d658f0()
 }
 
 // @f3 0x00d65920
+// Start-up code: builds Havok's type description (hkClass) of hkBvShape.
 namespace f3m_00d65920 {
 struct InitObj_011519cc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26248,6 +27804,7 @@ void __cdecl FUN_00d65920()
 }
 
 // @f3 0x00d668f0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintMotor.
 namespace f3m_00d668f0 {
 struct Registry {
     void FUN_009b08a0(const void* name, const void* parent, int size,
@@ -26268,6 +27825,7 @@ void __cdecl FUN_00d668f0()
 }
 
 // @f3 0x00d65950
+// Start-up code: builds Havok's type description (hkClass) of hkBvTreeShape.
 namespace f3m_00d65950 {
 struct InitObj_011519fc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26284,6 +27842,7 @@ void __cdecl FUN_00d65950()
 }
 
 // @f3 0x00d659b0
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollection.
 namespace f3m_00d659b0 {
 struct InitObj_01151a5c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26300,6 +27859,7 @@ void __cdecl FUN_00d659b0()
 }
 
 // @f3 0x00d659e0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexShape.
 namespace f3m_00d659e0 {
 struct InitObj_01151a8c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26316,6 +27876,7 @@ void __cdecl FUN_00d659e0()
 }
 
 // @f3 0x00d65a10
+// Start-up code: builds Havok's type description (hkClass) of hkConvexListShape.
 namespace f3m_00d65a10 {
 struct InitObj_01151abc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26332,6 +27893,7 @@ void __cdecl FUN_00d65a10()
 }
 
 // @f3 0x00d65a40
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceMeshShape.
 namespace f3m_00d65a40 {
 struct InitObj_01151aec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26348,6 +27910,7 @@ void __cdecl FUN_00d65a40()
 }
 
 // @f3 0x00d65a70
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTransformShape.
 namespace f3m_00d65a70 {
 struct InitObj_01151b1c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26364,6 +27927,7 @@ void __cdecl FUN_00d65a70()
 }
 
 // @f3 0x00d65aa0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTranslateShape.
 namespace f3m_00d65aa0 {
 struct InitObj_01151b4c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26380,6 +27944,7 @@ void __cdecl FUN_00d65aa0()
 }
 
 // @f3 0x00d65bf0
+// Start-up code: builds Havok's type description (hkClass) of hkListShape.
 namespace f3m_00d65bf0 {
 struct InitObj_01151c9c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26396,6 +27961,7 @@ void __cdecl FUN_00d65bf0()
 }
 
 // @f3 0x00d65cc0
+// Start-up code: builds Havok's type description (hkClass) of hkMoppBvTreeShape.
 namespace f3m_00d65cc0 {
 struct InitObj_01151d5c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26412,6 +27978,7 @@ void __cdecl FUN_00d65cc0()
 }
 
 // @f3 0x00d65d20
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShape.
 namespace f3m_00d65d20 {
 struct InitObj_01151dbc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26428,6 +27995,7 @@ void __cdecl FUN_00d65d20()
 }
 
 // @f3 0x00d65d50
+// Start-up code: builds Havok's type description (hkClass) of hkMultiSphereShape.
 namespace f3m_00d65d50 {
 struct InitObj_01151dec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26444,6 +28012,7 @@ void __cdecl FUN_00d65d50()
 }
 
 // @f3 0x00d65db0
+// Start-up code: builds Havok's type description (hkClass) of hkPlaneShape.
 namespace f3m_00d65db0 {
 struct InitObj_01151e4c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26460,6 +28029,7 @@ void __cdecl FUN_00d65db0()
 }
 
 // @f3 0x00d65de0
+// Start-up code: builds Havok's type description (hkClass) of hkSampledHeightFieldShape.
 namespace f3m_00d65de0 {
 struct InitObj_01151e7c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26476,6 +28046,7 @@ void __cdecl FUN_00d65de0()
 }
 
 // @f3 0x00d65e40
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShape.
 namespace f3m_00d65e40 {
 struct InitObj_01151edc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26492,6 +28063,7 @@ void __cdecl FUN_00d65e40()
 }
 
 // @f3 0x00d65ed0
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShapeSubpartStorage.
 namespace f3m_00d65ed0 {
 struct InitObj_01151f6c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26508,6 +28080,7 @@ void __cdecl FUN_00d65ed0()
 }
 
 // @f3 0x00d65f00
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShape.
 namespace f3m_00d65f00 {
 struct InitObj_01151f9c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26524,6 +28097,7 @@ void __cdecl FUN_00d65f00()
 }
 
 // @f3 0x00d65f30
+// Start-up code: builds Havok's type description (hkClass) of hkStorageSampledHeightFieldShape.
 namespace f3m_00d65f30 {
 struct InitObj_01151fcc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26540,6 +28114,7 @@ void __cdecl FUN_00d65f30()
 }
 
 // @f3 0x00d65f60
+// Start-up code: builds Havok's type description (hkClass) of hkTransformShape.
 namespace f3m_00d65f60 {
 struct InitObj_01151ffc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26556,6 +28131,7 @@ void __cdecl FUN_00d65f60()
 }
 
 // @f3 0x00d72490
+// Start-up code: builds Havok's type description (hkClass) of hkxLight.
 namespace f3m_00d72490 {
 struct InitObj_0115e0bc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -26570,6 +28146,7 @@ void __cdecl FUN_00d72490()
 }
 
 // @f3 0x00d65f90
+// Start-up code: builds Havok's type description (hkClass) of hkTriangleShape.
 namespace f3m_00d65f90 {
 struct InitObj_0115202c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26586,6 +28163,7 @@ void __cdecl FUN_00d65f90()
 }
 
 // @f3 0x00d65fc0
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldBvTreeShape.
 namespace f3m_00d65fc0 {
 struct InitObj_0115205c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26602,6 +28180,7 @@ void __cdecl FUN_00d65fc0()
 }
 
 // @f3 0x00d65ff0
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldCollection.
 namespace f3m_00d65ff0 {
 struct InitObj_0115208c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26618,6 +28197,7 @@ void __cdecl FUN_00d65ff0()
 }
 
 // @f3 0x00d66050
+// Start-up code: builds Havok's type description (hkClass) of hkArrayAction.
 namespace f3m_00d66050 {
 struct InitObj_011520ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26634,6 +28214,7 @@ void __cdecl FUN_00d66050()
 }
 
 // @f3 0x00d66080
+// Start-up code: builds Havok's type description (hkClass) of hkBinaryAction.
 namespace f3m_00d66080 {
 struct InitObj_0115211c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26650,6 +28231,7 @@ void __cdecl FUN_00d66080()
 }
 
 // @f3 0x00d660b0
+// Start-up code: builds Havok's type description (hkClass) of hkUnaryAction.
 namespace f3m_00d660b0 {
 struct InitObj_0115214c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26666,6 +28248,7 @@ void __cdecl FUN_00d660b0()
 }
 
 // @f3 0x00d660f0
+// Start-up code: builds Havok's type description (hkClass) of hkMaterial.
 namespace f3m_00d660f0 {
 struct InitObj_0115217c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26682,6 +28265,7 @@ void __cdecl FUN_00d660f0()
 }
 
 // @f3 0x00d66220
+// Start-up code: builds Havok's type description (hkClass) of hkRelativeOrientationConstraintData.
 namespace f3m_00d66220 {
 struct InitObj_0115229c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26698,6 +28282,7 @@ void __cdecl FUN_00d66220()
 }
 
 // @f3 0x00d66250
+// Start-up code: builds Havok's type description (hkClass) of hkBallAndSocketConstraintData.
 namespace f3m_00d66250 {
 struct InitObj_011522cc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26714,6 +28299,7 @@ void __cdecl FUN_00d66250()
 }
 
 // @f3 0x00d662e0
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintData.
 namespace f3m_00d662e0 {
 struct InitObj_0115235c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26730,6 +28316,7 @@ void __cdecl FUN_00d662e0()
 }
 
 // @f3 0x00d663a0
+// Start-up code: builds Havok's type description (hkClass) of hkLinearParametricCurve.
 namespace f3m_00d663a0 {
 struct InitObj_0115241c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26746,6 +28333,7 @@ void __cdecl FUN_00d663a0()
 }
 
 // @f3 0x00d66440
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPlaneConstraintData.
 namespace f3m_00d66440 {
 struct InitObj_011524ac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26762,6 +28350,7 @@ void __cdecl FUN_00d66440()
 }
 
 // @f3 0x00d66470
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredHingeConstraintData.
 namespace f3m_00d66470 {
 struct InitObj_011524dc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26778,6 +28367,7 @@ void __cdecl FUN_00d66470()
 }
 
 // @f3 0x00d66500
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintData.
 namespace f3m_00d66500 {
 struct InitObj_0115256c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26794,6 +28384,7 @@ void __cdecl FUN_00d66500()
 }
 
 // @f3 0x00d66530
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringConstraintData.
 namespace f3m_00d66530 {
 struct InitObj_0115259c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26810,6 +28401,7 @@ void __cdecl FUN_00d66530()
 }
 
 // @f3 0x00d665c0
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintData.
 namespace f3m_00d665c0 {
 struct InitObj_0115262c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26826,6 +28418,7 @@ void __cdecl FUN_00d665c0()
 }
 
 // @f3 0x00d665f0
+// Start-up code: builds Havok's type description (hkClass) of hkBreakableConstraintData.
 namespace f3m_00d665f0 {
 struct InitObj_0115265c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26842,6 +28435,7 @@ void __cdecl FUN_00d665f0()
 }
 
 // @f3 0x00d66650
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainInstance.
 namespace f3m_00d66650 {
 struct InitObj_011526bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26858,6 +28452,7 @@ void __cdecl FUN_00d66650()
 }
 
 // @f3 0x00d66680
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainInstanceAction.
 namespace f3m_00d66680 {
 struct InitObj_011526ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26874,6 +28469,7 @@ void __cdecl FUN_00d66680()
 }
 
 // @f3 0x00d69650
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintData.
 namespace f3m_00d69650 {
 struct Registry_d69650 {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k);
@@ -26888,6 +28484,7 @@ void __cdecl FUN_00d69650()
 }
 
 // @f3 0x00d66770
+// Start-up code: builds Havok's type description (hkClass) of hkHingeLimitsData.
 namespace f3m_00d66770 {
 struct InitObj_011527dc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26904,6 +28501,7 @@ void __cdecl FUN_00d66770()
 }
 
 // @f3 0x00d66830
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringChainData.
 namespace f3m_00d66830 {
 struct InitObj_0115289c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26920,6 +28518,7 @@ void __cdecl FUN_00d66830()
 }
 
 // @f3 0x00d66860
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintData.
 namespace f3m_00d66860 {
 struct InitObj_011528cc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26936,6 +28535,7 @@ void __cdecl FUN_00d66860()
 }
 
 // @f3 0x00d668c0
+// Start-up code: builds Havok's type description (hkClass) of hkMalleableConstraintData.
 namespace f3m_00d668c0 {
 struct InitObj_0115292c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26952,6 +28552,7 @@ void __cdecl FUN_00d668c0()
 }
 
 // @f3 0x00d66920
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedForceConstraintMotor.
 namespace f3m_00d66920 {
 struct InitObj_0115298c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26968,6 +28569,7 @@ void __cdecl FUN_00d66920()
 }
 
 // @f3 0x00d66950
+// Start-up code: builds Havok's type description (hkClass) of hkPositionConstraintMotor.
 namespace f3m_00d66950 {
 struct InitObj_011529bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -26984,6 +28586,7 @@ void __cdecl FUN_00d66950()
 }
 
 // @f3 0x00d66980
+// Start-up code: builds Havok's type description (hkClass) of hkSpringDamperConstraintMotor.
 namespace f3m_00d66980 {
 struct InitObj_011529ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27000,6 +28603,7 @@ void __cdecl FUN_00d66980()
 }
 
 // @f3 0x00d669b0
+// Start-up code: builds Havok's type description (hkClass) of hkVelocityConstraintMotor.
 namespace f3m_00d669b0 {
 struct InitObj_01152a1c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27016,6 +28620,7 @@ void __cdecl FUN_00d669b0()
 }
 
 // @f3 0x00d669e0
+// Start-up code: builds Havok's type description (hkClass) of hkPulleyConstraintData.
 namespace f3m_00d669e0 {
 struct InitObj_01152a4c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27032,6 +28637,7 @@ void __cdecl FUN_00d669e0()
 }
 
 // @f3 0x00d66ad0
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBodyDeactivator.
 namespace f3m_00d66ad0 {
 struct InitObj_01152b3c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -27048,6 +28654,7 @@ void __cdecl FUN_00d66ad0()
 }
 
 // @f3 0x00d66b30
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivator.
 namespace f3m_00d66b30 {
 struct InitObj_01152b9c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27064,6 +28671,7 @@ void __cdecl FUN_00d66b30()
 }
 
 // @f3 0x00d66b90
+// Start-up code: builds Havok's type description (hkClass) of hkBoxMotion.
 namespace f3m_00d66b90 {
 struct InitObj_01152bfc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27080,6 +28688,7 @@ void __cdecl FUN_00d66b90()
 }
 
 // @f3 0x00d66bf0
+// Start-up code: builds Havok's type description (hkClass) of hkKeyframedRigidMotion.
 namespace f3m_00d66bf0 {
 struct InitObj_01152c5c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27096,6 +28705,7 @@ void __cdecl FUN_00d66bf0()
 }
 
 // @f3 0x00d66c20
+// Start-up code: builds Havok's type description (hkClass) of hkRigidMotion.
 namespace f3m_00d66c20 {
 struct InitObj_01152c8c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27112,6 +28722,7 @@ void __cdecl FUN_00d66c20()
 }
 
 // @f3 0x00d66d10
+// Start-up code: builds Havok's type description (hkClass) of hkAabbPhantom.
 namespace f3m_00d66d10 {
 struct InitObj_01152d7c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27128,6 +28739,7 @@ void __cdecl FUN_00d66d10()
 }
 
 // @f3 0x00d66d40
+// Start-up code: builds Havok's type description (hkClass) of hkCachingShapePhantom.
 namespace f3m_00d66d40 {
 struct InitObj_01152dac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27144,6 +28756,7 @@ void __cdecl FUN_00d66d40()
 }
 
 // @f3 0x00d66d70
+// Start-up code: builds Havok's type description (hkClass) of hkPhantom.
 namespace f3m_00d66d70 {
 struct InitObj_01152ddc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27160,6 +28773,7 @@ void __cdecl FUN_00d66d70()
 }
 
 // @f3 0x00d66da0
+// Start-up code: builds Havok's type description (hkClass) of hkShapePhantom.
 namespace f3m_00d66da0 {
 struct InitObj_01152e0c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27176,6 +28790,7 @@ void __cdecl FUN_00d66da0()
 }
 
 // @f3 0x00d66dd0
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleShapePhantom.
 namespace f3m_00d66dd0 {
 struct InitObj_01152e3c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27192,6 +28807,7 @@ void __cdecl FUN_00d66dd0()
 }
 
 // @f3 0x00d66e00
+// Start-up code: builds Havok's type description (hkClass) of hkMultiThreadLock.
 namespace f3m_00d66e00 {
 struct InitObj_01152e6c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27208,6 +28824,7 @@ void __cdecl FUN_00d66e00()
 }
 
 // @f3 0x00d66f00
+// Start-up code: builds Havok's type description (hkClass) of hkWorldMemoryWatchDog.
 namespace f3m_00d66f00 {
 struct InitObj_01152f2c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27224,6 +28841,7 @@ void __cdecl FUN_00d66f00()
 }
 
 // @f3 0x00d66f30
+// Start-up code: builds Havok's type description (hkClass) of hkLinkedCollidable.
 namespace f3m_00d66f30 {
 struct InitObj_01152f5c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27240,6 +28858,7 @@ void __cdecl FUN_00d66f30()
 }
 
 // @f3 0x00d66f90
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceStreamData.
 namespace f3m_00d66f90 {
 struct InitObj_01152fbc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27256,6 +28875,7 @@ void __cdecl FUN_00d66f90()
 }
 
 // @f3 0x00d66ff0
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCode.
 namespace f3m_00d66ff0 {
 struct InitObj_0115301c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27272,6 +28892,7 @@ void __cdecl FUN_00d66ff0()
 }
 
 // @f3 0x00d75000
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletalAnimation.
 namespace f3m_00d75000 {
 struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                                     int f, const void* g, int h, int i, int j, int k); };
@@ -27285,6 +28906,7 @@ void __cdecl FUN_00d75000()
 }
 
 // @f3 0x00d67140
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollLimitsData.
 namespace f3m_00d67140 {
 struct InitObj_0115316c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27301,6 +28923,7 @@ void __cdecl FUN_00d67140()
 }
 
 // @f3 0x00d67170
+// Start-up code: builds Havok's type description (hkClass) of hkAngularDashpotAction.
 namespace f3m_00d67170 {
 struct InitObj_0115319c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27317,6 +28940,7 @@ void __cdecl FUN_00d67170()
 }
 
 // @f3 0x00d671a0
+// Start-up code: builds Havok's type description (hkClass) of hkDashpotAction.
 namespace f3m_00d671a0 {
 struct InitObj_011531cc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27333,6 +28957,7 @@ void __cdecl FUN_00d671a0()
 }
 
 // @f3 0x00d671d0
+// Start-up code: builds Havok's type description (hkClass) of hkMotorAction.
 namespace f3m_00d671d0 {
 struct InitObj_011531fc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27349,6 +28974,7 @@ void __cdecl FUN_00d671d0()
 }
 
 // @f3 0x00d67230
+// Start-up code: builds Havok's type description (hkClass) of hkSpringAction.
 namespace f3m_00d67230 {
 struct InitObj_0115325c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27365,6 +28991,7 @@ void __cdecl FUN_00d67230()
 }
 
 // @f3 0x00d67290
+// Start-up code: builds Havok's type description (hkClass) of hkConstrainedSystemFilter.
 namespace f3m_00d67290 {
 struct InitObj_011532bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27381,6 +29008,7 @@ void __cdecl FUN_00d67290()
 }
 
 // @f3 0x00d672c0
+// Start-up code: builds Havok's type description (hkClass) of hkDisableEntityCollisionFilter.
 namespace f3m_00d672c0 {
 struct InitObj_011532ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27397,6 +29025,7 @@ void __cdecl FUN_00d672c0()
 }
 
 // @f3 0x00d67350
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilter.
 namespace f3m_00d67350 {
 struct InitObj_0115337c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27413,6 +29042,7 @@ void __cdecl FUN_00d67350()
 }
 
 // @f3 0x00d6c2c0
+// Start-up code: builds Havok's type description (hkClass) of hkBvTreeShape.
 namespace f3m_00d6c2c0 {
 struct InitObj_0115811c {
     void FUN_009b08a0(const void* name, const void* parent, int size, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, int defaults, int attributes, int flags);
@@ -27428,6 +29058,7 @@ void __cdecl FUN_00d6c2c0()
 }
 
 // @f3 0x00d673e0
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainMapper.
 namespace f3m_00d673e0 {
 struct InitObj_0115340c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27444,6 +29075,7 @@ void __cdecl FUN_00d673e0()
 }
 
 // @f3 0x00d67410
+// Start-up code: builds Havok's type description (hkClass) of hkMouseSpringAction.
 namespace f3m_00d67410 {
 struct InitObj_0115343c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27460,6 +29092,7 @@ void __cdecl FUN_00d67410()
 }
 
 // @f3 0x00d674d0
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsData.
 namespace f3m_00d674d0 {
 struct InitObj_011534fc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27476,6 +29109,7 @@ void __cdecl FUN_00d674d0()
 }
 
 // @f3 0x00d67500
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarker.
 namespace f3m_00d67500 {
 struct InitObj_0115352c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27492,6 +29126,7 @@ void __cdecl FUN_00d67500()
 }
 
 // @f3 0x00d67530
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarkerList.
 namespace f3m_00d67530 {
 struct InitObj_0115355c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27508,6 +29143,7 @@ void __cdecl FUN_00d67530()
 }
 
 // @f3 0x00d73c30
+// Start-up code: builds Havok's type description (hkClass) of hkMalleableConstraintData.
 namespace f3m_00d73c30 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* parent, int size, const void* interfaces,
@@ -27526,6 +29162,7 @@ void __cdecl FUN_00d73c30()
 }
 
 // @f3 0x00d67590
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransforms.
 namespace f3m_00d67590 {
 struct InitObj_011535bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27542,6 +29179,7 @@ void __cdecl FUN_00d67590()
 }
 
 // @f3 0x00d675f0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleData.
 namespace f3m_00d675f0 {
 struct InitObj_0115361c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27558,6 +29196,7 @@ void __cdecl FUN_00d675f0()
 }
 
 // @f3 0x00d67650
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstance.
 namespace f3m_00d67650 {
 struct InitObj_0115367c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27574,6 +29213,7 @@ void __cdecl FUN_00d67650()
 }
 
 // @f3 0x00d676b0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAerodynamics.
 namespace f3m_00d676b0 {
 struct InitObj_011536dc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27590,6 +29230,7 @@ void __cdecl FUN_00d676b0()
 }
 
 // @f3 0x00d67740
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrake.
 namespace f3m_00d67740 {
 struct InitObj_0115376c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27606,6 +29247,7 @@ void __cdecl FUN_00d67740()
 }
 
 // @f3 0x00d67800
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAnalogDriverInput.
 namespace f3m_00d67800 {
 struct InitObj_0115382c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27622,6 +29264,7 @@ void __cdecl FUN_00d67800()
 }
 
 // @f3 0x00d67860
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultEngine.
 namespace f3m_00d67860 {
 struct InitObj_0115388c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27638,6 +29281,7 @@ void __cdecl FUN_00d67860()
 }
 
 // @f3 0x00d67980
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSteering.
 namespace f3m_00d67980 {
 struct InitObj_011539ac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27654,12 +29298,14 @@ void __cdecl FUN_00d67980()
 }
 
 // @f3 0x00d6e4d0
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksInfo.
 struct Registry_d6e4d0 { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k); };
 extern Registry_d6e4d0 DAT_0115a2ac;
 extern char DAT_00e564c8, DAT_0115745c, DAT_01044e30;
 void __cdecl FUN_00d6e4d0() { DAT_0115a2ac.FUN_009b08a0(&DAT_00e564c8, &DAT_0115745c, 0, 0, 0, 0, 0, &DAT_01044e30, 3, 0, 0, 0); }
 
 // @f3 0x00d679e0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspension.
 namespace f3m_00d679e0 {
 struct InitObj_01153a0c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27676,6 +29322,7 @@ void __cdecl FUN_00d679e0()
 }
 
 // @f3 0x00d67a40
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspension.
 namespace f3m_00d67a40 {
 struct InitObj_01153a6c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27692,6 +29339,7 @@ void __cdecl FUN_00d67a40()
 }
 
 // @f3 0x00d67b00
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksWheel.
 namespace f3m_00d67b00 {
 struct InitObj_01153b2c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27708,6 +29356,7 @@ void __cdecl FUN_00d67b00()
 }
 
 // @f3 0x00d67b30
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksInfo.
 namespace f3m_00d67b30 {
 struct InitObj_01153b5c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27724,6 +29373,7 @@ void __cdecl FUN_00d67b30()
 }
 
 // @f3 0x00d60820
+// Start-up code: builds Havok's type description (hkClass) of hkbStateMachine.
 struct Registry_d60820 { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                                           int f, const void* g, int h, int i, int j, int k); };
 extern Registry_d60820 DAT_0114cb54;
@@ -27735,6 +29385,7 @@ void __cdecl FUN_00d60820()
 }
 
 // @f3 0x00d67b90
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultVelocityDamper.
 namespace f3m_00d67b90 {
 struct InitObj_01153bbc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27751,6 +29402,7 @@ void __cdecl FUN_00d67b90()
 }
 
 // @f3 0x00d67bc0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleWheelCollide.
 namespace f3m_00d67bc0 {
 struct InitObj_01153bec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27767,6 +29419,7 @@ void __cdecl FUN_00d67bc0()
 }
 
 // @f3 0x00d67bf0
+// Start-up code: builds Havok's type description (hkClass) of hkRejectRayChassisListener.
 namespace f3m_00d67bf0 {
 struct InitObj_01153c1c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27783,6 +29436,7 @@ void __cdecl FUN_00d67bf0()
 }
 
 // @f3 0x00d67d50
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletalAnimation.
 namespace f3m_00d67d50 {
 struct InitObj_01153d54 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27799,6 +29453,7 @@ void __cdecl FUN_00d67d50()
 }
 
 // @f3 0x00d67db0
+// Start-up code: builds Havok's type description (hkClass) of hkDeltaCompressedSkeletalAnimation.
 namespace f3m_00d67db0 {
 struct InitObj_01153db4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27815,6 +29470,7 @@ void __cdecl FUN_00d67db0()
 }
 
 // @f3 0x00d67de0
+// Start-up code: builds Havok's type description (hkClass) of hkInterleavedSkeletalAnimation.
 namespace f3m_00d67de0 {
 struct InitObj_01153de4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27831,6 +29487,7 @@ void __cdecl FUN_00d67de0()
 }
 
 // @f3 0x00d67e40
+// Start-up code: builds Havok's type description (hkClass) of hkWaveletSkeletalAnimation.
 namespace f3m_00d67e40 {
 struct InitObj_01153e44 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27847,6 +29504,7 @@ void __cdecl FUN_00d67e40()
 }
 
 // @f3 0x00d67ed0
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapper.
 namespace f3m_00d67ed0 {
 struct InitObj_01153ed4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27863,6 +29521,7 @@ void __cdecl FUN_00d67ed0()
 }
 
 // @f3 0x00d67fc0
+// Start-up code: builds Havok's type description (hkClass) of hkDefaultAnimatedReferenceFrame.
 namespace f3m_00d67fc0 {
 struct InitObj_01153fc4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27879,6 +29538,7 @@ void __cdecl FUN_00d67fc0()
 }
 
 // @f3 0x00d680b0
+// Start-up code: builds Havok's type description (hkClass) of hkReferencedObject.
 namespace f3m_00d680b0 {
 struct InitObj_011540b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27895,6 +29555,7 @@ void __cdecl FUN_00d680b0()
 }
 
 // @f3 0x00d680e0
+// Start-up code: builds Havok's type description (hkClass) of hkClass.
 namespace f3m_00d680e0 {
 struct InitObj_011540e4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27911,6 +29572,7 @@ void __cdecl FUN_00d680e0()
 }
 
 // @f3 0x00d68180
+// Start-up code: builds Havok's type description (hkClass) of hkClassMember.
 namespace f3m_00d68180 {
 struct InitObj_01154174 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27927,6 +29589,7 @@ void __cdecl FUN_00d68180()
 }
 
 // @f3 0x00d68220
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamFrameInfo.
 namespace f3m_00d68220 {
 struct InitObj_01154204 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27943,6 +29606,7 @@ void __cdecl FUN_00d68220()
 }
 
 // @f3 0x00d682b0
+// Start-up code: builds Havok's type description (hkClass) of hkContactPointMaterial.
 namespace f3m_00d682b0 {
 struct InitObj_01154294 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27959,6 +29623,7 @@ void __cdecl FUN_00d682b0()
 }
 
 // @f3 0x00d68460
+// Start-up code: builds Havok's type description (hkClass) of hkxAttribute.
 namespace f3m_00d68460 {
 struct InitObj_01154414 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27975,6 +29640,7 @@ void __cdecl FUN_00d68460()
 }
 
 // @f3 0x00d684f0
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedEnum.
 namespace f3m_00d684f0 {
 struct InitObj_011544a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -27991,6 +29657,7 @@ void __cdecl FUN_00d684f0()
 }
 
 // @f3 0x00d68650
+// Start-up code: builds Havok's type description (hkClass) of hkxLight.
 namespace f3m_00d68650 {
 struct InitObj_011545f4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28007,6 +29674,7 @@ void __cdecl FUN_00d68650()
 }
 
 // @f3 0x00d686b0
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterial.
 namespace f3m_00d686b0 {
 struct InitObj_01154654 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28023,6 +29691,7 @@ void __cdecl FUN_00d686b0()
 }
 
 // @f3 0x00d686f0
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterialEffect.
 namespace f3m_00d686f0 {
 struct InitObj_01154684 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28039,6 +29708,7 @@ void __cdecl FUN_00d686f0()
 }
 
 // @f3 0x00d68790
+// Start-up code: builds Havok's type description (hkClass) of hkxIndexBuffer.
 namespace f3m_00d68790 {
 struct InitObj_01154714 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28055,6 +29725,7 @@ void __cdecl FUN_00d68790()
 }
 
 // @f3 0x00d68970
+// Start-up code: builds Havok's type description (hkClass) of hkxScene.
 namespace f3m_00d68970 {
 struct InitObj_011548f4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -28071,6 +29742,7 @@ void __cdecl FUN_00d68970()
 }
 
 // @f3 0x00d68b50
+// Start-up code: builds Havok's type description (hkClass) of hkCollidable.
 namespace f3m_00d68b50 {
 struct InitObj_01154ad4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28087,6 +29759,7 @@ void __cdecl FUN_00d68b50()
 }
 
 // @f3 0x00d68bb0
+// Start-up code: builds Havok's type description (hkClass) of hkTypedBroadPhaseHandle.
 namespace f3m_00d68bb0 {
 struct InitObj_01154b34 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28103,6 +29776,7 @@ void __cdecl FUN_00d68bb0()
 }
 
 // @f3 0x00d76a30
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInstance.
 namespace f3m_00d76a30 {
 namespace f3m_00d76a30 {
 struct Registry {
@@ -28122,6 +29796,7 @@ void __cdecl FUN_00d76a30()
 }   // namespace f3m_00d76a30
 
 // @f3 0x00d68c70
+// Start-up code: builds Havok's type description (hkClass) of hkGroupFilter.
 namespace f3m_00d68c70 {
 struct InitObj_01154bf4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28138,6 +29813,7 @@ void __cdecl FUN_00d68c70()
 }
 
 // @f3 0x00d68ca0
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilterList.
 namespace f3m_00d68ca0 {
 struct InitObj_01154c24 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28154,6 +29830,7 @@ void __cdecl FUN_00d68ca0()
 }
 
 // @f3 0x00d68d90
+// Start-up code: builds Havok's type description (hkClass) of hkBoxShape.
 namespace f3m_00d68d90 {
 struct InitObj_01154d14 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28170,6 +29847,7 @@ void __cdecl FUN_00d68d90()
 }
 
 // @f3 0x00d68dc0
+// Start-up code: builds Havok's type description (hkClass) of hkBvShape.
 namespace f3m_00d68dc0 {
 struct InitObj_01154d44 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28186,6 +29864,7 @@ void __cdecl FUN_00d68dc0()
 }
 
 // @f3 0x00d68df0
+// Start-up code: builds Havok's type description (hkClass) of hkBvTreeShape.
 namespace f3m_00d68df0 {
 struct InitObj_01154d74 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28202,6 +29881,7 @@ void __cdecl FUN_00d68df0()
 }
 
 // @f3 0x00d68e20
+// Start-up code: builds Havok's type description (hkClass) of hkCapsuleShape.
 namespace f3m_00d68e20 {
 struct InitObj_01154da4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28218,6 +29898,7 @@ void __cdecl FUN_00d68e20()
 }
 
 // @f3 0x00d68e50
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollection.
 namespace f3m_00d68e50 {
 struct InitObj_01154dd4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28234,6 +29915,7 @@ void __cdecl FUN_00d68e50()
 }
 
 // @f3 0x00d68e80
+// Start-up code: builds Havok's type description (hkClass) of hkConvexShape.
 namespace f3m_00d68e80 {
 struct InitObj_01154e04 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28250,6 +29932,7 @@ void __cdecl FUN_00d68e80()
 }
 
 // @f3 0x00d68eb0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexListShape.
 namespace f3m_00d68eb0 {
 struct InitObj_01154e34 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28266,6 +29949,7 @@ void __cdecl FUN_00d68eb0()
 }
 
 // @f3 0x00d68ee0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceMeshShape.
 namespace f3m_00d68ee0 {
 struct InitObj_01154e64 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28282,6 +29966,7 @@ void __cdecl FUN_00d68ee0()
 }
 
 // @f3 0x00d68f10
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTransformShape.
 namespace f3m_00d68f10 {
 struct InitObj_01154e94 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28298,6 +29983,7 @@ void __cdecl FUN_00d68f10()
 }
 
 // @f3 0x00d68f40
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTranslateShape.
 namespace f3m_00d68f40 {
 struct InitObj_01154ec4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28314,6 +30000,7 @@ void __cdecl FUN_00d68f40()
 }
 
 // @f3 0x00d68fa0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShape.
 namespace f3m_00d68fa0 {
 struct InitObj_01154f24 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28330,6 +30017,7 @@ void __cdecl FUN_00d68fa0()
 }
 
 // @f3 0x00d69090
+// Start-up code: builds Havok's type description (hkClass) of hkListShape.
 namespace f3m_00d69090 {
 struct InitObj_01155014 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28346,6 +30034,7 @@ void __cdecl FUN_00d69090()
 }
 
 // @f3 0x00d69160
+// Start-up code: builds Havok's type description (hkClass) of hkMoppBvTreeShape.
 namespace f3m_00d69160 {
 struct InitObj_011550d4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28362,6 +30051,7 @@ void __cdecl FUN_00d69160()
 }
 
 // @f3 0x00d691c0
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShape.
 namespace f3m_00d691c0 {
 struct InitObj_01155134 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28378,6 +30068,7 @@ void __cdecl FUN_00d691c0()
 }
 
 // @f3 0x00d69250
+// Start-up code: builds Havok's type description (hkClass) of hkPlaneShape.
 namespace f3m_00d69250 {
 struct InitObj_011551c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28394,6 +30085,7 @@ void __cdecl FUN_00d69250()
 }
 
 // @f3 0x00d69280
+// Start-up code: builds Havok's type description (hkClass) of hkSampledHeightFieldShape.
 namespace f3m_00d69280 {
 struct InitObj_011551f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28410,6 +30102,7 @@ void __cdecl FUN_00d69280()
 }
 
 // @f3 0x00d693a0
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShape.
 namespace f3m_00d693a0 {
 struct InitObj_01155314 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28426,6 +30119,7 @@ void __cdecl FUN_00d693a0()
 }
 
 // @f3 0x00d693d0
+// Start-up code: builds Havok's type description (hkClass) of hkStorageSampledHeightFieldShape.
 namespace f3m_00d693d0 {
 struct InitObj_01155344 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28442,6 +30136,7 @@ void __cdecl FUN_00d693d0()
 }
 
 // @f3 0x00d69400
+// Start-up code: builds Havok's type description (hkClass) of hkTransformShape.
 namespace f3m_00d69400 {
 struct InitObj_01155374 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28458,6 +30153,7 @@ void __cdecl FUN_00d69400()
 }
 
 // @f3 0x00d6b310
+// Start-up code: builds Havok's type description (hkClass) of hkWaveletSkeletalAnimation.
 namespace f3m_00d6b310 {
 struct InitObj_011571ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28473,6 +30169,7 @@ void __cdecl FUN_00d6b310()
 }
 
 // @f3 0x00d69430
+// Start-up code: builds Havok's type description (hkClass) of hkTriangleShape.
 namespace f3m_00d69430 {
 struct InitObj_011553a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28489,6 +30186,7 @@ void __cdecl FUN_00d69430()
 }
 
 // @f3 0x00d694c0
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldCollection.
 namespace f3m_00d694c0 {
 struct InitObj_01155434 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28505,6 +30203,7 @@ void __cdecl FUN_00d694c0()
 }
 
 // @f3 0x00d694f0
+// Start-up code: builds Havok's type description (hkClass) of hkAction.
 namespace f3m_00d694f0 {
 struct InitObj_01155464 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28521,6 +30220,7 @@ void __cdecl FUN_00d694f0()
 }
 
 // @f3 0x00d69520
+// Start-up code: builds Havok's type description (hkClass) of hkArrayAction.
 namespace f3m_00d69520 {
 struct InitObj_01155494 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28537,6 +30237,7 @@ void __cdecl FUN_00d69520()
 }
 
 // @f3 0x00d695c0
+// Start-up code: builds Havok's type description (hkClass) of hkMaterial.
 namespace f3m_00d695c0 {
 struct InitObj_01155524 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28553,6 +30254,7 @@ void __cdecl FUN_00d695c0()
 }
 
 // @f3 0x00d696f0
+// Start-up code: builds Havok's type description (hkClass) of hkRelativeOrientationConstraintData.
 namespace f3m_00d696f0 {
 struct InitObj_01155644 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28569,6 +30271,7 @@ void __cdecl FUN_00d696f0()
 }
 
 // @f3 0x00d69720
+// Start-up code: builds Havok's type description (hkClass) of hkBallAndSocketConstraintData.
 namespace f3m_00d69720 {
 struct InitObj_01155674 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28585,6 +30288,7 @@ void __cdecl FUN_00d69720()
 }
 
 // @f3 0x00d76680
+// Start-up code: builds Havok's type description (hkClass) of hkStorageSampledHeightFieldShape.
 namespace f3m_00d76680 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -28601,6 +30305,7 @@ void __cdecl FUN_00d76680()
 }
 
 // @f3 0x00d69870
+// Start-up code: builds Havok's type description (hkClass) of hkLinearParametricCurve.
 namespace f3m_00d69870 {
 struct InitObj_011557c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28617,6 +30322,7 @@ void __cdecl FUN_00d69870()
 }
 
 // @f3 0x00d69910
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPlaneConstraintData.
 namespace f3m_00d69910 {
 struct InitObj_01155854 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28633,6 +30339,7 @@ void __cdecl FUN_00d69910()
 }
 
 // @f3 0x00d69940
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredHingeConstraintData.
 namespace f3m_00d69940 {
 struct InitObj_01155884 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28649,6 +30356,7 @@ void __cdecl FUN_00d69940()
 }
 
 // @f3 0x00d699d0
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintData.
 namespace f3m_00d699d0 {
 struct InitObj_01155914 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28665,6 +30373,7 @@ void __cdecl FUN_00d699d0()
 }
 
 // @f3 0x00d69a00
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringConstraintData.
 namespace f3m_00d69a00 {
 struct InitObj_01155944 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28681,6 +30390,7 @@ void __cdecl FUN_00d69a00()
 }
 
 // @f3 0x00d69a90
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintData.
 namespace f3m_00d69a90 {
 struct InitObj_011559d4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28697,6 +30407,7 @@ void __cdecl FUN_00d69a90()
 }
 
 // @f3 0x00d69b20
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainInstance.
 namespace f3m_00d69b20 {
 struct InitObj_01155a64 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28713,6 +30424,7 @@ void __cdecl FUN_00d69b20()
 }
 
 // @f3 0x00d75fe0
+// Start-up code: builds Havok's type description (hkClass) of hkShape.
 namespace f3m_00d75fe0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -28730,6 +30442,7 @@ void __cdecl FUN_00d75fe0()
 }
 
 // @f3 0x00d69b50
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainInstanceAction.
 namespace f3m_00d69b50 {
 struct InitObj_01155a94 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28746,6 +30459,7 @@ void __cdecl FUN_00d69b50()
 }
 
 // @f3 0x00d69bb0
+// Start-up code: builds Havok's type description (hkClass) of hkBallSocketChainData.
 namespace f3m_00d69bb0 {
 struct InitObj_01155af4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28762,6 +30476,7 @@ void __cdecl FUN_00d69bb0()
 }
 
 // @f3 0x00d60380
+// Start-up code: builds Havok's type description (hkClass) of hkbClipGenerator.
 namespace f3m_00d60380 {
 
 class ClassDescriptor {
@@ -28789,6 +30504,7 @@ void __cdecl FUN_00d60380()
 }
 
 // @f3 0x00d60450
+// Start-up code: builds Havok's type description (hkClass) of hkbFootIkModifier.
 namespace f3m_00d60450 {
 
 class ClassDescriptor {
@@ -28815,6 +30531,7 @@ void __cdecl FUN_00d60450()
 }
 
 // @f3 0x00d60580
+// Start-up code: builds Havok's type description (hkClass) of hkbPoseMatchingModifier.
 namespace f3m_00d60580 {
 
 class ClassDescriptor {
@@ -28842,6 +30559,7 @@ void __cdecl FUN_00d60580()
 }
 
 // @f3 0x00d605c0
+// Start-up code: builds Havok's type description (hkClass) of hkbKeyframeData.
 namespace f3m_00d605c0 {
 
 class ClassDescriptor {
@@ -28868,6 +30586,7 @@ void __cdecl FUN_00d605c0()
 }
 
 // @f3 0x00d69c40
+// Start-up code: builds Havok's type description (hkClass) of hkHingeLimitsData.
 namespace f3m_00d69c40 {
 struct InitObj_01155b84 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28884,6 +30603,7 @@ void __cdecl FUN_00d69c40()
 }
 
 // @f3 0x00d69ca0
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainData.
 namespace f3m_00d69ca0 {
 struct InitObj_01155be4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28900,6 +30620,7 @@ void __cdecl FUN_00d69ca0()
 }
 
 // @f3 0x00d69d00
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringChainData.
 namespace f3m_00d69d00 {
 struct InitObj_01155c44 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28916,6 +30637,7 @@ void __cdecl FUN_00d69d00()
 }
 
 // @f3 0x00d69d30
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintData.
 namespace f3m_00d69d30 {
 struct InitObj_01155c74 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28932,6 +30654,7 @@ void __cdecl FUN_00d69d30()
 }
 
 // @f3 0x00d69d90
+// Start-up code: builds Havok's type description (hkClass) of hkMalleableConstraintData.
 namespace f3m_00d69d90 {
 struct InitObj_01155cd4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -28948,6 +30671,7 @@ void __cdecl FUN_00d69d90()
 }
 
 // @f3 0x00d60630
+// Start-up code: builds Havok's type description (hkClass) of hkbPoweredRagdollModifier.
 namespace f3m_00d60630 {
 
 class ClassDescriptor {
@@ -28975,6 +30699,7 @@ void __cdecl FUN_00d60630()
 }
 
 // @f3 0x00d606a0
+// Start-up code: builds Havok's type description (hkClass) of hkbRagdollDriverModifier.
 namespace f3m_00d606a0 {
 
 class ClassDescriptor {
@@ -29001,6 +30726,7 @@ void __cdecl FUN_00d606a0()
 }
 
 // @f3 0x00d60700
+// Start-up code: builds Havok's type description (hkClass) of hkbRigidBodyRagdollModifier.
 namespace f3m_00d60700 {
 
 class ClassDescriptor {
@@ -29027,6 +30753,7 @@ void __cdecl FUN_00d60700()
 }
 
 // @f3 0x00d608c0
+// Start-up code: builds Havok's type description (hkClass) of hkbBlendingTransition.
 namespace f3m_00d608c0 {
 
 class ClassDescriptor {
@@ -29053,6 +30780,7 @@ void __cdecl FUN_00d608c0()
 }
 
 // @f3 0x00d617e0
+// Start-up code: builds Havok's type description (hkClass) of hkCapsuleShape.
 namespace f3m_00d617e0 {
 
 class ClassDescriptor {
@@ -29079,6 +30807,7 @@ void __cdecl FUN_00d617e0()
 }
 
 // @f3 0x00d69df0
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedForceConstraintMotor.
 namespace f3m_00d69df0 {
 struct InitObj_01155d34 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29095,6 +30824,7 @@ void __cdecl FUN_00d69df0()
 }
 
 // @f3 0x00d61990
+// Start-up code: builds Havok's type description (hkClass) of hkCylinderShape.
 namespace f3m_00d61990 {
 
 class ClassDescriptor {
@@ -29121,6 +30851,7 @@ void __cdecl FUN_00d61990()
 }
 
 // @f3 0x00d61af0
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShape.
 namespace f3m_00d61af0 {
 
 class ClassDescriptor {
@@ -29147,6 +30878,7 @@ void __cdecl FUN_00d61af0()
 }
 
 // @f3 0x00d62130
+// Start-up code: builds Havok's type description (hkClass) of hkAngLimitConstraintAtom.
 namespace f3m_00d62130 {
 
 class ClassDescriptor {
@@ -29173,6 +30905,7 @@ void __cdecl FUN_00d62130()
 }
 
 // @f3 0x00d62160
+// Start-up code: builds Havok's type description (hkClass) of hkTwistLimitConstraintAtom.
 namespace f3m_00d62160 {
 
 class ClassDescriptor {
@@ -29199,6 +30932,7 @@ void __cdecl FUN_00d62160()
 }
 
 // @f3 0x00d621a0
+// Start-up code: builds Havok's type description (hkClass) of hkConeLimitConstraintAtom.
 namespace f3m_00d621a0 {
 
 class ClassDescriptor {
@@ -29226,6 +30960,7 @@ void __cdecl FUN_00d621a0()
 }
 
 // @f3 0x00d62550
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintData.
 namespace f3m_00d62550 {
 
 class ClassDescriptor {
@@ -29252,6 +30987,7 @@ void __cdecl FUN_00d62550()
 }
 
 // @f3 0x00d625c0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInstance.
 namespace f3m_00d625c0 {
 
 class ClassDescriptor {
@@ -29278,6 +31014,7 @@ void __cdecl FUN_00d625c0()
 }
 
 // @f3 0x00d62780
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPathConstraintData.
 namespace f3m_00d62780 {
 
 class ClassDescriptor {
@@ -29304,6 +31041,7 @@ void __cdecl FUN_00d62780()
 }
 
 // @f3 0x00d62ae0
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainData.
 namespace f3m_00d62ae0 {
 
 class ClassDescriptor {
@@ -29330,6 +31068,7 @@ void __cdecl FUN_00d62ae0()
 }
 
 // @f3 0x00d62c10
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintMotor.
 namespace f3m_00d62c10 {
 
 class ClassDescriptor {
@@ -29356,6 +31095,7 @@ void __cdecl FUN_00d62c10()
 }
 
 // @f3 0x00d62d60
+// Start-up code: builds Havok's type description (hkClass) of hkEntity.
 namespace f3m_00d62d60 {
 
 class ClassDescriptor {
@@ -29382,6 +31122,7 @@ void __cdecl FUN_00d62d60()
 }
 
 // @f3 0x00d63190
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsSystem.
 namespace f3m_00d63190 {
 
 class ClassDescriptor {
@@ -29408,6 +31149,7 @@ void __cdecl FUN_00d63190()
 }
 
 // @f3 0x00d631f0
+// Start-up code: builds Havok's type description (hkClass) of hkWorldCinfo.
 namespace f3m_00d631f0 {
 
 class ClassDescriptor {
@@ -29435,6 +31177,7 @@ void __cdecl FUN_00d631f0()
 }
 
 // @f3 0x00d633b0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintData.
 namespace f3m_00d633b0 {
 
 class ClassDescriptor {
@@ -29461,6 +31204,7 @@ void __cdecl FUN_00d633b0()
 }
 
 // @f3 0x00d63f90
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationBinding.
 namespace f3m_00d63f90 {
 
 class ClassDescriptor {
@@ -29487,6 +31231,7 @@ void __cdecl FUN_00d63f90()
 }
 
 // @f3 0x00d69e20
+// Start-up code: builds Havok's type description (hkClass) of hkPositionConstraintMotor.
 namespace f3m_00d69e20 {
 struct InitObj_01155d64 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29503,6 +31248,7 @@ void __cdecl FUN_00d69e20()
 }
 
 // @f3 0x00d69e50
+// Start-up code: builds Havok's type description (hkClass) of hkSpringDamperConstraintMotor.
 namespace f3m_00d69e50 {
 struct InitObj_01155d94 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29519,6 +31265,7 @@ void __cdecl FUN_00d69e50()
 }
 
 // @f3 0x00d69e80
+// Start-up code: builds Havok's type description (hkClass) of hkVelocityConstraintMotor.
 namespace f3m_00d69e80 {
 struct InitObj_01155dc4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29535,6 +31282,7 @@ void __cdecl FUN_00d69e80()
 }
 
 // @f3 0x00d69eb0
+// Start-up code: builds Havok's type description (hkClass) of hkPulleyConstraintData.
 namespace f3m_00d69eb0 {
 struct InitObj_01155df4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29551,6 +31299,7 @@ void __cdecl FUN_00d69eb0()
 }
 
 // @f3 0x00d69fa0
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBodyDeactivator.
 namespace f3m_00d69fa0 {
 struct InitObj_01155ee4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -29567,6 +31316,7 @@ void __cdecl FUN_00d69fa0()
 }
 
 // @f3 0x00d6a000
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivator.
 namespace f3m_00d6a000 {
 struct InitObj_01155f44 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29583,6 +31333,7 @@ void __cdecl FUN_00d6a000()
 }
 
 // @f3 0x00d6a060
+// Start-up code: builds Havok's type description (hkClass) of hkBoxMotion.
 namespace f3m_00d6a060 {
 struct InitObj_01155fa4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29599,6 +31350,7 @@ void __cdecl FUN_00d6a060()
 }
 
 // @f3 0x00d6a0c0
+// Start-up code: builds Havok's type description (hkClass) of hkKeyframedRigidMotion.
 namespace f3m_00d6a0c0 {
 struct InitObj_01156004 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29615,6 +31367,7 @@ void __cdecl FUN_00d6a0c0()
 }
 
 // @f3 0x00d6a0f0
+// Start-up code: builds Havok's type description (hkClass) of hkRigidMotion.
 namespace f3m_00d6a0f0 {
 struct InitObj_01156034 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29631,6 +31384,7 @@ void __cdecl FUN_00d6a0f0()
 }
 
 // @f3 0x00d6a1e0
+// Start-up code: builds Havok's type description (hkClass) of hkAabbPhantom.
 namespace f3m_00d6a1e0 {
 struct InitObj_01156124 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29647,6 +31401,7 @@ void __cdecl FUN_00d6a1e0()
 }
 
 // @f3 0x00d6a210
+// Start-up code: builds Havok's type description (hkClass) of hkCachingShapePhantom.
 namespace f3m_00d6a210 {
 struct InitObj_01156154 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29663,6 +31418,7 @@ void __cdecl FUN_00d6a210()
 }
 
 // @f3 0x00d6a270
+// Start-up code: builds Havok's type description (hkClass) of hkShapePhantom.
 namespace f3m_00d6a270 {
 struct InitObj_011561b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29679,6 +31435,7 @@ void __cdecl FUN_00d6a270()
 }
 
 // @f3 0x00d6a2a0
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleShapePhantom.
 namespace f3m_00d6a2a0 {
 struct InitObj_011561e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29695,6 +31452,7 @@ void __cdecl FUN_00d6a2a0()
 }
 
 // @f3 0x00d6a2d0
+// Start-up code: builds Havok's type description (hkClass) of hkMultiThreadLock.
 namespace f3m_00d6a2d0 {
 struct InitObj_01156214 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29711,6 +31469,7 @@ void __cdecl FUN_00d6a2d0()
 }
 
 // @f3 0x00d6a300
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsSystem.
 namespace f3m_00d6a300 {
 struct InitObj_01156244 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29727,6 +31486,7 @@ void __cdecl FUN_00d6a300()
 }
 
 // @f3 0x00d6a3d0
+// Start-up code: builds Havok's type description (hkClass) of hkWorldMemoryWatchDog.
 namespace f3m_00d6a3d0 {
 struct InitObj_011562d4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29743,6 +31503,7 @@ void __cdecl FUN_00d6a3d0()
 }
 
 // @f3 0x00d6a400
+// Start-up code: builds Havok's type description (hkClass) of hkLinkedCollidable.
 namespace f3m_00d6a400 {
 struct InitObj_01156304 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29759,6 +31520,7 @@ void __cdecl FUN_00d6a400()
 }
 
 // @f3 0x00d6a460
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceStreamData.
 namespace f3m_00d6a460 {
 struct InitObj_01156364 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29775,6 +31537,7 @@ void __cdecl FUN_00d6a460()
 }
 
 // @f3 0x00d6a4c0
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCode.
 namespace f3m_00d6a4c0 {
 struct InitObj_011563c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29791,6 +31554,7 @@ void __cdecl FUN_00d6a4c0()
 }
 
 // @f3 0x00d6a4f0
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredRagdollConstraintData.
 namespace f3m_00d6a4f0 {
 struct InitObj_011563f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29807,6 +31571,7 @@ void __cdecl FUN_00d6a4f0()
 }
 
 // @f3 0x00d6a610
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollLimitsData.
 namespace f3m_00d6a610 {
 struct InitObj_01156514 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29823,6 +31588,7 @@ void __cdecl FUN_00d6a610()
 }
 
 // @f3 0x00d6a670
+// Start-up code: builds Havok's type description (hkClass) of hkDashpotAction.
 namespace f3m_00d6a670 {
 struct InitObj_01156574 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29839,6 +31605,7 @@ void __cdecl FUN_00d6a670()
 }
 
 // @f3 0x00d6a6a0
+// Start-up code: builds Havok's type description (hkClass) of hkMotorAction.
 namespace f3m_00d6a6a0 {
 struct InitObj_011565a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29855,6 +31622,7 @@ void __cdecl FUN_00d6a6a0()
 }
 
 // @f3 0x00d6a6d0
+// Start-up code: builds Havok's type description (hkClass) of hkReorientAction.
 namespace f3m_00d6a6d0 {
 struct InitObj_011565d4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -29871,6 +31639,7 @@ void __cdecl FUN_00d6a6d0()
 }
 
 // @f3 0x00d76190
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceMeshShape.
 namespace f3m_00d76190 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* parent, int size,
@@ -29893,6 +31662,7 @@ void __cdecl FUN_00d76190()
 }
 
 // @f3 0x00d65980
+// Start-up code: builds Havok's type description (hkClass) of hkCapsuleShape.
 namespace f3m_00d65980 {
 
 class ClassDescriptor {
@@ -29919,6 +31689,7 @@ void __cdecl FUN_00d65980()
 }
 
 // @f3 0x00d65b30
+// Start-up code: builds Havok's type description (hkClass) of hkCylinderShape.
 namespace f3m_00d65b30 {
 
 class ClassDescriptor {
@@ -29945,6 +31716,7 @@ void __cdecl FUN_00d65b30()
 }
 
 // @f3 0x00d66180
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintData.
 namespace f3m_00d66180 {
 
 class ClassDescriptor {
@@ -29971,6 +31743,7 @@ void __cdecl FUN_00d66180()
 }
 
 // @f3 0x00d661f0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInstance.
 namespace f3m_00d661f0 {
 
 class ClassDescriptor {
@@ -29997,6 +31770,7 @@ void __cdecl FUN_00d661f0()
 }
 
 // @f3 0x00d66370
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintData.
 namespace f3m_00d66370 {
 
 class ClassDescriptor {
@@ -30023,6 +31797,7 @@ void __cdecl FUN_00d66370()
 }
 
 // @f3 0x00d66410
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPathConstraintData.
 namespace f3m_00d66410 {
 
 class ClassDescriptor {
@@ -30049,6 +31824,7 @@ void __cdecl FUN_00d66410()
 }
 
 // @f3 0x00d667d0
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainData.
 namespace f3m_00d667d0 {
 
 class ClassDescriptor {
@@ -30075,6 +31851,7 @@ void __cdecl FUN_00d667d0()
 }
 
 // @f3 0x00d6a790
+// Start-up code: builds Havok's type description (hkClass) of hkDisableEntityCollisionFilter.
 namespace f3m_00d6a790 {
 struct InitObj_01156694 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30091,6 +31868,7 @@ void __cdecl FUN_00d6a790()
 }
 
 // @f3 0x00d66b60
+// Start-up code: builds Havok's type description (hkClass) of hkMotion.
 namespace f3m_00d66b60 {
 
 class ClassDescriptor {
@@ -30117,6 +31895,7 @@ void __cdecl FUN_00d66b60()
 }
 
 // @f3 0x00d66e30
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsSystem.
 namespace f3m_00d66e30 {
 
 class ClassDescriptor {
@@ -30143,6 +31922,7 @@ void __cdecl FUN_00d66e30()
 }
 
 // @f3 0x00d66e90
+// Start-up code: builds Havok's type description (hkClass) of hkWorldCinfo.
 namespace f3m_00d66e90 {
 
 class ClassDescriptor {
@@ -30170,6 +31950,7 @@ void __cdecl FUN_00d66e90()
 }
 
 // @f3 0x00d66ed0
+// Start-up code: builds Havok's type description (hkClass) of hkWorldObject.
 namespace f3m_00d66ed0 {
 
 class ClassDescriptor {
@@ -30196,6 +31977,7 @@ void __cdecl FUN_00d66ed0()
 }
 
 // @f3 0x00d670b0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintData.
 namespace f3m_00d670b0 {
 
 class ClassDescriptor {
@@ -30222,6 +32004,7 @@ void __cdecl FUN_00d670b0()
 }
 
 // @f3 0x00d67cc0
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationBinding.
 namespace f3m_00d67cc0 {
 
 class ClassDescriptor {
@@ -30248,6 +32031,7 @@ void __cdecl FUN_00d67cc0()
 }
 
 // @f3 0x00d696c0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInstance.
 namespace f3m_00d696c0 {
 
 class ClassDescriptor {
@@ -30274,6 +32058,7 @@ void __cdecl FUN_00d696c0()
 }
 
 // @f3 0x00d69840
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintData.
 namespace f3m_00d69840 {
 
 class ClassDescriptor {
@@ -30300,6 +32085,7 @@ void __cdecl FUN_00d69840()
 }
 
 // @f3 0x00d698e0
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPathConstraintData.
 namespace f3m_00d698e0 {
 
 class ClassDescriptor {
@@ -30326,6 +32112,7 @@ void __cdecl FUN_00d698e0()
 }
 
 // @f3 0x00d69ee0
+// Start-up code: builds Havok's type description (hkClass) of hkEntity.
 namespace f3m_00d69ee0 {
 
 class ClassDescriptor {
@@ -30352,6 +32139,7 @@ void __cdecl FUN_00d69ee0()
 }
 
 // @f3 0x00d6a030
+// Start-up code: builds Havok's type description (hkClass) of hkMotion.
 namespace f3m_00d6a030 {
 
 class ClassDescriptor {
@@ -30378,6 +32166,7 @@ void __cdecl FUN_00d6a030()
 }
 
 // @f3 0x00d6a3a0
+// Start-up code: builds Havok's type description (hkClass) of hkWorldObject.
 namespace f3m_00d6a3a0 {
 
 class ClassDescriptor {
@@ -30404,6 +32193,7 @@ void __cdecl FUN_00d6a3a0()
 }
 
 // @f3 0x00d6a580
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintData.
 namespace f3m_00d6a580 {
 
 class ClassDescriptor {
@@ -30430,6 +32220,7 @@ void __cdecl FUN_00d6a580()
 }
 
 // @f3 0x00d6a7c0
+// Start-up code: builds Havok's type description (hkClass) of hkGroupCollisionFilter.
 namespace f3m_00d6a7c0 {
 struct InitObj_011566c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30446,6 +32237,7 @@ void __cdecl FUN_00d6a7c0()
 }
 
 // @f3 0x00d6a820
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilter.
 namespace f3m_00d6a820 {
 struct InitObj_01156724 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30462,6 +32254,7 @@ void __cdecl FUN_00d6a820()
 }
 
 // @f3 0x00d6a8b0
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainMapper.
 namespace f3m_00d6a8b0 {
 struct InitObj_011567b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30478,6 +32271,7 @@ void __cdecl FUN_00d6a8b0()
 }
 
 // @f3 0x00d6a8e0
+// Start-up code: builds Havok's type description (hkClass) of hkMouseSpringAction.
 namespace f3m_00d6a8e0 {
 struct InitObj_011567e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30494,6 +32288,7 @@ void __cdecl FUN_00d6a8e0()
 }
 
 // @f3 0x00d6a9a0
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsData.
 namespace f3m_00d6a9a0 {
 struct InitObj_011568a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30510,6 +32305,7 @@ void __cdecl FUN_00d6a9a0()
 }
 
 // @f3 0x00d6a9d0
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarker.
 namespace f3m_00d6a9d0 {
 struct InitObj_011568d4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30526,6 +32322,7 @@ void __cdecl FUN_00d6a9d0()
 }
 
 // @f3 0x00d6aa60
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransforms.
 namespace f3m_00d6aa60 {
 struct InitObj_01156964 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30542,6 +32339,7 @@ void __cdecl FUN_00d6aa60()
 }
 
 // @f3 0x00d6aac0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleData.
 namespace f3m_00d6aac0 {
 struct InitObj_011569c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30558,6 +32356,7 @@ void __cdecl FUN_00d6aac0()
 }
 
 // @f3 0x00d6ab20
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstance.
 namespace f3m_00d6ab20 {
 struct InitObj_01156a24 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30574,6 +32373,7 @@ void __cdecl FUN_00d6ab20()
 }
 
 // @f3 0x00d6ab80
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAerodynamics.
 namespace f3m_00d6ab80 {
 struct InitObj_01156a84 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30590,6 +32390,7 @@ void __cdecl FUN_00d6ab80()
 }
 
 // @f3 0x00d6ac10
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrake.
 namespace f3m_00d6ac10 {
 struct InitObj_01156b14 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30606,6 +32407,7 @@ void __cdecl FUN_00d6ac10()
 }
 
 // @f3 0x00d6aca0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputAnalogStatus.
 namespace f3m_00d6aca0 {
 struct InitObj_01156ba4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30622,6 +32424,7 @@ void __cdecl FUN_00d6aca0()
 }
 
 // @f3 0x00d6acd0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAnalogDriverInput.
 namespace f3m_00d6acd0 {
 struct InitObj_01156bd4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30638,6 +32441,7 @@ void __cdecl FUN_00d6acd0()
 }
 
 // @f3 0x00d6ad30
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultEngine.
 namespace f3m_00d6ad30 {
 struct InitObj_01156c34 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30654,6 +32458,7 @@ void __cdecl FUN_00d6ad30()
 }
 
 // @f3 0x00d6ae50
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSteering.
 namespace f3m_00d6ae50 {
 struct InitObj_01156d54 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30670,6 +32475,7 @@ void __cdecl FUN_00d6ae50()
 }
 
 // @f3 0x00d6f050
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterial.
 struct f3m_00d6f050_Registry { void FUN_009b08a0(const void* a1, int a2, int a3, int a4, int a5, int a6, int a7,
                                      const void* a8, int a9, int a10, int a11, int a12); };
 extern f3m_00d6f050_Registry DAT_0115ada4;
@@ -30680,6 +32486,7 @@ void __cdecl FUN_00d6f050()
 }
 
 // @f3 0x00d6aeb0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspension.
 namespace f3m_00d6aeb0 {
 struct InitObj_01156db4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30696,6 +32503,7 @@ void __cdecl FUN_00d6aeb0()
 }
 
 // @f3 0x00d6af10
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspension.
 namespace f3m_00d6af10 {
 struct InitObj_01156e14 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30712,6 +32520,7 @@ void __cdecl FUN_00d6af10()
 }
 
 // @f3 0x00d6af70
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultTransmission.
 namespace f3m_00d6af70 {
 struct InitObj_01156e74 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30728,6 +32537,7 @@ void __cdecl FUN_00d6af70()
 }
 
 // @f3 0x00d6afd0
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksWheel.
 namespace f3m_00d6afd0 {
 struct InitObj_01156ed4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30744,6 +32554,7 @@ void __cdecl FUN_00d6afd0()
 }
 
 // @f3 0x00d6b060
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultVelocityDamper.
 namespace f3m_00d6b060 {
 struct InitObj_01156f64 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30760,6 +32571,7 @@ void __cdecl FUN_00d6b060()
 }
 
 // @f3 0x00d6b0c0
+// Start-up code: builds Havok's type description (hkClass) of hkRejectRayChassisListener.
 namespace f3m_00d6b0c0 {
 struct InitObj_01156fc4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30776,6 +32588,7 @@ void __cdecl FUN_00d6b0c0()
 }
 
 // @f3 0x00d6b0f0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleRaycastWheelCollide.
 namespace f3m_00d6b0f0 {
 struct InitObj_01156ff4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30792,6 +32605,7 @@ void __cdecl FUN_00d6b0f0()
 }
 
 // @f3 0x00d6b280
+// Start-up code: builds Havok's type description (hkClass) of hkDeltaCompressedSkeletalAnimation.
 namespace f3m_00d6b280 {
 struct InitObj_0115715c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30808,6 +32622,7 @@ void __cdecl FUN_00d6b280()
 }
 
 // @f3 0x00d6b2b0
+// Start-up code: builds Havok's type description (hkClass) of hkInterleavedSkeletalAnimation.
 namespace f3m_00d6b2b0 {
 struct InitObj_0115718c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30824,6 +32639,7 @@ void __cdecl FUN_00d6b2b0()
 }
 
 // @f3 0x00d6b490
+// Start-up code: builds Havok's type description (hkClass) of hkDefaultAnimatedReferenceFrame.
 namespace f3m_00d6b490 {
 struct InitObj_0115736c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30840,6 +32656,7 @@ void __cdecl FUN_00d6b490()
 }
 
 // @f3 0x00d6b580
+// Start-up code: builds Havok's type description (hkClass) of hkReferencedObject.
 namespace f3m_00d6b580 {
 struct InitObj_0115745c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30873,6 +32690,7 @@ void __cdecl FUN_00d7def0()
 }
 
 // @f3 0x00d6b650
+// Start-up code: builds Havok's type description (hkClass) of hkClassMember.
 namespace f3m_00d6b650 {
 struct InitObj_0115751c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30889,6 +32707,7 @@ void __cdecl FUN_00d6b650()
 }
 
 // @f3 0x00d6b780
+// Start-up code: builds Havok's type description (hkClass) of hkContactPointMaterial.
 namespace f3m_00d6b780 {
 struct InitObj_0115763c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30905,6 +32724,7 @@ void __cdecl FUN_00d6b780()
 }
 
 // @f3 0x00d6b930
+// Start-up code: builds Havok's type description (hkClass) of hkxAttribute.
 namespace f3m_00d6b930 {
 struct InitObj_011577bc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30921,6 +32741,7 @@ void __cdecl FUN_00d6b930()
 }
 
 // @f3 0x00d6b9c0
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedEnum.
 namespace f3m_00d6b9c0 {
 struct InitObj_0115784c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30937,6 +32758,7 @@ void __cdecl FUN_00d6b9c0()
 }
 
 // @f3 0x00d6bb20
+// Start-up code: builds Havok's type description (hkClass) of hkxLight.
 namespace f3m_00d6bb20 {
 struct InitObj_0115799c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30953,6 +32775,7 @@ void __cdecl FUN_00d6bb20()
 }
 
 // @f3 0x00d6bbc0
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterialEffect.
 namespace f3m_00d6bbc0 {
 struct InitObj_01157a2c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30969,6 +32792,7 @@ void __cdecl FUN_00d6bbc0()
 }
 
 // @f3 0x00d6bfc0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollInstance.
 namespace f3m_00d6bfc0 {
 struct InitObj_01157e1c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -30985,6 +32809,7 @@ void __cdecl FUN_00d6bfc0()
 }
 
 // @f3 0x00d6c020
+// Start-up code: builds Havok's type description (hkClass) of hkCollidable.
 namespace f3m_00d6c020 {
 struct InitObj_01157e7c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31001,6 +32826,7 @@ void __cdecl FUN_00d6c020()
 }
 
 // @f3 0x00d6c080
+// Start-up code: builds Havok's type description (hkClass) of hkTypedBroadPhaseHandle.
 namespace f3m_00d6c080 {
 struct InitObj_01157edc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31017,6 +32843,7 @@ void __cdecl FUN_00d6c080()
 }
 
 // @f3 0x00d6c140
+// Start-up code: builds Havok's type description (hkClass) of hkGroupFilter.
 namespace f3m_00d6c140 {
 struct InitObj_01157f9c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31033,6 +32860,7 @@ void __cdecl FUN_00d6c140()
 }
 
 // @f3 0x00d6c170
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilterList.
 namespace f3m_00d6c170 {
 struct InitObj_01157fcc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31049,6 +32877,7 @@ void __cdecl FUN_00d6c170()
 }
 
 // @f3 0x00d6c200
+// Start-up code: builds Havok's type description (hkClass) of hkShape.
 namespace f3m_00d6c200 {
 struct InitObj_0115805c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31065,6 +32894,7 @@ void __cdecl FUN_00d6c200()
 }
 
 // @f3 0x00d6c260
+// Start-up code: builds Havok's type description (hkClass) of hkBoxShape.
 namespace f3m_00d6c260 {
 struct InitObj_011580bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31081,6 +32911,7 @@ void __cdecl FUN_00d6c260()
 }
 
 // @f3 0x00d6c290
+// Start-up code: builds Havok's type description (hkClass) of hkBvShape.
 namespace f3m_00d6c290 {
 struct InitObj_011580ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31097,6 +32928,7 @@ void __cdecl FUN_00d6c290()
 }
 
 // @f3 0x00d6c2f0
+// Start-up code: builds Havok's type description (hkClass) of hkCapsuleShape.
 namespace f3m_00d6c2f0 {
 struct InitObj_0115814c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31113,6 +32945,7 @@ void __cdecl FUN_00d6c2f0()
 }
 
 // @f3 0x00d6c320
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollection.
 namespace f3m_00d6c320 {
 struct InitObj_0115817c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31129,6 +32962,7 @@ void __cdecl FUN_00d6c320()
 }
 
 // @f3 0x00d6c380
+// Start-up code: builds Havok's type description (hkClass) of hkConvexListShape.
 namespace f3m_00d6c380 {
 struct InitObj_011581dc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31145,6 +32979,7 @@ void __cdecl FUN_00d6c380()
 }
 
 // @f3 0x00d6c3b0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceMeshShape.
 namespace f3m_00d6c3b0 {
 struct InitObj_0115820c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31161,6 +32996,7 @@ void __cdecl FUN_00d6c3b0()
 }
 
 // @f3 0x00d6c3e0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTransformShape.
 namespace f3m_00d6c3e0 {
 struct InitObj_0115823c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31177,6 +33013,7 @@ void __cdecl FUN_00d6c3e0()
 }
 
 // @f3 0x00d6c410
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTranslateShape.
 namespace f3m_00d6c410 {
 struct InitObj_0115826c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31193,6 +33030,7 @@ void __cdecl FUN_00d6c410()
 }
 
 // @f3 0x00d6c470
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShape.
 namespace f3m_00d6c470 {
 struct InitObj_011582cc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31209,6 +33047,7 @@ void __cdecl FUN_00d6c470()
 }
 
 // @f3 0x00d6c690
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShape.
 namespace f3m_00d6c690 {
 struct InitObj_011584dc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31225,6 +33064,7 @@ void __cdecl FUN_00d6c690()
 }
 
 // @f3 0x00d61e50
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldCollection.
 namespace work_d61e50 {
 struct ClassMetadata;
 struct ClassMember {
@@ -31265,6 +33105,7 @@ void __cdecl FUN_00d61e50() {
 }
 
 // @f3 0x00d61e90
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintAtom.
 namespace work_d61e90 {
 struct ClassEnum;
 struct ClassMember;
@@ -31302,6 +33143,7 @@ void __cdecl FUN_00d61e90()
 }
 
 // @f3 0x00d628a0
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringConstraintData.
 namespace work_d628a0 {
 struct ClassMetadata;
 struct ClassMember {
@@ -31342,6 +33184,7 @@ void __cdecl FUN_00d628a0() {
 }
 
 // @f3 0x00d628d0
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintDataAtoms.
 namespace work_d628d0 {
 struct ClassEnum;
 struct ClassMember;
@@ -31379,6 +33222,7 @@ void __cdecl FUN_00d628d0()
 }
 
 // @f3 0x00d6dff0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstance.
 namespace work_d6dff0 {
 struct ClassMetadata;
 struct ClassMember {
@@ -31419,6 +33263,7 @@ void __cdecl FUN_00d6dff0() {
 }
 
 // @f3 0x00d6e050
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAerodynamics.
 namespace work_d6e050 {
 struct ClassEnum;
 struct ClassMember;
@@ -31455,6 +33300,7 @@ void __cdecl FUN_00d6e050()
 }
 
 // @f3 0x00d6e7e0
+// Start-up code: builds Havok's type description (hkClass) of hkWaveletSkeletalAnimation.
 namespace work_d6e7e0 {
 struct ClassMetadata;
 struct ClassMember {
@@ -31495,6 +33341,7 @@ void __cdecl FUN_00d6e7e0() {
 }
 
 // @f3 0x00d6e780
+// Start-up code: builds Havok's type description (hkClass) of hkInterleavedSkeletalAnimation.
 namespace work_d6e780 {
 struct ClassEnum;
 struct ClassMember;
@@ -31531,6 +33378,7 @@ void __cdecl FUN_00d6e780()
 }
 
 // @f3 0x00d6f6d0
+// Start-up code: builds Havok's type description (hkClass) of hkShape.
 namespace work_d6f6d0 {
 struct ClassMetadata;
 struct ClassMember {
@@ -31571,6 +33419,7 @@ void __cdecl FUN_00d6f6d0() {
 }
 
 // @f3 0x00d6f640
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilterList.
 namespace work_d6f640 {
 struct ClassEnum;
 struct ClassMember;
@@ -31607,6 +33456,7 @@ void __cdecl FUN_00d6f640()
 }
 
 // @f3 0x00d6fd70
+// Start-up code: builds Havok's type description (hkClass) of hkStorageSampledHeightFieldShape.
 namespace work_d6fd70 {
 struct ClassMetadata;
 struct ClassMember {
@@ -31647,6 +33497,7 @@ void __cdecl FUN_00d6fd70() {
 }
 
 // @f3 0x00d6c6c0
+// Start-up code: builds Havok's type description (hkClass) of hkMultiSphereShape.
 namespace f3m_00d6c6c0 {
 struct InitObj_0115850c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31663,6 +33514,7 @@ void __cdecl FUN_00d6c6c0()
 }
 
 // @f3 0x00d6c720
+// Start-up code: builds Havok's type description (hkClass) of hkPlaneShape.
 namespace f3m_00d6c720 {
 struct InitObj_0115856c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31679,6 +33531,7 @@ void __cdecl FUN_00d6c720()
 }
 
 // @f3 0x00d6c750
+// Start-up code: builds Havok's type description (hkClass) of hkSampledHeightFieldShape.
 namespace f3m_00d6c750 {
 struct InitObj_0115859c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31695,6 +33548,7 @@ void __cdecl FUN_00d6c750()
 }
 
 // @f3 0x00d6c870
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShape.
 namespace f3m_00d6c870 {
 struct InitObj_011586bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31711,6 +33565,7 @@ void __cdecl FUN_00d6c870()
 }
 
 // @f3 0x00d6c8d0
+// Start-up code: builds Havok's type description (hkClass) of hkTransformShape.
 namespace f3m_00d6c8d0 {
 struct InitObj_0115871c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31727,6 +33582,7 @@ void __cdecl FUN_00d6c8d0()
 }
 
 // @f3 0x00d6c900
+// Start-up code: builds Havok's type description (hkClass) of hkTriangleShape.
 namespace f3m_00d6c900 {
 struct InitObj_0115874c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31743,6 +33599,7 @@ void __cdecl FUN_00d6c900()
 }
 
 // @f3 0x00d6c960
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldBvTreeShape.
 namespace f3m_00d6c960 {
 struct InitObj_011587ac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31759,6 +33616,7 @@ void __cdecl FUN_00d6c960()
 }
 
 // @f3 0x00d6c990
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldCollection.
 namespace f3m_00d6c990 {
 struct InitObj_011587dc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31775,6 +33633,7 @@ void __cdecl FUN_00d6c990()
 }
 
 // @f3 0x00d6c9c0
+// Start-up code: builds Havok's type description (hkClass) of hkAction.
 namespace f3m_00d6c9c0 {
 struct InitObj_0115880c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31791,6 +33650,7 @@ void __cdecl FUN_00d6c9c0()
 }
 
 // @f3 0x00d6c9f0
+// Start-up code: builds Havok's type description (hkClass) of hkArrayAction.
 namespace f3m_00d6c9f0 {
 struct InitObj_0115883c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31807,6 +33667,7 @@ void __cdecl FUN_00d6c9f0()
 }
 
 // @f3 0x00d6ca20
+// Start-up code: builds Havok's type description (hkClass) of hkBinaryAction.
 namespace f3m_00d6ca20 {
 struct InitObj_0115886c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31823,6 +33684,7 @@ void __cdecl FUN_00d6ca20()
 }
 
 // @f3 0x00d6ca50
+// Start-up code: builds Havok's type description (hkClass) of hkUnaryAction.
 namespace f3m_00d6ca50 {
 struct InitObj_0115889c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31839,6 +33701,7 @@ void __cdecl FUN_00d6ca50()
 }
 
 // @f3 0x00d6ca90
+// Start-up code: builds Havok's type description (hkClass) of hkMaterial.
 namespace f3m_00d6ca90 {
 struct InitObj_011588cc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31855,6 +33718,7 @@ void __cdecl FUN_00d6ca90()
 }
 
 // @f3 0x00d6cbc0
+// Start-up code: builds Havok's type description (hkClass) of hkRelativeOrientationConstraintData.
 namespace f3m_00d6cbc0 {
 struct InitObj_011589ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31871,6 +33735,7 @@ void __cdecl FUN_00d6cbc0()
 }
 
 // @f3 0x00d6cbf0
+// Start-up code: builds Havok's type description (hkClass) of hkBallAndSocketConstraintData.
 namespace f3m_00d6cbf0 {
 struct InitObj_01158a1c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31887,6 +33752,7 @@ void __cdecl FUN_00d6cbf0()
 }
 
 // @f3 0x00d74170
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsSystem.
 struct Registry_d74170 { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                                           int f, const void* g, int h, int i, int j, int k); };
 extern Registry_d74170 DAT_0115fd3c;
@@ -31898,6 +33764,7 @@ void __cdecl FUN_00d74170()
 }
 
 // @f3 0x00d6cc80
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintData.
 namespace f3m_00d6cc80 {
 struct InitObj_01158aac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31914,6 +33781,7 @@ void __cdecl FUN_00d6cc80()
 }
 
 // @f3 0x00d6cd40
+// Start-up code: builds Havok's type description (hkClass) of hkLinearParametricCurve.
 namespace f3m_00d6cd40 {
 struct InitObj_01158b6c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31930,6 +33798,7 @@ void __cdecl FUN_00d6cd40()
 }
 
 // @f3 0x00d6cde0
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPlaneConstraintData.
 namespace f3m_00d6cde0 {
 struct InitObj_01158bfc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31946,6 +33815,7 @@ void __cdecl FUN_00d6cde0()
 }
 
 // @f3 0x00d6ce10
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredHingeConstraintData.
 namespace f3m_00d6ce10 {
 struct InitObj_01158c2c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31962,6 +33832,7 @@ void __cdecl FUN_00d6ce10()
 }
 
 // @f3 0x00d6cea0
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintData.
 namespace f3m_00d6cea0 {
 struct InitObj_01158cbc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31978,6 +33849,7 @@ void __cdecl FUN_00d6cea0()
 }
 
 // @f3 0x00d6ced0
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringConstraintData.
 namespace f3m_00d6ced0 {
 struct InitObj_01158cec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -31994,6 +33866,7 @@ void __cdecl FUN_00d6ced0()
 }
 
 // @f3 0x00d6cf60
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintData.
 namespace f3m_00d6cf60 {
 struct InitObj_01158d7c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32010,6 +33883,7 @@ void __cdecl FUN_00d6cf60()
 }
 
 // @f3 0x00d6cf90
+// Start-up code: builds Havok's type description (hkClass) of hkBreakableConstraintData.
 namespace f3m_00d6cf90 {
 struct InitObj_01158dac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32026,6 +33900,7 @@ void __cdecl FUN_00d6cf90()
 }
 
 // @f3 0x00d7d3b0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrake.
 struct Registry_d7d3b0 { void FUN_009b08a0(const char* name, const void* parent, int size, const void* interfaces,
                                           int numInterfaces, const void* enums, int numEnums, const void* members,
                                           int numMembers, int defaults, int attributes, int flags); };
@@ -32038,6 +33913,7 @@ void __cdecl FUN_00d7d3b0()
 }
 
 // @f3 0x00d6cff0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainInstance.
 namespace f3m_00d6cff0 {
 struct InitObj_01158e0c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32054,6 +33930,7 @@ void __cdecl FUN_00d6cff0()
 }
 
 // @f3 0x00d6d020
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainInstanceAction.
 namespace f3m_00d6d020 {
 struct InitObj_01158e3c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32070,6 +33947,7 @@ void __cdecl FUN_00d6d020()
 }
 
 // @f3 0x00d6d080
+// Start-up code: builds Havok's type description (hkClass) of hkBallSocketChainData.
 namespace f3m_00d6d080 {
 struct InitObj_01158e9c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32086,6 +33964,7 @@ void __cdecl FUN_00d6d080()
 }
 
 // @f3 0x00d7a060
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleShapePhantom.
 namespace f3m_00d7a060 {
 struct InitObj_01165a3c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32101,6 +33980,7 @@ void __cdecl FUN_00d7a060()
 }
 
 // @f3 0x00d6d110
+// Start-up code: builds Havok's type description (hkClass) of hkHingeLimitsData.
 namespace f3m_00d6d110 {
 struct InitObj_01158f2c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32117,6 +33997,7 @@ void __cdecl FUN_00d6d110()
 }
 
 // @f3 0x00d6d1d0
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringChainData.
 namespace f3m_00d6d1d0 {
 struct InitObj_01158fec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32133,6 +34014,7 @@ void __cdecl FUN_00d6d1d0()
 }
 
 // @f3 0x00d6d200
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintData.
 namespace f3m_00d6d200 {
 struct InitObj_0115901c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32149,6 +34031,7 @@ void __cdecl FUN_00d6d200()
 }
 
 // @f3 0x00d6d260
+// Start-up code: builds Havok's type description (hkClass) of hkMalleableConstraintData.
 namespace f3m_00d6d260 {
 struct InitObj_0115907c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32165,6 +34048,7 @@ void __cdecl FUN_00d6d260()
 }
 
 // @f3 0x00d7ae20
+// Start-up code: builds Havok's type description (hkClass) of hkWaveletCompressedAnimation.
 namespace f3m_00d7ae20 {
 struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                                     int f, const void* g, int h, int i, int j, int k); };
@@ -32178,6 +34062,7 @@ void __cdecl FUN_00d7ae20()
 }
 
 // @f3 0x00d6d290
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintMotor.
 namespace f3m_00d6d290 {
 struct InitObj_011590ac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -32194,6 +34079,7 @@ void __cdecl FUN_00d6d290()
 }
 
 // @f3 0x00d7d440
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputAnalogStatus.
 namespace f3m_00d7d440 {
 struct InitObj_01168d24 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32209,6 +34095,7 @@ void __cdecl FUN_00d7d440()
 }
 
 // @f3 0x00d6d2c0
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedForceConstraintMotor.
 namespace f3m_00d6d2c0 {
 struct InitObj_011590dc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32225,6 +34112,7 @@ void __cdecl FUN_00d6d2c0()
 }
 
 // @f3 0x00d6ded0
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarkerList.
 namespace f3m_00d6ded0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* parent, int size,
@@ -32242,6 +34130,7 @@ void __cdecl FUN_00d6ded0()
 }
 
 // @f3 0x00d6d320
+// Start-up code: builds Havok's type description (hkClass) of hkSpringDamperConstraintMotor.
 namespace f3m_00d6d320 {
 struct InitObj_0115913c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32258,6 +34147,7 @@ void __cdecl FUN_00d6d320()
 }
 
 // @f3 0x00d6d350
+// Start-up code: builds Havok's type description (hkClass) of hkVelocityConstraintMotor.
 namespace f3m_00d6d350 {
 struct InitObj_0115916c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32274,6 +34164,7 @@ void __cdecl FUN_00d6d350()
 }
 
 // @f3 0x00d6d380
+// Start-up code: builds Havok's type description (hkClass) of hkPulleyConstraintData.
 namespace f3m_00d6d380 {
 struct InitObj_0115919c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32290,6 +34181,7 @@ void __cdecl FUN_00d6d380()
 }
 
 // @f3 0x00d6d470
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBodyDeactivator.
 namespace f3m_00d6d470 {
 struct InitObj_0115928c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -32306,6 +34198,7 @@ void __cdecl FUN_00d6d470()
 }
 
 // @f3 0x00d6d4d0
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivator.
 namespace f3m_00d6d4d0 {
 struct InitObj_011592ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32322,6 +34215,7 @@ void __cdecl FUN_00d6d4d0()
 }
 
 // @f3 0x00d6d530
+// Start-up code: builds Havok's type description (hkClass) of hkBoxMotion.
 namespace f3m_00d6d530 {
 struct InitObj_0115934c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32338,6 +34232,7 @@ void __cdecl FUN_00d6d530()
 }
 
 // @f3 0x00d6d5c0
+// Start-up code: builds Havok's type description (hkClass) of hkRigidMotion.
 namespace f3m_00d6d5c0 {
 struct InitObj_011593dc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32354,6 +34249,7 @@ void __cdecl FUN_00d6d5c0()
 }
 
 // @f3 0x00d6d6e0
+// Start-up code: builds Havok's type description (hkClass) of hkCachingShapePhantom.
 namespace f3m_00d6d6e0 {
 struct InitObj_011594fc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32370,6 +34266,7 @@ void __cdecl FUN_00d6d6e0()
 }
 
 // @f3 0x00d6d710
+// Start-up code: builds Havok's type description (hkClass) of hkPhantom.
 namespace f3m_00d6d710 {
 struct InitObj_0115952c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32386,6 +34283,7 @@ void __cdecl FUN_00d6d710()
 }
 
 // @f3 0x00d6d740
+// Start-up code: builds Havok's type description (hkClass) of hkShapePhantom.
 namespace f3m_00d6d740 {
 struct InitObj_0115955c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32402,6 +34300,7 @@ void __cdecl FUN_00d6d740()
 }
 
 // @f3 0x00d6d770
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleShapePhantom.
 namespace f3m_00d6d770 {
 struct InitObj_0115958c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32418,6 +34317,7 @@ void __cdecl FUN_00d6d770()
 }
 
 // @f3 0x00d6d7a0
+// Start-up code: builds Havok's type description (hkClass) of hkMultiThreadLock.
 namespace f3m_00d6d7a0 {
 struct InitObj_011595bc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32434,6 +34334,7 @@ void __cdecl FUN_00d6d7a0()
 }
 
 // @f3 0x00d6d7d0
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsSystem.
 namespace f3m_00d6d7d0 {
 struct InitObj_011595ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32450,6 +34351,7 @@ void __cdecl FUN_00d6d7d0()
 }
 
 // @f3 0x00d6d8d0
+// Start-up code: builds Havok's type description (hkClass) of hkLinkedCollidable.
 namespace f3m_00d6d8d0 {
 struct InitObj_011596ac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32466,6 +34368,7 @@ void __cdecl FUN_00d6d8d0()
 }
 
 // @f3 0x00d6d930
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceStreamData.
 namespace f3m_00d6d930 {
 struct InitObj_0115970c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32482,6 +34385,7 @@ void __cdecl FUN_00d6d930()
 }
 
 // @f3 0x00d6d9c0
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredRagdollConstraintData.
 namespace f3m_00d6d9c0 {
 struct InitObj_0115979c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32498,6 +34402,7 @@ void __cdecl FUN_00d6d9c0()
 }
 
 // @f3 0x00d6db10
+// Start-up code: builds Havok's type description (hkClass) of hkAngularDashpotAction.
 namespace f3m_00d6db10 {
 struct InitObj_011598ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32514,6 +34419,7 @@ void __cdecl FUN_00d6db10()
 }
 
 // @f3 0x00d6db40
+// Start-up code: builds Havok's type description (hkClass) of hkDashpotAction.
 namespace f3m_00d6db40 {
 struct InitObj_0115991c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32530,6 +34436,7 @@ void __cdecl FUN_00d6db40()
 }
 
 // @f3 0x00d6db70
+// Start-up code: builds Havok's type description (hkClass) of hkMotorAction.
 namespace f3m_00d6db70 {
 struct InitObj_0115994c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32546,6 +34453,7 @@ void __cdecl FUN_00d6db70()
 }
 
 // @f3 0x00d6dba0
+// Start-up code: builds Havok's type description (hkClass) of hkReorientAction.
 namespace f3m_00d6dba0 {
 struct InitObj_0115997c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32562,6 +34470,7 @@ void __cdecl FUN_00d6dba0()
 }
 
 // @f3 0x00d6dbd0
+// Start-up code: builds Havok's type description (hkClass) of hkSpringAction.
 namespace f3m_00d6dbd0 {
 struct InitObj_011599ac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32578,6 +34487,7 @@ void __cdecl FUN_00d6dbd0()
 }
 
 // @f3 0x00d6dc30
+// Start-up code: builds Havok's type description (hkClass) of hkConstrainedSystemFilter.
 namespace f3m_00d6dc30 {
 struct InitObj_01159a0c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32594,6 +34504,7 @@ void __cdecl FUN_00d6dc30()
 }
 
 // @f3 0x00d6dc90
+// Start-up code: builds Havok's type description (hkClass) of hkGroupCollisionFilter.
 namespace f3m_00d6dc90 {
 struct InitObj_01159a6c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32610,6 +34521,7 @@ void __cdecl FUN_00d6dc90()
 }
 
 // @f3 0x00d6dcf0
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilter.
 namespace f3m_00d6dcf0 {
 struct InitObj_01159acc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32626,6 +34538,7 @@ void __cdecl FUN_00d6dcf0()
 }
 
 // @f3 0x00d6dd80
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainMapper.
 namespace f3m_00d6dd80 {
 struct InitObj_01159b5c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32642,6 +34555,7 @@ void __cdecl FUN_00d6dd80()
 }
 
 // @f3 0x00d6ddb0
+// Start-up code: builds Havok's type description (hkClass) of hkMouseSpringAction.
 namespace f3m_00d6ddb0 {
 struct InitObj_01159b8c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32658,6 +34572,7 @@ void __cdecl FUN_00d6ddb0()
 }
 
 // @f3 0x00d71220
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainMapper.
 struct Registry_d71220 { void FUN_009b08a0(const void* a, const void* b, int c, int d, int e, int f, int g,
                                           const void* h, int i, int j, int k, int l); };
 extern Registry_d71220 DAT_0115ced4;
@@ -32670,6 +34585,7 @@ void __cdecl FUN_00d71220()
 }
 
 // @f3 0x00d6de70
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsData.
 namespace f3m_00d6de70 {
 struct InitObj_01159c4c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32686,6 +34602,7 @@ void __cdecl FUN_00d6de70()
 }
 
 // @f3 0x00d6dea0
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarker.
 namespace f3m_00d6dea0 {
 struct InitObj_01159c7c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32702,6 +34619,7 @@ void __cdecl FUN_00d6dea0()
 }
 
 // @f3 0x00d6df30
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransforms.
 namespace f3m_00d6df30 {
 struct InitObj_01159d0c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32718,6 +34636,7 @@ void __cdecl FUN_00d6df30()
 }
 
 // @f3 0x00d6df90
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleData.
 namespace f3m_00d6df90 {
 struct InitObj_01159d6c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32734,6 +34653,7 @@ void __cdecl FUN_00d6df90()
 }
 
 // @f3 0x00d6e0e0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrake.
 namespace f3m_00d6e0e0 {
 struct InitObj_01159ebc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32750,6 +34670,7 @@ void __cdecl FUN_00d6e0e0()
 }
 
 // @f3 0x00d6e170
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputAnalogStatus.
 namespace f3m_00d6e170 {
 struct InitObj_01159f4c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32766,6 +34687,7 @@ void __cdecl FUN_00d6e170()
 }
 
 // @f3 0x00d6e1a0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAnalogDriverInput.
 namespace f3m_00d6e1a0 {
 struct InitObj_01159f7c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32782,6 +34704,7 @@ void __cdecl FUN_00d6e1a0()
 }
 
 // @f3 0x00d6e200
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultEngine.
 namespace f3m_00d6e200 {
 struct InitObj_01159fdc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32798,6 +34721,7 @@ void __cdecl FUN_00d6e200()
 }
 
 // @f3 0x00d6e320
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSteering.
 namespace f3m_00d6e320 {
 struct InitObj_0115a0fc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32814,6 +34738,7 @@ void __cdecl FUN_00d6e320()
 }
 
 // @f3 0x00d6e380
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspension.
 namespace f3m_00d6e380 {
 struct InitObj_0115a15c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32830,6 +34755,7 @@ void __cdecl FUN_00d6e380()
 }
 
 // @f3 0x00d6e3e0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspension.
 namespace f3m_00d6e3e0 {
 struct InitObj_0115a1bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32846,6 +34772,7 @@ void __cdecl FUN_00d6e3e0()
 }
 
 // @f3 0x00d6e4a0
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksWheel.
 namespace f3m_00d6e4a0 {
 struct InitObj_0115a27c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32862,6 +34789,7 @@ void __cdecl FUN_00d6e4a0()
 }
 
 // @f3 0x00d6e530
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultVelocityDamper.
 namespace f3m_00d6e530 {
 struct InitObj_0115a30c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32878,6 +34806,7 @@ void __cdecl FUN_00d6e530()
 }
 
 // @f3 0x00d70be0
+// Start-up code: builds Havok's type description (hkClass) of hkShapePhantom.
 namespace f3m_00d70be0 {
 struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                                     int f, const void* g, int h, int i, int j, int k); };
@@ -32891,6 +34820,7 @@ void __cdecl FUN_00d70be0()
 }
 
 // @f3 0x00d6e560
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleWheelCollide.
 namespace f3m_00d6e560 {
 struct InitObj_0115a33c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32907,6 +34837,7 @@ void __cdecl FUN_00d6e560()
 }
 
 // @f3 0x00d6e590
+// Start-up code: builds Havok's type description (hkClass) of hkRejectRayChassisListener.
 namespace f3m_00d6e590 {
 struct InitObj_0115a36c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32923,6 +34854,7 @@ void __cdecl FUN_00d6e590()
 }
 
 // @f3 0x00d6e5c0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleRaycastWheelCollide.
 namespace f3m_00d6e5c0 {
 struct InitObj_0115a39c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32939,6 +34871,7 @@ void __cdecl FUN_00d6e5c0()
 }
 
 // @f3 0x00d6e660
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationBinding.
 namespace f3m_00d6e660 {
 struct InitObj_0115a414 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32955,6 +34888,7 @@ void __cdecl FUN_00d6e660()
 }
 
 // @f3 0x00d6e6f0
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletalAnimation.
 namespace f3m_00d6e6f0 {
 struct InitObj_0115a4a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32971,6 +34905,7 @@ void __cdecl FUN_00d6e6f0()
 }
 
 // @f3 0x00d6e750
+// Start-up code: builds Havok's type description (hkClass) of hkDeltaCompressedSkeletalAnimation.
 namespace f3m_00d6e750 {
 struct InitObj_0115a504 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -32987,6 +34922,7 @@ void __cdecl FUN_00d6e750()
 }
 
 // @f3 0x00d76a60
+// Start-up code: builds Havok's type description (hkClass) of hkBallAndSocketConstraintData.
 namespace f3m_00d76a60 {
 struct Obj_01162514 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -33001,6 +34937,7 @@ void __cdecl FUN_00d76a60() {
 }
 
 // @f3 0x00d6e870
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapper.
 namespace f3m_00d6e870 {
 struct InitObj_0115a624 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33017,6 +34954,7 @@ void __cdecl FUN_00d6e870()
 }
 
 // @f3 0x00d6e960
+// Start-up code: builds Havok's type description (hkClass) of hkDefaultAnimatedReferenceFrame.
 namespace f3m_00d6e960 {
 struct InitObj_0115a714 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33033,6 +34971,7 @@ void __cdecl FUN_00d6e960()
 }
 
 // @f3 0x00d6ea50
+// Start-up code: builds Havok's type description (hkClass) of hkReferencedObject.
 namespace f3m_00d6ea50 {
 struct InitObj_0115a804 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33049,6 +34988,7 @@ void __cdecl FUN_00d6ea50()
 }
 
 // @f3 0x00d6ea80
+// Start-up code: builds Havok's type description (hkClass) of hkClass.
 namespace f3m_00d6ea80 {
 struct InitObj_0115a834 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33065,6 +35005,7 @@ void __cdecl FUN_00d6ea80()
 }
 
 // @f3 0x00d7d0b0
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilter.
 namespace f3m_00d7d0b0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* parent, int size,
@@ -33089,6 +35030,7 @@ void __cdecl FUN_00d7d0b0()
 }
 
 // @f3 0x00d6eb20
+// Start-up code: builds Havok's type description (hkClass) of hkClassMember.
 namespace f3m_00d6eb20 {
 struct InitObj_0115a8c4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33105,6 +35047,7 @@ void __cdecl FUN_00d6eb20()
 }
 
 // @f3 0x00d6ebc0
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamFrameInfo.
 namespace f3m_00d6ebc0 {
 struct InitObj_0115a954 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33121,6 +35064,7 @@ void __cdecl FUN_00d6ebc0()
 }
 
 // @f3 0x00d6ee00
+// Start-up code: builds Havok's type description (hkClass) of hkxAttribute.
 namespace f3m_00d6ee00 {
 struct InitObj_0115ab64 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33137,6 +35081,7 @@ void __cdecl FUN_00d6ee00()
 }
 
 // @f3 0x00d6ee90
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedEnum.
 namespace f3m_00d6ee90 {
 struct InitObj_0115abf4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33153,6 +35098,7 @@ void __cdecl FUN_00d6ee90()
 }
 
 // @f3 0x00d6eff0
+// Start-up code: builds Havok's type description (hkClass) of hkxLight.
 namespace f3m_00d6eff0 {
 struct InitObj_0115ad44 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33169,6 +35115,7 @@ void __cdecl FUN_00d6eff0()
 }
 
 // @f3 0x00d6fdd0
+// Start-up code: builds Havok's type description (hkClass) of hkTriangleShape.
 namespace f3m_00d6fdd0 {
 struct InitObj_0115baf4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33183,6 +35130,7 @@ void __cdecl FUN_00d6fdd0()
 }
 
 // @f3 0x00d6f130
+// Start-up code: builds Havok's type description (hkClass) of hkxIndexBuffer.
 namespace f3m_00d6f130 {
 struct InitObj_0115ae64 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33199,6 +35147,7 @@ void __cdecl FUN_00d6f130()
 }
 
 // @f3 0x00d6f310
+// Start-up code: builds Havok's type description (hkClass) of hkxScene.
 namespace f3m_00d6f310 {
 struct InitObj_0115b044 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -33215,6 +35164,7 @@ void __cdecl FUN_00d6f310()
 }
 
 // @f3 0x00d6f490
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollInstance.
 namespace f3m_00d6f490 {
 struct InitObj_0115b1c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33231,6 +35181,7 @@ void __cdecl FUN_00d6f490()
 }
 
 // @f3 0x00d760a0
+// Start-up code: builds Havok's type description (hkClass) of hkBvTreeShape.
 namespace f3m_00d760a0 {
 struct InitObj_01161b84 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33246,6 +35197,7 @@ void __cdecl FUN_00d760a0()
 }
 
 // @f3 0x00d6f4f0
+// Start-up code: builds Havok's type description (hkClass) of hkCollidable.
 namespace f3m_00d6f4f0 {
 struct InitObj_0115b224 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33262,6 +35214,7 @@ void __cdecl FUN_00d6f4f0()
 }
 
 // @f3 0x00d6f550
+// Start-up code: builds Havok's type description (hkClass) of hkTypedBroadPhaseHandle.
 namespace f3m_00d6f550 {
 struct InitObj_0115b284 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33278,6 +35231,7 @@ void __cdecl FUN_00d6f550()
 }
 
 // @f3 0x00d6f610
+// Start-up code: builds Havok's type description (hkClass) of hkGroupFilter.
 namespace f3m_00d6f610 {
 struct InitObj_0115b344 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33294,6 +35248,7 @@ void __cdecl FUN_00d6f610()
 }
 
 // @f3 0x00d7bd60
+// Start-up code: builds Havok's type description (hkClass) of hkPlaneShape.
 namespace f3m_00d7bd60 {
 struct InitObj_011676a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33309,6 +35264,7 @@ void __cdecl FUN_00d7bd60()
 }
 
 // @f3 0x00d6f730
+// Start-up code: builds Havok's type description (hkClass) of hkBoxShape.
 namespace f3m_00d6f730 {
 struct InitObj_0115b464 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33325,6 +35281,7 @@ void __cdecl FUN_00d6f730()
 }
 
 // @f3 0x00d6f790
+// Start-up code: builds Havok's type description (hkClass) of hkBvTreeShape.
 namespace f3m_00d6f790 {
 struct InitObj_0115b4c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33341,6 +35298,7 @@ void __cdecl FUN_00d6f790()
 }
 
 // @f3 0x00d6f7c0
+// Start-up code: builds Havok's type description (hkClass) of hkCapsuleShape.
 namespace f3m_00d6f7c0 {
 struct InitObj_0115b4f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33357,6 +35315,7 @@ void __cdecl FUN_00d6f7c0()
 }
 
 // @f3 0x00d6f7f0
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollection.
 namespace f3m_00d6f7f0 {
 struct InitObj_0115b524 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33373,6 +35332,7 @@ void __cdecl FUN_00d6f7f0()
 }
 
 // @f3 0x00d6f820
+// Start-up code: builds Havok's type description (hkClass) of hkConvexShape.
 namespace f3m_00d6f820 {
 struct InitObj_0115b554 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33389,6 +35349,7 @@ void __cdecl FUN_00d6f820()
 }
 
 // @f3 0x00d6f850
+// Start-up code: builds Havok's type description (hkClass) of hkConvexListShape.
 namespace f3m_00d6f850 {
 struct InitObj_0115b584 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33405,6 +35366,7 @@ void __cdecl FUN_00d6f850()
 }
 
 // @f3 0x00d77770
+// Start-up code: builds Havok's type description (hkClass) of hkConstrainedSystemFilter.
 namespace f3m_00d77770 {
 struct InitObj_011631d4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33420,6 +35382,7 @@ void __cdecl FUN_00d77770()
 }
 
 // @f3 0x00d6f880
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceMeshShape.
 namespace f3m_00d6f880 {
 struct InitObj_0115b5b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33436,6 +35399,7 @@ void __cdecl FUN_00d6f880()
 }
 
 // @f3 0x00d6f8b0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTransformShape.
 namespace f3m_00d6f8b0 {
 struct InitObj_0115b5e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33452,6 +35416,7 @@ void __cdecl FUN_00d6f8b0()
 }
 
 // @f3 0x00d6f8e0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTranslateShape.
 namespace f3m_00d6f8e0 {
 struct InitObj_0115b614 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33468,6 +35433,7 @@ void __cdecl FUN_00d6f8e0()
 }
 
 // @f3 0x00d6f940
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShape.
 namespace f3m_00d6f940 {
 struct InitObj_0115b674 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33484,6 +35450,7 @@ void __cdecl FUN_00d6f940()
 }
 
 // @f3 0x00d6fa30
+// Start-up code: builds Havok's type description (hkClass) of hkListShape.
 namespace f3m_00d6fa30 {
 struct InitObj_0115b764 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33500,6 +35467,7 @@ void __cdecl FUN_00d6fa30()
 }
 
 // @f3 0x00d6fb00
+// Start-up code: builds Havok's type description (hkClass) of hkMoppBvTreeShape.
 namespace f3m_00d6fb00 {
 struct InitObj_0115b824 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33516,6 +35484,7 @@ void __cdecl FUN_00d6fb00()
 }
 
 // @f3 0x00d6fb60
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShape.
 namespace f3m_00d6fb60 {
 struct InitObj_0115b884 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33532,6 +35501,7 @@ void __cdecl FUN_00d6fb60()
 }
 
 // @f3 0x00d787f0
+// Start-up code: builds Havok's type description (hkClass) of hkxIndexBuffer.
 namespace f3m_00d787f0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -33548,6 +35518,7 @@ void __cdecl FUN_00d787f0()
 }
 
 // @f3 0x00d6fb90
+// Start-up code: builds Havok's type description (hkClass) of hkMultiSphereShape.
 namespace f3m_00d6fb90 {
 struct InitObj_0115b8b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33564,6 +35535,7 @@ void __cdecl FUN_00d6fb90()
 }
 
 // @f3 0x00d6fbf0
+// Start-up code: builds Havok's type description (hkClass) of hkPlaneShape.
 namespace f3m_00d6fbf0 {
 struct InitObj_0115b914 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33580,6 +35552,7 @@ void __cdecl FUN_00d6fbf0()
 }
 
 // @f3 0x00d6fc20
+// Start-up code: builds Havok's type description (hkClass) of hkSampledHeightFieldShape.
 namespace f3m_00d6fc20 {
 struct InitObj_0115b944 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33596,6 +35569,7 @@ void __cdecl FUN_00d6fc20()
 }
 
 // @f3 0x00d6fd40
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShape.
 namespace f3m_00d6fd40 {
 struct InitObj_0115ba64 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33612,6 +35586,7 @@ void __cdecl FUN_00d6fd40()
 }
 
 // @f3 0x00d6fda0
+// Start-up code: builds Havok's type description (hkClass) of hkTransformShape.
 namespace f3m_00d6fda0 {
 struct InitObj_0115bac4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33628,6 +35603,7 @@ void __cdecl FUN_00d6fda0()
 }
 
 // @f3 0x00d6fe00
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldBvTreeShape.
 namespace f3m_00d6fe00 {
 struct InitObj_0115bb24 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33644,6 +35620,7 @@ void __cdecl FUN_00d6fe00()
 }
 
 // @f3 0x00d6fe30
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldCollection.
 namespace f3m_00d6fe30 {
 struct InitObj_0115bb54 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33660,6 +35637,7 @@ void __cdecl FUN_00d6fe30()
 }
 
 // @f3 0x00d6fe60
+// Start-up code: builds Havok's type description (hkClass) of hkAction.
 namespace f3m_00d6fe60 {
 struct InitObj_0115bb84 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33676,6 +35654,7 @@ void __cdecl FUN_00d6fe60()
 }
 
 // @f3 0x00d6fec0
+// Start-up code: builds Havok's type description (hkClass) of hkBinaryAction.
 namespace f3m_00d6fec0 {
 struct InitObj_0115bbe4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33692,6 +35671,7 @@ void __cdecl FUN_00d6fec0()
 }
 
 // @f3 0x00d6fef0
+// Start-up code: builds Havok's type description (hkClass) of hkUnaryAction.
 namespace f3m_00d6fef0 {
 struct InitObj_0115bc14 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33708,6 +35688,7 @@ void __cdecl FUN_00d6fef0()
 }
 
 // @f3 0x00d6ff30
+// Start-up code: builds Havok's type description (hkClass) of hkMaterial.
 namespace f3m_00d6ff30 {
 struct InitObj_0115bc44 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33724,6 +35705,7 @@ void __cdecl FUN_00d6ff30()
 }
 
 // @f3 0x00d70b50
+// Start-up code: builds Havok's type description (hkClass) of hkAabbPhantom.
 namespace f3m_00d70b50 {
 struct InitObj_0115c844 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33740,6 +35722,7 @@ void __cdecl FUN_00d70b50()
 }
 
 // @f3 0x00d73360
+// Start-up code: builds Havok's type description (hkClass) of hkArrayAction.
 namespace f3m_00d73360 {
 struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                                     int f, const void* g, int h, int i, int j, int k); };
@@ -33753,6 +35736,7 @@ void __cdecl FUN_00d73360()
 }
 
 // @f3 0x00d70b80
+// Start-up code: builds Havok's type description (hkClass) of hkCachingShapePhantom.
 namespace f3m_00d70b80 {
 struct InitObj_0115c874 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33769,6 +35753,7 @@ void __cdecl FUN_00d70b80()
 }
 
 // @f3 0x00d70bb0
+// Start-up code: builds Havok's type description (hkClass) of hkPhantom.
 namespace f3m_00d70bb0 {
 struct InitObj_0115c8a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33785,6 +35770,7 @@ void __cdecl FUN_00d70bb0()
 }
 
 // @f3 0x00d70c10
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleShapePhantom.
 namespace f3m_00d70c10 {
 struct InitObj_0115c904 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33801,6 +35787,7 @@ void __cdecl FUN_00d70c10()
 }
 
 // @f3 0x00d70c40
+// Start-up code: builds Havok's type description (hkClass) of hkMultiThreadLock.
 namespace f3m_00d70c40 {
 struct InitObj_0115c934 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33817,6 +35804,7 @@ void __cdecl FUN_00d70c40()
 }
 
 // @f3 0x00d70c70
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsSystem.
 namespace f3m_00d70c70 {
 struct InitObj_0115c964 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33833,6 +35821,7 @@ void __cdecl FUN_00d70c70()
 }
 
 // @f3 0x00d70d40
+// Start-up code: builds Havok's type description (hkClass) of hkWorldMemoryWatchDog.
 namespace f3m_00d70d40 {
 struct InitObj_0115c9f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33849,6 +35838,7 @@ void __cdecl FUN_00d70d40()
 }
 
 // @f3 0x00d70d70
+// Start-up code: builds Havok's type description (hkClass) of hkLinkedCollidable.
 namespace f3m_00d70d70 {
 struct InitObj_0115ca24 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33865,6 +35855,7 @@ void __cdecl FUN_00d70d70()
 }
 
 // @f3 0x00d70e30
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCode.
 namespace f3m_00d70e30 {
 struct InitObj_0115cae4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33881,6 +35872,7 @@ void __cdecl FUN_00d70e30()
 }
 
 // @f3 0x00d70e60
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredRagdollConstraintData.
 namespace f3m_00d70e60 {
 struct InitObj_0115cb14 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33897,6 +35889,7 @@ void __cdecl FUN_00d70e60()
 }
 
 // @f3 0x00d70f80
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollLimitsData.
 namespace f3m_00d70f80 {
 struct InitObj_0115cc34 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33913,6 +35906,7 @@ void __cdecl FUN_00d70f80()
 }
 
 // @f3 0x00d70fe0
+// Start-up code: builds Havok's type description (hkClass) of hkDashpotAction.
 namespace f3m_00d70fe0 {
 struct InitObj_0115cc94 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33929,6 +35923,7 @@ void __cdecl FUN_00d70fe0()
 }
 
 // @f3 0x00d71010
+// Start-up code: builds Havok's type description (hkClass) of hkMotorAction.
 namespace f3m_00d71010 {
 struct InitObj_0115ccc4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33945,6 +35940,7 @@ void __cdecl FUN_00d71010()
 }
 
 // @f3 0x00d71040
+// Start-up code: builds Havok's type description (hkClass) of hkReorientAction.
 namespace f3m_00d71040 {
 struct InitObj_0115ccf4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33961,6 +35957,7 @@ void __cdecl FUN_00d71040()
 }
 
 // @f3 0x00d71070
+// Start-up code: builds Havok's type description (hkClass) of hkSpringAction.
 namespace f3m_00d71070 {
 struct InitObj_0115cd24 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33977,6 +35974,7 @@ void __cdecl FUN_00d71070()
 }
 
 // @f3 0x00d710d0
+// Start-up code: builds Havok's type description (hkClass) of hkConstrainedSystemFilter.
 namespace f3m_00d710d0 {
 struct InitObj_0115cd84 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -33993,6 +35991,7 @@ void __cdecl FUN_00d710d0()
 }
 
 // @f3 0x00d71100
+// Start-up code: builds Havok's type description (hkClass) of hkDisableEntityCollisionFilter.
 namespace f3m_00d71100 {
 struct InitObj_0115cdb4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34009,6 +36008,7 @@ void __cdecl FUN_00d71100()
 }
 
 // @f3 0x00d71130
+// Start-up code: builds Havok's type description (hkClass) of hkGroupCollisionFilter.
 namespace f3m_00d71130 {
 struct InitObj_0115cde4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34025,6 +36025,7 @@ void __cdecl FUN_00d71130()
 }
 
 // @f3 0x00d71310
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsData.
 namespace f3m_00d71310 {
 struct InitObj_0115cfc4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34041,6 +36042,7 @@ void __cdecl FUN_00d71310()
 }
 
 // @f3 0x00d71430
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleData.
 namespace f3m_00d71430 {
 struct InitObj_0115d0e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34057,6 +36059,7 @@ void __cdecl FUN_00d71430()
 }
 
 // @f3 0x00d71490
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstance.
 namespace f3m_00d71490 {
 struct InitObj_0115d144 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34073,6 +36076,7 @@ void __cdecl FUN_00d71490()
 }
 
 // @f3 0x00d71580
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrake.
 namespace f3m_00d71580 {
 struct InitObj_0115d234 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34089,6 +36093,7 @@ void __cdecl FUN_00d71580()
 }
 
 // @f3 0x00d71610
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputAnalogStatus.
 namespace f3m_00d71610 {
 struct InitObj_0115d2c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34105,6 +36110,7 @@ void __cdecl FUN_00d71610()
 }
 
 // @f3 0x00d71640
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAnalogDriverInput.
 namespace f3m_00d71640 {
 struct InitObj_0115d2f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34121,6 +36127,7 @@ void __cdecl FUN_00d71640()
 }
 
 // @f3 0x00d717c0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSteering.
 namespace f3m_00d717c0 {
 struct InitObj_0115d474 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34137,6 +36144,7 @@ void __cdecl FUN_00d717c0()
 }
 
 // @f3 0x00d71820
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspension.
 namespace f3m_00d71820 {
 struct InitObj_0115d4d4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34153,6 +36161,7 @@ void __cdecl FUN_00d71820()
 }
 
 // @f3 0x00d71940
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksWheel.
 namespace f3m_00d71940 {
 struct InitObj_0115d5f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34169,6 +36178,7 @@ void __cdecl FUN_00d71940()
 }
 
 // @f3 0x00d71970
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksInfo.
 namespace f3m_00d71970 {
 struct InitObj_0115d624 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34185,6 +36195,7 @@ void __cdecl FUN_00d71970()
 }
 
 // @f3 0x00d719d0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultVelocityDamper.
 namespace f3m_00d719d0 {
 struct InitObj_0115d684 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34201,6 +36212,7 @@ void __cdecl FUN_00d719d0()
 }
 
 // @f3 0x00d71a30
+// Start-up code: builds Havok's type description (hkClass) of hkRejectRayChassisListener.
 namespace f3m_00d71a30 {
 struct InitObj_0115d6e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34217,6 +36229,7 @@ void __cdecl FUN_00d71a30()
 }
 
 // @f3 0x00d71a60
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleRaycastWheelCollide.
 namespace f3m_00d71a60 {
 struct InitObj_0115d714 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34233,6 +36246,7 @@ void __cdecl FUN_00d71a60()
 }
 
 // @f3 0x00d71b00
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationBinding.
 namespace f3m_00d71b00 {
 struct InitObj_0115d78c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34249,6 +36263,7 @@ void __cdecl FUN_00d71b00()
 }
 
 // @f3 0x00d71b90
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletalAnimation.
 namespace f3m_00d71b90 {
 struct InitObj_0115d81c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34265,6 +36280,7 @@ void __cdecl FUN_00d71b90()
 }
 
 // @f3 0x00d71bf0
+// Start-up code: builds Havok's type description (hkClass) of hkDeltaCompressedSkeletalAnimation.
 namespace f3m_00d71bf0 {
 struct InitObj_0115d87c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34281,6 +36297,7 @@ void __cdecl FUN_00d71bf0()
 }
 
 // @f3 0x00d71c80
+// Start-up code: builds Havok's type description (hkClass) of hkWaveletSkeletalAnimation.
 namespace f3m_00d71c80 {
 struct InitObj_0115d90c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34297,6 +36314,7 @@ void __cdecl FUN_00d71c80()
 }
 
 // @f3 0x00d71d10
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapper.
 namespace f3m_00d71d10 {
 struct InitObj_0115d99c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34313,6 +36331,7 @@ void __cdecl FUN_00d71d10()
 }
 
 // @f3 0x00d71e00
+// Start-up code: builds Havok's type description (hkClass) of hkDefaultAnimatedReferenceFrame.
 namespace f3m_00d71e00 {
 struct InitObj_0115da8c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34329,6 +36348,7 @@ void __cdecl FUN_00d71e00()
 }
 
 // @f3 0x00d72060
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamFrameInfo.
 namespace f3m_00d72060 {
 struct InitObj_0115dccc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34345,6 +36365,7 @@ void __cdecl FUN_00d72060()
 }
 
 // @f3 0x00d720f0
+// Start-up code: builds Havok's type description (hkClass) of hkContactPointMaterial.
 namespace f3m_00d720f0 {
 struct InitObj_0115dd5c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34361,6 +36382,7 @@ void __cdecl FUN_00d720f0()
 }
 
 // @f3 0x00d722a0
+// Start-up code: builds Havok's type description (hkClass) of hkxAttribute.
 namespace f3m_00d722a0 {
 struct InitObj_0115dedc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34377,6 +36399,7 @@ void __cdecl FUN_00d722a0()
 }
 
 // @f3 0x00d72330
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedEnum.
 namespace f3m_00d72330 {
 struct InitObj_0115df6c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34393,6 +36416,7 @@ void __cdecl FUN_00d72330()
 }
 
 // @f3 0x00d72530
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterialEffect.
 namespace f3m_00d72530 {
 struct InitObj_0115e14c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34409,6 +36433,7 @@ void __cdecl FUN_00d72530()
 }
 
 // @f3 0x00d725d0
+// Start-up code: builds Havok's type description (hkClass) of hkxIndexBuffer.
 namespace f3m_00d725d0 {
 struct InitObj_0115e1dc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34425,6 +36450,7 @@ void __cdecl FUN_00d725d0()
 }
 
 // @f3 0x00d72930
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollInstance.
 namespace f3m_00d72930 {
 struct InitObj_0115e53c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34441,6 +36467,7 @@ void __cdecl FUN_00d72930()
 }
 
 // @f3 0x00d72990
+// Start-up code: builds Havok's type description (hkClass) of hkCollidable.
 namespace f3m_00d72990 {
 struct InitObj_0115e59c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34457,6 +36484,7 @@ void __cdecl FUN_00d72990()
 }
 
 // @f3 0x00d795e0
+// Start-up code: builds Havok's type description (hkClass) of hkArrayAction.
 struct R00d795e0 { void FUN_009b08a0(int a, const void* b, int c, int d, int e, const void* f, int g, const void* h, int i, int j, int k, int l); };
 extern R00d795e0 DAT_01164fec;
 void __cdecl FUN_00d795e0()
@@ -34465,6 +36493,7 @@ void __cdecl FUN_00d795e0()
 }
 
 // @f3 0x00d72ab0
+// Start-up code: builds Havok's type description (hkClass) of hkGroupFilter.
 namespace f3m_00d72ab0 {
 struct InitObj_0115e6bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34481,6 +36510,7 @@ void __cdecl FUN_00d72ab0()
 }
 
 // @f3 0x00d72ae0
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilterList.
 namespace f3m_00d72ae0 {
 struct InitObj_0115e6ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34497,6 +36527,7 @@ void __cdecl FUN_00d72ae0()
 }
 
 // @f3 0x00d72b70
+// Start-up code: builds Havok's type description (hkClass) of hkShape.
 namespace f3m_00d72b70 {
 struct InitObj_0115e77c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34513,6 +36544,7 @@ void __cdecl FUN_00d72b70()
 }
 
 // @f3 0x00d72bd0
+// Start-up code: builds Havok's type description (hkClass) of hkBoxShape.
 namespace f3m_00d72bd0 {
 struct InitObj_0115e7dc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34529,6 +36561,7 @@ void __cdecl FUN_00d72bd0()
 }
 
 // @f3 0x00d72c30
+// Start-up code: builds Havok's type description (hkClass) of hkBvTreeShape.
 namespace f3m_00d72c30 {
 struct InitObj_0115e83c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34545,6 +36578,7 @@ void __cdecl FUN_00d72c30()
 }
 
 // @f3 0x00d72c60
+// Start-up code: builds Havok's type description (hkClass) of hkCapsuleShape.
 namespace f3m_00d72c60 {
 struct InitObj_0115e86c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34561,6 +36595,7 @@ void __cdecl FUN_00d72c60()
 }
 
 // @f3 0x00d72c90
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollection.
 namespace f3m_00d72c90 {
 struct InitObj_0115e89c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34577,6 +36612,7 @@ void __cdecl FUN_00d72c90()
 }
 
 // @f3 0x00d72d20
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceMeshShape.
 namespace f3m_00d72d20 {
 struct InitObj_0115e92c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34593,6 +36629,7 @@ void __cdecl FUN_00d72d20()
 }
 
 // @f3 0x00d72d80
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTranslateShape.
 namespace f3m_00d72d80 {
 struct InitObj_0115e98c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34609,6 +36646,7 @@ void __cdecl FUN_00d72d80()
 }
 
 // @f3 0x00d72de0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShape.
 namespace f3m_00d72de0 {
 struct InitObj_0115e9ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34625,6 +36663,7 @@ void __cdecl FUN_00d72de0()
 }
 
 // @f3 0x00d72ed0
+// Start-up code: builds Havok's type description (hkClass) of hkListShape.
 namespace f3m_00d72ed0 {
 struct InitObj_0115eadc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34641,6 +36680,7 @@ void __cdecl FUN_00d72ed0()
 }
 
 // @f3 0x00d72fa0
+// Start-up code: builds Havok's type description (hkClass) of hkMoppBvTreeShape.
 namespace f3m_00d72fa0 {
 struct InitObj_0115eb9c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34657,6 +36697,7 @@ void __cdecl FUN_00d72fa0()
 }
 
 // @f3 0x00d73030
+// Start-up code: builds Havok's type description (hkClass) of hkMultiSphereShape.
 namespace f3m_00d73030 {
 struct InitObj_0115ec2c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34673,6 +36714,7 @@ void __cdecl FUN_00d73030()
 }
 
 // @f3 0x00d73090
+// Start-up code: builds Havok's type description (hkClass) of hkPlaneShape.
 namespace f3m_00d73090 {
 struct InitObj_0115ec8c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34689,6 +36731,7 @@ void __cdecl FUN_00d73090()
 }
 
 // @f3 0x00d77e30
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultTransmission.
 namespace f3m_00d77e30 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -34706,6 +36749,7 @@ void __cdecl FUN_00d77e30()
 }
 
 // @f3 0x00d731e0
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShape.
 namespace f3m_00d731e0 {
 struct InitObj_0115eddc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34722,6 +36766,7 @@ void __cdecl FUN_00d731e0()
 }
 
 // @f3 0x00d73210
+// Start-up code: builds Havok's type description (hkClass) of hkStorageSampledHeightFieldShape.
 namespace f3m_00d73210 {
 struct InitObj_0115ee0c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34738,6 +36783,7 @@ void __cdecl FUN_00d73210()
 }
 
 // @f3 0x00d73300
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldCollection.
 namespace f3m_00d73300 {
 struct InitObj_0115eefc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34754,6 +36800,7 @@ void __cdecl FUN_00d73300()
 }
 
 // @f3 0x00d73390
+// Start-up code: builds Havok's type description (hkClass) of hkBinaryAction.
 namespace f3m_00d73390 {
 struct InitObj_0115ef8c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34770,6 +36817,7 @@ void __cdecl FUN_00d73390()
 }
 
 // @f3 0x00d733c0
+// Start-up code: builds Havok's type description (hkClass) of hkUnaryAction.
 namespace f3m_00d733c0 {
 struct InitObj_0115efbc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34786,6 +36834,7 @@ void __cdecl FUN_00d733c0()
 }
 
 // @f3 0x00d73560
+// Start-up code: builds Havok's type description (hkClass) of hkBallAndSocketConstraintData.
 namespace f3m_00d73560 {
 struct InitObj_0115f13c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34802,6 +36851,7 @@ void __cdecl FUN_00d73560()
 }
 
 // @f3 0x00d735f0
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintData.
 namespace f3m_00d735f0 {
 struct InitObj_0115f1cc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34818,6 +36868,7 @@ void __cdecl FUN_00d735f0()
 }
 
 // @f3 0x00d73810
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintData.
 namespace f3m_00d73810 {
 struct InitObj_0115f3dc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34847,6 +36898,7 @@ void __cdecl FUN_00d7eb40()
 }
 
 // @f3 0x00d73840
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringConstraintData.
 namespace f3m_00d73840 {
 struct InitObj_0115f40c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34863,6 +36915,7 @@ void __cdecl FUN_00d73840()
 }
 
 // @f3 0x00d73900
+// Start-up code: builds Havok's type description (hkClass) of hkBreakableConstraintData.
 namespace f3m_00d73900 {
 struct InitObj_0115f4cc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34879,6 +36932,7 @@ void __cdecl FUN_00d73900()
 }
 
 // @f3 0x00d73960
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainInstance.
 namespace f3m_00d73960 {
 struct InitObj_0115f52c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34895,6 +36949,7 @@ void __cdecl FUN_00d73960()
 }
 
 // @f3 0x00d73990
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainInstanceAction.
 namespace f3m_00d73990 {
 struct InitObj_0115f55c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34911,6 +36966,7 @@ void __cdecl FUN_00d73990()
 }
 
 // @f3 0x00d739f0
+// Start-up code: builds Havok's type description (hkClass) of hkBallSocketChainData.
 namespace f3m_00d739f0 {
 struct InitObj_0115f5bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34927,6 +36983,7 @@ void __cdecl FUN_00d739f0()
 }
 
 // @f3 0x00d73a50
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintChainDriverData.
 namespace f3m_00d73a50 {
 struct InitObj_0115f61c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34943,6 +37000,7 @@ void __cdecl FUN_00d73a50()
 }
 
 // @f3 0x00d73ba0
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringChainData.
 namespace f3m_00d73ba0 {
 struct InitObj_0115f76c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34959,6 +37017,7 @@ void __cdecl FUN_00d73ba0()
 }
 
 // @f3 0x00d73bd0
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintData.
 namespace f3m_00d73bd0 {
 struct InitObj_0115f79c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34975,6 +37034,7 @@ void __cdecl FUN_00d73bd0()
 }
 
 // @f3 0x00d73cf0
+// Start-up code: builds Havok's type description (hkClass) of hkVelocityConstraintMotor.
 namespace f3m_00d73cf0 {
 struct InitObj_0115f8bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -34991,6 +37051,7 @@ void __cdecl FUN_00d73cf0()
 }
 
 // @f3 0x00d73e10
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBodyDeactivator.
 namespace f3m_00d73e10 {
 struct InitObj_0115f9dc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -35007,6 +37068,7 @@ void __cdecl FUN_00d73e10()
 }
 
 // @f3 0x00d73e70
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivator.
 namespace f3m_00d73e70 {
 struct InitObj_0115fa3c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35023,6 +37085,7 @@ void __cdecl FUN_00d73e70()
 }
 
 // @f3 0x00d73ed0
+// Start-up code: builds Havok's type description (hkClass) of hkBoxMotion.
 namespace f3m_00d73ed0 {
 struct InitObj_0115fa9c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35039,6 +37102,7 @@ void __cdecl FUN_00d73ed0()
 }
 
 // @f3 0x00d73f30
+// Start-up code: builds Havok's type description (hkClass) of hkKeyframedRigidMotion.
 namespace f3m_00d73f30 {
 struct InitObj_0115fafc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35055,6 +37119,7 @@ void __cdecl FUN_00d73f30()
 }
 
 // @f3 0x00d73f60
+// Start-up code: builds Havok's type description (hkClass) of hkRigidMotion.
 namespace f3m_00d73f60 {
 struct InitObj_0115fb2c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35071,6 +37136,7 @@ void __cdecl FUN_00d73f60()
 }
 
 // @f3 0x00d74080
+// Start-up code: builds Havok's type description (hkClass) of hkCachingShapePhantom.
 namespace f3m_00d74080 {
 struct InitObj_0115fc4c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35087,6 +37153,7 @@ void __cdecl FUN_00d74080()
 }
 
 // @f3 0x00d740e0
+// Start-up code: builds Havok's type description (hkClass) of hkShapePhantom.
 namespace f3m_00d740e0 {
 struct InitObj_0115fcac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35103,6 +37170,7 @@ void __cdecl FUN_00d740e0()
 }
 
 // @f3 0x00d74110
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleShapePhantom.
 namespace f3m_00d74110 {
 struct InitObj_0115fcdc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35119,6 +37187,7 @@ void __cdecl FUN_00d74110()
 }
 
 // @f3 0x00d74270
+// Start-up code: builds Havok's type description (hkClass) of hkLinkedCollidable.
 namespace f3m_00d74270 {
 struct InitObj_0115fdfc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35135,6 +37204,7 @@ void __cdecl FUN_00d74270()
 }
 
 // @f3 0x00d742d0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceStreamData.
 namespace f3m_00d742d0 {
 struct InitObj_0115fe5c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35151,6 +37221,7 @@ void __cdecl FUN_00d742d0()
 }
 
 // @f3 0x00d74330
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCode.
 namespace f3m_00d74330 {
 struct InitObj_0115febc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35167,6 +37238,7 @@ void __cdecl FUN_00d74330()
 }
 
 // @f3 0x00d744b0
+// Start-up code: builds Havok's type description (hkClass) of hkAngularDashpotAction.
 namespace f3m_00d744b0 {
 struct InitObj_0116003c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35183,6 +37255,7 @@ void __cdecl FUN_00d744b0()
 }
 
 // @f3 0x00d744e0
+// Start-up code: builds Havok's type description (hkClass) of hkDashpotAction.
 namespace f3m_00d744e0 {
 struct InitObj_0116006c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35199,6 +37272,7 @@ void __cdecl FUN_00d744e0()
 }
 
 // @f3 0x00d74510
+// Start-up code: builds Havok's type description (hkClass) of hkMotorAction.
 namespace f3m_00d74510 {
 struct InitObj_0116009c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35215,6 +37289,7 @@ void __cdecl FUN_00d74510()
 }
 
 // @f3 0x00d74570
+// Start-up code: builds Havok's type description (hkClass) of hkSpringAction.
 namespace f3m_00d74570 {
 struct InitObj_011600fc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35231,6 +37306,7 @@ void __cdecl FUN_00d74570()
 }
 
 // @f3 0x00d745d0
+// Start-up code: builds Havok's type description (hkClass) of hkConstrainedSystemFilter.
 namespace f3m_00d745d0 {
 struct InitObj_0116015c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35247,6 +37323,7 @@ void __cdecl FUN_00d745d0()
 }
 
 // @f3 0x00d74600
+// Start-up code: builds Havok's type description (hkClass) of hkDisableEntityCollisionFilter.
 namespace f3m_00d74600 {
 struct InitObj_0116018c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35263,6 +37340,7 @@ void __cdecl FUN_00d74600()
 }
 
 // @f3 0x00d74690
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilter.
 namespace f3m_00d74690 {
 struct InitObj_0116021c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35279,6 +37357,7 @@ void __cdecl FUN_00d74690()
 }
 
 // @f3 0x00d746c0
+// Start-up code: builds Havok's type description (hkClass) of hkMouseSpringAction.
 namespace f3m_00d746c0 {
 struct InitObj_0116024c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35295,6 +37374,7 @@ void __cdecl FUN_00d746c0()
 }
 
 // @f3 0x00d74780
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsData.
 namespace f3m_00d74780 {
 struct InitObj_0116030c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35311,6 +37391,7 @@ void __cdecl FUN_00d74780()
 }
 
 // @f3 0x00d747b0
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarker.
 namespace f3m_00d747b0 {
 struct InitObj_0116033c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35327,6 +37408,7 @@ void __cdecl FUN_00d747b0()
 }
 
 // @f3 0x00d747e0
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarkerList.
 namespace f3m_00d747e0 {
 struct InitObj_0116036c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35343,6 +37425,7 @@ void __cdecl FUN_00d747e0()
 }
 
 // @f3 0x00d74900
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstance.
 namespace f3m_00d74900 {
 struct InitObj_0116048c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35359,6 +37442,7 @@ void __cdecl FUN_00d74900()
 }
 
 // @f3 0x00d74960
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAerodynamics.
 namespace f3m_00d74960 {
 struct InitObj_011604ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35375,6 +37459,7 @@ void __cdecl FUN_00d74960()
 }
 
 // @f3 0x00d74a80
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputAnalogStatus.
 namespace f3m_00d74a80 {
 struct InitObj_0116060c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35391,6 +37476,7 @@ void __cdecl FUN_00d74a80()
 }
 
 // @f3 0x00d74c30
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSteering.
 namespace f3m_00d74c30 {
 struct InitObj_011607bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35407,6 +37493,7 @@ void __cdecl FUN_00d74c30()
 }
 
 // @f3 0x00d74c90
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspension.
 namespace f3m_00d74c90 {
 struct InitObj_0116081c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35423,6 +37510,7 @@ void __cdecl FUN_00d74c90()
 }
 
 // @f3 0x00d74cf0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspension.
 namespace f3m_00d74cf0 {
 struct InitObj_0116087c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35439,6 +37527,7 @@ void __cdecl FUN_00d74cf0()
 }
 
 // @f3 0x00d74e40
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultVelocityDamper.
 namespace f3m_00d74e40 {
 struct InitObj_011609cc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35455,6 +37544,7 @@ void __cdecl FUN_00d74e40()
 }
 
 // @f3 0x00d74e70
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleWheelCollide.
 namespace f3m_00d74e70 {
 struct InitObj_011609fc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35471,6 +37561,7 @@ void __cdecl FUN_00d74e70()
 }
 
 // @f3 0x00d74ed0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleRaycastWheelCollide.
 namespace f3m_00d74ed0 {
 struct InitObj_01160a5c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35487,6 +37578,7 @@ void __cdecl FUN_00d74ed0()
 }
 
 // @f3 0x00d75060
+// Start-up code: builds Havok's type description (hkClass) of hkDeltaCompressedSkeletalAnimation.
 namespace f3m_00d75060 {
 struct InitObj_01160bc4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35503,6 +37595,7 @@ void __cdecl FUN_00d75060()
 }
 
 // @f3 0x00d75090
+// Start-up code: builds Havok's type description (hkClass) of hkInterleavedSkeletalAnimation.
 namespace f3m_00d75090 {
 struct InitObj_01160bf4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35519,6 +37612,7 @@ void __cdecl FUN_00d75090()
 }
 
 // @f3 0x00d750f0
+// Start-up code: builds Havok's type description (hkClass) of hkWaveletSkeletalAnimation.
 namespace f3m_00d750f0 {
 struct InitObj_01160c54 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35535,6 +37629,7 @@ void __cdecl FUN_00d750f0()
 }
 
 // @f3 0x00d75180
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapper.
 namespace f3m_00d75180 {
 struct InitObj_01160ce4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35551,6 +37646,7 @@ void __cdecl FUN_00d75180()
 }
 
 // @f3 0x00d75270
+// Start-up code: builds Havok's type description (hkClass) of hkDefaultAnimatedReferenceFrame.
 namespace f3m_00d75270 {
 struct InitObj_01160dd4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35567,6 +37663,7 @@ void __cdecl FUN_00d75270()
 }
 
 // @f3 0x00d75390
+// Start-up code: builds Havok's type description (hkClass) of hkClass.
 namespace f3m_00d75390 {
 struct InitObj_01160ef4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35583,6 +37680,7 @@ void __cdecl FUN_00d75390()
 }
 
 // @f3 0x00d75430
+// Start-up code: builds Havok's type description (hkClass) of hkClassMember.
 namespace f3m_00d75430 {
 struct InitObj_01160f84 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35599,6 +37697,7 @@ void __cdecl FUN_00d75430()
 }
 
 // @f3 0x00d754d0
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamFrameInfo.
 namespace f3m_00d754d0 {
 struct InitObj_01161014 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35615,6 +37714,7 @@ void __cdecl FUN_00d754d0()
 }
 
 // @f3 0x00d757a0
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedEnum.
 namespace f3m_00d757a0 {
 struct InitObj_011612b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35631,6 +37731,7 @@ void __cdecl FUN_00d757a0()
 }
 
 // @f3 0x00d75900
+// Start-up code: builds Havok's type description (hkClass) of hkxLight.
 namespace f3m_00d75900 {
 struct InitObj_01161404 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35647,6 +37748,7 @@ void __cdecl FUN_00d75900()
 }
 
 // @f3 0x00d75960
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterial.
 namespace f3m_00d75960 {
 struct InitObj_01161464 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35663,6 +37765,7 @@ void __cdecl FUN_00d75960()
 }
 
 // @f3 0x00d75a40
+// Start-up code: builds Havok's type description (hkClass) of hkxIndexBuffer.
 namespace f3m_00d75a40 {
 struct InitObj_01161524 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35679,6 +37782,7 @@ void __cdecl FUN_00d75a40()
 }
 
 // @f3 0x00d75c20
+// Start-up code: builds Havok's type description (hkClass) of hkxScene.
 namespace f3m_00d75c20 {
 struct InitObj_01161704 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -35695,6 +37799,7 @@ void __cdecl FUN_00d75c20()
 }
 
 // @f3 0x00d75e00
+// Start-up code: builds Havok's type description (hkClass) of hkCollidable.
 namespace f3m_00d75e00 {
 struct InitObj_011618e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35711,6 +37816,7 @@ void __cdecl FUN_00d75e00()
 }
 
 // @f3 0x00d75e60
+// Start-up code: builds Havok's type description (hkClass) of hkTypedBroadPhaseHandle.
 namespace f3m_00d75e60 {
 struct InitObj_01161944 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35727,6 +37833,7 @@ void __cdecl FUN_00d75e60()
 }
 
 // @f3 0x00d75f20
+// Start-up code: builds Havok's type description (hkClass) of hkGroupFilter.
 namespace f3m_00d75f20 {
 struct InitObj_01161a04 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35743,6 +37850,7 @@ void __cdecl FUN_00d75f20()
 }
 
 // @f3 0x00d76070
+// Start-up code: builds Havok's type description (hkClass) of hkBvShape.
 namespace f3m_00d76070 {
 struct InitObj_01161b54 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35759,6 +37867,7 @@ void __cdecl FUN_00d76070()
 }
 
 // @f3 0x00d760d0
+// Start-up code: builds Havok's type description (hkClass) of hkCapsuleShape.
 namespace f3m_00d760d0 {
 struct InitObj_01161bb4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35775,6 +37884,7 @@ void __cdecl FUN_00d760d0()
 }
 
 // @f3 0x00d76100
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollection.
 namespace f3m_00d76100 {
 struct InitObj_01161be4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35791,6 +37901,7 @@ void __cdecl FUN_00d76100()
 }
 
 // @f3 0x00d76130
+// Start-up code: builds Havok's type description (hkClass) of hkConvexShape.
 namespace f3m_00d76130 {
 struct InitObj_01161c14 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35807,6 +37918,7 @@ void __cdecl FUN_00d76130()
 }
 
 // @f3 0x00d76160
+// Start-up code: builds Havok's type description (hkClass) of hkConvexListShape.
 namespace f3m_00d76160 {
 struct InitObj_01161c44 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35823,6 +37935,7 @@ void __cdecl FUN_00d76160()
 }
 
 // @f3 0x00d761f0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTranslateShape.
 namespace f3m_00d761f0 {
 struct InitObj_01161cd4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35839,6 +37952,7 @@ void __cdecl FUN_00d761f0()
 }
 
 // @f3 0x00d76250
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShape.
 namespace f3m_00d76250 {
 struct InitObj_01161d34 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35855,6 +37969,7 @@ void __cdecl FUN_00d76250()
 }
 
 // @f3 0x00d76340
+// Start-up code: builds Havok's type description (hkClass) of hkListShape.
 namespace f3m_00d76340 {
 struct InitObj_01161e24 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35871,6 +37986,7 @@ void __cdecl FUN_00d76340()
 }
 
 // @f3 0x00d76470
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShape.
 namespace f3m_00d76470 {
 struct InitObj_01161f44 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35887,6 +38003,7 @@ void __cdecl FUN_00d76470()
 }
 
 // @f3 0x00d76500
+// Start-up code: builds Havok's type description (hkClass) of hkPlaneShape.
 namespace f3m_00d76500 {
 struct InitObj_01161fd4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35903,6 +38020,7 @@ void __cdecl FUN_00d76500()
 }
 
 // @f3 0x00d76590
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShape.
 namespace f3m_00d76590 {
 struct InitObj_01162064 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35919,6 +38037,7 @@ void __cdecl FUN_00d76590()
 }
 
 // @f3 0x00d76650
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShape.
 namespace f3m_00d76650 {
 struct InitObj_01162124 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35935,6 +38054,7 @@ void __cdecl FUN_00d76650()
 }
 
 // @f3 0x00d766b0
+// Start-up code: builds Havok's type description (hkClass) of hkTransformShape.
 namespace f3m_00d766b0 {
 struct InitObj_01162184 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35951,6 +38071,7 @@ void __cdecl FUN_00d766b0()
 }
 
 // @f3 0x00d76770
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldCollection.
 namespace f3m_00d76770 {
 struct InitObj_01162244 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35967,6 +38088,7 @@ void __cdecl FUN_00d76770()
 }
 
 // @f3 0x00d76860
+// Start-up code: builds Havok's type description (hkClass) of hkAction.
 namespace f3m_00d76860 {
 struct InitObj_01162334 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35983,6 +38105,7 @@ void __cdecl FUN_00d76860()
 }
 
 // @f3 0x00d768c0
+// Start-up code: builds Havok's type description (hkClass) of hkBinaryAction.
 namespace f3m_00d768c0 {
 struct InitObj_01162394 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -35999,6 +38122,7 @@ void __cdecl FUN_00d768c0()
 }
 
 // @f3 0x00d76930
+// Start-up code: builds Havok's type description (hkClass) of hkMaterial.
 namespace f3m_00d76930 {
 struct InitObj_011623f4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36015,6 +38139,7 @@ void __cdecl FUN_00d76930()
 }
 
 // @f3 0x00d769c0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintData.
 namespace f3m_00d769c0 {
 struct InitObj_01162484 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36031,6 +38156,7 @@ void __cdecl FUN_00d769c0()
 }
 
 // @f3 0x00d76af0
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintData.
 namespace f3m_00d76af0 {
 struct InitObj_011625a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36047,6 +38173,7 @@ void __cdecl FUN_00d76af0()
 }
 
 // @f3 0x00d76bb0
+// Start-up code: builds Havok's type description (hkClass) of hkLinearParametricCurve.
 namespace f3m_00d76bb0 {
 struct InitObj_01162664 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36063,6 +38190,7 @@ void __cdecl FUN_00d76bb0()
 }
 
 // @f3 0x00d76c50
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPlaneConstraintData.
 namespace f3m_00d76c50 {
 struct InitObj_011626f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36079,6 +38207,7 @@ void __cdecl FUN_00d76c50()
 }
 
 // @f3 0x00d76d40
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringConstraintData.
 namespace f3m_00d76d40 {
 struct InitObj_011627e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36095,6 +38224,7 @@ void __cdecl FUN_00d76d40()
 }
 
 // @f3 0x00d76dd0
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintData.
 namespace f3m_00d76dd0 {
 struct InitObj_01162874 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36111,6 +38241,7 @@ void __cdecl FUN_00d76dd0()
 }
 
 // @f3 0x00d76e90
+// Start-up code: builds Havok's type description (hkClass) of hkMalleableConstraintData.
 namespace f3m_00d76e90 {
 struct InitObj_01162934 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36127,6 +38258,7 @@ void __cdecl FUN_00d76e90()
 }
 
 // @f3 0x00d76ef0
+// Start-up code: builds Havok's type description (hkClass) of hkPositionConstraintMotor.
 namespace f3m_00d76ef0 {
 struct InitObj_01162994 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36143,6 +38275,7 @@ void __cdecl FUN_00d76ef0()
 }
 
 // @f3 0x00d76f20
+// Start-up code: builds Havok's type description (hkClass) of hkSpringDamperConstraintMotor.
 namespace f3m_00d76f20 {
 struct InitObj_011629c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36159,6 +38292,7 @@ void __cdecl FUN_00d76f20()
 }
 
 // @f3 0x00d76f50
+// Start-up code: builds Havok's type description (hkClass) of hkVelocityConstraintMotor.
 namespace f3m_00d76f50 {
 struct InitObj_011629f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36175,6 +38309,7 @@ void __cdecl FUN_00d76f50()
 }
 
 // @f3 0x00d770a0
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivator.
 namespace f3m_00d770a0 {
 struct InitObj_01162b44 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36191,6 +38326,7 @@ void __cdecl FUN_00d770a0()
 }
 
 // @f3 0x00d77190
+// Start-up code: builds Havok's type description (hkClass) of hkRigidMotion.
 namespace f3m_00d77190 {
 struct InitObj_01162c34 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36207,6 +38343,7 @@ void __cdecl FUN_00d77190()
 }
 
 // @f3 0x00d77280
+// Start-up code: builds Havok's type description (hkClass) of hkAabbPhantom.
 namespace f3m_00d77280 {
 struct InitObj_01162d24 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36223,6 +38360,7 @@ void __cdecl FUN_00d77280()
 }
 
 // @f3 0x00d772e0
+// Start-up code: builds Havok's type description (hkClass) of hkPhantom.
 namespace f3m_00d772e0 {
 struct InitObj_01162d84 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36239,6 +38377,7 @@ void __cdecl FUN_00d772e0()
 }
 
 // @f3 0x00d77310
+// Start-up code: builds Havok's type description (hkClass) of hkShapePhantom.
 namespace f3m_00d77310 {
 struct InitObj_01162db4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36255,6 +38394,7 @@ void __cdecl FUN_00d77310()
 }
 
 // @f3 0x00d7a640
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransforms.
 namespace f3m_00d7a640 {
 struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                                     int f, const void* g, int h, int i, int j, int k); };
@@ -36268,6 +38408,7 @@ void __cdecl FUN_00d7a640()
 }
 
 // @f3 0x00d77340
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleShapePhantom.
 namespace f3m_00d77340 {
 struct InitObj_01162de4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36284,6 +38425,7 @@ void __cdecl FUN_00d77340()
 }
 
 // @f3 0x00d7c7c0
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringConstraintData.
 namespace f3m_00d7c7c0 {
 struct Registry_00d7c7c0 {
     void FUN_009b08a0(const char* name, const void* parent, int size, const void* interfaces,
@@ -36301,6 +38443,7 @@ void __cdecl FUN_00d7c7c0()
 }
 
 // @f3 0x00d773a0
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsSystem.
 namespace f3m_00d773a0 {
 struct InitObj_01162e44 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36317,6 +38460,7 @@ void __cdecl FUN_00d773a0()
 }
 
 // @f3 0x00d77470
+// Start-up code: builds Havok's type description (hkClass) of hkWorldMemoryWatchDog.
 namespace f3m_00d77470 {
 struct InitObj_01162ed4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36333,6 +38477,7 @@ void __cdecl FUN_00d77470()
 }
 
 // @f3 0x00d77500
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceStreamData.
 namespace f3m_00d77500 {
 struct InitObj_01162f64 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36349,6 +38494,7 @@ void __cdecl FUN_00d77500()
 }
 
 // @f3 0x00d77590
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredRagdollConstraintData.
 namespace f3m_00d77590 {
 struct InitObj_01162ff4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36365,6 +38511,7 @@ void __cdecl FUN_00d77590()
 }
 
 // @f3 0x00d77650
+// Start-up code: builds Havok's type description (hkClass) of hkAngularDashpotAction.
 namespace f3m_00d77650 {
 struct InitObj_011630b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36381,6 +38528,7 @@ void __cdecl FUN_00d77650()
 }
 
 // @f3 0x00d77680
+// Start-up code: builds Havok's type description (hkClass) of hkDashpotAction.
 namespace f3m_00d77680 {
 struct InitObj_011630e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36397,6 +38545,7 @@ void __cdecl FUN_00d77680()
 }
 
 // @f3 0x00d777a0
+// Start-up code: builds Havok's type description (hkClass) of hkDisableEntityCollisionFilter.
 namespace f3m_00d777a0 {
 struct InitObj_01163204 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36413,6 +38562,7 @@ void __cdecl FUN_00d777a0()
 }
 
 // @f3 0x00d777d0
+// Start-up code: builds Havok's type description (hkClass) of hkGroupCollisionFilter.
 namespace f3m_00d777d0 {
 struct InitObj_01163234 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36429,6 +38579,7 @@ void __cdecl FUN_00d777d0()
 }
 
 // @f3 0x00d77830
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilter.
 namespace f3m_00d77830 {
 struct InitObj_01163294 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36445,6 +38596,7 @@ void __cdecl FUN_00d77830()
 }
 
 // @f3 0x00d77860
+// Start-up code: builds Havok's type description (hkClass) of hkMouseSpringAction.
 namespace f3m_00d77860 {
 struct InitObj_011632c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36461,6 +38613,7 @@ void __cdecl FUN_00d77860()
 }
 
 // @f3 0x00d77920
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsData.
 namespace f3m_00d77920 {
 struct InitObj_01163384 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36477,6 +38630,7 @@ void __cdecl FUN_00d77920()
 }
 
 // @f3 0x00d77980
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarkerList.
 namespace f3m_00d77980 {
 struct InitObj_011633e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36493,6 +38647,7 @@ void __cdecl FUN_00d77980()
 }
 
 // @f3 0x00d779e0
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransforms.
 namespace f3m_00d779e0 {
 struct InitObj_01163444 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36509,6 +38664,7 @@ void __cdecl FUN_00d779e0()
 }
 
 // @f3 0x00d77b00
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAerodynamics.
 namespace f3m_00d77b00 {
 struct InitObj_01163564 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36525,6 +38681,7 @@ void __cdecl FUN_00d77b00()
 }
 
 // @f3 0x00d77b90
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrake.
 namespace f3m_00d77b90 {
 struct InitObj_011635f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36541,6 +38698,7 @@ void __cdecl FUN_00d77b90()
 }
 
 // @f3 0x00d77c50
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAnalogDriverInput.
 namespace f3m_00d77c50 {
 struct InitObj_011636b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36557,6 +38715,7 @@ void __cdecl FUN_00d77c50()
 }
 
 // @f3 0x00d77d10
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSteering.
 namespace f3m_00d77d10 {
 struct InitObj_01163774 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36573,6 +38732,7 @@ void __cdecl FUN_00d77d10()
 }
 
 // @f3 0x00d77dd0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspension.
 namespace f3m_00d77dd0 {
 struct InitObj_01163834 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36589,6 +38749,7 @@ void __cdecl FUN_00d77dd0()
 }
 
 // @f3 0x00d77ec0
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksInfo.
 namespace f3m_00d77ec0 {
 struct InitObj_01163924 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36605,6 +38766,7 @@ void __cdecl FUN_00d77ec0()
 }
 
 // @f3 0x00d77f20
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultVelocityDamper.
 namespace f3m_00d77f20 {
 struct InitObj_01163984 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36621,6 +38783,7 @@ void __cdecl FUN_00d77f20()
 }
 
 // @f3 0x00d77f80
+// Start-up code: builds Havok's type description (hkClass) of hkRejectRayChassisListener.
 namespace f3m_00d77f80 {
 struct InitObj_011639e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36637,6 +38800,7 @@ void __cdecl FUN_00d77f80()
 }
 
 // @f3 0x00d77fb0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleRaycastWheelCollide.
 namespace f3m_00d77fb0 {
 struct InitObj_01163a14 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36653,6 +38817,7 @@ void __cdecl FUN_00d77fb0()
 }
 
 // @f3 0x00d780d0
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletalAnimation.
 namespace f3m_00d780d0 {
 struct InitObj_01163b1c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36669,6 +38834,7 @@ void __cdecl FUN_00d780d0()
 }
 
 // @f3 0x00d78130
+// Start-up code: builds Havok's type description (hkClass) of hkDeltaCompressedSkeletalAnimation.
 namespace f3m_00d78130 {
 struct InitObj_01163b7c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36685,6 +38851,7 @@ void __cdecl FUN_00d78130()
 }
 
 // @f3 0x00d78160
+// Start-up code: builds Havok's type description (hkClass) of hkInterleavedSkeletalAnimation.
 namespace f3m_00d78160 {
 struct InitObj_01163bac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36701,6 +38868,7 @@ void __cdecl FUN_00d78160()
 }
 
 // @f3 0x00d781c0
+// Start-up code: builds Havok's type description (hkClass) of hkWaveletSkeletalAnimation.
 namespace f3m_00d781c0 {
 struct InitObj_01163c0c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36717,6 +38885,7 @@ void __cdecl FUN_00d781c0()
 }
 
 // @f3 0x00d78250
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletonMapper.
 namespace f3m_00d78250 {
 struct InitObj_01163c9c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36733,6 +38902,7 @@ void __cdecl FUN_00d78250()
 }
 
 // @f3 0x00d78430
+// Start-up code: builds Havok's type description (hkClass) of hkReferencedObject.
 namespace f3m_00d78430 {
 struct InitObj_01163e7c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36749,6 +38919,7 @@ void __cdecl FUN_00d78430()
 }
 
 // @f3 0x00d78590
+// Start-up code: builds Havok's type description (hkClass) of hkContactPointMaterial.
 namespace f3m_00d78590 {
 struct InitObj_01163fcc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36765,6 +38936,7 @@ void __cdecl FUN_00d78590()
 }
 
 // @f3 0x00d786f0
+// Start-up code: builds Havok's type description (hkClass) of hkxLight.
 namespace f3m_00d786f0 {
 struct InitObj_0116411c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36781,6 +38953,7 @@ void __cdecl FUN_00d786f0()
 }
 
 // @f3 0x00d78750
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterial.
 namespace f3m_00d78750 {
 struct InitObj_0116417c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36797,6 +38970,7 @@ void __cdecl FUN_00d78750()
 }
 
 // @f3 0x00d78bb0
+// Start-up code: builds Havok's type description (hkClass) of hkTypedBroadPhaseHandle.
 namespace f3m_00d78bb0 {
 struct InitObj_011645cc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36813,6 +38987,7 @@ void __cdecl FUN_00d78bb0()
 }
 
 // @f3 0x00d78c70
+// Start-up code: builds Havok's type description (hkClass) of hkGroupFilter.
 namespace f3m_00d78c70 {
 struct InitObj_0116468c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36829,6 +39004,7 @@ void __cdecl FUN_00d78c70()
 }
 
 // @f3 0x00d78ca0
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilterList.
 namespace f3m_00d78ca0 {
 struct InitObj_011646bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36845,6 +39021,7 @@ void __cdecl FUN_00d78ca0()
 }
 
 // @f3 0x00d78d30
+// Start-up code: builds Havok's type description (hkClass) of hkShape.
 namespace f3m_00d78d30 {
 struct InitObj_0116474c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36861,6 +39038,7 @@ void __cdecl FUN_00d78d30()
 }
 
 // @f3 0x00d78d90
+// Start-up code: builds Havok's type description (hkClass) of hkBoxShape.
 namespace f3m_00d78d90 {
 struct InitObj_011647ac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36877,6 +39055,7 @@ void __cdecl FUN_00d78d90()
 }
 
 // @f3 0x00d78e20
+// Start-up code: builds Havok's type description (hkClass) of hkCapsuleShape.
 namespace f3m_00d78e20 {
 struct InitObj_0116483c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36893,6 +39072,7 @@ void __cdecl FUN_00d78e20()
 }
 
 // @f3 0x00d78e50
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollection.
 namespace f3m_00d78e50 {
 struct InitObj_0116486c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36909,6 +39089,7 @@ void __cdecl FUN_00d78e50()
 }
 
 // @f3 0x00d78eb0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexListShape.
 namespace f3m_00d78eb0 {
 struct InitObj_011648cc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36925,6 +39106,7 @@ void __cdecl FUN_00d78eb0()
 }
 
 // @f3 0x00d78f40
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTranslateShape.
 namespace f3m_00d78f40 {
 struct InitObj_0116495c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36941,6 +39123,7 @@ void __cdecl FUN_00d78f40()
 }
 
 // @f3 0x00d78fa0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShape.
 namespace f3m_00d78fa0 {
 struct InitObj_011649bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36957,6 +39140,7 @@ void __cdecl FUN_00d78fa0()
 }
 
 // @f3 0x00d79090
+// Start-up code: builds Havok's type description (hkClass) of hkListShape.
 namespace f3m_00d79090 {
 struct InitObj_01164aac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36973,6 +39157,7 @@ void __cdecl FUN_00d79090()
 }
 
 // @f3 0x00d79160
+// Start-up code: builds Havok's type description (hkClass) of hkMoppBvTreeShape.
 namespace f3m_00d79160 {
 struct InitObj_01164b6c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -36989,6 +39174,7 @@ void __cdecl FUN_00d79160()
 }
 
 // @f3 0x00d791c0
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShape.
 namespace f3m_00d791c0 {
 struct InitObj_01164bcc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37005,6 +39191,7 @@ void __cdecl FUN_00d791c0()
 }
 
 // @f3 0x00d79280
+// Start-up code: builds Havok's type description (hkClass) of hkSampledHeightFieldShape.
 namespace f3m_00d79280 {
 struct InitObj_01164c8c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37021,6 +39208,7 @@ void __cdecl FUN_00d79280()
 }
 
 // @f3 0x00d793a0
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShape.
 namespace f3m_00d793a0 {
 struct InitObj_01164dac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37037,6 +39225,7 @@ void __cdecl FUN_00d793a0()
 }
 
 // @f3 0x00d793d0
+// Start-up code: builds Havok's type description (hkClass) of hkStorageSampledHeightFieldShape.
 namespace f3m_00d793d0 {
 struct InitObj_01164ddc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37053,6 +39242,7 @@ void __cdecl FUN_00d793d0()
 }
 
 // @f3 0x00d79400
+// Start-up code: builds Havok's type description (hkClass) of hkTransformShape.
 namespace f3m_00d79400 {
 struct InitObj_01164e0c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37069,6 +39259,7 @@ void __cdecl FUN_00d79400()
 }
 
 // @f3 0x00d79490
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldBvTreeShape.
 namespace f3m_00d79490 {
 struct InitObj_01164e9c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37085,6 +39276,7 @@ void __cdecl FUN_00d79490()
 }
 
 // @f3 0x00d794c0
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldCollection.
 namespace f3m_00d794c0 {
 struct InitObj_01164ecc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37101,6 +39293,7 @@ void __cdecl FUN_00d794c0()
 }
 
 // @f3 0x00d79610
+// Start-up code: builds Havok's type description (hkClass) of hkBinaryAction.
 namespace f3m_00d79610 {
 struct InitObj_0116501c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37117,6 +39310,7 @@ void __cdecl FUN_00d79610()
 }
 
 // @f3 0x00d79640
+// Start-up code: builds Havok's type description (hkClass) of hkUnaryAction.
 namespace f3m_00d79640 {
 struct InitObj_0116504c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37133,6 +39327,7 @@ void __cdecl FUN_00d79640()
 }
 
 // @f3 0x00d79680
+// Start-up code: builds Havok's type description (hkClass) of hkMaterial.
 namespace f3m_00d79680 {
 struct InitObj_0116507c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37149,6 +39344,7 @@ void __cdecl FUN_00d79680()
 }
 
 // @f3 0x00d79840
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintData.
 namespace f3m_00d79840 {
 struct InitObj_0116522c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37165,6 +39361,7 @@ void __cdecl FUN_00d79840()
 }
 
 // @f3 0x00d798d0
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintData.
 namespace f3m_00d798d0 {
 struct InitObj_011652bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37181,6 +39378,7 @@ void __cdecl FUN_00d798d0()
 }
 
 // @f3 0x00d799a0
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPlaneConstraintData.
 namespace f3m_00d799a0 {
 struct InitObj_0116537c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37197,6 +39395,7 @@ void __cdecl FUN_00d799a0()
 }
 
 // @f3 0x00d79a60
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintData.
 namespace f3m_00d79a60 {
 struct InitObj_0116543c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37213,6 +39412,7 @@ void __cdecl FUN_00d79a60()
 }
 
 // @f3 0x00d79a90
+// Start-up code: builds Havok's type description (hkClass) of hkStiffSpringConstraintData.
 namespace f3m_00d79a90 {
 struct InitObj_0116546c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37229,6 +39429,7 @@ void __cdecl FUN_00d79a90()
 }
 
 // @f3 0x00d79b20
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintData.
 namespace f3m_00d79b20 {
 struct InitObj_011654fc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37245,6 +39446,7 @@ void __cdecl FUN_00d79b20()
 }
 
 // @f3 0x00d79be0
+// Start-up code: builds Havok's type description (hkClass) of hkMalleableConstraintData.
 namespace f3m_00d79be0 {
 struct InitObj_011655bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37261,6 +39463,7 @@ void __cdecl FUN_00d79be0()
 }
 
 // @f3 0x00d79c40
+// Start-up code: builds Havok's type description (hkClass) of hkPositionConstraintMotor.
 namespace f3m_00d79c40 {
 struct InitObj_0116561c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37277,6 +39480,7 @@ void __cdecl FUN_00d79c40()
 }
 
 // @f3 0x00d79c70
+// Start-up code: builds Havok's type description (hkClass) of hkSpringDamperConstraintMotor.
 namespace f3m_00d79c70 {
 struct InitObj_0116564c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37293,6 +39497,7 @@ void __cdecl FUN_00d79c70()
 }
 
 // @f3 0x00d79ca0
+// Start-up code: builds Havok's type description (hkClass) of hkVelocityConstraintMotor.
 namespace f3m_00d79ca0 {
 struct InitObj_0116567c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37309,6 +39514,7 @@ void __cdecl FUN_00d79ca0()
 }
 
 // @f3 0x00d79cd0
+// Start-up code: builds Havok's type description (hkClass) of hkEntity.
 namespace f3m_00d79cd0 {
 struct InitObj_011656ac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37325,6 +39531,7 @@ void __cdecl FUN_00d79cd0()
 }
 
 // @f3 0x00d79d90
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBodyDeactivator.
 namespace f3m_00d79d90 {
 struct InitObj_0116576c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -37341,6 +39548,7 @@ void __cdecl FUN_00d79d90()
 }
 
 // @f3 0x00d79df0
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivator.
 namespace f3m_00d79df0 {
 struct InitObj_011657cc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37357,6 +39565,7 @@ void __cdecl FUN_00d79df0()
 }
 
 // @f3 0x00d79e50
+// Start-up code: builds Havok's type description (hkClass) of hkBoxMotion.
 namespace f3m_00d79e50 {
 struct InitObj_0116582c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37373,6 +39582,7 @@ void __cdecl FUN_00d79e50()
 }
 
 // @f3 0x00d79eb0
+// Start-up code: builds Havok's type description (hkClass) of hkKeyframedRigidMotion.
 namespace f3m_00d79eb0 {
 struct InitObj_0116588c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37389,6 +39599,7 @@ void __cdecl FUN_00d79eb0()
 }
 
 // @f3 0x00d79ee0
+// Start-up code: builds Havok's type description (hkClass) of hkRigidMotion.
 namespace f3m_00d79ee0 {
 struct InitObj_011658bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37405,6 +39616,7 @@ void __cdecl FUN_00d79ee0()
 }
 
 // @f3 0x00d79fa0
+// Start-up code: builds Havok's type description (hkClass) of hkAabbPhantom.
 namespace f3m_00d79fa0 {
 struct InitObj_0116597c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37421,6 +39633,7 @@ void __cdecl FUN_00d79fa0()
 }
 
 // @f3 0x00d7a000
+// Start-up code: builds Havok's type description (hkClass) of hkPhantom.
 namespace f3m_00d7a000 {
 struct InitObj_011659dc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37437,6 +39650,7 @@ void __cdecl FUN_00d7a000()
 }
 
 // @f3 0x00d7a160
+// Start-up code: builds Havok's type description (hkClass) of hkWorldMemoryWatchDog.
 namespace f3m_00d7a160 {
 struct InitObj_01165afc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37453,6 +39667,7 @@ void __cdecl FUN_00d7a160()
 }
 
 // @f3 0x00d7a190
+// Start-up code: builds Havok's type description (hkClass) of hkLinkedCollidable.
 namespace f3m_00d7a190 {
 struct InitObj_01165b2c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37469,6 +39684,7 @@ void __cdecl FUN_00d7a190()
 }
 
 // @f3 0x00d7a250
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCode.
 namespace f3m_00d7a250 {
 struct InitObj_01165bec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37485,6 +39701,7 @@ void __cdecl FUN_00d7a250()
 }
 
 // @f3 0x00d7a280
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredRagdollConstraintData.
 namespace f3m_00d7a280 {
 struct InitObj_01165c1c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37501,6 +39718,7 @@ void __cdecl FUN_00d7a280()
 }
 
 // @f3 0x00d7a340
+// Start-up code: builds Havok's type description (hkClass) of hkAngularDashpotAction.
 namespace f3m_00d7a340 {
 struct InitObj_01165cdc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37517,6 +39735,7 @@ void __cdecl FUN_00d7a340()
 }
 
 // @f3 0x00d7a3a0
+// Start-up code: builds Havok's type description (hkClass) of hkMotorAction.
 namespace f3m_00d7a3a0 {
 struct InitObj_01165d3c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37533,6 +39752,7 @@ void __cdecl FUN_00d7a3a0()
 }
 
 // @f3 0x00d7a3d0
+// Start-up code: builds Havok's type description (hkClass) of hkReorientAction.
 namespace f3m_00d7a3d0 {
 struct InitObj_01165d6c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37549,6 +39769,7 @@ void __cdecl FUN_00d7a3d0()
 }
 
 // @f3 0x00d7a400
+// Start-up code: builds Havok's type description (hkClass) of hkSpringAction.
 namespace f3m_00d7a400 {
 struct InitObj_01165d9c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37565,6 +39786,7 @@ void __cdecl FUN_00d7a400()
 }
 
 // @f3 0x00d7a4c0
+// Start-up code: builds Havok's type description (hkClass) of hkGroupCollisionFilter.
 namespace f3m_00d7a4c0 {
 struct InitObj_01165e5c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37581,6 +39803,7 @@ void __cdecl FUN_00d7a4c0()
 }
 
 // @f3 0x00d7a520
+// Start-up code: builds Havok's type description (hkClass) of hkPairwiseCollisionFilter.
 namespace f3m_00d7a520 {
 struct InitObj_01165ebc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37597,6 +39820,7 @@ void __cdecl FUN_00d7a520()
 }
 
 // @f3 0x00d7a550
+// Start-up code: builds Havok's type description (hkClass) of hkMouseSpringAction.
 namespace f3m_00d7a550 {
 struct InitObj_01165eec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37613,6 +39837,7 @@ void __cdecl FUN_00d7a550()
 }
 
 // @f3 0x00d7a580
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsData.
 namespace f3m_00d7a580 {
 struct InitObj_01165f1c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37629,6 +39854,7 @@ void __cdecl FUN_00d7a580()
 }
 
 // @f3 0x00d7a5b0
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarker.
 namespace f3m_00d7a5b0 {
 struct InitObj_01165f4c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37645,6 +39871,7 @@ void __cdecl FUN_00d7a5b0()
 }
 
 // @f3 0x00d7a5e0
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarkerList.
 namespace f3m_00d7a5e0 {
 struct InitObj_01165f7c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37661,6 +39888,7 @@ void __cdecl FUN_00d7a5e0()
 }
 
 // @f3 0x00d7a6a0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleData.
 namespace f3m_00d7a6a0 {
 struct InitObj_0116603c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37677,6 +39905,7 @@ void __cdecl FUN_00d7a6a0()
 }
 
 // @f3 0x00d7a700
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstance.
 namespace f3m_00d7a700 {
 struct InitObj_0116609c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37693,6 +39922,7 @@ void __cdecl FUN_00d7a700()
 }
 
 // @f3 0x00d7a760
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAerodynamics.
 namespace f3m_00d7a760 {
 struct InitObj_011660fc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37709,6 +39939,7 @@ void __cdecl FUN_00d7a760()
 }
 
 // @f3 0x00d7a7f0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrake.
 namespace f3m_00d7a7f0 {
 struct InitObj_0116618c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37725,6 +39956,7 @@ void __cdecl FUN_00d7a7f0()
 }
 
 // @f3 0x00d7a880
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputAnalogStatus.
 namespace f3m_00d7a880 {
 struct InitObj_0116621c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37741,6 +39973,7 @@ void __cdecl FUN_00d7a880()
 }
 
 // @f3 0x00d7a8b0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAnalogDriverInput.
 namespace f3m_00d7a8b0 {
 struct InitObj_0116624c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37757,6 +39990,7 @@ void __cdecl FUN_00d7a8b0()
 }
 
 // @f3 0x00d7a970
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSteering.
 namespace f3m_00d7a970 {
 struct InitObj_0116630c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37773,6 +40007,7 @@ void __cdecl FUN_00d7a970()
 }
 
 // @f3 0x00d7a9d0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspension.
 namespace f3m_00d7a9d0 {
 struct InitObj_0116636c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37789,6 +40024,7 @@ void __cdecl FUN_00d7a9d0()
 }
 
 // @f3 0x00d7aa30
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspension.
 namespace f3m_00d7aa30 {
 struct InitObj_011663cc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37805,6 +40041,7 @@ void __cdecl FUN_00d7aa30()
 }
 
 // @f3 0x00d7aa90
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultTransmission.
 namespace f3m_00d7aa90 {
 struct InitObj_0116642c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37821,6 +40058,7 @@ void __cdecl FUN_00d7aa90()
 }
 
 // @f3 0x00d7aaf0
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksWheel.
 namespace f3m_00d7aaf0 {
 struct InitObj_0116648c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37837,6 +40075,7 @@ void __cdecl FUN_00d7aaf0()
 }
 
 // @f3 0x00d7ab20
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksInfo.
 namespace f3m_00d7ab20 {
 struct InitObj_011664bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37853,6 +40092,7 @@ void __cdecl FUN_00d7ab20()
 }
 
 // @f3 0x00d7ab80
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultVelocityDamper.
 namespace f3m_00d7ab80 {
 struct InitObj_0116651c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37869,6 +40109,7 @@ void __cdecl FUN_00d7ab80()
 }
 
 // @f3 0x00d7abe0
+// Start-up code: builds Havok's type description (hkClass) of hkRejectRayChassisListener.
 namespace f3m_00d7abe0 {
 struct InitObj_0116657c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37885,6 +40126,7 @@ void __cdecl FUN_00d7abe0()
 }
 
 // @f3 0x00d7ac10
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleRaycastWheelCollide.
 namespace f3m_00d7ac10 {
 struct InitObj_011665ac {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37901,6 +40143,7 @@ void __cdecl FUN_00d7ac10()
 }
 
 // @f3 0x00d7ad30
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletalAnimation.
 namespace f3m_00d7ad30 {
 struct InitObj_011666b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37917,6 +40160,7 @@ void __cdecl FUN_00d7ad30()
 }
 
 // @f3 0x00d7ca60
+// Start-up code: builds Havok's type description (hkClass) of hkSpatialRigidBodyDeactivator.
 namespace f3m_00d7ca60 {
 struct Registry_00d7ca60 {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -37931,6 +40175,7 @@ void __cdecl FUN_00d7ca60()
 }
 
 // @f3 0x00d7ad90
+// Start-up code: builds Havok's type description (hkClass) of hkDeltaCompressedAnimation.
 namespace f3m_00d7ad90 {
 struct InitObj_01166714 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37947,6 +40192,7 @@ void __cdecl FUN_00d7ad90()
 }
 
 // @f3 0x00d7adc0
+// Start-up code: builds Havok's type description (hkClass) of hkInterleavedAnimation.
 namespace f3m_00d7adc0 {
 struct InitObj_01166744 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37963,6 +40209,7 @@ void __cdecl FUN_00d7adc0()
 }
 
 // @f3 0x00d7aeb0
+// Start-up code: builds Havok's type description (hkClass) of hkDefaultExtractedMotion.
 namespace f3m_00d7aeb0 {
 struct InitObj_01166834 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37979,6 +40226,7 @@ void __cdecl FUN_00d7aeb0()
 }
 
 // @f3 0x00d7af10
+// Start-up code: builds Havok's type description (hkClass) of hkReferencedObject.
 namespace f3m_00d7af10 {
 struct InitObj_01166894 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -37995,6 +40243,7 @@ void __cdecl FUN_00d7af10()
 }
 
 // @f3 0x00d7afe0
+// Start-up code: builds Havok's type description (hkClass) of hkClassMember.
 namespace f3m_00d7afe0 {
 struct InitObj_01166954 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38011,6 +40260,7 @@ void __cdecl FUN_00d7afe0()
 }
 
 // @f3 0x00d7b1a0
+// Start-up code: builds Havok's type description (hkClass) of hkxLight.
 namespace f3m_00d7b1a0 {
 struct InitObj_01166b04 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38027,6 +40277,7 @@ void __cdecl FUN_00d7b1a0()
 }
 
 // @f3 0x00d7b200
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterial.
 namespace f3m_00d7b200 {
 struct InitObj_01166b64 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38043,6 +40294,7 @@ void __cdecl FUN_00d7b200()
 }
 
 // @f3 0x00d7b2a0
+// Start-up code: builds Havok's type description (hkClass) of hkxIndexBuffer.
 namespace f3m_00d7b2a0 {
 struct InitObj_01166bf4 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38059,6 +40311,7 @@ void __cdecl FUN_00d7b2a0()
 }
 
 // @f3 0x00d7b660
+// Start-up code: builds Havok's type description (hkClass) of hkCollidable.
 namespace f3m_00d7b660 {
 struct InitObj_01166fb4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38075,6 +40328,7 @@ void __cdecl FUN_00d7b660()
 }
 
 // @f3 0x00d7b6c0
+// Start-up code: builds Havok's type description (hkClass) of hkTypedBroadPhaseHandle.
 namespace f3m_00d7b6c0 {
 struct InitObj_01167014 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38091,6 +40345,7 @@ void __cdecl FUN_00d7b6c0()
 }
 
 // @f3 0x00d7b780
+// Start-up code: builds Havok's type description (hkClass) of hkGroupFilter.
 namespace f3m_00d7b780 {
 struct InitObj_011670d4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38107,6 +40362,7 @@ void __cdecl FUN_00d7b780()
 }
 
 // @f3 0x00d7b7b0
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilterList.
 namespace f3m_00d7b7b0 {
 struct InitObj_01167104 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38123,6 +40379,7 @@ void __cdecl FUN_00d7b7b0()
 }
 
 // @f3 0x00d7b840
+// Start-up code: builds Havok's type description (hkClass) of hkShape.
 namespace f3m_00d7b840 {
 struct InitObj_01167194 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38139,6 +40396,7 @@ void __cdecl FUN_00d7b840()
 }
 
 // @f3 0x00d7b8d0
+// Start-up code: builds Havok's type description (hkClass) of hkBvShape.
 namespace f3m_00d7b8d0 {
 struct InitObj_01167224 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38155,6 +40413,7 @@ void __cdecl FUN_00d7b8d0()
 }
 
 // @f3 0x00d7b900
+// Start-up code: builds Havok's type description (hkClass) of hkBvTreeShape.
 namespace f3m_00d7b900 {
 struct InitObj_01167254 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38171,6 +40430,7 @@ void __cdecl FUN_00d7b900()
 }
 
 // @f3 0x00d7b930
+// Start-up code: builds Havok's type description (hkClass) of hkCapsuleShape.
 namespace f3m_00d7b930 {
 struct InitObj_01167284 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38187,6 +40447,7 @@ void __cdecl FUN_00d7b930()
 }
 
 // @f3 0x00d7b960
+// Start-up code: builds Havok's type description (hkClass) of hkShapeCollection.
 namespace f3m_00d7b960 {
 struct InitObj_011672b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38203,6 +40464,7 @@ void __cdecl FUN_00d7b960()
 }
 
 // @f3 0x00d7b990
+// Start-up code: builds Havok's type description (hkClass) of hkConvexShape.
 namespace f3m_00d7b990 {
 struct InitObj_011672e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38219,6 +40481,7 @@ void __cdecl FUN_00d7b990()
 }
 
 // @f3 0x00d7b9c0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexListShape.
 namespace f3m_00d7b9c0 {
 struct InitObj_01167314 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38235,6 +40498,7 @@ void __cdecl FUN_00d7b9c0()
 }
 
 // @f3 0x00d7b9f0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceMeshShape.
 namespace f3m_00d7b9f0 {
 struct InitObj_01167344 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38251,6 +40515,7 @@ void __cdecl FUN_00d7b9f0()
 }
 
 // @f3 0x00d7ba20
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTransformShape.
 namespace f3m_00d7ba20 {
 struct InitObj_01167374 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38267,6 +40532,7 @@ void __cdecl FUN_00d7ba20()
 }
 
 // @f3 0x00d7ba50
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTranslateShape.
 namespace f3m_00d7ba50 {
 struct InitObj_011673a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38283,6 +40549,7 @@ void __cdecl FUN_00d7ba50()
 }
 
 // @f3 0x00d7bab0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexVerticesShape.
 namespace f3m_00d7bab0 {
 struct InitObj_01167404 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38299,6 +40566,7 @@ void __cdecl FUN_00d7bab0()
 }
 
 // @f3 0x00d7bae0
+// Start-up code: builds Havok's type description (hkClass) of hkCylinderShape.
 namespace f3m_00d7bae0 {
 struct InitObj_01167434 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38315,6 +40583,7 @@ void __cdecl FUN_00d7bae0()
 }
 
 // @f3 0x00d7bba0
+// Start-up code: builds Havok's type description (hkClass) of hkListShape.
 namespace f3m_00d7bba0 {
 struct InitObj_011674f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38331,6 +40600,7 @@ void __cdecl FUN_00d7bba0()
 }
 
 // @f3 0x00d7bc70
+// Start-up code: builds Havok's type description (hkClass) of hkMoppBvTreeShape.
 namespace f3m_00d7bc70 {
 struct InitObj_011675b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38347,6 +40617,7 @@ void __cdecl FUN_00d7bc70()
 }
 
 // @f3 0x00d7bcd0
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShape.
 namespace f3m_00d7bcd0 {
 struct InitObj_01167614 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38363,6 +40634,7 @@ void __cdecl FUN_00d7bcd0()
 }
 
 // @f3 0x00d7bdf0
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShape.
 namespace f3m_00d7bdf0 {
 struct InitObj_01167734 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38379,6 +40651,7 @@ void __cdecl FUN_00d7bdf0()
 }
 
 // @f3 0x00d7beb0
+// Start-up code: builds Havok's type description (hkClass) of hkStorageMeshShape.
 namespace f3m_00d7beb0 {
 struct InitObj_011677f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38395,6 +40668,7 @@ void __cdecl FUN_00d7beb0()
 }
 
 // @f3 0x00d7bee0
+// Start-up code: builds Havok's type description (hkClass) of hkTransformShape.
 namespace f3m_00d7bee0 {
 struct InitObj_01167824 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38411,6 +40685,7 @@ void __cdecl FUN_00d7bee0()
 }
 
 // @f3 0x00d7bf10
+// Start-up code: builds Havok's type description (hkClass) of hkTriangleShape.
 namespace f3m_00d7bf10 {
 struct InitObj_01167854 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38427,6 +40702,7 @@ void __cdecl FUN_00d7bf10()
 }
 
 // @f3 0x00d7bfa0
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldCollection.
 namespace f3m_00d7bfa0 {
 struct InitObj_011678e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38443,6 +40719,7 @@ void __cdecl FUN_00d7bfa0()
 }
 
 // @f3 0x00d7bfd0
+// Start-up code: builds Havok's type description (hkClass) of hkRigidAccumulator.
 namespace f3m_00d7bfd0 {
 struct InitObj_01167914 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38459,6 +40736,7 @@ void __cdecl FUN_00d7bfd0()
 }
 
 // @f3 0x00d7c130
+// Start-up code: builds Havok's type description (hkClass) of hkAction.
 namespace f3m_00d7c130 {
 struct InitObj_01167a64 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38475,6 +40753,7 @@ void __cdecl FUN_00d7c130()
 }
 
 // @f3 0x00d7d260
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleData.
 namespace f3m_00d7d260 {
 struct InitObj_01168b44 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38491,6 +40770,7 @@ void __cdecl FUN_00d7d260()
 }
 
 // @f3 0x00d7d2c0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstance.
 namespace f3m_00d7d2c0 {
 struct InitObj_01168ba4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38507,6 +40787,7 @@ void __cdecl FUN_00d7d2c0()
 }
 
 // @f3 0x00d7d470
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAnalogDriverInput.
 namespace f3m_00d7d470 {
 struct InitObj_01168d54 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38523,6 +40804,7 @@ void __cdecl FUN_00d7d470()
 }
 
 // @f3 0x00d7d530
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSteering.
 namespace f3m_00d7d530 {
 struct InitObj_01168e14 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38539,6 +40821,7 @@ void __cdecl FUN_00d7d530()
 }
 
 // @f3 0x00d7d590
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleSuspension.
 namespace f3m_00d7d590 {
 struct InitObj_01168e74 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38555,6 +40838,7 @@ void __cdecl FUN_00d7d590()
 }
 
 // @f3 0x00d7d5f0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspension.
 namespace f3m_00d7d5f0 {
 struct InitObj_01168ed4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38571,6 +40855,7 @@ void __cdecl FUN_00d7d5f0()
 }
 
 // @f3 0x00d7d650
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultTransmission.
 namespace f3m_00d7d650 {
 struct InitObj_01168f34 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38587,6 +40872,7 @@ void __cdecl FUN_00d7d650()
 }
 
 // @f3 0x00d7d6b0
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksWheel.
 namespace f3m_00d7d6b0 {
 struct InitObj_01168f94 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38603,6 +40889,7 @@ void __cdecl FUN_00d7d6b0()
 }
 
 // @f3 0x00d7d6e0
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksInfo.
 namespace f3m_00d7d6e0 {
 struct InitObj_01168fc4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38619,6 +40906,7 @@ void __cdecl FUN_00d7d6e0()
 }
 
 // @f3 0x00d7d740
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultVelocityDamper.
 namespace f3m_00d7d740 {
 struct InitObj_01169024 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38635,6 +40923,7 @@ void __cdecl FUN_00d7d740()
 }
 
 // @f3 0x00d7d770
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleWheelCollide.
 namespace f3m_00d7d770 {
 struct InitObj_01169054 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38651,6 +40940,7 @@ void __cdecl FUN_00d7d770()
 }
 
 // @f3 0x00d7d7a0
+// Start-up code: builds Havok's type description (hkClass) of hkRejectRayChassisListener.
 namespace f3m_00d7d7a0 {
 struct InitObj_01169084 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38667,6 +40957,7 @@ void __cdecl FUN_00d7d7a0()
 }
 
 // @f3 0x00d7d7d0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleRaycastWheelCollide.
 namespace f3m_00d7d7d0 {
 struct InitObj_011690b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38683,6 +40974,7 @@ void __cdecl FUN_00d7d7d0()
 }
 
 // @f3 0x00d7de30
+// Start-up code: builds Havok's type description (hkClass) of hkClassMember.
 namespace f3m_00d7de30 {
 struct InitObj_011693b0 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38714,6 +41006,7 @@ void __cdecl FUN_00d7de90()
 }
 
 // @f3 0x00d7df20
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSampledHeightFieldShapeClass''
 namespace f3m_00d7df20 {
 struct InitObj_01169464 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38746,6 +41039,7 @@ void __cdecl FUN_00d7dfe0()
 }
 
 // @f3 0x00d7e100
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeShapesSubpartClass''
 namespace f3m_00d7e100 {
 struct InitObj_011695b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38827,6 +41121,7 @@ void __cdecl FUN_00d7e360()
 }
 
 // @f3 0x00d6b190
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationBinding.
 namespace f3m_00d6b190 {
 struct InitObj_0115706c {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -38844,6 +41139,7 @@ void __cdecl FUN_00d6b190()
 }
 
 // @f3 0x00d6c4a0
+// Start-up code: builds Havok's type description (hkClass) of hkCylinderShape.
 namespace f3m_00d6c4a0 {
 struct InitObj_011582fc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38861,6 +41157,7 @@ void __cdecl FUN_00d6c4a0()
 }
 
 // @f3 0x00d6c600
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShape.
 namespace f3m_00d6c600 {
 struct InitObj_0115844c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38878,6 +41175,7 @@ void __cdecl FUN_00d6c600()
 }
 
 // @f3 0x00d6cb20
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintData.
 namespace f3m_00d6cb20 {
 struct InitObj_0115895c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38895,6 +41193,7 @@ void __cdecl FUN_00d6cb20()
 }
 
 // @f3 0x00d6cb90
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInstance.
 namespace f3m_00d6cb90 {
 struct InitObj_011589bc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38912,6 +41211,7 @@ void __cdecl FUN_00d6cb90()
 }
 
 // @f3 0x00d6cdb0
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPathConstraintData.
 namespace f3m_00d6cdb0 {
 struct InitObj_01158bcc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38929,6 +41229,7 @@ void __cdecl FUN_00d6cdb0()
 }
 
 // @f3 0x00d6d3b0
+// Start-up code: builds Havok's type description (hkClass) of hkEntity.
 namespace f3m_00d6d3b0 {
 struct InitObj_011591cc {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -38946,6 +41247,7 @@ void __cdecl FUN_00d6d3b0()
 }
 
 // @f3 0x00d6d870
+// Start-up code: builds Havok's type description (hkClass) of hkWorldObject.
 namespace f3m_00d6d870 {
 struct InitObj_0115964c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38963,6 +41265,7 @@ void __cdecl FUN_00d6d870()
 }
 
 // @f3 0x00d6da50
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintData.
 namespace f3m_00d6da50 {
 struct InitObj_0115982c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -38980,6 +41283,7 @@ void __cdecl FUN_00d6da50()
 }
 
 // @f3 0x00d6f970
+// Start-up code: builds Havok's type description (hkClass) of hkCylinderShape.
 namespace f3m_00d6f970 {
 struct InitObj_0115b6a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -38997,6 +41301,7 @@ void __cdecl FUN_00d6f970()
 }
 
 // @f3 0x00d6fad0
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShape.
 namespace f3m_00d6fad0 {
 struct InitObj_0115b7f4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -39014,6 +41319,7 @@ void __cdecl FUN_00d6fad0()
 }
 
 // @f3 0x00d70ef0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintData.
 namespace f3m_00d70ef0 {
 struct InitObj_0115cba4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -39031,6 +41337,7 @@ void __cdecl FUN_00d70ef0()
 }
 
 // @f3 0x00d72e10
+// Start-up code: builds Havok's type description (hkClass) of hkCylinderShape.
 namespace f3m_00d72e10 {
 struct InitObj_0115ea1c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -39048,6 +41355,7 @@ void __cdecl FUN_00d72e10()
 }
 
 // @f3 0x00d72f70
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShape.
 namespace f3m_00d72f70 {
 struct InitObj_0115eb6c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -39065,6 +41373,7 @@ void __cdecl FUN_00d72f70()
 }
 
 // @f3 0x00d73490
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintData.
 namespace f3m_00d73490 {
 struct InitObj_0115f07c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -39082,6 +41391,7 @@ void __cdecl FUN_00d73490()
 }
 
 // @f3 0x00d73680
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintData.
 namespace f3m_00d73680 {
 struct InitObj_0115f25c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -39099,6 +41409,7 @@ void __cdecl FUN_00d73680()
 }
 
 // @f3 0x00d73720
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPathConstraintData.
 namespace f3m_00d73720 {
 struct InitObj_0115f2ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -39116,6 +41427,7 @@ void __cdecl FUN_00d73720()
 }
 
 // @f3 0x00d73ea0
+// Start-up code: builds Havok's type description (hkClass) of hkMotion.
 namespace f3m_00d73ea0 {
 struct InitObj_0115fa6c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -39133,6 +41445,7 @@ void __cdecl FUN_00d73ea0()
 }
 
 // @f3 0x00d743f0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintData.
 namespace f3m_00d743f0 {
 struct InitObj_0115ff7c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -39150,6 +41463,7 @@ void __cdecl FUN_00d743f0()
 }
 
 // @f3 0x00d76280
+// Start-up code: builds Havok's type description (hkClass) of hkCylinderShape.
 namespace f3m_00d76280 {
 struct InitObj_01161d64 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -39167,6 +41481,7 @@ void __cdecl FUN_00d76280()
 }
 
 // @f3 0x00d763e0
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShape.
 namespace f3m_00d763e0 {
 struct InitObj_01161eb4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -39184,6 +41499,7 @@ void __cdecl FUN_00d763e0()
 }
 
 // @f3 0x00d764a0
+// Start-up code: builds Havok's type description (hkClass) of hkMultiSphereShape.
 namespace f3m_00d764a0 {
 struct InitObj_01161f74 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -39201,6 +41517,7 @@ void __cdecl FUN_00d764a0()
 }
 
 // @f3 0x00d76b80
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintData.
 namespace f3m_00d76b80 {
 struct InitObj_01162634 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -39218,6 +41535,7 @@ void __cdecl FUN_00d76b80()
 }
 
 // @f3 0x00d76c20
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPathConstraintData.
 namespace f3m_00d76c20 {
 struct InitObj_011626c4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -39235,6 +41553,7 @@ void __cdecl FUN_00d76c20()
 }
 
 // @f3 0x00d76f80
+// Start-up code: builds Havok's type description (hkClass) of hkEntity.
 namespace f3m_00d76f80 {
 struct InitObj_01162a24 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -39252,6 +41571,7 @@ void __cdecl FUN_00d76f80()
 }
 
 // @f3 0x00d77620
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintData.
 namespace f3m_00d77620 {
 struct InitObj_01163084 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -39269,6 +41589,7 @@ void __cdecl FUN_00d77620()
 }
 
 // @f3 0x00d79130
+// Start-up code: builds Havok's type description (hkClass) of hkMeshShape.
 namespace f3m_00d79130 {
 struct InitObj_01164b3c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -39303,6 +41624,7 @@ void __cdecl FUN_00d7e040()
 }
 
 // @f3 0x00d770d0
+// Start-up code: builds Havok's type description (hkClass) of hkMotion.
 namespace f3m_00d770d0 {
 struct hkClass_d770d0 {
     void FUN_009b08a0(const char* className, const void* parent, int objectSize, const void* interfaces,
@@ -39322,6 +41644,7 @@ void __cdecl FUN_00d770d0()
 }   // namespace f3m_00d770d0
 
 // @f3 0x00d73d50
+// Start-up code: builds Havok's type description (hkClass) of hkEntity.
 struct hkClass_d73d50 {
     void FUN_009b08a0(const char* className, const void* parent, int objectSize, const void* interfaces,
                       int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers,
@@ -39339,6 +41662,7 @@ void __cdecl FUN_00d73d50()
 }
 
 // @f3 0x00d73500
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInstance.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d73500 {
     void FUN_009b08a0(const char* name, const void* parent, int objectSize, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags);
@@ -39354,6 +41678,7 @@ void __cdecl FUN_00d73500()
 }
 
 // @f3 0x00d6ffc0
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintData.
 extern const F3ClassMetadata DAT_0115bcd4;
 extern char DAT_0115a804;
 extern const char DAT_00e55670[];
@@ -39370,6 +41695,7 @@ void __cdecl FUN_00d6ffc0()
 }   // namespace f3m_00d6ffc0
 
 // @f3 0x00d77440
+// Start-up code: builds Havok's type description (hkClass) of hkWorldObject.
 namespace f3m_00d77440 {
 struct hkClass_d77440 {
     void FUN_009b08a0(const char* className, const void* parent, int objectSize, const void* interfaces,
@@ -39389,6 +41715,7 @@ void __cdecl FUN_00d77440()
 }   // namespace f3m_00d77440
 
 // @f3 0x00d791f0
+// Start-up code: builds Havok's type description (hkClass) of hkMultiSphereShape.
 struct hkClass_d791f0 {
     void FUN_009b08a0(const char* className, const void* parent, int objectSize, const void* interfaces,
                       int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers,
@@ -39502,6 +41829,7 @@ void __cdecl FUN_00d7eed0()
 }
 
 // @f3 0x00d7ee40
+// Start-up code: builds Havok's type description (hkClass) of hkpSpatialRigidBodyDeactivator.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7ee40 {
     void FUN_009b08a0(const char* name, const void* parent, int objectSize, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags);
@@ -39566,6 +41894,7 @@ void __cdecl FUN_00d7ec90()
 }   // namespace f3m_00d7ec90
 
 // @f3 0x00d7ec00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCharacterProxyCinfoClass''
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7ec00 {
     void FUN_009b08a0(const char* name, const void* parent, int objectSize, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags);
@@ -39612,6 +41941,7 @@ void __cdecl FUN_00d7e9f0()
 }
 
 // @f3 0x00d7e880
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAgent1nSectorClass''
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7e880 {
     void FUN_009b08a0(const char* name, const void* parent, int objectSize, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags);
@@ -39626,6 +41956,7 @@ void __cdecl FUN_00d7e880()
 }
 
 // @f3 0x00d7e820
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinkedCollidableClass''
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7e820 {
     void FUN_009b08a0(const char* name, const void* parent, int objectSize, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags);
@@ -39641,6 +41972,7 @@ void __cdecl FUN_00d7e820()
 }
 
 // @f3 0x00d7e7f0
+// Start-up code: builds Havok's type description (hkClass) of hkpMoppCode.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7e7f0 {
     void FUN_009b08a0(const char* name, const void* parent, int objectSize, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags);
@@ -39656,6 +41988,7 @@ void __cdecl FUN_00d7e7f0()
 }
 
 // @f3 0x00d7e720
+// Start-up code: builds Havok's type description (hkClass) of hkpAction.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7e720 {
     void FUN_009b08a0(const char* name, const void* parent, int objectSize, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags);
@@ -39670,6 +42003,7 @@ void __cdecl FUN_00d7e720()
 }
 
 // @f3 0x00d7e0d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeTrianglesSubpartClass''
 namespace f3m_00d7e0d0 {
 struct InitObj_01169584 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -39721,6 +42055,7 @@ void __cdecl FUN_00d7e6f0()
 }
 
 // @f3 0x00d70cd0
+// Start-up code: builds Havok's type description (hkClass) of hkWorldCinfo.
 namespace f3m_00d70cd0 {
 struct InitObj_0115c994 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -39757,6 +42092,7 @@ void __cdecl FUN_00d7e170()
 }
 
 // @f3 0x00d7e640
+// Start-up code: builds Havok's type description (hkClass) of hkpEntity.
 namespace f3m_00d7e640 {
 struct InitObj_011698e4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -39775,6 +42111,7 @@ void __cdecl FUN_00d7e640()
 }
 
 // @f3 0x00d7d200
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransforms.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
 struct hkClass_d7d200 {
@@ -39790,6 +42127,7 @@ void __cdecl FUN_00d7d200()
 }
 
 // @f3 0x00d7d1a0
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarkerList.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
 struct hkClass_d7d1a0 {
@@ -39804,6 +42142,7 @@ void __cdecl FUN_00d7d1a0()
 }
 
 // @f3 0x00d7d170
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarker.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
 struct hkClass_d7d170 {
@@ -39819,6 +42158,7 @@ void __cdecl FUN_00d7d170()
 }
 
 // @f3 0x00d7d110
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollInstance.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
 struct hkClass_d7d110 {
@@ -39834,6 +42174,7 @@ void __cdecl FUN_00d7d110()
 }
 
 // @f3 0x00d7d0e0
+// Start-up code: builds Havok's type description (hkClass) of hkMouseSpringAction.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7d0e0 {
     void FUN_009b08a0(const char* name, const void* parent, int objectSize, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags);
@@ -39849,6 +42190,7 @@ void __cdecl FUN_00d7d0e0()
 }
 
 // @f3 0x00d7d050
+// Start-up code: builds Havok's type description (hkClass) of hkGroupCollisionFilter.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7d050 {
     void FUN_009b08a0(const char* name, const void* parent, int objectSize, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags);
@@ -39864,6 +42206,7 @@ void __cdecl FUN_00d7d050()
 }
 
 // @f3 0x00d7d020
+// Start-up code: builds Havok's type description (hkClass) of hkDisableEntityCollisionFilter.
 namespace f3m_00d7d020 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7d020 {
@@ -39881,6 +42224,7 @@ void __cdecl FUN_00d7d020()
 }   // namespace f3m_00d7d020
 
 // @f3 0x00d7cf90
+// Start-up code: builds Havok's type description (hkClass) of hkSpringAction.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
 struct hkClass_d7cf90 {
@@ -39896,6 +42240,7 @@ void __cdecl FUN_00d7cf90()
 }
 
 // @f3 0x00d7cf30
+// Start-up code: builds Havok's type description (hkClass) of hkMotorAction.
 namespace f3m_00d7cf30 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7cf30 {
@@ -39913,6 +42258,7 @@ void __cdecl FUN_00d7cf30()
 }   // namespace f3m_00d7cf30
 
 // @f3 0x00d7cf00
+// Start-up code: builds Havok's type description (hkClass) of hkDashpotAction.
 namespace f3m_00d7cf00 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
@@ -39930,6 +42276,7 @@ void __cdecl FUN_00d7cf00()
 }   // namespace f3m_00d7cf00
 
 // @f3 0x00d7ced0
+// Start-up code: builds Havok's type description (hkClass) of hkAngularDashpotAction.
 namespace f3m_00d7ced0 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7ced0 {
@@ -39947,6 +42294,7 @@ void __cdecl FUN_00d7ced0()
 }   // namespace f3m_00d7ced0
 
 // @f3 0x00d7cea0
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCode.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
 struct hkClass_d7cea0 {
@@ -39962,6 +42310,7 @@ void __cdecl FUN_00d7cea0()
 }
 
 // @f3 0x00d7cde0
+// Start-up code: builds Havok's type description (hkClass) of hkLinkedCollidable.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7cde0 {
     void FUN_009b08a0(const char* name, const void* parent, int objectSize, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags);
@@ -39977,6 +42326,7 @@ void __cdecl FUN_00d7cde0()
 }
 
 // @f3 0x00d7cdb0
+// Start-up code: builds Havok's type description (hkClass) of hkWorldMemoryWatchDog.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
 struct hkClass_d7cdb0 {
@@ -39992,6 +42342,7 @@ void __cdecl FUN_00d7cdb0()
 }
 
 // @f3 0x00d7cd80
+// Start-up code: builds Havok's type description (hkClass) of hkWorldObject.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
 struct hkClass_d7cd80 {
@@ -40008,6 +42359,7 @@ void __cdecl FUN_00d7cd80()
 }
 
 // @f3 0x00d7cd00
+// Start-up code: builds Havok's type description (hkClass) of hkPhysicsSystem.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
 struct hkClass_d7cd00 {
@@ -40022,6 +42374,7 @@ void __cdecl FUN_00d7cd00()
 }
 
 // @f3 0x00d7ccd0
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleShapePhantom.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7ccd0 {
     void FUN_009b08a0(const char* name, const void* parent, int objectSize, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags);
@@ -40037,6 +42390,7 @@ void __cdecl FUN_00d7ccd0()
 }
 
 // @f3 0x00d7cc40
+// Start-up code: builds Havok's type description (hkClass) of hkCachingShapePhantom.
 namespace f3m_00d7cc40 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7cc40 {
@@ -40054,6 +42408,7 @@ void __cdecl FUN_00d7cc40()
 }   // namespace f3m_00d7cc40
 
 // @f3 0x00d7cc10
+// Start-up code: builds Havok's type description (hkClass) of hkAabbPhantom.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7cc10 {
     void FUN_009b08a0(const char* name, const void* parent, int objectSize, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags);
@@ -40069,6 +42424,7 @@ void __cdecl FUN_00d7cc10()
 }
 
 // @f3 0x00d7cb50
+// Start-up code: builds Havok's type description (hkClass) of hkRigidMotion.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
 struct hkClass_d7cb50 {
@@ -40084,6 +42440,7 @@ void __cdecl FUN_00d7cb50()
 }
 
 // @f3 0x00d7cb20
+// Start-up code: builds Havok's type description (hkClass) of hkKeyframedRigidMotion.
 namespace f3m_00d7cb20 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7cb20 {
@@ -40101,6 +42458,7 @@ void __cdecl FUN_00d7cb20()
 }   // namespace f3m_00d7cb20
 
 // @f3 0x00d7ca00
+// Start-up code: builds Havok's type description (hkClass) of hkRigidBodyDeactivator.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7ca00 {
     void FUN_009b08a0(const char* name, const void* parent, int objectSize, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags);
@@ -40116,6 +42474,7 @@ void __cdecl FUN_00d7ca00()
 }
 
 // @f3 0x00d7c940
+// Start-up code: builds Havok's type description (hkClass) of hkEntity.
 namespace f3m_00d7c940 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
@@ -40133,6 +42492,7 @@ void __cdecl FUN_00d7c940()
 }   // namespace f3m_00d7c940
 
 // @f3 0x00d7c910
+// Start-up code: builds Havok's type description (hkClass) of hkMalleableConstraintData.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
 struct hkClass_d7c910 {
@@ -40148,6 +42508,7 @@ void __cdecl FUN_00d7c910()
 }
 
 // @f3 0x00d7c8b0
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintData.
 namespace f3m_00d7c8b0 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
@@ -40165,6 +42526,7 @@ void __cdecl FUN_00d7c8b0()
 }   // namespace f3m_00d7c8b0
 
 // @f3 0x00d7c880
+// Start-up code: builds Havok's type description (hkClass) of hkBreakableConstraintData.
 namespace f3m_00d7c880 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
@@ -40182,6 +42544,7 @@ void __cdecl FUN_00d7c880()
 }   // namespace f3m_00d7c880
 
 // @f3 0x00d7c850
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintData.
 namespace f3m_00d7c850 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
@@ -40199,6 +42562,7 @@ void __cdecl FUN_00d7c850()
 }   // namespace f3m_00d7c850
 
 // @f3 0x00d7c790
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintData.
 namespace f3m_00d7c790 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7c790 {
@@ -40216,6 +42580,7 @@ void __cdecl FUN_00d7c790()
 }   // namespace f3m_00d7c790
 
 // @f3 0x00d7c700
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintData.
 namespace f3m_00d7c700 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
@@ -40233,6 +42598,7 @@ void __cdecl FUN_00d7c700()
 }   // namespace f3m_00d7c700
 
 // @f3 0x00d7c670
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredRagdollConstraintData.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
 struct hkClass_d7c670 {
@@ -40248,6 +42614,7 @@ void __cdecl FUN_00d7c670()
 }
 
 // @f3 0x00d7c640
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredHingeConstraintData.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7c640 {
     void FUN_009b08a0(const char* name, const void* parent, int objectSize, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags);
@@ -40263,6 +42630,7 @@ void __cdecl FUN_00d7c640()
 }
 
 // @f3 0x00d6a640
+// Start-up code: builds Havok's type description (hkClass) of hkAngularDashpotAction.
 namespace f3m_00d6a640 {
 struct InitObj_01156544 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40279,6 +42647,7 @@ void __cdecl FUN_00d6a640()
 }
 
 // @f3 0x00d7c610
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPlaneConstraintData.
 namespace f3m_00d7c610 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
@@ -40296,6 +42665,7 @@ void __cdecl FUN_00d7c610()
 }   // namespace f3m_00d7c610
 
 // @f3 0x00d6d2f0
+// Start-up code: builds Havok's type description (hkClass) of hkPositionConstraintMotor.
 namespace f3m_00d6d2f0 {
 struct InitObj_0115910c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40312,6 +42682,7 @@ void __cdecl FUN_00d6d2f0()
 }
 
 // @f3 0x00d7c5e0
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPathConstraintData.
 namespace f3m_00d7c5e0 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
@@ -40330,6 +42701,7 @@ void __cdecl FUN_00d7c5e0()
 }   // namespace f3m_00d7c5e0
 
 // @f3 0x00d6dc60
+// Start-up code: builds Havok's type description (hkClass) of hkDisableEntityCollisionFilter.
 namespace f3m_00d6dc60 {
 struct InitObj_01159a3c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40346,6 +42718,7 @@ void __cdecl FUN_00d6dc60()
 }
 
 // @f3 0x00d7c570
+// Start-up code: builds Havok's type description (hkClass) of hkLinearParametricCurve.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
 struct hkClass_d7c570 {
@@ -40361,6 +42734,7 @@ void __cdecl FUN_00d7c570()
 }
 
 // @f3 0x00d6fc80
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShape.
 namespace f3m_00d6fc80 {
 struct InitObj_0115b9a4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40377,6 +42751,7 @@ void __cdecl FUN_00d6fc80()
 }
 
 // @f3 0x00d7c540
+// Start-up code: builds Havok's type description (hkClass) of hkVelocityMotor.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7c540 {
     void FUN_009b08a0(const char* name, const void* parent, int objectSize, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags);
@@ -40392,6 +42767,7 @@ void __cdecl FUN_00d7c540()
 }
 
 // @f3 0x00d70dd0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceStreamData.
 namespace f3m_00d70dd0 {
 struct InitObj_0115ca84 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40408,6 +42784,7 @@ void __cdecl FUN_00d70dd0()
 }
 
 // @f3 0x00d7c510
+// Start-up code: builds Havok's type description (hkClass) of hkStrongestMotor.
 namespace f3m_00d7c510 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7c510 {
@@ -40425,6 +42802,7 @@ void __cdecl FUN_00d7c510()
 }   // namespace f3m_00d7c510
 
 // @f3 0x00d71f20
+// Start-up code: builds Havok's type description (hkClass) of hkClass.
 namespace f3m_00d71f20 {
 struct InitObj_0115dbac {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40441,6 +42819,7 @@ void __cdecl FUN_00d71f20()
 }
 
 // @f3 0x00d7c4e0
+// Start-up code: builds Havok's type description (hkClass) of hkSpringDamperMotor.
 namespace f3m_00d7c4e0 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7c4e0 {
@@ -40458,6 +42837,7 @@ void __cdecl FUN_00d7c4e0()
 }   // namespace f3m_00d7c4e0
 
 // @f3 0x00d73530
+// Start-up code: builds Havok's type description (hkClass) of hkRelativeOrientationConstraintData.
 namespace f3m_00d73530 {
 struct InitObj_0115f10c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40474,6 +42854,7 @@ void __cdecl FUN_00d73530()
 }
 
 // @f3 0x00d7c4b0
+// Start-up code: builds Havok's type description (hkClass) of hkMotorController.
 namespace f3m_00d7c4b0 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
@@ -40491,6 +42872,7 @@ void __cdecl FUN_00d7c4b0()
 }   // namespace f3m_00d7c4b0
 
 // @f3 0x00d73780
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredHingeConstraintData.
 namespace f3m_00d73780 {
 struct InitObj_0115f34c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40507,6 +42889,7 @@ void __cdecl FUN_00d73780()
 }
 
 // @f3 0x00d7c480
+// Start-up code: builds Havok's type description (hkClass) of hkBlendingMotor.
 namespace f3m_00d7c480 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7c480 {
@@ -40524,6 +42907,7 @@ void __cdecl FUN_00d7c480()
 }   // namespace f3m_00d7c480
 
 // @f3 0x00d7c450
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintData.
 namespace f3m_00d7c450 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
@@ -40541,6 +42925,7 @@ void __cdecl FUN_00d7c450()
 }   // namespace f3m_00d7c450
 
 // @f3 0x00d748a0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleData.
 namespace f3m_00d748a0 {
 struct InitObj_0116042c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40557,6 +42942,7 @@ void __cdecl FUN_00d748a0()
 }
 
 // @f3 0x00d7c3c0
+// Start-up code: builds Havok's type description (hkClass) of hkHingeConstraintData.
 namespace f3m_00d7c3c0 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
@@ -40574,6 +42960,7 @@ void __cdecl FUN_00d7c3c0()
 }   // namespace f3m_00d7c3c0
 
 // @f3 0x00d76d10
+// Start-up code: builds Havok's type description (hkClass) of hkPrismaticConstraintData.
 namespace f3m_00d76d10 {
 struct InitObj_011627b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40590,6 +42977,7 @@ void __cdecl FUN_00d76d10()
 }
 
 // @f3 0x00d7c330
+// Start-up code: builds Havok's type description (hkClass) of hkBallAndSocketConstraintData.
 namespace f3m_00d7c330 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
@@ -40607,6 +42995,7 @@ void __cdecl FUN_00d7c330()
 }   // namespace f3m_00d7c330
 
 // @f3 0x00d7c300
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInstance.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
 struct hkClass_d7c300 {
@@ -40623,6 +43012,7 @@ void __cdecl FUN_00d7c300()
 }
 
 // @f3 0x00d7a030
+// Start-up code: builds Havok's type description (hkClass) of hkShapePhantom.
 namespace f3m_00d7a030 {
 struct InitObj_01165a0c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40639,6 +43029,7 @@ void __cdecl FUN_00d7a030()
 }
 
 // @f3 0x00d7c290
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintData.
 namespace f3m_00d7c290 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
@@ -40656,6 +43047,7 @@ void __cdecl FUN_00d7c290()
 }   // namespace f3m_00d7c290
 
 // @f3 0x00d7a430
+// Start-up code: builds Havok's type description (hkClass) of hkCharacterProxyCinfo.
 namespace f3m_00d7a430 {
 struct InitObj_01165dcc {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11);
@@ -40672,6 +43064,7 @@ void __cdecl FUN_00d7a430()
 }
 
 // @f3 0x00d7bf70
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldBvTreeShape.
 namespace f3m_00d7bf70 {
 struct InitObj_011678b4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40688,6 +43081,7 @@ void __cdecl FUN_00d7bf70()
 }
 
 // @f3 0x00d7c160
+// Start-up code: builds Havok's type description (hkClass) of hkArrayAction.
 namespace f3m_00d7c160 {
 struct InitObj_01167a94 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40704,6 +43098,7 @@ void __cdecl FUN_00d7c160()
 }
 
 // @f3 0x00d7bd00
+// Start-up code: builds Havok's type description (hkClass) of hkMultiSphereShape.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 // Globals the file already declares keep the file's own type and are converted at the call.
 struct hkClass_d7bd00 {
@@ -40720,6 +43115,7 @@ void __cdecl FUN_00d7bd00()
 }
 
 // @f3 0x00d7c190
+// Start-up code: builds Havok's type description (hkClass) of hkBinaryAction.
 namespace f3m_00d7c190 {
 struct InitObj_01167ac4 {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40736,6 +43132,7 @@ void __cdecl FUN_00d7c190()
 }
 
 // @f3 0x00d7a130
+// Start-up code: builds Havok's type description (hkClass) of hkWorldObject.
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d7a130 {
     void FUN_009b08a0(const char* name, const void* parent, int objectSize, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags);
@@ -40752,6 +43149,7 @@ void __cdecl FUN_00d7a130()
 }
 
 // @f3 0x00d7c200
+// Start-up code: builds Havok's type description (hkClass) of hkMaterial.
 namespace f3m_00d7c200 {
 struct InitObj_01167b24 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40768,6 +43166,7 @@ void __cdecl FUN_00d7c200()
 }
 
 // @f3 0x00d79e20
+// Start-up code: builds Havok's type description (hkClass) of hkMotion.
 namespace f3m_00d79e20 {
 // Registers the description of one Havok class (hkClass constructor called on a global object).
 struct hkClass_d79e20 {
@@ -40786,6 +43185,7 @@ void __cdecl FUN_00d79e20()
 }   // namespace f3m_00d79e20
 
 // @f3 0x00d78fd0
+// Start-up code: builds Havok's type description (hkClass) of hkCylinderShape.
 namespace f3m_00d78fd0 {
 struct InitObj_011649ec {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40803,6 +43203,7 @@ void __cdecl FUN_00d78fd0()
 }
 
 // @f3 0x00d79780
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintInstance.
 namespace f3m_00d79780 {
 struct InitObj_0116516c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40820,6 +43221,7 @@ void __cdecl FUN_00d79780()
 }
 
 // @f3 0x00d79970
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPathConstraintData.
 namespace f3m_00d79970 {
 struct InitObj_0116534c {
     void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11);
@@ -40837,6 +43239,7 @@ void __cdecl FUN_00d79970()
 }
 
 // @f3 0x00d78af0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollInstance.
 namespace f3m_00d78af0 {
 struct InitObj_0116450c {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, int e, int f, const void* g, int h, int i, int j, int k);
@@ -40852,6 +43255,7 @@ void __cdecl FUN_00d78af0()
 }
 
 // @f3 0x00d71250
+// Start-up code: builds Havok's type description (hkClass) of hkMouseSpringAction.
 // FUN_00d71250 — generated by tools/registrar_gen.py
 namespace f3m_00d71250 {
 struct Obj_0115cf04 {
@@ -40870,6 +43274,7 @@ void __cdecl FUN_00d71250() {
 }
 
 // @f3 0x00d7d4d0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultEngine.
 // FUN_00d7d4d0 — generated by tools/registrar_gen.py
 namespace f3m_00d7d4d0 {
 struct Obj_01168db4 {
@@ -40888,6 +43293,7 @@ void __cdecl FUN_00d7d4d0() {
 }
 
 // @f3 0x00d70d10
+// Start-up code: builds Havok's type description (hkClass) of hkWorldObject.
 // FUN_00d70d10 — generated by tools/registrar_gen.py
 namespace f3m_00d70d10 {
 struct Obj_0115c9c4 {
@@ -40907,6 +43313,7 @@ void __cdecl FUN_00d70d10() {
 }
 
 // @f3 0x00d74b10
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultEngine.
 // FUN_00d74b10 — generated by tools/registrar_gen.py
 namespace f3m_00d74b10 {
 struct Obj_0116069c {
@@ -40925,6 +43332,7 @@ void __cdecl FUN_00d74b10() {
 }
 
 // @f3 0x00d73400
+// Start-up code: builds Havok's type description (hkClass) of hkMaterial.
 // FUN_00d73400 — generated by tools/registrar_gen.py
 namespace f3m_00d73400 {
 struct Obj_0115efec {
@@ -40943,6 +43351,7 @@ void __cdecl FUN_00d73400() {
 }
 
 // @f3 0x00d7a370
+// Start-up code: builds Havok's type description (hkClass) of hkDashpotAction.
 // FUN_00d7a370 — generated by tools/registrar_gen.py
 namespace f3m_00d7a370 {
 struct Obj_01165d0c {
@@ -40961,6 +43370,7 @@ void __cdecl FUN_00d7a370() {
 }
 
 // @f3 0x00d68af0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollInstance.
 // FUN_00d68af0 — generated by tools/registrar_gen.py
 namespace f3m_00d68af0 {
 struct Obj_01154a74 {
@@ -40979,6 +43389,7 @@ void __cdecl FUN_00d68af0() {
 }
 
 // @f3 0x00d713a0
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransformsDisplayTransformPair.
 // Uninitialized extern instance - mov ecx, offset instruction matches assembly
 extern F3Registrar_9b08a0_d70da0 DAT_0115d054;
 
@@ -41004,6 +43415,7 @@ void __cdecl FUN_00d713a0() {
 }
 
 // @f3 0x00d76800
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleFrictionStatusAxisStatus.
 namespace f3_00d76800 {
 struct Obj_011622d4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41017,6 +43429,7 @@ void __cdecl FUN_00d76800() {
 }
 
 // @f3 0x00d60280
+// Start-up code: builds Havok's type description (hkClass) of hkbBinaryBlenderGenerator.
 namespace f3_00d60280 {
 struct Obj_0114c614 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41031,6 +43444,7 @@ void __cdecl FUN_00d60280() {
 }
 
 // @f3 0x00d614b0
+// Start-up code: builds Havok's type description (hkClass) of hkCollidable.
 namespace f3_00d614b0 {
 struct Obj_0114d754 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41045,6 +43459,7 @@ void __cdecl FUN_00d614b0() {
 }
 
 // @f3 0x00d692e0
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShape.
 namespace f3_00d692e0 {
 struct Obj_01155254 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41059,6 +43474,7 @@ void __cdecl FUN_00d692e0() {
 }
 
 // @f3 0x00d69580
+// Start-up code: builds Havok's type description (hkClass) of hkUnaryAction.
 namespace f3_00d69580 {
 struct Obj_011554f4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41073,6 +43489,7 @@ void __cdecl FUN_00d69580() {
 }
 
 // @f3 0x00d6a240
+// Start-up code: builds Havok's type description (hkClass) of hkPhantom.
 namespace f3_00d6a240 {
 struct Obj_01156184 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41087,6 +43504,7 @@ void __cdecl FUN_00d6a240() {
 }
 
 // @f3 0x00d6c350
+// Start-up code: builds Havok's type description (hkClass) of hkConvexShape.
 namespace f3_00d6c350 {
 struct Obj_011581ac {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41101,6 +43519,7 @@ void __cdecl FUN_00d6c350() {
 }
 
 // @f3 0x00d6d8a0
+// Start-up code: builds Havok's type description (hkClass) of hkWorldMemoryWatchDog.
 namespace f3_00d6d8a0 {
 struct Obj_0115967c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41115,6 +43534,7 @@ void __cdecl FUN_00d6d8a0() {
 }
 
 // @f3 0x00d71370
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarkerList.
 namespace f3_00d71370 {
 struct Obj_0115d024 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41129,6 +43549,7 @@ void __cdecl FUN_00d71370() {
 }
 
 // @f3 0x00d714f0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAerodynamics.
 namespace f3_00d714f0 {
 struct Obj_0115d1a4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41143,6 +43564,7 @@ void __cdecl FUN_00d714f0() {
 }
 
 // @f3 0x00d716a0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultEngine.
 namespace f3_00d716a0 {
 struct Obj_0115d354 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41157,6 +43579,7 @@ void __cdecl FUN_00d716a0() {
 }
 
 // @f3 0x00d718e0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultTransmission.
 namespace f3_00d718e0 {
 struct Obj_0115d594 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41171,6 +43594,7 @@ void __cdecl FUN_00d718e0() {
 }
 
 // @f3 0x00d71880
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultSuspension.
 namespace f3_00d71880 {
 struct Obj_0115d534 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41185,6 +43609,7 @@ void __cdecl FUN_00d71880() {
 }
 
 // @f3 0x00d71a00
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleWheelCollide.
 namespace f3_00d71a00 {
 struct Obj_0115d6b4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41199,6 +43624,7 @@ void __cdecl FUN_00d71a00() {
 }
 
 // @f3 0x00d71c20
+// Start-up code: builds Havok's type description (hkClass) of hkInterleavedSkeletalAnimation.
 namespace f3_00d71c20 {
 struct Obj_0115d8ac {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41213,6 +43639,7 @@ void __cdecl FUN_00d71c20() {
 }
 
 // @f3 0x00d71ef0
+// Start-up code: builds Havok's type description (hkClass) of hkReferencedObject.
 namespace f3_00d71ef0 {
 struct Obj_0115db7c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41227,6 +43654,7 @@ void __cdecl FUN_00d71ef0() {
 }
 
 // @f3 0x00d71fc0
+// Start-up code: builds Havok's type description (hkClass) of hkClassMember.
 namespace f3_00d71fc0 {
 struct Obj_0115dc3c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41241,6 +43669,7 @@ void __cdecl FUN_00d71fc0() {
 }
 
 // @f3 0x00d729f0
+// Start-up code: builds Havok's type description (hkClass) of hkTypedBroadPhaseHandle.
 namespace f3_00d729f0 {
 struct Obj_0115e5fc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41255,6 +43684,7 @@ void __cdecl FUN_00d729f0() {
 }
 
 // @f3 0x00d724f0
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterial.
 namespace f3_00d724f0 {
 struct Obj_0115e11c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41269,6 +43699,7 @@ void __cdecl FUN_00d724f0() {
 }
 
 // @f3 0x00d72d50
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTransformShape.
 namespace f3_00d72d50 {
 struct Obj_0115e95c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41283,6 +43714,7 @@ void __cdecl FUN_00d72d50() {
 }
 
 // @f3 0x00d72c00
+// Start-up code: builds Havok's type description (hkClass) of hkBvShape.
 namespace f3_00d72c00 {
 struct Obj_0115e80c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41297,6 +43729,7 @@ void __cdecl FUN_00d72c00() {
 }
 
 // @f3 0x00d72cc0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexShape.
 namespace f3_00d72cc0 {
 struct Obj_0115e8cc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41311,6 +43744,7 @@ void __cdecl FUN_00d72cc0() {
 }
 
 // @f3 0x00d730c0
+// Start-up code: builds Havok's type description (hkClass) of hkSampledHeightFieldShape.
 namespace f3_00d730c0 {
 struct Obj_0115ecbc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41325,6 +43759,7 @@ void __cdecl FUN_00d730c0() {
 }
 
 // @f3 0x00d73270
+// Start-up code: builds Havok's type description (hkClass) of hkTriangleShape.
 namespace f3_00d73270 {
 struct Obj_0115ee6c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41339,6 +43774,7 @@ void __cdecl FUN_00d73270() {
 }
 
 // @f3 0x00d73120
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShape.
 namespace f3_00d73120 {
 struct Obj_0115ed1c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41353,6 +43789,7 @@ void __cdecl FUN_00d73120() {
 }
 
 // @f3 0x00d73330
+// Start-up code: builds Havok's type description (hkClass) of hkAction.
 namespace f3_00d73330 {
 struct Obj_0115ef2c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41367,6 +43804,7 @@ void __cdecl FUN_00d73330() {
 }
 
 // @f3 0x00d73750
+// Start-up code: builds Havok's type description (hkClass) of hkPointToPlaneConstraintData.
 namespace f3_00d73750 {
 struct Obj_0115f31c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41381,6 +43819,7 @@ void __cdecl FUN_00d73750() {
 }
 
 // @f3 0x00d738d0
+// Start-up code: builds Havok's type description (hkClass) of hkWheelConstraintData.
 namespace f3_00d738d0 {
 struct Obj_0115f49c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41395,6 +43834,7 @@ void __cdecl FUN_00d738d0() {
 }
 
 // @f3 0x00d73ae0
+// Start-up code: builds Havok's type description (hkClass) of hkHingeLimitsData.
 namespace f3_00d73ae0 {
 struct Obj_0115f6ac {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41409,6 +43849,7 @@ void __cdecl FUN_00d73ae0() {
 }
 
 // @f3 0x00d73c90
+// Start-up code: builds Havok's type description (hkClass) of hkPositionConstraintMotor.
 namespace f3_00d73c90 {
 struct Obj_0115f85c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41423,6 +43864,7 @@ void __cdecl FUN_00d73c90() {
 }
 
 // @f3 0x00d73b40
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredChainData.
 namespace f3_00d73b40 {
 struct Obj_0115f70c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41437,6 +43879,7 @@ void __cdecl FUN_00d73b40() {
 }
 
 // @f3 0x00d6cd10
+// Start-up code: builds Havok's type description (hkClass) of hkLimitedHingeConstraintData.
 // FUN_00d6cd10 — generated by tools/registrar_gen.py
 namespace f3m_00d6cd10 {
 struct Obj_01158b3c {
@@ -41456,6 +43899,7 @@ void __cdecl FUN_00d6cd10() {
 }
 
 // @f3 0x00d73d20
+// Start-up code: builds Havok's type description (hkClass) of hkPulleyConstraintData.
 namespace f3_00d73d20 {
 struct Obj_0115f8ec {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41470,6 +43914,7 @@ void __cdecl FUN_00d73d20() {
 }
 
 // @f3 0x00d74050
+// Start-up code: builds Havok's type description (hkClass) of hkAabbPhantom.
 namespace f3_00d74050 {
 struct Obj_0115fc1c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41484,6 +43929,7 @@ void __cdecl FUN_00d74050() {
 }
 
 // @f3 0x00d74140
+// Start-up code: builds Havok's type description (hkClass) of hkMultiThreadLock.
 namespace f3_00d74140 {
 struct Obj_0115fd0c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41498,6 +43944,7 @@ void __cdecl FUN_00d74140() {
 }
 
 // @f3 0x00d74240
+// Start-up code: builds Havok's type description (hkClass) of hkWorldMemoryWatchDog.
 namespace f3_00d74240 {
 struct Obj_0115fdcc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41512,6 +43959,7 @@ void __cdecl FUN_00d74240() {
 }
 
 // @f3 0x00d74480
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollLimitsData.
 namespace f3_00d74480 {
 struct Obj_0116000c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41526,6 +43974,7 @@ void __cdecl FUN_00d74480() {
 }
 
 // @f3 0x00d74540
+// Start-up code: builds Havok's type description (hkClass) of hkReorientAction.
 namespace f3_00d74540 {
 struct Obj_011600cc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41540,6 +43989,7 @@ void __cdecl FUN_00d74540() {
 }
 
 // @f3 0x00d74630
+// Start-up code: builds Havok's type description (hkClass) of hkGroupCollisionFilter.
 namespace f3_00d74630 {
 struct Obj_011601bc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41554,6 +44004,7 @@ void __cdecl FUN_00d74630() {
 }
 
 // @f3 0x00d74840
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayRbTransforms.
 namespace f3_00d74840 {
 struct Obj_011603cc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41568,6 +44019,7 @@ void __cdecl FUN_00d74840() {
 }
 
 // @f3 0x00d749f0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultBrake.
 namespace f3_00d749f0 {
 struct Obj_0116057c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41582,6 +44034,7 @@ void __cdecl FUN_00d749f0() {
 }
 
 // @f3 0x00d74ab0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultAnalogDriverInput.
 namespace f3_00d74ab0 {
 struct Obj_0116063c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41596,6 +44049,7 @@ void __cdecl FUN_00d74ab0() {
 }
 
 // @f3 0x00d74d50
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultTransmission.
 namespace f3_00d74d50 {
 struct Obj_011608dc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41610,6 +44064,7 @@ void __cdecl FUN_00d74d50() {
 }
 
 // @f3 0x00d74db0
+// Start-up code: builds Havok's type description (hkClass) of hkTyremarksWheel.
 namespace f3_00d74db0 {
 struct Obj_0116093c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41624,6 +44079,7 @@ void __cdecl FUN_00d74db0() {
 }
 
 // @f3 0x00d74f70
+// Start-up code: builds Havok's type description (hkClass) of hkAnimationBinding.
 namespace f3_00d74f70 {
 struct Obj_01160ad4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41638,6 +44094,7 @@ void __cdecl FUN_00d74f70() {
 }
 
 // @f3 0x00d75360
+// Start-up code: builds Havok's type description (hkClass) of hkReferencedObject.
 namespace f3_00d75360 {
 struct Obj_01160ec4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41652,6 +44109,7 @@ void __cdecl FUN_00d75360() {
 }
 
 // @f3 0x00d75560
+// Start-up code: builds Havok's type description (hkClass) of hkContactPointMaterial.
 namespace f3_00d75560 {
 struct Obj_011610a4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41666,6 +44124,7 @@ void __cdecl FUN_00d75560() {
 }
 
 // @f3 0x00d759a0
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterialEffect.
 namespace f3_00d759a0 {
 struct Obj_01161494 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41680,6 +44139,7 @@ void __cdecl FUN_00d759a0() {
 }
 
 // @f3 0x00d75f50
+// Start-up code: builds Havok's type description (hkClass) of hkCollisionFilterList.
 namespace f3_00d75f50 {
 struct Obj_01161a34 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41694,6 +44154,7 @@ void __cdecl FUN_00d75f50() {
 }
 
 // @f3 0x00d75da0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollInstance.
 namespace f3_00d75da0 {
 struct Obj_01161884 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41708,6 +44169,7 @@ void __cdecl FUN_00d75da0() {
 }
 
 // @f3 0x00d76040
+// Start-up code: builds Havok's type description (hkClass) of hkBoxShape.
 namespace f3_00d76040 {
 struct Obj_01161b24 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41722,6 +44184,7 @@ void __cdecl FUN_00d76040() {
 }
 
 // @f3 0x00d761c0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexTransformShape.
 namespace f3_00d761c0 {
 struct Obj_01161ca4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41736,6 +44199,7 @@ void __cdecl FUN_00d761c0() {
 }
 
 // @f3 0x00d76410
+// Start-up code: builds Havok's type description (hkClass) of hkMoppBvTreeShape.
 namespace f3_00d76410 {
 struct Obj_01161ee4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41750,6 +44214,7 @@ void __cdecl FUN_00d76410() {
 }
 
 // @f3 0x00d766e0
+// Start-up code: builds Havok's type description (hkClass) of hkTriangleShape.
 namespace f3_00d766e0 {
 struct Obj_011621b4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41764,6 +44229,7 @@ void __cdecl FUN_00d766e0() {
 }
 
 // @f3 0x00d76890
+// Start-up code: builds Havok's type description (hkClass) of hkArrayAction.
 namespace f3_00d76890 {
 struct Obj_01162364 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41778,6 +44244,7 @@ void __cdecl FUN_00d76890() {
 }
 
 // @f3 0x00d76740
+// Start-up code: builds Havok's type description (hkClass) of hkTriSampledHeightFieldBvTreeShape.
 namespace f3_00d76740 {
 struct Obj_01162214 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41792,6 +44259,7 @@ void __cdecl FUN_00d76740() {
 }
 
 // @f3 0x00d768f0
+// Start-up code: builds Havok's type description (hkClass) of hkUnaryAction.
 namespace f3_00d768f0 {
 struct Obj_011623c4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41806,6 +44274,7 @@ void __cdecl FUN_00d768f0() {
 }
 
 // @f3 0x00d76c80
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredHingeConstraintData.
 namespace f3_00d76c80 {
 struct Obj_01162724 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41820,6 +44289,7 @@ void __cdecl FUN_00d76c80() {
 }
 
 // @f3 0x00d76e30
+// Start-up code: builds Havok's type description (hkClass) of hkGenericConstraintData.
 namespace f3_00d76e30 {
 struct Obj_011628d4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41834,6 +44304,7 @@ void __cdecl FUN_00d76e30() {
 }
 
 // @f3 0x00d77100
+// Start-up code: builds Havok's type description (hkClass) of hkBoxMotion.
 namespace f3_00d77100 {
 struct Obj_01162ba4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41848,6 +44319,7 @@ void __cdecl FUN_00d77100() {
 }
 
 // @f3 0x00d666e0
+// Start-up code: builds Havok's type description (hkClass) of hkBallSocketChainData.
 namespace f3m_00d666e0 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d,
@@ -41868,6 +44340,7 @@ void __cdecl FUN_00d666e0()
 }
 
 // @f3 0x00d772b0
+// Start-up code: builds Havok's type description (hkClass) of hkCachingShapePhantom.
 namespace f3_00d772b0 {
 struct Obj_01162d54 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41882,6 +44355,7 @@ void __cdecl FUN_00d772b0() {
 }
 
 // @f3 0x00d77160
+// Start-up code: builds Havok's type description (hkClass) of hkKeyframedRigidMotion.
 namespace f3_00d77160 {
 struct Obj_01162c04 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41896,6 +44370,7 @@ void __cdecl FUN_00d77160() {
 }
 
 // @f3 0x00d776e0
+// Start-up code: builds Havok's type description (hkClass) of hkReorientAction.
 namespace f3_00d776e0 {
 struct Obj_01163144 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41910,6 +44385,7 @@ void __cdecl FUN_00d776e0() {
 }
 
 // @f3 0x00d77560
+// Start-up code: builds Havok's type description (hkClass) of hkMoppCode.
 namespace f3_00d77560 {
 struct Obj_01162fc4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41924,6 +44400,7 @@ void __cdecl FUN_00d77560() {
 }
 
 // @f3 0x00d776b0
+// Start-up code: builds Havok's type description (hkClass) of hkMotorAction.
 namespace f3_00d776b0 {
 struct Obj_01163114 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41938,6 +44415,7 @@ void __cdecl FUN_00d776b0() {
 }
 
 // @f3 0x00d77950
+// Start-up code: builds Havok's type description (hkClass) of hkSerializedDisplayMarker.
 namespace f3_00d77950 {
 struct Obj_011633b4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41952,6 +44430,7 @@ void __cdecl FUN_00d77950() {
 }
 
 // @f3 0x00d77aa0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleInstance.
 namespace f3_00d77aa0 {
 struct Obj_01163504 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41966,6 +44445,7 @@ void __cdecl FUN_00d77aa0() {
 }
 
 // @f3 0x00d77a40
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleData.
 namespace f3_00d77a40 {
 struct Obj_011634a4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41980,6 +44460,7 @@ void __cdecl FUN_00d77a40() {
 }
 
 // @f3 0x00d77cb0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultEngine.
 namespace f3_00d77cb0 {
 struct Obj_01163714 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -41994,6 +44475,7 @@ void __cdecl FUN_00d77cb0() {
 }
 
 // @f3 0x00d77f50
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleWheelCollide.
 namespace f3_00d77f50 {
 struct Obj_011639b4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -42008,6 +44490,7 @@ void __cdecl FUN_00d77f50() {
 }
 
 // @f3 0x00d78340
+// Start-up code: builds Havok's type description (hkClass) of hkDefaultAnimatedReferenceFrame.
 namespace f3_00d78340 {
 struct Obj_01163d8c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -42022,6 +44505,7 @@ void __cdecl FUN_00d78340() {
 }
 
 // @f3 0x00d78500
+// Start-up code: builds Havok's type description (hkClass) of hkClassMember.
 namespace f3_00d78500 {
 struct Obj_01163f3c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -42036,6 +44520,7 @@ void __cdecl FUN_00d78500() {
 }
 
 // @f3 0x00d67020
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredRagdollConstraintData.
 namespace f3m_00d67020 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
@@ -42054,6 +44539,7 @@ void __cdecl FUN_00d67020()
 }
 
 // @f3 0x00d78b50
+// Start-up code: builds Havok's type description (hkClass) of hkCollidable.
 namespace f3_00d78b50 {
 struct Obj_0116456c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -42068,6 +44554,7 @@ void __cdecl FUN_00d78b50() {
 }
 
 // @f3 0x00d78dc0
+// Start-up code: builds Havok's type description (hkClass) of hkBvShape.
 namespace f3_00d78dc0 {
 struct Obj_011647dc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -42082,6 +44569,7 @@ void __cdecl FUN_00d78dc0() {
 }
 
 // @f3 0x00d78e80
+// Start-up code: builds Havok's type description (hkClass) of hkConvexShape.
 namespace f3_00d78e80 {
 struct Obj_0116489c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -42096,6 +44584,7 @@ void __cdecl FUN_00d78e80() {
 }
 
 // @f3 0x00d78df0
+// Start-up code: builds Havok's type description (hkClass) of hkBvTreeShape.
 namespace f3_00d78df0 {
 struct Obj_0116480c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -42110,6 +44599,7 @@ void __cdecl FUN_00d78df0() {
 }
 
 // @f3 0x00d78ee0
+// Start-up code: builds Havok's type description (hkClass) of hkConvexPieceMeshShape.
 namespace f3_00d78ee0 {
 struct Obj_011648fc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -42124,6 +44614,7 @@ void __cdecl FUN_00d78ee0() {
 }
 
 // @f3 0x00d792e0
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShape.
 namespace f3_00d792e0 {
 struct Obj_01164cec {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -42138,6 +44629,7 @@ void __cdecl FUN_00d792e0() {
 }
 
 // @f3 0x00d79430
+// Start-up code: builds Havok's type description (hkClass) of hkTriangleShape.
 namespace f3_00d79430 {
 struct Obj_01164e3c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -42152,6 +44644,7 @@ void __cdecl FUN_00d79430() {
 }
 
 // @f3 0x00d79710
+// Start-up code: builds Havok's type description (hkClass) of hkConstraintData.
 namespace f3_00d79710 {
 struct Obj_0116510c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -42166,6 +44659,7 @@ void __cdecl FUN_00d79710() {
 }
 
 // @f3 0x00d79900
+// Start-up code: builds Havok's type description (hkClass) of hkLinearParametricCurve.
 namespace f3_00d79900 {
 struct Obj_011652ec {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -42180,6 +44674,7 @@ void __cdecl FUN_00d79900() {
 }
 
 // @f3 0x00d797b0
+// Start-up code: builds Havok's type description (hkClass) of hkBallAndSocketConstraintData.
 namespace f3_00d797b0 {
 struct Obj_0116519c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -42194,6 +44689,7 @@ void __cdecl FUN_00d797b0() {
 }
 
 // @f3 0x00d799d0
+// Start-up code: builds Havok's type description (hkClass) of hkPoweredHingeConstraintData.
 namespace f3_00d799d0 {
 struct Obj_011653ac {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -42208,6 +44704,7 @@ void __cdecl FUN_00d799d0() {
 }
 
 // @f3 0x00d6a760
+// Start-up code: builds Havok's type description (hkClass) of hkConstrainedSystemFilter.
 namespace f3m_00d6a760 {
 struct hkClassRegistry {
     void FUN_009b08a0(int arg1, const void* arg2, int arg3, int arg4, int arg5, int arg6, int arg7, const void* arg8, int arg9, int arg10, int arg11, int arg12);
@@ -42224,6 +44721,7 @@ void __cdecl FUN_00d6a760()
 }
 
 // @f3 0x00d7cc70
+// Start-up code: builds Havok's type description (hkClass) of hkPhantom.
 // FUN_00d7cc70 — generated by tools/registrar_gen.py
 namespace f3m_00d7cc70 {
 struct Obj_01168574 {
@@ -42242,6 +44740,7 @@ void __cdecl FUN_00d7cc70() {
 }
 
 // @f3 0x00d7cac0
+// Start-up code: builds Havok's type description (hkClass) of hkBoxMotion.
 // FUN_00d7cac0 — generated by tools/registrar_gen.py
 namespace f3m_00d7cac0 {
 struct Obj_011683c4 {
@@ -42260,6 +44759,7 @@ void __cdecl FUN_00d7cac0() {
 }
 
 // @f3 0x00d79fd0
+// Start-up code: builds Havok's type description (hkClass) of hkCachingShapePhantom.
 namespace f3m_00d79fd0 {
 struct Registry { void FUN_009b08a0(const char* name, const void* parent, int size, const void* interfaces, int numInterfaces, const void* enums, int numEnums, const void* members, int numMembers, const void* defaults, const void* attributes, int flags); };
 extern Registry DAT_011659ac;
@@ -42270,6 +44770,7 @@ void __cdecl FUN_00d79fd0()
 }
 
 // @f3 0x00d6eb80
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamStringMap.
 struct Registry_d6eb80 {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e,
                       int f, const void* g, int h, int i, int j, int k);
@@ -42283,6 +44784,7 @@ void __cdecl FUN_00d6eb80()
 }
 
 // @f3 0x00d64320
+// Start-up code: builds Havok's type description (hkClass) of hkSkeleton.
 namespace f3m_00d64320 {
 struct ClassReg
 {
@@ -42297,6 +44799,7 @@ void __cdecl FUN_00d64320()
 }
 
 // @f3 0x00d64640
+// Start-up code: builds Havok's type description (hkClass) of hkbModifier.
 namespace f3m_00d64640 {
 struct ClassReg
 {
@@ -42311,6 +44814,7 @@ void __cdecl FUN_00d64640()
 }
 
 // @f3 0x00d64990
+// Start-up code: builds Havok's type description (hkClass) of hkbStateMachineStateInfo.
 namespace f3m_00d64990 {
 struct ClassReg
 {
@@ -42325,6 +44829,7 @@ void __cdecl FUN_00d64990()
 }
 
 // @f3 0x00d64ff0
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedStringStringType.
 namespace f3m_00d64ff0 {
 struct ClassReg
 {
@@ -42339,6 +44844,7 @@ void __cdecl FUN_00d64ff0()
 }
 
 // @f3 0x00d65020
+// Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedString.
 namespace f3m_00d65020 {
 struct ClassReg
 {
@@ -42353,6 +44859,7 @@ void __cdecl FUN_00d65020()
 }
 
 // @f3 0x00d65320
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexBuffer.
 namespace f3m_00d65320 {
 struct ClassReg
 {
@@ -42367,6 +44874,7 @@ void __cdecl FUN_00d65320()
 }
 
 // @f3 0x00d65350
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexFormat.
 namespace f3m_00d65350 {
 struct ClassReg
 {
@@ -42381,6 +44889,7 @@ void __cdecl FUN_00d65350()
 }
 
 // @f3 0x00d65620
+// Start-up code: builds Havok's type description (hkClass) of hkCdBody.
 namespace f3m_00d65620 {
 struct ClassReg
 {
@@ -42395,6 +44904,7 @@ void __cdecl FUN_00d65620()
 }
 
 // @f3 0x00d65c20
+// Start-up code: builds Havok's type description (hkClass) of hkMeshMaterial.
 namespace f3m_00d65c20 {
 struct ClassReg
 {
@@ -42409,6 +44919,7 @@ void __cdecl FUN_00d65c20()
 }
 
 // @f3 0x00d677a0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInput.
 namespace f3m_00d677a0 {
 struct ClassReg
 {
@@ -42423,6 +44934,7 @@ void __cdecl FUN_00d677a0()
 }
 
 // @f3 0x00d6b1f0
+// Start-up code: builds Havok's type description (hkClass) of hkAnnotationTrack.
 namespace f3m_00d6b1f0 {
 struct ClassReg
 {
@@ -42437,6 +44949,7 @@ void __cdecl FUN_00d6b1f0()
 }
 
 // @f3 0x00d6b4f0
+// Start-up code: builds Havok's type description (hkClass) of hkBoneAttachment.
 namespace f3m_00d6b4f0 {
 struct ClassReg
 {
@@ -42451,6 +44964,7 @@ void __cdecl FUN_00d6b4f0()
 }
 
 // @f3 0x00d6b520
+// Start-up code: builds Havok's type description (hkClass) of hkSkeleton.
 namespace f3m_00d6b520 {
 struct ClassReg
 {
@@ -42465,6 +44979,7 @@ void __cdecl FUN_00d6b520()
 }
 
 // @f3 0x00d6b810
+// Start-up code: builds Havok's type description (hkClass) of hkSweptTransform.
 namespace f3m_00d6b810 {
 struct ClassReg
 {
@@ -42479,6 +44994,7 @@ void __cdecl FUN_00d6b810()
 }
 
 // @f3 0x00d6bb50
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterialTextureStage.
 namespace f3m_00d6bb50 {
 struct ClassReg
 {
@@ -42493,6 +45009,7 @@ void __cdecl FUN_00d6bb50()
 }
 
 // @f3 0x00d6be70
+// Start-up code: builds Havok's type description (hkClass) of hkxSkinBinding.
 namespace f3m_00d6be70 {
 struct ClassReg
 {
@@ -42507,6 +45024,7 @@ void __cdecl FUN_00d6be70()
 }
 
 // @f3 0x00d6bea0
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileHeader.
 namespace f3m_00d6bea0 {
 struct ClassReg
 {
@@ -42521,6 +45039,7 @@ void __cdecl FUN_00d6bea0()
 }
 
 // @f3 0x00d6c780
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShapeTriangle.
 namespace f3m_00d6c780 {
 struct ClassReg
 {
@@ -42535,6 +45054,7 @@ void __cdecl FUN_00d6c780()
 }
 
 // @f3 0x00d6d0b0
+// Start-up code: builds Havok's type description (hkClass) of hkHingeLimitsDataConstraintBasisA.
 namespace f3m_00d6d0b0 {
 struct ClassReg
 {
@@ -42549,6 +45069,7 @@ void __cdecl FUN_00d6d0b0()
 }
 
 // @f3 0x00d6d0e0
+// Start-up code: builds Havok's type description (hkClass) of hkHingeLimitsDataConstraintBasisB.
 namespace f3m_00d6d0e0 {
 struct ClassReg
 {
@@ -42563,6 +45084,7 @@ void __cdecl FUN_00d6d0e0()
 }
 
 // @f3 0x00d6d9f0
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintDataConstraintBasisA.
 namespace f3m_00d6d9f0 {
 struct ClassReg
 {
@@ -42577,6 +45099,7 @@ void __cdecl FUN_00d6d9f0()
 }
 
 // @f3 0x00d6da20
+// Start-up code: builds Havok's type description (hkClass) of hkRagdollConstraintDataConstraintBasisB.
 namespace f3m_00d6da20 {
 struct ClassReg
 {
@@ -42591,6 +45114,7 @@ void __cdecl FUN_00d6da20()
 }
 
 // @f3 0x00d726c0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4C1T2.
 namespace f3m_00d726c0 {
 struct ClassReg
 {
@@ -42605,6 +45129,7 @@ void __cdecl FUN_00d726c0()
 }
 
 // @f3 0x00d726f0
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4C1T2.
 namespace f3m_00d726f0 {
 struct ClassReg
 {
@@ -42619,6 +45144,7 @@ void __cdecl FUN_00d726f0()
 }
 
 // @f3 0x00d72fd0
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShapeRay.
 namespace f3m_00d72fd0 {
 struct ClassReg
 {
@@ -42633,6 +45159,7 @@ void __cdecl FUN_00d72fd0()
 }
 
 // @f3 0x00d64350
+// Start-up code: builds Havok's type description (hkClass) of hkbCharacterBoneInfo.
 namespace f3m_00d64350 {
 struct ClassReg
 {
@@ -42648,6 +45175,7 @@ void __cdecl FUN_00d64350()
 }
 
 // @f3 0x00d65650
+// Start-up code: builds Havok's type description (hkClass) of hkCollidable.
 namespace f3m_00d65650 {
 struct ClassReg
 {
@@ -42663,6 +45191,7 @@ void __cdecl FUN_00d65650()
 }
 
 // @f3 0x00d677d0
+// Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputAnalogStatus.
 namespace f3m_00d677d0 {
 struct ClassReg
 {
@@ -42678,6 +45207,7 @@ void __cdecl FUN_00d677d0()
 }
 
 // @f3 0x00d6b220
+// Start-up code: builds Havok's type description (hkClass) of hkSkeletalAnimation.
 namespace f3m_00d6b220 {
 struct ClassReg
 {
@@ -42693,6 +45223,7 @@ void __cdecl FUN_00d6b220()
 }
 
 // @f3 0x00d6bb80
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterial.
 namespace f3m_00d6bb80 {
 struct ClassReg
 {
@@ -42708,6 +45239,7 @@ void __cdecl FUN_00d6bb80()
 }
 
 // @f3 0x00d6c7b0
+// Start-up code: builds Havok's type description (hkClass) of hkSimpleMeshShape.
 namespace f3m_00d6c7b0 {
 struct ClassReg
 {
@@ -42723,6 +45255,7 @@ void __cdecl FUN_00d6c7b0()
 }
 
 // @f3 0x00d73000
+// Start-up code: builds Havok's type description (hkClass) of hkMultiRayShape.
 namespace f3m_00d73000 {
 struct ClassReg
 {
@@ -42738,6 +45271,7 @@ void __cdecl FUN_00d73000()
 }
 
 // @f3 0x00d64670
+// Start-up code: builds Havok's type description (hkClass) of hkbFootIkModifier.
 namespace f3m_00d64670 {
 struct ClassReg
 {
@@ -42754,6 +45288,7 @@ void __cdecl FUN_00d64670()
 }
 
 // @f3 0x00d649c0
+// Start-up code: builds Havok's type description (hkClass) of hkbStateMachine.
 namespace f3m_00d649c0 {
 struct ClassReg
 {

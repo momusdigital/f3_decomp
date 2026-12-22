@@ -1068,6 +1068,7 @@ struct ParticleSpawner : ParticleEmitter
 };
 // Selects a random emitter when available and writes position, direction, and time fields to the indexed particle.
 // @fnv 0x00ba7860
+// Proposed name (inferred, low confidence): ParticleShaderProperty::InitSkeletonParticle
 void ParticleSpawner::FUN_00ba7860(unsigned int index)
 {
     SpawnVector position;

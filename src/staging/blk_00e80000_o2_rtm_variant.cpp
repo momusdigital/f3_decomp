@@ -2731,6 +2731,7 @@ extern unsigned char DAT_0126fa00;
 extern NiD3DShaderProgramCreator* DAT_0126fa3c;
 
 // @fnv 0x00e91c80
+// Proposed name (inferred, low confidence): NiDX9RendererSDM::Shutdown
 void __cdecl FUN_00e91c80()
 {
     if (DAT_0126fa00)

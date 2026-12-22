@@ -34,6 +34,7 @@ struct FUN_00c86480_Class : public hkpMotion
     void __thiscall FUN_00c86480(float v);
 };
 // @fnv 0x00c86480
+// Proposed name (inferred, low confidence): hkpMotion::setMassInv
 void __thiscall FUN_00c86480_Class::FUN_00c86480(float v)
 {
     m_kInertiaAndMassInv.w = v;

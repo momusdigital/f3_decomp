@@ -143,6 +143,7 @@ struct NiRenderTargetGroup
 };
 
 // @fnv 0x00ee86e0
+// Proposed name (inferred, low confidence): NiRenderTargetGroup::GetBufferRendererData
 void* NiRenderTargetGroup::FUN_00ee86e0(unsigned int uiIndex) const
 {
     void* p = m_pBufferRendererData[uiIndex];
@@ -164,6 +165,7 @@ struct NiRenderTargetGroup
 
 // Calls FUN_00ee8560, then if bit 0 of flags is set calls __Dummy_00b6fef0 on this with 0x28, and returns this.
 // @fnv 0x00ee87e0
+// Proposed name (inferred, medium confidence): NiDX9AdditionalDepthStencilBufferData::ScalarDeletingDestructor
 void* __thiscall NiRenderTargetGroup::FUN_00ee87e0(unsigned int flags)
 {
     NiRenderTargetGroup* p = this;
@@ -364,6 +366,7 @@ class FUN_00ee8700_cls
 };
 
 // @fnv 0x00ee8700
+// Proposed name (inferred, low confidence): NiRenderTargetGroup::GetDepthStencilBufferRendererData
 void* FUN_00ee8700_cls::FUN_00ee8700()
 {
     if (m_pInner != 0)

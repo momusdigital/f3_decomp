@@ -468,6 +468,7 @@ struct Inner
 
 extern char __stdcall Equals(void*);
 // @fnv 0x00dbaf90
+// Proposed name (inferred, low confidence): BSStringT<char>::operator!=
 bool __stdcall FUN_00dbaf90(void* param_1)
 {
     char result = Equals(param_1);

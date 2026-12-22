@@ -13,6 +13,7 @@ extern int DAT_010c008c;
 
 // Allocates and constructs a NiPSysPositionModifier, sets its vtable pointer and clears m_0x18, returning the new object or null.
 // @fnv 0x00c2d5b0
+// Proposed name (inferred, medium confidence): NiPSysColliderManager::CreateObject
 NiPSysPositionModifier* __cdecl FUN_00c2d5b0()
 {
     NiPSysPositionModifier* p = static_cast<NiPSysPositionModifier*>(NiPSysPositionModifier::operator new(0x1c));
@@ -242,6 +243,7 @@ struct NiPSysColliderManager
     bool FUN_00c2d4a0(NiStream&);
 };
 // @fnv 0x00c2d4a0
+// Proposed name (inferred, medium confidence): NiPSysColorModifier::RegisterStreamables
 bool NiPSysColliderManager::FUN_00c2d4a0(NiStream& kStream)
 {
     if (!((Base31670*)this)->FUN_00c31670(kStream))
@@ -310,6 +312,7 @@ struct NiPSysColliderManager
     void* ReleaseCollider(unsigned int);
 };
 // @fnv 0x00c2d5e0
+// Proposed name (inferred, medium confidence): NiPSysColliderManager::ScalarDeletingDestructor
 void* NiPSysColliderManager::ReleaseCollider(unsigned int flag)
 {
     Collider* p = m_sp;

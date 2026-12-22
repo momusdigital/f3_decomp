@@ -77,6 +77,7 @@ D_0047fc80::~D_0047fc80() { FUN_006bd950(); }
 
 struct B_0048ccf0 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_0048ccf0() { FUN_006bd950(); FUN_0089e890(t); } };
 struct D_0048ccf0 : B_0048ccf0 { virtual ~D_0048ccf0(); };
+// Proposed name (inferred, medium confidence): NiTMap::~NiTMap
 D_0048ccf0::~D_0048ccf0() { FUN_006bd950(); }
 
 struct B_00494d50 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_00494d50() { FUN_006bd950(); FUN_0089e890(t); } };
@@ -410,18 +411,22 @@ D_007f9e60::~D_007f9e60() { FUN_006bd950(); }
 
 struct B_008dbaa0 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_008dbaa0() { FUN_006bd950(); FUN_0089e890(t); } };
 struct D_008dbaa0 : B_008dbaa0 { virtual ~D_008dbaa0(); };
+// Proposed name (inferred, medium confidence): NiTMap::~NiTMap
 D_008dbaa0::~D_008dbaa0() { FUN_006bd950(); }
 
 struct B_008dbb30 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_008dbb30() { FUN_006bd950(); FUN_0089e890(t); } };
 struct D_008dbb30 : B_008dbb30 { virtual ~D_008dbb30(); };
+// Proposed name (inferred, medium confidence): NiTMap::~NiTMap
 D_008dbb30::~D_008dbb30() { FUN_006bd950(); }
 
 struct B_008dcf00 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_008dcf00() { FUN_006bd950(); FUN_0089e890(t); } };
 struct D_008dcf00 : B_008dcf00 { virtual ~D_008dcf00(); };
+// Proposed name (inferred, medium confidence): NiTMap::~NiTMap
 D_008dcf00::~D_008dcf00() { FUN_006bd950(); }
 
 struct B_0092f540 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_0092f540() { FUN_006bd950(); FUN_0089e890(t); } };
 struct D_0092f540 : B_0092f540 { virtual ~D_0092f540(); };
+// Proposed name (inferred, medium confidence): NiTMap::~NiTMap
 D_0092f540::~D_0092f540() { FUN_006bd950(); }
 
 struct B_00ade4f0 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_00ade4f0() { FUN_006bd950(); FUN_0089e890(t); } };
@@ -448,6 +453,7 @@ D_00bd0ae0::~D_00bd0ae0() { FUN_006bd950(); }
 
 struct B_00bd0b70 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_00bd0b70() { FUN_006bd950(); FUN_0089e890(t); } };
 struct D_00bd0b70 : B_00bd0b70 { virtual ~D_00bd0b70(); };
+// Proposed name (inferred, medium confidence): NiTPointerMap::~NiTPointerMap
 D_00bd0b70::~D_00bd0b70() { FUN_006bd950(); }
 
 struct B_00bd0cb0 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_00bd0cb0() { FUN_006bd950(); FUN_0089e890(t); } };

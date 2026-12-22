@@ -161,6 +161,7 @@ D_008bac30::D_008bac30() throw()
     FUN_008b08c0(this);
     vp = (void*)&DAT_00e2df84;
 }
+// Proposed name (inferred, medium confidence): NiBlendTransformInterpolator::CreateObject
 void* FUN_008bac30()
 {
     return new D_008bac30;
@@ -171,6 +172,7 @@ void* FUN_008bac30()
 void* __cdecl FUN_0089eb90(unsigned int);
 struct S_008bf0d0 { void* __thiscall FUN_008bf0d0(void); };
 
+// Proposed name (inferred, low confidence): NiUVData::CreateObject
 void* FUN_008bf130()
 {
     S_008bf0d0* p = (S_008bf0d0*)FUN_0089eb90(0x4c);

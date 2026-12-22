@@ -861,6 +861,7 @@ struct D74A20Array
 };
 
 // @f3 0x00a056a0
+// Proposed name (inferred, medium confidence): _SharedShapeData::removeSingleReferencedShapeData
 static __forceinline void ReleaseRef(D74A20Ref* ref)
 {
     Shp_d74480* p = reinterpret_cast<Shp_d74480*>(ref);
@@ -1154,6 +1155,7 @@ class RefPairListD74
 };
 // Removes references from all pairs in m_pairs and then clears and releases the underlying array storage.
 // @f3 0x00a29d60
+// Proposed name (inferred, medium confidence): _SharedShapeData::~_SharedShapeData
 struct Member1302{int unk00,unk04,unk08;void FUN_00922cf0();};struct Pair1302{void* key;Member1302 member04;};
 struct Heap1302{void FUN_008f6d90(void*,unsigned int,int);};extern unsigned long DAT_010f3170;extern "C" __declspec(dllimport) Heap1302* __stdcall FUN_00d9b080(unsigned long);
 struct ArrayView1302{Pair1302* data;int count;union {int capacity;struct {unsigned int length:30;unsigned int flags:2;} bits;};unsigned int GetCapacity() const {return bits.length;}void FUN_00a29c30(void*,Member1302*);void Release(unsigned int n){unsigned int masked=n;Heap1302* heap=FUN_00d9b080(DAT_010f3170);heap->FUN_008f6d90(data,masked*sizeof(Pair1302),0x17);}};

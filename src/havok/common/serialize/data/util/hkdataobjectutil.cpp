@@ -66,6 +66,7 @@ struct S_00dc3ce0_Array
 };
 
 // @f3 0x00934540
+// Proposed name (inferred, medium confidence): hkDataObjectUtil::toObjectWithRegistry
 extern int DAT_00e31f48;
 struct Pair_934540 { int x; int y; };
 struct Vec_934540
@@ -205,6 +206,7 @@ namespace fnv_00dc3530 {
 extern int DAT_01268b08;
 
 // @f3 0x00a498d0
+// Proposed name (inferred, medium confidence): hkPackfileReader::isVersionUpToDate
 extern "C" int __cdecl hkString_strCmp(int key, int* table);
 int* __cdecl FUN_0093e470();
 struct Owner;

@@ -59,6 +59,7 @@ struct NiPSysModifierBoolCtlr
 char* __cdecl _FUN_00a7d330(char const*);
 extern char const* const g_012026d0_arg1;
 // @fnv 0x00c32d30
+// Proposed name (inferred, medium confidence): NiPSysInitialRotSpeedCtlr::GetViewerStrings
 void NiPSysModifierBoolCtlr::FUN_00c32d30(StrArr* pkStrings)
 {
     AppendModifierInfo(pkStrings);

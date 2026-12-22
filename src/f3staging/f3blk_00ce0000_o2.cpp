@@ -1,4 +1,5 @@
 // src/f3staging/f3blk_00ce0000_o2.cpp: functions whose original source file is not known yet
+// Compiler-made start-up code in this file: 216 functions that set static variables, 81 registrations of such clean-ups, 1 builder of static objects, 1 copy of a math constant.
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
@@ -102,6 +103,7 @@ void __cdecl FUN_00cf4e90()
 }
 
 // @f3 0x00ce2220
+// Start-up code: registers the setting "iXPLevelPickLockHard".
 #include <stdlib.h>
 namespace f3m_00ce2220 {
 struct Setting;
@@ -211,6 +213,7 @@ void __cdecl FUN_00cf3f00()
 }
 
 // @f3 0x00cfb7a0
+// Start-up code: registers the setting "iMolotovTest".
 #include <stdlib.h>
 namespace f3m_00cfb7a0 {
 struct Setting;
@@ -335,6 +338,7 @@ void __cdecl FUN_00ce0290()
 }
 
 // @f3 0x00ce0ac0
+// Start-up code: registers the setting "sActionPointsPunch".
 #include <stdlib.h>
 struct Manager2 { virtual void v00(); virtual void Register(void* setting); };
 extern Manager2* DAT_010701a8;
@@ -351,6 +355,7 @@ void FUN_00ce0ac0()
 }
 
 // @f3 0x00ce1e00
+// Start-up code: registers the setting "iXPLevelHackComputerAverage".
 #include <stdlib.h>
 namespace f3m_00ce1e00 {
 struct Setting;
@@ -388,6 +393,7 @@ void FUN_00cf4e50()
 }
 
 // @f3 0x00ce0b80
+// Start-up code: registers the setting "sActionPointsThrow".
 #include <stdlib.h>
 namespace f3m_00ce0b80 {
 struct Setting;
@@ -412,6 +418,7 @@ void __cdecl FUN_00ce0b80()
 }
 
 // @f3 0x00ce2bb0
+// Start-up code: registers the setting "sCrimeTypeTrespass".
 #include <stdlib.h>
 namespace f3m_00ce2bb0 {
 struct Setting;
@@ -436,6 +443,7 @@ void __cdecl FUN_00ce2bb0()
 }
 
 // @f3 0x00ce2c70
+// Start-up code: registers the setting "sCrimeTypeMurder".
 #include <stdlib.h>
 namespace f3m_00ce2c70 {
 struct Setting;
@@ -480,6 +488,7 @@ void __cdecl FUN_00cf8be0()
 }
 
 // @f3 0x00ce0be0
+// Start-up code: registers the setting "sActionPointsDrop".
 #include <stdlib.h>
 namespace f3m_00ce0be0 {
 struct Setting;
@@ -519,6 +528,7 @@ void __cdecl FUN_00cf0890()
 }   // namespace f3m_00cf0890
 
 // @f3 0x00ce0dc0
+// Start-up code: registers the setting "sActionPointsSwitchWeapon".
 #include <stdlib.h>
 namespace f3m_00ce0dc0 {
 struct Setting;
@@ -578,6 +588,7 @@ void __cdecl FUN_00ced910()
 }   // namespace f3m_00ced910
 
 // @f3 0x00ce0520
+// Start-up code: registers the setting "fActionPointsAttackUnarmed".
 #include <stdlib.h>
 namespace f3m_00ce0520 {
 struct Setting;
@@ -602,6 +613,7 @@ void __cdecl FUN_00ce0520()
 }
 
 // @f3 0x00ce0a00
+// Start-up code: registers the setting "fActionPointsToggleWeaponDrawn".
 #include <stdlib.h>
 namespace f3m_00ce0a00 {
 struct Setting;
@@ -681,6 +693,7 @@ void __cdecl FUN_00cf4980()
 }
 
 // @f3 0x00ce0b20
+// Start-up code: registers the setting "sActionPointsShoot".
 #include <stdlib.h>
 namespace f3m_00ce0b20 {
 struct Setting;
@@ -705,6 +718,7 @@ void __cdecl FUN_00ce0b20()
 }
 
 // @f3 0x00ce31e0
+// Start-up code: registers the setting "sSkillLevelJourneyman".
 #include <stdlib.h>
 namespace f3m_00ce31e0 {
 struct Setting;
@@ -749,6 +763,7 @@ void __cdecl FUN_00cf6cf0()
 }
 
 // @f3 0x00cea620
+// Start-up code: registers the setting "iVatsTargetAngle".
 #include <stdlib.h>
 namespace f3m_00cea620 {
 struct Setting;
@@ -773,6 +788,7 @@ void __cdecl FUN_00cea620()
 }
 
 // @f3 0x00ce1d40
+// Start-up code: registers the setting "iXPLevelHackComputerVeryEasy".
 #include <stdlib.h>
 namespace f3m_00ce1d40 {
 struct Setting;
@@ -797,6 +813,7 @@ void __cdecl FUN_00ce1d40()
 }
 
 // @f3 0x00cfe050
+// Start-up code: registers the setting "fPathPointZDistanceAllowance".
 #include <stdlib.h>
 namespace f3m_00cfe050 {
 struct Setting;
@@ -821,6 +838,7 @@ void __cdecl FUN_00cfe050()
 }
 
 // @f3 0x00ce08e0
+// Start-up code: registers the setting "fActionPointsCrouch".
 #include <stdlib.h>
 namespace f3m_00ce08e0 {
 struct Setting;
@@ -880,6 +898,7 @@ void __cdecl FUN_00ce1550()
 }
 
 // @f3 0x00ce09a0
+// Start-up code: registers the setting "fActionPointsSwitchWeapon".
 #include <stdlib.h>
 namespace f3m_00ce09a0 {
 struct Setting;
@@ -979,6 +998,7 @@ void __cdecl FUN_00cf3280()
 }
 
 // @f3 0x00ce0f40
+// Start-up code: registers the setting "fActionPointsFOVBase".
 #include <stdlib.h>
 namespace f3m_00ce0f40 {
 struct Setting;
@@ -1018,6 +1038,7 @@ void __cdecl FUN_00ced000()
 }   // namespace f3m_00ced000
 
 // @f3 0x00ce2460
+// Start-up code: registers the setting "iXPRewardPickLockVeryHard".
 #include <stdlib.h>
 namespace f3m_00ce2460 {
 struct Setting;
@@ -1042,6 +1063,7 @@ void __cdecl FUN_00ce2460()
 }
 
 // @f3 0x00ce1c20
+// Start-up code: registers the setting "iXPRewardKillNPCAverage".
 #include <stdlib.h>
 namespace f3m_00ce1c20 {
 struct Setting;
@@ -1066,6 +1088,7 @@ void __cdecl FUN_00ce1c20()
 }
 
 // @f3 0x00ce26a0
+// Start-up code: registers the setting "iXPRewardSpeechChallengeVeryEasy".
 #include <stdlib.h>
 namespace f3m_00ce26a0 {
 struct Setting;
@@ -1130,6 +1153,7 @@ void __cdecl FUN_00cf6070()
 }
 
 // @f3 0x00ce0820
+// Start-up code: registers the setting "fActionPointsAttackMine".
 #include <stdlib.h>
 namespace f3m_00ce0820 {
 struct Setting;
@@ -1154,6 +1178,7 @@ void __cdecl FUN_00ce0820()
 }
 
 // @f3 0x00ce2700
+// Start-up code: registers the setting "iXPRewardSpeechChallengeEasy".
 #include <stdlib.h>
 namespace f3m_00ce2700 {
 struct Setting;
@@ -1193,6 +1218,7 @@ void __cdecl FUN_00ced950()
 }   // namespace f3m_00ced950
 
 // @f3 0x00cfbf80
+// Start-up code: registers the setting "fProjectileReorientTracerMin".
 #include <stdlib.h>
 namespace f3m_00cfbf80 {
 struct Setting;
@@ -1217,6 +1243,7 @@ void __cdecl FUN_00cfbf80()
 }
 
 // @f3 0x00ce2400
+// Start-up code: registers the setting "iXPRewardPickLockHard".
 #include <stdlib.h>
 namespace f3m_00ce2400 {
 struct Setting;
@@ -1265,6 +1292,7 @@ void __cdecl FUN_00ce8ad0()
 }   // namespace f3m_00ce8ad0
 
 // @f3 0x00ce2b50
+// Start-up code: registers the setting "sCrimeTypePickpocket".
 #include <stdlib.h>
 namespace f3m_00ce2b50 {
 struct Setting;
@@ -1339,6 +1367,7 @@ void __cdecl FUN_00ce9bb0()
 }
 
 // @f3 0x00ce2280
+// Start-up code: registers the setting "iXPLevelPickLockVeryHard".
 #include <stdlib.h>
 namespace f3m_00ce2280 {
 struct Setting;
@@ -1363,6 +1392,7 @@ void __cdecl FUN_00ce2280()
 }
 
 // @f3 0x00ce0940
+// Start-up code: registers the setting "fActionPointsStand".
 #include <stdlib.h>
 namespace f3m_00ce0940 {
 struct Setting;
@@ -1402,6 +1432,7 @@ void __cdecl FUN_00cf0c30()
 }   // namespace f3m_00cf0c30
 
 // @f3 0x00ce1b00
+// Start-up code: registers the setting "iXPRewardKillOpponentVeryHard".
 #include <stdlib.h>
 namespace f3m_00ce1b00 {
 struct Setting;
@@ -1426,6 +1457,7 @@ void __cdecl FUN_00ce1b00()
 }
 
 // @f3 0x00ce0e80
+// Start-up code: registers the setting "sActionPointsHeal".
 #include <stdlib.h>
 namespace f3m_00ce0e80 {
 struct Setting;
@@ -1470,6 +1502,7 @@ void __cdecl FUN_00cf4eb0()
 }
 
 // @f3 0x00ce15c0
+// Start-up code: registers the setting "iXPLevelKillCreatureVeryEasy".
 #include <stdlib.h>
 namespace f3m_00ce15c0 {
 struct Setting;
@@ -1494,6 +1527,7 @@ void __cdecl FUN_00ce15c0()
 }
 
 // @f3 0x00ce16e0
+// Start-up code: registers the setting "iXPLevelKillCreatureHard".
 #include <stdlib.h>
 namespace f3m_00ce16e0 {
 struct Setting;
@@ -1518,6 +1552,7 @@ void __cdecl FUN_00ce16e0()
 }
 
 // @f3 0x00cfbf20
+// Start-up code: registers the setting "fProjectileDefaultTracerRange".
 #include <stdlib.h>
 namespace f3m_00cfbf20 {
 struct Setting;
@@ -1542,6 +1577,7 @@ void __cdecl FUN_00cfbf20()
 }
 
 // @f3 0x00ce1f80
+// Start-up code: registers the setting "iXPRewardHackComputerEasy".
 #include <stdlib.h>
 namespace f3m_00ce1f80 {
 struct Setting;
@@ -1581,6 +1617,7 @@ void __cdecl FUN_00cf06c0()
 }   // namespace f3m_00cf06c0
 
 // @f3 0x00ce2160
+// Start-up code: registers the setting "iXPLevelPickLockEasy".
 #include <stdlib.h>
 namespace f3m_00ce2160 {
 struct Setting;
@@ -1675,6 +1712,7 @@ void __cdecl FUN_00cf0e00()
 }   // namespace f3m_00cf0e00
 
 // @f3 0x00ce0880
+// Start-up code: registers the setting "fActionPointsReload".
 #include <stdlib.h>
 namespace f3m_00ce0880 {
 struct Setting;
@@ -1719,6 +1757,7 @@ void __cdecl FUN_00ce6c90()
 }
 
 // @f3 0x00ce2c10
+// Start-up code: registers the setting "sCrimeTypeAttack".
 #include <stdlib.h>
 namespace f3m_00ce2c10 {
 struct Setting;
@@ -1761,6 +1800,7 @@ void __cdecl FUN_00cf4820()
 }
 
 // @f3 0x00ce1000
+// Start-up code: registers the setting "fActionPointsPowerAttackMult".
 #include <stdlib.h>
 namespace f3m_00ce1000 {
 struct Setting;
@@ -1862,6 +1902,7 @@ void __cdecl FUN_00cee600()
 }   // namespace f3m_00cee600
 
 // @f3 0x00ce1980
+// Start-up code: registers the setting "iXPRewardKillOpponentVeryEasy".
 #include <stdlib.h>
 namespace f3m_00ce1980 {
 struct Setting;
@@ -1886,6 +1927,7 @@ void __cdecl FUN_00ce1980()
 }
 
 // @f3 0x00cfb800
+// Start-up code: registers the setting "iExplosionDebug".
 extern Setting2 DAT_00f707e8;
 namespace f3m_00cfb800 {
 
@@ -1915,6 +1957,7 @@ void __cdecl FUN_00cf46c0()
 }
 
 // @f3 0x00ce2af0
+// Start-up code: registers the setting "sCrimeTypeSteal".
 #include <stdlib.h>
 namespace f3m_00ce2af0 {
 struct Setting;
@@ -2045,6 +2088,7 @@ void __cdecl FUN_00cf5120()
 }
 
 // @f3 0x00ce1da0
+// Start-up code: registers the setting "iXPLevelHackComputerEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce1da0 {
@@ -2100,6 +2144,7 @@ void __cdecl FUN_00cf4d20()
 }
 
 // @f3 0x00ce0760
+// Start-up code: registers the setting "fActionPointsAttackLauncher".
 #include <stdlib.h>
 
 namespace f3m_00ce0760 {
@@ -2171,6 +2216,7 @@ void __cdecl FUN_00ce6cb0()
 }
 
 // @f3 0x00ce0d60
+// Start-up code: registers the setting "sActionPointsStand".
 #include <stdlib.h>
 
 namespace f3m_00ce0d60 {
@@ -2283,6 +2329,7 @@ void __cdecl FUN_00cf69c0()
 }
 
 // @f3 0x00cf65e0
+// Start-up code: registers the setting "fActorLookForce".
 #include <stdlib.h>
 
 namespace f3m_00cf65e0 {
@@ -2360,6 +2407,7 @@ void __cdecl FUN_00cf5180()
 }
 
 // @f3 0x00ce1060
+// Start-up code: registers the setting "fActionPointsRunAndGunMult".
 #include <stdlib.h>
 
 namespace f3m_00ce1060 {
@@ -2398,6 +2446,7 @@ void __cdecl FUN_00ce1060()
 }
 
 // @f3 0x00cfe0b0
+// Start-up code: registers the setting "fPathPointTurningSpeed".
 #include <stdlib.h>
 
 namespace f3m_00cfe0b0 {
@@ -2436,6 +2485,7 @@ void __cdecl FUN_00cfe0b0()
 }
 
 // @f3 0x00ce17a0
+// Start-up code: registers the setting "iXPLevelKillNPCVeryEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce17a0 {
@@ -2578,6 +2628,7 @@ void __cdecl FUN_00ced550()
 }   // namespace f3m_00ced550
 
 // @f3 0x00ce32a0
+// Start-up code: registers the setting "sSkillLevelMaster".
 #include <stdlib.h>
 
 namespace f3m_00ce32a0 {
@@ -2659,6 +2710,7 @@ void __cdecl FUN_00cf4740()
 }
 
 // @f3 0x00ce1ce0
+// Start-up code: registers the setting "iXPRewardKillNPCVeryHard".
 #include <stdlib.h>
 
 namespace f3m_00ce1ce0 {
@@ -2697,6 +2749,7 @@ void __cdecl FUN_00ce1ce0()
 }
 
 // @f3 0x00ce0fa0
+// Start-up code: registers the setting "fActionPointsAimAdjustment".
 #include <stdlib.h>
 
 namespace f3m_00ce0fa0 {
@@ -2735,6 +2788,7 @@ void __cdecl FUN_00ce0fa0()
 }
 
 // @f3 0x00ce1740
+// Start-up code: registers the setting "iXPLevelKillCreatureVeryHard".
 #include <stdlib.h>
 
 namespace f3m_00ce1740 {
@@ -2795,6 +2849,7 @@ void __cdecl FUN_00cf4660()
 }
 
 // @f3 0x00ce2760
+// Start-up code: registers the setting "iXPRewardSpeechChallengeAverage".
 #include <stdlib.h>
 
 namespace f3m_00ce2760 {
@@ -2833,6 +2888,7 @@ void __cdecl FUN_00ce2760()
 }
 
 // @f3 0x00ce23a0
+// Start-up code: registers the setting "iXPRewardPickLockAverage".
 #include <stdlib.h>
 
 namespace f3m_00ce23a0 {
@@ -2871,6 +2927,7 @@ void __cdecl FUN_00ce23a0()
 }
 
 // @f3 0x00ce2520
+// Start-up code: registers the setting "iXPLevelSpeechChallengeEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce2520 {
@@ -2909,6 +2966,7 @@ void __cdecl FUN_00ce2520()
 }
 
 // @f3 0x00ce33c0
+// Start-up code: registers the setting "iSkillExpertMin".
 #include <stdlib.h>
 
 namespace f3m_00ce33c0 {
@@ -3011,6 +3069,7 @@ void __cdecl FUN_00cf97c0()
 }
 
 // @f3 0x00ce06a0
+// Start-up code: registers the setting "fActionPointsAttackRifle".
 #include <stdlib.h>
 
 namespace f3m_00ce06a0 {
@@ -3113,6 +3172,7 @@ void __cdecl FUN_00cf91b0()
 }
 
 // @f3 0x00ce1c80
+// Start-up code: registers the setting "iXPRewardKillNPCHard".
 #include <stdlib.h>
 
 namespace f3m_00ce1c80 {
@@ -3190,6 +3250,7 @@ void __cdecl FUN_00cf5060()
 }
 
 // @f3 0x00ce2a90
+// Start-up code: registers the setting "fTargetSearchRadius".
 #include <stdlib.h>
 
 namespace f3m_00ce2a90 {
@@ -3228,6 +3289,7 @@ void __cdecl FUN_00ce2a90()
 }
 
 // @f3 0x00ce0700
+// Start-up code: registers the setting "fActionPointsAttackHandle".
 #include <stdlib.h>
 
 namespace f3m_00ce0700 {
@@ -3288,6 +3350,7 @@ void __cdecl FUN_00cf4680()
 }
 
 // @f3 0x00ce2340
+// Start-up code: registers the setting "iXPRewardPickLockEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce2340 {
@@ -3326,6 +3389,7 @@ void __cdecl FUN_00ce2340()
 }
 
 // @f3 0x00ce1ec0
+// Start-up code: registers the setting "iXPLevelHackComputerVeryHard".
 #include <stdlib.h>
 
 namespace f3m_00ce1ec0 {
@@ -3378,6 +3442,7 @@ void __cdecl FUN_00cee430()
 }
 
 // @f3 0x00ce0ca0
+// Start-up code: registers the setting "sActionPointsReload".
 #include <stdlib.h>
 
 namespace f3m_00ce0ca0 {
@@ -3469,6 +3534,7 @@ void __cdecl FUN_00cf5240()
 }
 
 // @f3 0x00ce24c0
+// Start-up code: registers the setting "iXPLevelSpeechChallengeVeryEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce24c0 {
@@ -3507,6 +3573,7 @@ void __cdecl FUN_00ce24c0()
 }
 
 // @f3 0x00ce1a40
+// Start-up code: registers the setting "iXPRewardKillOpponentAverage".
 #include <stdlib.h>
 
 namespace f3m_00ce1a40 {
@@ -3589,6 +3656,7 @@ void __cdecl FUN_00cebd90()
 }
 
 // @f3 0x00ce1e60
+// Start-up code: registers the setting "iXPLevelHackComputerHard".
 #include <stdlib.h>
 
 namespace f3m_00ce1e60 {
@@ -3627,6 +3695,7 @@ void __cdecl FUN_00ce1e60()
 }
 
 // @f3 0x00ce0e20
+// Start-up code: registers the setting "sActionPointsToggleWeaponDrawn".
 #include <stdlib.h>
 
 namespace f3m_00ce0e20 {
@@ -3665,6 +3734,7 @@ void __cdecl FUN_00ce0e20()
 }
 
 // @f3 0x00ce1180
+// Start-up code: registers the setting "fActionPointsRestoreRate".
 #include <stdlib.h>
 
 namespace f3m_00ce1180 {
@@ -3703,6 +3773,7 @@ void __cdecl FUN_00ce1180()
 }
 
 // @f3 0x00ce0580
+// Start-up code: registers the setting "fActionPointsAttackOneHandMelee".
 #include <stdlib.h>
 
 namespace f3m_00ce0580 {
@@ -3763,6 +3834,7 @@ void __cdecl FUN_00cf46e0()
 }
 
 // @f3 0x00ce3180
+// Start-up code: registers the setting "sSkillLevelApprentice".
 #include <stdlib.h>
 
 namespace f3m_00ce3180 {
@@ -3801,6 +3873,7 @@ void __cdecl FUN_00ce3180()
 }
 
 // @f3 0x00ce1aa0
+// Start-up code: registers the setting "iXPRewardKillOpponentHard".
 #include <stdlib.h>
 
 namespace f3m_00ce1aa0 {
@@ -3939,6 +4012,7 @@ void __cdecl FUN_00cf1370()
 }   // namespace f3m_00cf1370
 
 // @f3 0x00ce1b60
+// Start-up code: registers the setting "iXPRewardKillNPCVeryEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce1b60 {
@@ -3998,6 +4072,7 @@ void __cdecl FUN_00cf6090()
 }
 
 // @f3 0x00ce2640
+// Start-up code: registers the setting "iXPLevelSpeechChallengeVeryHard".
 #include <stdlib.h>
 
 namespace f3m_00ce2640 {
@@ -4058,6 +4133,7 @@ void __cdecl FUN_00cf4700()
 }
 
 // @f3 0x00ce1fe0
+// Start-up code: registers the setting "iXPRewardHackComputerAverage".
 #include <stdlib.h>
 
 namespace f3m_00ce1fe0 {
@@ -4096,6 +4172,7 @@ void __cdecl FUN_00ce1fe0()
 }
 
 // @f3 0x00ce1bc0
+// Start-up code: registers the setting "iXPRewardKillNPCEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce1bc0 {
@@ -4156,6 +4233,7 @@ void __cdecl FUN_00cf4600()
 }
 
 // @f3 0x00ce2100
+// Start-up code: registers the setting "iXPLevelPickLockVeryEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce2100 {
@@ -4251,6 +4329,7 @@ void __cdecl FUN_00cf5920()
 }
 
 // @f3 0x00ce1620
+// Start-up code: registers the setting "iXPLevelKillCreatureEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce1620 {
@@ -4328,6 +4407,7 @@ void __cdecl FUN_00cf5000()
 }
 
 // @f3 0x00ce0c40
+// Start-up code: registers the setting "sActionPointsAttack".
 #include <stdlib.h>
 
 namespace f3m_00ce0c40 {
@@ -4366,6 +4446,7 @@ void __cdecl FUN_00ce0c40()
 }
 
 // @f3 0x00ce19e0
+// Start-up code: registers the setting "iXPRewardKillOpponentEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce19e0 {
@@ -4404,6 +4485,7 @@ void __cdecl FUN_00ce19e0()
 }
 
 // @f3 0x00ce2880
+// Start-up code: registers the setting "iXPDeathRewardHealthThreshold".
 #include <stdlib.h>
 
 namespace f3m_00ce2880 {
@@ -4456,6 +4538,7 @@ void __cdecl FUN_00cedec0()
 }
 
 // @f3 0x00ce0d00
+// Start-up code: registers the setting "sActionPointsCrouch".
 #include <stdlib.h>
 
 namespace f3m_00ce0d00 {
@@ -4494,6 +4577,7 @@ void __cdecl FUN_00ce0d00()
 }
 
 // @f3 0x00ce05e0
+// Start-up code: registers the setting "fActionPointsAttackTwoHandMelee".
 #include <stdlib.h>
 
 namespace f3m_00ce05e0 {
@@ -4554,6 +4638,7 @@ void __cdecl FUN_00ceb340()
 }
 
 // @f3 0x00ce3300
+// Start-up code: registers the setting "iSkillApprenticeMin".
 #include <stdlib.h>
 
 namespace f3m_00ce3300 {
@@ -4592,6 +4677,7 @@ void __cdecl FUN_00ce3300()
 }
 
 // @f3 0x00ce2040
+// Start-up code: registers the setting "iXPRewardHackComputerHard".
 #include <stdlib.h>
 
 namespace f3m_00ce2040 {
@@ -4630,6 +4716,7 @@ void __cdecl FUN_00ce2040()
 }
 
 // @f3 0x00ce1860
+// Start-up code: registers the setting "iXPLevelKillNPCAverage".
 #include <stdlib.h>
 
 namespace f3m_00ce1860 {
@@ -4668,6 +4755,7 @@ void __cdecl FUN_00ce1860()
 }
 
 // @f3 0x00ce3420
+// Start-up code: registers the setting "iSkillMasterMin".
 #include <stdlib.h>
 
 namespace f3m_00ce3420 {
@@ -4720,6 +4808,7 @@ void __cdecl FUN_00cf0650()
 }
 
 // @f3 0x00ce1680
+// Start-up code: registers the setting "iXPLevelKillCreatureAverage".
 #include <stdlib.h>
 
 namespace f3m_00ce1680 {
@@ -4822,6 +4911,7 @@ void __cdecl FUN_00ce6eb0()
 }
 
 // @f3 0x00ce07c0
+// Start-up code: registers the setting "fActionPointsAttackGrenade".
 #include <stdlib.h>
 
 namespace f3m_00ce07c0 {
@@ -4872,6 +4962,7 @@ void FUN_00cf9410()
 }
 
 // @f3 0x00ce2820
+// Start-up code: registers the setting "iXPRewardSpeechChallengeVeryHard".
 #include <stdlib.h>
 
 namespace f3m_00ce2820 {
@@ -4910,6 +5001,7 @@ void __cdecl FUN_00ce2820()
 }
 
 // @f3 0x00ce10c0
+// Start-up code: registers the setting "fActionPointsSustainedFireMult".
 #include <stdlib.h>
 
 namespace f3m_00ce10c0 {
@@ -4969,6 +5061,7 @@ void __cdecl FUN_00ce8800()
 }
 
 // @f3 0x00ce21c0
+// Start-up code: registers the setting "iXPLevelPickLockAverage".
 #include <stdlib.h>
 
 namespace f3m_00ce21c0 {
@@ -5007,6 +5100,7 @@ void __cdecl FUN_00ce21c0()
 }
 
 // @f3 0x00ce3240
+// Start-up code: registers the setting "sSkillLevelExpert".
 #include <stdlib.h>
 
 namespace f3m_00ce3240 {
@@ -5045,6 +5139,7 @@ void __cdecl FUN_00ce3240()
 }
 
 // @f3 0x00ce22e0
+// Start-up code: registers the setting "iXPRewardPickLockVeryEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce22e0 {
@@ -5105,6 +5200,7 @@ void __cdecl FUN_00ce87c0()
 }
 
 // @f3 0x00cf4f20
+// Start-up code: registers the setting "fHavokTauRatio".
 #include <stdlib.h>
 
 namespace f3m_00cf4f20 {
@@ -5143,6 +5239,7 @@ void __cdecl FUN_00cf4f20()
 }
 
 // @f3 0x00ce1f20
+// Start-up code: registers the setting "iXPRewardHackComputerVeryEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce1f20 {
@@ -5220,6 +5317,7 @@ void __cdecl FUN_00ce0230()
 }
 
 // @f3 0x00ce0ee0
+// Start-up code: registers the setting "fActionPointsFOVMult".
 #include <stdlib.h>
 
 namespace f3m_00ce0ee0 {
@@ -5280,6 +5378,7 @@ void __cdecl FUN_00cf4cc0()
 }
 
 // @f3 0x00ce25e0
+// Start-up code: registers the setting "iXPLevelSpeechChallengeHard".
 #include <stdlib.h>
 
 namespace f3m_00ce25e0 {
@@ -5413,6 +5512,7 @@ void __cdecl FUN_00cf1c40()
 }
 
 // @f3 0x00ce3120
+// Start-up code: registers the setting "sSkillLevelNovice".
 #include <stdlib.h>
 
 namespace f3m_00ce3120 {
@@ -5507,6 +5607,7 @@ void __cdecl FUN_00cf1540()
 }
 
 // @f3 0x00ce1120
+// Start-up code: registers the setting "fActionPointsVATSMeleeMult".
 #include <stdlib.h>
 
 namespace f3m_00ce1120 {
@@ -5545,6 +5646,7 @@ void __cdecl FUN_00ce1120()
 }
 
 // @f3 0x00ce1800
+// Start-up code: registers the setting "iXPLevelKillNPCEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce1800 {
@@ -5583,6 +5685,7 @@ void __cdecl FUN_00ce1800()
 }
 
 // @f3 0x00ce18c0
+// Start-up code: registers the setting "iXPLevelKillNPCHard".
 #include <stdlib.h>
 
 namespace f3m_00ce18c0 {
@@ -5682,6 +5785,7 @@ void __cdecl FUN_00cf3ee0()
 }
 
 // @f3 0x00ce3360
+// Start-up code: registers the setting "iSkillJourneymanMin".
 #include <stdlib.h>
 
 namespace f3m_00ce3360 {
@@ -5741,6 +5845,7 @@ void __cdecl FUN_00cf1a10()
 }
 
 // @f3 0x00ce4630
+// Start-up code: registers the setting "fPathingLargeActorRadius".
 #include <stdlib.h>
 
 namespace f3m_00ce4630 {
@@ -5800,6 +5905,7 @@ void __cdecl FUN_00cf4960()
 }
 
 // @f3 0x00ce0a60
+// Start-up code: registers the setting "fActionPointsHeal".
 #include <stdlib.h>
 
 namespace f3m_00ce0a60 {
@@ -5838,6 +5944,7 @@ void __cdecl FUN_00ce0a60()
 }
 
 // @f3 0x00ce0640
+// Start-up code: registers the setting "fActionPointsAttackPistol".
 #include <stdlib.h>
 
 namespace f3m_00ce0640 {
@@ -5876,6 +5983,7 @@ void __cdecl FUN_00ce0640()
 }
 
 // @f3 0x00ce1920
+// Start-up code: registers the setting "iXPLevelKillNPCVeryHard".
 #include <stdlib.h>
 
 namespace f3m_00ce1920 {
@@ -5953,6 +6061,7 @@ void __cdecl FUN_00cf4940()
 }
 
 // @f3 0x00ce20a0
+// Start-up code: registers the setting "iXPRewardHackComputerVeryHard".
 #include <stdlib.h>
 
 namespace f3m_00ce20a0 {
@@ -6061,6 +6170,7 @@ void __cdecl FUN_00cf1f40()
 }
 
 // @f3 0x00ce27c0
+// Start-up code: registers the setting "iXPRewardSpeechChallengeHard".
 #include <stdlib.h>
 
 namespace f3m_00ce27c0 {
@@ -6086,6 +6196,7 @@ void __cdecl FUN_00ce27c0()
 }
 
 // @f3 0x00ce2580
+// Start-up code: registers the setting "iXPLevelSpeechChallengeAverage".
 #include <stdlib.h>
 namespace f3m_00ce2580 {
 struct Setting;
@@ -6323,6 +6434,7 @@ extern CleanupObjectCe79d0 DAT_010760f4;
 void __cdecl FUN_00ce79d0(){DAT_010760f4.FUN_008a8440();}
 
 // @f3 0x00ce6380
+// Start-up code: builds a static object from "hp|a".
 namespace f3m_00ce6380 {
 void FUN_00d95720();
 void __cdecl FUN_00c00d1f(void (__cdecl* cleanup)());
@@ -9360,6 +9472,7 @@ void FUN_00cf8490() { FUN_c00d24((unsigned int)&DAT_d978d0); }
 }   // namespace f3m_00cf8490
 
 // @f3 0x00ce86e0
+// Start-up code: builds a static object from "loading_screen01".
 struct SettingCE86E0
 {
     void FUN_0043b7f0(const char*, const char*); 

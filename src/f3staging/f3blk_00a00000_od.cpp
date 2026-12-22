@@ -4,6 +4,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a04480
+// Proposed name (inferred, medium confidence): hkpTransformCollapseUtil::collapseTransformShape
 // 0x00a04480: hkpTransformCollapseUtil::collapseTransformShape(const hkpShape* transformShape, const Options& options,
 // _SharedShapeData& sharedShapeData, Results& resultsOut) of Havok 5.5.0 (hkpUtilities, compiled with
 // /MT /Ox /Ob1 /Oi /Ot /GF /GS-).

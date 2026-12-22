@@ -10,6 +10,7 @@ struct NiPSysFieldMaxDistanceCtlr : NiPSysModifierFloatCtlr
 };
 
 // @fnv 0x00c2b050
+// Proposed name (inferred, low confidence): NiPSysFieldMaxDistanceCtlr::SetModValue
 void NiPSysFieldMaxDistanceCtlr::FUN_00c2b050(float fValue)
 {
     float* p = (float*)(*((float**)(this + 0x3c)));

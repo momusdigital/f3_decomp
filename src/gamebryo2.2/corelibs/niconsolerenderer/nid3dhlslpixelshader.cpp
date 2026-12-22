@@ -1401,6 +1401,7 @@ struct HLSLPixelShader
 
 // Resolves the constant register for pkEntry and uploads uiNumEntries matrix blocks from pvDataSource to the pixel shader via SetPixelShaderConstantF.
 // @fnv 0x00e96fb0
+// Proposed name (inferred, low confidence): NiD3DHLSLPixelShader::SetShaderConstantArray
 bool HLSLPixelShader::FUN_00e96fb0(NiShaderConstantMapEntry* pkEntry, const void* pvDataSource,
                                    unsigned int uiNumEntries, unsigned int uiRegistersPerEntry,
                                    const unsigned short* pusReorderArray)
@@ -2825,6 +2826,7 @@ struct Player
 
 // Resolves an Entry's sound info via m_library if needed, then dispatches playback through m_handler based on the entry's type.
 // @fnv 0x00e96da0
+// Proposed name (inferred, low confidence): NiD3DHLSLPixelShader::SetShaderConstant
 bool Player::FUN_00e96da0(Entry* entry, int arg, int extra)
 {
     SoundInfo info;

@@ -234,6 +234,7 @@ struct RefObj
 };
 // Replaces the global image converter pointer, releasing the previous reference and incrementing the new one's reference count.
 // @f3 0x00434540
+// Proposed name (inferred, low confidence): SetImageConverter
 void AssignImageConverter(NiImageConverter* conv)
 {
     RefObj* p = (RefObj*)conv;
@@ -474,6 +475,7 @@ static inline unsigned short Chan(unsigned int p, const Fmt* s, const Fmt* d, in
 }
 // Converts each 16-bit source pixel to the destination format by remapping its four channels through Chan and OR-ing them together.
 // @fnv 0x00a76d70
+// Proposed name (inferred, low confidence): NiDevImageConverter::Convert16To16
 void FUN_00a76d70(unsigned int uiWidth, unsigned int uiHeight, unsigned int, unsigned char* pucDst, unsigned int,
                   const Fmt* pDstFmt, const unsigned char* pucSrc, const Fmt* pSrcFmt)
 {

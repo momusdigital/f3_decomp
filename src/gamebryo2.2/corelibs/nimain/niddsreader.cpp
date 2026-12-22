@@ -592,6 +592,7 @@ bool NiDDSReader::IsValidBitDepth(unsigned int uiRedMask, unsigned int uiGreenMa
 
 // Parses a DDS header from kIst, validating magic, size, and pixel format, then sets uiWidth, uiHeight, kFormat, bMipmap, and uiFaces.
 // @fnv 0x00a8c1e0
+// Proposed name (inferred, medium confidence): NiDDSReader::ReadHeader
 bool NiDDSReader::FUN_00a8c1e0(NiBinaryStream& kIst, unsigned int& uiWidth, unsigned int& uiHeight,
                                NiPixelFormat& kFormat, bool& bMipmap, unsigned int& uiFaces)
 {

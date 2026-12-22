@@ -26,6 +26,7 @@ void C_006e1480::FUN_006e1480()
 }
 
 struct C_00ab0330 { void* vt; void* f4; void FUN_00ab0330(); };
+// Proposed name (inferred, low confidence): NiTArray::~NiTArray
 void C_00ab0330::FUN_00ab0330()
 {
     vt = &DAT_00e8ad88;

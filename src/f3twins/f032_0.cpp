@@ -34,6 +34,7 @@ extern char DAT_00e9e5c8;
 extern char DAT_00e9e5a4;
 
 struct C_00b13310 { void* FUN_00b13310(unsigned char); };
+// Proposed name (inferred, low confidence): ImageSpaceShaderBlur15::ScalarDeletingDestructor
 void* C_00b13310::FUN_00b13310(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e97e88;
@@ -76,6 +77,7 @@ void* C_00b14830::FUN_00b14830(unsigned char f)
 }
 
 struct C_00b16e50 { void* FUN_00b16e50(unsigned char); };
+// Proposed name (inferred, low confidence): ImageSpaceShaderNoiseScrollAndBlend::ScalarDeletingDestructor
 void* C_00b16e50::FUN_00b16e50(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e9be58;
@@ -96,6 +98,7 @@ void* C_00b175c0::FUN_00b175c0(unsigned char f)
 }
 
 struct C_00b17be0 { void* FUN_00b17be0(unsigned char); };
+// Proposed name (inferred, low confidence): ImageSpaceShaderWaterRainRipple::ScalarDeletingDestructor
 void* C_00b17be0::FUN_00b17be0(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e9cbc8;
@@ -117,6 +120,7 @@ void* C_00b17d30::FUN_00b17d30(unsigned char f)
 }
 
 struct C_00b17ef0 { void* FUN_00b17ef0(unsigned char); };
+// Proposed name (inferred, low confidence): ImageSpaceShaderWaterRainHeightmap::ScalarDeletingDestructor
 void* C_00b17ef0::FUN_00b17ef0(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e9cf20;
@@ -127,6 +131,7 @@ void* C_00b17ef0::FUN_00b17ef0(unsigned char f)
 }
 
 struct C_00b18190 { void* FUN_00b18190(unsigned char); };
+// Proposed name (inferred, low confidence): ImageSpaceShaderWaterSmoothHeightmap::ScalarDeletingDestructor
 void* C_00b18190::FUN_00b18190(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e9d278;
@@ -137,6 +142,7 @@ void* C_00b18190::FUN_00b18190(unsigned char f)
 }
 
 struct C_00b18ff0 { void* FUN_00b18ff0(unsigned char); };
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTFilter::ScalarDeletingDestructor
 void* C_00b18ff0::FUN_00b18ff0(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e9df70;
@@ -147,6 +153,7 @@ void* C_00b18ff0::FUN_00b18ff0(unsigned char f)
 }
 
 struct C_00b19140 { void* FUN_00b19140(unsigned char); };
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTDisplayNormals::ScalarDeletingDestructor
 void* C_00b19140::FUN_00b19140(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e9e0f8;
@@ -157,6 +164,7 @@ void* C_00b19140::FUN_00b19140(unsigned char f)
 }
 
 struct C_00b19290 { void* FUN_00b19290(unsigned char); };
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTDisplayHighW::ScalarDeletingDestructor
 void* C_00b19290::FUN_00b19290(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e9e290;
@@ -167,6 +175,7 @@ void* C_00b19290::FUN_00b19290(unsigned char f)
 }
 
 struct C_00b19530 { void* FUN_00b19530(unsigned char); };
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTDisplayWaterHeight::ScalarDeletingDestructor
 void* C_00b19530::FUN_00b19530(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e9e5c8;

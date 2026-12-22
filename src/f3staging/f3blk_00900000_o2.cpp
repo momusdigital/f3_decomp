@@ -896,6 +896,7 @@ void Vec3Range914b20::FUN_00914b20(unsigned int index, Vec3Elem* apElem)
 }   // namespace f3m_00914b20
 
 // @f3 0x009113b0
+// Proposed name (inferred, medium confidence): bhkExtendedMeshShape::LoadCInfo
 struct Heap7 { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
 extern Heap7 DAT_01090a78;
 struct Stream7 { unsigned int unk00; unsigned int consumed; unsigned int (__cdecl *read)(Stream7*, void*, unsigned int, int, int); };
@@ -2030,6 +2031,7 @@ void Owner91::FUN_0091c320(Source91* result,void* settings)
 }   // namespace f3m_0091c320
 
 // @f3 0x0090f7a0
+// Proposed name (inferred, medium confidence): hkPackedNiTriStripsShape::hkPackedNiTriStripsShape
 extern char  DAT_00e35fc8;
 extern char  DAT_00e35fa4;
 namespace f3m_0090f7a0 {
@@ -2657,6 +2659,7 @@ void Owner9150::FUN_009150b0(Host9150* host)
 }   // namespace f3m_009150b0
 
 // @f3 0x00904560
+// Proposed name (inferred, low confidence): hkpWorld::hkpWorld
 extern const char DAT_00e34e10[];
 namespace f3m_00904560 {
 namespace f3m_00904560 {
@@ -2770,6 +2773,7 @@ FUN_00904560::FUN_00904560(int) {
 }   // namespace f3m_00904560
 
 // @f3 0x0091bd20
+// Proposed name (inferred, low confidence): hkMalleableConstraintCinfo::LoadBinary
 extern const float DAT_00db75c8;
 namespace f3m_0091bd20 {
 
@@ -2873,6 +2877,7 @@ void Owner91bd20::FUN_0091bd20(Arg91bd20* arg0, int arg1)
 }   // namespace f3m_0091bd20
 
 // @f3 0x0091bec0
+// Proposed name (inferred, medium confidence): bhkMalleableConstraint::LinkObject
 extern int DAT_0108ffb4;
 namespace f3m_0091bec0 {
 namespace f3m_0091bec0 {
@@ -3124,6 +3129,7 @@ void __stdcall FUN_00916370(V916370* v) { v->x = v->y = v->z = v->w = 0.0f; }
 }   // namespace f3m_00916370
 
 // @f3 0x0090a700
+// Proposed name (inferred, low confidence): bhkEntityListener::GetRB
 namespace n90a700 {
 struct NiRTTI { const char* name; const NiRTTI* base; };
 extern const NiRTTI DAT_010f3220;
@@ -3196,6 +3202,7 @@ int O90ce10::FUN_0090ce10() { unsigned char t = type; if (t == 6 || t == 7) retu
 }   // namespace f3m_0090ce10
 
 // @f3 0x00902580
+// Proposed name (inferred, low confidence): hkpWorld::unlock
 namespace f3m_00902580 {
 namespace f3m_00902580 { extern void (__stdcall* DAT_00d9b0a0)(void* p); struct H { char pad[0x18]; int a; int b; }; struct O { char pad[0xac]; H* inner; void FUN_00902580(); }; void O::FUN_00902580() { H* h = inner; h->a = -1; h->b = -1; DAT_00d9b0a0(h); } }
 }   // namespace f3m_00902580
@@ -3295,6 +3302,7 @@ FUN_00912cb0::~FUN_00912cb0() {}
 }   // namespace f3m_00912cb0
 
 // @f3 0x0091b5a0
+// Proposed name (inferred, medium confidence): bhkAvoidBox::Init
 extern unsigned long DAT_010f3170;
 namespace AvoidSetupFast
 {
@@ -3526,6 +3534,7 @@ namespace f3m_00902600 { extern void (__stdcall* DAT_00d9b0a0)(void* p); struct 
 }   // namespace f3m_00902600
 
 // @f3 0x0090e980
+// Proposed name (inferred, medium confidence): bhkWaterPhantomCallbackShape::getAabb
 namespace f3m_0090e980 {
 struct V { float x, y, z, w; };
 struct B0e980 { V a; V b; };
@@ -3799,6 +3808,7 @@ void Obj902c40::FUN_00902c40(void* p)
 }   // namespace f3m_00902c40
 
 // @f3 0x0090c140
+// Proposed name (inferred, medium confidence): hkpMotion::ScalarDeletingDestructor
 namespace f3m_0090c140 {
 namespace f3m_0090c140 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); extern char DAT_00dcc494; struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
 struct O0090c140 { void* vt; unsigned short w; O0090c140* FUN_0090c140(unsigned int flags); };
@@ -5008,6 +5018,7 @@ void Object::FUN_0091db80(NameArray* names) {
 }   // namespace f3m_0091db80
 
 // @f3 0x0091b180
+// Proposed name (inferred, medium confidence): bhkAvoidBox::GetViewerStrings
 extern const char* DAT_010f332c;
 namespace f3m_0091b180 {
 namespace register_name_0091b180 {
@@ -6579,6 +6590,7 @@ void ListObject::FUN_009132f0(NameArray* names) {
 }
 
 // @f3 0x00915eb0
+// Proposed name (inferred, medium confidence): hkpBvShape::calcContentStatistics
 namespace f3m_00915eb0 {
 namespace f3m_00915eb0 { extern char DAT_00e36408; extern char DAT_00e36400; }
 struct O00915eb0 { virtual void v0(); virtual void Slot1(void* a, int b, void* c); virtual void v2(); virtual void Slot3(void* a, int b, int c); virtual void v4(); virtual void v5(); virtual void Slot6(); };
@@ -6840,6 +6852,7 @@ void Owner::FUN_009093b0(unsigned int first,unsigned int second,unsigned int thi
 }   // namespace f3m_009093b0
 
 // @f3 0x009092d0
+// Proposed name (inferred, medium confidence): hkDebugDisplay::removeGeometry
 namespace f3m_009092d0 {
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 namespace forward_009092d0 {
@@ -6879,6 +6892,7 @@ void Owner::FUN_009092d0(unsigned int first,unsigned int second,unsigned int thi
 }   // namespace f3m_009092d0
 
 // @f3 0x00909270
+// Proposed name (inferred, medium confidence): hkDebugDisplay::updateGeometry
 namespace f3m_00909270 {
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 namespace forward_00909270 {
@@ -7163,6 +7177,7 @@ FUN_0091d000* Owner::FUN_0091d130(unsigned int argument) {
 }
 
 // @f3 0x009112e0
+// Proposed name (inferred, medium confidence): bhkPackedNiTriStripsShape::CreateClone
 namespace shape_factory_009112e0 {
 extern void (__stdcall* const DAT_00d9b09c)(void*);
 extern void (__stdcall* const DAT_00d9b0a0)(void*);
@@ -7354,6 +7369,7 @@ void Dtor90::FUN_0090bf00() {
 }   // namespace f3m_0090bf00
 
 // @f3 0x0091b8c0
+// Proposed name (inferred, low confidence): bhkMalleableConstraint::SetWrappedConstraintData
 namespace f3m_0091b8c0 {
 namespace n91b8c0 {
 class RefObj {
@@ -8060,6 +8076,7 @@ void FUN_0090cbf0_c::hkpRigidBody_setMotionType(bool a, bool b, bool c)
 }   // namespace f3m_0090cbf0
 
 // @f3 0x009117d0
+// Proposed name (inferred, low confidence): bhkPackedNiTriStripsShape::HasSubShapeFilterFlag
 namespace f3m_009117d0 {
 namespace collision_filter_lookup {
 struct Entry { unsigned int unk00,unk04,filterInfo; };
@@ -8180,6 +8197,7 @@ Object* Object::FUN_00917320(unsigned char flags) {
 }
 
 // @f3 0x00908850
+// Proposed name (inferred, low confidence): hkStepInfo::set
 namespace f3m_00908850 {
 struct StepInfo {float start,end,delta,inverse;StepInfo* FUN_00908850(float,float);};
 StepInfo* StepInfo::FUN_00908850(float a,float b){start=a;end=b;delta=b-a;inverse=delta==0.0f?0.0f:1.0f/delta;return this;}
@@ -8903,6 +8921,7 @@ void Object::FUN_0090c790(void* p){member.Dispatch(p);}
 }   // namespace f3m_0090c790
 
 // @f3 0x0090f000
+// Proposed name (inferred, low confidence): hkpShapeContainer::~hkpShapeContainer
 namespace f3m_0090f000 {
 namespace task1079 {
 struct Base {
@@ -8925,6 +8944,7 @@ void Derived::FUN_0090f000() { this->Derived::~Derived(); }
 }   // namespace f3m_0090f000
 
 // @f3 0x0090c770
+// Proposed name (inferred, low confidence): hkpRigidBody::setInertiaLocal
 namespace f3m_0090c770 {
 namespace task1088 {
 struct Interface {
@@ -8947,6 +8967,7 @@ void Owner::FUN_0090c770(void* p) {
 }   // namespace f3m_0090c770
 
 // @f3 0x009103b0
+// Proposed name (inferred, medium confidence): hkNiTriStripsShape::~hkNiTriStripsShape
 namespace f3m_009103b0 {
 namespace task1165 {
 void __cdecl FUN_0089e890(void*);
@@ -9019,6 +9040,7 @@ FUN_009103b0::~FUN_009103b0()
 }   // namespace f3m_009103b0
 
 // @f3 0x00901e20
+// Proposed name (inferred, low confidence): hkReferencedObject::calcStatistics
 namespace f3m_00901e20 {
 struct Owner901e20;
 
@@ -9052,6 +9074,7 @@ void Owner901e20::FUN_00901e20(Obj901e20* object) {
 }   // namespace f3m_00901e20
 
 // @f3 0x00902400
+// Proposed name (inferred, low confidence): hkpWorld::setMemoryWatchDog
 namespace f3m_00902400 {
 struct RefObj00902400 {
     virtual ~RefObj00902400();
@@ -9177,6 +9200,7 @@ void Obj90a650::FUN_0090a650() {
 }   // namespace f3m_0090a650
 
 // @f3 0x00901870
+// Proposed name (inferred, medium confidence): bhkAabbPhantom::KillCinfo
 extern unsigned long DAT_010f3170;
 namespace f3m_00901870 {
 
@@ -9815,6 +9839,7 @@ FUN_0090c0a0::~FUN_0090c0a0()
 }   // namespace f3m_0090c0a0
 
 // @f3 0x00911480
+// Proposed name (inferred, low confidence): bhkPackedNiTriStripsShape::Cinfo::Cinfo
 namespace f3m_00911480 {
 
 struct RefObj_911480 {
@@ -10017,6 +10042,7 @@ hkpBvShape::hkpBvShape(hkpShape* bound,hkpShape* shape) : hkpShape(26),boundingV
 }   // namespace f3m_00915f80
 
 // @f3 0x0091a5e0
+// Deleting destructor of hkpFirstCdBodyPairCollector (its vtable's first entry).
 #include <windows.h>
 extern DWORD DAT_010f3170;
 namespace f3m_0091a5e0 {
@@ -10177,6 +10203,7 @@ Value* (__thiscall *get)(Object*,unsigned char*);};struct Object {Table* table;v
 }   // namespace f3m_0090ea20
 
 // @f3 0x00911640
+// Proposed name (inferred, medium confidence): bhkPackedNiTriStripsShape::Init
 extern unsigned long DAT_010f3170;
 namespace f3m_00911640 {
 namespace workerA9116 {
@@ -10319,6 +10346,7 @@ void C915Owner::FUN_00915b70(C915Owner* dest,void* map) {
 }   // namespace f3m_00915b70
 
 // @f3 0x00902f70
+// Proposed name (inferred, medium confidence): hkpWorld::finishMtStep
 namespace f3m_00902f70 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 namespace monitorf70 {struct Owner;struct Event {const char* name;unsigned ticks;int unk08;};struct Stream {int unk00;Event* current;int unk08;Event* end;};extern unsigned long DAT_0116913c;extern char DAT_00e34ba0[];extern char DAT_00e32798[];__forceinline void Record(const char* name){Stream* stream=(Stream*)TlsGetValue(DAT_0116913c);Event* e=stream->current;if(e<stream->end){e->name=name;unsigned ticks;
@@ -10390,6 +10418,7 @@ void __cdecl FUN_00901f10(Array* a,int elementSize){int capacity=a->count?2*a->c
 }   // namespace f3m_00901f10
 
 // @f3 0x0091b4c0
+// Proposed name (inferred, medium confidence): hkAvoidBox::~hkAvoidBox
 namespace f3m_0091b4c0 {
 namespace dtor4c0 {extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);extern unsigned long DAT_010f3170;struct Alloc {void FUN_008f6d90(void*,int,int);};struct Ref;struct RefTable {void* unk00;void (__thiscall *destroy)(Ref*);};struct Ref {RefTable* table;long count;};struct Ptr {Ref* p;~Ptr(){Ref* old=p;if(old&&!InterlockedDecrement(&old->count))old->table->destroy(old);}};struct Array {void* data;int size;unsigned capacity;~Array(){if(!(capacity&0x80000000u)){unsigned n=capacity&0x3fffffffu;Alloc* allocator=(Alloc*)TlsGetValue(DAT_010f3170);allocator->FUN_008f6d90(data,n*4,0x17);}}};struct Base {
 int unk00;
@@ -10483,6 +10512,7 @@ void C911CopyOwner::FUN_009111f0(C911Output* dest) {
 }   // namespace f3m_009111f0
 
 // @f3 0x00917f50
+// Proposed name (inferred, low confidence): hkArray::~hkArray
 extern unsigned long DAT_010f3170;
 namespace f3m_00917f50 {
 namespace workerA917f {
@@ -10532,6 +10562,7 @@ void C902Owner::FUN_00902450(void* a,void* b,void* c) {
 }   // namespace f3m_00902450
 
 // @f3 0x00902060
+// Proposed name (inferred, medium confidence): hkpMoppCode::calcContentStatistics
 extern char DAT_00e34a74[],DAT_00e34a6c[];
 namespace f3m_00902060 {
 namespace workerA9020 {
@@ -10555,6 +10586,7 @@ void Owner::FUN_00902060(Writer*writer) {
 }   // namespace f3m_00902060
 
 // @f3 0x0091b420
+// Proposed name (inferred, medium confidence): hkAvoidBox::hkAvoidBox
 namespace f3m_0091b420 {
 namespace workerB91b420 {extern void* DAT_00e3668c;struct Source{int value;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int bounds;};
 struct Base{void* vtable;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;int unk8c;int unk90;int unk94;int unk98;int unk9c;int unka0;int unka4;int unka8;int unkac;int unkb0;int unkb4;int unkb8;int unkbc;int unkc0;int unkc4;int unkc8;int unkcc;void FUN_00978f10(void*,int);Base(Source* s){FUN_00978f10(&s->bounds,s->value);}~Base();};
@@ -10585,6 +10617,7 @@ int C903Owner::FUN_00903760() {
 }   // namespace f3m_00903760
 
 // @f3 0x00908780
+// Proposed name (inferred, medium confidence): hkpWorld::setCollisionFilter
 namespace f3m_00908780 {
 namespace Context908 {extern unsigned long DAT_010f3170;extern void* (__stdcall* DAT_00d9b080)(unsigned long);struct Memory{void* FUN_008f6d30(unsigned,unsigned);};struct Object;struct ObjectMethods{void (__thiscall* destroy)(Object*,unsigned);};extern ObjectMethods DAT_00e34b64;extern int DAT_00e34b58,DAT_00e34b44,DAT_00e34b38,DAT_00e34b2c;struct ReferencedFilterBase{ObjectMethods* table;unsigned short size;short refs;};
 struct hkpCollidableCollidableFilter{void* table;};struct hkpShapeCollectionFilter{void* table;};struct hkpRayShapeCollectionFilter{void* table;};struct hkpRayCollidableFilter{void* table;};
@@ -10930,6 +10963,7 @@ Data* Owner::FUN_0091c080(bool* created) {
 }
 
 // @f3 0x00900fd0
+// Proposed name (inferred, low confidence): bhkRigidBodyCinfo::bhkRigidBodyCinfo
 namespace f3m_00900fd0 {
 namespace workerA900f {
 struct Array {void*data;int size;unsigned capacity;Array():capacity(0x80000000u),data(0),size(0){}};
@@ -10978,6 +11012,7 @@ void Angle91a4::FUN_0091a460(float angle){if(angle>DAT_00dc0760)angle=RoundedVal
 }   // namespace f3m_0091a460
 
 // @f3 0x00902dd0
+// Proposed name (inferred, medium confidence): hkpWorld::stepDeltaTime
 #include "havok/hkMonitorStream.h"
 namespace f3m_00902dd0 {
 namespace Timer902d {
@@ -11098,6 +11133,7 @@ struct PacketObject { O009020d0* object; }; void __fastcall hkpContactMgrFactory
 }   // namespace f3m_009020d0
 
 // @f3 0x0090e950
+// Proposed name (inferred, medium confidence): bhkWaterPhantomCallbackShape::calcContentStatistics
 namespace f3m_0090e950 {
 namespace f3m_0090e950 { extern char DAT_00e35edc; }
 struct O0090e950 { virtual void v0(); virtual void Slot1(void* a, int b, int c); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void Slot6(); };
@@ -11106,6 +11142,7 @@ struct PacketObject { O0090e950* object; }; void __fastcall FUN_0090e950(int con
 }   // namespace f3m_0090e950
 
 // @f3 0x00916190
+// Proposed name (inferred, medium confidence): hkpBoxShape::calcContentStatistics
 namespace f3m_00916190 {
 namespace f3m_00916190 { extern char DAT_00e364f0; }
 struct O00916190 { virtual void v0(); virtual void Slot1(void* a, int b, int c); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void Slot6(); };
@@ -11148,6 +11185,7 @@ void* LookupTable::FUN_0090b080(const LookupKey* key)
 }   // namespace f3m_0090b080
 
 // @f3 0x00914120
+// Proposed name (inferred, low confidence): bhkBoxShape::GetCinfo
 struct Quaternion914120 { float x, y, z, w; };
 struct Holder914120 {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -11355,6 +11393,7 @@ int SourceOwner::FUN_0091c870()
 }
 
 // @f3 0x009144f0
+// Proposed name (inferred, medium confidence): bhkBoxShape::CreateCinfo
 extern float DAT_00f7a690;
 namespace f3m_009144f0 {
 namespace f3_009144f0 {
@@ -11544,6 +11583,7 @@ Array918::~Array918()
 }   // namespace f3m_00918490
 
 // @f3 0x0091a2c0
+// Proposed name (inferred, low confidence): hkAvoidBox::ResetHits
 namespace f3m_0091a2c0 {
 
 struct Slot91a {
@@ -12617,6 +12657,7 @@ void Holder917::FUN_00917120(const Pt3_917* in, Vec4_917* out)
 }   // namespace f3m_00917120
 
 // @f3 0x00916fc0
+// Proposed name (inferred, medium confidence): hkpConvexShape::getCentre
 extern int DAT_01268798;
 namespace f3m_00916fc0 {
 
@@ -12653,6 +12694,7 @@ void Shape916fc0::FUN_00916fc0(Vec916fc0* center)
 }   // namespace f3m_00916fc0
 
 // @f3 0x0091b0d0
+// Proposed name (inferred, low confidence): hkAvoidBox::BuildOverlapMask
 namespace f3m_0091b0d0 {
 namespace f3m_0091b0d0 {
 
@@ -13356,6 +13398,7 @@ void hkpCharacterProxy::hkpCharacterProxy_extractSurfaceConstraintInfo(const hkp
 }   // namespace f3m_0091e390
 
 // @f3 0x0090e7c0
+// Proposed name (inferred, medium confidence): hkpShape::getMaximumProjection
 namespace f3m_0090e7c0 {
 struct __declspec(align(16)) V7c0
 {
@@ -13533,6 +13576,7 @@ void Obj_99a0::FUN_009099a0(const Vec4_99a0& center, float r, int c, int d)
 }   // namespace f3m_009099a0
 
 // @f3 0x0090a1f0
+// Proposed name (inferred, low confidence): hkDebugDisplay::displayRayModelSpace
 namespace f3m_0090a1f0 {
 namespace f3m_0090a1f0 {
 struct __declspec(align(16)) V4 {
@@ -13749,6 +13793,7 @@ void Stub::FUN_00904410(int a1, int a2, int a3, int a4)
 }   // namespace f3m_00904410
 
 // @f3 0x0090a540
+// Proposed name (inferred, low confidence): hkDebugDisplay::displayFrame
 namespace f3m_0090a540 {
 struct __declspec(align(16)) Local0090a540
 {
@@ -13771,6 +13816,7 @@ void Obj0090a540::FUN_0090a540(int first, float value, int count)
 }   // namespace f3m_0090a540
 
 // @f3 0x0090a360
+// Proposed name (inferred, low confidence): hkDebugDisplay::displayRayModelSpace
 namespace f3m_0090a360 {
 struct Math360Local
 {
@@ -13804,6 +13850,7 @@ void Outer360::FUN_0090a360(int a, int b, int c, int d, int e)
 }   // namespace f3m_0090a360
 
 // @f3 0x0090ef10
+// Proposed name (inferred, medium confidence): bhkAcousticSpacePhantomCallbackShape::phantomEnterEvent
 namespace f3m_0090ef10 {
 namespace workerB90ef10 {
 
@@ -14131,6 +14178,7 @@ void __thiscall FUN_00909aa0_Object::FUN_00909aa0(int arg1,
 }   // namespace f3m_00909aa0
 
 // @f3 0x00902510
+// Proposed name (inferred, medium confidence): hkpWorld::castRay
 namespace f3m_00902510 {
 struct C902510 {
     int pad00[0x15];
@@ -14162,6 +14210,7 @@ void C902510::FUN_00902510(void* a, void* b)
 }   // namespace f3m_00902510
 
 // @f3 0x00909560
+// Proposed name (inferred, low confidence): hkDebugDisplay::displayRay
 namespace f3m_00909560 {
 struct FUN_00909560_ArrayObject
 {
@@ -14242,6 +14291,7 @@ void caller_stub() { g_out = FUN_0091e120(g_in, (Vec4E*)g_in, (float)g_in, *(W4*
 }   // namespace f3m_0091e120
 
 // @f3 0x009107f0
+// Proposed name (inferred, medium confidence): hkNiTriStripsShape::getChildShape
 #include <new>
 extern const double FUN_00dbe7c0;
 namespace f3m_009107f0 {
@@ -14457,6 +14507,7 @@ FUN_00918520::~FUN_00918520()
 }   // namespace f3m_00918520
 
 // @f3 0x00910080
+// Proposed name (inferred, medium confidence): hkNiTriStripsShape::getAabbImpl
 namespace f3m_00910080 {
 namespace f3m_00910080 {
 
@@ -16068,6 +16119,7 @@ void FUN_00901e90(Array* a,int size,int stride){Heap* h=(Heap*)DAT_00d9b080(DAT_
 }   // namespace f3m_00901e90
 
 // @f3 0x0090f0a0
+// Proposed name (inferred, low confidence): hkPackedNiTriStripsData::CreateObject
 namespace f3m_0090f0a0 {
 namespace c90f0a0 {
 void* __cdecl FUN_0089eb90(unsigned int size);
@@ -16111,6 +16163,7 @@ c90f0a0::Product* FUN_0090f0a0()
 }   // namespace f3m_0090f0a0
 
 // @f3 0x00917050
+// Proposed name (inferred, medium confidence): hkpConvexShape::castRayWithCollector
 namespace f3m_00917050 {
 namespace f3m_00917050 {
 
@@ -16369,6 +16422,7 @@ bool Q8World::FUN_00908dc0(const V4& pos) throw()
 }   // namespace f3m_00908dc0
 
 // @f3 0x0090f290
+// Proposed name (inferred, low confidence): hkPackedNiTriStripsShape::PreCalcAabb
 namespace f3m_0090f290 {
 namespace f3m_0090f290 {
 
@@ -16625,6 +16679,7 @@ void ZDebugDisplay::FUN_00909ae0(const hkVector4& plane, const hkVector4& offset
 }   // namespace f3m_00909ae0
 
 // @f3 0x00914570
+// Proposed name (inferred, medium confidence): bhkBoxShape::Init
 extern unsigned long DAT_010f3170;
 extern float DAT_00f7a690;
 namespace f3m_00914570 {
@@ -16875,6 +16930,7 @@ void FUN_00900570(NiAVObj* obj, float* col, float* w)
 }
 
 // @f3 0x0091b1d0
+// Proposed name (inferred, low confidence): hkAvoidBox::CreateBoxBody
 extern const double DAT_00e36670;
 extern unsigned long DAT_010f3170;
 extern float DAT_00f7a690;
@@ -17080,6 +17136,7 @@ void AvoidBox::FUN_0091b1d0()
 }   // namespace f3m_0091b1d0
 
 // @f3 0x0090fe50
+// Proposed name (inferred, low confidence): hkNiTriStripsShape::PreCalcAabb
 namespace f3m_0090fe50 {
 // 0x0090fe50 (550 B): strips collision shape, rebuild the cached world-space
 // bounds for a transform. Stores the transform, resets the bounds, then for
@@ -17181,6 +17238,7 @@ void Geom::FUN_0090fe50(const Transform* t)
 }   // namespace f3m_0090fe50
 
 // @f3 0x0091c460
+// Proposed name (inferred, medium confidence): hkLimitedHingeConstraintCinfo::LoadBinary
 namespace f3m_0091c460 {
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 namespace n91c460 {
@@ -17479,6 +17537,7 @@ void Obj90c660::FUN_0090c660()
 }   // namespace f3m_0090c660
 
 // @f3 0x0091a270
+// Proposed name (inferred, medium confidence): bhkAvoidBox::~bhkAvoidBox
 extern const void* DAT_00e332e4;
 namespace f3m_0091a270 {
 namespace f3_0091a270 {
@@ -17732,6 +17791,7 @@ void Context::hkpCharacterContext_update(const Input& input, Vector& output)
 }   // namespace f3m_00919f90
 
 // @f3 0x0090f490
+// Proposed name (inferred, medium confidence): hkPackedNiTriStripsShape::getAabbImpl
 namespace f3m_0090f490 {
 namespace S0090f490_ns {
 
@@ -17853,6 +17913,7 @@ void S0090f490_Shape::FUN_0090f490(const Matrix& m, float extra, Bounds* out)
 }   // namespace f3m_0090f490
 
 // @f3 0x00916c50
+// Proposed name (inferred, low confidence): hkAabbUtil::calcAabb
 #include <math.h>
 namespace f3m_00916c50 {
 // 0x00916c50: hkpAabbUtil::calcAabb(const hkTransform& localToWorld, const hkVector4& halfExtents,
@@ -18577,6 +18638,7 @@ void World::FUN_00904da0(const Aabb& aabb)
 }   // namespace f3m_00904da0
 
 // @f3 0x0090d750
+// Proposed name (inferred, medium confidence): hkpRigidBody::applyPointImpulse
 extern unsigned long DAT_010f3170;
 namespace f3m_0090d750 {
 
@@ -18666,6 +18728,7 @@ void o55_0090d750::Body::FUN_0090d750(const Vec4& imp, const Vec4& p)
 }   // namespace f3m_0090d750
 
 // @f3 0x0091a630
+// Proposed name (inferred, low confidence): hkAvoidBox::SetPositionAndDirection
 #include <math.h>
 extern float FUN_00f7ae50[];
 extern bool g_bFreezeBounds;
@@ -21979,6 +22042,7 @@ void TargetLoad::FUN_009138b0(LoadContext* context){
 }   // namespace f3m_009138b0
 
 // @f3 0x0091ab40
+// Proposed name (inferred, low confidence): hkAvoidBox::CastGroundRays
 namespace f3m_0091ab40 {
 
 struct hkBool
@@ -24287,6 +24351,7 @@ void __stdcall FUN_0090ee80(void* a1, A2* a2, Handler* a3) {
 }   // namespace f3m_0090ee80
 
 // @f3 0x0090f950
+// Proposed name (inferred, medium confidence): hkPackedNiTriStripsShape::getChildShape
 #include <new>
 namespace f3m_0090f950 {
 
@@ -24447,6 +24512,7 @@ float* Obj::FUN_00916290(const V4* p, float* out)
 }   // namespace f3m_00916290
 
 // @f3 0x0091a360
+// Proposed name (inferred, low confidence): hkAvoidBox::GetGridSamplePoint
 extern const unsigned char kPattern[72];
 extern const float kFrac[3];
 extern const double kOneThird;
@@ -24905,6 +24971,7 @@ PhysicsSystem* WorldState::FUN_009035e0() {
 }   // namespace f3m_009035e0
 
 // @f3 0x0091afd0
+// Proposed name (inferred, low confidence): hkAvoidBox::TestGridCellPenetration
 namespace f3m_0091afd0 {
 struct __declspec(align(16)) S0091afd0_Vec4 { float x, y, z, w; };
 
@@ -25264,6 +25331,7 @@ void __cdecl FUN_009172d0(Input* input) {
 }   // namespace f3m_009172d0
 
 // @f3 0x009172f0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00e3655c;
 namespace f3m_009172f0 {
 namespace f3m_009172f0 {
@@ -25453,6 +25521,7 @@ FUN_00919e50::FUN_00919e50(const Manager* manager, int initialState)
 }   // namespace f3m_00919e50
 
 // @f3 0x00915e30
+// Proposed name (inferred, medium confidence): bhkBlendController::CreateClone
 namespace f3m_00915e30 {
 class NiMemObject
 {

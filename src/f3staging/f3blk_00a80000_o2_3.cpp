@@ -4,6 +4,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00a81960
+// Proposed name (inferred, low confidence): hkXmlParser::nextNode
 #include <windows.h>
 extern const char DAT_00e883e4[];
 extern const char DAT_00e883ec[];

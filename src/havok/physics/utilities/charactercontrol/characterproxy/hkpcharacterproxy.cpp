@@ -1628,6 +1628,7 @@ __forceinline void S_00cad500_Normalize3(S_00cad500_V4& v, float zero, float thr
 
 // Copies fields from a, normalizes m_40, zeroes m_20, runs FUN_00c9c670/RemoveListener over the m_8c and m_98 entries, then registers 0x1300 on m_30 unless present.
 // @f3 0x0091df10
+// Proposed name (inferred, medium confidence): hkpCharacterProxy::updateFromCinfo
 struct S_00cad500_RefStub
 {
     void FUN_009316e0();
@@ -1790,6 +1791,7 @@ struct hkpCharacterProxy {
 };
 
 // @f3 0x0091ddf0
+// Proposed name (inferred, medium confidence): hkpCharacterProxy::getCinfo
 static void CopyVec(hkVector4& dst, const hkVector4& src)
 {
     float* d = reinterpret_cast<float*>(&dst);

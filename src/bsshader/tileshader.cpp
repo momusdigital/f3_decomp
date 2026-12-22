@@ -546,6 +546,7 @@ struct FUN_00bca6c0_shell : NiShader
 };
 // Calls NiShader::Initialize, then releases three pairs of reference-counted objects and a NiD3DPass, clearing each pointer and returning true.
 // @fnv 0x00bca6c0
+// Proposed name (inferred, low confidence): TileShader::Initialize
 bool FUN_00bca6c0_shell::FUN_00bca6c0()
 {
     NiShader::Initialize();
@@ -2047,6 +2048,7 @@ struct TileShaderS
 };
 
 // @fnv 0x00bca980
+// Proposed name (inferred, low confidence): TileShader::SetupGeometry
 void TileShaderS::FUN_00bca980(const NiPropertyState* state)
 {
     ShaderManager* mgr = DAT_011f91e0;

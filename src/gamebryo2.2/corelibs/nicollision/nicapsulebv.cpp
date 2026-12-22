@@ -395,6 +395,7 @@ struct S_00ea04b0_Obj
 
 // Allocates an S_00ea04b0_Obj from two global Vec3 values, calls vfn_00 with arg, and returns the object.
 // @fnv 0x00ea04b0
+// Proposed name (inferred, medium confidence): NiCapsuleBV::CreateFromStream
 S_00ea04b0_Obj* CreateObjWithArg(void* arg)
 {
     S_00ea04b0_Obj* p = new S_00ea04b0_Obj(DAT_011f426c, DAT_011a946c);
@@ -1498,6 +1499,7 @@ struct DistanceData
 };
 // Tests a moving capsule against a triangle for static overlap and swept collision, returning contact time, point, and normal.
 // @fnv 0x00e9fdc0
+// Proposed name (inferred, low confidence): NiCapsuleBV::CapsuleTriFindIntersect
 bool __cdecl FUN_00e9fdc0(float afTime, Capsule* apCapsule, Vec3* a2, const Vec3* apTriA, Vec3* apTriB, Vec3* apTriC,
                           Vec3* a6, float* a7, Vec3* apPoint, bool abNormal, Vec3* apNormal, Vec3* apNormal2)
 {

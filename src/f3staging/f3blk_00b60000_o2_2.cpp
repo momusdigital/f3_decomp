@@ -130,6 +130,7 @@ void FUN_00b6cc10()
 }   // namespace f3m_00b6cc10
 
 // @f3 0x00b6d010
+// Proposed name (inferred, medium confidence): ShadowLightShader::PresetZOnlyPasses_1x
 namespace f3m_00b6d010 {
 
 
@@ -562,6 +563,7 @@ void __cdecl FUN_00b6b8c0()
 }   // namespace f3m_00b6b8c0
 
 // @f3 0x00b6af40
+// Proposed name (inferred, medium confidence): ShadowLightShader::PresetEnvMapPasses_1x
 namespace f3m_00b6af40 {
 
 namespace fo3_b6af40 {

@@ -113,6 +113,7 @@ struct FUN_00d33830_cls : ::hkpConvexListAgentData
 };
 
 // @fnv 0x00d33830
+// Proposed name (inferred, medium confidence): hkpConvexListAgent::createZombie
 void __thiscall FUN_00d33830_cls::FUN_00d33830(int aiArg)
 {
         if (m_inGskMode)
@@ -155,6 +156,7 @@ void __thiscall FUN_00d33850_cls::hkpConvexListAgent_switchToGskMode(int a)
 
 // Forwards all five arguments to FUN_00d33ca0 and returns its result.
 // @fnv 0x00d33da0
+// Proposed name (inferred, medium confidence): hkpConvexListAgent::linearCast
 void* __stdcall FUN_00d33da0(void* a, void* b, void* c, void* d, void* e)
 {
     return ((void*(__cdecl*)(void*, void*, void*, void*, void*))FUN_00d33ca0)(a, b, c, d, e);
@@ -703,6 +705,7 @@ struct ContactAgent
     unsigned char flag84;
     void FUN_00d33890(void*);
 };
+// Proposed name (inferred, medium confidence): hkpConvexListAgent::cleanup
 void ContactAgent::FUN_00d33890(void* input)
 {
     if (flag84)

@@ -12,6 +12,7 @@ struct FUN_00d62fe0_cls
 };
 
 // @fnv 0x00d62fe0
+// Proposed name (inferred, medium confidence): hkpWorldSnapshotViewer::~hkpWorldSnapshotViewer
 void __thiscall FUN_00d62fe0_cls::FUN_00d62fe0()
 {
     *(int*)this = (int)&DAT_010d1720;

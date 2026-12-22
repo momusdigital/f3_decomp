@@ -1932,6 +1932,7 @@ struct Big
 
 // Fills the 7 Block entries in blk from src with conditional overrides based on src flags, and fills the 100-byte table with fixed values.
 // @f3 0x00985630
+// Proposed name (inferred, medium confidence): hkpCollisionDispatcher::initCollisionQualityInfo
 // Fills the six collision quality records and the 10 by 10 quality lookup table of the collision dispatcher
 // from the settings of the world.
 namespace cq985630 {

@@ -24,6 +24,7 @@ struct FUN_00cfd3f0_class {
 };
 
 // @fnv 0x00cfd3f0
+// Proposed name (inferred, low confidence): hkpSimpleConstraintContactMgr::getContactPoint
 char* FUN_00cfd3f0_class::FUN_00cfd3f0(unsigned short index)
 {
     return (char*)m_3c + 0x30 + (unsigned char)*(unsigned char*)((char*)m_20 + index) * 32;
@@ -99,6 +100,7 @@ struct FUN_00cfd410_class {
 };
 
 // @fnv 0x00cfd410
+// Proposed name (inferred, low confidence): hkpSimpleConstraintContactMgr::getContactPointProperties
 unsigned char* FUN_00cfd410_class::FUN_00cfd410(unsigned short index) {
     unsigned char* pIndices = m_20;
     unsigned int value = pIndices[index];
@@ -437,6 +439,7 @@ public:
 };
 
 // @f3 0x00987260
+// Proposed name (inferred, medium confidence): hkpSimpleContactConstraintData::freeContactPoint
 struct hkpConstraintInstanceCFD2F3
 {
     char m_acUnk00[0x28];
@@ -617,6 +620,7 @@ public:
 };
 
 // @f3 0x00987380
+// Proposed name (inferred, medium confidence): hkpSimpleConstraintContactMgr::removeContactPointImpl
 struct EntityListeners1444 {
 int unk000;
 int unk004;
@@ -1527,6 +1531,7 @@ struct FUN_00cfd800_mgr {
 };
 
 // @f3 0x009879c0
+// Proposed name (inferred, medium confidence): hkpSimpleConstraintContactMgr::setContactPointProperties
 extern double FUN_00dcc598;
 void* FUN_00cfd800_mgr::FUN_00cfd800(const CdBodyQ& a, const CdBodyQ& b, int maxNum, ContactPropsQ* cpi)
 {
@@ -1629,6 +1634,7 @@ void __cdecl FUN_00d01850(void*, Ctx*);
 void __cdecl FUN_00d00110(Obj*, Ctx*);
 // Dispatches an event context to m0c and to two objects with m204 set; result 1 calls v8(a4[1], a9), otherwise *a8 receives the context float; returns the result.
 // @f3 0x00986e90
+// Proposed name (inferred, medium confidence): hkpSimpleConstraintContactMgr::addToiImpl
 int Cls::FUN_00cfce80(int a1, int a2, int a3, int* a4, float a5, int a6, int a7, float* a8, int a9) {
     Obj* o = FUN_00cfd800(a1, a2, 7, a9);
     Obj* p = (Obj*)((unsigned)o ^ m58 ^ m5c);

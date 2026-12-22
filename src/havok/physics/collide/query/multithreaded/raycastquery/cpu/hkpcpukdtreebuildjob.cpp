@@ -507,6 +507,7 @@ void __cdecl FUN_00d947e0( S00d947e0_Obj** a1, S00d947e0_Queue* apQueue, S00d947
 }
 
 // @f3 0x00a239c0
+// Proposed name (inferred, low confidence): hkBuildJacobiansFromTask
 namespace f3m_00a239c0 {
 // 0x00a239c0: hkCpuBuildJacobiansFromTask of Havok 5.5.0 (hkpDynamics, hkpCpuBuildJacobiansJob.cpp), a file-local
 // (static) function: for every atom info of a build-jacobians task it points the constraint query at the constraint's

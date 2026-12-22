@@ -17,6 +17,7 @@ void __cdecl FUN_00ae6990(void);
 void __cdecl FUN_00ae89e0(void);
 
 struct S_00b0fb30 { char pad[0x64]; int f; void* __thiscall FUN_00b0fb30(void); };
+// Proposed name (inferred, low confidence): BSBatchRenderer::GeometryGroup::GeometryGroup
 void* S_00b0fb30::FUN_00b0fb30(void)
 {
     FUN_00c01f76(this, 0x14, 5, (void*)FUN_00ae6990, (void*)FUN_00ae89e0);
@@ -226,6 +227,7 @@ void __fastcall FUN_00b44050(void*);
 void FUN_0089ec10(void*, int);
 
 struct C_00b445c0 { void* FUN_00b445c0(unsigned char); };
+// Proposed name (inferred, medium confidence): BoltShaderProperty::ScalarDeletingDestructor
 void* C_00b445c0::FUN_00b445c0(unsigned char f)
 {
     FUN_00b44050(this);
@@ -328,6 +330,7 @@ void C_00b466f0::FUN_00b466f0_(float* o)
 
 
 struct C_00b468f0 { char pad[0x2c]; char* m2c; void FUN_00b468f0(float*); };
+// Proposed name (inferred, low confidence): BSRefractionFirePeriodController::GetTargetFloatValue
 void C_00b468f0::FUN_00b468f0(float* out)
 {
     *out = (float)*(int*)(m2c + 228);
@@ -614,6 +617,7 @@ void __fastcall FUN_00b5a2a0(void*);
 void __cdecl FUN_0089ec10(void*, unsigned int);
 
 struct C_00b5b280 { void* FUN_00b5b280(unsigned char f); };
+// Proposed name (inferred, low confidence): BSCubeMapCamera::ScalarDeletingDestructor
 void* C_00b5b280::FUN_00b5b280(unsigned char f)
 {
     FUN_00b5a2a0(this);

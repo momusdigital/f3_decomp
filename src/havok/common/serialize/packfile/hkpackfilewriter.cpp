@@ -177,6 +177,7 @@ void __cdecl chasePointers(void* apArg1, void* apArg2, void* apArg3)
 extern "C" void __cdecl GetOrAddString(void);
 
 // @fnv 0x00dbdef0
+// Only jumps to 0x00c01980.
 void __cdecl FUN_00dbdef0()
 {
     GetOrAddString();

@@ -7,6 +7,7 @@ extern volatile long DAT_0106ca6c;
 extern char DAT_00db785c;
 
 struct C_00424d00 { void* vt; void FUN_00424d00(); };
+// Proposed name (inferred, medium confidence): BSTask::~BSTask
 void C_00424d00::FUN_00424d00()
 {
     vt = &DAT_00db785c;

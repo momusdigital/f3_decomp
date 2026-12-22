@@ -116,6 +116,7 @@ void* C_00a9f4e0::FUN_00a9f4e0()
 }
 
 struct C_00aa0b10 { void* vt; void* FUN_00aa0b10(); };
+// Proposed name (inferred, medium confidence): BSMultiBoundAABB::BSMultiBoundAABB
 void* C_00aa0b10::FUN_00aa0b10()
 {
     FUN_00aad5f0(this);
@@ -133,6 +134,7 @@ void* C_00aad5f0::FUN_00aad5f0()
 }
 
 struct C_00aad690 { void* vt; void* FUN_00aad690(); };
+// Proposed name (inferred, medium confidence): BSMultiBoundSphere::BSMultiBoundSphere
 void* C_00aad690::FUN_00aad690()
 {
     FUN_00aad5f0(this);

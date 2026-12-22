@@ -412,6 +412,7 @@ int __cdecl FUN_00dd6510(const __m128* normal, VecArr_00dd6c10* vectors, int fir
 }
 
 // @f3 0x00a578b0
+// Proposed name (inferred, low confidence): hkGeometryUtility::findFirstHullEdge
 extern "C" void _ReadWriteBarrier();
 
 int __cdecl FUN_00a57240(const __m128*, VecArr_00dd6c10*, int, int, PlanePoint*, PlanePoint*);

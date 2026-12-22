@@ -208,6 +208,7 @@ static void FUN_00cff9b0(Array833& listeners)
 }
 // Invokes HandleContactPointEvent on each non-null contact point listener in world->contactPointListeners, then removes null entries via FUN_00cff9b0.
 // @f3 0x009884d0
+// Proposed name (inferred, medium confidence): hkpEntityCallbackUtil::fireContactPointCallbackInternal
 void __cdecl FUN_00cfff00(World833* world, ContactPointEvent* event)
 {
     ActionArrayF3& listeners = world->m_actionListeners;
@@ -406,6 +407,7 @@ struct Class_00cffab0
 
 // Calls vfn2 on the container's listeners, then vfn4 / vfn6 on the other listener arrays until each is empty, with UpdateNodeSlotIndices in between.
 // @f3 0x00987de0
+// Proposed name (inferred, medium confidence): hkpEntityCallbackUtil::fireEntityRemoved
 void __cdecl FUN_00cffab0(Class_00cffab0* obj)
 {
     Container_00cffab0* container = obj->m_container214;

@@ -245,6 +245,7 @@ struct NiMeshParticleSystem
     void* __thiscall Destroy(unsigned int);
 };
 // @fnv 0x00c21ed0
+// Proposed name (inferred, medium confidence): NiMeshParticleSystem::ScalarDeletingDestructor
 void* __thiscall NiMeshParticleSystem::Destroy(unsigned int flags)
 {
     m_kNode.RemoveAll();

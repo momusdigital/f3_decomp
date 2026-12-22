@@ -28,6 +28,7 @@ struct FUN_00d08350 {
 
 // Stores the address of DAT_010ccf8c into m_p and, if arg's low bit is set, deallocates self before returning it.
 // @fnv 0x00d08350
+// Proposed name (inferred, medium confidence): NameFromAddress::ScalarDeletingDestructor
 void* __thiscall FUN_00d08350::Set(void* arg)
 {
     void* self = this;
@@ -342,6 +343,7 @@ struct FUN_00d0a1a0 {
 
 // Sets a and b to the addresses of two globals, frees this if p has bit 0 set, and returns this.
 // @f3 0x00a649d0
+// Proposed name (inferred, medium confidence): hkStatisticsCollector::ScalarDeletingDestructor
 extern int DAT_00e86ec8;
 int __thiscall FUN_00d0a1a0::Init(int aiFlags)
 {

@@ -259,6 +259,7 @@ struct S_00a82cf0
 };
 // Resets two vtable pointers, clears both maps, frees the pointer at offset 8, and deallocates this when f has bit 0 set.
 // @fnv 0x00a82cf0
+// Proposed name (inferred, medium confidence): NiTPointerMap::ScalarDeletingDestructor
 void* S_00a82cf0::FUN_00a82cf0(unsigned int auiFlags)
 {
     *(void**)this = (void*)&DAT_0109e52c;

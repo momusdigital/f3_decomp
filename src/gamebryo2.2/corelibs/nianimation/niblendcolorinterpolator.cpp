@@ -100,6 +100,7 @@ struct NiBlendColorInterpolator_shell : NiBlendColorInterpolator
     void* FUN_00a56070(unsigned int flags);
 };
 // @fnv 0x00a56070
+// Proposed name (inferred, medium confidence): NiD3DShaderConstantMap::ScalarDeletingDestructor
 void* NiBlendColorInterpolator_shell::FUN_00a56070(unsigned int flags)
 {
     DestroyInterpolatorArray(this);

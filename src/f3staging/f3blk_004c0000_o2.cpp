@@ -1529,6 +1529,7 @@ void Object4d3470::FUN_004d3470(Pair4d3470 value)
 }
 
 // @f3 0x004c4e90
+// Proposed name (inferred, low confidence): NiColorInterpolator::~NiColorInterpolator
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 
 class RefObjK {
@@ -2374,6 +2375,7 @@ void Cell_4cf0::FUN_004d4cf0(Vec3_4cf0* out)
 }
 
 // @f3 0x004d3260
+// Proposed name (inferred, medium confidence): TESObjectLIGH::GetNoFlicker
 struct AeFlagHolder
 {
     int unk00;
@@ -2771,6 +2773,7 @@ void FUN_004d3b40_Obj::FUN_004d3b40(bool bSet)
 }
 
 // @f3 0x004d33a0
+// Proposed name (inferred, low confidence): TESObjectCELL::GetInteriorData
 struct Obj4d33a0 {
     int unk00;
     int unk04;
@@ -3363,6 +3366,7 @@ void FUN_004c4bd0(float* value, float minimum, float maximum)
 }
 
 // @f3 0x004c8f00
+// Proposed name (inferred, low confidence): TESObjectLAND::GetCellX
 class PrimaryRecord {
 public:
     unsigned int unk00;
@@ -3846,6 +3850,7 @@ void FUN_004de3f0_Owner::FUN_004de3f0(int value)
 }
 
 // @f3 0x004d3800
+// Proposed name (inferred, low confidence): GetDistance2D
 #include <math.h>
 float FUN_004d3800(float firstX, float firstY, float secondX, float secondY) {
     float deltaX = firstX - secondX;
@@ -4048,6 +4053,7 @@ void TestClass::FUN_004c16e0()
 }
 
 // @f3 0x004cf010
+// Proposed name (inferred, medium confidence): NiTPointerMap::NiTPointerMap
 void* AllocBlock(unsigned int size);
 void* FUN_00ec61c0(void* dst, int value, unsigned int count);
 extern int DAT_00dcc4cc;
@@ -4401,6 +4407,7 @@ int Obj4d5660::FUN_004d5660()
 }
 
 // @f3 0x004c4d60
+// Proposed name (inferred, medium confidence): NiColorInterpolator::ReplaceKeys
 void* __cdecl FUN_0089eb90(unsigned int size);
 
 class __declspec(novtable) Base4c4d60
@@ -4556,6 +4563,7 @@ int FUN_004d36d0_Obj::FUN_004d36d0(int a, int b)
 }
 
 // @f3 0x004c8dc0
+// Proposed name (inferred, medium confidence): NiPoint3::operator/
 namespace f3m_004c8dc0 {
 struct FUN_004c8dc0_Point {
     float x, y, z;
@@ -4675,6 +4683,7 @@ int FUN_004c8f20_Class::FUN_004c8f20()
 }
 
 // @f3 0x004d3390
+// Proposed name (inferred, low confidence): TESObjectCELL::GetExteriorData
 struct Owner582{
     unsigned int unk00;
     unsigned int unk04;
@@ -5050,6 +5059,7 @@ void FUN_004d75b0_Class::FUN_004d75b0(int flags)
 }
 
 // @f3 0x004d9230
+// Proposed name (inferred, medium confidence): bhkWorld::AddEntityListener
 namespace f3m_004d9230 {
 namespace f3m_004d9230 {
 struct Child4d9230;
@@ -5665,6 +5675,7 @@ void FUN_004c1d70()
 }
 
 // @f3 0x004d4240
+// Proposed name (inferred, low confidence): BSMapBase::~BSMapBase
 namespace Match720 {
 extern int DAT_00dcd244;
 struct Heap { void FUN_0086ba60(void* memory); };
@@ -6007,6 +6018,7 @@ int FUN_004d3300(int x, int y)
 }   // namespace f3m_004d3300
 
 // @f3 0x004d32a0
+// Proposed name (inferred, low confidence): GetRandomInt
 namespace f3m_004d32a0 {
 struct Random761 { int FUN_0086c4b0(unsigned int range); };
 Random761* FUN_0044a2d0();
@@ -6998,6 +7010,7 @@ void Owner::FUN_004d9310(void* item)
 }   // namespace f3m_004d9310
 
 // @f3 0x004c3790
+// Proposed name (inferred, low confidence): NiColorA::operator+
 namespace f3m_004c3790 {
 namespace f3m_004c3790 {
 
@@ -7620,6 +7633,7 @@ void FUN_004de410_Obj::TESObjectCELL_RemoveActivatingRef(Thing4de410* thing)
 }
 
 // @f3 0x004ce500
+// Proposed name (inferred, medium confidence): hkpMoppCode::hkpMoppCode
 extern char DAT_00dcc864;
 namespace f3m_004ce500 {
 struct Owner953 {
@@ -9357,6 +9371,7 @@ void FUN_004d50c0_cls::FUN_004d50c0(Param* p)
 }   // namespace f3m_004d50c0
 
 // @f3 0x004c95d0
+// Proposed name (inferred, medium confidence): TESObjectLAND::GetTexturePercent
 namespace f3m_004c95d0 {
 struct Weights4c95d0 {
     float values[6];
@@ -9589,6 +9604,7 @@ bool Obj4c0d50::FUN_004c0d50(Node4c0d50*& a, Node4c0d50*& b)
 }   // namespace f3m_004c0d50
 
 // @f3 0x004c37e0
+// Proposed name (inferred, low confidence): NiColorA::operator*
 namespace f3m_004c37e0 {
 struct Quad1128 {
     float x, y, z, w;
@@ -23887,6 +23903,7 @@ FUN_004c2110* __cdecl FUN_004c27e0(Modifier* modifier,float strength,Object* tar
 }
 
 // @f3 0x004cae90
+// Proposed name (inferred, medium confidence): TESObjectLAND::GetNormal
 namespace f3m_004cae90 {
 extern "C" void _ReadWriteBarrier(void);
 struct Vec4cae90 {
@@ -26706,6 +26723,7 @@ void Obj4d4380::FUN_004d4380(bool enable)
 }
 
 // @f3 0x004d3210
+// Proposed name (inferred, low confidence): NiAVObject::CreateWorldBoundIfMissing
 namespace f3m_004d3210 {
 struct SerializerHeap4d3210 {
     void* FUN_0086b930(unsigned int size);
@@ -28128,6 +28146,7 @@ int Owner::FUN_004c1a50()
 }
 
 // @f3 0x004ce5e0
+// Proposed name (inferred, medium confidence): TESObjectLAND::ReadMoppCodeFromBuffer
 extern unsigned long DAT_010f3170;
 namespace f3m_004ce5e0 {
 namespace c3_004ce5e0 {
@@ -38269,6 +38288,7 @@ bool LandRecordObject::FUN_004d0b80(SubrecordFile* file) {
 }   // namespace f3m_004d0b80
 
 // @f3 0x004d9450
+// Proposed name (inferred, medium confidence): NiTArray::~NiTArray
 namespace f3m_004d9450 {
 namespace fn_004d9450 {
 void __cdecl NiFree(void* ptr);
@@ -38304,6 +38324,7 @@ void Obj::FUN_004c0880() {
 }   // namespace f3m_004c0880
 
 // @f3 0x004ce3b0
+// Proposed name (inferred, low confidence): hkArray::~hkArray
 extern unsigned long DAT_010f3170;
 namespace f3m_004ce3b0 {
 namespace f3m_004ce3b0 {

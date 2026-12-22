@@ -18,6 +18,7 @@ struct hkOArchive
     void FUN_00d609e0(int n, int m);
 };
 // @fnv 0x00d609e0
+// Proposed name (inferred, low confidence): hkOArchive::writeDouble64
 void hkOArchive::FUN_00d609e0(int n, int m)
 {
     WriteBinaryData(&n, 8, 1);
@@ -60,6 +61,7 @@ struct FUN_00d60a80_class
 };
 
 // @fnv 0x00d60a80
+// Proposed name (inferred, low confidence): hkOArchive::writeArray32
 void FUN_00d60a80_class::FUN_00d60a80(const void* apData, unsigned int count)
 {
     hkOArchive_writeArrayGeneric(apData, 4, count);
@@ -101,6 +103,7 @@ struct FUN_00d60ae0_Class
     void FUN_00d60ae0(int a, int b);
 };
 // @fnv 0x00d60ae0
+// Proposed name (inferred, low confidence): hkOArchive::writeArray64u
 void FUN_00d60ae0_Class::FUN_00d60ae0(int a, int b)
 {
     hkOArchive_writeArrayGeneric((void*)a, 8, b);
@@ -132,6 +135,7 @@ struct FUN_00d60980_class : public hkOArchive
 };
 
 // @fnv 0x00d60980
+// Proposed name (inferred, low confidence): hkOArchive::write64
 void FUN_00d60980_class::FUN_00d60980(int aiValue, int aiUnused)
 {
     WriteBinaryData(&aiValue, 8, 1);
@@ -239,6 +243,7 @@ struct FUN_00d60a40_class : public hkOArchive
     void FUN_00d60a40(int a, int b);
 };
 // @fnv 0x00d60a40
+// Proposed name (inferred, low confidence): hkOArchive::writeArray16
 void FUN_00d60a40_class::FUN_00d60a40(int apData, int b)
 {
     WriteBinaryData((void*)apData, 2, b);
@@ -260,6 +265,7 @@ void __thiscall FUN_00d60b00_class::hkOArchive_writeArrayFloat32(const float* da
 
 // Swaps the two bytes stored at the given addresses.
 // @fnv 0x00d605f0
+// Proposed name (inferred, low confidence): SwapBytes
 static void FUN_00d605f0(unsigned char* pFirst, unsigned char* pSecond)
 {
     unsigned char t = *pFirst;
@@ -294,6 +300,7 @@ struct FUN_00d607b0_class
     int FUN_00d607b0(const void* buf, int nbytes);
 };
 // @fnv 0x00d607b0
+// Proposed name (inferred, low confidence): hkSubStreamWriter::write
 // Forwards to the child stream: slot 4 (write) of the Fallout 3 hkSubStreamWriter vtable (0x00e800c0).
 int FUN_00d607b0_class::FUN_00d607b0(const void* buf, int nbytes)
 {
@@ -309,6 +316,7 @@ struct S_00d607c0
     void FUN_00d607c0(char v);
 };
 // @fnv 0x00d607c0
+// Proposed name (inferred, low confidence): hkOArchive::setByteSwap
 void S_00d607c0::FUN_00d607c0(char v)
 {
     unkC = v;

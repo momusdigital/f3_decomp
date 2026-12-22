@@ -3061,6 +3061,7 @@ bool Obj::FUN_007e11d0(NiPoint3* out)
 }
 
 // @f3 0x007f0fa0
+// Proposed name (inferred, medium confidence): SearchPackage::~SearchPackage
 namespace f3m_007f0fa0 {
 namespace n7f0fa0 {
 struct FUN_005a84f0 {
@@ -3500,6 +3501,7 @@ void SpectatorThreatInfo::SpectatorThreatInfo_LoadGame(ThreatLoadBuffer* buffer)
 }   // namespace f3m_007f12a0
 
 // @f3 0x007f9950
+// Proposed name (inferred, medium confidence): BSSysInfoSystemUtility::Destroy
 namespace f3m_007f9950 {
 struct O_7f9950 { int u0; int v; void FUN_007f9950(); };
 void O_7f9950::FUN_007f9950() { v = 0x10; }
@@ -3620,6 +3622,7 @@ void O_7e1220::FUN_007e1220(int x) { v = x; }
 }   // namespace f3m_007e1220
 
 // @f3 0x007f1410
+// Proposed name (inferred, medium confidence): SpectatorPackage::GetSaveSize
 namespace f3m_007f1410 {
 unsigned short __cdecl FUN_005a6960();
 unsigned short __cdecl FUN_007f1410() { unsigned short r = FUN_005a6960(); r += 8; return r; }
@@ -6236,6 +6239,7 @@ void Object::FUN_007eb0a0(Form* source){FUN_005a8b90(source);FUN_00c0050a(source
 }   // namespace f3m_007eb0a0
 
 // @f3 0x007e6130
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_007e6130 {
 struct FUN_007e6130 {
  virtual void Slot0();
@@ -6617,6 +6621,7 @@ bool Handler::FUN_007e9230(Point& out) {
 }
 
 // @f3 0x007efc60
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace Task1027 {
 struct Array;
 struct Table {void* slot0;void* allocate;void (__thiscall *free)(Array*,void*);};
@@ -8019,6 +8024,7 @@ bool ActorMoverRequest::FUN_007e0180(int a, int b, int c, float extra, float d, 
 }   // namespace f3m_007e0180
 
 // @f3 0x007eaaf0
+// Proposed name (inferred, medium confidence): Crime::RemoveFromActorCrimeLists
 namespace f3m_007eaaf0 {
 struct O_7eaaf0;
 struct Target_7eaaf0 { void FUN_00421610(O_7eaaf0** p); };
@@ -8308,6 +8314,7 @@ unsigned int Owner::FUN_007f3280(){unsigned int size=static_cast<unsigned short>
 }
 
 // @f3 0x007fb5a0
+// Proposed name (inferred, medium confidence): MoviePlayer::MoviePlayer
 namespace f3m_007fb5a0 {
 namespace task1374 {
 extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void*, long, long, const char*);
@@ -8410,6 +8417,7 @@ FUN_007fb5a0::FUN_007fb5a0()
 }   // namespace f3m_007fb5a0
 
 // @f3 0x007ee2d0
+// Proposed name (inferred, medium confidence): PatrolActorPackageData::ClearCurrentReferenceInUse
 namespace f3m_007ee2d0 {
 namespace current_reference_cleanup {
 struct ExtraList {void FUN_00413560(int);};
@@ -10622,6 +10630,7 @@ FUN_007e55c0::~FUN_007e55c0()
 }   // namespace f3m_007e55c0
 
 // @f3 0x007f1510
+// Proposed name (inferred, medium confidence): SpectatorThreatInfo::SpectatorThreatInfo
 namespace f3m_007f1510 {
 
 struct Point { float x, y, z; };
@@ -12581,6 +12590,7 @@ bool WatchOwner::FUN_007ee300(int index)
 }   // namespace f3m_007ee300
 
 // @f3 0x007f9fe0
+// Proposed name (inferred, low confidence): CreateClearedTexture
 namespace f3m_007f9fe0 {
 namespace Task1711 {
 void* __cdecl FUN_00c00610(void*,int,unsigned);
@@ -20427,6 +20437,7 @@ void caller_of_FUN_007f9b30()
 }   // namespace f3m_007f9b30
 
 // @f3 0x007f9d80
+// Proposed name (inferred, low confidence): BSThread::SetPriority
 #include <windows.h>
 
 namespace f3m_007facb0 {
@@ -32806,6 +32817,7 @@ void __cdecl FUN_007fa450(tilegrid_a450::TileGrid* grid, float startX, float sta
 }   // namespace f3m_007fa450
 
 // @f3 0x007fada0
+// Proposed name (inferred, low confidence): BSTCaseInsensitiveStringMap::~BSTCaseInsensitiveStringMap
 extern const void* DAT_00e20180;
 namespace f3m_007fada0 {
 namespace f3_007fada0 {
@@ -32823,6 +32835,7 @@ void Obj::FUN_007fada0() {
 }   // namespace f3m_007fada0
 
 // @f3 0x007f3aa0
+// Proposed name (inferred, low confidence): CMediaType::CMediaType
 namespace f3m_007f3aa0 {
 namespace f3m_007f3aa0 {
 struct FUN_007f3aa0 {
@@ -34187,6 +34200,7 @@ Obj* Obj::FUN_007f9310() {
 }   // namespace f3m_007f9310
 
 // @f3 0x007f9320
+// Proposed name (inferred, medium confidence): BSMsgDialogSystemUtility::~BSMsgDialogSystemUtility
 extern int DAT_00e20034;
 namespace f3m_007f9320 {
 namespace f3m_007f9320 {
@@ -34219,6 +34233,7 @@ Obj* Obj::FUN_007f9930() {
 }   // namespace f3m_007f9930
 
 // @f3 0x007f9940
+// Proposed name (inferred, medium confidence): BSSysInfoSystemUtility::~BSSysInfoSystemUtility
 extern int DAT_00e200a8;
 namespace f3m_007f9940 {
 namespace f3m_007f9940 {

@@ -217,6 +217,7 @@ struct NiQuaternionInterpolatorStandIn
 };
 
 // @fnv 0x00a48800
+// Proposed name (inferred, low confidence): NiQuaternionInterpolator::GetChannelPosed
 bool NiQuaternionInterpolatorStandIn::FUN_00a48800(unsigned int nTime)
 {
     if (m_pKeyData != 0)

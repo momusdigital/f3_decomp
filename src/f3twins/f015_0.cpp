@@ -63,6 +63,7 @@ extern char DAT_00ea83e4;
 extern char DAT_00ea84bc;
 
 struct C_00409e90 { void FUN_00409e90(); };
+// Proposed name (inferred, medium confidence): BSExtraData::~BSExtraData
 void C_00409e90::FUN_00409e90() { *(void**)this = (void*)&DAT_00db5760; }
 
 struct C_00449f20 { void FUN_00449f20(); };
@@ -82,9 +83,11 @@ struct C_0045c0b0 { void FUN_0045c0b0(); };
 void C_0045c0b0::FUN_0045c0b0() { *(void**)this = (void*)&DAT_00dbdfbc; }
 
 struct C_0045c180 { void FUN_0045c180(); };
+// Proposed name (inferred, medium confidence): AnimSequenceBase::~AnimSequenceBase
 void C_0045c180::FUN_0045c180() { *(void**)this = (void*)&DAT_00dbdfe0; }
 
 struct C_004748b0 { void FUN_004748b0(); };
+// Proposed name (inferred, medium confidence): IBSAnimNoteReceiver::~IBSAnimNoteReceiver
 void C_004748b0::FUN_004748b0() { *(void**)this = (void*)&DAT_00dc02a4; }
 
 struct C_0047aef0 { void FUN_0047aef0(); };
@@ -96,66 +99,84 @@ struct C_0049e900 { void FUN_0049e900(); };
 void C_0049e900::FUN_0049e900() { *(void**)this = (void*)&DAT_00dc36f4; }
 
 struct C_004c10e0 { void FUN_004c10e0(); };
+// Proposed name (inferred, medium confidence): LockFreeMap<unsigned int,NiPointer<ExteriorCellLoaderTask> >::LockFreeMapIterator::~LockFreeMapIterator
 void C_004c10e0::FUN_004c10e0() { *(void**)this = (void*)&DAT_00dcb9fc; }
 
 struct C_004d31b0 { void FUN_004d31b0(); };
+// Proposed name (inferred, medium confidence): hkpEntityListener::~hkpEntityListener
 void C_004d31b0::FUN_004d31b0() { *(void**)this = (void*)&DAT_00dcd094; }
 
 struct C_0050ea10 { void FUN_0050ea10(); };
+// Proposed name (inferred, medium confidence): hkpRayHitCollector::~hkpRayHitCollector
 void C_0050ea10::FUN_0050ea10() { *(void**)this = (void*)&DAT_00dbe7cc; }
 
 struct C_00543590 { void FUN_00543590(); };
 void C_00543590::FUN_00543590() { *(void**)this = (void*)&DAT_00de1380; }
 
 struct C_005685d0 { void FUN_005685d0(); };
+// Proposed name (inferred, medium confidence): hkpCdPointCollector::~hkpCdPointCollector
 void C_005685d0::FUN_005685d0() { *(void**)this = (void*)&DAT_00de6e68; }
 
 struct C_0056a320 { void FUN_0056a320(); };
+// Proposed name (inferred, medium confidence): hkpCollisionListener::~hkpCollisionListener
 void C_0056a320::FUN_0056a320() { *(void**)this = (void*)&DAT_00de70e8; }
 
 struct C_0056b330 { void FUN_0056b330(); };
+// Proposed name (inferred, low confidence): hkBaseObject::~hkBaseObject
 void C_0056b330::FUN_0056b330() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_00570c20 { void FUN_00570c20(); };
+// Proposed name (inferred, medium confidence): hkpCdBodyPairCollector::~hkpCdBodyPairCollector
 void C_00570c20::FUN_00570c20() { *(void**)this = (void*)&DAT_00de744c; }
 
 struct C_00570db0 { void FUN_00570db0(); };
+// Proposed name (inferred, low confidence): BSListBase::~BSListBase
 void C_00570db0::FUN_00570db0() { *(void**)this = (void*)&DAT_00de7458; }
 
 struct C_00589a10 { void FUN_00589a10(); };
+// Proposed name (inferred, medium confidence): BSFaceGenKeyframe::~BSFaceGenKeyframe
 void C_00589a10::FUN_00589a10() { *(void**)this = (void*)&DAT_00dfbb8c; }
 
 struct C_00596ee0 { void FUN_00596ee0(); };
+// Proposed name (inferred, medium confidence): BSFaceGenMorph::~BSFaceGenMorph
 void C_00596ee0::FUN_00596ee0() { *(void**)this = (void*)&DAT_00dfc2f8; }
 
 struct C_005a9d40 { void FUN_005a9d40(); };
+// Proposed name (inferred, medium confidence): TESPackageData::~TESPackageData
 void C_005a9d40::FUN_005a9d40() { *(void**)this = (void*)&DAT_00dfe930; }
 
 struct C_005af640 { void FUN_005af640(); };
+// Proposed name (inferred, low confidence): BSListBase::~BSListBase
 void C_005af640::FUN_005af640() { *(void**)this = (void*)&DAT_00dff7a0; }
 
 struct C_005e2f80 { void FUN_005e2f80(); };
 void C_005e2f80::FUN_005e2f80() { *(void**)this = (void*)&DAT_00e01b54; }
 
 struct C_005e2fc0 { void FUN_005e2fc0(); };
+// Proposed name (inferred, medium confidence): hkpEntityActivationListener::~hkpEntityActivationListener
 void C_005e2fc0::FUN_005e2fc0() { *(void**)this = (void*)&DAT_00e01b5c; }
 
 struct C_005f1130 { void FUN_005f1130(); };
 void C_005f1130::FUN_005f1130() { *(void**)this = (void*)&DAT_00dc4dc0; }
 
 struct C_00606e70 { void FUN_00606e70(); };
+// Proposed name (inferred, low confidence): BSTFreeList::~BSTFreeList
 void C_00606e70::FUN_00606e70() { *(void**)this = (void*)&DAT_00e0276c; }
 
 struct C_00606e80 { void FUN_00606e80(); };
+// Proposed name (inferred, medium confidence): LockFreeMap<PathingRequest *,PathingTaskData *>::LockFreeMapIterator::~LockFreeMapIterator
 void C_00606e80::FUN_00606e80() { *(void**)this = (void*)&DAT_00e027a4; }
 
 struct C_00607650 { void FUN_00607650(); };
+// Proposed name (inferred, low confidence): BSTMessageQueue::~BSTMessageQueue
 void C_00607650::FUN_00607650() { *(void**)this = (void*)&DAT_00e02774; }
 
 struct C_00607830 { void FUN_00607830(); };
+// Proposed name (inferred, low confidence): BSTMessageQueue::~BSTMessageQueue
 void C_00607830::FUN_00607830() { *(void**)this = (void*)&DAT_00e0278c; }
 
 struct C_00679680 { void FUN_00679680(); };
+// Proposed name (inferred, medium confidence): StartMenu::Option::~Option
 void C_00679680::FUN_00679680() { *(void**)this = (void*)&DAT_00e07ffc; }
 
 struct C_006c0980 { void FUN_006c0980(); };
@@ -163,30 +184,39 @@ struct C_006c0980 { void FUN_006c0980(); };
 void C_006c0980::FUN_006c0980() { *(void**)this = (void*)&DAT_00e0c8c4; }
 
 struct C_006ef220 { void FUN_006ef220(); };
+// Proposed name (inferred, medium confidence): IMemoryManagerFile::~IMemoryManagerFile
 void C_006ef220::FUN_006ef220() { *(void**)this = (void*)&DAT_00e12120; }
 
 struct C_006f0180 { void FUN_006f0180(); };
+// Proposed name (inferred, medium confidence): SeenData::~SeenData
 void C_006f0180::FUN_006f0180() { *(void**)this = (void*)&DAT_00e12534; }
 
 struct C_00724ff0 { void FUN_00724ff0(); };
+// Proposed name (inferred, low confidence): BSTFreeList::~BSTFreeList
 void C_00724ff0::FUN_00724ff0() { *(void**)this = (void*)&DAT_00e1389c; }
 
 struct C_00725c20 { void FUN_00725c20(); };
+// Proposed name (inferred, low confidence): BSTMessageQueue::~BSTMessageQueue
 void C_00725c20::FUN_00725c20() { *(void**)this = (void*)&DAT_00e13884; }
 
 struct C_0073a4c0 { void FUN_0073a4c0(); };
+// Proposed name (inferred, low confidence): BSTMessageQueue::~BSTMessageQueue
 void C_0073a4c0::FUN_0073a4c0() { *(void**)this = (void*)&DAT_00e150f0; }
 
 struct C_00748e20 { void FUN_00748e20(); };
+// Proposed name (inferred, medium confidence): LockFreeMap<MobileObject *,NiPointer<LipTask> >::LockFreeMapIterator::~LockFreeMapIterator
 void C_00748e20::FUN_00748e20() { *(void**)this = (void*)&DAT_00e15ca8; }
 
 struct C_007d17f0 { void FUN_007d17f0(); };
+// Proposed name (inferred, medium confidence): CombatProcedure::~CombatProcedure
 void C_007d17f0::FUN_007d17f0() { *(void**)this = (void*)&DAT_00e1cf84; }
 
 struct C_007f9220 { void FUN_007f9220(); };
+// Proposed name (inferred, medium confidence): BSSaveDataSystemUtility::~BSSaveDataSystemUtility
 void C_007f9220::FUN_007f9220() { *(void**)this = (void*)&DAT_00e20008; }
 
 struct C_007f9360 { void FUN_007f9360(); };
+// Proposed name (inferred, medium confidence): BSSystemUtility::~BSSystemUtility
 void C_007f9360::FUN_007f9360() { *(void**)this = (void*)&DAT_00e20044; }
 
 struct C_007f97e0 { void FUN_007f97e0(); };
@@ -214,6 +244,7 @@ struct C_0086c3f0 { void FUN_0086c3f0(); };
 void C_0086c3f0::FUN_0086c3f0() { *(void**)this = (void*)&DAT_00e27ebc; }
 
 struct C_0086d120 { void FUN_0086d120(); };
+// Proposed name (inferred, medium confidence): IMemoryHeap::~IMemoryHeap
 void C_0086d120::FUN_0086d120() { *(void**)this = (void*)&DAT_00e27f54; }
 
 struct C_0089f4e0 { void FUN_0089f4e0(); };
@@ -225,12 +256,15 @@ struct C_0089fca0 { void FUN_0089fca0(); };
 void C_0089fca0::FUN_0089fca0() { *(void**)this = (void*)&DAT_00e2c5a4; }
 
 struct C_008d36c0 { void FUN_008d36c0(); };
+// Proposed name (inferred, medium confidence): hkpBroadPhaseCastCollector::~hkpBroadPhaseCastCollector
 void C_008d36c0::FUN_008d36c0() { *(void**)this = (void*)&DAT_00e32050; }
 
 struct C_008dafa0 { void FUN_008dafa0(); };
+// Proposed name (inferred, medium confidence): hkpCharacterProxyListener::~hkpCharacterProxyListener
 void C_008dafa0::FUN_008dafa0() { *(void**)this = (void*)&DAT_00e329f4; }
 
 struct C_008dba10 { void FUN_008dba10(); };
+// Proposed name (inferred, medium confidence): hkaRaycastInterface::~hkaRaycastInterface
 void C_008dba10::FUN_008dba10() { *(void**)this = (void*)&DAT_00e32abc; }
 
 struct C_009161d0 { void FUN_009161d0(); };
@@ -243,6 +277,7 @@ struct C_00917200 { void FUN_00917200(); };
 void C_00917200::FUN_00917200() { *(void**)this = (void*)&DAT_00e36550; }
 
 struct C_0092e800 { void FUN_0092e800(); };
+// Proposed name (inferred, medium confidence): hkMemory::~hkMemory
 void C_0092e800::FUN_0092e800() { *(void**)this = (void*)&DAT_00e3726c; }
 
 struct C_0097f0f0 { void FUN_0097f0f0(); };
@@ -266,6 +301,7 @@ struct C_00a28300 { void FUN_00a28300(); };
 void C_00a28300::FUN_00a28300() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_00a86200 { void FUN_00a86200(); };
+// Proposed name (inferred, low confidence): hkpMoppDefaultAssembler::~hkpMoppDefaultAssembler
 void C_00a86200::FUN_00a86200() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_00a89190 { void FUN_00a89190(); };
@@ -273,6 +309,7 @@ struct C_00a89190 { void FUN_00a89190(); };
 void C_00a89190::FUN_00a89190() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_00aa2570 { void FUN_00aa2570(); };
+// Proposed name (inferred, medium confidence): LockFreeMap<__int64,NiPointer<BSTask<__int64> > >::LockFreeMapIterator::~LockFreeMapIterator
 void C_00aa2570::FUN_00aa2570() { *(void**)this = (void*)&DAT_00e895e0; }
 
 struct C_00ba9550 { void FUN_00ba9550(); };
@@ -280,6 +317,7 @@ struct C_00ba9550 { void FUN_00ba9550(); };
 void C_00ba9550::FUN_00ba9550() { *(void**)this = (void*)&DAT_00ea7c04; }
 
 struct C_00bbd1d0 { void FUN_00bbd1d0(); };
+// Proposed name (inferred, medium confidence): std::locale::facet::~facet
 void C_00bbd1d0::FUN_00bbd1d0() { *(void**)this = (void*)&DAT_00ea7dec; }
 
 struct C_00bce610 { void FUN_00bce610(); };
@@ -287,4 +325,5 @@ struct C_00bce610 { void FUN_00bce610(); };
 void C_00bce610::FUN_00bce610() { *(void**)this = (void*)&DAT_00ea83e4; }
 
 struct C_00bcf3b0 { void FUN_00bcf3b0(); };
+// Proposed name (inferred, medium confidence): BSTaskletGroupData::~BSTaskletGroupData
 void C_00bcf3b0::FUN_00bcf3b0() { *(void**)this = (void*)&DAT_00ea84bc; }

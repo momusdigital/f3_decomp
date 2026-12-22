@@ -218,6 +218,7 @@ void O848ed0::NiBillboardNode_OnVisible(P848ed0* p) { FUN_00848700(p->f); FUN_00
 }   // namespace f3m_00848ed0
 
 // @f3 0x0084be60
+// Proposed name (inferred, medium confidence): NiTriShapeDynamicData::CreateObject
 namespace f3m_0084be60 {
 void* __cdecl FUN_0089eb90(unsigned int n) throw();
 struct B84be60 { virtual ~B84be60(); virtual void v4(); int pad[21]; B84be60() throw(); };
@@ -1081,6 +1082,7 @@ void Owner::FUN_008553d0()
 }   // namespace f3m_008553d0
 
 // @f3 0x00851a60
+// Proposed name (inferred, medium confidence): BSSegmentedTriShape::RenderImmediate
 namespace f3m_00851a60 {
 struct Object851a60
 {
@@ -1098,6 +1100,7 @@ void Object851a60::FUN_00851a60(int arg)
 }   // namespace f3m_00851a60
 
 // @f3 0x00851a70
+// Proposed name (inferred, medium confidence): BSSegmentedTriShape::OnlyRenderImmediate
 namespace f3m_00851a70 {
 struct Object851a70
 {

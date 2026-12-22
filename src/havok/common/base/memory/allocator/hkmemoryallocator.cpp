@@ -39,6 +39,7 @@ struct FUN_00cbf1a0_cls
 };
 
 // @fnv 0x00cbf1a0
+// Proposed name (inferred, medium confidence): LockFreeMap<char const *,KFModel *>::LockFreeMapIterator::~LockFreeMapIterator
 void FUN_00cbf1a0_cls::FUN_00cbf1a0()
 {
     m_vptr00 = (int)&DAT_010c3b30;

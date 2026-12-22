@@ -1174,6 +1174,7 @@ struct S_00ebf610_Box
 
 // Tests whether a ray from origin along dir intersects this oriented box, returning 1 on hit and 0 on miss.
 // @fnv 0x00ebf610
+// Proposed name (inferred, low confidence): NiOBB::TestRayIntersect
 int S_00ebf610_Box::IntersectRay(const S_00ebf610_Pt3& origin, const S_00ebf610_Pt3& dir)
 {
     float fNearT = DAT_01015f5c;

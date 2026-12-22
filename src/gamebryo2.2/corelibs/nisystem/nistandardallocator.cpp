@@ -435,6 +435,7 @@ void* _fnv_zlib_memset(void* pvDest, int iValue, int iCount);
 
 // Allocates memory via the memory manager, applying alignment for type 0xe and zeroing the returned block.
 // @fnv 0x00aa33a0
+// Proposed name (inferred, low confidence): NiStandardAllocator::ReallocateExternal
 void* __stdcall FUN_00aa33a0(void* pvMem, unsigned int* puiSize, unsigned char* pucAlign, int iType, int iUnk,
                              int iUnkCur, int iUnkValue, int iNewUnk, int iTmpUnk)
 {

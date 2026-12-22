@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a6f510
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpBridgeConstraintAtom
 #include <new>
 namespace f3m_00a6f510 {
 

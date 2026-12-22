@@ -42,6 +42,7 @@ struct Cls_00c284f0
 };
 // Checks whether the object at offset 0x2c exists and its RTTI chain contains g_01202538_arg1, returning true if found.
 // @fnv 0x00c284f0
+// Proposed name (inferred, medium confidence): NiPSysUpdateCtlr::TargetIsRequiredType
 bool __thiscall Cls_00c284f0::IsTargetOfType()
 {
     Obj_00c284f0* pkTarget = *(Obj_00c284f0**)((char*)this + 0x2c);

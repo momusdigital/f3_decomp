@@ -144,6 +144,7 @@ static int FUN_00d2a610(hkVector4* spheres, RayCtx* keyB, RayCtx* keyA, void* r,
 
 // Performs a raycast against m_kSpheres using in and p3, storing whether a hit was found in *ok and returning ok.
 // @f3 0x009ae000
+// Proposed name (inferred, medium confidence): hkpMultiSphereShape::castRayImpl
 static __declspec(noinline) int My_Helper(hkVector4* spheres, RayCtx* keyB, RayCtx* keyA, void* r, RayCtx* in, void* extra)
 {
     s00d2ab90_addr[4] = (void*)&spheres;

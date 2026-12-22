@@ -30,6 +30,7 @@ struct S694a0
 };
 // If _0c is set, copies seven ints from src into _10, calls NiFrustumPlanes_Set on _10 and _0c+0x68, then sets _8c to 63.
 // @fnv 0x00a694a0
+// Proposed name (inferred, medium confidence): NiCullingProcess::SetFrustum
 void __thiscall S694a0::FUN_00a694a0(void* pSource)
 {
     if (_0c)

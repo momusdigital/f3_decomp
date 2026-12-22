@@ -1220,6 +1220,7 @@ FUN_008d9fd0::FUN_008d9fd0(int arg) : B_008d9fd0(arg) { a10 = 0; ++f3m_008d9fd0:
 }   // namespace f3m_008d9fd0
 
 // @f3 0x008d4fc0
+// Proposed name (inferred, medium confidence): bhkWorldCinfo::ScalarDeletingDestructor
 namespace f3m_008d4fc0 {
 namespace f3m_008d4fc0 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); extern char DAT_00dcc494; struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
 struct O008d4fc0 { void* vt; unsigned short w; O008d4fc0* FUN_008d4fc0(unsigned int flags); };
@@ -1227,6 +1228,7 @@ O008d4fc0* O008d4fc0::FUN_008d4fc0(unsigned int flags) { vt = &f3m_008d4fc0::DAT
 }   // namespace f3m_008d4fc0
 
 // @f3 0x008dbcd0
+// Proposed name (inferred, low confidence): hkQsTransform::operator=
 namespace f3m_008dbcd0 {
 struct Xf8dbcd0 {
     float m[12];
@@ -1242,6 +1244,7 @@ Xf8dbcd0& Xf8dbcd0::FUN_008dbcd0(const Xf8dbcd0& o)
 }   // namespace f3m_008dbcd0
 
 // @f3 0x008dd0f0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_008dd0f0 {
 extern void (__stdcall* DAT_00e32b90)(void*);
 class FUN_008dd0f0 {
@@ -1258,6 +1261,7 @@ FUN_008dd0f0::~FUN_008dd0f0() {
 }   // namespace f3m_008dd0f0
 
 // @f3 0x008d3600
+// Proposed name (inferred, low confidence): bhkMemory::deallocateChunkBatch
 namespace f3m_008d3600 {
 struct O8d3600 { virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void Slot4(int a, int b, int c); void FUN_008d3600(int* arr, int n, int c); };
 void O8d3600::FUN_008d3600(int* arr, int n, int c) { for (int i = 0; i < n; i++) Slot4(arr[i], c, 0); }
@@ -1341,6 +1345,7 @@ void Object::FUN_008d0d30(NameArray* names) {
 }   // namespace f3m_008d0d30
 
 // @f3 0x008d0790
+// Proposed name (inferred, medium confidence): NiAlphaController::GetViewerStrings
 extern const char* DAT_010928c4;
 namespace f3m_008d0790 {
 namespace register_name_008d0790 {
@@ -2633,6 +2638,7 @@ void FUN_008d4c10_t::FUN_008d4c10() {
 }   // namespace f3m_008d4c10
 
 // @f3 0x008d3640
+// Proposed name (inferred, low confidence): bhkMemoryAllocator::~bhkMemoryAllocator
 namespace f3m_008d3640 {
 namespace Task0884 {
 struct FUN_0092e800 {int unk00; ~FUN_0092e800();};
@@ -4014,6 +4020,7 @@ bool Map::FUN_008db530(const char* key,unsigned short& value) const {
 }   // namespace f3m_008db530
 
 // @f3 0x008d34a0
+// Proposed name (inferred, low confidence): bhkCollisionFilter::~bhkCollisionFilter
 namespace f3m_008d34a0 {
 struct hkBaseObject {
     virtual ~hkBaseObject() throw() {}
@@ -4269,6 +4276,7 @@ void FUN_008d59c0(BhkPhysRecord* pRecord, BhkPhysParam* pParam)
 }   // namespace f3m_008d59c0
 
 // @f3 0x008d2fd0
+// Proposed name (inferred, low confidence): updateLookAtModifier
 namespace f3m_008d2fd0 {
 namespace n8d2fd0 {
 struct Variant;
@@ -4297,6 +4305,7 @@ void __cdecl FUN_008d2fd0(n8d2fd0::Variant& oldObj, n8d2fd0::Variant& newObj)
 }   // namespace f3m_008d2fd0
 
 // @f3 0x008d30a0
+// Proposed name (inferred, low confidence): copyPreviousStepResult
 extern const char str_00e31fdc[];
 namespace f3m_008d30a0 {
 namespace copy_reflected_signed_field {
@@ -4315,6 +4324,7 @@ void FUN_008d30a0(void* source,void* destination) {
 }   // namespace f3m_008d30a0
 
 // @f3 0x008d2f50
+// Proposed name (inferred, low confidence): updateFootIkControlData
 extern const char str_00e31f50[],str_00e31f48[],str_00e31f34[],str_00e31f18[];
 namespace f3m_008d2f50 {
 namespace nested_reflected_float_copy {
@@ -4345,6 +4355,7 @@ void FUN_008d2f50(const hkVariant& source,const hkVariant& destination) {
 }   // namespace f3m_008d2f50
 
 // @f3 0x008d3910
+// Proposed name (inferred, low confidence): updateRotateBonesForSkinning
 extern const char str_00e32174[],str_00e3215c[];
 namespace f3m_008d3910 {
 namespace reflect_byte_to_bool {
@@ -4702,6 +4713,7 @@ void* __stdcall FUN_008d4f10(unsigned int size, int unused)
 }
 
 // @f3 0x008d5ea0
+// Proposed name (inferred, low confidence): InitHavokThreadMemory
 extern unsigned long DAT_010f3170;
 extern int DAT_010f3400;
 extern unsigned long DAT_01179af4;
@@ -5862,6 +5874,7 @@ void* FUN_008d3ad0(unsigned int bytes,unsigned char alignment) {
 }
 
 // @f3 0x008d4e70
+// Proposed name (inferred, low confidence): bhkMemory::alignedAllocate
 namespace f3m_008d4e70 {
 namespace aligned_heap_allocation {
 struct ThreadData {
@@ -6155,6 +6168,7 @@ void NormalPlane::FUN_008db880(NormalPlane* out){out->x=x;out->y=y;out->z=z;out-
 }   // namespace f3m_008db880
 
 // @f3 0x008d5670
+// Proposed name (inferred, medium confidence): bhkWorld::CreateCinfo
 namespace f3m_008d5670 {
 namespace create670 {extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);extern unsigned long DAT_010f3170;struct Alloc {void* FUN_008f6d30(unsigned,int);};struct bhkWorldCinfo {void* table;unsigned short size;short count; // src: F3_EXE vtable 0x00e32184 (old: FUN_008d3a60)
 int unk08;
@@ -6699,6 +6713,7 @@ void __cdecl FUN_008d3ba0() {
 }
 
 // @f3 0x008da450
+// Proposed name (inferred, low confidence): FindFirstRigidBody
 namespace f3m_008da450 {
 struct Node8da450;
 
@@ -6799,6 +6814,7 @@ Result8da450* __cdecl FUN_008da450(Node8da450* node) {
 }   // namespace f3m_008da450
 
 // @f3 0x008dbc60
+// Proposed name (inferred, medium confidence): hkaTwoJointsIkSolver::Setup::Setup
 struct Vec8dbc60 {
     float x, y, z, w;
     void set(const Vec8dbc60& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
@@ -6835,6 +6851,7 @@ FUN_008dbc60::FUN_008dbc60() {
 }
 
 // @f3 0x008dd170
+// Proposed name (inferred, low confidence): hkThreadMemory::deallocateChunkConstSize
 namespace f3m_008dd170 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
@@ -6898,6 +6915,7 @@ void __cdecl FUN_008dd1d0(void* block)
 }
 
 // @f3 0x008d4d80
+// Proposed name (inferred, low confidence): hkThreadMemory::deallocateChunkConstSize
 namespace f3m_008d4d80 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
@@ -7590,6 +7608,7 @@ void Owner::FUN_008d6290()
 }   // namespace f3m_008d6290
 
 // @f3 0x008d36d0
+// Proposed name (inferred, low confidence): updateFootIkKneeAngles
 #include <math.h>
 extern const double DAT_00e31f80;
 extern const char DAT_00e32104[];
@@ -8051,6 +8070,7 @@ bool RayCaster::bhkWorld_PickObject(Query* query)
 }   // namespace f3m_008d6d50
 
 // @f3 0x008d4180
+// Proposed name (inferred, low confidence): bhkWorld::AddBatchedEntities
 namespace f3m_008d4180 {
 
 
@@ -8714,6 +8734,7 @@ void S_Owner::FUN_008d8370(hkpEntity* entity)
 }   // namespace f3m_008d8370
 
 // @f3 0x008d2480
+// Proposed name (inferred, low confidence): bhkCollisionObject::ResetVelocities
 namespace f3m_008d2480 {
 
 
@@ -8795,6 +8816,7 @@ void S2480_Owner::FUN_008d2480()
 }   // namespace f3m_008d2480
 
 // @f3 0x008d3810
+// Proposed name (inferred, low confidence): updateFootIkModifierGains
 extern const char DAT_00e32154[], DAT_00e31f48[];
 extern const char DAT_00e31f34[], DAT_00e31f18[];
 namespace f3m_008d3810 {
@@ -8882,6 +8904,7 @@ FUN_008d4e10::~FUN_008d4e10()
 }   // namespace f3m_008d4e10
 
 // @f3 0x008dccb0
+// Proposed name (inferred, low confidence): CopyPoseToNodes
 #include <math.h>
 extern const double DAT_00db88e8;
 namespace f3m_008dccb0 {
@@ -9183,6 +9206,7 @@ void Pose466::FUN_008dccb0()
 }   // namespace f3m_008dccb0
 
 // @f3 0x008d2ca0
+// Proposed name (inferred, medium confidence): hkVector4::setTransformedInversePos
 namespace f3m_008d2ca0 {
 typedef float hkReal;
 
@@ -9533,6 +9557,7 @@ void S8d7d80_Owner::FUN_008d7d80()
 }   // namespace f3m_008d7d80
 
 // @f3 0x008d91e0
+// Proposed name (inferred, low confidence): bhkWorld::StopBatchingAdds
 namespace f3m_008d91e0 {
 
 
@@ -9940,6 +9965,7 @@ B_Body* B_Owner::FUN_008dbe90()
 }   // namespace f3m_008dbe90
 
 // @f3 0x008d4000
+// Proposed name (inferred, medium confidence): bhkWorld::HasActiveItems
 namespace f3m_008d4000 {
 // FUN_008d4000 @ 0x008d4000 - 30 bytes
 // Shape: thiscall, virtual call through vtable slot 0x98 returning a pointer;
@@ -13846,6 +13872,7 @@ void Owner::FUN_008d48d0() {
 }   // namespace f3m_008d48d0
 
 // @f3 0x008dd250
+// Proposed name (inferred, low confidence): bhkRagdollShareData::ReleaseSharedData
 namespace Cleanup403 {
 namespace f3m_008dd250 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); }
 struct FreeList { void* head; int count; };
@@ -14309,6 +14336,7 @@ void CollisionSync::FUN_008d2120()
 }
 
 // @f3 0x008db020
+// Proposed name (inferred, medium confidence): bhkCharacterListener::AddSupportHeight2
 namespace f3m_008db020 {
 
 namespace f3m_8db020 {
@@ -14477,6 +14505,7 @@ bool Owner::FUN_008d40e0(const char* name) {
 }   // namespace f3m_008d40e0
 
 // @f3 0x008daa60
+// Proposed name (inferred, medium confidence): bhkNiCollisionObject::SetDebugDisplay
 #include <math.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -15738,6 +15767,7 @@ void __cdecl FUN_008d5bb0(Obj* obj, Arg* arg)
 }
 
 // @f3 0x008dbec0
+// Proposed name (inferred, medium confidence): bhkRagdollController::DoGrabIK
 extern float DAT_010f2e50;
 extern const double DAT_00dbe7c0;
 namespace f3m_008dbec0 {
@@ -15906,6 +15936,7 @@ void S008dbec0_Obj::FUN_008dbec0(void* arg)
 }   // namespace f3m_008dbec0
 
 // @f3 0x008d4540
+// Proposed name (inferred, low confidence): bhkWorld::FlushEntityAddBatch
 namespace f3m_008d4540 {
 
 
@@ -17108,6 +17139,7 @@ finish:
 }   // namespace f3m_008df210
 
 // @f3 0x008dd450
+// Proposed name (inferred, medium confidence): bhkRagdollController::DoFootIK
 namespace f3m_008dd450 {
 extern double DAT_00dc1238;
 struct Setting {
@@ -17815,6 +17847,7 @@ void Controller::FUN_008dd450(Transform& world) {
 }   // namespace f3m_008dd450
 
 // @f3 0x008d95f0
+// Proposed name (inferred, low confidence): bhkWorld::Update
 namespace f3m_008d95f0 {
 // FUN_008d95f0: flush of the queued entities into the Havok world, then the physics step of the owner.
 // Optimised code: measured under /MT /O2 /GS /EHsc /Gy, not under the listed /Od set.

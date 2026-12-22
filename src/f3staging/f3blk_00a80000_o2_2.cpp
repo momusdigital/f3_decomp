@@ -275,6 +275,7 @@ hkBool FUN_00a8a830(const void* a, const HullEdges* edges, const HullVertexArray
 }   // namespace f3m_00a8a830
 
 // @f3 0x00a808b0
+// Proposed name (inferred, low confidence): hkObjectInspector::walkPointers
 extern unsigned long DAT_010f3170;
 namespace f3m_00a808b0 {
 namespace f3m_00a808b0 {
@@ -443,6 +444,7 @@ int __cdecl hkpConstraintUtils_getConstraintPivots(wa908d0::ConstraintInstance* 
 }   // namespace f3m_00a908d0
 
 // @f3 0x00a82c50
+// Proposed name (inferred, medium confidence): hkXmlObjectReader::ReadBase64
 extern const unsigned char DAT_00e88470[128];
 namespace f3m_00a82c50 {
 extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int size);

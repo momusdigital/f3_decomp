@@ -90,6 +90,7 @@ FUN_00a8f350::FUN_00a8f350(int capacity, int a, int b)
 }   // namespace f3m_00a8f350
 
 // @f3 0x00a833a0
+// Proposed name (inferred, low confidence): getElementText
 extern unsigned int DAT_010f3170;
 namespace f3m_00a833a0 {
 struct Q8Str
@@ -290,6 +291,7 @@ void FUN_00a8ccf0(int a0, int rows, int cols, Stream* s, Info* info)
 }   // namespace f3m_00a8ccf0
 
 // @f3 0x00a80eb0
+// Proposed name (inferred, medium confidence): hkXmlParser::StartElement::getAttribute
 namespace f3m_00a80eb0 {
 
 struct FUN_00a80eb0_Entry {
@@ -1067,6 +1069,7 @@ struct hkArray
 }   // namespace f3m_00a80240
 
 // @f3 0x00a84ab0
+// Proposed name (inferred, low confidence): hkXmlObjectReader::readObject
 namespace f3m_00a84ab0 {
 namespace f3m_00a84ab0 {
 
@@ -1400,6 +1403,7 @@ Assembler::Assembler(const Settings& settings,CodeGenerator* code,Mediator* sour
 }
 
 // @f3 0x00a81010
+// Proposed name (inferred, medium confidence): hkXmlParser::ParseTree
 namespace f3m_00a81010 {
 namespace na81010 {
 struct Token { virtual ~Token(); int f4; int type; const char* name; };
@@ -1545,6 +1549,7 @@ bool SSNode::BSOcclusionPlane_WithinFrustumDistFirst(void* planes, const NiPoint
 }   // namespace f3m_00a9eea0
 
 // @f3 0x00a9e5d0
+// Proposed name (inferred, medium confidence): BSOcclusionPlane::TestIntersection
 #include <math.h>
 namespace f3m_00a9e5d0 {
 namespace task2136 {
@@ -1674,6 +1679,7 @@ unsigned char BoxInput::FUN_00a9e5d0(const SphereInput* sphere)
 }   // namespace f3m_00a9e5d0
 
 // @f3 0x00a81200
+// Proposed name (inferred, low confidence): hkXmlParser::Characters::canonicalize
 namespace f3m_00a81200 {
 namespace na81200 {
 struct hkThreadMemory {
@@ -1802,6 +1808,7 @@ int na81200::Owner::FUN_00a81200(int arg)
 }   // namespace f3m_00a81200
 
 // @f3 0x00a803e0
+// Proposed name (inferred, medium confidence): hkPackfileData::getContentsPointer
 namespace Arrays601
 {
 struct Pair { unsigned first, second; };
@@ -2407,6 +2414,7 @@ void __thiscall FUN_00a80190_Object::FUN_00a80190(int value)
 }   // namespace f3m_00a80190
 
 // @f3 0x00a82710
+// Proposed name (inferred, low confidence): hkTree::getNextSibling
 namespace f3m_00a82710 {
 struct FUN_00a82710_Object
 {
@@ -2422,6 +2430,7 @@ int __stdcall FUN_00a82710(FUN_00a82710_Object* object)
 }   // namespace f3m_00a82710
 
 // @f3 0x00a82c10
+// Proposed name (inferred, low confidence): consumeXmlLiteral
 namespace f3m_00a82c10 {
 struct A82C10_Stream {
     int FUN_00922ff0();
@@ -2626,6 +2635,7 @@ void Obj::FUN_00a9f170(Stream* stream)
 }   // namespace f3m_00a9f170
 
 // @f3 0x00a80fe0
+// Proposed name (inferred, medium confidence): hkXmlParser::putBack
 namespace f3m_00a80fe0 {
 namespace f3m_00a80fe0 {
 
@@ -2660,6 +2670,7 @@ void Owner::FUN_00a80fe0(void* item)
 }   // namespace f3m_00a80fe0
 
 // @f3 0x00a82290
+// Proposed name (inferred, medium confidence): EndElement::EndElement
 extern void* const DAT_00e8839c[];
 namespace f3m_00a82290 {
 namespace f3m_00a82290 {
@@ -2819,6 +2830,7 @@ int FUN_00a867c0_cls::FUN_00a867c0(FUN_00a867c0_Arg* arg)
 }   // namespace f3m_00a867c0
 
 // @f3 0x00a84c30
+// Proposed name (inferred, low confidence): hkXmlObjectReader::readObject
 namespace f3m_00a84c30 {
 struct Heap { void FUN_008f6d90(void* p, unsigned int size, int tag) throw(); };
 extern "C" __declspec(dllimport) Heap* __stdcall FUN_00d9b080(unsigned long index);
@@ -2923,6 +2935,7 @@ bool f3m_00a9f140::Data::FUN_00a9f140(const void* other)
 }   // namespace f3m_00a9f140
 
 // @f3 0x00a9f370
+// Proposed name (inferred, low confidence): BSMultiBound::CreateObject
 namespace f3m_00a9f370 {
 namespace f3m_00a9f370 {
 void* __cdecl FUN_0089eb90(unsigned int bytes);   // NiMemObject operator new
@@ -2943,6 +2956,7 @@ f3m_00a9f370::FUN_00a9f1e0* __cdecl FUN_00a9f370()
 }   // namespace f3m_00a9f370
 
 // @f3 0x00a82ad0
+// Proposed name (inferred, medium confidence): hkLineNumberStreamReader::ScalarDeletingDestructor
 namespace f3m_00a82ad0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -3038,6 +3052,7 @@ D00a8a290* D00a8a290::FUN_00a8a290(unsigned int flags)
 }
 
 // @f3 0x00a84da0
+// Proposed name (inferred, medium confidence): hkXmlObjectReader::ScalarDeletingDestructor
 namespace f3m_00a84da0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -3061,6 +3076,7 @@ D00a84da0* D00a84da0::FUN_00a84da0(unsigned int flags)
 }
 
 // @f3 0x00a82650
+// Proposed name (inferred, medium confidence): StartElement@hkXmlParser::ScalarDeletingDestructor
 namespace f3m_00a82650 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -3084,6 +3100,7 @@ D00a82650* D00a82650::FUN_00a82650(unsigned int flags)
 }
 
 // @f3 0x00a9da00
+// Proposed name (inferred, medium confidence): Setting::GetDataSize
 #include <string.h>
 namespace f3m_00a9da00 {
 
@@ -3122,6 +3139,7 @@ int FUN_00a9da00_cls::FUN_00a9da00() {
 }   // namespace f3m_00a9da00
 
 // @f3 0x00a82b50
+// Proposed name (inferred, low confidence): IsWhitespace
 namespace f3m_00a82b50 {
 struct hkBool {
     char m_bool;
@@ -3137,6 +3155,7 @@ void caller_of_FUN_00a82b50() { g_result = FUN_00a82b50(g_char); }
 }
 
 // @f3 0x00a826f0
+// Proposed name (inferred, low confidence): hkTree::getValue
 namespace f3m_00a826f0 {
 namespace f3m_00a826f0 {
 struct A826Node { int unk00[5]; int unk14; };
@@ -3298,6 +3317,7 @@ char A9f1Owner::FUN_00a9f1c0(int a)
 }   // namespace f3m_00a9f1c0
 
 // @f3 0x00a82a40
+// Proposed name (inferred, medium confidence): hkLineNumberStreamReader::rewindToMark
 namespace f3m_00a82a40 {
 namespace f3m_00a82a40 {
 struct A82aSrc {
@@ -3349,6 +3369,7 @@ void A9f4Obj::BSMultiBoundOBB_SaveBinary(int value)
 }   // namespace f3m_00a9f4c0
 
 // @f3 0x00a826b0
+// Proposed name (inferred, low confidence): hkTree::getDepth
 namespace f3m_00a826b0 {
 namespace f3m_00a826b0 {
 struct A826bNode { int unk00[4]; A826bNode* unk10; };
@@ -3365,6 +3386,7 @@ int __stdcall FUN_00a826b0(A826bNode* node)
 }   // namespace f3m_00a826b0
 
 // @f3 0x00a82a20
+// Proposed name (inferred, medium confidence): hkLineNumberStreamReader::setMark
 namespace f3m_00a82a20 {
 namespace f3m_00a82a20 {
 struct A82a2Src {
@@ -3437,6 +3459,7 @@ int __stdcall FUN_00a826d0(A826dList* list)
 }   // namespace f3m_00a826d0
 
 // @f3 0x00a82a90
+// Proposed name (inferred, medium confidence): hkLineNumberStreamReader::~hkLineNumberStreamReader
 namespace f3m_00a82a90 {
 extern void* DAT_00e88428[];
 extern void* DAT_00dcc494[];
@@ -3469,6 +3492,7 @@ void A82a9Obj::FUN_00a82a90()
 }
 
 // @f3 0x00a82b10
+// Proposed name (inferred, medium confidence): hkXmlObjectReader::~hkXmlObjectReader
 namespace f3m_00a82b10 {
 extern void* DAT_00e8845c[];
 extern void* DAT_00dcc494[];
@@ -3552,6 +3576,7 @@ void A8c9Obj::FUN_00a8c900()
 }   // namespace f3m_00a8c900
 
 // @f3 0x00a82720
+// Proposed name (inferred, low confidence): hkTree::iterateNext
 namespace f3m_00a82720 {
 namespace f3m_00a82720 {
 struct A8272Node { int unk00; int unk04; int unk08; int unk0c; A8272Node* unk10; };
@@ -3593,6 +3618,7 @@ void A9c32Obj::FUN_00a9c320()
 }
 
 // @f3 0x00a829a0
+// Proposed name (inferred, medium confidence): hkLineNumberStreamReader::read
 namespace f3m_00a829a0 {
 namespace f3m_00a829a0 {
 struct A829Src {
@@ -3741,6 +3767,7 @@ void C00a867f0Obj::hkpMoppDefaultAssembler_updateParams(const C00a867f0Src* s)
 }   // namespace f3m_00a867f0
 
 // @f3 0x00a82390
+// Proposed name (inferred, low confidence): hkXmlParser::Attribute::~Attribute
 namespace f3m_00a82390 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long DAT_010f3170;
@@ -3827,6 +3854,7 @@ void A9f31Obj::FUN_00a9f310(A9f31Target* a, int b)
 }   // namespace f3m_00a9f310
 
 // @f3 0x00a82e30
+// Proposed name (inferred, medium confidence): hkXmlObjectReader::hkXmlObjectReader
 namespace f3m_00a82e30 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -3869,6 +3897,7 @@ A82e3Obj* A82e3Obj::FUN_00a82e30(FUN_00a81370* r)
 }
 
 // @f3 0x00a82490
+// Proposed name (inferred, low confidence): hkXmlParser::EndElement::ScalarDeletingDestructor
 namespace f3m_00a82490 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long DAT_010f3170;
@@ -3908,6 +3937,7 @@ D00a82490Obj* D00a82490Obj::FUN_00a82490(unsigned int flags)
 }
 
 // @f3 0x00a9f530
+// Proposed name (inferred, medium confidence): BSMultiBoundOBB::CreateObject
 namespace f3m_00a9f530 {
 namespace f3m_00a9f530 {
 void* FUN_0089eb90(unsigned int size);
@@ -3983,6 +4013,7 @@ FUN_00a9f1e0* A9f40Obj::FUN_00a9f400(int arg)
 }   // namespace f3m_00a9f400
 
 // @f3 0x00a80ad0
+// Proposed name (inferred, low confidence): hkPackfileSectionHeader::getImports
 namespace f3m_00a80ad0 {
 struct Record2380
 {
@@ -4034,6 +4065,7 @@ void Parser2380::FUN_00a80ad0(int sectionOffset, RecordArray2380& records)
 }   // namespace f3m_00a80ad0
 
 // @f3 0x00a9d930
+// Proposed name (inferred, medium confidence): Setting::GetType
 namespace f3m_00a9d930 {
 // @fnv 0x00c33090
 int __cdecl FUN_00a9d930(const char* p)
@@ -4344,6 +4376,7 @@ void __thiscall Vec8d010::FUN_00a8d010(int first, int second)
 }   // namespace f3m_00a8d010
 
 // @f3 0x00a80db0
+// Proposed name (inferred, low confidence): SkipWhitespace
 namespace f3m_00a80db0 {
 static char* FUN_00a80db0(char* p)
 {
@@ -4357,6 +4390,7 @@ void caller_of_FUN_00a80db0() { g_out80db0 = FUN_00a80db0((char*)g_in80db0); }
 }   // namespace f3m_00a80db0
 
 // @f3 0x00a80cd0
+// Proposed name (inferred, low confidence): StringContainsChar
 namespace f3m_00a80cd0 {
 bool __fastcall FUN_00a80cd0(char* s, int c)
 {
@@ -4409,6 +4443,7 @@ int __stdcall FUN_00a83270(void* stream, const char* data, int length)
 }   // namespace f3m_00a83270
 
 // @f3 0x00a93000
+// Proposed name (inferred, low confidence): hkVector4::setRotatedDir
 namespace f3m_00a93000 {
 struct A93000_StandIn
 {
@@ -4431,6 +4466,7 @@ void A93000_StandIn::FUN_00a93000(float* matrix, float* vector)
 }   // namespace f3m_00a93000
 
 // @f3 0x00a805a0
+// Proposed name (inferred, low confidence): hkObjectInspector::addPointers
 namespace f3m_00a805a0 {
 namespace f3m_00a805a0 {
 
@@ -4524,6 +4560,7 @@ FUN_00a8ad20::FUN_00a8ad20(const Quaternion& source,unsigned int first,unsigned 
 }   // namespace f3m_00a8ad20
 
 // @f3 0x00a80e50
+// Proposed name (inferred, low confidence): hkXmlParser::parseDocument
 namespace f3m_00a80e50 {
 struct A80e5Str { int unk00; };
 void FUN_009236d0(A80e5Str* s, const char* msg);
@@ -4610,6 +4647,7 @@ SettingS* SettingS::FUN_00a9da90(const char* apString)
 }
 
 // @f3 0x00a82a60
+// Proposed name (inferred, medium confidence): hkLineNumberStreamReader::hkLineNumberStreamReader
 namespace f3m_00a82a60 {
 namespace f3m_00a82a60 {
 struct Shared
@@ -4645,6 +4683,7 @@ FUN_00a82a60::FUN_00a82a60(f3m_00a82a60::Shared* shared)
 }   // namespace f3m_00a82a60
 
 // @f3 0x00a81370
+// Proposed name (inferred, medium confidence): hkXmlParser::hkXmlParser
 namespace f3m_00a81370 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex) throw();
 extern unsigned long DAT_010f3170;
@@ -4696,6 +4735,7 @@ FUN_00a81370::FUN_00a81370()
 }
 
 // @f3 0x00a80d90
+// Proposed name (inferred, low confidence): IsWhitespace
 namespace f3m_00a80d90 {
 static char* FUN_00a80d90(char* result, char c)
 {
@@ -4715,6 +4755,7 @@ void caller_a80d90()
 }   // namespace f3m_00a80d90
 
 // @f3 0x00a83310
+// Proposed name (inferred, low confidence): extractCString
 namespace f3m_00a83310 {
 struct Text83310 { char* data; int length; int capacity; };
 struct Entry83310 { int key; int offset; };
@@ -4839,6 +4880,7 @@ bool BoxClip33::FUN_00a9ff80(ClipVolume* volume) {
 }   // namespace f3m_00a9ff80
 
 // @f3 0x00a82b80
+// Proposed name (inferred, low confidence): SkipXmlElement
 namespace f3m_00a82b80 {
 struct Token34 {
     virtual void Destroy(int);
@@ -4886,6 +4928,7 @@ void Parser34::Skip(void* stream) {
 }   // namespace f3m_00a82b80
 
 // @f3 0x00a813d0
+// Proposed name (inferred, medium confidence): hkXmlParser::~hkXmlParser
 #include <windows.h>
 extern const char DAT_00e883bc;
 extern const char DAT_00dcc494;
@@ -4932,6 +4975,7 @@ void ParserStorage36::FUN_00a813d0() {
 }   // namespace f3m_00a813d0
 
 // @f3 0x00a82570
+// Proposed name (inferred, medium confidence): hkXmlParser::StartElement::~StartElement
 #include <windows.h>
 extern const char DAT_00dcc494;
 namespace f3m_00a82570 {
@@ -4983,6 +5027,7 @@ void Storage37::FUN_00a82570() {
 }   // namespace f3m_00a82570
 
 // @f3 0x00a82830
+// Proposed name (inferred, low confidence): hkTree::removeSubtree
 namespace f3m_00a82830 {
 extern "C" __declspec(dllimport) __declspec(nothrow) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long DAT_010f3170;
@@ -5241,6 +5286,7 @@ FUN_00a97f50_cls* FUN_00a97f50_cls::FUN_00a97f50(int flags) {
 }   // namespace f3m_00a97f50
 
 // @f3 0x00a82310
+// Proposed name (inferred, medium confidence): hkXmlParser::Characters::Characters
 namespace f3m_00a82310 {
 namespace f3m_00a82310 {
 void FUN_00901e90(void* array, int n, int elemSize);
@@ -5296,6 +5342,7 @@ FUN_00a82310::FUN_00a82310(const char* s, int len) throw()
 }   // namespace f3m_00a82310
 
 // @f3 0x00a80d00
+// Proposed name (inferred, low confidence): CollapseWhitespace
 namespace f3m_00a80d00 {
 extern "C" int __cdecl FUN_00a80d00(char* out, const char* in, int arg)
 {
@@ -5339,6 +5386,7 @@ extern "C" int __cdecl FUN_00a80d00(char* out, const char* in, int arg)
 }   // namespace f3m_00a80d00
 
 // @f3 0x00a84d20
+// Proposed name (inferred, low confidence): hkXmlObjectReader::allocateAligned
 namespace f3m_00a84d20 {
 void __cdecl FUN_00901e90(void* array, int capacity, int elemSize);
 
@@ -5382,6 +5430,7 @@ void* BufWrapA84::FUN_00a84d20(int size, int align) throw()
 }   // namespace f3m_00a84d20
 
 // @f3 0x00a824f0
+// Proposed name (inferred, medium confidence): hkXmlParser::StartElement::StartElement
 extern void* const DAT_00e883d8[];
 namespace f3m_00a824f0 {
 void __cdecl FUN_00901e90(void* array, int numElements, int sizeOfElement);
@@ -5424,6 +5473,7 @@ FUN_00a824f0::FUN_00a824f0(const Blob00a824f0& blob) : bytes(blob)
 }   // namespace f3m_00a824f0
 
 // @f3 0x00a82e90
+// Proposed name (inferred, medium confidence): readSinglePod
 namespace f3m_00a82e90 {
 namespace b1821 {
 
@@ -5648,6 +5698,7 @@ void caller_of_FUN_00a80f70() {
 }   // namespace f3m_00a80f70
 
 // @f3 0x00a80600
+// Proposed name (inferred, low confidence): hkObjectInspector::addVariants
 namespace f3m_00a80600 {
 
 namespace f3m_00a80600 {
@@ -5685,6 +5736,7 @@ void keep_alive_00a80600()
 }   // namespace f3m_00a80600
 
 // @f3 0x00a832b0
+// Proposed name (inferred, medium confidence): consumeEndElement
 namespace f3m_00a832b0 {
 struct A832B0_Obj
 {
@@ -5949,6 +6001,7 @@ int S00a9fb50_OBB::FUN_00a9fb50(const S00a9fb50_Bound& kBound)
 }   // namespace f3m_00a9fb50
 
 // @f3 0x00a91fc0
+// Proposed name (inferred, low confidence): hkArray::insertAt
 namespace f3m_00a91fc0 {
 namespace ArrayInsertA91fc0 {
 typedef f3m_00a8b1a0::GeometryVector1561 Vector4;
@@ -6334,6 +6387,7 @@ void hkMatrix6Add(Matrix6* d, const Matrix6* s) { d->add(*s); }
 }   // namespace f3m_00a97fe0
 
 // @f3 0x00a823f0
+// Proposed name (inferred, low confidence): hkXmlParser::Attribute::Attribute
 namespace f3m_00a823f0 {
 namespace Copy329 {
 void FUN_00901e90(void*,int,int);void FUN_009234e0(void*,const void*,int);
@@ -6496,6 +6550,7 @@ void caller_of_FUN_00a80dd0()
 }   // namespace f3m_00a80dd0
 
 // @f3 0x00a82770
+// Proposed name (inferred, low confidence): hkTree::addChild
 namespace F82770 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -6614,6 +6669,7 @@ Bool __cdecl FUN_00a8a740(void* a, void* b, void* c, void* d, Records* items, fl
 }   // namespace f3m_00a8a740
 
 // @f3 0x00a80550
+// Proposed name (inferred, low confidence): hkObjectInspector::getPointersFromArray
 namespace f3m_00a80550 {
 
 namespace f3m_00a80550 {
@@ -6754,6 +6810,7 @@ int Ec8Ctx::FUN_00a87cd0(Ec8Src* node, int group, int a3)
 }   // namespace f3m_00a87cd0
 
 // @f3 0x00a80660
+// Proposed name (inferred, medium confidence): hkObjectInspector::getPointers
 extern const char DAT_00e7e934[];
 extern const char DAT_00e87e98[];
 namespace f3m_00a80660 {
@@ -7347,6 +7404,7 @@ void KWalker::hkpMoppDefaultAssembler_assembleSubNodeIntoChunks(KNode* n, KCtx* 
 }
 
 // @f3 0x00a81460
+// Proposed name (inferred, low confidence): parseElementAttributes
 extern const char* volatile g_in81460;
 extern volatile int g_out81460;
 namespace f3m_00a81460 {
@@ -7534,6 +7592,7 @@ void Caller00a81460(ObjectArray<Attribute>& attributes)
 }   // namespace f3m_00a81460
 
 // @f3 0x00a83480
+// Proposed name (inferred, low confidence): hkXmlObjectReader::readArrayText
 extern unsigned int DAT_010f3170;
 namespace f3m_00a83480 {
 extern "C" void _ReadWriteBarrier(void);
@@ -7838,6 +7897,7 @@ FUN_00a8d060* Caller(FUN_00a8d060* parent, const char* name, int extra, bool fin
 }   // namespace f3m_00a8d160
 
 // @f3 0x00a80ba0
+// Proposed name (inferred, medium confidence): hkXmlParser::decodeString
 namespace f3m_00a80ba0 {
 void CopyIfNonEmpty(char* dst, const char* src, int n);
 int hkString_strLen(const char* s);

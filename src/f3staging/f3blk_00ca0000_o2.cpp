@@ -1,3 +1,4 @@
+// Compiler-made start-up code in this file: 1 function that sets static variables.
 #include <stdlib.h>
 #include <stdlib.h>
 #include <stdlib.h>
@@ -61,6 +62,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00ca0690
+// Start-up code: registers the setting "fDispTargetCharBase".
 #include <stdlib.h>
 
 namespace f3m_00ca0690 {
@@ -86,6 +88,7 @@ void __cdecl FUN_00ca0690()
 }
 
 // @f3 0x00ca0570
+// Start-up code: registers the setting "fDrinkRepeatRate".
 #include <stdlib.h>
 
 namespace f3m_00ca0570 {
@@ -111,6 +114,7 @@ void __cdecl FUN_00ca0570()
 }
 
 // @f3 0x00ca08d0
+// Start-up code: registers the setting "fDispTargetFactionMult".
 namespace f3m_00ca08d0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -135,6 +139,7 @@ void __cdecl FUN_00ca08d0()
 }
 
 // @f3 0x00ca0030
+// Start-up code: registers the setting "iSoundLevelNormal".
 #include <stdlib.h>
 
 namespace f3m_00ca0030 {
@@ -160,6 +165,7 @@ void __cdecl FUN_00ca0030()
 }
 
 // @f3 0x00ca0090
+// Start-up code: registers the setting "iSoundLevelLoud".
 #include <stdlib.h>
 
 namespace f3m_00ca0090 {
@@ -185,6 +191,7 @@ void __cdecl FUN_00ca0090()
 }
 
 // @f3 0x00ca00f0
+// Start-up code: registers the setting "fPickUpWeaponDelay".
 #include <stdlib.h>
 
 namespace f3m_00ca00f0 {
@@ -210,6 +217,7 @@ void __cdecl FUN_00ca00f0()
 }
 
 // @f3 0x00ca0150
+// Start-up code: registers the setting "fCrimeSoundBase".
 #include <stdlib.h>
 
 namespace f3m_00ca0150 {
@@ -235,6 +243,7 @@ void __cdecl FUN_00ca0150()
 }
 
 // @f3 0x00ca0f30
+// Start-up code: registers the setting "fSearchPackageDistanceToTarget".
 namespace f3m_00ca0f30 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -259,6 +268,7 @@ void __cdecl FUN_00ca0f30()
 }
 
 // @f3 0x00ca01b0
+// Start-up code: registers the setting "fCrimeSoundMult".
 #include <stdlib.h>
 
 namespace f3m_00ca01b0 {
@@ -284,6 +294,7 @@ void __cdecl FUN_00ca01b0()
 }
 
 // @f3 0x00ca0ed0
+// Start-up code: registers the setting "fSearchPackageTimer".
 namespace f3m_00ca0ed0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -308,6 +319,7 @@ void __cdecl FUN_00ca0ed0()
 }
 
 // @f3 0x00ca0210
+// Start-up code: registers the setting "fSneakNoticedMin".
 #include <stdlib.h>
 
 namespace f3m_00ca0210 {
@@ -333,6 +345,7 @@ void __cdecl FUN_00ca0210()
 }
 
 // @f3 0x00ca0e70
+// Start-up code: registers the setting "iAIFriendlyHitMinDisposition".
 namespace f3m_00ca0e70 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -357,6 +370,7 @@ void __cdecl FUN_00ca0e70()
 }
 
 // @f3 0x00ca0270
+// Start-up code: registers the setting "fSneakSeenMin".
 #include <stdlib.h>
 
 namespace f3m_00ca0270 {
@@ -382,6 +396,7 @@ void __cdecl FUN_00ca0270()
 }
 
 // @f3 0x00ca0e10
+// Start-up code: registers the setting "fFightAbleToDetectTimer".
 namespace f3m_00ca0e10 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -406,6 +421,7 @@ void __cdecl FUN_00ca0e10()
 }
 
 // @f3 0x00ca02d0
+// Start-up code: registers the setting "fSneakUnseenMin".
 #include <stdlib.h>
 
 namespace f3m_00ca02d0 {
@@ -431,6 +447,7 @@ void __cdecl FUN_00ca02d0()
 }
 
 // @f3 0x00ca0db0
+// Start-up code: registers the setting "fFightFriendDispMult".
 namespace f3m_00ca0db0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -455,6 +472,7 @@ void __cdecl FUN_00ca0db0()
 }
 
 // @f3 0x00ca0330
+// Start-up code: registers the setting "fSneakLostMin".
 #include <stdlib.h>
 
 namespace f3m_00ca0330 {
@@ -480,6 +498,7 @@ void __cdecl FUN_00ca0330()
 }
 
 // @f3 0x00ca0d50
+// Start-up code: registers the setting "fFightFriendDispBase".
 namespace f3m_00ca0d50 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -504,6 +523,7 @@ void __cdecl FUN_00ca0d50()
 }
 
 // @f3 0x00ca0390
+// Start-up code: registers the setting "iSneakSkillUseDistance".
 #include <stdlib.h>
 
 namespace f3m_00ca0390 {
@@ -529,6 +549,7 @@ void __cdecl FUN_00ca0390()
 }
 
 // @f3 0x00ca0cf0
+// Start-up code: registers the setting "fFightDistanceMult".
 namespace f3m_00ca0cf0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -553,6 +574,7 @@ void __cdecl FUN_00ca0cf0()
 }
 
 // @f3 0x00ca03f0
+// Start-up code: registers the setting "iSpeakSoundLipDistance".
 #include <stdlib.h>
 
 namespace f3m_00ca03f0 {
@@ -578,6 +600,7 @@ void __cdecl FUN_00ca03f0()
 }
 
 // @f3 0x00ca0c90
+// Start-up code: registers the setting "fFightDistanceBase".
 namespace f3m_00ca0c90 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -602,6 +625,7 @@ void __cdecl FUN_00ca0c90()
 }
 
 // @f3 0x00ca0450
+// Start-up code: registers the setting "iBoneLODDistMult".
 #include <stdlib.h>
 
 namespace f3m_00ca0450 {
@@ -627,6 +651,7 @@ void __cdecl FUN_00ca0450()
 }
 
 // @f3 0x00ca0bd0
+// Start-up code: registers the setting "fFightAggrBase".
 namespace f3m_00ca0bd0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -651,6 +676,7 @@ void __cdecl FUN_00ca0bd0()
 }
 
 // @f3 0x00ca04b0
+// Start-up code: registers the setting "fActorTeleportFadeSeconds".
 #include <stdlib.h>
 
 namespace f3m_00ca04b0 {
@@ -676,6 +702,7 @@ void __cdecl FUN_00ca04b0()
 }
 
 // @f3 0x00ca0b70
+// Start-up code: registers the setting "fFightDispMult".
 namespace f3m_00ca0b70 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -700,6 +727,7 @@ void __cdecl FUN_00ca0b70()
 }
 
 // @f3 0x00ca0510
+// Start-up code: registers the setting "fPlayerTeleportFadeSeconds".
 #include <stdlib.h>
 
 namespace f3m_00ca0510 {
@@ -725,6 +753,7 @@ void __cdecl FUN_00ca0510()
 }
 
 // @f3 0x00ca0b10
+// Start-up code: registers the setting "fFightDispBase".
 namespace f3m_00ca0b10 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -749,6 +778,7 @@ void __cdecl FUN_00ca0b10()
 }
 
 // @f3 0x00ca05d0
+// Start-up code: registers the setting "fDispActorCharBase".
 #include <stdlib.h>
 
 namespace f3m_00ca05d0 {
@@ -774,6 +804,7 @@ void __cdecl FUN_00ca05d0()
 }
 
 // @f3 0x00ca0630
+// Start-up code: registers the setting "fDispActorCharMult".
 #include <stdlib.h>
 
 namespace f3m_00ca0630 {
@@ -799,6 +830,7 @@ void __cdecl FUN_00ca0630()
 }
 
 // @f3 0x00ca0ab0
+// Start-up code: registers the setting "fDispTargetCharOffset".
 namespace f3m_00ca0ab0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -823,6 +855,7 @@ void __cdecl FUN_00ca0ab0()
 }
 
 // @f3 0x00ca06f0
+// Start-up code: registers the setting "fDispTargetCharMult".
 #include <stdlib.h>
 
 namespace f3m_00ca06f0 {
@@ -848,6 +881,7 @@ void __cdecl FUN_00ca06f0()
 }
 
 // @f3 0x00ca0a50
+// Start-up code: registers the setting "fDispTargetDiseaseBase".
 namespace f3m_00ca0a50 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -872,6 +906,7 @@ void __cdecl FUN_00ca0a50()
 }
 
 // @f3 0x00ca0750
+// Start-up code: registers the setting "fDispTargetKarmaMult".
 #include <stdlib.h>
 
 namespace f3m_00ca0750 {
@@ -897,6 +932,7 @@ void __cdecl FUN_00ca0750()
 }
 
 // @f3 0x00ca09f0
+// Start-up code: registers the setting "fDispTargetWeaponBase".
 namespace f3m_00ca09f0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -921,6 +957,7 @@ void __cdecl FUN_00ca09f0()
 }
 
 // @f3 0x00ca07b0
+// Start-up code: registers the setting "fDispActorRespBase".
 #include <stdlib.h>
 
 namespace f3m_00ca07b0 {
@@ -946,6 +983,7 @@ void __cdecl FUN_00ca07b0()
 }
 
 // @f3 0x00ca0990
+// Start-up code: registers the setting "fDispTargetFactionRankMult".
 namespace f3m_00ca0990 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -970,6 +1008,7 @@ void __cdecl FUN_00ca0990()
 }
 
 // @f3 0x00ca0810
+// Start-up code: registers the setting "fDispActorRespMult".
 #include <stdlib.h>
 
 namespace f3m_00ca0810 {
@@ -995,6 +1034,7 @@ void __cdecl FUN_00ca0810()
 }
 
 // @f3 0x00ca0930
+// Start-up code: registers the setting "fDispTargetFactionRankBase".
 namespace f3m_00ca0930 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -1019,6 +1059,7 @@ void __cdecl FUN_00ca0930()
 }
 
 // @f3 0x00ca0870
+// Start-up code: registers the setting "fDispTargetRaceMult".
 #include <stdlib.h>
 
 namespace f3m_00ca0870 {
@@ -1044,6 +1085,7 @@ void __cdecl FUN_00ca0870()
 }
 
 // @f3 0x00ca0c30
+// Start-up code: registers the setting "fFightAggrMult".
 #include <stdlib.h>
 
 namespace f3m_00ca0c30 {
@@ -1069,6 +1111,7 @@ void __cdecl FUN_00ca0c30()
 }
 
 // @f3 0x00caf780
+// Start-up code: registers the setting "fKnockbackDamageBase".
 #include <stdlib.h>
 namespace f3m_00caf780 {
 struct Setting;
@@ -1093,6 +1136,7 @@ void __cdecl FUN_00caf780()
 }
 
 // @f3 0x00cbd930
+// Start-up code: registers the setting "iMerchantRespawnDay1".
 #include <stdlib.h>
 namespace f3m_00cbd930 {
 struct Setting;
@@ -1117,6 +1161,7 @@ void __cdecl FUN_00cbd930()
 }
 
 // @f3 0x00cbe590
+// Start-up code: registers the setting "fWadeRadiationDamageMult".
 #include <stdlib.h>
 namespace f3m_00cbe590 {
 struct Setting;
@@ -1141,6 +1186,7 @@ void __cdecl FUN_00cbe590()
 }
 
 // @f3 0x00ca5130
+// Start-up code: registers the setting "fSandBoxSearchRadius".
 #include <stdlib.h>
 namespace f3m_00ca5130 {
 struct Setting;
@@ -1165,6 +1211,7 @@ void __cdecl FUN_00ca5130()
 }
 
 // @f3 0x00ca6b70
+// Start-up code: registers the setting "fAVDSkillBarterBase".
 #include <stdlib.h>
 
 namespace f3m_00ca6b70 {
@@ -1191,6 +1238,7 @@ namespace f3m_00ca6b70 {
 }
 
 // @f3 0x00cae5e0
+// Start-up code: registers the setting "fWeaponConditionSpread6".
 #include <stdlib.h>
 namespace f3m_00cae5e0 {
 struct Setting;
@@ -1215,6 +1263,7 @@ void __cdecl FUN_00cae5e0()
 }
 
 // @f3 0x00ca1350
+// Start-up code: registers the setting "iAllyHitCombatAllowed".
 namespace f3m_00ca1350 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -1238,6 +1287,7 @@ void __cdecl FUN_00ca1350()
 }
 
 // @f3 0x00caa2c0
+// Start-up code: registers the setting "fCombatFleeDoorTargetCheckDistance".
 namespace f3m_00caa2c0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -1261,6 +1311,7 @@ void __cdecl FUN_00caa2c0()
 }
 
 // @f3 0x00cb6550
+// Start-up code: registers the setting "fMoveBaseSpeed".
 #include <stdlib.h>
 namespace f3m_00cb6550 {
 struct Setting;
@@ -1285,6 +1336,7 @@ void __cdecl FUN_00cb6550()
 }
 
 // @f3 0x00ca4d10
+// Start-up code: registers the setting "fSortActorDistanceListTimer".
 #include <stdlib.h>
 namespace f3m_00ca4d10 {
 struct Setting;
@@ -1309,6 +1361,7 @@ void __cdecl FUN_00ca4d10()
 }
 
 // @f3 0x00cbad50
+// Start-up code: registers the setting "fPotionT3RetMagMult".
 #include <stdlib.h>
 namespace f3m_00cbad50 {
 struct Setting;
@@ -1333,6 +1386,7 @@ void __cdecl FUN_00cbad50()
 }
 
 // @f3 0x00cb50c0
+// Start-up code: registers the setting "fArmorRatingConditionMult".
 #include <stdlib.h>
 namespace f3m_00cb50c0 {
 struct Setting;
@@ -1357,6 +1411,7 @@ void __cdecl FUN_00cb50c0()
 }
 
 // @f3 0x00cad8c0
+// Start-up code: registers the setting "fWeaponConditionJam2".
 namespace f3m_00cad8c0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -1380,6 +1435,7 @@ void __cdecl FUN_00cad8c0()
 }
 
 // @f3 0x00cbb890
+// Start-up code: registers the setting "fSplashSoundMedium".
 namespace f3m_00cbb890 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -1403,6 +1459,7 @@ void __cdecl FUN_00cbb890()
 }
 
 // @f3 0x00cbc010
+// Start-up code: registers the setting "fClothingClassScale".
 #include <stdlib.h>
 namespace f3m_00cbc010 {
 struct Setting;
@@ -1427,6 +1484,7 @@ void __cdecl FUN_00cbc010()
 }
 
 // @f3 0x00cb6010
+// Start-up code: registers the setting "fArmorWeightLightMaxMod".
 #include <stdlib.h>
 namespace f3m_00cb6010 {
 struct Setting;
@@ -1451,6 +1509,7 @@ void __cdecl FUN_00cb6010()
 }
 
 // @f3 0x00cbf670
+// Start-up code: registers the setting "fHealingRateSleepingMult".
 #include <stdlib.h>
 namespace f3m_00cbf670 {
 struct Setting;
@@ -1475,6 +1534,7 @@ void __cdecl FUN_00cbf670()
 }
 
 // @f3 0x00cb99d0
+// Start-up code: registers the setting "iPersuasionOuter".
 #include <stdlib.h>
 namespace f3m_00cb99d0 {
 struct Setting;
@@ -1499,6 +1559,7 @@ void __cdecl FUN_00cb99d0()
 }
 
 // @f3 0x00ca1fb0
+// Start-up code: registers the setting "fAIMaxWanderTime".
 namespace f3m_00ca1fb0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -1522,6 +1583,7 @@ void __cdecl FUN_00ca1fb0()
 }
 
 // @f3 0x00cbc550
+// Start-up code: registers the setting "fRumbleStruckTime".
 #include <stdlib.h>
 namespace f3m_00cbc550 {
 struct Setting;
@@ -1546,6 +1608,7 @@ void __cdecl FUN_00cbc550()
 }
 
 // @f3 0x00cafd80
+// Start-up code: registers the setting "fFleeDoneDistanceExterior".
 #include <stdlib.h>
 namespace f3m_00cafd80 {
 struct Setting;
@@ -1570,6 +1633,7 @@ void __cdecl FUN_00cafd80()
 }
 
 // @f3 0x00cb9d90
+// Start-up code: registers the setting "fDemandBase".
 #include <stdlib.h>
 namespace f3m_00cb9d90 {
 struct Setting;
@@ -1594,6 +1658,7 @@ void __cdecl FUN_00cb9d90()
 }
 
 // @f3 0x00ca6f90
+// Start-up code: registers the setting "fAVDSkillSpeechBase".
 #include <stdlib.h>
 namespace f3m_00ca6f90 {
 struct Setting;
@@ -1618,6 +1683,7 @@ void __cdecl FUN_00ca6f90()
 }
 
 // @f3 0x00ca6d50
+// Start-up code: registers the setting "fAVDSkillMedicineBase".
 #include <stdlib.h>
 namespace f3m_00ca6d50 {
 struct Setting;
@@ -1642,6 +1708,7 @@ void __cdecl FUN_00ca6d50()
 }
 
 // @f3 0x00ca1d10
+// Start-up code: registers the setting "fPickPocketActorSkillMult".
 #include <stdlib.h>
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -1664,6 +1731,7 @@ void __cdecl FUN_00ca1d10()
 }
 
 // @f3 0x00ca1170
+// Start-up code: registers the setting "fAiAcquireKillMult".
 #include <stdlib.h>
 namespace f3m_00ca1170 {
 struct Setting;
@@ -1688,6 +1756,7 @@ void __cdecl FUN_00ca1170()
 }
 
 // @f3 0x00ca2610
+// Start-up code: registers the setting "fLockPickQualityMult".
 #include <stdlib.h>
 namespace f3m_00ca2610 {
 struct Setting;
@@ -1712,6 +1781,7 @@ void __cdecl FUN_00ca2610()
 }
 
 // @f3 0x00cb5f50
+// Start-up code: registers the setting "iActorLuckSkillBase".
 #include <stdlib.h>
 namespace f3m_00cb5f50 {
 struct Setting;
@@ -1736,6 +1806,7 @@ void __cdecl FUN_00cb5f50()
 }
 
 // @f3 0x00ca4bf0
+// Start-up code: registers the setting "fAIUseWeaponDistance".
 #include <stdlib.h>
 namespace f3m_00ca4bf0 {
 struct Setting;
@@ -1760,6 +1831,7 @@ void __cdecl FUN_00ca4bf0()
 }
 
 // @f3 0x00cba690
+// Start-up code: registers the setting "fRepairMin".
 #include <stdlib.h>
 namespace f3m_00cba690 {
 struct Setting;
@@ -1784,6 +1856,7 @@ void __cdecl FUN_00cba690()
 }
 
 // @f3 0x00cbf010
+// Start-up code: registers the setting "fCameraShakeDistMin".
 #include <stdlib.h>
 namespace f3m_00cbf010 {
 struct Setting;
@@ -1808,6 +1881,7 @@ void __cdecl FUN_00cbf010()
 }
 
 // @f3 0x00ca7500
+// Start-up code: registers the setting "fAIMeleeWeaponMult".
 #include <stdlib.h>
 namespace f3m_00ca7500 {
 struct Setting;
@@ -1832,6 +1906,7 @@ void __cdecl FUN_00ca7500()
 }
 
 // @f3 0x00cb4400
+// Start-up code: registers the setting "iBloodSplatterMaxCount".
 #include <stdlib.h>
 namespace f3m_00cb4400 {
 struct Setting;
@@ -1856,6 +1931,7 @@ void __cdecl FUN_00cb4400()
 }
 
 // @f3 0x00ca5a90
+// Start-up code: registers the setting "fSandboxEnergyMultEating".
 namespace f3m_00ca5a90 {
 
 struct Setting;
@@ -1880,6 +1956,7 @@ void __cdecl FUN_00ca5a90()
 }   // namespace f3m_00ca5a90
 
 // @f3 0x00caae00
+// Start-up code: registers the setting "fCombatDialogueAvoidThreatMaxElapsedTime".
 #include <stdlib.h>
 namespace f3m_00caae00 {
 struct Setting;
@@ -1904,6 +1981,7 @@ void __cdecl FUN_00caae00()
 }
 
 // @f3 0x00cb0e60
+// Start-up code: registers the setting "fArrowGravityMult".
 #include <stdlib.h>
 namespace f3m_00cb0e60 {
 struct Setting;
@@ -1928,6 +2006,7 @@ void __cdecl FUN_00cb0e60()
 }
 
 // @f3 0x00cbba10
+// Start-up code: registers the setting "fSplashSoundOutMult".
 #include <stdlib.h>
 namespace f3m_00cbba10 {
 struct Setting;
@@ -1952,6 +2031,7 @@ void __cdecl FUN_00cbba10()
 }
 
 // @f3 0x00cbd810
+// Start-up code: registers the setting "iRemoveExcessDeadComplexTotalActorCount".
 #include <stdlib.h>
 namespace f3m_00cbd810 {
 struct Setting;
@@ -1976,6 +2056,7 @@ void __cdecl FUN_00cbd810()
 }
 
 // @f3 0x00cb1b20
+// Start-up code: registers the setting "fMineExteriorRadiusMult".
 #include <stdlib.h>
 namespace f3m_00cb1b20 {
 struct Setting;
@@ -2000,6 +2081,7 @@ void __cdecl FUN_00cb1b20()
 }
 
 // @f3 0x00ca6450
+// Start-up code: registers the setting "fAVDHealthLevelMult".
 #include <stdlib.h>
 namespace f3m_00ca6450 {
 struct Setting;
@@ -2024,6 +2106,7 @@ void __cdecl FUN_00ca6450()
 }
 
 // @f3 0x00cbd570
+// Start-up code: registers the setting "fObjectHitOneHandReach".
 namespace f3m_00cbd570 {
 
 struct RegistrySetting;
@@ -2048,6 +2131,7 @@ void __cdecl FUN_00cbd570()
 }   // namespace f3m_00cbd570
 
 // @f3 0x00ca2790
+// Start-up code: registers the setting "fLockTrapGoOffMult".
 #include <stdlib.h>
 namespace f3m_00ca2790 {
 struct Setting;
@@ -2072,6 +2156,7 @@ void __cdecl FUN_00ca2790()
 }
 
 // @f3 0x00cb0620
+// Start-up code: registers the setting "fGunShellRotateSpeed".
 #include <stdlib.h>
 namespace f3m_00cb0620 {
 struct Setting;
@@ -2096,6 +2181,7 @@ void __cdecl FUN_00cb0620()
 }
 
 // @f3 0x00cb6970
+// Start-up code: registers the setting "fJumpFallVelocityMin".
 #include <stdlib.h>
 namespace f3m_00cb6970 {
 struct Setting;
@@ -2120,6 +2206,7 @@ void __cdecl FUN_00cb6970()
 }
 
 // @f3 0x00caee20
+// Start-up code: registers the setting "fBlockMax".
 #include <stdlib.h>
 namespace f3m_00caee20 {
 struct Setting;
@@ -2144,6 +2231,7 @@ void __cdecl FUN_00caee20()
 }
 
 // @f3 0x00ca27f0
+// Start-up code: registers the setting "iAlertAgressionMin".
 namespace f3m_00ca27f0 {
 
 struct RegistrySetting;
@@ -2168,6 +2256,7 @@ void __cdecl FUN_00ca27f0()
 }   // namespace f3m_00ca27f0
 
 // @f3 0x00ca6ab0
+// Start-up code: registers the setting "fAVDMeleeDamageStrengthMult".
 namespace f3m_00ca6ab0 {
 
 struct RegistrySetting;
@@ -2192,6 +2281,7 @@ void __cdecl FUN_00ca6ab0()
 }   // namespace f3m_00ca6ab0
 
 // @f3 0x00cb97f0
+// Start-up code: registers the setting "iPersuasionPower3".
 #include <stdlib.h>
 namespace f3m_00cb97f0 {
 struct Setting;
@@ -2216,6 +2306,7 @@ void __cdecl FUN_00cb97f0()
 }
 
 // @f3 0x00cbf1f0
+// Start-up code: registers the setting "fVATSSmartCameraCheckStepDistance".
 namespace f3m_00cbf1f0 {
 
 struct RegistrySetting;
@@ -2240,6 +2331,7 @@ void __cdecl FUN_00cbf1f0()
 }   // namespace f3m_00cbf1f0
 
 // @f3 0x00ca12f0
+// Start-up code: registers the setting "iFriendHitNonCombatAllowed".
 #include <stdlib.h>
 namespace f3m_00ca12f0 {
 struct Setting;
@@ -2264,6 +2356,7 @@ void __cdecl FUN_00ca12f0()
 }
 
 // @f3 0x00cb02c0
+// Start-up code: registers the setting "fGunSpreadDriftMult".
 #include <stdlib.h>
 namespace f3m_00cb02c0 {
 struct Setting;
@@ -2288,6 +2381,7 @@ void __cdecl FUN_00cb02c0()
 }
 
 // @f3 0x00ca40b0
+// Start-up code: registers the setting "fOverShoulderRotMult".
 namespace f3m_00ca40b0 {
 
 struct RegistrySetting;
@@ -2312,6 +2406,7 @@ void __cdecl FUN_00ca40b0()
 }   // namespace f3m_00ca40b0
 
 // @f3 0x00cb6af0
+// Start-up code: registers the setting "fJumpHeightMin".
 #include <stdlib.h>
 namespace f3m_00cb6af0 {
 struct Setting;
@@ -2336,6 +2431,7 @@ void __cdecl FUN_00cb6af0()
 }
 
 // @f3 0x00cbf730
+// Start-up code: registers the setting "iXPBase".
 #include <stdlib.h>
 namespace f3m_00cbf730 {
 struct Setting;
@@ -2360,6 +2456,7 @@ void __cdecl FUN_00cbf730()
 }
 
 // @f3 0x00cb9550
+// Start-up code: registers the setting "fPersBoastResp".
 #include <stdlib.h>
 namespace f3m_00cb9550 {
 struct Setting;
@@ -2384,6 +2481,7 @@ void __cdecl FUN_00cb9550()
 }
 
 // @f3 0x00cb07a0
+// Start-up code: registers the setting "fGunShellRotateRandomize".
 #include <stdlib.h>
 namespace f3m_00cb07a0 {
 struct Setting;
@@ -2408,6 +2506,7 @@ void __cdecl FUN_00cb07a0()
 }
 
 // @f3 0x00cb6370
+// Start-up code: registers the setting "fMoveRunMult".
 #include <stdlib.h>
 namespace f3m_00cb6370 {
 struct Setting;
@@ -2432,6 +2531,7 @@ void __cdecl FUN_00cb6370()
 }
 
 // @f3 0x00cac7e0
+// Start-up code: registers the setting "fDOFDistanceMult".
 #include <stdlib.h>
 namespace f3m_00cac7e0 {
 struct Setting;
@@ -2456,6 +2556,7 @@ void __cdecl FUN_00cac7e0()
 }
 
 // @f3 0x00ca5df0
+// Start-up code: registers the setting "iKarmaMin".
 #include <stdlib.h>
 namespace f3m_00ca5df0 {
 struct Setting;
@@ -2480,6 +2581,7 @@ void __cdecl FUN_00ca5df0()
 }
 
 // @f3 0x00ca5670
+// Start-up code: registers the setting "fSandboxDinnerMax".
 namespace f3m_00ca5670 {
 
 struct Manager2 { virtual void v00(); virtual void Register(void* setting); };
@@ -2498,6 +2600,7 @@ void FUN_00ca5670()
 }   // namespace f3m_00ca5670
 
 // @f3 0x00cbed70
+// Start-up code: registers the setting "fCommentOnPlayerActionsTimer".
 #include <stdlib.h>
 namespace f3m_00cbed70 {
 struct Setting;
@@ -2522,6 +2625,7 @@ void __cdecl FUN_00cbed70()
 }
 
 // @f3 0x00cbc850
+// Start-up code: registers the setting "fRumbleShakeRadiusMult".
 #include <stdlib.h>
 namespace f3m_00cbc850 {
 struct Setting;
@@ -2546,6 +2650,7 @@ void __cdecl FUN_00cbc850()
 }
 
 // @f3 0x00ca5490
+// Start-up code: registers the setting "fSandboxBreakfastMin".
 #include <stdlib.h>
 namespace f3m_00ca5490 {
 struct Setting;
@@ -2570,6 +2675,7 @@ void __cdecl FUN_00ca5490()
 }
 
 // @f3 0x00ca1590
+// Start-up code: registers the setting "fAISocialchanceForConversation".
 #include <stdlib.h>
 namespace f3m_00ca1590 {
 struct Setting;
@@ -2594,6 +2700,7 @@ void __cdecl FUN_00ca1590()
 }
 
 // @f3 0x00cabca0
+// Start-up code: registers the setting "fAIPowerAttackRecoilBonus".
 #include <stdlib.h>
 namespace f3m_00cabca0 {
 struct Setting;
@@ -2618,6 +2725,7 @@ void __cdecl FUN_00cabca0()
 }
 
 // @f3 0x00cbceb0
+// Start-up code: registers the setting "iClassRogue".
 #include <stdlib.h>
 namespace f3m_00cbceb0 {
 struct Setting;
@@ -2642,6 +2750,7 @@ void __cdecl FUN_00cbceb0()
 }
 
 // @f3 0x00ca8760
+// Start-up code: registers the setting "fCoverWaitReloadClipPercent".
 #include <stdlib.h>
 namespace f3m_00ca8760 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
@@ -2664,6 +2773,7 @@ void __cdecl FUN_00ca8760()
 }
 
 // @f3 0x00cb2300
+// Start-up code: registers the setting "sBloodParticleDefault".
 #include <stdlib.h>
 namespace f3m_00cb2300 {
 struct Setting;
@@ -2688,6 +2798,7 @@ void __cdecl FUN_00cb2300()
 }
 
 // @f3 0x00ca6570
+// Start-up code: registers the setting "fAVDNPCHealthLevelMult".
 #include <stdlib.h>
 namespace f3m_00ca6570 {
 struct Setting;
@@ -2712,6 +2823,7 @@ void __cdecl FUN_00ca6570()
 }
 
 // @f3 0x00cb5240
+// Start-up code: registers the setting "fPerkSneakAttackMarksmanNoviceMult".
 #include <stdlib.h>
 namespace f3m_00cb5240 {
 struct Setting;
@@ -2736,6 +2848,7 @@ void __cdecl FUN_00cb5240()
 }
 
 // @f3 0x00cb5960
+// Start-up code: registers the setting "fVATSSkillFactor".
 namespace f3m_00cb5960 {
 
 struct Manager2 { virtual void v00(); virtual void Register(void* setting); };
@@ -2754,6 +2867,7 @@ void FUN_00cb5960()
 }   // namespace f3m_00cb5960
 
 // @f3 0x00cb1700
+// Start-up code: registers the setting "fProjectileMaxDistance".
 #include <stdlib.h>
 namespace f3m_00cb1700 {
 struct Setting;
@@ -2778,6 +2892,7 @@ void __cdecl FUN_00cb1700()
 }
 
 // @f3 0x00cbaf30
+// Start-up code: registers the setting "fTorchEvaluationTimer".
 #include <stdlib.h>
 namespace f3m_00cbaf30 {
 struct Setting;
@@ -2802,6 +2917,7 @@ void __cdecl FUN_00cbaf30()
 }
 
 // @f3 0x00ca19b0
+// Start-up code: registers the setting "iDistancetoAttackedTarget".
 #include <stdlib.h>
 namespace f3m_00ca19b0 {
 struct Setting;
@@ -2826,6 +2942,7 @@ void __cdecl FUN_00ca19b0()
 }
 
 // @f3 0x00ca7e60
+// Start-up code: registers the setting "fDangerousObjectExplosionDamage".
 #include <stdlib.h>
 namespace f3m_00ca7e60 {
 struct Setting;
@@ -2850,6 +2967,7 @@ void __cdecl FUN_00ca7e60()
 }
 
 // @f3 0x00cb7030
+// Start-up code: registers the setting "fPerkLightArmorJourneymanDamageMult".
 #include <stdlib.h>
 namespace f3m_00cb7030 {
 struct Setting;
@@ -2874,6 +2992,7 @@ void __cdecl FUN_00cb7030()
 }
 
 // @f3 0x00ca72f0
+// Start-up code: registers the setting "fAVDUnarmedDamageBase".
 #include <stdlib.h>
 namespace f3m_00ca72f0 {
 struct Setting;
@@ -2898,6 +3017,7 @@ void __cdecl FUN_00ca72f0()
 }
 
 // @f3 0x00ca3570
+// Start-up code: registers the setting "fVanityModeWheelDefault".
 #include <stdlib.h>
 namespace f3m_00ca3570 {
 struct Setting;
@@ -2922,6 +3042,7 @@ void __cdecl FUN_00ca3570()
 }
 
 // @f3 0x00ca5730
+// Start-up code: registers the setting "fSandboxMealDurationMax".
 #include <stdlib.h>
 namespace f3m_00ca5730 {
 struct Setting;
@@ -2946,6 +3067,7 @@ void __cdecl FUN_00ca5730()
 }
 
 // @f3 0x00ca4cb0
+// Start-up code: registers the setting "fShaderShadowUpdateDistance".
 #include <stdlib.h>
 namespace f3m_00ca4cb0 {
 struct Setting;
@@ -2970,6 +3092,7 @@ void __cdecl FUN_00ca4cb0()
 }
 
 // @f3 0x00ca18f0
+// Start-up code: registers the setting "fDetectionCommentTimer".
 #include <stdlib.h>
 namespace f3m_00ca18f0 {
 struct Setting;
@@ -2994,6 +3117,7 @@ void __cdecl FUN_00ca18f0()
 }
 
 // @f3 0x00cbb350
+// Start-up code: registers the setting "fBuoyancyMetal".
 #include <stdlib.h>
 namespace f3m_00cbb350 {
 struct Setting;
@@ -3018,6 +3142,7 @@ void __cdecl FUN_00cbb350()
 }
 
 // @f3 0x00ca8a60
+// Start-up code: registers the setting "fMovementNearTargetAvoidCost".
 #include <stdlib.h>
 namespace f3m_00ca8a60 {
 struct Setting;
@@ -3042,6 +3167,7 @@ void __cdecl FUN_00ca8a60()
 }
 
 // @f3 0x00ca51f0
+// Start-up code: registers the setting "iSandBoxPreventRepeatedActionTime".
 #include <stdlib.h>
 namespace f3m_00ca51f0 {
 struct Setting;
@@ -3066,6 +3192,7 @@ void __cdecl FUN_00ca51f0()
 }
 
 // @f3 0x00ca5f70
+// Start-up code: registers the setting "fFollowRunMaxSpeedupMultiplier".
 #include <stdlib.h>
 namespace f3m_00ca5f70 {
 struct Setting;
@@ -3090,6 +3217,7 @@ void __cdecl FUN_00ca5f70()
 }
 
 // @f3 0x00cacea0
+// Start-up code: registers the setting "fVATSShotLongBurstTime".
 #include <stdlib.h>
 namespace f3m_00cacea0 {
 struct Setting;
@@ -3114,6 +3242,7 @@ void __cdecl FUN_00cacea0()
 }
 
 // @f3 0x00cab100
+// Start-up code: registers the setting "fCombatThreatExtrudeTime".
 #include <stdlib.h>
 namespace f3m_00cab100 {
 struct Setting;
@@ -3138,6 +3267,7 @@ void __cdecl FUN_00cab100()
 }
 
 // @f3 0x00cb9070
+// Start-up code: registers the setting "fPersJokeWillp".
 #include <stdlib.h>
 namespace f3m_00cb9070 {
 struct Setting;
@@ -3162,6 +3292,7 @@ void __cdecl FUN_00cb9070()
 }
 
 // @f3 0x00cb8170
+// Start-up code: registers the setting "fSkillUseMinorMult".
 #include <stdlib.h>
 namespace f3m_00cb8170 {
 struct Setting;
@@ -3186,6 +3317,7 @@ void __cdecl FUN_00cb8170()
 }
 
 // @f3 0x00ca7230
+// Start-up code: registers the setting "fAVDRadResistEnduranceOffset".
 #include <stdlib.h>
 namespace f3m_00ca7230 {
 struct Setting;
@@ -3210,6 +3342,7 @@ void __cdecl FUN_00ca7230()
 }
 
 // @f3 0x00cbf490
+// Start-up code: registers the setting "fSkillUseFactor".
 #include <stdlib.h>
 namespace f3m_00cbf490 {
 struct Setting;
@@ -3234,6 +3367,7 @@ void __cdecl FUN_00cbf490()
 }
 
 // @f3 0x00cba1b0
+// Start-up code: registers the setting "fPersuasionAccuracyMaxSelect".
 #include <stdlib.h>
 namespace f3m_00cba1b0 {
 struct Setting;
@@ -3258,6 +3392,7 @@ void __cdecl FUN_00cba1b0()
 }
 
 // @f3 0x00cb1520
+// Start-up code: registers the setting "fVATSMoveCameraXPercent".
 #include <stdlib.h>
 namespace f3m_00cb1520 {
 struct Setting;
@@ -3282,6 +3417,7 @@ void __cdecl FUN_00cb1520()
 }
 
 // @f3 0x00cae580
+// Start-up code: registers the setting "fWeaponConditionSpread5".
 #include <stdlib.h>
 namespace f3m_00cae580 {
 struct Setting;
@@ -3306,6 +3442,7 @@ void __cdecl FUN_00cae580()
 }
 
 // @f3 0x00cbc4f0
+// Start-up code: registers the setting "fRumblePainStrength".
 #include <stdlib.h>
 namespace f3m_00cbc4f0 {
 struct Setting;
@@ -3330,6 +3467,7 @@ void __cdecl FUN_00cbc4f0()
 }
 
 // @f3 0x00cbbf50
+// Start-up code: registers the setting "fClothingJewelryScale".
 #include <stdlib.h>
 namespace f3m_00cbbf50 {
 struct Setting;
@@ -3354,6 +3492,7 @@ void __cdecl FUN_00cbbf50()
 }
 
 // @f3 0x00cbe650
+// Start-up code: registers the setting "iXPRewardPickLock".
 #include <stdlib.h>
 namespace f3m_00cbe650 {
 struct Setting;
@@ -3378,6 +3517,7 @@ void __cdecl FUN_00cbe650()
 }
 
 // @f3 0x00cae160
+// Start-up code: registers the setting "fWeaponConditionReloadJam5".
 #include <stdlib.h>
 namespace f3m_00cae160 {
 struct Setting;
@@ -3402,6 +3542,7 @@ void __cdecl FUN_00cae160()
 }
 
 // @f3 0x00cac780
+// Start-up code: registers the setting "fAutoAimMissRatioHigh".
 #include <stdlib.h>
 namespace f3m_00cac780 {
 struct Setting;
@@ -3426,6 +3567,7 @@ void __cdecl FUN_00cac780()
 }
 
 // @f3 0x00cb6b50
+// Start-up code: registers the setting "fJumpSwimmingMult".
 #include <stdlib.h>
 namespace f3m_00cb6b50 {
 struct Setting;
@@ -3450,6 +3592,7 @@ void __cdecl FUN_00cb6b50()
 }
 
 // @f3 0x00cbf6d0
+// Start-up code: registers the setting "iMaxCharacterLevel".
 #include <stdlib.h>
 namespace f3m_00cbf6d0 {
 struct Setting;
@@ -3474,6 +3617,7 @@ void __cdecl FUN_00cbf6d0()
 }
 
 // @f3 0x00cb3ec0
+// Start-up code: registers the setting "fExplodeLimbRemovalDelay".
 #include <stdlib.h>
 namespace f3m_00cb3ec0 {
 struct Setting;
@@ -3498,6 +3642,7 @@ void __cdecl FUN_00cb3ec0()
 }
 
 // @f3 0x00ca5310
+// Start-up code: registers the setting "fSandboxSleepStartMin".
 #include <stdlib.h>
 namespace f3m_00ca5310 {
 struct Setting;
@@ -3522,6 +3667,7 @@ void __cdecl FUN_00ca5310()
 }
 
 // @f3 0x00cacfc0
+// Start-up code: registers the setting "fVATSCameraMinTime".
 #include <stdlib.h>
 namespace f3m_00cacfc0 {
 struct Setting;
@@ -3546,6 +3692,7 @@ void __cdecl FUN_00cacfc0()
 }
 
 // @f3 0x00cad500
+// Start-up code: registers the setting "iVATSStrangerMaxHP".
 #include <stdlib.h>
 namespace f3m_00cad500 {
 struct Setting;
@@ -3570,6 +3717,7 @@ void __cdecl FUN_00cad500()
 }
 
 // @f3 0x00ca4650
+// Start-up code: registers the setting "fBowHoldTimer".
 #include <stdlib.h>
 namespace f3m_00ca4650 {
 struct Setting;
@@ -3594,6 +3742,7 @@ void __cdecl FUN_00ca4650()
 }
 
 // @f3 0x00cb1820
+// Start-up code: registers the setting "iArrowMaxRefCount".
 #include <stdlib.h>
 namespace f3m_00cb1820 {
 struct Setting;
@@ -3618,6 +3767,7 @@ void __cdecl FUN_00cb1820()
 }
 
 // @f3 0x00ca9f60
+// Start-up code: registers the setting "fCombatFleeMaxCoverDistance".
 #include <stdlib.h>
 namespace f3m_00ca9f60 {
 struct Setting;
@@ -3642,6 +3792,7 @@ void __cdecl FUN_00ca9f60()
 }
 
 // @f3 0x00cbde70
+// Start-up code: registers the setting "iNumExplosionDecalCDPoint".
 #include <stdlib.h>
 namespace f3m_00cbde70 {
 struct Setting;
@@ -3666,6 +3817,7 @@ void __cdecl FUN_00cbde70()
 }
 
 // @f3 0x00cb2120
+// Start-up code: registers the setting "fCombatMaxHoldScore".
 #include <stdlib.h>
 namespace f3m_00cb2120 {
 struct Setting;
@@ -3690,6 +3842,7 @@ void __cdecl FUN_00cb2120()
 }
 
 // @f3 0x00cb8110
+// Start-up code: registers the setting "fSkillUseMajorMult".
 #include <stdlib.h>
 namespace f3m_00cb8110 {
 struct Setting;
@@ -3714,6 +3867,7 @@ void __cdecl FUN_00cb8110()
 }
 
 // @f3 0x00caec40
+// Start-up code: registers the setting "iArmorDamageGauntletsChance".
 #include <stdlib.h>
 namespace f3m_00caec40 {
 struct Setting;
@@ -3738,6 +3892,7 @@ void __cdecl FUN_00caec40()
 }
 
 // @f3 0x00ca4ef0
+// Start-up code: registers the setting "fWarningTimer".
 #include <stdlib.h>
 namespace f3m_00ca4ef0 {
 struct Setting;
@@ -3762,6 +3917,7 @@ void __cdecl FUN_00ca4ef0()
 }
 
 // @f3 0x00cae3a0
+// Start-up code: registers the setting "fWeaponConditionCriticalChanceMult".
 #include <stdlib.h>
 namespace f3m_00cae3a0 {
 struct Setting;
@@ -3786,6 +3942,7 @@ void __cdecl FUN_00cae3a0()
 }
 
 // @f3 0x00cb6670
+// Start-up code: registers the setting "fMoveSwimWalkAthleticsMult".
 #include <stdlib.h>
 namespace f3m_00cb6670 {
 struct Setting;
@@ -3810,6 +3967,7 @@ void __cdecl FUN_00cb6670()
 }
 
 // @f3 0x00cb0a40
+// Start-up code: registers the setting "fNonAttackGunWobbleMult".
 #include <stdlib.h>
 namespace f3m_00cb0a40 {
 struct Setting;
@@ -3834,6 +3992,7 @@ void __cdecl FUN_00cb0a40()
 }
 
 // @f3 0x00caabc0
+// Start-up code: registers the setting "fCombatSearchCheckDoorMovingTime".
 #include <stdlib.h>
 namespace f3m_00caabc0 {
 struct Setting;
@@ -3858,6 +4017,7 @@ void __cdecl FUN_00caabc0()
 }
 
 // @f3 0x00cb6850
+// Start-up code: registers the setting "fJumpFallHeightMin".
 #include <stdlib.h>
 namespace f3m_00cb6850 {
 struct Setting;
@@ -3882,6 +4042,7 @@ void __cdecl FUN_00cb6850()
 }
 
 // @f3 0x00ca3630
+// Start-up code: registers the setting "fVanityModeWheelDeadMin".
 #include <stdlib.h>
 namespace f3m_00ca3630 {
 struct Setting;
@@ -3906,6 +4067,7 @@ void __cdecl FUN_00ca3630()
 }
 
 // @f3 0x00cbcaf0
+// Start-up code: registers the setting "iClassHealer".
 #include <stdlib.h>
 namespace f3m_00cbcaf0 {
 struct Setting;
@@ -3930,6 +4092,7 @@ void __cdecl FUN_00cbcaf0()
 }
 
 // @f3 0x00cb3320
+// Start-up code: registers the setting "iAICombatRestoreHealthPercentage".
 #include <stdlib.h>
 namespace f3m_00cb3320 {
 struct Setting;
@@ -3954,6 +4117,7 @@ void __cdecl FUN_00cb3320()
 }
 
 // @f3 0x00cb4040
+// Start-up code: registers the setting "fBloodSplatterMinSize".
 #include <stdlib.h>
 namespace f3m_00cb4040 {
 struct Setting;
@@ -3978,6 +4142,7 @@ void __cdecl FUN_00cb4040()
 }
 
 // @f3 0x00ca6f30
+// Start-up code: registers the setting "fAVDSkillSneakBase".
 #include <stdlib.h>
 namespace f3m_00ca6f30 {
 struct Setting;
@@ -4002,6 +4167,7 @@ void __cdecl FUN_00ca6f30()
 }
 
 // @f3 0x00cb4580
+// Start-up code: registers the setting "fBloodSplatterCountBase".
 #include <stdlib.h>
 namespace f3m_00cb4580 {
 struct Setting;
@@ -4026,6 +4192,7 @@ void __cdecl FUN_00cb4580()
 }
 
 // @f3 0x00ca0ff0
+// Start-up code: registers the setting "fAiAcquireStealMult".
 #include <stdlib.h>
 namespace f3m_00ca0ff0 {
 struct Setting;
@@ -4050,6 +4217,7 @@ void __cdecl FUN_00ca0ff0()
 }
 
 // @f3 0x00cae040
+// Start-up code: registers the setting "fWeaponConditionReloadJam2".
 #include <stdlib.h>
 namespace f3m_00cae040 {
 struct Setting;
@@ -4074,6 +4242,7 @@ void __cdecl FUN_00cae040()
 }
 
 // @f3 0x00cadc80
+// Start-up code: registers the setting "fWeaponConditionRateOfFire2".
 #include <stdlib.h>
 namespace f3m_00cadc80 {
 struct Setting;
@@ -4098,6 +4267,7 @@ void __cdecl FUN_00cadc80()
 }
 
 // @f3 0x00cbc8b0
+// Start-up code: registers the setting "fRumbleShakeTimeMult".
 #include <stdlib.h>
 namespace f3m_00cbc8b0 {
 struct Setting;
@@ -4122,6 +4292,7 @@ void __cdecl FUN_00cbc8b0()
 }
 
 // @f3 0x00ca5610
+// Start-up code: registers the setting "fSandboxDinnerMin".
 #include <stdlib.h>
 namespace f3m_00ca5610 {
 struct Setting;
@@ -4146,6 +4317,7 @@ void __cdecl FUN_00ca5610()
 }
 
 // @f3 0x00cba630
+// Start-up code: registers the setting "fPersuasionMinPercentCircle".
 #include <stdlib.h>
 namespace f3m_00cba630 {
 struct Setting;
@@ -4170,6 +4342,7 @@ void __cdecl FUN_00cba630()
 }
 
 // @f3 0x00cab6a0
+// Start-up code: registers the setting "fCombatMusicGroupThreatRatioMax".
 #include <stdlib.h>
 namespace f3m_00cab6a0 {
 struct Setting;
@@ -4194,6 +4367,7 @@ void __cdecl FUN_00cab6a0()
 }
 
 // @f3 0x00cacde0
+// Start-up code: registers the setting "fVATSTargetTimeUpdateMult".
 #include <stdlib.h>
 namespace f3m_00cacde0 {
 struct Setting;
@@ -4218,6 +4392,7 @@ void __cdecl FUN_00cacde0()
 }
 
 // @f3 0x00cb0fe0
+// Start-up code: registers the setting "fArrowWeakSpeed".
 #include <stdlib.h>
 namespace f3m_00cb0fe0 {
 struct Setting;
@@ -4242,6 +4417,7 @@ void __cdecl FUN_00cb0fe0()
 }
 
 // @f3 0x00cbbcb0
+// Start-up code: registers the setting "fHostileActorInteriorDistance".
 #include <stdlib.h>
 namespace f3m_00cbbcb0 {
 struct Setting;
@@ -4266,6 +4442,7 @@ void __cdecl FUN_00cbbcb0()
 }
 
 // @f3 0x00ca4290
+// Start-up code: registers the setting "fOverShoulderOffsetPointY".
 #include <stdlib.h>
 namespace f3m_00ca4290 {
 struct Setting;
@@ -4290,6 +4467,7 @@ void __cdecl FUN_00ca4290()
 }
 
 // @f3 0x00cb6e50
+// Start-up code: registers the setting "fPerkHeavyArmorMasterSpeedMult".
 #include <stdlib.h>
 namespace f3m_00cb6e50 {
 struct Setting;
@@ -4314,6 +4492,7 @@ void __cdecl FUN_00cb6e50()
 }
 
 // @f3 0x00cb10a0
+// Start-up code: registers the setting "fIronSightsFOVTimeChange".
 #include <stdlib.h>
 namespace f3m_00cb10a0 {
 struct Setting;
@@ -4338,6 +4517,7 @@ void __cdecl FUN_00cb10a0()
 }
 
 // @f3 0x00cb37a0
+// Start-up code: registers the setting "fAICombatSlopeDifference".
 #include <stdlib.h>
 namespace f3m_00cb37a0 {
 struct Setting;
@@ -4362,6 +4542,7 @@ void __cdecl FUN_00cb37a0()
 }
 
 // @f3 0x00cbbd10
+// Start-up code: registers the setting "fHostileActorExteriorDistance".
 #include <stdlib.h>
 namespace f3m_00cbbd10 {
 struct Setting;
@@ -4386,6 +4567,7 @@ void __cdecl FUN_00cbbd10()
 }
 
 // @f3 0x00cac660
+// Start-up code: registers the setting "fAutoAimMaxDegreesMiss".
 #include <stdlib.h>
 namespace f3m_00cac660 {
 struct Setting;
@@ -4410,6 +4592,7 @@ void __cdecl FUN_00cac660()
 }
 
 // @f3 0x00cbdab0
+// Start-up code: registers the setting "fExplosionForceMultLinear".
 #include <stdlib.h>
 namespace f3m_00cbdab0 {
 struct Setting;
@@ -4434,6 +4617,7 @@ void __cdecl FUN_00cbdab0()
 }
 
 // @f3 0x00cb3f80
+// Start-up code: registers the setting "fBloodSplatterDuration".
 #include <stdlib.h>
 namespace f3m_00cb3f80 {
 struct Setting;
@@ -4458,6 +4642,7 @@ void __cdecl FUN_00cb3f80()
 }
 
 // @f3 0x00cb5180
+// Start-up code: registers the setting "fKnockdownCurrentHealthThreshold".
 #include <stdlib.h>
 namespace f3m_00cb5180 {
 struct Setting;
@@ -4482,6 +4667,7 @@ void __cdecl FUN_00cb5180()
 }
 
 // @f3 0x00ca33f0
+// Start-up code: registers the setting "fVanityModeWheelInMult".
 #include <stdlib.h>
 namespace f3m_00ca33f0 {
 struct Setting;
@@ -4506,6 +4692,7 @@ void __cdecl FUN_00ca33f0()
 }
 
 // @f3 0x00caf060
+// Start-up code: registers the setting "fCombatHitConeAngle".
 #include <stdlib.h>
 namespace f3m_00caf060 {
 struct Setting;
@@ -4530,6 +4717,7 @@ void __cdecl FUN_00caf060()
 }
 
 // @f3 0x00cbcf10
+// Start-up code: registers the setting "iClassThief".
 #include <stdlib.h>
 namespace f3m_00cbcf10 {
 struct Setting;
@@ -4554,6 +4742,7 @@ void __cdecl FUN_00cbcf10()
 }
 
 // @f3 0x00cac420
+// Start-up code: registers the setting "fAutoAimMaxDistance".
 #include <stdlib.h>
 namespace f3m_00cac420 {
 struct Setting;
@@ -4578,6 +4767,7 @@ void __cdecl FUN_00cac420()
 }
 
 // @f3 0x00cb5fb0
+// Start-up code: registers the setting "fActorLuckSkillMult".
 #include <stdlib.h>
 namespace f3m_00cb5fb0 {
 struct Setting;
@@ -4602,6 +4792,7 @@ void __cdecl FUN_00cb5fb0()
 }
 
 // @f3 0x00cb59c0
+// Start-up code: registers the setting "fVATSMeleeArmConditionMult".
 #include <stdlib.h>
 namespace f3m_00cb59c0 {
 struct Setting;
@@ -4626,6 +4817,7 @@ void __cdecl FUN_00cb59c0()
 }
 
 // @f3 0x00cba210
+// Start-up code: registers the setting "fPersuasionBaseValueMinSelect".
 #include <stdlib.h>
 namespace f3m_00cba210 {
 struct Setting;
@@ -4650,6 +4842,7 @@ void __cdecl FUN_00cba210()
 }
 
 // @f3 0x00cab280
+// Start-up code: registers the setting "fCombatThreatDangerousObjectHealth".
 #include <stdlib.h>
 namespace f3m_00cab280 {
 struct Setting;
@@ -4674,6 +4867,7 @@ void __cdecl FUN_00cab280()
 }
 
 // @f3 0x00ca8400
+// Start-up code: registers the setting "fDisarmedPickupWeaponDistanceMult".
 #include <stdlib.h>
 namespace f3m_00ca8400 {
 struct Setting;
@@ -4698,6 +4892,7 @@ void __cdecl FUN_00ca8400()
 }
 
 // @f3 0x00cbb7d0
+// Start-up code: registers the setting "fSubmergedAngularDamping".
 #include <stdlib.h>
 namespace f3m_00cbb7d0 {
 struct Setting;
@@ -4722,6 +4917,7 @@ void __cdecl FUN_00cbb7d0()
 }
 
 // @f3 0x00ca8520
+// Start-up code: registers the setting "fPickupWeaponDistanceMinMaxDPSMult".
 #include <stdlib.h>
 namespace f3m_00ca8520 {
 struct Setting;
@@ -4746,6 +4942,7 @@ void __cdecl FUN_00ca8520()
 }
 
 // @f3 0x00cb03e0
+// Start-up code: registers the setting "fGunSpreadCrouchBase".
 #include <stdlib.h>
 namespace f3m_00cb03e0 {
 struct Setting;
@@ -4770,6 +4967,7 @@ void __cdecl FUN_00cb03e0()
 }
 
 // @f3 0x00ca1110
+// Start-up code: registers the setting "fAiAcquireKillBase".
 #include <stdlib.h>
 namespace f3m_00ca1110 {
 struct Setting;
@@ -4794,6 +4992,7 @@ void __cdecl FUN_00ca1110()
 }
 
 // @f3 0x00caac20
+// Start-up code: registers the setting "fCombatDialogueAttackMinElapsedTime".
 #include <stdlib.h>
 namespace f3m_00caac20 {
 struct Setting;
@@ -4818,6 +5017,7 @@ void __cdecl FUN_00caac20()
 }
 
 // @f3 0x00ca15f0
+// Start-up code: registers the setting "fAISocialchanceForConversationInterior".
 #include <stdlib.h>
 namespace f3m_00ca15f0 {
 struct Setting;
@@ -4842,6 +5042,7 @@ void __cdecl FUN_00ca15f0()
 }
 
 // @f3 0x00cb2840
+// Start-up code: registers the setting "fDeathForceRangedDamageMin".
 #include <stdlib.h>
 namespace f3m_00cb2840 {
 struct Setting;
@@ -4866,6 +5067,7 @@ void __cdecl FUN_00cb2840()
 }
 
 // @f3 0x00cb04a0
+// Start-up code: registers the setting "fGunSpreadWalkBase".
 #include <stdlib.h>
 namespace f3m_00cb04a0 {
 struct Setting;
@@ -4890,6 +5092,7 @@ void __cdecl FUN_00cb04a0()
 }
 
 // @f3 0x00caff60
+// Start-up code: registers the setting "fGunSpreadSkillBase".
 #include <stdlib.h>
 namespace f3m_00caff60 {
 struct Setting;
@@ -4914,6 +5117,7 @@ void __cdecl FUN_00caff60()
 }
 
 // @f3 0x00cb8ef0
+// Start-up code: registers the setting "fPersJokeEner".
 #include <stdlib.h>
 namespace f3m_00cb8ef0 {
 struct Setting;
@@ -4938,6 +5142,7 @@ void __cdecl FUN_00cb8ef0()
 }
 
 // @f3 0x00cb77b0
+// Start-up code: registers the setting "fBarterDispBase".
 #include <stdlib.h>
 namespace f3m_00cb77b0 {
 struct Setting;
@@ -4962,6 +5167,7 @@ void __cdecl FUN_00cb77b0()
 }
 
 // @f3 0x00ca3f30
+// Start-up code: registers the setting "iActorTorsoMaxRotation".
 #include <stdlib.h>
 namespace f3m_00ca3f30 {
 struct Setting;
@@ -4986,6 +5192,7 @@ void __cdecl FUN_00ca3f30()
 }
 
 // @f3 0x00cb8ad0
+// Start-up code: registers the setting "fTrainingCostMult".
 #include <stdlib.h>
 namespace f3m_00cb8ad0 {
 struct Setting;
@@ -5010,6 +5217,7 @@ void __cdecl FUN_00cb8ad0()
 }
 
 // @f3 0x00cb4100
+// Start-up code: registers the setting "fBloodSplatterMinOpacity".
 #include <stdlib.h>
 namespace f3m_00cb4100 {
 struct Setting;
@@ -5034,6 +5242,7 @@ void __cdecl FUN_00cb4100()
 }
 
 // @f3 0x00cb7570
+// Start-up code: registers the setting "fBarterSellBase".
 #include <stdlib.h>
 namespace f3m_00cb7570 {
 struct Setting;
@@ -5058,6 +5267,7 @@ void __cdecl FUN_00cb7570()
 }
 
 // @f3 0x00cbdb70
+// Start-up code: registers the setting "fExplosionLOSBuffer".
 #include <stdlib.h>
 namespace f3m_00cbdb70 {
 struct Setting;
@@ -5082,6 +5292,7 @@ void __cdecl FUN_00cbdb70()
 }
 
 // @f3 0x00cbb9b0
+// Start-up code: registers the setting "fSplashSoundVelocityMult".
 #include <stdlib.h>
 namespace f3m_00cbb9b0 {
 struct Setting;
@@ -5106,6 +5317,7 @@ void __cdecl FUN_00cbb9b0()
 }
 
 // @f3 0x00ca65d0
+// Start-up code: registers the setting "fAVDActionPointsMult".
 #include <stdlib.h>
 namespace f3m_00ca65d0 {
 struct Setting;
@@ -5130,6 +5342,7 @@ void __cdecl FUN_00ca65d0()
 }
 
 // @f3 0x00cba750
+// Start-up code: registers the setting "fRepairScavengeMult".
 #include <stdlib.h>
 namespace f3m_00cba750 {
 struct Setting;
@@ -5154,6 +5367,7 @@ void __cdecl FUN_00cba750()
 }
 
 // @f3 0x00caba00
+// Start-up code: registers the setting "fCombatConfidenceModifierMin".
 #include <stdlib.h>
 namespace f3m_00caba00 {
 struct Setting;
@@ -5178,6 +5392,7 @@ void __cdecl FUN_00caba00()
 }
 
 // @f3 0x00cb8710
+// Start-up code: registers the setting "fMaximumWind".
 #include <stdlib.h>
 namespace f3m_00cb8710 {
 struct Setting;
@@ -5202,6 +5417,7 @@ void __cdecl FUN_00cb8710()
 }
 
 // @f3 0x00cbbc50
+// Start-up code: registers the setting "fGrabMaxWeightRunning".
 #include <stdlib.h>
 namespace f3m_00cbbc50 {
 struct Setting;
@@ -5226,6 +5442,7 @@ void __cdecl FUN_00cbbc50()
 }
 
 // @f3 0x00ca2730
+// Start-up code: registers the setting "fLockTrapGoOffBase".
 #include <stdlib.h>
 namespace f3m_00ca2730 {
 struct Setting;
@@ -5250,6 +5467,7 @@ void __cdecl FUN_00ca2730()
 }
 
 // @f3 0x00ca2d30
+// Start-up code: registers the setting "fAIMaxHeadTrackDistance".
 #include <stdlib.h>
 namespace f3m_00ca2d30 {
 struct Setting;
@@ -5274,6 +5492,7 @@ void __cdecl FUN_00ca2d30()
 }
 
 // @f3 0x00ca2b50
+// Start-up code: registers the setting "fAIEscortWaitDistanceInterior".
 #include <stdlib.h>
 namespace f3m_00ca2b50 {
 struct Setting;
@@ -5298,6 +5517,7 @@ void __cdecl FUN_00ca2b50()
 }
 
 // @f3 0x00ca3150
+// Start-up code: registers the setting "fAIInteriorSpectatorDistance".
 #include <stdlib.h>
 namespace f3m_00ca3150 {
 struct Setting;
@@ -5322,6 +5542,7 @@ void __cdecl FUN_00ca3150()
 }
 
 // @f3 0x00ca3ff0
+// Start-up code: registers the setting "fOverShoulderPosX".
 #include <stdlib.h>
 namespace f3m_00ca3ff0 {
 struct Setting;
@@ -5346,6 +5567,7 @@ void __cdecl FUN_00ca3ff0()
 }
 
 // @f3 0x00caa320
+// Start-up code: registers the setting "fCombatSearchUpdateTime".
 #include <stdlib.h>
 namespace f3m_00caa320 {
 struct Setting;
@@ -5370,6 +5592,7 @@ void __cdecl FUN_00caa320()
 }
 
 // @f3 0x00cae820
+// Start-up code: registers the setting "fHandDamageSkillMult".
 #include <stdlib.h>
 namespace f3m_00cae820 {
 struct Setting;
@@ -5394,6 +5617,7 @@ void __cdecl FUN_00cae820()
 }
 
 // @f3 0x00ca9060
+// Start-up code: registers the setting "fCombatMissileStickDepth".
 #include <stdlib.h>
 namespace f3m_00ca9060 {
 struct Setting;
@@ -5418,6 +5642,7 @@ void __cdecl FUN_00ca9060()
 }
 
 // @f3 0x00cb63d0
+// Start-up code: registers the setting "fMoveWeightMin".
 #include <stdlib.h>
 namespace f3m_00cb63d0 {
 struct Setting;
@@ -5442,6 +5667,7 @@ void __cdecl FUN_00cb63d0()
 }
 
 // @f3 0x00cad5c0
+// Start-up code: registers the setting "fVATSParalyzePalmChance".
 #include <stdlib.h>
 namespace f3m_00cad5c0 {
 struct Setting;
@@ -5466,6 +5692,7 @@ void __cdecl FUN_00cad5c0()
 }
 
 // @f3 0x00cb40a0
+// Start-up code: registers the setting "fBloodSplatterMaxSize".
 #include <stdlib.h>
 namespace f3m_00cb40a0 {
 struct Setting;
@@ -5490,6 +5717,7 @@ void __cdecl FUN_00cb40a0()
 }
 
 // @f3 0x00cb2960
+// Start-up code: registers the setting "sNormalWeaponsResisted".
 #include <stdlib.h>
 namespace f3m_00cb2960 {
 struct Setting;
@@ -5514,6 +5742,7 @@ void __cdecl FUN_00cb2960()
 }
 
 // @f3 0x00caa0e0
+// Start-up code: registers the setting "fCombatFleeTargetGatherRadius".
 #include <stdlib.h>
 namespace f3m_00caa0e0 {
 struct Setting;
@@ -5538,6 +5767,7 @@ void __cdecl FUN_00caa0e0()
 }
 
 // @f3 0x00ca1890
+// Start-up code: registers the setting "fAISpectatorRememberThreatTimer".
 #include <stdlib.h>
 namespace f3m_00ca1890 {
 struct Setting;
@@ -5562,6 +5792,7 @@ void __cdecl FUN_00ca1890()
 }
 
 // @f3 0x00cb5d20
+// Start-up code: registers the setting "fVATSGrenadeSkillFactor".
 #include <stdlib.h>
 namespace f3m_00cb5d20 {
 struct Setting;
@@ -5586,6 +5817,7 @@ void __cdecl FUN_00cb5d20()
 }
 
 // @f3 0x00ca3db0
+// Start-up code: registers the setting "fPCTurnAnimMinTime".
 #include <stdlib.h>
 namespace f3m_00ca3db0 {
 struct Setting;
@@ -5610,6 +5842,7 @@ void __cdecl FUN_00ca3db0()
 }
 
 // @f3 0x00cacf00
+// Start-up code: registers the setting "iVATSCameraHitDist".
 #include <stdlib.h>
 namespace f3m_00cacf00 {
 struct Setting;
@@ -5634,6 +5867,7 @@ void __cdecl FUN_00cacf00()
 }
 
 // @f3 0x00caee80
+// Start-up code: registers the setting "fBlockAmountWeaponMult".
 #include <stdlib.h>
 namespace f3m_00caee80 {
 struct Setting;
@@ -5658,6 +5892,7 @@ void __cdecl FUN_00caee80()
 }
 
 // @f3 0x00ca0f90
+// Start-up code: registers the setting "fAiAcquireStealBase".
 #include <stdlib.h>
 namespace f3m_00ca0f90 {
 struct Setting;
@@ -5682,6 +5917,7 @@ void __cdecl FUN_00ca0f90()
 }
 
 // @f3 0x00ca2af0
+// Start-up code: registers the setting "fAIEscortWaitDistanceExterior".
 #include <stdlib.h>
 namespace f3m_00ca2af0 {
 struct Setting;
@@ -5706,6 +5942,7 @@ void __cdecl FUN_00ca2af0()
 }
 
 // @f3 0x00ca41d0
+// Start-up code: registers the setting "fOverShoulderOffsetPointZoomingZ".
 #include <stdlib.h>
 namespace f3m_00ca41d0 {
 struct Setting;
@@ -5730,6 +5967,7 @@ void __cdecl FUN_00ca41d0()
 }
 
 // @f3 0x00caebe0
+// Start-up code: registers the setting "iArmorDamageHelmChance".
 #include <stdlib.h>
 namespace f3m_00caebe0 {
 struct Setting;
@@ -5754,6 +5992,7 @@ void __cdecl FUN_00caebe0()
 }
 
 // @f3 0x00cb08c0
+// Start-up code: registers the setting "fGunParticleCameraDistance".
 #include <stdlib.h>
 namespace f3m_00cb08c0 {
 struct Setting;
@@ -5778,6 +6017,7 @@ void __cdecl FUN_00cb08c0()
 }
 
 // @f3 0x00cac2a0
+// Start-up code: registers the setting "fDamagePowerAttackSideBonus".
 #include <stdlib.h>
 namespace f3m_00cac2a0 {
 struct Setting;
@@ -5802,6 +6042,7 @@ void __cdecl FUN_00cac2a0()
 }
 
 // @f3 0x00cbc9d0
+// Start-up code: registers the setting "iClassAssassin".
 #include <stdlib.h>
 namespace f3m_00cbc9d0 {
 struct Setting;
@@ -5826,6 +6067,7 @@ void __cdecl FUN_00cbc9d0()
 }
 
 // @f3 0x00cbaed0
+// Start-up code: registers the setting "fDetectionNightEyeBonus".
 #include <stdlib.h>
 namespace f3m_00cbaed0 {
 struct Setting;
@@ -5850,6 +6092,7 @@ void __cdecl FUN_00cbaed0()
 }
 
 // @f3 0x00cabdc0
+// Start-up code: registers the setting "fAIPowerAttackFatigueMult".
 #include <stdlib.h>
 namespace f3m_00cabdc0 {
 struct Setting;
@@ -5874,6 +6117,7 @@ void __cdecl FUN_00cabdc0()
 }
 
 // @f3 0x00caf7e0
+// Start-up code: registers the setting "fKnockbackDamageMult".
 #include <stdlib.h>
 namespace f3m_00caf7e0 {
 struct Setting;
@@ -5898,6 +6142,7 @@ void __cdecl FUN_00caf7e0()
 }
 
 // @f3 0x00cad1a0
+// Start-up code: registers the setting "fVATSCamTransRBRampup".
 #include <stdlib.h>
 namespace f3m_00cad1a0 {
 struct Setting;
@@ -5922,6 +6167,7 @@ void __cdecl FUN_00cad1a0()
 }
 
 // @f3 0x00cbe110
+// Start-up code: registers the setting "fGameplayImpulseMultDebrisLarge".
 #include <stdlib.h>
 namespace f3m_00cbe110 {
 struct Setting;
@@ -5946,6 +6192,7 @@ void __cdecl FUN_00cbe110()
 }
 
 // @f3 0x00cbcd90
+// Start-up code: registers the setting "iClassCrusader".
 #include <stdlib.h>
 namespace f3m_00cbcd90 {
 struct Setting;
@@ -5970,6 +6217,7 @@ void __cdecl FUN_00cbcd90()
 }
 
 // @f3 0x00cbb170
+// Start-up code: registers the setting "fBuoyancyBottle".
 #include <stdlib.h>
 namespace f3m_00cbb170 {
 struct Setting;
@@ -5994,6 +6242,7 @@ void __cdecl FUN_00cbb170()
 }
 
 // @f3 0x00cba2d0
+// Start-up code: registers the setting "fPersuasionMinSelect".
 #include <stdlib.h>
 namespace f3m_00cba2d0 {
 struct Setting;
@@ -6018,6 +6267,7 @@ void __cdecl FUN_00cba2d0()
 }
 
 // @f3 0x00cb5000
+// Start-up code: registers the setting "fArmorRatingMult".
 #include <stdlib.h>
 namespace f3m_00cb5000 {
 struct Setting;
@@ -6042,6 +6292,7 @@ void __cdecl FUN_00cb5000()
 }
 
 // @f3 0x00cb87d0
+// Start-up code: registers the setting "fStatsHealthLevelMult".
 #include <stdlib.h>
 namespace f3m_00cb87d0 {
 struct Setting;
@@ -6066,6 +6317,7 @@ void __cdecl FUN_00cb87d0()
 }
 
 // @f3 0x00cb7990
+// Start-up code: registers the setting "fBarterDispositionMod".
 #include <stdlib.h>
 namespace f3m_00cb7990 {
 struct Setting;
@@ -6090,6 +6342,7 @@ void __cdecl FUN_00cb7990()
 }
 
 // @f3 0x00cbe3b0
+// Start-up code: registers the setting "fExplosionShudderFrequencyY".
 #include <stdlib.h>
 namespace f3m_00cbe3b0 {
 struct Setting;
@@ -6114,6 +6367,7 @@ void __cdecl FUN_00cbe3b0()
 }
 
 // @f3 0x00cab880
+// Start-up code: registers the setting "fCombatYieldRetryTime".
 #include <stdlib.h>
 namespace f3m_00cab880 {
 struct Setting;
@@ -6138,6 +6392,7 @@ void __cdecl FUN_00cab880()
 }
 
 // @f3 0x00cacae0
+// Start-up code: registers the setting "fVATSRadialStrength".
 #include <stdlib.h>
 namespace f3m_00cacae0 {
 struct Setting;
@@ -6162,6 +6417,7 @@ void __cdecl FUN_00cacae0()
 }
 
 // @f3 0x00cbdc30
+// Start-up code: registers the setting "sExplosionSplashParticles".
 #include <stdlib.h>
 namespace f3m_00cbdc30 {
 struct Setting;
@@ -6186,6 +6442,7 @@ void __cdecl FUN_00cbdc30()
 }
 
 // @f3 0x00cb9bb0
+// Start-up code: registers the setting "iDeathDropWeaponChance".
 #include <stdlib.h>
 namespace f3m_00cb9bb0 {
 struct Setting;
@@ -6210,6 +6467,7 @@ void __cdecl FUN_00cb9bb0()
 }
 
 // @f3 0x00cb23c0
+// Start-up code: registers the setting "sDismemberRobotParticleDefault".
 #include <stdlib.h>
 namespace f3m_00cb23c0 {
 struct Setting;
@@ -6234,6 +6492,7 @@ void __cdecl FUN_00cb23c0()
 }
 
 // @f3 0x00cac540
+// Start-up code: registers the setting "fAutoAimMaxDegrees3rdPerson".
 #include <stdlib.h>
 namespace f3m_00cac540 {
 struct Setting;
@@ -6258,6 +6517,7 @@ void __cdecl FUN_00cac540()
 }
 
 // @f3 0x00cb0c80
+// Start-up code: registers the setting "fArrowAgeMax".
 #include <stdlib.h>
 namespace f3m_00cb0c80 {
 struct Setting;
@@ -6282,6 +6542,7 @@ void __cdecl FUN_00cb0c80()
 }
 
 // @f3 0x00ca4fb0
+// Start-up code: registers the setting "iCoolDownTimerSetting".
 #include <stdlib.h>
 namespace f3m_00ca4fb0 {
 struct Setting;
@@ -6306,6 +6567,7 @@ void __cdecl FUN_00ca4fb0()
 }
 
 // @f3 0x00cb11c0
+// Start-up code: registers the setting "fVATSTargetFOVMultFarDist".
 #include <stdlib.h>
 namespace f3m_00cb11c0 {
 struct Setting;
@@ -6330,6 +6592,7 @@ void __cdecl FUN_00cb11c0()
 }
 
 // @f3 0x00cabac0
+// Start-up code: registers the setting "fCombatLowTargetHitPercent".
 #include <stdlib.h>
 namespace f3m_00cabac0 {
 struct Setting;
@@ -6354,6 +6617,7 @@ void __cdecl FUN_00cabac0()
 }
 
 // @f3 0x00cb2000
+// Start-up code: registers the setting "fMinesBlinkSlow".
 #include <stdlib.h>
 namespace f3m_00cb2000 {
 struct Setting;
@@ -6378,6 +6642,7 @@ void __cdecl FUN_00cb2000()
 }
 
 // @f3 0x00cafde0
+// Start-up code: registers the setting "fFleeDoneDistanceInterior".
 #include <stdlib.h>
 namespace f3m_00cafde0 {
 struct Setting;
@@ -6402,6 +6667,7 @@ void __cdecl FUN_00cafde0()
 }
 
 // @f3 0x00cad320
+// Start-up code: registers the setting "fVATSPlayerDamageMult".
 #include <stdlib.h>
 namespace f3m_00cad320 {
 struct Setting;
@@ -6426,6 +6692,7 @@ void __cdecl FUN_00cad320()
 }
 
 // @f3 0x00cb6f10
+// Start-up code: registers the setting "fPerkLightArmorNoviceDamageMult".
 #include <stdlib.h>
 namespace f3m_00cb6f10 {
 struct Setting;
@@ -6450,6 +6717,7 @@ void __cdecl FUN_00cb6f10()
 }
 
 // @f3 0x00cacb40
+// Start-up code: registers the setting "fVATSRadialRampup".
 #include <stdlib.h>
 namespace f3m_00cacb40 {
 struct Setting;
@@ -6474,6 +6742,7 @@ void __cdecl FUN_00cacb40()
 }
 
 // @f3 0x00ca9900
+// Start-up code: registers the setting "fCombatTeammateFollowRadiusBase".
 #include <stdlib.h>
 namespace f3m_00ca9900 {
 struct Setting;
@@ -6498,6 +6767,7 @@ void __cdecl FUN_00ca9900()
 }
 
 // @f3 0x00cbdcf0
+// Start-up code: registers the setting "fExplosionMaxImpulse".
 #include <stdlib.h>
 namespace f3m_00cbdcf0 {
 struct Setting;
@@ -6522,6 +6792,7 @@ void __cdecl FUN_00cbdcf0()
 }
 
 // @f3 0x00ca5910
+// Start-up code: registers the setting "fSandboxDurationMultWandering".
 #include <stdlib.h>
 namespace f3m_00ca5910 {
 struct Setting;
@@ -6546,6 +6817,7 @@ void __cdecl FUN_00ca5910()
 }
 
 // @f3 0x00cbc130
+// Start-up code: registers the setting "iMapMarkerRevealDistance".
 #include <stdlib.h>
 namespace f3m_00cbc130 {
 struct Setting;
@@ -6570,6 +6842,7 @@ void __cdecl FUN_00cbc130()
 }
 
 // @f3 0x00cbe4d0
+// Start-up code: registers the setting "fRadiationDecayRate".
 #include <stdlib.h>
 namespace f3m_00cbe4d0 {
 struct Setting;
@@ -6594,6 +6867,7 @@ void __cdecl FUN_00cbe4d0()
 }
 
 // @f3 0x00ca1e30
+// Start-up code: registers the setting "fPickPocketAmountBase".
 #include <stdlib.h>
 namespace f3m_00ca1e30 {
 struct Setting;
@@ -6618,6 +6892,7 @@ void __cdecl FUN_00ca1e30()
 }
 
 // @f3 0x00cb1b80
+// Start-up code: registers the setting "iMineDisarmExperience".
 #include <stdlib.h>
 namespace f3m_00cb1b80 {
 struct Setting;
@@ -6642,6 +6917,7 @@ void __cdecl FUN_00cb1b80()
 }
 
 // @f3 0x00cbbdd0
+// Start-up code: registers the setting "fDifficultyMaxValue".
 #include <stdlib.h>
 namespace f3m_00cbbdd0 {
 struct Setting;
@@ -6666,6 +6942,7 @@ void __cdecl FUN_00cbbdd0()
 }
 
 // @f3 0x00cb28a0
+// Start-up code: registers the setting "fDeathForceRangedDamageMax".
 #include <stdlib.h>
 namespace f3m_00cb28a0 {
 struct Setting;
@@ -6690,6 +6967,7 @@ void __cdecl FUN_00cb28a0()
 }
 
 // @f3 0x00ca52b0
+// Start-up code: registers the setting "iMaxSandboxRescanSeconds".
 #include <stdlib.h>
 namespace f3m_00ca52b0 {
 struct Setting;
@@ -6714,6 +6992,7 @@ void __cdecl FUN_00ca52b0()
 }
 
 // @f3 0x00cb9fd0
+// Start-up code: registers the setting "fPersuasionBaseValueMinDispostion".
 #include <stdlib.h>
 namespace f3m_00cb9fd0 {
 struct Setting;
@@ -6738,6 +7017,7 @@ void __cdecl FUN_00cb9fd0()
 }
 
 // @f3 0x00cb49a0
+// Start-up code: registers the setting "fCombatDismemberedLimbVelocity".
 #include <stdlib.h>
 namespace f3m_00cb49a0 {
 struct Setting;
@@ -6762,6 +7042,7 @@ void __cdecl FUN_00cb49a0()
 }
 
 // @f3 0x00ca9660
+// Start-up code: registers the setting "fCombatDetectionLostTime".
 #include <stdlib.h>
 namespace f3m_00ca9660 {
 struct Setting;
@@ -6786,6 +7067,7 @@ void __cdecl FUN_00ca9660()
 }
 
 // @f3 0x00cbc3d0
+// Start-up code: registers the setting "fPlayerHealthHeartbeatFast".
 #include <stdlib.h>
 namespace f3m_00cbc3d0 {
 struct Setting;
@@ -6810,6 +7092,7 @@ void __cdecl FUN_00cbc3d0()
 }
 
 // @f3 0x00cbb830
+// Start-up code: registers the setting "fSplashSoundHeavy".
 #include <stdlib.h>
 namespace f3m_00cbb830 {
 struct Setting;
@@ -6834,6 +7117,7 @@ void __cdecl FUN_00cbb830()
 }
 
 // @f3 0x00caa7a0
+// Start-up code: registers the setting "fCombatSearchLookTime".
 #include <stdlib.h>
 namespace f3m_00caa7a0 {
 struct Setting;
@@ -6858,6 +7142,7 @@ void __cdecl FUN_00caa7a0()
 }
 
 // @f3 0x00cbb770
+// Start-up code: registers the setting "fSubmergedLinearDampingV".
 #include <stdlib.h>
 namespace f3m_00cbb770 {
 struct Setting;
@@ -6882,6 +7167,7 @@ void __cdecl FUN_00cbb770()
 }
 
 // @f3 0x00cbd150
+// Start-up code: registers the setting "iClassNightblade".
 #include <stdlib.h>
 namespace f3m_00cbd150 {
 struct Setting;
@@ -6906,6 +7192,7 @@ void __cdecl FUN_00cbd150()
 }
 
 // @f3 0x00ca7c20
+// Start-up code: registers the setting "fCombatSplashDamageMinRadius".
 #include <stdlib.h>
 namespace f3m_00ca7c20 {
 struct Setting;
@@ -6930,6 +7217,7 @@ void __cdecl FUN_00ca7c20()
 }
 
 // @f3 0x00ca1650
+// Start-up code: registers the setting "fAISocialTimerForConversationsMax".
 #include <stdlib.h>
 namespace f3m_00ca1650 {
 struct Setting;
@@ -6954,6 +7242,7 @@ void __cdecl FUN_00ca1650()
 }
 
 // @f3 0x00cbb470
+// Start-up code: registers the setting "fBuoyancyWater".
 #include <stdlib.h>
 namespace f3m_00cbb470 {
 struct Setting;
@@ -6978,6 +7267,7 @@ void __cdecl FUN_00cbb470()
 }
 
 // @f3 0x00cb4340
+// Start-up code: registers the setting "fBloodSplatterFlareSize".
 #include <stdlib.h>
 namespace f3m_00cb4340 {
 struct Setting;
@@ -7002,6 +7292,7 @@ void __cdecl FUN_00cb4340()
 }
 
 // @f3 0x00cbc370
+// Start-up code: registers the setting "fPlayerHealthHeartbeatSlow".
 #include <stdlib.h>
 namespace f3m_00cbc370 {
 struct Setting;
@@ -7026,6 +7317,7 @@ void __cdecl FUN_00cbc370()
 }
 
 // @f3 0x00cbd450
+// Start-up code: registers the setting "iActivatePickLength".
 #include <stdlib.h>
 namespace f3m_00cbd450 {
 struct Setting;
@@ -7050,6 +7342,7 @@ void __cdecl FUN_00cbd450()
 }
 
 // @f3 0x00cbf430
+// Start-up code: registers the setting "fSkillUseExp".
 #include <stdlib.h>
 namespace f3m_00cbf430 {
 struct Setting;
@@ -7074,6 +7367,7 @@ void __cdecl FUN_00cbf430()
 }
 
 // @f3 0x00cbb710
+// Start-up code: registers the setting "fSubmergedLinearDampingH".
 #include <stdlib.h>
 namespace f3m_00cbb710 {
 struct Setting;
@@ -7098,6 +7392,7 @@ void __cdecl FUN_00cbb710()
 }
 
 // @f3 0x00cb81d0
+// Start-up code: registers the setting "iCrimeGoldAttack".
 #include <stdlib.h>
 namespace f3m_00cb81d0 {
 struct Setting;
@@ -7122,6 +7417,7 @@ void __cdecl FUN_00cb81d0()
 }
 
 // @f3 0x00ca9ea0
+// Start-up code: registers the setting "fCombatFleeMaxDoorDistance".
 #include <stdlib.h>
 namespace f3m_00ca9ea0 {
 struct Setting;
@@ -7146,6 +7442,7 @@ void __cdecl FUN_00ca9ea0()
 }
 
 // @f3 0x00cbfd30
+// Start-up code: registers the setting "fDiffMultXPN".
 #include <stdlib.h>
 namespace f3m_00cbfd30 {
 struct Setting;
@@ -7170,6 +7467,7 @@ void __cdecl FUN_00cbfd30()
 }
 
 // @f3 0x00cbde10
+// Start-up code: registers the setting "fExplosionSourceRefMult".
 #include <stdlib.h>
 namespace f3m_00cbde10 {
 struct Setting;
@@ -7194,6 +7492,7 @@ void __cdecl FUN_00cbde10()
 }
 
 // @f3 0x00cb0f80
+// Start-up code: registers the setting "fArrowBowTimerMult".
 #include <stdlib.h>
 namespace f3m_00cb0f80 {
 struct Setting;
@@ -7218,6 +7517,7 @@ void __cdecl FUN_00cb0f80()
 }
 
 // @f3 0x00cba090
+// Start-up code: registers the setting "fPersuasionAccuracyMinDispostion".
 #include <stdlib.h>
 namespace f3m_00cba090 {
 struct Setting;
@@ -7242,6 +7542,7 @@ void __cdecl FUN_00cba090()
 }
 
 // @f3 0x00ca1830
+// Start-up code: registers the setting "fAISpectatorCommentTimer".
 #include <stdlib.h>
 namespace f3m_00ca1830 {
 struct Setting;
@@ -7266,6 +7567,7 @@ void __cdecl FUN_00ca1830()
 }
 
 // @f3 0x00ca9000
+// Start-up code: registers the setting "fCombatCoverMaxRangeMult".
 #include <stdlib.h>
 namespace f3m_00ca9000 {
 struct Setting;
@@ -7290,6 +7592,7 @@ void __cdecl FUN_00ca9000()
 }
 
 // @f3 0x00cbe5f0
+// Start-up code: registers the setting "iXPRewardKillOpponent".
 #include <stdlib.h>
 namespace f3m_00cbe5f0 {
 struct Setting;
@@ -7314,6 +7617,7 @@ void __cdecl FUN_00cbe5f0()
 }
 
 // @f3 0x00cba150
+// Start-up code: registers the setting "fPersuasionAccuracyMinSelect".
 #include <stdlib.h>
 namespace f3m_00cba150 {
 struct Setting;
@@ -7338,6 +7642,7 @@ void __cdecl FUN_00cba150()
 }
 
 // @f3 0x00ca1b90
+// Start-up code: registers the setting "fSneakAmbushTargetMod".
 #include <stdlib.h>
 namespace f3m_00ca1b90 {
 struct Setting;
@@ -7362,6 +7667,7 @@ void __cdecl FUN_00ca1b90()
 }
 
 // @f3 0x00cabf40
+// Start-up code: registers the setting "fDamageGunWeapCondBase".
 #include <stdlib.h>
 namespace f3m_00cabf40 {
 struct Setting;
@@ -7386,6 +7692,7 @@ void __cdecl FUN_00cabf40()
 }
 
 // @f3 0x00cac0c0
+// Start-up code: registers the setting "fDamageStrengthBase".
 #include <stdlib.h>
 namespace f3m_00cac0c0 {
 struct Setting;
@@ -7410,6 +7717,7 @@ void __cdecl FUN_00cac0c0()
 }
 
 // @f3 0x00ca8ca0
+// Start-up code: registers the setting "iBallisticProjectilePathPickSegments".
 #include <stdlib.h>
 namespace f3m_00ca8ca0 {
 struct Setting;
@@ -7434,6 +7742,7 @@ void __cdecl FUN_00ca8ca0()
 }
 
 // @f3 0x00cb3fe0
+// Start-up code: registers the setting "fBloodSplatterFadeStart".
 #include <stdlib.h>
 namespace f3m_00cb3fe0 {
 struct Setting;
@@ -7458,6 +7767,7 @@ void __cdecl FUN_00cb3fe0()
 }
 
 // @f3 0x00cb1880
+// Start-up code: registers the setting "fArrowFakeMass".
 #include <stdlib.h>
 namespace f3m_00cb1880 {
 struct Setting;
@@ -7482,6 +7792,7 @@ void __cdecl FUN_00cb1880()
 }
 
 // @f3 0x00cb7ab0
+// Start-up code: registers the setting "fPerkAthleticsNoviceFatigueMult".
 #include <stdlib.h>
 namespace f3m_00cb7ab0 {
 struct Setting;
@@ -7506,6 +7817,7 @@ void __cdecl FUN_00cb7ab0()
 }
 
 // @f3 0x00cb8cb0
+// Start-up code: registers the setting "fPersAdmireStre".
 #include <stdlib.h>
 namespace f3m_00cb8cb0 {
 struct Setting;
@@ -7530,6 +7842,7 @@ void __cdecl FUN_00cb8cb0()
 }
 
 // @f3 0x00cb7750
+// Start-up code: registers the setting "fItemConditionValueBase".
 #include <stdlib.h>
 namespace f3m_00cb7750 {
 struct Setting;
@@ -7554,6 +7867,7 @@ void __cdecl FUN_00cb7750()
 }
 
 // @f3 0x00ca9240
+// Start-up code: registers the setting "fCombatGroupFleeingTargetLostRemoveTime".
 #include <stdlib.h>
 namespace f3m_00ca9240 {
 struct Setting;
@@ -7578,6 +7892,7 @@ void __cdecl FUN_00ca9240()
 }
 
 // @f3 0x00ca5f10
+// Start-up code: registers the setting "fFollowWalkMinSlowdownMultiplier".
 #include <stdlib.h>
 namespace f3m_00ca5f10 {
 struct Setting;
@@ -7602,6 +7917,7 @@ void __cdecl FUN_00ca5f10()
 }
 
 // @f3 0x00ca5d30
+// Start-up code: registers the setting "fKarmaModMurderingNonEvilCreature".
 #include <stdlib.h>
 namespace f3m_00ca5d30 {
 struct Setting;
@@ -7626,6 +7942,7 @@ void __cdecl FUN_00ca5d30()
 }
 
 // @f3 0x00cb1c40
+// Start-up code: registers the setting "fArrowMaxDistance".
 #include <stdlib.h>
 namespace f3m_00cb1c40 {
 struct Setting;
@@ -7650,6 +7967,7 @@ void __cdecl FUN_00cb1c40()
 }
 
 // @f3 0x00ca9c60
+// Start-up code: registers the setting "fCombatRadiusMinMult".
 #include <stdlib.h>
 namespace f3m_00ca9c60 {
 struct Setting;
@@ -7674,6 +7992,7 @@ void __cdecl FUN_00ca9c60()
 }
 
 // @f3 0x00cb71b0
+// Start-up code: registers the setting "fMinDistanceUseHorse".
 #include <stdlib.h>
 namespace f3m_00cb71b0 {
 struct Setting;
@@ -7698,6 +8017,7 @@ void __cdecl FUN_00cb71b0()
 }
 
 // @f3 0x00cb6790
+// Start-up code: registers the setting "fMoveMinFlySpeed".
 #include <stdlib.h>
 namespace f3m_00cb6790 {
 struct Setting;
@@ -7722,6 +8042,7 @@ void __cdecl FUN_00cb6790()
 }
 
 // @f3 0x00ca5b50
+// Start-up code: registers the setting "fSandboxDurationRangeMult".
 #include <stdlib.h>
 namespace f3m_00ca5b50 {
 struct Setting;
@@ -7746,6 +8067,7 @@ void __cdecl FUN_00ca5b50()
 }
 
 // @f3 0x00cb84d0
+// Start-up code: registers the setting "fCrimeDispMurder".
 #include <stdlib.h>
 namespace f3m_00cb84d0 {
 struct Setting;
@@ -7770,6 +8092,7 @@ void __cdecl FUN_00cb84d0()
 }
 
 // @f3 0x00ca1230
+// Start-up code: registers the setting "fFriendMinimumLastHitTime".
 #include <stdlib.h>
 namespace f3m_00ca1230 {
 struct Setting;
@@ -7794,6 +8117,7 @@ void __cdecl FUN_00ca1230()
 }
 
 // @f3 0x00cad560
+// Start-up code: registers the setting "fVatsShotgunSpreadRatio".
 #include <stdlib.h>
 namespace f3m_00cad560 {
 struct Setting;
@@ -7818,6 +8142,7 @@ void __cdecl FUN_00cad560()
 }
 
 // @f3 0x00cb17c0
+// Start-up code: registers the setting "iArrowInventoryChance".
 #include <stdlib.h>
 namespace f3m_00cb17c0 {
 struct Setting;
@@ -7842,6 +8167,7 @@ void __cdecl FUN_00cb17c0()
 }
 
 // @f3 0x00cadaa0
+// Start-up code: registers the setting "fWeaponConditionJam7".
 #include <stdlib.h>
 namespace f3m_00cadaa0 {
 struct Setting;
@@ -7866,6 +8192,7 @@ void __cdecl FUN_00cadaa0()
 }
 
 // @f3 0x00cab0a0
+// Start-up code: registers the setting "fCombatThreatExtrudeVelocityThreshold".
 #include <stdlib.h>
 namespace f3m_00cab0a0 {
 struct Setting;
@@ -7890,6 +8217,7 @@ void __cdecl FUN_00cab0a0()
 }
 
 // @f3 0x00cabb20
+// Start-up code: registers the setting "fCombatLowFleeingTargetHitPercent".
 #include <stdlib.h>
 namespace f3m_00cabb20 {
 struct Setting;
@@ -7914,6 +8242,7 @@ void __cdecl FUN_00cabb20()
 }
 
 // @f3 0x00cafea0
+// Start-up code: registers the setting "fGunSpreadCondBase".
 #include <stdlib.h>
 namespace f3m_00cafea0 {
 struct Setting;
@@ -7938,6 +8267,7 @@ void __cdecl FUN_00cafea0()
 }
 
 // @f3 0x00cb53c0
+// Start-up code: registers the setting "fPerkSneakAttackMarksmanJourneymanMult".
 #include <stdlib.h>
 namespace f3m_00cb53c0 {
 struct Setting;
@@ -7962,6 +8292,7 @@ void __cdecl FUN_00cb53c0()
 }
 
 // @f3 0x00ca3c30
+// Start-up code: registers the setting "fChase3rdPersonZUnitsPerSecond".
 #include <stdlib.h>
 namespace f3m_00ca3c30 {
 struct Setting;
@@ -7986,6 +8317,7 @@ void __cdecl FUN_00ca3c30()
 }
 
 // @f3 0x00cb32c0
+// Start-up code: registers the setting "fAIUpdateMovementRestrictionsDistance".
 #include <stdlib.h>
 namespace f3m_00cb32c0 {
 struct Setting;
@@ -8010,6 +8342,7 @@ void __cdecl FUN_00cb32c0()
 }
 
 // @f3 0x00ca8100
+// Start-up code: registers the setting "fCombatDisarmedFindBetterWeaponInitialTime".
 #include <stdlib.h>
 namespace f3m_00ca8100 {
 struct Setting;
@@ -8034,6 +8367,7 @@ void __cdecl FUN_00ca8100()
 }
 
 // @f3 0x00ca9ae0
+// Start-up code: registers the setting "fCombatItemRestoreTimer".
 #include <stdlib.h>
 namespace f3m_00ca9ae0 {
 struct Setting;
@@ -8058,6 +8392,7 @@ void __cdecl FUN_00ca9ae0()
 }
 
 // @f3 0x00cbb410
+// Start-up code: registers the setting "fBuoyancySkin".
 #include <stdlib.h>
 namespace f3m_00cbb410 {
 struct Setting;
@@ -8082,6 +8417,7 @@ void __cdecl FUN_00cbb410()
 }
 
 // @f3 0x00cb72d0
+// Start-up code: registers the setting "fFatigueReturnBase".
 #include <stdlib.h>
 namespace f3m_00cb72d0 {
 struct Setting;
@@ -8106,6 +8442,7 @@ void __cdecl FUN_00cb72d0()
 }
 
 // @f3 0x00cb6730
+// Start-up code: registers the setting "fMoveSwimRunAthleticsMult".
 #include <stdlib.h>
 namespace f3m_00cb6730 {
 struct Setting;
@@ -8130,6 +8467,7 @@ void __cdecl FUN_00cb6730()
 }
 
 // @f3 0x00cae7c0
+// Start-up code: registers the setting "fHandDamageSkillBase".
 #include <stdlib.h>
 namespace f3m_00cae7c0 {
 struct Setting;
@@ -8154,6 +8492,7 @@ void __cdecl FUN_00cae7c0()
 }
 
 // @f3 0x00cbfa90
+// Start-up code: registers the setting "fDiffMultHPByPCVE".
 #include <stdlib.h>
 namespace f3m_00cbfa90 {
 struct Setting;
@@ -8178,6 +8517,7 @@ void __cdecl FUN_00cbfa90()
 }
 
 // @f3 0x00cb0680
+// Start-up code: registers the setting "fGunShellEjectSpeed".
 #include <stdlib.h>
 namespace f3m_00cb0680 {
 struct Setting;
@@ -8202,6 +8542,7 @@ void __cdecl FUN_00cb0680()
 }
 
 // @f3 0x00cb92b0
+// Start-up code: registers the setting "fPersBullyStre".
 #include <stdlib.h>
 namespace f3m_00cb92b0 {
 struct Setting;
@@ -8226,6 +8567,7 @@ void __cdecl FUN_00cb92b0()
 }
 
 // @f3 0x00cabfa0
+// Start-up code: registers the setting "fDamageGunWeapCondMult".
 #include <stdlib.h>
 namespace f3m_00cabfa0 {
 struct Setting;
@@ -8250,6 +8592,7 @@ void __cdecl FUN_00cabfa0()
 }
 
 // @f3 0x00ca4590
+// Start-up code: registers the setting "fDistanceInteriorReactCombat".
 #include <stdlib.h>
 namespace f3m_00ca4590 {
 struct Setting;
@@ -8274,6 +8617,7 @@ void __cdecl FUN_00ca4590()
 }
 
 // @f3 0x00cbda50
+// Start-up code: registers the setting "fExplosionForceClutterUpBias".
 #include <stdlib.h>
 namespace f3m_00cbda50 {
 struct Setting;
@@ -8298,6 +8642,7 @@ void __cdecl FUN_00cbda50()
 }
 
 // @f3 0x00ca1e90
+// Start-up code: registers the setting "fPickPocketAmountMult".
 #include <stdlib.h>
 namespace f3m_00ca1e90 {
 struct Setting;
@@ -8322,6 +8667,7 @@ void __cdecl FUN_00ca1e90()
 }
 
 // @f3 0x00ca8f40
+// Start-up code: registers the setting "fCombatCurrentWeaponAbsoluteMaxRangeMult".
 #include <stdlib.h>
 namespace f3m_00ca8f40 {
 struct Setting;
@@ -8346,6 +8692,7 @@ void __cdecl FUN_00ca8f40()
 }
 
 // @f3 0x00ca16b0
+// Start-up code: registers the setting "fAISocialTimerForConversationsMin".
 #include <stdlib.h>
 namespace f3m_00ca16b0 {
 struct Setting;
@@ -8370,6 +8717,7 @@ void __cdecl FUN_00ca16b0()
 }
 
 // @f3 0x00caab00
+// Start-up code: registers the setting "fCombatSearchCheckDoorMovingDistance".
 #include <stdlib.h>
 namespace f3m_00caab00 {
 struct Setting;
@@ -8394,6 +8742,7 @@ void __cdecl FUN_00caab00()
 }
 
 // @f3 0x00cb3c20
+// Start-up code: registers the setting "iMessIntactLimbDismemberChance".
 #include <stdlib.h>
 namespace f3m_00cb3c20 {
 struct Setting;
@@ -8418,6 +8767,7 @@ void __cdecl FUN_00cb3c20()
 }
 
 // @f3 0x00ca6750
+// Start-up code: registers the setting "fAVDDefaultBodyPartCondition".
 #include <stdlib.h>
 namespace f3m_00ca6750 {
 struct Setting;
@@ -8442,6 +8792,7 @@ void __cdecl FUN_00ca6750()
 }
 
 // @f3 0x00cbc0d0
+// Start-up code: registers the setting "fClothingArmorBase".
 #include <stdlib.h>
 namespace f3m_00cbc0d0 {
 struct Setting;
@@ -8466,6 +8817,7 @@ void __cdecl FUN_00cbc0d0()
 }
 
 // @f3 0x00cae2e0
+// Start-up code: registers the setting "fWeaponConditionReloadJam9".
 #include <stdlib.h>
 namespace f3m_00cae2e0 {
 struct Setting;
@@ -8490,6 +8842,7 @@ void __cdecl FUN_00cae2e0()
 }
 
 // @f3 0x00cac5a0
+// Start-up code: registers the setting "fAutoAimMaxDegreesVATS".
 #include <stdlib.h>
 namespace f3m_00cac5a0 {
 struct Setting;
@@ -8514,6 +8867,7 @@ void __cdecl FUN_00cac5a0()
 }
 
 // @f3 0x00cbba70
+// Start-up code: registers the setting "sSplashParticles".
 #include <stdlib.h>
 namespace f3m_00cbba70 {
 struct Setting;
@@ -8538,6 +8892,7 @@ void __cdecl FUN_00cbba70()
 }
 
 // @f3 0x00caf2a0
+// Start-up code: registers the setting "fCombatSpeakHitChance".
 #include <stdlib.h>
 namespace f3m_00caf2a0 {
 struct Setting;
@@ -8562,6 +8917,7 @@ void __cdecl FUN_00caf2a0()
 }
 
 // @f3 0x00cbd750
+// Start-up code: registers the setting "fRemoveExcessComplexDeadTime".
 #include <stdlib.h>
 namespace f3m_00cbd750 {
 struct Setting;
@@ -8586,6 +8942,7 @@ void __cdecl FUN_00cbd750()
 }
 
 // @f3 0x00ca85e0
+// Start-up code: registers the setting "fPickupItemDistanceFudge".
 #include <stdlib.h>
 namespace f3m_00ca85e0 {
 struct Setting;
@@ -8610,6 +8967,7 @@ void __cdecl FUN_00ca85e0()
 }
 
 // @f3 0x00cb1280
+// Start-up code: registers the setting "fVATSTargetFOVMinFOV".
 #include <stdlib.h>
 namespace f3m_00cb1280 {
 struct Setting;
@@ -8634,6 +8992,7 @@ void __cdecl FUN_00cb1280()
 }
 
 // @f3 0x00ca7c80
+// Start-up code: registers the setting "fCombatSplashDamageMinDamage".
 #include <stdlib.h>
 namespace f3m_00ca7c80 {
 struct Setting;
@@ -8658,6 +9017,7 @@ void __cdecl FUN_00ca7c80()
 }
 
 // @f3 0x00ca91e0
+// Start-up code: registers the setting "fCoveredAdvanceMinAdvanceDistanceMax".
 #include <stdlib.h>
 namespace f3m_00ca91e0 {
 struct Setting;
@@ -8682,6 +9042,7 @@ void __cdecl FUN_00ca91e0()
 }
 
 // @f3 0x00ca9fc0
+// Start-up code: registers the setting "fCombatFleeNormalDistance".
 #include <stdlib.h>
 namespace f3m_00ca9fc0 {
 struct Setting;
@@ -8706,6 +9067,7 @@ void __cdecl FUN_00ca9fc0()
 }
 
 // @f3 0x00cb98b0
+// Start-up code: registers the setting "iPersuasionAngleMax".
 #include <stdlib.h>
 namespace f3m_00cb98b0 {
 struct Setting;
@@ -8730,6 +9092,7 @@ void __cdecl FUN_00cb98b0()
 }
 
 // @f3 0x00cb67f0
+// Start-up code: registers the setting "fMoveMaxFlySpeed".
 #include <stdlib.h>
 namespace f3m_00cb67f0 {
 struct Setting;
@@ -8754,6 +9117,7 @@ void __cdecl FUN_00cb67f0()
 }
 
 // @f3 0x00cbec50
+// Start-up code: registers the setting "fZKeyComplexHelperScale".
 #include <stdlib.h>
 namespace f3m_00cbec50 {
 struct Setting;
@@ -8778,6 +9142,7 @@ void __cdecl FUN_00cbec50()
 }
 
 // @f3 0x00cbdf90
+// Start-up code: registers the setting "fGameplayImpulseMultBiped".
 #include <stdlib.h>
 namespace f3m_00cbdf90 {
 struct Setting;
@@ -8802,6 +9167,7 @@ void __cdecl FUN_00cbdf90()
 }
 
 // @f3 0x00cac300
+// Start-up code: registers the setting "fDamagePowerAttackBackBonus".
 #include <stdlib.h>
 namespace f3m_00cac300 {
 struct Setting;
@@ -8826,6 +9192,7 @@ void __cdecl FUN_00cac300()
 }
 
 // @f3 0x00cb3e60
+// Start-up code: registers the setting "iDismemberBloodDecalCount".
 #include <stdlib.h>
 namespace f3m_00cb3e60 {
 struct Setting;
@@ -8850,6 +9217,7 @@ void __cdecl FUN_00cb3e60()
 }
 
 // @f3 0x00ca3030
+// Start-up code: registers the setting "fAIExteriorSpectatorDetection".
 #include <stdlib.h>
 namespace f3m_00ca3030 {
 struct Setting;
@@ -8874,6 +9242,7 @@ void __cdecl FUN_00ca3030()
 }
 
 // @f3 0x00cb7810
+// Start-up code: registers the setting "fBarterHaggleDispMult".
 #include <stdlib.h>
 namespace f3m_00cb7810 {
 struct Setting;
@@ -8898,6 +9267,7 @@ void __cdecl FUN_00cb7810()
 }
 
 // @f3 0x00cbe470
+// Start-up code: registers the setting "fRadiationAccumulationRate".
 #include <stdlib.h>
 namespace f3m_00cbe470 {
 struct Setting;
@@ -8922,6 +9292,7 @@ void __cdecl FUN_00cbe470()
 }
 
 // @f3 0x00cb5660
+// Start-up code: registers the setting "fVATSThrownWeaponRangeMult".
 #include <stdlib.h>
 namespace f3m_00cb5660 {
 struct Setting;
@@ -8946,6 +9317,7 @@ void __cdecl FUN_00cb5660()
 }
 
 // @f3 0x00ca8be0
+// Start-up code: registers the setting "fTargetMovedCoveredMoveRepathLength".
 #include <stdlib.h>
 namespace f3m_00ca8be0 {
 struct Setting;
@@ -8970,6 +9342,7 @@ void __cdecl FUN_00ca8be0()
 }
 
 // @f3 0x00cb8290
+// Start-up code: registers the setting "fCrimeGoldSteal".
 #include <stdlib.h>
 namespace f3m_00cb8290 {
 struct Setting;
@@ -8994,6 +9367,7 @@ void __cdecl FUN_00cb8290()
 }
 
 // @f3 0x00ca8640
+// Start-up code: registers the setting "fGrenadeHighArcSpeedPercentage".
 #include <stdlib.h>
 namespace f3m_00ca8640 {
 struct Setting;
@@ -9018,6 +9392,7 @@ void __cdecl FUN_00ca8640()
 }
 
 // @f3 0x00cbf8b0
+// Start-up code: registers the setting "fDiffMultHPToPCVE".
 #include <stdlib.h>
 namespace f3m_00cbf8b0 {
 struct Setting;
@@ -9042,6 +9417,7 @@ void __cdecl FUN_00cbf8b0()
 }
 
 // @f3 0x00cbe9b0
+// Start-up code: registers the setting "fZKeyMaxForceScaleHigh".
 #include <stdlib.h>
 namespace f3m_00cbe9b0 {
 struct Setting;
@@ -9066,6 +9442,7 @@ void __cdecl FUN_00cbe9b0()
 }
 
 // @f3 0x00cb5480
+// Start-up code: registers the setting "fPerkSneakAttackMarksmanExpertMult".
 #include <stdlib.h>
 namespace f3m_00cb5480 {
 struct Setting;
@@ -9090,6 +9467,7 @@ void __cdecl FUN_00cb5480()
 }
 
 // @f3 0x00ca63f0
+// Start-up code: registers the setting "fAVDHealthEnduranceOffset".
 #include <stdlib.h>
 namespace f3m_00ca63f0 {
 struct Setting;
@@ -9114,6 +9492,7 @@ void __cdecl FUN_00ca63f0()
 }
 
 // @f3 0x00cb0140
+// Start-up code: registers the setting "fGunSpreadNPCArmMult".
 #include <stdlib.h>
 namespace f3m_00cb0140 {
 struct Setting;
@@ -9138,6 +9517,7 @@ void __cdecl FUN_00cb0140()
 }
 
 // @f3 0x00caada0
+// Start-up code: registers the setting "fCombatDialogueAvoidThreatMinElapsedTime".
 #include <stdlib.h>
 namespace f3m_00caada0 {
 struct Setting;
@@ -9162,6 +9542,7 @@ void __cdecl FUN_00caada0()
 }
 
 // @f3 0x00cad260
+// Start-up code: registers the setting "fVATSCamTransRBRampDown".
 #include <stdlib.h>
 namespace f3m_00cad260 {
 struct Setting;
@@ -9186,6 +9567,7 @@ void __cdecl FUN_00cad260()
 }
 
 // @f3 0x00ca9300
+// Start-up code: registers the setting "fCombatGroupFleeingTargetLostRemoveDistance".
 #include <stdlib.h>
 namespace f3m_00ca9300 {
 struct Setting;
@@ -9210,6 +9592,7 @@ void __cdecl FUN_00ca9300()
 }
 
 // @f3 0x00cae400
+// Start-up code: registers the setting "fWeaponConditionSpread1".
 #include <stdlib.h>
 namespace f3m_00cae400 {
 struct Setting;
@@ -9234,6 +9617,7 @@ void __cdecl FUN_00cae400()
 }
 
 // @f3 0x00cbcd30
+// Start-up code: registers the setting "iClassBarbarian".
 #include <stdlib.h>
 namespace f3m_00cbcd30 {
 struct Setting;
@@ -9258,6 +9642,7 @@ void __cdecl FUN_00cbcd30()
 }
 
 // @f3 0x00cb3d40
+// Start-up code: registers the setting "iMessTargetedLimbExplodeBonus".
 #include <stdlib.h>
 namespace f3m_00cb3d40 {
 struct Setting;
@@ -9282,6 +9667,7 @@ void __cdecl FUN_00cb3d40()
 }
 
 // @f3 0x00ca30f0
+// Start-up code: registers the setting "fAIInteriorSpectatorDetection".
 #include <stdlib.h>
 namespace f3m_00ca30f0 {
 struct Setting;
@@ -9306,6 +9692,7 @@ void __cdecl FUN_00ca30f0()
 }
 
 // @f3 0x00cb7270
+// Start-up code: registers the setting "iFallLegDamageChance".
 #include <stdlib.h>
 namespace f3m_00cb7270 {
 struct Setting;
@@ -9330,6 +9717,7 @@ void __cdecl FUN_00cb7270()
 }
 
 // @f3 0x00cb06e0
+// Start-up code: registers the setting "fGunShellLifetime".
 #include <stdlib.h>
 namespace f3m_00cb06e0 {
 struct Setting;
@@ -9354,6 +9742,7 @@ void __cdecl FUN_00cb06e0()
 }
 
 // @f3 0x00cb8b30
+// Start-up code: registers the setting "fPersAdmireAggr".
 #include <stdlib.h>
 namespace f3m_00cb8b30 {
 struct Setting;
@@ -9378,6 +9767,7 @@ void __cdecl FUN_00cb8b30()
 }
 
 // @f3 0x00ca6bd0
+// Start-up code: registers the setting "fAVDSkillBigGunsBase".
 #include <stdlib.h>
 namespace f3m_00ca6bd0 {
 struct Setting;
@@ -9402,6 +9792,7 @@ void __cdecl FUN_00ca6bd0()
 }
 
 // @f3 0x00ca1470
+// Start-up code: registers the setting "fAIFindBedChairsDistance".
 #include <stdlib.h>
 namespace f3m_00ca1470 {
 struct Setting;
@@ -9426,6 +9817,7 @@ void __cdecl FUN_00ca1470()
 }
 
 // @f3 0x00cbc190
+// Start-up code: registers the setting "iMapMarkerVisibleDistance".
 #include <stdlib.h>
 namespace f3m_00cbc190 {
 struct Setting;
@@ -9450,6 +9842,7 @@ void __cdecl FUN_00cbc190()
 }
 
 // @f3 0x00ca94e0
+// Start-up code: registers the setting "fCombatSearchTargetHiddenRemoveTime".
 #include <stdlib.h>
 namespace f3m_00ca94e0 {
 struct Setting;
@@ -9474,6 +9867,7 @@ void __cdecl FUN_00ca94e0()
 }
 
 // @f3 0x00ca81c0
+// Start-up code: registers the setting "fPickupWeaponUnarmedDistanceMin".
 #include <stdlib.h>
 namespace f3m_00ca81c0 {
 struct Setting;
@@ -9498,6 +9892,7 @@ void __cdecl FUN_00ca81c0()
 }
 
 // @f3 0x00cbffd0
+// Start-up code: registers the setting "fSpeechChallengeDispositionBase".
 #include <stdlib.h>
 namespace f3m_00cbffd0 {
 struct Setting;
@@ -9522,6 +9917,7 @@ void __cdecl FUN_00cbffd0()
 }
 
 // @f3 0x00cbf310
+// Start-up code: registers the setting "fPlayerDetectActorValue".
 #include <stdlib.h>
 namespace f3m_00cbf310 {
 struct Setting;
@@ -9546,6 +9942,7 @@ void __cdecl FUN_00cbf310()
 }
 
 // @f3 0x00cb91f0
+// Start-up code: registers the setting "fPersBullyEner".
 #include <stdlib.h>
 namespace f3m_00cb91f0 {
 struct Setting;
@@ -9570,6 +9967,7 @@ void __cdecl FUN_00cb91f0()
 }
 
 // @f3 0x00ca2e50
+// Start-up code: registers the setting "fAIMinGreetingDistance".
 #include <stdlib.h>
 namespace f3m_00ca2e50 {
 struct Setting;
@@ -9594,6 +9992,7 @@ void __cdecl FUN_00ca2e50()
 }
 
 // @f3 0x00ca9c00
+// Start-up code: registers the setting "fCombatFiringArcStationaryTurnMult".
 #include <stdlib.h>
 namespace f3m_00ca9c00 {
 struct Setting;
@@ -9618,6 +10017,7 @@ void __cdecl FUN_00ca9c00()
 }
 
 // @f3 0x00ca3b70
+// Start-up code: registers the setting "fFirstPersonCameraMult".
 #include <stdlib.h>
 namespace f3m_00ca3b70 {
 struct Setting;
@@ -9642,6 +10042,7 @@ void __cdecl FUN_00ca3b70()
 }
 
 // @f3 0x00ca6a50
+// Start-up code: registers the setting "fAVDMeleeDamageStrengthOffset".
 #include <stdlib.h>
 namespace f3m_00ca6a50 {
 struct Setting;
@@ -9666,6 +10067,7 @@ void __cdecl FUN_00ca6a50()
 }
 
 // @f3 0x00cbe2f0
+// Start-up code: registers the setting "fExplosionShudderIntensityY".
 #include <stdlib.h>
 namespace f3m_00cbe2f0 {
 struct Setting;
@@ -9690,6 +10092,7 @@ void __cdecl FUN_00cbe2f0()
 }
 
 // @f3 0x00cba030
+// Start-up code: registers the setting "fPersuasionBaseValueMaxDisposition".
 #include <stdlib.h>
 namespace f3m_00cba030 {
 struct Setting;
@@ -9714,6 +10117,7 @@ void __cdecl FUN_00cba030()
 }
 
 // @f3 0x00ca8220
+// Start-up code: registers the setting "fPickupWeaponUnarmedDistanceMax".
 #include <stdlib.h>
 namespace f3m_00ca8220 {
 struct Setting;
@@ -9738,6 +10142,7 @@ void __cdecl FUN_00ca8220()
 }
 
 // @f3 0x00ca8b80
+// Start-up code: registers the setting "fTargetMovedRepathLength".
 #include <stdlib.h>
 namespace f3m_00ca8b80 {
 struct Setting;
@@ -9762,6 +10167,7 @@ void __cdecl FUN_00ca8b80()
 }
 
 // @f3 0x00ca6990
+// Start-up code: registers the setting "fAVDCritLuckBase".
 #include <stdlib.h>
 namespace f3m_00ca6990 {
 struct Setting;
@@ -9786,6 +10192,7 @@ void __cdecl FUN_00ca6990()
 }
 
 // @f3 0x00ca2010
+// Start-up code: registers the setting "fAIIdleWaitTime".
 #include <stdlib.h>
 namespace f3m_00ca2010 {
 struct Setting;
@@ -9810,6 +10217,7 @@ void __cdecl FUN_00ca2010()
 }
 
 // @f3 0x00cb2660
+// Start-up code: registers the setting "fDeathForceForceMax".
 #include <stdlib.h>
 namespace f3m_00cb2660 {
 struct Setting;
@@ -9834,6 +10242,7 @@ void __cdecl FUN_00cb2660()
 }
 
 // @f3 0x00cbfc70
+// Start-up code: registers the setting "fDiffMultXPVE".
 #include <stdlib.h>
 namespace f3m_00cbfc70 {
 struct Setting;
@@ -9858,6 +10267,7 @@ void __cdecl FUN_00cbfc70()
 }
 
 // @f3 0x00ca6cf0
+// Start-up code: registers the setting "fAVDSkillLockpickBase".
 #include <stdlib.h>
 namespace f3m_00ca6cf0 {
 struct Setting;
@@ -9882,6 +10292,7 @@ void __cdecl FUN_00ca6cf0()
 }
 
 // @f3 0x00cadce0
+// Start-up code: registers the setting "fWeaponConditionRateOfFire3".
 #include <stdlib.h>
 namespace f3m_00cadce0 {
 struct Setting;
@@ -9906,6 +10317,7 @@ void __cdecl FUN_00cadce0()
 }
 
 // @f3 0x00cb8fb0
+// Start-up code: registers the setting "fPersJokeStre".
 #include <stdlib.h>
 namespace f3m_00cb8fb0 {
 struct Setting;
@@ -9930,6 +10342,7 @@ void __cdecl FUN_00cb8fb0()
 }
 
 // @f3 0x00caa500
+// Start-up code: registers the setting "fCombatSearchExteriorMaxRadius".
 #include <stdlib.h>
 namespace f3m_00caa500 {
 struct Setting;
@@ -9954,6 +10367,7 @@ void __cdecl FUN_00caa500()
 }
 
 // @f3 0x00cae8e0
+// Start-up code: registers the setting "fHandDamageStrengthMult".
 #include <stdlib.h>
 namespace f3m_00cae8e0 {
 struct Setting;
@@ -9978,6 +10392,7 @@ void __cdecl FUN_00cae8e0()
 }
 
 // @f3 0x00cb8770
+// Start-up code: registers the setting "fStatsHealthStartMult".
 #include <stdlib.h>
 namespace f3m_00cb8770 {
 struct Setting;
@@ -10002,6 +10417,7 @@ void __cdecl FUN_00cb8770()
 }
 
 // @f3 0x00ca7f80
+// Start-up code: registers the setting "fExplosiveProjectileBlockedWaitTime".
 #include <stdlib.h>
 namespace f3m_00ca7f80 {
 struct Setting;
@@ -10026,6 +10442,7 @@ void __cdecl FUN_00ca7f80()
 }
 
 // @f3 0x00cbb4d0
+// Start-up code: registers the setting "fBuoyancyWood".
 #include <stdlib.h>
 namespace f3m_00cbb4d0 {
 struct Setting;
@@ -10050,6 +10467,7 @@ void __cdecl FUN_00cbb4d0()
 }
 
 // @f3 0x00cb7a50
+// Start-up code: registers the setting "iPerkExtraBarterGoldMaster".
 #include <stdlib.h>
 namespace f3m_00cb7a50 {
 struct Setting;
@@ -10074,6 +10492,7 @@ void __cdecl FUN_00cb7a50()
 }
 
 // @f3 0x00cacc60
+// Start-up code: registers the setting "fIronSightsGunMotionBlur".
 #include <stdlib.h>
 namespace f3m_00cacc60 {
 struct Setting;
@@ -10098,6 +10517,7 @@ void __cdecl FUN_00cacc60()
 }
 
 // @f3 0x00cb2240
+// Start-up code: registers the setting "fWeaponClutterKnockMinClutterMass".
 #include <stdlib.h>
 namespace f3m_00cb2240 {
 struct Setting;
@@ -10122,6 +10542,7 @@ void __cdecl FUN_00cb2240()
 }
 
 // @f3 0x00caedc0
+// Start-up code: registers the setting "fBlockSkillMult".
 #include <stdlib.h>
 namespace f3m_00caedc0 {
 struct Setting;
@@ -10146,6 +10567,7 @@ void __cdecl FUN_00caedc0()
 }
 
 // @f3 0x00ca4110
+// Start-up code: registers the setting "fOverShoulderOffsetPointZoomingX".
 #include <stdlib.h>
 namespace f3m_00ca4110 {
 struct Setting;
@@ -10170,6 +10592,7 @@ void __cdecl FUN_00ca4110()
 }
 
 // @f3 0x00caf720
+// Start-up code: registers the setting "fKnockbackAgilMult".
 #include <stdlib.h>
 namespace f3m_00caf720 {
 struct Setting;
@@ -10194,6 +10617,7 @@ void __cdecl FUN_00caf720()
 }
 
 // @f3 0x00cba870
+// Start-up code: registers the setting "fItemRepairCostMult".
 #include <stdlib.h>
 namespace f3m_00cba870 {
 struct Setting;
@@ -10218,6 +10642,7 @@ void __cdecl FUN_00cba870()
 }
 
 // @f3 0x00cad740
+// Start-up code: registers the setting "fVATSH2HWarpDistanceMult".
 #include <stdlib.h>
 namespace f3m_00cad740 {
 struct Setting;
@@ -10242,6 +10667,7 @@ void __cdecl FUN_00cad740()
 }
 
 // @f3 0x00cabd00
+// Start-up code: registers the setting "fAIPowerAttackKnockdownBonus".
 #include <stdlib.h>
 namespace f3m_00cabd00 {
 struct Setting;
@@ -10266,6 +10692,7 @@ void __cdecl FUN_00cabd00()
 }
 
 // @f3 0x00cb4b80
+// Start-up code: registers the setting "fDamageArmConditionBase".
 #include <stdlib.h>
 namespace f3m_00cb4b80 {
 struct Setting;
@@ -10290,6 +10717,7 @@ void __cdecl FUN_00cb4b80()
 }
 
 // @f3 0x00cab160
+// Start-up code: registers the setting "fCombatThreatNegativeExtrudeTime".
 #include <stdlib.h>
 namespace f3m_00cab160 {
 struct Setting;
@@ -10314,6 +10742,7 @@ void __cdecl FUN_00cab160()
 }
 
 // @f3 0x00ca2550
+// Start-up code: registers the setting "fLockLevelMult".
 #include <stdlib.h>
 namespace f3m_00ca2550 {
 struct Setting;
@@ -10338,6 +10767,7 @@ void __cdecl FUN_00ca2550()
 }
 
 // @f3 0x00cab580
+// Start-up code: registers the setting "fCombatMusicPlayerTargetedThreatRatio".
 #include <stdlib.h>
 namespace f3m_00cab580 {
 struct Setting;
@@ -10362,6 +10792,7 @@ void __cdecl FUN_00cab580()
 }
 
 // @f3 0x00ca2f70
+// Start-up code: registers the setting "fAIDefaultSpeechMult".
 #include <stdlib.h>
 namespace f3m_00ca2f70 {
 struct Setting;
@@ -10386,6 +10817,7 @@ void __cdecl FUN_00ca2f70()
 }
 
 // @f3 0x00ca9a80
+// Start-up code: registers the setting "fCombatGuardFollowBufferDistance".
 #include <stdlib.h>
 namespace f3m_00ca9a80 {
 struct Setting;
@@ -10410,6 +10842,7 @@ void __cdecl FUN_00ca9a80()
 }
 
 // @f3 0x00ca1530
+// Start-up code: registers the setting "fAISocialRadiusToTriggerConversationInterior".
 #include <stdlib.h>
 namespace f3m_00ca1530 {
 struct Setting;
@@ -10434,6 +10867,7 @@ void __cdecl FUN_00ca1530()
 }
 
 // @f3 0x00cad680
+// Start-up code: registers the setting "fVATSGrenadeSuccessMaxDistance".
 #include <stdlib.h>
 namespace f3m_00cad680 {
 struct Setting;
@@ -10458,6 +10892,7 @@ void __cdecl FUN_00cad680()
 }
 
 // @f3 0x00cb5e40
+// Start-up code: registers the setting "fCombatGrenadeBounceTimeMax".
 #include <stdlib.h>
 namespace f3m_00cb5e40 {
 struct Setting;
@@ -10482,6 +10917,7 @@ void __cdecl FUN_00cb5e40()
 }
 
 // @f3 0x00cab700
+// Start-up code: registers the setting "fCombatMusicPlayerNearStrengthMult".
 #include <stdlib.h>
 namespace f3m_00cab700 {
 struct Setting;
@@ -10506,6 +10942,7 @@ void __cdecl FUN_00cab700()
 }
 
 // @f3 0x00cbff10
+// Start-up code: registers the setting "fSpeechChallengeDispositionMultiplier".
 #include <stdlib.h>
 namespace f3m_00cbff10 {
 struct Setting;
@@ -10530,6 +10967,7 @@ void __cdecl FUN_00cbff10()
 }
 
 // @f3 0x00ca1d70
+// Start-up code: registers the setting "fPickPocketTargetSkillBase".
 #include <stdlib.h>
 namespace f3m_00ca1d70 {
 struct Setting;
@@ -10554,6 +10992,7 @@ void __cdecl FUN_00ca1d70()
 }
 
 // @f3 0x00ca9f00
+// Start-up code: registers the setting "fCombatFleeMinCoverDistance".
 #include <stdlib.h>
 namespace f3m_00ca9f00 {
 struct Setting;
@@ -10578,6 +11017,7 @@ void __cdecl FUN_00ca9f00()
 }
 
 // @f3 0x00cbebf0
+// Start-up code: registers the setting "fZKeyComplexHelperMinDistance".
 #include <stdlib.h>
 namespace f3m_00cbebf0 {
 struct Setting;
@@ -10602,6 +11042,7 @@ void __cdecl FUN_00cbebf0()
 }
 
 // @f3 0x00cb0800
+// Start-up code: registers the setting "fGunShellCameraDistance".
 #include <stdlib.h>
 namespace f3m_00cb0800 {
 struct Setting;
@@ -10626,6 +11067,7 @@ void __cdecl FUN_00cb0800()
 }
 
 // @f3 0x00cb00e0
+// Start-up code: registers the setting "fGunSpreadNPCArmBase".
 #include <stdlib.h>
 namespace f3m_00cb00e0 {
 struct Setting;
@@ -10650,6 +11092,7 @@ void __cdecl FUN_00cb00e0()
 }
 
 // @f3 0x00cbef50
+// Start-up code: registers the setting "fCameraShakeFadeTime".
 #include <stdlib.h>
 namespace f3m_00cbef50 {
 struct Setting;
@@ -10674,6 +11117,7 @@ void __cdecl FUN_00cbef50()
 }
 
 // @f3 0x00ca4770
+// Start-up code: registers the setting "fRemoteCombatMissedAttack".
 #include <stdlib.h>
 namespace f3m_00ca4770 {
 struct Setting;
@@ -10698,6 +11142,7 @@ void __cdecl FUN_00ca4770()
 }
 
 // @f3 0x00cb3b60
+// Start-up code: registers the setting "fGetHitPainMult".
 #include <stdlib.h>
 namespace f3m_00cb3b60 {
 struct Setting;
@@ -10722,6 +11167,7 @@ void __cdecl FUN_00cb3b60()
 }
 
 // @f3 0x00ca2670
+// Start-up code: registers the setting "fLockPickBreakBase".
 #include <stdlib.h>
 namespace f3m_00ca2670 {
 struct Setting;
@@ -10746,6 +11192,7 @@ void __cdecl FUN_00ca2670()
 }
 
 // @f3 0x00ca7da0
+// Start-up code: registers the setting "fDangerousProjectileExplosionDamage".
 #include <stdlib.h>
 namespace f3m_00ca7da0 {
 struct Setting;
@@ -10770,6 +11217,7 @@ void __cdecl FUN_00ca7da0()
 }
 
 // @f3 0x00cb5de0
+// Start-up code: registers the setting "fCombatGrenadeBounceTimeMin".
 #include <stdlib.h>
 namespace f3m_00cb5de0 {
 struct Setting;
@@ -10794,6 +11242,7 @@ void __cdecl FUN_00cb5de0()
 }
 
 // @f3 0x00cacba0
+// Start-up code: registers the setting "fVATSRadialStart".
 #include <stdlib.h>
 namespace f3m_00cacba0 {
 struct Setting;
@@ -10818,6 +11267,7 @@ void __cdecl FUN_00cacba0()
 }
 
 // @f3 0x00cb1100
+// Start-up code: registers the setting "fVATSTargetFOVMultNear".
 #include <stdlib.h>
 namespace f3m_00cb1100 {
 struct Setting;
@@ -10842,6 +11292,7 @@ void __cdecl FUN_00cb1100()
 }
 
 // @f3 0x00cae520
+// Start-up code: registers the setting "fWeaponConditionSpread4".
 #include <stdlib.h>
 namespace f3m_00cae520 {
 struct Setting;
@@ -10866,6 +11317,7 @@ void __cdecl FUN_00cae520()
 }
 
 // @f3 0x00cb1be0
+// Start-up code: registers the setting "fArrowOptimalDistance".
 #include <stdlib.h>
 namespace f3m_00cb1be0 {
 struct Setting;
@@ -10890,6 +11342,7 @@ void __cdecl FUN_00cb1be0()
 }
 
 // @f3 0x00ca49b0
+// Start-up code: registers the setting "fObjectWeightPickupDetectionMult".
 #include <stdlib.h>
 namespace f3m_00ca49b0 {
 struct Setting;
@@ -10914,6 +11367,7 @@ void __cdecl FUN_00ca49b0()
 }
 
 // @f3 0x00cb7bd0
+// Start-up code: registers the setting "fPerkAthleticsExpertFatigueMult".
 #include <stdlib.h>
 namespace f3m_00cb7bd0 {
 struct Setting;
@@ -10938,6 +11392,7 @@ void __cdecl FUN_00cb7bd0()
 }
 
 // @f3 0x00ca4c50
+// Start-up code: registers the setting "iAINumberActorsComplexScene".
 #include <stdlib.h>
 namespace f3m_00ca4c50 {
 struct Setting;
@@ -10962,6 +11417,7 @@ void __cdecl FUN_00ca4c50()
 }
 
 // @f3 0x00ca43b0
+// Start-up code: registers the setting "fSittingMaxLookingDown".
 #include <stdlib.h>
 namespace f3m_00ca43b0 {
 struct Setting;
@@ -10986,6 +11442,7 @@ void __cdecl FUN_00ca43b0()
 }
 
 // @f3 0x00cb5060
+// Start-up code: registers the setting "fArmorRatingConditionBase".
 #include <stdlib.h>
 namespace f3m_00cb5060 {
 struct Setting;
@@ -11010,6 +11467,7 @@ void __cdecl FUN_00cb5060()
 }
 
 // @f3 0x00ca1770
+// Start-up code: registers the setting "fAIRadiusToRunDetectionExterior".
 #include <stdlib.h>
 namespace f3m_00ca1770 {
 struct Setting;
@@ -11034,6 +11492,7 @@ void __cdecl FUN_00ca1770()
 }
 
 // @f3 0x00cb4e20
+// Start-up code: registers the setting "fDamageToWeaponEnergyMult".
 #include <stdlib.h>
 namespace f3m_00cb4e20 {
 struct Setting;
@@ -11058,6 +11517,7 @@ void __cdecl FUN_00cb4e20()
 }
 
 // @f3 0x00ca93c0
+// Start-up code: registers the setting "fCombatTargetLostRemoveDistanceTime".
 #include <stdlib.h>
 namespace f3m_00ca93c0 {
 struct Setting;
@@ -11082,6 +11542,7 @@ void __cdecl FUN_00ca93c0()
 }
 
 // @f3 0x00caa6e0
+// Start-up code: registers the setting "fCombatSearchLocationRemoveDistance".
 #include <stdlib.h>
 namespace f3m_00caa6e0 {
 struct Setting;
@@ -11106,6 +11567,7 @@ void __cdecl FUN_00caa6e0()
 }
 
 // @f3 0x00cbd330
+// Start-up code: registers the setting "fMaxArmorRating".
 #include <stdlib.h>
 namespace f3m_00cbd330 {
 struct Setting;
@@ -11130,6 +11592,7 @@ void __cdecl FUN_00cbd330()
 }
 
 // @f3 0x00cb0e00
+// Start-up code: registers the setting "fArrowGravityBase".
 #include <stdlib.h>
 namespace f3m_00cb0e00 {
 struct Setting;
@@ -11154,6 +11617,7 @@ void __cdecl FUN_00cb0e00()
 }
 
 // @f3 0x00cb7870
+// Start-up code: registers the setting "fBarterHaggleBase".
 #include <stdlib.h>
 namespace f3m_00cb7870 {
 struct Setting;
@@ -11178,6 +11642,7 @@ void __cdecl FUN_00cb7870()
 }
 
 // @f3 0x00cb66d0
+// Start-up code: registers the setting "fMoveSwimRunBase".
 #include <stdlib.h>
 namespace f3m_00cb66d0 {
 struct Setting;
@@ -11202,6 +11667,7 @@ void __cdecl FUN_00cb66d0()
 }
 
 // @f3 0x00cb3800
+// Start-up code: registers the setting "fPhysicsDamage1Mass".
 #include <stdlib.h>
 namespace f3m_00cb3800 {
 struct Setting;
@@ -11226,6 +11692,7 @@ void __cdecl FUN_00cb3800()
 }
 
 // @f3 0x00ca6330
+// Start-up code: registers the setting "fDetectionLargeActorSizeMult".
 #include <stdlib.h>
 namespace f3m_00ca6330 {
 struct Setting;
@@ -11250,6 +11717,7 @@ void __cdecl FUN_00ca6330()
 }
 
 // @f3 0x00cbe8f0
+// Start-up code: registers the setting "fZKeyObjectDamping".
 #include <stdlib.h>
 namespace f3m_00cbe8f0 {
 struct Setting;
@@ -11274,6 +11742,7 @@ void __cdecl FUN_00cbe8f0()
 }
 
 // @f3 0x00ca4530
+// Start-up code: registers the setting "fDistanceExteriorReactCombat".
 #include <stdlib.h>
 namespace f3m_00ca4530 {
 struct Setting;
@@ -11298,6 +11767,7 @@ void __cdecl FUN_00ca4530()
 }
 
 // @f3 0x00cbf850
+// Start-up code: registers the setting "iLevelUpSkillPointsInterval".
 #include <stdlib.h>
 namespace f3m_00cbf850 {
 struct Setting;
@@ -11322,6 +11792,7 @@ void __cdecl FUN_00cbf850()
 }
 
 // @f3 0x00ca5c10
+// Start-up code: registers the setting "iSkillPointsTagSkillMult".
 #include <stdlib.h>
 namespace f3m_00ca5c10 {
 struct Setting;
@@ -11346,6 +11817,7 @@ void __cdecl FUN_00ca5c10()
 }
 
 // @f3 0x00ca28b0
+// Start-up code: registers the setting "fCrimeAlarmRespMult".
 #include <stdlib.h>
 namespace f3m_00ca28b0 {
 struct Setting;
@@ -11370,6 +11842,7 @@ void __cdecl FUN_00ca28b0()
 }
 
 // @f3 0x00cb5600
+// Start-up code: registers the setting "iCombatExplodePartChance".
 #include <stdlib.h>
 namespace f3m_00cb5600 {
 struct Setting;
@@ -11394,6 +11867,7 @@ void __cdecl FUN_00cb5600()
 }
 
 // @f3 0x00cb47c0
+// Start-up code: registers the setting "fCombatDamageBonusSneakingMult".
 #include <stdlib.h>
 namespace f3m_00cb47c0 {
 struct Setting;
@@ -11418,6 +11892,7 @@ void __cdecl FUN_00cb47c0()
 }
 
 // @f3 0x00cb2600
+// Start-up code: registers the setting "fDeathForceForceMin".
 #include <stdlib.h>
 namespace f3m_00cb2600 {
 struct Setting;
@@ -11442,6 +11917,7 @@ void __cdecl FUN_00cb2600()
 }
 
 // @f3 0x00ca5010
+// Start-up code: registers the setting "fPerceptionMult".
 #include <stdlib.h>
 namespace f3m_00ca5010 {
 struct Setting;
@@ -11466,6 +11942,7 @@ void __cdecl FUN_00ca5010()
 }
 
 // @f3 0x00cb1160
+// Start-up code: registers the setting "fVATSTargetFOVMultFar".
 #include <stdlib.h>
 namespace f3m_00cb1160 {
 struct Setting;
@@ -11490,6 +11967,7 @@ void __cdecl FUN_00cb1160()
 }
 
 // @f3 0x00cacd20
+// Start-up code: registers the setting "fObjectMotionBlur".
 #include <stdlib.h>
 namespace f3m_00cacd20 {
 struct Setting;
@@ -11514,6 +11992,7 @@ void __cdecl FUN_00cacd20()
 }
 
 // @f3 0x00cabc40
+// Start-up code: registers the setting "fAIPowerAttackNPCChance".
 #include <stdlib.h>
 namespace f3m_00cabc40 {
 struct Setting;
@@ -11538,6 +12017,7 @@ void __cdecl FUN_00cabc40()
 }
 
 // @f3 0x00cb0440
+// Start-up code: registers the setting "fGunSpreadCrouchMult".
 #include <stdlib.h>
 namespace f3m_00cb0440 {
 struct Setting;
@@ -11562,6 +12042,7 @@ void __cdecl FUN_00cb0440()
 }
 
 // @f3 0x00cbf4f0
+// Start-up code: registers the setting "fImpactShaderMaxDistance".
 #include <stdlib.h>
 namespace f3m_00cbf4f0 {
 struct Setting;
@@ -11586,6 +12067,7 @@ void __cdecl FUN_00cbf4f0()
 }
 
 // @f3 0x00cade60
+// Start-up code: registers the setting "fWeaponConditionRateOfFire7".
 #include <stdlib.h>
 namespace f3m_00cade60 {
 struct Setting;
@@ -11610,6 +12092,7 @@ void __cdecl FUN_00cade60()
 }
 
 // @f3 0x00cafae0
+// Start-up code: registers the setting "fFatigueBlockSkillBase".
 #include <stdlib.h>
 namespace f3m_00cafae0 {
 struct Setting;
@@ -11634,6 +12117,7 @@ void __cdecl FUN_00cafae0()
 }
 
 // @f3 0x00cab5e0
+// Start-up code: registers the setting "fCombatMusicGroupThreatRatioTimer".
 #include <stdlib.h>
 namespace f3m_00cab5e0 {
 struct Setting;
@@ -11658,6 +12142,7 @@ void __cdecl FUN_00cab5e0()
 }
 
 // @f3 0x00ca5c70
+// Start-up code: registers the setting "fKarmaModKillingEvilActor".
 #include <stdlib.h>
 namespace f3m_00ca5c70 {
 struct Setting;
@@ -11682,6 +12167,7 @@ void __cdecl FUN_00ca5c70()
 }
 
 // @f3 0x00cb2540
+// Start-up code: registers the setting "sImpactParticleConcreteDefault".
 #include <stdlib.h>
 namespace f3m_00cb2540 {
 struct Setting;
@@ -11706,6 +12192,7 @@ void __cdecl FUN_00cb2540()
 }
 
 // @f3 0x00cab460
+// Start-up code: registers the setting "fCombatMusicStopTime".
 #include <stdlib.h>
 namespace f3m_00cab460 {
 struct Setting;
@@ -11730,6 +12217,7 @@ void __cdecl FUN_00cab460()
 }
 
 // @f3 0x00cbc250
+// Start-up code: registers the setting "iLowLevelNPCMaxLevel".
 #include <stdlib.h>
 namespace f3m_00cbc250 {
 struct Setting;
@@ -11754,6 +12242,7 @@ void __cdecl FUN_00cbc250()
 }
 
 // @f3 0x00cba390
+// Start-up code: registers the setting "iPersuasionBribeScale".
 #include <stdlib.h>
 namespace f3m_00cba390 {
 struct Setting;
@@ -11778,6 +12267,7 @@ void __cdecl FUN_00cba390()
 }
 
 // @f3 0x00cbd990
+// Start-up code: registers the setting "iMerchantRespawnDay2".
 #include <stdlib.h>
 namespace f3m_00cbd990 {
 struct Setting;
@@ -11802,6 +12292,7 @@ void __cdecl FUN_00cbd990()
 }
 
 // @f3 0x00cb9370
+// Start-up code: registers the setting "fPersBullyWillp".
 #include <stdlib.h>
 namespace f3m_00cb9370 {
 struct Setting;
@@ -11826,6 +12317,7 @@ void __cdecl FUN_00cb9370()
 }
 
 // @f3 0x00cb9670
+// Start-up code: registers the setting "fPersBoastWillp".
 #include <stdlib.h>
 namespace f3m_00cb9670 {
 struct Setting;
@@ -11850,6 +12342,7 @@ void __cdecl FUN_00cb9670()
 }
 
 // @f3 0x00cbf610
+// Start-up code: registers the setting "fHealingRateSleepingBase".
 #include <stdlib.h>
 namespace f3m_00cbf610 {
 struct Setting;
@@ -11874,6 +12367,7 @@ void __cdecl FUN_00cbf610()
 }
 
 // @f3 0x00cb1dc0
+// Start-up code: registers the setting "fProjectileInventoryGrenadeFreakoutTime".
 #include <stdlib.h>
 namespace f3m_00cb1dc0 {
 struct Setting;
@@ -11898,6 +12392,7 @@ void __cdecl FUN_00cb1dc0()
 }
 
 // @f3 0x00cb22a0
+// Start-up code: registers the setting "fWeaponClutterKnockBipedScale".
 namespace f3m_00cb22a0 {
 
 struct Setting;
@@ -11922,6 +12417,7 @@ void __cdecl FUN_00cb22a0()
 }   // namespace f3m_00cb22a0
 
 // @f3 0x00cb83b0
+// Start-up code: registers the setting "iCrimeGoldStealHorse".
 #include <stdlib.h>
 namespace f3m_00cb83b0 {
 struct Setting;
@@ -11946,6 +12442,7 @@ void __cdecl FUN_00cb83b0()
 }
 
 // @f3 0x00cb2d80
+// Start-up code: registers the setting "iPerkLightArmorMasterMinSum".
 #include <stdlib.h>
 namespace f3m_00cb2d80 {
 struct Setting;
@@ -11970,6 +12467,7 @@ void __cdecl FUN_00cb2d80()
 }
 
 // @f3 0x00cb3440
+// Start-up code: registers the setting "fAIMagicTimer".
 #include <stdlib.h>
 namespace f3m_00cb3440 {
 struct Setting;
@@ -11994,6 +12492,7 @@ void __cdecl FUN_00cb3440()
 }
 
 // @f3 0x00ca3990
+// Start-up code: registers the setting "fFirstPersonZoomMinMult".
 #include <stdlib.h>
 namespace f3m_00ca3990 {
 struct Setting;
@@ -12018,6 +12517,7 @@ void __cdecl FUN_00ca3990()
 }
 
 // @f3 0x00cbdf30
+// Start-up code: registers the setting "fGameplayImpulseMultTrap".
 #include <stdlib.h>
 namespace f3m_00cbdf30 {
 struct Setting;
@@ -12042,6 +12542,7 @@ void __cdecl FUN_00cbdf30()
 }
 
 // @f3 0x00cabe80
+// Start-up code: registers the setting "fDamageSkillBase".
 #include <stdlib.h>
 namespace f3m_00cabe80 {
 struct Setting;
@@ -12066,6 +12567,7 @@ void __cdecl FUN_00cabe80()
 }
 
 // @f3 0x00ca78c0
+// Start-up code: registers the setting "fAIFleeSuccessTimeout".
 #include <stdlib.h>
 namespace f3m_00ca78c0 {
 struct Setting;
@@ -12090,6 +12592,7 @@ void __cdecl FUN_00ca78c0()
 }
 
 // @f3 0x00caefa0
+// Start-up code: registers the setting "fCombatMinEngageDistance".
 #include <stdlib.h>
 namespace f3m_00caefa0 {
 struct Setting;
@@ -12114,6 +12617,7 @@ void __cdecl FUN_00caefa0()
 }
 
 // @f3 0x00caeac0
+// Start-up code: registers the setting "fHandReachMult".
 namespace f3m_00caeac0 {
 
 struct Setting;
@@ -12138,6 +12642,7 @@ void __cdecl FUN_00caeac0()
 }   // namespace f3m_00caeac0
 
 // @f3 0x00ca95a0
+// Start-up code: registers the setting "fCombatLOSBufferTime".
 namespace f3m_00ca95a0 {
 
 struct Setting;
@@ -12162,6 +12667,7 @@ void __cdecl FUN_00ca95a0()
 }   // namespace f3m_00ca95a0
 
 // @f3 0x00caca80
+// Start-up code: registers the setting "fVATSDOFRange".
 #include <stdlib.h>
 namespace f3m_00caca80 {
 struct Setting;
@@ -12185,6 +12691,7 @@ void __cdecl FUN_00caca80()
 }
 
 // @f3 0x00ca8dc0
+// Start-up code: registers the setting "fMeleeMovementRestrictionsUpdateTime".
 namespace f3m_00ca8dc0 {
 
 struct Setting;
@@ -12209,6 +12716,7 @@ void __cdecl FUN_00ca8dc0()
 }   // namespace f3m_00ca8dc0
 
 // @f3 0x00ca3c90
+// Start-up code: registers the setting "iInventoryMenuIdleDelay".
 namespace f3m_00ca3c90 {
 
 struct Setting;
@@ -12233,6 +12741,7 @@ void __cdecl FUN_00ca3c90()
 }   // namespace f3m_00ca3c90
 
 // @f3 0x00cb0b00
+// Start-up code: registers the setting "fGunWobbleChaseDriftTime".
 #include <stdlib.h>
 namespace f3m_cb0b00 {
 struct Setting;
@@ -12257,6 +12766,7 @@ void __cdecl FUN_00cb0b00()
 }
 
 // @f3 0x00cb58a0
+// Start-up code: registers the setting "fVATSScreenPercentFactor".
 #include <stdlib.h>
 namespace f3m_00cb58a0 {
 struct Setting;
@@ -12280,6 +12790,7 @@ void __cdecl FUN_00cb58a0()
 }
 
 // @f3 0x00ca2d90
+// Start-up code: registers the setting "fAIBestHeadTrackDistance".
 #include <stdlib.h>
 namespace f3m_00ca2d90 {
 struct Setting;
@@ -12304,6 +12815,7 @@ void __cdecl FUN_00ca2d90()
 }
 
 // @f3 0x00ca7050
+// Start-up code: registers the setting "fAVDSkillPrimaryBonusMult".
 #include <stdlib.h>
 namespace f3m_00ca7050 {
 struct Setting;
@@ -12328,6 +12840,7 @@ void __cdecl FUN_00ca7050()
 }
 
 // @f3 0x00cbe290
+// Start-up code: registers the setting "fExplosionShudderIntensityX".
 namespace f3m_00cbe290 {
 
 struct Setting;
@@ -12352,6 +12865,7 @@ void __cdecl FUN_00cbe290()
 }   // namespace f3m_00cbe290
 
 // @f3 0x00ca7bc0
+// Start-up code: registers the setting "iCombatTargetPlayerSoftCap".
 namespace f3m_00ca7bc0 {
 
 struct Setting;
@@ -12376,6 +12890,7 @@ void __cdecl FUN_00ca7bc0()
 }   // namespace f3m_00ca7bc0
 
 // @f3 0x00cac1e0
+// Start-up code: registers the setting "fDamagePowerAttackBonus".
 namespace f3m_00cac1e0 {
 
 struct Setting;
@@ -12400,6 +12915,7 @@ void __cdecl FUN_00cac1e0()
 }   // namespace f3m_00cac1e0
 
 // @f3 0x00ca7b60
+// Start-up code: registers the setting "fPlayerTargetCombatDistance".
 namespace f3m_00ca7b60 {
 
 struct Setting;
@@ -12424,6 +12940,7 @@ void __cdecl FUN_00ca7b60()
 }   // namespace f3m_00ca7b60
 
 // @f3 0x00cb2c60
+// Start-up code: registers the setting "iPerkMarksmanParalyzeChance".
 namespace f3m_00cb2c60 {
 
 struct Setting;
@@ -12448,6 +12965,7 @@ void __cdecl FUN_00cb2c60()
 }   // namespace f3m_00cb2c60
 
 // @f3 0x00caf300
+// Start-up code: registers the setting "fCombatSpeakHitThreshold".
 namespace f3m_00caf300 {
 
 struct Setting;
@@ -12472,6 +12990,7 @@ void __cdecl FUN_00caf300()
 }   // namespace f3m_00caf300
 
 // @f3 0x00cbd1b0
+// Start-up code: registers the setting "iClassCharactergenClass".
 namespace f3m_00cbd1b0 {
 
 struct Setting;
@@ -12496,6 +13015,7 @@ void __cdecl FUN_00cbd1b0()
 }   // namespace f3m_00cbd1b0
 
 // @f3 0x00ca6090
+// Start-up code: registers the setting "fFollowStopZoneMinMult".
 namespace f3m_00ca6090 {
 struct Manager { virtual void v00(); virtual void Register(void* setting); };
 extern Manager* DAT_010701a8;
@@ -12521,6 +13041,7 @@ void __cdecl FUN_00ca6090()
 }   // namespace f3m_00ca6090
 
 // @f3 0x00cadda0
+// Start-up code: registers the setting "fWeaponConditionRateOfFire5".
 #include <stdlib.h>
 namespace f3m_00cadda0 {
 struct Setting;
@@ -12545,6 +13066,7 @@ void __cdecl FUN_00cadda0()
 }
 
 // @f3 0x00cb0260
+// Start-up code: registers the setting "fGunSpreadDriftBase".
 namespace f3m_00cb0260 {
 
 struct Setting;
@@ -12569,6 +13091,7 @@ void __cdecl FUN_00cb0260()
 }   // namespace f3m_00cb0260
 
 // @f3 0x00cb20c0
+// Start-up code: registers the setting "fEnemyHealthBarTimer".
 namespace f3m_00cb20c0 {
 
 struct Setting;
@@ -12593,6 +13116,7 @@ void __cdecl FUN_00cb20c0()
 }   // namespace f3m_00cb20c0
 
 // @f3 0x00cbae70
+// Start-up code: registers the setting "fPotionGoldValueMult".
 #include <stdlib.h>
 namespace f3m_00cbae70 {
 struct Setting;
@@ -12617,6 +13141,7 @@ void __cdecl FUN_00cbae70()
 }
 
 // @f3 0x00cb1fa0
+// Start-up code: registers the setting "fMinesBlinkMax".
 namespace f3m_00cb1fa0 {
 
 struct Setting;
@@ -12641,6 +13166,7 @@ void __cdecl FUN_00cb1fa0()
 }   // namespace f3m_00cb1fa0
 
 // @f3 0x00cb2f00
+// Start-up code: registers the setting "fCombatLineOfSightTimer".
 namespace f3m_00cb2f00 {
 
 
@@ -12660,6 +13186,7 @@ void __cdecl FUN_00cb2f00()
 }   // namespace f3m_00cb2f00
 
 // @f3 0x00cbfb50
+// Start-up code: registers the setting "fDiffMultHPByPCN".
 namespace f3m_00cbfb50 {
 
 struct Setting;
@@ -12684,6 +13211,7 @@ void __cdecl FUN_00cbfb50()
 }   // namespace f3m_00cbfb50
 
 // @f3 0x00ca3930
+// Start-up code: registers the setting "sFirstPersonSkeleton".
 extern Setting DAT_00f5ea24;
 namespace f3m_00ca3930 {
 void __cdecl FUN_00d8b4e0();
@@ -12696,6 +13224,7 @@ void __cdecl FUN_00ca3930()
 }   // namespace f3m_00ca3930
 
 // @f3 0x00cb4160
+// Start-up code: registers the setting "fBloodSplatterMaxOpacity".
 namespace f3m_00cb4160 {
 
 struct Setting;
@@ -12720,6 +13249,7 @@ void __cdecl FUN_00cb4160()
 }   // namespace f3m_00cb4160
 
 // @f3 0x00ca58b0
+// Start-up code: registers the setting "fSandboxDurationMultEating".
 namespace f3m_00ca58b0 {
 
 struct Setting;
@@ -12744,6 +13274,7 @@ void __cdecl FUN_00ca58b0()
 }   // namespace f3m_00ca58b0
 
 // @f3 0x00cb3200
+// Start-up code: registers the setting "fAICombatNoAreaEffectAllyDistance".
 namespace f3m_00cb3200 {
 
 struct Setting;
@@ -12768,6 +13299,7 @@ void __cdecl FUN_00cb3200()
 }   // namespace f3m_00cb3200
 
 // @f3 0x00caa200
+// Start-up code: registers the setting "fCombatFleeUseDoorRestrictTime".
 namespace f3m_00caa200 {
 
 struct Setting;
@@ -12792,6 +13324,7 @@ void __cdecl FUN_00caa200()
 }   // namespace f3m_00caa200
 
 // @f3 0x00cb64f0
+// Start-up code: registers the setting "fMoveSneakMult".
 namespace f3m_00cb64f0 {
 
 struct Setting;
@@ -12816,6 +13349,7 @@ void __cdecl FUN_00cb64f0()
 }   // namespace f3m_00cb64f0
 
 // @f3 0x00ca1a10
+// Start-up code: registers the setting "fIdleChatterCommentTimer".
 namespace f3m_00ca1a10 {
 
 struct Setting;
@@ -12840,6 +13374,7 @@ void __cdecl FUN_00ca1a10()
 }   // namespace f3m_00ca1a10
 
 // @f3 0x00cb86b0
+// Start-up code: registers the setting "iCrimeDaysInPrisonMod".
 namespace f3m_00cb86b0 {
 
 struct Setting;
@@ -12864,6 +13399,7 @@ void __cdecl FUN_00cb86b0()
 }   // namespace f3m_00cb86b0
 
 // @f3 0x00ca7920
+// Start-up code: registers the setting "fAIDodgeFavorLeftRightMult".
 namespace f3m_00ca7920 {
 
 struct Setting;
@@ -12888,6 +13424,7 @@ void __cdecl FUN_00ca7920()
 }   // namespace f3m_00ca7920
 
 // @f3 0x00cbb050
+// Start-up code: registers the setting "iPCStartSpellSkillLevel".
 #include <stdlib.h>
 namespace f3m_00cbb050 {
 struct Setting;
@@ -12912,6 +13449,7 @@ void __cdecl FUN_00cbb050()
 }
 
 // @f3 0x00ca9120
+// Start-up code: registers the setting "fCombatPathingLookAheadDelta".
 namespace f3m_00ca9120 {
 
 struct Setting;
@@ -12936,6 +13474,7 @@ void __cdecl FUN_00ca9120()
 }   // namespace f3m_00ca9120
 
 // @f3 0x00cb6910
+// Start-up code: registers the setting "fJumpFallHeightMult".
 #include <stdlib.h>
 namespace f3m_00cb6910 {
 struct Setting;
@@ -12960,6 +13499,7 @@ void __cdecl FUN_00cb6910()
 }
 
 // @f3 0x00cb8230
+// Start-up code: registers the setting "iCrimeGoldMurder".
 namespace f3m_00cb8230 {
 
 struct Setting;
@@ -12984,6 +13524,7 @@ void __cdecl FUN_00cb8230()
 }   // namespace f3m_00cb8230
 
 // @f3 0x00ca60f0
+// Start-up code: registers the setting "fFollowWalkZoneMult".
 #include <stdlib.h>
 namespace f3m_00ca60f0 {
 struct Setting;
@@ -13008,6 +13549,7 @@ void __cdecl FUN_00ca60f0()
 }
 
 // @f3 0x00cb89b0
+// Start-up code: registers the setting "fTorchLightLevelMorning".
 namespace f3m_00cb89b0 {
 
 struct Setting;
@@ -13032,6 +13574,7 @@ void __cdecl FUN_00cb89b0()
 }   // namespace f3m_00cb89b0
 
 // @f3 0x00ca2bb0
+// Start-up code: registers the setting "fAIEscortHysteresisWidth".
 #include <stdlib.h>
 namespace f3m_00ca2bb0 {
 struct Setting;
@@ -13056,6 +13599,7 @@ void __cdecl FUN_00ca2bb0()
 }
 
 // @f3 0x00ca50d0
+// Start-up code: registers the setting "fAmbushOverRideRadiusforPlayerDetection".
 namespace f3m_00ca50d0 {
 
 struct Setting;
@@ -13080,6 +13624,7 @@ void __cdecl FUN_00ca50d0()
 }   // namespace f3m_00ca50d0
 
 // @f3 0x00ca4b30
+// Start-up code: registers the setting "fCheckDeadBodyTimer".
 namespace f3m_00ca4b30 {
 struct Manager { virtual void v00(); virtual void Register(void* setting); };
 extern Manager* DAT_010701a8;
@@ -13105,6 +13650,7 @@ void __cdecl FUN_00ca4b30()
 }   // namespace f3m_00ca4b30
 
 // @f3 0x00cba8d0
+// Start-up code: registers the setting "fRechargeGoldMult".
 #include <stdlib.h>
 namespace f3m_00cba8d0 {
 struct Setting;
@@ -13128,6 +13674,7 @@ void __cdecl FUN_00cba8d0()
 }
 
 // @f3 0x00cb7090
+// Start-up code: registers the setting "fPerkJumpFatigueExpertMult".
 namespace f3m_00cb7090 {
 
 struct Setting;
@@ -13152,6 +13699,7 @@ void __cdecl FUN_00cb7090()
 }   // namespace f3m_00cb7090
 
 // @f3 0x00cb5120
+// Start-up code: registers the setting "fKnockdownBaseHealthThreshold".
 #include <stdlib.h>
 namespace f3m_00cb5120 {
 struct Setting;
@@ -13176,6 +13724,7 @@ void __cdecl FUN_00cb5120()
 }
 
 // @f3 0x00cb5c00
+// Start-up code: registers the setting "fVATSGrenadeChanceMult".
 namespace f3m_00cb5c00 {
 
 struct Setting;
@@ -13200,6 +13749,7 @@ void __cdecl FUN_00cb5c00()
 }   // namespace f3m_00cb5c00
 
 // @f3 0x00ca92a0
+// Start-up code: registers the setting "fCombatGroupFleeingTargetLostRemoveDistanceTime".
 namespace f3m_00ca92a0 {
 
 struct Setting;
@@ -13224,6 +13774,7 @@ void __cdecl FUN_00ca92a0()
 }   // namespace f3m_00ca92a0
 
 // @f3 0x00cbc6d0
+// Start-up code: registers the setting "fRumbleHitBlockedTime".
 namespace f3m_00cbc6d0 {
 
 struct Setting;
@@ -13248,6 +13799,7 @@ void __cdecl FUN_00cbc6d0()
 }   // namespace f3m_00cbc6d0
 
 // @f3 0x00cb5a20
+// Start-up code: registers the setting "fVATSMeleeArmConditionBase".
 namespace f3m_00cb5a20 {
 
 struct Setting;
@@ -13272,6 +13824,7 @@ void __cdecl FUN_00cb5a20()
 }   // namespace f3m_00cb5a20
 
 // @f3 0x00ca75c0
+// Start-up code: registers the setting "fAIMeleeHandMult".
 namespace f3m_00ca75c0 {
 
 struct Setting;
@@ -13296,6 +13849,7 @@ void __cdecl FUN_00ca75c0()
 }   // namespace f3m_00ca75c0
 
 // @f3 0x00ca4e90
+// Start-up code: registers the setting "iGuardWarnings".
 namespace f3m_00ca4e90 {
 
 struct Setting;
@@ -13320,6 +13874,7 @@ void __cdecl FUN_00ca4e90()
 }   // namespace f3m_00ca4e90
 
 // @f3 0x00ca21f0
+// Start-up code: registers the setting "fPickSpring1".
 namespace f3m_00ca21f0 {
 
 struct Setting;
@@ -13344,6 +13899,7 @@ void __cdecl FUN_00ca21f0()
 }   // namespace f3m_00ca21f0
 
 // @f3 0x00cbd0f0
+// Start-up code: registers the setting "iClassSpellsword".
 namespace f3m_00cbd0f0 {
 
 struct Setting;
@@ -13368,6 +13924,7 @@ void __cdecl FUN_00cbd0f0()
 }   // namespace f3m_00cbd0f0
 
 // @f3 0x00cb35c0
+// Start-up code: registers the setting "fCombatVulnerabilityMod".
 namespace f3m_00cb35c0 {
 
 struct Setting;
@@ -13392,6 +13949,7 @@ void __cdecl FUN_00cb35c0()
 }   // namespace f3m_00cb35c0
 
 // @f3 0x00cbc490
+// Start-up code: registers the setting "fRumblePainTime".
 namespace f3m_00cbc490 {
 
 struct Setting;
@@ -13416,6 +13974,7 @@ void __cdecl FUN_00cbc490()
 }   // namespace f3m_00cbc490
 
 // @f3 0x00ca5190
+// Start-up code: registers the setting "fSandBoxExtraDialogueRange".
 namespace f3m_00ca5190 {
 
 struct Setting;
@@ -13440,6 +13999,7 @@ void __cdecl FUN_00ca5190()
 }   // namespace f3m_00ca5190
 
 // @f3 0x00cb9850
+// Start-up code: registers the setting "iPersuasionAngleMin".
 namespace f3m_00cb9850 {
 
 struct Setting;
@@ -13464,6 +14024,7 @@ void __cdecl FUN_00cb9850()
 }   // namespace f3m_00cb9850
 
 // @f3 0x00cbc670
+// Start-up code: registers the setting "fRumbleBlockStrength".
 namespace f3m_00cbc670 {
 
 struct Setting;
@@ -13488,6 +14049,7 @@ void __cdecl FUN_00cbc670()
 }   // namespace f3m_00cbc670
 
 // @f3 0x00cafa80
+// Start-up code: registers the setting "fFatigueBlockMult".
 #include <stdlib.h>
 
 namespace f3m_00cafa80 {
@@ -13527,6 +14089,7 @@ void __cdecl FUN_00cafa80()
 }
 
 // @f3 0x00cba930
+// Start-up code: registers the setting "fPotionMortPestleMult".
 extern Manager* DAT_010701a8;
 extern Setting DAT_00f6194c;
 namespace f3m_00cba930 {
@@ -13547,6 +14110,7 @@ void __cdecl FUN_00cba930()
 }   // namespace f3m_00cba930
 
 // @f3 0x00cb0f20
+// Start-up code: registers the setting "fArrowBowTimerBase".
 #include <stdlib.h>
 
 namespace f3m_00cb0f20 {
@@ -13586,6 +14150,7 @@ void __cdecl FUN_00cb0f20()
 }
 
 // @f3 0x00cb7330
+// Start-up code: registers the setting "fFatigueReturnMult".
 #include <stdlib.h>
 
 namespace f3m_00cb7330 {
@@ -13625,6 +14190,7 @@ void __cdecl FUN_00cb7330()
 }
 
 // @f3 0x00cba9f0
+// Start-up code: registers the setting "fPotionT1RetMagMult".
 #include <stdlib.h>
 
 namespace f3m_00cba9f0 {
@@ -13664,6 +14230,7 @@ void __cdecl FUN_00cba9f0()
 }
 
 // @f3 0x00ca9de0
+// Start-up code: registers the setting "fCombatFleeMinAllyDistance".
 #include <stdlib.h>
 
 namespace f3m_00ca9de0 {
@@ -13703,6 +14270,7 @@ void __cdecl FUN_00ca9de0()
 }
 
 // @f3 0x00cb4220
+// Start-up code: registers the setting "fBloodSplatterMaxOpacity2".
 #include <stdlib.h>
 
 namespace f3m_00cb4220 {
@@ -13742,6 +14310,7 @@ void __cdecl FUN_00cb4220()
 }
 
 // @f3 0x00cbf0d0
+// Start-up code: registers the setting "fCameraShakeDistFadeDelta".
 #include <stdlib.h>
 
 namespace f3m_00cbf0d0 {
@@ -13781,6 +14350,7 @@ void __cdecl FUN_00cbf0d0()
 }
 
 // @f3 0x00caa260
+// Start-up code: registers the setting "fCombatFleeInitialDoorRestrictChance".
 #include <stdlib.h>
 
 namespace f3m_00caa260 {
@@ -13820,6 +14390,7 @@ void __cdecl FUN_00caa260()
 }
 
 // @f3 0x00cb9d30
+// Start-up code: registers the setting "fBribeMult".
 #include <stdlib.h>
 
 namespace f3m_00cb9d30 {
@@ -13859,6 +14430,7 @@ void __cdecl FUN_00cb9d30()
 }
 
 // @f3 0x00caf240
+// Start-up code: registers the setting "fCombatSpeakTauntChance".
 #include <stdlib.h>
 
 namespace f3m_00caf240 {
@@ -13898,6 +14470,7 @@ void __cdecl FUN_00caf240()
 }
 
 // @f3 0x00ca7ce0
+// Start-up code: registers the setting "fCombatSplashDamageMaxSpeed".
 #include <stdlib.h>
 
 namespace f3m_00ca7ce0 {
@@ -13937,6 +14510,7 @@ void __cdecl FUN_00ca7ce0()
 }
 
 // @f3 0x00cb6c10
+// Start-up code: registers the setting "fJumpMoveBase".
 #include <stdlib.h>
 
 namespace f3m_00cb6c10 {
@@ -13976,6 +14550,7 @@ void __cdecl FUN_00cb6c10()
 }
 
 // @f3 0x00ca9840
+// Start-up code: registers the setting "fCombatTeammateFollowRadiusMult".
 #include <stdlib.h>
 
 namespace f3m_00ca9840 {
@@ -14015,6 +14590,7 @@ void __cdecl FUN_00ca9840()
 }
 
 // @f3 0x00cb94f0
+// Start-up code: registers the setting "fPersBoastEner".
 #include <stdlib.h>
 
 namespace f3m_00cb94f0 {
@@ -14054,6 +14630,7 @@ void __cdecl FUN_00cb94f0()
 }
 
 // @f3 0x00cacf60
+// Start-up code: registers the setting "fVATSCameraMaxTime".
 #include <stdlib.h>
 
 namespace f3m_00cacf60 {
@@ -14093,6 +14670,7 @@ void __cdecl FUN_00cacf60()
 }
 
 // @f3 0x00ca68d0
+// Start-up code: registers the setting "fAVDHealRateEndurance9Bonus".
 #include <stdlib.h>
 
 namespace f3m_00ca68d0 {
@@ -14132,6 +14710,7 @@ void __cdecl FUN_00ca68d0()
 }
 
 // @f3 0x00cbcbb0
+// Start-up code: registers the setting "iClassBard".
 #include <stdlib.h>
 
 namespace f3m_00cbcbb0 {
@@ -14171,6 +14750,7 @@ void __cdecl FUN_00cbcbb0()
 }
 
 // @f3 0x00ca86a0
+// Start-up code: registers the setting "fCoverEvaluationLastSeenExpireTime".
 #include <stdlib.h>
 
 namespace f3m_00ca86a0 {
@@ -14210,6 +14790,7 @@ void __cdecl FUN_00ca86a0()
 }
 
 // @f3 0x00ca83a0
+// Start-up code: registers the setting "fPickupWeaponRangedDistanceMax".
 #include <stdlib.h>
 
 namespace f3m_00ca83a0 {
@@ -14249,6 +14830,7 @@ void __cdecl FUN_00ca83a0()
 }
 
 // @f3 0x00cbb8f0
+// Start-up code: registers the setting "fSplashSoundLight".
 #include <stdlib.h>
 
 namespace f3m_00cbb8f0 {
@@ -14288,6 +14870,7 @@ void __cdecl FUN_00cbb8f0()
 }
 
 // @f3 0x00cbfeb0
+// Start-up code: registers the setting "fSpeechChallengeMultiplier".
 #include <stdlib.h>
 
 namespace f3m_00cbfeb0 {
@@ -14327,6 +14910,7 @@ void __cdecl FUN_00cbfeb0()
 }
 
 // @f3 0x00cb2480
+// Start-up code: registers the setting "sBloodParticleMeleeDefault".
 #include <stdlib.h>
 
 namespace f3m_00cb2480 {
@@ -14366,6 +14950,7 @@ void __cdecl FUN_00cb2480()
 }
 
 // @f3 0x00cbb6b0
+// Start-up code: registers the setting "fSubmergedMaxWaterDistance".
 #include <stdlib.h>
 
 namespace f3m_00cbb6b0 {
@@ -14405,6 +14990,7 @@ void __cdecl FUN_00cbb6b0()
 }
 
 // @f3 0x00cbb3b0
+// Start-up code: registers the setting "fBuoyancyOrganic".
 #include <stdlib.h>
 
 namespace f3m_00cbb3b0 {
@@ -14444,6 +15030,7 @@ void __cdecl FUN_00cbb3b0()
 }
 
 // @f3 0x00ca7fe0
+// Start-up code: registers the setting "fExplosiveProjectileBlockedResetTime".
 #include <stdlib.h>
 
 namespace f3m_00ca7fe0 {
@@ -14483,6 +15070,7 @@ void __cdecl FUN_00ca7fe0()
 }
 
 // @f3 0x00cac240
+// Start-up code: registers the setting "fDamagePowerAttackStandBonus".
 #include <stdlib.h>
 
 namespace f3m_00cac240 {
@@ -14522,6 +15110,7 @@ void __cdecl FUN_00cac240()
 }
 
 // @f3 0x00ca9960
+// Start-up code: registers the setting "fCombatGuardRadiusMult".
 #include <stdlib.h>
 
 namespace f3m_00ca9960 {
@@ -14561,6 +15150,7 @@ void __cdecl FUN_00ca9960()
 }
 
 // @f3 0x00cb0020
+// Start-up code: registers the setting "fGunSpreadArmBase".
 #include <stdlib.h>
 
 namespace f3m_00cb0020 {
@@ -14600,6 +15190,7 @@ void __cdecl FUN_00cb0020()
 }
 
 // @f3 0x00cbb650
+// Start-up code: registers the setting "fSubmergedLODDistance".
 #include <stdlib.h>
 
 namespace f3m_00cbb650 {
@@ -14639,6 +15230,7 @@ void __cdecl FUN_00cbb650()
 }
 
 // @f3 0x00ca3bd0
+// Start-up code: registers the setting "fChase3rdPersonVanityXYMult".
 #include <stdlib.h>
 
 namespace f3m_00ca3bd0 {
@@ -14678,6 +15270,7 @@ void __cdecl FUN_00ca3bd0()
 }
 
 // @f3 0x00cb3620
+// Start-up code: registers the setting "fCombatRelativeDamageMod".
 #include <stdlib.h>
 
 namespace f3m_00cb3620 {
@@ -14717,6 +15310,7 @@ void __cdecl FUN_00cb3620()
 }
 
 // @f3 0x00cb7150
+// Start-up code: registers the setting "iHorseTurnDegreesRampUpPerSecond".
 #include <stdlib.h>
 
 namespace f3m_00cb7150 {
@@ -14756,6 +15350,7 @@ void __cdecl FUN_00cb7150()
 }
 
 // @f3 0x00cb1ac0
+// Start-up code: registers the setting "fProjectileKnockMinMass".
 #include <stdlib.h>
 
 namespace f3m_00cb1ac0 {
@@ -14795,6 +15390,7 @@ void __cdecl FUN_00cb1ac0()
 }
 
 // @f3 0x00ca26d0
+// Start-up code: registers the setting "fLockPickBreakMult".
 #include <stdlib.h>
 
 namespace f3m_00ca26d0 {
@@ -14834,6 +15430,7 @@ void __cdecl FUN_00ca26d0()
 }
 
 // @f3 0x00cac060
+// Start-up code: registers the setting "fDamageMeleeWeapCondMult".
 #include <stdlib.h>
 
 namespace f3m_00cac060 {
@@ -14873,6 +15470,7 @@ void __cdecl FUN_00cac060()
 }
 
 // @f3 0x00cbcfd0
+// Start-up code: registers the setting "iClassSorcerer".
 #include <stdlib.h>
 
 namespace f3m_00cbcfd0 {
@@ -14912,6 +15510,7 @@ void __cdecl FUN_00cbcfd0()
 }
 
 // @f3 0x00cb51e0
+// Start-up code: registers the setting "fPerkSneakAttackMeleeNoviceMult".
 #include <stdlib.h>
 
 namespace f3m_00cb51e0 {
@@ -14951,6 +15550,7 @@ void __cdecl FUN_00cb51e0()
 }
 
 // @f3 0x00cb3a40
+// Start-up code: registers the setting "fPhysicsDamageSpeedBase".
 #include <stdlib.h>
 
 namespace f3m_00cb3a40 {
@@ -14990,6 +15590,7 @@ void __cdecl FUN_00cb3a40()
 }
 
 // @f3 0x00ca5cd0
+// Start-up code: registers the setting "fKarmaModMurderingNonEvilNPC".
 #include <stdlib.h>
 
 namespace f3m_00ca5cd0 {
@@ -15029,6 +15630,7 @@ void __cdecl FUN_00ca5cd0()
 }
 
 // @f3 0x00cac600
+// Start-up code: registers the setting "fAutoAimMaxDegreesMelee".
 #include <stdlib.h>
 
 namespace f3m_00cac600 {
@@ -15068,6 +15670,7 @@ void __cdecl FUN_00cac600()
 }
 
 // @f3 0x00cb0b60
+// Start-up code: registers the setting "fGrenadeAgeMax".
 #include <stdlib.h>
 
 namespace f3m_00cb0b60 {
@@ -15107,6 +15710,7 @@ void __cdecl FUN_00cb0b60()
 }
 
 // @f3 0x00cb7210
+// Start-up code: registers the setting "fFallLegDamageMult".
 #include <stdlib.h>
 
 namespace f3m_00cb7210 {
@@ -15146,6 +15750,7 @@ void __cdecl FUN_00cb7210()
 }
 
 // @f3 0x00ca2970
+// Start-up code: registers the setting "iNumberActorsInCombatPlayer".
 #include <stdlib.h>
 
 namespace f3m_00ca2970 {
@@ -15184,6 +15789,7 @@ void __cdecl FUN_00ca2970()
 }
 
 // @f3 0x00cb1640
+// Start-up code: registers the setting "fVATSMoveCameraLimbPercent".
 #include <stdlib.h>
 
 namespace f3m_00cb1640 {
@@ -15222,6 +15828,7 @@ void __cdecl FUN_00cb1640()
 }
 
 // @f3 0x00cae220
+// Start-up code: registers the setting "fWeaponConditionReloadJam7".
 #include <stdlib.h>
 
 namespace f3m_00cae220 {
@@ -15260,6 +15867,7 @@ void __cdecl FUN_00cae220()
 }
 
 // @f3 0x00cbacf0
+// Start-up code: registers the setting "fPotionT2AleDurMult".
 #include <stdlib.h>
 
 namespace f3m_00cbacf0 {
@@ -15298,6 +15906,7 @@ void __cdecl FUN_00cbacf0()
 }
 
 // @f3 0x00cae640
+// Start-up code: registers the setting "fWeaponConditionSpread7".
 #include <stdlib.h>
 
 namespace f3m_00cae640 {
@@ -15336,6 +15945,7 @@ void __cdecl FUN_00cae640()
 }
 
 // @f3 0x00cb95b0
+// Start-up code: registers the setting "fPersBoastStre".
 #include <stdlib.h>
 
 namespace f3m_00cb95b0 {
@@ -15374,6 +15984,7 @@ void __cdecl FUN_00cb95b0()
 }
 
 // @f3 0x00caafe0
+// Start-up code: registers the setting "fCombatDetectionDialogueIdleMinElapsedTime".
 #include <stdlib.h>
 
 namespace f3m_00caafe0 {
@@ -15412,6 +16023,7 @@ void __cdecl FUN_00caafe0()
 }
 
 // @f3 0x00ca6c30
+// Start-up code: registers the setting "fAVDSkillEnergyWeaponsBase".
 #include <stdlib.h>
 
 namespace f3m_00ca6c30 {
@@ -15450,6 +16062,7 @@ void __cdecl FUN_00ca6c30()
 }
 
 // @f3 0x00cb2420
+// Start-up code: registers the setting "sBloodTextureDefault".
 #include <stdlib.h>
 
 namespace f3m_00cb2420 {
@@ -15488,6 +16101,7 @@ void __cdecl FUN_00cb2420()
 }
 
 // @f3 0x00cafd20
+// Start-up code: registers the setting "fFleeDistanceInterior".
 #include <stdlib.h>
 
 namespace f3m_00cafd20 {
@@ -15526,6 +16140,7 @@ void __cdecl FUN_00cafd20()
 }
 
 // @f3 0x00cbfe50
+// Start-up code: registers the setting "fSpeechAutoSuccessThreshold".
 #include <stdlib.h>
 
 namespace f3m_00cbfe50 {
@@ -15564,6 +16179,7 @@ void __cdecl FUN_00cbfe50()
 }
 
 // @f3 0x00cbd3f0
+// Start-up code: registers the setting "fPlayerDropDistance".
 #include <stdlib.h>
 
 namespace f3m_00cbd3f0 {
@@ -15602,6 +16218,7 @@ void __cdecl FUN_00cbd3f0()
 }
 
 // @f3 0x00cab340
+// Start-up code: registers the setting "fCombatThreatAvoidCost".
 #include <stdlib.h>
 
 namespace f3m_00cab340 {
@@ -15640,6 +16257,7 @@ void __cdecl FUN_00cab340()
 }
 
 // @f3 0x00cb7cf0
+// Start-up code: registers the setting "iLevelUp01Mult".
 #include <stdlib.h>
 
 namespace f3m_00cb7cf0 {
@@ -15678,6 +16296,7 @@ void __cdecl FUN_00cb7cf0()
 }
 
 // @f3 0x00cb5c60
+// Start-up code: registers the setting "fVATSGrenadeRangeMult".
 #include <stdlib.h>
 
 namespace f3m_00cb5c60 {
@@ -15716,6 +16335,7 @@ void __cdecl FUN_00cb5c60()
 }
 
 // @f3 0x00ca7800
+// Start-up code: registers the setting "fAIFleeConfMult".
 #include <stdlib.h>
 
 namespace f3m_00ca7800 {
@@ -15754,6 +16374,7 @@ void __cdecl FUN_00ca7800()
 }
 
 // @f3 0x00cb5720
+// Start-up code: registers the setting "fVATSRangeSpreadMax".
 #include <stdlib.h>
 
 namespace f3m_00cb5720 {
@@ -15792,6 +16413,7 @@ void __cdecl FUN_00cb5720()
 }
 
 // @f3 0x00cb69d0
+// Start-up code: registers the setting "fJumpFallSkillBase".
 #include <stdlib.h>
 
 namespace f3m_00cb69d0 {
@@ -15830,6 +16452,7 @@ void __cdecl FUN_00cb69d0()
 }
 
 // @f3 0x00cb8bf0
+// Start-up code: registers the setting "fPersAdmireEner".
 #include <stdlib.h>
 
 namespace f3m_00cb8bf0 {
@@ -15868,6 +16491,7 @@ void __cdecl FUN_00cb8bf0()
 }
 
 // @f3 0x00ca2850
+// Start-up code: registers the setting "iCrimeAlarmRecDistance".
 #include <stdlib.h>
 
 namespace f3m_00ca2850 {
@@ -15906,6 +16530,7 @@ void __cdecl FUN_00ca2850()
 }
 
 // @f3 0x00cb3380
+// Start-up code: registers the setting "iAICombatRestoreMagickaPercentage".
 #include <stdlib.h>
 
 namespace f3m_00cb3380 {
@@ -15944,6 +16569,7 @@ void __cdecl FUN_00cb3380()
 }
 
 // @f3 0x00cb5ba0
+// Start-up code: registers the setting "fVATSDestructibleMult".
 #include <stdlib.h>
 
 namespace f3m_00cb5ba0 {
@@ -15982,6 +16608,7 @@ void __cdecl FUN_00cb5ba0()
 }
 
 // @f3 0x00cb8350
+// Start-up code: registers the setting "iCrimeGoldTresspass".
 #include <stdlib.h>
 
 namespace f3m_00cb8350 {
@@ -16020,6 +16647,7 @@ void __cdecl FUN_00cb8350()
 }
 
 // @f3 0x00cb1a00
+// Start-up code: registers the setting "fProjectileKnockMultBiped".
 #include <stdlib.h>
 
 namespace f3m_00cb1a00 {
@@ -16058,6 +16686,7 @@ void __cdecl FUN_00cb1a00()
 }
 
 // @f3 0x00cb0ec0
+// Start-up code: registers the setting "fArrowGravityMin".
 #include <stdlib.h>
 
 namespace f3m_00cb0ec0 {
@@ -16096,6 +16725,7 @@ void __cdecl FUN_00cb0ec0()
 }
 
 // @f3 0x00cb8950
+// Start-up code: registers the setting "iTrainingSkills".
 #include <stdlib.h>
 
 namespace f3m_00cb8950 {
@@ -16134,6 +16764,7 @@ void __cdecl FUN_00cb8950()
 }
 
 // @f3 0x00cb3ce0
+// Start-up code: registers the setting "iMessCrippledLimbExplodeBonus".
 #include <stdlib.h>
 
 namespace f3m_00cb3ce0 {
@@ -16172,6 +16803,7 @@ void __cdecl FUN_00cb3ce0()
 }
 
 // @f3 0x00caffc0
+// Start-up code: registers the setting "fGunSpreadSkillMult".
 #include <stdlib.h>
 
 namespace f3m_00caffc0 {
@@ -16210,6 +16842,7 @@ void __cdecl FUN_00caffc0()
 }
 
 // @f3 0x00cb3740
+// Start-up code: registers the setting "fCheckPositionFallDistance".
 #include <stdlib.h>
 
 namespace f3m_00cb3740 {
@@ -16248,6 +16881,7 @@ void __cdecl FUN_00cb3740()
 }
 
 // @f3 0x00cbd270
+// Start-up code: registers the setting "fEssentialHealthPercentReGain".
 #include <stdlib.h>
 
 namespace f3m_00cbd270 {
@@ -16286,6 +16920,7 @@ void __cdecl FUN_00cbd270()
 }
 
 // @f3 0x00cbeb90
+// Start-up code: registers the setting "fZKeyMaxContactDistance".
 #include <stdlib.h>
 
 namespace f3m_00cbeb90 {
@@ -16324,6 +16959,7 @@ void __cdecl FUN_00cbeb90()
 }
 
 // @f3 0x00ca3e70
+// Start-up code: registers the setting "iActorTurnDegree".
 #include <stdlib.h>
 
 namespace f3m_00ca3e70 {
@@ -16362,6 +16998,7 @@ void __cdecl FUN_00ca3e70()
 }
 
 // @f3 0x00cb3da0
+// Start-up code: registers the setting "iMessTorsoExplodeChance".
 #include <stdlib.h>
 
 namespace f3m_00cb3da0 {
@@ -16400,6 +17037,7 @@ void __cdecl FUN_00cb3da0()
 }
 
 // @f3 0x00cbaa50
+// Start-up code: registers the setting "fPotionT1RetDurMult".
 #include <stdlib.h>
 
 namespace f3m_00cbaa50 {
@@ -16438,6 +17076,7 @@ void __cdecl FUN_00cbaa50()
 }
 
 // @f3 0x00caef40
+// Start-up code: registers the setting "fBlockScoreNoShieldMult".
 #include <stdlib.h>
 
 namespace f3m_00caef40 {
@@ -16476,6 +17115,7 @@ void __cdecl FUN_00caef40()
 }
 
 // @f3 0x00caa740
+// Start-up code: registers the setting "iCombatSearchMaxSearchDoorFailure".
 #include <stdlib.h>
 
 namespace f3m_00caa740 {
@@ -16514,6 +17154,7 @@ void __cdecl FUN_00caa740()
 }
 
 // @f3 0x00cbb230
+// Start-up code: registers the setting "fBuoyancyDirt".
 #include <stdlib.h>
 
 namespace f3m_00cbb230 {
@@ -16552,6 +17193,7 @@ void __cdecl FUN_00cbb230()
 }
 
 // @f3 0x00cb4460
+// Start-up code: registers the setting "sBloodSplatterAlpha01OPTFilename".
 #include <stdlib.h>
 
 namespace f3m_00cb4460 {
@@ -16590,6 +17232,7 @@ void __cdecl FUN_00cb4460()
 }
 
 // @f3 0x00cb90d0
+// Start-up code: registers the setting "fPersJokePers".
 #include <stdlib.h>
 
 namespace f3m_00cb90d0 {
@@ -16628,6 +17271,7 @@ void __cdecl FUN_00cb90d0()
 }
 
 // @f3 0x00cbd630
+// Start-up code: registers the setting "fRemoveExcessDeadTime".
 #include <stdlib.h>
 
 namespace f3m_00cbd630 {
@@ -16666,6 +17310,7 @@ void __cdecl FUN_00cbd630()
 }
 
 // @f3 0x00ca3f90
+// Start-up code: registers the setting "fOverShoulderStartBlendDist".
 #include <stdlib.h>
 
 namespace f3m_00ca3f90 {
@@ -16704,6 +17349,7 @@ void __cdecl FUN_00ca3f90()
 }
 
 // @f3 0x00ca4a70
+// Start-up code: registers the setting "fSpellCastingDetectionHitActorMod".
 #include <stdlib.h>
 
 namespace f3m_00ca4a70 {
@@ -16742,6 +17388,7 @@ void __cdecl FUN_00ca4a70()
 }
 
 // @f3 0x00cb5780
+// Start-up code: registers the setting "fVATSHitChanceMult".
 #include <stdlib.h>
 
 namespace f3m_00cb5780 {
@@ -16780,6 +17427,7 @@ void __cdecl FUN_00cb5780()
 }
 
 // @f3 0x00cb2360
+// Start-up code: registers the setting "sDismemberParticleDefault".
 #include <stdlib.h>
 
 namespace f3m_00cb2360 {
@@ -16818,6 +17466,7 @@ void __cdecl FUN_00cb2360()
 }
 
 // @f3 0x00cbbd70
+// Start-up code: registers the setting "fDifficultyMinValue".
 #include <stdlib.h>
 
 namespace f3m_00cbbd70 {
@@ -16856,6 +17505,7 @@ void __cdecl FUN_00cbbd70()
 }
 
 // @f3 0x00cad6e0
+// Start-up code: registers the setting "fVATSCriticalChanceBonus".
 #include <stdlib.h>
 
 namespace f3m_00cad6e0 {
@@ -16894,6 +17544,7 @@ void __cdecl FUN_00cad6e0()
 }
 
 // @f3 0x00ca80a0
+// Start-up code: registers the setting "fCombatDisarmedFindBetterWeaponTime".
 #include <stdlib.h>
 
 namespace f3m_00ca80a0 {
@@ -16932,6 +17583,7 @@ void __cdecl FUN_00ca80a0()
 }
 
 // @f3 0x00ca6810
+// Start-up code: registers the setting "fAVDHealRateEndurance7Bonus".
 #include <stdlib.h>
 
 namespace f3m_00ca6810 {
@@ -16970,6 +17622,7 @@ void __cdecl FUN_00ca6810()
 }
 
 // @f3 0x00cad9e0
+// Start-up code: registers the setting "fWeaponConditionJam5".
 #include <stdlib.h>
 
 namespace f3m_00cad9e0 {
@@ -17008,6 +17661,7 @@ void __cdecl FUN_00cad9e0()
 }
 
 // @f3 0x00caeb80
+// Start-up code: registers the setting "iArmorDamageGreavesChance".
 #include <stdlib.h>
 
 namespace f3m_00caeb80 {
@@ -17046,6 +17700,7 @@ void __cdecl FUN_00caeb80()
 }
 
 // @f3 0x00cbd870
+// Start-up code: registers the setting "fActorAnimZAdjust".
 #include <stdlib.h>
 
 namespace f3m_00cbd870 {
@@ -17084,6 +17739,7 @@ void __cdecl FUN_00cbd870()
 }
 
 // @f3 0x00cb2720
+// Start-up code: registers the setting "fDeathForceDamageMax".
 #include <stdlib.h>
 
 namespace f3m_00cb2720 {
@@ -17122,6 +17778,7 @@ void __cdecl FUN_00cb2720()
 }
 
 // @f3 0x00caa380
+// Start-up code: registers the setting "fCombatSearchAreaUpdateTime".
 #include <stdlib.h>
 
 namespace f3m_00caa380 {
@@ -17160,6 +17817,7 @@ void __cdecl FUN_00caa380()
 }
 
 // @f3 0x00cad3e0
+// Start-up code: registers the setting "fVATSMeleeReachMult".
 #include <stdlib.h>
 
 namespace f3m_00cad3e0 {
@@ -17198,6 +17856,7 @@ void __cdecl FUN_00cad3e0()
 }
 
 // @f3 0x00ca8a00
+// Start-up code: registers the setting "fMovementNearTargetAvoidRadius".
 #include <stdlib.h>
 
 namespace f3m_00ca8a00 {
@@ -17236,6 +17895,7 @@ void __cdecl FUN_00ca8a00()
 }
 
 // @f3 0x00ca3750
+// Start-up code: registers the setting "fVanityModeXBoxXMult".
 #include <stdlib.h>
 
 namespace f3m_00ca3750 {
@@ -17274,6 +17934,7 @@ void __cdecl FUN_00ca3750()
 }
 
 // @f3 0x00cbd030
+// Start-up code: registers the setting "iClassBattlemage".
 #include <stdlib.h>
 
 namespace f3m_00cbd030 {
@@ -17312,6 +17973,7 @@ void __cdecl FUN_00cbd030()
 }
 
 // @f3 0x00cb2b40
+// Start-up code: registers the setting "iPerkBlockDisarmChance".
 #include <stdlib.h>
 
 namespace f3m_00cb2b40 {
@@ -17350,6 +18012,7 @@ void __cdecl FUN_00cb2b40()
 }
 
 // @f3 0x00caaa40
+// Start-up code: registers the setting "fCombatSearchCheckInvestigateInitialTime".
 #include <stdlib.h>
 
 namespace f3m_00caaa40 {
@@ -17388,6 +18051,7 @@ void __cdecl FUN_00caaa40()
 }
 
 // @f3 0x00cbb2f0
+// Start-up code: registers the setting "fBuoyancyGrass".
 #include <stdlib.h>
 
 namespace f3m_00cbb2f0 {
@@ -17426,6 +18090,7 @@ void __cdecl FUN_00cbb2f0()
 }
 
 // @f3 0x00caa800
+// Start-up code: registers the setting "fCombatSearchCheckDestinationMaxDistance".
 #include <stdlib.h>
 
 namespace f3m_00caa800 {
@@ -17464,6 +18129,7 @@ void __cdecl FUN_00caa800()
 }
 
 // @f3 0x00cb12e0
+// Start-up code: registers the setting "fVATSTargetRotateMult".
 #include <stdlib.h>
 
 namespace f3m_00cb12e0 {
@@ -17502,6 +18168,7 @@ void __cdecl FUN_00cb12e0()
 }
 
 // @f3 0x00cb05c0
+// Start-up code: registers the setting "fGunSpreadRunMult".
 #include <stdlib.h>
 
 namespace f3m_00cb05c0 {
@@ -17540,6 +18207,7 @@ void __cdecl FUN_00cb05c0()
 }
 
 // @f3 0x00cbd4b0
+// Start-up code: registers the setting "fObjectHitWeaponReach".
 #include <stdlib.h>
 
 namespace f3m_00cbd4b0 {
@@ -17578,6 +18246,7 @@ void __cdecl FUN_00cbd4b0()
 }
 
 // @f3 0x00cb1220
+// Start-up code: registers the setting "fVATSTargetFOVMinDist".
 #include <stdlib.h>
 
 namespace f3m_00cb1220 {
@@ -17616,6 +18285,7 @@ void __cdecl FUN_00cb1220()
 }
 
 // @f3 0x00cb6310
+// Start-up code: registers the setting "fMoveEncumEffectNoWea".
 #include <stdlib.h>
 
 namespace f3m_00cb6310 {
@@ -17654,6 +18324,7 @@ void __cdecl FUN_00cb6310()
 }
 
 // @f3 0x00cb26c0
+// Start-up code: registers the setting "fDeathForceDamageMin".
 #include <stdlib.h>
 
 namespace f3m_00cb26c0 {
@@ -17692,6 +18363,7 @@ void __cdecl FUN_00cb26c0()
 }
 
 // @f3 0x00cb7e70
+// Start-up code: registers the setting "iLevelUp05Mult".
 #include <stdlib.h>
 
 namespace f3m_00cb7e70 {
@@ -17730,6 +18402,7 @@ void __cdecl FUN_00cb7e70()
 }
 
 // @f3 0x00caa3e0
+// Start-up code: registers the setting "fCombatSearchSightRadius".
 #include <stdlib.h>
 
 namespace f3m_00caa3e0 {
@@ -17768,6 +18441,7 @@ void __cdecl FUN_00caa3e0()
 }
 
 // @f3 0x00ca13b0
+// Start-up code: registers the setting "iAllyHitNonCombatAllowed".
 #include <stdlib.h>
 
 namespace f3m_00ca13b0 {
@@ -17806,6 +18480,7 @@ void __cdecl FUN_00ca13b0()
 }
 
 // @f3 0x00cb8590
+// Start-up code: registers the setting "fCrimeDispPickpocket".
 #include <stdlib.h>
 
 namespace f3m_00cb8590 {
@@ -17844,6 +18519,7 @@ void __cdecl FUN_00cb8590()
 }
 
 // @f3 0x00cb0500
+// Start-up code: registers the setting "fGunSpreadWalkMult".
 #include <stdlib.h>
 
 namespace f3m_00cb0500 {
@@ -17882,6 +18558,7 @@ void __cdecl FUN_00cb0500()
 }
 
 // @f3 0x00ca4b90
+// Start-up code: registers the setting "fAIIdleAnimationDistance".
 #include <stdlib.h>
 
 namespace f3m_00ca4b90 {
@@ -17920,6 +18597,7 @@ void __cdecl FUN_00ca4b90()
 }
 
 // @f3 0x00cb34a0
+// Start-up code: registers the setting "iAICombatMinDetection".
 #include <stdlib.h>
 
 namespace f3m_00cb34a0 {
@@ -17958,6 +18636,7 @@ void __cdecl FUN_00cb34a0()
 }
 
 // @f3 0x00caa4a0
+// Start-up code: registers the setting "fCombatSearchExteriorMediumRadius".
 #include <stdlib.h>
 
 namespace f3m_00caa4a0 {
@@ -17996,6 +18675,7 @@ void __cdecl FUN_00caa4a0()
 }
 
 // @f3 0x00cb8830
+// Start-up code: registers the setting "fPCBaseMagickaMult".
 #include <stdlib.h>
 
 namespace f3m_00cb8830 {
@@ -18034,6 +18714,7 @@ void __cdecl FUN_00cb8830()
 }
 
 // @f3 0x00cbcdf0
+// Start-up code: registers the setting "iClassScout".
 #include <stdlib.h>
 
 namespace f3m_00cbcdf0 {
@@ -18072,6 +18753,7 @@ void __cdecl FUN_00cbcdf0()
 }
 
 // @f3 0x00cb96d0
+// Start-up code: registers the setting "fPersBoastPers".
 #include <stdlib.h>
 
 namespace f3m_00cb96d0 {
@@ -18110,6 +18792,7 @@ void __cdecl FUN_00cb96d0()
 }
 
 // @f3 0x00cbf5b0
+// Start-up code: registers the setting "fImpactShaderMaxMagnitude".
 #include <stdlib.h>
 
 namespace f3m_00cbf5b0 {
@@ -18148,6 +18831,7 @@ void __cdecl FUN_00cbf5b0()
 }
 
 // @f3 0x00cab760
+// Start-up code: registers the setting "fCombatMusicPlayerCombatStrengthCap".
 #include <stdlib.h>
 
 namespace f3m_00cab760 {
@@ -18186,6 +18870,7 @@ void __cdecl FUN_00cab760()
 }
 
 // @f3 0x00ca82e0
+// Start-up code: registers the setting "fPickupWeaponMeleeDistanceMax".
 #include <stdlib.h>
 
 namespace f3m_00ca82e0 {
@@ -18224,6 +18909,7 @@ void __cdecl FUN_00ca82e0()
 }
 
 // @f3 0x00cbc7f0
+// Start-up code: registers the setting "fRumbleHitStrength".
 #include <stdlib.h>
 
 namespace f3m_00cbc7f0 {
@@ -18262,6 +18948,7 @@ void __cdecl FUN_00cbc7f0()
 }
 
 // @f3 0x00cace40
+// Start-up code: registers the setting "fVATSShotBurstTime".
 #include <stdlib.h>
 
 namespace f3m_00cace40 {
@@ -18300,6 +18987,7 @@ void __cdecl FUN_00cace40()
 }
 
 // @f3 0x00cbdd50
+// Start-up code: registers the setting "fExplosionLOSBufferDistance".
 #include <stdlib.h>
 
 namespace f3m_00cbdd50 {
@@ -18338,6 +19026,7 @@ void __cdecl FUN_00cbdd50()
 }
 
 // @f3 0x00cac360
+// Start-up code: registers the setting "fDamagePowerAttackForwardBonus".
 #include <stdlib.h>
 
 namespace f3m_00cac360 {
@@ -18376,6 +19065,7 @@ void __cdecl FUN_00cac360()
 }
 
 // @f3 0x00ca6510
+// Start-up code: registers the setting "fAVDNPCHealthEnduranceOffset".
 #include <stdlib.h>
 
 namespace f3m_00ca6510 {
@@ -18414,6 +19104,7 @@ void __cdecl FUN_00ca6510()
 }
 
 // @f3 0x00cb24e0
+// Start-up code: registers the setting "sImpactParticleMetalDefault".
 #include <stdlib.h>
 
 namespace f3m_00cb24e0 {
@@ -18452,6 +19143,7 @@ void __cdecl FUN_00cb24e0()
 }
 
 // @f3 0x00ca2910
+// Start-up code: registers the setting "iNumberGuardsCrimeResponse".
 #include <stdlib.h>
 
 namespace f3m_00ca2910 {
@@ -18490,6 +19182,7 @@ void __cdecl FUN_00ca2910()
 }
 
 // @f3 0x00cad4a0
+// Start-up code: registers the setting "fVATSStrangerOdds".
 #include <stdlib.h>
 
 namespace f3m_00cad4a0 {
@@ -18528,6 +19221,7 @@ void __cdecl FUN_00cad4a0()
 }
 
 // @f3 0x00ca6e70
+// Start-up code: registers the setting "fAVDSkillScienceBase".
 #include <stdlib.h>
 
 namespace f3m_00ca6e70 {
@@ -18566,6 +19260,7 @@ void __cdecl FUN_00ca6e70()
 }
 
 // @f3 0x00cb2e40
+// Start-up code: registers the setting "fCreatureDefaultTurningSpeed".
 #include <stdlib.h>
 
 namespace f3m_00cb2e40 {
@@ -18604,6 +19299,7 @@ void __cdecl FUN_00cb2e40()
 }
 
 // @f3 0x00cbd9f0
+// Start-up code: registers the setting "fExplosionForceKnockdownMinimum".
 #include <stdlib.h>
 
 namespace f3m_00cbd9f0 {
@@ -18642,6 +19338,7 @@ void __cdecl FUN_00cbd9f0()
 }
 
 // @f3 0x00cbc430
+// Start-up code: registers the setting "fPainDelay".
 #include <stdlib.h>
 
 namespace f3m_00cbc430 {
@@ -18680,6 +19377,7 @@ void __cdecl FUN_00cbc430()
 }
 
 // @f3 0x00cbfa30
+// Start-up code: registers the setting "fDiffMultHPToPCVH".
 #include <stdlib.h>
 
 namespace f3m_00cbfa30 {
@@ -18718,6 +19416,7 @@ void __cdecl FUN_00cbfa30()
 }
 
 // @f3 0x00ca1bf0
+// Start-up code: registers the setting "fSneakAmbushNonTargetMod".
 #include <stdlib.h>
 
 namespace f3m_00ca1bf0 {
@@ -18756,6 +19455,7 @@ void __cdecl FUN_00ca1bf0()
 }
 
 // @f3 0x00cb6610
+// Start-up code: registers the setting "fMoveSwimWalkBase".
 #include <stdlib.h>
 
 namespace f3m_00cb6610 {
@@ -18794,6 +19494,7 @@ void __cdecl FUN_00cb6610()
 }
 
 // @f3 0x00cb88f0
+// Start-up code: registers the setting "fPCBaseHealthMult".
 #include <stdlib.h>
 
 namespace f3m_00cb88f0 {
@@ -18832,6 +19533,7 @@ void __cdecl FUN_00cb88f0()
 }
 
 // @f3 0x00cb5360
+// Start-up code: registers the setting "fPerkSneakAttackMeleeJourneymanMult".
 #include <stdlib.h>
 
 namespace f3m_00cb5360 {
@@ -18870,6 +19572,7 @@ void __cdecl FUN_00cb5360()
 }
 
 // @f3 0x00cb5300
+// Start-up code: registers the setting "fPerkSneakAttackMarksmanApprenticeMult".
 #include <stdlib.h>
 
 namespace f3m_00cb5300 {
@@ -18908,6 +19611,7 @@ void __cdecl FUN_00cb5300()
 }
 
 // @f3 0x00ca7d40
+// Start-up code: registers the setting "iAvoidHurtingNonTargetsResponsibility".
 #include <stdlib.h>
 
 namespace f3m_00ca7d40 {
@@ -18946,6 +19650,7 @@ void __cdecl FUN_00ca7d40()
 }
 
 // @f3 0x00ca10b0
+// Start-up code: registers the setting "fAiAcquirePickMult".
 #include <stdlib.h>
 
 namespace f3m_00ca10b0 {
@@ -18984,6 +19689,7 @@ void __cdecl FUN_00ca10b0()
 }
 
 // @f3 0x00cb9df0
+// Start-up code: registers the setting "fDemandMult".
 extern Setting DAT_00f617e4;
 namespace f3m_00cb9df0 {
 
@@ -18998,6 +19704,7 @@ void __cdecl FUN_00cb9df0()
 }   // namespace f3m_00cb9df0
 
 // @f3 0x00caa440
+// Start-up code: registers the setting "fCombatSearchExteriorMinRadius".
 #include <stdlib.h>
 
 namespace f3m_00caa440 {
@@ -19036,6 +19743,7 @@ void __cdecl FUN_00caa440()
 }
 
 // @f3 0x00ca2130
+// Start-up code: registers the setting "fPickNumBase".
 #include <stdlib.h>
 
 namespace f3m_00ca2130 {
@@ -19074,6 +19782,7 @@ void __cdecl FUN_00ca2130()
 }
 
 // @f3 0x00cb5d80
+// Start-up code: registers the setting "fVATSRangeSpreadUncertainty".
 #include <stdlib.h>
 
 namespace f3m_00cb5d80 {
@@ -19112,6 +19821,7 @@ void __cdecl FUN_00cb5d80()
 }
 
 // @f3 0x00cb33e0
+// Start-up code: registers the setting "iAICombatRestoreFatiguePercentage".
 #include <stdlib.h>
 
 namespace f3m_00cb33e0 {
@@ -19150,6 +19860,7 @@ void __cdecl FUN_00cb33e0()
 }
 
 // @f3 0x00ca34b0
+// Start-up code: registers the setting "fVanityModeWheelMin".
 #include <stdlib.h>
 
 namespace f3m_00ca34b0 {
@@ -19188,6 +19899,7 @@ void __cdecl FUN_00ca34b0()
 }
 
 // @f3 0x00cbe770
+// Start-up code: registers the setting "iXPRewardDiscoverSecretArea".
 #include <stdlib.h>
 
 namespace f3m_00cbe770 {
@@ -19226,6 +19938,7 @@ void __cdecl FUN_00cbe770()
 }
 
 // @f3 0x00ca6db0
+// Start-up code: registers the setting "fAVDSkillMeleeWeaponsBase".
 #include <stdlib.h>
 
 namespace f3m_00ca6db0 {
@@ -19264,6 +19977,7 @@ void __cdecl FUN_00ca6db0()
 }
 
 // @f3 0x00cb3260
+// Start-up code: registers the setting "fAICombatTargetUnreachablePriorityMult".
 #include <stdlib.h>
 
 namespace f3m_00cb3260 {
@@ -19302,6 +20016,7 @@ void __cdecl FUN_00cb3260()
 }
 
 // @f3 0x00cbc070
+// Start-up code: registers the setting "fClothingArmorScale".
 #include <stdlib.h>
 
 namespace f3m_00cbc070 {
@@ -19340,6 +20055,7 @@ void __cdecl FUN_00cbc070()
 }
 
 // @f3 0x00cb6d90
+// Start-up code: registers the setting "fPerkHeavyArmorSinkGravityMult".
 #include <stdlib.h>
 
 namespace f3m_00cb6d90 {
@@ -19378,6 +20094,7 @@ void __cdecl FUN_00cb6d90()
 }
 
 // @f3 0x00cbdc90
+// Start-up code: registers the setting "fExplosionSplashRadius".
 #include <stdlib.h>
 
 namespace f3m_00cbdc90 {
@@ -19416,6 +20133,7 @@ void __cdecl FUN_00cbdc90()
 }
 
 // @f3 0x00ca4350
+// Start-up code: registers the setting "fMountedMaxLookingDown".
 #include <stdlib.h>
 
 namespace f3m_00ca4350 {
@@ -19454,6 +20172,7 @@ void __cdecl FUN_00ca4350()
 }
 
 // @f3 0x00cb0980
+// Start-up code: registers the setting "fDebrisFadeTime".
 #include <stdlib.h>
 
 namespace f3m_00cb0980 {
@@ -19492,6 +20211,7 @@ void __cdecl FUN_00cb0980()
 }
 
 // @f3 0x00cabe20
+// Start-up code: registers the setting "fDamageWeaponMult".
 #include <stdlib.h>
 
 namespace f3m_00cabe20 {
@@ -19530,6 +20250,7 @@ void __cdecl FUN_00cabe20()
 }
 
 // @f3 0x00cb2180
+// Start-up code: registers the setting "fWeaponClutterKnockMult".
 #include <stdlib.h>
 
 namespace f3m_00cb2180 {
@@ -19568,6 +20289,7 @@ void __cdecl FUN_00cb2180()
 }
 
 // @f3 0x00cbf910
+// Start-up code: registers the setting "fDiffMultHPToPCE".
 #include <stdlib.h>
 
 namespace f3m_00cbf910 {
@@ -19606,6 +20328,7 @@ void __cdecl FUN_00cbf910()
 }
 
 // @f3 0x00cbc910
+// Start-up code: registers the setting "iClassAcrobat".
 #include <stdlib.h>
 
 namespace f3m_00cbc910 {
@@ -19644,6 +20367,7 @@ void __cdecl FUN_00cbc910()
 }
 
 // @f3 0x00cb31a0
+// Start-up code: registers the setting "iAICombatMaxAllySummonCount".
 #include <stdlib.h>
 
 namespace f3m_00cb31a0 {
@@ -19682,6 +20406,7 @@ void __cdecl FUN_00cb31a0()
 }
 
 // @f3 0x00cb78d0
+// Start-up code: registers the setting "fBarterHaggleMax".
 #include <stdlib.h>
 
 namespace f3m_00cb78d0 {
@@ -19720,6 +20445,7 @@ void __cdecl FUN_00cb78d0()
 }
 
 // @f3 0x00caf4e0
+// Start-up code: registers the setting "fKnockdownAgilBase".
 #include <stdlib.h>
 
 namespace f3m_00caf4e0 {
@@ -19758,6 +20484,7 @@ void __cdecl FUN_00caf4e0()
 }
 
 // @f3 0x00caa920
+// Start-up code: registers the setting "fCombatSearchCheckDestinationTime".
 #include <stdlib.h>
 
 namespace f3m_00caa920 {
@@ -19796,6 +20523,7 @@ void __cdecl FUN_00caa920()
 }
 
 // @f3 0x00caf540
+// Start-up code: registers the setting "fKnockdownAgilMult".
 #include <stdlib.h>
 
 namespace f3m_00caf540 {
@@ -19834,6 +20562,7 @@ void __cdecl FUN_00caf540()
 }
 
 // @f3 0x00cb62b0
+// Start-up code: registers the setting "fMoveEncumEffect".
 #include <stdlib.h>
 
 namespace f3m_00cb62b0 {
@@ -19872,6 +20601,7 @@ void __cdecl FUN_00cb62b0()
 }
 
 // @f3 0x00cbc970
+// Start-up code: registers the setting "iClassAgent".
 #include <stdlib.h>
 
 namespace f3m_00cbc970 {
@@ -19910,6 +20640,7 @@ void __cdecl FUN_00cbc970()
 }
 
 // @f3 0x00ca5d90
+// Start-up code: registers the setting "fKarmaModStealing".
 #include <stdlib.h>
 
 namespace f3m_00ca5d90 {
@@ -19948,6 +20679,7 @@ void __cdecl FUN_00ca5d90()
 }
 
 // @f3 0x00cbc790
+// Start-up code: registers the setting "fRumbleHitTime".
 #include <stdlib.h>
 
 namespace f3m_00cbc790 {
@@ -19986,6 +20718,7 @@ void __cdecl FUN_00cbc790()
 }
 
 // @f3 0x00cb1a60
+// Start-up code: registers the setting "fProjectileKnockMultTrap".
 #include <stdlib.h>
 
 namespace f3m_00cb1a60 {
@@ -20024,6 +20757,7 @@ void __cdecl FUN_00cb1a60()
 }
 
 // @f3 0x00ca5af0
+// Start-up code: registers the setting "fSandboxEnergyMultWandering".
 #include <stdlib.h>
 
 namespace f3m_00ca5af0 {
@@ -20062,6 +20796,7 @@ void __cdecl FUN_00ca5af0()
 }
 
 // @f3 0x00ca6e10
+// Start-up code: registers the setting "fAVDSkillRepairBase".
 #include <stdlib.h>
 
 namespace f3m_00ca6e10 {
@@ -20100,6 +20835,7 @@ void __cdecl FUN_00ca6e10()
 }
 
 // @f3 0x00ca7ec0
+// Start-up code: registers the setting "fDangerousObjectExplosionRadius".
 #include <stdlib.h>
 
 namespace f3m_00ca7ec0 {
@@ -20138,6 +20874,7 @@ void __cdecl FUN_00ca7ec0()
 }
 
 // @f3 0x00cad200
+// Start-up code: registers the setting "fVATSCamTransRBStart".
 #include <stdlib.h>
 
 namespace f3m_00cad200 {
@@ -20176,6 +20913,7 @@ void __cdecl FUN_00cad200()
 }
 
 // @f3 0x00ca4470
+// Start-up code: registers the setting "iMediumResponsiblityLevel".
 #include <stdlib.h>
 
 namespace f3m_00ca4470 {
@@ -20214,6 +20952,7 @@ void __cdecl FUN_00ca4470()
 }
 
 // @f3 0x00cb2a20
+// Start-up code: registers the setting "fAICombatUnreachableTargetPriorityMult".
 #include <stdlib.h>
 
 namespace f3m_00cb2a20 {
@@ -20252,6 +20991,7 @@ void __cdecl FUN_00cb2a20()
 }
 
 // @f3 0x00ca77a0
+// Start-up code: registers the setting "fAIFleeConfBase".
 #include <stdlib.h>
 
 namespace f3m_00ca77a0 {
@@ -20290,6 +21030,7 @@ void __cdecl FUN_00ca77a0()
 }
 
 // @f3 0x00cb0380
+// Start-up code: registers the setting "fGunSpreadIronSightsMult".
 #include <stdlib.h>
 
 namespace f3m_00cb0380 {
@@ -20328,6 +21069,7 @@ void __cdecl FUN_00cb0380()
 }
 
 // @f3 0x00cabbe0
+// Start-up code: registers the setting "fAIPowerAttackCreatureChance".
 #include <stdlib.h>
 
 namespace f3m_00cabbe0 {
@@ -20366,6 +21108,7 @@ void __cdecl FUN_00cabbe0()
 }
 
 // @f3 0x00ca9780
+// Start-up code: registers the setting "fCombatFollowRadiusMin".
 #include <stdlib.h>
 
 namespace f3m_00ca9780 {
@@ -20404,6 +21147,7 @@ void __cdecl FUN_00ca9780()
 }
 
 // @f3 0x00cb9610
+// Start-up code: registers the setting "fPersBoastIntel".
 #include <stdlib.h>
 
 namespace f3m_00cb9610 {
@@ -20442,6 +21186,7 @@ void __cdecl FUN_00cb9610()
 }
 
 // @f3 0x00cb4ee0
+// Start-up code: registers the setting "fDamageToWeaponMeleeMult".
 #include <stdlib.h>
 
 namespace f3m_00cb4ee0 {
@@ -20480,6 +21225,7 @@ void __cdecl FUN_00cb4ee0()
 }
 
 // @f3 0x00ca8940
+// Start-up code: registers the setting "fMovementTargetAvoidRadius".
 #include <stdlib.h>
 
 namespace f3m_00ca8940 {
@@ -20518,6 +21264,7 @@ void __cdecl FUN_00ca8940()
 }
 
 // @f3 0x00cb9c10
+// Start-up code: registers the setting "fSpeechCraftBase".
 #include <stdlib.h>
 
 namespace f3m_00cb9c10 {
@@ -20556,6 +21303,7 @@ void __cdecl FUN_00cb9c10()
 }
 
 // @f3 0x00cb55a0
+// Start-up code: registers the setting "iCombatDismemberPartChance".
 #include <stdlib.h>
 
 namespace f3m_00cb55a0 {
@@ -20594,6 +21342,7 @@ void __cdecl FUN_00cb55a0()
 }
 
 // @f3 0x00cbb0b0
+// Start-up code: registers the setting "fBuoyancyStone".
 #include <stdlib.h>
 
 namespace f3m_00cbb0b0 {
@@ -20632,6 +21381,7 @@ void __cdecl FUN_00cbb0b0()
 }
 
 // @f3 0x00ca4710
+// Start-up code: registers the setting "iCurrentTargetBonus".
 #include <stdlib.h>
 
 namespace f3m_00ca4710 {
@@ -20670,6 +21420,7 @@ void __cdecl FUN_00ca4710()
 }
 
 // @f3 0x00cb9970
+// Start-up code: registers the setting "iPersuasionDemandGold".
 #include <stdlib.h>
 
 namespace f3m_00cb9970 {
@@ -20708,6 +21459,7 @@ void __cdecl FUN_00cb9970()
 }
 
 // @f3 0x00cb44c0
+// Start-up code: registers the setting "sBloodSplatterColor01OPTFilename".
 #include <stdlib.h>
 
 namespace f3m_00cb44c0 {
@@ -20746,6 +21498,7 @@ void __cdecl FUN_00cb44c0()
 }
 
 // @f3 0x00cba990
+// Start-up code: registers the setting "fPotionT1MagMult".
 #include <stdlib.h>
 
 namespace f3m_00cba990 {
@@ -20784,6 +21537,7 @@ void __cdecl FUN_00cba990()
 }
 
 // @f3 0x00cafc60
+// Start-up code: registers the setting "fMarksmanFatigueBurnPerShot".
 #include <stdlib.h>
 
 namespace f3m_00cafc60 {
@@ -20822,6 +21576,7 @@ void __cdecl FUN_00cafc60()
 }
 
 // @f3 0x00cb4820
+// Start-up code: registers the setting "fCombatDamageBonusMeleeSneakingMult".
 #include <stdlib.h>
 
 namespace f3m_00cb4820 {
@@ -20860,6 +21615,7 @@ void __cdecl FUN_00cb4820()
 }
 
 // @f3 0x00ca57f0
+// Start-up code: registers the setting "fSandboxDurationMultFurniture".
 #include <stdlib.h>
 
 namespace f3m_00ca57f0 {
@@ -20898,6 +21654,7 @@ void __cdecl FUN_00ca57f0()
 }
 
 // @f3 0x00ca35d0
+// Start-up code: registers the setting "fVanityModeForceDefault".
 #include <stdlib.h>
 
 namespace f3m_00ca35d0 {
@@ -20936,6 +21693,7 @@ void __cdecl FUN_00ca35d0()
 }
 
 // @f3 0x00cbb290
+// Start-up code: registers the setting "fBuoyancyGlass".
 #include <stdlib.h>
 
 namespace f3m_00cbb290 {
@@ -20974,6 +21732,7 @@ void __cdecl FUN_00cbb290()
 }
 
 // @f3 0x00cb4880
+// Start-up code: registers the setting "fMinimumFatigue".
 #include <stdlib.h>
 
 namespace f3m_00cb4880 {
@@ -21012,6 +21771,7 @@ void __cdecl FUN_00cb4880()
 }
 
 // @f3 0x00ca71d0
+// Start-up code: registers the setting "fAVDRadResistEnduranceMult".
 #include <stdlib.h>
 
 namespace f3m_00ca71d0 {
@@ -21050,6 +21810,7 @@ void __cdecl FUN_00ca71d0()
 }
 
 // @f3 0x00cb7690
+// Start-up code: registers the setting "fItemConditionValueMult".
 #include <stdlib.h>
 
 namespace f3m_00cb7690 {
@@ -21088,6 +21849,7 @@ void __cdecl FUN_00cb7690()
 }
 
 // @f3 0x00cb1d60
+// Start-up code: registers the setting "fProjectileInventoryGrenadeTimer".
 #include <stdlib.h>
 
 namespace f3m_00cb1d60 {
@@ -21126,6 +21888,7 @@ void __cdecl FUN_00cb1d60()
 }
 
 // @f3 0x00cb8470
+// Start-up code: registers the setting "fCrimeDispAttack".
 #include <stdlib.h>
 
 namespace f3m_00cb8470 {
@@ -21164,6 +21927,7 @@ void __cdecl FUN_00cb8470()
 }
 
 // @f3 0x00ca3390
+// Start-up code: registers the setting "fVanityModeDelay".
 #include <stdlib.h>
 
 namespace f3m_00ca3390 {
@@ -21202,6 +21966,7 @@ void __cdecl FUN_00ca3390()
 }
 
 // @f3 0x00cb4c40
+// Start-up code: registers the setting "fUnarmedNPCDPSMult".
 #include <stdlib.h>
 
 namespace f3m_00cb4c40 {
@@ -21240,6 +22005,7 @@ void __cdecl FUN_00cb4c40()
 }
 
 // @f3 0x00cb6130
+// Start-up code: registers the setting "fActorWeaponDesirabilitySkillMult".
 #include <stdlib.h>
 
 namespace f3m_00cb6130 {
@@ -21278,6 +22044,7 @@ void __cdecl FUN_00cb6130()
 }
 
 // @f3 0x00ca84c0
+// Start-up code: registers the setting "fPickupWeaponRangedMeleeDPSRatioThreshold".
 #include <stdlib.h>
 
 namespace f3m_00ca84c0 {
@@ -21316,6 +22083,7 @@ void __cdecl FUN_00ca84c0()
 }
 
 // @f3 0x00cbf130
+// Start-up code: registers the setting "fCameraShakeExplosionDistMult".
 #include <stdlib.h>
 
 namespace f3m_00cbf130 {
@@ -21354,6 +22122,7 @@ void __cdecl FUN_00cbf130()
 }
 
 // @f3 0x00cb2900
+// Start-up code: registers the setting "iAINPCRacePowerChance".
 #include <stdlib.h>
 
 namespace f3m_00cb2900 {
@@ -21392,6 +22161,7 @@ void __cdecl FUN_00cb2900()
 }
 
 // @f3 0x00cb54e0
+// Start-up code: registers the setting "fPerkSneakAttackMeleeMasterMult".
 #include <stdlib.h>
 
 namespace f3m_00cb54e0 {
@@ -21430,6 +22200,7 @@ void __cdecl FUN_00cb54e0()
 }
 
 // @f3 0x00cb7f90
+// Start-up code: registers the setting "iLevelUp08Mult".
 #include <stdlib.h>
 
 namespace f3m_00cb7f90 {
@@ -21468,6 +22239,7 @@ void __cdecl FUN_00cb7f90()
 }
 
 // @f3 0x00cba510
+// Start-up code: registers the setting "iPersuasionDemandRefuse".
 #include <stdlib.h>
 
 namespace f3m_00cba510 {
@@ -21506,6 +22278,7 @@ void __cdecl FUN_00cba510()
 }
 
 // @f3 0x00cb82f0
+// Start-up code: registers the setting "iCrimeGoldPickpocket".
 #include <stdlib.h>
 
 namespace f3m_00cb82f0 {
@@ -21544,6 +22317,7 @@ void __cdecl FUN_00cb82f0()
 }
 
 // @f3 0x00cb2a80
+// Start-up code: registers the setting "fAICombatNoTargetLOSPriorityMult".
 #include <stdlib.h>
 
 namespace f3m_00cb2a80 {
@@ -21582,6 +22356,7 @@ void __cdecl FUN_00cb2a80()
 }
 
 // @f3 0x00cb2060
+// Start-up code: registers the setting "fMinesBlinkFast".
 #include <stdlib.h>
 
 namespace f3m_00cb2060 {
@@ -21620,6 +22395,7 @@ void __cdecl FUN_00cb2060()
 }
 
 // @f3 0x00ca3270
+// Start-up code: registers the setting "fAIAwareofPlayerTimer".
 #include <stdlib.h>
 
 namespace f3m_00ca3270 {
@@ -21658,6 +22434,7 @@ void __cdecl FUN_00ca3270()
 }
 
 // @f3 0x00ca6150
+// Start-up code: registers the setting "fFollowMatchSpeedZoneWidth".
 #include <stdlib.h>
 
 namespace f3m_00ca6150 {
@@ -21696,6 +22473,7 @@ void __cdecl FUN_00ca6150()
 }
 
 // @f3 0x00caa8c0
+// Start-up code: registers the setting "fCombatSearchCheckDestinationMinDistance".
 #include <stdlib.h>
 
 namespace f3m_00caa8c0 {
@@ -21734,6 +22512,7 @@ void __cdecl FUN_00caa8c0()
 }
 
 // @f3 0x00ca3510
+// Start-up code: registers the setting "fVanityModeWheelMax".
 #include <stdlib.h>
 
 namespace f3m_00ca3510 {
@@ -21772,6 +22551,7 @@ void __cdecl FUN_00ca3510()
 }
 
 // @f3 0x00cb36e0
+// Start-up code: registers the setting "fCombatDistanceMin".
 #include <stdlib.h>
 
 namespace f3m_00cb36e0 {
@@ -21810,6 +22590,7 @@ void __cdecl FUN_00cb36e0()
 }
 
 // @f3 0x00ca89a0
+// Start-up code: registers the setting "fMovementTargetAvoidCost".
 #include <stdlib.h>
 
 namespace f3m_00ca89a0 {
@@ -21848,6 +22629,7 @@ void __cdecl FUN_00ca89a0()
 }
 
 // @f3 0x00ca9180
+// Start-up code: registers the setting "fCoveredAdvanceMinAdvanceDistanceMin".
 #include <stdlib.h>
 
 namespace f3m_00ca9180 {
@@ -21886,6 +22668,7 @@ void __cdecl FUN_00ca9180()
 }
 
 // @f3 0x00caa1a0
+// Start-up code: registers the setting "fCombatFleeLastDoorRestrictTime".
 #include <stdlib.h>
 
 namespace f3m_00caa1a0 {
@@ -21924,6 +22707,7 @@ void __cdecl FUN_00caa1a0()
 }
 
 // @f3 0x00cb9010
+// Start-up code: registers the setting "fPersJokeIntel".
 #include <stdlib.h>
 
 namespace f3m_00cb9010 {
@@ -21962,6 +22746,7 @@ void __cdecl FUN_00cb9010()
 }
 
 // @f3 0x00cb4b20
+// Start-up code: registers the setting "fDamageArmConditionMult".
 #include <stdlib.h>
 
 namespace f3m_00cb4b20 {
@@ -22000,6 +22785,7 @@ void __cdecl FUN_00cb4b20()
 }
 
 // @f3 0x00cbe230
+// Start-up code: registers the setting "fExplosionShudderDurationY".
 #include <stdlib.h>
 
 namespace f3m_00cbe230 {
@@ -22038,6 +22824,7 @@ void __cdecl FUN_00cbe230()
 }
 
 // @f3 0x00cae940
+// Start-up code: registers the setting "fHandHealthMin".
 #include <stdlib.h>
 
 namespace f3m_00cae940 {
@@ -22076,6 +22863,7 @@ void __cdecl FUN_00cae940()
 }
 
 // @f3 0x00cab520
+// Start-up code: registers the setting "fCombatMusicNearCombatOuterRadius".
 #include <stdlib.h>
 
 namespace f3m_00cab520 {
@@ -22114,6 +22902,7 @@ void __cdecl FUN_00cab520()
 }
 
 // @f3 0x00cb46a0
+// Start-up code: registers the setting "fBloodSplatterCountRandomMargin".
 #include <stdlib.h>
 
 namespace f3m_00cb46a0 {
@@ -22152,6 +22941,7 @@ void __cdecl FUN_00cb46a0()
 }
 
 // @f3 0x00ca2490
+// Start-up code: registers the setting "fLockSkillMult".
 #include <stdlib.h>
 
 namespace f3m_00ca2490 {
@@ -22190,6 +22980,7 @@ void __cdecl FUN_00ca2490()
 }
 
 // @f3 0x00cb76f0
+// Start-up code: registers the setting "fItemConditionValueExp".
 #include <stdlib.h>
 
 namespace f3m_00cb76f0 {
@@ -22228,6 +23019,7 @@ void __cdecl FUN_00cb76f0()
 }
 
 // @f3 0x00cb4f40
+// Start-up code: registers the setting "fArmorRatingMax".
 #include <stdlib.h>
 
 namespace f3m_00cb4f40 {
@@ -22266,6 +23058,7 @@ void __cdecl FUN_00cb4f40()
 }
 
 // @f3 0x00ca3a50
+// Start-up code: registers the setting "fFirstPersonHandFollowMult".
 #include <stdlib.h>
 
 namespace f3m_00ca3a50 {
@@ -22304,6 +23097,7 @@ void __cdecl FUN_00ca3a50()
 }
 
 // @f3 0x00caf0c0
+// Start-up code: registers the setting "fCombatDeadActorHitConeMult".
 #include <stdlib.h>
 
 namespace f3m_00caf0c0 {
@@ -22342,6 +23136,7 @@ void __cdecl FUN_00caf0c0()
 }
 
 // @f3 0x00cab3a0
+// Start-up code: registers the setting "fCombatThreatProximityExplosionAvoidTime".
 #include <stdlib.h>
 
 namespace f3m_00cab3a0 {
@@ -22380,6 +23175,7 @@ void __cdecl FUN_00cab3a0()
 }
 
 // @f3 0x00cad020
+// Start-up code: registers the setting "fVATSGrenadeDistAimZMult".
 #include <stdlib.h>
 
 namespace f3m_00cad020 {
@@ -22418,6 +23214,7 @@ void __cdecl FUN_00cad020()
 }
 
 // @f3 0x00cb8b90
+// Start-up code: registers the setting "fPersAdmireConf".
 #include <stdlib.h>
 
 namespace f3m_00cb8b90 {
@@ -22456,6 +23253,7 @@ void __cdecl FUN_00cb8b90()
 }
 
 // @f3 0x00ca9ba0
+// Start-up code: registers the setting "fCombatInventoryUpdateTimer".
 #include <stdlib.h>
 
 namespace f3m_00ca9ba0 {
@@ -22494,6 +23292,7 @@ void __cdecl FUN_00ca9ba0()
 }
 
 // @f3 0x00ca5fd0
+// Start-up code: registers the setting "fFollowRunMinSlowdownMultiplier".
 #include <stdlib.h>
 
 namespace f3m_00ca5fd0 {
@@ -22532,6 +23331,7 @@ void __cdecl FUN_00ca5fd0()
 }
 
 // @f3 0x00cb61f0
+// Start-up code: registers the setting "fActorArmorDesirabilitySkillMult".
 #include <stdlib.h>
 
 namespace f3m_00cb61f0 {
@@ -22570,6 +23370,7 @@ void __cdecl FUN_00cb61f0()
 }
 
 // @f3 0x00ca6c90
+// Start-up code: registers the setting "fAVDSkillExplosivesBase".
 #include <stdlib.h>
 
 namespace f3m_00ca6c90 {
@@ -22608,6 +23409,7 @@ void __cdecl FUN_00ca6c90()
 }
 
 // @f3 0x00ca3e10
+// Start-up code: registers the setting "fActorTurnAnimMinTime".
 #include <stdlib.h>
 
 namespace f3m_00ca3e10 {
@@ -22646,6 +23448,7 @@ void __cdecl FUN_00ca3e10()
 }
 
 // @f3 0x00ca7110
+// Start-up code: registers the setting "fAVDPoisonResistEnduranceMult".
 #include <stdlib.h>
 
 namespace f3m_00ca7110 {
@@ -22684,6 +23487,7 @@ void __cdecl FUN_00ca7110()
 }
 
 // @f3 0x00cae9a0
+// Start-up code: registers the setting "fHandHealthMax".
 #include <stdlib.h>
 
 namespace f3m_00cae9a0 {
@@ -22722,6 +23526,7 @@ void __cdecl FUN_00cae9a0()
 }
 
 // @f3 0x00cbc730
+// Start-up code: registers the setting "fRumbleHitBlockedStrength".
 #include <stdlib.h>
 
 namespace f3m_00cbc730 {
@@ -22760,6 +23565,7 @@ void __cdecl FUN_00cbc730()
 }
 
 // @f3 0x00caf660
+// Start-up code: registers the setting "fKnockdownChance".
 #include <stdlib.h>
 
 namespace f3m_00caf660 {
@@ -22798,6 +23604,7 @@ void __cdecl FUN_00caf660()
 }
 
 // @f3 0x00cac3c0
+// Start-up code: registers the setting "fDamageSneakAttackMult".
 #include <stdlib.h>
 
 namespace f3m_00cac3c0 {
@@ -22836,6 +23643,7 @@ void __cdecl FUN_00cac3c0()
 }
 
 // @f3 0x00ca6630
+// Start-up code: registers the setting "fAVDActionPointsBase".
 #include <stdlib.h>
 
 namespace f3m_00ca6630 {
@@ -22874,6 +23682,7 @@ void __cdecl FUN_00ca6630()
 }
 
 // @f3 0x00cab9a0
+// Start-up code: registers the setting "fCombatGroupCombatStrengthUpdateTime".
 #include <stdlib.h>
 
 namespace f3m_00cab9a0 {
@@ -22912,6 +23721,7 @@ void __cdecl FUN_00cab9a0()
 }
 
 // @f3 0x00cb3920
+// Start-up code: registers the setting "fPhysicsDamage1Damage".
 #include <stdlib.h>
 
 namespace f3m_00cb3920 {
@@ -22950,6 +23760,7 @@ void __cdecl FUN_00cb3920()
 }
 
 // @f3 0x00cac840
+// Start-up code: registers the setting "fIronSightsDOFSwitchSeconds".
 #include <stdlib.h>
 
 namespace f3m_00cac840 {
@@ -22988,6 +23799,7 @@ void __cdecl FUN_00cac840()
 }
 
 // @f3 0x00cbf2b0
+// Start-up code: registers the setting "fVATSSmartCameraCheckHeight".
 #include <stdlib.h>
 
 namespace f3m_00cbf2b0 {
@@ -23026,6 +23838,7 @@ void __cdecl FUN_00cbf2b0()
 }
 
 // @f3 0x00ca6210
+// Start-up code: registers the setting "fFollowSpaceBetweenFollowers".
 #include <stdlib.h>
 
 namespace f3m_00ca6210 {
@@ -23064,6 +23877,7 @@ void __cdecl FUN_00ca6210()
 }
 
 // @f3 0x00cb8e90
+// Start-up code: registers the setting "fPersJokeConf".
 #include <stdlib.h>
 
 namespace f3m_00cb8e90 {
@@ -23102,6 +23916,7 @@ void __cdecl FUN_00cb8e90()
 }
 
 // @f3 0x00caa560
+// Start-up code: registers the setting "fCombatSearchInteriorMinRadius".
 #include <stdlib.h>
 
 namespace f3m_00caa560 {
@@ -23140,6 +23955,7 @@ void __cdecl FUN_00caa560()
 }
 
 // @f3 0x00ca9a20
+// Start-up code: registers the setting "fCombatLocationTargetRadiusMin".
 #include <stdlib.h>
 
 namespace f3m_00ca9a20 {
@@ -23178,6 +23994,7 @@ void __cdecl FUN_00ca9a20()
 }
 
 // @f3 0x00cb48e0
+// Start-up code: registers the setting "iWeaponCriticalHitDropChance".
 #include <stdlib.h>
 
 namespace f3m_00cb48e0 {
@@ -23216,6 +24033,7 @@ void __cdecl FUN_00cb48e0()
 }
 
 // @f3 0x00cbee30
+// Start-up code: registers the setting "fCommentOnPlayerKnockingThings".
 #include <stdlib.h>
 
 namespace f3m_00cbee30 {
@@ -23254,6 +24072,7 @@ void __cdecl FUN_00cbee30()
 }
 
 // @f3 0x00caf3c0
+// Start-up code: registers the setting "fCombatAdvanceNormalAttackChance".
 #include <stdlib.h>
 
 namespace f3m_00caf3c0 {
@@ -23292,6 +24111,7 @@ void __cdecl FUN_00caf3c0()
 }
 
 // @f3 0x00cb5420
+// Start-up code: registers the setting "fPerkSneakAttackMeleeExpertMult".
 #include <stdlib.h>
 
 namespace f3m_00cb5420 {
@@ -23330,6 +24150,7 @@ void __cdecl FUN_00cb5420()
 }
 
 // @f3 0x00caa620
+// Start-up code: registers the setting "fCombatSearchInteriorMaxRadius".
 #include <stdlib.h>
 
 namespace f3m_00caa620 {
@@ -23368,6 +24189,7 @@ void __cdecl FUN_00caa620()
 }
 
 // @f3 0x00cae6a0
+// Start-up code: registers the setting "fWeaponConditionSpread8".
 #include <stdlib.h>
 
 namespace f3m_00cae6a0 {
@@ -23406,6 +24228,7 @@ void __cdecl FUN_00cae6a0()
 }
 
 // @f3 0x00cbb5f0
+// Start-up code: registers the setting "fSubmergedMaxSpeed".
 #include <stdlib.h>
 
 namespace f3m_00cbb5f0 {
@@ -23444,6 +24267,7 @@ void __cdecl FUN_00cbb5f0()
 }
 
 // @f3 0x00cbadb0
+// Start-up code: registers the setting "fPotionT3CalMagMult".
 #include <stdlib.h>
 
 namespace f3m_00cbadb0 {
@@ -23482,6 +24306,7 @@ void __cdecl FUN_00cbadb0()
 }
 
 // @f3 0x00ca8160
+// Start-up code: registers the setting "fPickupWeaponMinDPSImprovementPercent".
 #include <stdlib.h>
 
 namespace f3m_00ca8160 {
@@ -23520,6 +24345,7 @@ void __cdecl FUN_00ca8160()
 }
 
 // @f3 0x00ca3d50
+// Start-up code: registers the setting "fPCTurnAnimDeltaThreshold".
 #include <stdlib.h>
 
 namespace f3m_00ca3d50 {
@@ -23558,6 +24384,7 @@ void __cdecl FUN_00ca3d50()
 }
 
 // @f3 0x00ca20d0
+// Start-up code: registers the setting "fPickPocketMaxChance".
 #include <stdlib.h>
 
 namespace f3m_00ca20d0 {
@@ -23596,6 +24423,7 @@ void __cdecl FUN_00ca20d0()
 }
 
 // @f3 0x00cad920
+// Start-up code: registers the setting "fWeaponConditionJam3".
 #include <stdlib.h>
 
 namespace f3m_00cad920 {
@@ -23634,6 +24462,7 @@ void __cdecl FUN_00cad920()
 }
 
 // @f3 0x00ca2df0
+// Start-up code: registers the setting "fAIInteriorHeadTrackMult".
 #include <stdlib.h>
 
 namespace f3m_00ca2df0 {
@@ -23672,6 +24501,7 @@ void __cdecl FUN_00ca2df0()
 }
 
 // @f3 0x00cbe050
+// Start-up code: registers the setting "fGameplayImpulseMultClutter".
 #include <stdlib.h>
 
 namespace f3m_00cbe050 {
@@ -23710,6 +24540,7 @@ void __cdecl FUN_00cbe050()
 }
 
 // @f3 0x00cadb00
+// Start-up code: registers the setting "fWeaponConditionJam8".
 #include <stdlib.h>
 
 namespace f3m_00cadb00 {
@@ -23748,6 +24579,7 @@ void __cdecl FUN_00cadb00()
 }
 
 // @f3 0x00caed60
+// Start-up code: registers the setting "fBlockSkillBase".
 #include <stdlib.h>
 
 namespace f3m_00caed60 {
@@ -23786,6 +24618,7 @@ void __cdecl FUN_00caed60()
 }
 
 // @f3 0x00cb2ea0
+// Start-up code: registers the setting "iCombatCastDrainMinimumValue".
 #include <stdlib.h>
 
 namespace f3m_00cb2ea0 {
@@ -23824,6 +24657,7 @@ void __cdecl FUN_00cb2ea0()
 }
 
 // @f3 0x00cb1340
+// Start-up code: registers the setting "fVATSTargetScanRotateMult".
 #include <stdlib.h>
 
 namespace f3m_00cb1340 {
@@ -23862,6 +24696,7 @@ void __cdecl FUN_00cb1340()
 }
 
 // @f3 0x00cbe7d0
+// Start-up code: registers the setting "iDialogueDispositionFriendValue".
 #include <stdlib.h>
 
 namespace f3m_00cbe7d0 {
@@ -23900,6 +24735,7 @@ void __cdecl FUN_00cbe7d0()
 }
 
 // @f3 0x00ca4830
+// Start-up code: registers the setting "fReEquipArmorTime".
 #include <stdlib.h>
 
 namespace f3m_00ca4830 {
@@ -23938,6 +24774,7 @@ void __cdecl FUN_00ca4830()
 }
 
 // @f3 0x00cb52a0
+// Start-up code: registers the setting "fPerkSneakAttackMeleeApprenticeMult".
 #include <stdlib.h>
 
 namespace f3m_00cb52a0 {
@@ -23976,6 +24813,7 @@ void __cdecl FUN_00cb52a0()
 }
 
 // @f3 0x00ca1cb0
+// Start-up code: registers the setting "fPickPocketActorSkillBase".
 #include <stdlib.h>
 
 namespace f3m_00ca1cb0 {
@@ -24014,6 +24852,7 @@ void __cdecl FUN_00ca1cb0()
 }
 
 // @f3 0x00cba4b0
+// Start-up code: registers the setting "iPersuasionDemandScale".
 #include <stdlib.h>
 
 namespace f3m_00cba4b0 {
@@ -24052,6 +24891,7 @@ void __cdecl FUN_00cba4b0()
 }
 
 // @f3 0x00cb7b10
+// Start-up code: registers the setting "fPerkAthleticsApprenticeFatigueMult".
 #include <stdlib.h>
 
 namespace f3m_00cb7b10 {
@@ -24090,6 +24930,7 @@ void __cdecl FUN_00cb7b10()
 }
 
 // @f3 0x00cb4be0
+// Start-up code: registers the setting "iMinClipSizeToAddReloadDelay".
 #include <stdlib.h>
 
 namespace f3m_00cb4be0 {
@@ -24128,6 +24969,7 @@ void __cdecl FUN_00cb4be0()
 }
 
 // @f3 0x00ca9d20
+// Start-up code: registers the setting "fCombatHideFailedTargetDistance".
 #include <stdlib.h>
 
 namespace f3m_00ca9d20 {
@@ -24166,6 +25008,7 @@ void __cdecl FUN_00ca9d20()
 }
 
 // @f3 0x00caf8a0
+// Start-up code: registers the setting "fKnockbackTime".
 #include <stdlib.h>
 
 namespace f3m_00caf8a0 {
@@ -24204,6 +25047,7 @@ void __cdecl FUN_00caf8a0()
 }
 
 // @f3 0x00cb85f0
+// Start-up code: registers the setting "fCrimeDispTresspass".
 #include <stdlib.h>
 
 namespace f3m_00cb85f0 {
@@ -24242,6 +25086,7 @@ void __cdecl FUN_00cb85f0()
 }
 
 // @f3 0x00cac6c0
+// Start-up code: registers the setting "fAutoAimMeleeChaseMult".
 #include <stdlib.h>
 
 namespace f3m_00cac6c0 {
@@ -24280,6 +25125,7 @@ void __cdecl FUN_00cac6c0()
 }
 
 // @f3 0x00ca3cf0
+// Start-up code: registers the setting "fCharacterDefaultTurningSpeed".
 #include <stdlib.h>
 
 namespace f3m_00ca3cf0 {
@@ -24318,6 +25164,7 @@ void __cdecl FUN_00ca3cf0()
 }
 
 // @f3 0x00cb9790
+// Start-up code: registers the setting "iPersuasionPower2".
 #include <stdlib.h>
 
 namespace f3m_00cb9790 {
@@ -24356,6 +25203,7 @@ void __cdecl FUN_00cb9790()
 }
 
 // @f3 0x00cb9730
+// Start-up code: registers the setting "iPersuasionPower1".
 #include <stdlib.h>
 
 namespace f3m_00cb9730 {
@@ -24394,6 +25242,7 @@ void __cdecl FUN_00cb9730()
 }
 
 // @f3 0x00cbee90
+// Start-up code: registers the setting "sRagdollDataDefault".
 #include <stdlib.h>
 
 namespace f3m_00cbee90 {
@@ -24432,6 +25281,7 @@ void __cdecl FUN_00cbee90()
 }
 
 // @f3 0x00ca9540
+// Start-up code: registers the setting "fCombatSearchTargetHiddenMaxTime".
 #include <stdlib.h>
 
 namespace f3m_00ca9540 {
@@ -24470,6 +25320,7 @@ void __cdecl FUN_00ca9540()
 }
 
 // @f3 0x00ca96c0
+// Start-up code: registers the setting "fCombatFollowSneakFollowRadius".
 #include <stdlib.h>
 
 namespace f3m_00ca96c0 {
@@ -24508,6 +25359,7 @@ void __cdecl FUN_00ca96c0()
 }
 
 // @f3 0x00cb6df0
+// Start-up code: registers the setting "fPerkHeavyArmorExpertSpeedMult".
 #include <stdlib.h>
 
 namespace f3m_00cb6df0 {
@@ -24546,6 +25398,7 @@ void __cdecl FUN_00cb6df0()
 }
 
 // @f3 0x00caaf20
+// Start-up code: registers the setting "fCombatDetectionDialogueMinElapsedTime".
 #include <stdlib.h>
 
 namespace f3m_00caaf20 {
@@ -24584,6 +25437,7 @@ void __cdecl FUN_00caaf20()
 }
 
 // @f3 0x00cb6190
+// Start-up code: registers the setting "fActorArmorDesirabilityDamageMult".
 #include <stdlib.h>
 
 namespace f3m_00cb6190 {
@@ -24622,6 +25476,7 @@ void __cdecl FUN_00cb6190()
 }
 
 // @f3 0x00caeca0
+// Start-up code: registers the setting "iArmorDamageBootsChance".
 #include <stdlib.h>
 
 namespace f3m_00caeca0 {
@@ -24660,6 +25515,7 @@ void __cdecl FUN_00caeca0()
 }
 
 // @f3 0x00cbefb0
+// Start-up code: registers the setting "fCameraShakeMultMin".
 #include <stdlib.h>
 
 namespace f3m_00cbefb0 {
@@ -24698,6 +25554,7 @@ void __cdecl FUN_00cbefb0()
 }
 
 // @f3 0x00ca8340
+// Start-up code: registers the setting "fPickupWeaponRangedDistanceMin".
 #include <stdlib.h>
 
 namespace f3m_00ca8340 {
@@ -24736,6 +25593,7 @@ void __cdecl FUN_00ca8340()
 }
 
 // @f3 0x00cb7b70
+// Start-up code: registers the setting "fPerkAthleticsJourneymanFatigueMult".
 #include <stdlib.h>
 
 namespace f3m_00cb7b70 {
@@ -24774,6 +25632,7 @@ void __cdecl FUN_00cb7b70()
 }
 
 // @f3 0x00cb41c0
+// Start-up code: registers the setting "fBloodSplatterMinOpacity2".
 #include <stdlib.h>
 
 namespace f3m_00cb41c0 {
@@ -24812,6 +25671,7 @@ void __cdecl FUN_00cb41c0()
 }
 
 // @f3 0x00cb4a00
+// Start-up code: registers the setting "fCombatUnarmedCritDamageMult".
 #include <stdlib.h>
 
 namespace f3m_00cb4a00 {
@@ -24850,6 +25710,7 @@ void __cdecl FUN_00cb4a00()
 }
 
 // @f3 0x00ca6030
+// Start-up code: registers the setting "fFollowSlowdownZoneWidth".
 #include <stdlib.h>
 
 namespace f3m_00ca6030 {
@@ -24888,6 +25749,7 @@ void __cdecl FUN_00ca6030()
 }
 
 // @f3 0x00cbd690
+// Start-up code: registers the setting "iRemoveExcessDeadCount".
 #include <stdlib.h>
 
 namespace f3m_00cbd690 {
@@ -24926,6 +25788,7 @@ void __cdecl FUN_00cbd690()
 }
 
 // @f3 0x00cbddb0
+// Start-up code: registers the setting "fExplosionWaterRadiusRatio".
 #include <stdlib.h>
 
 namespace f3m_00cbddb0 {
@@ -24964,6 +25827,7 @@ void __cdecl FUN_00cbddb0()
 }
 
 // @f3 0x00ca1ef0
+// Start-up code: registers the setting "fAIEnergyLevelBase".
 #include <stdlib.h>
 
 namespace f3m_00ca1ef0 {
@@ -25002,6 +25866,7 @@ void __cdecl FUN_00ca1ef0()
 }
 
 // @f3 0x00cba5d0
+// Start-up code: registers the setting "fPersuasionMinInput".
 #include <stdlib.h>
 
 namespace f3m_00cba5d0 {
@@ -25040,6 +25905,7 @@ void __cdecl FUN_00cba5d0()
 }
 
 // @f3 0x00cb4ac0
+// Start-up code: registers the setting "fAIExplosiveWeaponRangeMult".
 #include <stdlib.h>
 
 namespace f3m_00cb4ac0 {
@@ -25078,6 +25944,7 @@ void __cdecl FUN_00cb4ac0()
 }
 
 // @f3 0x00cabb80
+// Start-up code: registers the setting "fCombatLowMaxAttackDistance".
 #include <stdlib.h>
 
 namespace f3m_00cabb80 {
@@ -25116,6 +25983,7 @@ void __cdecl FUN_00cabb80()
 }
 
 // @f3 0x00cbac90
+// Start-up code: registers the setting "fPotionT2CalDurMult".
 #include <stdlib.h>
 
 namespace f3m_00cbac90 {
@@ -25154,6 +26022,7 @@ void __cdecl FUN_00cbac90()
 }
 
 // @f3 0x00cae100
+// Start-up code: registers the setting "fWeaponConditionReloadJam4".
 #include <stdlib.h>
 
 namespace f3m_00cae100 {
@@ -25192,6 +26061,7 @@ void __cdecl FUN_00cae100()
 }
 
 // @f3 0x00ca2070
+// Start-up code: registers the setting "fPickPocketMinChance".
 #include <stdlib.h>
 
 namespace f3m_00ca2070 {
@@ -25230,6 +26100,7 @@ void __cdecl FUN_00ca2070()
 }
 
 // @f3 0x00cba330
+// Start-up code: registers the setting "fPersuasionMaxSelect".
 #include <stdlib.h>
 
 namespace f3m_00cba330 {
@@ -25268,6 +26139,7 @@ void __cdecl FUN_00cba330()
 }
 
 // @f3 0x00cb18e0
+// Start-up code: registers the setting "fProjectileCollisionImpulseScale".
 #include <stdlib.h>
 
 namespace f3m_00cb18e0 {
@@ -25306,6 +26178,7 @@ void __cdecl FUN_00cb18e0()
 }
 
 // @f3 0x00cb3bc0
+// Start-up code: registers the setting "fBeamWidthDefault".
 #include <stdlib.h>
 
 namespace f3m_00cb3bc0 {
@@ -25344,6 +26217,7 @@ void __cdecl FUN_00cb3bc0()
 }
 
 // @f3 0x00cbcc10
+// Start-up code: registers the setting "iPlayerCustomClass".
 #include <stdlib.h>
 
 namespace f3m_00cbcc10 {
@@ -25382,6 +26256,7 @@ void __cdecl FUN_00cbcc10()
 }
 
 // @f3 0x00ca7170
+// Start-up code: registers the setting "fAVDPoisonResistEnduranceOffset".
 #include <stdlib.h>
 
 namespace f3m_00ca7170 {
@@ -25420,6 +26295,7 @@ void __cdecl FUN_00ca7170()
 }
 
 // @f3 0x00cb6fd0
+// Start-up code: registers the setting "fPerkHeavyArmorJourneymanDamageMult".
 #include <stdlib.h>
 
 namespace f3m_00cb6fd0 {
@@ -25458,6 +26334,7 @@ void __cdecl FUN_00cb6fd0()
 }
 
 // @f3 0x00ca32d0
+// Start-up code: registers the setting "fAIConversationExploreTime".
 #include <stdlib.h>
 
 namespace f3m_00ca32d0 {
@@ -25496,6 +26373,7 @@ void __cdecl FUN_00ca32d0()
 }
 
 // @f3 0x00ca5e50
+// Start-up code: registers the setting "iKarmaMax".
 #include <stdlib.h>
 
 namespace f3m_00ca5e50 {
@@ -25534,6 +26412,7 @@ void __cdecl FUN_00ca5e50()
 }
 
 // @f3 0x00cb8410
+// Start-up code: registers the setting "iCrimeGoldMinValue".
 #include <stdlib.h>
 
 namespace f3m_00cb8410 {
@@ -25572,6 +26451,7 @@ void __cdecl FUN_00cb8410()
 }
 
 // @f3 0x00cbcb50
+// Start-up code: registers the setting "iClassMage".
 #include <stdlib.h>
 
 namespace f3m_00cbcb50 {
@@ -25610,6 +26490,7 @@ void __cdecl FUN_00cbcb50()
 }
 
 // @f3 0x00cac180
+// Start-up code: registers the setting "fDamageToArmorPercentage".
 #include <stdlib.h>
 
 namespace f3m_00cac180 {
@@ -25648,6 +26529,7 @@ void __cdecl FUN_00cac180()
 }
 
 // @f3 0x00caeb20
+// Start-up code: registers the setting "iArmorDamageCuirassChance".
 #include <stdlib.h>
 
 namespace f3m_00caeb20 {
@@ -25686,6 +26568,7 @@ void __cdecl FUN_00caeb20()
 }
 
 // @f3 0x00cb5540
+// Start-up code: registers the setting "fPerkSneakAttackMarksmanMasterMult".
 #include <stdlib.h>
 
 namespace f3m_00cb5540 {
@@ -25724,6 +26607,7 @@ void __cdecl FUN_00cb5540()
 }
 
 // @f3 0x00ca8700
+// Start-up code: registers the setting "fCoverFiredProjectileExpireTime".
 #include <stdlib.h>
 
 namespace f3m_00ca8700 {
@@ -25762,6 +26646,7 @@ void __cdecl FUN_00ca8700()
 }
 
 // @f3 0x00ca2f10
+// Start-up code: registers the setting "fAIGreetingTimer".
 #include <stdlib.h>
 
 namespace f3m_00ca2f10 {
@@ -25800,6 +26685,7 @@ void __cdecl FUN_00ca2f10()
 }
 
 // @f3 0x00cb30e0
+// Start-up code: registers the setting "fCombatBuffMaxTimer".
 #include <stdlib.h>
 
 namespace f3m_00cb30e0 {
@@ -25838,6 +26724,7 @@ void __cdecl FUN_00cb30e0()
 }
 
 // @f3 0x00cb1f40
+// Start-up code: registers the setting "fMinesDelayMin".
 #include <stdlib.h>
 
 namespace f3m_00cb1f40 {
@@ -25876,6 +26763,7 @@ void __cdecl FUN_00cb1f40()
 }
 
 // @f3 0x00cabd60
+// Start-up code: registers the setting "fAIPowerAttackFatigueBase".
 #include <stdlib.h>
 
 namespace f3m_00cabd60 {
@@ -25914,6 +26802,7 @@ void __cdecl FUN_00cabd60()
 }
 
 // @f3 0x00cbdbd0
+// Start-up code: registers the setting "fExplosionImageSpaceSwapPower".
 #include <stdlib.h>
 
 namespace f3m_00cbdbd0 {
@@ -25952,6 +26841,7 @@ void __cdecl FUN_00cbdbd0()
 }
 
 // @f3 0x00caea00
+// Start-up code: registers the setting "fHandFatigueDamageMult".
 #include <stdlib.h>
 
 namespace f3m_00caea00 {
@@ -25990,6 +26880,7 @@ void __cdecl FUN_00caea00()
 }
 
 // @f3 0x00cb13a0
+// Start-up code: registers the setting "fVATSTargetActorZMultNear".
 #include <stdlib.h>
 
 namespace f3m_00cb13a0 {
@@ -26028,6 +26919,7 @@ void __cdecl FUN_00cb13a0()
 }
 
 // @f3 0x00cbbe30
+// Start-up code: registers the setting "fDifficultyDefaultValue".
 #include <stdlib.h>
 
 namespace f3m_00cbbe30 {
@@ -26066,6 +26958,7 @@ void __cdecl FUN_00cbbe30()
 }
 
 // @f3 0x00ca2a30
+// Start-up code: registers the setting "fAIMoveDistanceToRecalcFollowPath".
 #include <stdlib.h>
 
 namespace f3m_00ca2a30 {
@@ -26104,6 +26997,7 @@ void __cdecl FUN_00ca2a30()
 }
 
 // @f3 0x00ca7e00
+// Start-up code: registers the setting "fDangerousProjectileExplosionRadius".
 #include <stdlib.h>
 
 namespace f3m_00ca7e00 {
@@ -26142,6 +27036,7 @@ void __cdecl FUN_00ca7e00()
 }
 
 // @f3 0x00ca69f0
+// Start-up code: registers the setting "fAVDCritLuckMult".
 #include <stdlib.h>
 
 namespace f3m_00ca69f0 {
@@ -26180,6 +27075,7 @@ void __cdecl FUN_00ca69f0()
 }
 
 // @f3 0x00cbfc10
+// Start-up code: registers the setting "fDiffMultHPByPCVH".
 #include <stdlib.h>
 
 namespace f3m_00cbfc10 {
@@ -26218,6 +27114,7 @@ void __cdecl FUN_00cbfc10()
 }
 
 // @f3 0x00ca36f0
+// Start-up code: registers the setting "fVanityModeYMult".
 #include <stdlib.h>
 
 namespace f3m_00ca36f0 {
@@ -26256,6 +27153,7 @@ void __cdecl FUN_00ca36f0()
 }
 
 // @f3 0x00cb0ce0
+// Start-up code: registers the setting "fArrowBounceRotateSpeed".
 #include <stdlib.h>
 
 namespace f3m_00cb0ce0 {
@@ -26294,6 +27192,7 @@ void __cdecl FUN_00cb0ce0()
 }
 
 // @f3 0x00cb21e0
+// Start-up code: registers the setting "fWeaponClutterKnockMaxWeaponMass".
 #include <stdlib.h>
 
 namespace f3m_00cb21e0 {
@@ -26332,6 +27231,7 @@ void __cdecl FUN_00cb21e0()
 }
 
 // @f3 0x00ca5550
+// Start-up code: registers the setting "fSandboxLunchMin".
 #include <stdlib.h>
 
 namespace f3m_00ca5550 {
@@ -26370,6 +27270,7 @@ void __cdecl FUN_00ca5550()
 }
 
 // @f3 0x00ca4410
+// Start-up code: registers the setting "iLowResponsiblityLevel".
 #include <stdlib.h>
 
 namespace f3m_00ca4410 {
@@ -26408,6 +27309,7 @@ void __cdecl FUN_00ca4410()
 }
 
 // @f3 0x00caad40
+// Start-up code: registers the setting "fCombatDialogueFireExplosiveMaxElapsedTime".
 #include <stdlib.h>
 
 namespace f3m_00caad40 {
@@ -26446,6 +27348,7 @@ void __cdecl FUN_00caad40()
 }
 
 // @f3 0x00cb7ed0
+// Start-up code: registers the setting "iLevelUp06Mult".
 #include <stdlib.h>
 
 namespace f3m_00cb7ed0 {
@@ -26484,6 +27387,7 @@ void __cdecl FUN_00cb7ed0()
 }
 
 // @f3 0x00cb65b0
+// Start-up code: registers the setting "fMoveLegConditionMult".
 #include <stdlib.h>
 
 namespace f3m_00cb65b0 {
@@ -26522,6 +27426,7 @@ void __cdecl FUN_00cb65b0()
 }
 
 // @f3 0x00cbdb10
+// Start-up code: registers the setting "fExplosionForceMultAngular".
 #include <stdlib.h>
 
 namespace f3m_00cbdb10 {
@@ -26560,6 +27465,7 @@ void __cdecl FUN_00cbdb10()
 }
 
 // @f3 0x00ca7a40
+// Start-up code: registers the setting "fAIDodgeVerticalRangedAttackMult".
 #include <stdlib.h>
 
 namespace f3m_00ca7a40 {
@@ -26598,6 +27504,7 @@ void __cdecl FUN_00ca7a40()
 }
 
 // @f3 0x00cbd6f0
+// Start-up code: registers the setting "iRemoveExcessDeadTotalActorCount".
 #include <stdlib.h>
 
 namespace f3m_00cbd6f0 {
@@ -26636,6 +27543,7 @@ void __cdecl FUN_00cbd6f0()
 }
 
 // @f3 0x00cb7390
+// Start-up code: registers the setting "fActorStrengthEncumbranceMult".
 #include <stdlib.h>
 
 namespace f3m_00cb7390 {
@@ -26674,6 +27582,7 @@ void __cdecl FUN_00cb7390()
 }
 
 // @f3 0x00cb1d00
+// Start-up code: registers the setting "fGrenadeFriction".
 #include <stdlib.h>
 
 namespace f3m_00cb1d00 {
@@ -26712,6 +27621,7 @@ void __cdecl FUN_00cb1d00()
 }
 
 // @f3 0x00cac720
+// Start-up code: registers the setting "fAutoAimMissRatioLow".
 #include <stdlib.h>
 
 namespace f3m_00cac720 {
@@ -26750,6 +27660,7 @@ void __cdecl FUN_00cac720()
 }
 
 // @f3 0x00ca23d0
+// Start-up code: registers the setting "fPickLevelBase".
 #include <stdlib.h>
 
 namespace f3m_00ca23d0 {
@@ -26788,6 +27699,7 @@ void __cdecl FUN_00ca23d0()
 }
 
 // @f3 0x00cb7db0
+// Start-up code: registers the setting "iLevelUp03Mult".
 #include <stdlib.h>
 namespace f3m_00cb7db0 {
 struct Setting;
@@ -26813,6 +27725,7 @@ void __cdecl FUN_00cb7db0()
 }
 
 // @f3 0x00cb5840
+// Start-up code: registers the setting "fVATSSpreadMult".
 #include <stdlib.h>
 namespace f3m_00cb5840 {
 struct Setting;
@@ -26838,6 +27751,7 @@ void __cdecl FUN_00cb5840()
 }
 
 // @f3 0x00cbe530
+// Start-up code: registers the setting "fSwimRadiationDamageMult".
 #include <stdlib.h>
 
 namespace f3m_00cbe530 {
@@ -26876,6 +27790,7 @@ void __cdecl FUN_00cbe530()
 }
 
 // @f3 0x00cbbb90
+// Start-up code: registers the setting "fSplashScale3".
 #include <stdlib.h>
 
 namespace f3m_00cbbb90 {
@@ -26914,6 +27829,7 @@ void __cdecl FUN_00cbbb90()
 }
 
 // @f3 0x00cbc310
+// Start-up code: registers the setting "fNPCAttributeHealthMult".
 #include <stdlib.h>
 
 namespace f3m_00cbc310 {
@@ -26952,6 +27868,7 @@ void __cdecl FUN_00cbc310()
 }
 
 // @f3 0x00cb1040
+// Start-up code: registers the setting "fArrowWeakGravity".
 #include <stdlib.h>
 
 namespace f3m_00cb1040 {
@@ -26990,6 +27907,7 @@ void __cdecl FUN_00cb1040()
 }
 
 // @f3 0x00caf420
+// Start-up code: registers the setting "fCombatBetweenAdvanceTimer".
 #include <stdlib.h>
 
 namespace f3m_00caf420 {
@@ -27028,6 +27946,7 @@ void __cdecl FUN_00caf420()
 }
 
 // @f3 0x00cbed10
+// Start-up code: registers the setting "fZKeyComplexHelperWeightMin".
 #include <stdlib.h>
 
 namespace f3m_00cbed10 {
@@ -27066,6 +27985,7 @@ void __cdecl FUN_00cbed10()
 }
 
 // @f3 0x00cadd40
+// Start-up code: registers the setting "fWeaponConditionRateOfFire4".
 #include <stdlib.h>
 
 namespace f3m_00cadd40 {
@@ -27104,6 +28024,7 @@ void __cdecl FUN_00cadd40()
 }
 
 // @f3 0x00cb0080
+// Start-up code: registers the setting "fGunSpreadArmMult".
 #include <stdlib.h>
 
 namespace f3m_00cb0080 {
@@ -27142,6 +28063,7 @@ void __cdecl FUN_00cb0080()
 }
 
 // @f3 0x00cbea70
+// Start-up code: registers the setting "fZKeyMaxForceWeightHigh".
 #include <stdlib.h>
 
 namespace f3m_00cbea70 {
@@ -27180,6 +28102,7 @@ void __cdecl FUN_00cbea70()
 }
 
 // @f3 0x00cadbc0
+// Start-up code: registers the setting "fWeaponConditionJam10".
 #include <stdlib.h>
 
 namespace f3m_00cadbc0 {
@@ -27218,6 +28141,7 @@ void __cdecl FUN_00cadbc0()
 }
 
 // @f3 0x00caf480
+// Start-up code: registers the setting "fCombatStaffTimer".
 #include <stdlib.h>
 
 namespace f3m_00caf480 {
@@ -27256,6 +28180,7 @@ void __cdecl FUN_00caf480()
 }
 
 // @f3 0x00cad980
+// Start-up code: registers the setting "fWeaponConditionJam4".
 #include <stdlib.h>
 namespace f3m_00cad980 {
 struct Setting;
@@ -27281,6 +28206,7 @@ void __cdecl FUN_00cad980()
 }
 
 // @f3 0x00cb1940
+// Start-up code: registers the setting "fProjectileKnockMultClutter".
 #include <stdlib.h>
 
 namespace f3m_00cb1940 {
@@ -27319,6 +28245,7 @@ void __cdecl FUN_00cb1940()
 }
 
 // @f3 0x00ca4170
+// Start-up code: registers the setting "fOverShoulderOffsetPointZoomingY".
 #include <stdlib.h>
 
 namespace f3m_00ca4170 {
@@ -27357,6 +28284,7 @@ void __cdecl FUN_00ca4170()
 }
 
 // @f3 0x00ca7620
+// Start-up code: registers the setting "fAIRangedWeaponMult".
 #include <stdlib.h>
 namespace f3m_00ca7620 {
 struct Setting;
@@ -27382,6 +28310,7 @@ void __cdecl FUN_00ca7620()
 }
 
 // @f3 0x00cbfdf0
+// Start-up code: registers the setting "fDiffMultXPVH".
 #include <stdlib.h>
 
 namespace f3m_00cbfdf0 {
@@ -27420,6 +28349,7 @@ void __cdecl FUN_00cbfdf0()
 }
 
 // @f3 0x00cacc00
+// Start-up code: registers the setting "fIronSightsMotionBlur".
 #include <stdlib.h>
 
 namespace f3m_00cacc00 {
@@ -27458,6 +28388,7 @@ void __cdecl FUN_00cacc00()
 }
 
 // @f3 0x00cbd090
+// Start-up code: registers the setting "iClassWitchhunter".
 #include <stdlib.h>
 
 namespace f3m_00cbd090 {
@@ -27496,6 +28427,7 @@ void __cdecl FUN_00cbd090()
 }
 
 // @f3 0x00cbbad0
+// Start-up code: registers the setting "fSplashScale1".
 #include <stdlib.h>
 
 namespace f3m_00cbbad0 {
@@ -27534,6 +28466,7 @@ void __cdecl FUN_00cbbad0()
 }
 
 // @f3 0x00cae4c0
+// Start-up code: registers the setting "fWeaponConditionSpread3".
 #include <stdlib.h>
 
 namespace f3m_00cae4c0 {
@@ -27572,6 +28505,7 @@ void __cdecl FUN_00cae4c0()
 }
 
 // @f3 0x00ca5850
+// Start-up code: registers the setting "fSandboxDurationMultIdleMarker".
 #include <stdlib.h>
 
 namespace f3m_00ca5850 {
@@ -27610,6 +28544,7 @@ void __cdecl FUN_00ca5850()
 }
 
 // @f3 0x00cb1ee0
+// Start-up code: registers the setting "fRockitDamageBonusWeightMin".
 #include <stdlib.h>
 
 namespace f3m_00cb1ee0 {
@@ -27648,6 +28583,7 @@ void __cdecl FUN_00cb1ee0()
 }
 
 // @f3 0x00ca8b20
+// Start-up code: registers the setting "fCombatIronSightsRangeMult".
 #include <stdlib.h>
 
 namespace f3m_00ca8b20 {
@@ -27686,6 +28622,7 @@ void __cdecl FUN_00ca8b20()
 }
 
 // @f3 0x00cbe350
+// Start-up code: registers the setting "fExplosionShudderFrequencyX".
 #include <stdlib.h>
 
 namespace f3m_00cbe350 {
@@ -27724,6 +28661,7 @@ void __cdecl FUN_00cbe350()
 }
 
 // @f3 0x00caea60
+// Start-up code: registers the setting "fHandFatigueDamageBase".
 #include <stdlib.h>
 namespace f3m_00caea60 {
 struct Setting;
@@ -27749,6 +28687,7 @@ void __cdecl FUN_00caea60()
 }
 
 // @f3 0x00ca1b30
+// Start-up code: registers the setting "fSneakCombatMod".
 #include <stdlib.h>
 namespace f3m_00ca1b30 {
 struct Setting;
@@ -27774,6 +28713,7 @@ void __cdecl FUN_00ca1b30()
 }
 
 // @f3 0x00cbead0
+// Start-up code: registers the setting "fZKeyMaxForceWeightLow".
 #include <stdlib.h>
 
 namespace f3m_00cbead0 {
@@ -27812,6 +28752,7 @@ void __cdecl FUN_00cbead0()
 }
 
 // @f3 0x00ca5bb0
+// Start-up code: registers the setting "fRadiationResistanceAvoidLevel".
 #include <stdlib.h>
 
 namespace f3m_00ca5bb0 {
@@ -27850,6 +28791,7 @@ void __cdecl FUN_00ca5bb0()
 }
 
 // @f3 0x00cbc610
+// Start-up code: registers the setting "fRumbleBlockTime".
 #include <stdlib.h>
 
 namespace f3m_00cbc610 {
@@ -27888,6 +28830,7 @@ void __cdecl FUN_00cbc610()
 }
 
 // @f3 0x00cad620
+// Start-up code: registers the setting "fVATSGrenadeSuccessExplodeTimer".
 #include <stdlib.h>
 namespace f3m_00cad620 {
 struct Setting;
@@ -27913,6 +28856,7 @@ void __cdecl FUN_00cad620()
 }
 
 // @f3 0x00cb4e80
+// Start-up code: registers the setting "fDamageToWeaponLauncherMult".
 #include <stdlib.h>
 
 namespace f3m_00cb4e80 {
@@ -27951,6 +28895,7 @@ void __cdecl FUN_00cb4e80()
 }
 
 // @f3 0x00ca7680
+// Start-up code: registers the setting "fAIMagicSpellMult".
 #include <stdlib.h>
 
 namespace f3m_00ca7680 {
@@ -27989,6 +28934,7 @@ void __cdecl FUN_00ca7680()
 }
 
 // @f3 0x00cb4640
+// Start-up code: registers the setting "fBloodSplatterCountDamageMult".
 #include <stdlib.h>
 
 namespace f3m_00cb4640 {
@@ -28027,6 +28973,7 @@ void __cdecl FUN_00cb4640()
 }
 
 // @f3 0x00ca4a10
+// Start-up code: registers the setting "fSpellCastingDetectionMod".
 #include <stdlib.h>
 
 namespace f3m_00ca4a10 {
@@ -28065,6 +29012,7 @@ void __cdecl FUN_00ca4a10()
 }
 
 // @f3 0x00cadfe0
+// Start-up code: registers the setting "fWeaponConditionReloadJam1".
 #include <stdlib.h>
 
 namespace f3m_00cadfe0 {
@@ -28103,6 +29051,7 @@ void __cdecl FUN_00cadfe0()
 }
 
 // @f3 0x00ca67b0
+// Start-up code: registers the setting "fAVDHealRateEndurance6Bonus".
 #include <stdlib.h>
 
 namespace f3m_00ca67b0 {
@@ -28141,6 +29090,7 @@ void __cdecl FUN_00ca67b0()
 }
 
 // @f3 0x00ca37b0
+// Start-up code: registers the setting "fVanityModeAutoDelay".
 #include <stdlib.h>
 
 namespace f3m_00ca37b0 {
@@ -28179,6 +29129,7 @@ void __cdecl FUN_00ca37b0()
 }
 
 // @f3 0x00ca3450
+// Start-up code: registers the setting "fVanityModeWheelOutMult".
 #include <stdlib.h>
 
 namespace f3m_00ca3450 {
@@ -28217,6 +29168,7 @@ void __cdecl FUN_00ca3450()
 }
 
 // @f3 0x00cb79f0
+// Start-up code: registers the setting "iBarterDispositionPenalty".
 #include <stdlib.h>
 
 namespace f3m_00cb79f0 {
@@ -28255,6 +29207,7 @@ void __cdecl FUN_00cb79f0()
 }
 
 // @f3 0x00cbeb30
+// Start-up code: registers the setting "fZKeyMaxContactMassRatio".
 #include <stdlib.h>
 
 namespace f3m_00cbeb30 {
@@ -28293,6 +29246,7 @@ void __cdecl FUN_00cbeb30()
 }
 
 // @f3 0x00ca2c70
+// Start-up code: registers the setting "fAItalktoNPCtimer".
 #include <stdlib.h>
 namespace f3m_00ca2c70 {
 struct Setting;
@@ -28318,6 +29272,7 @@ void __cdecl FUN_00ca2c70()
 }
 
 // @f3 0x00cbaff0
+// Start-up code: registers the setting "fEnchantmentEffectPointsMult".
 #include <stdlib.h>
 namespace f3m_00cbaff0 {
 struct Setting;
@@ -28343,6 +29298,7 @@ void __cdecl FUN_00cbaff0()
 }
 
 // @f3 0x00cb73f0
+// Start-up code: registers the setting "fActorSwimBreathBase".
 #include <stdlib.h>
 
 namespace f3m_00cb73f0 {
@@ -28381,6 +29337,7 @@ void __cdecl FUN_00cb73f0()
 }
 
 // @f3 0x00cb8a10
+// Start-up code: registers the setting "fTorchLightLevelNight".
 #include <stdlib.h>
 
 namespace f3m_00cb8a10 {
@@ -28419,6 +29376,7 @@ void __cdecl FUN_00cb8a10()
 }
 
 // @f3 0x00ca7aa0
+// Start-up code: registers the setting "fDetectionEventExpireTime".
 #include <stdlib.h>
 
 namespace f3m_00ca7aa0 {
@@ -28457,6 +29415,7 @@ void __cdecl FUN_00ca7aa0()
 }
 
 // @f3 0x00cb9190
+// Start-up code: registers the setting "fPersBullyConf".
 #include <stdlib.h>
 
 namespace f3m_00cb9190 {
@@ -28495,6 +29454,7 @@ void __cdecl FUN_00cb9190()
 }
 
 // @f3 0x00ca6690
+// Start-up code: registers the setting "fAVDCarryWeightMult".
 #include <stdlib.h>
 
 namespace f3m_00ca6690 {
@@ -28533,6 +29493,7 @@ void __cdecl FUN_00ca6690()
 }
 
 // @f3 0x00ca8580
+// Start-up code: registers the setting "fPickupWeaponMeleeWeaponDPSMult".
 #include <stdlib.h>
 
 namespace f3m_00ca8580 {
@@ -28571,6 +29532,7 @@ void __cdecl FUN_00ca8580()
 }
 
 // @f3 0x00cbe0b0
+// Start-up code: registers the setting "fGameplayImpulseMinMass".
 #include <stdlib.h>
 
 namespace f3m_00cbe0b0 {
@@ -28609,6 +29571,7 @@ void __cdecl FUN_00cbe0b0()
 }
 
 // @f3 0x00cbecb0
+// Start-up code: registers the setting "fZKeyComplexHelperWeightMax".
 #include <stdlib.h>
 
 namespace f3m_00cbecb0 {
@@ -28647,6 +29610,7 @@ void __cdecl FUN_00cbecb0()
 }
 
 // @f3 0x00cbc1f0
+// Start-up code: registers the setting "fLowLevelNPCBaseHealthMult".
 #include <stdlib.h>
 
 namespace f3m_00cbc1f0 {
@@ -28685,6 +29649,7 @@ void __cdecl FUN_00cbc1f0()
 }
 
 // @f3 0x00ca61b0
+// Start-up code: registers the setting "fFollowExtraCatchUpSpeedMult".
 #include <stdlib.h>
 
 namespace f3m_00ca61b0 {
@@ -28723,6 +29688,7 @@ void __cdecl FUN_00ca61b0()
 }
 
 // @f3 0x00cae460
+// Start-up code: registers the setting "fWeaponConditionSpread2".
 #include <stdlib.h>
 
 namespace f3m_00cae460 {
@@ -28761,6 +29727,7 @@ void __cdecl FUN_00cae460()
 }
 
 // @f3 0x00ca48f0
+// Start-up code: registers the setting "fPlayerWeaponReloadTimer".
 #include <stdlib.h>
 namespace f3m_00ca48f0 {
 struct Setting;
@@ -28786,6 +29753,7 @@ void __cdecl FUN_00ca48f0()
 }
 
 // @f3 0x00ca3870
+// Start-up code: registers the setting "fVanityModeAutoYSpeed".
 #include <stdlib.h>
 namespace f3m_00ca3870 {
 struct Setting;
@@ -28811,6 +29779,7 @@ void __cdecl FUN_00ca3870()
 }
 
 // @f3 0x00cb4ca0
+// Start-up code: registers the setting "fUnarmedCreatureDPSMult".
 #include <stdlib.h>
 
 namespace f3m_00cb4ca0 {
@@ -28849,6 +29818,7 @@ void __cdecl FUN_00cb4ca0()
 }
 
 // @f3 0x00cbb110
+// Start-up code: registers the setting "fBuoyancySodaCan".
 #include <stdlib.h>
 
 namespace f3m_00cbb110 {
@@ -28887,6 +29857,7 @@ void __cdecl FUN_00cbb110()
 }
 
 // @f3 0x00cbd2d0
+// Start-up code: registers the setting "iNumberActorsGoThroughLoadDoorInCombat".
 #include <stdlib.h>
 
 namespace f3m_00cbd2d0 {
@@ -28925,6 +29896,7 @@ void __cdecl FUN_00cbd2d0()
 }
 
 // @f3 0x00ca6270
+// Start-up code: registers the setting "fRadiationAvoidThreshold".
 #include <stdlib.h>
 
 namespace f3m_00ca6270 {
@@ -28963,6 +29935,7 @@ void __cdecl FUN_00ca6270()
 }
 
 // @f3 0x00cade00
+// Start-up code: registers the setting "fWeaponConditionRateOfFire6".
 #include <stdlib.h>
 namespace f3m_00cade00 {
 struct Setting;
@@ -28988,6 +29961,7 @@ void __cdecl FUN_00cade00()
 }
 
 // @f3 0x00cb7930
+// Start-up code: registers the setting "fBarterHaggleCurve".
 #include <stdlib.h>
 namespace f3m_00cb7930 {
 struct Setting;
@@ -29013,6 +29987,7 @@ void __cdecl FUN_00cb7930()
 }
 
 // @f3 0x00caa980
+// Start-up code: registers the setting "fCombatSearchCheckInvestigateMaxDistance".
 #include <stdlib.h>
 
 namespace f3m_00caa980 {
@@ -29051,6 +30026,7 @@ void __cdecl FUN_00caa980()
 }
 
 // @f3 0x00cb43a0
+// Start-up code: registers the setting "fBloodSplatterFlareMult".
 #include <stdlib.h>
 
 namespace f3m_00cb43a0 {
@@ -29089,6 +30065,7 @@ void __cdecl FUN_00cb43a0()
 }
 
 // @f3 0x00cb9130
+// Start-up code: registers the setting "fPersBullyAggr".
 #include <stdlib.h>
 
 namespace f3m_00cb9130 {
@@ -29127,6 +30104,7 @@ void __cdecl FUN_00cb9130()
 }
 
 // @f3 0x00caf1e0
+// Start-up code: registers the setting "fCombatSpeakPowerAttackChance".
 #include <stdlib.h>
 namespace f3m_00caf1e0 {
 struct Setting;
@@ -29152,6 +30130,7 @@ void __cdecl FUN_00caf1e0()
 }
 
 // @f3 0x00ca6870
+// Start-up code: registers the setting "fAVDHealRateEndurance8Bonus".
 #include <stdlib.h>
 
 namespace f3m_00ca6870 {
@@ -29190,6 +30169,7 @@ void __cdecl FUN_00ca6870()
 }
 
 // @f3 0x00cb0860
+// Start-up code: registers the setting "fGunDecalCameraDistance".
 #include <stdlib.h>
 
 namespace f3m_00cb0860 {
@@ -29228,6 +30208,7 @@ void __cdecl FUN_00cb0860()
 }
 
 // @f3 0x00cb1580
+// Start-up code: registers the setting "fVATSMoveCameraYPercent".
 #include <stdlib.h>
 
 namespace f3m_00cb1580 {
@@ -29266,6 +30247,7 @@ void __cdecl FUN_00cb1580()
 }
 
 // @f3 0x00cbe890
+// Start-up code: registers the setting "fZKeySpringElasticity".
 #include <stdlib.h>
 namespace f3m_00cbe890 {
 struct Setting;
@@ -29291,6 +30273,7 @@ void __cdecl FUN_00cbe890()
 }
 
 // @f3 0x00cbfd90
+// Start-up code: registers the setting "fDiffMultXPH".
 #include <stdlib.h>
 namespace f3m_00cbfd90 {
 struct Setting;
@@ -29316,6 +30299,7 @@ void __cdecl FUN_00cbfd90()
 }
 
 // @f3 0x00ca4ad0
+// Start-up code: registers the setting "fDetectionActionTimer".
 #include <stdlib.h>
 namespace f3m_00ca4ad0 {
 struct Setting;
@@ -29341,6 +30325,7 @@ void __cdecl FUN_00ca4ad0()
 }
 
 // @f3 0x00cbf370
+// Start-up code: registers the setting "fMoveOneCrippledLegSpeedMult".
 #include <stdlib.h>
 
 namespace f3m_00cbf370 {
@@ -29379,6 +30364,7 @@ void __cdecl FUN_00cbf370()
 }
 
 // @f3 0x00cb29c0
+// Start-up code: registers the setting "iCombatHighPriorityModifier".
 #include <stdlib.h>
 
 namespace f3m_00cb29c0 {
@@ -29417,6 +30403,7 @@ void __cdecl FUN_00cb29c0()
 }
 
 // @f3 0x00ca8ee0
+// Start-up code: registers the setting "fCombatAbsoluteMaxRangeMult".
 #include <stdlib.h>
 namespace f3m_00ca8ee0 {
 struct Setting;
@@ -29442,6 +30429,7 @@ void __cdecl FUN_00ca8ee0()
 }
 
 // @f3 0x00ca9720
+// Start-up code: registers the setting "fCombatFollowRadiusMult".
 #include <stdlib.h>
 namespace f3m_00ca9720 {
 struct Setting;
@@ -29467,6 +30455,7 @@ void __cdecl FUN_00ca9720()
 }
 
 // @f3 0x00caca20
+// Start-up code: registers the setting "fVATSDOFStrengthCap".
 #include <stdlib.h>
 namespace f3m_00caca20 {
 struct Setting;
@@ -29492,6 +30481,7 @@ void __cdecl FUN_00caca20()
 }
 
 // @f3 0x00cbe950
+// Start-up code: registers the setting "fZKeyMaxForce".
 #include <stdlib.h>
 namespace f3m_00cbe950 {
 struct Setting;
@@ -29517,6 +30507,7 @@ void __cdecl FUN_00cbe950()
 }
 
 // @f3 0x00cb8650
+// Start-up code: registers the setting "fCrimeDispPersonal".
 #include <stdlib.h>
 namespace f3m_00cb8650 {
 struct Setting;
@@ -29542,6 +30533,7 @@ void __cdecl FUN_00cb8650()
 }
 
 // @f3 0x00cafe40
+// Start-up code: registers the setting "fAICombatFleeScoreThreshold".
 #include <stdlib.h>
 
 namespace f3m_00cafe40 {
@@ -29580,6 +30572,7 @@ void __cdecl FUN_00cafe40()
 }
 
 // @f3 0x00ca8d00
+// Start-up code: registers the setting "fGrenadeThrowHitFractionThreshold".
 #include <stdlib.h>
 namespace f3m_00ca8d00 {
 struct Setting;
@@ -29605,6 +30598,7 @@ void __cdecl FUN_00ca8d00()
 }
 
 // @f3 0x00cae0a0
+// Start-up code: registers the setting "fWeaponConditionReloadJam3".
 #include <stdlib.h>
 
 namespace f3m_00cae0a0 {
@@ -29643,6 +30637,7 @@ void __cdecl FUN_00cae0a0()
 }
 
 // @f3 0x00cab2e0
+// Start-up code: registers the setting "fCombatThreatSignificantScore".
 #include <stdlib.h>
 
 namespace f3m_00cab2e0 {
@@ -29681,6 +30676,7 @@ void __cdecl FUN_00cab2e0()
 }
 
 // @f3 0x00caa5c0
+// Start-up code: registers the setting "fCombatSearchInteriorMediumRadius".
 #include <stdlib.h>
 namespace f3m_00caa5c0 {
 struct Setting;
@@ -29706,6 +30702,7 @@ void __cdecl FUN_00caa5c0()
 }
 
 // @f3 0x00cb4dc0
+// Start-up code: registers the setting "fDamageToWeaponGunMult".
 #include <stdlib.h>
 
 namespace f3m_00cb4dc0 {
@@ -29744,6 +30741,7 @@ void __cdecl FUN_00cb4dc0()
 }
 
 // @f3 0x00cac8a0
+// Start-up code: registers the setting "fIronSightsDOFStrengthCap".
 #include <stdlib.h>
 namespace f3m_00cac8a0 {
 struct Setting;
@@ -29769,6 +30767,7 @@ void __cdecl FUN_00cac8a0()
 }
 
 // @f3 0x00caab60
+// Start-up code: registers the setting "fCombatSearchCheckDoorLowDistance".
 #include <stdlib.h>
 
 namespace f3m_00caab60 {
@@ -29807,6 +30806,7 @@ void __cdecl FUN_00caab60()
 }
 
 // @f3 0x00cbbef0
+// Start-up code: registers the setting "fClothingJewelryBase".
 #include <stdlib.h>
 
 namespace f3m_00cbbef0 {
@@ -29845,6 +30845,7 @@ void __cdecl FUN_00cbbef0()
 }
 
 // @f3 0x00ca9360
+// Start-up code: registers the setting "fCombatTargetLostRemoveTime".
 #include <stdlib.h>
 
 namespace f3m_00ca9360 {
@@ -29883,6 +30884,7 @@ void __cdecl FUN_00ca9360()
 }
 
 // @f3 0x00ca1f50
+// Start-up code: registers the setting "fAIEngergyLevelMult".
 #include <stdlib.h>
 namespace f3m_00ca1f50 {
 struct Setting;
@@ -29908,6 +30910,7 @@ void __cdecl FUN_00ca1f50()
 }
 
 // @f3 0x00ca39f0
+// Start-up code: registers the setting "fFirstPersonZoomMaxMult".
 #include <stdlib.h>
 
 namespace f3m_00ca39f0 {
@@ -29946,6 +30949,7 @@ void __cdecl FUN_00ca39f0()
 }
 
 // @f3 0x00cbfbb0
+// Start-up code: registers the setting "fDiffMultHPByPCH".
 #include <stdlib.h>
 namespace f3m_00cbfbb0 {
 struct Setting;
@@ -29971,6 +30975,7 @@ void __cdecl FUN_00cbfbb0()
 }
 
 // @f3 0x00cb7d50
+// Start-up code: registers the setting "iLevelUp02Mult".
 #include <stdlib.h>
 
 namespace f3m_00cb7d50 {
@@ -30009,6 +31014,7 @@ void __cdecl FUN_00cb7d50()
 }
 
 // @f3 0x00cb39e0
+// Start-up code: registers the setting "fPhysicsDamage3Damage".
 #include <stdlib.h>
 
 namespace f3m_00cb39e0 {
@@ -30047,6 +31053,7 @@ void __cdecl FUN_00cb39e0()
 }
 
 // @f3 0x00cb3aa0
+// Start-up code: registers the setting "fPhysicsDamageSpeedMult".
 #include <stdlib.h>
 
 namespace f3m_00cb3aa0 {
@@ -30085,6 +31092,7 @@ void __cdecl FUN_00cb3aa0()
 }
 
 // @f3 0x00caf000
+// Start-up code: registers the setting "fCombatDistance".
 #include <stdlib.h>
 namespace f3m_00caf000 {
 struct Setting;
@@ -30110,6 +31118,7 @@ void __cdecl FUN_00caf000()
 }
 
 // @f3 0x00ca4230
+// Start-up code: registers the setting "fOverShoulderOffsetPointX".
 #include <stdlib.h>
 namespace f3m_00ca4230 {
 struct Setting;
@@ -30135,6 +31144,7 @@ void __cdecl FUN_00ca4230()
 }
 
 // @f3 0x00ca2eb0
+// Start-up code: registers the setting "fAIMaxSmileDistance".
 #include <stdlib.h>
 namespace f3m_00ca2eb0 {
 struct Setting;
@@ -30160,6 +31170,7 @@ void __cdecl FUN_00ca2eb0()
 }
 
 // @f3 0x00cb16a0
+// Start-up code: registers the setting "fVATSMoveCameraLimbMult".
 #include <stdlib.h>
 
 namespace f3m_00cb16a0 {
@@ -30198,6 +31209,7 @@ void __cdecl FUN_00cb16a0()
 }
 
 // @f3 0x00cb6250
+// Start-up code: registers the setting "fValueofItemForNoOwnership".
 #include <stdlib.h>
 
 namespace f3m_00cb6250 {
@@ -30236,6 +31248,7 @@ void __cdecl FUN_00cb6250()
 }
 
 // @f3 0x00cb7f30
+// Start-up code: registers the setting "iLevelUp07Mult".
 #include <stdlib.h>
 
 namespace f3m_00cb7f30 {
@@ -30274,6 +31287,7 @@ void __cdecl FUN_00cb7f30()
 }
 
 // @f3 0x00cb9f10
+// Start-up code: registers the setting "fPersuasionMaxDisposition".
 #include <stdlib.h>
 
 namespace f3m_00cb9f10 {
@@ -30312,6 +31326,7 @@ void __cdecl FUN_00cb9f10()
 }
 
 // @f3 0x00cb3b00
+// Start-up code: registers the setting "fPhysicsDamageSpeedMin".
 #include <stdlib.h>
 
 namespace f3m_00cb3b00 {
@@ -30350,6 +31365,7 @@ void __cdecl FUN_00cb3b00()
 }
 
 // @f3 0x00ca9420
+// Start-up code: registers the setting "fCombatTargetLostRemoveDistance".
 #include <stdlib.h>
 
 namespace f3m_00ca9420 {
@@ -30388,6 +31404,7 @@ void __cdecl FUN_00ca9420()
 }
 
 // @f3 0x00cbbe90
+// Start-up code: registers the setting "fDifficultyDamageMultiplier".
 #include <stdlib.h>
 
 namespace f3m_00cbbe90 {
@@ -30426,6 +31443,7 @@ void __cdecl FUN_00cbbe90()
 }
 
 // @f3 0x00ca8d60
+// Start-up code: registers the setting "fNPCMaxGunWobbleAngle".
 #include <stdlib.h>
 
 namespace f3m_00ca8d60 {
@@ -30464,6 +31482,7 @@ void __cdecl FUN_00ca8d60()
 }
 
 // @f3 0x00cb3680
+// Start-up code: registers the setting "fCombatDamageScale".
 #include <stdlib.h>
 
 namespace f3m_00cb3680 {
@@ -30502,6 +31521,7 @@ void __cdecl FUN_00cb3680()
 }
 
 // @f3 0x00cb3f20
+// Start-up code: registers the setting "fExplodeLimbRemovalDelayVATS".
 #include <stdlib.h>
 
 namespace f3m_00cb3f20 {
@@ -30540,6 +31560,7 @@ void __cdecl FUN_00cb3f20()
 }
 
 // @f3 0x00cbeef0
+// Start-up code: registers the setting "fCameraShakeTime".
 #include <stdlib.h>
 
 namespace f3m_00cbeef0 {
@@ -30578,6 +31599,7 @@ void __cdecl FUN_00cbeef0()
 }
 
 // @f3 0x00cba3f0
+// Start-up code: registers the setting "iPersuasionBribeRefuse".
 #include <stdlib.h>
 
 namespace f3m_00cba3f0 {
@@ -30616,6 +31638,7 @@ void __cdecl FUN_00cba3f0()
 }
 
 // @f3 0x00cba810
+// Start-up code: registers the setting "fRepairSkillMax".
 #include <stdlib.h>
 
 namespace f3m_00cba810 {
@@ -30654,6 +31677,7 @@ void __cdecl FUN_00cba810()
 }
 
 // @f3 0x00ca88e0
+// Start-up code: registers the setting "fMovementTargetAvoidRadiusMult".
 #include <stdlib.h>
 
 namespace f3m_00ca88e0 {
@@ -30692,6 +31716,7 @@ void __cdecl FUN_00ca88e0()
 }
 
 // @f3 0x00ca53d0
+// Start-up code: registers the setting "fSandboxSleepDurationMin".
 #include <stdlib.h>
 
 namespace f3m_00ca53d0 {
@@ -30730,6 +31755,7 @@ void __cdecl FUN_00ca53d0()
 }
 
 // @f3 0x00cbe410
+// Start-up code: registers the setting "fRadiationReevaluationRate".
 #include <stdlib.h>
 
 namespace f3m_00cbe410 {
@@ -30768,6 +31794,7 @@ void __cdecl FUN_00cbe410()
 }
 
 // @f3 0x00ca2c10
+// Start-up code: registers the setting "fAItalktosameNPCtimer".
 #include <stdlib.h>
 
 namespace f3m_00ca2c10 {
@@ -30806,6 +31833,7 @@ void __cdecl FUN_00ca2c10()
 }
 
 // @f3 0x00cb9c70
+// Start-up code: registers the setting "fSpeechCraftMult".
 #include <stdlib.h>
 
 namespace f3m_00cb9c70 {
@@ -30844,6 +31872,7 @@ void __cdecl FUN_00cb9c70()
 }
 
 // @f3 0x00cb1ca0
+// Start-up code: registers the setting "fGrenadeRestitution".
 #include <stdlib.h>
 
 namespace f3m_00cb1ca0 {
@@ -30882,6 +31911,7 @@ void __cdecl FUN_00cb1ca0()
 }
 
 // @f3 0x00ca2250
+// Start-up code: registers the setting "fPickSpring2".
 #include <stdlib.h>
 
 namespace f3m_00ca2250 {
@@ -30920,6 +31950,7 @@ void __cdecl FUN_00ca2250()
 }
 
 // @f3 0x00ca8fa0
+// Start-up code: registers the setting "fCombatProjectileMaxRangeOptimalMult".
 #include <stdlib.h>
 
 namespace f3m_00ca8fa0 {
@@ -30958,6 +31989,7 @@ void __cdecl FUN_00ca8fa0()
 }
 
 // @f3 0x00cac4e0
+// Start-up code: registers the setting "fAutoAimMaxDegrees".
 #include <stdlib.h>
 
 namespace f3m_00cac4e0 {
@@ -30996,6 +32028,7 @@ void __cdecl FUN_00cac4e0()
 }
 
 // @f3 0x00cadc20
+// Start-up code: registers the setting "fWeaponConditionRateOfFire1".
 #include <stdlib.h>
 
 namespace f3m_00cadc20 {
@@ -31034,6 +32067,7 @@ void __cdecl FUN_00cadc20()
 }
 
 // @f3 0x00cb25a0
+// Start-up code: registers the setting "sImpactParticleWoodDefault".
 #include <stdlib.h>
 
 namespace f3m_00cb25a0 {
@@ -31072,6 +32106,7 @@ void __cdecl FUN_00cb25a0()
 }
 
 // @f3 0x00ca9e40
+// Start-up code: registers the setting "fCombatFleeMaxAllyDistance".
 #include <stdlib.h>
 
 namespace f3m_00ca9e40 {
@@ -31110,6 +32145,7 @@ void __cdecl FUN_00ca9e40()
 }
 
 // @f3 0x00cbbfb0
+// Start-up code: registers the setting "fClothingBase".
 #include <stdlib.h>
 
 namespace f3m_00cbbfb0 {
@@ -31148,6 +32184,7 @@ void __cdecl FUN_00cbbfb0()
 }
 
 // @f3 0x00ca9cc0
+// Start-up code: registers the setting "fCombatMoveToActorBufferDistance".
 #include <stdlib.h>
 
 namespace f3m_00ca9cc0 {
@@ -31186,6 +32223,7 @@ void __cdecl FUN_00ca9cc0()
 }
 
 // @f3 0x00cb2ae0
+// Start-up code: registers the setting "iPerkAttackDisarmChance".
 #include <stdlib.h>
 
 namespace f3m_00cb2ae0 {
@@ -31224,6 +32262,7 @@ void __cdecl FUN_00cb2ae0()
 }
 
 // @f3 0x00caf840
+// Start-up code: registers the setting "fKnockbackForceMax".
 #include <stdlib.h>
 
 namespace f3m_00caf840 {
@@ -31262,6 +32301,7 @@ void __cdecl FUN_00caf840()
 }
 
 // @f3 0x00cb0da0
+// Start-up code: registers the setting "fArrowBounceBlockPercentage".
 #include <stdlib.h>
 
 namespace f3m_00cb0da0 {
@@ -31300,6 +32340,7 @@ void __cdecl FUN_00cb0da0()
 }
 
 // @f3 0x00cbb590
+// Start-up code: registers the setting "fBuoyancyMultExtremity".
 #include <stdlib.h>
 
 namespace f3m_00cbb590 {
@@ -31338,6 +32379,7 @@ void __cdecl FUN_00cbb590()
 }
 
 // @f3 0x00cb74b0
+// Start-up code: registers the setting "fActorSwimBreathDamage".
 #include <stdlib.h>
 
 namespace f3m_00cb74b0 {
@@ -31376,6 +32418,7 @@ void __cdecl FUN_00cb74b0()
 }
 
 // @f3 0x00ca11d0
+// Start-up code: registers the setting "fFriendHitTimer".
 #include <stdlib.h>
 
 namespace f3m_00ca11d0 {
@@ -31414,6 +32457,7 @@ void __cdecl FUN_00ca11d0()
 }
 
 // @f3 0x00ca31b0
+// Start-up code: registers the setting "iAIDistanceRadiusMinLocation".
 #include <stdlib.h>
 
 namespace f3m_00ca31b0 {
@@ -31452,6 +32496,7 @@ void __cdecl FUN_00ca31b0()
 }
 
 // @f3 0x00cb9a90
+// Start-up code: registers the setting "iPersuasionInner".
 #include <stdlib.h>
 
 namespace f3m_00cb9a90 {
@@ -31490,6 +32535,7 @@ void __cdecl FUN_00cb9a90()
 }
 
 // @f3 0x00cbbbf0
+// Start-up code: registers the setting "fGrabMaxWeightWalking".
 #include <stdlib.h>
 
 namespace f3m_00cbbbf0 {
@@ -31528,6 +32574,7 @@ void __cdecl FUN_00cbbbf0()
 }
 
 // @f3 0x00ca4950
+// Start-up code: registers the setting "fPlayerPipBoyLightTimer".
 #include <stdlib.h>
 
 namespace f3m_00ca4950 {
@@ -31566,6 +32613,7 @@ void __cdecl FUN_00ca4950()
 }
 
 // @f3 0x00ca54f0
+// Start-up code: registers the setting "fSandboxBreakfastMax".
 #include <stdlib.h>
 
 namespace f3m_00ca54f0 {
@@ -31604,6 +32652,7 @@ void __cdecl FUN_00ca54f0()
 }
 
 // @f3 0x00cb8e30
+// Start-up code: registers the setting "fPersJokeAggr".
 #include <stdlib.h>
 
 namespace f3m_00cb8e30 {
@@ -31642,6 +32691,7 @@ void __cdecl FUN_00cb8e30()
 }
 
 // @f3 0x00ca3690
+// Start-up code: registers the setting "fVanityModeXMult".
 #include <stdlib.h>
 
 namespace f3m_00ca3690 {
@@ -31680,6 +32730,7 @@ void __cdecl FUN_00ca3690()
 }
 
 // @f3 0x00cb1e80
+// Start-up code: registers the setting "fRockitDamageBonusWeightMult".
 #include <stdlib.h>
 
 namespace f3m_00cb1e80 {
@@ -31718,6 +32769,7 @@ void __cdecl FUN_00cb1e80()
 }
 
 // @f3 0x00ca2370
+// Start-up code: registers the setting "fPickSpring5".
 #include <stdlib.h>
 
 namespace f3m_00ca2370 {
@@ -31756,6 +32808,7 @@ void __cdecl FUN_00ca2370()
 }
 
 // @f3 0x00cb3860
+// Start-up code: registers the setting "fPhysicsDamage2Mass".
 #include <stdlib.h>
 
 namespace f3m_00cb3860 {
@@ -31794,6 +32847,7 @@ void __cdecl FUN_00cb3860()
 }
 
 // @f3 0x00cb5cc0
+// Start-up code: registers the setting "fVATSGrenadeRangeMin".
 #include <stdlib.h>
 
 namespace f3m_00cb5cc0 {
@@ -31832,6 +32886,7 @@ void __cdecl FUN_00cb5cc0()
 }
 
 // @f3 0x00cba6f0
+// Start-up code: registers the setting "fRepairMax".
 #include <stdlib.h>
 
 namespace f3m_00cba6f0 {
@@ -31870,6 +32925,7 @@ void __cdecl FUN_00cba6f0()
 }
 
 // @f3 0x00ca4050
+// Start-up code: registers the setting "fOverShoulderPosZ".
 #include <stdlib.h>
 
 namespace f3m_00ca4050 {
@@ -31908,6 +32964,7 @@ void __cdecl FUN_00ca4050()
 }
 
 // @f3 0x00ca1290
+// Start-up code: registers the setting "iFriendHitCombatAllowed".
 #include <stdlib.h>
 
 namespace f3m_00ca1290 {
@@ -31946,6 +33003,7 @@ void __cdecl FUN_00ca1290()
 }
 
 // @f3 0x00cbd8d0
+// Start-up code: registers the setting "fDeathSoundMaxDistance".
 #include <stdlib.h>
 
 namespace f3m_00cbd8d0 {
@@ -31984,6 +33042,7 @@ void __cdecl FUN_00cbd8d0()
 }
 
 // @f3 0x00ca1410
+// Start-up code: registers the setting "fAIAcquireObjectDistance".
 #include <stdlib.h>
 
 namespace f3m_00ca1410 {
@@ -32022,6 +33081,7 @@ void __cdecl FUN_00ca1410()
 }
 
 // @f3 0x00caace0
+// Start-up code: registers the setting "fCombatDialogueFireExplosiveMinElapsedTime".
 #include <stdlib.h>
 
 namespace f3m_00caace0 {
@@ -32060,6 +33120,7 @@ void __cdecl FUN_00caace0()
 }
 
 // @f3 0x00caae60
+// Start-up code: registers the setting "fCombatDialogueFleeMinElapsedTime".
 #include <stdlib.h>
 
 namespace f3m_00caae60 {
@@ -32098,6 +33159,7 @@ void __cdecl FUN_00caae60()
 }
 
 // @f3 0x00cae880
+// Start-up code: registers the setting "fHandDamageStrengthBase".
 #include <stdlib.h>
 
 namespace f3m_00cae880 {
@@ -32136,6 +33198,7 @@ void __cdecl FUN_00cae880()
 }
 
 // @f3 0x00cbea10
+// Start-up code: registers the setting "fZKeyMaxForceScaleLow".
 #include <stdlib.h>
 
 namespace f3m_00cbea10 {
@@ -32174,6 +33237,7 @@ void __cdecl FUN_00cbea10()
 }
 
 // @f3 0x00cb9250
+// Start-up code: registers the setting "fPersBullyResp".
 #include <stdlib.h>
 
 namespace f3m_00cb9250 {
@@ -32212,6 +33276,7 @@ void __cdecl FUN_00cb9250()
 }
 
 // @f3 0x00cab7c0
+// Start-up code: registers the setting "fCombatClusterUpdateTime".
 #include <stdlib.h>
 
 namespace f3m_00cab7c0 {
@@ -32250,6 +33315,7 @@ void __cdecl FUN_00cab7c0()
 }
 
 // @f3 0x00ca8040
+// Start-up code: registers the setting "fCombatFindBetterWeaponTime".
 #include <stdlib.h>
 
 namespace f3m_00ca8040 {
@@ -32288,6 +33354,7 @@ void __cdecl FUN_00ca8040()
 }
 
 // @f3 0x00ca2430
+// Start-up code: registers the setting "fPickLevelMult".
 #include <stdlib.h>
 
 namespace f3m_00ca2430 {
@@ -32326,6 +33393,7 @@ void __cdecl FUN_00ca2430()
 }
 
 // @f3 0x00cb4d00
+// Start-up code: registers the setting "fUnarmedDamageMult".
 #include <stdlib.h>
 
 namespace f3m_00cb4d00 {
@@ -32364,6 +33432,7 @@ void __cdecl FUN_00cb4d00()
 }
 
 // @f3 0x00cb4700
+// Start-up code: registers the setting "fCombatEnvironmentBloodChance".
 #include <stdlib.h>
 
 namespace f3m_00cb4700 {
@@ -32402,6 +33471,7 @@ void __cdecl FUN_00cb4700()
 }
 
 // @f3 0x00ca66f0
+// Start-up code: registers the setting "fAVDCarryWeightsBase".
 #include <stdlib.h>
 
 namespace f3m_00ca66f0 {
@@ -32440,6 +33510,7 @@ void __cdecl FUN_00ca66f0()
 }
 
 // @f3 0x00ca44d0
+// Start-up code: registers the setting "iHighResponsibility".
 #include <stdlib.h>
 
 namespace f3m_00ca44d0 {
@@ -32478,6 +33549,7 @@ void __cdecl FUN_00ca44d0()
 }
 
 // @f3 0x00cafb40
+// Start-up code: registers the setting "fFatigueBlockSkillMult".
 #include <stdlib.h>
 
 namespace f3m_00cafb40 {
@@ -32516,6 +33588,7 @@ void __cdecl FUN_00cafb40()
 }
 
 // @f3 0x00cb7630
+// Start-up code: registers the setting "fBarterSellMult".
 #include <stdlib.h>
 
 namespace f3m_00cb7630 {
@@ -32554,6 +33627,7 @@ void __cdecl FUN_00cb7630()
 }
 
 // @f3 0x00ca70b0
+// Start-up code: registers the setting "fAVDTagSkillBonus".
 #include <stdlib.h>
 
 namespace f3m_00ca70b0 {
@@ -32592,6 +33666,7 @@ void __cdecl FUN_00ca70b0()
 }
 
 // @f3 0x00ca9d80
+// Start-up code: registers the setting "fCombatFleeWaitTime".
 #include <stdlib.h>
 
 namespace f3m_00ca9d80 {
@@ -32630,6 +33705,7 @@ void __cdecl FUN_00ca9d80()
 }
 
 // @f3 0x00ca3090
+// Start-up code: registers the setting "fAIExteriorSpectatorDistance".
 #include <stdlib.h>
 
 namespace f3m_00ca3090 {
@@ -32668,6 +33744,7 @@ void __cdecl FUN_00ca3090()
 }
 
 // @f3 0x00ca46b0
+// Start-up code: registers the setting "fCombatRoundAmount".
 #include <stdlib.h>
 
 namespace f3m_00ca46b0 {
@@ -32706,6 +33783,7 @@ void __cdecl FUN_00ca46b0()
 }
 
 // @f3 0x00ca5070
+// Start-up code: registers the setting "fGuardPackageAttackRadiusMult".
 #include <stdlib.h>
 
 namespace f3m_00ca5070 {
@@ -32744,6 +33822,7 @@ void __cdecl FUN_00ca5070()
 }
 
 // @f3 0x00cb9f70
+// Start-up code: registers the setting "fPersuasionBaseValueShape".
 #include <stdlib.h>
 
 namespace f3m_00cb9f70 {
@@ -32782,6 +33861,7 @@ void __cdecl FUN_00cb9f70()
 }
 
 // @f3 0x00ca8820
+// Start-up code: registers the setting "fEmbeddedWeaponSwitchChance".
 #include <stdlib.h>
 
 namespace f3m_00ca8820 {
@@ -32820,6 +33900,7 @@ void __cdecl FUN_00ca8820()
 }
 
 // @f3 0x00cbff70
+// Start-up code: registers the setting "fSpeechChallengeSpeechBase".
 #include <stdlib.h>
 
 namespace f3m_00cbff70 {
@@ -32858,6 +33939,7 @@ void __cdecl FUN_00cbff70()
 }
 
 // @f3 0x00cb8890
+// Start-up code: registers the setting "fNPCBaseMagickaMult".
 #include <stdlib.h>
 
 namespace f3m_00cb8890 {
@@ -32896,6 +33978,7 @@ void __cdecl FUN_00cb8890()
 }
 
 // @f3 0x00ca5250
+// Start-up code: registers the setting "iMinSandboxRescanSeconds".
 #include <stdlib.h>
 
 namespace f3m_00ca5250 {
@@ -32934,6 +34017,7 @@ void __cdecl FUN_00ca5250()
 }
 
 // @f3 0x00cb0740
+// Start-up code: registers the setting "fGunShellDirectionRandomize".
 #include <stdlib.h>
 
 namespace f3m_00cb0740 {
@@ -32972,6 +34056,7 @@ void __cdecl FUN_00cb0740()
 }
 
 // @f3 0x00cb8c50
+// Start-up code: registers the setting "fPersAdmireResp".
 #include <stdlib.h>
 
 namespace f3m_00cb8c50 {
@@ -33010,6 +34095,7 @@ void __cdecl FUN_00cb8c50()
 }
 
 // @f3 0x00cb42e0
+// Start-up code: registers the setting "fBloodSplatterFlareOffsetScale".
 #include <stdlib.h>
 
 namespace f3m_00cb42e0 {
@@ -33048,6 +34134,7 @@ void __cdecl FUN_00cb42e0()
 }
 
 // @f3 0x00cb2cc0
+// Start-up code: registers the setting "iPerkHandToHandBlockRecoilChance".
 #include <stdlib.h>
 
 namespace f3m_00cb2cc0 {
@@ -33086,6 +34173,7 @@ void __cdecl FUN_00cb2cc0()
 }
 
 // @f3 0x00cb9310
+// Start-up code: registers the setting "fPersBullyIntel".
 #include <stdlib.h>
 
 namespace f3m_00cb9310 {
@@ -33124,6 +34212,7 @@ void __cdecl FUN_00cb9310()
 }
 
 // @f3 0x00cb5900
+// Start-up code: registers the setting "fVATSMeleeChanceMult".
 #include <stdlib.h>
 
 namespace f3m_00cb5900 {
@@ -33162,6 +34251,7 @@ void __cdecl FUN_00cb5900()
 }
 
 // @f3 0x00cb4d60
+// Start-up code: registers the setting "fVATSDamageToWeaponMult".
 #include <stdlib.h>
 
 namespace f3m_00cb4d60 {
@@ -33200,6 +34290,7 @@ void __cdecl FUN_00cb4d60()
 }
 
 // @f3 0x00cb0320
+// Start-up code: registers the setting "fGunSpreadIronSightsBase".
 #include <stdlib.h>
 
 namespace f3m_00cb0320 {
@@ -33238,6 +34329,7 @@ void __cdecl FUN_00cb0320()
 }
 
 // @f3 0x00cb4940
+// Start-up code: registers the setting "fCombatPlayerLimbDamageMult".
 #include <stdlib.h>
 
 namespace f3m_00cb4940 {
@@ -33276,6 +34368,7 @@ void __cdecl FUN_00cb4940()
 }
 
 // @f3 0x00ca8c40
+// Start-up code: registers the setting "fTargetMovedRepathLengthLow".
 #include <stdlib.h>
 
 namespace f3m_00ca8c40 {
@@ -33314,6 +34407,7 @@ void __cdecl FUN_00ca8c40()
 }
 
 // @f3 0x00ca3330
+// Start-up code: registers the setting "fPowerAttackDelay".
 #include <stdlib.h>
 
 namespace f3m_00ca3330 {
@@ -33352,6 +34446,7 @@ void __cdecl FUN_00ca3330()
 }
 
 // @f3 0x00cbce50
+// Start-up code: registers the setting "iClassArcher".
 #include <stdlib.h>
 
 namespace f3m_00cbce50 {
@@ -33390,6 +34485,7 @@ void __cdecl FUN_00cbce50()
 }
 
 // @f3 0x00cafa20
+// Start-up code: registers the setting "fFatigueBlockBase".
 #include <stdlib.h>
 
 namespace f3m_00cafa20 {
@@ -33428,6 +34524,7 @@ void __cdecl FUN_00cafa20()
 }
 
 // @f3 0x00cb1460
+// Start-up code: registers the setting "fVATSTargetActorZMultFarDist".
 #include <stdlib.h>
 
 namespace f3m_00cb1460 {
@@ -33466,6 +34563,7 @@ void __cdecl FUN_00cb1460()
 }
 
 // @f3 0x00cbb950
+// Start-up code: registers the setting "fSplashSoundTimer".
 #include <stdlib.h>
 
 namespace f3m_00cbb950 {
@@ -33504,6 +34602,7 @@ void __cdecl FUN_00cbb950()
 }
 
 // @f3 0x00cb45e0
+// Start-up code: registers the setting "fBloodSplatterCountDamageBase".
 #include <stdlib.h>
 
 namespace f3m_00cb45e0 {
@@ -33542,6 +34641,7 @@ void __cdecl FUN_00cb45e0()
 }
 
 // @f3 0x00cb7ff0
+// Start-up code: registers the setting "iLevelUp09Mult".
 #include <stdlib.h>
 
 namespace f3m_00cb7ff0 {
@@ -33580,6 +34680,7 @@ void __cdecl FUN_00cb7ff0()
 }
 
 // @f3 0x00cba450
+// Start-up code: registers the setting "iPersuasionBribeCrime".
 #include <stdlib.h>
 
 namespace f3m_00cba450 {
@@ -33618,6 +34719,7 @@ void __cdecl FUN_00cba450()
 }
 
 // @f3 0x00cae340
+// Start-up code: registers the setting "fWeaponConditionReloadJam10".
 #include <stdlib.h>
 
 namespace f3m_00cae340 {
@@ -33656,6 +34758,7 @@ void __cdecl FUN_00cae340()
 }
 
 // @f3 0x00cac480
+// Start-up code: registers the setting "fAutoAimScreenPercentage".
 #include <stdlib.h>
 
 namespace f3m_00cac480 {
@@ -33694,6 +34797,7 @@ void __cdecl FUN_00cac480()
 }
 
 // @f3 0x00cab640
+// Start-up code: registers the setting "fCombatMusicGroupThreatRatioMin".
 #include <stdlib.h>
 
 namespace f3m_00cab640 {
@@ -33732,6 +34836,7 @@ void __cdecl FUN_00cab640()
 }
 
 // @f3 0x00cb7450
+// Start-up code: registers the setting "fActorSwimBreathMult".
 #include <stdlib.h>
 
 namespace f3m_00cb7450 {
@@ -33770,6 +34875,7 @@ void __cdecl FUN_00cb7450()
 }
 
 // @f3 0x00ca3810
+// Start-up code: registers the setting "fVanityModeAutoXSpeed".
 #include <stdlib.h>
 
 namespace f3m_00ca3810 {
@@ -33808,6 +34914,7 @@ void __cdecl FUN_00ca3810()
 }
 
 // @f3 0x00caaec0
+// Start-up code: registers the setting "fCombatDialogueFleeMaxElapsedTime".
 #include <stdlib.h>
 
 namespace f3m_00caaec0 {
@@ -33846,6 +34953,7 @@ void __cdecl FUN_00caaec0()
 }
 
 // @f3 0x00cbf190
+// Start-up code: registers the setting "fLockSkillBase".
 #include <stdlib.h>
 
 namespace f3m_00cbf190 {
@@ -33884,6 +34992,7 @@ void __cdecl FUN_00cbf190()
 }
 
 // @f3 0x00ca3ed0
+// Start-up code: registers the setting "iActorKeepTurnDegree".
 #include <stdlib.h>
 
 namespace f3m_00ca3ed0 {
@@ -33922,6 +35031,7 @@ void __cdecl FUN_00ca3ed0()
 }
 
 // @f3 0x00cb6c70
+// Start-up code: registers the setting "fJumpMoveMult".
 #include <stdlib.h>
 
 namespace f3m_00cb6c70 {
@@ -33960,6 +35070,7 @@ void __cdecl FUN_00cb6c70()
 }
 
 // @f3 0x00cb7c90
+// Start-up code: registers the setting "iLevelUpSkillCount".
 #include <stdlib.h>
 
 namespace f3m_00cb7c90 {
@@ -33998,6 +35109,7 @@ void __cdecl FUN_00cb7c90()
 }
 
 // @f3 0x00ca22b0
+// Start-up code: registers the setting "fPickSpring3".
 #include <stdlib.h>
 
 namespace f3m_00ca22b0 {
@@ -34036,6 +35148,7 @@ void __cdecl FUN_00ca22b0()
 }
 
 // @f3 0x00cbae10
+// Start-up code: registers the setting "fPotionT3AleMagMult".
 #include <stdlib.h>
 
 namespace f3m_00cbae10 {
@@ -34074,6 +35187,7 @@ void __cdecl FUN_00cbae10()
 }
 
 // @f3 0x00caaf80
+// Start-up code: registers the setting "fCombatDetectionDialogueMaxElapsedTime".
 #include <stdlib.h>
 
 namespace f3m_00caaf80 {
@@ -34112,6 +35226,7 @@ void __cdecl FUN_00caaf80()
 }
 
 // @f3 0x00cb9430
+// Start-up code: registers the setting "fPersBoastAggr".
 #include <stdlib.h>
 
 namespace f3m_00cb9430 {
@@ -34150,6 +35265,7 @@ void __cdecl FUN_00cb9430()
 }
 
 // @f3 0x00cac960
+// Start-up code: registers the setting "fIronSightsDOFRange".
 #include <stdlib.h>
 
 namespace f3m_00cac960 {
@@ -34188,6 +35304,7 @@ void __cdecl FUN_00cac960()
 }
 
 // @f3 0x00cad440
+// Start-up code: registers the setting "fVATSStrangerDistance".
 #include <stdlib.h>
 
 namespace f3m_00cad440 {
@@ -34226,6 +35343,7 @@ void __cdecl FUN_00cad440()
 }
 
 // @f3 0x00cae1c0
+// Start-up code: registers the setting "fWeaponConditionReloadJam6".
 #include <stdlib.h>
 
 namespace f3m_00cae1c0 {
@@ -34264,6 +35382,7 @@ void __cdecl FUN_00cae1c0()
 }
 
 // @f3 0x00cb9910
+// Start-up code: registers the setting "iPersuasionBribeGold".
 #include <stdlib.h>
 
 namespace f3m_00cb9910 {
@@ -34302,6 +35421,7 @@ void __cdecl FUN_00cb9910()
 }
 
 // @f3 0x00ca4e30
+// Start-up code: registers the setting "iPickPocketWarnings".
 #include <stdlib.h>
 
 namespace f3m_00ca4e30 {
@@ -34340,6 +35460,7 @@ void __cdecl FUN_00ca4e30()
 }
 
 // @f3 0x00cb93d0
+// Start-up code: registers the setting "fPersBullyPers".
 #include <stdlib.h>
 
 namespace f3m_00cb93d0 {
@@ -34378,6 +35499,7 @@ void __cdecl FUN_00cb93d0()
 }
 
 // @f3 0x00cb19a0
+// Start-up code: registers the setting "fProjectileKnockMultProp".
 #include <stdlib.h>
 
 namespace f3m_00cb19a0 {
@@ -34416,6 +35538,7 @@ void __cdecl FUN_00cb19a0()
 }
 
 // @f3 0x00caccc0
+// Start-up code: registers the setting "fMotionBlur".
 #include <stdlib.h>
 
 namespace f3m_00caccc0 {
@@ -34454,6 +35577,7 @@ void __cdecl FUN_00caccc0()
 }
 
 // @f3 0x00cba7b0
+// Start-up code: registers the setting "fRepairSkillBase".
 #include <stdlib.h>
 
 namespace f3m_00cba7b0 {
@@ -34492,6 +35616,7 @@ void __cdecl FUN_00cba7b0()
 }
 
 // @f3 0x00cadf20
+// Start-up code: registers the setting "fWeaponConditionRateOfFire9".
 #include <stdlib.h>
 
 namespace f3m_00cadf20 {
@@ -34530,6 +35655,7 @@ void __cdecl FUN_00cadf20()
 }
 
 // @f3 0x00cac900
+// Start-up code: registers the setting "fIronSightsDOFDistance".
 #include <stdlib.h>
 
 namespace f3m_00cac900 {
@@ -34568,6 +35694,7 @@ void __cdecl FUN_00cac900()
 }
 
 // @f3 0x00cada40
+// Start-up code: registers the setting "fWeaponConditionJam6".
 #include <stdlib.h>
 
 namespace f3m_00cada40 {
@@ -34606,6 +35733,7 @@ void __cdecl FUN_00cada40()
 }
 
 // @f3 0x00cb8530
+// Start-up code: registers the setting "fCrimeDispSteal".
 #include <stdlib.h>
 
 namespace f3m_00cb8530 {
@@ -34644,6 +35772,7 @@ void __cdecl FUN_00cb8530()
 }
 
 // @f3 0x00cbf790
+// Start-up code: registers the setting "iXPBumpBase".
 #include <stdlib.h>
 
 namespace f3m_00cbf790 {
@@ -34682,6 +35811,7 @@ void __cdecl FUN_00cbf790()
 }
 
 // @f3 0x00ca87c0
+// Start-up code: registers the setting "fCoverFiringReloadClipPercent".
 #include <stdlib.h>
 
 namespace f3m_00ca87c0 {
@@ -34720,6 +35850,7 @@ void __cdecl FUN_00ca87c0()
 }
 
 // @f3 0x00cb15e0
+// Start-up code: registers the setting "fVATSMoveCameraMaxSpeed".
 #include <stdlib.h>
 
 namespace f3m_00cb15e0 {
@@ -34758,6 +35889,7 @@ void __cdecl FUN_00cb15e0()
 }
 
 // @f3 0x00cbe1d0
+// Start-up code: registers the setting "fExplosionShudderDurationX".
 #include <stdlib.h>
 
 namespace f3m_00cbe1d0 {
@@ -34796,6 +35928,7 @@ void __cdecl FUN_00cbe1d0()
 }
 
 // @f3 0x00cb4a60
+// Start-up code: registers the setting "fAIExplosiveWeaponDamageMult".
 #include <stdlib.h>
 
 namespace f3m_00cb4a60 {
@@ -34834,6 +35967,7 @@ void __cdecl FUN_00cb4a60()
 }
 
 // @f3 0x00cba0f0
+// Start-up code: registers the setting "fPersuasionAccuracyMaxDisposition".
 #include <stdlib.h>
 
 namespace f3m_00cba0f0 {
@@ -34872,6 +36006,7 @@ void __cdecl FUN_00cba0f0()
 }
 
 // @f3 0x00caa020
+// Start-up code: registers the setting "fCombatFleeBoostConfidenceTargetRadius".
 #include <stdlib.h>
 
 namespace f3m_00caa020 {
@@ -34910,6 +36045,7 @@ void __cdecl FUN_00caa020()
 }
 
 // @f3 0x00cb9af0
+// Start-up code: registers the setting "iPersuasionDemandDisposition".
 #include <stdlib.h>
 
 namespace f3m_00cb9af0 {
@@ -34948,6 +36084,7 @@ void __cdecl FUN_00cb9af0()
 }
 
 // @f3 0x00cba570
+// Start-up code: registers the setting "fPersuasionMaxInput".
 #include <stdlib.h>
 
 namespace f3m_00cba570 {
@@ -34986,6 +36123,7 @@ void __cdecl FUN_00cba570()
 }
 
 // @f3 0x00caaaa0
+// Start-up code: registers the setting "fCombatSearchCheckDoorDistance".
 #include <stdlib.h>
 
 namespace f3m_00caaaa0 {
@@ -35024,6 +36162,7 @@ void __cdecl FUN_00caaaa0()
 }
 
 // @f3 0x00cbd390
+// Start-up code: registers the setting "fPlayerMaxResistance".
 #include <stdlib.h>
 
 namespace f3m_00cbd390 {
@@ -35062,6 +36201,7 @@ void __cdecl FUN_00cbd390()
 }
 
 // @f3 0x00caf960
+// Start-up code: registers the setting "fFatigueAttackWeaponMult".
 #include <stdlib.h>
 
 namespace f3m_00caf960 {
@@ -35100,6 +36240,7 @@ void __cdecl FUN_00caf960()
 }
 
 // @f3 0x00cb9eb0
+// Start-up code: registers the setting "fPersuasionMinDispostion".
 #include <stdlib.h>
 
 namespace f3m_00cb9eb0 {
@@ -35138,6 +36279,7 @@ void __cdecl FUN_00cb9eb0()
 }
 
 // @f3 0x00caf120
+// Start-up code: registers the setting "fCombatStepAdvanceDistance".
 #include <stdlib.h>
 
 namespace f3m_00caf120 {
@@ -35176,6 +36318,7 @@ void __cdecl FUN_00caf120()
 }
 
 // @f3 0x00cae760
+// Start-up code: registers the setting "fWeaponConditionSpread10".
 #include <stdlib.h>
 
 namespace f3m_00cae760 {
@@ -35214,6 +36357,7 @@ void __cdecl FUN_00cae760()
 }
 
 // @f3 0x00cb27e0
+// Start-up code: registers the setting "fDeathForceRangedForceMax".
 #include <stdlib.h>
 
 namespace f3m_00cb27e0 {
@@ -35252,6 +36396,7 @@ void __cdecl FUN_00cb27e0()
 }
 
 // @f3 0x00ca9600
+// Start-up code: registers the setting "fCombatDetectionBufferTime".
 #include <stdlib.h>
 
 namespace f3m_00ca9600 {
@@ -35290,6 +36435,7 @@ void __cdecl FUN_00ca9600()
 }
 
 // @f3 0x00ca24f0
+// Start-up code: registers the setting "fLockLevelBase".
 #include <stdlib.h>
 
 namespace f3m_00ca24f0 {
@@ -35328,6 +36474,7 @@ void __cdecl FUN_00ca24f0()
 }
 
 // @f3 0x00cb6a90
+// Start-up code: registers the setting "fJumpFallRiderMult".
 #include <stdlib.h>
 
 namespace f3m_00cb6a90 {
@@ -35366,6 +36513,7 @@ void __cdecl FUN_00cb6a90()
 }
 
 // @f3 0x00cbabd0
+// Start-up code: registers the setting "fPotionT1AleDurMult".
 #include <stdlib.h>
 
 namespace f3m_00cbabd0 {
@@ -35404,6 +36552,7 @@ void __cdecl FUN_00cbabd0()
 }
 
 // @f3 0x00cb1400
+// Start-up code: registers the setting "fVATSTargetActorZMultFar".
 #include <stdlib.h>
 
 namespace f3m_00cb1400 {
@@ -35442,6 +36591,7 @@ void __cdecl FUN_00cb1400()
 }
 
 // @f3 0x00cbdff0
+// Start-up code: registers the setting "fGameplayImpulseMultProp".
 #include <stdlib.h>
 
 namespace f3m_00cbdff0 {
@@ -35480,6 +36630,7 @@ void __cdecl FUN_00cbdff0()
 }
 
 // @f3 0x00cbccd0
+// Start-up code: registers the setting "iClassWarrior".
 #include <stdlib.h>
 
 namespace f3m_00cbccd0 {
@@ -35518,6 +36669,7 @@ void __cdecl FUN_00cbccd0()
 }
 
 // @f3 0x00ca3ab0
+// Start-up code: registers the setting "fFirstPersonHandChaseSeconds".
 #include <stdlib.h>
 
 namespace f3m_00ca3ab0 {
@@ -35556,6 +36708,7 @@ void __cdecl FUN_00ca3ab0()
 }
 
 // @f3 0x00cb6f70
+// Start-up code: registers the setting "fPerkHeavyArmorNoviceDamageMult".
 #include <stdlib.h>
 
 namespace f3m_00cb6f70 {
@@ -35594,6 +36747,7 @@ void __cdecl FUN_00cb6f70()
 }
 
 // @f3 0x00cb8d70
+// Start-up code: registers the setting "fPersAdmireWillp".
 #include <stdlib.h>
 
 namespace f3m_00cb8d70 {
@@ -35632,6 +36786,7 @@ void __cdecl FUN_00cb8d70()
 }
 
 // @f3 0x00ca2310
+// Start-up code: registers the setting "fPickSpring4".
 #include <stdlib.h>
 
 namespace f3m_00ca2310 {
@@ -35670,6 +36825,7 @@ void __cdecl FUN_00ca2310()
 }
 
 // @f3 0x00cb2780
+// Start-up code: registers the setting "fDeathForceRangedForceMin".
 #include <stdlib.h>
 
 namespace f3m_00cb2780 {
@@ -35708,6 +36864,7 @@ void __cdecl FUN_00cb2780()
 }
 
 // @f3 0x00ca8460
+// Start-up code: registers the setting "fPickupWeaponTargetUnreachableDistanceMult".
 #include <stdlib.h>
 
 namespace f3m_00ca8460 {
@@ -35746,6 +36903,7 @@ void __cdecl FUN_00ca8460()
 }
 
 // @f3 0x00cad0e0
+// Start-up code: registers the setting "fVATSPlaybackDelay".
 #include <stdlib.h>
 
 namespace f3m_00cad0e0 {
@@ -35784,6 +36942,7 @@ void __cdecl FUN_00cad0e0()
 }
 
 // @f3 0x00cbd5d0
+// Start-up code: registers the setting "fObjectHitTwoHandReach".
 #include <stdlib.h>
 
 namespace f3m_00cbd5d0 {
@@ -35822,6 +36981,7 @@ void __cdecl FUN_00cbd5d0()
 }
 
 // @f3 0x00ca1050
+// Start-up code: registers the setting "fAiAcquirePickBase".
 #include <stdlib.h>
 
 namespace f3m_00ca1050 {
@@ -35860,6 +37020,7 @@ void __cdecl FUN_00ca1050()
 }
 
 // @f3 0x00caff00
+// Start-up code: registers the setting "fGunSpreadCondMult".
 #include <stdlib.h>
 
 namespace f3m_00caff00 {
@@ -35898,6 +37059,7 @@ void __cdecl FUN_00caff00()
 }
 
 // @f3 0x00ca3b10
+// Start-up code: registers the setting "fFirstPersonHandChaseSecondsAttack".
 #include <stdlib.h>
 
 namespace f3m_00ca3b10 {
@@ -35936,6 +37098,7 @@ void __cdecl FUN_00ca3b10()
 }
 
 // @f3 0x00cb6430
+// Start-up code: registers the setting "fMoveWeightMax".
 #include <stdlib.h>
 
 namespace f3m_00cb6430 {
@@ -35974,6 +37137,7 @@ void __cdecl FUN_00cb6430()
 }
 
 // @f3 0x00cb0560
+// Start-up code: registers the setting "fGunSpreadRunBase".
 #include <stdlib.h>
 
 namespace f3m_00cb0560 {
@@ -36012,6 +37176,7 @@ void __cdecl FUN_00cb0560()
 }
 
 // @f3 0x00cadec0
+// Start-up code: registers the setting "fWeaponConditionRateOfFire8".
 #include <stdlib.h>
 
 namespace f3m_00cadec0 {
@@ -36050,6 +37215,7 @@ void __cdecl FUN_00cadec0()
 }
 
 // @f3 0x00ca64b0
+// Start-up code: registers the setting "fAVDNPCHealthEnduranceMult".
 #include <stdlib.h>
 
 namespace f3m_00ca64b0 {
@@ -36088,6 +37254,7 @@ void __cdecl FUN_00ca64b0()
 }
 
 // @f3 0x00cbf9d0
+// Start-up code: registers the setting "fDiffMultHPToPCH".
 #include <stdlib.h>
 
 namespace f3m_00cbf9d0 {
@@ -36126,6 +37293,7 @@ void __cdecl FUN_00cbf9d0()
 }
 
 // @f3 0x00ca6930
+// Start-up code: registers the setting "fAVDHealRateEndurance10Bonus".
 #include <stdlib.h>
 
 namespace f3m_00ca6930 {
@@ -36164,6 +37332,7 @@ void __cdecl FUN_00ca6930()
 }
 
 // @f3 0x00ca62d0
+// Start-up code: registers the setting "fDetectionLargeActorThreshold".
 #include <stdlib.h>
 
 namespace f3m_00ca62d0 {
@@ -36202,6 +37371,7 @@ void __cdecl FUN_00ca62d0()
 }
 
 // @f3 0x00cab1c0
+// Start-up code: registers the setting "fCombatThreatTimedExplosionLength".
 #include <stdlib.h>
 
 namespace f3m_00cab1c0 {
@@ -36240,6 +37410,7 @@ void __cdecl FUN_00cab1c0()
 }
 
 // @f3 0x00cb6d30
+// Start-up code: registers the setting "iPerkHeavyArmorSinkSum".
 #include <stdlib.h>
 
 namespace f3m_00cb6d30 {
@@ -36278,6 +37449,7 @@ void __cdecl FUN_00cb6d30()
 }
 
 // @f3 0x00caa140
+// Start-up code: registers the setting "fCombatFleeTargetAvoidCost".
 #include <stdlib.h>
 
 namespace f3m_00caa140 {
@@ -36316,6 +37488,7 @@ void __cdecl FUN_00caa140()
 }
 
 // @f3 0x00cbfcd0
+// Start-up code: registers the setting "fDiffMultXPE".
 #include <stdlib.h>
 
 namespace f3m_00cbfcd0 {
@@ -36354,6 +37527,7 @@ void __cdecl FUN_00cbfcd0()
 }
 
 // @f3 0x00cb70f0
+// Start-up code: registers the setting "iHorseTurnDegreesPerSecond".
 #include <stdlib.h>
 
 namespace f3m_00cb70f0 {
@@ -36392,6 +37566,7 @@ void __cdecl FUN_00cb70f0()
 }
 
 // @f3 0x00ca76e0
+// Start-up code: registers the setting "fAIRangMagicSpellMult".
 #include <stdlib.h>
 
 namespace f3m_00ca76e0 {
@@ -36430,6 +37605,7 @@ void __cdecl FUN_00ca76e0()
 }
 
 // @f3 0x00cb6070
+// Start-up code: registers the setting "iArmorBaseSkill".
 #include <stdlib.h>
 
 namespace f3m_00cb6070 {
@@ -36468,6 +37644,7 @@ void __cdecl FUN_00cb6070()
 }
 
 // @f3 0x00cb75d0
+// Start-up code: registers the setting "fBarterBuyMult".
 #include <stdlib.h>
 
 namespace f3m_00cb75d0 {
@@ -36506,6 +37683,7 @@ void __cdecl FUN_00cb75d0()
 }
 
 // @f3 0x00cb9a30
+// Start-up code: registers the setting "iPersuasionMiddle".
 #include <stdlib.h>
 
 namespace f3m_00cb9a30 {
@@ -36544,6 +37722,7 @@ void __cdecl FUN_00cb9a30()
 }
 
 // @f3 0x00cad860
+// Start-up code: registers the setting "fWeaponConditionJam1".
 #include <stdlib.h>
 
 namespace f3m_00cad860 {
@@ -36582,6 +37761,7 @@ void __cdecl FUN_00cad860()
 }
 
 // @f3 0x00cad800
+// Start-up code: registers the setting "fVATSAutomaticMeleeDamageMult".
 #include <stdlib.h>
 
 namespace f3m_00cad800 {
@@ -36620,6 +37800,7 @@ void __cdecl FUN_00cad800()
 }
 
 // @f3 0x00cb8a70
+// Start-up code: registers the setting "fTorchLightLevelInterior".
 #include <stdlib.h>
 
 namespace f3m_00cb8a70 {
@@ -36658,6 +37839,7 @@ void __cdecl FUN_00cb8a70()
 }
 
 // @f3 0x00cb2d20
+// Start-up code: registers the setting "fPerkLightArmorMasterRatingMult".
 #include <stdlib.h>
 
 namespace f3m_00cb2d20 {
@@ -36696,6 +37878,7 @@ void __cdecl FUN_00cb2d20()
 }
 
 // @f3 0x00cacd80
+// Start-up code: registers the setting "fVATSPlayerTimeUpdateMult".
 #include <stdlib.h>
 
 namespace f3m_00cacd80 {
@@ -36734,6 +37917,7 @@ void __cdecl FUN_00cacd80()
 }
 
 // @f3 0x00cb09e0
+// Start-up code: registers the setting "iDebrisMaxCount".
 #include <stdlib.h>
 
 namespace f3m_00cb09e0 {
@@ -36772,6 +37956,7 @@ void __cdecl FUN_00cb09e0()
 }
 
 // @f3 0x00ca5430
+// Start-up code: registers the setting "fSandboxSleepDurationMax".
 #include <stdlib.h>
 
 namespace f3m_00ca5430 {
@@ -36810,6 +37995,7 @@ void __cdecl FUN_00ca5430()
 }
 
 // @f3 0x00ca9b40
+// Start-up code: registers the setting "fCombatItemBuffTimer".
 #include <stdlib.h>
 
 namespace f3m_00ca9b40 {
@@ -36848,6 +38034,7 @@ void __cdecl FUN_00ca9b40()
 }
 
 // @f3 0x00cb4520
+// Start-up code: registers the setting "sBloodSplatterFlare01Filename".
 #include <stdlib.h>
 
 namespace f3m_00cb4520 {
@@ -36886,6 +38073,7 @@ void __cdecl FUN_00cb4520()
 }
 
 // @f3 0x00cb4280
+// Start-up code: registers the setting "fBloodSplatterOpacityChance".
 #include <stdlib.h>
 
 namespace f3m_00cb4280 {
@@ -36924,6 +38112,7 @@ void __cdecl FUN_00cb4280()
 }
 
 // @f3 0x00cb68b0
+// Start-up code: registers the setting "fJumpFallHeightExponent".
 #include <stdlib.h>
 
 namespace f3m_00cb68b0 {
@@ -36962,6 +38151,7 @@ void __cdecl FUN_00cb68b0()
 }
 
 // @f3 0x00ca1ad0
+// Start-up code: registers the setting "fDistanceProjectileExplosionDetection".
 #include <stdlib.h>
 
 namespace f3m_00ca1ad0 {
@@ -37000,6 +38190,7 @@ void __cdecl FUN_00ca1ad0()
 }
 
 // @f3 0x00ca8e80
+// Start-up code: registers the setting "fAutomaticWeaponBurstCooldownTime".
 #include <stdlib.h>
 
 namespace f3m_00ca8e80 {
@@ -37038,6 +38229,7 @@ void __cdecl FUN_00ca8e80()
 }
 
 // @f3 0x00cbab10
+// Start-up code: registers the setting "fPotionT1CalDurMult".
 #include <stdlib.h>
 
 namespace f3m_00cbab10 {
@@ -37076,6 +38268,7 @@ void __cdecl FUN_00cbab10()
 }
 
 // @f3 0x00ca3210
+// Start-up code: registers the setting "fAITrespassWarningTimer".
 #include <stdlib.h>
 
 namespace f3m_00ca3210 {
@@ -37114,6 +38307,7 @@ void __cdecl FUN_00ca3210()
 }
 
 // @f3 0x00ca8ac0
+// Start-up code: registers the setting "fCombatIronSightsDistance".
 #include <stdlib.h>
 
 namespace f3m_00ca8ac0 {
@@ -37152,6 +38346,7 @@ void __cdecl FUN_00ca8ac0()
 }
 
 // @f3 0x00cbe710
+// Start-up code: registers the setting "iXPRewardDiscoverMapMarker".
 #include <stdlib.h>
 
 namespace f3m_00cbe710 {
@@ -37190,6 +38385,7 @@ void __cdecl FUN_00cbe710()
 }
 
 // @f3 0x00ca7290
+// Start-up code: registers the setting "fAVDUnarmedDamageMult".
 #include <stdlib.h>
 
 namespace f3m_00ca7290 {
@@ -37228,6 +38424,7 @@ void __cdecl FUN_00ca7290()
 }
 
 // @f3 0x00cb57e0
+// Start-up code: registers the setting "fVATSDistanceFactor".
 #include <stdlib.h>
 
 namespace f3m_00cb57e0 {
@@ -37266,6 +38463,7 @@ void __cdecl FUN_00cb57e0()
 }
 
 // @f3 0x00ca47d0
+// Start-up code: registers the setting "fDyingTimer".
 #include <stdlib.h>
 
 namespace f3m_00ca47d0 {
@@ -37304,6 +38502,7 @@ void __cdecl FUN_00ca47d0()
 }
 
 // @f3 0x00ca4dd0
+// Start-up code: registers the setting "iStealWarnings".
 #include <stdlib.h>
 
 namespace f3m_00ca4dd0 {
@@ -37342,6 +38541,7 @@ void __cdecl FUN_00ca4dd0()
 }
 
 // @f3 0x00cab940
+// Start-up code: registers the setting "fCombatThreatRatioUpdateTime".
 #include <stdlib.h>
 
 namespace f3m_00cab940 {
@@ -37380,6 +38580,7 @@ void __cdecl FUN_00cab940()
 }
 
 // @f3 0x00ca8880
+// Start-up code: registers the setting "fEmbeddedWeaponSwitchTime".
 #include <stdlib.h>
 
 namespace f3m_00ca8880 {
@@ -37418,6 +38619,7 @@ void __cdecl FUN_00ca8880()
 }
 
 // @f3 0x00cad080
+// Start-up code: registers the setting "fVATSImageSpaceTransitionTime".
 #include <stdlib.h>
 
 namespace f3m_00cad080 {
@@ -37456,6 +38658,7 @@ void __cdecl FUN_00cad080()
 }
 
 // @f3 0x00cb7e10
+// Start-up code: registers the setting "iLevelUp04Mult".
 #include <stdlib.h>
 
 namespace f3m_00cb7e10 {
@@ -37494,6 +38697,7 @@ void __cdecl FUN_00cb7e10()
 }
 
 // @f3 0x00cb6bb0
+// Start-up code: registers the setting "fJumpDoubleMult".
 #include <stdlib.h>
 
 namespace f3m_00cb6bb0 {
@@ -37532,6 +38736,7 @@ void __cdecl FUN_00cb6bb0()
 }
 
 // @f3 0x00cb3020
+// Start-up code: registers the setting "fCombatInTheWayTimer".
 #include <stdlib.h>
 
 namespace f3m_00cb3020 {
@@ -37570,6 +38775,7 @@ void __cdecl FUN_00cb3020()
 }
 
 // @f3 0x00cb0aa0
+// Start-up code: registers the setting "fGunWobbleMultScope".
 #include <stdlib.h>
 
 namespace f3m_00cb0aa0 {
@@ -37608,6 +38814,7 @@ void __cdecl FUN_00cb0aa0()
 }
 
 // @f3 0x00ca5eb0
+// Start-up code: registers the setting "fFollowWalkMaxSpeedupMultiplier".
 #include <stdlib.h>
 
 namespace f3m_00ca5eb0 {
@@ -37646,6 +38853,7 @@ void __cdecl FUN_00ca5eb0()
 }
 
 // @f3 0x00cbc2b0
+// Start-up code: registers the setting "iNPCBasePerLevelHealthMult".
 #include <stdlib.h>
 
 namespace f3m_00cbc2b0 {
@@ -37684,6 +38892,7 @@ void __cdecl FUN_00cbc2b0()
 }
 
 // @f3 0x00ca55b0
+// Start-up code: registers the setting "fSandboxLunchMax".
 #include <stdlib.h>
 
 namespace f3m_00ca55b0 {
@@ -37722,6 +38931,7 @@ void __cdecl FUN_00ca55b0()
 }
 
 // @f3 0x00cae700
+// Start-up code: registers the setting "fWeaponConditionSpread9".
 #include <stdlib.h>
 
 namespace f3m_00cae700 {
@@ -37760,6 +38970,7 @@ void __cdecl FUN_00cae700()
 }
 
 // @f3 0x00ca7980
+// Start-up code: registers the setting "fAIDodgeDecisionBase".
 #include <stdlib.h>
 
 namespace f3m_00ca7980 {
@@ -37798,6 +39009,7 @@ void __cdecl FUN_00ca7980()
 }
 
 // @f3 0x00cb0200
+// Start-up code: registers the setting "fGunSpreadHeadMult".
 #include <stdlib.h>
 
 namespace f3m_00cb0200 {
@@ -37836,6 +39048,7 @@ void __cdecl FUN_00cb0200()
 }
 
 // @f3 0x00ca6b10
+// Start-up code: registers the setting "fAVDSkillLuckBonusMult".
 #include <stdlib.h>
 
 namespace f3m_00ca6b10 {
@@ -37874,6 +39087,7 @@ void __cdecl FUN_00ca6b10()
 }
 
 // @f3 0x00cb9b50
+// Start-up code: registers the setting "fDetectionTimerSetting".
 #include <stdlib.h>
 
 namespace f3m_00cb9b50 {
@@ -37912,6 +39126,7 @@ void __cdecl FUN_00cb9b50()
 }
 
 // @f3 0x00cbf550
+// Start-up code: registers the setting "fImpactShaderMinMagnitude".
 #include <stdlib.h>
 
 namespace f3m_00cbf550 {
@@ -37950,6 +39165,7 @@ void __cdecl FUN_00cbf550()
 }
 
 // @f3 0x00cb5a80
+// Start-up code: registers the setting "fVATSStealthMult".
 #include <stdlib.h>
 
 namespace f3m_00cb5a80 {
@@ -37988,6 +39204,7 @@ void __cdecl FUN_00cb5a80()
 }
 
 // @f3 0x00cb6a30
+// Start-up code: registers the setting "fJumpFallSkillMult".
 #include <stdlib.h>
 
 namespace f3m_00cb6a30 {
@@ -38026,6 +39243,7 @@ void __cdecl FUN_00cb6a30()
 }
 
 // @f3 0x00cadb60
+// Start-up code: registers the setting "fWeaponConditionJam9".
 #include <stdlib.h>
 
 namespace f3m_00cadb60 {
@@ -38064,6 +39282,7 @@ void __cdecl FUN_00cadb60()
 }
 
 // @f3 0x00ca8280
+// Start-up code: registers the setting "fPickupWeaponMeleeDistanceMin".
 #include <stdlib.h>
 
 namespace f3m_00ca8280 {
@@ -38102,6 +39321,7 @@ void __cdecl FUN_00ca8280()
 }
 
 // @f3 0x00caf900
+// Start-up code: registers the setting "fFatigueAttackWeaponBase".
 #include <stdlib.h>
 
 namespace f3m_00caf900 {
@@ -38140,6 +39360,7 @@ void __cdecl FUN_00caf900()
 }
 
 // @f3 0x00cb9490
+// Start-up code: registers the setting "fPersBoastConf".
 #include <stdlib.h>
 
 namespace f3m_00cb9490 {
@@ -38178,6 +39399,7 @@ void __cdecl FUN_00cb9490()
 }
 
 // @f3 0x00cb8dd0
+// Start-up code: registers the setting "fPersAdmirePers".
 #include <stdlib.h>
 
 namespace f3m_00cb8dd0 {
@@ -38216,6 +39438,7 @@ void __cdecl FUN_00cb8dd0()
 }
 
 // @f3 0x00ca6ff0
+// Start-up code: registers the setting "fAVDSkillUnarmedBase".
 #include <stdlib.h>
 
 namespace f3m_00ca6ff0 {
@@ -38254,6 +39477,7 @@ void __cdecl FUN_00ca6ff0()
 }
 
 // @f3 0x00ca2fd0
+// Start-up code: registers the setting "fAIHoldDefaultHeadTrackTimer".
 #include <stdlib.h>
 
 namespace f3m_00ca2fd0 {
@@ -38292,6 +39516,7 @@ void __cdecl FUN_00ca2fd0()
 }
 
 // @f3 0x00ca2a90
+// Start-up code: registers the setting "fAIPursueDistanceLineOfSight".
 #include <stdlib.h>
 
 namespace f3m_00ca2a90 {
@@ -38330,6 +39555,7 @@ void __cdecl FUN_00ca2a90()
 }
 
 // @f3 0x00ca9480
+// Start-up code: registers the setting "iCombatTargetLostRemoveSearchCount".
 #include <stdlib.h>
 
 namespace f3m_00ca9480 {
@@ -38368,6 +39594,7 @@ void __cdecl FUN_00ca9480()
 }
 
 // @f3 0x00cbded0
+// Start-up code: registers the setting "fGameplayImpulseScale".
 #include <stdlib.h>
 
 namespace f3m_00cbded0 {
@@ -38406,6 +39633,7 @@ void __cdecl FUN_00cbded0()
 }
 
 // @f3 0x00ca38d0
+// Start-up code: registers the setting "fVanityModeAutoYDegrees".
 #include <stdlib.h>
 
 namespace f3m_00ca38d0 {
@@ -38444,6 +39672,7 @@ void __cdecl FUN_00ca38d0()
 }
 
 // @f3 0x00cadf80
+// Start-up code: registers the setting "fWeaponConditionRateOfFire10".
 #include <stdlib.h>
 
 namespace f3m_00cadf80 {
@@ -38482,6 +39711,7 @@ void __cdecl FUN_00cadf80()
 }
 
 // @f3 0x00ca4d70
+// Start-up code: registers the setting "iDispKaramMax".
 #include <stdlib.h>
 
 namespace f3m_00ca4d70 {
@@ -38520,6 +39750,7 @@ void __cdecl FUN_00ca4d70()
 }
 
 // @f3 0x00ca14d0
+// Start-up code: registers the setting "fAISocialRadiusToTriggerConversation".
 #include <stdlib.h>
 
 namespace f3m_00ca14d0 {
@@ -38558,6 +39789,7 @@ void __cdecl FUN_00ca14d0()
 }
 
 // @f3 0x00ca56d0
+// Start-up code: registers the setting "fSandboxMealDurationMin".
 namespace f3m_00ca56d0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -38581,6 +39813,7 @@ void __cdecl FUN_00ca56d0()
 }   // namespace f3m_00ca56d0
 
 // @f3 0x00ca6ed0
+// Start-up code: registers the setting "fAVDSkillSmallGunsBase".
 #include <stdlib.h>
 
 namespace f3m_00ca6ed0 {
@@ -38619,6 +39852,7 @@ void __cdecl FUN_00ca6ed0()
 }
 
 // @f3 0x00cb5ae0
+// Start-up code: registers the setting "fVATSGrenadeTargetArea".
 #include <stdlib.h>
 
 namespace f3m_00cb5ae0 {
@@ -38657,6 +39891,7 @@ void __cdecl FUN_00cb5ae0()
 }
 
 // @f3 0x00cbca30
+// Start-up code: registers the setting "iClassPilgrim".
 #include <stdlib.h>
 
 namespace f3m_00cbca30 {
@@ -38695,6 +39930,7 @@ void __cdecl FUN_00cbca30()
 }
 
 // @f3 0x00cb2c00
+// Start-up code: registers the setting "iPerkMarksmanKnockdownChance".
 #include <stdlib.h>
 
 namespace f3m_00cb2c00 {
@@ -38733,6 +39969,7 @@ void __cdecl FUN_00cb2c00()
 }
 
 // @f3 0x00cbd210
+// Start-up code: registers the setting "fEssentialDeathTime".
 #include <stdlib.h>
 
 namespace f3m_00cbd210 {
@@ -38771,6 +40008,7 @@ void __cdecl FUN_00cbd210()
 }
 
 // @f3 0x00cab8e0
+// Start-up code: registers the setting "fCombatStrengthUpdateTime".
 #include <stdlib.h>
 
 namespace f3m_00cab8e0 {
@@ -38809,6 +40047,7 @@ void __cdecl FUN_00cab8e0()
 }
 
 // @f3 0x00ca1a70
+// Start-up code: registers the setting "fIdleChatterCommentTimerMax".
 #include <stdlib.h>
 
 namespace f3m_00ca1a70 {
@@ -38847,6 +40086,7 @@ void __cdecl FUN_00ca1a70()
 }
 
 // @f3 0x00cbc5b0
+// Start-up code: registers the setting "fRumbleStruckStrength".
 #include <stdlib.h>
 
 namespace f3m_00cbc5b0 {
@@ -38885,6 +40125,7 @@ void __cdecl FUN_00cbc5b0()
 }
 
 // @f3 0x00cac120
+// Start-up code: registers the setting "fDamageStrengthMult".
 #include <stdlib.h>
 
 namespace f3m_00cac120 {
@@ -38923,6 +40164,7 @@ void __cdecl FUN_00cac120()
 }
 
 // @f3 0x00ca6390
+// Start-up code: registers the setting "fAVDHealthEnduranceMult".
 #include <stdlib.h>
 
 namespace f3m_00ca6390 {
@@ -38961,6 +40203,7 @@ void __cdecl FUN_00ca6390()
 }
 
 // @f3 0x00ca8e20
+// Start-up code: registers the setting "fAutomaticWeaponBurstFireTime".
 #include <stdlib.h>
 
 namespace f3m_00ca8e20 {
@@ -38999,6 +40242,7 @@ void __cdecl FUN_00ca8e20()
 }
 
 // @f3 0x00cb2f60
+// Start-up code: registers the setting "fCombatCollectAlliesTimer".
 #include <stdlib.h>
 
 namespace f3m_00cb2f60 {
@@ -39037,6 +40281,7 @@ void __cdecl FUN_00cb2f60()
 }
 
 // @f3 0x00ca7560
+// Start-up code: registers the setting "fAIMeleeArmorMult".
 #include <stdlib.h>
 
 namespace f3m_00ca7560 {
@@ -39075,6 +40320,7 @@ void __cdecl FUN_00ca7560()
 }
 
 // @f3 0x00ca45f0
+// Start-up code: registers the setting "fFleeIsSafeTimer".
 #include <stdlib.h>
 
 namespace f3m_00ca45f0 {
@@ -39113,6 +40359,7 @@ void __cdecl FUN_00ca45f0()
 }
 
 // @f3 0x00cb3080
+// Start-up code: registers the setting "fCombatBuffStandoffTimer".
 #include <stdlib.h>
 
 namespace f3m_00cb3080 {
@@ -39151,6 +40398,7 @@ void __cdecl FUN_00cb3080()
 }
 
 // @f3 0x00ca17d0
+// Start-up code: registers the setting "fAIRadiusToRunDetectionInterior".
 #include <stdlib.h>
 
 namespace f3m_00ca17d0 {
@@ -39189,6 +40437,7 @@ void __cdecl FUN_00ca17d0()
 }
 
 // @f3 0x00cb3e00
+// Start-up code: registers the setting "iCombatCrippledTorsoHitStaggerChance".
 #include <stdlib.h>
 
 namespace f3m_00cb3e00 {
@@ -39227,6 +40476,7 @@ void __cdecl FUN_00cb3e00()
 }
 
 // @f3 0x00ca7740
+// Start-up code: registers the setting "fAIFleeHealthMult".
 #include <stdlib.h>
 
 namespace f3m_00ca7740 {
@@ -39265,6 +40515,7 @@ void __cdecl FUN_00ca7740()
 }
 
 // @f3 0x00cab220
+// Start-up code: registers the setting "fCombatThreatExplosiveObjectThreatTime".
 #include <stdlib.h>
 
 namespace f3m_00cab220 {
@@ -39303,6 +40554,7 @@ void __cdecl FUN_00cab220()
 }
 
 // @f3 0x00cb80b0
+// Start-up code: registers the setting "fSkillUseSpecMult".
 #include <stdlib.h>
 
 namespace f3m_00cb80b0 {
@@ -39341,6 +40593,7 @@ void __cdecl FUN_00cb80b0()
 }
 
 // @f3 0x00caf6c0
+// Start-up code: registers the setting "fKnockbackAgilBase".
 #include <stdlib.h>
 
 namespace f3m_00caf6c0 {
@@ -39379,6 +40632,7 @@ void __cdecl FUN_00caf6c0()
 }
 
 // @f3 0x00cb9e50
+// Start-up code: registers the setting "fPersuasionShape".
 #include <stdlib.h>
 
 namespace f3m_00cb9e50 {
@@ -39417,6 +40671,7 @@ void __cdecl FUN_00cb9e50()
 }
 
 // @f3 0x00cbcc70
+// Start-up code: registers the setting "iClassPriest".
 #include <stdlib.h>
 
 namespace f3m_00cbcc70 {
@@ -39455,6 +40710,7 @@ void __cdecl FUN_00cbcc70()
 }
 
 // @f3 0x00ca90c0
+// Start-up code: registers the setting "fCombatMissileImpaleDepth".
 #include <stdlib.h>
 
 namespace f3m_00ca90c0 {
@@ -39493,6 +40749,7 @@ void __cdecl FUN_00ca90c0()
 }
 
 // @f3 0x00caf180
+// Start-up code: registers the setting "fCombatSpeakAttackChance".
 #include <stdlib.h>
 
 namespace f3m_00caf180 {
@@ -39531,6 +40788,7 @@ void __cdecl FUN_00caf180()
 }
 
 // @f3 0x00cb7510
+// Start-up code: registers the setting "fBarterBuyBase".
 #include <stdlib.h>
 
 namespace f3m_00cb7510 {
@@ -39569,6 +40827,7 @@ void __cdecl FUN_00cb7510()
 }
 
 // @f3 0x00cad140
+// Start-up code: registers the setting "fVATSCamTransRBStrengthCap".
 #include <stdlib.h>
 
 namespace f3m_00cad140 {
@@ -39607,6 +40866,7 @@ void __cdecl FUN_00cad140()
 }
 
 // @f3 0x00cb3140
+// Start-up code: registers the setting "fCombatRangedStandoffTimer".
 #include <stdlib.h>
 
 namespace f3m_00cb3140 {
@@ -39645,6 +40905,7 @@ void __cdecl FUN_00cb3140()
 }
 
 // @f3 0x00cbd510
+// Start-up code: registers the setting "fObjectHitH2HReach".
 #include <stdlib.h>
 
 namespace f3m_00cbd510 {
@@ -39683,6 +40944,7 @@ void __cdecl FUN_00cbd510()
 }
 
 // @f3 0x00cb0920
+// Start-up code: registers the setting "fGunReferenceSkill".
 #include <stdlib.h>
 
 namespace f3m_00cb0920 {
@@ -39721,6 +40983,7 @@ void __cdecl FUN_00cb0920()
 }
 
 // @f3 0x00caa680
+// Start-up code: registers the setting "fCombatSearchBufferDistance".
 #include <stdlib.h>
 
 namespace f3m_00caa680 {
@@ -39759,6 +41022,7 @@ void __cdecl FUN_00caa680()
 }
 
 // @f3 0x00caba60
+// Start-up code: registers the setting "fCombatConfidenceModifierMax".
 #include <stdlib.h>
 
 namespace f3m_00caba60 {
@@ -39797,6 +41061,7 @@ void __cdecl FUN_00caba60()
 }
 
 // @f3 0x00caf360
+// Start-up code: registers the setting "fCombatForwardAttackChance".
 #include <stdlib.h>
 
 namespace f3m_00caf360 {
@@ -39835,6 +41100,7 @@ void __cdecl FUN_00caf360()
 }
 
 // @f3 0x00cafcc0
+// Start-up code: registers the setting "fFleeDistanceExterior".
 #include <stdlib.h>
 
 namespace f3m_00cafcc0 {
@@ -39873,6 +41139,7 @@ void __cdecl FUN_00cafcc0()
 }
 
 // @f3 0x00ca2190
+// Start-up code: registers the setting "fPickNumMult".
 #include <stdlib.h>
 
 namespace f3m_00ca2190 {
@@ -39911,6 +41178,7 @@ void __cdecl FUN_00ca2190()
 }
 
 // @f3 0x00ca4890
+// Start-up code: registers the setting "fPlayerDeathReloadTime".
 #include <stdlib.h>
 
 namespace f3m_00ca4890 {
@@ -39949,6 +41217,7 @@ void __cdecl FUN_00ca4890()
 }
 
 // @f3 0x00cb01a0
+// Start-up code: registers the setting "fGunSpreadHeadBase".
 #include <stdlib.h>
 
 namespace f3m_00cb01a0 {
@@ -39987,6 +41256,7 @@ void __cdecl FUN_00cb01a0()
 }
 
 // @f3 0x00cb0bc0
+// Start-up code: registers the setting "fMineAgeMax".
 #include <stdlib.h>
 
 namespace f3m_00cb0bc0 {
@@ -40025,6 +41295,7 @@ void __cdecl FUN_00cb0bc0()
 }
 
 // @f3 0x00ca5370
+// Start-up code: registers the setting "fSandboxSleepStartMax".
 #include <stdlib.h>
 
 namespace f3m_00ca5370 {
@@ -40063,6 +41334,7 @@ void __cdecl FUN_00ca5370()
 }
 
 // @f3 0x00cb6cd0
+// Start-up code: registers the setting "iPerkHeavyArmorJumpSum".
 #include <stdlib.h>
 
 namespace f3m_00cb6cd0 {
@@ -40101,6 +41373,7 @@ void __cdecl FUN_00cb6cd0()
 }
 
 // @f3 0x00cb7c30
+// Start-up code: registers the setting "fPerkAthleticsMasterFatigueMult".
 #include <stdlib.h>
 
 namespace f3m_00cb7c30 {
@@ -40139,6 +41412,7 @@ void __cdecl FUN_00cb7c30()
 }
 
 // @f3 0x00cae280
+// Start-up code: registers the setting "fWeaponConditionReloadJam8".
 #include <stdlib.h>
 
 namespace f3m_00cae280 {
@@ -40177,6 +41451,7 @@ void __cdecl FUN_00cae280()
 }
 
 // @f3 0x00ca59d0
+// Start-up code: registers the setting "fSandboxEnergyMultFurniture".
 #include <stdlib.h>
 
 namespace f3m_00ca59d0 {
@@ -40215,6 +41490,7 @@ void __cdecl FUN_00ca59d0()
 }
 
 // @f3 0x00cb8050
+// Start-up code: registers the setting "iLevelUp10Mult".
 namespace f3m_00cb8050 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -40238,6 +41514,7 @@ void __cdecl FUN_00cb8050()
 }   // namespace f3m_00cb8050
 
 // @f3 0x00cb2de0
+// Start-up code: registers the setting "fCombatGiantCreatureReachMult".
 #include <stdlib.h>
 
 namespace f3m_00cb2de0 {
@@ -40276,6 +41553,7 @@ void __cdecl FUN_00cb2de0()
 }
 
 // @f3 0x00ca97e0
+// Start-up code: registers the setting "fCombatFollowRadiusBase".
 #include <stdlib.h>
 
 namespace f3m_00ca97e0 {
@@ -40314,6 +41592,7 @@ void __cdecl FUN_00ca97e0()
 }
 
 // @f3 0x00caa860
+// Start-up code: registers the setting "fCombatSearchCheckDestinationMidDistance".
 #include <stdlib.h>
 
 namespace f3m_00caa860 {
@@ -40352,6 +41631,7 @@ void __cdecl FUN_00caa860()
 }
 
 // @f3 0x00cbaab0
+// Start-up code: registers the setting "fPotionT1CalMagMult".
 #include <stdlib.h>
 
 namespace f3m_00cbaab0 {
@@ -40390,6 +41670,7 @@ void __cdecl FUN_00cbaab0()
 }
 
 // @f3 0x00ca7f20
+// Start-up code: registers the setting "fCombatAvoidThreatsChance".
 #include <stdlib.h>
 namespace f3m_00ca7f20 {
 struct Setting;
@@ -40414,6 +41695,7 @@ void __cdecl FUN_00ca7f20()
 }
 
 // @f3 0x00cbe6b0
+// Start-up code: registers the setting "iXPRewardHackComputer".
 #include <stdlib.h>
 namespace f3m_00cbe6b0 {
 struct Setting;
@@ -40438,6 +41720,7 @@ void __cdecl FUN_00cbe6b0()
 }
 
 // @f3 0x00ca98a0
+// Start-up code: registers the setting "fCombatTeammateFollowRadiusMin".
 #include <stdlib.h>
 namespace f3m_00ca98a0 {
 struct Setting;
@@ -40462,6 +41745,7 @@ void __cdecl FUN_00ca98a0()
 }
 
 // @f3 0x00ca1c50
+// Start-up code: registers the setting "iChanceFleeDialog".
 #include <stdlib.h>
 namespace f3m_00ca1c50 {
 struct Setting;
@@ -40486,6 +41770,7 @@ void __cdecl FUN_00ca1c50()
 }
 
 // @f3 0x00cbf070
+// Start-up code: registers the setting "fCameraShakeDistFadeStart".
 #include <stdlib.h>
 
 namespace f3m_00cbf070 {
@@ -40509,6 +41794,7 @@ void __cdecl FUN_00cbf070()
 }
 
 // @f3 0x00ca99c0
+// Start-up code: registers the setting "fCombatGuardRadiusMin".
 #include <stdlib.h>
 namespace f3m_00ca99c0 {
 struct Setting;
@@ -40533,6 +41819,7 @@ void __cdecl FUN_00ca99c0()
 }
 
 // @f3 0x00cbf970
+// Start-up code: registers the setting "fDiffMultHPToPCN".
 #include <stdlib.h>
 namespace f3m_00cbf970 {
 struct Setting;
@@ -40557,6 +41844,7 @@ void __cdecl FUN_00cbf970()
 }
 
 // @f3 0x00cabee0
+// Start-up code: registers the setting "fDamageSkillMult".
 #include <stdlib.h>
 namespace f3m_00cabee0 {
 struct Setting;
@@ -40581,6 +41869,7 @@ void __cdecl FUN_00cabee0()
 }
 
 // @f3 0x00cb0c20
+// Start-up code: registers the setting "fArrowSpeedMult".
 #include <stdlib.h>
 
 namespace f3m_00cb0c20 {
@@ -40604,6 +41893,7 @@ void __cdecl FUN_00cb0c20()
 }
 
 // @f3 0x00cbaf90
+// Start-up code: registers the setting "fEnchantmentPointsMult".
 #include <stdlib.h>
 namespace f3m_00cbaf90 {
 struct Setting;
@@ -40628,6 +41918,7 @@ void __cdecl FUN_00cbaf90()
 }
 
 // @f3 0x00cac9c0
+// Start-up code: registers the setting "fVATSDOFSwitchSeconds".
 #include <stdlib.h>
 extern Setting DAT_00f5fd20;
 namespace f3m_00cac9c0 {
@@ -40641,6 +41932,7 @@ void __cdecl FUN_00cac9c0()
 }   // namespace f3m_00cac9c0
 
 // @f3 0x00cbcf70
+// Start-up code: registers the setting "iClassMonk".
 #include <stdlib.h>
 namespace f3m_00cbcf70 {
 struct Setting;
@@ -40665,6 +41957,7 @@ void __cdecl FUN_00cbcf70()
 }
 
 // @f3 0x00cba270
+// Start-up code: registers the setting "fPersuasionBaseValueMaxSelect".
 #include <stdlib.h>
 namespace f3m_00cba270 {
 struct Setting;
@@ -40688,6 +41981,7 @@ void __cdecl FUN_00cba270()
 }
 
 // @f3 0x00ca7b00
+// Start-up code: registers the setting "fAIFaceTargetAnimationAngle".
 #include <stdlib.h>
 
 namespace f3m_00ca7b00 {
@@ -40713,6 +42007,7 @@ void __cdecl FUN_00ca7b00()
 }
 
 // @f3 0x00ca29d0
+// Start-up code: registers the setting "iNumberActorsAllowedToFollowPlayer".
 #include <stdlib.h>
 namespace f3m_00ca29d0 {
 struct Setting;
@@ -40736,6 +42031,7 @@ void __cdecl FUN_00ca29d0()
 }
 
 // @f3 0x00cbf7f0
+// Start-up code: registers the setting "iLevelUpSkillPointsBase".
 #include <stdlib.h>
 extern Setting DAT_00f62324;
 namespace f3m_00cbf7f0 {
@@ -40749,6 +42045,7 @@ void __cdecl FUN_00cbf7f0()
 }   // namespace f3m_00cbf7f0
 
 // @f3 0x00ca42f0
+// Start-up code: registers the setting "fOverShoulderOffsetPointZ".
 #include <stdlib.h>
 namespace f3m_00ca42f0 {
 struct Setting;
@@ -40772,6 +42069,7 @@ void __cdecl FUN_00ca42f0()
 }
 
 // @f3 0x00cb3500
+// Start-up code: registers the setting "sActivateNPCCalmed".
 #include <stdlib.h>
 namespace f3m_00cb3500 {
 struct Setting;
@@ -40796,6 +42094,7 @@ void __cdecl FUN_00cb3500()
 }
 
 // @f3 0x00cad7a0
+// Start-up code: registers the setting "fVATSMeleeWarpDistanceMult".
 #include <stdlib.h>
 namespace f3m_00cad7a0 {
 struct Setting;
@@ -40820,6 +42119,7 @@ void __cdecl FUN_00cad7a0()
 }
 
 // @f3 0x00cb1e20
+// Start-up code: registers the setting "iProjectileMineShooterCanTrigger".
 #include <stdlib.h>
 namespace f3m_00cb1e20 {
 struct Setting;
@@ -40844,6 +42144,7 @@ void __cdecl FUN_00cb1e20()
 }
 
 // @f3 0x00ca5970
+// Start-up code: registers the setting "fSandboxEnergyMult".
 #include <stdlib.h>
 namespace f3m_00ca5970 {
 struct Setting;
@@ -40868,6 +42169,7 @@ void __cdecl FUN_00ca5970()
 }
 
 // @f3 0x00cb56c0
+// Start-up code: registers the setting "fVATSMaxChance".
 #include <stdlib.h>
 namespace f3m_00cb56c0 {
 struct Setting;
@@ -40892,6 +42194,7 @@ void __cdecl FUN_00cb56c0()
 }
 
 // @f3 0x00cb14c0
+// Start-up code: registers the setting "fVATSTargetActorHeightPanMult".
 #include <stdlib.h>
 namespace f3m_00cb14c0 {
 struct Setting;
@@ -40916,6 +42219,7 @@ void __cdecl FUN_00cb14c0()
 }
 
 // @f3 0x00cb8f50
+// Start-up code: registers the setting "fPersJokeResp".
 #include <stdlib.h>
 namespace f3m_00cb8f50 {
 struct Setting;
@@ -40940,6 +42244,7 @@ void __cdecl FUN_00cb8f50()
 }
 
 // @f3 0x00cb6490
+// Start-up code: registers the setting "fMoveNoWeaponMult".
 #include <stdlib.h>
 namespace f3m_00cb6490 {
 struct Setting;
@@ -40964,6 +42269,7 @@ void __cdecl FUN_00cb6490()
 }
 
 // @f3 0x00ca1950
+// Start-up code: registers the setting "fDistancetoPlayerforConversations".
 #include <stdlib.h>
 namespace f3m_00ca1950 {
 struct Setting;
@@ -40988,6 +42294,7 @@ void __cdecl FUN_00ca1950()
 }
 
 // @f3 0x00ca2cd0
+// Start-up code: registers the setting "fAIMaxHeadTrackDistanceFromPC".
 #include <stdlib.h>
 namespace f3m_00ca2cd0 {
 struct Setting;
@@ -41012,6 +42319,7 @@ void __cdecl FUN_00ca2cd0()
 }
 
 // @f3 0x00cb8d10
+// Start-up code: registers the setting "fPersAdmireIntel".
 #include <stdlib.h>
 namespace f3m_00cb8d10 {
 struct Setting;
@@ -41036,6 +42344,7 @@ void __cdecl FUN_00cb8d10()
 }
 
 // @f3 0x00cbb1d0
+// Start-up code: registers the setting "fBuoyancyCloth".
 #include <stdlib.h>
 namespace f3m_00cbb1d0 {
 struct Setting;
@@ -41060,6 +42369,7 @@ void __cdecl FUN_00cbb1d0()
 }
 
 // @f3 0x00caf600
+// Start-up code: registers the setting "fKnockdownDamageMult".
 #include <stdlib.h>
 
 namespace f3m_00caf600 {
@@ -41085,6 +42395,7 @@ void __cdecl FUN_00caf600()
 }
 
 // @f3 0x00cb3c80
+// Start-up code: registers the setting "iMessIntactLimbExplodeBonus".
 #include <stdlib.h>
 namespace f3m_00cb3c80 {
 struct Setting;
@@ -41109,6 +42420,7 @@ void __cdecl FUN_00cb3c80()
 }
 
 // @f3 0x00cbedd0
+// Start-up code: registers the setting "fSayOncePerDayInfoTimer".
 #include <stdlib.h>
 namespace f3m_00cbedd0 {
 struct Setting;
@@ -41133,6 +42445,7 @@ void __cdecl FUN_00cbedd0()
 }
 
 // @f3 0x00caa9e0
+// Start-up code: registers the setting "fCombatSearchCheckInvestigateTime".
 #include <stdlib.h>
 namespace f3m_00caa9e0 {
 struct Setting;
@@ -41157,6 +42470,7 @@ void __cdecl FUN_00caa9e0()
 }
 
 // @f3 0x00cb9cd0
+// Start-up code: registers the setting "fBribeBase".
 #include <stdlib.h>
 namespace f3m_00cb9cd0 {
 struct Setting;
@@ -41181,6 +42495,7 @@ void __cdecl FUN_00cb9cd0()
 }
 
 // @f3 0x00cb38c0
+// Start-up code: registers the setting "fPhysicsDamage3Mass".
 #include <stdlib.h>
 
 namespace f3m_00cb38c0 {
@@ -41206,6 +42521,7 @@ void __cdecl FUN_00cb38c0()
 }
 
 // @f3 0x00cbe830
+// Start-up code: registers the setting "fZKeySpringDamping".
 #include <stdlib.h>
 namespace f3m_00cbe830 {
 struct Setting;
@@ -41230,6 +42546,7 @@ void __cdecl FUN_00cbe830()
 }
 
 // @f3 0x00cab4c0
+// Start-up code: registers the setting "fCombatMusicNearCombatInnerRadius".
 #include <stdlib.h>
 namespace f3m_00cab4c0 {
 struct Setting;
@@ -41254,6 +42571,7 @@ void __cdecl FUN_00cab4c0()
 }
 
 // @f3 0x00cab820
+// Start-up code: registers the setting "fCombatYieldTime".
 namespace f3m_00cab820 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -41277,6 +42595,7 @@ void __cdecl FUN_00cab820()
 }
 
 // @f3 0x00cb3980
+// Start-up code: registers the setting "fPhysicsDamage2Damage".
 #include <stdlib.h>
 
 namespace f3m_00cb3980 {
@@ -41302,6 +42621,7 @@ void __cdecl FUN_00cb3980()
 }
 
 // @f3 0x00cb60d0
+// Start-up code: registers the setting "fActorWeaponDesirabilityDamageMult".
 #include <stdlib.h>
 namespace f3m_00cb60d0 {
 struct Setting;
@@ -41326,6 +42646,7 @@ void __cdecl FUN_00cb60d0()
 }
 
 // @f3 0x00cb5ef0
+// Start-up code: registers the setting "fBSUnitsPerFoot".
 namespace f3m_00cb5ef0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -41349,6 +42670,7 @@ void __cdecl FUN_00cb5ef0()
 }
 
 // @f3 0x00cbca90
+// Start-up code: registers the setting "iClassKnight".
 #include <stdlib.h>
 namespace f3m_00cbca90 {
 struct Setting;
@@ -41373,6 +42695,7 @@ void __cdecl FUN_00cbca90()
 }
 
 // @f3 0x00cad380
+// Start-up code: registers the setting "fVATSMeleeMaxDistance".
 #include <stdlib.h>
 extern Setting DAT_00f5fe58;
 namespace f3m_00cad380 {
@@ -41389,6 +42712,7 @@ void __cdecl FUN_00cad380()
 }   // namespace f3m_00cad380
 
 // @f3 0x00cac000
+// Start-up code: registers the setting "fDamageMeleeWeapCondBase".
 namespace f3m_00cac000 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -41412,6 +42736,7 @@ void __cdecl FUN_00cac000()
 }
 
 // @f3 0x00caf9c0
+// Start-up code: registers the setting "fPowerAttackFatiguePenalty".
 namespace f3m_00caf9c0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -41435,6 +42760,7 @@ void __cdecl FUN_00caf9c0()
 }
 
 // @f3 0x00cab400
+// Start-up code: registers the setting "fCombatMusicUpdateTime".
 #include <stdlib.h>
 
 namespace f3m_00cab400 {
@@ -41473,6 +42799,7 @@ void __cdecl FUN_00cab400()
 }
 
 // @f3 0x00cbab70
+// Start-up code: registers the setting "fPotionT1AleMagMult".
 #include <stdlib.h>
 
 namespace f3m_00cbab70 {
@@ -41511,6 +42838,7 @@ void __cdecl FUN_00cbab70()
 }
 
 // @f3 0x00cb2ba0
+// Start-up code: registers the setting "iPerkBlockStaggerChance".
 #include <stdlib.h>
 
 namespace f3m_00cb2ba0 {
@@ -41549,6 +42877,7 @@ void __cdecl FUN_00cb2ba0()
 }
 
 // @f3 0x00ca1710
+// Start-up code: registers the setting "fAIFurnitureDestinationRadius".
 #include <stdlib.h>
 
 namespace f3m_00ca1710 {
@@ -41587,6 +42916,7 @@ void __cdecl FUN_00ca1710()
 }
 
 // @f3 0x00ca25b0
+// Start-up code: registers the setting "fLockPickQualityBase".
 #include <stdlib.h>
 
 namespace f3m_00ca25b0 {
@@ -41625,6 +42955,7 @@ void __cdecl FUN_00ca25b0()
 }
 
 // @f3 0x00cb4fa0
+// Start-up code: registers the setting "fArmorRatingBase".
 #include <stdlib.h>
 
 namespace f3m_00cb4fa0 {
@@ -41663,6 +42994,7 @@ void __cdecl FUN_00cb4fa0()
 }
 
 // @f3 0x00cb2fc0
+// Start-up code: registers the setting "fCombatMonitorBuffsTimer".
 namespace f3m_00cb2fc0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -41686,6 +43018,7 @@ void __cdecl FUN_00cb2fc0()
 }
 
 // @f3 0x00cbb530
+// Start-up code: registers the setting "fBuoyancyMultBody".
 namespace f3m_00cbb530 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -41709,6 +43042,7 @@ void __cdecl FUN_00cbb530()
 }
 
 // @f3 0x00ca79e0
+// Start-up code: registers the setting "fAIDodgeWalkChance".
 #include <stdlib.h>
 
 namespace f3m_00ca79e0 {
@@ -41734,6 +43068,7 @@ void __cdecl FUN_00ca79e0()
 }
 
 // @f3 0x00cab040
+// Start-up code: registers the setting "fCombatDetectionDialogueIdleMaxElapsedTime".
 namespace f3m_00cab040 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -41757,6 +43092,7 @@ void __cdecl FUN_00cab040()
 }
 
 // @f3 0x00caac80
+// Start-up code: registers the setting "fCombatDialogueAttackMaxElapsedTime".
 #include <stdlib.h>
 namespace f3m_00caac80 {
 struct Setting;
@@ -41781,6 +43117,7 @@ void __cdecl FUN_00caac80()
 }
 
 // @f3 0x00caed00
+// Start-up code: registers the setting "iArmorDamageShieldChance".
 #include <stdlib.h>
 
 namespace f3m_00caed00 {
@@ -41819,6 +43156,7 @@ void __cdecl FUN_00caed00()
 }
 
 // @f3 0x00cb5b40
+// Start-up code: registers the setting "fVATSGrenadeTargetMelee".
 #include <stdlib.h>
 
 namespace f3m_00cb5b40 {
@@ -41857,6 +43195,7 @@ void __cdecl FUN_00cb5b40()
 }
 
 // @f3 0x00ca1dd0
+// Start-up code: registers the setting "fPickPocketTargetSkillMult".
 namespace f3m_00ca1dd0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -41881,6 +43220,7 @@ void __cdecl FUN_00ca1dd0()
 }
 
 // @f3 0x00ca4f50
+// Start-up code: registers the setting "fTakeBackTimerSetting".
 namespace f3m_00ca4f50 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -41905,6 +43245,7 @@ void __cdecl FUN_00ca4f50()
 }
 
 // @f3 0x00ca5790
+// Start-up code: registers the setting "fSandboxDurationBase".
 namespace f3m_00ca5790 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -41929,6 +43270,7 @@ void __cdecl FUN_00ca5790()
 }
 
 // @f3 0x00ca5a30
+// Start-up code: registers the setting "fSandboxEnergyMultIdleMarker".
 namespace f3m_00ca5a30 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -41953,6 +43295,7 @@ void __cdecl FUN_00ca5a30()
 }
 
 // @f3 0x00ca7860
+// Start-up code: registers the setting "iAIFleeMaxHitCount".
 namespace f3m_00ca7860 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -41977,6 +43320,7 @@ void __cdecl FUN_00ca7860()
 }
 
 // @f3 0x00caa080
+// Start-up code: registers the setting "fCombatFleeTargetAvoidRadius".
 namespace f3m_00caa080 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -42001,6 +43345,7 @@ void __cdecl FUN_00caa080()
 }
 
 // @f3 0x00cad2c0
+// Start-up code: registers the setting "fVATSCamTransRBDownStart".
 namespace f3m_00cad2c0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -42025,6 +43370,7 @@ void __cdecl FUN_00cad2c0()
 }
 
 // @f3 0x00caeee0
+// Start-up code: registers the setting "fBlockAmountHandToHandMult".
 namespace f3m_00caeee0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -42049,6 +43395,7 @@ void __cdecl FUN_00caeee0()
 }
 
 // @f3 0x00caf5a0
+// Start-up code: registers the setting "fKnockdownDamageBase".
 namespace f3m_00caf5a0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -42073,6 +43420,7 @@ void __cdecl FUN_00caf5a0()
 }
 
 // @f3 0x00cafba0
+// Start-up code: registers the setting "fMarksmanFatigueBurnPerSecond".
 namespace f3m_00cafba0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -42097,6 +43445,7 @@ void __cdecl FUN_00cafba0()
 }
 
 // @f3 0x00cafc00
+// Start-up code: registers the setting "iMarksmanFatigueBurnPerSecondSkill".
 namespace f3m_00cafc00 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -42121,6 +43470,7 @@ void __cdecl FUN_00cafc00()
 }
 
 // @f3 0x00cb0d40
+// Start-up code: registers the setting "fArrowBounceLinearSpeed".
 namespace f3m_00cb0d40 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -42145,6 +43495,7 @@ void __cdecl FUN_00cb0d40()
 }
 
 // @f3 0x00cb1760
+// Start-up code: registers the setting "iAimingNumIterations".
 namespace f3m_00cb1760 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -42169,6 +43520,7 @@ void __cdecl FUN_00cb1760()
 }
 
 // @f3 0x00cb3560
+// Start-up code: registers the setting "sActivateCreatureCalmed".
 namespace f3m_00cb3560 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -42193,6 +43545,7 @@ void __cdecl FUN_00cb3560()
 }
 
 // @f3 0x00cb6eb0
+// Start-up code: registers the setting "fPerkLightArmorExpertSpeedMult".
 namespace f3m_00cb6eb0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -42217,6 +43570,7 @@ void __cdecl FUN_00cb6eb0()
 }
 
 // @f3 0x00cbac30
+// Start-up code: registers the setting "fPotionT2RetDurMult".
 namespace f3m_00cbac30 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -42241,6 +43595,7 @@ void __cdecl FUN_00cbac30()
 }
 
 // @f3 0x00cbbb30
+// Start-up code: registers the setting "fSplashScale2".
 namespace f3m_00cbbb30 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -42265,6 +43620,7 @@ void __cdecl FUN_00cbbb30()
 }
 
 // @f3 0x00cbe170
+// Start-up code: registers the setting "fExplosionShudderPowerMin".
 namespace f3m_00cbe170 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -42289,6 +43645,7 @@ void __cdecl FUN_00cbe170()
 }
 
 // @f3 0x00cbf250
+// Start-up code: registers the setting "fVATSSmartCameraCheckStepCount".
 namespace f3m_00cbf250 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -42313,6 +43670,7 @@ void __cdecl FUN_00cbf250()
 }
 
 // @f3 0x00cbf3d0
+// Start-up code: registers the setting "fMoveTwoCrippledLegsSpeedMult".
 namespace f3m_00cbf3d0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -42337,6 +43695,7 @@ void __cdecl FUN_00cbf3d0()
 }
 
 // @f3 0x00cbfaf0
+// Start-up code: registers the setting "fDiffMultHPByPCE".
 namespace f3m_00cbfaf0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -42361,6 +43720,7 @@ void __cdecl FUN_00cbfaf0()
 }
 
 // @f3 0x00cbd7b0
+// Start-up code: registers the setting "iRemoveExcessDeadComplexCount".
 #include <stdlib.h>
 namespace f3m_00cbd7b0 {
 struct Setting;
@@ -42386,6 +43746,7 @@ void __cdecl FUN_00cbd7b0()
 }
 
 // @f3 0x00cb4760
+// Start-up code: registers the setting "fCombatSneakAttackBonusMult".
 namespace f3m_00cb4760 {
 
 struct Setting;

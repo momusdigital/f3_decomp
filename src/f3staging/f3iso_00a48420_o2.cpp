@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a48420
+// Proposed name (inferred, low confidence): isNotMetaClassName
 namespace f3m_00a48420 {
 namespace XmlClassFilter {
 int __cdecl hkString_strCmp(const char* a, const char* b);

@@ -422,6 +422,7 @@ struct ListShapeCF
     int FUN_00cf50c0(const bool& input, int spuBufferSizeLeft);
 };
 // @fnv 0x00cf50c0
+// Proposed name (inferred, medium confidence): hkpListShape::calcSizeForSpu
 int ListShapeCF::FUN_00cf50c0(const bool& input, int spuBufferSizeLeft)
 {
     if (input && m_kChildInfoList.GetLogicalSize() > 252)

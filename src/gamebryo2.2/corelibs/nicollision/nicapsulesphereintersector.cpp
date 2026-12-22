@@ -78,6 +78,7 @@ struct S_00eaea50
 };
 
 // @fnv 0x00eaea50
+// Proposed name (inferred, low confidence): NiCapsuleSphereIntersector::Evaluate
 float S_00eaea50::FUN_00eaea50(const NiPoint3& kV0, const NiPoint3& kV1, float fTime)
 {
     OriginDirectionPair kSeg = m_pkCapsule->m_kOriginDirectionPair;

@@ -2078,6 +2078,7 @@ union KeyVectorStorage
     hkVector4 vector;
 };
 // @f3 0x009158c0
+// Proposed name (inferred, medium confidence): bhkBlendController::DoKnockDown
 struct KnockDownNode;
 union KeyVectorStorage;
 struct NiInterpControllerTriple;

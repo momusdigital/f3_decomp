@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x005a4080
+// Proposed name (inferred, medium confidence): TESPackage::GetSearchLocation
 namespace f3m_005a4080 {
 struct CodexTagValue { int FUN_005acce0(); };
 enum CodexSelectionType { CodexSelectionNone=0 };

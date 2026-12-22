@@ -1849,18 +1849,21 @@ void FUN_00d856a0()
     FUN_00c00d1f(FUN_00d9a1d0);
 }
 
+// Start-up code: registers the setting "bEnableEnviroEffectsOnPC:Audio".
 void FUN_00d85980()
 {
     DAT_011793d8.FUN_0043b8a0(&DAT_00ea8f9c, 0);
     FUN_00c00d1f(FUN_00d9a310);
 }
 
+// Start-up code: builds a static object from "bBackground Mouse:Controls".
 void FUN_00d85cf0()
 {
     DAT_011795e0.FUN_0043b8a0(&DAT_00ea94cc, 0);
     FUN_00c00d1f(FUN_00d9a3b0);
 }
 
+// Start-up code: registers the setting "iLanguage:Controls".
 void FUN_00d85dd0()
 {
     DAT_0117961c.FUN_0043b7f0(&DAT_00ea9570, 0);

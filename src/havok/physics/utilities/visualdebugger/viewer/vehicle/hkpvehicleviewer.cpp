@@ -151,6 +151,7 @@ extern Factory* DAT_01269cd0;
 extern const char DAT_010d17c4;
 extern void AllocAndInitObject();
 // @fnv 0x00d63da0
+// Proposed name (inferred, medium confidence): hkpSimulationIslandViewer::registerViewer
 void __cdecl FUN_00d63da0()
 {
     DAT_01268fcc = DAT_01269cd0->FUN_00dd9380(&DAT_010d17c4, (void*)AllocAndInitObject);

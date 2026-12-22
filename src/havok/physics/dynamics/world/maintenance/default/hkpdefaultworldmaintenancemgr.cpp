@@ -71,6 +71,7 @@ struct FUN_00d0b280_cls
 };
 // Writes trace entries, calls hkpWorldOperationUtil_splitSimulationIslands(first), and if *second >= unk0c calls hkpDefaultWorldMaintenanceMgr_resetWorldTime(first, second) between further trace entries.
 // @fnv 0x00d0b280
+// Proposed name (inferred, medium confidence): hkpDefaultWorldMaintenanceMgr::performMaintenance
 void FUN_00d0b280_cls::FUN_00d0b280(float* first, float* second)
 {
     HK_TIMER_BEGIN_LIST("Maintenance", "Split");

@@ -128,6 +128,7 @@ struct FUN_00e7d490_Class
     void __thiscall FUN_00e7d490();
 };
 // @fnv 0x00e7d490
+// Proposed name (inferred, low confidence): NiDX9TextureBufferData::Shutdown
 void __thiscall FUN_00e7d490_Class::FUN_00e7d490()
 {
     if (_14)
@@ -475,6 +476,7 @@ struct FUN_00e7d560_Class
 
 // Releases the DX9BaseTexture objects at _14 and _58, deallocates the pointer at _0c, and nulls all three.
 // @fnv 0x00e7d560
+// Proposed name (inferred, low confidence): NiDX9ImplicitBufferData::Shutdown
 void __thiscall FUN_00e7d560_Class::FUN_00e7d560()
 {
     if (_14)
@@ -4160,6 +4162,7 @@ struct FUN_00e7d4e0_cls
 
 // Resets the vtable, releases m_58 and m_14, frees m_0c via the pool, and decrements DAT_011f4400.
 // @fnv 0x00e7d4e0
+// Proposed name (inferred, medium confidence): NiDX9ImplicitBufferData::~NiDX9ImplicitBufferData
 void FUN_00e7d4e0_cls::FUN_00e7d4e0()
 {
     m_vptr = (int)&DAT_010ef06c;
@@ -4217,6 +4220,7 @@ struct FUN_00e7d620_cls
 
 // Resets the vtable, releases m_14, frees m_0c via the pool, decrements DAT_011f4400 and optionally frees this with size 0x20.
 // @fnv 0x00e7d620
+// Proposed name (inferred, medium confidence): NiDX92DBufferData::ScalarDeletingDestructor
 FUN_00e7d620_cls* FUN_00e7d620_cls::FUN_00e7d620(unsigned char acFlags)
 {
     m_vptr = (int)&DAT_010eeed4;

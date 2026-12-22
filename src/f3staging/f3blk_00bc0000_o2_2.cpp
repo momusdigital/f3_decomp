@@ -194,6 +194,7 @@ Layout::Layout() {
 }   // namespace f3m_00bd0770
 
 // @f3 0x00bd88b0
+// Proposed name (inferred, low confidence): BSWin32GameSound::SetDistanceAttenuation
 namespace f3m_00bd88b0 {
 struct VolumeView_bd88b0 {
     virtual void slot00();

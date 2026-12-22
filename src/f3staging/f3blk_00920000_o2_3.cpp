@@ -297,6 +297,7 @@ void Action::hkpMouseSpringAction_applyAction(const Step& step){
 }   // namespace f3m_0092ded0
 
 // @f3 0x00936710
+// Proposed name (inferred, medium confidence): getAtomTypeValue
 namespace f3m_00936710 {
 // getTypeValueFromEnumName (static, hkCompat_hk400b1_hk400b2.cpp) written from the Havok 5.5.0 SDK (hkCompat.lib,
 // hkCompat_hk400b1_hk400b2.obj, hybrid debug records lines 258-263: one call chain on line 260, HK_ASSERT on line 261

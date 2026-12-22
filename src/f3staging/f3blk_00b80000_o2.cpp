@@ -527,6 +527,7 @@ int __cdecl FUN_00b9ed90(int type, unsigned short *lens, unsigned codes,
 }   // namespace f3m_00b9ed90
 
 // @f3 0x00b86a90
+// Proposed name (inferred, medium confidence): ImageSpaceShader::PostGeometry
 struct StageReturn {
     int unk00;
     int unk04;
@@ -3234,6 +3235,7 @@ bool Shader66::FUN_00b84ba0(int unused)
 }
 
 // @f3 0x00b9daa0
+// Proposed name (inferred, medium confidence): fill_window
 namespace f3m_00b9daa0 {
 static void fill_window(DeflateState* s)
 {

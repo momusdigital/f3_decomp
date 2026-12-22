@@ -128,6 +128,7 @@ struct Owner00b8d460
 
 // Ensures m_pSub->m_pHelper exists, then initialises it three times with (0x34,1,1), (0x38,3,1) and (0x39,1,1).
 // @fnv 0x00b8d460
+// Proposed name (inferred, low confidence): ImageSpaceShaderVolumetricFogBlend::SetupRenderStates
 void Owner00b8d460::FUN_00b8d460()
 {
     Sub00b8d460* pSub = m_pSub;
@@ -455,6 +456,7 @@ struct RenderPassB71 : GroupState
 
 // Ensures state is initialized via FUN_00e7f5d0, then calls SetNodeValue on state with stateKey, value, and true.
 // @fnv 0x00b71a10
+// Proposed name (inferred, low confidence): NiD3DPass::SetRenderState
 void RenderPassB71::FUN_00b71a10(unsigned int stateKey, unsigned int value, int)
 {
     if (!state)

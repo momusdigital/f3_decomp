@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0086e540
+// Proposed name (inferred, low confidence): AbstractHeap::BaseFree
 namespace f3m_0086e540 {
 
 struct Block398 { unsigned int previous; unsigned int sizeFlags; };

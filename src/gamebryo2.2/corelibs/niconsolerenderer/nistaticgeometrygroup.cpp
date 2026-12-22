@@ -128,6 +128,7 @@ struct NiGeometryGroup
 };
 // Frees the NiGeometryBufferData stored at offset 0x28 of pkObj, removes it from the group, and clears the pointer.
 // @fnv 0x00e94d00
+// Proposed name (inferred, low confidence): NiGeometryGroup::RemoveAndDeleteBuffer
 void NiGeometryGroup::FUN_00e94d00(void* pkObj)
 {
     NiGeometryBufferData* pkData = *(NiGeometryBufferData**)((char*)pkObj + 0x28);

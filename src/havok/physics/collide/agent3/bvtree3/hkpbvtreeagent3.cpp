@@ -164,6 +164,7 @@ extern "C" void __cdecl FUN_00d97250(int, int, void*);
 
 // Calls p->f6 with the type name hkBvTreeAgent3, then FUN_00d97250 with a2, a3 and p, then p->f7().
 // @f3 0x009b4b50
+// Proposed name (inferred, medium confidence): hkBvTreeAgent3::calcStatistics
 struct AgentViewD430
 {
     virtual void v0();

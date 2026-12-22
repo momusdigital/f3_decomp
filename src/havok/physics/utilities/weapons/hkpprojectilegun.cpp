@@ -187,6 +187,7 @@ template <class T> struct hkArrayE44E
 void __cdecl ReleaseWorld();
 
 // @fnv 0x00e44ea0
+// Proposed name (inferred, medium confidence): bhkRigidBodyT::IsEqual
 void __cdecl FUN_00e44ea0()
 {
     ReleaseWorld();

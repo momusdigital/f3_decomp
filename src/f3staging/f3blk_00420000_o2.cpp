@@ -871,6 +871,7 @@ TESSound* __stdcall FUN_0043bc60(unsigned int id)
 }
 
 // @f3 0x004216b0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00db72c8;
 extern void (__stdcall *DAT_00db72d0)(void*);
 struct F3Buffer_004216b0 {void* vtable; void* data; unsigned int count,capacity; void FUN_004216b0();};
@@ -2445,6 +2446,7 @@ AFSharedRef& AFSharedRef::FUN_00424a60(AFShared* other)
 }
 
 // @f3 0x004229f0
+// Proposed name (inferred, low confidence): NiAlphaProperty::SetAlphaTesting
 struct Flags4229f0 {
     int unk00;
     int unk04;
@@ -2570,6 +2572,7 @@ public:
 FUN_00424d90::~FUN_00424d90() {}
 
 // @f3 0x00423890
+// Proposed name (inferred, medium confidence): DoorTeleportData::Endian
 #include <stdlib.h>
 class EndianWords {
 public:
@@ -2787,6 +2790,7 @@ void WordTriple::FUN_00422a90(const WordTriple* source) {
 }
 
 // @f3 0x0043ba00
+// Proposed name (inferred, medium confidence): SettingT<RendererSettingCollection>::~SettingT
 namespace RendererMemory {
 class Heap { public: void* FUN_0086b930(unsigned int bytes); void FUN_0086ba60(void* memory); };
 extern Heap DAT_01090a78;
@@ -2891,6 +2895,7 @@ template<> void SettingT<RendererSettingCollection>::FUN_0043ba00() {
 }
 
 // @f3 0x0043eac0
+// Proposed name (inferred, low confidence): NiTLargeArray::SetAtGrow
 class GrowingArray {
 public:
     unsigned int unk00;
@@ -2978,6 +2983,7 @@ void __stdcall FUN_0042b9f0(int value, int* dst)
 }
 
 // @f3 0x00434430
+// Proposed name (inferred, low confidence): bhkPickData::GetTo
 struct FUN_00434430_Obj {
     float unk00;
     float unk04;
@@ -3238,6 +3244,7 @@ Link* __cdecl FUN_00423640()
 }
 
 // @f3 0x00426c60
+// Proposed name (inferred, medium confidence): QueuedFileLoad::QueuedFileLoad
 namespace f3m_00426c60 {
 struct Base426c60 {
     int unk04[11];
@@ -4399,6 +4406,7 @@ int C::FUN_00432e10()
 }   // namespace f3m_00432e10
 
 // @f3 0x00424330
+// Proposed name (inferred, low confidence): DecrementIfPositive
 namespace f3m_00424330 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 namespace f3m_00424330 {
@@ -4416,6 +4424,7 @@ void Counter::FUN_00424330() {
 }   // namespace f3m_00424330
 
 // @f3 0x0042afe0
+// Proposed name (inferred, low confidence): LockFreeMap::Entry::Entry
 namespace f3m_0042afe0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* addend);
@@ -4870,6 +4879,7 @@ void Owner690::FUN_004365b0(void*)
 }   // namespace f3m_004365b0
 
 // @f3 0x004229d0
+// Proposed name (inferred, low confidence): NiAlphaProperty::SetAlphaBlending
 namespace f3m_004229d0 {
 struct Owner697 {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14;
@@ -5418,6 +5428,7 @@ bool Owner::QueuedHelmet_GetDescription(char* output, unsigned int size)
 }   // namespace f3m_004245e0
 
 // @f3 0x00434470
+// Proposed name (inferred, low confidence): NiTArray::GetAt
 namespace f3m_00434470 {
 struct Owner813 {
     int unk000;
@@ -5771,6 +5782,7 @@ void F3Obj421010::FUN_00421010()
 }   // namespace f3m_00421010
 
 // @f3 0x00432ce0
+// Proposed name (inferred, low confidence): HK2NI
 namespace f3m_00432ce0 {
 struct Vec860 { float x,y,z; };
 Vec860* __cdecl FUN_00432ce0(Vec860* output, const Vec860* source) {
@@ -6288,6 +6300,7 @@ float FUN_00432bd0_Owner::FUN_00432bd0() {
 }   // namespace f3m_00432bd0
 
 // @f3 0x00432cb0
+// Proposed name (inferred, medium confidence): NiFrustumPlanes::NiFrustumPlanes
 namespace f3m_00432cb0 {
 struct Entry946 {
     int unk00, unk04, unk08, unk0C;
@@ -6960,6 +6973,7 @@ Item995* Owner995::FUN_0043ea90(int key, unsigned int occurrence) {
 }   // namespace f3m_0043ea90
 
 // @f3 0x00426d80
+// Proposed name (inferred, medium confidence): QueuedFileLoad::QueuedFileLoad
 namespace f3m_00426d80 {
 struct FUN_00426d80 : Base4258e0 {
     SmartPtr4258e0<RefObj4258e0> unk30;
@@ -8110,6 +8124,7 @@ void FUN_0043bd30_cls::FUN_0043bd30(unsigned int v)
 }   // namespace f3m_0043bd30
 
 // @f3 0x00424150
+// Proposed name (inferred, low confidence): IOTask::SetKey
 namespace f3m_00424150 {
 struct Host424150 {
     int unk00;
@@ -12972,6 +12987,7 @@ QueuedModel::QueuedModel(ModelSource425da0* source, void* entry, int formType, b
 }   // namespace f3m_00425da0
 
 // @f3 0x00428020
+// Proposed name (inferred, medium confidence): QueuedKF::ScalarDeletingDestructor
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 
 namespace f3m_00428020 {
@@ -13725,6 +13741,7 @@ char* __stdcall FUN_00432120(const char* src)
 }
 
 // @f3 0x0043b950
+// Proposed name (inferred, medium confidence): SettingT<RendererSettingCollection>::SettingT
 namespace f3m_0043b950 {
 namespace f3m_0043b950 {
 struct Heap { void* FUN_0086b930(unsigned int bytes); };
@@ -13985,6 +14002,7 @@ bool FUN_00424e10(unsigned int key, RefObj** out)
 }   // namespace f3m_00424e10
 
 // @f3 0x0042e050
+// Deleting destructor shared by length_error, logic_error (their vtables' first entry).
 namespace f3m_0042e050 {
 struct Heap
 {
@@ -27933,6 +27951,7 @@ int Owner::FUN_00429510(int a, Counted4* p, int b, int c)
 }   // namespace f3m_00429510
 
 // @f3 0x00422f80
+// Proposed name (inferred, low confidence): TESWorldSpace::DoesMultiBoundOverlapCell
 extern void* DAT_0107164c;
 extern void* DAT_01071654;
 namespace f3m_00422f80 {
@@ -35271,6 +35290,7 @@ void __fastcall FUN_004242d0(F3Out_4242d0* pThis, int iUnused, float fScale)
 }   // namespace f3m_004242d0
 
 // @f3 0x00425d80
+// Proposed name (inferred, low confidence): QueuedModel::~QueuedModel
 namespace f3m_00425d80 {
 // Releases the reference block held by the object at +0x30, then hands the object to its successor.
 
@@ -35603,6 +35623,7 @@ void Object::FUN_00423d00(Stream* stream) {
 }   // namespace f3m_00423d00
 
 // @f3 0x00424e60
+// Proposed name (inferred, low confidence): NiPointer::operator=
 namespace f3m_00424e60 {
 namespace Assign424e60 {
 struct Ref {virtual void v00();virtual void destroy();long count;};
@@ -36291,6 +36312,7 @@ bool Manager::FUN_0042a490(void* handle, RefObj* obj)
 }   // namespace f3m_0042a490
 
 // @f3 0x00424350
+// Proposed name (inferred, low confidence): AtomicAdd
 namespace f3m_00424350 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -39846,6 +39868,7 @@ const char* SmallStringB::FUN_004249b0() const
 }   // namespace f3m_004249b0
 
 // @f3 0x00423f30
+// Proposed name (inferred, medium confidence): std::bad_alloc::~bad_alloc
 namespace f3_00423f30 {
 extern const void* DAT_00db774c;
 struct Obj {
@@ -47034,6 +47057,7 @@ void S43a040_TES::FUN_0043a040(S43a040_Cell* cell, const float* position)
 }
 
 // @f3 0x0042a750
+// Proposed name (inferred, medium confidence): std::basic_string<char,std::char_traits<char>,std::allocator<char> >::_Copy
 #include <string.h>
 namespace f3m_0042f100 {
 struct StringHeap42a750 { void FUN_0086ba60(void* memory); };
@@ -47469,6 +47493,7 @@ Obj* Obj::FUN_00427120(unsigned flags) {
 }
 
 // @f3 0x004215e0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00db72a0;
 namespace f3m_004215e0 {
 namespace f3m_004215e0 {
@@ -47493,6 +47518,7 @@ void SimpleArray::FUN_004215e0() {
 }   // namespace f3m_004215e0
 
 // @f3 0x00427140
+// Proposed name (inferred, medium confidence): LockFreeMap<char const *,Model *>::LockFreeMapIterator::~LockFreeMapIterator
 extern char DAT_00db7874;
 namespace f3m_00427140 {
 namespace f3m_00427140 {

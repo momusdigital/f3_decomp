@@ -1382,6 +1382,7 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
 }   // namespace f3m_00b5c2c0
 
 // @f3 0x00b50e50
+// Proposed name (inferred, medium confidence): ParallaxShader::LoadPixelShaders
 extern int DAT_0116efb0;
 namespace f3m_00b50e50 {
 extern "C" void* __cdecl memset(void*, int, unsigned int);
@@ -4558,6 +4559,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
 }   // namespace f3m_00b5f310
 
 // @f3 0x00b583a0
+// Proposed name (inferred, low confidence): SpeedTreeBranchShader::CreateConstantMaps
 namespace f3m_00b583a0 {
 namespace task0250 {
 void* __cdecl FUN_0089eb90(unsigned int size);
@@ -4992,6 +4994,7 @@ FUN_00b45d40::FUN_00b45d40(Source* src, int argValue, bool flag)
 }
 
 // @f3 0x00b5a2a0
+// Proposed name (inferred, medium confidence): BSCubeMapCamera::~BSCubeMapCamera
 namespace f3m_00b5a2a0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -11847,6 +11850,7 @@ void ShaderPassBuilder::FUN_00b5d6d0(SceneGeometry* geometry, unsigned int passM
 }   // namespace f3m_00b5d6d0
 
 // @f3 0x00b57f00
+// Proposed name (inferred, low confidence): SpeedTreeBranchShader::UpdateGeometryConstants
 extern void* DAT_0116f3d4; extern void* DAT_0116f3d8;
 namespace f3m_00b57f00 {
 namespace match33_b57f00 {
@@ -12321,6 +12325,7 @@ void FUN_00b51f80_cls::FUN_00b51f80()
 }   // namespace f3m_00b51f80
 
 // @f3 0x00b46aa0
+// Proposed name (inferred, low confidence): BSRefractionFirePeriodController::CreateObject
 namespace f3m_00b46aa0 {
 void* FUN_0089eb90(unsigned int size);
 
@@ -12389,6 +12394,7 @@ void* FUN_00b46d90()
 }   // namespace f3m_00b46d90
 
 // @f3 0x00b46a20
+// Proposed name (inferred, low confidence): BSRefractionFirePeriodController::CreateClone
 namespace f3m_00b46a20 {
 void* FUN_0089eb90(unsigned int size);
 
@@ -12433,6 +12439,7 @@ NiNew* Holder::FUN_00b46a20(CloningProcess* process)
 }   // namespace f3m_00b46a20
 
 // @f3 0x00b46d10
+// Proposed name (inferred, low confidence): BSRefractionStrengthController::CreateClone
 namespace f3m_00b46d10 {
 void* FUN_0089eb90(unsigned int size);
 
@@ -12697,6 +12704,7 @@ FUN_00b472a0_cls* FUN_00b47a30()
 }   // namespace f3m_00b47a30
 
 // @f3 0x00b440d0
+// Proposed name (inferred, medium confidence): BoltShaderProperty::CreateClone
 namespace f3m_00b440d0 {
 void* FUN_0089eb90(unsigned int size);
 
@@ -13372,6 +13380,7 @@ int Holder::FUN_00b5e2e0(void* geom, unsigned short* counter, unsigned char flag
 }   // namespace f3m_00b5e2e0
 
 // @f3 0x00b46c30
+// Proposed name (inferred, low confidence): BSRefractionStrengthController::LoadBinary
 namespace f3m_00b46c30 {
 namespace f3m_00b46c30 {
 void* __cdecl FUN_0089eb90(unsigned int size);
@@ -13779,6 +13788,7 @@ int ShaderOneLightSelector::FUN_00b5bbe0(NiGeometry* geometry, ShadowSceneLight*
 }   // namespace f3m_00b5bbe0
 
 // @f3 0x00b474a0
+// Proposed name (inferred, medium confidence): HairShaderProperty::CopyMembers
 namespace f3m_00b474a0 {
 namespace Copyb474a0 {
 struct Ref {virtual void v00();virtual void destroy();long refs;};struct Data {unsigned a,b,c,d;};extern long (__stdcall* DAT_00d9b064)(volatile long*);extern long (__stdcall* DAT_00d9b068)(volatile long*);

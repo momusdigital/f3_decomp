@@ -60,6 +60,7 @@ struct ElemPtrArray
 };
 
 // @fnv 0x00e80420
+// Proposed name (inferred, low confidence): NiD3DTextureStage::AddPoolBlock
 void ElemPtrArray::FUN_00e80420(unsigned int count)
 {
     void* mem = g_heap_11f6238.Allocate(sizeof(Block));

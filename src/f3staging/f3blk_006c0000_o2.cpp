@@ -308,6 +308,7 @@ void __cdecl FUN_006d1930(unsigned int first, unsigned int last) {
 }
 
 // @f3 0x006d47a0
+// Proposed name (inferred, low confidence): BGSSaveLoadManager::GetFullPath
 extern "C" int __cdecl strcat_s(char*,unsigned int,const char*);
 extern const char DAT_00e0f198[];
 struct FUN_006d47a0 {
@@ -1357,6 +1358,7 @@ void __cdecl FUN_006d2410(unsigned int start, unsigned int end, unsigned char fl
 }   // namespace f3m_006d2410
 
 // @f3 0x006d19b0
+// Proposed name (inferred, low confidence): BGSSaveLoadGlobalData::LoadGlobalDataRange
 namespace f3m_006d19b0 {
 namespace f3_006d19b0 {
 struct LoadBuffer {
@@ -1418,6 +1420,7 @@ void DispatchIdle::BGSSaveLoadGame_ClearFormID(unsigned int id) { BGSSaveLoadGam
 }   // namespace f3m_006cf040
 
 // @f3 0x006c0a30
+// Proposed name (inferred, low confidence): CBSAStream::Lock
 namespace f3m_006c0a30 {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 struct Lock6C0A30 {
@@ -1601,6 +1604,7 @@ Item* FUN_006c1050(int key) { Item* result=0;Node* node=&DAT_0107931c;bool found
 }   // namespace f3m_006c1050
 
 // @f3 0x006c0a40
+// Proposed name (inferred, low confidence): CBSAStream::Unlock
 namespace f3m_006c0a40 {
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 struct Lock6C0A40 {
@@ -3803,6 +3807,7 @@ void Obj::FUN_006ddfb0(void* item)
 }   // namespace f3m_006ddfb0
 
 // @f3 0x006c6850
+// Proposed name (inferred, medium confidence): Conversation::InitLoadGame
 namespace f3m_006c6850 {
 namespace n6c6850 {
 struct Item { void FUN_006c6f10(); };
@@ -3880,6 +3885,7 @@ void __stdcall FUN_006ca290(Target6ca290* target, int value2, int value3, int va
 }   // namespace f3m_006ca290
 
 // @f3 0x006c0a50
+// Proposed name (inferred, medium confidence): CBSAStream::SetPointer
 extern int DAT_00e2c4d0;
 namespace f3m_006c0a50 {
 namespace n6c0a50 {
@@ -3942,6 +3948,7 @@ bool Map::FUN_006ca3c0(int arg)
 }   // namespace f3m_006ca3c0
 
 // @f3 0x006d61d0
+// Proposed name (inferred, medium confidence): BGSSaveLoadManager::AutoSave
 namespace n6d61d0 {
 struct Timer { void Sky_Update(float time); };
 struct Main { char pad[0x68]; Timer* timer; };
@@ -4072,6 +4079,7 @@ void Buffer::FUN_006defa0(unsigned int* data, unsigned int size)
 }   // namespace f3m_006defa0
 
 // @f3 0x006d5920
+// Proposed name (inferred, medium confidence): BGSSaveLoadManager::QuickLoad
 extern const float DAT_00dbcbd0 = 2.0f;
 extern void* DAT_00f65100;
 extern const char DAT_00dc0c78[];
@@ -4476,6 +4484,7 @@ void List6c6::FUN_006c6880(Stream6c6* stream) {
 }   // namespace f3m_006c6880
 
 // @f3 0x006d4300
+// Proposed name (inferred, low confidence): CompareSaveEntryTimes
 namespace f3m_006d4300 {
 struct Obj6d4300 {
     int unk00;
@@ -5364,6 +5373,7 @@ void* __cdecl FUN_006d2af0(q96b::QStream* stream, int value, unsigned int width,
 }
 
 // @f3 0x006c0c00
+// Proposed name (inferred, medium confidence): CBSAStream::Read
 namespace f3m_006c0c00 {
 namespace f3m_6c0c00 {
 extern "C" __declspec(dllimport) void __stdcall fnv_EnterCriticalSection(void* section);
@@ -6225,6 +6235,7 @@ bool Obj6ce::FUN_006ce610(Item6ce* item, unsigned int mask) {
 }   // namespace f3m_006ce610
 
 // @f3 0x006cd570
+// Proposed name (inferred, medium confidence): BGSSaveLoadGame::SaveGameWarning
 #include <stdarg.h>
 namespace N6CD570 {
 struct Log6cd { void FUN_006ce770(const char* format, va_list args); };
@@ -6359,6 +6370,7 @@ int Owner6cd9c0::FUN_006cd9c0()
 }   // namespace f3m_006cd9c0
 
 // @f3 0x006d6190
+// Proposed name (inferred, medium confidence): BGSSaveLoadManager::QuickSave
 extern const char* DAT_00f650f4;
 namespace f3m_006d6190 {
 namespace Save287{
@@ -9512,6 +9524,7 @@ BGSReconstructCellSubBlocksMap::BGSReconstructCellSubBlocksMap()
 }   // namespace f3m_006cb370
 
 // @f3 0x006c9480
+// Proposed name (inferred, medium confidence): MenuTopicManager::~MenuTopicManager
 namespace f3m_006c9480 {
 namespace match_006c9480 {
 struct Base { char x[4]; };
@@ -10342,6 +10355,7 @@ void FUN_006db460_Class::FUN_006db460(const void* param2, unsigned param3) {
 }   // namespace f3m_006db460
 
 // @f3 0x006c0b30
+// Proposed name (inferred, medium confidence): CBSAStream::CBSAStream
 namespace f3m_006c0b30 {
 namespace task1740 {
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
@@ -10505,6 +10519,7 @@ void FUN_00841b20_shell::FUN_006cb5f0(FUN_004d4bb0_S* first, FUN_00565450_shell*
 }   // namespace f3m_006cb5f0
 
 // @f3 0x006c8270
+// Proposed name (inferred, low confidence): DialogueItem::DialogueItem
 #include <string.h>
 namespace f3m_006c8270 {
 namespace Build442{struct Heap{void*FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;struct Node{unsigned int unk00,unk04,unk08,unk0c,unk10,unk14;const char*text;unsigned short length,unk1e;unsigned int unk20,unk24;Node*next;unsigned int Length(){unsigned short stored=length;if(stored==0xffff){return (unsigned int)strlen(text);}return stored;}};struct FUN_00565db0{Node*node;FUN_00565db0():node(0){}~FUN_00565db0();};struct Source{void FUN_005669d0(FUN_00565db0*);};struct FUN_006c7d10{unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;FUN_006c7d10(void*,void*,void*,void*,Node*);static void*operator new(unsigned int size){return DAT_01090a78.FUN_0086b930(size);}static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);}};struct Link{FUN_006c7d10*item;Link*next;Link(FUN_006c7d10*value):item(value),next(0){}static void*operator new(unsigned int size){return DAT_01090a78.FUN_0086b930(size);}__forceinline void Append(FUN_006c7d10*value){Link*tail=this;while(tail->next)tail=tail->next;if(tail->item)tail->next=new Link(value);else tail->item=value;}};struct Owner{unsigned int unk00,unk04,unk08;Link items;unsigned int unk14;Source*source;unsigned int unk1c,unk20;bool single;void FUN_006c8270(void*,void*,void*,void*);};void Owner::FUN_006c8270(void*a,void*b,void*c,void*d){FUN_00565db0 ref;source->FUN_005669d0(&ref);Node*node=ref.node;unsigned int count=0;for(;node;node=node->next){if(node->Length()&&(!single||count==0)){FUN_006c7d10*item=new FUN_006c7d10(a,b,c,d,node);if(item)items.Append(item);++count;}}}}
@@ -10758,6 +10773,7 @@ void Owner6cde::FUN_006cde00(void* data, unsigned int size) {
 }   // namespace f3m_006cde00
 
 // @f3 0x006dad60
+// Proposed name (inferred, low confidence): ChangesMap::RemoveChangeFlags
 namespace n6dad60 {
 struct Heap { void FUN_0086ba60(void* memory); };
 extern Heap DAT_01090a78;
@@ -17843,6 +17859,7 @@ void __cdecl FUN_006c2180(RadioState* apState)
 }
 
 // @f3 0x006df7b0
+// Proposed name (inferred, medium confidence): TESSaveLoadGame::UpdateNextSaveGameNumber
 extern int DAT_00e2c4d0;
 namespace f3m_006df7b0 {
 
@@ -23141,6 +23158,7 @@ Elem6c0fc0* __cdecl FUN_006c0fc0(int target) {
 }
 
 // @f3 0x006cdd40
+// Proposed name (inferred, medium confidence): BGSSaveLoadFileEntry::LoadFileTime
 namespace f3m_006cdd40 {
 
 namespace Time6cdd40 {
@@ -23409,6 +23427,7 @@ void Owner6cbb::FUN_006cbbb0(unsigned int a, unsigned int b, unsigned int c, uns
 }
 
 // @f3 0x006c0dc0
+// Proposed name (inferred, low confidence): FalloutRadio::GetRadioVolumeMultiplier
 #include <math.h>
 
 namespace c3_006c0dc0 {
@@ -24692,6 +24711,7 @@ void BGSSaveLoadGame::BGSSaveLoadGame_UnloadForm(TESForm* apForm, bool abUnloadW
 }   // namespace f3m_006cebf0
 
 // @f3 0x006da660
+// Proposed name (inferred, low confidence): CompareSaveFileTimes
 namespace f3m_006da660 {
 namespace f3m_006da660 {
 struct FileTime660 { unsigned int low; unsigned int high; };
@@ -28627,6 +28647,7 @@ bool TESSaveLoadGame::FUN_006dfdf0(void* pFile, const char* pName, bool bIndex)
 }
 
 // @f3 0x006db4f0
+// Proposed name (inferred, low confidence): TESSaveLoadGame::ResetReference
 class MobileObject : public TESObjectREFR {};
 namespace f3m_006db4f0 { struct Proc;
     class TESObjectREFR;
@@ -31249,6 +31270,7 @@ unsigned int __stdcall FUN_006d8330(Form6d8330* form, unsigned int flags)
 }
 
 // @f3 0x006de4e0
+// Proposed name (inferred, low confidence): TESSaveLoadGame::CleanupExpiredData
 #include <string.h>
 namespace n6de4e0 {
 
@@ -32659,6 +32681,7 @@ bool player=false;
 }
 
 // @f3 0x006c0960
+// Proposed name (inferred, low confidence): CCritSec::~CCritSec
 namespace f3m_006c0960 {
 namespace fn_006c0960 {
 __declspec(dllimport) void __stdcall DeleteCriticalSection(void* section);
@@ -32708,6 +32731,7 @@ void Obj::FUN_006d1b80() {
 }   // namespace f3m_006d1b80
 
 // @f3 0x006caee0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00e0e178;
 namespace f3m_006caee0 {
 namespace f3m_006caee0 {

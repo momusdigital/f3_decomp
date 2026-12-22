@@ -4,6 +4,7 @@
 extern const char* const g_011c7d74_arg1;
 
 // @fnv 0x00a31730
+// Proposed name (inferred, low confidence): TESIconTree::GetDefaultPath
 const char* const* __cdecl FUN_00a31730()
 {
     return &g_011c7d74_arg1;
@@ -1282,6 +1283,7 @@ struct FUN_00a32bc0_cls
 };
 
 // @fnv 0x00a32bc0
+// Proposed name (inferred, medium confidence): NiControllerSequence::AddInterpolator
 int FUN_00a32bc0_cls::AssignSlot(RefObj* apRef, unsigned int auiValue, unsigned char aucFlag)
 {
     unsigned int count = m_uiItemCount;
@@ -1925,6 +1927,7 @@ struct SeqEqStand : SequenceA30970
 };
 // Compares this sequence with another field by field, including interpolators, tags, text keys and owner, returning true only if all match.
 // @fnv 0x00a30fb0
+// Proposed name (inferred, medium confidence): NiControllerSequence::IsEqual
 unsigned char SeqEqStand::FUN_00a30fb0(SeqEqStand* other)
 {
     if (!((TCEq*)this)->IsSameAs((NiObject*)other))

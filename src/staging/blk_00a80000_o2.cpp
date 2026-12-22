@@ -59,6 +59,7 @@ struct BSFadeNode {
 extern const void* DAT_0109e984;
 // Allocates a 0xc4-byte BSFadeNode, runs Init on it, sets its vtbl to DAT_0109e984 and returns it, or returns 0 on allocation failure.
 // @fnv 0x00a877a0
+// Proposed name (inferred, medium confidence): NiScreenElements::CreateObject
 BSFadeNode* FUN_00a877a0()
 {
     BSFadeNode* node = static_cast<BSFadeNode*>(BSFadeNode::operator new(0xc4));
@@ -173,6 +174,7 @@ struct FUN_00a8ff50 {
 };
 
 // @fnv 0x00a8ff50
+// Proposed name (inferred, medium confidence): NiScreenGeometryData::ScreenElement::ScreenElement
 FUN_00a8ff50::FUN_00a8ff50()
 {
     m_p = (int)&DAT_0109f814;
@@ -287,6 +289,7 @@ struct NiLODData {
     void* operator new(size_t, void* p) { return p; }
 };
 // @fnv 0x00a81fb0
+// Proposed name (inferred, medium confidence): NiSkinPartition::CreateObject
 BSFadeNode* FUN_00a81fb0()
 {
     BSFadeNode* p = static_cast<BSFadeNode*>(BSFadeNode::operator new(0x10));
@@ -324,6 +327,7 @@ struct NiExtraDataHelper {
 };
 extern int DAT_0109fb94;
 // @fnv 0x00a91fe0
+// Proposed name (inferred, medium confidence): NiVectorExtraData::CreateObject
 void* __cdecl FUN_00a91fe0()
 {
     void* p = BSFadeNode::operator new(0x1c);
@@ -384,6 +388,7 @@ extern const void* DAT_010a12cc;
 void __fastcall FUN_00a71f60(void*);
 
 // @fnv 0x00a9b330
+// Proposed name (inferred, medium confidence): NiAmbientLight::CreateObject
 void* __cdecl FUN_00a9b330()
 {
     void* p = BSFadeNode::operator new(0xf0);
@@ -716,6 +721,7 @@ struct FUN_00a8f810_class {
 };
 
 // @f3 0x0085b870
+// Proposed name (inferred, medium confidence): NiMaterial::~NiMaterial
 void FUN_00a8f810_class::FUN_00a8f810()
 {
     *(const void**)this = &DAT_0109f73c;
@@ -773,6 +779,7 @@ struct SdmDerived {
 };
 
 // @fnv 0x00a8fa10
+// Proposed name (inferred, medium confidence): NiTPointerMap::ScalarDeletingDestructor
 void* SdmDerived::FUN_00a8fa10(char flag)
 {
     m_vt = (void*)&vftable_SdmDerived;
@@ -3259,6 +3266,7 @@ void ByteDecoder::DecodeBytes(unsigned char* src, unsigned char* dst)
     }
 }
 
+// Proposed name (inferred, low confidence): CompareStringPointers
 #include <string.h>
 // Returns 1 if a is null, -1 if b is null, otherwise returns the result of comparing the two strings pointed to by a and b.
 // @fnv 0x00a86280

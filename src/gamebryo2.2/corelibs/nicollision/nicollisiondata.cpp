@@ -250,6 +250,7 @@ struct NiCollisionData : NiCollisionObject
     void FUN_00ead330(NiAVObject* pkSceneObject);
 };
 // @fnv 0x00ead330
+// Proposed name (inferred, medium confidence): NiCollisionData::SetSceneGraphObject
 void NiCollisionData::FUN_00ead330(NiAVObject* pkSceneObject)
 {
     SetSceneObject(pkSceneObject);

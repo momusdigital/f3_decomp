@@ -5631,6 +5631,7 @@ void QProcess::FUN_00740ff0(int a, QTarget* b)
 }
 
 // @f3 0x00742f20
+// Proposed name (inferred, low confidence): HighProcess::TryStartConversation
 struct QSetting { float* FUN_00401eb0(); };
 extern QSetting DAT_00f5e598;
 extern QSetting DAT_00f5e5a4;
@@ -7303,6 +7304,7 @@ void FUN_007559b0_cls::FUN_007559b0(QTarget* target, QReq* req)
 }
 
 // @f3 0x00749c90
+// Proposed name (inferred, low confidence): ObjectstoAcquire::ObjectstoAcquire
 namespace f3m_00749c90 {
 namespace F3_749c90 {
 struct FUN_00749c90 { int a,b; char c,d; int e,f,g,h; FUN_00749c90(); };
@@ -7678,6 +7680,7 @@ void Owner278::FUN_00742d40(){Node278*node=list;if(node){do{void*item=node->item
 }   // namespace f3m_00742d40
 
 // @f3 0x00748cc0
+// Proposed name (inferred, low confidence): HighProcess::CreateRadiationAvoidNodeArray
 namespace f3m_00748cc0 {
 
 namespace f3m_00748cc0 {
@@ -9188,6 +9191,7 @@ Point Object::FUN_0074ad20(int arg) {
 }
 
 // @f3 0x00743330
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern unsigned char DAT_00e15ac4;
 namespace f3m_00743330 {
 namespace task0652 {
@@ -9683,6 +9687,7 @@ void O_754dc0::FUN_00754dc0(In_754dc0* x) { x->FUN_00706310(); }
 }   // namespace f3m_00754dc0
 
 // @f3 0x007565d0
+// Proposed name (inferred, low confidence): NiPointer<BSCloneReserver>::~NiPointer<BSCloneReserver>
 namespace f3m_007565d0 {
 struct In_7565d0 { void FUN_00475020(); };
 struct O_7565d0 { In_7565d0* p; void FUN_007565d0(); };
@@ -14780,6 +14785,7 @@ void FleeProcedure::FUN_00752bb0(Actor* actor)
 }   // namespace f3m_00752bb0
 
 // @f3 0x007563d0
+// Proposed name (inferred, medium confidence): MiddleHighProcess::ClearLastHitData
 namespace Task1139 {
 struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -14798,6 +14804,7 @@ void Process::FUN_007563d0() {
 }
 
 // @f3 0x00756340
+// Proposed name (inferred, medium confidence): MiddleHighProcess::SetLastHitData
 namespace f3m_00756340 {
 namespace task1155 {
 struct Memory {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Memory DAT_01090a78;
@@ -15002,6 +15009,7 @@ default:return false;
 }   // namespace f3m_0074d7a0
 
 // @f3 0x00753a40
+// Proposed name (inferred, medium confidence): MiddleHighProcess::SetCurrentAmmo
 namespace f3m_00753a40 {
 namespace task753a40 {
 struct Heap {void FUN_0086ba60(void*);}; extern Heap DAT_01090a78;
@@ -79954,6 +79962,7 @@ have:
 }
 
 // @f3 0x00743410
+// Proposed name (inferred, medium confidence): BSTFreeList<ActorPathingMessage>::Allocate
 namespace f3m_00743410 {
 namespace S00743410_ns {
 
@@ -98874,6 +98883,7 @@ void HighProcess::FUN_00740460(int aiFlags, int arg1, Actor* apActor)
 }
 
 // @f3 0x00752230
+// Proposed name (inferred, medium confidence): LowProcess::ScalarDeletingDestructor
 namespace f3m_00752230 {
 struct MemoryManager { void FUN_0086ba60(void*); };
 extern MemoryManager DAT_01090a78;

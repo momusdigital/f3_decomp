@@ -300,6 +300,7 @@ struct FUN_00a7f560_shell
 };
 
 // @fnv 0x00a7f560
+// Proposed name (inferred, medium confidence): NiBSPackedAGDDataBlock::AllocateBuffer
 void* FUN_00a7f560_shell::FUN_00a7f560(unsigned int uiBufferSize)
 {
     void* p = NiRenderer::ms_pRenderer;

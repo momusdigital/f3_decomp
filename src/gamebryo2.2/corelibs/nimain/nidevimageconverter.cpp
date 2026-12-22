@@ -1539,6 +1539,7 @@ void __cdecl FUN_00a79310(unsigned int uiWidth, unsigned int uiHeight, unsigned 
 
 // Builds a 256-entry palette table from the palette using the format's channel shifts/masks, then converts each source index to a 16-bit output pixel.
 // @fnv 0x00a79ae0
+// Proposed name (inferred, low confidence): NiDevImageConverter::ConvertPal8ToPacked16
 void __cdecl FUN_00a79ae0(unsigned width, unsigned height, unsigned unused, unsigned char* dst,
                           const NiPalette* pPalette, const NiDevImageConverter::PixelFormatBitLayout& kFormat,
                           const unsigned char* src, const NiDevImageConverter::PixelFormatBitLayout& unusedFmt)

@@ -459,6 +459,7 @@ class FUN_00a4f820 : public A4F820Controller
 };
 
 // @fnv 0x00a4f820
+// Proposed name (inferred, medium confidence): NiFlipController::NiFlipController
 FUN_00a4f820::FUN_00a4f820() : m_kNames(1, 1)
 {
     m_iActive = 0;
@@ -793,6 +794,7 @@ struct FUN_00a4f570 : F570Base
 
 // Frees m_pkBuf with NiFree and clears the pointer to null.
 // @fnv 0x00a4f570
+// Proposed name (inferred, medium confidence): NiFlipController::~NiFlipController
 FUN_00a4f570::~FUN_00a4f570() throw()
 {
     NiFree(m_pkBuf);

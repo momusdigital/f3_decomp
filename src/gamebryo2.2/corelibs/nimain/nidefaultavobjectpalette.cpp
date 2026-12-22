@@ -90,6 +90,7 @@ struct P03MM
 extern P03MM g_memoryManager;
 
 // @fnv 0x00a6ef50
+// Proposed name (inferred, medium confidence): NiTFixedStringMap::NewItem
 void* __cdecl FUN_00a6ef50()
 {
     void* p = g_memoryManager.Allocate(0xC);

@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00be0550
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 struct AudioHeap { void FUN_0086ba60(void*); };
 extern AudioHeap DAT_01090a78;
 namespace f3m_00be1400 {

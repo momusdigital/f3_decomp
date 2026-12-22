@@ -258,6 +258,7 @@ void HandlePair_9aea60::FUN_009aea60()
 }   // namespace f3m_009aea60
 
 // @f3 0x009ba620
+// Proposed name (inferred, low confidence): hkpBvTreeAgent::createBvBvAgent
 namespace f3m_009ba620 {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -382,6 +383,7 @@ void FUN_009b0100_cls::hkDynamicClassNameRegistry_merge(ItemSource* src)
 }   // namespace f3m_009b0100
 
 // @f3 0x009afa50
+// Proposed name (inferred, medium confidence): hkStackTracer::~hkStackTracer
 extern int DAT_00e7e480;
 extern int DAT_00dcc494;
 extern int DAT_01169374;
@@ -667,6 +669,7 @@ FUN_009b19d0::FUN_009b19d0() throw()
 }
 
 // @f3 0x009b2130
+// Proposed name (inferred, medium confidence): hkBitField::setSize
 namespace f3m_009b2130 {
 struct QAlloc9b {
     void* FUN_008f6d30(int size, int tag);
@@ -788,6 +791,7 @@ void __cdecl FUN_009b4c20(T9b4c20** p) { (*p)->Target(); }
 }   // namespace f3m_009b4c20
 
 // @f3 0x009a8310
+// Proposed name (inferred, low confidence): hkpTriSampledHeightFieldBvTreeShape::getContainer
 namespace f3m_009a8310 {
 struct T9a8310 { virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void Target(); };
 T9a8310* __cdecl FUN_009a82b0();
@@ -795,6 +799,7 @@ void __cdecl FUN_009a8310() { FUN_009a82b0()->Target(); }
 }   // namespace f3m_009a8310
 
 // @f3 0x009b4ab0
+// Proposed name (inferred, low confidence): SetJobHandler
 namespace f3m_009b4ab0 {
 struct O9b4ab0 { int a[64]; void FUN_009b4ab0(int i, int v); };
 void O9b4ab0::FUN_009b4ab0(int i, int v) { a[i] = v; }
@@ -836,6 +841,7 @@ int __cdecl FUN_009a19e0(T9a19e0* o, int a, int b) { return o->Slot(a, b); }
 }   // namespace f3m_009a19e0
 
 // @f3 0x009b4a90
+// Proposed name (inferred, low confidence): InitJobHandlerTable
 namespace f3m_009b4a90 {
 struct O9b4a90 { int a[100]; O9b4a90* FUN_009b4a90(int v); };
 O9b4a90* O9b4a90::FUN_009b4a90(int v) { for (int i = 0; i < 100; i++) a[i] = v; return this; }
@@ -903,6 +909,7 @@ void __cdecl hkSocketCreate() { f3m_009afc10::T* t = (f3m_009afc10::T*)f3m_009af
 }   // namespace f3m_009afc10
 
 // @f3 0x009b8200
+// Proposed name (inferred, low confidence): hkpBvTreeAgent::createBvTreeShapeAgent
 namespace f3m_009b8200 {
 namespace f3m_009b8200 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct R { char pad[4]; unsigned short w; void FUN_009b81b0(int a); }; struct T { R* FUN_008f6d30(int a, int b); }; }
 void __cdecl FUN_009b8200(int a, int b, int c, int d) { f3m_009b8200::T* t = (f3m_009b8200::T*)f3m_009b8200::DAT_00d9b080(f3m_009b8200::DAT_010f3170); f3m_009b8200::R* r = t->FUN_008f6d30(0x40, 0x1f); r->w = 0x40; r->FUN_009b81b0(d); }
@@ -1300,6 +1307,7 @@ void Sorted_9aeaa0::FUN_009aeaa0()
 }   // namespace f3m_009aeaa0
 
 // @f3 0x009ba5e0
+// Proposed name (inferred, low confidence): hkpBvTreeAgent::createShapeBvTreeAgent
 namespace f3m_009ba5e0 {
 extern unsigned long DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -1841,6 +1849,7 @@ void Array::FUN_009b2a80(int index,int* values,int n) {
 }   // namespace f3m_009b2a80
 
 // @f3 0x009b1370
+// Proposed name (inferred, low confidence): visitClassRecursive
 namespace f3m_009b1370 {
 // FUN_009b1370 -- 0x009b1370, __thiscall, 4 stack params (ret 0x10)
 //
@@ -1993,6 +2002,7 @@ void __cdecl hkConvexListAgent3_sepNormal(int a, int b, Item9bca80* item, Vec9bc
 }
 
 // @f3 0x009a2050
+// Proposed name (inferred, medium confidence): hkpCapsuleShape::convertVertexIdsToVertices
 namespace f3m_009a2050 {
 struct OutV2050 { float x; float y; float z; union { float w; int tag; }; };
 struct Owner2050 { char pad[0x20]; char m_data[1]; void FUN_009a2050(unsigned short* indices, int count, OutV2050* out); };
@@ -2014,6 +2024,7 @@ void Owner2050::FUN_009a2050(unsigned short* indices, int count, OutV2050* out)
 }   // namespace f3m_009a2050
 
 // @f3 0x009a2180
+// Proposed name (inferred, medium confidence): hkpCapsuleShape::getCentre
 namespace f3m_009a2180 {
 struct Vec9a2180 {
     float x, y, z, w;
@@ -2418,6 +2429,7 @@ FUN_009b20c0::~FUN_009b20c0() throw() {}
 }
 
 // @f3 0x009b0450
+// Proposed name (inferred, medium confidence): hkVtableClassRegistry::ScalarDeletingDestructor
 extern unsigned int DAT_010f3170;
 namespace f3m_009b0450 {
 namespace n9b0450 {
@@ -2495,6 +2507,7 @@ hkpTriSampledHeightFieldBvTreeShape::hkpTriSampledHeightFieldBvTreeShape(hkpShap
 }   // namespace f3m_009a83a0
 
 // @f3 0x009b1920
+// Proposed name (inferred, medium confidence): ValidatedClassNameRegistry::ValidatedClassNameRegistry
 namespace f3m_009b1920 {
 namespace validated_registry_constructor {
 struct hkClass;
@@ -2898,6 +2911,7 @@ ValueBlock* ValueBlock::FUN_009bcfd0(ValueBlock* source)
 }   // namespace f3m_009bcfd0
 
 // @f3 0x009b49d0
+// Proposed name (inferred, low confidence): hkRelocationInfo::addLocal
 namespace f3m_009b49d0 {
 struct E { int a, b; };
 struct Arr { E* data; unsigned int size; unsigned int cap; };
@@ -2927,6 +2941,7 @@ void O9b49d0::FUN_009b49d0(int a, int b)
 }   // namespace f3m_009b49d0
 
 // @f3 0x009a1a20
+// Proposed name (inferred, low confidence): hkpMassChangerModifierConstraintAtom::collisionResponseBeginCallback
 namespace f3m_009a1a20 {
 struct ObjectAt10 {
     int unk00;
@@ -3023,6 +3038,7 @@ void FUN_00db7ae0_cls::hkStaticClassNameRegistry_getClasses(PtrArray* entries)
 }   // namespace f3m_009b0d50
 
 // @f3 0x009b1270
+// Proposed name (inferred, low confidence): registerClassCallback
 struct SlotEntry;
 
 struct GlobalObjectO2_00d472a0
@@ -3289,6 +3305,7 @@ void* FUN_009bf500::DeleteThis(int flag) throw()
 }   // namespace f3m_009bf500
 
 // @f3 0x009b1250
+// Proposed name (inferred, low confidence): hkStringMapOperations::equal
 namespace f3m_009b1250 {
 int hkString_strCmp(int, int);
 static int FUN_009b1250(int a0, int a1) { return hkString_strCmp(a0, a1) == 0; }
@@ -3582,6 +3599,7 @@ Obj* Obj::FUN_009bbed0(unsigned int flags)
 }   // namespace f3m_009bbed0
 
 // @f3 0x009b1970
+// Proposed name (inferred, medium confidence): ValidatedClassNameRegistry::registerClass
 namespace f3m_009b1970 {
 namespace A302K {
 
@@ -4104,6 +4122,7 @@ FUN_009afc90::~FUN_009afc90()
 }
 
 // @f3 0x009aec90
+// Proposed name (inferred, low confidence): normalizePath
 extern unsigned int DAT_010f3170;
 extern const char str_00dfa594[],str_00db4aa0[],str_00e7e118[],str_00e7e114[];
 namespace f3m_009aec90 {
@@ -4163,6 +4182,7 @@ const char* FUN_009aec90(const char* input,StringBuffer& output) {
 }   // namespace f3m_009aec90
 
 // @f3 0x009b1e40
+// Proposed name (inferred, low confidence): hkVersionRegistry::registerUpdateDescriptions
 extern unsigned int DAT_010f3170;
 namespace f3m_009b1e40 {
 
@@ -4588,6 +4608,7 @@ void* __cdecl FUN_009babf0(const s9babf0::ProcessInput& input, void* entry, void
 }   // namespace f3m_009babf0
 
 // @f3 0x009b1ae0
+// Proposed name (inferred, medium confidence): hkVersionRegistry::getClassNameRegistry
 #include <stddef.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long) throw();
 extern unsigned int DAT_010f3170;
@@ -5153,6 +5174,7 @@ bool FUN_009b3170(int value, int lo, int hi)
 }   // namespace f3m_009b3170
 
 // @f3 0x009b3140
+// Proposed name (inferred, medium confidence): StringPool@hkRelocationInfo::ScalarDeletingDestructor
 namespace f3m_009b3140 {
 
 extern unsigned long DAT_010f3170;

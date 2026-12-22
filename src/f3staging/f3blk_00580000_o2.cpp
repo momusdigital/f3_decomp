@@ -17,6 +17,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0058dc00
+// Proposed name (inferred, medium confidence): FR2MatrixVTC<float>::FR2MatrixVTC<float>
 #include <vector>
 
 struct FUN_0058dc00 {
@@ -35,6 +36,7 @@ FUN_0058dc00::FUN_0058dc00(int aiRows, int aiCols)
 }
 
 // @f3 0x0058dd60
+// Proposed name (inferred, low confidence): std::_Destroy_range
 struct SlotEntryU58d {
     ~SlotEntryU58d();
     int unk00;
@@ -938,6 +940,7 @@ void Owner586::FUN_00586720(const float* src,float weight) {
 }
 
 // @f3 0x0058dd30
+// Proposed name (inferred, low confidence): std::_Destroy_range
 struct Record314 {
     unsigned int unk00;
     unsigned int unk04;
@@ -994,6 +997,7 @@ void Owner351::FUN_0059fcc0(unsigned int value) {
 }
 
 // @f3 0x00588e70
+// Proposed name (inferred, low confidence): std::fill
 struct Value364 {
     unsigned int first;
     unsigned int second;
@@ -1005,6 +1009,7 @@ void __cdecl FUN_00588e70(Value364* first, Value364* last, const Value364& value
 }
 
 // @f3 0x00594090
+// Proposed name (inferred, medium confidence): std::vector::erase
 struct Container410;
 struct Iterator410 {
     Container410* owner;
@@ -1726,6 +1731,7 @@ void TreeCollisionSetup::FUN_0059f650(TreeSource* source)
 }
 
 // @f3 0x00589500
+// Proposed name (inferred, low confidence): std::vector<>::erase
 namespace f3m_00589500 {
 struct Iterator_00589500 {
     void* owner;
@@ -3047,6 +3053,7 @@ void Owner59::FUN_005998b0(char value)
 }   // namespace f3m_005998b0
 
 // @f3 0x005942e0
+// Proposed name (inferred, low confidence): std::_Destroy
 namespace f3m_005942e0 {
 struct StrRef {
     int unk00;
@@ -3402,6 +3409,7 @@ int Cls593290::FUN_00593290(unsigned char flag) {
 }   // namespace f3m_00593290
 
 // @f3 0x00593420
+// Proposed name (inferred, low confidence): std::vector::size
 namespace f3m_00593420 {
 struct C00593420 {
     int unk0;
@@ -3489,6 +3497,7 @@ int FUN_00580ec0(float value)
 }   // namespace f3m_00580ec0
 
 // @f3 0x0059c3f0
+// Proposed name (inferred, medium confidence): BSTreeModel::GetNumLeafLODLevels
 namespace f3m_0059c3f0 {
 struct Standin {
     int f00, f04, f08;
@@ -3741,6 +3750,7 @@ float FUN_00583920(ActorValue583920* actor, Scale583920* data, float amount) {
 }   // namespace f3m_00583920
 
 // @f3 0x005837c0
+// Proposed name (inferred, low confidence): CombatFormulas::GetWeaponConditionRateOfFireMult
 struct ScaleSetting5837 {
     int unk00;
     float value;
@@ -4037,6 +4047,7 @@ Record593* __cdecl FUN_00593e00(Record593* first, Record593* last, Record593* de
 }   // namespace f3m_00593e00
 
 // @f3 0x0058ab10
+// Proposed name (inferred, low confidence): std::vector::size
 namespace f3m_0058ab10 {
 struct Entry58A {
  int unk00;
@@ -4074,6 +4085,7 @@ float __cdecl FUN_005816a0(Obj5816a0* obj) {
 }   // namespace f3m_005816a0
 
 // @f3 0x00582f00
+// Proposed name (inferred, medium confidence): CombatFormulas::CalcCriticalChance
 extern float DAT_00f60060;
 namespace f3m_00582f00 {
 struct CodexActor2F0;
@@ -4229,6 +4241,7 @@ void __stdcall FUN_00594510(CodexArrayOwner* object) {
 }   // namespace f3m_00594510
 
 // @f3 0x00593e80
+// Proposed name (inferred, low confidence): std::_Copy_opt
 namespace f3m_00593e80 {
 extern int __cdecl FUN_00c01c9b(void*,unsigned,const void*,unsigned);
 char* __cdecl FUN_00593e80(const char* first,const char* last,char* dest) {
@@ -4240,6 +4253,7 @@ char* __cdecl FUN_00593e80(const char* first,const char* last,char* dest) {
 }   // namespace f3m_00593e80
 
 // @f3 0x005815f0
+// Proposed name (inferred, medium confidence): AiFormulas::AVDeriveCarryWeight
 extern float DAT_00f5f014;
 extern float DAT_00f5f020;
 namespace f3m_005815f0 {
@@ -4250,6 +4264,7 @@ float __cdecl FUN_005815f0(ValueSource581* source) {
 }   // namespace f3m_005815f0
 
 // @f3 0x00594270
+// Proposed name (inferred, medium confidence): std::vector::clear
 namespace f3m_00594270 {
 namespace match594270 {
 void FUN_00c01e8b();
@@ -4267,6 +4282,7 @@ void Owner594270::FUN_00594270() {FUN_005941e0(Begin(),End());}
 }   // namespace f3m_00594270
 
 // @f3 0x00594580
+// Proposed name (inferred, medium confidence): std::vector::_Buy
 namespace f3m_00594580 {
 void* __cdecl FUN_0058ac10(unsigned int count, const void* hint = 0);
 
@@ -4322,6 +4338,7 @@ void Owner59fb50::FUN_0059fb50(Vector59fb50* result) {
 }   // namespace f3m_0059fb50
 
 // @f3 0x00594420
+// Proposed name (inferred, medium confidence): std::vector::_Buy
 namespace f3m_00594420 {
 
 struct CodexTwelveElement { int unk00; int unk04; int unk08; };
@@ -4349,6 +4366,7 @@ bool CodexVectorInit::FUN_00594420(unsigned count) {
 }   // namespace f3m_00594420
 
 // @f3 0x00594190
+// Proposed name (inferred, low confidence): std::vector::clear
 #include <vector>
 namespace f3m_00594190 {
 struct Vector5941 {std::vector<char> values; void FUN_00594190();};
@@ -4736,6 +4754,7 @@ bool Caller59fc70::FUN_0059fc70(int arg1, unsigned char arg2)
 }   // namespace f3m_0059fc70
 
 // @f3 0x005942b0
+// Proposed name (inferred, low confidence): std::_Destroy
 namespace f3m_005942b0 {
 struct Text5942b0 {
  int unk00; int unk04;
@@ -4791,6 +4810,7 @@ void Owner5875::FUN_00587580(Vector5875 value,int unused){if(unk124.unk00==DAT_0
 }   // namespace f3m_00587580
 
 // @f3 0x005940e0
+// Proposed name (inferred, low confidence): FffTriStatMorphS::~FffTriStatMorphS
 #include <string>
 #include <vector>
 namespace f3m_005940e0 {
@@ -4812,6 +4832,7 @@ void Owner5940e0::FUN_005940e0() {this->Owner5940e0::~Owner5940e0();}
 }   // namespace f3m_005940e0
 
 // @f3 0x0058b6e0
+// Proposed name (inferred, low confidence): BSFaceGenImage::IsEqual
 #include <string.h>
 namespace f3m_0058b6e0 {
 
@@ -4902,6 +4923,7 @@ int* FUN_0058f300() { if(!DAT_01073a08) FUN_0058ee80(); return &DAT_01073a08->va
 }   // namespace f3m_0058f300
 
 // @f3 0x00594990
+// Proposed name (inferred, low confidence): std::allocator::destroy
 namespace f3m_00594990 {
 struct Heap5949 { void FUN_0086ba60(void*); };
 struct Buffer5949 { int unk00; int unk04; void* data; unsigned size; unsigned capacity; };
@@ -5233,6 +5255,7 @@ void FUN_0058aef0(Object58aef0* object,float value) {
 }   // namespace f3m_0058aef0
 
 // @f3 0x00594530
+// Proposed name (inferred, medium confidence): std::vector::_Buy
 struct Element594530 {
     short unk00;
     short unk02;
@@ -5398,6 +5421,7 @@ void CodexValues7F1::FUN_00587f10(int index,float value) {
 }   // namespace f3m_00587f10
 
 // @f3 0x00594240
+// Proposed name (inferred, low confidence): std::vector::_Ucopy
 #include <memory>
 namespace f3m_00594240 {
 struct CodexSixCopyElement { short first,second,third; CodexSixCopyElement(const CodexSixCopyElement&); };
@@ -5446,6 +5470,7 @@ float __cdecl FUN_00584710(int a,float b,int c,int d,int e,int f) { float result
 }   // namespace f3m_00584710
 
 // @f3 0x00595b50
+// Proposed name (inferred, low confidence): std::vector::_Ucopy
 #include <memory>
 namespace f3m_00595b50 {
 struct CodexTwentyCopyElement {
@@ -5492,6 +5517,7 @@ FUN_005977d0::~FUN_005977d0() {
 }   // namespace f3m_005977d0
 
 // @f3 0x00594b00
+// Proposed name (inferred, medium confidence): std::_Destroy_range
 namespace f3m_00594b00 {
 struct Part594b00 { int unk00; void* buffer; int count; int capacity; void FUN_0042f0d0(); };
 extern void __stdcall FUN_00c00799(void*,unsigned,int,void (Part594b00::*)());
@@ -5575,6 +5601,7 @@ unsigned char Foo::FUN_00587540(int a)
 }   // namespace f3m_00587540
 
 // @f3 0x00594b70
+// Proposed name (inferred, low confidence): std::_Copy_opt
 namespace f3m_00594b70 {
 struct Part594b70 { int unk00; int unk04; int unk08; int unk0C; void FUN_005946e0(const Part594b70*); };
 struct Entry594b70 { float value; Part594b70 part; };
@@ -5597,6 +5624,7 @@ float __cdecl FUN_00584790(void* object,float input,int third,int fourth,int fif
 }   // namespace f3m_00584790
 
 // @f3 0x00588d70
+// Proposed name (inferred, low confidence): std::_Vector_const_iterator::operator*
 namespace f3m_00588d70 {
 extern void __cdecl FUN_00c01e8b();
 struct Container588D { int unk00; int unk04; unsigned size; };
@@ -5896,6 +5924,7 @@ FUN_0059c330::~FUN_0059c330() {
 }
 
 // @f3 0x00594970
+// Proposed name (inferred, low confidence): std::vector::_Destroy
 namespace f3m_00594970 {
 struct Tag594970 {Tag594970(){}};
 struct Alloc594970 {void FUN_00594970(void*,void*);};
@@ -5975,6 +6004,7 @@ Owner58d890* Owner58d890::FUN_0058d890() { unk00=&DAT_00dfbeb0; ((Member58d890*)
 }   // namespace f3m_0058d890
 
 // @f3 0x00588d10
+// Proposed name (inferred, medium confidence): std::_Allocate
 #include <new>
 namespace f3m_00588d10 {
 namespace Heap588d {struct Heap {void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;}
@@ -6243,6 +6273,7 @@ void CodexDestroyVector::FUN_00594e00() {
 }   // namespace f3m_00594e00
 
 // @f3 0x00593470
+// Proposed name (inferred, medium confidence): std::_Allocate
 // FUN_00593470: allocator for an array of 12-byte elements (std::_Allocate).
 //   if (count <= 0) count = 0;
 //   else if (0xFFFFFFFF / count < 12) throw std::bad_alloc();
@@ -6420,6 +6451,7 @@ Ref58* This58::FUN_0058ac70()
 }   // namespace f3m_0058ac70
 
 // @f3 0x00594a10
+// Proposed name (inferred, low confidence): std::_Copy_backward_opt
 namespace f3m_00594a10 {
 struct Element594a10 {unsigned short unk00;unsigned short unk02;unsigned short unk04;};
 struct Member594a10 {
@@ -6435,6 +6467,7 @@ Record594a10* __cdecl FUN_00594a10(Record594a10* first,Record594a10* last,Record
 }   // namespace f3m_00594a10
 
 // @f3 0x005815d0
+// Proposed name (inferred, medium confidence): AiFormulas::AVDeriveActionPoints
 extern float flt_00f5effc;
 extern float flt_00f5f008;
 namespace f3m_005815d0 {
@@ -6849,6 +6882,7 @@ int FUN_00585790(float value) {
 }   // namespace f3m_00585790
 
 // @f3 0x005941e0
+// Proposed name (inferred, medium confidence): std::vector::erase
 #include <vector>
 struct Triple41E0 { unsigned short a,b,c; };
 namespace std {
@@ -6898,6 +6932,7 @@ void FUN_00581b10(ActorValueOwner581b10* owner) {
 }   // namespace f3m_00581b10
 
 // @f3 0x00585060
+// Proposed name (inferred, low confidence): GamePlayFormulas::CalcImpactHitShaderStrength
 extern const float DAT_00f622c8,DAT_00f622e0,DAT_00f622d4;
 namespace f3m_00585060 {
 float FUN_00585060(float value){if(value>DAT_00f622c8)return 0.0f;value=1.0f-value/DAT_00f622c8;return DAT_00f622d4+(DAT_00f622e0-DAT_00f622d4)*value;}
@@ -7240,6 +7275,7 @@ float DataObj::FUN_00589df0() {
 }   // namespace f3m_00589df0
 
 // @f3 0x0058ab70
+// Proposed name (inferred, low confidence): std::vector::size
 namespace f3m_0058ab70 {
 struct Record76{unsigned short first,second,third;};
 struct Array76{
@@ -7254,6 +7290,7 @@ unsigned int Array76::FUN_0058ab70()const{Record76* first=begin;if(!first)return
 }   // namespace f3m_0058ab70
 
 // @f3 0x00594030
+// Proposed name (inferred, low confidence): std::basic_string::_Tidy
 namespace f3m_00594030 {
 struct Pool78{void FUN_0086ba60(void*);};
 namespace Heap78{extern Pool78 DAT_01090a78;}
@@ -7271,6 +7308,7 @@ void Owner78::FUN_00594030(){
 }   // namespace f3m_00594030
 
 // @f3 0x00594e90
+// Proposed name (inferred, medium confidence): std::_Destroy_range
 namespace f3m_00594e90 {
 struct Entry102{
  unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28;
@@ -7610,6 +7648,7 @@ FUN_00595c60::FUN_00595c60(const char* filename) { Text path(filename); FUN_00bd
 }   // namespace f3m_00595c60
 
 // @f3 0x0058ab90
+// Proposed name (inferred, low confidence): std::vector::size
 namespace f3m_0058ab90 {
 struct Entry58ab90 {int unk00;int unk04;int unk08;int unk0C;int unk10;};
 struct Owner58ab90 {int unk00;Entry58ab90* begin;Entry58ab90* end;int FUN_0058ab90();};
@@ -7671,6 +7710,7 @@ void* Owner194::FUN_00581ba0(unsigned int flags){
 }   // namespace f3m_00581ba0
 
 // @f3 0x00594e50
+// Proposed name (inferred, low confidence): std::vector::_Tidy
 namespace f3m_00594e50 {
 struct Manager594e50 {void FUN_0086ba60(void*);};extern Manager594e50 DAT_01090a78;
 struct Owner594e50 {int unk00;void* data;unsigned count;unsigned capacity;void FUN_00594b00(void*,unsigned);void FUN_00594e50();};
@@ -7678,6 +7718,7 @@ void Owner594e50::FUN_00594e50(){if(data){FUN_00594b00(data,count);DAT_01090a78.
 }   // namespace f3m_00594e50
 
 // @f3 0x00588ea0
+// Proposed name (inferred, low confidence): std::_Uninit_fill_n
 #include <new>
 namespace f3m_00588ea0 {
 struct Value588E {int a,b,c,d;Value588E(const Value588E& other):a(other.a),b(other.b),c(other.c),d(other.d){}};
@@ -7885,6 +7926,7 @@ float __cdecl FUN_005899a0(){float value=DAT_00f65790>0.0f?DAT_00f65790:0.0f;ret
 }   // namespace f3m_005899a0
 
 // @f3 0x00595a70
+// Proposed name (inferred, low confidence): std::vector::_Tidy
 namespace f3m_00595a70 {
 namespace Heap595a {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
 struct Tag595a {Tag595a(){}};struct Vector595a;void __cdecl FUN_00594b30(void*,void*,Vector595a&,Tag595a);
@@ -7927,6 +7969,7 @@ Object58ad* FUN_0058ad40(){return DAT_01073a08?DAT_01073a08->unkDB0:NiPointer<Ob
 }   // namespace f3m_0058ad40
 
 // @f3 0x0058cd90
+// Proposed name (inferred, medium confidence): FR2MatrixVTC<float>::operator*=
 #include <vector>
 namespace f3m_0058cd90 {
 struct Owner58cd{std::vector<float> values;Owner58cd& FUN_0058cd90(float);};
@@ -8052,6 +8095,7 @@ void __cdecl FUN_00594470(Entry944* first,Entry944* last){for(;first!=last;++fir
 }   // namespace f3m_00594470
 
 // @f3 0x00595b80
+// Proposed name (inferred, low confidence): std::vector::_Ucopy
 #include <memory>
 namespace f3m_00595b80 {
 struct CopyElement64 {
@@ -8125,6 +8169,7 @@ struct Extra59FC{unsigned char unk00;unsigned char unk01;unsigned char unk02;uns
 }   // namespace f3m_0059fc20
 
 // @f3 0x00588e30
+// Proposed name (inferred, low confidence): std::_Uninit_copy
 namespace f3m_00588e30 {
 struct Row588e30 {int unk00;int unk04;int unk08;int unk0C;};
 Row588e30* __cdecl FUN_00588e30(Row588e30* first,Row588e30* last,Row588e30* out){for(;first!=last;++first,++out){if(out){out->unk00=first->unk00;out->unk04=first->unk04;out->unk08=first->unk08;out->unk0C=first->unk0C;}}return out;}
@@ -8368,6 +8413,7 @@ void Owner2::FUN_00599670(int param) {
 }
 
 // @f3 0x00594ad0
+// Proposed name (inferred, medium confidence): std::_Destroy_range
 namespace f3m_00594ad0 {
 struct Record594ad0 {
     unsigned int unk00;
@@ -8390,6 +8436,7 @@ void __stdcall FUN_00594ad0(Record594ad0* first, Record594ad0* last) {
 }   // namespace f3m_00594ad0
 
 // @f3 0x00594060
+// Proposed name (inferred, low confidence): std::basic_string::_Tidy
 namespace f3m_00594060 {
 // 0x00594060 -- inlined string-style tidy: free the heap block, then reset the
 // small-buffer state (capacity 15, length 0, first byte 0).
@@ -8579,6 +8626,7 @@ int PartU587100::FUN_00587100()
 }   // namespace f3m_00587100
 
 // @f3 0x00593e50
+// Proposed name (inferred, low confidence): std::vector::_Ucopy
 namespace f3m_00593e50 {
 // 0x00593e50 -- 6-byte-element container helper: forwards to the element copy
 // helper with three extra (ignored) arguments and a zero-initialised tag.
@@ -8813,6 +8861,7 @@ BSFaceGenMorphStatistical* BSFaceGenMorphStatistical::FUN_00597420(unsigned flag
 }   // namespace f3m_00597420
 
 // @f3 0x00588da0
+// Proposed name (inferred, low confidence): std::_Vector_const_iterator::operator++
 #include <vector>
 namespace f3m_00588da0 {
 struct Entry588d{int unk00;int unk04;int unk08;int unk0C;};typedef std::vector<Entry588d>::iterator Iterator588d;
@@ -8821,6 +8870,7 @@ Iterator588d Wrapper588d::FUN_00588da0(int){return current++;}
 }   // namespace f3m_00588da0
 
 // @f3 0x0058ac10
+// Proposed name (inferred, medium confidence): std::_Allocate
 #include <new>
 namespace f3m_0058ac10 {
 namespace Match8AC {
@@ -9045,6 +9095,7 @@ float FUN_005816c0(Actor5816c0* actor, int type)
 }   // namespace f3m_005816c0
 
 // @f3 0x005829d0
+// Proposed name (inferred, low confidence): GetRandomFloatInRange
 namespace f3m_005829d0 {
 struct Rng5829d0 { unsigned int FUN_0086c4b0(unsigned int max); };
 Rng5829d0* FUN_0044a2d0();
@@ -9062,6 +9113,7 @@ float FUN_005829d0(float a, float b)
 }   // namespace f3m_005829d0
 
 // @f3 0x00593900
+// Proposed name (inferred, low confidence): BSFaceGenModelExtraData::~BSFaceGenModelExtraData
 namespace f3m_00593900 {
 namespace f3_00593900 {
 struct FUN_00593900 : NiRefObject {
@@ -9141,6 +9193,7 @@ FUN_0058b870::~FUN_0058b870()
 }   // namespace f3m_0058b870
 
 // @f3 0x00582750
+// Proposed name (inferred, low confidence): CombatFormulas::CalcArmorDamageReduction
 extern float DAT_00f601a4;
 extern float DAT_00f60198;
 extern float DAT_00f601bc;
@@ -9283,6 +9336,7 @@ unsigned short TreeModel::FUN_0059c3d0() {
 }   // namespace f3m_0059c3d0
 
 // @f3 0x00588de0
+// Proposed name (inferred, low confidence): std::copy_backward
 namespace f3m_00588de0 {
 namespace task0335 {
 struct Record {
@@ -9392,6 +9446,7 @@ void C665be0_shell::FUN_0059ac70(int value)
 }   // namespace f3m_0059ac70
 
 // @f3 0x00594f80
+// Proposed name (inferred, low confidence): std::copy_backward
 namespace f3m_00594f80 {
 namespace MoveBackward0351 {
 struct RandomTag {};
@@ -9566,6 +9621,7 @@ FUN_00594170::~FUN_00594170() {}
 }   // namespace f3m_00594170
 
 // @f3 0x00594ec0
+// Proposed name (inferred, low confidence): std::vector::_Destroy
 namespace f3m_00594ec0 {
 struct Entry;
 struct EntryRange
@@ -10036,6 +10092,7 @@ char* __cdecl FUN_0058caf0(Str* out, int mode, unsigned char percent, const char
 }
 
 // @f3 0x00582c90
+// Proposed name (inferred, low confidence): CombatFormulas::GetGunSpread
 #include <math.h>
 #include <string.h>
 extern float DAT_00f603cc;
@@ -11996,6 +12053,7 @@ BSFaceGenMorphDataHair::BSFaceGenMorphDataHair(FaceGenMorphFile* input) :
 }   // namespace f3m_00598f90
 
 // @f3 0x0059b390
+// Proposed name (inferred, medium confidence): NiAlphaProperty::NiAlphaProperty
 namespace f3m_0059b390 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -12157,6 +12215,7 @@ TreeRenderResources::TreeRenderResources() : timer(0.0f)
 }   // namespace f3m_0059b390
 
 // @f3 0x005935f0
+// Proposed name (inferred, medium confidence): std::_Allocate
 namespace f3m_005935f0 {
 
 
@@ -12284,6 +12343,7 @@ Big58d8f0::~Big58d8f0()
 }   // namespace f3m_0058d8f0
 
 // @f3 0x005936b0
+// Proposed name (inferred, medium confidence): std::_Allocate
 namespace f3m_005936b0 {
 
 
@@ -12498,6 +12558,7 @@ Owner596ef0::Owner596ef0(unsigned size) {vtable=&DAT_00dfc304;count=size;if(size
 }   // namespace f3m_00596ef0
 
 // @f3 0x00593710
+// Proposed name (inferred, medium confidence): std::_Allocate
 namespace f3m_00593710 {
 
 
@@ -12608,6 +12669,7 @@ Owner58d7::~Owner58d7(){}
 }   // namespace f3m_0058d7f0
 
 // @f3 0x00594b30
+// Proposed name (inferred, medium confidence): std::_Destroy_range
 namespace f3m_00594b30 {
 // FUN_00594b30: release a range of 20-byte entries.  Each entry carries a
 // 12-byte sub-record at +8 whose leading pointer goes back to the global
@@ -14021,6 +14083,7 @@ bool Owner593f::FUN_00593f80(const char*text){if(!value&&text){Context593f scope
 }   // namespace f3m_00593f80
 
 // @f3 0x005934d0
+// Proposed name (inferred, medium confidence): std::_Allocate
 namespace f3m_005934d0 {
 
 
@@ -14146,6 +14209,7 @@ Big0058e040::Big0058e040()
 }   // namespace f3m_0058e040
 
 // @f3 0x0058abb0
+// Proposed name (inferred, medium confidence): std::_Allocate
 namespace f3m_0058abb0 {
 
 
@@ -14165,6 +14229,7 @@ void* FUN_0058abb0(unsigned int count)
 }   // namespace f3m_0058abb0
 
 // @f3 0x00593530
+// Proposed name (inferred, medium confidence): std::_Allocate
 namespace f3m_00593530 {
 
 
@@ -15400,6 +15465,7 @@ Cls::~Cls() {
 }   // namespace f3m_00595ed0
 
 // @f3 0x00594bb0
+// Proposed name (inferred, low confidence): std::_Copy_backward_opt
 namespace f3m_00594bb0 {
 namespace copy1280 {
 struct Element { float value; int unk04; void* begin; void* end; void* capacity; };
@@ -15419,6 +15485,7 @@ Element* __cdecl FUN_00594bb0(Element* first,Element* last,Element* dest,RandomT
 }   // namespace f3m_00594bb0
 
 // @f3 0x00593650
+// Proposed name (inferred, medium confidence): std::_Allocate
 #include <new>
 namespace f3m_00593650 {
 namespace Helpers452 { struct Heap; extern Heap DAT_01090a78; }
@@ -15432,6 +15499,7 @@ void* FUN_00593650(unsigned int count)
 }   // namespace f3m_00593650
 
 // @f3 0x005958b0
+// Proposed name (inferred, medium confidence): std::vector::_Tidy
 namespace f3m_005958b0 {
 struct Element1289 {
     int u00,u04,u08,u0c,u10,u14,u18,u1c,u20,u24,u28;
@@ -16007,6 +16075,7 @@ FUN_0058e8c0::~FUN_0058e8c0() {}
 }   // namespace f3m_0058e8c0
 
 // @f3 0x00593590
+// Proposed name (inferred, medium confidence): std::_Allocate
 #include <memory>
 namespace task1460 {
 struct Heap { void* FUN_0086b930(unsigned); }; extern Heap DAT_01090a78;
@@ -17495,6 +17564,7 @@ Owner5975::~Owner5975() {
 }   // namespace f3m_005975f0
 
 // @f3 0x0058db20
+// Proposed name (inferred, medium confidence): FR2MatrixVTC<float>::FR2MatrixVTC<float>
 #include <vector>
 #include <string.h>
 namespace f3m_0058db20 {
@@ -17710,6 +17780,7 @@ float FUN_00581f40(Numeric581f40* data, int percent, int unused, bool useFirst, 
 }   // namespace f3m_00581f40
 
 // @f3 0x00583770
+// Proposed name (inferred, low confidence): CombatFormulas::GetWeaponConditionSkillMult
 namespace Setting2059 {
 extern float DAT_0116d104;
 struct Setting {unsigned int unk00;float value;
@@ -17763,6 +17834,7 @@ void BSTreeManager_ClearCanopyShadow() {
 }
 
 // @f3 0x00594a50
+// Proposed name (inferred, low confidence): std::_Construct
 #include <new>
 namespace f3m_00594a50 {
 namespace Copy2082 {
@@ -17810,6 +17882,7 @@ int __cdecl FUN_00580d50(int unused0,int kind,float distance,int percent,int ski
 }   // namespace f3m_00580d50
 
 // @f3 0x005946e0
+// Proposed name (inferred, low confidence): std::vector<>::operator=
 #include <memory>
 namespace f3m_005946e0 {
 namespace sol5946 {
@@ -20314,6 +20387,7 @@ void FaceModelCache::FUN_0058c020(unsigned type, ModelEntry* exclude)
 }
 
 // @f3 0x00594830
+// Proposed name (inferred, medium confidence): std::vector<char>::operator=
 namespace w594830 {
 struct Heap { void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -21893,6 +21967,7 @@ bool Owner::FUN_00587a50(float dt, int) {
 }   // namespace f3m_00587a50
 
 // @f3 0x00581bf0
+// Proposed name (inferred, low confidence): CombatFormulas::CalcFollowerSpacing
 #include <stdlib.h>
 extern int DAT_00de8124;
 extern int DAT_00f5e938;
@@ -25791,6 +25866,7 @@ int Owner::FUN_00585e00(Quaternion* rotation) const
 }   // namespace f3m_00585e00
 
 // @f3 0x005974a0
+// Proposed name (inferred, medium confidence): BSFaceGenMorphStatistical::ApplyMorph
 namespace f3m_005974a0 {
 struct MorphPointC10 {
     float x,y,z;
@@ -28442,6 +28518,7 @@ float __cdecl MagicFormulas_AdjustMagicSpellCost(float a, int b) {
 }
 
 // @f3 0x00595960
+// Proposed name (inferred, medium confidence): std::vector::erase
 namespace f3m_00595960 {
 namespace f3m_00595960 {
 void __cdecl FUN_00c01e8b();
@@ -28550,6 +28627,7 @@ void Owner58c200::FUN_0058c200()
 }   // namespace f3m_0058c200
 
 // @f3 0x0058e750
+// Proposed name (inferred, low confidence): std::vector::_Tidy
 namespace f3m_0058e750 {
 namespace Small474 {
 struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -29191,6 +29269,7 @@ void Node::FUN_00599b10(BoneMap* map, bool warn)
 }   // namespace f3m_00599b10
 
 // @f3 0x00594ee0
+// Proposed name (inferred, low confidence): std::copy
 #include <xutility>
 namespace f3m_00594ee0 {
 namespace f3m_00594ee0 {
@@ -29959,6 +30038,7 @@ NiSourceTexture* GradientTextureBuilder::FUN_00588ee0(float lower,float upper,fl
 }
 
 // @f3 0x0058c7b0
+// Proposed name (inferred, low confidence): BSTCaseInsensitiveStringMap::~BSTCaseInsensitiveStringMap
 namespace f3m_0058c7b0 {
 struct CleanupStateB {
     int* vtable;
@@ -37308,6 +37388,7 @@ FUN_00597b90::FUN_00597b90(FaceGenTriFile* input)
 }   // namespace f3m_00597b90
 
 // @f3 0x00594c10
+// Proposed name (inferred, medium confidence): std::_Uninit_copy
 namespace f3m_00594c10 {
 // 0x00594c10: uninitialized copy of 20-byte entries with rollback (the xmemory _Uninit_copy shape): each entry is
 // copy-constructed in place (a float and an array with its own copy constructor); on an exception the entries built
@@ -37355,6 +37436,7 @@ f3m_00594c10::ArrayEntry* FUN_00594c10(f3m_00594c10::ArrayEntry* first, f3m_0059
 }   // namespace f3m_00594c10
 
 // @f3 0x00594cc0
+// Proposed name (inferred, medium confidence): std::_Uninit_copy
 namespace f3m_00594cc0 {
 // 0x00594cc0: uninitialized copy of 64-byte entries with rollback (the xmemory _Uninit_copy shape):
 // on an exception the entries built so far are destroyed through the allocator and the exception goes on.
@@ -37390,6 +37472,7 @@ Entry* FUN_00594cc0(Entry* first, Entry* last, Entry* dest, EntryAllocator& al)
 }   // namespace f3m_00594cc0
 
 // @f3 0x005945d0
+// Proposed name (inferred, low confidence): std::vector<>::operator=
 #include <vector>
 #include <memory>
 namespace f3m_005945d0 {

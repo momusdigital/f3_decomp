@@ -58,6 +58,7 @@ struct FUN_00d1edd0_stub : public hkpMotion
 
 // Stores the smallest diagonal element of the 4x4 src (src[0], src[5], src[10]) as all three inverse inertias.
 // @fnv 0x00d1edd0
+// Proposed name (inferred, low confidence): hkpCharacterMotion::setInertiaInvLocal
 void FUN_00d1edd0_stub::SetMinOfThree(const float* src)
 {
     float a = src[0];
@@ -216,6 +217,7 @@ struct FUN_00d1ecc0_Class
 
 // Writes to inertia three rows of four floats with 1/m_InertiaLocal at indices 0, 5 and 10 and zeros elsewhere.
 // @f3 0x0099d440
+// Proposed name (inferred, medium confidence): hkpSphereMotion::getInertiaLocal
 void FUN_00d1ecc0_Class::FUN_00d1ecc0(FUN_00d1ecc0_Matrix& inertia) const
 {
     const float value = 1.0f / m_InertiaLocal;

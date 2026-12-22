@@ -56,6 +56,7 @@ class SpawnedObject
 };
 
 // @fnv 0x00e7e880
+// Proposed name (inferred, low confidence): AllocateTextureStageArray
 SpawnedObject* FUN_00e7e880(unsigned int count)
 {
     return new SpawnedObject[count];

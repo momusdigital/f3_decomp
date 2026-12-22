@@ -684,6 +684,7 @@ void FUN_00a7d960_cls::FUN_00a7d960(S_00a7d960_arg* pBuffer)
 void __cdecl FUN_00a71f50();
 
 // @fnv 0x00a9b360
+// Only jumps to CombatAction::~CombatAction (0x007961d0).
 void __cdecl FUN_00a9b360()
 {
     FUN_00a71f50();

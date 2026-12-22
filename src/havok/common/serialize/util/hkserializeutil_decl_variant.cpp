@@ -271,6 +271,7 @@ static int helper(int a, void* b, int* c)
     return dispatch(&p, c, a, b);
 }
 // @f3 0x00934d00
+// Proposed name (inferred, medium confidence): hkSerializeUtil::saveTagfile
 struct D871A0Array;
 struct FUN_00d873b0_t
 {

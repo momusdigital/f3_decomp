@@ -7,6 +7,7 @@ struct IndexedObjectCollection
 };
 
 // @fnv 0x00a9ffe0
+// Proposed name (inferred, low confidence): GetShaderByIndex
 void* __thiscall IndexedObjectCollection::FUN_00a9ffe0(int idx)
 {
     return (*(void***)((char*)this + 0x3C))[idx];
@@ -37,6 +38,7 @@ struct MyDesc
 };
 
 // @fnv 0x00a9ffd0
+// Proposed name (inferred, low confidence): GetShaderCount
 unsigned int MyDesc::FUN_00a9ffd0()
 {
     return unk44;

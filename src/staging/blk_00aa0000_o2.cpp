@@ -182,6 +182,7 @@ extern void* DAT_010a2154;
 extern MemoryManager _g_memoryManager;
 
 // @fnv 0x00aa02f0
+// Proposed name (inferred, medium confidence): NiTPointerMap::ScalarDeletingDestructor
 void* FUN_00aa02f0_s::FUN_00aa02f0(unsigned char bDelete)
 {
     m_pVtable = &DAT_010a2154;
@@ -335,6 +336,7 @@ struct FUN_00aff950_shell
 };
 
 // @fnv 0x00aa19c0
+// Proposed name (inferred, low confidence): BGSSaveLoadFile::ReadData
 void __cdecl FUN_00aa19c0(void* object, void* buffer, unsigned int size)
 {
     reinterpret_cast<FUN_00aff950_shell*>(object)->FUN_00aa1810(buffer, size);
@@ -436,6 +438,7 @@ extern int DAT_011f6088[];
 
 // Stores callback and value in parallel arrays at the current index, increments the index, and invokes the callback if the flag is set.
 // @fnv 0x00aa2080
+// Proposed name (inferred, medium confidence): NiStaticDataManager::AddLibrary
 void __cdecl FUN_00aa2080(FUN_00aa2080_callback callback, int value)
 {
     DAT_011f60c8[DAT_011f6108] = callback;
@@ -1221,6 +1224,7 @@ struct StringMapAllocAA0
 };
 // Resets the key and value of a StringMapItemAA0, runs its destructor, and returns it to the StringMapAllocAA0 allocator.
 // @fnv 0x00aa0330
+// Proposed name (inferred, medium confidence): NiTFixedStringMap::DeleteItem
 void __stdcall FUN_00aa0330(StringMapItemAA0* pkItem)
 {
     pkItem->m_key = 0;

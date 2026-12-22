@@ -128,6 +128,7 @@ struct FUN_00bb04b0 : FUN_00bb04b0_Base
 
 // Initializes the object's fields: sets m_68 to 0x12, zeroes m_90, copies g_011a9b7c into m_a0, and sets m_24 to 1.
 // @fnv 0x00bb04b0
+// Proposed name (inferred, low confidence): PrecipitationShader::PrecipitationShader
 FUN_00bb04b0::FUN_00bb04b0() : m_9c(0), m_a0(0.0f, 0.0f, 0.0f)
 {
     m_68 = 0x12;
@@ -404,6 +405,7 @@ void __cdecl AssignStageFromPool(PassPtr<ShaderPass>* pspPass);
 void __cdecl ConfigureBeamStage(ShaderPass* pkPass, int a1, int a2, int a3, int a4);
 
 // @fnv 0x00bb0770
+// Proposed name (inferred, medium confidence): PrecipitationShader::LoadStagesAndPasses
 bool __cdecl FUN_00bb0770()
 {
     PassPtr<ShaderPass> spRenderPass;

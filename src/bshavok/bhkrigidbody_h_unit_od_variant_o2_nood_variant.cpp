@@ -865,6 +865,7 @@ struct Q8f6e0_Obj
     int FUN_00c87710(Q8f6e0_Arg* a);
 };
 // @f3 0x009018d0
+// Proposed name (inferred, medium confidence): bhkRigidBody::LoadCInfo
 extern "C" __declspec(dllimport) void* __stdcall fnv_TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 extern Q8f6e0_Report* DAT_010f3364;

@@ -309,6 +309,7 @@ void* FUN_00824ec0()
     return &DAT_0108ec84;
 }
 
+// Returns the NiRTTI object of NiTexture.
 void* FUN_0082f3c0()
 {
     return &DAT_0108ee0c;
@@ -332,11 +333,13 @@ void* NiTimeController_GetRTTI()
     return &DAT_0108f3ec;
 }
 
+// Returns the NiRTTI object of NiTriShape.
 void* FUN_0083f590()
 {
     return &DAT_0108f440;
 }
 
+// Returns the NiRTTI object of NiTriStripsData.
 void* FUN_00840500()
 {
     return &DAT_0108f470;
@@ -354,11 +357,13 @@ void* NiPixelData_GetRTTI()
     return &DAT_0108f490;
 }
 
+// Returns the NiRTTI object of NiPointLight.
 void* FUN_00848020()
 {
     return &DAT_0108f498;
 }
 
+// Returns the NiRTTI object of NiRenderedTexture.
 void* FUN_0084a560()
 {
     return &DAT_0108f4c4;

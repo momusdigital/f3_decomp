@@ -433,6 +433,7 @@ class NiPSysColliderStandin
 
 // Calls CheckCollision(aName); if it passes, invokes v021(aName) on m_pNext when present, and returns whether the check passed.
 // @fnv 0x00c32680
+// Proposed name (inferred, medium confidence): NiPSysCollider::RegisterStreamables
 bool NiPSysColliderStandin::FUN_00c32680(const char* aName)
 {
     if (!CheckCollision(aName))

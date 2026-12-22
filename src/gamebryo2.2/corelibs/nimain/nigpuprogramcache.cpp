@@ -66,6 +66,7 @@ struct NiGPUProgramCache
 };
 
 // @fnv 0x00ee8e70
+// Proposed name (inferred, low confidence): NiGPUProgramCache::RemoveAll
 bool __thiscall NiGPUProgramCache::FUN_00ee8e70()
 {
     m_kObjectMap.RemoveAll();

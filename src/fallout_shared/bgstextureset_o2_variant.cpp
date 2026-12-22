@@ -48,6 +48,7 @@ struct FUN_00b66c40_t
     float FUN_00b66c40();
 };
 // @f3 0x00aea020
+// Proposed name (inferred, medium confidence): BSShaderPPLightingProperty::GetEnvMapLODFade
 extern float DAT_0116f24c;
 extern float DAT_0116f250;
 extern float DAT_0116f254;
@@ -215,6 +216,7 @@ struct FUN_00b66db0_Object
 };
 
 // @fnv 0x00b66db0
+// Proposed name (inferred, low confidence): BSShaderPPLightingProperty::PrecacheTextures
 void FUN_00b66db0_Object::FUN_00b66db0()
 {
     NiRenderer* pkRenderer = NiRenderer::ms_pRenderer;
@@ -257,6 +259,7 @@ class FUN_00b66b80_cls
 };
 
 // @f3 0x00ae9f70
+// Proposed name (inferred, medium confidence): BSShaderPPLightingProperty::GetSpecularLODFade
 float FUN_00b66b80_cls::FUN_00b66b80()
 {
     bool ok = (m_20 & 1u) > 0 && DAT_011f9458 > 0.0f;

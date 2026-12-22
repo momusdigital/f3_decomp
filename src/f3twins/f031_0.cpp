@@ -17,6 +17,7 @@ struct B2_00b13eb0 { virtual void v2(); };
 struct B_00b13eb0 : B0_00b13eb0, B2_00b13eb0 { B_00b13eb0(); };
 struct M_00b13eb0 { M_00b13eb0(int); char p[8]; };
 struct D_00b13eb0 : B_00b13eb0 { D_00b13eb0(); char q[0x24]; M_00b13eb0 m; };
+// Proposed name (inferred, low confidence): ImageSpaceShaderCinematic::ImageSpaceShaderCinematic
 D_00b13eb0::D_00b13eb0() : m(2) {}
 
 struct B0_00b14030 { virtual ~B0_00b14030(); char p[0x68]; };
@@ -31,6 +32,7 @@ struct B2_00b140a0 { virtual void v2(); };
 struct B_00b140a0 : B0_00b140a0, B2_00b140a0 { B_00b140a0(); };
 struct M_00b140a0 { M_00b140a0(int); char p[8]; };
 struct D_00b140a0 : B_00b140a0 { D_00b140a0(); char q[0x24]; M_00b140a0 m; };
+// Proposed name (inferred, low confidence): ImageSpaceShaderCopy::ImageSpaceShaderCopy
 D_00b140a0::D_00b140a0() : m(2) {}
 
 struct B0_00b16ad0 { virtual ~B0_00b16ad0(); char p[0x68]; };
@@ -86,6 +88,7 @@ struct B2_00b18bb0 { virtual void v2(); };
 struct B_00b18bb0 : B0_00b18bb0, B2_00b18bb0 { B_00b18bb0(); };
 struct M_00b18bb0 { M_00b18bb0(int); char p[8]; };
 struct D_00b18bb0 : B_00b18bb0 { D_00b18bb0(); char q[0x24]; M_00b18bb0 m; };
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTNormals::ImageSpaceShaderFFTNormals
 D_00b18bb0::D_00b18bb0() : m(2) {}
 
 struct B0_00b18ee0 { virtual ~B0_00b18ee0(); char p[0x68]; };
@@ -93,6 +96,7 @@ struct B2_00b18ee0 { virtual void v2(); };
 struct B_00b18ee0 : B0_00b18ee0, B2_00b18ee0 { B_00b18ee0(); };
 struct M_00b18ee0 { M_00b18ee0(int); char p[8]; };
 struct D_00b18ee0 : B_00b18ee0 { D_00b18ee0(); char q[0x24]; M_00b18ee0 m; };
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTFilter::ImageSpaceShaderFFTFilter
 D_00b18ee0::D_00b18ee0() : m(2) {}
 
 struct B0_00b19180 { virtual ~B0_00b19180(); char p[0x68]; };

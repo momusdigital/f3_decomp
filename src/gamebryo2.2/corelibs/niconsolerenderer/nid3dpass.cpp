@@ -544,6 +544,7 @@ struct FUN_00e7dc60_struct
 
 // Zeroes several fields, sets m_64 to 1, stores the result of AllocatePoolItem in m_10, and returns this.
 // @fnv 0x00e7dc60
+// Proposed name (inferred, low confidence): NiD3DTextureStage::NiD3DTextureStage
 FUN_00e7dc60_struct* FUN_00e7dc60_struct::Initialize()
 {
     m_04 = 0;
@@ -618,6 +619,7 @@ struct This00e7de30
     void FUN_00e7de30();
 };
 // @fnv 0x00e7de30
+// Proposed name (inferred, medium confidence): NiD3DTextureStage::~NiD3DTextureStage
 void This00e7de30::FUN_00e7de30()
 {
     Holder00e7de30* p = _18;
@@ -684,6 +686,7 @@ struct S
     void* FUN_00e7fe70(unsigned int);
 };
 // @fnv 0x00e7fe70
+// Proposed name (inferred, medium confidence): NiTArray<NiTexturingProperty::ShaderMap *>::ScalarDeletingDestructor
 void* S::FUN_00e7fe70(unsigned int auiFlags)
 {
     void* tmp = ptr;
@@ -1348,6 +1351,7 @@ class E7DEF0TextureStage
 // SetClampMode
 // Sets sampler states 5, 6 and 7 to the U, V and W addresses of the clamp entry for eMode, then stores eMode in m_eClampMode.
 // @fnv 0x00e7def0
+// Proposed name (inferred, medium confidence): NiD3DTextureStage::SetFilterMode
 void E7DEF0TextureStage::FUN_00e7def0(int eMode)
 {
     m_pkState->SetSamplerState(5, GetClampEntry(eMode).m_uiAddressU, 0, false);
@@ -2054,6 +2058,7 @@ struct BSShader
 
 // Assigns textures and geometry to both render passes, resets them, builds the camera matrix, sets the vertex shader constant, and applies the light handler.
 // @fnv 0x00b7dfe0
+// Proposed name (inferred, low confidence): BSShader::SetupGeometry
 void BSShader::SetupShaderPasses(BSShaderParam* apParam)
 {
     BSGeom* pGeom = apParam->pGeom;
@@ -2158,6 +2163,7 @@ class FUN_00e7dc90_Class
 
 // If enabled and the device reports flags 4 without 8, sends two vfn_33 commands and eight pairs of vfn_1a codes starting at 0x80.
 // @fnv 0x00e7dc90
+// Proposed name (inferred, low confidence): NiD3DTextureStage::ApplyNonPow2Restrictions
 void __thiscall FUN_00e7dc90_Class::SendDeviceCommands(bool enabled)
 {
     if (!enabled)
@@ -2320,6 +2326,7 @@ struct SamplerStandIn
 };
 
 // @fnv 0x00e7e940
+// Proposed name (inferred, low confidence): NiD3DTextureStage::ApplyTexture
 void SamplerStandIn::BindTexture()
 {
     if (m_04 >= DAT_011bf558)
@@ -2431,6 +2438,7 @@ struct Element
 
 // In array mode releases the preceding count of elements; otherwise calls FUN_00e7de30, then conditionally calls a helper and returns a pointer.
 // @fnv 0x00e7e7c0
+// Proposed name (inferred, low confidence): NiD3DTextureStage::ScalarDeletingDestructor
 void* Element::FUN_00e7e7c0(unsigned int flags)
 {
     if (flags & 2)
@@ -2528,6 +2536,7 @@ struct StageArrayStorage_e7fea0
 };
 // Sets the StagePtr at the given index, growing the array if needed and updating the element count when the value differs from the default.
 // @fnv 0x00e7fb80
+// Proposed name (inferred, low confidence): NiTArray<NiPointer<NiD3DTextureStage>>::SetAt
 void StageArrayStorage_e7fea0::Set(unsigned int index, const StagePtr& value)
 {
     if (!(DAT_0126f734 & 1))
@@ -3939,6 +3948,7 @@ struct PassUpdate : NiD3DPass
 };
 // Sets pixel and vertex shader programs and constants, configures texture stage states, and falls back to render entry or value when no vertex shader is present.
 // @fnv 0x00e7f990
+// Proposed name (inferred, medium confidence): NiD3DPass::SetupRenderingPass
 unsigned int PassUpdate::FUN_00e7f990(unsigned int apContext, unsigned int p2, unsigned int ap3, unsigned int ap4,
                                       unsigned int p5, unsigned int p6, unsigned int p7, unsigned int p8,
                                       unsigned int p9)

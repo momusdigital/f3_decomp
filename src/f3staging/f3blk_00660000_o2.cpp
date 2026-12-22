@@ -341,6 +341,7 @@ void FUN_00671bd0() {
 }
 
 // @f3 0x00668e40
+// Proposed name (inferred, medium confidence): std::string::substr
 #include <string>
 struct String367 : std::string {
     std::string FUN_00668e40(unsigned int offset, unsigned int count) const;
@@ -1944,6 +1945,7 @@ B3CA0SliderOption* B3CA0Menu::FUN_0066c8c0(int m_uiSoundID, int iParent, int iLo
 }   // namespace f3m_0066c8c0
 
 // @f3 0x006731b0
+// Proposed name (inferred, low confidence): RepairMenu::HasAllTiles
 namespace f3m_006731b0 {
 struct Slots673{
     char pad[0x28];void* slots[16];
@@ -3046,6 +3048,7 @@ void FUN_0067b1a0(Record67B1A0* record) { if(N67B1A0::DAT_010770ac && N67B1A0::D
 }   // namespace f3m_0067b1a0
 
 // @f3 0x0067b940
+// Proposed name (inferred, medium confidence): StartMenu::UpdateMusicVolumeOption
 namespace Update67b9 {
 struct Menu {
     int unk000;
@@ -3329,6 +3332,7 @@ void FUN_0067f8a0() { if(DAT_010770ac) { DAT_010770ac->value->FUN_00bee190(0x100
 }
 
 // @f3 0x0067c010
+// Proposed name (inferred, medium confidence): ListBox::ContainsTile
 namespace f3m_0067c010 {
 namespace findc0 {
 struct Item { unsigned int id; };
@@ -4805,6 +4809,7 @@ void __cdecl FUN_006799d0(List* list){
 }
 
 // @f3 0x0067bbd0
+// Proposed name (inferred, medium confidence): StartMenu::UpdateRadioVolumeOption
 namespace f3m_0067bbd0 {
 namespace Scalebbd0 { struct Data {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;unsigned unk20;}; struct Menu {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c; unsigned flags; bool IsSet() { return (flags>>5)&1; } }; extern Menu* DAT_010770ac; extern float DAT_01179148; struct Manager { float FUN_00bcf770(); void FUN_00bcf820(float); }; extern Manager* DAT_011790c8; extern float __cdecl FUN_0047ca30(float,float);
 void __cdecl FUN_0067bbd0(Data* data) { if(data) { if(DAT_010770ac && DAT_010770ac->IsSet()) DAT_01179148=(float)data->unk14/(float)(data->unk20-1); else { float maximum=(float)(data->unk20-1); data->unk14=(int)FUN_0047ca30(DAT_011790c8->FUN_00bcf770()*maximum,1.0f); data->unk18=(int)FUN_0047ca30((float)(maximum*0.5),1.0f); return; } } DAT_011790c8->FUN_00bcf820(DAT_01179148); } }
@@ -4984,6 +4989,7 @@ void* Owner::FUN_0067ceb0(unsigned int flags) {
 }   // namespace f3m_0067ceb0
 
 // @f3 0x00668660
+// Proposed name (inferred, low confidence): MessageMenu::ClearContextMessages
 namespace f3m_00668660 {
 namespace Remove8660 { struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78; struct Record {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28; void* group; void FUN_00668580(); ~Record() { FUN_00668580(); } static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); } }; struct Array { int unk00; Record** data; unsigned count; void FUN_005e4fb0(unsigned,int); Record*& Item(unsigned index) { return data[index]; } }; extern Array DAT_00f6b19c; extern unsigned DAT_01076cf0; extern bool DAT_0116d6a4; struct Manager { void FUN_0086c3d0(void*); }; extern Manager* DAT_0116d6c4;
 void __cdecl FUN_00668660() { if(DAT_01076cf0<DAT_00f6b19c.count) { Record* selected=DAT_00f6b19c.data[DAT_01076cf0]; if(selected) { void* group=selected->group; DAT_0116d6c4->FUN_0086c3d0(group); unsigned index=DAT_01076cf0; DAT_0116d6a4=true; for(;index<DAT_00f6b19c.count;++index) { if(DAT_00f6b19c.Item(index)->group==group) { delete DAT_00f6b19c.Item(index); DAT_00f6b19c.FUN_005e4fb0(index,1); --index; } } } } } }
@@ -5169,6 +5175,7 @@ void __cdecl FUN_00676040(Entry* entry){Object* object=entry->object;object->met
 }
 
 // @f3 0x0067b790
+// Proposed name (inferred, medium confidence): StartMenu::UpdateMasterVolumeOption
 namespace SyncRatioA {
 struct Menu {
  unsigned int unk000;
@@ -5600,6 +5607,7 @@ void N66A540::Owner::FUN_0066a540(void* item){if(item){target->list.FUN_004019c0
 }   // namespace f3m_0066a540
 
 // @f3 0x0067b860
+// Proposed name (inferred, medium confidence): StartMenu::UpdateFootstepVolumeOption
 extern float DAT_01179118; extern const double DAT_00db7de8;
 namespace f3m_0067b860 {
 namespace sliderb86 {
@@ -7593,6 +7601,7 @@ void __cdecl FUN_0067b3a0(Arg* arg){State* state=DAT_010770ac;if(state && state-
 }
 
 // @f3 0x0067a3d0
+// Proposed name (inferred, low confidence): StartMenu::UpdateMouseSensitivityOption
 namespace f3m_0067a3d0 {
 namespace N67A3D0 {struct State{
  int unknown000;
@@ -7740,6 +7749,7 @@ unsigned char __cdecl FUN_0067a5d0(){State* state=DAT_010770ac;if(state)state->f
 }   // namespace f3m_0067a5d0
 
 // @f3 0x00675be0
+// Proposed name (inferred, low confidence): SPECIALBookMenu::GetPageActorValue
 namespace f3m_00675be0 {
 struct State {
  int unk00;
@@ -8052,6 +8062,7 @@ void FUN_0066e530() {
 }   // namespace f3m_0066e530
 
 // @f3 0x0066a6c0
+// Proposed name (inferred, medium confidence): PlayerNameEntryMenu::DoIdle
 namespace PendingString {
 extern char* DAT_01077410;
 extern unsigned short DAT_01077414;
@@ -14833,6 +14844,7 @@ Tile* FUN_0067f1b0_cls::FUN_0067f1b0(int value, int prop, int index, int id)
 }
 
 // @f3 0x0067ba20
+// Proposed name (inferred, medium confidence): StartMenu::UpdateVoiceVolumeOption
 namespace N67BA20 {
 struct Mgr67b { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; unsigned int flags; bool IsFlag5() const { return (flags >> 5) & 1; } };
 extern Mgr67b* DAT_010770ac;
@@ -14922,6 +14934,7 @@ void FUN_0067bb00(StartMenu::UserOption* option)
 }   // namespace f3m_0067bb00
 
 // @f3 0x006618c0
+// Proposed name (inferred, medium confidence): ListBox::ListBox
 namespace N6618C0 {
 struct Heap661 { void* Allocate(unsigned int size); void Free(void* p); };
 extern Heap661 DAT_01090a78;
@@ -18712,6 +18725,7 @@ void MenuAction6798::FUN_00679820()
 }   // namespace f3m_00679820
 
 // @f3 0x0066d560
+// Proposed name (inferred, low confidence): RaceSexMenu::OnFaceSliderChange
 extern const double DAT_00dc2d10;
 namespace f3m_0066d560 {
 namespace Slot1State66 {
@@ -21654,6 +21668,7 @@ void __fastcall FUN_00666e00(Menu* menu)
 }
 
 // @f3 0x0066b660
+// Proposed name (inferred, low confidence): RaceSexMenu::MenuOptionList::GetOptionByID
 namespace f3m_0066b660 {
 namespace SearchList2159 {
 struct Item { int key; };
@@ -23475,6 +23490,7 @@ Tile* Owner6647::FUN_006647d0(int value, int prop, int index, int id)
 }
 
 // @f3 0x0067b2e0
+// Proposed name (inferred, low confidence): StartMenu::UpdateHUDOpacityOption
 namespace f3m_0067b2e0 {
 
 struct Option {
@@ -30217,6 +30233,7 @@ skip: ;
 }
 
 // @f3 0x0066d6c0
+// Proposed name (inferred, medium confidence): RaceSexMenu::UpdateFaceSliderValues
 namespace task3016 {
 struct RecalcObject {
  double FUN_00becf40(int attribute);
@@ -30355,6 +30372,7 @@ bool RecalcOwner::FUN_0066d6c0(int first,int last,int option)
 }
 
 // @f3 0x00670a30
+// Proposed name (inferred, low confidence): RaceSexMenu::HandleSliderInput
 extern int FUN_00f64170;
 namespace f3m_00670a30 {
 struct SlTile;
@@ -34206,6 +34224,7 @@ bool FUN_00673520(Object* object){Item* item=object->item;Check* check=FUN_00451
 }   // namespace f3m_00673520
 
 // @f3 0x00679a20
+// Proposed name (inferred, low confidence): StartMenu::UpdateHUDColorOption
 namespace f3m_00679a20 {
 void __cdecl FUN_00679a20(List67* list)
 {
@@ -43309,6 +43328,7 @@ void __cdecl FUN_0067d410(Tile67d* tile, Item67d* item)
 }
 
 // @f3 0x0067f3e0
+// Only jumps to 0x0067f130.
 namespace f3m_0067f3e0 {
 namespace f3m_0067f3e0 {
 struct Obj {

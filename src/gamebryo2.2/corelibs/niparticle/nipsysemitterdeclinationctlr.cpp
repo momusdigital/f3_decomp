@@ -7,6 +7,7 @@ struct NiPSysEmitterDeclinationCtlr
 };
 
 // @fnv 0x00c2a1b0
+// Proposed name (inferred, low confidence): NiPSysInitialRotAngleCtlr::GetModValue
 void __thiscall NiPSysEmitterDeclinationCtlr::FUN_00c2a1b0(float& fValue)
 {
     void* p = *(void**)((char*)this + 0x3C);
@@ -20,6 +21,7 @@ struct NiPSysEmitterDeclinationCtlr
 };
 
 // @fnv 0x00c2b9b0
+// Proposed name (inferred, low confidence): NiPSysInitialRotAngleCtlr::SetModValue
 void NiPSysEmitterDeclinationCtlr::FUN_00c2b9b0(float fValue)
 {
     void* pMember = *(void**)((char*)this + 0x3c);

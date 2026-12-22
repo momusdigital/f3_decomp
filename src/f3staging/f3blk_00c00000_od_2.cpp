@@ -3,6 +3,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00c0e1a2
+// Proposed name (inferred, low confidence): floor
 extern "C" unsigned int DAT_0106b8a8;
 namespace f3m_00c0e1a2 {
 namespace f3m_00c0e1a2 {
@@ -43,6 +44,7 @@ extern "C" double __cdecl FUN_00c0e1a2(double x)
 }   // namespace f3m_00c0e1a2
 
 // @f3 0x00c1302b
+// Proposed name (inferred, low confidence): ceil
 extern "C" unsigned int DAT_0106bc28;
 namespace f3m_00c1302b {
 namespace f3m_00c1302b {

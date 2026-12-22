@@ -118,6 +118,7 @@ FUN_00a093d0* FUN_00a093d0::Assign(const FUN_00a093d0& source) {
 }   // namespace f3m_00a093d0
 
 // @f3 0x00a04370
+// Proposed name (inferred, medium confidence): _SharedShapeData::recursivelyParseShapeReferences
 extern int DAT_010f3170;
 namespace f3m_00a04370 {
 namespace f3m_00a04370 {
@@ -231,6 +232,7 @@ void FUN_00a04370_cls::FUN_00a04370(QKey* k) throw()
 }   // namespace f3m_00a04370
 
 // @f3 0x00a09840
+// Proposed name (inferred, medium confidence): hkPointToPathConstraintCinfo::CloneData
 extern int DAT_010f3170;
 namespace f3m_00a09840 {
 struct AllocB0 { void* FUN_008f6d30(int size, int tag); };
@@ -285,6 +287,7 @@ float* p = &dest->m2.cells[12];
 }   // namespace f3m_00a09840
 
 // @f3 0x00a09ae0
+// Proposed name (inferred, medium confidence): hkPointToPathConstraintCinfo::SaveBinary
 #include <stdlib.h>
 namespace f3m_00a09ae0 {
 void SwapEndianBlocks(unsigned int*);
@@ -521,6 +524,7 @@ void Owner477::FUN_00a09ae0(CC63E0_Context* ctx) {
 }   // namespace f3m_00a09ae0
 
 // @f3 0x00a02710
+// Proposed name (inferred, low confidence): hkQuaternion::estimateAngleTo
 namespace f3m_00a02710 {
 struct F3Quat {
   float x,y,z,w;
@@ -622,6 +626,7 @@ void __cdecl FUN_00a0d5e0(const Context* context, Record* begin, Record* end)
 }   // namespace f3m_00a0d5e0
 
 // @f3 0x00a08ee0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpConvexTransformShape
 extern int DAT_01269dd8;
 extern int DAT_0126908c;
 namespace f3m_00a08ee0 {
@@ -668,6 +673,7 @@ void __cdecl FUN_00a06d30(Owner_a06d30* p) {
 }   // namespace f3m_00a06d30
 
 // @f3 0x00a06df0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpSimpleShapePhantom
 namespace f3m_00a06df0 {
 struct Flag_a06df0 { int value; };
 struct Owner_a06df0 { void FUN_00a06e30(Flag_a06df0 flag); };
@@ -705,6 +711,7 @@ int __thiscall A08e50Object::FUN_00a08e50(unsigned char flag)
 }   // namespace f3m_00a08e50
 
 // @f3 0x00a08be0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpGroupFilter
 extern unsigned int FUN_00e84fdc;
 extern unsigned int FUN_00e84fd0;
 extern unsigned int FUN_00e84fbc;
@@ -778,6 +785,7 @@ A08200* A08200::FUN_00a08200(int flag) {
 }   // namespace f3m_00a08200
 
 // @f3 0x00a08fc0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpConvexListShape
 extern void* FUN_00e8088c;
 namespace f3m_00a08fc0 {
 
@@ -793,6 +801,7 @@ void __cdecl FUN_00a08fc0(unsigned int* param_1) {
 }   // namespace f3m_00a08fc0
 
 // @f3 0x00a06cf0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpStiffSpringConstraintData
 extern unsigned int FUN_00e802f8;
 namespace f3m_00a06cf0 {
 
@@ -806,6 +815,7 @@ void __cdecl FUN_00a06cf0(unsigned int* param_1)
 }   // namespace f3m_00a06cf0
 
 // @f3 0x00a085c0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpConstraintChainInstance
 struct CpuOpaque;
 extern struct CpuOpaque DAT_0126997c;
 struct StubA085
@@ -823,6 +833,7 @@ void __cdecl FUN_00a085c0(StubA085* p)
 }
 
 // @f3 0x00a07bd0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpGroupCollisionFilter
 extern unsigned int FUN_00e83c44;
 extern unsigned int FUN_00e83c38;
 extern unsigned int FUN_00e83c24;
@@ -847,6 +858,7 @@ void __cdecl FUN_00a07bd0(unsigned int* param_1)
 }   // namespace f3m_00a07bd0
 
 // @f3 0x00a09010
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpCollisionFilterList
 extern char DAT_00e853ac;
 extern char DAT_00e853a0;
 extern char DAT_00e8538c;
@@ -913,6 +925,7 @@ int A07d40Class::FUN_00a07d40(unsigned char flag)
 }   // namespace f3m_00a07d40
 
 // @f3 0x00a09130
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpBvShape
 namespace f3m_00a09130 {
 extern void FUN_00e36438();
 extern void FUN_00e36414();
@@ -975,6 +988,7 @@ FUN_00a068f0_Obj* FUN_00a068f0_Obj::FUN_00a068f0(unsigned char flag)
 }   // namespace f3m_00a068f0
 
 // @f3 0x00a08b70
+// Proposed name (inferred, medium confidence): getVtablehkpNullCollisionFilter
 extern void* const DAT_00e34b64[];
 namespace f3m_00a08b70 {
 namespace f3m_00a08b70 {
@@ -1078,6 +1092,7 @@ Cls_00a00cf0* Cls_00a00cf0::FUN_00a00cf0(const Cls_00a00cf0* pSrc)
 }   // namespace f3m_00a00cf0
 
 // @f3 0x00a08240
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpPhysicsSystem
 extern void* const FUN_00e7d9ac[];
 namespace f3m_00a08240 {
 namespace f3m_00a08240 {
@@ -1155,6 +1170,7 @@ void Owner::FUN_00a0a2f0(void* item)
 }   // namespace f3m_00a0a2f0
 
 // @f3 0x00a08670
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpCallbackConstraintMotor
 extern void* const FUN_00e84c54[];
 namespace f3m_00a08670 {
 namespace f3m_00a08670 {
@@ -1210,6 +1226,7 @@ void __cdecl finishLoadedObjecthkpRagdollLimitsData(Obj* obj)
 }   // namespace f3m_00a06f20
 
 // @f3 0x00a07c60
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpDisableEntityCollisionFilter
 namespace f3m_00a07c60 {
 namespace f3m_00a07c60 {
 struct hkFinishLoadedObjectFlag { int m_finishing; };
@@ -1225,6 +1242,7 @@ void __cdecl FUN_00a07c60(Obj* obj)
 }   // namespace f3m_00a07c60
 
 // @f3 0x00a08960
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpTriSampledHeightFieldBvTreeShape
 extern void* const FUN_00e7dff4[];
 extern const char FUN_00e36414[];
 namespace f3m_00a08960 {
@@ -1254,6 +1272,7 @@ void __cdecl FUN_00a08960(Obj* obj)
 }   // namespace f3m_00a08960
 
 // @f3 0x00a06e30
+// Proposed name (inferred, medium confidence): hkpSimpleShapePhantom::hkpSimpleShapePhantom
 extern void* const DAT_00e7dddc[];
 namespace f3m_00a06e30 {
 namespace f3m_00a06e30 {
@@ -1286,6 +1305,7 @@ Shape::Shape(hkFinishLoadedObjectFlag flag) : Mid(flag), third(flag)
 }   // namespace f3m_00a06e30
 
 // @f3 0x00a09180
+// Proposed name (inferred, medium confidence): hkpBoxShape::hkpBoxShape
 extern int g_unk01269ec8;
 namespace f3m_00a09180 {
 namespace f3m_00a09180 {
@@ -1324,6 +1344,7 @@ void __cdecl FUN_00a070c0(Obj* obj)
 }   // namespace f3m_00a070c0
 
 // @f3 0x00a08d20
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpDefaultConvexListFilter
 extern char FUN_00e34b74;
 namespace f3m_00a08d20 {
 
@@ -1445,6 +1466,7 @@ void __cdecl FUN_00a06ac0(f3m_00a06ac0::FinishLoaded* p)
 }   // namespace f3m_00a06ac0
 
 // @f3 0x00a06c90
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpWheelConstraintData
 namespace f3m_00a06c90 {
 namespace f3m_00a06c90 {
 extern int DAT_01268c14;   // vtable at 0x00e802c4
@@ -1465,6 +1487,7 @@ void __cdecl FUN_00a06c90(f3m_00a06c90::FinishLoaded* p)
 }   // namespace f3m_00a06c90
 
 // @f3 0x00a06da0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpSpatialRigidBodyDeactivator
 namespace f3m_00a06da0 {
 namespace f3m_00a06da0 {
 extern int DAT_01268c8c;   // vtable at 0x00e7d270
@@ -1485,6 +1508,7 @@ void __cdecl FUN_00a06da0(f3m_00a06da0::FinishLoaded* p)
 }   // namespace f3m_00a06da0
 
 // @f3 0x00a07000
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpPulleyConstraintData
 namespace f3m_00a07000 {
 namespace f3m_00a07000 {
 extern int DAT_01268d94;   // vtable at 0x00e82534
@@ -1505,6 +1529,7 @@ void __cdecl FUN_00a07000(f3m_00a07000::FinishLoaded* p)
 }   // namespace f3m_00a07000
 
 // @f3 0x00a07080
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpPrismaticConstraintData
 namespace f3m_00a07080 {
 namespace f3m_00a07080 {
 extern int DAT_01268dc4;   // vtable at 0x00e80360
@@ -1525,6 +1550,7 @@ void __cdecl FUN_00a07080(f3m_00a07080::FinishLoaded* p)
 }   // namespace f3m_00a07080
 
 // @f3 0x00a07140
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpPointToPlaneConstraintData
 namespace f3m_00a07140 {
 namespace f3m_00a07140 {
 extern int DAT_01268df4;   // vtable at 0x00e82898
@@ -1545,6 +1571,7 @@ void __cdecl FUN_00a07140(f3m_00a07140::FinishLoaded* p)
 }   // namespace f3m_00a07140
 
 // @f3 0x00a071b0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpLimitedHingeConstraintData
 namespace f3m_00a071b0 {
 namespace f3m_00a071b0 {
 extern int DAT_01268e24;   // vtable at 0x00e36d04
@@ -1565,6 +1592,7 @@ void __cdecl FUN_00a071b0(f3m_00a071b0::FinishLoaded* p)
 }   // namespace f3m_00a071b0
 
 // @f3 0x00a07210
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpHingeLimitsData
 namespace f3m_00a07210 {
 namespace f3m_00a07210 {
 extern int DAT_01268e6c;   // vtable at 0x00e803e0
@@ -1585,6 +1613,7 @@ void __cdecl FUN_00a07210(f3m_00a07210::FinishLoaded* p)
 }   // namespace f3m_00a07210
 
 // @f3 0x00a07270
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpHingeConstraintData
 namespace f3m_00a07270 {
 namespace f3m_00a07270 {
 extern int g_unk01268eb4;   // vtable at 0x00e37524
@@ -1605,6 +1634,7 @@ void __cdecl FUN_00a07270(f3m_00a07270::FinishLoaded* p)
 }   // namespace f3m_00a07270
 
 // @f3 0x00a07370
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpBallAndSocketConstraintData
 namespace f3m_00a07370 {
 namespace f3m_00a07370 {
 extern int g_unk01268efc;   // vtable at 0x00e804a8
@@ -1625,6 +1655,7 @@ void __cdecl FUN_00a07370(f3m_00a07370::FinishLoaded* p)
 }   // namespace f3m_00a07370
 
 // @f3 0x00a078e0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpSpringAction
 namespace f3m_00a078e0 {
 namespace f3m_00a078e0 {
 extern int DAT_010d08f4;   // vtable at 0x00e80220
@@ -1666,6 +1697,7 @@ void __cdecl FUN_00a07930(f3m_00a07930::FinishLoaded* p)
 }   // namespace f3m_00a07930
 
 // @f3 0x00a07a90
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpReorientAction
 namespace f3m_00a07a90 {
 namespace f3m_00a07a90 {
 extern int g_unk0126958c;   // vtable at 0x00e83a7c
@@ -1686,6 +1718,7 @@ void __cdecl FUN_00a07a90(f3m_00a07a90::FinishLoaded* p)
 }   // namespace f3m_00a07a90
 
 // @f3 0x00a07ae0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpPhysicsSystemWithContacts
 namespace f3m_00a07ae0 {
 namespace f3m_00a07ae0 {
 extern int DAT_012695bc;   // vtable at 0x00e8014c
@@ -1706,6 +1739,7 @@ void __cdecl FUN_00a07ae0(f3m_00a07ae0::FinishLoaded* p)
 }   // namespace f3m_00a07ae0
 
 // @f3 0x00a07b80
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpMotorAction
 namespace f3m_00a07b80 {
 namespace f3m_00a07b80 {
 extern int DAT_012695ec;   // vtable at 0x00e80244
@@ -1726,6 +1760,7 @@ void __cdecl FUN_00a07b80(f3m_00a07b80::FinishLoaded* p)
 }   // namespace f3m_00a07b80
 
 // @f3 0x00a07d70
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpDashpotAction
 namespace f3m_00a07d70 {
 namespace f3m_00a07d70 {
 extern int g_unk0126961c;   // vtable at 0x00e80268
@@ -1746,6 +1781,7 @@ void __cdecl FUN_00a07d70(f3m_00a07d70::FinishLoaded* p)
 }   // namespace f3m_00a07d70
 
 // @f3 0x00a07fa0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpVelocityConstraintMotor
 namespace f3m_00a07fa0 {
 namespace f3m_00a07fa0 {
 extern int DAT_012696c4;   // vtable at 0x00e7cf30
@@ -1766,6 +1802,7 @@ void __cdecl FUN_00a07fa0(f3m_00a07fa0::FinishLoaded* p)
 }   // namespace f3m_00a07fa0
 
 // @f3 0x00a07fe0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpThinBoxMotion
 namespace f3m_00a07fe0 {
 namespace f3m_00a07fe0 {
 extern int DAT_0126970c;   // vtable at 0x00e35cac
@@ -1828,6 +1865,7 @@ void __cdecl FUN_00a08060(f3m_00a08060::FinishLoaded* p)
 }   // namespace f3m_00a08060
 
 // @f3 0x00a080a0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpSpringDamperConstraintMotor
 namespace f3m_00a080a0 {
 namespace f3m_00a080a0 {
 extern int DAT_010d3838;   // vtable at 0x00e84834
@@ -1848,6 +1886,7 @@ void __cdecl FUN_00a080a0(f3m_00a080a0::FinishLoaded* p)
 }   // namespace f3m_00a080a0
 
 // @f3 0x00a080e0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpSphereMotion
 namespace f3m_00a080e0 {
 namespace f3m_00a080e0 {
 extern int DAT_0126979c;   // vtable at 0x00e35a7c
@@ -1889,6 +1928,7 @@ void __cdecl FUN_00a08120(f3m_00a08120::FinishLoaded* p)
 }   // namespace f3m_00a08120
 
 // @f3 0x00a08160
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpPositionConstraintMotor
 namespace f3m_00a08160 {
 namespace f3m_00a08160 {
 extern int DAT_012697fc;   // vtable at 0x00e7c198
@@ -1909,6 +1949,7 @@ void __cdecl FUN_00a08160(f3m_00a08160::FinishLoaded* p)
 }   // namespace f3m_00a08160
 
 // @f3 0x00a08290
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpKeyframedRigidMotion
 namespace f3m_00a08290 {
 namespace f3m_00a08290 {
 extern int DAT_0126985c;   // vtable at 0x00e3599c
@@ -1929,6 +1970,7 @@ void __cdecl FUN_00a08290(f3m_00a08290::FinishLoaded* p)
 }   // namespace f3m_00a08290
 
 // @f3 0x00a082c0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpMaxSizeMotion
 namespace f3m_00a082c0 {
 namespace f3m_00a082c0 {
 extern int DAT_0126988c;   // vtable at 0x00e35a0c
@@ -1970,6 +2012,7 @@ void __cdecl FUN_00a08350(f3m_00a08350::FinishLoaded* p)
 }   // namespace f3m_00a08350
 
 // @f3 0x00a08480
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpFixedRigidMotion
 namespace f3m_00a08480 {
 namespace f3m_00a08480 {
 extern int DAT_012698ec;   // vtable at 0x00e35c34
@@ -1990,6 +2033,7 @@ void __cdecl FUN_00a08480(f3m_00a08480::FinishLoaded* p)
 }   // namespace f3m_00a08480
 
 // @f3 0x00a084c0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpFakeRigidBodyDeactivator
 namespace f3m_00a084c0 {
 namespace f3m_00a084c0 {
 extern int DAT_0126991c;   // vtable at 0x00e84b70
@@ -2010,6 +2054,7 @@ void __cdecl FUN_00a084c0(f3m_00a084c0::FinishLoaded* p)
 }   // namespace f3m_00a084c0
 
 // @f3 0x00a08530
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpConstraintChainInstanceAction
 namespace f3m_00a08530 {
 namespace f3m_00a08530 {
 extern int DAT_0126994c;   // vtable at 0x00e84ba4
@@ -2030,6 +2075,7 @@ void __cdecl FUN_00a08530(f3m_00a08530::FinishLoaded* p)
 }   // namespace f3m_00a08530
 
 // @f3 0x00a08630
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpCharacterMotion
 namespace f3m_00a08630 {
 namespace f3m_00a08630 {
 extern int DAT_012699ac;   // vtable at 0x00e35d14
@@ -2050,6 +2096,7 @@ void __cdecl FUN_00a08630(f3m_00a08630::FinishLoaded* p)
 }   // namespace f3m_00a08630
 
 // @f3 0x00a087b0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpBoxMotion
 namespace f3m_00a087b0 {
 namespace f3m_00a087b0 {
 extern int DAT_010c6fd0;   // vtable at 0x00e35b64
@@ -2091,6 +2138,7 @@ void __cdecl FUN_00a08db0(f3m_00a08db0::FinishLoaded* p)
 }   // namespace f3m_00a08db0
 
 // @f3 0x00a09050
+// Proposed name (inferred, medium confidence): getVtablehkpCollisionFilterList
 namespace f3m_00a09050 {
 namespace f3m_00a09050 {
 struct ReferencedBase {
@@ -2114,6 +2162,7 @@ void* __cdecl FUN_00a09050()
 }   // namespace f3m_00a09050
 
 // @f3 0x00a07e10
+// Proposed name (inferred, medium confidence): getVtablehkpConstrainedSystemFilter
 namespace f3m_00a07e10 {
 namespace f3m_00a07e10 {
 struct ReferencedBase {
@@ -2137,6 +2186,7 @@ void* __cdecl FUN_00a07e10()
 }   // namespace f3m_00a07e10
 
 // @f3 0x00a07c10
+// Proposed name (inferred, medium confidence): getVtablehkpGroupCollisionFilter
 namespace f3m_00a07c10 {
 namespace f3m_00a07c10 {
 struct ReferencedBase {
@@ -2164,6 +2214,7 @@ void* __cdecl FUN_00a07c10()
 }   // namespace f3m_00a07c10
 
 // @f3 0x00a08c20
+// Proposed name (inferred, medium confidence): getVtablehkpGroupFilter
 namespace f3m_00a08c20 {
 namespace f3m_00a08c20 {
 struct ReferencedBase {
@@ -2193,6 +2244,7 @@ void* __cdecl FUN_00a08c20()
 }   // namespace f3m_00a08c20
 
 // @f3 0x00a06e10
+// Proposed name (inferred, medium confidence): getVtablehkpSimpleShapePhantom
 namespace f3m_00a06e10 {
 namespace f3m_00a06e10 {
 struct A06e10Flag { int m_finishing; };
@@ -2236,6 +2288,7 @@ void* FUN_00a07f20()
 }   // namespace f3m_00a07f20
 
 // @f3 0x00a07f70
+// Proposed name (inferred, low confidence): getVtablehkpWorld
 namespace f3m_00a07f70 {
 namespace f3m_00a07f70 {
 struct V00a07f70Flag { int m_finishing; };
@@ -2257,6 +2310,7 @@ void* FUN_00a07f70()
 }   // namespace f3m_00a07f70
 
 // @f3 0x00a086d0
+// Proposed name (inferred, medium confidence): getVtablehkpCachingShapePhantom
 namespace f3m_00a086d0 {
 namespace f3m_00a086d0 {
 struct V00a086d0Flag { int m_finishing; };
@@ -2442,6 +2496,7 @@ D00a07a50* D00a07a50::FUN_00a07a50(unsigned int flags)
 }
 
 // @f3 0x00a06c20
+// Proposed name (inferred, medium confidence): hkpPairwiseCollisionFilter::ScalarDeletingDestructor
 namespace f3m_00a06c20 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -2889,6 +2944,7 @@ Info& Info::FUN_00a00c20(const Info& o)
 }   // namespace f3m_00a00c20
 
 // @f3 0x00a088d0
+// Proposed name (inferred, medium confidence): hkpTriangleShape::hkpTriangleShape
 #include <new>
 namespace f3m_00a088d0 {
 namespace f3m_00a088d0 {
@@ -2912,6 +2968,7 @@ void FUN_00a088d0(void* p)
 }   // namespace f3m_00a088d0
 
 // @f3 0x00a08a00
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpSphereShape
 #include <new>
 namespace f3m_00a08a00 {
 namespace f3m_00a08a00 {
@@ -2935,6 +2992,7 @@ void FUN_00a08a00(void* p)
 }   // namespace f3m_00a08a00
 
 // @f3 0x00a08af0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpPlaneShape
 #include <new>
 namespace f3m_00a08af0 {
 namespace f3m_00a08af0 {
@@ -2958,6 +3016,7 @@ void FUN_00a08af0(void* p)
 }   // namespace f3m_00a08af0
 
 // @f3 0x00a08ba0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpMultiSphereShape
 #include <new>
 namespace f3m_00a08ba0 {
 namespace f3m_00a08ba0 {
@@ -2981,6 +3040,7 @@ void FUN_00a08ba0(void* p)
 }   // namespace f3m_00a08ba0
 
 // @f3 0x00a090f0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpCapsuleShape
 #include <new>
 namespace f3m_00a090f0 {
 namespace f3m_00a090f0 {
@@ -3072,6 +3132,7 @@ void FUN_00a06890(void* p)
 }   // namespace f3m_00a06890
 
 // @f3 0x00a08f30
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpConvexPieceMeshShape
 namespace f3m_00a08f30 {
 namespace f3m_00a08f30 {
 struct FinishFlag { int finishing; };
@@ -3111,6 +3172,7 @@ void __cdecl FUN_00a08f30(void* p)
 }   // namespace f3m_00a08f30
 
 // @f3 0x00a08910
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpTriSampledHeightFieldCollection
 namespace f3m_00a08910 {
 namespace f3m_00a08910 {
 struct FinishFlag { int finishing; };
@@ -3150,6 +3212,7 @@ void __cdecl FUN_00a08910(void* p)
 }   // namespace f3m_00a08910
 
 // @f3 0x00a073e0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpSimpleMeshShape
 #include <new>
 namespace f3m_00a073e0 {
 namespace f3m_00a073e0 {
@@ -3216,6 +3279,7 @@ void __cdecl FUN_00a08a60(void* p)
 }   // namespace f3m_00a08a60
 
 // @f3 0x00a08e90
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpConvexTranslateShape
 namespace f3m_00a08e90 {
 namespace f3m_00a08e90 {
 struct FinishFlag { int finishing; };
@@ -3281,6 +3345,7 @@ void* __cdecl FUN_00a0a2c0()
 }   // namespace f3m_00a0a2c0
 
 // @f3 0x00a0a410
+// Proposed name (inferred, medium confidence): hkStatisticsCollectorClassListener::ScalarDeletingDestructor
 namespace f3m_00a0a410 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -3307,6 +3372,7 @@ A0a41Obj* A0a41Obj::FUN_00a0a410(unsigned int flags)
 }
 
 // @f3 0x00a07b20
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpMouseSpringAction
 #include <new>
 namespace f3m_00a07b20 {
 namespace f3m_00a07b20 {
@@ -3334,6 +3400,7 @@ void FUN_00a07b20(void* p)
 }   // namespace f3m_00a07b20
 
 // @f3 0x00a0a320
+// Proposed name (inferred, low confidence): hkPointerMap::insert
 namespace f3m_00a0a320 {
 namespace f3m_00a0a320 {
 struct A0a32Map {
@@ -3361,6 +3428,7 @@ void A0a32Obj::FUN_00a0a320(int key, int value)
 }   // namespace f3m_00a0a320
 
 // @f3 0x00a0a370
+// Proposed name (inferred, low confidence): hkPointerMap::get
 namespace f3m_00a0a370 {
 namespace f3m_00a0a370 {
 struct A0a37Bool { char m_bool; A0a37Bool(bool b) { m_bool = b; } };
@@ -3420,6 +3488,7 @@ int A0a3cObj::FUN_00a0a3c0(A0a3cKey* key)
 }   // namespace f3m_00a0a3c0
 
 // @f3 0x00a086f0
+// Proposed name (inferred, medium confidence): hkpCachingShapePhantom::hkpCachingShapePhantom
 extern void* DAT_00e801dc[];
 namespace f3m_00a086f0 {
 namespace f3m_00a086f0 {
@@ -3452,6 +3521,7 @@ A086fObj* A086fObj::FUN_00a086f0(int arg)
 }   // namespace f3m_00a086f0
 
 // @f3 0x00a07770
+// Proposed name (inferred, medium confidence): hkpMoppBvTreeShape::hkpMoppBvTreeShape
 extern void* DAT_00e8057c[];
 extern void* DAT_00e36414[];
 namespace f3m_00a07770 {
@@ -3659,6 +3729,7 @@ FUN_00a06b80::FUN_00a06b80(int unused) {}
 }   // namespace f3m_00a06b80
 
 // @f3 0x00a07730
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpMoppBvTreeShape
 #include <new>
 namespace f3m_00a07730 {
 namespace task2375 {
@@ -3678,6 +3749,7 @@ void __cdecl FUN_00a07730(void* memory){FinishingFlag flag;new(memory) FUN_00a07
 }   // namespace f3m_00a07730
 
 // @f3 0x00a07ca0
+// Proposed name (inferred, medium confidence): hkpDisableEntityCollisionFilter::hkpDisableEntityCollisionFilter
 namespace f3m_00a07ca0 {
 inline void* operator new(unsigned int, void* p) { return p; }
 class BE468B0Base {
@@ -3758,6 +3830,7 @@ FUN_00a07ca0::FUN_00a07ca0(int unused)
 }   // namespace f3m_00a07ca0
 
 // @f3 0x00a07660
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpConvexVerticesShape
 extern int DAT_00e8074c;
 namespace f3m_00a07660 {
 struct Object2371 {
@@ -4002,6 +4075,7 @@ int Owner2377::FUN_00a09970()
 }   // namespace f3m_00a09970
 
 // @f3 0x00a07b60
+// Proposed name (inferred, low confidence): getVtablehkpMouseSpringAction
 extern const void* DAT_00e37244;
 namespace f3m_00a07b60 {
 
@@ -4039,6 +4113,7 @@ void FUN_00a06ec0(void* apObject)
 }   // namespace f3m_00a06ec0
 
 // @f3 0x00a07eb0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpAngularDashpotAction
 extern CpuOpaque DAT_0126967c;
 namespace f3m_00a07eb0 {
 struct CpuOpaque;
@@ -4294,6 +4369,7 @@ void FUN_00a08cc0(Init8cc0* p)
 }   // namespace f3m_00a08cc0
 
 // @f3 0x00a07dc0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpConstrainedSystemFilter
 namespace f3m_00a07dc0 {
 struct FUN_00a07dc0_Obj {
     void FUN_00943410();
@@ -4420,6 +4496,7 @@ void finishLoadedObjecthkpRagdollConstraintData(P6f90* p)
 }   // namespace f3m_00a06f90
 
 // @f3 0x00a06760
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpMoppCode
 namespace f3m_00a06760 {
 extern void FUN_00dcc864();
 
@@ -4607,6 +4684,7 @@ A08f80* A08f80::FUN_00a08f80(unsigned char flag)
 }   // namespace f3m_00a08f80
 
 // @f3 0x00a06af0
+// Proposed name (inferred, medium confidence): hkpPoweredChainMapper::ScalarDeletingDestructor
 namespace f3m_00a06af0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned int DAT_010f3170;
@@ -4773,6 +4851,7 @@ void FUN_00a029e0(FUN_00a029e0_Input* in, float* out) {
 }   // namespace f3m_00a029e0
 
 // @f3 0x00a099f0
+// Proposed name (inferred, medium confidence): hkPointToPathConstraintCinfo::LoadBinary
 #include <intrin.h>
 namespace f3m_00a099f0 {
 
@@ -4848,6 +4927,7 @@ void A099f0Owner::FUN_00a099f0(CC63E0_Context* context)
 }   // namespace f3m_00a099f0
 
 // @f3 0x00a091b0
+// Proposed name (inferred, low confidence): hkpRagdollMotorConstraintAtom::operator=
 namespace f3m_00a091b0 {
 namespace f3m_00a093d0 {
 
@@ -4962,6 +5042,7 @@ void Obj07430::FUN_00a07430()
 }   // namespace f3m_00a07430
 
 // @f3 0x00a09c50
+// Proposed name (inferred, medium confidence): hkPointToPathConstraintCinfo::LoadBinary
 #include <stddef.h>
 namespace f3m_00a09c50 {
 namespace f3m_00a09c50 {
@@ -5381,6 +5462,7 @@ int Owner772::FUN_00a0a260(Node772* arg) {
 }   // namespace f3m_00a0a260
 
 // @f3 0x00a08830
+// Proposed name (inferred, medium confidence): hkpAabbPhantom::hkpAabbPhantom
 extern void* DAT_00e7c994[];
 namespace f3m_00a08830 {
 void __cdecl FUN_00901e90(void* arr, int count, int elemSize);
@@ -5430,6 +5512,7 @@ Obj* Obj::FUN_00a08830(int arg)
 }   // namespace f3m_00a08830
 
 // @f3 0x00a0c070
+// Proposed name (inferred, low confidence): hkSolveBallSocketChain
 namespace f3m_00a0c070 {
 namespace f3_a0c070 {
 
@@ -6505,6 +6588,7 @@ void __cdecl hkpCharacterMovementUtil::FUN_00a062a0( const hkpMovementUtilInput&
 }   // namespace f3m_00a062a0
 
 // @f3 0x00a033a0
+// Proposed name (inferred, medium confidence): hkaKeyFrameHierarchyUtility::applyKeyFrame
 #include <math.h>
 extern int DAT_010f3170;
 extern "C" int DAT_00fdf044;
@@ -7100,6 +7184,7 @@ void FUN_00a0b990(S0a0b990_Info* info, void* unused, char* accums, S0a0b990_Chai
 }   // namespace f3m_00a0b990
 
 // @f3 0x00a00ec0
+// Proposed name (inferred, medium confidence): hkSimpleContactConstraintDataBuildJacobian
 extern const hkReal hkUFloat8_intToReal[256];
 	extern hkReal hkTransformIdentity[];
 extern hkReal HK_CONTACT_LINEAR_ERROR_RECOVERY_VELOCITY;

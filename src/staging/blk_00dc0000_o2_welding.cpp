@@ -81,6 +81,7 @@ int __cdecl FUN_00cb0fa0(const char* a, const char* b) throw();
 
 // Finds or creates a child node by name, appends the name to the string pool if new, and accumulates value, count, and two counters on the node.
 // @f3 0x00a64f60
+// Proposed name (inferred, low confidence): hkMonitorStreamAnalyzer::findOrAddChildNode
 #include <windows.h>
 
 struct S_00a64f60r_FreeElem

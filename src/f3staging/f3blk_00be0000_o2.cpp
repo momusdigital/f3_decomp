@@ -302,6 +302,7 @@ bool Owner435::FUN_00be4720(void* buffer, unsigned int size, unsigned int count)
 }
 
 // @f3 0x00be2100
+// Proposed name (inferred, medium confidence): std::vector::erase
 struct Record448 {
     unsigned int unk00;
     unsigned int unk04;
@@ -577,6 +578,7 @@ CompressedXML* FUN_00bfc8a0(const char* apFilename, const char* apFileData)
 }
 
 // @f3 0x00be84c0
+// Proposed name (inferred, low confidence): Controls::EnumJoystickObjectsCallback
 #include <string.h>
 extern int DAT_00eb9a54;
 extern int DAT_00eb9a64;
@@ -4176,6 +4178,7 @@ void InputBindings::FUN_00be8850(int param)
 }   // namespace f3m_00be8850
 
 // @f3 0x00bea370
+// Proposed name (inferred, low confidence): XGamePad::UpdateRumblePattern
 namespace f3m_00bea370 {
 struct WaveConfig
 {
@@ -4302,6 +4305,7 @@ void WaveController::FUN_00bea370(int channel, short* output, unsigned int delta
 }   // namespace f3m_00bea370
 
 // @f3 0x00be11a0
+// Proposed name (inferred, low confidence): std::vector<unsigned int>::operator=
 namespace Task0588 {
 struct Heap { void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -4341,6 +4345,7 @@ UIntVector& UIntVector::FUN_00be11a0(const UIntVector& right) {
 }
 
 // @f3 0x00be1040
+// Proposed name (inferred, low confidence): std::vector<>::operator=
 #include <vector>
 namespace f3m_00be1040 {
 namespace f3m_00be1040 {
@@ -4877,6 +4882,7 @@ SBox* SBox::FUN_00bf7d90(SItem* pItem, int aiIndex)
 }  // namespace fnv_00a19c00
 
 // @f3 0x00be9a90
+// Proposed name (inferred, low confidence): Controls::RemapUserAction
 namespace f3m_00be9a90 {
 namespace task0693 {
 struct OSInputGlobalsStandIn
@@ -6700,6 +6706,7 @@ FUN_00ab54f0* FontAtlasFactory::FUN_00bf57d0() {
 }   // namespace f3m_00bf57d0
 
 // @f3 0x00be8d40
+// Proposed name (inferred, medium confidence): Controls::SaveControls
 extern char DAT_0116d880[];
 extern const char* DAT_0106ce10;
 extern const char* FUN_00f6dd94;
@@ -11685,6 +11692,7 @@ FUN_00bfb3a0::FUN_00bfb3a0(){
 }   // namespace f3m_00bfb3a0
 
 // @f3 0x00be6ea0
+// Proposed name (inferred, medium confidence): std::use_facet<std::ctype<char> >
 #include <locale>
 namespace f3m_00be6ea0 {
 const std::ctype<char>& FUN_00be6ea0(const std::locale& loc) {
@@ -15908,6 +15916,7 @@ void ParsedBuilder::FUN_00beece0(int trait, const char* text, void* context, boo
 }  // namespace fnv_00a0a410
 
 // @f3 0x00be8e80
+// Proposed name (inferred, medium confidence): Controls::LoadControls
 #include <windows.h>
 #include <string.h>
 #include <stdlib.h>
@@ -17909,6 +17918,7 @@ LayoutLine* FUN_00bf60e0::FUN_00bf65f0(LayoutItem* apItem, bool start) {
 }
 
 // @f3 0x00be9e80
+// Proposed name (inferred, medium confidence): Controls::Controls
 #include <windows.h>
 #include <string.h>
 namespace task1968 {
@@ -21190,6 +21200,7 @@ TileBF* TileBF::FUN_00bf00f0(int trait, float value, int unused)
 }
 
 // @f3 0x00be9900
+// Proposed name (inferred, low confidence): Controls::EnumJoysticksCallback
 extern char DAT_00eb9814[];
 namespace f3m_00be9900 {
 namespace nbe9900 {
@@ -21285,6 +21296,7 @@ int __stdcall FUN_00be9900(const DeviceInstance* instance, void* ref) {
 }   // namespace f3m_00be9900
 
 // @f3 0x00bf3930
+// Proposed name (inferred, medium confidence): ConvertSmartQuotes
 namespace f3m_00bf3930 {
 void FUN_00bf3930(unsigned char* p) {
     switch (*p) {
@@ -21774,6 +21786,7 @@ LayoutBlock* FontShell::FUN_00bf86a0(LayoutString& source, LayoutResult* result)
 }
 
 // @f3 0x00be18a0
+// Proposed name (inferred, medium confidence): std::_Copy_backward_opt
 namespace f3m_00be18a0 {
 struct Obj18a0 {
     int unk00;
@@ -23648,6 +23661,7 @@ void __thiscall FUN_00be6b70_Obj::FUN_00be6b70(unsigned char value) {
 }   // namespace f3m_00be6b70
 
 // @f3 0x00be0010
+// Proposed name (inferred, medium confidence): std::fill
 namespace f3m_00be0010 {
 
 void __cdecl FUN_00be0010(int* first, int* last, int* value)
@@ -25311,6 +25325,7 @@ unsigned int FUN_00be8ad0_Obj::FUN_00be8ad0(int index)
 }   // namespace f3m_00be8ad0
 
 // @f3 0x00be8b00
+// Proposed name (inferred, low confidence): Controls::SetControlMapping
 namespace f3m_00be8b00 {
 struct FUN_00be8b00_Obj {
     void __thiscall FUN_00be8b00(int base, int index, unsigned char value);
@@ -25333,6 +25348,7 @@ void __thiscall FUN_00be8b00_Obj::FUN_00be8b00(int base, int index, unsigned cha
 }   // namespace f3m_00be8b00
 
 // @f3 0x00bea2f0
+// Proposed name (inferred, low confidence): XGamePad::SetRumblePattern
 namespace f3m_00bea2f0 {
 namespace f3m_00bea2f0 {
 struct Buffer {
@@ -25769,6 +25785,7 @@ void FUN_00bef830_Owner::FUN_00bef830(int value, float amount)
 }   // namespace f3m_00bef830
 
 // @f3 0x00be0070
+// Proposed name (inferred, low confidence): std::copy_backward
 #include <algorithm>
 namespace f3m_00be0070 {
 
@@ -25865,6 +25882,7 @@ f3m_00be27a0::Elem* __cdecl FUN_00be27a0(f3m_00be27a0::Elem* first, f3m_00be27a0
 }   // namespace f3m_00be27a0
 
 // @f3 0x00be27d0
+// Proposed name (inferred, low confidence): std::copy_backward
 #include <algorithm>
 namespace f3m_00be27d0 {
 
@@ -26364,6 +26382,7 @@ PtrArray* PtrArray::FUN_00bf50c0(unsigned int flags)
 }
 
 // @f3 0x00be9e50
+// Proposed name (inferred, medium confidence): Controls::StopRumble
 namespace f3m_00be9e50 {
 namespace f3m_00be9e50 {
 struct Pair { short a, b; };
@@ -26473,6 +26492,7 @@ void* OwnerBEBC80_L::FUN_00bebc80(unsigned char flag) {
 }   // namespace f3m_00bebc80
 
 // @f3 0x00be0040
+// Proposed name (inferred, low confidence): std::_Uninit_fill_n
 #include <vector>
 namespace f3m_00be0040 {
 
@@ -26500,6 +26520,7 @@ void __cdecl FUN_00be0040(f3m_00be0040::Vec2* first, unsigned int count, const f
 }   // namespace f3m_00be0040
 
 // @f3 0x00be0110
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 #include <vector>
 namespace f3m_00be0110 {
 
@@ -26521,6 +26542,7 @@ f3m_00be0110::List::pointer f3m_00be0110::List::FUN_00be0110(pointer ptr, size_t
 }   // namespace f3m_00be0110
 
 // @f3 0x00be0150
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 #include <vector>
 namespace f3m_00be0150 {
 
@@ -26542,6 +26564,7 @@ f3m_00be0150::List::pointer f3m_00be0150::List::FUN_00be0150(pointer ptr, size_t
 }   // namespace f3m_00be0150
 
 // @f3 0x00be0190
+// Proposed name (inferred, medium confidence): std::vector::erase
 #include <vector>
 namespace f3m_00be0190 {
 
@@ -26590,6 +26613,7 @@ f3m_00be01f0::List::iterator f3m_00be01f0::List::FUN_00be01f0(iterator first, it
 }   // namespace f3m_00be01f0
 
 // @f3 0x00be0260
+// Proposed name (inferred, medium confidence): std::vector::_Ucopy
 #include <vector>
 namespace f3m_00be0260 {
 
@@ -26607,6 +26631,7 @@ f3m_00be0260::List::pointer f3m_00be0260::List::FUN_00be0260(const Elem* first, 
 }   // namespace f3m_00be0260
 
 // @f3 0x00be0290
+// Proposed name (inferred, medium confidence): std::vector::_Ucopy
 #include <vector>
 namespace f3m_00be0290 {
 
@@ -26643,6 +26668,7 @@ void f3m_00be03d0::List::FUN_00be03d0()
 }   // namespace f3m_00be03d0
 
 // @f3 0x00be0340
+// Proposed name (inferred, medium confidence): std::_Construct
 #include <string>
 #include <vector>
 
@@ -26692,6 +26718,7 @@ void __cdecl FUN_00be0340(f3m_00be0340::Elem* ptr, const f3m_00be0340::Elem& val
 }
 
 // @f3 0x00be0e90
+// Proposed name (inferred, medium confidence): std::fill
 #include <string>
 
 namespace f3m_00be0e90 {
@@ -26790,6 +26817,7 @@ void __cdecl FUN_00be0ed0(f3m_00be0ed0::Elem* first, f3m_00be0ed0::Elem* last, c
 }
 
 // @f3 0x00be12d0
+// Proposed name (inferred, medium confidence): std::_Copy_opt
 #include <string>
 
 namespace f3m_00be12d0 {
@@ -26840,6 +26868,7 @@ f3m_00be12d0::Elem* __cdecl FUN_00be12d0(f3m_00be12d0::Elem* first, f3m_00be12d0
 }
 
 // @f3 0x00be1360
+// Proposed name (inferred, medium confidence): std::_Copy_backward_opt
 #include <string>
 
 namespace f3m_00be1360 {
@@ -27363,6 +27392,7 @@ FUN_00bef530::~FUN_00bef530() { FUN_00bef2b0(); }
 }
 
 // @f3 0x00be17a0
+// Proposed name (inferred, low confidence): std::_Copy_opt
 namespace f3m_00be17a0 {
 namespace task2479 {
 struct String {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18;String& FUN_0042eff0(const String&,unsigned,unsigned);String& operator=(const String& v){return FUN_0042eff0(v,0,unsigned(-1));}};
@@ -27408,6 +27438,7 @@ Owner::~Owner() {
 }   // namespace f3m_00be6e10
 
 // @f3 0x00be1ae0
+// Proposed name (inferred, low confidence): std::copy
 namespace f3m_00be1ae0 {
 namespace worker2483 {
 struct Element { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c; };
@@ -27485,6 +27516,7 @@ void IosBase::FUN_00be6d90()
 }   // namespace f3m_00be6d90
 
 // @f3 0x00be17f0
+// Proposed name (inferred, low confidence): std::_Copy_opt
 namespace f3m_00be17f0 {
 namespace f3m_00be17f0 {
 struct Str {
@@ -27567,6 +27599,7 @@ int __cdecl FUN_00beab00(int target)
 }
 
 // @f3 0x00bf5090
+// Proposed name (inferred, medium confidence): BSSimpleArray<ButtonIcon>::~BSSimpleArray
 extern int DAT_00eaa428;
 namespace f3m_00bf5090 {
 namespace f3m_00bf5090 {
@@ -27752,6 +27785,7 @@ void Setter::FUN_00bead50(NiAVObject* obj, float v)
 }   // namespace f3m_00bead50
 
 // @f3 0x00be1980
+// Proposed name (inferred, low confidence): std::vector<char>::vector
 namespace f3m_00be1980 {
 
 class F3_00be1980 {
@@ -27786,6 +27820,7 @@ char Stream::FUN_00be70e0(char value) const
 }   // namespace f3m_00be70e0
 
 // @f3 0x00be1b40
+// Proposed name (inferred, medium confidence): std::fill
 namespace f3m_00be1b40 {
 namespace task2486 {
 struct Text {int allocator;union {char local[16];char* heap;} storage;unsigned int size,capacity;Text& FUN_0042eff0(const Text&,unsigned int,unsigned int);};
@@ -27796,6 +27831,7 @@ void FUN_00be1b40(Entry* first,Entry* last,const Entry& value){for(;first!=last;
 }   // namespace f3m_00be1b40
 
 // @f3 0x00bfe890
+// Proposed name (inferred, medium confidence): TileText::Init
 namespace f3m_00bfe890 {
 namespace Worker2518 {
 struct Tile;
@@ -28384,6 +28420,7 @@ FUN_00bf0f90::~FUN_00bf0f90()
 }
 
 // @f3 0x00bfc100
+// Proposed name (inferred, medium confidence): TileMenu::Init
 namespace f3m_00bfc100 {
 struct MenuTile2535 {
 unsigned int unk00;
@@ -29945,6 +29982,7 @@ return result;
 }   // namespace f3m_00be1c20
 
 // @f3 0x00bea260
+// Proposed name (inferred, medium confidence): Controls::~Controls
 namespace f3m_00bea260 {
 struct CloseDevice2638
 {
@@ -30200,6 +30238,7 @@ unsigned int Array::FUN_00beb7c0()
 }   // namespace f3m_00beb7c0
 
 // @f3 0x00be1e80
+// Proposed name (inferred, low confidence): std::copy
 namespace f3m_00be1e80 {
 namespace Task2706 {
 struct InputTag {}; struct ForwardTag : InputTag {}; struct BidiTag : ForwardTag {}; struct RandomTag : BidiTag {};
@@ -30263,6 +30302,7 @@ FUN_00be5b80::FUN_00be5b80(FILE* input) : FUN_00be5930() {
 }   // namespace f3m_00be5b80
 
 // @f3 0x00be1bc0
+// Proposed name (inferred, low confidence): std::_Move_backward
 #include <iterator>
 namespace f3m_00be1bc0 {
 struct Element2687 {
@@ -30423,6 +30463,7 @@ Buffer* Buffer::FUN_00be69d0() {
 }   // namespace f3m_00be69d0
 
 // @f3 0x00be1a80
+// Proposed name (inferred, low confidence): std::_Move
 #include <iterator>
 namespace f3m_00be1a80 {
 struct Element2705 {
@@ -30439,6 +30480,7 @@ Element2705* __cdecl FUN_00be1a80(Element2705* first,Element2705* last,Element27
 }   // namespace f3m_00be1a80
 
 // @f3 0x00be1a30
+// Proposed name (inferred, low confidence): std::_Copy_opt
 #include <string>
 namespace f3m_00be1a30 {
 namespace task2745 {
@@ -30490,6 +30532,7 @@ Elem* __cdecl FUN_00be1a30(Elem* _First, Elem* _Last, Elem* _Dest, random_access
 }   // namespace f3m_00be1a30
 
 // @f3 0x00be18f0
+// Proposed name (inferred, medium confidence): std::_Copy_backward_opt
 namespace f3m_00be18f0 {
 namespace task2749 {
 struct String { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18;
@@ -30554,6 +30597,7 @@ S00a0ca70_Node* S00a0ca70_List::FUN_00bebbb0(S00a0ca70_Node** pos, const unsigne
 }   // namespace f3m_00bebbb0
 
 // @f3 0x00be00d0
+// Proposed name (inferred, low confidence): std::_Copy_backward_opt
 namespace f3m_00be00d0 {
 namespace task2775 {
 struct Point {int x,y;};
@@ -30572,6 +30616,7 @@ Point* __cdecl FUN_00be00d0(Point* first,Point* last,Point* dest,CopyTag cat,Ran
 }   // namespace f3m_00be00d0
 
 // @f3 0x00be8050
+// Proposed name (inferred, medium confidence): Controls::GetJoystickPOVButton
 namespace f3m_00be8050 {
 
 struct Table_be8050 {
@@ -30609,6 +30654,7 @@ int Table_be8050::FUN_00be8050(int row, int col) {
 }   // namespace f3m_00be8050
 
 // @f3 0x00be1b80
+// Proposed name (inferred, medium confidence): std::fill
 namespace f3m_00be1b80 {
 namespace fill2776 {
 struct String {
@@ -30633,6 +30679,7 @@ void FUN_00be1b80(Element* first,Element* last,const Element& value) {
 }   // namespace f3m_00be1b80
 
 // @f3 0x00bf9fb0
+// Proposed name (inferred, low confidence): NiTPointerList::RemoveTail
 namespace task2055 {
 
 DynamicEntry* TextList::FUN_00bf9fb0()
@@ -30694,6 +30741,7 @@ void Menu::FUN_00bfd010(bool visible) {
 }   // namespace f3m_00bfd010
 
 // @f3 0x00be1940
+// Proposed name (inferred, medium confidence): std::vector<FR2Vect3TC<float> >::resize
 namespace f3m_00be1940 {
 namespace f3_2791 {
 struct Vec3 { float x,y,z; Vec3(float a,float b,float c):x(a),y(b),z(c){} };
@@ -30709,6 +30757,7 @@ FUN_00be1400(count,fill);
 }   // namespace f3m_00be1940
 
 // @f3 0x00be8a90
+// Proposed name (inferred, low confidence): Controls::ClearDuplicateMapping
 namespace f3m_00be8a90 {
 namespace f3_2803 {
 struct Blocks { void FUN_00be8a90(int,int); };
@@ -30751,6 +30800,7 @@ void* __fastcall FUN_00be57e0(void* base,void*,unsigned int flags) {
 }   // namespace f3m_00be57e0
 
 // @f3 0x00be19f0
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 #include <memory>
 namespace f3m_00be19f0 {
 namespace task2810 {
@@ -30762,6 +30812,7 @@ Element* Vector::FUN_00be19f0(Element*p,unsigned count,const Element&v){FUN_00be
 }   // namespace f3m_00be19f0
 
 // @f3 0x00be2aa0
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 #include <memory>
 namespace f3m_00be2aa0 {
 namespace fill2811 {
@@ -30842,6 +30893,7 @@ void Tile::FUN_00bfc3b0()
 }   // namespace f3m_00bfc3b0
 
 // @f3 0x00be2ae0
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 namespace f3m_00be2ae0 {
 namespace Task2802 {
 struct Element { int words[12]; };
@@ -31001,6 +31053,7 @@ FUN_00be59e0 String::FUN_00be5d70() {
 }   // namespace f3m_00be5d70
 
 // @f3 0x00be8c30
+// Proposed name (inferred, low confidence): Controls::UpdateRumble
 extern bool DAT_011795c0;
 namespace f3m_00be8c30 {
 namespace Task2819 {
@@ -34841,6 +34894,7 @@ void Tile::FUN_00bed770(int trait) {
 }
 
 // @f3 0x00be7fa0
+// Proposed name (inferred, medium confidence): Controls::GetJoystickButtonState
 namespace f3m_00be7fa0 {
 struct FlagBlock_a234c0
 {
@@ -34930,6 +34984,7 @@ void BF9BF0Owner::FUN_00bf9bf0(int index, int value)
 }   // namespace f3m_00bf9bf0
 
 // @f3 0x00be9700
+// Proposed name (inferred, medium confidence): Controls::GetInputState
 namespace f3m_00be9700 {
 namespace Task2862 {
 class Owner {public:
@@ -35059,6 +35114,7 @@ int Stream::FUN_00be5ae0(const char* apChars, int count)
 }   // namespace f3m_00be5ae0
 
 // @f3 0x00bea2d0
+// Proposed name (inferred, low confidence): XGamePad::XGamePad
 namespace f3m_00bea2d0 {
 void* __fastcall FUN_00bea2d0(void* self, int, unsigned int a)
 {
@@ -35069,6 +35125,7 @@ void* __fastcall FUN_00bea2d0(void* self, int, unsigned int a)
 }   // namespace f3m_00bea2d0
 
 // @f3 0x00be02c0
+// Proposed name (inferred, medium confidence): std::_Construct
 #include <string>
 #include <new>
 namespace f3m_00be02c0 {
@@ -35199,6 +35256,7 @@ BufferBE6CC0* BufferBE6CC0::FUN_00be6cc0(unsigned int flags) {
 }   // namespace f3m_00be6cc0
 
 // @f3 0x00be19b0
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 #include <memory>
 namespace f3m_00be19b0 {
 namespace task2921 {
@@ -35624,6 +35682,7 @@ void S00be6b20::FUN_00be6b20(unsigned char value)
 }   // namespace f3m_00be6b20
 
 // @f3 0x00be8c00
+// Proposed name (inferred, low confidence): Controls::ClearGamepadButtonPress
 namespace f3m_00be8c00 {
 extern unsigned int DAT_011795a4;
 union MaskStorage_be8c00 { unsigned int bits; unsigned short low; };
@@ -35777,6 +35836,7 @@ int SearchLines::FUN_00bf9d30(int a1)
 }   // namespace f3m_00bf9d30
 
 // @f3 0x00bf9f30
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_00bf9f30 {
 struct FUN_00bf9f30 {
     virtual ~FUN_00bf9f30();
@@ -36165,6 +36225,7 @@ F3W1Iter* F3W1Vec::FUN_00be1dc0(F3W1Iter* volatile output, volatile F3W1Iter whe
 }   // namespace f3m_00be1dc0
 
 // @f3 0x00be71a0
+// Proposed name (inferred, medium confidence): std::codecvt<char,char,int>::_Getcat
 namespace f3m_00be71a0 {
 namespace task2949 {
 void* __cdecl FUN_00401000(unsigned int);
@@ -36221,6 +36282,7 @@ int CharTable::FUN_00be91f0(int iChar, int iMode)
 }   // namespace f3m_00be91f0
 
 // @f3 0x00bea990
+// Proposed name (inferred, low confidence): Tile::ClearNodeTileLink
 extern void* DAT_01179800;
 namespace f3m_00bea990 {
 struct RefBE { virtual void slot00(); virtual void Release(); long refs; int unk08; int unk0c; };
@@ -36414,6 +36476,7 @@ void Writer_be4870::FUN_00be4870() { Close(); }
 }   // namespace f3m_00be4870
 
 // @f3 0x00be00a0
+// Proposed name (inferred, low confidence): std::copy
 #include <iterator>
 #include <algorithm>
 namespace f3m_00be00a0 {
@@ -36970,6 +37033,7 @@ float Owner850::FUN_00bed850(int id)
 }
 
 // @f3 0x00bf97e0
+// Proposed name (inferred, low confidence): FontManager::CreateTextNode
 namespace task1101 {
 
 struct LocalStr {
@@ -37012,6 +37076,7 @@ bool __thiscall FontManager97::FUN_00bf97e0(LocalStr source, void* font, void* n
 }
 
 // @f3 0x00bfa0f0
+// Proposed name (inferred, low confidence): DebugText::sPrintData::Clear
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
 namespace f3m_00bfa0f0_local {
@@ -37209,6 +37274,7 @@ int DbgText::FUN_00bfb710(int slot,int flags,const char* format,char* args,Color
 }   // namespace f3m_00bfb710
 
 // @f3 0x00bef4a0
+// Proposed name (inferred, low confidence): Tile::MarkSystemColorsDirty
 namespace f3m_00bef4a0 {
 struct WalkEntry
 {
@@ -37384,6 +37450,7 @@ int __cdecl FUN_00bea6e0(char* name)
 }   // namespace f3m_00bea6e0
 
 // @f3 0x00be92f0
+// Proposed name (inferred, low confidence): Controls::SimulateGamepadInput
 extern bool DAT_011795c0;
 extern unsigned short DAT_011795a4;
 extern unsigned short DAT_011795a8;
@@ -37450,6 +37517,7 @@ void StreamLayout::FUN_00be55e0() {
 }   // namespace f3m_00be55e0
 
 // @f3 0x00be54b0
+// Proposed name (inferred, medium confidence): RandomNormal
 #include <math.h>
 namespace f3m_00be54b0 {
 
@@ -37761,6 +37829,7 @@ f3m_00be5770::Buffer::int_type f3m_00be5770::Buffer::FUN_00be5770()
 }   // namespace f3m_00be5770
 
 // @f3 0x00be7720
+// Proposed name (inferred, medium confidence): XGamerProfile::UpdatePresence
 namespace f3m_00be7720 {
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 extern unsigned int DAT_01090bb0;
@@ -38133,6 +38202,7 @@ void S340::FUN_00bee340(unsigned int value) {
 }   // namespace f3m_00bee340
 
 // @f3 0x00be73a0
+// Proposed name (inferred, medium confidence): std::basic_filebuf<char>::imbue
 namespace f3m_00be73a0 {
 struct ObjBE7 {                       // virtual slot +0x00 and a predicate at +0x04
     virtual void v00();
@@ -38208,6 +38278,7 @@ void BE78::FUN_00be7820() {
 }   // namespace f3m_00be7820
 
 // @f3 0x00bef410
+// Proposed name (inferred, low confidence): Tile::MarkSystemColorDirty
 namespace f3m_00bef410 {
 // TARGET: 0x00bef410
 namespace f3m_00bef410 {
@@ -38751,6 +38822,7 @@ void Value::FUN_00beb200(float replacement, bool notify)
 }
 
 // @f3 0x00bea5b0
+// Proposed name (inferred, low confidence): XGamePad::UpdateRumble
 namespace f3m_00bea5b0 {
 namespace Readbea5b0 {
 struct Pair {unsigned short first,second;};
@@ -38773,6 +38845,7 @@ void FUN_00bedf40(Item* item){if(DAT_01179668<10){DAT_01179628[DAT_01179668++]=i
 }
 
 // @f3 0x00be80d0
+// Proposed name (inferred, low confidence): Controls::SetJoystickDeadZone
 extern double DAT_00dc2e00;
 namespace f3m_00be80d0 {
 namespace Feedbackbe80d0 {
@@ -38785,6 +38858,7 @@ void Object::FUN_00be80d0(int index,float value){Device* device=devices[index];R
 }   // namespace f3m_00be80d0
 
 // @f3 0x00be2a30
+// Proposed name (inferred, medium confidence): std::vector::erase
 namespace f3m_00be2a30 {
 namespace Erase208 {
 struct Entry {int unk00;
@@ -38865,6 +38939,7 @@ bool Object::FUN_00be48a0(const void* data,unsigned size,unsigned count){if(file
 }   // namespace f3m_00be48a0
 
 // @f3 0x00be82b0
+// Proposed name (inferred, low confidence): Controls::ResetMouseDevice
 namespace f3m_00be82b0 {
 namespace Device296 {
 struct Device {virtual int __stdcall v00();virtual int __stdcall v04();virtual int __stdcall release();virtual int __stdcall create(const void*,Device**,void*);virtual int __stdcall v10();virtual int __stdcall v14();virtual int __stdcall v18();virtual int __stdcall v1c();virtual int __stdcall unacquire();virtual int __stdcall v24();virtual int __stdcall v28();virtual int __stdcall format(const void*);virtual int __stdcall v30();virtual int __stdcall cooperative(void*,unsigned);};
@@ -39295,6 +39370,7 @@ ValueRecord* ValueOwner::FUN_00bece90(int id)
 }
 
 // @f3 0x00bf5280
+// Proposed name (inferred, medium confidence): FontManager::CharData::Clone
 namespace f3m_00bf5280 {
 namespace match632 {
 using Task1951::LayoutColor;
@@ -39337,6 +39413,7 @@ void Vector::FUN_00be1640(size_type count,const unsigned char& value){if(_Buy(co
 }   // namespace f3m_00be1640
 
 // @f3 0x00be5440
+// Proposed name (inferred, low confidence): RandomUniform
 extern unsigned char DAT_01179458;
 namespace f3m_00be5440 {
 extern "C" long FUN_00c04d51(long*);
@@ -39416,6 +39493,7 @@ void TileValue::FUN_00beaf40(int type, float val) {
 }
 
 // @f3 0x00be32c0
+// Proposed name (inferred, low confidence): std::vector<>::resize
 #include <vector>
 namespace f3m_00be32c0 {
 
@@ -40466,6 +40544,7 @@ bool Tile::FUN_00beaca0(int trait)
 }
 
 // @f3 0x00be55d0
+// Proposed name (inferred, medium confidence): std::ios_base::~ios_base
 namespace f3m_00be55d0 {
 extern const void* DAT_00ea9244;
 void __cdecl FUN_00bff70a(void* obj);
@@ -41225,6 +41304,7 @@ void FUN_00bf1040::FUN_00bef620()
 }
 
 // @f3 0x00be31a0
+// Proposed name (inferred, low confidence): std::vector<>::resize
 namespace f3m_00be31a0 {
 namespace f3m_00be31a0
 {
@@ -42011,6 +42091,7 @@ NiNode* TileImage::FUN_00bfd920()
 }
 
 // @f3 0x00be97a0
+// Proposed name (inferred, medium confidence): Controls::GetUserAction
 namespace f3m_00be97a0 {
 extern bool DAT_011795c0;
 extern volatile int DAT_011795a4;
@@ -44062,6 +44143,7 @@ bool FUN_00bfbad0(S00bfbad0_NiNode* node, const char* text, int offset, float li
 }
 
 // @f3 0x00be2450
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <string>
 namespace f3m_00be2450 {
@@ -44153,6 +44235,7 @@ void EntryVector::FUN_00be2450(iterator where, size_type count, const Entry& val
 }   // namespace f3m_00be2450
 
 // @f3 0x00be0a80
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <vector>
 namespace f3m_00be0a80 {
 namespace f3m_00be0a80 {
@@ -44240,6 +44323,7 @@ void EntryVector::FUN_00be0a80(iterator where, size_type count, const Entry& val
 }   // namespace f3m_00be0a80
 
 // @f3 0x00be0810
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <vector>
 namespace f3m_00be0810 {
 namespace insert_be0810 {
@@ -44299,6 +44383,7 @@ typedef char IteratorSize[(sizeof(VectorRecords::iterator)==8)?1:-1];
 }   // namespace f3m_00be0810
 
 // @f3 0x00be04b0
+// Proposed name (inferred, medium confidence): std::_Uninit_copy
 #include <memory>
 namespace f3m_00be04b0 {
 // std::_Uninit_copy<Elem*, Elem*, Alloc> from the VS2005 <xmemory> (44-byte Elem). Alloc::construct is the header's
@@ -44370,6 +44455,7 @@ Elem* __cdecl FUN_00be1c80(Elem* first, Elem* last, Elem* dest, std::allocator<E
 }   // namespace f3m_00be1c80
 
 // @f3 0x00be0f20
+// Proposed name (inferred, low confidence): std::_Uninit_fill_n
 // std::_Uninit_fill_n<Elem*, unsigned, Elem, Alloc>(first, count, val, al, _Nonscalar_ptr_iterator_tag) from the VS2005 <xmemory>
 // (32-byte Elem; std::_Construct<Elem, Elem> is the out-of-line instance 0x00be02c0; Alloc::destroy is the out-of-line instance 0x005942b0).
 #include <memory>
@@ -44410,6 +44496,7 @@ void __cdecl FUN_00be0f20(Elem* first, unsigned n, const Elem& value, Alloc& al)
 }
 
 // @f3 0x00be2b80
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <string>
 #include <stdexcept>
@@ -44542,6 +44629,7 @@ void Vector44::FUN_00be2b80(Iter _Where, unsigned _Count, const Elem& _Val)
 }   // namespace f3m_00be2b80
 
 // @f3 0x00be0cf0
+// Proposed name (inferred, medium confidence): std::vector::vector
 #include <vector>
 #include <stdexcept>
 namespace f3m_00be0cf0 {
@@ -44639,6 +44727,7 @@ Vector12::Vector12(const Vector12& _Right)
 }   // namespace f3m_00be0cf0
 
 // @f3 0x00be2e90
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <string>
 #include <memory>
@@ -44723,6 +44812,7 @@ void Vec::FUN_00be2e90(iterator _Where, size_type _Count, const Elem& _Val)
 }   // namespace f3m_00be2e90
 
 // @f3 0x00be2180
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <string>
 #include <memory>
@@ -44806,6 +44896,7 @@ void Vec::FUN_00be2180(iterator _Where, size_type _Count, const Elem& _Val)
 }   // namespace f3m_00be2180
 
 // @f3 0x00be0410
+// Proposed name (inferred, medium confidence): std::_Uninit_copy
 #include <vector>
 #include <string>
 #include <memory>
@@ -44868,6 +44959,7 @@ Elem* __cdecl FUN_00be1d20(Elem* _First, Elem* _Last, Elem* _Dest, std::allocato
 }   // namespace f3m_00be1d20
 
 // @f3 0x00be2060
+// Proposed name (inferred, low confidence): std::_Uninit_fill_n
 #include <vector>
 #include <string>
 #include <memory>
@@ -44898,6 +44990,7 @@ void __cdecl FUN_00be2060(Elem* _First, unsigned int _Count, const Elem& _Val, s
 }   // namespace f3m_00be2060
 
 // @f3 0x00be0fb0
+// Proposed name (inferred, low confidence): std::_Uninit_fill_n
 #include <vector>
 #include <string>
 #include <memory>
@@ -44955,6 +45048,7 @@ void __cdecl FUN_00be0fb0(Elem* _First, unsigned int _Count, const Elem& _Val, s
 }
 
 // @f3 0x00be1fc0
+// Proposed name (inferred, low confidence): std::_Uninit_fill_n
 #include <vector>
 #include <string>
 #include <memory>

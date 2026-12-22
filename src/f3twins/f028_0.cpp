@@ -78,6 +78,7 @@ void* C_008e9000::FUN_008e9000(unsigned char f)
 }
 
 struct C_008e90d0 { void* FUN_008e90d0(unsigned char); };
+// Proposed name (inferred, medium confidence): bhkListShape::ScalarDeletingDestructor
 void* C_008e90d0::FUN_008e90d0(unsigned char f)
 {
     FUN_008fca80(this);
@@ -95,6 +96,7 @@ void* C_009111d0::FUN_009111d0(unsigned char f)
 }
 
 struct C_00912410 { void* FUN_00912410(unsigned char); };
+// Proposed name (inferred, medium confidence): bhkNiTriStripsShape::ScalarDeletingDestructor
 void* C_00912410::FUN_00912410(unsigned char f)
 {
     FUN_00912360(this);
@@ -103,6 +105,7 @@ void* C_00912410::FUN_00912410(unsigned char f)
 }
 
 struct C_0094d4c0 { void* FUN_0094d4c0(unsigned char); };
+// Proposed name (inferred, medium confidence): bhkMoppBvTreeShape::ScalarDeletingDestructor
 void* C_0094d4c0::FUN_0094d4c0(unsigned char f)
 {
     FUN_0094d410(this);
@@ -120,6 +123,7 @@ void* C_0094df10::FUN_0094df10(unsigned char f)
 }
 
 struct C_0094e5b0 { void* FUN_0094e5b0(unsigned char); };
+// Proposed name (inferred, medium confidence): bhkHeightFieldShape::ScalarDeletingDestructor
 void* C_0094e5b0::FUN_0094e5b0(unsigned char f)
 {
     FUN_009e28c0(this);
@@ -128,6 +132,7 @@ void* C_0094e5b0::FUN_0094e5b0(unsigned char f)
 }
 
 struct C_009501d0 { void* FUN_009501d0(unsigned char); };
+// Proposed name (inferred, medium confidence): bhkCylinderShape::ScalarDeletingDestructor
 void* C_009501d0::FUN_009501d0(unsigned char f)
 {
     FUN_00950100(this);
@@ -136,6 +141,7 @@ void* C_009501d0::FUN_009501d0(unsigned char f)
 }
 
 struct C_009516e0 { void* FUN_009516e0(unsigned char); };
+// Proposed name (inferred, medium confidence): bhkConvexTransformShape::ScalarDeletingDestructor
 void* C_009516e0::FUN_009516e0(unsigned char f)
 {
     FUN_00951610(this);
@@ -144,6 +150,7 @@ void* C_009516e0::FUN_009516e0(unsigned char f)
 }
 
 struct C_009520c0 { void* FUN_009520c0(unsigned char); };
+// Proposed name (inferred, medium confidence): bhkConvexSweepShape::ScalarDeletingDestructor
 void* C_009520c0::FUN_009520c0(unsigned char f)
 {
     FUN_00952000(this);
@@ -152,6 +159,7 @@ void* C_009520c0::FUN_009520c0(unsigned char f)
 }
 
 struct C_00952380 { void* FUN_00952380(unsigned char); };
+// Proposed name (inferred, medium confidence): bhkConvexListShape::ScalarDeletingDestructor
 void* C_00952380::FUN_00952380(unsigned char f)
 {
     FUN_00952240(this);

@@ -137,6 +137,7 @@ struct FUN_00c32da0_cls
 
 // Fetches a float via FetchValue and allocates a SpawnedFloat initialized with that value, returning it.
 // @fnv 0x00c32da0
+// Proposed name (inferred, medium confidence): NiPSysModifierFloatCtlr::CreatePoseInterpolator
 void* FUN_00c32da0_cls::CreateSpawnedFloat(float unused)
 {
     float value;

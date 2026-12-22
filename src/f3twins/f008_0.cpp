@@ -1478,18 +1478,21 @@ void FUN_00d85900()
     FUN_00c00d1f(FUN_00d9a260);
 }
 
+// Start-up code: registers the setting "bXenonLoadDownloadedContent:Online".
 void FUN_00d85c90()
 {
     DAT_01179594.FUN_0043b8a0(&DAT_00ea9380, 1);
     FUN_00c00d1f(FUN_00d9a380);
 }
 
+// Start-up code: builds a static object from "bUse Joystick:Controls".
 void FUN_00d85cb0()
 {
     DAT_011795c8.FUN_0043b8a0(&DAT_00ea9494, 1);
     FUN_00c00d1f(FUN_00d9a390);
 }
 
+// Start-up code: builds a static object from "bBackground Keyboard:Controls".
 void FUN_00d85cd0()
 {
     DAT_011795d4.FUN_0043b8a0(&DAT_00ea94ac, 1);

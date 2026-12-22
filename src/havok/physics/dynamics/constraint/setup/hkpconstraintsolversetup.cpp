@@ -1674,6 +1674,7 @@ static __forceinline int S88b50_integrate2(const void* solverInfo, const hkStepI
 
 // Allocates solver buffers, builds velocity accumulators and Jacobian schemas, solves the constraint system, and integrates the island bodies.
 // @f3 0x00a0b010
+// Proposed name (inferred, medium confidence): hkpConstraintSolverSetup::solve
 struct hkVector4N {
     union { __m128 m_vComponents; struct {float x,y,z,w;}; };
     hkVector4N() {}

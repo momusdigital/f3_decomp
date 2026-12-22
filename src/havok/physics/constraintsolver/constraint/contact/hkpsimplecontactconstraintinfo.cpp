@@ -77,6 +77,7 @@ extern "C" Buffer* __cdecl GetSharedBuffer();
 
 // Copies source to a local buffer, follows unk14 links while unk00 >= 0x17, then calls FUN_00d72190 if that node's unk00 is 0x16, else FUN_00d6f460.
 // @f3 0x009f8780
+// Proposed name (inferred, low confidence): BuildJacobianThroughModifierAtoms
 struct __declspec(align(16)) NativeBuffer2876 {
 int unk00;
 int unk04;

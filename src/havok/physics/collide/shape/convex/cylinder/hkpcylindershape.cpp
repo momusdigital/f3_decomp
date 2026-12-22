@@ -21,6 +21,7 @@ public:
 };
 
 // @fnv 0x00d571a0
+// Proposed name (inferred, low confidence): hkpMoppCompilerInput::getAbsoluteFitToleranceOfInternalNodes
 hkReal hkpCylinderShapeGetCylRadius::FUN_00d571a0() {
     return m_fCylinderRadius;
 }

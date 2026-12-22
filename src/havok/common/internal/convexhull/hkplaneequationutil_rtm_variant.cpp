@@ -122,6 +122,7 @@ struct PlaneSet
     int m_iValue;
 };
 // @f3 0x00a57240
+// Proposed name (inferred, low confidence): hkGeometryUtility::findEdgeEndPoints
 int FUN_00a57050(PlaneSet* set, int first, int second, int third, PointResult* point);
 
 struct __declspec(align(16)) EndpointDelta {

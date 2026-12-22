@@ -764,6 +764,7 @@ CpuAllocatorHolder* __cdecl FUN_00c85750();
 // are ignored; otherwise each phantom side is told about the other side's collidable.
 // For each pair member of type 3, calls v24 on the other member's owner's owner, passing the non-phantom member's owner.
 // @fnv 0x00d020f0
+// Proposed name (inferred, medium confidence): hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::removeCollisionPair
 void __stdcall FUN_00d020f0(S_00d02020_Pair* pair)
 {
     if (pair->m_kPointA->m_type == 3 && pair->m_kPointB->m_type == 3)

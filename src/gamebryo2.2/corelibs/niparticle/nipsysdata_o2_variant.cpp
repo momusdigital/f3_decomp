@@ -50,6 +50,7 @@ struct FUN_00a967e0_class
 };
 
 // @fnv 0x00a967e0
+// Proposed name (inferred, medium confidence): NiParticlesData::SetActiveVertexCount
 void __thiscall FUN_00a967e0_class::FUN_00a967e0(unsigned short usActive)
 {
     unsigned short active = *(unsigned short*)((char*)this + 8);

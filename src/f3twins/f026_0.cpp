@@ -25,6 +25,7 @@ extern char DAT_00e8b65c;
 extern char DAT_00ea3374;
 
 struct C_0043ec00 { void* vt; void* f4; void FUN_0043ec00(); };
+// Proposed name (inferred, low confidence): NiTArray::~NiTArray
 void C_0043ec00::FUN_0043ec00()
 {
     vt = &DAT_00db962c;
@@ -32,6 +33,7 @@ void C_0043ec00::FUN_0043ec00()
 }
 
 struct C_00494fd0 { void* vt; void* f4; void FUN_00494fd0(); };
+// Proposed name (inferred, low confidence): NiTArray::~NiTArray
 void C_00494fd0::FUN_00494fd0()
 {
     vt = &DAT_00dc2de4;
@@ -39,6 +41,7 @@ void C_00494fd0::FUN_00494fd0()
 }
 
 struct C_00494ff0 { void* vt; void* f4; void FUN_00494ff0(); };
+// Proposed name (inferred, low confidence): NiTArray::~NiTArray
 void C_00494ff0::FUN_00494ff0()
 {
     vt = &DAT_00dc2dec;
@@ -46,6 +49,7 @@ void C_00494ff0::FUN_00494ff0()
 }
 
 struct C_004cdf70 { void* vt; void* f4; void FUN_004cdf70(); };
+// Proposed name (inferred, low confidence): NiTArray::~NiTArray
 void C_004cdf70::FUN_004cdf70()
 {
     vt = &DAT_00dcc5bc;
@@ -53,6 +57,7 @@ void C_004cdf70::FUN_004cdf70()
 }
 
 struct C_00506e20 { void* vt; void* f4; void FUN_00506e20(); };
+// Proposed name (inferred, low confidence): NiTLargeArray::~NiTLargeArray
 void C_00506e20::FUN_00506e20()
 {
     vt = &DAT_00db9634;
@@ -60,6 +65,7 @@ void C_00506e20::FUN_00506e20()
 }
 
 struct C_005386c0 { void* vt; void* f4; void FUN_005386c0(); };
+// Proposed name (inferred, low confidence): NiTArray::~NiTArray
 void C_005386c0::FUN_005386c0()
 {
     vt = &DAT_00dd8f00;
@@ -67,6 +73,7 @@ void C_005386c0::FUN_005386c0()
 }
 
 struct C_005386e0 { void* vt; void* f4; void FUN_005386e0(); };
+// Proposed name (inferred, low confidence): NiTArray::~NiTArray
 void C_005386e0::FUN_005386e0()
 {
     vt = &DAT_00dd8f08;
@@ -74,6 +81,7 @@ void C_005386e0::FUN_005386e0()
 }
 
 struct C_00538700 { void* vt; void* f4; void FUN_00538700(); };
+// Proposed name (inferred, low confidence): NiTArray::~NiTArray
 void C_00538700::FUN_00538700()
 {
     vt = &DAT_00dd8f10;
@@ -81,6 +89,7 @@ void C_00538700::FUN_00538700()
 }
 
 struct C_005542c0 { void* vt; void* f4; void FUN_005542c0(); };
+// Proposed name (inferred, low confidence): NiTArray::~NiTArray
 void C_005542c0::FUN_005542c0()
 {
     vt = &DAT_00de4778;
@@ -88,6 +97,7 @@ void C_005542c0::FUN_005542c0()
 }
 
 struct C_00557760 { void* vt; void* f4; void FUN_00557760(); };
+// Proposed name (inferred, low confidence): NiTArray::~NiTArray
 void C_00557760::FUN_00557760()
 {
     vt = &DAT_00de4908;
@@ -95,6 +105,7 @@ void C_00557760::FUN_00557760()
 }
 
 struct C_005b47e0 { void* vt; void* f4; void FUN_005b47e0(); };
+// Proposed name (inferred, low confidence): NiTArray::~NiTArray
 void C_005b47e0::FUN_005b47e0()
 {
     vt = &DAT_00dffc4c;
@@ -102,6 +113,7 @@ void C_005b47e0::FUN_005b47e0()
 }
 
 struct C_00697120 { void* vt; void* f4; void FUN_00697120(); };
+// Proposed name (inferred, medium confidence): NiTArray::~NiTArray
 void C_00697120::FUN_00697120()
 {
     vt = &DAT_00e033c8;
@@ -117,6 +129,7 @@ void C_0078ba60::FUN_0078ba60()
 }
 
 struct C_007a7c40 { void* vt; void* f4; void FUN_007a7c40(); };
+// Proposed name (inferred, medium confidence): NiTArray::~NiTArray
 void C_007a7c40::FUN_007a7c40()
 {
     vt = &DAT_00e1aa14;
@@ -124,6 +137,7 @@ void C_007a7c40::FUN_007a7c40()
 }
 
 struct C_008253f0 { void* vt; void* f4; void FUN_008253f0(); };
+// Proposed name (inferred, medium confidence): NiTArray::~NiTArray
 void C_008253f0::FUN_008253f0()
 {
     vt = &DAT_00e207c4;
@@ -131,6 +145,7 @@ void C_008253f0::FUN_008253f0()
 }
 
 struct C_008cdec0 { void* vt; void* f4; void FUN_008cdec0(); };
+// Proposed name (inferred, low confidence): NiTArray::~NiTArray
 void C_008cdec0::FUN_008cdec0()
 {
     vt = &DAT_00e30c8c;
@@ -138,6 +153,7 @@ void C_008cdec0::FUN_008cdec0()
 }
 
 struct C_00910360 { void* vt; void* f4; void FUN_00910360(); };
+// Proposed name (inferred, medium confidence): NiTLargeArray::~NiTLargeArray
 void C_00910360::FUN_00910360()
 {
     vt = &DAT_00e36038;
@@ -145,6 +161,7 @@ void C_00910360::FUN_00910360()
 }
 
 struct C_00945250 { void* vt; void* f4; void FUN_00945250(); };
+// Proposed name (inferred, low confidence): NiTLargeArray::~NiTLargeArray
 void C_00945250::FUN_00945250()
 {
     vt = &DAT_00e7a348;
@@ -152,6 +169,7 @@ void C_00945250::FUN_00945250()
 }
 
 struct C_00ab6ee0 { void* vt; void* f4; void FUN_00ab6ee0(); };
+// Proposed name (inferred, low confidence): NiTArray::~NiTArray
 void C_00ab6ee0::FUN_00ab6ee0()
 {
     vt = &DAT_00e8b65c;

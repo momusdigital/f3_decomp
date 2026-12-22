@@ -248,6 +248,7 @@ void FUN_00a5bfa0_shell::NiObjectNET_RemoveAllExtraData()
 extern int DAT_0109b23c;
 
 // @fnv 0x00a5c760
+// Proposed name (inferred, low confidence): NiTArray::~NiTArray
 void __fastcall FUN_00a5c760(void** pThis)
 {
     *pThis = &DAT_0109b23c;
@@ -256,6 +257,7 @@ void __fastcall FUN_00a5c760(void** pThis)
 
 extern char const* const g_011f3e6c_arg1;
 // @fnv 0x00a57290
+// Proposed name (inferred, low confidence): TileImage::GetRTTI
 char const* const* __cdecl FUN_00a57290()
 {
     return &g_011f3e6c_arg1;
@@ -317,6 +319,7 @@ struct NiObjectBase
     bool RegisterStreamables(NiStream*);
 };
 // @fnv 0x00a5c180
+// Proposed name (inferred, medium confidence): NiObjectNET::RegisterStreamables
 bool __fastcall FUN_00a5c180(void* thisp, int, NiStream* kStream)
 {
     char* self = reinterpret_cast<char*>(thisp);
@@ -573,6 +576,7 @@ struct VObj
 
 // Clones the object's name, extra data and time controller onto pkDest according to the cloning flags in kCloning.
 // @fnv 0x00a5c290
+// Proposed name (inferred, medium confidence): NiObjectNET::CopyMembers
 void FUN_00a5c290_shell::FUN_00a5c290(NiObjectNET* pkDest, CloningProcess* kCloning)
 {
     char* pcSuffixedName;
@@ -922,6 +926,7 @@ struct CountController : NiTimeController
 
 // Compares two NiObjectNET objects by checking name handle, geometry controller extra data, and time controller lists for equality.
 // @fnv 0x00a5c820
+// Proposed name (inferred, medium confidence): NiObjectNET::IsEqual
 bool NetEqual::FUN_00a5c820(NiObjectNET* other)
 {
     if (!IsSameAs(other))

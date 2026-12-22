@@ -27,6 +27,7 @@ struct CacheEntry
 CacheLookup* GetArrayHolder();
 
 // @fnv 0x00b61940
+// Proposed name (inferred, low confidence): TallGrassShaderProperty::FindCacheData
 bool FUN_00b61940(void* entry, const char* key)
 {
     const char* groupName = static_cast<CacheEntry*>(entry)->name;

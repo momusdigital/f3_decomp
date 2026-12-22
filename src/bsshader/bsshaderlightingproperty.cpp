@@ -726,6 +726,7 @@ struct _Vec4
 };
 
 // @fnv 0x00b6f540
+// Proposed name (inferred, medium confidence): BSShaderNoLightingProperty::CopyMembers
 void FUN_00b6f540_shell::CopyShaderLightingProperty(BSShaderLightingProperty* pDest, CloningProcess* arCloneData)
 {
     reinterpret_cast<_Helper_00ba8b10*>(this)->FUN_00ba8b10(reinterpret_cast<char*>(pDest),
@@ -1044,6 +1045,7 @@ struct Owner;
 typedef void(__thiscall* OwnerFn)(Owner*, void*);
 
 // @fnv 0x00b71800
+// Proposed name (inferred, low confidence): BSShaderLightingProperty::CreateClone
 NewObj* __fastcall FUN_00b71800(_Helper_00ba8b10* self, int unused, void* arg)
 {
     NewObj* o = new NewObj;
@@ -1103,6 +1105,7 @@ struct FUN_00bb95b0_entry
 extern FUN_00bb95b0_entry DAT_01201c80[];
 // Stores the four arguments into the first four fields of the DAT_01201c80 entry at index i.
 // @fnv 0x00bb95b0
+// Proposed name (inferred, low confidence): Lighting30Shader::SetLightColorConstant
 void __cdecl FUN_00bb95b0(int aiIndex, int aiValue0, int aiValue1, int aiValue2, int aiValue3)
 {
     FUN_00bb95b0_entry* p = &DAT_01201c80[aiIndex];

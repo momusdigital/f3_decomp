@@ -332,6 +332,7 @@ struct FUN_00e8eb10_cls
 
 // Releases the holder and ref-counted object, resets the vtable, decrements a global counter, and frees this if the low flag bit is set.
 // @fnv 0x00e8eb10
+// Proposed name (inferred, medium confidence): NiGPUProgramDesc::ScalarDeletingDestructor
 FUN_00e8eb10_cls* FUN_00e8eb10_cls::Destroy(unsigned char acFlags)
 {
     m_0c.ReleaseAll();

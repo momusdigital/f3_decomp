@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00900260
+// Proposed name (inferred, low confidence): bhkRigidBody::GetAabb
 namespace f3m_00900260 {
 namespace f3m_00900260 {
 struct Matrix;
@@ -991,6 +992,7 @@ WorldCtor* WorldCtor::FUN_00904ea0(WorldInfoCtor* info,int version) {
 }
 
 // @f3 0x00916540
+// Proposed name (inferred, medium confidence): hkpBoxShape::getCollisionSpheres
 namespace f3m_00916540 {
 namespace box916540 {
 // x87 (FPU build) four-float vector, 16-byte aligned.

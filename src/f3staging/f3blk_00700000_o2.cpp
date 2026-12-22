@@ -9590,6 +9590,7 @@ bool n7019e0::Actor::FUN_007019e0()
 }
 
 // @f3 0x0070c6d0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern char DAT_00e12a7c;
 namespace f3m_0070c6d0 {
 extern void (__stdcall *DAT_00e12a84)(void*);
@@ -22707,6 +22708,7 @@ void ActorTarget703F10::FUN_00703f10(N703F10::TargetActor* target, float amount)
 }
 
 // @f3 0x00707d30
+// Proposed name (inferred, low confidence): Actor::Stagger
 namespace f3m_00707d30 {
 struct F7Object; struct F7Item; struct F7Controller; struct F7Actor;
 struct F7Action {void FUN_00799590(bool);};
@@ -69472,6 +69474,7 @@ void Actor_704fd0::Actor_UpdateMovement(float afDelta, int aiUnused)
 }   // namespace f3m_00704fd0
 
 // @f3 0x00711660
+// Proposed name (inferred, medium confidence): bhkFilteredCdBodyCollector::bhkFilteredCdBodyCollector
 extern int DAT_00e13150;
 namespace f3m_00711660 {
 namespace f3m_00711660 {

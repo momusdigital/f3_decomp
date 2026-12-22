@@ -5,6 +5,7 @@
 
 // Writes 3 and 0x18 into out[1] and out[0] when flag is set, otherwise writes 0 into both.
 // @fnv 0x00e3b520
+// Proposed name (inferred, medium confidence): hkpBallAndSocketConstraintData::getRuntimeInfo
 void __stdcall FUN_00e3b520(char flag, int* out)
 {
     if (flag)
@@ -25,6 +26,7 @@ struct FUN_00e3b500_cls : public hkpRotationalConstraintData
     void __thiscall FUN_00e3b500(int arg);
 };
 // @fnv 0x00e3b500
+// Proposed name (inferred, medium confidence): hkpRotationalConstraintData::getConstraintInfo
 void __thiscall FUN_00e3b500_cls::FUN_00e3b500(int arg)
 {
     FUN_00d21a60(&m_kBridgeAtoms, m_kBridgeAtoms.getSizeOfAllAtoms(), arg);

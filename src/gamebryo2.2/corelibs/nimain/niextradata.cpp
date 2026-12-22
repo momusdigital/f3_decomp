@@ -114,6 +114,7 @@ struct FUN_00a5d450_holder
     void __thiscall CreateVertexBufferSet(NiBinaryExtraData*, CloningProcess*);
 };
 // @fnv 0x00a7b330
+// Proposed name (inferred, medium confidence): NiExtraData::CopyMembers
 void FUN_00a7b330_shell::FUN_00a7b330(NiBinaryExtraData* pkDest, CloningProcess* kCloning)
 {
     ((FUN_00a5d450_holder*)this)->CreateVertexBufferSet(pkDest, kCloning);
@@ -143,6 +144,7 @@ inline void* __cdecl operator new(unsigned int, void* p)
 }
 // Allocates a 12-byte NiExtraData, constructs it, sets its vtable and copies a stored int into offset 8, returning the object or null.
 // @fnv 0x00a7b380
+// Proposed name (inferred, medium confidence): NiExtraData::CreateObject
 NiExtraData* FUN_00a7b380()
 {
     NiExtraData* p = (NiExtraData*)BSFadeNode::operator new(12);

@@ -1,5 +1,6 @@
 #include "f3_common.h"
 // src/havok/common/base/memory/router/hkmemoryrouter.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/memory/router/hkmemoryrouter.cpp)
+// Compiler-made start-up code in this file: 1 clean-up of a static object.
 
 // If p is non-null, clears the field at p-0x10 and calls heap->Free on the block at p minus the offset stored at p-8, with size from p-0xc plus 0x10.
 // @f3 0x008f7010

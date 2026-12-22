@@ -633,6 +633,7 @@ __forceinline float fTargetUpperBound(float a, float b)
 
 // Recurses over arr's edges linked to the node, then for a non-static node limits its inertia diagonal entries and returns a clamped value; static nodes return 0.
 // @f3 0x009764b0
+// Proposed name (inferred, medium confidence): hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 void __cdecl FUN_00901f10(void* p, int size);
@@ -841,6 +842,7 @@ static __forceinline void S_SetZero(S_00ced310_M* m)
 
 // Stores the maximum of the three diagonal components of m into all three diagonal slots, zeroing the rest.
 // @f3 0x00972c90
+// Proposed name (inferred, low confidence): hkpInertiaTensorComputer::setMaxDiagonalInertia
 struct __declspec(align(16)) Zero553 {
     float x,y,z,w;
     __forceinline void Clear(){x=y=z=w=0.0f;}
@@ -1858,6 +1860,7 @@ static inline float maximum(float a, float b)
 }
 // Computes volume, mass, center of mass, and inertia tensor for a Geometry, falling back to an axis-aligned box when the integrated volume is non-positive.
 // @f3 0x00973140
+// Proposed name (inferred, medium confidence): hkpInertiaTensorComputer::computeGeometryVolumeMassProperties
 static __forceinline float NativeMaximum(float a, float b)
 {
     return b > a ? b : a;

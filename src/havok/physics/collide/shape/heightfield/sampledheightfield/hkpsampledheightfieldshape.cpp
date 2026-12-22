@@ -44,6 +44,7 @@ public:
 
 // Runs FUN_00d24b50 on object with a collector built from info and returns whether the collector recorded a hit.
 // @fnv 0x00d26080
+// Proposed name (inferred, medium confidence): hkpSampledHeightFieldShape::castRay
 hkBoolD260 __thiscall hkShapeD260::FUN_00d26080(void* object, hkInfoD260* info) {
     hkCollectorD260 collector(info);
     this->FUN_00d24b50(object, 0, hkBoolD260(false), 0.0f, &collector);

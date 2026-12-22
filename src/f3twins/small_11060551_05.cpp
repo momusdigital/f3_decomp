@@ -9,6 +9,7 @@ void __fastcall FUN_00be56b0(void*);
 void __fastcall FUN_00be6e10(void*);
 
 struct C_007f7cb0 { void* FUN_007f7cb0(unsigned char); };
+// Proposed name (inferred, low confidence): CAsyncReader::ScalarDeletingDestructor
 void* C_007f7cb0::FUN_007f7cb0(unsigned char f)
 {
     FUN_007f7a10(this);
@@ -100,6 +101,7 @@ void* C_008caa20::FUN_008caa20(unsigned char f)
 }
 
 struct C_009455a0 { void* FUN_009455a0(unsigned char f); };
+// Proposed name (inferred, medium confidence): bhkExtraData::ScalarDeletingDestructor
 void* C_009455a0::FUN_009455a0(unsigned char f)
 {
     FUN_009454b0(this);
@@ -151,6 +153,7 @@ void* C_00adf920::FUN_00adf920(unsigned char f)
 }
 
 struct C_00b46a00 { void* FUN_00b46a00(unsigned char); };
+// Proposed name (inferred, low confidence): BSRefractionFirePeriodController::ScalarDeletingDestructor
 void* C_00b46a00::FUN_00b46a00(unsigned char f)
 {
     FUN_008b00f0(this);

@@ -49,6 +49,7 @@ class NiPSysMeshUpdateModifier : public NiPSysModifier
 };
 // Calls the base modifier's ProcessClone, then clones each non-null mesh in m_ppkMeshes up to m_usNumMeshes.
 // @fnv 0x00c20f30
+// Proposed name (inferred, medium confidence): NiPSysMeshUpdateModifier::ProcessClone
 void NiPSysMeshUpdateModifier::FUN_00c20f30(class CloningProcess& kCloning)
 {
     NiPSysModifier::ProcessClone(kCloning);

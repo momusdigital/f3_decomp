@@ -3722,6 +3722,7 @@ TileValue* __thiscall MenuView::FUN_0063f670(unsigned int a, unsigned int b)
 }   // namespace f3m_0063f670
 
 // @f3 0x00629d40
+// Proposed name (inferred, low confidence): InventoryList::IsApparel
 namespace f3m_00629d40 {
 struct FUN_00629d40_Object {
     int unk00;
@@ -3990,6 +3991,7 @@ void n63e330::Obj::FUN_0063e330(unsigned int index, int value)
 }   // namespace f3m_0063e330
 
 // @f3 0x0062ef70
+// Proposed name (inferred, medium confidence): ListBox::ListBox
 namespace n62ef70 {
 struct Heap { void* FUN_0086b930(unsigned int size); };
 extern Heap DAT_01090a78;
@@ -5009,6 +5011,7 @@ int Countee0::FUN_00629ee0() { int result=0; for(CountNodeee0* node=Head();node;
 }   // namespace f3m_00629ee0
 
 // @f3 0x0062fa20
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_0062fa20 {
 struct Arrayfa20; extern int DAT_00e04808; extern void (__thiscall* DAT_00e04810)(Arrayfa20*,void*); struct Arrayfa20 { void* table; void* data; unsigned size; unsigned capacity; void FUN_0062fa20(); };
 void Arrayfa20::FUN_0062fa20() { table=&DAT_00e04808; if(data) { DAT_00e04810(this,data); data=0; capacity=0; size=0; } }
@@ -5273,6 +5276,7 @@ void Owner635100::FUN_00635100() { N635100::Tile* tile=N635100::Tile_GetMenuByCl
 }   // namespace f3m_00635100
 
 // @f3 0x00621640
+// Proposed name (inferred, low confidence): SystemColorManager::GetColorByID
 namespace f3m_00621640 {
 struct Target621640;
 struct Table621640 { void* unk00; int (__thiscall* query)(Target621640*); };
@@ -5481,6 +5485,7 @@ int __stdcall FUN_0063f720(unsigned short value,char* out){*(unsigned short*)out
 }   // namespace f3m_0063f720
 
 // @f3 0x00634820
+// Proposed name (inferred, medium confidence): BarterMenu::DoIdle
 namespace Clear6348 {
 extern unsigned char DAT_01075e88;
 struct Target {void BarterMenu_UpdateLists(int);};
@@ -5552,6 +5557,7 @@ bool Owner::FUN_00635880(int code,int) {
 }   // namespace f3m_00635880
 
 // @f3 0x00631df0
+// Proposed name (inferred, low confidence): BarterMenu::HasAllTiles
 namespace f3m_00631df0 {
 namespace SlotsReadyA {
 struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;void* slots[17];bool FUN_00631df0();};
@@ -6390,6 +6396,7 @@ void Owner::FUN_006254b0(){
 }
 
 // @f3 0x0062fa50
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_0062fa50 {
 extern "C" void (__stdcall *g_FUN_00E04824)(int);
 
@@ -6529,6 +6536,7 @@ void Owner630c90::FUN_00630c90(unsigned int a1, int a2)
 }   // namespace f3m_00630c90
 
 // @f3 0x0062ddd0
+// Proposed name (inferred, medium confidence): TextEditMenu::AttachTileByID
 namespace f3m_0062ddd0 {
 
 struct Cls62ddd0
@@ -6688,6 +6696,7 @@ FUN_0063d7e0::FUN_0063d7e0() {
 }
 
 // @f3 0x0063d080
+// Proposed name (inferred, low confidence): DialogMenu::HasAllTiles
 namespace f3m_0063d080 {
 namespace Complete63d0 {
 struct Owner {
@@ -7518,6 +7527,7 @@ void __cdecl FUN_00635e90(){
 }
 
 // @f3 0x00624270
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_00624270 {
 namespace SmallBufferCleanup {
 struct Owner;extern int DAT_00e038ac;extern void (__thiscall *DAT_00e038b4)(Owner*,void*);
@@ -8410,6 +8420,7 @@ void Mnu63::FUN_00630880()
 }   // namespace f3m_00630880
 
 // @f3 0x00621070
+// Proposed name (inferred, low confidence): EditableTextField::SetEditing
 #include <string.h>
 namespace f3m_00621070 {
 
@@ -8676,6 +8687,7 @@ void Menu639680::FUN_00639680()
 }   // namespace f3m_00639680
 
 // @f3 0x00635630
+// Proposed name (inferred, low confidence): CharGenMenu::HasAllTiles
 namespace f3m_00635630 {
 struct X3563 {
     unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;
@@ -10701,6 +10713,7 @@ Item260* List260::FUN_006215d0(unsigned int key){Node260*node=head;while(node){I
 }   // namespace f3m_006215d0
 
 // @f3 0x0063f510
+// Proposed name (inferred, low confidence): InterfaceManager::GetCursorScreenX
 namespace f3m_0063f510 {
 namespace N63F510 {
 struct Obj63f { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; float offset;
@@ -11486,6 +11499,7 @@ FUN_0062dc00::~FUN_0062dc00() {
 }   // namespace f3m_0062dc00
 
 // @f3 0x0062dd40
+// Proposed name (inferred, medium confidence): TextEditMenu::~TextEditMenu
 namespace f3m_0062dd40 {
 namespace f3_0624 {
 struct FUN_00625590 {
@@ -14331,12 +14345,14 @@ StatList::StatList() {
 }
 
 // @f3 0x00625550
+// Proposed name (inferred, medium confidence): EditableTextField::EditableTextField
 namespace f3m_00625550 {
 struct Init625550 { unsigned unk00; unsigned short unk04,unk06; unsigned unk08; unsigned short unk0c,unk0e; unsigned unk10; int unk14; unsigned unk18,unk1c; unsigned char unk20,unk21; Init625550(); };
 Init625550::Init625550() { unk00=0; unk04=0; unk06=0; unk08=0; unk0c=0; unk0e=0; unk21=0; unk10=0; unk20=0; unk14=-1; unk1c=0; unk18=1; }
 }   // namespace f3m_00625550
 
 // @f3 0x006376f0
+// Proposed name (inferred, low confidence): AnimatingText::AnimatingText
 extern const char DAT_00db3438[];
 namespace f3m_006376f0 {
 namespace EntryCtorA {
@@ -14630,6 +14646,7 @@ QTutMenu::QTutMenu() {
 }   // namespace f3m_0062cc60
 
 // @f3 0x00635c80
+// Proposed name (inferred, low confidence): ListBox<enum ActorValue::Index>::SetSelected
 namespace f3m_00635c80 {
 namespace task1265 {
 int __cdecl FUN_00becd70(const char*,int);
@@ -14771,6 +14788,7 @@ FUN_0062cd20::~FUN_0062cd20() { DAT_01076dc4=0; }
 }
 
 // @f3 0x0062afd0
+// Proposed name (inferred, low confidence): NiTPointerList<BSStringT<char> >::DeleteItem
 namespace f3m_0062afd0 {
 namespace Release62af {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
 struct String {void* memory;unsigned short count;unsigned short capacity;~String(){if(memory)DAT_01090a78.FUN_0086ba60(memory);memory=0;capacity=0;count=0;}};
@@ -15617,6 +15635,7 @@ return 0;
 }
 
 // @f3 0x00630120
+// Proposed name (inferred, low confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_00630120 {
 extern int DAT_00e04808;
 typedef void (__thiscall *FreeFn)(void* self, void* arg);
@@ -16355,6 +16374,7 @@ void __stdcall FUN_00623bd0(int value)
 }
 
 // @f3 0x0062dca0
+// Proposed name (inferred, medium confidence): TextEditMenu::TextEditMenu
 #include <string.h>
 namespace Ctordca0 {
 struct Heap { void FUN_0086ba60(void*); };
@@ -19323,6 +19343,7 @@ void BookMenu634::FUN_00634f90(int a1, int a2)
 }
 
 // @f3 0x00624de0
+// Proposed name (inferred, medium confidence): InterfaceManager::PickTile
 #include <algorithm>
 #include <math.h>
 namespace n624de0 {
@@ -23713,6 +23734,7 @@ SPECIALBookMenu::SPECIALBookMenu()
 }
 
 // @f3 0x00625640
+// Proposed name (inferred, medium confidence): EditableTextField::HandleKey
 #include <string.h>
 #include <float.h>
 
@@ -32894,6 +32916,7 @@ bool FUN_00639f10(int packetAddress)
 }
 
 // @f3 0x00621760
+// Proposed name (inferred, medium confidence): InterfaceManager::UpdateControllerState
 namespace Controller621760 {
 extern const char DAT_00e038a0[];
 extern const char DAT_00e03898[];

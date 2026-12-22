@@ -250,6 +250,7 @@ bool __cdecl Script_SetActionFlag(void* arg1, Source* source, void* arg3)
 }   // namespace f3m_00518df0
 
 // @f3 0x00501730
+// Proposed name (inferred, medium confidence): TESWorldSpace::InitItem
 class TESForm { public:
 virtual void v0();
 virtual void v1();
@@ -964,6 +965,7 @@ void* WorldSpace1338::FUN_00501c90(){WorldSpace1338* node=this;while(node->Paren
 }   // namespace f3m_00501c90
 
 // @f3 0x00501cc0
+// Proposed name (inferred, low confidence): TESWorldSpace::GetTerrainManager
 namespace f3m_00501cc0 {
 struct WorldSpace1339{unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;unsigned int unk30;unsigned int unk34;unsigned int unk38;void* value3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned char flags4C;unsigned char unk4D;unsigned char parentFlags4E;unsigned char unk4F;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;unsigned int unk60;unsigned int unk64;unsigned int unk68;unsigned int unk6C;WorldSpace1339* parent70;unsigned int unk74,unk78,unk7C;float origin80,origin84;bool HasParentFlag(unsigned int type){if(type<=5){unsigned char bit=(unsigned char)(1 << type);return (parentFlags4E&bit)!=0;}return true;}WorldSpace1339* Parent(unsigned int type){WorldSpace1339* parent=parent70;if(parent && !HasParentFlag(type))parent=0;return parent;}WorldSpace1339* OtherParent(unsigned int type){WorldSpace1339* parent=parent70;if(parent && !((*reinterpret_cast<const unsigned short*>(&parentFlags4E)) & (unsigned char)(1 << type)))parent=0;return parent;}void* FUN_00501cc0();};
 void* WorldSpace1339::FUN_00501cc0(){WorldSpace1339* node=this;while(node->Parent(1)){if(!node->parent70)break;node=node->OtherParent(1);}return node->value3C;}
@@ -1151,6 +1153,7 @@ struct Component1376{unsigned int unk00,unk04;void FUN_005ae160();};struct Node1
 }   // namespace f3m_005063d0
 
 // @f3 0x0051e120
+// Proposed name (inferred, low confidence): TileRect::GetType
 namespace f3m_0051e120 {
 int __cdecl FUN_0051e120(){return 901;}
 }   // namespace f3m_0051e120
@@ -1668,6 +1671,7 @@ void Camera1408::FUN_005064a0(){FUN_004547d0();component18.FUN_005addd0();FormPa
 }   // namespace f3m_005064a0
 
 // @f3 0x0051e270
+// Proposed name (inferred, low confidence): StoreMessageMenuResult
 extern unsigned char DAT_00f50b78;
 namespace f3m_0051e270 {
 extern unsigned char __cdecl FUN_00619750();
@@ -2132,6 +2136,7 @@ bool __cdecl Script_GetPCIsSexConditionFunction(void* unused,void* first,void* s
 }   // namespace f3m_005105f0
 
 // @f3 0x0051f4e0
+// Proposed name (inferred, low confidence): Script::ToggleCollisionGeometryFunction
 namespace Command1445
 {
     struct Manager { void FUN_004338f0(); };
@@ -2516,6 +2521,7 @@ struct Fields508 { int unk30; int unk34; int unk38; int unk3C; int unk40; int un
 }   // namespace f3m_00508fc0
 
 // @f3 0x0051dfe0
+// Proposed name (inferred, low confidence): TESRace::GetBodyTextures
 namespace f3m_0051dfe0 {
 struct Owner1496
 {
@@ -3745,6 +3751,7 @@ void Object50d470::FUN_0050d470(unsigned int n) {
 }   // namespace f3m_0050d470
 
 // @f3 0x005074f0
+// Proposed name (inferred, low confidence): BGSCameraPathManager::InitPaths
 namespace f3m_005074f0 {
 namespace match5074f0 {
 struct Item5074f0;
@@ -3813,6 +3820,7 @@ void Owner5098::FUN_00509840(void* input){Owner5098* source=FUN_00c0050a(input,0
 }   // namespace f3m_00509840
 
 // @f3 0x00509bc0
+// Proposed name (inferred, low confidence): BSMapBase::~BSMapBase
 extern void* DAT_00dd1338;
 namespace f3m_00509bc0 {
 namespace match509bc0 {
@@ -4259,6 +4267,7 @@ bool FUN_00515720(Object515720* object,void* a,void* b,double* result) {
 }   // namespace f3m_00515720
 
 // @f3 0x0050a840
+// Proposed name (inferred, low confidence): BGSListForm::ContainsItem
 namespace f3m_0050a840 {
 struct NodeA840 { void* item; NodeA840* next; int Find(void* value) { int index=0; NodeA840* node=this; while(node) { if(!node->next && !node->item) return index; if(node->item==value) return index; node=node->next; ++index; } return -1; } };
 struct OwnerA840 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; NodeA840 head; int FUN_0050a840(void*); };
@@ -5041,6 +5050,7 @@ bool __cdecl Script_ToggleGodModeFunction() { PlayerCharacter_SetGodMode(!FUN_00
 }   // namespace f3m_0051edc0
 
 // @f3 0x005076b0
+// Proposed name (inferred, low confidence): CAMERA_SHOT_DATA::Endian
 #include <intrin.h>
 namespace f3m_005076b0 {
 __forceinline void Swap5076(unsigned* value){*value=_byteswap_ulong(*value);}
@@ -5147,6 +5157,7 @@ FUN_0050cfe0::~FUN_0050cfe0() {
 }   // namespace f3m_0050cfe0
 
 // @f3 0x0051dfb0
+// Proposed name (inferred, low confidence): IsTagSkill
 namespace f3m_0051dfb0 {
 class FUN_0051dfb0_class {
 public:
@@ -5543,6 +5554,7 @@ void Owner50BA::FUN_0050ba80(){FUN_004547d0();member.FUN_0045a860();FUN_00454860
 }   // namespace f3m_0050ba80
 
 // @f3 0x00508ed0
+// Proposed name (inferred, low confidence): IMPACT_DATA_DATA::Endian
 #include <intrin.h>
 namespace f3m_00508ed0 {
 __forceinline void Swap508e(unsigned* value){*value=_byteswap_ulong(*value);}
@@ -7313,6 +7325,7 @@ bool Owner::FUN_005169f0(unsigned id){if(owner){for(Node* node=owner->Head();nod
 }   // namespace f3m_005169f0
 
 // @f3 0x0051e190
+// Proposed name (inferred, low confidence): Script::ShowRestartMessageFunction
 namespace match51e190 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,char*);
 void FUN_0076d7e0();void FUN_0076d7f0();
@@ -8340,6 +8353,7 @@ namespace N508D {extern int DAT_00dd0d5c;struct FUN_00456190 {void* vtable;unsig
 }   // namespace f3m_00508d20
 
 // @f3 0x0051df00
+// Proposed name (inferred, low confidence): BSFaceGenKeyframeMultiple::GetValue
 namespace f3m_0051df00 {
 struct ScalarValues {unsigned unk00,unk04,unk08;float* data;unsigned count;double FUN_0051df00(unsigned);};
 double ScalarValues::FUN_0051df00(unsigned index) {return index<count?data[index]:0.0f;}
@@ -9244,6 +9258,7 @@ bool __cdecl FUN_0051f480()
 }   // namespace f3m_0051f480
 
 // @f3 0x0050adc0
+// Proposed name (inferred, medium confidence): BGSMenuIcon::~BGSMenuIcon
 namespace f3m_0050adc0 {
 // FNV 24280: real multiple-inheritance destructor, adjusted for FO3 layout.
 namespace task0307 {
@@ -10334,6 +10349,7 @@ bool __cdecl FUN_0051f140()
 }
 
 // @f3 0x00506000
+// Proposed name (inferred, medium confidence): BGSAcousticSpace::InitItem
 namespace f3m_00506000 {
 class TESSound:public TESForm{};
 class TESRegion:public TESForm{};
@@ -10993,6 +11009,7 @@ char __cdecl Script_GetIsSnowingConditionFunction(int a1, int a2, int a3, double
 }
 
 // @f3 0x00504c40
+// Proposed name (inferred, medium confidence): NiTPointerMap::NiTPointerMap
 namespace f3m_00504c40 {
 extern char DAT_00dcfca8,DAT_00dd01c8;void* __cdecl FUN_0089e810(unsigned int);void* __cdecl FUN_00c00610(void*,int,unsigned int);struct MapBase1364{void* vtable;unsigned int buckets04;void** table08;unsigned int items0C;MapBase1364(unsigned int count){buckets04=count;vtable=&DAT_00dcfca8;items0C=0;table08=(void**)FUN_0089e810(count*4);FUN_00c00610(table08,0,buckets04*4);}};struct Map1364:MapBase1364{Map1364(unsigned int);};Map1364::Map1364(unsigned int count):MapBase1364(count){vtable=&DAT_00dd01c8;}
 }   // namespace f3m_00504c40
@@ -12888,6 +12905,7 @@ return true;
 }   // namespace f3m_005102b0
 
 // @f3 0x00516560
+// Proposed name (inferred, low confidence): ScriptLocals::ScriptLocals
 namespace f3m_00516560 {
 struct Record1473
 {
@@ -16290,6 +16308,7 @@ bool FUN_00515110(Actor5151* actor,void* form,int unused,double* result){if(!for
 }   // namespace f3m_00515110
 
 // @f3 0x00515410
+// Proposed name (inferred, medium confidence): Script::GetFriendHitConditionFunction
 namespace f3m_00515410 {
 struct Part5154 {int FUN_0040dd50();};struct Actor5154;typedef bool (__thiscall *Active5154)(Actor5154*);struct Table5154 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; Active5154 unk100;};struct Actor5154 {Table5154* unk00;int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; Part5154 unk40;};struct Name5154 {int unk00;const char* unk04;};extern int DAT_00f46134,DAT_00f46078;extern Name5154* __cdecl FUN_00c0050a(void*,int,void*,void*,int);namespace Player5154 {extern void* DAT_0107a104;}extern char DAT_00db3438[],DAT_00dd35a4[];extern __declspec(thread) bool DAT_0117c250;extern void __cdecl FUN_006195d0(const char*,...);__forceinline const char* NameOf5154(void* input){Name5154* name=FUN_00c0050a(input,0,&DAT_00f46078,&DAT_00f46134,0);if(name){const char* text=name->unk04;if(!text)text=DAT_00db3438;return text;}return DAT_00db3438;}
 bool FUN_00515410(Actor5154* actor,int a,int b,double* result){*result=0.0;if(actor&&actor->unk00->unk100(actor)){*result=actor->unk40.FUN_0040dd50();if(DAT_0117c250){const char* actorName=NameOf5154(actor);const char* playerName=NameOf5154(Player5154::DAT_0107a104);FUN_006195d0(DAT_00dd35a4,playerName,actorName,*result);}}return true;}
@@ -23593,6 +23612,7 @@ bool __cdecl Script_GetLockLevelConditionFunction(Ref5050* ref, void* arg1, void
 }
 
 // @f3 0x00508d90
+// Proposed name (inferred, medium confidence): BGSDefaultObjectManager::ScalarDeletingDestructor
 // Scalar deleting destructor of a class deriving from an unnamed base.
 // Body: install own vftable, call base dtor, then free via the component heap.
 
@@ -24866,6 +24886,7 @@ bool __cdecl Script_GetGhostConditionFunction(FUN_00512500_Ref* thisObj, void* a
 }   // namespace f3m_00512500
 
 // @f3 0x0050b680
+// Proposed name (inferred, low confidence): MESSAGEBOX_BUTTON::~MESSAGEBOX_BUTTON
 namespace f3m_0050b680 {
 namespace Heap50b6{struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
 struct Text50b6{char*text;unsigned short length,capacity;~Text50b6(){if(text)Heap50b6::DAT_01090a78.FUN_0086ba60(text);text=0;capacity=0;length=0;}};
@@ -28544,6 +28565,7 @@ bool Script_SameFactionConditionFunction(Actor5144* first,Actor5144* second,int 
 }   // namespace f3m_00514490
 
 // @f3 0x0050c010
+// Proposed name (inferred, medium confidence): BGSMusicType::BGSMusicType
 extern void* DAT_00dd18e4;extern void* DAT_00dd18fc;extern void* DAT_00dd1914;
 namespace f3m_0050c010 {
 namespace match50c010 {
@@ -37111,6 +37133,7 @@ bool __cdecl Script_GetCurrentAIPackageConditionFunction(Form* thisObj, void* ar
 }
 
 // @f3 0x0050c4b0
+// Proposed name (inferred, low confidence): BGSRadiationStage::GetStageForLevel
 struct Item50c4b0 {
     int unk00;
     int unk04;
@@ -43555,6 +43578,7 @@ void Owner_508c90::BGSDefaultObjectManager_InitItem()
 }
 
 // @f3 0x00506220
+// Proposed name (inferred, medium confidence): BGSAcousticSpace::Save
 namespace f3m_00506220 {
 
 namespace f3m_00506220 {

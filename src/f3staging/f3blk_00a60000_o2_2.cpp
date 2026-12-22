@@ -288,6 +288,7 @@ void Cls_00a6b600::FUN_00a6b600(Obj_00a6b600* a1)
 
 
 // @f3 0x00a710b0
+// Proposed name (inferred, low confidence): hkpRotationalConstraintData::setInBodySpace
 namespace f3m_00a710b0 {
 struct Tail { void __thiscall hkRotation_set(int); };
 struct Object {
@@ -741,6 +742,7 @@ void FUN_00a61800_Class::FUN_00a61800(IntArr* arr) {
 }   // namespace f3m_00a61800
 
 // @f3 0x00a705e0
+// Proposed name (inferred, medium confidence): hkpPairwiseCollisionFilter::isCollisionEnabled
 namespace f3m_00a705e0 {
 struct Ref_a705e0 { int unk00,unk04,unk08,unk0C; signed char unk10; };
 struct Pair_a705e0 { unsigned int first,second; };
@@ -776,6 +778,7 @@ found:
 }   // namespace f3m_00a705e0
 
 // @f3 0x00a72710
+// Proposed name (inferred, low confidence): hkpSimpleMeshShape::computeWeldingInfo
 namespace f3m_00a72710 {
 struct EntryA727 { int unk00,unk04,unk08; unsigned short value; unsigned short unk0e; };
 unsigned short __cdecl FUN_00a560b0(int index, int value, bool enabled);
@@ -1514,6 +1517,7 @@ void FUN_00a6c100_cls::FUN_00a6c100(VecArr* out)
 }   // namespace f3m_00a6c100
 
 // @f3 0x00a74650
+// Proposed name (inferred, low confidence): hkpPointToPathConstraintData::setInBodySpace
 namespace f3m_00a74650 {
 namespace S00a74650_hk
 {
@@ -2030,6 +2034,7 @@ void hkDisplayCone::FUN_00a6bb60(hkArray<hkVector4>& conePoints)
 }   // namespace f3m_00a6bb60
 
 // @f3 0x00a72770
+// Proposed name (inferred, medium confidence): hkpSimpleMeshShape::getAabbImpl
 namespace f3m_00a72770 {
 
 
@@ -2337,6 +2342,7 @@ void Box::FUN_00a67e10(VecArray& lines)
 }   // namespace f3m_00a67e10
 
 // @f3 0x00a75dd0
+// Proposed name (inferred, medium confidence): hkpLinearParametricCurve::getBinormal
 #include <math.h>
 extern float DAT_010f3380;
 extern float DAT_010f3384;
@@ -2834,6 +2840,7 @@ float CurveQ::FUN_00a75380(float t, const VecQ& nearPoint, VecQ& pointOnCurve)
 }   // namespace f3m_00a75380
 
 // @f3 0x00a7da50
+// Proposed name (inferred, medium confidence): hkSimpleConstraintUtil_Collide
 #include <math.h>
 namespace f3m_00a7da50 {
 
@@ -3197,6 +3204,7 @@ void Owner::FUN_00a7e0c0(const Vector& direction, Result& result)
 }   // namespace f3m_00a7e0c0
 
 // @f3 0x00a7d5c0
+// Proposed name (inferred, low confidence): hkSimpleConstraintUtil_applyImpulse
 namespace f3m_00a7d5c0 {
 // 0x00a7d5c0 (644 B): applies an impulse to two bodies. The impulse rotated by the base matrix changes both
 // linear velocities (scaled by each inverse mass); each inverse inertia matrix times the impulse changes the
@@ -3410,6 +3418,7 @@ void hkpLinearParametricCurve::FUN_00a75860(hkReal t, hkVector4& tangent)
 }   // namespace f3m_00a75860
 
 // @f3 0x00a72450
+// Proposed name (inferred, low confidence): hkpPointToPlaneConstraintData::setInWorldSpace
 #include <math.h>
 namespace f3m_00a72450 {
 // Real flags /MT /O2 /GS /EHsc /Gy (listed /Od). 12 diff lines: inlined cross-product products load the other memory operand first (same pattern as 0x924ca0/0x924760).
@@ -3481,6 +3490,7 @@ void PlaneA724::FUN_00a72450(const TransformA724& a,const TransformA724& b,const
 }   // namespace f3m_00a72450
 
 // @f3 0x00a72c90
+// Proposed name (inferred, medium confidence): hkpMultiRayShape::hkpMultiRayShape
 #include <math.h>
 namespace f3m_00a72c90 {
 // 0x00a72c90: hkpMultiRayShape::hkpMultiRayShape(const Ray* rays, int nRays, hkReal rayPenetrationDistance) of
@@ -3704,6 +3714,7 @@ hkpMultiRayShape::hkpMultiRayShape(const Ray* rays, int nRays, hkReal rayPenetra
 }   // namespace f3m_00a72c90
 
 // @f3 0x00a74910
+// Proposed name (inferred, medium confidence): hkpPointToPathConstraintData::setInWorldSpace
 namespace f3m_00a74910 {
 // 0x00a74910: hkpPointToPathConstraintData::setInWorldSpace(const hkTransform& slidingBodyTransform,
 // const hkTransform& referenceBodyTransform, const hkVector4& pivotWs, hkpParametricCurve* path,
@@ -5149,6 +5160,7 @@ void Solver::hkpStiffSpringChainData_buildJacobian(const Input& input, Output& o
 }   // namespace f3m_00a70cc0
 
 // @f3 0x00a74b00
+// Proposed name (inferred, medium confidence): hkpPointToPathConstraintData::buildJacobian
 #include <math.h>
 namespace f3m_00a74b00 {
 
@@ -6434,6 +6446,7 @@ void __cdecl FUN_00a798b0(S00a798b0_P1* p1, S00a798b0_Obj* obj, S00a798b0_P3* p3
 }   // namespace f3m_00a798b0
 
 // @f3 0x00a72170
+// Proposed name (inferred, low confidence): hkpPointToPlaneConstraintData::setInBodySpace
 #include <math.h>
 namespace f3m_00a72170 {
 

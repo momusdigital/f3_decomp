@@ -92,6 +92,7 @@ struct S_00da7070 : S_00da7070_Collector
 };
 // Creates a flipped contact point by negating the separating normal, swapping bodies, and projecting the position, then adds it to the child collector.
 // @f3 0x00a2d3b0
+// Proposed name (inferred, medium confidence): hkpSymmetricAgentFlipCollector::addCdPoint
 struct FlipMath396 {
     S_00da7070_Vec4 position;
     S_00da7070_Vec4 normal;

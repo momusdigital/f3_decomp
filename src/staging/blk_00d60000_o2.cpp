@@ -258,6 +258,7 @@ extern "C" D68910MemoryRouter& __cdecl FUN_00c85750();
 extern char DAT_0126905c;
 
 // @fnv 0x00d6ade0
+// Proposed name (inferred, low confidence): getVtablehkpConvexVerticesShape
 void* __cdecl FUN_00d6ade0()
 {
     return &DAT_0126905c;
@@ -277,6 +278,7 @@ void __cdecl FUN_00d6adf0(S_00d6adf0_Obj* obj)
 extern int DAT_0126908c;
 
 // @fnv 0x00d6ae00
+// Proposed name (inferred, low confidence): getVtablehkpSingleShapeContainer
 int* __cdecl FUN_00d6ae00()
 {
     return &DAT_0126908c;
@@ -398,6 +400,7 @@ struct FUN_00d76f90_cls
 };
 
 // @fnv 0x00d76f90
+// Only jumps to 0x00981720.
 void FUN_00d76f90_cls::FUN_00d76f90()
 {
     m_08->Tail();
@@ -563,6 +566,7 @@ struct FUN_00d60600_class
 };
 
 // @fnv 0x00d60b20
+// Proposed name (inferred, low confidence): hkOArchive::writeArrayDouble64
 void __thiscall FUN_00d60600_class::FUN_00d60b20(int a, int aiValue)
 {
     hkOArchive_writeArrayGeneric(a, 8, aiValue);
@@ -616,6 +620,7 @@ struct FUN_00d61640_cls
 
 // Searches m_data backwards from endIndex-1 down to startIndex for character c and returns its index, or -1 if not found.
 // @fnv 0x00d61640
+// Proposed name (inferred, medium confidence): hkStringBuf::lastIndexOf
 int FUN_00d61640_cls::FindLastCharInRange(char c, int startIndex, int endIndex)
 {
     if (endIndex > m_fRestLength - 1)
@@ -1239,6 +1244,7 @@ void __cdecl InitWorldMemory()
 
 extern int DAT_01268fc8;
 // @fnv 0x00d63420
+// Proposed name (inferred, medium confidence): FORenderedTerminal::GetParentNodeToRender
 int __cdecl FUN_00d63420()
 {
     return DAT_01268fc8;
@@ -1699,6 +1705,7 @@ struct FnvCpu_FUN_00d76d80_CpuOwner
     void FUN_00d76d80();
 };
 // @fnv 0x00d76d80
+// Only jumps to 0x009819f0.
 void FnvCpu_FUN_00d76d80_CpuOwner::FUN_00d76d80()
 {
     target->FUN_00d81340();
@@ -2441,6 +2448,7 @@ class hkpWorldMemoryViewer : public FUN_00ddcc60::hkpWorldViewerBase,
 };
 
 // @fnv 0x00d63340
+// Proposed name (inferred, medium confidence): hkpWorldMemoryViewer::~hkpWorldMemoryViewer
 hkpWorldMemoryViewer::~hkpWorldMemoryViewer()
 {}
 }

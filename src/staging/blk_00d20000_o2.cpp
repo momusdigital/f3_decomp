@@ -123,6 +123,7 @@ extern "C" void __cdecl FUN_00daf8e0();
 
 // Stores four function pointers (FUN_00d3f620, FUN_00d3f6a0, FUN_00d3fb20, FUN_00daf8e0) into the first four slots of the object at p.
 // @fnv 0x00d3fce0
+// Proposed name (inferred, low confidence): hkpSphereSphereAgent::initAgentFunc
 void __cdecl FUN_00d3fce0(void* apObject)
 {
     void** a = (void**)apObject;
@@ -250,6 +251,7 @@ struct FUN_00d27f50_Obj {
 };
 
 // @fnv 0x00d27f50
+// Proposed name (inferred, low confidence): hkArray::insertAt
 void __thiscall FUN_00d27f50_Obj::FUN_00d27f50(int aFirst, int aSecond) {
     this->Insert(aFirst, aSecond, 1);
 }
@@ -1361,6 +1363,7 @@ struct FUN_00d21930 : Base {
 };
 // Constructs the object by forwarding a and b to the Base constructor and setting m_8 to 6.
 // @f3 0x0099e130
+// Proposed name (inferred, medium confidence): hkpFixedRigidMotion::hkpFixedRigidMotion
 extern int DAT_012698ec;
 FUN_00d21930::FUN_00d21930(int a, int b) : Base(a, b)
 {
@@ -1388,6 +1391,7 @@ struct FUN_00d219e0_cls
 };
 // Walks both linked lists to their tails, stores each tail and the head's unk04 in the object, and sets unk04 to 1.
 // @fnv 0x00d219e0
+// Proposed name (inferred, medium confidence): hkpFirstCdBodyPairCollector::addCdBodyPair
 void __thiscall FUN_00d219e0_cls::SetLists(FUN_00d219e0_node* pFirstList, FUN_00d219e0_node* pSecondList)
 {
     FUN_00d219e0_node* pTail = pFirstList;
@@ -1412,6 +1416,7 @@ struct FUN_00d26210
     FUN_00d26210(char construct);
 };
 // @fnv 0x00d26210
+// Proposed name (inferred, medium confidence): ObjectListener::ScalarDeletingDestructor
 FUN_00d26210::FUN_00d26210(char construct)
 {
     m_ppVirtualMethodTable = &DAT_0101e594;
@@ -1552,6 +1557,7 @@ struct FnvCpu_FUN_00d2c7d0_CpuInterface {
     virtual void Invoke(int value);
 };
 // @fnv 0x00d2c7d0
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpStorageSampledHeightFieldShape
 void __cdecl FUN_00d2c7d0(FnvCpu_FUN_00d2c7d0_CpuInterface* object)
 {
     object->Invoke(0);

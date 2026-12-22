@@ -610,6 +610,7 @@ struct FUN_00a48380_cls : public NiObject
 
 // Loads the key count and key type from the stream, creates and fills the key array, then stores it via FUN_00a48220.
 // @fnv 0x00a48380
+// Proposed name (inferred, medium confidence): NiRotData::LoadBinary
 void FUN_00a48380_cls::FUN_00a48380(NiStream& kStream)
 {
     NiObject::LoadBinary(kStream);

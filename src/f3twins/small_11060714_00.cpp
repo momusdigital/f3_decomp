@@ -5,12 +5,14 @@
 int __stdcall FUN_007f6eb0(int);
 struct C_007f6270 { int __thiscall FUN_007f4390(); void* __thiscall FUN_007f6270(int); };
 
+// Proposed name (inferred, medium confidence): CBasePin::QueryId
 int __stdcall FUN_007f6260(int a)
 {
     int b = *(int*)((int)a + 8);
     return FUN_007f6eb0(b);
 }
 
+// Proposed name (inferred, low confidence): CMediaSample::ScalarDeletingDestructor
 void* __thiscall C_007f6270::FUN_007f6270(int flag)
 {
     FUN_007f4390();

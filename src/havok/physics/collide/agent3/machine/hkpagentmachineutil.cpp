@@ -1972,6 +1972,7 @@ struct Ent
 unsigned int __cdecl FUN_00d06f80(void* p, unsigned int n);
 // Logs sector pointer array and iterates sectors dispatching entry operations to registered functions via the logger.
 // @f3 0x00a26d90
+// Proposed name (inferred, medium confidence): hkpAgentMachineUtil::calc1nStatistics
 struct LoggerVt
 {
     virtual void v0();

@@ -12,6 +12,7 @@ struct FUN_00c903b0_class
 };
 
 // @fnv 0x00c903b0
+// Proposed name (inferred, low confidence): hkReferencedObject::removeReference
 void FUN_00c903b0_class::ReleaseReference()
 {
     if (m_uiObjectFlags)
@@ -1004,6 +1005,7 @@ void __fastcall FUN_00c905b0(void* self)
 
 // @f3twin 0x00983050 of 0x009316f0
 struct F3Twin_00983050 : public FUN_00c903b0_class { void F3_FUN_00983050() ; };
+// Proposed name (inferred, low confidence): hkReferencedObject::removeReference
 void F3Twin_00983050::F3_FUN_00983050() 
 {
     if (m_uiObjectFlags)

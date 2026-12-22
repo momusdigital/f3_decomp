@@ -91,6 +91,7 @@ void S_009e2f60::hkpPlaneShape_getAabbImpl(int a1, float f, int c)
 
 void __fastcall FUN_008fda60(void*);
 
+// Compiler-made: moves this by +0x20 and jumps to 0x008fda60.
 void __fastcall FUN_009ecf40(char* p)
 {
     FUN_008fda60(p + 32);
@@ -150,6 +151,7 @@ Viewer_009f6920::Viewer_009f6920(ViewerArg_009f6920* arg) : Base_009f6920(arg)
 
 extern char DAT_00e36414;
 
+// Proposed name (inferred, low confidence): finishLoadedObjecthkpSingleShapeContainer
 void FUN_00a07700(void** p)
 {
     if (p) *p = &DAT_00e36414;
@@ -313,6 +315,7 @@ void __fastcall FUN_00ac5e40(void*);
 void FUN_0089ec10(void*, int);
 
 struct C_00acae50 { void* FUN_00acae50(unsigned char); };
+// Proposed name (inferred, medium confidence): NiPSysGravityFieldModifier::ScalarDeletingDestructor
 void* C_00acae50::FUN_00acae50(unsigned char f)
 {
     FUN_00ac5e40(this);

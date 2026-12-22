@@ -873,6 +873,7 @@ inline float Fwd(float x)
 }
 
 // @f3 0x00a02b30
+// Proposed name (inferred, low confidence): softClampVectorLength
 static float FUN_00d6b3c0(__m128* p, float a1, float a2)
 {
     float* v = (float*)p;

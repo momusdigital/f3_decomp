@@ -38,6 +38,7 @@ namespace Convert378{extern char DAT_00e46128;struct Array{int FUN_0093d8c0();};
 }   // namespace f3m_00934150
 
 // @f3 0x00932e10
+// Proposed name (inferred, low confidence): updateShapesSubparts
 extern const char DAT_00e3b054[];
 namespace f3m_00932e10 {
 namespace task932e10 {
@@ -93,6 +94,7 @@ void Matrix00925110::hkTransform_setInverse(Vec00925110* v) {
 }   // namespace f3m_00925110
 
 // @f3 0x0093d030
+// Proposed name (inferred, low confidence): updateConstraintAngleFormat
 extern const char DAT_00e721b0[];
 extern const char DAT_00e6ce4c[];
 extern const char DAT_00e6ce2c[];
@@ -135,6 +137,7 @@ void __cdecl FUN_0093d030(void* object)
 }   // namespace f3m_0093d030
 
 // @f3 0x0092c520
+// Proposed name (inferred, medium confidence): bhkOrientHingedBodyAction::GetViewerStrings
 extern int DAT_010f33e8;
 namespace f3m_0092c520 {
 
@@ -203,6 +206,7 @@ void Owner0092c520::FUN_0092c520(Target0092c520* target)
 }   // namespace f3m_0092c520
 
 // @f3 0x0093c340
+// Proposed name (inferred, low confidence): updateQuantizedBlockSize
 extern const char DAT_00e3fef0[], DAT_00e3fe78[], DAT_00e67078[], DAT_00e3ff4c[];
 extern const char DAT_00e3fef8[], DAT_00e3ff40[], DAT_00e38554[];
 namespace f3m_0093c340 {
@@ -783,6 +787,7 @@ float* S_9258b0::FUN_009258b0(float* param)
 }   // namespace f3m_009258b0
 
 // @f3 0x00939fc0
+// Proposed name (inferred, medium confidence): updatePoweredRagdollConstraintData
 extern short DAT_0105f588;
 namespace f3m_00939fc0 {
 namespace f3m_00939fc0 {
@@ -1044,6 +1049,7 @@ void Object::FUN_00921990(Input* source){
 }   // namespace f3m_00921990
 
 // @f3 0x00938e60
+// Proposed name (inferred, medium confidence): updateHingeConstraintData
 #include <math.h>
 extern short DAT_0105f5cc;
 extern short DAT_0105f574;
@@ -3150,6 +3156,7 @@ void hkpLimitedHingeConstraintData::FUN_0092b430(const hkTransform& bodyATransfo
 }   // namespace f3m_0092b430
 
 // @f3 0x009310d0
+// Proposed name (inferred, low confidence): hkHingeConstraintCinfo::LoadBinary
 #include <stdlib.h>
 namespace f3m_009310d0 {
 
@@ -3705,6 +3712,7 @@ void hkSampledHeightFieldShape::FUN_00921e40(const CollideSpheresInput& input, S
 }   // namespace f3m_00921e40
 
 // @f3 0x00937e00
+// Proposed name (inferred, medium confidence): updateRagdollConstraintData
 namespace f3m_00937e00 {
 // FUN_00937e00: Havok versioning patch of the ragdoll constraint data: the old basisA/basisB (twistAxis, planeAxis)
 // and angle members become the new "atoms" (rotations, twistLimit, coneLimit, planesLimit).
@@ -4397,6 +4405,7 @@ void hkpCharacterProxy::FUN_00920730(const hkVector4& direction, hkpSurfaceInfoD
 }   // namespace f3m_00920730
 
 // @f3 0x00939770
+// Proposed name (inferred, low confidence): RagdollConstraintData_400b1_400b2
 extern short DAT_0105f5d4;
 extern short DAT_0105f588;
 extern short DAT_0105f580;
@@ -5468,6 +5477,7 @@ QMouseSpring* QMouseSpring::FUN_0092e3c0(QVec* apPos, QVec* apMouse, float afDam
 }   // namespace f3m_0092e3c0
 
 // @f3 0x00930640
+// Proposed name (inferred, low confidence): hkpHingeConstraintData::setInWorldSpace
 namespace f3m_00930640 {
 
 
@@ -5532,6 +5542,7 @@ void unk930640::FUN_00930640(float* a, float* b, float* c, float* v)
 }   // namespace f3m_00930640
 
 // @f3 0x00931d40
+// Proposed name (inferred, medium confidence): hkAabbUtil::calcAabb
 namespace f3m_00931d40 {
 struct __declspec(align(16)) QVec4 {
     float x, y, z, w;
@@ -5618,6 +5629,7 @@ void hkDataObjectNative_asObject(const void* a, const void* b, void* ctx)
 }   // namespace f3m_00933010
 
 // @f3 0x00933510
+// Proposed name (inferred, low confidence): updateTransitionArrayFlags
 extern const char DAT_00e3ee04;
 namespace f3m_00933510 {
 namespace f3m_00933510 {
@@ -5672,6 +5684,7 @@ void caller_of_00933510()
 }   // namespace f3m_00933510
 
 // @f3 0x009352a0
+// Proposed name (inferred, low confidence): updateDeltaCompressedAnimation
 namespace f3m_009352a0 {
 // FLAGS: /MT /O2 /GS /EHsc /Gy
 namespace f3m_009352a0 {
@@ -5845,6 +5858,7 @@ void FUN_009352a0(N52Raw* oldObject, N52Raw* newObject, N52Tracker* tracker)
 }   // namespace f3m_009352a0
 
 // @f3 0x009364e0
+// Proposed name (inferred, low confidence): updateWorldSimulationType
 extern const char str_00e38c90;
 extern const char str_00e462c8;
 extern const char str_00e6e7c4;
@@ -5923,6 +5937,7 @@ void __cdecl Caller_0093cae0(int unused, void* object) { hkDataObjectNative_hasM
 }   // namespace f3m_0093cae0
 
 // @f3 0x009344d0
+// Proposed name (inferred, low confidence): updateFootIkGainsMember
 namespace f3m_009344d0 {
 struct Pair9344d0 {
     void* data;
@@ -5952,6 +5967,7 @@ void FUN_9344d0_caller(Field9344d0* a, Field9344d0* b, int value)
 }   // namespace f3m_009344d0
 
 // @f3 0x00935ea0
+// Proposed name (inferred, low confidence): copyStridedIntMember
 namespace f3m_00935ea0 {
 namespace n935ea0 {
 struct Member {
@@ -5992,6 +6008,7 @@ void caller_of_FUN_00935ea0()
 }   // namespace f3m_00935ea0
 
 // @f3 0x009332d0
+// Proposed name (inferred, low confidence): convertStructMember
 extern const char g_fieldName_009332d0[];
 namespace f3m_009332d0 {
 namespace fn_009332d0 {
@@ -6029,6 +6046,7 @@ void __cdecl RunFieldConvert(void* src, void* dst, int ctx) {
 }   // namespace f3m_009332d0
 
 // @f3 0x0093e500
+// Proposed name (inferred, low confidence): updateVariantClasses
 namespace f3m_0093e500 {
 namespace n93e500 {
 struct F3FieldObj;

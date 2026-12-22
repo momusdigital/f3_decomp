@@ -119,6 +119,7 @@ struct S_00e89a40_Shell : NiD3DPixelShader
 };
 
 // @fnv 0x00e89a40
+// Proposed name (inferred, low confidence): NiD3DPixelShader::SetShaderConstantArray
 bool __thiscall S_00e89a40_Shell::FUN_00e89a40(S_00e89a40_Data* data, void* destination, unsigned int count,
                                                unsigned int stride, const unsigned short* indices)
 {
@@ -226,6 +227,7 @@ struct FUN_00e899a0_shell : NiD3DPixelShader
 };
 
 // @fnv 0x00e899a0
+// Proposed name (inferred, low confidence): NiD3DPixelShader::SetShaderConstant
 bool FUN_00e899a0_shell::FUN_00e899a0(NiShaderConstantMapEntry* pkEntry, const void* pvDataSource,
                                       unsigned int uiRegisterCount)
 {

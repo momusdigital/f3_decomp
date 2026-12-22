@@ -59,6 +59,7 @@ struct S
     char _pad[0x28];
 };
 // @fnv 0x00a73080
+// Proposed name (inferred, medium confidence): NiAdditionalGeometryData::~NiAdditionalGeometryData
 void S::FUN_00a73080()
 {
     *(void**)this = (void*)&DAT_0102e274;

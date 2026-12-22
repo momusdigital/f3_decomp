@@ -387,6 +387,7 @@ void ExtraDataList::FUN_0040b330(float value)
 }   // namespace f3m_0040b330
 
 // @f3 0x0040a620
+// Proposed name (inferred, low confidence): ExtraDataList::IsCopyableExtra
 namespace f3m_0040a620 {
 struct Obj {
     int unk00;

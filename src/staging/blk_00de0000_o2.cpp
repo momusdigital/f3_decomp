@@ -105,6 +105,7 @@ void __cdecl FUN_00dfc230(void** p)
 }
 
 // @fnv 0x00dfc250
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpConvexVerticesShape
 void __cdecl FUN_00dfc250(void** p)
 {
     void(__thiscall * fn)(void*, int) = *(void(__thiscall**)(void*, int)) * p;
@@ -151,6 +152,7 @@ extern int DAT_010e11ec;
 extern int DAT_010da04c;
 
 // @fnv 0x00dfcad0
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpDashpotAction
 void __cdecl FUN_00dfcad0(void** p)
 {
     ((void(__thiscall*)(void*, int))(**(void***)(p)))(p, 0);
@@ -180,6 +182,7 @@ struct FUN_00dfd7a0_vt
     virtual void v1(int);
 };
 // @fnv 0x00dfd7a0
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpPhysicsSystem
 void __cdecl FUN_00dfd7a0(FUN_00dfd7a0_vt* p)
 {
     p->v0(0);
@@ -234,6 +237,7 @@ extern int DAT_010e58c8;
 extern int DAT_010e59ac;
 
 // @fnv 0x00dfeaa0
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpTriSampledHeightFieldCollection
 void __cdecl FUN_00dfeaa0(void** p)
 {
     ((void(__thiscall*)(void*, int))(*reinterpret_cast<void***>(p))[0])(p, 0);
@@ -250,6 +254,7 @@ extern int DAT_010e5d94;
 extern int DAT_010e5da8;
 
 // @fnv 0x00dfecb0
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpNullCollisionFilter
 void __cdecl FUN_00dfecb0(int* p)
 {
     ((void(__thiscall*)(void*, int))(*(int*)p[0]))(p, 0);
@@ -347,6 +352,7 @@ void __cdecl FUN_00df6460(void** p)
 
 typedef int(__thiscall* VFunc_00dfb270)(void*, int);
 // @fnv 0x00dfb270
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpRagdollLimitsData
 int __cdecl FUN_00dfb270(void* p)
 {
     return ((VFunc_00dfb270*)*(void**)p)[0](p, 0);
@@ -365,6 +371,7 @@ struct FUN_00dfb450_vt
     virtual void m0(int);
 };
 // @fnv 0x00dfb450
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpPulleyConstraintData
 void __cdecl FUN_00dfb450(FUN_00dfb450_vt* p)
 {
     p->m0(0);
@@ -383,6 +390,7 @@ void __cdecl FUN_00dfb890(FUN_00dfb890_vt* p)
 
 typedef void(__thiscall* VTable0_00dfba70)(void*, int);
 // @fnv 0x00dfba70
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpLimitedHingeConstraintData
 void __cdecl FUN_00dfba70(void* p)
 {
     ((VTable0_00dfba70**)(void**)p)[0][0](p, 0);
@@ -390,6 +398,7 @@ void __cdecl FUN_00dfba70(void* p)
 
 typedef void(__thiscall* VFn0)(void*, int);
 // @fnv 0x00dfbb30
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpHingeLimitsData
 void __cdecl FUN_00dfbb30(void* p)
 {
     VFn0 f = (VFn0) * (void**)*(void**)p;
@@ -449,12 +458,14 @@ void __cdecl FUN_00dfc040(FUN_00dfc040_vt* p)
 
 typedef void(__thiscall* V00dfc790)(void*, int);
 // @fnv 0x00dfc790
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpReorientAction
 void __cdecl FUN_00dfc790(void** p)
 {
     ((V00dfc790)(*(void**)*p))(p, 0);
 }
 
 // @fnv 0x00dfc7f0
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpPhysicsSystemWithContacts
 void __cdecl FUN_00dfc7f0(int* p)
 {
     int* vt = (int*)(*(void**)p);
@@ -462,6 +473,7 @@ void __cdecl FUN_00dfc7f0(int* p)
 }
 
 // @fnv 0x00dfc8d0
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpMouseSpringAction
 void __cdecl FUN_00dfc8d0(void** p)
 {
     void** vt = (void**)*p;
@@ -523,12 +535,14 @@ void __cdecl FUN_00dfd240(FUN_00dfd240_vt* p)
 
 typedef void(__thiscall* Vfn_00dfd620)(void*, int);
 // @fnv 0x00dfd620
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpPointToPathConstraintData
 void __cdecl FUN_00dfd620(void* p)
 {
     ((Vfn_00dfd620*)*(void**)p)[0](p, 0);
 }
 
 // @fnv 0x00dfda70
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpKeyframedRigidMotion
 void __cdecl FUN_00dfda70(void* p)
 {
     void(__thiscall * fn)(void*, int) = ((void(__thiscall*)(void*, int)) * (*(void***)p));
@@ -562,6 +576,7 @@ struct S_00d49310_Lock
 
 typedef void(__thiscall* Vfn_00dfe270)(void*, int);
 // @fnv 0x00dfe270
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpFakeRigidBodyDeactivator
 void __cdecl FUN_00dfe270(void* p)
 {
     Vfn_00dfe270 fn = *(Vfn_00dfe270*)*(void**)p;
@@ -569,6 +584,7 @@ void __cdecl FUN_00dfe270(void* p)
 }
 
 // @fnv 0x00dfe2b0
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpConstraintChainInstanceAction
 void __cdecl FUN_00dfe2b0(void* p)
 {
     ((void(__thiscall*)(void*, int)) * (*(void***)p))(p, 0);
@@ -579,6 +595,7 @@ struct FUN_00dfe320_vt
     virtual void m_iWordAt00(int);
 };
 // @fnv 0x00dfe320
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpConstraintChainInstance
 void __cdecl FUN_00dfe320(FUN_00dfe320_vt* p)
 {
     p->m_iWordAt00(0);
@@ -607,6 +624,7 @@ void __cdecl FUN_00dfe590(void* p)
 }
 
 // @fnv 0x00dfeb40
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpTriSampledHeightFieldBvTreeShape
 void __cdecl FUN_00dfeb40(void* p)
 {
     void(__thiscall * fn)(void*, int);
@@ -615,6 +633,7 @@ void __cdecl FUN_00dfeb40(void* p)
 }
 
 // @fnv 0x00dfebb0
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpTransformShape
 void __cdecl FUN_00dfebb0(void** p)
 {
     ((void(__thiscall*)(void*, int))(**(void****)p))(p, 0);
@@ -663,6 +682,7 @@ void __cdecl FUN_00dfede0(FUN_00dfede0_vt* p)
 
 typedef int(__thiscall* Vfn_00dfeec0)(void*, int);
 // @fnv 0x00dfeec0
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpDefaultConvexListFilter
 int __cdecl FUN_00dfeec0(void* p)
 {
     return ((Vfn_00dfeec0*)*(void**)p)[0](p, 0);
@@ -692,6 +712,7 @@ void __cdecl FUN_00dff1d0(FUN_00dff1d0_vt* p)
 
 typedef void(__thiscall* VTable0)(void*, int);
 // @fnv 0x00dff300
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpBvShape
 void __cdecl FUN_00dff300(void** p)
 {
     ((VTable0)(*(void**)*p))(p, 0);
@@ -702,6 +723,7 @@ struct FUN_00dff370_vt
     virtual void __thiscall FUN_00dff370(int);
 };
 // @fnv 0x00dff370
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpBoxShape
 void __cdecl FUN_00dff370(FUN_00dff370_vt* p)
 {
     p->FUN_00dff370(0);
@@ -919,6 +941,7 @@ class FUN_00de48a0_cls
 };
 
 // @fnv 0x00de48a0
+// Proposed name (inferred, low confidence): hkDisplaySemiCircle::getCenter
 Quad16 FUN_00de48a0_cls::GetQuad16()
 {
     Quad16 r;
@@ -1443,6 +1466,7 @@ void* FUN_00de5360_cls::FUN_00de5360()
 extern void* DAT_01269ce8;
 
 // @fnv 0x00de8150
+// Proposed name (inferred, low confidence): getVtablehkpPlaneShape
 int __cdecl FUN_00de8150()
 {
     return reinterpret_cast<int>(&DAT_01269ce8);
@@ -1451,6 +1475,7 @@ int __cdecl FUN_00de8150()
 extern int DAT_01269d18;
 
 // @fnv 0x00de8170
+// Proposed name (inferred, low confidence): getVtablehkpMultiSphereShape
 int* __cdecl FUN_00de8170()
 {
     return &DAT_01269d18;
@@ -1459,6 +1484,7 @@ int* __cdecl FUN_00de8170()
 extern int DAT_01269d48;
 
 // @fnv 0x00de8190
+// Proposed name (inferred, low confidence): getVtablehkpDefaultConvexListFilter
 void* FUN_00de8190()
 {
     return &DAT_01269d48;
@@ -1476,6 +1502,7 @@ void* __cdecl FUN_00de81d0()
 struct CpuOpaque;
 extern CpuOpaque DAT_01269da8;
 // @fnv 0x00de81f0
+// Proposed name (inferred, low confidence): getVtablehkpConvexTranslateShape
 CpuOpaque* __cdecl FUN_00de81f0()
 {
     return &DAT_01269da8;
@@ -1484,6 +1511,7 @@ CpuOpaque* __cdecl FUN_00de81f0()
 extern int DAT_01269dd8;
 
 // @fnv 0x00de8210
+// Proposed name (inferred, low confidence): getVtablehkpConvexTransformShape
 void* __cdecl FUN_00de8210()
 {
     return &DAT_01269dd8;
@@ -1492,6 +1520,7 @@ void* __cdecl FUN_00de8210()
 extern int g_unk01269e08;
 
 // @fnv 0x00de8230
+// Proposed name (inferred, low confidence): getVtablehkpConvexPieceMeshShape
 int* FUN_00de8230()
 {
     return &g_unk01269e08;
@@ -1504,6 +1533,7 @@ struct GlobalObject
 extern GlobalObject g_global;
 
 // @fnv 0x00de8250
+// Proposed name (inferred, low confidence): getVtablehkpConvexListShape
 GlobalObject* __cdecl FUN_00de8250()
 {
     return &g_global;
@@ -1512,6 +1542,7 @@ GlobalObject* __cdecl FUN_00de8250()
 struct CpuOpaque;
 extern CpuOpaque DAT_01269e68;
 // @fnv 0x00de8270
+// Proposed name (inferred, low confidence): getVtablehkpCapsuleShape
 CpuOpaque* __cdecl FUN_00de8270()
 {
     return &DAT_01269e68;
@@ -1520,6 +1551,7 @@ CpuOpaque* __cdecl FUN_00de8270()
 extern int g_unk01269e98;
 
 // @fnv 0x00de8290
+// Proposed name (inferred, low confidence): getVtablehkpBvShape
 void* __cdecl FUN_00de8290()
 {
     return &g_unk01269e98;
@@ -1528,6 +1560,7 @@ void* __cdecl FUN_00de8290()
 extern int g_unk01269ec8;
 
 // @fnv 0x00de82b0
+// Proposed name (inferred, low confidence): getVtablehkpBoxShape
 void* __cdecl FUN_00de82b0()
 {
     return &g_unk01269ec8;
@@ -1731,6 +1764,7 @@ class FUN_00de8780_cls
 
 // Checks all 16 floats for NaN or infinity via exponent bits and writes 0 to pResult if any is found, otherwise 1.
 // @f3 0x0096c3c0
+// Proposed name (inferred, low confidence): hkMatrix3::isOk
 unsigned char* FUN_00de8780_cls::HasNoNaNOrInf(unsigned char* pResult)
 {
     for (int i = 0; i < 12; ++i)
@@ -2083,6 +2117,7 @@ class DFB550Object
 };
 
 // @fnv 0x00dfb550
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpPrismaticConstraintData
 void FUN_00dfb550(DFB550Object* pkObject)
 {
     pkObject->~DFB550Object();
@@ -2235,6 +2270,7 @@ struct FUN_00dfb9a0_cls
 };
 
 // @fnv 0x00dfb9a0
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpPointToPlaneConstraintData
 int __cdecl FUN_00dfb9a0(FUN_00dfb9a0_cls* pObj)
 {
     return pObj->v00(0);
@@ -2431,6 +2467,7 @@ void* __cdecl NiPSysPlanarCollider_GetRTTI()
 extern int DAT_0126b258;
 
 // @fnv 0x00dfbed0
+// Returns the NiRTTI object of NiPSysInitialRotSpeedVarCtlr.
 void* __cdecl FUN_00dfbed0()
 {
     return &DAT_0126b258;
@@ -2448,6 +2485,7 @@ CpuOpaque* __cdecl FUN_00dfbef0()
 extern int DAT_0126b2b8;
 
 // @fnv 0x00dfbf20
+// Returns the NiRTTI object of NiPSysInitialRotAngleVarCtlr.
 void* __cdecl FUN_00dfbf20()
 {
     return &DAT_0126b2b8;
@@ -2459,6 +2497,7 @@ struct FUN_00dfbf30_class
 };
 
 // @fnv 0x00dfbf30
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpBallAndSocketConstraintData
 void __cdecl FUN_00dfbf30(void* p)
 {
     ((FUN_00dfbf30_class*)p)->m0(0);
@@ -2504,6 +2543,7 @@ void* __cdecl FUN_00dfc050()
 // FUN_00dfc070 : a one-line function - getter
 extern int g_target_00dfc070;
 // @fnv 0x00dfc070
+// Returns the NiRTTI object of NiPSysFieldMaxDistanceCtlr.
 void* FUN_00dfc070()
 {
     return &g_target_00dfc070;
@@ -2545,6 +2585,7 @@ int* __cdecl FUN_00dfc120()
 extern int DAT_010dff44;
 
 // @fnv 0x00dfc140
+// Returns the NiRTTI object of NiPSysEmitterSpeedCtlr.
 int* __cdecl FUN_00dfc140()
 {
     return &DAT_010dff44;
@@ -2596,6 +2637,7 @@ struct GlobalObject
 extern GlobalObject g_global;
 
 // @fnv 0x00dfc240
+// Returns the NiRTTI object of NiPSysEmitterPlanarAngleCtlr.
 GlobalObject* __cdecl FUN_00dfc240()
 {
     return &g_global;
@@ -2604,6 +2646,7 @@ GlobalObject* __cdecl FUN_00dfc240()
 
 extern char DAT_0126b498;
 // @fnv 0x00dfc260
+// Returns the NiRTTI object of NiPSysEmitterLifeSpanCtlr.
 char* __cdecl FUN_00dfc260()
 {
     return &DAT_0126b498;
@@ -2612,6 +2655,7 @@ char* __cdecl FUN_00dfc260()
 extern int DAT_010e00cc;
 
 // @fnv 0x00dfc290
+// Returns the NiRTTI object of NiPSysEmitterInitialRadiusCtlr.
 void* FUN_00dfc290()
 {
     return &DAT_010e00cc;
@@ -2831,6 +2875,7 @@ struct FUN_00dfc690_vt
 };
 
 // @fnv 0x00dfc690
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpSerializedDisplayMarkerList
 void __cdecl FUN_00dfc690(FUN_00dfc690_vt* p)
 {
     p->m0(0);
@@ -2986,6 +3031,7 @@ struct FUN_00dfc940_class
 };
 
 // @fnv 0x00dfc940
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpMotorAction
 void __cdecl FUN_00dfc940(FUN_00dfc940_class* p)
 {
     p->m0(0);
@@ -3040,6 +3086,7 @@ class DFC9D0Object
 };
 
 // @fnv 0x00dfc9d0
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpGroupCollisionFilter
 void FUN_00dfc9d0(DFC9D0Object* pkObject)
 {
     pkObject->~DFC9D0Object();
@@ -3079,6 +3126,7 @@ class DFCA60Object
 };
 
 // @fnv 0x00dfca60
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpDisableEntityCollisionFilter
 void FUN_00dfca60(DFCA60Object* pkObject)
 {
     pkObject->~DFCA60Object();
@@ -3266,6 +3314,7 @@ void* __cdecl BSClearZNode_GetRTTI()
 extern int DAT_0126bdf8;
 
 // @fnv 0x00dfcd00
+// Returns the NiRTTI object of BSOrderedNode.
 void* __cdecl FUN_00dfcd00()
 {
     return &DAT_0126bdf8;
@@ -3292,6 +3341,7 @@ int* FUN_00dfcd50()
 extern int DAT_0126be70;
 
 // @fnv 0x00dfcd70
+// Returns the NiRTTI object of BSRefractionStrengthController.
 int* __cdecl FUN_00dfcd70()
 {
     return &DAT_0126be70;
@@ -3567,6 +3617,7 @@ void* FUN_00dfd2f0()
 // FUN_00dfd4e0 : a one-line function - getter
 extern int g_target_00dfd4e0;
 // @fnv 0x00dfd4e0
+// Proposed name (inferred, low confidence): TileText::GetRTTI
 void* FUN_00dfd4e0()
 {
     return &g_target_00dfd4e0;
@@ -3697,6 +3748,7 @@ void* NiSCMExtraData_GetRTTI()
 extern int DAT_0126c530;
 
 // @fnv 0x00dfdaa0
+// Proposed name (inferred, low confidence): __iob_func
 int* __cdecl FUN_00dfdaa0()
 {
     return &DAT_0126c530;
@@ -3715,6 +3767,7 @@ struct FUN_00dfde10_vtable
 };
 
 // @fnv 0x00dfde10
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpGenericConstraintData
 void __cdecl FUN_00dfde10(void* p)
 {
     reinterpret_cast<FUN_00dfde10_vtable*>(p)->slot0(0);
@@ -3733,6 +3786,7 @@ class DFDF50Object
 };
 
 // @fnv 0x00dfdf50
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpFixedRigidMotion
 void __cdecl FUN_00dfdf50(DFDF50Object* pkObject)
 {
     pkObject->~DFDF50Object();
@@ -3854,6 +3908,7 @@ struct FUN_00dfe970_class
 };
 
 // @fnv 0x00dfe970
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpTriangleShape
 void __cdecl FUN_00dfe970(FUN_00dfe970_class* p)
 {
     p->m_iWordAt00(0);
@@ -3898,6 +3953,7 @@ class DFEC50Object
 };
 
 // @fnv 0x00dfec50
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpPlaneShape
 void __cdecl FUN_00dfec50(DFEC50Object* pkObject)
 {
     pkObject->~DFEC50Object();
@@ -3947,6 +4003,7 @@ struct FUN_00dfefd0_cls
 };
 
 // @fnv 0x00dfefd0
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpConvexTranslateShape
 int __cdecl FUN_00dfefd0(FUN_00dfefd0_cls* pObj)
 {
     return pObj->v00(0);
@@ -3974,6 +4031,7 @@ struct FUN_00dff120_Class
 };
 
 // @fnv 0x00dff120
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpConvexPieceMeshShape
 void __cdecl FUN_00dff120(FUN_00dff120_Class* param_1)
 {
     param_1->vf00(0);
@@ -3985,6 +4043,7 @@ struct FUN_00dff190_cls
 };
 
 // @fnv 0x00dff190
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpConvexListShape
 void __cdecl FUN_00dff190(FUN_00dff190_cls* pObject)
 {
     pObject->m_v00(0);
@@ -3996,6 +4055,7 @@ struct FUN_00dff250_class
 };
 
 // @fnv 0x00dff250
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpCapsuleShape
 void __cdecl FUN_00dff250(FUN_00dff250_class* p)
 {
     p->m0(0);
@@ -4932,6 +4992,7 @@ struct FnvCpu_FUN_00dfee80_CpuInterface
     virtual void Invoke(int value);
 };
 // @fnv 0x00dfee80
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpFastMeshShape
 void __cdecl FUN_00dfee80(FnvCpu_FUN_00dfee80_CpuInterface* object)
 {
     object->Invoke(0);
@@ -7386,6 +7447,7 @@ int F3Twin_00a6abc0::F3_FUN_00a6abc0()
 }
 
 // @f3 0x00a66dc0
+// Proposed name (inferred, medium confidence): hkpShapeDisplayBuilder::addObjectToDebugDisplay
 extern int DAT_010f3170;
 extern int DAT_010f323c;
 extern int DAT_00d9b080;

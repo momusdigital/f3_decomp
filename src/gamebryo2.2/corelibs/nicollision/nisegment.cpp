@@ -14,6 +14,7 @@ struct OriginDirectionPair
     NiPoint3 FUN_00eb6090(float fS);
 };
 // @fnv 0x00eb6090
+// Proposed name (inferred, low confidence): NiSegment::GetPointAtParameter
 NiPoint3 OriginDirectionPair::FUN_00eb6090(float fS)
 {
     NiPoint3 p;

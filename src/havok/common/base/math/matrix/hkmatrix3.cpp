@@ -40,6 +40,7 @@ struct S_00cd55a0
     void FUN_00cd5050();
 };
 // @fnv 0x00cd55a0
+// Only jumps to hkMatrix3::invertSymmetric (0x0096cac0).
 void FUN_00cd55a0(S_00cd55a0* p)
 {
     p->FUN_00cd5050();

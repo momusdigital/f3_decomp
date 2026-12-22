@@ -6323,6 +6323,7 @@ static __forceinline void WriteClock(const char* name) {
     }
 }
 // @f3 0x0098dae0
+// Proposed name (inferred, medium confidence): hkpContinuousSimulation::collideIslandNarrowPhaseContinuous
 namespace Task2273 {
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7d2e4[],DAT_00e32798[];
@@ -9292,6 +9293,7 @@ struct AdvanceSimulation {
 
 // Under timers, calls FUN_00cf8820 if m_p28 is set, else hkpContinuousSimulation_handleAllToisTill when m_34 is set; returns the Res found, or clears m_p28 and returns null.
 // @fnv 0x00d0ed10
+// Proposed name (inferred, low confidence): hkpContinuousSimulation::advanceTimeInternal
 Res* AdvanceSimulation::FUN_00d0ed10()
 {
     HK_TIME_CODE_BLOCK("Simulate", HK_NULL);

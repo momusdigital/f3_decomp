@@ -235,6 +235,7 @@ struct Standin00b80e40
 };
 // Calls FUN_00b80650, then deletes this with size 0x84 when bit 0 of a1 is set, and returns this.
 // @fnv 0x00b80e40
+// Proposed name (inferred, low confidence): BSShaderBloodSplatter::ScalarDeletingDestructor
 void* __thiscall Standin00b80e40::FUN_00b80e40(unsigned int auiFlags)
 {
     FUN_00b80650();

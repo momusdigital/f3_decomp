@@ -113,6 +113,7 @@ struct Z_008d22f0 { char pad[416]; V3_008d22f0 v; };
 struct P_008d22f0 { char pad[8]; Z_008d22f0* z; };
 struct S_008d22f0 { char pad[0x10]; P_008d22f0* p; V3_008d22f0 __thiscall FUN_008d22f0(); };
 
+// Proposed name (inferred, medium confidence): bhkCollisionObject::GetVelocity
 V3_008d22f0 S_008d22f0::FUN_008d22f0()
 {
     V3_008d22f0 r;

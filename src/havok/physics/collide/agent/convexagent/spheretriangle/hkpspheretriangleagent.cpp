@@ -358,6 +358,7 @@ class SphereTriAgent
 
 // Tests sphere-triangle collision between two bodies and calls the sink if the distance is within the combined radii.
 // @f3 0x009c6fd0
+// Proposed name (inferred, medium confidence): hkpSphereTriangleAgent::getPenetrations
 extern DWORD DAT_0116913c;
 extern char DAT_00e7f23c, DAT_00e32798;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD);

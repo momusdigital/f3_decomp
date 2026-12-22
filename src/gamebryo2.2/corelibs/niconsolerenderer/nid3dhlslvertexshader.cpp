@@ -24,6 +24,7 @@ struct CLS_00e89b10
     bool CallVtableMethod(unsigned int a1, const float* a2, unsigned int a3, unsigned int a4);
 };
 // @fnv 0x00e89b10
+// Proposed name (inferred, low confidence): NiD3DHLSLVertexShader::SetFloatConstant
 bool CLS_00e89b10::CallVtableMethod(unsigned int auiArg1, const float* apfArg2, unsigned int auiArg3,
                                     unsigned int auiArg4)
 {
@@ -349,6 +350,7 @@ struct VS_00e972e0_Shader
 };
 
 // @fnv 0x00e972e0
+// Proposed name (inferred, low confidence): NiD3DHLSLVertexShader::SetShaderConstant
 bool VS_00e972e0_Shader::FUN_00e972e0(VS_00e972e0_Entry* pkEntry, const void* pvDataSource, unsigned int uiFlags)
 {
     if (!m_pShaderConstantTable || !m_pD3DPixelShader)
@@ -436,6 +438,7 @@ struct ArrayShader : VS_00e972e0_Shader
 
 // Resolves the constant by name, then uploads matrix, float, integer, or boolean data to shader registers, optionally using the supplied entry order.
 // @f3 0x00899490
+// Proposed name (inferred, medium confidence): NiD3DHLSLVertexShader::SetShaderConstantArray
 void VS_00e972e0_Entry::FUN_00e81c60(VS_00e972e0_Str& other){
  char* value=other.m_kHandle;
  if(m_kSecondaryString.m_kHandle!=value){

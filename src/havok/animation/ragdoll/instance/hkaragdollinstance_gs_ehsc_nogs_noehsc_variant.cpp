@@ -293,6 +293,7 @@ static void FUN_00ce0ff0(SubObj* object, Pose32* pose)
 }
 
 // @f3 0x00960bd0
+// Proposed name (inferred, medium confidence): hkaPoseMatchingUtility::addCandidatePose
 #include <math.h>
 
 struct AxisVec

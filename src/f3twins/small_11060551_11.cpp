@@ -11,6 +11,7 @@ void __fastcall FUN_00518a70(void* p)
     FUN_005187a0(p);
 }
 
+// Proposed name (inferred, low confidence): CMediaType::~CMediaType
 void __fastcall FUN_007f3a90(void* p)
 {
     FUN_007f3a50(p);
@@ -112,6 +113,7 @@ void* C_006ef570::FUN_006ef570(unsigned char f)
 }
 
 struct C_00b462d0 { void* FUN_00b462d0(unsigned char); };
+// Proposed name (inferred, low confidence): BSOrderedNode::ScalarDeletingDestructor
 void* C_00b462d0::FUN_00b462d0(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00ea1288;
@@ -180,6 +182,7 @@ D_0083c0c0::D_0083c0c0() throw()
     FUN_008553b0(this);
     vp = (void*)&DAT_00e2260c;
 }
+// Proposed name (inferred, low confidence): NiTriStrips::CreateObject
 void* FUN_0083c0c0()
 {
     return new D_0083c0c0;

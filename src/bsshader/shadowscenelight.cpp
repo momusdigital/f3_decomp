@@ -213,6 +213,7 @@ struct FUN_00b9e8f0
 };
 // Frees the owned data block via FreeBlockImp and clears data, b and a when data is non-null.
 // @fnv 0x00b9e8f0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 FUN_00b9e8f0::~FUN_00b9e8f0()
 {
     if (data)

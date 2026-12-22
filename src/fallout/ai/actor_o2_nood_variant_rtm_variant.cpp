@@ -3371,6 +3371,7 @@ struct FNVAnimationController {
     void FUN_00c7cb50(int side);
 };
 // @f3 0x008e5710
+// Proposed name (inferred, medium confidence): bhkRagdollController::UpdateDebugLines
 struct BoundHeap {
     void* FUN_0086b930(unsigned int);
 };

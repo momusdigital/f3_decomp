@@ -37,6 +37,7 @@ public:
 };
 
 // @f3 0x0097f150
+// Proposed name (inferred, medium confidence): hkpSimulation::stepDeltaTime
 hkUint32 SimulationDerived::FUN_00cf8730(hkReal afDeltaTime)
 {
     if (!m_uiSimulationType || m_uiSimulationType == 1)
@@ -132,6 +133,7 @@ public:
 };
 
 // @f3 0x0097f210
+// Proposed name (inferred, medium confidence): hkpSimulation::reCollideAfterStepFailure
 extern "C" int* DAT_010f3400;
 extern "C" const char str_00e32798[];
 extern "C" const char str_00e7d2c8[];
@@ -509,6 +511,7 @@ struct S00cf8a40_Obj {
 };
 
 // @f3 0x0097f430
+// Proposed name (inferred, medium confidence): hkpSimulation::advanceTime
 extern unsigned long DAT_0126835c;
 extern const char str_00e7d2d8[];
 extern const char str_010c41f8[];
@@ -1386,6 +1389,7 @@ struct Context {
 };
 // Copies entity bounds to a stack buffer, runs a2->main->Proc to fill two arrays, then dispatches pairs through a2->ctx64 if the allocator check passes.
 // @f3 0x009808f0
+// Proposed name (inferred, medium confidence): hkpSimulation::collideEntitiesBroadPhaseDiscrete
 extern TlsFn FUN_00d9b080;
 static __forceinline void eventF3(const char* tag,TlsFn get) {
  Stream* s=(Stream*)get(DAT_0126835c); TimerEvent* p=(TimerEvent*)s->pos;
@@ -2021,6 +2025,7 @@ struct Simulation {
 };
 // Advances the simulation by one time step, integrating island entities and invoking world and island callbacks.
 // @f3 0x0097f810
+// Proposed name (inferred, medium confidence): hkpSimulation::integrateInternal
 // Integrates every active simulation island for one step: sets up the solver step values, applies actions,
 // steps or solves each island, and fires the post-integrate callbacks. Timer commands are written to the
 // per-thread monitor stream along the way.

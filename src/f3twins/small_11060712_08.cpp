@@ -148,6 +148,7 @@ void __cdecl FUN_00c07b90(void*);
 void __cdecl FUN_00c07bfa(void*);
 __int64 __cdecl FUN_00c18799(void*);
 
+// Proposed name (inferred, low confidence): _ftelli64
 __int64 __cdecl FUN_00c18a75(void* a)
 {
     __int64 r;
@@ -166,6 +167,7 @@ void __cdecl FUN_00c07b90(void*);
 void __cdecl FUN_00c07bfa(void*);
 int __cdecl FUN_00c18abf(void*, int, int, int);
 
+// Proposed name (inferred, low confidence): _fseeki64
 int __cdecl FUN_00c18b58(void* a, int b, int c, int d)
 {
     int r;

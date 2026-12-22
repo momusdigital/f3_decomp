@@ -1787,6 +1787,7 @@ struct CloneOwner513 {
     void FUN_00cc7600(FUN_00d4fe80*, CloneData513*);
 };
 // @f3 0x0094b1a0
+// Proposed name (inferred, medium confidence): hkPrismaticConstraintCinfo::CloneData
 struct S_0094b1a0_ThreadMemory
 {
     static DWORD s_tlsIndex;

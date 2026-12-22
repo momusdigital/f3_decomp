@@ -179,6 +179,7 @@ struct FUN_00e90db0_shell
 };
 
 // @fnv 0x00e90db0
+// Proposed name (inferred, low confidence): NiDX9RenderState::SaveShaders
 void FUN_00e90db0_shell::CopyFieldValues()
 {
     char* p = (char*)this;
@@ -219,6 +220,7 @@ int __fastcall CallVtableSlot39WithField1108(char* self, int)
 }
 
 // @fnv 0x00e91020
+// Proposed name (inferred, low confidence): NiDX9RenderState::GetDeclaration
 void* __fastcall FUN_00e91020(char* self, int)
 {
     if (self[0x1100])
@@ -310,6 +312,7 @@ struct FUN_00e91060_shell : NiDX9RenderState
 
 // If arg is non-zero and the byte at offset 0x1100 is set, clears the int fields at 0x110c and 0x1110 when they equal arg.
 // @fnv 0x00e91060
+// Proposed name (inferred, low confidence): NiDX9RenderState::ClearDeclaration
 void FUN_00e91060_shell::FUN_00e91060(int arg)
 {
     if (arg && unk1100)
@@ -513,6 +516,7 @@ struct NiDX9ErrorShader : NiD3DShader
 };
 // If the byte at offset 0x10 is zero, calls NiD3DShader::Initialize and then FUN_00e90970(this) on success; returns false on failure, otherwise true.
 // @fnv 0x00e90a50
+// Proposed name (inferred, medium confidence): NiDX9ErrorShader::Initialize
 bool NiDX9ErrorShader::FUN_00e90a50()
 {
     if (unk10 == 0)
@@ -720,6 +724,7 @@ struct FUN_00e90e00_shell
 };
 // If a2 is set, copies f10E0 into f10E4; when a1 differs from f10E0, stores a1 and calls the helper's vtable slot 92 with it.
 // @fnv 0x00e90e00
+// Proposed name (inferred, low confidence): NiDX9RenderState::SetVertexShader
 void FUN_00e90e00_shell::SetValue(int aiValue, bool abCopyCurrent)
 {
     if (abCopyCurrent)
@@ -757,6 +762,7 @@ struct S
 };
 // Sets cur to a when a is non-null and differs from cur (or flag is set), optionally saving cur into prev, then calls p->Foo(a).
 // @fnv 0x00e90ec0
+// Proposed name (inferred, low confidence): NiDX9RenderState::SetFVF
 void S::FUN_00e90ec0(void* pNew, bool bSavePrev)
 {
     if (!pNew)
@@ -775,6 +781,7 @@ struct FUN_00e90f60_Holder : NiDX9RenderState
     void FUN_00e90f60(void*);
 };
 // @fnv 0x00e90f60
+// Proposed name (inferred, low confidence): NiDX9RenderState::ClearFVF
 void FUN_00e90f60_Holder::FUN_00e90f60(void* pTarget)
 {
     if (!pTarget)
@@ -895,6 +902,7 @@ struct S
     void FUN_00e90fc0(void* a, bool b);
 };
 // @fnv 0x00e90fc0
+// Proposed name (inferred, low confidence): NiDX9RenderState::SetDeclaration
 void S::FUN_00e90fc0(void* apTarget, bool abSavePrevious)
 {
     if (!apTarget)
@@ -915,6 +923,7 @@ struct FUN_00e910a0_shell : NiDX9RenderState
     void FUN_00e910a0(int, int, int, int);
 };
 // @fnv 0x00e910a0
+// Proposed name (inferred, medium confidence): NiD3DRenderState::SetSamplerState
 void FUN_00e910a0_shell::FUN_00e910a0(int a1, int aiIndex, int aiValue, int aiUnused)
 {
     unsigned short v = DAT_0126f92c[aiIndex];
@@ -937,6 +946,7 @@ struct FUN_00e91120_shell : NiDX9RenderState
     void FUN_00e91120(int, int);
 };
 // @fnv 0x00e91120
+// Proposed name (inferred, low confidence): NiD3DRenderState::RestoreSamplerState
 void FUN_00e91120_shell::FUN_00e91120(int a1, int a2)
 {
     unsigned short idx = DAT_0126f92c[a2];
@@ -958,6 +968,7 @@ struct FUN_00e91160_shell
 };
 
 // @fnv 0x00e91160
+// Proposed name (inferred, medium confidence): NiDX9RenderState::ScalarDeletingDestructor
 void* __thiscall FUN_00e91160_shell::FUN_00e91160(int aiFlags)
 {
     m_p = &DAT_010f088c;
@@ -979,6 +990,7 @@ struct FUN_00e91190_Holder : NiDX9RenderState
 };
 // If b differs from the byte at this+0x1114 and the object at this+0x10FC has a nonzero byte at 0x5D5, stores b and calls two virtual methods.
 // @fnv 0x00e91190
+// Proposed name (inferred, medium confidence): NiDX9RenderState::SetSoftwareVertexProcessing
 void FUN_00e91190_Holder::SetFlag(bool b)
 {
     if (b == unk1114)
@@ -1392,6 +1404,7 @@ struct FUN_00e90dd0_shell
 };
 
 // @fnv 0x00e90dd0
+// Proposed name (inferred, low confidence): NiDX9RenderState::RestoreShaders
 void FUN_00e90dd0_shell::FUN_00e90dd0()
 {
     vfn_41();
@@ -1409,6 +1422,7 @@ struct Dummy_00e90e70
 };
 // Clears f10E0 (calling a virtual slot on f10F8 with 0) or f10E4 when either equals arg.
 // @fnv 0x00e90e70
+// Proposed name (inferred, low confidence): NiDX9RenderState::ClearVertexShader
 void Dummy_00e90e70::ClearIfMatches(void* pValue)
 {
     if (f10E0 == pValue)
@@ -2012,6 +2026,7 @@ struct FUN_00e90ac0_cls
 
 // Releases m_pSub, resets the vtable, decrements DAT_011f4400, and optionally frees this with FUN_00aa1460 when acFlags bit 0 is set.
 // @fnv 0x00e90ac0
+// Proposed name (inferred, medium confidence): NiDX9TextureManager::ScalarDeletingDestructor
 FUN_00e90ac0_cls* FUN_00e90ac0_cls::FUN_00e90ac0(unsigned char acFlags)
 {
     FUN_00e90ac0_Sub* pSub = m_pSub;
@@ -4339,6 +4354,7 @@ char FnvTexRefFlagGet::FUN_00e902e0()
 
 void __cdecl LinkPalette();
 // @fnv 0x00e91700
+// Only jumps to 0x009333c0.
 void __cdecl FUN_00e91700()
 {
     LinkPalette();

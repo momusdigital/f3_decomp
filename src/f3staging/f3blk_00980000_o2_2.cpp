@@ -995,6 +995,7 @@ hkReal hkpSimpleWorldRayCaster::hkpSimpleWorldRayCaster_addBroadPhaseHandle( con
 }   // namespace f3m_009841b0
 
 // @f3 0x0098b8c0
+// Proposed name (inferred, medium confidence): hkMultiThreadCheck::staticQuit
 namespace f3m_0098b8c0 {
 namespace n98b8c0 {
 struct Lock {

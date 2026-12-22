@@ -3,6 +3,7 @@
 
 // Copies 4 bytes from src into this object at offset 8 when src is non-null.
 // @f3 0x00bb0380
+// Proposed name (inferred, medium confidence): std::fill
 namespace f3m_00bb0380 {
 struct Elem_00bb0380 {
     int unk00, unk04, unk08, unk0c;

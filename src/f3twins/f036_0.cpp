@@ -27,6 +27,7 @@ unsigned __stdcall FUN_00c21cb0(unsigned a)
     return IMP_00d9b02c(a);
 }
 
+// Only jumps to DSOUND.dll's ordinal 11.
 unsigned __stdcall FUN_00c21cb6(unsigned a)
 {
     return IMP_00d9b034(a);
@@ -39,31 +40,37 @@ unsigned __stdcall FUN_00c21cbc(unsigned a)
     return IMP_00d9b408(a);
 }
 
+// Only jumps to libvorbisfile.dll's ov_read.
 unsigned __stdcall FUN_00c21cc2(unsigned a)
 {
     return IMP_00d9b41c(a);
 }
 
+// Only jumps to libvorbisfile.dll's ov_pcm_total.
 unsigned __stdcall FUN_00c21cc8(unsigned a)
 {
     return IMP_00d9b418(a);
 }
 
+// Only jumps to libvorbisfile.dll's ov_seekable.
 unsigned __stdcall FUN_00c21cce(unsigned a)
 {
     return IMP_00d9b414(a);
 }
 
+// Only jumps to libvorbisfile.dll's ov_info.
 unsigned __stdcall FUN_00c21cd4(unsigned a)
 {
     return IMP_00d9b410(a);
 }
 
+// Only jumps to libvorbisfile.dll's ov_open_callbacks.
 unsigned __stdcall FUN_00c21cda(unsigned a)
 {
     return IMP_00d9b40c(a);
 }
 
+// Only jumps to XINPUT1_3.dll's ordinal 3.
 unsigned __stdcall FUN_00c21ce0(unsigned a)
 {
     return IMP_00d9b364(a);

@@ -26,6 +26,7 @@ extern G_ G;
 extern int cnt;
 void Cleanup();
 struct C : B { char pad[0x5c]; void* f60; virtual ~C(); };
+// Proposed name (inferred, low confidence): BoltShaderProperty::~BoltShaderProperty
 C::~C()
 {
     G.M(f60);
@@ -153,6 +154,7 @@ void __cdecl FUN_0088d050();
 void __cdecl FUN_0088cfb0();
 void __cdecl FUN_0088def0();
 
+// Proposed name (inferred, low confidence): NiDX9RendererSDM::Init
 void FUN_0088d280()
 {
     if (DAT_01091964 == 0) {

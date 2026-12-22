@@ -1053,6 +1053,7 @@ struct PoolBlock40
 };
 
 // @f3 0x008f6e10
+// Proposed name (inferred, medium confidence): hkThreadMemory::onStackOverflow
 struct Stream8F6E10
 {
     int unk00, unk04, unk08;

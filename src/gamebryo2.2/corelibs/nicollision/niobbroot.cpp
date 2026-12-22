@@ -65,6 +65,7 @@ struct S_00eb6030
 };
 // Returns 0 if this equals other, otherwise forwards both objects' unk8 and unk50 values to the bound Test method.
 // @fnv 0x00eb6030
+// Proposed name (inferred, low confidence): NiOBBRoot::FindIntersect
 int S_00eb6030::TestAgainst(S_00eb6030* other, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
 {
     if (this == other)
@@ -135,6 +136,7 @@ struct FUN_00eb5ff0_cls
 
 // If this differs from other, calls w2 on this->unk8 with other->unk8 and both objects' unk50 values, returning its result.
 // @fnv 0x00eb5ff0
+// Proposed name (inferred, low confidence): NiOBBRoot::TestIntersect
 unsigned char FUN_00eb5ff0_cls::CompareBounds(FUN_00eb5ff0_cls* other, int a2, int a3, int a4, int a5)
 {
     if (this == other)

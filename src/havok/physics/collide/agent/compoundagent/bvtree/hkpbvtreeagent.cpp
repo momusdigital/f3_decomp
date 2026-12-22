@@ -44,6 +44,7 @@ struct S_d2f5a0
 };
 // Iterates the entry array and calls v9(a) on each entry whose m_obj is non-null.
 // @fnv 0x00d2f5a0
+// Proposed name (inferred, medium confidence): hkpBvTreeAgent::invalidateTim
 void S_d2f5a0::FUN_00d2f5a0(int a)
 {
     for (S_d2f5a0_Entry *it = m_aiIndexedValues.begin(), *pEnd = m_aiIndexedValues.end(); it != pEnd; ++it)
@@ -126,6 +127,7 @@ extern "C" void __stdcall FUN_00d315d0(void* arg0, void* arg1, void* arg2, void*
 void __cdecl hkpBvTreeAgent_staticGetPenetrations(void* apA, void* apB, void* apC, void* apD);
 
 // @fnv 0x00d315f0
+// Proposed name (inferred, medium confidence): hkpBvTreeAgent::getPenetrations
 void __stdcall FUN_00d315f0(void* apA, void* apB, void* apC, void* apD)
 {
     hkpBvTreeAgent_staticGetPenetrations(apA, apB, apC, apD);
@@ -657,6 +659,7 @@ class ShapeCollectionAgent
 
 // Iterates m_pAgents, creating or cleaning up collision agents per shape key based on filter results, and processes contact points when enabled.
 // @f3 0x009b7fa0
+// Proposed name (inferred, medium confidence): hkpBvTreeAgent::updateShapeCollectionFilter
 namespace Native1495 {
 CollisionAgent* __cdecl FUN_00990590();
 struct Collection:HkShape{virtual void v04();virtual void v08();virtual void v0c();virtual void v10();virtual const ShapeContainer* GetShapeContainer()const;};

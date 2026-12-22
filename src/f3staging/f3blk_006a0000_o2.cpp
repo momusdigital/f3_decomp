@@ -2942,6 +2942,7 @@ void Effect::FUN_006ba9d0(void* argument)
 }   // namespace f3m_006ba9d0
 
 // @f3 0x006a8f30
+// Proposed name (inferred, medium confidence): MobileObject::DeleteCurrentProcess
 namespace f3m_006a8f30 {
 namespace f3_006a8f30 {
 struct Owner {
@@ -4118,6 +4119,7 @@ Object6bab* FUN_006bab90(int first,int second,int third)
 }   // namespace f3m_006bab90
 
 // @f3 0x006bb880
+// Proposed name (inferred, medium confidence): TelekinesisEffect::~TelekinesisEffect
 namespace f3m_006bb880 {
 namespace f3_006bb880 {
 struct FUN_006a2740 {
@@ -4169,6 +4171,7 @@ public:
 void BSSimpleArray<NiPointer<ParticleShaderProperty>,1024>::FUN_006b5840(){this->BSSimpleArray::~BSSimpleArray();}
 
 // @f3 0x006b9db0
+// Proposed name (inferred, medium confidence): ScriptEffect::ScriptEffect
 extern char DAT_00e0c0fc;
 namespace f3m_006b9db0 {
 namespace Task0558 {
@@ -5284,6 +5287,7 @@ unsigned short Owner::FUN_006b9fe0(int arg){
 }
 
 // @f3 0x006a8d30
+// Proposed name (inferred, medium confidence): bhkCharacterControllerCinfo::SetPosition
 namespace f3m_006a8d30 {
 struct Vector8d30 { float x; float y; float z; void FUN_006a8d30(const Vector8d30*); };
 void Vector8d30::FUN_006a8d30(const Vector8d30* source) { x=(float)(source->x*0.1428767293691635); y=(float)(source->y*0.1428767293691635); z=(float)(source->z*0.1428767293691635); }
@@ -7207,6 +7211,7 @@ void Owner6a57::FUN_006a57b0() {
 }   // namespace f3m_006a57b0
 
 // @f3 0x006be970
+// Proposed name (inferred, low confidence): FalloutAudioMedia::GetMediaPosition
 namespace PlaybackTimeA {
 struct Clock;
 struct ClockOps {void* unk00;void* unk04;void* unk08;void* unk0c;void* unk10;void* unk14;void* unk18;int (__stdcall *Time)(Clock*,double*);};
@@ -10425,6 +10430,7 @@ void Owner::FUN_006a2f50(void* target) { FUN_006a1080(target); Effect* effect=FU
 }   // namespace f3m_006a2f50
 
 // @f3 0x006be850
+// Proposed name (inferred, medium confidence): CBSAReader::ScalarDeletingDestructor
 namespace deletee85 {
 extern void* DAT_00e0c7e4[]; extern void* DAT_00e0c7a4[]; extern void* DAT_00e0c788[];
 struct Heap {void FUN_0086ba60(void*);}; extern Heap DAT_01090a78;
@@ -10720,6 +10726,7 @@ void(__thiscall*Apply)(Object*,void*);};struct Object{Table*table;};struct Node{
 }   // namespace f3m_006a2710
 
 // @f3 0x006a7200
+// Proposed name (inferred, medium confidence): ChameleonEffect::Update
 namespace f3m_006a7200 {
 struct Owner6A7200{void FUN_006bcda0(float);void FUN_006a7200(float);};
 void Owner6A7200::FUN_006a7200(float value){FUN_006bcda0(value);}
@@ -11438,6 +11445,7 @@ void Owner::FUN_006a7130(void* arg){ActiveEffect_LoadGame(arg);DAT_01079ca4->FUN
 }   // namespace f3m_006a7130
 
 // @f3 0x006ad910
+// Proposed name (inferred, medium confidence): bhkCharacterController::GetCollisionGroup
 namespace f3m_006ad910 {
 struct FlagsRecord {
  int unk00;
@@ -17651,6 +17659,7 @@ void ActiveEffect::FUN_006a85b0(ActiveEffect* apTarget)
 }   // namespace f3m_006a85b0
 
 // @f3 0x006a8f80
+// Proposed name (inferred, medium confidence): bhkCharacterController::SetQuickSimulate
 namespace f3m_006a8f80 {
 namespace F3_6a8f80 {
 struct Obj { char pad[0x294]; unsigned flags; void FUN_006a8f80(bool); };
@@ -22109,6 +22118,7 @@ int __cdecl FUN_006b7a70(f3m_006b7a70::Obj6b7a70* a, f3m_006b7a70::Obj6b7a70* b)
 }
 
 // @f3 0x006a7ee0
+// Proposed name (inferred, low confidence): FrenzyEffect::CreateInstance
 namespace Task1152 {
 struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -22949,6 +22959,7 @@ MagicModelHitEffect::MagicModelHitEffect(void* actor,void* context,float time):M
 }   // namespace f3m_006b29b0
 
 // @f3 0x006b57b0
+// Proposed name (inferred, low confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_006b57b0 {
 struct IntArray6B57;
 struct StringArray6B57;
@@ -23126,6 +23137,7 @@ Effect6A2740::~Effect6A2740(){for(N6A2740::List* node=list;node;node=node->next)
 }   // namespace f3m_006a2740
 
 // @f3 0x006be940
+// Proposed name (inferred, low confidence): FalloutAudioMedia::MediaStop
 namespace f3m_006be940 {
 extern unsigned int DAT_01079028;
 extern int DAT_010790fc;
@@ -23554,6 +23566,7 @@ MagicShaderHitEffect::MagicShaderHitEffect(void* caster, f3m_006b5ae0::EffectArg
 }
 
 // @f3 0x006a30d0
+// Compiler-made: moves this by -0x260 and jumps to 0x006a30e0.
 namespace f3m_006a30d0 {
 namespace task1302 {
 struct Primary{virtual void* FUN_006a30d0(unsigned int);
@@ -38485,6 +38498,7 @@ MagicBoltProjectile::~MagicBoltProjectile()
 }
 
 // @f3 0x006aa6b0
+// Proposed name (inferred, medium confidence): bhkCharacterController::GetGamePosition
 namespace f3m_006aa6b0 {
 
 namespace f3m_006aa6b0 {
@@ -50626,6 +50640,7 @@ Result6a11b0* __cdecl FUN_006a11b0(int arg0) {
 }
 
 // @f3 0x006bd640
+// Proposed name (inferred, low confidence): FalloutAudioMedia::MakeFinalePath
 namespace f3m_6bd640 {
 extern "C" char* __cdecl strchr(const char*, int);
 extern "C" int __cdecl strcpy_s(char*, unsigned int, const char*);
@@ -52900,6 +52915,7 @@ void Owner::FUN_006bc590(void* object,float value,int unused){if(selected!=-1){f
 }   // namespace f3m_006bc590
 
 // @f3 0x006bf300
+// Proposed name (inferred, low confidence): FalloutAudioMedia::StartMusicTransition
 extern unsigned DAT_0107902c,DAT_01079030,DAT_01079028;extern int DAT_01079130;extern unsigned short DAT_01079038,DAT_0107903c;extern float DAT_00f6c270,DAT_00f6c26c,DAT_01079034;
 namespace f3m_006bf300 {
 namespace Small553 {
@@ -55729,6 +55745,7 @@ void f3m_006aa4b0::MagicProjectile::FUN_006aa4b0()
 }
 
 // @f3 0x006be9e0
+// Proposed name (inferred, medium confidence): FalloutAudioMedia::SetVolume
 #include <math.h>
 struct AudioSettings6be {
     float FUN_00bcf720();
@@ -62340,6 +62357,7 @@ void __stdcall FUN_006ad2b0(Actor* actor, NiPoint3 point, Source* source, float 
 }   // namespace f3m_006ad2b0
 
 // @f3 0x006becf0
+// Proposed name (inferred, low confidence): FalloutAudioMedia::OpenMedia
 struct _GUID { unsigned long Data1; unsigned short Data2; unsigned short Data3; unsigned char Data4[8]; };
 typedef _GUID GUID;
 typedef long HRESULT;
@@ -65042,6 +65060,7 @@ void LockEffect::FUN_006a8bf0()
 }   // namespace f3m_006a8bf0
 
 // @f3 0x006bdd60
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 extern int DAT_00e0c5c0;
 namespace f3m_006bdd60 {
 namespace f3m_006bdd60 {
@@ -65062,6 +65081,7 @@ void Obj::FUN_006bdd60() {
 }   // namespace f3m_006bdd60
 
 // @f3 0x006b5580
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00e0b8a4;
 namespace f3m_006b5580 {
 namespace f3m_006b5580 {
@@ -65116,6 +65136,7 @@ bool __cdecl FUN_006bdcd0(MusicForm* track) {
 }   // namespace f3m_006bdcd0
 
 // @f3 0x006a2ea0
+// Only jumps to 0x006a2740.
 namespace f3m_006a2ea0 {
 namespace f3m_006a2ea0 {
 struct Obj {

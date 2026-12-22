@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0099ddd0
+// Proposed name (inferred, medium confidence): hkpBoxMotion::applyPointImpulse
 extern double _gModifierZero;
 namespace f3m_0099ddd0 {
 
@@ -84,6 +85,7 @@ void Motion::FUN_0099ddd0(const Vec4& imp, const Vec4& point)
 }   // namespace f3m_0099ddd0
 
 // @f3 0x00990f00
+// Proposed name (inferred, low confidence): hkp3AxisSweep::shiftBroadPhase
 namespace f3m_00990f00 {
 struct __declspec(align(16)) Vec990 {
     float x,y,z,w;
@@ -118,6 +120,7 @@ void Body990::FUN_00990f00(Vec990* in, Vec990* out, int arg) {
 }   // namespace f3m_00990f00
 
 // @f3 0x0099dfc0
+// Proposed name (inferred, medium confidence): hkpBoxMotion::getProjectedPointVelocity
 namespace f3m_0099dfc0 {
 struct hkQuadReal { float v[4]; };
 class hkMatrix3;
@@ -4537,6 +4540,7 @@ hkAgentNnMachine_processAgentByCommand(entry,0,input,numTim,output,mgr);
 }  // namespace f3m_00999610
 
 // @f3 0x00981af0
+// Proposed name (inferred, medium confidence): hkpMultiThreadedSimulation::processAgentNnEntries
 #include <new>
 namespace f3m_00981af0 {
 // A live byte workspace backs the actual agent, post-collide and thread objects, in their natural aligned order.
@@ -6138,6 +6142,7 @@ void hkpMultiThreadedSimulation::FUN_00981af0( const hkArray<hkpAgentNnEntry*>& 
 }   // namespace f3m_00981af0
 
 // @f3 0x00997130
+// Proposed name (inferred, medium confidence): hkp3AxisSweep::addObjectBatch
 // 0x00997130: hkp3AxisSweep::addObjectBatch(hkArray<hkpBroadPhaseHandle*>& addObjectList, hkArray<hkAabb>&
 // addAabbList, hkArray<hkpBroadPhaseHandlePair>& newPairs) of Havok 5.5.0 (hkpInternal, hkp3AxisSweep.cpp, compiled
 // with /MT /Ox /Ob1 /Oi /Ot /GF /GS-). Adds a batch of objects to the 3-axis sweep: grows the node array and the
@@ -7085,6 +7090,7 @@ void hkp3AxisSweep::FUN_00997130(hkArray<hkpBroadPhaseHandle*>& addObjectList, h
 }  // namespace f3m_00997130
 
 // @f3 0x009925d0
+// Proposed name (inferred, medium confidence): hkp3AxisSweep::querySingleAabbWithCollector
 // 0x009925d0: hkp3AxisSweep::querySingleAabbWithCollector(const hkAabb& aabbIn, hkpBroadPhaseCastCollector*
 // collector) const of Havok 5.5.0 (hkpInternal, hkp3AxisSweep.cpp, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Reports every object whose box overlaps the query box to the collector: a bit field over the nodes on the

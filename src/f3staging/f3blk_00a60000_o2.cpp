@@ -1290,6 +1290,7 @@ char* caller_00a631e0(void)
 }   // namespace f3m_00a631e0
 
 // @f3 0x00a70700
+// Proposed name (inferred, medium confidence): hkpPairwiseCollisionFilter::~hkpPairwiseCollisionFilter
 #include <windows.h>
 extern int FUN_00e81d3c, FUN_00e81d30, FUN_00e81d1c, FUN_00e81d10, FUN_00e81d04, FUN_00e81cec;
 extern int FUN_00dcc494, FUN_00e32018, FUN_00e32030, FUN_00e32044, FUN_00e32024, FUN_00dcd094;
@@ -1581,6 +1582,7 @@ void StatisticsOwner::FUN_00a774b0(StatisticsCollector* collector)
 }   // namespace f3m_00a774b0
 
 // @f3 0x00a76110
+// Proposed name (inferred, medium confidence): hkpLinearParametricCurve::getPointsToDraw
 namespace f3m_00a76110 {
 struct PoolA { void FUN_008f6d90(void* p, unsigned int size, int tag); void* FUN_008f6d30(unsigned int size, int tag); };
 struct Vec4A { float x, y, z, w; Vec4A& operator=(const Vec4A& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
@@ -2060,6 +2062,7 @@ int Class_a61590::FUN_00a61590(unsigned char flag) {
 }   // namespace f3m_00a61590
 
 // @f3 0x00a76280
+// Proposed name (inferred, low confidence): hkpFakeRigidBodyDeactivator::shouldDeactivateHighFrequency
 namespace f3m_00a76280 {
 void __stdcall FUN_00a76280(unsigned char* data, int unused)
 {
@@ -2233,6 +2236,7 @@ void* __cdecl FUN_00a63eb0(int arg1) {
 }   // namespace f3m_00a63eb0
 
 // @f3 0x00a77800
+// Proposed name (inferred, medium confidence): hkpCollisionFilterList::addCollisionFilter
 namespace f3m_00a77800 {
 namespace f3m_00a77800 {
 extern void __cdecl FUN_00901f10(void*, int);
@@ -2427,6 +2431,7 @@ f3m_00a65510::Object* f3m_00a65510::Object::FUN_00a65510(unsigned int flags)
 }
 
 // @f3 0x00a70830
+// Proposed name (inferred, medium confidence): hkpPairwiseCollisionFilter::disableCollisionPair
 namespace f3m_00a70830 {
 extern "C" void __cdecl FUN_00901f10(void* apArray, int aiElemSize);
 
@@ -2565,6 +2570,7 @@ FUN_00a622e0::~FUN_00a622e0()
 }   // namespace f3m_00a622e0
 
 // @f3 0x00a7df30
+// Proposed name (inferred, low confidence): hkChainedClassNameRegistry::setNextRegistry
 namespace f3m_00a7df30 {
 struct RefObj00a7df30 {
     virtual ~RefObj00a7df30();
@@ -3307,6 +3313,7 @@ FUN_00a66fa0::FUN_00a66fa0(const Vector4* a, const Vector4* b) : FUN_009a4660(3)
 }   // namespace f3m_00a66fa0
 
 // @f3 0x00a601b0
+// Proposed name (inferred, low confidence): hkArray::operator=
 namespace f3m_00a601b0 {
 struct hkThreadMemory {
     void FUN_008f6d90(void* p, int size, int cls) throw();
@@ -3671,6 +3678,7 @@ Obj71730* __thiscall Obj71730::FUN_00a71730(int unused)
 }   // namespace f3m_00a71730
 
 // @f3 0x00a76aa0
+// Proposed name (inferred, medium confidence): hkpGroupFilter::~hkpGroupFilter
 extern int DAT_00e84fdc;
 extern int DAT_00e84fd0;
 extern int DAT_00e84fbc;
@@ -3895,6 +3903,7 @@ Owner::Owner():FUN_009a4660(5) {
 }   // namespace f3m_00a6ad30
 
 // @f3 0x00a7def0
+// Proposed name (inferred, medium confidence): hkChainedClassNameRegistry::~hkChainedClassNameRegistry
 extern int DAT_00e87e30;
 extern int DAT_00dcc494;
 namespace f3m_00a7def0 {
@@ -4128,6 +4137,7 @@ void __thiscall Obj66f60::FUN_00a66f60(Float4_66f60* first, Float4_66f60* second
 }   // namespace f3m_00a66f60
 
 // @f3 0x00a74260
+// Proposed name (inferred, medium confidence): hkpConstrainedSystemFilter::hkpConstrainedSystemFilter
 namespace f3m_00a74260 {
 extern void FUN_00e7bf10();
 extern void FUN_00e83d8c();
@@ -4174,6 +4184,7 @@ Obj74260* Obj74260::FUN_00a74260(int param)
 }   // namespace f3m_00a74260
 
 // @f3 0x00a61b20
+// Proposed name (inferred, medium confidence): hkServerDebugDisplayHandler::updateGeometry
 namespace f3m_00a61b20 {
 struct OtherA61 {
     unsigned int unk000;
@@ -4346,6 +4357,7 @@ void Shape7de0::FUN_00a67de0(const float* a_pValues, int a_iId) {
 }   // namespace f3m_00a67de0
 
 // @f3 0x00a76290
+// Proposed name (inferred, low confidence): hkpFakeRigidBodyDeactivator::shouldDeactivateLowFrequency
 namespace f3m_00a76290 {
 void __stdcall FUN_00a76290(void* p, int x)
 {
@@ -4491,6 +4503,7 @@ Obj* Obj::FUN_00a66ed0(unsigned int flags) {
 }   // namespace f3m_00a66ed0
 
 // @f3 0x00a72c30
+// Proposed name (inferred, medium confidence): hkpMultiRayShape::calcContentStatistics
 extern char DAT_00e87bc8;
 extern char DAT_00e87bc0;
 namespace f3m_00a72c30 {
@@ -4574,6 +4587,7 @@ FUN_00a760c0::FUN_00a760c0() : m_f08(0.01f), m_b0c(0) {
 }   // namespace f3m_00a760c0
 
 // @f3 0x00a712e0
+// Proposed name (inferred, medium confidence): hkpPulleyConstraintData::hkpPulleyConstraintData
 extern int DAT_01268d94;
 namespace f3m_00a712e0 {
 
@@ -4622,6 +4636,7 @@ FUN_00a712e0::FUN_00a712e0() : m_w10(3), m_w40(0x14) {
 }   // namespace f3m_00a712e0
 
 // @f3 0x00a70640
+// Proposed name (inferred, medium confidence): hkpPairwiseCollisionFilter::entityRemovedCallback
 namespace f3m_00a70640 {
 namespace f3m_00a70640 {
 struct ShapeListener;
@@ -4747,6 +4762,7 @@ void Owner::hkpPoweredChainData_addConstraintInfoInBodySpace(const Vector4& a,co
 }
 
 // @f3 0x00a691f0
+// Proposed name (inferred, low confidence): GetOrCreateDisplayGeometry
 #include <new>
 namespace f3m_00a691f0 {
 struct Block { Block* next; };
@@ -4817,6 +4833,7 @@ Obj* Owner::FUN_00a691f0(hkArray<Obj*>& out)
 }
 
 // @f3 0x00a67d60
+// Proposed name (inferred, medium confidence): hkDisplayBox::hkDisplayBox
 namespace f3m_00a67d60 {
 extern char off_00e80ec4;                 // value stored at +0x00
 
@@ -4918,6 +4935,7 @@ Dst66* Dst66::FUN_00a66ff0() {
 }   // namespace f3m_00a66ff0
 
 // @f3 0x00a67db0
+// Proposed name (inferred, medium confidence): hkDisplayBox::hkDisplayBox
 extern char off_00e80ec4;
 namespace f3m_00a67db0 {
 
@@ -4975,6 +4993,7 @@ void State00a64860::FUN_00a64860() {
 }   // namespace f3m_00a64860
 
 // @f3 0x00a7dfc0
+// Proposed name (inferred, medium confidence): hkChainedClassNameRegistry::hkChainedClassNameRegistry
 extern char off_00e7e550;
 extern char off_00e87e30;
 namespace f3m_00a7dfc0 {
@@ -5305,6 +5324,7 @@ void C00a72a30::FUN_00a72a30(int index, void* output)
 }   // namespace f3m_00a72a30
 
 // @f3 0x00a72650
+// Proposed name (inferred, medium confidence): hkpPointToPlaneConstraintData::hkpPointToPlaneConstraintData
 extern int DAT_01268df4;
 namespace f3m_00a72650 {
 struct hkVector4
@@ -6330,6 +6350,7 @@ Target* __thiscall Target::FUN_00a76fc0(Addr04* second, Addr04* first, float f)
 }   // namespace f3m_00a76fc0
 
 // @f3 0x00a7e010
+// Proposed name (inferred, medium confidence): hkChainedClassNameRegistry::ScalarDeletingDestructor
 extern unsigned int DAT_010f3170;
 namespace f3m_00a7e010 {
 // FUN_00a7e010 - deleting-dtor style wrapper in a Havok ref-counted object.

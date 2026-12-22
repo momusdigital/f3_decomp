@@ -38,6 +38,7 @@ struct BlendCopy : NiBlendInterpolator
 };
 
 // @fnv 0x00a37510
+// Proposed name (inferred, medium confidence): NiBlendInterpolator::CopyMembers
 void BlendCopy::FUN_00a37510(NiBlendInterpolator* destination, CloningProcess* process)
 {
     FUN_00aa1000(destination, process);
@@ -491,6 +492,7 @@ struct Blend100
 };
 
 // @fnv 0x00a37980
+// Proposed name (inferred, medium confidence): NiBlendInterpolator::LoadBinary
 void Blend100::FUN_00a37980(Stream100& stream)
 {
 

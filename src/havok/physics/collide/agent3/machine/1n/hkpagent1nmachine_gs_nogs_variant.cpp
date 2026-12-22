@@ -2718,6 +2718,7 @@ return HK_CONTACT_PAIR_NO_CONFLICT;
 }
 return HK_CONTACT_PAIR_REJECT_NEW;}
 // @f3 0x00a2a7c0
+// Proposed name (inferred, low confidence): resolveContactPointConflicts
 extern hkResult __cdecl hkCalcMultiPenetrationDepth(const hkTransform&,const hkpConvexShape*,const hkpConvexShape**,int,const hkTransform&,hkContactPoint**);
 extern "C" void* (__stdcall* DAT_00fdf044)(unsigned long);
 extern hkThreadLocalData<StringCursor*> g_pMonitorStream;

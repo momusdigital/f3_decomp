@@ -380,6 +380,7 @@ void SerialOwner::FUN_004018f0() {
 }
 
 // @f3 0x00401f30
+// Proposed name (inferred, low confidence): FloorFloat
 float FUN_00401f30(float value) {
     float rounded = (float)(int)value;
     return (float)(!(value - rounded >= 0.0) ? (double)rounded - 1.0 : (double)rounded);
@@ -551,6 +552,7 @@ FUN_0041e240_cls* FUN_0041e240_cls::FUN_0041e240()
 }
 
 // @f3 0x0040c6f0
+// Proposed name (inferred, medium confidence): ExtraDataList::GetWaterType
 struct FUN_0040c6f0_result
 {
     char pad[0xc];
@@ -592,6 +594,7 @@ void CleanupObject::FUN_00401110()
 }
 
 // @f3 0x00401630
+// Proposed name (inferred, medium confidence): AlchemyItem::GetCost
 struct ConditionalValue
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -659,6 +662,7 @@ struct ValueOwner {int unk00; float value; float* FUN_00401eb0();};
 float* ValueOwner::FUN_00401eb0() {if(this) return &value; DAT_0116d104=0.0f; return &DAT_0116d104;}
 
 // @f3 0x00401f10
+// Proposed name (inferred, low confidence): EffectItem::GetActorValue
 struct TypeRecord {unsigned int unk00;
 unsigned int unk04;
 unsigned int unk08;
@@ -728,6 +732,7 @@ void ExtraDataOwner40::FUN_0040b930()
 }
 
 // @f3 0x00401b00
+// Proposed name (inferred, low confidence): BSStringT<char>::BSStringT
 struct FUN_00401b00
 {
     int unk00;
@@ -768,6 +773,7 @@ void ExtraDataOwner40::FUN_0040b960()
 }   // namespace f3m_0040b960
 
 // @f3 0x0040d020
+// Proposed name (inferred, medium confidence): ExtraDataList::GetMerchantContainer
 int __cdecl FUN_0040d020(void) {
     int* ptr = reinterpret_cast<int*>(BaseExtraList_GetExtraData(0x3c));
     if (ptr != 0) {
@@ -1195,6 +1201,7 @@ bool Obj409fc0::ExtraOcclusionPlaneRefData_Compare(const Obj409fc0 &other) const
 }
 
 // @f3 0x0041f1c0
+// Proposed name (inferred, medium confidence): ExtraActivateRef::ExtraActivateRef
 struct Base41f1c0 {
     unsigned char unk04;
     int unk08;
@@ -1315,6 +1322,7 @@ void SwapRecord_408c::FUN_00408cc0()
 }
 
 // @f3 0x0040c420
+// Proposed name (inferred, medium confidence): ExtraDataList::GetEnableStateParent
 struct ExtraEntry_40c420
 {
     void** vtable;
@@ -1360,6 +1368,7 @@ int FUN_0040d4a0() {
 }   // namespace f3m_0040d4a0
 
 // @f3 0x0040acc0
+// Proposed name (inferred, medium confidence): ExtraDataList::GetPoison
 namespace f3m_0040acc0 {
 struct LookupRecord40 {
     int unk00;
@@ -1475,6 +1484,7 @@ FUN_0041f0b0::~FUN_0041f0b0()
 }   // namespace f3m_0041f0b0
 
 // @f3 0x00401e90
+// Proposed name (inferred, medium confidence): Setting::~Setting
 namespace f3m_00401e90 {
 struct MemoryManager {void FUN_0086ba60(void*);};
 extern MemoryManager DAT_01090a78;
@@ -1574,6 +1584,7 @@ void ExtraDataOwner40::FUN_0040b9a0()
 }   // namespace f3m_0040b9a0
 
 // @f3 0x004021b0
+// Proposed name (inferred, low confidence): EffectItem::CopyConditions
 namespace f3m_004021b0 {
 struct StoredValue
 {
@@ -1889,6 +1900,7 @@ ExtraHasNoRumors::ExtraHasNoRumors(unsigned char value) : ExtraByteBase(0x4e), f
 }
 
 // @f3 0x00409c90
+// Proposed name (inferred, low confidence): BSOcclusionPlane::SetRotation
 struct RotationValues { float values[9]; };
 class TransformOwner
 {
@@ -2508,6 +2520,7 @@ FUN_004059c0_Obj* FUN_004059c0_Obj::FUN_004059c0() {
 }
 
 // @f3 0x0040dca0
+// Proposed name (inferred, medium confidence): ExtraDataList::GetRadiation
 struct ExtraFloatData { int unk00; int unk04; int unk08; float value; };
 class ExtraFloatOwner
 {
@@ -2726,6 +2739,7 @@ bool ExtraEncounterZone::ExtraEncounterZone_Compare(const BSExtraData* other) co
 }   // namespace f3m_0041dbd0
 
 // @f3 0x0040aba0
+// Proposed name (inferred, medium confidence): ExtraDataList::GetOriginalReference
 struct Extra0aba0 {
     int unk00; int unk04; int unk08;
     int data;
@@ -2997,6 +3011,7 @@ bool FUN_00407b80(RItemStandIn407b* apA, RItemStandIn407b* apB)
 }   // namespace f3m_00407b80
 
 // @f3 0x0040be10
+// Proposed name (inferred, medium confidence): ExtraDataList::GetPackageExtraTarget
 int __stdcall BaseExtraList_GetExtraData(int value);
 
 int __cdecl FUN_0040be10() {
@@ -3351,6 +3366,7 @@ void __thiscall FUN_00409c70_Obj::FUN_00409c70(unsigned int* source) {
 }
 
 // @f3 0x0040ced0
+// Proposed name (inferred, low confidence): ExtraDataList::GetCollisionData
 namespace f3m_0040ced0 {
 struct Entry { int unk00; int unk04; int unk08; int unk0C; };
 
@@ -3459,6 +3475,7 @@ void ExtraListStandIn412::FUN_00412250()
 }
 
 // @f3 0x00409fa0
+// Proposed name (inferred, low confidence): ExtraOcclusionPlaneRefData::Endian
 #include <stdlib.h>
 
 class Digest409f
@@ -3615,6 +3632,7 @@ void Triple408F::FUN_00408ff0(const Triple408F* source)
 }
 
 // @f3 0x0040a990
+// Proposed name (inferred, medium confidence): ExtraDataList::GetAnimation
 class BSExtraData_a990
 {
   public:
@@ -3674,6 +3692,7 @@ bool ExtraList4124::FUN_00412450(void* item)
 }
 
 // @f3 0x00408df0
+// Proposed name (inferred, low confidence): IsNearlyEqual
 bool FUN_00408df0(float a, float b, float epsilon)
 {
     if (epsilon < 0.0f)
@@ -5182,6 +5201,7 @@ void BaseExtraListc710::FUN_0040c710(void* value)
 }
 
 // @f3 0x0041cb30
+// Proposed name (inferred, low confidence): Animation::GetSequenceGroupID
 struct FUN_0041cb30_Object {
     unsigned short unk4C;
     unsigned short unk4E;
@@ -5699,6 +5719,7 @@ FUN_0041d690::FUN_0041d690() : BSExtraData(0x16)
 }   // namespace f3m_0041d690
 
 // @f3 0x00402b10
+// Proposed name (inferred, medium confidence): SettingCollectionMap::~SettingCollectionMap
 class Setting;
 
 class FUN_00402490 {
@@ -6475,6 +6496,7 @@ bool FUN_004017e0_obj::FUN_004017e0() {
 }
 
 // @f3 0x0040e7e0
+// Proposed name (inferred, low confidence): NiPointer<ActorCause>::~NiPointer<ActorCause>
 struct Target0040e7e0 {
     void FUN_005a22f0();
 };
@@ -6717,6 +6739,7 @@ int __cdecl FUN_0040ab00()
 }
 
 // @f3 0x0040ac40
+// Proposed name (inferred, low confidence): ExtraDataList::GetUses
 namespace f3m_0040ac40 {
 
 struct ExtraList40a4c0
@@ -6792,6 +6815,7 @@ float __cdecl FUN_0040ad20()
 }   // namespace f3m_0040ad20
 
 // @f3 0x0040cdf0
+// Proposed name (inferred, medium confidence): ExtraDataList::GetPatrolRefData
 int __stdcall BaseExtraList_GetExtraData(int size);
 
 int __cdecl FUN_0040cdf0()
@@ -6814,6 +6838,7 @@ float __cdecl FUN_0040d5b0() {
 }
 
 // @f3 0x0040af10
+// Proposed name (inferred, medium confidence): ExtraDataList::GetSeed
 int __stdcall BaseExtraList_GetExtraData(int size);
 
 unsigned char __cdecl FUN_0040af10()
@@ -6825,6 +6850,7 @@ unsigned char __cdecl FUN_0040af10()
 }
 
 // @f3 0x0040d6b0
+// Proposed name (inferred, medium confidence): ExtraDataList::GetXTarget
 int __stdcall BaseExtraList_GetExtraData(int size);
 int __cdecl FUN_0040d6b0() {
     int* result = (int*)BaseExtraList_GetExtraData(0x44);
@@ -6867,6 +6893,7 @@ int __cdecl FUN_0040bdd0() {
 }
 
 // @f3 0x00412270
+// Proposed name (inferred, medium confidence): ExtraDataList::GetMultiBound
 int __stdcall BaseExtraList_GetExtraData(int size);
 
 int __cdecl FUN_00412270()
@@ -6890,6 +6917,7 @@ unsigned char __cdecl FUN_0040bc00()
 }
 
 // @f3 0x0040bc20
+// Proposed name (inferred, medium confidence): ExtraDataList::GetTerminalLockState
 namespace f3m_0040bc20 {
 
 struct ExtraList40a4c0
@@ -6911,6 +6939,7 @@ unsigned char __cdecl FUN_0040bc20()
 }   // namespace f3m_0040bc20
 
 // @f3 0x0040c2a0
+// Proposed name (inferred, medium confidence): ExtraDataList::GetExtraLevelItemIndex
 int __stdcall BaseExtraList_GetExtraData(int size);
 int __cdecl FUN_0040c2a0() {
     int* result = (int*)BaseExtraList_GetExtraData(0x2f);
@@ -6921,6 +6950,7 @@ int __cdecl FUN_0040c2a0() {
 }
 
 // @f3 0x0040bdf0
+// Proposed name (inferred, medium confidence): ExtraDataList::GetPackageExtraIndex
 namespace f3m_0040bdf0 {
 
 struct ExtraList40a4c0
@@ -6966,6 +6996,7 @@ unsigned char __cdecl FUN_0040be70()
 }   // namespace f3m_0040be70
 
 // @f3 0x0040be90
+// Proposed name (inferred, medium confidence): ExtraDataList::GetPackageExtraActivate
 namespace f3m_0040be90 {
 
 struct ExtraList40a4c0
@@ -6991,6 +7022,7 @@ unsigned char __cdecl FUN_0040be90()
 }   // namespace f3m_0040be90
 
 // @f3 0x0040bf60
+// Proposed name (inferred, medium confidence): ExtraDataList::GetTrespassPackage
 namespace f3m_0040bf60 {
 
 struct ExtraList40a4c0
@@ -7011,6 +7043,7 @@ int __cdecl FUN_0040bf60()
 }   // namespace f3m_0040bf60
 
 // @f3 0x0040c2c0
+// Proposed name (inferred, medium confidence): ExtraDataList::GetPersistentCell
 namespace f3m_0040c2c0 {
 
 struct ExtraList40a4c0
@@ -7083,6 +7116,7 @@ int __cdecl FUN_0040c7e0()
 }   // namespace f3m_0040c7e0
 
 // @f3 0x0040ca00
+// Proposed name (inferred, medium confidence): ExtraDataList::GetOpenCloseActivateRef
 namespace f3m_0040ca00 {
 
 struct ExtraList40a4c0
@@ -7174,6 +7208,7 @@ int __cdecl FUN_0040cdd0()
 }   // namespace f3m_0040cdd0
 
 // @f3 0x0040ce10
+// Proposed name (inferred, low confidence): ExtraDataList::GetOcclusionPlaneRefData
 namespace f3m_0040ce10 {
 
 struct ExtraList40a4c0
@@ -7194,6 +7229,7 @@ int __cdecl FUN_0040ce10()
 }   // namespace f3m_0040ce10
 
 // @f3 0x0040ce60
+// Proposed name (inferred, low confidence): ExtraDataList::GetPortalRefData
 namespace f3m_0040ce60 {
 
 struct ExtraList40a4c0
@@ -7214,6 +7250,7 @@ int __cdecl FUN_0040ce60()
 }   // namespace f3m_0040ce60
 
 // @f3 0x0040cf50
+// Proposed name (inferred, medium confidence): ExtraDataList::GetActorPackageData
 namespace f3m_0040cf50 {
 
 struct ExtraList40a4c0
@@ -7438,6 +7475,7 @@ int Ref_004022f0::EffectItem_GetMagnitude() {
 }
 
 // @f3 0x0040c590
+// Proposed name (inferred, low confidence): ExtraDataList::SetEnableStateFlags
 int __stdcall BaseExtraList_GetExtraData(int);
 void __stdcall FUN_0040c590(int a1)
 {
@@ -7569,6 +7607,7 @@ Point40b9f0 FUN_0040b9f0_Obj::FUN_0040b9f0(int arg)
 }
 
 // @f3 0x0040aca0
+// Proposed name (inferred, medium confidence): ExtraDataList::GetCharge
 extern float DAT_00db38b8;
 
 float __cdecl FUN_0040aca0() {
@@ -7756,21 +7795,25 @@ struct Owner597{Extra597* BaseExtraList_GetExtraData(unsigned char);unsigned int
 unsigned int Owner597::FUN_0040bbe0(){Extra597* extra=BaseExtraList_GetExtraData(4);if(!extra)return reinterpret_cast<unsigned int>(extra);return extra->value;}
 
 // @f3 0x0040bbf0
+// Proposed name (inferred, medium confidence): ExtraDataList::GetMusicType
 struct Extra598{int unk00,unk04,unk08;unsigned int value;};
 struct Owner598{Extra598* BaseExtraList_GetExtraData(unsigned char);unsigned int FUN_0040bbf0();};
 unsigned int Owner598::FUN_0040bbf0(){Extra598* extra=BaseExtraList_GetExtraData(7);if(!extra)return reinterpret_cast<unsigned int>(extra);return extra->value;}
 
 // @f3 0x0040bc70
+// Proposed name (inferred, medium confidence): ExtraDataList::GetImageSpace
 struct Extra599{int unk00,unk04,unk08;unsigned int value;};
 struct Owner599{Extra599* BaseExtraList_GetExtraData(unsigned char);unsigned int FUN_0040bc70();};
 unsigned int Owner599::FUN_0040bc70(){Extra599* extra=BaseExtraList_GetExtraData(89);if(!extra)return reinterpret_cast<unsigned int>(extra);return extra->value;}
 
 // @f3 0x004117d0
+// Proposed name (inferred, medium confidence): ExtraDataList::GetEditorID
 struct Extra600{int unk00,unk04,unk08;unsigned int value;};
 struct Owner600{Extra600* BaseExtraList_GetExtraData(unsigned char);unsigned int FUN_004117d0();};
 unsigned int Owner600::FUN_004117d0(){Extra600* extra=BaseExtraList_GetExtraData(6);if(!extra)return reinterpret_cast<unsigned int>(extra);return extra->value;}
 
 // @f3 0x0040a9b0
+// Proposed name (inferred, medium confidence): ExtraDataList::GetExtraLight
 namespace f3m_0040a9b0 {
 struct Extra614{int unk00,unk04,unk08;unsigned int value;};
 struct Owner614{Extra614* BaseExtraList_GetExtraData(unsigned char);unsigned int FUN_0040a9b0();};
@@ -7818,6 +7861,7 @@ unsigned int Owner619::FUN_0040b460(){Extra619* extra=BaseExtraList_GetExtraData
 }   // namespace f3m_0040b460
 
 // @f3 0x0040be30
+// Proposed name (inferred, medium confidence): ExtraDataList::GetPackageExtraComplete
 namespace f3m_0040be30 {
 struct Extra620{int unk00,unk04,unk08,unk0c,unk10,unk14;unsigned char value;};
 struct Owner620{Extra620* BaseExtraList_GetExtraData(unsigned char);unsigned char FUN_0040be30();};
@@ -7826,6 +7870,7 @@ unsigned char Owner620::FUN_0040be30(){Extra620* extra=BaseExtraList_GetExtraDat
 }   // namespace f3m_0040be30
 
 // @f3 0x0040d890
+// Proposed name (inferred, medium confidence): ExtraDataList::GetEmittanceSource
 namespace f3m_0040d890 {
 struct Extra621{int unk00,unk04,unk08;unsigned int value;};
 struct Owner621{Extra621* BaseExtraList_GetExtraData(unsigned char);unsigned int FUN_0040d890();};
@@ -7833,6 +7878,7 @@ unsigned int Owner621::FUN_0040d890(){Extra621* extra=BaseExtraList_GetExtraData
 }   // namespace f3m_0040d890
 
 // @f3 0x0040d980
+// Proposed name (inferred, medium confidence): ExtraDataList::GetMultiBoundRef
 namespace f3m_0040d980 {
 struct Extra622{int unk00,unk04,unk08;unsigned int value;};
 struct Owner622{Extra622* BaseExtraList_GetExtraData(unsigned char);unsigned int FUN_0040d980();};
@@ -7848,6 +7894,7 @@ unsigned int Owner623::FUN_0040da70(){Extra623* extra=BaseExtraList_GetExtraData
 }   // namespace f3m_0040da70
 
 // @f3 0x0040dc00
+// Proposed name (inferred, medium confidence): ExtraDataList::GetRadius
 namespace f3m_0040dc00 {
 struct Extra624{int unk00,unk04,unk08;float value;};
 struct Owner624{Extra624* BaseExtraList_GetExtraData(unsigned char);float FUN_0040dc00();};
@@ -7863,6 +7910,7 @@ unsigned int Owner625::FUN_0040ddc0(){Extra625* extra=BaseExtraList_GetExtraData
 }   // namespace f3m_0040ddc0
 
 // @f3 0x0040deb0
+// Proposed name (inferred, medium confidence): ExtraDataList::GetSavedAnimation
 namespace f3m_0040deb0 {
 struct Extra626{int unk00,unk04,unk08;unsigned int value;};
 struct Owner626{Extra626* BaseExtraList_GetExtraData(unsigned char);unsigned int FUN_0040deb0();};
@@ -7870,6 +7918,7 @@ unsigned int Owner626::FUN_0040deb0(){Extra626* extra=BaseExtraList_GetExtraData
 }   // namespace f3m_0040deb0
 
 // @f3 0x0040e3e0
+// Proposed name (inferred, medium confidence): ExtraDataList::GetModelSwap
 namespace f3m_0040e3e0 {
 struct Extra627{int unk00,unk04,unk08;unsigned int value;};
 struct Owner627{Extra627* BaseExtraList_GetExtraData(unsigned char);unsigned int FUN_0040e3e0();};
@@ -7885,6 +7934,7 @@ unsigned int Owner628::FUN_0040e590(){Extra628* extra=BaseExtraList_GetExtraData
 }   // namespace f3m_0040e590
 
 // @f3 0x00411f00
+// Proposed name (inferred, low confidence): ExtraDataList::GetRoomRefData
 namespace f3m_00411f00 {
 struct Extra629{int unk00,unk04,unk08;unsigned int value;};
 struct Owner629{Extra629* BaseExtraList_GetExtraData(unsigned char);unsigned int FUN_00411f00();};
@@ -7951,6 +8001,7 @@ Owner640* Owner640::FUN_00403260(){first=0;second=0;table=&DAT_00db3cdc;third=0;
 }   // namespace f3m_00403260
 
 // @f3 0x0040c510
+// Proposed name (inferred, medium confidence): ExtraDataList::GetEnableStateInverse
 namespace f3m_0040c510 {
 struct Extra641{int unk00,unk04,unk08,unk0c;unsigned char flags;};
 struct Owner641{Extra641* BaseExtraList_GetExtraData(unsigned char);unsigned char FUN_0040c510();};
@@ -9281,6 +9332,7 @@ float Owner::FUN_0040bb50()
 }
 
 // @f3 0x0040c550
+// Proposed name (inferred, low confidence): ExtraDataList::GetEnableStatePopIn
 namespace f3m_0040c550 {
 namespace Match675 {
 struct Extra {
@@ -9427,6 +9479,7 @@ int Owner::FUN_0040cac0(void* key)
 }   // namespace f3m_0040cac0
 
 // @f3 0x0040e6b0
+// Proposed name (inferred, low confidence): ExtraDataList::GetSayToExtraValue
 namespace f3m_0040e6b0 {
 namespace Match687 {
 struct Extra { int unk00; int unk04; int unk08; int unk0c; int value; };
@@ -10814,6 +10867,7 @@ int Owner829::FUN_0040cea0(int index) {
 }   // namespace f3m_0040cea0
 
 // @f3 0x0040e880
+// Proposed name (inferred, low confidence): BSSimpleArray::_ConstructItems
 #include <new>
 namespace f3m_0040e880 {
 namespace f3m_0040e880 {
@@ -12283,6 +12337,7 @@ void ExtraList_2020::FUN_00412020(void* value)
 }
 
 // @f3 0x00403870
+// Proposed name (inferred, medium confidence): BSStringT<char>::VSPrintF
 #include <stdio.h>
 #include <stdarg.h>
 namespace f3m_00403870 {
@@ -14393,6 +14448,7 @@ void __stdcall FUN_0040d110(float* outF, int* outI) {
 }   // namespace f3m_0040d110
 
 // @f3 0x00410f00
+// Proposed name (inferred, medium confidence): ExtraDataList::GetbhkWorld
 namespace f3m_00410f00 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 struct RefObj410f00 {
@@ -20083,6 +20139,7 @@ void Owner693::FUN_00402b80()
 }   // namespace f3m_00402b80
 
 // @f3 0x00405170
+// Proposed name (inferred, low confidence): EffectSettingCollection::ClearData
 namespace f3m_00405170 {
 struct Item896 {
     virtual void slot00();
@@ -32662,6 +32719,7 @@ ExtraHavok::~ExtraHavok() {
 }   // namespace f3m_00409750
 
 // @f3 0x00407b10
+// Proposed name (inferred, low confidence): MagicSystem::GetMagicFailureSound
 namespace f3m_407b10 {
 extern "C" int DAT_0106c818;
 extern "C" int DAT_0106c81c;
@@ -34724,6 +34782,7 @@ FUN_00406d70 __stdcall FUN_004073c0(int code) {
 }   // namespace f3m_004073c0
 
 // @f3 0x004029a0
+// Proposed name (inferred, low confidence): BSTCaseInsensitiveStringMap::~BSTCaseInsensitiveStringMap
 extern int DAT_00db39c0;
 namespace f3m_004029a0 {
 struct CleanupOwner4029 { void* table; void FUN_00402490(); void FUN_004029a0(); };
@@ -34811,6 +34870,7 @@ EffectItem* EffectItemList::FUN_00403750(int aiType, bool abPositive)
 }   // namespace f3m_00403750
 
 // @f3 0x00403cf0
+// Proposed name (inferred, medium confidence): EffectItemList::BuildMenuString
 namespace f3m_00403cf0 {
 
 
@@ -38503,6 +38563,7 @@ bool f3m_00407960::MagicItemObject::FUN_00407960(TESFile* file)
 }   // namespace f3m_00407960
 
 // @f3 0x00409af0
+// Proposed name (inferred, low confidence): NiSinCos
 namespace f3m_00409af0 {
 void __cdecl FUN_00409af0(float angle, float* sine, float* cosine)
 {

@@ -5940,6 +5940,7 @@ struct WeightScene
 };
 // Sums light contributions, adds ambient and diffuse terms, and returns the total weighted lighting value at a position.
 // @fnv 0x00b5b610
+// Proposed name (inferred, low confidence): ShadowSceneNode::CalculateLightLevel
 float WeightScene::FUN_00b5b610(WeightVec position, int* count, float* ambient, float* diffuse, WeightVec target,
                                 int flags)
 {
@@ -9684,6 +9685,7 @@ inline int valid(Sub2* q)
 }
 
 // @f3 0x00ae1c90
+// Proposed name (inferred, low confidence): ShadowSceneNode::ApplyLightListToGeometry
 namespace f3m_ae1c90
 {
     struct View;

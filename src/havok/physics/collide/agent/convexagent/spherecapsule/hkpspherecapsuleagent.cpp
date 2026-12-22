@@ -43,6 +43,7 @@ public:
 // @fnv 0x00d3e2b0
 inline void FUN_00d3e2b0_cls::v0(int aiValue) { aiValue; }
 
+// Proposed name (inferred, medium confidence): hkpSphereCapsuleAgent::cleanup
 void FUN_00d3e2b0_cls::FUN_00d3e2b0(int a1)
 {
     if (m_w0c != 0xffff) {
@@ -156,6 +157,7 @@ struct S_00d3ef70_Collector {
 };
 
 // @f3 0x009c80e0
+// Proposed name (inferred, medium confidence): hkpSphereCapsuleAgent::staticGetPenetrations
 extern unsigned long DAT_0116913c;
 extern const char str_00e7f2c0[];
 extern const char str_00e32798[];

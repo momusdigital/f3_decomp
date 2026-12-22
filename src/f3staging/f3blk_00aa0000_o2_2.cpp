@@ -2079,6 +2079,7 @@ bool Scheduler::FUN_00aa3df0(ScanState* state, __int64* keyOut, WorkItemRef* ite
 }   // namespace f3m_00aa3df0
 
 // @f3 0x00aa4430
+// Proposed name (inferred, low confidence): IOManager::PopQueuedTask
 namespace f3m_00aa4430 {
 extern void* (__stdcall * const g_tlsGet_00aa4430)(unsigned long);
 extern int (__stdcall * const g_tlsSet_00aa4430)(unsigned long, void*);

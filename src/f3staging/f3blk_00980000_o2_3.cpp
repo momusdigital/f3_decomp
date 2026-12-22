@@ -3,6 +3,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x0098b810
+// Proposed name (inferred, medium confidence): hkMultiThreadCheck::staticInit
 namespace f3m_0098b810 {
 namespace w98b810
 {
@@ -88,6 +89,7 @@ void __cdecl FUN_0098b810(void)
 }   // namespace f3m_0098b810
 
 // @f3 0x0098b7d0
+// Proposed name (inferred, low confidence): hkMultiThreadCheck::unmarkForWrite
 extern void* g_lock_0098b7d0;
 namespace f3m_0098b7d0 {
 
@@ -224,6 +226,7 @@ void caller_of_FUN_009988c0() { hkAgentNnMachine_DeallocateLastEntry(g_state_998
 }   // namespace f3m_009988c0
 
 // @f3 0x00987cb0
+// Proposed name (inferred, medium confidence): hkpSimpleConstraintContactMgr::ScalarDeletingDestructor
 namespace f3m_00987cb0 {
 // FUN_00987cb0 = Havok 5.5.0 hkpSimpleConstraintContactMgr::`scalar deleting destructor' (hkpDynamics.lib, hkpSimpleConstraintContactMgr.obj;
 // ??_GhkpSimpleConstraintContactMgr@@UAEPAXI@Z). The stock release object is byte-identical to the game.

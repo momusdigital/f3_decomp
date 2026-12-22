@@ -14,6 +14,7 @@ extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 extern int DAT_011011ec;
 
 // @fnv 0x00ee88e0
+// Proposed name (inferred, medium confidence): NiShaderDeclaration::ScalarDeletingDestructor
 NiShaderDeclaration* __thiscall NiShaderDeclaration::FUN_00ee88e0(unsigned int flags)
 {
     *reinterpret_cast<void**>(this) = &DAT_011011ec;

@@ -1746,6 +1746,7 @@ struct S_00da40e0_Input
 };
 
 // @f3 0x00a2b440
+// Proposed name (inferred, low confidence): UpdateEntryCollisionFilter
 struct S_00da40e0_CollisionInputF3
 {
     S_00da40e0_Dispatcher* m_pCollisionDispatcher;
@@ -1807,6 +1808,7 @@ struct ShapeCollectionFilter1n
 };
 
 // @f3 0x00a2b310
+// Proposed name (inferred, low confidence): UpdateShapeCollectionFilterVisitor
 struct S_00da40e0_CollisionInputFields
 {
     S_00da40e0_Dispatcher* m_pCollisionDispatcher;

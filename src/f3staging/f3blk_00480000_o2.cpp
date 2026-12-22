@@ -1003,6 +1003,7 @@ void UpdateOwner::FUN_0049dd00(unsigned int time, bool propertiesEnabled) {
 }
 
 // @f3 0x0048c940
+// Proposed name (inferred, low confidence): NiTPointerList::GetAt
 class StoredObject {
 public:
     void IncRefCount();
@@ -1086,6 +1087,7 @@ StoredObject* StoredList::FUN_0048c940(unsigned int index) {
 }
 
 // @f3 0x004916d0
+// Proposed name (inferred, low confidence): NiPoint2::operator+
 struct Pt2_4916d0 {
     float x;
     float y;
@@ -1782,6 +1784,7 @@ empty:
 }
 
 // @f3 0x004932b0
+// Proposed name (inferred, medium confidence): BSRenderState::RestoreUserClipPlaneEnables
 namespace Counter301 { extern unsigned int DAT_01175a9c; }
 void __cdecl FUN_00b0ded0(unsigned int a, unsigned int b, unsigned int c, unsigned int d,
                          unsigned int e, unsigned int f, unsigned int g);
@@ -1984,6 +1987,7 @@ void __cdecl FUN_004931f0(unsigned int index, unsigned int first, unsigned int s
 }
 
 // @f3 0x00492fe0
+// Proposed name (inferred, low confidence): SleepPendingDelay
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 namespace Delay340 { extern unsigned int DAT_0106fd28; }
 void __cdecl FUN_00492fe0() {
@@ -2666,6 +2670,7 @@ void Owner::FUN_00486f50()
 }
 
 // @f3 0x00496d50
+// Proposed name (inferred, low confidence): TESWaterSystem::UpdateWaterShaderPropertiesForList
 namespace f3m_00496d50 {
 struct WalkEntry {
     WalkEntry* next;
@@ -3793,6 +3798,7 @@ void S2::FUN_0049c950(Obj49c950* obj)
 }   // namespace f3m_0049c950
 
 // @f3 0x00491570
+// Proposed name (inferred, medium confidence): SettingT<RendererSettingCollection>::SettingT
 // FUN_00491570: constructor of a setting object (derived from a string-like base
 // whose destructor frees the data pointer).  Registers itself with a lazily
 // created manager singleton through the manager's second virtual function.
@@ -5099,6 +5105,7 @@ void __cdecl Main_CreateMenuRootNode3D()
 }
 
 // @f3 0x00491620
+// Proposed name (inferred, medium confidence): SettingT<RendererSettingCollection>::SettingT
 // FUN_00491620: constructor of SettingT<RendererSettingCollection> (vtable 0xdb8fd0).
 // It registers itself with the RendererSettingCollection singleton, creating that
 // singleton on first use (its constructor is inlined, size 0x114).
@@ -5579,6 +5586,7 @@ void Owner49f050::FUN_0049f050(int value)
 }
 
 // @f3 0x00491390
+// Proposed name (inferred, medium confidence): INIPrefSettingCollection::QInstance
 namespace f3m_00491390 {
 struct QHeap91 { void* FUN_0086b930(unsigned n); };
 extern QHeap91 DAT_01090a78;
@@ -6940,6 +6948,7 @@ void FUN_0048f9e0()
 }
 
 // @f3 0x004940a0
+// Proposed name (inferred, low confidence): CreateTriShape
 namespace f3m_004940a0 {
 __declspec(thread) int g_threadCurrentOwner494 = 59;  // initial value from the TLS template
 
@@ -10685,6 +10694,7 @@ void Owner486::FUN_00486e40(int a1, Pair486* list)
 }
 
 // @f3 0x0048b290
+// Proposed name (inferred, low confidence): ItemChange::GetStatString
 namespace f3m_0048b290 {
 struct Heap48b290 { void* FUN_0086b930(unsigned int bytes); void FUN_0086ba60(void* p); };
 extern Heap48b290 DAT_01090a78;
@@ -10755,6 +10765,7 @@ none:
 }
 
 // @f3 0x0048d370
+// Proposed name (inferred, low confidence): NiTreeCtrl::AddControllerTreeItems
 #include <windows.h>
 #include <string.h>
 namespace f3m_0048d370 {
@@ -12484,6 +12495,7 @@ bool Region::FUN_0049eb40(File* file)
 }
 
 // @f3 0x0049ffc0
+// Proposed name (inferred, medium confidence): TESRegionDataManager::LoadRegionData
 #include <string.h>
 namespace f3m_0049ffc0 {
 
@@ -12747,6 +12759,7 @@ bool Region::FUN_0049ffc0(File* file, Owner* owner)
 }
 
 // @f3 0x0048d760
+// Proposed name (inferred, low confidence): NiTreeCtrl::AddViewerStringItems
 #include <windows.h>
 namespace f3m_0048d760 {
 namespace f3m_0048d760 {
@@ -18543,6 +18556,7 @@ bool Owner48ad::InventoryChanges_HasScript()
 }   // namespace f3m_0048ad70
 
 // @f3 0x0048fdf0
+// Proposed name (inferred, low confidence): Renderer::SetGammaRamp
 #include <math.h>
 extern float DAT_0106f6d4;
 namespace f3m_0048fdf0 {
@@ -26968,6 +26982,7 @@ bool Q48::FUN_0048f1c0(TNode* node, unsigned int* idx)
 }   // namespace f3m_0048f1c0
 
 // @f3 0x0048d0c0
+// Proposed name (inferred, low confidence): NiTreeCtrl::AddModifierTreeItems
 namespace f3m_0048d0c0 {
 
 
@@ -27145,6 +27160,7 @@ void Owner48::FUN_0048d0c0(HTREEITEM parent,CA4D780Object* obj) {
 }   // namespace f3m_0048d0c0
 
 // @f3 0x0048c980
+// Proposed name (inferred, low confidence): NiTreeCtrl::ExpandItemsRecursive
 extern char DAT_0106f370[260];
 namespace f3m_0048c980 {
 namespace f3m_0048c980 {
@@ -27483,6 +27499,7 @@ struct Owner{virtual void v000(); virtual void v004(); virtual void v008(); virt
 }   // namespace f3m_00493150
 
 // @f3 0x0048e9a0
+// Proposed name (inferred, low confidence): NiTreeCtrl::BuildTree
 #include <windows.h>
 namespace f3m_0048e9a0 {
 
@@ -32994,6 +33011,7 @@ void Owner::FUN_00480390(bool add, void* b, bool free)
 }
 
 // @f3 0x0048cf30
+// Proposed name (inferred, low confidence): NiTreeCtrl::SelectAndExpandItem
 namespace f3m_0048cf30 {
 
 struct S0048cf30_Heap {
@@ -41884,6 +41902,7 @@ int __cdecl FUN_0048be80(void* buf, unsigned int size) {
 }
 
 // @f3 0x0048d070
+// Proposed name (inferred, medium confidence): NiTArray::~NiTArray
 namespace f3m_0048d070 {
 namespace fn_0048d070 {
 void __cdecl NiFree(void* ptr);
@@ -41937,6 +41956,7 @@ void __cdecl FUN_004918b0() {
 }
 
 // @f3 0x0048d050
+// Proposed name (inferred, medium confidence): NiTMap::ScalarDeletingDestructor
 extern void* g_heap_0048d050;
 namespace f3m_0048d050 {
 namespace fn_0048d050 {

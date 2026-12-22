@@ -34,6 +34,7 @@ struct NiExtraDataController : NiObjectNET
 };
 
 // @fnv 0x00a57400
+// Proposed name (inferred, medium confidence): NiExtraDataController::PostLinkObject
 void NiExtraDataController::FUN_00a57400(NiStream& kStream)
 {
     NiObjectNET::LinkObject(kStream);

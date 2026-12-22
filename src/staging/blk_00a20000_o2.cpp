@@ -76,6 +76,7 @@ struct FUN_00a2cc10_T {
 };
 
 // @fnv 0x00a2cc10
+// Proposed name (inferred, low confidence): NiStepBoolKey::Copy
 void __cdecl FUN_00a2cc10(FUN_00a2cc10_T* dst, const FUN_00a2cc10_T* src)
 {
     dst->f = src->f;
@@ -4762,6 +4763,7 @@ void __cdecl NiEulerRotKey_Copy(void* pvDest, void* pvSrc)
 void __cdecl CompareHelpers(int a, int b);
 
 // @fnv 0x00a2a1a0
+// Only jumps to 0x00bd12d0.
 void __cdecl FUN_00a2a1a0(int a, int b)
 {
     CompareHelpers(a, b);
@@ -5184,6 +5186,7 @@ extern "C" void __stdcall _vector_constructor_iterator(void*, unsigned int, unsi
 extern "C" void Clear();
 // Allocates a raw block for count ElemA2 items, writes the count at the front, and constructs the elements via _vector_constructor_iterator.
 // @fnv 0x00a2ced0
+// Proposed name (inferred, low confidence): NiStepColorKey::CreateArray
 void* __cdecl FUN_00a2ced0(unsigned int count) {
     unsigned int total;
     new(total) ElemA2[count];

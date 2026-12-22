@@ -10,6 +10,7 @@ struct NiPSysEmitterPlanarAngleCtlr : NiPSysModifierFloatCtlr
 };
 
 // @fnv 0x00c2b560
+// Proposed name (inferred, low confidence): NiPSysEmitterPlanarAngleCtlr::GetModValue
 void NiPSysEmitterPlanarAngleCtlr::FUN_00c2b560(float& fValue)
 {
     fValue = *(float*)((char*)*(void**)((char*)this + 0x3c) + 0x28);
@@ -50,6 +51,7 @@ struct FUN_00c2b570_class : NiPSysEmitterPlanarAngleCtlr
     void __thiscall FUN_00c2b570(float fValue);
 };
 // @fnv 0x00c2b570
+// Proposed name (inferred, low confidence): NiPSysEmitterPlanarAngleCtlr::SetModValue
 void __thiscall FUN_00c2b570_class::FUN_00c2b570(float fValue)
 {
     unk3C->unk28 = fValue;

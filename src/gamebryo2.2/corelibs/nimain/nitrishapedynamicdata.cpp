@@ -87,6 +87,7 @@ struct S00a81830
 };
 // Calls FUN_00a7b8c0 on this and, when bit 0 of a is set, frees this with _delete, then returns this.
 // @fnv 0x00a81830
+// Proposed name (inferred, medium confidence): NiDX9ImplicitBufferData::ScalarDeletingDestructor
 void* S00a81830::Destroy(unsigned int auiFlags)
 {
     FUN_00a7b8c0(this);

@@ -172,6 +172,7 @@ void* __fastcall FUN_00a3a8a0(FUN_00a3a8a0_t* self, int unused, unsigned short i
 
 // Stores pkInterpolator into the morph controller's interpolator slot at usIndex, releasing the old interpolator and incrementing the new one's ref count.
 // @fnv 0x00a3a8b0
+// Proposed name (inferred, medium confidence): NiGeomMorpherController::SetInterpolator
 void __fastcall FUN_00a3a8b0(NiGeomMorpherController* self, int, NiInterpolator* pkInterpolator, unsigned short usIndex)
 {
     NiInterpolator** slot = reinterpret_cast<NiInterpolator**>(&self->m_pInterpolatorItems[usIndex]);
@@ -214,6 +215,7 @@ struct FUN_00a3a940_t
     float b;
 };
 // @fnv 0x00a3a940
+// Proposed name (inferred, low confidence): NiGeomMorpherController::InterpItem::InterpItem
 FUN_00a3a940_t* __fastcall FUN_00a3a940(FUN_00a3a940_t* self, int)
 {
     self->a = 0;
@@ -952,6 +954,7 @@ class A3A750Controller : public A3A750TimeController
 };
 
 // @fnv 0x00a3a750
+// Proposed name (inferred, medium confidence): NiGeomMorpherController::SetTarget
 void A3A750Controller::FUN_00a3a750(A3A750Target* pkTarget)
 {
     if (pkTarget->IsAVObject())

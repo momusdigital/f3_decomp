@@ -461,6 +461,7 @@ void S0096de30_caller()
 }
 
 // @f3 0x009644a0
+// Proposed name (inferred, low confidence): hkQsTransform::isApproximatelyEqual
 namespace f3m_009644a0 {
 class S009644a0_Bool
 {
@@ -537,6 +538,7 @@ S009644a0_Bool S009644a0_QsTransform::FUN_009644a0(const S009644a0_QsTransform& 
 }   // namespace f3m_009644a0
 
 // @f3 0x0096ae60
+// Proposed name (inferred, medium confidence): bhkCharacterStateFlying::Update
 struct S96ae60_Input
 {
     float m00;
@@ -1007,6 +1009,7 @@ void __cdecl FUN_00977e70(const Vec4& position, const S977e_Quat& rotation, S977
 }   // namespace f3m_00977e70
 
 // @f3 0x009792a0
+// Proposed name (inferred, low confidence): hkVector4::equals4
 namespace f3m_009792a0 {
 namespace c4_009792a0 {
 
@@ -1038,6 +1041,7 @@ bool __cdecl FUN_009792a0(const Vec4& a, const Vec4& b)
 }   // namespace f3m_009792a0
 
 // @f3 0x009769e0
+// Proposed name (inferred, medium confidence): hkpInertiaTensorComputer::setShapeVolumeMassProperties
 namespace f3m_009769e0 {
 namespace c4_009769e0 {
 
@@ -1391,6 +1395,7 @@ void f3m_0096cac0::Rotation::FUN_0096cac0()
 }   // namespace f3m_0096cac0
 
 // @f3 0x0096ba00
+// Proposed name (inferred, medium confidence): bhkCharacterStateJumping::Update
 // Jumping state Update: swing the character's up-row and drive the jump lift.
 
 #include <math.h>
@@ -1582,6 +1587,7 @@ void State::FUN_0096c050(CtrlX* ctrl)
 }   // namespace f3m_0096c050
 
 // @f3 0x009738d0
+// Proposed name (inferred, low confidence): hkpInertiaTensorComputer::computeVertexCloudMassProperties
 // 0x009738d0: hkpInertiaTensorComputer::computeVertexCloudMassProperties(const hkReal* vertexIn, int striding,
 // int numVertices, hkReal mass, hkpMassProperties& result) of Havok 5.5.0 (hkpUtilities, a static member, compiled
 // with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -8969,6 +8975,7 @@ void hkaSkeletonMapperUtils::hkaSkeletonMapperUtils_createMapping( const Params&
 }  // namespace f3m_00964cd0
 
 // @f3 0x0096d120
+// Proposed name (inferred, low confidence): hkCollideCapsuleUtil::capsuleCapsuleManifold
 namespace f3m_0096d120 {
 // 0x0096d120: hkCollideCapsuleUtilManifoldCapsVsCaps(const hkVector4* capsA, hkReal capsARadius, const hkVector4* capsB,
 // hkReal capsBRadius, hkContactPoint* pointsOut) of Havok 5.5.0 (hkpInternal, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -9774,6 +9781,7 @@ nextPoint:
 }   // namespace f3m_0096d120
 
 // @f3 0x0096e450
+// Proposed name (inferred, low confidence): hkCollideCapsuleUtil::capsuleTriangleManifold
 // 0x0096e450: hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, hkReal capsARadius, const hkVector4*
 // triVertices, hkReal triBRadius, const hkpCollideTriangleUtil::PointTriangleDistanceCache& cache, hkReal
 // collisionTolerance, int searchManifold, hkContactPoint* points) of Havok 5.5.0 (hkpInternal,

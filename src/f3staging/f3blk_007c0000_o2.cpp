@@ -2227,6 +2227,7 @@ void ReferenceOwnerFO3::FUN_007c7270()
 }   // namespace f3m_007c7270
 
 // @f3 0x007ca820
+// Proposed name (inferred, medium confidence): Projectile::Update
 extern int DAT_0108d0a0;
 extern float DAT_01090bac;
 extern InitOwner* DAT_0108d014;
@@ -3464,6 +3465,7 @@ void __cdecl FUN_007c4280(Menu* m, Info* info)
 }
 
 // @f3 0x007c91f0
+// Proposed name (inferred, medium confidence): Projectile::UpdateLight
 extern double DAT_00db38a8;
 extern double DAT_00db38b0;
 namespace f3m_007c91f0 {
@@ -5176,6 +5178,7 @@ void Procedure::FUN_007d26e0(LoadBuffer* buffer) {
 }   // namespace f3m_007d26e0
 
 // @f3 0x007c1090
+// Proposed name (inferred, medium confidence): FlameProjectile::FlameProjectile
 namespace f3m_007c1090 {
 namespace n7c1090 {
 struct A { virtual void a0(); unsigned char flags; char pad[0x13]; };
@@ -8201,6 +8204,7 @@ void FUN_007c4590_T::FUN_007c4590(int a) {
 }   // namespace f3m_007c4590
 
 // @f3 0x007c4f60
+// Proposed name (inferred, medium confidence): hkHingeConstraintCinfo::hkHingeConstraintCinfo
 namespace f3m_007c4f60 {
 class Base_7c4f60 {
 public:
@@ -9418,6 +9422,7 @@ void Projectile::FUN_007c7fa0() {if(sound.BSSoundHandle_IsValid()) {sound.BSSoun
 }   // namespace f3m_007c7fa0
 
 // @f3 0x007c3510
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_007c3510 {
 extern void (__stdcall *DAT_00e1c2c8)(void*);
 struct FUN_007c3510 {
@@ -12122,6 +12127,7 @@ void Owner::FUN_007c73e0(int unused){if(type && id!=-1 && object){short actual=F
 }   // namespace f3m_007c73e0
 
 // @f3 0x007c3280
+// Proposed name (inferred, low confidence): HitData::HitData
 namespace helper7c {
 extern int DAT_0108ec68,DAT_0108ec6c,DAT_0108ec70;
 struct Owner {int unk00,unk04,unk08,unk0C,unk10;float unk14,unk18,unk1C,unk20,unk24,unk28,unk2C;int unk30;float unk34;int unk38,unk3C,unk40,unk44,unk48,unk4C,unk50,unk54,unk58;float unk5C;int unk60;
@@ -16013,6 +16019,7 @@ void Cls_f780::FUN_007df780(bool stop)
 }   // namespace f3m_007df780
 
 // @f3 0x007c7990
+// Proposed name (inferred, low confidence): FlameProjectile::CalculateConePoints
 #include <math.h>
 extern const double DAT_00dc0760;
 namespace f3m_007c7990 {
@@ -28652,6 +28659,7 @@ void Owner7dc2c0::FUN_007dc2c0()
 }   // namespace f3m_007dc2c0
 
 // @f3 0x007c45e0
+// Proposed name (inferred, medium confidence): hkConstraintCinfo::SetEntities
 namespace f3m_007c45e0 {
 struct Base7c45e0 { char unk00[8]; int m_field8; };
 struct Class7c45e0 {
@@ -29594,6 +29602,7 @@ V Owner::FUN_007c9ae0(){V result=DAT_0108ec68;if(target)result=target->transform
 }   // namespace f3m_007c9ae0
 
 // @f3 0x007c6960
+// Proposed name (inferred, low confidence): MuzzleFlash::Activate
 namespace f3m_007c6960 {
 // Marks the interval as open once it is no longer in the future and takes its length.
 

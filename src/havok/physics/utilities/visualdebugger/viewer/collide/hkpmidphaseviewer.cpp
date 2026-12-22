@@ -271,6 +271,7 @@ extern void* DAT_01269024;
 void FUN_00d6a810();
 
 // @fnv 0x00d6a850
+// Proposed name (inferred, medium confidence): hkStatisticsProcess::registerProcess
 void FUN_00d6a850()
 {
     DAT_01269024 = DAT_01269cd0->Register(DAT_010d22e0, FUN_00d6a810);

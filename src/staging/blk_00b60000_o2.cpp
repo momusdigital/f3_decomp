@@ -94,6 +94,7 @@ struct FUN_00b60400_class
     void FUN_00b60400();
 };
 // @fnv 0x00b60400
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void FUN_00b60400_class::FUN_00b60400()
 {
     pMap = &DAT_010ade34;
@@ -188,6 +189,7 @@ struct FUN_00b63d60_class
     void FUN_00b63d60();
 };
 // @fnv 0x00b63d60
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void FUN_00b63d60_class::FUN_00b63d60()
 {
     p = &DAT_010adfbc;
@@ -1829,6 +1831,7 @@ struct FUN_00b63bf0_cls
 
 // Walks to the last node of the list and appends a new node holding *src, or sets the last node's item if it is empty; returns early when *src is 0.
 // @fnv 0x00b63bf0
+// Proposed name (inferred, low confidence): BSSimpleList::Append
 void FUN_00b63bf0_cls::AppendItem(const unsigned short* src)
 {
     unsigned short value = *src;
@@ -4315,6 +4318,7 @@ BlobObj_cls* CreateBlobObj()
 }
 
 // @fnv 0x00b719c0
+// Proposed name (inferred, low confidence): MinDouble
 double FUN_00b719c0(double dA, double dB)
 {
     return dA < dB ? dA : dB;
@@ -5662,6 +5666,7 @@ extern void __cdecl FUN_0045cec0(void* pElement);
 
 // Sets the vtable, then frees the m_pData array with its element destructor and releases the block.
 // @fnv 0x00b7e300
+// Proposed name (inferred, low confidence): NiTArray::~NiTArray
 void FUN_00b7e300_cls::DestroyDataArray()
 {
     int** pData = m_pData;
@@ -5793,6 +5798,7 @@ struct FUN_00b60b50
 };
 // Destructor of a struct holding reference-counted pointers; the member destructors release them.
 // @fnv 0x00b60b50
+// Proposed name (inferred, medium confidence): NiRefObject::~NiRefObject
 FUN_00b60b50::~FUN_00b60b50()
 {}
 }  // namespace fnv_00b60b50
@@ -7475,6 +7481,7 @@ struct ShaderSelector
 };
 // Looks up DAT_011fdff8[mode] into DAT_0126f74c, picks program/vertex/pixel shader pointers by mode, using special shaders for modes 592 and 593.
 // @fnv 0x00b7af80
+// Proposed name (inferred, low confidence): ShadowLightShader::SelectPassShaders
 void ShaderSelector::SelectShaderProgram(unsigned int mode)
 {
     DAT_0126f74c = DAT_011fdff8[mode];
@@ -7699,6 +7706,7 @@ struct ShaderStageSetter
 };
 // Looks up the texture stage at index a2, stores the result of FUN_00c02f30(a1, a3) in its m_08 field, then calls ApplyPairToState(0) on it.
 // @fnv 0x00b7c290
+// Proposed name (inferred, low confidence): ShadowLightShader::SetStageTexture
 void ShaderStageSetter::FUN_00b7c290(int a1, int aiStageIndex, int a3)
 {
     TexStageStub* elem = (TexStageStub*)((SlotGlobal*)DAT_0126f74c)->m_24[aiStageIndex];
@@ -8416,6 +8424,7 @@ class FUN_00b60b10 : public NiRefObject2
 };
 // Initializes the five integer members m_i14 through m_i24 to zero.
 // @fnv 0x00b60b10
+// Proposed name (inferred, medium confidence): NiRefObject::NiRefObject
 FUN_00b60b10::FUN_00b60b10()
 {
     m_i14 = 0;
@@ -10807,6 +10816,7 @@ inline float Min1(float v)
 }
 // Stores f clamped to the range [0, 1] into m_fE0.
 // @fnv 0x00b66700
+// Proposed name (inferred, medium confidence): BSShaderPPLightingProperty::SetRefractionPower
 void FUN_00b66700_class::SetClamped(float afValue)
 {
     m_fE0 = Min1(Max0(afValue));
@@ -12341,6 +12351,7 @@ struct ShaderGeometryOwner
 };
 // Merges auxiliary vertex streams into geometry and allocates a vertex buffer from extra geometry data, returning it or null.
 // @f3 0x00aec470
+// Proposed name (inferred, low confidence): BSShaderPPLightingProperty::BuildAdditionalGeometryData
 FUN_00537bf0* ShaderGeometryOwner::BuildShaderGeometry(GeometryInput* input)
 {
     unsigned int count = input->geometry->vertexCount;
@@ -14919,6 +14930,7 @@ extern double DAT_01012070;
 extern float DAT_011f9190;
 // Computes a fog color from the material intensity, dimmer scale, and global flags, then stores it in DAT_011fa0d0.
 // @fnv 0x00b7c600
+// Proposed name (inferred, low confidence): SetupLightColorConstant
 void FUN_00b7deb0_class::FUN_00b7c600()
 {
     ScaleObject*& object = (ScaleObject*&)DAT_011f91e0->unk0c->unk00;
@@ -15614,6 +15626,7 @@ struct Host200
 };
 // Switches on the current mode id to call stage helpers and set renderer stage textures from the argument's shader or fallback textures, then calls v108.
 // @f3 0x00affb80
+// Proposed name (inferred, low confidence): ShadowLightShader::SetupPassTextures
 void Host200::FUN_00b7d200(Arg200* arg)
 {
     unsigned mode = ((Mode200*)DAT_011f91e0)->id;

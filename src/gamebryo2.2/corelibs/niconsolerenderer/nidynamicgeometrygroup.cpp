@@ -92,6 +92,7 @@ struct FUN_00e95780_shell
 };
 // Frees the stored pointer via _NiFreeAlias, sets the first field to &DAT_010f1034, and deallocates this when f has bit 0 set.
 // @fnv 0x00e95780
+// Proposed name (inferred, medium confidence): NiTArray::ScalarDeletingDestructor
 void* __thiscall FUN_00e95780_shell::FUN_00e95780(unsigned int auiFlags)
 {
     void* tmp = _4;
@@ -144,6 +145,7 @@ struct FUN_00e95380_shell
 };
 
 // @fnv 0x00e95380
+// Proposed name (inferred, medium confidence): NiTFixedStringMap::ScalarDeletingDestructor
 void* __thiscall FUN_00e95380_shell::DestroyDynamicMap(unsigned int uiFlags)
 {
     m_pVftable = &vftable_DynamicMap;

@@ -584,6 +584,7 @@ struct FUN_00b97a80
 };
 
 // @fnv 0x00b97a80
+// Proposed name (inferred, medium confidence): ImageSpaceManager::ImageSpaceManager
 FUN_00b97a80::FUN_00b97a80() : m_kArray(0x74, 1)
 {
     m_f214 = 0.0f;

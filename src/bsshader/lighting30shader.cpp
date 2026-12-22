@@ -389,6 +389,7 @@ void __stdcall DispatchIfNotExcluded(int arg)
 }
 
 // @fnv 0x00bbd820
+// Proposed name (inferred, low confidence): Lighting30Shader::SelectVertexDeclaration
 int __fastcall FUN_00bbd820(char* pThis, int, char* arg1, char* apFlags)
 {
     bool bHasFlag = false;
@@ -455,6 +456,7 @@ struct FUN_00bbef60_shell
 };
 
 // @fnv 0x00bbef60
+// Proposed name (inferred, low confidence): Lighting30Shader::ScalarDeletingDestructor
 void* __thiscall FUN_00bbef60_shell::DestroyIfFlagged(int aiFlags)
 {
     FUN_00bbc9c0();
@@ -613,6 +615,7 @@ struct Lighting30Shader_s : BSShader
 
 // Calls Initialize, releases all cached objects in the global arrays, clears the packet arrays, and returns true.
 // @fnv 0x00bbce70
+// Proposed name (inferred, low confidence): Lighting30Shader::Initialize
 bool Lighting30Shader_s::FUN_00bbce70()
 {
     BSShader::Initialize();
@@ -4015,6 +4018,7 @@ class FUN_00bbc640 : public FUN_00be2200
 };
 
 // @fnv 0x00bbc640
+// Proposed name (inferred, medium confidence): Lighting30Shader::Lighting30Shader
 FUN_00bbc640::FUN_00bbc640(NiD3DVertexDeclaration* apDecl, NiD3DVertexDeclaration* apSkinned,
                            NiD3DVertexDeclaration* apDeclVC, NiD3DVertexDeclaration* apSkinnedVC)
 {
@@ -4068,6 +4072,7 @@ class FUN_00bbe020_cls
 
 // Stores a1 via FUN_00c0abd0, marks globals dirty, and either swaps m_30/m_34 with m_6c/m_70 or calls FUN_00c663d0 on them when a1 is not 0x1e0/0x1e1.
 // @fnv 0x00bbe020
+// Proposed name (inferred, low confidence): Lighting30Shader::SetupPass
 void FUN_00bbe020_cls::SetLighting(int a1)
 {
     DAT_0126f74c = FUN_00c0abd0(a1);
@@ -5613,6 +5618,7 @@ struct FUN_00bbc9c0 : FUN_00be0f10
 };
 // Releases shader pointers, states, resources, settings, and vertex declarations, resets constant arrays, and clears the geometry buffer pointer.
 // @fnv 0x00bbc9c0
+// Proposed name (inferred, medium confidence): Lighting30Shader::~Lighting30Shader
 FUN_00bbc9c0::~FUN_00bbc9c0()
 {
     for (int i = 0; i < 57; ++i)

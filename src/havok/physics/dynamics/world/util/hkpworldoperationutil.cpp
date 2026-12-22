@@ -219,6 +219,7 @@ void hkpWorldConstraintUtil_removeConstraint(void* p);
 
 // If ctx->unk144 is nonzero, calls NotifyTargets with ctx and p, then always calls hkpWorldConstraintUtil_removeConstraint on p.
 // @f3 0x00926480
+// Proposed name (inferred, medium confidence): hkpWorldOperationUtil::removeConstraintFromCriticalLockedIsland
 void FUN_00cb3da0(S_00cb3da0_Ctx* context, void* record)
 {
     if (context->unk118)
@@ -7425,6 +7426,7 @@ struct TaskCtx
 
 // Sets b's parent to a, then calls FUN_00d07420 with b on a node of a: node20 if b's type is 5, else one found or allocated in list28/list34 or list28's first.
 // @f3 0x009266b0
+// Proposed name (inferred, medium confidence): hkpWorldOperationUtil::addEntitySI
 void __cdecl GrowTaskNodeList(void* list, int elemSize);
 
 struct TaskThreadMemory

@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00475d90
+// Proposed name (inferred, medium confidence): FormIDToString
 namespace f3m_00475d90 {
 struct Entry475d90 {
     const char* pName;

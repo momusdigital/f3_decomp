@@ -21,6 +21,7 @@ struct FUN_00cf3090_class
 };
 // When the constraint is owned, removes it at once from the removed entity's world.
 // @fnv 0x00cf3090
+// Proposed name (inferred, medium confidence): hkpConstraintInstance::entityRemovedCallback
 void FUN_00cf3090_class::FUN_00cf3090(ConstraintEntityF3* entity)
 {
     if (m_owner)

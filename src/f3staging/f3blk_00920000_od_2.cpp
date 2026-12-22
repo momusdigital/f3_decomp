@@ -4,6 +4,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x009360c0
+// Proposed name (inferred, low confidence): copyFootIkGains
 extern const char key0[], key1[], key2[], key3[], key4[];
 namespace f3m_009360c0 {
 struct Obj { int a; Obj* parent; };

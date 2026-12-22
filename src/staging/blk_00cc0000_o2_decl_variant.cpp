@@ -7358,6 +7358,7 @@ struct Mesh654
     void FUN_00ccc440(BCC9B80Stream&);
 };
 // @f3 0x0094f6d0
+// Proposed name (inferred, medium confidence): bhkExtendedMeshSubPart::LoadBinary
 void Mesh654::FUN_00ccc440(BCC9B80Stream& stream)
 {
     BCC9B80LoadBinary(stream, vertexCount);

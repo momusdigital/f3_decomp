@@ -976,6 +976,7 @@ struct d11Sweep {
 };
 
 // @f3 0x00991e30
+// Proposed name (inferred, medium confidence): hkp3AxisSweep::getAllAabbs
 void __cdecl FUN_00901e90(d11Out* out, int count, int elementSize);
 
 void d11Sweep::FUN_00d11fa0(d11Out& out)
@@ -1763,6 +1764,7 @@ struct CacheOwner {
 
 // Fills a pool array with (item->m_14 << 4) + m_a0 per item, calls FUN_00d13950 with it and a2, then restores the pool pointer and frees the array.
 // @f3 0x009982c0
+// Proposed name (inferred, medium confidence): hkp3AxisSweep::calcAabbCache
 // hkp3AxisSweep::calcAabbCache(const hkArray<hkpCollidable*>&, hkpBroadPhaseAabbCache*) const: collect the sweep
 // nodes of the given collidables into a stack-allocated local array and build the cache from them.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

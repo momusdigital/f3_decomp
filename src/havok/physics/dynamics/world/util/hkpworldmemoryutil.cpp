@@ -74,6 +74,7 @@ unsigned __int64 __cdecl __rdtsc(void);
 
 // If GetA is non-null and vtbl24 returns false, records profiler ticks around a vtbl10 call, then calls FUN_00d88040(0) if DAT_01269200 is set.
 // @f3 0x00902ea0
+// Proposed name (inferred, medium confidence): hkpWorldMemoryUtil::watchHeapMemory
 #include <windows.h>
 
 extern "C" void _ReadWriteBarrier(void);

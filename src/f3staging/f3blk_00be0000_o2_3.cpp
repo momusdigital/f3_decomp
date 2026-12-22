@@ -9,6 +9,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00bff8ce
+// Proposed name (inferred, low confidence): _Mtxunlock
 namespace f3m_00bff8ce {
 void __cdecl FUN_00bff8ce(LPCRITICAL_SECTION cs)
 {
@@ -17,6 +18,7 @@ void __cdecl FUN_00bff8ce(LPCRITICAL_SECTION cs)
 }   // namespace f3m_00bff8ce
 
 // @f3 0x00bff8ad
+// Proposed name (inferred, low confidence): _Mtxinit
 namespace f3m_00bff8ad {
 typedef void (__stdcall *Handler)(int);
 extern Handler DAT_00d9b094;
@@ -35,6 +37,7 @@ void __cdecl FUN_00bff8b8(LPCRITICAL_SECTION cs)
 }   // namespace f3m_00bff8b8
 
 // @f3 0x00bff8c3
+// Proposed name (inferred, low confidence): _Mtxlock
 namespace f3m_00bff8c3 {
 // Runtime library helper: takes the lock it is given (the C++ library's mutex 'lock' routine).
 // DAT_00d9b09c is the program's import slot of the system routine EnterCriticalSection.
@@ -144,6 +147,7 @@ void Init_locks::FUN_00bff120()
 }   // namespace f3m_00bff120
 
 // @f3 0x00bff4b4
+// Proposed name (inferred, low confidence): std::_Init_cerr::_Init_cerr
 namespace f3m_00bff4b4 {
 namespace f3m_00bff4b4 {
 struct ios_ {

@@ -2768,6 +2768,7 @@ void FUN_00720f20_cls::Actor_UpdateAnimation(float a1)
 }
 
 // @f3 0x0073bb90
+// Proposed name (inferred, medium confidence): HighProcess::GetRadiationDelta
 namespace f3m_0073bb90 {
 
 struct Cls_0073bb90 {
@@ -15961,6 +15962,7 @@ int Owner0073bd70::FUN_0073bd70() {
 }   // namespace f3m_0073bd70
 
 // @f3 0x00739980
+// Proposed name (inferred, medium confidence): HighProcess::ClearCombatHeadTrackTarget
 namespace f3m_00739980 {
 // FNV recovery:1803 and HighProcess::RefreshTargetState.
 namespace Task0512 {
@@ -21591,6 +21593,7 @@ void Foo_0073afd0::FUN_0073afd0(int a) {
 }   // namespace f3m_0073afd0
 
 // @f3 0x0073aeb0
+// Proposed name (inferred, low confidence): LowProcess::SetEssentialDownTimer
 namespace f3m_0073aeb0 {
 struct S73aeb0 { char pad[0xa4]; float v; void FUN_0073aeb0(float x); };
 
@@ -22037,6 +22040,7 @@ void S_0073b310::FUN_0073b310(unsigned char a) {
 }   // namespace f3m_0073b310
 
 // @f3 0x0073b330
+// Proposed name (inferred, low confidence): MiddleHighProcess::SetIsSummonedCreature
 namespace f3m_0073b330 {
 struct Foo {
     void FUN_0073b330(unsigned char a);
@@ -22852,6 +22856,7 @@ int FUN_00728c30_This::NiGeomMorpherController_GetNumTargets() {
 }   // namespace f3m_00728c30
 
 // @f3 0x00730960
+// Proposed name (inferred, low confidence): HighProcess::GetHeadTrackTarget
 namespace f3m_00730960 {
 class StandIn_730960
 {
@@ -25953,6 +25958,7 @@ void Owner73ae10::FUN_0073ae10(unsigned char a)
 }   // namespace f3m_0073ae10
 
 // @f3 0x0073ae50
+// Proposed name (inferred, low confidence): LowProcess::SetFollower
 namespace f3m_0073ae50 {
 struct Owner0073ae50
 {
@@ -25970,6 +25976,7 @@ void Owner0073ae50::FUN_0073ae50(unsigned char a)
 }   // namespace f3m_0073ae50
 
 // @f3 0x0073ae80
+// Proposed name (inferred, low confidence): LowProcess::SetIsAggressor
 namespace f3m_0073ae80 {
 struct Owner0073ae80
 {
@@ -26048,6 +26055,7 @@ void Owner0073af50::FUN_0073af50(unsigned char a)
 }   // namespace f3m_0073af50
 
 // @f3 0x0073af80
+// Proposed name (inferred, medium confidence): LowProcess::SetAlert
 namespace f3m_0073af80 {
 struct Owner0073af80
 {
@@ -26333,6 +26341,7 @@ void* Owner::FUN_00730940() {
 }   // namespace f3m_00730940
 
 // @f3 0x0073b6f0
+// Proposed name (inferred, low confidence): HighProcess::GetActorSoundHandle
 namespace f3m_0073b6f0 {
 namespace SlotCopyA {
 struct Slot {unsigned int value;bool enabled;unsigned int extra;Slot(const Slot& s):value(s.value),enabled(s.enabled),extra(s.extra){} };
@@ -27894,6 +27903,7 @@ void Owner::FUN_00725550(int unused){value=0;EnterCriticalSection(&DAT_0107b118)
 }
 
 // @f3 0x0073b720
+// Proposed name (inferred, low confidence): HighProcess::SetActorSoundHandle
 namespace f3m_0073b720 {
 namespace SetSlotA {
 struct Slot {unsigned int value;unsigned char enabled;unsigned int extra;};
@@ -28824,6 +28834,7 @@ Holder& Holder::FUN_00731a00(Object* other){
 }   // namespace f3m_00731a00
 
 // @f3 0x007279e0
+// Proposed name (inferred, medium confidence): BaseProcess::ScalarDeletingDestructor
 namespace f3m_007279e0 {
 namespace Delete79e0 { struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78; extern int DAT_00e13a34; struct Sub { void FUN_00723660(); }; struct Owner { void* table; Sub sub; Owner* FUN_007279e0(unsigned); };
 Owner* Owner::FUN_007279e0(unsigned mode) { table=&DAT_00e13a34; sub.FUN_00723660(); if(mode&1) DAT_01090a78.FUN_0086ba60(this); return this; } }
@@ -40353,6 +40364,7 @@ void A11Ref::FUN_0072e5f0(int a)
 }   // namespace f3m_0072e5f0
 
 // @f3 0x00726570
+// Proposed name (inferred, low confidence): AITaskManager::AITaskManager
 namespace f3m_00726570 {
 struct PoolEntry { int unk00; int unk04; int unk08; int unk0C; };
 struct PoolB {
@@ -40973,6 +40985,7 @@ void TaskThreadSet_724a80::FUN_00724a80()
 }   // namespace f3m_00724a80
 
 // @f3 0x00739830
+// Proposed name (inferred, medium confidence): HighProcess::SetDialogHeadTrackTarget
 namespace f3m_00739830 {
 struct Reference
 {
@@ -41742,6 +41755,7 @@ void Owner::FUN_00731590(Actor* actor,Item* item,int id) { if(!((bool (__thiscal
 }   // namespace f3m_00731590
 
 // @f3 0x0073b580
+// Proposed name (inferred, low confidence): MiddleHighProcess::GetSitSleepState
 namespace f3m_0073b580 {
 class Owner218 {
 public:
@@ -43118,6 +43132,7 @@ void Owner::FUN_00723840(int unused,int unused2) {
 }
 
 // @f3 0x00739770
+// Proposed name (inferred, medium confidence): HighProcess::SetScriptHeadTrackTarget
 namespace f3m_00739770 {
 struct Q739Obj {
     void FUN_004e6a90(bool set);
@@ -45365,6 +45380,7 @@ void SetCameraShakeData(float x, float y) {
 }   // namespace f3m_00727db0
 
 // @f3 0x0072b070
+// Proposed name (inferred, medium confidence): DetectionState::DetectionState
 namespace f3m_0072b070 {
 namespace N72B070 {
 struct FUN_0072b070 {
@@ -46576,6 +46592,7 @@ int Subobject::FUN_00722780() {
 }
 
 // @f3 0x00729c90
+// Proposed name (inferred, medium confidence): Creature::GetArmorRating
 namespace f3m_00729c90 {
 namespace CacheValueA {
 struct Actor;
@@ -54538,6 +54555,7 @@ void Q729::FUN_00729fe0(unsigned index)
 }   // namespace f3m_00729fe0
 
 // @f3 0x00725e10
+// Proposed name (inferred, medium confidence): BSTStaticFreeList::BSTStaticFreeList
 namespace f3m_00725e10 {
 struct FUN_00725110 { int unk00; int unk04; int unk08; int link; FUN_00725110(); ~FUN_00725110(); };
 struct FreeList725 {
@@ -72831,6 +72849,7 @@ keepController:
 }
 
 // @f3 0x007250b0
+// Proposed name (inferred, low confidence): BSTStaticFreeList::PushList
 namespace f3m_007250b0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 namespace workerB7250b0 {
@@ -97293,6 +97312,7 @@ void Creature::Creature_CheckMissingLimbs()
 }
 
 // @f3 0x007337d0
+// Proposed name (inferred, low confidence): HighProcess::ProcessFollow
 // FUN_007337d0: follow-package update of the high process (twin: FNV 0x008e0f80).
 // Stand-in declarations are inherited from the earlier draft; the body is a fresh port.
 
@@ -100155,6 +100175,7 @@ Item* Manager::FUN_0073f410(Actor* a1, int a2, bool a3, int a4, int a5, bool a6,
 }
 
 // @f3 0x00725f90
+// Proposed name (inferred, medium confidence): PackageUpdateTaskData::~PackageUpdateTaskData
 extern int DAT_00e1390c;
 namespace f3m_00725f90 {
 namespace f3m_00725f90 {
@@ -100170,6 +100191,7 @@ void Cls_725f90::FUN_00725f90() {
 }   // namespace f3m_00725f90
 
 // @f3 0x00725f50
+// Proposed name (inferred, medium confidence): AnimationTaskData::~AnimationTaskData
 extern void* const DAT_00e138ec;
 namespace f3m_00725f50 {
 
@@ -100188,6 +100210,7 @@ void Obj::FUN_00725f50() {
 }   // namespace f3m_00725f50
 
 // @f3 0x00725f10
+// Proposed name (inferred, medium confidence): DetectionTaskData::~DetectionTaskData
 extern const void* DAT_00e138cc;
 namespace f3m_00725f10 {
 namespace f3_00725f10 {

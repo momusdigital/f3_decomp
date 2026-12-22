@@ -36,6 +36,7 @@ void* C_008f1780::FUN_008f1780()
 
 struct B_008f7c10 { B_008f7c10() throw(); virtual void w(); int p; };
 struct C_008f7c10 : B_008f7c10 { C_008f7c10(); virtual void w(); int f8; };
+// Proposed name (inferred, medium confidence): bhkRefObject::bhkRefObject
 C_008f7c10::C_008f7c10() { f8 = 0; }
 
 // ---- family f288
@@ -44,6 +45,7 @@ extern char DAT_00e1c2e4;
 struct T_008fbbb0 { void FUN_008fbbb0(int); };
 
 struct C_008fa350 { void FUN_008fa350(); };
+// Proposed name (inferred, medium confidence): hkConstraintCinfo::~hkConstraintCinfo
 void C_008fa350::FUN_008fa350()
 {
     *(void**)this = (void*)&DAT_00e1c2e4;
@@ -92,6 +94,7 @@ void* S_00929c70::FUN_00929c70(void)
 
 
 struct S_0092f460 { void FUN_008f8870(int, int); void FUN_0092f460_(int a, int b); };
+// Proposed name (inferred, low confidence): bhkLiquidAction::CopyMembers
 void S_0092f460::FUN_0092f460_(int a, int b)
 {
     char local;
@@ -158,6 +161,7 @@ void C_009a1a00::hkpBridgeConstraintAtom_init(int a)
 
 void __fastcall FUN_00922710(void*);
 
+// Compiler-made: moves this by +8 and jumps to hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::insert (0x00922710).
 void __fastcall FUN_009b0420(char* p)
 {
     FUN_00922710(p + 8);

@@ -1030,6 +1030,7 @@ class A3F8D0Interpolator : public A3F8D0Object
 
 // Compares the base object, the transform value and the optional pointer's target for equality, returning true only if all match.
 // @fnv 0x00a3f8d0
+// Proposed name (inferred, medium confidence): NiTransformInterpolator::IsEqual
 bool A3F8D0Interpolator::FUN_00a3f8d0(A3F8D0Object* pkObject)
 {
     if (!BaseIsEqual(pkObject))
@@ -1271,6 +1272,7 @@ class InterpolatorF7B0
 
 // Deserializes the interpolator's default transform, transform data object, and pose flag from the stream after loading the base class.
 // @fnv 0x00a3f7b0
+// Proposed name (inferred, medium confidence): NiTransformInterpolator::LoadBinary
 void InterpolatorF7B0::FUN_00a3f7b0(NiStreamF7B0& kStream)
 {
     LoadBinaryBase(kStream);

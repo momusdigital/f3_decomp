@@ -9,6 +9,7 @@ struct FUN_00c9ce00_cls
 };
 
 // @f3 0x009d4820
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpRigidBody
 struct FUN_0090b6c0_arg
 {
     int iValue;
@@ -53,6 +54,7 @@ struct FUN_00d53200_class
 };
 
 // @fnv 0x00d53200
+// Proposed name (inferred, low confidence): bhkConstraintChainCinfo::LoadBinary
 void FUN_00d53200_class::FUN_00d53200(NiStream& stream)
 {
     stream.ReadUnsignedInteger();
@@ -69,6 +71,7 @@ void __cdecl FUN_00d3fe90(void);
 
 // Fills the object's function-pointer slots with the given handlers, zeroes slots 6 and 10, and clears the byte at offset 0x30.
 // @fnv 0x00d400f0
+// Proposed name (inferred, low confidence): hkBoxBoxAgent3::initAgentFunc
 void __cdecl FUN_00d400f0(void* apObject)
 {
     void** f = (void**)apObject;
@@ -230,6 +233,7 @@ void __cdecl FUN_00d4bf30(FUN_00d4bf30_vt* p)
 
 extern const char* const g_01268eb4_arg1;
 // @fnv 0x00d4bf60
+// Proposed name (inferred, low confidence): getVtablehkpSimpleMeshShape
 const char* const* __cdecl FUN_00d4bf60()
 {
     return &g_01268eb4_arg1;
@@ -597,6 +601,7 @@ class D442C0ShapeAgent : public D442C0Agent
 extern int DAT_01268b9c;
 
 // @fnv 0x00d48340
+// Proposed name (inferred, low confidence): getVtablehkpMoppCode
 void* __cdecl FUN_00d48340()
 {
     return &DAT_01268b9c;
@@ -684,6 +689,7 @@ int* __cdecl FUN_00d49520()
 extern int DAT_01268c14;
 
 // @fnv 0x00d49590
+// Proposed name (inferred, low confidence): getVtablehkpWheelConstraintData
 int __cdecl FUN_00d49590()
 {
     return (int)&DAT_01268c14;
@@ -692,6 +698,7 @@ int __cdecl FUN_00d49590()
 extern int DAT_010cfb34;
 
 // @fnv 0x00d495f0
+// Proposed name (inferred, low confidence): getVtablehkpStiffSpringConstraintData
 int __cdecl FUN_00d495f0()
 {
     return reinterpret_cast<int>(&DAT_010cfb34);
@@ -840,6 +847,7 @@ int* __cdecl FUN_00d4b280()
 
 extern int DAT_01268d94;
 // @fnv 0x00d4b2a0
+// Proposed name (inferred, low confidence): getVtablehkpPulleyConstraintData
 void* __cdecl FUN_00d4b2a0()
 {
     return &DAT_01268d94;
@@ -847,6 +855,7 @@ void* __cdecl FUN_00d4b2a0()
 
 extern unsigned char DAT_01268dc4;
 // @fnv 0x00d4b2c0
+// Proposed name (inferred, low confidence): getVtablehkpPrismaticConstraintData
 void* __cdecl FUN_00d4b2c0()
 {
     return &DAT_01268dc4;
@@ -855,6 +864,7 @@ void* __cdecl FUN_00d4b2c0()
 extern int DAT_01268df4;
 
 // @fnv 0x00d4b2f0
+// Proposed name (inferred, low confidence): getVtablehkpPointToPlaneConstraintData
 void* __cdecl FUN_00d4b2f0()
 {
     return &DAT_01268df4;
@@ -863,6 +873,7 @@ void* __cdecl FUN_00d4b2f0()
 extern int DAT_01268e24;
 
 // @fnv 0x00d4b350
+// Proposed name (inferred, low confidence): getVtablehkpLimitedHingeConstraintData
 void* FUN_00d4b350()
 {
     return &DAT_01268e24;
@@ -894,6 +905,7 @@ struct FnvVtObj
 extern int DAT_01268e6c;
 
 // @fnv 0x00d4be80
+// Proposed name (inferred, low confidence): getVtablehkpHingeLimitsData
 int* FUN_00d4be80()
 {
     return &DAT_01268e6c;
@@ -902,6 +914,7 @@ int* FUN_00d4be80()
 extern int g_unk01268eb4;
 
 // @fnv 0x00d4bee0
+// Proposed name (inferred, low confidence): getVtablehkpHingeConstraintData
 void* __cdecl FUN_00d4bee0()
 {
     return &g_unk01268eb4;
@@ -910,6 +923,7 @@ void* __cdecl FUN_00d4bee0()
 extern int g_unk01268efc;
 
 // @fnv 0x00d4bf00
+// Proposed name (inferred, low confidence): getVtablehkpBallAndSocketConstraintData
 void* __cdecl FUN_00d4bf00()
 {
     return &g_unk01268efc;
@@ -1009,6 +1023,7 @@ class FUN_00d50020 : public FUN_00d50020_base
 
 // Calls unk08() on this object and decrements the global counter DAT_01268f74.
 // @fnv 0x00d50020
+// Proposed name (inferred, medium confidence): bhkConvexListShape::~bhkConvexListShape
 FUN_00d50020::~FUN_00d50020()
 {
     this->unk08();
@@ -2699,6 +2714,7 @@ int __stdcall hkClass_getInterface(int arg0)
 }
 
 // @fnv 0x00d46e10
+// Proposed name (inferred, low confidence): hkClass::getDeclaredInterface
 int __stdcall FUN_00d46e10(int arg0)
 {
     return 0;
@@ -2840,6 +2856,7 @@ GlobalObjectO2_00d472a0* __cdecl FUN_00d47f60()
 struct CpuOpaque;
 extern CpuOpaque DAT_01268b54;
 // @fnv 0x00d47f90
+// Proposed name (inferred, low confidence): getVtablehkpConstraintInstance
 CpuOpaque* __cdecl FUN_00d47f90()
 {
     return &DAT_01268b54;
@@ -3043,6 +3060,7 @@ struct FnvCpu_FUN_00d54db0_CpuObject
     float FUN_00d54db0();
 };
 // @fnv 0x00d54db0
+// Proposed name (inferred, low confidence): hkpMoppCompilerInput::getRelativeFitToleranceOfInternalNodes
 float FnvCpu_FUN_00d54db0_CpuObject::FUN_00d54db0()
 {
     return value;
@@ -3372,6 +3390,7 @@ class hkpD500Object
 };
 
 // @fnv 0x00d50010
+// Only jumps to hkpPhantom::deallocateInternalArrays (0x00989b30).
 void hkpD500Object::FUN_00d50010(hkpD500Stream* pkStream)
 {
     FUN_00c8a280(pkStream);

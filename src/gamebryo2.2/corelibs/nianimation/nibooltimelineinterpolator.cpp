@@ -319,6 +319,7 @@ void __cdecl FUN_00a52d00()
 extern void FUN_00a53600();
 
 // @fnv 0x00a52ce0
+// Only jumps to 0x00668660.
 void FUN_00a52ce0()
 {
     FUN_00a53600();

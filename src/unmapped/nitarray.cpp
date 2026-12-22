@@ -13,6 +13,7 @@ struct NiD3DRenderState
 
 // Forwards p to the shader factory at offset 0xf8, then passes the pointer at 0x10f8 to its second method.
 // @fnv 0x00e87980
+// Proposed name (inferred, medium confidence): NiD3DRenderState::ApplyMaterialProperty
 void NiD3DRenderState::FUN_00e87980(void* apData)
 {
     ((NiD3DShaderFactory*)((char*)this + 0xf8))->UpdateShaderMaterialCache(apData);
@@ -448,6 +449,7 @@ struct FUN_00e87690 : S_00e87690_Base
 
 // Walks a1 and a2 entries, adjusting refcounts and calling RemoveGlobalConstant on the name for flag type 4, then clears unk3c, releases unk38 and zeros unk40.
 // @fnv 0x00e87690
+// Proposed name (inferred, medium confidence): NiD3DShaderConstantMap::~NiD3DShaderConstantMap
 FUN_00e87690::~FUN_00e87690() throw()
 {
     for (unsigned int i = 0; i < a1.maxSize; i++)
@@ -520,6 +522,7 @@ struct FUN_00e878c0_cls
 
 // Holds a reference on apObj while calling FUN_00e87800 on the sub-object at unk0c; sets m_34 to 0x30 if it returns -1, and returns m_34.
 // @fnv 0x00e878c0
+// Proposed name (inferred, low confidence): NiD3DShaderConstantMap::InsertEntry
 int FUN_00e878c0_cls::FUN_00e878c0(NiRefObj* apObj)
 {
     NiRefObj* pObj = apObj;
@@ -576,6 +579,7 @@ struct FUN_00e87920_cls
 
 // Holds a reference on apObj while calling FUN_00e87800 on the sub-object at unk1c; sets m_34 to 0x30 if it returns -1, and returns m_34.
 // @fnv 0x00e87920
+// Proposed name (inferred, low confidence): NiD3DShaderConstantMap::InsertPredefinedEntry
 int FUN_00e87920_cls::FUN_00e87920(NiRefObj* apObj)
 {
     NiRefObj* pObj = apObj;
@@ -1278,6 +1282,7 @@ class NiTArrayX
 };
 
 // @fnv 0x00c1f360
+// Proposed name (inferred, low confidence): NiTObjectArray::AddFirstEmpty
 unsigned int NiTArrayX::FUN_00c1f360(const ElemPtr& element)
 {
     if (element == ElemPtr(0))
@@ -1365,6 +1370,7 @@ struct MaterialUploadState
 };
 
 // @fnv 0x00e94050
+// Proposed name (inferred, low confidence): NiD3DRenderState::CommitMaterial
 void MaterialUploadState::FUN_00e94050(MaterialDeviceView* device)
 {
     if (dirty)

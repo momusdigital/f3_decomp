@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a56820
+// Proposed name (inferred, medium confidence): hkpConvexTranslateShape::castRayWithCollector
 namespace f3m_00a56820 {
 struct Vector4
 {
@@ -1073,6 +1074,7 @@ void __cdecl FUN_00a5f950(const f3m_00a5f950::Options* opts, const f3m_00a5f950:
 }   // namespace f3m_00a5f950
 
 // @f3 0x00a55b40
+// Proposed name (inferred, low confidence): hkpMeshWeldingUtility::calcAntiClockwiseTriangleNormal
 #include <math.h>
 namespace f3m_00a55b40 {
 namespace f3m_00a55b40 {
@@ -1313,6 +1315,7 @@ void CastA542::FUN_00a542a0(bool* output,void* user,BodyA542* object,const Bound
 }   // namespace f3m_00a542a0
 
 // @f3 0x00a46dc0
+// Proposed name (inferred, medium confidence): hkBinaryPackfileReader::GetContents
 namespace f3m_00a46dc0 {
 namespace S00a46dc0_ns
 {
@@ -3415,6 +3418,7 @@ float __cdecl FUN_00a55c80(QVec4a55* p, float* outA, float* outB)
 }   // namespace f3m_00a55c80
 
 // @f3 0x00a56240
+// Proposed name (inferred, low confidence): intersectRayTriangle
 namespace f3m_00a56240 {
 class BoolResult
 {
@@ -3549,6 +3553,7 @@ BoolResult __cdecl FUN_00a56240(
 }   // namespace f3m_00a56240
 
 // @f3 0x00a56c10
+// Proposed name (inferred, medium confidence): hkpConvexTranslateShape::getAabb
 namespace f3m_00a56c10 {
 // FUN_00a56c10 (0x00a56c10, 249 bytes), Havok-style shape AABB helper.
 //
@@ -3697,6 +3702,7 @@ void __cdecl FUN_00a56e20(hkVector4* arr, int lo, int hi, CompareFn cmp)
 }   // namespace f3m_00a56e20
 
 // @f3 0x00a57050
+// Proposed name (inferred, low confidence): hkGeometryUtility::intersectThreePlanes
 namespace f3m_00a57050 {
 
 // Havok's plane-equation utility, built without SIMD: three plane equations (normal, distance) are intersected by
@@ -3798,6 +3804,7 @@ int __cdecl FUN_00a57050(const n00a57050::hkArray& planes, int i, int j, int k, 
 }   // namespace f3m_00a57050
 
 // @f3 0x00a57690
+// Proposed name (inferred, low confidence): traverseHullEdgesRecursive
 extern unsigned long DAT_010f3170;
 namespace f3m_00a57690 {
 struct __declspec(align(16)) Vec4_00a57690
@@ -4742,6 +4749,7 @@ void caller_of_a45660()
 }   // namespace f3m_00a45660
 
 // @f3 0x00a4f230
+// Proposed name (inferred, medium confidence): hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs
 namespace f3m_00a4f230 {
 namespace f3m_00a4f230 {
 

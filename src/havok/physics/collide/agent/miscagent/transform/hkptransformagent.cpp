@@ -232,6 +232,7 @@ struct DispatchData { int unk00; int unk04; Matrix43* unk08; Input* unk0c; };
 struct Handler { virtual int V0(); virtual int V1(); virtual int V2(); virtual int Dispatch(DispatchData*,int,int,int); };
 struct Owner { int a,b,c; Handler* handler; void FUN_00d42ed0(Input*,int,int,int); };
 // @fnv 0x00d42ed0
+// Proposed name (inferred, medium confidence): hkpTransformAgent::getPenetrations
 void Owner::FUN_00d42ed0(Input* input,int aiArg1,int aiArg2,int aiArg3)
 {
     Object* object=input->object;
@@ -408,6 +409,7 @@ public:
 
 // Forwards arg to the target's v1c and then calls the virtual destructor with flags 1.
 // @fnv 0x00d429c0
+// Proposed name (inferred, medium confidence): hkpTransformAgent::cleanup
 void ForwardOwner::FUN_00d429c0(unsigned int arg)
 {
     m_0c->v1c(arg);
@@ -466,6 +468,7 @@ struct FnvCpu_FUN_00d42a50_CpuOwner {
     void FUN_00d42a50(int arg0);
 };
 // @fnv 0x00d42a50
+// Proposed name (inferred, low confidence): hkpTransformAgent::commitPotential
 void FnvCpu_FUN_00d42a50_CpuOwner::FUN_00d42a50(int arg0)
 {
     target->Invoke(arg0);
@@ -1316,6 +1319,7 @@ struct TransformClosestAgent {
 
 // Builds a temporary child body from bodyA's contained shape and motion transform, then delegates to m_pAgent to collect closest points with bodyB.
 // @fnv 0x00d42de0
+// Proposed name (inferred, medium confidence): hkpTransformAgent::getClosestPoints
 void TransformClosestAgent::FUN_00d42de0(const S_00d42d60_CdBody& bodyA,
     const S_00d42d60_CdBody& bodyB, const S_00d42d60_Input& input,
     TransformClosestPointCollector& collector)

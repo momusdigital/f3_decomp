@@ -818,6 +818,7 @@ void* C_0082a8d0::FUN_0082a8d0(unsigned char f)
 }
 
 struct C_008387f0 { void* vt; int f4; void* f8; void* FUN_008387f0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTFixedStringMapBase::ScalarDeletingDestructor
 void* C_008387f0::FUN_008387f0(unsigned char f)
 {
     vt = &DAT_00e2220c;
@@ -828,6 +829,7 @@ void* C_008387f0::FUN_008387f0(unsigned char f)
 }
 
 struct C_008389d0 { void* vt; int f4; void* f8; void* FUN_008389d0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTFixedStringMapBase::ScalarDeletingDestructor
 void* C_008389d0::FUN_008389d0(unsigned char f)
 {
     vt = &DAT_00e2221c;
@@ -850,6 +852,7 @@ void* C_0084dc70::FUN_0084dc70(unsigned char f)
 }
 
 struct C_0085b6a0 { void* vt; int f4; void* f8; void* FUN_0085b6a0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTFixedStringMapBase::ScalarDeletingDestructor
 void* C_0085b6a0::FUN_0085b6a0(unsigned char f)
 {
     vt = &DAT_00e25104;
@@ -871,6 +874,7 @@ void* C_0086aa70::FUN_0086aa70(unsigned char f)
 }
 
 struct C_00870bb0 { void* vt; int f4; void* f8; void* FUN_00870bb0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_00870bb0::FUN_00870bb0(unsigned char f)
 {
     vt = &DAT_00e28138;
@@ -881,6 +885,7 @@ void* C_00870bb0::FUN_00870bb0(unsigned char f)
 }
 
 struct C_00870c30 { void* vt; int f4; void* f8; void* FUN_00870c30(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_00870c30::FUN_00870c30(unsigned char f)
 {
     vt = &DAT_00e28178;
@@ -891,6 +896,7 @@ void* C_00870c30::FUN_00870c30(unsigned char f)
 }
 
 struct C_00870cb0 { void* vt; int f4; void* f8; void* FUN_00870cb0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_00870cb0::FUN_00870cb0(unsigned char f)
 {
     vt = &DAT_00e281b8;
@@ -901,6 +907,7 @@ void* C_00870cb0::FUN_00870cb0(unsigned char f)
 }
 
 struct C_00870d30 { void* vt; int f4; void* f8; void* FUN_00870d30(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_00870d30::FUN_00870d30(unsigned char f)
 {
     vt = &DAT_00e281f8;
@@ -911,6 +918,7 @@ void* C_00870d30::FUN_00870d30(unsigned char f)
 }
 
 struct C_00870db0 { void* vt; int f4; void* f8; void* FUN_00870db0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_00870db0::FUN_00870db0(unsigned char f)
 {
     vt = &DAT_00e28238;
@@ -921,6 +929,7 @@ void* C_00870db0::FUN_00870db0(unsigned char f)
 }
 
 struct C_00870e30 { void* vt; int f4; void* f8; void* FUN_00870e30(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_00870e30::FUN_00870e30(unsigned char f)
 {
     vt = &DAT_00e28288;
@@ -931,6 +940,7 @@ void* C_00870e30::FUN_00870e30(unsigned char f)
 }
 
 struct C_00880ff0 { void* vt; int f4; void* f8; void* FUN_00880ff0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_00880ff0::FUN_00880ff0(unsigned char f)
 {
     vt = &DAT_00e29b14;
@@ -941,6 +951,7 @@ void* C_00880ff0::FUN_00880ff0(unsigned char f)
 }
 
 struct C_008836e0 { void* vt; int f4; void* f8; void* FUN_008836e0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_008836e0::FUN_008836e0(unsigned char f)
 {
     vt = &DAT_00e29ff8;
@@ -951,6 +962,7 @@ void* C_008836e0::FUN_008836e0(unsigned char f)
 }
 
 struct C_00884f50 { void* vt; int f4; void* f8; void* FUN_00884f50(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_00884f50::FUN_00884f50(unsigned char f)
 {
     vt = &DAT_00e2a0f4;
@@ -961,6 +973,7 @@ void* C_00884f50::FUN_00884f50(unsigned char f)
 }
 
 struct C_008893a0 { void* vt; int f4; void* f8; void* FUN_008893a0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_008893a0::FUN_008893a0(unsigned char f)
 {
     vt = &DAT_00e2a6b0;
@@ -971,6 +984,7 @@ void* C_008893a0::FUN_008893a0(unsigned char f)
 }
 
 struct C_008981d0 { void* vt; int f4; void* f8; void* FUN_008981d0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_008981d0::FUN_008981d0(unsigned char f)
 {
     vt = &DAT_00e2bad0;
@@ -1003,6 +1017,7 @@ void* C_00898310::FUN_00898310(unsigned char f)
 }
 
 struct C_00899da0 { void* vt; int f4; void* f8; void* FUN_00899da0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_00899da0::FUN_00899da0(unsigned char f)
 {
     vt = &DAT_00e2bdd0;
@@ -1013,6 +1028,7 @@ void* C_00899da0::FUN_00899da0(unsigned char f)
 }
 
 struct C_0089a640 { void* vt; int f4; void* f8; void* FUN_0089a640(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_0089a640::FUN_0089a640(unsigned char f)
 {
     vt = &DAT_00e2be78;
@@ -1023,6 +1039,7 @@ void* C_0089a640::FUN_0089a640(unsigned char f)
 }
 
 struct C_0089a6c0 { void* vt; int f4; void* f8; void* FUN_0089a6c0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_0089a6c0::FUN_0089a6c0(unsigned char f)
 {
     vt = &DAT_00e2beb8;
@@ -1033,6 +1050,7 @@ void* C_0089a6c0::FUN_0089a6c0(unsigned char f)
 }
 
 struct C_0089b940 { void* vt; int f4; void* f8; void* FUN_0089b940(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_0089b940::FUN_0089b940(unsigned char f)
 {
     vt = &DAT_00e2bfd0;
@@ -1054,6 +1072,7 @@ void* C_0089b9e0::FUN_0089b9e0(unsigned char f)
 }
 
 struct C_008a86d0 { void* vt; int f4; void* f8; void* FUN_008a86d0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_008a86d0::FUN_008a86d0(unsigned char f)
 {
     vt = &DAT_00e2cd6c;
@@ -1075,6 +1094,7 @@ void* C_008c7600::FUN_008c7600(unsigned char f)
 }
 
 struct C_008dbba0 { void* vt; int f4; void* f8; void* FUN_008dbba0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_008dbba0::FUN_008dbba0(unsigned char f)
 {
     vt = &DAT_00e32ac8;
@@ -1096,6 +1116,7 @@ void* C_008dbc00::FUN_008dbc00(unsigned char f)
 }
 
 struct C_008dcf70 { void* vt; int f4; void* f8; void* FUN_008dcf70(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_008dcf70::FUN_008dcf70(unsigned char f)
 {
     vt = &DAT_00e32bb0;
@@ -1106,6 +1127,7 @@ void* C_008dcf70::FUN_008dcf70(unsigned char f)
 }
 
 struct C_0092f5b0 { void* vt; int f4; void* f8; void* FUN_0092f5b0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_0092f5b0::FUN_0092f5b0(unsigned char f)
 {
     vt = &DAT_00e374dc;
@@ -1146,6 +1168,7 @@ void* C_00ae6a40::FUN_00ae6a40(unsigned char f)
 }
 
 struct C_00bd0d20 { void* vt; int f4; void* f8; void* FUN_00bd0d20(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_00bd0d20::FUN_00bd0d20(unsigned char f)
 {
     vt = &DAT_00ea85a8;
@@ -1156,6 +1179,7 @@ void* C_00bd0d20::FUN_00bd0d20(unsigned char f)
 }
 
 struct C_00bd0d80 { void* vt; int f4; void* f8; void* FUN_00bd0d80(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_00bd0d80::FUN_00bd0d80(unsigned char f)
 {
     vt = &DAT_00ea85e8;
@@ -1166,6 +1190,7 @@ void* C_00bd0d80::FUN_00bd0d80(unsigned char f)
 }
 
 struct C_00bd0de0 { void* vt; int f4; void* f8; void* FUN_00bd0de0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTMapBase::ScalarDeletingDestructor
 void* C_00bd0de0::FUN_00bd0de0(unsigned char f)
 {
     vt = &DAT_00ea8628;
@@ -1231,6 +1256,7 @@ void* C_00bfcf50::FUN_00bfcf50(unsigned char f)
 }
 
 struct C_00c22880 { void* vt; int f4; void* f8; void* FUN_00c22880(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTFixedStringMapBase::ScalarDeletingDestructor
 void* C_00c22880::FUN_00c22880(unsigned char f)
 {
     vt = &DAT_00eb9e34;

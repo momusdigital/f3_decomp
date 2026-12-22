@@ -1174,6 +1174,7 @@ void TESObjectREFR4e8350::FUN_004e8350(TESForm* item, int count, int extra)
 }
 
 // @f3 0x004fec70
+// Proposed name (inferred, low confidence): TESWaterForm::SetNoiseTexture
 class FUN_004fec70_Ref
 {
   public:
@@ -4895,6 +4896,7 @@ float Positioned4e7e00::FUN_004e7e00(const Vec3_4e7e00& point)
 }
 
 // @f3 0x004eeae0
+// Proposed name (inferred, medium confidence): TESObjectREFR::SetLocationOnReference
 namespace RefPosAL {
 
 struct Point3 {
@@ -6626,6 +6628,7 @@ char Target::FUN_004e6bc0() {
 }
 
 // @f3 0x004e61f0
+// Proposed name (inferred, low confidence): bhkRigidBody::GethkLinearVelocity
 extern int DAT_01092a50;
 
 class C {
@@ -8078,6 +8081,7 @@ unsigned char Owner671::FUN_004e69d0()
 }   // namespace f3m_004e69d0
 
 // @f3 0x004f5730
+// Proposed name (inferred, low confidence): TESObjectREFR::GetModelFileName
 namespace f3m_004f5730 {
 struct Target672 {
     virtual void slot00(); virtual void slot04(); virtual void slot08();
@@ -8097,6 +8101,7 @@ int Owner672::FUN_004f5730()
 }   // namespace f3m_004f5730
 
 // @f3 0x004e8250
+// Proposed name (inferred, medium confidence): TESObjectREFR::RemoveDismemberedLimb
 namespace f3m_004e8250 {
 struct Extra679 {
     void FUN_0041fe70(int first, int second);
@@ -9788,6 +9793,7 @@ void Ref4e7fa0::FUN_004e7fa0()
 }   // namespace f3m_004e7fa0
 
 // @f3 0x004e6300
+// Proposed name (inferred, medium confidence): bhkRigidBody::SethkMaxLinearVelocity
 namespace f3m_004e6300 {
 struct Value893 { void FUN_0090aba0(float* value); };
 struct Child893 {
@@ -10552,6 +10558,7 @@ FUN_004e91f0::~FUN_004e91f0()
 }   // namespace f3m_004e91f0
 
 // @f3 0x004e5db0
+// Proposed name (inferred, medium confidence): NI2HK
 namespace f3m_004e5db0 {
 namespace f3m_004e5db0 {
 struct V3 { float x, y, z; };
@@ -13169,6 +13176,7 @@ void Owner1079::FUN_004e8750(float value) {
 }   // namespace f3m_004e8750
 
 // @f3 0x004e5d70
+// Proposed name (inferred, low confidence): hkTransform::setIdentity
 namespace f3m_004e5d70 {
 class Matrix4StandIn
 {
@@ -15692,6 +15700,7 @@ void Owner1299::FUN_004f4000(){if(!state5C){state5C=new State1299;state5C->unk00
 }   // namespace f3m_004f4000
 
 // @f3 0x004e6010
+// Proposed name (inferred, low confidence): hkpRigidBody::setAngularVelocity
 namespace f3m_004e6010 {
 struct VelocityVector { float x, y, z, w; };
 
@@ -16031,6 +16040,7 @@ void __cdecl FUN_004eab00(FUN_004eab00_Param1* object, FUN_004eab00_Param2* cont
 }   // namespace f3m_004eab00
 
 // @f3 0x004e5ff0
+// Proposed name (inferred, low confidence): hkpRigidBody::setLinearVelocity
 namespace f3m_004e5ff0 {
 struct Velocity95 { float x, y, z, w; };
 
@@ -45250,6 +45260,7 @@ void Quat4e5c20::FUN_004e5c20()
 }   // namespace f3m_004e5c20
 
 // @f3 0x004e6280
+// Proposed name (inferred, medium confidence): bhkRigidBody::SetLinearVelocity
 namespace f3m_004e6280 {
 class FUN_004e6280_Sub {
 public:
@@ -45969,6 +45980,7 @@ const char* Form_4e6770::FUN_004e6770()
 }
 
 // @f3 0x004e7e60
+// Proposed name (inferred, medium confidence): TESObjectREFR::GetDeltaForAngle
 namespace f3m_004e7e60 {
 float __cdecl FUN_00475910(float value);
 
@@ -58712,6 +58724,7 @@ void* Target::FUN_004f0590(unsigned int flags) {
 }   // namespace f3m_004f0590
 
 // @f3 0x004f05b0
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 extern int DAT_00dce454;
 namespace f3m_004f05b0 {
 namespace f3m_004f05b0 {

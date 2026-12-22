@@ -247,6 +247,7 @@ bool BSBlendInterpClass::BlendInterpolators(float time, NiObjectNET* object, NiQ
 
 void __cdecl FUN_00a36f80();
 // @fnv 0x00a40a00
+// Only jumps to 0x0045bd00.
 void __cdecl FUN_00a40a00()
 {
     FUN_00a36f80();
@@ -254,6 +255,7 @@ void __cdecl FUN_00a40a00()
 
 void __cdecl FUN_00a37ec0();
 // @fnv 0x00a40a10
+// Only jumps to 0x00825830.
 void __cdecl FUN_00a40a10()
 {
     FUN_00a37ec0();
@@ -272,6 +274,7 @@ void __cdecl FUN_00a42fc0()
 void __cdecl FUN_00a36fd0();
 
 // @fnv 0x00a42fd0
+// Only jumps to TESModel::~TESModel (0x00458160).
 void __cdecl FUN_00a42fd0()
 {
     FUN_00a36fd0();

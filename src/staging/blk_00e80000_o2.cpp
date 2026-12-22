@@ -8,6 +8,7 @@ struct FUN_00e87a70_Class {
 };
 
 // @fnv 0x00e87a70
+// Proposed name (inferred, low confidence): NiD3DRenderState::SaveShaders
 void __thiscall FUN_00e87a70_Class::FUN_00e87a70()
 {
     char* p = (char*)this;
@@ -21,6 +22,7 @@ struct FUN_00e888b0_Class
 };
 
 // @fnv 0x00e888b0
+// Proposed name (inferred, low confidence): NiD3DRenderState::GetPixelShader
 int __thiscall FUN_00e888b0_Class::FUN_00e888b0()
 {
     return *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(this) + 0x10e8);
@@ -31,6 +33,7 @@ struct FUN_00e88a50_Class {
 };
 
 // @fnv 0x00e88a50
+// Proposed name (inferred, low confidence): NiD3DRenderState::GetTexture
 int __thiscall FUN_00e88a50_Class::FUN_00e88a50(int index)
 {
     return *(int*)((char*)this + 0x10a0 + index * 4);
@@ -41,6 +44,7 @@ struct FUN_00e87ea0_Class {
 };
 // Calls the virtual function at offset 0x68 of this with arguments 9, 2 or 1 depending on bit 0 of p[0x18], and 0, 0.
 // @fnv 0x00e87ea0
+// Proposed name (inferred, medium confidence): NiD3DRenderState::ApplyShadeProperty
 int __thiscall FUN_00e87ea0_Class::CallVirtualWithFlags(void* pObject)
 {
     return reinterpret_cast<int(__thiscall*)(void*, int, int, int, int)>(
@@ -52,6 +56,7 @@ struct FUN_00e88710_Class {
     void __thiscall FUN_00e88710(float* a, float* b);
 };
 // @fnv 0x00e88710
+// Proposed name (inferred, medium confidence): NiD3DRenderState::GetCameraNearAndFar
 void __thiscall FUN_00e88710_Class::FUN_00e88710(float* a, float* b)
 {
     *a = *(float*)((char*)this + 0x78);
@@ -63,6 +68,7 @@ struct FUN_00e88730_Class {
 };
 
 // @fnv 0x00e88730
+// Proposed name (inferred, medium confidence): NiD3DRenderState::SetCameraNearAndFar
 void __thiscall FUN_00e88730_Class::SetRange(float afMin, float afMax)
 {
     *(float*)((char*)this + 0x78) = afMin;
@@ -86,6 +92,7 @@ struct FUN_00e888c0_Class {
     int __thiscall CallVirtualWithMember();
 };
 // @fnv 0x00e888c0
+// Proposed name (inferred, low confidence): NiD3DRenderState::RestorePixelShader
 int __thiscall FUN_00e888c0_Class::CallVirtualWithMember()
 {
     void** vtbl = *reinterpret_cast<void***>(this);
@@ -254,6 +261,7 @@ struct NiD3DShaderFactory {
     void FUN_00e87ab0();
 };
 // @fnv 0x00e87ab0
+// Proposed name (inferred, low confidence): NiD3DRenderState::InitializeRenderStates
 void NiD3DShaderFactory::FUN_00e87ab0()
 {
     ((void (__thiscall*)(void*))(*(void***)this)[22])(this);
@@ -290,6 +298,7 @@ struct FUN_00e886d0_Class {
 };
 // Clamps a to a tiny minimum, stores it at offset 0x88, and stores 1/a - 1 at offset 0x84.
 // @fnv 0x00e886d0
+// Proposed name (inferred, medium confidence): NiD3DRenderState::SetMaxFogValue
 void __thiscall FUN_00e886d0_Class::FUN_00e886d0(float afValue)
 {
     if (afValue <= 0.0f)
@@ -303,6 +312,7 @@ struct FUN_00e88860_Class {
 };
 
 // @fnv 0x00e88860
+// Proposed name (inferred, low confidence): NiD3DRenderState::GetRenderState
 int __thiscall FUN_00e88860_Class::FUN_00e88860(int idx)
 {
     return *(int*)((char*)this + 0x120 + idx * 8);
@@ -313,6 +323,7 @@ struct FUN_00e889b0_Class {
 };
 // Zeroes sixteen consecutive ints starting at offset 0x10a0 of this object.
 // @fnv 0x00e889b0
+// Proposed name (inferred, low confidence): NiD3DRenderState::ClearTextureCache
 void __thiscall FUN_00e889b0_Class::ClearBlock()
 {
     int* p = (int*)((char*)this + 0x10a0);
@@ -357,6 +368,7 @@ struct FUN_00e88bb0_Class {
 };
 // Calls four virtual methods on this, passing elements 3, 0, 4 and 2 of the given int array.
 // @fnv 0x00e88bb0
+// Proposed name (inferred, medium confidence): NiD3DRenderState::UpdateRenderState
 void __thiscall FUN_00e88bb0_Class::ApplyFromArray(int* aiValues) {
     ((void (__thiscall *)(void*, int))(*reinterpret_cast<void***>(this))[7])(this, aiValues[3]);
     ((void (__thiscall *)(void*, int))(*reinterpret_cast<void***>(this))[3])(this, aiValues[0]);
@@ -672,6 +684,7 @@ struct FUN_00e93fb0_Class {
 };
 // If the value at offset 0x44 differs from p's, copies p's color, alpha and related floats into this and returns 1; otherwise returns 0.
 // @fnv 0x00e93fb0
+// Proposed name (inferred, low confidence): CopyMaterialIfChanged
 char __thiscall FUN_00e93fb0_Class::CopyColorIfChanged(FUN_00e93fb0_Class* apSource)
 {
     if (*(int*)((char*)this + 0x44) != *(int*)((char*)apSource + 0x44)) {
@@ -719,6 +732,7 @@ char FUN_00e8a1f0_Class::GetEntryData(int aiIndex, int* piValue, int* piField, c
 extern int DAT_010f0ac0;
 extern int DAT_0126fa50;
 // @fnv 0x00e91b40
+// Proposed name (inferred, medium confidence): NiD3DShaderProgramCreatorAsm::Create
 void __cdecl FUN_00e91b40()
 {
     NiD3DShaderProgramCreator* p = (NiD3DShaderProgramCreator*)BSFadeNode::operator new(0x10);
@@ -766,6 +780,7 @@ struct FUN_00e879e0_Class {
 
 // Calls virtual slot 0x1a with 0x8f and 0 or 1 depending on whether p[0xc] is near 1 and two bytes at this+0x10f5/0x10f4 are clear.
 // @fnv 0x00e879e0
+// Proposed name (inferred, low confidence): NiD3DRenderState::SetModelTransform
 void __thiscall FUN_00e879e0_Class::FUN_00e879e0(float* pfValue)
 {
     if (pfValue[0xc] >= 0.99f && pfValue[0xc] <= 1.01f && !*(unsigned char*)((char*)this + 0x10f5) && !*(unsigned char*)((char*)this + 0x10f4))
@@ -792,6 +807,7 @@ struct FUN_00e887d0_Class {
 
 // If the stored values differ from a and b, calls virtual slot 0x39 on m_field10f8 with 0x13/0x14, then stores a and b.
 // @fnv 0x00e887d0
+// Proposed name (inferred, low confidence): NiD3DRenderState::SetBlendFunctions
 void FUN_00e887d0_Class::SetFieldValues(int aiValue1, int aiValue2, int aiUnused1, int aiUnused2)
 {
     if (m_field1b8 != aiValue1)
@@ -820,6 +836,7 @@ struct FUN_00e88b00_Class {
 };
 // Calls FUN_00e88b00, then deletes this with size 0x1100 if flag bit 0 is set, and returns this.
 // @fnv 0x00e88bf0
+// Proposed name (inferred, medium confidence): NiD3DRenderState::ScalarDeletingDestructor
 int FUN_00e88b00_Class::DestroyIfFlagged(bool abDelete)
 {
     FUN_00e88b00();
@@ -917,6 +934,7 @@ struct FUN_00e92080_This {
 };
 
 // @fnv 0x00e92080
+// Proposed name (inferred, low confidence): NiD3DShaderFactory::Shutdown
 void FUN_00e92080()
 {
     FUN_00e92080_This* p = (FUN_00e92080_This*)DAT_0126fa0c;
@@ -1402,6 +1420,7 @@ public:
 
 // Destructor that frees the owned data pointer when m_bOwnsData is set.
 // @fnv 0x00e81c00
+// Proposed name (inferred, medium confidence): NiShaderConstantMapEntry::~NiShaderConstantMapEntry
 FUN_00e81c00::~FUN_00e81c00() throw()
 {
     if (m_bOwnsData)
@@ -1600,6 +1619,7 @@ public:
 
 // Calls vtbl_slot68 with selector 0x16, the value at (&m_d4)[m_f4 + a1 * 2], 0 and a2, returning its result.
 // @fnv 0x00e879b0
+// Proposed name (inferred, medium confidence): NiD3DRenderState::SetCullMode
 int FUN_00e879b0_cls::CallSlot68WithField(int aiIndex, int aiArg) {
     return vtbl_slot68(0x16, (&m_d4)[m_f4 + aiIndex * 2], 0, aiArg);
 }
@@ -1648,6 +1668,7 @@ struct FUN_00e87a90_Class {
 };
 
 // @fnv 0x00e87a90
+// Proposed name (inferred, low confidence): NiD3DRenderState::RestoreShaders
 void FUN_00e87a90_Class::FUN_00e87a90() {
     this->vf84();
     this->vf94();
@@ -1783,6 +1804,7 @@ public:
 };
 
 // @fnv 0x00e87c30
+// Proposed name (inferred, medium confidence): NiD3DRenderState::ApplyDitherProperty
 void FUN_00e87c30_cls::FUN_00e87c30(FUN_00e87c30_arg* a1)
 {
     this->v1a(0x1a, a1->unk18 & 1, 0, 0);
@@ -1820,6 +1842,7 @@ struct C00e87ed0 {
 };
 
 // @fnv 0x00e87ed0
+// Proposed name (inferred, medium confidence): NiD3DRenderState::ApplySpecularProperty
 void C00e87ed0::FUN_00e87ed0(void* apData) {
     int flag = ((unsigned char*)apData)[0x18] & 1;
     this->v26(0x1d, flag, 0, 0);
@@ -2255,6 +2278,7 @@ public:
 };
 
 // @fnv 0x00e88670
+// Proposed name (inferred, low confidence): NiD3DRenderState::SetDepthBias
 int FUN_00e88670_cls::CallSlot26WithArgs(int a1, int a2) {
     return vSlot26(0xc3, a1, 0, a2);
 }
@@ -2296,6 +2320,7 @@ struct FUN_00e88690_cls {
 };
 
 // @fnv 0x00e88690
+// Proposed name (inferred, low confidence): NiD3DRenderState::SetVertexBlending
 void FUN_00e88690_cls::SendIndexedValue(unsigned short index)
 {
     int value = m_aiIndexedValues[index];
@@ -2482,6 +2507,7 @@ struct FUN_00e88780_Class {
 };
 
 // @fnv 0x00e88780
+// Proposed name (inferred, medium confidence): NiD3DRenderState::SetRenderState
 void __thiscall FUN_00e88780_Class::SetIndexedValue(
     int index,
     int value,
@@ -2644,6 +2670,7 @@ typedef void (__stdcall *FUN_00e88830_Slot)(void* self, int code, int value);
 
 // If m_1f8 differs from a1, calls the holder's slot at offset 0xe4 with code 0x1b and a1, then stores a1 in m_1f8.
 // @fnv 0x00e88830
+// Proposed name (inferred, low confidence): NiD3DRenderState::SetAlphaBlendEnable
 void FUN_00e88830_cls::FUN_00e88830(int aiValue, int unused1, int unused2)
 {
     if (m_1f8 != aiValue)
@@ -3861,6 +3888,7 @@ struct FUN_00e88870_cls
 
 // If flag is set, copies m_10e8 into m_10ec; when m_10e8 differs from a, stores a and forwards it to m_10f8.
 // @fnv 0x00e88870
+// Proposed name (inferred, low confidence): NiD3DRenderState::SetPixelShader
 void FUN_00e88870_cls::FUN_00e88870(int aiValue, bool abCopyCurrent)
 {
     if (abCopyCurrent)
@@ -4607,6 +4635,7 @@ struct S_00e88930_Cls {
     void SetItemValue(int a, int b, int c, int d);
 };
 // @fnv 0x00e88930
+// Proposed name (inferred, medium confidence): NiD3DRenderState::SetTextureStageState
 void S_00e88930_Cls::SetItemValue(int aiRow, int b, int aiValue, int aiUnused) {
     unsigned short slot = DAT_0126f958[b];
     if (slot < 8) {
@@ -4736,6 +4765,7 @@ typedef void (__stdcall *FUN_00e88a20_Slot)(void* self, int code, int value);
 
 // If the value at table[a1] differs from a2, stores a2 there and calls the holder's slot callback with (a1, a2).
 // @fnv 0x00e88a20
+// Proposed name (inferred, medium confidence): NiD3DRenderState::SetTexture
 void FUN_00e88a20_cls::FUN_00e88a20(int aiIndex, int auiValue)
 {
     unsigned int* table = (unsigned int*)((char*)this + 0x10a0);
@@ -4827,6 +4857,7 @@ struct FUN_00e88a60_Class {
 };
 
 // @fnv 0x00e88a60
+// Proposed name (inferred, low confidence): NiD3DRenderState::ClearTexture
 void __thiscall FUN_00e88a60_Class::ClearSlotByValue(int value)
 {
     if (value != 0) {
@@ -6009,6 +6040,7 @@ struct NiD3DGeometryGroupManager {
 };
 
 // @fnv 0x00e88c20
+// Proposed name (inferred, low confidence): hkpCharacterContext::setFilterEnable
 void NiD3DGeometryGroupManager::FUN_00e88c20(bool flag) {
     m_18 = flag;
 }
@@ -6033,6 +6065,7 @@ public:
 
 // Maps uiType to a slot index and stores pvValue in the vertex or pixel array, moving the slot between the two and updating the counts.
 // @fnv 0x00e88fc0
+// Proposed name (inferred, low confidence): NiD3DTextureStageGroup::SetStageState
 void E88FC0StageSet::SetStageValue(unsigned int uiType, void* pvValue, bool bVertex)
 {
     unsigned short usIndex = DAT_0126f958[uiType];
@@ -6567,6 +6600,7 @@ struct FUN_00e89ae0_cls {
 };
 // Calls virtual method slot 0x62 on m_10f8 with a1, a2, a3 and returns whether the result is non-negative.
 // @fnv 0x00e89ae0
+// Proposed name (inferred, low confidence): NiD3DHLSLVertexShader::SetBoolConstant
 bool FUN_00e89ae0_cls::IsVtblCallSucceeded(int a1, int a2, int a3, int a4) {
     FUN_00e89ae0_obj* obj = m_10f8;
     return ((FUN_00e89ae0_vfn)obj->vtbl[0x62])(obj, a1, a2, a3) >= 0;
@@ -8135,6 +8169,7 @@ public:
 
 // Scans the 4096-bit set from m_nextIndex for a clear bit, sets it, advances m_nextIndex, and returns the bit index or -1 if all bits are set.
 // @fnv 0x00e8b1f0
+// Proposed name (inferred, low confidence): NiDX9LightManager::GetNextLightIndex
 int FUN_00e8b1f0_cls::AllocateBitIndex()
 {
     unsigned int start = m_nextIndex;
@@ -8193,6 +8228,7 @@ struct S_00e8b4b0_Class {
 
 // Initializes fields m_68, m_6c, m_70 and m_71, calls UpdateFromSource with value1, and returns this.
 // @fnv 0x00e8b4b0
+// Proposed name (inferred, low confidence): NiDX9LightManager::LightEntry::Initialize
 S_00e8b4b0_Class* __thiscall S_00e8b4b0_Class::Init(int value1, int value2) {
     m_68 = 0;
     m_6c = value2;
@@ -8697,6 +8733,7 @@ public:
 
 // Appends the pointer from src to the array, growing capacity when full and releasing the previous element's reference-counted block.
 // @fnv 0x00e8e330
+// Proposed name (inferred, low confidence): NiTObjectArray::Add
 void FUN_00e8e330_cls::PushBack(char* const* src)
 {
     if (m_08 == m_04) {
@@ -9477,6 +9514,7 @@ struct Cls00e87c50 {
 
 // Applies a FogProperty to the fog settings: toggles fog, computes depth-based start/end/scale, sets fog mode and color, and pushes values via v1a.
 // @fnv 0x00e87c50
+// Proposed name (inferred, medium confidence): NiD3DRenderState::ApplyFogProperty
 void Cls00e87c50::ApplyFogProperty(const FogProperty* apFogProperty) {
     if (apFogProperty->flags & 1) {
         this->v1a(0x1c, 1, 0, 0);
@@ -10485,6 +10523,7 @@ struct ShadowSceneLightList { PoolNode* head; PoolNode* tail; unsigned int count
 struct LightManager { unsigned int field00,field04,field08,field0c; ShadowSceneLightList active; LightDevice* device; MobileTargetObj* render; unsigned int field24,field28; unsigned char field2c; bool enabled; unsigned short field2e;
  unsigned int AllocateBitIndex(); void InsertOrUpdate(SceneLight*,ActiveLight*); void FUN_00e8b740(LightInput* input); };
 // @f3 0x00883be0
+// Proposed name (inferred, medium confidence): NiDX9LightManager::SetState
 extern long (__stdcall* const DAT_00d9b06c)(volatile long*,long,long);
 extern F3Lock DAT_0106e5a0; extern unsigned int DAT_0106e5a4; extern PoolNode* DAT_0106e588;
 __forceinline void LockRelease(volatile long* lock) { long owner=*lock; DAT_00d9b06c(lock,0,owner); }
@@ -12500,6 +12539,7 @@ struct FUN_00e88b00_Class {
 
 // Releases unk74, unk10f8 and unk100's object, calls unkf8.ReleaseGlobalSlot, then sets m_vptr to DAT_0101dce4 and calls DAT_00fdf1c4 on DAT_011f4400.
 // @fnv 0x00e88b00
+// Proposed name (inferred, medium confidence): NiD3DRenderState::~NiD3DRenderState
 void __thiscall FUN_00e88b00_Class::FUN_00e88b00()
 {
     S_00e88b00_AllocFn fn = (S_00e88b00_AllocFn)DAT_00fdf1c4;

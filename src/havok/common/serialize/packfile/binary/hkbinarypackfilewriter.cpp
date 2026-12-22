@@ -25,6 +25,7 @@ struct FUN_00dbc670
 extern void FUN_00dbe4d0();
 // Calls FUN_00dbe4d0, sets m_vft, then calls FUN_00dbdef0 and hkPackfileWriter_setSectionForClass on four global objects with DAT_011b7aec.
 // @fnv 0x00dbc670
+// Proposed name (inferred, medium confidence): hkXmlPackfileWriter::hkXmlPackfileWriter
 FUN_00dbc670::FUN_00dbc670()
 {
     FUN_00dbe4d0();
@@ -903,6 +904,7 @@ template <class T> __forceinline void S00dbcdd0_Construct(T* p, int n, const T& 
 
 // Fills count bytes with -1, calls obj->unk10 when r is nonzero, then frees the buffer if heap-allocated.
 // @f3 0x009d7980
+// Proposed name (inferred, medium confidence): padUp
 extern "C" void __cdecl FUN_00901e90(void** buffer, int capacity, int flag);
 struct S00dbcdd0_Tls
 {
@@ -2266,6 +2268,7 @@ void SectionTagsPrivate::Writer::FUN_00dbc7a0(SectionTagsPrivate::Context* conte
 
 // @f3twin 0x00a82a00 of 0x009d8900
 struct F3Twin_00a82a00 : public S_00dbd770 { SubStreamBool F3_FUN_00a82a00() const; };
+// Proposed name (inferred, medium confidence): hkLineNumberStreamReader::markSupported
 SubStreamBool F3Twin_00a82a00::F3_FUN_00a82a00() const
 {
     return m_childStream->seekTellSupported();

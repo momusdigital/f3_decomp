@@ -306,6 +306,7 @@ inline float MaxVal(float a, float b)
 }
 
 // @f3 0x009733c0
+// Proposed name (inferred, medium confidence): hkpInertiaTensorComputer::computeGeometryVolumeMassPropertiesChecked
 static __forceinline float NativeMaximum(float a, float b)
 {
     return b > a ? b : a;

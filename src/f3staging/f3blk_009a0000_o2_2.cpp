@@ -54,6 +54,7 @@ FUN_009b5e00::FUN_009b5e00(int p1, int p2, const Key_5e00& k, int userData) : Ba
 }   // namespace f3m_009b5e00
 
 // @f3 0x009a7f50
+// Proposed name (inferred, medium confidence): hkpTriSampledHeightFieldCollection::getChildShape
 #include <new>
 namespace f3m_009a7f50 {
 namespace HeightTriangles2051 {
@@ -1285,6 +1286,7 @@ void hkpMovingSurfaceModifier_9a1cc0::FUN_009a1cc0(const hkContactPoint_9a1cc0& 
 }   // namespace f3m_009a1cc0
 
 // @f3 0x009a1f90
+// Proposed name (inferred, medium confidence): hkpCapsuleShape::getSupportingVertex
 namespace f3m_009a1f90 {
 namespace f3m_009a1f90 {
 
@@ -1599,6 +1601,7 @@ void hkpSymmetricAgentStandIn9b7::FUN_009b7ce0(const void* bodyA, const void* bo
 }   // namespace f3m_009b7ce0
 
 // @f3 0x009a83f0
+// Proposed name (inferred, medium confidence): hkpTriSampledHeightFieldBvTreeShape::queryAabb
 namespace f3m_009a83f0 {
 struct Vec9 { float x,y,z,w; __forceinline unsigned bits(int i) const { return *(const unsigned*)((const char*)this+i*4); }
  __forceinline void setAdd(const Vec9& a,const Vec9& b) { x=a.x+b.x;y=a.y+b.y;z=a.z+b.z;w=a.w+b.w; }
@@ -10972,6 +10975,7 @@ returnFalse:
 }   // namespace f3m_009a28f0
 
 // @f3 0x009ae220
+// Proposed name (inferred, medium confidence): hkOrientHingedBodyAction::applyAction
 extern const float hkUFloat8_intToReal[256];
 namespace f3m_009ae220 {
 // 0x009ae220: hinged-body reorientation wrapper.
@@ -12626,6 +12630,7 @@ void Owner1da0::FUN_009a1da0(const Input1da0& input, int a2, int a3, int a4, int
 }   // namespace f3m_009a1da0
 
 // @f3 0x009a4660
+// Proposed name (inferred, medium confidence): hkDisplayGeometry::hkDisplayGeometry
 namespace f3m_009a4660 {
 namespace c_009a4660 {
 struct __declspec(align(16)) Vec4 {
@@ -12726,6 +12731,7 @@ void Self_009afd60::FUN_009afd60(const Arg_009afd60& p)
 }   // namespace f3m_009afd60
 
 // @f3 0x009b7210
+// Proposed name (inferred, medium confidence): hkContactPoint::setFlipped
 namespace f3m_009b7210 {
 namespace f3m_009b7210 {
 

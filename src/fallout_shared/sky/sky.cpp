@@ -82,6 +82,7 @@ struct FUN_0063bb40_stand
 };
 // Returns the int stored at tbl[a][b].
 // @f3 0x00a49650
+// Proposed name (inferred, low confidence): hkSerializeMultiMap::createEntry
 namespace EntryStorageA49650 {
 struct Entry {
     int value;

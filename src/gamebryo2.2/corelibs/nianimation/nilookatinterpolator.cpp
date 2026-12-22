@@ -54,6 +54,7 @@ struct Holder_00a4b8d0 : NiLookAtInterpolator
     bool ResolveTargetObject(NiAVObjectPalette* pkPalette);
 };
 // @fnv 0x00a4b8d0
+// Proposed name (inferred, medium confidence): NiLookAtInterpolator::ResolveDependencies
 bool Holder_00a4b8d0::ResolveTargetObject(NiAVObjectPalette* pkPalette)
 {
     if (m_pkLookAt)
@@ -240,6 +241,7 @@ struct FUN_00a4b900_Holder : NiLookAtInterpolator
 };
 // Iterates three pointers starting at offset 0x38 and calls v47 on each non-null one.
 // @fnv 0x00a4b900
+// Proposed name (inferred, medium confidence): NiLookAtInterpolator::Collapse
 void FUN_00a4b900_Holder::FUN_00a4b900()
 {
     unsigned int ui;
@@ -404,6 +406,7 @@ struct FUN_00a4b930_cls
 };
 
 // @fnv 0x00a4b930
+// Proposed name (inferred, medium confidence): NiLookAtInterpolator::GetActiveTimeRange
 void __thiscall FUN_00a4b930_cls::GetItemsRange(float* pfMin, float* pfMax)
 {
     float a;
@@ -460,6 +463,7 @@ struct FUN_00a4bae0_cls
 };
 
 // @fnv 0x00a4bae0
+// Proposed name (inferred, low confidence): NiLookAtInterpolator::SetUpDependencies
 bool FUN_00a4bae0_cls::FUN_00a4bae0()
 {
     RegObj* pRegObj = m_pReg;

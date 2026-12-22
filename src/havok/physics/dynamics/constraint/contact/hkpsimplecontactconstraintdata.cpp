@@ -64,6 +64,7 @@ struct S_00d92690
 S_00d92690* hkpSimpleContactConstraintAtomUtil_allocateAtom(int cap, int a, int b, int maxCap);
 
 // @f3 0x00a26b70
+// Proposed name (inferred, medium confidence): hkpSimpleContactConstraintAtomUtil::expandOne
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 struct HeapD926F3
@@ -107,6 +108,7 @@ int __cdecl FUN_00d92810()
 }
 
 // @fnv 0x00d92800
+// Proposed name (inferred, low confidence): hkpGenericConstraintData::isValid
 void __stdcall FUN_00d92800(bool* p)
 {
     *p = true;
@@ -386,6 +388,7 @@ struct hkpSimpleContactConstraintData
 
 // Adds a contact point at index size, initializes its properties, updates constraint stats, and reallocates the atom if needed.
 // @fnv 0x00d92df0
+// Proposed name (inferred, medium confidence): hkpSimpleContactConstraintData::allocateContactPoint
 int hkpSimpleContactConstraintData::FUN_00d92df0(hkpConstraintOwner& constraintOwner, hkContactPoint** cpOut,
                                                  PhysicsMaterial** cpPropsOut)
 {

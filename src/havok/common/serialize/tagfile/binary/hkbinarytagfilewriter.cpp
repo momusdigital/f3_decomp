@@ -307,6 +307,7 @@ struct CallbackTarget
     {}
 };
 // @f3 0x00933ce0
+// Proposed name (inferred, low confidence): updateExtendedMeshSubparts
 extern const char DAT_00e77288[];
 extern const char DAT_00e77274[];
 namespace f3m_00933ce0 {

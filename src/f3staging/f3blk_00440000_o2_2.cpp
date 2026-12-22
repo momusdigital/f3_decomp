@@ -47,6 +47,7 @@ FUN_0044f520::FUN_0044f520() : value2C(0), value30(0) {
 }   // namespace f3m_0044f140
 
 // @f3 0x0045c010
+// Proposed name (inferred, medium confidence): TESWeightForm::GetFormWeight
 extern float DAT_00db38b8;
 namespace f3m_0045c010 {
 

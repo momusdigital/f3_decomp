@@ -1318,6 +1318,7 @@ class __declspec(align(16)) S00dff8b0_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00dff8b0
+// Proposed name (inferred, medium confidence): getVtablehkpMoppBvTreeShape
 const void* __cdecl FUN_00dff8b0()
 {
     FinishingFlag flag;
@@ -1350,6 +1351,7 @@ class __declspec(align(16)) S00dffa70_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00dffa70
+// Proposed name (inferred, medium confidence): getVtablehkpDisableEntityCollisionFilter
 const void* __cdecl FUN_00dffa70()
 {
     FinishingFlag flag;

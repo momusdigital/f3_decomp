@@ -103,6 +103,7 @@ struct NiTriShapeX : NiTriStrips
 };
 // Allocates and constructs a NiTriShapeX and returns it as a NiTriStrips pointer.
 // @fnv 0x00a744d0
+// Proposed name (inferred, low confidence): NiTriShape::CreateObject
 NiTriStrips* __cdecl CreateNiTriShapeX()
 {
     return new NiTriShapeX;
@@ -199,6 +200,7 @@ struct TriListHelper
     unsigned short* GetTriangleList();
 };
 // @fnv 0x00a74560
+// Proposed name (inferred, low confidence): NiTriShape::GetModelTriangle
 void FUN_00a74560_shell::GetTriangleVertices(unsigned short ausTriangleIndex, NiPoint3** pkP0, NiPoint3** pkP1,
                                              NiPoint3** pkP2)
 {

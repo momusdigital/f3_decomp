@@ -823,6 +823,7 @@ void EncounterZone_4bf910::BGSEncounterZone_InitItem()
 }
 
 // @f3 0x004b4cf0
+// Proposed name (inferred, medium confidence): TESObjectARMO::InitializeData
 class ResetState
 {
 public:
@@ -1369,6 +1370,7 @@ void Header4a62e0::FUN_004a62e0()
 }
 
 // @f3 0x004bfe50
+// Proposed name (inferred, low confidence): INTERIOR_DATA::Endian
 #include <stdlib.h>
 class EndianRecord
 {
@@ -8691,6 +8693,7 @@ void FUN_004b4550_Obj::FUN_004b4550(FUN_004b4550_Obj* v)
 }
 
 // @f3 0x004aa870
+// Proposed name (inferred, medium confidence): TESAmmo::Copy
 extern "C" int __cdecl FUN_00c0050a(int a0, int a1, const char* s, int a3, int a4);
 struct Sub_b4a870
 {
@@ -8868,6 +8871,7 @@ void ChangedValue236::FUN_004bfaa0(unsigned int value) {
 }
 
 // @f3 0x004b80e0
+// Proposed name (inferred, low confidence): bhkRigidBody::GetMotionType
 struct Sub_004b80e0 {
     char pad[0xd8];
     unsigned char val;
@@ -8925,6 +8929,7 @@ void Cls_004b7c40::TESObjectDOOR_SetMinimalUse(bool enable) {
 }
 
 // @f3 0x004a0620
+// Proposed name (inferred, low confidence): TESRegionSound::TESRegionSound
 struct FUN_004a0620 {
     unsigned int unk00;
     unsigned int unk04;
@@ -10142,6 +10147,7 @@ void Owner320::FUN_004b9de0(unsigned int first, unsigned int second) {
 }
 
 // @f3 0x004a6000
+// Proposed name (inferred, medium confidence): BGSPlaceableWater::InitializeData
 struct Owner323 {
     unsigned int unk00;
     unsigned int unk04;
@@ -11388,6 +11394,7 @@ void FUN_004b0360_Obj::FUN_004b0360()
 }
 
 // @f3 0x004a2670
+// Proposed name (inferred, medium confidence): TESRegionPoint::GetDistance
 #include <math.h>
 namespace f3m_004a2670 {
 struct FUN_004a2670_Point {
@@ -13141,6 +13148,7 @@ Vec3 Obj::FUN_004b21e0()
 }   // namespace f3m_004b21e0
 
 // @f3 0x004b40a0
+// Proposed name (inferred, medium confidence): TESObjectANIO::~TESObjectANIO
 namespace f3m_004b40a0 {
 namespace f3m_004b40a0 {
 class FUN_00455a70
@@ -13351,6 +13359,7 @@ bool TESObjectACTI::FUN_004b39c0(TESForm* form)
 }   // namespace f3m_004b39c0
 
 // @f3 0x004b99a0
+// Proposed name (inferred, medium confidence): TESObjectMISC::InitItem
 namespace f3m_004b99a0 {
 namespace f3m_004b99a0 {
 struct Obj;
@@ -13942,6 +13951,7 @@ FUN_004a0e90::~FUN_004a0e90()
 }   // namespace f3m_004a0e90
 
 // @f3 0x004b2130
+// Proposed name (inferred, medium confidence): BOUND_DATA::Endian
 #include <stdlib.h>
 namespace f3m_004b2130 {
 namespace f3m_004b2130 {
@@ -14731,6 +14741,7 @@ void Cls4b27e0::FUN_004b27e0() {
 }   // namespace f3m_004b27e0
 
 // @f3 0x004b4e60
+// Proposed name (inferred, medium confidence): TESObjectARMO::Copy
 namespace f3m_004b4e60 {
 class TESObjectARMO : public TESForm
 {
@@ -16293,6 +16304,7 @@ bool BGSTalkingActivator::FUN_004a79e0(TESForm* source)
 }   // namespace f3m_004a79e0
 
 // @f3 0x004a0450
+// Proposed name (inferred, medium confidence): TESRegionDataMap::TESRegionDataMap
 namespace f3m_004a0450 {
 namespace f3m_004a0450 {
 extern "C" int __cdecl _stricmp(const char*, const char*);
@@ -16700,6 +16712,7 @@ void Owner1091::FUN_004ae5d0() {
 }   // namespace f3m_004ae5d0
 
 // @f3 0x004a8e40
+// Proposed name (inferred, low confidence): BSStringT::operator==
 namespace f3m_004a8e40 {
 int __cdecl FUN_00c009eb(int a, int b);
 
@@ -18430,6 +18443,7 @@ FUN_004aec20::~FUN_004aec20()
 }   // namespace f3m_004aec20
 
 // @f3 0x004ab6c0
+// Proposed name (inferred, medium confidence): TESEffectShader::~TESEffectShader
 namespace f3m_004ab6c0 {
 struct FUN_00455a70 {
     virtual ~FUN_00455a70();
@@ -18700,6 +18714,7 @@ FUN_004aeb70::FUN_004aeb70()
 }   // namespace f3m_004aeb70
 
 // @f3 0x004a7530
+// Proposed name (inferred, medium confidence): BGSStaticCollection::~BGSStaticCollection
 namespace f3m_004a7530 {
 // Two polymorphic bases preserve the destruction order and compiler-generated EH states.
 struct FUN_004b2db0 {
@@ -22466,6 +22481,7 @@ BGSTerminal::~BGSTerminal()
 }   // namespace f3m_004a9d00
 
 // @f3 0x004ba680
+// Proposed name (inferred, medium confidence): NiBillboardNode::ScalarDeletingDestructor
 namespace f3m_004ba680 {
 class FUN_004ba680 {
 public:
@@ -23024,6 +23040,7 @@ FUN_004a6f10::~FUN_004a6f10()
 }   // namespace f3m_004a6f10
 
 // @f3 0x004a9540
+// Proposed name (inferred, medium confidence): TERMINAL_MENU_ITEM::~TERMINAL_MENU_ITEM
 namespace f3m_004a9540 {
 class CloneHeap_4a9540
 {
@@ -40618,6 +40635,7 @@ if(!file->TESFile_NextChunk()) break; chunk=file->TESFile_GetTESChunk();
 }   // namespace f3m_004b5010
 
 // @f3 0x004a08a0
+// Proposed name (inferred, medium confidence): TESRegionDataSound::Save
 #include <stdlib.h>
 extern bool DAT_0106dd0e;
 extern "C" void _ReadWriteBarrier(void);

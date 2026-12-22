@@ -737,6 +737,7 @@ struct BlendInterpS : InterpS
 };
 // Registers the base streamables, then registers each item's interpolator when the flag bit is clear; returns false if the base call fails.
 // @fnv 0x00a36f80
+// Proposed name (inferred, medium confidence): NiBlendInterpolator::RegisterStreamables
 bool __fastcall FUN_00a36f80(BlendInterpS* self, int, StreamS& kStream)
 {
     if (!self->FUN_00a81fe0(kStream))
@@ -811,6 +812,7 @@ struct BlendS
     bool FUN_00ba87d0(ObjS* o);
 };
 // @fnv 0x00a36fd0
+// Proposed name (inferred, medium confidence): NiBlendInterpolator::IsEqual
 bool __fastcall FUN_00a36fd0(BlendS* self, int, ObjS* pkObject)
 {
     if (!self->FUN_00ba87d0(pkObject))
@@ -1561,6 +1563,7 @@ struct SBObject : SBBase
 
 // Serializes the base fields, then unless flag bit 1 is set writes the extra bytes and values, each entry, and the link ID.
 // @fnv 0x00a37ec0
+// Proposed name (inferred, medium confidence): NiBlendInterpolator::SaveBinary
 void SBObject::FUN_00a37ec0(SBStream& arStream)
 {
     SBBase::SaveBinary(arStream);

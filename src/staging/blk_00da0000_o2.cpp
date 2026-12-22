@@ -137,6 +137,7 @@ void __cdecl FUN_00da0740(FUN_00da0740_vt* p)
 extern int g_unk0126958c;
 
 // @fnv 0x00da0610
+// Proposed name (inferred, low confidence): getVtablehkpReorientAction
 void* __cdecl FUN_00da0610()
 {
     return &g_unk0126958c;
@@ -145,6 +146,7 @@ void* __cdecl FUN_00da0610()
 extern char DAT_012695bc;
 
 // @fnv 0x00da0630
+// Proposed name (inferred, low confidence): getVtablehkpPhysicsSystemWithContacts
 char* __cdecl FUN_00da0630(void)
 {
     return &DAT_012695bc;
@@ -153,6 +155,7 @@ char* __cdecl FUN_00da0630(void)
 extern int DAT_012695ec;
 
 // @fnv 0x00da0660
+// Proposed name (inferred, low confidence): getVtablehkpMotorAction
 int* __cdecl FUN_00da0660(void)
 {
     return &DAT_012695ec;
@@ -161,6 +164,7 @@ int* __cdecl FUN_00da0660(void)
 extern int g_unk0126961c;
 
 // @fnv 0x00da0670
+// Proposed name (inferred, low confidence): getVtablehkpDashpotAction
 int* __cdecl FUN_00da0670()
 {
     return &g_unk0126961c;
@@ -190,6 +194,7 @@ CpuOpaque* __cdecl FUN_00da0730()
 extern int DAT_012696c4;
 
 // @fnv 0x00da0750
+// Proposed name (inferred, low confidence): getVtablehkpVelocityConstraintMotor
 int* __cdecl FUN_00da0750()
 {
     return &DAT_012696c4;
@@ -210,6 +215,7 @@ struct FUN_00da08a0_cls
 };
 
 // @fnv 0x00da08a0
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpWheelConstraintData
 int __cdecl FUN_00da08a0(FUN_00da08a0_cls* pObj)
 {
     return pObj->v00(0);
@@ -218,6 +224,7 @@ int __cdecl FUN_00da08a0(FUN_00da08a0_cls* pObj)
 extern int DAT_0126970c;
 
 // @fnv 0x00da08b0
+// Proposed name (inferred, low confidence): getVtablehkpThinBoxMotion
 int* __cdecl FUN_00da08b0()
 {
     return &DAT_0126970c;
@@ -428,6 +435,7 @@ class DA0920Object : public DA0920Base
 extern int g_unk010c6c64;
 
 // @fnv 0x00da0950
+// Proposed name (inferred, low confidence): getVtablehkpSpringDamperConstraintMotor
 void* __cdecl FUN_00da0950()
 {
     return &g_unk010c6c64;
@@ -454,6 +462,7 @@ void* FUN_00da09a0()
 struct CpuOpaque;
 extern CpuOpaque DAT_012697fc;
 // @fnv 0x00da09c0
+// Proposed name (inferred, low confidence): getVtablehkpPositionConstraintMotor
 CpuOpaque* __cdecl FUN_00da09c0()
 {
     return &DAT_012697fc;
@@ -462,6 +471,7 @@ CpuOpaque* __cdecl FUN_00da09c0()
 extern int DAT_0126982c;
 
 // @fnv 0x00da09e0
+// Proposed name (inferred, low confidence): getVtablehkpPhysicsSystem
 void* __cdecl FUN_00da09e0()
 {
     return &DAT_0126982c;
@@ -470,6 +480,7 @@ void* __cdecl FUN_00da09e0()
 struct CpuOpaque;
 extern CpuOpaque DAT_0126985c;
 // @fnv 0x00da0a00
+// Proposed name (inferred, low confidence): getVtablehkpKeyframedRigidMotion
 CpuOpaque* __cdecl FUN_00da0a00()
 {
     return &DAT_0126985c;
@@ -478,6 +489,7 @@ CpuOpaque* __cdecl FUN_00da0a00()
 extern int DAT_0126988c;
 
 // @fnv 0x00da0a20
+// Proposed name (inferred, low confidence): getVtablehkpMaxSizeMotion
 void* __cdecl FUN_00da0a20()
 {
     return &DAT_0126988c;
@@ -495,6 +507,7 @@ void* FUN_00da0a40()
 extern int DAT_012698ec;
 
 // @fnv 0x00da0a60
+// Proposed name (inferred, low confidence): getVtablehkpFixedRigidMotion
 void* __cdecl FUN_00da0a60()
 {
     return &DAT_012698ec;
@@ -504,6 +517,7 @@ void* __cdecl FUN_00da0a60()
 extern int DAT_0126991c;
 
 // @fnv 0x00da0a80
+// Proposed name (inferred, low confidence): getVtablehkpFakeRigidBodyDeactivator
 int* __cdecl FUN_00da0a80(void)
 {
     return &DAT_0126991c;
@@ -512,6 +526,7 @@ int* __cdecl FUN_00da0a80(void)
 extern int DAT_0126994c;
 
 // @fnv 0x00da0aa0
+// Proposed name (inferred, low confidence): getVtablehkpConstraintChainInstanceAction
 int __cdecl FUN_00da0aa0()
 {
     return reinterpret_cast<int>(&DAT_0126994c);
@@ -520,6 +535,7 @@ int __cdecl FUN_00da0aa0()
 struct CpuOpaque;
 extern CpuOpaque DAT_0126997c;
 // @fnv 0x00da0ac0
+// Proposed name (inferred, low confidence): getVtablehkpConstraintChainInstance
 CpuOpaque* __cdecl FUN_00da0ac0()
 {
     return &DAT_0126997c;
@@ -528,6 +544,7 @@ CpuOpaque* __cdecl FUN_00da0ac0()
 extern int DAT_012699ac;
 
 // @fnv 0x00da0ae0
+// Proposed name (inferred, low confidence): getVtablehkpCharacterMotion
 int* __cdecl FUN_00da0ae0(void)
 {
     return &DAT_012699ac;
@@ -548,6 +565,7 @@ void __cdecl FUN_00da0af0(FUN_00da0af0_Class* param_1)
 extern int DAT_01269a0c;
 
 // @fnv 0x00da0b00
+// Proposed name (inferred, low confidence): getVtablehkpCallbackConstraintMotor
 void* __cdecl FUN_00da0b00()
 {
     return &DAT_01269a0c;
@@ -556,6 +574,7 @@ void* __cdecl FUN_00da0b00()
 extern int DAT_010c6fd0;
 
 // @fnv 0x00da0b20
+// Proposed name (inferred, low confidence): getVtablehkpBoxMotion
 void* __cdecl FUN_00da0b20()
 {
     return &DAT_010c6fd0;

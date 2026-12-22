@@ -113,6 +113,7 @@ struct GroupVCall
     virtual void Unk3(NiScreenTexture*);
 };
 // @fnv 0x00e88cc0
+// Proposed name (inferred, low confidence): NiD3DGeometryGroupManager::RemoveObjectFromGroup
 bool FUN_00e88cc0_shell::FUN_00e88cc0(NiScreenTexture* pkScreenTexture)
 {
     NiGeometryGroup* pkGroup;

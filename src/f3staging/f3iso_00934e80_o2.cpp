@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00934e80
+// Proposed name (inferred, low confidence): convertStructArrayMember
 namespace f3m_00934e80 {
 namespace subpart_migration {
 struct Klass {

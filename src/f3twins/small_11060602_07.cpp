@@ -52,6 +52,7 @@ struct O_0086ba60 { void FUN_0086ba60(void*); };
 extern O_0086ba60 DAT_01090a78;
 
 struct C_00ae8a10 { void* FUN_00ae8a10(unsigned f); };
+// Proposed name (inferred, low confidence): BSTPersistentList::ScalarDeletingDestructor
 void* C_00ae8a10::FUN_00ae8a10(unsigned f)
 {
     int* p = (int*)this;

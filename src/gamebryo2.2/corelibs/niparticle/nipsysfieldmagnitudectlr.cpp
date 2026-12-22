@@ -10,6 +10,7 @@ struct NiPSysFieldMagnitudeCtlr : NiPSysModifierFloatCtlr
 };
 
 // @fnv 0x00c29ea0
+// Proposed name (inferred, low confidence): NiPSysInitialRotSpeedVarCtlr::GetModValue
 void __thiscall NiPSysFieldMagnitudeCtlr::FUN_00c29ea0(float& fValue)
 {
     fValue = *(float*)(*(NiPSysModifierFloatCtlr**)((char*)this + 0x3C) + 0x1C);
@@ -21,6 +22,7 @@ struct NiPSysFieldMagnitudeCtlr_shell : NiPSysFieldMagnitudeCtlr
 };
 
 // @fnv 0x00c2b150
+// Proposed name (inferred, low confidence): NiPSysInitialRotSpeedVarCtlr::SetModValue
 void __thiscall NiPSysFieldMagnitudeCtlr_shell::FUN_00c2b150(float value)
 {
     ((float*)*(int*)((char*)this + 0x3c))[7] = value;

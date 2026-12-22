@@ -18,6 +18,7 @@ void __fastcall FUN_00a6d220(void*);
 extern int DAT_01098634;
 
 // @fnv 0x00a48750
+// Proposed name (inferred, low confidence): NiRollController::CreateObject
 void* __cdecl FUN_00a48750()
 {
     void* pFadeNode = BSFadeNode::operator new(0x3c);
@@ -108,6 +109,7 @@ A486F0Object* A486F0Controller::FUN_00a486f0(A486F0CloningProcess& kCloning)
 void __cdecl FUN_00a57a70();
 
 // @fnv 0x00a48560
+// Only jumps to 0x0086caa0.
 void __cdecl FUN_00a48560()
 {
     FUN_00a57a70();
@@ -115,6 +117,7 @@ void __cdecl FUN_00a48560()
 
 void __cdecl FUN_00a57ad0();
 // @fnv 0x00a48570
+// Only jumps to 0x006018f0.
 void __cdecl FUN_00a48570()
 {
     FUN_00a57ad0();
@@ -142,6 +145,7 @@ void __cdecl FUN_00a48590()
 
 void __cdecl FUN_00a57970();
 // @fnv 0x00a48550
+// Only jumps to 0x005958b0.
 void __cdecl FUN_00a48550() { FUN_00a57970(); }
 
 struct NiUpdateDataA485 {

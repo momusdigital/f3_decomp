@@ -4,6 +4,7 @@
 #include <new>
 #include <new>
 // src/f3staging/f3blk_00cc0000_o2.cpp: functions whose original source file is not known yet
+// Compiler-made start-up code in this file: 1 function that sets static variables.
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
@@ -1290,6 +1291,7 @@ void FUN_00cdf4a0()
 }
 
 // @f3 0x00cc8e40
+// Start-up code: registers the setting "sInventoryEffects".
 #include <stdlib.h>
 namespace f3m_00cc8e40 {
 struct Setting;
@@ -1314,6 +1316,7 @@ void __cdecl FUN_00cc8e40()
 }
 
 // @f3 0x00cd7880
+// Start-up code: registers the setting "sKnownEffects".
 #include <stdlib.h>
 namespace f3m_00cd7880 {
 struct Setting;
@@ -1338,6 +1341,7 @@ void __cdecl FUN_00cd7880()
 }
 
 // @f3 0x00cd7520
+// Start-up code: registers the setting "iAllowRechargeDuringCombat".
 #include <stdlib.h>
 namespace f3m_00cd7520 {
 struct Setting;
@@ -1362,6 +1366,7 @@ void __cdecl FUN_00cd7520()
 }
 
 // @f3 0x00ccb840
+// Start-up code: registers the setting "sForehead".
 #include <stdlib.h>
 namespace f3m_00ccb840 {
 struct Setting;
@@ -1386,6 +1391,7 @@ void __cdecl FUN_00ccb840()
 }
 
 // @f3 0x00cc4b80
+// Start-up code: registers the setting "sScrollEquipped".
 #include <stdlib.h>
 namespace f3m_00cc4b80 {
 struct Setting;
@@ -1410,6 +1416,7 @@ void __cdecl FUN_00cc4b80()
 }
 
 // @f3 0x00cca9a0
+// Start-up code: registers the setting "fLocalQuestMarkerMinSize".
 #include <stdlib.h>
 namespace f3m_00cca9a0 {
 struct Setting;
@@ -1434,6 +1441,7 @@ void __cdecl FUN_00cca9a0()
 }
 
 // @f3 0x00cc6560
+// Start-up code: registers the setting "sHackingLockout4".
 #include <stdlib.h>
 namespace f3m_00cc6560 {
 struct Setting;
@@ -1458,6 +1466,7 @@ void __cdecl FUN_00cc6560()
 }
 
 // @f3 0x00cddd80
+// Start-up code: registers the setting "sFrenziedByPlayerMessage".
 #include <stdlib.h>
 namespace f3m_00cddd80 {
 struct Setting;
@@ -1482,6 +1491,7 @@ void __cdecl FUN_00cddd80()
 }
 
 // @f3 0x00cc3320
+// Start-up code: registers the setting "fShockBranchSegmentVariance".
 #include <stdlib.h>
 namespace f3m_00cc3320 {
 struct Setting;
@@ -1506,6 +1516,7 @@ void __cdecl FUN_00cc3320()
 }
 
 // @f3 0x00cd7d00
+// Start-up code: registers the setting "sMiscUnknownEffect".
 #include <stdlib.h>
 namespace f3m_00cd7d00 {
 struct Setting;
@@ -1530,6 +1541,7 @@ void __cdecl FUN_00cd7d00()
 }
 
 // @f3 0x00cc0ec0
+// Start-up code: registers the setting "fMagicAreaScaleMax".
 #include <stdlib.h>
 namespace f3m_00cc0ec0 {
 struct Setting;
@@ -1554,6 +1566,7 @@ void __cdecl FUN_00cc0ec0()
 }
 
 // @f3 0x00cc58a0
+// Start-up code: registers the setting "sVDSGPlate".
 #include <stdlib.h>
 namespace f3m_00cc58a0 {
 struct Setting;
@@ -1578,6 +1591,7 @@ void __cdecl FUN_00cc58a0()
 }
 
 // @f3 0x00cd90e0
+// Start-up code: registers the setting "sPCControlsTriggerPrefix".
 #include <stdlib.h>
 namespace f3m_00cd90e0 {
 struct Setting;
@@ -1602,6 +1616,7 @@ void __cdecl FUN_00cd90e0()
 }
 
 // @f3 0x00cc2060
+// Start-up code: registers the setting "fMagicTelekinesisThrow".
 #include <stdlib.h>
 namespace f3m_00cc2060 {
 struct Setting;
@@ -1626,6 +1641,7 @@ void __cdecl FUN_00cc2060()
 }
 
 // @f3 0x00ccc320
+// Start-up code: registers the setting "sChinwide".
 #include <stdlib.h>
 namespace f3m_00ccc320 {
 struct Setting;
@@ -1650,6 +1666,7 @@ void __cdecl FUN_00ccc320()
 }
 
 // @f3 0x00cccf20
+// Start-up code: registers the setting "sNosesellionlower".
 #include <stdlib.h>
 namespace f3m_00cccf20 {
 struct Setting;
@@ -1674,6 +1691,7 @@ void __cdecl FUN_00cccf20()
 }
 
 // @f3 0x00cc9440
+// Start-up code: registers the setting "iInventoryAskQuantityAt".
 #include <stdlib.h>
 namespace f3m_00cc9440 {
 struct Setting;
@@ -1698,6 +1716,7 @@ void __cdecl FUN_00cc9440()
 }
 
 // @f3 0x00cd0be0
+// Start-up code: registers the setting "sSelectItemToRepair".
 #include <stdlib.h>
 namespace f3m_00cd0be0 {
 struct Setting;
@@ -1722,6 +1741,7 @@ void __cdecl FUN_00cd0be0()
 }
 
 // @f3 0x00cdea30
+// Start-up code: registers the setting "fEyeHeadingMaxOffsetEmotionHappy".
 #include <stdlib.h>
 namespace f3m_00cdea30 {
 struct Setting;
@@ -1746,6 +1766,7 @@ void __cdecl FUN_00cdea30()
 }
 
 // @f3 0x00cd8600
+// Start-up code: registers the setting "sActivationChoiceMessage".
 #include <stdlib.h>
 namespace f3m_00cd8600 {
 struct Setting;
@@ -1770,6 +1791,7 @@ void __cdecl FUN_00cd8600()
 }
 
 // @f3 0x00cd5560
+// Start-up code: registers the setting "sIncrease".
 #include <stdlib.h>
 namespace f3m_00cd5560 {
 struct Setting;
@@ -1794,6 +1816,7 @@ void __cdecl FUN_00cd5560()
 }
 
 // @f3 0x00cc8240
+// Start-up code: registers the setting "fQuestCinematicObjectiveScrollTime".
 #include <stdlib.h>
 namespace f3m_00cc8240 {
 struct Setting;
@@ -1818,6 +1841,7 @@ void __cdecl FUN_00cc8240()
 }
 
 // @f3 0x00cd4f00
+// Start-up code: registers the setting "sNoJumpWarning".
 #include <stdlib.h>
 namespace f3m_00cd4f00 {
 struct Setting;
@@ -1842,6 +1866,7 @@ void __cdecl FUN_00cd4f00()
 }
 
 // @f3 0x00ccc8c0
+// Start-up code: registers the setting "sMouthlipsdeflated".
 #include <stdlib.h>
 namespace f3m_00ccc8c0 {
 struct Setting;
@@ -1866,6 +1891,7 @@ void __cdecl FUN_00ccc8c0()
 }
 
 // @f3 0x00cc7460
+// Start-up code: registers the setting "sFullHealth".
 #include <stdlib.h>
 namespace f3m_00cc7460 {
 struct Setting;
@@ -1890,6 +1916,7 @@ void __cdecl FUN_00cc7460()
 }
 
 // @f3 0x00cc5de0
+// Start-up code: registers the setting "sHackingIntro04".
 #include <stdlib.h>
 namespace f3m_00cc5de0 {
 struct Setting;
@@ -1914,6 +1941,7 @@ void __cdecl FUN_00cc5de0()
 }
 
 // @f3 0x00cd6d40
+// Start-up code: registers the setting "sRestartToUseNewContent".
 #include <stdlib.h>
 namespace f3m_00cd6d40 {
 struct Setting;
@@ -1938,6 +1966,7 @@ void __cdecl FUN_00cd6d40()
 }
 
 // @f3 0x00cc46a0
+// Start-up code: registers the setting "sLarge".
 #include <stdlib.h>
 namespace f3m_00cc46a0 {
 struct Setting;
@@ -1962,6 +1991,7 @@ void __cdecl FUN_00cc46a0()
 }
 
 // @f3 0x00cc79a0
+// Start-up code: registers the setting "sDisarmMine".
 #include <stdlib.h>
 namespace f3m_00cc79a0 {
 struct Setting;
@@ -1986,6 +2016,7 @@ void __cdecl FUN_00cc79a0()
 }
 
 // @f3 0x00cd3340
+// Start-up code: registers the setting "sPressControl".
 #include <stdlib.h>
 namespace f3m_00cd3340 {
 struct Setting;
@@ -2010,6 +2041,7 @@ void __cdecl FUN_00cd3340()
 }
 
 // @f3 0x00cd7940
+// Start-up code: registers the setting "sMagnitudeText".
 #include <stdlib.h>
 namespace f3m_00cd7940 {
 struct Setting;
@@ -2034,6 +2066,7 @@ void __cdecl FUN_00cd7940()
 }
 
 // @f3 0x00cc9680
+// Start-up code: registers the setting "sSkillIncreased".
 #include <stdlib.h>
 namespace f3m_00cc9680 {
 struct Setting;
@@ -2058,6 +2091,7 @@ void __cdecl FUN_00cc9680()
 }
 
 // @f3 0x00cd9440
+// Start-up code: registers the setting "sPCMenuHintRMB".
 #include <stdlib.h>
 struct RegistrySetting;
 struct Manager { virtual void v00(); virtual void Register(RegistrySetting* setting); };
@@ -2080,6 +2114,7 @@ void __cdecl FUN_00cd9440()
 }
 
 // @f3 0x00cd3ac0
+// Start-up code: registers the setting "sStatsAP".
 #include <stdlib.h>
 namespace f3m_00cd3ac0 {
 struct Setting;
@@ -2104,6 +2139,7 @@ void __cdecl FUN_00cd3ac0()
 }
 
 // @f3 0x00ccaca0
+// Start-up code: registers the setting "sConfirmChoice1".
 #include <stdlib.h>
 namespace f3m_00ccaca0 {
 struct Setting;
@@ -2128,6 +2164,7 @@ void __cdecl FUN_00ccaca0()
 }
 
 // @f3 0x00cc33e0
+// Start-up code: registers the setting "fShockBranchLifetime".
 #include <stdlib.h>
 namespace f3m_00cc33e0 {
 struct Setting;
@@ -2152,6 +2189,7 @@ void __cdecl FUN_00cc33e0()
 }
 
 // @f3 0x00cdefd0
+// Start-up code: registers the setting "fEyePitchMinOffsetEmotionNeutral".
 #include <stdlib.h>
 namespace f3m_00cdefd0 {
 struct Setting;
@@ -2176,6 +2214,7 @@ void __cdecl FUN_00cdefd0()
 }
 
 // @f3 0x00cccaa0
+// Start-up code: registers the setting "sMouthunderbite".
 #include <stdlib.h>
 namespace f3m_00cccaa0 {
 struct Setting;
@@ -2200,6 +2239,7 @@ void __cdecl FUN_00cccaa0()
 }
 
 // @f3 0x00cca4c0
+// Start-up code: registers the setting "fNoteGreyOutTime".
 #include <stdlib.h>
 namespace f3m_00cca4c0 {
 struct Setting;
@@ -2224,6 +2264,7 @@ void __cdecl FUN_00cca4c0()
 }
 
 // @f3 0x00cc37a0
+// Start-up code: registers the setting "fAbsorbCoreColorG".
 #include <stdlib.h>
 namespace f3m_00cc37a0 {
 struct Setting;
@@ -2248,6 +2289,7 @@ void __cdecl FUN_00cc37a0()
 }
 
 // @f3 0x00cc5cc0
+// Start-up code: registers the setting "sHackingIntro01".
 #include <stdlib.h>
 namespace f3m_00cc5cc0 {
 struct Setting;
@@ -2272,6 +2314,7 @@ void __cdecl FUN_00cc5cc0()
 }
 
 // @f3 0x00cc1760
+// Start-up code: registers the setting "fWortcraftFatigueMag".
 #include <stdlib.h>
 namespace f3m_00cc1760 {
 struct Setting;
@@ -2296,6 +2339,7 @@ void __cdecl FUN_00cc1760()
 }
 
 // @f3 0x00cdeaf0
+// Start-up code: registers the setting "fEyePitchMaxOffsetEmotionSad".
 #include <stdlib.h>
 namespace f3m_00cdeaf0 {
 struct Setting;
@@ -2320,6 +2364,7 @@ void __cdecl FUN_00cdeaf0()
 }
 
 // @f3 0x00cdfd70
+// Start-up code: registers the setting "fLeafRustleSpeedSwayInfluence".
 #include <stdlib.h>
 namespace f3m_00cdfd70 {
 struct Setting;
@@ -2344,6 +2389,7 @@ void __cdecl FUN_00cdfd70()
 }
 
 // @f3 0x00cc9800
+// Start-up code: registers the setting "sRanksText".
 #include <stdlib.h>
 namespace f3m_00cc9800 {
 struct Setting;
@@ -2368,6 +2414,7 @@ void __cdecl FUN_00cc9800()
 }
 
 // @f3 0x00cc9740
+// Start-up code: registers the setting "sSkillDecreased".
 #include <stdlib.h>
 namespace f3m_00cc9740 {
 struct Setting;
@@ -2392,6 +2439,7 @@ void __cdecl FUN_00cc9740()
 }
 
 // @f3 0x00cc8060
+// Start-up code: registers the setting "fQuestCinematicCharacterRemain".
 #include <stdlib.h>
 namespace f3m_00cc8060 {
 struct Setting;
@@ -2416,6 +2464,7 @@ void __cdecl FUN_00cc8060()
 }
 
 // @f3 0x00cc5960
+// Start-up code: registers the setting "sComputersHeader1".
 #include <stdlib.h>
 namespace f3m_00cc5960 {
 struct Setting;
@@ -2440,6 +2489,7 @@ void __cdecl FUN_00cc5960()
 }
 
 // @f3 0x00ccbfc0
+// Start-up code: registers the setting "sCheekbonesthin".
 #include <stdlib.h>
 namespace f3m_00ccbfc0 {
 struct Setting;
@@ -2464,6 +2514,7 @@ void __cdecl FUN_00ccbfc0()
 }
 
 // @f3 0x00cd77c0
+// Start-up code: registers the setting "sCriticalStrikeIcon".
 #include <stdlib.h>
 namespace f3m_00cd77c0 {
 struct Setting;
@@ -2488,6 +2539,7 @@ void __cdecl FUN_00cd77c0()
 }
 
 // @f3 0x00ccbea0
+// Start-up code: registers the setting "sBrowRidgeOuter".
 #include <stdlib.h>
 namespace f3m_00ccbea0 {
 struct Setting;
@@ -2512,6 +2564,7 @@ void __cdecl FUN_00ccbea0()
 }
 
 // @f3 0x00cc6f80
+// Start-up code: registers the setting "sTeammateOverencumbered".
 #include <stdlib.h>
 namespace f3m_00cc6f80 {
 struct Setting;
@@ -2536,6 +2589,7 @@ void __cdecl FUN_00cc6f80()
 }
 
 // @f3 0x00ccfa40
+// Start-up code: registers the setting "sRSMShapeOption32".
 #include <stdlib.h>
 namespace f3m_00ccfa40 {
 struct Setting;
@@ -2560,6 +2614,7 @@ void __cdecl FUN_00ccfa40()
 }
 
 // @f3 0x00cc4040
+// Start-up code: registers the setting "sSexMalePronoun".
 #include <stdlib.h>
 namespace f3m_00cc4040 {
 struct Setting;
@@ -2584,6 +2639,7 @@ void __cdecl FUN_00cc4040()
 }
 
 // @f3 0x00cc5f60
+// Start-up code: registers the setting "sHackingIntro08".
 #include <stdlib.h>
 namespace f3m_00cc5f60 {
 struct Setting;
@@ -2608,6 +2664,7 @@ void __cdecl FUN_00cc5f60()
 }
 
 // @f3 0x00cc0920
+// Start-up code: registers the setting "fMagicResistTargetWillpowerMult".
 #include <stdlib.h>
 namespace f3m_00cc0920 {
 struct Setting;
@@ -2632,6 +2689,7 @@ void __cdecl FUN_00cc0920()
 }
 
 // @f3 0x00ccc980
+// Start-up code: registers the setting "sMouthlipspuckered".
 #include <stdlib.h>
 namespace f3m_00ccc980 {
 struct Setting;
@@ -2656,6 +2714,7 @@ void __cdecl FUN_00ccc980()
 }
 
 // @f3 0x00cc8f60
+// Start-up code: registers the setting "sInventoryName".
 #include <stdlib.h>
 namespace f3m_00cc8f60 {
 struct Setting;
@@ -2680,6 +2739,7 @@ void __cdecl FUN_00cc8f60()
 }
 
 // @f3 0x00ccd160
+// Start-up code: registers the setting "sSkintintorange".
 #include <stdlib.h>
 namespace f3m_00ccd160 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
@@ -2702,6 +2762,7 @@ void __cdecl FUN_00ccd160()
 }
 
 // @f3 0x00cc1a00
+// Start-up code: registers the setting "fMagicSunDamageScreenGlowRateDown".
 #include <stdlib.h>
 namespace f3m_00cc1a00 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
@@ -2724,6 +2785,7 @@ void __cdecl FUN_00cc1a00()
 }
 
 // @f3 0x00cc1400
+// Start-up code: registers the setting "fFatigueCastMult".
 #include <stdlib.h>
 namespace f3m_00cc1400 {
 struct Setting;
@@ -2748,6 +2810,7 @@ void __cdecl FUN_00cc1400()
 }
 
 // @f3 0x00cd8d20
+// Start-up code: registers the setting "sAttributeDrained".
 #include <stdlib.h>
 namespace f3m_00cd8d20 {
 struct Setting;
@@ -2772,6 +2835,7 @@ void __cdecl FUN_00cd8d20()
 }
 
 // @f3 0x00cd2c20
+// Start-up code: registers the setting "sVoiceVolume".
 #include <stdlib.h>
 namespace f3m_00cd2c20 {
 struct Setting;
@@ -2796,6 +2860,7 @@ void __cdecl FUN_00cd2c20()
 }
 
 // @f3 0x00cd7ca0
+// Start-up code: registers the setting "sEffectAlreadyAdded".
 #include <stdlib.h>
 namespace f3m_00cd7ca0 {
 struct Setting;
@@ -2820,6 +2885,7 @@ void __cdecl FUN_00cd7ca0()
 }
 
 // @f3 0x00cc2b40
+// Start-up code: registers the setting "fShockBoltsRadiusStrength".
 #include <stdlib.h>
 namespace f3m_00cc2b40 {
 struct Setting;
@@ -2844,6 +2910,7 @@ void __cdecl FUN_00cc2b40()
 }
 
 // @f3 0x00cc34a0
+// Start-up code: registers the setting "fAbsorbBoltsRadius".
 #include <stdlib.h>
 namespace f3m_00cc34a0 {
 struct Setting;
@@ -2868,6 +2935,7 @@ void __cdecl FUN_00cc34a0()
 }
 
 // @f3 0x00cd2b60
+// Start-up code: registers the setting "sMusicVolume".
 #include <stdlib.h>
 namespace f3m_00cd2b60 {
 struct Setting;
@@ -2892,6 +2960,7 @@ void __cdecl FUN_00cd2b60()
 }
 
 // @f3 0x00cd60e0
+// Start-up code: registers the setting "sMenuDisplaySave".
 #include <stdlib.h>
 namespace f3m_00cd60e0 {
 struct Setting;
@@ -2916,6 +2985,7 @@ void __cdecl FUN_00cd60e0()
 }
 
 // @f3 0x00cd3040
+// Start-up code: registers the setting "sConfirmWarning".
 #include <stdlib.h>
 namespace f3m_00cd3040 {
 struct Setting;
@@ -2940,6 +3010,7 @@ void __cdecl FUN_00cd3040()
 }
 
 // @f3 0x00cc8d20
+// Start-up code: registers the setting "sInventoryCondition".
 #include <stdlib.h>
 namespace f3m_00cc8d20 {
 struct Setting;
@@ -2964,6 +3035,7 @@ void __cdecl FUN_00cc8d20()
 }
 
 // @f3 0x00cd7760
+// Start-up code: registers the setting "sSneakAttackCriticalStrike".
 #include <stdlib.h>
 namespace f3m_00cd7760 {
 struct Setting;
@@ -2988,6 +3060,7 @@ void __cdecl FUN_00cd7760()
 }
 
 // @f3 0x00cd1360
+// Start-up code: registers the setting "sNoWaitWhileAlarmSounding".
 #include <stdlib.h>
 namespace f3m_00cd1360 {
 struct Setting;
@@ -3012,6 +3085,7 @@ void __cdecl FUN_00cd1360()
 }
 
 // @f3 0x00cd6c20
+// Start-up code: registers the setting "sDeleteSuccessful".
 #include <stdlib.h>
 namespace f3m_00cd6c20 {
 struct Setting;
@@ -3036,6 +3110,7 @@ void __cdecl FUN_00cd6c20()
 }
 
 // @f3 0x00cd0b80
+// Start-up code: registers the setting "sChangeItemSelection".
 #include <stdlib.h>
 namespace f3m_00cd0b80 {
 struct Setting;
@@ -3060,6 +3135,7 @@ void __cdecl FUN_00cd0b80()
 }
 
 // @f3 0x00cc6aa0
+// Start-up code: registers the setting "sContainerItemsTitle".
 #include <stdlib.h>
 namespace f3m_00cc6aa0 {
 struct Setting;
@@ -3084,6 +3160,7 @@ void __cdecl FUN_00cc6aa0()
 }
 
 // @f3 0x00ccde20
+// Start-up code: registers the setting "sHairColor2".
 #include <stdlib.h>
 namespace f3m_00ccde20 {
 struct Setting;
@@ -3108,6 +3185,7 @@ void __cdecl FUN_00ccde20()
 }
 
 // @f3 0x00cd8780
+// Start-up code: registers the setting "sNoFastTravelScriptBlock".
 #include <stdlib.h>
 namespace f3m_00cd8780 {
 struct Setting;
@@ -3132,6 +3210,7 @@ void __cdecl FUN_00cd8780()
 }
 
 // @f3 0x00cd0dc0
+// Start-up code: registers the setting "sRepairItem".
 #include <stdlib.h>
 namespace f3m_00cd0dc0 {
 struct Setting;
@@ -3156,6 +3235,7 @@ void __cdecl FUN_00cd0dc0()
 }
 
 // @f3 0x00cd9380
+// Start-up code: registers the setting "sPCMenuHintF".
 #include <stdlib.h>
 namespace f3m_00cd9380 {
 struct Setting;
@@ -3180,6 +3260,7 @@ void __cdecl FUN_00cd9380()
 }
 
 // @f3 0x00cc5e40
+// Start-up code: registers the setting "sHackingIntro05".
 #include <stdlib.h>
 namespace f3m_00cc5e40 {
 struct Setting;
@@ -3204,6 +3285,7 @@ void __cdecl FUN_00cc5e40()
 }
 
 // @f3 0x00cd05e0
+// Start-up code: registers the setting "sRSMToneOption12".
 #include <stdlib.h>
 namespace f3m_00cd05e0 {
 struct Setting;
@@ -3228,6 +3310,7 @@ void __cdecl FUN_00cd05e0()
 }
 
 // @f3 0x00cd5380
+// Start-up code: registers the setting "sControllerOption".
 #include <stdlib.h>
 namespace f3m_00cd5380 {
 struct Setting;
@@ -3252,6 +3335,7 @@ void __cdecl FUN_00cd5380()
 }
 
 // @f3 0x00cc09e0
+// Start-up code: registers the setting "fMagicAbsorbDistanceReachMult".
 #include <stdlib.h>
 namespace f3m_00cc09e0 {
 struct Setting;
@@ -3276,6 +3360,7 @@ void __cdecl FUN_00cc09e0()
 }
 
 // @f3 0x00cc3ce0
+// Start-up code: registers the setting "fMagicVACPartTargetedMult".
 #include <stdlib.h>
 namespace f3m_00cc3ce0 {
 struct Setting;
@@ -3300,6 +3385,7 @@ void __cdecl FUN_00cc3ce0()
 }
 
 // @f3 0x00cd93e0
+// Start-up code: registers the setting "sPCMenuHintW".
 #include <stdlib.h>
 namespace f3m_00cd93e0 {
 struct Setting;
@@ -3324,6 +3410,7 @@ void __cdecl FUN_00cd93e0()
 }
 
 // @f3 0x00cc60e0
+// Start-up code: registers the setting "sHackingIntro12".
 #include <stdlib.h>
 namespace f3m_00cc60e0 {
 struct Setting;
@@ -3348,6 +3435,7 @@ void __cdecl FUN_00cc60e0()
 }
 
 // @f3 0x00cc2c00
+// Start-up code: registers the setting "fShockBoltGrowWidth".
 #include <stdlib.h>
 namespace f3m_00cc2c00 {
 struct Setting;
@@ -3372,6 +3460,7 @@ void __cdecl FUN_00cc2c00()
 }
 
 // @f3 0x00cd4600
+// Start-up code: registers the setting "sStimpak".
 #include <stdlib.h>
 namespace f3m_00cd4600 {
 struct Setting;
@@ -3396,6 +3485,7 @@ void __cdecl FUN_00cd4600()
 }
 
 // @f3 0x00ccc140
+// Start-up code: registers the setting "sChinpronounced".
 #include <stdlib.h>
 namespace f3m_00ccc140 {
 struct Setting;
@@ -3420,6 +3510,7 @@ void __cdecl FUN_00ccc140()
 }
 
 // @f3 0x00cc9140
+// Start-up code: registers the setting "sInventoryAmmoTab".
 #include <stdlib.h>
 namespace f3m_00cc9140 {
 struct Setting;
@@ -3444,6 +3535,7 @@ void __cdecl FUN_00cc9140()
 }
 
 // @f3 0x00cccbc0
+// Start-up code: registers the setting "sNosebridgeshort".
 #include <stdlib.h>
 namespace f3m_00cccbc0 {
 struct Setting;
@@ -3468,6 +3560,7 @@ void __cdecl FUN_00cccbc0()
 }
 
 // @f3 0x00cc4280
+// Start-up code: registers the setting "sNo".
 #include <stdlib.h>
 namespace f3m_00cc4280 {
 struct Setting;
@@ -3492,6 +3585,7 @@ void __cdecl FUN_00cc4280()
 }
 
 // @f3 0x00cd8c00
+// Start-up code: registers the setting "sMiscPlayerDeadLoadOption".
 #include <stdlib.h>
 namespace f3m_00cd8c00 {
 struct Setting;
@@ -3516,6 +3610,7 @@ void __cdecl FUN_00cd8c00()
 }
 
 // @f3 0x00cc3aa0
+// Start-up code: registers the setting "fScrollCostMult".
 #include <stdlib.h>
 namespace f3m_00cc3aa0 {
 struct Setting;
@@ -3540,6 +3635,7 @@ void __cdecl FUN_00cc3aa0()
 }
 
 // @f3 0x00cc4520
+// Start-up code: registers the setting "sGold".
 #include <stdlib.h>
 namespace f3m_00cc4520 {
 struct Setting;
@@ -3564,6 +3660,7 @@ void __cdecl FUN_00cc4520()
 }
 
 // @f3 0x00cd5860
+// Start-up code: registers the setting "sLockpickSkillText".
 #include <stdlib.h>
 namespace f3m_00cd5860 {
 struct Setting;
@@ -3588,6 +3685,7 @@ void __cdecl FUN_00cd5860()
 }
 
 // @f3 0x00cd70a0
+// Start-up code: registers the setting "sFindingContentMessage".
 #include <stdlib.h>
 namespace f3m_00cd70a0 {
 struct Setting;
@@ -3612,6 +3710,7 @@ void __cdecl FUN_00cd70a0()
 }
 
 // @f3 0x00cd5020
+// Start-up code: registers the setting "sCantEquipGeneric".
 #include <stdlib.h>
 namespace f3m_00cd5020 {
 struct Setting;
@@ -3636,6 +3735,7 @@ void __cdecl FUN_00cd5020()
 }
 
 // @f3 0x00cc4fa0
+// Start-up code: registers the setting "sHigh".
 #include <stdlib.h>
 namespace f3m_00cc4fa0 {
 struct Setting;
@@ -3660,6 +3760,7 @@ void __cdecl FUN_00cc4fa0()
 }
 
 // @f3 0x00cc91a0
+// Start-up code: registers the setting "sInventoryMisc".
 #include <stdlib.h>
 namespace f3m_00cc91a0 {
 struct Setting;
@@ -3684,6 +3785,7 @@ void __cdecl FUN_00cc91a0()
 }
 
 // @f3 0x00cd44e0
+// Start-up code: registers the setting "iBurnMinimumMillis".
 #include <stdlib.h>
 namespace f3m_00cd44e0 {
 struct Setting;
@@ -3708,6 +3810,7 @@ void __cdecl FUN_00cd44e0()
 }
 
 // @f3 0x00cd1d80
+// Start-up code: registers the setting "sDefaults".
 #include <stdlib.h>
 namespace f3m_00cd1d80 {
 struct Setting;
@@ -3732,6 +3835,7 @@ void __cdecl FUN_00cd1d80()
 }
 
 // @f3 0x00cd1180
+// Start-up code: registers the setting "sHowMany".
 #include <stdlib.h>
 namespace f3m_00cd1180 {
 struct Setting;
@@ -3756,6 +3860,7 @@ void __cdecl FUN_00cd1180()
 }
 
 // @f3 0x00cc94a0
+// Start-up code: registers the setting "sLevelUpTitleText".
 #include <stdlib.h>
 namespace f3m_00cc94a0 {
 struct Setting;
@@ -3780,6 +3885,7 @@ void __cdecl FUN_00cc94a0()
 }
 
 // @f3 0x00ccf260
+// Start-up code: registers the setting "sRSMShapeOption03".
 #include <stdlib.h>
 namespace f3m_00ccf260 {
 struct Setting;
@@ -3804,6 +3910,7 @@ void __cdecl FUN_00ccf260()
 }
 
 // @f3 0x00cd0220
+// Start-up code: registers the setting "sRSMToneOption02".
 #include <stdlib.h>
 namespace f3m_00cd0220 {
 struct Setting;
@@ -3828,6 +3935,7 @@ void __cdecl FUN_00cd0220()
 }
 
 // @f3 0x00cc4a60
+// Start-up code: registers the setting "sAddItemtoSpellList".
 #include <stdlib.h>
 namespace f3m_00cc4a60 {
 struct Setting;
@@ -3852,6 +3960,7 @@ void __cdecl FUN_00cc4a60()
 }
 
 // @f3 0x00cc2780
+// Start-up code: registers the setting "fMagicCEEnchantMagOffset".
 #include <stdlib.h>
 namespace f3m_00cc2780 {
 struct Setting;
@@ -3876,6 +3985,7 @@ void __cdecl FUN_00cc2780()
 }
 
 // @f3 0x00cd7400
+// Start-up code: registers the setting "sPoisonBowConfirmMessage".
 #include <stdlib.h>
 namespace f3m_00cd7400 {
 struct Setting;
@@ -3900,6 +4010,7 @@ void __cdecl FUN_00cd7400()
 }
 
 // @f3 0x00ccdac0
+// Start-up code: registers the setting "sLipstickdarkred".
 #include <stdlib.h>
 namespace f3m_00ccdac0 {
 struct Setting;
@@ -3924,6 +4035,7 @@ void __cdecl FUN_00ccdac0()
 }
 
 // @f3 0x00cc06e0
+// Start-up code: registers the setting "fMagicEnchantmentChargeMult".
 #include <stdlib.h>
 namespace f3m_00cc06e0 {
 struct Setting;
@@ -3948,6 +4060,7 @@ void __cdecl FUN_00cc06e0()
 }
 
 // @f3 0x00cc8180
+// Start-up code: registers the setting "fQuestCinematicObjectiveFadeOut".
 #include <stdlib.h>
 namespace f3m_00cc8180 {
 struct Setting;
@@ -3972,6 +4085,7 @@ void __cdecl FUN_00cc8180()
 }
 
 // @f3 0x00cd29e0
+// Start-up code: registers the setting "sYSensitivity".
 #include <stdlib.h>
 namespace f3m_00cd29e0 {
 struct Setting;
@@ -3996,6 +4110,7 @@ void __cdecl FUN_00cd29e0()
 }
 
 // @f3 0x00cd3fa0
+// Start-up code: registers the setting "sStatsEFFAbbrev".
 #include <stdlib.h>
 namespace f3m_00cd3fa0 {
 struct Setting;
@@ -4020,6 +4135,7 @@ void __cdecl FUN_00cd3fa0()
 }
 
 // @f3 0x00cc7520
+// Start-up code: registers the setting "iQuestReminderTimerLimit".
 #include <stdlib.h>
 namespace f3m_00cc7520 {
 struct Setting;
@@ -4044,6 +4160,7 @@ void __cdecl FUN_00cc7520()
 }
 
 // @f3 0x00cd08e0
+// Start-up code: registers the setting "sRSMToneOption20".
 #include <stdlib.h>
 namespace f3m_00cd08e0 {
 struct Setting;
@@ -4068,6 +4185,7 @@ void __cdecl FUN_00cd08e0()
 }
 
 // @f3 0x00cccce0
+// Start-up code: registers the setting "sNosenostriltilt".
 #include <stdlib.h>
 namespace f3m_00cccce0 {
 struct Setting;
@@ -4092,6 +4210,7 @@ void __cdecl FUN_00cccce0()
 }
 
 // @f3 0x00cde730
+// Start-up code: registers the setting "fTrackDeadZoneXY".
 #include <stdlib.h>
 namespace f3m_00cde730 {
 struct Setting;
@@ -4116,6 +4235,7 @@ void __cdecl FUN_00cde730()
 }
 
 // @f3 0x00cc3680
+// Start-up code: registers the setting "fAbsorbBoltGrowWidth".
 #include <stdlib.h>
 namespace f3m_00cc3680 {
 struct Setting;
@@ -4140,6 +4260,7 @@ void __cdecl FUN_00cc3680()
 }
 
 // @f3 0x00ccb8a0
+// Start-up code: registers the setting "sJaw".
 #include <stdlib.h>
 namespace f3m_00ccb8a0 {
 struct Setting;
@@ -4164,6 +4285,7 @@ void __cdecl FUN_00ccb8a0()
 }
 
 // @f3 0x00cd4c60
+// Start-up code: registers the setting "sVATSMessageNoAmmo".
 #include <stdlib.h>
 namespace f3m_00cd4c60 {
 struct Setting;
@@ -4188,6 +4310,7 @@ void __cdecl FUN_00cd4c60()
 }
 
 // @f3 0x00cd6e60
+// Start-up code: registers the setting "sCorruptContentMessage".
 #include <stdlib.h>
 namespace f3m_00cd6e60 {
 struct Setting;
@@ -4212,6 +4335,7 @@ void __cdecl FUN_00cd6e60()
 }
 
 // @f3 0x00cc48e0
+// Start-up code: registers the setting "sOff".
 #include <stdlib.h>
 namespace f3m_00cc48e0 {
 struct Setting;
@@ -4236,6 +4360,7 @@ void __cdecl FUN_00cc48e0()
 }
 
 // @f3 0x00cd6aa0
+// Start-up code: registers the setting "sLoading".
 #include <stdlib.h>
 namespace f3m_00cd6aa0 {
 struct Setting;
@@ -4260,6 +4385,7 @@ void __cdecl FUN_00cd6aa0()
 }
 
 // @f3 0x00cc1d00
+// Start-up code: registers the setting "iMagicLightMaxCount".
 #include <stdlib.h>
 namespace f3m_00cc1d00 {
 struct Setting;
@@ -4284,6 +4410,7 @@ void __cdecl FUN_00cc1d00()
 }
 
 // @f3 0x00cc68c0
+// Start-up code: registers the setting "iHackingDumpRate".
 #include <stdlib.h>
 namespace f3m_00cc68c0 {
 struct Setting;
@@ -4308,6 +4435,7 @@ void __cdecl FUN_00cc68c0()
 }
 
 // @f3 0x00cc4dc0
+// Start-up code: registers the setting "sContinue".
 #include <stdlib.h>
 namespace f3m_00cc4dc0 {
 struct Setting;
@@ -4332,6 +4460,7 @@ void __cdecl FUN_00cc4dc0()
 }
 
 // @f3 0x00cd3520
+// Start-up code: registers the setting "sQuicksaveAbbrev".
 #include <stdlib.h>
 namespace f3m_00cd3520 {
 struct Setting;
@@ -4356,6 +4485,7 @@ void __cdecl FUN_00cd3520()
 }
 
 // @f3 0x00cc3440
+// Start-up code: registers the setting "iShockDebug".
 #include <stdlib.h>
 namespace f3m_00cc3440 {
 struct Setting;
@@ -4380,6 +4510,7 @@ void __cdecl FUN_00cc3440()
 }
 
 // @f3 0x00ccb5a0
+// Start-up code: registers the setting "sTone".
 #include <stdlib.h>
 namespace f3m_00ccb5a0 {
 struct Setting;
@@ -4404,6 +4535,7 @@ void __cdecl FUN_00ccb5a0()
 }
 
 // @f3 0x00cd4780
+// Start-up code: registers the setting "sAutoAttempt".
 #include <stdlib.h>
 namespace f3m_00cd4780 {
 struct Setting;
@@ -4428,6 +4560,7 @@ void __cdecl FUN_00cd4780()
 }
 
 // @f3 0x00cd7e80
+// Start-up code: registers the setting "sChemsAddicted".
 #include <stdlib.h>
 namespace f3m_00cd7e80 {
 struct Setting;
@@ -4452,6 +4585,7 @@ void __cdecl FUN_00cd7e80()
 }
 
 // @f3 0x00cc0500
+// Start-up code: registers the setting "fMagicSpellLevelApprenticeMin".
 #include <stdlib.h>
 namespace f3m_00cc0500 {
 struct Setting;
@@ -4476,6 +4610,7 @@ void __cdecl FUN_00cc0500()
 }
 
 // @f3 0x00ccd4c0
+// Start-up code: registers the setting "sEyesocketsbruised".
 #include <stdlib.h>
 namespace f3m_00ccd4c0 {
 struct Setting;
@@ -4500,6 +4635,7 @@ void __cdecl FUN_00ccd4c0()
 }
 
 // @f3 0x00cc44c0
+// Start-up code: registers the setting "sTo".
 #include <stdlib.h>
 namespace f3m_00cc44c0 {
 struct Setting;
@@ -4524,6 +4660,7 @@ void __cdecl FUN_00cc44c0()
 }
 
 // @f3 0x00cd4180
+// Start-up code: registers the setting "sAlignNeutral".
 #include <stdlib.h>
 namespace f3m_00cd4180 {
 struct Setting;
@@ -4548,6 +4685,7 @@ void __cdecl FUN_00cd4180()
 }
 
 // @f3 0x00cd5260
+// Start-up code: registers the setting "sHeavyArmorNoJump".
 #include <stdlib.h>
 namespace f3m_00cd5260 {
 struct Setting;
@@ -4572,6 +4710,7 @@ void __cdecl FUN_00cd5260()
 }
 
 // @f3 0x00cd5500
+// Start-up code: registers the setting "sLockpickingTitle".
 #include <stdlib.h>
 namespace f3m_00cd5500 {
 struct Setting;
@@ -4596,6 +4735,7 @@ void __cdecl FUN_00cd5500()
 }
 
 // @f3 0x00cc7ee0
+// Start-up code: registers the setting "fExplosiveIndicatorDistance".
 #include <stdlib.h>
 namespace f3m_00cc7ee0 {
 struct Setting;
@@ -4620,6 +4760,7 @@ void __cdecl FUN_00cc7ee0()
 }
 
 // @f3 0x00cc7ca0
+// Start-up code: registers the setting "sKarmaMinorGainedImage".
 #include <stdlib.h>
 namespace f3m_00cc7ca0 {
 struct Setting;
@@ -4644,6 +4785,7 @@ void __cdecl FUN_00cc7ca0()
 }
 
 // @f3 0x00cc7b80
+// Start-up code: registers the setting "sKarmaMajorLost".
 #include <stdlib.h>
 namespace f3m_00cc7b80 {
 struct Setting;
@@ -4668,6 +4810,7 @@ void __cdecl FUN_00cc7b80()
 }
 
 // @f3 0x00cd2140
+// Start-up code: registers the setting "sMakeDefaults".
 #include <stdlib.h>
 namespace f3m_00cd2140 {
 struct Setting;
@@ -4692,6 +4835,7 @@ void __cdecl FUN_00cd2140()
 }
 
 // @f3 0x00cc71c0
+// Start-up code: registers the setting "sSpeechChallengeSuccess".
 #include <stdlib.h>
 namespace f3m_00cc71c0 {
 struct Setting;
@@ -4716,6 +4860,7 @@ void __cdecl FUN_00cc71c0()
 }
 
 // @f3 0x00cc0e60
+// Start-up code: registers the setting "fMagicAreaScale".
 #include <stdlib.h>
 namespace f3m_00cc0e60 {
 struct Setting;
@@ -4740,6 +4885,7 @@ void __cdecl FUN_00cc0e60()
 }
 
 // @f3 0x00cde910
+// Start-up code: registers the setting "fLookDownDisableBlinkingAmt".
 #include <stdlib.h>
 namespace f3m_00cde910 {
 struct Setting;
@@ -4764,6 +4910,7 @@ void __cdecl FUN_00cde910()
 }
 
 // @f3 0x00cd6860
+// Start-up code: registers the setting "sQuickLoading".
 #include <stdlib.h>
 namespace f3m_00cd6860 {
 struct Setting;
@@ -4788,6 +4935,7 @@ void __cdecl FUN_00cd6860()
 }
 
 // @f3 0x00ccbe40
+// Start-up code: registers the setting "sBrowRidgeInner".
 #include <stdlib.h>
 namespace f3m_00ccbe40 {
 struct Setting;
@@ -4812,6 +4960,7 @@ void __cdecl FUN_00ccbe40()
 }
 
 // @f3 0x00cd66e0
+// Start-up code: registers the setting "sLoadFromMainMenu".
 #include <stdlib.h>
 namespace f3m_00cd66e0 {
 struct Setting;
@@ -4836,6 +4985,7 @@ void __cdecl FUN_00cd66e0()
 }
 
 // @f3 0x00cdebb0
+// Start-up code: registers the setting "fEyeHeadingMaxOffsetEmotionSad".
 #include <stdlib.h>
 namespace f3m_00cdebb0 {
 struct Setting;
@@ -4860,6 +5010,7 @@ void __cdecl FUN_00cdebb0()
 }
 
 // @f3 0x00ccb4e0
+// Start-up code: registers the setting "sLength".
 #include <stdlib.h>
 namespace f3m_00ccb4e0 {
 struct Setting;
@@ -4884,6 +5035,7 @@ void __cdecl FUN_00ccb4e0()
 }
 
 // @f3 0x00cc9920
+// Start-up code: registers the setting "sTravel".
 #include <stdlib.h>
 namespace f3m_00cc9920 {
 struct Setting;
@@ -4908,6 +5060,7 @@ void __cdecl FUN_00cc9920()
 }
 
 // @f3 0x00cc2120
+// Start-up code: registers the setting "fMagicTelekinesisSpringElasticity".
 #include <stdlib.h>
 namespace f3m_00cc2120 {
 struct Setting;
@@ -4932,6 +5085,7 @@ void __cdecl FUN_00cc2120()
 }
 
 // @f3 0x00ccaac0
+// Start-up code: registers the setting "fLocalPlayerCursorMaxSize".
 #include <stdlib.h>
 namespace f3m_00ccaac0 {
 struct Setting;
@@ -4956,6 +5110,7 @@ void __cdecl FUN_00ccaac0()
 }
 
 // @f3 0x00cc9560
+// Start-up code: registers the setting "sLevelUpPerkCounter".
 #include <stdlib.h>
 namespace f3m_00cc9560 {
 struct Setting;
@@ -4980,6 +5135,7 @@ void __cdecl FUN_00cc9560()
 }
 
 // @f3 0x00ccf080
+// Start-up code: registers the setting "sRSMConfirmDone".
 #include <stdlib.h>
 namespace f3m_00ccf080 {
 struct Setting;
@@ -5004,6 +5160,7 @@ void __cdecl FUN_00ccf080()
 }
 
 // @f3 0x00cccb60
+// Start-up code: registers the setting "sNosebridgeshallow".
 #include <stdlib.h>
 namespace f3m_00cccb60 {
 struct Setting;
@@ -5028,6 +5185,7 @@ void __cdecl FUN_00cccb60()
 }
 
 // @f3 0x00cc3ec0
+// Start-up code: registers the setting "sSexMale".
 #include <stdlib.h>
 namespace f3m_00cc3ec0 {
 struct Setting;
@@ -5052,6 +5210,7 @@ void __cdecl FUN_00cc3ec0()
 }
 
 // @f3 0x00cc6ec0
+// Start-up code: registers the setting "sJunk".
 #include <stdlib.h>
 namespace f3m_00cc6ec0 {
 struct Setting;
@@ -5076,6 +5235,7 @@ void __cdecl FUN_00cc6ec0()
 }
 
 // @f3 0x00cc66e0
+// Start-up code: registers the setting "sHackingAccessing1".
 #include <stdlib.h>
 namespace f3m_00cc66e0 {
 struct Setting;
@@ -5100,6 +5260,7 @@ void __cdecl FUN_00cc66e0()
 }
 
 // @f3 0x00cc3c80
+// Start-up code: registers the setting "fConcussionTimer".
 #include <stdlib.h>
 namespace f3m_00cc3c80 {
 struct Setting;
@@ -5124,6 +5285,7 @@ void __cdecl FUN_00cc3c80()
 }
 
 // @f3 0x00ccbf00
+// Start-up code: registers the setting "sCheekboneslow".
 #include <stdlib.h>
 namespace f3m_00ccbf00 {
 struct Setting;
@@ -5148,6 +5310,7 @@ void __cdecl FUN_00ccbf00()
 }
 
 // @f3 0x00cc1700
+// Start-up code: registers the setting "fWortStrMult".
 #include <stdlib.h>
 namespace f3m_00cc1700 {
 struct Setting;
@@ -5172,6 +5335,7 @@ void __cdecl FUN_00cc1700()
 }
 
 // @f3 0x00cd88a0
+// Start-up code: registers the setting "sNoFastTravelUndiscovered".
 #include <stdlib.h>
 namespace f3m_00cd88a0 {
 struct Setting;
@@ -5196,6 +5360,7 @@ void __cdecl FUN_00cd88a0()
 }
 
 // @f3 0x00cd7b20
+// Start-up code: registers the setting "sSelfRange".
 #include <stdlib.h>
 namespace f3m_00cd7b20 {
 struct Setting;
@@ -5220,6 +5385,7 @@ void __cdecl FUN_00cd7b20()
 }
 
 // @f3 0x00cc7160
+// Start-up code: registers the setting "fDialogFocalDepthStrength".
 #include <stdlib.h>
 namespace f3m_00cc7160 {
 struct Setting;
@@ -5244,6 +5410,7 @@ void __cdecl FUN_00cc7160()
 }
 
 // @f3 0x00ccb180
+// Start-up code: registers the setting "sEyes".
 #include <stdlib.h>
 namespace f3m_00ccb180 {
 struct Setting;
@@ -5268,6 +5435,7 @@ void __cdecl FUN_00ccb180()
 }
 
 // @f3 0x00cd78e0
+// Start-up code: registers the setting "sAddedEffects".
 #include <stdlib.h>
 namespace f3m_00cd78e0 {
 struct Setting;
@@ -5292,6 +5460,7 @@ void __cdecl FUN_00cd78e0()
 }
 
 // @f3 0x00ccea20
+// Start-up code: registers the setting "sRSMRace".
 #include <stdlib.h>
 namespace f3m_00ccea20 {
 struct Setting;
@@ -5316,6 +5485,7 @@ void __cdecl FUN_00ccea20()
 }
 
 // @f3 0x00cc8c60
+// Start-up code: registers the setting "sInventoryDamage".
 #include <stdlib.h>
 namespace f3m_00cc8c60 {
 struct Setting;
@@ -5360,6 +5530,7 @@ void __cdecl FUN_00cd5dc0()
 }
 
 // @f3 0x00cd65c0
+// Start-up code: registers the setting "sSaveGameCorruptMenuMessage".
 #include <stdlib.h>
 namespace f3m_00cd65c0 {
 struct Setting;
@@ -5384,6 +5555,7 @@ void __cdecl FUN_00cd65c0()
 }
 
 // @f3 0x00cc6380
+// Start-up code: registers the setting "sHackingGranted".
 #include <stdlib.h>
 namespace f3m_00cc6380 {
 struct Setting;
@@ -5408,6 +5580,7 @@ void __cdecl FUN_00cc6380()
 }
 
 // @f3 0x00cd2a40
+// Start-up code: registers the setting "sCameraPitch".
 #include <stdlib.h>
 namespace f3m_00cd2a40 {
 struct Setting;
@@ -5432,6 +5605,7 @@ void __cdecl FUN_00cd2a40()
 }
 
 // @f3 0x00ccb600
+// Start-up code: registers the setting "sRandom".
 #include <stdlib.h>
 namespace f3m_00ccb600 {
 struct Setting;
@@ -5456,6 +5630,7 @@ void __cdecl FUN_00ccb600()
 }
 
 // @f3 0x00ccb240
+// Start-up code: registers the setting "sComplexion".
 #include <stdlib.h>
 namespace f3m_00ccb240 {
 struct Setting;
@@ -5480,6 +5655,7 @@ void __cdecl FUN_00ccb240()
 }
 
 // @f3 0x00ccb6c0
+// Start-up code: registers the setting "sGeneralFace".
 #include <stdlib.h>
 namespace f3m_00ccb6c0 {
 struct Setting;
@@ -5504,6 +5680,7 @@ void __cdecl FUN_00ccb6c0()
 }
 
 // @f3 0x00cce120
+// Start-up code: registers the setting "sHairColor10".
 #include <stdlib.h>
 namespace f3m_00cce120 {
 struct Setting;
@@ -5528,6 +5705,7 @@ void __cdecl FUN_00cce120()
 }
 
 // @f3 0x00cc8a20
+// Start-up code: registers the setting "sEnableHelp".
 #include <stdlib.h>
 namespace f3m_00cc8a20 {
 struct Setting;
@@ -5552,6 +5730,7 @@ void __cdecl FUN_00cc8a20()
 }
 
 // @f3 0x00ccddc0
+// Start-up code: registers the setting "sHairColor1".
 #include <stdlib.h>
 namespace f3m_00ccddc0 {
 struct Setting;
@@ -5576,6 +5755,7 @@ void __cdecl FUN_00ccddc0()
 }
 
 // @f3 0x00cdeb50
+// Start-up code: registers the setting "fEyePitchMinOffsetEmotionSad".
 #include <stdlib.h>
 namespace f3m_00cdeb50 {
 struct Setting;
@@ -5600,6 +5780,7 @@ void __cdecl FUN_00cdeb50()
 }
 
 // @f3 0x00cce540
+// Start-up code: registers the setting "iHairColor05".
 #include <stdlib.h>
 namespace f3m_00cce540 {
 struct Setting;
@@ -5624,6 +5805,7 @@ void __cdecl FUN_00cce540()
 }
 
 // @f3 0x00cc42e0
+// Start-up code: registers the setting "sCancel".
 #include <stdlib.h>
 namespace f3m_00cc42e0 {
 struct Setting;
@@ -5648,6 +5830,7 @@ void __cdecl FUN_00cc42e0()
 }
 
 // @f3 0x00cc11c0
+// Start-up code: registers the setting "fMagicCloudFindTargetTime".
 #include <stdlib.h>
 namespace f3m_00cc11c0 {
 struct Setting;
@@ -5672,6 +5855,7 @@ void __cdecl FUN_00cc11c0()
 }
 
 // @f3 0x00cd53e0
+// Start-up code: registers the setting "sDisableXBoxController".
 #include <stdlib.h>
 namespace f3m_00cd53e0 {
 struct Setting;
@@ -5696,6 +5880,7 @@ void __cdecl FUN_00cd53e0()
 }
 
 // @f3 0x00cd85a0
+// Start-up code: registers the setting "sSearch".
 #include <stdlib.h>
 namespace f3m_00cd85a0 {
 struct Setting;
@@ -5720,6 +5905,7 @@ void __cdecl FUN_00cd85a0()
 }
 
 // @f3 0x00cd35e0
+// Start-up code: registers the setting "sAmber".
 #include <stdlib.h>
 namespace f3m_00cd35e0 {
 struct Setting;
@@ -5744,6 +5930,7 @@ void __cdecl FUN_00cd35e0()
 }
 
 // @f3 0x00cc27e0
+// Start-up code: registers the setting "fMagicDiseaseTransferBase".
 #include <stdlib.h>
 namespace f3m_00cc27e0 {
 struct Setting;
@@ -5768,6 +5955,7 @@ void __cdecl FUN_00cc27e0()
 }
 
 // @f3 0x00cc3200
+// Start-up code: registers the setting "fShockBranchBoltsRadiusStrength".
 #include <stdlib.h>
 namespace f3m_00cc3200 {
 struct Setting;
@@ -5792,6 +5980,7 @@ void __cdecl FUN_00cc3200()
 }
 
 // @f3 0x00ccd280
+// Start-up code: registers the setting "sBeardflushed".
 #include <stdlib.h>
 namespace f3m_00ccd280 {
 struct Setting;
@@ -5816,6 +6005,7 @@ void __cdecl FUN_00ccd280()
 }
 
 // @f3 0x00ccb660
+// Start-up code: registers the setting "sReset".
 #include <stdlib.h>
 namespace f3m_00ccb660 {
 struct Setting;
@@ -5840,6 +6030,7 @@ void __cdecl FUN_00ccb660()
 }
 
 // @f3 0x00cde670
+// Start-up code: registers the setting "fTrackEyeXY".
 #include <stdlib.h>
 namespace f3m_00cde670 {
 struct Setting;
@@ -5864,6 +6055,7 @@ void __cdecl FUN_00cde670()
 }
 
 // @f3 0x00cd5320
+// Start-up code: registers the setting "sLostController".
 #include <stdlib.h>
 namespace f3m_00cd5320 {
 struct Setting;
@@ -5888,6 +6080,7 @@ void __cdecl FUN_00cd5320()
 }
 
 // @f3 0x00ccefc0
+// Start-up code: registers the setting "sRSMEyelids".
 #include <stdlib.h>
 namespace f3m_00ccefc0 {
 struct Setting;
@@ -5912,6 +6105,7 @@ void __cdecl FUN_00ccefc0()
 }
 
 // @f3 0x00cdd9c0
+// Start-up code: registers the setting "sRightLegDamagedMessage".
 #include <stdlib.h>
 namespace f3m_00cdd9c0 {
 struct Setting;
@@ -5936,6 +6130,7 @@ void __cdecl FUN_00cdd9c0()
 }
 
 // @f3 0x00cd4a20
+// Start-up code: registers the setting "fVATSTargetSelectCamPanTime".
 #include <stdlib.h>
 namespace f3m_00cd4a20 {
 struct Setting;
@@ -5960,6 +6155,7 @@ void __cdecl FUN_00cd4a20()
 }
 
 // @f3 0x00cd1c00
+// Start-up code: registers the setting "sGameplay".
 #include <stdlib.h>
 namespace f3m_00cd1c00 {
 struct Setting;
@@ -5984,6 +6180,7 @@ void __cdecl FUN_00cd1c00()
 }
 
 // @f3 0x00cd55c0
+// Start-up code: registers the setting "sDecrease".
 #include <stdlib.h>
 namespace f3m_00cd55c0 {
 struct Setting;
@@ -6008,6 +6205,7 @@ void __cdecl FUN_00cd55c0()
 }
 
 // @f3 0x00ccd3a0
+// Start-up code: registers the setting "sBeardcircle".
 #include <stdlib.h>
 namespace f3m_00ccd3a0 {
 struct Setting;
@@ -6032,6 +6230,7 @@ void __cdecl FUN_00ccd3a0()
 }
 
 // @f3 0x00cc0a40
+// Start-up code: registers the setting "fMagicBoltSegmentLength".
 #include <stdlib.h>
 namespace f3m_00cc0a40 {
 struct Setting;
@@ -6056,6 +6255,7 @@ void __cdecl FUN_00cc0a40()
 }
 
 // @f3 0x00ccb480
+// Start-up code: registers the setting "sBlue".
 #include <stdlib.h>
 namespace f3m_00ccb480 {
 struct Setting;
@@ -6080,6 +6280,7 @@ void __cdecl FUN_00ccb480()
 }
 
 // @f3 0x00cc6c80
+// Start-up code: registers the setting "sWeight".
 #include <stdlib.h>
 namespace f3m_00cc6c80 {
 struct Setting;
@@ -6104,6 +6305,7 @@ void __cdecl FUN_00cc6c80()
 }
 
 // @f3 0x00cc0f80
+// Start-up code: registers the setting "fMagicProjectileBaseSpeed".
 #include <stdlib.h>
 namespace f3m_00cc0f80 {
 struct Setting;
@@ -6128,6 +6330,7 @@ void __cdecl FUN_00cc0f80()
 }
 
 // @f3 0x00cd3820
+// Start-up code: registers the setting "sLightFade".
 #include <stdlib.h>
 namespace f3m_00cd3820 {
 struct Setting;
@@ -6152,6 +6355,7 @@ void __cdecl FUN_00cd3820()
 }
 
 // @f3 0x00cc5c60
+// Start-up code: registers the setting "sComputersLogon".
 #include <stdlib.h>
 namespace f3m_00cc5c60 {
 struct Setting;
@@ -6176,6 +6380,7 @@ void __cdecl FUN_00cc5c60()
 }
 
 // @f3 0x00cd51a0
+// Start-up code: registers the setting "sCanNotEquipWornEnchantment".
 #include <stdlib.h>
 namespace f3m_00cd51a0 {
 struct Setting;
@@ -6200,6 +6405,7 @@ void __cdecl FUN_00cd51a0()
 }
 
 // @f3 0x00cd64a0
+// Start-up code: registers the setting "sSaveGameIsCorrupt".
 #include <stdlib.h>
 namespace f3m_00cd64a0 {
 struct Setting;
@@ -6224,6 +6430,7 @@ void __cdecl FUN_00cd64a0()
 }
 
 // @f3 0x00cd2ce0
+// Start-up code: registers the setting "sRadioVolume".
 #include <stdlib.h>
 namespace f3m_00cd2ce0 {
 struct Setting;
@@ -6248,6 +6455,7 @@ void __cdecl FUN_00cd2ce0()
 }
 
 // @f3 0x00cd3d00
+// Start-up code: registers the setting "sStatsGeneral".
 #include <stdlib.h>
 namespace f3m_00cd3d00 {
 struct Setting;
@@ -6272,6 +6480,7 @@ void __cdecl FUN_00cd3d00()
 }
 
 // @f3 0x00cc1520
+// Start-up code: registers the setting "fWortcraftChanceIntDenom".
 #include <stdlib.h>
 namespace f3m_00cc1520 {
 struct Setting;
@@ -6296,6 +6505,7 @@ void __cdecl FUN_00cc1520()
 }
 
 // @f3 0x00ccef60
+// Start-up code: registers the setting "sRSMEyeSockets".
 #include <stdlib.h>
 namespace f3m_00ccef60 {
 struct Setting;
@@ -6320,6 +6530,7 @@ void __cdecl FUN_00ccef60()
 }
 
 // @f3 0x00ccf380
+// Start-up code: registers the setting "sRSMShapeOption06".
 #include <stdlib.h>
 namespace f3m_00ccf380 {
 struct Setting;
@@ -6344,6 +6555,7 @@ void __cdecl FUN_00ccf380()
 }
 
 // @f3 0x00cc5060
+// Start-up code: registers the setting "sRemoteActivation".
 #include <stdlib.h>
 namespace f3m_00cc5060 {
 struct Setting;
@@ -6368,6 +6580,7 @@ void __cdecl FUN_00cc5060()
 }
 
 // @f3 0x00ccf980
+// Start-up code: registers the setting "sRSMShapeOption27".
 #include <stdlib.h>
 namespace f3m_00ccf980 {
 struct Setting;
@@ -6392,6 +6605,7 @@ void __cdecl FUN_00ccf980()
 }
 
 // @f3 0x00cce2a0
+// Start-up code: registers the setting "sHairColor14".
 #include <stdlib.h>
 namespace f3m_00cce2a0 {
 struct Setting;
@@ -6416,6 +6630,7 @@ void __cdecl FUN_00cce2a0()
 }
 
 // @f3 0x00cc9bc0
+// Start-up code: registers the setting "sRemoveMarker".
 #include <stdlib.h>
 namespace f3m_00cc9bc0 {
 struct Setting;
@@ -6440,6 +6655,7 @@ void __cdecl FUN_00cc9bc0()
 }
 
 // @f3 0x00cc6320
+// Start-up code: registers the setting "sHackingDenied".
 #include <stdlib.h>
 namespace f3m_00cc6320 {
 struct Setting;
@@ -6464,6 +6680,7 @@ void __cdecl FUN_00cc6320()
 }
 
 // @f3 0x00cd28c0
+// Start-up code: registers the setting "sBrightness".
 #include <stdlib.h>
 namespace f3m_00cd28c0 {
 struct Setting;
@@ -6488,6 +6705,7 @@ void __cdecl FUN_00cd28c0()
 }
 
 // @f3 0x00cc7700
+// Start-up code: registers the setting "sHUDHealth".
 #include <stdlib.h>
 namespace f3m_00cc7700 {
 struct Setting;
@@ -6512,6 +6730,7 @@ void __cdecl FUN_00cc7700()
 }
 
 // @f3 0x00ccd760
+// Start-up code: registers the setting "sEyeswhites".
 #include <stdlib.h>
 namespace f3m_00ccd760 {
 struct Setting;
@@ -6536,6 +6755,7 @@ void __cdecl FUN_00ccd760()
 }
 
 // @f3 0x00ccf860
+// Start-up code: registers the setting "sRSMShapeOption20".
 #include <stdlib.h>
 namespace f3m_00ccf860 {
 struct Setting;
@@ -6560,6 +6780,7 @@ void __cdecl FUN_00ccf860()
 }
 
 // @f3 0x00cc6da0
+// Start-up code: registers the setting "sSelect".
 #include <stdlib.h>
 namespace f3m_00cc6da0 {
 struct Setting;
@@ -6584,6 +6805,7 @@ void __cdecl FUN_00cc6da0()
 }
 
 // @f3 0x00cc2de0
+// Start-up code: registers the setting "fShockCoreColorB".
 #include <stdlib.h>
 namespace f3m_00cc2de0 {
 struct Setting;
@@ -6608,6 +6830,7 @@ void __cdecl FUN_00cc2de0()
 }
 
 // @f3 0x00cd84e0
+// Start-up code: registers the setting "sSteal".
 #include <stdlib.h>
 namespace f3m_00cd84e0 {
 struct Setting;
@@ -6632,6 +6855,7 @@ void __cdecl FUN_00cd84e0()
 }
 
 // @f3 0x00cd2080
+// Start-up code: registers the setting "sDownloadsNotAvail".
 #include <stdlib.h>
 namespace f3m_00cd2080 {
 struct Setting;
@@ -6656,6 +6880,7 @@ void __cdecl FUN_00cd2080()
 }
 
 // @f3 0x00cc3620
+// Start-up code: registers the setting "fAbsorbBoltSmallWidth".
 #include <stdlib.h>
 namespace f3m_00cc3620 {
 struct Setting;
@@ -6680,6 +6905,7 @@ void __cdecl FUN_00cc3620()
 }
 
 // @f3 0x00ccfe60
+// Start-up code: registers the setting "sRSMShapeOption45".
 #include <stdlib.h>
 namespace f3m_00ccfe60 {
 struct Setting;
@@ -6704,6 +6930,7 @@ void __cdecl FUN_00ccfe60()
 }
 
 // @f3 0x00cd1a20
+// Start-up code: registers the setting "sLoad".
 #include <stdlib.h>
 namespace f3m_00cd1a20 {
 struct Setting;
@@ -6728,6 +6955,7 @@ void __cdecl FUN_00cd1a20()
 }
 
 // @f3 0x00cca460
+// Start-up code: registers the setting "sRadioWaveformFileFormat".
 #include <stdlib.h>
 namespace f3m_00cca460 {
 struct Setting;
@@ -6752,6 +6980,7 @@ void __cdecl FUN_00cca460()
 }
 
 // @f3 0x00cc7400
+// Start-up code: registers the setting "sCantHotkeyBrokenItem".
 #include <stdlib.h>
 namespace f3m_00cc7400 {
 struct Setting;
@@ -6776,6 +7005,7 @@ void __cdecl FUN_00cc7400()
 }
 
 // @f3 0x00cd2380
+// Start-up code: registers the setting "sSaveOnTravel".
 #include <stdlib.h>
 namespace f3m_00cd2380 {
 struct Setting;
@@ -6800,6 +7030,7 @@ void __cdecl FUN_00cd2380()
 }
 
 // @f3 0x00cc21e0
+// Start-up code: registers the setting "fMagicTelekinesisMaxForce".
 #include <stdlib.h>
 namespace f3m_00cc21e0 {
 struct Setting;
@@ -6824,6 +7055,7 @@ void __cdecl FUN_00cc21e0()
 }
 
 // @f3 0x00ccb960
+// Start-up code: registers the setting "sNose".
 #include <stdlib.h>
 namespace f3m_00ccb960 {
 struct Setting;
@@ -6848,6 +7080,7 @@ void __cdecl FUN_00ccb960()
 }
 
 // @f3 0x00cd25c0
+// Start-up code: registers the setting "sPipboyColor".
 #include <stdlib.h>
 namespace f3m_00cd25c0 {
 struct Setting;
@@ -6872,6 +7105,7 @@ void __cdecl FUN_00cd25c0()
 }
 
 // @f3 0x00cc2720
+// Start-up code: registers the setting "fMagicDispelMagnitudeMult".
 #include <stdlib.h>
 namespace f3m_00cc2720 {
 struct Setting;
@@ -6896,6 +7130,7 @@ void __cdecl FUN_00cc2720()
 }
 
 // @f3 0x00cd15a0
+// Start-up code: registers the setting "sNoWaitInCell".
 #include <stdlib.h>
 namespace f3m_00cd15a0 {
 struct Setting;
@@ -6920,6 +7155,7 @@ void __cdecl FUN_00cd15a0()
 }
 
 // @f3 0x00cd63e0
+// Start-up code: registers the setting "sMenuDisplayDayString".
 #include <stdlib.h>
 namespace f3m_00cd63e0 {
 struct Setting;
@@ -6944,6 +7180,7 @@ void __cdecl FUN_00cd63e0()
 }
 
 // @f3 0x00cddf00
+// Start-up code: registers the setting "sRightLegDamagedByPlayerIcon".
 #include <stdlib.h>
 namespace f3m_00cddf00 {
 struct Setting;
@@ -6968,6 +7205,7 @@ void __cdecl FUN_00cddf00()
 }
 
 // @f3 0x00cd39a0
+// Start-up code: registers the setting "sPleaseStandBy".
 #include <stdlib.h>
 namespace f3m_00cd39a0 {
 struct Setting;
@@ -6992,6 +7230,7 @@ void __cdecl FUN_00cd39a0()
 }
 
 // @f3 0x00cd6140
+// Start-up code: registers the setting "sMenuDisplayPlayTime".
 #include <stdlib.h>
 namespace f3m_00cd6140 {
 struct Setting;
@@ -7016,6 +7255,7 @@ void __cdecl FUN_00cd6140()
 }
 
 // @f3 0x00ccd9a0
+// Start-up code: registers the setting "sEyebrowsouter".
 #include <stdlib.h>
 namespace f3m_00ccd9a0 {
 struct Setting;
@@ -7040,6 +7280,7 @@ void __cdecl FUN_00ccd9a0()
 }
 
 // @f3 0x00cc1ac0
+// Start-up code: registers the setting "fMagicSunDamagePainInitialDelay".
 #include <stdlib.h>
 namespace f3m_00cc1ac0 {
 struct Setting;
@@ -7064,6 +7305,7 @@ void __cdecl FUN_00cc1ac0()
 }
 
 // @f3 0x00cd68c0
+// Start-up code: registers the setting "sCantQuickSave".
 #include <stdlib.h>
 namespace f3m_00cd68c0 {
 struct Setting;
@@ -7088,6 +7330,7 @@ void __cdecl FUN_00cd68c0()
 }
 
 // @f3 0x00ccf560
+// Start-up code: registers the setting "sRSMShapeOption11".
 #include <stdlib.h>
 namespace f3m_00ccf560 {
 struct Setting;
@@ -7112,6 +7355,7 @@ void __cdecl FUN_00ccf560()
 }
 
 // @f3 0x00ccdb20
+// Start-up code: registers the setting "sLipstickdarkblue".
 #include <stdlib.h>
 namespace f3m_00ccdb20 {
 struct Setting;
@@ -7136,6 +7380,7 @@ void __cdecl FUN_00ccdb20()
 }
 
 // @f3 0x00cca700
+// Start-up code: registers the setting "fWorldQuestMarkerMaxSize".
 #include <stdlib.h>
 namespace f3m_00cca700 {
 struct Setting;
@@ -7160,6 +7405,7 @@ void __cdecl FUN_00cca700()
 }
 
 // @f3 0x00cd58c0
+// Start-up code: registers the setting "sLockLevelText".
 #include <stdlib.h>
 namespace f3m_00cd58c0 {
 struct Setting;
@@ -7184,6 +7430,7 @@ void __cdecl FUN_00cd58c0()
 }
 
 // @f3 0x00ccbd20
+// Start-up code: registers the setting "sFaceround".
 #include <stdlib.h>
 namespace f3m_00ccbd20 {
 struct Setting;
@@ -7208,6 +7455,7 @@ void __cdecl FUN_00ccbd20()
 }
 
 // @f3 0x00cc2360
+// Start-up code: registers the setting "fMagicTelekinesisComplexMaxForce".
 #include <stdlib.h>
 namespace f3m_00cc2360 {
 struct Setting;
@@ -7232,6 +7480,7 @@ void __cdecl FUN_00cc2360()
 }
 
 // @f3 0x00cd7100
+// Start-up code: registers the setting "sLoadSavedGame".
 #include <stdlib.h>
 namespace f3m_00cd7100 {
 struct Setting;
@@ -7256,6 +7505,7 @@ void __cdecl FUN_00cd7100()
 }
 
 // @f3 0x00ccc3e0
+// Start-up code: registers the setting "sEyessmall".
 #include <stdlib.h>
 namespace f3m_00ccc3e0 {
 struct Setting;
@@ -7280,6 +7530,7 @@ void __cdecl FUN_00ccc3e0()
 }
 
 // @f3 0x00cc63e0
+// Start-up code: registers the setting "sHackingCorrect".
 #include <stdlib.h>
 namespace f3m_00cc63e0 {
 struct Setting;
@@ -7304,6 +7555,7 @@ void __cdecl FUN_00cc63e0()
 }
 
 // @f3 0x00cc5360
+// Start-up code: registers the setting "sMerchantNoGold".
 #include <stdlib.h>
 namespace f3m_00cc5360 {
 struct Setting;
@@ -7348,6 +7600,7 @@ void __cdecl FUN_00cd5e00()
 }
 
 // @f3 0x00cd42a0
+// Start-up code: registers the setting "sAlignVeryEvil".
 #include <stdlib.h>
 namespace f3m_00cd42a0 {
 struct Setting;
@@ -7372,6 +7625,7 @@ void __cdecl FUN_00cd42a0()
 }
 
 // @f3 0x00ccb0c0
+// Start-up code: registers the setting "sFace".
 #include <stdlib.h>
 namespace f3m_00ccb0c0 {
 struct Setting;
@@ -7396,6 +7650,7 @@ void __cdecl FUN_00ccb0c0()
 }
 
 // @f3 0x00cccf80
+// Start-up code: registers the setting "sNosesellionthin".
 #include <stdlib.h>
 namespace f3m_00cccf80 {
 struct Setting;
@@ -7441,6 +7696,7 @@ void FUN_00cd5c00()
 }
 
 // @f3 0x00cccc80
+// Start-up code: registers the setting "sNoseflat".
 #include <stdlib.h>
 namespace f3m_00cccc80 {
 struct Setting;
@@ -7465,6 +7721,7 @@ void __cdecl FUN_00cccc80()
 }
 
 // @f3 0x00cd2aa0
+// Start-up code: registers the setting "sRumble".
 #include <stdlib.h>
 namespace f3m_00cd2aa0 {
 struct Setting;
@@ -7489,6 +7746,7 @@ void __cdecl FUN_00cd2aa0()
 }
 
 // @f3 0x00cd8240
+// Start-up code: registers the setting "sStealHorse".
 #include <stdlib.h>
 namespace f3m_00cd8240 {
 struct Setting;
@@ -7513,6 +7771,7 @@ void __cdecl FUN_00cd8240()
 }
 
 // @f3 0x00cd61a0
+// Start-up code: registers the setting "sMenuDisplayNoSaves".
 #include <stdlib.h>
 namespace f3m_00cd61a0 {
 struct Setting;
@@ -7537,6 +7796,7 @@ void __cdecl FUN_00cd61a0()
 }
 
 // @f3 0x00cd03a0
+// Start-up code: registers the setting "sRSMToneOption06".
 #include <stdlib.h>
 namespace f3m_00cd03a0 {
 struct Setting;
@@ -7561,6 +7821,7 @@ void __cdecl FUN_00cd03a0()
 }
 
 // @f3 0x00cc9f80
+// Start-up code: registers the setting "sQuestsTabText".
 #include <stdlib.h>
 namespace f3m_00cc9f80 {
 struct Setting;
@@ -7604,6 +7865,7 @@ void FUN_00cd5c20()
 }
 
 // @f3 0x00cd6020
+// Start-up code: registers the setting "sMenuDisplayXBoxSaveMessage".
 #include <stdlib.h>
 namespace f3m_00cd6020 {
 struct Setting;
@@ -7628,6 +7890,7 @@ void __cdecl FUN_00cd6020()
 }
 
 // @f3 0x00cc5240
+// Start-up code: registers the setting "sSell".
 #include <stdlib.h>
 namespace f3m_00cc5240 {
 struct Setting;
@@ -7652,6 +7915,7 @@ void __cdecl FUN_00cc5240()
 }
 
 // @f3 0x00cd5f00
+// Start-up code: registers the setting "sSaveGameDeviceError".
 #include <stdlib.h>
 namespace f3m_00cd5f00 {
 struct Setting;
@@ -7676,6 +7940,7 @@ void __cdecl FUN_00cd5f00()
 }
 
 // @f3 0x00cc80c0
+// Start-up code: registers the setting "fQuestCinematicCharacterFadeInDelay".
 #include <stdlib.h>
 namespace f3m_00cc80c0 {
 struct Setting;
@@ -7700,6 +7965,7 @@ void __cdecl FUN_00cc80c0()
 }
 
 // @f3 0x00cc8540
+// Start-up code: registers the setting "sInaccessible".
 #include <stdlib.h>
 namespace f3m_00cc8540 {
 struct Setting;
@@ -7724,6 +7990,7 @@ void __cdecl FUN_00cc8540()
 }
 
 // @f3 0x00cd6440
+// Start-up code: registers the setting "sSaveGameNoMasterFilesFound".
 #include <stdlib.h>
 namespace f3m_00cd6440 {
 struct Setting;
@@ -7748,6 +8015,7 @@ void __cdecl FUN_00cd6440()
 }
 
 // @f3 0x00cd7700
+// Start-up code: registers the setting "sCriticalStrike".
 #include <stdlib.h>
 namespace f3m_00cd7700 {
 struct Setting;
@@ -7772,6 +8040,7 @@ void __cdecl FUN_00cd7700()
 }
 
 // @f3 0x00cd4c00
+// Start-up code: registers the setting "sVATSMessageZeroChance".
 #include <stdlib.h>
 namespace f3m_00cd4c00 {
 struct Setting;
@@ -7796,6 +8065,7 @@ void __cdecl FUN_00cd4c00()
 }
 
 // @f3 0x00ccc2c0
+// Start-up code: registers the setting "sChintall".
 #include <stdlib.h>
 namespace f3m_00ccc2c0 {
 struct Setting;
@@ -7820,6 +8090,7 @@ void __cdecl FUN_00ccc2c0()
 }
 
 // @f3 0x00cd6680
+// Start-up code: registers the setting "sDeleteSaveGame".
 #include <stdlib.h>
 namespace f3m_00cd6680 {
 struct Setting;
@@ -7844,6 +8115,7 @@ void __cdecl FUN_00cd6680()
 }
 
 // @f3 0x00cc2e40
+// Start-up code: registers the setting "fShockGlowColorR".
 #include <stdlib.h>
 namespace f3m_00cc2e40 {
 struct Setting;
@@ -7868,6 +8140,7 @@ void __cdecl FUN_00cc2e40()
 }
 
 // @f3 0x00cca0a0
+// Start-up code: registers the setting "sTextNote".
 #include <stdlib.h>
 namespace f3m_00cca0a0 {
 struct Setting;
@@ -7892,6 +8165,7 @@ void __cdecl FUN_00cca0a0()
 }
 
 // @f3 0x00cc1f40
+// Start-up code: registers the setting "fMagicTelekinesisMoveAccelerate".
 #include <stdlib.h>
 namespace f3m_00cc1f40 {
 struct Setting;
@@ -7916,6 +8190,7 @@ void __cdecl FUN_00cc1f40()
 }
 
 // @f3 0x00ccf0e0
+// Start-up code: registers the setting "sRSMCharacter".
 #include <stdlib.h>
 namespace f3m_00ccf0e0 {
 struct Setting;
@@ -7940,6 +8215,7 @@ void __cdecl FUN_00ccf0e0()
 }
 
 // @f3 0x00cd0e20
+// Start-up code: registers the setting "sRepairAllItems".
 #include <stdlib.h>
 namespace f3m_00cd0e20 {
 struct Setting;
@@ -7964,6 +8240,7 @@ void __cdecl FUN_00cd0e20()
 }
 
 // @f3 0x00cc8720
+// Start-up code: registers the setting "iHUDCompassIconBlinkSlowestBlinkTime".
 #include <stdlib.h>
 namespace f3m_00cc8720 {
 struct Setting;
@@ -7988,6 +8265,7 @@ void __cdecl FUN_00cc8720()
 }
 
 // @f3 0x00cdfad0
+// Start-up code: registers the setting "fTreeNearDistanceBase".
 #include <stdlib.h>
 namespace f3m_00cdfad0 {
 struct Setting;
@@ -8012,6 +8290,7 @@ void __cdecl FUN_00cdfad0()
 }
 
 // @f3 0x00cc0b00
+// Start-up code: registers the setting "fMagicProjectileMaxDistance".
 #include <stdlib.h>
 namespace f3m_00cc0b00 {
 struct Setting;
@@ -8036,6 +8315,7 @@ void __cdecl FUN_00cc0b00()
 }
 
 // @f3 0x00cce8a0
+// Start-up code: registers the setting "iHairColor14".
 #include <stdlib.h>
 namespace f3m_00cce8a0 {
 struct Setting;
@@ -8060,6 +8340,7 @@ void __cdecl FUN_00cce8a0()
 }
 
 // @f3 0x00cc02c0
+// Start-up code: registers the setting "fMagicDurMagBaseCostMult".
 #include <stdlib.h>
 namespace f3m_00cc02c0 {
 struct Setting;
@@ -8084,6 +8365,7 @@ void __cdecl FUN_00cc02c0()
 }
 
 // @f3 0x00ccdd60
+// Start-up code: registers the setting "sHairColor0".
 #include <stdlib.h>
 namespace f3m_00ccdd60 {
 struct Setting;
@@ -8108,6 +8390,7 @@ void __cdecl FUN_00ccdd60()
 }
 
 // @f3 0x00cce480
+// Start-up code: registers the setting "iHairColor03".
 #include <stdlib.h>
 namespace f3m_00cce480 {
 struct Setting;
@@ -8152,6 +8435,7 @@ void __cdecl FUN_00cd5d00()
 }
 
 // @f3 0x00cca820
+// Start-up code: registers the setting "fLocalMapMinZoom".
 #include <stdlib.h>
 namespace f3m_00cca820 {
 struct Setting;
@@ -8176,6 +8460,7 @@ void __cdecl FUN_00cca820()
 }
 
 // @f3 0x00ccc920
+// Start-up code: registers the setting "sMouthlipslarge".
 #include <stdlib.h>
 namespace f3m_00ccc920 {
 struct Setting;
@@ -8200,6 +8485,7 @@ void __cdecl FUN_00ccc920()
 }
 
 // @f3 0x00cc8d80
+// Start-up code: registers the setting "sInventoryAmmo".
 #include <stdlib.h>
 namespace f3m_00cc8d80 {
 struct Setting;
@@ -8224,6 +8510,7 @@ void __cdecl FUN_00cc8d80()
 }
 
 // @f3 0x00cc2f60
+// Start-up code: registers the setting "iShockSegmentsPerBolt".
 #include <stdlib.h>
 namespace f3m_00cc2f60 {
 struct Setting;
@@ -8248,6 +8535,7 @@ void __cdecl FUN_00cc2f60()
 }
 
 // @f3 0x00cd1b40
+// Start-up code: registers the setting "sCrew".
 #include <stdlib.h>
 namespace f3m_00cd1b40 {
 struct Setting;
@@ -8272,6 +8560,7 @@ void __cdecl FUN_00cd1b40()
 }
 
 // @f3 0x00cd7340
+// Start-up code: registers the setting "sPoisonAlreadyPoisonedMessage".
 #include <stdlib.h>
 namespace f3m_00cd7340 {
 struct Setting;
@@ -8296,6 +8585,7 @@ void __cdecl FUN_00cd7340()
 }
 
 // @f3 0x00cc12e0
+// Start-up code: registers the setting "fMagickaReturnBase".
 #include <stdlib.h>
 namespace f3m_00cc12e0 {
 struct Setting;
@@ -8320,6 +8610,7 @@ void __cdecl FUN_00cc12e0()
 }
 
 // @f3 0x00cc1340
+// Start-up code: registers the setting "fMagickaReturnMult".
 #include <stdlib.h>
 namespace f3m_00cc1340 {
 struct Setting;
@@ -8344,6 +8635,7 @@ void __cdecl FUN_00cc1340()
 }
 
 // @f3 0x00cc1be0
+// Start-up code: registers the setting "fAlchemyGoldMult".
 #include <stdlib.h>
 namespace f3m_00cc1be0 {
 struct Setting;
@@ -8368,6 +8660,7 @@ void __cdecl FUN_00cc1be0()
 }
 
 // @f3 0x00cd75e0
+// Start-up code: registers the setting "iAllowAlchemyDuringCombat".
 #include <stdlib.h>
 namespace f3m_00cd75e0 {
 struct Setting;
@@ -8392,6 +8685,7 @@ void __cdecl FUN_00cd75e0()
 }
 
 // @f3 0x00cdfc50
+// Start-up code: registers the setting "fLeafRockTimeScale".
 #include <stdlib.h>
 namespace f3m_00cdfc50 {
 struct Setting;
@@ -8416,6 +8710,7 @@ void __cdecl FUN_00cdfc50()
 }
 
 // @f3 0x00ccb1e0
+// Start-up code: registers the setting "sAge".
 #include <stdlib.h>
 namespace f3m_00ccb1e0 {
 struct Setting;
@@ -8440,6 +8735,7 @@ void __cdecl FUN_00ccb1e0()
 }
 
 // @f3 0x00ccfbc0
+// Start-up code: registers the setting "sRSMShapeOption37".
 #include <stdlib.h>
 namespace f3m_00ccfbc0 {
 struct Setting;
@@ -8464,6 +8760,7 @@ void __cdecl FUN_00ccfbc0()
 }
 
 // @f3 0x00cd3880
+// Start-up code: registers the setting "sSpecularityFade".
 #include <stdlib.h>
 namespace f3m_00cd3880 {
 struct Setting;
@@ -8488,6 +8785,7 @@ void __cdecl FUN_00cd3880()
 }
 
 // @f3 0x00cc20c0
+// Start-up code: registers the setting "fMagicTelekinesisSpringDamping".
 #include <stdlib.h>
 namespace f3m_00cc20c0 {
 struct Setting;
@@ -8512,6 +8810,7 @@ void __cdecl FUN_00cc20c0()
 }
 
 // @f3 0x00ccb900
+// Start-up code: registers the setting "sMouth".
 #include <stdlib.h>
 namespace f3m_00ccb900 {
 struct Setting;
@@ -8536,6 +8835,7 @@ void __cdecl FUN_00ccb900()
 }
 
 // @f3 0x00cc3fe0
+// Start-up code: registers the setting "sSexFemalePossessive".
 #include <stdlib.h>
 namespace f3m_00cc3fe0 {
 struct Setting;
@@ -8560,6 +8860,7 @@ void __cdecl FUN_00cc3fe0()
 }
 
 // @f3 0x00cd0d60
+// Start-up code: registers the setting "sRepairCost".
 #include <stdlib.h>
 namespace f3m_00cd0d60 {
 struct Setting;
@@ -8584,6 +8885,7 @@ void __cdecl FUN_00cd0d60()
 }
 
 // @f3 0x00cdecd0
+// Start-up code: registers the setting "fEyePitchMinOffsetEmotionAngry".
 #include <stdlib.h>
 namespace f3m_00cdecd0 {
 struct Setting;
@@ -8608,6 +8910,7 @@ void __cdecl FUN_00cdecd0()
 }
 
 // @f3 0x00cd43c0
+// Start-up code: registers the setting "sStatsAlcohol".
 #include <stdlib.h>
 namespace f3m_00cd43c0 {
 struct Setting;
@@ -8632,6 +8935,7 @@ void __cdecl FUN_00cd43c0()
 }
 
 // @f3 0x00cc78e0
+// Start-up code: registers the setting "sEmpty".
 #include <stdlib.h>
 namespace f3m_00cc78e0 {
 struct Setting;
@@ -8656,6 +8960,7 @@ void __cdecl FUN_00cc78e0()
 }
 
 // @f3 0x00ccca40
+// Start-up code: registers the setting "sMouthtilt".
 #include <stdlib.h>
 namespace f3m_00ccca40 {
 struct Setting;
@@ -8680,6 +8985,7 @@ void __cdecl FUN_00ccca40()
 }
 
 // @f3 0x00ccbb40
+// Start-up code: registers the setting "sMouthLips".
 #include <stdlib.h>
 namespace f3m_00ccbb40 {
 struct Setting;
@@ -8704,6 +9010,7 @@ void __cdecl FUN_00ccbb40()
 }
 
 // @f3 0x00ccc440
+// Start-up code: registers the setting "sEyestilt".
 #include <stdlib.h>
 namespace f3m_00ccc440 {
 struct Setting;
@@ -8728,6 +9035,7 @@ void __cdecl FUN_00ccc440()
 }
 
 // @f3 0x00cd86c0
+// Start-up code: registers the setting "sNoFastTravelHostileActorsNear".
 #include <stdlib.h>
 namespace f3m_00cd86c0 {
 struct Setting;
@@ -8752,6 +9060,7 @@ void __cdecl FUN_00cd86c0()
 }
 
 // @f3 0x00cd71c0
+// Start-up code: registers the setting "sStartANewGame".
 #include <stdlib.h>
 namespace f3m_00cd71c0 {
 struct Setting;
@@ -8776,6 +9085,7 @@ void __cdecl FUN_00cd71c0()
 }
 
 // @f3 0x00cd2920
+// Start-up code: registers the setting "sMouseSensitivity".
 #include <stdlib.h>
 namespace f3m_00cd2920 {
 struct Setting;
@@ -8800,6 +9110,7 @@ void __cdecl FUN_00cd2920()
 }
 
 // @f3 0x00cc70a0
+// Start-up code: registers the setting "fDialogSpeechDelaySeconds".
 #include <stdlib.h>
 namespace f3m_00cc70a0 {
 struct Setting;
@@ -8824,6 +9135,7 @@ void __cdecl FUN_00cc70a0()
 }
 
 // @f3 0x00cc4100
+// Start-up code: registers the setting "sCursorFilename".
 #include <stdlib.h>
 namespace f3m_00cc4100 {
 struct Setting;
@@ -8848,6 +9160,7 @@ void __cdecl FUN_00cc4100()
 }
 
 // @f3 0x00cc6980
+// Start-up code: registers the setting "iHackingFlashOffDuration".
 #include <stdlib.h>
 namespace f3m_00cc6980 {
 struct Setting;
@@ -8872,6 +9185,7 @@ void __cdecl FUN_00cc6980()
 }
 
 // @f3 0x00cc0140
+// Start-up code: registers the setting "fMagicUnitsPerFoot".
 #include <stdlib.h>
 namespace f3m_00cc0140 {
 struct Setting;
@@ -8896,6 +9210,7 @@ void __cdecl FUN_00cc0140()
 }
 
 // @f3 0x00ccbc00
+// Start-up code: registers the setting "sFacebrow".
 #include <stdlib.h>
 namespace f3m_00ccbc00 {
 struct Setting;
@@ -8920,6 +9235,7 @@ void __cdecl FUN_00ccbc00()
 }
 
 // @f3 0x00cc5300
+// Start-up code: registers the setting "sGiveAway".
 #include <stdlib.h>
 namespace f3m_00cc5300 {
 struct Setting;
@@ -8944,6 +9260,7 @@ void __cdecl FUN_00cc5300()
 }
 
 // @f3 0x00cc77c0
+// Start-up code: registers the setting "sHitPointsShort".
 #include <stdlib.h>
 namespace f3m_00cc77c0 {
 struct Setting;
@@ -8968,6 +9285,7 @@ void __cdecl FUN_00cc77c0()
 }
 
 // @f3 0x00cc7b20
+// Start-up code: registers the setting "sKarmaMinorGained".
 #include <stdlib.h>
 namespace f3m_00cc7b20 {
 struct Setting;
@@ -8992,6 +9310,7 @@ void __cdecl FUN_00cc7b20()
 }
 
 // @f3 0x00ccdc40
+// Start-up code: registers the setting "sEyesTex".
 #include <stdlib.h>
 namespace f3m_00ccdc40 {
 struct Setting;
@@ -9016,6 +9335,7 @@ void __cdecl FUN_00ccdc40()
 }
 
 // @f3 0x00ccce00
+// Start-up code: registers the setting "sNoseregion".
 #include <stdlib.h>
 namespace f3m_00ccce00 {
 struct Setting;
@@ -9040,6 +9360,7 @@ void __cdecl FUN_00ccce00()
 }
 
 // @f3 0x00ccf6e0
+// Start-up code: registers the setting "sRSMShapeOption15".
 #include <stdlib.h>
 namespace f3m_00ccf6e0 {
 struct Setting;
@@ -9091,6 +9412,7 @@ void __cdecl FUN_00cdf560()
 }
 
 // @f3 0x00cc7760
+// Start-up code: registers the setting "sHUDQuestCompleted".
 #include <stdlib.h>
 namespace f3m_00cc7760 {
 struct Setting;
@@ -9115,6 +9437,7 @@ void __cdecl FUN_00cc7760()
 }
 
 // @f3 0x00cc6b60
+// Start-up code: registers the setting "sName".
 #include <stdlib.h>
 namespace f3m_00cc6b60 {
 struct Setting;
@@ -9139,6 +9462,7 @@ void __cdecl FUN_00cc6b60()
 }
 
 // @f3 0x00cc3140
+// Start-up code: registers the setting "iShockBranchNumBolts".
 #include <stdlib.h>
 namespace f3m_00cc3140 {
 struct Setting;
@@ -9163,6 +9487,7 @@ void __cdecl FUN_00cc3140()
 }
 
 // @f3 0x00cd8e40
+// Start-up code: registers the setting "sRadiationDecrease".
 #include <stdlib.h>
 namespace f3m_00cd8e40 {
 struct Setting;
@@ -9207,6 +9532,7 @@ void __cdecl FUN_00cdf480()
 }
 
 // @f3 0x00cc4be0
+// Start-up code: registers the setting "sUnequipItemOnPlayer".
 #include <stdlib.h>
 namespace f3m_00cc4be0 {
 struct Setting;
@@ -9231,6 +9557,7 @@ void __cdecl FUN_00cc4be0()
 }
 
 // @f3 0x00cc6920
+// Start-up code: registers the setting "iHackingFlashOnDuration".
 #include <stdlib.h>
 namespace f3m_00cc6920 {
 struct Setting;
@@ -9255,6 +9582,7 @@ void __cdecl FUN_00cc6920()
 }
 
 // @f3 0x00cc5720
+// Start-up code: registers the setting "sSkillsCount".
 #include <stdlib.h>
 namespace f3m_00cc5720 {
 struct Setting;
@@ -9279,6 +9607,7 @@ void __cdecl FUN_00cc5720()
 }
 
 // @f3 0x00cd4840
+// Start-up code: registers the setting "sVatsAimed".
 #include <stdlib.h>
 namespace f3m_00cd4840 {
 struct Setting;
@@ -9303,6 +9632,7 @@ void __cdecl FUN_00cd4840()
 }
 
 // @f3 0x00cc28a0
+// Start-up code: registers the setting "fMagicTrackingLimit".
 #include <stdlib.h>
 namespace f3m_00cc28a0 {
 struct Setting;
@@ -9327,6 +9657,7 @@ void __cdecl FUN_00cc28a0()
 }
 
 // @f3 0x00cd4720
+// Start-up code: registers the setting "sSwitchLimbs".
 #include <stdlib.h>
 namespace f3m_00cd4720 {
 struct Setting;
@@ -9351,6 +9682,7 @@ void __cdecl FUN_00cd4720()
 }
 
 // @f3 0x00cc7dc0
+// Start-up code: registers the setting "iHUDMaxCompassNPCTicks".
 #include <stdlib.h>
 namespace f3m_00cc7dc0 {
 struct Setting;
@@ -9375,6 +9707,7 @@ void __cdecl FUN_00cc7dc0()
 }
 
 // @f3 0x00cceea0
+// Start-up code: registers the setting "sRSMBlueAbbrev".
 #include <stdlib.h>
 namespace f3m_00cceea0 {
 struct Setting;
@@ -9399,6 +9732,7 @@ void __cdecl FUN_00cceea0()
 }
 
 // @f3 0x00cc1e20
+// Start-up code: registers the setting "fMagicLightSideOffset".
 #include <stdlib.h>
 namespace f3m_00cc1e20 {
 struct Setting;
@@ -9423,6 +9757,7 @@ void __cdecl FUN_00cc1e20()
 }
 
 // @f3 0x00cd8540
+// Start-up code: registers the setting "sPickpocket".
 #include <stdlib.h>
 namespace f3m_00cd8540 {
 struct Setting;
@@ -9447,6 +9782,7 @@ void __cdecl FUN_00cd8540()
 }
 
 // @f3 0x00cdfdd0
+// Start-up code: registers the setting "fLeafRockAmountSwayInfluence".
 #include <stdlib.h>
 namespace f3m_00cdfdd0 {
 struct Setting;
@@ -9471,6 +9807,7 @@ void __cdecl FUN_00cdfdd0()
 }
 
 // @f3 0x00cd7ac0
+// Start-up code: registers the setting "sRangeText".
 #include <stdlib.h>
 namespace f3m_00cd7ac0 {
 struct Setting;
@@ -9495,6 +9832,7 @@ void __cdecl FUN_00cd7ac0()
 }
 
 // @f3 0x00cc62c0
+// Start-up code: registers the setting "sHackingWarning".
 #include <stdlib.h>
 namespace f3m_00cc62c0 {
 struct Setting;
@@ -9519,6 +9857,7 @@ void __cdecl FUN_00cc62c0()
 }
 
 // @f3 0x00cc4880
+// Start-up code: registers the setting "sOn".
 #include <stdlib.h>
 namespace f3m_00cc4880 {
 struct Setting;
@@ -9543,6 +9882,7 @@ void __cdecl FUN_00cc4880()
 }
 
 // @f3 0x00cd37c0
+// Start-up code: registers the setting "sShadowFade".
 #include <stdlib.h>
 namespace f3m_00cd37c0 {
 struct Setting;
@@ -9567,6 +9907,7 @@ void __cdecl FUN_00cd37c0()
 }
 
 // @f3 0x00cd24a0
+// Start-up code: registers the setting "sResolution".
 #include <stdlib.h>
 namespace f3m_00cd24a0 {
 struct Setting;
@@ -9591,6 +9932,7 @@ void __cdecl FUN_00cd24a0()
 }
 
 // @f3 0x00cc9860
+// Start-up code: registers the setting "sLevelAbbrev".
 #include <stdlib.h>
 namespace f3m_00cc9860 {
 struct Setting;
@@ -9615,6 +9957,7 @@ void __cdecl FUN_00cc9860()
 }
 
 // @f3 0x00cd4de0
+// Start-up code: registers the setting "sDropQuestItemWarning".
 #include <stdlib.h>
 namespace f3m_00cd4de0 {
 struct Setting;
@@ -9639,6 +9982,7 @@ void __cdecl FUN_00cd4de0()
 }
 
 // @f3 0x00cc16a0
+// Start-up code: registers the setting "fWortalchmult".
 #include <stdlib.h>
 namespace f3m_00cc16a0 {
 struct Setting;
@@ -9663,6 +10007,7 @@ void __cdecl FUN_00cc16a0()
 }
 
 // @f3 0x00cd3b80
+// Start-up code: registers the setting "sStatsStatus".
 #include <stdlib.h>
 namespace f3m_00cd3b80 {
 struct Setting;
@@ -9687,6 +10032,7 @@ void __cdecl FUN_00cd3b80()
 }
 
 // @f3 0x00cd5e40
+// Start-up code: registers the setting "sAutoSaveDisabledDueToLackOfSpace".
 #include <stdlib.h>
 namespace f3m_00cd5e40 {
 struct Setting;
@@ -9711,6 +10057,7 @@ void __cdecl FUN_00cd5e40()
 }
 
 // @f3 0x00cc5c00
+// Start-up code: registers the setting "iComputersResultDisplayTimeout".
 #include <stdlib.h>
 namespace f3m_00cc5c00 {
 struct Setting;
@@ -9735,6 +10082,7 @@ void __cdecl FUN_00cc5c00()
 }
 
 // @f3 0x00ccea80
+// Start-up code: registers the setting "sRSMFace".
 #include <stdlib.h>
 namespace f3m_00ccea80 {
 struct Setting;
@@ -9759,6 +10107,7 @@ void __cdecl FUN_00ccea80()
 }
 
 // @f3 0x00ccdb80
+// Start-up code: registers the setting "sNasolabiallines".
 #include <stdlib.h>
 namespace f3m_00ccdb80 {
 struct Setting;
@@ -9783,6 +10132,7 @@ void __cdecl FUN_00ccdb80()
 }
 
 // @f3 0x00cd62c0
+// Start-up code: registers the setting "sMenuDisplayAutosaveName".
 #include <stdlib.h>
 namespace f3m_00cd62c0 {
 struct Setting;
@@ -9807,6 +10157,7 @@ void __cdecl FUN_00cd62c0()
 }
 
 // @f3 0x00cc39e0
+// Start-up code: registers the setting "fAbsorbSegmentLength".
 #include <stdlib.h>
 namespace f3m_00cc39e0 {
 struct Setting;
@@ -9831,6 +10182,7 @@ void __cdecl FUN_00cc39e0()
 }
 
 // @f3 0x00cc3260
+// Start-up code: registers the setting "iShockBranchSegmentsPerBolt".
 #include <stdlib.h>
 namespace f3m_00cc3260 {
 struct Setting;
@@ -9855,6 +10207,7 @@ void __cdecl FUN_00cc3260()
 }
 
 // @f3 0x00cc81e0
+// Start-up code: registers the setting "fQuestCinematicObjectiveFadeInDelay".
 #include <stdlib.h>
 namespace f3m_00cc81e0 {
 struct Setting;
@@ -9879,6 +10232,7 @@ void __cdecl FUN_00cc81e0()
 }
 
 // @f3 0x00cc7d00
+// Start-up code: registers the setting "sKarmaMajorLostImage".
 #include <stdlib.h>
 namespace f3m_00cc7d00 {
 struct Setting;
@@ -9903,6 +10257,7 @@ void __cdecl FUN_00cc7d00()
 }
 
 // @f3 0x00cd7c40
+// Start-up code: registers the setting "sNoCharge".
 #include <stdlib.h>
 namespace f3m_00cd7c40 {
 struct Setting;
@@ -9927,6 +10282,7 @@ void __cdecl FUN_00cd7c40()
 }
 
 // @f3 0x00cc65c0
+// Start-up code: registers the setting "sHackingDudRemoved".
 #include <stdlib.h>
 namespace f3m_00cc65c0 {
 struct Setting;
@@ -9951,6 +10307,7 @@ void __cdecl FUN_00cc65c0()
 }
 
 // @f3 0x00cde2b0
+// Start-up code: registers the setting "fExpressionStrengthAdd".
 #include <stdlib.h>
 namespace f3m_00cde2b0 {
 struct Setting;
@@ -9975,6 +10332,7 @@ void __cdecl FUN_00cde2b0()
 }
 
 // @f3 0x00cd3160
+// Start-up code: registers the setting "sHelp".
 #include <stdlib.h>
 namespace f3m_00cd3160 {
 struct Setting;
@@ -9999,6 +10357,7 @@ void __cdecl FUN_00cd3160()
 }
 
 // @f3 0x00cd2bc0
+// Start-up code: registers the setting "sFootstepsVolume".
 #include <stdlib.h>
 namespace f3m_00cd2bc0 {
 struct Setting;
@@ -10023,6 +10382,7 @@ void __cdecl FUN_00cd2bc0()
 }
 
 // @f3 0x00ccf4a0
+// Start-up code: registers the setting "sRSMShapeOption09".
 #include <stdlib.h>
 namespace f3m_00ccf4a0 {
 struct Setting;
@@ -10047,6 +10407,7 @@ void __cdecl FUN_00ccf4a0()
 }
 
 // @f3 0x00cc30e0
+// Start-up code: registers the setting "fShockSubSegmentVariance".
 #include <stdlib.h>
 namespace f3m_00cc30e0 {
 struct Setting;
@@ -10071,6 +10432,7 @@ void __cdecl FUN_00cc30e0()
 }
 
 // @f3 0x00cddea0
+// Start-up code: registers the setting "sLeftLegDamagedByPlayerIcon".
 #include <stdlib.h>
 namespace f3m_00cddea0 {
 struct Setting;
@@ -10095,6 +10457,7 @@ void __cdecl FUN_00cddea0()
 }
 
 // @f3 0x00cc5d80
+// Start-up code: registers the setting "sHackingIntro03".
 #include <stdlib.h>
 namespace f3m_00cc5d80 {
 struct Setting;
@@ -10119,6 +10482,7 @@ void __cdecl FUN_00cc5d80()
 }
 
 // @f3 0x00cd2320
+// Start-up code: registers the setting "sSaveOnWait".
 #include <stdlib.h>
 namespace f3m_00cd2320 {
 struct Setting;
@@ -10143,6 +10507,7 @@ void __cdecl FUN_00cd2320()
 }
 
 // @f3 0x00cc2600
+// Start-up code: registers the setting "iMagicMaxPotionsExpert".
 #include <stdlib.h>
 namespace f3m_00cc2600 {
 struct Setting;
@@ -10167,6 +10532,7 @@ void __cdecl FUN_00cc2600()
 }
 
 // @f3 0x00cd06a0
+// Start-up code: registers the setting "sRSMToneOption14".
 #include <stdlib.h>
 namespace f3m_00cd06a0 {
 struct Setting;
@@ -10191,6 +10557,7 @@ void __cdecl FUN_00cd06a0()
 }
 
 // @f3 0x00cd01c0
+// Start-up code: registers the setting "sRSMToneOption01".
 #include <stdlib.h>
 namespace f3m_00cd01c0 {
 struct Setting;
@@ -10215,6 +10582,7 @@ void __cdecl FUN_00cd01c0()
 }
 
 // @f3 0x00ccbcc0
+// Start-up code: registers the setting "sFaceheavy".
 #include <stdlib.h>
 namespace f3m_00ccbcc0 {
 struct Setting;
@@ -10239,6 +10607,7 @@ void __cdecl FUN_00ccbcc0()
 }
 
 // @f3 0x00ccb3c0
+// Start-up code: registers the setting "sRed".
 #include <stdlib.h>
 namespace f3m_00ccb3c0 {
 struct Setting;
@@ -10263,6 +10632,7 @@ void __cdecl FUN_00ccb3c0()
 }
 
 // @f3 0x00cddb40
+// Start-up code: registers the setting "sChestDamagedIcon".
 #include <stdlib.h>
 namespace f3m_00cddb40 {
 struct Setting;
@@ -10287,6 +10657,7 @@ void __cdecl FUN_00cddb40()
 }
 
 // @f3 0x00ccfec0
+// Start-up code: registers the setting "sRSMShapeOption46".
 #include <stdlib.h>
 namespace f3m_00ccfec0 {
 struct Setting;
@@ -10311,6 +10682,7 @@ void __cdecl FUN_00ccfec0()
 }
 
 // @f3 0x00cd4ea0
+// Start-up code: registers the setting "sNotEnoughRoomWarning".
 #include <stdlib.h>
 namespace f3m_00cd4ea0 {
 struct Setting;
@@ -10335,6 +10707,7 @@ void __cdecl FUN_00cd4ea0()
 }
 
 // @f3 0x00cc5000
+// Start-up code: registers the setting "sExit".
 #include <stdlib.h>
 namespace f3m_00cc5000 {
 struct Setting;
@@ -10359,6 +10732,7 @@ void __cdecl FUN_00cc5000()
 }
 
 // @f3 0x00cd91a0
+// Start-up code: registers the setting "sPCMenuHintR".
 #include <stdlib.h>
 namespace f3m_00cd91a0 {
 struct Setting;
@@ -10383,6 +10757,7 @@ void __cdecl FUN_00cd91a0()
 }
 
 // @f3 0x00cc1220
+// Start-up code: registers the setting "fMagicCloudDurationMin".
 #include <stdlib.h>
 namespace f3m_00cc1220 {
 struct Setting;
@@ -10407,6 +10782,7 @@ void __cdecl FUN_00cc1220()
 }
 
 // @f3 0x00cc1280
+// Start-up code: registers the setting "fMagicCloudAreaMin".
 #include <stdlib.h>
 namespace f3m_00cc1280 {
 struct Setting;
@@ -10451,6 +10827,7 @@ void __cdecl FUN_00cd5d20()
 }
 
 // @f3 0x00cd5200
+// Start-up code: registers the setting "sOverEncumbered".
 #include <stdlib.h>
 namespace f3m_00cd5200 {
 struct Setting;
@@ -10475,6 +10852,7 @@ void __cdecl FUN_00cd5200()
 }
 
 // @f3 0x00cce300
+// Start-up code: registers the setting "sHairColor15".
 #include <stdlib.h>
 namespace f3m_00cce300 {
 struct Setting;
@@ -10499,6 +10877,7 @@ void __cdecl FUN_00cce300()
 }
 
 // @f3 0x00cc6500
+// Start-up code: registers the setting "sHackingLockout3".
 #include <stdlib.h>
 namespace f3m_00cc6500 {
 struct Setting;
@@ -10523,6 +10902,7 @@ void __cdecl FUN_00cc6500()
 }
 
 // @f3 0x00ccaa00
+// Start-up code: registers the setting "fLocalQuestMarkerMaxSize".
 #include <stdlib.h>
 namespace f3m_00ccaa00 {
 struct Setting;
@@ -10547,6 +10927,7 @@ void __cdecl FUN_00ccaa00()
 }
 
 // @f3 0x00cc2d20
+// Start-up code: registers the setting "fShockCoreColorR".
 #include <stdlib.h>
 namespace f3m_00cc2d20 {
 struct Setting;
@@ -10571,6 +10952,7 @@ void __cdecl FUN_00cc2d20()
 }
 
 // @f3 0x00cc1b80
+// Start-up code: registers the setting "fEnchantmentGoldMult".
 #include <stdlib.h>
 namespace f3m_00cc1b80 {
 struct Setting;
@@ -10595,6 +10977,7 @@ void __cdecl FUN_00cc1b80()
 }
 
 // @f3 0x00cd8960
+// Start-up code: registers the setting "sNoFastTravelInAir".
 #include <stdlib.h>
 namespace f3m_00cd8960 {
 struct Setting;
@@ -10619,6 +11002,7 @@ void __cdecl FUN_00cd8960()
 }
 
 // @f3 0x00cc0f20
+// Start-up code: registers the setting "fMagicAreaScaleMin".
 #include <stdlib.h>
 extern RegistrySetting DAT_00f6260c;
 namespace f3m_00cc0f20 {
@@ -10632,6 +11016,7 @@ void __cdecl FUN_00cc0f20()
 }   // namespace f3m_00cc0f20
 
 // @f3 0x00cc35c0
+// Start-up code: registers the setting "fAbsorbTortuosityVariance".
 #include <stdlib.h>
 extern RegistrySetting DAT_00f62ae0;
 namespace f3m_00cc35c0 {
@@ -10645,6 +11030,7 @@ void __cdecl FUN_00cc35c0()
 }   // namespace f3m_00cc35c0
 
 // @f3 0x00cce1e0
+// Start-up code: registers the setting "sHairColor12".
 #include <stdlib.h>
 namespace f3m_00cce1e0 {
 struct Setting;
@@ -10669,6 +11055,7 @@ void __cdecl FUN_00cce1e0()
 }
 
 // @f3 0x00cd1960
+// Start-up code: registers the setting "sPressStart".
 #include <stdlib.h>
 namespace f3m_00cd1960 {
 struct Setting;
@@ -10693,6 +11080,7 @@ void __cdecl FUN_00cd1960()
 }
 
 // @f3 0x00cc3980
+// Start-up code: registers the setting "fAbsorbMoveSpeed".
 #include <stdlib.h>
 namespace f3m_00cc3980 {
 struct Setting;
@@ -10717,6 +11105,7 @@ void __cdecl FUN_00cc3980()
 }
 
 // @f3 0x00cc6200
+// Start-up code: registers the setting "sHackingHeader2".
 #include <stdlib.h>
 namespace f3m_00cc6200 {
 struct Setting;
@@ -10741,6 +11130,7 @@ void __cdecl FUN_00cc6200()
 }
 
 // @f3 0x00ccd8e0
+// Start-up code: registers the setting "sEyebrowsvery".
 #include <stdlib.h>
 namespace f3m_00ccd8e0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
@@ -10763,6 +11153,7 @@ void __cdecl FUN_00ccd8e0()
 }
 
 // @f3 0x00cc23c0
+// Start-up code: registers the setting "fMagicTelekinesisLiftPowerMult".
 #include <stdlib.h>
 namespace f3m_cc23c0 {
 struct Setting;
@@ -10787,6 +11178,7 @@ void __cdecl FUN_00cc23c0()
 }
 
 // @f3 0x00cd87e0
+// Start-up code: registers the setting "sNoFastTravelOverencumbered".
 #include <stdlib.h>
 namespace f3m_00cd87e0 {
 struct Setting;
@@ -10811,6 +11203,7 @@ void __cdecl FUN_00cd87e0()
 }
 
 // @f3 0x00cc3d40
+// Start-up code: registers the setting "fMagicVACNoPartTargetedMult".
 #include <stdlib.h>
 namespace f3m_00cc3d40 {
 struct Setting;
@@ -10835,6 +11228,7 @@ void __cdecl FUN_00cc3d40()
 }
 
 // @f3 0x00cc5a20
+// Start-up code: registers the setting "sComputersWelcome".
 #include <stdlib.h>
 namespace f3m_00cc5a20 {
 struct Setting;
@@ -10859,6 +11253,7 @@ void __cdecl FUN_00cc5a20()
 }
 
 // @f3 0x00ccab80
+// Start-up code: registers the setting "sMale".
 #include <stdlib.h>
 extern RegistrySetting DAT_00f639b0;
 namespace f3m_00ccab80 {
@@ -10872,6 +11267,7 @@ void __cdecl FUN_00ccab80()
 }   // namespace f3m_00ccab80
 
 // @f3 0x00cc90e0
+// Start-up code: registers the setting "sInventoryAid".
 #include <stdlib.h>
 namespace f3m_00cc90e0 {
 struct Setting;
@@ -10896,6 +11292,7 @@ void __cdecl FUN_00cc90e0()
 }
 
 // @f3 0x00cd20e0
+// Start-up code: registers the setting "sPauseText".
 namespace f3m_00cd20e0 {
 
 struct RegistrySetting;
@@ -10919,6 +11316,7 @@ void __cdecl FUN_00cd20e0()
 }   // namespace f3m_00cd20e0
 
 // @f3 0x00cdfb90
+// Start-up code: registers the setting "fTreeSizeConversion".
 #include <stdlib.h>
 extern RegistrySetting DAT_00f65f14;
 namespace f3m_00cdfb90 {
@@ -10932,6 +11330,7 @@ void __cdecl FUN_00cdfb90()
 }   // namespace f3m_00cdfb90
 
 // @f3 0x00cdd900
+// Start-up code: registers the setting "sChestDamagedMessage".
 #include <stdlib.h>
 
 namespace f3m_00cdd900 {
@@ -10957,6 +11356,7 @@ void __cdecl FUN_00cdd900()
 }
 
 // @f3 0x00cdd8a0
+// Start-up code: registers the setting "sHeadDamagedMessage".
 #include <stdlib.h>
 namespace f3m_00cdd8a0 {
 struct Setting;
@@ -10981,6 +11381,7 @@ void __cdecl FUN_00cdd8a0()
 }
 
 // @f3 0x00cddcc0
+// Start-up code: registers the setting "sRightArmDamagedIcon".
 #include <stdlib.h>
 namespace f3m_00cddcc0 {
 struct Setting;
@@ -11005,6 +11406,7 @@ void __cdecl FUN_00cddcc0()
 }
 
 // @f3 0x00ccd5e0
+// Start-up code: registers the setting "sEyelidspale".
 #include <stdlib.h>
 namespace f3m_00ccd5e0 {
 struct Setting;
@@ -11029,6 +11431,7 @@ void __cdecl FUN_00ccd5e0()
 }
 
 // @f3 0x00cc0860
+// Start-up code: registers the setting "fMagicResistActorSkillMult".
 #include <stdlib.h>
 namespace f3m_mine {
 struct Setting;
@@ -11053,6 +11456,7 @@ void __cdecl FUN_00cc0860()
 }
 
 // @f3 0x00cce780
+// Start-up code: registers the setting "iHairColor11".
 #include <stdlib.h>
 namespace f3m_00cce780 {
 struct Setting;
@@ -11077,6 +11481,7 @@ void __cdecl FUN_00cce780()
 }
 
 // @f3 0x00cd6fe0
+// Start-up code: registers the setting "sNoProfileSelected".
 #include <stdlib.h>
 namespace f3m_00cd6fe0 {
 struct Setting;
@@ -11101,6 +11506,7 @@ void __cdecl FUN_00cd6fe0()
 }
 
 // @f3 0x00cc4820
+// Start-up code: registers the setting "sReturn".
 #include <stdlib.h>
 namespace f3m_00cc4820 {
 struct Setting;
@@ -11125,6 +11531,7 @@ void __cdecl FUN_00cc4820()
 }
 
 // @f3 0x00cc64a0
+// Start-up code: registers the setting "sHackingLockout2".
 #include <stdlib.h>
 namespace f3m_00cc64a0 {
 struct Setting;
@@ -11149,6 +11556,7 @@ void __cdecl FUN_00cc64a0()
 }
 
 // @f3 0x00ccd7c0
+// Start-up code: registers the setting "sEyebrowsdark".
 #include <stdlib.h>
 namespace f3m_00ccd7c0 {
 struct Setting;
@@ -11173,6 +11581,7 @@ void __cdecl FUN_00ccd7c0()
 }
 
 // @f3 0x00ccfb60
+// Start-up code: registers the setting "sRSMShapeOption36".
 #include <stdlib.h>
 namespace f3m_00ccfb60 {
 struct Setting;
@@ -11197,6 +11606,7 @@ void __cdecl FUN_00ccfb60()
 }
 
 // @f3 0x00cc4640
+// Start-up code: registers the setting "sMedium".
 #include <stdlib.h>
 namespace f3m_00cc4640 {
 struct Setting;
@@ -11221,6 +11631,7 @@ void __cdecl FUN_00cc4640()
 }
 
 // @f3 0x00cc8de0
+// Start-up code: registers the setting "sInventoryValue".
 #include <stdlib.h>
 namespace my_cc8de0 {
 struct GSetting;
@@ -11245,6 +11656,7 @@ void __cdecl FUN_00cc8de0()
 }
 
 // @f3 0x00cd2e00
+// Start-up code: registers the setting "sConfirmQuit".
 #include <stdlib.h>
 namespace f3m_00cd2e00 {
 struct Setting;
@@ -11269,6 +11681,7 @@ void __cdecl FUN_00cd2e00()
 }
 
 // @f3 0x00cd3b20
+// Start-up code: registers the setting "sStatsXP".
 #include <stdlib.h>
 namespace f3m_00cd3b20 {
 struct Setting;
@@ -11293,6 +11706,7 @@ void __cdecl FUN_00cd3b20()
 }
 
 // @f3 0x00ccb300
+// Start-up code: registers the setting "sRaceDescription".
 #include <stdlib.h>
 namespace f3m_00ccb300 {
 struct Setting;
@@ -11317,6 +11731,7 @@ void __cdecl FUN_00ccb300()
 }
 
 // @f3 0x00cd5b00
+// Start-up code: registers the setting "sPick".
 #include <stdlib.h>
 namespace f3m_00cd5b00 {
 struct Setting;
@@ -11341,6 +11756,7 @@ void __cdecl FUN_00cd5b00()
 }
 
 // @f3 0x00cc4d00
+// Start-up code: registers the setting "sQuestUpdatedText".
 #include <stdlib.h>
 namespace f3m_00cc4d00 {
 struct Setting;
@@ -11365,6 +11781,7 @@ void __cdecl FUN_00cc4d00()
 }
 
 // @f3 0x00cd4420
+// Start-up code: registers the setting "sStatsRadResist".
 #include <stdlib.h>
 namespace n4420 {
 struct Setting;
@@ -11390,6 +11807,7 @@ void __cdecl FUN_00cd4420()
 }
 
 // @f3 0x00cd1ea0
+// Start-up code: registers the setting "sVideoChange".
 #include <stdlib.h>
 namespace f3m_00cd1ea0 {
 struct Setting;
@@ -11414,6 +11832,7 @@ void __cdecl FUN_00cd1ea0()
 }
 
 // @f3 0x00cd4480
+// Start-up code: registers the setting "sStatsXPMax".
 #include <stdlib.h>
 namespace f3m_00cd4480 {
 struct Setting2;
@@ -11438,6 +11857,7 @@ void __cdecl FUN_00cd4480()
 }
 
 // @f3 0x00cc1a60
+// Start-up code: registers the setting "fMagicSunDamagePainTimer".
 #include <stdlib.h>
 namespace f3m_00cc1a60 {
 struct Setting;
@@ -11462,6 +11882,7 @@ void __cdecl FUN_00cc1a60()
 }
 
 // @f3 0x00cd4240
+// Start-up code: registers the setting "sAlignVeryGood".
 #include <stdlib.h>
 #include <new>
 namespace f3m_00cd4240 {
@@ -11487,6 +11908,7 @@ void __cdecl FUN_00cd4240()
 }
 
 // @f3 0x00ccc860
+// Start-up code: registers the setting "sMouthhigh".
 #include <stdlib.h>
 namespace f3m_00ccc860 {
 struct Setting;
@@ -11511,6 +11933,7 @@ void __cdecl FUN_00ccc860()
 }
 
 // @f3 0x00cd8f60
+// Start-up code: registers the setting "sMagicEffectResisted".
 #include <stdlib.h>
 extern RegistrySetting DAT_00f655dc;
 namespace f3m_00cd8f60 {
@@ -11524,6 +11947,7 @@ void __cdecl FUN_00cd8f60()
 }   // namespace f3m_00cd8f60
 
 // @f3 0x00cc5ea0
+// Start-up code: registers the setting "sHackingIntro06".
 #include <stdlib.h>
 namespace f3m_00cc5ea0 {
 struct Setting;
@@ -11548,6 +11972,7 @@ void __cdecl FUN_00cc5ea0()
 }
 
 // @f3 0x00cd2980
+// Start-up code: registers the setting "sXSensitivity".
 #include <stdlib.h>
 extern RegistrySetting DAT_00f64970;
 namespace f3m_00cd2980 {
@@ -11561,6 +11986,7 @@ void __cdecl FUN_00cd2980()
 }   // namespace f3m_00cd2980
 
 // @f3 0x00cd9020
+// Start-up code: registers the setting "sRewardXPIcon".
 #include <stdlib.h>
 namespace f3m_00cd9020 {
 struct Setting;
@@ -11585,6 +12011,7 @@ void __cdecl FUN_00cd9020()
 }
 
 // @f3 0x00ccfd40
+// Start-up code: registers the setting "sRSMShapeOption41".
 #include <stdlib.h>
 namespace f3m_00ccfd40 {
 struct Setting;
@@ -11609,6 +12036,7 @@ void __cdecl FUN_00ccfd40()
 }
 
 // @f3 0x00cc4c40
+// Start-up code: registers the setting "sQuestAddedText".
 namespace f3m_b1156 {
 #include <stdlib.h>
 struct Setting;
@@ -11633,6 +12061,7 @@ void __cdecl FUN_00cc4c40()
 }
 
 // @f3 0x00ccf740
+// Start-up code: registers the setting "sRSMShapeOption16".
 #include <stdlib.h>
 namespace f3m_00ccf740 {
 struct Setting;
@@ -11657,6 +12086,7 @@ void __cdecl FUN_00ccf740()
 }
 
 // @f3 0x00cccfe0
+// Start-up code: registers the setting "sNoseshort".
 #include <stdlib.h>
 namespace f3m_00cccfe0 {
 struct Setting;
@@ -11681,6 +12111,7 @@ void __cdecl FUN_00cccfe0()
 }
 
 // @f3 0x00cca6a0
+// Start-up code: registers the setting "fWorldQuestMarkerMinSize".
 #include <stdlib.h>
 namespace f3m_00cca6a0 {
 struct Setting;
@@ -11705,6 +12136,7 @@ void __cdecl FUN_00cca6a0()
 }
 
 // @f3 0x00cce960
+// Start-up code: registers the setting "sRSMCustom".
 #include <stdlib.h>
 namespace f3m_00cce960 {
 struct Setting;
@@ -11729,6 +12161,7 @@ void __cdecl FUN_00cce960()
 }
 
 // @f3 0x00cc13a0
+// Start-up code: registers the setting "fFatigueCastBase".
 #include <stdlib.h>
 namespace f3m_00cc13a0 {
 struct Setting;
@@ -11753,6 +12186,7 @@ void __cdecl FUN_00cc13a0()
 }
 
 // @f3 0x00cd23e0
+// Start-up code: registers the setting "sDialogSubtitles".
 #include <stdlib.h>
 namespace f3m_00cd23e0 {
 struct Setting;
@@ -11777,6 +12211,7 @@ void __cdecl FUN_00cd23e0()
 }
 
 // @f3 0x00cd8360
+// Start-up code: registers the setting "sNoEatQuestItem".
 #include <stdlib.h>
 namespace f3m_00cd8360 {
 struct Setting;
@@ -11801,6 +12236,7 @@ void __cdecl FUN_00cd8360()
 }
 
 // @f3 0x00cd1480
+// Start-up code: registers the setting "sNoWaitUnderWater".
 #include <stdlib.h>
 namespace f3m_00cd1480 {
 struct Setting;
@@ -11825,6 +12261,7 @@ void __cdecl FUN_00cd1480()
 }
 
 // @f3 0x00cc3080
+// Start-up code: registers the setting "iShockSubSegments".
 #include <stdlib.h>
 namespace f3m_x {
 struct Setting;
@@ -11849,6 +12286,7 @@ void __cdecl FUN_00cc3080()
 }
 
 // @f3 0x00cc93e0
+// Start-up code: registers the setting "sKeyring".
 #include <stdlib.h>
 namespace f3m_00cc93e0 {
 struct Setting;
@@ -11873,6 +12311,7 @@ void __cdecl FUN_00cc93e0()
 }
 
 // @f3 0x00cc1ee0
+// Start-up code: registers the setting "fMagicTelekinesisMoveBase".
 #include <stdlib.h>
 extern RegistrySetting DAT_00f62804;
 namespace f3m_00cc1ee0 {
@@ -11886,6 +12325,7 @@ void __cdecl FUN_00cc1ee0()
 }   // namespace f3m_00cc1ee0
 
 // @f3 0x00cd6740
+// Start-up code: registers the setting "sLoadWhilePlaying".
 #include <stdlib.h>
 
 namespace f3m_00cd6740 {
@@ -11925,6 +12365,7 @@ void __cdecl FUN_00cd6740()
 }
 
 // @f3 0x00cc7040
+// Start-up code: registers the setting "fDialogZoomOutSeconds".
 #include <stdlib.h>
 
 namespace f3m_00cc7040 {
@@ -11964,6 +12405,7 @@ void __cdecl FUN_00cc7040()
 }
 
 // @f3 0x00cd1e40
+// Start-up code: registers the setting "sDownloads".
 #include <stdlib.h>
 
 namespace f3m_00cd1e40 {
@@ -12023,6 +12465,7 @@ void FUN_00cd5c80()
 }   // namespace f3m_00cd5c80
 
 // @f3 0x00cc0980
+// Start-up code: registers the setting "fMagicDefaultTouchDistance".
 #include <stdlib.h>
 
 namespace f3m_00cc0980 {
@@ -12062,6 +12505,7 @@ void __cdecl FUN_00cc0980()
 }
 
 // @f3 0x00cde8b0
+// Start-up code: registers the setting "fTrackJustAcquiredDuration".
 #include <stdlib.h>
 
 namespace f3m_00cde8b0 {
@@ -12101,6 +12545,7 @@ void __cdecl FUN_00cde8b0()
 }
 
 // @f3 0x00cd0d00
+// Start-up code: registers the setting "sRepairSkill".
 #include <stdlib.h>
 
 namespace f3m_00cd0d00 {
@@ -12140,6 +12585,7 @@ void __cdecl FUN_00cd0d00()
 }
 
 // @f3 0x00cd19c0
+// Start-up code: registers the setting "sSave".
 #include <stdlib.h>
 
 namespace f3m_00cd19c0 {
@@ -12179,6 +12625,7 @@ void __cdecl FUN_00cd19c0()
 }
 
 // @f3 0x00cc3560
+// Start-up code: registers the setting "fAbsorbSegmentVariance".
 #include <stdlib.h>
 
 namespace f3m_00cc3560 {
@@ -12218,6 +12665,7 @@ void __cdecl FUN_00cc3560()
 }
 
 // @f3 0x00ccc680
+// Start-up code: registers the setting "sJawwide".
 #include <stdlib.h>
 
 namespace f3m_00ccc680 {
@@ -12257,6 +12705,7 @@ void __cdecl FUN_00ccc680()
 }
 
 // @f3 0x00cc9b00
+// Start-up code: registers the setting "sMoveMarker".
 #include <stdlib.h>
 
 namespace f3m_00cc9b00 {
@@ -12296,6 +12745,7 @@ void __cdecl FUN_00cc9b00()
 }
 
 // @f3 0x00ccfce0
+// Start-up code: registers the setting "sRSMShapeOption40".
 #include <stdlib.h>
 
 namespace f3m_00ccfce0 {
@@ -12335,6 +12785,7 @@ void __cdecl FUN_00ccfce0()
 }
 
 // @f3 0x00cd92c0
+// Start-up code: registers the setting "sPCMenuHintS".
 #include <stdlib.h>
 
 namespace f3m_00cd92c0 {
@@ -12374,6 +12825,7 @@ void __cdecl FUN_00cd92c0()
 }
 
 // @f3 0x00cd07c0
+// Start-up code: registers the setting "sRSMToneOption17".
 #include <stdlib.h>
 
 namespace f3m_00cd07c0 {
@@ -12413,6 +12865,7 @@ void __cdecl FUN_00cd07c0()
 }
 
 // @f3 0x00cc1b20
+// Start-up code: registers the setting "fSpellmakingGoldMult".
 #include <stdlib.h>
 
 namespace f3m_00cc1b20 {
@@ -12452,6 +12905,7 @@ void __cdecl FUN_00cc1b20()
 }
 
 // @f3 0x00cce240
+// Start-up code: registers the setting "sHairColor13".
 #include <stdlib.h>
 
 namespace f3m_00cce240 {
@@ -12491,6 +12945,7 @@ void __cdecl FUN_00cce240()
 }
 
 // @f3 0x00ccd100
+// Start-up code: registers the setting "sSkinshade".
 #include <stdlib.h>
 
 namespace f3m_00ccd100 {
@@ -12530,6 +12985,7 @@ void __cdecl FUN_00ccd100()
 }
 
 // @f3 0x00cd5080
+// Start-up code: registers the setting "sCantEquipPowerArmor".
 #include <stdlib.h>
 
 namespace f3m_00cd5080 {
@@ -12569,6 +13025,7 @@ void __cdecl FUN_00cd5080()
 }
 
 // @f3 0x00ccac40
+// Start-up code: registers the setting "sPlayer".
 #include <stdlib.h>
 
 namespace f3m_00ccac40 {
@@ -12608,6 +13065,7 @@ void __cdecl FUN_00ccac40()
 }
 
 // @f3 0x00cc86c0
+// Start-up code: registers the setting "iHUDCompassIconBlinkThresholdDist".
 #include <stdlib.h>
 
 namespace f3m_00cc86c0 {
@@ -12647,6 +13105,7 @@ void __cdecl FUN_00cc86c0()
 }
 
 // @f3 0x00cc5480
+// Start-up code: registers the setting "iCapsLimit".
 #include <stdlib.h>
 
 namespace f3m_00cc5480 {
@@ -12686,6 +13145,7 @@ void __cdecl FUN_00cc5480()
 }
 
 // @f3 0x00cc61a0
+// Start-up code: registers the setting "sHackingHeader".
 #include <stdlib.h>
 
 namespace f3m_00cc61a0 {
@@ -12725,6 +13185,7 @@ void __cdecl FUN_00cc61a0()
 }
 
 // @f3 0x00ccfaa0
+// Start-up code: registers the setting "sRSMShapeOption33".
 #include <stdlib.h>
 
 namespace f3m_00ccfaa0 {
@@ -12764,6 +13225,7 @@ void __cdecl FUN_00ccfaa0()
 }
 
 // @f3 0x00cc8420
+// Start-up code: registers the setting "sSneakDetected".
 #include <stdlib.h>
 
 namespace f3m_00cc8420 {
@@ -12803,6 +13265,7 @@ void __cdecl FUN_00cc8420()
 }
 
 // @f3 0x00cd6b60
+// Start-up code: registers the setting "sSaveSuccessful".
 #include <stdlib.h>
 
 namespace f3m_00cd6b60 {
@@ -12842,6 +13305,7 @@ void __cdecl FUN_00cd6b60()
 }
 
 // @f3 0x00ccb360
+// Start-up code: registers the setting "sStyle".
 #include <stdlib.h>
 
 namespace f3m_00ccb360 {
@@ -12881,6 +13345,7 @@ void __cdecl FUN_00ccb360()
 }
 
 // @f3 0x00cc7640
+// Start-up code: registers the setting "fNoticeTextTimePerCharacter".
 #include <stdlib.h>
 
 namespace f3m_00cc7640 {
@@ -12920,6 +13385,7 @@ void __cdecl FUN_00cc7640()
 }
 
 // @f3 0x00cc29c0
+// Start-up code: registers the setting "fMagicTrackingMultBolt".
 #include <stdlib.h>
 
 namespace f3m_00cc29c0 {
@@ -12959,6 +13425,7 @@ void __cdecl FUN_00cc29c0()
 }
 
 // @f3 0x00cc4940
+// Start-up code: registers the setting "sPlural".
 #include <stdlib.h>
 
 namespace f3m_00cc4940 {
@@ -12998,6 +13465,7 @@ void __cdecl FUN_00cc4940()
 }
 
 // @f3 0x00cd3e80
+// Start-up code: registers the setting "sStatsCrippled".
 #include <stdlib.h>
 
 namespace f3m_00cd3e80 {
@@ -13037,6 +13505,7 @@ void __cdecl FUN_00cd3e80()
 }
 
 // @f3 0x00ccae80
+// Start-up code: registers the setting "sNoRace".
 #include <stdlib.h>
 
 namespace f3m_00ccae80 {
@@ -13076,6 +13545,7 @@ void __cdecl FUN_00ccae80()
 }
 
 // @f3 0x00cd81e0
+// Start-up code: registers the setting "sInvalidPickpocket".
 #include <stdlib.h>
 
 namespace f3m_00cd81e0 {
@@ -13115,6 +13585,7 @@ void __cdecl FUN_00cd81e0()
 }
 
 // @f3 0x00cc19a0
+// Start-up code: registers the setting "fMagicSunDamageScreenGlowRateUp".
 #include <stdlib.h>
 
 namespace f3m_00cc19a0 {
@@ -13154,6 +13625,7 @@ void __cdecl FUN_00cc19a0()
 }
 
 // @f3 0x00cd6800
+// Start-up code: registers the setting "sQuickSaving".
 #include <stdlib.h>
 
 namespace f3m_00cd6800 {
@@ -13193,6 +13665,7 @@ void __cdecl FUN_00cd6800()
 }
 
 // @f3 0x00cd1f60
+// Start-up code: registers the setting "sCantChangeResolution".
 #include <stdlib.h>
 
 namespace f3m_00cd1f60 {
@@ -13232,6 +13705,7 @@ void __cdecl FUN_00cd1f60()
 }
 
 // @f3 0x00cc0bc0
+// Start-up code: registers the setting "fMagicExplosionPowerMax".
 #include <stdlib.h>
 
 namespace f3m_00cc0bc0 {
@@ -13271,6 +13745,7 @@ void __cdecl FUN_00cc0bc0()
 }
 
 // @f3 0x00ccd400
+// Start-up code: registers the setting "sBeardgoatee".
 #include <stdlib.h>
 
 namespace f3m_00ccd400 {
@@ -13310,6 +13785,7 @@ void __cdecl FUN_00ccd400()
 }
 
 // @f3 0x00ccfb00
+// Start-up code: registers the setting "sRSMShapeOption35".
 #include <stdlib.h>
 
 namespace f3m_00ccfb00 {
@@ -13349,6 +13825,7 @@ void __cdecl FUN_00ccfb00()
 }
 
 // @f3 0x00cd4f60
+// Start-up code: registers the setting "sAnimationCanNotEquipWeapon".
 #include <stdlib.h>
 
 namespace f3m_00cd4f60 {
@@ -13388,6 +13865,7 @@ void __cdecl FUN_00cd4f60()
 }
 
 // @f3 0x00cc8360
+// Start-up code: registers the setting "fSneakNoticeMin".
 #include <stdlib.h>
 
 namespace f3m_00cc8360 {
@@ -13427,6 +13905,7 @@ void __cdecl FUN_00cc8360()
 }
 
 // @f3 0x00cc7220
+// Start-up code: registers the setting "sSpeechChallengeFailure".
 #include <stdlib.h>
 
 namespace f3m_00cc7220 {
@@ -13466,6 +13945,7 @@ void __cdecl FUN_00cc7220()
 }
 
 // @f3 0x00ccf9e0
+// Start-up code: registers the setting "sRSMShapeOption30".
 #include <stdlib.h>
 
 namespace f3m_00ccf9e0 {
@@ -13505,6 +13985,7 @@ void __cdecl FUN_00ccf9e0()
 }
 
 // @f3 0x00cc4ac0
+// Start-up code: registers the setting "sRemoveItemfromInventory".
 #include <stdlib.h>
 
 namespace f3m_00cc4ac0 {
@@ -13544,6 +14025,7 @@ void __cdecl FUN_00cc4ac0()
 }
 
 // @f3 0x00cc7c40
+// Start-up code: registers the setting "sKarmaMajorGainedImage".
 #include <stdlib.h>
 
 namespace f3m_00cc7c40 {
@@ -13583,6 +14065,7 @@ void __cdecl FUN_00cc7c40()
 }
 
 // @f3 0x00cc3020
+// Start-up code: registers the setting "fShockSegmentVariance".
 #include <stdlib.h>
 
 namespace f3m_00cc3020 {
@@ -13622,6 +14105,7 @@ void __cdecl FUN_00cc3020()
 }
 
 // @f3 0x00cd2e60
+// Start-up code: registers the setting "sConfirmNew".
 #include <stdlib.h>
 
 namespace f3m_00cd2e60 {
@@ -13661,6 +14145,7 @@ void __cdecl FUN_00cd2e60()
 }
 
 // @f3 0x00ccede0
+// Start-up code: registers the setting "sRSMRedAbbrev".
 #include <stdlib.h>
 
 namespace f3m_00ccede0 {
@@ -13699,6 +14184,7 @@ void __cdecl FUN_00ccede0()
 }
 
 // @f3 0x00cdea90
+// Start-up code: registers the setting "fEyeHeadingMinOffsetEmotionHappy".
 #include <stdlib.h>
 
 namespace f3m_00cdea90 {
@@ -13737,6 +14223,7 @@ void __cdecl FUN_00cdea90()
 }
 
 // @f3 0x00cd1060
+// Start-up code: registers the setting "sNoRepairHostileActorsNear".
 #include <stdlib.h>
 
 namespace f3m_00cd1060 {
@@ -13775,6 +14262,7 @@ void __cdecl FUN_00cd1060()
 }
 
 // @f3 0x00ccec00
+// Start-up code: registers the setting "sRSMHairColor".
 #include <stdlib.h>
 
 namespace f3m_00ccec00 {
@@ -13813,6 +14301,7 @@ void __cdecl FUN_00ccec00()
 }
 
 // @f3 0x00cc2cc0
+// Start-up code: registers the setting "fShockCastVOffset".
 #include <stdlib.h>
 
 namespace f3m_00cc2cc0 {
@@ -13851,6 +14340,7 @@ void __cdecl FUN_00cc2cc0()
 }
 
 // @f3 0x00cc0090
+// Start-up code: registers the setting "fSpeechChallengeFailureMultiplier".
 #include <stdlib.h>
 
 namespace f3m_00cc0090 {
@@ -13889,6 +14379,7 @@ void __cdecl FUN_00cc0090()
 }
 
 // @f3 0x00cc8ba0
+// Start-up code: registers the setting "sInventoryWeight".
 #include <stdlib.h>
 
 namespace f3m_00cc8ba0 {
@@ -13927,6 +14418,7 @@ void __cdecl FUN_00cc8ba0()
 }
 
 // @f3 0x00cc8300
+// Start-up code: registers the setting "iQuestReminderPipboyDisabledTime".
 #include <stdlib.h>
 
 namespace f3m_00cc8300 {
@@ -13965,6 +14457,7 @@ void __cdecl FUN_00cc8300()
 }
 
 // @f3 0x00cd2200
+// Start-up code: registers the setting "sDifficulty".
 #include <stdlib.h>
 
 namespace f3m_00cd2200 {
@@ -14003,6 +14496,7 @@ void __cdecl FUN_00cd2200()
 }
 
 // @f3 0x00cccc20
+// Start-up code: registers the setting "sNosedown".
 #include <stdlib.h>
 
 namespace f3m_00cccc20 {
@@ -14041,6 +14535,7 @@ void __cdecl FUN_00cccc20()
 }
 
 // @f3 0x00cc99e0
+// Start-up code: registers the setting "sTravelQuestion".
 #include <stdlib.h>
 
 namespace f3m_00cc99e0 {
@@ -14079,6 +14574,7 @@ void __cdecl FUN_00cc99e0()
 }
 
 // @f3 0x00cc17c0
+// Start-up code: registers the setting "fMagicSunDamageBaseDamage".
 #include <stdlib.h>
 
 namespace f3m_00cc17c0 {
@@ -14117,6 +14613,7 @@ void __cdecl FUN_00cc17c0()
 }
 
 // @f3 0x00ccd0a0
+// Start-up code: registers the setting "sSkinflushed".
 #include <stdlib.h>
 
 namespace f3m_00ccd0a0
@@ -14153,6 +14650,7 @@ void __cdecl FUN_00ccd0a0()
 }
 
 // @f3 0x00cd0fa0
+// Start-up code: registers the setting "sCantRepairPastMax".
 #include <stdlib.h>
 
 namespace f3m_00cd0fa0 {
@@ -14191,6 +14689,7 @@ void __cdecl FUN_00cd0fa0()
 }
 
 // @f3 0x00cd1fc0
+// Start-up code: registers the setting "sDownloadsAvailable".
 #include <stdlib.h>
 
 namespace f3m_00cd1fc0 {
@@ -14229,6 +14728,7 @@ void __cdecl FUN_00cd1fc0()
 }
 
 // @f3 0x00cd1720
+// Start-up code: registers the setting "sNoSleepCombat".
 #include <stdlib.h>
 
 namespace f3m_00cd1720 {
@@ -14267,6 +14767,7 @@ void __cdecl FUN_00cd1720()
 }
 
 // @f3 0x00ccd880
+// Start-up code: registers the setting "sEyebrowsthick".
 #include <stdlib.h>
 
 namespace f3m_00ccd880 {
@@ -14305,6 +14806,7 @@ void __cdecl FUN_00ccd880()
 }
 
 // @f3 0x00cce360
+// Start-up code: registers the setting "iHairColor00".
 #include <stdlib.h>
 
 namespace f3m_00cce360 {
@@ -14343,6 +14845,7 @@ void __cdecl FUN_00cce360()
 }
 
 // @f3 0x00cc45e0
+// Start-up code: registers the setting "sSmall".
 #include <stdlib.h>
 
 namespace f3m_00cc45e0 {
@@ -14381,6 +14884,7 @@ void __cdecl FUN_00cc45e0()
 }
 
 // @f3 0x00cd52c0
+// Start-up code: registers the setting "sHeavyArmorSink".
 #include <stdlib.h>
 
 namespace f3m_00cd52c0 {
@@ -14419,6 +14923,7 @@ void __cdecl FUN_00cd52c0()
 }
 
 // @f3 0x00cd4660
+// Start-up code: registers the setting "sSurgery".
 #include <stdlib.h>
 
 namespace f3m_00cd4660 {
@@ -14457,6 +14962,7 @@ void __cdecl FUN_00cd4660()
 }
 
 // @f3 0x00cd50e0
+// Start-up code: registers the setting "sAnimationCanNotUnequip".
 #include <stdlib.h>
 
 namespace f3m_00cd50e0 {
@@ -14495,6 +15001,7 @@ void __cdecl FUN_00cd50e0()
 }
 
 // @f3 0x00cc9380
+// Start-up code: registers the setting "sInventoryHotKey".
 #include <stdlib.h>
 
 namespace f3m_00cc9380 {
@@ -14533,6 +15040,7 @@ void __cdecl FUN_00cc9380()
 }
 
 // @f3 0x00cc92c0
+// Start-up code: registers the setting "sInventoryUse".
 #include <stdlib.h>
 
 namespace f3m_00cc92c0 {
@@ -14571,6 +15079,7 @@ void __cdecl FUN_00cc92c0()
 }
 
 // @f3 0x00cd7f40
+// Start-up code: registers the setting "sNoTalkUnConscious".
 #include <stdlib.h>
 
 namespace f3m_00cd7f40 {
@@ -14609,6 +15118,7 @@ void __cdecl FUN_00cd7f40()
 }
 
 // @f3 0x00cd6920
+// Start-up code: registers the setting "sCantQuickLoad".
 #include <stdlib.h>
 
 namespace f3m_00cd6920 {
@@ -14647,6 +15157,7 @@ void __cdecl FUN_00cd6920()
 }
 
 // @f3 0x00ccdca0
+// Start-up code: registers the setting "sNoseTex".
 #include <stdlib.h>
 
 namespace f3m_00ccdca0 {
@@ -14685,6 +15196,7 @@ void __cdecl FUN_00ccdca0()
 }
 
 // @f3 0x00cc98c0
+// Start-up code: registers the setting "sData".
 #include <stdlib.h>
 
 namespace f3m_00cc98c0 {
@@ -14723,6 +15235,7 @@ void __cdecl FUN_00cc98c0()
 }
 
 // @f3 0x00cd8840
+// Start-up code: registers the setting "sFastTravelNoTravelHealthDamage".
 #include <stdlib.h>
 
 namespace f3m_00cd8840 {
@@ -14761,6 +15274,7 @@ void __cdecl FUN_00cd8840()
 }
 
 // @f3 0x00cdda80
+// Start-up code: registers the setting "sRightArmDamagedMessage".
 #include <stdlib.h>
 
 namespace f3m_00cdda80 {
@@ -14799,6 +15313,7 @@ void __cdecl FUN_00cdda80()
 }
 
 // @f3 0x00cde430
+// Start-up code: registers the setting "fBlinkDelayMin".
 #include <stdlib.h>
 
 namespace f3m_00cde430 {
@@ -14837,6 +15352,7 @@ void __cdecl FUN_00cde430()
 }
 
 // @f3 0x00cc7280
+// Start-up code: registers the setting "sHotKeyString".
 #include <stdlib.h>
 
 namespace f3m_00cc7280 {
@@ -14875,6 +15391,7 @@ void __cdecl FUN_00cc7280()
 }
 
 // @f3 0x00cd40c0
+// Start-up code: registers the setting "sStatsNoEffects".
 #include <stdlib.h>
 
 namespace f3m_00cd40c0 {
@@ -14935,6 +15452,7 @@ void FUN_00cd5c40()
 }   // namespace f3m_00cd5c40
 
 // @f3 0x00cc6f20
+// Start-up code: registers the setting "sPickpocketFail".
 #include <stdlib.h>
 
 namespace f3m_00cc6f20 {
@@ -14973,6 +15491,7 @@ void __cdecl FUN_00cc6f20()
 }
 
 // @f3 0x00cc7580
+// Start-up code: registers the setting "fMaxRadiationLevel".
 #include <stdlib.h>
 
 namespace f3m_00cc7580 {
@@ -15011,6 +15530,7 @@ void __cdecl FUN_00cc7580()
 }
 
 // @f3 0x00cd3e20
+// Start-up code: registers the setting "sStatsEffects".
 #include <stdlib.h>
 
 namespace f3m_00cd3e20 {
@@ -15049,6 +15569,7 @@ void __cdecl FUN_00cd3e20()
 }
 
 // @f3 0x00cd6620
+// Start-up code: registers the setting "sSaveOverSaveGame".
 #include <stdlib.h>
 
 namespace f3m_00cd6620 {
@@ -15087,6 +15608,7 @@ void __cdecl FUN_00cd6620()
 }
 
 // @f3 0x00cd32e0
+// Start-up code: registers the setting "sDevice".
 #include <stdlib.h>
 
 namespace f3m_00cd32e0 {
@@ -15125,6 +15647,7 @@ void __cdecl FUN_00cd32e0()
 }
 
 // @f3 0x00cd11e0
+// Start-up code: registers the setting "sHowManyWait".
 #include <stdlib.h>
 
 namespace f3m_00cd11e0 {
@@ -15163,6 +15686,7 @@ void __cdecl FUN_00cd11e0()
 }
 
 // @f3 0x00cc83c0
+// Start-up code: registers the setting "sSneakHidden".
 #include <stdlib.h>
 
 namespace f3m_00cc83c0 {
@@ -15201,6 +15725,7 @@ void __cdecl FUN_00cc83c0()
 }
 
 // @f3 0x00cc9a40
+// Start-up code: registers the setting "sSetMarkerQuestion".
 #include <stdlib.h>
 
 namespace f3m_00cc9a40 {
@@ -15239,6 +15764,7 @@ void __cdecl FUN_00cc9a40()
 }
 
 // @f3 0x00cce7e0
+// Start-up code: registers the setting "iHairColor12".
 #include <stdlib.h>
 
 namespace f3m_00cce7e0 {
@@ -15277,6 +15803,7 @@ void __cdecl FUN_00cce7e0()
 }
 
 // @f3 0x00cde250
+// Start-up code: registers the setting "fExpressionChangePerSec".
 #include <stdlib.h>
 
 namespace f3m_00cde250 {
@@ -15315,6 +15842,7 @@ void __cdecl FUN_00cde250()
 }
 
 // @f3 0x00cd0a60
+// Start-up code: registers the setting "sRSMToneOption24".
 #include <stdlib.h>
 
 namespace f3m_00cd0a60 {
@@ -15353,6 +15881,7 @@ void __cdecl FUN_00cd0a60()
 }
 
 // @f3 0x00cc8780
+// Start-up code: registers the setting "iHUDCompassIconBlinkFastestBlinkTime".
 #include <stdlib.h>
 
 namespace f3m_00cc8780 {
@@ -15391,6 +15920,7 @@ void __cdecl FUN_00cc8780()
 }
 
 // @f3 0x00ccb120
+// Start-up code: registers the setting "sHair".
 #include <stdlib.h>
 
 namespace f3m_00ccb120 {
@@ -15429,6 +15959,7 @@ void __cdecl FUN_00ccb120()
 }
 
 // @f3 0x00cc5f00
+// Start-up code: registers the setting "sHackingIntro07".
 #include <stdlib.h>
 
 namespace f3m_00cc5f00 {
@@ -15467,6 +15998,7 @@ void __cdecl FUN_00cc5f00()
 }
 
 // @f3 0x00cde610
+// Start-up code: registers the setting "fTrackMaxZ".
 #include <stdlib.h>
 
 namespace f3m_00cde610 {
@@ -15505,6 +16037,7 @@ void __cdecl FUN_00cde610()
 }
 
 // @f3 0x00cca580
+// Start-up code: registers the setting "fWorldMapMaxZoom".
 #include <stdlib.h>
 
 namespace f3m_00cca580 {
@@ -15543,6 +16076,7 @@ void __cdecl FUN_00cca580()
 }
 
 // @f3 0x00cce180
+// Start-up code: registers the setting "sHairColor11".
 #include <stdlib.h>
 
 namespace f3m_00cce180 {
@@ -15581,6 +16115,7 @@ void __cdecl FUN_00cce180()
 }
 
 // @f3 0x00cd1d20
+// Start-up code: registers the setting "sControls".
 #include <stdlib.h>
 
 namespace f3m_00cd1d20 {
@@ -15619,6 +16154,7 @@ void __cdecl FUN_00cd1d20()
 }
 
 // @f3 0x00cc3f20
+// Start-up code: registers the setting "sSexFemale".
 #include <stdlib.h>
 
 namespace f3m_00cc3f20 {
@@ -15657,6 +16193,7 @@ void __cdecl FUN_00cc3f20()
 }
 
 // @f3 0x00cd7280
+// Start-up code: registers the setting "sDelete".
 #include <stdlib.h>
 
 namespace f3m_00cd7280 {
@@ -15695,6 +16232,7 @@ void __cdecl FUN_00cd7280()
 }
 
 // @f3 0x00cd7dc0
+// Start-up code: registers the setting "sIngredientFail".
 #include <stdlib.h>
 
 namespace f3m_00cd7dc0 {
@@ -15733,6 +16271,7 @@ void __cdecl FUN_00cd7dc0()
 }
 
 // @f3 0x00cc2ba0
+// Start-up code: registers the setting "fShockBoltSmallWidth".
 #include <stdlib.h>
 
 namespace f3m_00cc2ba0 {
@@ -15771,6 +16310,7 @@ void __cdecl FUN_00cc2ba0()
 }
 
 // @f3 0x00cd8ea0
+// Start-up code: registers the setting "sRadiationSick".
 #include <stdlib.h>
 
 namespace f3m_00cd8ea0 {
@@ -15809,6 +16349,7 @@ void __cdecl FUN_00cd8ea0()
 }
 
 // @f3 0x00cd0700
+// Start-up code: registers the setting "sRSMToneOption15".
 #include <stdlib.h>
 
 namespace f3m_00cd0700 {
@@ -15847,6 +16388,7 @@ void __cdecl FUN_00cd0700()
 }
 
 // @f3 0x00ccffe0
+// Start-up code: registers the setting "sRSMShapeOption50".
 #include <stdlib.h>
 
 namespace f3m_00ccffe0 {
@@ -15885,6 +16427,7 @@ void __cdecl FUN_00ccffe0()
 }
 
 // @f3 0x00cc4a00
+// Start-up code: registers the setting "sAddItemtoInventory".
 #include <stdlib.h>
 
 namespace f3m_00cc4a00 {
@@ -15923,6 +16466,7 @@ void __cdecl FUN_00cc4a00()
 }
 
 // @f3 0x00cd79a0
+// Start-up code: registers the setting "sDurationText".
 #include <stdlib.h>
 
 namespace f3m_00cd79a0 {
@@ -15961,6 +16505,7 @@ void __cdecl FUN_00cd79a0()
 }
 
 // @f3 0x00cc8b40
+// Start-up code: registers the setting "sInventoryCaps".
 #include <stdlib.h>
 
 namespace f3m_00cc8b40 {
@@ -15999,6 +16544,7 @@ void __cdecl FUN_00cc8b40()
 }
 
 // @f3 0x00cd1a80
+// Start-up code: registers the setting "sNew".
 #include <stdlib.h>
 
 namespace f3m_00cd1a80 {
@@ -16037,6 +16583,7 @@ void __cdecl FUN_00cd1a80()
 }
 
 // @f3 0x00cd3be0
+// Start-up code: registers the setting "sStatsSpecial".
 #include <stdlib.h>
 
 namespace f3m_00cd3be0 {
@@ -16075,6 +16622,7 @@ void __cdecl FUN_00cd3be0()
 }
 
 // @f3 0x00cd8180
+// Start-up code: registers the setting "sOpenedContainer".
 #include <stdlib.h>
 
 namespace f3m_00cd8180 {
@@ -16113,6 +16661,7 @@ void __cdecl FUN_00cd8180()
 }
 
 // @f3 0x00cc9200
+// Start-up code: registers the setting "sInventoryUnequip".
 #include <stdlib.h>
 
 namespace f3m_00cc9200 {
@@ -16151,6 +16700,7 @@ void __cdecl FUN_00cc9200()
 }
 
 // @f3 0x00cc4220
+// Start-up code: registers the setting "sYes".
 #include <stdlib.h>
 
 namespace f3m_00cc4220 {
@@ -16189,6 +16739,7 @@ void __cdecl FUN_00cc4220()
 }
 
 // @f3 0x00cc4700
+// Start-up code: registers the setting "sChoose".
 #include <stdlib.h>
 
 namespace f3m_00cc4700 {
@@ -16227,6 +16778,7 @@ void __cdecl FUN_00cc4700()
 }
 
 // @f3 0x00cc72e0
+// Start-up code: registers the setting "fHotKeyShowTimer".
 #include <stdlib.h>
 
 namespace f3m_00cc72e0 {
@@ -16265,6 +16817,7 @@ void __cdecl FUN_00cc72e0()
 }
 
 // @f3 0x00ccbc60
+// Start-up code: registers the setting "sFaceforehead".
 #include <stdlib.h>
 
 namespace f3m_00ccbc60 {
@@ -16303,6 +16856,7 @@ void __cdecl FUN_00ccbc60()
 }
 
 // @f3 0x00cc2840
+// Start-up code: registers the setting "fMagicDiseaseTransferMult".
 #include <stdlib.h>
 
 namespace f3m_00cc2840 {
@@ -16341,6 +16895,7 @@ void __cdecl FUN_00cc2840()
 }
 
 // @f3 0x00cd7820
+// Start-up code: registers the setting "sSneakAttackCriticalStrikeIcon".
 #include <stdlib.h>
 
 namespace f3m_00cd7820 {
@@ -16379,6 +16934,7 @@ void __cdecl FUN_00cd7820()
 }
 
 // @f3 0x00cd4960
+// Start-up code: registers the setting "sVatsSelect".
 #include <stdlib.h>
 
 namespace f3m_00cd4960 {
@@ -16438,6 +16994,7 @@ void __cdecl FUN_00cd5e20()
 }
 
 // @f3 0x00cca760
+// Start-up code: registers the setting "fWorldfPlayerCursorMinSize".
 #include <stdlib.h>
 
 namespace f3m_00cca760 {
@@ -16476,6 +17033,7 @@ void __cdecl FUN_00cca760()
 }
 
 // @f3 0x00cd7d60
+// Start-up code: registers the setting "sMiscConstantEffect".
 #include <stdlib.h>
 
 namespace f3m_00cd7d60 {
@@ -16514,6 +17072,7 @@ void __cdecl FUN_00cd7d60()
 }
 
 // @f3 0x00cc8840
+// Start-up code: registers the setting "iHUDCompassIconBlinkLongestPause".
 #include <stdlib.h>
 
 namespace f3m_00cc8840 {
@@ -16552,6 +17111,7 @@ void __cdecl FUN_00cc8840()
 }
 
 // @f3 0x00cc7340
+// Start-up code: registers the setting "fHotKeyDownTimer".
 #include <stdlib.h>
 
 namespace f3m_00cc7340 {
@@ -16590,6 +17150,7 @@ void __cdecl FUN_00cc7340()
 }
 
 // @f3 0x00cd46c0
+// Start-up code: registers the setting "sCauterize".
 #include <stdlib.h>
 
 namespace f3m_00cd46c0 {
@@ -16628,6 +17189,7 @@ void __cdecl FUN_00cd46c0()
 }
 
 // @f3 0x00cc89c0
+// Start-up code: registers the setting "sDisableHelp".
 #include <stdlib.h>
 
 namespace f3m_00cc89c0 {
@@ -16666,6 +17228,7 @@ void __cdecl FUN_00cc89c0()
 }
 
 // @f3 0x00cd6980
+// Start-up code: registers the setting "sFileNotFound".
 #include <stdlib.h>
 
 namespace f3m_00cd6980 {
@@ -16704,6 +17267,7 @@ void __cdecl FUN_00cd6980()
 }
 
 // @f3 0x00cd7b80
+// Start-up code: registers the setting "sTargetRange".
 #include <stdlib.h>
 
 namespace f3m_00cd7b80 {
@@ -16742,6 +17306,7 @@ void __cdecl FUN_00cd7b80()
 }
 
 // @f3 0x00ccd940
+// Start-up code: registers the setting "sEyebrowslower".
 #include <stdlib.h>
 
 namespace f3m_00ccd940 {
@@ -16780,6 +17345,7 @@ void __cdecl FUN_00ccd940()
 }
 
 // @f3 0x00cc0030
+// Start-up code: registers the setting "fSpeechChallengeFailureBase".
 #include <stdlib.h>
 
 namespace f3m_00cc0030 {
@@ -16818,6 +17384,7 @@ void __cdecl FUN_00cc0030()
 }
 
 // @f3 0x00cc7a60
+// Start-up code: registers the setting "iKarmaChangeThreshold".
 #include <stdlib.h>
 
 namespace f3m_00cc7a60 {
@@ -16856,6 +17423,7 @@ void __cdecl FUN_00cc7a60()
 }
 
 // @f3 0x00cd47e0
+// Start-up code: registers the setting "sVatsAiming".
 #include <stdlib.h>
 
 namespace f3m_00cd47e0 {
@@ -16894,6 +17462,7 @@ void __cdecl FUN_00cd47e0()
 }
 
 // @f3 0x00cc04a0
+// Start-up code: registers the setting "fMagicSpellLevelCostMult".
 #include <stdlib.h>
 
 namespace f3m_00cc04a0 {
@@ -16932,6 +17501,7 @@ void __cdecl FUN_00cc04a0()
 }
 
 // @f3 0x00ccb540
+// Start-up code: registers the setting "sShape".
 #include <stdlib.h>
 
 namespace f3m_00ccb540 {
@@ -16970,6 +17540,7 @@ void __cdecl FUN_00ccb540()
 }
 
 // @f3 0x00cc2960
+// Start-up code: registers the setting "fMagicTrackingMultBall".
 #include <stdlib.h>
 
 namespace f3m_00cc2960 {
@@ -17008,6 +17579,7 @@ void __cdecl FUN_00cc2960()
 }
 
 // @f3 0x00cd5a40
+// Start-up code: registers the setting "sLockBroken".
 #include <stdlib.h>
 
 namespace f3m_00cd5a40 {
@@ -17046,6 +17618,7 @@ void __cdecl FUN_00cd5a40()
 }
 
 // @f3 0x00cde490
+// Start-up code: registers the setting "fBlinkDelayMax".
 #include <stdlib.h>
 
 namespace f3m_00cde490 {
@@ -17084,6 +17657,7 @@ void __cdecl FUN_00cde490()
 }
 
 // @f3 0x00cddc60
+// Start-up code: registers the setting "sLeftArmDamagedIcon".
 #include <stdlib.h>
 
 namespace f3m_00cddc60 {
@@ -17122,6 +17696,7 @@ void __cdecl FUN_00cddc60()
 }
 
 // @f3 0x00cc9980
+// Start-up code: registers the setting "sPlaceMarker".
 #include <stdlib.h>
 
 namespace f3m_00cc9980 {
@@ -17160,6 +17735,7 @@ void __cdecl FUN_00cc9980()
 }
 
 // @f3 0x00cd8d80
+// Start-up code: registers the setting "sContractedDisease".
 extern RegistrySetting DAT_00f655a0;
 namespace f3m_00cd8d80 {
 void __cdecl FUN_00d94370();
@@ -17172,6 +17748,7 @@ void __cdecl FUN_00cd8d80()
 }   // namespace f3m_00cd8d80
 
 // @f3 0x00cc5d20
+// Start-up code: registers the setting "sHackingIntro02".
 #include <stdlib.h>
 
 namespace f3m_00cc5d20 {
@@ -17210,6 +17787,7 @@ void __cdecl FUN_00cc5d20()
 }
 
 // @f3 0x00cc3f80
+// Start-up code: registers the setting "sSexMalePossessive".
 #include <stdlib.h>
 
 namespace f3m_00cc3f80 {
@@ -17248,6 +17826,7 @@ void __cdecl FUN_00cc3f80()
 }
 
 // @f3 0x00cc18e0
+// Start-up code: registers the setting "fMagicSunDamageMinWeather".
 #include <stdlib.h>
 
 namespace f3m_00cc18e0 {
@@ -17286,6 +17865,7 @@ void __cdecl FUN_00cc18e0()
 }
 
 // @f3 0x00cc5120
+// Start-up code: registers the setting "sObjectInUse".
 #include <stdlib.h>
 
 namespace f3m_00cc5120 {
@@ -17324,6 +17904,7 @@ void __cdecl FUN_00cc5120()
 }
 
 // @f3 0x00cd2800
+// Start-up code: registers the setting "sLoadingLOD".
 #include <stdlib.h>
 
 namespace f3m_00cd2800 {
@@ -17362,6 +17943,7 @@ void __cdecl FUN_00cd2800()
 }
 
 // @f3 0x00cd7be0
+// Start-up code: registers the setting "sTouchRange".
 #include <stdlib.h>
 
 namespace f3m_00cd7be0 {
@@ -17400,6 +17982,7 @@ void __cdecl FUN_00cd7be0()
 }
 
 // @f3 0x00cd4ae0
+// Start-up code: registers the setting "fVATSLimbSelectCamPanTime".
 #include <stdlib.h>
 
 namespace f3m_00cd4ae0 {
@@ -17438,6 +18021,7 @@ void __cdecl FUN_00cd4ae0()
 }
 
 // @f3 0x00cd7220
+// Start-up code: registers the setting "sLoadThisGame".
 #include <stdlib.h>
 
 namespace f3m_00cd7220 {
@@ -17476,6 +18060,7 @@ void __cdecl FUN_00cd7220()
 }
 
 // @f3 0x00ccf500
+// Start-up code: registers the setting "sRSMShapeOption10".
 #include <stdlib.h>
 
 namespace f3m_00ccf500 {
@@ -17514,6 +18099,7 @@ void __cdecl FUN_00ccf500()
 }
 
 // @f3 0x00cc6620
+// Start-up code: registers the setting "sHackingToleranceReset1".
 #include <stdlib.h>
 
 namespace f3m_00cc6620 {
@@ -17552,6 +18138,7 @@ void __cdecl FUN_00cc6620()
 }
 
 // @f3 0x00cd8660
+// Start-up code: registers the setting "sNoFastTravelCombat".
 #include <stdlib.h>
 
 namespace f3m_00cd8660 {
@@ -17590,6 +18177,7 @@ void __cdecl FUN_00cd8660()
 }
 
 // @f3 0x00cc95c0
+// Start-up code: registers the setting "sLevelUpSkillCounterPl".
 #include <stdlib.h>
 
 namespace f3m_00cc95c0 {
@@ -17628,6 +18216,7 @@ void __cdecl FUN_00cc95c0()
 }
 
 // @f3 0x00cd27a0
+// Start-up code: registers the setting "sObjectFade".
 #include <stdlib.h>
 
 namespace f3m_00cd27a0 {
@@ -17666,6 +18255,7 @@ void __cdecl FUN_00cd27a0()
 }
 
 // @f3 0x00cd12a0
+// Start-up code: registers the setting "sHours".
 #include <stdlib.h>
 
 namespace f3m_00cd12a0 {
@@ -17704,6 +18294,7 @@ void __cdecl FUN_00cd12a0()
 }
 
 // @f3 0x00cc9c20
+// Start-up code: registers the setting "sMapMarkerNotFound".
 #include <stdlib.h>
 
 namespace f3m_00cc9c20 {
@@ -17742,6 +18333,7 @@ void __cdecl FUN_00cc9c20()
 }
 
 // @f3 0x00cd8fc0
+// Start-up code: registers the setting "sRewardXP".
 #include <stdlib.h>
 
 namespace f3m_00cd8fc0 {
@@ -17780,6 +18372,7 @@ void __cdecl FUN_00cd8fc0()
 }
 
 // @f3 0x00cccec0
+// Start-up code: registers the setting "sNosesellionshallow".
 #include <stdlib.h>
 
 namespace f3m_00cccec0 {
@@ -17818,6 +18411,7 @@ void __cdecl FUN_00cccec0()
 }
 
 // @f3 0x00cd69e0
+// Start-up code: registers the setting "sAutoSaving".
 #include <stdlib.h>
 
 namespace f3m_00cd69e0 {
@@ -17856,6 +18450,7 @@ void __cdecl FUN_00cd69e0()
 }
 
 // @f3 0x00cc5ba0
+// Start-up code: registers the setting "iComputersDisplayRateNotes".
 #include <stdlib.h>
 
 namespace f3m_00cc5ba0 {
@@ -17894,6 +18489,7 @@ void __cdecl FUN_00cc5ba0()
 }
 
 // @f3 0x00cdfb30
+// Start-up code: registers the setting "fTreeFarDistanceBase".
 #include <stdlib.h>
 
 namespace f3m_00cdfb30 {
@@ -17932,6 +18528,7 @@ void __cdecl FUN_00cdfb30()
 }
 
 // @f3 0x00ccd2e0
+// Start-up code: registers the setting "sBeardlight".
 #include <stdlib.h>
 
 namespace f3m_00ccd2e0 {
@@ -17970,6 +18567,7 @@ void __cdecl FUN_00ccd2e0()
 }
 
 // @f3 0x00cd1780
+// Start-up code: registers the setting "sNoSleepHostileActorsNear".
 #include <stdlib.h>
 
 namespace f3m_00cd1780 {
@@ -18008,6 +18606,7 @@ void __cdecl FUN_00cd1780()
 }
 
 // @f3 0x00cc6800
+// Start-up code: registers the setting "iHackingInputRate".
 #include <stdlib.h>
 
 namespace f3m_00cc6800 {
@@ -18046,6 +18645,7 @@ void __cdecl FUN_00cc6800()
 }
 
 // @f3 0x00ccb780
+// Start-up code: registers the setting "sCheeks".
 #include <stdlib.h>
 
 namespace f3m_00ccb780 {
@@ -18084,6 +18684,7 @@ void __cdecl FUN_00ccb780()
 }
 
 // @f3 0x00cd09a0
+// Start-up code: registers the setting "sRSMToneOption22".
 #include <stdlib.h>
 
 namespace f3m_00cd09a0 {
@@ -18122,6 +18723,7 @@ void __cdecl FUN_00cd09a0()
 }
 
 // @f3 0x00cd45a0
+// Start-up code: registers the setting "sMorphine".
 #include <stdlib.h>
 
 namespace f3m_00cd45a0 {
@@ -18160,6 +18762,7 @@ void __cdecl FUN_00cd45a0()
 }
 
 // @f3 0x00cc07a0
+// Start-up code: registers the setting "fMagicEnchantmentDrainMult".
 #include <stdlib.h>
 
 namespace f3m_00cc07a0 {
@@ -18198,6 +18801,7 @@ void __cdecl FUN_00cc07a0()
 }
 
 // @f3 0x00ccd520
+// Start-up code: registers the setting "sEyesocketsdark".
 #include <stdlib.h>
 
 namespace f3m_00ccd520 {
@@ -18236,6 +18840,7 @@ void __cdecl FUN_00ccd520()
 }
 
 // @f3 0x00ccdfa0
+// Start-up code: registers the setting "sHairColor6".
 #include <stdlib.h>
 
 namespace f3m_00ccdfa0 {
@@ -18274,6 +18879,7 @@ void __cdecl FUN_00ccdfa0()
 }
 
 // @f3 0x00ccda00
+// Start-up code: registers the setting "sEyebrowsuppert".
 #include <stdlib.h>
 
 namespace f3m_00ccda00 {
@@ -18312,6 +18918,7 @@ void __cdecl FUN_00ccda00()
 }
 
 // @f3 0x00cd3d60
+// Start-up code: registers the setting "sStatsCondition".
 #include <stdlib.h>
 
 namespace f3m_00cd3d60 {
@@ -18350,6 +18957,7 @@ void __cdecl FUN_00cd3d60()
 }
 
 // @f3 0x00cdde40
+// Start-up code: registers the setting "sChestDamagedByPlayerIcon".
 #include <stdlib.h>
 
 namespace f3m_00cdde40 {
@@ -18388,6 +18996,7 @@ void __cdecl FUN_00cdde40()
 }
 
 // @f3 0x00ccafa0
+// Start-up code: registers the setting "sEntryInstructions2".
 #include <stdlib.h>
 
 namespace f3m_00ccafa0 {
@@ -18426,6 +19035,7 @@ void __cdecl FUN_00ccafa0()
 }
 
 // @f3 0x00cc32c0
+// Start-up code: registers the setting "fShockBranchSegmentLength".
 #include <stdlib.h>
 
 namespace f3m_00cc32c0 {
@@ -18464,6 +19074,7 @@ void __cdecl FUN_00cc32c0()
 }
 
 // @f3 0x00cc8960
+// Start-up code: registers the setting "sPrevious".
 #include <stdlib.h>
 
 namespace f3m_00cc8960 {
@@ -18502,6 +19113,7 @@ void __cdecl FUN_00cc8960()
 }
 
 // @f3 0x00cd8ae0
+// Start-up code: registers the setting "sRadioSignalLost".
 #include <stdlib.h>
 
 namespace f3m_00cd8ae0 {
@@ -18540,6 +19152,7 @@ void __cdecl FUN_00cd8ae0()
 }
 
 // @f3 0x00ccc800
+// Start-up code: registers the setting "sMouthhappy".
 #include <stdlib.h>
 
 namespace f3m_00ccc800 {
@@ -18578,6 +19191,7 @@ void __cdecl FUN_00ccc800()
 }
 
 // @f3 0x00cc03e0
+// Start-up code: registers the setting "fMagicCasterSkillCostMult".
 #include <stdlib.h>
 
 namespace f3m_00cc03e0 {
@@ -18616,6 +19230,7 @@ void __cdecl FUN_00cc03e0()
 }
 
 // @f3 0x00ccc620
+// Start-up code: registers the setting "sJawretracted".
 #include <stdlib.h>
 
 namespace f3m_00ccc620 {
@@ -18654,6 +19269,7 @@ void __cdecl FUN_00ccc620()
 }
 
 // @f3 0x00cc6d40
+// Start-up code: registers the setting "sTakeAll".
 #include <stdlib.h>
 
 namespace f3m_00cc6d40 {
@@ -18692,6 +19308,7 @@ void __cdecl FUN_00cc6d40()
 }
 
 // @f3 0x00cc8cc0
+// Start-up code: registers the setting "sInventoryDamageResistance".
 #include <stdlib.h>
 
 namespace f3m_00cc8cc0 {
@@ -18730,6 +19347,7 @@ void __cdecl FUN_00cc8cc0()
 }
 
 // @f3 0x00cce060
+// Start-up code: registers the setting "sHairColor8".
 #include <stdlib.h>
 
 namespace f3m_00cce060 {
@@ -18768,6 +19386,7 @@ void __cdecl FUN_00cce060()
 }
 
 // @f3 0x00ccf620
+// Start-up code: registers the setting "sRSMShapeOption13".
 #include <stdlib.h>
 
 namespace f3m_00ccf620 {
@@ -18806,6 +19425,7 @@ void __cdecl FUN_00ccf620()
 }
 
 // @f3 0x00cde9d0
+// Start-up code: registers the setting "fEyePitchMinOffsetEmotionHappy".
 #include <stdlib.h>
 
 namespace f3m_00cde9d0 {
@@ -18844,6 +19464,7 @@ void __cdecl FUN_00cde9d0()
 }
 
 // @f3 0x00cd57a0
+// Start-up code: registers the setting "sNoLockPick".
 #include <stdlib.h>
 
 namespace f3m_00cd57a0 {
@@ -18882,6 +19503,7 @@ void __cdecl FUN_00cd57a0()
 }
 
 // @f3 0x00cc3c20
+// Start-up code: registers the setting "fActiveEffectConditionUpdateInterval".
 #include <stdlib.h>
 
 namespace f3m_00cc3c20 {
@@ -18920,6 +19542,7 @@ void __cdecl FUN_00cc3c20()
 }
 
 // @f3 0x00cc9b60
+// Start-up code: registers the setting "sLeaveMarker".
 #include <stdlib.h>
 
 namespace f3m_00cc9b60 {
@@ -18958,6 +19581,7 @@ void __cdecl FUN_00cc9b60()
 }
 
 // @f3 0x00cd2560
+// Start-up code: registers the setting "sHUDOpacity".
 #include <stdlib.h>
 
 namespace f3m_00cd2560 {
@@ -18996,6 +19620,7 @@ void __cdecl FUN_00cd2560()
 }
 
 // @f3 0x00cd2fe0
+// Start-up code: registers the setting "sConfirmDelete".
 #include <stdlib.h>
 
 namespace f3m_00cd2fe0 {
@@ -19034,6 +19659,7 @@ void __cdecl FUN_00cd2fe0()
 }
 
 // @f3 0x00cd26e0
+// Start-up code: registers the setting "sActorFade".
 #include <stdlib.h>
 
 namespace f3m_00cd26e0 {
@@ -19072,6 +19698,7 @@ void __cdecl FUN_00cd26e0()
 }
 
 // @f3 0x00cd0340
+// Start-up code: registers the setting "sRSMToneOption05".
 #include <stdlib.h>
 
 namespace f3m_00cd0340 {
@@ -19110,6 +19737,7 @@ void __cdecl FUN_00cd0340()
 }
 
 // @f3 0x00cd0760
+// Start-up code: registers the setting "sRSMToneOption16".
 #include <stdlib.h>
 
 namespace f3m_00cd0760 {
@@ -19148,6 +19776,7 @@ void __cdecl FUN_00cd0760()
 }
 
 // @f3 0x00cd14e0
+// Start-up code: registers the setting "sNoWaitHostilActorsNear".
 #include <stdlib.h>
 
 namespace f3m_00cd14e0 {
@@ -19186,6 +19815,7 @@ void __cdecl FUN_00cd14e0()
 }
 
 // @f3 0x00cc8900
+// Start-up code: registers the setting "iHUDCompassIconBlinkThresholdPause".
 #include <stdlib.h>
 
 namespace f3m_00cc8900 {
@@ -19224,6 +19854,7 @@ void __cdecl FUN_00cc8900()
 }
 
 // @f3 0x00ccb000
+// Start-up code: registers the setting "sMain".
 #include <stdlib.h>
 
 namespace f3m_00ccb000 {
@@ -19262,6 +19893,7 @@ void __cdecl FUN_00ccb000()
 }
 
 // @f3 0x00cdd960
+// Start-up code: registers the setting "sLeftLegDamagedMessage".
 #include <stdlib.h>
 
 namespace f3m_00cdd960 {
@@ -19342,6 +19974,7 @@ void __cdecl FUN_00cd5d40()
 }
 
 // @f3 0x00cd4540
+// Start-up code: registers the setting "sMedicineSkill".
 #include <stdlib.h>
 
 namespace f3m_00cd4540 {
@@ -19380,6 +20013,7 @@ void __cdecl FUN_00cd4540()
 }
 
 // @f3 0x00cc1100
+// Start-up code: registers the setting "fMagicCloudSizeScale".
 #include <stdlib.h>
 
 namespace f3m_00cc1100 {
@@ -19418,6 +20052,7 @@ void __cdecl FUN_00cc1100()
 }
 
 // @f3 0x00cd4060
+// Start-up code: registers the setting "sStatsAddicted".
 #include <stdlib.h>
 
 namespace f3m_00cd4060 {
@@ -19456,6 +20091,7 @@ void __cdecl FUN_00cd4060()
 }
 
 // @f3 0x00cd8900
+// Start-up code: registers the setting "sNoFastTravelAlarm".
 #include <stdlib.h>
 
 namespace f3m_00cd8900 {
@@ -19494,6 +20130,7 @@ void __cdecl FUN_00cd8900()
 }
 
 // @f3 0x00cde850
+// Start-up code: registers the setting "fTrackFudgeZ".
 #include <stdlib.h>
 
 namespace f3m_00cde850 {
@@ -19532,6 +20169,7 @@ void __cdecl FUN_00cde850()
 }
 
 // @f3 0x00cddde0
+// Start-up code: registers the setting "sHeadDamagedByPlayerIcon".
 #include <stdlib.h>
 
 namespace f3m_00cddde0 {
@@ -19570,6 +20208,7 @@ void __cdecl FUN_00cddde0()
 }
 
 // @f3 0x00cc3740
+// Start-up code: registers the setting "fAbsorbCoreColorR".
 #include <stdlib.h>
 
 namespace f3m_00cc3740 {
@@ -19608,6 +20247,7 @@ void __cdecl FUN_00cc3740()
 }
 
 // @f3 0x00cceba0
+// Start-up code: registers the setting "sRSMHairStyle".
 #include <stdlib.h>
 
 namespace f3m_00cceba0 {
@@ -19646,6 +20286,7 @@ void __cdecl FUN_00cceba0()
 }
 
 // @f3 0x00cd9260
+// Start-up code: registers the setting "sPCMenuHintE".
 #include <stdlib.h>
 
 namespace f3m_00cd9260 {
@@ -19684,6 +20325,7 @@ void __cdecl FUN_00cd9260()
 }
 
 // @f3 0x00cc5600
+// Start-up code: registers the setting "sSkillsTitle".
 #include <stdlib.h>
 
 namespace f3m_00cc5600 {
@@ -19722,6 +20364,7 @@ void __cdecl FUN_00cc5600()
 }
 
 // @f3 0x00cc1160
+// Start-up code: registers the setting "fMagicCloudSlowdownRate".
 #include <stdlib.h>
 
 namespace f3m_00cc1160 {
@@ -19760,6 +20403,7 @@ void __cdecl FUN_00cc1160()
 }
 
 // @f3 0x00cd0280
+// Start-up code: registers the setting "sRSMToneOption03".
 #include <stdlib.h>
 
 namespace f3m_00cd0280 {
@@ -19798,6 +20442,7 @@ void __cdecl FUN_00cd0280()
 }
 
 // @f3 0x00cc0260
+// Start-up code: registers the setting "fMagicAreaBaseCostMult".
 #include <stdlib.h>
 
 namespace f3m_00cc0260 {
@@ -19836,6 +20481,7 @@ void __cdecl FUN_00cc0260()
 }
 
 // @f3 0x00cc4f40
+// Start-up code: registers the setting "sLow".
 #include <stdlib.h>
 
 namespace f3m_00cc4f40 {
@@ -19895,6 +20541,7 @@ void __cdecl FUN_00cd5cc0()
 }
 
 // @f3 0x00cc1640
+// Start-up code: registers the setting "fWortcraftStrCostDenom".
 #include <stdlib.h>
 
 namespace f3m_00cc1640 {
@@ -19933,6 +20580,7 @@ void __cdecl FUN_00cc1640()
 }
 
 // @f3 0x00cc6bc0
+// Start-up code: registers the setting "sQuantity".
 #include <stdlib.h>
 
 namespace f3m_00cc6bc0 {
@@ -19971,6 +20619,7 @@ void __cdecl FUN_00cc6bc0()
 }
 
 // @f3 0x00cc7820
+// Start-up code: registers the setting "sActionPointsShort".
 #include <stdlib.h>
 
 namespace f3m_00cc7820 {
@@ -20009,6 +20658,7 @@ void __cdecl FUN_00cc7820()
 }
 
 // @f3 0x00ccdf40
+// Start-up code: registers the setting "sHairColor5".
 #include <stdlib.h>
 
 namespace f3m_00ccdf40 {
@@ -20047,6 +20697,7 @@ void __cdecl FUN_00ccdf40()
 }
 
 // @f3 0x00cc4e80
+// Start-up code: registers the setting "sMissingImage".
 #include <stdlib.h>
 
 namespace f3m_00cc4e80 {
@@ -20085,6 +20736,7 @@ void __cdecl FUN_00cc4e80()
 }
 
 // @f3 0x00cdfcb0
+// Start-up code: registers the setting "fLeafRustleTimeScale".
 #include <stdlib.h>
 
 namespace f3m_00cdfcb0 {
@@ -20123,6 +20775,7 @@ void __cdecl FUN_00cdfcb0()
 }
 
 // @f3 0x00ccf2c0
+// Start-up code: registers the setting "sRSMShapeOption04".
 #include <stdlib.h>
 
 namespace f3m_00ccf2c0 {
@@ -20161,6 +20814,7 @@ void __cdecl FUN_00ccf2c0()
 }
 
 // @f3 0x00cc74c0
+// Start-up code: registers the setting "iQuestReminderTimer".
 #include <stdlib.h>
 
 namespace f3m_00cc74c0 {
@@ -20199,6 +20853,7 @@ void __cdecl FUN_00cc74c0()
 }
 
 // @f3 0x00cc1820
+// Start-up code: registers the setting "fMagicSunDamageWaterScale".
 #include <stdlib.h>
 
 namespace f3m_00cc1820 {
@@ -20237,6 +20892,7 @@ void __cdecl FUN_00cc1820()
 }
 
 // @f3 0x00cd80c0
+// Start-up code: registers the setting "sNoSitOnOwnedFurniture".
 #include <stdlib.h>
 
 namespace f3m_00cd80c0 {
@@ -20275,6 +20931,7 @@ void __cdecl FUN_00cd80c0()
 }
 
 // @f3 0x00ccc380
+// Start-up code: registers the setting "sEyesdown".
 #include <stdlib.h>
 
 namespace f3m_00ccc380 {
@@ -20313,6 +20970,7 @@ void __cdecl FUN_00ccc380()
 }
 
 // @f3 0x00cc0440
+// Start-up code: registers the setting "fMagicSpellLevelCostBase".
 #include <stdlib.h>
 
 namespace f3m_00cc0440 {
@@ -20351,6 +21009,7 @@ void __cdecl FUN_00cc0440()
 }
 
 // @f3 0x00cd9320
+// Start-up code: registers the setting "sPCMenuHintX".
 #include <stdlib.h>
 
 namespace f3m_00cd9320 {
@@ -20389,6 +21048,7 @@ void __cdecl FUN_00cd9320()
 }
 
 // @f3 0x00cd3ee0
+// Start-up code: registers the setting "sStatsCNDAbbrev".
 #include <stdlib.h>
 
 namespace f3m_00cd3ee0 {
@@ -20427,6 +21087,7 @@ void __cdecl FUN_00cd3ee0()
 }
 
 // @f3 0x00cc9320
+// Start-up code: registers the setting "sInventoryDrop".
 #include <stdlib.h>
 
 namespace f3m_00cc9320 {
@@ -20465,6 +21126,7 @@ void __cdecl FUN_00cc9320()
 }
 
 // @f3 0x00cc47c0
+// Start-up code: registers the setting "sNone".
 #include <stdlib.h>
 
 namespace f3m_00cc47c0 {
@@ -20503,6 +21165,7 @@ void __cdecl FUN_00cc47c0()
 }
 
 // @f3 0x00cd2b00
+// Start-up code: registers the setting "sMasterVolume".
 #include <stdlib.h>
 
 namespace f3m_00cd2b00 {
@@ -20541,6 +21204,7 @@ void __cdecl FUN_00cd2b00()
 }
 
 // @f3 0x00cd2260
+// Start-up code: registers the setting "sCrosshair".
 #include <stdlib.h>
 
 namespace f3m_00cd2260 {
@@ -20579,6 +21243,7 @@ void __cdecl FUN_00cd2260()
 }
 
 // @f3 0x00cc0ce0
+// Start-up code: registers the setting "fMagicExplosionAgilityMult".
 #include <stdlib.h>
 
 namespace f3m_00cc0ce0 {
@@ -20617,6 +21282,7 @@ void __cdecl FUN_00cc0ce0()
 }
 
 // @f3 0x00cd1900
+// Start-up code: registers the setting "sPMTime".
 #include <stdlib.h>
 
 namespace f3m_00cd1900 {
@@ -20655,6 +21321,7 @@ void __cdecl FUN_00cd1900()
 }
 
 // @f3 0x00cd5680
+// Start-up code: registers the setting "sImpossibleLock".
 #include <stdlib.h>
 
 namespace f3m_00cd5680 {
@@ -20693,6 +21360,7 @@ void __cdecl FUN_00cd5680()
 }
 
 // @f3 0x00cd0820
+// Start-up code: registers the setting "sRSMToneOption18".
 #include <stdlib.h>
 
 namespace f3m_00cd0820 {
@@ -20731,6 +21399,7 @@ void __cdecl FUN_00cd0820()
 }
 
 // @f3 0x00ccadc0
+// Start-up code: registers the setting "sNPCModelMale".
 #include <stdlib.h>
 
 namespace f3m_00ccadc0 {
@@ -20769,6 +21438,7 @@ void __cdecl FUN_00ccadc0()
 }
 
 // @f3 0x00cc5780
+// Start-up code: registers the setting "fLoadingWheelScale".
 #include <stdlib.h>
 
 namespace f3m_00cc5780 {
@@ -20807,6 +21477,7 @@ void __cdecl FUN_00cc5780()
 }
 
 // @f3 0x00cd0580
+// Start-up code: registers the setting "sRSMToneOption11".
 #include <stdlib.h>
 
 namespace f3m_00cd0580 {
@@ -20845,6 +21516,7 @@ void __cdecl FUN_00cd0580()
 }
 
 // @f3 0x00cc8ae0
+// Start-up code: registers the setting "sInventoryArmorClass".
 #include <stdlib.h>
 
 namespace f3m_00cc8ae0 {
@@ -20883,6 +21555,7 @@ void __cdecl FUN_00cc8ae0()
 }
 
 // @f3 0x00ccd040
+// Start-up code: registers the setting "sNosetilt".
 #include <stdlib.h>
 
 namespace f3m_00ccd040 {
@@ -20921,6 +21594,7 @@ void __cdecl FUN_00ccd040()
 }
 
 // @f3 0x00cc9ec0
+// Start-up code: registers the setting "sLocalMapTabText".
 #include <stdlib.h>
 
 namespace f3m_00cc9ec0 {
@@ -20959,6 +21633,7 @@ void __cdecl FUN_00cc9ec0()
 }
 
 // @f3 0x00cd13c0
+// Start-up code: registers the setting "sNoWaitInCombat".
 #include <stdlib.h>
 
 namespace f3m_00cd13c0 {
@@ -20997,6 +21672,7 @@ void __cdecl FUN_00cd13c0()
 }
 
 // @f3 0x00cc4160
+// Start-up code: registers the setting "sSpace".
 #include <stdlib.h>
 
 namespace f3m_00cc4160 {
@@ -21035,6 +21711,7 @@ void __cdecl FUN_00cc4160()
 }
 
 // @f3 0x00cd6e00
+// Start-up code: registers the setting "sNoRestart".
 #include <stdlib.h>
 
 namespace f3m_00cd6e00 {
@@ -21073,6 +21750,7 @@ void __cdecl FUN_00cd6e00()
 }
 
 // @f3 0x00cca340
+// Start-up code: registers the setting "sShowAllNotes".
 #include <stdlib.h>
 
 namespace f3m_00cca340 {
@@ -21111,6 +21789,7 @@ void __cdecl FUN_00cca340()
 }
 
 // @f3 0x00cd17e0
+// Start-up code: registers the setting "sNoSleepInRadiation".
 #include <stdlib.h>
 
 namespace f3m_00cd17e0 {
@@ -21149,6 +21828,7 @@ void __cdecl FUN_00cd17e0()
 }
 
 // @f3 0x00cc01a0
+// Start-up code: registers the setting "fMagicFatigueDrainBase".
 #include <stdlib.h>
 
 namespace f3m_00cc01a0 {
@@ -21187,6 +21867,7 @@ void __cdecl FUN_00cc01a0()
 }
 
 // @f3 0x00ccf8c0
+// Start-up code: registers the setting "sRSMShapeOption21".
 #include <stdlib.h>
 
 namespace f3m_00ccf8c0 {
@@ -21225,6 +21906,7 @@ void __cdecl FUN_00ccf8c0()
 }
 
 // @f3 0x00ccef00
+// Start-up code: registers the setting "sRSMGeneral".
 #include <stdlib.h>
 
 namespace f3m_00ccef00 {
@@ -21263,6 +21945,7 @@ void __cdecl FUN_00ccef00()
 }
 
 // @f3 0x00cc7e20
+// Start-up code: registers the setting "fEffectTimerBeginsCountdown".
 #include <stdlib.h>
 
 namespace f3m_00cc7e20 {
@@ -21301,6 +21984,7 @@ void __cdecl FUN_00cc7e20()
 }
 
 // @f3 0x00cd6f20
+// Start-up code: registers the setting "sRestartBecauseContentRemoved".
 #include <stdlib.h>
 
 namespace f3m_00cd6f20 {
@@ -21339,6 +22023,7 @@ void __cdecl FUN_00cd6f20()
 }
 
 // @f3 0x00ccb720
+// Start-up code: registers the setting "sBrow".
 #include <stdlib.h>
 
 namespace f3m_00ccb720 {
@@ -21377,6 +22062,7 @@ void __cdecl FUN_00ccb720()
 }
 
 // @f3 0x00cd8000
+// Start-up code: registers the setting "sNoPickPocketAgain".
 #include <stdlib.h>
 
 namespace f3m_00cd8000 {
@@ -21415,6 +22101,7 @@ void __cdecl FUN_00cd8000()
 }
 
 // @f3 0x00ccf020
+// Start-up code: registers the setting "sRSMMisc".
 #include <stdlib.h>
 
 namespace f3m_00ccf020 {
@@ -21453,6 +22140,7 @@ void __cdecl FUN_00ccf020()
 }
 
 // @f3 0x00cce9c0
+// Start-up code: registers the setting "sRSMSex".
 #include <stdlib.h>
 
 namespace f3m_00cce9c0 {
@@ -21491,6 +22179,7 @@ void __cdecl FUN_00cce9c0()
 }
 
 // @f3 0x00ccf3e0
+// Start-up code: registers the setting "sRSMShapeOption07".
 #include <stdlib.h>
 
 namespace f3m_00ccf3e0 {
@@ -21529,6 +22218,7 @@ void __cdecl FUN_00ccf3e0()
 }
 
 // @f3 0x00cc52a0
+// Start-up code: registers the setting "sTransact".
 #include <stdlib.h>
 
 namespace f3m_00cc52a0 {
@@ -21567,6 +22257,7 @@ void __cdecl FUN_00cc52a0()
 }
 
 // @f3 0x00cd0ca0
+// Start-up code: registers the setting "sRepairServicesTitle".
 #include <stdlib.h>
 
 namespace f3m_00cd0ca0 {
@@ -21605,6 +22296,7 @@ void __cdecl FUN_00cd0ca0()
 }
 
 // @f3 0x00cd5b60
+// Start-up code: registers the setting "fPickBreakSecs".
 #include <stdlib.h>
 
 namespace f3m_00cd5b60 {
@@ -21643,6 +22335,7 @@ void __cdecl FUN_00cd5b60()
 }
 
 // @f3 0x00cc6260
+// Start-up code: registers the setting "sHackingHeader3".
 #include <stdlib.h>
 
 namespace f3m_00cc6260 {
@@ -21681,6 +22374,7 @@ void __cdecl FUN_00cc6260()
 }
 
 // @f3 0x00cc0c80
+// Start-up code: registers the setting "fMagicExplosionPowerMult".
 #include <stdlib.h>
 
 namespace f3m_00cc0c80 {
@@ -21719,6 +22413,7 @@ void __cdecl FUN_00cc0c80()
 }
 
 // @f3 0x00cc6740
+// Start-up code: registers the setting "sHackingAccessing2".
 #include <stdlib.h>
 
 namespace f3m_00cc6740 {
@@ -21757,6 +22452,7 @@ void __cdecl FUN_00cc6740()
 }
 
 // @f3 0x00cc4b20
+// Start-up code: registers the setting "sEquipItemOnPlayer".
 #include <stdlib.h>
 
 namespace f3m_00cc4b20 {
@@ -21795,6 +22491,7 @@ void __cdecl FUN_00cc4b20()
 }
 
 // @f3 0x00cca2e0
+// Start-up code: registers the setting "sShowActiveNotes".
 #include <stdlib.h>
 
 namespace f3m_00cca2e0 {
@@ -21833,6 +22530,7 @@ void __cdecl FUN_00cca2e0()
 }
 
 // @f3 0x00cc3b60
+// Start-up code: registers the setting "iMagnitudeLevelAffectsAll".
 #include <stdlib.h>
 
 namespace f3m_00cc3b60 {
@@ -21871,6 +22569,7 @@ void __cdecl FUN_00cc3b60()
 }
 
 // @f3 0x00cc6440
+// Start-up code: registers the setting "sHackingLockout1".
 #include <stdlib.h>
 
 namespace f3m_00cc6440 {
@@ -21909,6 +22608,7 @@ void __cdecl FUN_00cc6440()
 }
 
 // @f3 0x00cdfe30
+// Start-up code: registers the setting "fLeafRustleAmountSwayInfluence".
 #include <stdlib.h>
 
 namespace f3m_00cdfe30 {
@@ -21947,6 +22647,7 @@ void __cdecl FUN_00cdfe30()
 }
 
 // @f3 0x00cc4d60
+// Start-up code: registers the setting "sQuestFailed".
 #include <stdlib.h>
 
 namespace f3m_00cc4d60 {
@@ -21985,6 +22686,7 @@ void __cdecl FUN_00cc4d60()
 }
 
 // @f3 0x00cc57e0
+// Start-up code: registers the setting "sCurrentObjective".
 #include <stdlib.h>
 
 namespace f3m_00cc57e0 {
@@ -22023,6 +22725,7 @@ void __cdecl FUN_00cc57e0()
 }
 
 // @f3 0x00cca940
+// Start-up code: registers the setting "fLocalMapMarkerMaxSize".
 #include <stdlib.h>
 
 namespace f3m_00cca940 {
@@ -22061,6 +22764,7 @@ void __cdecl FUN_00cca940()
 }
 
 // @f3 0x00cd5440
+// Start-up code: registers the setting "sCanNotTrainAnymore".
 #include <stdlib.h>
 
 namespace f3m_00cd5440 {
@@ -22099,6 +22803,7 @@ void __cdecl FUN_00cd5440()
 }
 
 // @f3 0x00cd2d40
+// Start-up code: registers the setting "sMainMenu".
 #include <stdlib.h>
 
 namespace f3m_00cd2d40 {
@@ -22137,6 +22842,7 @@ void __cdecl FUN_00cd2d40()
 }
 
 // @f3 0x00cc0560
+// Start-up code: registers the setting "fMagicSpellLevelJourneymanMin".
 #include <stdlib.h>
 
 namespace f3m_00cc0560 {
@@ -22175,6 +22881,7 @@ void __cdecl FUN_00cc0560()
 }
 
 // @f3 0x00cc5ae0
+// Start-up code: registers the setting "sComputersAddedNote".
 #include <stdlib.h>
 
 namespace f3m_00cc5ae0 {
@@ -22213,6 +22920,7 @@ void __cdecl FUN_00cc5ae0()
 }
 
 // @f3 0x00cc24e0
+// Start-up code: registers the setting "iMagicMaxPotionsNovice".
 #include <stdlib.h>
 
 namespace f3m_00cc24e0 {
@@ -22251,6 +22959,7 @@ void __cdecl FUN_00cc24e0()
 }
 
 // @f3 0x00cce5a0
+// Start-up code: registers the setting "iHairColor06".
 #include <stdlib.h>
 
 namespace f3m_00cce5a0 {
@@ -22289,6 +22998,7 @@ void __cdecl FUN_00cce5a0()
 }
 
 // @f3 0x00ccf680
+// Start-up code: registers the setting "sRSMShapeOption14".
 #include <stdlib.h>
 
 namespace f3m_00ccf680 {
@@ -22327,6 +23037,7 @@ void __cdecl FUN_00ccf680()
 }
 
 // @f3 0x00cd72e0
+// Start-up code: registers the setting "sPoisonNoWeaponMessage".
 #include <stdlib.h>
 
 namespace f3m_00cd72e0 {
@@ -22365,6 +23076,7 @@ void __cdecl FUN_00cd72e0()
 }
 
 // @f3 0x00cde310
+// Start-up code: registers the setting "fSpeechDelay".
 #include <stdlib.h>
 
 namespace f3m_00cde310 {
@@ -22403,6 +23115,7 @@ void __cdecl FUN_00cde310()
 }
 
 // @f3 0x00cd7580
+// Start-up code: registers the setting "iAllowRepairDuringCombat".
 #include <stdlib.h>
 
 namespace f3m_00cd7580 {
@@ -22441,6 +23154,7 @@ void __cdecl FUN_00cd7580()
 }
 
 // @f3 0x00cce660
+// Start-up code: registers the setting "iHairColor08".
 #include <stdlib.h>
 
 namespace f3m_00cce660 {
@@ -22479,6 +23193,7 @@ void __cdecl FUN_00cce660()
 }
 
 // @f3 0x00cd8b40
+// Start-up code: registers the setting "sRadioStationDiscovered".
 #include <stdlib.h>
 
 namespace f3m_00cd8b40 {
@@ -22517,6 +23232,7 @@ void __cdecl FUN_00cd8b40()
 }
 
 // @f3 0x00cc9fe0
+// Start-up code: registers the setting "sNotesTabText".
 #include <stdlib.h>
 
 namespace f3m_00cc9fe0 {
@@ -22555,6 +23271,7 @@ void __cdecl FUN_00cc9fe0()
 }
 
 // @f3 0x00cc49a0
+// Start-up code: registers the setting "sPluralPlain".
 #include <stdlib.h>
 
 namespace f3m_00cc49a0 {
@@ -22593,6 +23310,7 @@ void __cdecl FUN_00cc49a0()
 }
 
 // @f3 0x00cc6b00
+// Start-up code: registers the setting "sSortMethod".
 #include <stdlib.h>
 
 namespace f3m_00cc6b00 {
@@ -22631,6 +23349,7 @@ void __cdecl FUN_00cc6b00()
 }
 
 // @f3 0x00cd6380
+// Start-up code: registers the setting "sMenuDisplayUnknownLocationString".
 #include <stdlib.h>
 
 namespace f3m_00cd6380 {
@@ -22669,6 +23388,7 @@ void __cdecl FUN_00cd6380()
 }
 
 // @f3 0x00cd3580
+// Start-up code: registers the setting "sPlayTime".
 #include <stdlib.h>
 
 namespace f3m_00cd3580 {
@@ -22707,6 +23427,7 @@ void __cdecl FUN_00cd3580()
 }
 
 // @f3 0x00ccbae0
+// Start-up code: registers the setting "sEyebrows".
 #include <stdlib.h>
 
 namespace f3m_00ccbae0 {
@@ -22745,6 +23466,7 @@ void __cdecl FUN_00ccbae0()
 }
 
 // @f3 0x00ccc0e0
+// Start-up code: registers the setting "sChinforward".
 #include <stdlib.h>
 
 namespace f3m_00ccc0e0 {
@@ -22783,6 +23505,7 @@ void __cdecl FUN_00ccc0e0()
 }
 
 // @f3 0x00cd1600
+// Start-up code: registers the setting "sNoWaitInRadiation".
 #include <stdlib.h>
 
 namespace f3m_00cd1600 {
@@ -22821,6 +23544,7 @@ void __cdecl FUN_00cd1600()
 }
 
 // @f3 0x00cc4400
+// Start-up code: registers the setting "sBack".
 #include <stdlib.h>
 
 namespace f3m_00cc4400 {
@@ -22859,6 +23583,7 @@ void __cdecl FUN_00cc4400()
 }
 
 // @f3 0x00ccec60
+// Start-up code: registers the setting "sRSMFacialHair".
 #include <stdlib.h>
 
 namespace f3m_00ccec60 {
@@ -22897,6 +23622,7 @@ void __cdecl FUN_00ccec60()
 }
 
 // @f3 0x00cd4e40
+// Start-up code: registers the setting "sDropEquippedItemWarning".
 #include <stdlib.h>
 
 namespace f3m_00cd4e40 {
@@ -22935,6 +23661,7 @@ void __cdecl FUN_00cd4e40()
 }
 
 // @f3 0x00cc08c0
+// Start-up code: registers the setting "fMagicResistTargetWillpowerBase".
 #include <stdlib.h>
 
 namespace f3m_00cc08c0 {
@@ -22973,6 +23700,7 @@ void __cdecl FUN_00cc08c0()
 }
 
 // @f3 0x00ccba80
+// Start-up code: registers the setting "sBeard".
 #include <stdlib.h>
 namespace f3m_00ccba80 {
 struct Setting;
@@ -22998,6 +23726,7 @@ void __cdecl FUN_00ccba80()
 }
 
 // @f3 0x00cc15e0
+// Start-up code: registers the setting "fWortcraftStrChanceDenom".
 #include <stdlib.h>
 namespace f3m_00cc15e0 {
 struct Setting;
@@ -23023,6 +23752,7 @@ void __cdecl FUN_00cc15e0()
 }
 
 // @f3 0x00cde550
+// Start-up code: registers the setting "fTrackXY".
 #include <stdlib.h>
 namespace f3m_00cde550 {
 struct Setting;
@@ -23048,6 +23778,7 @@ void __cdecl FUN_00cde550()
 }
 
 // @f3 0x00cc6680
+// Start-up code: registers the setting "sHackingToleranceReset2".
 #include <stdlib.h>
 
 namespace f3m_00cc6680 {
@@ -23086,6 +23817,7 @@ void __cdecl FUN_00cc6680()
 }
 
 // @f3 0x00ccc7a0
+// Start-up code: registers the setting "sMouthdrawn".
 #include <stdlib.h>
 
 namespace f3m_00ccc7a0 {
@@ -23124,6 +23856,7 @@ void __cdecl FUN_00ccc7a0()
 }
 
 // @f3 0x00cd6080
+// Start-up code: registers the setting "sMenuDisplayShortXBoxSaveMessage".
 #include <stdlib.h>
 
 namespace f3m_00cd6080 {
@@ -23162,6 +23895,7 @@ void __cdecl FUN_00cd6080()
 }
 
 // @f3 0x00cd8420
+// Start-up code: registers the setting "sVampireFeed".
 #include <stdlib.h>
 
 namespace f3m_00cd8420 {
@@ -23200,6 +23934,7 @@ void __cdecl FUN_00cd8420()
 }
 
 // @f3 0x00cd9080
+// Start-up code: registers the setting "sPCControlsTextPrefix".
 #include <stdlib.h>
 
 namespace f3m_00cd9080 {
@@ -23238,6 +23973,7 @@ void __cdecl FUN_00cd9080()
 }
 
 // @f3 0x00cc9f20
+// Start-up code: registers the setting "sWorldMapTabText".
 #include <stdlib.h>
 
 namespace f3m_00cc9f20 {
@@ -23276,6 +24012,7 @@ void __cdecl FUN_00cc9f20()
 }
 
 // @f3 0x00cc88a0
+// Start-up code: registers the setting "iHUDCompassIconBlinkShortestPause".
 #include <stdlib.h>
 
 namespace f3m_00cc88a0 {
@@ -23314,6 +24051,7 @@ void __cdecl FUN_00cc88a0()
 }
 
 // @f3 0x00cd04c0
+// Start-up code: registers the setting "sRSMToneOption09".
 #include <stdlib.h>
 
 namespace f3m_00cd04c0 {
@@ -23352,6 +24090,7 @@ void __cdecl FUN_00cd04c0()
 }
 
 // @f3 0x00cd5620
+// Start-up code: registers the setting "sForceLock".
 #include <stdlib.h>
 
 namespace f3m_00cd5620 {
@@ -23390,6 +24129,7 @@ void __cdecl FUN_00cd5620()
 }
 
 // @f3 0x00cddd20
+// Start-up code: registers the setting "sPartCrippledByPlayerMessage".
 #include <stdlib.h>
 
 namespace f3m_00cddd20 {
@@ -23428,6 +24168,7 @@ void __cdecl FUN_00cddd20()
 }
 
 // @f3 0x00cceb40
+// Start-up code: registers the setting "sRSMCustomize".
 #include <stdlib.h>
 namespace f3m_00cceb40 {
 struct Setting;
@@ -23453,6 +24194,7 @@ void __cdecl FUN_00cceb40()
 }
 
 // @f3 0x00cc9c80
+// Start-up code: registers the setting "sTune".
 #include <stdlib.h>
 namespace f3m_00cc9c80 {
 struct Setting;
@@ -23478,6 +24220,7 @@ void __cdecl FUN_00cc9c80()
 }
 
 // @f3 0x00cceae0
+// Start-up code: registers the setting "sRSMHair".
 #include <stdlib.h>
 namespace f3m_00cceae0 {
 struct Setting;
@@ -23503,6 +24246,7 @@ void __cdecl FUN_00cceae0()
 }
 
 // @f3 0x00cde370
+// Start-up code: registers the setting "fBlinkDownTime".
 #include <stdlib.h>
 namespace f3m_00cde370 {
 struct Setting;
@@ -23528,6 +24272,7 @@ void __cdecl FUN_00cde370()
 }
 
 // @f3 0x00cd18a0
+// Start-up code: registers the setting "sAMTime".
 #include <stdlib.h>
 
 namespace f3m_00cd18a0 {
@@ -23566,6 +24311,7 @@ void __cdecl FUN_00cd18a0()
 }
 
 // @f3 0x00ccaa60
+// Start-up code: registers the setting "fLocalfPlayerCursorMinSize".
 #include <stdlib.h>
 
 namespace f3m_00ccaa60 {
@@ -23604,6 +24350,7 @@ void __cdecl FUN_00ccaa60()
 }
 
 // @f3 0x00cce420
+// Start-up code: registers the setting "iHairColor02".
 #include <stdlib.h>
 
 namespace f3m_00cce420 {
@@ -23642,6 +24389,7 @@ void __cdecl FUN_00cce420()
 }
 
 // @f3 0x00cc6020
+// Start-up code: registers the setting "sHackingIntro10".
 #include <stdlib.h>
 
 namespace f3m_00cc6020 {
@@ -23680,6 +24428,7 @@ void __cdecl FUN_00cc6020()
 }
 
 // @f3 0x00cc56c0
+// Start-up code: registers the setting "sTraitsCount".
 #include <stdlib.h>
 
 namespace f3m_00cc56c0 {
@@ -23718,6 +24467,7 @@ void __cdecl FUN_00cc56c0()
 }
 
 // @f3 0x00cc7fa0
+// Start-up code: registers the setting "fQuestCinematicCharacterFadeIn".
 #include <stdlib.h>
 namespace f3m_00cc7fa0 {
 struct Setting;
@@ -23743,6 +24493,7 @@ void __cdecl FUN_00cc7fa0()
 }
 
 // @f3 0x00cd0460
+// Start-up code: registers the setting "sRSMToneOption08".
 #include <stdlib.h>
 
 namespace f3m_00cd0460 {
@@ -23781,6 +24532,7 @@ void __cdecl FUN_00cd0460()
 }
 
 // @f3 0x00cce4e0
+// Start-up code: registers the setting "iHairColor04".
 #include <stdlib.h>
 namespace f3m_00cce4e0 {
 struct Setting;
@@ -23806,6 +24558,7 @@ void __cdecl FUN_00cce4e0()
 }
 
 // @f3 0x00cc0380
+// Start-up code: registers the setting "fMagicCasterSkillCostBase".
 #include <stdlib.h>
 
 namespace f3m_00cc0380 {
@@ -23844,6 +24597,7 @@ void __cdecl FUN_00cc0380()
 }
 
 // @f3 0x00cd21a0
+// Start-up code: registers the setting "sResetToDefaults".
 #include <stdlib.h>
 
 namespace f3m_00cd21a0 {
@@ -23882,6 +24636,7 @@ void __cdecl FUN_00cd21a0()
 }
 
 // @f3 0x00cc2240
+// Start-up code: registers the setting "fMagicTelekinesisComplexSpringDamping".
 #include <stdlib.h>
 
 namespace f3m_00cc2240 {
@@ -23920,6 +24675,7 @@ void __cdecl FUN_00cc2240()
 }
 
 // @f3 0x00ccc740
+// Start-up code: registers the setting "sJawline".
 #include <stdlib.h>
 
 namespace f3m_00ccc740 {
@@ -23958,6 +24714,7 @@ void __cdecl FUN_00ccc740()
 }
 
 // @f3 0x00cd49c0
+// Start-up code: registers the setting "iVATSConcentratedFireBonus".
 #include <stdlib.h>
 
 namespace f3m_00cd49c0 {
@@ -23996,6 +24753,7 @@ void __cdecl FUN_00cd49c0()
 }
 
 // @f3 0x00cc3a40
+// Start-up code: registers the setting "fMagicCostScale".
 #include <stdlib.h>
 
 namespace f3m_00cc3a40 {
@@ -24055,6 +24813,7 @@ void __cdecl FUN_00cd5d60()
 }
 
 // @f3 0x00cc8ea0
+// Start-up code: registers the setting "sInventoryItems".
 #include <stdlib.h>
 namespace f3m_00cc8ea0 {
 struct Setting;
@@ -24080,6 +24839,7 @@ void __cdecl FUN_00cc8ea0()
 }
 
 // @f3 0x00cdedf0
+// Start-up code: registers the setting "fEyePitchMaxOffsetEmotionFear".
 #include <stdlib.h>
 
 namespace f3m_00cdedf0 {
@@ -24118,6 +24878,7 @@ void __cdecl FUN_00cdedf0()
 }
 
 // @f3 0x00cc9ce0
+// Start-up code: registers the setting "sJournalTitleActive".
 #include <stdlib.h>
 
 namespace f3m_00cc9ce0 {
@@ -24156,6 +24917,7 @@ void __cdecl FUN_00cc9ce0()
 }
 
 // @f3 0x00ccd700
+// Start-up code: registers the setting "sEyesdark".
 #include <stdlib.h>
 
 namespace f3m_00ccd700 {
@@ -24194,6 +24956,7 @@ void __cdecl FUN_00ccd700()
 }
 
 // @f3 0x00cc8480
+// Start-up code: registers the setting "sSneakCaution".
 #include <stdlib.h>
 
 namespace f3m_00cc8480 {
@@ -24232,6 +24995,7 @@ void __cdecl FUN_00cc8480()
 }
 
 // @f3 0x00cc2ae0
+// Start-up code: registers the setting "fShockBoltsRadius".
 #include <stdlib.h>
 
 namespace f3m_00cc2ae0 {
@@ -24270,6 +25034,7 @@ void __cdecl FUN_00cc2ae0()
 }
 
 // @f3 0x00cc82a0
+// Start-up code: registers the setting "fQuestCinematicObjectivePauseTime".
 #include <stdlib.h>
 
 namespace f3m_00cc82a0 {
@@ -24308,6 +25073,7 @@ void __cdecl FUN_00cc82a0()
 }
 
 // @f3 0x00cddfc0
+// Start-up code: registers the setting "sRightArmDamagedByPlayerIcon".
 #include <stdlib.h>
 
 namespace f3m_00cddfc0 {
@@ -24346,6 +25112,7 @@ void __cdecl FUN_00cddfc0()
 }
 
 // @f3 0x00cddf60
+// Start-up code: registers the setting "sLeftArmDamagedByPlayerIcon".
 #include <stdlib.h>
 
 namespace f3m_00cddf60 {
@@ -24384,6 +25151,7 @@ void __cdecl FUN_00cddf60()
 }
 
 // @f3 0x00cc2d80
+// Start-up code: registers the setting "fShockCoreColorG".
 #include <stdlib.h>
 
 namespace f3m_00cc2d80 {
@@ -24422,6 +25190,7 @@ void __cdecl FUN_00cc2d80()
 }
 
 // @f3 0x00ccbde0
+// Start-up code: registers the setting "sBrowRidge".
 #include <stdlib.h>
 
 namespace f3m_00ccbde0 {
@@ -24460,6 +25229,7 @@ void __cdecl FUN_00ccbde0()
 }
 
 // @f3 0x00cd74c0
+// Start-up code: registers the setting "sCanNotReadBook".
 #include <stdlib.h>
 namespace f3m_00cd74c0 {
 struct Setting;
@@ -24485,6 +25255,7 @@ void __cdecl FUN_00cd74c0()
 }
 
 // @f3 0x00cd2da0
+// Start-up code: registers the setting "sExitGameAffirm".
 #include <stdlib.h>
 
 namespace f3m_00cd2da0 {
@@ -24523,6 +25294,7 @@ void __cdecl FUN_00cd2da0()
 }
 
 // @f3 0x00cc7e80
+// Start-up code: registers the setting "fSubtitleSpeechDelay".
 #include <stdlib.h>
 
 namespace f3m_00cc7e80 {
@@ -24561,6 +25333,7 @@ void __cdecl FUN_00cc7e80()
 }
 
 // @f3 0x00cc9500
+// Start-up code: registers the setting "sLevelUpSkillCounter".
 #include <stdlib.h>
 namespace f3m_00cc9500 {
 struct Setting;
@@ -24586,6 +25359,7 @@ void __cdecl FUN_00cc9500()
 }
 
 // @f3 0x00cc0800
+// Start-up code: registers the setting "fMagicResistActorSkillBase".
 #include <stdlib.h>
 
 namespace f3m_00cc0800 {
@@ -24624,6 +25398,7 @@ void __cdecl FUN_00cc0800()
 }
 
 // @f3 0x00cd56e0
+// Start-up code: registers the setting "sLockpickSkillTooLow".
 #include <stdlib.h>
 
 namespace f3m_00cd56e0 {
@@ -24662,6 +25437,7 @@ void __cdecl FUN_00cd56e0()
 }
 
 // @f3 0x00cde7f0
+// Start-up code: registers the setting "fTrackFudgeXY".
 #include <stdlib.h>
 namespace f3m_00cde7f0 {
 struct Setting;
@@ -24687,6 +25463,7 @@ void __cdecl FUN_00cde7f0()
 }
 
 // @f3 0x00cc0aa0
+// Start-up code: registers the setting "fMagicBoltDuration".
 #include <stdlib.h>
 
 namespace f3m_00cc0aa0 {
@@ -24725,6 +25502,7 @@ void __cdecl FUN_00cc0aa0()
 }
 
 // @f3 0x00ccc5c0
+// Start-up code: registers the setting "sForeheadtilt".
 #include <stdlib.h>
 namespace f3m_00ccc5c0 {
 struct Setting;
@@ -24750,6 +25528,7 @@ void __cdecl FUN_00ccc5c0()
 }
 
 // @f3 0x00cc40a0
+// Start-up code: registers the setting "sSexFemalePronoun".
 #include <stdlib.h>
 namespace f3m_00cc40a0 {
 struct Setting;
@@ -24775,6 +25554,7 @@ void __cdecl FUN_00cc40a0()
 }
 
 // @f3 0x00cd3640
+// Start-up code: registers the setting "sWhite".
 #include <stdlib.h>
 
 namespace f3m_00cd3640 {
@@ -24813,6 +25593,7 @@ void __cdecl FUN_00cd3640()
 }
 
 // @f3 0x00ccc9e0
+// Start-up code: registers the setting "sMouthprotruding".
 #include <stdlib.h>
 
 namespace f3m_00ccc9e0 {
@@ -24851,6 +25632,7 @@ void __cdecl FUN_00ccc9e0()
 }
 
 // @f3 0x00cc59c0
+// Start-up code: registers the setting "sComputersHeader2".
 #include <stdlib.h>
 
 namespace f3m_00cc59c0 {
@@ -24889,6 +25671,7 @@ void __cdecl FUN_00cc59c0()
 }
 
 // @f3 0x00ccff20
+// Start-up code: registers the setting "sRSMShapeOption47".
 #include <stdlib.h>
 namespace f3m_00ccff20 {
 struct Setting;
@@ -24914,6 +25697,7 @@ void __cdecl FUN_00ccff20()
 }
 
 // @f3 0x00cd3400
+// Start-up code: registers the setting "sButtonLocked".
 #include <stdlib.h>
 namespace f3m_00cd3400 {
 struct Setting;
@@ -24939,6 +25723,7 @@ void __cdecl FUN_00cd3400()
 }
 
 // @f3 0x00ccc1a0
+// Start-up code: registers the setting "sChinretracted".
 #include <stdlib.h>
 
 namespace f3m_00ccc1a0 {
@@ -24977,6 +25762,7 @@ void __cdecl FUN_00ccc1a0()
 }
 
 // @f3 0x00cd3ca0
+// Start-up code: registers the setting "sStatsPerks".
 #include <stdlib.h>
 
 namespace f3m_00cd3ca0 {
@@ -25015,6 +25801,7 @@ void __cdecl FUN_00cd3ca0()
 }
 
 // @f3 0x00ccfe00
+// Start-up code: registers the setting "sRSMShapeOption43".
 #include <stdlib.h>
 namespace f3m_00ccfe00 {
 struct Setting;
@@ -25040,6 +25827,7 @@ void __cdecl FUN_00ccfe00()
 }
 
 // @f3 0x00cd8ba0
+// Start-up code: registers the setting "sMiscPlayerDeadMessage".
 #include <stdlib.h>
 namespace f3m_00cd8ba0 {
 struct Setting;
@@ -25065,6 +25853,7 @@ void __cdecl FUN_00cd8ba0()
 }
 
 // @f3 0x00cd8300
+// Start-up code: registers the setting "sVampireFeedQuestion".
 #include <stdlib.h>
 
 namespace f3m_00cd8300 {
@@ -25103,6 +25892,7 @@ void __cdecl FUN_00cd8300()
 }
 
 // @f3 0x00cc9e00
+// Start-up code: registers the setting "sJournalTitleCompletedDetails".
 #include <stdlib.h>
 
 namespace f3m_00cc9e00 {
@@ -25141,6 +25931,7 @@ void __cdecl FUN_00cc9e00()
 }
 
 // @f3 0x00cd1660
+// Start-up code: registers the setting "sNoWaitTakingHealthDamage".
 #include <stdlib.h>
 
 namespace f3m_00cd1660 {
@@ -25179,6 +25970,7 @@ void __cdecl FUN_00cd1660()
 }
 
 // @f3 0x00cd3dc0
+// Start-up code: registers the setting "sStatsRadiation".
 #include <stdlib.h>
 
 namespace f3m_00cd3dc0 {
@@ -25217,6 +26009,7 @@ void __cdecl FUN_00cd3dc0()
 }
 
 // @f3 0x00ccda60
+// Start-up code: registers the setting "sLipsflushed".
 #include <stdlib.h>
 namespace f3m_00ccda60 {
 struct Setting;
@@ -25242,6 +26035,7 @@ void __cdecl FUN_00ccda60()
 }
 
 // @f3 0x00ccf800
+// Start-up code: registers the setting "sRSMShapeOption19".
 #include <stdlib.h>
 namespace f3m_00ccf800 {
 struct Setting;
@@ -25267,6 +26061,7 @@ void __cdecl FUN_00ccf800()
 }
 
 // @f3 0x00cd5f60
+// Start-up code: registers the setting "sSaveGameOutOfDiskSpace".
 #include <stdlib.h>
 
 namespace f3m_00cd5f60 {
@@ -25305,6 +26100,7 @@ void __cdecl FUN_00cd5f60()
 }
 
 // @f3 0x00cc9020
+// Start-up code: registers the setting "sInventoryApparel".
 #include <stdlib.h>
 
 namespace f3m_00cc9020 {
@@ -25343,6 +26139,7 @@ void __cdecl FUN_00cc9020()
 }
 
 // @f3 0x00ccc080
+// Start-up code: registers the setting "sCheeksround".
 #include <stdlib.h>
 
 namespace f3m_00ccc080 {
@@ -25381,6 +26178,7 @@ void __cdecl FUN_00ccc080()
 }
 
 // @f3 0x00cc2180
+// Start-up code: registers the setting "fMagicTelekinesisObjectDamping".
 #include <stdlib.h>
 namespace f3m_00cc2180 {
 struct Setting;
@@ -25406,6 +26204,7 @@ void __cdecl FUN_00cc2180()
 }
 
 // @f3 0x00cd8120
+// Start-up code: registers the setting "sServeTimeQuestion".
 #include <stdlib.h>
 
 namespace f3m_00cd8120 {
@@ -25444,6 +26243,7 @@ void __cdecl FUN_00cd8120()
 }
 
 // @f3 0x00cd1420
+// Start-up code: registers the setting "sNoWaitTrespass".
 #include <stdlib.h>
 
 namespace f3m_00cd1420 {
@@ -25482,6 +26282,7 @@ void __cdecl FUN_00cd1420()
 }
 
 // @f3 0x00cdef10
+// Start-up code: registers the setting "fEyeHeadingMinOffsetEmotionFear".
 #include <stdlib.h>
 
 namespace f3m_00cdef10 {
@@ -25520,6 +26321,7 @@ void __cdecl FUN_00cdef10()
 }
 
 // @f3 0x00cca040
+// Start-up code: registers the setting "sCommsTabText".
 #include <stdlib.h>
 
 namespace f3m_00cca040 {
@@ -25558,6 +26360,7 @@ void __cdecl FUN_00cca040()
 }
 
 // @f3 0x00cd3940
+// Start-up code: registers the setting "sTreeLODFade".
 #include <stdlib.h>
 
 namespace f3m_00cd3940 {
@@ -25596,6 +26399,7 @@ void __cdecl FUN_00cd3940()
 }
 
 // @f3 0x00cd2c80
+// Start-up code: registers the setting "sEffectsVolume".
 #include <stdlib.h>
 
 namespace f3m_00cd2c80 {
@@ -25634,6 +26438,7 @@ void __cdecl FUN_00cd2c80()
 }
 
 // @f3 0x00cd30a0
+// Start-up code: registers the setting "sNewSave".
 #include <stdlib.h>
 namespace f3m_00cd30a0 {
 struct Setting;
@@ -25659,6 +26464,7 @@ void __cdecl FUN_00cd30a0()
 }
 
 // @f3 0x00ccf7a0
+// Start-up code: registers the setting "sRSMShapeOption18".
 #include <stdlib.h>
 namespace f3m_00ccf7a0 {
 struct Setting;
@@ -25684,6 +26490,7 @@ void __cdecl FUN_00ccf7a0()
 }
 
 // @f3 0x00cd0e80
+// Start-up code: registers the setting "sNoItemsToRepair".
 #include <stdlib.h>
 
 namespace f3m_00cd0e80 {
@@ -25722,6 +26529,7 @@ void __cdecl FUN_00cd0e80()
 }
 
 // @f3 0x00cc55a0
+// Start-up code: registers the setting "sTraitsTitle".
 #include <stdlib.h>
 
 namespace f3m_00cc55a0 {
@@ -25760,6 +26568,7 @@ void __cdecl FUN_00cc55a0()
 }
 
 // @f3 0x00cc7be0
+// Start-up code: registers the setting "sKarmaMinorLost".
 #include <stdlib.h>
 namespace f3m_00cc7be0 {
 struct Setting;
@@ -25785,6 +26594,7 @@ void __cdecl FUN_00cc7be0()
 }
 
 // @f3 0x00cd34c0
+// Start-up code: registers the setting "sAutosaveAbbrev".
 #include <stdlib.h>
 
 namespace f3m_00cd34c0 {
@@ -25823,6 +26633,7 @@ void __cdecl FUN_00cd34c0()
 }
 
 // @f3 0x00ccff80
+// Start-up code: registers the setting "sRSMShapeOption48".
 #include <stdlib.h>
 
 namespace f3m_00ccff80 {
@@ -25861,6 +26672,7 @@ void __cdecl FUN_00ccff80()
 }
 
 // @f3 0x00cce600
+// Start-up code: registers the setting "iHairColor07".
 #include <stdlib.h>
 namespace f3m_00cce600 {
 struct Setting;
@@ -25886,6 +26698,7 @@ void __cdecl FUN_00cce600()
 }
 
 // @f3 0x00cd1120
+// Start-up code: registers the setting "sSleep".
 #include <stdlib.h>
 
 namespace f3m_00cd1120 {
@@ -25924,6 +26737,7 @@ void __cdecl FUN_00cd1120()
 }
 
 // @f3 0x00cd31c0
+// Start-up code: registers the setting "sDefaultPlayerName".
 #include <stdlib.h>
 
 namespace f3m_00cd31c0 {
@@ -25962,6 +26776,7 @@ void __cdecl FUN_00cd31c0()
 }
 
 // @f3 0x00cc2f00
+// Start-up code: registers the setting "fShockGlowColorB".
 #include <stdlib.h>
 
 namespace f3m_00cc2f00 {
@@ -26000,6 +26815,7 @@ void __cdecl FUN_00cc2f00()
 }
 
 // @f3 0x00cc7a00
+// Start-up code: registers the setting "sLevelUp".
 #include <stdlib.h>
 
 namespace f3m_00cc7a00 {
@@ -26038,6 +26854,7 @@ void __cdecl FUN_00cc7a00()
 }
 
 // @f3 0x00cd8a80
+// Start-up code: registers the setting "sDiscoveredText".
 #include <stdlib.h>
 namespace f3m_00cd8a80 {
 struct Setting;
@@ -26063,6 +26880,7 @@ void __cdecl FUN_00cd8a80()
 }
 
 // @f3 0x00cc6860
+// Start-up code: registers the setting "iHackingOutputRate".
 #include <stdlib.h>
 namespace f3m_00cc6860 {
 struct Setting;
@@ -26088,6 +26906,7 @@ void __cdecl FUN_00cc6860()
 }
 
 // @f3 0x00cd3a60
+// Start-up code: registers the setting "sStatsHP".
 #include <stdlib.h>
 
 namespace f3m_00cd3a60 {
@@ -26126,6 +26945,7 @@ void __cdecl FUN_00cd3a60()
 }
 
 // @f3 0x00cde4f0
+// Start-up code: registers the setting "fTrackSpeed".
 #include <stdlib.h>
 namespace f3m_00cde4f0 {
 struct Setting;
@@ -26151,6 +26971,7 @@ void __cdecl FUN_00cde4f0()
 }
 
 // @f3 0x00ccbba0
+// Start-up code: registers the setting "sLips".
 #include <stdlib.h>
 
 namespace f3m_00ccbba0 {
@@ -26189,6 +27010,7 @@ void __cdecl FUN_00ccbba0()
 }
 
 // @f3 0x00ccf140
+// Start-up code: registers the setting "sRSMConfirmRandomize".
 #include <stdlib.h>
 
 namespace f3m_00ccf140 {
@@ -26227,6 +27049,7 @@ void __cdecl FUN_00ccf140()
 }
 
 // @f3 0x00cc41c0
+// Start-up code: registers the setting "sOk".
 #include <stdlib.h>
 
 namespace f3m_00cc41c0 {
@@ -26265,6 +27088,7 @@ void __cdecl FUN_00cc41c0()
 }
 
 // @f3 0x00cca280
+// Start-up code: registers the setting "sStopAudio".
 #include <stdlib.h>
 namespace f3m_00cca280 {
 struct Setting;
@@ -26290,6 +27114,7 @@ void __cdecl FUN_00cca280()
 }
 
 // @f3 0x00cd2440
+// Start-up code: registers the setting "sGeneralSubtitles".
 #include <stdlib.h>
 namespace f3m_00cd2440 {
 struct Setting;
@@ -26315,6 +27140,7 @@ void __cdecl FUN_00cd2440()
 }
 
 // @f3 0x00ccdd00
+// Start-up code: registers the setting "sColor".
 #include <stdlib.h>
 
 namespace f3m_00ccdd00 {
@@ -26353,6 +27179,7 @@ void __cdecl FUN_00ccdd00()
 }
 
 // @f3 0x00ccecc0
+// Start-up code: registers the setting "sRSMEyeColor".
 #include <stdlib.h>
 
 namespace f3m_00ccecc0 {
@@ -26391,6 +27218,7 @@ void __cdecl FUN_00ccecc0()
 }
 
 // @f3 0x00cd0ac0
+// Start-up code: registers the setting "sRSMToneOption25".
 #include <stdlib.h>
 
 namespace f3m_00cd0ac0 {
@@ -26429,6 +27257,7 @@ void __cdecl FUN_00cd0ac0()
 }
 
 // @f3 0x00cd4d80
+// Start-up code: registers the setting "sCantRemoveWornItem".
 #include <stdlib.h>
 
 namespace f3m_00cd4d80 {
@@ -26467,6 +27296,7 @@ void __cdecl FUN_00cd4d80()
 }
 
 // @f3 0x00cd6500
+// Start-up code: registers the setting "sSaveGameCorrupt".
 #include <stdlib.h>
 
 namespace f3m_00cd6500 {
@@ -26505,6 +27335,7 @@ void __cdecl FUN_00cd6500()
 }
 
 // @f3 0x00cc6c20
+// Start-up code: registers the setting "sHealth".
 #include <stdlib.h>
 
 namespace f3m_00cc6c20 {
@@ -26543,6 +27374,7 @@ void __cdecl FUN_00cc6c20()
 }
 
 // @f3 0x00ccd580
+// Start-up code: registers the setting "sEyelidslight".
 #include <stdlib.h>
 
 namespace f3m_00ccd580 {
@@ -26581,6 +27413,7 @@ void __cdecl FUN_00ccd580()
 }
 
 // @f3 0x00cde6d0
+// Start-up code: registers the setting "fTrackEyeZ".
 #include <stdlib.h>
 
 namespace f3m_00cde6d0 {
@@ -26619,6 +27452,7 @@ void __cdecl FUN_00cde6d0()
 }
 
 // @f3 0x00cc8660
+// Start-up code: registers the setting "iHUDCompassIconBlinkMinDist".
 #include <stdlib.h>
 
 namespace f3m_00cc8660 {
@@ -26657,6 +27491,7 @@ void __cdecl FUN_00cc8660()
 }
 
 // @f3 0x00ccdbe0
+// Start-up code: registers the setting "sNares".
 #include <stdlib.h>
 
 namespace f3m_00ccdbe0 {
@@ -26695,6 +27530,7 @@ void __cdecl FUN_00ccdbe0()
 }
 
 // @f3 0x00cc5a80
+// Start-up code: registers the setting "sComputersBack".
 #include <stdlib.h>
 
 namespace f3m_00cc5a80 {
@@ -26733,6 +27569,7 @@ void __cdecl FUN_00cc5a80()
 }
 
 // @f3 0x00cc0b60
+// Start-up code: registers the setting "fMagicExplosionPowerMin".
 #include <stdlib.h>
 
 namespace f3m_00cc0b60 {
@@ -26771,6 +27608,7 @@ void __cdecl FUN_00cc0b60()
 }
 
 // @f3 0x00cd2680
+// Start-up code: registers the setting "sViewDistance".
 #include <stdlib.h>
 
 namespace f3m_00cd2680 {
@@ -26809,6 +27647,7 @@ void __cdecl FUN_00cd2680()
 }
 
 // @f3 0x00cc8a80
+// Start-up code: registers the setting "sVDSGManual".
 #include <stdlib.h>
 
 namespace f3m_00cc8a80 {
@@ -26847,6 +27686,7 @@ void __cdecl FUN_00cc8a80()
 }
 
 // @f3 0x00cc2a80
+// Start-up code: registers the setting "fShockBoltsLength".
 #include <stdlib.h>
 
 namespace f3m_00cc2a80 {
@@ -26885,6 +27725,7 @@ void __cdecl FUN_00cc2a80()
 }
 
 // @f3 0x00cd1840
+// Start-up code: registers the setting "sNoSleepTakingHealthDamage".
 #include <stdlib.h>
 
 namespace f3m_00cd1840 {
@@ -26923,6 +27764,7 @@ void __cdecl FUN_00cd1840()
 }
 
 // @f3 0x00cc5900
+// Start-up code: registers the setting "sNumberAbbrev".
 #include <stdlib.h>
 
 namespace f3m_00cc5900 {
@@ -26961,6 +27803,7 @@ void __cdecl FUN_00cc5900()
 }
 
 // @f3 0x00cd83c0
+// Start-up code: registers the setting "sNoMoreFollowers".
 #include <stdlib.h>
 
 namespace f3m_00cd83c0 {
@@ -26999,6 +27842,7 @@ void __cdecl FUN_00cd83c0()
 }
 
 // @f3 0x00cca100
+// Start-up code: registers the setting "sImageNote".
 #include <stdlib.h>
 
 namespace f3m_00cca100 {
@@ -27037,6 +27881,7 @@ void __cdecl FUN_00cca100()
 }
 
 // @f3 0x00cc7940
+// Start-up code: registers the setting "sExplosive".
 #include <stdlib.h>
 
 namespace f3m_00cc7940 {
@@ -27075,6 +27920,7 @@ void __cdecl FUN_00cc7940()
 }
 
 // @f3 0x00ccb7e0
+// Start-up code: registers the setting "sChin".
 #include <stdlib.h>
 namespace f3m_00ccb7e0 {
 struct Setting;
@@ -27100,6 +27946,7 @@ void __cdecl FUN_00ccb7e0()
 }
 
 // @f3 0x00cc0620
+// Start-up code: registers the setting "fMagicSpellLevelMasterMin".
 #include <stdlib.h>
 namespace f3m_00cc0620 {
 struct Setting;
@@ -27125,6 +27972,7 @@ void __cdecl FUN_00cc0620()
 }
 
 // @f3 0x00cd3a00
+// Start-up code: registers the setting "sStats".
 #include <stdlib.h>
 
 namespace f3m_00cd3a00 {
@@ -27163,6 +28011,7 @@ void __cdecl FUN_00cd3a00()
 }
 
 // @f3 0x00cd3f40
+// Start-up code: registers the setting "sStatsRADAbbrev".
 #include <stdlib.h>
 
 namespace f3m_00cd3f40 {
@@ -27201,6 +28050,7 @@ void __cdecl FUN_00cd3f40()
 }
 
 // @f3 0x00cd59e0
+// Start-up code: registers the setting "sOutOfLockpicks".
 #include <stdlib.h>
 
 namespace f3m_00cd59e0 {
@@ -27239,6 +28089,7 @@ void __cdecl FUN_00cd59e0()
 }
 
 // @f3 0x00cc9080
+// Start-up code: registers the setting "sInventoryRepair".
 #include <stdlib.h>
 
 namespace f3m_00cc9080 {
@@ -27277,6 +28128,7 @@ void __cdecl FUN_00cc9080()
 }
 
 // @f3 0x00cd3100
+// Start-up code: registers the setting "sNoSaves".
 #include <stdlib.h>
 
 namespace f3m_00cd3100 {
@@ -27315,6 +28167,7 @@ void __cdecl FUN_00cd3100()
 }
 
 // @f3 0x00cce000
+// Start-up code: registers the setting "sHairColor7".
 #include <stdlib.h>
 
 namespace f3m_00cce000 {
@@ -27353,6 +28206,7 @@ void __cdecl FUN_00cce000()
 }
 
 // @f3 0x00cd2860
+// Start-up code: registers the setting "sStartNewGame".
 #include <stdlib.h>
 
 namespace f3m_00cd2860 {
@@ -27391,6 +28245,7 @@ void __cdecl FUN_00cd2860()
 }
 
 // @f3 0x00cc5420
+// Start-up code: registers the setting "sOfferRefused".
 #include <stdlib.h>
 
 namespace f3m_00cc5420 {
@@ -27429,6 +28284,7 @@ void __cdecl FUN_00cc5420()
 }
 
 // @f3 0x00cd8c60
+// Start-up code: registers the setting "sMiscPlayerDeadMenuOption".
 #include <stdlib.h>
 
 namespace f3m_00cd8c60 {
@@ -27467,6 +28323,7 @@ void __cdecl FUN_00cd8c60()
 }
 
 // @f3 0x00cd7a60
+// Start-up code: registers the setting "sAreaText".
 #include <stdlib.h>
 
 namespace f3m_00cd7a60 {
@@ -27505,6 +28362,7 @@ void __cdecl FUN_00cd7a60()
 }
 
 // @f3 0x00cc3920
+// Start-up code: registers the setting "fAbsorbGlowColorB".
 #include <stdlib.h>
 
 namespace f3m_00cc3920 {
@@ -27543,6 +28401,7 @@ void __cdecl FUN_00cc3920()
 }
 
 // @f3 0x00cca7c0
+// Start-up code: registers the setting "fWorldPlayerCursorMaxSize".
 #include <stdlib.h>
 
 namespace f3m_00cca7c0 {
@@ -27581,6 +28440,7 @@ void __cdecl FUN_00cca7c0()
 }
 
 // @f3 0x00cd7fa0
+// Start-up code: registers the setting "sNoTalkFleeing".
 #include <stdlib.h>
 
 namespace f3m_00cd7fa0 {
@@ -27619,6 +28479,7 @@ void __cdecl FUN_00cd7fa0()
 }
 
 // @f3 0x00cd4d20
+// Start-up code: registers the setting "sWeaponBreak".
 #include <stdlib.h>
 
 namespace f3m_00cd4d20 {
@@ -27657,6 +28518,7 @@ void __cdecl FUN_00cd4d20()
 }
 
 // @f3 0x00cc4460
+// Start-up code: registers the setting "sFor".
 #include <stdlib.h>
 
 namespace f3m_00cc4460 {
@@ -27695,6 +28557,7 @@ void __cdecl FUN_00cc4460()
 }
 
 // @f3 0x00cd0a00
+// Start-up code: registers the setting "sRSMToneOption23".
 #include <stdlib.h>
 
 namespace f3m_00cd0a00 {
@@ -27733,6 +28596,7 @@ void __cdecl FUN_00cd0a00()
 }
 
 // @f3 0x00cd22c0
+// Start-up code: registers the setting "sSaveOnRest".
 #include <stdlib.h>
 
 namespace f3m_00cd22c0 {
@@ -27771,6 +28635,7 @@ void __cdecl FUN_00cd22c0()
 }
 
 // @f3 0x00cca3a0
+// Start-up code: registers the setting "sMakeActiveQuest".
 #include <stdlib.h>
 
 namespace f3m_00cca3a0 {
@@ -27809,6 +28674,7 @@ void __cdecl FUN_00cca3a0()
 }
 
 // @f3 0x00cdef70
+// Start-up code: registers the setting "fEyePitchMaxOffsetEmotionNeutral".
 #include <stdlib.h>
 
 namespace f3m_00cdef70 {
@@ -27847,6 +28713,7 @@ void __cdecl FUN_00cdef70()
 }
 
 // @f3 0x00ccb2a0
+// Start-up code: registers the setting "sGender".
 #include <stdlib.h>
 
 namespace f3m_00ccb2a0 {
@@ -27885,6 +28752,7 @@ void __cdecl FUN_00ccb2a0()
 }
 
 // @f3 0x00cd8de0
+// Start-up code: registers the setting "sRadiationIncrease".
 #include <stdlib.h>
 
 namespace f3m_00cd8de0 {
@@ -27923,6 +28791,7 @@ void __cdecl FUN_00cd8de0()
 }
 
 // @f3 0x00cd4a80
+// Start-up code: registers the setting "fVATSCamZoomInTime".
 #include <stdlib.h>
 
 namespace f3m_00cd4a80 {
@@ -27961,6 +28830,7 @@ void __cdecl FUN_00cd4a80()
 }
 
 // @f3 0x00cd38e0
+// Start-up code: registers the setting "sObjectLODFade".
 #include <stdlib.h>
 
 namespace f3m_00cd38e0 {
@@ -27999,6 +28869,7 @@ void __cdecl FUN_00cd38e0()
 }
 
 // @f3 0x00cd4300
+// Start-up code: registers the setting "sStatsLimbs".
 #include <stdlib.h>
 
 namespace f3m_00cd4300 {
@@ -28037,6 +28908,7 @@ void __cdecl FUN_00cd4300()
 }
 
 // @f3 0x00cc3e60
+// Start-up code: registers the setting "fMagicMedicineSkillMult".
 #include <stdlib.h>
 
 namespace f3m_00cc3e60 {
@@ -28075,6 +28947,7 @@ void __cdecl FUN_00cc3e60()
 }
 
 // @f3 0x00ccf920
+// Start-up code: registers the setting "sRSMShapeOption22".
 #include <stdlib.h>
 
 namespace f3m_00ccf920 {
@@ -28113,6 +28986,7 @@ void __cdecl FUN_00ccf920()
 }
 
 // @f3 0x00cd36a0
+// Start-up code: registers the setting "iAttractModeIdleTime".
 #include <stdlib.h>
 
 namespace f3m_00cd36a0 {
@@ -28151,6 +29025,7 @@ void __cdecl FUN_00cd36a0()
 }
 
 // @f3 0x00cd2f80
+// Start-up code: registers the setting "sConfirmSave".
 #include <stdlib.h>
 
 namespace f3m_00cd2f80 {
@@ -28189,6 +29064,7 @@ void __cdecl FUN_00cd2f80()
 }
 
 // @f3 0x00ccf200
+// Start-up code: registers the setting "sRSMShapeOption02".
 #include <stdlib.h>
 
 namespace f3m_00ccf200 {
@@ -28227,6 +29103,7 @@ void __cdecl FUN_00ccf200()
 }
 
 // @f3 0x00cc1940
+// Start-up code: registers the setting "fMagicSunDamageScreenGlowMult".
 #include <stdlib.h>
 
 namespace f3m_00cc1940 {
@@ -28265,6 +29142,7 @@ void __cdecl FUN_00cc1940()
 }
 
 // @f3 0x00cd1300
+// Start-up code: registers the setting "sNoWaitInJail".
 #include <stdlib.h>
 
 namespace f3m_00cd1300 {
@@ -28303,6 +29181,7 @@ void __cdecl FUN_00cd1300()
 }
 
 // @f3 0x00cd1c60
+// Start-up code: registers the setting "sDisplay".
 #include <stdlib.h>
 
 namespace f3m_00cd1c60 {
@@ -28341,6 +29220,7 @@ void __cdecl FUN_00cd1c60()
 }
 
 // @f3 0x00cc9e60
+// Start-up code: registers the setting "sMapMarkerAdded".
 #include <stdlib.h>
 
 namespace f3m_00cc9e60 {
@@ -28379,6 +29259,7 @@ void __cdecl FUN_00cc9e60()
 }
 
 // @f3 0x00cc8f00
+// Start-up code: registers the setting "sInventoryQuantity".
 #include <stdlib.h>
 
 namespace f3m_00cc8f00 {
@@ -28417,6 +29298,7 @@ void __cdecl FUN_00cc8f00()
 }
 
 // @f3 0x00cc2420
+// Start-up code: registers the setting "fMagicTelekinesiDistanceMult".
 #include <stdlib.h>
 
 namespace f3m_00cc2420 {
@@ -28455,6 +29337,7 @@ void __cdecl FUN_00cc2420()
 }
 
 // @f3 0x00cc3380
+// Start-up code: registers the setting "fSubSegmentVariance".
 #include <stdlib.h>
 
 namespace f3m_00cc3380 {
@@ -28493,6 +29376,7 @@ void __cdecl FUN_00cc3380()
 }
 
 // @f3 0x00ccabe0
+// Start-up code: registers the setting "sFemale".
 #include <stdlib.h>
 
 namespace f3m_00ccabe0 {
@@ -28531,6 +29415,7 @@ void __cdecl FUN_00ccabe0()
 }
 
 // @f3 0x00cc6140
+// Start-up code: registers the setting "sHackingIntro13".
 #include <stdlib.h>
 
 namespace f3m_00cc6140 {
@@ -28569,6 +29454,7 @@ void __cdecl FUN_00cc6140()
 }
 
 // @f3 0x00cde020
+// Start-up code: registers the setting "sBrainDamagedByPlayerIcon".
 #include <stdlib.h>
 
 namespace f3m_00cde020 {
@@ -28607,6 +29493,7 @@ void __cdecl FUN_00cde020()
 }
 
 // @f3 0x00cc26c0
+// Start-up code: registers the setting "fMagicLevelMagnitudeMult".
 #include <stdlib.h>
 
 namespace f3m_00cc26c0 {
@@ -28645,6 +29532,7 @@ void __cdecl FUN_00cc26c0()
 }
 
 // @f3 0x00cc3500
+// Start-up code: registers the setting "fAbsorbBoltsRadiusStrength".
 #include <stdlib.h>
 
 namespace f3m_00cc3500 {
@@ -28683,6 +29571,7 @@ void __cdecl FUN_00cc3500()
 }
 
 // @f3 0x00cd5740
+// Start-up code: registers the setting "sOpenWithKey".
 #include <stdlib.h>
 
 namespace f3m_00cd5740 {
@@ -28721,6 +29610,7 @@ void __cdecl FUN_00cd5740()
 }
 
 // @f3 0x00cd1cc0
+// Start-up code: registers the setting "sAudio".
 #include <stdlib.h>
 
 namespace f3m_00cd1cc0 {
@@ -28759,6 +29649,7 @@ void __cdecl FUN_00cd1cc0()
 }
 
 // @f3 0x00ccc560
+// Start-up code: registers the setting "sForeheadtall".
 #include <stdlib.h>
 
 namespace f3m_00ccc560 {
@@ -28797,6 +29688,7 @@ void __cdecl FUN_00ccc560()
 }
 
 // @f3 0x00cd3460
+// Start-up code: registers the setting "sNormal".
 #include <stdlib.h>
 
 namespace f3m_00cd3460 {
@@ -28835,6 +29727,7 @@ void __cdecl FUN_00cd3460()
 }
 
 // @f3 0x00cc6e60
+// Start-up code: registers the setting "sAlreadyPlacedMine".
 #include <stdlib.h>
 
 namespace f3m_00cc6e60 {
@@ -28873,6 +29766,7 @@ void __cdecl FUN_00cc6e60()
 }
 
 // @f3 0x00cc2540
+// Start-up code: registers the setting "iMagicMaxPotionsApprentice".
 #include <stdlib.h>
 
 namespace f3m_00cc2540 {
@@ -28911,6 +29805,7 @@ void __cdecl FUN_00cc2540()
 }
 
 // @f3 0x00cd6c80
+// Start-up code: registers the setting "sDeviceRemoved".
 #include <stdlib.h>
 
 namespace f3m_00cd6c80 {
@@ -28949,6 +29844,7 @@ void __cdecl FUN_00cd6c80()
 }
 
 // @f3 0x00cc87e0
+// Start-up code: registers the setting "iHUDCompassIconBlinkThresholdBlinkTime".
 #include <stdlib.h>
 
 namespace f3m_00cc87e0 {
@@ -28987,6 +29883,7 @@ void __cdecl FUN_00cc87e0()
 }
 
 // @f3 0x00cc5180
+// Start-up code: registers the setting "sEnterName".
 #include <stdlib.h>
 
 namespace f3m_00cc5180 {
@@ -29025,6 +29922,7 @@ void __cdecl FUN_00cc5180()
 }
 
 // @f3 0x00ccae20
+// Start-up code: registers the setting "sNPCModelFemale".
 #include <stdlib.h>
 
 namespace f3m_00ccae20 {
@@ -29063,6 +29961,7 @@ void __cdecl FUN_00ccae20()
 }
 
 // @f3 0x00cca640
+// Start-up code: registers the setting "fWorldMapMarkerMaxSize".
 #include <stdlib.h>
 
 namespace f3m_00cca640 {
@@ -29101,6 +30000,7 @@ void __cdecl FUN_00cca640()
 }
 
 // @f3 0x00cd3760
+// Start-up code: registers the setting "sGrassFade".
 #include <stdlib.h>
 
 namespace f3m_00cd3760 {
@@ -29139,6 +30039,7 @@ void __cdecl FUN_00cd3760()
 }
 
 // @f3 0x00cc6e00
+// Start-up code: registers the setting "sActiveMineDescription".
 #include <stdlib.h>
 
 namespace f3m_00cc6e00 {
@@ -29177,6 +30078,7 @@ void __cdecl FUN_00cc6e00()
 }
 
 // @f3 0x00cd0640
+// Start-up code: registers the setting "sRSMToneOption13".
 #include <stdlib.h>
 
 namespace f3m_00cd0640 {
@@ -29215,6 +30117,7 @@ void __cdecl FUN_00cd0640()
 }
 
 // @f3 0x00cc05c0
+// Start-up code: registers the setting "fMagicSpellLevelExpertMin".
 #include <stdlib.h>
 
 namespace f3m_00cc05c0 {
@@ -29253,6 +30156,7 @@ void __cdecl FUN_00cc05c0()
 }
 
 // @f3 0x00ccb9c0
+// Start-up code: registers the setting "sGeneralSkin".
 #include <stdlib.h>
 
 namespace f3m_00ccb9c0 {
@@ -29291,6 +30195,7 @@ void __cdecl FUN_00ccb9c0()
 }
 
 // @f3 0x00ccf320
+// Start-up code: registers the setting "sRSMShapeOption05".
 #include <stdlib.h>
 
 namespace f3m_00ccf320 {
@@ -29329,6 +30234,7 @@ void __cdecl FUN_00ccf320()
 }
 
 // @f3 0x00cc8c00
+// Start-up code: registers the setting "sInventoryWeightUpper".
 #include <stdlib.h>
 
 namespace f3m_00cc8c00 {
@@ -29367,6 +30273,7 @@ void __cdecl FUN_00cc8c00()
 }
 
 // @f3 0x00cca8e0
+// Start-up code: registers the setting "fLocalMapMarkerMinSize".
 #include <stdlib.h>
 
 namespace f3m_00cca8e0 {
@@ -29405,6 +30312,7 @@ void __cdecl FUN_00cca8e0()
 }
 
 // @f3 0x00cd1de0
+// Start-up code: registers the setting "sVideo".
 #include <stdlib.h>
 
 namespace f3m_00cd1de0 {
@@ -29443,6 +30351,7 @@ void __cdecl FUN_00cd1de0()
 }
 
 // @f3 0x00cc3e00
+// Start-up code: registers the setting "fMagicMedicineSkillBase".
 #include <stdlib.h>
 
 namespace f3m_00cc3e00 {
@@ -29481,6 +30390,7 @@ void __cdecl FUN_00cc3e00()
 }
 
 // @f3 0x00cc3da0
+// Start-up code: registers the setting "fAddictionUsageMonitorThreshold".
 #include <stdlib.h>
 
 namespace f3m_00cc3da0 {
@@ -29519,6 +30429,7 @@ void __cdecl FUN_00cc3da0()
 }
 
 // @f3 0x00cc2660
+// Start-up code: registers the setting "iMagicMaxPotionsMaster".
 #include <stdlib.h>
 
 namespace f3m_00cc2660 {
@@ -29557,6 +30468,7 @@ void __cdecl FUN_00cc2660()
 }
 
 // @f3 0x00ccce60
+// Start-up code: registers the setting "sNoseselliondown".
 #include <stdlib.h>
 
 namespace f3m_00ccce60 {
@@ -29595,6 +30507,7 @@ void __cdecl FUN_00ccce60()
 }
 
 // @f3 0x00cc31a0
+// Start-up code: registers the setting "fShockBranchBoltsRadius".
 #include <stdlib.h>
 
 namespace f3m_00cc31a0 {
@@ -29633,6 +30546,7 @@ void __cdecl FUN_00cc31a0()
 }
 
 // @f3 0x00ccc020
+// Start-up code: registers the setting "sCheeksconcave".
 #include <stdlib.h>
 
 namespace f3m_00ccc020 {
@@ -29671,6 +30585,7 @@ void __cdecl FUN_00ccc020()
 }
 
 // @f3 0x00cc85a0
+// Start-up code: registers the setting "sBroken".
 #include <stdlib.h>
 
 namespace f3m_00cc85a0 {
@@ -29709,6 +30624,7 @@ void __cdecl FUN_00cc85a0()
 }
 
 // @f3 0x00ccd6a0
+// Start-up code: registers the setting "sEyeshadow".
 #include <stdlib.h>
 
 namespace f3m_00ccd6a0 {
@@ -29747,6 +30663,7 @@ void __cdecl FUN_00ccd6a0()
 }
 
 // @f3 0x00cc2900
+// Start-up code: registers the setting "fMagicTrackingLimitComplex".
 #include <stdlib.h>
 
 namespace f3m_00cc2900 {
@@ -29785,6 +30702,7 @@ void __cdecl FUN_00cc2900()
 }
 
 // @f3 0x00cc67a0
+// Start-up code: registers the setting "sHackingAccessing3".
 #include <stdlib.h>
 
 namespace f3m_00cc67a0 {
@@ -29823,6 +30741,7 @@ void __cdecl FUN_00cc67a0()
 }
 
 // @f3 0x00cce720
+// Start-up code: registers the setting "iHairColor10".
 #include <stdlib.h>
 
 namespace f3m_00cce720 {
@@ -29861,6 +30780,7 @@ void __cdecl FUN_00cce720()
 }
 
 // @f3 0x00cc0da0
+// Start-up code: registers the setting "fMagicExplosionIncorporealTime".
 #include <stdlib.h>
 
 namespace f3m_00cc0da0 {
@@ -29899,6 +30819,7 @@ void __cdecl FUN_00cc0da0()
 }
 
 // @f3 0x00cdda20
+// Start-up code: registers the setting "sLeftArmDamagedMessage".
 #include <stdlib.h>
 
 namespace f3m_00cdda20 {
@@ -29937,6 +30858,7 @@ void __cdecl FUN_00cdda20()
 }
 
 // @f3 0x00cc1460
+// Start-up code: registers the setting "fMagicArmorPenaltyMin".
 #include <stdlib.h>
 
 namespace f3m_00cc1460 {
@@ -29975,6 +30897,7 @@ void __cdecl FUN_00cc1460()
 }
 
 // @f3 0x00cd4000
+// Start-up code: registers the setting "sStatsLVLAbbrev".
 #include <stdlib.h>
 
 namespace f3m_00cd4000 {
@@ -30013,6 +30936,7 @@ void __cdecl FUN_00cd4000()
 }
 
 // @f3 0x00cddba0
+// Start-up code: registers the setting "sLeftLegDamagedIcon".
 #include <stdlib.h>
 
 namespace f3m_00cddba0 {
@@ -30051,6 +30975,7 @@ void __cdecl FUN_00cddba0()
 }
 
 // @f3 0x00ccfc80
+// Start-up code: registers the setting "sRSMShapeOption39".
 #include <stdlib.h>
 
 namespace f3m_00ccfc80 {
@@ -30089,6 +31014,7 @@ void __cdecl FUN_00ccfc80()
 }
 
 // @f3 0x00cc7ac0
+// Start-up code: registers the setting "sKarmaMajorGained".
 #include <stdlib.h>
 
 namespace f3m_00cc7ac0 {
@@ -30127,6 +31053,7 @@ void __cdecl FUN_00cc7ac0()
 }
 
 // @f3 0x00ccad60
+// Start-up code: registers the setting "sNPCModelBeast".
 #include <stdlib.h>
 
 namespace f3m_00ccad60 {
@@ -30165,6 +31092,7 @@ void __cdecl FUN_00ccad60()
 }
 
 // @f3 0x00cc9260
+// Start-up code: registers the setting "sInventoryEquip".
 #include <stdlib.h>
 
 namespace f3m_00cc9260 {
@@ -30203,6 +31131,7 @@ void __cdecl FUN_00cc9260()
 }
 
 // @f3 0x00cc1dc0
+// Start-up code: registers the setting "fMagicLightHeightOffset".
 #include <stdlib.h>
 
 namespace f3m_00cc1dc0 {
@@ -30241,6 +31170,7 @@ void __cdecl FUN_00cc1dc0()
 }
 
 // @f3 0x00ccad00
+// Start-up code: registers the setting "sConfirmChoice2".
 #include <stdlib.h>
 
 namespace f3m_00ccad00 {
@@ -30279,6 +31209,7 @@ void __cdecl FUN_00ccad00()
 }
 
 // @f3 0x00cd2f20
+// Start-up code: registers the setting "sConfirmLoad".
 #include <stdlib.h>
 
 namespace f3m_00cd2f20 {
@@ -30317,6 +31248,7 @@ void __cdecl FUN_00cd2f20()
 }
 
 // @f3 0x00cc3860
+// Start-up code: registers the setting "fAbsorbGlowColorR".
 #include <stdlib.h>
 
 namespace f3m_00cc3860 {
@@ -30355,6 +31287,7 @@ void __cdecl FUN_00cc3860()
 }
 
 // @f3 0x00cd6f80
+// Start-up code: registers the setting "sRestartSignedOut".
 #include <stdlib.h>
 
 namespace f3m_00cd6f80 {
@@ -30393,6 +31326,7 @@ void __cdecl FUN_00cd6f80()
 }
 
 // @f3 0x00cd0940
+// Start-up code: registers the setting "sRSMToneOption21".
 #include <stdlib.h>
 
 namespace f3m_00cd0940 {
@@ -30431,6 +31365,7 @@ void __cdecl FUN_00cd0940()
 }
 
 // @f3 0x00cc10a0
+// Start-up code: registers the setting "fMagicCloudSpeedScale".
 #include <stdlib.h>
 
 namespace f3m_00cc10a0 {
@@ -30469,6 +31404,7 @@ void __cdecl FUN_00cc10a0()
 }
 
 // @f3 0x00cd10c0
+// Start-up code: registers the setting "sWait".
 #include <stdlib.h>
 
 namespace f3m_00cd10c0 {
@@ -30507,6 +31443,7 @@ void __cdecl FUN_00cd10c0()
 }
 
 // @f3 0x00cc73a0
+// Start-up code: registers the setting "sCantHotkeyItem".
 #include <stdlib.h>
 
 namespace f3m_00cc73a0 {
@@ -30545,6 +31482,7 @@ void __cdecl FUN_00cc73a0()
 }
 
 // @f3 0x00cd4fc0
+// Start-up code: registers the setting "sAnimationCanNotEquipArmor".
 #include <stdlib.h>
 
 namespace f3m_00cd4fc0 {
@@ -30583,6 +31521,7 @@ void __cdecl FUN_00cd4fc0()
 }
 
 // @f3 0x00cd0c40
+// Start-up code: registers the setting "sRepair".
 #include <stdlib.h>
 
 namespace f3m_00cd0c40 {
@@ -30621,6 +31560,7 @@ void __cdecl FUN_00cd0c40()
 }
 
 // @f3 0x00cd6ce0
+// Start-up code: registers the setting "sNoDeviceSelected".
 #include <stdlib.h>
 
 namespace f3m_00cd6ce0 {
@@ -30659,6 +31599,7 @@ void __cdecl FUN_00cd6ce0()
 }
 
 // @f3 0x00cc8000
+// Start-up code: registers the setting "fQuestCinematicCharacterFadeOut".
 #include <stdlib.h>
 
 namespace f3m_00cc8000 {
@@ -30697,6 +31638,7 @@ void __cdecl FUN_00cc8000()
 }
 
 // @f3 0x00cd6200
+// Start-up code: registers the setting "sMenuDisplayNewSave".
 #include <stdlib.h>
 
 namespace f3m_00cd6200 {
@@ -30735,6 +31677,7 @@ void __cdecl FUN_00cd6200()
 }
 
 // @f3 0x00cd3c40
+// Start-up code: registers the setting "sStatsSkills".
 #include <stdlib.h>
 
 namespace f3m_00cd3c40 {
@@ -30773,6 +31716,7 @@ void __cdecl FUN_00cd3c40()
 }
 
 // @f3 0x00cc2a20
+// Start-up code: registers the setting "fMagicTrackingMultFog".
 #include <stdlib.h>
 
 namespace f3m_00cc2a20 {
@@ -30832,6 +31776,7 @@ void __cdecl FUN_00cd5ce0()
 }
 
 // @f3 0x00ccb060
+// Start-up code: registers the setting "sRace".
 #include <stdlib.h>
 
 namespace f3m_00ccb060 {
@@ -30870,6 +31815,7 @@ void __cdecl FUN_00ccb060()
 }
 
 // @f3 0x00cd4900
+// Start-up code: registers the setting "sVatsTarget".
 #include <stdlib.h>
 
 namespace f3m_00cd4900 {
@@ -30908,6 +31854,7 @@ void __cdecl FUN_00cd4900()
 }
 
 // @f3 0x00cd2620
+// Start-up code: registers the setting "sTextureSize".
 #include <stdlib.h>
 
 namespace f3m_00cd2620 {
@@ -30946,6 +31893,7 @@ void __cdecl FUN_00cd2620()
 }
 
 // @f3 0x00cd2740
+// Start-up code: registers the setting "sItemFade".
 #include <stdlib.h>
 
 namespace f3m_00cd2740 {
@@ -30984,6 +31932,7 @@ void __cdecl FUN_00cd2740()
 }
 
 // @f3 0x00ccc260
+// Start-up code: registers the setting "sChinsmall".
 #include <stdlib.h>
 
 namespace f3m_00ccc260 {
@@ -31043,6 +31992,7 @@ void __cdecl FUN_00cd5de0()
 }
 
 // @f3 0x00cd2ec0
+// Start-up code: registers the setting "sConfirmContinue".
 #include <stdlib.h>
 
 namespace f3m_00cd2ec0 {
@@ -31081,6 +32031,7 @@ void __cdecl FUN_00cd2ec0()
 }
 
 // @f3 0x00cd41e0
+// Start-up code: registers the setting "sAlignEvil".
 #include <stdlib.h>
 
 namespace f3m_00cd41e0 {
@@ -31119,6 +32070,7 @@ void __cdecl FUN_00cd41e0()
 }
 
 // @f3 0x00cd3280
+// Start-up code: registers the setting "sButton".
 #include <stdlib.h>
 
 namespace f3m_00cd3280 {
@@ -31157,6 +32109,7 @@ void __cdecl FUN_00cd3280()
 }
 
 // @f3 0x00cc2300
+// Start-up code: registers the setting "fMagicTelekinesisComplexObjectDamping".
 #include <stdlib.h>
 
 namespace f3m_00cc2300 {
@@ -31195,6 +32148,7 @@ void __cdecl FUN_00cc2300()
 }
 
 // @f3 0x00cd0ee0
+// Start-up code: registers the setting "sNoSpareParts".
 #include <stdlib.h>
 
 namespace f3m_00cd0ee0 {
@@ -31233,6 +32187,7 @@ void __cdecl FUN_00cd0ee0()
 }
 
 // @f3 0x00cc69e0
+// Start-up code: registers the setting "iHackingMinWords".
 #include <stdlib.h>
 
 namespace f3m_00cc69e0 {
@@ -31271,6 +32226,7 @@ void __cdecl FUN_00cc69e0()
 }
 
 // @f3 0x00cd8f00
+// Start-up code: registers the setting "sRadiationNotSick".
 #include <stdlib.h>
 
 namespace f3m_00cd8f00 {
@@ -31309,6 +32265,7 @@ void __cdecl FUN_00cd8f00()
 }
 
 // @f3 0x00cd6bc0
+// Start-up code: registers the setting "sSaveFailed".
 #include <stdlib.h>
 
 namespace f3m_00cd6bc0 {
@@ -31347,6 +32304,7 @@ void __cdecl FUN_00cd6bc0()
 }
 
 // @f3 0x00cc0320
+// Start-up code: registers the setting "fMagicRangeTargetCostMult".
 #include <stdlib.h>
 
 namespace f3m_00cc0320 {
@@ -31406,6 +32364,7 @@ void __cdecl FUN_00cd5d80()
 }
 
 // @f3 0x00cc4340
+// Start-up code: registers the setting "sAccept".
 #include <stdlib.h>
 
 namespace f3m_00cc4340 {
@@ -31444,6 +32403,7 @@ void __cdecl FUN_00cc4340()
 }
 
 // @f3 0x00cc4ca0
+// Start-up code: registers the setting "sQuestCompletedText".
 #include <stdlib.h>
 
 namespace f3m_00cc4ca0 {
@@ -31482,6 +32442,7 @@ void __cdecl FUN_00cc4ca0()
 }
 
 // @f3 0x00cc14c0
+// Start-up code: registers the setting "fMagicArmorPenaltyMax".
 #include <stdlib.h>
 
 namespace f3m_00cc14c0 {
@@ -31520,6 +32481,7 @@ void __cdecl FUN_00cc14c0()
 }
 
 // @f3 0x00cd8060
+// Start-up code: registers the setting "sNoChildUse".
 #include <stdlib.h>
 
 namespace f3m_00cd8060 {
@@ -31558,6 +32520,7 @@ void __cdecl FUN_00cd8060()
 }
 
 // @f3 0x00cc51e0
+// Start-up code: registers the setting "sBuy".
 #include <stdlib.h>
 
 namespace f3m_00cc51e0 {
@@ -31596,6 +32559,7 @@ void __cdecl FUN_00cc51e0()
 }
 
 // @f3 0x00ccfc20
+// Start-up code: registers the setting "sRSMShapeOption38".
 #include <stdlib.h>
 
 namespace f3m_00ccfc20 {
@@ -31634,6 +32598,7 @@ void __cdecl FUN_00ccfc20()
 }
 
 // @f3 0x00cc3bc0
+// Start-up code: registers the setting "fReflectedAbsorbChanceReduction".
 #include <stdlib.h>
 
 namespace f3m_00cc3bc0 {
@@ -31672,6 +32637,7 @@ void __cdecl FUN_00cc3bc0()
 }
 
 // @f3 0x00cc2c60
+// Start-up code: registers the setting "iShockNumBolts".
 #include <stdlib.h>
 
 namespace f3m_00cc2c60 {
@@ -31710,6 +32676,7 @@ void __cdecl FUN_00cc2c60()
 }
 
 // @f3 0x00cd8cc0
+// Start-up code: registers the setting "sAttributeDamaged".
 #include <stdlib.h>
 
 namespace f3m_00cd8cc0 {
@@ -31748,6 +32715,7 @@ void __cdecl FUN_00cd8cc0()
 }
 
 // @f3 0x00cd1ae0
+// Start-up code: registers the setting "sSettings".
 #include <stdlib.h>
 
 namespace f3m_00cd1ae0 {
@@ -31786,6 +32754,7 @@ void __cdecl FUN_00cd1ae0()
 }
 
 // @f3 0x00cd02e0
+// Start-up code: registers the setting "sRSMToneOption04".
 #include <stdlib.h>
 
 namespace f3m_00cd02e0 {
@@ -31824,6 +32793,7 @@ void __cdecl FUN_00cd02e0()
 }
 
 // @f3 0x00cca220
+// Start-up code: registers the setting "sPlayAudio".
 #include <stdlib.h>
 
 namespace f3m_00cca220 {
@@ -31862,6 +32832,7 @@ void __cdecl FUN_00cca220()
 }
 
 // @f3 0x00cced80
+// Start-up code: registers the setting "sRSMRandomize".
 #include <stdlib.h>
 
 namespace f3m_00cced80 {
@@ -31900,6 +32871,7 @@ void __cdecl FUN_00cced80()
 }
 
 // @f3 0x00cc1ca0
+// Start-up code: registers the setting "fMagicPlayerMinimumInvisibility".
 #include <stdlib.h>
 
 namespace f3m_00cc1ca0 {
@@ -31938,6 +32910,7 @@ void __cdecl FUN_00cc1ca0()
 }
 
 // @f3 0x00cdec70
+// Start-up code: registers the setting "fEyePitchMaxOffsetEmotionAngry".
 #include <stdlib.h>
 
 namespace f3m_00cdec70 {
@@ -31976,6 +32949,7 @@ void __cdecl FUN_00cdec70()
 }
 
 // @f3 0x00cd4120
+// Start-up code: registers the setting "sAlignGood".
 #include <stdlib.h>
 
 namespace f3m_00cd4120 {
@@ -32014,6 +32988,7 @@ void __cdecl FUN_00cd4120()
 }
 
 // @f3 0x00cc1040
+// Start-up code: registers the setting "fMagicCloudLifeScale".
 #include <stdlib.h>
 
 namespace f3m_00cc1040 {
@@ -32052,6 +33027,7 @@ void __cdecl FUN_00cc1040()
 }
 
 // @f3 0x00ccf5c0
+// Start-up code: registers the setting "sRSMShapeOption12".
 #include <stdlib.h>
 
 namespace f3m_00ccf5c0 {
@@ -32090,6 +33066,7 @@ void __cdecl FUN_00ccf5c0()
 }
 
 // @f3 0x00cc4ee0
+// Start-up code: registers the setting "sDefaultMessage".
 #include <stdlib.h>
 
 namespace f3m_00cc4ee0 {
@@ -32128,6 +33105,7 @@ void __cdecl FUN_00cc4ee0()
 }
 
 // @f3 0x00ccd1c0
+// Start-up code: registers the setting "sSkintintpurple".
 #include <stdlib.h>
 
 namespace f3m_00ccd1c0 {
@@ -32166,6 +33144,7 @@ void __cdecl FUN_00ccd1c0()
 }
 
 // @f3 0x00cc1fa0
+// Start-up code: registers the setting "fMagicTelekinesisMoveMax".
 #include <stdlib.h>
 
 namespace f3m_00cc1fa0 {
@@ -32204,6 +33183,7 @@ void __cdecl FUN_00cc1fa0()
 }
 
 // @f3 0x00cccd40
+// Start-up code: registers the setting "sNosenostrilssmall".
 #include <stdlib.h>
 
 namespace f3m_00cccd40 {
@@ -32242,6 +33222,7 @@ void __cdecl FUN_00cccd40()
 }
 
 // @f3 0x00cd6da0
+// Start-up code: registers the setting "sYesRestart".
 #include <stdlib.h>
 
 namespace f3m_00cd6da0 {
@@ -32280,6 +33261,7 @@ void __cdecl FUN_00cd6da0()
 }
 
 // @f3 0x00cc1d60
+// Start-up code: registers the setting "fMagicLightForwardOffset".
 #include <stdlib.h>
 
 namespace f3m_00cc1d60 {
@@ -32318,6 +33300,7 @@ void __cdecl FUN_00cc1d60()
 }
 
 // @f3 0x00ccfda0
+// Start-up code: registers the setting "sRSMShapeOption42".
 #include <stdlib.h>
 
 namespace f3m_00ccfda0 {
@@ -32356,6 +33339,7 @@ void __cdecl FUN_00ccfda0()
 }
 
 // @f3 0x00cc6ce0
+// Start-up code: registers the setting "sValue".
 #include <stdlib.h>
 
 namespace f3m_00cc6ce0 {
@@ -32394,6 +33378,7 @@ void __cdecl FUN_00cc6ce0()
 }
 
 // @f3 0x00cdec10
+// Start-up code: registers the setting "fEyeHeadingMinOffsetEmotionSad".
 #include <stdlib.h>
 
 namespace f3m_00cdec10 {
@@ -32432,6 +33417,7 @@ void __cdecl FUN_00cdec10()
 }
 
 // @f3 0x00cc3800
+// Start-up code: registers the setting "fAbsorbCoreColorB".
 #include <stdlib.h>
 
 namespace f3m_00cc3800 {
@@ -32470,6 +33456,7 @@ void __cdecl FUN_00cc3800()
 }
 
 // @f3 0x00cdeeb0
+// Start-up code: registers the setting "fEyeHeadingMaxOffsetEmotionFear".
 #include <stdlib.h>
 
 namespace f3m_00cdeeb0 {
@@ -32508,6 +33495,7 @@ void __cdecl FUN_00cdeeb0()
 }
 
 // @f3 0x00cd82a0
+// Start-up code: registers the setting "sGotAwayWithStealing".
 #include <stdlib.h>
 
 namespace f3m_00cd82a0 {
@@ -32546,6 +33534,7 @@ void __cdecl FUN_00cd82a0()
 }
 
 // @f3 0x00cd4b40
+// Start-up code: registers the setting "fVATSMaxEngageDistance".
 #include <stdlib.h>
 
 namespace f3m_00cd4b40 {
@@ -32584,6 +33573,7 @@ void __cdecl FUN_00cd4b40()
 }
 
 // @f3 0x00cc8fc0
+// Start-up code: registers the setting "sInventoryWeapons".
 #include <stdlib.h>
 
 namespace f3m_00cc8fc0 {
@@ -32622,6 +33612,7 @@ void __cdecl FUN_00cc8fc0()
 }
 
 // @f3 0x00cc38c0
+// Start-up code: registers the setting "fAbsorbGlowColorG".
 #include <stdlib.h>
 
 namespace f3m_00cc38c0 {
@@ -32660,6 +33651,7 @@ void __cdecl FUN_00cc38c0()
 }
 
 // @f3 0x00cde3d0
+// Start-up code: registers the setting "fBlinkUpTime".
 #include <stdlib.h>
 
 namespace f3m_00cde3d0 {
@@ -32698,6 +33690,7 @@ void __cdecl FUN_00cde3d0()
 }
 
 // @f3 0x00cc0fe0
+// Start-up code: registers the setting "fMagicCloudSpeedBase".
 #include <stdlib.h>
 
 namespace f3m_00cc0fe0 {
@@ -32736,6 +33729,7 @@ void __cdecl FUN_00cc0fe0()
 }
 
 // @f3 0x00ccc500
+// Start-up code: registers the setting "sForeheadsmall".
 #include <stdlib.h>
 
 namespace f3m_00ccc500 {
@@ -32774,6 +33768,7 @@ void __cdecl FUN_00ccc500()
 }
 
 // @f3 0x00cd8720
+// Start-up code: registers the setting "sNoFastTravelCell".
 #include <stdlib.h>
 
 namespace f3m_00cd8720 {
@@ -32812,6 +33807,7 @@ void __cdecl FUN_00cd8720()
 }
 
 // @f3 0x00cd73a0
+// Start-up code: registers the setting "sPoisonConfirmMessage".
 #include <stdlib.h>
 
 namespace f3m_00cd73a0 {
@@ -32850,6 +33846,7 @@ void __cdecl FUN_00cd73a0()
 }
 
 // @f3 0x00cd7460
+// Start-up code: registers the setting "sEssentialCharacterDown".
 #include <stdlib.h>
 
 namespace f3m_00cd7460 {
@@ -32888,6 +33885,7 @@ void __cdecl FUN_00cd7460()
 }
 
 // @f3 0x00cd6a40
+// Start-up code: registers the setting "sAutoLoading".
 #include <stdlib.h>
 
 namespace f3m_00cd6a40 {
@@ -32926,6 +33924,7 @@ void __cdecl FUN_00cd6a40()
 }
 
 // @f3 0x00ccaee0
+// Start-up code: registers the setting "sBald".
 #include <stdlib.h>
 
 namespace f3m_00ccaee0 {
@@ -32964,6 +33963,7 @@ void __cdecl FUN_00ccaee0()
 }
 
 // @f3 0x00cdfbf0
+// Start-up code: registers the setting "fTreeWindVariance".
 #include <stdlib.h>
 
 namespace f3m_00cdfbf0 {
@@ -33002,6 +34002,7 @@ void __cdecl FUN_00cdfbf0()
 }
 
 // @f3 0x00cd00a0
+// Start-up code: registers the setting "sRSMShapeOption53".
 #include <stdlib.h>
 
 namespace f3m_00cd00a0 {
@@ -33040,6 +34041,7 @@ void __cdecl FUN_00cd00a0()
 }
 
 // @f3 0x00cc3b00
+// Start-up code: registers the setting "iMaxPlayerSummonedCreatures".
 #include <stdlib.h>
 
 namespace f3m_00cc3b00 {
@@ -33078,6 +34080,7 @@ void __cdecl FUN_00cc3b00()
 }
 
 // @f3 0x00cd7a00
+// Start-up code: registers the setting "sMagnitudeIsLevelText".
 #include <stdlib.h>
 
 namespace f3m_00cd7a00 {
@@ -33116,6 +34119,7 @@ void __cdecl FUN_00cd7a00()
 }
 
 // @f3 0x00cd5800
+// Start-up code: registers the setting "sNoLockPickIfCrimeAlert".
 #include <stdlib.h>
 
 namespace f3m_00cd5800 {
@@ -33154,6 +34158,7 @@ void __cdecl FUN_00cd5800()
 }
 
 // @f3 0x00cc5fc0
+// Start-up code: registers the setting "sHackingIntro09".
 #include <stdlib.h>
 
 namespace f3m_00cc5fc0 {
@@ -33192,6 +34197,7 @@ void __cdecl FUN_00cc5fc0()
 }
 
 // @f3 0x00cd9140
+// Start-up code: registers the setting "sPCControlsTextNone".
 #include <stdlib.h>
 
 namespace f3m_00cd9140 {
@@ -33230,6 +34236,7 @@ void __cdecl FUN_00cd9140()
 }
 
 // @f3 0x00cde790
+// Start-up code: registers the setting "fTrackDeadZoneZ".
 #include <stdlib.h>
 
 namespace f3m_00cde790 {
@@ -33268,6 +34275,7 @@ void __cdecl FUN_00cde790()
 }
 
 // @f3 0x00cd1f00
+// Start-up code: registers the setting "sMustRestart".
 #include <stdlib.h>
 
 namespace f3m_00cd1f00 {
@@ -33306,6 +34314,7 @@ void __cdecl FUN_00cd1f00()
 }
 
 // @f3 0x00cd5ea0
+// Start-up code: registers the setting "sSaveGameContentIsMissing".
 #include <stdlib.h>
 
 namespace f3m_00cd5ea0 {
@@ -33344,6 +34353,7 @@ void __cdecl FUN_00cd5ea0()
 }
 
 // @f3 0x00cd8a20
+// Start-up code: registers the setting "sLoadingArea".
 #include <stdlib.h>
 
 namespace f3m_00cd8a20 {
@@ -33382,6 +34392,7 @@ void __cdecl FUN_00cd8a20()
 }
 
 // @f3 0x00cd0100
+// Start-up code: registers the setting "sRSMShapeOption54".
 #include <stdlib.h>
 
 namespace f3m_00cd0100 {
@@ -33420,6 +34431,7 @@ void __cdecl FUN_00cd0100()
 }
 
 // @f3 0x00cc0c20
+// Start-up code: registers the setting "fMagicExplosionPowerBase".
 #include <stdlib.h>
 
 namespace f3m_00cc0c20 {
@@ -33458,6 +34470,7 @@ void __cdecl FUN_00cc0c20()
 }
 
 // @f3 0x00cd6ec0
+// Start-up code: registers the setting "sRestartToUseProfileContent".
 #include <stdlib.h>
 
 namespace f3m_00cd6ec0 {
@@ -33496,6 +34509,7 @@ void __cdecl FUN_00cd6ec0()
 }
 
 // @f3 0x00cc0d40
+// Start-up code: registers the setting "fMagicExplosionIncorporealMult".
 #include <stdlib.h>
 
 namespace f3m_00cc0d40 {
@@ -33534,6 +34548,7 @@ void __cdecl FUN_00cc0d40()
 }
 
 // @f3 0x00cc6080
+// Start-up code: registers the setting "sHackingIntro11".
 #include <stdlib.h>
 
 namespace f3m_00cc6080 {
@@ -33572,6 +34587,7 @@ void __cdecl FUN_00cc6080()
 }
 
 // @f3 0x00cc5840
+// Start-up code: registers the setting "sLevelProgress".
 #include <stdlib.h>
 
 namespace f3m_00cc5840 {
@@ -33610,6 +34626,7 @@ void __cdecl FUN_00cc5840()
 }
 
 // @f3 0x00cddae0
+// Start-up code: registers the setting "sHeadDamagedIcon".
 #include <stdlib.h>
 
 namespace f3m_00cddae0 {
@@ -33648,6 +34665,7 @@ void __cdecl FUN_00cddae0()
 }
 
 // @f3 0x00cc50c0
+// Start-up code: registers the setting "sNoSleepInOwnedBed".
 #include <stdlib.h>
 
 namespace f3m_00cc50c0 {
@@ -33686,6 +34704,7 @@ void __cdecl FUN_00cc50c0()
 }
 
 // @f3 0x00cc75e0
+// Start-up code: registers the setting "fDefaultNoticeTextDisplayTime".
 #include <stdlib.h>
 
 namespace f3m_00cc75e0 {
@@ -33724,6 +34743,7 @@ void __cdecl FUN_00cc75e0()
 }
 
 // @f3 0x00cd67a0
+// Start-up code: registers the setting "sCantSaveNow".
 #include <stdlib.h>
 
 namespace f3m_00cd67a0 {
@@ -33762,6 +34782,7 @@ void __cdecl FUN_00cd67a0()
 }
 
 // @f3 0x00ccb420
+// Start-up code: registers the setting "sGreen".
 #include <stdlib.h>
 
 namespace f3m_00ccb420 {
@@ -33800,6 +34821,7 @@ void __cdecl FUN_00ccb420()
 }
 
 // @f3 0x00ccc6e0
+// Start-up code: registers the setting "sJawNeck".
 #include <stdlib.h>
 
 namespace f3m_00ccc6e0 {
@@ -33838,6 +34860,7 @@ void __cdecl FUN_00ccc6e0()
 }
 
 // @f3 0x00cd6260
+// Start-up code: registers the setting "sMenuDisplayQuicksaveName".
 #include <stdlib.h>
 
 namespace f3m_00cd6260 {
@@ -33876,6 +34899,7 @@ void __cdecl FUN_00cd6260()
 }
 
 // @f3 0x00cded90
+// Start-up code: registers the setting "fEyeHeadingMinOffsetEmotionAngry".
 #include <stdlib.h>
 
 namespace f3m_00cded90 {
@@ -33914,6 +34938,7 @@ void __cdecl FUN_00cded90()
 }
 
 // @f3 0x00cc2480
+// Start-up code: registers the setting "fMagicNightEyeAmbient".
 #include <stdlib.h>
 
 namespace f3m_00cc2480 {
@@ -33952,6 +34977,7 @@ void __cdecl FUN_00cc2480()
 }
 
 // @f3 0x00cce6c0
+// Start-up code: registers the setting "iHairColor09".
 #include <stdlib.h>
 
 namespace f3m_00cce6c0 {
@@ -33990,6 +35016,7 @@ void __cdecl FUN_00cce6c0()
 }
 
 // @f3 0x00cd89c0
+// Start-up code: registers the setting "sPlayerLeavingBorderRegion".
 #include <stdlib.h>
 
 namespace f3m_00cd89c0 {
@@ -34028,6 +35055,7 @@ void __cdecl FUN_00cd89c0()
 }
 
 // @f3 0x00ccde80
+// Start-up code: registers the setting "sHairColor3".
 #include <stdlib.h>
 
 namespace f3m_00ccde80 {
@@ -34066,6 +35094,7 @@ void __cdecl FUN_00ccde80()
 }
 
 // @f3 0x00cd1540
+// Start-up code: registers the setting "sNoWaitInAir".
 #include <stdlib.h>
 
 namespace f3m_00cd1540 {
@@ -34104,6 +35133,7 @@ void __cdecl FUN_00cd1540()
 }
 
 // @f3 0x00cde5b0
+// Start-up code: registers the setting "fTrackMinZ".
 #include <stdlib.h>
 
 namespace f3m_00cde5b0 {
@@ -34142,6 +35172,7 @@ void __cdecl FUN_00cde5b0()
 }
 
 // @f3 0x00ccbf60
+// Start-up code: registers the setting "sCheekbonesshallow".
 #include <stdlib.h>
 
 namespace f3m_00ccbf60 {
@@ -34180,6 +35211,7 @@ void __cdecl FUN_00ccbf60()
 }
 
 // @f3 0x00cc4e20
+// Start-up code: registers the setting "sMissingName".
 #include <stdlib.h>
 
 namespace f3m_00cc4e20 {
@@ -34218,6 +35250,7 @@ void __cdecl FUN_00cc4e20()
 }
 
 // @f3 0x00cd0880
+// Start-up code: registers the setting "sRSMToneOption19".
 #include <stdlib.h>
 
 namespace f3m_00cd0880 {
@@ -34256,6 +35289,7 @@ void __cdecl FUN_00cd0880()
 }
 
 // @f3 0x00cd3700
+// Start-up code: registers the setting "sGFWLive".
 #include <stdlib.h>
 
 namespace f3m_00cd3700 {
@@ -34294,6 +35328,7 @@ void __cdecl FUN_00cd3700()
 }
 
 // @f3 0x00cc2ea0
+// Start-up code: registers the setting "fShockGlowColorG".
 #include <stdlib.h>
 
 namespace f3m_00cc2ea0 {
@@ -34332,6 +35367,7 @@ void __cdecl FUN_00cc2ea0()
 }
 
 // @f3 0x00cc6a40
+// Start-up code: registers the setting "iHackingMaxWords".
 #include <stdlib.h>
 
 namespace f3m_00cc6a40 {
@@ -34370,6 +35406,7 @@ void __cdecl FUN_00cc6a40()
 }
 
 // @f3 0x00cce3c0
+// Start-up code: registers the setting "iHairColor01".
 #include <stdlib.h>
 
 namespace f3m_00cce3c0 {
@@ -34408,6 +35445,7 @@ void __cdecl FUN_00cce3c0()
 }
 
 // @f3 0x00cd2500
+// Start-up code: registers the setting "sHUDColor".
 #include <stdlib.h>
 
 namespace f3m_00cd2500 {
@@ -34446,6 +35484,7 @@ void __cdecl FUN_00cd2500()
 }
 
 // @f3 0x00cc7d60
+// Start-up code: registers the setting "sKarmaMinorLostImage".
 #include <stdlib.h>
 
 namespace f3m_00cc7d60 {
@@ -34484,6 +35523,7 @@ void __cdecl FUN_00cc7d60()
 }
 
 // @f3 0x00cd7040
+// Start-up code: registers the setting "sLoadingContentMessage".
 #include <stdlib.h>
 
 namespace f3m_00cd7040 {
@@ -34522,6 +35562,7 @@ void __cdecl FUN_00cd7040()
 }
 
 // @f3 0x00ccba20
+// Start-up code: registers the setting "sSkin".
 #include <stdlib.h>
 
 namespace f3m_00ccba20 {
@@ -34560,6 +35601,7 @@ void __cdecl FUN_00ccba20()
 }
 
 // @f3 0x00cc5540
+// Start-up code: registers the setting "sAttributesTitle".
 #include <stdlib.h>
 
 namespace f3m_00cc5540 {
@@ -34598,6 +35640,7 @@ void __cdecl FUN_00cc5540()
 }
 
 // @f3 0x00ccd820
+// Start-up code: registers the setting "sEyebrowslow".
 #include <stdlib.h>
 
 namespace f3m_00ccd820 {
@@ -34636,6 +35679,7 @@ void __cdecl FUN_00ccd820()
 }
 
 // @f3 0x00ccd220
+// Start-up code: registers the setting "sCheekblush".
 #include <stdlib.h>
 
 namespace f3m_00ccd220 {
@@ -34674,6 +35718,7 @@ void __cdecl FUN_00ccd220()
 }
 
 // @f3 0x00cced20
+// Start-up code: registers the setting "sRSMPreset".
 #include <stdlib.h>
 
 namespace f3m_00cced20 {
@@ -34712,6 +35757,7 @@ void __cdecl FUN_00cced20()
 }
 
 // @f3 0x00cce0c0
+// Start-up code: registers the setting "sHairColor9".
 #include <stdlib.h>
 
 namespace f3m_00cce0c0 {
@@ -34750,6 +35796,7 @@ void __cdecl FUN_00cce0c0()
 }
 
 // @f3 0x00cd0b20
+// Start-up code: registers the setting "sRSMToneOption26".
 #include <stdlib.h>
 
 namespace f3m_00cd0b20 {
@@ -34788,6 +35835,7 @@ void __cdecl FUN_00cd0b20()
 }
 
 // @f3 0x00cca160
+// Start-up code: registers the setting "sAudioNote".
 #include <stdlib.h>
 
 namespace f3m_00cca160 {
@@ -34826,6 +35874,7 @@ void __cdecl FUN_00cca160()
 }
 
 // @f3 0x00cd33a0
+// Start-up code: registers the setting "sKeyLocked".
 #include <stdlib.h>
 
 namespace f3m_00cd33a0 {
@@ -34864,6 +35913,7 @@ void __cdecl FUN_00cd33a0()
 }
 
 // @f3 0x00cd0160
+// Start-up code: registers the setting "sRSMShapeOption55".
 #include <stdlib.h>
 
 namespace f3m_00cd0160 {
@@ -34902,6 +35952,7 @@ void __cdecl FUN_00cd0160()
 }
 
 // @f3 0x00cd76a0
+// Start-up code: registers the setting "sSuccessfulSneakAttackEnd".
 #include <stdlib.h>
 
 namespace f3m_00cd76a0 {
@@ -34940,6 +35991,7 @@ void __cdecl FUN_00cd76a0()
 }
 
 // @f3 0x00cd5aa0
+// Start-up code: registers the setting "sLocked".
 #include <stdlib.h>
 
 namespace f3m_00cd5aa0 {
@@ -34978,6 +36030,7 @@ void __cdecl FUN_00cd5aa0()
 }
 
 // @f3 0x00cccb00
+// Start-up code: registers the setting "sMouthChin".
 #include <stdlib.h>
 
 namespace f3m_00cccb00 {
@@ -35016,6 +36069,7 @@ void __cdecl FUN_00cccb00()
 }
 
 // @f3 0x00cd7e20
+// Start-up code: registers the setting "sChemsWornOff".
 #include <stdlib.h>
 
 namespace f3m_00cd7e20 {
@@ -35054,6 +36108,7 @@ void __cdecl FUN_00cd7e20()
 }
 
 // @f3 0x00cd5140
+// Start-up code: registers the setting "sCantUnequipGeneric".
 #include <stdlib.h>
 
 namespace f3m_00cd5140 {
@@ -35092,6 +36147,7 @@ void __cdecl FUN_00cd5140()
 }
 
 // @f3 0x00cd6560
+// Start-up code: registers the setting "sSaveGameNoLongerAvailable".
 #include <stdlib.h>
 
 namespace f3m_00cd6560 {
@@ -35147,6 +36203,7 @@ void __cdecl FUN_00cd5ca0()
 }
 
 // @f3 0x00cccda0
+// Start-up code: registers the setting "sNosenostrilswide".
 #include <stdlib.h>
 
 namespace f3m_00cccda0 {
@@ -35185,6 +36242,7 @@ void __cdecl FUN_00cccda0()
 }
 
 // @f3 0x00ccdee0
+// Start-up code: registers the setting "sHairColor4".
 #include <stdlib.h>
 
 namespace f3m_00ccdee0 {
@@ -35223,6 +36281,7 @@ void __cdecl FUN_00ccdee0()
 }
 
 // @f3 0x00cde970
+// Start-up code: registers the setting "fEyePitchMaxOffsetEmotionHappy".
 #include <stdlib.h>
 
 namespace f3m_00cde970 {
@@ -35261,6 +36320,7 @@ void __cdecl FUN_00cde970()
 }
 
 // @f3 0x00cc76a0
+// Start-up code: registers the setting "sHUDRads".
 #include <stdlib.h>
 
 namespace f3m_00cc76a0 {
@@ -35299,6 +36359,7 @@ void __cdecl FUN_00cc76a0()
 }
 
 // @f3 0x00cd4cc0
+// Start-up code: registers the setting "sCantEquipBrokenItem".
 #include <stdlib.h>
 
 namespace f3m_00cd4cc0 {
@@ -35337,6 +36398,7 @@ void __cdecl FUN_00cd4cc0()
 }
 
 // @f3 0x00cc4760
+// Start-up code: registers the setting "sDone".
 #include <stdlib.h>
 
 namespace f3m_00cc4760 {
@@ -35375,6 +36437,7 @@ void __cdecl FUN_00cc4760()
 }
 
 // @f3 0x00cd48a0
+// Start-up code: registers the setting "sVatsBodyPart".
 #include <stdlib.h>
 
 namespace f3m_00cd48a0 {
@@ -35413,6 +36476,7 @@ void __cdecl FUN_00cd48a0()
 }
 
 // @f3 0x00cd2020
+// Start-up code: registers the setting "sOldDownloadsAvailable".
 #include <stdlib.h>
 
 namespace f3m_00cd2020 {
@@ -35451,6 +36515,7 @@ void __cdecl FUN_00cd2020()
 }
 
 // @f3 0x00cd0400
+// Start-up code: registers the setting "sRSMToneOption07".
 namespace f3m_00cd0400 {
 struct Subject_cd0400;
 struct Manager_cd0400 { virtual void v00(); virtual void Register(Subject_cd0400* setting); };
@@ -35474,6 +36539,7 @@ void __cdecl FUN_00cd0400()
 }   // namespace f3m_00cd0400
 
 // @f3 0x00cddc00
+// Start-up code: registers the setting "sRightLegDamagedIcon".
 #include <stdlib.h>
 
 namespace f3m_00cddc00 {
@@ -35512,6 +36578,7 @@ void __cdecl FUN_00cddc00()
 }
 
 // @f3 0x00cc4580
+// Start-up code: registers the setting "sYour".
 #include <stdlib.h>
 
 namespace f3m_00cc4580 {
@@ -35550,6 +36617,7 @@ void __cdecl FUN_00cc4580()
 }
 
 // @f3 0x00cc2000
+// Start-up code: registers the setting "fMagicTelekinesisDistanceMin".
 #include <stdlib.h>
 
 namespace f3m_00cc2000 {
@@ -35588,6 +36656,7 @@ void __cdecl FUN_00cc2000()
 }
 
 // @f3 0x00cc0e00
+// Start-up code: registers the setting "fMagicExplosionClutterMult".
 #include <stdlib.h>
 namespace f3m_00cc0e00 {
 struct Setting;
@@ -35612,6 +36681,7 @@ void __cdecl FUN_00cc0e00()
 }
 
 // @f3 0x00ccaf40
+// Start-up code: registers the setting "sEntryInstructions1".
 #include <stdlib.h>
 namespace f3m_00ccaf40 {
 struct Setting;
@@ -35636,6 +36706,7 @@ void __cdecl FUN_00ccaf40()
 }
 
 // @f3 0x00cd5980
+// Start-up code: registers the setting "sCloseButton".
 #include <stdlib.h>
 namespace f3m_00cd5980 {
 struct Setting;
@@ -35660,6 +36731,7 @@ void __cdecl FUN_00cd5980()
 }
 
 // @f3 0x00ccee40
+// Start-up code: registers the setting "sRSMGreenAbbrev".
 #include <stdlib.h>
 namespace f3m_00ccee40 {
 struct Setting;
@@ -35684,6 +36756,7 @@ void __cdecl FUN_00ccee40()
 }
 
 // @f3 0x00cd4ba0
+// Start-up code: registers the setting "sVATSMessageLowAP".
 #include <stdlib.h>
 namespace f3m_00cd4ba0 {
 struct Setting;
@@ -35708,6 +36781,7 @@ void __cdecl FUN_00cd4ba0()
 }
 
 // @f3 0x00cce900
+// Start-up code: registers the setting "iHairColor15".
 #include <stdlib.h>
 namespace f3m_00cce900 {
 struct Setting;
@@ -35732,6 +36806,7 @@ void __cdecl FUN_00cce900()
 }
 
 // @f3 0x00cd1000
+// Start-up code: registers the setting "sNoRepairInCombat".
 #include <stdlib.h>
 
 namespace f3m_00cd1000 {
@@ -35755,6 +36830,7 @@ void __cdecl FUN_00cd1000()
 }
 
 // @f3 0x00cc9aa0
+// Start-up code: registers the setting "sMoveMarkerQuestion".
 #include <stdlib.h>
 namespace f3m_00cc9aa0 {
 struct Setting;
@@ -35779,6 +36855,7 @@ void __cdecl FUN_00cc9aa0()
 }
 
 // @f3 0x00cc8120
+// Start-up code: registers the setting "fQuestCinematicObjectiveFadeIn".
 #include <stdlib.h>
 namespace f3m_00cc8120 {
 struct Setting;
@@ -35803,6 +36880,7 @@ void __cdecl FUN_00cc8120()
 }
 
 // @f3 0x00cca520
+// Start-up code: registers the setting "fWorldMapMinZoom".
 #include <stdlib.h>
 namespace f3m_00cca520 {
 struct Setting;
@@ -35827,6 +36905,7 @@ void __cdecl FUN_00cca520()
 }
 
 // @f3 0x00cc7100
+// Start-up code: registers the setting "fDialogFocalDepthRange".
 #include <stdlib.h>
 namespace f3m_00cc7100 {
 struct Setting;
@@ -35851,6 +36930,7 @@ void __cdecl FUN_00cc7100()
 }
 
 // @f3 0x00ccd340
+// Start-up code: registers the setting "sBeardcheeks".
 #include <stdlib.h>
 namespace f3m_00ccd340 {
 struct Setting;
@@ -35875,6 +36955,7 @@ void __cdecl FUN_00ccd340()
 }
 
 // @f3 0x00cc0200
+// Start-up code: registers the setting "fMagicFatigueDrainMult".
 #include <stdlib.h>
 namespace f3m_00cc0200 {
 struct Setting;
@@ -35899,6 +36980,7 @@ void __cdecl FUN_00cc0200()
 }
 
 // @f3 0x00cdf030
+// Start-up code: registers the setting "fEyeHeadingMaxOffsetEmotionNeutral".
 #include <stdlib.h>
 namespace f3m_00cdf030 {
 struct Setting;
@@ -35923,6 +37005,7 @@ void __cdecl FUN_00cdf030()
 }
 
 // @f3 0x00cc0680
+// Start-up code: registers the setting "fMagicEnchantmentChargeBase".
 #include <stdlib.h>
 
 namespace f3m_00cc0680 {
@@ -35948,6 +37031,7 @@ void __cdecl FUN_00cc0680()
 }
 
 // @f3 0x00cd1ba0
+// Start-up code: registers the setting "sQuit".
 #include <stdlib.h>
 
 namespace f3m_00cd1ba0 {
@@ -35973,6 +37057,7 @@ void __cdecl FUN_00cd1ba0()
 }
 
 // @f3 0x00cded30
+// Start-up code: registers the setting "fEyeHeadingMaxOffsetEmotionAngry".
 #include <stdlib.h>
 namespace f3m_00cded30 {
 struct Setting;
@@ -35997,6 +37082,7 @@ void __cdecl FUN_00cded30()
 }
 
 // @f3 0x00ccc200
+// Start-up code: registers the setting "sChinshallow".
 #include <stdlib.h>
 namespace f3m_00ccc200 {
 struct Setting;
@@ -36021,6 +37107,7 @@ void __cdecl FUN_00ccc200()
 }
 
 // @f3 0x00cc8600
+// Start-up code: registers the setting "iHUDCompassIconBlinkMaxDist".
 #include <stdlib.h>
 namespace f3m_00cc8600 {
 struct Setting;
@@ -36045,6 +37132,7 @@ void __cdecl FUN_00cc8600()
 }
 
 // @f3 0x00cc84e0
+// Start-up code: registers the setting "sSneakDanger".
 #include <stdlib.h>
 namespace f3m_00cc84e0 {
 struct Setting;
@@ -36069,6 +37157,7 @@ void __cdecl FUN_00cc84e0()
 }
 
 // @f3 0x00cc6fe0
+// Start-up code: registers the setting "fDialogZoomInSeconds".
 #include <stdlib.h>
 
 namespace f3m_00cc6fe0 {
@@ -36094,6 +37183,7 @@ void __cdecl FUN_00cc6fe0()
 }
 
 // @f3 0x00cc53c0
+// Start-up code: registers the setting "sNotEnoughCaps".
 #include <stdlib.h>
 namespace f3m_00cc53c0 {
 struct Setting;
@@ -36118,6 +37208,7 @@ void __cdecl FUN_00cc53c0()
 }
 
 // @f3 0x00cc54e0
+// Start-up code: registers the setting "sCancelBarter".
 #include <stdlib.h>
 namespace f3m_00cc54e0 {
 struct Setting;
@@ -36141,6 +37232,7 @@ void __cdecl FUN_00cc54e0()
 }
 
 // @f3 0x00ccd640
+// Start-up code: registers the setting "sEyeliner".
 #include <stdlib.h>
 extern RegistrySetting DAT_00f63f08;
 namespace f3m_00ccd640 {
@@ -36154,6 +37246,7 @@ void __cdecl FUN_00ccd640()
 }   // namespace f3m_00ccd640
 
 // @f3 0x00cd3220
+// Start-up code: registers the setting "sActionMapping".
 #include <stdlib.h>
 namespace f3m_00cd3220 {
 struct Setting;
@@ -36178,6 +37271,7 @@ void __cdecl FUN_00cd3220()
 }
 
 // @f3 0x00cd5fc0
+// Start-up code: registers the setting "sSaveNotAvailable".
 #include <stdlib.h>
 namespace f3m_00cd5fc0 {
 struct Setting;
@@ -36202,6 +37296,7 @@ void __cdecl FUN_00cd5fc0()
 }
 
 // @f3 0x00cd7640
+// Start-up code: registers the setting "sSuccessfulSneakAttackMain".
 #include <stdlib.h>
 extern RegistrySetting DAT_00f652b8;
 namespace f3m_00cd7640 {
@@ -36215,6 +37310,7 @@ void __cdecl FUN_00cd7640()
 }   // namespace f3m_00cd7640
 
 // @f3 0x00cc22a0
+// Start-up code: registers the setting "fMagicTelekinesisComplexSpringElasticity".
 #include <stdlib.h>
 namespace f3m_00cc22a0 {
 struct Setting;
@@ -36239,6 +37335,7 @@ void __cdecl FUN_00cc22a0()
 }
 
 // @f3 0x00ccc4a0
+// Start-up code: registers the setting "sEyestogether".
 #include <stdlib.h>
 namespace f3m_00ccc4a0 {
 struct Setting;
@@ -36263,6 +37360,7 @@ void __cdecl FUN_00ccc4a0()
 }
 
 // @f3 0x00cd4360
+// Start-up code: registers the setting "sStatsBody".
 #include <stdlib.h>
 namespace f3m_00cd4360 {
 struct Setting;
@@ -36287,6 +37385,7 @@ void __cdecl FUN_00cd4360()
 }
 
 // @f3 0x00cc36e0
+// Start-up code: registers the setting "iAbsorbNumBolts".
 #include <stdlib.h>
 namespace f3m_00cc36e0 {
 struct Setting;
@@ -36311,6 +37410,7 @@ void __cdecl FUN_00cc36e0()
 }
 
 // @f3 0x00cc9da0
+// Start-up code: registers the setting "sJournalTitleCompleted".
 #include <stdlib.h>
 namespace f3m_00cc9da0 {
 struct Setting;
@@ -36335,6 +37435,7 @@ void __cdecl FUN_00cc9da0()
 }
 
 // @f3 0x00cc1580
+// Start-up code: registers the setting "fWortcraftChanceLuckDenom".
 #include <stdlib.h>
 namespace f3m_00cc1580 {
 struct Setting;
@@ -36359,6 +37460,7 @@ void __cdecl FUN_00cc1580()
 }
 
 // @f3 0x00ccf1a0
+// Start-up code: registers the setting "sRSMShapeOption01".
 #include <stdlib.h>
 namespace f3m_00ccf1a0 {
 struct Setting;
@@ -36383,6 +37485,7 @@ void __cdecl FUN_00ccf1a0()
 }
 
 // @f3 0x00ccbd80
+// Start-up code: registers the setting "sFacethin".
 #include <stdlib.h>
 namespace f3m_00ccbd80 {
 struct Setting;
@@ -36407,6 +37510,7 @@ void __cdecl FUN_00ccbd80()
 }
 
 // @f3 0x00cd16c0
+// Start-up code: registers the setting "sNoSleepTrespass".
 #include <stdlib.h>
 namespace f3m_00cd16c0 {
 struct Setting;
@@ -36431,6 +37535,7 @@ void __cdecl FUN_00cd16c0()
 }
 
 // @f3 0x00cca400
+// Start-up code: registers the setting "sShowLocation".
 #include <stdlib.h>
 namespace f3m_00cca400 {
 struct Setting;
@@ -36456,6 +37561,7 @@ void __cdecl FUN_00cca400()
 }
 
 // @f3 0x00cc2fc0
+// Start-up code: registers the setting "fShockSegmentLength".
 namespace f3m_00cc2fc0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -36479,6 +37585,7 @@ void __cdecl FUN_00cc2fc0()
 }
 
 // @f3 0x00cdf090
+// Start-up code: registers the setting "fEyeHeadingMinOffsetEmotionNeutral".
 namespace f3m_00cdf090 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -36503,6 +37610,7 @@ void __cdecl FUN_00cdf090()
 }
 
 // @f3 0x00cc1880
+// Start-up code: registers the setting "fMagicSunDamageSunHiddenScale".
 #include <stdlib.h>
 namespace f3m_00cc1880 {
 struct Setting;
@@ -36527,6 +37635,7 @@ void __cdecl FUN_00cc1880()
 }
 
 // @f3 0x00cd1240
+// Start-up code: registers the setting "sHour".
 #include <stdlib.h>
 
 namespace f3m_00cd1240 {
@@ -36565,6 +37674,7 @@ void __cdecl FUN_00cd1240()
 }
 
 // @f3 0x00cd7ee0
+// Start-up code: registers the setting "sChemsWithdrawal".
 #include <stdlib.h>
 
 namespace f3m_00cd7ee0 {
@@ -36603,6 +37713,7 @@ void __cdecl FUN_00cd7ee0()
 }
 
 // @f3 0x00cd0f40
+// Start-up code: registers the setting "sRepairSkillTooLow".
 #include <stdlib.h>
 
 namespace f3m_00cd0f40 {
@@ -36641,6 +37752,7 @@ void __cdecl FUN_00cd0f40()
 }
 
 // @f3 0x00cd9200
+// Start-up code: registers the setting "sPCMenuHintA".
 #include <stdlib.h>
 
 namespace f3m_00cd9200 {
@@ -36679,6 +37791,7 @@ void __cdecl FUN_00cd9200()
 }
 
 // @f3 0x00cc97a0
+// Start-up code: registers the setting "sRequirementsText".
 #include <stdlib.h>
 
 namespace f3m_00cc97a0 {
@@ -36717,6 +37830,7 @@ void __cdecl FUN_00cc97a0()
 }
 
 // @f3 0x00cd0520
+// Start-up code: registers the setting "sRSMToneOption10".
 #include <stdlib.h>
 
 namespace f3m_00cd0520 {
@@ -36755,6 +37869,7 @@ void __cdecl FUN_00cd0520()
 }
 
 // @f3 0x00cca1c0
+// Start-up code: registers the setting "sRemaining".
 #include <stdlib.h>
 
 namespace f3m_00cca1c0 {
@@ -36793,6 +37908,7 @@ void __cdecl FUN_00cca1c0()
 }
 
 // @f3 0x00cc43a0
+// Start-up code: registers the setting "sNext".
 #include <stdlib.h>
 
 namespace f3m_00cc43a0 {
@@ -36831,6 +37947,7 @@ void __cdecl FUN_00cc43a0()
 }
 
 // @f3 0x00cd8480
+// Start-up code: registers the setting "sVampireTalk".
 #include <stdlib.h>
 
 namespace f3m_00cd8480 {
@@ -36869,6 +37986,7 @@ void __cdecl FUN_00cd8480()
 }
 
 // @f3 0x00ccf440
+// Start-up code: registers the setting "sRSMShapeOption08".
 namespace f3m_00ccf440 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -36892,6 +38010,7 @@ void __cdecl FUN_00ccf440()
 }
 
 // @f3 0x00cd54a0
+// Start-up code: registers the setting "sCanNotTrainHigher".
 namespace f3m_00cd54a0 {
 struct RegistrySetting;
 struct Manager { virtual void v00(); virtual void Register(RegistrySetting* setting); };
@@ -36916,6 +38035,7 @@ void __cdecl FUN_00cd54a0()
 }
 
 // @f3 0x00cca880
+// Start-up code: registers the setting "fLocalMapMaxZoom".
 #include <stdlib.h>
 namespace f3m_00cca880 {
 struct Setting;
@@ -36940,6 +38060,7 @@ void __cdecl FUN_00cca880()
 }
 
 // @f3 0x00cce840
+// Start-up code: registers the setting "iHairColor13".
 #include <stdlib.h>
 
 namespace f3m_00cce840 {
@@ -36978,6 +38099,7 @@ void __cdecl FUN_00cce840()
 }
 
 // @f3 0x00cd6320
+// Start-up code: registers the setting "sMenuDisplayLevelString".
 #include <stdlib.h>
 
 namespace f3m_00cd6320 {
@@ -37016,6 +38138,7 @@ void __cdecl FUN_00cd6320()
 }
 
 // @f3 0x00cc0740
+// Start-up code: registers the setting "fMagicEnchantmentDrainBase".
 namespace f3m_00cc0740 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37040,6 +38163,7 @@ void __cdecl FUN_00cc0740()
 }
 
 // @f3 0x00cc1e80
+// Start-up code: registers the setting "fMagicLightRadiusBase".
 namespace f3m_00cc1e80 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37064,6 +38188,7 @@ void __cdecl FUN_00cc1e80()
 }
 
 // @f3 0x00cc1c40
+// Start-up code: registers the setting "fItemPointsMult".
 #include <stdlib.h>
 
 namespace f3m_00cc1c40 {
@@ -37102,6 +38227,7 @@ void __cdecl FUN_00cc1c40()
 }
 
 // @f3 0x00cc25a0
+// Start-up code: registers the setting "iMagicMaxPotionsJourneyman".
 namespace f3m_00cc25a0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37126,6 +38252,7 @@ void __cdecl FUN_00cc25a0()
 }
 
 // @f3 0x00cc5660
+// Start-up code: registers the setting "sAttributesCount".
 namespace f3m_00cc5660 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37150,6 +38277,7 @@ void __cdecl FUN_00cc5660()
 }
 
 // @f3 0x00cc7880
+// Start-up code: registers the setting "sRadsPerSecond".
 namespace f3m_00cc7880 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37174,6 +38302,7 @@ void __cdecl FUN_00cc7880()
 }
 
 // @f3 0x00cc7f40
+// Start-up code: registers the setting "sHUDUseKey".
 namespace f3m_00cc7f40 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37198,6 +38327,7 @@ void __cdecl FUN_00cc7f40()
 }
 
 // @f3 0x00cc9620
+// Start-up code: registers the setting "sLevelUpPerkCounterPl".
 namespace f3m_00cc9620 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37222,6 +38352,7 @@ void __cdecl FUN_00cc9620()
 }
 
 // @f3 0x00cc96e0
+// Start-up code: registers the setting "sSkillIncreasedNum".
 namespace f3m_00cc96e0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37246,6 +38377,7 @@ void __cdecl FUN_00cc96e0()
 }
 
 // @f3 0x00cc9d40
+// Start-up code: registers the setting "sJournalTitleCurrent".
 namespace f3m_00cc9d40 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37270,6 +38402,7 @@ void __cdecl FUN_00cc9d40()
 }
 
 // @f3 0x00cca5e0
+// Start-up code: registers the setting "fWorldMapMarkerMinSize".
 namespace f3m_00cca5e0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37294,6 +38427,7 @@ void __cdecl FUN_00cca5e0()
 }
 
 // @f3 0x00ccd460
+// Start-up code: registers the setting "sBeardmoustache".
 namespace f3m_00ccd460 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37318,6 +38452,7 @@ void __cdecl FUN_00ccd460()
 }
 
 // @f3 0x00cd0040
+// Start-up code: registers the setting "sRSMShapeOption51".
 namespace f3m_00cd0040 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37342,6 +38477,7 @@ void __cdecl FUN_00cd0040()
 }
 
 // @f3 0x00cd5920
+// Start-up code: registers the setting "sPicksRemainingText".
 namespace f3m_00cd5920 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37366,6 +38502,7 @@ void __cdecl FUN_00cd5920()
 }
 
 // @f3 0x00cd6b00
+// Start-up code: registers the setting "sNewGame".
 namespace f3m_00cd6b00 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37390,6 +38527,7 @@ void __cdecl FUN_00cd6b00()
 }
 
 // @f3 0x00cd7160
+// Start-up code: registers the setting "sSaveGame".
 namespace f3m_00cd7160 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37414,6 +38552,7 @@ void __cdecl FUN_00cd7160()
 }
 
 // @f3 0x00cdee50
+// Start-up code: registers the setting "fEyePitchMinOffsetEmotionFear".
 namespace f3m_00cdee50 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37438,6 +38577,7 @@ void __cdecl FUN_00cdee50()
 }
 
 // @f3 0x00cdfd10
+// Start-up code: registers the setting "fLeafRockSpeedSwayInfluence".
 namespace f3m_00cdfd10 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37462,6 +38602,7 @@ void __cdecl FUN_00cdfd10()
 }
 
 // @f3 0x00cc5b40
+// Start-up code: registers the setting "iComputersDisplayRateMenus".
 #include <stdlib.h>
 namespace f3m_00cc5b40 {
 struct Setting;

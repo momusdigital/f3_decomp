@@ -317,6 +317,7 @@ QueuedHelmet::QueuedHelmet(HelmetActorData* actor, void* owner, unsigned int unu
 }   // namespace f3m_0042c010
 
 // @f3 0x004260d0
+// Proposed name (inferred, low confidence): QueuedKF::~QueuedKF
 #include <windows.h>
 namespace f3m_004260d0 {
 

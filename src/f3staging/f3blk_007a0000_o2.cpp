@@ -3876,6 +3876,7 @@ void __stdcall FUN_007a6d20(Obj7a6d20* o, int unused)
 }   // namespace f3m_007a6d20
 
 // @f3 0x007ad430
+// Proposed name (inferred, medium confidence): BSSimpleArray<UnreachableCoverLocation,1024>::_ConstructItems
 namespace f3m_007ad430 {
 inline void* operator new(unsigned int, void* p) { return p; }
 struct Elem7ad430 { int unk00; float value; Elem7ad430() { value = 0.0f; } };
@@ -5119,6 +5120,7 @@ void Owner299::FUN_007bca40(){if(Get()){Manager299*manager=link->manager;if(mana
 }   // namespace f3m_007bca40
 
 // @f3 0x007a9da0
+// Proposed name (inferred, low confidence): BSSimpleArray::Contains
 namespace f3m_007a9da0 {
 namespace f3m_007a9da0 {
 struct Array {
@@ -5184,6 +5186,7 @@ char __stdcall FUN_007a9c70(Outer* o) {
 }   // namespace f3m_007a9c70
 
 // @f3 0x007aa030
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00e1ab44;
 namespace f3m_007aa030 {
 extern void (__stdcall *DAT_00e1ab4c)(void*);
@@ -5541,6 +5544,7 @@ void FUN_007b2040_t::FUN_007b2040() {
 }   // namespace f3m_007b2040
 
 // @f3 0x007bdac0
+// Proposed name (inferred, medium confidence): hkArray::~hkArray
 namespace f3m_007bdac0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 namespace Free331{
@@ -5551,6 +5555,7 @@ void Array331::FUN_007bdac0(){if(!(capacityFlags&0x80000000)){unsigned int capac
 }   // namespace f3m_007bdac0
 
 // @f3 0x007a6690
+// Proposed name (inferred, medium confidence): CombatGroupStrategy::InitGroupStrategies
 namespace f3m_007a6690 {
 namespace Init347{
 extern void* DAT_0108c904[4];void* __cdecl FUN_007a65f0(unsigned int);
@@ -5567,6 +5572,7 @@ int O_7a8320::FUN_007a8320(int a, int b) { return FUN_007a7680(b, a); }
 }   // namespace f3m_007a8320
 
 // @f3 0x007a8340
+// Proposed name (inferred, low confidence): CombatManager::NotifyCombatGroupRemovedTarget
 namespace f3m_007a8340 {
 struct O_7a8340 { int FUN_007a76f0(int a, int b); int FUN_007a8340(int a, int b); };
 int O_7a8340::FUN_007a8340(int a, int b) { return FUN_007a76f0(b, a); }
@@ -6087,6 +6093,7 @@ void __stdcall FUN_007ae220(void* p, int n) { ((Heap_7ae220*)&DAT_01090a78)->FUN
 }   // namespace f3m_007ae220
 
 // @f3 0x007a9d50
+// Proposed name (inferred, low confidence): AStarOpenList::PopBest
 namespace f3m_007a9d50 {
 namespace task0906 {
 struct Node {int field00,field04,field08,field0c,field10; int m_14,m_18;};
@@ -6342,6 +6349,7 @@ SsArr0934* __fastcall FUN_007ae3e0(SsArr0934* object, int, unsigned int flags) {
 }   // namespace f3m_007ae3e0
 
 // @f3 0x007a13d0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace task1006 {
 struct Object;struct Table{void* slot0;void* slot4;void (__thiscall *Free)(Object*,void*);};
 extern Table DAT_00e1a640;
@@ -6350,6 +6358,7 @@ void Object::FUN_007a13d0(){void* old=data;table=&DAT_00e1a640;if(old){DAT_00e1a
 }
 
 // @f3 0x007adfc0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace task1015 {
 struct Object;struct Table{void* slot0;void* slot4;void (__thiscall *Free)(Object*,void*);};
 extern Table DAT_00e1aec0;
@@ -6358,6 +6367,7 @@ void Object::FUN_007adfc0(){void* old=data;table=&DAT_00e1aec0;if(old){DAT_00e1a
 }
 
 // @f3 0x007a3a50
+// Proposed name (inferred, medium confidence): BSSimpleArray<CombatMember,1024>::Add
 namespace f3m_007a3a50 {
 namespace n7a3a50 {
 struct Item { int a, b, c, d, e; };
@@ -6702,6 +6712,7 @@ bool FUN_007a4aa0_c::FUN_007a4aa0(n7a4aa0::Ref* skip, n7a4aa0::VecArray* out)
 }   // namespace f3m_007a4aa0
 
 // @f3 0x007ae240
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace task1026 {
 struct Object;struct Table{void* slot0;void* slot4;void (__thiscall *Free)(Object*,void*);};
 extern Table DAT_00e1aee8;
@@ -6726,6 +6737,7 @@ void Holder991::FUN_007aba20()
 }   // namespace f3m_007aba20
 
 // @f3 0x007a14c0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_007a14c0 {
 struct FUN_007a14c0 {
  virtual void Slot0();
@@ -6765,6 +6777,7 @@ void Object::FUN_007ab9a0(const Object* source){
 }   // namespace f3m_007ab9a0
 
 // @f3 0x007a1620
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_007a1620 {
 extern void (__stdcall* DAT_00e1a670)(void*);
 namespace task1003 {
@@ -6841,6 +6854,7 @@ FUN_007a9f60::~FUN_007a9f60() { Clear(true); }
 }   // namespace f3m_007a9f60
 
 // @f3 0x007a16b0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_007a16b0 {
 extern void (__stdcall* DAT_00e1a684)(void*);
 namespace task1008 {
@@ -6861,6 +6875,7 @@ FUN_007a16b0::~FUN_007a16b0() {
 }   // namespace f3m_007a16b0
 
 // @f3 0x007a16e0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00e1a6b0;
 namespace f3m_007a16e0 {
 namespace task1005 {
@@ -6920,6 +6935,7 @@ FUN_007a9ea0::~FUN_007a9ea0()
 }   // namespace f3m_007a9ea0
 
 // @f3 0x007ae0c0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_007ae0c0 {
 struct FUN_007ae0c0 {
  virtual void Slot0();
@@ -6981,6 +6997,7 @@ FUN_007ae270::~FUN_007ae270() {
 }   // namespace f3m_007ae270
 
 // @f3 0x007adf90
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_007adf90 {
 extern void (__stdcall *DAT_00e1ae98)(void*);
 struct FUN_007adf90 {
@@ -7024,6 +7041,7 @@ bool Object::FUN_007ac790(Cover* p) {
 }   // namespace f3m_007ac790
 
 // @f3 0x007a1510
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace Task1002 {
 struct Array;
 struct Table {void* slot0;void* allocate;void (__thiscall *free)(Array*,void*);};
@@ -7589,6 +7607,7 @@ void O_7bb0f0::FUN_007bb0f0(int idx, int bit) { if (DAT_00f705bc[idx * 8]) bits[
 }   // namespace f3m_007bb0f0
 
 // @f3 0x007aa200
+// Proposed name (inferred, medium confidence): BSScrapArray::BSScrapArray
 namespace f3m_007aa200 {
 namespace scrap_array_default_ctor {
 struct CombatPlanNode;struct CombatPlanLink;template<class N,class L> struct AStarNode;
@@ -7631,6 +7650,7 @@ template<> FUN_007aa390<CombatPlanLink*,1024>::FUN_007aa390() { allocator=DAT_01
 }   // namespace f3m_007aa390
 
 // @f3 0x007b9130
+// Proposed name (inferred, medium confidence): CombatUtilities::GetProjectileMaximumRange
 namespace n7b9130 {
 extern float DAT_0108cba8;
 struct Obj {
@@ -8643,6 +8663,7 @@ void __thiscall FUN_007a9480_cls::FUN_007a9480(unsigned int value)
 }   // namespace f3m_007a9480
 
 // @f3 0x007a2de0
+// Proposed name (inferred, low confidence): CombatGroup::SetMemberGroupStrategyAssignment
 namespace f3m_007a2de0 {
 struct Obj7A2DE0
 {
@@ -12002,6 +12023,7 @@ void Owner::FUN_007bbb40(Obj*obj,float t) {
 }   // namespace f3m_007bbb40
 
 // @f3 0x007bb250
+// Proposed name (inferred, low confidence): CombatWorldState::GetDebugText
 namespace f3m_007bb250 {
 namespace w7bb250 {
 struct Entry { const char* name; int unk04; }; extern Entry DAT_00f705b8[]; extern char DAT_00db3dd8[];
@@ -12689,6 +12711,7 @@ float __cdecl FUN_007b7b40(Ref* object,int flag) {
 }   // namespace f3m_007b7b40
 
 // @f3 0x007bda20
+// Proposed name (inferred, low confidence): hkLocalArray::~hkLocalArray
 extern int DAT_010f3170;
 namespace f3m_007bda20 {
 namespace f3m_007bda20 {
@@ -12745,6 +12768,7 @@ FUN_007bda20::~FUN_007bda20()
 }   // namespace f3m_007bda20
 
 // @f3 0x007b7a70
+// Proposed name (inferred, medium confidence): CombatUtilities::FindAngleOfProjectile
 namespace f3m_007b7a70 {
 float __cdecl FUN_007b7a70(float x, float y, float v, float g, bool high)
 {
@@ -14035,6 +14059,7 @@ void PathOwner::FUN_007a3270()
 }   // namespace f3m_007a3270
 
 // @f3 0x007aab10
+// Proposed name (inferred, low confidence): CombatPlanner::GetChildNodes
 namespace f3m_007aab10 {
 struct Entry {
     int unk00; int unk04; int unk08; int unk0c;
@@ -14539,6 +14564,7 @@ bool Owner7abde0::FUN_007abde0(Vector7abde0* out) {
 }   // namespace f3m_007abde0
 
 // @f3 0x007ab140
+// Proposed name (inferred, low confidence): DebugTree::DebugTree
 namespace f3m_007ab140 {
 namespace Init373{extern char DAT_00e1ac00;struct System{unsigned int unk00,unk04;void*first;void*second;void*First(){return first;}void*Second(){return second;}};extern System*DAT_0107a0d4;struct FUN_0048ea50{
 unsigned int unk00;
@@ -16166,6 +16192,7 @@ void __cdecl FUN_007b96f0(Context* context,const Point3* position,const PackedBo
 }   // namespace f3m_007b96f0
 
 // @f3 0x007bb9c0
+// Proposed name (inferred, low confidence): hkTransform::hkTransform
 namespace f3m_007bb9c0 {
 namespace Transform2038 {
 struct Input {
@@ -16867,6 +16894,7 @@ void Map7b69::FUN_007b6970(void* arg)
 }   // namespace f3m_007b6970
 
 // @f3 0x007b6060
+// Proposed name (inferred, medium confidence): CombatThreat::CombatThreat
 namespace f3m_007b6060 {
 struct FUN_007b6060 {
     int a;
@@ -16944,6 +16972,7 @@ Point __cdecl FUN_007b8070(Obj8070* object)
 }   // namespace f3m_007b8070
 
 // @f3 0x007aabd0
+// Proposed name (inferred, low confidence): CombatPlanner::CountDescendantNodes
 extern int DAT_00e1ab44;
 namespace f3m_007aabd0 {
 namespace f3m_007aabd0 {
@@ -22434,6 +22463,7 @@ Object* Owner::FUN_007a7fa0(Actor* actor, int request, int, int)
 }
 
 // @f3 0x007b9c70
+// Proposed name (inferred, low confidence): CombatUtilities::GetAimAngleOffset
 namespace f3m_007b9c70 {
 struct Owner9c {
     unsigned unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
@@ -26055,6 +26085,7 @@ void Owner::FUN_007b0fa0(bool flag)
 }   // namespace f3m_007b0fa0
 
 // @f3 0x007a3ca0
+// Proposed name (inferred, medium confidence): CombatGroup::ForceCombatGroupStrategy
 namespace f3m_007a3ca0 {
 namespace resetca0 {struct Owner;struct Local {
 int unk00;
@@ -27141,6 +27172,7 @@ AimPoint __cdecl CombatUtilities_GetProjectedPointForTarget(AimPoint kTarget, Ai
 }   // namespace f3m_007b8200
 
 // @f3 0x007aa400
+// Proposed name (inferred, medium confidence): AStarSearch<CombatPlanNode *,CombatPlanLink *>::ComputePath
 namespace f3m_007aa400 {
 namespace NativePathSearch5c5f90 {
 namespace PathSearch {
@@ -34383,6 +34415,7 @@ Vec3* __cdecl CombatUtilities_GetAngleToProjectedPoint(Vec3* out, Actor* actor, 
 }   // namespace f3m_007b9d70
 
 // @f3 0x007a9740
+// Proposed name (inferred, low confidence): CombatPlan::InsertStep
 #include <stddef.h>
 namespace NativeCombatPlan {
 struct Heap {
@@ -36083,6 +36116,7 @@ FUN_007a19a0::FUN_007a19a0(void* owner_) : unk00(0), owner(owner_), unk28(0), un
 }
 
 // @f3 0x007a4b50
+// Proposed name (inferred, low confidence): CombatGroup::UpdateClusters
 namespace f3m_007a4b50 {
 extern "C" void _ReadWriteBarrier();
 
@@ -38358,6 +38392,7 @@ void Owner::FUN_007a76f0(int key, const int* bit)
 }   // namespace f3m_007a76f0
 
 // @f3 0x007aaca0
+// Proposed name (inferred, medium confidence): DebugTree::InsertDebugTreeRecursively
 extern int DAT_00e1ab44;
 namespace f3m_007aaca0 {
 extern "C" __declspec(dllimport) long __stdcall SendMessageA(void*, unsigned, unsigned, long);
