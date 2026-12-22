@@ -238,7 +238,7 @@ namespace f3m_00a09840 {
 struct AllocB0 { void* FUN_008f6d30(int size, int tag); };
 extern AllocB0* (__stdcall *DAT_00d9b080)(int);
 struct MatrixB0 { float cells[16]; void FUN_008fda60(const MatrixB0&); };
-struct NiDynamicEffect_GetRTTI {
+struct FUN_00a74790 {
     int vptr00;
     short unk04;
     short unk06;
@@ -253,22 +253,22 @@ struct NiDynamicEffect_GetRTTI {
     unsigned char pad21[15];
     MatrixB0 m1;
     MatrixB0 m2;
-    NiDynamicEffect_GetRTTI();
-    static void* operator new(unsigned int size) { AllocB0* alloc = DAT_00d9b080(DAT_010f3170); NiDynamicEffect_GetRTTI* mem = (NiDynamicEffect_GetRTTI*)alloc->FUN_008f6d30(0xb0, 0x2c); *(short*)((char*)mem + 4) = 0xb0; return mem; }
+    FUN_00a74790();
+    static void* operator new(unsigned int size) { AllocB0* alloc = DAT_00d9b080(DAT_010f3170); FUN_00a74790* mem = (FUN_00a74790*)alloc->FUN_008f6d30(0xb0, 0x2c); *(short*)((char*)mem + 4) = 0xb0; return mem; }
 };
 struct SettingsB0 { int pad[4]; float scale; };
 struct OwnerB0 {
     int unk00;
-    NiDynamicEffect_GetRTTI* field4;
-    void FUN_008fc3f0(NiDynamicEffect_GetRTTI* dest, SettingsB0* settings);
-    void FUN_00a09840(NiDynamicEffect_GetRTTI* dest, SettingsB0* settings);
+    FUN_00a74790* field4;
+    void FUN_008fc3f0(FUN_00a74790* dest, SettingsB0* settings);
+    void FUN_00a09840(FUN_00a74790* dest, SettingsB0* settings);
 };
 
-void OwnerB0::FUN_00a09840(NiDynamicEffect_GetRTTI* dest, SettingsB0* settings)
+void OwnerB0::FUN_00a09840(FUN_00a74790* dest, SettingsB0* settings)
 {
-    NiDynamicEffect_GetRTTI* src = field4;
+    FUN_00a74790* src = field4;
     if (!dest)
-        dest = new NiDynamicEffect_GetRTTI();
+        dest = new FUN_00a74790();
     dest->f1c = src->f1c;
     dest->b20 = src->b20;
     dest->m1.FUN_008fda60(src->m1);
@@ -3997,7 +3997,7 @@ struct Allocator2377
 extern Allocator2377* (__stdcall* DAT_00d9b080)(int);
 void __cdecl FUN_009e10c0(void* memory);
 
-struct NiDynamicEffect_GetRTTI
+struct FUN_00a74790
 {
     void* vtable;
     unsigned short allocationSize, references;
@@ -4043,12 +4043,12 @@ struct NiDynamicEffect_GetRTTI
     int unka4;
     int unka8;
     int unkac;
-    NiDynamicEffect_GetRTTI();
+    FUN_00a74790();
 
     static void* operator new(unsigned int size)
     {
         Allocator2377* allocator = DAT_00d9b080(DAT_010f3170);
-        NiDynamicEffect_GetRTTI* memory = static_cast<NiDynamicEffect_GetRTTI*>(allocator->FUN_008f6d30(size, 0x2c));
+        FUN_00a74790* memory = static_cast<FUN_00a74790*>(allocator->FUN_008f6d30(size, 0x2c));
         memory->allocationSize = static_cast<unsigned short>(size);
         return memory;
     }
@@ -4061,7 +4061,7 @@ struct NiDynamicEffect_GetRTTI
 struct Owner2377
 {
     int unk00;
-    NiDynamicEffect_GetRTTI* payload;
+    FUN_00a74790* payload;
     int FUN_00a09970();
 };
 
@@ -4069,8 +4069,8 @@ struct Owner2377
 int Owner2377::FUN_00a09970()
 {
     if (!payload)
-        payload = new NiDynamicEffect_GetRTTI();
-    return sizeof(NiDynamicEffect_GetRTTI);
+        payload = new FUN_00a74790();
+    return sizeof(FUN_00a74790);
 }
 }   // namespace f3m_00a09970
 

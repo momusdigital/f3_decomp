@@ -5593,13 +5593,13 @@ struct ConstraintData : ConstraintBase
     Transform m_transformB;
 };
 
-struct NiDynamicEffect_GetRTTI : ConstraintData
+struct FUN_00a74790 : ConstraintData
 {
-    NiDynamicEffect_GetRTTI();
+    FUN_00a74790();
 };
 
 // pdb: hkpPointToPathConstraintData::hkpPointToPathConstraintData | hkpPointToPathConstraintData.obj | fnv360_0721_beta, caller_sim, medium
-NiDynamicEffect_GetRTTI::NiDynamicEffect_GetRTTI()
+FUN_00a74790::FUN_00a74790()
 {
     m_child = 0;
     m_1c = 0.0f;

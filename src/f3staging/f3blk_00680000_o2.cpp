@@ -4115,7 +4115,7 @@ bool __cdecl FUN_0068d990() { Timer990* timer=(Timer990*)DAT_01077448; if(timer 
 
 // @f3 0x0069e1a0
 namespace f3m_0069e1a0 {
-namespace SmallFloat { extern float DAT_01077acc;extern float DAT_01077ab8;extern float DAT_010779c8;float hkStringPtr_printf(float); }
+namespace SmallFloat { extern float DAT_01077acc;extern float DAT_01077ab8;extern float DAT_010779c8;float FUN_00ab5730(float); }
 struct FloatPair {
  int unk000;
  int unk004;
@@ -4292,7 +4292,7 @@ struct FloatPair {
 };
 // pdb: FOVATSEffectManager::UpdatePulse | FOVATSEffectManager.obj | fnv360_0822_debug, objopen_prop, low
 // pdb params: afTime
-void FloatPair::FUN_0069e1a0(float amount) { using namespace SmallFloat; amount *= DAT_01077acc; amount=2.0f*hkStringPtr_printf(amount); unk2AC=DAT_01077ab8*amount; unk2B0=amount*DAT_010779c8; }
+void FloatPair::FUN_0069e1a0(float amount) { using namespace SmallFloat; amount *= DAT_01077acc; amount=2.0f*FUN_00ab5730(amount); unk2AC=DAT_01077ab8*amount; unk2B0=amount*DAT_010779c8; }
 }   // namespace f3m_0069e1a0
 
 // @f3 0x0069e2a0
@@ -7407,11 +7407,11 @@ void __cdecl FUN_006805f0(){if(DAT_010770ac){DAT_010770ac->selection.FUN_0067a7f
 // @f3 0x00699930
 namespace f3m_00699930 {
 namespace motion930 {
-extern float DAT_01077738,DAT_010776d8,DAT_01077754;float __cdecl hkStringPtr_printf(float);
+extern float DAT_01077738,DAT_010776d8,DAT_01077754;float __cdecl FUN_00ab5730(float);
 struct Owner {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; float x,y;void FUN_00699930(float);};
 // pdb: FORenderedMenu::UpdatePulse | FORenderedMenu.obj | fnv360_0721_beta, objrun, medium
 // pdb params: afTime
-void Owner::FUN_00699930(float phase){phase=DAT_01077738*phase;phase=2.0f*hkStringPtr_printf(phase);x=DAT_010776d8*phase;y=phase*DAT_01077754;}
+void Owner::FUN_00699930(float phase){phase=DAT_01077738*phase;phase=2.0f*FUN_00ab5730(phase);x=DAT_010776d8*phase;y=phase*DAT_01077754;}
 }
 }   // namespace f3m_00699930
 
@@ -18403,7 +18403,7 @@ namespace f3m_0068a7e0 {
 int __cdecl FUN_00becd70(const char* name, int fallback);
 void __cdecl FUN_00585210(float* apResistance, float* apMagnitude, float* apMouse, float afSkill,
                           float afLockLevel, int aiPerception);
-float __cdecl hkStringPtr_printf(float afValue);
+float __cdecl FUN_00ab5730(float afValue);
 float __cdecl FUN_0061e250();
 float __cdecl FUN_0061e2a0();
 
@@ -18610,8 +18610,8 @@ void f3m_0068a7e0::PickMenu::FUN_0068a7e0(bool abForcing)
         FUN_00585210(&fResistanceTime, &fMagnitude, &fMouse, GetTile()->FUN_00becf40(DAT_010772f0) / 100.0,
                      fLockLevel / 100.0, DAT_0107a104->kValues.GetActorValue(0x25));
         fResistanceTime = LinearInterpolate(fMinResistance, fMaxResistance, 0.0f, 1.0f, fResistanceTime);
-        float fShakeX = hkStringPtr_printf(GetTime() * 0.00025f);
-        float fShakeY = hkStringPtr_printf((GetTime() + 0x3039) * 0.00025f);
+        float fShakeX = FUN_00ab5730(GetTime() * 0.00025f);
+        float fShakeY = FUN_00ab5730((GetTime() + 0x3039) * 0.00025f);
         fMagnitude = LinearInterpolate(fMinMagnitude, fMaxMagnitude, 0.0f, 1.0f, fMagnitude);
         fShakeX = LinearInterpolate(fShakeX >= 0.0 ? fMinMagnitude : -fMinMagnitude,
                                     fShakeX >= 0.0 ? fMaxMagnitude : -fMaxMagnitude, -0.5f, 0.5f, fShakeX) *
@@ -23653,7 +23653,7 @@ int __cdecl FUN_006890f0(double pgon[][2], int numverts, double point[2])
     return inside_flag;
 }
 void __cdecl FUN_00585210(float* r, float* g, float* b, float h, float s, int v);
-float __cdecl hkStringPtr_printf(float x);
+float __cdecl FUN_00ab5730(float x);
 
 inline float LinearInterpolate(float a, float b, float c, float d, float e)
 {
@@ -23812,8 +23812,8 @@ float Owner::FUN_0068beb0()
         FUN_00585210(&r, &g, &b, GetTile()->FUN_00becf40(DAT_010772f0) / 100.0, unkAC / 100.0,
                      DAT_0107a104->sub.Get(0x25));
         NiPoint2 c;
-        c.x = hkStringPtr_printf((float)((float)DAT_01090bb0 * 0.0002500000118743628));
-        c.y = hkStringPtr_printf((float)((float)(DAT_01090bb0 + 12345) * 0.0002500000118743628));
+        c.x = FUN_00ab5730((float)((float)DAT_01090bb0 * 0.0002500000118743628));
+        c.y = FUN_00ab5730((float)((float)(DAT_01090bb0 + 12345) * 0.0002500000118743628));
         nodes[FUN_006891d0(p->unk04)]->SetLocalTranslate(c.x, c.y, 1.0f);
         NiUpdateData upd(0.0f, false, false);
         nodes[FUN_006891d0(p->unk04)]->FUN_008264c0(upd);

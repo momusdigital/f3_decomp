@@ -48957,8 +48957,7 @@ struct TESObjectREFR
     int unk060, unk064, unk068, unk06c, unk070, unk074, unk078, unk07c, unk080, unk084, unk088, unk08c, unk090, unk094, unk098, unk09c, unk0a0, unk0a4, unk0a8, unk0ac, unk0b0, unk0b4, unk0b8, unk0bc;
     unsigned int uiFlags0c0;
 
-    // pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
-    bool hkClassMember_isNotOwner(int iBit) { return (uiFlags0c0 >> iBit) & 1; }
+    bool HasFlag(int iBit) { return (uiFlags0c0 >> iBit) & 1; }
     NiPoint3* GetPos() { return &kPos; }
     NiAVObject* Get3DSimple()
     {
@@ -48982,7 +48981,7 @@ struct TESObjectREFR
 void TESObjectREFR::FUN_007cbcb0(int iUnused)
 {
     bhkCharacterController* pController = FUN_00764ea0();
-    if (pController || hkClassMember_isNotOwner(2))
+    if (pController || HasFlag(2))
     {
         NiAVObject* p3D = Get3DSimple();
         TESObjectCELL* pCell = pParentCell;
