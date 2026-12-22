@@ -40,8 +40,8 @@ struct Context
 };
 // Fills a CallbackTable with the callback functions and flags, then passes it to AddEntry with -1, -1.
 // @fnv 0x00d923b0
-// Proposed name (inferred, medium confidence): hkAgent3Bridge::registerAgent3
-void __cdecl FUN_00d923b0(void* context)
+// name: inferred, medium confidence: hkAgent3Bridge::registerAgent3
+void __cdecl hkAgent3Bridge_registerAgent3(void* context)
 {
     CallbackTable table;
     table.flag31 = 0;

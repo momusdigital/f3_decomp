@@ -83,7 +83,7 @@ void S_00c30650::SetModValue(float fValue)
 }
 
 extern "C" char DAT_010c05e4;
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int size);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct SpawnedCtlr
 {
@@ -93,16 +93,16 @@ struct SpawnedCtlr
 
 struct SpawnedHost
 {
-    void FUN_00c32de0(SpawnedCtlr* obj, void* a1);
+    void NiPSysModifierBoolCtlr_CopyMembers(SpawnedCtlr* obj, void* a1);
     SpawnedCtlr* CreateSpawnedCtlr(void* a1);
 };
 
-// Allocates a 0x40-byte SpawnedCtlr, initialises it, passes it to FUN_00c32de0 with a1, and returns it.
+// Allocates a 0x40-byte SpawnedCtlr, initialises it, passes it to NiPSysModifierBoolCtlr_CopyMembers with a1, and returns it.
 // @fnv 0x00c306a0
 // pdb: NiPSysAirFieldInheritVelocityCtlr::CreateClone | NiPSysAirFieldInheritVelocityCtlr.obj | tesv_win, caller_sim, low
 SpawnedCtlr* SpawnedHost::CreateSpawnedCtlr(void* a1)
 {
-    SpawnedCtlr* obj = (SpawnedCtlr*)FUN_00aa13e0(0x40);
+    SpawnedCtlr* obj = (SpawnedCtlr*)NiMemObject_OperatorNew(0x40);
     if (obj != 0)
     {
         obj->FUN_00c32d80();
@@ -112,6 +112,6 @@ SpawnedCtlr* SpawnedHost::CreateSpawnedCtlr(void* a1)
     {
         obj = 0;
     }
-    this->FUN_00c32de0(obj, a1);
+    this->NiPSysModifierBoolCtlr_CopyMembers(obj, a1);
     return obj;
 }

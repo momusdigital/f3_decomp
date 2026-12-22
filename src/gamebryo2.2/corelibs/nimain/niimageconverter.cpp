@@ -120,7 +120,7 @@ extern void* DAT_011f4a78;
 void _NiFreeAlias(void*) throw();
 struct Sub80
 {
-    void FUN_00a8ada0() throw();
+    void NiNIFImageReader_Destructor() throw();
 };
 struct NiRefObject
 {
@@ -168,7 +168,7 @@ extern char* EmptyFS;
 // @fnv 0x00a76960
 // pdb: NiImageConverter::ConvertFilenameToPlatformSpecific | NiImageConverter.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: kPath, kPlatformSpecificPath
-void FUN_00a76960(char** apszSource, char** apszDest)
+void NiImageConverter_ConvertFilenameToPlatformSpecific(char** apszSource, char** apszDest)
 {
     if (DAT_011f4a78)
     {
@@ -326,7 +326,7 @@ struct NiPalette
 {
     char data[0x24];
     NiPalette(const NiPalette& other);
-    void FUN_00a8b190(const NiPalette& other);
+    void NiPalette_OperatorAssign(const NiPalette& other);
     static void* operator new(unsigned int, void* p)
     {
         return p;
@@ -343,7 +343,7 @@ struct NiPixelData
     unsigned int* m_puiOffsetInBytes;
     unsigned int m_uiMipmapLevels;
     char tail[0x10];
-    void FUN_00a76a60(NiPalette* pal);
+    void NiPointer_OperatorAssign(NiPalette* pal);
     NiPalette* GetPalette() const
     {
         return m_spPalette;
@@ -379,10 +379,10 @@ NiPixelData* FUN_00a76c10_shell::NiImageConverter_ConvertPixelData(void* src, vo
                 if (!pkOptDest->m_spPalette)
                 {
                     void* pal = BSFadeNode::operator new(0x24);
-                    pkOptDest->FUN_00a76a60(pal ? new (pal) NiPalette(*kSrc.GetPalette()) : 0);
+                    pkOptDest->NiPointer_OperatorAssign(pal ? new (pal) NiPalette(*kSrc.GetPalette()) : 0);
                 }
                 else
-                    pkOptDest->m_spPalette->FUN_00a8b190(*kSrc.m_spPalette);
+                    pkOptDest->m_spPalette->NiPalette_OperatorAssign(*kSrc.m_spPalette);
             }
             return pkOptDest;
         }
@@ -500,7 +500,7 @@ void __cdecl FUN_00a76d70(unsigned int, unsigned int, unsigned int, unsigned cha
 // @fnv 0x00a76e90
 // pdb: VampirismEffect::CopyData | VampirismEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apDestination
-void __cdecl FUN_00a76e90(unsigned int a, unsigned int b, unsigned int c, unsigned char* d, NiPalette const* e,
+void __cdecl VampirismEffect_CopyData(unsigned int a, unsigned int b, unsigned int c, unsigned char* d, NiPalette const* e,
                           PixelFormatBitLayout const& f, unsigned char const* g, PixelFormatBitLayout const& h)
 {
     FUN_00a76d70(a, b, c, d, e, f, g, h);
@@ -565,7 +565,7 @@ extern void* DAT_011f4a78;
 void _NiFreeAlias(void*) throw();
 struct Sub80
 {
-    void FUN_00a8ada0() throw();
+    void NiNIFImageReader_Destructor() throw();
 };
 struct NiRefObject
 {
@@ -581,14 +581,14 @@ struct FUN_00a76bb0 : NiRefObject
     virtual ~FUN_00a76bb0();
     static void operator delete(void*, unsigned int);
 };
-// Frees and clears DAT_011f4a78, then calls FUN_00a8ada0 on the subobject at offset 0x80.
+// Frees and clears DAT_011f4a78, then calls NiNIFImageReader_Destructor on the subobject at offset 0x80.
 // @fnv 0x00a76bb0
 FUN_00a76bb0::~FUN_00a76bb0()
 {
     if (DAT_011f4a78)
         _NiFreeAlias(DAT_011f4a78);
     DAT_011f4a78 = 0;
-    ((Sub80*)((char*)this + 0x80))->FUN_00a8ada0();
+    ((Sub80*)((char*)this + 0x80))->NiNIFImageReader_Destructor();
 }
 }  // namespace fnv_00a76bb0
 

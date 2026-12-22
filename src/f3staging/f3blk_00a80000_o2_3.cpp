@@ -4,7 +4,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00a81960
-// Proposed name (inferred, low confidence): hkXmlParser::nextNode
+// name: inferred, medium confidence (two separate readings agree): hkXmlParser::nextNode
 #include <windows.h>
 extern const char DAT_00e883e4[];
 extern const char DAT_00e883ec[];
@@ -14,26 +14,26 @@ extern const char DAT_00e88414[];
 extern unsigned long DAT_010f3170;
 namespace f3m_00a81960 {
 namespace za81960 {
-struct Heap { void* FUN_008f6d30(int,int) throw(); void FUN_008f6d90(void*,unsigned,int) throw(); };
+struct Heap { void* FUN_008f6d30(int,int) throw(); void hkThreadMemory_deallocateChunk(void*,unsigned,int) throw(); };
 
 inline Heap* GetHeap() { return (Heap*)TlsGetValue(DAT_010f3170); }
-int __cdecl FUN_009233f0(const char*);
+int __cdecl hkString_strLen_2(const char*);
 void __cdecl FUN_009234e0(void*,const void*,int);
-int __cdecl FUN_009232f0(const char*,const char*,int);
-void __cdecl FUN_00901e90(void*,int,int);
-void __cdecl FUN_00901f10(void*,int);
-int __cdecl FUN_00a80ba0(char*,const char*);
+int __cdecl hkString_strNcmp_2(const char*,const char*,int);
+void __cdecl hkArrayUtil__reserve(void*,int,int);
+void __cdecl hkArrayUtil__reserveMore(void*,int);
+int __cdecl hkXmlParser_decodeString(char*,const char*);
 struct CharArray {
  __forceinline const int getSize() const {return size;}
 
  char* data; int size,capacity;
  CharArray():data(0),size(0),capacity(0x80000000) {}
  __forceinline int getCapacity() const {return capacity&0x3fffffff;}
- __forceinline ~CharArray() throw() { if(!(capacity&0x80000000))GetHeap()->FUN_008f6d90(data,getCapacity(),0x17); }
- __forceinline void reserve(int n) { int cap=capacity&0x3fffffff;if(cap<n){int c2=cap*2;FUN_00901e90(this,n<c2?c2:n,1);} }
+ __forceinline ~CharArray() throw() { if(!(capacity&0x80000000))GetHeap()->hkThreadMemory_deallocateChunk(data,getCapacity(),0x17); }
+ __forceinline void reserve(int n) { int cap=capacity&0x3fffffff;if(cap<n){int c2=cap*2;hkArrayUtil__reserve(this,n<c2?c2:n,1);} }
  __forceinline void setSize(int n) {reserve(n);size=n;}
  __forceinline char& operator[](int i) {return data[i];}
- __forceinline void push(const char& c) {if(size==(capacity&0x3fffffff))FUN_00901f10(this,1);data[size++]=c;}
+ __forceinline void push(const char& c) {if(size==(capacity&0x3fffffff))hkArrayUtil__reserveMore(this,1);data[size++]=c;}
  void FUN_00a821d0(int,const char*,int);
 };
 struct String:CharArray {
@@ -42,14 +42,14 @@ struct String:CharArray {
   data=(char*)GetHeap()->FUN_008f6d30(1,0x17);
   size=1;capacity=1;data[0]=0;
  }
- __forceinline String(const char* s) {if(s){int n=FUN_009233f0(s)+1;setSize(n);FUN_009234e0(data,s,n);}else {setSize(1);data[0]=0;}}
+ __forceinline String(const char* s) {if(s){int n=hkString_strLen_2(s)+1;setSize(n);FUN_009234e0(data,s,n);}else {setSize(1);data[0]=0;}}
  __forceinline String(const char* s,int len) {
   setSize(len+1);FUN_009234e0(data,s,len);data[len]=0;
  }
  __forceinline String& operator=(const String& other) {
   int n=other.size;setSize(n);FUN_009234e0(data,other.data,n);return *this;
  }
- __forceinline void assign(const char* s) {if(s){int len=FUN_009233f0(s);setSize(len+1);FUN_009234e0(data,s,len+1);}else {setSize(1);data[0]=0;}}
+ __forceinline void assign(const char* s) {if(s){int len=hkString_strLen_2(s);setSize(len+1);FUN_009234e0(data,s,len+1);}else {setSize(1);data[0]=0;}}
 };
 struct Attribute {
  String name,value;
@@ -66,18 +66,18 @@ struct RawAttrArray {
  RawAttrArray():data(0),size(0),capacity(0x80000000) {}
  __forceinline int getCapacity() const {return capacity&0x3fffffff;}
  __forceinline ~RawAttrArray() throw() {
-  if(!(capacity&0x80000000))GetHeap()->FUN_008f6d90(data,getCapacity()*sizeof(Attribute),0x17);
+  if(!(capacity&0x80000000))GetHeap()->hkThreadMemory_deallocateChunk(data,getCapacity()*sizeof(Attribute),0x17);
  }
  __forceinline void reserve(int n) {
-  if(getCapacity()<n){int doubled=2*getCapacity();FUN_00901e90(this,n<doubled?doubled:n,sizeof(Attribute));}
+  if(getCapacity()<n){int doubled=2*getCapacity();hkArrayUtil__reserve(this,n<doubled?doubled:n,sizeof(Attribute));}
  }
- __declspec(noinline) void FUN_00929ad0(RawAttrArray& other) {
+ __declspec(noinline) void hkArray_swap(RawAttrArray& other) {
   Attribute* p=data;data=other.data;other.data=p;
   int n=size;size=other.size;other.size=n;
   int c=capacity;capacity=other.capacity;other.capacity=c;
  }
  __declspec(noinline) void FUN_00a82280(RawAttrArray* other) {
-  FUN_00929ad0(*other);
+  hkArray_swap(*other);
  }
 };
 struct AttrArray:RawAttrArray {
@@ -124,9 +124,9 @@ struct Stream {
 struct Bool {char value;Bool(){}Bool(bool b):value(b){} operator bool() const {return value!=0;} };
 struct Reader {
  int unk00,unk04;Stream* stream;
- __forceinline Reader(Stream* s){FUN_00a4a110(s);}
- __forceinline ~Reader(){FUN_00a49be0();}
- void FUN_00a4a110(Stream*);void FUN_00a49be0();Bool FUN_00a49c20();
+ __forceinline Reader(Stream* s){hkIstream_Constructor(s);}
+ __forceinline ~Reader(){hkIstream_Destructor();}
+ void hkIstream_Constructor(Stream*);void hkIstream_Destructor();Bool hkIstream_isOk();
 };
 static __declspec(noinline) void FUN_00a80f00(int count,Stream* stream,char* buffer,int capacity,CharArray* out) {
  for(;;){int i=0;for(;i<count;i++)if(buffer[i]=='>')break;
@@ -175,17 +175,17 @@ static __declspec(noinline) int FUN_00a81460(char* text,AttrArray* out) {
  }
  return 0;
 }
-void __cdecl FUN_009236d0(void*,const char*,...);
+void __cdecl hkStringBuf_printf(void*,const char*,...);
 struct TokenArray {Token** data;int size;int capacity; __forceinline int getSize() const {return size;} __forceinline Token*& back() {return data[size-1];} __forceinline void popBack() {--size;}};
 struct Parser {
  virtual void v00();virtual void v04();virtual void v08();virtual void v0c();virtual void Enqueue(Token*);
  int unk04;TokenArray pending;String error;
- int FUN_00a81960(Token** out,Stream* input);
+ int hkXmlParser_nextNode(Token** out,Stream* input);
 };
-int Parser::FUN_00a81960(Token** out,Stream* input) {
+int Parser::hkXmlParser_nextNode(Token** out,Stream* input) {
  Reader reader(input);
  if(pending.getSize()){*out=pending.back();pending.popBack();return 0;}
- *out=0; if(!reader.FUN_00a49c20()){error.assign(DAT_00e88414);return 1;}
+ *out=0; if(!reader.hkIstream_isOk()){error.assign(DAT_00e88414);return 1;}
  CharArray text;
  Stream* stream=reader.stream;
  char buffer[32];
@@ -195,16 +195,16 @@ int Parser::FUN_00a81960(Token** out,Stream* input) {
    if(buffer[0]=='<') {
      if(count<2)break;
      if(buffer[1]=='?') {FUN_00a80f00(count,stream,buffer,32,0);}
-     else if(count>=4&&!FUN_009232f0(DAT_00e88410,buffer+1,3)){FUN_00a80dd0(count,stream,buffer,32);}
+     else if(count>=4&&!hkString_strNcmp_2(DAT_00e88410,buffer+1,3)){FUN_00a80dd0(count,stream,buffer,32);}
      else if(text.getSize()) {
        stream->Reset();cursor=0;for(;cursor<text.getSize();cursor++){char c=text.data[cursor];if(c!=' '&&c!='\t'&&c!='\n'&&c!='\r')break;}
        if(cursor==text.getSize()){text.size=0;}
-       else {text.push(0);char* textData=text.data;int len=FUN_00a80ba0(textData,textData);*out=new FUN_00a82310(textData,len);return 0;}
+       else {text.push(0);char* textData=text.data;int len=hkXmlParser_decodeString(textData,textData);*out=new FUN_00a82310(textData,len);return 0;}
      } else {
        CharArray tag;FUN_00a80f00(count,stream,buffer,32,&tag);
-       if(!tag.getSize()){FUN_009236d0(&error,DAT_00e883ec);return 1;}
-       tag.push(0);int len=FUN_00a80ba0(tag.data,tag.data);
-       if(len==-1){FUN_009236d0(&error,DAT_00e883e4);return 1;}
+       if(!tag.getSize()){hkStringBuf_printf(&error,DAT_00e883ec);return 1;}
+       tag.push(0);int len=hkXmlParser_decodeString(tag.data,tag.data);
+       if(len==-1){hkStringBuf_printf(&error,DAT_00e883e4);return 1;}
        tag.size=len;
        if(tag[1]=='/') {String name(tag.data+2);*out=new FUN_00a82290(name);return 0;}
        bool closed=tag[len-1]=='/';if(closed){tag[len-1]=0;--tag.size;}
@@ -220,7 +220,7 @@ int Parser::FUN_00a81960(Token** out,Stream* input) {
    } else {FUN_00a80f70(count,stream,buffer,32,&text);}
    stream->Begin(32);count=stream->Read(buffer,32);
  }
- FUN_009236d0(&error,DAT_00e883f8);return 1;
+ hkStringBuf_printf(&error,DAT_00e883f8);return 1;
 }
 }
 

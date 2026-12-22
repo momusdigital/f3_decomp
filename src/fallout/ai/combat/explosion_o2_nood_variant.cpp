@@ -741,7 +741,7 @@ struct SceneX
     void FUN_00450f90(bool);
     void FUN_00476ab0();
     void FUN_00440460(const NiPoint3&);
-    void FUN_00a5a040();
+    void NiAVObject_UpdateProperties();
 };
 struct IdFlagState
 {
@@ -1042,7 +1042,7 @@ struct RefX
     void FUN_009b13a0();
     struct ExtraX* FUN_005d43c0();
     void UpdateCastSound();
-    unsigned FUN_009ad610();
+    unsigned hkUnionFind_sortByGroupId();
     void FUN_009b1090();
     unsigned char GetByteAtOffsetD9();
     void UpdateExplosion();
@@ -1068,7 +1068,7 @@ struct Node00cbd500
 // @fnv 0x00cbd500
 // pdb: NiTMap<unsigned int,CombatThreat *>::DeleteItem | CombatThreatMap.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkItem
-void __stdcall FUN_00cbd500(Node00cbd500* p)
+void __stdcall NiTMap_DeleteItem(Node00cbd500* p)
 {
     p->unk08 = 0;
     g_memoryManager.Deallocate(p);
@@ -1085,7 +1085,7 @@ struct LiquidVec
 
     bool __thiscall FUN_004390c0(const LiquidVec&);
 
-    float __thiscall FUN_00457910();
+    float __thiscall NiPoint3_UnitizeGetLength_2();
 
     bool operator==(LiquidVec v) const
     {
@@ -1731,7 +1731,7 @@ struct LiquidActionCandidate
         return l ? l->body : 0;
     }
 
-    void FUN_00cbccb0(float);
+    void bhkLiquidAction_Update(float);
 };
 
 __forceinline float LiquidPick(bool c, float a, float b)
@@ -1750,6 +1750,7 @@ __forceinline float LiquidMax(float v, float m)
 }
 
 // @f3 0x0092f990
+// name: medium confidence, the symbol link and a separate reading agree
 struct Componenty {float v; operator float()const{return v;} Componenty& operator=(float a){v=a;return *this;}};
 struct Componentz {float v; operator float()const{return v;} Componentz& operator=(float a){v=a;return *this;}};
 struct FineVec {float x;Componenty y;Componentz z; void ScaleInto(LiquidVec& r,const float& s)const{r.x=x*s;r.y=y.v*s;r.z=z.v*s;}FineVec& operator=(const LiquidVec& a){x=a.x;y=a.y;z=a.z;return *this;}};
@@ -1768,7 +1769,7 @@ struct __declspec(align(16)) Four {
     void SetZero(){x=0.0f;y=0.0f;z=0.0f;w=0.0f;}
 };
 struct PointCheck { bool __thiscall FUN_00914730(const LiquidVec&); };
-struct Contact { Four position,normal; void __thiscall FUN_005686c0(const Contact&); };
+struct Contact { Four position,normal; void __thiscall hkpCdPointCollector_ScalarDeletingDestructor(const Contact&); };
 extern const Four DAT_01092a50;
 extern const double DAT_00db88e8, DAT_00dbe7c0, DAT_00e37518;
 struct Rigid; struct Body; struct LiquidActionCandidate;
@@ -1909,7 +1910,7 @@ unsigned unk198;
 unsigned unk19c;
 Four velocity;
     int __thiscall hkpEntity_getNumConstraints();
-    Constraint* __thiscall FUN_0090b220(int);
+    Constraint* __thiscall hkpEntity_getConstraint(int);
     void __thiscall FUN_0090b500();
     void SetVelocity(const Four& v) {FUN_0090b500(); world.SetVelocity(v);}
 };
@@ -1996,7 +1997,7 @@ struct SetupLiquid {void __thiscall FUN_0092f910(LiquidLink*);};
 struct NormalPoint {float __thiscall NiPoint3_UnitizeGetLength();};
 // pdb: bhkLiquidAction::Update | bhkLiquidAction.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: afDelta
-void LiquidActionCandidate::FUN_00cbccb0(float delta)
+void LiquidActionCandidate::bhkLiquidAction_Update(float delta)
 {
     LiquidVec force;
     force = DAT_0108ec68;
@@ -2025,7 +2026,7 @@ int i = target != 0;
             {
                 for (i = 0; reinterpret_cast<PointCheck&>(position).FUN_00914730(DAT_0108ec68) && i < object->hkpEntity_getNumConstraints(); ++i)
                 {
-                    Constraint* c = object->FUN_0090b220(i);
+                    Constraint* c = object->hkpEntity_getConstraint(i);
                     ConstraintData* d = c->data;
                     if (d->GetType() == 11)
                     {
@@ -2041,7 +2042,7 @@ int i = target != 0;
                             ContactArray* contacts = d->contactData;
                             if (contacts->count > 0)
                             {
-                                contact.FUN_005686c0(contacts->contacts[d->indices[d->FUN_0092f8e0(0)]]);
+                                contact.hkpCdPointCollector_ScalarDeletingDestructor(contacts->contacts[d->indices[d->FUN_0092f8e0(0)]]);
                                 if (contact.normal.z < 0.5f)
                                 {
                                     FUN_00432ce0(&position, &contact.position);

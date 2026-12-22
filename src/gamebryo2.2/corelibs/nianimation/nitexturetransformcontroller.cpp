@@ -142,13 +142,13 @@ void NiTextureTransformController::Update(NiUpdateData* data) throw()
     case NiTextureTransformController__TransformMember_TT_SCALE_U: {
         NiPoint2 p = transform->m_kScale;
         p.x = value;
-        transform->FUN_00a462b0(p);
+        transform->NiTextureTransform_SetScale(p);
         break;
     }
     case NiTextureTransformController__TransformMember_TT_SCALE_V: {
         NiPoint2 p = transform->m_kScale;
         p.y = value;
-        transform->FUN_00a462b0(p);
+        transform->NiTextureTransform_SetScale(p);
         break;
     }
     }
@@ -191,32 +191,34 @@ unsigned int __thiscall FUN_00a46410_shell::FUN_00a46410()
 
 struct FUN_00a461a0_shell : public NiTextureTransformController
 {
-    void __thiscall FUN_00a461a0(NiObjectNET* target);
+    void __thiscall NiTextureTransformController_SetTarget(NiObjectNET* target);
 };
 
 // @fnv 0x00a461a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTextureTransformController::SetTarget | NiTextureTransformController.obj | fnv360_0721_beta, objopen_prop, low
 // pdb params: pkTarget
-void __thiscall FUN_00a461a0_shell::FUN_00a461a0(NiObjectNET* target)
+void __thiscall FUN_00a461a0_shell::NiTextureTransformController_SetTarget(NiObjectNET* target)
 {
     if (m_pkTarget != target)
         m_pkMap = 0;
     NiTimeController::SetTarget(target);
 }
 
-bool __stdcall FUN_00a57c10(NiObject*);
+bool __stdcall NiBoolInterpController_IsEqual(NiObject*);
 struct FUN_00a461e0_shell : public NiTextureTransformController
 {
-    bool FUN_00a461e0(NiObject* pkObject);
+    bool NiTextureTransformController_IsEqual(NiObject* pkObject);
 };
-// Returns true if pkObject passes FUN_00a57c10 and its four fields match the expected values.
+// Returns true if pkObject passes NiBoolInterpController_IsEqual and its four fields match the expected values.
 // @fnv 0x00a461e0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTextureTransformController::IsEqual | NiTextureTransformController.obj | fnv360_0822_retail, objrun_open, low, conflict (bridge: NiFlipController::IsEqual)
 // pdb params: pkObject
-bool FUN_00a461e0_shell::FUN_00a461e0(NiObject* pkObject)
+bool FUN_00a461e0_shell::NiTextureTransformController_IsEqual(NiObject* pkObject)
 {
     NiTextureTransformController* pkCtrl = (NiTextureTransformController*)pkObject;
-    if (FUN_00a57c10(pkObject) && pkCtrl->m_uiLastIdx == m_uiLastIdx &&
+    if (NiBoolInterpController_IsEqual(pkObject) && pkCtrl->m_uiLastIdx == m_uiLastIdx &&
         pkCtrl->m_bShaderMap == m_bShaderMap && pkCtrl->m_uiMapIndex == m_uiMapIndex &&
         pkCtrl->m_eMember == m_eMember)
         return true;
@@ -253,13 +255,13 @@ struct C462b0
     S462b0 m_0c;
     char _14[8];
     bool m_1c;
-    void __thiscall FUN_00a462b0(S462b0* p);
+    void __thiscall NiTextureTransform_SetScale(S462b0* p);
 };
 // Sets m_1c if the stored m_0c differs from p, then copies p into m_0c.
 // @fnv 0x00a462b0
 // pdb: NiTextureTransform::SetScale | NiTextureTransformController.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: kScale
-void __thiscall C462b0::FUN_00a462b0(S462b0* p)
+void __thiscall C462b0::NiTextureTransform_SetScale(S462b0* p)
 {
     m_1c = m_1c || m_0c.x != p->x || m_0c.y != p->y;
     m_0c = *p;
@@ -336,14 +338,14 @@ struct StrArr
     void SetSize(unsigned int);
     void SetAt(unsigned int, char*&);
 };
-void __stdcall FUN_00a576c0(StrArr*);
-char* __cdecl _FUN_00a7d330(const char*);
-// Ensures pkStrings has room, then stores the string returned by _FUN_00a7d330 at index m_0A.
+void __stdcall NiTriShape_GetViewerStrings(StrArr*);
+char* __cdecl NiGetViewerString_4(const char*);
+// Ensures pkStrings has room, then stores the string returned by NiGetViewerString_4 at index m_0A.
 // @fnv 0x00a46ac0
 void __stdcall FUN_00a46ac0(StrArr* pkStrings)
 {
-    FUN_00a576c0(pkStrings);
-    char* pszString = _FUN_00a7d330(*(const char**)&g_011f3f20);
+    NiTriShape_GetViewerStrings(pkStrings);
+    char* pszString = NiGetViewerString_4(*(const char**)&g_011f3f20);
     unsigned int uiIndex = pkStrings->m_0A;
     if (uiIndex >= pkStrings->m_08)
         pkStrings->SetSize(uiIndex + pkStrings->m_0E);
@@ -501,7 +503,7 @@ struct FUN_00a46a30_Cls
     unsigned char m_40;
     unsigned int m_44;
     unsigned int m_48;
-    void __thiscall FUN_00a57c00(NiStreamStandInW* pkStream);
+    void __thiscall NiBoolInterpController_SaveBinary(NiStreamStandInW* pkStream);
     void __thiscall WriteToStream(NiStreamStandInW* pkStream);
 };
 
@@ -510,7 +512,7 @@ struct FUN_00a46a30_Cls
 // pdb params: kStream
 void __thiscall FUN_00a46a30_Cls::WriteToStream(NiStreamStandInW* pkStream)
 {
-    FUN_00a57c00(pkStream);
+    NiBoolInterpController_SaveBinary(pkStream);
     unsigned char ucFlag = m_40;
     pkStream->m_pBackingStream->Write(&ucFlag);
     pkStream->m_pBackingStream->Write(&m_44);
@@ -518,7 +520,7 @@ void __thiscall FUN_00a46a30_Cls::WriteToStream(NiStreamStandInW* pkStream)
 }
 
 void __cdecl FUN_00aa10f0(void* memory);
-void __cdecl FUN_00aa1460(void* memory, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* memory, unsigned int size);
 
 struct InterpolationControllerBase
 {
@@ -537,21 +539,22 @@ struct TextureTransformOwner : InterpolationControllerBase
         FUN_00aa10f0(controllerID);
         controllerID = 0;
     }
-    void* FUN_00a46890(unsigned int flags);
+    void* bhkBlendController_ScalarDeletingDestructor(unsigned int flags);
     static void operator delete(void* memory, unsigned int size)
     {
-        FUN_00aa1460(memory, size);
+        NiMemObject_OperatorDelete(memory, size);
     }
 };
 
-// Destroys the object and, if the first bit of flags is set, frees its memory with FUN_00aa1460.
+// Destroys the object and, if the first bit of flags is set, frees its memory with NiMemObject_OperatorDelete.
 // @fnv 0x00a46890
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkBlendController::`scalar deleting destructor' | bhkBlendController.obj | fnv360_0822_retail, caller_sim, low
-void* TextureTransformOwner::FUN_00a46890(unsigned int flags)
+void* TextureTransformOwner::bhkBlendController_ScalarDeletingDestructor(unsigned int flags)
 {
     this->TextureTransformOwner::~TextureTransformOwner();
     if (flags & 1)
-        FUN_00aa1460(this, sizeof(TextureTransformOwner));
+        NiMemObject_OperatorDelete(this, sizeof(TextureTransformOwner));
     return this;
 }
 
@@ -760,12 +763,13 @@ struct S00a46970_StreamFix
 };
 struct S00a46970_Ctlr : public NiTextureTransformController
 {
-    void FUN_00a46970(S00a46970_Stream& kStream);
+    void NiTextureTransformController_LoadBinary(S00a46970_Stream& kStream);
 };
 // @fnv 0x00a46970
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTextureTransformController::LoadBinary | NiTextureTransformController.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void S00a46970_Ctlr::FUN_00a46970(S00a46970_Stream& kStream)
+void S00a46970_Ctlr::NiTextureTransformController_LoadBinary(S00a46970_Stream& kStream)
 {
     reinterpret_cast<S00a46970_Base*>(this)->FUN_00a57c70(kStream);
     bool bShaderMap;
@@ -780,8 +784,8 @@ void S00a46970_Ctlr::FUN_00a46970(S00a46970_Stream& kStream)
 }
 
 // @fnv 0x00a46950
-// Proposed name (inferred, medium confidence): NiTextureTransformController::CreateObject
-NiTextureTransformController* __cdecl FUN_00a46950()
+// name: inferred, medium confidence: NiTextureTransformController::CreateObject
+NiTextureTransformController* __cdecl NiTextureTransformController_CreateObject()
 {
     void* storage = BSFadeNode::operator new(sizeof(NiTextureTransformController));
     if (storage != 0)

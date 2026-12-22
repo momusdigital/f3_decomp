@@ -13,12 +13,12 @@ struct SubAlloc
 };
 struct PointerCountProcessor
 {
-    void FUN_00aa3830(void*, unsigned int);
+    void NiSmallObjectAllocator_Deallocate(void*, unsigned int);
 };
 // @fnv 0x00aa3830
 // pdb: NiSmallObjectAllocator::Deallocate | NiSmallObjectAllocator.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: p, stNumBytes
-void PointerCountProcessor::FUN_00aa3830(void* p, unsigned int stNumBytes)
+void PointerCountProcessor::NiSmallObjectAllocator_Deallocate(void* p, unsigned int stNumBytes)
 {
     SubAlloc* pAlloc = (SubAlloc*)((char*)this + (stNumBytes << 8) - 0x100);
     void* pCriticalSection = (char*)pAlloc + 0x80;
@@ -157,21 +157,22 @@ FUN_00aa3760_cls* FUN_00aa3760_cls::InitEntries(unsigned int auiValue)
 // A single allocator block owns a sub-allocator header and a critical section.
 struct AllocBlock
 {
-    int FUN_00aa35a0();
+    int NiFixedAllocator_Allocate();
 };
 
 // The allocator keeps its blocks in a 0x100 sized array.
 class FUN_00aa3810_cls
 {
   public:
-    int FUN_00aa3810(unsigned int index);
+    int NiSmallObjectAllocator_Allocate(unsigned int index);
 };
 
 // @fnv 0x00aa3810
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSmallObjectAllocator::Allocate | NiSmallObjectAllocator.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: stNumBytes
-int FUN_00aa3810_cls::FUN_00aa3810(unsigned int index)
+int FUN_00aa3810_cls::NiSmallObjectAllocator_Allocate(unsigned int index)
 {
     AllocBlock* block = (AllocBlock*)((char*)this + (index << 8) - 0x100);
-    return block->FUN_00aa35a0();
+    return block->NiFixedAllocator_Allocate();
 }

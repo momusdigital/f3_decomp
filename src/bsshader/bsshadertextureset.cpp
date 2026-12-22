@@ -67,13 +67,14 @@ void FUN_00ba88d0_shell::LoadTextureSet(NiStream* kStream)
 
 struct FUN_00ba89e0_shell : public BSShaderTextureSet
 {
-    void FUN_00ba89e0(int, char*);
+    void BSShaderTextureSet_SetTextureFilename(int, char*);
 };
 
 // @fnv 0x00ba89e0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSShaderTextureSet::SetTextureFilename | BSShaderTextureSet.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BSShaderTextureSet::LinkObject)
 // pdb params: aiType, apFilename
-void FUN_00ba89e0_shell::FUN_00ba89e0(int aiType, char* apFilename)
+void FUN_00ba89e0_shell::BSShaderTextureSet_SetTextureFilename(int aiType, char* apFilename)
 {
     reinterpret_cast<BSStringT<char>*>(reinterpret_cast<char*>(this) + 8)[aiType].Set(apFilename, 0);
 }
@@ -89,19 +90,19 @@ int __fastcall FUN_00ba87e0(int* self, int unused, int index)
 void __cdecl _MyHelper00a5d2f0(int a);
 // @fnv 0x00a81fe0
 // pdb: BGSMoviePlayer::UnPauseMusic | BGSMoviePlayer.obj | fnv360_0822_retail, objrun, medium
-void __cdecl FUN_00a81fe0(int a)
+void __cdecl BGSMoviePlayer_UnPauseMusic(int a)
 {
     _MyHelper00a5d2f0(a);
 }
 
-void FUN_00a89af0();
+void ActiveEffect_LoadGame();
 
 // @fnv 0x00a724d0
 // pdb: ValueModifierEffect::LoadGame | AbsorbEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void FUN_00a724d0()
+void ValueModifierEffect_LoadGame()
 {
-    FUN_00a89af0();
+    ActiveEffect_LoadGame();
 }
 
 template <class T> inline void NiStreamSaveBinaryBA89(NiBinaryStream* pkStream, const T& value)

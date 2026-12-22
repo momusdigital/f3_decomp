@@ -7,7 +7,7 @@
 extern "C" void __cdecl hkPredGskAgent3_removePoint(int a, int b, int c, int d);
 extern "C" void __cdecl hkPredGskAgent3_commitPotential(int a, int b, int c, int d);
 extern "C" void __cdecl hkPredGskAgent3_createZombie(int a, int b, int c, int d);
-extern "C" void __cdecl FUN_00d41930(int a, int b, int c, int d);
+extern "C" void __cdecl hkPredGskAgent3_sepNormal(int a, int b, int c, int d);
 // The handler table that is handed to CScript::RegisterHandler.  It is kept
 // 16 byte aligned, which is what makes the compiler emit the aligned frame
 // prologue of this function.
@@ -295,7 +295,7 @@ struct FNV_Shape13
 
 // pdb: hkPredGskAgent3::sepNormal | hkpPredGskAgent3.obj | fnv360_0822_debug, objrun, medium
 // pdb params: input, entry, agentData, separatingNormalOut
-void __cdecl FUN_00d41930(Input_s* input, int unused, hkpGskCache_s* cache, Output_s* output)
+void __cdecl hkPredGskAgent3_sepNormal(Input_s* input, int unused, hkpGskCache_s* cache, Output_s* output)
 {
     hkpConvexShape_s* shapeA = input->m_pBodyA->m_pCollisionShape;
     hkpConvexShape_s* shapeB = input->m_pBodyB->m_pCollisionShape;

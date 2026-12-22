@@ -10,12 +10,12 @@ extern "C" void __cdecl __Dummy_00b6fef0(void* p, int size);
 
 struct FUN_00a4fb10_shell
 {
-    void* __thiscall FUN_00a4fb10(int p);
+    void* __thiscall NiGeometryData_ScalarDeletingDestructor(int p);
 };
 
 // @fnv 0x00a4fb10
 // pdb: NiGeometryData::`scalar deleting destructor' | NiGeometryData.obj | fnv360_0822_retail, objrun_prop, high
-void* __thiscall FUN_00a4fb10_shell::FUN_00a4fb10(int aiFlags)
+void* __thiscall FUN_00a4fb10_shell::NiGeometryData_ScalarDeletingDestructor(int aiFlags)
 {
     FUN_00a572d0();
     if (aiFlags & 1)
@@ -56,9 +56,10 @@ struct Holder_00a55f80
     void* __thiscall FUN_00a55f80(int, float, int);
 };
 // @fnv 0x00a4fa70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiColorExtraDataController::CreateBlendInterpolator | NiColorExtraDataController.obj | fnv360_1110_retail, objopen_prop, low
 // pdb params: usIndex, bManagerControlled, bAccumulateAnimations, fWeightThreshold, ucArraySize
-void* __stdcall FUN_00a4fa70(int a1, int a2, int a3, float a4, int a5)
+void* __stdcall NiColorExtraDataController_CreateBlendInterpolator(int a1, int a2, int a3, float a4, int a5)
 {
     void* p = BSFadeNode::operator new(0x44);
     if (p)
@@ -83,11 +84,11 @@ struct Ctrl9
 {
     char _0[0x3c];
     Holder9* fld3c;
-    void* __thiscall FUN_00a4fb30(unsigned short);
+    void* __thiscall NiColorExtraDataController_CreatePoseInterpolator(unsigned short);
 };
 // @fnv 0x00a4fb30
-// Proposed name (inferred, medium confidence): NiColorExtraDataController::CreatePoseInterpolator
-void* __thiscall Ctrl9::FUN_00a4fb30(unsigned short usIndex)
+// name: inferred, medium confidence: NiColorExtraDataController::CreatePoseInterpolator
+void* __thiscall Ctrl9::NiColorExtraDataController_CreatePoseInterpolator(unsigned short usIndex)
 {
     void* mem = BSFadeNode::operator new(0x24);
     if (mem)
@@ -161,14 +162,15 @@ struct InterpVT_00a4faa0
 
 // Calls IsCorrectType on the interpolator's vtable and returns the result, ignoring the index.
 // @fnv 0x00a4faa0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiColorExtraDataController::InterpolatorIsCorrectType | NiColorExtraDataController.obj | fnv360_0721_beta, objrun_open, low
 // pdb params: pkInterpolator, usIndex
-bool __stdcall FUN_00a4faa0(NiInterpolator* pkInterpolator, unsigned short usIndex)
+bool __stdcall NiColorExtraDataController_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator, unsigned short usIndex)
 {
     return reinterpret_cast<InterpVT_00a4faa0*>(pkInterpolator)->IsCorrectType();
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern int DAT_0109947c;
 
 struct FUN_00a4fb80_obj
@@ -179,17 +181,17 @@ struct FUN_00a4fb80_obj
 
 struct FUN_00a4fb80_cls
 {
-    void FUN_00c312f0(FUN_00a4fb80_obj* p, unsigned int arg);
+    void NiPSysModifierCtlr_CopyMembers(FUN_00a4fb80_obj* p, unsigned int arg);
     FUN_00a4fb80_obj* CreateObject(unsigned int arg);
 };
 
-// Allocates a 0x40-byte object, initialises it with InitTimeController and a vtable, then calls FUN_00c312f0 with arg and returns it.
+// Allocates a 0x40-byte object, initialises it with InitTimeController and a vtable, then calls NiPSysModifierCtlr_CopyMembers with arg and returns it.
 // @fnv 0x00a4fb80
 // pdb: NiColorExtraDataController::CreateClone | NiColorExtraDataController.obj | fnv360_1110_retail, objrun, high
 // pdb params: kCloning
 FUN_00a4fb80_obj* FUN_00a4fb80_cls::CreateObject(unsigned int arg)
 {
-    FUN_00a4fb80_obj* p = (FUN_00a4fb80_obj*)FUN_00aa13e0(0x40);
+    FUN_00a4fb80_obj* p = (FUN_00a4fb80_obj*)NiMemObject_OperatorNew(0x40);
     if (p != 0)
     {
         InitTimeController((int*)p);
@@ -199,7 +201,7 @@ FUN_00a4fb80_obj* FUN_00a4fb80_cls::CreateObject(unsigned int arg)
     {
         p = 0;
     }
-    FUN_00c312f0(p, arg);
+    NiPSysModifierCtlr_CopyMembers(p, arg);
     return p;
 }
 
@@ -372,7 +374,7 @@ extern "C" void __cdecl IsEquivalent();
 // @fnv 0x00a4faf0
 // pdb: Interface::SetEnemyActor | Interface.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apActor
-void __cdecl FUN_00a4faf0()
+void __cdecl Interface_SetEnemyActor()
 {
     IsEquivalent();
 }

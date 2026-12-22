@@ -3,15 +3,15 @@
 
 struct hkpGskBaseAgent
 {
-    virtual void FUN_00dabe90(bool);
+    virtual void hkpGskBaseAgent_cleanup(bool);
 };
 // @fnv 0x00dabe90
 // pdb: hkpGskBaseAgent::cleanup | hkpGskBaseAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: constraintOwner
-void hkpGskBaseAgent::FUN_00dabe90(bool)
+void hkpGskBaseAgent::hkpGskBaseAgent_cleanup(bool)
 {
     if (this)
-        FUN_00dabe90(true);
+        hkpGskBaseAgent_cleanup(true);
 }
 
 typedef union __declspec(intrin_type) __declspec(align(16)) __m128
@@ -163,7 +163,7 @@ struct hkpCdPointCollectorF3
     virtual void vfunc00();
     virtual void AddCdPoint(const ContactPointPairF3& point);
 };
-int FUN_00a345e0(const GskInputF3* input, void* status, hkVector4F3* out1, hkVector4F3* out2);
+int hkpGsk_getClosestPoint(const GskInputF3* input, void* status, hkVector4F3* out1, hkVector4F3* out2);
 
 // pdb: hkpGskBaseAgent::getClosestPoints | hkpGskBaseAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
@@ -194,7 +194,7 @@ void FUN_00dac9e0_cls::hkpGskBaseAgent_getClosestPoints(const hkpCdBody* bodyA, 
     queryInput.m_fScalar = ((const GskAgentInputF3*)input)->m_fScalar;
 
     GskOutputF3 out;
-    if (FUN_00a345e0(&queryInput, &this->unk0c, &out.m_vHitNormal, &out.m_pos) == 0)
+    if (hkpGsk_getClosestPoint(&queryInput, &this->unk0c, &out.m_vHitNormal, &out.m_pos) == 0)
     {
         ContactPointPairF3 point;
         point.m_vContactPosition = out.m_pos;
@@ -505,7 +505,7 @@ struct __declspec(align(16)) S_00dac2b0_Gsk
     int unk1C;
     S_00dac2b0_Vec m_vertsA[12];
     S_00dac2b0_Vec m_vertsB[10];
-    int FUN_00daad40(const S_00dac2b0_Shape* a, const S_00dac2b0_Shape* b, const S_00dac2b0_Transform* t,
+    int hkpGsk_getClosestFeature_2(const S_00dac2b0_Shape* a, const S_00dac2b0_Shape* b, const S_00dac2b0_Transform* t,
                      S_00dac2b0_Vec* out);
 };
 

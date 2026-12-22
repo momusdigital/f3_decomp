@@ -49,7 +49,7 @@ struct TaskSingleton
 extern TaskSingleton* DAT_0106ca70;
 
 // pdb: ModelLoader::PauseCallback | ModelLoader.obj | fnv360_0822_retail, objrun, medium
-void FUN_004247a0()
+void ModelLoader_PauseCallback()
 {
     TaskBarrier* barrier = DAT_0106ca70->barrier;
     DWORD owner = barrier->ownerThread;
@@ -339,6 +339,7 @@ void FUN_004260d0_Class::FUN_004260d0() {
 }   // namespace f3m_004260d0
 
 // @f3 0x00429340
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00429340 {
 
 
@@ -408,7 +409,7 @@ class QueuedMagicItem : public QueuedFileBase9340
 
 // pdb: ModelLoader::QueueMagicItem | ModelLoader.obj | fnv360_0822_retail, uvref, low
 // pdb params: apMagicItem, apAVEffectSetting, aePriority
-void __stdcall FUN_00429340(void* item, void* target, void* owner)
+void __stdcall ModelLoader_QueueMagicItem(void* item, void* target, void* owner)
 {
     if (item && target) {
         NiPointer<QueuedMagicItem> task = new QueuedMagicItem(item, target, owner);
@@ -487,7 +488,7 @@ public:
     SampleArray samples;
 
     void FUN_00421010();
-    void FUN_004225a0();
+    void ExtraFriendHits_AddHit();
 };
 
 }
@@ -495,7 +496,7 @@ public:
 using namespace f3m_004225a0;
 
 // pdb: ExtraFriendHits::AddHit | ExtraDataObjects.obj | fnv360_0721_beta, call_seq, medium
-void Sampler::FUN_004225a0()
+void Sampler::ExtraFriendHits_AddHit()
 {
     FUN_00421010();
     if (samples.size > 0) {
@@ -509,16 +510,17 @@ void Sampler::FUN_004225a0()
 }   // namespace f3m_004225a0
 
 // @f3 0x0042eff0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string>
 namespace f3m_0042eff0 {
 
 struct StringAssignFO3 : std::string {
-    StringAssignFO3& FUN_0042eff0(const StringAssignFO3& right, size_type offset, size_type count);
+    StringAssignFO3& std_basic_string_assign(const StringAssignFO3& right, size_type offset, size_type count);
 };
 
 // pdb: std::basic_string<char,std::char_traits<char>,std::allocator<char> >::assign | TESObject.obj | fnv360_0721_retail, call_seq, low
 // pdb params: _Right, _Roff, _Count
-StringAssignFO3& StringAssignFO3::FUN_0042eff0(const StringAssignFO3& right, size_type offset, size_type count)
+StringAssignFO3& StringAssignFO3::std_basic_string_assign(const StringAssignFO3& right, size_type offset, size_type count)
 {
     if (right.size() < offset)
         std::_String_base::_Xran();
@@ -563,14 +565,14 @@ LogicErrorCopy::LogicErrorCopy(const LogicErrorCopy& other)
 namespace f3m_00424af0 {
 
 namespace task1450 {
-struct Heap {void* FUN_0086b930(unsigned int);};
+struct Heap {void* MemoryManager_Allocate(unsigned int);};
 extern Heap DAT_01090a78;
 // pdb: std::allocator<float>::allocate | TESNPC.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: _Count
-void* FUN_00424af0(unsigned int count){
+void* std_allocator_allocate(unsigned int count){
  if(count<=0){count=0;}
  else if((unsigned int)-1/count<4){const char* msg=0;throw std::bad_alloc(msg);}
- return DAT_01090a78.FUN_0086b930(count*4);
+ return DAT_01090a78.MemoryManager_Allocate(count*4);
 }
 }
 }   // namespace f3m_00424af0
@@ -664,7 +666,7 @@ extern const char DAT_00db8e30[];
 extern const double DAT_00db7de0;
 
 extern UINT (__stdcall* const DAT_00d9b274)(UINT, LPINPUT, int);
-struct Heap2173 {void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};extern Heap2173 DAT_01090a78;
+struct Heap2173 {void* MemoryManager_Allocate(unsigned int);void MemoryManager_Deallocate(void*);};extern Heap2173 DAT_01090a78;
 struct BatchPoint
 {
     float x, y, z;
@@ -677,7 +679,7 @@ struct BatchString
     char* data;
     unsigned short length, capacity;
     BatchString():data(0),length(0),capacity(0){}
-    ~BatchString(){if(data) DAT_01090a78.FUN_0086ba60(data);data=0;capacity=0;length=0;}
+    ~BatchString(){if(data) DAT_01090a78.MemoryManager_Deallocate(data);data=0;capacity=0;length=0;}
     operator const char*() const {return data;}
 };
 struct BatchSettings
@@ -803,17 +805,17 @@ int unk01c;
 int unk020;
 unsigned char cellFlags;char unk25,unk26,unk27;
 bool Deleted(){return (formFlags>>5)&1;}
-    int FUN_004d62c0();
-    BatchRegions* FUN_004d35f0(bool);
+    int TESObjectCELL_GetFirstRefr();
+    BatchRegions* TESObjectCELL_GetRegionList(bool);
     bool Interior(){return cellFlags&1;}
     int TESObjectCELL_GetDataX();
     int TESObjectCELL_GetDataY();
-    void FUN_004df450();
-    void FUN_004e1a70(BatchPoint*, BatchPoint*);
+    void TESObjectCELL_LoadAllTempData();
+    void TESObjectCELL_GetCOCPlacementInfo(BatchPoint*, BatchPoint*);
     BatchTerrain* TESObjectCELL_GetLand();
     BatchWorld* FUN_004d3780();
     BatchPortal* FUN_004d5110();
-    int FUN_004d6190();
+    int TESObjectCELL_GetLightCount();
 };
 struct BatchWorld {
 int unk000;
@@ -858,22 +860,22 @@ int unk098;
 int unk09c;
 float minX,minY,maxX,maxY;
 float GetMinX(){return minX;}float GetMinY(){return minY;}float GetMaxX(){return maxX;}float GetMaxWorldY(){return maxY;}
-BatchCell* FUN_00503ea0(int,int);
+BatchCell* TESWorldSpace_LoadCell(int,int);
 };
 struct BatchWorldNode {
 BatchWorld* world;BatchWorldNode* next;BatchWorld** Data(){return &world;}BatchWorldNode* Next(){return next;}
 };
 struct BatchHandler
 {
-    void FUN_00441720(bool);
-    void FUN_0043e5c0();
+    void TESDataHandler_CheckModels(bool);
+    void TESDataHandler_CheckIcons();
 int unk000;
 int unk004;
 int unk008;
 BatchWorldNode worlds;BatchWorldNode* Worlds(){return &worlds;}
-    void FUN_0043ec60();
+    void TESDataHandler_SortInteriorCells();
     unsigned int FUN_0043c5f0();
-    BatchCell* FUN_0043ec40(unsigned int);
+    BatchCell* TESDataHandler_GetInteriorCellByIndex(unsigned int);
 };
 extern BatchPoint DAT_0108ec68;
 struct BatchDestination
@@ -886,7 +888,7 @@ struct BatchDestination
     char unk21, unk22, unk23;
     int unk24, unk28, unk2c, unk30;
     BatchDestination():world(0),cell(0),position(DAT_0108ec68),angle(DAT_0108ec68),enabled(false),unk24(0),unk28(0),unk2c(0),unk30(0){}
-static void* operator new(unsigned int n){return DAT_01090a78.FUN_0086b930(n);}
+static void* operator new(unsigned int n){return DAT_01090a78.MemoryManager_Allocate(n);}
 };
 struct BatchPlayer
 {
@@ -900,20 +902,20 @@ int unk018;
 int unk01c;
 BatchPoint angle;const BatchPoint& Angle(){return angle;}
     BatchWorld* FUN_004e8880();
-    void FUN_007882f0(BatchDestination*);
-    void FUN_00786560();
+    void PlayerCharacter_RequestPositionPlayer(BatchDestination*);
+    void PlayerCharacter_HandlePositionPlayerRequest();
 };
 struct BatchIO
 {
-    void FUN_00aa4b30(int);void Wait(){FUN_00aa4b30(5);}
+    void IOManager_LoadQueuedPriority(int);void Wait(){IOManager_LoadQueuedPriority(5);}
 };
 struct BatchCalendar
 {
-    void FUN_006e28b0(float);
+    void Calendar_Update(float);
 };
 struct BatchSave
 {
-    void FUN_006e02f0(int);
+    void TESSaveLoadGame_TestAllCells(int);
 };
 struct BatchProcess
 {
@@ -980,11 +982,11 @@ struct BatchTES
     void FUN_00434ff0(BatchCell*);
     void FUN_0043a040(BatchCell*, BatchPoint*);
     BatchCell* IsCellInterior(){return reinterpret_cast<BatchCell*>(unk34);}
-    void FUN_0043a670(BatchPoint*);
-    void FUN_004399f0(BatchPoint*, bool);
+    void TES_LeaveInterior(BatchPoint*);
+    void TES_UpdateCurrentGridCell(BatchPoint*, bool);
     void FUN_00435070(bool,bool);void TES_FreeInteriorBuffer(bool);
     __forceinline void Refresh(bool a,bool b){reinterpret_cast<RefreshList*>(reinterpret_cast<char*>(this)+0x8c)->FUN_006c8220();if(unk34 && DAT_0106cdcc){reinterpret_cast<RefreshGrid*>(unk08)->Clear();if(DAT_0116f3d8){DAT_0116f3d8->DecRef();DAT_0116f3d8=0;}DAT_00f4c96c=true;}FUN_00435070(a,b);TES_FreeInteriorBuffer(true);*reinterpret_cast<bool*>(reinterpret_cast<char*>(this)+0xb4)=true;}
-    void FUN_0043ac20(int mode);
+    void TES_TestAllCells(int mode);
 };
 static bool DAT_0106cda8;
 static bool DAT_0106cd98;
@@ -1013,15 +1015,15 @@ int __cdecl FUN_00887da0(const char*, ...);
 int __cdecl FUN_00c020cb(const char*, const char*, unsigned int);
 int __cdecl FUN_00c02127();
 inline int BatchNameTest(const char* name){return FUN_00c020cb(name, DAT_00db8f24, 4);}
-void __cdecl FUN_006ef0a0(char*, bool, bool);
+void __cdecl MemoryLevelManager_BeginMemoryFree(char*, bool, bool);
 void __cdecl FUN_006ef040();
-void __cdecl FUN_006ef100(unsigned char*);
-void __cdecl FUN_0046fbd0(float*, float*, bool, bool);
-void __cdecl FUN_0046f720(float, BatchString*, int);
+void __cdecl MemoryLevelManager_EndMemoryFree(unsigned char*);
+void __cdecl BGSSceneInfo_CollectSceneDataForLoadedArea(float*, float*, bool, bool);
+void __cdecl BGSSceneInfo_BuildMNumberString(float, BatchString*, int);
 extern BatchMemory* DAT_0108ee00;inline BatchMemory* BatchMemoryHead(){return DAT_0108ee00;}
 // pdb: TES::TestAllCells | TES.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aiControl
-void BatchTES::FUN_0043ac20(int mode)
+void BatchTES::TES_TestAllCells(int mode)
 {
     if (mode == 4 || mode == 5 || mode == 9)
         DAT_0106cda8 = true;
@@ -1043,16 +1045,16 @@ void BatchTES::FUN_0043ac20(int mode)
         if (!DAT_0106cda8)
         {
             FUN_00887da0(DAT_00db8f78);
-            DAT_0106cdcc->FUN_00441720(false);
+            DAT_0106cdcc->TESDataHandler_CheckModels(false);
             FUN_00887da0(DAT_00db8f30);
-            DAT_0106cdcc->FUN_0043e5c0();
+            DAT_0106cdcc->TESDataHandler_CheckIcons();
             DAT_0106cda8 = true;
         }
         if ((mode == 1 || mode == 4 || mode == 5 || mode == 9) && !DAT_0106cda0 && !DAT_0106cd9c)
         {
             DAT_0106cda0 = DAT_0106cdcc->Worlds();
             DAT_0106cd98 = true;
-            DAT_0106cdcc->FUN_0043ec60();
+            DAT_0106cdcc->TESDataHandler_SortInteriorCells();
             DAT_0106cd9c = DAT_0106cdcc->FUN_0043c5f0();
             DAT_0106cd94 = 0;
         }
@@ -1072,7 +1074,7 @@ void BatchTES::FUN_0043ac20(int mode)
             if (DAT_0106cda0)
             {
                 DAT_0106cd98 = true;
-                DAT_0106cdcc->FUN_0043ec60();
+                DAT_0106cdcc->TESDataHandler_SortInteriorCells();
                 DAT_0106cd9c = DAT_0106cdcc->FUN_0043c5f0();
                 DAT_0106cd94 = 0;
             }
@@ -1086,7 +1088,7 @@ void BatchTES::FUN_0043ac20(int mode)
             }
             if (!DAT_0106cd9c)
             {
-                DAT_0106cdcc->FUN_0043ec60();
+                DAT_0106cdcc->TESDataHandler_SortInteriorCells();
                 DAT_0106cd9c = DAT_0106cdcc->FUN_0043c5f0();
                 DAT_0106cd94 = 0;
             }
@@ -1155,7 +1157,7 @@ void BatchTES::FUN_0043ac20(int mode)
             {
                 if (DAT_0106cda0)
                 {
-                    cell = currentWorld->FUN_00503ea0(DAT_0106cd90, DAT_0106cd8c);
+                    cell = currentWorld->TESWorldSpace_LoadCell(DAT_0106cd90, DAT_0106cd8c);
                     if (cell)
                         FUN_00434ff0(cell);
                     DAT_0106cd8c++;
@@ -1176,22 +1178,22 @@ void BatchTES::FUN_0043ac20(int mode)
                     unsigned int index = DAT_0106cd94;
                     if (!index)
                         FUN_00887da0(DAT_00db8ea8);
-                    cell = DAT_0106cdcc->FUN_0043ec40(index);
+                    cell = DAT_0106cdcc->TESDataHandler_GetInteriorCellByIndex(index);
                     DAT_0106cd94++;
                     while (cell && !BatchNameTest(cell->Name()))
                     {
-                        cell = DAT_0106cdcc->FUN_0043ec40(DAT_0106cd94);
+                        cell = DAT_0106cdcc->TESDataHandler_GetInteriorCellByIndex(DAT_0106cd94);
                         DAT_0106cd94++;
                     }
                     if (!cell)
                         done = true;
                 }
-                if (cell && !cell->Deleted() && cell->FUN_004d62c0())
+                if (cell && !cell->Deleted() && cell->TESObjectCELL_GetFirstRefr())
                     found = true;
             }
             if (cell && found)
             {
-                BatchRegions* regions = cell->FUN_004d35f0(true);
+                BatchRegions* regions = cell->TESObjectCELL_GetRegionList(true);
                 if (region)
                 {
                     if (!regions || !regions->list.Contains(region))
@@ -1205,7 +1207,7 @@ void BatchTES::FUN_0043ac20(int mode)
             }
             if (found)
             {
-                DAT_01079f68.FUN_006e28b0(10.0f);
+                DAT_01079f68.Calendar_Update(10.0f);
                 BatchPoint position4 = DAT_0108ec68;
                 if (!cell->Interior()) {
                     float x = static_cast<float>((cell->TESObjectCELL_GetDataX() << 12) + DAT_00db7de0);
@@ -1215,14 +1217,14 @@ void BatchTES::FUN_0043ac20(int mode)
                 }
                 if (cell->Interior())
                 {
-                    cell->FUN_004df450();
+                    cell->TESObjectCELL_LoadAllTempData();
                     BatchPoint rotation;
-                    cell->FUN_004e1a70(&position4, &rotation);
+                    cell->TESObjectCELL_GetCOCPlacementInfo(&position4, &rotation);
                     FUN_0043a040(cell, &position4);
                 }
                 else if (IsCellInterior())
                 {
-                    FUN_0043a670(&position4);
+                    TES_LeaveInterior(&position4);
                     float height;
                     cell->TESObjectCELL_GetLand()->TESObjectLAND_GetLandHeight(&position4,&height);
                     if (height >= 0.0)
@@ -1230,7 +1232,7 @@ void BatchTES::FUN_0043ac20(int mode)
                 }
                 else
                 {
-                    FUN_004399f0(&position4, false);
+                    TES_UpdateCurrentGridCell(&position4, false);
                     float height;
                     cell->TESObjectCELL_GetLand()->TESObjectLAND_GetLandHeight(&position4,&height);
                     if (height >= 0.0)
@@ -1244,23 +1246,23 @@ void BatchTES::FUN_0043ac20(int mode)
                     destination5->cell = cell;
                 else
                     destination5->world = cell->FUN_004d3780();
-                DAT_0107a104->FUN_007882f0(destination5);
-                DAT_0107a104->FUN_00786560();
+                DAT_0107a104->PlayerCharacter_RequestPositionPlayer(destination5);
+                DAT_0107a104->PlayerCharacter_HandlePositionPlayerRequest();
                 DAT_0116d138->Wait();
                 int finish3 = FUN_00c02127();
                 float elapsed = (finish3 - start) / 1000.0;
                 BatchSettings settings8;
-                FUN_006ef0a0((char*)&settings8, true, true);
+                MemoryLevelManager_BeginMemoryFree((char*)&settings8, true, true);
                 DAT_0107a0d8->Refresh(true, false);
                 FUN_006ef040();
-                FUN_006ef100((unsigned char*)&settings8);
+                MemoryLevelManager_EndMemoryFree((unsigned char*)&settings8);
                 if (DAT_00f4943c)
                 {
                     float textureCount9 = 0.0f;
                     float modelCountTmp = 0.0f;
                     BatchString modelString2;
-                    FUN_0046fbd0(&textureCount9, &modelCountTmp, true, true);
-                    FUN_0046f720(modelCountTmp, &modelString2, 0);
+                    BGSSceneInfo_CollectSceneDataForLoadedArea(&textureCount9, &modelCountTmp, true, true);
+                    BGSSceneInfo_BuildMNumberString(modelCountTmp, &modelString2, 0);
                     bool portalsVal = false;
                     BatchPortal* graphTmp = cell->FUN_004d5110();
                     if (graphTmp && !graphTmp->GetList()->Empty())
@@ -1279,10 +1281,10 @@ void BatchTES::FUN_0043ac20(int mode)
                     {
                         FUN_00887da0(
                             DAT_00db8e30,
-                            cell->Name(), (const char*)modelString2, textureCount9, elapsed, cell->FUN_004d6190(),
+                            cell->Name(), (const char*)modelString2, textureCount9, elapsed, cell->TESObjectCELL_GetLightCount(),
                             portalsVal ? DAT_00db8ea0 : DAT_00db8e9c, memory2, actors3);
                         FUN_00887da0(DAT_00f49444, DAT_00db8e04, cell->Name(),
-                                       (const char*)modelString2, textureCount9, elapsed, cell->FUN_004d6190(),
+                                       (const char*)modelString2, textureCount9, elapsed, cell->TESObjectCELL_GetLightCount(),
                                        portalsVal ? DAT_00db8ea0 : DAT_00db8e9c, memory2, actors3);
                     }
                     else
@@ -1300,7 +1302,7 @@ void BatchTES::FUN_0043ac20(int mode)
                 if (callback)
                     callback(cell, callbackArg);
                 if (DAT_0106cda4 == 4 || DAT_0106cda4 == 5)
-                    DAT_01079ca4->FUN_006e02f0(DAT_0106cda4);
+                    DAT_01079ca4->TESSaveLoadGame_TestAllCells(DAT_0106cda4);
             }
             if (DAT_0106cd94 >= DAT_0106cd9c)
             {
@@ -1353,12 +1355,12 @@ using namespace f3m_00427200;
 
 struct FUN_00427200_cls {
     EntryMap* map;
-    bool FUN_00427200(const char* path, EntryPtr* out);
+    bool ModelLoader_FindModel(const char* path, EntryPtr* out);
 };
 
 // pdb: ModelLoader::FindModel | ModelLoader.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apFilename, aspOutModel
-bool FUN_00427200_cls::FUN_00427200(const char* path, EntryPtr* out)
+bool FUN_00427200_cls::ModelLoader_FindModel(const char* path, EntryPtr* out)
 {
     *out = 0;
     Entry* found = 0;
@@ -1371,6 +1373,7 @@ bool FUN_00427200_cls::FUN_00427200(const char* path, EntryPtr* out)
 }   // namespace f3m_00427200
 
 // @f3 0x0042ba60
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0042ba60 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -1417,7 +1420,7 @@ struct Holder {
     }
 };
 struct AllocationHeap {
-    void* FUN_0086b930(unsigned int);
+    void* MemoryManager_Allocate(unsigned int);
 };
 extern AllocationHeap DAT_01090a78;
 struct QueueNode {
@@ -1425,7 +1428,7 @@ struct QueueNode {
     Holder value;
     QueueNode() : next(0), value(0) {}
     static void* operator new(unsigned int size) {
-        return DAT_01090a78.FUN_0086b930(size);
+        return DAT_01090a78.MemoryManager_Allocate(size);
     }
 };
 struct QueueState {
@@ -1438,12 +1441,12 @@ struct QueueState {
 struct Thing {
     QueueState* state;
     QueueNode** hazard;
-    void FUN_0042ba60(const Holder&);
+    void LockFreeQueue_LockFreeQueueInterface_Push(const Holder&);
 };
 
 // pdb: LockFreeQueue<NiPointer<QueuedReference> >::LockFreeQueueInterface::Push | ModelLoader.obj | fnv360_0822_retail, call_gap, low
 // pdb params: arData
-void Thing::FUN_0042ba60(const Holder& value)
+void Thing::LockFreeQueue_LockFreeQueueInterface_Push(const Holder& value)
 {
     HeapContextGuard context(6);
     QueueNode* volatile tail = 0;

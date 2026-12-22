@@ -40,7 +40,7 @@ struct GlobalContext
     Allocator* allocator;
 };
 extern "C" GlobalContext* __cdecl FUN_00c85750();
-extern "C" void __cdecl FUN_00c908c0(Allocator*, DynamicArray<Edge>*, int, int);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(Allocator*, DynamicArray<Edge>*, int, int);
 struct ForwardArg
 {
     GeometryBuffers* value;
@@ -86,7 +86,7 @@ struct Bucket { Block* head; int count; };
 struct PoolHeap {
     char pad[0x38];
     Bucket buckets[25];
-    void* FUN_008f6800(int index, unsigned int tag);
+    void* hkThreadMemory_onRowEmpty(int index, unsigned int tag);
 };
 extern unsigned long DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -96,9 +96,9 @@ struct Array {
     int size;
     unsigned int capacityAndFlags;
 };
-void __cdecl FUN_00901f10(Array* a, int elemSize);
-void __cdecl FUN_00901e90(Array* a, int capacity, int elemSize);
-struct Builder { void FUN_00a6bb60(GeometryBuffers* g); };
+void __cdecl hkArrayUtil__reserveMore(Array* a, int elemSize);
+void __cdecl hkArrayUtil__reserve(Array* a, int capacity, int elemSize);
+struct Builder { void hkDisplayCone_generateConeVertices(GeometryBuffers* g); };
 
 static __forceinline void* PoolAlloc() {
     PoolHeap* heap = (PoolHeap*)TlsGetValue(DAT_010f3170);
@@ -108,7 +108,7 @@ static __forceinline void* PoolAlloc() {
         heap->buckets[3].head = b->next;
         return b;
     }
-    return heap->FUN_008f6800(3, 0x27);
+    return heap->hkThreadMemory_onRowEmpty(3, 0x27);
 }
 }
 
@@ -118,11 +118,11 @@ void MeshBuilder::InitializeGeometry()
     using namespace na6bfd0;
     GeometryBuffers* g = new (PoolAlloc()) GeometryBuffers();
     geometry = g;
-    ((Builder*)this)->FUN_00a6bb60(g);
+    ((Builder*)this)->hkDisplayCone_generateConeVertices(g);
 
     Array* verts = (Array*)&geometry->vertices;
     if (verts->size == (int)(verts->capacityAndFlags & 0x3fffffff))
-        FUN_00901f10(verts, 0x10);
+        hkArrayUtil__reserveMore(verts, 0x10);
     float* dst = (float*)verts->data + verts->size++ * 4;
     const float* src = (const float*)&initialVertex;
     for (int k = 0; k < 4; k++)
@@ -135,7 +135,7 @@ void MeshBuilder::InitializeGeometry()
         cap *= 2;
         if (n >= cap)
             cap = n;
-        FUN_00901e90(edges, cap, 0xc);
+        hkArrayUtil__reserve(edges, cap, 0xc);
     }
     edges->size = n;
 
@@ -199,7 +199,7 @@ struct S_00de58c0_Local
 
 struct S_00de58c0_Alloc;
 S_00de58c0_Router* __cdecl FUN_00c85750();
-void __cdecl FUN_00c908c0(S_00de58c0_Alloc* a, S_00de58c0_Arr* arr, int n, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_00de58c0_Alloc* a, S_00de58c0_Arr* arr, int n, int elemSize);
 
 struct S_00de58c0_Obj
 {

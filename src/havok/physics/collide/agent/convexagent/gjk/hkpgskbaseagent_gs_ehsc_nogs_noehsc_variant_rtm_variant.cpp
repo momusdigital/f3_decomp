@@ -4,7 +4,7 @@
 #include "f3_common.h"
 // src/havok/physics/collide/agent/convexagent/gjk/hkpgskbaseagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/gjk/hkpgskbaseagent.cpp)
 struct hkpGskBaseAgent {
-    virtual void FUN_00dabe90(bool);
+    virtual void hkpGskBaseAgent_cleanup(bool);
 };
 typedef union __declspec(intrin_type) __declspec(align(16)) __m128 {
     float m128_f32[4];
@@ -151,7 +151,7 @@ struct hkpCdBodyDAC0 {
 };
 struct hkpCollisionInputDAC0;
 struct FUN_00daad40_solver {
-    void FUN_00daad40(const hkpConvexShapeDAC0* pkShapeA, const hkpConvexShapeDAC0* pkShapeB, const hkTransformDAC0& kAtB, hkVector4DAC0& kPointOut);
+    void hkpGsk_getClosestFeature_2(const hkpConvexShapeDAC0* pkShapeA, const hkpConvexShapeDAC0* pkShapeB, const hkTransformDAC0& kAtB, hkVector4DAC0& kPointOut);
 };
 void __cdecl FUN_00dac020(const hkpCdBodyDAC0& kBodyA, const hkpCdBodyDAC0& kBodyB, const hkpCollisionInputDAC0& kInput, FUN_00daad40_solver* pkSolver, hkVector4DAC0& kSeparatingNormal);
 extern char g_gskBaseAgentVtbl;
@@ -273,7 +273,7 @@ struct GskStatus {
     __m128 m_vertsA[12];
     __m128 m_vertsB[10];
 
-    void FUN_00daad40(const void* shapeA, const void* shapeB, const hkTransform* bTa, void* out10);
+    void hkpGsk_getClosestFeature_2(const void* shapeA, const void* shapeB, const hkTransform* bTa, void* out10);
     void FUN_00da9790(void* cache);
     void FUN_00da9880(void* out10, hkContactPoint* pointOut);
 };
@@ -341,7 +341,7 @@ struct S_00dac2b0_Cache {
     unsigned short id0, id1, id2, id3;
     unsigned char dimA, dimB, dims;
     void FUN_00dafe70(const S_00dac2b0_Shape* a, const S_00dac2b0_Shape* b, const S_00dac2b0_Transform* t);
-    void FUN_00dafcd0(const S_00dac2b0_Shape* a, const S_00dac2b0_Shape* b, const S_00dac2b0_Transform* t);
+    void hkpGskCache_init_2(const S_00dac2b0_Shape* a, const S_00dac2b0_Shape* b, const S_00dac2b0_Transform* t);
 };
 struct S_00dac2b0_Shape {
     virtual void v00();
@@ -376,7 +376,7 @@ struct __declspec(align(16)) S_00dac2b0_Gsk {
     int unk1C;
     S_00dac2b0_Vec m_vertsA[12];
     S_00dac2b0_Vec m_vertsB[10];
-    int FUN_00daad40(const S_00dac2b0_Shape* a, const S_00dac2b0_Shape* b, const S_00dac2b0_Transform* t, S_00dac2b0_Vec* out);
+    int hkpGsk_getClosestFeature_2(const S_00dac2b0_Shape* a, const S_00dac2b0_Shape* b, const S_00dac2b0_Transform* t, S_00dac2b0_Vec* out);
 };
 struct S_00dac2b0_Body {
     const S_00dac2b0_Shape* m_pCollisionShape;
@@ -512,7 +512,7 @@ struct S_00dac0b0_Gsk {
     S_00dac0b0_Vertex b08;
     S_00dac0b0_Vertex b09;
     S_00dac0b0_Transform aTb;
-    int FUN_00daad40(S_00dac0b0_Shape* a, S_00dac0b0_Shape* b, const S_00dac0b0_Transform& aTb, S_00dac0b0_Vertex* out);
+    int hkpGsk_getClosestFeature_2(S_00dac0b0_Shape* a, S_00dac0b0_Shape* b, const S_00dac0b0_Transform& aTb, S_00dac0b0_Vertex* out);
     void FUN_00da9790(S_00dac0b0_PackedCache* dst);
 };
 template <class T> struct S_00dac0b0_Pad {
@@ -1053,7 +1053,7 @@ virtual void ProcessAgent(const hkpCdBody_S&bodyA,const hkpCdBody_S&bodyB,const 
 virtual void getPenetrations(const hkpCdBody_S&bodyA,const hkpCdBody_S&bodyB,const hkpCollisionInput_S&input,hkpCdBodyPairCollector&collector);
 static void __cdecl m_pVirtualFunction1(const hkpCdBody_S&bodyA,const hkpCdBody_S&bodyB,const hkpCollisionInput_S&input,hkpCdBodyPairCollector&collector);
 virtual void getClosestPoints(const hkpCdBody_S&bodyA,const hkpCdBody_S&bodyB,const hkpCollisionInput_S&input,class hkpCdPointCollector_S&collector);
-static void __cdecl FUN_00dac450(const hkpCdBody_S&bodyA,const hkpCdBody_S&bodyB,const hkpCollisionInput_S&input,class hkpCdPointCollector_S&collector);
+static void __cdecl hkpGskBaseAgent_staticGetClosestPoints(const hkpCdBody_S&bodyA,const hkpCdBody_S&bodyB,const hkpCollisionInput_S&input,class hkpCdPointCollector_S&collector);
 virtual void cleanup(hkpConstraintOwner&constraintOwner);
 public:
 hkpGskBaseAgent_S(const hkpCdBody_S&bodyA,const hkpCdBody_S&bodyB,hkpContactMgr*mgr);
@@ -1249,6 +1249,7 @@ return true;
 }
 return false;}
 // @f3 0x00a34e90
+// name: medium confidence, the symbol link and a separate reading agree
 struct CollisionInputLayout { void* dispatcher; float tolerance; };
 extern unsigned long DAT_0116913c;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -1300,7 +1301,7 @@ struct ScalarSolverCalls {
 struct ScalarRotateCall { void hkVector4_setRotatedDir(const hkRotation&,const hkVector4&); };
 // pdb: hkpGskBaseAgent::staticGetClosestPoints | hkpGskBaseAgent.obj | fnv360_0822_retail, objrun, low
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl hkpGskBaseAgent_S::FUN_00dac450(const hkpCdBody_S&bodyA,const hkpCdBody_S&bodyB,const hkpCollisionInput_S&input,class hkpCdPointCollector_S&collector)
+void __cdecl hkpGskBaseAgent_S::hkpGskBaseAgent_staticGetClosestPoints(const hkpCdBody_S&bodyA,const hkpCdBody_S&bodyB,const hkpCollisionInput_S&input,class hkpCdPointCollector_S&collector)
 {
 {hkMonitorStream_S&mStream=*static_cast<hkMonitorStream_S*>(DAT_00d9b080(DAT_0116913c));if(mStream.memoryAvailable()){hkMonitorStream_S::CommandTimingEntry*h=reinterpret_cast<hkMonitorStream_S::CommandTimingEntry*>(mStream.GetStreamEnd());h->m_pCommandName=DAT_00e7f394;h->setTime();mStream.setEnd((char*)(h+1));}};
 GskAgentData output;

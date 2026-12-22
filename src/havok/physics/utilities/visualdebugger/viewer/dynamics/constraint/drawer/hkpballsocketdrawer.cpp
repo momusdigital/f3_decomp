@@ -34,7 +34,7 @@ struct Body
 struct Vec
 {
     hkVector4 v;
-    void FUN_00c7f640(const void* m, const hkVector4& p);
+    void hkVector4_setTransformedPos_3(const void* m, const hkVector4& p);
 };
 struct Sub
 {
@@ -75,7 +75,7 @@ struct VecM
 };
 struct SubM
 {
-    void FUN_00a8f460(void* a);
+    void hkpPrimitiveDrawer_setDisplayHandler(void* a);
 };
 struct ListenerM
 {
@@ -96,9 +96,9 @@ struct ObjM
     Vec m50;
     char pad2[0x60];
     SubM mC0;
-    void FUN_00a6aa20(Body* b, hkTransform* t, hkTransform* r);
-    void FUN_00a6a750(int a);
-    void FUN_00a6a7b0(int a);
+    void hkpConstraintDrawer_updateCommonParameters(Body* b, hkTransform* t, hkTransform* r);
+    void hkpConstraintDrawer_drawPivots(int a);
+    void hkpConstraintDrawer_drawBodyFrames(int a);
 };
 // pdb: hkpBallSocketDrawer::drawConstraint | hkpBallSocketDrawer.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: constraint, displayHandler, id, tag
@@ -107,18 +107,18 @@ void Obj::FireMotionEvent(Body* apBody, Listener* apListener, int aiArg)
     ObjM* pSelf = (ObjM*)this;
     ListenerM* pListener = (ListenerM*)apListener;
     Motion* pMotion = &apBody->shape->motion;
-    pSelf->mC0.FUN_00a8f460(apListener);
+    pSelf->mC0.hkpPrimitiveDrawer_setDisplayHandler(apListener);
     hkTransform r;
     hkTransform t;
-    pSelf->FUN_00a6aa20(apBody, &t, &r);
+    pSelf->hkpConstraintDrawer_updateCommonParameters(apBody, &t, &r);
     Vec* pVec40;
     Vec* pVec50;
     pVec50 = &m50;
     ((VecM*)pVec50)->hkVector4_setTransformedPos(&t, pMotion->v20);
     pVec40 = &m40;
     ((VecM*)pVec40)->hkVector4_setTransformedPos(&r, pMotion->v10);
-    pSelf->FUN_00a6a750(aiArg);
-    pSelf->FUN_00a6a7b0(aiArg);
+    pSelf->hkpConstraintDrawer_drawPivots(aiArg);
+    pSelf->hkpConstraintDrawer_drawBodyFrames(aiArg);
     pListener->Fire(pVec40, pVec50, 0xffff0000, aiArg);
 }
 

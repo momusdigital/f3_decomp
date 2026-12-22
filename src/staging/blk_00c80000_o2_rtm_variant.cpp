@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 extern int DAT_010c53dc;
 extern int DAT_01267e60;
-void* __cdecl FUN_00c81c50(void*);
+void* __cdecl bhkBlendCollisionObject_GetFirstCollisionObject(void*);
 struct NiStream;
 struct NiObject
 {
@@ -45,11 +45,11 @@ struct A51BF0Base
 {
     static void* __cdecl operator new(unsigned int size);
 };
-struct FUN_00c6b910 : A51BF0Base
+struct bhkNiCollisionObject_Constructor : A51BF0Base
 {
-    FUN_00c6b910();
+    bhkNiCollisionObject_Constructor();
 };
-struct bhkBlendCollisionObject : FUN_00c6b910
+struct bhkBlendCollisionObject : bhkNiCollisionObject_Constructor
 {
     void* m_vtbl;
     unsigned char m_pad_04[8];
@@ -63,7 +63,7 @@ struct bhkBlendCollisionObject : FUN_00c6b910
     int m_i24;
     int m_i28;
 
-    void __thiscall FUN_00c657f0(void* p, int value);
+    void __thiscall bhkCollisionObject_CopyMembers(void* p, int value);
 
     bhkBlendCollisionObject()
     {
@@ -78,7 +78,7 @@ struct bhkBlendCollisionObject : FUN_00c6b910
         m_flag14 = 0;
     }
 
-    bhkBlendCollisionObject* FUN_00c81670(int value);
+    bhkBlendCollisionObject* bhkBlendCollisionObject_CreateClone(int value);
 };
 struct NiGlobalStringTable
 {
@@ -1228,8 +1228,8 @@ struct S_00c89a30_Obj
     virtual void v53(S_00c89a30_Obj* o, int f);
     int unk04;
     S_00c89a30_Owner* unk08;
-    void FUN_00c6b320(S_00c89a30_Owner* owner);
-    bool FUN_00c89a30(S_00c89a30_Obj* other);
+    void bhkWorld_Add(S_00c89a30_Owner* owner);
+    bool bhkConstraint_Add(S_00c89a30_Obj* other);
 };
 extern __declspec(thread) int DAT_tls_field;
 struct TlsGuard
@@ -1701,7 +1701,7 @@ struct bhkListShapeStub : bhkShapeCollectionBase
     int unk04;
     hkpListShapeStub* m_pHavokObject;
 
-    void FUN_00c8bcd0(ViewerStrings* pkStrings);
+    void bhkListShape_GetViewerStrings(ViewerStrings* pkStrings);
 };
 static inline hkpListShapeStub* GetHkListShape(bhkListShapeStub* p)
 {
@@ -2418,7 +2418,7 @@ class NiNode : public NiAVObject
     NiTObjectArray<NiAVObject*> m_kChildList;
 };
 // LinkObject: resolve the two linked bodies and store their Havok entities in the constraint data.
-extern void* __cdecl FUN_00aa13e0(unsigned int size);
+extern void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern int DAT_01030bf4;
 extern int DAT_010c44e4;
 extern int DAT_010c485c;
@@ -2442,7 +2442,7 @@ struct Object_00c8ae60 : Base_00c8ae60
 {
     static void* operator new(unsigned int bytes)
     {
-        return FUN_00aa13e0(bytes);
+        return NiMemObject_OperatorNew(bytes);
     }
     Object_00c8ae60()
     {
@@ -2571,7 +2571,7 @@ class C8B4D0Group
 SpawnedAllocHolder* FUN_00c85750();
 struct C8B8A0Alloc;
 struct C8B8A0Array;
-void FUN_00c908c0(C8B8A0Alloc* allocator, C8B8A0Array* arr, int capacity, int elemSize);
+void InitSetting_iMaxArrowsInQuiver(C8B8A0Alloc* allocator, C8B8A0Array* arr, int capacity, int elemSize);
 struct C8B8A0Array
 {
     int* m_data;
@@ -2588,7 +2588,7 @@ struct C8B8A0Array
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(int));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(int));
         }
     }
     void _setSize(C8B8A0Alloc& alloc, int n)
@@ -2869,7 +2869,7 @@ struct SceneObject
     virtual SceneNode* AsNode();
     int unk04, unk08, unk0c, unk10, unk14, unk18;
     ExtraList* extras;
-    TargetController* FUN_00a5c570(int* type);
+    TargetController* NiObjectNET_GetController(int* type);
 };
 struct SceneNode : SceneObject
 {
@@ -3798,7 +3798,7 @@ class C90160Derived : public BC88760Base
     {}
     virtual ~C90160Derived();
 
-    void FUN_00c81580(C90160Derived* destination, BC88760CloningProcess& cloning);
+    void bhkBlendCollisionObject_CopyMembers(C90160Derived* destination, BC88760CloningProcess& cloning);
     C90160Derived* FUN_00c90160(BC88760CloningProcess& cloning);
 };
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* lpCriticalSection);
@@ -3846,7 +3846,7 @@ class ListNode0AA0
     {
         m_pkNext = 0;
     }
-    void FUN_00c80aa0(const NiPointer0AA0<RefObject0AA0>& spRetainedObject);
+    void BSSimpleList_AddTail(const NiPointer0AA0<RefObject0AA0>& spRetainedObject);
 
     NiPointer0AA0<RefObject0AA0> m_pReferencedObject;
     ListNode0AA0* m_pkNext;
@@ -3992,7 +3992,7 @@ struct PropertyOwner
     unsigned int unknown00, unknown04;
     PropertyStore* store;
     int ReadProperty(void* key);
-    int FUN_00c85c80(void* key);
+    int Init_iExteriorBufferSize(void* key);
 };
 __forceinline int PropertyOwner::ReadProperty(void* key)
 {
@@ -4371,7 +4371,7 @@ struct FUN_00cca4e0
     FUN_00cca4e0(void* value);
     static void* operator new(unsigned int bytes)
     {
-        return FUN_00aa13e0(bytes);
+        return NiMemObject_OperatorNew(bytes);
     }
 };
 struct S00c859e0_holder
@@ -4859,7 +4859,7 @@ inline void DeallocateLocal(AllocLocal* a, void* p, int const& n)
 {
     a->Free(p, n * 4);
 }
-void FUN_00c908c0(void*, SpawnedPtrArray*, int, int);
+void InitSetting_iMaxArrowsInQuiver(void*, SpawnedPtrArray*, int, int);
 template <class T> inline void ConstructLocal(T* dest, int n, const T& value)
 {
     for (int k = 0; k < n; ++k)
@@ -4883,7 +4883,7 @@ struct ArrayLocal : SpawnedPtrArray
             int desired = capacity * 2;
             if (count >= desired)
                 desired = count;
-            FUN_00c908c0(allocator, this, desired, 4);
+            InitSetting_iMaxArrowsInQuiver(allocator, this, desired, 4);
         }
     }
     void Append(SpawnedAllocHolder* holder, ShapeLocal* raw)
@@ -4987,7 +4987,7 @@ struct S00c90090_Self
 struct SpawnedAllocHolder;
 SpawnedAllocHolder* __cdecl FUN_00c85750();
 extern "C" double clobber_c929e0(double);
-static void FUN_00c927c0(void* p, void* q)
+static void enumerateAllEntitiesInWorld(void* p, void* q)
 {
     int sink = 0;
     char* s = (char*)FUN_00c85750();
@@ -5287,7 +5287,7 @@ struct S00c81c50_Ptr
         return m_p;
     }
 };
-void* __cdecl FUN_00c81c50(S00c81c50_Obj* pkNode);
+void* __cdecl bhkBlendCollisionObject_GetFirstCollisionObject(S00c81c50_Obj* pkNode);
 extern __declspec(thread) int g_tlsMemContext;
 struct S00c89ec0_Scope
 {
@@ -5609,7 +5609,7 @@ class ListShapeSharingView : public bhkListShapeStub
         return this != 0 ? (ShareListData*)m_pHavokObject : 0;
     }
 
-    unsigned char FUN_00c8b440(int a1);
+    unsigned char bhkListShape_CanShare(int a1);
 };
 
 union __declspec(intrin_type) __declspec(align(16)) __m128
@@ -5826,7 +5826,7 @@ struct AlternativeNode : RuntimeObject
 
     __m128 position, unk60, unk70, unk80, rotation;
 
-    AlternativeNode* FUN_00cdf6c0();
+    AlternativeNode* hkpMalleableConstraintData_getWrappedConstraintData();
 };
 
 struct Endpoint : RuntimeObject
@@ -5877,7 +5877,7 @@ struct Context
     }
 };
 
-void* __cdecl FUN_00aa13e0(unsigned);
+void* __cdecl NiMemObject_OperatorNew(unsigned);
 
 struct FUN_00c7f9e0 : RuntimeObject
 {
@@ -5895,7 +5895,7 @@ struct FUN_00c7f9e0 : RuntimeObject
 
     static void* operator new(unsigned n)
     {
-        return FUN_00aa13e0(n);
+        return NiMemObject_OperatorNew(n);
     }
 
     FUN_00c7f9e0(const Context&);
@@ -6417,6 +6417,7 @@ struct SceneModeGuard
 };
 
 // @f3 0x008f2820
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 
 struct TypeF3
@@ -6793,7 +6794,7 @@ struct ResultDataF3
 
 struct PoolF3
 {
-    void* FUN_0086b930(unsigned int bytes);
+    void* MemoryManager_Allocate(unsigned int bytes);
 };
 extern PoolF3 DAT_01090a78;
 
@@ -6819,7 +6820,7 @@ struct ContextF3 : ContextDataF3
 
     static void* operator new(unsigned int bytes)
     {
-        return DAT_01090a78.FUN_0086b930(bytes);
+        return DAT_01090a78.MemoryManager_Allocate(bytes);
     }
 
     __forceinline ContextF3()
@@ -6858,7 +6859,7 @@ struct FUN_00424aa0
 
     operator ObjF3*() const { return m_pObject; }
     __forceinline FUN_00424aa0(const FUN_00424aa0& p):m_pObject(p.m_pObject) { if(m_pObject) InterlockedIncrement(&m_pObject->refs); }
-    FUN_00424aa0& FUN_008e9600(const FUN_00424aa0& p) {
+    FUN_00424aa0& NiPointer_OperatorAssign_4(const FUN_00424aa0& p) {
       ObjF3* old=m_pObject;
       if(old != p.m_pObject) {
         if(old && !InterlockedDecrement(&old->refs)) old->v04();
@@ -6874,22 +6875,22 @@ struct ListNodeF3
 {
     FUN_00424aa0 item;
     ListNodeF3* next;
-    static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); }
+    static void* operator new(unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); }
     ListNodeF3(const FUN_00424aa0& p):item(p),next(0) {}
-    void FUN_008f2610(const FUN_00424aa0& p) {
+    void BSSimpleList_AddHead(const FUN_00424aa0& p) {
       if(!p.m_pObject) return;
       if(item.m_pObject) {
         ListNodeF3* node=new ListNodeF3(item);
         node->next=next; next=node;
       }
-      item.FUN_008e9600(p);
+      item.NiPointer_OperatorAssign_4(p);
     }
     void FUN_005b5fd0(const FUN_00424aa0& p) {
       if(!p.m_pObject) return;
       ListNodeF3* last=this;
       while(last->next) last=last->next;
       if(last->item.m_pObject) last->next=new ListNodeF3(p);
-      else last->item.FUN_008e9600(p);
+      else last->item.NiPointer_OperatorAssign_4(p);
     }
 };
 
@@ -6905,7 +6906,7 @@ struct WrapperF3
     ParentF3* body;
 };
 
-WrapperF3* __cdecl FUN_00424fe0(SceneObjectLocal*);
+WrapperF3* __cdecl bhkCollisionObject_GetbhkCollisionObject(SceneObjectLocal*);
 void __cdecl hkpResponseModifier_disableConstraint(DirectF3*, void*);
 
 static __forceinline EndpointF3* getFirst(GraphicsF3* p)
@@ -6922,12 +6923,12 @@ static __forceinline EndpointF3* getSecond(GraphicsF3* p)
 
 // pdb: bhkUtilFunctions::ReplaceConstraints | bhkUtilFunctions.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apObject, aeType
-void __cdecl FUN_00c80ce0(SceneObjectLocal* owner, int notification)
+void __cdecl bhkUtilFunctions_ReplaceConstraints(SceneObjectLocal* owner, int notification)
 {
     if (!owner || notification != 8)
         return;
 
-    WrapperF3* wrapper = FUN_00424fe0(owner);
+    WrapperF3* wrapper = bhkCollisionObject_GetbhkCollisionObject(owner);
     if (wrapper && wrapper->body)
     {
         for (ListNodeF3* entries = &wrapper->body->entries; entries && entries->item; entries = entries->next)
@@ -7017,7 +7018,7 @@ void __cdecl FUN_00c80ce0(SceneObjectLocal* owner, int notification)
             if (current->Gethk()->GetOwner())
                 hkpResponseModifier_disableConstraint(current->Gethk(),current->Gethk()->GetOwner());
             if (entries->next)
-                entries->next->FUN_008f2610(cast);
+                entries->next->BSSimpleList_AddHead(cast);
             else
                 entries->FUN_005b5fd0(cast);
             if (cast)
@@ -7028,7 +7029,7 @@ void __cdecl FUN_00c80ce0(SceneObjectLocal* owner, int notification)
     ChildGroup* children = owner->GetChildren();
     if (children)
         for (unsigned i = 0; i < children->count; ++i)
-            FUN_00c80ce0(children->children[i], 8);
+            bhkUtilFunctions_ReplaceConstraints(children->children[i], 8);
 }
 
 
@@ -7059,7 +7060,7 @@ struct QuatLocal : VecLocal
 struct RotLocal
 {
     VecLocal columns[3];
-    void FUN_00cb2d90(const QuatLocal&);
+    void hkRotation_set_2(const QuatLocal&);
 };
 struct LockLocal
 {
@@ -7214,8 +7215,8 @@ struct BlendCollObj
     int m_iBlendTarget;
 
     void FUN_00c81890();
-    void FUN_00c81a50();
-    void FUN_00c823b0(int iMotion, DynCastHelper* pkObj, bool bFlag);
+    void bhkBlendCollisionObject_SynchronizeMotionType();
+    void bhkBlendCollisionObject_SetMotionType(int iMotion, DynCastHelper* pkObj, bool bFlag);
 };
 
 // @f3 0x008f4030
@@ -7303,7 +7304,7 @@ struct F3SceneView
 struct F3SelfView
 {
     void FUN_008f30d0();
-    void FUN_008f3760();
+    void bhkBlendCollisionObject_SynchronizeMotionType();
 };
 
 static __forceinline bool IsDynMotion(int iMotion)
@@ -7324,7 +7325,7 @@ static __forceinline bool IsKindOf(const F3RTTI* pkRTTI, const F3RTTI* pkClass)
 
 // pdb: bhkBlendCollisionObject::SetMotionType | bhkBlendCollisionObject.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aeType, apObject, abAllowActivate
-void BlendCollObj::FUN_00c823b0(int iMotion, DynCastHelper* pkObj, bool bFlag)
+void BlendCollObj::bhkBlendCollisionObject_SetMotionType(int iMotion, DynCastHelper* pkObj, bool bFlag)
 {
     WorldObj* pkBody = pkObj == 0 ? 0
                       : (IsKindOf(((F3WorldObjVt*)pkObj)->GetRTTI(), &DAT_010f3220) ? (WorldObj*)pkObj : 0);
@@ -7379,7 +7380,7 @@ void BlendCollObj::FUN_00c823b0(int iMotion, DynCastHelper* pkObj, bool bFlag)
     m_fHeirGain = fHeir;
     if (m_iMotion != iMotion && !(bool)(m_usFlags >> 6 & 1) && !(bool)(pkBody->m_uiValue1 >> 6 & 1))
         ((F3SelfView*)this)->FUN_008f30d0();
-    ((F3SelfView*)this)->FUN_008f3760();
+    ((F3SelfView*)this)->bhkBlendCollisionObject_SynchronizeMotionType();
     WorldObj* pkWorld = m_spWorldObject;
     if (pkWorld)
     {
@@ -7507,9 +7508,9 @@ struct Shape892
         }
     } values;
     Shape892* FUN_00653290(int*);
-    void FUN_00c6b980(SharedBody*);
-    void FUN_00c89050(int, int, int, int);
-    void FUN_00c892c0(int, int, int, Shape892*, int);
+    void bhkNiCollisionObject_SetWorldObject(SharedBody*);
+    void InitSetting_sKarmicTitleEvil12(int, int, int, int);
+    void WeaponObject_Init(int, int, int, Shape892*, int);
 };
 // @f3 0x008fb2e0
 struct PhysicsInfoView892 {
@@ -7572,10 +7573,10 @@ unsigned char motionType;
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern char DAT_010f2ee0;
-extern void* __cdecl FUN_00424d50(const void* type,const void* value);
+extern void* __cdecl BSFaceGenMorphData_DynamicCast(const void* type,const void* value);
 extern void* __cdecl FUN_0089eb90(unsigned int);
 struct ShapeUpdate892 {
-    void FUN_008da000(SharedBody* body);
+    void bhkNiCollisionObject_SetWorldObject(SharedBody* body);
     void FUN_008fb1d0(int, int, int, int);
 };
 struct SceneAttach892 {
@@ -7617,11 +7618,11 @@ struct BodyRef892 {
 };
 // pdb: WeaponObject::Init | WeaponObject.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aOwnerFilter, apOwner3d, apObject, apReplaceObject, abDefaultKeyframed
-void Shape892::FUN_00c892c0(int arg1,int arg2,int arg3,Shape892* other,int arg5)
+void Shape892::WeaponObject_Init(int arg1,int arg2,int arg3,Shape892* other,int arg5)
 {
     if (!arg2 || !arg3 || !other) return;
     flags |= 0x41;
-    Shape892* source=(Shape892*)FUN_00424d50(&DAT_010f2ee0,other);
+    Shape892* source=(Shape892*)BSFaceGenMorphData_DynamicCast(&DAT_010f2ee0,other);
     if (source)
     {
         scale18=source->scale18;
@@ -7639,10 +7640,10 @@ void Shape892::FUN_00c892c0(int arg1,int arg2,int arg3,Shape892* other,int arg5)
         mode=6;
     }
     BodyRef892 ref(other->body);
-    ((ShapeUpdate892*)other)->FUN_008da000(0);
+    ((ShapeUpdate892*)other)->bhkNiCollisionObject_SetWorldObject(0);
     Scene892* object=other->scene;
     ((SceneAttach892*)object)->NiAVObject_SetCollisionObject(this);
-    ((ShapeUpdate892*)this)->FUN_008da000(ref.body);
+    ((ShapeUpdate892*)this)->bhkNiCollisionObject_SetWorldObject(ref.body);
     ((ShapeUpdate892*)this)->FUN_008fb1d0(1,arg1,arg2,arg5);
     if(body && body->info)
     {
@@ -7945,7 +7946,7 @@ struct PairE610
 };
 
 // @f3 0x0090edb0
-// Proposed name (inferred, medium confidence): bhkWaterPhantomCallbackShape::phantomEnterEvent
+// name: inferred, medium confidence: bhkWaterPhantomCallbackShape::phantomEnterEvent
 struct Vector416 { float x, y, z, w; };
 struct __declspec(align(16)) Event416 {
     Vector416 contactPosition;
@@ -8182,7 +8183,7 @@ __forceinline World416* GetWorld416(Entity416* entity) {
     if (entity) return entity->world;
     return 0;
 }
-void __stdcall FUN_00c9e610(void* source, const PairE610* pair, void* unused) {
+void __stdcall bhkWaterPhantomCallbackShape_phantomEnterEvent(void* source, const PairE610* pair, void* unused) {
     __declspec(align(16)) Event416 event;
     event.source = source;
     event.pair = pair;
@@ -8502,7 +8503,7 @@ inline WaterLeaveUserWorld* WaterLeaveGetUserWorld(WaterLeaveWorldObject* pkObje
 }
 
 // @f3 0x0090ee10
-// Proposed name (inferred, medium confidence): bhkWaterPhantomCallbackShape::phantomLeaveEvent
+// name: inferred, medium confidence: bhkWaterPhantomCallbackShape::phantomLeaveEvent
 struct __declspec(align(16)) WLEvent_f3
 {
     int unk00;
@@ -8760,7 +8761,7 @@ static WLUserWorld_f3* WLGetUserWorld_f3(WaterLeaveWorldObject* pkObject)
     return pkPhys ? pkPhys->GetUserWorld() : 0;
 }
 
-void __stdcall FUN_00c9e670(void* pArg, WaterLeaveCollidable* pkCollidable)
+void __stdcall bhkWaterPhantomCallbackShape_phantomLeaveEvent(void* pArg, WaterLeaveCollidable* pkCollidable)
 {
     WLEvent_f3 kEvent;
     kEvent.rootCollidableA = pArg;
@@ -9069,7 +9070,7 @@ struct Body482
 
     void hkpRigidBody_getCinfo(Config482*);
 
-    Motion482* FUN_00ca86c0();
+    Motion482* hkpRigidBody_getStoredDynamicMotion();
 };
 
 struct WrapperInterface482
@@ -9086,15 +9087,15 @@ struct Wrapper482 : WrapperInterface482
 
     void FillOutputFromState(Info482*);
 
-    float FUN_00577b50();
+    float bhkRigidBody_GethkMaxLinearVelocity();
 
     float GetFloatValue();
 
-    void FUN_00c8cfd0(Info482*);
+    void bhkRigidBody_CopyCinfo(Info482*);
 };
 
 // @f3 0x008fe7a0
-// Proposed name (inferred, medium confidence): bhkRigidBody::CopyCinfo
+// name: inferred, medium confidence: bhkRigidBody::CopyCinfo
 struct W482View
 {
     void FUN_00c24b70();
@@ -9104,14 +9105,14 @@ static inline Body482* GetBody482(Wrapper482* w)
     ((W482View*)w)->FUN_00c24b70();
     return w->body;
 }
-void Wrapper482::FUN_00c8cfd0(Info482* info)
+void Wrapper482::bhkRigidBody_CopyCinfo(Info482* info)
 {
     FillOutputFromState(info);
     if (body)
     {
         GetBody482(this)->hkpRigidBody_getCinfo(&info->config);
         Body482* b = GetBody482(this);
-        Motion482* motion = b ? b->FUN_00ca86c0() : 0;
+        Motion482* motion = b ? b->hkpRigidBody_getStoredDynamicMotion() : 0;
         if (motion)
         {
             info->config.mass = motion->hkpMotion_getMass();
@@ -9129,7 +9130,7 @@ void Wrapper482::FUN_00c8cfd0(Info482* info)
         }
         if (body && body->GetCollidable())
         {
-            ((float&)info->config.unka4) = FUN_00577b50();
+            ((float&)info->config.unka4) = bhkRigidBody_GethkMaxLinearVelocity();
             info->config.maxLinearVelocity = GetFloatValue();
         }
     }

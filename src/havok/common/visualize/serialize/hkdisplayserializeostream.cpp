@@ -13,7 +13,7 @@ void __stdcall hkOArchive_writeArrayFloat32(unsigned int, unsigned int);
 // @fnv 0x00dda730
 // pdb: hkDisplaySerializeOStream::writeQuadVector4 | hkDisplaySerializeOStream.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: v
-void __stdcall FUN_00dda730(unsigned int p)
+void __stdcall hkDisplaySerializeOStream_writeQuadVector4(unsigned int p)
 {
     hkOArchive_writeArrayFloat32(p, 3);
 }
@@ -227,7 +227,7 @@ struct Matrix474 {
 };
 struct Transform474 { Matrix474 rotation; Vector474 translation; };
 struct Quaternion474 { Vector474 value; void FUN_00924360(const Matrix474&); };
-struct Writer474 { void FUN_009eea90(const float*,int); };
+struct Writer474 { void hkOArchive_writeArrayFloat32_2(const float*,int); };
 // pdb: hkDisplaySerializeOStream::writeTransform | hkDisplaySerializeOStream.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: t
 void S_00dda740::WriteTransform(const S_00dda740_Transform& transform) {
@@ -236,8 +236,8 @@ void S_00dda740::WriteTransform(const S_00dda740_Transform& transform) {
     __declspec(align(16)) Matrix474 rotation=input.rotation;
     __declspec(align(16)) Quaternion474 quaternion;
     quaternion.FUN_00924360(rotation);
-    reinterpret_cast<Writer474*>(this)->FUN_009eea90(&translation.x,3);
-    reinterpret_cast<Writer474*>(this)->FUN_009eea90(&quaternion.value.x,4);
+    reinterpret_cast<Writer474*>(this)->hkOArchive_writeArrayFloat32_2(&translation.x,3);
+    reinterpret_cast<Writer474*>(this)->hkOArchive_writeArrayFloat32_2(&quaternion.value.x,4);
 }
 
 
@@ -247,7 +247,7 @@ int FUN_00dda830(int value);
 // @fnv 0x00dda850
 // pdb: hkDisplaySerializeOStream::computeBytesRequired | hkDisplaySerializeOStream.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: dg
-int FUN_00dda850(int param)
+int hkDisplaySerializeOStream_computeBytesRequired(int param)
 {
     int result = 1;
     switch (*(int*)(param + 0x50))
@@ -312,17 +312,17 @@ struct Shape
     float FUN_00de4900();
     float FUN_00de48e0();
     float FUN_00de48f0();
-    int FUN_00de4910();
-    const void* FUN_00de4df0();
-    const void* FUN_00de4de0();
-    const void* FUN_00de4e00();
+    int hkDisplaySemiCircle_getNumSegments();
+    const void* hkDisplayPlane_getCenter();
+    const void* hkDisplayPlane_getNormal();
+    const void* hkDisplayPlane_getPerpToNormal();
     const float* FUN_00de4e10();
 };
 struct DDA8C0Writer
 {
     void hkOArchive_write8(int v);
     void WriteTransform(const void* p);
-    void FUN_00dda730(const void* p);
+    void hkDisplaySerializeOStream_writeQuadVector4(const void* p);
     void hkOArchive_writeFloat32(float f);
     void WriteInt(int v);
     void WriteGeometry(const DDA7C0Geometry& geometry);
@@ -354,54 +354,54 @@ void DDA8C0Writer::WriteShape(Shape* p)
         tmp[2] = p->vec60.f[2];
         tmp[3] = p->vec60.f[3];
         hkOArchive_writeFloat32(tmp[3]);
-        FUN_00dda730(tmp);
+        hkDisplaySerializeOStream_writeQuadVector4(tmp);
         WriteInt(p->i70);
         WriteInt(p->i74);
         break;
     case 8:
         WriteTransform(&p->unk10);
         hkOArchive_writeFloat32(p->f80);
-        FUN_00dda730(&p->vec60);
-        FUN_00dda730(&p->i70);
+        hkDisplaySerializeOStream_writeQuadVector4(&p->vec60);
+        hkDisplaySerializeOStream_writeQuadVector4(&p->i70);
         WriteInt(p->i84);
         WriteInt(p->i88);
         break;
     case 9:
         WriteTransform(&p->unk10);
         hkOArchive_writeFloat32(p->f80);
-        FUN_00dda730(&p->vec60);
-        FUN_00dda730(&p->i70);
+        hkDisplaySerializeOStream_writeQuadVector4(&p->vec60);
+        hkDisplaySerializeOStream_writeQuadVector4(&p->i70);
         WriteInt(p->i84);
         WriteInt(p->i88);
         break;
     case 2:
         WriteTransform(&p->unk10);
-        FUN_00dda730(&p->vec60);
+        hkDisplaySerializeOStream_writeQuadVector4(&p->vec60);
         break;
     case 3:
-        FUN_00dda730(p->FUN_00de1150());
-        FUN_00dda730(p->FUN_00de1160());
+        hkDisplaySerializeOStream_writeQuadVector4(p->FUN_00de1150());
+        hkDisplaySerializeOStream_writeQuadVector4(p->FUN_00de1160());
         break;
     case 4:
-        FUN_00dda730(p->GetValue(&b1));
-        FUN_00dda730(p->GetVec4At70(&b2));
+        hkDisplaySerializeOStream_writeQuadVector4(p->GetValue(&b1));
+        hkDisplaySerializeOStream_writeQuadVector4(p->GetVec4At70(&b2));
         hkOArchive_writeFloat32(p->FUN_00de5350());
         hkOArchive_writeFloat32(p->FUN_00de5340());
         WriteInt(p->FUN_00de5360());
         break;
     case 5:
-        FUN_00dda730(p->CopyVec4ToBuffer(&b3));
-        FUN_00dda730(p->GetQuad16(&b4));
-        FUN_00dda730(p->CopyStatsTo(&b5));
+        hkDisplaySerializeOStream_writeQuadVector4(p->CopyVec4ToBuffer(&b3));
+        hkDisplaySerializeOStream_writeQuadVector4(p->GetQuad16(&b4));
+        hkDisplaySerializeOStream_writeQuadVector4(p->CopyStatsTo(&b5));
         hkOArchive_writeFloat32(p->FUN_00de4900());
         hkOArchive_writeFloat32(p->FUN_00de48e0());
         hkOArchive_writeFloat32(p->FUN_00de48f0());
-        WriteInt(p->FUN_00de4910());
+        WriteInt(p->hkDisplaySemiCircle_getNumSegments());
         break;
     case 7:
-        FUN_00dda730(p->FUN_00de4df0());
-        FUN_00dda730(p->FUN_00de4de0());
-        FUN_00dda730(p->FUN_00de4e00());
+        hkDisplaySerializeOStream_writeQuadVector4(p->hkDisplayPlane_getCenter());
+        hkDisplaySerializeOStream_writeQuadVector4(p->hkDisplayPlane_getNormal());
+        hkDisplaySerializeOStream_writeQuadVector4(p->hkDisplayPlane_getPerpToNormal());
         hkOArchive_writeFloat32(*p->FUN_00de4e10());
         break;
     }

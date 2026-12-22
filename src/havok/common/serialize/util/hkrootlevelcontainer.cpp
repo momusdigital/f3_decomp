@@ -60,10 +60,11 @@ struct Cls_d48150
         }
         return i;
     }
-    int FUN_00d48150(void* ctx, int key);
+    int hkRootLevelContainer_findObjectByType(void* ctx, int key);
 };
 
 // @f3 0x009d71d0
+// name: medium confidence, the symbol link and a separate reading agree
 struct D481D0Class
 {
     const char* getName() const;
@@ -85,7 +86,7 @@ int __cdecl MatchSlotKey(void* ctx, const char* name);
 
 // pdb: hkRootLevelContainer::findObjectByType | hkRootLevelContainer.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: typeName, prevObject
-int Cls_d48150::FUN_00d48150(void* ctx, int key)
+int Cls_d48150::hkRootLevelContainer_findObjectByType(void* ctx, int key)
 {
     int i = 0;
     SlotNameEntry* e;

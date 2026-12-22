@@ -288,7 +288,7 @@ FUN_00990390* FUN_00990390::Assign(const FUN_00990390& source) {
 }
 
 // @f3 0x009985d0
-// Proposed name (inferred, medium confidence): hkAgentNnMachine_InvalidateTimInAgent
+// name: inferred, medium confidence: hkAgentNnMachine_InvalidateTimInAgent
 typedef void (__cdecl* Handler511)(void*,void*,void*);
 struct TableEntry511 {
     Handler511 fn;
@@ -306,7 +306,7 @@ struct Object511 {
     }
 };
 extern const float DAT_00db38b8;
-void __cdecl FUN_009985d0(Object511* object,Context511* context) {
+void __cdecl hkAgentNnMachine_InvalidateTimInAgent(Object511* object,Context511* context) {
     switch(object->type) {
     case 2:case 6:object->Dispatch(context,&object->x);break;
     case 4:
@@ -318,36 +318,37 @@ void __cdecl FUN_009985d0(Object511* object,Context511* context) {
 }
 
 // @f3 0x0098d900
+// name: medium confidence, the symbol link and a separate reading agree
 struct Array517 {void* data;int count,capacity;__forceinline Array517():data(0),count(0),capacity(0x80000000){}};
 struct Heap517 {void* FUN_008f6d30(unsigned int,int);};
 namespace Globals517 {extern unsigned long DAT_010f3170;extern Heap517* (__stdcall* const DAT_00d9b080)(unsigned long);extern int DAT_00e7dc14;}
-struct Item517 {void* table;unsigned short size,references;unsigned int unk08;Item517* FUN_00a28370();};
+struct Item517 {void* table;unsigned short size,references;unsigned int unk08;Item517* hkpDefaultToiResourceMgr_Constructor();};
 struct Source517 {unsigned int unk0,unk4,unk8,unkc,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48,unk4c,unk50,unk54,unk58,unk5c,unk60,unk64,unk68,unk6c,unk70,unk74,unk78,unk7c,unk80,unk84,unk88,unk8c,unk90,unk94,unk98,unk9c,unka0,unka4,unka8,unkac,unkb0,unkb4,unkb8,unkbc,unkc0,unkc4,unkc8,unkcc,unkd0,unkd4,unkd8,unkdc,unke0,unke4,unke8,unkec,unkf0,unkf4,unkf8,unkfc,unk100,unk104,unk108,unk10c,unk110,unk114,unk118,unk11c,unk120,unk124,unk128,unk12c,unk130,unk134,unk138,unk13c,unk140,unk144,unk148,unk14c,unk150,unk154,unk158,unk15c,unk160,unk164,unk168,unk16c,unk170,unk174,unk178,unk17c,unk180,unk184,unk188,unk18c,unk190,unk194,unk198,unk19c,unk1a0,unk1a4,unk1a8,unk1ac,unk1b0,unk1b4,unk1b8,unk1bc,unk1c0,unk1c4,unk1c8,unk1cc,unk1d0,unk1d4,unk1d8,unk1dc,unk1e0,unk1e4,unk1e8,unk1ec,unk1f0,unk1f4,unk1f8,unk1fc,unk200,unk204,unk208,unk20c,unk210,unk214,unk218,unk21c,unk220,unk224,unk228,unk22c,unk230,unk234,unk238,unk23c,unk240,unk244,unk248,unk24c,unk250,unk254,unk258,unk25c,unk260,unk264,unk268,unk26c,unk270,unk274,unk278,unk27c,unk280,unk284,unk288,unk28c,unk290,unk294,unk298,unk29c,unk2a0,unk2a4,unk2a8,unk2ac,unk2b0,unk2b4,unk2b8,unk2bc,unk2c0,unk2c4,unk2c8,unk2cc,unk2d0,unk2d4,unk2d8,unk2dc,unk2e0,unk2e4,unk2e8,unk2ec,unk2f0;int count;};
-void __cdecl FUN_00901e90(Array517*,int,int);
+void __cdecl hkArrayUtil__reserve(Array517*,int,int);
 struct Owner517 {
     void* table;unsigned int unk04,unk08,unk0c;bool enabled;unsigned char unk11,unk12,unk13;
     unsigned int unk14,unk18,unk1c,unk20,unk24,unk28,unk2c;
     Array517 values;Item517* item;unsigned int unk40;
-    void FUN_0097f1c0(Source517*);
-    Owner517* FUN_0098d900(Source517*);
+    void hkpSimulation_Constructor(Source517*);
+    Owner517* hkpContinuousSimulation_Constructor(Source517*);
 };
 // pdb: hkpContinuousSimulation::hkpContinuousSimulation | hkpContinuousSimulation.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: hkCriticalSection::hkCriticalSection)
 // pdb params: world
-Owner517* Owner517::FUN_0098d900(Source517* source) {
-    FUN_0097f1c0(source);table=&Globals517::DAT_00e7dc14;
+Owner517* Owner517::hkpContinuousSimulation_Constructor(Source517* source) {
+    hkpSimulation_Constructor(source);table=&Globals517::DAT_00e7dc14;
     Array517* array=&values;
     array->data=0;array->count=0;array->capacity=0x80000000;enabled=true;
     Heap517* heap=Globals517::DAT_00d9b080(Globals517::DAT_010f3170);
     Item517* allocated=static_cast<Item517*>(heap->FUN_008f6d30(12,21));
-    allocated->size=12;item=allocated->FUN_00a28370();unk40=0;
+    allocated->size=12;item=allocated->hkpDefaultToiResourceMgr_Constructor();unk40=0;
     int capacity=array->capacity&0x3fffffff;
     int required=source->count;
-    if(capacity<required) {int target=capacity*2;if(required>=target)target=required;FUN_00901e90(array,target,112);}
+    if(capacity<required) {int target=capacity*2;if(required>=target)target=required;hkArrayUtil__reserve(array,target,112);}
     return this;
 }
 
 // @f3 0x00996ad0
-// Proposed name (inferred, medium confidence): hkp3AxisSweep::calcAabbCacheInternal
+// name: inferred, medium confidence: hkp3AxisSweep::calcAabbCacheInternal
 #include <new>
 namespace f3m_00996ad0 {
 
@@ -371,21 +372,21 @@ struct Node96 {
     unsigned short m_max0;
 };
 
-void FUN_00998410(Ep96* first, int lo, int hi, Less96 cmp);
+void hkAlgorithm_quickSortRecursive_2(Ep96* first, int lo, int hi, Less96 cmp);
 
 static void SortAxis96(Arr96<Ep96>& axis, Less96 cmp)
 {
     int n = axis.m_iElementCount - 1;
-    if (n > 1) FUN_00998410(axis.m_data + 1, 0, n - 1, cmp);
+    if (n > 1) hkAlgorithm_quickSortRecursive_2(axis.m_data + 1, 0, n - 1, cmp);
 }
 
 struct SweepClass96 {
     unsigned char unk00[0xac];
     Arr96<Ep96> m_kAxisEndPoints[3];
-    void FUN_00996ad0(const Arr96<Node96*>& nodes, Arr96<Ep96>* tempAxes);
+    void hkp3AxisSweep_calcAabbCacheInternal(const Arr96<Node96*>& nodes, Arr96<Ep96>* tempAxes);
 };
 
-void SweepClass96::FUN_00996ad0(const Arr96<Node96*>& nodes, Arr96<Ep96>* tempAxes)
+void SweepClass96::hkp3AxisSweep_calcAabbCacheInternal(const Arr96<Node96*>& nodes, Arr96<Ep96>* tempAxes)
 {
     Ep96* buf = (Ep96*)(tempAxes + 3);
     int cap = 2 * nodes.m_iElementCount + 2;
@@ -485,9 +486,9 @@ struct Owner98 {
     Arr98 arr;
 };
 
-void* __cdecl FUN_00998710(void* first, void* second);
-void __cdecl FUN_00944730(void* item);
-void __cdecl FUN_00901f10(Arr98* list, int elementSize);
+void* __cdecl hkAgentNnMachine_FindAgent(void* first, void* second);
+void __cdecl hkpWorldAgentUtil_removeAgent_2(void* item);
+void __cdecl hkArrayUtil__reserveMore(Arr98* list, int elementSize);
 
 class Ctx98 {
 public:
@@ -514,16 +515,16 @@ void Ctx98::hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListener_removeCo
         {
             Arr98* list = &owner->arr;
             if (list->count == (list->capacity & 0x3fffffff))
-                FUN_00901f10(list, 8);
+                hkArrayUtil__reserveMore(list, 8);
             list->data[list->count] = *entry;
             list->count = list->count + 1;
             return;
         }
     }
 
-    void* found = FUN_00998710(pFirstRec, pSecondRec);
+    void* found = hkAgentNnMachine_FindAgent(pFirstRec, pSecondRec);
     if (found != 0)
-        FUN_00944730(found);
+        hkpWorldAgentUtil_removeAgent_2(found);
 }
 }   // namespace f3m_00981d00
 
@@ -619,7 +620,7 @@ r->setTime();
 // @f3 0x0099ea40
 extern unsigned long DAT_010f3170;
 namespace f3m_0099ea40 {
-struct HeapB { void* FUN_008f6d30(unsigned int, int); void FUN_008f6d90(void*, unsigned int, int); };
+struct HeapB { void* FUN_008f6d30(unsigned int, int); void hkThreadMemory_deallocateChunk(void*, unsigned int, int); };
 extern HeapB* (__stdcall* const FUN_00d9b080)(unsigned long);
 
 struct Arr { int* data; int count; unsigned int cap; };
@@ -630,13 +631,13 @@ struct Obj {
     unsigned int unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64, unk68, unk6c, unk70, unk74, unk78, unk7c;
     int* unk80; int unk84; unsigned int unk88; int* unk8c; int unk90; unsigned int unk94;
     unsigned int unk98, unk9c, unka0;
-    Obj* FUN_0099e9b0(unsigned int, unsigned int*, unsigned int);
-    void FUN_0090d960(Obj*);
-    Obj* FUN_0099ea40();
+    Obj* hkpSimpleShapePhantom_Constructor(unsigned int, unsigned int*, unsigned int);
+    void hkStringPtr_OperatorAssign(Obj*);
+    Obj* hkpSimpleShapePhantom_clone();
 };
 
 // pdb: hkpSimpleShapePhantom::clone | hkpSimpleShapePhantom.obj | fnv360_1110_retail, objrun, medium
-Obj* Obj::FUN_0099ea40()
+Obj* Obj::hkpSimpleShapePhantom_clone()
 {
     HeapB* (__stdcall* const getHeap)(unsigned long) = FUN_00d9b080;
     HeapB* h = getHeap(DAT_010f3170);
@@ -644,11 +645,11 @@ Obj* Obj::FUN_0099ea40()
     r->size = 0x160;
     unsigned int a2c = unk2c;
     unsigned int a10 = unk10;
-    r = r->FUN_0099e9b0(a10, &unka0, a2c);
+    r = r->hkpSimpleShapePhantom_Constructor(a10, &unka0, a2c);
     unsigned int n = r->unk88 & 0x3fffffff;
     if ((int)n < unk84) {
         if ((r->unk88 & 0x80000000u) == 0)
-            { HeapB* hf = getHeap(DAT_010f3170); hf->FUN_008f6d90(r->unk80, n * 4, 0x17); }
+            { HeapB* hf = getHeap(DAT_010f3170); hf->hkThreadMemory_deallocateChunk(r->unk80, n * 4, 0x17); }
         HeapB* ha = getHeap(DAT_010f3170);
         r->unk80 = (int*)ha->FUN_008f6d30(unk84 * 4, 0x17);
         r->unk88 = (r->unk88 & 0x40000000) | unk84;
@@ -661,7 +662,7 @@ Obj* Obj::FUN_0099ea40()
     n = r->unk94 & 0x3fffffff;
     if ((int)n < unk90) {
         if ((r->unk94 & 0x80000000u) == 0)
-            { HeapB* hf = getHeap(DAT_010f3170); hf->FUN_008f6d90(r->unk8c, n * 4, 0x17); }
+            { HeapB* hf = getHeap(DAT_010f3170); hf->hkThreadMemory_deallocateChunk(r->unk8c, n * 4, 0x17); }
         HeapB* hb = getHeap(DAT_010f3170);
         r->unk8c = (int*)hb->FUN_008f6d30(unk90 * 4, 0x17);
         r->unk94 = (r->unk94 & 0x40000000) | unk90;
@@ -671,7 +672,7 @@ Obj* Obj::FUN_0099ea40()
     r->unk90 = c90;
     int* s8c = *(int* volatile*)&unk8c;
     if (c90 > 0) { int off8c = (char*)s8c - (char*)d8c; do { *d8c = *(int*)((char*)d8c + off8c); d8c++; } while (--c90); }
-    r->FUN_0090d960(this);
+    r->hkStringPtr_OperatorAssign(this);
     return r;
 }
 }   // namespace f3m_0099ea40
@@ -709,7 +710,7 @@ void Arr991b60::FUN_00991b60(int offset, int group, int** remap)
     if (capacity < kept) {
         int newCapacity = capacity * 2;
         if (kept >= newCapacity) newCapacity = kept;
-        FUN_00901e90((Array517*)this, newCapacity, 4);
+        hkArrayUtil__reserve((Array517*)this, newCapacity, 4);
     }
     this->count = kept;
 }
@@ -723,11 +724,11 @@ struct hkArrayUShort {
     unsigned int m_capacityAndFlags;
 };
 
-void __cdecl FUN_00901f10(hkArrayUShort* array, int elementSize);
+void __cdecl hkArrayUtil__reserveMore(hkArrayUShort* array, int elementSize);
 
 void hkArrayUShortAddBack(hkArrayUShort* a, unsigned short value) {
     if (a->m_size == (int)(a->m_capacityAndFlags & 0x3fffffff))
-        FUN_00901f10(a, 2);
+        hkArrayUtil__reserveMore(a, 2);
     a->m_data[a->m_size] = value;
     a->m_size = a->m_size + 1;
 }
@@ -735,11 +736,11 @@ void hkArrayUShortAddBack(hkArrayUShort* a, unsigned short value) {
 struct hkpShapeKeyMask {
     unsigned char* m_data;
     int m_iElementCount;
-    void FUN_00987bc0(hkArrayUShort& kIndicesOut) const;
+    void hkpDynamicsCpIdMgr_getAllUsedIds(hkArrayUShort& kIndicesOut) const;
 };
 
 // pdb: hkpDynamicsCpIdMgr::getAllUsedIds | hkpSimpleConstraintContactMgr.obj | tesv_win, objrun, medium
-void hkpShapeKeyMask::FUN_00987bc0(hkArrayUShort& kIndicesOut) const
+void hkpShapeKeyMask::hkpDynamicsCpIdMgr_getAllUsedIds(hkArrayUShort& kIndicesOut) const
 {
     for (int i = 0; i < m_iElementCount; i++) {
         if (m_data[i] != 0xff)
@@ -749,6 +750,7 @@ void hkpShapeKeyMask::FUN_00987bc0(hkArrayUShort& kIndicesOut) const
 }   // namespace f3m_00987bc0
 
 // @f3 0x00991ad0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00991ad0 {
 struct Arr_b0377 {
     void* data;
@@ -767,14 +769,14 @@ struct Pair_b0377 {
     unsigned int second;
 };
 
-void __cdecl FUN_00901f10(Arr_b0377* arr, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(Arr_b0377* arr, int elemSize);
 
 // pdb: hkp3AxisSweep::endOverlapCheckMarker | hkp3AxisSweep.obj | tesv_win, objrun_open, low
-void __fastcall FUN_00991ad0(void* self, unsigned int* rec, unsigned int key, unsigned int* obj, Arr_b0377* arr)
+void __fastcall hkp3AxisSweep_endOverlapCheckMarker(void* self, unsigned int* rec, unsigned int key, unsigned int* obj, Arr_b0377* arr)
 {
     if ((obj[3] & 1) == 0) {
         if (arr->count == (arr->capacity & 0x3fffffff)) {
-            FUN_00901f10(arr, 8);
+            hkArrayUtil__reserveMore(arr, 8);
         }
         Pair_b0377* p = (Pair_b0377*)((char*)arr->data + arr->count * 8);
         arr->count++;
@@ -847,7 +849,7 @@ struct PoolAllocator
     void* FUN_008f6d30(unsigned int bytes, int memoryClass);
 };
 struct SlabArray;
-void __cdecl FUN_00901f10(SlabArray*, int);
+void __cdecl hkArrayUtil__reserveMore(SlabArray*, int);
 struct SlabArray
 {
     char** data;
@@ -856,7 +858,7 @@ struct SlabArray
     void Append(char* block)
     {
         if (count == (capacityFlags & 0x3fffffffu))
-            FUN_00901f10(this, 4);
+            hkArrayUtil__reserveMore(this, 4);
         data[count] = block;
         ++count;
     }
@@ -930,6 +932,7 @@ Record* hkAgentNnMachine_CopyAndRelinkAgentEntry(State* state, const Record* sou
 }   // namespace f3m_00998d40
 
 // @f3 0x009898a0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_009898a0 {
 namespace n9898a0 {
 struct Owner;
@@ -944,7 +947,7 @@ struct PtrArray {
     int count;
     Listener*& GetAt(int i) { return data[i]; }
 };
-static void FUN_00989760(PtrArray* a)
+static void hkpPhantom_removeNullPhantomListeners(PtrArray* a)
 {
     for (int i = a->count - 1; i >= 0; i--) {
         if (!a->data[i]) {
@@ -957,16 +960,16 @@ static void FUN_00989760(PtrArray* a)
 struct Owner {
     char pad[0x8c];
     PtrArray listeners;
-    void FUN_009898a0();
+    void hkpPhantom_firePhantomShapeSet();
 };
 // pdb: hkpPhantom::firePhantomShapeSet | hkpPhantom.obj | tesv_win, caller_sim, low
-void Owner::FUN_009898a0()
+void Owner::hkpPhantom_firePhantomShapeSet()
 {
     for (int i = listeners.count - 1; i >= 0; i--) {
         if (listeners.GetAt(i))
             listeners.GetAt(i)->Notify(this);
     }
-    FUN_00989760(&listeners);
+    hkpPhantom_removeNullPhantomListeners(&listeners);
 }
 }
 }   // namespace f3m_009898a0
@@ -975,7 +978,7 @@ void Owner::FUN_009898a0()
 extern unsigned long DAT_010f3170;
 namespace f3m_0099e9f0 {
 namespace n99e9f0 {
-struct Alloc { void FUN_008f6d90(void* p, unsigned int size, int tag) throw(); };
+struct Alloc { void hkThreadMemory_deallocateChunk(void* p, unsigned int size, int tag) throw(); };
 __declspec(dllimport) Alloc* __stdcall FUN_00d9b080(unsigned long) throw();
 struct PtrArr {
     void** data;
@@ -986,7 +989,7 @@ struct PtrArr {
         if ((cap & 0x80000000u) == 0) {
             unsigned int n = cap & 0x3fffffff;
             Alloc* al = FUN_00d9b080(DAT_010f3170);
-            al->FUN_008f6d90(data, n << 2, 0x17);
+            al->hkThreadMemory_deallocateChunk(data, n << 2, 0x17);
         }
     }
 };
@@ -1095,7 +1098,7 @@ void Grid9852c0::hkpCollisionDispatcher_registerContactMgrFactoryWithAll(Obj9852
 
 // @f3 0x00989ff0
 namespace f3m_00989ff0 {
-void __cdecl FUN_00901f10(void* arr, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize);
 struct Ref989ff0 { int vtbl; short active; short refs; };
 struct Arr989ff0 {
     Ref989ff0** data;
@@ -1103,7 +1106,7 @@ struct Arr989ff0 {
     int capFlags;
     void PushBack(Ref989ff0* p) {
         if (size == (capFlags & 0x3fffffff))
-            FUN_00901f10(this, 4);
+            hkArrayUtil__reserveMore(this, 4);
         data[size] = p;
         size++;
     }
@@ -1124,7 +1127,7 @@ void Obj989ff0::hkpPhysicsSystem_addConstraint(Ref989ff0* p)
 }   // namespace f3m_00989ff0
 
 // @f3 0x0099f620
-// Proposed name (inferred, medium confidence): hkpTriangleShape::calcContentStatistics
+// name: inferred, medium confidence: hkpTriangleShape::calcContentStatistics
 extern const char DAT_00e7de84[];
 namespace f3m_0099f620 {
 struct Writer99f620 {
@@ -1133,8 +1136,8 @@ struct Writer99f620 {
     virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
     virtual void End();
 };
-struct Obj99f620 { void FUN_0099f620(Writer99f620* w); };
-void Obj99f620::FUN_0099f620(Writer99f620* w)
+struct Obj99f620 { void hkpTriangleShape_calcContentStatistics(Writer99f620* w); };
+void Obj99f620::hkpTriangleShape_calcContentStatistics(Writer99f620* w)
 {
     w->Begin(DAT_00e7de84, 1, this);
     w->End();
@@ -1142,6 +1145,7 @@ void Obj99f620::FUN_0099f620(Writer99f620* w)
 }   // namespace f3m_0099f620
 
 // @f3 0x00988e70
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00989340 {
 struct Item988e70 { virtual void v0(); virtual void Run(void* a); };
 struct Container988e70 {
@@ -1222,7 +1226,7 @@ struct Container988e70 {
 extern const char DAT_00e7d904[];
 // pdb: hkpWorldCallbackUtil::fireWorldDeleted | hkpWorldCallbackUtil.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: world
-void __cdecl FUN_00988e70(Container988e70* self) {
+void __cdecl hkpWorldCallbackUtil_fireWorldDeleted(Container988e70* self) {
     Arr989340* arr = &self->arr;
     int i = arr->count - 1;
     if (i >= 0) {
@@ -3194,6 +3198,7 @@ void Owner00981730::hkpMultiThreadedSimulation_getMultithreadConfig(unsigned int
 }   // namespace f3m_00981730
 
 // @f3 0x0099e740
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0099e740 {
 namespace n99e740 {
 struct Bool { char b; Bool(bool v) : b(v) {} };
@@ -3202,11 +3207,11 @@ struct Obj99e740 {
     char pad[0x150];
     void** items;
     int count;
-    n99e740::Bool FUN_0099e740(void* k);
+    n99e740::Bool hkpSimpleShapePhantom_isOverlappingCollidableAdded(void* k);
 };
 // pdb: hkpSimpleShapePhantom::isOverlappingCollidableAdded | hkpSimpleShapePhantom.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: collidable
-n99e740::Bool Obj99e740::FUN_0099e740(void* k)
+n99e740::Bool Obj99e740::hkpSimpleShapePhantom_isOverlappingCollidableAdded(void* k)
 {
     for (int i = 0; i < count; i++)
         if (items[i] == k) return true;
@@ -3221,6 +3226,7 @@ void O_981720::FUN_00981720() { v = 0; }
 }   // namespace f3m_00981720
 
 // @f3 0x00986d30
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00986d30 {
 namespace task0810 {
 struct Contact {
@@ -3372,13 +3378,13 @@ struct FUN_00cfccf0_class {
     void* m_50; void* m_54;
     Contact* m_58;
     Contact* m_5c;
-    void FUN_00986d30(void* firstInput, void* secondInput);
+    void hkpSimpleConstraintContactMgr_removeToiImpl(void* firstInput, void* secondInput);
 };
 // Builds a ContactRecord from the two stored contacts and inputs, dispatches it via m_0c, then processes each contact whose flag at index 0x102 is set.
 // @fnv 0x00cfccf0
 // pdb: hkpSimpleConstraintContactMgr::removeToiImpl | hkpSimpleConstraintContactMgr.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: constraintOwner, properties
-void FUN_00cfccf0_class::FUN_00986d30(void* firstInput, void* secondInput) {
+void FUN_00cfccf0_class::hkpSimpleConstraintContactMgr_removeToiImpl(void* firstInput, void* secondInput) {
     Contact* first = m_58;
     Contact* second = m_5c;
     ContactRecord record;
@@ -3434,7 +3440,7 @@ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct Heap { void FUN_008f6d90(void* p, unsigned int size, int kind); };
+struct Heap { void hkThreadMemory_deallocateChunk(void* p, unsigned int size, int kind); };
 extern unsigned long DAT_010f3170;
 
 struct GlobalLock {
@@ -3461,7 +3467,7 @@ struct Array {
         if (!(capacity & 0x80000000)) {
             unsigned int n = capacity & 0x3fffffff;
             Heap* heap = (Heap*)TlsGetValue(DAT_010f3170);
-            heap->FUN_008f6d90(data, n * sizeof(Entry), 0x17);
+            heap->hkThreadMemory_deallocateChunk(data, n * sizeof(Entry), 0x17);
         }
     }
 };
@@ -3556,9 +3562,9 @@ void O_981740::hkpMultiThreadedSimulation_setMultithreadConfig(const int* p) { v
 
 // @f3 0x0098b600
 namespace f3m_0098b600 {
-struct O_98b600 { int v; unsigned short w4; void FUN_0098b600(); };
+struct O_98b600 { int v; unsigned short w4; void hkMultiThreadCheck_enableChecks(); };
 // pdb: hkMultiThreadCheck::enableChecks | hkMultiThreadCheck.obj | fnv360_0822_retail, objopen_prop, medium
-void O_98b600::FUN_0098b600() { if (v == -0x2f) { v = -15; w4 = 0; } }
+void O_98b600::hkMultiThreadCheck_enableChecks() { if (v == -0x2f) { v = -15; w4 = 0; } }
 }   // namespace f3m_0098b600
 
 // @f3 0x0098b6f0
@@ -3570,7 +3576,7 @@ struct Lock {
     int depth;
     void FUN_00908a00();
 };
-int __cdecl FUN_00984b00() throw();
+int __cdecl hkThread_getMyThreadId() throw();
  }
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 namespace n98b6f0 {
@@ -3590,7 +3596,7 @@ struct FUN_0098b6f0_t {
 void FUN_0098b6f0_t::FUN_0098b6f0() {
     if (id == -0x2f) return;
     n98b6f0::ScopedLock guard(DAT_01169318);
-    int n = n98b6f0::FUN_00984b00();
+    int n = n98b6f0::hkThread_getMyThreadId();
     ++count;
     bits = bits * 2 | 1;
     if (id == -0xf) id = n;
@@ -3598,16 +3604,17 @@ void FUN_0098b6f0_t::FUN_0098b6f0() {
 
 // @f3 0x0099da40
 namespace f3m_0099da40 {
-struct Matrix349{float values[16];};struct Owner349{unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48,unk4c,unk50,unk54,unk58,unk5c,unk60,unk64,unk68,unk6c,unk70,unk74,unk78,unk7c,unk80,unk84,unk88,unk8c,unk90,unk94,unk98,unk9c,unka0,unka4,unka8,unkac,unkb0,unkb4,unkb8,unkbc;float x,y,z,w;void Set(float a,float b,float c,const volatile float& d){x=a;y=b;z=c;w=d;}void FUN_0099da40(const Matrix349*);};
+struct Matrix349{float values[16];};struct Owner349{unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48,unk4c,unk50,unk54,unk58,unk5c,unk60,unk64,unk68,unk6c,unk70,unk74,unk78,unk7c,unk80,unk84,unk88,unk8c,unk90,unk94,unk98,unk9c,unka0,unka4,unka8,unkac,unkb0,unkb4,unkb8,unkbc;float x,y,z,w;void Set(float a,float b,float c,const volatile float& d){x=a;y=b;z=c;w=d;}void hkpBoxMotion_setInertiaLocal(const Matrix349*);};
 // pdb: hkpBoxMotion::setInertiaLocal | hkpBoxMotion.obj | tesv_win, objrun, medium
-void Owner349::FUN_0099da40(const Matrix349*matrix){float second=1.0f/matrix->values[5];float third=1.0f/matrix->values[10];float fourth=w;Set(1.0f/matrix->values[0],second,third,fourth);}
+void Owner349::hkpBoxMotion_setInertiaLocal(const Matrix349*matrix){float second=1.0f/matrix->values[5];float third=1.0f/matrix->values[10];float fourth=w;Set(1.0f/matrix->values[0],second,third,fourth);}
 }   // namespace f3m_0099da40
 
 // @f3 0x00989b30
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned long DAT_010f3170;
 namespace f3m_00989b30 {
 namespace n989b30 {
-struct Alloc { void FUN_008f6d90(void* p, int size, int tag) throw(); };
+struct Alloc { void hkThreadMemory_deallocateChunk(void* p, int size, int tag) throw(); };
 __declspec(dllimport) Alloc* __stdcall FUN_00d9b080(unsigned long) throw();
 template <class T> struct Array {
     T* data;
@@ -3617,7 +3624,7 @@ template <class T> struct Array {
         if ((capAndFlags & 0x80000000) == 0) {
             int cap = capAndFlags & 0x3fffffff;
             Alloc* al = FUN_00d9b080(DAT_010f3170);
-            al->FUN_008f6d90(data, cap * sizeof(T), 0x17);
+            al->hkThreadMemory_deallocateChunk(data, cap * sizeof(T), 0x17);
         }
         data = 0;
         size = 0;
@@ -3629,10 +3636,10 @@ struct FUN_00989b30_c {
     char pad[0x80];
     n989b30::Array<int> a80;
     n989b30::Array<int> a8c;
-    void FUN_00989b30();
+    void hkpPhantom_deallocateInternalArrays();
 };
 // pdb: hkpPhantom::deallocateInternalArrays | hkpPhantom.obj | fnv360_0822_retail, objrun_prop, low
-void FUN_00989b30_c::FUN_00989b30()
+void FUN_00989b30_c::hkpPhantom_deallocateInternalArrays()
 {
     if (a80.size == 0)
         a80.clearAndDeallocate();
@@ -3642,18 +3649,18 @@ void FUN_00989b30_c::FUN_00989b30()
 }   // namespace f3m_00989b30
 
 // @f3 0x0098a960
-// Proposed name (inferred, medium confidence): hkSmallArrayUtil::_reserve
+// name: inferred, medium confidence: hkSmallArrayUtil::_reserve
 namespace n98a960 {
 extern unsigned long DAT_010f3170;
 struct Alloc {
     void* FUN_008f6d30(int size, int tag);
-    void FUN_008f6d90(void* p, int size, int tag);
+    void hkThreadMemory_deallocateChunk(void* p, int size, int tag);
 };
 extern Alloc* (__stdcall* const FUN_00d9b080)(unsigned long);
 void* __cdecl FUN_00bffa60(void* dst, const void* src, unsigned int n);
 struct SmallArray { void* data; unsigned short size; unsigned short capAndFlags; };
 }
-void __cdecl FUN_0098a960(n98a960::SmallArray* a, int cap, int elemSize)
+void __cdecl hkSmallArrayUtil__reserve(n98a960::SmallArray* a, int cap, int elemSize)
 {
     n98a960::Alloc* al = n98a960::FUN_00d9b080(n98a960::DAT_010f3170);
     void* p = al->FUN_008f6d30(cap * elemSize, 0x17);
@@ -3661,7 +3668,7 @@ void __cdecl FUN_0098a960(n98a960::SmallArray* a, int cap, int elemSize)
     if ((a->capAndFlags & 0x8000) == 0) {
         int oldCap = a->capAndFlags & 0x3fff;
         n98a960::Alloc* al2 = n98a960::FUN_00d9b080(n98a960::DAT_010f3170);
-        al2->FUN_008f6d90(a->data, oldCap * elemSize, 0x17);
+        al2->hkThreadMemory_deallocateChunk(a->data, oldCap * elemSize, 0x17);
     }
     a->data = p;
     a->capAndFlags = (unsigned short)((a->capAndFlags & 0x4000) | cap);
@@ -3671,13 +3678,13 @@ void __cdecl FUN_0098a960(n98a960::SmallArray* a, int cap, int elemSize)
 namespace f3m_0098b150 {
 struct Item_98b150 { int unk00; int unk04; int unk08; void* unk0C; };
 struct Arr_98b150;
-void __cdecl FUN_00901f10(Arr_98b150* a, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(Arr_98b150* a, int elemSize);
 struct Arr_98b150 {
     Item_98b150** data;
     int count;
     unsigned int capacity;
     void Push(Item_98b150* x) {
-        if (count == (int)(capacity & 0x3fffffff)) FUN_00901f10(this, 4);
+        if (count == (int)(capacity & 0x3fffffff)) hkArrayUtil__reserveMore(this, 4);
         data[count] = x;
         count = count + 1;
     }
@@ -3734,29 +3741,29 @@ void O_0099f680::FUN_0099f680(V4_0099f680* out) { out->x = v.x; out->y = v.y; ou
 // @f3 0x009814b0
 namespace n9814b0 {
 extern unsigned long DAT_010f3170;
-struct Alloc { void FUN_008f6d90(void* p, int size, int tag); };
+struct Alloc { void hkThreadMemory_deallocateChunk(void* p, int size, int tag); };
 extern Alloc* (__stdcall* const FUN_00d9b080)(unsigned long);
 }
 struct Obj9814b0 {
     void* vtable;
     unsigned short memSize;
     unsigned short refCount;
-    void FUN_0097f0f0();
-    Obj9814b0* FUN_009814b0(unsigned int flags);
+    void hkpSimulation_Destructor();
+    Obj9814b0* hkpSimulation_ScalarDeletingDestructor(unsigned int flags);
 };
 // pdb: hkpSimulation::`scalar deleting destructor' | hkpSimulation.obj | fnv360_0721_beta, vtable, high
-Obj9814b0* Obj9814b0::FUN_009814b0(unsigned int flags)
+Obj9814b0* Obj9814b0::hkpSimulation_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0097f0f0();
+    hkpSimulation_Destructor();
     if (flags & 1) {
         n9814b0::Alloc* al = n9814b0::FUN_00d9b080(n9814b0::DAT_010f3170);
-        al->FUN_008f6d90(this, memSize, 0x15);
+        al->hkThreadMemory_deallocateChunk(this, memSize, 0x15);
     }
     return this;
 }
 
 // @f3 0x0099efe0
-// Proposed name (inferred, medium confidence): hkpShapeCollection::calcContentStatistics
+// name: inferred, medium confidence: hkpShapeCollection::calcContentStatistics
 namespace f3m_0099efe0 {
 namespace n99efe0 {
 struct Collector {
@@ -3767,9 +3774,9 @@ struct Collector {
 };
 }
 struct Shape99efe0 {
-    void FUN_0099efe0(n99efe0::Collector* c);
+    void hkpShapeCollection_calcContentStatistics(n99efe0::Collector* c);
 };
-void Shape99efe0::FUN_0099efe0(n99efe0::Collector* c)
+void Shape99efe0::hkpShapeCollection_calcContentStatistics(n99efe0::Collector* c)
 {
     c->beginObject("Collection", 1, this);
     c->endObject();
@@ -3818,11 +3825,11 @@ struct RefObj {
 struct C99d250 {
     char p00[0x118];
     n99d250::RefObj* ref;
-    void FUN_0099d250(n99d250::RefObj* r);
+    void hkpKeyframedRigidMotion_setStoredMotion(n99d250::RefObj* r);
 };
 // pdb: hkpKeyframedRigidMotion::setStoredMotion | hkpKeyframedRigidMotion.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: savedMotion
-void C99d250::FUN_0099d250(n99d250::RefObj* r)
+void C99d250::hkpKeyframedRigidMotion_setStoredMotion(n99d250::RefObj* r)
 {
     if (r) r->addReference();
     if (ref) ref->removeReference();
@@ -3831,9 +3838,10 @@ void C99d250::FUN_0099d250(n99d250::RefObj* r)
 }   // namespace f3m_0099d250
 
 // @f3 0x009919f0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_009919f0 {
 namespace n9919f0 {
-void __cdecl FUN_00901f10(void* arr, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize);
 struct Pair { int a, b; };
 template <class T> struct Array {
     T* data;
@@ -3841,14 +3849,14 @@ template <class T> struct Array {
     int capAndFlags;
     T& expandOne() {
         if (size == (capAndFlags & 0x3fffffff))
-            FUN_00901f10(this, sizeof(T));
+            hkArrayUtil__reserveMore(this, sizeof(T));
         return data[size++];
     }
 };
 struct Obj { int m0, m4, m8; int id; };
 }
 // pdb: hkp3AxisSweep::endOverlap | hkp3AxisSweep.obj | tesv_win, objrun_open, low
-void __fastcall FUN_009919f0(n9919f0::Obj* a, n9919f0::Obj* b, n9919f0::Array<n9919f0::Pair>* arr)
+void __fastcall hkp3AxisSweep_endOverlap(n9919f0::Obj* a, n9919f0::Obj* b, n9919f0::Array<n9919f0::Pair>* arr)
 {
     n9919f0::Pair& p = arr->expandOne();
     p.a = a->id;
@@ -3857,16 +3865,17 @@ void __fastcall FUN_009919f0(n9919f0::Obj* a, n9919f0::Obj* b, n9919f0::Array<n9
 }   // namespace f3m_009919f0
 
 // @f3 0x009899a0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_009899a0 {
 namespace n9899a0 {
-void __cdecl FUN_00901f10(void* arr, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize);
 template <class T> struct Array {
     T* data;
     int size;
     int capAndFlags;
     void pushBack(const T& v) {
         if (size == (capAndFlags & 0x3fffffff))
-            FUN_00901f10(this, sizeof(T));
+            hkArrayUtil__reserveMore(this, sizeof(T));
         data[size] = v;
         size++;
     }
@@ -3875,11 +3884,11 @@ template <class T> struct Array {
 struct C9899a0 {
     char p00[0x8c];
     n9899a0::Array<void*> items;
-    void FUN_009899a0(void* item);
+    void hkpPhantom_addPhantomListener(void* item);
 };
 // pdb: hkpPhantom::addPhantomListener | hkpPhantom.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: el
-void C9899a0::FUN_009899a0(void* item)
+void C9899a0::hkpPhantom_addPhantomListener(void* item)
 {
     items.pushBack(item);
 }
@@ -3887,27 +3896,27 @@ void C9899a0::FUN_009899a0(void* item)
 
 // @f3 0x00986610
 namespace f3m_00986610 {
-namespace f3m_00986610 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
-struct O00986610 { char pad[4]; unsigned short w; void FUN_009860f0(); O00986610* FUN_00986610(unsigned int flags); };
+namespace f3m_00986610 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void hkThreadMemory_deallocateChunk(void* p, unsigned int a, unsigned int b); }; }
+struct O00986610 { char pad[4]; unsigned short w; void FUN_009860f0(); O00986610* hkpCollisionDispatcher_ScalarDeletingDestructor(unsigned int flags); };
 // pdb: hkpCollisionDispatcher::`scalar deleting destructor' | hkpCollisionDispatcher.obj | fnv360_0822_retail, vtable, high
-O00986610* O00986610::FUN_00986610(unsigned int flags) { FUN_009860f0(); if (flags & 1) { f3m_00986610::T* t = (f3m_00986610::T*)f3m_00986610::DAT_00d9b080(f3m_00986610::DAT_010f3170); t->FUN_008f6d90(this, w, 0x27); } return this; }
+O00986610* O00986610::hkpCollisionDispatcher_ScalarDeletingDestructor(unsigned int flags) { FUN_009860f0(); if (flags & 1) { f3m_00986610::T* t = (f3m_00986610::T*)f3m_00986610::DAT_00d9b080(f3m_00986610::DAT_010f3170); t->hkThreadMemory_deallocateChunk(this, w, 0x27); } return this; }
 }   // namespace f3m_00986610
 
 // @f3 0x00986be0
 namespace f3m_00986be0 {
-namespace f3m_00986be0 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
-struct O00986be0 { char pad[4]; unsigned short w; void FUN_00986640(); O00986be0* FUN_00986be0(unsigned int flags); };
+namespace f3m_00986be0 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void hkThreadMemory_deallocateChunk(void* p, unsigned int a, unsigned int b); }; }
+struct O00986be0 { char pad[4]; unsigned short w; void FUN_00986640(); O00986be0* hkpReportContactMgr_ScalarDeletingDestructor(unsigned int flags); };
 // pdb: hkpReportContactMgr::`scalar deleting destructor' | hkpReportContactMgr.obj | fnv360_0721_beta, vtable_prefix, medium
-O00986be0* O00986be0::FUN_00986be0(unsigned int flags) { FUN_00986640(); if (flags & 1) { f3m_00986be0::T* t = (f3m_00986be0::T*)f3m_00986be0::DAT_00d9b080(f3m_00986be0::DAT_010f3170); t->FUN_008f6d90(this, w, 0x22); } return this; }
+O00986be0* O00986be0::hkpReportContactMgr_ScalarDeletingDestructor(unsigned int flags) { FUN_00986640(); if (flags & 1) { f3m_00986be0::T* t = (f3m_00986be0::T*)f3m_00986be0::DAT_00d9b080(f3m_00986be0::DAT_010f3170); t->hkThreadMemory_deallocateChunk(this, w, 0x22); } return this; }
 }   // namespace f3m_00986be0
 
 // @f3 0x009860f0
 extern "C" __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long index);
 namespace n9860f0 {
 extern unsigned long DAT_010f3170;
-struct Alloc { void FUN_008f6d90(void* p, int size, int tag) throw(); };
+struct Alloc { void hkThreadMemory_deallocateChunk(void* p, int size, int tag) throw(); };
 
-void __cdecl FUN_00901e90(void* arr, int cap, int elemSize) throw();
+void __cdecl hkArrayUtil__reserve(void* arr, int cap, int elemSize) throw();
 struct RefObj {
     unsigned short memSize;
     short refCount;
@@ -3931,7 +3940,7 @@ template <class T> struct Array {
         int cap = capAndFlags & 0x3fffffff;
         if (cap < n) {
             int cap2 = 2 * cap;
-            FUN_00901e90(this, n < cap2 ? cap2 : n, sizeof(T));
+            hkArrayUtil__reserve(this, n < cap2 ? cap2 : n, sizeof(T));
         }
         size = n;
     }
@@ -3939,7 +3948,7 @@ template <class T> struct Array {
         if ((capAndFlags & 0x80000000) == 0) {
             int cap = capAndFlags & 0x3fffffff;
             Alloc* al = (Alloc*)::FUN_00d9b080(DAT_010f3170);
-            al->FUN_008f6d90(data, cap * sizeof(T), 0x17);
+            al->hkThreadMemory_deallocateChunk(data, cap * sizeof(T), 0x17);
         }
     }
 };
@@ -3949,13 +3958,13 @@ struct FUN_009860f0 : n9860f0::RefObj {
     n9860f0::RefObj* grid[8][8];
     char pad[0x1e24 - 0x10c];
     n9860f0::Array<double> arr;
-    void FUN_00985aa0() throw();
+    void hkpCollisionDispatcher_disableDebugging() throw();
     virtual ~FUN_009860f0() throw();
 };
 // pdb: hkpCollisionDispatcher::~hkpCollisionDispatcher | hkpCollisionDispatcher.obj | fnv360_0822_retail, call_seq, high
 FUN_009860f0::~FUN_009860f0() throw()
 {
-    FUN_00985aa0();
+    hkpCollisionDispatcher_disableDebugging();
     for (int i = 0; i < 8; i++)
         for (int j = 0; j < 8; j++)
             if (grid[i][j])
@@ -3964,34 +3973,34 @@ FUN_009860f0::~FUN_009860f0() throw()
 
 // @f3 0x00987c80
 namespace f3m_00987c80 {
-namespace f3m_00987c80 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
-struct O00987c80 { char pad[4]; unsigned short w; void FUN_00987c10(); O00987c80* FUN_00987c80(unsigned int flags); };
+namespace f3m_00987c80 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void hkThreadMemory_deallocateChunk(void* p, unsigned int a, unsigned int b); }; }
+struct O00987c80 { char pad[4]; unsigned short w; void hkpSimpleContactConstraintData_Destructor(); O00987c80* hkpSimpleContactConstraintData_ScalarDeletingDestructor(unsigned int flags); };
 // pdb: hkpSimpleContactConstraintData::`scalar deleting destructor' | hkpSimpleConstraintContactMgr.obj | fnv360_0822_retail, vtable_prefix, high
-O00987c80* O00987c80::FUN_00987c80(unsigned int flags) { FUN_00987c10(); if (flags & 1) { f3m_00987c80::T* t = (f3m_00987c80::T*)f3m_00987c80::DAT_00d9b080(f3m_00987c80::DAT_010f3170); t->FUN_008f6d90(this, w, 0x2c); } return this; }
+O00987c80* O00987c80::hkpSimpleContactConstraintData_ScalarDeletingDestructor(unsigned int flags) { hkpSimpleContactConstraintData_Destructor(); if (flags & 1) { f3m_00987c80::T* t = (f3m_00987c80::T*)f3m_00987c80::DAT_00d9b080(f3m_00987c80::DAT_010f3170); t->hkThreadMemory_deallocateChunk(this, w, 0x2c); } return this; }
 }   // namespace f3m_00987c80
 
 // @f3 0x0098a930
 namespace f3m_0098a930 {
-namespace f3m_0098a930 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
-struct O0098a930 { char pad[4]; unsigned short w; void FUN_0098a0e0(); O0098a930* FUN_0098a930(unsigned int flags); };
+namespace f3m_0098a930 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void hkThreadMemory_deallocateChunk(void* p, unsigned int a, unsigned int b); }; }
+struct O0098a930 { char pad[4]; unsigned short w; void FUN_0098a0e0(); O0098a930* hkpPhysicsSystem_ScalarDeletingDestructor(unsigned int flags); };
 // pdb: hkpPhysicsSystem::`scalar deleting destructor' | hkpPhysicsSystem.obj | fnv360_0822_retail, vtable, high
-O0098a930* O0098a930::FUN_0098a930(unsigned int flags) { FUN_0098a0e0(); if (flags & 1) { f3m_0098a930::T* t = (f3m_0098a930::T*)f3m_0098a930::DAT_00d9b080(f3m_0098a930::DAT_010f3170); t->FUN_008f6d90(this, w, 0x2f); } return this; }
+O0098a930* O0098a930::hkpPhysicsSystem_ScalarDeletingDestructor(unsigned int flags) { FUN_0098a0e0(); if (flags & 1) { f3m_0098a930::T* t = (f3m_0098a930::T*)f3m_0098a930::DAT_00d9b080(f3m_0098a930::DAT_010f3170); t->hkThreadMemory_deallocateChunk(this, w, 0x2f); } return this; }
 }   // namespace f3m_0098a930
 
 // @f3 0x0098c150
 namespace f3m_0098c150 {
-namespace f3m_0098c150 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
-struct O0098c150 { char pad[4]; unsigned short w; void FUN_0098bbd0(); O0098c150* FUN_0098c150(unsigned int flags); };
+namespace f3m_0098c150 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void hkThreadMemory_deallocateChunk(void* p, unsigned int a, unsigned int b); }; }
+struct O0098c150 { char pad[4]; unsigned short w; void hkpBroadPhaseBorder_Destructor(); O0098c150* hkpBroadPhaseBorder_ScalarDeletingDestructor(unsigned int flags); };
 // pdb: hkpBroadPhaseBorder::`scalar deleting destructor' | hkpBroadPhaseBorder.obj | fnv360_0822_retail, vtable, high
-O0098c150* O0098c150::FUN_0098c150(unsigned int flags) { FUN_0098bbd0(); if (flags & 1) { f3m_0098c150::T* t = (f3m_0098c150::T*)f3m_0098c150::DAT_00d9b080(f3m_0098c150::DAT_010f3170); t->FUN_008f6d90(this, w, 0xd); } return this; }
+O0098c150* O0098c150::hkpBroadPhaseBorder_ScalarDeletingDestructor(unsigned int flags) { hkpBroadPhaseBorder_Destructor(); if (flags & 1) { f3m_0098c150::T* t = (f3m_0098c150::T*)f3m_0098c150::DAT_00d9b080(f3m_0098c150::DAT_010f3170); t->hkThreadMemory_deallocateChunk(this, w, 0xd); } return this; }
 }   // namespace f3m_0098c150
 
 // @f3 0x00990520
 namespace f3m_00990520 {
-namespace f3m_00990520 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
-struct O00990520 { char pad[4]; unsigned short w; void FUN_0098d990(); O00990520* FUN_00990520(unsigned int flags); };
+namespace f3m_00990520 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void hkThreadMemory_deallocateChunk(void* p, unsigned int a, unsigned int b); }; }
+struct O00990520 { char pad[4]; unsigned short w; void hkpContinuousSimulation_Destructor(); O00990520* hkpContinuousSimulation_ScalarDeletingDestructor(unsigned int flags); };
 // pdb: hkpContinuousSimulation::`scalar deleting destructor' | hkpContinuousSimulation.obj | fnv360_0822_retail, vtable_prefix, high
-O00990520* O00990520::FUN_00990520(unsigned int flags) { FUN_0098d990(); if (flags & 1) { f3m_00990520::T* t = (f3m_00990520::T*)f3m_00990520::DAT_00d9b080(f3m_00990520::DAT_010f3170); t->FUN_008f6d90(this, w, 0x15); } return this; }
+O00990520* O00990520::hkpContinuousSimulation_ScalarDeletingDestructor(unsigned int flags) { hkpContinuousSimulation_Destructor(); if (flags & 1) { f3m_00990520::T* t = (f3m_00990520::T*)f3m_00990520::DAT_00d9b080(f3m_00990520::DAT_010f3170); t->hkThreadMemory_deallocateChunk(this, w, 0x15); } return this; }
 }   // namespace f3m_00990520
 
 // @f3 0x00989600
@@ -4352,6 +4361,7 @@ void __cdecl hkpWorldCallbackUtil_fireIslandPostCollideCallback(World833* world,
 }   // namespace f3m_00989550
 
 // @f3 0x00996fd0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00996fd0 {
 extern void* (__stdcall* const DAT_00d9b080)(unsigned int);
 struct Pool_996fd0 { void* FUN_008f6d30(int size, int kind); };
@@ -4371,12 +4381,13 @@ public:
 };
 // pdb: hk3AxisSweep16CreateBroadPhase | hkp3AxisSweep.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: worldMin, worldMax, numMarkers
-Obj_996fd0* __cdecl FUN_00996fd0(int a, int b, int c) {
+Obj_996fd0* __cdecl hk3AxisSweep16CreateBroadPhase(int a, int b, int c) {
     return new Obj_996fd0(a, b, c);
 }
 }   // namespace f3m_00996fd0
 
 // @f3 0x0098d4e0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0098d4e0 {
 struct SubD4E0 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -4422,11 +4433,11 @@ struct CtxD4E0 {
 };
 
 void __cdecl hkSweptTransformUtil_backStepMotionState(float time, void* sub);
-void __cdecl FUN_00901f10(ArrD4E0* arr, int elementSize);
+void __cdecl hkArrayUtil__reserveMore(ArrD4E0* arr, int elementSize);
 
 // pdb: hkLs_backstepAndFreezeEntireIsland | hkpContinuousSimulation.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: time, island, entityState, activeEntities
-void __cdecl FUN_0098d4e0(float time, SrcD4E0* src, unsigned char** flags, ArrD4E0* out)
+void __cdecl hkLs_backstepAndFreezeEntireIsland(float time, SrcD4E0* src, unsigned char** flags, ArrD4E0* out)
 {
     for (int i = 0; i < src->count; i++) {
         ItemD4E0* item = src->items[i];
@@ -4434,7 +4445,7 @@ void __cdecl FUN_0098d4e0(float time, SrcD4E0* src, unsigned char** flags, ArrD4
         hkSweptTransformUtil_backStepMotionState(time, sub);
         if ((*flags)[i] != 0x10) {
             if (out->count == (int)(out->capacity & 0x3fffffffu))
-                FUN_00901f10(out, 4);
+                hkArrayUtil__reserveMore(out, 4);
             out->data[out->count] = item;
             out->count = out->count + 1;
             (*flags)[i] = 0x10;
@@ -4455,7 +4466,7 @@ void __cdecl FUN_0098d4e0(float time, SrcD4E0* src, unsigned char** flags, ArrD4
 }   // namespace f3m_0098d4e0
 
 // @f3 0x0099e540
-// Proposed name (inferred, medium confidence): hkpCharacterMotion::getProjectedPointVelocity
+// name: inferred, medium confidence: hkpCharacterMotion::getProjectedPointVelocity
 namespace f3m_0099e540 {
 struct Vec4f { float x, y, z, w; };
 
@@ -4469,10 +4480,10 @@ struct Obj99e540 {
     Vec4f m_row0;
     Vec4f m_row1;
     Vec4f m_row2;
-    void FUN_0099e540(const float* v);
+    void hkpCharacterMotion_getProjectedPointVelocity(const float* v);
 };
 
-void Obj99e540::FUN_0099e540(const float* v)
+void Obj99e540::hkpCharacterMotion_getProjectedPointVelocity(const float* v)
 {
     const Vec4f& r0 = m_row0;
     Vec4f& r2 = m_row2;
@@ -4492,7 +4503,7 @@ namespace f3m_00985040 {
 extern void* (__stdcall *DAT_00d9b080)(unsigned long);
 
 struct Heap985040 {
-    void FUN_008f6d90(int, int, int);
+    void hkThreadMemory_deallocateChunk(int, int, int);
 };
 
 struct Object985040 {
@@ -4501,11 +4512,11 @@ struct Object985040 {
     unsigned short unk06;
     unsigned int unk08;
 
-    unsigned int* FUN_00985040(unsigned char flag);
+    unsigned int* hkpNullBroadPhaseListener_ScalarDeletingDestructor(unsigned char flag);
 };
 
 // pdb: hkpNullBroadPhaseListener::`scalar deleting destructor' | hkpTypedBroadPhaseDispatcher.obj | fnv360_0721_beta, vtable, medium
-unsigned int* Object985040::FUN_00985040(unsigned char flag)
+unsigned int* Object985040::hkpNullBroadPhaseListener_ScalarDeletingDestructor(unsigned char flag)
 {
     unsigned int* target = this ? &this->unk08 : 0;
     *target = (unsigned int)&FUN_00e34ac8;
@@ -4514,7 +4525,7 @@ unsigned int* Object985040::FUN_00985040(unsigned char flag)
     if ((flag & 1) != 0) {
         Heap985040* heap =
             static_cast<Heap985040*>(DAT_00d9b080(DAT_010f3170));
-        heap->FUN_008f6d90(
+        heap->hkThreadMemory_deallocateChunk(
             (int)this,
             (int)this->unk04,
             0x27);
@@ -4584,7 +4595,7 @@ Node::Node(int a) : Base(a) {
 extern unsigned long DAT_010f3170;
 namespace f3m_0099ef50 {
 namespace n99ef50 {
-struct Heap { void FUN_008f6d90(void* p, unsigned int size, int tag); };
+struct Heap { void hkThreadMemory_deallocateChunk(void* p, unsigned int size, int tag); };
 extern Heap* (__stdcall* const FUN_00d9b080)(unsigned long);
 class Base {
 public:
@@ -4599,7 +4610,7 @@ struct FUN_0099ef50 : n99ef50::Base {
     static void operator delete(void* p) {
         FUN_0099ef50* o = static_cast<FUN_0099ef50*>(p);
         n99ef50::Heap* h = n99ef50::FUN_00d9b080(DAT_010f3170);
-        h->FUN_008f6d90(p, o->memSizeAndFlags, 0x31);
+        h->hkThreadMemory_deallocateChunk(p, o->memSizeAndFlags, 0x31);
     }
 };
 void* Make99ef50() { return new FUN_0099ef50; }
@@ -4615,7 +4626,7 @@ struct Lock {
     int depth;
     void FUN_00908a00();
 };
-int __cdecl FUN_00984b00() throw();
+int __cdecl hkThread_getMyThreadId() throw();
  }
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 namespace n98b740 {
@@ -4633,7 +4644,7 @@ struct FUN_0098b740_t {
 bool FUN_0098b740_t::FUN_0098b740() {
     if (id == -0x2f) return true;
     n98b740::ScopedLock guard(DAT_01169318);
-    if (id == n98b740::FUN_00984b00())
+    if (id == n98b740::hkThread_getMyThreadId())
         return true;
     return false;
 }
@@ -4657,7 +4668,7 @@ hkpPhysicsSystem::hkpPhysicsSystem() throw() { name=0;userData=0;active=true; }
 }   // namespace f3m_0098a090
 
 // @f3 0x00984160
-// Proposed name (inferred, medium confidence): hkpNullCollisionFilter::~hkpNullCollisionFilter
+// name: inferred, medium confidence: hkpNullCollisionFilter::~hkpNullCollisionFilter
 namespace f3m_00984160 {
 namespace null_collision_filter_dtor {
 struct hkBaseObject { virtual ~hkBaseObject() throw(); };
@@ -4675,20 +4686,20 @@ hkpNullCollisionFilter::~hkpNullCollisionFilter() throw() {}
 // @f3 0x0098a040
 namespace f3m_0098a040 {
 namespace f3m_0098a040 {
-void __cdecl FUN_00901f10(void* arr, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize);
 struct Ref { int u0; unsigned short w4; unsigned short w6; };
 struct Arr {
     Ref** data; int size; unsigned int capFlags;
     void Push(Ref* r) {
-        if (size == (int)(capFlags & 0x3fffffff)) FUN_00901f10(this, 4);
+        if (size == (int)(capFlags & 0x3fffffff)) hkArrayUtil__reserveMore(this, 4);
         data[size] = r;
         size = size + 1;
     }
 };
-struct O { char pad[0x20]; Arr arr; void FUN_0098a040(Ref* r); };
+struct O { char pad[0x20]; Arr arr; void hkpPhysicsSystem_addAction(Ref* r); };
 // pdb: hkpPhysicsSystem::addAction | hkpPhysicsSystem.obj | fnv360_0822_retail, call_seq, medium, conflict (bridge: enumerateAllConstraintsInIsland)
 // pdb params: a
-void O::FUN_0098a040(Ref* r) {
+void O::hkpPhysicsSystem_addAction(Ref* r) {
     if (r) {
         if (r->w4) ++r->w6;
         arr.Push(r);
@@ -4698,11 +4709,12 @@ void O::FUN_0098a040(Ref* r) {
 }   // namespace f3m_0098a040
 
 // @f3 0x00989860
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00989860 {
 namespace task1295 {
 struct Owner;struct Listener {virtual void v0();virtual void Removed(Owner*);};
 struct Array {Listener**data;int count;unsigned capacity;Listener** operator[](int i){return data+i;}};
-static void FUN_00989760(Array*a){for(int i=a->count-1;i>=0;--i){if(a->data[i]==0){--a->count;for(int j=i;j<a->count;++j)a->data[j]=a->data[j+1];}}}
+static void hkpPhantom_removeNullPhantomListeners(Array*a){for(int i=a->count-1;i>=0;--i){if(a->data[i]==0){--a->count;for(int j=i;j<a->count;++j)a->data[j]=a->data[j+1];}}}
 struct Owner {
 unsigned u0;
 unsigned u4;
@@ -4739,30 +4751,31 @@ unsigned u7c;
 unsigned u80;
 unsigned u84;
 unsigned u88;
-Array listeners;void FUN_00989860();};
+Array listeners;void hkpPhantom_firePhantomAdded();};
 // pdb: hkpPhantom::firePhantomAdded | hkpPhantom.obj | tesv_win, call_gap, low
-void Owner::FUN_00989860(){for(int i=listeners.count-1;i>=0;--i){if(*listeners[i])(*listeners[i])->Removed(this);}FUN_00989760(&listeners);}
+void Owner::hkpPhantom_firePhantomAdded(){for(int i=listeners.count-1;i>=0;--i){if(*listeners[i])(*listeners[i])->Removed(this);}hkpPhantom_removeNullPhantomListeners(&listeners);}
 }
 }   // namespace f3m_00989860
 
 // @f3 0x0098aea0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0098aea0 {
 namespace f3m_0098aea0 {
-void __cdecl FUN_00901f10(void* arr, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize);
 struct O;
 struct Child { char pad[0x94]; unsigned short idx; char pad2[0x22]; O* owner; };
 struct Arr {
     Child** data; int size; unsigned int capFlags;
     void Push(Child* c) {
-        if (size == (int)(capFlags & 0x3fffffff)) FUN_00901f10(this, 4);
+        if (size == (int)(capFlags & 0x3fffffff)) hkArrayUtil__reserveMore(this, 4);
         data[size] = c;
         size = size + 1;
     }
 };
-struct O { char pad[0x48]; Arr arr; void FUN_0098aea0(Child* c); };
+struct O { char pad[0x48]; Arr arr; void hkpSimulationIsland_internalAddEntity(Child* c); };
 // pdb: hkpSimulationIsland::internalAddEntity | hkpSimulationIsland.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: hkpEntity::setCachedShapeData)
 // pdb params: entity
-void O::FUN_0098aea0(Child* c) {
+void O::hkpSimulationIsland_internalAddEntity(Child* c) {
     c->owner = this;
     c->idx = (unsigned short)arr.size;
     arr.Push(c);
@@ -4819,13 +4832,13 @@ struct Event981 {const char* name;unsigned int ticks;int unk08;
 };
 struct Monitor981 {int unk00;Event981* current;int unk08;Event981* end;};
 struct Input981 {int type;};
-struct Owner981 {void FUN_009817a0(int);void FUN_00981a30(Input981*);};
+struct Owner981 {void hkpMultiThreadedSimulation_processNextJob(int);void FUN_00981a30(Input981*);};
 void Owner981::FUN_00981a30(Input981* input){
  Monitor981* mon=(Monitor981*)TlsGetValue(DAT_0116913c);
  if(mon->current<mon->end){Event981* event=mon->current;event->name=DAT_00e7d300;
  event->setTime();mon->current=event+1;}
  int type=input->type;
- if(type==0) FUN_009817a0(2);else if(type==1) FUN_009817a0(type);else FUN_009817a0(0);
+ if(type==0) hkpMultiThreadedSimulation_processNextJob(2);else if(type==1) hkpMultiThreadedSimulation_processNextJob(type);else hkpMultiThreadedSimulation_processNextJob(0);
  mon=(Monitor981*)TlsGetValue(DAT_0116913c);
  if(mon->current<mon->end){Event981* event=mon->current;event->name=DAT_00e32798;
  event->setTime();mon->current=event+1;}
@@ -4834,16 +4847,16 @@ void Owner981::FUN_00981a30(Input981* input){
 
 // @f3 0x00989fb0
 namespace f3m_00989fb0 {
-struct Element9fb { void FUN_009316e0(); };
+struct Element9fb { void hkSweptTransformUtil_setTimeInformation(); };
 struct Array9fb { Element9fb** data; int size; unsigned capacity; };
-void __cdecl FUN_00901f10(Array9fb*,int);
-struct Owner9fb { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; Array9fb array; void FUN_00989fb0(Element9fb*); };
+void __cdecl hkArrayUtil__reserveMore(Array9fb*,int);
+struct Owner9fb { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; Array9fb array; void hkpPhysicsSystem_addPhantom(Element9fb*); };
 // pdb: hkpPhysicsSystem::addPhantom | hkpPhysicsSystem.obj | fnv360_0822_retail, caller, medium, conflict (bridge: hkpPhysicsSystem::addRigidBody)
 // pdb params: p
-void Owner9fb::FUN_00989fb0(Element9fb* element) {
-if(element) {element->FUN_009316e0();
+void Owner9fb::hkpPhysicsSystem_addPhantom(Element9fb* element) {
+if(element) {element->hkSweptTransformUtil_setTimeInformation();
 Array9fb* a=&array;
-if(a->size == (a->capacity & 0x3fffffff)) FUN_00901f10(a,4);
+if(a->size == (a->capacity & 0x3fffffff)) hkArrayUtil__reserveMore(a,4);
 a->data[a->size]=element; ++a->size;
 }}
 }   // namespace f3m_00989fb0
@@ -5021,17 +5034,18 @@ void hkpWorldCallbackUtil_fireContactProcess(Owner* owner,Out* out){List* list=&
 }   // namespace f3m_00988dc0
 
 // @f3 0x0098c180
-// Proposed name (inferred, medium confidence): hkpContinuousSimulation::calcStatistics
+// name: inferred, medium confidence: hkpContinuousSimulation::calcStatistics
 namespace f3m_0098c180 {
-namespace Q98C { struct Owner; struct Factory; extern char DAT_00e7dad0; struct FactoryOps { void* unk00; void (__thiscall *begin)(Factory*,void*,int,Owner*); void* unk08; void* unk0c; void* unk10; void* unk14; void (__thiscall *finish)(Factory*); }; struct OwnerOps { void* unk00; void* unk04; void (__thiscall *load)(Owner*,Factory*,int); }; struct Factory {FactoryOps* ops;}; struct Owner {OwnerOps* ops; void FUN_0098c180(Factory*);};
-void Owner::FUN_0098c180(Factory* f) { f->ops->begin(f,&DAT_00e7dad0,2,this); ops->load(this,f,0); f->ops->finish(f); } }
+namespace Q98C { struct Owner; struct Factory; extern char DAT_00e7dad0; struct FactoryOps { void* unk00; void (__thiscall *begin)(Factory*,void*,int,Owner*); void* unk08; void* unk0c; void* unk10; void* unk14; void (__thiscall *finish)(Factory*); }; struct OwnerOps { void* unk00; void* unk04; void (__thiscall *load)(Owner*,Factory*,int); }; struct Factory {FactoryOps* ops;}; struct Owner {OwnerOps* ops; void hkpContinuousSimulation_calcStatistics(Factory*);};
+void Owner::hkpContinuousSimulation_calcStatistics(Factory* f) { f->ops->begin(f,&DAT_00e7dad0,2,this); ops->load(this,f,0); f->ops->finish(f); } }
 }   // namespace f3m_0098c180
 
 // @f3 0x00985aa0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00985aa0 {
-namespace BufferCleanup985 {extern unsigned long DAT_010f3170;extern void* (__stdcall* DAT_00d9b080)(unsigned long);struct Allocator{void FUN_008f6f90(void*);};struct BufferOwner {int unk0000; int unk0004; int unk0008; int unk000C; int unk0010; int unk0014; int unk0018; int unk001C; int unk0020; int unk0024; int unk0028; int unk002C; int unk0030; int unk0034; int unk0038; int unk003C; int unk0040; int unk0044; int unk0048; int unk004C; int unk0050; int unk0054; int unk0058; int unk005C; int unk0060; int unk0064; int unk0068; int unk006C; int unk0070; int unk0074; int unk0078; int unk007C; int unk0080; int unk0084; int unk0088; int unk008C; int unk0090; int unk0094; int unk0098; int unk009C; int unk00A0; int unk00A4; int unk00A8; int unk00AC; int unk00B0; int unk00B4; int unk00B8; int unk00BC; int unk00C0; int unk00C4; int unk00C8; int unk00CC; int unk00D0; int unk00D4; int unk00D8; int unk00DC; int unk00E0; int unk00E4; int unk00E8; int unk00EC; int unk00F0; int unk00F4; int unk00F8; int unk00FC; int unk0100; int unk0104; int unk0108; int unk010C; int unk0110; int unk0114; int unk0118; int unk011C; int unk0120; int unk0124; int unk0128; int unk012C; int unk0130; int unk0134; int unk0138; int unk013C; int unk0140; int unk0144; int unk0148; int unk014C; int unk0150; int unk0154; int unk0158; int unk015C; int unk0160; int unk0164; int unk0168; int unk016C; int unk0170; int unk0174; int unk0178; int unk017C; int unk0180; int unk0184; int unk0188; int unk018C; int unk0190; int unk0194; int unk0198; int unk019C; int unk01A0; int unk01A4; int unk01A8; int unk01AC; int unk01B0; int unk01B4; int unk01B8; int unk01BC; int unk01C0; int unk01C4; int unk01C8; int unk01CC; int unk01D0; int unk01D4; int unk01D8; int unk01DC; int unk01E0; int unk01E4; int unk01E8; int unk01EC; int unk01F0; int unk01F4; int unk01F8; int unk01FC; int unk0200; int unk0204; int unk0208; int unk020C; int unk0210; int unk0214; int unk0218; int unk021C; int unk0220; int unk0224; int unk0228; int unk022C; int unk0230; int unk0234; int unk0238; int unk023C; int unk0240; int unk0244; int unk0248; int unk024C; int unk0250; int unk0254; int unk0258; int unk025C; int unk0260; int unk0264; int unk0268; int unk026C; int unk0270; int unk0274; int unk0278; int unk027C; int unk0280; int unk0284; int unk0288; int unk028C; int unk0290; int unk0294; int unk0298; int unk029C; int unk02A0; int unk02A4; int unk02A8; int unk02AC; int unk02B0; int unk02B4; int unk02B8; int unk02BC; int unk02C0; int unk02C4; int unk02C8; int unk02CC; int unk02D0; int unk02D4; int unk02D8; int unk02DC; int unk02E0; int unk02E4; int unk02E8; int unk02EC; int unk02F0; int unk02F4; int unk02F8; int unk02FC; int unk0300; int unk0304; int unk0308; int unk030C; int unk0310; int unk0314; int unk0318; int unk031C; int unk0320; int unk0324; int unk0328; int unk032C; int unk0330; int unk0334; int unk0338; int unk033C; int unk0340; int unk0344; int unk0348; int unk034C; int unk0350; int unk0354; int unk0358; int unk035C; int unk0360; int unk0364; int unk0368; int unk036C; int unk0370; int unk0374; int unk0378; int unk037C; int unk0380; int unk0384; int unk0388; int unk038C; int unk0390; int unk0394; int unk0398; int unk039C; int unk03A0; int unk03A4; int unk03A8; int unk03AC; int unk03B0; int unk03B4; int unk03B8; int unk03BC; int unk03C0; int unk03C4; int unk03C8; int unk03CC; int unk03D0; int unk03D4; int unk03D8; int unk03DC; int unk03E0; int unk03E4; int unk03E8; int unk03EC; int unk03F0; int unk03F4; int unk03F8; int unk03FC; int unk0400; int unk0404; int unk0408; int unk040C; int unk0410; int unk0414; int unk0418; int unk041C; int unk0420; int unk0424; int unk0428; int unk042C; int unk0430; int unk0434; int unk0438; int unk043C; int unk0440; int unk0444; int unk0448; int unk044C; int unk0450; int unk0454; int unk0458; int unk045C; int unk0460; int unk0464; int unk0468; int unk046C; int unk0470; int unk0474; int unk0478; int unk047C; int unk0480; int unk0484; int unk0488; int unk048C; int unk0490; int unk0494; int unk0498; int unk049C; int unk04A0; int unk04A4; int unk04A8; int unk04AC; int unk04B0; int unk04B4; int unk04B8; int unk04BC; int unk04C0; int unk04C4; int unk04C8; int unk04CC; int unk04D0; int unk04D4; int unk04D8; int unk04DC; int unk04E0; int unk04E4; int unk04E8; int unk04EC; int unk04F0; int unk04F4; int unk04F8; int unk04FC; int unk0500; int unk0504; int unk0508; int unk050C; int unk0510; int unk0514; int unk0518; int unk051C; int unk0520; int unk0524; int unk0528; int unk052C; int unk0530; int unk0534; int unk0538; int unk053C; int unk0540; int unk0544; int unk0548; int unk054C; int unk0550; int unk0554; int unk0558; int unk055C; int unk0560; int unk0564; int unk0568; int unk056C; int unk0570; int unk0574; int unk0578; int unk057C; int unk0580; int unk0584; int unk0588; int unk058C; int unk0590; int unk0594; int unk0598; int unk059C; int unk05A0; int unk05A4; int unk05A8; int unk05AC; int unk05B0; int unk05B4; int unk05B8; int unk05BC; int unk05C0; int unk05C4; int unk05C8; int unk05CC; int unk05D0; int unk05D4; int unk05D8; int unk05DC; int unk05E0; int unk05E4; int unk05E8; int unk05EC; int unk05F0; int unk05F4; int unk05F8; int unk05FC; int unk0600; int unk0604; int unk0608; int unk060C; int unk0610; int unk0614; int unk0618; int unk061C; int unk0620; int unk0624; int unk0628; int unk062C; int unk0630; int unk0634; int unk0638; int unk063C; int unk0640; int unk0644; int unk0648; int unk064C; int unk0650; int unk0654; int unk0658; int unk065C; int unk0660; int unk0664; int unk0668; int unk066C; int unk0670; int unk0674; int unk0678; int unk067C; int unk0680; int unk0684; int unk0688; int unk068C; int unk0690; int unk0694; int unk0698; int unk069C; int unk06A0; int unk06A4; int unk06A8; int unk06AC; int unk06B0; int unk06B4; int unk06B8; int unk06BC; int unk06C0; int unk06C4; int unk06C8; int unk06CC; int unk06D0; int unk06D4; int unk06D8; int unk06DC; int unk06E0; int unk06E4; int unk06E8; int unk06EC; int unk06F0; int unk06F4; int unk06F8; int unk06FC; int unk0700; int unk0704; int unk0708; int unk070C; int unk0710; int unk0714; int unk0718; int unk071C; int unk0720; int unk0724; int unk0728; int unk072C; int unk0730; int unk0734; int unk0738; int unk073C; int unk0740; int unk0744; int unk0748; int unk074C; int unk0750; int unk0754; int unk0758; int unk075C; int unk0760; int unk0764; int unk0768; int unk076C; int unk0770; int unk0774; int unk0778; int unk077C; int unk0780; int unk0784; int unk0788; int unk078C; int unk0790; int unk0794; int unk0798; int unk079C; int unk07A0; int unk07A4; int unk07A8; int unk07AC; int unk07B0; int unk07B4; int unk07B8; int unk07BC; int unk07C0; int unk07C4; int unk07C8; int unk07CC; int unk07D0; int unk07D4; int unk07D8; int unk07DC; int unk07E0; int unk07E4; int unk07E8; int unk07EC; int unk07F0; int unk07F4; int unk07F8; int unk07FC; int unk0800; int unk0804; int unk0808; int unk080C; int unk0810; int unk0814; int unk0818; int unk081C; int unk0820; int unk0824; int unk0828; int unk082C; int unk0830; int unk0834; int unk0838; int unk083C; int unk0840; int unk0844; int unk0848; int unk084C; int unk0850; int unk0854; int unk0858; int unk085C; int unk0860; int unk0864; int unk0868; int unk086C; int unk0870; int unk0874; int unk0878; int unk087C; int unk0880; int unk0884; int unk0888; int unk088C; int unk0890; int unk0894; int unk0898; int unk089C; int unk08A0; int unk08A4; int unk08A8; int unk08AC; int unk08B0; int unk08B4; int unk08B8; int unk08BC; int unk08C0; int unk08C4; int unk08C8; int unk08CC; int unk08D0; int unk08D4; int unk08D8; int unk08DC; int unk08E0; int unk08E4; int unk08E8; int unk08EC; int unk08F0; int unk08F4; int unk08F8; int unk08FC; int unk0900; int unk0904; int unk0908; int unk090C; int unk0910; int unk0914; int unk0918; int unk091C; int unk0920; int unk0924; int unk0928; int unk092C; int unk0930; int unk0934; int unk0938; int unk093C; int unk0940; int unk0944; int unk0948; int unk094C; int unk0950; int unk0954; int unk0958; int unk095C; int unk0960; int unk0964; int unk0968; int unk096C; int unk0970; int unk0974; int unk0978; int unk097C; int unk0980; int unk0984; int unk0988; int unk098C; int unk0990; int unk0994; int unk0998; int unk099C; int unk09A0; int unk09A4; int unk09A8; int unk09AC; int unk09B0; int unk09B4; int unk09B8; int unk09BC; int unk09C0; int unk09C4; int unk09C8; int unk09CC; int unk09D0; int unk09D4; int unk09D8; int unk09DC; int unk09E0; int unk09E4; int unk09E8; int unk09EC; int unk09F0; int unk09F4; int unk09F8; int unk09FC; int unk0A00; int unk0A04; int unk0A08; int unk0A0C; int unk0A10; int unk0A14; int unk0A18; int unk0A1C; int unk0A20; int unk0A24; int unk0A28; int unk0A2C; int unk0A30; int unk0A34; int unk0A38; int unk0A3C; int unk0A40; int unk0A44; int unk0A48; int unk0A4C; int unk0A50; int unk0A54; int unk0A58; int unk0A5C; int unk0A60; int unk0A64; int unk0A68; int unk0A6C; int unk0A70; int unk0A74; int unk0A78; int unk0A7C; int unk0A80; int unk0A84; int unk0A88; int unk0A8C; int unk0A90; int unk0A94; int unk0A98; int unk0A9C; int unk0AA0; int unk0AA4; int unk0AA8; int unk0AAC; int unk0AB0; int unk0AB4; int unk0AB8; int unk0ABC; int unk0AC0; int unk0AC4; int unk0AC8; int unk0ACC; int unk0AD0; int unk0AD4; int unk0AD8; int unk0ADC; int unk0AE0; int unk0AE4; int unk0AE8; int unk0AEC; int unk0AF0; int unk0AF4; int unk0AF8; int unk0AFC; int unk0B00; int unk0B04; int unk0B08; int unk0B0C; int unk0B10; int unk0B14; int unk0B18; int unk0B1C; int unk0B20; int unk0B24; int unk0B28; int unk0B2C; int unk0B30; int unk0B34; int unk0B38; int unk0B3C; int unk0B40; int unk0B44; int unk0B48; int unk0B4C; int unk0B50; int unk0B54; int unk0B58; int unk0B5C; int unk0B60; int unk0B64; int unk0B68; int unk0B6C; int unk0B70; int unk0B74; int unk0B78; int unk0B7C; int unk0B80; int unk0B84; int unk0B88; int unk0B8C; int unk0B90; int unk0B94; int unk0B98; int unk0B9C; int unk0BA0; int unk0BA4; int unk0BA8; int unk0BAC; int unk0BB0; int unk0BB4; int unk0BB8; int unk0BBC; int unk0BC0; int unk0BC4; int unk0BC8; int unk0BCC; int unk0BD0; int unk0BD4; int unk0BD8; int unk0BDC; int unk0BE0; int unk0BE4; int unk0BE8; int unk0BEC; int unk0BF0; int unk0BF4; int unk0BF8; int unk0BFC; int unk0C00; int unk0C04; int unk0C08; int unk0C0C; int unk0C10; int unk0C14; int unk0C18; int unk0C1C; int unk0C20; int unk0C24; int unk0C28; int unk0C2C; int unk0C30; int unk0C34; int unk0C38; int unk0C3C; int unk0C40; int unk0C44; int unk0C48; int unk0C4C; int unk0C50; int unk0C54; int unk0C58; int unk0C5C; int unk0C60; int unk0C64; int unk0C68; int unk0C6C; int unk0C70; int unk0C74; int unk0C78; int unk0C7C; int unk0C80; int unk0C84; int unk0C88; int unk0C8C; int unk0C90; int unk0C94; int unk0C98; int unk0C9C; int unk0CA0; int unk0CA4; int unk0CA8; int unk0CAC; int unk0CB0; int unk0CB4; int unk0CB8; int unk0CBC; int unk0CC0; int unk0CC4; int unk0CC8; int unk0CCC; int unk0CD0; int unk0CD4; int unk0CD8; int unk0CDC; int unk0CE0; int unk0CE4; int unk0CE8; int unk0CEC; int unk0CF0; int unk0CF4; int unk0CF8; int unk0CFC; int unk0D00; int unk0D04; int unk0D08; int unk0D0C; int unk0D10; int unk0D14; int unk0D18; int unk0D1C; int unk0D20; int unk0D24; int unk0D28; int unk0D2C; int unk0D30; int unk0D34; int unk0D38; int unk0D3C; int unk0D40; int unk0D44; int unk0D48; int unk0D4C; int unk0D50; int unk0D54; int unk0D58; int unk0D5C; int unk0D60; int unk0D64; int unk0D68; int unk0D6C; int unk0D70; int unk0D74; int unk0D78; int unk0D7C; int unk0D80; int unk0D84; int unk0D88; int unk0D8C; int unk0D90; int unk0D94; int unk0D98; int unk0D9C; int unk0DA0; int unk0DA4; int unk0DA8; int unk0DAC; int unk0DB0; int unk0DB4; int unk0DB8; int unk0DBC; int unk0DC0; int unk0DC4; int unk0DC8; int unk0DCC; int unk0DD0; int unk0DD4; int unk0DD8; int unk0DDC; int unk0DE0; int unk0DE4; int unk0DE8; int unk0DEC; int unk0DF0; int unk0DF4; int unk0DF8; int unk0DFC; int unk0E00; int unk0E04; int unk0E08; int unk0E0C; int unk0E10; int unk0E14; int unk0E18; int unk0E1C; int unk0E20; int unk0E24; int unk0E28; int unk0E2C; int unk0E30; int unk0E34; int unk0E38; int unk0E3C; int unk0E40; int unk0E44; int unk0E48; int unk0E4C; int unk0E50; int unk0E54; int unk0E58; int unk0E5C; int unk0E60; int unk0E64; int unk0E68; int unk0E6C; int unk0E70; int unk0E74; int unk0E78; int unk0E7C; int unk0E80; int unk0E84; int unk0E88; int unk0E8C; int unk0E90; int unk0E94; int unk0E98; int unk0E9C; int unk0EA0; int unk0EA4; int unk0EA8; int unk0EAC; int unk0EB0; int unk0EB4; int unk0EB8; int unk0EBC; int unk0EC0; int unk0EC4; int unk0EC8; int unk0ECC; int unk0ED0; int unk0ED4; int unk0ED8; int unk0EDC; int unk0EE0; int unk0EE4; int unk0EE8; int unk0EEC; int unk0EF0; int unk0EF4; int unk0EF8; int unk0EFC; int unk0F00; int unk0F04; int unk0F08; int unk0F0C; int unk0F10; int unk0F14; int unk0F18; int unk0F1C; int unk0F20; int unk0F24; int unk0F28; int unk0F2C; int unk0F30; int unk0F34; int unk0F38; int unk0F3C; int unk0F40; int unk0F44; int unk0F48; int unk0F4C; int unk0F50; int unk0F54; int unk0F58; int unk0F5C; int unk0F60; int unk0F64; int unk0F68; int unk0F6C; int unk0F70; int unk0F74; int unk0F78; int unk0F7C; int unk0F80; int unk0F84; int unk0F88; int unk0F8C; int unk0F90; int unk0F94; int unk0F98; int unk0F9C; int unk0FA0; int unk0FA4; int unk0FA8; int unk0FAC; int unk0FB0; int unk0FB4; int unk0FB8; int unk0FBC; int unk0FC0; int unk0FC4; int unk0FC8; int unk0FCC; int unk0FD0; int unk0FD4; int unk0FD8; int unk0FDC; int unk0FE0; int unk0FE4; int unk0FE8; int unk0FEC; int unk0FF0; int unk0FF4; int unk0FF8; int unk0FFC; int unk1000; int unk1004; int unk1008; int unk100C; int unk1010; int unk1014; int unk1018; int unk101C; int unk1020; int unk1024; int unk1028; int unk102C; int unk1030; int unk1034; int unk1038; int unk103C; int unk1040; int unk1044; int unk1048; int unk104C; int unk1050; int unk1054; int unk1058; int unk105C; int unk1060; int unk1064; int unk1068; int unk106C; int unk1070; int unk1074; int unk1078; int unk107C; int unk1080; int unk1084; int unk1088; int unk108C; int unk1090; int unk1094; int unk1098; int unk109C; int unk10A0; int unk10A4; int unk10A8; int unk10AC; int unk10B0; int unk10B4; int unk10B8; int unk10BC; int unk10C0; int unk10C4; int unk10C8; int unk10CC; int unk10D0; int unk10D4; int unk10D8; int unk10DC; int unk10E0; int unk10E4; int unk10E8; int unk10EC; int unk10F0; int unk10F4; int unk10F8; int unk10FC; int unk1100; int unk1104; int unk1108; int unk110C; int unk1110; int unk1114; int unk1118; int unk111C; int unk1120; int unk1124; int unk1128; int unk112C; int unk1130; int unk1134; int unk1138; int unk113C; int unk1140; int unk1144; int unk1148; int unk114C; int unk1150; int unk1154; int unk1158; int unk115C; int unk1160; int unk1164; int unk1168; int unk116C; int unk1170; int unk1174; int unk1178; int unk117C; int unk1180; int unk1184; int unk1188; int unk118C; int unk1190; int unk1194; int unk1198; int unk119C; int unk11A0; int unk11A4; int unk11A8; int unk11AC; int unk11B0; int unk11B4; int unk11B8; int unk11BC; int unk11C0; int unk11C4; int unk11C8; int unk11CC; int unk11D0; int unk11D4; int unk11D8; int unk11DC; int unk11E0; int unk11E4; int unk11E8; int unk11EC; int unk11F0; int unk11F4; int unk11F8; int unk11FC; int unk1200; int unk1204; int unk1208; int unk120C; int unk1210; int unk1214; int unk1218; int unk121C; int unk1220; int unk1224; int unk1228; int unk122C; int unk1230; int unk1234; int unk1238; int unk123C; int unk1240; int unk1244; int unk1248; int unk124C; int unk1250; int unk1254; int unk1258; int unk125C; int unk1260; int unk1264; int unk1268; int unk126C; int unk1270; int unk1274; int unk1278; int unk127C; int unk1280; int unk1284; int unk1288; int unk128C; int unk1290; int unk1294; int unk1298; int unk129C; int unk12A0; int unk12A4; int unk12A8; int unk12AC; int unk12B0; int unk12B4; int unk12B8; int unk12BC; int unk12C0; int unk12C4; int unk12C8; int unk12CC; int unk12D0; int unk12D4; int unk12D8; int unk12DC; int unk12E0; int unk12E4; int unk12E8; int unk12EC; int unk12F0; int unk12F4; int unk12F8; int unk12FC; int unk1300; int unk1304; int unk1308; int unk130C; int unk1310; int unk1314; int unk1318; int unk131C; int unk1320; int unk1324; int unk1328; int unk132C; int unk1330; int unk1334; int unk1338; int unk133C; int unk1340; int unk1344; int unk1348; int unk134C; int unk1350; int unk1354; int unk1358; int unk135C; int unk1360; int unk1364; int unk1368; int unk136C; int unk1370; int unk1374; int unk1378; int unk137C; int unk1380; int unk1384; int unk1388; int unk138C; int unk1390; int unk1394; int unk1398; int unk139C; int unk13A0; int unk13A4; int unk13A8; int unk13AC; int unk13B0; int unk13B4; int unk13B8; int unk13BC; int unk13C0; int unk13C4; int unk13C8; int unk13CC; int unk13D0; int unk13D4; int unk13D8; int unk13DC; int unk13E0; int unk13E4; int unk13E8; int unk13EC; int unk13F0; int unk13F4; int unk13F8; int unk13FC; int unk1400; int unk1404; int unk1408; int unk140C; int unk1410; int unk1414; int unk1418; int unk141C; int unk1420; int unk1424; int unk1428; int unk142C; int unk1430; int unk1434; int unk1438; int unk143C; int unk1440; int unk1444; int unk1448; int unk144C; int unk1450; int unk1454; int unk1458; int unk145C; int unk1460; int unk1464; int unk1468; int unk146C; int unk1470; int unk1474; int unk1478; int unk147C; int unk1480; int unk1484; int unk1488; int unk148C; int unk1490; int unk1494; int unk1498; int unk149C; int unk14A0; int unk14A4; int unk14A8; int unk14AC; int unk14B0; int unk14B4; int unk14B8; int unk14BC; int unk14C0; int unk14C4; int unk14C8; int unk14CC; int unk14D0; int unk14D4; int unk14D8; int unk14DC; int unk14E0; int unk14E4; int unk14E8; int unk14EC; int unk14F0; int unk14F4; int unk14F8; int unk14FC; int unk1500; int unk1504; int unk1508; int unk150C; int unk1510; int unk1514; int unk1518; int unk151C; int unk1520; int unk1524; int unk1528; int unk152C; int unk1530; int unk1534; int unk1538; int unk153C; int unk1540; int unk1544; int unk1548; int unk154C; int unk1550; int unk1554; int unk1558; int unk155C; int unk1560; int unk1564; int unk1568; int unk156C; int unk1570; int unk1574; int unk1578; int unk157C; int unk1580; int unk1584; int unk1588; int unk158C; int unk1590; int unk1594; int unk1598; int unk159C; int unk15A0; int unk15A4; int unk15A8; int unk15AC; int unk15B0; int unk15B4; int unk15B8; int unk15BC; int unk15C0; int unk15C4; int unk15C8; int unk15CC; int unk15D0; int unk15D4; int unk15D8; int unk15DC; int unk15E0; int unk15E4; int unk15E8; int unk15EC; int unk15F0; int unk15F4; int unk15F8; int unk15FC; int unk1600; int unk1604; int unk1608; int unk160C; int unk1610; int unk1614; int unk1618; int unk161C; int unk1620; int unk1624; int unk1628; int unk162C; int unk1630; int unk1634; int unk1638; int unk163C; int unk1640; int unk1644; int unk1648; int unk164C; int unk1650; int unk1654; int unk1658; int unk165C; int unk1660; int unk1664; int unk1668; int unk166C; int unk1670; int unk1674; int unk1678; int unk167C; int unk1680; int unk1684; int unk1688; int unk168C; int unk1690; int unk1694; int unk1698; int unk169C; int unk16A0; int unk16A4; int unk16A8; int unk16AC; int unk16B0; int unk16B4; int unk16B8; int unk16BC; int unk16C0; int unk16C4; int unk16C8; int unk16CC; int unk16D0; int unk16D4; int unk16D8; int unk16DC; int unk16E0; int unk16E4; int unk16E8; int unk16EC; int unk16F0; int unk16F4; int unk16F8; int unk16FC; int unk1700; int unk1704; int unk1708; int unk170C; int unk1710; int unk1714; int unk1718; int unk171C; int unk1720; int unk1724; int unk1728; int unk172C; int unk1730; int unk1734; int unk1738; int unk173C; int unk1740; int unk1744; int unk1748; int unk174C; int unk1750; int unk1754; int unk1758; int unk175C; int unk1760; int unk1764; int unk1768; int unk176C; int unk1770; int unk1774; int unk1778; int unk177C; int unk1780; int unk1784; int unk1788; int unk178C; int unk1790; int unk1794; int unk1798; int unk179C; int unk17A0; int unk17A4; int unk17A8; int unk17AC; int unk17B0; int unk17B4; int unk17B8; int unk17BC; int unk17C0; int unk17C4; int unk17C8; int unk17CC; int unk17D0; int unk17D4; int unk17D8; int unk17DC; int unk17E0; int unk17E4; int unk17E8; int unk17EC; int unk17F0; int unk17F4; int unk17F8; int unk17FC; int unk1800; int unk1804; int unk1808; int unk180C; int unk1810; int unk1814; int unk1818; int unk181C; int unk1820; int unk1824; int unk1828; int unk182C; int unk1830; int unk1834; int unk1838; int unk183C; int unk1840; int unk1844; int unk1848; int unk184C; int unk1850; int unk1854; int unk1858; int unk185C; int unk1860; int unk1864; int unk1868; int unk186C; int unk1870; int unk1874; int unk1878; int unk187C; int unk1880; int unk1884; int unk1888; int unk188C; int unk1890; int unk1894; int unk1898; int unk189C; int unk18A0; int unk18A4; int unk18A8; int unk18AC; int unk18B0; int unk18B4; int unk18B8; int unk18BC; int unk18C0; int unk18C4; int unk18C8; int unk18CC; int unk18D0; int unk18D4; int unk18D8; int unk18DC; int unk18E0; int unk18E4; int unk18E8; int unk18EC; int unk18F0; int unk18F4; int unk18F8; int unk18FC; int unk1900; int unk1904; int unk1908; int unk190C; int unk1910; int unk1914; int unk1918; int unk191C; int unk1920; int unk1924; int unk1928; int unk192C; int unk1930; int unk1934; int unk1938; int unk193C; int unk1940; int unk1944; int unk1948; int unk194C; int unk1950; int unk1954; int unk1958; int unk195C; int unk1960; int unk1964; int unk1968; int unk196C; int unk1970; int unk1974; int unk1978; int unk197C; int unk1980; int unk1984; int unk1988; int unk198C; int unk1990; int unk1994; int unk1998; int unk199C; int unk19A0; int unk19A4; int unk19A8; int unk19AC; int unk19B0; int unk19B4; int unk19B8; int unk19BC; int unk19C0; int unk19C4; int unk19C8; int unk19CC; int unk19D0; int unk19D4; int unk19D8; int unk19DC; int unk19E0; int unk19E4; int unk19E8; int unk19EC; int unk19F0; int unk19F4; int unk19F8; int unk19FC; int unk1A00; int unk1A04; int unk1A08; int unk1A0C; int unk1A10; int unk1A14; int unk1A18; int unk1A1C; int unk1A20; int unk1A24; int unk1A28; int unk1A2C; int unk1A30; int unk1A34; int unk1A38; int unk1A3C; int unk1A40; int unk1A44; int unk1A48; int unk1A4C; int unk1A50; int unk1A54; int unk1A58; int unk1A5C; int unk1A60; int unk1A64; int unk1A68; int unk1A6C; int unk1A70; int unk1A74; int unk1A78; int unk1A7C; int unk1A80; int unk1A84; int unk1A88; int unk1A8C; int unk1A90; int unk1A94; int unk1A98; int unk1A9C; int unk1AA0; int unk1AA4; int unk1AA8; int unk1AAC; int unk1AB0; int unk1AB4; int unk1AB8; int unk1ABC; int unk1AC0; int unk1AC4; int unk1AC8; int unk1ACC; int unk1AD0; int unk1AD4; int unk1AD8; int unk1ADC; int unk1AE0; int unk1AE4; int unk1AE8; int unk1AEC; int unk1AF0; int unk1AF4; int unk1AF8; int unk1AFC; int unk1B00; int unk1B04; int unk1B08; int unk1B0C; int unk1B10; int unk1B14; int unk1B18; int unk1B1C; int unk1B20; int unk1B24; int unk1B28; int unk1B2C; int unk1B30; int unk1B34; int unk1B38; int unk1B3C; int unk1B40; int unk1B44; int unk1B48; int unk1B4C; int unk1B50; int unk1B54; int unk1B58; int unk1B5C; int unk1B60; int unk1B64; int unk1B68; int unk1B6C; int unk1B70; int unk1B74; int unk1B78; int unk1B7C; int unk1B80; int unk1B84; int unk1B88; int unk1B8C; int unk1B90; int unk1B94; int unk1B98; int unk1B9C; int unk1BA0; int unk1BA4; int unk1BA8; int unk1BAC; int unk1BB0; int unk1BB4; int unk1BB8; int unk1BBC; int unk1BC0; int unk1BC4; int unk1BC8; int unk1BCC; int unk1BD0; int unk1BD4; int unk1BD8; int unk1BDC; int unk1BE0; int unk1BE4; int unk1BE8; int unk1BEC; int unk1BF0; int unk1BF4; int unk1BF8; int unk1BFC; int unk1C00; int unk1C04; int unk1C08; int unk1C0C; int unk1C10; int unk1C14; int unk1C18; int unk1C1C; int unk1C20; int unk1C24; int unk1C28; int unk1C2C; int unk1C30; int unk1C34; int unk1C38; int unk1C3C; int unk1C40; int unk1C44; int unk1C48; int unk1C4C; int unk1C50; int unk1C54; int unk1C58; int unk1C5C; int unk1C60; int unk1C64; int unk1C68; int unk1C6C; int unk1C70; int unk1C74; int unk1C78; int unk1C7C; int unk1C80; int unk1C84; int unk1C88; int unk1C8C; int unk1C90; int unk1C94; int unk1C98; int unk1C9C; int unk1CA0; int unk1CA4; int unk1CA8; int unk1CAC; int unk1CB0; int unk1CB4; int unk1CB8; int unk1CBC; int unk1CC0; int unk1CC4; int unk1CC8; int unk1CCC; int unk1CD0; int unk1CD4; int unk1CD8; int unk1CDC; int unk1CE0; int unk1CE4; int unk1CE8; int unk1CEC; int unk1CF0; int unk1CF4; int unk1CF8; int unk1CFC; int unk1D00; int unk1D04; int unk1D08; int unk1D0C; int unk1D10; int unk1D14; int unk1D18; int unk1D1C; int unk1D20; int unk1D24; int unk1D28; int unk1D2C; int unk1D30; int unk1D34; int unk1D38; int unk1D3C; int unk1D40; int unk1D44; int unk1D48; int unk1D4C; int unk1D50; int unk1D54; int unk1D58; int unk1D5C; int unk1D60; int unk1D64; int unk1D68; int unk1D6C; int unk1D70; int unk1D74; int unk1D78; int unk1D7C; int unk1D80; int unk1D84; int unk1D88; int unk1D8C; int unk1D90; int unk1D94; int unk1D98; int unk1D9C; int unk1DA0; int unk1DA4; int unk1DA8; int unk1DAC; int unk1DB0; int unk1DB4; int unk1DB8; int unk1DBC; int unk1DC0; int unk1DC4; int unk1DC8; int unk1DCC; int unk1DD0; int unk1DD4; int unk1DD8; int unk1DDC; int unk1DE0; int unk1DE4; int unk1DE8; int unk1DEC; int unk1DF0; int unk1DF4; int unk1DF8; int unk1DFC; int unk1E00; int unk1E04; int unk1E08; int unk1E0C; int unk1E10; int unk1E14; int unk1E18; int unk1E1C; int unk1E20; int unk1E24; int unk1E28; int unk1E2C; void* first;void* second;void* third;void* fourth;void FUN_00985aa0();};
+namespace BufferCleanup985 {extern unsigned long DAT_010f3170;extern void* (__stdcall* DAT_00d9b080)(unsigned long);struct Allocator{void FUN_008f6f90(void*);};struct BufferOwner {int unk0000; int unk0004; int unk0008; int unk000C; int unk0010; int unk0014; int unk0018; int unk001C; int unk0020; int unk0024; int unk0028; int unk002C; int unk0030; int unk0034; int unk0038; int unk003C; int unk0040; int unk0044; int unk0048; int unk004C; int unk0050; int unk0054; int unk0058; int unk005C; int unk0060; int unk0064; int unk0068; int unk006C; int unk0070; int unk0074; int unk0078; int unk007C; int unk0080; int unk0084; int unk0088; int unk008C; int unk0090; int unk0094; int unk0098; int unk009C; int unk00A0; int unk00A4; int unk00A8; int unk00AC; int unk00B0; int unk00B4; int unk00B8; int unk00BC; int unk00C0; int unk00C4; int unk00C8; int unk00CC; int unk00D0; int unk00D4; int unk00D8; int unk00DC; int unk00E0; int unk00E4; int unk00E8; int unk00EC; int unk00F0; int unk00F4; int unk00F8; int unk00FC; int unk0100; int unk0104; int unk0108; int unk010C; int unk0110; int unk0114; int unk0118; int unk011C; int unk0120; int unk0124; int unk0128; int unk012C; int unk0130; int unk0134; int unk0138; int unk013C; int unk0140; int unk0144; int unk0148; int unk014C; int unk0150; int unk0154; int unk0158; int unk015C; int unk0160; int unk0164; int unk0168; int unk016C; int unk0170; int unk0174; int unk0178; int unk017C; int unk0180; int unk0184; int unk0188; int unk018C; int unk0190; int unk0194; int unk0198; int unk019C; int unk01A0; int unk01A4; int unk01A8; int unk01AC; int unk01B0; int unk01B4; int unk01B8; int unk01BC; int unk01C0; int unk01C4; int unk01C8; int unk01CC; int unk01D0; int unk01D4; int unk01D8; int unk01DC; int unk01E0; int unk01E4; int unk01E8; int unk01EC; int unk01F0; int unk01F4; int unk01F8; int unk01FC; int unk0200; int unk0204; int unk0208; int unk020C; int unk0210; int unk0214; int unk0218; int unk021C; int unk0220; int unk0224; int unk0228; int unk022C; int unk0230; int unk0234; int unk0238; int unk023C; int unk0240; int unk0244; int unk0248; int unk024C; int unk0250; int unk0254; int unk0258; int unk025C; int unk0260; int unk0264; int unk0268; int unk026C; int unk0270; int unk0274; int unk0278; int unk027C; int unk0280; int unk0284; int unk0288; int unk028C; int unk0290; int unk0294; int unk0298; int unk029C; int unk02A0; int unk02A4; int unk02A8; int unk02AC; int unk02B0; int unk02B4; int unk02B8; int unk02BC; int unk02C0; int unk02C4; int unk02C8; int unk02CC; int unk02D0; int unk02D4; int unk02D8; int unk02DC; int unk02E0; int unk02E4; int unk02E8; int unk02EC; int unk02F0; int unk02F4; int unk02F8; int unk02FC; int unk0300; int unk0304; int unk0308; int unk030C; int unk0310; int unk0314; int unk0318; int unk031C; int unk0320; int unk0324; int unk0328; int unk032C; int unk0330; int unk0334; int unk0338; int unk033C; int unk0340; int unk0344; int unk0348; int unk034C; int unk0350; int unk0354; int unk0358; int unk035C; int unk0360; int unk0364; int unk0368; int unk036C; int unk0370; int unk0374; int unk0378; int unk037C; int unk0380; int unk0384; int unk0388; int unk038C; int unk0390; int unk0394; int unk0398; int unk039C; int unk03A0; int unk03A4; int unk03A8; int unk03AC; int unk03B0; int unk03B4; int unk03B8; int unk03BC; int unk03C0; int unk03C4; int unk03C8; int unk03CC; int unk03D0; int unk03D4; int unk03D8; int unk03DC; int unk03E0; int unk03E4; int unk03E8; int unk03EC; int unk03F0; int unk03F4; int unk03F8; int unk03FC; int unk0400; int unk0404; int unk0408; int unk040C; int unk0410; int unk0414; int unk0418; int unk041C; int unk0420; int unk0424; int unk0428; int unk042C; int unk0430; int unk0434; int unk0438; int unk043C; int unk0440; int unk0444; int unk0448; int unk044C; int unk0450; int unk0454; int unk0458; int unk045C; int unk0460; int unk0464; int unk0468; int unk046C; int unk0470; int unk0474; int unk0478; int unk047C; int unk0480; int unk0484; int unk0488; int unk048C; int unk0490; int unk0494; int unk0498; int unk049C; int unk04A0; int unk04A4; int unk04A8; int unk04AC; int unk04B0; int unk04B4; int unk04B8; int unk04BC; int unk04C0; int unk04C4; int unk04C8; int unk04CC; int unk04D0; int unk04D4; int unk04D8; int unk04DC; int unk04E0; int unk04E4; int unk04E8; int unk04EC; int unk04F0; int unk04F4; int unk04F8; int unk04FC; int unk0500; int unk0504; int unk0508; int unk050C; int unk0510; int unk0514; int unk0518; int unk051C; int unk0520; int unk0524; int unk0528; int unk052C; int unk0530; int unk0534; int unk0538; int unk053C; int unk0540; int unk0544; int unk0548; int unk054C; int unk0550; int unk0554; int unk0558; int unk055C; int unk0560; int unk0564; int unk0568; int unk056C; int unk0570; int unk0574; int unk0578; int unk057C; int unk0580; int unk0584; int unk0588; int unk058C; int unk0590; int unk0594; int unk0598; int unk059C; int unk05A0; int unk05A4; int unk05A8; int unk05AC; int unk05B0; int unk05B4; int unk05B8; int unk05BC; int unk05C0; int unk05C4; int unk05C8; int unk05CC; int unk05D0; int unk05D4; int unk05D8; int unk05DC; int unk05E0; int unk05E4; int unk05E8; int unk05EC; int unk05F0; int unk05F4; int unk05F8; int unk05FC; int unk0600; int unk0604; int unk0608; int unk060C; int unk0610; int unk0614; int unk0618; int unk061C; int unk0620; int unk0624; int unk0628; int unk062C; int unk0630; int unk0634; int unk0638; int unk063C; int unk0640; int unk0644; int unk0648; int unk064C; int unk0650; int unk0654; int unk0658; int unk065C; int unk0660; int unk0664; int unk0668; int unk066C; int unk0670; int unk0674; int unk0678; int unk067C; int unk0680; int unk0684; int unk0688; int unk068C; int unk0690; int unk0694; int unk0698; int unk069C; int unk06A0; int unk06A4; int unk06A8; int unk06AC; int unk06B0; int unk06B4; int unk06B8; int unk06BC; int unk06C0; int unk06C4; int unk06C8; int unk06CC; int unk06D0; int unk06D4; int unk06D8; int unk06DC; int unk06E0; int unk06E4; int unk06E8; int unk06EC; int unk06F0; int unk06F4; int unk06F8; int unk06FC; int unk0700; int unk0704; int unk0708; int unk070C; int unk0710; int unk0714; int unk0718; int unk071C; int unk0720; int unk0724; int unk0728; int unk072C; int unk0730; int unk0734; int unk0738; int unk073C; int unk0740; int unk0744; int unk0748; int unk074C; int unk0750; int unk0754; int unk0758; int unk075C; int unk0760; int unk0764; int unk0768; int unk076C; int unk0770; int unk0774; int unk0778; int unk077C; int unk0780; int unk0784; int unk0788; int unk078C; int unk0790; int unk0794; int unk0798; int unk079C; int unk07A0; int unk07A4; int unk07A8; int unk07AC; int unk07B0; int unk07B4; int unk07B8; int unk07BC; int unk07C0; int unk07C4; int unk07C8; int unk07CC; int unk07D0; int unk07D4; int unk07D8; int unk07DC; int unk07E0; int unk07E4; int unk07E8; int unk07EC; int unk07F0; int unk07F4; int unk07F8; int unk07FC; int unk0800; int unk0804; int unk0808; int unk080C; int unk0810; int unk0814; int unk0818; int unk081C; int unk0820; int unk0824; int unk0828; int unk082C; int unk0830; int unk0834; int unk0838; int unk083C; int unk0840; int unk0844; int unk0848; int unk084C; int unk0850; int unk0854; int unk0858; int unk085C; int unk0860; int unk0864; int unk0868; int unk086C; int unk0870; int unk0874; int unk0878; int unk087C; int unk0880; int unk0884; int unk0888; int unk088C; int unk0890; int unk0894; int unk0898; int unk089C; int unk08A0; int unk08A4; int unk08A8; int unk08AC; int unk08B0; int unk08B4; int unk08B8; int unk08BC; int unk08C0; int unk08C4; int unk08C8; int unk08CC; int unk08D0; int unk08D4; int unk08D8; int unk08DC; int unk08E0; int unk08E4; int unk08E8; int unk08EC; int unk08F0; int unk08F4; int unk08F8; int unk08FC; int unk0900; int unk0904; int unk0908; int unk090C; int unk0910; int unk0914; int unk0918; int unk091C; int unk0920; int unk0924; int unk0928; int unk092C; int unk0930; int unk0934; int unk0938; int unk093C; int unk0940; int unk0944; int unk0948; int unk094C; int unk0950; int unk0954; int unk0958; int unk095C; int unk0960; int unk0964; int unk0968; int unk096C; int unk0970; int unk0974; int unk0978; int unk097C; int unk0980; int unk0984; int unk0988; int unk098C; int unk0990; int unk0994; int unk0998; int unk099C; int unk09A0; int unk09A4; int unk09A8; int unk09AC; int unk09B0; int unk09B4; int unk09B8; int unk09BC; int unk09C0; int unk09C4; int unk09C8; int unk09CC; int unk09D0; int unk09D4; int unk09D8; int unk09DC; int unk09E0; int unk09E4; int unk09E8; int unk09EC; int unk09F0; int unk09F4; int unk09F8; int unk09FC; int unk0A00; int unk0A04; int unk0A08; int unk0A0C; int unk0A10; int unk0A14; int unk0A18; int unk0A1C; int unk0A20; int unk0A24; int unk0A28; int unk0A2C; int unk0A30; int unk0A34; int unk0A38; int unk0A3C; int unk0A40; int unk0A44; int unk0A48; int unk0A4C; int unk0A50; int unk0A54; int unk0A58; int unk0A5C; int unk0A60; int unk0A64; int unk0A68; int unk0A6C; int unk0A70; int unk0A74; int unk0A78; int unk0A7C; int unk0A80; int unk0A84; int unk0A88; int unk0A8C; int unk0A90; int unk0A94; int unk0A98; int unk0A9C; int unk0AA0; int unk0AA4; int unk0AA8; int unk0AAC; int unk0AB0; int unk0AB4; int unk0AB8; int unk0ABC; int unk0AC0; int unk0AC4; int unk0AC8; int unk0ACC; int unk0AD0; int unk0AD4; int unk0AD8; int unk0ADC; int unk0AE0; int unk0AE4; int unk0AE8; int unk0AEC; int unk0AF0; int unk0AF4; int unk0AF8; int unk0AFC; int unk0B00; int unk0B04; int unk0B08; int unk0B0C; int unk0B10; int unk0B14; int unk0B18; int unk0B1C; int unk0B20; int unk0B24; int unk0B28; int unk0B2C; int unk0B30; int unk0B34; int unk0B38; int unk0B3C; int unk0B40; int unk0B44; int unk0B48; int unk0B4C; int unk0B50; int unk0B54; int unk0B58; int unk0B5C; int unk0B60; int unk0B64; int unk0B68; int unk0B6C; int unk0B70; int unk0B74; int unk0B78; int unk0B7C; int unk0B80; int unk0B84; int unk0B88; int unk0B8C; int unk0B90; int unk0B94; int unk0B98; int unk0B9C; int unk0BA0; int unk0BA4; int unk0BA8; int unk0BAC; int unk0BB0; int unk0BB4; int unk0BB8; int unk0BBC; int unk0BC0; int unk0BC4; int unk0BC8; int unk0BCC; int unk0BD0; int unk0BD4; int unk0BD8; int unk0BDC; int unk0BE0; int unk0BE4; int unk0BE8; int unk0BEC; int unk0BF0; int unk0BF4; int unk0BF8; int unk0BFC; int unk0C00; int unk0C04; int unk0C08; int unk0C0C; int unk0C10; int unk0C14; int unk0C18; int unk0C1C; int unk0C20; int unk0C24; int unk0C28; int unk0C2C; int unk0C30; int unk0C34; int unk0C38; int unk0C3C; int unk0C40; int unk0C44; int unk0C48; int unk0C4C; int unk0C50; int unk0C54; int unk0C58; int unk0C5C; int unk0C60; int unk0C64; int unk0C68; int unk0C6C; int unk0C70; int unk0C74; int unk0C78; int unk0C7C; int unk0C80; int unk0C84; int unk0C88; int unk0C8C; int unk0C90; int unk0C94; int unk0C98; int unk0C9C; int unk0CA0; int unk0CA4; int unk0CA8; int unk0CAC; int unk0CB0; int unk0CB4; int unk0CB8; int unk0CBC; int unk0CC0; int unk0CC4; int unk0CC8; int unk0CCC; int unk0CD0; int unk0CD4; int unk0CD8; int unk0CDC; int unk0CE0; int unk0CE4; int unk0CE8; int unk0CEC; int unk0CF0; int unk0CF4; int unk0CF8; int unk0CFC; int unk0D00; int unk0D04; int unk0D08; int unk0D0C; int unk0D10; int unk0D14; int unk0D18; int unk0D1C; int unk0D20; int unk0D24; int unk0D28; int unk0D2C; int unk0D30; int unk0D34; int unk0D38; int unk0D3C; int unk0D40; int unk0D44; int unk0D48; int unk0D4C; int unk0D50; int unk0D54; int unk0D58; int unk0D5C; int unk0D60; int unk0D64; int unk0D68; int unk0D6C; int unk0D70; int unk0D74; int unk0D78; int unk0D7C; int unk0D80; int unk0D84; int unk0D88; int unk0D8C; int unk0D90; int unk0D94; int unk0D98; int unk0D9C; int unk0DA0; int unk0DA4; int unk0DA8; int unk0DAC; int unk0DB0; int unk0DB4; int unk0DB8; int unk0DBC; int unk0DC0; int unk0DC4; int unk0DC8; int unk0DCC; int unk0DD0; int unk0DD4; int unk0DD8; int unk0DDC; int unk0DE0; int unk0DE4; int unk0DE8; int unk0DEC; int unk0DF0; int unk0DF4; int unk0DF8; int unk0DFC; int unk0E00; int unk0E04; int unk0E08; int unk0E0C; int unk0E10; int unk0E14; int unk0E18; int unk0E1C; int unk0E20; int unk0E24; int unk0E28; int unk0E2C; int unk0E30; int unk0E34; int unk0E38; int unk0E3C; int unk0E40; int unk0E44; int unk0E48; int unk0E4C; int unk0E50; int unk0E54; int unk0E58; int unk0E5C; int unk0E60; int unk0E64; int unk0E68; int unk0E6C; int unk0E70; int unk0E74; int unk0E78; int unk0E7C; int unk0E80; int unk0E84; int unk0E88; int unk0E8C; int unk0E90; int unk0E94; int unk0E98; int unk0E9C; int unk0EA0; int unk0EA4; int unk0EA8; int unk0EAC; int unk0EB0; int unk0EB4; int unk0EB8; int unk0EBC; int unk0EC0; int unk0EC4; int unk0EC8; int unk0ECC; int unk0ED0; int unk0ED4; int unk0ED8; int unk0EDC; int unk0EE0; int unk0EE4; int unk0EE8; int unk0EEC; int unk0EF0; int unk0EF4; int unk0EF8; int unk0EFC; int unk0F00; int unk0F04; int unk0F08; int unk0F0C; int unk0F10; int unk0F14; int unk0F18; int unk0F1C; int unk0F20; int unk0F24; int unk0F28; int unk0F2C; int unk0F30; int unk0F34; int unk0F38; int unk0F3C; int unk0F40; int unk0F44; int unk0F48; int unk0F4C; int unk0F50; int unk0F54; int unk0F58; int unk0F5C; int unk0F60; int unk0F64; int unk0F68; int unk0F6C; int unk0F70; int unk0F74; int unk0F78; int unk0F7C; int unk0F80; int unk0F84; int unk0F88; int unk0F8C; int unk0F90; int unk0F94; int unk0F98; int unk0F9C; int unk0FA0; int unk0FA4; int unk0FA8; int unk0FAC; int unk0FB0; int unk0FB4; int unk0FB8; int unk0FBC; int unk0FC0; int unk0FC4; int unk0FC8; int unk0FCC; int unk0FD0; int unk0FD4; int unk0FD8; int unk0FDC; int unk0FE0; int unk0FE4; int unk0FE8; int unk0FEC; int unk0FF0; int unk0FF4; int unk0FF8; int unk0FFC; int unk1000; int unk1004; int unk1008; int unk100C; int unk1010; int unk1014; int unk1018; int unk101C; int unk1020; int unk1024; int unk1028; int unk102C; int unk1030; int unk1034; int unk1038; int unk103C; int unk1040; int unk1044; int unk1048; int unk104C; int unk1050; int unk1054; int unk1058; int unk105C; int unk1060; int unk1064; int unk1068; int unk106C; int unk1070; int unk1074; int unk1078; int unk107C; int unk1080; int unk1084; int unk1088; int unk108C; int unk1090; int unk1094; int unk1098; int unk109C; int unk10A0; int unk10A4; int unk10A8; int unk10AC; int unk10B0; int unk10B4; int unk10B8; int unk10BC; int unk10C0; int unk10C4; int unk10C8; int unk10CC; int unk10D0; int unk10D4; int unk10D8; int unk10DC; int unk10E0; int unk10E4; int unk10E8; int unk10EC; int unk10F0; int unk10F4; int unk10F8; int unk10FC; int unk1100; int unk1104; int unk1108; int unk110C; int unk1110; int unk1114; int unk1118; int unk111C; int unk1120; int unk1124; int unk1128; int unk112C; int unk1130; int unk1134; int unk1138; int unk113C; int unk1140; int unk1144; int unk1148; int unk114C; int unk1150; int unk1154; int unk1158; int unk115C; int unk1160; int unk1164; int unk1168; int unk116C; int unk1170; int unk1174; int unk1178; int unk117C; int unk1180; int unk1184; int unk1188; int unk118C; int unk1190; int unk1194; int unk1198; int unk119C; int unk11A0; int unk11A4; int unk11A8; int unk11AC; int unk11B0; int unk11B4; int unk11B8; int unk11BC; int unk11C0; int unk11C4; int unk11C8; int unk11CC; int unk11D0; int unk11D4; int unk11D8; int unk11DC; int unk11E0; int unk11E4; int unk11E8; int unk11EC; int unk11F0; int unk11F4; int unk11F8; int unk11FC; int unk1200; int unk1204; int unk1208; int unk120C; int unk1210; int unk1214; int unk1218; int unk121C; int unk1220; int unk1224; int unk1228; int unk122C; int unk1230; int unk1234; int unk1238; int unk123C; int unk1240; int unk1244; int unk1248; int unk124C; int unk1250; int unk1254; int unk1258; int unk125C; int unk1260; int unk1264; int unk1268; int unk126C; int unk1270; int unk1274; int unk1278; int unk127C; int unk1280; int unk1284; int unk1288; int unk128C; int unk1290; int unk1294; int unk1298; int unk129C; int unk12A0; int unk12A4; int unk12A8; int unk12AC; int unk12B0; int unk12B4; int unk12B8; int unk12BC; int unk12C0; int unk12C4; int unk12C8; int unk12CC; int unk12D0; int unk12D4; int unk12D8; int unk12DC; int unk12E0; int unk12E4; int unk12E8; int unk12EC; int unk12F0; int unk12F4; int unk12F8; int unk12FC; int unk1300; int unk1304; int unk1308; int unk130C; int unk1310; int unk1314; int unk1318; int unk131C; int unk1320; int unk1324; int unk1328; int unk132C; int unk1330; int unk1334; int unk1338; int unk133C; int unk1340; int unk1344; int unk1348; int unk134C; int unk1350; int unk1354; int unk1358; int unk135C; int unk1360; int unk1364; int unk1368; int unk136C; int unk1370; int unk1374; int unk1378; int unk137C; int unk1380; int unk1384; int unk1388; int unk138C; int unk1390; int unk1394; int unk1398; int unk139C; int unk13A0; int unk13A4; int unk13A8; int unk13AC; int unk13B0; int unk13B4; int unk13B8; int unk13BC; int unk13C0; int unk13C4; int unk13C8; int unk13CC; int unk13D0; int unk13D4; int unk13D8; int unk13DC; int unk13E0; int unk13E4; int unk13E8; int unk13EC; int unk13F0; int unk13F4; int unk13F8; int unk13FC; int unk1400; int unk1404; int unk1408; int unk140C; int unk1410; int unk1414; int unk1418; int unk141C; int unk1420; int unk1424; int unk1428; int unk142C; int unk1430; int unk1434; int unk1438; int unk143C; int unk1440; int unk1444; int unk1448; int unk144C; int unk1450; int unk1454; int unk1458; int unk145C; int unk1460; int unk1464; int unk1468; int unk146C; int unk1470; int unk1474; int unk1478; int unk147C; int unk1480; int unk1484; int unk1488; int unk148C; int unk1490; int unk1494; int unk1498; int unk149C; int unk14A0; int unk14A4; int unk14A8; int unk14AC; int unk14B0; int unk14B4; int unk14B8; int unk14BC; int unk14C0; int unk14C4; int unk14C8; int unk14CC; int unk14D0; int unk14D4; int unk14D8; int unk14DC; int unk14E0; int unk14E4; int unk14E8; int unk14EC; int unk14F0; int unk14F4; int unk14F8; int unk14FC; int unk1500; int unk1504; int unk1508; int unk150C; int unk1510; int unk1514; int unk1518; int unk151C; int unk1520; int unk1524; int unk1528; int unk152C; int unk1530; int unk1534; int unk1538; int unk153C; int unk1540; int unk1544; int unk1548; int unk154C; int unk1550; int unk1554; int unk1558; int unk155C; int unk1560; int unk1564; int unk1568; int unk156C; int unk1570; int unk1574; int unk1578; int unk157C; int unk1580; int unk1584; int unk1588; int unk158C; int unk1590; int unk1594; int unk1598; int unk159C; int unk15A0; int unk15A4; int unk15A8; int unk15AC; int unk15B0; int unk15B4; int unk15B8; int unk15BC; int unk15C0; int unk15C4; int unk15C8; int unk15CC; int unk15D0; int unk15D4; int unk15D8; int unk15DC; int unk15E0; int unk15E4; int unk15E8; int unk15EC; int unk15F0; int unk15F4; int unk15F8; int unk15FC; int unk1600; int unk1604; int unk1608; int unk160C; int unk1610; int unk1614; int unk1618; int unk161C; int unk1620; int unk1624; int unk1628; int unk162C; int unk1630; int unk1634; int unk1638; int unk163C; int unk1640; int unk1644; int unk1648; int unk164C; int unk1650; int unk1654; int unk1658; int unk165C; int unk1660; int unk1664; int unk1668; int unk166C; int unk1670; int unk1674; int unk1678; int unk167C; int unk1680; int unk1684; int unk1688; int unk168C; int unk1690; int unk1694; int unk1698; int unk169C; int unk16A0; int unk16A4; int unk16A8; int unk16AC; int unk16B0; int unk16B4; int unk16B8; int unk16BC; int unk16C0; int unk16C4; int unk16C8; int unk16CC; int unk16D0; int unk16D4; int unk16D8; int unk16DC; int unk16E0; int unk16E4; int unk16E8; int unk16EC; int unk16F0; int unk16F4; int unk16F8; int unk16FC; int unk1700; int unk1704; int unk1708; int unk170C; int unk1710; int unk1714; int unk1718; int unk171C; int unk1720; int unk1724; int unk1728; int unk172C; int unk1730; int unk1734; int unk1738; int unk173C; int unk1740; int unk1744; int unk1748; int unk174C; int unk1750; int unk1754; int unk1758; int unk175C; int unk1760; int unk1764; int unk1768; int unk176C; int unk1770; int unk1774; int unk1778; int unk177C; int unk1780; int unk1784; int unk1788; int unk178C; int unk1790; int unk1794; int unk1798; int unk179C; int unk17A0; int unk17A4; int unk17A8; int unk17AC; int unk17B0; int unk17B4; int unk17B8; int unk17BC; int unk17C0; int unk17C4; int unk17C8; int unk17CC; int unk17D0; int unk17D4; int unk17D8; int unk17DC; int unk17E0; int unk17E4; int unk17E8; int unk17EC; int unk17F0; int unk17F4; int unk17F8; int unk17FC; int unk1800; int unk1804; int unk1808; int unk180C; int unk1810; int unk1814; int unk1818; int unk181C; int unk1820; int unk1824; int unk1828; int unk182C; int unk1830; int unk1834; int unk1838; int unk183C; int unk1840; int unk1844; int unk1848; int unk184C; int unk1850; int unk1854; int unk1858; int unk185C; int unk1860; int unk1864; int unk1868; int unk186C; int unk1870; int unk1874; int unk1878; int unk187C; int unk1880; int unk1884; int unk1888; int unk188C; int unk1890; int unk1894; int unk1898; int unk189C; int unk18A0; int unk18A4; int unk18A8; int unk18AC; int unk18B0; int unk18B4; int unk18B8; int unk18BC; int unk18C0; int unk18C4; int unk18C8; int unk18CC; int unk18D0; int unk18D4; int unk18D8; int unk18DC; int unk18E0; int unk18E4; int unk18E8; int unk18EC; int unk18F0; int unk18F4; int unk18F8; int unk18FC; int unk1900; int unk1904; int unk1908; int unk190C; int unk1910; int unk1914; int unk1918; int unk191C; int unk1920; int unk1924; int unk1928; int unk192C; int unk1930; int unk1934; int unk1938; int unk193C; int unk1940; int unk1944; int unk1948; int unk194C; int unk1950; int unk1954; int unk1958; int unk195C; int unk1960; int unk1964; int unk1968; int unk196C; int unk1970; int unk1974; int unk1978; int unk197C; int unk1980; int unk1984; int unk1988; int unk198C; int unk1990; int unk1994; int unk1998; int unk199C; int unk19A0; int unk19A4; int unk19A8; int unk19AC; int unk19B0; int unk19B4; int unk19B8; int unk19BC; int unk19C0; int unk19C4; int unk19C8; int unk19CC; int unk19D0; int unk19D4; int unk19D8; int unk19DC; int unk19E0; int unk19E4; int unk19E8; int unk19EC; int unk19F0; int unk19F4; int unk19F8; int unk19FC; int unk1A00; int unk1A04; int unk1A08; int unk1A0C; int unk1A10; int unk1A14; int unk1A18; int unk1A1C; int unk1A20; int unk1A24; int unk1A28; int unk1A2C; int unk1A30; int unk1A34; int unk1A38; int unk1A3C; int unk1A40; int unk1A44; int unk1A48; int unk1A4C; int unk1A50; int unk1A54; int unk1A58; int unk1A5C; int unk1A60; int unk1A64; int unk1A68; int unk1A6C; int unk1A70; int unk1A74; int unk1A78; int unk1A7C; int unk1A80; int unk1A84; int unk1A88; int unk1A8C; int unk1A90; int unk1A94; int unk1A98; int unk1A9C; int unk1AA0; int unk1AA4; int unk1AA8; int unk1AAC; int unk1AB0; int unk1AB4; int unk1AB8; int unk1ABC; int unk1AC0; int unk1AC4; int unk1AC8; int unk1ACC; int unk1AD0; int unk1AD4; int unk1AD8; int unk1ADC; int unk1AE0; int unk1AE4; int unk1AE8; int unk1AEC; int unk1AF0; int unk1AF4; int unk1AF8; int unk1AFC; int unk1B00; int unk1B04; int unk1B08; int unk1B0C; int unk1B10; int unk1B14; int unk1B18; int unk1B1C; int unk1B20; int unk1B24; int unk1B28; int unk1B2C; int unk1B30; int unk1B34; int unk1B38; int unk1B3C; int unk1B40; int unk1B44; int unk1B48; int unk1B4C; int unk1B50; int unk1B54; int unk1B58; int unk1B5C; int unk1B60; int unk1B64; int unk1B68; int unk1B6C; int unk1B70; int unk1B74; int unk1B78; int unk1B7C; int unk1B80; int unk1B84; int unk1B88; int unk1B8C; int unk1B90; int unk1B94; int unk1B98; int unk1B9C; int unk1BA0; int unk1BA4; int unk1BA8; int unk1BAC; int unk1BB0; int unk1BB4; int unk1BB8; int unk1BBC; int unk1BC0; int unk1BC4; int unk1BC8; int unk1BCC; int unk1BD0; int unk1BD4; int unk1BD8; int unk1BDC; int unk1BE0; int unk1BE4; int unk1BE8; int unk1BEC; int unk1BF0; int unk1BF4; int unk1BF8; int unk1BFC; int unk1C00; int unk1C04; int unk1C08; int unk1C0C; int unk1C10; int unk1C14; int unk1C18; int unk1C1C; int unk1C20; int unk1C24; int unk1C28; int unk1C2C; int unk1C30; int unk1C34; int unk1C38; int unk1C3C; int unk1C40; int unk1C44; int unk1C48; int unk1C4C; int unk1C50; int unk1C54; int unk1C58; int unk1C5C; int unk1C60; int unk1C64; int unk1C68; int unk1C6C; int unk1C70; int unk1C74; int unk1C78; int unk1C7C; int unk1C80; int unk1C84; int unk1C88; int unk1C8C; int unk1C90; int unk1C94; int unk1C98; int unk1C9C; int unk1CA0; int unk1CA4; int unk1CA8; int unk1CAC; int unk1CB0; int unk1CB4; int unk1CB8; int unk1CBC; int unk1CC0; int unk1CC4; int unk1CC8; int unk1CCC; int unk1CD0; int unk1CD4; int unk1CD8; int unk1CDC; int unk1CE0; int unk1CE4; int unk1CE8; int unk1CEC; int unk1CF0; int unk1CF4; int unk1CF8; int unk1CFC; int unk1D00; int unk1D04; int unk1D08; int unk1D0C; int unk1D10; int unk1D14; int unk1D18; int unk1D1C; int unk1D20; int unk1D24; int unk1D28; int unk1D2C; int unk1D30; int unk1D34; int unk1D38; int unk1D3C; int unk1D40; int unk1D44; int unk1D48; int unk1D4C; int unk1D50; int unk1D54; int unk1D58; int unk1D5C; int unk1D60; int unk1D64; int unk1D68; int unk1D6C; int unk1D70; int unk1D74; int unk1D78; int unk1D7C; int unk1D80; int unk1D84; int unk1D88; int unk1D8C; int unk1D90; int unk1D94; int unk1D98; int unk1D9C; int unk1DA0; int unk1DA4; int unk1DA8; int unk1DAC; int unk1DB0; int unk1DB4; int unk1DB8; int unk1DBC; int unk1DC0; int unk1DC4; int unk1DC8; int unk1DCC; int unk1DD0; int unk1DD4; int unk1DD8; int unk1DDC; int unk1DE0; int unk1DE4; int unk1DE8; int unk1DEC; int unk1DF0; int unk1DF4; int unk1DF8; int unk1DFC; int unk1E00; int unk1E04; int unk1E08; int unk1E0C; int unk1E10; int unk1E14; int unk1E18; int unk1E1C; int unk1E20; int unk1E24; int unk1E28; int unk1E2C; void* first;void* second;void* third;void* fourth;void hkpCollisionDispatcher_disableDebugging();};
 // pdb: hkpCollisionDispatcher::disableDebugging | hkpCollisionDispatcher.obj | fnv360_0822_retail, callee_sim, low
-void BufferOwner::FUN_00985aa0(){Allocator* allocator;void* buffer=first;if(buffer){void* (__stdcall* get)(unsigned long)=DAT_00d9b080;allocator=(Allocator*)get(DAT_010f3170);allocator->FUN_008f6f90(buffer);buffer=second;allocator=(Allocator*)get(DAT_010f3170);allocator->FUN_008f6f90(buffer);buffer=third;allocator=(Allocator*)get(DAT_010f3170);allocator->FUN_008f6f90(buffer);buffer=fourth;allocator=(Allocator*)get(DAT_010f3170);allocator->FUN_008f6f90(buffer);first=0;second=0;third=0;fourth=0;}}
+void BufferOwner::hkpCollisionDispatcher_disableDebugging(){Allocator* allocator;void* buffer=first;if(buffer){void* (__stdcall* get)(unsigned long)=DAT_00d9b080;allocator=(Allocator*)get(DAT_010f3170);allocator->FUN_008f6f90(buffer);buffer=second;allocator=(Allocator*)get(DAT_010f3170);allocator->FUN_008f6f90(buffer);buffer=third;allocator=(Allocator*)get(DAT_010f3170);allocator->FUN_008f6f90(buffer);buffer=fourth;allocator=(Allocator*)get(DAT_010f3170);allocator->FUN_008f6f90(buffer);first=0;second=0;third=0;fourth=0;}}
 }
 }   // namespace f3m_00985aa0
 
@@ -5047,27 +5061,28 @@ extern int DAT_00e3599c;extern int DAT_00dcc494;
 namespace f3m_0099d300 {
 struct Refd300;struct Tabled300 {void (__thiscall* destroy)(Refd300*,int);};
 struct Refd300 {Tabled300* table;unsigned short managed;short refs;void Release(){if(managed){unsigned short count=--refs;if(!count)table->destroy(this,1);}}};
-struct Ownerd300 {void* table;int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; Refd300* object;void FUN_0099d300();};
+struct Ownerd300 {void* table;int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; Refd300* object;void hkpKeyframedRigidMotion_Destructor();};
 // pdb: hkpKeyframedRigidMotion::~hkpKeyframedRigidMotion | hkpKeyframedRigidMotion.obj | fnv360_0822_retail, call_seq, high
-void Ownerd300::FUN_0099d300(){table=&DAT_00e3599c;if(object)object->Release();table=&DAT_00dcc494;}
+void Ownerd300::hkpKeyframedRigidMotion_Destructor(){table=&DAT_00e3599c;if(object)object->Release();table=&DAT_00dcc494;}
 }   // namespace f3m_0099d300
 
 // @f3 0x00987940
 namespace f3m_00987940 {
-namespace Q9879 {struct Memory {void* FUN_008f6d30(int,int);}; __declspec(dllimport) Memory* __stdcall FUN_00d9b080(int);extern int DAT_010f3170;struct Input {int unk00;int unk04;int unk08;int unk0c;signed char offset;};struct Block {int unk00;unsigned short size;unsigned short unk06;void* FUN_00987840(void*,void*,void*);};struct Owner {int unk00;int unk04;void* context;void* hkpSimpleConstraintContactMgr_Factory_createContactMgr(Input*,Input*,int);};
+namespace Q9879 {struct Memory {void* FUN_008f6d30(int,int);}; __declspec(dllimport) Memory* __stdcall FUN_00d9b080(int);extern int DAT_010f3170;struct Input {int unk00;int unk04;int unk08;int unk0c;signed char offset;};struct Block {int unk00;unsigned short size;unsigned short unk06;void* hkpSimpleConstraintContactMgr_Constructor(void*,void*,void*);};struct Owner {int unk00;int unk04;void* context;void* hkpSimpleConstraintContactMgr_Factory_createContactMgr(Input*,Input*,int);};
 // pdb: hkpSimpleConstraintContactMgr::Factory::createContactMgr | hkpSimpleConstraintContactMgr.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(vtable), high
-void* Owner::hkpSimpleConstraintContactMgr_Factory_createContactMgr(Input* a,Input* b,int unused){void* first=(char*)a+a->offset;void* second=(char*)b+b->offset;Memory* memory=FUN_00d9b080(DAT_010f3170);Block* block=(Block*)memory->FUN_008f6d30(128,0x22);block->size=128;return block->FUN_00987840(context,first,second);} }
+void* Owner::hkpSimpleConstraintContactMgr_Factory_createContactMgr(Input* a,Input* b,int unused){void* first=(char*)a+a->offset;void* second=(char*)b+b->offset;Memory* memory=FUN_00d9b080(DAT_010f3170);Block* block=(Block*)memory->FUN_008f6d30(128,0x22);block->size=128;return block->hkpSimpleConstraintContactMgr_Constructor(context,first,second);} }
 }   // namespace f3m_00987940
 
 // @f3 0x009899e0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_009899e0 {
 namespace w9899e0 {
-struct Array; void FUN_00901f10(Array*,int);
-struct Array { int* data; int count; unsigned capacity; void Push(int value) { if(count==(capacity&0x3fffffff)) FUN_00901f10(this,4); data[count]=value; ++count; } };
-struct Owner { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; Array array; void FUN_009899e0(int); };
+struct Array; void hkArrayUtil__reserveMore(Array*,int);
+struct Array { int* data; int count; unsigned capacity; void Push(int value) { if(count==(capacity&0x3fffffff)) hkArrayUtil__reserveMore(this,4); data[count]=value; ++count; } };
+struct Owner { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; Array array; void hkpPhantom_addPhantomOverlapListener(int); };
 // pdb: hkpPhantom::addPhantomOverlapListener | hkpPhantom.obj | fnv360_0721_beta, call_gap, low
 // pdb params: el
-void Owner::FUN_009899e0(int value) { array.Push(value); }
+void Owner::hkpPhantom_addPhantomOverlapListener(int value) { array.Push(value); }
 }
 }   // namespace f3m_009899e0
 
@@ -5187,10 +5202,10 @@ void __cdecl hkpWorldCallbackUtil_fireContactPointCallback(World* world, Phantom
 
 // @f3 0x0099d980
 namespace f3m_0099d980 {
-namespace Init99Batch {extern int DAT_00e35b64;struct Scale {float x,y,z,w;void Set(float n){x=n;y=n;z=n;w=n;}};struct Object {int* table;int unk04;unsigned char type,unk09,unk0A,unk0B;int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; Scale scale;void FUN_008f8530(int,int,int);Object* FUN_0099d980(int,int);};
+namespace Init99Batch {extern int DAT_00e35b64;struct Scale {float x,y,z,w;void Set(float n){x=n;y=n;z=n;w=n;}};struct Object {int* table;int unk04;unsigned char type,unk09,unk0A,unk0B;int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; Scale scale;void FUN_008f8530(int,int,int);Object* hkpBoxMotion_Constructor(int,int);};
 // pdb: hkpBoxMotion::hkpBoxMotion | hkpBoxMotion.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: position, rotation
-Object* Object::FUN_0099d980(int a,int b){FUN_008f8530(a,b,0);table=&DAT_00e35b64;scale.Set(1.0f);type=4;return this;}
+Object* Object::hkpBoxMotion_Constructor(int a,int b){FUN_008f8530(a,b,0);table=&DAT_00e35b64;scale.Set(1.0f);type=4;return this;}
 }
 }   // namespace f3m_0099d980
 
@@ -5403,7 +5418,7 @@ unsigned short Owner::FUN_00986ce0(){if(!valid)return (unsigned short)-1;Storage
 }   // namespace f3m_00986ce0
 
 // @f3 0x0098b630
-// Proposed name (inferred, low confidence): hkMultiThreadCheck::markForRead
+// name: inferred, medium confidence (two separate readings agree): hkMultiThreadCheck::markForRead
 namespace f3m_0098b630 {
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 
@@ -5425,10 +5440,10 @@ struct Self630 {
     int unk00;
     unsigned short unk04;
     unsigned short unk06;
-    void FUN_0098b630(int arg);
+    void hkMultiThreadCheck_markForRead(int arg);
 };
 
-void Self630::FUN_0098b630(int arg)
+void Self630::hkMultiThreadCheck_markForRead(int arg)
 {
     switch (unk00) {
     case -0x3f:
@@ -5455,7 +5470,7 @@ void Self630::FUN_0098b630(int arg)
 // @f3 0x0098d990
 namespace G98d990 {
 struct Heap98 {
-    void FUN_008f6d90(void*, unsigned int, int);
+    void hkThreadMemory_deallocateChunk(void*, unsigned int, int);
 };
 extern Heap98* (__stdcall* const DAT_00d9b080)(unsigned long);
 extern unsigned long DAT_010f3170;
@@ -5469,14 +5484,14 @@ static __forceinline void FreeArr98d990(Arr98d990* a)
     if ((a->capacity & 0x80000000u) == 0) {
         unsigned int n = a->capacity & 0x3fffffff;
         G98d990::Heap98* heap = G98d990::DAT_00d9b080(G98d990::DAT_010f3170);
-        heap->FUN_008f6d90(a->data, n * 0x70, 0x17);
+        heap->hkThreadMemory_deallocateChunk(a->data, n * 0x70, 0x17);
     }
 }
 
 struct Vt98d990 { virtual void v0(int); };
 
 struct Owner98d990;
-void __fastcall FUN_0097f0f0(Owner98d990* self);
+void __fastcall hkpSimulation_Destructor(Owner98d990* self);
 
 struct Owner98d990 {
     void* table;
@@ -5487,16 +5502,16 @@ struct Owner98d990 {
     Arr98d990 values;
     Vt98d990* item;
     int unk40;
-    void FUN_0098d990();
+    void hkpContinuousSimulation_Destructor();
 };
 
 // pdb: hkpContinuousSimulation::~hkpContinuousSimulation | hkpContinuousSimulation.obj | fnv360_0822_retail, call_seq, medium
-void Owner98d990::FUN_0098d990()
+void Owner98d990::hkpContinuousSimulation_Destructor()
 {
     table = &G98d990::DAT_00e7dc14;
     if (item) item->v0(1);
     FreeArr98d990(&values);
-    FUN_0097f0f0(this);
+    hkpSimulation_Destructor(this);
 }
 
 // @f3 0x00987c10
@@ -5509,7 +5524,7 @@ extern char DAT_00dcc494[];
 
 struct Heap987c10
 {
-    void FUN_008f6d90(void* ptr, unsigned int size, int tag);
+    void hkThreadMemory_deallocateChunk(void* ptr, unsigned int size, int tag);
 };
 
 struct Sub987c10
@@ -5531,47 +5546,48 @@ struct Obj987c10
     int unk20;
     int unk24;
     Sub987c10* sub28;
-    void FUN_00987c10();
+    void hkpSimpleContactConstraintData_Destructor();
 };
 
 // pdb: hkpSimpleContactConstraintData::~hkpSimpleContactConstraintData | hkpSimpleConstraintContactMgr.obj | fnv360_0822_retail, call_seq, high
-void Obj987c10::FUN_00987c10()
+void Obj987c10::hkpSimpleContactConstraintData_Destructor()
 {
     vtbl = DAT_00e7d7c8;
     Sub987c10* p = sub28;
     if (p)
     {
         Heap987c10* heap = (Heap987c10*)TlsGetValue(DAT_010f3170);
-        heap->FUN_008f6d90(p, p->unk02, 4);
+        heap->hkThreadMemory_deallocateChunk(p, p->unk02, 4);
     }
     if ((cap14 & 0x80000000u) == 0)
     {
         unsigned int size = cap14 & 0x3fffffff;
         Heap987c10* heap2 = (Heap987c10*)TlsGetValue(DAT_010f3170);
-        heap2->FUN_008f6d90(data0C, size, 0x17);
+        heap2->hkThreadMemory_deallocateChunk(data0C, size, 0x17);
     }
     vtbl = DAT_00dcc494;
 }
 }   // namespace f3m_00987c10
 
 // @f3 0x0099e8f0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0099e8f0 {
 struct SlabArray;
-void __cdecl FUN_00901f10(SlabArray*, int);
+void __cdecl hkArrayUtil__reserveMore(SlabArray*, int);
 struct SlabArray {
     char** data;
     int count;
     unsigned int capacityFlags;
     void Append(char* block) {
         if (count == (capacityFlags & 0x3fffffffu))
-            FUN_00901f10(this, 4);
+            hkArrayUtil__reserveMore(this, 4);
         char** slot = data + count;
         count++;
         *slot = block;
     }
 };
 struct Block99e { int unk00; };
-int __stdcall FUN_0091a520(Block99e* block);
+int __stdcall hkpPhantom_fireCollidableAdded(Block99e* block);
 struct Owner99e {
     int unk00;
     int unk04;
@@ -5658,14 +5674,14 @@ struct Owner99e {
     int unk148;
     int unk14C;
     SlabArray slabs;
-    void FUN_0099e8f0(Block99e* block);
+    void hkpSimpleShapePhantom_addOverlappingCollidable(Block99e* block);
 };
 // pdb: hkpSimpleShapePhantom::addOverlappingCollidable | hkpSimpleShapePhantom.obj | tesv_win, objopen_prop, low
-void Owner99e::FUN_0099e8f0(Block99e* block)
+void Owner99e::hkpSimpleShapePhantom_addOverlappingCollidable(Block99e* block)
 {
     if (block->unk00 == 0)
         return;
-    if (FUN_0091a520(block))
+    if (hkpPhantom_fireCollidableAdded(block))
         return;
     slabs.Append((char*)block);
 }
@@ -5720,7 +5736,7 @@ void**data;int count;int Find(void*key){int size=count;int i=0;if(size>0){void**
 extern unsigned long DAT_010f3170;
 namespace f3m_0098a0e0 {
 struct HeapB {
-    void FUN_008f6d90(void*, unsigned int, int);
+    void hkThreadMemory_deallocateChunk(void*, unsigned int, int);
 };
 extern HeapB* (__stdcall* const FUN_00d9b080)(unsigned long);
 
@@ -5800,22 +5816,22 @@ FUN_0098a0e0::~FUN_0098a0e0() throw() {
     if ((arr4.m_capacityAndFlags & 0x80000000u) == 0) {
         int cap = arr4.m_capacityAndFlags & 0x3fffffff;
         HeapB* h = getHeap(DAT_010f3170);
-        h->FUN_008f6d90(arr4.m_data, cap * 4, 0x17);
+        h->hkThreadMemory_deallocateChunk(arr4.m_data, cap * 4, 0x17);
     }
     if ((arr3.m_capacityAndFlags & 0x80000000u) == 0) {
         int cap = arr3.m_capacityAndFlags & 0x3fffffff;
         HeapB* h = getHeap(DAT_010f3170);
-        h->FUN_008f6d90(arr3.m_data, cap * 4, 0x17);
+        h->hkThreadMemory_deallocateChunk(arr3.m_data, cap * 4, 0x17);
     }
     if ((arr2.m_capacityAndFlags & 0x80000000u) == 0) {
         int cap = arr2.m_capacityAndFlags & 0x3fffffff;
         HeapB* h = getHeap(DAT_010f3170);
-        h->FUN_008f6d90(arr2.m_data, cap * 4, 0x17);
+        h->hkThreadMemory_deallocateChunk(arr2.m_data, cap * 4, 0x17);
     }
     if ((arr1.m_capacityAndFlags & 0x80000000u) == 0) {
         int cap = arr1.m_capacityAndFlags & 0x3fffffff;
         HeapB* h = getHeap(DAT_010f3170);
-        h->FUN_008f6d90(arr1.m_data, cap * 4, 0x17);
+        h->hkThreadMemory_deallocateChunk(arr1.m_data, cap * 4, 0x17);
     }
 }
 }   // namespace f3m_0098a0e0
@@ -5865,7 +5881,7 @@ void FUN_009877d0_Contact::hkpSimpleConstraintContactMgr_calcContentStatistics(E
 // @f3 0x00989aa0
 namespace f3m_00989aa0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-namespace Destroy406{extern unsigned long DAT_010f3170;extern int DAT_00e35e64;struct Heap{void FUN_008f6d90(void*,unsigned int,int);};struct Array{void*data;unsigned int count,capacityFlags;void Free(){if(!(capacityFlags&0x80000000)){unsigned int capacity=capacityFlags&0x3fffffff;Heap*heap=(Heap*)TlsGetValue(DAT_010f3170);heap->FUN_008f6d90(data,capacity*4,23);}}};struct Owner{void*vtable;
+namespace Destroy406{extern unsigned long DAT_010f3170;extern int DAT_00e35e64;struct Heap{void hkThreadMemory_deallocateChunk(void*,unsigned int,int);};struct Array{void*data;unsigned int count,capacityFlags;void Free(){if(!(capacityFlags&0x80000000)){unsigned int capacity=capacityFlags&0x3fffffff;Heap*heap=(Heap*)TlsGetValue(DAT_010f3170);heap->hkThreadMemory_deallocateChunk(data,capacity*4,23);}}};struct Owner{void*vtable;
 unsigned int unk04;
 unsigned int unk08;
 unsigned int unk0c;
@@ -5898,37 +5914,38 @@ unsigned int unk74;
 unsigned int unk78;
 unsigned int unk7c;
 // pdb: hkpPhantom::~hkpPhantom | hkpPhantom.obj | fnv360_0822_retail, call_seq, high
-Array first,second;void FUN_009897e0();void FUN_0090c0a0();void FUN_00989aa0();};void Owner::FUN_00989aa0(){vtable=&DAT_00e35e64;FUN_009897e0();second.Free();first.Free();FUN_0090c0a0();}}
+Array first,second;void hkpPhantom_firePhantomDeleted();void FUN_0090c0a0();void hkpPhantom_Destructor();};void Owner::hkpPhantom_Destructor(){vtable=&DAT_00e35e64;hkpPhantom_firePhantomDeleted();second.Free();first.Free();FUN_0090c0a0();}}
 }   // namespace f3m_00989aa0
 
 // @f3 0x00986c10
+// name: medium confidence, the symbol link and a separate reading agree
 namespace deletion_00986c10 {
 extern unsigned int DAT_010f3170;extern "C" void* (__stdcall* DAT_00d9b080)(unsigned int);
 extern const void* const DAT_00dcc494[];
-struct Heap {void FUN_008f6d90(void*,int,int);};
-struct Header {const void* const* vtable;unsigned short memorySizeAndFlags;short refCount;Header* FUN_00986c10(unsigned int);};
+struct Heap {void hkThreadMemory_deallocateChunk(void*,int,int);};
+struct Header {const void* const* vtable;unsigned short memorySizeAndFlags;short refCount;Header* hkpReportContactMgr_Factory_ScalarDeletingDestructor(unsigned int);};
 // pdb: hkpReportContactMgr::Factory::`scalar deleting destructor' | hkpReportContactMgr.obj | fnv360_0822_debug, objrun_open, low
-Header* Header::FUN_00986c10(unsigned int flags){bool release=(flags&1)!=0;vtable=DAT_00dcc494;if(release){Heap* heap=(Heap*)DAT_00d9b080(DAT_010f3170);heap->FUN_008f6d90(this,memorySizeAndFlags,34);}return this;}
+Header* Header::hkpReportContactMgr_Factory_ScalarDeletingDestructor(unsigned int flags){bool release=(flags&1)!=0;vtable=DAT_00dcc494;if(release){Heap* heap=(Heap*)DAT_00d9b080(DAT_010f3170);heap->hkThreadMemory_deallocateChunk(this,memorySizeAndFlags,34);}return this;}
 }
 
 // @f3 0x0098b560
-// Proposed name (inferred, medium confidence): hkpConstraintOwner::ScalarDeletingDestructor
+// name: inferred, medium confidence: hkpConstraintOwner::ScalarDeletingDestructor
 namespace deletion_0098b560 {
 extern unsigned int DAT_010f3170;extern "C" void* (__stdcall* DAT_00d9b080)(unsigned int);
 extern const void* const DAT_00dcc494[];
-struct Heap {void FUN_008f6d90(void*,int,int);};
-struct Header {const void* const* vtable;unsigned short memorySizeAndFlags;short refCount;Header* FUN_0098b560(unsigned int);};
-Header* Header::FUN_0098b560(unsigned int flags){bool release=(flags&1)!=0;vtable=DAT_00dcc494;if(release){Heap* heap=(Heap*)DAT_00d9b080(DAT_010f3170);heap->FUN_008f6d90(this,memorySizeAndFlags,4);}return this;}
+struct Heap {void hkThreadMemory_deallocateChunk(void*,int,int);};
+struct Header {const void* const* vtable;unsigned short memorySizeAndFlags;short refCount;Header* hkpConstraintOwner_ScalarDeletingDestructor(unsigned int);};
+Header* Header::hkpConstraintOwner_ScalarDeletingDestructor(unsigned int flags){bool release=(flags&1)!=0;vtable=DAT_00dcc494;if(release){Heap* heap=(Heap*)DAT_00d9b080(DAT_010f3170);heap->hkThreadMemory_deallocateChunk(this,memorySizeAndFlags,4);}return this;}
 }
 
 // @f3 0x00981190
 namespace f3m_00981190 {
-void __cdecl FUN_0097f1a0();
+void __cdecl hkpSimulation_processAgentResetCollisionInformation();
 void __cdecl hkpEntityAabbUtil_entityBatchInvalidateAabb(int**,int);
 struct CallbackContext {unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0c;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1c;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2c;unsigned int unk30;unsigned int unk34;unsigned int unk38;unsigned int unk3c;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4c;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5c;unsigned int unk60;unsigned int unk64;unsigned int unk68; int value6c;};
-struct FUN_00cfa400_Obj {void FUN_00cf9480(int,int,int,void(__cdecl*)(),int);void hkpSimulation_resetCollisionInformationForEntities(int**,int,CallbackContext*,bool);};
+struct FUN_00cfa400_Obj {void hkpSimulation_processAgentsOfEntities(int,int,int,void(__cdecl*)(),int);void hkpSimulation_resetCollisionInformationForEntities(int**,int,CallbackContext*,bool);};
 // pdb: hkpSimulation::resetCollisionInformationForEntities | hkpSimulation.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(caller_sim), high
-void FUN_00cfa400_Obj::hkpSimulation_resetCollisionInformationForEntities(int** entries,int count,CallbackContext* context,bool skip){if(!skip)FUN_00cf9480((int)entries,count,context->value6c,FUN_0097f1a0,0);hkpEntityAabbUtil_entityBatchInvalidateAabb(entries,count);}
+void FUN_00cfa400_Obj::hkpSimulation_resetCollisionInformationForEntities(int** entries,int count,CallbackContext* context,bool skip){if(!skip)hkpSimulation_processAgentsOfEntities((int)entries,count,context->value6c,hkpSimulation_processAgentResetCollisionInformation,0);hkpEntityAabbUtil_entityBatchInvalidateAabb(entries,count);}
 }   // namespace f3m_00981190
 
 // @f3 0x00989f30
@@ -5954,19 +5971,19 @@ void Owner::hkpPhysicsSystem_removeConstraint(int index) {data[index]->RemoveRef
 
 // @f3 0x00989f70
 namespace f3m_00989f70 {
-struct RefObject {void FUN_009316e0();};
+struct RefObject {void hkSweptTransformUtil_setTimeInformation();};
 struct Array {RefObject** data;int count;unsigned int capacity;void Append(RefObject* value);};
-void __cdecl FUN_00901f10(Array*,int);
-inline void Array::Append(RefObject* value){if(count==(capacity&0x3FFFFFFF))FUN_00901f10(this,4);data[count]=value;++count;}
-struct Owner {unsigned int unk00,unk04;Array objects;void FUN_00989f70(RefObject*);};
+void __cdecl hkArrayUtil__reserveMore(Array*,int);
+inline void Array::Append(RefObject* value){if(count==(capacity&0x3FFFFFFF))hkArrayUtil__reserveMore(this,4);data[count]=value;++count;}
+struct Owner {unsigned int unk00,unk04;Array objects;void hkpPhysicsSystem_addRigidBody(RefObject*);};
 // pdb: hkpPhysicsSystem::addRigidBody | hkpPhysicsSystem.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: rb
-void Owner::FUN_00989f70(RefObject* value){if(value){value->FUN_009316e0();objects.Append(value);}}
+void Owner::hkpPhysicsSystem_addRigidBody(RefObject* value){if(value){value->hkSweptTransformUtil_setTimeInformation();objects.Append(value);}}
 }   // namespace f3m_00989f70
 
 // @f3 0x00982c20
 namespace f3m_00982c20 {
-struct Sub982c20 { void FUN_009b4a50(int); void FUN_009b4a40(); };
+struct Sub982c20 { void hkSemaphore_release(int); void FUN_009b4a40(); };
 struct Owner982c20 {
     int unk00;
     int unk04;
@@ -6030,7 +6047,7 @@ struct Owner982c20 {
     int unkec;
     Sub982c20 sub;
     void* FUN_009819f0();
-    void FUN_00981e50(float);
+    void hkpMultiThreadedSimulation_stepBeginSt(float);
     void FUN_00981a30(void**);
     void hkpMultiThreadedSimulation_finishMtStep();
     int FUN_00982c20(float);
@@ -6041,8 +6058,8 @@ int Owner982c20::FUN_00982c20(float x) {
     void* original=FUN_009819f0();
     void* p=original;
     if (!original) {
-        FUN_00981e50(x);
-        sub.FUN_009b4a50(unkec);
+        hkpMultiThreadedSimulation_stepBeginSt(x);
+        sub.hkSemaphore_release(unkec);
     }
     sub.FUN_009b4a40();
     FUN_00981a30(&p);
@@ -6092,7 +6109,7 @@ namespace f3m_0099eed0 {
 
 struct HeapB {
     void* FUN_008f6d30(unsigned int, int);
-    void FUN_008f6d90(void*, unsigned int, int);
+    void hkThreadMemory_deallocateChunk(void*, unsigned int, int);
 };
 extern HeapB* (__stdcall* const FUN_00d9b080)(unsigned long);
 
@@ -6196,7 +6213,7 @@ void Obj::FUN_0099eed0()
         if ((m_capacityAndFlags & 0x80000000u) == 0) {
             unsigned int n = m_capacityAndFlags & 0x3fffffff;
             HeapB* h = FUN_00d9b080(DAT_010f3170);
-            h->FUN_008f6d90(m_data, n * 4, 0x17);
+            h->hkThreadMemory_deallocateChunk(m_data, n * 4, 0x17);
         }
         m_data = 0;
         m_count = 0;
@@ -6363,7 +6380,7 @@ namespace f3m_0098b190 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 struct A270Heap98b {
-    void FUN_008f6d90(void* data, unsigned int bytes, int cls) throw();
+    void hkThreadMemory_deallocateChunk(void* data, unsigned int bytes, int cls) throw();
 };
 struct A270Arr98b {
     int* data;
@@ -6373,7 +6390,7 @@ struct A270Arr98b {
         if ((capacityAndFlags & 0x80000000) == 0) {
             int cap = capacityAndFlags & 0x3fffffff;
             A270Heap98b* h = (A270Heap98b*)TlsGetValue(DAT_010f3170);
-            h->FUN_008f6d90(data, cap * 4, 0x17);
+            h->hkThreadMemory_deallocateChunk(data, cap * 4, 0x17);
         }
     }
 };
@@ -6464,7 +6481,7 @@ void FUN_00989940_Obj::hkpPhantom_removePhantomOverlapListener(int value)
 }   // namespace f3m_00989940
 
 // @f3 0x0099d7d0
-// Proposed name (inferred, medium confidence): hkpSphereMotion::getProjectedPointVelocity
+// name: inferred, medium confidence: hkpSphereMotion::getProjectedPointVelocity
 namespace f3m_0099d7d0 {
 struct FUN_0099d7d0_Obj {
     int unk00;
@@ -6528,10 +6545,10 @@ struct FUN_0099d7d0_Obj {
     float unkE8;
     float unkEC;
 
-    void __thiscall FUN_0099d7d0(float* values);
+    void __thiscall hkpSphereMotion_getProjectedPointVelocity(float* values);
 };
 
-void __thiscall FUN_0099d7d0_Obj::FUN_0099d7d0(float* values)
+void __thiscall FUN_0099d7d0_Obj::hkpSphereMotion_getProjectedPointVelocity(float* values)
 {
     unkE0 = static_cast<volatile float&>(unkC0) * values[0] + unkE0;
     unkE4 = unkC4 * values[1] + unkE4;
@@ -6542,11 +6559,12 @@ void __thiscall FUN_0099d7d0_Obj::FUN_0099d7d0(float* values)
 }   // namespace f3m_0099d7d0
 
 // @f3 0x00985e20
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00985e20 {
 namespace f3m_00985e20 {
 struct Pair { int first; int second; };
 struct PairArray;
-void __cdecl FUN_00901f10(PairArray* array, int grow);
+void __cdecl hkArrayUtil__reserveMore(PairArray* array, int grow);
 struct PairArray {
     Pair* data;
     int count;
@@ -6559,7 +6577,7 @@ struct PairArray {
     }
     void Push(int first, int second) {
         if (count == (int)(capacity & 0x3fffffff))
-            FUN_00901f10(this, 8);
+            hkArrayUtil__reserveMore(this, 8);
         Pair* slot = &data[count++];
         slot->first = first;
         slot->second = second;
@@ -6568,12 +6586,12 @@ struct PairArray {
 struct Owner {
     char unk00[0x1e24];
     PairArray pairs;
-    void FUN_009855c0(int first, int second, int flag);
-    void FUN_00985e20(int first, int second);
+    void hkpCollisionDispatcher_updateHasAlternateType(int first, int second, int flag);
+    void hkpCollisionDispatcher_registerAlternateShapeType(int first, int second);
 };
 // pdb: hkpCollisionDispatcher::registerAlternateShapeType | hkpCollisionDispatcher.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: primaryType, alternateType
-void Owner::FUN_00985e20(int first, int second)
+void Owner::hkpCollisionDispatcher_registerAlternateShapeType(int first, int second)
 {
     for (int i = 0; i < pairs.count; i++) {
         Pair* p = &pairs.data[i];
@@ -6582,7 +6600,7 @@ void Owner::FUN_00985e20(int first, int second)
             i--;
         }
     }
-    FUN_009855c0(first, second, 0);
+    hkpCollisionDispatcher_updateHasAlternateType(first, second, 0);
     pairs.Push(first, second);
 }
 }
@@ -6790,7 +6808,7 @@ struct Arr988 { Item988** data; int count; };
 struct Arr988b { Item988** data; unsigned short count; unsigned short unk06; };
 struct Child988 { int unk0; int unk4; int unk8; int unkC; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; Arr988b* cont; };
 static void FUN_00988440(Arr988* a) { for (int i = a->count - 1; i >= 0; --i) if (a->data[i] == 0) { --a->count; for (int j = i; j < a->count; ++j) a->data[j] = a->data[j + 1]; } }
-static void FUN_00988480(Arr988b* a) { for (int i = a->count - 1; i >= 0; --i) if (a->data[i] == 0) { --a->count; for (int j = i; j < a->count; ++j) a->data[j] = a->data[j + 1]; } }
+static void worldCallbackUtil_cleanupNullPointers(Arr988b* a) { for (int i = a->count - 1; i >= 0; --i) if (a->data[i] == 0) { --a->count; for (int j = i; j < a->count; ++j) a->data[j] = a->data[j + 1]; } }
 struct Owner988 {
     int unk0; int unk4; int unk8; int unkC; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C;
     int unk80; int refs; int unk88; char unk8c;
@@ -6862,7 +6880,7 @@ void __cdecl hkpWorldCallbackUtil_fireIslandActivated(Owner988* o, Self988* sp)
                     }
                 }
             }
-            FUN_00988480(c);
+            worldCallbackUtil_cleanupNullPointers(c);
         }
     }
     Owner988* oe = o;
@@ -6928,7 +6946,7 @@ static void FUN_00988440(WorldList* list)
         }
     }
 }
-static void FUN_00988480(EntityList* list)
+static void worldCallbackUtil_cleanupNullPointers(EntityList* list)
 {
     for (int i = list->count - 1; i >= 0; i--) {
         if (list->data[i] == 0) {
@@ -7059,7 +7077,7 @@ void __cdecl hkpWorldCallbackUtil_fireIslandDeactivated(World* game, Event* scen
                     }
                 }
             }
-            FUN_00988480(callbacks);
+            worldCallbackUtil_cleanupNullPointers(callbacks);
         }
     }
     game->Unlock();
@@ -7076,9 +7094,9 @@ namespace f3m_0098a4b0 {
 
 struct Heap {
     void* FUN_008f6d30(unsigned int bytes, int tag) throw();
-    void FUN_008f6d90(void* p, unsigned int bytes, int tag) throw();
+    void hkThreadMemory_deallocateChunk(void* p, unsigned int bytes, int tag) throw();
 };
-void __cdecl FUN_00901e90(void* arr, int cap, int elemSize) throw();
+void __cdecl hkArrayUtil__reserve(void* arr, int cap, int elemSize) throw();
 
 template <class T> struct Array {
     T* data;
@@ -7089,14 +7107,14 @@ template <class T> struct Array {
         if ((capAndFlags & 0x80000000) == 0) {
             int cap = capAndFlags & 0x3fffffff;
             Heap* h = (Heap*)TlsGetValue(DAT_010f3170);
-            h->FUN_008f6d90(data, cap * sizeof(T), 0x17);
+            h->hkThreadMemory_deallocateChunk(data, cap * sizeof(T), 0x17);
         }
     }
     void setSize(int n) throw() {
         int cap = capAndFlags & 0x3fffffff;
         if (cap < n) {
             int cap2 = 2 * cap;
-            FUN_00901e90(this, n < cap2 ? cap2 : n, sizeof(T));
+            hkArrayUtil__reserve(this, n < cap2 ? cap2 : n, sizeof(T));
         }
         count = n;
     }
@@ -7458,7 +7476,7 @@ struct Pair { BroadPhaseHandle* a; BroadPhaseHandle* b; };
 struct Array { Pair* data; int count; };
 typedef bool (__cdecl* Compare)(const Pair&, const Pair&);
 bool __cdecl FUN_00981680(const Pair&, const Pair&);
-void __cdecl FUN_00982ee0(Pair*, int, int, Compare);
+void __cdecl hkAlgorithm_quickSortRecursive(Pair*, int, int, Compare);
 
 // pdb: sortPairList | hkpMultithreadedSimulation.obj | fnv360_0822_retail, call_gap + bridge(call_gap|call_gap) + skyrim(call_gap), high
 void __cdecl sortPairList(Array* array)
@@ -7480,14 +7498,14 @@ void __cdecl sortPairList(Array* array)
     } while (p < end);
 
     if (array->count > 1)
-        FUN_00982ee0(array->data, 0, array->count - 1, FUN_00981680);
+        hkAlgorithm_quickSortRecursive(array->data, 0, array->count - 1, FUN_00981680);
 }
 }
 
 }   // namespace f3m_00981db0
 
 // @f3 0x0099d650
-// Proposed name (inferred, medium confidence): hkpSphereMotion::getInertiaInvWorld
+// name: inferred, medium confidence: hkpSphereMotion::getInertiaInvWorld
 namespace f3m_0099d650 {
 struct V4d650 { float x, y, z, w; };
 struct M34d650 { V4d650 r0; V4d650 r1; V4d650 r2; };
@@ -7501,10 +7519,10 @@ struct Cd650 {
     int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C;
     int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC;
     float unkC0;
-    void FUN_0099d650(M34d650* out);
+    void hkpSphereMotion_getInertiaInvWorld(M34d650* out);
 };
 
-void Cd650::FUN_0099d650(M34d650* out)
+void Cd650::hkpSphereMotion_getInertiaInvWorld(M34d650* out)
 {
     V16d650 t;
     t.x = 0.0f;
@@ -7532,10 +7550,10 @@ struct Mat3 { Vec4 c0, c1, c2; };
 struct C99d9c0 {
     char pad[0xc0];
     float ix, iy, iz;
-    void FUN_0099d9c0(n99d9c0::Mat3* out);
+    void hkpBoxMotion_getInertiaLocal(n99d9c0::Mat3* out);
 };
 // pdb: hkpBoxMotion::getInertiaLocal | hkpBoxMotion.obj | tesv_win, objrun, medium
-void C99d9c0::FUN_0099d9c0(n99d9c0::Mat3* out)
+void C99d9c0::hkpBoxMotion_getInertiaLocal(n99d9c0::Mat3* out)
 {
     n99d9c0::Vec4 inv;
     float one = 1.0f;
@@ -7576,7 +7594,7 @@ struct Mdc20
     {
         return (&c0.x)[c * 4 + r];
     }
-    void FUN_0096d0f0(const Mdc20& m);
+    void hkMatrix3_changeBasis(const Mdc20& m);
 };
 struct Cdc20
 {
@@ -7595,7 +7613,7 @@ void Cdc20::FUN_0099dc20(Mdc20& out)
     inv.y = 1.0f / m_c4;
     inv.z = 1.0f / m_c8;
     out.setDiagonal(inv.x, inv.y, inv.z);
-    out.FUN_0096d0f0(m10);
+    out.hkMatrix3_changeBasis(m10);
 }
 }   // namespace f3m_0099dc20
 
@@ -7623,7 +7641,7 @@ void caller_of_FUN_009897a0() { hkpPhantom_removeNullOverlapListeners(g_list_989
 }   // namespace f3m_009897a0
 
 // @f3 0x0099e370
-// Proposed name (inferred, medium confidence): hkpCharacterMotion::getInertiaInvLocal
+// name: inferred, medium confidence: hkpCharacterMotion::getInertiaInvLocal
 namespace f3m_0099e370 {
 struct __declspec(align(16)) VXe370
 {
@@ -7647,15 +7665,15 @@ struct MXe370
     {
         return (&c0.x)[c * 4 + r];
     }
-    void FUN_0096d0f0(const MXe370& m);
+    void hkMatrix3_changeBasis(const MXe370& m);
 };
 struct Ce370
 {
     char pad[0xc0];
     float m_c0;
-    void FUN_0099e370(MXe370& out);
+    void hkpCharacterMotion_getInertiaInvLocal(MXe370& out);
 };
-void Ce370::FUN_0099e370(MXe370& out)
+void Ce370::hkpCharacterMotion_getInertiaInvLocal(MXe370& out)
 {
     VXe370 v;
     float s = m_c0;
@@ -7665,7 +7683,7 @@ void Ce370::FUN_0099e370(MXe370& out)
 }   // namespace f3m_0099e370
 
 // @f3 0x0099e1b0
-// Proposed name (inferred, medium confidence): hkpCharacterMotion::getInertiaLocal
+// name: inferred, medium confidence: hkpCharacterMotion::getInertiaLocal
 namespace f3m_0099e1b0 {
 struct __declspec(align(16)) VXe1b0
 {
@@ -7689,15 +7707,15 @@ struct MXe1b0
     {
         return (&c0.x)[c * 4 + r];
     }
-    void FUN_0096d0f0(const MXe1b0& m);
+    void hkMatrix3_changeBasis(const MXe1b0& m);
 };
 struct Ce1b0
 {
     char pad[0xc0];
     float m_c0;
-    void FUN_0099e1b0(MXe1b0& out);
+    void hkpCharacterMotion_getInertiaLocal(MXe1b0& out);
 };
-void Ce1b0::FUN_0099e1b0(MXe1b0& out)
+void Ce1b0::hkpCharacterMotion_getInertiaLocal(MXe1b0& out)
 {
     VXe1b0 v;
     float s = 1.0f / m_c0;
@@ -7707,7 +7725,7 @@ void Ce1b0::FUN_0099e1b0(MXe1b0& out)
 }   // namespace f3m_0099e1b0
 
 // @f3 0x0099d6a0
-// Proposed name (inferred, medium confidence): hkpSphereMotion::applyPointImpulse
+// name: inferred, medium confidence: hkpSphereMotion::applyPointImpulse
 namespace f3m_0099d6a0 {
 struct __declspec(align(16)) Vd6a0
 {
@@ -7747,9 +7765,9 @@ struct Cd6a0
     Vd6a0 m_invInertia;
     Vd6a0 m_linVel;
     Vd6a0 m_angVel;
-    void FUN_0099d6a0(const Vd6a0& imp, const Vd6a0& pos);
+    void hkpSphereMotion_applyPointImpulse(const Vd6a0& imp, const Vd6a0& pos);
 };
-void Cd6a0::FUN_0099d6a0(const Vd6a0& imp, const Vd6a0& pos)
+void Cd6a0::hkpSphereMotion_applyPointImpulse(const Vd6a0& imp, const Vd6a0& pos)
 {
     float invMass = m_invInertia.w;
     m_linVel.addMul4(invMass, imp);
@@ -7773,7 +7791,7 @@ struct Cam {
     int unk84;
     int unk88;
     char unk8c;
-    float FUN_009022d0();
+    float hkpWorld_getCurrentTime();
     float FUN_009022e0();
     void FUN_00902550();
 };
@@ -7784,7 +7802,7 @@ struct Owner {
 };
 void hkSweptTransformUtil_backStepMotionState(float f, float* p);
 void hkRigidMotionUtilStep(V4* o, Item** items, int n, int sz);
-void FUN_0099a2d0(V4* d, Item** items, int n);
+void hkpEntityAabbUtil_entityBatchRecalcAabb(V4* d, Item** items, int n);
 void FUN_009808f0(Item** items, int n, Cam* c);
 void FUN_009445b0(Item* items, V4* d);
 
@@ -7792,7 +7810,7 @@ void FUN_009445b0(Item* items, V4* d);
 void Owner::hkpSimulation_reintegrateAndRecollideEntities(Item** items, int n, Cam* cam, unsigned flags)
 {
     cam->unk84++;
-    float a = cam->FUN_009022d0();
+    float a = cam->hkpWorld_getCurrentTime();
     float b = cam->FUN_009022e0();
     V4 v;
     v.x = a;
@@ -7805,9 +7823,9 @@ void Owner::hkpSimulation_reintegrateAndRecollideEntities(Item** items, int n, C
     if (flags & 1) {
         for (i = 0; i < n; i++)
         {   float* p = (float*)((char*)items[i] + 0xe0);
-            hkSweptTransformUtil_backStepMotionState(cam->FUN_009022d0(), p); }
+            hkSweptTransformUtil_backStepMotionState(cam->hkpWorld_getCurrentTime(), p); }
         hkRigidMotionUtilStep(&v, items, n, 0xd0);
-        FUN_0099a2d0(cam->unk6c, items, n);
+        hkpEntityAabbUtil_entityBatchRecalcAabb(cam->unk6c, items, n);
     }
     if (flags & 2)
         FUN_009808f0(items, n, cam);
@@ -7904,7 +7922,7 @@ struct Item98a {
 struct Owner98a { int unk00; int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64, unk68; void* unk6c; };
 
 struct Sub98a { int unk00; };
-void __cdecl FUN_00a26e70(Sub98a*, Writer98a*);
+void __cdecl hkpAgentMachineUtil_calcNnStatisticsContactMgrsOnly(Sub98a*, Writer98a*);
 void __cdecl hkpAgentMachineUtil_calcNnStatistics(Sub98a*, void*, Writer98a*);
 
 
@@ -7953,7 +7971,7 @@ void Group98a::hkpSimulationIsland_calcContentStatistics(Writer98a* writer)
         writer->writeArray64(DAT_00e7d9ec, 8, refs, refCount * 4, (refCapacity & 0x3fffffff) * 4);
     for (int k = 0; k < refCount; k++)
         writer->WritePointer(DAT_00e3277c, 2, refs[k]);
-    FUN_00a26e70(&sub, writer);
+    hkpAgentMachineUtil_calcNnStatisticsContactMgrsOnly(&sub, writer);
     writer->BeginObject(DAT_00e7d9e0);
     hkpAgentMachineUtil_calcNnStatistics(&sub, owner->unk6c, writer);
     writer->EndObject();
@@ -7962,10 +7980,10 @@ void Group98a::hkpSimulationIsland_calcContentStatistics(Writer98a* writer)
 }   // namespace f3m_0098aef0
 
 // @f3 0x0099d3c0
-// Proposed name (inferred, medium confidence): hkpKeyframedRigidMotion::getInertiaInvLocal
+// name: inferred, medium confidence: hkpKeyframedRigidMotion::getInertiaInvLocal
 namespace f3m_0099d3c0 {
 struct M99d3c0 { float m[12]; };
-void __stdcall FUN_0099d3c0(M99d3c0* p)
+void __stdcall hkpKeyframedRigidMotion_getInertiaInvLocal(M99d3c0* p)
 {
     __declspec(align(16)) float z = 0.0f;
     p->m[0] = z; p->m[1] = z; p->m[2] = z; p->m[3] = z;
@@ -8006,11 +8024,11 @@ public:
     unsigned int unkA0, unkA4, unkA8, unkAc, unkB0, unkB4, unkB8, unkBC;
     float diagX, diagY, diagZ;
 
-    void FUN_0099daa0(ThreeByThreeMatrix* out);
+    void hkpBoxMotion_getInertiaInvLocal(ThreeByThreeMatrix* out);
 };
 
 // pdb: hkpBoxMotion::getInertiaInvLocal | hkpBoxMotion.obj | tesv_win, objrun, medium
-void DiagonalMatrixOwner::FUN_0099daa0(ThreeByThreeMatrix* out)
+void DiagonalMatrixOwner::hkpBoxMotion_getInertiaInvLocal(ThreeByThreeMatrix* out)
 {
     DiagonalQuad saved;
 
@@ -8038,7 +8056,7 @@ void DiagonalMatrixOwner::FUN_0099daa0(ThreeByThreeMatrix* out)
 }   // namespace f3m_0099daa0
 
 // @f3 0x0099fea0
-// Proposed name (inferred, low confidence): hkpTriangleShape::convertVertexIdsToVerticesImpl
+// name: inferred, medium confidence (two separate readings agree): hkpTriangleShape::convertVertexIdsToVerticesImpl
 extern int DAT_01060f20[];
 extern float DAT_01060ef4[];
 namespace f3m_0099fea0 {
@@ -8053,10 +8071,10 @@ struct S0099fea0_Obj {
     int unk00, unk04, unk08, unk0c;
     int unk10, unk14, unk18, unk1c;
     S0099fea0_V4 rows[4];
-    void FUN_0099fea0(unsigned short* src, int count, S0099fea0_V4* dst);
+    void hkpTriangleShape_convertVertexIdsToVerticesImpl(unsigned short* src, int count, S0099fea0_V4* dst);
 };
 
-void S0099fea0_Obj::FUN_0099fea0(unsigned short* src, int count, S0099fea0_V4* dst)
+void S0099fea0_Obj::hkpTriangleShape_convertVertexIdsToVerticesImpl(unsigned short* src, int count, S0099fea0_V4* dst)
 {
     for (int i = count - 1; i >= 0; --i) {
         S0099fea0_V4* m = &rows[DAT_01060f20[*src]];
@@ -8087,7 +8105,7 @@ namespace f3m_009824b0 {
 
 __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long index) throw();
 
-struct S9824b0_Heap { void FUN_008f6d90(void* p, unsigned int size, int kind) throw(); };
+struct S9824b0_Heap { void hkThreadMemory_deallocateChunk(void* p, unsigned int size, int kind) throw(); };
 
 struct S9824b0_ListLock {
     int cs0, cs4, cs8, csc, cs10, cs14;
@@ -8130,7 +8148,7 @@ struct S9824b0_Array {
         if (!(capacity & 0x80000000)) {
             unsigned int n = capacity & 0x3fffffff;
             S9824b0_Heap* heap = (S9824b0_Heap*)FUN_00d9b080(DAT_010f3170);
-            heap->FUN_008f6d90(data, n * sizeof(S9824b0_Pair), 0x17);
+            heap->hkThreadMemory_deallocateChunk(data, n * sizeof(S9824b0_Pair), 0x17);
         }
     }
 };
@@ -8192,7 +8210,7 @@ FUN_009824b0::~FUN_009824b0() throw()
 }
 
 // @f3 0x0098a280
-// Proposed name (inferred, low confidence): hkpPhysicsSystem::copy
+// name: inferred, medium confidence (two separate readings agree): hkpPhysicsSystem::copy
 extern unsigned long DAT_010f3170;
 namespace f3m_0098a280 {
 extern "C" __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long);
@@ -8201,7 +8219,7 @@ namespace f3m_0098a280 {
 
 struct S0098a280_Mem {
     void* FUN_008f6d30(int bytes, int memClass);
-    void FUN_008f6d90(void* p, int bytes, int memClass);
+    void hkThreadMemory_deallocateChunk(void* p, int bytes, int memClass);
 };
 
 struct S0098a280_Array {
@@ -8221,7 +8239,7 @@ struct S0098a280_Array {
         if (cap < a.m_size) {
             if ((m_capacityAndFlags & 0x80000000) == 0) {
                 S0098a280_Mem* mem = static_cast<S0098a280_Mem*>(FUN_00d9b080(DAT_010f3170));
-                mem->FUN_008f6d90(m_data, cap * 4, 0x17);
+                mem->hkThreadMemory_deallocateChunk(m_data, cap * 4, 0x17);
             }
             S0098a280_Mem* mem = static_cast<S0098a280_Mem*>(FUN_00d9b080(DAT_010f3170));
             m_data = static_cast<int*>(mem->FUN_008f6d30(a.m_size * 4, 0x17));
@@ -8244,10 +8262,10 @@ struct S0098a280_Obj {
     int unk3c;
     unsigned char unk40;
 
-    void FUN_0098a280(const S0098a280_Obj& o);
+    void hkpPhysicsSystem_copy(const S0098a280_Obj& o);
 };
 
-void S0098a280_Obj::FUN_0098a280(const S0098a280_Obj& o)
+void S0098a280_Obj::hkpPhysicsSystem_copy(const S0098a280_Obj& o)
 {
     unk08 = o.unk08;
     unk2c = o.unk2c;
@@ -8345,7 +8363,7 @@ void __cdecl FUN_0098d5c0(S98d5c0_Context* context, const unsigned char** kindMa
 }   // namespace f3m_0098d5c0
 
 // @f3 0x00992dc0
-// Proposed name (inferred, low confidence): hkp3AxisSweep::shiftAllObjects
+// name: inferred, medium confidence (two separate readings agree): hkp3AxisSweep::shiftAllObjects
 namespace f3m_00992dc0 {
 namespace f3m_00992dc0 {
 
@@ -8360,11 +8378,11 @@ struct IntArray {
     int getCapacity() const { return capacityAndFlags & 0x3fffffff; }
     void pushBack(const int& x);
 };
-void __cdecl FUN_00901f10(IntArray* a, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(IntArray* a, int elemSize);
 inline void IntArray::pushBack(const int& x)
 {
     if (size == getCapacity())
-        FUN_00901f10(this, 4);
+        hkArrayUtil__reserveMore(this, 4);
     data[size] = x;
     size++;
 }
@@ -8380,10 +8398,10 @@ struct Quant {
     Entry16* entries;
     int unka4, unka8;
     Block blocks[3];
-    void FUN_00992dc0(const Vec4* in, Vec4* out, IntArray* list);
+    void hkp3AxisSweep_shiftAllObjects(const Vec4* in, Vec4* out, IntArray* list);
 };
 
-void Quant::FUN_00992dc0(const Vec4* in, Vec4* out, IntArray* list)
+void Quant::hkp3AxisSweep_shiftAllObjects(const Vec4* in, Vec4* out, IntArray* list)
 {
     Vec4 v = *in;
     int k[3];
@@ -8421,6 +8439,7 @@ void Quant::FUN_00992dc0(const Vec4* in, Vec4* out, IntArray* list)
 }   // namespace f3m_00992dc0
 
 // @f3 0x0099fd60
+// name: inferred, medium confidence (two separate readings agree): hkpTriangleShape::getSupportingVertexImpl
 namespace f3m_0099fd60 {
 struct __declspec(align(16)) Vec4_9fd60
 {
@@ -8433,13 +8452,13 @@ struct Motion_9fd60
     Vec4_9fd60 m_cols[4];
     float unk50, unk54, unk58, unk5c;
 
-    void FUN_0099fd60(const Vec4_9fd60& v, Vec4_9fd60& out);
+    void hkpTriangleShape_getSupportingVertexImpl(const Vec4_9fd60& v, Vec4_9fd60& out);
 };
 
 inline float Dot9a(const Vec4_9fd60& a, const Vec4_9fd60& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 inline void AddTo9a(Vec4_9fd60& o, const Vec4_9fd60& r) { o.x += r.x; o.y += r.y; o.z += r.z; o.w += r.w; }
 inline void AddTo9b(Vec4_9fd60& o, const Vec4_9fd60& r) { o.x = r.x + o.x; o.y = r.y + o.y; o.z = r.z + o.z; o.w = r.w + o.w; }
-void Motion_9fd60::FUN_0099fd60(const Vec4_9fd60& v, Vec4_9fd60& out)
+void Motion_9fd60::hkpTriangleShape_getSupportingVertexImpl(const Vec4_9fd60& v, Vec4_9fd60& out)
 {
     float vx = v.x;
     float vy = v.y;
@@ -8479,7 +8498,7 @@ void Motion_9fd60::FUN_0099fd60(const Vec4_9fd60& v, Vec4_9fd60& out)
 }   // namespace f3m_0099fd60
 
 // @f3 0x0099f850
-// Proposed name (inferred, medium confidence): hkpTriangleShape::getAabbImpl
+// name: inferred, medium confidence: hkpTriangleShape::getAabbImpl
 namespace f3m_0099f850 {
 // Matches only under /MT,/O2,/GS,/EHsc,/Gy (pack lists /Od).
 // Needed for the match (measured): helpers are __forceinline (plain inline leaves them as calls);
@@ -8500,9 +8519,9 @@ struct Shape {
  unsigned int unk00,unk04,unk08,unk0c;
  float radius; unsigned int unk14,unk18,unk1c;
  Vec4 a,b,c,offset;
- void FUN_0099f850(const Transform*,float,Bounds*);
+ void hkpTriangleShape_getAabbImpl(const Transform*,float,Bounds*);
 };
-void Shape::FUN_0099f850(const Transform* transform,float tolerance,Bounds* out) {
+void Shape::hkpTriangleShape_getAabbImpl(const Transform* transform,float tolerance,Bounds* out) {
  Vec4 tol4; tol4.setAll(radius+tolerance);
  Vec4 first,second,third;
  first.hkVector4_setTransformedPos(transform,&a);
@@ -8522,13 +8541,13 @@ void Shape::FUN_0099f850(const Transform* transform,float tolerance,Bounds* out)
 }   // namespace f3m_0099f850
 
 // @f3 0x00984aa0
-// Proposed name (inferred, medium confidence): hkThread::startThread
+// name: inferred, medium confidence: hkThread::startThread
 namespace f3m_00984aa0 {
 typedef unsigned long (__stdcall *ThreadEntry984)(void*);
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void*,unsigned long,ThreadEntry984,void*,unsigned long,unsigned long*);
 namespace Thread984aa0 {
-struct Thread {void* handle;int unk04;unsigned long id;int FUN_00984aa0(ThreadEntry984,void*);};
-int Thread::FUN_00984aa0(ThreadEntry984 entry,void* argument) {
+struct Thread {void* handle;int unk04;unsigned long id;int hkThread_startThread(ThreadEntry984,void*);};
+int Thread::hkThread_startThread(ThreadEntry984 entry,void* argument) {
  handle=CreateThread(0,0,entry,argument,0,&id);
  return handle==0;
 }
@@ -8580,7 +8599,7 @@ static inline void memCpy4(void* dst, const void* src, int numWords)
     }
 }
 // pdb: hkpSimpleContactConstraintAtomUtil::removeAtAndCopy | hkpSimpleConstraintContactMgr.obj | tesv_win, call_seq, medium
-void FUN_00987b00(hkpSimpleContactConstraintAtom* atom, int index)
+void hkpSimpleContactConstraintAtomUtil_removeAtAndCopy(hkpSimpleContactConstraintAtom* atom, int index)
 {
     int numContactPoints = atom->m_numContactPoints - 1;
     atom->m_numContactPoints = (unsigned short)numContactPoints;
@@ -8774,8 +8793,8 @@ struct Table {
 
   void FUN_00922c50(int n) throw();
   void FUN_00922cf0() throw();
-  void FUN_00922710(int key, int val) throw();
-  int FUN_00922790(Node* key) throw();
+  void hkMapBase_insert(int key, int val) throw();
+  int hkMapBase_findKey(Node* key) throw();
 
   Table(int n) throw() {
     FUN_00922c50(n);
@@ -8809,12 +8828,12 @@ void Self::hkpContinuousSimulation_removeToiEventsOfEntities(int* ids, int n) th
   if (m_34 != 0) {
     Table t(n);
     for (int i = 0; i < n; ++i) {
-      t.FUN_00922710(ids[i], 0);
+      t.hkMapBase_insert(ids[i], 0);
     }
     for (int k = 0; k < m_34; ++k) {
       Entry& e = m_30[k];
-      int lo = t.FUN_00922790(e.first04);
-      int hi = t.FUN_00922790(e.second08);
+      int lo = t.hkMapBase_findKey(e.first04);
+      int hi = t.hkMapBase_findKey(e.second08);
       if (lo > t.unk08 && hi > t.unk08) {
         continue;
       }
@@ -8948,14 +8967,14 @@ struct Sim98d9e0 {
     float unk14;
     int unk18, unk1c;
     float unk20;
-    void* FUN_0098c5b0();
-    void* FUN_0098d9e0();
+    void* hkpContinuousSimulation_advanceTimeInternal();
+    void* hkpContinuousSimulation_advanceTime();
 };
 
 // pdb: hkpContinuousSimulation::advanceTime | hkpContinuousSimulation.obj | fnv360_0822_retail, vtable, medium
-void* Sim98d9e0::FUN_0098d9e0()
+void* Sim98d9e0::hkpContinuousSimulation_advanceTime()
 {
-    void* result = FUN_0098c5b0();
+    void* result = hkpContinuousSimulation_advanceTimeInternal();
     if (unk14 >= unk20 && world->postSimCallbacks) {
         Buf98d9e0* (__stdcall* getter)(unsigned long) = DAT_00d9b080;
         Buf98d9e0* b = getter(DAT_0116913c);
@@ -8984,6 +9003,7 @@ void* Sim98d9e0::FUN_0098d9e0()
 }   // namespace f3m_0098d9e0
 
 // @f3 0x00986db0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00986db0 {
 namespace c3_00986db0 {
 
@@ -9140,7 +9160,7 @@ struct Info
 
 void __cdecl hkpWorldCallbackUtil_fireContactPointCallback(void* context, Info* info);
 void __cdecl hkpEntityCallbackUtil_fireContactPointCallbackInternal(Manager* manager, Info* info);
-void __cdecl FUN_0098cb20(void* context, Source* source, float value, void* extra);
+void __cdecl hkLs_doSimpleCollisionResponse(void* context, Source* source, float value, void* extra);
 
 __forceinline bool HasCallbacks(Manager* manager)
 {
@@ -9157,11 +9177,11 @@ struct Listener
     int unk00, unk04, unk08, unk0c, unk10;
     int list14;
 
-    void FUN_00986db0(Source* source, float value, void* extra);
+    void hkpSimpleConstraintContactMgr_fireCallbacksForEarliestToi(Source* source, float value, void* extra);
 };
 
 // pdb: hkpSimpleConstraintContactMgr::fireCallbacksForEarliestToi | hkpSimpleConstraintContactMgr.obj | tesv_win, caller_sim, low
-void Listener::FUN_00986db0(Source* source, float value, void* extra)
+void Listener::hkpSimpleConstraintContactMgr_fireCallbacksForEarliestToi(Source* source, float value, void* extra)
 {
     Info info;
     info.parameter = value;
@@ -9182,7 +9202,7 @@ void Listener::FUN_00986db0(Source* source, float value, void* extra)
     Manager* firstBody=source->first;
     Manager* secondBody=source->second;
     if ((firstBody->motionType != 7 && firstBody->motionType != 6) ||
-        (secondBody->motionType != 7 && secondBody->motionType != 6))    FUN_0098cb20(context, source, info.parameter, extra);
+        (secondBody->motionType != 7 && secondBody->motionType != 6))    hkLs_doSimpleCollisionResponse(context, source, info.parameter, extra);
 }
 
 }
@@ -9198,7 +9218,7 @@ namespace f3m_00997010 {
 namespace f3m_00997010 {
 struct Heap {
     void FUN_008f6f90(void* item) throw();
-    void FUN_008f6d90(void* memory, unsigned int bytes, int tag) throw();
+    void hkThreadMemory_deallocateChunk(void* memory, unsigned int bytes, int tag) throw();
 };
 extern __declspec(dllimport) Heap* __stdcall FUN_00d9b080(unsigned int index);
 
@@ -9211,7 +9231,7 @@ template <class T> struct hkArray {
         if (((unsigned int)capacityAndFlags & 0x80000000u) == 0) {
             unsigned int capacity = (unsigned int)capacityAndFlags & 0x3fffffff;
             Heap* heap = FUN_00d9b080(DAT_010f3170);
-            heap->FUN_008f6d90(data, capacity * sizeof(T), 0x17);
+            heap->hkThreadMemory_deallocateChunk(data, capacity * sizeof(T), 0x17);
         }
     }
 };
@@ -9267,11 +9287,11 @@ struct Sweep {
     Vec4 scale;
     unsigned int unk70, unk74, unk78, unk7c, unk80, unk84, unk88, unk8c, unk90, unk94, unk98, unk9c, unka0, unka4, unka8;
     Axis axes[3];
-    void FUN_00991820(const Node& node,Aabb& out);
+    void hkp3AxisSweep_getAabbFromNode(const Node& node,Aabb& out);
 };
 // pdb: hkp3AxisSweep::getAabbFromNode | hkp3AxisSweep.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: node, aabb
-void Sweep::FUN_00991820(const Node& node,Aabb& out) {
+void Sweep::hkp3AxisSweep_getAabbFromNode(const Node& node,Aabb& out) {
     float i0=1.0f/scale.x;
     float i1=1.0f/scale.y;
     float i2=1.0f/scale.z;
@@ -9397,13 +9417,13 @@ struct CollectorState
     MatrixData matrix;
     float* scalar;
 
-    void __thiscall FUN_0098ab20(Callback* callback, Obj* obj, Vertex* point,
+    void __thiscall hkpWorldLinearCaster_linearCast(Callback* callback, Obj* obj, Vertex* point,
         void* root, MatrixData* input, float* value, void* unused,
         void* callbackArg1, void* callbackArg2);
 };
 
 // pdb: hkpWorldLinearCaster::linearCast | hkpWorldLinearCaster.obj | tesv_win, call_seq, medium
-void CollectorState::FUN_0098ab20(Callback* callback, Obj* obj, Vertex* point,
+void CollectorState::hkpWorldLinearCaster_linearCast(Callback* callback, Obj* obj, Vertex* point,
     void* root, MatrixData* input, float* value, void* unused,
     void* callbackArg1, void* callbackArg2)
 {
@@ -9645,11 +9665,11 @@ struct Query {
     void* user;
     int unk10[9];
     void* linked10;
-    void FUN_009844e0(World* world, const Input* in, Linked* linked, void* user, void* e);
+    void hkpSimpleWorldRayCaster_castRay_2(World* world, const Input* in, Linked* linked, void* user, void* e);
 };
 // pdb: hkpSimpleWorldRayCaster::castRay | hkpSimpleWorldRayCaster.obj | fnv360_0822_retail, ustr, high
 // pdb params: broadphase, input, filter, cache, output
-void Query::FUN_009844e0(World* world, const Input* in, Linked* linked, void* user, void* e)
+void Query::hkpSimpleWorldRayCaster_castRay_2(World* world, const Input* in, Linked* linked, void* user, void* e)
 {
     TimerMark(str_00e7d4cc);
     input = in;
@@ -9674,15 +9694,15 @@ void Query::FUN_009844e0(World* world, const Input* in, Linked* linked, void* us
 // @f3 0x0099db60
 namespace f3m_0099db60 {
 __declspec(align(16)) struct Vdb60 { float x,y,z,w; void setMul4(float s,const Vdb60&a){x=s*a.x;y=s*a.y;z=s*a.z;w=s*a.w;} };
-struct Mdb60 { Vdb60 c0,c1,c2; void FUN_0096cf70(const Mdb60&,const Mdb60&); };
+struct Mdb60 { Vdb60 c0,c1,c2; void hkMatrix3_setMulInverse(const Mdb60&,const Mdb60&); };
 struct Cdb60 { float unk00,unk04,unk08,unk0c; Mdb60 m10; float unk40,unk44,unk48,unk4c,unk50,unk54,unk58,unk5c,unk60,unk64,unk68,unk6c,unk70,unk74,unk78,unk7c,unk80,unk84,unk88,unk8c,unk90,unk94,unk98,unk9c,unka0,unka4,unka8,unkac,unkb0,unkb4,unkb8,unkbc; float m_c0,m_c4,m_c8; void hkpBoxMotion_getInertiaInvWorld(Mdb60& out); };
 __declspec(align(16)) struct Sdb60 { float pad,x,y,z; float& operator()(int i){ return (&x)[i]; } };
 // pdb: hkpBoxMotion::getInertiaInvWorld | hkpBoxMotion.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc + skyrim(caller_sim), high
-void Cdb60::hkpBoxMotion_getInertiaInvWorld(Mdb60& out){ Sdb60 v; v(0)=m_c0;v(1)=m_c4;v(2)=m_c8; Mdb60 t; t.c0.setMul4(v(0),m10.c0);t.c1.setMul4(v(1),m10.c1);t.c2.setMul4(v(2),m10.c2); out.FUN_0096cf70(t,m10); }
+void Cdb60::hkpBoxMotion_getInertiaInvWorld(Mdb60& out){ Sdb60 v; v(0)=m_c0;v(1)=m_c4;v(2)=m_c8; Mdb60 t; t.c0.setMul4(v(0),m10.c0);t.c1.setMul4(v(1),m10.c1);t.c2.setMul4(v(2),m10.c2); out.hkMatrix3_setMulInverse(t,m10); }
 }   // namespace f3m_0099db60
 
 // @f3 0x00991450
-// Proposed name (inferred, medium confidence): hkp3AxisSweep::updateAabb
+// name: inferred, medium confidence: hkp3AxisSweep::updateAabb
 namespace f3m_00991450 {
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -9759,9 +9779,9 @@ struct Sweep : SweepBase {
     hkVector4 m_offsetLow;
     hkVector4 m_offsetHigh;
     hkVector4 m_scale;
-    void FUN_00991450(int first, const hkAabb& aabb, int third);
+    void hkp3AxisSweep_updateAabb(int first, const hkAabb& aabb, int third);
 };
-void Sweep::FUN_00991450(int first, const hkAabb& aabb, int third)
+void Sweep::hkp3AxisSweep_updateAabb(int first, const hkAabb& aabb, int third)
 {
     hkAabbUint32 aabbInt;
     ConvertAabbToUint32(aabb, m_offsetLow, m_offsetHigh, m_scale, aabbInt);
@@ -9770,7 +9790,7 @@ void Sweep::FUN_00991450(int first, const hkAabb& aabb, int third)
 }
 
 // @f3 0x0099ebd0
-// Proposed name (inferred, medium confidence): hkpSimpleShapePhantom::setPositionAndLinearCast
+// name: inferred, medium confidence: hkpSimpleShapePhantom::setPositionAndLinearCast
 #include <math.h>
 namespace f3m_0099ebd0 {
 
@@ -9920,12 +9940,12 @@ public:
     int unke0[0x1c];
     hkpCollidable** m_overlapping;
     int m_overlappingSize;
-    void FUN_00989c00(const hkAabb& aabb);
-    void FUN_0099ebd0(const hkVector4& position, const hkpLinearCastInput& input,
+    void hkpPhantom_updateBroadPhase_2(const hkAabb& aabb);
+    void setPositionAndLinearCast(const hkVector4& position, const hkpLinearCastInput& input,
         hkpCdPointCollector& castCollector, hkpCdPointCollector* startCollector);
 };
 
-void hkpSimpleShapePhantom::FUN_0099ebd0(const hkVector4& position, const hkpLinearCastInput& input,
+void hkpSimpleShapePhantom::setPositionAndLinearCast(const hkVector4& position, const hkpLinearCastInput& input,
     hkpCdPointCollector& castCollector, hkpCdPointCollector* startCollector)
 {
     m_transform.m_translation = position;
@@ -9945,7 +9965,7 @@ void hkpSimpleShapePhantom::FUN_0099ebd0(const hkVector4& position, const hkpLin
         aabb.m_min.add4(pathMin);
         aabb.m_max.add4(pathMax);
     }
-    FUN_00989c00(aabb);
+    hkpPhantom_updateBroadPhase_2(aabb);
 
     hkpLinearCastCollisionInput lcInput;
     lcInput.set(*m_world->m_collisionInput);
@@ -10020,13 +10040,13 @@ struct StackMem {
 };
 
 struct Heap {
-    void FUN_008f6d90(void* p, unsigned int size, int tag);
+    void hkThreadMemory_deallocateChunk(void* p, unsigned int size, int tag);
 };
 
 __declspec(dllimport) StackMem* __stdcall FUN_00d9b080(unsigned long index) throw();
 
 void __cdecl FUN_00923500(void* dst, int value, int count);
-void __cdecl FUN_00901f10(void* array, int elementSize);
+void __cdecl hkArrayUtil__reserveMore(void* array, int elementSize);
 
 static __forceinline void* StackAlloc(int bytes)
 {
@@ -10065,13 +10085,13 @@ template <class T> struct Array {
         if ((m_capacityAndFlags & 0x80000000) == 0) {
             int n = m_capacityAndFlags & 0x3fffffff;
             Heap* h = (Heap*)FUN_00d9b080(DAT_010f3170);
-            h->FUN_008f6d90(m_data, n * sizeof(T), 0x17);
+            h->hkThreadMemory_deallocateChunk(m_data, n * sizeof(T), 0x17);
         }
     }
     __forceinline void pushBack(const T& v)
     {
         if (m_size == (m_capacityAndFlags & 0x3fffffff))
-            FUN_00901f10(this, sizeof(T));
+            hkArrayUtil__reserveMore(this, sizeof(T));
         m_data[m_size] = v;
         m_size++;
     }
@@ -10162,12 +10182,12 @@ struct Collector {
     Flags170* unk170;
 
     void collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(Entity** entities, int num, void* arg);
-    void FUN_00982c80(Entity** entities, int num, void* arg);
+    void hkpMultiThreadedSimulation_collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(Entity** entities, int num, void* arg);
 };
 
 // pdb: hkpMultiThreadedSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly | hkpMultithreadedSimulation.obj | fnv360_0822_retail, vtable, medium
 // pdb params: entities, numEntities, input, entitiesNeedingPsiCollisionDetection
-void Collector::FUN_00982c80(Entity** entities, int num, void* arg)
+void Collector::hkpMultiThreadedSimulation_collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(Entity** entities, int num, void* arg)
 {
     if (unk0c->enabled && unk170->enabled) {
     World* world = entities[0]->world;
@@ -10340,7 +10360,7 @@ struct World {     int unk00, unk04, unk08, unk0c, unk10, unk14;
     int unk18, unk1c, unk20, unk24, unk28, unk2c;
     int unk30, unk34, unk38, unk3c, unk40, unk44;
     int unk48, unk4c, unk50, unk54; Dispatcher* unk58; };
-struct Timer { void FUN_00a25c00(int); };
+struct Timer { void hkpBroadPhase_Destructor(int); };
 struct Inner {     int unk00, unk04, unk08, unk0c, unk10, unk14;
     int unk18, unk1c, unk20, unk24, unk28, unk2c;
     int unk30, unk34, unk38, unk3c, unk40, unk44;
@@ -10349,17 +10369,17 @@ struct ListenerA { void* table; void* owner; ListenerA() : table(&DAT_00e7d3f4),
 struct ListenerB { void* table; void* owner; ListenerB() : table(&DAT_00e7d404), owner(0) {} };
 struct ListenerC { void* table; void* owner; ListenerC() : table(&DAT_00e7d414), owner(0) {} };
 void FUN_00a25250();
-void FUN_00a256c0();
+void hkpJobQueueUtils_finishIntegrateJob();
 }
-struct FUN_0098d900 {
+struct hkpContinuousSimulation_Constructor {
     void* table;
     int unk04, unk08;
     f3m_00982160::Inner* unk0c;
         int unk10, unk14, unk18, unk1c, unk20, unk24;
     int unk28, unk2c, unk30, unk34, unk38, unk3c;
     int unk40, unk44, unk48, unk4c;
-    __forceinline FUN_0098d900(f3m_00982160::World* world) {
-        reinterpret_cast<Owner517*>(this)->FUN_0098d900(
+    __forceinline hkpContinuousSimulation_Constructor(f3m_00982160::World* world) {
+        reinterpret_cast<Owner517*>(this)->hkpContinuousSimulation_Constructor(
             reinterpret_cast<Source517*>(world));
     }
 };
@@ -10379,9 +10399,9 @@ struct FUN_00a21550 {
     int unkac, unkb0, unkb4, unkb8, unkbc;
     FUN_00a21550(void* a, void* b, void* c);
 };
-struct SimulationBase : FUN_0098d900 {
+struct SimulationBase : hkpContinuousSimulation_Constructor {
     __forceinline SimulationBase(f3m_00982160::World* world)
-        : FUN_0098d900(world) { table = &f3m_00982160::DAT_00e7d424; }
+        : hkpContinuousSimulation_Constructor(world) { table = &f3m_00982160::DAT_00e7d424; }
 };
 struct Flag1296 { char value; Flag1296() {} Flag1296(bool v):value(v) {} Flag1296& operator=(bool v) { value=v; return *this; } operator bool() const { return value!=0; } };
 struct FUN_00982160 : SimulationBase {
@@ -10429,7 +10449,7 @@ FUN_00982160::FUN_00982160(f3m_00982160::World* world)
 {
     mec = 0;
     m68 = false;
-    unk0c->unk54->FUN_00a25c00(10000);
+    unk0c->unk54->hkpBroadPhase_Destructor(10000);
     m58.owner = &m380;
     m50.owner = this;
     world->unk58->f24 = &m50;
@@ -10444,7 +10464,7 @@ FUN_00982160::FUN_00982160(f3m_00982160::World* world)
     world->unk58->f6c = &m60;
     m140.world = world;
     m140.cb0 = (void*)&f3m_00982160::FUN_00a25250;
-    m140.cb1 = (void*)&f3m_00982160::FUN_00a256c0;
+    m140.cb1 = (void*)&f3m_00982160::hkpJobQueueUtils_finishIntegrateJob;
 }
 
 // @f3 0x0098cf90
@@ -10604,9 +10624,9 @@ template <class T> struct FixedArray
 
 struct ProcessInput;
 
-void __cdecl FUN_00901f10(void* array, int elementSize);
+void __cdecl hkArrayUtil__reserveMore(void* array, int elementSize);
 int __cdecl FUN_00a27c00(void* solverInfo, void* schema, char* accumulators, int maxVelocities, float* velocities);
-int __cdecl FUN_0098ce40(float deltaTime, SchemaInfo* info, float* velocities, int numVelocities, ProcessInput& input);
+int __cdecl hkLs_areVelocitiesOk_3(float deltaTime, SchemaInfo* info, float* velocities, int numVelocities, ProcessInput& input);
 
 template <class T> __forceinline void swap(T& a, T& b)
 {
@@ -10618,7 +10638,7 @@ template <class T> __forceinline void swap(T& a, T& b)
 __forceinline void pushBack(Array<Entity*>& a, Entity* e)
 {
     if (a.m_size == (a.m_capacityAndFlags & 0x3fffffff))
-        FUN_00901f10(&a, 4);
+        hkArrayUtil__reserveMore(&a, 4);
     a.m_data[a.m_size] = e;
     a.m_size++;
 }
@@ -10667,7 +10687,7 @@ void __cdecl FUN_0098cf90(f3m_0098cf90::SolverResources& solverResources, f3m_00
             continue;
         }
         int numVelocities = FUN_00a27c00(solverResources.solverInfo, info.schema, solverResources.accumulators, 256, velocities);
-        if (FUN_0098ce40(solverResources.stepInfo->deltaTime, &info, velocities, numVelocities, processInput) != -1)
+        if (hkLs_areVelocitiesOk_3(solverResources.stepInfo->deltaTime, &info, velocities, numVelocities, processInput) != -1)
         {
             entityState[entity->storageIndex] |= 4;
             pushBack(toBeActivated, entity);
@@ -10689,7 +10709,7 @@ void __cdecl FUN_0098cf90(f3m_0098cf90::SolverResources& solverResources, f3m_00
 }   // namespace f3m_0098cf90
 
 // @f3 0x009874f0
-// Proposed name (inferred, medium confidence): hkpSimpleConstraintContactMgr::processContactImpl
+// name: inferred, medium confidence: hkpSimpleConstraintContactMgr::processContactImpl
 namespace f3m_009874f0 {
 namespace n_009874f0 {
 struct hkVector4 { float x, y, z, w; void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; } };
@@ -10734,12 +10754,12 @@ struct Mgr {
     hkpContactPointProperties* getContactPointProperties(int id) { return id == 0xff ? 0 : m_atom->getContactPointPropertiesStream((short)id); }
     hkContactPoint& getPoint(int id) { int index = m_values[id]; return m_atom->getContactPoints()[index]; }
     } data;
-    void FUN_009874f0(const hkpCollidable& a, const hkpCollidable& b, const void* input, hkpProcessCollisionData* collisionData);
+    void hkpSimpleConstraintContactMgr_processContactImpl(const hkpCollidable& a, const hkpCollidable& b, const void* input, hkpProcessCollisionData* collisionData);
 };
 }
 
 
-void n_009874f0::Mgr::FUN_009874f0(const hkpCollidable& a, const hkpCollidable& b, const void* input, hkpProcessCollisionData* collisionData)
+void n_009874f0::Mgr::hkpSimpleConstraintContactMgr_processContactImpl(const hkpCollidable& a, const hkpCollidable& b, const void* input, hkpProcessCollisionData* collisionData)
 {
     int skip = m_skipNextNprocessCallbacks;
     if (skip-- == 0)
@@ -10766,9 +10786,9 @@ void n_009874f0::Mgr::FUN_009874f0(const hkpCollidable& a, const hkpCollidable& 
 }   // namespace f3m_009874f0
 
 // @f3 0x009817a0
-// Proposed name (inferred, low confidence): hkpMultiThreadedSimulation::processNextJob
+// name: inferred, medium confidence (two separate readings agree): hkpMultiThreadedSimulation::processNextJob
 namespace f3m_009817a0 {
-// FUN_009817a0 - job dispatch loop (twin: FNV DispatchNodeByKind 0x00d01e50)
+// hkpMultiThreadedSimulation_processNextJob - job dispatch loop (twin: FNV DispatchNodeByKind 0x00d01e50)
 extern unsigned int DAT_010f3170;
 namespace f3m_009817a0_ns {
 __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long) throw();
@@ -10823,8 +10843,8 @@ struct TempStack {
     int unk84;
     Node* unk88;
     int unk8c;
-    void* FUN_008f6800(int a, int b);
-    void FUN_008f6890(int a, void* p, int b);
+    void* hkThreadMemory_onRowEmpty(int a, int b);
+    void hkThreadMemory_onRowFull(int a, void* p, int b);
     __forceinline void* pop()
     {
         Node* p = unk88;
@@ -10833,7 +10853,7 @@ struct TempStack {
             unk88 = p->unk00;
             return p;
         }
-        return FUN_008f6800(0xa, 4);
+        return hkThreadMemory_onRowEmpty(0xa, 4);
     }
 };
 
@@ -10844,19 +10864,19 @@ struct JobQueue {
 };
 
 int __cdecl integrateJob(void*, void*, Record*);
-int __cdecl FUN_00a23da0(void*, void*, Record*);
-int __cdecl FUN_00a23c30(void*, void*, Record*);
+int __cdecl hkCpuBuildAccumulatorsJob(void*, void*, Record*);
+int __cdecl hkpSingleThreadedJobsOnIsland_cpuFireJacobianSetupCallbackJob(void*, void*, Record*);
 int __cdecl hkCpuBuildJacobiansJob(void*, void*, Record*);
-int __cdecl FUN_00a23820(void*, void*, Record*);
-int __cdecl FUN_00a234f0(void*, void*, Record*);
+int __cdecl hkCpuSolveConstraintsJob(void*, void*, Record*);
+int __cdecl hkCpuSolveApplyGravityJob(void*, void*, Record*);
 int __cdecl hkCpuSolveConstraintBatchJob(void*, void*, Record*);
-int __cdecl FUN_00a236b0(void*, void*, Record*);
+int __cdecl hkCpuSolveIntegrateVelocitiesJob(void*, void*, Record*);
 int __cdecl hkCpuSolveExportResultsJob(void*, void*, Record*);
-int __cdecl FUN_00a23410(void*, void*, Record*);
+int __cdecl hkCpuIntegrateMotionJob(void*, void*, Record*);
 int __cdecl hkCpuSplitSimulationIslandJob(void*, void*, Record*);
 int __cdecl hkpSingleThreadedJobsOnIsland_cpuBroadPhaseJob(void*, void*, Record*);
-int __cdecl FUN_00a22660(void*, void*, Record*);
-int __cdecl FUN_00a22490(void*, void*, Record*);
+int __cdecl hkCpuAgentSectorJob(void*, void*, Record*);
+int __cdecl hkCpuPostCollideJob(void*, void*, Record*);
 
 struct Ctx {
     int unk00;
@@ -10865,10 +10885,10 @@ struct Ctx {
     int unk0c;
     int unk10[0x4c];
     JobQueue unk140;
-    void FUN_009817a0(void* arg);
+    void hkpMultiThreadedSimulation_processNextJob(void* arg);
 };
 
-void Ctx::FUN_009817a0(void* arg)
+void Ctx::hkpMultiThreadedSimulation_processNextJob(void* arg)
 {
     Record rec;
     if (unk140.FUN_00a22250(arg, &rec, 0))
@@ -10881,21 +10901,21 @@ void Ctx::FUN_009817a0(void* arg)
     while (!status) {
         switch (rec.kind) {
         case 0: status = integrateJob(node, &unk140, &rec); break;
-        case 1: status = FUN_00a23da0(node, &unk140, &rec); break;
-        case 3: status = FUN_00a23c30(node, &unk140, &rec); break;
+        case 1: status = hkCpuBuildAccumulatorsJob(node, &unk140, &rec); break;
+        case 3: status = hkpSingleThreadedJobsOnIsland_cpuFireJacobianSetupCallbackJob(node, &unk140, &rec); break;
         case 4: status = hkCpuBuildJacobiansJob(node, &unk140, &rec); break;
-        case 6: status = FUN_00a23820(node, &unk140, &rec); break;
-        case 7: status = FUN_00a234f0(node, &unk140, &rec); break;
+        case 6: status = hkCpuSolveConstraintsJob(node, &unk140, &rec); break;
+        case 7: status = hkCpuSolveApplyGravityJob(node, &unk140, &rec); break;
         case 8: status = hkCpuSolveConstraintBatchJob(node, &unk140, &rec); break;
-        case 9: status = FUN_00a236b0(node, &unk140, &rec); break;
+        case 9: status = hkCpuSolveIntegrateVelocitiesJob(node, &unk140, &rec); break;
         case 10: status = hkCpuSolveExportResultsJob(node, &unk140, &rec); break;
-        case 11: status = FUN_00a23410(node, &unk140, &rec); break;
+        case 11: status = hkCpuIntegrateMotionJob(node, &unk140, &rec); break;
         case 5: status = hkCpuSplitSimulationIslandJob(node, &unk140, &rec); break;
         case 12: status = hkpSingleThreadedJobsOnIsland_cpuBroadPhaseJob(node, &unk140, &rec); break;
         case 13:
-        case 15: status = FUN_00a22660(node, &unk140, &rec); break;
+        case 15: status = hkCpuAgentSectorJob(node, &unk140, &rec); break;
         case 14:
-            if (FUN_00a22490(node, &unk140, &rec))
+            if (hkCpuPostCollideJob(node, &unk140, &rec))
                 goto done;
             break;
         }
@@ -10905,7 +10925,7 @@ done:
     if (node) {
         TempStack* t2 = (TempStack*)FUN_00d9b080(DAT_010f3170);
         if (*(const volatile int*)&t2->unk8c >= t2->unk34) {
-            t2->FUN_008f6890(0xa, node, 4);
+            t2->hkThreadMemory_onRowFull(0xa, node, 4);
         } else {
             Node* head = t2->unk88;
             t2->unk8c += 1;
@@ -11073,7 +11093,7 @@ void caller() { FUN_00998e30((Entry*)callEntry,callOffset,*callInput,callCounter
 }   // namespace f3m_00998e30
 
 // @f3 0x00997830
-// Proposed name (inferred, medium confidence): hkp3AxisSweep::removeObjectBatch
+// name: inferred, medium confidence: hkp3AxisSweep::removeObjectBatch
 namespace f3m_00997830 {
 // 0x00997830: removes a batch of objects from the sweep-and-prune broad phase (hkp3AxisSweep::removeObjectBatch in
 // Havok terms). The pairs the objects were part of are collected first; then their nodes are marked, the node array
@@ -11090,7 +11110,7 @@ typedef unsigned int hkUint32;
 
 extern unsigned long DAT_010f3170;      // TLS slot of the per-thread memory manager
 
-void __cdecl FUN_00901e90(void* array, int numElem, int sizeElem);     // hkArrayUtil::_reserve
+void __cdecl hkArrayUtil__reserve(void* array, int numElem, int sizeElem);     // hkArrayUtil::_reserve
 
 // per-thread memory manager with a stack for short-lived buffers
 class hkThreadMemory
@@ -11203,7 +11223,7 @@ struct hkArray
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00901e90(this, newSize, sizeof(T));
+            hkArrayUtil__reserve(this, newSize, sizeof(T));
         }
     }
     __forceinline void setSize(int n)
@@ -11265,8 +11285,8 @@ struct hkpBpAxis
 class hkp3AxisSweep
 {
 public:
-    void FUN_00996690(const hkUint32* bitField, hkArray<hkpBroadPhaseHandlePair>& pairsOut, hkBool addMode);
-    void FUN_00997830(const hkArray<hkpBroadPhaseHandle*>& removeObjectList, hkArray<hkpBroadPhaseHandlePair>& delPairsOut);
+    void queryBatchAabbSub(const hkUint32* bitField, hkArray<hkpBroadPhaseHandlePair>& pairsOut, hkBool addMode);
+    void hkp3AxisSweep_removeObjectBatch(const hkArray<hkpBroadPhaseHandle*>& removeObjectList, hkArray<hkpBroadPhaseHandlePair>& delPairsOut);
 
     __forceinline hkpBpMarker& getMarker(const hkpBpNode& node)
     {
@@ -11320,7 +11340,7 @@ public:
     hkpBpMarker* m_markers;
 };
 
-void hkp3AxisSweep::FUN_00997830(const hkArray<hkpBroadPhaseHandle*>& removeObjectList, hkArray<hkpBroadPhaseHandlePair>& delPairsOut)
+void hkp3AxisSweep::hkp3AxisSweep_removeObjectBatch(const hkArray<hkpBroadPhaseHandle*>& removeObjectList, hkArray<hkpBroadPhaseHandlePair>& delPairsOut)
 {
     const int numObjects = removeObjectList.getSize();
     int numNodes = m_nodes.getSize();
@@ -11339,7 +11359,7 @@ void hkp3AxisSweep::FUN_00997830(const hkArray<hkpBroadPhaseHandle*>& removeObje
             bitField[pos] ^= mask;
         }
 
-        FUN_00996690(bitField, delPairsOut, false);
+        queryBatchAabbSub(bitField, delPairsOut, false);
 
         hkDeallocateStack(bitField);
     }
@@ -11476,11 +11496,11 @@ void CallTriangleNormal() {
 }   // namespace f3m_0099f710
 
 // @f3 0x00992f80
-// Proposed name (inferred, medium confidence): hkp3AxisSweep::updateAabbs
-// FUN_00992f80: Havok 3-axis sweep broad phase, batch AABB update. Per object the float AABB is quantised to
+// name: inferred, medium confidence: hkp3AxisSweep::updateAabbs
+// hkp3AxisSweep_updateAabbs: Havok 3-axis sweep broad phase, batch AABB update. Per object the float AABB is quantised to
 // 16-bit end-point values (offset, scale, clip against DAT_01060dd0 and zero, magic add DAT_01060db0, bits >> 7),
 // then the node's six end points are moved through the three sorted axes: x through the marker-aware
-// same-file __fastcall callees FUN_00991a40/FUN_00991ad0, y and z through FUN_009919a0/FUN_009919f0.
+// same-file __fastcall callees hkp3AxisSweep_beginOverlapCheckMarker/hkp3AxisSweep_endOverlapCheckMarker, y and z through FUN_009919a0/hkp3AxisSweep_endOverlap.
 // Optimised code although the pack lists /Od: matched under /MT /O2 /GS /EHsc /Gy (same listing with /GS-).
 // Spellings found by measurement that decide x87 operand order or register choice with identical instructions
 // (a guess at the original source): the parentheses on the min-half adds and multiplies and on the last max-half
@@ -11538,10 +11558,10 @@ template <> __forceinline unsigned short Node::disjointOr<2>(const Node& other) 
 struct Obj { unsigned idx; };
 struct Sink { int unk00; };
 
-void __fastcall FUN_00991a40(Sink* s, Node* n, unsigned idx, Node* o, int a);
-void __fastcall FUN_00991ad0(Sink* s, Node* n, unsigned idx, Node* o, int a);
+void __fastcall hkp3AxisSweep_beginOverlapCheckMarker(Sink* s, Node* n, unsigned idx, Node* o, int a);
+void __fastcall hkp3AxisSweep_endOverlapCheckMarker(Sink* s, Node* n, unsigned idx, Node* o, int a);
 void __fastcall FUN_009919a0(Node* n, Node* o, int a);
-void __fastcall FUN_009919f0(Node* n, Node* o, int a);
+void __fastcall hkp3AxisSweep_endOverlap(Node* n, Node* o, int a);
 
 struct FUN_00992f80_cls {
     int unk00;
@@ -11653,7 +11673,7 @@ struct FUN_00992f80_cls {
                 if (!(p & 1)) {
                     unsigned short d = n->disjointOr<AX>(*o);
                     o->getMin<AX>()++;
-                    if (!(d & 0x8000)) FUN_009919f0(n, o, a18);
+                    if (!(d & 0x8000)) hkp3AxisSweep_endOverlap(n, o, a18);
                 } else {
                     o->getMax<AX>()++;
                 }
@@ -11676,7 +11696,7 @@ struct FUN_00992f80_cls {
                 if (p & 1) {
                     unsigned short d = n->disjointOr<AX>(*o);
                     o->getMax<AX>()--;
-                    if (!(d & 0x8000)) FUN_009919f0(n, o, a18);
+                    if (!(d & 0x8000)) hkp3AxisSweep_endOverlap(n, o, a18);
                 } else {
                     o->getMin<AX>()--;
                 }
@@ -11687,14 +11707,14 @@ struct FUN_00992f80_cls {
         }
 
     }
-    void FUN_00992f80(Obj** begin, float* aabb, unsigned count, int a14, int a18);
+    void hkp3AxisSweep_updateAabbs(Obj** begin, float* aabb, unsigned count, int a14, int a18);
 };
 
 template <> __forceinline Edge*& FUN_00992f80_cls::edgesOf<0>() { return m_edgesA; }
 template <> __forceinline Edge*& FUN_00992f80_cls::edgesOf<1>() { return m_edgesB; }
 template <> __forceinline Edge*& FUN_00992f80_cls::edgesOf<2>() { return m_edgesC; }
 
-void FUN_00992f80_cls::FUN_00992f80(Obj** begin, float* aabb, unsigned count, int a14, int a18)
+void FUN_00992f80_cls::hkp3AxisSweep_updateAabbs(Obj** begin, float* aabb, unsigned count, int a14, int a18)
 {
     Obj** end = begin + count;
     for (Obj** it = begin; it < end; ++it, aabb += 8) {
@@ -11761,7 +11781,7 @@ void FUN_00992f80_cls::FUN_00992f80(Obj** begin, float* aabb, unsigned count, in
                 if (p & 1) {
                     unsigned d0=*(unsigned*)&o->maxB - *(unsigned*)&n->minB; unsigned d1=*(unsigned*)&n->maxB - *(unsigned*)&o->minB; unsigned overlap=d0|d1;
                     o->maxA = (unsigned short)b;
-                    if (!(overlap & 0x80008000u)) FUN_00991a40(m_d8, n, idx, o, a14);
+                    if (!(overlap & 0x80008000u)) hkp3AxisSweep_beginOverlapCheckMarker(m_d8, n, idx, o, a14);
                 } else {
                     o->minA = (unsigned short)b;
                 }
@@ -11786,7 +11806,7 @@ void FUN_00992f80_cls::FUN_00992f80(Obj** begin, float* aabb, unsigned count, in
                 if (!(p & 1)) {
                     unsigned d0=*(unsigned*)&o->maxB - *(unsigned*)&n->minB; unsigned d1=*(unsigned*)&n->maxB - *(unsigned*)&o->minB; unsigned overlap=d0|d1;
                     o->minA--;
-                    if (!(overlap & 0x80008000u)) FUN_00991a40(m_d8, n, idx, o, a14);
+                    if (!(overlap & 0x80008000u)) hkp3AxisSweep_beginOverlapCheckMarker(m_d8, n, idx, o, a14);
                 } else {
                     o->maxA--;
                 }
@@ -11810,7 +11830,7 @@ void FUN_00992f80_cls::FUN_00992f80(Obj** begin, float* aabb, unsigned count, in
                 if (!(p & 1)) {
                     unsigned d0=*(unsigned*)&o->maxB - *(unsigned*)&n->minB; unsigned d1=*(unsigned*)&n->maxB - *(unsigned*)&o->minB; unsigned overlap=d0|d1;
                     o->minA++;
-                    if (!(overlap & 0x80008000u)) FUN_00991ad0(m_d8, n, idx, o, a18);
+                    if (!(overlap & 0x80008000u)) hkp3AxisSweep_endOverlapCheckMarker(m_d8, n, idx, o, a18);
                 } else {
                     o->maxA++;
                 }
@@ -11833,7 +11853,7 @@ void FUN_00992f80_cls::FUN_00992f80(Obj** begin, float* aabb, unsigned count, in
                 if (p & 1) {
                     unsigned d0=*(unsigned*)&o->maxB - *(unsigned*)&n->minB; unsigned d1=*(unsigned*)&n->maxB - *(unsigned*)&o->minB; unsigned overlap=d0|d1;
                     o->maxA--;
-                    if (!(overlap & 0x80008000u)) FUN_00991ad0(m_d8, n, idx, o, a18);
+                    if (!(overlap & 0x80008000u)) hkp3AxisSweep_endOverlapCheckMarker(m_d8, n, idx, o, a18);
                 } else {
                     o->minA--;
                 }
@@ -12081,7 +12101,7 @@ public:
     virtual ~hkpSimpleWorldRayCaster();
     virtual float addBroadPhaseHandle(const void* broadPhaseHandle, int castIndex);
 
-    void FUN_009844e0(const hkpBroadPhase& broadphase, const hkpWorldRayCastInput& input, const hkpCollisionFilter* filter, const char* cache, hkpWorldRayCastOutput& output);
+    void hkpSimpleWorldRayCaster_castRay_2(const hkpBroadPhase& broadphase, const hkpWorldRayCastInput& input, const hkpCollisionFilter* filter, const char* cache, hkpWorldRayCastOutput& output);
     void hkpSimpleWorldRayCaster_castRayGroup(const hkpBroadPhase& broadphase, const hkpWorldRayCastInput* inputArray, int numRays, const hkpCollisionFilter* filter, hkpWorldRayCastOutput* outputs);
 
     const hkpWorldRayCastInput* m_input;
@@ -12132,7 +12152,7 @@ void hkpSimpleWorldRayCaster::hkpSimpleWorldRayCaster_castRayGroup(const hkpBroa
         hkpWorldRayCastOutput* out = outputs;
         for (int x = numRays - 1; x >= 0; x--)
         {
-            FUN_009844e0(broadphase, *in, filter, cache, *out);
+            hkpSimpleWorldRayCaster_castRay_2(broadphase, *in, filter, cache, *out);
             in++;
             out++;
         }
@@ -12285,7 +12305,7 @@ class hkpRigidBody : public hkpEntity
 {
 public:
     // getPointVelocity, kept out of line
-    void FUN_00917120(const hkVector4& p, hkVector4& vecOut) const;
+    void hkpRigidBody_getPointVelocity(const hkVector4& p, hkVector4& vecOut) const;
 };
 
 enum hkpContactPointAccept
@@ -12382,14 +12402,14 @@ public:
 
 protected:
     // fireContactPointAddedInternal
-    static void FUN_00988180(hkpEntity* entity, hkpContactPointAddedEvent& event);
+    static void hkpEntityCallbackUtil_fireContactPointAddedInternal(hkpEntity* entity, hkpContactPointAddedEvent& event);
 };
 
 __forceinline void hkpEntityCallbackUtil::fireContactPointAdded(hkpEntity* entity, hkpContactPointAddedEvent& event)
 {
     if (entity->m_collisionListeners.getSize())
     {
-        FUN_00988180(entity, event);
+        hkpEntityCallbackUtil_fireContactPointAddedInternal(entity, event);
     }
 }
 
@@ -12447,9 +12467,9 @@ hkContactPointId hkpReportContactMgr::FUN_009866a0(const hkpCdBody& a, const hkp
 
     // the bodies' relative velocity at the contact point, along the contact normal
     hkVector4 velA;
-    rbA->FUN_00917120(cp.getPosition(), velA);
+    rbA->hkpRigidBody_getPointVelocity(cp.getPosition(), velA);
     hkVector4 velB;
-    rbB->FUN_00917120(cp.getPosition(), velB);
+    rbB->hkpRigidBody_getPointVelocity(cp.getPosition(), velB);
     hkVector4 dv;
     dv.setSub4(velB, velA);
     hkReal projectedVelocity = dv.dot3(cp.getNormal());
@@ -12489,7 +12509,7 @@ extern bool DAT_0116931c;
 struct SimulationSettings { int unk00; int m_simulationType; };
 extern SimulationSettings* DAT_010f3400;
 
-bool __cdecl FUN_00a284b0(int feature) throw();
+bool __cdecl hkpProcessFlyingColors(int feature) throw();
 void __cdecl FUN_00923500(void* p, int value, int n) throw();
 void __cdecl FUN_00a0a5c0(void* resources) throw();
 
@@ -12586,7 +12606,7 @@ struct hkThreadMemory {
         if (p == m_base)
             onStackUnderflow(p);
     }
-    void FUN_008f6d90(void* p, int size, int cls) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int size, int cls) throw();
 };
 
 template <class T>
@@ -12600,7 +12620,7 @@ struct hkArray {
         if ((m_capacityAndFlags & 0x80000000) == 0) {
             int n = getCapacity();
             hkThreadMemory* mem = (hkThreadMemory*)TlsGetValue(DAT_010f3170);
-            mem->FUN_008f6d90(m_data, n * sizeof(T), 0x17);
+            mem->hkThreadMemory_deallocateChunk(m_data, n * sizeof(T), 0x17);
         }
     }
     __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
@@ -12750,7 +12770,7 @@ struct hkpSolverInfoD881 {
     int unk11c;
     float m_invNumSteps;
     int unk124; int unk128; int unk12c;
-    void FUN_00990200(const void* other) throw();
+    void hkpSolverInfo_OperatorAssign(const void* other) throw();
     void FUN_00902100(float tau, float damping) throw();
 };
 
@@ -12855,7 +12875,7 @@ struct hkpContinuousSimulation {
 void hkpContinuousSimulation::FUN_0098fce0(hkpWorld* world, hkpToiEvent* pair, float physicsDeltaTime)
 {
     if (!DAT_0116931c) {
-        DAT_0116931c = FUN_00a284b0(3);
+        DAT_0116931c = hkpProcessFlyingColors(3);
         if (!DAT_0116931c)
             return;
     }
@@ -12871,7 +12891,7 @@ void hkpContinuousSimulation::FUN_0098fce0(hkpWorld* world, hkpToiEvent* pair, f
         step.m_endTime = world->FUN_009022e0();
         step.m_deltaTime = step.m_endTime - step.m_startTime;
         step.m_invDeltaTime = 1.0f / step.m_deltaTime;
-        solver.FUN_00990200(&world->m_solverInfo);
+        solver.hkpSolverInfo_OperatorAssign(&world->m_solverInfo);
         solver.m_numSteps = 1;
         solver.m_invNumSteps = 1.0f;
         solver.m_numMicroSteps = 1;
@@ -12914,7 +12934,7 @@ void hkpContinuousSimulation::FUN_0098fce0(hkpWorld* world, hkpToiEvent* pair, f
 } // namespace N98fce0
 
 // @f3 0x00990930
-// Proposed name (inferred, low confidence): hkp3AxisSweep::set32BitOffsetAndScale
+// name: inferred, medium confidence (two separate readings agree): hkp3AxisSweep::set32BitOffsetAndScale
 namespace f3m_00990930 {
 struct __declspec(align(16)) V0930
 {
@@ -12936,9 +12956,9 @@ struct Quant0930
     V0930 m_a;
     V0930 m_b;
     V0930 m_c;
-    void FUN_00990930(const V0930& a, const V0930& b, const V0930& c);
+    void hkp3AxisSweep_set32BitOffsetAndScale(const V0930& a, const V0930& b, const V0930& c);
 };
-void Quant0930::FUN_00990930(const V0930& a, const V0930& b, const V0930& c)
+void Quant0930::hkp3AxisSweep_set32BitOffsetAndScale(const V0930& a, const V0930& b, const V0930& c)
 {
     m_a.x = a.x; m_a.y = a.y; m_a.z = a.z; m_a.w = a.w;
     m_b.x = b.x; m_b.y = b.y; m_b.z = b.z; m_b.w = b.w;
@@ -12985,7 +13005,7 @@ struct EntryArray {Entry* data;int size;int capAndFlags;};
 struct BlockArray {unsigned char** data;int size;int capAndFlags;};
 struct Track {unsigned int used;BlockArray blocks;};
 struct Allocator {void* FUN_008f6d30(int bytes,int memoryClass);};
-void __cdecl FUN_00901f10(void* array,int elementSize);
+void __cdecl hkArrayUtil__reserveMore(void* array,int elementSize);
 struct Body {
  unsigned int unk00,unk04;
  const Transform* motion;
@@ -13076,7 +13096,7 @@ static Obj* hkAgentNnMachine_AllocateEntry(Track* track) {
  Allocator* allocator=static_cast<Allocator*>(TlsGetValue(DAT_010f3170));
  unsigned char* page=static_cast<unsigned char*>(allocator->FUN_008f6d30(0x200,0x27));
  BlockArray* blocks=&track->blocks;
- if(blocks->size==(blocks->capAndFlags&0x3fffffff))FUN_00901f10(blocks,4);
+ if(blocks->size==(blocks->capAndFlags&0x3fffffff))hkArrayUtil__reserveMore(blocks,4);
  blocks->data[blocks->size++]=page;
  track->used=0x80;
  return reinterpret_cast<Obj*>(page);
@@ -13090,10 +13110,10 @@ Obj* __cdecl hkAgentNnMachine_CreateAgent(Track* track,Body* first,Body* second,
  pair->indexA=static_cast<unsigned short>(first->entries.size);
  pair->indexB=static_cast<unsigned short>(second->entries.size);
  EntryArray* a=&first->entries;
- if(a->size==(a->capAndFlags&0x3fffffff))FUN_00901f10(a,8);
+ if(a->size==(a->capAndFlags&0x3fffffff))hkArrayUtil__reserveMore(a,8);
  Entry* entryA=&a->data[a->size++];
  EntryArray* b=&second->entries;
- if(b->size==(b->capAndFlags&0x3fffffff))FUN_00901f10(b,8);
+ if(b->size==(b->capAndFlags&0x3fffffff))hkArrayUtil__reserveMore(b,8);
  Entry* entryB=&b->data[b->size++];
  entryA->pair=pair;entryB->pair=pair;
  entryA->partner=second;entryB->partner=first;
@@ -13123,7 +13143,7 @@ Obj* __cdecl hkAgentNnMachine_CreateAgent(Track* track,Body* first,Body* second,
 }
 
 // @f3 0x0099d340
-// Proposed name (inferred, medium confidence): hkpKeyframedRigidMotion::getInertiaLocal
+// name: inferred, medium confidence: hkpKeyframedRigidMotion::getInertiaLocal
 namespace f3m_0099d340 {
 namespace c_0099d340 {
 struct __declspec(align(16)) Vec4 {
@@ -13132,7 +13152,7 @@ struct __declspec(align(16)) Vec4 {
     Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
 struct Matrix3 { Vec4 col0, col1, col2; };
-void __stdcall FUN_0099d340(Matrix3* m)
+void __stdcall hkpKeyframedRigidMotion_getInertiaLocal(Matrix3* m)
 {
     Vec4 z;
     z.SetZero4();
@@ -13144,7 +13164,7 @@ void __stdcall FUN_0099d340(Matrix3* m)
 }   // namespace f3m_0099d340
 
 // @f3 0x0099d380
-// Proposed name (inferred, medium confidence): hkpKeyframedRigidMotion::getInertiaWorld
+// name: inferred, medium confidence: hkpKeyframedRigidMotion::getInertiaWorld
 namespace f3m_0099d380 {
 namespace c_0099d380 {
 struct __declspec(align(16)) Vec4 {
@@ -13153,7 +13173,7 @@ struct __declspec(align(16)) Vec4 {
     Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
 struct Matrix3 { Vec4 col0, col1, col2; };
-void __stdcall FUN_0099d380(Matrix3* m)
+void __stdcall hkpKeyframedRigidMotion_getInertiaWorld(Matrix3* m)
 {
     Vec4 z;
     z.SetZero4();
@@ -13165,7 +13185,7 @@ void __stdcall FUN_0099d380(Matrix3* m)
 }   // namespace f3m_0099d380
 
 // @f3 0x0099d400
-// Proposed name (inferred, medium confidence): hkpKeyframedRigidMotion::getInertiaInvWorld
+// name: inferred, medium confidence: hkpKeyframedRigidMotion::getInertiaInvWorld
 namespace f3m_0099d400 {
 namespace c_0099d400 {
 struct __declspec(align(16)) Vec4 {
@@ -13174,7 +13194,7 @@ struct __declspec(align(16)) Vec4 {
     Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
 struct Matrix3 { Vec4 col0, col1, col2; };
-void __stdcall FUN_0099d400(Matrix3* m)
+void __stdcall hkpKeyframedRigidMotion_getInertiaInvWorld(Matrix3* m)
 {
     Vec4 z;
     z.SetZero4();
@@ -13186,7 +13206,7 @@ void __stdcall FUN_0099d400(Matrix3* m)
 }   // namespace f3m_0099d400
 
 // @f3 0x0099d4a0
-// Proposed name (inferred, medium confidence): hkpSphereMotion::getInertiaWorld
+// name: inferred, medium confidence: hkpSphereMotion::getInertiaWorld
 namespace f3m_0099d4a0 {
 namespace c_0099d4a0 {
 struct __declspec(align(16)) Vec4 {
@@ -13203,9 +13223,9 @@ struct Matrix3 {
 struct Motion {
     int unk00[0x30];
     float mC0;
-    void FUN_0099d4a0(Matrix3* out);
+    void hkpSphereMotion_getInertiaWorld(Matrix3* out);
 };
-void Motion::FUN_0099d4a0(Matrix3* out)
+void Motion::hkpSphereMotion_getInertiaWorld(Matrix3* out)
 {
     float v = 1.0f / mC0;
     out->SetDiagonal(v);
@@ -13214,7 +13234,7 @@ void Motion::FUN_0099d4a0(Matrix3* out)
 }   // namespace f3m_0099d4a0
 
 // @f3 0x0099d830
-// Proposed name (inferred, medium confidence): hkpSphereMotion::applyForce
+// name: inferred, medium confidence: hkpSphereMotion::applyForce
 namespace f3m_0099d830 {
 struct __declspec(align(16)) Vec4_9d830 {
     float x;
@@ -13279,9 +13299,9 @@ struct Obj9d830 {
     float unkD4;
     float unkD8;
     float unkDC;
-    void FUN_0099d830(float s, const float* v);
+    void hkpSphereMotion_applyForce(float s, const float* v);
 };
-void Obj9d830::FUN_0099d830(float s, const float* v)
+void Obj9d830::hkpSphereMotion_applyForce(float s, const float* v)
 {
     Vec4_9d830 t;
     t.x = s * v[0];
@@ -13297,21 +13317,21 @@ void Obj9d830::FUN_0099d830(float s, const float* v)
 }   // namespace f3m_0099d830
 
 // @f3 0x0099d8c0
-// Proposed name (inferred, medium confidence): hkpSphereMotion::applyForce
+// name: inferred, medium confidence: hkpSphereMotion::applyForce
 namespace f3m_0099d8c0 {
 namespace c_0099d8c0 {
 __declspec(align(16)) struct Vec { float x,y,z,w; };
 struct Owner {
     virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7(); virtual void Slot8(); virtual void Slot9(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18();
     virtual void Apply(Vec*, void*);
-    void FUN_0099d8c0(float, Vec*, void*);
+    void hkpSphereMotion_applyForce_2(float, Vec*, void*);
 };
-void Owner::FUN_0099d8c0(float scale, Vec* in, void* q) { Vec out; out.x=in->x*scale; out.y=in->y*scale; out.z=in->z*scale; out.w=in->w*scale; Apply(&out, q); }
+void Owner::hkpSphereMotion_applyForce_2(float scale, Vec* in, void* q) { Vec out; out.x=in->x*scale; out.y=in->y*scale; out.z=in->z*scale; out.w=in->w*scale; Apply(&out, q); }
 }
 }   // namespace f3m_0099d8c0
 
 // @f3 0x0099d910
-// Proposed name (inferred, medium confidence): hkpSphereMotion::applyTorque
+// name: inferred, medium confidence: hkpSphereMotion::applyTorque
 namespace f3m_0099d910 {
 namespace f3m_0099d910 {
 struct __declspec(align(16)) Vec4 { float x, y, z, w;
@@ -13326,9 +13346,9 @@ struct Obj {
   virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
   virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
   virtual void v50(const Vec4& v);
-  void FUN_0099d910(float s, const Vec4& v);
+  void hkpSphereMotion_applyTorque(float s, const Vec4& v);
 };
-void Obj::FUN_0099d910(float s, const Vec4& v) { v50(v * s); }
+void Obj::hkpSphereMotion_applyTorque(float s, const Vec4& v) { v50(v * s); }
 }
 }   // namespace f3m_0099d910
 
@@ -13376,17 +13396,17 @@ void Cdd30::FUN_0099dd30(float s, const Vdd30& v, void* p)
 }   // namespace f3m_0099dd30
 
 // @f3 0x0099dd80
-// Proposed name (inferred, medium confidence): hkpBoxMotion::applyForce
+// name: inferred, medium confidence: hkpBoxMotion::applyForce
 namespace f3m_0099dd80 {
 namespace task99dd80 {
 __declspec(align(16)) struct Vec { float x,y,z,w; };
-struct Owner { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7(); virtual void Slot8(); virtual void Slot9(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19(); virtual void Apply(Vec*); void FUN_0099dd80(float,Vec*); };
-void Owner::FUN_0099dd80(float scale,Vec* in) { Vec out; out.x=in->x*scale; out.y=in->y*scale; out.z=in->z*scale; out.w=in->w*scale; Apply(&out); }
+struct Owner { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7(); virtual void Slot8(); virtual void Slot9(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19(); virtual void Apply(Vec*); void hkpBoxMotion_applyForce(float,Vec*); };
+void Owner::hkpBoxMotion_applyForce(float scale,Vec* in) { Vec out; out.x=in->x*scale; out.y=in->y*scale; out.z=in->z*scale; out.w=in->w*scale; Apply(&out); }
 }
 }   // namespace f3m_0099dd80
 
 // @f3 0x0099e210
-// Proposed name (inferred, medium confidence): hkpCharacterMotion::getInertiaWorld
+// name: inferred, medium confidence: hkpCharacterMotion::getInertiaWorld
 namespace f3m_0099e210 {
 namespace c_0099e210 {
 struct __declspec(align(16)) Vec4 {
@@ -13403,9 +13423,9 @@ struct Matrix3 {
 struct Motion {
     int unk00[0x30];
     float mC0;
-    void FUN_0099e210(Matrix3* out);
+    void hkpCharacterMotion_getInertiaWorld(Matrix3* out);
 };
-void Motion::FUN_0099e210(Matrix3* out)
+void Motion::hkpCharacterMotion_getInertiaWorld(Matrix3* out)
 {
     float v = 1.0f / mC0;
     out->SetDiagonal(v);
@@ -13414,7 +13434,7 @@ void Motion::FUN_0099e210(Matrix3* out)
 }   // namespace f3m_0099e210
 
 // @f3 0x0099e3c0
-// Proposed name (inferred, medium confidence): hkpCharacterMotion::getInertiaInvWorld
+// name: inferred, medium confidence: hkpCharacterMotion::getInertiaInvWorld
 namespace f3m_0099e3c0 {
 namespace c_0099e3c0 {
 struct __declspec(align(16)) Vec4 {
@@ -13431,9 +13451,9 @@ struct Matrix3 {
 struct Motion {
     int unk00[0x30];
     float mC0;
-    void FUN_0099e3c0(Matrix3* out);
+    void hkpCharacterMotion_getInertiaInvWorld(Matrix3* out);
 };
-void Motion::FUN_0099e3c0(Matrix3* out)
+void Motion::hkpCharacterMotion_getInertiaInvWorld(Matrix3* out)
 {
     float v = mC0;
     out->SetDiagonal(v);
@@ -13442,6 +13462,7 @@ void Motion::FUN_0099e3c0(Matrix3* out)
 }   // namespace f3m_0099e3c0
 
 // @f3 0x0099e410
+// name: inferred, medium confidence (two separate readings agree): hkpCharacterMotion::applyPointImpulse
 namespace f3m_0099e410 {
 namespace f3m_0099e410
 {
@@ -13483,11 +13504,11 @@ struct Body
     Vec4 m_invInertia;
     Vec4 m_linVel;
     Vec4 m_angVel;
-    void FUN_0099e410(const Vec4& imp, const Vec4& pos);
+    void hkpCharacterMotion_applyPointImpulse(const Vec4& imp, const Vec4& pos);
 };
 }
 
-void f3m_0099e410::Body::FUN_0099e410(const Vec4& imp, const Vec4& pos)
+void f3m_0099e410::Body::hkpCharacterMotion_applyPointImpulse(const Vec4& imp, const Vec4& pos)
 {
     float invMass = m_invInertia.w;
     m_linVel.addMul4(invMass, imp);
@@ -13500,14 +13521,14 @@ void f3m_0099e410::Body::FUN_0099e410(const Vec4& imp, const Vec4& pos)
 }   // namespace f3m_0099e410
 
 // @f3 0x0099e5a0
-// Proposed name (inferred, medium confidence): hkpCharacterMotion::applyForce
+// name: inferred, medium confidence: hkpCharacterMotion::applyForce
 namespace f3m_0099e5a0 {
-namespace VectorTemplate0099e5a0 { struct V { float x,y,z,w; }; struct C { unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4c;unsigned unk50;unsigned unk54;unsigned unk58;unsigned unk5c;unsigned unk60;unsigned unk64;unsigned unk68;unsigned unk6c;unsigned unk70;unsigned unk74;unsigned unk78;unsigned unk7c;unsigned unk80;unsigned unk84;unsigned unk88;unsigned unk8c;unsigned unk90;unsigned unk94;unsigned unk98;unsigned unk9c;unsigned unka0;unsigned unka4;unsigned unka8;unsigned unkac;unsigned unkb0;unsigned unkb4;unsigned unkb8;unsigned unkbc;unsigned unkc0;unsigned unkc4;unsigned unkc8; float factor; V output; void FUN_0099e5a0(float,const V*); };
-void C::FUN_0099e5a0(float s,const V* v) { __declspec(align(16)) V t; t.x=v->x*s; t.y=v->y*s; t.z=v->z*s; t.w=v->w*s; float f=factor; output.x += f*t.x; output.y += f*t.y; output.z += f*t.z; output.w += f*t.w; } }
+namespace VectorTemplate0099e5a0 { struct V { float x,y,z,w; }; struct C { unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4c;unsigned unk50;unsigned unk54;unsigned unk58;unsigned unk5c;unsigned unk60;unsigned unk64;unsigned unk68;unsigned unk6c;unsigned unk70;unsigned unk74;unsigned unk78;unsigned unk7c;unsigned unk80;unsigned unk84;unsigned unk88;unsigned unk8c;unsigned unk90;unsigned unk94;unsigned unk98;unsigned unk9c;unsigned unka0;unsigned unka4;unsigned unka8;unsigned unkac;unsigned unkb0;unsigned unkb4;unsigned unkb8;unsigned unkbc;unsigned unkc0;unsigned unkc4;unsigned unkc8; float factor; V output; void hkpCharacterMotion_applyForce(float,const V*); };
+void C::hkpCharacterMotion_applyForce(float s,const V* v) { __declspec(align(16)) V t; t.x=v->x*s; t.y=v->y*s; t.z=v->z*s; t.w=v->w*s; float f=factor; output.x += f*t.x; output.y += f*t.y; output.z += f*t.z; output.w += f*t.w; } }
 }   // namespace f3m_0099e5a0
 
 // @f3 0x0099e630
-// Proposed name (inferred, medium confidence): hkpCharacterMotion::applyForce
+// name: inferred, medium confidence: hkpCharacterMotion::applyForce
 namespace f3m_0099e630 {
 namespace f3m_0099e630 {
 
@@ -13530,10 +13551,10 @@ struct Body {
     virtual void v40(); virtual void v44(); virtual void v48();
     virtual void Apply(const Vec4& v, int arg);
 
-    void FUN_0099e630(float s, const Vec4& v, int arg);
+    void hkpCharacterMotion_applyForce_2(float s, const Vec4& v, int arg);
 };
 
-void Body::FUN_0099e630(float s, const Vec4& v, int arg) {
+void Body::hkpCharacterMotion_applyForce_2(float s, const Vec4& v, int arg) {
     Vec4 t;
     t.SetMul(s, v);
     Apply(t, arg);
@@ -13543,12 +13564,12 @@ void Body::FUN_0099e630(float s, const Vec4& v, int arg) {
 }   // namespace f3m_0099e630
 
 // @f3 0x0099e680
-// Proposed name (inferred, medium confidence): hkpCharacterMotion::applyTorque
+// name: inferred, medium confidence: hkpCharacterMotion::applyTorque
 namespace f3m_0099e680 {
 namespace task99e680 {
 __declspec(align(16)) struct Vec { float x,y,z,w; };
-struct Owner { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7(); virtual void Slot8(); virtual void Slot9(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19(); virtual void Apply(Vec*); void FUN_0099e680(float,Vec*); };
-void Owner::FUN_0099e680(float scale,Vec* in) { Vec out; out.x=in->x*scale; out.y=in->y*scale; out.z=in->z*scale; out.w=in->w*scale; Apply(&out); }
+struct Owner { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7(); virtual void Slot8(); virtual void Slot9(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19(); virtual void Apply(Vec*); void hkpCharacterMotion_applyTorque(float,Vec*); };
+void Owner::hkpCharacterMotion_applyTorque(float scale,Vec* in) { Vec out; out.x=in->x*scale; out.y=in->y*scale; out.z=in->z*scale; out.w=in->w*scale; Apply(&out); }
 }
 }   // namespace f3m_0099e680
 
@@ -13558,7 +13579,7 @@ struct __declspec(align(16)) F3Vector4 { float x,y,z,w; };
 class hkpShapeCollection_L {
 public:
     virtual ~hkpShapeCollection_L();
-    virtual int FUN_00d213d0();
+    virtual int hkpShapeCollection_getContainer();
 };
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwIndex);
@@ -13792,11 +13813,11 @@ struct Guard9830 {
  ~Guard9830() { lock->Leave(); }
 };
 struct Array9830;
-extern "C" void __cdecl FUN_00901f10(Array9830*,int);
+extern "C" void __cdecl hkArrayUtil__reserveMore(Array9830*,int);
 extern "C" void __cdecl FUN_009234e0(void*,const void*,unsigned int);
 struct Array9830 {
  Record9830* data; int count; unsigned capacity;
- void Grow() { if(count==(capacity & 0x3fffffff)) FUN_00901f10(this,20); }
+ void Grow() { if(count==(capacity & 0x3fffffff)) hkArrayUtil__reserveMore(this,20); }
  __forceinline void Add(const Record9830& src) { Grow(); data[count]=src; ++count; }
 };
 struct Counter9830 {
@@ -13857,11 +13878,11 @@ struct Pool9830 {
  int unk4c;
  void* head; int count;
  void* FUN_008f6d30(int,int);
- void* FUN_008f6800(int,int);
+ void* hkThreadMemory_onRowEmpty(int,int);
  __forceinline void* AllocBlob() {
   void* p=head;
   if(p) { --count; head=*(void**)p; }
-  else p=FUN_008f6800(3,0x27);
+  else p=hkThreadMemory_onRowEmpty(3,0x27);
   return p;
  }
 };
@@ -13871,10 +13892,10 @@ struct Queue9830 {
  Array9830 main; Counter9830* counter;
  Array9830 secondary; int unk1c;
  Lock9830 lock;
- void FUN_009830d0(const Record9830&);
+ void hkpWorldOperationQueue_queueOperation(const Record9830&);
 };
 // pdb: hkpWorldOperationQueue::queueOperation | hkpWorldOperationQueue.obj | tesv_win, call_seq, medium
-void Queue9830::FUN_009830d0(const Record9830& src) {
+void Queue9830::hkpWorldOperationQueue_queueOperation(const Record9830& src) {
  Lock9830* guard=&lock;
  guard->FUN_00908a00();
  main.Grow();
@@ -14027,12 +14048,12 @@ struct WQuery {
     void* user;
     int unk10[9];
     void* linked10;
-    void FUN_009843e0(WWorld* world, const WInput* in, WLinked* linked, void* e);
+    void hkpSimpleWorldRayCaster_castRay(WWorld* world, const WInput* in, WLinked* linked, void* e);
 };
 
 // pdb: hkpSimpleWorldRayCaster::castRay | hkpSimpleWorldRayCaster.obj | fnv360_0822_retail, ustr, high
 // pdb params: broadphase, input, filter, output
-void WQuery::FUN_009843e0(WWorld* world, const WInput* in, WLinked* linked, void* e)
+void WQuery::hkpSimpleWorldRayCaster_castRay(WWorld* world, const WInput* in, WLinked* linked, void* e)
 {
     WTimerMark(str_00e7d4bc);
     input = in;
@@ -14057,6 +14078,7 @@ void WQuery::FUN_009843e0(WWorld* world, const WInput* in, WLinked* linked, void
 }   // namespace f3m_009843e0
 
 // @f3 0x00990c60
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00990c60 {
 namespace f3m_00990c60
 {
@@ -14078,7 +14100,7 @@ namespace f3m_00990c60
 }
 
 // pdb: hkp3AxisSweep::updateNodesAfterDelete | hkp3AxisSweep.obj | tesv_win, objrun_prop, low
-extern "C" void __stdcall FUN_00990c60(f3m_00990c60::BpNode* nodes, int numNodes, f3m_00990c60::BpNode& oldNode)
+extern "C" void __stdcall hkp3AxisSweep_updateNodesAfterDelete(f3m_00990c60::BpNode* nodes, int numNodes, f3m_00990c60::BpNode& oldNode)
 {
     using namespace f3m_00990c60;
 
@@ -14149,7 +14171,7 @@ namespace f3m_00983010 {
 extern int DAT_010f3170;
 namespace n983010 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-struct hkThreadMemory { void FUN_008f6d90(void* p, int nbytes, int cls); };
+struct hkThreadMemory { void hkThreadMemory_deallocateChunk(void* p, int nbytes, int cls); };
 class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
@@ -14160,14 +14182,14 @@ public:
 class hkpMultiThreadedSimulation : public n983010::hkReferencedObject {
 public:
     void FUN_009824b0();
-    hkpMultiThreadedSimulation* FUN_00983010(unsigned int flags);
+    hkpMultiThreadedSimulation* ScalarDeletingDestructor(unsigned int flags);
 };
 // pdb: hkpMultiThreadedSimulation::`scalar deleting destructor' | hkpMultithreadedSimulation.obj | fnv360_0822_retail, vtable, high
-hkpMultiThreadedSimulation* hkpMultiThreadedSimulation::FUN_00983010(unsigned int flags) {
+hkpMultiThreadedSimulation* hkpMultiThreadedSimulation::ScalarDeletingDestructor(unsigned int flags) {
     FUN_009824b0();
     if (flags & 1) {
         n983010::hkThreadMemory* mem = (n983010::hkThreadMemory*)n983010::TlsGetValue(*(unsigned long*)&DAT_010f3170);
-        mem->FUN_008f6d90(this, m_memSizeAndFlags, 0x15);
+        mem->hkThreadMemory_deallocateChunk(this, m_memSizeAndFlags, 0x15);
     }
     return this;
 }
@@ -14182,7 +14204,7 @@ extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 
 struct hkThreadMemory
 {
-    void FUN_008f6d90(void* p, int nbytes, int cls);
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int cls);
 };
 
 class hkReferencedObject
@@ -14197,18 +14219,18 @@ class hkReferencedObject
 class hkp3AxisSweep : public hkReferencedObject
 {
     public:
-        void FUN_00997010();
-        hkp3AxisSweep* FUN_009984f0(unsigned int flags);
+        void hkp3AxisSweep_Destructor();
+        hkp3AxisSweep* hkp3AxisSweep_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // pdb: hkp3AxisSweep::`scalar deleting destructor' | hkp3AxisSweep.obj | fnv360_0822_retail, vtable_prefix, high
-hkp3AxisSweep* hkp3AxisSweep::FUN_009984f0(unsigned int flags)
+hkp3AxisSweep* hkp3AxisSweep::hkp3AxisSweep_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00997010();
+    hkp3AxisSweep_Destructor();
     if (flags & 1)
     {
         hkThreadMemory* mem = (hkThreadMemory*)DAT_00d9b080(DAT_010f3170);
-        mem->FUN_008f6d90(this, m_memSizeAndFlags, 0x21);
+        mem->hkThreadMemory_deallocateChunk(this, m_memSizeAndFlags, 0x21);
     }
     return this;
 }
@@ -14245,7 +14267,7 @@ void Caller00983040()
 // @f3 0x0098b5a0
 namespace n98b5a0 {
 extern unsigned long DAT_010f3170;
-struct Alloc { void FUN_008f6d90(void* p, int size, int tag); };
+struct Alloc { void hkThreadMemory_deallocateChunk(void* p, int size, int tag); };
 extern Alloc* (__stdcall* const FUN_00d9b080)(unsigned long);
 }
 struct C98b5a0 {
@@ -14253,20 +14275,21 @@ struct C98b5a0 {
     unsigned short memSize;
     short refCount;
     void FUN_0098b190();
-    C98b5a0* FUN_0098b5a0(unsigned int flags);
+    C98b5a0* hkpSimulationIsland_ScalarDeletingDestructor(unsigned int flags);
 };
 // pdb: hkpSimulationIsland::`scalar deleting destructor' | hkpSimulationIsland.obj | fnv360_0822_retail, vtable, high
-C98b5a0* C98b5a0::FUN_0098b5a0(unsigned int flags)
+C98b5a0* C98b5a0::hkpSimulationIsland_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_0098b190();
     if (flags & 1) {
         n98b5a0::Alloc* a = n98b5a0::FUN_00d9b080(n98b5a0::DAT_010f3170);
-        a->FUN_008f6d90(this, memSize, 0x32);
+        a->hkThreadMemory_deallocateChunk(this, memSize, 0x32);
     }
     return this;
 }
 
 // @f3 0x0099a2d0
+// name: medium confidence, the symbol link and a separate reading agree
 // 0x0099a2d0: hkEntityAabbUtil::entityBatchRecalcAabb(const hkpCollisionInput* collisionInput,
 // hkpEntity*const* entityBatch, int numEntities) of Havok 5.5.0 (hkpDynamics, hkpEntityAabbUtil.cpp lines 33-198,
 // compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-). For every entity of the batch it recomputes the collidable's
@@ -15756,7 +15779,7 @@ public:
 class hkEntityAabbUtil
 {
 	public:
-		static void __cdecl FUN_0099a2d0(const hkpCollisionInput* collisionInput, hkpEntity*const* entityBatch, int numEntities);
+		static void __cdecl hkpEntityAabbUtil_entityBatchRecalcAabb(const hkpCollisionInput* collisionInput, hkpEntity*const* entityBatch, int numEntities);
 		static void __cdecl entityBatchInvalidateAabb(hkpEntity*const* entityBatch, int numEntities);
 };
 class hkpCollisionDispatcher;
@@ -15956,7 +15979,7 @@ inline void __cdecl hkVector4Util::convertAabbToUint32( const hkAabb& aabb, cons
 }
 // pdb: hkpEntityAabbUtil::entityBatchRecalcAabb | hkpEntityAabbUtil.obj | fnv360_0822_debug, call_gap, low
 // pdb params: collisionInput, entityBatch, numEntities
-void __cdecl hkEntityAabbUtil::FUN_0099a2d0(const hkpCollisionInput* collisionInput, hkpEntity*const* entityBatch, int numEntities)
+void __cdecl hkEntityAabbUtil::hkpEntityAabbUtil_entityBatchRecalcAabb(const hkpCollisionInput* collisionInput, hkpEntity*const* entityBatch, int numEntities)
 {
 	const hkReal tolerance = collisionInput->getTolerance() * 0.5;
 	for ( int entityIndex = 0; entityIndex < numEntities; entityIndex++ )
@@ -16040,7 +16063,7 @@ void __cdecl hkEntityAabbUtil::FUN_0099a2d0(const hkpCollisionInput* collisionIn
 }  // namespace f3m_0099a2d0
 
 // @f3 0x00997b90
-// Proposed name (inferred, medium confidence): hkp3AxisSweep::calcAabbCache
+// name: inferred, medium confidence: hkp3AxisSweep::calcAabbCache
 // 0x00997b90: hkp3AxisSweep::calcAabbCache(const hkAabb& aabb, char* AabbCacheOut) const of Havok 5.5.0
 // (hkpInternal, hkp3AxisSweep.cpp, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-). Collects the nodes whose boxes
 // overlap the query box into a local array (the file's force-inlined _querySingleAabb with the node query type)
@@ -16607,8 +16630,8 @@ class hkpBroadPhase: public hkReferencedObject
 		};
 		virtual	void castRay( const hkpCastRayInput& input, hkpBroadPhaseCastCollector* collectorBase, int collectorStriding) const = 0;
 		virtual int getAabbCacheSize() const = 0;
-		virtual void FUN_00997b90( const hkAabb& aabb, hkpBroadPhaseAabbCache* aabbCacheOut) const = 0;
-		virtual void FUN_00997b90( const hkArray<class hkpCollidable*>& overlappingCollidables, hkpBroadPhaseAabbCache* aabbCacheOut) const = 0;
+		virtual void hkp3AxisSweep_calcAabbCache( const hkAabb& aabb, hkpBroadPhaseAabbCache* aabbCacheOut) const = 0;
+		virtual void hkp3AxisSweep_calcAabbCache( const hkArray<class hkpCollidable*>& overlappingCollidables, hkpBroadPhaseAabbCache* aabbCacheOut) const = 0;
 		struct hkpCastAabbInput
 		{
 			hkVector4 m_from;
@@ -16792,7 +16815,7 @@ class hkp3AxisSweep : public hkpBroadPhase
 				__forceinline void* operator new( hk_size_t, void* p ) { return p; }
 				__forceinline void operator delete( void* ) {}
 				__forceinline void operator delete( void*, void* ) {}
-				const hkpBpEndPoint* FUN_00990ea0( const hkpBpEndPoint* start, const hkpBpEndPoint* end, BpInt value ) const;
+				const hkpBpEndPoint* find( const hkpBpEndPoint* start, const hkpBpEndPoint* end, BpInt value ) const;
 				hkArray<hkpBpEndPoint> m_endPoints;
 		};
 		class hkpBpMarker
@@ -16808,11 +16831,11 @@ class hkp3AxisSweep : public hkpBroadPhase
 			HK_BP_REPORT_NODES,
 			HK_BP_REPORT_COLLECTOR
 		};
-		virtual void FUN_00997b90( const hkAabb& aabb, char* AabbCacheOut ) const;
+		virtual void hkp3AxisSweep_calcAabbCache( const hkAabb& aabb, char* AabbCacheOut ) const;
 		__forceinline void _convertAabbToInt( const hkAabb& aabb, hkAabbUint32& aabbOut ) const;
 		static __forceinline void __cdecl _convertAabbToInt( const hkAabb& aabb, const hkVector4& offsetLow, const hkVector4& offsetHigh, const hkVector4& scale, hkAabbUint32& aabbOut );
 	protected:
-		void FUN_00996ad0( const hkArray<const hkpBpNode*>& overlaps, char* AabbCacheOut ) const;
+		void hkp3AxisSweep_calcAabbCacheInternal( const hkArray<const hkpBpNode*>& overlaps, char* AabbCacheOut ) const;
 		__forceinline void querySingleAabbSub( hkpBroadPhaseHandle* object, const hkUint32* bitField, hkpBpNode& refNode, hkpBpQuerySingleType type, hkArray<hkpBroadPhaseHandlePair>* pairs_out, hkArray<const hkpBpNode*>* nodesOut, hkpBroadPhaseCastCollector* collector ) const;
 		__forceinline void _querySingleAabb( const hkAabb& aabbIn, hkpBpQuerySingleType type, hkArray<hkpBroadPhaseHandlePair>* pairs_out, hkArray<const hkpBpNode*>* nodesOut, hkpBroadPhaseCastCollector* collector ) const;
 	public:
@@ -16992,26 +17015,26 @@ __forceinline void hkp3AxisSweep::_querySingleAabb( const hkAabb& aabbIn, hkpBpQ
 		const hkpBpAxis& axis = m_axis[1];
 		const hkpBpEndPoint* start = &axis.m_endPoints[0];
 		const hkpBpEndPoint* end = axis.m_endPoints.end() - 2;
-		refNode.min_y = BpInt( axis.FUN_00990ea0( start + 1, end, BpInt( aabb.m_min[1] ) ) - start );
-		refNode.max_y = BpInt( axis.FUN_00990ea0( start + 1, end, BpInt( aabb.m_max[1] ) ) - ( start + 1 ) );
+		refNode.min_y = BpInt( axis.find( start + 1, end, BpInt( aabb.m_min[1] ) ) - start );
+		refNode.max_y = BpInt( axis.find( start + 1, end, BpInt( aabb.m_max[1] ) ) - ( start + 1 ) );
 	}
 	{
 		const hkpBpAxis& axis = m_axis[2];
 		const hkpBpEndPoint* start = &axis.m_endPoints[0];
 		const hkpBpEndPoint* end = axis.m_endPoints.end() - 2;
-		refNode.min_z = BpInt( axis.FUN_00990ea0( start + 1, end, BpInt( aabb.m_min[2] ) ) - start );
-		refNode.max_z = BpInt( axis.FUN_00990ea0( start + 1, end, BpInt( aabb.m_max[2] ) ) - ( start + 1 ) );
+		refNode.min_z = BpInt( axis.find( start + 1, end, BpInt( aabb.m_min[2] ) ) - start );
+		refNode.max_z = BpInt( axis.find( start + 1, end, BpInt( aabb.m_max[2] ) ) - ( start + 1 ) );
 	}
 	querySingleAabbSub( 0, bitField, refNode, type, pairs_out, nodesOut, collector );
 	hkDeallocateStack( bitField );
 }
-void hkp3AxisSweep::FUN_00997b90( const hkAabb& aabb, char* AabbCacheOut ) const
+void hkp3AxisSweep::hkp3AxisSweep_calcAabbCache( const hkAabb& aabb, char* AabbCacheOut ) const
 {
 	hkLocalArray<const hkpBpNode*> overlaps( m_nodes.getSize() );
 	_querySingleAabb( aabb, HK_BP_REPORT_NODES, 0, &overlaps, 0 );
-	FUN_00996ad0( overlaps, AabbCacheOut );
+	hkp3AxisSweep_calcAabbCacheInternal( overlaps, AabbCacheOut );
 }
-inline void hkp3AxisSweep::FUN_00996ad0( const hkArray<const hkpBpNode*>& overlaps, char* AabbCacheOut ) const
+inline void hkp3AxisSweep::hkp3AxisSweep_calcAabbCacheInternal( const hkArray<const hkpBpNode*>& overlaps, char* AabbCacheOut ) const
 {
 	hkpBpAxis* axis = reinterpret_cast<hkpBpAxis*>( AabbCacheOut );
 	{

@@ -13,14 +13,14 @@ struct FUN_00d27260_standin
     int m_kRayEnd;
 
     int FlushToDestination();
-    int FUN_00d27260(const void* data, int size);
+    int hkBufferedStreamWriter_write(const void* data, int size);
 };
 
-void _FUN_00cb1260(void* destination, const void* source, unsigned int size);
+void hkString_memCpy(void* destination, const void* source, unsigned int size);
 
 // @fnv 0x00d27260
-// Proposed name (inferred, medium confidence): hkBufferedStreamWriter::write
-int __thiscall FUN_00d27260_standin::FUN_00d27260(const void* data, int size)
+// name: inferred, medium confidence: hkBufferedStreamWriter::write
+int __thiscall FUN_00d27260_standin::hkBufferedStreamWriter_write(const void* data, int size)
 {
     int remaining = size;
     const char* bytes = static_cast<const char*>(data);
@@ -28,7 +28,7 @@ int __thiscall FUN_00d27260_standin::FUN_00d27260(const void* data, int size)
 
     while (remaining > available)
     {
-        _FUN_00cb1260(m_buffer + m_vContactPosition, bytes, available);
+        hkString_memCpy(m_buffer + m_vContactPosition, bytes, available);
         m_vContactPosition += available;
 
         int position = m_vContactPosition;
@@ -41,7 +41,7 @@ int __thiscall FUN_00d27260_standin::FUN_00d27260(const void* data, int size)
         available = m_kRayEnd - m_vContactPosition;
     }
 
-    _FUN_00cb1260(m_buffer + m_vContactPosition, bytes, remaining);
+    hkString_memCpy(m_buffer + m_vContactPosition, bytes, remaining);
     m_vContactPosition += remaining;
     return size;
 }
@@ -70,8 +70,9 @@ FUN_00d27570MemoryRouter* __cdecl _D1A0E0GetMemoryRouter();
 extern int DAT_012689e4;
 
 // @fnv 0x00d27560
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: getVtablehkpPhysicsData | hkpPhysicsDataClass.obj | fnv360_0822_retail, objrun_open, low
-void* __cdecl FUN_00d27560()
+void* __cdecl getVtablehkpPhysicsData()
 {
     return &DAT_012689e4;
 }
@@ -225,12 +226,12 @@ class hkBufferedStreamD273
     int m_iElementCount;
 
     void FlushToDestination();
-    hkResultD273 FUN_00d27380(int offset, int whence);
+    hkResultD273 hkBufferedStreamWriter_seek(int offset, int whence);
 };
 
 // @fnv 0x00d27380
-// Proposed name (inferred, medium confidence): hkBufferedStreamWriter::seek
-hkResultD273 hkBufferedStreamD273::FUN_00d27380(int offset, int whence)
+// name: inferred, medium confidence: hkBufferedStreamWriter::seek
+hkResultD273 hkBufferedStreamD273::hkBufferedStreamWriter_seek(int offset, int whence)
 {
     if (m_pChildAtom)
     {
@@ -265,7 +266,7 @@ hkResultD273 hkBufferedStreamD273::FUN_00d27380(int offset, int whence)
     return res;
 }
 
-extern "C" void __cdecl FUN_00cb1280(void* pvDest, int iValue, int iCount) throw();
+extern "C" void __cdecl hkString_memSet(void* pvDest, int iValue, int iCount) throw();
 
 class hkReferencedObjectD274
 {
@@ -303,7 +304,7 @@ FUN_00d274c0::FUN_00d274c0(void* pvMem, int aiSize, hkBool bMemoryIsString) thro
     m_iCapacity = bMemoryIsString ? aiSize - 1 : aiSize;
     m_overflowed = false;
     if (bMemoryIsString)
-        FUN_00cb1280(pvMem, 0, aiSize);
+        hkString_memSet(pvMem, 0, aiSize);
 }
 
 class hkInnerD273

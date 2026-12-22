@@ -25,14 +25,15 @@ bool NiBlendBoolInterpolator::Update(float time, NiObjectNET* target, bool& valu
 
 struct FUN_00a565a0_shell : public NiBlendBoolInterpolator
 {
-    bool FUN_00a565a0(NiInterpolator*);
+    bool NiBlendBoolInterpolator_InterpolatorIsCorrectType(NiInterpolator*);
 };
 
 // Calls the virtual function at offset 0xa4 on pkInterpolator and returns its bool result.
 // @fnv 0x00a565a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBlendBoolInterpolator::InterpolatorIsCorrectType | NiBlendBoolInterpolator.obj | fnv360_0721_beta, objrun_sim, low, conflict (skyrim: NiBlendBoolInterpolator::GetRTTI)
 // pdb params: pkInterpolator
-bool FUN_00a565a0_shell::FUN_00a565a0(NiInterpolator* pkInterpolator)
+bool FUN_00a565a0_shell::NiBlendBoolInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
     return (*(bool(__thiscall**)(NiInterpolator*))(*(int*)pkInterpolator + 0xa4))(pkInterpolator);
 }
@@ -98,16 +99,16 @@ struct M76Obj
 {
     char pad[0x30];
     bool m_bBoolValue;
-    bool FUN_00a36fd0(M76Obj*);
+    bool NiBlendInterpolator_IsEqual(M76Obj*);
     bool IsBoolValueEqual(M76Obj*);
 };
-// Returns true if FUN_00a36fd0 succeeds and this object's m_bBoolValue equals the passed object's m_bBoolValue.
+// Returns true if NiBlendInterpolator_IsEqual succeeds and this object's m_bBoolValue equals the passed object's m_bBoolValue.
 // @fnv 0x00a565f0
 // pdb: NiBlendBoolInterpolator::CopyMembers | NiBlendBoolInterpolator.obj | fnv360_0822_debug, objrun_sim, low, conflict (skyrim: NiBlendBoolInterpolator::IsEqual)
 // pdb params: pkDest, kCloning
 bool M76Obj::IsBoolValueEqual(M76Obj* pkObject)
 {
-    if (!FUN_00a36fd0(pkObject))
+    if (!NiBlendInterpolator_IsEqual(pkObject))
         return false;
     M76Obj* pkDest = pkObject;
     return m_bBoolValue == pkDest->m_bBoolValue ? true : false;
@@ -130,7 +131,7 @@ void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 // Calls DestroyInterpolatorArray on self, then if flags has bit 0 set calls __Dummy_00b6fef0 with self and 0x34, and returns self.
 // @fnv 0x00a56630
 // pdb: NiSequence::`scalar deleting destructor' | NiSequence.obj | fnv360_0822_retail, objrun, high
-void* __fastcall FUN_00a56630(void* self, int, unsigned int flags)
+void* __fastcall NiSequence_ScalarDeletingDestructor(void* self, int, unsigned int flags)
 {
     DestroyInterpolatorArray(self);
     if (flags & 1)
@@ -148,9 +149,9 @@ struct M76Obj
     char pad[0x2c];
     unsigned char m_bBoolValue;
     static void* __cdecl operator new(unsigned int);
-    void FUN_00a37510(M76Obj*, void*);
+    void NiBlendInterpolator_CopyMembers(M76Obj*, void*);
 };
-// Allocates and initialises an M76Obj, passes it to self's FUN_00a37510 with cloning, copies self's m_bBoolValue into it and returns it.
+// Allocates and initialises an M76Obj, passes it to self's NiBlendInterpolator_CopyMembers with cloning, copies self's m_bBoolValue into it and returns it.
 // @fnv 0x00a56650
 // pdb: NiBlendBoolInterpolator::CreateClone | NiBlendBoolInterpolator.obj | fnv360_0822_retail, objrun + bridge(vtable|objrun) + skyrim(caller_sim), high
 M76Obj* __fastcall NiBlendBoolInterpolator_CreateClone(M76Obj* self, int, void* cloning)
@@ -166,7 +167,7 @@ M76Obj* __fastcall NiBlendBoolInterpolator_CreateClone(M76Obj* self, int, void* 
     {
         pkObject = 0;
     }
-    self->FUN_00a37510(pkObject, cloning);
+    self->NiBlendInterpolator_CopyMembers(pkObject, cloning);
     pkObject->m_bBoolValue = self->m_bBoolValue;
     return pkObject;
 }
@@ -268,17 +269,17 @@ struct M76Stream
 };
 struct M76Obj
 {
-    void FUN_00a37ec0(M76Stream*);
+    void NiBlendInterpolator_SaveBinary(M76Stream*);
     char pad[0x30 - 0];
     void FUN_00a56920(M76Stream*);
 };
-// Writes the object's base data via FUN_00a37ec0, then writes one byte at offset 0x30 through the stream's output bin.
+// Writes the object's base data via NiBlendInterpolator_SaveBinary, then writes one byte at offset 0x30 through the stream's output bin.
 // @fnv 0x00a56920
 // pdb: NiBlendBoolInterpolator::IsEqual | NiBlendBoolInterpolator.obj | fnv360_0822_debug, objrun, low, conflict (skyrim: NiBlendBoolInterpolator::SaveBinary)
 // pdb params: pkObject
 void __fastcall FUN_00a56920(M76Obj* self, int, M76Stream* stream)
 {
-    self->FUN_00a37ec0(stream);
+    self->NiBlendInterpolator_SaveBinary(stream);
     M76Bin* __restrict out = stream->output;
     unsigned int size = 1;
     out->position += out->write(out, reinterpret_cast<char*>(self) + 0x30, 1, &size, 1);
@@ -308,24 +309,24 @@ struct M76Obj
 {
     char pad[0x30];
     unsigned char m_bBoolValue;
-    void FUN_00a38080(M76Arr*);
+    void NiBlendInterpolator_GetViewerStrings(M76Arr*);
 };
 struct M76Glob
 {
     int pad;
 };
 extern M76Glob* g_011f407c;
-char* __cdecl FUN_00a7d330(M76Glob*);
-char* __cdecl FUN_00a7d410(const char*, unsigned int);
-// Calls FUN_00a38080, then appends the result of FUN_00a7d330 and the formatted "m_bBoolValue" string to pkStrings.
+char* __cdecl NiGetViewerString_2(M76Glob*);
+char* __cdecl NiGetViewerString_3(const char*, unsigned int);
+// Calls NiBlendInterpolator_GetViewerStrings, then appends the result of NiGetViewerString_2 and the formatted "m_bBoolValue" string to pkStrings.
 // @fnv 0x00a56960
 // pdb: NiBlendBoolInterpolator::GetViewerStrings | NiBlendBoolInterpolator.obj | fnv360_0822_retail, ustr_rel, medium
 // pdb params: pkStrings
 void __fastcall AddBoolValueStrings(M76Obj* self, int, M76Arr* pkStrings)
 {
-    self->FUN_00a38080(pkStrings);
-    pkStrings->Add(FUN_00a7d330(g_011f407c));
-    pkStrings->Add(FUN_00a7d410("m_bBoolValue", self->m_bBoolValue));
+    self->NiBlendInterpolator_GetViewerStrings(pkStrings);
+    pkStrings->Add(NiGetViewerString_2(g_011f407c));
+    pkStrings->Add(NiGetViewerString_3("m_bBoolValue", self->m_bBoolValue));
 }
 }  // namespace fnv_00a56960
 
@@ -414,14 +415,14 @@ struct BlendBoolShell : public NiBlendBoolInterpolator
         }
         return false;
     }
-    bool FUN_00a56710(float, NiObjectNET*, bool&);
+    bool NiBlendBoolInterpolator_BlendValues(float, NiObjectNET*, bool&);
 };
 
 // Accumulates successful interpolator updates by normalized weight; when any update succeeds, sets both boolean values using a 0.5 threshold.
 // @fnv 0x00a56710
 // pdb: NiBlendBoolInterpolator::BlendValues | NiBlendBoolInterpolator.obj | fnv360_0822_retail, objrun, medium
 // pdb params: fTime, pkInterpTarget, bValue
-bool BlendBoolShell::FUN_00a56710(float fTime, NiObjectNET* pkInterpTarget, bool& bValue)
+bool BlendBoolShell::NiBlendBoolInterpolator_BlendValues(float fTime, NiObjectNET* pkInterpTarget, bool& bValue)
 {
     float fTotalValue = 0.0f;
     float fTotalWeight = 1.0f;

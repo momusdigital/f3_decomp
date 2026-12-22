@@ -81,12 +81,12 @@ class hkpVelocityConstraintMotor_d861 : public hkpLimitedForceConstraintMotor_d8
           m_bUseVelocityTarget(o.m_bUseVelocityTarget)
     {}
 
-    hkpVelocityConstraintMotor_d861* FUN_00d861c0() const;
+    hkpVelocityConstraintMotor_d861* hkpVelocityConstraintMotor_clone() const;
 };
 
 // Allocates a chunk from the thread memory holder and constructs a copy of this hkpVelocityConstraintMotor_d861 in it.
 // @f3 0x00a09700
-// Proposed name (inferred, medium confidence): hkpVelocityConstraintMotor::clone
+// name: inferred, medium confidence: hkpVelocityConstraintMotor::clone
 extern unsigned long DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -94,7 +94,7 @@ struct hkThreadMemory_d861c0 {
     void* allocateChunk(int nbytes, int cl);
 };
 
-hkpVelocityConstraintMotor_d861* hkpVelocityConstraintMotor_d861::FUN_00d861c0() const
+hkpVelocityConstraintMotor_d861* hkpVelocityConstraintMotor_d861::hkpVelocityConstraintMotor_clone() const
 {
     hkThreadMemory_d861c0* threadMemory = (hkThreadMemory_d861c0*)TlsGetValue(DAT_010f3170);
     void* mem = threadMemory->allocateChunk(sizeof(hkpVelocityConstraintMotor_d861), 0x2c);

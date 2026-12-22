@@ -114,11 +114,11 @@ struct FUN_00dbdb10_buf
 };
 struct FUN_00dc1670_Obj
 {
-    void FUN_00dc1670();
+    void hkStructureLayout_Constructor();
 };
 struct FUN_00e02bb0_Obj
 {
-    void FUN_00e02bb0(void* a);
+    void hkPlatformObjectWriter_Constructor(void* a);
 };
 struct FUN_00e02ef0_Obj
 {
@@ -130,7 +130,7 @@ struct FUN_00e02a80_Obj
 };
 struct FUN_00e02c70_Obj
 {
-    void FUN_00e02c70();
+    void hkPlatformObjectWriter_Destructor();
 };
 void __cdecl chasePointers(void* a, void* b, void* c);
 extern "C" void __cdecl GetOrAddString(void);
@@ -277,7 +277,7 @@ template <class T> class hkArrayXdbdd40
         m_iElementCount++;
     }
 };
-extern "C" char* __cdecl FUN_00cb1410(const char* str);
+extern "C" char* __cdecl hkString_strDup(const char* str);
 class hkStringMapXdbdd40
 {
   public:
@@ -295,7 +295,7 @@ class hkStringPoolXdbdd40
 };
 struct S00dbde40_Base
 {
-    int __thiscall FUN_00dbddc0(int a, int b, int c);
+    int __thiscall hkPackfileWriter_findSectionFor(int a, int b, int c);
 };
 struct S00dbde40_Entry
 {
@@ -352,7 +352,7 @@ struct S00dbde40_Obj : public S00dbde40_Base
     int unk94;
     int unk98;
 
-    void __thiscall FUN_00dbde40(int a, int b, int c, int d, int e);
+    void __thiscall hkPackfileWriter_addPendingWrite(int a, int b, int c, int d, int e);
 };
 void* __cdecl FUN_00c85750(void);
 void __cdecl ResizeAudioStream(void* a, void* b, int c);
@@ -534,11 +534,11 @@ struct hkClassE4D
 extern hkClassE4D g_kClassAE4D;
 extern hkClassE4D g_kClassBE4D;
 extern hkClassE4D g_kClassCE4D;
-class FUN_00dbe4d0 : public hkReferencedObjectE4D
+class hkPackfileWriter_Constructor : public hkReferencedObjectE4D
 {
   public:
-    FUN_00dbe4d0() throw();
-    virtual ~FUN_00dbe4d0();
+    hkPackfileWriter_Constructor() throw();
+    virtual ~hkPackfileWriter_Constructor();
     hkArrayE4D<void*> m_sections;
     hkPointerMapE4D m_kObjectNameMap;
     hkPointerMapE4D m_kObjectIndexMap;
@@ -639,7 +639,7 @@ struct S00dbddc0_cls : public S00dbddc0_Base
     S00dbddc0_Sub9C m_sub9c;
     S00dbddc0_SubA8 m_suba8;
 
-    int __thiscall FUN_00dbddc0(int a1, S00dbddc0_Node* a2, int a3);
+    int __thiscall hkPackfileWriter_findSectionFor(int a1, S00dbddc0_Node* a2, int a3);
 };
 
 struct TaggedName
@@ -698,7 +698,7 @@ inline StackRouter* router()
     return (StackRouter*)FUN_00c85750();
 }
 
-int __cdecl FUN_00cb0fa0(const char*, const char*) throw();
+int __cdecl hkString_strCmp(const char*, const char*) throw();
 template <class T> struct Array
 {
     T* data;
@@ -766,7 +766,7 @@ struct Message
 {
     int field00, field04, field08;
     void __thiscall FUN_00cb1600(char*, int) throw();
-    Message* __thiscall FUN_00cc01c0(const char*) throw();
+    Message* __thiscall hkOstream_OperatorShiftLeft_2(const char*) throw();
     Message* __thiscall WriteName(const void*) throw();
     void __thiscall FUN_00cc00e0() throw();
     Message(char* buffer, int size) throw()
@@ -815,7 +815,7 @@ struct RawStackAllocator
     char* marker;
     char* end;
     void* __thiscall FUN_008f6d30(int bytes, int memoryClass);
-    void __thiscall FUN_008f6d90(void* data, int bytes, int memoryClass);
+    void __thiscall hkThreadMemory_deallocateChunk(void* data, int bytes, int memoryClass);
     static __forceinline RawStackAllocator* get()
     {
         return FUN_00d9b080(DAT_010f3170);
@@ -844,14 +844,14 @@ template <class T> struct F3Array
         {
             int count = capacity & 0x3fffffff;
             RawStackAllocator* allocator = RawStackAllocator::get();
-            allocator->FUN_008f6d90(data, count * sizeof(T), 0x17);
+            allocator->hkThreadMemory_deallocateChunk(data, count * sizeof(T), 0x17);
         }
     }
 };
 template <class T> struct F3LocalArray : F3Array<T>
 {
     T* initial;
-    static void __cdecl FUN_00901f10(void* array, int elementSize);
+    static void __cdecl hkArrayUtil__reserveMore(void* array, int elementSize);
     __forceinline F3LocalArray(int count)
     {
         data = 0;
@@ -871,7 +871,7 @@ template <class T> struct F3LocalArray : F3Array<T>
     __forceinline void AddBack(T value)
     {
         if (size == (capacity & 0x3fffffff))
-            FUN_00901f10(this, sizeof(T));
+            hkArrayUtil__reserveMore(this, sizeof(T));
         data[size++] = value;
     }
 };
@@ -907,14 +907,14 @@ Ragdoll* __cdecl hkaRagdollUtils_createRagdollInstanceFromSkeleton(Skeleton* ske
         {
             RigidBody* candidate = bodies.data[j];
             const char* name = ((RigidBodyLayout*)candidate)->name;
-            if (name && FUN_00cb0fa0(name, bone.name.tagged) == 0)
+            if (name && hkString_strCmp(name, bone.name.tagged) == 0)
             {
                 if (!body)
                     body = candidate;
                 else
                 {
                     Message message(buffer, 512);
-                    message.FUN_00cc01c0("Some RBS have duplicated names : ")->FUN_00cc01c0((const char*)name);
+                    message.hkOstream_OperatorShiftLeft_2("Some RBS have duplicated names : ")->hkOstream_OperatorShiftLeft_2((const char*)name);
                     DAT_010f3364->report(1, 0xabba98aa, buffer, ".\\Utils\\hkaRagdollUtils.cpp", 0x283);
                     message.FUN_00cc00e0();
                 }
@@ -943,10 +943,10 @@ Ragdoll* __cdecl hkaRagdollUtils_createRagdollInstanceFromSkeleton(Skeleton* ske
                 else
                 {
                     Message message(buffer, 512);
-                    message.FUN_00cc01c0("Found more than one constraint between rigid bodies ")
-                        ->FUN_00cc01c0((const char*)((RigidBodyLayout*)a)->getName())
-                        ->FUN_00cc01c0(" and ")
-                        ->FUN_00cc01c0((const char*)((RigidBodyLayout*)b)->getName());
+                    message.hkOstream_OperatorShiftLeft_2("Found more than one constraint between rigid bodies ")
+                        ->hkOstream_OperatorShiftLeft_2((const char*)((RigidBodyLayout*)a)->getName())
+                        ->hkOstream_OperatorShiftLeft_2(" and ")
+                        ->hkOstream_OperatorShiftLeft_2((const char*)((RigidBodyLayout*)b)->getName());
                     DAT_010f3364->report(1, 0xabba82ff, buffer, ".\\Utils\\hkaRagdollUtils.cpp", 0x2a9);
                     message.FUN_00cc00e0();
                 }
@@ -955,7 +955,7 @@ Ragdoll* __cdecl hkaRagdollUtils_createRagdollInstanceFromSkeleton(Skeleton* ske
         if (!constraint)
         {
             Message message(buffer, 512);
-            message.FUN_00cc01c0("Couldn't find constraint for bone : ")->FUN_00cc01c0(bone.name.tagged);
+            message.hkOstream_OperatorShiftLeft_2("Couldn't find constraint for bone : ")->hkOstream_OperatorShiftLeft_2(bone.name.tagged);
             DAT_010f3364->report(1, 0xabba9f9f, buffer, ".\\Utils\\hkaRagdollUtils.cpp", 0x2b0);
             message.FUN_00cc00e0();
             return 0;
@@ -966,7 +966,7 @@ Ragdoll* __cdecl hkaRagdollUtils_createRagdollInstanceFromSkeleton(Skeleton* ske
     {
         {
             Message message(buffer, 512);
-            message.FUN_00cc01c0("Some bones have no name - can't create rag doll");
+            message.hkOstream_OperatorShiftLeft_2("Some bones have no name - can't create rag doll");
             DAT_010f3364->report(1, 0xabbae6a2, buffer, ".\\Utils\\hkaRagdollUtils.cpp", 0x2bb);
             message.FUN_00cc00e0();
         }
@@ -975,7 +975,7 @@ Ragdoll* __cdecl hkaRagdollUtils_createRagdollInstanceFromSkeleton(Skeleton* ske
     if (!matchedBodies.size)
     {
         Message message(buffer, 512);
-        message.FUN_00cc01c0("Skeleton has no associated rigid bodies - can't create rag doll");
+        message.hkOstream_OperatorShiftLeft_2("Skeleton has no associated rigid bodies - can't create rag doll");
         DAT_010f3364->report(1, 0xabbae6e4, buffer, ".\\Utils\\hkaRagdollUtils.cpp", 0x2c2);
         message.FUN_00cc00e0();
         return 0;

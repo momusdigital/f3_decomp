@@ -47,15 +47,16 @@ struct hkBoolD46D
 class FUN_00d46d40_s
 {
   public:
-    const char* FUN_00d46d40();
+    const char* hkClass_getName();
     FUN_00d46d40_s* FUN_00d46d50();
 
     hkBoolD46D FUN_00d46d80(FUN_00d46d40_s* pkNode);
 };
 
 // @fnv 0x00e04e50
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpConvexPieceMeshShape::getFirstKey | hkpConvexPieceMeshShape.obj | fnv360_0822_retail, objrun_open, low
-int __cdecl FUN_00e04e50()
+int __cdecl hkpConvexPieceMeshShape_getFirstKey()
 {
     return 0;
 }
@@ -64,14 +65,14 @@ extern "C" void* DAT_010ea4dc[];
 // @f3 0x006d5980
 namespace f3m_006d5980 {
 struct Heap {
-    void FUN_0086ba60(void*);
+    void MemoryManager_Deallocate(void*);
 };
 extern Heap DAT_01090a78;
 
 struct Item {
     void FUN_006cdb80();
     ~Item() { FUN_006cdb80(); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct ListNode {
@@ -79,7 +80,7 @@ struct ListNode {
     ListNode* next;
     void FUN_006c8220();
     ~ListNode() { FUN_006c8220(); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct Owner {
@@ -141,7 +142,7 @@ struct hkBool
 
 struct FUN_00d46d40_s
 {
-    const char* FUN_00d46d40();
+    const char* hkClass_getName();
     hkBool FUN_00d46d80(FUN_00d46d40_s* other);
 };
 

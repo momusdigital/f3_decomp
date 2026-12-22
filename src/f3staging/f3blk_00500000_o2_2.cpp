@@ -274,15 +274,15 @@ struct Frustum { float left,right,top,bottom,nearPlane,farPlane; int ortho; };
 struct Update { float time; bool controllers,a,b,c,d; Update(float t):time(t),controllers(true),a(false),b(false),c(false),d(false){} };
 struct Model { virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc(); virtual void v10(); virtual const char* Get(); const char* text; unsigned short length; unsigned short cap; };
 struct Scene;
-struct Interpolator { int vptr,ref,unk8; unsigned short flags; bool Animated()const{return (flags>>5)&1;} void* FUN_00507b30(unsigned*,int*,unsigned char*); };
+struct Interpolator { int vptr,ref,unk8; unsigned short flags; bool Animated()const{return (flags>>5)&1;} void* NiTransformInterpolator_GetRotData(unsigned*,int*,unsigned char*); };
 struct Controller { virtual void v0();virtual void v4();virtual void v8();virtual void vc();virtual void v10();virtual void v14();virtual void v18();virtual void v1c();virtual void v20();virtual void v24();virtual void v28();virtual void v2c();virtual void v30();virtual void v34();virtual void v38();virtual void v3c();virtual void v40();virtual void v44();virtual void v48();virtual void v4c();virtual void v50();virtual void v54();virtual void v58();virtual void v5c();virtual void v60();virtual void v64();virtual void v68();virtual void v6c();virtual void v70();virtual void v74();virtual void v78();virtual void v7c();virtual void v80();virtual void v84();virtual void v88();virtual void v8c();virtual void v90();virtual void v94();virtual void v98();virtual void v9c();virtual void va0();virtual void va4();virtual void va8();virtual void vac();virtual void vb0();virtual void vb4();virtual void vb8();virtual void vbc();virtual void vc0();virtual Interpolator* Get(int); };
 struct Scene { virtual void v0(); virtual void Destroy(); long ref;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;Vec position;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;int unk8c;int unk90;int unk94;int unk98;int unk9c;Scene** children; unsigned short capacity,count;int unka8;int unkac;int unkb0;int unkb4;int unkb8;int unkbc;int unkc0;int unkc4;int unkc8;int unkcc;int unkd0;int unkd4;int unkd8;Frustum frustum;
 Scene* Child(){if(count<=0u)return 0; return children[0];}
 void IncRefCount(){InterlockedIncrement(&ref);} void DecRefCount(){if(!InterlockedDecrement(&ref))Destroy();}
 void FUN_008264c0(const Update&); Controller* FUN_00825200(const void*);
 };
-struct Loader { Scene* FUN_00429eb0(const char*,int,int,int,int,int); void FUN_00429640(const char*,int,int); void Release(const char* n){FUN_00429640(n,1,1);} }; extern Loader* DAT_0106ca70;
-extern void* __cdecl FUN_00424d50(const void*,void*);
+struct Loader { Scene* ModelLoader_LoadFile(const char*,int,int,int,int,int); void ModelLoader_ReleaseModel(const char*,int,int); void Release(const char* n){ModelLoader_ReleaseModel(n,1,1);} }; extern Loader* DAT_0106ca70;
+extern void* __cdecl BSFaceGenMorphData_DynamicCast(const void*,void*);
 extern void __cdecl FUN_00478ce0(Scene*,float);
 extern void __cdecl FUN_00887da0(const char*,...);
 extern char DAT_0108f40c, DAT_01091f5c, DAT_010926a0, DAT_01092698;
@@ -293,18 +293,18 @@ extern float DAT_0107197c,DAT_01071974,DAT_01071978;
 extern bool DAT_0107ba89,DAT_01071970,DAT_01071971;
 struct StateInner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;unsigned flags; bool Bit2(){return (flags>>2)&1;} bool Bit3(){return (flags>>3)&1;} bool Bit4(){return (flags>>4)&1;} }; struct State { int u0,u4,u8,uc,u10; StateInner* inner; };
 struct StateManager { State* FUN_007cf350(); }; extern StateManager DAT_0108d098;
-struct Event { int value,id; bool valid; void FUN_00bd00c0(int); }; struct EventManager { void FUN_00bcfcd0(Event*,const char*,int); }; extern EventManager* DAT_011790c8;
-struct FinalManager { void FUN_007785d0(); }; extern FinalManager* DAT_0107a104;
+struct Event { int value,id; bool valid; void BSSoundHandle_Play(int); }; struct EventManager { void BSAudio_GetSoundHandleByName(Event*,const char*,int); }; extern EventManager* DAT_011790c8;
+struct FinalManager { void PlayerCharacter_Setup3rdPersonCameraCaster(); }; extern FinalManager* DAT_0107a104;
 struct Target {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;Model model;int unk24;int unk28;int unk2c;int unk30;int unk34;int mode; int unk3c,unk40; unsigned flags; int unk48,unk4c,unk50,unk54; float blend; int unk5c,unk60,unk64; int input; NiPointer<Scene> scene; int unk70; char animated;
 bool Bit5(){return (flags>>5)&1;}
-void FUN_00507cd0(int,int);
+void BGSCameraShot_InitCamera(int,int);
 };
 // pdb: BGSCameraShot::InitCamera | BGSCameraShot.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apTargetRef, aeZoom
-void Target::FUN_00507cd0(int arg,int type){
- if ((model.length==0xffff?strlen(model.text):model.length)!=0) scene=DAT_0106ca70->FUN_00429eb0(model.Get(),0,1,1,0,0);
+void Target::BGSCameraShot_InitCamera(int arg,int type){
+ if ((model.length==0xffff?strlen(model.text):model.length)!=0) scene=DAT_0106ca70->ModelLoader_LoadFile(model.Get(),0,1,1,0,0);
  Scene* camera;
- if(scene.m_pObject) camera=(Scene*)FUN_00424d50(&DAT_0108f40c,scene->Child()); else camera=0;
+ if(scene.m_pObject) camera=(Scene*)BSFaceGenMorphData_DynamicCast(&DAT_0108f40c,scene->Child()); else camera=0;
  if(!camera){
  FUN_00887da0(&DAT_00dd0b20,model.Get());
  scene=0;
@@ -315,9 +315,9 @@ void Target::FUN_00507cd0(int arg,int type){
  if(Bit5()) FUN_00478ce0(scene.m_pObject,-DAT_0108d01c);
  scene->FUN_008264c0(update);
  if(animated==-1){ Controller* ctrl=scene->FUN_00825200(&DAT_01091f5c);
- if(ctrl){ Interpolator* interp=ctrl->Get(0); Interpolator* rot=(Interpolator*)FUN_00424d50(&DAT_010926a0,interp);
- if(rot){unsigned count; int keyType; unsigned char keyFlags; rot->FUN_00507b30(&count,&keyType,&keyFlags); if(count) animated=1;}
- else { rot=(Interpolator*)FUN_00424d50(&DAT_01092698,interp); if(rot && rot->Animated()) animated=1; }
+ if(ctrl){ Interpolator* interp=ctrl->Get(0); Interpolator* rot=(Interpolator*)BSFaceGenMorphData_DynamicCast(&DAT_010926a0,interp);
+ if(rot){unsigned count; int keyType; unsigned char keyFlags; rot->NiTransformInterpolator_GetRotData(&count,&keyType,&keyFlags); if(count) animated=1;}
+ else { rot=(Interpolator*)BSFaceGenMorphData_DynamicCast(&DAT_01092698,interp); if(rot && rot->Animated()) animated=1; }
  if(animated==-1)animated=0;
  }}
  if(scene->position==DAT_0108ec68) FUN_00887da0(&DAT_00dd0ae0,model.Get());
@@ -330,9 +330,9 @@ void Target::FUN_00507cd0(int arg,int type){
  DAT_01071974=0.0f; DAT_01071978=0.0f;
  DAT_010719cc=DAT_0108ec68; DAT_010719a0=DAT_0108ec68;
  State* state=DAT_0108d098.FUN_007cf350();
- if(state && !DAT_01071971){if( (state->inner->Bit2() || state->inner->Bit3() || state->inner->Bit4()) && mode==2){ Event event; DAT_01071971=true; DAT_011790c8->FUN_00bcfcd0(&event,&DAT_00dd0a6c,0x121);event.FUN_00bd00c0(0);}}
- else if(DAT_01071971 && mode!=2){Event event;DAT_01071971=false;DAT_011790c8->FUN_00bcfcd0(&event,&DAT_00dd0a5c,0x121);event.FUN_00bd00c0(0);}
- DAT_0107a104->FUN_007785d0();
+ if(state && !DAT_01071971){if( (state->inner->Bit2() || state->inner->Bit3() || state->inner->Bit4()) && mode==2){ Event event; DAT_01071971=true; DAT_011790c8->BSAudio_GetSoundHandleByName(&event,&DAT_00dd0a6c,0x121);event.BSSoundHandle_Play(0);}}
+ else if(DAT_01071971 && mode!=2){Event event;DAT_01071971=false;DAT_011790c8->BSAudio_GetSoundHandleByName(&event,&DAT_00dd0a5c,0x121);event.BSSoundHandle_Play(0);}
+ DAT_0107a104->PlayerCharacter_Setup3rdPersonCameraCaster();
 }
 }   // namespace f3m_00507cd0
 
@@ -340,7 +340,7 @@ void Target::FUN_00507cd0(int arg,int type){
 #include <windows.h>
 namespace f3m_00504f60 {
 // pdb: TESWorldSpace::InitializeData | TESWorldSpace.obj | fnv360_0822_retail, vtable, medium
-namespace G1365{extern float DAT_00dcfc60;}struct Reference1365{virtual void v0();virtual void Destroy();long references04;};struct Ref1365{Reference1365* object;void Clear(){Reference1365* previous=object;if(previous){if(!InterlockedDecrement(&previous->references04))previous->Destroy();object=0;}}};struct Map1365{virtual void Clear();unsigned int count04;void* buckets08;};struct World1365{unsigned int value00;unsigned int value04;unsigned int value08;unsigned int value0C;unsigned int value10;unsigned int value14;unsigned int value18;unsigned int value1C;unsigned int value20;unsigned int value24;unsigned int value28;unsigned int value2C;unsigned int value30;unsigned int value34;unsigned int value38;unsigned int value3C;unsigned int value40;unsigned int value44;unsigned int value48;unsigned char flags4C,unk4D;unsigned short parentFlags4E;unsigned int value50;unsigned int value54;unsigned int value58;unsigned int value5C;unsigned int value60;unsigned int value64;unsigned int value68;Ref1365 reference6C;unsigned int value70;unsigned int value74;unsigned int value78;float value7C;unsigned int value80;unsigned int value84;unsigned int value88;unsigned int value8C;float value90;float value94;float value98;unsigned int value9C;unsigned int valueA0;unsigned int valueA4;unsigned int valueA8;unsigned int valueAC;unsigned int valueB0;unsigned int valueB4;unsigned int valueB8;unsigned int valueBC;unsigned int valueC0;unsigned int valueC4;float valueC8;float valueCC;unsigned int valueD0;Map1365 mapD4;Map1365 mapE0;bool FUN_004543f0();void FUN_005042a0();void FUN_00504f60();};void World1365::FUN_00504f60(){value70=0;valueD0=0;flags4C=0;parentFlags4E=0;if(!FUN_004543f0())flags4C|=1;value7C=0.f;value40=0;value44=0;value90=1.f;value74=0;value78=0;value94=0.f;value98=0.f;FUN_005042a0();valueC8=G1365::DAT_00dcfc60;value9C=0;value48=0;valueCC=0.f;reference6C.Clear();mapD4.Clear();mapE0.Clear();}
+namespace G1365{extern float DAT_00dcfc60;}struct Reference1365{virtual void v0();virtual void Destroy();long references04;};struct Ref1365{Reference1365* object;void Clear(){Reference1365* previous=object;if(previous){if(!InterlockedDecrement(&previous->references04))previous->Destroy();object=0;}}};struct Map1365{virtual void Clear();unsigned int count04;void* buckets08;};struct World1365{unsigned int value00;unsigned int value04;unsigned int value08;unsigned int value0C;unsigned int value10;unsigned int value14;unsigned int value18;unsigned int value1C;unsigned int value20;unsigned int value24;unsigned int value28;unsigned int value2C;unsigned int value30;unsigned int value34;unsigned int value38;unsigned int value3C;unsigned int value40;unsigned int value44;unsigned int value48;unsigned char flags4C,unk4D;unsigned short parentFlags4E;unsigned int value50;unsigned int value54;unsigned int value58;unsigned int value5C;unsigned int value60;unsigned int value64;unsigned int value68;Ref1365 reference6C;unsigned int value70;unsigned int value74;unsigned int value78;float value7C;unsigned int value80;unsigned int value84;unsigned int value88;unsigned int value8C;float value90;float value94;float value98;unsigned int value9C;unsigned int valueA0;unsigned int valueA4;unsigned int valueA8;unsigned int valueAC;unsigned int valueB0;unsigned int valueB4;unsigned int valueB8;unsigned int valueBC;unsigned int valueC0;unsigned int valueC4;float valueC8;float valueCC;unsigned int valueD0;Map1365 mapD4;Map1365 mapE0;bool TESForm_IsDefaultForm_2();void TESWorldSpace_ClearSharableData();void TESWorldSpace_InitializeData();};void World1365::TESWorldSpace_InitializeData(){value70=0;valueD0=0;flags4C=0;parentFlags4E=0;if(!TESForm_IsDefaultForm_2())flags4C|=1;value7C=0.f;value40=0;value44=0;value90=1.f;value74=0;value78=0;value94=0.f;value98=0.f;TESWorldSpace_ClearSharableData();valueC8=G1365::DAT_00dcfc60;value9C=0;value48=0;valueCC=0.f;reference6C.Clear();mapD4.Clear();mapE0.Clear();}
 }   // namespace f3m_00504f60
 
 // @f3 0x00519040
@@ -348,11 +348,11 @@ namespace f3m_00519040 {
 
 namespace Remove173{
 extern CRITICAL_SECTION DAT_01071c00;
-struct List173{void FUN_00421610(void**);};
+struct List173{void BSSimpleList_Remove(void**);};
 extern List173 DAT_01071bbc,DAT_01071bac,DAT_01071bf0,DAT_01071bc8;
 // pdb: Script::RemoveDelayedScriptActionReference | TESScript.obj | fnv360_0721_retail, call_seq, medium
 // pdb params: apRef
-void __cdecl FUN_00519040(void* item){if(item){EnterCriticalSection(&DAT_01071c00);DAT_01071bbc.FUN_00421610(&item);DAT_01071bac.FUN_00421610(&item);DAT_01071bf0.FUN_00421610(&item);DAT_01071bc8.FUN_00421610(&item);LeaveCriticalSection(&DAT_01071c00);}}
+void __cdecl Script_RemoveDelayedScriptActionReference(void* item){if(item){EnterCriticalSection(&DAT_01071c00);DAT_01071bbc.BSSimpleList_Remove(&item);DAT_01071bac.BSSimpleList_Remove(&item);DAT_01071bf0.BSSimpleList_Remove(&item);DAT_01071bc8.BSSimpleList_Remove(&item);LeaveCriticalSection(&DAT_01071c00);}}
 }
 }   // namespace f3m_00519040
 

@@ -33,7 +33,7 @@ struct CloningProcess
 typedef char _sizecheck_NiCloningProcess[sizeof(CloningProcess) == 16 ? 1 : -1];
 struct FUN_00c31c90_shell : public NiPSysVolumeEmitter
 {
-    void FUN_00c31c90(CloningProcess*);
+    void NiPSysVolumeEmitter_ProcessClone(CloningProcess*);
 };
 
 class ShaderBufferRecord;
@@ -58,7 +58,7 @@ static inline void CallBaseProcessClone(NiPSysModifier* pThis, CloningProcess& k
 // @fnv 0x00c31c90
 // pdb: NiPSysVolumeEmitter::ProcessClone | NiPSysVolumeEmitter.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: kCloning
-void FUN_00c31c90_shell::FUN_00c31c90(CloningProcess* kCloning)
+void FUN_00c31c90_shell::NiPSysVolumeEmitter_ProcessClone(CloningProcess* kCloning)
 {
     CallBaseProcessClone(this, *kCloning);
     NiObject* pkClone = 0;
@@ -246,24 +246,25 @@ struct NameHolder_b9457
 };
 
 extern void* DAT_012027d8;
-void* __cdecl FUN_00a7d330(void* p);
+void* __cdecl NiGetViewerString_2(void* p);
 void* __cdecl FUN_00a7d5e0(const char* fmt, void* arg);
 
 struct FUN_00c31db0_cls
 {
     char unk00[0x54];
     NameHolder_b9457* m_pHolder;
-    void FUN_00c22780(NameArray_b9457* arr);
-    void FUN_00c31db0(NameArray_b9457* arr);
+    void NiPSysEmitter_GetViewerStrings(NameArray_b9457* arr);
+    void NiPSysVolumeEmitter_GetViewerStrings(NameArray_b9457* arr);
 };
 
 // @fnv 0x00c31db0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysVolumeEmitter::GetViewerStrings | NiPSysVolumeEmitter.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: pkStrings
-void FUN_00c31db0_cls::FUN_00c31db0(NameArray_b9457* arr)
+void FUN_00c31db0_cls::NiPSysVolumeEmitter_GetViewerStrings(NameArray_b9457* arr)
 {
-    FUN_00c22780(arr);
-    void* name = FUN_00a7d330(DAT_012027d8);
+    NiPSysEmitter_GetViewerStrings(arr);
+    void* name = NiGetViewerString_2(DAT_012027d8);
     unsigned int uiIndex = arr->m_usNum;
     if (uiIndex >= arr->m_usMax)
     {

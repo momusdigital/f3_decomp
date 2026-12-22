@@ -144,10 +144,10 @@ public:
 unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18;
 Entry* entries;
 unsigned count;
-void FUN_007a6880();
+void CombatGroupData_SortRangedMembers();
 };
 // pdb: CombatGroupData::SortRangedMembers | CombatGroupStrategy.obj | fnv360_0822_retail, call_seq, medium
-void Owner::FUN_007a6880() {
+void Owner::CombatGroupData_SortRangedMembers() {
 unsigned n=count;
 Vec* points=(Vec*)_alloca(n*sizeof(Vec));
 Vec center=DAT_011f426c;
@@ -397,10 +397,10 @@ unsigned unk0c() {return formID;}
 void SetGridPosition(float f) {gridPosition=f;}
 };
 extern const char DAT_00db3438[];
-struct WorldHandle { Obj* FUN_00410f00(); };
+struct WorldHandle { Obj* ExtraDataList_GetbhkWorld(); };
 extern Obj* DAT_01071564;
 struct Cell { unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,flags; WorldHandle world;
-Obj* FUN_004543c0() { return (flags&1)?world.FUN_00410f00():DAT_01071564; }
+Obj* FUN_004543c0() { return (flags&1)?world.ExtraDataList_GetbhkWorld():DAT_01071564; }
 };
 extern int DAT_00f707e0;
 struct SettingColl { int* Int() {return &DAT_00f707e0;} };
@@ -409,7 +409,7 @@ extern const char DAT_00e1bbc4[],DAT_00e1bb88[];
 extern void* DAT_0116d6e0;
 extern const float DAT_00e1b70c;
 extern float DAT_00f70870,DAT_00f7086c,DAT_00f70868,DAT_00f70864,DAT_00f70860,DAT_00f7085c;
-Obj* FUN_00aab350(Obj*,const char*,int);
+Obj* BSUtilities_GetObjectByName(Obj*,const char*,int);
 void __cdecl FUN_00887da0(const char*,...);
 struct FixedStr {void* p;};
 inline FixedStr& Fixed() {return *(FixedStr*)DAT_0116d6e0;}
@@ -420,18 +420,18 @@ struct FloatConfiguredObject { CopyMaps maps; Point scale; FloatConfiguredObject
 void* __cdecl FUN_0089eb90(unsigned);
 void __cdecl FUN_0089ed40(void*);
 struct BigObj : Obj { static void* operator new(unsigned n) {return FUN_0089eb90(n);} static void operator delete(void* p) {FUN_0089ed40(p);} unsigned unka8; BigObj(int); };
-struct Rnd { unsigned FUN_0086c4b0(int); float F() {unsigned r=FUN_0086c4b0(-1);return (float)r*4.656612873077393e-10-1.0;} };
+struct Rnd { unsigned BSRandom_UnsignedInt(int); float F() {unsigned r=BSRandom_UnsignedInt(-1);return (float)r*4.656612873077393e-10-1.0;} };
 Rnd* FUN_0044a2d0();
 struct InitBase {unsigned* vtable;unsigned unk04,unk08,unk0c,unk10; InitBase(void*);};
 extern unsigned DAT_00dce0cc[];
-struct InitObj:InitBase {static void* operator new(unsigned n) {return FUN_0089eb90(n);} static void operator delete(void* p) {FUN_0089ed40(p);} InitObj(void* p):InitBase(p) {vtable=DAT_00dce0cc;} void FUN_008da000(void*);};
+struct InitObj:InitBase {static void* operator new(unsigned n) {return FUN_0089eb90(n);} static void operator delete(void* p) {FUN_0089ed40(p);} InitObj(void* p):InitBase(p) {vtable=DAT_00dce0cc;} void bhkNiCollisionObject_SetWorldObject(void*);};
 struct Sphere {unsigned unk00,unk04;void* shape;unsigned unk0c,unk10;static void* operator new(unsigned n) {return FUN_0089eb90(n);} static void operator delete(void* p) {FUN_0089ed40(p);} Sphere(float,bool);void* GetShape(){return shape;}};
 extern unsigned DAT_00f79e58;
 inline unsigned Filter(int layer,void*,int) {unsigned x=(DAT_00f79e58+1)&0xffff;DAT_00f79e58=x;if(!x)DAT_00f79e58=x=10;return (x<<16)|layer;}
 struct Temp622 {unsigned value; Temp622* Ctor(int a,void* b,int c) {value=Filter(a,b,c);return this;} void* FUN_00559450() {return (void*)value;} };
 inline void* FUN_005dbe10() {return 0;}
 extern unsigned DAT_010f3170;
-struct Memory {void FUN_008f6d90(void*,unsigned,int);};
+struct Memory {void hkThreadMemory_deallocateChunk(void*,unsigned,int);};
 struct Big {
 unsigned filter;void* material;unsigned unk08; void* data;int size,capacity; unsigned unk18,unk1c;
 unsigned filter2;void* material2;
@@ -477,9 +477,9 @@ void FUN_0056d360(unsigned char x) {motion=x;}
 void FUN_005076c0(float x) {factor=x;}
 void FUN_0056f0f0(void* x) {filter=(unsigned)x;filter2=(unsigned)x;}
 void FUN_0056f110(Sphere* p) {void* x=p?p->GetShape():0;material=x;material2=x;}
-~Big() {if(((unsigned)capacity&0x80000000)==0) {int n=capacity&0x3fffffff;Memory* m=(Memory*)TlsGetValue(DAT_010f3170);m->FUN_008f6d90(data,n*8,0x17);}}
+~Big() {if(((unsigned)capacity&0x80000000)==0) {int n=capacity&0x3fffffff;Memory* m=(Memory*)TlsGetValue(DAT_010f3170);m->hkThreadMemory_deallocateChunk(data,n*8,0x17);}}
 };
-struct Body {unsigned unk00,unk04;void* body;unsigned unk0c,unk10,unk14,unk18;static void* operator new(unsigned n) {return FUN_0089eb90(n);} static void operator delete(void* p) {FUN_0089ed40(p);} Body(Big*);void* FUN_004ae750(){return this?body:0;}void FUN_00900ad0(void*);};
+struct Body {unsigned unk00,unk04;void* body;unsigned unk0c,unk10,unk14,unk18;static void* operator new(unsigned n) {return FUN_0089eb90(n);} static void operator delete(void* p) {FUN_0089ed40(p);} Body(Big*);void* FUN_004ae750(){return this?body:0;}void bhkRigidBody_AddActCon(void*);};
 struct Acc { static void* operator new(unsigned n) {return FUN_0089eb90(n);} static void operator delete(void* p) {FUN_0089ed40(p);}
 unsigned unk00;
 unsigned unk04;
@@ -550,7 +550,7 @@ unsigned unk3c;
 Liquid(S1fc*);
 };
 void bhkWorld_UpdatePosition(Obj*,int,int);
-bool FUN_004e8d80(void*);void FUN_004ef0a0(void*);void PrepareObjectWithNoLightingRecurse(Obj*);void FUN_00837ec0(Obj*);
+bool TESObjectREFR_HasAddonFlags(void*);void TESObjectREFR_AddMasterParticleAddonNodes(void*);void PrepareObjectWithNoLightingRecurse(Obj*);void NiTimeController_StartAnimations(Obj*);
 extern RTTI DAT_01091f04;
 struct Map {__declspec(noalias) bool FUN_00bea7b0(void*,Seq*&);};
 extern FixedStr** DAT_0106e7e4;
@@ -599,11 +599,11 @@ unsigned unk3c;
 unsigned unk40;
 unsigned unk44;
 float time;
-bool FUN_008aecd0(int,int,float,float,int,int);
+bool NiControllerSequence_Activate(int,int,float,float,int,int);
 void Free() {time=-3.4028234663852886e+38f;}
 float FUN_00508100() {return end;}
 };
-inline void Start(Ctrl*,Seq* seq,int a,int b,float c,float d,int e) {seq->FUN_008aecd0(a,b,c,d,e,0);}
+inline void Start(Ctrl*,Seq* seq,int a,int b,float c,float d,int e) {seq->NiControllerSequence_Activate(a,b,c,d,e,0);}
 class Explosion : public VBase {
 public:
 unsigned unk04;
@@ -646,7 +646,7 @@ bool IsNotCulled(){return FUN_008d6f30()==0;}
 float FUN_00644930(){return radius;}
 float FUN_00507e10(){return lifetime;}
 void FUN_00810550(float x){lifetime=x;}
-void FUN_007be880();
+void Explosion_Init3D();
 };
 FNV_STATIC_ASSERT(offsetof(Explosion, baseForm) == 0x1c);
 FNV_STATIC_ASSERT(offsetof(Explosion, angles) == 0x20);
@@ -659,7 +659,7 @@ FNV_STATIC_ASSERT(offsetof(Proj, gridPosition) == 0x74);
 FNV_STATIC_ASSERT(offsetof(Obj, unk1e) == 0x1e);
 FNV_STATIC_ASSERT(offsetof(Obj, children) == 0xa0);
 // pdb: Explosion::Init3D | Explosion.obj | fnv360_0822_retail, ustr, medium
-void Explosion::FUN_007be880()
+void Explosion::Explosion_Init3D()
 {
     GenerateNiNode(false);
     Obj* obj = (Obj*)GetNiNode();
@@ -675,7 +675,7 @@ void Explosion::FUN_007be880()
         }
         if (*setting.Int() == 0)
         {
-            TObj* named = (TObj*)FUN_00aab350(obj, DAT_00e1bbc4, 1);
+            TObj* named = (TObj*)BSUtilities_GetObjectByName(obj, DAT_00e1bbc4, 1);
             if (named)
             {
                 scale = FUN_00644930() / named->FUN_0043c490()->Len();
@@ -730,7 +730,7 @@ void Explosion::FUN_007be880()
                 info.FUN_0056f0f0(filter.Ctor(4, FUN_005dbe10(), 0)->FUN_00559450());
                 info.FUN_0056f110(shape);
                 Body* body = new Body(&info);
-                collision->FUN_008da000(body);
+                collision->bhkNiCollisionObject_SetWorldObject(body);
                 obj->Vdc(node, 1);
                 Acc* accumulator = new Acc;
                 accumulator->FUN_005468d0(0xe);
@@ -743,7 +743,7 @@ void Explosion::FUN_007be880()
                 actionInfo.fc = DAT_00f70860;
                 actionInfo.fd = DAT_00f7085c;
                 Liquid* action = new Liquid(&actionInfo);
-                body->FUN_00900ad0(action);
+                body->bhkRigidBody_AddActCon(action);
             }
             if (FUN_008d6f30() && FUN_008d6f30()->FUN_004543c0())
             {
@@ -766,8 +766,8 @@ void Explosion::FUN_007be880()
             Obj* world = (Obj*)FUN_008d6f30()->FUN_004543c0();
             world->Vd0(obj, 1, 1, 0, 1);
         }
-        if (obj->V0c() && FUN_004e8d80(obj->V0c()))
-            FUN_004ef0a0(obj->V0c());
+        if (obj->V0c() && TESObjectREFR_HasAddonFlags(obj->V0c()))
+            TESObjectREFR_AddMasterParticleAddonNodes(obj->V0c());
         if (FUN_008d6f30() && FUN_008d6f30()->FUN_004543c0() && FUN_008d6f30()->FUN_004543c0()->FUN_004bae00())
         {
             Obj* world = (Obj*)FUN_008d6f30()->FUN_004543c0();
@@ -802,14 +802,14 @@ void Explosion::FUN_007be880()
                 FUN_00810550(sequence->FUN_00508100());
         }
         else
-            FUN_00837ec0(obj);
+            NiTimeController_StartAnimations(obj);
     }
 }
 
 }
 
 // @f3 0x007bfe30
-// FUN_007bfe30 (4698 bytes): explosion decal/impact placement, a port of FNV 0x009ae6e0.
+// Explosion_ApplyImpactDecals (4698 bytes): explosion decal/impact placement, a port of FNV 0x009ae6e0.
 // Compiled as /MT /O2 /GS /EHsc /Gy (the pack lists /Od /Oy-; the target is optimised code): full match there.
 // Fake matches: the dead comparison locals at the top of the function, and the named float in Floor().
 // Stand-in classes store their vtable through a 'vt' field bound to DAT_<address>.
@@ -837,7 +837,7 @@ class hkThreadMemory
     char* m_stackBase;
     char* m_stackEnd;
 
-    void FUN_008f6d90(void* p, int nbytes, int cls);
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int cls);
 
     static __forceinline hkThreadMemory& getInstance()
     {
@@ -896,7 +896,7 @@ class hkArray
     {
         if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
         {
-            hkThreadMemory::getInstance().FUN_008f6d90(m_data, getCapacity() * sizeof(T), 0x17);
+            hkThreadMemory::getInstance().hkThreadMemory_deallocateChunk(m_data, getCapacity() * sizeof(T), 0x17);
         }
     }
 
@@ -964,7 +964,7 @@ struct NiPoint3
     float FUN_00475250(const NiPoint3& p) const;
 };
 
-NiPoint3 __cdecl FUN_00468cd0(float f, const NiPoint3& p);
+NiPoint3 __cdecl OperatorMultiply(float f, const NiPoint3& p);
 
 inline NiPoint3 ScaleVec(float f, const NiPoint3& p)
 {
@@ -1133,7 +1133,7 @@ struct Big570
     int unkAC;
 
     Big570();
-    void FUN_0068daa0(const NiPoint3* to);
+    void bhkPickData_SetFrom(const NiPoint3* to);
     void SetFrom(const NiPoint3* from)
     {
         hkVector4 t;
@@ -1219,14 +1219,14 @@ struct ByteTag
 {
 };
 
-void __cdecl FUN_007bd3e0(void* data, int lo, int hi, ByteTag tag);
+void __cdecl hkAlgorithm_quickSortRecursive(void* data, int lo, int hi, ByteTag tag);
 
 template <typename T, typename L>
 __forceinline void hkQuickSort(T* data, int n, L less)
 {
     if (n > 1)
     {
-        FUN_007bd3e0(data, 0, n - 1, less);
+        hkAlgorithm_quickSortRecursive(data, 0, n - 1, less);
     }
 }
 
@@ -1335,7 +1335,7 @@ struct Shape
 };
 
 Shape* __cdecl FUN_00479c00(float size, Color4* color, int flag);
-Shape* __cdecl FUN_0047a4e0(const NiPoint3* a, Color4* ca, const NiPoint3* b, Color4* cb, int flag);
+Shape* __cdecl MakeLine(const NiPoint3* a, Color4* ca, const NiPoint3* b, Color4* cb, int flag);
 
 struct Params
 {
@@ -1375,12 +1375,12 @@ struct Params
 
 struct Mgr
 {
-    void FUN_0046b800(Params* prm, int a, int b);
+    void TESObjectCELL_AddDecal(Params* prm, int a, int b);
 };
 
 struct Drawer
 {
-    void FUN_00433df0(Shape* s, float t);
+    void TES_AddTempDebugObject(Shape* s, float t);
     int FUN_00435d00(NiPoint3* pos);
     Mgr* FUN_00434880(NiPoint3 pos);
 };
@@ -1394,7 +1394,7 @@ struct Proc
 };
 
 void* __cdecl FUN_004780d0(hkpCollidable* c);
-Proc* __cdecl FUN_004e7b90(void* r);
+Proc* __cdecl TESObjectREFR_FindReferenceFor3D(void* r);
 
 struct ShapeOwner2
 {
@@ -1412,7 +1412,7 @@ struct ShapeOwner
     int unk0c;
     int unk10;
 
-    int FUN_008f76a0(int key);
+    int bhkShape_GetSubshapeMaterial(int key);
     int GetMaterial() const
     {
         return unk10 & 0x1f;
@@ -1441,7 +1441,7 @@ extern World* DAT_01071564;
 
 struct ExtraList
 {
-    World* FUN_00410f00();
+    World* ExtraDataList_GetbhkWorld();
 };
 
 struct Cell
@@ -1465,7 +1465,7 @@ struct Cell
     {
         if (unk24 & 1)
         {
-            return unk28.FUN_00410f00();
+            return unk28.ExtraDataList_GetbhkWorld();
         }
         return DAT_01071564;
     }
@@ -1491,7 +1491,7 @@ struct Phantom
     int unk04;
     hkpWorldObject* unk08;
 
-    void FUN_0090e6c0(ProjList* list);
+    void bhkSimpleShapePhantom_GetFixedClosestPoints(ProjList* list);
     unsigned int GetFilterInfo()
     {
         hkpWorldObject* o = unk08;
@@ -1551,7 +1551,7 @@ struct Snd
     int unk08;
 
     void FUN_00bd0290(float x, float y, float z);
-    void FUN_00bd00c0(int a);
+    void BSSoundHandle_Play(int a);
 };
 
 struct SndMgr
@@ -1635,25 +1635,25 @@ struct Weap
 
 struct BaseForm
 {
-    Weap* FUN_004a5280(int material);
+    Weap* BGSExplosion_GetImpactData(int material);
 };
 
 struct Query
 {
     void FUN_00569c20(int a);
-    void FUN_00569e40(World* w);
-    void FUN_00569c60(NiPoint3* pos, NodeList* out);
+    void DecalCaster_Add(World* w);
+    void DecalCaster_GetPenetrations(NiPoint3* pos, NodeList* out);
 };
 
-Query* __cdecl FUN_0056a180(float radius, int flag);
-void __cdecl FUN_008f4400(unsigned int a, unsigned int b, bool c);
+Query* __cdecl DecalCaster_GetInstance(float radius, int flag);
+void __cdecl bhkCollisionFilter_SetLayerCollision(unsigned int a, unsigned int b, bool c);
 float __cdecl FUN_0044a330(float lo, float hi);
 float __cdecl RandomFloatTwoPi();
-bool __cdecl FUN_004768c0(NiPoint3 pos, Shape* camera, float radius);
+bool __cdecl PointInFrustum(NiPoint3 pos, Shape* camera, float radius);
 void* __cdecl FUN_004756f0(hkpCollidable* ref);
-Shape* __cdecl FUN_008f1bf0(hkpCollidable* ref);
-bool __cdecl FUN_00469000(Proc* u, int flag);
-void __cdecl FUN_005b4d20(Cell* cell, float duration, char* name, NiPoint3 dir, NiPoint3 pos, float scale, int a,
+Shape* __cdecl bhkUtilFunctions_GetNiAVObject(hkpCollidable* ref);
+bool __cdecl BGSDecalManager_IsValidDecalImpact(Proc* u, int flag);
+void __cdecl BSTempEffectParticle_Spawn(Cell* cell, float duration, char* name, NiPoint3 dir, NiPoint3 pos, float scale, int a,
                           int b);
 void __cdecl FUN_00930570();
 
@@ -1803,9 +1803,9 @@ class Obj
     NiPoint3 unkE0;
     NiPoint3 unkEC;
 
-    void FUN_007bcff0();
-    void FUN_007bf200();
-    void FUN_007bfe30();
+    void Explosion_ApplyForces();
+    void Explosion_ProcessTargets();
+    void Explosion_ApplyImpactDecals();
 
     Cell* GetParentCell()
     {
@@ -1818,7 +1818,7 @@ class Obj
 };
 
 // pdb: Explosion::ApplyImpactDecals | Explosion.obj | fnv360_0822_retail, call_seq, medium
-void Obj::FUN_007bfe30()
+void Obj::Explosion_ApplyImpactDecals()
 {
     if (unk98 == 0)
         return;
@@ -1838,14 +1838,14 @@ void Obj::FUN_007bfe30()
     bool same7 = unkE0 == unkEC;
     bool same8 = unkE0 == unkEC;
     if (unkDC > 0 && unkCE && !unkCF)
-        FUN_007bcff0();
+        Explosion_ApplyForces();
     if (unkCD && !unkCC)
     {
         unkCC = true;
         hkLocalArray<hkpRootCdPoint> res(DAT_00f61ff8);
         ProjList list(res.begin(), DAT_00f61ff8);
         FUN_00930570();
-        unk98->FUN_0090e6c0(&list);
+        unk98->bhkSimpleShapePhantom_GetFixedClosestPoints(&list);
         if (list.HasHits())
             hkSort(res.begin(), list.GetCount());
         if (DAT_00f707ec > 1)
@@ -1860,9 +1860,9 @@ void Obj::FUN_007bfe30()
                 Shape* s = FUN_00479c00(1.5f, &c, 1);
                 s->FUN_008268a0();
                 s->SetPos(&a);
-                DAT_0107a0d8->FUN_00433df0(s, 10.0f);
-                s = FUN_0047a4e0(&a, &c, &(a + b * 10.0f), &c, 1);
-                DAT_0107a0d8->FUN_00433df0(s, 10.0f);
+                DAT_0107a0d8->TES_AddTempDebugObject(s, 10.0f);
+                s = MakeLine(&a, &c, &(a + b * 10.0f), &c, 1);
+                DAT_0107a0d8->TES_AddTempDebugObject(s, 10.0f);
             }
         }
         bool done = false;
@@ -1872,7 +1872,7 @@ void Obj::FUN_007bfe30()
             if (e.unk28)
             {
                 void* r = FUN_004780d0(e.unk28);
-                Proc* u = FUN_004e7b90(r);
+                Proc* u = TESObjectREFR_FindReferenceFor3D(r);
                 if (!u || !u->IsDead())
                 {
                     NiPoint3 pos;
@@ -1888,7 +1888,7 @@ void Obj::FUN_007bfe30()
                         w = dir * 32.0f;
                     }
                     p.SetFrom(&v);
-                    p.FUN_0068daa0(&w);
+                    p.bhkPickData_SetFrom(&w);
                     p.SetFilter(unk98 ? unk98->GetFilterInfo() : 0);
                     p.SetCollector(&q);
                     int target = 0x20;
@@ -1904,7 +1904,7 @@ void Obj::FUN_007bfe30()
                                 HitInfo h(*p.GetCollector()->GetEntryAt(k));
                                 hkpCollidable* c2 = h.unk50.m_ptr;
                                 void* r2 = FUN_004780d0(c2);
-                                Proc* u2 = FUN_004e7b90(r2);
+                                Proc* u2 = TESObjectREFR_FindReferenceFor3D(r2);
                                 if (r == r2)
                                 {
                                     found = true;
@@ -1921,7 +1921,7 @@ void Obj::FUN_007bfe30()
                                     {
                                         ShapeOwner* ow = GetOwner(c2->GetShape());
                                         if (ow)
-                                            target = ow->FUN_008f76a0(last);
+                                            target = ow->bhkShape_GetSubshapeMaterial(last);
                                     }
                                 }
                                 else if (!u2 || !u2->IsDead())
@@ -1942,34 +1942,34 @@ void Obj::FUN_007bfe30()
                             Shape* s = FUN_00479c00(5.0f, &c, 1);
                             s->FUN_008268a0();
                             s->SetPos(&unkE0);
-                            DAT_0107a0d8->FUN_00433df0(s, 10.0f);
-                            s = FUN_0047a4e0(&unkE0, &c, &(unkE0 + unkEC * 20.0f), &c, 1);
-                            DAT_0107a0d8->FUN_00433df0(s, 10.0f);
+                            DAT_0107a0d8->TES_AddTempDebugObject(s, 10.0f);
+                            s = MakeLine(&unkE0, &c, &(unkE0 + unkEC * 20.0f), &c, 1);
+                            DAT_0107a0d8->TES_AddTempDebugObject(s, 10.0f);
                         }
                         done = true;
-                        Weap* wt = unk1c->FUN_004a5280(target);
+                        Weap* wt = unk1c->BGSExplosion_GetImpactData(target);
                         if (wt)
                         {
                             bool flag = true;
                             NiPoint3 dd = pos - *GetCameraNode()->GetWorldPos();
                             if (DAT_0107a0f2 || dd.Length() > DAT_00f60504 ||
-                                !FUN_004768c0(pos, GetCameraNode(), 32.0f))
+                                !PointInFrustum(pos, GetCameraNode(), 32.0f))
                                 flag = false;
                             void* proj = wt->unk48;
                             if (proj)
                             {
                                 float spd = FUN_0044a330(wt->GetMin(), wt->GetMax());
-                                Query* qq = FUN_0056a180(spd, 1);
+                                Query* qq = DecalCaster_GetInstance(spd, 1);
                                 qq->FUN_00569c20(0);
-                                FUN_008f4400(0x27, 8, false);
-                                FUN_008f4400(0x27, 0x1d, false);
+                                bhkCollisionFilter_SetLayerCollision(0x27, 8, false);
+                                bhkCollisionFilter_SetLayerCollision(0x27, 0x1d, false);
                                 Cell* p2 = GetParentCell();
                                 World* t;
                                 if (p2 && (t = p2->GetWorld()) != 0)
                                 {
-                                    qq->FUN_00569e40(t);
+                                    qq->DecalCaster_Add(t);
                                     NodeList nl;
-                                    qq->FUN_00569c60(&pos, &nl);
+                                    qq->DecalCaster_GetPenetrations(&pos, &nl);
                                     int n = nl.unk0c;
                                     float fade = RandomFloatTwoPi();
                                     unsigned char cc = (unsigned char)Floor(FUN_0044a330(0.0f, 4.0f));
@@ -2014,10 +2014,10 @@ void Obj::FUN_007bfe30()
                                                 }
                                                 else
                                                 {
-                                                    node = FUN_008f1bf0(ref);
+                                                    node = bhkUtilFunctions_GetNiAVObject(ref);
                                                 }
-                                                Proc* u3 = FUN_004e7b90(node);
-                                                if (!isActor && (!u3 || !FUN_00469000(u3, 1)))
+                                                Proc* u3 = TESObjectREFR_FindReferenceFor3D(node);
+                                                if (!isActor && (!u3 || !BGSDecalManager_IsValidDecalImpact(u3, 1)))
                                                     continue;
                                                 Mgr* mg = DAT_0107a0d8->FUN_00434880(pos);
                                                 Params prm;
@@ -2042,7 +2042,7 @@ void Obj::FUN_007bfe30()
                                                 col.g = (float)(GetGValue(wt->GetColor()) / 255.0);
                                                 col.b = (float)(GetBValue(wt->GetColor()) / 255.0);
                                                 prm.unk60 = col;
-                                                mg->FUN_0046b800(&prm, 1, 0);
+                                                mg->TESObjectCELL_AddDecal(&prm, 1, 0);
                                             }
                                         }
                                     }
@@ -2069,7 +2069,7 @@ void Obj::FUN_007bfe30()
                                         a.FUN_00468d00();
                                         NiPoint3 b = dir;
                                         b.FUN_00468d00();
-                                        dv = FUN_00468cd0((float)(b.FUN_00475250(a) * 2.0), b) - a;
+                                        dv = OperatorMultiply((float)(b.FUN_00475250(a) * 2.0), b) - a;
                                         break;
                                     }
                                     default:
@@ -2077,7 +2077,7 @@ void Obj::FUN_007bfe30()
                                         dv.FUN_00468d00();
                                         break;
                                     }
-                                    FUN_005b4d20(GetParentCell(), wt->GetDuration(), name, dv, pos, 1.0f, 7, 0);
+                                    BSTempEffectParticle_Spawn(GetParentCell(), wt->GetDuration(), name, dv, pos, 1.0f, 7, 0);
                                 }
                             }
                             SndSrc* s1 = wt->unk4c;
@@ -2085,14 +2085,14 @@ void Obj::FUN_007bfe30()
                             {
                                 Snd snd = DAT_011790c8->FUN_00bcfc40(s1->GetName(), 0x4102, s1);
                                 snd.FUN_00bd0290(pos.x, pos.y, pos.z);
-                                snd.FUN_00bd00c0(0);
+                                snd.BSSoundHandle_Play(0);
                             }
                             SndSrc* s2 = wt->unk50;
                             if (s2)
                             {
                                 Snd snd = DAT_011790c8->FUN_00bcfc40(s2->GetName(), 0x4102, s2);
                                 snd.FUN_00bd0290(pos.x, pos.y, pos.z);
-                                snd.FUN_00bd00c0(0);
+                                snd.BSSoundHandle_Play(0);
                             }
                         }
                     }
@@ -2100,6 +2100,6 @@ void Obj::FUN_007bfe30()
             }
         }
         if (unkCD && !unkCE)
-            FUN_007bf200();
+            Explosion_ProcessTargets();
     }
 }

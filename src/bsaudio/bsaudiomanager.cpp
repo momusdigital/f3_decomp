@@ -371,7 +371,7 @@ struct BSAudioManagerThread
     unsigned int unk44;
     bool waiting48;
 
-    void __thiscall FUN_00aa6590(int, int);
+    void __thiscall BSTaskThread_ScalarDeletingDestructor(int, int);
     void FUN_00ae7ac0();
 };
 

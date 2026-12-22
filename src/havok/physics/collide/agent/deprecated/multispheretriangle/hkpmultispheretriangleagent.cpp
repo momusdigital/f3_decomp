@@ -95,20 +95,20 @@ extern float DAT_0104da48;
 extern unsigned char DAT_010ce7fc;
 struct CpuObject
 {
-    void FUN_00d38390(void*, void*, unsigned int, CpuCallData*);
-    void FUN_00d38e90(void*, void*, unsigned int, unsigned int);
+    void hkpMultiSphereTriangleAgent_getClosestPoints(void*, void*, unsigned int, CpuCallData*);
+    void hkpSymmetricAgentLinearCast_getClosestPoints(void*, void*, unsigned int, unsigned int);
 };
-// Builds a CpuCallData from fourth, DAT_0104da48 and DAT_010ce7fc, then forwards second, first and third to FUN_00d38390.
+// Builds a CpuCallData from fourth, DAT_0104da48 and DAT_010ce7fc, then forwards second, first and third to hkpMultiSphereTriangleAgent_getClosestPoints.
 // @fnv 0x00d38e90
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereTriangleAgent>::getClosestPoints | hkpMultiSphereTriangleAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void CpuObject::FUN_00d38e90(void* first, void* second, unsigned int third, unsigned int fourth)
+void CpuObject::hkpSymmetricAgentLinearCast_getClosestPoints(void* first, void* second, unsigned int third, unsigned int fourth)
 {
     CpuCallData data;
     data.value = fourth;
     data.bound = DAT_0104da48;
     data.descriptor = &DAT_010ce7fc;
-    FUN_00d38390(second, first, third, &data);
+    hkpMultiSphereTriangleAgent_getClosestPoints(second, first, third, &data);
 }
 
 struct FUN_00d37e10_sub
@@ -171,21 +171,21 @@ extern const unsigned vtable_010ce81c[];
 
 struct Operation
 {
-    void FUN_00d37ed0(unsigned second, unsigned first, unsigned third, CallbackState* callback);
-    void FUN_00d38a80(unsigned first, unsigned second, unsigned third, unsigned context);
+    void hkpMultiSphereTriangleAgent_getPenetrations(unsigned second, unsigned first, unsigned third, CallbackState* callback);
+    void hkpSymmetricAgentLinearCast_getPenetrations(unsigned first, unsigned second, unsigned third, unsigned context);
 };
 
-// Initialises a CallbackState with the given context and vtable, then calls FUN_00d37ed0 with the reordered arguments and the callback.
+// Initialises a CallbackState with the given context and vtable, then calls hkpMultiSphereTriangleAgent_getPenetrations with the reordered arguments and the callback.
 // @fnv 0x00d38a80
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereTriangleAgent>::getPenetrations | hkpMultiSphereTriangleAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void Operation::FUN_00d38a80(unsigned first, unsigned second, unsigned third, unsigned context)
+void Operation::hkpSymmetricAgentLinearCast_getPenetrations(unsigned first, unsigned second, unsigned third, unsigned context)
 {
     CallbackState callback;
     callback.context = context;
     callback.completed = false;
     callback.type = vtable_010ce81c;
-    FUN_00d37ed0(second, first, third, &callback);
+    hkpMultiSphereTriangleAgent_getPenetrations(second, first, third, &callback);
 }
 
 // Stand-in for the 12-byte record the callee receives by pointer.
@@ -206,12 +206,12 @@ extern char unk_10ce7fc[];
 
 // Callee at 0x00d386c0: __cdecl, four arguments,
 // the last one being a pointer to the record built on the stack.
-void __cdecl FUN_00d386c0(int unk04, int unk08, int unk0c, FUN_00d38ed0_Local* unk10);
+void __cdecl hkpMultiSphereTriangleAgent_staticGetClosestPoints(int unk04, int unk08, int unk0c, FUN_00d38ed0_Local* unk10);
 
 // @fnv 0x00d38ed0
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereTriangleAgent>::staticGetClosestPoints | hkpMultiSphereTriangleAgent.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl FUN_00d38ed0(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
 {
     FUN_00d38ed0_Local local;
 
@@ -219,7 +219,7 @@ void __cdecl FUN_00d38ed0(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
     local.unk08 = aiArg4;
     local.unk00 = unk_10ce7fc;
 
-    FUN_00d386c0(aiArg2, aiArg1, aiArg3, &local);
+    hkpMultiSphereTriangleAgent_staticGetClosestPoints(aiArg2, aiArg1, aiArg3, &local);
 }
 
 union __declspec(intrin_type) __declspec(align(16)) __m128
@@ -311,7 +311,7 @@ struct CollisionDistanceInfo
     int unk18;
     int unk1C;
 };
-void __cdecl FUN_00cd7850(const hkVector4& position, const hkVector4* triangle, const S_00d37e60_Plane& cache,
+void __cdecl hkpCollideTriangleUtil_closestPointTriangle_2(const hkVector4& position, const hkVector4* triangle, const S_00d37e60_Plane& cache,
                           CollisionDistanceInfo& result, void* featureOut);
 
 static __forceinline __m128 SetTransformedPoint(const __m128& c0, const __m128& c1, const __m128& c2, const __m128& t,
@@ -346,12 +346,12 @@ static __forceinline void TransformPointArray(const hkTransformf& t, const hkVec
 
 struct hkpMultiSphereTriangleAgent : S_00d37e60_TriAgent
 {
-    void FUN_00d37ed0(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const void* input,
+    void hkpMultiSphereTriangleAgent_getPenetrations(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const void* input,
                       hkpCdBodyPairCollector& collector);
 };
 
 // @fnv 0x00d37ed0
-void hkpMultiSphereTriangleAgent::FUN_00d37ed0(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const void* input,
+void hkpMultiSphereTriangleAgent::hkpMultiSphereTriangleAgent_getPenetrations(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const void* input,
                                                hkpCdBodyPairCollector& collector)
 {
     const hkpMultiSphereShape* msA = static_cast<const hkpMultiSphereShape*>(bodyA.m_pCollisionShape);
@@ -370,7 +370,7 @@ void hkpMultiSphereTriangleAgent::FUN_00d37ed0(const hkpCdBody& bodyA, const hkp
     {
         float radiusSum = triB->getRadius() + localSpheres[i].m_vComponents.m128_f32[3];
         CollisionDistanceInfo cpr;
-        FUN_00cd7850(worldSpheres[i], &triVertices[0], m_kTriangleNormal, cpr, 0);
+        hkpCollideTriangleUtil_closestPointTriangle_2(worldSpheres[i], &triVertices[0], m_kTriangleNormal, cpr, 0);
         if (cpr.distance < radiusSum)
         {
             collector.AddCdBodyPair(bodyA, bodyB);
@@ -379,5 +379,5 @@ void hkpMultiSphereTriangleAgent::FUN_00d37ed0(const hkpCdBody& bodyA, const hkp
     }
 }
 
-void __cdecl FUN_00cd7850(const hkVector4& position, const hkVector4* triangle, const S_00d37e60_Plane& cache,
+void __cdecl hkpCollideTriangleUtil_closestPointTriangle_2(const hkVector4& position, const hkVector4* triangle, const S_00d37e60_Plane& cache,
                           CollisionDistanceInfo& result, void* featureOut);

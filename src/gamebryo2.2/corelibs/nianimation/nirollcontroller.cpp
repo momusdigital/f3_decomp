@@ -92,14 +92,15 @@ struct A486F0Controller : A486F0ControllerBase {
     A486F0Controller() {}
     virtual ~A486F0Controller();
 
-    A486F0Object* FUN_00a486f0(A486F0CloningProcess& kCloning);
+    A486F0Object* NiLookAtController_CreateClone(A486F0CloningProcess& kCloning);
 };
 
 // Allocates a new controller, copies this object's state into it via the cloning process, and returns the clone.
 // @fnv 0x00a486f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiLookAtController::CreateClone | NiLookAtController.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: NiRollController::CreateClone)
 // pdb params: kCloning
-A486F0Object* A486F0Controller::FUN_00a486f0(A486F0CloningProcess& kCloning)
+A486F0Object* A486F0Controller::NiLookAtController_CreateClone(A486F0CloningProcess& kCloning)
 {
     A486F0Controller* pkClone = new A486F0Controller;
     CopyMemberData(pkClone, kCloning);
@@ -115,38 +116,38 @@ void __cdecl FUN_00a48560()
     FUN_00a57a70();
 }
 
-void __cdecl FUN_00a57ad0();
+void __cdecl BSSimpleArrayRefCounted_Destructor();
 // @fnv 0x00a48570
 // Only jumps to 0x006018f0.
 void __cdecl FUN_00a48570()
 {
-    FUN_00a57ad0();
+    BSSimpleArrayRefCounted_Destructor();
 }
 
-void __cdecl FUN_00a57b00();
+void __cdecl PathingRequest_Destructor();
 
 // @fnv 0x00a48580
 // pdb: PathingRequestFlee::GetType | PathingRequestFlee.obj | fnv360_0721_beta, objrun, medium
-void __cdecl FUN_00a48580() {
-    FUN_00a57b00();
+void __cdecl PathingRequestFlee_GetType() {
+    PathingRequest_Destructor();
 }
 
-void __cdecl FUN_00a57b20();
+void __cdecl PathingRequest_CopyTo();
 
 // @fnv 0x00a48590
 // pdb: PathingRequestSafeStraightLine::CopyTo | PathingRequestSafeStraightLine.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apDest
-void __cdecl FUN_00a48590()
+void __cdecl PathingRequestSafeStraightLine_CopyTo()
 {
-    FUN_00a57b20();
+    PathingRequest_CopyTo();
 }
 
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
 
-void __cdecl FUN_00a57970();
+void __cdecl std_vector__Tidy();
 // @fnv 0x00a48550
 // Only jumps to 0x005958b0.
-void __cdecl FUN_00a48550() { FUN_00a57970(); }
+void __cdecl FUN_00a48550() { std_vector__Tidy(); }
 
 struct NiUpdateDataA485 {
     float m_fTime;
@@ -188,7 +189,7 @@ public:
     virtual void vfn_00();
     bool NiTimeController_DontDoUpdate(float fTime);
     NiFloatKeyA485* GetFloatKeys(unsigned int& uiNumKeys, int& eType, unsigned char& ucSize);
-    void FUN_00a485e0(NiUpdateDataA485& kUpdateData);
+    void NiRollController_Update(NiUpdateDataA485& kUpdateData);
 
     unsigned int m_uiRefCount;
     unsigned short m_uiObjectFlags;
@@ -201,8 +202,9 @@ public:
 };
 
 // @fnv 0x00a485e0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiRollController::Update | NiRollController.obj | tesv_win, caller_sim, low
-void NiRollControllerA485::FUN_00a485e0(NiUpdateDataA485& kUpdateData)
+void NiRollControllerA485::NiRollController_Update(NiUpdateDataA485& kUpdateData)
 {
     if (!m_pkTarget || NiTimeController_DontDoUpdate(kUpdateData.m_fTime))
         return;

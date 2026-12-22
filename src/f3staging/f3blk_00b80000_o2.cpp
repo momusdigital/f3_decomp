@@ -66,12 +66,13 @@ struct DeflateConfig {
 extern DeflateConfig DAT_00ea43e0[];
 extern const char* DAT_00ea44f0;
 extern const char* DAT_00ea44fc;
-unsigned int __cdecl FUN_00b9f270(unsigned int,const unsigned char*,unsigned int);
+unsigned int __cdecl adler32(unsigned int,const unsigned char*,unsigned int);
 unsigned int __cdecl FUN_00b9f650(unsigned int,const unsigned char*,unsigned int);
 void __cdecl _tr_align(DeflateState*);
 void __cdecl _tr_stored_block(DeflateState*,const char*,unsigned int,int);
 // pdb: putShortMSB | deflate.obj | tesv_win, hash, low
-static void FUN_00b9d280(DeflateState* state,unsigned int value)
+// name: medium confidence, the symbol link and a separate reading agree
+static void putShortMSB(DeflateState* state,unsigned int value)
 {
     state->pending_buf[state->pending]=(unsigned char)(value>>8);
     ++state->pending;
@@ -132,12 +133,12 @@ int __cdecl deflate(DeflateStream* strm,int flush)
             if(s->strstart!=0) header|=0x20;
             header+=31-header%31;
             s->status=113;
-            FUN_00b9d280(s,header);
+            putShortMSB(s,header);
             if(s->strstart!=0) {
-                FUN_00b9d280(s,strm->adler>>16);
-                FUN_00b9d280(s,strm->adler&0xffff);
+                putShortMSB(s,strm->adler>>16);
+                putShortMSB(s,strm->adler&0xffff);
             }
-            strm->adler=FUN_00b9f270(0,0,0);
+            strm->adler=adler32(0,0,0);
         }
     }
     if(s->pending!=0) {
@@ -180,8 +181,8 @@ int __cdecl deflate(DeflateStream* strm,int flush)
         s->pending_buf[s->pending++]=((unsigned char*)&strm->total_in)[2];
         s->pending_buf[s->pending++]=((unsigned char*)&strm->total_in)[3];
     } else {
-        FUN_00b9d280(s,strm->adler>>16);
-        FUN_00b9d280(s,strm->adler&0xffff);
+        putShortMSB(s,strm->adler>>16);
+        putShortMSB(s,strm->adler&0xffff);
     }
     FUN_00b9d2b0(strm);
     if(s->wrap>0) s->wrap=-s->wrap;
@@ -189,6 +190,7 @@ int __cdecl deflate(DeflateStream* strm,int flush)
 }
 
 // @f3 0x00b9d230
+// name: medium confidence, the symbol link and a separate reading agree
 struct Resource412 {
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
     unsigned int unk20, unk24, unk28;
@@ -206,7 +208,7 @@ struct Owner412 {
 };
 // pdb: inflateEnd | inflate.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: strm
-int __cdecl FUN_00b9d230(Owner412* owner) {
+int __cdecl inflateEnd(Owner412* owner) {
     if (!owner || !owner->resource || !owner->release)
         return -2;
     Resource412* resource = owner->resource;
@@ -336,6 +338,7 @@ int deflateInit2_(F650Obj* obj, int a2, int a3, int a4, int a5, int a6, char* a7
 }   // namespace f3m_00b9e650
 
 // @f3 0x00b9f7b0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b9f7b0 {
 
 struct F7CtData {
@@ -369,7 +372,7 @@ struct F7State {
 };
 
 // pdb: gen_bitlen | trees.obj | fnv360_0822_retail, objrun_open, low
-static void FUN_00b9f7b0(F7State* s, F7TreeDesc* desc)
+static void gen_bitlen_2(F7State* s, F7TreeDesc* desc)
 {
     F7CtData* tree = desc->dyn_tree;
     int max_code = desc->max_code;
@@ -432,7 +435,7 @@ int g_out_00b9f7b0;
 void caller_of_FUN_00b9f7b0() {
     F7State* s = (F7State*)g_in_00b9f7b0;
     F7TreeDesc* d = (F7TreeDesc*)g_out_00b9f7b0;
-    FUN_00b9f7b0(s, d);
+    gen_bitlen_2(s, d);
 }
 }   // namespace f3m_00b9f7b0
 
@@ -445,7 +448,7 @@ namespace f3m_00b9ed90 {
 struct DecodeEntry { unsigned char op, bits; unsigned short val; };
 // pdb: inflate_table | inftrees.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: type, lens, codes, table, bits, work
-int __cdecl FUN_00b9ed90(int type, unsigned short *lens, unsigned codes,
+int __cdecl inflate_table(int type, unsigned short *lens, unsigned codes,
                        DecodeEntry **table, unsigned *bits, unsigned short *work)
 {
     unsigned len, sym, min, max, root, curr, drop, left, used, huff, incr, fill, low, mask;
@@ -527,7 +530,7 @@ int __cdecl FUN_00b9ed90(int type, unsigned short *lens, unsigned codes,
 }   // namespace f3m_00b9ed90
 
 // @f3 0x00b86a90
-// Proposed name (inferred, medium confidence): ImageSpaceShader::PostGeometry
+// name: inferred, medium confidence: ImageSpaceShader::PostGeometry
 struct StageReturn {
     int unk00;
     int unk04;
@@ -666,10 +669,10 @@ struct StandIn_00b86a90 {
     int unk80, unk84, unk88, unk8c, unk90, unk94, unk98;
     short unk9c;
     unsigned short m_usItemCount;
-    void FUN_00b86a90(int a1);
+    void ImageSpaceShader_PostGeometry(int a1);
 };
 
-void StandIn_00b86a90::FUN_00b86a90(int)
+void StandIn_00b86a90::ImageSpaceShader_PostGeometry(int)
 {
     StageReturnPtr current;
     for (unsigned int i = 1; i < m_usItemCount; ++i)
@@ -779,7 +782,7 @@ typedef char CheckBitTreeOffset[offsetof(deflate_state,bl_tree)==0xa74?1:-1];
 typedef char CheckBitBufferOffset[offsetof(deflate_state,bi_buf)==0x16b0?1:-1];
 
 // pdb: send_tree | trees.obj | fnv360_0721_beta, call_seq, medium
-static void FUN_00b9fac0(deflate_state* s, ct_data* tree, int max_code)
+static void send_tree(deflate_state* s, ct_data* tree, int max_code)
 {
     int n;                     
     int prevlen = -1;          
@@ -971,15 +974,16 @@ void SendAllTrees(deflate_state* s, int lcodes, int dcodes, int blcodes)
     }
     ;
 
-    FUN_00b9fac0(s, (ct_data *)s->dyn_ltree, lcodes-1); 
+    send_tree(s, (ct_data *)s->dyn_ltree, lcodes-1); 
     ;
 
-    FUN_00b9fac0(s, (ct_data *)s->dyn_dtree, dcodes-1); 
+    send_tree(s, (ct_data *)s->dyn_dtree, dcodes-1); 
     ;
 }
 }   // namespace f3m_00b9fac0
 
 // @f3 0x00b9e8d0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b9e8d0 {
 /* zlib inflate_fast: decode literals/lengths/distances from a bit buffer. */
 
@@ -1033,7 +1037,7 @@ typedef struct z_stream_s {
 
 // pdb: inflate_fast | inffast.obj | fnv360_0822_retail, strset, low
 // pdb params: strm, start
-void __cdecl FUN_00b9e8d0(z_stream *strm, unsigned start)
+void __cdecl inflate_fast(z_stream *strm, unsigned start)
 {
     inflate_state *state;
     unsigned char *in;          /* local strm->next_in */
@@ -1371,9 +1375,9 @@ struct PassRoot_b8d170 {
 };
 class PassShader_b8d170 {
 public:
-    PassEntry_b8d170* FUN_00b8d170(int kind, PassContext_b8d170* context);
+    PassEntry_b8d170* Lighting30Shader_UpdatePass(int kind, PassContext_b8d170* context);
     void FUN_00b40410(PassContext_b8d170* context, PassEntry_b8d170* pass);
-    void FUN_00b40340(PassContext_b8d170* context, PassEntry_b8d170* pass);
+    void Lighting30Shader_UpdatePipelineTexEffect(PassContext_b8d170* context, PassEntry_b8d170* pass);
     void FUN_00b8cf10(PassEntry_b8d170* pass, PassContext_b8d170* context, int count);
     void FUN_00b8d000(PassEntry_b8d170* pass);
     void FUN_00b8d030(PassEntry_b8d170* pass, PassContext_b8d170* context, int kind);
@@ -1381,7 +1385,7 @@ public:
     void FUN_00b8d120(PassEntry_b8d170* pass, PassContext_b8d170* context, int extra);
     void FUN_00b3ec50(PassEntry_b8d170* pass, int first);
 };
-void __cdecl FUN_00afb5f0();
+void __cdecl ShadowLightShader_UpdateFarNear();
 extern PassEntry_b8d170* DAT_01176c60;
 extern PassEntry_b8d170* DAT_01176c64;
 extern PassEntry_b8d170* DAT_01176c68;
@@ -1512,7 +1516,7 @@ extern float DAT_0117712c;
 
 // pdb: Lighting30Shader::UpdatePass | Lighting30Shader_Update.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: aePassEnum, apL30Prop
-PassEntry_b8d170* PassShader_b8d170::FUN_00b8d170(int kind, PassContext_b8d170* context)
+PassEntry_b8d170* PassShader_b8d170::Lighting30Shader_UpdatePass(int kind, PassContext_b8d170* context)
 {
     PassEntry_b8d170* pass = 0;
     switch (kind)
@@ -1966,11 +1970,11 @@ PassEntry_b8d170* PassShader_b8d170::FUN_00b8d170(int kind, PassContext_b8d170* 
         break;
     case 480:
         pass = DAT_01176df8;
-        FUN_00b40340(context, pass);
+        Lighting30Shader_UpdatePipelineTexEffect(context, pass);
         break;
     case 481:
         pass = DAT_01176dfc;
-        FUN_00b40340(context, pass);
+        Lighting30Shader_UpdatePipelineTexEffect(context, pass);
         break;
     case 467:
         pass = DAT_01176dc4;
@@ -2051,12 +2055,12 @@ PassEntry_b8d170* PassShader_b8d170::FUN_00b8d170(int kind, PassContext_b8d170* 
     case 473:
         pass = DAT_01176ddc;
         FUN_00b3ec50(pass, 0);
-        FUN_00afb5f0();
+        ShadowLightShader_UpdateFarNear();
         break;
     case 474:
         pass = DAT_01176de0;
         FUN_00b3ec50(pass, 0);
-        FUN_00afb5f0();
+        ShadowLightShader_UpdateFarNear();
         break;
     case 475:
         pass = DAT_01176de4;
@@ -2064,7 +2068,7 @@ PassEntry_b8d170* PassShader_b8d170::FUN_00b8d170(int kind, PassContext_b8d170* 
         DAT_01177124 = DAT_0116ef9c->root->effect->GetParameter();
         DAT_01177128 = DAT_0116ef9c->root->effect->parameter58;
         DAT_0117712c = 0.0f;
-        FUN_00afb5f0();
+        ShadowLightShader_UpdateFarNear();
         break;
     case 476:
         pass = DAT_01176de8;
@@ -2091,7 +2095,7 @@ PassEntry_b8d170* PassShader_b8d170::FUN_00b8d170(int kind, PassContext_b8d170* 
 
 // @f3 0x00b9dbf0
 namespace f3m_00b9dbf0 {
-void __cdecl FUN_00ba0ec0(DeflateState*, char*, unsigned long, int);
+void __cdecl _tr_flush_block(DeflateState*, char*, unsigned long, int);
 
 static int ReadInput(DeflateStream* strm, unsigned char* buf, unsigned size)
 {
@@ -2100,7 +2104,7 @@ static int ReadInput(DeflateStream* strm, unsigned char* buf, unsigned size)
     if (len == 0) return 0;
     strm->avail_in -= len;
     if (strm->state->wrap == 1)
-        strm->adler = FUN_00b9f270(strm->adler, strm->next_in, len);
+        strm->adler = adler32(strm->adler, strm->next_in, len);
     else if (strm->state->wrap == 2)
         strm->adler = FUN_00b9f650(strm->adler, strm->next_in, len);
     memcpy(buf, strm->next_in, len);
@@ -2163,7 +2167,7 @@ static __forceinline void FlushPendingInline(DeflateStream* strm)
 }
 
 // pdb: deflate_stored | deflate.obj | fnv360_0822_retail, objrun, medium
-int __cdecl FUN_00b9dbf0(DeflateState* s, int flush)
+int __cdecl deflate_stored(DeflateState* s, int flush)
 {
     unsigned long max_block_size = 0xffff;
     unsigned long max_start;
@@ -2181,21 +2185,21 @@ int __cdecl FUN_00b9dbf0(DeflateState* s, int flush)
         if (s->strstart == 0 || (unsigned long)s->strstart >= max_start) {
             s->lookahead = (unsigned)(s->strstart-max_start);
             s->strstart = (unsigned)max_start;
-            FUN_00ba0ec0(s, s->block_start >= 0L ? (char*)&s->window[(unsigned)s->block_start] : 0,
+            _tr_flush_block(s, s->block_start >= 0L ? (char*)&s->window[(unsigned)s->block_start] : 0,
                          (unsigned long)((long)s->strstart-s->block_start), 0);
             s->block_start = s->strstart;
             FlushPendingInline(s->strm);
             if (s->strm->avail_out == 0) return 0;
         }
         if (s->strstart - (unsigned)s->block_start >= s->w_size - 262) {
-            FUN_00ba0ec0(s, s->block_start >= 0L ? (char*)&s->window[(unsigned)s->block_start] : 0,
+            _tr_flush_block(s, s->block_start >= 0L ? (char*)&s->window[(unsigned)s->block_start] : 0,
                          (unsigned long)((long)s->strstart-s->block_start), 0);
             s->block_start = s->strstart;
             FlushPendingInline(s->strm);
             if (s->strm->avail_out == 0) return 0;
         }
     }
-    FUN_00ba0ec0(s, s->block_start >= 0L ? (char*)&s->window[(unsigned)s->block_start] : 0,
+    _tr_flush_block(s, s->block_start >= 0L ? (char*)&s->window[(unsigned)s->block_start] : 0,
                  (unsigned long)((long)s->strstart-s->block_start), flush == 4);
     s->block_start = s->strstart;
     FUN_00b9d2b0(s->strm);
@@ -2447,7 +2451,7 @@ namespace f3m_00b9f270 {
 namespace fo3_00b9f270 {
 // pdb: adler32 | adler32.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: adler, buf, len
-unsigned long __cdecl FUN_00b9f270(unsigned long adler, const unsigned char* buf, unsigned int len)
+unsigned long __cdecl adler32(unsigned long adler, const unsigned char* buf, unsigned int len)
 {
     unsigned long s1 = adler & 0xffff;
     unsigned long s2 = (adler >> 16) & 0xffff;
@@ -2489,6 +2493,7 @@ unsigned long __cdecl FUN_00b9f270(unsigned long adler, const unsigned char* buf
 }   // namespace f3m_00b9f270
 
 // @f3 0x00b82f60
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3_00b82f60 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -2541,11 +2546,11 @@ struct StageReturn
             FUN_0088fe30();
     }
 };
-void FUN_0088ff50(StageReturn*& sr);
+void NiPointer_OperatorAssign_2(StageReturn*& sr);
 class Sub30
 {
   public:
-    void FUN_008905a0(int a, int b, int c);
+    void NiD3DRenderStateGroup_SetRenderState(int a, int b, int c);
 };
 Sub30* FUN_00890750();
 void FUN_00b62c70(StageReturn* sr, int a, int b, int c, int d);
@@ -2601,7 +2606,7 @@ class ObjC
     NIPtr m_5c;
     int m_60;
     int m_64;
-    void FUN_00888c10();
+    void NiPointer_OperatorAssign();
     void FUN_00888d30(int a, StageReturn* sr);
 };
 class ObjPtr
@@ -2615,7 +2620,7 @@ class ObjPtr
         if (m_pObject)
         {
             if (--m_pObject->m_64 == 0)
-                m_pObject->FUN_00888c10();
+                m_pObject->NiPointer_OperatorAssign();
         }
     }
     ObjPtr& operator=(ObjC* p)
@@ -2625,7 +2630,7 @@ class ObjPtr
             if (m_pObject)
             {
                 if (--m_pObject->m_64 == 0)
-                    m_pObject->FUN_00888c10();
+                    m_pObject->NiPointer_OperatorAssign();
             }
             m_pObject = p;
             if (m_pObject)
@@ -2678,11 +2683,11 @@ extern int DAT_011725b8;
 class FUN_00b78980_shell
 {
   public:
-    void FUN_00b82f60();
+    void ShadowLightShader_PresetRenderNormalsPasses_2x();
 };
 // @fnv 0x00c01020
 // pdb: ShadowLightShader::PresetRenderNormalsPasses_2x | ShadowLightShader_Preset_2x.obj | fnv360_0822_retail, uconst, low
-void FUN_00b78980_shell::FUN_00b82f60()
+void FUN_00b78980_shell::ShadowLightShader_PresetRenderNormalsPasses_2x()
 {
     ObjPtr pObj;
     SRPtr sr;
@@ -2692,7 +2697,7 @@ void FUN_00b78980_shell::FUN_00b82f60()
         if (pObj.m_pObject)
         {
             if (--pObj.m_pObject->m_64 == 0)
-                pObj.m_pObject->FUN_00888c10();
+                pObj.m_pObject->NiPointer_OperatorAssign();
         }
         pObj.m_pObject = DAT_01174500;
         if (pObj.m_pObject)
@@ -2700,7 +2705,7 @@ void FUN_00b78980_shell::FUN_00b82f60()
     }
     if (pObj->GetM18() < 1)
     {
-        FUN_0088ff50(sr.m_pObject);
+        NiPointer_OperatorAssign_2(sr.m_pObject);
         FUN_00b62c70(sr.m_pObject, 0, 1, 2, 1);
         pObj->FUN_00888d30(pObj->m_14, sr.m_pObject);
     }
@@ -2708,22 +2713,22 @@ void FUN_00b78980_shell::FUN_00b82f60()
     pObj->m_44 = DAT_011739b4;
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(27, 0, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(27, 0, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(15, 0, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(15, 0, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(7, 1, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(7, 1, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(23, 4, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(23, 4, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(14, 1, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(14, 1, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(168, 15, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(168, 15, 1);
     DAT_01173188 = 16384;
     DAT_011725a8 = 131072;
     if (pObj.m_pObject != DAT_01174504)
@@ -2731,7 +2736,7 @@ void FUN_00b78980_shell::FUN_00b82f60()
         if (pObj.m_pObject)
         {
             if (--pObj.m_pObject->m_64 == 0)
-                pObj.m_pObject->FUN_00888c10();
+                pObj.m_pObject->NiPointer_OperatorAssign();
         }
         pObj.m_pObject = DAT_01174504;
         if (pObj.m_pObject)
@@ -2739,7 +2744,7 @@ void FUN_00b78980_shell::FUN_00b82f60()
     }
     if (pObj->GetM18() < 1)
     {
-        FUN_0088ff50(sr.m_pObject);
+        NiPointer_OperatorAssign_2(sr.m_pObject);
         FUN_00b62c70(sr.m_pObject, 0, 1, 2, 1);
         pObj->FUN_00888d30(pObj->m_14, sr.m_pObject);
     }
@@ -2747,22 +2752,22 @@ void FUN_00b78980_shell::FUN_00b82f60()
     pObj->m_44 = DAT_011739b4;
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(27, 0, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(27, 0, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(15, 0, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(15, 0, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(7, 1, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(7, 1, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(23, 4, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(23, 4, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(14, 1, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(14, 1, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(168, 15, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(168, 15, 1);
     DAT_0117318c = 34816;
     DAT_011725ac = 131072;
     if (pObj.m_pObject != DAT_01174508)
@@ -2770,7 +2775,7 @@ void FUN_00b78980_shell::FUN_00b82f60()
         if (pObj.m_pObject)
         {
             if (--pObj.m_pObject->m_64 == 0)
-                pObj.m_pObject->FUN_00888c10();
+                pObj.m_pObject->NiPointer_OperatorAssign();
         }
         pObj.m_pObject = DAT_01174508;
         if (pObj.m_pObject)
@@ -2778,7 +2783,7 @@ void FUN_00b78980_shell::FUN_00b82f60()
     }
     if (pObj->GetM18() < 1)
     {
-        FUN_0088ff50(sr.m_pObject);
+        NiPointer_OperatorAssign_2(sr.m_pObject);
         FUN_00b62c70(sr.m_pObject, 0, 1, 2, 1);
         pObj->FUN_00888d30(pObj->m_14, sr.m_pObject);
     }
@@ -2786,28 +2791,28 @@ void FUN_00b78980_shell::FUN_00b82f60()
     pObj->m_44 = DAT_011739b8;
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(27, 1, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(27, 1, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(19, 5, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(19, 5, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(20, 6, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(20, 6, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(15, 0, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(15, 0, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(7, 1, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(7, 1, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(23, 4, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(23, 4, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(14, 0, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(14, 0, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(168, 15, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(168, 15, 1);
     DAT_01173190 = 82944;
     DAT_011725b0 = 131072;
     if (pObj.m_pObject != DAT_0117450c)
@@ -2815,7 +2820,7 @@ void FUN_00b78980_shell::FUN_00b82f60()
         if (pObj.m_pObject)
         {
             if (--pObj.m_pObject->m_64 == 0)
-                pObj.m_pObject->FUN_00888c10();
+                pObj.m_pObject->NiPointer_OperatorAssign();
         }
         pObj.m_pObject = DAT_0117450c;
         if (pObj.m_pObject)
@@ -2825,19 +2830,19 @@ void FUN_00b78980_shell::FUN_00b82f60()
     pObj->m_44 = DAT_011739bc;
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(27, 0, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(27, 0, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(15, 0, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(15, 0, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(7, 0, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(7, 0, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(14, 0, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(14, 0, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(168, 15, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(168, 15, 1);
     DAT_01173194 = 0;
     DAT_011725b4 = 0;
     if (pObj.m_pObject != DAT_01174510)
@@ -2845,7 +2850,7 @@ void FUN_00b78980_shell::FUN_00b82f60()
         if (pObj.m_pObject)
         {
             if (--pObj.m_pObject->m_64 == 0)
-                pObj.m_pObject->FUN_00888c10();
+                pObj.m_pObject->NiPointer_OperatorAssign();
         }
         pObj.m_pObject = DAT_01174510;
         if (pObj.m_pObject)
@@ -2855,25 +2860,26 @@ void FUN_00b78980_shell::FUN_00b82f60()
     pObj->m_44 = DAT_011739bc;
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(27, 0, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(27, 0, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(15, 0, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(15, 0, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(7, 0, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(7, 0, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(14, 0, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(14, 0, 1);
     if (pObj->m_30 == 0)
         pObj->m_30 = FUN_00890750();
-    pObj->m_30->FUN_008905a0(168, 15, 1);
+    pObj->m_30->NiD3DRenderStateGroup_SetRenderState(168, 15, 1);
     DAT_01173198 = 2048;
     DAT_011725b8 = 0;
 }
 }  // namespace f3_00b82f60
 
 // @f3 0x00b83700
+// name: medium confidence, the symbol link and a separate reading agree
 namespace fo3_b83700 {
 struct RefObject
 {
@@ -2901,7 +2907,7 @@ struct ShaderRefPointer
 };
 struct RenderStateBlock
 {
-    void FUN_008905a0(unsigned int, unsigned int, bool);
+    void NiD3DRenderStateGroup_SetRenderState(unsigned int, unsigned int, bool);
 };
 RenderStateBlock* FUN_00890750();
 struct ShaderStage
@@ -2985,7 +2991,7 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void FUN_00888c10();
+    void NiPointer_OperatorAssign();
     void FUN_00888d30(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* const& GetState()
     {
@@ -3002,14 +3008,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->FUN_00888c10();
+            object->NiPointer_OperatorAssign();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->FUN_00888c10();
+                object->NiPointer_OperatorAssign();
             object = value;
             if (object)
                 ++object->references;
@@ -3038,49 +3044,50 @@ inline unsigned int FloatBits(float value)
     return *(unsigned int*)&value;
 }
 // pdb: ShadowLightShader::PresetDepthPasses_2x | ShadowLightShader_Preset_2x.obj | fnv360_0822_retail, uconst, low
-void FUN_00b83700()
+void ShadowLightShader_PresetDepthPasses_2x()
 {
     ShaderPassPointer pass;
     ShaderStagePointer stage;
     pass = DAT_01174514;
     pass->vertexShader = DAT_01173d00;
     pass->pixelShader = DAT_011739c0;
-    pass->GetState()->FUN_008905a0(27, 0, 1);
-    pass->GetState()->FUN_008905a0(15, 0, 1);
-    pass->GetState()->FUN_008905a0(7, 1, 1);
-    pass->GetState()->FUN_008905a0(23, 4, 1);
-    pass->GetState()->FUN_008905a0(14, 1, 1);
-    pass->GetState()->FUN_008905a0(195, FloatBits(DAT_011761d8), 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(27, 0, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(15, 0, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(7, 1, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(23, 4, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(14, 1, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(195, FloatBits(DAT_011761d8), 1);
     DAT_0117319c = 540672;
     DAT_011725bc = 0;
     pass = DAT_01174518;
     pass->vertexShader = DAT_01173d04;
     pass->pixelShader = DAT_011739c0;
-    pass->GetState()->FUN_008905a0(27, 0, 1);
-    pass->GetState()->FUN_008905a0(15, 0, 1);
-    pass->GetState()->FUN_008905a0(7, 1, 1);
-    pass->GetState()->FUN_008905a0(23, 4, 1);
-    pass->GetState()->FUN_008905a0(14, 1, 1);
-    pass->GetState()->FUN_008905a0(195, FloatBits(DAT_011761d8), 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(27, 0, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(15, 0, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(7, 1, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(23, 4, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(14, 1, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(195, FloatBits(DAT_011761d8), 1);
     DAT_011731a0 = 559104;
     DAT_011725c0 = 0;
     pass = DAT_0117451c;
     pass->vertexShader = DAT_01173d08;
     pass->pixelShader = DAT_011739c0;
-    pass->GetState()->FUN_008905a0(27, 0, 1);
-    pass->GetState()->FUN_008905a0(15, 0, 1);
-    pass->GetState()->FUN_008905a0(7, 1, 1);
-    pass->GetState()->FUN_008905a0(23, 4, 1);
-    pass->GetState()->FUN_008905a0(14, 1, 1);
-    pass->GetState()->FUN_008905a0(195, FloatBits(DAT_011761d8), 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(27, 0, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(15, 0, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(7, 1, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(23, 4, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(14, 1, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(195, FloatBits(DAT_011761d8), 1);
     DAT_011731a4 = 540672;
     DAT_011725c4 = 0;
 }
 }
 
 // @f3 0x00b84ba0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace task0232 {
-struct Callee_00b8a790 { int FUN_00b23bc0(int flag, float x, float y, float z, float w); };
+struct Callee_00b8a790 { int ImageSpaceShaderParam_SetPixelConstant(int flag, float x, float y, float z, float w); };
 class NiCamera
 {
   public:
@@ -3168,7 +3175,7 @@ struct Shader66
     float center, radius, parameter;
     int mode;
     float distance;
-    bool FUN_00b84ba0(int unused);
+    bool ImageSpaceEffectDepthOfField_UpdateParams(int unused);
 };
 class Point3
 {
@@ -3191,11 +3198,11 @@ class Point3
         return y * pt.y + x * pt.x + z * pt.z;
     }
 };
-// Calls FUN_00b23bc0(0-2) on both shader entries from fields of DAT_0116ef6c and mode, FUN_00b23bc0(3) on the second if DAT_0116f200 > 0, and sets DAT_011760b0 to 3.0f.
+// Calls ImageSpaceShaderParam_SetPixelConstant(0-2) on both shader entries from fields of DAT_0116ef6c and mode, ImageSpaceShaderParam_SetPixelConstant(3) on the second if DAT_0116f200 > 0, and sets DAT_011760b0 to 3.0f.
 // @fnv 0x00bd66c0
 // pdb: ImageSpaceEffectDepthOfField::UpdateParams | ImageSpaceEffectDepthOfField.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: apParam
-bool Shader66::FUN_00b84ba0(int unused)
+bool Shader66::ImageSpaceEffectDepthOfField_UpdateParams(int unused)
 {
     float nearClip = DAT_0116ef6c->fieldec;
     float farClip = DAT_0116ef6c->fieldf0;
@@ -3206,13 +3213,13 @@ bool Shader66::FUN_00b84ba0(int unused)
     Callee_00b8a790* shader = shaders->first;
     float low = center - radius;
     float high = radius + center;
-    shader->FUN_00b23bc0(0, low, high, center, DAT_01178188);
-    shader->FUN_00b23bc0(1, parameter, firstFlag, secondFlag, 0.0f);
-    shader->FUN_00b23bc0(2, -100000000.0f, nearClip, range, product);
+    shader->ImageSpaceShaderParam_SetPixelConstant(0, low, high, center, DAT_01178188);
+    shader->ImageSpaceShaderParam_SetPixelConstant(1, parameter, firstFlag, secondFlag, 0.0f);
+    shader->ImageSpaceShaderParam_SetPixelConstant(2, -100000000.0f, nearClip, range, product);
     shader = shaders->second;
-    shader->FUN_00b23bc0(0, low, high, center, DAT_01178188);
-    shader->FUN_00b23bc0(1, parameter, firstFlag, secondFlag, 0.0f);
-    shader->FUN_00b23bc0(2, -100000000.0f, nearClip, range, product);
+    shader->ImageSpaceShaderParam_SetPixelConstant(0, low, high, center, DAT_01178188);
+    shader->ImageSpaceShaderParam_SetPixelConstant(1, parameter, firstFlag, secondFlag, 0.0f);
+    shader->ImageSpaceShaderParam_SetPixelConstant(2, -100000000.0f, nearClip, range, product);
     Point3 kUp;
     kUp.x = DAT_0116ef6c->field6c;
     kUp.y = DAT_0116ef6c->field78;
@@ -3226,7 +3233,7 @@ bool Shader66::FUN_00b84ba0(int unused)
     if (scale > 0.0f)
     {
         const float& ratio = distance / (30.0 * scale);
-        shader->FUN_00b23bc0(3, kRight * kPos, -kUp * kPos, ratio, 0.0f);
+        shader->ImageSpaceShaderParam_SetPixelConstant(3, kRight * kPos, -kUp * kPos, ratio, 0.0f);
     }
     DAT_011760b0 = 3.0f;
     return true;
@@ -3271,7 +3278,7 @@ static void fill_window(DeflateState* s)
             if (len == 0) return;
             s->strm->avail_in -= len;
             if (s->strm->state->wrap == 1)
-                s->strm->adler = FUN_00b9f270(s->strm->adler, s->strm->next_in, len);
+                s->strm->adler = adler32(s->strm->adler, s->strm->next_in, len);
             else if (s->strm->state->wrap == 2)
                 s->strm->adler = FUN_00b9f650(s->strm->adler, s->strm->next_in, len);
             memcpy(s->window + s->strstart + s->lookahead, s->strm->next_in, len);
@@ -3289,6 +3296,7 @@ static void fill_window(DeflateState* s)
 }   // namespace f3m_00b9daa0
 
 // @f3 0x00b83b60
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3_0230 {
 struct ShaderMap0230 {
     virtual void unused();
@@ -3301,7 +3309,7 @@ struct ShaderMap0230 {
 class FNVConfigMap
 {
   public:
-    void FUN_008905a0(unsigned int id, unsigned int value, unsigned int enabled);
+    void NiD3DRenderStateGroup_SetRenderState(unsigned int id, unsigned int value, unsigned int enabled);
 };
 FNVConfigMap* __cdecl FUN_00890750();
 struct FNVConfigObject
@@ -3332,7 +3340,7 @@ struct FNVConfigObject
     ::NiPointer<ShaderMap0230> m_spBeta;
     unsigned int unk60;
     unsigned int m_uiReferences;
-    void FUN_00888c10();
+    void NiPointer_OperatorAssign();
     void IncRefCount()
     {
         ++m_uiReferences;
@@ -3340,7 +3348,7 @@ struct FNVConfigObject
     void DecRefCount()
     {
         if (--m_uiReferences == 0)
-            FUN_00888c10();
+            NiPointer_OperatorAssign();
     }
 };
 extern NiPointer<FNVConfigObject> DAT_01174520;
@@ -3357,7 +3365,7 @@ extern const float DAT_011761d8;
 // Assigns shader constant maps and config values to two FNVConfigObject instances and sets four global constants.
 // @fnv 0x00c01c20
 // pdb: ShadowLightShader::PresetVelocityPasses_2x | ShadowLightShader_Preset_2x.obj | fnv360_0822_retail, uconst, low
-void __cdecl FUN_00b83b60()
+void __cdecl ShadowLightShader_PresetVelocityPasses_2x()
 {
     NiPointer<FNVConfigObject> p;
     NiPointer<FNVConfigObject> unused;
@@ -3366,19 +3374,19 @@ void __cdecl FUN_00b83b60()
     p->m_spAlpha = DAT_011739c4;
     if (!p->m_pConfig)
         p->m_pConfig = FUN_00890750();
-    p->m_pConfig->FUN_008905a0(27, 0, 1);
+    p->m_pConfig->NiD3DRenderStateGroup_SetRenderState(27, 0, 1);
     if (!p->m_pConfig)
         p->m_pConfig = FUN_00890750();
-    p->m_pConfig->FUN_008905a0(15, 0, 1);
+    p->m_pConfig->NiD3DRenderStateGroup_SetRenderState(15, 0, 1);
     if (!p->m_pConfig)
         p->m_pConfig = FUN_00890750();
-    p->m_pConfig->FUN_008905a0(7, 1, 1);
+    p->m_pConfig->NiD3DRenderStateGroup_SetRenderState(7, 1, 1);
     if (!p->m_pConfig)
         p->m_pConfig = FUN_00890750();
-    p->m_pConfig->FUN_008905a0(23, 4, 1);
+    p->m_pConfig->NiD3DRenderStateGroup_SetRenderState(23, 4, 1);
     if (!p->m_pConfig)
         p->m_pConfig = FUN_00890750();
-    p->m_pConfig->FUN_008905a0(14, 1, 1);
+    p->m_pConfig->NiD3DRenderStateGroup_SetRenderState(14, 1, 1);
     union FNVBits
     {
         float f;
@@ -3387,10 +3395,10 @@ void __cdecl FUN_00b83b60()
     floatBits.f = DAT_011761d8;
     if (!p->m_pConfig)
         p->m_pConfig = FUN_00890750();
-    p->m_pConfig->FUN_008905a0(195, floatBits.u, 1);
+    p->m_pConfig->NiD3DRenderStateGroup_SetRenderState(195, floatBits.u, 1);
     if (!p->m_pConfig)
         p->m_pConfig = FUN_00890750();
-    p->m_pConfig->FUN_008905a0(22, 1, 1);
+    p->m_pConfig->NiD3DRenderStateGroup_SetRenderState(22, 1, 1);
     DAT_011731a8 = 0x384000;
     DAT_011725c8 = 0;
     p = DAT_01174524;
@@ -3399,19 +3407,19 @@ void __cdecl FUN_00b83b60()
         p->m_spAlpha = DAT_011739c4;
         if (!p->m_pConfig)
             p->m_pConfig = FUN_00890750();
-        p->m_pConfig->FUN_008905a0(27, 0, 1);
+        p->m_pConfig->NiD3DRenderStateGroup_SetRenderState(27, 0, 1);
         if (!p->m_pConfig)
             p->m_pConfig = FUN_00890750();
-        p->m_pConfig->FUN_008905a0(15, 0, 1);
+        p->m_pConfig->NiD3DRenderStateGroup_SetRenderState(15, 0, 1);
         if (!p->m_pConfig)
             p->m_pConfig = FUN_00890750();
-        p->m_pConfig->FUN_008905a0(7, 1, 1);
+        p->m_pConfig->NiD3DRenderStateGroup_SetRenderState(7, 1, 1);
         if (!p->m_pConfig)
             p->m_pConfig = FUN_00890750();
-        p->m_pConfig->FUN_008905a0(23, 4, 1);
+        p->m_pConfig->NiD3DRenderStateGroup_SetRenderState(23, 4, 1);
         if (!p->m_pConfig)
             p->m_pConfig = FUN_00890750();
-        p->m_pConfig->FUN_008905a0(14, 1, 1);
+        p->m_pConfig->NiD3DRenderStateGroup_SetRenderState(14, 1, 1);
         union FNVBits
         {
             float f;
@@ -3420,10 +3428,10 @@ void __cdecl FUN_00b83b60()
         floatBits.f = DAT_011761d8;
         if (!p->m_pConfig)
             p->m_pConfig = FUN_00890750();
-        p->m_pConfig->FUN_008905a0(195, floatBits.u, 1);
+        p->m_pConfig->NiD3DRenderStateGroup_SetRenderState(195, floatBits.u, 1);
         if (!p->m_pConfig)
             p->m_pConfig = FUN_00890750();
-        p->m_pConfig->FUN_008905a0(22, 1, 1);
+        p->m_pConfig->NiD3DRenderStateGroup_SetRenderState(22, 1, 1);
     }
     DAT_011731ac = 0x389800;
     DAT_011725cc = 0;
@@ -3452,7 +3460,7 @@ template <class T> class NiTPrimitiveArray
     {
         return m_pBase[i];
     }
-    void FUN_005b3880(unsigned int i, const T& val);
+    void NiTArray_SetAt_5(unsigned int i, const T& val);
 };
 
 struct FUN_00b850f0
@@ -3486,27 +3494,27 @@ FUN_00b85180::~FUN_00b85180()
     if (m_Array.GetAt(2))
     {
         delete m_Array.GetAt(2);
-        m_Array.FUN_005b3880(2, 0);
+        m_Array.NiTArray_SetAt_5(2, 0);
     }
     if (m_Array.GetAt(1))
     {
         delete m_Array.GetAt(1);
-        m_Array.FUN_005b3880(1, 0);
+        m_Array.NiTArray_SetAt_5(1, 0);
     }
     if (m_Array.GetAt(0))
     {
         delete m_Array.GetAt(0);
-        m_Array.FUN_005b3880(0, 0);
+        m_Array.NiTArray_SetAt_5(0, 0);
     }
     if (m_Array.GetAt(0))
     {
         delete m_Array.GetAt(0);
-        m_Array.FUN_005b3880(0, 0);
+        m_Array.NiTArray_SetAt_5(0, 0);
     }
     if (m_Array.GetAt(3))
     {
         delete m_Array.GetAt(3);
-        m_Array.FUN_005b3880(3, 0);
+        m_Array.NiTArray_SetAt_5(3, 0);
     }
 }
 
@@ -3659,8 +3667,8 @@ typedef struct internal_state {
 enum block_state { need_more, block_done, finish_started, finish_done };
 extern const uch DAT_00ea6e80[];
 extern const uch DAT_00ea6c80[];
-void FUN_00ba0ec0(deflate_state*,charf*,ulg,int);
-uLong FUN_00b9f270(uLong,const Bytef*,uInt);
+void _tr_flush_block(deflate_state*,charf*,ulg,int);
+uLong adler32(uLong,const Bytef*,uInt);
 uLong FUN_00b9f650(uLong,const Bytef*,uInt);
 
 static void FUN_00b9d2b0(z_streamp strm)
@@ -3686,7 +3694,7 @@ static int ReadDeflateBuffer(z_streamp strm, Bytef* buf, unsigned size)
     if (len == 0) return 0;
     strm->avail_in  -= len;
     if (strm->state->wrap == 1) {
-        strm->adler = FUN_00b9f270(strm->adler, strm->next_in, len);
+        strm->adler = adler32(strm->adler, strm->next_in, len);
     }
     else if (strm->state->wrap == 2) {
         strm->adler = FUN_00b9f650(strm->adler, strm->next_in, len);
@@ -3861,11 +3869,11 @@ block_state deflate_slow(deflate_state* s, int flush)
             s->match_available = 0;
             s->match_length = 3-1;
             s->strstart++;
-            if (bflush) { { FUN_00ba0ec0(s, (s->block_start >= 0L ? (charf *)&s->window[(unsigned)s->block_start] : (charf *)0), (ulg)((long)s->strstart - s->block_start), (0)); s->block_start = s->strstart; FUN_00b9d2b0(s->strm); ; }; if (s->strm->avail_out == 0) return (0) ? finish_started : need_more; };
+            if (bflush) { { _tr_flush_block(s, (s->block_start >= 0L ? (charf *)&s->window[(unsigned)s->block_start] : (charf *)0), (ulg)((long)s->strstart - s->block_start), (0)); s->block_start = s->strstart; FUN_00b9d2b0(s->strm); ; }; if (s->strm->avail_out == 0) return (0) ? finish_started : need_more; };
         } else if (s->match_available) {
             { uch cc = (s->window[s->strstart-1]); s->d_buf[s->last_lit] = 0; s->l_buf[s->last_lit++] = cc; s->dyn_ltree[cc].fc.freq++; bflush = (s->last_lit == s->lit_bufsize-1); };
             if (bflush) {
-                { FUN_00ba0ec0(s, (s->block_start >= 0L ? (charf *)&s->window[(unsigned)s->block_start] : (charf *)0), (ulg)((long)s->strstart - s->block_start), (0)); s->block_start = s->strstart; FUN_00b9d2b0(s->strm); ; };
+                { _tr_flush_block(s, (s->block_start >= 0L ? (charf *)&s->window[(unsigned)s->block_start] : (charf *)0), (ulg)((long)s->strstart - s->block_start), (0)); s->block_start = s->strstart; FUN_00b9d2b0(s->strm); ; };
             }
             s->strstart++;
             s->lookahead--;
@@ -3880,7 +3888,7 @@ block_state deflate_slow(deflate_state* s, int flush)
         { uch cc = (s->window[s->strstart-1]); s->d_buf[s->last_lit] = 0; s->l_buf[s->last_lit++] = cc; s->dyn_ltree[cc].fc.freq++; bflush = (s->last_lit == s->lit_bufsize-1); };
         s->match_available = 0;
     }
-    { { FUN_00ba0ec0(s, (s->block_start >= 0L ? (charf *)&s->window[(unsigned)s->block_start] : (charf *)0), (ulg)((long)s->strstart - s->block_start), (flush == 4)); s->block_start = s->strstart; FUN_00b9d2b0(s->strm); ; }; if (s->strm->avail_out == 0) return (flush == 4) ? finish_started : need_more; };
+    { { _tr_flush_block(s, (s->block_start >= 0L ? (charf *)&s->window[(unsigned)s->block_start] : (charf *)0), (ulg)((long)s->strstart - s->block_start), (flush == 4)); s->block_start = s->strstart; FUN_00b9d2b0(s->strm); ; }; if (s->strm->avail_out == 0) return (flush == 4) ? finish_started : need_more; };
     return flush == 4 ? finish_done : block_done;
 }
 
@@ -3946,13 +3954,13 @@ block_state deflate_fast(deflate_state* s, int flush)
             s->strstart++;
         }
         if (bflush) {
-            FUN_00ba0ec0(s, s->block_start >= 0L ? (charf*)&s->window[(unsigned)s->block_start] : (charf*)0, (ulg)((long)s->strstart - s->block_start), 0);
+            _tr_flush_block(s, s->block_start >= 0L ? (charf*)&s->window[(unsigned)s->block_start] : (charf*)0, (ulg)((long)s->strstart - s->block_start), 0);
             s->block_start = s->strstart;
             FUN_00b9d2b0(s->strm);
             if (s->strm->avail_out == 0) return 0 ? finish_started : need_more;
         }
     }
-    FUN_00ba0ec0(s, s->block_start >= 0L ? (charf*)&s->window[(unsigned)s->block_start] : (charf*)0, (ulg)((long)s->strstart - s->block_start), (flush == 4));
+    _tr_flush_block(s, s->block_start >= 0L ? (charf*)&s->window[(unsigned)s->block_start] : (charf*)0, (ulg)((long)s->strstart - s->block_start), (flush == 4));
             s->block_start = s->strstart;
             FUN_00b9d2b0(s->strm);
             if (s->strm->avail_out == 0) return (flush == 4) ? finish_started : need_more;
@@ -3961,10 +3969,11 @@ block_state deflate_fast(deflate_state* s, int flush)
 }   // namespace f3m_00b9ddd0
 
 // @f3 0x00b9ffd0
+// name: medium confidence, the symbol link and a separate reading agree
 // zlib1.2.1 send_all_trees, Copyright 1995-2003 Jean-loup Gailly.
 namespace f3m_00b9fac0 {
 // pdb: send_all_trees | trees.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: compress_block)
-static void FUN_00b9ffd0(deflate_state* s, int lcodes, int dcodes, int blcodes)
+static void send_all_trees(deflate_state* s, int lcodes, int dcodes, int blcodes)
 {
     int rank;                    
 
@@ -4019,14 +4028,15 @@ static void FUN_00b9ffd0(deflate_state* s, int lcodes, int dcodes, int blcodes)
 };
     }
 
-    FUN_00b9fac0(s, (ct_data *)s->dyn_ltree, lcodes-1); 
+    send_tree(s, (ct_data *)s->dyn_ltree, lcodes-1); 
 
-    FUN_00b9fac0(s, (ct_data *)s->dyn_dtree, dcodes-1); 
+    send_tree(s, (ct_data *)s->dyn_dtree, dcodes-1); 
 }
-void EmitHeader0572(deflate_state* s,int literals,int distances,int lengths) { FUN_00b9ffd0(s,literals,distances,lengths); }
+void EmitHeader0572(deflate_state* s,int literals,int distances,int lengths) { send_all_trees(s,literals,distances,lengths); }
 }
 
 // @f3 0x00b86390
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3_0571 {
 typedef f3_00b82f60::NiRefObject NiRefObject;
 struct RenderColor
@@ -4063,7 +4073,7 @@ struct BSRenderedTexture : NiRefObject
 };
 struct TextureInput
 {
-    BSRenderedTexture* FUN_00b22300() const;
+    BSRenderedTexture* ImageSpaceTexture_GetRenderedTexture() const;
 };
 struct RenderGeometry;
 struct RenderPrimary
@@ -4177,7 +4187,7 @@ struct RenderPrimary
     int unk60;
     int unk64;
     int unk68;
-    void FUN_00b86290();
+    void ImageSpaceShader_SetVSConstants();
 };
 struct RenderSecondary
 {
@@ -4193,7 +4203,7 @@ struct RenderSecondary
     int unk24;
     int unk28;
     TextureInput** textures;
-    void FUN_00b86390(RenderGeometry*, int, RenderSettings*, bool);
+    void ImageSpaceShader_Render(RenderGeometry*, int, RenderSettings*, bool);
 };
 struct RenderEffect : RenderPrimary, RenderSecondary
 {
@@ -4688,7 +4698,7 @@ struct RenderManager
 extern RenderManager* DAT_0116ef9c;
 void __cdecl FUN_00aeec20(unsigned int, int);
 void __cdecl FUN_00aeec60(unsigned int, NiRenderTargetGroup*);
-NiRenderTargetGroup* __cdecl FUN_00aee280();
+NiRenderTargetGroup* __cdecl BSRenderedTexture_QDefaultActive();
 void __cdecl FUN_00aeeb20();
 struct FUN_00b2aec0
 {
@@ -4696,22 +4706,22 @@ struct FUN_00b2aec0
     ~FUN_00b2aec0();
 };
 FUN_00b2aec0 __cdecl FUN_00b2b020(RenderGeometry*, int, int, int, int);
-void __cdecl FUN_00b0f230(void*, unsigned short, int, int, int);
+void __cdecl BSBatchRenderer_RenderPassImmediately(void*, unsigned short, int, int, int);
 
 // Sets up the geometry's owner, settings and mode, applies clear color and render target, runs the 0x2f6 pass, and restores the previous clear color.
 // @fnv 0x00c03d80
 // pdb: ImageSpaceShader::Render | ImageSpaceShader.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apGeometry, apRenderer, apParam, abEndFrame
-void RenderSecondary::FUN_00b86390(RenderGeometry* geometry, int unused, RenderSettings* apSettings,
+void RenderSecondary::ImageSpaceShader_Render(RenderGeometry* geometry, int unused, RenderSettings* apSettings,
                                               bool restore)
 {
     RenderSettings* settings = apSettings ? apSettings : &DAT_011781a0;
-    NiPointer<BSRenderedTexture> texture(textures[0]->FUN_00b22300());
+    NiPointer<BSRenderedTexture> texture(textures[0]->ImageSpaceTexture_GetRenderedTexture());
     RenderEffect* effect = static_cast<RenderEffect*>(this);
     geometry->owner = effect;
     effect->SetGeometry(geometry);
     effect->SetSettings(settings);
-    effect->FUN_00b86290();
+    effect->ImageSpaceShader_SetVSConstants();
     unsigned int flags = settings->flags;
     RenderColor oldClearColor = {0, 0, 0, 0};
     if (!texture.m_pObject && DAT_0116f216)
@@ -4746,11 +4756,11 @@ void RenderSecondary::FUN_00b86390(RenderGeometry* geometry, int unused, RenderS
         DAT_0108f048->ApplyColor(color);
     effect->SetMode(0x2f6);
     FUN_00b2aec0 pass = FUN_00b2b020(geometry, 0x2f6, 1, 0, 0);
-    FUN_00b0f230(&pass, 0x2f6, 0, 0, 0);
+    BSBatchRenderer_RenderPassImmediately(&pass, 0x2f6, 0, 0, 0);
     if (texture.m_pObject && restore)
     {
         NiRenderTargetGroup* group = DAT_0108f048->GetCurrentGroup();
-        if (FUN_00aee280() != group)
+        if (BSRenderedTexture_QDefaultActive() != group)
             FUN_00aeeb20();
     }
     if (settings->flags & 1)
@@ -4759,6 +4769,7 @@ void RenderSecondary::FUN_00b86390(RenderGeometry* geometry, int unused, RenderS
 }  // namespace fnv_00c03d80
 
 // @f3 0x00b88770
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3_00b88770 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -4806,7 +4817,7 @@ struct TextureSet
 };
 struct RenderStateMap
 {
-    void FUN_008905a0(unsigned int, unsigned int, bool);
+    void NiD3DRenderStateGroup_SetRenderState(unsigned int, unsigned int, bool);
 };
 RenderStateMap* FUN_00890750();
 struct Pass
@@ -4838,14 +4849,14 @@ struct Pass
     unsigned int unk60;
     unsigned int refCount;
 
-    void FUN_00888c10();
-    void FUN_008866f0(AtomicObject* value);
+    void NiPointer_OperatorAssign();
+    void NiD3DPass_SetVertexShader(AtomicObject* value);
     void FUN_00886650(AtomicObject* value);
     __forceinline void SetState(unsigned int state, unsigned int value, bool save)
     {
         if (!states)
             states = FUN_00890750();
-        states->FUN_008905a0(state, value, save);
+        states->NiD3DRenderStateGroup_SetRenderState(state, value, save);
     }
     __forceinline void SetFloat(unsigned int state, float value)
     {
@@ -4868,7 +4879,7 @@ struct PassRef
     {
         Pass* previous = ptr;
         if (previous && !--previous->refCount)
-            previous->FUN_00888c10();
+            previous->NiPointer_OperatorAssign();
     }
     __declspec(noinline) PassRef& operator=(const PassRef& other)
     {
@@ -4880,7 +4891,7 @@ struct PassRef
         if (ptr != other.ptr)
         {
             if (ptr && !--ptr->refCount)
-                ptr->FUN_00888c10();
+                ptr->NiPointer_OperatorAssign();
             ptr = other.ptr;
             if (ptr)
                 ++ptr->refCount;
@@ -4945,7 +4956,7 @@ __declspec(noinline) unsigned char FUN_00b88310(char a, char b, char c, char d, 
 struct PassManager
 {
     void FUN_00b88430();
-    void FUN_00b88770();
+    void Lighting30Shader_PresetStages();
 };
 extern float DAT_011761d8;
 extern int DAT_0116efa0;
@@ -5393,7 +5404,7 @@ extern unsigned int DAT_0117695c;
 extern unsigned int DAT_0117679c;
 
 // pdb: Lighting30Shader::PresetStages | Lighting30Shader_Preset.obj | fnv360_0822_retail, uconst, low
-void PassManager::FUN_00b88770()
+void PassManager::Lighting30Shader_PresetStages()
 {
     PassRef kIter;
     StageRef y;
@@ -5540,378 +5551,378 @@ void PassManager::FUN_00b88770()
 
     kIter.Assign(DAT_01176c94);
     FUN_00b88360(kIter, 0x73);
-    kIter->FUN_008866f0(DAT_01176b80);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b80);
     kIter->FUN_00886650(DAT_01176a08);
     DAT_011767fc = 0x10024;
     DAT_0117663c = 0x416;
 
     kIter.Assign(DAT_01176c98);
     FUN_00b88360(kIter, 0x43);
-    kIter->FUN_008866f0(DAT_01176b78);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b78);
     kIter->FUN_00886650(DAT_01176a10);
     DAT_01176800 = 0x10002;
     DAT_01176640 = 0x432;
 
     kIter.Assign(DAT_01176c9c);
     FUN_00b88360(kIter, 0x43);
-    kIter->FUN_008866f0(DAT_01176b80);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b80);
     kIter->FUN_00886650(DAT_01176a10);
     DAT_01176804 = 0x10024;
     DAT_01176644 = 0x432;
 
     kIter.Assign(DAT_01176ca0);
     FUN_00b88360(kIter, 3);
-    kIter->FUN_008866f0(DAT_01176b84);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b84);
     kIter->FUN_00886650(DAT_011769e8);
     DAT_01176808 = 0x10002;
     DAT_01176648 = 0x412;
 
     kIter.Assign(DAT_01176ca4);
     FUN_00b88360(kIter, 3);
-    kIter->FUN_008866f0(DAT_01176b8c);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b8c);
     kIter->FUN_00886650(DAT_011769e8);
     DAT_0117680c = 0x10024;
     DAT_0117664c = 0x412;
 
     kIter.Assign(DAT_01176ca8);
     FUN_00b88360(kIter, 0x13);
-    kIter->FUN_008866f0(DAT_01176b84);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b84);
     kIter->FUN_00886650(DAT_011769f8);
     DAT_01176810 = 0x1000a;
     DAT_01176650 = 0x416;
 
     kIter.Assign(DAT_01176cac);
     FUN_00b88360(kIter, 0x13);
-    kIter->FUN_008866f0(DAT_01176b88);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b88);
     kIter->FUN_00886650(DAT_011769fc);
     DAT_01176814 = 0x1000a;
     DAT_01176654 = 0x496;
 
     kIter.Assign(DAT_01176cb0);
     FUN_00b88360(kIter, 0x43);
-    kIter->FUN_008866f0(DAT_01176b84);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b84);
     kIter->FUN_00886650(DAT_01176a10);
     DAT_01176818 = 0x10002;
     DAT_01176658 = 0x432;
 
     kIter.Assign(DAT_01176cb4);
     FUN_00b88360(kIter, 0x43);
-    kIter->FUN_008866f0(DAT_01176b8c);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b8c);
     kIter->FUN_00886650(DAT_01176a10);
     DAT_0117681c = 0x10024;
     DAT_0117665c = 0x432;
 
     kIter.Assign(DAT_01176cb8);
     FUN_00b88360(kIter, 3);
-    kIter->FUN_008866f0(DAT_01176b78);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b78);
     kIter->FUN_00886650(DAT_011769ec);
     DAT_01176820 = 0x10002;
     DAT_01176660 = 0x416;
 
     kIter.Assign(DAT_01176cbc);
     FUN_00b88360(kIter, 3);
-    kIter->FUN_008866f0(DAT_01176b80);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b80);
     kIter->FUN_00886650(DAT_011769ec);
     DAT_01176824 = 0x10024;
     DAT_01176664 = 0x416;
 
     kIter.Assign(DAT_01176cc0);
     FUN_00b88360(kIter, 0x33);
-    kIter->FUN_008866f0(DAT_01176b84);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b84);
     kIter->FUN_00886650(DAT_011769f4);
     DAT_01176828 = 0x10002;
     DAT_01176668 = 0x41e;
 
     kIter.Assign(DAT_01176cc4);
     FUN_00b88360(kIter, 0x13);
-    kIter->FUN_008866f0(DAT_01176b78);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b78);
     kIter->FUN_00886650(DAT_01176a00);
     DAT_0117682c = 0x10002;
     DAT_0117666c = 0x416;
 
     kIter.Assign(DAT_01176cc8);
     FUN_00b88360(kIter, 0x13);
-    kIter->FUN_008866f0(DAT_01176b7c);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b7c);
     kIter->FUN_00886650(DAT_01176a04);
     DAT_01176830 = 0x10002;
     DAT_01176670 = 0x496;
 
     kIter.Assign(DAT_01176ccc);
     FUN_00b88360(kIter, 0x33);
-    kIter->FUN_008866f0(DAT_01176b78);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b78);
     kIter->FUN_00886650(DAT_01176a0c);
     DAT_01176834 = 0x10002;
     DAT_01176674 = 0x416;
 
     kIter.Assign(DAT_01176cd0);
     FUN_00b88360(kIter, 0x73);
-    kIter->FUN_008866f0(DAT_01176b80);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b80);
     kIter->FUN_00886650(DAT_01176a0c);
     DAT_01176838 = 0x10024;
     DAT_01176678 = 0x416;
 
     kIter.Assign(DAT_01176cd4);
     FUN_00b88360(kIter, 0x43);
-    kIter->FUN_008866f0(DAT_01176b78);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b78);
     kIter->FUN_00886650(DAT_01176a14);
     DAT_0117683c = 0x10002;
     DAT_0117667c = 0x436;
 
     kIter.Assign(DAT_01176cd8);
     FUN_00b88360(kIter, 0x43);
-    kIter->FUN_008866f0(DAT_01176b80);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b80);
     kIter->FUN_00886650(DAT_01176a14);
     DAT_01176840 = 0x10024;
     DAT_01176680 = 0x436;
 
     kIter.Assign(DAT_01176cdc);
     FUN_00b88360(kIter, 3);
-    kIter->FUN_008866f0(DAT_01176b84);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b84);
     kIter->FUN_00886650(DAT_011769ec);
     DAT_01176844 = 0x10002;
     DAT_01176684 = 0x416;
 
     kIter.Assign(DAT_01176ce0);
     FUN_00b88360(kIter, 3);
-    kIter->FUN_008866f0(DAT_01176b8c);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b8c);
     kIter->FUN_00886650(DAT_011769ec);
     DAT_01176848 = 0x10024;
     DAT_01176688 = 0x416;
 
     kIter.Assign(DAT_01176ce4);
     FUN_00b88360(kIter, 0x13);
-    kIter->FUN_008866f0(DAT_01176b84);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b84);
     kIter->FUN_00886650(DAT_01176a00);
     DAT_0117684c = 0x1000a;
     DAT_0117668c = 0x416;
 
     kIter.Assign(DAT_01176ce8);
     FUN_00b88360(kIter, 0x13);
-    kIter->FUN_008866f0(DAT_01176b88);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b88);
     kIter->FUN_00886650(DAT_01176a04);
     DAT_01176850 = 0x1000a;
     DAT_01176690 = 0x496;
 
     kIter.Assign(DAT_01176cec);
     FUN_00b88360(kIter, 0x43);
-    kIter->FUN_008866f0(DAT_01176b84);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b84);
     kIter->FUN_00886650(DAT_01176a14);
     DAT_01176854 = 0x10002;
     DAT_01176694 = 0x436;
 
     kIter.Assign(DAT_01176cf0);
     FUN_00b88360(kIter, 0x43);
-    kIter->FUN_008866f0(DAT_01176b8c);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b8c);
     kIter->FUN_00886650(DAT_01176a14);
     DAT_01176858 = 0x10024;
     DAT_01176698 = 0x436;
 
     kIter.Assign(DAT_01176cf4);
     FUN_00b88360(kIter, 0xf);
-    kIter->FUN_008866f0(DAT_01176b90);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b90);
     kIter->FUN_00886650(DAT_01176a18);
     DAT_0117685c = 0x14002;
     DAT_0117669c = 0x412;
 
     kIter.Assign(DAT_01176cf8);
     FUN_00b88360(kIter, 0xf);
-    kIter->FUN_008866f0(DAT_01176b98);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b98);
     kIter->FUN_00886650(DAT_01176a18);
     DAT_01176860 = 0x14024;
     DAT_011766a0 = 0x412;
 
     kIter.Assign(DAT_01176cfc);
     FUN_00b88360(kIter, 0x3f);
-    kIter->FUN_008866f0(DAT_01176b9c);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b9c);
     kIter->FUN_00886650(DAT_01176a20);
     DAT_01176864 = 0x14002;
     DAT_011766a4 = 0x41e;
 
     kIter.Assign(DAT_01176d00);
     FUN_00b88360(kIter, 0x1f);
-    kIter->FUN_008866f0(DAT_01176b90);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b90);
     kIter->FUN_00886650(DAT_01176a28);
     DAT_01176868 = 0x14002;
     DAT_011766a8 = 0x416;
 
     kIter.Assign(DAT_01176d04);
     FUN_00b88360(kIter, 0x1f);
-    kIter->FUN_008866f0(DAT_01176b94);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b94);
     kIter->FUN_00886650(DAT_01176a2c);
     DAT_0117686c = 0x14002;
     DAT_011766ac = 0x496;
 
     kIter.Assign(DAT_01176d08);
     FUN_00b88360(kIter, 0x3f);
-    kIter->FUN_008866f0(DAT_01176b90);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b90);
     kIter->FUN_00886650(DAT_01176a38);
     DAT_01176870 = 0x14002;
     DAT_011766b0 = 0x416;
 
     kIter.Assign(DAT_01176d0c);
     FUN_00b88360(kIter, 0x7f);
-    kIter->FUN_008866f0(DAT_01176b98);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b98);
     kIter->FUN_00886650(DAT_01176a38);
     DAT_01176874 = 0x14024;
     DAT_011766b4 = 0x416;
 
     kIter.Assign(DAT_01176d10);
     FUN_00b88360(kIter, 0x4f);
-    kIter->FUN_008866f0(DAT_01176b90);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b90);
     kIter->FUN_00886650(DAT_01176a40);
     DAT_01176878 = 0x14002;
     DAT_011766b8 = 0x432;
 
     kIter.Assign(DAT_01176d14);
     FUN_00b88360(kIter, 0x4f);
-    kIter->FUN_008866f0(DAT_01176b98);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b98);
     kIter->FUN_00886650(DAT_01176a40);
     DAT_0117687c = 0x14024;
     DAT_011766bc = 0x432;
 
     kIter.Assign(DAT_01176d18);
     FUN_00b88360(kIter, 0xf);
-    kIter->FUN_008866f0(DAT_01176b9c);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b9c);
     kIter->FUN_00886650(DAT_01176a18);
     DAT_01176880 = 0x14002;
     DAT_011766c0 = 0x412;
 
     kIter.Assign(DAT_01176d1c);
     FUN_00b88360(kIter, 0xf);
-    kIter->FUN_008866f0(DAT_01176ba4);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176ba4);
     kIter->FUN_00886650(DAT_01176a18);
     DAT_01176884 = 0x14024;
     DAT_011766c4 = 0x412;
 
     kIter.Assign(DAT_01176d20);
     FUN_00b88360(kIter, 0x1f);
-    kIter->FUN_008866f0(DAT_01176b9c);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b9c);
     kIter->FUN_00886650(DAT_01176a28);
     DAT_01176888 = 0x14002;
     DAT_011766c8 = 0x416;
 
     kIter.Assign(DAT_01176d24);
     FUN_00b88360(kIter, 0x1f);
-    kIter->FUN_008866f0(DAT_01176ba0);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176ba0);
     kIter->FUN_00886650(DAT_01176a2c);
     DAT_0117688c = 0x14002;
     DAT_011766cc = 0x496;
 
     kIter.Assign(DAT_01176d28);
     FUN_00b88360(kIter, 0x4f);
-    kIter->FUN_008866f0(DAT_01176b9c);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b9c);
     kIter->FUN_00886650(DAT_01176a40);
     DAT_01176890 = 0x14002;
     DAT_011766d0 = 0x432;
 
     kIter.Assign(DAT_01176d2c);
     FUN_00b88360(kIter, 0x4f);
-    kIter->FUN_008866f0(DAT_01176ba4);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176ba4);
     kIter->FUN_00886650(DAT_01176a40);
     DAT_01176894 = 0x14024;
     DAT_011766d4 = 0x432;
 
     kIter.Assign(DAT_01176d30);
     FUN_00b88360(kIter, 0xf);
-    kIter->FUN_008866f0(DAT_01176b90);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b90);
     kIter->FUN_00886650(DAT_01176a1c);
     DAT_01176898 = 0x14002;
     DAT_011766d8 = 0x416;
 
     kIter.Assign(DAT_01176d34);
     FUN_00b88360(kIter, 0xf);
-    kIter->FUN_008866f0(DAT_01176b98);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b98);
     kIter->FUN_00886650(DAT_01176a1c);
     DAT_0117689c = 0x14024;
     DAT_011766dc = 0x416;
 
     kIter.Assign(DAT_01176d38);
     FUN_00b88360(kIter, 0x3f);
-    kIter->FUN_008866f0(DAT_01176b9c);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b9c);
     kIter->FUN_00886650(DAT_01176a24);
     DAT_011768a0 = 0x14002;
     DAT_011766e0 = 0x41e;
 
     kIter.Assign(DAT_01176d3c);
     FUN_00b88360(kIter, 0x1f);
-    kIter->FUN_008866f0(DAT_01176b90);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b90);
     kIter->FUN_00886650(DAT_01176a30);
     DAT_011768a4 = 0x14002;
     DAT_011766e4 = 0x416;
 
     kIter.Assign(DAT_01176d40);
     FUN_00b88360(kIter, 0x1f);
-    kIter->FUN_008866f0(DAT_01176b94);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b94);
     kIter->FUN_00886650(DAT_01176a34);
     DAT_011768a8 = 0x14002;
     DAT_011766e8 = 0x496;
 
     kIter.Assign(DAT_01176d44);
     FUN_00b88360(kIter, 0x3f);
-    kIter->FUN_008866f0(DAT_01176b90);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b90);
     kIter->FUN_00886650(DAT_01176a3c);
     DAT_011768ac = 0x14002;
     DAT_011766ec = 0x416;
 
     kIter.Assign(DAT_01176d48);
     FUN_00b88360(kIter, 0x7f);
-    kIter->FUN_008866f0(DAT_01176b98);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b98);
     kIter->FUN_00886650(DAT_01176a3c);
     DAT_011768b0 = 0x14024;
     DAT_011766f0 = 0x416;
 
     kIter.Assign(DAT_01176d4c);
     FUN_00b88360(kIter, 0x4f);
-    kIter->FUN_008866f0(DAT_01176b90);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b90);
     kIter->FUN_00886650(DAT_01176a44);
     DAT_011768b4 = 0x14002;
     DAT_011766f4 = 0x436;
 
     kIter = DAT_01176d50;
     FUN_00b88360(kIter, 0x4f);
-    kIter->FUN_008866f0(DAT_01176b98);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b98);
     kIter->FUN_00886650(DAT_01176a44);
     DAT_011768b8 = 0x14024;
     DAT_011766f8 = 0x436;
 
     kIter = DAT_01176d54;
     FUN_00b88360(kIter, 0xf);
-    kIter->FUN_008866f0(DAT_01176b9c);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b9c);
     kIter->FUN_00886650(DAT_01176a1c);
     DAT_011768bc = 0x14002;
     DAT_011766fc = 0x416;
 
     kIter = DAT_01176d58;
     FUN_00b88360(kIter, 0xf);
-    kIter->FUN_008866f0(DAT_01176ba4);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176ba4);
     kIter->FUN_00886650(DAT_01176a1c);
     DAT_011768c0 = 0x14024;
     DAT_01176700 = 0x416;
 
     kIter = DAT_01176d5c;
     FUN_00b88360(kIter, 0x1f);
-    kIter->FUN_008866f0(DAT_01176b9c);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b9c);
     kIter->FUN_00886650(DAT_01176a30);
     DAT_011768c4 = 0x14002;
     DAT_01176704 = 0x416;
 
     kIter = DAT_01176d60;
     FUN_00b88360(kIter, 0x1f);
-    kIter->FUN_008866f0(DAT_01176ba0);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176ba0);
     kIter->FUN_00886650(DAT_01176a34);
     DAT_011768c8 = 0x14002;
     DAT_01176708 = 0x496;
 
     kIter = DAT_01176d64;
     FUN_00b88360(kIter, 0x4f);
-    kIter->FUN_008866f0(DAT_01176b9c);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b9c);
     kIter->FUN_00886650(DAT_01176a44);
     DAT_011768cc = 0x14002;
     DAT_0117670c = 0x436;
 
     kIter = DAT_01176d68;
     FUN_00b88360(kIter, 0x4f);
-    kIter->FUN_008866f0(DAT_01176ba4);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176ba4);
     kIter->FUN_00886650(DAT_01176a44);
     DAT_011768d0 = 0x14024;
     DAT_01176710 = 0x436;
@@ -5919,7 +5930,7 @@ void PassManager::FUN_00b88770()
     kIter = DAT_01176d74;
     FUN_00b88360(kIter, 0xb);
     kIter->textures->primary->FUN_0088f050(0);
-    kIter->FUN_008866f0(DAT_01176ba8);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176ba8);
     kIter->FUN_00886650(DAT_01176a48);
     kIter->SetState(0xe, 0, 1);
     kIter->SetState(0x1b, 1, 1);
@@ -5930,7 +5941,7 @@ void PassManager::FUN_00b88770()
     kIter = DAT_01176d78;
     FUN_00b88360(kIter, 0xb);
     kIter->textures->primary->FUN_0088f050(0);
-    kIter->FUN_008866f0(DAT_01176ba8);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176ba8);
     kIter->FUN_00886650(DAT_01176a4c);
     kIter->SetState(0xe, 0, 1);
     kIter->SetState(0x1b, 1, 1);
@@ -5941,7 +5952,7 @@ void PassManager::FUN_00b88770()
     kIter = DAT_01176d7c;
     FUN_00b88360(kIter, 0xb);
     kIter->textures->primary->FUN_0088f050(0);
-    kIter->FUN_008866f0(DAT_01176bac);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bac);
     kIter->FUN_00886650(DAT_01176a48);
     kIter->SetState(0xe, 0, 1);
     kIter->SetState(0x1b, 1, 1);
@@ -5952,7 +5963,7 @@ void PassManager::FUN_00b88770()
     kIter = DAT_01176d80;
     FUN_00b88360(kIter, 0xb);
     kIter->textures->primary->FUN_0088f050(0);
-    kIter->FUN_008866f0(DAT_01176bac);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bac);
     kIter->FUN_00886650(DAT_01176a4c);
     kIter->SetState(0xe, 0, 1);
     kIter->SetState(0x1b, 1, 1);
@@ -5963,7 +5974,7 @@ void PassManager::FUN_00b88770()
     kIter = DAT_01176d84;
     FUN_00b88360(kIter, 0xb);
     kIter->textures->primary->FUN_0088f050(0);
-    kIter->FUN_008866f0(DAT_01176bb0);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bb0);
     kIter->FUN_00886650(DAT_01176a48);
     kIter->SetState(0xe, 0, 1);
     kIter->SetState(0x1b, 1, 1);
@@ -5974,7 +5985,7 @@ void PassManager::FUN_00b88770()
     kIter = DAT_01176d88;
     FUN_00b88360(kIter, 0xb);
     kIter->textures->primary->FUN_0088f050(0);
-    kIter->FUN_008866f0(DAT_01176bb4);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bb4);
     kIter->FUN_00886650(DAT_01176a48);
     kIter->SetState(0xe, 0, 1);
     kIter->SetState(0x1b, 1, 1);
@@ -5985,7 +5996,7 @@ void PassManager::FUN_00b88770()
     kIter = DAT_01176d8c;
     FUN_00b88360(kIter, 0xb);
     kIter->textures->primary->FUN_0088f050(0);
-    kIter->FUN_008866f0(DAT_01176bb8);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bb8);
     kIter->FUN_00886650(DAT_01176a50);
     kIter->SetState(0xe, 0, 1);
     kIter->SetState(0x1b, 1, 1);
@@ -5994,7 +6005,7 @@ void PassManager::FUN_00b88770()
     DAT_01176734 = 0x510;
 
     kIter = DAT_01176e00;
-    kIter->FUN_008866f0(DAT_01176bbc);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bbc);
     kIter->FUN_00886650(DAT_01176a54);
     kIter->SetState(0xa8, 3, 1);
     kIter->SetFloat(0xc3, r);
@@ -6002,7 +6013,7 @@ void PassManager::FUN_00b88770()
     DAT_011767a8 = 0x200;
 
     kIter = DAT_01176e04;
-    kIter->FUN_008866f0(DAT_01176bc0);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bc0);
     kIter->FUN_00886650(DAT_01176a54);
     kIter->SetState(0xa8, 3, 1);
     kIter->SetFloat(0xc3, r);
@@ -6011,7 +6022,7 @@ void PassManager::FUN_00b88770()
 
     kIter = DAT_01176e08;
     FUN_00b88360(kIter, 1);
-    kIter->FUN_008866f0(DAT_01176bc4);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bc4);
     kIter->FUN_00886650(DAT_01176a58);
     kIter->SetState(0xa8, 3, 1);
     kIter->SetFloat(0xc3, r);
@@ -6020,7 +6031,7 @@ void PassManager::FUN_00b88770()
 
     kIter = DAT_01176e0c;
     FUN_00b88360(kIter, 1);
-    kIter->FUN_008866f0(DAT_01176bc8);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bc8);
     kIter->FUN_00886650(DAT_01176a58);
     kIter->SetState(0xa8, 3, 1);
     kIter->SetFloat(0xc3, r);
@@ -6028,7 +6039,7 @@ void PassManager::FUN_00b88770()
     DAT_011767b4 = 0x200;
 
     kIter = DAT_01176e10;
-    kIter->FUN_008866f0(DAT_01176bcc);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bcc);
     kIter->FUN_00886650(DAT_01176a54);
     kIter->SetState(0xa8, 3, 1);
     kIter->SetFloat(0xc3, r);
@@ -6036,7 +6047,7 @@ void PassManager::FUN_00b88770()
     DAT_011767b8 = 0x200;
 
     kIter = DAT_01176e14;
-    kIter->FUN_008866f0(DAT_01176bd0);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bd0);
     kIter->FUN_00886650(DAT_01176a54);
     kIter->SetState(0xa8, 3, 1);
     kIter->SetFloat(0xc3, r);
@@ -6045,7 +6056,7 @@ void PassManager::FUN_00b88770()
 
     kIter = DAT_01176e18;
     FUN_00b88360(kIter, 1);
-    kIter->FUN_008866f0(DAT_01176bd4);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bd4);
     kIter->FUN_00886650(DAT_01176a58);
     kIter->SetState(0xa8, 3, 1);
     kIter->SetFloat(0xc3, r);
@@ -6054,7 +6065,7 @@ void PassManager::FUN_00b88770()
 
     kIter = DAT_01176e1c;
     FUN_00b88360(kIter, 1);
-    kIter->FUN_008866f0(DAT_01176bd8);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bd8);
     kIter->FUN_00886650(DAT_01176a58);
     kIter->SetState(0xa8, 3, 1);
     kIter->SetFloat(0xc3, r);
@@ -6066,7 +6077,7 @@ void PassManager::FUN_00b88770()
     kIter->textures->secondary->FUN_0088f050(0);
     if (DAT_0116efa0 == 1 || DAT_0116efa0 == 2)
         kIter->textures->secondary->FUN_0088f0b0(0);
-    kIter->FUN_008866f0(DAT_01176bdc);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bdc);
     kIter->FUN_00886650(DAT_01176a5c);
     kIter->SetState(0xe, 0, 1);
     kIter->SetFloat(0xc3, r);
@@ -6081,7 +6092,7 @@ void PassManager::FUN_00b88770()
     kIter->textures->secondary->FUN_0088f050(0);
     if (DAT_0116efa0 == 1 || DAT_0116efa0 == 2)
         kIter->textures->secondary->FUN_0088f0b0(0);
-    kIter->FUN_008866f0(DAT_01176be0);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176be0);
     kIter->FUN_00886650(DAT_01176a5c);
     kIter->SetState(0xe, 0, 1);
     kIter->SetFloat(0xc3, r);
@@ -6096,7 +6107,7 @@ void PassManager::FUN_00b88770()
     kIter->textures->secondary->FUN_0088f050(0);
     if (DAT_0116efa0 == 1 || DAT_0116efa0 == 2)
         kIter->textures->secondary->FUN_0088f0b0(0);
-    kIter->FUN_008866f0(DAT_01176be4);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176be4);
     kIter->FUN_00886650(DAT_01176a5c);
     kIter->SetState(0xe, 0, 1);
     kIter->SetFloat(0xc3, r);
@@ -6111,7 +6122,7 @@ void PassManager::FUN_00b88770()
     kIter->textures->secondary->FUN_0088f050(0);
     if (DAT_0116efa0 == 1 || DAT_0116efa0 == 2)
         kIter->textures->secondary->FUN_0088f0b0(0);
-    kIter->FUN_008866f0(DAT_01176be8);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176be8);
     kIter->FUN_00886650(DAT_01176a5c);
     kIter->SetState(0xe, 0, 1);
     kIter->SetFloat(0xc3, r);
@@ -6123,7 +6134,7 @@ void PassManager::FUN_00b88770()
 
     kIter = DAT_01176db0;
     FUN_00b88360(kIter, 1);
-    kIter->FUN_008866f0(DAT_01176bfc);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bfc);
     kIter->FUN_00886650(DAT_01176a68);
     kIter->SetState(0xa8, 0xf, 1);
     DAT_01176918 = 0xa;
@@ -6131,7 +6142,7 @@ void PassManager::FUN_00b88770()
 
     kIter = DAT_01176db4;
     FUN_00b88360(kIter, 1);
-    kIter->FUN_008866f0(DAT_01176c00);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176c00);
     kIter->FUN_00886650(DAT_01176a6c);
     kIter->SetState(0xa8, 0xf, 1);
     DAT_0117691c = 0x34;
@@ -6139,7 +6150,7 @@ void PassManager::FUN_00b88770()
 
     kIter = DAT_01176db8;
     FUN_00b88360(kIter, 1);
-    kIter->FUN_008866f0(DAT_01176c04);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176c04);
     kIter->FUN_00886650(DAT_01176a70);
     kIter->SetState(0x1b, 1, 1);
     kIter->FUN_00b02820(5, 6, 0);
@@ -6149,7 +6160,7 @@ void PassManager::FUN_00b88770()
     DAT_01176760 = 0x40;
 
     kIter = DAT_01176dbc;
-    kIter->FUN_008866f0(DAT_01176c08);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176c08);
     kIter->FUN_00886650(DAT_01176a74);
     kIter->SetState(7, 0, 1);
     kIter->SetState(0xe, 0, 1);
@@ -6158,7 +6169,7 @@ void PassManager::FUN_00b88770()
     DAT_01176764 = 0;
 
     kIter = DAT_01176dc0;
-    kIter->FUN_008866f0(DAT_01176c0c);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176c0c);
     kIter->FUN_00886650(DAT_01176a78);
     kIter->SetState(7, 0, 1);
     kIter->SetState(0xe, 0, 1);
@@ -6168,7 +6179,7 @@ void PassManager::FUN_00b88770()
 
     kIter = DAT_01176d6c;
     FUN_00b88360(kIter, FUN_00b88310(1, 0, 0, 0, 0, 0, 0, 0));
-    kIter->FUN_008866f0(DAT_01176b78);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b78);
     kIter->FUN_00886650(DAT_01176a7c);
     kIter->SetState(0xa8, 0xf, 1);
     DAT_011768d4 = 0x10002;
@@ -6176,38 +6187,38 @@ void PassManager::FUN_00b88770()
 
     kIter = DAT_01176d70;
     FUN_00b88360(kIter, FUN_00b88310(1, 0, 0, 0, 0, 0, 0, 0));
-    kIter->FUN_008866f0(DAT_01176b84);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176b84);
     kIter->FUN_00886650(DAT_01176a7c);
     kIter->SetState(0xa8, 0xf, 1);
     DAT_011768d8 = 0x10002;
     DAT_01176718 = 0x12;
 
     kIter = DAT_01176dd4;
-    kIter->FUN_008866f0(DAT_01176c10);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176c10);
     kIter->FUN_00886650(DAT_01176a80);
     DAT_0117693c = 0x80a;
     DAT_0117677c = 0;
 
     kIter = DAT_01176dd8;
-    kIter->FUN_008866f0(DAT_01176c14);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176c14);
     kIter->FUN_00886650(DAT_01176a80);
     DAT_01176940 = 0x80a;
     DAT_01176780 = 0;
 
     kIter = DAT_01176ddc;
-    kIter->FUN_008866f0(DAT_01176c18);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176c18);
     kIter->FUN_00886650(DAT_01176a80);
     DAT_01176944 = 0x834;
     DAT_01176784 = 0;
 
     kIter = DAT_01176de0;
-    kIter->FUN_008866f0(DAT_01176c1c);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176c1c);
     kIter->FUN_00886650(DAT_01176a80);
     DAT_01176948 = 0x834;
     DAT_01176788 = 0;
 
     kIter = DAT_01176de4;
-    kIter->FUN_008866f0(DAT_01176c20);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176c20);
     kIter->FUN_00886650(DAT_01176a84);
     kIter->SetFloat(0xc3, r);
     kIter->SetState(0x16, 1, 1);
@@ -6216,7 +6227,7 @@ void PassManager::FUN_00b88770()
     DAT_0117678c = 0;
 
     kIter = DAT_01176de8;
-    kIter->FUN_008866f0(DAT_01176c24);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176c24);
     kIter->FUN_00886650(DAT_01176a84);
     kIter->SetFloat(0xc3, r);
     kIter->SetState(0x16, 1, 1);
@@ -6226,7 +6237,7 @@ void PassManager::FUN_00b88770()
 
     kIter = DAT_01176df8;
     FUN_00b88360(kIter, FUN_00b88310(1, 1, 0, 0, 0, 0, 0, 0));
-    kIter->FUN_008866f0(DAT_01176c34);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176c34);
     kIter->FUN_00886650(DAT_01176a90);
     kIter->SetState(0x1b, 1, 1);
     kIter->FUN_00b02820(5, 6, 0);
@@ -6238,7 +6249,7 @@ void PassManager::FUN_00b88770()
 
     kIter = DAT_01176dfc;
     FUN_00b88360(kIter, FUN_00b88310(1, 1, 0, 0, 0, 0, 0, 0));
-    kIter->FUN_008866f0(DAT_01176c38);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176c38);
     kIter->FUN_00886650(DAT_01176a94);
     kIter->SetState(0xab, 1, 1);
     kIter->SetState(0x1b, 1, 1);
@@ -6250,47 +6261,47 @@ void PassManager::FUN_00b88770()
 
     kIter = DAT_01176da0;
     FUN_00b88360(kIter, FUN_00b88310(1, 1, 0, 0, 0, 0, 0, 0));
-    kIter->FUN_008866f0(DAT_01176bec);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bec);
     kIter->FUN_00886650(DAT_01176a60);
     DAT_01176908 = 0xa;
     DAT_01176748 = 0x400;
 
     kIter = DAT_01176da4;
     FUN_00b88360(kIter, FUN_00b88310(1, 1, 0, 0, 0, 0, 0, 0));
-    kIter->FUN_008866f0(DAT_01176bf0);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bf0);
     kIter->FUN_00886650(DAT_01176a60);
     DAT_0117690c = 0xa;
     DAT_0117674c = 0x400;
 
     kIter = DAT_01176da8;
     FUN_00b88360(kIter, FUN_00b88310(1, 1, 0, 0, 0, 0, 0, 0));
-    kIter->FUN_008866f0(DAT_01176bf4);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bf4);
     kIter->FUN_00886650(DAT_01176a60);
     DAT_01176910 = 0x34;
     DAT_01176750 = 0x400;
 
     kIter = DAT_01176dac;
     FUN_00b88360(kIter, FUN_00b88310(1, 1, 0, 0, 0, 0, 0, 0));
-    kIter->FUN_008866f0(DAT_01176bf8);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176bf8);
     kIter->FUN_00886650(DAT_01176a60);
     DAT_01176914 = 0x34;
     DAT_01176754 = 0x400;
 
     kIter = DAT_01176dec;
-    kIter->FUN_008866f0(DAT_01176c28);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176c28);
     kIter->FUN_00886650(DAT_01176a88);
     kIter->SetState(0xa8, 0xf, 1);
     DAT_01176954 = 0xa;
     DAT_01176794 = 0;
 
     kIter = DAT_01176df0;
-    kIter->FUN_008866f0(DAT_01176c2c);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176c2c);
     kIter->FUN_00886650(DAT_01176a88);
     DAT_01176958 = 0x34;
     DAT_01176798 = 0;
 
     kIter = DAT_01176df4;
-    kIter->FUN_008866f0(DAT_01176c30);
+    kIter->NiD3DPass_SetVertexShader(DAT_01176c30);
     kIter->FUN_00886650(DAT_01176a8c);
     kIter->SetState(0x17, 8, 1);
     kIter->SetState(0xa8, 0xf, 1);
@@ -6320,7 +6331,7 @@ struct GraphicsResource
 };
 struct GraphicsManager
 {
-    void FUN_008905a0(unsigned int setting, unsigned int mode, unsigned int enabled);
+    void NiD3DRenderStateGroup_SetRenderState(unsigned int setting, unsigned int mode, unsigned int enabled);
 };
 struct RefSlot
 {
@@ -6356,7 +6367,7 @@ struct GraphicsSystem
     unsigned int unk60;
     unsigned int strongCount64;
     void FUN_00888d30(unsigned int device, unsigned int value);
-    void FUN_00888c10();
+    void NiPointer_OperatorAssign();
 };
 struct TemporaryResource
 {
@@ -6384,14 +6395,14 @@ struct ScopedSystem
     ~ScopedSystem()
     {
         if (ptr && --ptr->strongCount64 == 0)
-            ptr->FUN_00888c10();
+            ptr->NiPointer_OperatorAssign();
     }
     void reset(GraphicsSystem* p)
     {
         if (p != ptr)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->FUN_00888c10();
+                ptr->NiPointer_OperatorAssign();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -6402,7 +6413,7 @@ struct ScopedSystem
         if (ptr != p)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->FUN_00888c10();
+                ptr->NiPointer_OperatorAssign();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -6430,23 +6441,23 @@ extern GraphicsResource* DAT_01173d38;
 extern GraphicsResource* DAT_01173d3c;
 extern GraphicsResource* DAT_011739ec;
 extern int DAT_01172760, DAT_01173340, DAT_01172764, DAT_01173344;
-extern "C" void __cdecl FUN_0088ff50(ScopedTemporary* out);
+extern "C" void __cdecl NiPointer_OperatorAssign_2(ScopedTemporary* out);
 extern "C" void __cdecl FUN_00b62c70(TemporaryResource* res, unsigned int a, unsigned int b, unsigned int c,
                                            unsigned int d);
 extern "C" GraphicsManager* __cdecl FUN_00890750();
 // @fnv 0x00c00be0
 // pdb: ShadowLightShader::PresetTextureEffectPasses_2x | ShadowLightShader_Preset_2x.obj | fnv360_0822_retail, objrun, medium
-void __cdecl FUN_00b82b20()
+void __cdecl ShadowLightShader_PresetTextureEffectPasses_2x()
 {
     ScopedSystem systemScope;
     ScopedTemporary temporary;
     systemScope.reset(DAT_011746b8);
     if (systemScope->GetVersion() < 2)
     {
-        FUN_0088ff50(&temporary);
+        NiPointer_OperatorAssign_2(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         systemScope->FUN_00888d30(systemScope->device14, (unsigned int)temporary.ptr);
-        FUN_0088ff50(&temporary);
+        NiPointer_OperatorAssign_2(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         systemScope->FUN_00888d30(systemScope->device14, (unsigned int)temporary.ptr);
     }
@@ -6454,36 +6465,36 @@ void __cdecl FUN_00b82b20()
     systemScope->material44 = DAT_011739ec;
     if (!systemScope->manager30)
         systemScope->manager30 = FUN_00890750();
-    systemScope->manager30->FUN_008905a0(0x1b, 1, 1);
+    systemScope->manager30->NiD3DRenderStateGroup_SetRenderState(0x1b, 1, 1);
     if (!systemScope->manager30)
         systemScope->manager30 = FUN_00890750();
-    systemScope->manager30->FUN_008905a0(0x13, 5, 1);
+    systemScope->manager30->NiD3DRenderStateGroup_SetRenderState(0x13, 5, 1);
     if (!systemScope->manager30)
         systemScope->manager30 = FUN_00890750();
-    systemScope->manager30->FUN_008905a0(0x14, 6, 1);
+    systemScope->manager30->NiD3DRenderStateGroup_SetRenderState(0x14, 6, 1);
     if (!systemScope->manager30)
         systemScope->manager30 = FUN_00890750();
-    systemScope->manager30->FUN_008905a0(0xab, 1, 1);
+    systemScope->manager30->NiD3DRenderStateGroup_SetRenderState(0xab, 1, 1);
     if (!systemScope->manager30)
         systemScope->manager30 = FUN_00890750();
-    systemScope->manager30->FUN_008905a0(0xf, 0, 1);
+    systemScope->manager30->NiD3DRenderStateGroup_SetRenderState(0xf, 0, 1);
     if (!systemScope->manager30)
         systemScope->manager30 = FUN_00890750();
-    systemScope->manager30->FUN_008905a0(7, 1, 1);
+    systemScope->manager30->NiD3DRenderStateGroup_SetRenderState(7, 1, 1);
     if (!systemScope->manager30)
         systemScope->manager30 = FUN_00890750();
-    systemScope->manager30->FUN_008905a0(0x17, 3, 1);
+    systemScope->manager30->NiD3DRenderStateGroup_SetRenderState(0x17, 3, 1);
     if (!systemScope->manager30)
         systemScope->manager30 = FUN_00890750();
-    systemScope->manager30->FUN_008905a0(0xe, 0, 1);
+    systemScope->manager30->NiD3DRenderStateGroup_SetRenderState(0xe, 0, 1);
     DAT_01172760 = DAT_01173340 = 0;
     systemScope.resetFromGlobal(DAT_011746bc);
     if (systemScope->GetVersion() < 2)
     {
-        FUN_0088ff50(&temporary);
+        NiPointer_OperatorAssign_2(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         systemScope->FUN_00888d30(systemScope->device14, (unsigned int)temporary.ptr);
-        FUN_0088ff50(&temporary);
+        NiPointer_OperatorAssign_2(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         systemScope->FUN_00888d30(systemScope->device14, (unsigned int)temporary.ptr);
     }
@@ -6491,28 +6502,28 @@ void __cdecl FUN_00b82b20()
     systemScope->material44 = DAT_011739ec;
     if (!systemScope->manager30)
         systemScope->manager30 = FUN_00890750();
-    systemScope->manager30->FUN_008905a0(0x1b, 1, 1);
+    systemScope->manager30->NiD3DRenderStateGroup_SetRenderState(0x1b, 1, 1);
     if (!systemScope->manager30)
         systemScope->manager30 = FUN_00890750();
-    systemScope->manager30->FUN_008905a0(0x13, 5, 1);
+    systemScope->manager30->NiD3DRenderStateGroup_SetRenderState(0x13, 5, 1);
     if (!systemScope->manager30)
         systemScope->manager30 = FUN_00890750();
-    systemScope->manager30->FUN_008905a0(0x14, 6, 1);
+    systemScope->manager30->NiD3DRenderStateGroup_SetRenderState(0x14, 6, 1);
     if (!systemScope->manager30)
         systemScope->manager30 = FUN_00890750();
-    systemScope->manager30->FUN_008905a0(0xab, 1, 1);
+    systemScope->manager30->NiD3DRenderStateGroup_SetRenderState(0xab, 1, 1);
     if (!systemScope->manager30)
         systemScope->manager30 = FUN_00890750();
-    systemScope->manager30->FUN_008905a0(0xf, 0, 1);
+    systemScope->manager30->NiD3DRenderStateGroup_SetRenderState(0xf, 0, 1);
     if (!systemScope->manager30)
         systemScope->manager30 = FUN_00890750();
-    systemScope->manager30->FUN_008905a0(7, 1, 1);
+    systemScope->manager30->NiD3DRenderStateGroup_SetRenderState(7, 1, 1);
     if (!systemScope->manager30)
         systemScope->manager30 = FUN_00890750();
-    systemScope->manager30->FUN_008905a0(0x17, 3, 1);
+    systemScope->manager30->NiD3DRenderStateGroup_SetRenderState(0x17, 3, 1);
     if (!systemScope->manager30)
         systemScope->manager30 = FUN_00890750();
-    systemScope->manager30->FUN_008905a0(0xe, 0, 1);
+    systemScope->manager30->NiD3DRenderStateGroup_SetRenderState(0xe, 0, 1);
     DAT_01172764 = DAT_01173344 = 0;
 }
 
@@ -6548,7 +6559,7 @@ template <class T> class NiPointer;
 class D3DRenderStateGroup
 {
   public:
-    void FUN_008905a0(unsigned int state, unsigned int value, bool save);
+    void NiD3DRenderStateGroup_SetRenderState(unsigned int state, unsigned int value, bool save);
 };
 
 D3DRenderStateGroup* FUN_00890750();
@@ -6590,9 +6601,9 @@ class NiD3DPass
     void DecRefCount()
     {
         if (--m_uiRefCount == 0)
-            FUN_00888c10();
+            NiPointer_OperatorAssign();
     }
-    void FUN_00888c10();
+    void NiPointer_OperatorAssign();
 
     D3DRenderStateGroup* GetRenderStateGroup()
     {
@@ -6683,7 +6694,7 @@ extern unsigned int DAT_011725d8;
 
 // @fnv 0x00c01f60
 // pdb: ShadowLightShader::PresetLocalMapPasses_2x | ShadowLightShader_Preset_2x.obj | fnv360_0822_retail, objrun, medium
-void FUN_00b83ea0()
+void ShadowLightShader_PresetLocalMapPasses_2x()
 {
     NiPointer<NiD3DPass> spRenderPass;
     DummyStage spStage;
@@ -6691,33 +6702,33 @@ void FUN_00b83ea0()
     spRenderPass = DAT_01174528;
     spRenderPass->m_spFirstShaderConstantMap = DAT_01173d2c;
     spRenderPass->m_spSecondShaderConstantMap = DAT_011739e4;
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x1b, 0, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0xf, 0, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(7, 1, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x17, 4, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0xe, 1, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x1b, 0, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0xf, 0, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(7, 1, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x17, 4, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0xe, 1, true);
     DAT_011731b0 = 0x4000;
     DAT_011725d0 = 0;
 
     spRenderPass = DAT_0117452c;
     spRenderPass->m_spFirstShaderConstantMap = DAT_01173d30;
     spRenderPass->m_spSecondShaderConstantMap = DAT_011739e4;
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x1b, 0, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0xf, 0, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(7, 1, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x17, 4, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0xe, 1, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x1b, 0, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0xf, 0, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(7, 1, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x17, 4, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0xe, 1, true);
     DAT_011731b4 = 0x8800;
     DAT_011725d4 = 0;
 
     spRenderPass = DAT_01174530;
     spRenderPass->m_spFirstShaderConstantMap = DAT_01173d34;
     spRenderPass->m_spSecondShaderConstantMap = DAT_011739e8;
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x1b, 0, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0xf, 0, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(7, 1, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x17, 8, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0xe, 1, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x1b, 0, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0xf, 0, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(7, 1, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x17, 8, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0xe, 1, true);
     DAT_011731b8 = 0;
     DAT_011725d8 = 0;
 }
@@ -6796,12 +6807,13 @@ int __cdecl FUN_00b9bd50(z_streamp strm,const char* version,int stream_size)
 }   // namespace f3m_00b9bd50
 
 // @f3 0x00b9e870
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b9e870 {
 struct F650Obj;
 int __cdecl deflateInit2_(F650Obj* obj,int a2,int a3,int a4,int a5,int a6,char* a7,int a8);
 // pdb: deflateInit_ | deflate.obj | fnv360_0822_retail, call_gap, low
 // pdb params: strm, level, version, stream_size
-int __cdecl FUN_00b9e870(z_streamp strm,int level,char* version,int stream_size)
+int __cdecl deflateInit_(z_streamp strm,int level,char* version,int stream_size)
 {
     return deflateInit2_((F650Obj*)strm,level,8,15,8,0,version,stream_size);
 }
@@ -6810,7 +6822,7 @@ int __cdecl FUN_00b9e870(z_streamp strm,int level,char* version,int stream_size)
 // @f3 0x00b9f670
 namespace f3m_00b9f670 {
 // pdb: init_block | trees.obj | tesv_win, call_seq, medium
-static void FUN_00b9f670(int unused0, int unused1, unsigned char* s)
+static void init_block(int unused0, int unused1, unsigned char* s)
 {
     unsigned short* p;
     int n;
@@ -6844,13 +6856,13 @@ int g_in_00b9f670;
 unsigned char g_obj_00b9f670[0x1000];
 void caller_of_FUN_00b9f670()
 {
-    FUN_00b9f670(g_in_00b9f670, g_in_00b9f670, (unsigned char*)g_obj_00b9f670);
+    init_block(g_in_00b9f670, g_in_00b9f670, (unsigned char*)g_obj_00b9f670);
 }
 }   // namespace f3m_00b9f670
 
 // @f3 0x00b9e5c0
 namespace f3m_00b9e5c0 {
-unsigned int __cdecl FUN_00b9f270(unsigned int,const unsigned char*,unsigned int);
+unsigned int __cdecl adler32(unsigned int,const unsigned char*,unsigned int);
 unsigned int __cdecl FUN_00b9f650(unsigned int,const unsigned char*,unsigned int);
 void __cdecl _tr_init(DeflateState* s);
 void __cdecl FUN_00b9d7d0(void);
@@ -6870,7 +6882,7 @@ int __cdecl deflateReset(DeflateStream* strm)
     if (s->wrap < 0) s->wrap = -s->wrap;
     s->status = s->wrap ? 42 : 113;
     strm->adler = (s->wrap == 2) ? FUN_00b9f650(0u, (const unsigned char*)0, 0u)
-                                 : FUN_00b9f270(0u, (const unsigned char*)0, 0u);
+                                 : adler32(0u, (const unsigned char*)0, 0u);
     s->last_flush = 0;
     _tr_init(s);
     FUN_00b9d7d0();
@@ -6888,8 +6900,8 @@ struct EffectBase {
     unsigned int unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
     unsigned int unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C;
     unsigned int unk40, unk44, unk48, unk4C, unk50, unk54;
-    void FUN_00b22930();
-    EffectBase() { FUN_00b22930(); methods=DAT_00ea3378; }
+    void ImageSpaceEffect_Constructor();
+    EffectBase() { ImageSpaceEffect_Constructor(); methods=DAT_00ea3378; }
     ~EffectBase();
 };
 struct EffectArray {
@@ -6979,7 +6991,7 @@ typedef struct internal_state
 }
 
 // pdb: scan_tree | trees.obj | fnv360_0721_beta, objrun, medium
-static void FUN_00b9f9d0(f3m_00b9f9d0::deflate_state* s, f3m_00b9f9d0::ct_data* tree, int max_code)
+static void scan_tree(f3m_00b9f9d0::deflate_state* s, f3m_00b9f9d0::ct_data* tree, int max_code)
 {
     int n;
     int prevlen = -1;
@@ -7039,7 +7051,7 @@ f3m_00b9f9d0::ct_data* volatile g_tree_00b9f9d0;
 int g_max_00b9f9d0;
 void caller_of_FUN_00b9f9d0()
 {
-    FUN_00b9f9d0(g_s_00b9f9d0, g_tree_00b9f9d0, g_max_00b9f9d0);
+    scan_tree(g_s_00b9f9d0, g_tree_00b9f9d0, g_max_00b9f9d0);
 }
 }   // namespace f3m_00b9f9d0
 
@@ -7148,8 +7160,8 @@ void caller_of_FUN_00b9bd70()
 // @f3 0x00b87e10
 namespace f3m_00b87e10 {
 
-struct C1 { void FUN_00b223d0(int size); };
-struct C2 { void FUN_005b3880(int a, int* value); };
+struct C1 { void ImageSpaceTexture_BorrowRenderedTexture(int size); };
+struct C2 { void NiTArray_SetAt_5(int a, int* value); };
 
 struct Obj00b87e10 {
     void FUN_00b87e10(int a);
@@ -7159,12 +7171,12 @@ struct Obj00b87e10 {
 // pdb params: pParam
 void Obj00b87e10::FUN_00b87e10(int a) {
     C1* local = (C1*)((char*)this + 0x5c);
-    local->FUN_00b223d0(0x19);
+    local->ImageSpaceTexture_BorrowRenderedTexture(0x19);
     C2* p2 = (C2*)((char*)this + 0x28);
-    p2->FUN_005b3880(2, (int*)&local);
+    p2->NiTArray_SetAt_5(2, (int*)&local);
     local = (C1*)((char*)this + 0x6c);
-    local->FUN_00b223d0(0x19);
-    p2->FUN_005b3880(3, (int*)&local);
+    local->ImageSpaceTexture_BorrowRenderedTexture(0x19);
+    p2->NiTArray_SetAt_5(3, (int*)&local);
 }
 }   // namespace f3m_00b87e10
 
@@ -7212,7 +7224,7 @@ extern unsigned int DAT_01172a00[];
 extern unsigned int DAT_01171e20[];
 // pdb: ShadowLightShader::EnableConstantsForPass_1x | ShadowLightShader_Update_1x.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: auiPassEnum
-void __cdecl FUN_00b85a10(unsigned int index)
+void __cdecl ShadowLightShader_EnableConstantsForPass_1x(unsigned int index)
 {
     unsigned int i = 2;
     FeatureState** state = DAT_0117495c;
@@ -7452,13 +7464,13 @@ int __cdecl inflateInit2_(z_stream* strm, int windowBits, const char* version, i
 namespace f3m_00b84e60 {
 namespace f3m_00b84e60 {
 struct NiTexture4e60;
-NiTexture4e60* __cdecl FUN_00ada4a0();
+NiTexture4e60* __cdecl BSShaderManager_GetSceneDepthTexture();
 
 struct ImageSpaceTexture4e60 {
     int unk00, unk04, unk08, unk0c;
-    void FUN_00b223d0(unsigned int type);
-    void FUN_00b22530();
-    void FUN_00b22380(NiTexture4e60* texture);
+    void ImageSpaceTexture_BorrowRenderedTexture(unsigned int type);
+    void ImageSpaceTexture_ReturnRenderedTexture();
+    void ImageSpaceTexture_SetTexture_2(NiTexture4e60* texture);
 };
 
 template <class T> struct NiTPrimitiveArray4e60 {
@@ -7468,7 +7480,7 @@ template <class T> struct NiTPrimitiveArray4e60 {
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_005b3880(unsigned int i, const T& val);
+    void NiTArray_SetAt_5(unsigned int i, const T& val);
 };
 
 struct Params4e60 { unsigned char unk00, unk01, unk02, enabled; };
@@ -7483,35 +7495,36 @@ struct Effect4e60 {
     ImageSpaceTexture4e60 tex8c;
     ImageSpaceTexture4e60 tex9c;
     ImageSpaceTexture4e60 texac;
-    void FUN_00b84e60(void* unused);
+    void ImageSpaceEffectDepthOfField_BorrowTextures(void* unused);
 };
 
 // pdb: ImageSpaceEffectDepthOfField::BorrowTextures | ImageSpaceEffectDepthOfField.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: pParam
-void Effect4e60::FUN_00b84e60(void* unused)
+void Effect4e60::ImageSpaceEffectDepthOfField_BorrowTextures(void* unused)
 {
     ImageSpaceTexture4e60* tex = &tex8c;
-    tex8c.FUN_00b223d0(0x24);
-    textures.FUN_005b3880(2, tex);
+    tex8c.ImageSpaceTexture_BorrowRenderedTexture(0x24);
+    textures.NiTArray_SetAt_5(2, tex);
     tex = &tex9c;
-    tex9c.FUN_00b223d0(0x25);
-    textures.FUN_005b3880(3, tex);
+    tex9c.ImageSpaceTexture_BorrowRenderedTexture(0x25);
+    textures.NiTArray_SetAt_5(3, tex);
     if (params->enabled) {
         tex = &tex7c;
-        textures.FUN_005b3880(5, tex);
+        textures.NiTArray_SetAt_5(5, tex);
     } else {
-        tex7c.FUN_00b22530();
+        tex7c.ImageSpaceTexture_ReturnRenderedTexture();
         tex = 0;
-        textures.FUN_005b3880(5, tex);
+        textures.NiTArray_SetAt_5(5, tex);
     }
     tex = &texac;
-    texac.FUN_00b22380(FUN_00ada4a0());
-    textures.FUN_005b3880(4, tex);
+    texac.ImageSpaceTexture_SetTexture_2(BSShaderManager_GetSceneDepthTexture());
+    textures.NiTArray_SetAt_5(4, tex);
 }
 }
 }   // namespace f3m_00b84e60
 
 // @f3 0x00b84fc0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b84fc0 {
 namespace Resize402 {
 extern "C" void* __cdecl FUN_0089e810(unsigned int);
@@ -7519,11 +7532,11 @@ extern "C" void __cdecl FUN_0089e890(void*);
 struct Array {
  int unk00; unsigned char* data;
  unsigned short capacity,size,count;
- void FUN_00b84fc0(unsigned int);
+ void NiTArray_SetSize(unsigned int);
 };
 // pdb: NiTArray<bool,NiTMallocInterface<bool> >::SetSize | ImageSpaceEffectDepthOfField.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: uiMaxSize
-void Array::FUN_00b84fc0(unsigned int desired) {
+void Array::NiTArray_SetSize(unsigned int desired) {
  if(desired==capacity) return;
  if(desired<size) {
   for(unsigned short i=static_cast<unsigned short>(desired);i<size;++i) {
@@ -7545,6 +7558,7 @@ void Array::FUN_00b84fc0(unsigned int desired) {
 }   // namespace f3m_00b84fc0
 
 // @f3 0x00b9f6e0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b9f6e0 {
 namespace ns_b9f6e0 {
 struct ct_data
@@ -8285,7 +8299,7 @@ struct deflate_state
     unsigned char depth[573];
 };
 // pdb: pqdownheap | trees.obj | fnv360_0822_retail, objrun_open, low
-static void FUN_00b9f6e0(deflate_state* s, ct_data* tree, int k)
+static void pqdownheap_2(deflate_state* s, ct_data* tree, int k)
 {
     int v = s->heap[k];
     int j = k << 1;
@@ -8309,7 +8323,7 @@ static void FUN_00b9f6e0(deflate_state* s, ct_data* tree, int k)
 int g_in_b9f6e0;
 void caller_of_FUN_00b9f6e0()
 {
-    FUN_00b9f6e0((deflate_state*)g_in_b9f6e0, (ct_data*)g_in_b9f6e0, g_in_b9f6e0);
+    pqdownheap_2((deflate_state*)g_in_b9f6e0, (ct_data*)g_in_b9f6e0, g_in_b9f6e0);
 }
 }
 }   // namespace f3m_00b9f6e0
@@ -8318,14 +8332,14 @@ void caller_of_FUN_00b9f6e0()
 namespace f3m_00b8e5a0 {
 namespace f3m_00b8e5a0 {
 struct Obj {
-    int FUN_0083c190(int a);
-    int FUN_00b8e5a0(int a);
+    int NiTriStrips_CreateClone(int a);
+    int TallGrassTriStrips_CreateClone(int a);
 };
 // pdb: TallGrassTriStrips::CreateClone | TallGrassTriStrips.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: arCloneData
-int Obj::FUN_00b8e5a0(int a)
+int Obj::TallGrassTriStrips_CreateClone(int a)
 {
-    return FUN_0083c190(a);
+    return NiTriStrips_CreateClone(a);
 }
 }
 }   // namespace f3m_00b8e5a0

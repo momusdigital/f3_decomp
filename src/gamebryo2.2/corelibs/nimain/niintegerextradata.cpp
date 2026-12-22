@@ -15,12 +15,12 @@ extern char const* const g_01202de0_arg1;
 
 // @fnv 0x00a99c60
 // pdb: NiIntegerExtraData::GetRTTI | BSXFlags.obj | fnv360_0822_retail, vtable, medium
-char const* const* __cdecl FUN_00a99c60()
+char const* const* __cdecl NiIntegerExtraData_GetRTTI()
 {
     return &g_01202de0_arg1;
 }
 
-extern "C" void __cdecl FUN_00a7b300();
+extern "C" void __cdecl NiExtraData_Destructor();
 extern int DAT_010a0d24;
 
 struct BSFadeNode
@@ -34,8 +34,9 @@ struct NiExtraDataShell : NiExtraData
 };
 
 // @fnv 0x00a99cd0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiIntegerExtraData::CreateObject | NiIntegerExtraData.obj | fnv360_0822_retail, objrun_prop, low
-NiExtraData* FUN_00a99cd0()
+NiExtraData* NiIntegerExtraData_CreateObject()
 {
     NiExtraData* pExtraData = static_cast<NiExtraData*>(BSFadeNode::operator new(0x10));
     if (pExtraData)
@@ -58,7 +59,7 @@ struct FUN_00a99d00_shell
 void* __thiscall FUN_00a99d00_shell::Destroy(unsigned int auiFlags)
 {
     *(int**)this = &DAT_010a0d24;
-    FUN_00a7b300();
+    NiExtraData_Destructor();
     if (auiFlags & 1)
         ::operator delete(this, 0x10);
     return this;
@@ -85,30 +86,30 @@ struct A89C70Base
     void __thiscall GetViewerStrings(A89C70StringArray*);
 };
 
-void* __cdecl _FUN_00a7d330(void*);
-char* __cdecl FUN_00a7d4d0(char const*, int);
+void* __cdecl NiGetViewerString_4(void*);
+char* __cdecl NiGetViewerString_6(char const*, int);
 
 struct FUN_00a99d70_shell
 {
-    void __thiscall FUN_00a99d70(A89C70StringArray*);
+    void __thiscall NiIntegerExtraData_GetViewerStrings(A89C70StringArray*);
 };
 
 // Appends the base viewer strings plus a formatted "m_iValue" entry to the string array, growing it as needed.
 // @fnv 0x00a99d70
 // pdb: NiIntegerExtraData::GetViewerStrings | NiIntegerExtraData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pStrings
-void FUN_00a99d70_shell::FUN_00a99d70(A89C70StringArray* apViewerStrings)
+void FUN_00a99d70_shell::NiIntegerExtraData_GetViewerStrings(A89C70StringArray* apViewerStrings)
 {
     reinterpret_cast<A89C70Base*>(this)->GetViewerStrings(apViewerStrings);
 
-    char* pString = static_cast<char*>(_FUN_00a7d330(const_cast<char*>(g_01202de0_arg1)));
+    char* pString = static_cast<char*>(NiGetViewerString_4(const_cast<char*>(g_01202de0_arg1)));
 
     unsigned int index = apViewerStrings->m_uiSize;
     if (index >= apViewerStrings->m_uiCapacity)
         apViewerStrings->SetSize(index + apViewerStrings->m_uiGrowSize);
     apViewerStrings->SetAt(index, pString);
 
-    pString = FUN_00a7d4d0("m_iValue", *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x0c));
+    pString = NiGetViewerString_6("m_iValue", *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x0c));
 
     index = apViewerStrings->m_uiSize;
     if (index >= apViewerStrings->m_uiCapacity)
@@ -116,14 +117,14 @@ void FUN_00a99d70_shell::FUN_00a99d70(A89C70StringArray* apViewerStrings)
     apViewerStrings->SetAt(index, pString);
 }
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int);
 struct ExtraDataOwner
 {
     int unk00;
     int unk04;
     int unk08;
     int m_iValue;
-    void __thiscall FUN_00a7b330(NiIntegerExtraData*, unsigned int);
+    void __thiscall NiExtraData_CopyMembers(NiIntegerExtraData*, unsigned int);
     NiIntegerExtraData* __thiscall NiIntegerExtraData_CreateClone(unsigned int);
 };
 // @fnv 0x00a99c80
@@ -133,7 +134,7 @@ struct ExtraDataOwner
 NiIntegerExtraData* ExtraDataOwner::NiIntegerExtraData_CreateClone(unsigned int argument)
 {
     NiIntegerExtraData* result;
-    NiIntegerExtraData* allocated = (NiIntegerExtraData*)FUN_00aa13e0(16);
+    NiIntegerExtraData* allocated = (NiIntegerExtraData*)NiMemObject_OperatorNew(16);
     if (allocated != 0)
     {
         ((NiExtraDataShell*)allocated)->FUN_00a7b2e0();
@@ -145,7 +146,7 @@ NiIntegerExtraData* ExtraDataOwner::NiIntegerExtraData_CreateClone(unsigned int 
     {
         result = 0;
     }
-    FUN_00a7b330(result, argument);
+    NiExtraData_CopyMembers(result, argument);
     result->m_iValue = m_iValue;
     return result;
 }

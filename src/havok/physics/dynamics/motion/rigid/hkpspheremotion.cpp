@@ -33,13 +33,13 @@ class hkpSphereMotionD12
     hkVector4D12 m_kMotionState[11];
     hkVector4D12 m_kInertiaAndMassInv;
 
-    void FUN_00d1e290(const hkMatrix3D12& inertia);
+    void hkpSphereMotion_setInertiaLocal(const hkMatrix3D12& inertia);
 };
 
 // Stores the reciprocal of the largest diagonal inertia component into m_kInertiaAndMassInv for the sphere motion.
 // @fnv 0x00d1e290
-// Proposed name (inferred, medium confidence): hkpSphereMotion::setInertiaLocal
-void hkpSphereMotionD12::FUN_00d1e290(const hkMatrix3D12& inertia)
+// name: inferred, medium confidence: hkpSphereMotion::setInertiaLocal
+void hkpSphereMotionD12::hkpSphereMotion_setInertiaLocal(const hkMatrix3D12& inertia)
 {
     float a = hkMax2D12(hkMax2D12(inertia.m_kColumn0.x, inertia.m_kColumn1.y), inertia.m_kColumn2.z);
     float fInvMaxDiag;
@@ -224,14 +224,14 @@ extern "C" __m128 _mm_setzero_ps();
 
 struct TestMotion : public hkpSphereMotion
 {
-    void FUN_00d1e390(hkMatrix3& inertiaInvOut);
+    void hkpSphereMotion_getInertiaInvLocal(hkMatrix3& inertiaInvOut);
 };
 
 // Zeroes the 3x3 matrix and sets its diagonal entries to the scalar m_kInertiaAndMassInv.x value.
 // @f3 0x0099d600
-// Proposed name (inferred, medium confidence): hkpSphereMotion::getInertiaInvLocal
+// name: inferred, medium confidence: hkpSphereMotion::getInertiaInvLocal
 struct __declspec(align(16)) Saved407 { float x, y, z, w; Saved407(float value) : w(value) {} };
-void TestMotion::FUN_00d1e390(hkMatrix3& output) {
+void TestMotion::hkpSphereMotion_getInertiaInvLocal(hkMatrix3& output) {
     Saved407 saved(m_kInertiaAndMassInv.x);
 
     volatile float* values = reinterpret_cast<float*>(&output);

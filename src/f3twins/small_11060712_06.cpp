@@ -6,15 +6,15 @@ namespace n_00544ae0 {
 struct TESForm { virtual void v0(); };
 struct BGSHeadPart : TESForm { };
 struct TESFile;
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct List {
     unsigned int m_item;
     List* m_pkNext;
     ~List();
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     bool IsEmpty() const { return !m_pkNext && !m_item; }
-    void FUN_00421610(BGSHeadPart* const& item);
+    void BSSimpleList_Remove(BGSHeadPart* const& item);
     void RemoveHead() {
         List* pNext = m_pkNext;
         if (pNext) {
@@ -26,7 +26,7 @@ struct List {
             m_item = 0;
     }
 };
-struct TexSwap { void FUN_00458ea0(void* form); };
+struct TexSwap { void TESModelTextureSwap_InitItem(void* form); };
 void __cdecl TESForm_AddCompileIndex(unsigned int* id, TESFile* file);
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int id);
 void __cdecl FUN_00887da0(const char* fmt, ...);
@@ -45,17 +45,17 @@ struct HeadPart {
     bool GetInitialized() const { return (m_uiFlags >> 3) & 1; }
     TESFile* TESForm_GetFile(int);
     void TESForm_SetInitialized(int);
-    void FUN_00544ae0();
+    void BGSHeadPart_InitItem();
 };
 }
 
 
 // pdb: BGSHeadPart::InitItem | BGSHeadPart.obj | fnv360_0822_retail, vtable, medium
-void n_00544ae0::HeadPart::FUN_00544ae0()
+void n_00544ae0::HeadPart::BGSHeadPart_InitItem()
 {
     if (GetInitialized())
         return;
-    m_kTexSwap.FUN_00458ea0(this);
+    m_kTexSwap.TESModelTextureSwap_InitItem(this);
     List* pIter = &m_kExtraParts;
     List* pPrev = 0;
     while (pIter && !pIter->IsEmpty())
@@ -68,7 +68,7 @@ void n_00544ae0::HeadPart::FUN_00544ae0()
             FUN_00887da0(DAT_00de16ac, auiFormId, GetEditorID(), GetFormID());
             if (pPrev)
             {
-                pPrev->FUN_00421610((BGSHeadPart*)auiFormId);
+                pPrev->BSSimpleList_Remove((BGSHeadPart*)auiFormId);
                 pIter = pPrev->m_pkNext;
             }
             else
@@ -93,16 +93,16 @@ struct TESSound : TESForm { };
 struct TESTopic : TESForm { };
 struct TESActorBase : TESForm { };
 struct TESFile;
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct List {
     TESQuest* m_item;
     List* m_pkNext;
     ~List();
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     bool IsEmpty() const { return !m_pkNext && !m_item; }
     TESQuest*& GetItem() { return m_item; }
-    void FUN_00421610(TESQuest* const& item);
+    void BSSimpleList_Remove(TESQuest* const& item);
     void RemoveHead() {
         List* pNext = m_pkNext;
         if (pNext) {
@@ -114,7 +114,7 @@ struct List {
             m_item = 0;
     }
 };
-struct PickupPutdown { void FUN_0044e680(void* form); };
+struct PickupPutdown { void BGSPickupPutdownSounds_InitItem(void* form); };
 void __cdecl TESForm_AddCompileIndex(unsigned int* id, TESFile* file);
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int id);
 void __cdecl FUN_00887da0(const char* fmt, ...);
@@ -146,13 +146,13 @@ struct Note {
     void SetNoteSpeaker(TESActorBase* p) { if (cType == 3) m_pDialogueSpeaker = p; }
     TESFile* TESForm_GetFile(int);
     void TESForm_SetInitialized(int);
-    void FUN_00545c00();
+    void BGSNote_InitItem();
 };
 }
 
 
 // pdb: BGSNote::InitItem | BGSNote.obj | fnv360_0822_retail, vtable, medium
-void n_00545c00::Note::FUN_00545c00()
+void n_00545c00::Note::BGSNote_InitItem()
 {
     if (GetInitialized())
         return;
@@ -176,7 +176,7 @@ void n_00545c00::Note::FUN_00545c00()
             FUN_00887da0(DAT_00de1b58, id, GetEditorID(), GetFormID());
             if (previous)
             {
-                previous->FUN_00421610(current->GetItem());
+                previous->BSSimpleList_Remove(current->GetItem());
                 current = previous->m_pkNext;
             }
             else
@@ -216,6 +216,6 @@ void n_00545c00::Note::FUN_00545c00()
         if (!form)
             FUN_00887da0(DAT_00de1a90, id, GetEditorID(), GetFormID());
     }
-    m_kSounds.FUN_0044e680(this);
+    m_kSounds.BGSPickupPutdownSounds_InitItem(this);
     TESForm_SetInitialized(1);
 }

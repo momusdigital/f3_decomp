@@ -24,7 +24,7 @@ struct State
     volatile float* end;
     volatile float* current;
 };
-void __cdecl FUN_00d8aac0(void* owner, void* current, int eventCode, int flags);
+void __cdecl hkSolveStepJacobians(void* owner, void* current, int eventCode, int flags);
 // Optionally resets currentA/currentB to their reset values, zeroes the float range up to end, and notifies callbacks when current differs from desired.
 // @fnv 0x00d88340
 // pdb: hkpConstraintSolverSetup::subSolve | hkpConstraintSolverSetup.obj | tesv_win, call_gap, low
@@ -43,9 +43,9 @@ void __cdecl FUN_00d88340(State* state, int reset)
     }
     state->current = state->end;
     if (state->currentA != state->desiredA)
-        FUN_00d8aac0(state->owner, state->currentA, state->eventCode, state->callbackFlags);
+        hkSolveStepJacobians(state->owner, state->currentA, state->eventCode, state->callbackFlags);
     if (state->currentB != state->desiredB)
-        FUN_00d8aac0(state->owner, state->currentB, state->eventCode, state->callbackFlags);
+        hkSolveStepJacobians(state->owner, state->currentB, state->eventCode, state->callbackFlags);
     state->currentA = state->desiredA;
     state->currentB = state->desiredB;
 }
@@ -598,15 +598,15 @@ template <typename T> inline T S88_min2(T x, T y)
     return x < y ? x : y;
 }
 
-void __cdecl FUN_00d92900(S88_ConstraintData* data, const S88_QueryIn* in, S88_Atom* atom, int type);
-void __cdecl FUN_00d72190(S88_Atom* atom, const S88_QueryIn& in, D88310Bool writeHeader, S88_QueryOut& out);
+void __cdecl DestroySetting_sRSMFacialHair(S88_ConstraintData* data, const S88_QueryIn* in, S88_Atom* atom, int type);
+void __cdecl hkSimpleContactConstraintDataBuildJacobian(S88_Atom* atom, const S88_QueryIn& in, D88310Bool writeHeader, S88_QueryOut& out);
 void __cdecl FUN_00d6f460(const S88_Atom* atoms, int atomsSize, const S88_QueryIn& in, S88_QueryOut& out);
 
 inline void S88_buildJacobianFromAtoms(S88_Atom* atoms, int atomsSize, const S88_QueryIn& in, S88_QueryOut& out)
 {
     if (atoms->m_type == 0x16)
     {
-        FUN_00d72190(atoms, in, D88310Bool(true), out);
+        hkSimpleContactConstraintDataBuildJacobian(atoms, in, D88310Bool(true), out);
     }
     else
     {
@@ -615,6 +615,7 @@ inline void S88_buildJacobianFromAtoms(S88_Atom* atoms, int atomsSize, const S88
 }
 
 // @f3 0x00a0ac60
+// name: medium confidence, the symbol link and a separate reading agree
 struct Native_S88_Allocator_a0ac60;
 struct Native_S88_Router_a0ac60
 {
@@ -863,7 +864,7 @@ struct Native_S88_SchemaInfo_a0ac60
     float m_fAllowedPenetrationDepth;
 };
 struct NC88_Array;
-void __cdecl FUN_00901f10(NC88_Array*,int);
+void __cdecl hkArrayUtil__reserveMore(NC88_Array*,int);
 struct NC88_Array {
  Native_S88_SchemaInfo_a0ac60* m_data; int m_iElementCount,m_iCapacityState;
  int getCapacity() const {return m_iCapacityState&0x3fffffff;}
@@ -871,18 +872,18 @@ struct NC88_Array {
 };
 
 
-void __cdecl FUN_00d92900(NC88_ConstraintData* data, const NC88_QueryIn* in, S88_Atom* atom, int type);
-void __cdecl FUN_00d72190(S88_Atom* atom, const NC88_QueryIn& in, D88310Bool writeHeader, Native_S88_QueryOut_a0ac60& out);
+void __cdecl DestroySetting_sRSMFacialHair(NC88_ConstraintData* data, const NC88_QueryIn* in, S88_Atom* atom, int type);
+void __cdecl hkSimpleContactConstraintDataBuildJacobian(S88_Atom* atom, const NC88_QueryIn& in, D88310Bool writeHeader, Native_S88_QueryOut_a0ac60& out);
 void __cdecl FUN_00d6f460(const S88_Atom* atoms, int atomsSize, const NC88_QueryIn& in, Native_S88_QueryOut_a0ac60& out);
 void __cdecl hkSimpleContactConstraintData_fireCallbacks(NC88_ConstraintData*,const NC88_QueryIn*,S88_Atom*);
-void __cdecl FUN_00a00ec0(S88_Atom*,const NC88_QueryIn&,D88310Bool,Native_S88_QueryOut_a0ac60&);
-void __cdecl FUN_009fccc0(const S88_Atom*,int,const NC88_QueryIn&,Native_S88_QueryOut_a0ac60&);
+void __cdecl hkSimpleContactConstraintDataBuildJacobian_2(S88_Atom*,const NC88_QueryIn&,D88310Bool,Native_S88_QueryOut_a0ac60&);
+void __cdecl hkSolverBuildJacobianFromAtoms_2(const S88_Atom*,int,const NC88_QueryIn&,Native_S88_QueryOut_a0ac60&);
 inline void S88_buildCurrentJacobianFromAtoms(S88_Atom* atoms,int size,const NC88_QueryIn& in,Native_S88_QueryOut_a0ac60& out) {
- if(atoms->m_type==0x16) FUN_00a00ec0(atoms,in,D88310Bool(true),out);
- else FUN_009fccc0(atoms,size,in,out);
+ if(atoms->m_type==0x16) hkSimpleContactConstraintDataBuildJacobian_2(atoms,in,D88310Bool(true),out);
+ else hkSolverBuildJacobianFromAtoms_2(atoms,size,in,out);
 }
 Native_S88_SchemaInfo_a0ac60& NC88_Array::AllocatePair() {
- if(m_iElementCount==getCapacity()) FUN_00901f10(this,sizeof(Native_S88_SchemaInfo_a0ac60));
+ if(m_iElementCount==getCapacity()) hkArrayUtil__reserveMore(this,sizeof(Native_S88_SchemaInfo_a0ac60));
  return m_data[m_iElementCount++];
 }
 inline void CopyNativeVector(hkVector4D886& dst,const hkVector4D886& src) {
@@ -894,7 +895,7 @@ inline void CopyNativeVector(hkVector4D886& dst,const hkVector4D886& src) {
 inline void ZeroNativeVector(hkVector4D886& dst) {dst.m_vComponents.m128_f32[0]=dst.m_vComponents.m128_f32[1]=dst.m_vComponents.m128_f32[2]=dst.m_vComponents.m128_f32[3]=0.0f;}
 // pdb: hkpConstraintSolverSetup::internalAddJacobianSchemas | hkpConstraintSolverSetup.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: s, constraints, numConstraints, constraintStatus
-void __cdecl FUN_00d88760(S88_Resources& packS, S88_Instance** packConstraints, int numConstraints, S88_Array& packStatus)
+void __cdecl hkpConstraintSolverSetup_internalAddJacobianSchemas(S88_Resources& packS, S88_Instance** packConstraints, int numConstraints, S88_Array& packStatus)
 {
     NC88_Resources& s = reinterpret_cast<NC88_Resources&>(packS);
     NC88_Instance** constraints = reinterpret_cast<NC88_Instance**>(packConstraints);
@@ -1496,7 +1497,7 @@ template <typename T> inline T S88b50_max2(T x, T y)
     return x > y ? x : y;
 }
 
-int __cdecl FUN_00d29bf0(const void* solverInfo, const hkStepInfoD886* stepInfo,
+int __cdecl InitHkClass_hkSoftContactModifierConstraintAtom_2(const void* solverInfo, const hkStepInfoD886* stepInfo,
                          const hkpVelocityAccumulatorD886* accums, S88b50_Entity* const* bodies, int numBodies,
                          int offset);
 void __cdecl FUN_00d1a330(const void* input, S88b50_Entity* const* bodies, int numBodies);
@@ -1624,7 +1625,7 @@ static __forceinline void S88b50_buildJacobianElements(S88_QueryIn& in, S88b50_E
                 {
                     S88_ConstraintData* data = c->m_pHavokConstraint->getDataRw();
                     S88_Atom* atom = data->m_pAtom;
-                    FUN_00d92900(data, &in, atom, 2);
+                    DestroySetting_sRSMFacialHair(data, &in, atom, 2);
                 }
                 if (c->m_ucCallbackRequest & 4)
                 {
@@ -1667,14 +1668,14 @@ static __forceinline int S88b50_integrate2(const void* solverInfo, const hkStepI
                                            const hkpVelocityAccumulatorD886* accumulators, S88b50_Entity* const* bodies,
                                            int numBodies)
 {
-    int numInactiveFrames = FUN_00d29bf0(solverInfo, &stepInfo, accumulators + 1, bodies, numBodies, 0xe0);
+    int numInactiveFrames = InitHkClass_hkSoftContactModifierConstraintAtom_2(solverInfo, &stepInfo, accumulators + 1, bodies, numBodies, 0xe0);
     FUN_00d1a330(bodies[0]->getWorld()->getCollisionInput(), bodies, numBodies);
     return numInactiveFrames;
 }
 
 // Allocates solver buffers, builds velocity accumulators and Jacobian schemas, solves the constraint system, and integrates the island bodies.
 // @f3 0x00a0b010
-// Proposed name (inferred, medium confidence): hkpConstraintSolverSetup::solve
+// name: inferred, medium confidence: hkpConstraintSolverSetup::solve
 struct hkVector4N {
     union { __m128 m_vComponents; struct {float x,y,z,w;}; };
     hkVector4N() {}
@@ -1984,7 +1985,7 @@ struct NativeSolverMemory {
     virtual void slot10();
     virtual void* allocateStack(int bytes);
     virtual void releaseStack(void* block);
-    void FUN_008f6d90(void*,unsigned int,int);
+    void hkThreadMemory_deallocateChunk(void*,unsigned int,int);
     int unk04,unk08,unk0C,unk10,unk14,unk18,unk1C;
     NativeSolverStack stackAllocator;
     NativeSolverStack& stack() { return stackAllocator; }
@@ -2098,23 +2099,23 @@ struct NativeBreachHeader {int count,unk4,unk8,unkC;};
 void* InstanceN::getRuntime() const {return m_pConstraintInternal->m_pRuntime;}
 extern unsigned long DAT_010f3170,DAT_0116913c;
 extern const char str_00e854c0[],str_00e854b0[];
-extern void __cdecl FUN_00901f10(NativeCriticalArray*,int);
+extern void __cdecl hkArrayUtil__reserveMore(NativeCriticalArray*,int);
 extern VelocityAccumulatorN* __cdecl hkRigidMotionUtilApplyForcesAndBuildAccumulators(const hkStepInfoD886*,EntityN* const*,int,int,VelocityAccumulatorN*);
 extern void __cdecl hkSimpleContactConstraintData_fireCallbacks(ConstraintDataN*,QueryInN*,S88_Atom*);
-extern void __cdecl FUN_00a00ec0(S88_Atom*,QueryInN*,D88310Bool,S88_QueryOut*);
-extern void __cdecl FUN_009fccc0(S88_Atom*,int,QueryInN*,S88_QueryOut*);
+extern void __cdecl hkSimpleContactConstraintDataBuildJacobian_2(S88_Atom*,QueryInN*,D88310Bool,S88_QueryOut*);
+extern void __cdecl hkSolverBuildJacobianFromAtoms_2(S88_Atom*,int,QueryInN*,S88_QueryOut*);
 extern int __cdecl FUN_00a14ee0(const void*,char*,VelocityAccumulatorN*,char*);
 extern void __cdecl hkExportImpulsesAndRhs(const void*,char*,char*,VelocityAccumulatorN*);
 extern int __cdecl hkRigidMotionUtilApplyAccumulators(const void*,const hkStepInfoD886*,const VelocityAccumulatorN*,EntityN* const*,int,int);
-extern void __cdecl FUN_0099a2d0(const void*,EntityN* const*,int);
+extern void __cdecl hkpEntityAabbUtil_entityBatchRecalcAabb(const void*,EntityN* const*,int);
 extern void __cdecl hkpWorldCallbackUtil_fireContactImpulseLimitBreached(void*,void*,int);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 __forceinline NativeSolverMemory* NativeSolverMemory::current() { return static_cast<NativeSolverMemory*>(TlsGetValue(DAT_010f3170)); }
 void NativeCriticalArray::append(const ConstraintInternalN* c) {
-    if(count==(capacity&0x3fffffff)) FUN_00901f10(this,4);
+    if(count==(capacity&0x3fffffff)) hkArrayUtil__reserveMore(this,4);
     data[count++]=c;
 }
-void NativeCriticalArray::destroy(){if((capacity&0x80000000u)==0) {int n=capacity&0x3fffffff; NativeSolverMemory* m=NativeSolverMemory::current();m->FUN_008f6d90(data,n*4,0x17);}}
+void NativeCriticalArray::destroy(){if((capacity&0x80000000u)==0) {int n=capacity&0x3fffffff; NativeSolverMemory* m=NativeSolverMemory::current();m->hkThreadMemory_deallocateChunk(data,n*4,0x17);}}
 __forceinline void PopulateNativeQuery(const ConstraintInternalN* c,QueryInN& in,VelocityAccumulatorN* acc) {
     EntityN* a=c->m_kActorEntries[0];
     EntityN* b=c->m_kActorEntries[1];
@@ -2129,16 +2130,16 @@ __forceinline void PopulateNativeQuery(const ConstraintInternalN* c,QueryInN& in
     in.m_pUserData=in.m_pByteBuffer;
 }
 __forceinline void NativeBuildFromAtoms(S88_Atom* atoms,unsigned short size,QueryInN& in,S88_QueryOut& out) {
-    if(atoms->m_type==0x16) FUN_00a00ec0(atoms,&in,D88310Bool(true),&out);
-    else FUN_009fccc0(atoms,size,&in,&out);
+    if(atoms->m_type==0x16) hkSimpleContactConstraintDataBuildJacobian_2(atoms,&in,D88310Bool(true),&out);
+    else hkSolverBuildJacobianFromAtoms_2(atoms,size,&in,&out);
 }
 __forceinline void BuildNativeConstraint(const ConstraintInternalN* c,QueryInN& in,
                                   VelocityAccumulatorN* acc,S88_QueryOut& out) {
     PopulateNativeQuery(c,in,acc);
     S88_Atom* atoms=c->m_kBridgeAtoms;
     unsigned short size=c->m_iAtomsSize;
-    if(atoms->m_type==0x16) FUN_00a00ec0(atoms,&in,D88310Bool(true),&out);
-    else FUN_009fccc0(atoms,size,&in,&out);
+    if(atoms->m_type==0x16) hkSimpleContactConstraintDataBuildJacobian_2(atoms,&in,D88310Bool(true),&out);
+    else hkSolverBuildJacobianFromAtoms_2(atoms,size,&in,&out);
 }
 
 template<class T> __forceinline T* AllocateNativeStorage(int bytes) {
@@ -2220,7 +2221,7 @@ static __forceinline void MakeNativeElements(QueryInN& in,
     critical.destroy();
 
 }
-int __cdecl FUN_00d88b50(const hkStepInfoD886& stepInfo,const void* solverInfo,S88_QueryIn& packIn,
+int __cdecl hkpConstraintSolverSetup_solve(const hkStepInfoD886& stepInfo,const void* solverInfo,S88_QueryIn& packIn,
     S88b50_Island& island,void* preallocatedBuffer,int preallocatedBufferSize,
     S88b50_Entity* const* bodies,int numBodies) {
     QueryInN& in=reinterpret_cast<QueryInN&>(packIn);
@@ -2274,7 +2275,7 @@ setPrimary:
     if(solved==1) {
         hkExportImpulsesAndRhs(solverInfo,elementTemps,schemaStart,accumulators);
         int res=hkRigidMotionUtilApplyAccumulators(solverInfo,&stepInfo,accumulators+1,entities,count,0xd0);
-        FUN_0099a2d0(entities[0]->getWorld()->getCollisionInput(),entities,count);
+        hkpEntityAabbUtil_entityBatchRecalcAabb(entities[0]->getWorld()->getCollisionInput(),entities,count);
         inactive=res;
         NativeBreachHeader* breaches=reinterpret_cast<NativeBreachHeader*>(schemaStart);
         if(breaches->count) hkpWorldCallbackUtil_fireContactImpulseLimitBreached(island.m_pOwningWorld,breaches+1,breaches->count);

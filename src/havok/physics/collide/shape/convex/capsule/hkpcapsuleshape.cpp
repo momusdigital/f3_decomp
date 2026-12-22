@@ -12,9 +12,10 @@ int __cdecl FUN_00d22350()
 }
 
 // @fnv 0x00d22d60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpCapsuleShape::calcSizeForSpu | hkpCapsuleShape.obj | fnv360_0721_beta, objrun_open, low
 // pdb params: input, spuBufferSizeLeft
-int __stdcall FUN_00d22d60(int a, int b)
+int __stdcall hkpCapsuleShape_calcSizeForSpu(int a, int b)
 {
     return 0x40;
 }

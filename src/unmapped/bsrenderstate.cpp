@@ -1291,7 +1291,7 @@ extern GraphicsRenderer* volatile g_pkRenderer;
 // @fnv 0x00b98180
 // pdb: BSRenderState::SetStencilFunc | BSRenderState_Xenon.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aeFunc, auiRef, auiTestMask, aeLock
-void FUN_00b98180(int a, int aiValue39, int aiValue3A, int aiSlotIncrement)
+void BSRenderState_SetStencilFunc(int a, int aiValue39, int aiValue3A, int aiSlotIncrement)
 {
     if (DAT_011ff9d8[DAT_011ffb10] == 0)
     {

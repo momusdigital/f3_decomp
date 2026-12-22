@@ -1,12 +1,12 @@
 #include "f3_common.h"
 // src/havok/physics/collide/agent3/predgskagent3/hkppredgskagent3.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/predgskagent3/hkppredgskagent3.cpp)
 
-extern "C" void __cdecl FUN_00d41860(int a, int b, int c, int d);
+extern "C" void __cdecl hkBoxBoxAgent3_cleanup(int a, int b, int c, int d);
 // @fnv 0x00d418b0
 // pdb: hkBoxBoxAgent3::destroy | hkpBoxBoxAgent3.obj | tesv_win, objrun, medium
 void __cdecl ForwardToTarget(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int unused)
 {
-    FUN_00d41860(aiArg1, aiArg2, aiArg3, aiArg4);
+    hkBoxBoxAgent3_cleanup(aiArg1, aiArg2, aiArg3, aiArg4);
 }
 
 struct InputObject
@@ -48,7 +48,7 @@ struct ResultData
     unsigned char unk0B;
     int unk0C;
     void __thiscall FUN_00dafe70(void* a, void* b, void* c);
-    void __thiscall FUN_00dafcd0(void* a, void* b, void* c);
+    void __thiscall hkpGskCache_init_2(void* a, void* b, void* c);
 };
 // Calls one of two handlers on result based on record->type, clears status[2] and some result flags, then returns result advanced by an aligned size.
 // @f3 0x009cc0e0
@@ -84,7 +84,7 @@ extern "C" void __cdecl hkPredGskAgent3_removePoint(int a, int b, int c, int d);
 extern "C" void __cdecl hkPredGskAgent3_commitPotential(int a, int b, int c, int d);
 extern "C" void __cdecl hkPredGskAgent3_createZombie(int a, int b, int c, int d);
 extern "C" void __cdecl hkPredGskCylinderAgent3_create(int a, int b, int c, int d);
-extern "C" void __cdecl FUN_00d41930(int a, int b, int c, int d);
+extern "C" void __cdecl hkPredGskAgent3_sepNormal(int a, int b, int c, int d);
 extern "C" void __cdecl hkPredGskCylinderAgent3_process(int a, int b, int c, int d);
 
 // The handler table that is handed to CScript::RegisterHandler.  It is kept
@@ -125,14 +125,14 @@ struct S_00d417b0_Obj;
 struct Table;
 struct FUN_00d41830_table;
 
-void FUN_009cb230(int, int, int, int);
-void FUN_009cb440(int, int, int, int);
+void hkPredGskCylinderAgent3_create_2(int, int, int, int);
+void hkPredGskCylinderAgent3_process_2(int, int, int, int);
 void FUN_009cc140(int, int, int, int);
-void FUN_009cbfb0(int, S_00d417b0_Obj*, short);
-void FUN_009cbff0(int, Table*, unsigned short);
-int FUN_009cc030(int, FUN_00d41830_table*, unsigned short);
-int FUN_009cc070(int, int, int, int);
-void FUN_009cc0c0(int, int, int, int);
+void hkPredGskAgent3_removePoint_2(int, S_00d417b0_Obj*, short);
+void hkPredGskAgent3_commitPotential_2(int, Table*, unsigned short);
+int hkPredGskAgent3_createZombie_2(int, FUN_00d41830_table*, unsigned short);
+int hkPredGskAgent3_cleanup(int, int, int, int);
+void hkPredGskAgent3_destroy(int, int, int, int);
 
 // pdb: hkPredGskCylinderAgent3::registerAgent3 | hkpPredGskCylinderAgent3.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: dispatcher
@@ -140,14 +140,14 @@ void RegisterScriptHandlers(void* pScript)
 {
     HandlerTable tab;
 
-    tab.p0 = (void*)FUN_009cb230;
-    tab.p7 = (void*)FUN_009cb440;
+    tab.p0 = (void*)hkPredGskCylinderAgent3_create_2;
+    tab.p7 = (void*)hkPredGskCylinderAgent3_process_2;
     tab.p6 = (void*)FUN_009cc140;
-    tab.p2 = (void*)FUN_009cc070;
-    tab.p3 = (void*)FUN_009cbfb0;
-    tab.p4 = (void*)FUN_009cbff0;
-    tab.p5 = (void*)FUN_009cc030;
-    tab.p1 = (void*)FUN_009cc0c0;
+    tab.p2 = (void*)hkPredGskAgent3_cleanup;
+    tab.p3 = (void*)hkPredGskAgent3_removePoint_2;
+    tab.p4 = (void*)hkPredGskAgent3_commitPotential_2;
+    tab.p5 = (void*)hkPredGskAgent3_createZombie_2;
+    tab.p1 = (void*)hkPredGskAgent3_destroy;
 
     tab.unk32 = 0;
     tab.unk18 = 0;
@@ -187,7 +187,7 @@ struct S_00d417b0_Obj
     S_00d417b0_Sub m_sub;
 };
 
-void __cdecl FUN_00dae340(S_00d417b0_Sub* sub, int index);
+void __cdecl hkGskManifold_removePoint(S_00d417b0_Sub* sub, int index);
 
 // @fnv 0x00d417b0
 // pdb: hkPredGskAgent3::removePoint | hkpPredGskAgent3.obj | fnv360_0822_retail, caller_sim, high
@@ -200,7 +200,7 @@ void __cdecl hkPredGskAgent3_removePoint(int aiUnused, S_00d417b0_Obj* obj, shor
     {
         if (sub->m_entries[i].m_iOwnerObjectOffset == sId)
         {
-            FUN_00dae340(sub, i);
+            hkGskManifold_removePoint(sub, i);
             return;
         }
     }
@@ -291,7 +291,7 @@ found:
     return i;
 }
 
-// FUN_00d41860 (0x00d41860, 67 bytes)
+// hkBoxBoxAgent3_cleanup (0x00d41860, 67 bytes)
 //
 // The original routine
 //   * hands the record block at b+0x0C to hkGskManifold_cleanup,
@@ -301,10 +301,10 @@ found:
 //   * returns b + that size,
 //   * and finally clears the byte at a+2.
 //
-// The unit file of the pack declares FUN_00d41860 as returning void; with a
+// The unit file of the pack declares hkBoxBoxAgent3_cleanup as returning void; with a
 // void return the whole size computation is dead code and MSVC 2008 deletes
 // it, so the value is handed back to the caller from a symbol whose name
-// still contains the required tag "FUN_00d41860".
+// still contains the required tag "hkBoxBoxAgent3_cleanup".
 
 extern "C" void __cdecl hkGskManifold_cleanup(void* p, int obj, int data);
 
@@ -746,7 +746,7 @@ __forceinline void hkGskManifold_init(const hkpGskManifold& manifold, const hkVe
 
 using namespace N009cc270;
 
-void __cdecl FUN_00a433d0(Request*, float, float, float, ResultData*, AlignedVec*, Output*);
+void __cdecl hk4dGskCollideCalcToi(Request*, float, float, float, ResultData*, AlignedVec*, Output*);
 void __cdecl hkGskAgentUtil_processCollisionNoTim(Request*, unsigned char*, ResultData*, ResultData*, hkpGskManifold*, AlignedVec*, Output*);
 void __cdecl FUN_00a38200(hkpGskManifold*, hkpGskManifoldWork*, int, hkpProcessCollisionOutput*, void*);
 
@@ -776,7 +776,7 @@ void* __cdecl hkPredGskAgent3_process(Request* inputIn, unsigned char* entry, Re
         {
             hkReal toiSeparation = min2(qi->m_toiSeparation * allowedPenetrationDepth,
                                         qi->m_toiExtraSeparation * allowedPenetrationDepth + distance);
-            FUN_00a433d0(inputIn, allowedPenetrationDepth, minSeparation, toiSeparation, agentData, separatingNormalIn,
+            hk4dGskCollideCalcToi(inputIn, allowedPenetrationDepth, minSeparation, toiSeparation, agentData, separatingNormalIn,
                          outputIn);
             goto PROCESS_AT_T1;
         }

@@ -23,11 +23,11 @@ struct NiObject;
 
 bool __stdcall IsSameAs(NiObject* pkObject);
 
-bool __stdcall FUN_00a88a50(NiObject* pkObject);
+bool __stdcall NiLightColorController_RegisterStreamables(NiObject* pkObject);
 // @fnv 0x00a88a50
 // pdb: NiLightColorController::RegisterStreamables | NiLightColorController.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-bool __stdcall FUN_00a88a50(NiObject* pkObject)
+bool __stdcall NiLightColorController_RegisterStreamables(NiObject* pkObject)
 {
     if (IsSameAs(pkObject))
         return true;
@@ -281,7 +281,7 @@ struct FakeBuffer : Base380
     void AppendString(StrArr*);
 };
 extern char const* const g_011f603c_arg1;
-char* _FUN_00a7d330(char const*);
+char* NiGetViewerString_4(char const*);
 // Calls the base handler, obtains a string from g_011f603c_arg1, grows pkStrings if full, then stores the string at index _size.
 // @fnv 0x00a8f380
 // pdb: NiBoolTimelineInterpolator::GetViewerStrings | NiBoolTimelineInterpolator.obj | fnv360_0822_retail, caller_sim, low
@@ -289,7 +289,7 @@ char* _FUN_00a7d330(char const*);
 void FakeBuffer::AppendString(StrArr* pkStrings)
 {
     AppendCameraPathEntries(pkStrings);
-    char* pcStr = _FUN_00a7d330(g_011f603c_arg1);
+    char* pcStr = NiGetViewerString_4(g_011f603c_arg1);
     unsigned int uiSize = pkStrings->_size;
     unsigned int uiMax = pkStrings->_max;
     if (uiSize >= uiMax)

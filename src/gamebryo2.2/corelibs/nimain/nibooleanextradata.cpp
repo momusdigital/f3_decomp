@@ -46,19 +46,19 @@ void* __cdecl NiBooleanExtraData_CreateObject()
 namespace fnv_00a9afc0 {
 struct NiBooleanExtraData
 {
-    void* __thiscall FUN_00a9afc0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-extern void __cdecl _FUN_00a7b300();
+extern void __cdecl NiExtraData_Destructor();
 extern void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 extern void* DAT_010a112c;
 
 // @fnv 0x00a9afc0
 // pdb: NiBooleanExtraData::`scalar deleting destructor' | NiBooleanExtraData.obj | fnv360_0822_retail, objrun, high
-void* __thiscall NiBooleanExtraData::FUN_00a9afc0(unsigned int flags)
+void* __thiscall NiBooleanExtraData::ScalarDeletingDestructor(unsigned int flags)
 {
     *reinterpret_cast<void**>(this) = &DAT_010a112c;
-    _FUN_00a7b300();
+    NiExtraData_Destructor();
     if (flags & 1)
         __Dummy_00b6fef0(this, 0x10);
     return this;
@@ -110,7 +110,7 @@ struct S_00a9af40 : NiExtraData
         unk0 = (int)&DAT_010a112c;
         unkC = false;
     }
-    void FUN_00a7b330(S_00a9af40* pkClone, CloningProcess* pkCloning);
+    void NiExtraData_CopyMembers(S_00a9af40* pkClone, CloningProcess* pkCloning);
     S_00a9af40* NiBooleanExtraData_CreateClone(CloningProcess* pkCloning);
 };
 
@@ -119,7 +119,7 @@ struct S_00a9af40 : NiExtraData
 S_00a9af40* S_00a9af40::NiBooleanExtraData_CreateClone(CloningProcess* pkCloning)
 {
     S_00a9af40* pkClone = new S_00a9af40;
-    FUN_00a7b330(pkClone, pkCloning);
+    NiExtraData_CopyMembers(pkClone, pkCloning);
     pkClone->unkC = unkC;
     return pkClone;
 }
@@ -300,7 +300,7 @@ struct NiStream
 
 struct NiExtraDataBase_cls
 {
-    void FUN_00a7b4a0(NiStream* istr);
+    void NiExtraData_LoadBinary(NiStream* istr);
 };
 
 struct FUN_00a9aff0_cls
@@ -319,7 +319,7 @@ struct FUN_00a9aff0_cls
 // pdb params: kStream
 void FUN_00a9aff0_cls::ReadFromStream(NiStream* istr)
 {
-    ((NiExtraDataBase_cls*)this)->FUN_00a7b4a0(istr);
+    ((NiExtraDataBase_cls*)this)->NiExtraData_LoadBinary(istr);
     unsigned char ucValue;
     istr->GetBinaryStream()->BinaryRead(&ucValue, 1);
     m_bValue = (ucValue != 0);

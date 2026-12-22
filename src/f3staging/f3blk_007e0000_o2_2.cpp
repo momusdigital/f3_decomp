@@ -464,10 +464,10 @@ public:
     float m_fScale;
     Vec3 m_posActor;
     Vec3 m_posOther;
-    void FUN_007f1040();
+    void SpectatorThreatInfo_Update();
 };
 // pdb: SpectatorThreatInfo::Update | SpectatorPackage.obj | fnv360_0822_retail, call_seq, medium
-void Cls_007f1040::FUN_007f1040()
+void Cls_007f1040::SpectatorThreatInfo_Update()
 {
     m_tick = m_pActor ? GetTickCount() : m_tick;
 
@@ -545,6 +545,7 @@ unsigned int ForceCall_007f9990(unsigned int v) { return FUN_007f9990(v); }
 }   // namespace f3m_007f9990
 
 // @f3 0x007e3ac0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace f3m_007e3ac0 {
 
@@ -875,8 +876,8 @@ struct UpdateNodeList
     int unk20;
     int unk24;
     unsigned int unk28;
-    void FUN_00605d50(float t, P3Update* out);
-    void FUN_00604f70(float t, float distance, int flag, int* index, P3Update* out);
+    void PathingSolution_ComputeLocationFromParameter(float t, P3Update* out);
+    void PathingSolution_FindPointOnPath(float t, float distance, int flag, int* index, P3Update* out);
     UpdateNode* FUN_005d20a0();
 };
 void FUN_00493030(float& value, float lo, float hi)
@@ -889,7 +890,7 @@ void FUN_00493030(float& value, float lo, float hi)
     }
 }
 
-float __cdecl FUN_00477b20(const P3Dir& direction);
+float __cdecl GetZAngleFromVector(const P3Dir& direction);
 
 __forceinline P3Update MakePoint_7e3ac0(float x, float y, float z)
 {
@@ -952,7 +953,7 @@ struct S7e3_Extra
     unsigned char unk70, unk71, unk72, unk73;
     P3Update FUN_007ddb50();
 };
-P3Update __cdecl FUN_007b7bf0(S7e3_Actor* actor);
+P3Update __cdecl CombatUtilities_GetAttackerFiringLocation(S7e3_Actor* actor);
 P3Update __cdecl CombatUtilities_GetAngleToProjectedPoint(S7e3_Actor* actor, P3Update point);
 struct S7e3_UpdateHandler
 {
@@ -1007,13 +1008,13 @@ struct S7e3_UpdateHandler
     int unkc8, unkcc, unkd0, unkd4, unkd8;
     unsigned char unkdc, unkdd, unkde, unkdf;
     unsigned char unke0, unke1, unke2, unke3;
-    void FUN_007e3780(float& heading, float& toTarget);
-    void FUN_007e1290(float dt, float toTarget);
-    float FUN_007e3ac0(float dt, float* mult);
+    void DetailedActorPathHandler_ComputeHeadingAndLooking(float& heading, float& toTarget);
+    void DetailedActorPathHandler_UpdateLooking(float dt, float toTarget);
+    float DetailedActorPathHandler_UpdateHeading(float dt, float* mult);
 };
 
 
-void S7e3_UpdateHandler::FUN_007e3780(float& heading, float& toTarget)
+void S7e3_UpdateHandler::DetailedActorPathHandler_ComputeHeadingAndLooking(float& heading, float& toTarget)
 {
     float turn;
     float look = 0.0f;
@@ -1026,16 +1027,16 @@ void S7e3_UpdateHandler::FUN_007e3780(float& heading, float& toTarget)
         else
         {
             P3Update point;
-            path->FUN_00605d50(unkc4, &point);
+            path->PathingSolution_ComputeLocationFromParameter(unkc4, &point);
             const P3Update& position = actor->Position();
             P3Dir direction(point.x - position.x, point.y - position.y, 0.0f);
-            turn = FUN_00477b20(direction);
+            turn = GetZAngleFromVector(direction);
         }
     }
     else if (!unke1 && unk08->unk73)
     {
         P3Update target = unk08->FUN_007ddb50();
-        P3Update position = FUN_007b7bf0(actor);
+        P3Update position = CombatUtilities_GetAttackerFiringLocation(actor);
         float dx = position.x - target.x;
         float dy = position.y - target.y;
         float distance = (float)((double)dx * dx + (double)dy * dy);
@@ -1052,7 +1053,7 @@ void S7e3_UpdateHandler::FUN_007e3780(float& heading, float& toTarget)
             {
                 const P3Update& position = actor->Position();
                 P3Dir direction(target.x - position.x, target.y - position.y, 0.0f);
-                turn = FUN_00477b20(direction);
+                turn = GetZAngleFromVector(direction);
             }
         }
     }
@@ -1060,7 +1061,7 @@ void S7e3_UpdateHandler::FUN_007e3780(float& heading, float& toTarget)
     {
         P3Update target;
         if (path && path->unk28 > 0)
-            path->FUN_00605d50((float)(splineT + 0.10000000149011612), &target);
+            path->PathingSolution_ComputeLocationFromParameter((float)(splineT + 0.10000000149011612), &target);
         else
             target = tether;
         const P3Update& position = actor->Position();
@@ -1069,7 +1070,7 @@ void S7e3_UpdateHandler::FUN_007e3780(float& heading, float& toTarget)
             !(fabs(direction.z) > (float)sqrt((float)(direction.x * direction.x + direction.y * direction.y + direction.z * direction.z)) * 0.949999988079071))
             turn = actor->Heading(false);
         else
-            turn = FUN_00477b20(direction);
+            turn = GetZAngleFromVector(direction);
         if (actor->unk141)
             look = 0.0f;
     }
@@ -1079,13 +1080,13 @@ void S7e3_UpdateHandler::FUN_007e3780(float& heading, float& toTarget)
 
 // pdb: DetailedActorPathHandler::UpdateHeading | DetailedActorPathHandler.obj | fnv360_0822_retail, uconst, low
 // pdb params: fdeltaT, afSlowDown
-float S7e3_UpdateHandler::FUN_007e3ac0(float dt, float* mult)
+float S7e3_UpdateHandler::DetailedActorPathHandler_UpdateHeading(float dt, float* mult)
 {
     float maxTurn = 0.0f;
     float toTarget;
     toTarget = 0.0f;
     float absDifference = 0.0f;
-    FUN_007e3780(maxTurn, toTarget);
+    DetailedActorPathHandler_ComputeHeadingAndLooking(maxTurn, toTarget);
     float current;
     current = actor->Heading(false);
     FUN_00493030(current, -3.1415927f, 3.1415927f);
@@ -1114,11 +1115,11 @@ float S7e3_UpdateHandler::FUN_007e3ac0(float dt, float* mult)
             if (look < distance2)
             {
                 int index;
-                ((UpdateNodeList*)path)->FUN_00604f70(splineT, distance2 - look, 1, &index, &tmp);
+                ((UpdateNodeList*)path)->PathingSolution_FindPointOnPath(splineT, distance2 - look, 1, &index, &tmp);
             }
             facingAngle = actor->Heading(false);
             P3Dir distance = Direction_7e3ac0(tmp, actor->Position());
-            targetAngle = FUN_00477b20(distance);
+            targetAngle = GetZAngleFromVector(distance);
             angleToTarget = targetAngle - facingAngle;
             FUN_00493030(angleToTarget, -3.1415927f, 3.1415927f);
             scale = (float)fabs(angleToTarget) / 1.5707963267948966;
@@ -1146,7 +1147,7 @@ float S7e3_UpdateHandler::FUN_007e3ac0(float dt, float* mult)
         maxTurn = cnt + current;
     }
     rotation = (float)fabs(cnt);
-    FUN_007e1290(dt, toTarget);
+    DetailedActorPathHandler_UpdateLooking(dt, toTarget);
     return maxTurn;
 }
 }   // namespace f3m_007e3ac0

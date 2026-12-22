@@ -20,11 +20,11 @@ struct FUN_00d4c000
 // pdb params: name
 int FUN_00d4c000::Method(int a)
 {
-    int __cdecl FUN_00923300(int, int);
+    int __cdecl hkString_strCasecmp_2(int, int);
     for (int i = 0; i < m_10; i++)
     {
         int v = *reinterpret_cast<int*>(*(reinterpret_cast<char**>(m_0c) + i) + 0x38);
-        if (v && !FUN_00923300(v, a))
+        if (v && !hkString_strCasecmp_2(v, a))
             return m_0c[i];
     }
     return 0;
@@ -71,7 +71,7 @@ struct FUN_00d4c050_obj
 
 // Scans m_10 entries, checks each entry's sub-items via hkString_strCasecmp on the masked field at offset 0x74, and returns the first matching item or 0.
 // @f3 0x009d8d00
-int __cdecl FUN_00923300(int, int);
+int __cdecl hkString_strCasecmp_2(int, int);
 // pdb: hkpPhysicsData::findRigidBodyByName | hkpPhysicsData.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: name
 int FUN_00d4c050_obj::FindMatchingEntry(int a)
@@ -83,7 +83,7 @@ int FUN_00d4c050_obj::FindMatchingEntry(int a)
         {
             int v = ((int*)p[2])[jItem];
             int m = *(int*)((char*)v + 0x70);
-            if (m && !FUN_00923300(m, a))
+            if (m && !hkString_strCasecmp_2(m, a))
                 return v;
         }
     }
@@ -451,12 +451,12 @@ class hkpWorld
         ((unsigned short*)p)[2] = (unsigned short)size;
         return p;
     }
-    hkpWorld* FUN_00c95a80(const FUN_00553540* info, unsigned int version = 0x111d4) throw();
+    hkpWorld* Constructor(const FUN_00553540* info, unsigned int version = 0x111d4) throw();
     __forceinline hkpWorld(const FUN_00553540* info) throw()
     {
-        FUN_00c95a80(info, 0x111d4);
+        Constructor(info, 0x111d4);
     }
-    void FUN_00c97f80(hkpPhysicsSystem* system) throw();
+    void hkpWorld_addPhysicsSystem(hkpPhysicsSystem* system) throw();
     void hkpWorld_updateCollisionFilterOnWorld(int a, int b) throw();
 };
 
@@ -486,28 +486,28 @@ struct Tls83 {
     void* FUN_008f6d30(int iSize, int iFlags);
 };
 struct __declspec(align(16)) WCinfo83 {
-    void FUN_0090a9b0() throw();
+    void hkpWorldCinfo_Constructor() throw();
     int m_fields[0x31];
 };
 }
 hkpWorld* PhysicsDataExt::CreateWorld(char bRegisterWithMemoryManager) throw()
 {
     CWf3_83::WCinfo83 cinfo;
-    cinfo.FUN_0090a9b0();
+    cinfo.hkpWorldCinfo_Constructor();
     hkpWorld* world;
     if (this->m_pWorldCinfo == 0)
     {
         CWf3_83::Tls83* tls = (CWf3_83::Tls83*)CWf3_83::DAT_00d9b080(CWf3_83::DAT_010f3170);
         void* p = tls->FUN_008f6d30(0x310, 0x2f);
         ((unsigned short*)p)[2] = 0x310;
-        world = ((hkpWorld*)p)->FUN_00c95a80((const FUN_00553540*)&cinfo, 0xc544);
+        world = ((hkpWorld*)p)->Constructor((const FUN_00553540*)&cinfo, 0xc544);
     }
     else
     {
         CWf3_83::Tls83* tls = (CWf3_83::Tls83*)CWf3_83::DAT_00d9b080(CWf3_83::DAT_010f3170);
         void* p = tls->FUN_008f6d30(0x310, 0x2f);
         ((unsigned short*)p)[2] = 0x310;
-        world = ((hkpWorld*)p)->FUN_00c95a80((const FUN_00553540*)this->m_pWorldCinfo, 0xc544);
+        world = ((hkpWorld*)p)->Constructor((const FUN_00553540*)this->m_pWorldCinfo, 0xc544);
     }
     if (bRegisterWithMemoryManager)
     {
@@ -515,7 +515,7 @@ hkpWorld* PhysicsDataExt::CreateWorld(char bRegisterWithMemoryManager) throw()
     }
     for (int i = 0; i < this->m_kPhysicsSystems.m_iElementCount; ++i)
     {
-        world->FUN_00c97f80(this->m_kPhysicsSystems.m_data[i]);
+        world->hkpWorld_addPhysicsSystem(this->m_kPhysicsSystems.m_data[i]);
         if (this->m_kPhysicsSystems.m_data[i]->vfunc4().val)
         {
             ContactOptions opts;
@@ -659,11 +659,11 @@ struct AllocBlock
     int m_00;
     unsigned short m_04;
     unsigned short m_06;
-    void* FUN_0090a9b0();
+    void* hkpWorldCinfo_Constructor();
 };
 struct ClientOps
 {
-    void FUN_00903020(void* pParam);
+    void hkpWorld_getCinfo(void* pParam);
     void FUN_00904470(ArrayType* pkArray);
 };
 struct ItemType
@@ -698,7 +698,7 @@ struct HostCallData
     int m_Value;
 };
 void __cdecl FUN_00a4d390(HostCallData* pkData, ClientType* pkClient, ItemType* pkItem);
-void __cdecl FUN_00901f10(ArrayType* pkArray, int iElementSize);
+void __cdecl hkArrayUtil__reserveMore(ArrayType* pkArray, int iElementSize);
 
 // pdb: hkpPhysicsData::populateFromWorld | hkpPhysicsData.obj | fnv360_0822_retail, call_seq + skyrim(call_seq), high
 void HostType::hkpPhysicsData_populateFromWorld(ClientType* client, unsigned char flag)
@@ -708,10 +708,10 @@ void HostType::hkpPhysicsData_populateFromWorld(ClientType* client, unsigned cha
         TlsCtx* tls = (TlsCtx*)TlsGetValue(DAT_010f3170);
         AllocBlock* alloc = (AllocBlock*)tls->FUN_008f6d30(0xd0, 0x15);
         alloc->m_04 = 0xd0;
-        m_08 = alloc->FUN_0090a9b0();
+        m_08 = alloc->hkpWorldCinfo_Constructor();
     }
 
-    ((ClientOps*)client)->FUN_00903020(m_08);
+    ((ClientOps*)client)->hkpWorld_getCinfo(m_08);
 
     ArrayType* array = &m_0c;
     ((ClientOps*)client)->FUN_00904470(array);
@@ -738,7 +738,7 @@ void HostType::hkpPhysicsData_populateFromWorld(ClientType* client, unsigned cha
         item->m_40 = 0;
 
         if (array->m_iElementCount == (array->m_cap & 0x3fffffff))
-            FUN_00901f10(array, 4);
+            hkArrayUtil__reserveMore(array, 4);
         array->m_data[array->m_iElementCount] = (SmallType*)item;
         ++array->m_iElementCount;
     }

@@ -22,8 +22,8 @@ struct BSFadeNode
 extern void* DAT_0109f81c;
 
 // @fnv 0x00a8ff80
-// Proposed name (inferred, medium confidence): NiParticles::CreateObject
-void* __cdecl FUN_00a8ff80()
+// name: inferred, medium confidence: NiParticles::CreateObject
+void* __cdecl NiParticles_CreateObject()
 {
     void* p = BSFadeNode::operator new(0xc4);
     if (p)
@@ -40,7 +40,7 @@ struct GlobalObjectO2_00a7b610;
 namespace fnv_00a8ffc0 {
 struct _Call_a5d3a0
 {
-    void __thiscall FUN_a5d3a0();
+    void __thiscall NiObject_Constructor();
 };
 
 struct BSFadeNode
@@ -52,12 +52,12 @@ extern int DAT_0109f914;
 
 // @fnv 0x00a8ffc0
 // pdb: NiScreenPolygon::CreateObject | NiOldScreenSpace.obj | fnv360_0822_retail, objrun, medium
-void* __cdecl FUN_00a8ffc0()
+void* __cdecl NiScreenPolygon_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x1c);
     if (p)
     {
-        reinterpret_cast<_Call_a5d3a0*>(p)->FUN_a5d3a0();
+        reinterpret_cast<_Call_a5d3a0*>(p)->NiObject_Constructor();
         unsigned short* pusField0c = reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(p) + 0xc);
         *pusField0c = 0;
         unsigned* puiField10 = reinterpret_cast<unsigned*>(reinterpret_cast<char*>(p) + 0x10);
@@ -72,21 +72,22 @@ void* __cdecl FUN_00a8ffc0()
 }  // namespace fnv_00a8ffc0
 
 namespace fnv_00a90040 {
-void __fastcall FUN_00a89760(void*);
+void __fastcall NiGeometry_Destructor(void*);
 extern int DAT_0109f81c;
 void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 
 struct NiScreenGeometry
 {
-    void* FUN_00a90040(unsigned int flags);
+    void* NiTriBasedGeom_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00a90040
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTriBasedGeom::`scalar deleting destructor' | NiTriBasedGeom.obj | fnv360_0822_retail, objopen_prop, low
-void* __thiscall NiScreenGeometry::FUN_00a90040(unsigned int flags)
+void* __thiscall NiScreenGeometry::NiTriBasedGeom_ScalarDeletingDestructor(unsigned int flags)
 {
     *(int*)this = (int)&DAT_0109f81c;
-    FUN_00a89760(this);
+    NiGeometry_Destructor(this);
     if (flags & 1)
         __Dummy_00b6fef0(this, 0xc4);
     return this;
@@ -116,12 +117,12 @@ struct NiTPrimitiveArray_int___
 };
 struct Holder
 {
-    void FUN_00ba4530(int);
+    void ImageSpaceEffectFullScreenBlur_BorrowTextures(int);
 };
 // @f3 0x00b23040
 // pdb: ImageSpaceEffectFullScreenBlur::BorrowTextures | ImageSpaceEffectBlur.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pParam
-void Holder::FUN_00ba4530(int)
+void Holder::ImageSpaceEffectFullScreenBlur_BorrowTextures(int)
 {
     ImageSpaceTexture* p = (ImageSpaceTexture*)((char*)this + 0x58);
     p->CreateRenderTargetTexture(0x17);
@@ -145,11 +146,11 @@ struct HolderBase
     unsigned short _08;
     unsigned short m_usSize;
     unsigned short m_usExtra;
-    void __thiscall FUN_00a2e620();
+    void __thiscall NiTArray_RemoveAll();
 };
 // @fnv 0x00a2e620
 // pdb: NiTArray<NiPointer<NiControllerSequence>,NiTNewInterface<NiPointer<NiControllerSequence> > >::RemoveAll | NiControllerManager.obj | fnv360_0721_beta, call_seq, medium
-void __thiscall HolderBase::FUN_00a2e620()
+void __thiscall HolderBase::NiTArray_RemoveAll()
 {
     for (unsigned short i = 0; i < m_usSize; ++i)
     {
@@ -200,13 +201,14 @@ struct FakeProp
 };
 struct MyStand : NiObject
 {
-    bool FUN_00a900c0(NiStream&);
+    bool NiScreenPolygon_RegisterStreamables(NiStream&);
 };
 // Calls NiObject::RegisterStreamables, then registers streamables on 7 objects reached through the pointer at this+8, returning false if the base call fails.
 // @fnv 0x00a900c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiScreenPolygon::RegisterStreamables | NiOldScreenSpace.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: stream
-bool MyStand::FUN_00a900c0(NiStream& stream)
+bool MyStand::NiScreenPolygon_RegisterStreamables(NiStream& stream)
 {
     if (!NiObject::RegisterStreamables(stream))
         return false;
@@ -290,7 +292,7 @@ struct StrArr
         return m_usGrow;
     }
 };
-char* __cdecl _FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_4(const char*);
 
 namespace fnv_00a91890 {
 struct StrArr
@@ -298,19 +300,19 @@ struct StrArr
     void SetSize(unsigned int);
     void SetAt(unsigned int, char*&);
 };
-char* __cdecl _FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_4(const char*);
 }  // namespace fnv_00a91890
 
 void __cdecl _delete(void*, unsigned int);
 struct NiScreenGeometryData
 {
     void __thiscall FUN_00a911d0();
-    void* __thiscall FUN_00a91910(unsigned int);
+    void* __thiscall ObstacleUndoData_ScalarDeletingDestructor(unsigned int);
 };
 // Calls FUN_00a911d0, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00a91910
 // pdb: ObstacleUndoData::`scalar deleting destructor' | NavMeshObstacleCutter.obj | fnv360_0822_retail, vtable, medium
-void* __thiscall NiScreenGeometryData::FUN_00a91910(unsigned int flags)
+void* __thiscall NiScreenGeometryData::ObstacleUndoData_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00a911d0();
     if (flags & 1)
@@ -323,11 +325,12 @@ extern "C" void __cdecl _delete(void*, unsigned int);
 struct NiScreenSpaceCamera
 {
     void __thiscall FUN_00a915d0();
-    void* __thiscall FUN_00a91e60(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00a91e60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiScreenSpaceCamera::`scalar deleting destructor' | NiOldScreenSpace.obj | fnv360_0822_retail, objrun_prop, low
-void* __thiscall NiScreenSpaceCamera::FUN_00a91e60(unsigned int flags)
+void* __thiscall NiScreenSpaceCamera::ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00a915d0();
     if (flags & 1)
@@ -342,8 +345,9 @@ struct NiScreenSpaceCamera
 };
 
 // @fnv 0x00a91ee0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiScreenSpaceCamera::CreateObject | NiOldScreenSpace.obj | fnv360_0822_retail, objrun_prop, low
-BSFadeNode* FUN_00a91ee0()
+BSFadeNode* NiScreenSpaceCamera_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x134);
     if (p)
@@ -369,11 +373,11 @@ struct FUN_00a90560_host : NiRefObject
     void* m1;
     void* m2;
     void* m3;
-    void* __thiscall FUN_00a90560(unsigned int);
+    void* __thiscall NiScreenPolygon_ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x00a90560
 // pdb: NiScreenPolygon::`scalar deleting destructor' | NiOldScreenSpace.obj | fnv360_0822_retail, objrun, medium
-void* __thiscall FUN_00a90560_host::FUN_00a90560(unsigned int auiFlags)
+void* __thiscall FUN_00a90560_host::NiScreenPolygon_ScalarDeletingDestructor(unsigned int auiFlags)
 {
     *(void**)this = (void*)&DAT_0109f914;
     g_memoryManager.Deallocate(m1);
@@ -470,13 +474,14 @@ struct FUN_00a90d70_poly : NiObject
     NiColor* m_pkVertex;
     NiPoint2* m_pkTexture;
     RgbaColor* m_pkColor;
-    void FUN_00a90d70(NiStream& kStream);
+    void NiScreenPolygon_LoadBinary(NiStream& kStream);
 };
 // Loads vertex count, vertex colors, and optional texture and color arrays from the stream, then reads the stream link.
 // @fnv 0x00a90d70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiScreenPolygon::LoadBinary | NiOldScreenSpace.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: stream
-void FUN_00a90d70_poly::FUN_00a90d70(NiStream& kStream)
+void FUN_00a90d70_poly::NiScreenPolygon_LoadBinary(NiStream& kStream)
 {
     ((NiObjLB*)this)->LoadBinary(kStream);
 
@@ -535,8 +540,9 @@ struct FUN_00a90a50_class
 };
 
 // @fnv 0x00a90b20
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiScreenElementsData::CreateObject | NiScreenElementsData.obj | fnv360_0822_retail, caller_sim, low
-void* __cdecl FUN_00a90b20()
+void* __cdecl NiScreenElementsData_CreateObject()
 {
     FUN_00a90a50_class* object = static_cast<FUN_00a90a50_class*>(A51BF0Base::operator new(0x70));
 
@@ -546,7 +552,7 @@ void* __cdecl FUN_00a90b20()
     return 0;
 }
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int size);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct BaseA8F260
 {
@@ -570,7 +576,7 @@ struct ObjA8F260 : BaseA8F260
 
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 
@@ -639,7 +645,7 @@ struct S_00a90100_Array
 };
 struct S_00a90100_Base
 {
-    void __thiscall FUN_00a59ec0(S_00a90100_Stream&);
+    void __thiscall NiAVObject_ProcessClone(S_00a90100_Stream&);
 };
 struct S_00a90100 : S_00a90100_Base
 {
@@ -717,13 +723,13 @@ struct S_00a90100 : S_00a90100_Base
     S_00a90100_Array m_kB;
     void __thiscall LinkChildren(S_00a90100_Stream& kStream);
 };
-// Calls the base FUN_00a59ec0, then links every non-null child in m_kA and m_kB to kStream.
+// Calls the base NiAVObject_ProcessClone, then links every non-null child in m_kA and m_kB to kStream.
 // @fnv 0x00a90100
 // pdb: NiScreenSpaceCamera::ProcessClone | NiOldScreenSpace.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kCloning
 void __thiscall S_00a90100::LinkChildren(S_00a90100_Stream& kStream)
 {
-    FUN_00a59ec0(kStream);
+    NiAVObject_ProcessClone(kStream);
     for (unsigned int i = 0; i < m_kA.GetSize(); i++)
     {
         S_00a90100_Child* p = m_kA.GetAt(i);
@@ -742,7 +748,7 @@ extern int DAT_0109f814;
 
 struct HeapAllocator
 {
-    void FUN_00aa4060(void* apMemory);
+    void MemoryManager_Deallocate(void* apMemory);
 };
 extern HeapAllocator g_011f6238;
 
@@ -754,12 +760,12 @@ struct FUN_00a902e0_cls
     void* m_0c;
     void* m_10;
 
-    FUN_00a902e0_cls* FUN_00a902e0(unsigned char acFlags);
+    FUN_00a902e0_cls* NiScreenGeometryData_ScreenElement_VectorDeletingDestructor(unsigned char acFlags);
 };
 
 // @fnv 0x00a902e0
 // pdb: NiScreenGeometryData::ScreenElement::`vector deleting destructor' | NiOldScreenSpace.obj | fnv360_0822_retail, objrun, medium
-FUN_00a902e0_cls* FUN_00a902e0_cls::FUN_00a902e0(unsigned char acFlags)
+FUN_00a902e0_cls* FUN_00a902e0_cls::NiScreenGeometryData_ScreenElement_VectorDeletingDestructor(unsigned char acFlags)
 {
     if (acFlags & 2)
     {
@@ -774,26 +780,26 @@ FUN_00a902e0_cls* FUN_00a902e0_cls::FUN_00a902e0(unsigned char acFlags)
                 p = (FUN_00a902e0_cls*)((char*)p - 20);
                 void* a = p->m_08;
                 p->m_vptr00 = (int)&DAT_0109f814;
-                g_011f6238.FUN_00aa4060(a);
-                g_011f6238.FUN_00aa4060(p->m_0c);
-                g_011f6238.FUN_00aa4060(p->m_10);
+                g_011f6238.MemoryManager_Deallocate(a);
+                g_011f6238.MemoryManager_Deallocate(p->m_0c);
+                g_011f6238.MemoryManager_Deallocate(p->m_10);
             } while (--i >= 0);
         }
         if (acFlags & 1)
         {
-            g_011f6238.FUN_00aa4060(base);
+            g_011f6238.MemoryManager_Deallocate(base);
         }
         return (FUN_00a902e0_cls*)base;
     }
 
     void* a = m_08;
     m_vptr00 = (int)&DAT_0109f814;
-    g_011f6238.FUN_00aa4060(a);
-    g_011f6238.FUN_00aa4060(m_0c);
-    g_011f6238.FUN_00aa4060(m_10);
+    g_011f6238.MemoryManager_Deallocate(a);
+    g_011f6238.MemoryManager_Deallocate(m_0c);
+    g_011f6238.MemoryManager_Deallocate(m_10);
     if (acFlags & 1)
     {
-        g_011f6238.FUN_00aa4060(this);
+        g_011f6238.MemoryManager_Deallocate(this);
     }
     return this;
 }
@@ -915,7 +921,7 @@ bool ScrGeomData::IsEqual(const ScrGeomData* pkOther)
     return true;
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern int DAT_0109f914;
 
 struct GlobalAlloc_a905c0
@@ -944,7 +950,7 @@ struct SpawnedObj_a905c0
     SpawnedObj_a905c0() throw();
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 
@@ -1193,9 +1199,9 @@ struct ViewerStrings
 };
 
 void __stdcall AppendCameraPathEntries(ViewerStrings* apViewerStrings);
-char* __cdecl FUN_00a7d330(const char* pcText);
-char* __cdecl FUN_00a7d490(const char* pcPrefix, unsigned short usValue);
-char* __cdecl FUN_00a7d5a0(const char* pcPrefix, const void* pvValue);
+char* __cdecl NiGetViewerString_2(const char* pcText);
+char* __cdecl NiGetViewerString_5(const char* pcPrefix, unsigned short usValue);
+char* __cdecl NiGetViewerString(const char* pcPrefix, const void* pvValue);
 
 extern NiRTTI ms_RTTI_ScreenPolygon;
 
@@ -1224,16 +1230,16 @@ struct NiScreenPolygonOld
 void NiScreenPolygonOld::AppendToStrings(ViewerStrings* apViewerStrings)
 {
     AppendCameraPathEntries(apViewerStrings);
-    apViewerStrings->Add(FUN_00a7d330(ms_RTTI_ScreenPolygon.m_pcName));
-    apViewerStrings->Add(FUN_00a7d490("m_usVertices", m_usVertices));
-    apViewerStrings->Add(FUN_00a7d5a0("m_pkVertex", m_pkVertex));
-    apViewerStrings->Add(FUN_00a7d5a0("m_pkTexture", m_pkTexture));
-    apViewerStrings->Add(FUN_00a7d5a0("m_pkColor", m_pkColor));
+    apViewerStrings->Add(NiGetViewerString_2(ms_RTTI_ScreenPolygon.m_pcName));
+    apViewerStrings->Add(NiGetViewerString_5("m_usVertices", m_usVertices));
+    apViewerStrings->Add(NiGetViewerString("m_pkVertex", m_pkVertex));
+    apViewerStrings->Add(NiGetViewerString("m_pkTexture", m_pkTexture));
+    apViewerStrings->Add(NiGetViewerString("m_pkColor", m_pkColor));
     for (unsigned int i = 0; i < 7; i++)
     {
         NiProperty* pkProp = m_pGeometryBuffer->m_spProperties[i];
         const char* pcRTTIName = pkProp->GetRTTI()->m_pcName;
-        apViewerStrings->Add(FUN_00a7d5a0(pcRTTIName, pkProp));
+        apViewerStrings->Add(NiGetViewerString(pcRTTIName, pkProp));
     }
 }
 
@@ -1470,11 +1476,11 @@ struct NiScreenSpaceCameraNew : NiScreenSpaceCamera
 
 struct FUN_00a91e90_cls
 {
-    void __thiscall FUN_00a916a0(NiScreenSpaceCamera* p, unsigned int a1);
+    void __thiscall NiScreenSpaceCamera_CopyMembers(NiScreenSpaceCamera* p, unsigned int a1);
     NiScreenSpaceCamera* __thiscall CreateScreenSpaceCamera(unsigned int a1);
 };
 
-// Allocates a NiScreenSpaceCameraNew, initialises it via FUN_00a91d80, passes it to FUN_00a916a0 with a1, and returns it (or 0 on allocation failure).
+// Allocates a NiScreenSpaceCameraNew, initialises it via FUN_00a91d80, passes it to NiScreenSpaceCamera_CopyMembers with a1, and returns it (or 0 on allocation failure).
 // @fnv 0x00a91e90
 // pdb: NiScreenSpaceCamera::CreateClone | NiOldScreenSpace.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: kCloning
@@ -1482,7 +1488,7 @@ NiScreenSpaceCamera* __thiscall FUN_00a91e90_cls::CreateScreenSpaceCamera(unsign
 {
     NiScreenSpaceCamera* p = new NiScreenSpaceCameraNew;
     NiScreenSpaceCamera* r = p ? p->FUN_00a91d80() : 0;
-    FUN_00a916a0(r, a1);
+    NiScreenSpaceCamera_CopyMembers(r, a1);
     return r;
 }
 
@@ -1585,13 +1591,14 @@ class NiPSysOwnerA90
 {
   public:
     void CopyMemberData(NiPSysBaseA90* pkDest, void* pvProcess);
-    NiPSysBaseA90* FUN_00a90070(void* pvProcess);
+    NiPSysBaseA90* NiParticles_CreateClone(void* pvProcess);
 };
 
 // @fnv 0x00a90070
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiParticles::CreateClone | NiParticles.obj | fnv360_0721_beta, objrun_prop, low, conflict (skyrim: NiParticles::CreateObject)
 // pdb params: kCloning
-NiPSysBaseA90* NiPSysOwnerA90::FUN_00a90070(void* pvProcess)
+NiPSysBaseA90* NiPSysOwnerA90::NiParticles_CreateClone(void* pvProcess)
 {
     NiPSysDerivedA90* pkClone = new NiPSysDerivedA90;
     CopyMemberData(pkClone, pvProcess);
@@ -1804,13 +1811,14 @@ struct FUN_00a90f70_poly : NiObject
     SvPoint2* m_pkTexture;
     SvColorA* m_pkColor;
     void LinkObject(SaveStream&);
-    void FUN_00a90f70(SaveStream& kStream);
+    void NiScreenPolygon_SaveBinary(SaveStream& kStream);
 };
 // Links the object then writes vertex count, vertex colors, optional texture and color arrays, and property link IDs to the stream.
 // @fnv 0x00a90f70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiScreenPolygon::SaveBinary | NiOldScreenSpace.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: stream
-void FUN_00a90f70_poly::FUN_00a90f70(SaveStream& kStream)
+void FUN_00a90f70_poly::NiScreenPolygon_SaveBinary(SaveStream& kStream)
 {
     LinkObject(kStream);
     SaveStream& s = kStream;
@@ -1880,13 +1888,14 @@ struct HostA90
     unsigned short m_us6A;
     unsigned short m_usElements;
     void NiTriShapeData_SaveBinary(SaveStream&);
-    void FUN_00a90b40(SaveStream&);
+    void NiScreenGeometryData_SaveBinary(SaveStream&);
 };
 // Serializes the host's flag, element count and each element's polygon/vertex/color/texture data to the save stream.
 // @fnv 0x00a90b40
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiScreenGeometryData::SaveBinary | NiOldScreenSpace.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void HostA90::FUN_00a90b40(SaveStream& stream)
+void HostA90::NiScreenGeometryData_SaveBinary(SaveStream& stream)
 {
     NiTriShapeData_SaveBinary(stream);
     char cByte = m_b58;
@@ -1953,7 +1962,7 @@ inline void DestroyPool(Pool00a91290* p)
     if (p)
     {
         p->ReleaseResources();
-        g_011f6238.FUN_00aa4060(p);
+        g_011f6238.MemoryManager_Deallocate(p);
     }
 }
 
@@ -1964,24 +1973,24 @@ void __cdecl DestroyGlobalPool()
     DestroyPool(DAT_011f5e50);
 }
 
-void __cdecl FUN_00a71450();
+void __cdecl Actor_InitLoadGame();
 
 // @fnv 0x00a90000
 // pdb: Character::InitLoadGame | Character.obj | fnv360_0822_retail, vtable_prefix, medium
 // pdb params: apLoadGameBuffer
-void __cdecl FUN_00a90000()
+void __cdecl Character_InitLoadGame()
 {
-    FUN_00a71450();
+    Actor_InitLoadGame();
 }
 
-void FUN_00a716c0();
+void Actor_FinishLoadGame();
 
 // @fnv 0x00a90020
 // pdb: Character::FinishLoadGame | Character.obj | fnv360_0822_retail, vtable_prefix, medium
 // pdb params: apLoadGameBuffer
-void FUN_00a90020()
+void Character_FinishLoadGame()
 {
-    FUN_00a716c0();
+    Actor_FinishLoadGame();
 }
 
 extern "C" void __cdecl IsEqualTo();
@@ -1997,7 +2006,7 @@ class NiCameraA91F
 {
   public:
     virtual void vf00();
-    void FUN_00a711d0(NiStream& kStream);
+    void NiCamera_LinkObject(NiStream& kStream);
     int unk004, unk008, unk00C, unk010, unk014, unk018, unk01C, unk020, unk024, unk028, unk02C, unk030;
     int unk034, unk038, unk03C, unk040, unk044, unk048, unk04C, unk050, unk054, unk058, unk05C, unk060;
     int unk064, unk068, unk06C, unk070, unk074, unk078, unk07C, unk080, unk084, unk088, unk08C, unk090;
@@ -2041,7 +2050,7 @@ class ArrayAA91F : public SeqArrayA91F
 {
   public:
     void AssignElement(unsigned int uiIndex, NiPointer<NiControllerSequence>& kElem);
-    void FUN_00a2e620();
+    void NiTArray_RemoveAll();
 
     void Add(NiPointer<NiControllerSequence>& kElem)
     {
@@ -2056,7 +2065,7 @@ class ArrayBA91F : public SeqArrayA91F
 {
   public:
     void FUN_00a90980(unsigned int uiIndex, NiPointer<NiControllerSequence>& kElem);
-    void FUN_00a2e620();
+    void NiTArray_RemoveAll();
 
     void Add(NiPointer<NiControllerSequence>& kElem)
     {
@@ -2073,23 +2082,23 @@ class CameraA91F : public NiCameraA91F
     ArrayAA91F m_kArrayA;
     ArrayBA91F m_kArrayB;
 
-    void FUN_00a91f00(NiStream& kStream);
+    void NiScreenSpaceCamera_LinkObject(NiStream& kStream);
 };
 
-// Calls the base stream routine, re-adds the original elements of both arrays, then calls FUN_00a2e620 on each.
+// Calls the base stream routine, re-adds the original elements of both arrays, then calls NiTArray_RemoveAll on each.
 // @fnv 0x00a91f00
-// Proposed name (inferred, medium confidence): NiScreenSpaceCamera::LinkObject
-void CameraA91F::FUN_00a91f00(NiStream& kStream)
+// name: inferred, medium confidence: NiScreenSpaceCamera::LinkObject
+void CameraA91F::NiScreenSpaceCamera_LinkObject(NiStream& kStream)
 {
-    FUN_00a711d0(kStream);
+    NiCamera_LinkObject(kStream);
     unsigned int ItemUpdateArray = m_kArrayA.m_usSize;
     for (unsigned int i = 0; i < ItemUpdateArray; i++)
         m_kArrayA.Add(m_kArrayA.GetAt(i));
-    m_kArrayA.FUN_00a2e620();
+    m_kArrayA.NiTArray_RemoveAll();
     ItemUpdateArray = m_kArrayB.m_usSize;
     for (unsigned int i = 0; i < ItemUpdateArray; i++)
         m_kArrayB.Add(m_kArrayB.GetAt(i));
-    m_kArrayB.FUN_00a2e620();
+    m_kArrayB.NiTArray_RemoveAll();
 }
 
 extern "C" void* __cdecl FUN_00ec44d0(void* pvDest, const void* pvSrc, unsigned int uiSize);
@@ -2124,8 +2133,8 @@ class A72BB0_DataStreamArray
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void __thiscall FUN_00a90180(unsigned int uiMaxSize);
-    void __thiscall FUN_00ba3aa0(unsigned int uiIndex, A72BB0_DataStream* const& pkElement);
+    void __thiscall NiTArray_SetSize_2(unsigned int uiMaxSize);
+    void __thiscall NiTArray_SetAt(unsigned int uiIndex, A72BB0_DataStream* const& pkElement);
     unsigned int GetSize() const
     {
         return m_usSize;
@@ -2133,8 +2142,8 @@ class A72BB0_DataStreamArray
     unsigned int SetAtGrow(unsigned int uiIndex, A72BB0_DataStream* const& element)
     {
         if (uiIndex >= m_usMaxSize)
-            FUN_00a90180(uiIndex + m_usGrowBy);
-        FUN_00ba3aa0(uiIndex, element);
+            NiTArray_SetSize_2(uiIndex + m_usGrowBy);
+        NiTArray_SetAt(uiIndex, element);
         return uiIndex;
     }
 
@@ -2194,10 +2203,10 @@ class A72BB0_DataStreamOwner
     int unk18;
     A72BB0_DataStreamArray m_kStreams;
 
-    bool __thiscall FUN_00a72bb0(unsigned int uiIndex, void* pvData, unsigned int uiSize, bool bCopy);
+    bool __thiscall NiAdditionalGeometryData_SetDataBlock(unsigned int uiIndex, void* pvData, unsigned int uiSize, bool bCopy);
 };
 
-void A72BB0_DataStreamArray::FUN_00ba3aa0(unsigned int index, A72BB0_DataStream* const& value)
+void A72BB0_DataStreamArray::NiTArray_SetAt(unsigned int index, A72BB0_DataStream* const& value)
 {
     if (index < m_usSize)
     {
@@ -2220,9 +2229,10 @@ void A72BB0_DataStreamArray::FUN_00ba3aa0(unsigned int index, A72BB0_DataStream*
 
 // Uses or creates the stream at uiIndex, optionally allocates a buffer and copies pvData, then stores the stream and bCopy flag.
 // @fnv 0x00a72bb0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiAdditionalGeometryData::SetDataBlock | NiAdditionalGeometryData.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: uiIndex, pucData, uiTotalSize, bCopyData
-bool A72BB0_DataStreamOwner::FUN_00a72bb0(unsigned int uiIndex, void* pvData, unsigned int uiSize, bool bCopy)
+bool A72BB0_DataStreamOwner::NiAdditionalGeometryData_SetDataBlock(unsigned int uiIndex, void* pvData, unsigned int uiSize, bool bCopy)
 {
     A72BB0_DataStream* pkStream = 0;
     if (uiIndex < m_kStreams.GetSize())
@@ -2318,13 +2328,14 @@ class PolyScreenPolygon : public PolyObject
     PolyPoint3* m_pkVertex;
     PolyPoint2* m_pkTexture;
     PolyColorA* m_pkColor;
-    bool FUN_00a906e0(PolyObject* pObject);
+    bool NiScreenPolygon_IsEqual(PolyObject* pObject);
 };
 // Returns true when IsSameAs succeeds and the vertex counts, vertex values, optional texture and color values, and seven property pointers match.
 // @fnv 0x00a906e0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiScreenPolygon::IsEqual | NiOldScreenSpace.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: pkObject
-bool PolyScreenPolygon::FUN_00a906e0(PolyObject* pObject)
+bool PolyScreenPolygon::NiScreenPolygon_IsEqual(PolyObject* pObject)
 {
     if (!PolyObject::IsSameAs(pObject))
         return false;
@@ -2395,7 +2406,7 @@ struct S00a915d0_ArrA
     unsigned short unk08;
     unsigned short m_usElementCount;
     unsigned int unk0c;
-    void FUN_00a2e620() throw();
+    void NiTArray_RemoveAll() throw();
     void AssignElement(unsigned int, unsigned int*) throw();
 };
 
@@ -2409,7 +2420,7 @@ struct S00a915d0_ArrB
     unsigned short unk08;
     unsigned short m_usElementCount;
     unsigned int unk0c;
-    void FUN_00a2e620() throw();
+    void NiTArray_RemoveAll() throw();
     void FUN_00a90980(unsigned int, unsigned int*) throw();
 };
 
@@ -2488,7 +2499,7 @@ struct FUN_00a915d0 : PlainBase
     virtual ~FUN_00a915d0() throw();
 };
 
-// Destroys the object by clearing elements in m_arr1 and m_arr2, then calling FUN_00a2e620 on both arrays.
+// Destroys the object by clearing elements in m_arr1 and m_arr2, then calling NiTArray_RemoveAll on both arrays.
 // @fnv 0x00a915d0
 // pdb: NiScreenSpaceCamera::~NiScreenSpaceCamera | NiOldScreenSpace.obj | fnv360_0822_retail, objrun, medium
 FUN_00a915d0::~FUN_00a915d0() throw()
@@ -2503,7 +2514,7 @@ FUN_00a915d0::~FUN_00a915d0() throw()
             ++i;
         } while (i < m_arr1.m_usElementCount);
     }
-    m_arr1.FUN_00a2e620();
+    m_arr1.NiTArray_RemoveAll();
     unsigned int j = 0;
     if (j < m_arr2.m_usElementCount)
     {
@@ -2514,7 +2525,7 @@ FUN_00a915d0::~FUN_00a915d0() throw()
             ++j;
         } while (j < m_arr2.m_usElementCount);
     }
-    m_arr2.FUN_00a2e620();
+    m_arr2.NiTArray_RemoveAll();
 }
 
 struct Stream91950
@@ -2710,11 +2721,11 @@ struct Array91950
     Element91950** data;
     unsigned short capacity, size, filled, grow;
 
-    void FUN_00a90180(unsigned int);
-    void FUN_00ba3aa0(unsigned int, Element91950*&);
+    void NiTArray_SetSize_2(unsigned int);
+    void NiTArray_SetAt(unsigned int, Element91950*&);
     void Put(unsigned int i, Element91950* p)
     {
-        FUN_00ba3aa0(i, p);
+        NiTArray_SetAt(i, p);
     }
 };
 struct Point91950
@@ -2773,14 +2784,14 @@ struct Host91950 : LoadBase91950
     bool m58;
     int m5c;
     Array91950 m60;
-    void FUN_00a91950(LoadStream91950& stream);
+    void NiScreenGeometryData_LoadBinary(LoadStream91950& stream);
 };
 void* __cdecl FUN_00aa1070(unsigned int);
 // Reads host data from a load stream, dispatching on version, then loads a flag, legacy fields, and an array of vertex/color/texture elements into m60.
 // @fnv 0x00a91950
 // pdb: NiScreenGeometryData::LoadBinary | NiOldScreenSpace.obj | fnv360_0822_retail, objrun, medium
 // pdb params: kStream
-void Host91950::FUN_00a91950(LoadStream91950& stream)
+void Host91950::NiScreenGeometryData_LoadBinary(LoadStream91950& stream)
 {
     if (Version91950(stream) < 0x0a00010f)
         this->ReadBinary(stream);
@@ -2812,7 +2823,7 @@ void Host91950::FUN_00a91950(LoadStream91950& stream)
     Load91950(stream, count);
     if (count)
     {
-        this->m60.FUN_00a90180(count);
+        this->m60.NiTArray_SetSize_2(count);
         for (unsigned int i = 0; i < count; ++i)
         {
             unsigned short vertices = 0;
@@ -2849,21 +2860,21 @@ void Host91950::FUN_00a91950(LoadStream91950& stream)
                     Read91950(Input91950(stream), textures, total);
                 }
                 Element91950* element = ((Pool91950*)DAT_011f5e50)->Get();
-                g_011f6238.FUN_00aa4060(element->m08);
+                g_011f6238.MemoryManager_Deallocate(element->m08);
                 element->m04 = vertices;
                 element->m08 = points;
-                g_011f6238.FUN_00aa4060(element->m0c);
+                g_011f6238.MemoryManager_Deallocate(element->m0c);
                 element->m0c = colors;
-                g_011f6238.FUN_00aa4060(element->m10);
+                g_011f6238.MemoryManager_Deallocate(element->m10);
                 element->m10 = textures;
                 element->m06 = sets;
-                this->m60.FUN_00ba3aa0(i, element);
+                this->m60.NiTArray_SetAt(i, element);
             }
         }
     }
 }
 
-void Array91950::FUN_00ba3aa0(unsigned int i, Element91950*& p)
+void Array91950::NiTArray_SetAt(unsigned int i, Element91950*& p)
 {
     if (i >= size)
     {
@@ -3157,13 +3168,13 @@ struct SequenceOwner : public ClonerBase
 {
     NiTArray<SequenceAPtr> m_kSequencesA;
     NiTArray<SequenceBPtr> m_kSequencesB;
-    void FUN_00a916a0(SequenceOwner* pkDest, CloningProcess& kCloning) throw();
+    void NiScreenSpaceCamera_CopyMembers(SequenceOwner* pkDest, CloningProcess& kCloning) throw();
 };
 // Copies base members and clones the m_kSequencesA and m_kSequencesB arrays into pkDest using kCloning.
 // @fnv 0x00a916a0
 // pdb: NiScreenSpaceCamera::CopyMembers | NiOldScreenSpace.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkDest, kCloning
-void SequenceOwner::FUN_00a916a0(SequenceOwner* pkDest, CloningProcess& kCloning) throw()
+void SequenceOwner::NiScreenSpaceCamera_CopyMembers(SequenceOwner* pkDest, CloningProcess& kCloning) throw()
 {
     CopyBaseMembers(pkDest, kCloning);
 

@@ -68,7 +68,7 @@ extern int DAT_010be8e4;
 struct CloneableObj
 {
     void* vtable;
-    void FUN_00a6cfe0(CloneableObj* object, void* argument);
+    void NiTimeController_CopyMembers(CloneableObj* object, void* argument);
 };
 struct FUN_00c28430_Object : CloneableObj
 {
@@ -102,13 +102,13 @@ FUN_00c28430_Object* FUN_00c28430_class::NiPSysResetOnLoopCtlr_CreateClone(void*
         FUN_00a6d220(object);
         object->value34 = DAT_01015f5c;
         object->vtable = &DAT_010be8e4;
-        FUN_00a6cfe0(object, argument);
+        NiTimeController_CopyMembers(object, argument);
     }
     else
     {
         object = 0;
         void* copy = argument;
-        FUN_00a6cfe0(object, copy);
+        NiTimeController_CopyMembers(object, copy);
     }
     return object;
 }
@@ -132,13 +132,13 @@ struct FUN_00c28490_shell
     int unk30;
     float unk34;
     char NiTimeController_DontDoUpdate(float value);
-    void FUN_00c28490(float* p);
+    void NiPSysResetOnLoopCtlr_Update(float* p);
 };
 // Clears two flags, and if unk2c is set and NiTimeController_DontDoUpdate(*p) returns 0, resets unk34 to unk28 and sets unk2c[0xd8] when unk34 exceeds unk28.
 // @fnv 0x00c28490
 // pdb: NiPSysResetOnLoopCtlr::Update | NiPSysResetOnLoopCtlr.obj | fnv360_0822_retail, objrun, medium
 // pdb params: UpdateData
-void FUN_00c28490_shell::FUN_00c28490(float* pfValue)
+void FUN_00c28490_shell::NiPSysResetOnLoopCtlr_Update(float* pfValue)
 {
     flags &= 0xfff9;
     if (unk2c != 0)
@@ -154,14 +154,14 @@ void FUN_00c28490_shell::FUN_00c28490(float* pfValue)
     }
 }
 
-void __cdecl FUN_00a6d0f0();
+void __cdecl TESBoundObject_ReplaceModel();
 
 // @fnv 0x00a2f8b0
 // pdb: TESBoundAnimObject::ReplaceModel | TESObject.obj | fnv360_0822_retail, vtable, low
 // pdb params: pfilename
 void __cdecl FUN_00a2f8b0()
 {
-    FUN_00a6d0f0();
+    TESBoundObject_ReplaceModel();
 }
 
 struct NiStream
@@ -171,43 +171,43 @@ struct NiStream
 
 struct BaseHack
 {
-    void FUN_00a6d730(NiStream& s);
+    void NiExtraData_LinkObject(NiStream& s);
 };
 
 struct C27120Class : BaseHack
 {
-    void FUN_00c27120(NiStream& s);
+    void BSBound_LinkObject(NiStream& s);
 };
 
 // @fnv 0x00c27120
 // pdb: BSBound::LinkObject | BSBound.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-void C27120Class::FUN_00c27120(NiStream& s)
+void C27120Class::BSBound_LinkObject(NiStream& s)
 {
-    FUN_00a6d730(s);
+    NiExtraData_LinkObject(s);
 }
 
 struct NiStream;
 
 struct SubNiPSysResetOnLoopCtlr : NiPSysResetOnLoopCtlr
 {
-    void FUN_00a6d5e0(NiStream& stream);
-    void FUN_00c283e0(NiStream& stream);
+    void NiSequenceStreamHelper_LinkObject(NiStream& stream);
+    void NiAlphaProperty_LinkObject(NiStream& stream);
 };
 
 // @fnv 0x00c283e0
 // pdb: NiAlphaProperty::LinkObject | NiAlphaProperty.obj | fnv360_0822_retail, vtable, high
 // pdb params: kStream
-void SubNiPSysResetOnLoopCtlr::FUN_00c283e0(NiStream& stream)
+void SubNiPSysResetOnLoopCtlr::NiAlphaProperty_LinkObject(NiStream& stream)
 {
-    FUN_00a6d5e0(stream);
+    NiSequenceStreamHelper_LinkObject(stream);
 }
 
-void __cdecl FUN_00a6cc80();
+void __cdecl NiNode_RegisterStreamables();
 // @fnv 0x00c283f0
 // pdb: NiBillboardNode::RegisterStreamables | NiBillboardNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kStream
-void __cdecl FUN_00c283f0()
+void __cdecl NiBillboardNode_RegisterStreamables()
 {
-    FUN_00a6cc80();
+    NiNode_RegisterStreamables();
 }

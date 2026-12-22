@@ -112,9 +112,9 @@ void C_005b47e0::FUN_005b47e0()
     FUN_0089e890(f4);
 }
 
-struct C_00697120 { void* vt; void* f4; void FUN_00697120(); };
-// Proposed name (inferred, medium confidence): NiTArray::~NiTArray
-void C_00697120::FUN_00697120()
+struct C_00697120 { void* vt; void* f4; void NiTArray_Destructor(); };
+// name: inferred, medium confidence: NiTArray::~NiTArray
+void C_00697120::NiTArray_Destructor()
 {
     vt = &DAT_00e033c8;
     FUN_0089e890(f4);
@@ -128,17 +128,17 @@ void C_0078ba60::FUN_0078ba60()
     FUN_0089e890(f4);
 }
 
-struct C_007a7c40 { void* vt; void* f4; void FUN_007a7c40(); };
-// Proposed name (inferred, medium confidence): NiTArray::~NiTArray
-void C_007a7c40::FUN_007a7c40()
+struct C_007a7c40 { void* vt; void* f4; void NiTArray_Destructor_2(); };
+// name: inferred, medium confidence: NiTArray::~NiTArray
+void C_007a7c40::NiTArray_Destructor_2()
 {
     vt = &DAT_00e1aa14;
     FUN_0089e890(f4);
 }
 
-struct C_008253f0 { void* vt; void* f4; void FUN_008253f0(); };
-// Proposed name (inferred, medium confidence): NiTArray::~NiTArray
-void C_008253f0::FUN_008253f0()
+struct C_008253f0 { void* vt; void* f4; void NiTArray_Destructor_3(); };
+// name: inferred, medium confidence: NiTArray::~NiTArray
+void C_008253f0::NiTArray_Destructor_3()
 {
     vt = &DAT_00e207c4;
     FUN_0089e890(f4);
@@ -152,9 +152,9 @@ void C_008cdec0::FUN_008cdec0()
     FUN_0089e890(f4);
 }
 
-struct C_00910360 { void* vt; void* f4; void FUN_00910360(); };
-// Proposed name (inferred, medium confidence): NiTLargeArray::~NiTLargeArray
-void C_00910360::FUN_00910360()
+struct C_00910360 { void* vt; void* f4; void NiTLargeArray_Destructor(); };
+// name: inferred, medium confidence: NiTLargeArray::~NiTLargeArray
+void C_00910360::NiTLargeArray_Destructor()
 {
     vt = &DAT_00e36038;
     FUN_0089e890(f4);

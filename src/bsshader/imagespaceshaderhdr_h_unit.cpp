@@ -6,7 +6,7 @@ extern int DAT_010b3574;
 extern int DAT_010b3598;
 struct H00b90150
 {
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
 };
 void __cdecl _delete(void*, unsigned int);
 struct S00b90150
@@ -18,7 +18,7 @@ void* S00b90150::FUN_00b90150(unsigned int auiFlags)
 {
     *(void**)this = (void*)&DAT_010b3598;
     *(void**)((char*)this + 0x6c) = (void*)&DAT_010b3574;
-    ((H00b90150*)this)->FUN_00c03a20();
+    ((H00b90150*)this)->ImageSpaceShader_Destructor();
     if (auiFlags & 1)
         _delete(this, 0xd0);
     return this;
@@ -28,7 +28,7 @@ extern int vftable_ImageSpaceShaderHDRBlendInShaderCinematicAlphamask;
 extern int DAT_010B3934;
 struct Helper00c03a20
 {
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
 };
 void __cdecl _delete(void*, unsigned int);
 struct StandIn00b904e0
@@ -41,7 +41,7 @@ void* StandIn00b904e0::DestroyImageSpaceShader(unsigned int auiFlags)
 {
     *(void**)this = (void*)&vftable_ImageSpaceShaderHDRBlendInShaderCinematicAlphamask;
     *(void**)((char*)this + 0x6c) = (void*)&DAT_010B3934;
-    ((Helper00c03a20*)this)->FUN_00c03a20();
+    ((Helper00c03a20*)this)->ImageSpaceShader_Destructor();
     if (auiFlags & 1)
         _delete(this, 0xd0);
     return this;
@@ -52,7 +52,7 @@ extern int DAT_010b3c58;
 void __cdecl _delete(void*, unsigned int);
 struct Caller
 {
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
 };
 struct StandIn
 {
@@ -64,7 +64,7 @@ void* StandIn::FUN_00b907f0(unsigned int auiFlags)
 {
     *(void**)this = (void*)&DAT_010b3c58;
     *(void**)((char*)this + 0x6c) = (void*)&vftable_ImageSpaceShaderHDRBrightPassFilter;
-    ((Caller*)this)->FUN_00c03a20();
+    ((Caller*)this)->ImageSpaceShader_Destructor();
     if (auiFlags & 1)
         _delete(this, 0xd0);
     return this;
@@ -75,20 +75,20 @@ extern int DAT_010B42A4;
 void _delete(void*, unsigned int);
 struct C00c03a20
 {
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
 };
 struct S00b90e30
 {
     void* DestroyImageSpaceShaderHDRLightAdapt(unsigned int);
 };
-// Sets the vtable and a field, calls FUN_00c03a20, and if flags bit 0 is set frees this with size 0xd0; returns this.
+// Sets the vtable and a field, calls ImageSpaceShader_Destructor, and if flags bit 0 is set frees this with size 0xd0; returns this.
 // @fnv 0x00b90e30
 // Proposed name (inferred, low confidence): ImageSpaceShaderHDRLightAdapt::ScalarDeletingDestructor
 void* S00b90e30::DestroyImageSpaceShaderHDRLightAdapt(unsigned int flags)
 {
     *(void**)this = (void*)&vftable_ImageSpaceShaderHDRLightAdapt;
     *(void**)((char*)this + 0x6c) = (void*)&DAT_010B42A4;
-    ((C00c03a20*)this)->FUN_00c03a20();
+    ((C00c03a20*)this)->ImageSpaceShader_Destructor();
     if (flags & 1)
         _delete(this, 0xd0);
     return this;
@@ -99,7 +99,7 @@ extern void* DAT_010B3DF4;
 void __cdecl _delete(void*, unsigned int);
 struct FUN_00b90980_shell
 {
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
     void* DestroyImageSpaceShaderHDRDownSample16(unsigned int);
 };
 // @fnv 0x00b90980
@@ -108,7 +108,7 @@ void* FUN_00b90980_shell::DestroyImageSpaceShaderHDRDownSample16(unsigned int au
 {
     *(void**)this = &vftable_ImageSpaceShaderHDRDownSample16;
     *(void**)((char*)this + 0x6c) = &DAT_010B3DF4;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (auiFlags & 1)
         _delete(this, 0xd0);
     return this;
@@ -119,23 +119,23 @@ extern int DAT_010B4914;
 void __cdecl _delete(void*, unsigned int);
 struct Unk914
 {
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
     void* FUN_00b914a0(unsigned int);
 };
-// Sets the vtable and a member pointer, calls FUN_00c03a20, and if flags bit 0 is set deletes this with size 0xd0, returning this.
+// Sets the vtable and a member pointer, calls ImageSpaceShader_Destructor, and if flags bit 0 is set deletes this with size 0xd0, returning this.
 // @fnv 0x00b914a0
 // Proposed name (inferred, low confidence): ImageSpaceShaderHDRDownSample16LightAdapt::ScalarDeletingDestructor
 void* Unk914::FUN_00b914a0(unsigned int flags)
 {
     *(void**)this = &vftable_ImageSpaceShaderHDRDownSample16LightAdapt;
     *(void**)((char*)this + 0x6c) = &DAT_010B4914;
-    this->FUN_00c03a20();
+    this->ImageSpaceShader_Destructor();
     if (flags & 1)
         _delete(this, 0xd0);
     return this;
 }
 
-void __cdecl FUN_00c03a20(void);
+void __cdecl ImageSpaceShader_Destructor(void);
 extern int vftable_ImageSpaceShaderHDRDownSample9;
 extern int vftable_ImageSpaceShaderHDRDownSample9_2;
 
@@ -150,7 +150,7 @@ void* FUN_00b90b10_shell::DestroyImageSpaceShaderHDRDownSample9(unsigned int fla
 {
     *(int*)this = (int)&vftable_ImageSpaceShaderHDRDownSample9;
     *(int*)((char*)this + 0x6c) = (int)&vftable_ImageSpaceShaderHDRDownSample9_2;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (flags & 1)
         _delete(this, 0xd0);
     return this;
@@ -162,13 +162,13 @@ struct Candidate : ImageSpaceShaderHDRVariantFour
 {
     void* FUN_00b902f0(unsigned int flags);
 };
-// Sets two vtable pointers, calls FUN_00c03a20, and if flags bit 0 is set frees this with size 0xd0; returns this.
+// Sets two vtable pointers, calls ImageSpaceShader_Destructor, and if flags bit 0 is set frees this with size 0xd0; returns this.
 // @fnv 0x00b902f0
 void* Candidate::FUN_00b902f0(unsigned int flags)
 {
     *reinterpret_cast<void**>(this) = &DAT_010b37a8;
     *reinterpret_cast<void**>(static_cast<ImageSpaceShaderHDRSecondary*>(this)) = &DAT_010b3788;
-    reinterpret_cast<H00b90150*>(this)->FUN_00c03a20();
+    reinterpret_cast<H00b90150*>(this)->ImageSpaceShader_Destructor();
     if (flags & 1)
         _delete(this, 0xd0);
     return this;
@@ -176,7 +176,7 @@ void* Candidate::FUN_00b902f0(unsigned int flags)
 
 extern int DAT_010b3af0;
 extern int DAT_010b3ad0;
-void __cdecl FUN_00aa1460(void*, unsigned int);
+void __cdecl NiMemObject_OperatorDelete(void*, unsigned int);
 struct Target
 {
     void* table;
@@ -207,7 +207,7 @@ struct Target
     unsigned int unk64;
     unsigned int unk68;
     void* secondary;
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
     Target* FUN_00b90670(unsigned int flags);
 };
 // @fnv 0x00b90670
@@ -215,9 +215,9 @@ Target* Target::FUN_00b90670(unsigned int flags)
 {
     table = &DAT_010b3af0;
     secondary = &DAT_010b3ad0;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (flags & 1)
-        FUN_00aa1460(this, 0xd0);
+        NiMemObject_OperatorDelete(this, 0xd0);
     return this;
 }
 
@@ -255,7 +255,7 @@ struct FUN_00b91300_cls
     unsigned int unk68;
     void* secondary;
 
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
     FUN_00b91300_cls* FUN_00b91300(unsigned int flags);
 };
 
@@ -264,10 +264,10 @@ FUN_00b91300_cls* FUN_00b91300_cls::FUN_00b91300(unsigned int flags)
 {
     table = reinterpret_cast<void*>(&DAT_010b47a0);
     secondary = reinterpret_cast<void*>(&DAT_010b477c);
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (flags & 1)
     {
-        FUN_00aa1460(this, 0xd0);
+        NiMemObject_OperatorDelete(this, 0xd0);
     }
     return this;
 }

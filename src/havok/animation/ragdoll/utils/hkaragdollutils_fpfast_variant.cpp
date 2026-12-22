@@ -4,7 +4,7 @@
 // src/havok/animation/ragdoll/utils/hkaragdollutils.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/utils/hkaragdollutils.cpp)
 extern "C"
 {
-    int __cdecl FUN_00ce9db0(void*, void*);
+    int __cdecl moveRigidBodyPivot_2(void*, void*);
 }
 struct Inner
 {
@@ -85,11 +85,11 @@ struct LogText
     {
         FUN_00cc00e0();
     }
-    LogText* FUN_00cc01c0(const char* value) throw();
+    LogText* hkOstream_OperatorShiftLeft_2(const char* value) throw();
     LogText* WriteInt(int value) throw();
     void FUN_00cc00e0() throw();
 };
-extern "C" void __cdecl FUN_00c908c0(HeapAllocator* allocator, ScratchArray* array, int capacity, int itemSize);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(HeapAllocator* allocator, ScratchArray* array, int capacity, int itemSize);
 struct BSAudio;
 BSAudio* __cdecl _FUN_00c85750() throw();
 static ScratchAllocator* scratchState() throw()
@@ -110,7 +110,7 @@ static __forceinline void reserveArray(HeapAllocator* allocator, ScratchArray* a
     {
         int doubled = capacity * 2;
         int newCapacity = size < doubled ? doubled : size;
-        FUN_00c908c0(allocator, array, newCapacity, 4);
+        InitSetting_iMaxArrowsInQuiver(allocator, array, newCapacity, 4);
     }
 }
 static __forceinline void fillWords(int* destination, int value, int count) throw()
@@ -298,12 +298,12 @@ struct __declspec(align(16)) PivotXform
 };
 
 // @f3 0x0095e590
-static __declspec(noinline) bool FUN_0095e380(Obj* obj, bool reportError) throw()
+static __declspec(noinline) bool _isConstraintSupported_3(Obj* obj, bool reportError) throw()
 {
     return obj->inner != 0 && reportError;
 }
 
-static __declspec(noinline) V4A* FUN_0095e420(Obj* obj) throw()
+static __declspec(noinline) V4A* _accessConstraintPivotA_2(Obj* obj) throw()
 {
     Inner* inner = obj->inner;
     int t = inner->getSomething();
@@ -319,19 +319,19 @@ static __declspec(noinline) int moveRigidBodyPivot(Qs* xf, Shape* shape) throw()
     return s;
 }
 
-int __cdecl FUN_00ce9db0(A1W constraints, void* warnOnAlignment)
+int __cdecl moveRigidBodyPivot_2(A1W constraints, void* warnOnAlignment)
 {
     const int numConstraints = constraints.p->count;
     int result = 0;
     for (int c = 0; c < numConstraints; c++)
     {
         Body* constraint = constraints.p->items[c];
-        if (!FUN_0095e380(constraint, true))
+        if (!_isConstraintSupported_3(constraint, true))
         {
             result = 1;
             continue;
         }
-        V4A pivotInA = *FUN_0095e420(constraint);
+        V4A pivotInA = *_accessConstraintPivotA_2(constraint);
         Qs childFromConstraint;
         childFromConstraint.rotation.x = 0.0f;
         childFromConstraint.rotation.y = 0.0f;

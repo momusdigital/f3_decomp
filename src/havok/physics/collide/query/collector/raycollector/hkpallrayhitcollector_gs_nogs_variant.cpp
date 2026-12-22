@@ -1,7 +1,7 @@
 // src/havok/physics/collide/query/collector/raycollector/hkpallrayhitcollector_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // src/havok/physics/collide/query/collector/raycollector/hkpallrayhitcollector.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/collector/raycollector/hkpallrayhitcollector.cpp)
-void __cdecl FUN_00c852c0(void* owner, int a2, int a3, int a4);
+void __cdecl hkAlgorithm_quickSortRecursive(void* owner, int a2, int a3, int a4);
 class FUN_00c855f0_cls
 {
   public:
@@ -12,7 +12,7 @@ class FUN_00c855f0_cls
     void* m_10;
     int m_14;
 
-    void FUN_00c855f0();
+    void hkpAllRayHitCollector_sortHits();
 };
 
 #include <xmmintrin.h>
@@ -94,7 +94,7 @@ static __forceinline void swapItem(Item& a, Item& b)
 
 // pdb: hkAlgorithm::quickSortRecursive<hkpWorldRayCastOutput,hkAlgorithm::less<hkpWorldRayCastOutput> > | hkpAllRayHitCollector.obj | fnv360_0822_retail, call_seq, high
 // pdb params: pArr, d, h, cmpLess
-void __cdecl FUN_00c852c0(Item* arr, int low, int high, int a4)
+void __cdecl hkAlgorithm_quickSortRecursive(Item* arr, int low, int high, int a4)
 {
     int i = low;
     int j = high;
@@ -125,8 +125,8 @@ void __cdecl FUN_00c852c0(Item* arr, int low, int high, int a4)
     } while (i <= j);
 
     if (low < j)
-        FUN_00c852c0(arr, low, j, a4);
+        hkAlgorithm_quickSortRecursive(arr, low, j, a4);
     if (i < high)
-        FUN_00c852c0(arr, i, high, a4);
+        hkAlgorithm_quickSortRecursive(arr, i, high, a4);
 }
 

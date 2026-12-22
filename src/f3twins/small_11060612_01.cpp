@@ -248,13 +248,14 @@ void C_0089c170::f()
 
 // ---- family s054
 
-struct S_008c8f30 { char pad[64]; int v; char __thiscall FUN_008d0e40(const S_008c8f30*); char __thiscall FUN_008c8f30(const S_008c8f30*); };
+struct S_008c8f30 { char pad[64]; int v; char __thiscall NiExtraDataController_IsEqual(const S_008c8f30*); char __thiscall NiFloatsExtraDataController_IsEqual(const S_008c8f30*); };
 
 // pdb: NiFloatsExtraDataController::IsEqual | NiFloatsExtraDataController.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkObject
-char S_008c8f30::FUN_008c8f30(const S_008c8f30* o)
+// name: medium confidence, the symbol link and a separate reading agree
+char S_008c8f30::NiFloatsExtraDataController_IsEqual(const S_008c8f30* o)
 {
-    if (!FUN_008d0e40(o)) return false;
+    if (!NiExtraDataController_IsEqual(o)) return false;
     return v == o->v;
 }
 
@@ -509,37 +510,38 @@ int S_0097dca0::FUN_0097dca0(int i)
 
 // ---- family s068
 
-struct S_00a60f80 { void __thiscall FUN_00a60f80(); };
+struct S_00a60f80 { void __thiscall hkProcessFactory_getProcessId(); };
 extern S_00a60f80* DAT_0116c490;
 
 // pdb: hkServerProcessHandler::getProcessId | hkServerProcessHandler.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: Actor::`vector deleting destructor'`adjustor{120}')
 // pdb params: name
 void FUN_009ef270()
 {
-    DAT_0116c490->FUN_00a60f80();
+    DAT_0116c490->hkProcessFactory_getProcessId();
 }
 
 // ---- family s070
 
-char __stdcall FUN_00abbc20(int);
-struct S_00ab4b80 { char __thiscall FUN_00ab4b80(int); };
+char __stdcall NiPSysEmitterCtlr_RegisterStreamables(int);
+struct S_00ab4b80 { char __thiscall BSPSysMultiTargetEmitterCtlr_RegisterStreamables(int); };
 
 // pdb: BSPSysMultiTargetEmitterCtlr::RegisterStreamables | BSPSysMultiTargetEmitterCtlr.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kStream
-char S_00ab4b80::FUN_00ab4b80(int a)
+char S_00ab4b80::BSPSysMultiTargetEmitterCtlr_RegisterStreamables(int a)
 {
-    return FUN_00abbc20(a) != 0;
+    return NiPSysEmitterCtlr_RegisterStreamables(a) != 0;
 }
 
 // ---- family s073
 
-struct S_00abf8f0 { char pad[88]; float v; char __thiscall FUN_00ac6280(const S_00abf8f0*); char __thiscall FUN_00abf8f0(const S_00abf8f0*); };
+struct S_00abf8f0 { char pad[88]; float v; char __thiscall NiPSysVolumeEmitter_IsEqual(const S_00abf8f0*); char __thiscall NiPSysCylinderEmitter_IsEqual(const S_00abf8f0*); };
 
 // pdb: NiPSysCylinderEmitter::IsEqual | NiPSysCylinderEmitter.obj | fnv360_0822_retail, objopen_prop, low, conflict (skyrim: NiPSysSphereEmitter::IsEqual)
 // pdb params: pkObject
-char S_00abf8f0::FUN_00abf8f0(const S_00abf8f0* o)
+// name: medium confidence, the symbol link and a separate reading agree
+char S_00abf8f0::NiPSysCylinderEmitter_IsEqual(const S_00abf8f0* o)
 {
-    if (!FUN_00ac6280(o)) return 0;
+    if (!NiPSysVolumeEmitter_IsEqual(o)) return 0;
     if (v != o->v) return 0;
     return 1;
 }
@@ -601,7 +603,7 @@ extern S_00430ff0 DAT_0107b5f4;
 void __cdecl FUN_00d97870(void);
 
 // pdb: `dynamic initializer for 'fHealthBarFadeOutSpeed'' | HighProcess.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf7e60()
+void Init_fHealthBarFadeOutSpeed()
 {
     DAT_0107b5f4.FUN_00430ff0(&DAT_00e15bc4, 1.0f);
     atexit(FUN_00d97870);

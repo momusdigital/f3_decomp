@@ -198,7 +198,7 @@ struct Job {
 };
 struct World {
     void EnterLock(Island *);
-    void FUN_00c91210(Island *);
+    void hkpWorld_unlockIslandForConstraintUpdate_2(Island *);
 };
 struct Quality { int field00, field04, field08, field0c; int createPredictive; int field14, field18, field1c, field20, field24, field28, field2c, field30, field34, field38, field3c; };
 struct Dispatcher {
@@ -264,7 +264,7 @@ __forceinline void storeResults(Statistics *s, Owner &owner) {
     }
 }
 // @f3 0x00a22660
-// Proposed name (inferred, medium confidence): hkCpuAgentSectorJob
+// name: inferred, medium confidence: hkCpuAgentSectorJob
 struct AgentCommandBuffer { AgentCommandBuffer *FUN_00a225f0(); };
 extern int DAT_00e85540;
 struct EventLock {
@@ -301,7 +301,7 @@ struct AgentPhysics {
     int field300, field304, field308, field30c, field310, field314, field318, field31c;
     int field320, field324, field328, field32c, field330, field334, field338, field33c;
     EventLock toiQueueLock;
-    void FUN_0098c830(Output *, Entry *);
+    void hkpContinuousSimulation_addToiEvent(Output *, Entry *);
 };
 struct AgentWorld {
     void hkpWorld_lockIslandForConstraintUpdate(Island *);
@@ -323,9 +323,9 @@ struct AgentJob {
     union { int sectorIndex; unsigned char forceManifoldQualityType; };
 };
 struct AgentQueue {
-    int FUN_00a21830(int, AgentJob *, AgentJob *, void *, int);
+    int hkJobQueue_finishJobAndGetNextJob(int, AgentJob *, AgentJob *, void *, int);
 };
-void FUN_00999610(Entry *, Context *, Output *, CollisionManager *);
+void hkAgentNnMachine_ProcessAgent(Entry *, Context *, Output *, CollisionManager *);
 void FUN_00a7cd10(AgentWorld *, Command *, int);
 
 static __forceinline void agentProcessEntry(Entry *entry, Context &input, Output &output, AgentPhysics *simulation) {
@@ -336,14 +336,14 @@ static __forceinline void agentProcessEntry(Entry *entry, Context &input, Output
     output.end = &output.contacts[0];
     output.toi.time = 3.40282e+38f;
     output.count = 0;
-    FUN_00999610(entry, &input, &output, entry->manager);
+    hkAgentNnMachine_ProcessAgent(entry, &input, &output, entry->manager);
     if (output.end != &output.contacts[0]) {
         entry->manager->process(collA, collB, &input, &output);
     }
     if (output.toi.time != 3.40282e+38f) {
         EventLock *lock = &simulation->toiQueueLock;
         lock->FUN_00908a00();
-        simulation->FUN_0098c830(&output, entry);
+        simulation->hkpContinuousSimulation_addToiEvent(&output, entry);
         lock->leave();
     }
 }
@@ -353,7 +353,7 @@ static __forceinline int agentSectorSize(const Island *island, int sectorIndex) 
     }
     return 512;
 }
-int FUN_00d93380(Globals *globalsParam, Queue *queueParam, Job *jobParam) {
+int hkCpuAgentSectorJob(Globals *globalsParam, Queue *queueParam, Job *jobParam) {
     AgentGlobals &tl = *(AgentGlobals *)globalsParam;
     AgentQueue &jobQueue = *(AgentQueue *)queueParam;
     AgentJob &baseJob = *(AgentJob *)jobParam;
@@ -432,7 +432,7 @@ int FUN_00d93380(Globals *globalsParam, Queue *queueParam, Job *jobParam) {
             output.end = &output.contacts[0];
             output.toi.time = 3.40282e+38f;
             output.count = 0;
-            FUN_00999610(entry, &tl.input, &output, entry->manager);
+            hkAgentNnMachine_ProcessAgent(entry, &tl.input, &output, entry->manager);
             if (output.end != &output.contacts[0]) {
                 void *collA = entry->bodyA;
                 void *collB = entry->bodyB;
@@ -441,7 +441,7 @@ int FUN_00d93380(Globals *globalsParam, Queue *queueParam, Job *jobParam) {
             if (output.toi.time != 3.40282e+38f) {
                 EventLock *lock = &tl.simulation->toiQueueLock;
                 lock->FUN_00908a00();
-                tl.simulation->FUN_0098c830(&output, entry);
+                tl.simulation->hkpContinuousSimulation_addToiEvent(&output, entry);
                 lock->leave();
             }
             owner.flush();
@@ -449,6 +449,6 @@ int FUN_00d93380(Globals *globalsParam, Queue *queueParam, Job *jobParam) {
         storeResults(baseJob.header->results[(short)baseJob.taskIndex], owner);
         profile(str_010d3e14, DAT_0126835c);
     }
-    return jobQueue.FUN_00a21830(tl.threadType, &baseJob, &baseJob, &tl.world, 0);
+    return jobQueue.hkJobQueue_finishJobAndGetNextJob(tl.threadType, &baseJob, &baseJob, &tl.world, 0);
 }
 

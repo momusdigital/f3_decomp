@@ -7,7 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00475d90
-// Proposed name (inferred, medium confidence): FormIDToString
+// name: inferred, medium confidence: FormIDToString
 namespace f3m_00475d90 {
 struct Entry475d90 {
     const char* pName;
@@ -48,7 +48,7 @@ extern const char* DAT_00f4c808;
 extern const char* DAT_00f4c80c;
 extern const char* DAT_00f4c810;
 
-const char* __cdecl FUN_00475d90(unsigned char a_ucFormType) {
+const char* __cdecl FormIDToString_2(unsigned char a_ucFormType) {
     int iIndex = FUN_00475a70(a_ucFormType);
     if (iIndex >= 0)
         return DAT_00f4e5c8[iIndex];

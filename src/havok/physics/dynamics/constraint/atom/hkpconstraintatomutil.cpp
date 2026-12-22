@@ -40,11 +40,11 @@ D92740Block* __cdecl hkpSimpleContactConstraintAtomUtil_allocateAtom(int capacit
 
 // @f3 0x00a26c20
 struct D92740Block;
-D92740Block* __cdecl FUN_00a269d0(int capacity, int typeA, int typeB, int extra);
+D92740Block* __cdecl hkpSimpleContactConstraintAtomUtil_allocateAtom_2(int capacity, int typeA, int typeB, int extra);
 void __cdecl hkpSimpleContactConstraintAtomUtil_copyContents(D92740Block* dst, D92740Block* src);
 struct D92740Heap
 {
-    void FUN_008f6d90(D92740Block* p, int numBytes, int flag);
+    void hkThreadMemory_deallocateChunk(D92740Block* p, int numBytes, int flag);
 };
 extern unsigned int DAT_010f3170;
 __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -56,10 +56,10 @@ D92740Block* __cdecl hkpSimpleContactConstraintAtomUtil_optimizeCapacity(D92740B
     if ((block->m_iAllocatedCount + numToAdd) * 2 <= block->m_pRayCursor)
     {
         int capacity = block->m_pRayCursor >> 1;
-        D92740Block* newBlock = FUN_00a269d0(capacity, block->m_iAgentTypeA, block->m_iAgentTypeB, block->m_extra);
+        D92740Block* newBlock = hkpSimpleContactConstraintAtomUtil_allocateAtom_2(capacity, block->m_iAgentTypeA, block->m_iAgentTypeB, block->m_extra);
         hkpSimpleContactConstraintAtomUtil_copyContents(newBlock, block);
         D92740Heap* heap = (D92740Heap*)TlsGetValue(DAT_010f3170);
-        heap->FUN_008f6d90(block, block->m_sizeClass, 4);
+        heap->hkThreadMemory_deallocateChunk(block, block->m_sizeClass, 4);
         *pbResized = true;
         return newBlock;
     }

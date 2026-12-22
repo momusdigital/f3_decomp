@@ -44,7 +44,7 @@ extern "C" __declspec(dllimport) long __stdcall D3DXGetImageInfoFromFileInMemory
 // @fnv 0x00ee6e22
 // pdb: socket | sockapi.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: af, type, protocol
-long __stdcall FUN_00ee6e22(const void* source, unsigned int size, D3DXIMAGE_INFO* info)
+long __stdcall crt_socket(const void* source, unsigned int size, D3DXIMAGE_INFO* info)
 {
     return D3DXGetImageInfoFromFileInMemory(source, size, info);
 }
@@ -56,7 +56,7 @@ extern "C" __declspec(dllimport) long __stdcall D3DXGetShaderConstantTable(const
 
 // @fnv 0x00ee6e40
 // pdb: connect | WSOCK32.dll | tesv_win, call_seq, medium
-long __stdcall FUN_00ee6e40(const unsigned long* pFunction, EE6E40ConstantTable** ppConstantTable)
+long __stdcall crt_connect(const unsigned long* pFunction, EE6E40ConstantTable** ppConstantTable)
 {
     return D3DXGetShaderConstantTable(pFunction, ppConstantTable);
 }
@@ -73,7 +73,7 @@ extern "C" __declspec(dllimport) long __stdcall D3DXCompileShaderFromFileA(
 
 // @fnv 0x00ee6e46
 // pdb: gethostbyname | WSOCK32.dll | tesv_win, call_seq, medium
-long __stdcall FUN_00ee6e46(const char* pSrcFile, const D3DXMACRO* pDefines, ID3DXInclude* pInclude,
+long __stdcall crt_gethostbyname(const char* pSrcFile, const D3DXMACRO* pDefines, ID3DXInclude* pInclude,
                             const char* pFunctionName, const char* pProfile, unsigned long Flags,
                             ID3DXBuffer** ppShader, ID3DXBuffer** ppErrorMsgs, ID3DXConstantTable** ppConstantTable)
 {
@@ -93,13 +93,13 @@ int __stdcall FUN_00ee6e1c(void* pDevice, const void* pSrcData, unsigned int Src
     return D3DXCreateTextureFromFileInMemory(pDevice, pSrcData, SrcDataSize, ppTexture);
 }
 
-// FUN_00ee6e28: 6-byte 'jmp [IAT]' forwarder to d3dx9_38 D3DXGetPixelShaderProfile
+// crt_WSAGetLastError: 6-byte 'jmp [IAT]' forwarder to d3dx9_38 D3DXGetPixelShaderProfile
 // (stdcall, 2 args: LPDIRECT3DDEVICE9, D3DX_SHADER_TYPE) returning HRESULT.
 extern "C" __declspec(dllimport) long __stdcall D3DXGetPixelShaderProfile(void* pDevice, int ShaderType);
 
 // @fnv 0x00ee6e28
 // pdb: WSAGetLastError | WSOCK32.dll | tesv_win, call_seq, medium
-long __stdcall FUN_00ee6e28(void* pDevice, int ShaderType)
+long __stdcall crt_WSAGetLastError(void* pDevice, int ShaderType)
 {
     return D3DXGetPixelShaderProfile(pDevice, ShaderType);
 }

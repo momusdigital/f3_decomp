@@ -7,20 +7,20 @@
 
 // @f3 0x006d2250
 namespace f3m_006d2250 {
-struct Q6d_A { void FUN_004365b0(int a); };
-struct Q6d_B { void FUN_00791880(int a); void FUN_00794ba0(int a); };
-struct Q6d_C { void FUN_007a9190(int a); };
+struct Q6d_A { void TES_Revert(int a); };
+struct Q6d_B { void ProcessLists_Revert(int a); void ProcessLists_Revert_2(int a); };
+struct Q6d_C { void CombatManager_Revert(int a); };
 extern Q6d_A* DAT_0107a0d8;
 extern Q6d_B DAT_0107c0a0;
 extern Q6d_C* DAT_0108c988;
-void __cdecl FUN_006d1ab0();
-void __cdecl FUN_006d2050();
-void __cdecl FUN_0061d130(int a);
+void __cdecl BGSSaveLoadGlobalData_RevertGlobals();
+void __cdecl BGSSaveLoadGlobalData_RevertEffects();
+void __cdecl Interface_Revert(int a);
 void __cdecl FUN_0048c590(int a);
-void __cdecl FUN_005a1d60(int a);
+void __cdecl ActorCause_RevertActorCausesList(int a);
 void __cdecl FalloutRadio_Revert(int a);
 void __cdecl FUN_00c24b70(int a);
-void __cdecl FUN_006cd570(const char* fmt, ...);
+void __cdecl BGSSaveLoadGame_SaveGameWarning(const char* fmt, ...);
 
 // pdb: BGSSaveLoadGlobalData::RevertGlobalDataRange | BGSSaveLoadGlobalData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aiStart, aiEnd, abFullRevert
@@ -28,23 +28,23 @@ bool __cdecl FUN_006d2250(unsigned int type, int data, bool flag)
 {
     switch (type) {
     case 2:
-        DAT_0107a0d8->FUN_004365b0(data);
+        DAT_0107a0d8->TES_Revert(data);
         return true;
     case 3:
         if (!flag) return false;
-        FUN_006d1ab0();
+        BGSSaveLoadGlobalData_RevertGlobals();
         return true;
     case 4:
-        DAT_0107c0a0.FUN_00791880(data);
+        DAT_0107c0a0.ProcessLists_Revert(data);
         return true;
     case 5:
-        DAT_0108c988->FUN_007a9190(data);
+        DAT_0108c988->CombatManager_Revert(data);
         return true;
     case 6:
-        FUN_0061d130(data);
+        Interface_Revert(data);
         return true;
     case 7:
-        FUN_006d2050();
+        BGSSaveLoadGlobalData_RevertEffects();
         return true;
     case 0:
         FUN_0048c590(data);
@@ -53,7 +53,7 @@ bool __cdecl FUN_006d2250(unsigned int type, int data, bool flag)
     case 8:
         return false;
     case 9:
-        FUN_005a1d60(data);
+        ActorCause_RevertActorCausesList(data);
         return true;
     case 10:
         FalloutRadio_Revert(data);
@@ -62,10 +62,10 @@ bool __cdecl FUN_006d2250(unsigned int type, int data, bool flag)
         FUN_00c24b70(data);
         return true;
     case 1000:
-        DAT_0107c0a0.FUN_00794ba0(data);
+        DAT_0107c0a0.ProcessLists_Revert_2(data);
         return true;
     default:
-        FUN_006cd570("DEFAULT: Unknown global data type %i in RevertGlobalData()", type);
+        BGSSaveLoadGame_SaveGameWarning("DEFAULT: Unknown global data type %i in RevertGlobalData()", type);
         return false;
     }
 }

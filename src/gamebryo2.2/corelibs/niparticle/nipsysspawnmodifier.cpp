@@ -39,18 +39,18 @@ const NiRTTI* NiPSysBoundUpdateModifier::GetRTTI() const
 extern "C" const NiRTTI g_01202550;
 
 extern "C" void __cdecl __Dummy_00b6fef0(void*, int);
-void __cdecl FUN_00c31750();
+void __cdecl NiBlendInterpolator_Destructor();
 
 struct FUN_00c23cf0_shell
 {
-    FUN_00c23cf0_shell* __thiscall FUN_00c23cf0(int param);
+    FUN_00c23cf0_shell* __thiscall NiBlendBoolInterpolator_ScalarDeletingDestructor(int param);
 };
 
 // @fnv 0x00c23cf0
 // pdb: NiBlendBoolInterpolator::`scalar deleting destructor' | NiBlendBoolInterpolator.obj | fnv360_0822_retail, objrun, medium
-FUN_00c23cf0_shell* __thiscall FUN_00c23cf0_shell::FUN_00c23cf0(int param)
+FUN_00c23cf0_shell* __thiscall FUN_00c23cf0_shell::NiBlendBoolInterpolator_ScalarDeletingDestructor(int param)
 {
-    FUN_00c31750();
+    NiBlendInterpolator_Destructor();
     if (param & 1)
         __Dummy_00b6fef0(this, 0x34);
     return this;
@@ -68,13 +68,14 @@ struct FUN_00c23b70_shell : NiObject
     float m_fSpawnDirectionChaos;
     float m_fYValue;
     float m_fLifeSpanVariation;
-    bool __thiscall FUN_00c23b70(NiObject* pkObject);
+    bool __thiscall NiPSysSpawnModifier_IsEqual(NiObject* pkObject);
 };
 // Compares this object with pkObject: checks IsEqual and that eight stored values match, returning true only if all are equal.
 // @fnv 0x00c23b70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysSpawnModifier::IsEqual | NiPSysSpawnModifier.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: pkObject
-bool __thiscall FUN_00c23b70_shell::FUN_00c23b70(NiObject* pkObject)
+bool __thiscall FUN_00c23b70_shell::NiPSysSpawnModifier_IsEqual(NiObject* pkObject)
 {
     FUN_00c23b70_shell* pkDest = static_cast<FUN_00c23b70_shell*>(pkObject);
     if (IsEqual(pkObject) && pkDest->m_usSpawnGenerationCount == m_usSpawnGenerationCount &&
@@ -104,7 +105,7 @@ struct Base00c319e0
 {
     unsigned char pad[0x18];
 
-    void __thiscall FUN_00c319e0(StrArr* strings);
+    void __thiscall NiPSysModifier_GetViewerStrings(StrArr* strings);
 };
 
 struct FUN_00c24a50_shell : Base00c319e0
@@ -121,9 +122,9 @@ struct FUN_00c24a50_shell : Base00c319e0
     void __thiscall AppendSpawnSettingsStrings(StrArr* strings);
 };
 
-char* __cdecl _FUN_00a7d330(void* value);
-char* __cdecl FUN_00a7d490(char const* name, unsigned short value);
-char* __cdecl FUN_00a7d550(char const* name, float value);
+char* __cdecl NiGetViewerString_4(void* value);
+char* __cdecl NiGetViewerString_5(char const* name, unsigned short value);
+char* __cdecl NiGetViewerString_8(char const* name, float value);
 
 // Appends formatted spawn-setting name/value strings to the StrArr, growing it when full.
 // @f3 0x00ac44a0
@@ -131,10 +132,10 @@ char* __cdecl FUN_00a7d550(char const* name, float value);
 // pdb params: pkStrings
 void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
 {
-    Base00c319e0::FUN_00c319e0(strings);
+    Base00c319e0::NiPSysModifier_GetViewerStrings(strings);
 
     {
-        char* value = _FUN_00a7d330(*reinterpret_cast<void* const*>(&g_01202550));
+        char* value = NiGetViewerString_4(*reinterpret_cast<void* const*>(&g_01202550));
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);
@@ -142,7 +143,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
     }
 
     {
-        char* value = FUN_00a7d490("Num Spawn Generations", m_usSpawnGenerationCount);
+        char* value = NiGetViewerString_5("Num Spawn Generations", m_usSpawnGenerationCount);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);
@@ -150,7 +151,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
     }
 
     {
-        char* value = FUN_00a7d550("Percentage Spawned", m_fSpawnPercentage);
+        char* value = NiGetViewerString_8("Percentage Spawned", m_fSpawnPercentage);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);
@@ -158,7 +159,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
     }
 
     {
-        char* value = FUN_00a7d490("Min Num to Spawn", m_usMinimumParticlesToSpawn);
+        char* value = NiGetViewerString_5("Min Num to Spawn", m_usMinimumParticlesToSpawn);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);
@@ -166,7 +167,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
     }
 
     {
-        char* value = FUN_00a7d490("Max Num to Spawn", m_usMaximumParticlesToSpawn);
+        char* value = NiGetViewerString_5("Max Num to Spawn", m_usMaximumParticlesToSpawn);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);
@@ -174,7 +175,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
     }
 
     {
-        char* value = FUN_00a7d550("Spawn Speed Chaos", m_fSpawnedSpeedChaos);
+        char* value = NiGetViewerString_8("Spawn Speed Chaos", m_fSpawnedSpeedChaos);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);
@@ -182,7 +183,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
     }
 
     {
-        char* value = FUN_00a7d550("Spawn Dir Chaos", m_fSpawnDirectionChaos);
+        char* value = NiGetViewerString_8("Spawn Dir Chaos", m_fSpawnDirectionChaos);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);
@@ -190,7 +191,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
     }
 
     {
-        char* value = FUN_00a7d550("Life Span", m_fYValue);
+        char* value = NiGetViewerString_8("Life Span", m_fYValue);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);
@@ -198,7 +199,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
     }
 
     {
-        char* value = FUN_00a7d550("Life Span Variation", m_fLifeSpanVariation);
+        char* value = NiGetViewerString_8("Life Span Variation", m_fLifeSpanVariation);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);
@@ -207,7 +208,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
 }
 
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern int DAT_010be124;
 
 struct FUN_00c23d10_cls
@@ -229,7 +230,7 @@ struct FUN_00c23d10_cls
     float m_30;
 
     void FUN_00c31720();
-    void FUN_00c31780(FUN_00c23d10_cls* pDst, int a1);
+    void NiPSysModifier_CopyMembers(FUN_00c23d10_cls* pDst, int a1);
     FUN_00c23d10_cls* Clone(int a1);
 };
 
@@ -237,7 +238,7 @@ struct FUN_00c23d10_cls
 // pdb: NiPSysSpawnModifier::CreateClone | NiPSysSpawnModifier.obj | tesv_win, caller_sim, low
 FUN_00c23d10_cls* FUN_00c23d10_cls::Clone(int aiArg)
 {
-    FUN_00c23d10_cls* pkNew = (FUN_00c23d10_cls*)FUN_00aa13e0(0x34);
+    FUN_00c23d10_cls* pkNew = (FUN_00c23d10_cls*)NiMemObject_OperatorNew(0x34);
     if (pkNew != 0)
     {
         pkNew->FUN_00c31720();
@@ -255,7 +256,7 @@ FUN_00c23d10_cls* FUN_00c23d10_cls::Clone(int aiArg)
     {
         pkNew = 0;
     }
-    this->FUN_00c31780(pkNew, aiArg);
+    this->NiPSysModifier_CopyMembers(pkNew, aiArg);
     pkNew->m_18 = this->m_18;
     pkNew->m_1C = this->m_1C;
     pkNew->m_20 = this->m_20;
@@ -520,7 +521,7 @@ class SpawnModifierX
     float m_fYValue;
     float m_fLifeSpanVariation;
 
-    void FUN_00c23db0(float afTime, float fTime, unsigned short usOldIndex, ParticleSystemX* pkSystem);
+    void NiPSysSpawnModifier_SpawnParticles(float afTime, float fTime, unsigned short usOldIndex, ParticleSystemX* pkSystem);
 };
 
 inline float RandomFloat0To1()
@@ -529,8 +530,9 @@ inline float RandomFloat0To1()
 }
 
 // @fnv 0x00c23db0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysSpawnModifier::SpawnParticles | NiPSysSpawnModifier.obj | tesv_win, caller_sim, low
-void SpawnModifierX::FUN_00c23db0(float afTime, float fTime, unsigned short usOldIndex, ParticleSystemX* pkSystem)
+void SpawnModifierX::NiPSysSpawnModifier_SpawnParticles(float afTime, float fTime, unsigned short usOldIndex, ParticleSystemX* pkSystem)
 {
     PSysDataX* pkData = pkSystem->m_spGeometryData;
     if (pkData->m_pkParticleInfo[usOldIndex].m_usFirstValue < m_usSpawnGenerationCount &&
@@ -805,12 +807,13 @@ struct LocalPoint
 
 struct SpawnWorker : NiPSysSpawnModifier
 {
-    void FUN_00c23ee0(float afTime, float fTimeDelta, unsigned short usOldIndex, PSys* pkOldPSystem);
+    void NiPSysSpawnModifier_SpawnParticle(float afTime, float fTimeDelta, unsigned short usOldIndex, PSys* pkOldPSystem);
 };
 
 // @fnv 0x00c23ee0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysSpawnModifier::SpawnParticle | NiPSysSpawnModifier.obj | tesv_win, caller_sim, low
-void SpawnWorker::FUN_00c23ee0(float afTime, float fTimeDelta, unsigned short usOldIndex, PSys* pkOldPSystem)
+void SpawnWorker::NiPSysSpawnModifier_SpawnParticle(float afTime, float fTimeDelta, unsigned short usOldIndex, PSys* pkOldPSystem)
 {
     Pt3 kMotionVelocity;
     (void)kMotionVelocity.x;

@@ -11,13 +11,13 @@ void __cdecl _delete(void* p, int);
 
 struct FUN_00ca3980_class
 {
-    FUN_00ca3980_class* __thiscall FUN_00ca3980(int);
+    FUN_00ca3980_class* __thiscall NiBlendInterpolator_ScalarDeletingDestructor(int);
 };
 
 // Calls FUN_00ca3570, then if bit 0 of a is set frees this with size 0x30, and returns this.
 // @fnv 0x00ca3980
 // pdb: NiBlendInterpolator::`scalar deleting destructor' | NiBlendInterpolator.obj | tesv_win, vtable_prefix, medium
-FUN_00ca3980_class* __thiscall FUN_00ca3980_class::FUN_00ca3980(int aiFlags)
+FUN_00ca3980_class* __thiscall FUN_00ca3980_class::NiBlendInterpolator_ScalarDeletingDestructor(int aiFlags)
 {
     FUN_00ca3570();
     if (aiFlags & 1)
@@ -36,6 +36,7 @@ struct FUN_00ca5310_class
 
 // Returns element 0x24 of the float array at m_p when a and m_p are non-null, otherwise 1.0f.
 // @fnv 0x00ca5310
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkPackedNiTriStripsShape::GetScale | bhkPackedNiTriStripsShape.obj | fnv360_0822_retail, objrun_prop, low
 float __fastcall GetField24Float(struct FUN_00ca5310_class* pClass)
 {
@@ -50,14 +51,14 @@ float __fastcall GetField24Float(struct FUN_00ca5310_class* pClass)
 struct FUN_00ca6590_t
 {
     int __thiscall FUN_00ca6590();
-    FUN_00ca6590_t* __thiscall FUN_00ca6650(int flags);
+    FUN_00ca6590_t* __thiscall bhkEntity_ScalarDeletingDestructor(int flags);
 };
 void __cdecl _delete(void* p, unsigned int size);
 
 // Calls FUN_00ca6590, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00ca6650
 // pdb: bhkEntity::`scalar deleting destructor' | TESObjectREFR.obj | fnv360_0822_retail, vtable_prefix, high
-FUN_00ca6590_t* __thiscall FUN_00ca6590_t::FUN_00ca6650(int flags)
+FUN_00ca6590_t* __thiscall FUN_00ca6590_t::bhkEntity_ScalarDeletingDestructor(int flags)
 {
     FUN_00ca6590();
     if (flags & 1)
@@ -73,6 +74,7 @@ struct FUN_00ca9840_Class
 };
 
 // @fnv 0x00ca9840
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkMalleableConstraintCinfo::SetStrength | bhkMalleableConstraint.obj | fnv360_0721_beta, objrun_open, low
 // pdb params: afStrength
 void FUN_00ca9840_Class::SetFieldValue(float afValue)
@@ -185,12 +187,13 @@ struct MemoryManager
 extern MemoryManager _g_memoryManager;
 struct FUN_00ca4a90_Class
 {
-    FUN_00ca4a90_Class* __thiscall FUN_00ca4a90(int flags);
+    FUN_00ca4a90_Class* __thiscall bhkWorld_ScalarDeletingDestructor(int flags);
 };
 // Calls FUN_00ca4490, then if flags bit 0 is set and this is non-null, deallocates the block preceding this via _g_memoryManager, and returns this.
 // @fnv 0x00ca4a90
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkWorld::`scalar deleting destructor' | bhkWorld.obj | fnv360_0822_retail, objrun_prop, low
-FUN_00ca4a90_Class* __thiscall FUN_00ca4a90_Class::FUN_00ca4a90(int flags)
+FUN_00ca4a90_Class* __thiscall FUN_00ca4a90_Class::bhkWorld_ScalarDeletingDestructor(int flags)
 {
     FUN_00ca4490();
     if ((flags & 1) && this)
@@ -290,12 +293,12 @@ struct FUN_00cbc8b0 : NiTMapBaseStub
     void* m_vtbl;
     void* m_field;
     void* m_p;
-    FUN_00cbc8b0* __thiscall FUN_00cbc8b1(int flags);
+    FUN_00cbc8b0* __thiscall NiTMapBase_ScalarDeletingDestructor(int flags);
 };
 // Sets the vtable, calls RemoveAll, frees m_p, and if flags has bit 0 set deallocates this via g_memoryManager; returns this.
 // @fnv 0x00cbc8b0
 // pdb: NiTMapBase<DFALL<NiTMapItem<TESObjectCELL *,bool> >,TESObjectCELL *,bool>::`scalar deleting destructor' | BGSSceneInfo.obj | fnv360_0822_retail, vtable, medium
-FUN_00cbc8b0* __thiscall FUN_00cbc8b0::FUN_00cbc8b1(int flags)
+FUN_00cbc8b0* __thiscall FUN_00cbc8b0::NiTMapBase_ScalarDeletingDestructor(int flags)
 {
     m_vtbl = &DAT_010c91a8;
     RemoveAll();
@@ -307,41 +310,41 @@ FUN_00cbc8b0* __thiscall FUN_00cbc8b0::FUN_00cbc8b1(int flags)
 }  // namespace fnv_00cbc8b0
 
 void __cdecl RegisterStaticCollisionAgent(void*);
-void __cdecl FUN_00d41f00(void*, int, int);
+void __cdecl hkPredGskAgent3_registerAgent3(void*, int, int);
 void __cdecl RegisterScriptHandlers(void*);
-void __cdecl FUN_00d40910(void*);
-void __cdecl FUN_00d40130(void*);
-void __cdecl FUN_00d3fd00(void*);
-void __cdecl FUN_00d3ef70(void*);
+void __cdecl hkpBoxBoxAgent_registerAgent(void*);
+void __cdecl hkBoxBoxAgent3_registerAgent3(void*);
+void __cdecl hkpSphereSphereAgent_registerAgent(void*);
+void __cdecl hkpSphereCapsuleAgent_registerAgent(void*);
 void __cdecl FUN_00d3dca0(void*);
-void __cdecl FUN_00d3cef0(void*);
+void __cdecl hkpSphereBoxAgent_registerAgent(void*);
 void __cdecl RegisterHandlers(void*);
-void __cdecl FUN_00d3abc0(void*);
-void __cdecl FUN_00d39840(void*);
-void __cdecl FUN_00d389f0(void*);
-void __cdecl FUN_00d377d0(void*);
-void __cdecl FUN_00d2e760(void*);
+void __cdecl hkpCapsuleTriangleAgent_registerAgent(void*);
+void __cdecl hkCapsuleTriangleAgent3_registerAgent3(void*);
+void __cdecl hkpMultiSphereTriangleAgent_registerAgent(void*);
+void __cdecl hkpMultiRayConvexAgent_registerAgent(void*);
+void __cdecl hkpBvTreeStreamAgent_registerMultiRayAgent(void*);
 
 // @f3 0x00943530
 // pdb: hkpAgentRegisterUtil::_registerTerminalAgents | hkpAgentRegisterUtil.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: dis
-void __cdecl FUN_00cbfcb0(void* pObject)
+void __cdecl hkpAgentRegisterUtil__registerTerminalAgents(void* pObject)
 {
     RegisterStaticCollisionAgent(pObject);
-    FUN_00d41f00(pObject, 1, 1);
+    hkPredGskAgent3_registerAgent3(pObject, 1, 1);
     RegisterScriptHandlers(pObject);
-    FUN_00d40910(pObject);
-    FUN_00d40130(pObject);
-    FUN_00d3fd00(pObject);
-    FUN_00d3ef70(pObject);
+    hkpBoxBoxAgent_registerAgent(pObject);
+    hkBoxBoxAgent3_registerAgent3(pObject);
+    hkpSphereSphereAgent_registerAgent(pObject);
+    hkpSphereCapsuleAgent_registerAgent(pObject);
     FUN_00d3dca0(pObject);
-    FUN_00d3cef0(pObject);
+    hkpSphereBoxAgent_registerAgent(pObject);
     RegisterHandlers(pObject);
-    FUN_00d3abc0(pObject);
-    FUN_00d39840(pObject);
-    FUN_00d389f0(pObject);
-    FUN_00d377d0(pObject);
-    FUN_00d2e760(pObject);
+    hkpCapsuleTriangleAgent_registerAgent(pObject);
+    hkCapsuleTriangleAgent3_registerAgent3(pObject);
+    hkpMultiSphereTriangleAgent_registerAgent(pObject);
+    hkpMultiRayConvexAgent_registerAgent(pObject);
+    hkpBvTreeStreamAgent_registerMultiRayAgent(pObject);
 }
 
 
@@ -456,13 +459,13 @@ FUN_00ca47a0_Class* __thiscall FUN_00ca47a0_Class::AssignFrom(FUN_00ca47a0_Class
 struct FUN_00ca5340_class
 {
     int __thiscall FUN_00ca5290();
-    FUN_00ca5340_class* __thiscall FUN_00ca5340(int flags);
+    FUN_00ca5340_class* __thiscall bhkWorldObject_ScalarDeletingDestructor(int flags);
 };
 
 // Calls FUN_00ca5290, and if flags has bit 0 set, frees this with size 0x14; returns this.
 // @fnv 0x00ca5340
 // pdb: bhkWorldObject::`scalar deleting destructor' | TESObjectREFR.obj | fnv360_0822_retail, vtable_prefix, high
-FUN_00ca5340_class* FUN_00ca5340_class::FUN_00ca5340(int flags)
+FUN_00ca5340_class* FUN_00ca5340_class::bhkWorldObject_ScalarDeletingDestructor(int flags)
 {
     FUN_00ca5290();
     if (flags & 1)
@@ -542,23 +545,24 @@ struct NiStream
 };
 struct HC1Base
 {
-    bool FUN_00aa0ad0(NiStream*);
-    bool FUN_00ca54c0(NiStream*);
+    bool bhkShape_RegisterStreamables(NiStream*);
+    bool bhkExtendedMeshShape_RegisterStreamables(NiStream*);
 };
 // @fnv 0x00ca54c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkExtendedMeshShape::RegisterStreamables | bhkExtendedMeshShape.obj | fnv360_0721_retail, objopen_prop, low
 // pdb params: arStream
-bool HC1Base::FUN_00ca54c0(NiStream* stream)
+bool HC1Base::bhkExtendedMeshShape_RegisterStreamables(NiStream* stream)
 {
     NiStream* s = this ? *(NiStream**)((char*)this + 8) : 0;
     (*(NiStream**)((char*)s + 0x84))->v54(stream);
-    return FUN_00aa0ad0(stream);
+    return bhkShape_RegisterStreamables(stream);
 }
 
 // Returns the float at offset 0x80 of the object stored at p+8, or 1.0f if p or that object is null.
 // @fnv 0x00ca6620
 // pdb: bhkNiTriStripsShape::GetScale | bhkNiTriStripsShape.obj | fnv360_0822_retail, objrun_prop, medium
-float __fastcall FUN_00ca6620(void* p, int)
+float __fastcall bhkNiTriStripsShape_GetScale(void* p, int)
 {
     float v;
     if (p && *(void**)((char*)p + 8))
@@ -588,12 +592,12 @@ void __cdecl _delete(void* p, int size);
 struct FUN_00ca9920_class
 {
     void __thiscall FUN_00ca9860();
-    FUN_00ca9920_class* __thiscall FUN_00ca9920(int flags);
+    FUN_00ca9920_class* __thiscall BSFaceGenModelExtraData_ScalarDeletingDestructor(int flags);
 };
 
 // @fnv 0x00ca9920
 // pdb: BSFaceGenModelExtraData::`scalar deleting destructor' | BSFaceGenModel.obj | fnv360_0822_retail, vtable, high
-FUN_00ca9920_class* __thiscall FUN_00ca9920_class::FUN_00ca9920(int flags)
+FUN_00ca9920_class* __thiscall FUN_00ca9920_class::BSFaceGenModelExtraData_ScalarDeletingDestructor(int flags)
 {
     FUN_00ca9860();
     if (flags & 1)
@@ -696,19 +700,19 @@ struct FUN_00cac980_Holder
 };
 struct BaseThunk
 {
-    bool FUN_00a81fe0(NiStream&);
+    bool BSNodeReferences_RegisterStreamables(NiStream&);
     int m_iWordAt00;
     int m_iWordAt04;
     FUN_00cac980_Holder* m_8;
 };
 struct FUN_00cac070_Stub : BaseThunk
 {
-    void FUN_00cac070(NiStream&);
+    void bhkCharacterProxy_RegisterStreamables(NiStream&);
 };
 // @f3 0x0092ab00
 // pdb: bhkCharacterProxy::RegisterStreamables | bhkCharacterProxy.obj | fnv360_0721_beta, objrun, medium
 // pdb params: arStream
-void FUN_00cac070_Stub::FUN_00cac070(NiStream& stream) {
+void FUN_00cac070_Stub::bhkCharacterProxy_RegisterStreamables(NiStream& stream) {
     if (this && m_8) {
         void* resolved=m_8->hkpCharacterProxy_getShapePhantom();
         if (resolved) {
@@ -716,7 +720,7 @@ void FUN_00cac070_Stub::FUN_00cac070(NiStream& stream) {
             if (object) ((void(__thiscall*)(void*, NiStream&))(*(void***)object)[21])(object, stream);
         }
     }
-    FUN_00a81fe0(stream);
+    BSNodeReferences_RegisterStreamables(stream);
 }
 
 
@@ -953,7 +957,7 @@ struct ScaledValueView6fbf40
     virtual void v354();
     virtual void v358();
     virtual bool Slot35C();
-    void FUN_006f6120(int kind, float value);
+    void Actor_RestoreActorValue(int kind, float value);
 };
 }
 
@@ -964,7 +968,7 @@ void FUN_00cac920_Class::FUN_00cac920(void* encodedValue)
     if (self->Slot35C() && DAT_0108d0a0 == 0) {
         float& value = reinterpret_cast<float&>(encodedValue);
         value *= FUN_005a1980();
-        self->FUN_006f6120(0xc, value);
+        self->Actor_RestoreActorValue(0xc, value);
     }
 }
 
@@ -1001,13 +1005,13 @@ struct FUN_00cb9c10_class : FUN_00cc66b0
     int m_8;
     int m_iThirdValue;
     int m_10;
-    FUN_00cb9c10_class* __thiscall FUN_00cb9c10(int flags);
+    FUN_00cb9c10_class* __thiscall bhkHingeConstraint_ScalarDeletingDestructor(int flags);
 };
 
 // Calls the base destructor and, when flags has bit 0 set, frees this with size 0x10; returns this.
 // @fnv 0x00cb9c10
 // pdb: bhkHingeConstraint::`scalar deleting destructor' | MissileProjectile.obj | fnv360_0822_retail, vtable_prefix, high
-FUN_00cb9c10_class* FUN_00cb9c10_class::FUN_00cb9c10(int flags)
+FUN_00cb9c10_class* FUN_00cb9c10_class::bhkHingeConstraint_ScalarDeletingDestructor(int flags)
 {
     this->FUN_00cc66b0::~FUN_00cc66b0();
     if (flags & 1)
@@ -1106,7 +1110,7 @@ bhkConstraint::bhkConstraint() : S_00cb79d0_Base()
 // Allocates and constructs a new bhkConstraint object, returning the pointer.
 // @fnv 0x00cbdae0
 // pdb: bhkHingeConstraint::CreateObject | bhkHingeConstraint.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-bhkConstraint* __cdecl FUN_00cbdae0()
+bhkConstraint* __cdecl bhkHingeConstraint_CreateObject()
 {
     return new bhkConstraint();
 }
@@ -1654,7 +1658,7 @@ struct Link57B
     Ptr57B<RefObj57B> m_spObject;   // +8
 };
 
-struct Part57B { void FUN_00576930(); void FUN_00576050(); };
+struct Part57B { void Clouds_RemoveTextures(); void Clouds_ClearTransTextures(); };
 struct Node57B { void FUN_00580ae0(); };
 
 struct Holder57B
@@ -1673,8 +1677,8 @@ void Holder57B::FUN_0057b4d0()
 {
     if (m_pkPart)
     {
-        m_pkPart->FUN_00576930();
-        m_pkPart->FUN_00576050();
+        m_pkPart->Clouds_RemoveTextures();
+        m_pkPart->Clouds_ClearTransTextures();
     }
     if (m_pkNode30)
         m_pkNode30->FUN_00580ae0();
@@ -1719,6 +1723,7 @@ extern "C" char DAT_010c740c[];
 extern MemoryManager _g_memoryManager;
 
 // @fnv 0x00ca3570
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkPackedNiTriStripsData::~hkPackedNiTriStripsData | hkPackedNiTriStripsShape.obj | fnv360_1110_retail, objrun_open, low
 void __thiscall FUN_00ca3570_class::FUN_00ca3570()
 {
@@ -2040,14 +2045,14 @@ struct S_00ca49a0_Array
     int unk08;
     unsigned int m_uiESize;
     unsigned int m_uiCount;
-    void FUN_00ca49a0(unsigned int idx, const S_00ca49a0_Elem& e);
+    void NiTLargeArray_SetAt_2(unsigned int idx, const S_00ca49a0_Elem& e);
 };
 
 // Stores element e at index idx, growing m_uiESize and adjusting m_uiCount when the slot's empty/non-empty state changes.
 // @fnv 0x00ca49a0
 // pdb: NiTLargeArray<hkNiTriStripsData,NiTMallocInterface<hkNiTriStripsData> >::SetAt | hkNiTriStripsShape.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: uiIndex, element
-void S_00ca49a0_Array::FUN_00ca49a0(unsigned int uiIndex, const S_00ca49a0_Elem& arElem)
+void S_00ca49a0_Array::NiTLargeArray_SetAt_2(unsigned int uiIndex, const S_00ca49a0_Elem& arElem)
 {
     if (uiIndex >= m_uiESize)
     {
@@ -2143,13 +2148,14 @@ class HandleManager
     int m_8C;
     int m_90;
 
-    int __thiscall FUN_00ca4ac0(int handle);
+    int __thiscall hkNiTriStripsShape_getNextKey(int handle);
 };
 
 // @fnv 0x00ca4ac0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkNiTriStripsShape::getNextKey | hkNiTriStripsShape.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: aOldKey
-int HandleManager::FUN_00ca4ac0(int handle)
+int HandleManager::hkNiTriStripsShape_getNextKey(int handle)
 {
     unsigned int cur = (unsigned int)handle;
     for (;;)
@@ -2454,16 +2460,16 @@ struct MatchObject
     int unk00;
     int unk04;
     MatchData* data;
-    bool __thiscall FUN_00c84dc0(MatchObject* rhs);
+    bool __thiscall bhkShape_IsEqual(MatchObject* rhs);
     bool __thiscall Equals(MatchObject* rhs);
 };
-// Calls FUN_00c84dc0(rhs); if it returns true, also compares value84 of this->data and rhs->data and returns that result.
+// Calls bhkShape_IsEqual(rhs); if it returns true, also compares value84 of this->data and rhs->data and returns that result.
 // @fnv 0x00ca54f0
 // pdb: bhkPackedNiTriStripsShape::IsEqual | bhkPackedNiTriStripsShape.obj | fnv360_0822_retail, objrun_prop, low, conflict (bridge: bhkExtendedMeshShape::IsEqual)
 // pdb params: apObject
 bool __thiscall MatchObject::Equals(MatchObject* rhs)
 {
-    bool result = FUN_00c84dc0(rhs);
+    bool result = bhkShape_IsEqual(rhs);
     if (result)
     {
         MatchData* right = rhs ? rhs->data : 0;
@@ -2752,12 +2758,13 @@ struct S_00ca59d0_Self
     int unk04;
     S_00ca59d0_Member* unk08;
     void bhkShape_SaveBinary(S_00ca59d0_Stream* s);
-    void FUN_00ca59d0(S_00ca59d0_Stream* s);
+    void bhkPackedNiTriStripsShape_SaveBinary(S_00ca59d0_Stream* s);
 };
 // @fnv 0x00ca59d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkPackedNiTriStripsShape::SaveBinary | bhkPackedNiTriStripsShape.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: arStream
-void S_00ca59d0_Self::FUN_00ca59d0(S_00ca59d0_Stream* pStream)
+void S_00ca59d0_Self::bhkPackedNiTriStripsShape_SaveBinary(S_00ca59d0_Stream* pStream)
 {
     int out;
     v45(&out);
@@ -2986,7 +2993,7 @@ extern int DAT_012680f8;
 extern int DAT_012686d0;
 extern int DAT_012682e4;
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct OwnerBase
 {
@@ -2998,7 +3005,7 @@ struct OwnerBase
 
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 
@@ -3127,15 +3134,16 @@ struct S_00ca6810_Class
     int unk04;
     S_00ca6810_Inner* unk08;
 
-    void __thiscall FUN_00aa0ad0(int arg);
-    void __thiscall FUN_00ca6810(int arg);
+    void __thiscall bhkShape_RegisterStreamables(int arg);
+    void __thiscall bhkNiTriStripsShape_RegisterStreamables(int arg);
 };
 
-// Calls slot54(arg) on each callable in unk08->unk98 up to unk08->unkA0 entries, then calls FUN_00aa0ad0(arg).
+// Calls slot54(arg) on each callable in unk08->unk98 up to unk08->unkA0 entries, then calls bhkShape_RegisterStreamables(arg).
 // @fnv 0x00ca6810
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkNiTriStripsShape::RegisterStreamables | bhkNiTriStripsShape.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: arStream
-void S_00ca6810_Class::FUN_00ca6810(int aiValue)
+void S_00ca6810_Class::bhkNiTriStripsShape_RegisterStreamables(int aiValue)
 {
     int count;
 
@@ -3163,7 +3171,7 @@ void S_00ca6810_Class::FUN_00ca6810(int aiValue)
             callable->slot54(aiValue);
     }
 
-    this->FUN_00aa0ad0(aiValue);
+    this->bhkShape_RegisterStreamables(aiValue);
 }
 
 struct S_00ca6880_Node
@@ -3216,7 +3224,7 @@ struct S_00ca6880_Class
     int unk00;
     int unk04;
     S_00ca6880_Node* unk08;
-    char __thiscall FUN_00c84dc0(S_00ca6880_Class* arg);
+    char __thiscall bhkShape_IsEqual(S_00ca6880_Class* arg);
     char __thiscall IsEquivalent(S_00ca6880_Class* arg);
 };
 
@@ -3226,13 +3234,13 @@ static inline int Val(S_00ca6880_Class* o)
         return o->unk08->unka0;
     return 0;
 }
-// Calls FUN_00c84dc0 on arg; if it returns true, returns whether Val(this) equals Val(arg).
+// Calls bhkShape_IsEqual on arg; if it returns true, returns whether Val(this) equals Val(arg).
 // @fnv 0x00ca6880
 // pdb: bhkNiTriStripsShape::IsEqual | bhkNiTriStripsShape.obj | fnv360_0822_retail, objrun_sim, low, conflict (bridge: bhkPackedNiTriStripsShape::IsEqual)
 // pdb params: apObject
 char S_00ca6880_Class::IsEquivalent(S_00ca6880_Class* pOther)
 {
-    char r = FUN_00c84dc0(pOther);
+    char r = bhkShape_IsEqual(pOther);
     if (r)
     {
         r = Val(this) == Val(pOther);
@@ -3874,7 +3882,7 @@ struct MotionStorage
     MotionInstance* FUN_00d1e690(const void*, const void*);
     MotionInstance* FUN_00d21930(const void*, const void*);
     MotionInstance* FUN_00d1dfa0(const void*, const void*);
-    MotionInstance* FUN_00ca9240(const void*, const void*);
+    MotionInstance* InitSetting_fCombatGroupFleeingTargetLostRemoveTime(const void*, const void*);
     MotionInstance* InitFixedRigidMotion(const void*, const void*);
 };
 float FUN_00c9e0f0(float, float);
@@ -3883,9 +3891,9 @@ float FUN_00c98210(float, float);
 // @f3 0x0090c9b0
 struct MotionStore2
 {
-    MotionInstance* FUN_0090d8a0(const void*, const void*);
+    MotionInstance* hkpSphereMotion_Constructor(const void*, const void*);
     MotionInstance* FUN_0090d8d0(const void*, const void*);
-    MotionInstance* FUN_0099d980(const void*, const void*);
+    MotionInstance* hkpBoxMotion_Constructor(const void*, const void*);
     MotionInstance* FUN_0099e6d0(const void*, const void*);
     MotionInstance* FUN_0099d2a0(const void*, const void*);
     MotionInstance* FUN_0099e130(const void*, const void*);
@@ -3894,11 +3902,11 @@ struct MotionStore2
 };
 struct MotionByte2
 {
-    void FUN_0090aba0(const float*);
+    void hkUFloat8_OperatorAssign(const float*);
 };
 // pdb: hkpRigidBody::createDynamicRigidMotion | hkpRigidBody.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: motionType, position, rotation, mass, inertiaLocal, centreOfMassLocal, maxLinearVelocity, maxAngularVelocity, motionBufferOut
-void FUN_00ca8240(int type, const void* position, const void* rotation, float mass, const float* inertia,
+void hkpRigidBody_createDynamicRigidMotion(int type, const void* position, const void* rotation, float mass, const float* inertia,
                   const void* center, float linearDamping, float angularDamping, MotionStorage* storage)
 {
     MotionInstance* motion;
@@ -3906,10 +3914,10 @@ void FUN_00ca8240(int type, const void* position, const void* rotation, float ma
     switch (type)
     {
     case 2:
-        motion = storage ? st->FUN_0090d8a0(position, rotation) : 0;
+        motion = storage ? st->hkpSphereMotion_Constructor(position, rotation) : 0;
         break;
     case 4:
-        motion = storage ? st->FUN_0099d980(position, rotation) : 0;
+        motion = storage ? st->hkpBoxMotion_Constructor(position, rotation) : 0;
         break;
     case 8:
         motion = storage ? st->FUN_0099e700(position, rotation) : 0;
@@ -3924,9 +3932,9 @@ void FUN_00ca8240(int type, const void* position, const void* rotation, float ma
         float x = inertia[0], y = inertia[5], z = inertia[10];
         float fMinInertia = FUN_00c9e0f0(x, FUN_00c9e0f0(y, z));
         if ((double)0.8f * FUN_00c98210(x, FUN_00c98210(y, z)) < fMinInertia)
-            motion = storage ? st->FUN_0090d8a0(position, rotation) : 0;
+            motion = storage ? st->hkpSphereMotion_Constructor(position, rotation) : 0;
         else
-            motion = storage ? st->FUN_0099d980(position, rotation) : 0;
+            motion = storage ? st->hkpBoxMotion_Constructor(position, rotation) : 0;
         break;
     }
     case 6:
@@ -3948,8 +3956,8 @@ void FUN_00ca8240(int type, const void* position, const void* rotation, float ma
         motion->SetGridPosition(center);
         motion->SetMass(mass);
     }
-    ((MotionByte2*)&motion->linearDamping)->FUN_0090aba0(&linearDamping);
-    ((MotionByte2*)&motion->angularDamping)->FUN_0090aba0(&angularDamping);
+    ((MotionByte2*)&motion->linearDamping)->hkUFloat8_OperatorAssign(&linearDamping);
+    ((MotionByte2*)&motion->angularDamping)->hkUFloat8_OperatorAssign(&angularDamping);
     } while (0); } while (0);
 }
 
@@ -4025,6 +4033,7 @@ struct S_00ca9940_Obj
 
 // If o and its child are non-null and f is not 1.0, dispatches on the child's vfn_20 result to call FUN_00cc96b0 or FUN_00cbd9e0 with f.
 // @f3 0x0091b810
+// name: medium confidence, the symbol link and a separate reading agree
 struct S_00ca9940_Child2
 {
     virtual void vfn_00();
@@ -4033,12 +4042,12 @@ struct S_00ca9940_Child2
     virtual void vfn_0C();
     virtual unsigned int vfn_10();
 };
-void __cdecl FUN_0094cda0(float f, S_00ca9940_Child* c);
-void __cdecl FUN_00930d80(float f, S_00ca9940_Child* c);
+void __cdecl hkBallAndSocketConstraintCinfo_ApplyScale(float f, S_00ca9940_Child* c);
+void __cdecl hkHingeConstraintCinfo_ApplyScale(float f, S_00ca9940_Child* c);
 
 // pdb: hkMalleableConstraintCinfo::ApplyScale | bhkMalleableConstraint.obj | fnv360_0822_retail, call_gap, low, conflict (bridge: bhkMalleableConstraint::`scalar deleting destructor')
 // pdb params: afScale, apInfo
-void __cdecl FUN_00ca9940(float afValue, S_00ca9940_Obj* pObj)
+void __cdecl hkMalleableConstraintCinfo_ApplyScale(float afValue, S_00ca9940_Obj* pObj)
 {
     S_00ca9940_Child* c;
     if (pObj && (c = pObj->m_pChildObject) != 0 && afValue != 1.0f)
@@ -4046,21 +4055,21 @@ void __cdecl FUN_00ca9940(float afValue, S_00ca9940_Obj* pObj)
         switch (reinterpret_cast<S_00ca9940_Child2*>(c)->vfn_10())
         {
         case 0:
-            FUN_0094cda0(afValue, pObj->m_pChildObject);
+            hkBallAndSocketConstraintCinfo_ApplyScale(afValue, pObj->m_pChildObject);
             break;
         case 1: {
             S_00ca9940_Child* p = pObj->m_pChildObject;
-            FUN_00930d80(afValue, p);
+            hkHingeConstraintCinfo_ApplyScale(afValue, p);
         }
         break;
         case 2: {
             S_00ca9940_Child* q = pObj->m_pChildObject;
-            FUN_00930d80(afValue, q);
+            hkHingeConstraintCinfo_ApplyScale(afValue, q);
         }
         break;
         case 7: {
             S_00ca9940_Child* r = pObj->m_pChildObject;
-            FUN_00930d80(afValue, r);
+            hkHingeConstraintCinfo_ApplyScale(afValue, r);
         }
         break;
         }
@@ -4323,7 +4332,7 @@ template <class T> inline void BCA9D50SaveBinary(BCA9D50Stream& kStream, const T
 
 class BCA9D50Object;
 
-void __cdecl FUN_00cf4bc0(BCA9D50Stream& kStream, BCA9D50Object* pkObject);
+void __cdecl bhkConstraintManager_SaveBinary(BCA9D50Stream& kStream, BCA9D50Object* pkObject);
 
 struct BCA9D50Data
 {
@@ -4349,17 +4358,17 @@ class BCA9D50Wrapper : public BCA9D50Base
     int unk00;
     BCA9D50Data* m_pUserData;
 
-    void FUN_00ca9d50(BCA9D50Stream& kStream);
+    void hkMalleableConstraintCinfo_SaveBinary(BCA9D50Stream& kStream);
 };
 
 // @fnv 0x00ca9d50
 // pdb: hkMalleableConstraintCinfo::SaveBinary | bhkMalleableConstraint.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: arStream
-void BCA9D50Wrapper::FUN_00ca9d50(BCA9D50Stream& kStream)
+void BCA9D50Wrapper::hkMalleableConstraintCinfo_SaveBinary(BCA9D50Stream& kStream)
 {
     BCA9D50Base::SaveBinary(kStream);
     BCA9D50Data* pkData = m_pUserData;
-    FUN_00cf4bc0(kStream, pkData->m_pPointer);
+    bhkConstraintManager_SaveBinary(kStream, pkData->m_pPointer);
     BCA9D50SaveBinary(kStream, pkData->m_fValue);
 }
 
@@ -4631,7 +4640,7 @@ int FUN_00ca9da0_cls::EnsureSpawnedObject()
 
 struct FUN_00ca9b40_Obj
 {
-    void __thiscall FUN_00ca9b40(int value);
+    void __thiscall PackageLocation_InitLoadGame(int value);
 };
 
 struct FUN_00ca9e50_Obj
@@ -4639,17 +4648,17 @@ struct FUN_00ca9e50_Obj
     int unk00;
     FUN_00ca9b40_Obj* unk04;
 
-    void __thiscall FUN_00ca9e50(int value);
+    void __thiscall TESUseItemPackageData_InitLoadGame(int value);
 };
 
 // @fnv 0x00ca9e50
 // pdb: TESUseItemPackageData::InitLoadGame | PackageDataUseItem.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void __thiscall FUN_00ca9e50_Obj::FUN_00ca9e50(int value)
+void __thiscall FUN_00ca9e50_Obj::TESUseItemPackageData_InitLoadGame(int value)
 {
     if (this->unk04 != 0)
     {
-        this->unk04->FUN_00ca9b40(value);
+        this->unk04->PackageLocation_InitLoadGame(value);
     }
 }
 
@@ -4895,7 +4904,7 @@ FUN_00caa140_cls::~FUN_00caa140_cls()
     --DAT_01268318;
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct SpawnedObject20_b9537
 {
@@ -4903,7 +4912,7 @@ struct SpawnedObject20_b9537
     SpawnedObject20_b9537();
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 
@@ -4967,14 +4976,15 @@ struct S_00cac0b0_cls
     int unk00;
     int unk04;
     S_00cac0b0_Obj* unk08;
-    void FUN_00cac0b0(S_00cac0b0_Arg* a);
+    void bhkCharacterProxy_SaveBinary(S_00cac0b0_Arg* a);
     void bhkSerializable_SaveBinary(S_00cac0b0_Arg* a);
 };
 
 // @f3 0x0092ab40
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkCharacterProxy::SaveBinary | bhkCharacterProxy.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void S_00cac0b0_cls::FUN_00cac0b0(S_00cac0b0_Arg* a)
+void S_00cac0b0_cls::bhkCharacterProxy_SaveBinary(S_00cac0b0_Arg* a)
 {
     S_00cac0b0_Inner* node = 0;
     if (this && unk08)
@@ -5024,15 +5034,15 @@ struct FUN_00cac110_Class
     virtual void vf8C();
     virtual void vf90();
     virtual void vf94();
-    virtual void FUN_00cac110();
+    virtual void BSShaderProperty_CopyTo();
 };
 
 // @fnv 0x00cac110
 // pdb: BSShaderProperty::CopyTo | BSShaderProperty.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: pDest
-void __thiscall FUN_00cac110_Class::FUN_00cac110()
+void __thiscall FUN_00cac110_Class::BSShaderProperty_CopyTo()
 {
-    this->FUN_00cac110();
+    this->BSShaderProperty_CopyTo();
 }
 
 namespace fnv_00cac250 {
@@ -5679,7 +5689,7 @@ struct S_00cb9770_Foo
     int unk4c;
     float unk50;
 
-    void __thiscall FUN_00cb9290();
+    void __thiscall bhkForceController_ApplyForce();
     bool GetActive()
     {
         return ((this->unk08 >> 3) & 1) != 0;
@@ -5704,7 +5714,7 @@ void __thiscall S_00cb9770_Foo::UpdateActiveState(float* pfValue)
                 this->unk50 = DAT_010c8ae4;
         }
         float fResult = this->V41(*pfValue);
-        this->FUN_00cb9290();
+        this->bhkForceController_ApplyForce();
         if (fResult == this->unk18)
             this->unk08 &= 0xfff7;
     }
@@ -5906,14 +5916,15 @@ class FUN_00cb9c70_cls
     FUN_00cb9c70_item** m_ppItems;
     unsigned int m_uiCount;
     bool Check(int a1);
-    bool FUN_00cb9c70(int a1);
+    bool bhkRagdollTemplate_RegisterStreamables(int a1);
 };
 
 // Calls Check(a1); if it returns true, calls v21(a1) on each of the m_uiCount items in m_ppItems and returns the Check result.
 // @fnv 0x00cb9c70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkRagdollTemplate::RegisterStreamables | bhkRagdollTemplate.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: arStream
-bool FUN_00cb9c70_cls::FUN_00cb9c70(int aiValue)
+bool FUN_00cb9c70_cls::bhkRagdollTemplate_RegisterStreamables(int aiValue)
 {
     bool result = Check(aiValue);
     if (result)
@@ -5949,20 +5960,20 @@ class FUN_00cb9ee0_cls
 {
   public:
     void AssignRefCountedArray(ArgStandIn* arg);
-    void FUN_00a7b3b0(ArgStandIn* arg);
+    void NiExtraData_LinkObject(ArgStandIn* arg);
 
     char unk00[0x10];
     RefCountedStandIn** m_10;
     unsigned int m_14;
 };
 
-// Calls FUN_00a7b3b0, then for each of m_14 slots swaps in arg->FUN_00a63430(), releasing the old ref and retaining the new one.
+// Calls NiExtraData_LinkObject, then for each of m_14 slots swaps in arg->FUN_00a63430(), releasing the old ref and retaining the new one.
 // @fnv 0x00cb9ee0
 // pdb: bhkRagdollTemplate::LinkObject | bhkRagdollTemplate.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: arStream
 void FUN_00cb9ee0_cls::AssignRefCountedArray(ArgStandIn* arg)
 {
-    FUN_00a7b3b0(arg);
+    NiExtraData_LinkObject(arg);
     for (unsigned int i = 0; i < m_14; i++)
     {
         RefCountedStandIn** slot = &m_10[i];
@@ -6207,14 +6218,15 @@ class BCB9F60LinkData : public BCB9F60ExtraData
     void** m_ppkObjects;
     unsigned int m_uiCount;
 
-    void FUN_00cb9f60(BCB9F60Stream& kStream);
+    void bhkExtraData_SaveBinary(BCB9F60Stream& kStream);
 };
 
 // Saves the base extra data, writes m_uiCount, then saves each link ID from m_ppkObjects.
 // @fnv 0x00cb9f60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkExtraData::SaveBinary | bhkExtraData.obj | fnv360_0822_retail, caller_sim, low, conflict (bridge: bhkRagdollTemplate::SaveBinary)
 // pdb params: arStream
-void BCB9F60LinkData::FUN_00cb9f60(BCB9F60Stream& kStream)
+void BCB9F60LinkData::bhkExtraData_SaveBinary(BCB9F60Stream& kStream)
 {
     BCB9F60ExtraData::SaveBinary(kStream);
     unsigned int ItemUpdateArray = m_uiCount;
@@ -6236,6 +6248,7 @@ class FUN_00cba0d0_cls
 
 // For each of count items, decrements the reference count and calls v1() when it reaches zero.
 // @fnv 0x00cba0d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSSimpleArray<NiPointer<NiNode>,1024>::_DestructItems | TaskQueueInterface.obj | fnv360_0822_retail, call_dedup, low, conflict (bridge: BSSimpleArray<NiPointer<bhkRagdollTemplateData>,1024>::~BSSimpleArray<NiPointer<bhkRagdollTemplateData>,1024>)
 // pdb params: apFirstAddr, aiCount
 void __stdcall ReleaseItems(FUN_00cba0d0_cls** items, unsigned int count)
@@ -6340,7 +6353,7 @@ void* __cdecl FUN_00cba1c0()
 }
 
 namespace fnv_00cbc5e0 {
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int);
 
 struct FUN_00cbc550
 {
@@ -6350,12 +6363,13 @@ struct FUN_00cbc550
     int unk30, unk34, unk38, unk3c;
     static void* __cdecl operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     FUN_00cbc550();
 };
 // Allocates and constructs a new FUN_00cbc550 object, returning its pointer.
 // @fnv 0x00cbc5e0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkLiquidAction::CreateObject | bhkLiquidAction.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 FUN_00cbc550* __cdecl CreateFUN_00cbc550()
 {
@@ -6560,16 +6574,16 @@ struct BufferOwner
 {
     void* unk00;
     unsigned char* buffer;
-    void __thiscall FUN_00c8a280(void*);
+    void __thiscall hkConstraintCinfo_SaveBinary(void*);
     void __thiscall WriteToStream(void*);
 };
-// Calls FUN_00c8a280 on source, then writes two 64-byte blocks from buffer+0x20 and buffer+0x60 to the stream at source+0x250, accumulating transferred bytes.
+// Calls hkConstraintCinfo_SaveBinary on source, then writes two 64-byte blocks from buffer+0x20 and buffer+0x60 to the stream at source+0x250, accumulating transferred bytes.
 // @fnv 0x00cbdf10
 // pdb: hkHingeConstraintCinfo::SaveBinary | bhkHingeConstraint.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: arStream
 void BufferOwner::WriteToStream(void* source)
 {
-    FUN_00c8a280(source);
+    hkConstraintCinfo_SaveBinary(source);
     unsigned char* data = buffer;
     WriteStream* __restrict stream = *(WriteStream**)((unsigned char*)source + 0x250);
     unsigned int length = 64;
@@ -6586,9 +6600,10 @@ struct FUN_00cbe890_cls
 {
     int m_auiShapeKeys[7];
     unsigned char m_1c;
-    unsigned char __thiscall FUN_00cbe890(void* a);
+    unsigned char __thiscall bhkAvoidBox_Add(void* a);
 };
 // @f3 0x0091a280
+// name: medium confidence, the symbol link and a separate reading agree
 struct NativeView1474 {
     int unk00;
     int unk04;
@@ -6617,20 +6632,20 @@ struct NativeView1474 {
     int unk60;
     int unk64;
     unsigned char disabled;
-    unsigned char FUN_008f9b20(void* a);
+    unsigned char bhkWorldObject_Add(void* a);
 };
-void* FUN_00921850(int,int,int,int);
-struct NotifyTarget { void FUN_008d5730(void*,void*); };
+void* hkColor_rgbFromChars(int,int,int,int);
+struct NotifyTarget { void bhkWorld_SetDebugObjectColor(void*,void*); };
 // pdb: bhkAvoidBox::Add | bhkAvoidBox.obj | fnv360_0822_debug, objrun_open, low
 // pdb params: apWorld
-unsigned char FUN_00cbe890_cls::FUN_00cbe890(void* a) {
+unsigned char FUN_00cbe890_cls::bhkAvoidBox_Add(void* a) {
     NativeView1474* self=reinterpret_cast<NativeView1474*>(this);
     unsigned char r = 0;
     if (self->disabled == 0) {
-        unsigned char b = self->FUN_008f9b20(a);
+        unsigned char b = self->bhkWorldObject_Add(a);
         if (b) {
-            void* p = FUN_00921850(0x1e,0x82,0,0x14);
-            ((NotifyTarget*)a)->FUN_008d5730(this,p);
+            void* p = hkColor_rgbFromChars(0x1e,0x82,0,0x14);
+            ((NotifyTarget*)a)->bhkWorld_SetDebugObjectColor(this,p);
         }
         r = b;
     }
@@ -7112,7 +7127,7 @@ struct ShaderData
 };
 struct ShaderProp { int unk00, unk04; ShaderData* pData; };
 struct CastResult { int unk00, unk04, unk08, unk0c; ShaderProp* pShader; };
-CastResult* __cdecl FUN_00424fe0(GeomNode* object);
+CastResult* __cdecl bhkCollisionObject_GetbhkCollisionObject(GeomNode* object);
 }
 // pdb: bhkRagdollPenetrationUtil::FindSystems | bhkRagdollPenetrationUtil.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apObject, arRoots
@@ -7120,7 +7135,7 @@ void GeomCollector::CollectShaderNodes(GeomNode* pObj, GeomArray* pArray)
 {
     if (!pObj)
         return;
-    Native1501::CastResult* pCastResult = Native1501::FUN_00424fe0(pObj);
+    Native1501::CastResult* pCastResult = Native1501::bhkCollisionObject_GetbhkCollisionObject(pObj);
     if (pCastResult && pCastResult->pShader)
     {
         Native1501::ShaderData* pData = pCastResult->pShader->pData;
@@ -7605,7 +7620,7 @@ struct CA5940
     virtual void slot43();
     virtual void slot44();
     virtual ReadData* GetData(char* out);
-    void FUN_00c84d00(ReadStream* stream);
+    void bhkShape_LoadBinary(ReadStream* stream);
     void ReadDataFromStream(ReadStream* stream);
 };
 // Reads a value and a 4-float vector from the stream into the object's ReadData, then calls NiStream_ReadLinkID.
@@ -7616,7 +7631,7 @@ void CA5940::ReadDataFromStream(ReadStream* stream)
 {
     char temporary;
     ReadData* data = GetData(&temporary);
-    FUN_00c84d00(stream);
+    bhkShape_LoadBinary(stream);
     if (data)
     {
         Load(*stream->binary, &data->value08, 1);
@@ -7704,9 +7719,9 @@ struct StrArr
     }
 };
 extern char* DAT_012682e8;
-char* __cdecl FUN_00a7d330(char*);
-char* __cdecl FUN_00a7d510(const char*, unsigned int);
-char* __cdecl FUN_00a7d4d0(const char*, int);
+char* __cdecl NiGetViewerString_2(char*);
+char* __cdecl NiGetViewerString_7(const char*, unsigned int);
+char* __cdecl NiGetViewerString_6(const char*, int);
 struct PartValue
 {
     int value;
@@ -7793,7 +7808,7 @@ namespace q58
     {
         bool b;
     };
-    char* __cdecl FUN_00a7d370(const char* s, Flag58 b);
+    char* __cdecl NiGetViewerString(const char* s, Flag58 b);
     char* __cdecl FUN_00a7d5e0(const char* s, const char* v);
 }
 using namespace q58;
@@ -7803,20 +7818,20 @@ using namespace q58;
     {
         FUN_00cd2fd0(output);
         {
-            char* name = FUN_00a7d330(DAT_012682e8);
+            char* name = NiGetViewerString_2(DAT_012682e8);
             output->AppendReference(name);
         }
         Sub* sub = this ? (Sub*)unk08 : 0;
         unsigned int count = sub->m_84->m_count;
         {
-            char* text = FUN_00a7d510("Subparts", count);
+            char* text = NiGetViewerString_7("Subparts", count);
             output->AppendReference(text);
         }
         if (count > 5)
             count = 5;
         for (unsigned int i = 0; i < count; ++i)
         {
-            output->Append(FUN_00a7d510("Part", i));
+            output->Append(NiGetViewerString_7("Part", i));
             PartValue value;
             value.value = (int)sub->m_84->m_entries[i].f0;
             value.AppendToViewerStrings(output);
@@ -7824,10 +7839,10 @@ using namespace q58;
             output->Append(FUN_00a7d5e0("MATERIAL", matName));
             Flag58 platform;
             platform.b = (sub->m_84->m_entries[i].f8 >> 5) & 1;
-            output->Append(FUN_00a7d370("PLATFORM", platform));
+            output->Append(NiGetViewerString("PLATFORM", platform));
             Flag58 stairs;
             stairs.b = (sub->m_84->m_entries[i].f8 >> 6) & 1;
-            output->Append(FUN_00a7d370("STAIRS", stairs));
+            output->Append(NiGetViewerString("STAIRS", stairs));
         }
     }
 
@@ -7967,7 +7982,7 @@ struct CAC300Owner
     virtual void v46();
     virtual void Apply(int arg);
 
-    void FUN_00cac300(int arg);
+    void InitSetting_fDamagePowerAttackBackBonus(int arg);
 };
 
 // Prelude helper whose body the unit prelude omits.
@@ -8039,7 +8054,7 @@ class NiPoint3
 {
   public:
     float x, y, z;
-    char* FUN_00a59af0(const char* label);
+    char* NiPoint3_GetViewerString(const char* label);
 };
 struct StrArr
 {
@@ -8098,7 +8113,7 @@ class BCBEA40StringArray
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 };
-char* __cdecl FUN_00a7d330(const char* pcString);
+char* __cdecl NiGetViewerString_2(const char* pcString);
 
 namespace fnv_00cbf540 {
 struct hkMemoryAllocatorStub
@@ -8479,14 +8494,15 @@ struct FUN_00ca3dc0_cls
     int unk1C;
     void* m_20;
     void* m_24;
-    void __thiscall FUN_00ca3dc0(S_00ca59d0_Stream* s);
+    void __thiscall hkPackedNiTriStripsData_SaveBinary(S_00ca59d0_Stream* s);
 };
 
 // Serializes m_08, m_0c, a flag for m_20, m_10 and their buffers to the stream via S_00ca59d0_Save and Write.
 // @fnv 0x00ca3dc0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkPackedNiTriStripsData::SaveBinary | hkPackedNiTriStripsShape.obj | fnv360_1110_retail, objrun_open, low
 // pdb params: arStream
-void __thiscall FUN_00ca3dc0_cls::FUN_00ca3dc0(S_00ca59d0_Stream* pStream)
+void __thiscall FUN_00ca3dc0_cls::hkPackedNiTriStripsData_SaveBinary(S_00ca59d0_Stream* pStream)
 {
     S_00ca59d0_Save(*pStream->unk250, &m_08, 1);
     pStream->unk250->Write(m_14, m_08 * 8, &DAT_011b1734, 4);
@@ -8514,20 +8530,20 @@ struct SArr046
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int size);
-    void FUN_0096ae90(unsigned int index, char*& value);
+    void NiTArray_SetSize_3(unsigned int size);
+    void NiTArray_SetAt(unsigned int index, char*& value);
     void AppendReference(char* value)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            FUN_0096ad30(index + m_usGrowBy);
-        FUN_0096ae90(index, value);
+            NiTArray_SetSize_3(index + m_usGrowBy);
+        NiTArray_SetAt(index, value);
     }
     __forceinline void Append(char* value)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            FUN_0096ad30(index + m_usGrowBy);
+            NiTArray_SetSize_3(index + m_usGrowBy);
         if (index >= m_usSize)
         {
             m_usSize = (unsigned short)(index + 1);
@@ -8574,9 +8590,9 @@ struct SubObj046
 };
 
 extern int DAT_012682dc;
-char* __cdecl FUN_00a7d330(char* a);
-char* __cdecl FUN_00a7d510(const char* s, unsigned int n);
-char* __cdecl FUN_00a7d4d0(const char* s, int n);
+char* __cdecl NiGetViewerString_2(char* a);
+char* __cdecl NiGetViewerString_7(const char* s, unsigned int n);
+char* __cdecl NiGetViewerString_6(const char* s, int n);
 
 struct ThisCls046
 {
@@ -8597,22 +8613,22 @@ struct StringArrayF3
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void FUN_00555790(unsigned int size);
-    void FUN_005b3880(unsigned int index, char*& value);
+    void NiTArray_SetSize_4(unsigned int size);
+    void NiTArray_SetAt_5(unsigned int index, char*& value);
 
     void AppendReference(char* value)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            FUN_00555790(index + m_usGrowBy);
-        FUN_005b3880(index, value);
+            NiTArray_SetSize_4(index + m_usGrowBy);
+        NiTArray_SetAt_5(index, value);
     }
 
     __forceinline void Append(char* value)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            FUN_00555790(index + m_usGrowBy);
+            NiTArray_SetSize_4(index + m_usGrowBy);
         if (index >= m_usSize)
         {
             m_usSize = (unsigned short)(index + 1);
@@ -8649,12 +8665,12 @@ struct MarkListF3
     int unk14;
     unsigned short count;
 
-    void FUN_00845ca0(StringArrayF3* strings);
+    void NiExtraData_GetViewerStrings(StringArrayF3* strings);
 };
 
 extern char* DAT_0116da64;
-char* __cdecl FUN_00847b50(const char* name);
-char* __cdecl FUN_00847d80(const char* format, unsigned int value);
+char* __cdecl NiGetViewerString_3(const char* name);
+char* __cdecl NiGetViewerString_9(const char* format, unsigned int value);
 char* __cdecl FUN_00847dd0(const char* format, float value);
 
 // pdb: BSFurnitureMarker::GetViewerStrings | BSFurnitureMarker.obj | fnv360_0822_retail, vtable, medium
@@ -8663,16 +8679,16 @@ void ThisCls046::AppendSubpartNames(SArr046* arrRaw)
 {
     MarkListF3* self = reinterpret_cast<MarkListF3*>(this);
     StringArrayF3* strings = reinterpret_cast<StringArrayF3*>(arrRaw);
-    self->FUN_00845ca0(strings);
-    strings->AppendReference(FUN_00847b50(DAT_0116da64));
+    self->NiExtraData_GetViewerStrings(strings);
+    strings->AppendReference(NiGetViewerString_3(DAT_0116da64));
     unsigned int count = self->count;
-    strings->AppendReference(FUN_00847d80("iMarks", count));
+    strings->AppendReference(NiGetViewerString_9("iMarks", count));
     for (unsigned int i = 0; i < count; ++i)
     {
-        strings->Append(FUN_00847d80("Mark", i));
+        strings->Append(NiGetViewerString_9("Mark", i));
         MarkF3& mark = self->marks[i];
         unsigned int markNumber = mark.number;
-        strings->Append(FUN_00847d80(" Number", markNumber));
+        strings->Append(NiGetViewerString_9(" Number", markNumber));
         strings->Append(mark.FUN_00823dc0(" Pos"));
         strings->Append(FUN_00847dd0(" Heading", (float)(mark.heading / 1000.0)));
     }
@@ -8756,16 +8772,16 @@ class LinkWrapper : public LinkBase
 
 // @f3 0x008f9a10
 namespace task1464 {
-struct Stream { LinkedObject* FUN_0082a280(); };
-struct Base { void FUN_008f7ec0(LinkStream&); };
+struct Stream { LinkedObject* NiStream_GetObjectFromLinkID(); };
+struct Base { void bhkSerializable_LinkObject(LinkStream&); };
 struct Data { int unk00; int value; };
 }
 void LinkWrapper::CopyHavokValueFromStream(LinkStream& stream) {
- LinkedObject* object=((task1464::Stream*)&stream)->FUN_0082a280();
+ LinkedObject* object=((task1464::Stream*)&stream)->NiStream_GetObjectFromLinkID();
  char flag;
  task1464::Data* data=(task1464::Data*)GetHavokData(flag);
  if(data && object) data->value=object->m_iValue;
- ((task1464::Base*)this)->FUN_008f7ec0(stream);
+ ((task1464::Base*)this)->bhkSerializable_LinkObject(stream);
 }
 
 
@@ -9130,19 +9146,20 @@ class bhkRagdollTemplateData : public RagdollBase
     int m_38;
     int m_3c;
 
-    void FUN_00cba340(StandInStream& kStream);
+    void bhkRagdollTemplateData_LoadBinary(StandInStream& kStream);
 };
 
 // Loads the ragdoll template data: name link, five ints, a count, type array, then allocates and loads a Cinfo per type.
 // @f3 0x0092d670
+// name: medium confidence, the symbol link and a separate reading agree
 #include <new>
 struct StreamFix_f3
 {
-    void FUN_0082bee0(void* pLinkID);
+    void NiStream_LoadFixedString_2(void* pLinkID);
 };
 struct PoolFix_f3
 {
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 namespace q63 {
 struct QCinfoBase
@@ -9169,7 +9186,7 @@ struct Cinfo_7 : public QCinfoBase { __forceinline Cinfo_7() {} virtual void Loa
 }
 template <class T> static __forceinline T* NewCinfo_f3()
 {
-    void* mem = ((PoolFix_f3*)&DAT_01090a78)->FUN_0086b930(sizeof(T));
+    void* mem = ((PoolFix_f3*)&DAT_01090a78)->MemoryManager_Allocate(sizeof(T));
     return mem ? ::new (mem) T() : 0;
 }
 
@@ -9207,10 +9224,10 @@ static __forceinline void ReadCinfoArray1919(bhkRagdollTemplateData* self, const
 
 // pdb: bhkRagdollTemplateData::LoadBinary | bhkRagdollTemplate.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void bhkRagdollTemplateData::FUN_00cba340(StandInStream& kStream)
+void bhkRagdollTemplateData::bhkRagdollTemplateData_LoadBinary(StandInStream& kStream)
 {
     RagdollBase::ReadGroup(kStream);
-    ((StreamFix_f3*)&kStream)->FUN_0082bee0(&m_kName);
+    ((StreamFix_f3*)&kStream)->NiStream_LoadFixedString_2(&m_kName);
 
     StreamRead(kStream, m_2c);
     StreamRead(kStream, m_30);
@@ -9451,11 +9468,11 @@ inline LeafObject918* FindRoot918(LeafOwner918* owner)
     }
     return 0;
 }
-LeafObject918* __cdecl FUN_00424d50(const WalkRTTI*, LeafObject918*);
-void __cdecl FUN_00901f10(void*, int);
+LeafObject918* __cdecl BSFaceGenMorphData_DynamicCast(const WalkRTTI*, LeafObject918*);
+void __cdecl hkArrayUtil__reserveMore(void*, int);
 struct LeafHeap918
 {
-    void FUN_008f6d90(void* memory, int size, int tag);
+    void hkThreadMemory_deallocateChunk(void* memory, int size, int tag);
 };
 struct LeafArray918
 {
@@ -9471,13 +9488,13 @@ struct LeafArray918
         {
             int allocated = capacity & 0x3fffffff;
             LeafHeap918* heap = (LeafHeap918*)TlsGetValue(DAT_010f3170);
-            heap->FUN_008f6d90(data, allocated * 4, 0x17);
+            heap->hkThreadMemory_deallocateChunk(data, allocated * 4, 0x17);
         }
     }
     void Add(void* const& value)
     {
         if (size == (capacity & 0x3fffffff))
-            FUN_00901f10(this, 4);
+            hkArrayUtil__reserveMore(this, 4);
         data[size] = value;
         ++size;
     }
@@ -9513,7 +9530,7 @@ void __stdcall bhkRagdollPenetrationUtil_AddToArrays(WalkLeaf* leafIn, WalkArray
     if (!leaf)
         return;
     __int64 rootValue = (int)FindRoot918(leaf->object);
-    LeafObject918* cast = FUN_00424d50(&DAT_010f31e4, (LeafObject918*)rootValue);
+    LeafObject918* cast = BSFaceGenMorphData_DynamicCast(&DAT_010f31e4, (LeafObject918*)rootValue);
     LeafLink918* link = &leaf->links;
     bool found = false;
     LeafArray918 bodyArray;
@@ -9582,12 +9599,12 @@ class Node_ca57
     }
 };
 
-int __cdecl FUN_00c84ec0(int param_1);
+int __cdecl NiBlendInterpolator_CopyMembers(int param_1);
 // @fnv 0x00ca6610
 // pdb: NiBlendTransformInterpolator::CreateCloneInPlace | NiBlendTransformInterpolator.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_seq) + skyrim(call_seq), high
 int __cdecl NiBlendTransformInterpolator_CreateCloneInPlace(int param_1)
 {
-    return FUN_00c84ec0(param_1);
+    return NiBlendInterpolator_CopyMembers(param_1);
 }
 
 struct FNVHeapAllocator : FNVTaskAllocator
@@ -9672,8 +9689,9 @@ struct SomeClass
 };
 
 // @fnv 0x00cac900
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BGSExplosion::GetData | BGSExplosion.obj | fnv360_0822_retail, call_gap, low
-int* __fastcall FUN_00cac900(SomeClass* pThis)
+int* __fastcall BGSExplosion_GetData(SomeClass* pThis)
 {
     return (int*)((char*)pThis + 0x74);
 }
@@ -9760,7 +9778,7 @@ int __cdecl FUN_00ec6cc4(char*, const char*, char*);
 // @fnv 0x00cb0f80
 // pdb: hkString::sprintf | hkString.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: buf, fmt
-void __cdecl FUN_00cb0f80(char* a, const char* b, char* c)
+void __cdecl hkString_sprintf(char* a, const char* b, char* c)
 {
     FUN_00ec6cc4(a, b, (char*)&c);
 }
@@ -9815,30 +9833,30 @@ int hkString_strCasecmp(const char* pStringA, const char* pStringB)
 }
 }  // namespace fnv_00cb0fe0
 
-void __cdecl FUN_00c87f60(void);
+void __cdecl NiTransformInterpolator_IsEqual(void);
 // @fnv 0x00cb75f0
 // pdb: BSRotAccumTransfInterpolator::IsEqual | BSRotAccumTransfInterpolator.obj | fnv360_0822_retail, caller_sim + bridge(vtable|objrun) + skyrim(caller_sim), high
 void __cdecl BSRotAccumTransfInterpolator_IsEqual(void)
 {
-    FUN_00c87f60();
+    NiTransformInterpolator_IsEqual();
 }
 
-void __cdecl FUN_00c87f80();
+void __cdecl NiObject_GetViewerStrings();
 // @fnv 0x00cb7600
 // pdb: BSMultiBound::GetViewerStrings | BSMultiBound.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apStrings
-void __cdecl FUN_00cb7600()
+void __cdecl BSMultiBound_GetViewerStrings()
 {
-    FUN_00c87f80();
+    NiObject_GetViewerStrings();
 }
 
-bool __cdecl FUN_00c87fb0(int param_1, int param_2);
+bool __cdecl NiFloatInterpController_LoadBinary(int param_1, int param_2);
 // @fnv 0x00cb7630
 // pdb: BSMaterialEmittanceMultController::LoadBinary | BSMaterialEmittanceMultController.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-bool __cdecl FUN_00cb7630(int param_1, int param_2)
+bool __cdecl BSMaterialEmittanceMultController_LoadBinary(int param_1, int param_2)
 {
-    return FUN_00c87fb0(param_1, param_2);
+    return NiFloatInterpController_LoadBinary(param_1, param_2);
 }
 
 extern int DAT_012683e8;
@@ -9871,36 +9889,36 @@ CpuOpaque* __cdecl FUN_00cb8460()
     return &DAT_012683ec;
 }
 
-void __cdecl FUN_00c86800();
+void __cdecl NiPSysModifierCtlr_LinkObject();
 // @fnv 0x00cb8470
 // pdb: NiFloatsExtraDataPoint3Controller::LinkObject | NiFloatsExtraDataPoint3Controller.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-void __cdecl FUN_00cb8470()
+void __cdecl NiFloatsExtraDataPoint3Controller_LinkObject()
 {
-    FUN_00c86800();
+    NiPSysModifierCtlr_LinkObject();
 }
 
-extern "C" void __cdecl FUN_00aa1460(void* self, int size);
+extern "C" void __cdecl NiMemObject_OperatorDelete(void* self, int size);
 
 struct FUN_00cb8480_class
 {
     void FUN_00cb83f0();
-    FUN_00cb8480_class* FUN_00cb8480(char flag);
+    FUN_00cb8480_class* BSFaceGenModel_ScalarDeletingDestructor(char flag);
 };
 
 // @fnv 0x00cb8480
 // pdb: BSFaceGenModel::`scalar deleting destructor' | BSFaceGenModel.obj | fnv360_0822_retail, vtable, high
-FUN_00cb8480_class* FUN_00cb8480_class::FUN_00cb8480(char flag)
+FUN_00cb8480_class* FUN_00cb8480_class::BSFaceGenModel_ScalarDeletingDestructor(char flag)
 {
     FUN_00cb83f0();
     if (flag & 1)
     {
-        FUN_00aa1460(this, 0x10);
+        NiMemObject_OperatorDelete(this, 0x10);
     }
     return this;
 }
 
-struct FUN_00d2acf0
+struct InitHkClass_hkLinkedCollidable_2
 {
     void* vtable;
     unsigned short memorySizeAndFlags;
@@ -9912,13 +9930,13 @@ struct FUN_00d2acf0
     unsigned int unk48, unk4C, unk50, unk54;
     unsigned int unk58, unk5C;
 
-    FUN_00d2acf0(void* source, void* start, void* end, float nearValue, float farValue, int flags);
+    InitHkClass_hkLinkedCollidable_2(void* source, void* start, void* end, float nearValue, float farValue, int flags);
     void FUN_00c905b0();
 
     static void* operator new(unsigned int bytes)
     {
         FNVTaskMemoryRouter* router = FUN_00c85750();
-        FUN_00d2acf0* object = (FUN_00d2acf0*)((CAC300Allocator*)router->allocator)->Alloc(bytes);
+        InitHkClass_hkLinkedCollidable_2* object = (InitHkClass_hkLinkedCollidable_2*)((CAC300Allocator*)router->allocator)->Alloc(bytes);
         object->memorySizeAndFlags = (unsigned short)bytes;
         return object;
     }
@@ -9930,7 +9948,7 @@ struct FUN_00cb88d0_owner : CAC300Owner
     void __thiscall CreateShapeAndApply(void* parameters);
 };
 
-// Allocates a FUN_00d2acf0 from the parameters block, sets it as the object, calls FUN_00c905b0, then applies the parameters.
+// Allocates a InitHkClass_hkLinkedCollidable_2 from the parameters block, sets it as the object, calls FUN_00c905b0, then applies the parameters.
 // @f3 0x0092c440
 namespace F3HingeAttach {
 struct Heap { void* FUN_008f6d30(unsigned, int); };
@@ -10007,7 +10025,7 @@ void FUN_00cb88d0_owner::CreateShapeAndApply(void* parameters)
 }
 
 
-char* __cdecl FUN_00a7d330(GlobalObjectO2_00a7b610* p);
+char* __cdecl NiGetViewerString_2(GlobalObjectO2_00a7b610* p);
 
 struct CpuOpaque;
 extern CpuOpaque DAT_012683f4;
@@ -10023,7 +10041,7 @@ void __cdecl FUN_00a7b3d0();
 // @fnv 0x00cb9920
 // pdb: CombatProcedureUseCombatItem::InitLoadGame | CombatProcedureUseCombatItem.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void __cdecl FUN_00cb9920()
+void __cdecl CombatProcedureUseCombatItem_InitLoadGame()
 {
     FUN_00a7b3d0();
 }
@@ -10033,13 +10051,13 @@ class CBADDynamicArray : public CA0E60Array
   public:
     void FUN_00cb9d50(void** elements, unsigned int count);
     void ReleaseItems(void** elements, unsigned int count);
-    void FUN_00cbadf0(unsigned int requestedSize, bool compact);
+    void BSSimpleArray_SetSize(unsigned int requestedSize, bool compact);
 };
 
 // @fnv 0x00cbadf0
 // pdb: BSSimpleArray<NiPointer<ObstacleUndoData>,1024>::SetSize | NavMesh_LoadSave.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiNewSize, abFreeMemory
-void CBADDynamicArray::FUN_00cbadf0(unsigned int requestedSize, bool compact)
+void CBADDynamicArray::BSSimpleArray_SetSize(unsigned int requestedSize, bool compact)
 {
     if (requestedSize == 0)
     {
@@ -10104,19 +10122,19 @@ struct FUN_00cbaf90_Obj
 {
     void FUN_00cbaf90();
 };
-void __cdecl FUN_00aa1460(void* p, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* p, unsigned int size);
 struct FUN_00cbb130_Class : FUN_00cbaf90_Obj
 {
-    unsigned int __thiscall FUN_00cbb130(unsigned char flag);
+    unsigned int __thiscall ReferenceObstacleArray_ScalarDeletingDestructor(unsigned char flag);
 };
 // @fnv 0x00cbb130
 // pdb: ReferenceObstacleArray::`scalar deleting destructor' | NavMeshObstacleManager.obj | fnv360_0822_retail, vtable, medium
-unsigned int __thiscall FUN_00cbb130_Class::FUN_00cbb130(unsigned char flag)
+unsigned int __thiscall FUN_00cbb130_Class::ReferenceObstacleArray_ScalarDeletingDestructor(unsigned char flag)
 {
     FUN_00cbaf90();
     if ((flag & 1) != 0)
     {
-        FUN_00aa1460(this, 0x1c);
+        NiMemObject_OperatorDelete(this, 0x1c);
     }
     return reinterpret_cast<unsigned int>(this);
 }
@@ -10126,7 +10144,7 @@ void __cdecl ClearLists();
 // @fnv 0x00cbf530
 // pdb: BSBlendTreadTransfInterpolator::RegisterStreamables | BSBlendTreadTransfInterpolator.obj | fnv360_0822_retail, objrun_prop, high
 // pdb params: arStream
-void __cdecl FUN_00cbf530()
+void __cdecl BSBlendTreadTransfInterpolator_RegisterStreamables()
 {
     ClearLists();
 }
@@ -10486,7 +10504,7 @@ extern int DAT_010c81ac;
 extern int DAT_01268188;
 extern int DAT_0126830c;
 extern __declspec(thread) int tls_memContext;
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 void __cdecl _delete(void* p, int size);
 
 struct ScopedMemContext_ca9e60
@@ -10519,7 +10537,7 @@ void __cdecl DispatchToTarget();
 // @fnv 0x00caa1b0
 // pdb: BSMaterialEmittanceMultController::IsEqual | BSMaterialEmittanceMultController.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: pkObject
-void __cdecl FUN_00caa1b0()
+void __cdecl BSMaterialEmittanceMultController_IsEqual()
 {
     DispatchToTarget();
 }
@@ -10723,7 +10741,7 @@ class NiPoint3
 {
   public:
     float x, y, z;
-    char* FUN_00a59af0(const char* pcString);
+    char* NiPoint3_GetViewerString(const char* pcString);
 };
 
 static const char kCac6b0Pos[] = "Pos";
@@ -10749,17 +10767,17 @@ FUN_00caff80::~FUN_00caff80()
     --DAT_0126834c;
 }
 
-// FUN_00cb0aa0: allocator-backed string dup. Takes the source string in the
+// InitSetting_fGunWobbleMultScope: allocator-backed string dup. Takes the source string in the
 // caller's edi (private convention derived for this static helper):
 // length via hkString_strLen (+1 for the NUL), block allocated through the task
-// memory router's allocator, contents filled by FUN_00cb1090.
+// memory router's allocator, contents filled by hkString_strCpy.
 
 struct FNVTaskMemoryRouter;
 
 extern "C" int __cdecl hkString_strLen(int);
 extern "C" FNVTaskMemoryRouter* __cdecl FUN_00c85750();
 extern "C" void* __cdecl AllocateWithHeader(void* allocator, unsigned int count);
-extern "C" void __cdecl FUN_00cb1090(void* block, int value);
+extern "C" void __cdecl hkString_strCpy(void* block, int value);
 
 struct CbobRouter
 {
@@ -10770,14 +10788,14 @@ struct CbobRouter
     void* allocator;
 };
 
-// Allocates a block of hkString_strLen(s) + 1 units from the router's allocator, fills it from s via FUN_00cb1090, and returns it.
+// Allocates a block of hkString_strLen(s) + 1 units from the router's allocator, fills it from s via hkString_strCpy, and returns it.
 // @fnv 0x00cb0aa0
-static void* FUN_00cb0aa0(char* s)
+static void* InitSetting_fGunWobbleMultScope(char* s)
 {
     unsigned int count = (unsigned int)(hkString_strLen((int)s) + 1);
     CbobRouter* router = (CbobRouter*)FUN_00c85750();
     void* block = AllocateWithHeader(router->allocator, count);
-    FUN_00cb1090(block, (int)s);
+    hkString_strCpy(block, (int)s);
     return block;
 }
 
@@ -10791,8 +10809,9 @@ __declspec(noinline) char ToLowerAscii(char c)
 
 // Converts every character in pcString to its lowercase ASCII equivalent in place and returns pcString.
 // @fnv 0x00cb1200
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkString::strLwr | hkString.obj | tesv_win, caller_sim, low
-char* FUN_00cb1200(char* pcString)
+char* hkString_strLwr(char* pcString)
 {
     if (*pcString)
     {
@@ -10833,13 +10852,13 @@ char* __cdecl MakeUpperAscii(char* apString)
 }
 }  // namespace fnv_00cb1230
 
-void __cdecl FUN_00c65820(void);
+void __cdecl NiObject_IsEqual(void);
 // @fnv 0x00cb7620
 // pdb: BSMultiBoundRoom::IsEqual | BSMultiBoundRoom.obj | fnv360_0822_retail, vtable, high
 // pdb params: pkObject
-void __cdecl FUN_00cb7620(void)
+void __cdecl BSMultiBoundRoom_IsEqual(void)
 {
-    FUN_00c65820();
+    NiObject_IsEqual();
 }
 
 extern int DAT_0102009c;
@@ -10853,7 +10872,7 @@ struct S00cb84f0_Obj : FUN_00c87c30
     int unk0c;
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     S00cb84f0_Obj()
     {
@@ -10882,16 +10901,16 @@ void* __cdecl FUN_00cb84f0()
 void __cdecl FUN_00a6d290(void);
 struct FUN_00aa4060_Class
 {
-    void __thiscall FUN_00aa4060(void* p);
+    void __thiscall MemoryManager_Deallocate(void* p);
 };
 struct FUN_00cb9260_Class
 {
-    int __thiscall FUN_00cb9260(unsigned char flags);
+    int __thiscall bhkAvoidBox_ScalarDeletingDestructor(unsigned char flags);
 };
-// Calls FUN_00a6d290, then if flags bit 0 is set and this is non-null passes the block before this to FUN_00aa4060; returns this.
+// Calls FUN_00a6d290, then if flags bit 0 is set and this is non-null passes the block before this to MemoryManager_Deallocate; returns this.
 // @fnv 0x00cb9260
-// Proposed name (inferred, medium confidence): bhkAvoidBox::ScalarDeletingDestructor
-int __thiscall FUN_00cb9260_Class::FUN_00cb9260(unsigned char flags)
+// name: inferred, medium confidence: bhkAvoidBox::ScalarDeletingDestructor
+int __thiscall FUN_00cb9260_Class::bhkAvoidBox_ScalarDeletingDestructor(unsigned char flags)
 {
     unsigned char* object = reinterpret_cast<unsigned char*>(this);
     int result = reinterpret_cast<int>(this);
@@ -10902,19 +10921,19 @@ int __thiscall FUN_00cb9260_Class::FUN_00cb9260(unsigned char flags)
     {
         unsigned int size = *(object - 1);
         void* p = object - size;
-        reinterpret_cast<FUN_00aa4060_Class*>(&DAT_011f6238)->FUN_00aa4060(p);
+        reinterpret_cast<FUN_00aa4060_Class*>(&DAT_011f6238)->MemoryManager_Deallocate(p);
     }
 
     return result;
 }
 
-extern "C" void __cdecl FUN_00a7b330();
+extern "C" void __cdecl BSMultiBoundOBB_LinkObject();
 // @fnv 0x00cb9910
 // pdb: NiBoolTimelineInterpolator::LinkObject | NiBoolTimelineInterpolator.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-void __cdecl FUN_00cb9910()
+void __cdecl NiBoolTimelineInterpolator_LinkObject()
 {
-    FUN_00a7b330();
+    BSMultiBoundOBB_LinkObject();
 }
 
 struct FUN_00cbadb0_Dispatch
@@ -11029,7 +11048,7 @@ FUN_00cbaf90::~FUN_00cbaf90()
 
 struct CBB050Array
 {
-    void FUN_00cbadf0(unsigned int count, bool enabled);
+    void BSSimpleArray_SetSize(unsigned int count, bool enabled);
 };
 struct CBB050Object
 {
@@ -11037,24 +11056,25 @@ struct CBB050Object
     int unk04;
     int unk08;
     CBB050Array array;
-    void FUN_00a7b4a0(ReadStream* stream);
-    void FUN_00cbb050(ReadStream* stream);
+    void NiExtraData_LoadBinary(ReadStream* stream);
+    void bhkRagdollTemplate_LoadBinary(ReadStream* stream);
 };
-// Calls FUN_00a7b4a0, loads a count from the stream, passes it to the array's FUN_00cbadf0, then calls stream->NiStream_ReadLinkID count times.
+// Calls NiExtraData_LoadBinary, loads a count from the stream, passes it to the array's BSSimpleArray_SetSize, then calls stream->NiStream_ReadLinkID count times.
 // @fnv 0x00cbb050
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkRagdollTemplate::LoadBinary | bhkRagdollTemplate.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void CBB050Object::FUN_00cbb050(ReadStream* stream)
+void CBB050Object::bhkRagdollTemplate_LoadBinary(ReadStream* stream)
 {
-    FUN_00a7b4a0(stream);
+    NiExtraData_LoadBinary(stream);
     unsigned int count = 0;
     Load(*stream->binary, &count, 1);
-    array.FUN_00cbadf0(count, true);
+    array.BSSimpleArray_SetSize(count, true);
     for (unsigned int i = 0; i < count; ++i)
         stream->NiStream_ReadLinkID();
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern int DAT_011f49e0;
 
 struct FUN_00cbaf20_class
@@ -11069,7 +11089,7 @@ struct FUN_00cbaf20_class
 
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     FUN_00cbaf20_class();
     void AssignFixedString(const NiFixedString& name);
@@ -11103,7 +11123,7 @@ struct Layout_5450_e950 {
     unsigned char first;
     unsigned char second;
     unsigned char third;
-    void FUN_0054b150(int v);
+    void TESActorBase_SaveGame(int v);
     void FUN_00454330(void* value, unsigned int size);
 };
 
@@ -11112,7 +11132,7 @@ struct Layout_5450_e950 {
 void FUN_00cbf6b0_class::EnsureObjectsCreated(int flags)
 {
     Layout_5450_e950* self = (Layout_5450_e950*)this;
-    self->FUN_0054b150(flags);
+    self->TESActorBase_SaveGame(flags);
     if (flags & 0x200) {
         self->FUN_00454330(&self->first, 1);
         self->FUN_00454330(&self->second, 1);
@@ -11126,12 +11146,12 @@ extern int DAT_010c925c;
 struct FUN_00cbf6e0_cls
 {
     void* m_ppVirtualMethodTable;
-    FUN_00cbf6e0_cls* FUN_00cbf6e0(unsigned int flags);
+    FUN_00cbf6e0_cls* LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00cbf6e0
 // pdb: LockFreeMap<char const *,KFModel *>::LockFreeMapIterator::`scalar deleting destructor' | ModelLoader.obj | fnv360_0822_retail, vtable, medium
-FUN_00cbf6e0_cls* FUN_00cbf6e0_cls::FUN_00cbf6e0(unsigned int flags)
+FUN_00cbf6e0_cls* FUN_00cbf6e0_cls::LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor(unsigned int flags)
 {
     m_ppVirtualMethodTable = &DAT_010c925c;
     if ((flags & 1) != 0)
@@ -11557,7 +11577,7 @@ void S00cafef0_Obj::UpdateBoundsFromElements()
 
 namespace fnv_00cb0b80 {
 extern int DAT_01268358;
-extern "C" void __cdecl FUN_00c856c0(void*, void*);
+extern "C" void __cdecl InitSetting_fLeveledActorMultHard(void*, void*);
 extern "C" void __cdecl CopyIfNonEmpty(char*, const char*, int);
 static char* FUN_00cb0ad0(char* text, int count)
 {
@@ -11569,11 +11589,11 @@ static char* FUN_00cb0ad0(char* text, int count)
     result[length] = 0;
     return result;
 }
-static void* FUN_00cb0aa0(char* text)
+static void* InitSetting_fGunWobbleMultScope(char* text)
 {
     int length = hkString_strLen((int)text) + 1;
     void* result = AllocateWithHeader(FUN_00c85750()->allocator, length);
-    FUN_00cb1090(result, (int)text);
+    hkString_strCpy(result, (int)text);
     return result;
 }
 struct StringSlot
@@ -11588,12 +11608,12 @@ static void FUN_00cb0b10(char* text, int count, StringSlot slot)
     {
         if (old & 1)
         {
-            FUN_00c856c0(FUN_00c85750()->allocator, (void*)(old - 1));
+            InitSetting_fLeveledActorMultHard(FUN_00c85750()->allocator, (void*)(old - 1));
         }
         if (text)
         {
             if (count == -1)
-                *out = (unsigned int)FUN_00cb0aa0(text) + 1;
+                *out = (unsigned int)InitSetting_fGunWobbleMultScope(text) + 1;
             else
                 *out = (unsigned int)FUN_00cb0ad0(text, count) + 1;
         }
@@ -11607,14 +11627,14 @@ static void FUN_00cb0b10(char* text, int count, StringSlot slot)
 
 namespace fnv_00cb0ba0 {
 extern unsigned int DAT_01268358;
-extern "C" void __cdecl FUN_00c856c0(void* allocator, void* block);
+extern "C" void __cdecl InitSetting_fLeveledActorMultHard(void* allocator, void* block);
 extern "C" char* __cdecl FUN_00cb0ad0(const char* text, int count);
 
-static void* FUN_00cb0aa0(char* s)
+static void* InitSetting_fGunWobbleMultScope(char* s)
 {
     int n = hkString_strLen((int)s) + 1;
     void* block = AllocateWithHeader(FUN_00c85750()->allocator, n);
-    FUN_00cb1090(block, (int)s);
+    hkString_strCpy(block, (int)s);
     return block;
 }
 
@@ -11636,11 +11656,11 @@ void AssignStringCB(StringRefCB ref, const char* text, int count)
     if ((old & ~1u) == (unsigned int)text)
         return;
     if (old & 1)
-        FUN_00c856c0(FUN_00c85750()->allocator, (void*)(old - 1));
+        InitSetting_fLeveledActorMultHard(FUN_00c85750()->allocator, (void*)(old - 1));
     if (text)
     {
         if (count == -1)
-            self->handle = (unsigned int)FUN_00cb0aa0((char*)text) + 1;
+            self->handle = (unsigned int)InitSetting_fGunWobbleMultScope((char*)text) + 1;
         else
             self->handle = (unsigned int)FUN_00cb0ad0(text, count) + 1;
     }
@@ -11940,7 +11960,7 @@ struct Registry_00f7b6a8
 extern Registry_00f7b6a8 DAT_00f7b6a8;
 struct Manager_01090a78
 {
-    void* FUN_0086ba60(void* p);
+    void* MemoryManager_Deallocate(void* p);
 };
 extern Manager_01090a78 DAT_01090a78;
 extern int DAT_010f340c;
@@ -11958,7 +11978,7 @@ struct FoundObj
 {
     int f0;
     int f4;
-    void FUN_00421610(void** p);
+    void BSSimpleList_Remove(void** p);
     void FUN_006c8220();
 };
 // pdb: bhkLiquidAction::~bhkLiquidAction | bhkLiquidAction.obj | fnv360_0822_retail, call_seq, medium
@@ -11974,12 +11994,12 @@ FUN_00cbc920::~FUN_00cbc920()
             FoundObj* p = (FoundObj*)out;
             // the owner (this) is handed back through the same slot the lookup filled
             out = this;
-            p->FUN_00421610(&out);
+            p->BSSimpleList_Remove(&out);
             if (p->f4 == 0 && p->f0 == 0)
             {
                 DAT_00f7b6a8.FUN_00899cf0(self->m_name);
                 p->FUN_006c8220();
-                DAT_01090a78.FUN_0086ba60(p);
+                DAT_01090a78.MemoryManager_Deallocate(p);
             }
         }
     }
@@ -12206,7 +12226,7 @@ struct OwnerGuard_cls
 
 // Sets a guard on this (sets the vtable pointer, calls FUN_00cd2de0 on exit), calls FUN_00c876a0, and decrements g_fnvDecompCounter.
 // @fnv 0x00ca6590
-// Proposed name (inferred, medium confidence): bhkNiTriStripsShape::~bhkNiTriStripsShape
+// name: inferred, medium confidence: bhkNiTriStripsShape::~bhkNiTriStripsShape
 void ScopeHost_cls::FUN_00ca6590()
 {
     OwnerGuard_cls guard(this);
@@ -12425,13 +12445,14 @@ struct FUN_00ca6780_cls
     virtual void v2B();
     virtual void v2C();
     virtual volatile unsigned int* v2D(unsigned char* out);
-    int FUN_00ca6780(FUN_00ca6780_arg* a1);
+    int bhkNiTriStripsShape_LoadCInfo(FUN_00ca6780_arg* a1);
 };
 
 // @f3 0x009126d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkNiTriStripsShape::LoadCInfo | bhkNiTriStripsShape.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: arStream
-int FUN_00ca6780_cls::FUN_00ca6780(FUN_00ca6780_arg* a1)
+int FUN_00ca6780_cls::bhkNiTriStripsShape_LoadCInfo(FUN_00ca6780_arg* a1)
 {
     unsigned char c;
     volatile unsigned int* p = v2D(&c);
@@ -12482,31 +12503,31 @@ Derived::Derived()
 {}
 }  // namespace fnv_00cabf30
 
-// Adjustor thunk for FUN_00cabf40: sub ecx,0xc; jmp FUN_00cac120.
+// Adjustor thunk for InitSetting_fDamageGunWeapCondBase: sub ecx,0xc; jmp FUN_00cac120.
 // Primary base sized 12 (vptr + 8 pad) so the secondary->primary
 // this adjustment is exactly 0xc.
 
 struct Prim_00cabf40
 {
-    virtual void FUN_00cabf40();
+    virtual void InitSetting_fDamageGunWeapCondBase();
     int m04;
     int m08;
 };
 
 struct Sec_00cabf40
 {
-    virtual void FUN_00cabf40();
+    virtual void InitSetting_fDamageGunWeapCondBase();
 };
 
 struct TO_00cabf40 : Prim_00cabf40, Sec_00cabf40
 {
 // @fnv 0x00cabf40
-    virtual void FUN_00cabf40();
+    virtual void InitSetting_fDamageGunWeapCondBase();
 };
 
 // Forces vtable emission: the override lands in both the primary and the
-// secondary vftable, so VC9 emits [thunk]:TO_00cabf40::FUN_00cabf40
-// 'adjustor{12}' = sub ecx,0xc ; jmp TO_00cabf40::FUN_00cabf40.
+// secondary vftable, so VC9 emits [thunk]:TO_00cabf40::InitSetting_fDamageGunWeapCondBase
+// 'adjustor{12}' = sub ecx,0xc ; jmp TO_00cabf40::InitSetting_fDamageGunWeapCondBase.
 static TO_00cabf40 g_thunk_00cabf40;
 
 struct CAC410_TLSState
@@ -12808,7 +12829,7 @@ struct S00cb8590_cls
     {
         return 0;
     }
-    void FUN_00cb8590(int a0);
+    void bhkOrientHingedBodyAction_LoadBinary(int a0);
 };
 static __forceinline void S00cb8590_swapAll(S00cb8590_Out* p)
 {
@@ -12835,14 +12856,15 @@ static __forceinline void S00cb8590_swapAll(S00cb8590_Out* p)
 
 // Calls FUN_00c86790 on the object; unless its unk1e5 is 1, byte-swaps the ten 32-bit fields at 0x10-0x34 of the vfn2d result.
 // @f3 0x0092c220
-void __stdcall FUN_008f88e0(S00cb8590_Obj* p);
+// name: medium confidence, the symbol link and a separate reading agree
+void __stdcall bhkUnaryAction_LoadBinary(S00cb8590_Obj* p);
 
 // pdb: bhkOrientHingedBodyAction::LoadBinary | bhkOrientHingedBodyAction.obj | fnv360_0822_retail, objrun_prop, low, conflict (bridge: bhkMotorAction::LoadBinary)
 // pdb params: arStream
-void S00cb8590_cls::FUN_00cb8590(int a0)
+void S00cb8590_cls::bhkOrientHingedBodyAction_LoadBinary(int a0)
 {
     S00cb8590_Obj* p = *(S00cb8590_Obj* volatile*)&a0;
-    FUN_008f88e0(p);
+    bhkUnaryAction_LoadBinary(p);
     if (p->unk1e5 != 1)
     {
         S00cb8590_Out* out = vfn2d((S00cb8590_Obj**)&a0);
@@ -13330,7 +13352,7 @@ struct FUN_00cbda30_cls
     virtual void v00()
     {}
     FUN_00cbda30_rec* m04;
-    void FUN_00c8a230(FUN_00cbda30_arg* a);
+    void hkConstraintCinfo_LoadBinary(FUN_00cbda30_arg* a);
     void ReadRecord(FUN_00cbda30_arg* a1);
 };
 
@@ -13339,13 +13361,13 @@ void SwapEndianBlocks(void* p);
 extern "C" void _ReadWriteBarrier(void);
 unsigned int* __cdecl SwapEndianBlocks(unsigned int* arg);
 
-// Calls FUN_00c8a230, reads two 0x40-byte blocks at offsets 0x20 and 0x60 of m04 via a1->m24C, and byte-swaps them unless a1->m1E5 is 1.
+// Calls hkConstraintCinfo_LoadBinary, reads two 0x40-byte blocks at offsets 0x20 and 0x60 of m04 via a1->m24C, and byte-swaps them unless a1->m1E5 is 1.
 // @fnv 0x00cbda30
 // pdb: hkHingeConstraintCinfo::LoadBinary | bhkHingeConstraint.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: arStream
 void FUN_00cbda30_cls::ReadRecord(FUN_00cbda30_arg* a1)
 {
-    FUN_00c8a230(a1);
+    hkConstraintCinfo_LoadBinary(a1);
     FUN_00cbda30_rec* p = m04;
     FUN_00cbda30_io* io = a1->m24C;
     FUN_00cbda30_rec* b = (FUN_00cbda30_rec*)((char*)p + 0x20);
@@ -13614,13 +13636,13 @@ struct CA3F10Data
     int unk20;
     CA3F10Normal* m_pkNormals;
 
-    void FUN_00ca3f10(CA3F10Stream* pkStream);
+    void hkPackedNiTriStripsData_LoadBinary(CA3F10Stream* pkStream);
 };
 
 // Reads triangle, vertex, and normal data from a CA3F10Stream, handling format version differences for triangle and vertex reading.
 // @fnv 0x00ca3f10
-// Proposed name (inferred, medium confidence): hkPackedNiTriStripsData::LoadBinary
-void CA3F10Data::FUN_00ca3f10(CA3F10Stream* pkStream)
+// name: inferred, medium confidence: hkPackedNiTriStripsData::LoadBinary
+void CA3F10Data::hkPackedNiTriStripsData_LoadBinary(CA3F10Stream* pkStream)
 {
     CA3F10LoadBinary(*pkStream->m_pUnderlyingStream, m_uiTriangles);
     m_pkTriangles = new CA3F10Triangle[m_uiTriangles];
@@ -13702,7 +13724,7 @@ struct Rec9bd0
     Sub9bd0 sub;
     int pad2[2];
     float score;
-    void FUN_00ca9b40(Item9bd0*);
+    void PackageLocation_InitLoadGame(Item9bd0*);
     void FUN_00ca9aa0();
     static void* operator new(unsigned int size)
     {
@@ -13733,7 +13755,7 @@ struct Owner9bd0
     int u;
     Ctx9bd0* ctx;
     void ReleaseObject(Rec9bd0*, int);
-    void FUN_00ca9bd0(Rec9bd0* r, Key9bd0 key);
+    void hkMalleableConstraintCinfo_CloneData(Rec9bd0* r, Key9bd0 key);
 };
 extern "C" void _ReadWriteBarrier();
 // Uses r or allocates a Rec9bd0, attaches an item made by CreateF4A30Result from ctx->coll and key, copies ctx->score, then calls ReleaseObject(rec, key).
@@ -13794,11 +13816,11 @@ struct Owner9bd0F3
 {
     int u;
     Ctx9bd0* ctx;
-    void FUN_008fc3f0(Rec9bd0F3*, int);
+    void hkConstraintCinfo_CloneData(Rec9bd0F3*, int);
 };
 // pdb: hkMalleableConstraintCinfo::CloneData | bhkMalleableConstraint.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apData, arCloneData
-void Owner9bd0::FUN_00ca9bd0(Rec9bd0* apRecord, Key9bd0 key)
+void Owner9bd0::hkMalleableConstraintCinfo_CloneData(Rec9bd0* apRecord, Key9bd0 key)
 {
     Owner9bd0F3* self = (Owner9bd0F3*)this;
     Owner9bd0F3* volatile vself = self;
@@ -13817,12 +13839,12 @@ void Owner9bd0::FUN_00ca9bd0(Rec9bd0* apRecord, Key9bd0 key)
     }
     rec->score = c->score;
     rec->sub.hkpBridgeConstraintAtom_init(rec);
-    vself->FUN_008fc3f0(rec, k);
+    vself->hkConstraintCinfo_CloneData(rec, k);
 }
 
 
 extern "C" void _ReadWriteBarrier();
-void __cdecl FUN_00c856c0(void*, void*);
+void __cdecl InitSetting_fLeveledActorMultHard(void*, void*);
 extern "C" void __cdecl CopyIfNonEmpty(void*, int, int);
 extern int DAT_01268358;
 static void* FUN_00cb0ad0(char* s, int maxLen)
@@ -13855,13 +13877,13 @@ static void FUN_00cb0b10(StringSlot slotRef, char* apString, int aiLength)
             _ReadWriteBarrier();
         else
             _ReadWriteBarrier();
-        FUN_00c856c0(r->allocator, old);
+        InitSetting_fLeveledActorMultHard(r->allocator, old);
     }
     if (apString)
     {
         if (aiLength == -1)
         {
-            *slot = (unsigned int)FUN_00cb0aa0(apString) + 1;
+            *slot = (unsigned int)InitSetting_fGunWobbleMultScope(apString) + 1;
             return;
         }
         *slot = (unsigned int)FUN_00cb0ad0(apString, aiLength) + 1;
@@ -14161,7 +14183,7 @@ struct ExtraArray
         unk08 = capacity;
         if (capacity)
         {
-            m_pBase = (S_00ca49a0_Elem*)FUN_00aa13e0(capacity * sizeof(S_00ca49a0_Elem));
+            m_pBase = (S_00ca49a0_Elem*)NiMemObject_OperatorNew(capacity * sizeof(S_00ca49a0_Elem));
             for (unsigned int i = 0; i < m_uiESize; ++i)
                 m_pBase[i] = old[i];
             for (unsigned int i = m_uiESize; i < unk08; ++i)
@@ -14172,7 +14194,7 @@ struct ExtraArray
         FUN_00aa10f0(old);
     }
     void ClearRecords();
-    void FUN_00ca49a0(unsigned int i, const S_00ca49a0_Elem& e)
+    void NiTLargeArray_SetAt_2(unsigned int i, const S_00ca49a0_Elem& e)
     {
         if (i >= m_uiESize)
         {
@@ -14204,7 +14226,7 @@ struct ExtraArray
     {
         if (i >= unk08)
             Resize(i + growBy);
-        FUN_00ca49a0(i, e);
+        NiTLargeArray_SetAt_2(i, e);
         return i;
     }
 };
@@ -14217,7 +14239,7 @@ inline void CopyEntry(ExtraArray& out, int i, const ExtraArray& source)
         unsigned n = at + out.growBy;
         out.Resize(n);
     }
-    out.FUN_00ca49a0(at, e);
+    out.NiTLargeArray_SetAt_2(at, e);
 }
 struct SavedExtraArray : ExtraArray
 {
@@ -14292,7 +14314,7 @@ struct ExtraSerializer
     virtual void slotb0();
     virtual SerializedExtraBody* Acquire(int* token);
     void bhkShape_SaveBinary(S_00ca59d0_Stream* stream);
-    void FUN_00ca77f0(S_00ca59d0_Stream* stream);
+    void bhkNiTriStripsShape_SaveBinary(S_00ca59d0_Stream* stream);
 };
 inline void SaveR(S_00ca59d0_Bin& bin, const unsigned int* p)
 {
@@ -14306,9 +14328,10 @@ inline void SaveRV(S_00ca59d0_Bin& bin, unsigned int value)
 }
 // Copies the acquired body's entries, writes each entry's link via stream->v12 and its unk04 value, byte-swapping the body when unk1E4 is not 1.
 // @f3 0x00913090
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkNiTriStripsShape::SaveBinary | bhkNiTriStripsShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void ExtraSerializer::FUN_00ca77f0(S_00ca59d0_Stream* stream)
+void ExtraSerializer::bhkNiTriStripsShape_SaveBinary(S_00ca59d0_Stream* stream)
 {
 
     int token;
@@ -14369,7 +14392,7 @@ struct cb86f0_obj : bhkRefObject
 
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 
@@ -14426,12 +14449,12 @@ struct FUN_00cb86f0_class
     virtual void v48();
     virtual void v49();
     virtual void v50(void* obj, int param);
-    cb86f0_obj* FUN_00cb86f0(int a1);
+    cb86f0_obj* bhkOrientHingedBodyAction_CreateClone(int a1);
 };
 
 // Allocates a cb86f0_obj, calls v50 on it with a1, and returns the new object.
 // @f3 0x0092c160
-// Proposed name (inferred, medium confidence): bhkOrientHingedBodyAction::CreateClone
+// name: inferred, medium confidence: bhkOrientHingedBodyAction::CreateClone
 extern int DAT_010f3194;
 extern int DAT_00dc050c;
 extern int DAT_00dc05d4;
@@ -14522,7 +14545,7 @@ struct FUN_00cb86f0_vt49
     virtual void v49(void* obj, int param);
 };
 
-cb86f0_obj* FUN_00cb86f0_class::FUN_00cb86f0(int a1)
+cb86f0_obj* FUN_00cb86f0_class::bhkOrientHingedBodyAction_CreateClone(int a1)
 {
     EnterCriticalSection((LPCRITICAL_SECTION)&DAT_010f3194);
     cb86f0_objF3* p = new cb86f0_objF3();
@@ -14646,11 +14669,12 @@ struct S_00cb0030_Out : S_00ca4e10_Out
 struct S_00cb0030_Cls : S_00ca4e10_Cls
 {
     void bhkBvTreeShape_CopyCinfo(S_00cb0030_Out* out);
-    void FUN_00cb0030(S_00cb0030_Out* out);
+    void bhkTriSampledHeightFieldBvTreeShape_CopyCinfo(S_00cb0030_Out* out);
 };
 
 // Calls bhkBvTreeShape_CopyCinfo, then if obj->unk18 yields a source, fills out unk10, unk20, unk24, unk28, unk2c and unk40 from its fields.
 // @f3 0x00921ba0
+// name: medium confidence, the symbol link and a separate reading agree
 struct S_b173Src
 {
     int unk00;
@@ -14685,24 +14709,24 @@ struct S_b173Obj
 };
 struct S_b173Src2
 {
-    S_b173Src* FUN_009a7e90();
+    S_b173Src* hkpTriSampledHeightFieldCollection_getHeightFieldShape();
 };
 struct S_b173This
 {
-    void FUN_00910dc0(S_00cb0030_Out* out);
+    void bhkBvTreeShape_CopyCinfo_2(S_00cb0030_Out* out);
 };
 
 // pdb: bhkTriSampledHeightFieldBvTreeShape::CopyCinfo | bhkTriSampledHeightFieldBvTreeShape.obj | fnv360_0822_retail, objrun_prop, low, conflict (skyrim: bhkMoppBvTreeShape::CopyCinfo)
 // pdb params: arInfo
-void S_00cb0030_Cls::FUN_00cb0030(S_00cb0030_Out* out)
+void S_00cb0030_Cls::bhkTriSampledHeightFieldBvTreeShape_CopyCinfo(S_00cb0030_Out* out)
 {
-    ((S_b173This*)this)->FUN_00910dc0(out);
+    ((S_b173This*)this)->bhkBvTreeShape_CopyCinfo_2(out);
     if (unk08 != 0)
     {
         S_b173Src* a = ((S_b173Obj*)unk08)->FUN_009a82b0();
         if (a != 0)
         {
-            S_b173Src* b = ((S_b173Src2*)a)->FUN_009a7e90();
+            S_b173Src* b = ((S_b173Src2*)a)->hkpTriSampledHeightFieldCollection_getHeightFieldShape();
             if (b != 0)
             {
                 out->unk2c = b->unk58 + b->unk18;
@@ -14830,11 +14854,11 @@ struct TESObjectCELL
 
 struct DataHandler
 {
-    TESObjectCELL* FUN_0043c690(int x, int y, TESWorldSpace* world, int create);
+    TESObjectCELL* TESDataHandler_GetCellFromCellCoord(int x, int y, TESWorldSpace* world, int create);
 };
 
 extern DataHandler* g_dataHandler;
-void FUN_004d5760(TESObjectCELL* cell, Texture*& texture, LockedRect*& rect);
+void TESObjectCELL_CreateCanopyShadowMaskForCell(TESObjectCELL* cell, Texture*& texture, LockedRect*& rect);
 
 // pdb: TESObjectCELL::PlaceCanopyShadowInAdjacentCell | TESObjectCELL.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: TES::GetGridCellCell)
 // pdb params: aiX, aiY, apRect, aiIndex, aiValue
@@ -14846,12 +14870,12 @@ void TESObjectCELL::FUN_004d58c0(int x, int y, LockedRect*& rect, int index, cha
         TESWorldSpace* world = 0;
         if (!(flags & 1))
             world = worldSpace;
-        TESObjectCELL* cell = g_dataHandler->FUN_0043c690(x, y, world, 0);
+        TESObjectCELL* cell = g_dataHandler->TESDataHandler_GetCellFromCellCoord(x, y, world, 0);
         if (!cell)
             return;
         cell->extraData.FUN_00411790(texture, rect);
         if (!texture)
-            FUN_004d5760(cell, texture, rect);
+            TESObjectCELL_CreateCanopyShadowMaskForCell(cell, texture, rect);
         if (!rect)
             return;
     }

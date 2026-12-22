@@ -49,9 +49,9 @@ struct Elem {
 struct KeyPair { unsigned short val, idx; };
 struct SweepEndpoint { unsigned short m_uiFilterValue, idx; };
 struct KeyLess { char value; KeyLess() : value(0) {} };
-void __cdecl FUN_00998410(KeyPair*, int, int, KeyLess);
+void __cdecl hkAlgorithm_quickSortRecursive_2(KeyPair*, int, int, KeyLess);
 inline void hkQuickSort(KeyPair* keys, int n, KeyLess cmp) {
-    if (n > 1) FUN_00998410(keys, 0, n - 1, cmp);
+    if (n > 1) hkAlgorithm_quickSortRecursive_2(keys, 0, n - 1, cmp);
 }
 struct SweepNodes {
     Elem* m_data;

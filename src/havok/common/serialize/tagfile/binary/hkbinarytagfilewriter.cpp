@@ -138,7 +138,7 @@ inline AudioMgr* audio()
     return (AudioMgr*)FUN_00c85750();
 }
 
-void __cdecl FUN_00c908c0(hkMemoryAllocator& alloc, void* arr, int numElem, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocator& alloc, void* arr, int numElem, int sizeElem);
 void* __cdecl _fnv_zlib_memset(void* dst, int val, int n);
 
 struct hkCharArray
@@ -157,7 +157,7 @@ struct hkCharArray
         if (getCapacity() < n)
         {
             int cap = 2 * getCapacity();
-            FUN_00c908c0(alloc, this, n < cap ? cap : n, 1);
+            InitSetting_iMaxArrowsInQuiver(alloc, this, n < cap ? cap : n, 1);
         }
     }
     __forceinline void SetSizeAndGrow(int n)
@@ -274,7 +274,7 @@ struct MemberC
 struct BaseObj
 {
     int pad[4];
-    void FUN_00d60590();
+    void hkOArchive_Destructor();
 };
 
 struct Obj : BaseObj
@@ -321,7 +321,7 @@ struct NamedRef93
     void* source;
     const char* name;
     void FUN_0093d600(void* src, const char* nm);
-    PairValue93* FUN_0093d760(int flag);
+    PairValue93* hkClassMemberAccessor_asSimpleArray(int flag);
 };
 
 } // namespace f3m_00933ce0
@@ -335,10 +335,10 @@ int __cdecl FUN_00933ce0(int value, CallbackTarget* target, int source)
     second.FUN_0093d600((void*)target, DAT_00e77288);
     third.FUN_0093d600((void*)(size_t)value, DAT_00e77274);
     fourth.FUN_0093d600((void*)target, DAT_00e77274);
-    PairValue93* gotFirst = first.FUN_0093d760(0);
-    *second.FUN_0093d760(0) = *gotFirst;
-    PairValue93* gotThird = third.FUN_0093d760(0);
-    PairValue93* destination = fourth.FUN_0093d760(0);
+    PairValue93* gotFirst = first.hkClassMemberAccessor_asSimpleArray(0);
+    *second.hkClassMemberAccessor_asSimpleArray(0) = *gotFirst;
+    PairValue93* gotThird = third.hkClassMemberAccessor_asSimpleArray(0);
+    PairValue93* destination = fourth.hkClassMemberAccessor_asSimpleArray(0);
     PairValue93* __restrict dst = destination;
     const PairValue93* __restrict src = gotThird;
     *dst = *src;
@@ -451,7 +451,7 @@ struct S_dbefc0_Router
         return *unk0c;
     }
 };
-void __cdecl FUN_00c908c0(S_dbefc0_Heap* heap, void* arr, int n, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_dbefc0_Heap* heap, void* arr, int n, int elemSize);
 void* __cdecl FUN_00ec61c0(void* dst, int value, unsigned int count);
 
 static __forceinline S_dbefc0_Heap& S_dbefc0_GetHeap()
@@ -471,7 +471,7 @@ struct S_dbefc0_Bytes
         if (c < n)
         {
             int c2 = c + c;
-            FUN_00c908c0(&heap, this, (n < c2) ? c2 : n, 1);
+            InitSetting_iMaxArrowsInQuiver(&heap, this, (n < c2) ? c2 : n, 1);
         }
     }
     __forceinline void _setSize(S_dbefc0_Heap& heap, int n)
@@ -803,7 +803,7 @@ __forceinline Arr::Arr(int n)
     for (int k = 0; k < capacity; ++k)
         new (data + k) Rec;
 }
-extern "C" void __cdecl FUN_00c908c0(void* owner, Arr* arr, int newCap, int stride);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(void* owner, Arr* arr, int newCap, int stride);
 
 struct S_00dbfef0_A;
 struct S_00dbfef0_B;

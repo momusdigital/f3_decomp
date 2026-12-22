@@ -108,12 +108,12 @@ static inline void CopyContact(Contact& d, const Contact& s)
     d.m_vHitNormal.m_vComponents.m128_i32[2] = s.m_vHitNormal.m_vComponents.m128_i32[2];
 }
 
-void __cdecl FUN_00901f10(void* array, int elementSize);
+void __cdecl hkArrayUtil__reserveMore(void* array, int elementSize);
 
 static __forceinline void PushContact(hkArray<Contact>* array, const Contact& contact)
 {
     if (array->m_iElementCount == (array->m_iCapacityState & 0x3fffffff))
-        FUN_00901f10(array, sizeof(Contact));
+        hkArrayUtil__reserveMore(array, sizeof(Contact));
     CopyContact(array->m_data[array->m_iElementCount++], contact);
 }
 __declspec(noalias) int __cdecl FUN_00a57050(hkArray<hkVector4>* planes, int skip1, int skip2, int plane, Contact* contact);

@@ -71,7 +71,7 @@ unsigned int __cdecl ReadUInt32(void* pMemory)
 
 struct SmallAlloc
 {
-    void __thiscall FUN_00aa3830(void* p, unsigned int s);
+    void __thiscall NiSmallObjectAllocator_Deallocate(void* p, unsigned int s);
 };
 extern SmallAlloc* DAT_011f622c;
 unsigned int __cdecl ReadUInt32(void* p);
@@ -79,7 +79,7 @@ void __cdecl FreeAllocatorBlock(void* p);
 // @fnv 0x00aa3150
 // pdb: NiStandardAllocator::Deallocate | NiStandardAllocator.obj | fnv360_0822_retail, objrun_open, medium, conflict (bridge: NiStandardAllocator::Allocate)
 // pdb params: pvMemory, eEventType, stSizeInBytes
-void __stdcall FUN_00aa3150(void* pvMemory, int aiAllocationType, unsigned int stSizeInBytes)
+void __stdcall NiStandardAllocator_Deallocate(void* pvMemory, int aiAllocationType, unsigned int stSizeInBytes)
 {
     if (pvMemory)
     {
@@ -92,7 +92,7 @@ void __stdcall FUN_00aa3150(void* pvMemory, int aiAllocationType, unsigned int s
             }
         }
         if (stSizeInBytes <= 0x100)
-            DAT_011f622c->FUN_00aa3830(pvMemory, stSizeInBytes);
+            DAT_011f622c->NiSmallObjectAllocator_Deallocate(pvMemory, stSizeInBytes);
         else
             FreeAllocatorBlock(pvMemory);
     }
@@ -124,7 +124,7 @@ union Pun
 // @fnv 0x00aa30c0
 // pdb: NiStandardAllocator::Allocate | NiStandardAllocator.obj | fnv360_0822_retail, objrun_open, medium, conflict (bridge: NiStandardAllocator::Deallocate)
 // pdb params: stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, pcFile, iLine, pcFunction
-unsigned char* __stdcall FUN_00aa30c0(unsigned int* pCount, int* pType, int eType, unsigned char bFlag, int a4, int a5,
+unsigned char* __stdcall NiStandardAllocator_Allocate(unsigned int* pCount, int* pType, int eType, unsigned char bFlag, int a4, int a5,
                                       int a6)
 {
     bool bWriteCount = false;
@@ -352,7 +352,7 @@ fwd_body:
 }
 
 unsigned int __cdecl ReadUInt32(void* pMemory);
-void* __cdecl FUN_00aa1250(void* pvMemory, unsigned int stSizeInBytes, unsigned int stAlignment);
+void* __cdecl _NiExternalAlignedRealloc(void* pvMemory, unsigned int stSizeInBytes, unsigned int stAlignment);
 extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
 
 struct StdAllocator
@@ -362,15 +362,16 @@ struct StdAllocator
                            bool bProvideAccurateSizeOnDeallocate, const char* pcFile, int iLine,
                            const char* pcFunction);
     virtual void Deallocate(void* pvMemory, int aiAllocationType, unsigned int stSizeinBytes);
-    void* FUN_00aa31b0(void* pvMemory, unsigned int& stSizeInBytes, unsigned int& stAlignment, int aiAllocationType,
+    void* NiStandardAllocator_Reallocate(void* pvMemory, unsigned int& stSizeInBytes, unsigned int& stAlignment, int aiAllocationType,
                        bool bProvideAccurateSizeOnDeallocate, unsigned int stSizeCurrent, const char* pcFile, int iLine,
                        const char* pcFunction);
 };
 
 // @fnv 0x00aa31b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiStandardAllocator::Reallocate | NiStandardAllocator.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pvMemory, stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, stSizeCurrent, pcFile, iLine, pcFunction
-void* StdAllocator::FUN_00aa31b0(void* pvMemory, unsigned int& stSizeInBytes, unsigned int& stAlignment,
+void* StdAllocator::NiStandardAllocator_Reallocate(void* pvMemory, unsigned int& stSizeInBytes, unsigned int& stAlignment,
                                  int aiAllocationType, bool bProvideAccurateSizeOnDeallocate,
                                  unsigned int stSizeCurrent, const char* pcFile, int iLine, const char* pcFunction)
 {
@@ -409,7 +410,7 @@ void* StdAllocator::FUN_00aa31b0(void* pvMemory, unsigned int& stSizeInBytes, un
     }
     else
     {
-        pvNewMemory = FUN_00aa1250(pvMemory, stSizeInBytes, stAlignment);
+        pvNewMemory = _NiExternalAlignedRealloc(pvMemory, stSizeInBytes, stAlignment);
     }
 
     if (pvNewMemory && bPrependSize)
@@ -428,7 +429,7 @@ void* StdAllocator::FUN_00aa31b0(void* pvMemory, unsigned int& stSizeInBytes, un
 
 struct MM
 {
-    void* FUN_00aa4150(void* pvMem, unsigned int uiSize);
+    void* MemoryManager_Reallocate(void* pvMem, unsigned int uiSize);
 };
 extern MM _g_memoryManager;
 void* _fnv_zlib_memset(void* pvDest, int iValue, int iCount);
@@ -443,7 +444,7 @@ void* __stdcall FUN_00aa33a0(void* pvMem, unsigned int* puiSize, unsigned char* 
     if (iType != 0xe)
     {
         unsigned int uiSize = *puiSize;
-        pNewMem = _g_memoryManager.FUN_00aa4150(pvMem, uiSize);
+        pNewMem = _g_memoryManager.MemoryManager_Reallocate(pvMem, uiSize);
     }
     else
     {
@@ -452,7 +453,7 @@ void* __stdcall FUN_00aa33a0(void* pvMem, unsigned int* puiSize, unsigned char* 
         if (pvMem)
         {
             pvMem = (char*)pvMem - ((unsigned char*)pvMem)[-1];
-            pNewMem = _g_memoryManager.FUN_00aa4150(pvMem, ucAlign + uiSize);
+            pNewMem = _g_memoryManager.MemoryManager_Reallocate(pvMem, ucAlign + uiSize);
             unsigned char ucOffset = ucAlign - ((ucAlign - 1) & (unsigned char)(unsigned int)pNewMem);
             pNewMem = (char*)pNewMem + ucOffset;
             ((unsigned char*)pNewMem)[-1] = ucOffset;

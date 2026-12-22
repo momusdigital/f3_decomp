@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 extern int DAT_010c53dc;
 extern int DAT_01267e60;
-void* __cdecl FUN_00c81c50(void*);
+void* __cdecl bhkBlendCollisionObject_GetFirstCollisionObject(void*);
 struct NiStream;
 struct NiObject
 {
@@ -57,11 +57,11 @@ struct A51BF0Base
 {
     static void* __cdecl operator new(unsigned int size);
 };
-struct FUN_00c6b910 : A51BF0Base
+struct bhkNiCollisionObject_Constructor : A51BF0Base
 {
-    FUN_00c6b910();
+    bhkNiCollisionObject_Constructor();
 };
-struct bhkBlendCollisionObject : FUN_00c6b910
+struct bhkBlendCollisionObject : bhkNiCollisionObject_Constructor
 {
     void* m_vtbl;
     unsigned char m_pad_04[8];
@@ -75,7 +75,7 @@ struct bhkBlendCollisionObject : FUN_00c6b910
     int m_i24;
     int m_i28;
 
-    void __thiscall FUN_00c657f0(void* p, int value);
+    void __thiscall bhkCollisionObject_CopyMembers(void* p, int value);
 
     bhkBlendCollisionObject()
     {
@@ -90,7 +90,7 @@ struct bhkBlendCollisionObject : FUN_00c6b910
         m_flag14 = 0;
     }
 
-    bhkBlendCollisionObject* FUN_00c81670(int value);
+    bhkBlendCollisionObject* bhkBlendCollisionObject_CreateClone(int value);
 };
 struct NiGlobalStringTable
 {
@@ -1235,8 +1235,8 @@ struct S_00c89a30_Obj
     virtual void v53(S_00c89a30_Obj* o, int f);
     int unk04;
     S_00c89a30_Owner* unk08;
-    void FUN_00c6b320(S_00c89a30_Owner* owner);
-    bool FUN_00c89a30(S_00c89a30_Obj* other);
+    void bhkWorld_Add(S_00c89a30_Owner* owner);
+    bool bhkConstraint_Add(S_00c89a30_Obj* other);
 };
 extern __declspec(thread) int DAT_tls_field;
 struct TlsGuard
@@ -1708,7 +1708,7 @@ struct bhkListShapeStub : bhkShapeCollectionBase
     int unk04;
     hkpListShapeStub* m_pHavokObject;
 
-    void FUN_00c8bcd0(ViewerStrings* pkStrings);
+    void bhkListShape_GetViewerStrings(ViewerStrings* pkStrings);
 };
 static inline hkpListShapeStub* GetHkListShape(bhkListShapeStub* p)
 {
@@ -2425,7 +2425,7 @@ class NiNode : public NiAVObject
     NiTObjectArray<NiAVObject*> m_kChildList;
 };
 // LinkObject: resolve the two linked bodies and store their Havok entities in the constraint data.
-extern void* __cdecl FUN_00aa13e0(unsigned int size);
+extern void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern int DAT_01030bf4;
 extern int DAT_010c44e4;
 extern int DAT_010c485c;
@@ -2449,7 +2449,7 @@ struct Object_00c8ae60 : Base_00c8ae60
 {
     static void* operator new(unsigned int bytes)
     {
-        return FUN_00aa13e0(bytes);
+        return NiMemObject_OperatorNew(bytes);
     }
     Object_00c8ae60()
     {
@@ -2578,7 +2578,7 @@ class C8B4D0Group
 SpawnedAllocHolder* FUN_00c85750();
 struct C8B8A0Alloc;
 struct C8B8A0Array;
-void FUN_00c908c0(C8B8A0Alloc* allocator, C8B8A0Array* arr, int capacity, int elemSize);
+void InitSetting_iMaxArrowsInQuiver(C8B8A0Alloc* allocator, C8B8A0Array* arr, int capacity, int elemSize);
 struct C8B8A0Array
 {
     int* m_data;
@@ -2595,7 +2595,7 @@ struct C8B8A0Array
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(int));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(int));
         }
     }
     void _setSize(C8B8A0Alloc& alloc, int n)
@@ -2876,7 +2876,7 @@ struct SceneObject
     virtual SceneNode* AsNode();
     int unk04, unk08, unk0c, unk10, unk14, unk18;
     ExtraList* extras;
-    TargetController* FUN_00a5c570(int* type);
+    TargetController* NiObjectNET_GetController(int* type);
 };
 struct SceneNode : SceneObject
 {
@@ -3805,7 +3805,7 @@ class C90160Derived : public BC88760Base
     {}
     virtual ~C90160Derived();
 
-    void FUN_00c81580(C90160Derived* destination, BC88760CloningProcess& cloning);
+    void bhkBlendCollisionObject_CopyMembers(C90160Derived* destination, BC88760CloningProcess& cloning);
     C90160Derived* FUN_00c90160(BC88760CloningProcess& cloning);
 };
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* lpCriticalSection);
@@ -3853,7 +3853,7 @@ class ListNode0AA0
     {
         m_pkNext = 0;
     }
-    void FUN_00c80aa0(const NiPointer0AA0<RefObject0AA0>& spRetainedObject);
+    void BSSimpleList_AddTail(const NiPointer0AA0<RefObject0AA0>& spRetainedObject);
 
     NiPointer0AA0<RefObject0AA0> m_pReferencedObject;
     ListNode0AA0* m_pkNext;
@@ -3994,7 +3994,7 @@ struct PropertyOwner
     unsigned int unknown00, unknown04;
     PropertyStore* store;
     int ReadProperty(void* key);
-    int FUN_00c85c80(void* key);
+    int Init_iExteriorBufferSize(void* key);
 };
 __forceinline int PropertyOwner::ReadProperty(void* key)
 {
@@ -4373,7 +4373,7 @@ struct FUN_00cca4e0
     FUN_00cca4e0(void* value);
     static void* operator new(unsigned int bytes)
     {
-        return FUN_00aa13e0(bytes);
+        return NiMemObject_OperatorNew(bytes);
     }
 };
 struct S00c859e0_holder
@@ -4861,7 +4861,7 @@ inline void DeallocateLocal(AllocLocal* a, void* p, int const& n)
 {
     a->Free(p, n * 4);
 }
-void FUN_00c908c0(void*, SpawnedPtrArray*, int, int);
+void InitSetting_iMaxArrowsInQuiver(void*, SpawnedPtrArray*, int, int);
 template <class T> inline void ConstructLocal(T* dest, int n, const T& value)
 {
     for (int k = 0; k < n; ++k)
@@ -4885,7 +4885,7 @@ struct ArrayLocal : SpawnedPtrArray
             int desired = capacity * 2;
             if (count >= desired)
                 desired = count;
-            FUN_00c908c0(allocator, this, desired, 4);
+            InitSetting_iMaxArrowsInQuiver(allocator, this, desired, 4);
         }
     }
     void Append(SpawnedAllocHolder* holder, ShapeLocal* raw)
@@ -4989,7 +4989,7 @@ struct S00c90090_Self
 struct SpawnedAllocHolder;
 SpawnedAllocHolder* __cdecl FUN_00c85750();
 extern "C" double clobber_c929e0(double);
-static void FUN_00c927c0(void* p, void* q)
+static void enumerateAllEntitiesInWorld(void* p, void* q)
 {
     int sink = 0;
     char* s = (char*)FUN_00c85750();
@@ -5288,7 +5288,7 @@ struct S00c81c50_Ptr
         return m_p;
     }
 };
-void* __cdecl FUN_00c81c50(S00c81c50_Obj* pkNode);
+void* __cdecl bhkBlendCollisionObject_GetFirstCollisionObject(S00c81c50_Obj* pkNode);
 extern __declspec(thread) int g_tlsMemContext;
 struct S00c89ec0_Scope
 {
@@ -5610,7 +5610,7 @@ class ListShapeSharingView : public bhkListShapeStub
         return this != 0 ? (ShareListData*)m_pHavokObject : 0;
     }
 
-    unsigned char FUN_00c8b440(int a1);
+    unsigned char bhkListShape_CanShare(int a1);
 };
 
 #include <xmmintrin.h>

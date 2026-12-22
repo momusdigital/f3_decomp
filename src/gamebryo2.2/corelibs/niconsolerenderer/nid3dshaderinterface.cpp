@@ -57,8 +57,8 @@ unsigned int NiD3DShaderInterface::InitializeShaderRenderer(GraphicsRenderer* re
     FUN_00e7f920(renderer);
     FUN_00e7e8d0(renderer);
     DAT_0126f99c = device;
-    FUN_00e92f70(renderer);
-    FUN_00e93f50(renderer);
+    NiD3DShaderProgramFactory_SetD3DRenderer(renderer);
+    NiD3DShaderProgramCreator_SetD3DRenderer(renderer);
     NiD3DPass::SetActiveRenderer(renderer);
     device->vfn_100();
     NiD3DShaderFactory* factory = NiD3DShaderFactory::GetShaderFactory();
@@ -83,7 +83,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volati
 // Sets the vtable and clears fields of the object, increments the global counter, then assigns the second vtable and initializes the remaining fields.
 // @fnv 0x00a8f440
 // pdb: NiShader::NiShader | NiShader.obj | fnv360_0822_retail, call_seq, medium
-void* __fastcall FUN_00a8f440(void* apObject)
+void* __fastcall NiShader_Constructor(void* apObject)
 {
     *(int**)apObject = &vftable_NiRefObject;
     *((int*)apObject + 1) = 0;
@@ -146,8 +146,9 @@ struct VF
 void NiShaderFactory_ReleaseAllShaders();
 void NiD3DShaderProgramFactory_Shutdown();
 // @fnv 0x00e819f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DShaderInterface::ShutdownShaderSystem | NiD3DShaderInterface.obj | fnv360_0822_retail, caller_sim, low
-int FUN_00e819f0()
+int NiD3DShaderInterface_ShutdownShaderSystem()
 {
     VF* pShaderFactory = (VF*)NiD3DShaderFactory::GetShaderFactory();
     if (pShaderFactory)
@@ -159,8 +160,8 @@ int FUN_00e819f0()
     FUN_00e7e8d0(0);
     DAT_0126f99c = 0;
     NiD3DShaderProgramFactory_Shutdown();
-    FUN_00e92f70(0);
-    FUN_00e93f50(0);
+    NiD3DShaderProgramFactory_SetD3DRenderer(0);
+    NiD3DShaderProgramCreator_SetD3DRenderer(0);
     NiD3DPass::SetActiveRenderer(0);
     return 0;
 }
@@ -184,7 +185,7 @@ void __fastcall FUN_00a8f490(Obj*);
 // Sets the object's vtable, clears r and s, releases dev if set, nulls dev, then calls FUN_00a8f490.
 // @fnv 0x00e81a50
 // pdb: NiD3DShaderInterface::~NiD3DShaderInterface | NiD3DShaderInterface.obj | fnv360_0822_retail, call_seq, medium
-void __fastcall FUN_00e81a50(Obj* pObj, int)
+void __fastcall NiD3DShaderInterface_Destructor(Obj* pObj, int)
 {
     *(int**)pObj = &DAT_010ef39c;
     Rel* d = pObj->dev;
@@ -215,8 +216,9 @@ struct Obj
 void __fastcall FUN_00a8f490(Obj*);
 void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 // @fnv 0x00e81ab0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DShaderInterface::`scalar deleting destructor' | NiD3DShaderInterface.obj | fnv360_0721_beta, objrun_open, low
-Obj* __fastcall FUN_00e81ab0(Obj* o, int, unsigned int flags)
+Obj* __fastcall NiD3DShaderInterface_ScalarDeletingDestructor(Obj* o, int, unsigned int flags)
 {
     *(int**)o = &DAT_010ef39c;
     Rel* d = o->dev;
@@ -244,7 +246,7 @@ extern Rf* DAT_0126fa28;
 // @fnv 0x00e93f50
 // pdb: NiD3DShaderProgramCreator::SetD3DRenderer | NiD3DShaderProgramCreator.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pkD3DRenderer
-void FUN_00e93f50(void* apObject)
+void NiD3DShaderProgramCreator_SetD3DRenderer(void* apObject)
 {
     DAT_0126fa2c = apObject;
     if (apObject)

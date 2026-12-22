@@ -163,12 +163,12 @@ struct Sub60
 };
 
 // Receiver of the final call, an object whose non-virtual member
-// FUN_007e0140 (thiscall: receiver in ecx, args int/float/ptr on the stack,
+// ActorMover_SetGoal_2 (thiscall: receiver in ecx, args int/float/ptr on the stack,
 // callee cleans) is called from this function. Declared only, so /O2 keeps
 // the call instead of inlining it.
 struct R184
 {
-    int FUN_007e0140(int a1, float a2, void* a3);
+    int ActorMover_SetGoal_2(int a1, float a2, void* a3);
 };
 
 // Stand-in for the object this function operates on. Named fields at every
@@ -275,16 +275,16 @@ struct S6f8ab0
     int unk180;
     R184* f184;
 
-    int __thiscall FUN_006f8ab0(int a1, float a2, void* a3);
+    int __thiscall Actor_SetPathfindingGoal_2(int a1, float a2, void* a3);
 };
 
 // pdb: Actor::SetPathfindingGoal | Actor.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apReference, afTargetRadius, apAvoidNodes
-int S6f8ab0::FUN_006f8ab0(int a1, float a2, void* a3)
+int S6f8ab0::Actor_SetPathfindingGoal_2(int a1, float a2, void* a3)
 {
     if (a3 == 0)
         a3 = this->f60->Slot250(this);
-    return this->f184->FUN_007e0140(a1, a2, a3);
+    return this->f184->ActorMover_SetGoal_2(a1, a2, a3);
 }
 
 }   // namespace f3m_006f8ab0
@@ -1972,7 +1972,7 @@ struct Ent
 unsigned int __cdecl FUN_00d06f80(void* p, unsigned int n);
 // Logs sector pointer array and iterates sectors dispatching entry operations to registered functions via the logger.
 // @f3 0x00a26d90
-// Proposed name (inferred, medium confidence): hkpAgentMachineUtil::calc1nStatistics
+// name: inferred, medium confidence: hkpAgentMachineUtil::calc1nStatistics
 struct LoggerVt
 {
     virtual void v0();
@@ -1980,7 +1980,7 @@ struct LoggerVt
     virtual void Log(const char* s, int lvl, void* p, unsigned int n, unsigned int sz);
 };
 
-void __cdecl FUN_00d97250(Hdr* apSectorArray, char** st, Logger* apLogger)
+void __cdecl hkpAgentMachineUtil_calc1nStatistics(Hdr* apSectorArray, char** st, Logger* apLogger)
 {
     if (!(apSectorArray->flags & 0x80000000))
     {

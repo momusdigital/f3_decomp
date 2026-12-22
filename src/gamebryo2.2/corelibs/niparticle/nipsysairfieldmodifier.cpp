@@ -3,7 +3,7 @@
 
 extern "C" void* g_012027a8;
 
-void __cdecl FUN_00c31750(void);
+void __cdecl NiPSysModifier_Destructor(void);
 void __cdecl __Dummy_00b6fef0(void* p, unsigned int flags);
 
 struct NiPSysAirFieldModifier
@@ -11,13 +11,13 @@ struct NiPSysAirFieldModifier
     void* __thiscall Destroy(unsigned int flags);
 };
 
-// Calls FUN_00c31750, then if flags has bit 1 set calls __Dummy_00b6fef0 on this with 0x68, and returns this.
+// Calls NiPSysModifier_Destructor, then if flags has bit 1 set calls __Dummy_00b6fef0 on this with 0x68, and returns this.
 // @fnv 0x00c2f5a0
 // pdb: NiPSysAirFieldModifier::`scalar deleting destructor' | NiPSysAirFieldModifier.obj | fnv360_0822_retail, objrun, medium
 void* __thiscall NiPSysAirFieldModifier::Destroy(unsigned int flags)
 {
     void* p = this;
-    FUN_00c31750();
+    NiPSysModifier_Destructor();
     if (flags & 1)
         __Dummy_00b6fef0(p, 0x68);
     return p;
@@ -31,7 +31,7 @@ struct NiObject
 };
 struct NiPSysFieldModifier
 {
-    void __thiscall FUN_00c32020(NiPSysFieldModifier*, CloningProcess&);
+    void __thiscall NiPSysFieldModifier_CopyMembers(NiPSysFieldModifier*, CloningProcess&);
     NiObject* __thiscall Clone(CloningProcess&);
 };
 struct BSFadeNode
@@ -40,7 +40,7 @@ struct BSFadeNode
 };
 struct AirTmp : NiPSysFieldModifier
 {
-    AirTmp* __thiscall FUN_00c2f5c0();
+    AirTmp* __thiscall NiPSysAirFieldModifier_Constructor();
     void __thiscall NiPSysAirFieldModifier_SetDirection(void*);
 };
 // @fnv 0x00c2fad0
@@ -51,10 +51,10 @@ NiObject* __thiscall NiPSysFieldModifier::Clone(CloningProcess& kCloning)
     AirTmp* pkObject;
     void* pMemory = BSFadeNode::operator new(0x68);
     if (pMemory)
-        pkObject = ((AirTmp*)pMemory)->FUN_00c2f5c0();
+        pkObject = ((AirTmp*)pMemory)->NiPSysAirFieldModifier_Constructor();
     else
         pkObject = 0;
-    FUN_00c32020(pkObject, kCloning);
+    NiPSysFieldModifier_CopyMembers(pkObject, kCloning);
     pkObject->NiPSysAirFieldModifier_SetDirection((char*)this + 0x40);
     return (NiObject*)pkObject;
 }
@@ -70,7 +70,7 @@ void* __cdecl CreateAirTmp()
 {
     AirTmp* p = (AirTmp*)A51BF0Base::operator new(0x68);
     if (p)
-        return p->FUN_00c2f5c0();
+        return p->NiPSysAirFieldModifier_Constructor();
     return 0;
 }
 
@@ -113,7 +113,7 @@ void AirTmp::NiPSysAirFieldModifier_SetDirection(void* pSource)
 struct SubObject40
 {
     int unk00;
-    bool FUN_00439090(void* other);
+    bool NiPoint3_OperatorNotEquals(void* other);
 };
 
 struct FUN_00c2fb10_cls
@@ -136,20 +136,21 @@ struct FUN_00c2fb10_cls
     int unk3c;
     SubObject40 m_40;
 
-    bool FUN_00c32060(void* other);
-    bool FUN_00c2fb10(void* other);
+    bool NiPSysFieldModifier_IsEqual(void* other);
+    bool NiPSysAirFieldModifier_IsEqual(void* other);
 };
 
 // @fnv 0x00c2fb10
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysAirFieldModifier::IsEqual | NiPSysAirFieldModifier.obj | tesv_win, hash, low
-bool FUN_00c2fb10_cls::FUN_00c2fb10(void* other)
+bool FUN_00c2fb10_cls::NiPSysAirFieldModifier_IsEqual(void* other)
 {
     FUN_00c2fb10_cls* p = (FUN_00c2fb10_cls*)other;
-    if (FUN_00c32060(other) == false)
+    if (NiPSysFieldModifier_IsEqual(other) == false)
     {
         return false;
     }
-    if (p->m_40.FUN_00439090(&m_40))
+    if (p->m_40.NiPoint3_OperatorNotEquals(&m_40))
         return false;
     return true;
 }
@@ -469,7 +470,7 @@ void __thiscall AirFieldModifier::NiStrnicmp(NiStream& stream)
 
 struct FUN_00c61f60_class
 {
-    unsigned char __thiscall FUN_00c28b60(int param);
+    unsigned char __thiscall NiThread_SystemSuspend(int param);
     unsigned char __thiscall FUN_00c2f4f0(int param);
 };
 
@@ -477,7 +478,7 @@ struct FUN_00c61f60_class
 // Only jumps to 0x0089feb0.
 unsigned char __thiscall FUN_00c61f60_class::FUN_00c2f4f0(int param)
 {
-    return FUN_00c28b60(param);
+    return NiThread_SystemSuspend(param);
 }
 
 struct NiPoint3
@@ -914,10 +915,10 @@ struct AirPoint3
     {}
     AirPoint3(float a, float b, float c) : x(a), y(b), z(c)
     {}
-    bool FUN_00439090(const AirPoint3&) const;
-    float FUN_00457910();
+    bool NiPoint3_OperatorNotEquals(const AirPoint3&) const;
+    float NiPoint3_UnitizeGetLength_2();
     void FUN_004a0c10();
-    AirPoint3 FUN_0053d280(float) const;
+    AirPoint3 NiPoint3_OperatorDivide(float) const;
     AirPoint3 operator+(const AirPoint3& v) const
     {
         return AirPoint3(x + v.x, y + v.y, z + v.z);
@@ -960,7 +961,7 @@ inline AirPoint3 operator*(float s, const AirPoint3& v)
 struct AirMatrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    AirPoint3 FUN_004b4500(const AirPoint3*) const;
+    AirPoint3 NiMatrix3_OperatorMultiply_3(const AirPoint3*) const;
 };
 struct AirTransform
 {
@@ -1044,13 +1045,13 @@ void AirModifier::NiPSysAirFieldModifier_Update(float time, AirParticles* apPart
     inverseTransform.FUN_0062c250(&ownerWorld, &sourceWorld);
     AirPoint3 fieldDirection;
     if (inheritRotation)
-        fieldDirection = ownerWorld.rotation.FUN_004b4500(&direction);
+        fieldDirection = ownerWorld.rotation.NiMatrix3_OperatorMultiply_3(&direction);
     else
         fieldDirection = direction;
     AirPoint3 unitVelocity = NiPoint3_ZERO;
-    if (previousPosition.FUN_00439090(DAT_011af220) && previousTime != 3.4028234663852886e38 && previousTime != time)
+    if (previousPosition.NiPoint3_OperatorNotEquals(DAT_011af220) && previousTime != 3.4028234663852886e38 && previousTime != time)
     {
-        unitVelocity = ((ownerWorld.position - previousPosition) * inheritVelocity).FUN_0053d280(time - previousTime);
+        unitVelocity = ((ownerWorld.position - previousPosition) * inheritVelocity).NiPoint3_OperatorDivide(time - previousTime);
     }
     previousTime = time;
     previousPosition = ownerWorld.position;
@@ -1059,7 +1060,7 @@ void AirModifier::NiPSysAirFieldModifier_Update(float time, AirParticles* apPart
         return;
     {
         AirPoint3 fieldVelocity = unitVelocity;
-        float speed = fieldVelocity.FUN_00457910();
+        float speed = fieldVelocity.NiPoint3_UnitizeGetLength_2();
         float fMinDot = 0.0f;
         if (enableSpread)
         {

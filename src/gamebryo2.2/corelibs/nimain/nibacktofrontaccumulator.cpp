@@ -72,20 +72,21 @@ void NiBackToFrontAccumulator::SortObjectsByDepth(int left, int right)
 }
 
 struct NiObject;
-unsigned char __stdcall FUN_00ba87d0(NiObject*);
+unsigned char __stdcall NiBSplineColorInterpolator_RegisterStreamables(NiObject*);
 // @fnv 0x00aa0ae0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBSplineCompColorInterpolator::RegisterStreamables | NiBSplineCompColorInterpolator.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: kStream
-unsigned char __stdcall FUN_00aa0ae0(NiObject* pkObject)
+unsigned char __stdcall NiBSplineCompColorInterpolator_RegisterStreamables(NiObject* pkObject)
 {
-    unsigned char r = FUN_00ba87d0(pkObject);
+    unsigned char r = NiBSplineColorInterpolator_RegisterStreamables(pkObject);
     return r != 0;
 }
 
 extern const char g_011f5f74_arg1[];
 // @fnv 0x00aa0e50
 // pdb: NiFloatExtraData::GetRTTI | NiFloatExtraData.obj | fnv360_0822_retail, udata, medium
-const char* __cdecl FUN_00aa0e50()
+const char* __cdecl NiFloatExtraData_GetRTTI()
 {
     return g_011f5f74_arg1;
 }
@@ -370,16 +371,17 @@ class BackToFront_aa0 : public FUN_00aa0fc0
     {}
     virtual void v00();
 
-    void FUN_00aa1000(BackToFront_aa0* pkClone, CloningProcess& kCloning);
-    BackToFront_aa0* FUN_00aa0f50(CloningProcess& kCloning);
+    void NiInterpolator_CopyMembers(BackToFront_aa0* pkClone, CloningProcess& kCloning);
+    BackToFront_aa0* NiBackToFrontAccumulator_CreateClone(CloningProcess& kCloning);
 };
 
 // @fnv 0x00aa0f50
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBackToFrontAccumulator::CreateClone | NiBackToFrontAccumulator.obj | tesv_win, caller_sim, low
-BackToFront_aa0* BackToFront_aa0::FUN_00aa0f50(CloningProcess& kCloning)
+BackToFront_aa0* BackToFront_aa0::NiBackToFrontAccumulator_CreateClone(CloningProcess& kCloning)
 {
     BackToFront_aa0* pkObject = new BackToFront_aa0;
-    FUN_00aa1000(pkObject, kCloning);
+    NiInterpolator_CopyMembers(pkObject, kCloning);
     return pkObject;
 }
 
@@ -563,10 +565,10 @@ class FUN_00aa0c00_cls : public NiBackToFrontAccumulator
 {
   public:
     void SortGeometriesBackToFront();
-    void FUN_00aa0b40(int iLeft, int iRight);
+    void NiBackToFrontAccumulator_SortObjectsByDepth(int iLeft, int iRight);
 };
 
-// Collects geometry pointers from m_pkGeometryList, computes their dot-product sort values against the camera view direction, and calls FUN_00aa0b40 to sort them.
+// Collects geometry pointers from m_pkGeometryList, computes their dot-product sort values against the camera view direction, and calls NiBackToFrontAccumulator_SortObjectsByDepth to sort them.
 // @fnv 0x00aa0c00
 // pdb: NiBackToFrontAccumulator::Sort | NiBackToFrontAccumulator.obj | fnv360_0721_beta, objrun_open, medium
 void FUN_00aa0c00_cls::SortGeometriesBackToFront()
@@ -598,7 +600,7 @@ void FUN_00aa0c00_cls::SortGeometriesBackToFront()
         m_pfGeometrySortValues[i] = ((NiAVObject*)m_ppGeometries[i])->GetBoundingVolume().GetNavMeshData() * kViewDir;
     }
 
-    FUN_00aa0b40(0, m_iGeometryCount - 1);
+    NiBackToFrontAccumulator_SortObjectsByDepth(0, m_iGeometryCount - 1);
 }
 
 typedef PoolAllocatorBase<NiBackToFrontListItem> NiBackToFrontItemPool;

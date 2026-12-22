@@ -262,14 +262,14 @@ struct C31F10ParticleInfo
     unsigned short m_usFirstValue;
     unsigned short m_usSecondValue;
 
-    void FUN_00c31f10(C31F10Stream& kStream);
+    void NiParticleInfo_LoadBinary(C31F10Stream& kStream);
 };
 
 // LoadBinary
 // @fnv 0x00c31f10
 // pdb: NiParticleInfo::LoadBinary | NiParticleInfo.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: kStream
-void C31F10ParticleInfo::FUN_00c31f10(C31F10Stream& kStream)
+void C31F10ParticleInfo::NiParticleInfo_LoadBinary(C31F10Stream& kStream)
 {
     m_kValue.LoadBinary(kStream);
     if (kStream.GetFileVersion() < 0x0a030005)

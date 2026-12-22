@@ -30,7 +30,7 @@ void __cdecl FUN_00bff8ad(int arg) { DAT_00d9b094(arg); }
 namespace f3m_00bff8b8 {
 // pdb: _Mtxdst | xmtx.obj | fnv360_0721_beta, objrun, medium
 // pdb params: _Mtx
-void __cdecl FUN_00bff8b8(LPCRITICAL_SECTION cs)
+void __cdecl _Mtxdst(LPCRITICAL_SECTION cs)
 {
     DeleteCriticalSection(cs);
 }
@@ -52,16 +52,16 @@ void __cdecl FUN_00bff8c3(void* mutex)
 // @f3 0x00bff487
 namespace f3m_00bff487 {
 namespace f3m_00bff487 {
-void* __cdecl FUN_00401000(unsigned int size);
+void* __cdecl OperatorNew(unsigned int size);
 void __cdecl FUN_00bff8ad(void* mtx);
 struct Mutex {
     void* _Mtx;
-    Mutex* FUN_00bff487();
+    Mutex* std__Mutex_Constructor();
 };
 // pdb: std::_Mutex::_Mutex | xmutex.obj | fnv360_0822_retail, call_gap, high
-Mutex* Mutex::FUN_00bff487()
+Mutex* Mutex::std__Mutex_Constructor()
 {
-    _Mtx = FUN_00401000(0x18);
+    _Mtx = OperatorNew(0x18);
     FUN_00bff8ad(_Mtx);
     return this;
 }
@@ -72,7 +72,7 @@ Mutex* Mutex::FUN_00bff487()
 namespace f3m_00bff49f {
 namespace f3m_00bff49f {
 void __cdecl FUN_00401010(void* p);
-void __cdecl FUN_00bff8b8(void* mtx);
+void __cdecl _Mtxdst(void* mtx);
 struct Mutex {
     void* _Mtx;
     void FUN_00bff49f();
@@ -80,7 +80,7 @@ struct Mutex {
 // pdb: std::_Mutex::~_Mutex | xmutex.obj | fnv360_0822_retail, call_gap, low
 void Mutex::FUN_00bff49f()
 {
-    FUN_00bff8b8(_Mtx);
+    _Mtxdst(_Mtx);
     FUN_00401010(_Mtx);
 }
 }
@@ -112,10 +112,10 @@ typedef void (__cdecl* AtexitFn)();
 extern AtexitFn DAT_01179ac0[10];
 extern unsigned int DAT_0106aaec;
 struct Init_atexit {
-    void FUN_00bff8f9();
+    void _Init_atexit_Destructor();
 };
 // pdb: _Init_atexit::~_Init_atexit | iosptrs.obj | tesv_win, udata, high
-void Init_atexit::FUN_00bff8f9()
+void Init_atexit::_Init_atexit_Destructor()
 {
     while (DAT_0106aaec < 10) {
         if (DAT_01179ac0[DAT_0106aaec++] != 0)
@@ -131,7 +131,7 @@ namespace f3m_00bff120 {
 struct Rmtx { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; };
 extern long DAT_0106aaa8;
 extern Rmtx DAT_01179848[4];
-void __cdecl FUN_00bff8b8(Rmtx* mtx);
+void __cdecl _Mtxdst(Rmtx* mtx);
 struct Init_locks {
     void FUN_00bff120();
 };
@@ -141,7 +141,7 @@ void Init_locks::FUN_00bff120()
 {
     if (InterlockedDecrement(&DAT_0106aaa8) < 0)
         for (int count = 0; count < 4; ++count)
-            FUN_00bff8b8(&DAT_01179848[count]);
+            _Mtxdst(&DAT_01179848[count]);
 }
 }
 }   // namespace f3m_00bff120

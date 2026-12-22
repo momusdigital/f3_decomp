@@ -31,13 +31,13 @@ struct NiBlendInterpolator
 struct NiBlendQuaternionInterpolator : NiBlendInterpolator
 {
     float m_kQuaternionValue[4];  // src: FNV360_PDB +0x30 (NiQuaternion)
-    void FUN_00a554c0(NiStream&);
+    void TESLevItem_LoadGame(NiStream&);
 };
 
 // @fnv 0x00a554c0
 // pdb: TESLevItem::LoadGame | TESLevItem.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void NiBlendQuaternionInterpolator::FUN_00a554c0(NiStream& kStream)
+void NiBlendQuaternionInterpolator::TESLevItem_LoadGame(NiStream& kStream)
 {
     NiBlendInterpolator::LoadBinary(kStream);
     ((RgbaColor*)m_kQuaternionValue)->LoadBinary(kStream);
@@ -63,7 +63,7 @@ struct NiBlendInterpolator
 struct NiBlendQuaternionInterpolator : NiBlendInterpolator
 {
     NiQuaternion m_kQuaternionValue;
-    void FUN_00a554e0(NiStream*);
+    void TESLevItem_Revert(NiStream*);
 };
 
 struct FUN_00a37ec0_tgt
@@ -74,7 +74,7 @@ struct FUN_00a37ec0_tgt
 // @fnv 0x00a554e0
 // pdb: TESLevItem::Revert | TESLevItem.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void NiBlendQuaternionInterpolator::FUN_00a554e0(NiStream* kStream)
+void NiBlendQuaternionInterpolator::TESLevItem_Revert(NiStream* kStream)
 {
     ((FUN_00a37ec0_tgt*)this)->FUN_00a37ec0(kStream);
     m_kQuaternionValue.SaveBinary(kStream);
@@ -162,9 +162,10 @@ struct NiInterpolator
 
 // Returns whether the given NiInterpolator is a quaternion interpolator by calling its IsQuaternionInterpolator method.
 // @fnv 0x00a55450
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBlendQuaternionInterpolator::InterpolatorIsCorrectType | NiBlendQuaternionInterpolator.obj | fnv360_0721_beta, objrun_open, low
 // pdb params: pkInterpolator
-bool __stdcall FUN_00a55450(NiInterpolator* pkInterpolator)
+bool __stdcall NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
     return pkInterpolator->IsQuaternionInterpolator();
 }
@@ -175,7 +176,7 @@ struct NiQuaternion
 };
 struct CloneOwner
 {
-    void FUN_00a37510(void*, void*);
+    void NiBlendInterpolator_CopyMembers(void*, void*);
 };
 struct FUN_00a55510_shell : NiBlendQuaternionInterpolator
 {
@@ -198,7 +199,7 @@ void* FUN_00a55510_shell::NiBlendQuaternionInterpolator_CreateClone(void* kCloni
     {
         pkObject = 0;
     }
-    ((CloneOwner*)this)->FUN_00a37510(pkObject, kCloning);
+    ((CloneOwner*)this)->NiBlendInterpolator_CopyMembers(pkObject, kCloning);
     *(NiQuaternion*)((NiBlendQuaternionInterpolator*)pkObject)->m_kQuaternionValue = *(NiQuaternion*)m_kQuaternionValue;
     return pkObject;
 }
@@ -215,7 +216,7 @@ struct FUN_00a555c0_shell
 
 struct FUN_00a556b0_shell
 {
-    bool FUN_00a556b0(float fTime, void* pkTarget, void* kValue);
+    bool NiBlendQuaternionInterpolator_BlendValues(float fTime, void* pkTarget, void* kValue);
 };
 
 struct FUN_00a55920_shell : NiBlendQuaternionInterpolator
@@ -237,7 +238,7 @@ bool FUN_00a55920_shell::Interpolate(float fTime, void* pkInterpTarget, NiQuater
     else if (ucCount > 0)
     {
         ((FUN_00a37260_shell*)this)->NormalizeWeights();
-        bReturnValue = ((FUN_00a556b0_shell*)this)->FUN_00a556b0(fTime, pkInterpTarget, kValue);
+        bReturnValue = ((FUN_00a556b0_shell*)this)->NiBlendQuaternionInterpolator_BlendValues(fTime, pkInterpTarget, kValue);
     }
     m_fLastTime = fTime;
     return bReturnValue;
@@ -414,7 +415,7 @@ struct NiQuat
         y = q.y + fY;
         z = q.z + fZ;
     }
-    NiQuat FUN_00a39120(float f) const;
+    NiQuat NiQuaternion_OperatorMultiply(float f) const;
     void FUN_00a38560();
     void SetValues(float fW, float fX, float fY, float fZ)
     {
@@ -505,12 +506,12 @@ struct QBlendInterp
             fTime = kItem.m_fLastEvaluationTime;
         return fTime != DAT_0109696c;
     }
-    bool FUN_00a556b0(float fTime, void* pkTarget, NiQuat& kValue);
+    bool NiBlendQuaternionInterpolator_BlendValues(float fTime, void* pkTarget, NiQuat& kValue);
 };
 // @fnv 0x00a556b0
 // pdb: NiBlendQuaternionInterpolator::BlendValues | NiBlendQuaternionInterpolator.obj | fnv360_0721_beta, objrun, medium
 // pdb params: fTime, pkInterpTarget, kValue
-bool QBlendInterp::FUN_00a556b0(float fTime, void* pkTarget, NiQuat& kValue)
+bool QBlendInterp::NiBlendQuaternionInterpolator_BlendValues(float fTime, void* pkTarget, NiQuat& kValue)
 {
     m_kValue.SetValues(0.0f, 0.0f, 0.0f, 0.0f);
     bool bModified = false;
@@ -532,8 +533,8 @@ bool QBlendInterp::FUN_00a556b0(float fTime, void* pkTarget, NiQuat& kValue)
                     if (fCos < 0.0f)
                         kQuat = kQuat.Negate();
                 }
-                kQuat = kQuat.FUN_00a39120(m_pInterpArray[uc].m_fNormalizedWeight);
-                m_kValue = m_kValue.FUN_00a39120(fTotalWeight);
+                kQuat = kQuat.NiQuaternion_OperatorMultiply(m_pInterpArray[uc].m_fNormalizedWeight);
+                m_kValue = m_kValue.NiQuaternion_OperatorMultiply(fTotalWeight);
                 float fZ = m_kValue.z;
                 float fY = m_kValue.y;
                 float fX = m_kValue.x;

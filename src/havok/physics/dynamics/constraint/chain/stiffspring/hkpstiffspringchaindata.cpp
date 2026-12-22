@@ -4,8 +4,9 @@
 #include "havok/hkpStiffSpringChainData.h"
 
 // @fnv 0x00e3af30
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpStiffSpringChainData::getType | hkpStiffSpringChainData.obj | fnv360_0822_retail, objrun_open, low
-int __cdecl FUN_00e3af30()
+int __cdecl hkpStiffSpringChainData_getType()
 {
     return 0x64;
 }
@@ -23,13 +24,13 @@ struct ConstraintInfo
 class hkpStiffSpringChain : public hkpStiffSpringChainData
 {
   public:
-    void FUN_00e3af40(ConstraintInfo& info);
+    void hkpStiffSpringChainData_getConstraintInfo(ConstraintInfo& info);
 };
 
 // @fnv 0x00e3af40
 // pdb: hkpStiffSpringChainData::getConstraintInfo | hkpStiffSpringChainData.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: info
-void hkpStiffSpringChain::FUN_00e3af40(ConstraintInfo& info)
+void hkpStiffSpringChain::hkpStiffSpringChainData_getConstraintInfo(ConstraintInfo& info)
 {
     info.m_kBridgeAtoms = &m_kBridgeAtoms;
     info.m_iSolverResultCount = 0;

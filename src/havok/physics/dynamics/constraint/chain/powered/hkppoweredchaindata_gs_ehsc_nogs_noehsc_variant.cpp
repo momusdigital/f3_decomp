@@ -108,7 +108,7 @@ struct Vector
 struct Rotation
 {
     Vector col[3];
-    void FUN_00cb2d90(const Vector*);
+    void hkRotation_set_2(const Vector*);
 };
 struct Transform
 {
@@ -201,10 +201,10 @@ struct MemoryAllocator
     virtual void f3();
     virtual void freeBlock(void*, int);
 };
-void __cdecl FUN_00c908c0(MemoryAllocator*, void*, int, int);
+void __cdecl InitSetting_iMaxArrowsInQuiver(MemoryAllocator*, void*, int, int);
 void __cdecl ResizeAudioStream(void*, void*, int);
 extern "C" void __cdecl AppendEventRecord(const QueryInput*, QueryOutput*, char*, int);
-char* __cdecl FUN_00dd13e0(char*, int);
+char* __cdecl hkJacobianPoweredChainSchema_getAngularJacobians(char*, int);
 void __cdecl WriteInputHeader(BuildInfo*, const QueryInput*, QueryOutput*);
 struct Entity
 {
@@ -319,7 +319,7 @@ template <class T, int N> struct InplaceArray
             int next = c * 2;
             if (n >= next)
                 next = n;
-            FUN_00c908c0(heap, this, next, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(heap, this, next, sizeof(T));
         }
         for (int j = n; j < size; ++j)
             data[j].~T();
@@ -357,7 +357,7 @@ __forceinline char* angularAndKeep(char* lin, QueryOutput& out, int n, char*& ke
 {
     char* p = out.jacobian;
     keep = lin;
-    return FUN_00dd13e0(p, n);
+    return hkJacobianPoweredChainSchema_getAngularJacobians(p, n);
 }
 struct PoweredChain : hkpPoweredChainData
 {
@@ -402,22 +402,22 @@ struct F3ConstraintInfo {
 template<class T> __forceinline void swapF3(T& x, T& y) { T t(x); x = y; y = t; }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_010f3170;
-struct ChainAllocatorF3 { void __thiscall FUN_008f6d90(void*,int,int); };
-void __cdecl FUN_00901e90(void*,int,int);
-void __cdecl FUN_00901f10(void*,int);
+struct ChainAllocatorF3 { void __thiscall hkThreadMemory_deallocateChunk(void*,int,int); };
+void __cdecl hkArrayUtil__reserve(void*,int,int);
+void __cdecl hkArrayUtil__reserveMore(void*,int);
 template<class T,int N> struct ArrayF3 {
  T* data; int size,capacity; T storage[N];
  ArrayF3():data(storage),size(0),capacity(0x80000000|N) {}
  __forceinline T& operator[](int i) { return data[i]; }
  __forceinline void SetSizeAndGrow(int n) {
- int c=capacity&0x3fffffff; if(c<n) {int next=(n<c*2)?c*2:n; FUN_00901e90(this,next,sizeof(T));}
+ int c=capacity&0x3fffffff; if(c<n) {int next=(n<c*2)?c*2:n; hkArrayUtil__reserve(this,next,sizeof(T));}
  for(int j=n;j<size;++j) data[j].~T();
  for(int j=size;j<n;++j) new(data+j) T;
  size=n;
  }
  __forceinline void pushBackUnchecked(const T& x) { data[size]=x; ++size; }
- __forceinline void AddBack(const T& x) { if(size==(capacity&0x3fffffff)) FUN_00901f10(this,sizeof(T)); data[size]=x; ++size; }
- __forceinline void clear() { if((capacity&0x80000000)==0) { int c=capacity&0x3fffffff; ChainAllocatorF3* a=(ChainAllocatorF3*)TlsGetValue(DAT_010f3170); a->FUN_008f6d90(data,c*sizeof(T),0x17); } }
+ __forceinline void AddBack(const T& x) { if(size==(capacity&0x3fffffff)) hkArrayUtil__reserveMore(this,sizeof(T)); data[size]=x; ++size; }
+ __forceinline void clear() { if((capacity&0x80000000)==0) { int c=capacity&0x3fffffff; ChainAllocatorF3* a=(ChainAllocatorF3*)TlsGetValue(DAT_010f3170); a->hkThreadMemory_deallocateChunk(data,c*sizeof(T),0x17); } }
 };
 __forceinline void F3ChainQuaternion::setTransformedPos(const F3ChainTransform& t,const F3ChainQuaternion& p) {
  F3ChainQuaternion& o=*this;
@@ -497,10 +497,10 @@ struct F3QueryInput {
  F3ChainTransform* transformA; F3ChainTransform* transformB; int unk40,unk44;
  ChainF3* chain; char* runtime; int unk50,unk54,unk58,unk5c;
 };
-char* __cdecl FUN_00a523f0(char*);
-void __cdecl FUN_00a4e400(F3QueryInput*);
-void __cdecl FUN_00a4fe70(F3ChainQuaternion*,F3ChainQuaternion*,float,F3QueryInput*,char*);
-void __cdecl FUN_009f9580(F3ChainQuaternion*,F3QueryInput*,char*,float*);
+char* __cdecl hkJacobianPoweredChainSchema_getLinearJacobians(char*);
+void __cdecl hkLoadVelocityAccumulators(F3QueryInput*);
+void __cdecl hkStabilizedBallSocketConstraintBuildJacobian_noSchema(F3ChainQuaternion*,F3ChainQuaternion*,float,F3QueryInput*,char*);
+void __cdecl hk1dAngularVelocityMotorBeginJacobian(F3ChainQuaternion*,F3QueryInput*,char*,float*);
 void __cdecl FUN_00a50540(void*,MotorInput*,MotorOutput*);
 struct F3MotorDispatch : hkpPoweredChainData
 {
@@ -555,7 +555,7 @@ void PoweredChain::hkpPoweredChainData_buildJacobian(const QueryInput& rawInput,
     query.virtualMass = query.unk08;
     query.rhsFactor = 1.0f;
     char* jacobian;
-    char* states = angularAndKeep(FUN_00a523f0(output.jacobian), output, count, jacobian);
+    char* states = angularAndKeep(hkJacobianPoweredChainSchema_getLinearJacobians(output.jacobian), output, count, jacobian);
     for (int i = 0; i < count; ++i)
     {
         query.offsetA = query.offsetB;
@@ -567,8 +567,8 @@ void PoweredChain::hkpPoweredChainData_buildJacobian(const QueryInput& rawInput,
         F3ChainQuaternion pivotA, pivotB;
         pivotA.setTransformedPos(*query.transformA, getF3Info(*this, i).pivotA);
         pivotB.setTransformedPos(*query.transformB, getF3Info(*this, i).pivotB);
-        FUN_00a4e400(&query);
-        FUN_00a4fe70(&pivotA, &pivotB, m_fMaximumAngularImpulse, &query, jacobian);
+        hkLoadVelocityAccumulators(&query);
+        hkStabilizedBallSocketConstraintBuildJacobian_noSchema(&pivotA, &pivotB, m_fMaximumAngularImpulse, &query, jacobian);
         jacobian += 0x90;
         F3ChainQuaternion rotationA, rotationB;
         rotationA.FUN_00924360(reinterpret_cast<hkRotation*>(&query.transformA->rotation));
@@ -613,7 +613,7 @@ void PoweredChain::hkpPoweredChainData_buildJacobian(const QueryInput& rawInput,
             MotorState* __restrict motorStates = static_cast<MotorState*>(reinterpret_cast<F3MotorDispatch*>(this)->motorStep(solverResults));
             motorInput.state.unk00 = 0.0f;
             motorInput.state.unk04 = 0.0f;
-            FUN_009f9580(&direction, &query, states, &motorInput.currentVelocity);
+            hk1dAngularVelocityMotorBeginJacobian(&direction, &query, states, &motorInput.currentVelocity);
             motorInput.positionError = reinterpret_cast<float*>(&error)[axis];
             motorInput.deltaTarget = reinterpret_cast<float*>(&oldError)[axis];
             motorInput.step = &query;

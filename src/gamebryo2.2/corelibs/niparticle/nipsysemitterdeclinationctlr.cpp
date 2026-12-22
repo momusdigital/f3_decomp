@@ -31,7 +31,7 @@ void NiPSysEmitterDeclinationCtlr::FUN_00c2b9b0(float fValue)
 
 struct NiObject;
 
-__declspec(nothrow) NiObject* __cdecl FUN_00a7d330(void* p);
+__declspec(nothrow) NiObject* __cdecl NiGetViewerString_2(void* p);
 
 struct ObjArray
 {
@@ -41,14 +41,14 @@ struct ObjArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    __declspec(nothrow) void FUN_0096ad30(unsigned int uiMaxSize);
-    __declspec(nothrow) void FUN_0096ae90(unsigned int uiIndex, NiObject* const& element);
+    __declspec(nothrow) void NiTArray_SetSize_3(unsigned int uiMaxSize);
+    __declspec(nothrow) void NiTArray_SetAt(unsigned int uiIndex, NiObject* const& element);
     void Add(NiObject* const& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
-        FUN_0096ae90(uiIndex, element);
+            NiTArray_SetSize_3(uiIndex + m_usGrowBy);
+        NiTArray_SetAt(uiIndex, element);
     }
 };
 
@@ -81,15 +81,15 @@ struct S_00c2b9c0_Obj : S_00c2b9c0_Base
 };
 struct FUN_00c2b9c0_class
 {
-    void FUN_00c32de0(S_00c2b9c0_Base* obj, unsigned int a) throw();
+    void NiPSysModifierBoolCtlr_CopyMembers(S_00c2b9c0_Base* obj, unsigned int a) throw();
     S_00c2b9c0_Base* CreateObject(unsigned int a) throw();
 };
-// Allocates a new S_00c2b9c0_Obj, initializes it via FUN_00c32de0 with a, and returns it as S_00c2b9c0_Base.
+// Allocates a new S_00c2b9c0_Obj, initializes it via NiPSysModifierBoolCtlr_CopyMembers with a, and returns it as S_00c2b9c0_Base.
 // @fnv 0x00c2b9c0
 // pdb: NiPSysEmitterDeclinationCtlr::CreateClone | NiPSysEmitterDeclinationCtlr.obj | tesv_win, caller_sim, low
 S_00c2b9c0_Base* FUN_00c2b9c0_class::CreateObject(unsigned int a) throw()
 {
     S_00c2b9c0_Base* p = new S_00c2b9c0_Obj;
-    FUN_00c32de0(p, a);
+    NiPSysModifierBoolCtlr_CopyMembers(p, a);
     return p;
 }

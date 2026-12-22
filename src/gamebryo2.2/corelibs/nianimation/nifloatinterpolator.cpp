@@ -71,14 +71,14 @@ extern GlobalObjectO2_00a7b610 g_011f3738;
 
 // @fnv 0x00a3c380
 // pdb: BSMultiBoundAABB::GetRTTI | BGSPrimitive.obj | fnv360_0822_retail, vtable_prefix, medium
-const GlobalObjectO2_00a7b610* __cdecl FUN_00a3c380()
+const GlobalObjectO2_00a7b610* __cdecl BSMultiBoundAABB_GetRTTI()
 {
     return &g_011f3738;
 }
 
 struct FloatDataHelper
 {
-    void FUN_00a3cc40(float a, float b);
+    void NiFloatData_GuaranteeKeysAtStartAndEnd(float a, float b);
 };
 struct FloatInterpView
 {
@@ -86,14 +86,14 @@ struct FloatInterpView
     FloatDataHelper* m_spFloatData;
 };
 
-// If m_spFloatData is set, forwards the two float arguments to its FUN_00a3cc40 method.
+// If m_spFloatData is set, forwards the two float arguments to its NiFloatData_GuaranteeKeysAtStartAndEnd method.
 // @fnv 0x00a3c540
 // pdb: NiFloatInterpolator::SetPoseValue | NiFloatInterpolator.obj | fnv360_0822_debug, objrun_sim, low, conflict (skyrim: NiFloatInterpolator::GuaranteeTimeRange)
 // pdb params: fPoseValue
 void __fastcall FUN_00a3c540(FloatInterpView* self, int edx, float m_fStartTime, float m_fMaximumDistance)
 {
     if (self->m_spFloatData)
-        self->m_spFloatData->FUN_00a3cc40(m_fStartTime, m_fMaximumDistance);
+        self->m_spFloatData->NiFloatData_GuaranteeKeysAtStartAndEnd(m_fStartTime, m_fMaximumDistance);
 }
 
 struct FUN_00a3c500_shell : NiFloatInterpolator
@@ -196,7 +196,7 @@ unsigned char NiFloatInterpolatorShell_00a3c3f0::FUN_00a3c3f0(unsigned int unuse
 
 struct NiBaseEqualityView
 {
-    unsigned char FUN_00c85800(const NiObject* other);
+    unsigned char bhkCharacterProxy_IsEqual(const NiObject* other);
 };
 struct NiFloatDataEqualityView
 {
@@ -234,7 +234,7 @@ struct NiFloatInterpolatorEquality : NiFloatInterpolator
 // pdb params: kStream
 bool NiFloatInterpolatorEquality::FUN_00a3c5e0(const NiObject* otherObject)
 {
-    if (!reinterpret_cast<NiBaseEqualityView*>(this)->FUN_00c85800(otherObject))
+    if (!reinterpret_cast<NiBaseEqualityView*>(this)->bhkCharacterProxy_IsEqual(otherObject))
         return false;
     const NiFloatInterpolator* other = static_cast<const NiFloatInterpolator*>(otherObject);
     if (m_fFloatValue != other->m_fFloatValue)
@@ -292,7 +292,7 @@ template <class T> class A3C640Pointer
 class A3C640FloatDataOps : public A3C640FloatData
 {
   public:
-    void FUN_00a3ce20(float m_fStartTime, float m_fMaximumDistance, A3C640Pointer<A3C640FloatData>& spNewData) const
+    void NiFloatData_GetSequenceData(float m_fStartTime, float m_fMaximumDistance, A3C640Pointer<A3C640FloatData>& spNewData) const
         throw();
 };
 
@@ -306,7 +306,7 @@ class A3C640Interpolator
     A3C640FloatDataOps* m_spFloatData;
     unsigned int m_uiLastKeyIndex;
 
-    A3C640Interpolator* FUN_00a57050(float m_fStartTime, float m_fMaximumDistance) const throw();
+    A3C640Interpolator* NiInterpolator_GetSequenceInterpolator(float m_fStartTime, float m_fMaximumDistance) const throw();
     void SetFloatData(A3C640FloatData* pkFloatData) throw();
 
     A3C640Interpolator* FUN_00a3c640(float m_fStartTime, float m_fMaximumDistance) const;
@@ -316,11 +316,11 @@ class A3C640Interpolator
 // pdb: NiFloatInterpolator::`scalar deleting destructor' | NiFloatInterpolator.obj | fnv360_0721_beta, objrun, low, conflict (bridge: NiFloatInterpolator::GetSequenceInterpolator)
 A3C640Interpolator* A3C640Interpolator::FUN_00a3c640(float m_fStartTime, float m_fMaximumDistance) const
 {
-    A3C640Interpolator* pkSeqInterp = FUN_00a57050(m_fStartTime, m_fMaximumDistance);
+    A3C640Interpolator* pkSeqInterp = NiInterpolator_GetSequenceInterpolator(m_fStartTime, m_fMaximumDistance);
     if (m_spFloatData && pkSeqInterp)
     {
         A3C640Pointer<A3C640FloatData> spNewFloatData;
-        m_spFloatData->FUN_00a3ce20(m_fStartTime, m_fMaximumDistance, spNewFloatData);
+        m_spFloatData->NiFloatData_GetSequenceData(m_fStartTime, m_fMaximumDistance, spNewFloatData);
         pkSeqInterp->SetFloatData(spNewFloatData);
         pkSeqInterp->m_uiLastKeyIndex = 0;
     }
@@ -491,14 +491,14 @@ class C940FloatInterpolator
     C940Pointer<C940FloatData> m_spFloatData;
 
     void BaseGetViewerStrings(C940StringArray* pkStrings);
-    void FUN_00a3c940(C940StringArray* pkStrings);
+    void NiFloatInterpolator_GetViewerStrings(C940StringArray* pkStrings);
 };
 
 // Appends the base viewer strings plus the class name, m_fFloatValue and m_spFloatData entries to pkStrings.
 // @fnv 0x00a3c940
 // pdb: NiFloatInterpolator::GetViewerStrings | NiFloatInterpolator.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void C940FloatInterpolator::FUN_00a3c940(C940StringArray* pkStrings)
+void C940FloatInterpolator::NiFloatInterpolator_GetViewerStrings(C940StringArray* pkStrings)
 {
     BaseGetViewerStrings(pkStrings);
     pkStrings->Add(C940GetViewerString(g_pcC940ClassName));
@@ -565,7 +565,7 @@ template <class T> inline void SerializeValue(NiStreamW& kStream, const T& value
 class FUN_00a95ca0_helper
 {
   public:
-    void FUN_00a95ca0(NiStreamW* pkStream);
+    void TESCreature_Revert(NiStreamW* pkStream);
 };
 
 class NiFloatInterpolatorW : public FUN_00a95ca0_helper
@@ -585,7 +585,7 @@ class NiFloatInterpolatorW : public FUN_00a95ca0_helper
 // pdb params: kStream
 void NiFloatInterpolatorW::SaveToStream(NiStreamW& kStream)
 {
-    FUN_00a95ca0(&kStream);
+    TESCreature_Revert(&kStream);
     SerializeValue(kStream, m_fFloatValue);
     kStream.SaveLinkID(m_spFloatData);
 }
@@ -678,7 +678,7 @@ void FUN_00a3c420_cls::NiFloatInterpolator_Collapse()
     }
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern float DAT_0109a918;
 class FUN_00a3ca10
 {
@@ -697,7 +697,7 @@ class A3C8D0_Object : public FUN_00a3ca10
 
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     A3C8D0_Object() : m_0C(DAT_0109a918), m_10(0)
     {}

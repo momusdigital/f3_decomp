@@ -39,7 +39,7 @@ struct __declspec(align(16)) Vec4
 
 // pdb: hkpTriangleUtil::isDegenerate | hkpTriangleUtil.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: a, b, c, tolerance
-hkBool __cdecl FUN_00a564b0(const Vec4& a, const Vec4& b, const Vec4& c, float tolerance)
+hkBool __cdecl hkpTriangleUtil_isDegenerate(const Vec4& a, const Vec4& b, const Vec4& c, float tolerance)
 {
     Vec4 e1;
     e1.SetSub3(a, b);
@@ -170,7 +170,7 @@ private:
 
 }
 
-float FUN_00954db0(float sina, float cosa);
+float hkMath_atan2fApproximation(float sina, float cosa);
 
 namespace cru_a50370 {
 
@@ -204,7 +204,7 @@ __forceinline void inlineCalcRelativeAngle(const Vec4& twistAinWorld, const Vec4
 
     Real d1 = frame.getColumn(1).dot3(planeAinWorld);
     Real d2 = frame.getColumn(2).dot3(planeAinWorld);
-    Real currentAngle = FUN_00954db0(d1, d2);
+    Real currentAngle = hkMath_atan2fApproximation(d1, d2);
     angleOut = currentAngle;
     axisOut = twistWs;
 }
@@ -213,7 +213,7 @@ __forceinline void inlineCalcRelativeAngle(const Vec4& twistAinWorld, const Vec4
 
 // pdb: hkInternalConstraintUtils_calcRelativeAngle | hkpInternalConstraintUtils.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: twistAxisAinWorld, twistAxisBinWorld, planeAxisAinWorld, planeAxisBinWorld, axisOut, angleOut
-void __cdecl FUN_00a50370(const cru_a50370::Vec4& twistAinWorld, const cru_a50370::Vec4& twistBinWorld,
+void __cdecl hkInternalConstraintUtils_calcRelativeAngle(const cru_a50370::Vec4& twistAinWorld, const cru_a50370::Vec4& twistBinWorld,
                           const cru_a50370::Vec4& planeAinWorld, const cru_a50370::Vec4& planeBinWorld,
                           cru_a50370::Vec4& axisOut, cru_a50370::PadSpu<float>& angleOut)
 {
@@ -224,6 +224,7 @@ void __cdecl FUN_00a50370(const cru_a50370::Vec4& twistAinWorld, const cru_a5037
 }   // namespace f3m_00a50370
 
 // @f3 0x00a54420
+// name: medium confidence, the symbol link and a separate reading agree
 extern double DAT_00dfc230;
 namespace f3m_00a54420 {
 // hkpMoppLongRayVirtualMachine::queryLongRay (Havok 5.5): store the query context, then start the ray query on the
@@ -297,7 +298,7 @@ struct LongRayVirtualMachine
 
     void queryRayOnTree(const QueryInt* query, const unsigned char* PC, QueryFloat* fq, int level);
     __forceinline void startQuery(const MoppCode* code, const ShapeRayCastInput& input, const RayHitCollector* collector);
-    void FUN_00a54420(const void* collection, const MoppCode* code, const ShapeRayCastInput& input, const void* body, const RayHitCollector* collector);
+    void hkpMoppLongRayVirtualMachine_queryLongRay(const void* collection, const MoppCode* code, const ShapeRayCastInput& input, const void* body, const RayHitCollector* collector);
 };
 
 __forceinline void LongRayVirtualMachine::startQuery(const MoppCode* code, const ShapeRayCastInput& input, const RayHitCollector* collector)
@@ -331,7 +332,7 @@ __forceinline void LongRayVirtualMachine::startQuery(const MoppCode* code, const
 
 // pdb: hkpMoppLongRayVirtualMachine::queryLongRay | hkpMoppLongRayVirtualMachine.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: collection, code, input, body, collector
-void f3o_a54420::LongRayVirtualMachine::FUN_00a54420(const void* collection, const MoppCode* code, const ShapeRayCastInput& input, const void* body, const RayHitCollector* collector)
+void f3o_a54420::LongRayVirtualMachine::hkpMoppLongRayVirtualMachine_queryLongRay(const void* collection, const MoppCode* code, const ShapeRayCastInput& input, const void* body, const RayHitCollector* collector)
 {
     m_collection = collection;
 
@@ -372,11 +373,11 @@ struct VecArray {
     __forceinline Vec4& operator[](int index) { return data[index]; }
     __forceinline const Vec4& operator[](int index) const { return data[index]; }
 };
-void __cdecl FUN_00a59d00(VecArray* points);
+void __cdecl hkGeomConvexHullBuilder_removeFlaggedVertices(VecArray* points);
 }
 
 // pdb: hkGeomConvexHullBuilder::removeCollinearVertices | hkGeomConvexHullBuilder.obj | tesv_win, call_seq, medium
-void __cdecl FUN_00a5b5d0(f3m_00a5b5d0::VecArray* points, float tolerance)
+void __cdecl hkGeomConvexHullBuilder_removeCollinearVertices(f3m_00a5b5d0::VecArray* points, float tolerance)
 {
     using namespace f3m_00a5b5d0;
     for (int i = 0; i < points->getSize(); i++)
@@ -413,7 +414,7 @@ void __cdecl FUN_00a5b5d0(f3m_00a5b5d0::VecArray* points, float tolerance)
             }
         }
     }
-    FUN_00a59d00(points);
+    hkGeomConvexHullBuilder_removeFlaggedVertices(points);
 }
 }   // namespace f3m_00a5b5d0
 
@@ -467,7 +468,7 @@ struct Aabb
 
 struct ThreadMemory
 {
-    void FUN_008f6d90(void* p, int numBytes, int memoryClass);
+    void hkThreadMemory_deallocateChunk(void* p, int numBytes, int memoryClass);
 };
 
 __forceinline ThreadMemory* getThreadMemory()
@@ -477,7 +478,7 @@ __forceinline ThreadMemory* getThreadMemory()
 
 template <class T> __forceinline void deallocateChunk(T*& p, int n, int memoryClass)
 {
-    getThreadMemory()->FUN_008f6d90(p, n * sizeof(T), memoryClass);
+    getThreadMemory()->hkThreadMemory_deallocateChunk(p, n * sizeof(T), memoryClass);
 }
 
 struct KeyArray
@@ -602,6 +603,7 @@ weld_a55e90::hkBool __cdecl hkpMeshWeldingUtility_calcBitcodeForTriangleEdge(con
 }   // namespace f3m_00a55e90
 
 // @f3 0x00a57ba0
+// name: inferred, medium confidence (two separate readings agree): hkGeometryUtility::createVerticesFromPlaneEquations
 #include <windows.h>
 extern unsigned long DAT_010f3170;
 extern unsigned long DAT_0116913c;
@@ -616,14 +618,14 @@ struct __declspec(align(16)) Vec4 {
         x=v.x; y=v.y; z=v.z; w=v.w;
     }
 };
-void __cdecl FUN_00901f10(void* array, int elemSize);
-void __cdecl FUN_00901e90(void* array, int capacity, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(void* array, int elemSize);
+void __cdecl hkArrayUtil__reserve(void* array, int capacity, int elemSize);
 
 struct Vec4Array {
     Vec4* data;
     int size, capFlags;
     __forceinline void PushBack(const Vec4& v) {
-        if (size == (capFlags & 0x3fffffff)) FUN_00901f10(this,16);
+        if (size == (capFlags & 0x3fffffff)) hkArrayUtil__reserveMore(this,16);
         data[size++] = v;
     }
     __forceinline void SetSize(int n) {
@@ -631,7 +633,7 @@ struct Vec4Array {
         if (capacity < n) {
             int grown = capacity * 2;
             if (n >= grown) grown=n;
-            FUN_00901e90(this,grown,16);
+            hkArrayUtil__reserve(this,grown,16);
         }
         size=n;
     }
@@ -646,7 +648,7 @@ struct Router {
     int r24;
     char* boundary;
     char* limit;
-    void FUN_008f6d90(void* p, int bytes, int tag);
+    void hkThreadMemory_deallocateChunk(void* p, int bytes, int tag);
 };
 
 __forceinline Router* Memory() {
@@ -694,7 +696,7 @@ struct LocalVec4Array {
         if (p==r->boundary) r->releaseStack(p);
         if (!(capFlags&0x80000000)) {
             int capacity=capFlags&0x3fffffff;
-            Memory()->FUN_008f6d90(data,capacity*16,0x17);
+            Memory()->hkThreadMemory_deallocateChunk(data,capacity*16,0x17);
         }
     }
 };
@@ -712,7 +714,7 @@ struct LocalEdges : EdgeArray {
     __forceinline ~LocalEdges() {
         if (!(capFlags&0x80000000)) {
             int capacity=capFlags&0x3fffffff;
-            Memory()->FUN_008f6d90(data,capacity*sizeof(Edge),0x17);
+            Memory()->hkThreadMemory_deallocateChunk(data,capacity*sizeof(Edge),0x17);
         }
     }
     __forceinline void PushBack(const Edge& e) {
@@ -720,12 +722,12 @@ struct LocalEdges : EdgeArray {
     }
 };
 
-void __cdecl FUN_00a56e20(Vec4* data,int lo,int hi,int (__cdecl* compare)(const void*,const void*));
+void __cdecl hkAlgorithm_quickSortRecursive(Vec4* data,int lo,int hi,int (__cdecl* compare)(const void*,const void*));
 int __cdecl FUN_00a58a60(const void* a,const void* b);
 int __cdecl FUN_00a578b0(LocalVec4Array* planes,int* i0,int* i1,Seed* a,Seed* b);
 void __cdecl FUN_00a56fa0(LocalVec4Array* planes,int a,int b,int c,Vec4* out);
 void __cdecl FUN_00a57690(Edge* edge,LocalVec4Array* planes,EdgeArray* edges,Vec4Array* verts);
-void __cdecl FUN_00a59780(float tolerance,Vec4Array* verts,int* count);
+void __cdecl hkGeomConvexHullBuilder_weldXsortedVertices(float tolerance,Vec4Array* verts,int* count);
 
 // Fake match: expose the side-effect contract of this geometric query so
 // that its input and result pointers do not escape the reconstructed unit.
@@ -739,7 +741,7 @@ struct PairArray {
     ~PairArray() {
         if (!(capFlags&0x80000000)) {
             int cap=capFlags&0x3fffffff;
-            Memory()->FUN_008f6d90(data,cap*sizeof(Pair),0x17);
+            Memory()->hkThreadMemory_deallocateChunk(data,cap*sizeof(Pair),0x17);
         }
     }
     bool Contains(int a,int b) const {
@@ -747,7 +749,7 @@ struct PairArray {
         return false;
     }
     void Add(int a,int b) {
-        if (size==(capFlags&0x3fffffff)) FUN_00901f10(this,sizeof(Pair));
+        if (size==(capFlags&0x3fffffff)) hkArrayUtil__reserveMore(this,sizeof(Pair));
         data[size].i0=a; data[size].i1=b; ++size;
     }
 };
@@ -789,14 +791,14 @@ int __cdecl FUN_00a578b0(LocalVec4Array* planes,int* i0,int* i1,Seed* lower,Seed
 }
 }
 
-int __cdecl FUN_00a57ba0(const f3m_00a57ba0::Vec4Array& planesIn,f3m_00a57ba0::Vec4Array& verts)
+int __cdecl hkGeometryUtility_createVerticesFromPlaneEquations(const f3m_00a57ba0::Vec4Array& planesIn,f3m_00a57ba0::Vec4Array& verts)
 {
     using namespace f3m_00a57ba0;
     TimerMark("TtplanesToVerts");
     LocalVec4Array planes(planesIn.size);
     planes.size=planesIn.size;
     for (int i=0;i<planes.size;++i) planes.data[i]=planesIn.data[i];
-    if (planes.size>1) FUN_00a56e20(planes.data,0,planes.size-1,FUN_00a58a60);
+    if (planes.size>1) hkAlgorithm_quickSortRecursive(planes.data,0,planes.size-1,FUN_00a58a60);
 
     Seed a,b;
     int indices[2];
@@ -852,10 +854,10 @@ int __cdecl FUN_00a57ba0(const f3m_00a57ba0::Vec4Array& planesIn,f3m_00a57ba0::V
         }
         verts.SetSize((int)(dst-verts.data));
     }
-    if (verts.size>1) FUN_00a56e20(verts.data,0,verts.size-1,FUN_00a58a60);
+    if (verts.size>1) hkAlgorithm_quickSortRecursive(verts.data,0,verts.size-1,FUN_00a58a60);
     {
         int count;
-        FUN_00a59780(2e-5f,&verts,&count);
+        hkGeomConvexHullBuilder_weldXsortedVertices(2e-5f,&verts,&count);
     }
     TimerMark("Et");
     return 0;
@@ -863,8 +865,9 @@ int __cdecl FUN_00a57ba0(const f3m_00a57ba0::Vec4Array& planesIn,f3m_00a57ba0::V
 }   // namespace f3m_00a57ba0
 
 // @f3 0x00a51540
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00a51540 {
-// FUN_00a51540 = Havok 5.5.0 hkBallSocketChainBuildJacobian (hkpConstraintSolver.lib, hkpChainBuildJacobian.obj).
+// hkBallSocketChainBuildJacobian = Havok 5.5.0 hkBallSocketChainBuildJacobian (hkpConstraintSolver.lib, hkpChainBuildJacobian.obj).
 // Written from the Havok 5.5.0 SDK headers and the library objects' debug records;
 // cut to one file with hktrim.py. Reconstructed (headers not shipped): hkpJacobianSchema::setType,
 // hkp1Lin2AngJacobian::getNonDiag*, hkpVelocityAccumulatorOffset, hkpConstraintChainMatrixTriple,
@@ -1392,7 +1395,7 @@ static __forceinline void buildConstraintMatrixLuDecompositionForBallAndSocketCh
 
 // pdb: hkBallSocketChainBuildJacobian | hkpChainBuildJacobian.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: numConstraints, tau, damping, cfm, accumulators, accumBase, jacobiansEnd, in, out
-void __cdecl FUN_00a51540( int numConstraints, hkReal tau, hkReal damping, hkReal cfm, hkpVelocityAccumulatorOffset* accumulators, const hkpVelocityAccumulator* accumBase, hkp1Lin2AngJacobian* jacobiansEnd, const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out )
+void __cdecl hkBallSocketChainBuildJacobian( int numConstraints, hkReal tau, hkReal damping, hkReal cfm, hkpVelocityAccumulatorOffset* accumulators, const hkpVelocityAccumulator* accumBase, hkp1Lin2AngJacobian* jacobiansEnd, const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out )
 {
 	hkpJacobianBallSocketChainSchema* chainSchema = reinterpret_cast<hkpJacobianBallSocketChainSchema*>( out.m_jacobianSchemas.val() );
 	chainSchema->initBallSocketChainSchema( numConstraints, accumulators, tau, damping );
@@ -1407,7 +1410,7 @@ void __cdecl FUN_00a51540( int numConstraints, hkReal tau, hkReal damping, hkRea
 }   // namespace f3m_00a51540
 
 // @f3 0x00a5bbb0
-// FUN_00a5bbb0 = Havok 5.5.0 hkpGeomConvexHullBuilder::postFilterVertices (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
+// hkGeomConvexHullBuilder_postFilterVertices = Havok 5.5.0 hkpGeomConvexHullBuilder::postFilterVertices (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
 // Written from the Havok 5.5.0 SDK headers, the pdb type records and the hybrid library object's debug records
 // (lines 858-1055); cut to one file with hktrim.py.
 extern "C" {
@@ -1950,7 +1953,7 @@ class hkpGeomConvexHullBuilder
 };
 
 // pdb: hkGeomConvexHullBuilder::postFilterVertices | hkGeomConvexHullBuilder.obj | tesv_win, call_seq, medium
-void __cdecl FUN_00a5bbb0( hkpGeomHull& hull, int startVertex, int endVertex, const hkpGeomConvexHullTolerances& tolerances, hkBool& vertsHaveChanged )
+void __cdecl hkGeomConvexHullBuilder_postFilterVertices( hkpGeomHull& hull, int startVertex, int endVertex, const hkpGeomConvexHullTolerances& tolerances, hkBool& vertsHaveChanged )
 {
 	vertsHaveChanged = false;
 	if ( tolerances.m_postFilter == false )
@@ -2098,7 +2101,8 @@ void __cdecl FUN_00a5bbb0( hkpGeomHull& hull, int startVertex, int endVertex, co
 }
 
 // @f3 0x00a5c3d0
-// FUN_00a5c3d0 = Havok 5.5.0 hkpGeomConvexHullBuilder::buildPlaneEquations (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
+// name: medium confidence, the symbol link and a separate reading agree
+// hkGeomConvexHullBuilder_buildPlaneEquations = Havok 5.5.0 hkpGeomConvexHullBuilder::buildPlaneEquations (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
 // Written from the Havok 5.5.0 SDK headers, the pdb type records and the hybrid library object's debug records,
 // cut to one file with hktrim.py. Called helpers of the same object are written out
 // in record-line order: createBevelPlane 1326, PlaneAndPoints::sort 3118, PlaneAndPoints::findPair 3125.
@@ -2727,7 +2731,7 @@ class hkpGeomConvexHullBuilder
 };
 
 // pdb: hkGeomConvexHullBuilder::buildPlaneEquations | hkGeomConvexHullBuilder.obj | tesv_win, call_gap, low
-hkBool __cdecl FUN_00a5c3d0( const hkpGeomConvexHullTolerances& tolerances, hkpGeomHull& hull, const hkArray<hkVector4>& usedVertices, hkVector4& planarPlaneEquationOut, hkBool& isPlanarOut, hkArray<hkVector4>& planeEquationsOut, hkArray<hkpGeomConvexHullBuilder::PlaneAndPoints>& tangentPlanesOut )
+hkBool __cdecl hkGeomConvexHullBuilder_buildPlaneEquations( const hkpGeomConvexHullTolerances& tolerances, hkpGeomHull& hull, const hkArray<hkVector4>& usedVertices, hkVector4& planarPlaneEquationOut, hkBool& isPlanarOut, hkArray<hkVector4>& planeEquationsOut, hkArray<hkpGeomConvexHullBuilder::PlaneAndPoints>& tangentPlanesOut )
 {
 	hkpGeomEdge* edgeBase = hull.m_edges.begin();
 	hkVector4* vertexBase = hull.m_vertexBase;
@@ -2941,8 +2945,8 @@ hkBool hkpGeomConvexHullBuilder::PlaneAndPoints::findPair( hkpGeomEdge* edgeBase
 }
 
 // @f3 0x00a5a490
-// Proposed name (inferred, medium confidence): hkpGeomConvexHullBuilder::generateHullFromPlanarPoints
-// FUN_00a5a490 = Havok 5.5.0 hkpGeomConvexHullBuilder::generateHullFromPlanarPoints (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
+// name: inferred, medium confidence: hkpGeomConvexHullBuilder::generateHullFromPlanarPoints
+// hkpGeomConvexHullBuilder_generateHullFromPlanarPoints = Havok 5.5.0 hkpGeomConvexHullBuilder::generateHullFromPlanarPoints (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
 // Written from the Havok 5.5.0 SDK headers, the pdb type records and the hybrid library object's debug records,
 // cut to one file with hktrim.py. The one same-object callee, getPseudoAngle (line 229),
 // is declared only: its body (exact against the library, see note.txt) is not needed and would make the call internal.
@@ -3442,7 +3446,7 @@ class hkpGeomConvexHullBuilder
 		static hkReal __cdecl getPseudoAngle( hkReal cosTheta, hkReal sinTheta );
 };
 
-void __cdecl FUN_00a5a490( const hkVector4& planeEqn, const hkVector4* verticesin, int numverts, hkArray<hkVector4>& usedVertices, hkArray<hkVector4>& planeEquationsOut )
+void __cdecl hkpGeomConvexHullBuilder_generateHullFromPlanarPoints( const hkVector4& planeEqn, const hkVector4* verticesin, int numverts, hkArray<hkVector4>& usedVertices, hkArray<hkVector4>& planeEquationsOut )
 {
 	{
 		planeEquationsOut.clear();
@@ -3586,7 +3590,8 @@ void __cdecl FUN_00a5a490( const hkVector4& planeEqn, const hkVector4* verticesi
 }
 
 // @f3 0x00a5e880
-// FUN_00a5e880 = Havok 5.5.0 hkpGeomConvexHullBuilder::mergeHulls (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
+// name: medium confidence, the symbol link and a separate reading agree
+// hkGeomConvexHullBuilder_mergeHulls = Havok 5.5.0 hkpGeomConvexHullBuilder::mergeHulls (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
 // Written from the Havok 5.5.0 SDK headers, the pdb type records and the hybrid library object's debug records,
 // cut to one file with hktrim.py. Called helpers of the same object are written
 // out after it in record-line order (findWeightedNeighbours 2390, removeCoPlanarNeighbours 2443,
@@ -4257,7 +4262,7 @@ hkBool weightedNeighbourLess( const hkpGeomConvexHullBuilder::WeightedNeighbour&
 hkBool weightedLineLess( const hkpGeomConvexHullBuilder::WeightedLine& a, const hkpGeomConvexHullBuilder::WeightedLine& b );
 
 // pdb: hkGeomConvexHullBuilder::mergeHulls | hkGeomConvexHullBuilder.obj | tesv_win, call_gap_sim, low
-hkResult __cdecl FUN_00a5e880( const hkpGeomConvexHullTolerances& tolerances, hkpGeomHull& lhull, hkpGeomHull& rhull, hkpGeomHull& hullOut )
+hkResult __cdecl hkGeomConvexHullBuilder_mergeHulls( const hkpGeomConvexHullTolerances& tolerances, hkpGeomHull& lhull, hkpGeomHull& rhull, hkpGeomHull& hullOut )
 {
 	hullOut.m_vertexBase = lhull.m_vertexBase;
 	if ( hkpGeomConvexHullBuilder::isSingleLine( tolerances.m_degenerate_tolerance, lhull, rhull, hullOut ) )
@@ -4645,8 +4650,9 @@ hkReal hkpGeomConvexHullBuilder::getAngleBetweenVertexAndPlane( const hkpGeomCon
 }
 
 // @f3 0x00a419b0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00a419b0 {
-// FUN_00a419b0 = Havok 5.5.0 hk4dGskCollidePointsWithPlane (hkpInternal.lib, hkpContinuousGsk.obj; C linkage in the
+// hk4dGskCollidePointsWithPlane = Havok 5.5.0 hk4dGskCollidePointsWithPlane (hkpInternal.lib, hkpContinuousGsk.obj; C linkage in the
 // library: _hk4dGskCollidePointsWithPlane). Written from the SDK headers, the library objects' debug records (line
 // records 183-353, locals, blocks, call targets) and the type records of hkpInternal.pdb; the .cpp and the header
 // that declares the hkp4dGsk structs are not shipped. Reduced from sdk.cpp with hktrim.py. See note.txt.
@@ -4869,7 +4875,7 @@ void hk4dGskCollideInitMatrices( const hkp4dGskVertexCollidePointsInput& input, 
 hkReal hk4dGskCollidePointWithPlaneFinal( const hkp4dGskVertexCollidePointsInput& input, const hkp4dGskTolerances& tol, const hkVector4& vertex, hkReal lastT, hkReal Rt, hkReal oldDistance, hkReal distance, hkReal velocity, hkp4dGskVertexCollidePointsOutput& out );
 
 // pdb: hk4dGskCollidePointsWithPlane | hkpContinuousGsk.obj | tesv_win, call_gap, low
-void FUN_00a419b0( const hkp4dGskVertexCollidePointsInput& input, const hkp4dGskTolerances& tol, hkp4dGskVertexCollidePointsOutput& out )
+void hk4dGskCollidePointsWithPlane( const hkp4dGskVertexCollidePointsInput& input, const hkp4dGskTolerances& tol, hkp4dGskVertexCollidePointsOutput& out )
 {
 	hkReal endRt = 1.0f;
 	hkReal Rt = input.m_startRt;
@@ -4981,7 +4987,8 @@ void FUN_00a419b0( const hkp4dGskVertexCollidePointsInput& input, const hkp4dGsk
 }   // namespace f3m_00a419b0
 
 // @f3 0x00a5fae0
-// FUN_00a5fae0 = Havok 5.5.0 hkpGeomConvexHullBuilder::generateConvexHull (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
+// name: medium confidence, the symbol link and a separate reading agree
+// hkGeomConvexHullBuilder_generateConvexHull = Havok 5.5.0 hkpGeomConvexHullBuilder::generateConvexHull (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
 // Written from the SDK headers and the library objects' debug records (the .cpp and the hkpGeomConvexHull* headers
 // are not shipped); reduced from sdk.cpp with hktrim.py. Inline bodies are SDK text. See note.txt.
 namespace f3m_00a5fae0 {
@@ -5417,7 +5424,7 @@ class hkpGeomConvexHullBuilder
 {
 	public:
 		class PlaneAndPoints;
-		static void __cdecl FUN_00a5fae0( const hkVector4* verts, int numVertices, hkpGeomHull& hullOut, hkArray<hkVector4>& usedVerticesOut, hkpGeomConvexHullMode mode );
+		static void __cdecl hkGeomConvexHullBuilder_generateConvexHull( const hkVector4* verts, int numVertices, hkpGeomHull& hullOut, hkArray<hkVector4>& usedVerticesOut, hkpGeomConvexHullMode mode );
 		static void __cdecl buildConvexHull( const hkpGeomConvexHullTolerances& tolerances, const hkVector4* verts, int numVertices, hkpGeomHull& hullOut, hkArray<hkVector4>& usedVerticesOut );
 		static hkBool __cdecl buildPlaneEquations( const hkpGeomConvexHullTolerances& tolerances, hkpGeomHull& hull, const hkArray<hkVector4>& usedVertices, hkVector4& planarPlaneEquationOut, hkBool& isPlanarOut, hkArray<hkVector4>& planeEquationsOut, hkArray<PlaneAndPoints>& tangentPlanesOut );
 		static void __cdecl weldXsortedVertices( hkReal weldTolerance, hkArray<hkVector4>& verts, int& numVertsOut );
@@ -5440,7 +5447,7 @@ class hkpGeomConvexHullBuilder::PlaneAndPoints
 };
 
 // pdb: hkGeomConvexHullBuilder::generateConvexHull | hkGeomConvexHullBuilder.obj | tesv_win, uconst, low
-void __cdecl hkpGeomConvexHullBuilder::FUN_00a5fae0( const hkVector4* verts, int numVertices, hkpGeomHull& hullOut, hkArray<hkVector4>& usedVerticesOut, hkpGeomConvexHullMode mode )
+void __cdecl hkpGeomConvexHullBuilder::hkGeomConvexHullBuilder_generateConvexHull( const hkVector4* verts, int numVertices, hkpGeomHull& hullOut, hkArray<hkVector4>& usedVerticesOut, hkpGeomConvexHullMode mode )
 {
 	hkpGeomConvexHullTolerances tolerances;
 	tolerances.m_postFilter = false;

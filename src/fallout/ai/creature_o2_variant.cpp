@@ -11,7 +11,7 @@ struct DAT_010c53b4_t
 };
 extern DAT_010c53b4_t DAT_010c53b4;
 
-int __cdecl FUN_00c80c00(void*, void*, void*, int);
+int __cdecl bhkUtilFunctions_FindCollisionObjectBFSRec(void*, void*, void*, int);
 
 struct LocalObj
 {
@@ -41,12 +41,13 @@ struct LocalObj
 };
 
 // @fnv 0x00c812d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkUtilFunctions::FindCollisionObjectBFS | bhkUtilFunctions.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apObject, auiMaxLevel
-int __cdecl FUN_00c812d0(void* a1, void* a2)
+int __cdecl bhkUtilFunctions_FindCollisionObjectBFS(void* a1, void* a2)
 {
     LocalObj local;
-    return FUN_00c80c00(a1, &local, a2, 0);
+    return bhkUtilFunctions_FindCollisionObjectBFSRec(a1, &local, a2, 0);
 }
 
 class NiAVObject;

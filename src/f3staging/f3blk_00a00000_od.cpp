@@ -4,7 +4,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a04480
-// Proposed name (inferred, medium confidence): hkpTransformCollapseUtil::collapseTransformShape
+// name: inferred, medium confidence: hkpTransformCollapseUtil::collapseTransformShape
 // 0x00a04480: hkpTransformCollapseUtil::collapseTransformShape(const hkpShape* transformShape, const Options& options,
 // _SharedShapeData& sharedShapeData, Results& resultsOut) of Havok 5.5.0 (hkpUtilities, compiled with
 // /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -757,7 +757,7 @@ class hkpTransformCollapseUtil
 		static hkResult __cdecl collapseTransforms (hkpRigidBody* rigidBody, const Options& options, Results& resultsOut);
 		static hkResult __cdecl collapseTransforms (hkArray<hkpRigidBody*>& rigidBodies, const Options& options, Results& resultsOut);
 	private:
-		static const hkpShape* FUN_00a04480 (const hkpShape* transformShape, const Options& options, class _SharedShapeData& sharedShapeData, Results& resultsOut);
+		static const hkpShape* hkpTransformCollapseUtil_collapseTransformShape (const hkpShape* transformShape, const Options& options, class _SharedShapeData& sharedShapeData, Results& resultsOut);
 };
 enum hkpShapeType
 {
@@ -1350,7 +1350,7 @@ class _SharedShapeData
 		int findShapeDataIndex( const hkpShape* shape ) const;
 		void recursivelyParseShapeReferences( const hkpShape* shape );
 };
-const hkpShape* hkpTransformCollapseUtil::FUN_00a04480 (const hkpShape* transformShape, const Options& options, _SharedShapeData& sharedShapeData, Results& resultsOut)
+const hkpShape* hkpTransformCollapseUtil::hkpTransformCollapseUtil_collapseTransformShape (const hkpShape* transformShape, const Options& options, _SharedShapeData& sharedShapeData, Results& resultsOut)
 {
 	const hkpShapeType transformShapeType = transformShape->getType();
 	hkTransform parentFromChild;
@@ -1419,7 +1419,7 @@ const hkpShape* hkpTransformCollapseUtil::FUN_00a04480 (const hkpShape* transfor
 			{
 				const hkpShape* grandChildShape = listShape->getChildShapeInl(i);
 				hkpTransformShape* childTransformShape = new hkpTransformShape(grandChildShape, parentFromChild);
-				const hkpShape* collapsedGrandChild = FUN_00a04480(childTransformShape, options, sharedShapeData, resultsOut);
+				const hkpShape* collapsedGrandChild = hkpTransformCollapseUtil_collapseTransformShape(childTransformShape, options, sharedShapeData, resultsOut);
 				newChildren.pushBack(collapsedGrandChild);
 				childTransformShape->removeReference();
 			}
@@ -2573,7 +2573,7 @@ extern "C" void __cdecl hkPoweredChain_UpdateLuDecomposition( int constraintInde
 extern "C" void __cdecl hkPoweredChain_RestoreVelocityValue( int constraintIndex, int coordinateIndex, const hkpChainSolverInfo& info, hkVector8* velocities );
 // pdb: hkSolver_solvePoweredChain | hkpSolver.obj | fnv360_0822_retail, objrun, medium
 // pdb params: solverInfo, temp, accums, chain, sr
-void __cdecl FUN_00a0e5d0( const hkpSolverInfo& solverInfo, const hkSolver::SolverStepTemp& temp, hkpVelocityAccumulator* accums, hkpJacobianPoweredChainSchema* chain, hkpSolverElemTemp* sr )
+void __cdecl hkSolver_solvePoweredChain( const hkpSolverInfo& solverInfo, const hkSolver::SolverStepTemp& temp, hkpVelocityAccumulator* accums, hkpJacobianPoweredChainSchema* chain, hkpSolverElemTemp* sr )
 {
 	hkpChainSolverInfo info( solverInfo );
 	info.m_numConstraints = chain->m_numConstraints;
@@ -3639,7 +3639,7 @@ static __forceinline void __cdecl integrateVelocities( const hkpSolverInfo& info
 }
 // pdb: hkSolveIntegrateVelocitiesByTheSteps | hkpSolver.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: info, currentSolverStep, accumulators, accumulatorsEnd, outSolveFinished
-int __cdecl FUN_00a0d700( const hkpSolverInfo& info, int currentSolverStep, hkpVelocityAccumulator* accumulators, hkpVelocityAccumulator* accumulatorsEnd, hkBool& outSolveFinished )
+int __cdecl hkSolveIntegrateVelocitiesByTheSteps( const hkpSolverInfo& info, int currentSolverStep, hkpVelocityAccumulator* accumulators, hkpVelocityAccumulator* accumulatorsEnd, hkBool& outSolveFinished )
 {
 	hkVector4 gravity = info.m_globalAccelerationPerSubStep;
 	hkVector4 sumVelFactor; sumVelFactor.setAll( info.m_invNumSteps * info.m_invIntegrateVelocityFactor(0) );
@@ -4099,7 +4099,7 @@ static __forceinline void applyImpulse(SimdRealParameter imp, const Lin2AngJacob
 
 using namespace f3_a0c070;
 
-void __cdecl FUN_00a0c070(const SolverInfo& info, const SolverStepTemp& temp, VelocityAccumulator* accums, BallSocketChainSchema* chain, SolverElemTemp* sr)
+void __cdecl hkSolveBallSocketChain(const SolverInfo& info, const SolverStepTemp& temp, VelocityAccumulator* accums, BallSocketChainSchema* chain, SolverElemTemp* sr)
 {
     int numConstraints = chain->m_numConstraints;
     Lin2AngJacobian* j = BallSocketChainSchema::getJacobians(chain);
@@ -4143,6 +4143,7 @@ void __cdecl FUN_00a0c070(const SolverInfo& info, const SolverStepTemp& temp, Ve
 }   // namespace f3m_00a0c070
 
 // @f3 0x00a0f4d0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00a0f4d0 {
 // 0x00a0f4d0: hkSolveStepJacobians(const hkpSolverInfo& info, const hkpJacobianSchema* schemas, hkpVelocityAccumulator*
 // accumulators, hkpSolverElemTemp* tmp) of Havok 5.5.0 (hkpConstraintSolver, hkpSolver.cpp, the game's build: /MT /Ox
@@ -4152,8 +4153,8 @@ namespace f3m_00a0f4d0 {
 // Built from the Havok 5.5.0 SDK's own headers (compiled with them, cut down to the declarations the code needs); the
 // SDK ships no hkpSolver.cpp, so the solve helpers and the loop are written here.
 // The loop's default case holds Havok's HK_BREAKPOINT: written with the pack's own helper fnv_Breakpoint().
-// The three chain solvers are siblings in the game's unit (FUN_00a0b990 stiff spring, FUN_00a0c070 ball and socket,
-// FUN_00a0e5d0 powered), and the caller's frame depends on the compiler seeing their bodies (callee summaries), so
+// The three chain solvers are siblings in the game's unit (FUN_00a0b990 stiff spring, hkSolveBallSocketChain ball and socket,
+// hkSolver_solvePoweredChain powered), and the caller's frame depends on the compiler seeing their bodies (callee summaries), so
 // all three are called through the unit's own definitions.
 namespace f3m_00a0f4d0 {
 
@@ -6716,7 +6717,7 @@ case_SCHEMA_TYPE_1D_LINEAR_MOTOR:
 				case hkpJacobianSchema::SCHEMA_TYPE_BALL_SOCKET_CHAIN:
 					{
 						const hkpJacobianBallSocketChainSchema* chain = reinterpret_cast<const hkpJacobianBallSocketChainSchema*>( com );
-						::f3m_00a0c070::FUN_00a0c070( (const ::f3m_00a0c070::SolverInfo&)info, (const ::f3m_00a0c070::SolverStepTemp&)temp, (::f3m_00a0c070::VelocityAccumulator*)accums, (::f3m_00a0c070::BallSocketChainSchema*)chain, (::f3m_00a0c070::SolverElemTemp*)sr );
+						::f3m_00a0c070::hkSolveBallSocketChain( (const ::f3m_00a0c070::SolverInfo&)info, (const ::f3m_00a0c070::SolverStepTemp&)temp, (::f3m_00a0c070::VelocityAccumulator*)accums, (::f3m_00a0c070::BallSocketChainSchema*)chain, (::f3m_00a0c070::SolverElemTemp*)sr );
 						sr += 3 * chain->m_numConstraints;
 						com = hkAddByteOffsetConst( com, chain->m_size );
 						break;
@@ -6724,7 +6725,7 @@ case_SCHEMA_TYPE_1D_LINEAR_MOTOR:
 				case hkpJacobianSchema::SCHEMA_TYPE_POWERED_CHAIN:
 					{
 						const hkpJacobianPoweredChainSchema* chain = reinterpret_cast<const hkpJacobianPoweredChainSchema*>( com );
-						::f3m_00a0e5d0::f3m_00a0e5d0::FUN_00a0e5d0( (const ::f3m_00a0e5d0::f3m_00a0e5d0::hkpSolverInfo&)info, (const ::f3m_00a0e5d0::f3m_00a0e5d0::hkSolver::SolverStepTemp&)temp, (::f3m_00a0e5d0::f3m_00a0e5d0::hkpVelocityAccumulator*)accums, (::f3m_00a0e5d0::f3m_00a0e5d0::hkpJacobianPoweredChainSchema*)chain, (::f3m_00a0e5d0::f3m_00a0e5d0::hkpSolverElemTemp*)sr );
+						::f3m_00a0e5d0::f3m_00a0e5d0::hkSolver_solvePoweredChain( (const ::f3m_00a0e5d0::f3m_00a0e5d0::hkpSolverInfo&)info, (const ::f3m_00a0e5d0::f3m_00a0e5d0::hkSolver::SolverStepTemp&)temp, (::f3m_00a0e5d0::f3m_00a0e5d0::hkpVelocityAccumulator*)accums, (::f3m_00a0e5d0::f3m_00a0e5d0::hkpJacobianPoweredChainSchema*)chain, (::f3m_00a0e5d0::f3m_00a0e5d0::hkpSolverElemTemp*)sr );
 						sr += 6 * chain->m_numConstraints;
 						com = hkAddByteOffsetConst( com, chain->m_size );
 						break;
@@ -6737,7 +6738,7 @@ case_SCHEMA_TYPE_1D_LINEAR_MOTOR:
 	}
 }
 // pdb: hkSolveStepJacobians | hkpSolver.obj | tesv_win, call_gap, low
-void __cdecl FUN_00a0f4d0( const hkpSolverInfo& info, const hkpJacobianSchema* schemas, hkpVelocityAccumulator* accumulators, hkpSolverElemTemp* tmp )
+void __cdecl hkSolveStepJacobians( const hkpSolverInfo& info, const hkpJacobianSchema* schemas, hkpVelocityAccumulator* accumulators, hkpSolverElemTemp* tmp )
 {
 	hkSolver::SolverStepTemp temp;
 	temp.m_intregratePositions = 0.0f;
@@ -6759,7 +6760,7 @@ void __cdecl FUN_00a0f4d0( const hkpSolverInfo& info, const hkpJacobianSchema* s
 // 0x00a1b9f0: hkSolveConstraintsByTheSteps (Havok 5.5.0, hkpSolver.cpp), one solver step over a constraint list's
 // jacobian schemas. This is the hand-over draft of 2026-11-19 by another contributor (f3-solver2; their notes are on
 // the function), unchanged except that the stiff spring and ball-and-socket chain solvers are called through the
-// unit's own definitions (FUN_00a0b990, FUN_00a0c070), as the powered chain already was. It needs a unit that defines
+// unit's own definitions (FUN_00a0b990, hkSolveBallSocketChain), as the powered chain already was. It needs a unit that defines
 // all three chain solvers before this function; in such a pack copy it measures 23,004 bytes, 166 differing
 // instructions, 51 of 90 regions under /MT /O2 /GS- /EHsc /Gy. What differs is x87 operand order only.
 // Not from the library's source: against the SDK's unoptimised library copy of this function, this file has ten
@@ -8949,7 +8950,7 @@ case_SCHEMA_TYPE_1D_LINEAR_MOTOR:
 				case hkpJacobianSchema::SCHEMA_TYPE_BALL_SOCKET_CHAIN:
 					{
 						const hkpJacobianBallSocketChainSchema* chain = reinterpret_cast<const hkpJacobianBallSocketChainSchema*>( com );
-						::f3m_00a0c070::FUN_00a0c070( (const ::f3m_00a0c070::f3_a0c070::SolverInfo&)info, (const ::f3m_00a0c070::f3_a0c070::SolverStepTemp&)temp, (::f3m_00a0c070::f3_a0c070::VelocityAccumulator*)accums, (::f3m_00a0c070::f3_a0c070::BallSocketChainSchema*)chain, (::f3m_00a0c070::f3_a0c070::SolverElemTemp*)sr );
+						::f3m_00a0c070::hkSolveBallSocketChain( (const ::f3m_00a0c070::f3_a0c070::SolverInfo&)info, (const ::f3m_00a0c070::f3_a0c070::SolverStepTemp&)temp, (::f3m_00a0c070::f3_a0c070::VelocityAccumulator*)accums, (::f3m_00a0c070::f3_a0c070::BallSocketChainSchema*)chain, (::f3m_00a0c070::f3_a0c070::SolverElemTemp*)sr );
 						sr += 3 * chain->m_numConstraints;
 						com = hkAddByteOffsetConst( com, chain->m_size );
 						break;
@@ -8957,7 +8958,7 @@ case_SCHEMA_TYPE_1D_LINEAR_MOTOR:
 				case hkpJacobianSchema::SCHEMA_TYPE_POWERED_CHAIN:
 					{
 						const hkpJacobianPoweredChainSchema* chain = reinterpret_cast<const hkpJacobianPoweredChainSchema*>( com );
-						::f3m_00a0e5d0::f3m_00a0e5d0::FUN_00a0e5d0( (const ::f3m_00a0e5d0::f3m_00a0e5d0::hkpSolverInfo&)info, (const ::f3m_00a0e5d0::f3m_00a0e5d0::hkSolver::SolverStepTemp&)temp, (::f3m_00a0e5d0::f3m_00a0e5d0::hkpVelocityAccumulator*)accums, (::f3m_00a0e5d0::f3m_00a0e5d0::hkpJacobianPoweredChainSchema*)chain, (::f3m_00a0e5d0::f3m_00a0e5d0::hkpSolverElemTemp*)sr );
+						::f3m_00a0e5d0::f3m_00a0e5d0::hkSolver_solvePoweredChain( (const ::f3m_00a0e5d0::f3m_00a0e5d0::hkpSolverInfo&)info, (const ::f3m_00a0e5d0::f3m_00a0e5d0::hkSolver::SolverStepTemp&)temp, (::f3m_00a0e5d0::f3m_00a0e5d0::hkpVelocityAccumulator*)accums, (::f3m_00a0e5d0::f3m_00a0e5d0::hkpJacobianPoweredChainSchema*)chain, (::f3m_00a0e5d0::f3m_00a0e5d0::hkpSolverElemTemp*)sr );
 						sr += 6 * chain->m_numConstraints;
 						com = hkAddByteOffsetConst( com, chain->m_size );
 						break;
@@ -8973,7 +8974,7 @@ extern hkBool HK_flyingcolors_solver;
 extern "C" bool __cdecl processFlyingColors( int );
 // pdb: hkSolveConstraintsByTheSteps | hkpSolver.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: info, currentSolverStep, currentSolverMicroStep, schemas, accumulators, elemTemp
-int __cdecl FUN_00a1b9f0( const hkpSolverInfo& info, int currentSolverStep, int currentSolverMicroStep, const hkpJacobianSchema* schemas, hkpVelocityAccumulator* accumulators, hkpSolverElemTemp* elemTemp )
+int __cdecl hkSolveConstraintsByTheSteps( const hkpSolverInfo& info, int currentSolverStep, int currentSolverMicroStep, const hkpJacobianSchema* schemas, hkpVelocityAccumulator* accumulators, hkpSolverElemTemp* elemTemp )
 {
 	if ( !HK_flyingcolors_solver )
 	{

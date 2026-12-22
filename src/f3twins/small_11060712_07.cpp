@@ -13,8 +13,8 @@ struct TESFile {
     int TESFile_GetTESForm();
     unsigned int TESFile_GetTESChunk();
     bool TESFile_NextChunk();
-    bool FUN_00447d60(void* p, unsigned int size);
-    bool FUN_00448800(void* p);
+    bool TESFile_GetChunkData_2(void* p, unsigned int size);
+    bool TESFile_GetChunkData_3(void* p);
     unsigned int GetChunkSize() { return m_uiChunkSize; }
     bool IsEndianConversionRequired() { return m_bSwap; }
 };
@@ -24,17 +24,17 @@ struct TESForm {
     virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); 
     virtual void SetEditorID(const char* id);
     int pad04[5];
-    void FUN_00454410(TESFile* file);
+    void TESForm_LoadForm_2(TESFile* file);
 };
-struct TESModel { int pad[10]; static void __cdecl FUN_00458210(TESModel* model, TESFile* file); };
+struct TESModel { int pad[10]; static void __cdecl TESModel_LoadModelChunk(TESModel* model, TESFile* file); };
 struct Saved { unsigned short foot, leg, head, grab; bool e0, e1, e2, e3, e4; void FUN_00547cd0(); };
-struct Rafd { int d[15]; void FUN_00547c50(); };
+struct Rafd { int d[15]; void RagdollFeedbackData_RagdollFeedbackSystemData_Endian(); };
 struct Raps { int d[6]; void FUN_00547d00(); };
 struct Arr80 { void* vt; unsigned short* data; unsigned int size; unsigned int alloc; void FUN_00548d90(unsigned int n, bool b); };
-struct ArrC0 { void* vt; void* data; unsigned int size; unsigned int alloc; void FUN_00548e30(unsigned int n, bool b); };
-struct ArrE4 { void* vt; void* data; unsigned int size; unsigned int alloc; void FUN_00548f10(unsigned int n, bool b); };
-struct Arr108 { void* vt; void* data; unsigned int size; unsigned int alloc; void FUN_00548fe0(unsigned int n, bool b); };
-struct BSStr { char* p; int n; void FUN_004019c0(const char* s, int len); };
+struct ArrC0 { void* vt; void* data; unsigned int size; unsigned int alloc; void BSSimpleArray_SetSize(unsigned int n, bool b); };
+struct ArrE4 { void* vt; void* data; unsigned int size; unsigned int alloc; void BSSimpleArray_SetSize_2(unsigned int n, bool b); };
+struct Arr108 { void* vt; void* data; unsigned int size; unsigned int alloc; void BSSimpleArray_SetSize_3(unsigned int n, bool b); };
+struct BSStr { char* p; int n; void BSStringT_Set(const char* s, int len); };
 inline void Swap16(unsigned short* p) { *p = _byteswap_ushort(*p); }
 struct Ragdoll : TESForm, TESModel {
     bool b40;
@@ -55,18 +55,18 @@ struct Ragdoll : TESForm, TESModel {
     int pad13c;
     unsigned int tnam;
     unsigned int xnam;
-    bool FUN_00549bb0(TESFile* file);
+    bool BGSRagdoll_Load(TESFile* file);
 };
 }
 
 
 // pdb: BGSRagdoll::Load | BGSRagdoll.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool n_00549bb0::Ragdoll::FUN_00549bb0(TESFile* file)
+bool n_00549bb0::Ragdoll::BGSRagdoll_Load(TESFile* file)
 {
     if (file->TESFile_GetTESForm() != 0x63)
         return false;
-    FUN_00454410(file);
+    TESForm_LoadForm_2(file);
     int chunk;
     while ((chunk = file->TESFile_GetTESChunk()) != 0)
     {
@@ -74,7 +74,7 @@ bool n_00549bb0::Ragdoll::FUN_00549bb0(TESFile* file)
         {
         case 0x44494445: {
             char* id = (char*)_alloca(file->GetChunkSize());
-            file->FUN_00447d60(id, 512);
+            file->TESFile_GetChunkData_2(id, 512);
             SetEditorID(id);
             break;
         }
@@ -83,17 +83,17 @@ bool n_00549bb0::Ragdoll::FUN_00549bb0(TESFile* file)
             break;
         case 0x4c444f4d:
         case 0x54444f4d:
-            TESModel::FUN_00458210(this, file);
+            TESModel::TESModel_LoadModelChunk(this, file);
             break;
         case 0x41544144: {
             Saved saved;
-            file->FUN_00447d60(&saved, sizeof(saved));
+            file->TESFile_GetChunkData_2(&saved, sizeof(saved));
             if (file->IsEndianConversionRequired())
                 saved.FUN_00547cd0();
             a80.FUN_00548d90(saved.foot, true);
-            ac0.FUN_00548e30(saved.leg, true);
-            ae4.FUN_00548f10(saved.head, true);
-            a108.FUN_00548fe0(saved.grab, true);
+            ac0.BSSimpleArray_SetSize(saved.leg, true);
+            ae4.BSSimpleArray_SetSize_2(saved.head, true);
+            a108.BSSimpleArray_SetSize_3(saved.grab, true);
             b40 = saved.e0;
             b90 = saved.e1;
             bd0 = saved.e2;
@@ -103,23 +103,23 @@ bool n_00549bb0::Ragdoll::FUN_00549bb0(TESFile* file)
         }
         case 0x4d414e58: {
             unsigned int v = 0;
-            file->FUN_00448800(&v);
+            file->TESFile_GetChunkData_3(&v);
             xnam = v;
             break;
         }
         case 0x4d414e54: {
             unsigned int v = 0;
-            file->FUN_00448800(&v);
+            file->TESFile_GetChunkData_3(&v);
             tnam = v;
             break;
         }
         case 0x44464152:
-            file->FUN_00447d60(&rafd, sizeof(rafd));
+            file->TESFile_GetChunkData_2(&rafd, sizeof(rafd));
             if (file->IsEndianConversionRequired())
-                rafd.FUN_00547c50();
+                rafd.RagdollFeedbackData_RagdollFeedbackSystemData_Endian();
             break;
         case 0x42464152: {
-            file->FUN_00447d60(a80.data, a80.size * 2);
+            file->TESFile_GetChunkData_2(a80.data, a80.size * 2);
             unsigned int count = a80.size;
             if (file->IsEndianConversionRequired())
                 for (unsigned int i = 0; i < count; ++i)
@@ -127,14 +127,14 @@ bool n_00549bb0::Ragdoll::FUN_00549bb0(TESFile* file)
             break;
         }
         case 0x53504152:
-            file->FUN_00447d60(&raps, sizeof(raps));
+            file->TESFile_GetChunkData_2(&raps, sizeof(raps));
             if (file->IsEndianConversionRequired())
                 raps.FUN_00547d00();
             break;
         case 0x4d414e41: {
             char* fn = (char*)_alloca(file->GetChunkSize());
-            file->FUN_00447d60(fn, 0);
-            name.FUN_004019c0(fn, 0);
+            file->TESFile_GetChunkData_2(fn, 0);
+            name.BSStringT_Set(fn, 0);
             break;
         }
         }
@@ -151,10 +151,10 @@ bool n_00549bb0::Ragdoll::FUN_00549bb0(TESFile* file)
 extern void* VT_00de7434[];
 struct A_00571380 { int a[5]; void FUN_004ddfc0(); };
 struct B_00571380 { void* vptr; };
-struct D_00571380 : A_00571380, B_00571380 { void FUN_00571380(); };
+struct D_00571380 : A_00571380, B_00571380 { void hkpPhantomListener_Constructor(); };
 // resets the secondary base (+0x14) to the base vftable, then runs the primary base cleanup (tail call)
-// Proposed name (inferred, medium confidence): hkpPhantomListener::hkpPhantomListener
-void D_00571380::FUN_00571380()
+// name: inferred, medium confidence: hkpPhantomListener::hkpPhantomListener
+void D_00571380::hkpPhantomListener_Constructor()
 {
     B_00571380* p = this;
     p->vptr = VT_00de7434;
@@ -209,7 +209,7 @@ struct Triple856 {Point856 points[3];};
 struct Source856 {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;Pair856 pair;};
 struct Frame856 {Point856 delta;Pair856 pair;Triple856 triple;};
 struct Frame2 {Pair856 pair;Triple856 triple;};
-float __cdecl FUN_00814a90(Point856* a,Point856* b,float* time,float* p,float* q);
+float __cdecl NiSqrDistance_Compute_3(Point856* a,Point856* b,float* time,float* p,float* q);
 class Native_008163b0 {
 public:
     int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34;
@@ -225,7 +225,7 @@ float Native_008163b0::FUN_008163b0(const Point856* a,const Point856* b,float s)
     pair.points[0]+=*a*s;
     tri.points[0]+=*b*s;
     float time;
-    return (float)((double)(FUN_00814a90(pair.points,tri.points,&time,&p,&q)*scale)-DAT_00db38a8);
+    return (float)((double)(NiSqrDistance_Compute_3(pair.points,tri.points,&time,&p,&q)*scale)-DAT_00db38a8);
 }
 
 // ---- family s072
@@ -234,123 +234,124 @@ float Native_008163b0::FUN_008163b0(const Point856* a,const Point856* b,float s)
 
 #include <windows.h>
 typedef void* (*Create_00aba820)();
-void FUN_0082b9e0(const char* pcName, Create_00aba820 pfnCreate);
+void NiStream_RegisterLoader(const char* pcName, Create_00aba820 pfnCreate);
 void* FUN_00abb800();
 void* FUN_00abc2a0();
-void* FUN_00abf480();
-void* FUN_00abf6f0();
-void* FUN_00abfb00();
-void* FUN_00abfe40();
-void* FUN_00ac09c0();
-void* FUN_00ac0b30();
-void* FUN_00ac19a0();
-void* FUN_00ac2530();
-void* FUN_00ac3590();
-void* FUN_00ac47f0();
-void* FUN_00ac5270();
-void* FUN_00ac52a0();
-void* FUN_00ac6ca0();
-void* FUN_00ac7580();
-void* FUN_00ac77f0();
-void* FUN_00ac8760();
-void* FUN_00ac8870();
-void* FUN_00ac8a00();
-void* FUN_00ac9010();
-void* FUN_00ac9f60();
-void* FUN_00aca170();
+void* NiPSysMeshEmitter_CreateObject();
+void* NiPSysCylinderEmitter_CreateObject();
+void* NiPSysSphereEmitter_CreateObject();
+void* NiPSysBoxEmitter_CreateObject();
+void* NiPSysMeshUpdateModifier_CreateObject();
+void* NiPSysRotationModifier_CreateObject();
+void* NiParticleSystem_CreateObject();
+void* NiPSysBombModifier_CreateObject();
+void* NiPSysSpawnModifier_CreateObject();
+void* NiPSysData_CreateObject();
+void* BSStripParticleSystem_CreateObject();
+void* BSStripPSysData_CreateObject();
+void* NiPSysVortexFieldModifier_CreateObject();
+void* NiPSysUpdateCtlr_CreateObject();
+void* NiPSysTurbulenceFieldModifier_CreateObject();
+void* NiPSysSphericalCollider_CreateObject();
+void* NiPSysResetOnLoopCtlr_CreateObject();
+void* NiPSysRadialFieldModifier_CreateObject();
+void* NiPSysPositionModifier_CreateObject();
+void* NiPSysPlanarCollider_CreateObject();
+void* NiPSysModifierActiveCtlr_CreateObject();
 void* FUN_00aca2c0();
 void* FUN_00aca3c0();
-void* FUN_00aca4d0();
+void* NiPSysInitialRotAngleVarCtlr_CreateObject();
 void* FUN_00aca5d0();
-void* FUN_00aca720();
-void* FUN_00acace0();
+void* NiPSysGrowFadeModifier_CreateObject();
+void* NiPSysGravityStrengthCtlr_CreateObject();
 void* FUN_00acaee0();
-void* FUN_00acb4d0();
-void* FUN_00acb5d0();
-void* FUN_00acb6b0();
+void* NiPSysFieldMaxDistanceCtlr_CreateObject();
+void* NiPSysFieldMagnitudeCtlr_CreateObject();
+void* NiPSysFieldAttenuationCtlr_CreateObject();
 void* FUN_00acb7f0();
 void* FUN_00acb8d0();
 void* FUN_00acb9c0();
-void* FUN_00acbb10();
-void* FUN_00acbc10();
-void* FUN_00acbd30();
-void* FUN_00acbe10();
-void* FUN_00acbef0();
-void* FUN_00acc510();
-void* FUN_00accc40();
+void* NiPSysEmitterLifeSpanCtlr_CreateObject();
+void* NiPSysEmitterInitialRadiusCtlr_CreateObject();
+void* NiPSysEmitterDeclinationVarCtlr_CreateObject();
+void* NiPSysEmitterDeclinationCtlr_CreateObject();
+void* NiPSysEmitterCtlrData_CreateObject();
+void* NiPSysDragModifier_CreateObject();
+void* NiPSysDragFieldModifier_CreateObject();
 void* FUN_00acd650();
-void* FUN_00acda50();
+void* NiPSysColliderManager_CreateObject();
 void* FUN_00acdb30();
-void* FUN_00ace960();
-void* FUN_00acf380();
-void* FUN_00acf800();
-void* FUN_00acfa80();
-void* FUN_00ad0a40();
-void* FUN_00ad0bd0();
+void* NiPSysBombModifier_CreateObject_2();
+void* NiPSysAgeDeathModifier_CreateObject();
+void* NiPSysAirFieldSpreadCtlr_CreateObject();
+void* NiPSysAirFieldModifier_CreateObject();
+void* NiPSysAirFieldInheritVelocityCtlr_CreateObject();
+void* NiPSysAirFieldAirFrictionCtlr_CreateObject();
 void* FUN_00ad1020();
 extern bool DAT_0116ebc8;
 extern DWORD DAT_0116ebd4;
 
 // pdb: NiParticleSDM::Init | NiParticleSDM.obj | fnv360_0822_retail, strset, low
-void FUN_00aba820()
+// name: medium confidence, the symbol link and a separate reading agree
+void NiParticleSDM_Init()
 {
     if (DAT_0116ebc8)
         return;
     DAT_0116ebc8 = true;
 
-    FUN_0082b9e0("NiMeshParticleSystem", FUN_00ac19a0);
-    FUN_0082b9e0("NiMeshPSysData", FUN_00ad1020);
-    FUN_0082b9e0("NiParticleSystem", FUN_00abb800);
-    FUN_0082b9e0("NiPSysAirFieldAirFrictionCtlr", FUN_00ad0bd0);
-    FUN_0082b9e0("NiPSysAirFieldInheritVelocityCtlr", FUN_00ad0a40);
-    FUN_0082b9e0("NiPSysAirFieldModifier", FUN_00acfa80);
-    FUN_0082b9e0("NiPSysAirFieldSpreadCtlr", FUN_00acf800);
-    FUN_0082b9e0("NiPSysAgeDeathModifier", FUN_00acf380);
-    FUN_0082b9e0("NiPSysBombModifier", FUN_00ace960);
-    FUN_0082b9e0("NiPSysBoundUpdateModifier", FUN_00acdb30);
-    FUN_0082b9e0("NiPSysBoxEmitter", FUN_00abfe40);
-    FUN_0082b9e0("NiPSysColliderManager", FUN_00acda50);
-    FUN_0082b9e0("NiPSysColorModifier", FUN_00acd650);
-    FUN_0082b9e0("NiPSysCylinderEmitter", FUN_00abf6f0);
-    FUN_0082b9e0("NiPSysData", FUN_00ac47f0);
-    FUN_0082b9e0("NiPSysDragFieldModifier", FUN_00accc40);
-    FUN_0082b9e0("NiPSysDragModifier", FUN_00acc510);
-    FUN_0082b9e0("NiPSysEmitterCtlr", FUN_00abc2a0);
-    FUN_0082b9e0("NiPSysEmitterCtlrData", FUN_00acbef0);
-    FUN_0082b9e0("NiPSysEmitterDeclinationCtlr", FUN_00acbe10);
-    FUN_0082b9e0("NiPSysEmitterDeclinationVarCtlr", FUN_00acbd30);
-    FUN_0082b9e0("NiPSysEmitterInitialRadiusCtlr", FUN_00acbc10);
-    FUN_0082b9e0("NiPSysEmitterLifeSpanCtlr", FUN_00acbb10);
-    FUN_0082b9e0("NiPSysEmitterPlanarAngleCtlr", FUN_00acb9c0);
-    FUN_0082b9e0("NiPSysEmitterPlanarAngleVarCtlr", FUN_00acb8d0);
-    FUN_0082b9e0("NiPSysEmitterSpeedCtlr", FUN_00acb7f0);
-    FUN_0082b9e0("NiPSysFieldAttenuationCtlr", FUN_00acb6b0);
-    FUN_0082b9e0("NiPSysFieldMagnitudeCtlr", FUN_00acb5d0);
-    FUN_0082b9e0("NiPSysFieldMaxDistanceCtlr", FUN_00acb4d0);
-    FUN_0082b9e0("NiPSysGravityModifier", FUN_00ac2530);
-    FUN_0082b9e0("NiPSysGravityFieldModifier", FUN_00acaee0);
-    FUN_0082b9e0("NiPSysGravityStrengthCtlr", FUN_00acace0);
-    FUN_0082b9e0("NiPSysGrowFadeModifier", FUN_00aca720);
-    FUN_0082b9e0("NiPSysInitialRotAngleCtlr", FUN_00aca5d0);
-    FUN_0082b9e0("NiPSysInitialRotAngleVarCtlr", FUN_00aca4d0);
-    FUN_0082b9e0("NiPSysInitialRotSpeedCtlr", FUN_00aca3c0);
-    FUN_0082b9e0("NiPSysInitialRotSpeedVarCtlr", FUN_00aca2c0);
-    FUN_0082b9e0("NiPSysMeshEmitter", FUN_00abf480);
-    FUN_0082b9e0("NiPSysMeshUpdateModifier", FUN_00ac09c0);
-    FUN_0082b9e0("NiPSysModifierActiveCtlr", FUN_00aca170);
-    FUN_0082b9e0("NiPSysPlanarCollider", FUN_00ac9f60);
-    FUN_0082b9e0("NiPSysPositionModifier", FUN_00ac9010);
-    FUN_0082b9e0("NiPSysRadialFieldModifier", FUN_00ac8a00);
-    FUN_0082b9e0("NiPSysResetOnLoopCtlr", FUN_00ac8870);
-    FUN_0082b9e0("NiPSysRotationModifier", FUN_00ac0b30);
-    FUN_0082b9e0("NiPSysSpawnModifier", FUN_00ac3590);
-    FUN_0082b9e0("NiPSysSphereEmitter", FUN_00abfb00);
-    FUN_0082b9e0("NiPSysSphericalCollider", FUN_00ac8760);
-    FUN_0082b9e0("NiPSysTurbulenceFieldModifier", FUN_00ac77f0);
-    FUN_0082b9e0("NiPSysUpdateCtlr", FUN_00ac7580);
-    FUN_0082b9e0("NiPSysVortexFieldModifier", FUN_00ac6ca0);
-    FUN_0082b9e0("BSStripParticleSystem", FUN_00ac5270);
-    FUN_0082b9e0("BSStripPSysData", FUN_00ac52a0);
+    NiStream_RegisterLoader("NiMeshParticleSystem", NiParticleSystem_CreateObject);
+    NiStream_RegisterLoader("NiMeshPSysData", FUN_00ad1020);
+    NiStream_RegisterLoader("NiParticleSystem", FUN_00abb800);
+    NiStream_RegisterLoader("NiPSysAirFieldAirFrictionCtlr", NiPSysAirFieldAirFrictionCtlr_CreateObject);
+    NiStream_RegisterLoader("NiPSysAirFieldInheritVelocityCtlr", NiPSysAirFieldInheritVelocityCtlr_CreateObject);
+    NiStream_RegisterLoader("NiPSysAirFieldModifier", NiPSysAirFieldModifier_CreateObject);
+    NiStream_RegisterLoader("NiPSysAirFieldSpreadCtlr", NiPSysAirFieldSpreadCtlr_CreateObject);
+    NiStream_RegisterLoader("NiPSysAgeDeathModifier", NiPSysAgeDeathModifier_CreateObject);
+    NiStream_RegisterLoader("NiPSysBombModifier", NiPSysBombModifier_CreateObject_2);
+    NiStream_RegisterLoader("NiPSysBoundUpdateModifier", FUN_00acdb30);
+    NiStream_RegisterLoader("NiPSysBoxEmitter", NiPSysBoxEmitter_CreateObject);
+    NiStream_RegisterLoader("NiPSysColliderManager", NiPSysColliderManager_CreateObject);
+    NiStream_RegisterLoader("NiPSysColorModifier", FUN_00acd650);
+    NiStream_RegisterLoader("NiPSysCylinderEmitter", NiPSysCylinderEmitter_CreateObject);
+    NiStream_RegisterLoader("NiPSysData", NiPSysData_CreateObject);
+    NiStream_RegisterLoader("NiPSysDragFieldModifier", NiPSysDragFieldModifier_CreateObject);
+    NiStream_RegisterLoader("NiPSysDragModifier", NiPSysDragModifier_CreateObject);
+    NiStream_RegisterLoader("NiPSysEmitterCtlr", FUN_00abc2a0);
+    NiStream_RegisterLoader("NiPSysEmitterCtlrData", NiPSysEmitterCtlrData_CreateObject);
+    NiStream_RegisterLoader("NiPSysEmitterDeclinationCtlr", NiPSysEmitterDeclinationCtlr_CreateObject);
+    NiStream_RegisterLoader("NiPSysEmitterDeclinationVarCtlr", NiPSysEmitterDeclinationVarCtlr_CreateObject);
+    NiStream_RegisterLoader("NiPSysEmitterInitialRadiusCtlr", NiPSysEmitterInitialRadiusCtlr_CreateObject);
+    NiStream_RegisterLoader("NiPSysEmitterLifeSpanCtlr", NiPSysEmitterLifeSpanCtlr_CreateObject);
+    NiStream_RegisterLoader("NiPSysEmitterPlanarAngleCtlr", FUN_00acb9c0);
+    NiStream_RegisterLoader("NiPSysEmitterPlanarAngleVarCtlr", FUN_00acb8d0);
+    NiStream_RegisterLoader("NiPSysEmitterSpeedCtlr", FUN_00acb7f0);
+    NiStream_RegisterLoader("NiPSysFieldAttenuationCtlr", NiPSysFieldAttenuationCtlr_CreateObject);
+    NiStream_RegisterLoader("NiPSysFieldMagnitudeCtlr", NiPSysFieldMagnitudeCtlr_CreateObject);
+    NiStream_RegisterLoader("NiPSysFieldMaxDistanceCtlr", NiPSysFieldMaxDistanceCtlr_CreateObject);
+    NiStream_RegisterLoader("NiPSysGravityModifier", NiPSysBombModifier_CreateObject);
+    NiStream_RegisterLoader("NiPSysGravityFieldModifier", FUN_00acaee0);
+    NiStream_RegisterLoader("NiPSysGravityStrengthCtlr", NiPSysGravityStrengthCtlr_CreateObject);
+    NiStream_RegisterLoader("NiPSysGrowFadeModifier", NiPSysGrowFadeModifier_CreateObject);
+    NiStream_RegisterLoader("NiPSysInitialRotAngleCtlr", FUN_00aca5d0);
+    NiStream_RegisterLoader("NiPSysInitialRotAngleVarCtlr", NiPSysInitialRotAngleVarCtlr_CreateObject);
+    NiStream_RegisterLoader("NiPSysInitialRotSpeedCtlr", FUN_00aca3c0);
+    NiStream_RegisterLoader("NiPSysInitialRotSpeedVarCtlr", FUN_00aca2c0);
+    NiStream_RegisterLoader("NiPSysMeshEmitter", NiPSysMeshEmitter_CreateObject);
+    NiStream_RegisterLoader("NiPSysMeshUpdateModifier", NiPSysMeshUpdateModifier_CreateObject);
+    NiStream_RegisterLoader("NiPSysModifierActiveCtlr", NiPSysModifierActiveCtlr_CreateObject);
+    NiStream_RegisterLoader("NiPSysPlanarCollider", NiPSysPlanarCollider_CreateObject);
+    NiStream_RegisterLoader("NiPSysPositionModifier", NiPSysPositionModifier_CreateObject);
+    NiStream_RegisterLoader("NiPSysRadialFieldModifier", NiPSysRadialFieldModifier_CreateObject);
+    NiStream_RegisterLoader("NiPSysResetOnLoopCtlr", NiPSysResetOnLoopCtlr_CreateObject);
+    NiStream_RegisterLoader("NiPSysRotationModifier", NiPSysRotationModifier_CreateObject);
+    NiStream_RegisterLoader("NiPSysSpawnModifier", NiPSysSpawnModifier_CreateObject);
+    NiStream_RegisterLoader("NiPSysSphereEmitter", NiPSysSphereEmitter_CreateObject);
+    NiStream_RegisterLoader("NiPSysSphericalCollider", NiPSysSphericalCollider_CreateObject);
+    NiStream_RegisterLoader("NiPSysTurbulenceFieldModifier", NiPSysTurbulenceFieldModifier_CreateObject);
+    NiStream_RegisterLoader("NiPSysUpdateCtlr", NiPSysUpdateCtlr_CreateObject);
+    NiStream_RegisterLoader("NiPSysVortexFieldModifier", NiPSysVortexFieldModifier_CreateObject);
+    NiStream_RegisterLoader("BSStripParticleSystem", BSStripParticleSystem_CreateObject);
+    NiStream_RegisterLoader("BSStripPSysData", BSStripPSysData_CreateObject);
 
     DAT_0116ebd4 = GetCurrentThreadId();
 }
@@ -360,9 +361,9 @@ void FUN_00aba820()
 
 
 extern int DAT_0116ebcc;
-void FUN_0089f820(void*, void*);
-void FUN_00aba820();
-void FUN_00aba5f0();
+void NiStaticDataManager_AddLibrary(void*, void*);
+void NiParticleSDM_Init();
+void NiParticleSDM_Shutdown();
 struct C_00abab70 { void* FUN_00abab70(); };
 // pdb: NiAnimationSDM::NiAnimationSDM | NiAnimationSDM.obj | tesv_win, objopen_prop, low
 void* C_00abab70::FUN_00abab70()
@@ -370,6 +371,6 @@ void* C_00abab70::FUN_00abab70()
     int count = DAT_0116ebcc;
     ++DAT_0116ebcc;
     if (!count)
-        FUN_0089f820((void*)&FUN_00aba820, (void*)&FUN_00aba5f0);
+        NiStaticDataManager_AddLibrary((void*)&NiParticleSDM_Init, (void*)&NiParticleSDM_Shutdown);
     return this;
 }

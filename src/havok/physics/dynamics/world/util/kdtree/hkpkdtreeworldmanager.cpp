@@ -3,7 +3,7 @@
 
 struct FUN_00c917a0_shell
 {
-    void FUN_00c917a0(void*);
+    void hkpWorld_removeEntityListener(void*);
 };
 
 struct FUN_00c917f0_shell
@@ -43,7 +43,7 @@ FUN_00d0a4f0::~FUN_00d0a4f0()
     *(int*)((char*)this + 0x14) = (int)&DAT_010cd25c;
     *(int*)((char*)this + 0x18) = (int)&DAT_010cd244;
 
-    ((FUN_00c917a0_shell*)*(void**)((char*)this + 0x1c))->FUN_00c917a0((char*)this + 0x14);
+    ((FUN_00c917a0_shell*)*(void**)((char*)this + 0x1c))->hkpWorld_removeEntityListener((char*)this + 0x14);
     ((FUN_00c917f0_shell*)*(void**)((char*)this + 0x1c))->FUN_00c917f0((char*)this + 0x18);
 
     void* p = *(void**)((char*)this + 0x10);
@@ -87,7 +87,7 @@ struct D0A6A0_Entity
 };
 
 struct D0A6A0_Allocator;
-void FUN_00c908c0(D0A6A0_Allocator& alloc, void* arr, int numElem, int sizeElem);
+void InitSetting_iMaxArrowsInQuiver(D0A6A0_Allocator& alloc, void* arr, int numElem, int sizeElem);
 
 struct D0A6A0_CollidableArray
 {
@@ -106,7 +106,7 @@ struct D0A6A0_CollidableArray
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(alloc, this, newSize, 4);
+            InitSetting_iMaxArrowsInQuiver(alloc, this, newSize, 4);
         }
     }
     void pushBackUnchecked(D0A6A0_Collidable* c)
@@ -246,7 +246,7 @@ class hkCollectorD0A3
     int m_bHasHit;
 };
 
-hkResultD0A3 __cdecl FUN_00d98ca0(void* world, hkInputD0A3* input, int* inputBody, hkCollectorD0A3* collector);
+hkResultD0A3 __cdecl Destroy_bhkRagdollController_bRigidBodyController(void* world, hkInputD0A3* input, int* inputBody, hkCollectorD0A3* collector);
 
 struct __declspec(align(16)) hkVector4D0A4
 {
@@ -327,7 +327,7 @@ class RayCollectorD0A4
     int m_iUser;
 };
 
-hkBoolD0A4 __cdecl FUN_00d98ca0(void* pkShape, const RayInputD0A4* pkInput, const hkVector4D0A4* pkTo,
+hkBoolD0A4 __cdecl Destroy_bhkRagdollController_bRigidBodyController(void* pkShape, const RayInputD0A4* pkInput, const hkVector4D0A4* pkTo,
                                 RayCollectorD0A4* pkCollector);
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -407,7 +407,7 @@ class WorldD0A
 {
   public:
     void FUN_00c93820(hkpEntityListenerD0A* pkListener);
-    void FUN_00c93860(hkpPhantomListenerD0A* pkListener);
+    void hkpWorld_addPhantomListener(hkpPhantomListenerD0A* pkListener);
 };
 
 class FUN_00d0a2d0 : public WorldD0A
@@ -513,7 +513,7 @@ Derived::Derived()
 
 struct ThunkPrim
 {
-    virtual void FUN_00d0adb0();
+    virtual void InitHkClass_hkbManualSelectorGenerator_2();
     int p04;
     int p08;
     int p0C;
@@ -523,13 +523,13 @@ struct ThunkPrim
 
 struct ThunkSec
 {
-    virtual void FUN_00d0adb0();
+    virtual void InitHkClass_hkbManualSelectorGenerator_2();
 };
 
 struct ThunkOwner : ThunkPrim, ThunkSec
 {
 // @fnv 0x00d0adb0
-    virtual void FUN_00d0adb0();
+    virtual void InitHkClass_hkbManualSelectorGenerator_2();
 };
 
 static ThunkOwner g_thunk;

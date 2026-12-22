@@ -4,6 +4,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00494aa0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <xmmintrin.h>
 struct D3DXMATRIX { float _11,_12,_13,_14,_21,_22,_23,_24,_31,_32,_33,_34,_41,_42,_43,_44; };
 struct D3DXPLANE { float a,b,c,d; };
@@ -76,7 +77,7 @@ struct Virt55 {
 };
 // pdb: TESWaterSystem::SetClipPlane | TESWater.obj | fnv360_0822_retail, call_gap, low
 // pdb params: afData, aiPlane
-void __stdcall FUN_00494aa0(float a, float b, float c, float d, int unused)
+void __stdcall TESWaterSystem_SetClipPlane(float a, float b, float c, float d, int unused)
 {
     D3DXMATRIX mat1;
     D3DXMATRIX mat2;

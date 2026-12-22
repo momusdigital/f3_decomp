@@ -4,6 +4,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x006ae540
+// name: medium confidence, the symbol link and a separate reading agree
 extern int FUN_00f79e58;
 extern void *DAT_01071564;
 extern const double FUN_00db7de8;
@@ -65,23 +66,23 @@ struct Ret764 {
     Q *f424;
 };
 
-extern void *__fastcall FUN_00410f00(void *arg);
-extern void __cdecl FUN_008f4480(int a, unsigned int b, int c);
-extern float __fastcall FUN_006f5de0(MainObj *self);
+extern void *__fastcall ExtraDataList_GetbhkWorld(void *arg);
+extern void __cdecl bhkCollisionFilter_SetMultiLayerCollision(int a, unsigned int b, int c);
+extern float __fastcall Actor_GetHeight(MainObj *self);
 extern void __fastcall FUN_00468f40(S *s);
-extern Ret764 *__fastcall FUN_00764ea0(MainObj *self);
+extern Ret764 *__fastcall MobileObject_GetCharController(MainObj *self);
 
 __forceinline bool Finish(EdiObj* edi, MainObj* pObj, V3& pos, V3 t)
 {
 
-    t.z += FUN_006f5de0(pObj) * FUN_00db7de8;
+    t.z += Actor_GetHeight(pObj) * FUN_00db7de8;
 
     __declspec(align(16)) S s;
     FUN_00468f40(&s);
 
     unsigned int x;
-    if (FUN_00764ea0(pObj)) {
-        Ret764 *p2 = FUN_00764ea0(pObj);
+    if (MobileObject_GetCharController(pObj)) {
+        Ret764 *p2 = MobileObject_GetCharController(pObj);
         Q *q = p2->f424;
         if (q) {
             Derived *d = q->f08;
@@ -110,7 +111,7 @@ __forceinline bool Finish(EdiObj* edi, MainObj* pObj, V3& pos, V3 t)
 
 // pdb: MagicCaster::RunExplosionLOSPick | MagicCaster.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aLocation, apTarget
-bool __stdcall FUN_006ae540(V3 pos, MainObj *pObj) {
+bool __stdcall MagicCaster_RunExplosionLOSPick(V3 pos, MainObj *pObj) {
     if (pObj == 0) return false;
 
     Obj3C *o3c = (Obj3C*)pObj->f3c;
@@ -118,13 +119,13 @@ bool __stdcall FUN_006ae540(V3 pos, MainObj *pObj) {
 
     EdiObj *edi;
     if (o3c->f24 & 1) {
-        edi = (EdiObj*)FUN_00410f00(&o3c->f28);
+        edi = (EdiObj*)ExtraDataList_GetbhkWorld(&o3c->f28);
     } else {
         edi = (EdiObj*)DAT_01071564;
     }
     if (edi == 0) return false;
 
-    FUN_008f4480(0x27, 0x26206, 0);
+    bhkCollisionFilter_SetMultiLayerCollision(0x27, 0x26206, 0);
 
     V3 *r = ((V3*(__fastcall*)(MainObj*))pObj->vtable[0x1F4/4])(pObj);
 
@@ -140,7 +141,7 @@ extern float DAT_00f62838;
 extern const double DAT_00dbe7c0;
 struct QMat3 {
     float m[3][3];
-    void FUN_00823930(float a, float b, float c);
+    void NiMatrix3_FromEulerAnglesZXY(float a, float b, float c);
 };
 struct __declspec(align(16)) QVec4 {
     float x;
@@ -196,7 +197,7 @@ struct QPlayer {
     QPt3 rot;
     int unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48,unk4c,unk50,unk54,unk58,unk5c,unk60,unk64,unk68,unk6c,unk70,unk74,unk78,unk7c,unk80,unk84,unk88,unk8c,unk90,unk94,unk98,unk9c,unka0,unka4,unka8,unkac,unkb0,unkb4,unkb8,unkbc,unkc0,unkc4,unkc8,unkcc,unkd0,unkd4,unkd8,unkdc,unke0,unke4,unke8,unkec,unkf0,unkf4,unkf8,unkfc,unk100,unk104,unk108,unk10c,unk110,unk114,unk118,unk11c,unk120,unk124,unk128,unk12c,unk130,unk134,unk138,unk13c,unk140,unk144,unk148,unk14c,unk150,unk154,unk158,unk15c,unk160,unk164,unk168,unk16c,unk170,unk174,unk178,unk17c,unk180,unk184,unk188,unk18c,unk190,unk194,unk198,unk19c,unk1a0,unk1a4,unk1a8,unk1ac,unk1b0,unk1b4,unk1b8,unk1bc,unk1c0,unk1c4,unk1c8,unk1cc,unk1d0,unk1d4,unk1d8,unk1dc,unk1e0,unk1e4,unk1e8,unk1ec,unk1f0,unk1f4,unk1f8,unk1fc,unk200,unk204,unk208,unk20c,unk210,unk214,unk218,unk21c,unk220,unk224,unk228,unk22c,unk230,unk234,unk238,unk23c,unk240,unk244,unk248,unk24c,unk250,unk254,unk258,unk25c,unk260,unk264,unk268,unk26c,unk270,unk274,unk278,unk27c,unk280,unk284,unk288,unk28c,unk290,unk294,unk298,unk29c,unk2a0,unk2a4,unk2a8,unk2ac,unk2b0,unk2b4,unk2b8,unk2bc,unk2c0,unk2c4,unk2c8,unk2cc,unk2d0,unk2d4,unk2d8,unk2dc,unk2e0,unk2e4,unk2e8,unk2ec,unk2f0,unk2f4,unk2f8,unk2fc,unk300,unk304,unk308,unk30c,unk310,unk314,unk318,unk31c,unk320,unk324,unk328,unk32c,unk330,unk334,unk338,unk33c,unk340,unk344,unk348,unk34c,unk350,unk354,unk358,unk35c,unk360,unk364,unk368,unk36c,unk370,unk374,unk378,unk37c,unk380,unk384,unk388,unk38c,unk390,unk394,unk398,unk39c,unk3a0,unk3a4,unk3a8,unk3ac,unk3b0,unk3b4,unk3b8,unk3bc,unk3c0,unk3c4,unk3c8,unk3cc,unk3d0,unk3d4,unk3d8,unk3dc,unk3e0,unk3e4,unk3e8,unk3ec,unk3f0,unk3f4,unk3f8,unk3fc,unk400,unk404,unk408,unk40c,unk410,unk414,unk418,unk41c,unk420,unk424,unk428,unk42c,unk430,unk434,unk438,unk43c,unk440,unk444,unk448,unk44c,unk450,unk454,unk458,unk45c,unk460,unk464,unk468,unk46c,unk470,unk474,unk478,unk47c,unk480,unk484,unk488,unk48c,unk490,unk494,unk498,unk49c,unk4a0,unk4a4,unk4a8,unk4ac,unk4b0,unk4b4,unk4b8,unk4bc,unk4c0,unk4c4,unk4c8,unk4cc,unk4d0,unk4d4,unk4d8,unk4dc,unk4e0,unk4e4,unk4e8,unk4ec,unk4f0,unk4f4,unk4f8,unk4fc,unk500,unk504,unk508,unk50c,unk510,unk514,unk518,unk51c,unk520,unk524,unk528,unk52c,unk530,unk534,unk538,unk53c,unk540,unk544,unk548,unk54c,unk550,unk554,unk558,unk55c,unk560,unk564,unk568,unk56c,unk570,unk574,unk578,unk57c,unk580,unk584,unk588,unk58c,unk590;
     QCtrl* ctrl;
-    void FUN_00780cc0();
+    void PlayerCharacter_DestroyMouseSpring();
 };
 extern QPlayer* DAT_0107a104;
 struct QThis {
@@ -204,22 +205,22 @@ struct QThis {
     float unk54;
     int unk58;
     bool unk5c;
-    void FUN_006bbc40();
+    void TelekinesisEffect_RemoveSpring();
 };
 
 // pdb: TelekinesisEffect::RemoveSpring | TelekinesisEffect.obj | fnv360_0822_retail, call_seq, medium
-void QThis::FUN_006bbc40() {
+void QThis::TelekinesisEffect_RemoveSpring() {
     QPlayer* player = DAT_0107a104;
     if (!player->ctrl) return;
     QNode8* n = player->ctrl->node;
     QNode18* n18 = n ? n->node : 0;
-    player->FUN_00780cc0();
+    player->PlayerCharacter_DestroyMouseSpring();
     if (!n18) return;
     QBody* body = n18->body;
     if (unk5c) {
         QPt3 rot = DAT_0107a104->rot;
         QMat3 mat;
-        mat.FUN_00823930(rot.z, rot.x, rot.y);
+        mat.NiMatrix3_FromEulerAnglesZXY(rot.z, rot.x, rot.y);
         float dist = unk54 + DAT_00f62838;
         QPt3 dir;
         dir.x = mat.m[0][1] * dist;
@@ -265,7 +266,7 @@ struct S6b1280_Handle {
 
 class S6b1280_Heap {
 public:
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 extern S6b1280_Heap DAT_01090a78;
 extern long (__stdcall* DAT_00d9b068)(long volatile* addend);
@@ -346,12 +347,12 @@ public:
 
 class S6b1280_Holder {
 public:
-    S6b1280_Owner* FUN_00410f00();
+    S6b1280_Owner* ExtraDataList_GetbhkWorld();
 };
 
 class S6b1280_Parent {
 public:
-    float FUN_004d5350();
+    float TESObjectCELL_GetWaterHeight();
     int unk00;
     int unk04;
     int unk08;
@@ -376,14 +377,14 @@ struct S6b1280_Script {
     int unk0c;
     S6b1280_Script10* unk10;
 };
-S6b1280_Script* FUN_00477d90(void* obj);
+S6b1280_Script* FindFirstCollisionObject(void* obj);
 struct S6b1280_ActorScript10 { S6b1280_Handle FUN_00424270(); };
 struct S6b1280_ActorScript {
     int unk00, unk04, unk08, unk0c;
     S6b1280_ActorScript10* unk10;
 };
 struct S6b1280_ActorScene;
-S6b1280_ActorScript* FUN_00477d90(S6b1280_ActorScene* obj);
+S6b1280_ActorScript* FindFirstCollisionObject(S6b1280_ActorScene* obj);
 int FUN_0051de60();
 
 class S6b1280_Ref;
@@ -589,9 +590,9 @@ public:
     virtual void v308();
     virtual void v30c();
     virtual void v310();
-    S6b1280_Ref* FUN_00764ea0();
-    S6b1280_Handle FUN_00766b00();
-    void FUN_006b1280();
+    S6b1280_Ref* MobileObject_GetCharController();
+    S6b1280_Handle MobileObject_GetCollisionFilter();
+    void MagicFogProjectile_InitHavok();
     int unk04;
     int unk08;
     int unk0c;
@@ -669,7 +670,7 @@ class __declspec(align(16)) S6b1280_Data {
 public:
     S6b1280_Data(int kind);
     ~S6b1280_Data();
-    void FUN_006a8f30(S6b1280_Small* small);
+    void MobileObject_DeleteCurrentProcess(S6b1280_Small* small);
     float x;
     float y;
     float z;
@@ -1103,22 +1104,22 @@ struct S6b1280_Scene {
     S6b1280_SceneNode* unk08;
 };
 struct S6b1280_Body {
-    S6b1280_Scene* FUN_0091ddd0();
+    S6b1280_Scene* hkpCharacterProxy_getShapePhantom_2();
 };
 struct S6b1280_Ctrl {
-    void* FUN_008f9c90(int a);
+    void* bhkWorldObject_GetAVObject(int a);
 };
 
-void FUN_00aeeca0(void* obj, int a);
+void BSShaderUtil_RecursiveSetPropertyWireframe(void* obj, int a);
 void FUN_008f3510(void* obj);
-void FUN_008d7b90(void* node, int a, bool b, bool c, bool d);
+void bhkWorld_SetMotion_2(void* node, int a, bool b, bool c, bool d);
 void FUN_008d7720(void* obj, bool a, bool b);
 
 class S6b1280_Ref {
 public:
     static void* operator new(unsigned int size)
     {
-        char* p = (char*)DAT_01090a78.FUN_0086b930(size + 0x10);
+        char* p = (char*)DAT_01090a78.MemoryManager_Allocate(size + 0x10);
         unsigned char pad = (unsigned char)(0x10 - ((unsigned int)p & 0xf));
         p += pad;
         p[-1] = pad;
@@ -1180,12 +1181,12 @@ public:
     virtual void vcc(int a);
     void FUN_008e9e90(int time, S6b1280_Refr* owner);
     void bhkCharacterController_SetWorld(S6b1280_Owner* owner);
-    void FUN_004e94e0(void* obj);
+    void bhkCharacterController_SetNiObject(void* obj);
     void* FUN_006a8fb0();
-    void FUN_004e6580(S6b1280_Point3* pos);
-    void FUN_0061f4f0(unsigned int* id);
-    S6b1280_Scene* GetScene() { return unk08 ? unk08->FUN_0091ddd0() : 0; }
-    void* GetCtrlObj() { return unk424 ? unk424->FUN_008f9c90(0) : 0; }
+    void bhkCharacterController_SetPosition_2(S6b1280_Point3* pos);
+    void bhkCharacterController_GetCollisionFilter(unsigned int* id);
+    S6b1280_Scene* GetScene() { return unk08 ? unk08->hkpCharacterProxy_getShapePhantom_2() : 0; }
+    void* GetCtrlObj() { return unk424 ? unk424->bhkWorldObject_GetAVObject(0) : 0; }
     long volatile m_refCount;
     S6b1280_Body* unk08;
     int unk00c;
@@ -1504,15 +1505,15 @@ public:
 };
 
 // pdb: MagicFogProjectile::InitHavok | MagicFogProjectile.obj | fnv360_0822_retail, vtable, medium
-void S6b1280_Refr::FUN_006b1280()
+void S6b1280_Refr::MagicFogProjectile_InitHavok()
 {
     if (unk60 && unk60->unk28 == 0) {
-        S6b1280_Ref* ref = FUN_00764ea0();
+        S6b1280_Ref* ref = MobileObject_GetCharController();
         S6b1280_Parent* parent = unk3c;
         S6b1280_Owner* owner;
         if (parent) {
             if (parent->unk24 & 1)
-                owner = parent->unk28.FUN_00410f00();
+                owner = parent->unk28.ExtraDataList_GetbhkWorld();
             else
                 owner = (S6b1280_Owner*)DAT_01071564;
         } else {
@@ -1528,7 +1529,7 @@ void S6b1280_Refr::FUN_006b1280()
             data.z = pos->z * FUN_00dbe7c0;
             data.unk88 = owner;
             data.unk90 = 0.0f;
-            data.FUN_006a8f30(new S6b1280_Small(1.0f, 1));
+            data.MobileObject_DeleteCurrentProcess(new S6b1280_Small(1.0f, 1));
             data.unk94 = false;
             S6b1280_Source* source = unk8c;
             S6b1280_Refr* actor = 0;
@@ -1538,16 +1539,16 @@ void S6b1280_Refr::FUN_006b1280()
                 unsigned int id;
                 if (actor) {
                     if (actor->v100()) {
-                        id = actor->FUN_00766b00().GetID();
+                        id = actor->MobileObject_GetCollisionFilter().GetID();
                     } else {
-                        S6b1280_ActorScript* script = FUN_00477d90((S6b1280_ActorScene*)actor->v1d0());
+                        S6b1280_ActorScript* script = FindFirstCollisionObject((S6b1280_ActorScene*)actor->v1d0());
                         if (script && script->unk10)
                             id = script->unk10->FUN_00424270().GetID();
                         else
                             id = FUN_0051de60();
                     }
                 } else {
-                    S6b1280_Script* script = FUN_00477d90(v1d0());
+                    S6b1280_Script* script = FindFirstCollisionObject(v1d0());
                     if (script && script->unk10)
                         id = script->unk10->FUN_00424270().GetID();
                     else
@@ -1569,7 +1570,7 @@ void S6b1280_Refr::FUN_006b1280()
             ref->FUN_008e9e90(1000, this);
         }
         if (parent && owner)
-            ref->unk3c8 = parent->FUN_004d5350() * FUN_00dbe7c0;
+            ref->unk3c8 = parent->TESObjectCELL_GetWaterHeight() * FUN_00dbe7c0;
         else
             ref->unk3c8 = DAT_00e0abd0;
         S6b1280_SceneNode* sceneNode = ref->GetScene()->unk08;
@@ -1577,14 +1578,14 @@ void S6b1280_Refr::FUN_006b1280()
         ref->bhkCharacterController_SetWorld(owner);
         void* obj3D = v1d0();
         if (ref->GetCtrlObj() != obj3D) {
-            ref->FUN_004e94e0(obj3D);
+            ref->bhkCharacterController_SetNiObject(obj3D);
             if (owner && owner->unk1e) {
                 ref->vcc(0);
-                FUN_00aeeca0(ref->FUN_006a8fb0(), 1);
+                BSShaderUtil_RecursiveSetPropertyWireframe(ref->FUN_006a8fb0(), 1);
                 v310();
             }
             FUN_008f3510(obj3D);
-            FUN_008d7b90(obj3D, 6, true, false, true);
+            bhkWorld_SetMotion_2(obj3D, 6, true, false, true);
         }
         S6b1280_Point3 pos = *v1f4();
         if (node != (void*)owner) {
@@ -1593,9 +1594,9 @@ void S6b1280_Refr::FUN_006b1280()
             pos.z += 8.0;
         }
         if (owner) {
-            ref->FUN_004e6580(&pos);
+            ref->bhkCharacterController_SetPosition_2(&pos);
             unsigned int id;
-            ref->FUN_0061f4f0(&id);
+            ref->bhkCharacterController_GetCollisionFilter(&id);
             owner->vd0(obj3D, 1, 0, id >> 16, 0);
         }
     }

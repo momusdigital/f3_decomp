@@ -388,12 +388,12 @@ const NiFixedString& FUN_00448a80();
 const NiFixedString& FUN_004b5f60();
 const NiFixedString& FUN_004b5f70();
 const NiFixedString& FUN_004b5f80();
-const NiFixedString& FUN_004b5f90();
+const NiFixedString& TESObjectBOOK_GetTeaches();
 int FUN_00404dc0(const char*, const char*);
 extern "C" int _strnicmp(const char*, const char*, unsigned int);
 
 extern NiRTTI DAT_012024e0;
-int FUN_004a2c20(NiProperty*);
+int TESRegionPointList_GetScaleBasedOnLocation(NiProperty*);
 class TESObjectLIGH;
 class EffectSetting
 {
@@ -418,7 +418,7 @@ struct CollisionObjectCountContext
     unsigned int uiFilterFlags;
 };
 class NiCollisionObject;
-void FUN_004b6740(NiCollisionObject*, CollisionObjectCountContext*);
+void TESObjectCLOT_Load(NiCollisionObject*, CollisionObjectCountContext*);
 void FUN_00c68900(NiAVObject*, CollisionObjectCountContext*,
                   void (*)(NiCollisionObject*, CollisionObjectCountContext*));
 class ActorMover

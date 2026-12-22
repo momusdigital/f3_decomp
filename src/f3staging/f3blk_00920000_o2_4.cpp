@@ -3,7 +3,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x009366b0
-// Proposed name (inferred, medium confidence): getAtomsSize
+// name: inferred, medium confidence: getAtomsSize
 namespace f3m_009366b0 {
 namespace n9366b0 {
 struct TypeInfo {
@@ -14,8 +14,8 @@ struct Member {
     TypeInfo* FUN_0093d890();
 };
 struct Klass {
-    int FUN_009b0630();
-    Member* FUN_009b0650(int index);
+    int hkClass_getNumMembers_2();
+    Member* hkClass_getMember_2(int index);
 };
 struct Pair {
     void* data;
@@ -35,17 +35,17 @@ struct Acc {
     int unk04;
     Acc() {}
     Pair FUN_0093d810();
-    Acc FUN_0093d7a0(const char* name);
+    Acc hkClassMemberAccessor_member(const char* name);
     FieldDesc* FUN_0093d790();
 };
 }
 
-static short FUN_009366b0(n9366b0::Acc* acc)
+static short getAtomsSize_2(n9366b0::Acc* acc)
 {
     n9366b0::Klass* klass = acc->FUN_0093d810().klass;
-    n9366b0::Member* last = klass->FUN_009b0650(klass->FUN_009b0630() - 1);
+    n9366b0::Member* last = klass->hkClass_getMember_2(klass->hkClass_getNumMembers_2() - 1);
     const char* name = last->name;
-    unsigned short offset = acc->FUN_0093d7a0(name).FUN_0093d790()->unk12;
+    unsigned short offset = acc->hkClassMemberAccessor_member(name).FUN_0093d790()->unk12;
     return offset + last->FUN_0093d890()->FUN_009b0760();
 }
 
@@ -54,7 +54,7 @@ Acc* volatile g_acc;
 short volatile g_out;
 void caller_of_FUN_009366b0()
 {
-    g_out = FUN_009366b0(g_acc);
+    g_out = getAtomsSize_2(g_acc);
 }
 }
 }   // namespace f3m_009366b0

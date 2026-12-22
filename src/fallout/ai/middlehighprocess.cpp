@@ -47,7 +47,7 @@ struct BGSSaveLoadGame
 };
 struct DH
 {
-    bool FUN_004226e0();
+    bool ExtraDismemberedLimbs_ScalarDeletingDestructor();
 };
 struct TESObjectREFRHelper
 {
@@ -1650,7 +1650,7 @@ struct BGSSaveLoadGame
 };
 struct DH
 {
-    bool FUN_004226e0();
+    bool ExtraDismemberedLimbs_ScalarDeletingDestructor();
 };
 struct TESObjectREFRHelper
 {
@@ -3748,8 +3748,8 @@ struct OwnerSelf709
     int unk704;
     unsigned char unk708;
     unsigned char unk709;
-    void FUN_0070aeb0();
-    void FUN_00729880();
+    void Actor_QueueReplacementLocomotions();
+    void Character_Reset3D();
 };
 
 // pdb: PlayerCharacter::SetPCYoung | PlayerCharacter.obj | fnv360_0822_retail, caller_sim, medium
@@ -3761,8 +3761,8 @@ void FUN_0091efc0_owner::StopActorMoving(Actor0091efc0* apActor)
     if (self->unk709 != flag)
     {
         self->unk709 = flag;
-        self->FUN_0070aeb0();
-        self->FUN_00729880();
+        self->Actor_QueueReplacementLocomotions();
+        self->Character_Reset3D();
     }
 }
 
@@ -4447,7 +4447,7 @@ struct RefList
     void FUN_00726c60(RefStub**);
     void FUN_00905330(RefStub**);
     RefList* FUN_00726070();
-    void FUN_0063f7b0();
+    void HackingMenu_CommonPositions();
 };
 struct EntryListNode
 {
@@ -4457,7 +4457,7 @@ struct EntryListNode
     FUN_00915790*& FUN_006815c0();
     void FUN_00905330(FUN_00915790**);
     EntryListNode* FUN_00726070();
-    void FUN_0063f7b0();
+    void HackingMenu_CommonPositions();
 };
 struct Member
 {
@@ -5518,7 +5518,7 @@ template <class T> struct List96
     List96* FUN_00726070();
     bool FUN_008256d0();
     void FUN_00470470();
-    void FUN_0063f7b0();
+    void HackingMenu_CommonPositions();
 };
 
 struct QueueTask
@@ -6603,7 +6603,7 @@ struct P0
     virtual void u008a();
     virtual bool V22c(int);
     void* FUN_00569b80_asP0();
-    P0* FUN_00569b80();
+    P0* bhkShapePhantom_SetPosition();
     CellCls* FUN_008d6f30();
     void FUN_004534f0(unsigned int a);
     bool FUN_00493bb0();
@@ -7755,7 +7755,7 @@ class B006815c0
     float x, y, z;
     B006815c0();
     B006815c0 FUN_004a0bd0() const;
-    B006815c0 FUN_0053d280(float) const;
+    B006815c0 NiPoint3_OperatorDivide(float) const;
     B006815c0 FUN_00439ef0(B006815c0&);
     void FUN_00439180(float);
 };
@@ -8197,8 +8197,8 @@ extern Node* DAT_011e0410;
 void __cdecl bhkWorld_SetMotion(Node*, int, int, int, int);
 void __cdecl bhkRigidBody_SetFixed(Node*, int);
 void __cdecl bhkRigidBody_SetFixed(Node*, int, int);
-void __cdecl FUN_005b5e40(const char*, ...);
-void __cdecl FUN_00c9bdf0(Node*, float);
+void __cdecl hkpAabbPhantom_getMotionState(const char*, ...);
+void __cdecl bhkBlendController_DoGetUp(Node*, float);
 struct Flag
 {
     bool FUN_008a5170();
@@ -9211,7 +9211,7 @@ struct Actor920b80
 };
 
 void __cdecl bhkRigidBody_SetFixed(Node920b80*, bool, bool);
-void __cdecl FUN_00c9bdf0(Node920b80*, float);
+void __cdecl bhkBlendController_DoGetUp(Node920b80*, float);
 extern Actor920b80* g_thePlayer;
 
 }  // namespace fnv_00920b80
@@ -9659,7 +9659,7 @@ struct P130Actor
     bool FUN_004997b0();
     void FUN_00884f80();
     void ForwardToVtSlot(int);
-    void FUN_008b3ab0();
+    void Actor_StopMoving();
     void FUN_00895110(float, float);
     void FUN_00931fb0(bool);
     void FUN_008a73e0(int, bool);
@@ -11371,7 +11371,7 @@ struct Named86
 };
 Named86* FUN_004839c0(unsigned int);
 void __cdecl FUN_0040fbe0(const char*, ...);
-void __cdecl FUN_005b5e40(const char*, ...);
+void __cdecl hkpAabbPhantom_getMotionState(const char*, ...);
 }  // namespace fnv_00924560
 
 namespace fnv_00925490 {
@@ -11424,8 +11424,8 @@ struct P124Matrix
 {
     P124Matrix();
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    void FUN_004a0c90(float);
-    P124Point FUN_004b4500(const P124Point*);
+    void NiMatrix3_MakeZRotation(float);
+    P124Point NiMatrix3_OperatorMultiply_3(const P124Point*);
 };
 struct P124Marker
 {
@@ -11444,7 +11444,7 @@ struct P124Model
     P124Marker& FUN_005094d0(unsigned int);
 };
 P124Model* FUN_00c54400(NiNode*);
-void FUN_00a582f0(const P124Matrix*, P124Point*, bool, P124Point*, P124Point*);
+void NiMatrix3_TransformVertices(const P124Matrix*, P124Point*, bool, P124Point*, P124Point*);
 
 struct TimeGlobal
 {
@@ -13845,8 +13845,8 @@ class ThreeByThreeMatrix : public S_006815c0
     float m20;
     float m21;
     float m22;
-    void FUN_004a0c90(float);
-    NiPoint3 FUN_004b4500(const NiPoint3*) const;
+    void NiMatrix3_MakeZRotation(float);
+    NiPoint3 NiMatrix3_OperatorMultiply_3(const NiPoint3*) const;
 };
 
 using ::TESBoundObject;
@@ -13913,7 +13913,7 @@ class ActorStandIn : public Actor
 namespace FinishLoadCalls {
 NiAVObject* FUN_00c54400(::NiNode*);
 }
-void FUN_00a582f0(const ThreeByThreeMatrix&, NiPoint3*, int, const NiPoint3*, const NiPoint3*);
+void NiMatrix3_TransformVertices(const ThreeByThreeMatrix&, NiPoint3*, int, const NiPoint3*, const NiPoint3*);
 void FUN_00c69fc0(NiAVObject*, bool, bool, bool);
 void bhkWorld_SetMotion(NiAVObject*, bool, bool, bool, bool);
 
@@ -16302,7 +16302,7 @@ struct UseRef
     void* FUN_0084e3a0();
     struct UseEntry* FUN_008a2d40();
     bool FUN_00575450(void* apOwner);
-    struct UseEntry* FUN_00576260(void* apItem, int aiCount);
+    struct UseEntry* Clouds_ScalarDeletingDestructor(void* apItem, int aiCount);
     bool FUN_008b3bb0();
     UseCell* FUN_008d6f30();
     void FUN_00892e90(void* apItem);

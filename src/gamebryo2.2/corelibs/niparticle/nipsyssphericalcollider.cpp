@@ -30,12 +30,12 @@ struct NiPSysCollider
 struct NiPSysSphericalCollider : NiPSysCollider
 {
     float m_fBoundRadius;
-    void FUN_00c28070(NiStream&);
+    void NiPSysSphericalCollider_LoadBinary(NiStream&);
 };
 // @fnv 0x00c28070
 // pdb: NiPSysSphericalCollider::LoadBinary | NiPSysSphericalCollider.obj | fnv360_0822_retail, uconst, high
 // pdb params: kStream
-void NiPSysSphericalCollider::FUN_00c28070(NiStream& kStream)
+void NiPSysSphericalCollider::NiPSysSphericalCollider_LoadBinary(NiStream& kStream)
 {
     NiPSysCollider::LoadBinary(kStream);
     kStream.ResetStreamState();
@@ -62,12 +62,12 @@ struct NiPSysSphericalCollider : NiRefObject
     char _pad[0x20];
     NiRefObject* m_ptr;
     char _pad2[0xB0 - 0x2C];
-    void* FUN_00c28200(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
 // Releases m_ptr, runs the base destructor, and frees this with _delete when flags has bit 0 set; returns this.
 // @fnv 0x00c28200
 // pdb: NiPSysSphericalCollider::`scalar deleting destructor' | NiPSysSphericalCollider.obj | fnv360_0822_retail, objrun, medium
-void* NiPSysSphericalCollider::FUN_00c28200(unsigned int flags)
+void* NiPSysSphericalCollider::ScalarDeletingDestructor(unsigned int flags)
 {
     if (m_ptr)
         m_ptr->DecRefCount();
@@ -84,7 +84,7 @@ struct BSFadeNode
 };
 struct Collider : BSFadeNode
 {
-    Collider* __thiscall FUN_00c28110(float, int, int, int, int, float);
+    Collider* __thiscall NiPSysSphericalCollider_Constructor(float, int, int, int, int, float);
 };
 // @fnv 0x00c282a0
 // pdb: NiPSysSphericalCollider::CreateObject | NiPSysSphericalCollider.obj | fnv360_0822_retail, objrun, high
@@ -93,7 +93,7 @@ Collider* NiPSysSphericalCollider_CreateObject()
 {
     Collider* p = (Collider*)BSFadeNode::operator new(0xb0);
     if (p)
-        return p->FUN_00c28110(1.0f, 0, 0, 0, 0, 1.0f);
+        return p->NiPSysSphericalCollider_Constructor(1.0f, 0, 0, 0, 0, 1.0f);
     return 0;
 }
 
@@ -140,13 +140,14 @@ struct NiPSysPlanarCollider : NiPSysCollider
 {
     char _pad[0x2c];
     NiAVObject* m_pkColliderObject;
-    void FUN_00c29450(CloningProcess&);
+    void NiPSysPlanarCollider_ProcessClone(CloningProcess&);
 };
 
 // @fnv 0x00c29450
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysPlanarCollider::ProcessClone | NiPSysPlanarCollider.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kCloning
-void NiPSysPlanarCollider::FUN_00c29450(CloningProcess& kCloning)
+void NiPSysPlanarCollider::NiPSysPlanarCollider_ProcessClone(CloningProcess& kCloning)
 {
     NiPSysCollider::ProcessClone(kCloning);
     ShaderBufferRecord* pkClone = 0;
@@ -179,7 +180,7 @@ Collider* FUN_00c28250_shell::CloneCollider(CloningProcess& kCloning)
 {
     Collider* pkObject = (Collider*)BSFadeNode::operator new(0xb0);
     if (pkObject)
-        pkObject = pkObject->FUN_00c28110(1.0f, 0, 0, 0, 0, 1.0f);
+        pkObject = pkObject->NiPSysSphericalCollider_Constructor(1.0f, 0, 0, 0, 0, 1.0f);
     else
         pkObject = 0;
     ((NiPSysPlanarCollider*)this)->CopyMemberData((NiPSysPlanarCollider*)pkObject, kCloning);
@@ -196,10 +197,10 @@ struct NiTransform
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
     ColliderPoint translation;
     float scale;
-    bool FUN_00a86c30(const NiTransform&) const;
+    bool NiTransform_OperatorNotEquals(const NiTransform&) const;
     bool operator!=(const NiTransform& other) const
     {
-        return FUN_00a86c30(other);
+        return NiTransform_OperatorNotEquals(other);
     }
     void FUN_00a86bf0();
     void FUN_004b4880(NiTransform&) const;
@@ -531,9 +532,9 @@ struct StrArr
         SetAt(index, value);
     }
 };
-char* __cdecl FUN_00a7d330(const void*);
+char* __cdecl NiGetViewerString_2(const void*);
 char* __cdecl FUN_00a7d5e0(const char*, const char*);
-char* __cdecl FUN_00a7d550(const char*, float);
+char* __cdecl NiGetViewerString_8(const char*, float);
 extern const char DAT_010be8cc[];
 extern const char DAT_01015a9c[];
 extern const char DAT_0102909c[];
@@ -559,17 +560,17 @@ struct ColliderInfo
     InfoName* info;
     float radius;
     void AppendProperties(StrArr*);
-    void FUN_00c282d0(StrArr* strings);
+    void NiPSysSphericalCollider_GetViewerStrings(StrArr* strings);
 };
 // @f3 0x00ac8790
 // pdb: NiPSysSphericalCollider::GetViewerStrings | NiPSysSphericalCollider.obj | fnv360_0822_retail, ustr_rel, medium
 // pdb params: pkStrings
-void ColliderInfo::FUN_00c282d0(StrArr* strings)
+void ColliderInfo::NiPSysSphericalCollider_GetViewerStrings(StrArr* strings)
 {
     AppendProperties(strings);
-    strings->Add(FUN_00a7d330(g_012026a0));
+    strings->Add(NiGetViewerString_2(g_012026a0));
     strings->Add(FUN_00a7d5e0(DAT_010be8cc, info ? info->name : DAT_0102909c));
-    strings->Add(FUN_00a7d550(DAT_01015a9c, radius));
+    strings->Add(NiGetViewerString_8(DAT_01015a9c, radius));
 }
 
 
@@ -699,13 +700,13 @@ struct SphereCollision
     ColliderNode* node;
     float radius, scaledRadius, squaredRadius;
     CollisionVector center;
-    SphereCollision* FUN_00c32450(float, float&, CollisionParticles*, unsigned short);
+    SphereCollision* NiPSysCollider_Resolve(float, float&, CollisionParticles*, unsigned short);
     SphereCollision* TestSphereCollision(float, float&, CollisionParticles*, unsigned short);
 };
-// Tests if a particle at the given index hits this sphere, updating earliest and hitPoint if so, then delegates to FUN_00c32450.
+// Tests if a particle at the given index hits this sphere, updating earliest and hitPoint if so, then delegates to NiPSysCollider_Resolve.
 // @f3 0x00ac7fb0
 extern float FUN_00e8d74c;
-struct SphereCollisionCorrect : SphereCollision { SphereCollision* FUN_00ad1cb0(float, float&, CollisionParticles*, unsigned short); };
+struct SphereCollisionCorrect : SphereCollision { SphereCollision* NiPSysCollider_Resolve(float, float&, CollisionParticles*, unsigned short); };
 // pdb: NiPSysSphericalCollider::Resolve | NiPSysSphericalCollider.obj | fnv360_0721_beta, objrun, medium
 // pdb params: fInitialTime, fCollisionTime, pkData, usCurParticle
 SphereCollision* SphereCollision::TestSphereCollision(float time, float& earliest, CollisionParticles* data,
@@ -744,7 +745,7 @@ SphereCollision* SphereCollision::TestSphereCollision(float time, float& earlies
             }
         }
     }
-    SphereCollision* result = ((SphereCollisionCorrect*)this)->FUN_00ad1cb0(time, earliest, data, index);
+    SphereCollision* result = ((SphereCollisionCorrect*)this)->NiPSysCollider_Resolve(time, earliest, data, index);
     return result ? result : (hit ? this : 0);
 }
 
@@ -858,7 +859,7 @@ struct NiPSysColliderInit
 // @fnv 0x00c28110
 // pdb: NiPSysSphericalCollider::NiPSysSphericalCollider | NiPSysSphericalCollider.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: fBounce, bSpawnOnCollide, bDieOnCollide, pkSpawnModifier, pkColliderObj, fRadius
-Collider* Collider::FUN_00c28110(float fBounce, int bSpawnOnCollide, int bDieOnCollide, int pkSpawnModifier,
+Collider* Collider::NiPSysSphericalCollider_Constructor(float fBounce, int bSpawnOnCollide, int bDieOnCollide, int pkSpawnModifier,
                                  int pkColliderObj, float fRadius)
 {
     UpdateCollider* p = (UpdateCollider*)this;

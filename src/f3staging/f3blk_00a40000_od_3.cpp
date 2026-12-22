@@ -6,9 +6,10 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00a433d0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00a433d0 {
 
-// FUN_00a433d0 = Havok 5.5.0 hk4dGskCollideCalcToi (hkpInternal.lib, hkpContinuousGsk.obj) as the game links it:
+// hk4dGskCollideCalcToi = Havok 5.5.0 hk4dGskCollideCalcToi (hkpInternal.lib, hkpContinuousGsk.obj) as the game links it:
 // the game's build also welds the TOI contact against a triangle on body A (an else-if branch after the body-B
 // weld), which the SDK's library object does not have. REWRITTEN from the SDK's debug records (release and hybrid
 // line records, locals, blocks, pdb layouts; hkpContinuousGsk.cpp is not shipped) on the SDK headers, then cut with
@@ -1818,7 +1819,7 @@ separatingVelocity = hk4dGskCalcPointVelocity( msA, msB, cp.getPosition(), cp.ge
 }
 // pdb: hk4dGskCollideCalcToi | hkpContinuousGsk.obj | fnv360_0822_debug, objrun_prop, low, conflict (bridge: hkGskManifold_verifyAndGetPoints)
 // pdb params: in3, allowedPenetrationDepth, minSeparation, toiSeparation, gskCache, separatingNormal, out
-void __cdecl FUN_00a433d0( const hkpAgent3ProcessInput& in3, const hkReal allowedPenetrationDepth, const hkReal minSeparation, const hkReal toiSeparation, hkpGskCache& gskCache, hkVector4& separatingNormal, hkpProcessCollisionOutput& out )
+void __cdecl hk4dGskCollideCalcToi( const hkpAgent3ProcessInput& in3, const hkReal allowedPenetrationDepth, const hkReal minSeparation, const hkReal toiSeparation, hkpGskCache& gskCache, hkVector4& separatingNormal, hkpProcessCollisionOutput& out )
 {
 	hkp4dGskTolerances tol;
 	{
@@ -1928,9 +1929,10 @@ END:
 }   // namespace f3m_00a433d0
 
 // @f3 0x00a42220
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00a42220 {
 
-// FUN_00a42220 = Havok 5.5.0 hk4dGskCalcToiFinal (hkpInternal.lib, hkpContinuousGsk.obj) as the game links it: the
+// hk4dGskCalcToiFinal_2 = Havok 5.5.0 hk4dGskCalcToiFinal (hkpInternal.lib, hkpContinuousGsk.obj) as the game links it: the
 // game's build also welds the TOI contact against a triangle on body A (an else-if after the body-B weld), which the
 // SDK's library object does not have. From the 0x00a433d0 SDK-form source (work\a433d0\w2\sdk_source.cpp, a library
 // MATCH for this function and every helper), cut with hktrim.py; the body-A branch follows the New Vegas twin. See note.txt.
@@ -3550,7 +3552,7 @@ static __forceinline hkReal hk4dGskCalcPointVelocity( const hkMotionState* msA, 
 	return separatingVelocity;
 }
 // pdb: hk4dGskCalcToiFinal | hkpContinuousGsk.obj | tesv_win, caller_sim, low
-void __cdecl FUN_00a42220( const hkpAgent3ProcessInput& in3, hkp4dGskTolerances& tol, hkpGsk& gsk, int featureChange, const hkVector4& oldMasterNormal, const hkVector4* deltaAngles, hkReal startRt, hkReal endRt, hkReal distance0, hkReal distance1, hkpProcessCollisionOutput& out )
+void __cdecl hk4dGskCalcToiFinal_2( const hkpAgent3ProcessInput& in3, hkp4dGskTolerances& tol, hkpGsk& gsk, int featureChange, const hkVector4& oldMasterNormal, const hkVector4* deltaAngles, hkReal startRt, hkReal endRt, hkReal distance0, hkReal distance1, hkpProcessCollisionOutput& out )
 {
 	hkReal Rt = startRt;
 	hkReal distance = distance0;

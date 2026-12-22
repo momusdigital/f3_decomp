@@ -85,14 +85,14 @@ const char* NiD3DHLSLVertexShader::GetConstantName(unsigned int uiIndex)
     return 0;
 }
 
-void __cdecl FUN_00e89ad0();
+void __cdecl hkGenericConstraintCinfo_LoadBinary();
 
 // @fnv 0x00e97240
 // pdb: hkFixedConstraintCinfo::LoadBinary | bhkFixedConstraint.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: arStream
-void __cdecl FUN_00e97240()
+void __cdecl hkFixedConstraintCinfo_LoadBinary()
 {
-    FUN_00e89ad0();
+    hkGenericConstraintCinfo_LoadBinary();
 }
 
 extern char* DAT_0109b220;
@@ -100,7 +100,7 @@ extern unsigned int DAT_011f5fc4[];
 extern const char str_010f14a0[];
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
-void __cdecl FUN_00a29680(const char*, ...);
+void __cdecl TESFullName_ClearDataComponent(const char*, ...);
 
 struct VS_00e972e0_Str
 {
@@ -161,7 +161,7 @@ struct VS_00e972e0_Entry
     const void* m_pConstantData;
     bool m_bOwnsData;
     bool m_bFlag1;
-    void FUN_00e81c60(VS_00e972e0_Str& kName);
+    void NiFixedString_OperatorAssign(VS_00e972e0_Str& kName);
 };
 struct VS_00e972e0_Renderer
 {
@@ -346,12 +346,12 @@ struct VS_00e972e0_Shader
     {
         return m_pShaderObject->SetVSF(uiReg, pv, ItemUpdateArray);
     }
-    bool FUN_00e972e0(VS_00e972e0_Entry* pkEntry, const void* pvDataSource, unsigned int uiFlags);
+    bool NiD3DHLSLVertexShader_SetShaderConstant(VS_00e972e0_Entry* pkEntry, const void* pvDataSource, unsigned int uiFlags);
 };
 
 // @fnv 0x00e972e0
-// Proposed name (inferred, low confidence): NiD3DHLSLVertexShader::SetShaderConstant
-bool VS_00e972e0_Shader::FUN_00e972e0(VS_00e972e0_Entry* pkEntry, const void* pvDataSource, unsigned int uiFlags)
+// name: inferred, medium confidence (two separate readings agree): NiD3DHLSLVertexShader::SetShaderConstant
+bool VS_00e972e0_Shader::NiD3DHLSLVertexShader_SetShaderConstant(VS_00e972e0_Entry* pkEntry, const void* pvDataSource, unsigned int uiFlags)
 {
     if (!m_pShaderConstantTable || !m_pD3DPixelShader)
         return false;
@@ -371,7 +371,7 @@ bool VS_00e972e0_Shader::FUN_00e972e0(VS_00e972e0_Entry* pkEntry, const void* pv
         if (temporary.kVariable.m_kHandle == DAT_0109b220)
         {
             temporary.kVariable.FUN_0043ba10(pkEntry->m_kName);
-            pkEntry->FUN_00e81c60(temporary.kVariable);
+            pkEntry->NiFixedString_OperatorAssign(temporary.kVariable);
         }
         char* pcVariable = temporary.kVariable.m_kHandle;
         void* hConstant = m_pShaderConstantTable->FindConstantByName(0, pcVariable);
@@ -388,7 +388,7 @@ bool VS_00e972e0_Shader::FUN_00e972e0(VS_00e972e0_Entry* pkEntry, const void* pv
         }
         else
         {
-            FUN_00a29680(str_010f14a0, m_pcName, pcVariable);
+            TESFullName_ClearDataComponent(str_010f14a0, m_pcName, pcVariable);
             if (pcVariable != DAT_0109b220)
                 InterlockedDecrement((long volatile*)(pcVariable - 8));
             return false;
@@ -433,13 +433,13 @@ struct OrderArg
 };
 struct ArrayShader : VS_00e972e0_Shader
 {
-    bool FUN_00e974f0(VS_00e972e0_Entry*, const void*, unsigned int, unsigned int, OrderArg);
+    bool NiD3DHLSLVertexShader_SetShaderConstantArray(VS_00e972e0_Entry*, const void*, unsigned int, unsigned int, OrderArg);
 };
 
 // Resolves the constant by name, then uploads matrix, float, integer, or boolean data to shader registers, optionally using the supplied entry order.
 // @f3 0x00899490
-// Proposed name (inferred, medium confidence): NiD3DHLSLVertexShader::SetShaderConstantArray
-void VS_00e972e0_Entry::FUN_00e81c60(VS_00e972e0_Str& other){
+// name: inferred, medium confidence: NiD3DHLSLVertexShader::SetShaderConstantArray
+void VS_00e972e0_Entry::NiFixedString_OperatorAssign(VS_00e972e0_Str& other){
  char* value=other.m_kHandle;
  if(m_kSecondaryString.m_kHandle!=value){
   if(value!=DAT_0109b220)InterlockedIncrement((volatile long*)(value-8));
@@ -458,7 +458,7 @@ VS_00e972e0_Str& VS_00e972e0_Str::FUN_0043ba10(const VS_00e972e0_Str& other){
 }
 extern const char DAT_00e2bd50[];
 
-bool ArrayShader::FUN_00e974f0(VS_00e972e0_Entry* pkEntry, const void* pvData, unsigned int uiNumEntries,
+bool ArrayShader::NiD3DHLSLVertexShader_SetShaderConstantArray(VS_00e972e0_Entry* pkEntry, const void* pvData, unsigned int uiNumEntries,
                                unsigned int uiRegistersPerEntry, OrderArg orderArg)
 {
     if (m_pShaderConstantTable == 0 || m_pD3DPixelShader == 0)
@@ -485,7 +485,7 @@ bool ArrayShader::FUN_00e974f0(VS_00e972e0_Entry* pkEntry, const void* pvData, u
         if (kVariableName.m_kHandle == DAT_0109b220)
         {
             kVariableName.FUN_0043ba10(pkEntry->m_kName);
-            pkEntry->FUN_00e81c60(kVariableName);
+            pkEntry->NiFixedString_OperatorAssign(kVariableName);
         }
 
         char* pcVariable = kVariableName.m_kHandle;
@@ -501,7 +501,7 @@ bool ArrayShader::FUN_00e974f0(VS_00e972e0_Entry* pkEntry, const void* pvData, u
         }
         else
         {
-            FUN_00a29680(DAT_00e2bd50, m_pcName, pcVariable);
+            TESFullName_ClearDataComponent(DAT_00e2bd50, m_pcName, pcVariable);
             if (pcVariable != DAT_0109b220)
                 InterlockedDecrement((long volatile*)(pcVariable - 8));
             return false;

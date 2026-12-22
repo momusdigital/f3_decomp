@@ -14,8 +14,8 @@ struct BSFadeNode
 extern int DAT_010be35c;
 
 // @fnv 0x00c25820
-// Proposed name (inferred, medium confidence): BSStripParticleSystem::CreateObject
-BSFadeNode* __cdecl FUN_00c25820()
+// name: inferred, medium confidence: BSStripParticleSystem::CreateObject
+BSFadeNode* __cdecl BSStripParticleSystem_CreateObject()
 {
     BSFadeNode* node = static_cast<BSFadeNode*>(BSFadeNode::operator new(0x110));
     if (node)
@@ -43,8 +43,8 @@ extern "C" void* DAT_010bea54;
 
 // Allocates a NiPSysPositionModifier, runs its constructor, sets its vtable, and returns it (or null on allocation failure).
 // @fnv 0x00c28b20
-// Proposed name (inferred, medium confidence): NiPSysPositionModifier::CreateObject
-NiPSysPositionModifier* FUN_00c28b20()
+// name: inferred, medium confidence: NiPSysPositionModifier::CreateObject
+NiPSysPositionModifier* NiPSysPositionModifier_CreateObject()
 {
     NiPSysPositionModifier* p = (NiPSysPositionModifier*)BSFadeNode::operator new(0x18);
     if (p)
@@ -63,17 +63,17 @@ struct BSFadeNode
     static void* __cdecl operator new(unsigned int size);
 };
 
-void* __fastcall FUN_00c32b60(void* self);
+void* __fastcall NiPSysModifierBoolCtlr_Constructor(void* self);
 extern int DAT_010bebbc;
 
 // @fnv 0x00c29d00
-// Proposed name (inferred, medium confidence): NiPSysModifierActiveCtlr::CreateObject
-void* __cdecl FUN_00c29d00()
+// name: inferred, medium confidence: NiPSysModifierActiveCtlr::CreateObject
+void* __cdecl NiPSysModifierActiveCtlr_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x40);
     if (p)
     {
-        FUN_00c32b60(p);
+        NiPSysModifierBoolCtlr_Constructor(p);
         *reinterpret_cast<void**>(p) = &DAT_010bebbc;
         return p;
     }
@@ -95,8 +95,8 @@ struct FUN_00c32d80
 extern int DAT_010beebc;
 
 // @fnv 0x00c2a050
-// Proposed name (inferred, medium confidence): NiPSysInitialRotAngleVarCtlr::CreateObject
-FUN_00c32d80* __cdecl FUN_00c2a050()
+// name: inferred, medium confidence: NiPSysInitialRotAngleVarCtlr::CreateObject
+FUN_00c32d80* __cdecl NiPSysInitialRotAngleVarCtlr_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x40);
     if (p)
@@ -120,8 +120,8 @@ struct BSFadeNode
 extern int DAT_010bf1ac;
 
 // @fnv 0x00c2a870
-// Proposed name (inferred, medium confidence): NiPSysGravityStrengthCtlr::CreateObject
-void* __cdecl FUN_00c2a870()
+// name: inferred, medium confidence: NiPSysGravityStrengthCtlr::CreateObject
+void* __cdecl NiPSysGravityStrengthCtlr_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x40);
     if (p)
@@ -151,8 +151,8 @@ struct BSFadeNode
 
 // Allocates a 0x40-byte BSFadeNode, constructs it, sets its vtable to DAT_010bf454, and returns the pointer or 0 on allocation failure.
 // @fnv 0x00c2b110
-// Proposed name (inferred, medium confidence): NiPSysFieldMagnitudeCtlr::CreateObject
-void* __cdecl FUN_00c2b110()
+// name: inferred, medium confidence: NiPSysFieldMagnitudeCtlr::CreateObject
+void* __cdecl NiPSysFieldMagnitudeCtlr_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x40);
     if (p)
@@ -181,8 +181,8 @@ struct FUN_00c32d80
 
 // Allocates a 0x40-byte BSFadeNode, calls Init on it, sets its vtbl to DAT_010bf554 and returns it, or returns 0 on allocation failure.
 // @fnv 0x00c2b200
-// Proposed name (inferred, medium confidence): NiPSysFieldAttenuationCtlr::CreateObject
-void* FUN_00c2b200()
+// name: inferred, medium confidence: NiPSysFieldAttenuationCtlr::CreateObject
+void* NiPSysFieldAttenuationCtlr_CreateObject()
 {
     BSFadeNode* node = static_cast<BSFadeNode*>(BSFadeNode::operator new(0x40));
     if (node)
@@ -211,8 +211,8 @@ extern "C" void* DAT_010bf954;
 
 // Allocates a 0x40-byte BSFadeNode, calls Init on it, sets its vtable to DAT_010bf954 and returns it, or returns null if allocation fails.
 // @fnv 0x00c2b620
-// Proposed name (inferred, medium confidence): NiPSysEmitterLifeSpanCtlr::CreateObject
-void* __cdecl FUN_00c2b620()
+// name: inferred, medium confidence: NiPSysEmitterLifeSpanCtlr::CreateObject
+void* __cdecl NiPSysEmitterLifeSpanCtlr_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x40);
     if (p)
@@ -253,8 +253,8 @@ struct BSFadeNode
 extern const void* DAT_010bfb54;
 
 // @fnv 0x00c2b870
-// Proposed name (inferred, medium confidence): NiPSysEmitterInitialRadiusCtlr::CreateObject
-FUN_00c32d80* __cdecl FUN_00c2b870()
+// name: inferred, medium confidence: NiPSysEmitterInitialRadiusCtlr::CreateObject
+FUN_00c32d80* __cdecl NiPSysEmitterInitialRadiusCtlr_CreateObject()
 {
     FUN_00c32d80* p = (FUN_00c32d80*)BSFadeNode::operator new(0x40);
     if (p)
@@ -282,8 +282,8 @@ struct FUN_00c32d80
 extern void* DAT_010c05e4;
 
 // @fnv 0x00c30600
-// Proposed name (inferred, medium confidence): NiPSysAirFieldSpreadCtlr::CreateObject
-void* __cdecl FUN_00c30600()
+// name: inferred, medium confidence: NiPSysAirFieldSpreadCtlr::CreateObject
+void* __cdecl NiPSysAirFieldSpreadCtlr_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x40);
     if (p)
@@ -300,8 +300,8 @@ void __fastcall FUN_00a6d220(void*);
 extern int DAT_010be6b4;
 
 // @fnv 0x00c270f0
-// Proposed name (inferred, medium confidence): NiPSysUpdateCtlr::CreateObject
-BSFadeNode* __cdecl FUN_00c270f0()
+// name: inferred, medium confidence: NiPSysUpdateCtlr::CreateObject
+BSFadeNode* __cdecl NiPSysUpdateCtlr_CreateObject()
 {
     BSFadeNode* node = static_cast<BSFadeNode*>(BSFadeNode::operator new(0x34));
     if (node)
@@ -320,8 +320,8 @@ extern int DAT_010be8e4;
 void __fastcall FUN_00a6d220(void*);
 
 // @fnv 0x00c283b0
-// Proposed name (inferred, medium confidence): NiPSysResetOnLoopCtlr::CreateObject
-BSFadeNode* __cdecl FUN_00c283b0()
+// name: inferred, medium confidence: NiPSysResetOnLoopCtlr::CreateObject
+BSFadeNode* __cdecl NiPSysResetOnLoopCtlr_CreateObject()
 {
     BSFadeNode* p = (BSFadeNode*)BSFadeNode::operator new(0x38);
     if (p)
@@ -340,8 +340,8 @@ struct NiLODData
     NiLODData();
 };
 // @fnv 0x00c2ba60
-// Proposed name (inferred, medium confidence): NiPSysEmitterCtlrData::CreateObject
-BSFadeNode* __cdecl FUN_00c2ba60()
+// name: inferred, medium confidence: NiPSysEmitterCtlrData::CreateObject
+BSFadeNode* __cdecl NiPSysEmitterCtlrData_CreateObject()
 {
     BSFadeNode* p = (BSFadeNode*)BSFadeNode::operator new(0x28);
     if (p)
@@ -392,8 +392,9 @@ struct FUN_00c31ff0
 
 // Allocates a 0x40-byte FUN_00c31ff0, calls Init, sets its vtbl and initializes m_30, m_34, m_38 and m_3c; returns null on allocation failure.
 // @fnv 0x00c2c7b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysDragFieldModifier::CreateObject | NiPSysDragFieldModifier.obj | tesv_win, caller_sim, low
-FUN_00c31ff0* __cdecl FUN_00c2c7b0()
+FUN_00c31ff0* __cdecl NiPSysDragFieldModifier_CreateObject()
 {
     FUN_00c31ff0* p = (FUN_00c31ff0*)BSFadeNode::operator new(0x40);
     if (p)
@@ -426,12 +427,12 @@ struct NiPSysParticle
     unsigned char m_ucSpawnGeneration;
     float m_fMass;
     float m_pfTreeSize;
-    void FUN_00c32020(NiPSysParticle* dst, CloningProcess* proc);
+    void NiPSysFieldModifier_CopyMembers(NiPSysParticle* dst, CloningProcess* proc);
 };
 // @fnv 0x00c32020
 // pdb: NiPSysFieldModifier::CopyMembers | NiPSysFieldModifier.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: pkDest, kCloning
-void NiPSysParticle::FUN_00c32020(NiPSysParticle* dst, CloningProcess* proc)
+void NiPSysParticle::NiPSysFieldModifier_CopyMembers(NiPSysParticle* dst, CloningProcess* proc)
 {
     ((NiPSysModifier*)this)->CopyMemberData((NiPSysModifier*)dst, *proc);
     dst->m_pSys = m_pSys;
@@ -466,8 +467,8 @@ struct NiPSysPositionModifier
 };
 // Allocates a 0x38-byte NiPSysPositionModifier, runs its constructor, sets the vtable and initializes fields from globals and zero, returning the object or null.
 // @fnv 0x00c2e4c0
-// Proposed name (inferred, medium confidence): NiPSysBombModifier::CreateObject
-NiPSysPositionModifier* FUN_00c2e4c0()
+// name: inferred, medium confidence: NiPSysBombModifier::CreateObject
+NiPSysPositionModifier* NiPSysBombModifier_CreateObject_2()
 {
     NiPSysPositionModifier* p = static_cast<NiPSysPositionModifier*>(BSFadeNode::operator new(0x38));
     if (p)
@@ -501,8 +502,9 @@ extern int DAT_010be604;
 
 // Allocates a 0x3c-byte object, runs its constructor, sets its vtable and initializes three fields at offsets 0x30-0x38, returning the object or null.
 // @fnv 0x00c26790
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysVortexFieldModifier::CreateObject | NiPSysVortexFieldModifier.obj | fnv360_0822_debug, objrun_open, low
-FUN_00c31ff0* __cdecl FUN_00c26790()
+FUN_00c31ff0* __cdecl NiPSysVortexFieldModifier_CreateObject()
 {
     FUN_00c31ff0* p = (FUN_00c31ff0*)A51BF0Base::operator new(0x3c);
     if (p)
@@ -553,8 +555,9 @@ struct FUN_00c22ad0_object : A51BF0Base
 };
 
 // @fnv 0x00c22ad0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysBombModifier::CreateObject | NiPSysBombModifier.obj | fnv360_0822_retail, objopen_prop, low
-A51BF0Base* FUN_00c22ad0()
+A51BF0Base* NiPSysBombModifier_CreateObject()
 {
     FUN_00c22ad0_object* object = static_cast<FUN_00c22ad0_object*>(A51BF0Base::operator new(0x40));
 
@@ -603,6 +606,7 @@ struct FUN_00c24c90
 extern int DAT_010be514;
 // Allocates a 0x90-byte FUN_00c24c90, runs its constructor, sets the vtable to DAT_010be514 and clears m_7c, returning the object or null.
 // @fnv 0x00c25ca0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSStripPSysData::CreateObject | BSStripPSysData.obj | fnv360_0822_retail, objrun_prop, low
 FUN_00c24c90* __cdecl CreateFUN_00c24c90()
 {
@@ -622,8 +626,8 @@ extern int DAT_010be774;
 
 // Allocates a 0x3c-byte object, calls Init, sets fields at offsets 0x30/0x34/0x38 and the vtable pointer, then returns it (or null).
 // @fnv 0x00c27350
-// Proposed name (inferred, medium confidence): NiPSysTurbulenceFieldModifier::CreateObject
-FUN_00c31ff0* __cdecl FUN_00c27350()
+// name: inferred, medium confidence: NiPSysTurbulenceFieldModifier::CreateObject
+FUN_00c31ff0* __cdecl NiPSysTurbulenceFieldModifier_CreateObject()
 {
     FUN_00c31ff0* p = (FUN_00c31ff0*)A51BF0Base::operator new(0x3c);
     if (p)
@@ -641,8 +645,8 @@ FUN_00c31ff0* __cdecl FUN_00c27350()
 extern int DAT_010be99c;
 // Allocates a 0x34-byte object, calls Init, sets a float at offset 0x30 to 0.0f and installs the vtable at DAT_010be99c, returning the object or null.
 // @fnv 0x00c28570
-// Proposed name (inferred, medium confidence): NiPSysRadialFieldModifier::CreateObject
-FUN_00c31ff0* __cdecl FUN_00c28570()
+// name: inferred, medium confidence: NiPSysRadialFieldModifier::CreateObject
+FUN_00c31ff0* __cdecl NiPSysRadialFieldModifier_CreateObject()
 {
     FUN_00c31ff0* p = (FUN_00c31ff0*)A51BF0Base::operator new(0x34);
     if (p)
@@ -680,8 +684,8 @@ struct FUN_00c32d80
 };
 // Allocates a 0x40-byte object, constructs it, sets its vtable to DAT_010bf354, and returns it (or null on allocation failure).
 // @fnv 0x00c2b010
-// Proposed name (inferred, medium confidence): NiPSysFieldMaxDistanceCtlr::CreateObject
-FUN_00c32d80* __cdecl FUN_00c2b010()
+// name: inferred, medium confidence: NiPSysFieldMaxDistanceCtlr::CreateObject
+FUN_00c32d80* __cdecl NiPSysFieldMaxDistanceCtlr_CreateObject()
 {
     FUN_00c32d80* p = static_cast<FUN_00c32d80*>(A51BF0Base::operator new(0x40));
     if (p)
@@ -697,8 +701,8 @@ extern int DAT_010c0304;
 
 // Allocates a 0x20-byte NiPSysPositionModifier, constructs it, sets its vtable and clears fields at offsets 0x18 and 0x1c, returning the new object or null.
 // @fnv 0x00c2ef20
-// Proposed name (inferred, medium confidence): NiPSysAgeDeathModifier::CreateObject
-NiPSysPositionModifier* FUN_00c2ef20()
+// name: inferred, medium confidence: NiPSysAgeDeathModifier::CreateObject
+NiPSysPositionModifier* NiPSysAgeDeathModifier_CreateObject()
 {
     NiPSysPositionModifier* p = (NiPSysPositionModifier*)A51BF0Base::operator new(0x20);
     if (p)
@@ -721,8 +725,8 @@ struct FUN_00c32d80
 extern int DAT_010c06e4;
 
 // @fnv 0x00c30790
-// Proposed name (inferred, medium confidence): NiPSysAirFieldInheritVelocityCtlr::CreateObject
-void* FUN_00c30790(void)
+// name: inferred, medium confidence: NiPSysAirFieldInheritVelocityCtlr::CreateObject
+void* NiPSysAirFieldInheritVelocityCtlr_CreateObject(void)
 {
     FUN_00c32d80* p = (FUN_00c32d80*)A51BF0Base::operator new(0x40);
     if (p)
@@ -785,7 +789,7 @@ FUN_00c22a80_cls* FUN_00c22a80_cls::InitDefaults()
     return this;
 }
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int size);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern int DAT_010be124;
 
 struct FUN_00c23b20_cls
@@ -810,10 +814,10 @@ struct FUN_00c23b20_cls
 
 // Allocates a 0x34-byte object, runs its base constructor, sets default float and ushort fields and the vtable, and returns it (or null on allocation failure).
 // @fnv 0x00c23b20
-// Proposed name (inferred, medium confidence): NiPSysSpawnModifier::CreateObject
-void* __cdecl FUN_00c23b20()
+// name: inferred, medium confidence: NiPSysSpawnModifier::CreateObject
+void* __cdecl NiPSysSpawnModifier_CreateObject()
 {
-    FUN_00c23b20_cls* p = (FUN_00c23b20_cls*)FUN_00aa13e0(0x34);
+    FUN_00c23b20_cls* p = (FUN_00c23b20_cls*)NiMemObject_OperatorNew(0x34);
     if (p != 0)
     {
         p->ctorBase();
@@ -919,7 +923,7 @@ ParticleObjectFactoryType* CreateParticleObjectFactory()
     return 0;
 }
 
-extern void* __cdecl FUN_00aa13e0(unsigned int size);
+extern void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 extern int DAT_010bf654;
 
@@ -980,20 +984,20 @@ NiPSysModifierC2D* CreateNiPSysModC2D()
 
 struct FUN_00c2e550_StandIn
 {
-    unsigned int __thiscall FUN_00c2e550(unsigned char flags);
+    unsigned int __thiscall ImageSpaceModifierInstanceRB_ScalarDeletingDestructor(unsigned char flags);
 };
 
 void __cdecl FUN_00c31750();
-void __cdecl FUN_00aa1460(void* object, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* object, unsigned int size);
 
 // @fnv 0x00c2e550
 // pdb: ImageSpaceModifierInstanceRB::`scalar deleting destructor' | ImageSpaceModifierInstance.obj | fnv360_0822_retail, vtable, medium
-unsigned int __thiscall FUN_00c2e550_StandIn::FUN_00c2e550(unsigned char flags)
+unsigned int __thiscall FUN_00c2e550_StandIn::ImageSpaceModifierInstanceRB_ScalarDeletingDestructor(unsigned char flags)
 {
     FUN_00c31750();
     if ((flags & 1) != 0)
     {
-        FUN_00aa1460(this, 0x38);
+        NiMemObject_OperatorDelete(this, 0x38);
     }
     return reinterpret_cast<unsigned int>(this);
 }
@@ -1026,15 +1030,15 @@ extern int DAT_010bfc54;
 
 struct FUN_00c2b970_Class : FUN_00c32d80
 {
-    static FUN_00c2b970_Class* __cdecl FUN_00c2b970();
+    static FUN_00c2b970_Class* __cdecl NiPSysEmitterDeclinationVarCtlr_CreateObject();
 };
 
 // Allocates a 0x40-byte object, constructs a FUN_00c32d80 base in place, sets its vtable to DAT_010bfc54 and returns it, or returns 0 on allocation failure.
 // @fnv 0x00c2b970
-// Proposed name (inferred, medium confidence): NiPSysEmitterDeclinationVarCtlr::CreateObject
-FUN_00c2b970_Class* FUN_00c2b970_Class::FUN_00c2b970()
+// name: inferred, medium confidence: NiPSysEmitterDeclinationVarCtlr::CreateObject
+FUN_00c2b970_Class* FUN_00c2b970_Class::NiPSysEmitterDeclinationVarCtlr_CreateObject()
 {
-    FUN_00c2b970_Class* obj = (FUN_00c2b970_Class*)FUN_00aa13e0(0x40);
+    FUN_00c2b970_Class* obj = (FUN_00c2b970_Class*)NiMemObject_OperatorNew(0x40);
     if (obj)
     {
         new (obj) FUN_00c32d80;
@@ -1064,7 +1068,7 @@ extern bool __cdecl IsEquivalentTo(int param1, int param2);
 
 // @fnv 0x00c32df0
 // pdb: TESModelTextureSwap::InitializeDataComponent | TESModelTextureSwap.obj | fnv360_0822_retail, vtable, medium
-bool __cdecl FUN_00c32df0(int param1, int param2)
+bool __cdecl TESModelTextureSwap_InitializeDataComponent(int param1, int param2)
 {
     return IsEquivalentTo(param1, param2);
 }

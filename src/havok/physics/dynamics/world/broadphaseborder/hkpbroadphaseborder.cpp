@@ -17,7 +17,7 @@ struct Item : hkReferencedObject
     int unk20;
     int unk24;
     int unk28;
-    void FUN_00d07c80(void* owner);
+    void Init_hkpStiffSpringChainDataConstraintInfoClass(void* owner);
 };
 struct Manager
 {
@@ -42,7 +42,7 @@ struct AllocatorOwner
 // @f3 0x0098bcc0
 struct ManagerStub : public Manager
 {
-    void FUN_009078c0(Item** entries, unsigned short count);
+    void hkpWorld_removePhantomBatch(Item** entries, unsigned short count);
 };
 
 struct ItemStub : public Item
@@ -68,7 +68,7 @@ void AllocatorOwner::hkpBroadPhaseBorder_deactivate()
     AllocatorOwnerBody* pBody = (AllocatorOwnerBody*)this;
     if (pBody->m_pManager)
     {
-        ((ManagerStub*)pBody->m_pManager)->FUN_009078c0(pBody->m_pEntries, 6);
+        ((ManagerStub*)pBody->m_pManager)->hkpWorld_removePhantomBatch(pBody->m_pEntries, 6);
         for (int i = 0; i < 6; ++i)
         {
             ((ItemStub*)pBody->m_pEntries[i])->hkpPhantom_removePhantomOverlapListener(&pBody->unk0C);
@@ -115,7 +115,7 @@ struct Dispatcher
 struct RestartDispatchItem;
 struct RestartDispatchOwner;
 struct RestartDispatchOwner {
-    void FUN_009037f0(RestartDispatchItem** output, RestartDispatchItem* item);
+    void hkpWorld_removeEntity(RestartDispatchItem** output, RestartDispatchItem* item);
 };
 struct RestartDispatchItem {
     unsigned int unk00, unk04;
@@ -143,7 +143,7 @@ void Dispatcher::hkpBroadPhaseBorder_maxPositionExceededCallback(DispatchItem* i
         target->hkpRigidBody_setMotionType(7, 1, 0);
         break;
     case 2:
-        layout->owner->FUN_009037f0(reinterpret_cast<RestartDispatchItem**>(&item), target);
+        layout->owner->hkpWorld_removeEntity(reinterpret_cast<RestartDispatchItem**>(&item), target);
         break;
     }
 }

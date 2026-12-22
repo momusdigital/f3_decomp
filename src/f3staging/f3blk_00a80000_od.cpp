@@ -4,6 +4,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a9cb50
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_010f3364;
 namespace f3m_00a9cb50 {
 namespace Mopp1964 {extern char str_00e85ef0[],str_00e8918c[];
@@ -39,7 +40,7 @@ struct HavokMemory
     void* allocator;
 };
 
-extern void __cdecl FUN_00901f10(void*, int);
+extern void __cdecl hkArrayUtil__reserveMore(void*, int);
 
 struct MoppErrorStream
 {
@@ -54,7 +55,7 @@ struct MoppErrorStream
 
     void FUN_00923070(char*, int);
 
-    void FUN_00943710(const char*);
+    void hkOstream_OperatorShiftLeft_3(const char*);
 
     void FUN_00943a60();
 };
@@ -77,12 +78,12 @@ struct MoppFindAllVirtualMachine
 
     MoppResults* results;
 
-    void FUN_00a9cb50(const MoppState* state, const unsigned char* code);
+    void hkpMoppFindAllVirtualMachine_queryOnTreeLeft(const MoppState* state, const unsigned char* code);
 };
 
 // @fnv 0x00e66600
 // pdb: hkpMoppFindAllVirtualMachine::queryOnTreeLeft | hkpMoppFindAllVirtualMachine.obj | tesv_win, objopen_prop, low
-void MoppFindAllVirtualMachine::FUN_00a9cb50(const MoppState* state, const unsigned char* code)
+void MoppFindAllVirtualMachine::hkpMoppFindAllVirtualMachine_queryOnTreeLeft(const MoppState* state, const unsigned char* code)
 
 {
 
@@ -280,7 +281,7 @@ void MoppFindAllVirtualMachine::FUN_00a9cb50(const MoppState* state, const unsig
 
             stream.FUN_00923070(buffer, sizeof(buffer));
 
-            stream.FUN_00943710(
+            stream.hkOstream_OperatorShiftLeft_3(
                 str_00e85ef0);
 
             reinterpret_cast<MoppError*>(DAT_010f3364)->message(3,0x1298fedd,buffer,str_00e8918c,305);
@@ -370,7 +371,7 @@ append:
 
     if (output->size == (output->capacityAndFlags & 0x3fffffff))
 
-        FUN_00901f10(output, sizeof(unsigned int));
+        hkArrayUtil__reserveMore(output, sizeof(unsigned int));
 
     unsigned int* dest = output->data + output->size;
 
@@ -443,7 +444,7 @@ void FUN_00a92560(C925* context,In925* input,void* output,void* work) {
 
 // @f3 0x00a93090
 // Proposed name (inferred, low confidence): hkpMoppUsingFloatAabbVirtualMachine::queryMoppTree
-extern "C" void __cdecl FUN_00901f10(void* arr, int elemSize);
+extern "C" void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize);
 
 class hkOstreamD734
 {
@@ -454,7 +455,7 @@ public:
     void* m_writer;
 
     void FUN_00cb1600(void* buf, int size);
-    hkOstreamD734& FUN_00cc01c0(const char* str);
+    hkOstreamD734& hkOstream_OperatorShiftLeft_2(const char* str);
     void FUN_00cc00e0();
 };
 
@@ -648,7 +649,7 @@ struct PrimitiveArray
     {
         if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
         {
-            FUN_00901f10(this, sizeof(PrimitiveInfo));
+            hkArrayUtil__reserveMore(this, sizeof(PrimitiveInfo));
         }
         PrimitiveInfo& result = m_data[m_size];
         m_size++;
@@ -684,7 +685,7 @@ struct FindAllQuery
 class S_00e65ee0_Class : public MoppVirtualMachine
 {
 public:
-    void FUN_00e65ee0(int* query, int PC);
+    void hkpMoppFindAllVirtualMachine_queryOnTree(int* query, int PC);
 };
 
 class MoppQueryObject : public S_00e65ee0_Class
@@ -757,7 +758,7 @@ public:
 
         if (inBits == 0x0f)
         {
-            FUN_00e65ee0((int*)query, (int)commands);
+            hkpMoppFindAllVirtualMachine_queryOnTree((int*)query, (int)commands);
             return HK_INCLUDED;
         }
         return HK_HIT;
@@ -1182,7 +1183,7 @@ void FloatAabbVirtualMachine::FUN_00a93090(const FloatAabbQueryInt* query, const
             char assertBuf[512];
             hkOstreamD734 ostr;
             ostr.FUN_00cb1600(assertBuf, 512);
-            ostr.FUN_00cc01c0("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
+            ostr.hkOstream_OperatorShiftLeft_2("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
             DAT_01268360->message(3, 0x1298fedd, assertBuf, "s:\\Build\\code\\Complete\\Source\\Physics/Internal/Collide/Mopp/Machine/hkpMoppUsingFloatAabbVirtualMachine.inl", 0x12d);
             ostr.FUN_00cc00e0();
             break;
@@ -1257,8 +1258,8 @@ struct __declspec(align(16)) MoppBox {
 struct MoppOutput;
 struct MoppFindAllBase {
     MoppOutput* output;
-    void FUN_00a9cb50(const MoppState*, const unsigned char*);
-    void FUN_00a9c7f0(const MoppState*, const unsigned char*);
+    void hkpMoppFindAllVirtualMachine_queryOnTreeLeft(const MoppState*, const unsigned char*);
+    void hkpMoppFindAllVirtualMachine_queryOnTreeRight(const MoppState*, const unsigned char*);
 };
 struct MoppSphere : MoppFindAllBase {
     int unk04; int unk08; int unk0c;
@@ -1276,8 +1277,8 @@ struct MoppSphere : MoppFindAllBase {
         if (nearest.lengthSquared() > radiusSquared) return 0;
         farthest.setAdd(center, extent);
         if (farthest.lengthSquared() < radiusSquared) {
-            FUN_00a9cb50(state, code);
-            FUN_00a9c7f0(state, code);
+            hkpMoppFindAllVirtualMachine_queryOnTreeLeft(state, code);
+            hkpMoppFindAllVirtualMachine_queryOnTreeRight(state, code);
             return 1;
         }
         return 2;
@@ -1497,7 +1498,7 @@ void MoppMachine::FUN_00a96780(const MoppState* state, const unsigned char* code
                 terminalId += state->terminalBase;
 
                 if (out->size == (out->capacity & 0x3fffffff))
-                    FUN_00901f10(out, 4);
+                    hkArrayUtil__reserveMore(out, 4);
                 int* next = out->data + out->size;
                 ++out->size;
                 *next = terminalId;
@@ -1508,7 +1509,7 @@ void MoppMachine::FUN_00a96780(const MoppState* state, const unsigned char* code
                 char buffer[512];
                 hkOstreamD734 stream;
                 stream.FUN_00cb1600(buffer, 512);
-                stream.FUN_00cc01c0(str_00e85ef0);
+                stream.hkOstream_OperatorShiftLeft_2(str_00e85ef0);
                 DAT_01268360->message(3, 0x1298fedd, buffer, str_00e88d78, 301);
                 stream.FUN_00cc00e0();
                 break;
@@ -1519,7 +1520,7 @@ void MoppMachine::FUN_00a96780(const MoppState* state, const unsigned char* code
 }   // namespace f3m_00a96780
 
 // @f3 0x00a8fe00
-// Proposed name (inferred, low confidence): hkpPrimitiveDrawer::displayPlane
+// name: inferred, medium confidence (two separate readings agree): hkpPrimitiveDrawer::displayPlane
 #include <math.h>
 extern const double DAT_00e889a0;
 extern const float DAT_00dc076c;
@@ -1675,11 +1676,11 @@ class PlaneDrawObject
 {
 public:
     DbgHandler* value;
-    void FUN_00a8fe00(const f3_a8fe00::Vec4* p1, int p2, const f3_a8fe00::Vec4* p3, int p4, float p5, int p6);
-    void FUN_00a8f9c0(const f3_a8fe00::Vec4* p1, int p2, const f3_a8fe00::Vec4* p3, int p4, float p5, int p6);
+    void hkpPrimitiveDrawer_displayPlane(const f3_a8fe00::Vec4* p1, int p2, const f3_a8fe00::Vec4* p3, int p4, float p5, int p6);
+    void hkpPrimitiveDrawer_displayArrow(const f3_a8fe00::Vec4* p1, int p2, const f3_a8fe00::Vec4* p3, int p4, float p5, int p6);
 };
 
-void PlaneDrawObject::FUN_00a8fe00(const f3_a8fe00::Vec4* p1, int p2, const f3_a8fe00::Vec4* p3, int p4, float p5, int p6)
+void PlaneDrawObject::hkpPrimitiveDrawer_displayPlane(const f3_a8fe00::Vec4* p1, int p2, const f3_a8fe00::Vec4* p3, int p4, float p5, int p6)
 {
     using namespace f3_a8fe00;
     Vec4 edge;
@@ -1701,7 +1702,7 @@ void PlaneDrawObject::FUN_00a8fe00(const f3_a8fe00::Vec4* p1, int p2, const f3_a
     value->DisplayLine(corners[0], corners[2], p4, p6);
     value->DisplayLine(corners[1], corners[3], p4, p6);
     edge.normalize3();
-    FUN_00a8f9c0(p1, p2, &edge, p4, p5, p6);
+    hkpPrimitiveDrawer_displayArrow(p1, p2, &edge, p4, p5, p6);
 }
 }   // namespace f3m_00a8fe00
 
@@ -1826,7 +1827,7 @@ public:
         farDist.setAdd4(center2, extents2);
         if (farDist.lengthSquared3() < radius2)
         {
-            FUN_00e65ee0((int*)query, (int)commands);
+            hkpMoppFindAllVirtualMachine_queryOnTree((int*)query, (int)commands);
             return HK_INCLUDED;
         }
         return HK_HIT;
@@ -2237,7 +2238,7 @@ void SphereFloatAabbVirtualMachine::FUN_00a95770(const FloatAabbQueryInt* query,
             char assertBuf[512];
             hkOstreamD734 ostr;
             ostr.FUN_00cb1600(assertBuf, 512);
-            ostr.FUN_00cc01c0("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
+            ostr.hkOstream_OperatorShiftLeft_2("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
             DAT_01268360->message(3, 0x1298fedd, assertBuf, "s:\\Build\\code\\Complete\\Source\\Physics/Internal/Collide/Mopp/Machine/hkpMoppUsingFloatAabbVirtualMachine.inl", 0x12d);
             ostr.FUN_00cc00e0();
             break;
@@ -2286,11 +2287,11 @@ struct S00a987c0_Matrix6
         m_m[1][0].setZero();
         m_m[1][1].setIdentity();
     }
-    void FUN_00a987c0(const S00a987c0_Matrix6& in);
+    void hkMatrix6_setInvert(const S00a987c0_Matrix6& in);
 };
 
 // pdb: hkMatrix6::setInvert | hkMatrix6.obj | tesv_win, call_seq, medium
-void S00a987c0_Matrix6::FUN_00a987c0(const S00a987c0_Matrix6& in)
+void S00a987c0_Matrix6::hkMatrix6_setInvert(const S00a987c0_Matrix6& in)
 {
     S00a987c0_Matrix6 tmp = in;
     setIdentity();
@@ -3534,8 +3535,8 @@ public:
     Transform m_absRotPlanes6;
     Transform m_absRotPlanes7;
 
-    void FUN_00a9cb50(const FindAllQuery* query, const unsigned char* commands);
-    void FUN_00a9c7f0(const FindAllQuery* query, const unsigned char* commands);
+    void hkpMoppFindAllVirtualMachine_queryOnTreeLeft(const FindAllQuery* query, const unsigned char* commands);
+    void hkpMoppFindAllVirtualMachine_queryOnTreeRight(const FindAllQuery* query, const unsigned char* commands);
 };
 
 // The optimised planes query: same plane sets, the absolute-plane product takes the fourth column, and a fully
@@ -3582,8 +3583,8 @@ public:
 
         if (inBits == 0x0f)
         {
-            FUN_00a9cb50(query, commands);
-            FUN_00a9c7f0(query, commands);
+            hkpMoppFindAllVirtualMachine_queryOnTreeLeft(query, commands);
+            hkpMoppFindAllVirtualMachine_queryOnTreeRight(query, commands);
             return HK_INCLUDED;
         }
         return HK_HIT;
@@ -3624,8 +3625,8 @@ public:
 
         if (inBits == 0x0f)
         {
-            FUN_00a9cb50(query, commands);
-            FUN_00a9c7f0(query, commands);
+            hkpMoppFindAllVirtualMachine_queryOnTreeLeft(query, commands);
+            hkpMoppFindAllVirtualMachine_queryOnTreeRight(query, commands);
             return HK_INCLUDED;
         }
         return HK_HIT;
@@ -4037,7 +4038,7 @@ void PlanesAabbVirtualMachine::FUN_00a942b0(const FloatAabbQueryInt* query, cons
             char assertBuf[512];
             hkOstreamD734 ostr;
             ostr.FUN_00cb1600(assertBuf, 512);
-            ostr.FUN_00cc01c0(DAT_00e85ef0);
+            ostr.hkOstream_OperatorShiftLeft_2(DAT_00e85ef0);
             DAT_01268360->message(3, 0x1298fedd, assertBuf, DAT_00e88d78, 0x12d);
             ostr.FUN_00cc00e0();
             break;

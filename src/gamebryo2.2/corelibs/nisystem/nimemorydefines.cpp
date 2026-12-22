@@ -77,7 +77,7 @@ struct FUN_00aa1130_alloc
 // @fnv 0x00aa1130
 // pdb: _NiExternalAlignedMalloc | NiMemoryDefines.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: stSizeInBytes, stAlignment
-void* __cdecl FUN_00aa1130(unsigned int uiSize, unsigned int uiAlignment)
+void* __cdecl _NiExternalAlignedMalloc(unsigned int uiSize, unsigned int uiAlignment)
 {
     unsigned int size = uiSize != 0 ? uiSize : 1;
     uiSize = uiAlignment;
@@ -103,7 +103,7 @@ class S_AllocVt
 
 // @fnv 0x00aa1250
 // pdb: _NiExternalAlignedRealloc | NiMemoryDefines.obj | tesv_win, call_seq, medium
-void* FUN_00aa1250(void* apMemory, unsigned int size, unsigned int alignment)
+void* _NiExternalAlignedRealloc(void* apMemory, unsigned int size, unsigned int alignment)
 {
     unsigned int uiOldSize;
     S_AllocVt* pAllocator;
@@ -149,7 +149,7 @@ struct MemoryAllocationManager
 // @fnv 0x00aa10b0
 // pdb: _NiAlignedMalloc | NiMemoryDefines.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: stSizeInBytes, stAlignment
-void* FUN_00aa10b0(unsigned int stSizeInBytes, unsigned int stAlignment)
+void* _NiAlignedMalloc(unsigned int stSizeInBytes, unsigned int stAlignment)
 {
     if (stSizeInBytes == 0)
         stSizeInBytes = 1;
@@ -280,13 +280,13 @@ struct NiFixedAllocatorStub
     int unk7C;
     CRITICAL_SECTION cs;
 
-    void* FUN_00aa35a0();
+    void* NiFixedAllocator_Allocate();
 };
 
 // Locks cs, picks or creates a FixedChunk with free blocks, allocates one block from it, and returns the block pointer.
 // @fnv 0x00aa35a0
 // pdb: NiFixedAllocator::Allocate | NiSmallObjectAllocator.obj | fnv360_0822_retail, objrun_open, medium
-void* NiFixedAllocatorStub::FUN_00aa35a0()
+void* NiFixedAllocatorStub::NiFixedAllocator_Allocate()
 {
     EnterCriticalSection(&cs);
     if (allocChunk && allocChunk->blocksAvailable == 0)

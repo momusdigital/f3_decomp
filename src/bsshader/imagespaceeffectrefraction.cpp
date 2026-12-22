@@ -30,7 +30,7 @@ BSRenderedTexture* RefractionImageSpaceEffect::GetRefractionTexture(bool create)
             DAT_011f91a8->CreateRenderTargetTexture(NiRenderer::ms_pRenderer, 0x1e, 0, 0, 0));
         DAT_011bf400 = 1;
     }
-    return m_kRefractionTexture.FUN_00ba3770();
+    return m_kRefractionTexture.ImageSpaceTexture_GetRenderedTexture();
 }
 
 
@@ -50,15 +50,15 @@ RefractionImageSpaceEffect::RefractionImageSpaceEffect()
 
 struct X
 {
-    void FUN_00bd9160();
+    void ExtraReflectorRefs_Destructor();
     void* ReleaseIfFlagged(unsigned int);
 };
-// Calls FUN_00bd9160, then deallocates this via g_memoryManager if flag has bit 1 set, and returns this.
+// Calls ExtraReflectorRefs_Destructor, then deallocates this via g_memoryManager if flag has bit 1 set, and returns this.
 // @fnv 0x00bd9400
 // pdb: ExtraReflectorRefs::`scalar deleting destructor' | ExtraDataList.obj | fnv360_0822_retail, vtable, medium
 void* X::ReleaseIfFlagged(unsigned int flag)
 {
-    FUN_00bd9160();
+    ExtraReflectorRefs_Destructor();
     if (flag & 1)
         g_memoryManager.Deallocate(this);
     return this;

@@ -111,11 +111,12 @@ extern MemoryManager g_memoryManager;
 struct FUN_00b60420_class
 {
     void FUN_00b60420();
-    void* FUN_00b60620(int flags);
+    void* MagicItemForm_ScalarDeletingDestructor(int flags);
 };
 // @fnv 0x00b60620
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: MagicItemForm::`scalar deleting destructor' | EnchantmentItem.obj | fnv360_0822_debug, objrun_open, low
-void* FUN_00b60420_class::FUN_00b60620(int flags)
+void* FUN_00b60420_class::MagicItemForm_ScalarDeletingDestructor(int flags)
 {
     FUN_00b60420();
     if (flags & 1)
@@ -168,7 +169,7 @@ void* FUN_00b61220_class::DestroyIfFlagged(int aiFlags)
 // @fnv 0x00b63bd0
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned int,unsigned char> >,unsigned int,unsigned char>::SetValue | PlayerCharacter.obj | fnv360_0822_retail, vtable, high
 // pdb params: pkItem, key, val
-void __stdcall FUN_00b63bd0(void* apObject, int aiValue, char c)
+void __stdcall NiTMapBase_SetValue(void* apObject, int aiValue, char c)
 {
     *(int*)((char*)apObject + 4) = aiValue;
     *(char*)((char*)apObject + 8) = c;
@@ -237,13 +238,13 @@ void __cdecl operator delete(void* p, unsigned int size);
 
 struct FUN_00b6adb0_class
 {
-    void* FUN_00b6adb0(int flags);
+    void* WaterShaderProperty_ScalarDeletingDestructor(int flags);
 };
 
 // Calls FUN_00b6a520, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00b6adb0
 // pdb: WaterShaderProperty::`scalar deleting destructor' | WaterShaderProperty.obj | fnv360_0721_beta, objrun, medium
-void* FUN_00b6adb0_class::FUN_00b6adb0(int flags)
+void* FUN_00b6adb0_class::WaterShaderProperty_ScalarDeletingDestructor(int flags)
 {
     FUN_00b6a520();
     if (flags & 1)
@@ -256,13 +257,13 @@ void __cdecl operator delete(void* p, unsigned int) throw();
 
 struct FUN_00b6b160_class
 {
-    FUN_00b6b160_class* __thiscall FUN_00b6b160(int flags);
+    FUN_00b6b160_class* __thiscall NiExtraDataController_ScalarDeletingDestructor(int flags);
 };
 
 // Calls FUN_00b6aef0, then frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00b6b160
 // pdb: NiExtraDataController::`scalar deleting destructor' | NiExtraDataController.obj | fnv360_0721_beta, objrun, medium
-FUN_00b6b160_class* __thiscall FUN_00b6b160_class::FUN_00b6b160(int flags)
+FUN_00b6b160_class* __thiscall FUN_00b6b160_class::NiExtraDataController_ScalarDeletingDestructor(int flags)
 {
     FUN_00b6aef0();
     if (flags & 1)
@@ -270,14 +271,14 @@ FUN_00b6b160_class* __thiscall FUN_00b6b160_class::FUN_00b6b160(int flags)
     return this;
 }
 
-void FUN_00ba91a0(void* dst, int size, const void* src);
+void BSShaderProperty_SetFlagRecurse(void* dst, int size, const void* src);
 
 // @fnv 0x00b6b910
 // pdb: BSShaderUtil::RecursiveSetPropertyWireframe | BSShaderUtil.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apObject, abWireframe
 void __cdecl CopyBlock48(void* dst, const void* src)
 {
-    FUN_00ba91a0(dst, 0x30, src);
+    BSShaderProperty_SetFlagRecurse(dst, 0x30, src);
 }
 
 extern double DAT_010ae8b0;
@@ -360,7 +361,7 @@ struct NiTexture
 };
 struct NiObjectNET_stub
 {
-    void FUN_00a5c6a0(int);
+    void NiObjectNET_PostLinkObject(int);
 };
 struct BSShaderManager
 {
@@ -372,13 +373,13 @@ struct FUN_00b6f4f0_class
     NiTexture* m_tex;
     void SetTextureByName(int a);
 };
-// Calls FUN_00a5c6a0 with a, then if the name at offset 0x64 is set, looks up that texture via BSShaderManager::GetTexture into the pointer at 0x60.
+// Calls NiObjectNET_PostLinkObject with a, then if the name at offset 0x64 is set, looks up that texture via BSShaderManager::GetTexture into the pointer at 0x60.
 // @fnv 0x00b6f4f0
 // pdb: SkyShaderProperty::PostLinkObject | SkyShaderProperty.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: kStream
 void FUN_00b6f4f0_class::SetTextureByName(int a)
 {
-    ((NiObjectNET_stub*)this)->FUN_00a5c6a0(a);
+    ((NiObjectNET_stub*)this)->NiObjectNET_PostLinkObject(a);
     if (*(int*)((char*)this + 0x64))
         BSShaderManager::GetTexture((const char*)*(int*)((char*)this + 0x64), true, *(NiTexture**)((char*)this + 0x60),
                                     false, false);
@@ -404,7 +405,7 @@ struct P03MM
 };
 // @fnv 0x00b603d0
 // pdb: NiTMap<unsigned int,CombatThreat *>::NewItem | CombatThreatMap.obj | fnv360_0822_retail, vtable, high
-void* __cdecl FUN_00b603d0()
+void* __cdecl NiTMap_NewItem()
 {
     return ((P03MM*)&g_memoryManager)->Allocate(0xc);
 }
@@ -462,7 +463,7 @@ struct BSShaderManagerRenderMode
     static void __cdecl SetRenderMode(unsigned int mode);
 };
 extern void(__cdecl* DAT_011f9f40[])(void*);
-void __cdecl FUN_00b65ae0(void*);
+void __cdecl BSShaderAccumulator_FinishAccumulating_Standard_PreResolveDepth(void*);
 struct FUN_00b66520_class
 {
     void BSShaderAccumulator_FinishAccumulatingPreResolveDepth();
@@ -475,7 +476,7 @@ void FUN_00b66520_class::BSShaderAccumulator_FinishAccumulatingPreResolveDepth()
     BSShaderManagerRenderMode::SetRenderMode(*(unsigned int*)((char*)this + 0x19c));
     if (!*(int*)((char*)this + 0x19c))
     {
-        FUN_00b65ae0(this);
+        BSShaderAccumulator_FinishAccumulating_Standard_PreResolveDepth(this);
         return;
     }
     if (DAT_011f9f40[*(unsigned int*)((char*)this + 0x19c)])
@@ -558,7 +559,7 @@ struct FUN_00b7b930_Ctx
     int iValue;
 };
 
-FUN_00b7b930_Ctx* __cdecl FUN_00b4f5c0();
+FUN_00b7b930_Ctx* __cdecl BSShaderManager_GetAccumulator();
 extern FUN_00b7b930_Entry* DAT_011febe4;
 extern FUN_00b7b930_Point3 DAT_011f474c;
 extern FUN_00b7b930_Matrix DAT_011fd968;
@@ -573,7 +574,7 @@ void __stdcall UpdateWorldMatrix(FUN_00b7b930_Arg* pkArg, int iIdentity, const F
         return;
     if (!pkArg->pTarget || pkArg->pTarget->iIndex == -1)
         return;
-    if (!FUN_00b4f5c0()->iValue)
+    if (!BSShaderManager_GetAccumulator()->iValue)
         return;
     FUN_00b7b930_Matrix kMat;
     if (!iIdentity)
@@ -721,12 +722,12 @@ extern MemoryManager g_memoryManager;
 void __cdecl FUN_00b60b50();
 struct FUN_00b60f30_class
 {
-    FUN_00b60f30_class* __thiscall FUN_00b60f30(int flags);
+    FUN_00b60f30_class* __thiscall AnimIdle_ScalarDeletingDestructor(int flags);
 };
 // Calls FUN_00b60b50, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00b60f30
 // pdb: AnimIdle::`scalar deleting destructor' | Animation.obj | fnv360_0822_retail, vtable, medium
-FUN_00b60f30_class* __thiscall FUN_00b60f30_class::FUN_00b60f30(int flags)
+FUN_00b60f30_class* __thiscall FUN_00b60f30_class::AnimIdle_ScalarDeletingDestructor(int flags)
 {
     FUN_00b60b50();
     if (flags & 1)
@@ -794,12 +795,12 @@ struct FUN_00b63d80_base
 };
 struct FUN_00b63e70_class : FUN_00b63d80_base
 {
-    FUN_00b63e70_class* __thiscall FUN_00b63e70(bool bDelete);
+    FUN_00b63e70_class* __thiscall ExtraSeenData_ScalarDeletingDestructor(bool bDelete);
 };
 // Runs the base destructor, then frees this object via g_memoryManager when bDelete is set, and returns this.
 // @fnv 0x00b63e70
 // pdb: ExtraSeenData::`scalar deleting destructor' | ExtraDataCell.obj | fnv360_0822_debug, vtable, high
-FUN_00b63e70_class* FUN_00b63e70_class::FUN_00b63e70(bool bDelete)
+FUN_00b63e70_class* FUN_00b63e70_class::ExtraSeenData_ScalarDeletingDestructor(bool bDelete)
 {
     FUN_00b63d80_base::~FUN_00b63d80_base();
     if ((unsigned char)bDelete & 1)
@@ -827,12 +828,12 @@ extern void(__stdcall* DAT_00fdf1c4)(void*);
 
 struct FUN_00b66850_class
 {
-    void FUN_00b66850();
+    void BSShaderPPLightingProperty_TangentSpaceData_Destructor();
 };
 
 // @fnv 0x00b66850
 // pdb: BSShaderPPLightingProperty::TangentSpaceData::~TangentSpaceData | BSShaderPPLightingProperty.obj | fnv360_0822_retail, udata, high
-void FUN_00b66850_class::FUN_00b66850()
+void FUN_00b66850_class::BSShaderPPLightingProperty_TangentSpaceData_Destructor()
 {
     char* p = (char*)this;
     *(int*)p = (int)&DAT_010ae0c0;
@@ -854,18 +855,18 @@ struct StrArr
 
 extern void* g_011fa018;
 
-char* _FUN_00a7d330(void* p);
+char* NiGetViewerString_4(void* p);
 
 void __stdcall WriteToSettingArray(StrArr* arr);
 
-// Appends the string returned by _FUN_00a7d330(g_011fa018) to arr, growing arr to idx plus the growth value when idx reaches capacity.
+// Appends the string returned by NiGetViewerString_4(g_011fa018) to arr, growing arr to idx plus the growth value when idx reaches capacity.
 // @fnv 0x00b6a670
 // pdb: bhkSerializable::GetViewerStrings | bhkSerializable.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apStrings
-void __stdcall FUN_00b6a670(StrArr* pStrArr)
+void __stdcall bhkSerializable_GetViewerStrings(StrArr* pStrArr)
 {
     WriteToSettingArray(pStrArr);
-    char* p = _FUN_00a7d330(g_011fa018);
+    char* p = NiGetViewerString_4(g_011fa018);
     unsigned int idx = *(unsigned short*)((char*)pStrArr + 0xa);
     unsigned int uiCapacity = *(unsigned short*)((char*)pStrArr + 8);
     if (idx >= uiCapacity)
@@ -1130,15 +1131,15 @@ void __stdcall FUN_00b71b10(BeamStage* textureStage, NiD3DShader* shader)
 
 struct FUN_00b7ce60_class
 {
-    void FUN_00b79de0();
+    void DistantLODShaderProperty_Destructor();
     FUN_00b7ce60_class* FUN_00b7ce60(int a);
 };
-// Calls FUN_00b79de0, frees this with operator delete when bit 0 of a is set, and returns this.
+// Calls DistantLODShaderProperty_Destructor, frees this with operator delete when bit 0 of a is set, and returns this.
 // @fnv 0x00b7ce60
 // pdb: DistantLODShaderProperty::`scalar deleting destructor' | DistantLODShaderProperty.obj | fnv360_0822_retail, objrun_prop, low
 FUN_00b7ce60_class* FUN_00b7ce60_class::FUN_00b7ce60(int aiFlags)
 {
-    FUN_00b79de0();
+    DistantLODShaderProperty_Destructor();
     if (aiFlags & 1)
         operator delete(this, 0x8c);
     return this;
@@ -1226,7 +1227,7 @@ unsigned int __cdecl GetGlobalFloatAsUInt()
     return (unsigned int)DAT_011fd890;
 }
 
-// Reconstruction of FUN_00b60280.
+// Reconstruction of NiPointer_OperatorAssign.
 //
 // `this` owns a single pointer at offset 0.  Replacing it releases the old
 // object first: the reference counter that lives at +8 of the old object is
@@ -1252,14 +1253,15 @@ struct FnvB60280Ref
 struct FnvB60280Owner
 {
     FnvB60280Ref* m_pCur;
-    FnvB60280Owner* __thiscall FUN_00b60280(FnvB60280Ref* pNew);
+    FnvB60280Owner* __thiscall NiPointer_OperatorAssign(FnvB60280Ref* pNew);
 };
 
 // Releases the current reference if different, then stores pNew and increments its ref count.
 // @fnv 0x00b60280
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPointer<BGSTerrainChunkLoadTask>::operator= | BGSTerrainChunk.obj | fnv360_0822_retail, call_gap, low
 // pdb params: pObject
-FnvB60280Owner* FnvB60280Owner::FUN_00b60280(FnvB60280Ref* pNew)
+FnvB60280Owner* FnvB60280Owner::NiPointer_OperatorAssign(FnvB60280Ref* pNew)
 {
     if (m_pCur == pNew)
         return this;
@@ -1874,7 +1876,7 @@ struct Resource
     void* vtable;
     int unk04;
     void* unk08;
-    void __thiscall FUN_00b601a0();
+    void __thiscall NiTMapBase_RemoveAll();
     Resource* __thiscall DestroyResource(unsigned int flags);
 };
 // @fnv 0x00b63e30
@@ -1882,7 +1884,7 @@ struct Resource
 Resource* Resource::DestroyResource(unsigned int flags)
 {
     vtable = &DAT_010adfbc;
-    FUN_00b601a0();
+    NiTMapBase_RemoveAll();
     FUN_00aa10f0(unk08);
     if (flags & 1)
     {
@@ -2150,6 +2152,7 @@ struct FUN_00b669f0 : S_00b669f0_Base
 
 // Destructor that clears the two NiPointer reference holders m_08 and m_6c, releasing their references.
 // @fnv 0x00b669f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSShaderPPLightingProperty::TextureEffectData::~TextureEffectData | BSShaderPPLightingProperty.obj | fnv360_0822_retail, objrun_prop, low
 FUN_00b669f0::~FUN_00b669f0()
 {
@@ -2402,7 +2405,7 @@ struct Obj3c
 {
     char unk00[0x10];
     int m_10;
-    void FUN_00ba9ee0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
+    void BSShaderProperty_RenderPassArray_Add(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
 };
 
 struct ArgQ
@@ -2636,11 +2639,11 @@ Obj3c* ThisCls::WaterShaderProperty_GetRenderPasses(ArgP* p, int a2, int a3, int
                 }
             }
         }
-        m_3c->FUN_00ba9ee0((int)p, code, 1, 0, 0, 0, 0, 0);
+        m_3c->BSShaderProperty_RenderPassArray_Add((int)p, code, 1, 0, 0, 0, 0, 0);
         if (m_60 == 0 && m_61 == 0)
         {
             Ret30* r = FUN_00b69f30(p);
-            m_3c->FUN_00ba9ee0(r->m_iWordAt00, r->m_iWordAt04, 1, 0, 0, 0, 0, 0);
+            m_3c->BSShaderProperty_RenderPassArray_Add(r->m_iWordAt00, r->m_iWordAt04, 1, 0, 0, 0, 0, 0);
         }
         if (m_83 != 0 && m_130 != 0)
         {
@@ -2648,22 +2651,22 @@ Obj3c* ThisCls::WaterShaderProperty_GetRenderPasses(ArgP* p, int a2, int a3, int
             {
                 if (flagSlot.flag)
                 {
-                    m_3c->FUN_00ba9ee0((int)p, 0x2ab, 1, 0, 0, 0, 0, 0);
+                    m_3c->BSShaderProperty_RenderPassArray_Add((int)p, 0x2ab, 1, 0, 0, 0, 0, 0);
                 }
                 else
                 {
-                    m_3c->FUN_00ba9ee0((int)p, 0x29a, 1, 0, 0, 0, 0, 0);
+                    m_3c->BSShaderProperty_RenderPassArray_Add((int)p, 0x29a, 1, 0, 0, 0, 0, 0);
                 }
             }
             else
             {
                 if (flagSlot.flag)
                 {
-                    m_3c->FUN_00ba9ee0((int)p, 0x2ce, 1, 0, 0, 0, 0, 0);
+                    m_3c->BSShaderProperty_RenderPassArray_Add((int)p, 0x2ce, 1, 0, 0, 0, 0, 0);
                 }
                 else
                 {
-                    m_3c->FUN_00ba9ee0((int)p, 0x2bc, 1, 0, 0, 0, 0, 0);
+                    m_3c->BSShaderProperty_RenderPassArray_Add((int)p, 0x2bc, 1, 0, 0, 0, 0, 0);
                 }
             }
         }
@@ -2872,6 +2875,7 @@ class FUN_00b6aef0 : public NiRefObject
 };
 
 // @fnv 0x00b6aef0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSRenderedTexture::~BSRenderedTexture | BSRenderedTexture.obj | fnv360_0822_retail, objrun_prop, low
 FUN_00b6aef0::~FUN_00b6aef0()
 {
@@ -3721,7 +3725,7 @@ struct RTManager_b6d170
 
 // @f3 0x00af0400
 extern bool DAT_0116ef73;
-void* __cdecl FUN_00c21eb0(unsigned int size, NiRenderer_b6d170* renderer, TexPrefs_b6d170& prefs);
+void* __cdecl NiRenderedCubeMap_Create(unsigned int size, NiRenderer_b6d170* renderer, TexPrefs_b6d170& prefs);
 // pdb: BSTextureManager::CreateRenderedTexture | BSTextureManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apRenderer, auiWidth, auiHeight, aiD3DFormat, aiEDRAMFormat, auFlags, aeType, aeMSAAType, apAliasTex, uiAliasOffset
 RenderTarget_b6d170* RTManager_b6d170::CreateRenderTarget(int aiUnused, unsigned int width, unsigned int height, int a4,
@@ -3786,7 +3790,7 @@ RenderTarget_b6d170* RTManager_b6d170::CreateRenderTarget(int aiUnused, unsigned
     bool b = !((flags >> 2) & 1);
     if (flags & 0x10)
     {
-        void* tex = FUN_00c21eb0(w, DAT_011f9508, prefs);
+        void* tex = NiRenderedCubeMap_Create(w, DAT_011f9508, prefs);
         if (tex)
             result = new RenderTarget_b6d170(tex, 1, depth);
     }
@@ -3968,7 +3972,7 @@ typedef unsigned int(__cdecl* StreamReadFn)(NiStream* stream, void* buf, unsigne
 class Sub64
 {
   public:
-    void FUN_004037f0(void* value, unsigned int zero);
+    void BSStringT_Set(void* value, unsigned int zero);
 };
 
 class ObjOwner
@@ -4140,7 +4144,7 @@ static unsigned int ReadRaw(NiStream* stream, void* buf, unsigned int size)
 class FUN_00b6fb20_cls
 {
   public:
-    void FUN_00ba92c0(ObjOwner* p);
+    void BSShaderProperty_LoadBinary(ObjOwner* p);
     void LoadFromStream(ObjOwner* p);
 
   public:
@@ -4178,17 +4182,17 @@ class FUN_00b6fb20_cls
     unsigned int m_7C;
 };
 
-// Calls FUN_00ba92c0, reads m_6C from the stream, stores a value from NiStream_LoadCString into m_64, and reads m_70..m_7C when p->m_04 is at least 0x1f.
+// Calls BSShaderProperty_LoadBinary, reads m_6C from the stream, stores a value from NiStream_LoadCString into m_64, and reads m_70..m_7C when p->m_04 is at least 0x1f.
 // @fnv 0x00b6fb20
 // pdb: BSShaderNoLightingProperty::LoadBinary | BSShaderNoLightingProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: kStream
 void FUN_00b6fb20_cls::LoadFromStream(ObjOwner* p)
 {
-    FUN_00ba92c0(p);
+    BSShaderProperty_LoadBinary(p);
     ReadRaw(p->m_24c, &m_6C, 4);
     void* v = 0;
     p->NiStream_LoadCString(&v);
-    m_64.FUN_004037f0(v, 0);
+    m_64.BSStringT_Set(v, 0);
     FUN_00aa10f0(v);
     if (p->m_04 >= 0x1f)
     {
@@ -4241,7 +4245,7 @@ void FUN_00b6fd10_cls::SetValue(int value)
     m_6c = value;
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct Blob60_cls
 {
@@ -4282,7 +4286,7 @@ class BlobBase_cls
 
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 
@@ -4367,13 +4371,13 @@ struct FUN_00b71b90_class
     int unk24;
     int unk28;
 
-    void FUN_00b71b90();
-    void FUN_00e814b0();
+    void ShadowLightShader_RecreateRendererData();
+    void NiD3DShader_RecreateRendererData();
 };
 
 // @fnv 0x00b71b90
 // pdb: ShadowLightShader::RecreateRendererData | ShadowLightShader.obj | fnv360_0822_retail, objrun_prop, medium
-void FUN_00b71b90_class::FUN_00b71b90()
+void FUN_00b71b90_class::ShadowLightShader_RecreateRendererData()
 {
     if (unk28 != 0)
     {
@@ -4402,13 +4406,14 @@ void FUN_00b71b90_class::FUN_00b71b90()
         }
     }
 
-    this->FUN_00e814b0();
+    this->NiD3DShader_RecreateRendererData();
 }
 
 struct S_00b7ac20_Callable
 {
     // Empty virtual no-op body; does nothing.
 // @f3 0x00afd570
+// name: medium confidence, the symbol link and a separate reading agree
 struct C_00afd570_Owner {
     struct NodeView {
         int f00;
@@ -4435,7 +4440,7 @@ struct C_00afd570_Owner {
 
     // pdb: ShadowLightShader::DisableNonVolatileConstantsForPass | ShadowLightShader.obj | fnv360_0822_retail, call_gap_sim, low
     // pdb params: auiPassEnum
-    __declspec(dllexport) void __thiscall FUN_00afd570(int idxVal)
+    __declspec(dllexport) void __thiscall ShadowLightShader_DisableNonVolatileConstantsForPass(int idxVal)
     {
         extern int DAT_01171240_afd570[];
         extern int DAT_01170660_afd570[];
@@ -4593,7 +4598,7 @@ struct BSFogProperty
     float density;
 };
 extern unsigned char DAT_011f91c4;
-BSFogProperty* FUN_00b55520(int);
+BSFogProperty* BSShaderManager_GetFogProperty(int);
 extern V4 DAT_011fd8f4;
 extern V4 DAT_011fd904;
 extern float DAT_011fd85c;
@@ -4622,7 +4627,7 @@ void __stdcall UpdateLightAndFogGlobals(int enabled, Context* context)
         DAT_011fd934 = V4(0, 0, 0, 0);
         if (enabled)
         {
-            BSFogProperty* fog = FUN_00b55520(DAT_011f91c4);
+            BSFogProperty* fog = BSShaderManager_GetFogProperty(DAT_011f91c4);
             if (fog)
             {
                 float nearDepth = fog->nearDepth;
@@ -4877,7 +4882,7 @@ extern int DAT_011f95e8;
 // @fnv 0x00b7c170
 // pdb: ShadowLightShader::SetProjectedShadowMaskMap | ShadowLightShader.obj | fnv360_0721_beta, objrun, medium
 // pdb params: auiStage
-void __stdcall FUN_00b7c170(int index)
+void __stdcall ShadowLightShader_SetProjectedShadowMaskMap(int index)
 {
     FUN_00b7c170_Container* container = reinterpret_cast<FUN_00b7c170_Container*>(DAT_0126f74c);
     container->unk24[index]->unk08 = DAT_011f95e8;
@@ -5100,9 +5105,9 @@ void __stdcall SetSlotValue(SlotObject* obj, int index, int arg)
 extern unsigned int DAT_011f91e4;
 extern int DAT_011ff9dc;
 extern int DAT_011ffa18;
-void __cdecl FUN_00b97e80(int mode, int unused);
+void __cdecl BSRenderState_SetZFunc(int mode, int unused);
 void __cdecl UpdateRendererStateCount(int mode, int unused);
-void __cdecl FUN_00b97e30(int mode, int unused);
+void __cdecl BSRenderState_SetZWriteEnable(int mode, int unused);
 void __cdecl FUN_00b98380(int mode, int unused);
 
 struct RenderFlagInfo
@@ -5144,7 +5149,7 @@ void __stdcall ApplyRenderModeState(RenderArguments* args)
     const unsigned int mode = DAT_011f91e4;
     if (mode == 0x250 || mode == 0x251)
     {
-        FUN_00b97e80(3, 0);
+        BSRenderState_SetZFunc(3, 0);
     }
 
     RenderFlagInfo* info = args->info;
@@ -5157,7 +5162,7 @@ void __stdcall ApplyRenderModeState(RenderArguments* args)
     if ((mode == 6 || mode == 8) && (state->flags20 & 0x40000u) > 0)
     {
         --DAT_011ff9dc;
-        FUN_00b97e30(1, 0);
+        BSRenderState_SetZWriteEnable(1, 0);
         --DAT_011ffa18;
         FUN_00b98380(7, 0);
     }
@@ -5656,7 +5661,7 @@ struct FUN_00b7e300_cls
 // Global memory manager that takes back a released block.
 struct FUN_00b7e300_pool
 {
-    void __thiscall FUN_00aa4060(void* pBlock);
+    void __thiscall MemoryManager_Deallocate(void* pBlock);
 };
 
 extern char DAT_010ef53c;
@@ -5675,7 +5680,7 @@ void FUN_00b7e300_cls::DestroyDataArray()
     {
         int count = ((int*)pData)[-1];  // element count stored in the block header
         FUN_00ec5fce(pData, 4, count, FUN_0045cec0);
-        DAT_011f6238.FUN_00aa4060(pData - 1);
+        DAT_011f6238.MemoryManager_Deallocate(pData - 1);
     }
 }
 }  // namespace fnv_00b7e300
@@ -5683,13 +5688,13 @@ void FUN_00b7e300_cls::DestroyDataArray()
 struct ShaderResourceRelease
 {
     void FUN_00b7fbe0();
-    ShaderResourceRelease* FUN_00b7fd00(unsigned int flags);
+    ShaderResourceRelease* ExtraCell3D_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Calls FUN_00b7fbe0, then deallocates this via g_memoryManager if flags has bit 0 set, and returns this.
 // @fnv 0x00b7fd00
 // pdb: ExtraCell3D::`scalar deleting destructor' | ExtraDataCell.obj | fnv360_0822_retail, vtable, high
-ShaderResourceRelease* ShaderResourceRelease::FUN_00b7fd00(unsigned int flags)
+ShaderResourceRelease* ShaderResourceRelease::ExtraCell3D_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00b7fbe0();
     if (flags & 1)
@@ -5798,7 +5803,7 @@ struct FUN_00b60b50
 };
 // Destructor of a struct holding reference-counted pointers; the member destructors release them.
 // @fnv 0x00b60b50
-// Proposed name (inferred, medium confidence): NiRefObject::~NiRefObject
+// name: inferred, medium confidence: NiRefObject::~NiRefObject
 FUN_00b60b50::~FUN_00b60b50()
 {}
 }  // namespace fnv_00b60b50
@@ -6551,7 +6556,7 @@ extern int DAT_0116f224;
 extern int DAT_0116f280;
 extern unsigned int DAT_01175694;
 extern bool DAT_0117627c;
-int __cdecl FUN_0086ef20(int);
+int __cdecl NiDX9Renderer_GetMultiSampleType(int);
 struct RenderDimensions { unsigned int FUN_00aef540(); unsigned int FUN_00491700(); };
 
 // pdb: BSTextureManager::LookupTextureParameters | BSTextureManager.obj | fnv360_0822_retail, caller, medium
@@ -6561,7 +6566,7 @@ void __stdcall GetRenderTargetDesc(RenderConfigSurface* renderer, unsigned int t
                                    unsigned int* flags, unsigned int* samples)
 {
     *unused = 0;
-    *samples = FUN_0086ef20(DAT_0116f280);
+    *samples = NiDX9Renderer_GetMultiSampleType(DAT_0116f280);
     switch (type)
     {
         {
@@ -6635,7 +6640,7 @@ void __stdcall GetRenderTargetDesc(RenderConfigSurface* renderer, unsigned int t
                 *width = DAT_0116f220;
                 *height = DAT_0116f224;
             }
-            *flags = FUN_0086ef20(DAT_0116f280) > 0 ? 0x62 : 0x22;
+            *flags = NiDX9Renderer_GetMultiSampleType(DAT_0116f280) > 0 ? 0x62 : 0x22;
             *format = DAT_0116f20e ? 0x71 : 0;
             break;
         }
@@ -6812,7 +6817,7 @@ void __stdcall GetRenderTargetDesc(RenderConfigSurface* renderer, unsigned int t
                 *height = DAT_0116f224;
             }
             *flags = 6;
-            if (FUN_0086ef20(DAT_0116f280) > 0)
+            if (NiDX9Renderer_GetMultiSampleType(DAT_0116f280) > 0)
                 *flags = 0x46;
             *format = 0;
             break;
@@ -7271,7 +7276,7 @@ struct StageMgr
     void FUN_00b71a10(int a, int b, int c);
 };
 
-MyContext* __cdecl FUN_00b55560(int id);
+MyContext* __cdecl BSShaderManager_GetShader(int id);
 void __cdecl SetShaderConstantMapEntryFlags(int a1);
 void __cdecl UpdateFlagHolders(int a1);
 
@@ -7289,10 +7294,10 @@ extern V4 DAT_011ad850;
 // pdb params: auiPassEnum, abAlphaPass
 void __cdecl FUN_00b7a870(unsigned int uiStageId)
 {
-    MyContext* p1 = FUN_00b55560(1);
-    MyContext* pContext14 = FUN_00b55560(14);
-    MyContext* pContext15 = FUN_00b55560(15);
-    MyContext* pContext13 = FUN_00b55560(13);
+    MyContext* p1 = BSShaderManager_GetShader(1);
+    MyContext* pContext14 = BSShaderManager_GetShader(14);
+    MyContext* pContext15 = BSShaderManager_GetShader(15);
+    MyContext* pContext13 = BSShaderManager_GetShader(13);
 
     if (uiStageId - 0x24e <= 3)
     {
@@ -7437,7 +7442,7 @@ struct ShaderPointer
         }
         return *this;
     }
-    ShaderPointer& FUN_00c663d0(const ShaderPointer& other);
+    ShaderPointer& NiPointer_OperatorAssign_2(const ShaderPointer& other);
 };
 extern int DAT_011fdff8[];
 struct ShaderSelector
@@ -7691,8 +7696,8 @@ void ShaderSelector::SelectShaderProgram(unsigned int mode)
     }
     else
     {
-        vertex.FUN_00c663d0(defaultVertex);
-        pixel.FUN_00c663d0(defaultPixel);
+        vertex.NiPointer_OperatorAssign_2(defaultVertex);
+        pixel.NiPointer_OperatorAssign_2(defaultPixel);
     }
 }
 }  // namespace fnv_00b7af80
@@ -7915,7 +7920,7 @@ struct CopyObject : CopyBase
     RefCopy* f140;
     RefCopy* f144;
     RefCopy* f148;
-    void FUN_00b6a6c0(CopyObject* dst, int arg);
+    void WaterShaderProperty_CopyMembers(CopyObject* dst, int arg);
 };
 static __forceinline void AssignRef(RefCopy*& dst, RefCopy* const& src)
 {
@@ -7973,7 +7978,7 @@ struct PoolLockF3
 };
 extern PoolLockF3 DAT_0106e5a0;
 extern NiTAbstractPoolAllocator_unsigned_int::LinkedListEntry* DAT_0106e588;
-void __cdecl FUN_00422ab0();
+void __cdecl NiTAbstractPoolAllocator_CreateFreeMem();
 static __forceinline void AppendCopyF3(CopyList* dest, void* const& value)
 {
     void* data = value;
@@ -7981,7 +7986,7 @@ static __forceinline void AppendCopyF3(CopyList* dest, void* const& value)
     NiTAbstractPoolAllocator_unsigned_int::LinkedListEntry* raw = DAT_0106e588;
     if (!raw)
     {
-        FUN_00422ab0();
+        NiTAbstractPoolAllocator_CreateFreeMem();
         raw = DAT_0106e588;
     }
     DAT_0106e588 = (NiTAbstractPoolAllocator_unsigned_int::LinkedListEntry*)raw->m_pkNext;
@@ -8004,7 +8009,7 @@ static __forceinline void AppendCopyF3(CopyList* dest, void* const& value)
 
 // pdb: WaterShaderProperty::CopyMembers | WaterShaderProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pDest, arCloneData
-void CopyObject::FUN_00b6a6c0(CopyObject* dst, int arg)
+void CopyObject::WaterShaderProperty_CopyMembers(CopyObject* dst, int arg)
 {
     CopyBaseFields(dst, arg);
     AssignRef(dst->f148, f148);
@@ -8173,7 +8178,7 @@ struct B6AE60Obj
     B6AE60Obj();
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 // Allocates and constructs a B6AE60Obj via its operator new and returns the new object.
@@ -8189,7 +8194,7 @@ extern int DAT_011f953c;
 extern int DAT_011f9540;
 extern unsigned char DAT_011f9425;
 extern int DAT_011f9428;
-void __stdcall FUN_00e7def0(int);
+void __stdcall NiD3DTextureStage_SetFilterMode(int);
 typedef void(__stdcall* FUN_00b7c190_VFn)(void*, int, int, int);
 
 // @fnv 0x00b7c190
@@ -8209,7 +8214,7 @@ void __stdcall UpdateSlotFromGlobal(int index)
     element->m_08 = *source;
 
     if (DAT_011f9425)
-        FUN_00e7def0(7);
+        NiD3DTextureStage_SetFilterMode(7);
 
     void* object = *(void**)((char*)DAT_011f4748 + 0x288);
     void** vtable = *(void***)object;
@@ -8369,7 +8374,7 @@ struct FogRenderOwner
 // @fnv 0x00b7c3a0
 void UpdateFogShaderConstants()
 {
-    BSFogProperty* fog = FUN_00b55520(DAT_011f91c4);
+    BSFogProperty* fog = BSShaderManager_GetFogProperty(DAT_011f91c4);
     if (fog)
     {
         float fNearDepth = fog->nearDepth;
@@ -8396,7 +8401,7 @@ void __cdecl FUN_00bc3770();
 // @fnv 0x00b60160
 // pdb: NiGeometry::SetBound | NiGeometry.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBound
-void __cdecl FUN_00b60160()
+void __cdecl NiGeometry_SetBound()
 {
     FUN_00bc3770();
 }
@@ -8443,19 +8448,19 @@ void BSDismemberSkinInstance_LinkObject()
     FUN_004ed900();
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct FUN_00b6abb0
 {
     FUN_00b6abb0();
     static void* operator new(unsigned int size, unsigned int requestedSize)
     {
-        return FUN_00aa13e0(requestedSize);
+        return NiMemObject_OperatorNew(requestedSize);
     }
     unsigned int m_type;
 };
 struct EntityManagerB6
 {
-    void FUN_00b6a6c0(FUN_00b6abb0* object, int context);
+    void WaterShaderProperty_CopyMembers(FUN_00b6abb0* object, int context);
     FUN_00b6abb0* CreateObject(int context);
 };
 // @fnv 0x00b6ade0
@@ -8464,7 +8469,7 @@ struct EntityManagerB6
 FUN_00b6abb0* EntityManagerB6::CreateObject(int context)
 {
     FUN_00b6abb0* object = new (0x150) FUN_00b6abb0();
-    FUN_00b6a6c0(object, context);
+    WaterShaderProperty_CopyMembers(object, context);
     return object;
 }
 
@@ -8553,9 +8558,10 @@ struct FUN_00b6b180_Obj : NiObjectStub
 FUN_00b6b180_Tex* __cdecl NiDepthStencilBuffer_CreateCompatible(FUN_00b6b180_Tex* apTex, NiRenderer_b6d170* apRenderer);
 
 // @fnv 0x00b6b180
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSRenderedTexture::GetDepthStencilBuffer | BSRenderedTexture.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: apTexture, apSharedDepthBuffer
-FUN_00b6b180_Tex* __cdecl FUN_00b6b180(FUN_00b6b180_Obj* apObj, FUN_00b6b180_Tex* apOther)
+FUN_00b6b180_Tex* __cdecl BSRenderedTexture_GetDepthStencilBuffer(FUN_00b6b180_Obj* apObj, FUN_00b6b180_Tex* apOther)
 {
     if (!StubIsKindOf(&DAT_012708e4, apObj))
     {
@@ -8610,11 +8616,11 @@ struct FUN_00b6fd20_cls
     int unk58;
     int unk5C;
     int unk60;
-    int FUN_00b6fd20();
+    int DetailedActorPathHandler_GetMoveMode();
 };
 // @fnv 0x00b6fd20
 // pdb: DetailedActorPathHandler::GetMoveMode | DetailedActorPathHandler.obj | fnv360_0822_retail, vtable, medium
-int FUN_00b6fd20_cls::FUN_00b6fd20()
+int FUN_00b6fd20_cls::DetailedActorPathHandler_GetMoveMode()
 {
     return unk60;
 }
@@ -8786,6 +8792,7 @@ struct OwnerMap
 
 // Finds and removes the StringOwner with matching m_uiKeyA and m_uiKeyB from the owner map, removing its strings from the bucket's string map.
 // @f3 0x00adf670
+// name: medium confidence, the symbol link and a separate reading agree
 #include <intrin.h>
 #include <stddef.h>
 struct NativeThreadData {
@@ -8963,7 +8970,7 @@ struct Task2033MemoryContextGuard {
     __forceinline Task2033MemoryContextGuard(int context);
     __forceinline ~Task2033MemoryContextGuard();
 };
-struct OwnerMemoryManager { void FUN_0086ba60(void*); };
+struct OwnerMemoryManager { void MemoryManager_Deallocate(void*); };
 struct Task2033StringOwner
 {
     int unk00;
@@ -9029,7 +9036,7 @@ struct Task2033OwnerMap {
         return 0;
     }
     void AdvanceToNextEntry(void*&,unsigned int&,Task2033OwnerBucket*&);
-    void FUN_0089a5d0(void*&,unsigned int&,Task2033OwnerBucket*&);
+    void NiTMapBase_GetNext_2(void*&,unsigned int&,Task2033OwnerBucket*&);
 };
 namespace Globals2033 {
 extern NativeOwnerPoolLock DAT_0106e5a0;
@@ -9038,7 +9045,7 @@ extern OwnerMemoryManager DAT_01090a78;
 extern unsigned int DAT_0116f440;
 extern long (__stdcall* DAT_00d9b06c)(volatile long*,long,long);
 }
-OwnerMap* __cdecl FUN_00adf1f0();
+OwnerMap* __cdecl TallGrassShaderProperty_GetGrassMap();
 extern "C" __declspec(thread) NativeThreadData ThreadData2033;
 __forceinline Task2033MemoryContextGuard::Task2033MemoryContextGuard(int context) {
     saved=ThreadData2033.memoryContext;
@@ -9046,7 +9053,7 @@ __forceinline Task2033MemoryContextGuard::Task2033MemoryContextGuard(int context
 }
 __forceinline Task2033MemoryContextGuard::~Task2033MemoryContextGuard() { ThreadData2033.memoryContext=saved; }
 void Task2033StringOwner::operator delete(void* owner) {
-    Globals2033::DAT_01090a78.FUN_0086ba60(owner);
+    Globals2033::DAT_01090a78.MemoryManager_Deallocate(owner);
     --Globals2033::DAT_0116f440;
 }
 __forceinline void NativeOwnerPoolLock::Release() {
@@ -9097,7 +9104,7 @@ public:
     unsigned hashSize;
     MapEntry2033** table;
     unsigned count;
-    void FUN_0089a5d0(void*& pos, unsigned& key, OwnerBucket*& value) const {
+    void NiTMapBase_GetNext_2(void*& pos, unsigned& key, OwnerBucket*& value) const {
         MapEntry2033* item=(MapEntry2033*)pos;
         key=item->key;
         value=item->value;
@@ -9112,17 +9119,17 @@ public:
 };
 // pdb: TallGrassShaderProperty::RemoveFromCell | TallGrassShaderProperty.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiCellX, aiCellY
-void FUN_00b61570(unsigned int a,unsigned int b)
+void TallGrassShaderProperty_RemoveFromCell(unsigned int a,unsigned int b)
 {
     Task2033MemoryContextGuard guard(0x1c);
-    void* first=FUN_00adf1f0()->GetFirstPos();
+    void* first=TallGrassShaderProperty_GetGrassMap()->GetFirstPos();
     void* iterator=first;
     OwnerBucket* bucket=0;
-    if(FUN_00adf1f0()->GetCount()>0 && first) {
+    if(TallGrassShaderProperty_GetGrassMap()->GetCount()>0 && first) {
         do {
             {
                 unsigned int key;
-                reinterpret_cast<MapIteration2033*>(FUN_00adf1f0())->FUN_0089a5d0(iterator,key,bucket);
+                reinterpret_cast<MapIteration2033*>(TallGrassShaderProperty_GetGrassMap())->NiTMapBase_GetNext_2(iterator,key,bucket);
             }
             if(bucket) {
                 OwnerListEx& list=bucket->m_kList;
@@ -9356,7 +9363,7 @@ class NiGeometryB7A
 
 extern NiTextureB7A* DAT_011f952c;
 
-void FUN_00b97ed0(bool enable, int mode);
+void BSRenderState_SetAlphaTestEnable(bool enable, int mode);
 void FUN_00b97f20(int stage, int value, int flags);
 
 class FUN_00b7ad00_Class
@@ -9451,7 +9458,7 @@ void FUN_00b7ad00_Class::FUN_00b7ad00(void* unused, NiGeometryB7A* geom, NiPrope
     else
         pass->m_texture = DAT_011f952c;
     pass->ApplyPairToState(geom->GetWorldTransform());
-    FUN_00b97ed0(true, 0);
+    BSRenderState_SetAlphaTestEnable(true, 0);
     FUN_00b97f20(4, material->m_stage, 0);
     RestoreState();
     DAT_0126f74c = reinterpret_cast<int>(shader);
@@ -9506,7 +9513,7 @@ template <class T> class Pointer_b60d
 class TexturePool_b60d
 {
   public:
-    void FUN_00aa4060(void* pvHandle);
+    void MemoryManager_Deallocate(void* pvHandle);
 };
 extern TexturePool_b60d g_kTexturePoolB60D;
 
@@ -9518,7 +9525,7 @@ struct PooledTexture_b60d
     ~PooledTexture_b60d()
     {
         if (m_pvHandle)
-            g_kTexturePoolB60D.FUN_00aa4060(m_pvHandle);
+            g_kTexturePoolB60D.MemoryManager_Deallocate(m_pvHandle);
         m_pvHandle = 0;
         m_usSecondValue = 0;
         m_usFirstValue = 0;
@@ -9548,6 +9555,7 @@ class FUN_00b60d80 : public ShaderBase_b60d
 
 // Destructor that resets m_spTexture0 to null and m_iTextureIndex to zero.
 // @fnv 0x00b60d80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: TallGrassShaderProperty::~TallGrassShaderProperty | TallGrassShaderProperty.obj | fnv360_0822_retail, objrun_prop, low
 FUN_00b60d80::~FUN_00b60d80()
 {
@@ -9648,7 +9656,7 @@ struct FUN_00b63320_Geometry
     virtual void vf36();
     virtual void vf37(RendererSurface* surface);
 
-    FUN_00b63320_Property* FUN_00a59d30(unsigned int type);
+    FUN_00b63320_Property* NiAVObject_GetProperty(unsigned int type);
 };
 
 struct FUN_00b63320_Pass
@@ -9666,7 +9674,7 @@ extern unsigned char DAT_011f91a7;
 extern FogVector DAT_011fa0d0;
 void __cdecl FUN_00bbb840();
 void __cdecl ResetColorSlots(int);
-void __cdecl FUN_00b71360(unsigned int index, FUN_00b71360_water* light, float scale);
+void __cdecl BSShaderLightingProperty_SetLight(unsigned int index, FUN_00b71360_water* light, float scale);
 
 // @f3 0x00ae6be0
 struct FUN_00826590_geo
@@ -9702,7 +9710,7 @@ void __cdecl FUN_00b63320(FUN_00b63320_Pass* pass, unsigned int pixelShader)
                 pixelShader != 0x1c9 && pixelShader != 0x1cb)
                 ResetColorSlots(0);
             for (unsigned char i = 0; i < pass->m_numLights; ++i)
-                FUN_00b71360(i, pass->m_ppLights[i], scale);
+                BSShaderLightingProperty_SetLight(i, pass->m_ppLights[i], scale);
             if (DAT_011f91a7)
                 DAT_011fa0d0 = DAT_011a9bd0;
             break;
@@ -10666,7 +10674,7 @@ extern __declspec(thread) TLSData g_tlsData;
 extern RSCmdOwnerParam DAT_011f4288;
 struct RSHelpers
 {
-    static RSEffect* __cdecl FUN_00b55560(int aiSoundId);
+    static RSEffect* __cdecl BSShaderManager_GetShader(int aiSoundId);
     static void __cdecl FUN_00b7a870(unsigned int uiId, int iFlag);
     static void __cdecl FUN_00b63320(RSCommand* pCmd, unsigned int uiId);
 };
@@ -10782,7 +10790,7 @@ bool __cdecl ProcessCommands(RSSettings* pSettings, void* pRef, void* pUnused, R
                     }
                     else
                     {
-                        RSEffect* pEffect = RSHelpers::FUN_00b55560(1);
+                        RSEffect* pEffect = RSHelpers::BSShaderManager_GetShader(1);
                         RSHelpers::FUN_00b7a870(pCmd->m_usId, 0);
                         if (pEffect)
                         {
@@ -10816,7 +10824,7 @@ inline float Min1(float v)
 }
 // Stores f clamped to the range [0, 1] into m_fE0.
 // @fnv 0x00b66700
-// Proposed name (inferred, medium confidence): BSShaderPPLightingProperty::SetRefractionPower
+// name: inferred, medium confidence: BSShaderPPLightingProperty::SetRefractionPower
 void FUN_00b66700_class::SetClamped(float afValue)
 {
     m_fE0 = Min1(Max0(afValue));
@@ -10833,7 +10841,7 @@ struct StrHolder_b6c130
 };
 struct Pool_b6c130
 {
-    void FUN_00aa4060(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern StrHolder_b6c130* DAT_011fa050;
 extern StrHolder_b6c130* DAT_011fa054;
@@ -10842,7 +10850,7 @@ static inline void DeleteHolder(StrHolder_b6c130* p)
     if (p)
     {
         p->~StrHolder_b6c130();
-        ((Pool_b6c130*)&DAT_011f6238)->FUN_00aa4060(p);
+        ((Pool_b6c130*)&DAT_011f6238)->MemoryManager_Deallocate(p);
     }
 }
 // Releases the two global string holders and nulls their pointers.
@@ -10920,7 +10928,7 @@ struct Pool
         Query(a, type, &props.width, &props.height, &props.format, &props.unused, &props.flags, &p5);
         return Create(a, props.width, props.height, props.flags | flags, props.format, props.unused, type, p5, 0, e);
     }
-    RefObj* FUN_00b6e110(unsigned int a, unsigned int type, unsigned int flags, unsigned int noReuse, unsigned int e);
+    RefObj* BSTextureManager_BorrowRenderedTexture(unsigned int a, unsigned int type, unsigned int flags, unsigned int noReuse, unsigned int e);
 };
 
 extern __declspec(thread) int g_tlsMemContext;
@@ -11047,7 +11055,7 @@ struct AvailableList
 };
 struct PoolHolder
 {
-    void FUN_00c1b4a0(OutlinePtr*);
+    void NiTPointerListBase_AddHead(OutlinePtr*);
 };
 struct TexturePool
 {
@@ -11091,9 +11099,9 @@ struct TexturePool
     unsigned unka4;
     unsigned unka8;
     void ResizeActivePool(int kind, unsigned count);
-    void FUN_00b6da10(PoolTexture*);
+    void BSTextureManager_ReturnRenderedTexture(PoolTexture*);
     void GetRenderTargetDesc(int, int, int*, int*, int*, int*, int*, int*);
-    PoolTexture* FUN_00b6d5e0(int, int, int, int, int, int, int, int, int, int);
+    PoolTexture* BSTextureManager_BorrowRenderedTexture_2(int, int, int, int, int, int, int, int, int, int);
 };
 // Adjusts the active texture pool to hold count+1 entries by popping surplus textures or allocating new ones from the available list or a new render target.
 // @f3 0x00af1be0
@@ -11102,7 +11110,7 @@ struct NativePoolNode2137 { NativePoolNode2137* next; NativePoolNode2137* prev; 
 struct NativePoolAllocator2137 { unsigned count; NativePoolNode2137* FUN_00423640(); };
 struct NativePoolList2137 {
     NativePoolNode2137* head; NativePoolNode2137* tail; unsigned count;
-    PoolPtr FUN_0058b9a0();
+    PoolPtr NiTPointerListBase_RemoveTail();
     void FUN_00827100(const PoolPtr& p) {
         NativePoolNode2137* node = reinterpret_cast<NativePoolAllocator2137*>(&count)->FUN_00423640();
         PoolTexture* old = node->ptr;
@@ -11154,9 +11162,9 @@ struct NativeTexturePool2137
     unsigned disabled;
     unsigned groupValue;
     void ResizeActivePool(int kind, unsigned count);
-    void FUN_00af0de0(PoolTexture*);
-    void FUN_00aef570(int, int, int*, int*, int*, int*, int*, int*);
-    PoolTexture* FUN_00af09d0(int, int, int, int, int, int, int, int, int, int);
+    void BSTextureManager_ReturnRenderedTexture(PoolTexture*);
+    void BSTextureManager_LookupTextureParameters(int, int, int*, int*, int*, int*, int*, int*);
+    PoolTexture* BSTextureManager_BorrowRenderedTexture_2(int, int, int, int, int, int, int, int, int, int);
 };
 
 // pdb: BSTextureManager::SetFrustumShadowTextureCount | BSTextureManager.obj | fnv360_0822_retail, call_gap, medium
@@ -11175,9 +11183,9 @@ void TexturePool::ResizeActivePool(int kind, unsigned count)
             unsigned remaining = cur - wanted;
             do
             {
-                PoolPtr texture = list.FUN_0058b9a0();
+                PoolPtr texture = list.NiTPointerListBase_RemoveTail();
                 reinterpret_cast<NativeTexture2137*>(texture.ptr)->FUN_00aee520()->Set(0);
-                self->FUN_00af0de0(texture.ptr);
+                self->BSTextureManager_ReturnRenderedTexture(texture.ptr);
             } while (--remaining);
         }
         else if (cur < wanted)
@@ -11188,8 +11196,8 @@ void TexturePool::ResizeActivePool(int kind, unsigned count)
             {
                 PoolTexture* texture;
                 int a, b, c, d, e, f;
-                self->FUN_00aef570(kind, 42, &a, &b, &c, &d, &e, &f);
-                texture = self->FUN_00af09d0(kind, a, b, e, c, d, 42, f, 0, 0);
+                self->BSTextureManager_LookupTextureParameters(kind, 42, &a, &b, &c, &d, &e, &f);
+                texture = self->BSTextureManager_BorrowRenderedTexture_2(kind, a, b, e, c, d, 42, f, 0, 0);
                 const PoolPtr ptr(texture);
                 PoolGroup* g = reinterpret_cast<NativeTexture2137*>(texture)->FUN_00aee520();
                 int u = self->groupValue;
@@ -12171,13 +12179,13 @@ int __cdecl FUN_00b7faf0()
 struct RendererCleanup
 {
     void FUN_00b7fc50();
-    RendererCleanup* FUN_00b7fd20(unsigned int flags);
+    RendererCleanup* ExtraHavok_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Calls FUN_00b7fc50, deallocates this via g_memoryManager when the low bit of flags is set, and returns this.
 // @fnv 0x00b7fd20
 // pdb: ExtraHavok::`scalar deleting destructor' | ExtraDataCell.obj | fnv360_0822_retail, vtable, high
-RendererCleanup* RendererCleanup::FUN_00b7fd20(unsigned int flags)
+RendererCleanup* RendererCleanup::ExtraHavok_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00b7fc50();
     if (flags & 1)
@@ -12306,16 +12314,16 @@ struct FUN_00537bf0
     FUN_00537bf0(unsigned int);
     static void* operator new(unsigned int n)
     {
-        return FUN_00aa13e0(n);
+        return NiMemObject_OperatorNew(n);
     }
     static void operator delete(void* p)
     {
         g_memoryManagerB69.Deallocate(p);
     }
-    void FUN_00a72ca0(int);
-    void FUN_00a730e0(int);
-    void FUN_00a72bb0(int, void*, unsigned int, int);
-    void FUN_00a726a0(int, int, int, int, unsigned int, int, int);
+    void NiAdditionalGeometryData_SetDataBlockCount(int);
+    void NiAdditionalGeometryData_SetDataStreamCount(int);
+    void NiAdditionalGeometryData_SetDataBlock(int, void*, unsigned int, int);
+    void NiAdditionalGeometryData_SetDataStream(int, int, int, int, unsigned int, int, int);
 };
 extern void* DAT_011f94bc;
 struct ShaderGeometryOwner
@@ -12383,11 +12391,11 @@ FUN_00537bf0* ShaderGeometryOwner::BuildShaderGeometry(GeometryInput* input)
             else
                 ClearExtra();
             FUN_00537bf0* buffer = new FUN_00537bf0(count);
-            buffer->FUN_00a72ca0(2);
-            buffer->FUN_00a730e0(2);
-            buffer->FUN_00a72bb0(1, extraVertices, (unsigned short)count * 32, 0);
-            buffer->FUN_00a726a0(0, 1, 0, 4, count, 16, 32);
-            buffer->FUN_00a726a0(1, 1, 16, 4, count, 16, 32);
+            buffer->NiAdditionalGeometryData_SetDataBlockCount(2);
+            buffer->NiAdditionalGeometryData_SetDataStreamCount(2);
+            buffer->NiAdditionalGeometryData_SetDataBlock(1, extraVertices, (unsigned short)count * 32, 0);
+            buffer->NiAdditionalGeometryData_SetDataStream(0, 1, 0, 4, count, 16, 32);
+            buffer->NiAdditionalGeometryData_SetDataStream(1, 1, 16, 4, count, 16, 32);
             extra->count = 0;
             extra->data = 0;
             input->DeleteExtraDataByKey(DAT_011f94bc);
@@ -12633,13 +12641,13 @@ struct FUN_00b9e7c0_list
 };
 struct FUN_00c1b4a0_holder : FUN_00b9e7c0_list
 {
-    void FUN_00c1b4a0(FencePtr* p);
+    void NiTPointerListBase_AddHead(FencePtr* p);
     __forceinline void Insert(Target051* obj)
     {
-        FUN_00c1b4a0(&FencePtr(obj));
+        NiTPointerListBase_AddHead(&FencePtr(obj));
     }
 };
-void FUN_00c1b4a0_holder::FUN_00c1b4a0(FencePtr* p)
+void FUN_00c1b4a0_holder::NiTPointerListBase_AddHead(FencePtr* p)
 {
     Node051* node = allocator.FUN_0043a010();
     if (node->object != p->value)
@@ -12878,13 +12886,13 @@ struct Setup051
     FUN_00c1b4a0_holder inactive0, inactive1, inactive2, inactive3;
     __declspec(noalias) void GetRenderTargetDesc(NiRenderer_b6d170*, int, unsigned int*, unsigned int*, unsigned int*,
                                                  unsigned int*, unsigned int*, unsigned int*);
-    Target051* FUN_00b6d5e0(NiRenderer_b6d170*, int, int, int, int, int, int, int, int, int);
-    void FUN_00b6da10(Target051*);
+    Target051* BSTextureManager_BorrowRenderedTexture_2(NiRenderer_b6d170*, int, int, int, int, int, int, int, int, int);
+    void BSTextureManager_ReturnRenderedTexture(Target051*);
     __forceinline Target051* Create(NiRenderer_b6d170* r, int kind)
     {
         unsigned int width, height, format, unused, flags, samples;
         GetRenderTargetDesc(r, kind, &width, &height, &format, &unused, &flags, &samples);
-        return FUN_00b6d5e0(r, width, height, flags, format, unused, kind, samples, 0, 0);
+        return BSTextureManager_BorrowRenderedTexture_2(r, width, height, flags, format, unused, kind, samples, 0, 0);
     }
     __forceinline Target051* Acquire(NiRenderer_b6d170* r, int kind, int flags = 0, int noReuse = 0, int e = 0)
     {
@@ -12950,13 +12958,14 @@ struct Setup051
         NiPointer<Target051> held = Acquire(r, kind);
         return TextureOf(held);
     }
-    void FUN_00b6e450(NiRenderer_b6d170* renderer);
+    void BSTextureManager_PrecreateTextures(NiRenderer_b6d170* renderer);
 };
-// Acquires render targets and calls FUN_00b6da10 on them, then adds acquired kinds 17, 9, 22 and 19 to the active lists and calls Slot37 on their textures.
+// Acquires render targets and calls BSTextureManager_ReturnRenderedTexture on them, then adds acquired kinds 17, 9, 22 and 19 to the active lists and calls Slot37 on their textures.
 // @f3 0x00af1500
+// name: medium confidence, the symbol link and a separate reading agree
 // Current context provides Setup051, Target051, TextureOf, FencePtr and typed pool Insert helpers.
 struct AcquireAF1500 {
-    Target051* FUN_00af1470(NiRenderer_b6d170*,int kind,int flags,Target051* reference,unsigned int bytes);
+    Target051* BSTextureManager_BorrowRenderedTexture(NiRenderer_b6d170*,int kind,int flags,Target051* reference,unsigned int bytes);
 };
 struct SurfaceBytesAF1500 {
     virtual void Slot0();
@@ -13005,22 +13014,22 @@ extern bool DAT_00f6dd84;
 
 // pdb: BSTextureManager::PrecreateTextures | BSTextureManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apRenderer
-void Setup051::FUN_00b6e450(NiRenderer_b6d170* renderer)
+void Setup051::BSTextureManager_PrecreateTextures(NiRenderer_b6d170* renderer)
 {
     int count=0;
     Target051* targets[50];
     if(DAT_011f941e) {
-        targets[0]=FUN_00b6d5e0(DAT_011f9508,1,1,36,0x71,0,-1,0,0,0);
-        targets[1]=FUN_00b6d5e0(DAT_011f9508,1,1,36,0x71,0,-1,0,0,0);
-        targets[2]=FUN_00b6d5e0(DAT_011f9508,1,1,36,0x71,0,-1,0,0,0);
-        targets[3]=FUN_00b6d5e0(DAT_011f9508,4,4,38,0x71,0,-1,0,0,0);
-        targets[4]=FUN_00b6d5e0(DAT_011f9508,16,16,38,0x71,0,-1,0,0,0);
-        targets[5]=FUN_00b6d5e0(DAT_011f9508,64,64,38,0x71,0,-1,0,0,0);
+        targets[0]=BSTextureManager_BorrowRenderedTexture_2(DAT_011f9508,1,1,36,0x71,0,-1,0,0,0);
+        targets[1]=BSTextureManager_BorrowRenderedTexture_2(DAT_011f9508,1,1,36,0x71,0,-1,0,0,0);
+        targets[2]=BSTextureManager_BorrowRenderedTexture_2(DAT_011f9508,1,1,36,0x71,0,-1,0,0,0);
+        targets[3]=BSTextureManager_BorrowRenderedTexture_2(DAT_011f9508,4,4,38,0x71,0,-1,0,0,0);
+        targets[4]=BSTextureManager_BorrowRenderedTexture_2(DAT_011f9508,16,16,38,0x71,0,-1,0,0,0);
+        targets[5]=BSTextureManager_BorrowRenderedTexture_2(DAT_011f9508,64,64,38,0x71,0,-1,0,0,0);
         targets[6]=Create(DAT_011f9508,2);
         targets[7]=Create(DAT_011f9508,0);
         targets[8]=Create(DAT_011f9508,4);
         if(DAT_011f941f && DAT_011f9420)
-            targets[9]=reinterpret_cast<AcquireAF1500*>(this)->FUN_00af1470(DAT_011f9508,1,0,0,0);
+            targets[9]=reinterpret_cast<AcquireAF1500*>(this)->BSTextureManager_BorrowRenderedTexture(DAT_011f9508,1,0,0,0);
         else targets[9]=0;
         count=10;
     }
@@ -13028,7 +13037,7 @@ void Setup051::FUN_00b6e450(NiRenderer_b6d170* renderer)
     targets[count++]=Create(DAT_011f9508,6);
     targets[count++]=Create(DAT_011f9508,6);
     for(int i=0;i<count;++i)
-        if(targets[i]) FUN_00b6da10(targets[i]);
+        if(targets[i]) BSTextureManager_ReturnRenderedTexture(targets[i]);
 
     unsigned int allocatedBytes=0;
     Target051* current=TextureOf(DAT_011f91ac->rendered);
@@ -13037,7 +13046,7 @@ void Setup051::FUN_00b6e450(NiRenderer_b6d170* renderer)
     if(!DAT_00f6dd84) {
         int remaining=3;
         do {
-            target=reinterpret_cast<AcquireAF1500*>(this)->FUN_00af1470(renderer,42,0,current,allocatedBytes);
+            target=reinterpret_cast<AcquireAF1500*>(this)->BSTextureManager_BorrowRenderedTexture(renderer,42,0,current,allocatedBytes);
             if(target) {
                 first.Insert(target);
                 target->kind=42;
@@ -13046,19 +13055,19 @@ void Setup051::FUN_00b6e450(NiRenderer_b6d170* renderer)
         } while(--remaining);
     }
     if(referenceBytes>=0x384000u) {
-        target=reinterpret_cast<AcquireAF1500*>(this)->FUN_00af1470(renderer,17,0,current,allocatedBytes);
+        target=reinterpret_cast<AcquireAF1500*>(this)->BSTextureManager_BorrowRenderedTexture(renderer,17,0,current,allocatedBytes);
         if(target) {
             active0.Insert(target);
             target->kind=17;
             allocatedBytes+=TargetBytesAF1500(TextureOf(target));
         }
-        target=reinterpret_cast<AcquireAF1500*>(this)->FUN_00af1470(renderer,9,0,current,allocatedBytes);
+        target=reinterpret_cast<AcquireAF1500*>(this)->BSTextureManager_BorrowRenderedTexture(renderer,9,0,current,allocatedBytes);
         if(target) {
             active1.Insert(target);
             target->kind=9;
             allocatedBytes+=TargetBytesAF1500(TextureOf(target));
         }
-        target=reinterpret_cast<AcquireAF1500*>(this)->FUN_00af1470(renderer,19,0,current,allocatedBytes);
+        target=reinterpret_cast<AcquireAF1500*>(this)->BSTextureManager_BorrowRenderedTexture(renderer,19,0,current,allocatedBytes);
         if(target) {
             active2.Insert(target);
             target->kind=19;
@@ -13201,7 +13210,7 @@ class B61PropBase
     unsigned char unk1b;
     static void* operator new(unsigned int uiSize)
     {
-        return FUN_00aa13e0(uiSize);
+        return NiMemObject_OperatorNew(uiSize);
     }
     static void operator delete(void* pvMem)
     {
@@ -13239,7 +13248,7 @@ class B61AVObject : public B61Ref
     int unka8, unkac, unkb0, unkb4;
     NiPointer<B61Data> m_pUserData;
     B61AVObject* FUN_00653290(const NiRTTI* pkRTTI);
-    B61Property* FUN_00a59d30(int iType);
+    B61Property* NiAVObject_GetProperty(int iType);
 };
 inline bool B61IsKindOf(const NiRTTI* pkRTTI, B61AVObject* pkObj)
 {
@@ -13259,7 +13268,7 @@ class B61TriShapeData : public B61Ref
   public:
     static void* operator new(unsigned int uiSize)
     {
-        return FUN_00aa13e0(uiSize);
+        return NiMemObject_OperatorNew(uiSize);
     }
     static void operator delete(void* pvMem)
     {
@@ -13295,7 +13304,7 @@ class B61TriStripsData : public B61Ref
   public:
     static void* operator new(unsigned int uiSize)
     {
-        return FUN_00aa13e0(uiSize);
+        return NiMemObject_OperatorNew(uiSize);
     }
     static void operator delete(void* pvMem)
     {
@@ -13736,7 +13745,7 @@ class B61Holder
 {
   public:
     B61Loaded* m_pkLoaded;
-    void FUN_00b60280(B61Loaded* pkNew);
+    void NiPointer_OperatorAssign(B61Loaded* pkNew);
     __forceinline void Clear()
     {
         if (m_pkLoaded)
@@ -13765,7 +13774,7 @@ class B61Entry : public B61Ref
     unsigned short m_usGroup;
     static void* operator new(unsigned int uiSize)
     {
-        return FUN_00aa13e0(uiSize);
+        return NiMemObject_OperatorNew(uiSize);
     }
     static void operator delete(void* pvMem, void* pvPlace);
     B61Entry();
@@ -13798,7 +13807,7 @@ class B61Map
         }
         return false;
     }
-    void FUN_00b61010(const char* pcName, NiPointer<B61Entry> spEntry);
+    void NiTStringTemplateMap_SetAt(const char* pcName, NiPointer<B61Entry> spEntry);
 };
 extern void(__cdecl* DAT_011f91e8)(const char*);
 void __cdecl BuildAssetPath(const char* pcName, char* pcPath, unsigned int uiSize);
@@ -14217,13 +14226,13 @@ struct GrassMapLookup : B61Map {
  return false;
  }
 };
-struct GrassMapInsert { void FUN_00adf940(const char*, NiPointer<B61Entry>); };
-struct GrassStreamAccess { bool FUN_00aa68a0(const char*, bool); };
+struct GrassMapInsert { void NiTStringTemplateMap_SetAt(const char*, NiPointer<B61Entry>); };
+struct GrassStreamAccess { bool BSStream_Load(const char*, bool); };
 struct GrassDataAccess { unsigned short* FUN_006a05c0(); unsigned short* FUN_008404e0(); };
 struct GrassObjectAccess { B61Property* FUN_00826590(int); };
-B61Map* __cdecl FUN_00adfc20();
+B61Map* __cdecl TallGrassShaderProperty_GetCachedGeometryMap();
 extern NiRTTI DAT_0108edc0;
-B61AVObject* __cdecl FUN_00424d50(const NiRTTI*, B61AVObject*);
+B61AVObject* __cdecl BSFaceGenMorphData_DynamicCast(const NiRTTI*, B61AVObject*);
 extern unsigned char DAT_01067ba0;
 extern NiRTTI DAT_0108f4a0;
 extern void (__cdecl* DAT_0116efd8)(const char*);
@@ -14251,13 +14260,13 @@ B61Entry* __cdecl TallGrassShaderProperty_GetCachedGeometry(const char** ppcName
         return 0;
     NiPointer<B61Entry> spEntry;
     B61Entry* pkNew;
-    if (!((GrassMapLookup*)FUN_00adfc20())->FUN_005c8b00(*ppcName, spEntry))
+    if (!((GrassMapLookup*)TallGrassShaderProperty_GetCachedGeometryMap())->FUN_005c8b00(*ppcName, spEntry))
     {
         spEntry = new B61Entry;
         pkNew = spEntry;
         pkNew->m_ucPending = 1;
         pkNew->m_spLoaded = 0;
-        ((GrassMapInsert*)FUN_00adfc20())->FUN_00adf940(*ppcName, pkNew);
+        ((GrassMapInsert*)TallGrassShaderProperty_GetCachedGeometryMap())->NiTStringTemplateMap_SetAt(*ppcName, pkNew);
         if (DAT_01067ba0)
         {
             pkNew->m_spLoaded = (new B61Loaded(*ppcName));
@@ -14289,7 +14298,7 @@ B61Entry* __cdecl TallGrassShaderProperty_GetCachedGeometry(const char** ppcName
             char acPath[0x104];
             BuildAssetPath(*ppcName, acPath, 0x104);
             B61Stream kStream;
-            ((GrassStreamAccess*)&kStream)->FUN_00aa68a0(acPath, false);
+            ((GrassStreamAccess*)&kStream)->BSStream_Load(acPath, false);
             if (kStream.m_uiTopSize)
             {
                 B61AVObject* root = kStream.m_ppkTop[0];
@@ -14299,7 +14308,7 @@ B61Entry* __cdecl TallGrassShaderProperty_GetCachedGeometry(const char** ppcName
         if (m_pRootNode)
         {
             spEntry->m_ucPending = 0;
-            B61AVObject* kIter = FUN_00424d50(&DAT_0108edc0, m_pRootNode)->GetAsNode();
+            B61AVObject* kIter = BSFaceGenMorphData_DynamicCast(&DAT_0108edc0, m_pRootNode)->GetAsNode();
             do
             {
                 if (!kIter)
@@ -14699,20 +14708,21 @@ struct S00b7ba70_Updater
 {
     void ApplySourceColor(void*);
     void AccumulateLightColor(void*);
-    void FUN_00b7ba70(RenderProperty*, ShaderType*, ShaderGeometry*, void*);
+    void ShadowLightShader_SetupGeometryConstants_AmbientEmittance(RenderProperty*, ShaderType*, ShaderGeometry*, void*);
 };
 // Updates global shader color and alpha based on property flags, light falloff, and shader type, then applies mode-specific overrides.
 // @f3 0x00afe420
+// name: medium confidence, the symbol link and a separate reading agree
 extern FadeConfig* DAT_011749bc;
 extern float DAT_011736dc;
 extern float DAT_0116fffc;
 struct PropStand
 {
-    float FUN_00aea020();
+    float BSShaderPPLightingProperty_GetEnvMapLODFade();
 };
 // pdb: ShadowLightShader::SetupGeometryConstants_AmbientEmittance | ShadowLightShader.obj | fnv360_0822_retail, call_gap, low
 // pdb params: pprop, apRenderPass, pgeometry, pmat
-void S00b7ba70_Updater::FUN_00b7ba70(RenderProperty* property, ShaderType* shader, ShaderGeometry* geometry,
+void S00b7ba70_Updater::ShadowLightShader_SetupGeometryConstants_AmbientEmittance(RenderProperty* property, ShaderType* shader, ShaderGeometry* geometry,
                                      void* state)
 {
     ShaderColor current = DAT_011FA0C0;
@@ -14768,7 +14778,7 @@ void S00b7ba70_Updater::FUN_00b7ba70(RenderProperty* property, ShaderType* shade
     }
     if (DAT_011f91e4 - 580 <= 7 && 10 != mode)
     {
-        DAT_011FA0C0.a *= ((PropStand*)property)->FUN_00aea020();
+        DAT_011FA0C0.a *= ((PropStand*)property)->BSShaderPPLightingProperty_GetEnvMapLODFade();
     }
 }
 
@@ -15151,7 +15161,7 @@ struct PassArray
     void** passes;
     int unk08, unk0c;
     unsigned int count;
-    void FUN_00ba9ee0(void* geometry, unsigned short pass, bool enabled, unsigned char lights, void* l0, void* l1,
+    void BSShaderProperty_RenderPassArray_Add(void* geometry, unsigned short pass, bool enabled, unsigned char lights, void* l0, void* l1,
                       void* l2, void* l3);
 };
 struct PassPointer
@@ -15355,8 +15365,8 @@ struct Node : Ref
     int unk48;
     void* faces[6];
 };
-int __cdecl FUN_00b6b180(Node*, int);
-Pixel* __cdecl FUN_00ee8760(void*, void*, int);
+int __cdecl BSRenderedTexture_GetDepthStencilBuffer(Node*, int);
+Pixel* __cdecl NiRenderTargetGroup_Create_2(void*, void*, int);
 struct FUN_00b6b380 : Base
 {
     NiPointer<Pixel> textures[6];
@@ -15384,11 +15394,11 @@ inline Node* CastCube(Node* source)
 FUN_00b6b380::FUN_00b6b380(Node* source, bool option, int arg)
 {
     nodes[0] = source;
-    int mode = option ? FUN_00b6b180(source, arg) : 0;
+    int mode = option ? BSRenderedTexture_GetDepthStencilBuffer(source, arg) : 0;
     Node* cube = CastCube(source);
     if (!cube)
     {
-        textures[0] = FUN_00ee8760(source->GetTexture(), DAT_011f4748, mode);
+        textures[0] = NiRenderTargetGroup_Create_2(source->GetTexture(), DAT_011f4748, mode);
         for (int index = 1; index < 6; ++index)
             textures[index] = 0;
     }
@@ -15397,7 +15407,7 @@ FUN_00b6b380::FUN_00b6b380(Node* source, bool option, int arg)
         for (int index = 0; index < 6; ++index)
         {
             void* surface = cube->faces[index];
-            textures[index] = FUN_00ee8760(surface, DAT_011f4748, mode);
+            textures[index] = NiRenderTargetGroup_Create_2(surface, DAT_011f4748, mode);
         }
     }
     extra0 = 0;

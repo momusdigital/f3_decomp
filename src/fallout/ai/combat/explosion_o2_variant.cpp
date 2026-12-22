@@ -20,12 +20,12 @@ void __cdecl FUN_00cbc740();
 struct FUN_00cbd4e0_shell
 {
     char m_auiShapeKeys[0x14];
-    void* FUN_00cbd4e0(unsigned char flag);
+    void* ExtraLastFinishedSequence_ScalarDeletingDestructor(unsigned char flag);
 };
 
 // @fnv 0x00cbd4e0
 // pdb: ExtraLastFinishedSequence::`scalar deleting destructor' | ExtraDataObjects.obj | fnv360_0822_debug, vtable, high
-void* FUN_00cbd4e0_shell::FUN_00cbd4e0(unsigned char flag)
+void* FUN_00cbd4e0_shell::ExtraLastFinishedSequence_ScalarDeletingDestructor(unsigned char flag)
 {
     FUN_00cbc740();
     if (flag & 1)
@@ -34,7 +34,7 @@ void* FUN_00cbd4e0_shell::FUN_00cbd4e0(unsigned char flag)
 }
 
 extern __declspec(thread) int g_memoryContext;
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct AutoMemContext
 {
     int oldContext;
@@ -68,7 +68,7 @@ struct FUN_00cbc550_class
     int unk3c;
     static void* __cdecl operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     FUN_00cbc550_class();
 };
@@ -171,8 +171,8 @@ struct StateOwner
     float unk18;
     float unk1c;
     float unk20;
-    void __thiscall FUN_00c867d0(SmallAlignedState* state);
-    SmallAlignedState* FUN_00cbcad0(bool* created);
+    void __thiscall bhkLiquidAction_CopyCinfo(SmallAlignedState* state);
+    SmallAlignedState* bhkLiquidAction_CreateCinfo(bool* created);
 };
 // @f3 0x0092f810
 struct MemoryManagerGlobal
@@ -183,7 +183,7 @@ extern MemoryManagerGlobal DAT_01090a78;
 
 // pdb: bhkLiquidAction::CreateCinfo | bhkLiquidAction.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arCreated
-SmallAlignedState* StateOwner::FUN_00cbcad0(bool* created)
+SmallAlignedState* StateOwner::bhkLiquidAction_CreateCinfo(bool* created)
 {
     if (unk0c == 0)
     {
@@ -197,7 +197,7 @@ SmallAlignedState* StateOwner::FUN_00cbcad0(bool* created)
 
         if (unk08)
         {
-            FUN_00c867d0(state);
+            bhkLiquidAction_CopyCinfo(state);
             state->unk08 = unk1c;
             state->unk0c = unk20;
             state->unk10 = unk14;

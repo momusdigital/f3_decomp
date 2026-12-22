@@ -318,7 +318,7 @@ struct __declspec(align(16)) Aabb {Vector minimum,maximum;};
 
 struct Bool {char value;operator bool()const{return value!=0;}};
 
-struct ThreadMemory {void FUN_008f6d90(void*,int,int);};
+struct ThreadMemory {void hkThreadMemory_deallocateChunk(void*,int,int);};
 
 extern unsigned long DAT_010f3170;
 
@@ -396,7 +396,7 @@ struct Keys {
 
    ThreadMemory* memory=static_cast<ThreadMemory*>(TlsGetValue(DAT_010f3170));
 
-   memory->FUN_008f6d90(data,capacity*4,0x17);
+   memory->hkThreadMemory_deallocateChunk(data,capacity*4,0x17);
 
   }
 

@@ -19,9 +19,9 @@ extern ErrorReporter* DAT_01268360;
 // @f3 0x009230c0
 struct S_Text
 {
-    S_Text* FUN_00943710(const char* text);
-    S_Text* FUN_00943670(const void* value);
-    S_Text* FUN_009437d0(int value);
+    S_Text* hkOstream_OperatorShiftLeft_3(const char* text);
+    S_Text* hkOstream_OperatorShiftLeft(const void* value);
+    S_Text* hkOstream_OperatorShiftLeft_4(int value);
 };
 struct S_Buf
 {
@@ -40,17 +40,17 @@ void __cdecl hkReferenceCountError(const void* object, const char* context)
     ((S_Buf*)&message)->FUN_00923070((char*)storage, 0x200);
     int referenceCount = *(const short*)((const char*)object + 6);
     ((S_Text*)&message)
-        ->FUN_00943710("Reference count error on object ")
-        ->FUN_00943670(object)
-        ->FUN_00943710(" with ref count of ")
-        ->FUN_009437d0(referenceCount)
-        ->FUN_00943710(" in ")
-        ->FUN_00943710(context)
-        ->FUN_00943710(".\n")
-        ->FUN_00943710(" * Are you calling delete instead of removeReference?\n")
-        ->FUN_00943710(" * Have you called removeReference too many times?\n")
-        ->FUN_00943710(" * Is this a valid object?\n")
-        ->FUN_00943710(" * Do you have more than 32768 references? (unlikely)\n");
+        ->hkOstream_OperatorShiftLeft_3("Reference count error on object ")
+        ->hkOstream_OperatorShiftLeft(object)
+        ->hkOstream_OperatorShiftLeft_3(" with ref count of ")
+        ->hkOstream_OperatorShiftLeft_4(referenceCount)
+        ->hkOstream_OperatorShiftLeft_3(" in ")
+        ->hkOstream_OperatorShiftLeft_3(context)
+        ->hkOstream_OperatorShiftLeft_3(".\n")
+        ->hkOstream_OperatorShiftLeft_3(" * Are you calling delete instead of removeReference?\n")
+        ->hkOstream_OperatorShiftLeft_3(" * Have you called removeReference too many times?\n")
+        ->hkOstream_OperatorShiftLeft_3(" * Is this a valid object?\n")
+        ->hkOstream_OperatorShiftLeft_3(" * Do you have more than 32768 references? (unlikely)\n");
     DAT_010f3364->Report(3, 0x2c66f2d8, (char*)storage, ".\\System\\Error\\hkError.cpp", 0x1e);
     ((S_Buf*)&message)->FUN_00943a60();
 }
@@ -171,7 +171,7 @@ struct DiagBuffer
     unsigned int m_08;
     unsigned int m_buf[128];
     void FUN_00cb1600(unsigned int* buf, unsigned int size) throw();
-    void FUN_00cc01c0(const char* s) throw();
+    void hkOstream_OperatorShiftLeft_2(const char* s) throw();
     void FUN_00cc00e0() throw();
 };
 
@@ -191,7 +191,7 @@ void hkErrorMessage(const char* apMsg)
 {
     DiagBuffer buf;
     buf.FUN_00cb1600(buf.m_buf, 0x200);
-    buf.FUN_00cc01c0(apMsg);
+    buf.hkOstream_OperatorShiftLeft_2(apMsg);
     ((DiagLogger*)DAT_01268360)->Report(3, 0x2636fe25, (const char*)buf.m_buf, str_010c85ac, 0x25);
     buf.FUN_00cc00e0();
 }

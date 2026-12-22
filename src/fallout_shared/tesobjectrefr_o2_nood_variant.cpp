@@ -77,7 +77,7 @@ class GlobalObjectO2_00a7b610
 struct NiPoint3
 {
     float x, y, z;
-    char* FUN_00a59af0(const char* pcPrefix);
+    char* NiPoint3_GetViewerString(const char* pcPrefix);
 };
 
 struct ThreeByThreeMatrix
@@ -213,7 +213,7 @@ struct FUN_00a5ecb0 : BSFadeNode
     unsigned int unka4;
     unsigned int unka8;
     FUN_00a5ecb0(int);
-    void FUN_00a59c60(InitArgs&);
+    void NiAVObject_Update(InitArgs&);
     void AssignFixedString(const FixedString&);
 };
 
@@ -245,16 +245,17 @@ struct Obj_00c9f830
 {
     void FillOutputFromState(Arg_00c9f830* value);
     void FUN_006288c0(__m128* value);
-    void FUN_00c9f830(Arg_00c9f830* value);
+    void bhkAabbPhantom_CopyCinfo(Arg_00c9f830* value);
 };
 
 // @f3 0x0090e280
+// name: medium confidence, the symbol link and a separate reading agree
 struct FUN_008f9940_Stand {
     void FUN_008f9940(Arg_00c9f830* value);
 };
 
 struct FUN_0056cb70_Stand {
-    void FUN_0056cb70(__m128* value);
+    void bhkAabbPhantom_GetAabb(__m128* value);
 };
 
 struct FUN_00c9f830_Pair {
@@ -264,12 +265,12 @@ struct FUN_00c9f830_Pair {
 
 // pdb: bhkAabbPhantom::CopyCinfo | bhkAabbPhantom.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arInfo
-void Obj_00c9f830::FUN_00c9f830(Arg_00c9f830* arg)
+void Obj_00c9f830::bhkAabbPhantom_CopyCinfo(Arg_00c9f830* arg)
 {
     reinterpret_cast<FUN_008f9940_Stand*>(this)->FUN_008f9940(arg);
 
     FUN_00c9f830_Pair tmp;
-    reinterpret_cast<FUN_0056cb70_Stand*>(this)->FUN_0056cb70((__m128*)&tmp);
+    reinterpret_cast<FUN_0056cb70_Stand*>(this)->bhkAabbPhantom_GetAabb((__m128*)&tmp);
 
     float* src = (float*)&tmp;
     float* dst = (float*)&arg->unk20;

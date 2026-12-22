@@ -6,7 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0099ddd0
-// Proposed name (inferred, medium confidence): hkpBoxMotion::applyPointImpulse
+// name: inferred, medium confidence: hkpBoxMotion::applyPointImpulse
 extern double _gModifierZero;
 namespace f3m_0099ddd0 {
 
@@ -53,10 +53,10 @@ struct Motion {
     Vec4 vel;                                   // 0xd0
     Vec4 ang;                                   // 0xe0
 
-    void FUN_0099ddd0(const Vec4& imp, const Vec4& point);
+    void hkpBoxMotion_applyPointImpulse(const Vec4& imp, const Vec4& point);
 };
 
-void Motion::FUN_0099ddd0(const Vec4& imp, const Vec4& point)
+void Motion::hkpBoxMotion_applyPointImpulse(const Vec4& imp, const Vec4& point)
 {
     vel.addMul4(unkcc, imp);
 
@@ -85,7 +85,7 @@ void Motion::FUN_0099ddd0(const Vec4& imp, const Vec4& point)
 }   // namespace f3m_0099ddd0
 
 // @f3 0x00990f00
-// Proposed name (inferred, low confidence): hkp3AxisSweep::shiftBroadPhase
+// name: inferred, medium confidence (two separate readings agree): hkp3AxisSweep::shiftBroadPhase
 namespace f3m_00990f00 {
 struct __declspec(align(16)) Vec990 {
     float x,y,z,w;
@@ -103,9 +103,9 @@ struct Body990 {
     virtual void f40(); virtual void f44(); virtual void apply(Vec990*,Vec990*,int);
     int u04,u08,u0c,u10,u14,u18,u1c,u20,u24,u28,u2c,u30;
     Vec990 p0,p1,d0,p2,p3,d1;
-    void FUN_00990f00(Vec990*,Vec990*,int);
+    void hkp3AxisSweep_shiftBroadPhase(Vec990*,Vec990*,int);
 };
-void Body990::FUN_00990f00(Vec990* in, Vec990* out, int arg) {
+void Body990::hkp3AxisSweep_shiftBroadPhase(Vec990* in, Vec990* out, int arg) {
     Vec990 neg, result, inv;
     neg.negate(*in);
     apply(&neg,&result,arg);
@@ -120,7 +120,7 @@ void Body990::FUN_00990f00(Vec990* in, Vec990* out, int arg) {
 }   // namespace f3m_00990f00
 
 // @f3 0x0099dfc0
-// Proposed name (inferred, medium confidence): hkpBoxMotion::getProjectedPointVelocity
+// name: inferred, medium confidence: hkpBoxMotion::getProjectedPointVelocity
 namespace f3m_0099dfc0 {
 struct hkQuadReal { float v[4]; };
 class hkMatrix3;
@@ -188,9 +188,9 @@ public:
     hkVector4 m_inertiaAndMassInv;
     hkVector4 m_linearVelocity;
     hkVector4 m_angularVelocity;
-    void FUN_0099dfc0(const hkVector4& imp);
+    void hkpBoxMotion_getProjectedPointVelocity(const hkVector4& imp);
 };
-void Cdfc0::FUN_0099dfc0(const hkVector4& imp)
+void Cdfc0::hkpBoxMotion_getProjectedPointVelocity(const hkVector4& imp)
 {
     hkVector4 impulseLocal;
     impulseLocal._setRotatedInverseDir(m_rotation, imp);
@@ -203,6 +203,7 @@ void Cdfc0::FUN_0099dfc0(const hkVector4& imp)
 }   // namespace f3m_0099dfc0
 
 // @f3 0x00990ab0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00990ab0 {
 // hkp3AxisSweep::updateNodesAfterInsert(hkpBpNode* nodes, int numNodes, hkpBpNode& newNode): after a node's six
 // endpoints were inserted into the three sorted axes, shift every endpoint index of the other nodes that lies at or
@@ -228,7 +229,7 @@ namespace f3m_00990ab0
 }
 
 // pdb: hkp3AxisSweep::updateNodesAfterInsert | hkp3AxisSweep.obj | tesv_win, objrun_prop, low
-extern "C" void __stdcall FUN_00990ab0(f3m_00990ab0::BpNode* nodes, int numNodes, f3m_00990ab0::BpNode& newNode)
+extern "C" void __stdcall hkp3AxisSweep_updateNodesAfterInsert(f3m_00990ab0::BpNode* nodes, int numNodes, f3m_00990ab0::BpNode& newNode)
 {
     using namespace f3m_00990ab0;
 
@@ -344,7 +345,7 @@ public:
     virtual void deallocateChunk(void* ptr, int nbytes, int cl);
     virtual void* onStackOverflow(int nbytes);
     virtual void onStackUnderflow(void* ptr);
-    void FUN_008f6d90(void* ptr, int nbytes, int cl);
+    void hkThreadMemory_deallocateChunk(void* ptr, int nbytes, int cl);
 
     static __forceinline hkThreadMemory& getInstance()
     {
@@ -414,7 +415,7 @@ public:
     __forceinline ~hkArray()
     {
         if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            hkThreadMemory::getInstance().FUN_008f6d90(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T), 0x17);
+            hkThreadMemory::getInstance().hkThreadMemory_deallocateChunk(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T), 0x17);
     }
     __forceinline T& operator[](int i) { return m_data[i]; }
     __forceinline T* begin() { return m_data; }
@@ -593,13 +594,13 @@ public:
 };
 extern hkMemory* DAT_010f3400;
 
-void __cdecl FUN_00999610(hkpAgentNnEntry* entry, const hkpProcessCollisionInput& input,
+void __cdecl hkAgentNnMachine_ProcessAgent(hkpAgentNnEntry* entry, const hkpProcessCollisionInput& input,
     hkpProcessCollisionOutput& output, hkpContactMgr* mgr);
 
 class hkpContinuousSimulation
 {
 public:
-    void FUN_0098c830(const hkpProcessCollisionOutput& output, const hkpAgentNnEntry& entry);
+    void hkpContinuousSimulation_addToiEvent(const hkpProcessCollisionOutput& output, const hkpAgentNnEntry& entry);
     void collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(hkpEntity** entities, int numEntities, hkpProcessCollisionInput& input);
 };
 
@@ -641,7 +642,7 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
             input.m_collisionQualityInfo = &input.m_dispatcher->m_collisionQualityInfo[entry->m_collisionQualityIndex];
             input.m_createPredictiveAgents = input.m_collisionQualityInfo->m_useContinuousPhysics;
 
-            FUN_00999610(entry, input, processOutput, entry->m_contactMgr);
+            hkAgentNnMachine_ProcessAgent(entry, input, processOutput, entry->m_contactMgr);
 
             hkMemory* mem = DAT_010f3400;
             if (!mem->hasMemoryAvailable(0))
@@ -653,7 +654,7 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
                 entry->m_contactMgr->processContact(*entry->m_collidable[0], *entry->m_collidable[1], input, processOutput);
 
             if (processOutput.m_toi.m_time != (double)3.40282e38f)
-                FUN_0098c830(processOutput, *entry);
+                hkpContinuousSimulation_addToiEvent(processOutput, *entry);
         }
     }
 
@@ -2654,6 +2655,7 @@ void S16c50_Sweep::hkp3AxisSweep_castAabb(const S16c50_CastAabbInput& input, S16
 }
 
 // @f3 0x00994260
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned long hkMonitorStreamTls;
 extern unsigned long DAT_010f3170;
 extern const char DAT_00e7d4dc[];
@@ -2791,7 +2793,7 @@ __forceinline void hkDeallocateStack(T* p)
     hkThreadMemory::getInstance().deallocateStack(static_cast<void*>(p));
 }
 
-void __cdecl FUN_00901f10(void* arr, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize);
 
 template <typename T>
 class hkArray
@@ -2804,13 +2806,13 @@ public:
     __forceinline T& expandOne()
     {
         if (m_size == getCapacity())
-            FUN_00901f10(this, sizeof(T));
+            hkArrayUtil__reserveMore(this, sizeof(T));
         return m_data[m_size++];
     }
     __forceinline void pushBack(const T& t)
     {
         if (m_size == getCapacity())
-            FUN_00901f10(this, sizeof(T));
+            hkArrayUtil__reserveMore(this, sizeof(T));
         m_data[m_size] = t;
         m_size++;
     }
@@ -2879,7 +2881,7 @@ struct hkpBpEndPoint
 class hkpBpAxis
 {
 public:
-    void FUN_00991c00(hkpBpNode* nodes, int nodeIndex, unsigned int minPosition, unsigned int maxPosition,
+    void insert(hkpBpNode* nodes, int nodeIndex, unsigned int minPosition, unsigned int maxPosition,
         unsigned short& minInsertPositionOut, unsigned short& maxInsertPositionOut);
     hkArray<hkpBpEndPoint> m_endPoints;
 };
@@ -2899,14 +2901,14 @@ public:
     int unkd0;
     int unkd4;
     hkpBpMarker* m_markers;
-    void FUN_00990ab0(hkpBpNode* nodes, int nodeIndex, hkpBpNode& node);
-    void FUN_00991290(int numNodes, unsigned int minX, hkpBpNode& node, int nodeIndex, unsigned int* bitField);
+    void hkp3AxisSweep_updateNodesAfterInsert(hkpBpNode* nodes, int nodeIndex, hkpBpNode& node);
+    void hkp3AxisSweep_setBitsBasedOnXInterval(int numNodes, unsigned int minX, hkpBpNode& node, int nodeIndex, unsigned int* bitField);
     __forceinline hkpBpMarker& getMarkerFromNode(const hkpBpNode& node) const
     {
         return *(hkpBpMarker*)((char*)m_markers + (int(node.m_handle) & ~1));
     }
     void collect(hkpBroadPhaseHandle* object, int nodeIndex, const hkpBpNode& node, unsigned int* bits, hkArray<hkpBroadPhaseHandlePair>& newPairsOut);
-    void FUN_00994260(hkpBroadPhaseHandle* object, const hkAabbUint32& aabb, hkArray<hkpBroadPhaseHandlePair>& newPairsOut);
+    void hkp3AxisSweep_addObject(hkpBroadPhaseHandle* object, const hkAabbUint32& aabb, hkArray<hkpBroadPhaseHandlePair>& newPairsOut);
 };
 
 __forceinline void hkp3AxisSweep::collect(hkpBroadPhaseHandle* object, int nodeIndex, const hkpBpNode& node, unsigned int* bits, hkArray<hkpBroadPhaseHandlePair>& newPairsOut)
@@ -2951,7 +2953,7 @@ __forceinline void hkp3AxisSweep::collect(hkpBroadPhaseHandle* object, int nodeI
 }
 
 // pdb: hkp3AxisSweep::addObject | hkp3AxisSweep.obj | tesv_win, objrun_prop, low
-void hkp3AxisSweep::FUN_00994260(hkpBroadPhaseHandle* object, const hkAabbUint32& aabb, hkArray<hkpBroadPhaseHandlePair>& newPairsOut)
+void hkp3AxisSweep::hkp3AxisSweep_addObject(hkpBroadPhaseHandle* object, const hkAabbUint32& aabb, hkArray<hkpBroadPhaseHandlePair>& newPairsOut)
 {
     hkAabbUint32 a;
     a.m_min[0] = aabb.m_min[0] >> 15;
@@ -2970,16 +2972,16 @@ void hkp3AxisSweep::FUN_00994260(hkpBroadPhaseHandle* object, const hkAabbUint32
     int nodeIndex = m_nodes.getSize();
     hkpBpNode& node = m_nodes.expandOne();
     hkpBpNode* nodes = m_nodes.begin();
-    m_axis[0].FUN_00991c00(nodes, nodeIndex, a.m_min[0], a.m_max[0], node.min_x, node.max_x);
-    m_axis[1].FUN_00991c00(nodes, nodeIndex, a.m_min[1], a.m_max[1], node.min_y, node.max_y);
-    m_axis[2].FUN_00991c00(nodes, nodeIndex, a.m_min[2], a.m_max[2], node.min_z, node.max_z);
-    FUN_00990ab0(nodes, nodeIndex, node);
+    m_axis[0].insert(nodes, nodeIndex, a.m_min[0], a.m_max[0], node.min_x, node.max_x);
+    m_axis[1].insert(nodes, nodeIndex, a.m_min[1], a.m_max[1], node.min_y, node.max_y);
+    m_axis[2].insert(nodes, nodeIndex, a.m_min[2], a.m_max[2], node.min_z, node.max_z);
+    hkp3AxisSweep_updateNodesAfterInsert(nodes, nodeIndex, node);
     node.m_handle = object;
     object->m_id = nodeIndex;
 
     int numNodes = m_nodes.getSize();
     hkLocalBuffer<unsigned int> bitField((numNodes >> 5) + 8);
-    FUN_00991290(numNodes, a.m_min[0], node, nodeIndex, bitField.begin());
+    hkp3AxisSweep_setBitsBasedOnXInterval(numNodes, a.m_min[0], node, nodeIndex, bitField.begin());
 
     collect(object, nodeIndex, node, bitField.begin(), newPairsOut);
 }
@@ -4277,7 +4279,7 @@ struct hkpAgentNnMachineTimEntry: hkpAgentNnEntry
 hkTime m_timeOfSeparatingNormal;
 hkVector4 m_separatingNormal;
 };
-void __cdecl FUN_00999610(hkpAgentNnEntry*entry,const hkpProcessCollisionInput&input,hkpProcessCollisionOutput&output,hkpContactMgr*mgr);
+void __cdecl hkAgentNnMachine_ProcessAgent(hkpAgentNnEntry*entry,const hkpProcessCollisionInput&input,hkpProcessCollisionOutput&output,hkpContactMgr*mgr);
 class hkStepInfo
 {
 public:
@@ -4532,7 +4534,7 @@ break;
 }
 // pdb: hkAgentNnMachine_ProcessAgent | hkpAgentNnMachine.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: entry, input, output, mgr
-void __cdecl FUN_00999610(hkpAgentNnEntry*entry,const hkpProcessCollisionInput&input,hkpProcessCollisionOutput&output,hkpContactMgr*mgr)
+void __cdecl hkAgentNnMachine_ProcessAgent(hkpAgentNnEntry*entry,const hkpProcessCollisionInput&input,hkpProcessCollisionOutput&output,hkpContactMgr*mgr)
 {
 int numTim=0;
 hkAgentNnMachine_processAgentByCommand(entry,0,input,numTim,output,mgr);
@@ -4540,7 +4542,7 @@ hkAgentNnMachine_processAgentByCommand(entry,0,input,numTim,output,mgr);
 }  // namespace f3m_00999610
 
 // @f3 0x00981af0
-// Proposed name (inferred, medium confidence): hkpMultiThreadedSimulation::processAgentNnEntries
+// name: inferred, medium confidence: hkpMultiThreadedSimulation::processAgentNnEntries
 #include <new>
 namespace f3m_00981af0 {
 // A live byte workspace backs the actual agent, post-collide and thread objects, in their natural aligned order.
@@ -5932,7 +5934,7 @@ class hkpMultiThreadedSimulation : public hkpContinuousSimulation
 		hkpMultiThreadedSimulation( hkpWorld* world );
 		virtual ~hkpMultiThreadedSimulation();
 		void processNextJob( hkJobQueue::ThreadType threadType );
-		virtual void FUN_00981af0( const hkArray<hkpAgentNnEntry*>& entries, const hkpProcessCollisionInput& collisionInput, hkpSimulationIsland* island, hkBool forceManifoldQualityType );
+		virtual void hkpMultiThreadedSimulation_processAgentNnEntries( const hkArray<hkpAgentNnEntry*>& entries, const hkpProcessCollisionInput& collisionInput, hkpSimulationIsland* island, hkBool forceManifoldQualityType );
 		class MtEntityEntityBroadPhaseListener : public hkpBroadPhaseListener
 		{
 			public:
@@ -6103,7 +6105,7 @@ typedef char QueueEntrySize128[sizeof(hkJobQueue::JobQueueEntry) == 128 ? 1 : -1
 typedef char AgentAlignment16[__alignof(hkpAgentNnEntryJob) == 16 ? 1 : -1];
 typedef char PostAlignment16[__alignof(hkpPostCollideJob) == 16 ? 1 : -1];
 typedef char ThreadAlignment16[__alignof(hkpMtThreadStructure) == 16 ? 1 : -1];
-void hkpMultiThreadedSimulation::FUN_00981af0( const hkArray<hkpAgentNnEntry*>& entries, const hkpProcessCollisionInput& collisionInput, hkpSimulationIsland* island, hkBool forceManifoldQualityType )
+void hkpMultiThreadedSimulation::hkpMultiThreadedSimulation_processAgentNnEntries( const hkArray<hkpAgentNnEntry*>& entries, const hkpProcessCollisionInput& collisionInput, hkpSimulationIsland* island, hkBool forceManifoldQualityType )
 {
 	if ( m_world->m_processToisMultithreaded && m_jobQueue.m_data->m_dontReleaseSpus )
 	{
@@ -6142,7 +6144,7 @@ void hkpMultiThreadedSimulation::FUN_00981af0( const hkArray<hkpAgentNnEntry*>& 
 }   // namespace f3m_00981af0
 
 // @f3 0x00997130
-// Proposed name (inferred, medium confidence): hkp3AxisSweep::addObjectBatch
+// name: inferred, medium confidence: hkp3AxisSweep::addObjectBatch
 // 0x00997130: hkp3AxisSweep::addObjectBatch(hkArray<hkpBroadPhaseHandle*>& addObjectList, hkArray<hkAabb>&
 // addAabbList, hkArray<hkpBroadPhaseHandlePair>& newPairs) of Havok 5.5.0 (hkpInternal, hkp3AxisSweep.cpp, compiled
 // with /MT /Ox /Ob1 /Oi /Ot /GF /GS-). Adds a batch of objects to the 3-axis sweep: grows the node array and the
@@ -6792,7 +6794,7 @@ class hkpBroadPhase: public hkReferencedObject
 		virtual BroadPhaseType getType() const = 0;
 		virtual void addObject( hkpBroadPhaseHandle* object, const hkAabbUint32& aabb, hkArray<hkpBroadPhaseHandlePair>& pairsOut  ) = 0;
 		virtual void addObject( hkpBroadPhaseHandle* object, const hkAabb& aabb, hkArray<hkpBroadPhaseHandlePair>& pairsOut  ) = 0;
-		virtual void FUN_00997130( hkArray<hkpBroadPhaseHandle*>& addObjectList, hkArray< hkAabb >& addAabbList, hkArray<hkpBroadPhaseHandlePair>& newPairs ) = 0;
+		virtual void hkp3AxisSweep_addObjectBatch( hkArray<hkpBroadPhaseHandle*>& addObjectList, hkArray< hkAabb >& addAabbList, hkArray<hkpBroadPhaseHandlePair>& newPairs ) = 0;
 		virtual void removeObject( hkpBroadPhaseHandle* object, hkArray<hkpBroadPhaseHandlePair>& pairsOut ) = 0;
 		virtual void removeObjectBatch( hkArray<hkpBroadPhaseHandle*>& removeObjectList, hkArray<hkpBroadPhaseHandlePair>& delPairsOut ) = 0;
 		virtual int getNumObjects() = 0;
@@ -6963,7 +6965,7 @@ class hkp3AxisSweep : public hkpBroadPhase
 				BpInt m_value;
 				hkArray<BpInt> m_overlappingObjects;
 		};
-		virtual void FUN_00997130( hkArray<hkpBroadPhaseHandle*>& addObjectList, hkArray<hkAabb>& addAabbList, hkArray<hkpBroadPhaseHandlePair>& newPairs );
+		virtual void hkp3AxisSweep_addObjectBatch( hkArray<hkpBroadPhaseHandle*>& addObjectList, hkArray<hkAabb>& addAabbList, hkArray<hkpBroadPhaseHandlePair>& newPairs );
 		__forceinline void _convertAabbToInt( const hkAabb& aabb, hkAabbUint32& aabbOut ) const;
 		static __forceinline void __cdecl _convertAabbToInt( const hkAabb& aabb, const hkVector4& offsetLow, const hkVector4& offsetHigh, const hkVector4& scale, hkAabbUint32& aabbOut );
 	protected:
@@ -7004,7 +7006,7 @@ __forceinline void hkp3AxisSweep::_convertAabbToInt( const hkAabb& aabb, hkAabbU
 {
 	_convertAabbToInt( aabb, m_offsetLow, m_offsetHigh, m_scale, aabbOut );
 }
-void hkp3AxisSweep::FUN_00997130(hkArray<hkpBroadPhaseHandle*>& addObjectList, hkArray<hkAabb>& addAabbList,
+void hkp3AxisSweep::hkp3AxisSweep_addObjectBatch(hkArray<hkpBroadPhaseHandle*>& addObjectList, hkArray<hkAabb>& addAabbList,
     hkArray<hkpBroadPhaseHandlePair>& newPairs)
 {
     if (addAabbList.getSize() < 1)
@@ -7090,7 +7092,7 @@ void hkp3AxisSweep::FUN_00997130(hkArray<hkpBroadPhaseHandle*>& addObjectList, h
 }  // namespace f3m_00997130
 
 // @f3 0x009925d0
-// Proposed name (inferred, medium confidence): hkp3AxisSweep::querySingleAabbWithCollector
+// name: inferred, medium confidence: hkp3AxisSweep::querySingleAabbWithCollector
 // 0x009925d0: hkp3AxisSweep::querySingleAabbWithCollector(const hkAabb& aabbIn, hkpBroadPhaseCastCollector*
 // collector) const of Havok 5.5.0 (hkpInternal, hkp3AxisSweep.cpp, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Reports every object whose box overlaps the query box to the collector: a bit field over the nodes on the
@@ -7112,7 +7114,7 @@ void hkp3AxisSweep::FUN_00997130(hkArray<hkpBroadPhaseHandle*>& addObjectList, h
 //     the game's data at 0x01060db0), lane by lane, where the SDK's header has a const float array that the
 //     compiler folds into a constant.
 // hkp3AxisSweep::hkpBpAxis::find, the game's function at 0x00990ea0 (82 bytes), is defined here with its body
-// under the name FUN_00990ea0, as it stands before this function in the SDK's file: with the body in sight the
+// under the name find, as it stands before this function in the SDK's file: with the body in sight the
 // compiler orders the loads before the first search as the original does. It is marked inline only so that it
 // is a section of its own in the object (the SDK's flags have no /Gy) and the checker can bind the four calls;
 // the compiler still calls it, and neither function's bytes change. Besides it only querySingleAabbWithCollector
@@ -7765,7 +7767,7 @@ class hkp3AxisSweep : public hkpBroadPhase
 		class hkpBpAxis
 		{
 			public:
-				const hkpBpEndPoint* FUN_00990ea0( const hkpBpEndPoint* start, const hkpBpEndPoint* end, BpInt value ) const;
+				const hkpBpEndPoint* find( const hkpBpEndPoint* start, const hkpBpEndPoint* end, BpInt value ) const;
 				hkArray<hkpBpEndPoint> m_endPoints;
 		};
 		class hkpBpMarker
@@ -7781,7 +7783,7 @@ class hkp3AxisSweep : public hkpBroadPhase
 			HK_BP_REPORT_NODES,
 			HK_BP_REPORT_COLLECTOR
 		};
-		virtual void FUN_009925d0( const hkAabb& aabbIn, hkpBroadPhaseCastCollector* collector ) const;
+		virtual void querySingleAabbWithCollector( const hkAabb& aabbIn, hkpBroadPhaseCastCollector* collector ) const;
 		__forceinline void _convertAabbToInt( const hkAabb& aabb, hkAabbUint32& aabbOut ) const;
 		static __forceinline void __cdecl _convertAabbToInt( const hkAabb& aabb, const hkVector4& offsetLow, const hkVector4& offsetHigh, const hkVector4& scale, hkAabbUint32& aabbOut );
 	protected:
@@ -7804,7 +7806,7 @@ class hkp3AxisSweep : public hkpBroadPhase
 		hkpBpMarker* m_markers;
 		hkReal m_intToFloatFloorCorrection;
 };
-inline const hkp3AxisSweep::hkpBpEndPoint* hkp3AxisSweep::hkpBpAxis::FUN_00990ea0( const hkpBpEndPoint* start, const hkpBpEndPoint* end, BpInt value ) const
+inline const hkp3AxisSweep::hkpBpEndPoint* hkp3AxisSweep::hkpBpAxis::find( const hkpBpEndPoint* start, const hkpBpEndPoint* end, BpInt value ) const
 {
 	while ( end - start > 16 )
 	{
@@ -7990,20 +7992,20 @@ __forceinline void hkp3AxisSweep::_querySingleAabb( const hkAabb& aabbIn, hkpBpQ
 		const hkpBpAxis& axis = m_axis[1];
 		const hkpBpEndPoint* start = &axis.m_endPoints[0];
 		const hkpBpEndPoint* end = axis.m_endPoints.end() - 2;
-		refNode.min_y = BpInt( axis.FUN_00990ea0( start + 1, end, BpInt( aabb.m_min[1] ) ) - start );
-		refNode.max_y = BpInt( axis.FUN_00990ea0( start + 1, end, BpInt( aabb.m_max[1] ) ) - ( start + 1 ) );
+		refNode.min_y = BpInt( axis.find( start + 1, end, BpInt( aabb.m_min[1] ) ) - start );
+		refNode.max_y = BpInt( axis.find( start + 1, end, BpInt( aabb.m_max[1] ) ) - ( start + 1 ) );
 	}
 	{
 		const hkpBpAxis& axis = m_axis[2];
 		const hkpBpEndPoint* start = &axis.m_endPoints[0];
 		const hkpBpEndPoint* end = axis.m_endPoints.end() - 2;
-		refNode.min_z = BpInt( axis.FUN_00990ea0( start + 1, end, BpInt( aabb.m_min[2] ) ) - start );
-		refNode.max_z = BpInt( axis.FUN_00990ea0( start + 1, end, BpInt( aabb.m_max[2] ) ) - ( start + 1 ) );
+		refNode.min_z = BpInt( axis.find( start + 1, end, BpInt( aabb.m_min[2] ) ) - start );
+		refNode.max_z = BpInt( axis.find( start + 1, end, BpInt( aabb.m_max[2] ) ) - ( start + 1 ) );
 	}
 	querySingleAabbSub( 0, bitField, refNode, type, pairs_out, nodesOut, collector );
 	hkDeallocateStack( bitField );
 }
-void hkp3AxisSweep::FUN_009925d0( const hkAabb& aabbIn, hkpBroadPhaseCastCollector* collector ) const
+void hkp3AxisSweep::querySingleAabbWithCollector( const hkAabb& aabbIn, hkpBroadPhaseCastCollector* collector ) const
 {
 	_querySingleAabb( aabbIn, HK_BP_REPORT_COLLECTOR, 0, 0, collector );
 }
@@ -9272,7 +9274,7 @@ namespace hkWorldOperation {
 }
 class hkpWorldOperationQueue {
 public:
-	void FUN_00983680();
+	void hkpWorldOperationQueue_executeAllPending();
 public:
 	hkArray<hkWorldOperation::BiggestOperation> m_pending;
 	hkpWorld* m_world;
@@ -9502,7 +9504,7 @@ static inline void removeReferenceFrom( hkReferencedObject* obj ) {
 }
 hkBool islandLess( const hkWorldOperation::BiggestOperation& a, const hkWorldOperation::BiggestOperation& b );
 // pdb: hkpWorldOperationQueue::executeAllPending | hkpWorldOperationQueue.obj | tesv_win, call_seq, medium
-void hkpWorldOperationQueue::FUN_00983680() {
+void hkpWorldOperationQueue::hkpWorldOperationQueue_executeAllPending() {
 	hkArray<hkWorldOperation::BiggestOperation> stolenPending;
 	stolenPending.swap( m_pending );
 	m_world->m_pendingOperationQueueCount++;
@@ -9786,7 +9788,7 @@ void hkpWorldOperationQueue::FUN_00983680() {
 			break;
 		}
 		if ( m_pending.getSize() ) {
-			FUN_00983680();
+			hkpWorldOperationQueue_executeAllPending();
 		}
 	}
 	stolenPending.swap( m_pending );

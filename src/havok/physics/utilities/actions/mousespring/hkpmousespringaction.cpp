@@ -414,8 +414,9 @@ struct FUN_00cbb4e0
 extern float DAT_01016248, DAT_01017870, DAT_0101ffc0;
 // Initializes the hkpMouseSpringAction fields with default spring constants, zeroed vectors, and the action name.
 // @f3 0x008feb20
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_008feb20 {
-// Makes a copy of this object (FUN_008fa0e0) and, when that worked, gives the copy a freshly made
+// Makes a copy of this object (bhkWorldObject_CreateDisplayGeometry) and, when that worked, gives the copy a freshly made
 // attachment placed at this object's position, converted from physics units to world units.
 struct __declspec(align(16)) F8feb20_Vector4
 {
@@ -517,17 +518,17 @@ struct F8feb20_Object
     virtual void UnusedE0();
     virtual void GetPosition(F8feb20_Vector4* out);
 
-    F8feb20_Object* FUN_008fa0e0(int arg);
-    F8feb20_Object* FUN_008feb20(int arg);
+    F8feb20_Object* bhkWorldObject_CreateDisplayGeometry(int arg);
+    F8feb20_Object* bhkRigidBody_CreateDisplayGeometry(int arg);
 };
 
 static const float kPhysicsToWorld = 6.99904f;
 
 // pdb: bhkRigidBody::CreateDisplayGeometry | bhkRigidBody.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apNode
-F8feb20_Object* F8feb20_Object::FUN_008feb20(int arg)
+F8feb20_Object* F8feb20_Object::bhkRigidBody_CreateDisplayGeometry(int arg)
 {
-    F8feb20_Object* copy = FUN_008fa0e0(arg);
+    F8feb20_Object* copy = bhkWorldObject_CreateDisplayGeometry(arg);
     if (copy)
     {
         F8feb20_Vector4 position;

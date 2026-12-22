@@ -6,13 +6,14 @@ struct StateObject
     unsigned int unk00;
     unsigned int unk04;
     unsigned int state;
-    int FUN_00db7810(unsigned char* bytes, int length);
+    int hkCrc32StreamWriter_write(unsigned char* bytes, int length);
 };
 // Updates state by folding each byte of bytes into it through Crc32ShiftRight8, then stores the result in state and returns length.
 // @fnv 0x00db7810
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkCrc32StreamWriter::write | hkCrc32StreamWriter.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: hkCrcStreamWriter<unsigned int,3988292384>::write)
 // pdb params: ptr, nbytes
-int StateObject::FUN_00db7810(unsigned char* bytes, int length)
+int StateObject::hkCrc32StreamWriter_write(unsigned char* bytes, int length)
 {
     unsigned int current = state;
     for (int i = 0; i < length; ++i)

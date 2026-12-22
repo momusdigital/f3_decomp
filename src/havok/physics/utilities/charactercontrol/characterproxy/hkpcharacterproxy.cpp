@@ -168,8 +168,8 @@ struct FNVOwner {
 #include <windows.h>
 extern DWORD DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD);
-void* __stdcall FUN_008f6800(int, int);
-void __cdecl FUN_0098a9f0(FNVArray*, unsigned int);
+void* __stdcall hkThreadMemory_onRowEmpty(int, int);
+void __cdecl hkSmallArrayUtil__reserveMore_2(FNVArray*, unsigned int);
 // pdb: hkpEntity::addEntityListener | hkpEntity.obj | fnv360_0822_retail, call_seq + bridge(call_gap_sim|call_seq) + skyrim(objrun), high
 void FNVOwner::hkpEntity_addEntityListener(int value) {
     FNVBuffers*& buffers = *reinterpret_cast<FNVBuffers**>(reinterpret_cast<char*>(this) + 0xcc);
@@ -180,7 +180,7 @@ void FNVOwner::hkpEntity_addEntityListener(int value) {
             --*reinterpret_cast<int*>(pool + 0x4c);
             *reinterpret_cast<void**>(pool + 0x48) = *static_cast<void**>(block);
         } else {
-            block = FUN_008f6800(2, 4);
+            block = hkThreadMemory_onRowEmpty(2, 4);
         }
         if (block) {
             FNVBuffers* created = static_cast<FNVBuffers*>(block);
@@ -206,7 +206,7 @@ void FNVOwner::hkpEntity_addEntityListener(int value) {
         }
     }
     if (array.size == (array.flags & 0x3fff)) {
-        FUN_0098a9f0(&array, sizeof(int));
+        hkSmallArrayUtil__reserveMore_2(&array, sizeof(int));
     }
     array.values[array.size] = value;
     ++array.size;
@@ -237,7 +237,7 @@ struct FUN_00cac120_cls {
 
     void FUN_00cadb00();
 
-    FUN_00cac120_cls* FUN_00cac120(unsigned char acFlags);
+    FUN_00cac120_cls* InitSetting_fDamageStrengthMult(unsigned char acFlags);
     static void operator delete(void* apMemory) throw();
 };
 
@@ -279,11 +279,11 @@ struct CpuObject {
     unsigned int unk28;
     unsigned int unk2c;
     CpuScalar* value;
-    unsigned int FUN_00cac910();
+    unsigned int hkpCharacterProxy_getPosition();
 };
 // @fnv 0x00cac910
 // pdb: hkpCharacterProxy::getPosition | hkpCharacterProxy.obj | tesv_win, call_seq, medium
-unsigned int CpuObject::FUN_00cac910()
+unsigned int CpuObject::hkpCharacterProxy_getPosition()
 {
     return value->value + 48u;
 }
@@ -303,10 +303,11 @@ struct FUN_00cacf10_cls {
     int m_78;
 
     float FUN_00cafd90(void* a, void* b);
-    int FUN_00cacf10(void* arg);
+    int hkpCharacterProxy_findSurface(void* arg);
 };
 
 // @f3 0x0091e630
+// name: medium confidence, the symbol link and a separate reading agree
 struct ArgminLocal {
     volatile float best;
     volatile int idx;
@@ -318,7 +319,7 @@ struct Stub_00921660 {
 
 // pdb: hkpCharacterProxy::findSurface | hkpCharacterProxy.obj | fnv360_0822_debug, callee_sim, low, conflict (skyrim: hkpCharacterProxy::fireContactAdded)
 // pdb params: info
-int FUN_00cacf10_cls::FUN_00cacf10(void* arg) {
+int FUN_00cacf10_cls::hkpCharacterProxy_findSurface(void* arg) {
     ArgminLocal s;
     s.best = DAT_0101e2bc;
     s.idx = -1;
@@ -375,7 +376,7 @@ struct BhkElem {
 };
 
 struct BhkTarget {
-    void FUN_00c9c670(void* v);
+    void hkpEntity_removeEntityListener(void* v);
 };
 
 struct BhkProxy {
@@ -457,7 +458,7 @@ struct BhkElem40 {
 };
 
 struct E1StubRemoveTarget {
-    void FUN_0090b960(void* p);
+    void hkpEntity_removeEntityListener(void* p);
 };
 
 struct BhkProxyLayout {
@@ -482,7 +483,7 @@ void BhkProxy::RemoveTarget(BhkTarget* pTarget)
         pProxy = (void*)this;
     else
         pProxy = (void*)0;
-    reinterpret_cast<E1StubRemoveTarget*>(pTarget)->FUN_0090b960(pProxy);
+    reinterpret_cast<E1StubRemoveTarget*>(pTarget)->hkpEntity_removeEntityListener(pProxy);
 
     for (int i = self->m_uiItemCount - 1; i >= 0; --i) {
         BhkShape* p = self->m_elements[i].p28;
@@ -842,7 +843,7 @@ struct ContactSolver {
 }  // namespace fnv_00cacf80
 
 struct HkEntity289 {
-    void FUN_00c9c670(void* listener) throw();
+    void hkpEntity_removeEntityListener(void* listener) throw();
 };
 struct HkPhantom289 {
     void RemoveListener(void* listener) throw();
@@ -852,7 +853,7 @@ struct HkWorldLock289 {
     int unk04;
 };
 struct HkWorld289 {
-    void FUN_00cd2a50(HkWorldLock289* apOut, unsigned int auiFlags) throw();
+    void hkpWorldObject_removeProperty(HkWorldLock289* apOut, unsigned int auiFlags) throw();
     void FUN_00c905b0() throw();
 };
 
@@ -920,13 +921,13 @@ struct FUN_00cadb00 : HkReferencedObject289, HkEntityListener289, HkPhantomListe
     virtual ~FUN_00cadb00();
 };
 
-// Removes this listener from every entity and phantom, clears both arrays, then calls FUN_00cd2a50 and FUN_00c905b0 on m_pOwningWorld.
+// Removes this listener from every entity and phantom, clears both arrays, then calls hkpWorldObject_removeProperty and FUN_00c905b0 on m_pOwningWorld.
 // @f3 0x0091f0b0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 
 struct HkThreadMem289 {
-    void FUN_008f6d90(void* p, unsigned int n, int tag) throw();
+    void hkThreadMemory_deallocateChunk(void* p, unsigned int n, int tag) throw();
 };
 
 // The element arrays of FUN_00cadb00 are Havok arrays: releasing one asks the
@@ -938,7 +939,7 @@ template <> HkArray289<BhkElem>::~HkArray289() throw()
     if ((m_iCapacityState & 0x80000000) == 0) {
         unsigned int n = m_iCapacityState & 0x3fffffff;
         HkThreadMem289* h = static_cast<HkThreadMem289*>(TlsGetValue(DAT_010f3170));
-        h->FUN_008f6d90(m_data, n * 64, 0x17);   // 64-byte element stride
+        h->hkThreadMemory_deallocateChunk(m_data, n * 64, 0x17);   // 64-byte element stride
     }
 }
 
@@ -947,7 +948,7 @@ template <> HkArray289<int>::~HkArray289() throw()
     if ((m_iCapacityState & 0x80000000) == 0) {
         unsigned int n = m_iCapacityState & 0x3fffffff;
         HkThreadMem289* h = static_cast<HkThreadMem289*>(TlsGetValue(DAT_010f3170));
-        h->FUN_008f6d90(m_data, n * sizeof(int), 0x17);
+        h->hkThreadMemory_deallocateChunk(m_data, n * sizeof(int), 0x17);
     }
 }
 
@@ -956,7 +957,7 @@ template <> HkArray289<HkEntity289*>::~HkArray289() throw()
     if ((m_iCapacityState & 0x80000000) == 0) {
         unsigned int n = m_iCapacityState & 0x3fffffff;
         HkThreadMem289* h = static_cast<HkThreadMem289*>(TlsGetValue(DAT_010f3170));
-        h->FUN_008f6d90(m_data, n * sizeof(HkEntity289*), 0x17);
+        h->hkThreadMemory_deallocateChunk(m_data, n * sizeof(HkEntity289*), 0x17);
     }
 }
 
@@ -965,7 +966,7 @@ template <> HkArray289<HkPhantom289*>::~HkArray289() throw()
     if ((m_iCapacityState & 0x80000000) == 0) {
         unsigned int n = m_iCapacityState & 0x3fffffff;
         HkThreadMem289* h = static_cast<HkThreadMem289*>(TlsGetValue(DAT_010f3170));
-        h->FUN_008f6d90(m_data, n * sizeof(HkPhantom289*), 0x17);
+        h->hkThreadMemory_deallocateChunk(m_data, n * sizeof(HkPhantom289*), 0x17);
     }
 }
 
@@ -973,7 +974,7 @@ template <> HkArray289<HkPhantom289*>::~HkArray289() throw()
 FUN_00cadb00::~FUN_00cadb00()
 {
     for (int i = 0; i < m_kActorEntries.m_iElementCount; i++) {
-        m_kActorEntries.m_data[i]->FUN_00c9c670(static_cast<HkEntityListener289*>(this));
+        m_kActorEntries.m_data[i]->hkpEntity_removeEntityListener(static_cast<HkEntityListener289*>(this));
     }
     m_kActorEntries.clear();
 
@@ -983,7 +984,7 @@ FUN_00cadb00::~FUN_00cadb00()
     m_kPhantoms.clear();
 
     HkWorldLock289 lock;
-    m_pOwningWorld->FUN_00cd2a50(&lock, 0x1300);
+    m_pOwningWorld->hkpWorldObject_removeProperty(&lock, 0x1300);
     m_pOwningWorld->FUN_00c905b0();
 }
 
@@ -1535,7 +1536,7 @@ struct S_00cad500_Ref {
 };
 
 struct S_00cad500_E1 {
-    void FUN_00c9c670(void* p);
+    void hkpEntity_removeEntityListener(void* p);
 };
 struct S_00cad500_E2 {
     void RemoveListener(void* p);
@@ -1607,7 +1608,7 @@ struct S_00cad500_This {
     int m_ac;
     char m_b0;
     int unkB1;
-    void FUN_00cad500(S_00cad500_Src* a);
+    void hkpCharacterProxy_updateFromCinfo(S_00cad500_Src* a);
     void FUN_00cac920(S_00cad500_Src* a);
 };
 
@@ -1626,18 +1627,18 @@ __forceinline void S_00cad500_Normalize3(S_00cad500_V4& v, float zero, float thr
     reinterpret_cast<__m128&>(v) = _mm_mul_ps(inv, q);
 }
 
-// Copies fields from a, normalizes m_40, zeroes m_20, runs FUN_00c9c670/RemoveListener over the m_8c and m_98 entries, then registers 0x1300 on m_30 unless present.
+// Copies fields from a, normalizes m_40, zeroes m_20, runs hkpEntity_removeEntityListener/RemoveListener over the m_8c and m_98 entries, then registers 0x1300 on m_30 unless present.
 // @f3 0x0091df10
-// Proposed name (inferred, medium confidence): hkpCharacterProxy::updateFromCinfo
+// name: inferred, medium confidence: hkpCharacterProxy::updateFromCinfo
 struct S_00cad500_RefStub
 {
-    void FUN_009316e0();
+    void hkSweptTransformUtil_setTimeInformation();
     void FUN_009316f0();
     void hkpWorldObject_addProperty(int id, S_00cad500_Pair p);
 };
 struct S_00cad500_E1Stub
 {
-    void FUN_0090b960(void* p);
+    void hkpEntity_removeEntityListener(void* p);
 };
 struct S_00cad500_E2Stub
 {
@@ -1648,9 +1649,9 @@ struct S_00cad500_ThisStub
     void hkpCharacterProxy_setPosition(S_00cad500_Src* a);
 };
 
-void S_00cad500_This::FUN_00cad500(S_00cad500_Src* apSrc)
+void S_00cad500_This::hkpCharacterProxy_updateFromCinfo(S_00cad500_Src* apSrc)
 {
-    reinterpret_cast<S_00cad500_RefStub*>(apSrc->m_48)->FUN_009316e0();
+    reinterpret_cast<S_00cad500_RefStub*>(apSrc->m_48)->hkSweptTransformUtil_setTimeInformation();
     if (m_30) {
         reinterpret_cast<S_00cad500_RefStub*>(m_30)->FUN_009316f0();
     }
@@ -1702,7 +1703,7 @@ void S_00cad500_This::FUN_00cad500(S_00cad500_Src* apSrc)
     m_20.x = 0.0f;
     _ReadWriteBarrier();
     for (; i < m_90; i++) {
-        reinterpret_cast<S_00cad500_E1Stub*>(m_8c[i])->FUN_0090b960(&unk08);
+        reinterpret_cast<S_00cad500_E1Stub*>(m_8c[i])->hkpEntity_removeEntityListener(&unk08);
     }
     m_90 = 0;
     for (int j = 0; j < m_9c; j++) {
@@ -1787,11 +1788,11 @@ struct hkpCharacterProxy {
     bool m_bRefreshManifoldInCheckSupport;
 
     const hkVector4& getPosition() const;
-    void FUN_00cac9a0(hkpCharacterProxyCinfo& info) const;
+    void getCinfo(hkpCharacterProxyCinfo& info) const;
 };
 
 // @f3 0x0091ddf0
-// Proposed name (inferred, medium confidence): hkpCharacterProxy::getCinfo
+// name: inferred, medium confidence: hkpCharacterProxy::getCinfo
 static void CopyVec(hkVector4& dst, const hkVector4& src)
 {
     float* d = reinterpret_cast<float*>(&dst);
@@ -1802,7 +1803,7 @@ static void CopyVec(hkVector4& dst, const hkVector4& src)
     d[3] = s[3];
 }
 
-void hkpCharacterProxy::FUN_00cac9a0(hkpCharacterProxyCinfo& info) const
+void hkpCharacterProxy::getCinfo(hkpCharacterProxyCinfo& info) const
 {
     CopyVec(info.m_vContactPosition, getPosition());
     CopyVec(info.m_fVelocity, m_fVelocity);
@@ -2013,7 +2014,7 @@ template <typename T> __forceinline void S00cae900_destruct(T* t, int n, S00cae9
 
 struct S00cae900_ArrRaw;
 extern "C" void __cdecl ResizeAudioStream(S00cae900_Alloc& alloc, S00cae900_ArrRaw* arr, int elemSize);
-extern "C" void __cdecl FUN_00c908c0(S00cae900_Alloc& alloc, S00cae900_ArrRaw* arr, int newCap, int elemSize);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(S00cae900_Alloc& alloc, S00cae900_ArrRaw* arr, int newCap, int elemSize);
 
 template <typename T>
 class S00cae900_ArrayBase {
@@ -2048,7 +2049,7 @@ public:
         if (capacity < n) {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(alloc, reinterpret_cast<S00cae900_ArrRaw*>(this), newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(alloc, reinterpret_cast<S00cae900_ArrRaw*>(this), newSize, sizeof(T));
         }
     }
     __forceinline void _setSize(S00cae900_Alloc& alloc, int n) {
@@ -2148,7 +2149,7 @@ struct S00cae900_SurfaceInfo {
     float m_fSurfaceDistance;
 };
 
-extern "C" void __cdecl FUN_00d24360(const S00cae900_SolverInput& input, S00cae900_SolverOutput& output);
+extern "C" void __cdecl hkSimplexSolverSolve(const S00cae900_SolverInput& input, S00cae900_SolverOutput& output);
 
 class S00cae900_PadPtr {
 public:
@@ -2314,7 +2315,7 @@ __forceinline void S00caefd0_destruct(void*, int, S00caefd0_PodTag) {}
 
 struct S00caefd0_ArrRaw;
 void __cdecl ResizeAudioStream(S00caefd0_Alloc& alloc, S00caefd0_ArrRaw* arr, int elemSize);
-void __cdecl FUN_00c908c0(S00caefd0_Alloc& alloc, S00caefd0_ArrRaw* arr, int newCap, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S00caefd0_Alloc& alloc, S00caefd0_ArrRaw* arr, int newCap, int elemSize);
 
 template <typename T>
 class S00caefd0_ArrayBase {
@@ -2349,7 +2350,7 @@ public:
         if (capacity < n) {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(alloc, reinterpret_cast<S00caefd0_ArrRaw*>(this), newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(alloc, reinterpret_cast<S00caefd0_ArrRaw*>(this), newSize, sizeof(T));
         }
     }
     __forceinline void _setSize(S00caefd0_Alloc& alloc, int n) {
@@ -2441,7 +2442,7 @@ struct S00caefd0_SolverOutput {
     S00caefd0_Interaction* m_pPlaneStatuses;
 };
 
-void __cdecl FUN_00d24360(const S00caefd0_SolverInput& input, S00caefd0_SolverOutput& output);
+void __cdecl hkSimplexSolverSolve(const S00caefd0_SolverInput& input, S00caefd0_SolverOutput& output);
 
 class S00caefd0_PadPtr {
 public:

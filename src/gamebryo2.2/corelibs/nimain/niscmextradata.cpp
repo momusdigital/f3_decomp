@@ -5,7 +5,7 @@ extern int DAT_0110129c;
 void __cdecl NiFreeAlias(void*);
 struct FUN_00a7b300_shell
 {
-    void FUN_00a7b300();
+    void NiExtraData_Destructor();
 };
 void __cdecl operator delete(void*, unsigned int);
 struct NiSCMExtraData
@@ -24,7 +24,7 @@ void* NiSCMExtraData::Destroy(unsigned int auiFlags)
     *(int*)this = (int)&DAT_0110129c;
     NiFreeAlias(tmp);
     NiFreeAlias(m_2c);
-    ((FUN_00a7b300_shell*)this)->FUN_00a7b300();
+    ((FUN_00a7b300_shell*)this)->NiExtraData_Destructor();
     if (auiFlags & 1)
         ::operator delete(this, 0x30);
     return this;

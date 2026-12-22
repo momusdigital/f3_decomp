@@ -28,7 +28,7 @@ struct Vec3_00a75c20
 // Calls FUN_00a71f60, sets the vtable to &DAT_0109d7b4, stores Vec3(1,0,0) at pThis+0xf0 and byte 3 at pThis+0x9d, then returns pThis.
 // @fnv 0x00a75c20
 // pdb: NiDirectionalLight::NiDirectionalLight | NiDirectionalLight.obj | fnv360_0822_retail, call_seq, high
-void* __fastcall FUN_00a75c20(char* pObject)
+void* __fastcall NiDirectionalLight_Constructor(char* pObject)
 {
     FUN_00a71f60(pObject);
     *(int**)pObject = &DAT_0109d7b4;
@@ -59,7 +59,7 @@ void* FUN_00a75c70_shell::NiCullingProcess_GetRTTI()
 
 struct NiDirectionalLightShell : NiDirectionalLight
 {
-    NiDirectionalLight* __thiscall FUN_00a75c80(int n);
+    NiDirectionalLight* __thiscall BSOcclusionPlane_ScalarDeletingDestructor(int n);
 };
 
 extern "C" void __cdecl FUN_00a72010(void);
@@ -68,7 +68,7 @@ extern "C" void __cdecl __Dummy_00b6fef0(void* p, int n);
 // Calls FUN_00a72010, then if bit 0 of n is set calls __Dummy_00b6fef0 on this with 0xfc, and returns this.
 // @fnv 0x00a75c80
 // pdb: BSOcclusionPlane::`scalar deleting destructor' | BGSPrimitive.obj | fnv360_0822_retail, vtable, medium
-NiDirectionalLight* __thiscall NiDirectionalLightShell::FUN_00a75c80(int aiFlags)
+NiDirectionalLight* __thiscall NiDirectionalLightShell::BSOcclusionPlane_ScalarDeletingDestructor(int aiFlags)
 {
     FUN_00a72010();
     if (aiFlags & 1)
@@ -134,18 +134,19 @@ struct GlobalObjectO2_00a7b610
     const char* p;
 };
 extern GlobalObjectO2_00a7b610 g_011f4a68;
-char* _FUN_00a7d330(const char*);
+char* NiGetViewerString_4(const char*);
 struct LightDerived : BaseLight
 {
-    void FUN_00a75d70(NiTPrimitiveArray<char*, NiTMallocInterface<char*> >*);
+    void NiColorExtraDataController_GetViewerStrings(NiTPrimitiveArray<char*, NiTMallocInterface<char*> >*);
 };
 // @fnv 0x00a75d70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiColorExtraDataController::GetViewerStrings | NiColorExtraDataController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkStrings
-void LightDerived::FUN_00a75d70(NiTPrimitiveArray<char*, NiTMallocInterface<char*> >* apArray)
+void LightDerived::NiColorExtraDataController_GetViewerStrings(NiTPrimitiveArray<char*, NiTMallocInterface<char*> >* apArray)
 {
     AppendEffectProperties(apArray);
-    char* s = _FUN_00a7d330(g_011f4a68.p);
+    char* s = NiGetViewerString_4(g_011f4a68.p);
     unsigned int sz = apArray->m_usSize;
     if (sz >= apArray->m_usMax)
         apArray->SetSize(sz + apArray->m_usGrow);
@@ -153,7 +154,7 @@ void LightDerived::FUN_00a75d70(NiTPrimitiveArray<char*, NiTMallocInterface<char
 }
 }  // namespace fnv_00a75d70
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int size);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 inline void* operator new(unsigned int, void* memory) throw()
 {
     return memory;
@@ -162,29 +163,30 @@ inline void* operator new(unsigned int, void* memory) throw()
 // pdb: NiDirectionalLight::CreateObject | NiDirectionalLight.obj | fnv360_0822_retail, caller_sim, low
 NiDirectionalLight* __cdecl CreateNiDirectionalLight()
 {
-    return new (FUN_00aa13e0(sizeof(NiDirectionalLight))) NiDirectionalLight;
+    return new (NiMemObject_OperatorNew(sizeof(NiDirectionalLight))) NiDirectionalLight;
 }
 
 class NiObject;
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int size);
-void* __fastcall FUN_00a75c20(char* pObject);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int size);
+void* __fastcall NiDirectionalLight_Constructor(char* pObject);
 
 struct FUN_00a75cf0_impl : public NiDirectionalLight
 {
-    NiObject* FUN_00a75cf0(CloningProcess* kCloning);
+    NiObject* NiDirectionalLight_CreateClone(CloningProcess* kCloning);
 };
 
-// Allocates a NiDirectionalLight, initializes it via FUN_00a75c20, copies member data and m_kWorldDir from the source, and returns the new object.
+// Allocates a NiDirectionalLight, initializes it via NiDirectionalLight_Constructor, copies member data and m_kWorldDir from the source, and returns the new object.
 // @fnv 0x00a75cf0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiDirectionalLight::CreateClone | NiDirectionalLight.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kCloning
-NiObject* FUN_00a75cf0_impl::FUN_00a75cf0(CloningProcess* kCloning)
+NiObject* FUN_00a75cf0_impl::NiDirectionalLight_CreateClone(CloningProcess* kCloning)
 {
-    NiDirectionalLight* pkObject = (NiDirectionalLight*)FUN_00aa13e0(sizeof(NiDirectionalLight));
+    NiDirectionalLight* pkObject = (NiDirectionalLight*)NiMemObject_OperatorNew(sizeof(NiDirectionalLight));
 
     if (pkObject)
-        pkObject = (NiDirectionalLight*)FUN_00a75c20((char*)pkObject);
+        pkObject = (NiDirectionalLight*)NiDirectionalLight_Constructor((char*)pkObject);
     else
         pkObject = 0;
 

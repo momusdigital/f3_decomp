@@ -59,7 +59,7 @@ void hkMalleableConstraintData::SetContactNormal(int index)
 
 // @fnv 0x00cdf6b0
 // pdb: PatrolActorPackageData::GetPackageType | PatrolPackage.obj | fnv360_0822_retail, vtable, high
-int FUN_00cdf6b0()
+int PatrolActorPackageData_GetPackageType()
 {
     return 13;
 }
@@ -141,16 +141,16 @@ namespace f3m_00652db0 {
 
 struct InventoryActionHandler
 {
-    int FUN_00697500(int selected, int item);
+    int FOPipboyManager_SetTabKnobPosition(int selected, int item);
 };
 
 // pdb: InventoryMenu::SetKnobPosition | InventoryMenu.obj | fnv360_0822_debug, objrun, medium
 // pdb params: abPlaySounds
-int __cdecl FUN_00652db0(int item)
+int __cdecl InventoryMenu_SetKnobPosition(int item)
 {
     if (DAT_01076860 != 0)
     {
-        return (*(InventoryActionHandler**)(DAT_01075b24 + 0x174))->FUN_00697500(*(int*)(DAT_01076860 + 0x60), item);
+        return (*(InventoryActionHandler**)(DAT_01075b24 + 0x174))->FOPipboyManager_SetTabKnobPosition(*(int*)(DAT_01076860 + 0x60), item);
     }
 }
 }   // namespace f3m_00652db0
@@ -159,12 +159,13 @@ int __cdecl FUN_00652db0(int item)
 class MalleableGetterStandIn : public hkpMalleableConstraintData
 {
   public:
-    hkpConstraintData* FUN_00cdf6c0();
+    hkpConstraintData* hkpMalleableConstraintData_getWrappedConstraintData();
 };
 
 // @fnv 0x00cdf6c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpMalleableConstraintData::getWrappedConstraintData | hkpMalleableConstraintData.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: hkpRagdollConstraintData::getType)
-hkpConstraintData* MalleableGetterStandIn::FUN_00cdf6c0()
+hkpConstraintData* MalleableGetterStandIn::hkpMalleableConstraintData_getWrappedConstraintData()
 {
     return m_pConstraintData;
 }
@@ -254,8 +255,8 @@ struct Cdf7c0Flag
     bool v;
 };
 
-void FUN_00d72190(hkpConstraintAtom* atom, Cdf7c0Buf* buf, Cdf7c0Flag flag, int param2);
-void FUN_00d6f460(hkpConstraintAtom* atom, int unk14, Cdf7c0Buf* buf, int param2);
+void hkSimpleContactConstraintDataBuildJacobian(hkpConstraintAtom* atom, Cdf7c0Buf* buf, Cdf7c0Flag flag, int param2);
+void hkSolverBuildJacobianFromAtoms(hkpConstraintAtom* atom, int unk14, Cdf7c0Buf* buf, int param2);
 
 struct Cdf7c0Self
 {
@@ -267,12 +268,12 @@ struct Cdf7c0Self
     int unk14;
     int unk18;
     float m_fSpringStrength;
-    void FUN_00cdf7c0(const Cdf7c0Buf& src, int param2);
+    void hkpMalleableConstraintData_buildJacobian(const Cdf7c0Buf& src, int param2);
 };
 
-// Copies src, scales the copy's unk24 by m_fSpringStrength, then calls FUN_00d72190 for a contact atom or FUN_00d6f460 otherwise.
+// Copies src, scales the copy's unk24 by m_fSpringStrength, then calls hkSimpleContactConstraintDataBuildJacobian for a contact atom or hkSolverBuildJacobianFromAtoms otherwise.
 // @f3 0x0095b220
-// Proposed name (inferred, medium confidence): hkpMalleableConstraintData::buildJacobian
+// name: inferred, medium confidence: hkpMalleableConstraintData::buildJacobian
 struct __declspec(align(16)) Cdf7c0Buf96
 {
     int unk00;
@@ -316,7 +317,7 @@ struct Cdf7c0VTableX
     virtual void v2c(Cdf7c0Info* info);
 };
 
-void Cdf7c0Self::FUN_00cdf7c0(const Cdf7c0Buf& src, int param2)
+void Cdf7c0Self::hkpMalleableConstraintData_buildJacobian(const Cdf7c0Buf& src, int param2)
 {
     Cdf7c0Buf96 buf = *(const Cdf7c0Buf96*)&src;
     buf.unk20 = m_fSpringStrength * buf.unk20;
@@ -326,10 +327,10 @@ void Cdf7c0Self::FUN_00cdf7c0(const Cdf7c0Buf& src, int param2)
     {
         Cdf7c0Flag flag;
         flag.v = true;
-        FUN_00d72190(info.unk10, (Cdf7c0Buf*)&buf, flag, param2);
+        hkSimpleContactConstraintDataBuildJacobian(info.unk10, (Cdf7c0Buf*)&buf, flag, param2);
     }
     else
     {
-        FUN_00d6f460(info.unk10, info.unk14, (Cdf7c0Buf*)&buf, param2);
+        hkSolverBuildJacobianFromAtoms(info.unk10, info.unk14, (Cdf7c0Buf*)&buf, param2);
     }
 }

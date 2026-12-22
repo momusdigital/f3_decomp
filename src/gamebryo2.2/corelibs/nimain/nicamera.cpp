@@ -179,7 +179,7 @@ void NiCamera::UpdateWorldBound()
 
 
 extern int DAT_0109cb9c;
-void __fastcall FUN_00a5a390(void* pThis);
+void __fastcall NiAVObject_Destructor(void* pThis);
 
 struct NiMemObject
 {
@@ -191,7 +191,7 @@ struct NiMemObject
 void* __fastcall DestroyCamera(int* pThis, int, unsigned int flags)
 {
     *pThis = (int)&DAT_0109cb9c;
-    FUN_00a5a390(pThis);
+    NiAVObject_Destructor(pThis);
     if (flags & 1)
         NiMemObject::operator delete(pThis, 0x114);
     return pThis;
@@ -244,8 +244,9 @@ struct FUN_00a712f0 : BSFadeNode
     char body[0x114];
 };
 // @fnv 0x00a71430
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiCamera::CreateObject | NiCamera.obj | fnv360_0822_retail, caller_sim, low
-FUN_00a712f0* FUN_00a71430()
+FUN_00a712f0* NiCamera_CreateObject()
 {
     return new FUN_00a712f0();
 }
@@ -265,42 +266,42 @@ struct StrArr
 
 struct FUN_00a5ea70_t
 {
-    void FUN_00a5ad00(StrArr* strings);
+    void NiAVObject_GetViewerStrings(StrArr* strings);
 };
 
 struct NiFrustumViewerProxy
 {
-    char* FUN_00a71bc0(char const* name);
+    char* NiFrustum_GetViewerString(char const* name);
     char* ToString(char const* name);
 };
 
 struct NiPoint3ViewerProxy
 {
-    char* FUN_00a59af0(char const* name);
+    char* NiPoint3_GetViewerString(char const* name);
 };
 
 extern char const* const g_011f5e6c_arg1;
 
-char* __cdecl _FUN_00a7d330(char const* value);
-char* __cdecl FUN_00a7d550(char const* name, float value);
+char* __cdecl NiGetViewerString_4(char const* value);
+char* __cdecl NiGetViewerString_8(char const* name, float value);
 
 struct FUN_00a71920_shell
 {
-    void FUN_00a71920(StrArr* strings);
+    void NiCamera_GetViewerStrings(StrArr* strings);
 };
 
 // @f3 0x0083bd00
 // pdb: NiCamera::GetViewerStrings | NiCamera.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void FUN_00a71920_shell::FUN_00a71920(StrArr* strings)
+void FUN_00a71920_shell::NiCamera_GetViewerStrings(StrArr* strings)
 {
-    reinterpret_cast<FUN_00a5ea70_t*>(this)->FUN_00a5ad00(strings);
+    reinterpret_cast<FUN_00a5ea70_t*>(this)->NiAVObject_GetViewerStrings(strings);
 
     char* value;
     unsigned int index;
     unsigned int size;
 
-    value = _FUN_00a7d330(g_011f5e6c_arg1);
+    value = NiGetViewerString_4(g_011f5e6c_arg1);
     index = strings->m_uiBufferCapacity;
     size = strings->m_iElementCount;
     if (index >= size)
@@ -308,7 +309,7 @@ void FUN_00a71920_shell::FUN_00a71920(StrArr* strings)
     strings->SetAt(index, value);
 
     value =
-        reinterpret_cast<NiFrustumViewerProxy*>(reinterpret_cast<char*>(this) + 0xdc)->FUN_00a71bc0("m_kViewFrustum");
+        reinterpret_cast<NiFrustumViewerProxy*>(reinterpret_cast<char*>(this) + 0xdc)->NiFrustum_GetViewerString("m_kViewFrustum");
     index = strings->m_uiBufferCapacity;
     size = strings->m_iElementCount;
     if (index >= size)
@@ -326,7 +327,7 @@ void FUN_00a71920_shell::FUN_00a71920(StrArr* strings)
     point.x = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x68);
     point.y = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x74);
     point.z = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x80);
-    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->FUN_00a59af0("m_kWorldDir");
+    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->NiPoint3_GetViewerString("m_kWorldDir");
     index = strings->m_uiBufferCapacity;
     size = strings->m_iElementCount;
     if (index >= size)
@@ -336,7 +337,7 @@ void FUN_00a71920_shell::FUN_00a71920(StrArr* strings)
     point.x = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x6c);
     point.y = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x78);
     point.z = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x84);
-    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->FUN_00a59af0("m_kWorldUp");
+    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->NiPoint3_GetViewerString("m_kWorldUp");
     index = strings->m_uiBufferCapacity;
     size = strings->m_iElementCount;
     if (index >= size)
@@ -346,21 +347,21 @@ void FUN_00a71920_shell::FUN_00a71920(StrArr* strings)
     point.x = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x70);
     point.y = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x7c);
     point.z = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x88);
-    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->FUN_00a59af0("m_kWorldRight");
+    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->NiPoint3_GetViewerString("m_kWorldRight");
     index = strings->m_uiBufferCapacity;
     size = strings->m_iElementCount;
     if (index >= size)
         strings->SetSize(static_cast<unsigned int>(strings->m_growth) + index);
     strings->SetAt(index, value);
 
-    value = FUN_00a7d550("m_fMinNearPlaneDist", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xf8));
+    value = NiGetViewerString_8("m_fMinNearPlaneDist", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xf8));
     index = strings->m_uiBufferCapacity;
     size = strings->m_iElementCount;
     if (index >= size)
         strings->SetSize(static_cast<unsigned int>(strings->m_growth) + index);
     strings->SetAt(index, value);
 
-    value = FUN_00a7d550("m_fMaxFarNearRatio", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xfc));
+    value = NiGetViewerString_8("m_fMaxFarNearRatio", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xfc));
     index = strings->m_uiBufferCapacity;
     size = strings->m_iElementCount;
     if (index >= size)
@@ -544,7 +545,7 @@ bool ScreenCamera::ProjectToScreen(const NiPoint3& kPt, float& fBx, float& fBy, 
 class FUN_00a6ff10_StandIn
 {
   public:
-    bool FUN_00a59f00(NiStream& stream);
+    bool FOPipboyManager_InitLight(NiStream& stream);
     bool FUN_00a6ff10(NiStream& stream);
 };
 
@@ -552,7 +553,7 @@ class FUN_00a6ff10_StandIn
 // pdb: FOPipboyManager::ReInitialize | FOPipboyManager.obj | fnv360_0822_retail, call_gap, low
 bool FUN_00a6ff10_StandIn::FUN_00a6ff10(NiStream& stream)
 {
-    return FUN_00a59f00(stream);
+    return FOPipboyManager_InitLight(stream);
 }
 
 struct NiStreamTail
@@ -563,7 +564,7 @@ struct NiStreamTail
 
 struct NiCameraHack : NiCamera
 {
-    void FUN_00a71450(NiStream& stream);
+    void NiCamera_LoadBinary(NiStream& stream);
 };
 inline unsigned int BinaryRead(NiBinaryStream* pkStream, void* pvBuffer, unsigned int uiTotalBytes,
                                unsigned int* puiComponentSizes, unsigned int uiNumComponents)
@@ -591,9 +592,10 @@ inline void ReadBinaryValue(NiStream& stream, bool& value)
 
 // Reads camera frustum, port, and trailing values from a NiStream, handling NIF version differences for flags and orthographic projection.
 // @fnv 0x00a71450
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiCamera::LoadBinary | NiCamera.obj | fnv360_0822_retail, uconst, low
 // pdb params: kStream
-void NiCameraHack::FUN_00a71450(NiStream& stream)
+void NiCameraHack::NiCamera_LoadBinary(NiStream& stream)
 {
     NiAVObject::LoadBinary(stream);
 
@@ -838,7 +840,7 @@ extern "C" void* __cdecl FUN_00ec44d0(void* destination, const void* source, uns
 
 struct FUN_00a5ac90_Obj
 {
-    void FUN_00a5ac90(NiCamera* first, int second);
+    void NiAVObject_CopyMembers(NiCamera* first, int second);
 };
 
 union FUN_00a70f60_FloatBits
@@ -859,7 +861,7 @@ void __thiscall FUN_00a70f60_Obj::NiCamera_CopyMembers(NiCamera* destination, in
 {
     NiCamera* source = reinterpret_cast<NiCamera*>(this);
 
-    reinterpret_cast<FUN_00a5ac90_Obj*>(source)->FUN_00a5ac90(destination, second);
+    reinterpret_cast<FUN_00a5ac90_Obj*>(source)->NiAVObject_CopyMembers(destination, second);
 
     FUN_00ec44d0(reinterpret_cast<char*>(destination) + 0x9C, reinterpret_cast<char*>(source) + 0x9C, 0x40);
 
@@ -977,14 +979,15 @@ template <class T> inline void SerializeValue(NiStream& kStream, const T& tValue
 
 struct NiCamera_Candidate : public NiCamera
 {
-    void FUN_00a716c0(NiStream& kStream);
+    void NiCamera_SaveBinary(NiStream& kStream);
 };
 
 // Saves the camera's AV object data, view frustum, port, and link ID to the binary stream via SerializeValue calls.
 // @fnv 0x00a716c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiCamera::SaveBinary | NiCamera.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void NiCamera_Candidate::FUN_00a716c0(NiStream& kStream)
+void NiCamera_Candidate::NiCamera_SaveBinary(NiStream& kStream)
 {
     ((NiAVObjectHelper*)this)->SaveBinaryAV(kStream);
 
@@ -1385,14 +1388,15 @@ class NiCameraV7 : public NiAVObjectV7
         kDVector.z = m_kWorldSpaceTransform.m_kOrientation.m_afEntries[2][0];
         return kDVector;
     }
-    bool FUN_00a70080(const NiBoundV7& bound);
+    bool NiCamera_FitNearAndFarToBound(const NiBoundV7& bound);
 };
 
 // Projects a bound onto the camera's forward axis to set the view frustum near/far planes, then updates world data and bound.
 // @fnv 0x00a70080
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiCamera::FitNearAndFarToBound | NiCamera.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: kBound
-bool NiCameraV7::FUN_00a70080(const NiBoundV7& bound)
+bool NiCameraV7::NiCamera_FitNearAndFarToBound(const NiBoundV7& bound)
 {
     NiPoint3V7 kWDir = GetWorldTranslation();
     NiPoint3V7 kDiff = bound.m_kCenter - m_kWorldSpaceTransform.m_kTranslation;

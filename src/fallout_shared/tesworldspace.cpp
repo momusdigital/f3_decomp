@@ -73,12 +73,13 @@ typedef char _sizecheck_NiPoint3[sizeof(NiPoint3) == 12 ? 1 : -1];
 int __cdecl TruncateFloatToInt(float);
 
 // @f3 0x00501250
+// name: medium confidence, the symbol link and a separate reading agree
 int __cdecl FUN_00c01895(double value);
 int __cdecl FUN_00c018aa(double value);
 
 // pdb: TESWorldSpace::GetKeyForWorldCoord | TESWorldSpace.obj | fnv360_0822_retail, uconst, low
 // pdb params: aCoord
-int __cdecl FUN_00587440(const NiPoint3* aCoord)
+int __cdecl TESWorldSpace_GetKeyForWorldCoord(const NiPoint3* aCoord)
 {
     if (!FUN_00c01895(aCoord->x) || !FUN_00c01895(aCoord->y) || !FUN_00c01895(aCoord->z) ||
         FUN_00c018aa(aCoord->x) || FUN_00c018aa(aCoord->y) || FUN_00c018aa(aCoord->z))

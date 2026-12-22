@@ -19,18 +19,19 @@ void NiPSysGrowFadeModifier::LoadBinary(NiStream& stream)
 struct GlobalObjectO2_00a7b610;
 extern GlobalObjectO2_00a7b610 g_012026f8;
 
-void __cdecl FUN_00c31750();
+void __cdecl NiD3DShaderProgram_Destructor();
 void __cdecl operator delete(void*, unsigned int);
 struct FUN_00c2a370_shell : NiPSysGrowFadeModifier
 {
-    FUN_00c2a370_shell* FUN_00c2a370(unsigned int flags);
+    FUN_00c2a370_shell* NiD3DShaderProgram_ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00c31750, then deletes this with operator delete when flags has bit 0 set, and returns this.
+// Calls NiD3DShaderProgram_Destructor, then deletes this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00c2a370
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DShaderProgram::`scalar deleting destructor' | NiD3DShaderProgram.obj | fnv360_0721_beta, objopen_prop, low
-FUN_00c2a370_shell* FUN_00c2a370_shell::FUN_00c2a370(unsigned int flags)
+FUN_00c2a370_shell* FUN_00c2a370_shell::NiD3DShaderProgram_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c31750();
+    NiD3DShaderProgram_Destructor();
     if (flags & 1)
         operator delete(this, 0x2c);
     return this;
@@ -43,13 +44,14 @@ struct NiObject
 
 struct FUN_00c2a2f0_shell : NiPSysGrowFadeModifier
 {
-    bool FUN_00c2a2f0(NiObject* pkObject);
+    bool NiPSysGrowFadeModifier_IsEqual(NiObject* pkObject);
 };
 
 // @fnv 0x00c2a2f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysGrowFadeModifier::IsEqual | NiPSysGrowFadeModifier.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkObject
-bool FUN_00c2a2f0_shell::FUN_00c2a2f0(NiObject* pkObject)
+bool FUN_00c2a2f0_shell::NiPSysGrowFadeModifier_IsEqual(NiObject* pkObject)
 {
     FUN_00c2a2f0_shell* pkDest = (FUN_00c2a2f0_shell*)pkObject;
     if (((NiObject*)this)->IsEqual(pkObject) && m_fGrowthTime == pkDest->m_fGrowthTime &&
@@ -175,9 +177,9 @@ void FUN_00c2a610_cls::NiPSysGrowFadeModifier_SaveBinary(NiStream& stream)
 
 struct GlobalObjectO2_00a7b610;
 extern GlobalObjectO2_00a7b610 g_012026f8;
-char* __cdecl FUN_00a7d330(char* pcText);
-char* __cdecl FUN_00a7d550(const char* pcName, float fValue);
-char* __cdecl FUN_00a7d490(const char* pcName, unsigned short usValue);
+char* __cdecl NiGetViewerString_2(char* pcText);
+char* __cdecl NiGetViewerString_8(const char* pcName, float fValue);
+char* __cdecl NiGetViewerString_5(const char* pcName, unsigned short usValue);
 struct StrArr
 {
     void* vtable;
@@ -198,7 +200,7 @@ struct StrArr
 };
 struct Base00c319e0
 {
-    void FUN_00c319e0(StrArr* pkStrings);
+    void NiPSysModifier_GetViewerStrings(StrArr* pkStrings);
 };
 struct FUN_00c2a6e0_shell : NiPSysGrowFadeModifier
 {
@@ -209,18 +211,18 @@ struct FUN_00c2a6e0_shell : NiPSysGrowFadeModifier
 // pdb params: pkStrings
 void FUN_00c2a6e0_shell::AppendGrowFadeModifierStrings(StrArr* pkStrings)
 {
-    ((Base00c319e0*)this)->FUN_00c319e0(pkStrings);
-    char* pcString = FUN_00a7d330(*(char**)&g_012026f8);
+    ((Base00c319e0*)this)->NiPSysModifier_GetViewerStrings(pkStrings);
+    char* pcString = NiGetViewerString_2(*(char**)&g_012026f8);
     pkStrings->Add(pcString);
-    pcString = FUN_00a7d550("Grow Time", m_fGrowthTime);
+    pcString = NiGetViewerString_8("Grow Time", m_fGrowthTime);
     pkStrings->Add(pcString);
-    pcString = FUN_00a7d490("Grow Generation", m_usGrowGenerationLimit);
+    pcString = NiGetViewerString_5("Grow Generation", m_usGrowGenerationLimit);
     pkStrings->Add(pcString);
-    pcString = FUN_00a7d550("Fade Time", m_fFadeDuration);
+    pcString = NiGetViewerString_8("Fade Time", m_fFadeDuration);
     pkStrings->Add(pcString);
-    pcString = FUN_00a7d490("Fade Generation", m_usFadeGenerationLimit);
+    pcString = NiGetViewerString_5("Fade Generation", m_usFadeGenerationLimit);
     pkStrings->Add(pcString);
-    pcString = FUN_00a7d550("Base Scale", m_fInitialScale);
+    pcString = NiGetViewerString_8("Base Scale", m_fInitialScale);
     pkStrings->Add(pcString);
 }
 
@@ -229,7 +231,7 @@ inline void* operator new(unsigned int, void* p)
 {
     return p;
 }
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int size);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct A4b0Clone;
 class FUN_00c31720
 {
@@ -237,7 +239,7 @@ class FUN_00c31720
     virtual void v00();
     int m_04, m_08, m_0c, m_10, m_14;
     FUN_00c31720();
-    void __thiscall FUN_00c31780(FUN_00c31720* dest, A4b0Clone* cloning);
+    void __thiscall NiPSysModifier_CopyMembers(FUN_00c31720* dest, A4b0Clone* cloning);
 };
 class A4b0Cls : public FUN_00c31720
 {
@@ -258,14 +260,14 @@ class A4b0Cls : public FUN_00c31720
     }
     FUN_00c31720* __thiscall NiPSysGrowFadeModifier_CreateClone(A4b0Clone* cloning);
 };
-// Allocates an A4b0Cls, copies the base via FUN_00c31780, then copies m_18, m_1c, m_20, m_24 and m_28 from this object and returns it.
+// Allocates an A4b0Cls, copies the base via NiPSysModifier_CopyMembers, then copies m_18, m_1c, m_20, m_24 and m_28 from this object and returns it.
 // @fnv 0x00c2a4b0
 // pdb: NiPSysGrowFadeModifier::CreateClone | NiPSysGrowFadeModifier.obj | fnv360_0822_retail, objrun + bridge(vtable|objrun) + skyrim(caller_sim), high
 FUN_00c31720* A4b0Cls::NiPSysGrowFadeModifier_CreateClone(A4b0Clone* cloning)
 {
-    void* mem = FUN_00aa13e0(sizeof(A4b0Cls));
+    void* mem = NiMemObject_OperatorNew(sizeof(A4b0Cls));
     A4b0Cls* p = mem ? new (mem) A4b0Cls : 0;
-    FUN_00c31780(p, cloning);
+    NiPSysModifier_CopyMembers(p, cloning);
     p->m_18 = m_18;
     p->m_1c = m_1c;
     p->m_20 = m_20;

@@ -16,6 +16,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00599370
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00599370 {
 namespace f3m_00599370 {
 
@@ -27,10 +28,10 @@ struct AnimList {
 };
 struct Data { int a,b; bool c; Data():a(0),b(0),c(false){} };
 struct Context { Actor* actor; Data data; void* helper; void* keyword; unsigned count; bool loaded; };
-struct Helper { void FUN_00597740(int, int, Actor*, int, float); };
+struct Helper { void BSFaceGenMorphDataHead_ApplyMorph(int, int, Actor*, int, float); };
 
 extern void FUN_0058ae60(Actor*, Data*);
-extern void FUN_0058a940(float, float, float*, float*);
+extern void BSFaceGenManager_FixExclusiveValues(float, float, float*, float*);
 
 struct Actor {
     virtual void v00();
@@ -144,12 +145,12 @@ struct Owner {
     virtual void v3e();
     virtual void v3f();
     virtual Actor* getActor();
-    void FUN_00599370(Context*);
+    void BSFaceGenNiNode_ApplyFacialModifiers(Context*);
 };
 
 // pdb: BSFaceGenNiNode::ApplyFacialModifiers | BSFaceGenNiNode.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arObjData
-void Owner::FUN_00599370(Context* ctx)
+void Owner::BSFaceGenNiNode_ApplyFacialModifiers(Context* ctx)
 {
     float left, right;
     for (int i = 0; i < 17; ++i) {
@@ -157,13 +158,13 @@ void Owner::FUN_00599370(Context* ctx)
         switch (i) {
         case 8:
         case 11:
-            FUN_0058a940(((AnimList*)((char*)getActor() + 0xa8))->value(8),
+            BSFaceGenManager_FixExclusiveValues(((AnimList*)((char*)getActor() + 0xa8))->value(8),
                          ((AnimList*)((char*)getActor() + 0xa8))->value(11), &left, &right);
             weight = (i == 8) ? left : right;
             break;
         case 9:
         case 10:
-            FUN_0058a940(((AnimList*)((char*)getActor() + 0xa8))->value(9),
+            BSFaceGenManager_FixExclusiveValues(((AnimList*)((char*)getActor() + 0xa8))->value(9),
                          ((AnimList*)((char*)getActor() + 0xa8))->value(10), &left, &right);
             weight = (i == 9) ? left : right;
             break;
@@ -186,7 +187,7 @@ void Owner::FUN_00599370(Context* ctx)
                 FUN_0058ae60(ctx->actor, &ctx->data);
                 ctx->loaded = true;
             }
-            ((Helper*)ctx->helper)->FUN_00597740(2, i, ctx->actor, (int)ctx->keyword, weight);
+            ((Helper*)ctx->helper)->BSFaceGenMorphDataHead_ApplyMorph(2, i, ctx->actor, (int)ctx->keyword, weight);
         }
     }
 }

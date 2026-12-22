@@ -24,7 +24,7 @@ extern "C" void NiFree(void*);
 extern MemoryManager g_memoryManager;
 void __cdecl NiFree(void*);
 void __cdecl FUN_00a57500(NiFixedString*);
-void __cdecl FUN_00a76960(void*, void*);
+void __cdecl NiImageConverter_ConvertFilenameToPlatformSpecific(void*, void*);
 struct NiFixedString
 {
     const char* m_kHandle;
@@ -228,7 +228,7 @@ struct RefArray
     }
     SP* data;
     unsigned short maxSize, size, used, grow;
-    SP FUN_00a47540(unsigned) throw();
+    SP NiTMapBase_RemoveAt(unsigned) throw();
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct RefObject
@@ -356,7 +356,7 @@ class A5B660StringTable
     static void FUN_00a5b660();
 };
 // NiRefObject
-extern void* __cdecl FUN_00aa13e0(unsigned int);
+extern void* __cdecl NiMemObject_OperatorNew(unsigned int);
 // Constructor of a derived object: base ctor call, then a 16-bit field and the vtable pointer.
 extern int DAT_0109b220;
 // Destructor of an owning pointer array: remove and free every element, then the base frees the storage.
@@ -425,9 +425,9 @@ struct ConvertedController;
 struct ControllerInterpolator;
 struct ControllerHost
 {
-    ConvertedController* FUN_00a5c570(const NiRTTI*);
-    void FUN_00a5c000(ConvertedController*);
-    void FUN_00a5c480(StubController*);
+    ConvertedController* NiObjectNET_GetController(const NiRTTI*);
+    void NiObjectNET_SetControllers(ConvertedController*);
+    void NiObjectNET_RemoveController(StubController*);
 };
 struct ControllerFields
 {
@@ -631,7 +631,7 @@ struct Obj
     int unk2c;
     Obj* next;
     Obj* Cast(const RTT*) throw();
-    bool FUN_00a5bf50(unsigned short) throw();
+    bool NiObjectNET_RemoveExtraDataAt(unsigned short) throw();
     void NiObjectNET_RemoveAllExtraData() throw();
     void Inc() throw()
     {
@@ -1267,9 +1267,9 @@ template <> class NiPointer<AnimIdle>
 };
 void __cdecl _delete(void*, unsigned int);
 __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* Addend);
-extern void* __cdecl FUN_00aa13e0(unsigned int size);
+extern void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern void __cdecl FUN_00a57500(void* fixed);
-extern void __cdecl FUN_00a76960(void* fixed, void* out);
+extern void __cdecl NiImageConverter_ConvertFilenameToPlatformSpecific(void* fixed, void* out);
 extern int DAT_0109b220;
 extern void(__stdcall* DAT_00fdf1c0)(void*);
 extern void(__stdcall* DAT_00fdf1c4)(void*);

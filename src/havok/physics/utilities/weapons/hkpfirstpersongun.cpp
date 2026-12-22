@@ -144,10 +144,10 @@ class FUN_00cb0c00_class
   public:
     const char* m_pcText;
 
-    void FUN_00cb0c00() throw();
+    void ShadowLightShader_RecreateRendererData() throw();
     ~FUN_00cb0c00_class()
     {
-        FUN_00cb0c00();
+        ShadowLightShader_RecreateRendererData();
     }
 };
 

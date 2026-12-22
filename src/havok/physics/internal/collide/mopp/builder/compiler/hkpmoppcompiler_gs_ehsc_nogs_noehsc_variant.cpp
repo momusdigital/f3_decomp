@@ -12,7 +12,7 @@ struct SubFirst
     int m_i10;
     int m_i14;
 
-    void FUN_00dd50f0(InitArg* apArg);
+    void hkpMoppSplitter_hkpMoppSplitParams_Constructor(InitArg* apArg);
 };
 struct SubSecond
 {
@@ -104,8 +104,8 @@ struct MemoryRouter
 };
 MemoryRouter* __cdecl FUN_00c85750() throw();
 void* __cdecl AllocateWithHeader(Allocator*, int) throw();
-void __cdecl FUN_00c856c0(Allocator*, void*) throw();
-void __cdecl FUN_00c908c0(Allocator*, void*, int, int) throw();
+void __cdecl InitSetting_fLeveledActorMultHard(Allocator*, void*) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(Allocator*, void*, int, int) throw();
 void __cdecl FUN_00cb1260(void*, const void*, int) throw();
 class hkBaseObject
 {
@@ -158,14 +158,14 @@ template <class T> struct MergeArray
         if (cap < n)
         {
             int cap2 = 2 * cap;
-            FUN_00c908c0(&a, this, n < cap2 ? cap2 : n, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&a, this, n < cap2 ? cap2 : n, sizeof(T));
         }
     }
     void reserveExactly(int n)
     {
         Allocator& a = FUN_00c85750()->heap();
         if (getCapacity() < n)
-            FUN_00c908c0(&a, this, n, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&a, this, n, sizeof(T));
     }
     void SetSizeAndGrow(int n)
     {
@@ -308,14 +308,14 @@ struct hkpMoppDefaultSplitter
     PrimitiveSource* source;
     int unk2C, unk30, unk34, treeDepth;
     void FUN_00e09ba0() throw();
-    void FUN_00e09bd0() throw();
+    void TESAttributes_Destructor() throw();
     hkpMoppDefaultSplitter() throw()
     {
         FUN_00e09ba0();
     }
     ~hkpMoppDefaultSplitter() throw()
     {
-        FUN_00e09bd0();
+        TESAttributes_Destructor();
     }
     int hkpMoppDefaultSplitter_buildTree(PrimitiveSource*, hkpMoppCostFunction*, hkpMoppDefaultAssembler*, int*, ScratchLayout*) throw();
 };
@@ -347,9 +347,10 @@ struct MoppBuilder
     CostSettings cost;
     AssemblerSettings assembler;
     int ComputeRequiredSize(PrimitiveSource*) throw();
-    hkpMoppCode* FUN_00dd4cb0(PrimitiveSource*, void*, int) throw();
+    hkpMoppCode* hkpMoppCompiler_compile(PrimitiveSource*, void*, int) throw();
 };
 // @f3 0x00a546f0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <windows.h>
 namespace NativeMopp {
 extern unsigned long DAT_010f3170;
@@ -357,13 +358,13 @@ typedef void* (__stdcall* TlsAccessor)(unsigned long);
 extern TlsAccessor DAT_00d9b080;
 struct ThreadAllocator { void* FUN_008f6d30(int,int) throw(); void* FUN_008f6f60(int,int) throw(); void FUN_008f6f90(void*) throw(); };
 __forceinline ThreadAllocator* ThreadHeap() { return static_cast<ThreadAllocator*>(DAT_00d9b080(DAT_010f3170)); }
-extern "C" void __cdecl FUN_00901e90(void*,int,int) throw();
+extern "C" void __cdecl hkArrayUtil__reserve(void*,int,int) throw();
 extern "C" void __cdecl FUN_009234e0(void*,const void*,int) throw();
 struct ByteArray { unsigned char* data; int size,capacity;
  void init() { data=0;size=0;capacity=0x80000000; }
  int getCapacity() const {return capacity&0x3fffffff;}
- void reserveExactly(int count) {if(getCapacity()<count) FUN_00901e90(this,count,1);}
- __forceinline void setSizeFill(int count) {int oldSize=size;if(count>oldSize) {if(getCapacity()<count) {int next=getCapacity()*2;if(count>=next)next=count;FUN_00901e90(this,next,1);} for(int i=oldSize;i<count;++i)data[i]=0xcd;}size=count;}
+ void reserveExactly(int count) {if(getCapacity()<count) hkArrayUtil__reserve(this,count,1);}
+ __forceinline void setSizeFill(int count) {int oldSize=size;if(count>oldSize) {if(getCapacity()<count) {int next=getCapacity()*2;if(count>=next)next=count;hkArrayUtil__reserve(this,next,1);} for(int i=oldSize;i<count;++i)data[i]=0xcd;}size=count;}
 };
 struct __declspec(align(16)) ScalarInfo {float x,y,z,w;};
 extern void* DAT_00dcc864[];
@@ -388,7 +389,7 @@ struct Code {
         return code;
     }
 };
-class Generator: public hkReferencedObject { public: int byteCapacity,byteSize; unsigned char* byteData; Generator(int) throw(); hkpMoppCode* FUN_00a85d20() throw(); virtual ~Generator() throw(); };
+class Generator: public hkReferencedObject { public: int byteCapacity,byteSize; unsigned char* byteData; Generator(int) throw(); hkpMoppCode* hkpMoppCodeGenerator_compileCode() throw(); virtual ~Generator() throw(); };
 class Assembler: public hkReferencedObject {
  public:
  PrimitiveSource* source; int unk0c; Generator* generator; ChunkList* chunks;
@@ -404,12 +405,12 @@ class Assembler: public hkReferencedObject {
  virtual void finalize(const void*,FourFloatVector*) throw();
 };
 class Cost: public hkReferencedObject {public: float axis,plane,primitive,split,balance,scale; Cost(CostSettings*) throw(); virtual ~Cost() throw(){} };
-class Splitter: public hkReferencedObject {public: int unk08,unk0c,unk10,unk14,unk18,unk1c; Cost* cost; Assembler* assembler; PrimitiveSource* source; int unk2c,unk30,unk34,treeDepth; Splitter() throw(); virtual ~Splitter() throw(); const void* FUN_00a89b30(PrimitiveSource*,Cost*,Assembler*,int*,ScratchLayout*) throw();};
+class Splitter: public hkReferencedObject {public: int unk08,unk0c,unk10,unk14,unk18,unk1c; Cost* cost; Assembler* assembler; PrimitiveSource* source; int unk2c,unk30,unk34,treeDepth; Splitter() throw(); virtual ~Splitter() throw(); const void* hkpMoppDefaultSplitter_buildTree_2(PrimitiveSource*,Cost*,Assembler*,int*,ScratchLayout*) throw();};
 __forceinline void RemoveReference(hkReferencedObject* object) {if(object->memSizeAndFlags) {--object->referenceCount;if(!object->referenceCount)delete object;}}
 }
 // pdb: hkpMoppCompiler::compile | hkpMoppCompiler.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: mediator, buffer, bufferSize
-hkpMoppCode* MoppBuilder::FUN_00dd4cb0(PrimitiveSource* source,void* buffer,int bufferSize) throw() {
+hkpMoppCode* MoppBuilder::hkpMoppCompiler_compile(PrimitiveSource* source,void* buffer,int bufferSize) throw() {
  int primitiveCount=source->count()+extraPrimitives;
  NativeMopp::Generator generator(primitiveCount*12);
  NativeMopp::Cost costFunction(&cost);
@@ -426,11 +427,11 @@ hkpMoppCode* MoppBuilder::FUN_00dd4cb0(PrimitiveSource* source,void* buffer,int 
  layout.end=layout.nodes+nodeCount*124;
  source->SetDataPointer(scratch);
  const void* status;
- {NativeMopp::Splitter splitter;status=splitter.FUN_00a89b30(source,&costFunction,&output,&options,&layout);}
+ {NativeMopp::Splitter splitter;status=splitter.hkpMoppDefaultSplitter_buildTree_2(source,&costFunction,&output,&options,&layout);}
  if(scratch!=buffer) {NativeMopp::ThreadAllocator* heap=NativeMopp::ThreadHeap();heap->FUN_008f6f90(scratch);}
  result=reinterpret_cast<int>(status);
  hkpMoppCode* code;
- if(!chunks)code=generator.FUN_00a85d20();
+ if(!chunks)code=generator.hkpMoppCodeGenerator_compileCode();
  else {
   int totalSize=chunks->fixedSize*chunks->count;
   code=reinterpret_cast<hkpMoppCode*>(new NativeMopp::Code);
@@ -438,7 +439,7 @@ hkpMoppCode* MoppBuilder::FUN_00dd4cb0(PrimitiveSource* source,void* buffer,int 
   bytes.reserveExactly(totalSize);bytes.setSizeFill(totalSize);
   for(int i=0;i<chunks->count;++i) {
    unsigned char* destination=bytes.data+chunks->fixedSize*i;
-   hkpMoppCode* part=reinterpret_cast<NativeMopp::Generator*>(chunks->at(i).generator)->FUN_00a85d20();
+   hkpMoppCode* part=reinterpret_cast<NativeMopp::Generator*>(chunks->at(i).generator)->hkpMoppCodeGenerator_compileCode();
    NativeMopp::FUN_009234e0(destination,part->code.data,part->code.size);
    delete part;
    NativeMopp::RemoveReference(chunks->at(i).generator);

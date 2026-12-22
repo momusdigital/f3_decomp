@@ -1,20 +1,20 @@
 // gamebryo2.2/corelibs/nimain/nilines.cpp: NiLines, LinesCloneSource (7 functions)
 #include "f3_common.h"
 #include "nilines_decls.h"
-// Sets the geometry data on dest from model, then calls NiAVObject::FUN_00a5ac90 with dest and process.
+// Sets the geometry data on dest from model, then calls NiAVObject::NiAVObject_CopyMembers with dest and process.
 // @fnv 0x00a80400
 // pdb: NiGeometry::CopyMembers | NiGeometry.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: pkDest, kCloning
 void NiLines::CopyMemberData(NiLines* dest, CloningProcess& process)
 {
     dest->SetGeometryData(model);
-    NiAVObject::FUN_00a5ac90(dest, process);
+    NiAVObject::NiAVObject_CopyMembers(dest, process);
 }
 
 struct NiRenderer;
 struct NiLinesSelf
 {
-    void FUN_00a80610(NiRenderer* pkRenderer);
+    void NiGeometry_RenderImmediate(NiRenderer* pkRenderer);
 };
 struct NiRenderer
 {
@@ -30,7 +30,7 @@ typedef void(__thiscall* RendererFn)(NiRenderer*, NiLinesSelf*);
 // pdb: NiLines::`scalar deleting destructor' | NiLines.obj | fnv360_0721_beta, objrun, medium
 void __fastcall FUN_00a747a0(NiLinesSelf* self, int, NiRenderer* apkRenderer)
 {
-    self->FUN_00a80610(apkRenderer);
+    self->NiGeometry_RenderImmediate(apkRenderer);
     if ((apkRenderer->m_iRendererState == 1 || apkRenderer->m_iRendererState == 2) &&
         apkRenderer->m_bRendererFlagA == true)
     {
@@ -53,15 +53,16 @@ struct NiCombatArray
     void SetAt(unsigned int, ActorCombatGroup*&);
 };
 extern GlobalObjectO2_00a7b610* g_011f4a48;
-void __stdcall FUN_00a80e70(NiCombatArray*);
-ActorCombatGroup* __cdecl FUN_00a7d330(GlobalObjectO2_00a7b610*);
+void __stdcall NiPoint3InterpController_GetViewerStrings(NiCombatArray*);
+ActorCombatGroup* __cdecl NiGetViewerString_2(GlobalObjectO2_00a7b610*);
 // @fnv 0x00a74830
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiLightColorController::GetViewerStrings | NiLightColorController.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: pkStrings
-void __stdcall FUN_00a74830(NiCombatArray* pkStrings)
+void __stdcall NiLightColorController_GetViewerStrings(NiCombatArray* pkStrings)
 {
-    FUN_00a80e70(pkStrings);
-    ActorCombatGroup* pkGroup = FUN_00a7d330(g_011f4a48);
+    NiPoint3InterpController_GetViewerStrings(pkStrings);
+    ActorCombatGroup* pkGroup = NiGetViewerString_2(g_011f4a48);
     unsigned int uiIndex = pkStrings->m_usESize;
     if (uiIndex >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiIndex + pkStrings->m_usGrowBy);
@@ -150,17 +151,17 @@ struct BSResizableTriShape : public NiTriShape
 };
 typedef char _sizecheck_BSResizableTriShape[sizeof(BSResizableTriShape) == 272 ? 1 : -1];
 
-void __cdecl FUN_00a80470();
+void __cdecl QueuedReference_Destructor();
 // @fnv 0x00a89770
 // Only jumps to 0x00428100.
 void __cdecl FUN_00a89770()
 {
-    FUN_00a80470();
+    QueuedReference_Destructor();
 }
 
 struct FUN_00a80430_Holder
 {
-    bool FUN_00a80430(NiStream&);
+    bool Projectile_Revert(NiStream&);
 };
 struct FUN_00a9b190 : FUN_00a80430_Holder
 {
@@ -171,16 +172,16 @@ struct FUN_00a9b190 : FUN_00a80430_Holder
 // pdb params: apLoadGameBuffer
 bool FUN_00a9b190::FUN_00a9b190_Impl(NiStream& s)
 {
-    return FUN_00a80430_Holder::FUN_00a80430(s);
+    return FUN_00a80430_Holder::Projectile_Revert(s);
 }
 
-void FUN_00a80db0();
+void TESForm___AddChunkData();
 // @fnv 0x00a9b1a0
 // pdb: TESForm::AddChunkArray | TESForm.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aeChunkID, apData, aiSize
-void __cdecl FUN_00a9b1a0()
+void __cdecl TESForm_AddChunkArray()
 {
-    FUN_00a80db0();
+    TESForm___AddChunkData();
 }
 
 void* __cdecl NiAllocBlock(unsigned int size);
@@ -213,14 +214,14 @@ struct __declspec(novtable) LinesCloneObject : NiLinesBaseCtor
 struct LinesCloneSource : NiLines
 {
     void FUN_00a80400(NiLines* result, CloningProcess& process);
-    NiLines* FUN_00a747e0(CloningProcess& process);
+    NiLines* NiLines_CreateClone(CloningProcess& process);
 };
 
 // Allocates a LinesCloneObject, calls FUN_00a80400 with it and process, and returns it as NiLines.
 // @fnv 0x00a747e0
 // pdb: NiLines::CreateClone | NiLines.obj | fnv360_0721_beta, objrun, medium
 // pdb params: kCloning
-NiLines* LinesCloneSource::FUN_00a747e0(CloningProcess& process)
+NiLines* LinesCloneSource::NiLines_CreateClone(CloningProcess& process)
 {
     NiLines* result = new LinesCloneObject;
     FUN_00a80400(result, process);

@@ -47,7 +47,7 @@ bool NiTransformInterpolator::Update(float time, NiObjectNET* target, NiQuatTran
             PositionKeyInterpolator::InterpolatePosition(time, pTranslateKeys, eKeyType, count, last, size);
         m_usLastTransIdx = (unsigned short)last;
     }
-    TimedRotationKey* pRotateKeys = FUN_0058cb00(count, eKeyType, size);
+    TimedRotationKey* pRotateKeys = NiTransformInterpolator_GetRotData(count, eKeyType, size);
     if (count > 0)
     {
         last = m_usLastRotIdx;
@@ -71,18 +71,18 @@ bool NiTransformInterpolator::Update(float time, NiObjectNET* target, NiQuatTran
 }
 
 void __fastcall FUN_00a3ca30(void* pThis);
-void __cdecl FUN_00aa1460(void* p, unsigned int s);
+void __cdecl NiMemObject_OperatorDelete(void* p, unsigned int s);
 
 // @fnv 0x00a40410
 // pdb: NiTransformInterpolator::`scalar deleting destructor' | NiTransformInterpolator.obj | fnv360_0822_retail, objrun, high
-void* __fastcall FUN_00a40410(NiTransformInterpolator* pThis, int, unsigned int flags)
+void* __fastcall NiTransformInterpolator_ScalarDeletingDestructor(NiTransformInterpolator* pThis, int, unsigned int flags)
 {
     NiTransformData* pkData = pThis->m_spData.p;
     if (pkData)
         pkData->DecRefCount();
     FUN_00a3ca30(pThis);
     if (flags & 1)
-        FUN_00aa1460(pThis, 0x48);
+        NiMemObject_OperatorDelete(pThis, 0x48);
     return pThis;
 }
 
@@ -99,9 +99,10 @@ enum KeyContent
 
 // Maps a channel index to a KeyContent: 0 quaternion, 1 position, 2 none, otherwise tangent.
 // @fnv 0x00a3f570
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTransformInterpolator::GetKeyContent | NiTransformInterpolator.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: usChannel
-KeyContent __stdcall FUN_00a3f570(unsigned short usChannel)
+KeyContent __stdcall NiTransformInterpolator_GetKeyContent(unsigned short usChannel)
 {
     if (usChannel == 0)
         return KEY_CONTENT_QUATERNION;
@@ -114,14 +115,14 @@ KeyContent __stdcall FUN_00a3f570(unsigned short usChannel)
 
 struct FUN_00a3f600_shell : public NiTransformInterpolator
 {
-    void* __thiscall FUN_00a3f600(short a);
+    void* __thiscall NiTransformInterpolator_GetKeyType(short a);
 };
 
 // Returns the pointer stored at offset 0x14, 0x10 or 0x18 of the object at this+0x2c depending on a (0, 1, 2), or null.
 // @fnv 0x00a3f600
 // pdb: NiTransformInterpolator::GetKeyType | NiTransformInterpolator.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: usChannel
-void* FUN_00a3f600_shell::FUN_00a3f600(short aiIndex)
+void* FUN_00a3f600_shell::NiTransformInterpolator_GetKeyType(short aiIndex)
 {
     if (aiIndex == 0)
     {
@@ -146,14 +147,14 @@ void* FUN_00a3f600_shell::FUN_00a3f600(short aiIndex)
 
 struct FUN_00a3f650_shell : public NiTransformInterpolator
 {
-    int __thiscall FUN_00a3f650(short arg);
+    int __thiscall NiTransformInterpolator_GetKeyArray(short arg);
 };
 
 // Returns a field from the object at offset 0x2c based on arg (0, 1, or 2), or 0 if that pointer is null or arg is other.
 // @fnv 0x00a3f650
 // pdb: NiTransformInterpolator::GetKeyArray | NiTransformInterpolator.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: usChannel
-int __thiscall FUN_00a3f650_shell::FUN_00a3f650(short aiIndex)
+int __thiscall FUN_00a3f650_shell::NiTransformInterpolator_GetKeyArray(short aiIndex)
 {
     if (aiIndex == 0)
     {
@@ -242,11 +243,11 @@ struct FUN_00a3fd10_shell : public NiTransformInterpolator
 
 struct FUN_00a57050_tgt
 {
-    FUN_00a3fd10_shell* FUN_00a57050(float, float);
+    FUN_00a3fd10_shell* NiInterpolator_GetSequenceInterpolator(float, float);
 };
 struct FUN_00a4e410_tgt
 {
-    void FUN_00a4e410(float, float, NiTransformData**);
+    void NiTransformData_GetSequenceData(float, float, NiTransformData**);
 };
 struct FUN_00a3f930_tgt
 {
@@ -265,11 +266,11 @@ __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 NiInterpolator* FUN_00a3fd10_shell::NiTransformInterpolator_GetSequenceInterpolator(float m_fStartTime, float m_fMaximumDistance)
 {
     NiTransformInterpolator* pkSeqInterp =
-        (NiTransformInterpolator*)((FUN_00a57050_tgt*)this)->FUN_00a57050(m_fStartTime, m_fMaximumDistance);
+        (NiTransformInterpolator*)((FUN_00a57050_tgt*)this)->NiInterpolator_GetSequenceInterpolator(m_fStartTime, m_fMaximumDistance);
     if (pkSeqInterp && m_spData.p)
     {
         NiTransformData* spNewData = 0;
-        ((FUN_00a4e410_tgt*)m_spData.p)->FUN_00a4e410(m_fStartTime, m_fMaximumDistance, &spNewData);
+        ((FUN_00a4e410_tgt*)m_spData.p)->NiTransformData_GetSequenceData(m_fStartTime, m_fMaximumDistance, &spNewData);
         ((FUN_00a3f930_tgt*)pkSeqInterp)->FUN_00a3f930(spNewData);
         pkSeqInterp->m_usLastTransIdx = 0;
         pkSeqInterp->m_usLastRotIdx = 0;
@@ -286,13 +287,13 @@ NiInterpolator* FUN_00a3fd10_shell::NiTransformInterpolator_GetSequenceInterpola
 
 struct FUN_00a3f5b0_t : public NiTransformInterpolator
 {
-    unsigned int FUN_00a3f5b0(unsigned short usChannel) const;
+    unsigned int NiTransformInterpolator_GetKeyCount(unsigned short usChannel) const;
 };
 // Returns the unsigned short at offset 0xa, 0x8 or 0xc of the data pointer at this+0x2c for channel 0, 1 or 2, else 0.
 // @fnv 0x00a3f5b0
 // pdb: NiTransformInterpolator::GetKeyCount | NiTransformInterpolator.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: usChannel
-unsigned int FUN_00a3f5b0_t::FUN_00a3f5b0(unsigned short usChannel) const
+unsigned int FUN_00a3f5b0_t::NiTransformInterpolator_GetKeyCount(unsigned short usChannel) const
 {
     if (usChannel == 0)
     {
@@ -317,13 +318,13 @@ unsigned int FUN_00a3f5b0_t::FUN_00a3f5b0(unsigned short usChannel) const
 
 struct FUN_00a3f6a0_t : public NiTransformInterpolator
 {
-    bool FUN_00a3f6a0(unsigned short usChannel) const;
+    bool NiTransformInterpolator_GetKeyStride(unsigned short usChannel) const;
 };
 // Returns the bool flag at offset 0x1d, 0x1c or 0x1e of the data pointer at this+0x2c for channel 0, 1 or 2; false otherwise.
 // @fnv 0x00a3f6a0
 // pdb: NiTransformInterpolator::GetKeyStride | NiTransformInterpolator.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: usChannel
-bool FUN_00a3f6a0_t::FUN_00a3f6a0(unsigned short usChannel) const
+bool FUN_00a3f6a0_t::NiTransformInterpolator_GetKeyStride(unsigned short usChannel) const
 {
     if (usChannel == 0)
     {
@@ -348,20 +349,21 @@ bool FUN_00a3f6a0_t::FUN_00a3f6a0(unsigned short usChannel) const
 
 struct NiTransformData_FUN_00a4df40
 {
-    void FUN_00a4df40(float m_fStartTime, float m_fMaximumDistance);
+    void NiTransformData_GuaranteeKeysAtStartAndEnd(float m_fStartTime, float m_fMaximumDistance);
 };
 struct FUN_00a3f6f0_t : public NiTransformInterpolator
 {
-    void FUN_00a3f6f0(float m_fStartTime, float m_fMaximumDistance);
+    void NiTransformInterpolator_GuaranteeTimeRange(float m_fStartTime, float m_fMaximumDistance);
 };
 // @fnv 0x00a3f6f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTransformInterpolator::GuaranteeTimeRange | NiTransformInterpolator.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: fStartTime, fEndTime
-void FUN_00a3f6f0_t::FUN_00a3f6f0(float afArg1, float afArg2)
+void FUN_00a3f6f0_t::NiTransformInterpolator_GuaranteeTimeRange(float afArg1, float afArg2)
 {
     NiTransformData_FUN_00a4df40* pkData = (NiTransformData_FUN_00a4df40*)m_spData.p;
     if (pkData)
-        pkData->FUN_00a4df40(afArg1, afArg2);
+        pkData->NiTransformData_GuaranteeKeysAtStartAndEnd(afArg1, afArg2);
 }
 
 // Returns the scale key array from the interpolator's transform data, filling in key count, interpolation type and key size, or zeroes if no data exists.
@@ -563,7 +565,7 @@ struct TransformAnimationData : public TimedRotationKey
 typedef char _sizecheck_NiEulerRotKey[sizeof(TransformAnimationData) == 72 ? 1 : -1];
 struct FUN_00a3fb20_shell : public NiTransformInterpolator
 {
-    void FUN_00a3fb20(float*, float*);
+    void NiTransformInterpolator_GetActiveTimeRange(float*, float*);
 };
 
 extern float DAT_01097308;
@@ -646,7 +648,7 @@ static inline float TI_Time(char* keys, unsigned int i, unsigned char s)
 // @fnv 0x00a3fb20
 // pdb: NiTransformInterpolator::GetActiveTimeRange | NiTransformInterpolator.obj | fnv360_0822_retail, objrun, medium
 // pdb params: fBeginKeyTime, fEndKeyTime
-void FUN_00a3fb20_shell::FUN_00a3fb20(float* fBeginKeyTime, float* fEndKeyTime)
+void FUN_00a3fb20_shell::NiTransformInterpolator_GetActiveTimeRange(float* fBeginKeyTime, float* fEndKeyTime)
 {
     *fBeginKeyTime = DAT_01097308;
     *fEndKeyTime = _DAT_01015f5c;
@@ -747,7 +749,7 @@ struct BSRotAccumTransfInterpolator : public NiTransformInterpolator
 typedef char _sizecheck_BSRotAccumTransfInterpolator[sizeof(BSRotAccumTransfInterpolator) == 88 ? 1 : -1];
 struct FUN_00a404b0_shell : public NiTransformInterpolator
 {
-    void FUN_00a404b0(void*);
+    void NiTransformInterpolator_GetViewerStrings(void*);
 };
 
 struct StrArr
@@ -763,28 +765,29 @@ struct StrArr
 };
 struct FUN_00a3cbf0_shell
 {
-    void FUN_00a3cbf0(StrArr*);
+    void NiKeyBasedInterpolator_GetViewerStrings(StrArr*);
 };
 struct FUN_00a38cb0_shell
 {
-    void FUN_00a38cb0(StrArr*);
+    void NiQuatTransform_GetViewerStrings(StrArr*);
 };
-extern char* _FUN_00a7d330(char*);
+extern char* NiGetViewerString_4(char*);
 extern char* g_011f3ee0_arg1;
 // @fnv 0x00a404b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTransformInterpolator::GetViewerStrings | NiTransformInterpolator.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkStrings
-void FUN_00a404b0_shell::FUN_00a404b0(void* pkStrings)
+void FUN_00a404b0_shell::NiTransformInterpolator_GetViewerStrings(void* pkStrings)
 {
-    ((FUN_00a3cbf0_shell*)this)->FUN_00a3cbf0((StrArr*)pkStrings);
-    char* pString = _FUN_00a7d330(g_011f3ee0_arg1);
+    ((FUN_00a3cbf0_shell*)this)->NiKeyBasedInterpolator_GetViewerStrings((StrArr*)pkStrings);
+    char* pString = NiGetViewerString_4(g_011f3ee0_arg1);
     StrArr* pkArray = (StrArr*)pkStrings;
     unsigned int count = pkArray->m_usSize;
     unsigned int size = pkArray->m_usMaxSize;
     if (count >= size)
         pkArray->SetSize(pkArray->m_usGrowBy + count);
     pkArray->SetAt(count, pString);
-    ((FUN_00a38cb0_shell*)&m_kTransformValue)->FUN_00a38cb0(pkArray);
+    ((FUN_00a38cb0_shell*)&m_kTransformValue)->NiQuatTransform_GetViewerStrings(pkArray);
     void* pData = m_spData.p;
     if (pData)
         ((void(__thiscall*)(void*, StrArr*))(*(void***)pData)[24])(pData, (StrArr*)pkStrings);
@@ -866,14 +869,15 @@ class FUN_00a3f720_cls
     virtual void v55();
     virtual unsigned int v56(unsigned short arg);
 
-    bool FUN_00a3f720(unsigned short mode);
+    bool NiTransformInterpolator_GetChannelPosed(unsigned short mode);
 };
 
 // For modes 0-2, rejects when m_2c is set and v56(mode) > 0, otherwise compares the mode's float field against DAT_010241b0.
 // @fnv 0x00a3f720
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTransformInterpolator::GetChannelPosed | NiTransformInterpolator.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: usChannel
-bool FUN_00a3f720_cls::FUN_00a3f720(unsigned short mode)
+bool FUN_00a3f720_cls::NiTransformInterpolator_GetChannelPosed(unsigned short mode)
 {
     double value;
     switch (mode)
@@ -946,17 +950,17 @@ struct S_00a3f870_This
     void* unk28;
     S_00a3f870_Data* unk2c;
 
-    bool __thiscall FUN_00aa0ad0(unsigned int arg);
-    bool __thiscall FUN_00a3f870(unsigned int arg);
+    bool __thiscall bhkShape_RegisterStreamables(unsigned int arg);
+    bool __thiscall NiTransformInterpolator_RegisterStreamables(unsigned int arg);
 };
 
-// Calls FUN_00aa0ad0(arg); if it succeeds, invokes v21(arg) on unk2c when non-null and returns true, otherwise returns false.
+// Calls bhkShape_RegisterStreamables(arg); if it succeeds, invokes v21(arg) on unk2c when non-null and returns true, otherwise returns false.
 // @fnv 0x00a3f870
 // pdb: NiTransformInterpolator::RegisterStreamables | NiTransformInterpolator.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: kStream
-bool __thiscall S_00a3f870_This::FUN_00a3f870(unsigned int arg)
+bool __thiscall S_00a3f870_This::NiTransformInterpolator_RegisterStreamables(unsigned int arg)
 {
-    if (!this->FUN_00aa0ad0(arg))
+    if (!this->bhkShape_RegisterStreamables(arg))
         return false;
 
     S_00a3f870_Data* data = this->unk2c;
@@ -1020,7 +1024,7 @@ class A3F8D0Interpolator : public A3F8D0Object
 {
   public:
     bool BaseIsEqual(A3F8D0Object* pkObject);
-    bool FUN_00a3f8d0(A3F8D0Object* pkObject);
+    bool NiTransformInterpolator_IsEqual(A3F8D0Object* pkObject);
 
     int unk04;
     int unk08;
@@ -1030,8 +1034,8 @@ class A3F8D0Interpolator : public A3F8D0Object
 
 // Compares the base object, the transform value and the optional pointer's target for equality, returning true only if all match.
 // @fnv 0x00a3f8d0
-// Proposed name (inferred, medium confidence): NiTransformInterpolator::IsEqual
-bool A3F8D0Interpolator::FUN_00a3f8d0(A3F8D0Object* pkObject)
+// name: inferred, medium confidence: NiTransformInterpolator::IsEqual
+bool A3F8D0Interpolator::NiTransformInterpolator_IsEqual(A3F8D0Object* pkObject)
 {
     if (!BaseIsEqual(pkObject))
         return false;
@@ -1047,7 +1051,7 @@ bool A3F8D0Interpolator::FUN_00a3f8d0(A3F8D0Object* pkObject)
 
 struct FUN_00a95ca0_helper
 {
-    void __thiscall FUN_00a95ca0(NiStream* stream);
+    void __thiscall TESCreature_Revert(NiStream* stream);
 };
 
 struct FUN_00a38b60_tgt
@@ -1080,22 +1084,23 @@ struct FUN_00a3f8a0_t
     NiQuatTransform m_kTransformValue;  // src: FNV360_PDB NiTransformInterpolator +0xC (old: unk0C..unk28)
     void* m_spData;  // src: FNV360_PDB NiTransformInterpolator +0x2C (old: unk2C)
 
-    void __thiscall FUN_00a3f8a0(NiStream* stream);
+    void __thiscall NiTransformInterpolator_SaveBinary(NiStream* stream);
 };
 
 // @fnv 0x00a3f8a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTransformInterpolator::SaveBinary | NiTransformInterpolator.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void __thiscall FUN_00a3f8a0_t::FUN_00a3f8a0(NiStream* stream)
+void __thiscall FUN_00a3f8a0_t::NiTransformInterpolator_SaveBinary(NiStream* stream)
 {
-    reinterpret_cast<FUN_00a95ca0_helper*>(this)->FUN_00a95ca0(stream);
+    reinterpret_cast<FUN_00a95ca0_helper*>(this)->TESCreature_Revert(stream);
     reinterpret_cast<FUN_00a38b60_tgt*>(&m_kTransformValue)->NiQuatTransform_SaveBinary(stream);
     reinterpret_cast<FUN_00a3f8a0_stream*>(stream)->vf30(m_spData);
 }
 
 #include <string.h>
 
-void __stdcall FUN_00aa0ab0(NiTransformInterpolator* pkDest, CloningProcess* kCloning);
+void __stdcall NiKeyBasedInterpolator_CopyMembers(NiTransformInterpolator* pkDest, CloningProcess* kCloning);
 
 struct S_00a40360_Ptr
 {
@@ -1137,7 +1142,7 @@ struct S_00a40360_Source
     int unk40;
 };
 
-// Calls FUN_00aa0ab0, then copies 32 bytes at offset 0x0c plus fields 0x38-0x40, the ref-counted pointer at 0x2c and the shorts at 0x30-0x34 into pkDest.
+// Calls NiKeyBasedInterpolator_CopyMembers, then copies 32 bytes at offset 0x0c plus fields 0x38-0x40, the ref-counted pointer at 0x2c and the shorts at 0x30-0x34 into pkDest.
 // @fnv 0x00a40360
 // pdb: NiTransformInterpolator::CopyMembers | NiTransformInterpolator.obj | fnv360_0822_retail, objrun + bridge(call_seq|objrun) + skyrim(objrun_open), high
 void NiTransformInterpolatorCopy::NiTransformInterpolator_CopyMembers(NiTransformInterpolator* pkDest, CloningProcess* kCloning)
@@ -1145,7 +1150,7 @@ void NiTransformInterpolatorCopy::NiTransformInterpolator_CopyMembers(NiTransfor
     S_00a40360_Source* pSource = reinterpret_cast<S_00a40360_Source*>(this);
     S_00a40360_Source* pDest = reinterpret_cast<S_00a40360_Source*>(pkDest);
 
-    FUN_00aa0ab0(pkDest, kCloning);
+    NiKeyBasedInterpolator_CopyMembers(pkDest, kCloning);
 
     memcpy(&pDest->unk0c, &pSource->unk0c, 32);
 
@@ -1159,7 +1164,7 @@ void NiTransformInterpolatorCopy::NiTransformInterpolator_CopyMembers(NiTransfor
 }
 
 namespace fnv_00a403f0 {
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 inline void* __cdecl operator new(unsigned int, void* address)
 {
     return address;
@@ -1168,7 +1173,7 @@ inline void* __cdecl operator new(unsigned int, void* address)
 // pdb: NiTransformInterpolator::CreateObject | NiTransformInterpolator.obj | fnv360_0822_retail, objrun + bridge(hash|objrun), high
 FUN_00a3fa30* __cdecl NiTransformInterpolator_CreateObject()
 {
-    void* storage = FUN_00aa13e0(sizeof(FUN_00a3fa30));
+    void* storage = NiMemObject_OperatorNew(sizeof(FUN_00a3fa30));
     if (storage)
         return new (storage) FUN_00a3fa30(static_cast<NiTransformData*>(0));
     return 0;
@@ -1257,7 +1262,7 @@ class InterpolatorF7B0
 {
   public:
     void LoadBinaryBase(NiStreamF7B0& kStream);
-    void FUN_00a3f7b0(NiStreamF7B0& kStream);
+    void NiTransformInterpolator_LoadBinary(NiStreamF7B0& kStream);
 
     void* m_pVTable;
     int unk04;
@@ -1272,8 +1277,8 @@ class InterpolatorF7B0
 
 // Deserializes the interpolator's default transform, transform data object, and pose flag from the stream after loading the base class.
 // @fnv 0x00a3f7b0
-// Proposed name (inferred, medium confidence): NiTransformInterpolator::LoadBinary
-void InterpolatorF7B0::FUN_00a3f7b0(NiStreamF7B0& kStream)
+// name: inferred, medium confidence: NiTransformInterpolator::LoadBinary
+void InterpolatorF7B0::NiTransformInterpolator_LoadBinary(NiStreamF7B0& kStream)
 {
     LoadBinaryBase(kStream);
     m_kTransformValue.LoadBinary(kStream);
@@ -1284,7 +1289,7 @@ void InterpolatorF7B0::FUN_00a3f7b0(NiStreamF7B0& kStream)
 
 struct S00a3ffd0_Pt : NiPoint3
 {
-    bool FUN_00439090(const NiPoint3& p) const
+    bool NiPoint3_OperatorNotEquals(const NiPoint3& p) const
     {
         return !(x == p.x && y == p.y && z == p.z);
     }
@@ -1320,9 +1325,9 @@ inline bool S00a3ffd0_QEq(const NiQuaternion& a, const NiQuaternion& q)
 }
 struct S00a3ffd0_Data : NiTransformData
 {
-    void FUN_00a4e350(unsigned int, unsigned int, unsigned int);
-    void FUN_00a4e2e0(unsigned int, unsigned int, unsigned int);
-    void FUN_00a4e3b0(unsigned int, unsigned int, unsigned int);
+    void NiTransformData_ReplacePosAnim(unsigned int, unsigned int, unsigned int);
+    void NiTransformData_ReplaceRotAnim(unsigned int, unsigned int, unsigned int);
+    void NiTransformData_ReplaceScaleAnim(unsigned int, unsigned int, unsigned int);
     S00a3ffd0_PosKey* GetPos(unsigned int& n, int& t, unsigned char& s) const
     {
         n = m_usNumPosKeys;
@@ -1367,7 +1372,7 @@ void S00a3ffd0_Interp::NiTransformInterpolator_Collapse()
     S00a3ffd0_PosKey* pkPosKeys = DataView()->GetPos(uiNumKeys, eType, ucSize);
     if (uiNumKeys == 0)
     {
-        DataView()->FUN_00a4e350(0, 0, 0);
+        DataView()->NiTransformData_ReplacePosAnim(0, 0, 0);
         if (m_kTransformValue.m_kTranslate.x != -3.4028234663852886e38)
             kTransform.m_kTranslate = m_kTransformValue.m_kTranslate;
     }
@@ -1384,13 +1389,13 @@ void S00a3ffd0_Interp::NiTransformInterpolator_Collapse()
             positionConstant = true;
             for (unsigned int ui = 1; positionConstant && ui < uiNumKeys; ui++)
             {
-                if (pkPosKeys->GetKeyPointerByIndex(ui, ucSize)->m_kPositionValue.FUN_00439090(kValue))
+                if (pkPosKeys->GetKeyPointerByIndex(ui, ucSize)->m_kPositionValue.NiPoint3_OperatorNotEquals(kValue))
                     positionConstant = false;
             }
         }
         if (positionConstant)
         {
-            DataView()->FUN_00a4e350(0, 0, 0);
+            DataView()->NiTransformData_ReplacePosAnim(0, 0, 0);
             kTransform.m_kTranslate = kValue;
         }
         else if (m_kTransformValue.m_kTranslate.x != -3.4028234663852886e38)
@@ -1399,7 +1404,7 @@ void S00a3ffd0_Interp::NiTransformInterpolator_Collapse()
     S00a3ffd0_RotKey* pkRotKeys = DataView()->GetRot(uiNumKeys, eType, ucSize);
     if (uiNumKeys == 0)
     {
-        DataView()->FUN_00a4e2e0(uiNumKeys, uiNumKeys, uiNumKeys);
+        DataView()->NiTransformData_ReplaceRotAnim(uiNumKeys, uiNumKeys, uiNumKeys);
         if (m_kTransformValue.m_kRotate.m_fVectorY != -3.4028234663852886e38)
             kTransform.m_kRotate = m_kTransformValue.m_kRotate;
     }
@@ -1429,7 +1434,7 @@ void S00a3ffd0_Interp::NiTransformInterpolator_Collapse()
         if (rotationConstant)
         {
         constant52:
-            DataView()->FUN_00a4e2e0(0, 0, 0);
+            DataView()->NiTransformData_ReplaceRotAnim(0, 0, 0);
             kTransform.m_kRotate = kValue;
         }
         else
@@ -1442,7 +1447,7 @@ void S00a3ffd0_Interp::NiTransformInterpolator_Collapse()
     S00a3ffd0_FloatKey* pkScaleKeys = DataView()->GetScale(uiNumKeys, eType, ucSize);
     if (uiNumKeys == 0)
     {
-        DataView()->FUN_00a4e3b0(0, 0, 0);
+        DataView()->NiTransformData_ReplaceScaleAnim(0, 0, 0);
         if (m_kTransformValue.m_fScale != -3.4028234663852886e38)
             kTransform.m_fScale = m_kTransformValue.m_fScale;
     }
@@ -1465,7 +1470,7 @@ void S00a3ffd0_Interp::NiTransformInterpolator_Collapse()
         }
         if (scaleConstant)
         {
-            DataView()->FUN_00a4e3b0(0, 0, 0);
+            DataView()->NiTransformData_ReplaceScaleAnim(0, 0, 0);
             kTransform.m_fScale = kValue;
         }
         else if (m_kTransformValue.m_fScale != -3.4028234663852886e38)

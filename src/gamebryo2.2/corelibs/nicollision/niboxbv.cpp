@@ -25,13 +25,14 @@ struct NiBoxBV
 {
     NiBoundingVolume m_kBase;
     OrientedBoxBound m_kBoundsBox;
-    void __thiscall FUN_00ea0800(NiStream& kStream);
+    void __thiscall NiSphereBV_SaveBinary(NiStream& kStream);
 };
 
 // @fnv 0x00ea0800
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSphereBV::SaveBinary | NiSphereBV.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void __thiscall NiBoxBV::FUN_00ea0800(NiStream& kStream)
+void __thiscall NiBoxBV::NiSphereBV_SaveBinary(NiStream& kStream)
 {
     m_kBase.SaveBinary(kStream);
     ((OrientedBoxBound*)((char*)this + 4))->SaveBinary(kStream);
@@ -46,21 +47,22 @@ struct VType
 };
 struct FakeBox
 {
-    bool __thiscall FUN_00eae520(const FakeBox&) const;
+    bool __thiscall NiBox_OperatorEquals(const FakeBox&) const;
 };
 struct StandIn
 {
-    int __thiscall FUN_00ea07a0(const NiBoundingVolume&);
+    int __thiscall NiBoxBV_OperatorEquals(const NiBoundingVolume&);
 };
 // @fnv 0x00ea07a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBoxBV::operator== | NiBoxBV.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: kABV
-int __thiscall StandIn::FUN_00ea07a0(const NiBoundingVolume& kABV)
+int __thiscall StandIn::NiBoxBV_OperatorEquals(const NiBoundingVolume& kABV)
 {
     if (reinterpret_cast<const VType&>(kABV).f3() == 1)
     {
         if (reinterpret_cast<const FakeBox*>(reinterpret_cast<const char*>(&kABV) + 4)
-                ->FUN_00eae520(*reinterpret_cast<const FakeBox*>(reinterpret_cast<const char*>(this) + 4)))
+                ->NiBox_OperatorEquals(*reinterpret_cast<const FakeBox*>(reinterpret_cast<const char*>(this) + 4)))
             return 1;
     }
     return 0;
@@ -145,11 +147,11 @@ struct Isect
     int pad[0x14];
     void __thiscall InitRegion(const void* a, const void* b, float c, float d, float e, int f);
     void __thiscall Solve(const void* a, const void* b);
-    float __thiscall FUN_00eae6f0();
+    float __thiscall NiIntersector_GetContactTime();
     int __thiscall FUN_00be0aa0();
     const Pt3& __thiscall FUN_00eae700();
     const Pt3& __thiscall FUN_00eae710();
-    void __thiscall FUN_00eae6d0();
+    void __thiscall NiIntersector_Destructor();
 };
 // @fnv 0x00ea3950
 // pdb: NiBoxBV::BoxSphereFindIntersect | NiBoxBV.obj | fnv360_0822_retail, objrun, medium
@@ -160,10 +162,10 @@ bool FUN_00ea3950(float afLength, const void* pA, const void* pB, const void* pC
     Isect k;
     k.InitRegion(pA, pC, afLength, 0.001f, g_011c5aa8_arg1, 0x20);
     k.Solve(pB, pD);
-    *pfTime = k.FUN_00eae6f0();
+    *pfTime = k.NiIntersector_GetContactTime();
     if (k.FUN_00be0aa0() != 3 && k.FUN_00be0aa0() != 2)
     {
-        k.FUN_00eae6d0();
+        k.NiIntersector_Destructor();
         return false;
     }
     *pPoint = k.FUN_00eae700();
@@ -172,7 +174,7 @@ bool FUN_00ea3950(float afLength, const void* pA, const void* pB, const void* pC
         *pNormal = k.FUN_00eae710();
         *pNegNormal = -*pNormal;
     }
-    k.FUN_00eae6d0();
+    k.NiIntersector_Destructor();
     return true;
 }
 
@@ -219,12 +221,12 @@ struct Ea07Owner
     int m_00;
     Ea07Sub m_04;
     void __thiscall FUN_00a89af0(int a);
-    void __thiscall FUN_00ea07e0(int a);
+    void __thiscall NiSphereBV_LoadBinary(int a);
 };
 
 // @fnv 0x00ea07e0
-// Proposed name (inferred, medium confidence): NiSphereBV::LoadBinary
-void Ea07Owner::FUN_00ea07e0(int a)
+// name: inferred, medium confidence: NiSphereBV::LoadBinary
+void Ea07Owner::NiSphereBV_LoadBinary(int a)
 {
     this->FUN_00a89af0(a);
     m_04.WriteToStream(a);
@@ -250,25 +252,25 @@ struct PointPairState
     int unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c;
     void FUN_00eb3890(const void*, const void*, float, float, float, int);
     void Solve(const void*, const void*);
-    float FUN_00eae6f0();
+    float NiIntersector_GetContactTime();
     int FUN_00be0aa0();
     const Point& FUN_00eae700();
     const Point& FUN_00eae710();
-    void FUN_00eae6d0();
+    void NiIntersector_Destructor();
 };
 // @fnv 0x00ea3c50
 // pdb: NiBoxBV::BoxCapsuleFindIntersect | NiBoxBV.obj | fnv360_0822_retail, objrun, medium
 // pdb params: fTime, kBV0, kV0, kBV1, kV1, fIntrTime, kIntrPt, bCalcNormals, kNormal0, kNormal1
-bool FUN_00ea3c50(float length, const void* a, const void* b, const void* c, const void* d, float* pfTime, Point* point,
+bool NiBoxBV_BoxCapsuleFindIntersect(float length, const void* a, const void* b, const void* c, const void* d, float* pfTime, Point* point,
                   bool normals, Point* normal, Point* negative)
 {
     PointPairState isect;
     isect.FUN_00eb3890(a, c, length, DAT_01017d00, DAT_010141cc, 32);
     isect.Solve(b, d);
-    *pfTime = isect.FUN_00eae6f0();
+    *pfTime = isect.NiIntersector_GetContactTime();
     if (isect.FUN_00be0aa0() != 3 && isect.FUN_00be0aa0() != 2)
     {
-        isect.FUN_00eae6d0();
+        isect.NiIntersector_Destructor();
         return false;
     }
     *point = isect.FUN_00eae700();
@@ -277,7 +279,7 @@ bool FUN_00ea3c50(float length, const void* a, const void* b, const void* c, con
         *normal = isect.FUN_00eae710();
         *negative = -*normal;
     }
-    isect.FUN_00eae6d0();
+    isect.NiIntersector_Destructor();
     return true;
 }
 
@@ -1664,13 +1666,13 @@ struct NiBoundingVolume
 struct NiBoxBV : NiBoundingVolume
 {
     NiBoxBV();
-    void FUN_00ea08a0(const NiBoundingVolume& kABV);
+    void Copy(const NiBoundingVolume& kABV);
 };
 
 // @fnv 0x00ea08a0
 // pdb: NiBoxBV::Copy | NiBoxBV.obj | fnv360_0822_retail, objrun, medium
 // pdb params: kABV
-void NiBoxBV::FUN_00ea08a0(const NiBoundingVolume& kABV)
+void NiBoxBV::Copy(const NiBoundingVolume& kABV)
 {
     NiBoxBV* kBBV = this;
     memcpy((char*)kBBV + 4, (const char*)&kABV + 4, 60);
@@ -1777,8 +1779,8 @@ struct FnvStringArray
     unsigned short count;
     unsigned short unk0c;
     unsigned short growth;
-    void FUN_0096ad30(unsigned int newCapacity);
-    void FUN_0096ae90(unsigned int index, const char** value);
+    void NiTArray_SetSize_3(unsigned int newCapacity);
+    void NiTArray_SetAt(unsigned int index, const char** value);
 };
 struct FnvTextProcessor
 {
@@ -1796,8 +1798,8 @@ void FnvTextProcessor::AddString(const char* text, FnvStringArray* array)
     FUN_00a305b0((char*)text, length, &DAT_010f1844, q);
     unsigned int index = array->count;
     if (index >= array->capacity)
-        array->FUN_0096ad30(index + array->growth);
-    array->FUN_0096ae90(index, &text);
+        array->NiTArray_SetSize_3(index + array->growth);
+    array->NiTArray_SetAt(index, &text);
 }
 
 struct SolPoint
@@ -2109,11 +2111,11 @@ struct BoundTriPoint : ReworkPoint {
     ReworkPoint& FUN_00432b70(const ReworkPoint& r) { x+=r.x;y+=r.y;z+=r.z;return *this; }
     ReworkPoint FUN_00422970(const ReworkPoint& r) const { return ReworkPoint(x+r.x,y+r.y,z+r.z); }
 };
-inline ReworkPoint __cdecl FUN_00468cd0(float f, const ReworkPoint& v) { return ReworkPoint(f * v.x, f * v.y, f * v.z); }
+inline ReworkPoint __cdecl OperatorMultiply(float f, const ReworkPoint& v) { return ReworkPoint(f * v.x, f * v.y, f * v.z); }
 struct TargetNormal : ReworkPoint { void FUN_00468d00(); };
 // pdb: NiBoxBV::BoxTriFindIntersect | NiBoxBV.obj | fnv360_0822_retail, objrun, medium
 // pdb params: fTime, kBV0, kV0, kVert0, kVert1, kVert2, kV1, fIntrTime, kIntrPt, bCalcNormals, kNormal0, kNormal1
-bool __cdecl FUN_00ea3d60(float maxTime, const ReworkBox& box, const ReworkPoint& vel0, const ReworkPoint& p0,
+bool __cdecl NiBoxBV_BoxTriFindIntersect(float maxTime, const ReworkBox& box, const ReworkPoint& vel0, const ReworkPoint& p0,
                           const ReworkPoint& p1, const ReworkPoint& p2, const ReworkPoint& vel1, float& hitTime,
                           ReworkPoint& hitPoint, bool wantNormals, ReworkPoint& normal0, ReworkPoint& normal1)
 {
@@ -3007,7 +3009,7 @@ bool __cdecl FUN_00ea3d60(float maxTime, const ReworkBox& box, const ReworkPoint
     {
     case 0: {
         // the centroid factor one third is a named float constant in the image
-        hitPoint = FUN_00468cd0(0.5f, ((const BoundTriPoint&)(FUN_00468cd0(DAT_00f723d0, ((const BoundTriPoint&)(((const BoundTriPoint&)(p0)).FUN_00422970(p1))).FUN_00422970(p2)))).FUN_00422970(bv.GetNavMeshData()));
+        hitPoint = OperatorMultiply(0.5f, ((const BoundTriPoint&)(OperatorMultiply(DAT_00f723d0, ((const BoundTriPoint&)(((const BoundTriPoint&)(p0)).FUN_00422970(p1))).FUN_00422970(p2)))).FUN_00422970(bv.GetNavMeshData()));
         break;
     }
     case 1: {
@@ -3050,11 +3052,11 @@ bool __cdecl FUN_00ea3d60(float maxTime, const ReworkBox& box, const ReworkPoint
     case 3:
     case 4: {
         if (hitEdge == 0)
-            hitPoint = ((const BoundTriPoint&)(p0)).FUN_00422970(FUN_00468cd0(hitTime, vel1));
+            hitPoint = ((const BoundTriPoint&)(p0)).FUN_00422970(OperatorMultiply(hitTime, vel1));
         else if (hitEdge == 1)
-            hitPoint = ((const BoundTriPoint&)(((const BoundTriPoint&)(p0)).FUN_00422970(FUN_00468cd0(hitTime, vel1)))).FUN_00422970(vEdge[0]);
+            hitPoint = ((const BoundTriPoint&)(((const BoundTriPoint&)(p0)).FUN_00422970(OperatorMultiply(hitTime, vel1)))).FUN_00422970(vEdge[0]);
         else
-            hitPoint = ((const BoundTriPoint&)(((const BoundTriPoint&)(p0)).FUN_00422970(FUN_00468cd0(hitTime, vel1)))).FUN_00422970(vEdge[1]);
+            hitPoint = ((const BoundTriPoint&)(((const BoundTriPoint&)(p0)).FUN_00422970(OperatorMultiply(hitTime, vel1)))).FUN_00422970(vEdge[1]);
         break;
     }
     case 5: {
@@ -3074,7 +3076,7 @@ bool __cdecl FUN_00ea3d60(float maxTime, const ReworkBox& box, const ReworkPoint
             else
                 (x[2]) = 0.0f;
         }
-        ((BoundTriPoint&)vDelta).FUN_00432b70(FUN_00468cd0(hitTime, vRelVel));
+        ((BoundTriPoint&)vDelta).FUN_00432b70(OperatorMultiply(hitTime, vRelVel));
         vDCrossE[0] = ((const BoundTriPoint&)vDelta).FUN_00475280(vEdge[0]);
         nDotDE[0] = ((const BoundTriPoint&)vC00).FUN_00475250(vDCrossE[0]);
         nDotAE[0][0] = ((const BoundTriPoint&)vC00).FUN_00475250(vC00);
@@ -3114,7 +3116,7 @@ bool __cdecl FUN_00ea3d60(float maxTime, const ReworkBox& box, const ReworkPoint
             else
                 (x[2]) = 0.0f;
         }
-        ((BoundTriPoint&)vDelta).FUN_00432b70(FUN_00468cd0(hitTime, vRelVel));
+        ((BoundTriPoint&)vDelta).FUN_00432b70(OperatorMultiply(hitTime, vRelVel));
         vDCrossE[1] = ((const BoundTriPoint&)vDelta).FUN_00475280(vEdge[1]);
         nDotDE[1] = ((const BoundTriPoint&)vC01).FUN_00475250(vDCrossE[1]);
         nDotAE[0][1] = ((const BoundTriPoint&)vC01).FUN_00475250(vC01);
@@ -3159,7 +3161,7 @@ bool __cdecl FUN_00ea3d60(float maxTime, const ReworkBox& box, const ReworkPoint
             else
                 (x[2]) = 0.0f;
         }
-        ((BoundTriPoint&)vDelta).FUN_00432b70(FUN_00468cd0(hitTime, vRelVel));
+        ((BoundTriPoint&)vDelta).FUN_00432b70(OperatorMultiply(hitTime, vRelVel));
         vDCrossE[2] = ((const BoundTriPoint&)vDelta).FUN_00475280(vEdge[2]);
         nDotDE[2] = ((const BoundTriPoint&)vC02).FUN_00475250(vDCrossE[2]);
         nDotAE[0][2] = ((const BoundTriPoint&)vC02).FUN_00475250(vC02);
@@ -3199,7 +3201,7 @@ bool __cdecl FUN_00ea3d60(float maxTime, const ReworkBox& box, const ReworkPoint
             else
                 (x[2]) = 0.0f;
         }
-        ((BoundTriPoint&)vDelta).FUN_00432b70(FUN_00468cd0(hitTime, vRelVel));
+        ((BoundTriPoint&)vDelta).FUN_00432b70(OperatorMultiply(hitTime, vRelVel));
         vDCrossE[0] = ((const BoundTriPoint&)vDelta).FUN_00475280(vEdge[0]);
         nDotDE[0] = ((const BoundTriPoint&)vC10).FUN_00475250(vDCrossE[0]);
         nDotAE[0][0] = ((const BoundTriPoint&)vC10).FUN_00475250(vC00);
@@ -3239,7 +3241,7 @@ bool __cdecl FUN_00ea3d60(float maxTime, const ReworkBox& box, const ReworkPoint
             else
                 (x[2]) = 0.0f;
         }
-        ((BoundTriPoint&)vDelta).FUN_00432b70(FUN_00468cd0(hitTime, vRelVel));
+        ((BoundTriPoint&)vDelta).FUN_00432b70(OperatorMultiply(hitTime, vRelVel));
         vDCrossE[1] = ((const BoundTriPoint&)vDelta).FUN_00475280(vEdge[1]);
         nDotDE[1] = ((const BoundTriPoint&)vC11).FUN_00475250(vDCrossE[1]);
         nDotAE[0][1] = ((const BoundTriPoint&)vC11).FUN_00475250(vC01);
@@ -3284,7 +3286,7 @@ bool __cdecl FUN_00ea3d60(float maxTime, const ReworkBox& box, const ReworkPoint
             else
                 (x[2]) = 0.0f;
         }
-        ((BoundTriPoint&)vDelta).FUN_00432b70(FUN_00468cd0(hitTime, vRelVel));
+        ((BoundTriPoint&)vDelta).FUN_00432b70(OperatorMultiply(hitTime, vRelVel));
         vDCrossE[2] = ((const BoundTriPoint&)vDelta).FUN_00475280(vEdge[2]);
         nDotDE[2] = ((const BoundTriPoint&)vC12).FUN_00475250(vDCrossE[2]);
         nDotAE[0][2] = ((const BoundTriPoint&)vC12).FUN_00475250(vC02);
@@ -3324,7 +3326,7 @@ bool __cdecl FUN_00ea3d60(float maxTime, const ReworkBox& box, const ReworkPoint
             else
                 (x[1]) = 0.0f;
         }
-        ((BoundTriPoint&)vDelta).FUN_00432b70(FUN_00468cd0(hitTime, vRelVel));
+        ((BoundTriPoint&)vDelta).FUN_00432b70(OperatorMultiply(hitTime, vRelVel));
         vDCrossE[0] = ((const BoundTriPoint&)vDelta).FUN_00475280(vEdge[0]);
         nDotDE[0] = ((const BoundTriPoint&)vC20).FUN_00475250(vDCrossE[0]);
         nDotAE[0][0] = ((const BoundTriPoint&)vC20).FUN_00475250(vC00);
@@ -3364,7 +3366,7 @@ bool __cdecl FUN_00ea3d60(float maxTime, const ReworkBox& box, const ReworkPoint
             else
                 (x[1]) = 0.0f;
         }
-        ((BoundTriPoint&)vDelta).FUN_00432b70(FUN_00468cd0(hitTime, vRelVel));
+        ((BoundTriPoint&)vDelta).FUN_00432b70(OperatorMultiply(hitTime, vRelVel));
         vDCrossE[1] = ((const BoundTriPoint&)vDelta).FUN_00475280(vEdge[1]);
         nDotDE[1] = ((const BoundTriPoint&)vC21).FUN_00475250(vDCrossE[1]);
         nDotAE[0][1] = ((const BoundTriPoint&)vC21).FUN_00475250(vC01);
@@ -3409,7 +3411,7 @@ bool __cdecl FUN_00ea3d60(float maxTime, const ReworkBox& box, const ReworkPoint
             else
                 (x[1]) = 0.0f;
         }
-        ((BoundTriPoint&)vDelta).FUN_00432b70(FUN_00468cd0(hitTime, vRelVel));
+        ((BoundTriPoint&)vDelta).FUN_00432b70(OperatorMultiply(hitTime, vRelVel));
         vDCrossE[2] = ((const BoundTriPoint&)vDelta).FUN_00475280(vEdge[2]);
         nDotDE[2] = ((const BoundTriPoint&)vC22).FUN_00475250(vDCrossE[2]);
         nDotAE[0][2] = ((const BoundTriPoint&)vC22).FUN_00475250(vC02);
@@ -3540,7 +3542,7 @@ void __cdecl NiBoxBV_RefinePoint(float fTime, const SweepBox* pkBox0, const Swee
 // @fnv 0x00ea7d40
 // pdb: NiBoxBV::BoxBoxFindIntersect | NiBoxBV.obj | fnv360_0822_retail, objrun, medium
 // pdb params: fTime, kBV0, kV0, kBV1, kV1, fIntrTime, kIntrPt, bCalcNormals, kNormal0, kNormal1
-bool __cdecl FUN_00ea7d40(float maxTime, const SweepBox& box0, const SweepPoint& vel0, const SweepBox& box1,
+bool __cdecl NiBoxBV_BoxBoxFindIntersect(float maxTime, const SweepBox& box0, const SweepPoint& vel0, const SweepBox& box1,
                           const SweepPoint& vel1, float& hitTime, SweepPoint& hitPoint, bool wantNormals,
                           SweepPoint& normal0, SweepPoint& normal1)
 {

@@ -9,7 +9,7 @@
 // @f3 0x00943180
 // Proposed name (inferred, low confidence): updateNamedVariantClassName
 namespace f3m_00943180 {
-// FUN_00943250 = Havok 5.5.0 hkCompatUtil::updateNamedVariantClassName(hkArray<hkVariant>&, const ClassRename*,
+// updateRootLevelContainerClassNames = Havok 5.5.0 hkCompatUtil::updateNamedVariantClassName(hkArray<hkVariant>&, const ClassRename*,
 // hkObjectUpdateTracker&) (hkCompat.lib, hkCompatUtil.obj, hkCompatUtil.cpp lines 44-65). The stock release object is
 // byte-exact against the game (dl\hkmap_release_multithreaded_open.tsv, 226 bytes).
 // Source: Havok 5.5.0 SDK (approved source): hkCompatUtil.h and the headers it includes (hkClass, hkClassMemberAccessor,
@@ -18,9 +18,9 @@ namespace f3m_00943180 {
 // functions of the object in file order, from the hybrid object's line records and locals (tools\hkobj.py):
 //   FUN_00943180 = file-local updateNamedVariantClassName(hkVariant&, ...)   (lines 16-32, 116 bytes release)
 //   FUN_00943200 = file-local updateAllNamedVariantsClassName(...)           (lines 34-42, 67 bytes release)
-//   FUN_00943250 = hkCompatUtil::updateNamedVariantClassName(hkArray&, ...)  (lines 44-65, 226 bytes release)
+//   updateRootLevelContainerClassNames = hkCompatUtil::updateNamedVariantClassName(hkArray&, ...)  (lines 44-65, 226 bytes release)
 // The FUN_ names are the project's game-address names for the Havok functions (the real caller of the two file-local
-// functions is FUN_00943250, which is in this file). Nothing else is invented: no extra locals, helpers or casts.
+// functions is updateRootLevelContainerClassNames, which is in this file). Nothing else is invented: no extra locals, helpers or casts.
 namespace f3m_00943180 {
 typedef float  hkReal;
 typedef signed short	hkInt16;
@@ -568,7 +568,7 @@ static void FUN_00943200( hkClassMemberAccessor::SimpleArray& namedVariantsArray
 	}
 }
 
-void __cdecl FUN_00943250( hkArray<hkVariant>& objectsInOut, const hkVersionRegistry::ClassRename* renames, hkObjectUpdateTracker& tracker )
+void __cdecl updateRootLevelContainerClassNames( hkArray<hkVariant>& objectsInOut, const hkVersionRegistry::ClassRename* renames, hkObjectUpdateTracker& tracker )
 {
 	if( renames->oldName == 0 )
 	{

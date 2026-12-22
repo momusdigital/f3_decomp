@@ -123,7 +123,7 @@ struct TCEq : NiObject
 // @fnv 0x00a6cc80
 // pdb: NiTimeController::IsEqual | NiTimeController.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkObject
-bool __fastcall FUN_00a6cc80(TCEq* pThis, int edx, NiObject* pkObject)
+bool __fastcall NiTimeController_IsEqual(TCEq* pThis, int edx, NiObject* pkObject)
 {
     TCEq* pkControl = (TCEq*)pkObject;
     if (pThis->IsSameAs(pkObject) && pThis->m_uiObjectFlags == pkControl->m_uiObjectFlags &&
@@ -182,8 +182,8 @@ struct TCReg : NiObject
 };
 // Registers the object's streamables with kStream, then registers the streamables of the stored NiObject if present; returns false if the base registration fails.
 // @fnv 0x00a6d0f0
-// Proposed name (inferred, medium confidence): NiTimeController::RegisterStreamables
-bool __fastcall FUN_00a6d0f0(TCReg* p, int edx, NiStream& kStream)
+// name: inferred, medium confidence: NiTimeController::RegisterStreamables
+bool __fastcall NiTimeController_RegisterStreamables(TCReg* p, int edx, NiStream& kStream)
 {
     if (!p->NiObject::RegisterStreamables(kStream))
         return false;
@@ -466,7 +466,7 @@ extern int DAT_011f4280;
 // @fnv 0x00a6d2d0
 // pdb: NiTimeController::StartAnimations | NiTimeController.obj | fnv360_0822_debug, caller, medium
 // pdb params: pkObj
-void __cdecl FUN_00a6d2d0(TCTimeNode* obj)
+void __cdecl NiTimeController_StartAnimations_2(TCTimeNode* obj)
 {
     TCTimeNode* p = obj->m_pChildObject;
     while (p != 0)
@@ -496,7 +496,7 @@ found:
     {
         item = GetNextItem(pListLink);
         if (item != 0 && item->m_pChildObject != 0)
-            FUN_00a6d2d0(item);
+            NiTimeController_StartAnimations_2(item);
     } while (pListLink != 0);
 
 after_list:
@@ -506,7 +506,7 @@ after_list:
         {
             item = obj->m_ppItems[i];
             if (item != 0)
-                FUN_00a6d2d0(item);
+                NiTimeController_StartAnimations_2(item);
         }
     }
 }
@@ -514,12 +514,12 @@ after_list:
 
 struct NiTimeController_Luna : NiTimeController
 {
-    void FUN_00a6d5e0(NiStream& kStream);
+    void NiTimeController_LoadBinary(NiStream& kStream);
 };
 // Loads a time controller from a stream: base object, flags, frequency, phase, key times, and version-dependent flag fixups.
 // @fnv 0x00a6d5e0
-// Proposed name (inferred, medium confidence): NiTimeController::LoadBinary
-void NiTimeController_Luna::FUN_00a6d5e0(NiStream& kStream)
+// name: inferred, medium confidence: NiTimeController::LoadBinary
+void NiTimeController_Luna::NiTimeController_LoadBinary(NiStream& kStream)
 {
     NiObject::LoadBinary(kStream);
     kStream.ResetStreamState();
@@ -782,11 +782,11 @@ template <class T> inline void Save_a6d730(Stream_a6d730& stream, T& value)
 struct FUN_00a6d730_shell : NiTimeController
 {
     void FUN_00a89af0(Stream_a6d730&);
-    void FUN_00a6d730(Stream_a6d730&);
+    void NiTimeController_SaveBinary(Stream_a6d730&);
 };
 // @fnv 0x00a6d730
-// Proposed name (inferred, medium confidence): NiTimeController::SaveBinary
-void FUN_00a6d730_shell::FUN_00a6d730(Stream_a6d730& stream)
+// name: inferred, medium confidence: NiTimeController::SaveBinary
+void FUN_00a6d730_shell::NiTimeController_SaveBinary(Stream_a6d730& stream)
 {
     FUN_00a89af0(stream);
     NiTimeController* next = m_spNextController.m_pObject;
@@ -803,12 +803,12 @@ void FUN_00a6d730_shell::FUN_00a6d730(Stream_a6d730& stream)
 
 extern const char* DAT_011f49e4;
 
-char* __cdecl FUN_00a7d330(const char*);
-char* __cdecl FUN_00a7d550(const char*, float);
-char* __cdecl FUN_00a7d5a0(const char*, void*);
+char* __cdecl NiGetViewerString_2(const char*);
+char* __cdecl NiGetViewerString_8(const char*, float);
+char* __cdecl NiGetViewerString_3(const char*, void*);
 char* __cdecl BuildAppTimeOrInitString(const char*, int);
-char* __cdecl FUN_00a6d190(const char*, int);
-char* __cdecl FUN_00a7d370(const char*, bool);
+char* __cdecl NiTimeController_GetViewerString(const char*, int);
+char* __cdecl NiGetViewerString(const char*, bool);
 
 template <class T, class Allocator = NiTMallocInterface<T> > class NiTPrimitiveArray : public NiTArray<T, Allocator>
 {
@@ -833,30 +833,30 @@ class NiViewerStringsArray : public NiTPrimitiveArray<char*>
 class TCController : public NiTimeController
 {
   public:
-    void FUN_00a6d830(NiViewerStringsArray* pkViewerStrings);
+    void NiTimeController_GetViewerStrings(NiViewerStringsArray* pkViewerStrings);
 };
 
 // @fnv 0x00a6d830
 // pdb: NiTimeController::GetViewerStrings | NiTimeController.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkStrings
-void TCController::FUN_00a6d830(NiViewerStringsArray* pkViewerStrings)
+void TCController::NiTimeController_GetViewerStrings(NiViewerStringsArray* pkViewerStrings)
 {
-    pkViewerStrings->Add(FUN_00a7d330(DAT_011f49e4));
-    pkViewerStrings->Add(FUN_00a7d550("m_fFrequency", m_fFrequency));
-    pkViewerStrings->Add(FUN_00a7d550("m_fPhase", m_fPhase));
-    pkViewerStrings->Add(FUN_00a7d550("m_fLoKeyTime", m_fLoKeyTime));
-    pkViewerStrings->Add(FUN_00a7d550("m_fHiKeyTime", m_fHiKeyTime));
-    pkViewerStrings->Add(FUN_00a7d550("m_fStartTime", m_fStartTime));
-    pkViewerStrings->Add(FUN_00a7d550("m_fLastTime", m_fLastTime));
-    pkViewerStrings->Add(FUN_00a7d5a0("m_pkTarget", m_pkTarget));
+    pkViewerStrings->Add(NiGetViewerString_2(DAT_011f49e4));
+    pkViewerStrings->Add(NiGetViewerString_8("m_fFrequency", m_fFrequency));
+    pkViewerStrings->Add(NiGetViewerString_8("m_fPhase", m_fPhase));
+    pkViewerStrings->Add(NiGetViewerString_8("m_fLoKeyTime", m_fLoKeyTime));
+    pkViewerStrings->Add(NiGetViewerString_8("m_fHiKeyTime", m_fHiKeyTime));
+    pkViewerStrings->Add(NiGetViewerString_8("m_fStartTime", m_fStartTime));
+    pkViewerStrings->Add(NiGetViewerString_8("m_fLastTime", m_fLastTime));
+    pkViewerStrings->Add(NiGetViewerString_3("m_pkTarget", m_pkTarget));
     int iAnimType = m_uiObjectFlags & 1;
     pkViewerStrings->Add(BuildAppTimeOrInitString("anim type", iAnimType));
     int iCycleType = (m_uiObjectFlags >> 1) & 3;
-    pkViewerStrings->Add(FUN_00a6d190("cycle type", iCycleType));
+    pkViewerStrings->Add(NiTimeController_GetViewerString("cycle type", iCycleType));
     bool bActive = (m_uiObjectFlags >> 3) & 1;
-    pkViewerStrings->Add(FUN_00a7d370("Active", bActive));
+    pkViewerStrings->Add(NiGetViewerString("Active", bActive));
     bool bBack = (m_uiObjectFlags >> 4) & 1;
-    pkViewerStrings->Add(FUN_00a7d370("Play Backwards", bBack));
+    pkViewerStrings->Add(NiGetViewerString("Play Backwards", bBack));
 }
 
 class NiTimeControllerA362
@@ -1076,7 +1076,7 @@ int __cdecl NiSprintf(char*, unsigned int, const char*, ...);
 // @fnv 0x00a6d190
 // pdb: NiTimeController::GetViewerString | NiTimeController.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pcPrefix, eType
-char* __cdecl FUN_00a6d190(const char* pcPrefix, int eType)
+char* __cdecl NiTimeController_GetViewerString(const char* pcPrefix, int eType)
 {
     unsigned int uiLen = (unsigned int)strlen(pcPrefix) + 11;
     char* pcString = (char*)_NiMalloc(uiLen);
@@ -1156,12 +1156,12 @@ class NiObjCM : public NiRefObject
 class NiTimeControllerCM : public NiTimeController
 {
   public:
-    void FUN_00a6cfe0(NiTimeController* pkDest, CloningProcess& kCloning);
+    void NiTimeController_CopyMembers(NiTimeController* pkDest, CloningProcess& kCloning);
 };
 
 // @fnv 0x00a6cfe0
-// Proposed name (inferred, medium confidence): NiTimeController::CopyMembers
-void NiTimeControllerCM::FUN_00a6cfe0(NiTimeController* pkDest, CloningProcess& kCloning)
+// name: inferred, medium confidence: NiTimeController::CopyMembers
+void NiTimeControllerCM::NiTimeController_CopyMembers(NiTimeController* pkDest, CloningProcess& kCloning)
 {
     NiObject::CopyMemberData(pkDest, kCloning);
     pkDest->m_uiObjectFlags = m_uiObjectFlags;

@@ -38,7 +38,7 @@ void __stdcall FUN_00d1df10(int, int)
 // @fnv 0x00d1df20
 // pdb: hkDisplayCapsule::getWireframeGeometry | hkDisplayCapsule.obj | fnv360_0822_retail, vtable, medium
 // pdb params: lines, a
-void __stdcall FUN_00d1df20(int)
+void __stdcall hkDisplayCapsule_getWireframeGeometry(int)
 {}
 
 // @fnv 0x00d1df30

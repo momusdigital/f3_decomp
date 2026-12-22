@@ -62,7 +62,7 @@ struct BSAudio
     Allocator* allocator;
 };
 void* __cdecl FUN_00c85750();
-void* __cdecl FUN_00d65910(void* context);
+void* __cdecl hkpMousePickingViewer_create(void* context);
 struct FUN_00dd9380_class
 {
     void* FUN_00dd9380(const char*, void*);
@@ -71,7 +71,7 @@ struct hkProcessFactory : FUN_00dd9380_class
 {
 };
 extern hkProcessFactory* FUN_00dd9380;
-extern void* __cdecl FUN_00d65910(void*);
+extern void* __cdecl hkpMousePickingViewer_create(void*);
 struct FUN_00d652a0_cls
 {
     virtual void v00() = 0;
@@ -85,7 +85,7 @@ struct FUN_00d652a0_cls
     int m_10;
     int m_14;
     int m_18;
-    void FUN_00d652a0(int arg);
+    void hkpShapeDisplayViewer_synchronizeTransforms(int arg);
 };
 struct BSAudio;
 struct D66180PropertyValue
@@ -164,7 +164,7 @@ static inline bool HasProperty(const S_00c6d840* props, int key)
     }
     return false;
 }
-static int FUN_00d652c0(S_00c6d840* props, bool checkOverride, bool* usedDefault);
+static int InitHkClass_hkxMesh_2(S_00c6d840* props, bool checkOverride, bool* usedDefault);
 struct ShapeList
 {
     struct ShapeItem** data;
@@ -242,7 +242,7 @@ struct Watch2_d65f
 };
 struct Agent_d65f
 {
-    void FUN_00c917a0(Listener_d65f* listener);
+    void hkpWorld_removeEntityListener(Listener_d65f* listener);
     void ClearValue(Watch2_d65f* watch);
 };
 struct Node_d65f
@@ -301,7 +301,7 @@ struct TtShapeDisplayInner
     bool m_flag34;
 
     TtShapeDisplayOuter* GetOuter();
-    void FUN_00d65520(int arg);
+    void hkpShapeDisplayViewer_postSimulationCallback(int arg);
 };
 struct TtShapeDisplayOuter : TtShapeDisplayBase, TtShapeDisplayInner
 {
@@ -322,21 +322,21 @@ static void __forceinline TtPushEvent(const char* name)
         data->m_cur = rec + 1;
     }
 }
-// sub ecx,8; jmp FUN_00d661f0: adjustor thunk from multiple inheritance.
+// sub ecx,8; jmp InitHkClass_hkConstraintInstance_2: adjustor thunk from multiple inheritance.
 struct PrimaryBase
 {
-    virtual void FUN_00d661f0();
+    virtual void InitHkClass_hkConstraintInstance_2();
     int unk04;
 };
 struct SecondaryBase
 {
-    virtual void FUN_00d661f0();
+    virtual void InitHkClass_hkConstraintInstance_2();
 };
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d661f0
-    virtual void FUN_00d661f0();
+    virtual void InitHkClass_hkConstraintInstance_2();
 };
 Derived::Derived()
 {}
@@ -553,7 +553,7 @@ struct S65_Param : S_00c6d840
     {
         return FindEntry(key, 0).integer();
     }
-    S65_Pair FUN_00cd2a50(int key);
+    S65_Pair hkpWorldObject_removeProperty(int key);
     bool has(int key) const
     {
         for (int i = 0; i < m_uiItemCount; ++i)
@@ -654,7 +654,7 @@ struct S65_Item
     S65_IntArr arr;
 };
 
-static void* FUN_00d652c0(S65_Param* p, bool flag, unsigned char* out)
+static void* InitHkClass_hkxMesh_2(S65_Param* p, bool flag, unsigned char* out)
 {
     void* base = p->pointerProperty(0x1135);
     void* alt = p->pointerProperty(0x1235);
@@ -697,7 +697,7 @@ struct S65_Prim
 };
 struct S65_Sec
 {
-    virtual void FUN_00d65ad0(S65_Param* param);
+    virtual void hkpShapeDisplayViewer_entityAddedCallback(S65_Param* param);
 };
 struct S65_Self : S65_Prim, S65_Sec
 {
@@ -719,7 +719,7 @@ struct S65_Self : S65_Prim, S65_Sec
     int t40;
     int f44;
     int f48;
-    void FUN_00d65ad0(S65_Param* param);
+    void hkpShapeDisplayViewer_entityAddedCallback(S65_Param* param);
 };
 
 inline void* operator new(unsigned int, void* p)
@@ -728,7 +728,7 @@ inline void* operator new(unsigned int, void* p)
 }
 
 // @f3 0x009f29e0
-// Proposed name (inferred, medium confidence): hkpShapeDisplayViewer::entityAddedCallback
+// name: inferred, medium confidence: hkpShapeDisplayViewer::entityAddedCallback
 struct DisplayValue
 {
     unsigned __int64 bits;
@@ -770,7 +770,7 @@ struct DisplayBody
     int bdc;
     DisplayTransform transform;
     DisplayValue* FUN_00477900(DisplayValue* out, int key) const;
-    DisplayValue* FUN_009317a0(DisplayValue* out, int key);
+    DisplayValue* hkpWorldObject_removeProperty(DisplayValue* out, int key);
     __forceinline void* property(int key)
     {
         DisplayValue out;
@@ -779,7 +779,7 @@ struct DisplayBody
     __forceinline void remove(int key)
     {
         DisplayValue out;
-        FUN_009317a0(&out, key);
+        hkpWorldObject_removeProperty(&out, key);
     }
     __forceinline bool has(int key) const
     {
@@ -792,13 +792,13 @@ struct DisplayBody
 struct DisplayMap
 {
     int data, size, mask;
-    unsigned int FUN_009227d0(void* key, unsigned int def) const;
-    int FUN_00922710(void* key, unsigned int value);
+    unsigned int hkMapBase_getWithDefault(void* key, unsigned int def) const;
+    int hkMapBase_insert(void* key, unsigned int value);
 };
 struct DisplayPool
 {
     void* FUN_008f6d30(int bytes, int alignment);
-    void FUN_008f6d90(void* p, int bytes, int category);
+    void hkThreadMemory_deallocateChunk(void* p, int bytes, int category);
 };
 extern unsigned long DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -807,8 +807,8 @@ extern int DAT_01169800;
 extern int DAT_01169804;
 extern const char DAT_00e80bd4[];
 extern const char DAT_00e80d50[];
-extern "C" void __cdecl FUN_00901f10(S65_IntArr* arr, int elemSize);
-extern "C" void* __cdecl FUN_009f3010(DisplayBody* body);
+extern "C" void __cdecl hkArrayUtil__reserveMore(S65_IntArr* arr, int elemSize);
+extern "C" void* __cdecl hkpShapeDisplayViewer_getId(DisplayBody* body);
 struct DisplayReference
 {
     virtual ~DisplayReference() {}
@@ -840,7 +840,7 @@ struct DisplayStream : DisplayReference
 {
     void* writer;
     DisplayStream(char* buffer,int size);
-    void FUN_00943710(const char* text);
+    void hkOstream_OperatorShiftLeft_3(const char* text);
     virtual ~DisplayStream();
 };
 extern S65_Err* DAT_010f3364;
@@ -859,7 +859,7 @@ struct DisplayNewGeometry : DisplayReference
         translation.f[0]=translation.f[1]=translation.f[2]=translation.f[3]=0.0f;
     }
 };
-void S65_Self::FUN_00d65ad0(S65_Param* param)
+void S65_Self::hkpShapeDisplayViewer_entityAddedCallback(S65_Param* param)
 {
     DisplayBody* body = reinterpret_cast<DisplayBody*>(param);
     DisplayValue propertyScratch;
@@ -894,14 +894,14 @@ void S65_Self::FUN_00d65ad0(S65_Param* param)
     bool alreadyCreated = false;
     if (b3a)
     {
-        unsigned int used = reinterpret_cast<DisplayMap&>(sub2c).FUN_009227d0(shape, 0);
+        unsigned int used = reinterpret_cast<DisplayMap&>(sub2c).hkMapBase_getWithDefault(shape, 0);
         alreadyCreated = used > 0;
         if (!used)
-            reinterpret_cast<DisplayMap&>(sub2c).FUN_00922710(shape, 1);
+            reinterpret_cast<DisplayMap&>(sub2c).hkMapBase_insert(shape, 1);
     }
     unsigned int instance = 0;
     if (b39)
-        instance = reinterpret_cast<DisplayMap&>(sub14).FUN_009227d0(shape, 0);
+        instance = reinterpret_cast<DisplayMap&>(sub14).hkMapBase_getWithDefault(shape, 0);
     S65_Vec geometries;
     geometries.data = geometries.inlineBuf;
     geometries.count = 0;
@@ -923,7 +923,7 @@ void S65_Self::FUN_00d65ad0(S65_Param* param)
                 {
                     __declspec(align(16)) char report[512];
                     { DisplayStream stream(report,512);
-                    stream.FUN_00943710(DAT_00e80bd4);
+                    stream.hkOstream_OperatorShiftLeft_3(DAT_00e80bd4);
                     DAT_010f3364->d0c(0, -1, report, DAT_00e80d50, 0x10f);
                     }
                     --geometries.count;
@@ -940,7 +940,7 @@ void S65_Self::FUN_00d65ad0(S65_Param* param)
         {
             deleteRaw = once == 0;
             if (shared)
-                body->FUN_009317a0(&propertyScratch, 0x1131);
+                body->hkpWorldObject_removeProperty(&propertyScratch, 0x1131);
             DisplayPool* pool=static_cast<DisplayPool*>(TlsGetValue(DAT_010f3170));
             DisplayReference* memory=static_cast<DisplayReference*>(pool->FUN_008f6d30(0x60,8));
             memory->allocSize=0x60;
@@ -949,10 +949,10 @@ void S65_Self::FUN_00d65ad0(S65_Param* param)
             geometries.data[geometries.count++] = (S65_Elem*)geometry;
         }
     }
-    void* id = FUN_009f3010(body);
+    void* id = hkpShapeDisplayViewer_getId(body);
     S65_IntArr* ids = &item->arr;
     if (ids->count == (ids->cap & 0x3fffffff))
-        FUN_00901f10(ids, 4);
+        hkArrayUtil__reserveMore(ids, 4);
     ids->data[ids->count++] = (int)id;
     if (!instance)
     {
@@ -961,8 +961,8 @@ void S65_Self::FUN_00d65ad0(S65_Param* param)
             reinterpret_cast<DisplayHost*>(host)->add(geometries, body->transform, (unsigned long)id, DAT_011697fc, (unsigned long)shape);
             if (b39)
             {
-                reinterpret_cast<DisplayMap&>(sub14).FUN_00922710(shape, (unsigned int)id);
-                reinterpret_cast<DisplayMap&>(sub20).FUN_00922710(shape, 1);
+                reinterpret_cast<DisplayMap&>(sub14).hkMapBase_insert(shape, (unsigned int)id);
+                reinterpret_cast<DisplayMap&>(sub20).hkMapBase_insert(shape, 1);
             }
             int color = (int)body->property(0x1130);
             if (color == 0 && b3d)
@@ -973,8 +973,8 @@ void S65_Self::FUN_00d65ad0(S65_Param* param)
     }
     else
     {
-        unsigned int count = reinterpret_cast<DisplayMap&>(sub20).FUN_009227d0(shape, 1) + 1;
-        reinterpret_cast<DisplayMap&>(sub20).FUN_00922710(shape, count);
+        unsigned int count = reinterpret_cast<DisplayMap&>(sub20).hkMapBase_getWithDefault(shape, 1) + 1;
+        reinterpret_cast<DisplayMap&>(sub20).hkMapBase_insert(shape, count);
         reinterpret_cast<DisplayHost*>(host)->instance(instance, body->transform, (unsigned long)id, DAT_011697fc, (unsigned long)shape);
     }
     for (int i = 0; i < geometries.count; ++i)
@@ -987,7 +987,7 @@ void S65_Self::FUN_00d65ad0(S65_Param* param)
     {
         int capacity = geometries.cap & 0x3fffffff;
         DisplayPool* pool = static_cast<DisplayPool*>(TlsGetValue(DAT_010f3170));
-        pool->FUN_008f6d90(geometries.data, capacity * 4, 0x17);
+        pool->hkThreadMemory_deallocateChunk(geometries.data, capacity * 4, 0x17);
     }
 }
 

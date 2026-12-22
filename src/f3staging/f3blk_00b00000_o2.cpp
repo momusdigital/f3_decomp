@@ -18,7 +18,7 @@ struct SimpleArray
     unsigned int unk10;
 
     SimpleArray() : m_ppVirtualMethodTable(FUN_00e94aec), pBuffer(0), iSize(0), iAllocSize(0) {}
-    void FUN_00ae7440();
+    void BSTPersistentList_CleanUnusedNodes();
     void Reset()
     {
         unsigned int buffer = pBuffer;
@@ -49,7 +49,7 @@ FUN_00b0fc40::FUN_00b0fc40(void* owner)
     unk08 = 0;
     this->owner = owner;
     count = 0;
-    items.FUN_00ae7440();
+    items.BSTPersistentList_CleanUnusedNodes();
     items.Reset();
 }
 }
@@ -60,7 +60,7 @@ extern char DAT_011f6238;
 namespace f3m_00b19570 {
 class AllocationPool {
 public:
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 
 class PoolEffect {
@@ -97,7 +97,7 @@ public:
     unsigned int unk50;
     unsigned int unk54;
     static void* operator new(unsigned int n) {
-        return reinterpret_cast<AllocationPool*>(&DAT_011f6238)->FUN_0086b930(n);
+        return reinterpret_cast<AllocationPool*>(&DAT_011f6238)->MemoryManager_Allocate(n);
     }
     static void operator delete(void*, unsigned int);
 };
@@ -1139,7 +1139,7 @@ public:
     PoolEffect** data;
     unsigned short capacity, size, count, growBy;
     PoolEffect* const& GetAt(unsigned int index) const { return data[index]; }
-    __declspec(noinline) void FUN_005b3880(unsigned int index, PoolEffect* const& value) {
+    __declspec(noinline) void NiTArray_SetAt_5(unsigned int index, PoolEffect* const& value) {
         if (index >= size) {
             size = static_cast<unsigned short>(index + 1);
             if (value != 0) ++count;
@@ -1167,31 +1167,31 @@ class EffectManager {
 public:
     unsigned int unk00;
     EffectArray effects;
-    void FUN_00b19570();
+    void ImageSpaceManager_InitEffects();
 };
 
 // pdb: ImageSpaceManager::InitEffects | ImageSpaceManager.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-void EffectManager::FUN_00b19570() {
-    { PoolEffect* effect = new FUN_00c05680; effects.FUN_005b3880(13, effect); }
-    { PoolEffect* effect = new RefractionImageSpaceEffect; effects.FUN_005b3880(2, effect); }
-    { PoolEffect* effect = new ImageSpaceEffectWithTwoTextures; effects.FUN_005b3880(8, effect); }
-    { PoolEffect* effect = new FUN_00bad500; effects.FUN_005b3880(1, effect); }
-    { PoolEffect* effect = new FUN_00c05420; effects.FUN_005b3880(0, effect); }
-    { PoolEffect* effect = new FUN_00c04d20_class; effects.FUN_005b3880(3, effect); }
-    { PoolEffect* effect = new FUN_00b3a3f0; effects.FUN_005b3880(10, effect); }
-    { PoolEffect* effect = new FUN_00bc0600; effects.FUN_005b3880(11, effect); }
-    { PoolEffect* effect = new FUN_00b855f0; effects.FUN_005b3880(4, effect); }
-    { PoolEffect* effect = new FUN_00c049c0; effects.FUN_005b3880(12, effect); }
-    { PoolEffect* effect = new FUN_00b23330; effects.FUN_005b3880(7, effect); }
-    { PoolEffect* effect = new FUN_00b5a590; effects.FUN_005b3880(5, effect); }
-    { PoolEffect* effect = new FUN_00b5a410; effects.FUN_005b3880(6, effect); }
-    { PoolEffect* effect = new FUN_00b2c330; effects.FUN_005b3880(14, effect); }
-    { PoolEffect* effect = new FUN_00c04600; effects.FUN_005b3880(15, effect); }
-    { PoolEffect* effect = new FUN_00ba15e0; effects.FUN_005b3880(31, effect); }
-    { PoolEffect* effect = new FUN_00ba02f0; effects.FUN_005b3880(32, effect); }
-    { PoolEffect* effect = new FUN_00b9b830; effects.FUN_005b3880(33, effect); }
-    { PoolEffect* effect = new FUN_00b85e70; effects.FUN_005b3880(9, effect); }
-    { PoolEffect* effect = new FUN_00bb9180_cls; effects.FUN_005b3880(30, effect); }
+void EffectManager::ImageSpaceManager_InitEffects() {
+    { PoolEffect* effect = new FUN_00c05680; effects.NiTArray_SetAt_5(13, effect); }
+    { PoolEffect* effect = new RefractionImageSpaceEffect; effects.NiTArray_SetAt_5(2, effect); }
+    { PoolEffect* effect = new ImageSpaceEffectWithTwoTextures; effects.NiTArray_SetAt_5(8, effect); }
+    { PoolEffect* effect = new FUN_00bad500; effects.NiTArray_SetAt_5(1, effect); }
+    { PoolEffect* effect = new FUN_00c05420; effects.NiTArray_SetAt_5(0, effect); }
+    { PoolEffect* effect = new FUN_00c04d20_class; effects.NiTArray_SetAt_5(3, effect); }
+    { PoolEffect* effect = new FUN_00b3a3f0; effects.NiTArray_SetAt_5(10, effect); }
+    { PoolEffect* effect = new FUN_00bc0600; effects.NiTArray_SetAt_5(11, effect); }
+    { PoolEffect* effect = new FUN_00b855f0; effects.NiTArray_SetAt_5(4, effect); }
+    { PoolEffect* effect = new FUN_00c049c0; effects.NiTArray_SetAt_5(12, effect); }
+    { PoolEffect* effect = new FUN_00b23330; effects.NiTArray_SetAt_5(7, effect); }
+    { PoolEffect* effect = new FUN_00b5a590; effects.NiTArray_SetAt_5(5, effect); }
+    { PoolEffect* effect = new FUN_00b5a410; effects.NiTArray_SetAt_5(6, effect); }
+    { PoolEffect* effect = new FUN_00b2c330; effects.NiTArray_SetAt_5(14, effect); }
+    { PoolEffect* effect = new FUN_00c04600; effects.NiTArray_SetAt_5(15, effect); }
+    { PoolEffect* effect = new FUN_00ba15e0; effects.NiTArray_SetAt_5(31, effect); }
+    { PoolEffect* effect = new FUN_00ba02f0; effects.NiTArray_SetAt_5(32, effect); }
+    { PoolEffect* effect = new FUN_00b9b830; effects.NiTArray_SetAt_5(33, effect); }
+    { PoolEffect* effect = new FUN_00b85e70; effects.NiTArray_SetAt_5(9, effect); }
+    { PoolEffect* effect = new FUN_00bb9180_cls; effects.NiTArray_SetAt_5(30, effect); }
     for (int pass = 0; pass < 7; ++pass) {
         FUN_00ba4640* first = new FUN_00ba4640;
         first->SetPass(pass + 1);
@@ -1279,9 +1279,9 @@ void EffectManager::FUN_00b19570() {
     effects.SetAt(111, new FUN_00b17f30);
     effects.SetAt(112, new FUN_00b18080);
     effects.SetAt(113, new FUN_00b181d0);
-    { PoolEffect* effect = new FUN_00b16d40; effects.FUN_005b3880(114, effect); }
-    { PoolEffect* effect = new FUN_00b17080; effects.FUN_005b3880(115, effect); }
-    { PoolEffect* effect = new FUN_00b11950; effects.FUN_005b3880(77, effect); }
+    { PoolEffect* effect = new FUN_00b16d40; effects.NiTArray_SetAt_5(114, effect); }
+    { PoolEffect* effect = new FUN_00b17080; effects.NiTArray_SetAt_5(115, effect); }
+    { PoolEffect* effect = new FUN_00b11950; effects.NiTArray_SetAt_5(77, effect); }
     for (unsigned int index = 34; index < 116; ++index) {
         if (effects.GetAt(index) != 0)
             static_cast<ShaderEffect*>(effects.GetAt(index))->Initialize();
@@ -1380,9 +1380,9 @@ struct BatchGroup
     unsigned count;
 };
 void FUN_00b0e120(int, int);
-void FUN_00b0db20(int, int);
-int FUN_00b0e190(int, int);
-void FUN_00b0f230(void*, unsigned int, bool, int, int);
+void BSRenderState_SetAlphaTestEnable(int, int);
+int BSRenderState_SetAlphaToCoverageEnable(int, int);
+void BSBatchRenderer_RenderPassImmediately(void*, unsigned int, bool, int, int);
 struct BatchRenderer
 {
     int unk00, unk04;
@@ -1403,38 +1403,38 @@ bool BatchRenderer::BSBatchRenderer_RenderNextRenderPass(unsigned& key, int& buc
     if (bucket == 0)
     {
         FUN_00b0e120(1, 0);
-        FUN_00b0db20(0, 1);
-        FUN_00b0e190(0, 1);
+        BSRenderState_SetAlphaTestEnable(0, 1);
+        BSRenderState_SetAlphaToCoverageEnable(0, 1);
     }
     if (bucket == 1)
     {
         FUN_00b0e120(3, 1);
-        FUN_00b0db20(0, 1);
-        FUN_00b0e190(0, 1);
+        BSRenderState_SetAlphaTestEnable(0, 1);
+        BSRenderState_SetAlphaToCoverageEnable(0, 1);
     }
     if (bucket == 2)
     {
         FUN_00b0e120(3, 1);
-        FUN_00b0db20(1, 1);
+        BSRenderState_SetAlphaTestEnable(1, 1);
         alpha = true;
         if (DAT_0116f211)
-            FUN_00b0e190(1, 1);
+            BSRenderState_SetAlphaToCoverageEnable(1, 1);
     }
     if (bucket == 3)
     {
         FUN_00b0e120(1, 1);
-        FUN_00b0db20(1, 1);
+        BSRenderState_SetAlphaTestEnable(1, 1);
         alpha = true;
         if (DAT_0116f211)
-            FUN_00b0e190(1, 1);
+            BSRenderState_SetAlphaToCoverageEnable(1, 1);
     }
     if (bucket == 4)
     {
         FUN_00b0e120(1, 1);
-        FUN_00b0db20(1, 1);
+        BSRenderState_SetAlphaTestEnable(1, 1);
         alpha = true;
         if (DAT_0116f211)
-            FUN_00b0e190(0, 1);
+            BSRenderState_SetAlphaToCoverageEnable(0, 1);
     }
 
     BatchPass* pass = groups[index].queues[bucket].GetHead();
@@ -1447,7 +1447,7 @@ bool BatchRenderer::BSBatchRenderer_RenderNextRenderPass(unsigned& key, int& buc
             found = true;
             break;
         }
-        FUN_00b0f230(pass, key, alpha, flags, 0);
+        BSBatchRenderer_RenderPassImmediately(pass, key, alpha, flags, 0);
         BatchGroup& group = groups[index];
         group.queues[bucket].RemoveHead();
         --group.count;
@@ -1464,9 +1464,9 @@ bool BatchRenderer::BSBatchRenderer_RenderNextRenderPass(unsigned& key, int& buc
     if (DAT_0116f211)
     {
         --DAT_01175ab0;
-        FUN_00b0e190(0, 0);
+        BSRenderState_SetAlphaToCoverageEnable(0, 0);
     }
-    FUN_00b0e190(0, 0);
+    BSRenderState_SetAlphaToCoverageEnable(0, 0);
     bool result = true;
     if (!found)
         result = BSBatchRenderer_PrepareNextRenderPass(key, bucket, kind);
@@ -1475,6 +1475,7 @@ bool BatchRenderer::BSBatchRenderer_RenderNextRenderPass(unsigned& key, int& buc
 }   // namespace f3m_00b104b0
 
 // @f3 0x00b0f700
+// name: medium confidence, the symbol link and a separate reading agree
 namespace fo3_b0f700 {
 extern unsigned char DAT_0116f296;
 extern unsigned char DAT_0116f211;
@@ -1483,7 +1484,7 @@ extern int DAT_01175aac;
 extern int DAT_01175a70;
 
 void FUN_00b3de90();
-bool FUN_00ae6910(unsigned int);
+bool BSShaderAccumulator_IsShadowPass(unsigned int);
 
 struct RendererState
 {
@@ -1579,13 +1580,13 @@ struct RendererState
     bool bFlag164;
     bool bFlag165;
 };
-RendererState* FUN_00ad5a50();
+RendererState* BSShaderManager_GetAccumulator();
 
 void FUN_00b0e120(int, int);
-void FUN_00b0db20(int, int);
-int FUN_00b0e190(int, int);
-void FUN_00b0f230(void*, unsigned short, bool, int, int);
-void FUN_00b0e510();
+void BSRenderState_SetAlphaTestEnable(int, int);
+int BSRenderState_SetAlphaToCoverageEnable(int, int);
+void BSBatchRenderer_RenderPassImmediately(void*, unsigned short, bool, int, int);
+void BSBatchRenderer_EndPass();
 
 struct BatchPassIndexMap : NiTPointerMap<unsigned int, unsigned int>
 {
@@ -1626,7 +1627,7 @@ struct RenderPassListCollection
 {
     PassBucket buckets[5];
     int unk64;
-    void FUN_00b0f540(bool);
+    void BSBatchRenderer_PassGroup_Clear(bool);
 };
 
 struct ActivePass
@@ -1669,40 +1670,40 @@ class BatchRendererQ
             if (i == 0)
             {
                 FUN_00b0e120(1, 0);
-                FUN_00b0db20(0, 0);
+                BSRenderState_SetAlphaTestEnable(0, 0);
                 if (DAT_0116f211)
-                    FUN_00b0e190(0, 1);
+                    BSRenderState_SetAlphaToCoverageEnable(0, 1);
             }
             else if (i == 1)
             {
                 FUN_00b0e120(3, 1);
-                FUN_00b0db20(0, 0);
+                BSRenderState_SetAlphaTestEnable(0, 0);
                 if (DAT_0116f211)
-                    FUN_00b0e190(0, 1);
+                    BSRenderState_SetAlphaToCoverageEnable(0, 1);
             }
             else if (i == 2)
             {
                 FUN_00b0e120(3, 1);
-                FUN_00b0db20(1, 1);
+                BSRenderState_SetAlphaTestEnable(1, 1);
                 bAlpha = true;
                 if (DAT_0116f211)
-                    FUN_00b0e190(1, 1);
+                    BSRenderState_SetAlphaToCoverageEnable(1, 1);
             }
             else if (i == 3)
             {
                 FUN_00b0e120(1, 1);
-                FUN_00b0db20(1, 1);
+                BSRenderState_SetAlphaTestEnable(1, 1);
                 bAlpha = true;
                 if (DAT_0116f211)
-                    FUN_00b0e190(1, 1);
+                    BSRenderState_SetAlphaToCoverageEnable(1, 1);
             }
             else if (i == 4)
             {
                 FUN_00b0e120(1, 1);
-                FUN_00b0db20(1, 1);
+                BSRenderState_SetAlphaTestEnable(1, 1);
                 bAlpha = true;
                 if (DAT_0116f211)
-                    FUN_00b0e190(0, 1);
+                    BSRenderState_SetAlphaToCoverageEnable(0, 1);
             }
 
             PassBucket& kBucket = m_pPassBucketEntries[uiRenderPassIndex].buckets[i];
@@ -1710,30 +1711,30 @@ class BatchRendererQ
             while (kPos)
             {
                 void* pInfo = kBucket.GetNext(kPos);
-                FUN_00b0f230(pInfo, (unsigned short)uiPass, bAlpha, arg3, 0);
+                BSBatchRenderer_RenderPassImmediately(pInfo, (unsigned short)uiPass, bAlpha, arg3, 0);
             }
 
             if (DAT_0116f211)
             {
                 DAT_01175ab0--;
-                FUN_00b0e190(0, 0);
+                BSRenderState_SetAlphaToCoverageEnable(0, 0);
             }
-            FUN_00b0e190(0, 0);
+            BSRenderState_SetAlphaToCoverageEnable(0, 0);
             if (DAT_01175aac)
                 DAT_01175aac--;
             if (DAT_01175a70)
                 DAT_01175a70--;
         }
-        m_pPassBucketEntries[uiRenderPassIndex].FUN_00b0f540(false);
+        m_pPassBucketEntries[uiRenderPassIndex].BSBatchRenderer_PassGroup_Clear(false);
     }
-    void FUN_00b0f700(unsigned int uiMinPass, unsigned int uiMaxPass, int arg3);
+    void BSBatchRenderer_RenderBatches(unsigned int uiMinPass, unsigned int uiMaxPass, int arg3);
 };
 
 // Iterates active passes in range, renders matching groups via RenderGroup, then resets renderer state.
 // @fnv 0x00b99e20
 // pdb: BSBatchRenderer::RenderBatches | BSBatchRenderer.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aePass, aePassEnd, abAlphaPass
-void BatchRendererQ::FUN_00b0f700(unsigned int uiMinPass, unsigned int uiMaxPass, int arg3)
+void BatchRendererQ::BSBatchRenderer_RenderBatches(unsigned int uiMinPass, unsigned int uiMaxPass, int arg3)
 {
     unsigned int minPass = uiMinPass;
     unsigned int maxPass = uiMaxPass;
@@ -1761,9 +1762,9 @@ void BatchRendererQ::FUN_00b0f700(unsigned int uiMinPass, unsigned int uiMaxPass
                 unsigned int uiValue = 0;
                 m_kGroupIndexMap.FUN_00bea7b0(item, uiValue);
 
-                if (FUN_00ae6910(item) && (FUN_00ad5a50()->bFlag164 || FUN_00ad5a50()->bFlag165))
+                if (BSShaderAccumulator_IsShadowPass(item) && (BSShaderManager_GetAccumulator()->bFlag164 || BSShaderManager_GetAccumulator()->bFlag165))
                 {
-                    m_pPassBucketEntries[uiValue].FUN_00b0f540(false);
+                    m_pPassBucketEntries[uiValue].BSBatchRenderer_PassGroup_Clear(false);
                     pPass = pPass->m_pkNext;
                     continue;
                 }
@@ -1774,14 +1775,15 @@ void BatchRendererQ::FUN_00b0f700(unsigned int uiMinPass, unsigned int uiMaxPass
     }
 
     FUN_00b0e120(1, 0);
-    FUN_00b0db20(0, 0);
-    FUN_00b0e510();
+    BSRenderState_SetAlphaTestEnable(0, 0);
+    BSBatchRenderer_EndPass();
 }
 }
 
 // @f3 0x00b0ee50
+// name: medium confidence, the symbol link and a separate reading agree
 namespace fo3_b0ee50 {
-extern bool __cdecl FUN_00ae6910(unsigned int);
+extern bool __cdecl BSShaderAccumulator_IsShadowPass(unsigned int);
 extern bool DAT_01067ee4;
 struct DrawPartition
 {
@@ -1884,7 +1886,7 @@ struct DrawGeometry
     struct DrawData* data;
     SkinInstance* skin;
     DrawShader* shader;
-    const DrawBound& FUN_00424110() const { return unk20 ? *unk20 : DAT_0108edc8; }
+    const DrawBound& NiAVObject_GetWorldBound() const { return unk20 ? *unk20 : DAT_0108edc8; }
 };
 struct DrawRenderer;
 struct DrawData
@@ -1967,7 +1969,7 @@ struct DrawShader
 };
 struct DrawContext
 {
-    void FUN_0088b120(void*, DrawData*, SkinInstance*, unsigned int, unsigned int, unsigned int);
+    void NiD3DGeometryGroupManager_AddObjectToGroup(void*, DrawData*, SkinInstance*, unsigned int, unsigned int, unsigned int);
 };
 struct DrawRenderer
 {
@@ -2554,7 +2556,7 @@ inline bool S00b99110_IsExact(void* rtti, SkinInstance* obj)
 // @fnv 0x00b99110
 // pdb: BSBatchRenderer::RenderPassImmediately_Skinned | BSBatchRenderer.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apRenderPass, abAlphaTest, abAlphaPass, abGeometryRenderStates
-void __cdecl FUN_00b0ee50(DrawPass* pass, bool depth, bool alpha, bool blend)
+void __cdecl BSBatchRenderer_RenderPassImmediately_Skinned(DrawPass* pass, bool depth, bool alpha, bool blend)
 {
     unsigned int passId = pass->pass;
     DrawRenderer* renderer = DAT_0108f048;
@@ -2566,7 +2568,7 @@ void __cdecl FUN_00b0ee50(DrawPass* pass, bool depth, bool alpha, bool blend)
     unsigned int* properties = &geometry->unk9c;
     DrawPartition* partitions = skinData->partitions;
     renderer->SetProperties(properties);
-    renderer->context->FUN_0088b120(renderer->driver, data, skin, 1, 0, 0);
+    renderer->context->NiD3DGeometryGroupManager_AddObjectToGroup(renderer->driver, data, skin, 1, 0, 0);
     unsigned int count = skinData->count;
     PartitionFlags* flags = 0;
     if (S00b99110_IsExact(&DAT_0108f3cc, skin))
@@ -2579,13 +2581,13 @@ void __cdecl FUN_00b0ee50(DrawPass* pass, bool depth, bool alpha, bool blend)
         {
             DrawPartition* partition = &partitions[i];
             unsigned int vertexData = partition->vertexData;
-            const DrawBound& geometryFlags = geometry->FUN_00424110();
+            const DrawBound& geometryFlags = geometry->NiAVObject_GetWorldBound();
             shader->Setup(geometry, skin, partition, vertexData, properties, 0, &geometry->unk68, geometryFlags);
             if (first)
             {
                 shader->Begin(properties);
                 shader->State(properties);
-                if (pass->alpha && !FUN_00ae6910(passId))
+                if (pass->alpha && !BSShaderAccumulator_IsShadowPass(passId))
                 {
                     if (alpha)
                         shader->Alpha(properties);
@@ -2772,8 +2774,8 @@ class OutX
     virtual void b0(), b1(), b2(), b3(), b4(), b5(), b6(), b7(), b8();
     virtual void Fn(Flg* f);
 };
-void __cdecl FUN_00aabd50(void* t, void* p, MatX* out);
-void __cdecl FUN_00b0da80(int a, int b);
+void __cdecl BSUtilities_GetInverseWorldMatrix(void* t, void* p, MatX* out);
+void __cdecl BSRenderState_SetZWriteEnable(int a, int b);
 void __cdecl FUN_00b0dfd0(int a, int b);
 void __cdecl FUN_00afc280();
 class RX
@@ -2796,27 +2798,27 @@ class RX
     void FUN_00aff100(GeoX* g, void* t);
     void FUN_00aff810(GeoX* g, PropX* p, StX* s);
     void FUN_00afd670(GeoX* g, PropX* p, StX* s);
-    void FUN_00afb610(PropX* p, StX* s, MatX m, void* t, int type, void* q);
-    void FUN_00afe420(PropX* p, StX* s, GeoX* g, int c);
+    void ShadowLightShader_SetupGeometryConstants_Lights(PropX* p, StX* s, MatX m, void* t, int type, void* q);
+    void ShadowLightShader_SetupGeometryConstants_AmbientEmittance(PropX* p, StX* s, GeoX* g, int c);
     void FUN_00afe0e0(StX* s, int type, void* q, void* t);
-    void FUN_00afe2e0(ArgX* a, void* q, void* t);
+    void ShadowLightShader_SetupGeometryConstants_ShadowProj(ArgX* a, void* q, void* t);
     void FUN_00afba40(int type, void* t, MatX m);
     void FUN_00afbba0(void* q);
-    void FUN_00afbc20(PropX* p);
+    void ShadowLightShader_SetupGeometryConstants_RefractionTime(PropX* p);
     void FUN_00afbcd0(GeoX* g);
-    void FUN_00afbc50(GeoX* g);
+    void ShadowLightShader_SetupGeometryConstants_HighDetailRange(GeoX* g);
     void FUN_00afbd40(int type, PropX* p, GeoX* g);
-    void FUN_00afbf60(int type, StX* s);
-    void FUN_00afc100(int type, GeoX* g, PropX* p, int c, StX* s, Flg* f);
+    void ShadowLightShader_SetupGeometryConstants_LandTextureMask(int type, StX* s);
+    void ShadowLightShader_SetupGeometryConstants_Toggles(int type, GeoX* g, PropX* p, int c, StX* s, Flg* f);
     void FUN_00afc240(PropX* p);
-    void FUN_00afe7a0(int type);
-    void FUN_00afc410(PropX* p);
-    void FUN_00b00430(ArgX* a);
+    void ShadowLightShader_SetupGeometryConstants_SimpleShadowClipPlanes(int type);
+    void ShadowLightShader_SetupGeometryConstants_LODTexParams(PropX* p);
+    void ShadowLightShader_SetupGeometryConstants(ArgX* a);
 };
 // @fnv 0x00b7dab0
 // pdb: ShadowLightShader::SetupGeometryConstants | ShadowLightShader.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apState
-void RX::FUN_00b00430(ArgX* apArg)
+void RX::ShadowLightShader_SetupGeometryConstants(ArgX* apArg)
 {
     StX* s = DAT_0116efd0;
     GeoX* g = s->m0;
@@ -2832,11 +2834,11 @@ void RX::FUN_00b00430(ArgX* apArg)
     Flg* f = apArg->m0;
     if ((type == 6 || type == 8) && (p->m20 & 0x40000) > 0 && (f->f & 1))
     {
-        FUN_00b0da80(0, 1);
+        BSRenderState_SetZWriteEnable(0, 1);
         FUN_00b0dfd0(0, 1);
     }
     MatX m;
-    FUN_00aabd50(t, q, &m);
+    BSUtilities_GetInverseWorldMatrix(t, q, &m);
     if (!q)
         FUN_00aff100(g, t);
     if (type == 0x250 || type == 0x251)
@@ -2849,22 +2851,22 @@ void RX::FUN_00b00430(ArgX* apArg)
     }
     else
     {
-        FUN_00afb610(p, s, m, t, type, q);
-        FUN_00afe420(p, s, g, c);
+        ShadowLightShader_SetupGeometryConstants_Lights(p, s, m, t, type, q);
+        ShadowLightShader_SetupGeometryConstants_AmbientEmittance(p, s, g, c);
         FUN_00afe0e0(s, type, q, t);
-        FUN_00afe2e0(apArg, q, t);
+        ShadowLightShader_SetupGeometryConstants_ShadowProj(apArg, q, t);
         FUN_00afba40(type, t, m);
         FUN_00afbba0(q);
-        FUN_00afbc20(p);
+        ShadowLightShader_SetupGeometryConstants_RefractionTime(p);
         FUN_00afbcd0(g);
-        FUN_00afbc50(g);
+        ShadowLightShader_SetupGeometryConstants_HighDetailRange(g);
         FUN_00afbd40(type, p, g);
-        FUN_00afbf60(type, s);
-        FUN_00afc100(type, g, p, c, s, f);
+        ShadowLightShader_SetupGeometryConstants_LandTextureMask(type, s);
+        ShadowLightShader_SetupGeometryConstants_Toggles(type, g, p, c, s, f);
         FUN_00afc240(p);
         FUN_00afc280();
-        FUN_00afe7a0(type);
-        FUN_00afc410(p);
+        ShadowLightShader_SetupGeometryConstants_SimpleShadowClipPlanes(type);
+        ShadowLightShader_SetupGeometryConstants_LODTexParams(p);
     }
     LstX* l30 = m30;
     if (l30)
@@ -2990,12 +2992,12 @@ struct BSBatchRenderer_AlphaDepth {
     BSBatchRenderer__GeometryGroup* m_pGeometryGroups[13];
     BSBatchRenderer__GeometryGroup* m_pSecondaryGeometryGroups[2];
     AlphaList AlphaGeometryList[2];
-    float FUN_00b0e8b0(int,SortCamera*,bool);
+    float BSBatchRenderer_GetNextAlphaDepth(int,SortCamera*,bool);
 };
 // @fnv 0x00b98c80
 // pdb: BSBatchRenderer::GetNextAlphaDepth | BSBatchRenderer.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: aiIndex, apCamera, abGetSortByClosestPoint
-float BSBatchRenderer_AlphaDepth::FUN_00b0e8b0(int iIndex, SortCamera* pkCamera, bool bUseRadius)
+float BSBatchRenderer_AlphaDepth::BSBatchRenderer_GetNextAlphaDepth(int iIndex, SortCamera* pkCamera, bool bUseRadius)
 {
     SortPt kWorldPosition = pkCamera->GetWorldTranslation();
     BSBatchRenderer__GeometryGroup* pkGroup = m_pSecondaryGeometryGroups[iIndex];
@@ -3025,9 +3027,9 @@ float BSBatchRenderer_AlphaDepth::FUN_00b0e8b0(int iIndex, SortCamera* pkCamera,
 
 // @f3 0x00b10160
 namespace fnv_00b9aa80 {
-class MemoryManager { public: void FUN_0086ba60(void*); };
+class MemoryManager { public: void MemoryManager_Deallocate(void*); };
 struct FUN_00825830 { virtual ~FUN_00825830(); int refCount; };
-struct BSBatchRenderer { void FUN_00b0f640(int); };
+struct BSBatchRenderer { void BSBatchRenderer_ClearRenderPasses(int); };
 struct FUN_00b0fa10 { ~FUN_00b0fa10(); };
 
 // VC2005 compatibility: namespace-local primary for existing specialization.
@@ -3076,7 +3078,7 @@ int unk60;
 int unk64;
     static void operator delete[](void* p)
     {
-        DAT_01090a78.FUN_0086ba60(p);
+        DAT_01090a78.MemoryManager_Deallocate(p);
     }
 };
 
@@ -3096,10 +3098,10 @@ struct ActivePassList
 {
     void* head;
     void* next;
-    void FUN_00ae8980();
+    void BSSimpleList_RemoveAll_3();
     ~ActivePassList()
     {
-        FUN_00ae8980();
+        BSSimpleList_RemoveAll_3();
     }
 };
 
@@ -3125,14 +3127,14 @@ struct FUN_00b10160 : FUN_00825830
 // pdb: BSBatchRenderer::~BSBatchRenderer | BSBatchRenderer.obj | fnv360_0822_debug, caller_sim, low
 FUN_00b10160::~FUN_00b10160()
 {
-    ((BSBatchRenderer*)this)->FUN_00b0f640(0);
+    ((BSBatchRenderer*)this)->BSBatchRenderer_ClearRenderPasses(0);
     delete[] m_pPassBucketEntries;
     FUN_00619130_Inst* pInstance = m_pGeometryGroupAllocator;
     m_uiGroupCount = 0;
     if (pInstance)
     {
         pInstance->FUN_00619130();
-        DAT_01090a78.FUN_0086ba60(pInstance);
+        DAT_01090a78.MemoryManager_Deallocate(pInstance);
         m_pGeometryGroupAllocator = 0;
     }
     for (unsigned int i = 0; i < 13; i++)
@@ -3141,20 +3143,20 @@ FUN_00b10160::~FUN_00b10160()
         if (group)
         {
             group->~FUN_00b0fa10();
-            DAT_01090a78.FUN_0086ba60(group);
+            DAT_01090a78.MemoryManager_Deallocate(group);
         }
     }
     FUN_00b0fa10* a = m_pSecondaryGeometryGroups[0];
     if (a)
     {
         a->~FUN_00b0fa10();
-        DAT_01090a78.FUN_0086ba60(a);
+        DAT_01090a78.MemoryManager_Deallocate(a);
     }
     a = m_pSecondaryGeometryGroups[1];
     if (a)
     {
         a->~FUN_00b0fa10();
-        DAT_01090a78.FUN_0086ba60(a);
+        DAT_01090a78.MemoryManager_Deallocate(a);
     }
 }
 }  // namespace fnv_00b9aa80
@@ -3278,15 +3280,15 @@ class BSBatchRenderer__PassList
     {
         unsigned int ItemUpdateArray;
     } Allocator;
-    __declspec(nothrow) void FUN_00ae7440();
+    __declspec(nothrow) void BSTPersistentList_CleanUnusedNodes();
     __declspec(nothrow) virtual ~BSBatchRenderer__PassList()
     {
-        FUN_00ae7440();
+        BSTPersistentList_CleanUnusedNodes();
         m_pCachedListItems = pHead;
         pHead = 0;
         pTail = 0;
         Allocator.ItemUpdateArray = 0;
-        FUN_00ae7440();
+        BSTPersistentList_CleanUnusedNodes();
     }
 };
 struct Node
@@ -3298,15 +3300,15 @@ struct Node
 
 struct FUN_00b99630_shell : public BSBatchRenderer__PassList
 {
-    void FUN_00b0ea50(int(__cdecl* cmp)(const void*, const void*));
+    void BSTPersistentList_Sort(int(__cdecl* cmp)(const void*, const void*));
 };
 
 // @fnv 0x00b99630
 // pdb: BSTPersistentList<NiTPointerAllocator<unsigned int>,BSShaderProperty::RenderPass *>::Sort | BSBatchRenderer.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: apFunc
-void FUN_00b99630_shell::FUN_00b0ea50(int(__cdecl* cmp)(const void*, const void*))
+void FUN_00b99630_shell::BSTPersistentList_Sort(int(__cdecl* cmp)(const void*, const void*))
 {
-    FUN_00ae7440();
+    BSTPersistentList_CleanUnusedNodes();
 
     if (!pHead)
         return;
@@ -3389,6 +3391,7 @@ void FUN_00b99630_shell::FUN_00b0ea50(int(__cdecl* cmp)(const void*, const void*
 }   // namespace f3m_00b0ea50
 
 // @f3 0x00b0f230
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3_0269 {
 struct NiRenderer {};
 extern NiRenderer* DAT_0108f048;
@@ -3429,7 +3432,7 @@ struct Shader_b994f0
     {
         return iType == 0x11;
     }
-    void FUN_00afd570(unsigned int);
+    void ShadowLightShader_DisableNonVolatileConstantsForPass(unsigned int);
     void FUN_00b3bcb0(unsigned int);
 };
 struct Prop_b994f0
@@ -3569,15 +3572,15 @@ extern unsigned int DAT_0116efd4;
 extern bool DAT_0116f211;
 extern Shader_b994f0* DAT_01175eb4;
 extern unsigned int DAT_01175eb8;
-int __cdecl FUN_00b0e190(int, int);
+int __cdecl BSRenderState_SetAlphaToCoverageEnable(int, int);
 void __cdecl BSBatchRenderer_BeginPass(unsigned int, Shader_b994f0*);
-void __cdecl FUN_00b0ee50(Pass_b994f0*, bool, bool, bool);
-void __cdecl FUN_00b0ebc0(Pass_b994f0*, bool, bool, bool);
+void __cdecl BSBatchRenderer_RenderPassImmediately_Skinned(Pass_b994f0*, bool, bool, bool);
+void __cdecl BSBatchRenderer_RenderPassImmediately_Standard(Pass_b994f0*, bool, bool, bool);
 
 // @fnv 0x00b994f0
 // pdb: BSBatchRenderer::RenderPassImmediately | BSBatchRenderer.obj | fnv360_0822_retail, call_gap, low
 // pdb params: prenderpass, uicurrentPass, balphaTest, abAlphaPass, abGeometryRenderStates
-void FUN_00b0f230(Pass_b994f0* prenderpass, unsigned int uiPassId, bool balphaTest, bool abAlphaPass,
+void BSBatchRenderer_RenderPassImmediately(Pass_b994f0* prenderpass, unsigned int uiPassId, bool balphaTest, bool abAlphaPass,
                   bool abGeometryRenderStates)
 {
     if (prenderpass->m_usShaderPassType != uiPassId)
@@ -3595,13 +3598,13 @@ void FUN_00b0f230(Pass_b994f0* prenderpass, unsigned int uiPassId, bool balphaTe
     {
         Prop_b994f0* pProp = prenderpass->pGeom->pProp;
         if (pProp && pProp->GetFlag9())
-            FUN_00b0e190(1, 0);
+            BSRenderState_SetAlphaToCoverageEnable(1, 0);
         else
-            FUN_00b0e190(0, 0);
+            BSRenderState_SetAlphaToCoverageEnable(0, 0);
     }
     if (DAT_0116f2f8->FUN_00877d60(prenderpass->pGeom, 0))
     {
-        FUN_00b0ee50(prenderpass, balphaTest, abAlphaPass, abGeometryRenderStates);
+        BSBatchRenderer_RenderPassImmediately_Skinned(prenderpass, balphaTest, abAlphaPass, abGeometryRenderStates);
     }
     else if (prenderpass->pGeom->IsA12())
     {
@@ -3613,12 +3616,12 @@ void FUN_00b0f230(Pass_b994f0* prenderpass, unsigned int uiPassId, bool balphaTe
     }
     else
     {
-        FUN_00b0ebc0(prenderpass, balphaTest, abAlphaPass, abGeometryRenderStates);
+        BSBatchRenderer_RenderPassImmediately_Standard(prenderpass, balphaTest, abAlphaPass, abGeometryRenderStates);
     }
     if (bfirstpass && DAT_01175eb4)
     {
         if (DAT_01175eb4->IsLit())
-            DAT_01175eb4->FUN_00afd570(uiPassId);
+            DAT_01175eb4->ShadowLightShader_DisableNonVolatileConstantsForPass(uiPassId);
         else if (DAT_01175eb4->IsType11())
             DAT_01175eb4->FUN_00b3bcb0(uiPassId);
     }
@@ -3628,7 +3631,7 @@ void FUN_00b0f230(Pass_b994f0* prenderpass, unsigned int uiPassId, bool balphaTe
 // @f3 0x00b0cf00
 #include <stdio.h>
 namespace Task587 {
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
 struct FUN_007240a0 {
     FUN_007240a0();
@@ -3651,7 +3654,7 @@ struct FUN_007240a0 {
     unsigned unk40;
     unsigned unk44;
     unsigned unk48;
-    void FUN_0086ce90(unsigned,const char*);
+    void BSThread_Initialize(unsigned,const char*);
     void FUN_0078c030(unsigned);
     void FUN_0078c030(const char*);
     void FUN_0086ce30(int);
@@ -3660,15 +3663,15 @@ struct RenderTaskThread : FUN_007240a0 {
     void (__cdecl* task)();
     RenderTaskThread(void (__cdecl* f)()) {task=f;}
     virtual ~RenderTaskThread();
-    static void* operator new(unsigned n) {return DAT_01090a78.FUN_0086b930(n);}
-    static void operator delete(void* p) {DAT_01090a78.FUN_0086ba60(p);}
+    static void* operator new(unsigned n) {return DAT_01090a78.MemoryManager_Allocate(n);}
+    static void operator delete(void* p) {DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 struct Owner {RenderTaskThread* threads[2];void MTRenderingSystem_AddThread(int,unsigned,void (__cdecl*)(),const char*,unsigned);};
 // pdb: MTRenderingSystem::AddThread | MTRenderingSystem.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 void Owner::MTRenderingSystem_AddThread(int index,unsigned affinity,void (__cdecl* task)(),const char* name,unsigned stackSize) {
     if(index<3 && index<2 && !threads[index]) {
         threads[index]=new RenderTaskThread(task);
-        threads[index]->FUN_0086ce90(stackSize,name);
+        threads[index]->BSThread_Initialize(stackSize,name);
         threads[index]->FUN_0078c030(affinity);
         threads[index]->FUN_0086ce30(0);
         if(!name) {
@@ -3681,6 +3684,7 @@ void Owner::MTRenderingSystem_AddThread(int index,unsigned affinity,void (__cdec
 }
 
 // @f3 0x00b0c890
+// name: medium confidence, the symbol link and a separate reading agree
 extern float DAT_011756b4;
 extern float DAT_011756b8;
 extern float DAT_011756bc;
@@ -3704,13 +3708,13 @@ template<class T> struct PointerArrayB0 {
     unsigned short growBy0e;
     __forceinline T& GetAt(unsigned int index) { return data04[index]; }
 };
-struct ConstantBufferB0 { void FUN_00b23bc0(int,float,float,float,float); };
-struct BindingB0 { void FUN_006b8980(int); };
-struct CacheB0 { void FUN_00b223d0(int); void FUN_00b22530(); };
+struct ConstantBufferB0 { void ImageSpaceShaderParam_SetPixelConstant(int,float,float,float,float); };
+struct BindingB0 { void NonActorMagicCaster_SetCurrentSpell(int); };
+struct CacheB0 { void ImageSpaceTexture_BorrowRenderedTexture(int); void ImageSpaceTexture_ReturnRenderedTexture(); };
 struct ShaderInterfaceB0 {
     virtual void Unknown00();
     virtual void Submit04(void*,void*,ConstantBufferB0*,bool);
-    void FUN_00b228d0(int,void*,int);
+    void ImageSpaceEffect_SetTexture(int,void*,int);
 };
 struct ShaderHeaderB0 {
     virtual void UnknownHeader00();
@@ -3774,42 +3778,42 @@ struct OwnerB0 {
     unsigned int unk60;
     unsigned int unk64;
     CacheB0 cache68;
-    void FUN_00b0c890(void*,void*,void*,void*);
+    void ImageSpaceEffectNoise_Render(void*,void*,void*,void*);
 };
 // pdb: ImageSpaceEffectNoise::Render | ImageSpaceEffectNoise.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apGeometry, apRenderer, apParam, abEndFrame
-void OwnerB0::FUN_00b0c890(void* first,void* second,void* context,void* unused)
+void OwnerB0::ImageSpaceEffectNoise_Render(void* first,void* second,void* context,void* unused)
 {
     if(dirty05) dirty05=Refresh1c(context);
     CacheB0* cache=&cache68;
-    cache->FUN_00b223d0(0x31);
+    cache->ImageSpaceTexture_BorrowRenderedTexture(0x31);
     ShaderAdapterB0* adapter=static_cast<ShaderAdapterB0*>(shaders08.GetAt(0));
     ShaderInterfaceB0* shader=adapter;
     ConstantBufferB0* buffer=buffers1c[0];
-    buffer->FUN_00b23bc0(0,DAT_011756b8,DAT_011756bc,0.0f,0.0f);
-    buffer->FUN_00b23bc0(1,DAT_011756c8,DAT_011756cc,0.0f,0.0f);
-    buffer->FUN_00b23bc0(2,DAT_011756d8,DAT_011756dc,0.0f,0.0f);
-    buffer->FUN_00b23bc0(3,DAT_011756b4,0.0f,0.0f,0.0f);
-    buffer->FUN_00b23bc0(4,DAT_011756e8,DAT_011756ec,DAT_011756f0,0.0f);
-    buffer->FUN_00b23bc0(5,DAT_011756f8,DAT_011756fc,DAT_01175700,0.0f);
-    shader->FUN_00b228d0(0,cache,0);
-    shader->FUN_00b228d0(1,bindings2c[1],1);
-    bindings2c[0]->FUN_006b8980(3);
-    bindings2c[1]->FUN_006b8980(3);
+    buffer->ImageSpaceShaderParam_SetPixelConstant(0,DAT_011756b8,DAT_011756bc,0.0f,0.0f);
+    buffer->ImageSpaceShaderParam_SetPixelConstant(1,DAT_011756c8,DAT_011756cc,0.0f,0.0f);
+    buffer->ImageSpaceShaderParam_SetPixelConstant(2,DAT_011756d8,DAT_011756dc,0.0f,0.0f);
+    buffer->ImageSpaceShaderParam_SetPixelConstant(3,DAT_011756b4,0.0f,0.0f,0.0f);
+    buffer->ImageSpaceShaderParam_SetPixelConstant(4,DAT_011756e8,DAT_011756ec,DAT_011756f0,0.0f);
+    buffer->ImageSpaceShaderParam_SetPixelConstant(5,DAT_011756f8,DAT_011756fc,DAT_01175700,0.0f);
+    shader->ImageSpaceEffect_SetTexture(0,cache,0);
+    shader->ImageSpaceEffect_SetTexture(1,bindings2c[1],1);
+    bindings2c[0]->NonActorMagicCaster_SetCurrentSpell(3);
+    bindings2c[1]->NonActorMagicCaster_SetCurrentSpell(3);
     shader->Submit04(first,second,buffer,true);
     adapter=static_cast<ShaderAdapterB0*>(shaders08.GetAt(1));
     shader=adapter;
     buffer=buffers1c[1];
-    buffer->FUN_00b23bc0(0,DAT_011756b8,DAT_011756bc,0.0f,0.0f);
-    buffer->FUN_00b23bc0(1,DAT_011756c8,DAT_011756cc,0.0f,0.0f);
-    buffer->FUN_00b23bc0(2,DAT_011756d8,DAT_011756dc,0.0f,0.0f);
-    buffer->FUN_00b23bc0(3,DAT_011756b4,0.0f,0.0f,0.0f);
-    shader->FUN_00b228d0(0,bindings2c[0],0);
-    shader->FUN_00b228d0(1,cache,0);
-    bindings2c[0]->FUN_006b8980(3);
-    bindings2c[1]->FUN_006b8980(3);
+    buffer->ImageSpaceShaderParam_SetPixelConstant(0,DAT_011756b8,DAT_011756bc,0.0f,0.0f);
+    buffer->ImageSpaceShaderParam_SetPixelConstant(1,DAT_011756c8,DAT_011756cc,0.0f,0.0f);
+    buffer->ImageSpaceShaderParam_SetPixelConstant(2,DAT_011756d8,DAT_011756dc,0.0f,0.0f);
+    buffer->ImageSpaceShaderParam_SetPixelConstant(3,DAT_011756b4,0.0f,0.0f,0.0f);
+    shader->ImageSpaceEffect_SetTexture(0,bindings2c[0],0);
+    shader->ImageSpaceEffect_SetTexture(1,cache,0);
+    bindings2c[0]->NonActorMagicCaster_SetCurrentSpell(3);
+    bindings2c[1]->NonActorMagicCaster_SetCurrentSpell(3);
     shader->Submit04(first,second,buffer,true);
-    cache->FUN_00b22530();
+    cache->ImageSpaceTexture_ReturnRenderedTexture();
 }
 }   // namespace f3m_00b0c890
 
@@ -4071,7 +4075,7 @@ struct Sub2c_af60
 
 {
 
-    void FUN_00ae8980();
+    void BSSimpleList_RemoveAll_3();
 
 };
 
@@ -4247,7 +4251,7 @@ struct Mgr_af60
 
 {
 
-    void FUN_0086ba60(Entry_af60* e);
+    void MemoryManager_Deallocate(Entry_af60* e);
 
 };
 
@@ -4361,11 +4365,11 @@ extern int DAT_01175a6c;
 
 void __cdecl BSBatchRenderer_RenderPersistentPassList(int* p, int a);
 
-void __cdecl FUN_00b0da80(int a, int b);
+void __cdecl BSRenderState_SetZWriteEnable(int a, int b);
 
-void __cdecl FUN_00b0df70(float f, int a);
+void __cdecl BSRenderState_SetDepthBias(float f, int a);
 
-void __cdecl FUN_00b0f230(Item_af60* item, unsigned int a, int b, int c, int d);
+void __cdecl BSBatchRenderer_RenderPassImmediately(Item_af60* item, unsigned int a, int b, int c, int d);
 
 extern "C" int __cdecl _isnan(double);
 
@@ -4568,7 +4572,7 @@ void Renderer_af60::BSBatchRenderer_RenderNextAlpha(int idx, Cam_af60* cam, bool
 
             {
 
-                e->m_08->m_2c.FUN_00ae8980();
+                e->m_08->m_2c.BSSimpleList_RemoveAll_3();
 
             }
 
@@ -4576,7 +4580,7 @@ void Renderer_af60::BSBatchRenderer_RenderNextAlpha(int idx, Cam_af60* cam, bool
 
             e->FUN_00b0fa10();
 
-            DAT_01090a78.FUN_0086ba60(e);
+            DAT_01090a78.MemoryManager_Deallocate(e);
 
             m_78[idx].RemoveHead();
 
@@ -4612,9 +4616,9 @@ void Renderer_af60::BSBatchRenderer_RenderNextAlpha(int idx, Cam_af60* cam, bool
 
                     }
 
-                    FUN_00b0da80(0, 1);
+                    BSRenderState_SetZWriteEnable(0, 1);
 
-                    FUN_00b0df70(f, 1);
+                    BSRenderState_SetDepthBias(f, 1);
 
                 }
 
@@ -4626,7 +4630,7 @@ void Renderer_af60::BSBatchRenderer_RenderNextAlpha(int idx, Cam_af60* cam, bool
 
                 }
 
-                FUN_00b0f230(a, a->m_04, 1, 1, 1);
+                BSBatchRenderer_RenderPassImmediately(a, a->m_04, 1, 1, 1);
 
                 if (restore)
 
@@ -4634,11 +4638,11 @@ void Renderer_af60::BSBatchRenderer_RenderNextAlpha(int idx, Cam_af60* cam, bool
 
                     DAT_01175a64 -= 1;
 
-                    FUN_00b0da80(1, 0);
+                    BSRenderState_SetZWriteEnable(1, 0);
 
                     DAT_01175a6c -= 1;
 
-                    FUN_00b0df70(0.0f, 0);
+                    BSRenderState_SetDepthBias(0.0f, 0);
 
                 }
 
@@ -4754,7 +4758,7 @@ struct ShaderConstants1517 {
     unsigned int unk50, unk54, unk58, unk5C, unk60, unk64;
     unsigned int unk68, unk6C, unk70, unk74, unk78;
     ConstantPointer<NiD3DShaderConstantMap> pixel7C, vertex80, cachedPixel84, cachedVertex88;
-    void FUN_00b00c30();
+    void ShadowLightShader_CreateConstantMaps();
 };
 extern const char DAT_00db3438[]; // 
 extern const char DAT_00ddeef8[]; // HairTint
@@ -4886,7 +4890,7 @@ extern ConstantPointer<ConstantReference> DAT_01174a00;
 extern ConstantPointer<ConstantReference> DAT_01174a04;
 
 // pdb: ShadowLightShader::CreateConstantMaps | ShadowLightShader.obj | fnv360_0822_retail, ustr, medium
-void ShaderConstants1517::FUN_00b00c30()
+void ShaderConstants1517::ShadowLightShader_CreateConstantMaps()
 {
     if (!vertex34.pointer) {
         vertex34 = new NiD3DShaderConstantMap(renderer18, 0);
@@ -4999,7 +5003,7 @@ void ShaderConstants1517::FUN_00b00c30()
 // @f3 0x00b0fc90
 namespace f3m_00b0fc90 {
 
-class MemoryManager { public: void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
+class MemoryManager { public: void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); };
 extern MemoryManager DAT_01090a78;
 class BSBatchRenderer;
 class BSBatchRenderer__PassList
@@ -5113,11 +5117,11 @@ struct FUN_00b5b350
     FUN_00b5b350();
     static void* operator new(size_t n)
     {
-        return DAT_01090a78.FUN_0086b930(n);
+        return DAT_01090a78.MemoryManager_Allocate(n);
     }
     static void operator delete(void* p)
     {
-        DAT_01090a78.FUN_0086ba60(p);
+        DAT_01090a78.MemoryManager_Deallocate(p);
     }
 };
 struct RenderPassListCollection
@@ -5128,11 +5132,11 @@ struct RenderPassListCollection
     ~RenderPassListCollection();
     static void* operator new[](size_t n)
     {
-        return DAT_01090a78.FUN_0086b930(n);
+        return DAT_01090a78.MemoryManager_Allocate(n);
     }
     static void operator delete[](void* p)
     {
-        DAT_01090a78.FUN_0086ba60(p);
+        DAT_01090a78.MemoryManager_Deallocate(p);
     }
 };
 struct FUN_00b0fc40 : BSBatchRenderer__GeometryGroup
@@ -5140,7 +5144,7 @@ struct FUN_00b0fc40 : BSBatchRenderer__GeometryGroup
     FUN_00b0fc40(void*) throw();
     static void* operator new(size_t n)
     {
-        return DAT_01090a78.FUN_0086b930(n);
+        return DAT_01090a78.MemoryManager_Allocate(n);
     }
 };
 
@@ -5346,7 +5350,7 @@ class FUN_00b0fc90 : public FUN_00825800
     AlphaList alphaLists[2];
     FUN_00b0fc40* currentAlpha[2];
     FUN_00b0fc90(unsigned int count, int mode);
-    void FUN_00b0f640(int);
+    void BSBatchRenderer_ClearRenderPasses(int);
 };
 
 // @fnv 0x00b9a5b0
@@ -5359,7 +5363,7 @@ FUN_00b0fc90::FUN_00b0fc90(unsigned int aiPassCount, int mode) : map((vptr = DAT
     passes = new RenderPassListCollection[aiPassCount];
     passCount = aiPassCount;
     grouping = 0;
-    FUN_00b0f640(0);
+    BSBatchRenderer_ClearRenderPasses(0);
     switch (mode)
     {
     case 99:
@@ -5456,15 +5460,15 @@ struct ISTexture
     ISTexture() : b0(false), b1(false), b2(false), pTileTexture(0), i8(0), iC(0)
     {}
     ~ISTexture();
-    void FUN_00b22380(NiTexture* apTex);
-    void FUN_00b22330(BSRenderedTexture* apTex);
+    void ImageSpaceTexture_SetTexture_2(NiTexture* apTex);
+    void ImageSpaceTexture_SetTexture(BSRenderedTexture* apTex);
 };
 
 struct ISEffectShader
 {
     virtual void vf0();
     virtual void Render(void* apGeom, void* apArg2, void* apArg5, void* apArg6);
-    void FUN_00b228d0(unsigned int uiIndex, ISTexture* apTex, int iFilter);
+    void ImageSpaceEffect_SetTexture(unsigned int uiIndex, ISTexture* apTex, int iFilter);
 };
 
 struct ImageSpaceOwner
@@ -5597,30 +5601,30 @@ struct ImageSpaceOwner
     int unk1f4;
     void* pGeom1f8;
     bool bUseAlt;
-    void FUN_00b1cca0(ISEffectShader* apShader, void* apArg2, NiTexture* apSource, BSRenderedTexture* apDest,
+    void ImageSpaceManager_RenderEffect(ISEffectShader* apShader, void* apArg2, NiTexture* apSource, BSRenderedTexture* apDest,
                       void* apArg5, void* apArg6);
 };
 
 // @fnv 0x00b8c980
 // pdb: ImageSpaceManager::RenderEffect | ImageSpaceManager.obj | fnv360_1110_retail, call_seq, medium
 // pdb params: apEffect, apRenderer, apSourceBuffer, apDestinationBuffer, apParam, abEndFrame
-void ImageSpaceOwner::FUN_00b1cca0(ISEffectShader* apShader, void* apArg2, NiTexture* apSource,
+void ImageSpaceOwner::ImageSpaceManager_RenderEffect(ISEffectShader* apShader, void* apArg2, NiTexture* apSource,
                                    BSRenderedTexture* apDest, void* apArg5, void* apArg6)
 {
     TLSTagGuard kGuard(0x27);
     ISTexture kSource;
     ISTexture kDest;
-    kSource.FUN_00b22380(apSource);
-    kDest.FUN_00b22330(apDest);
+    kSource.ImageSpaceTexture_SetTexture_2(apSource);
+    kDest.ImageSpaceTexture_SetTexture(apDest);
     if (apShader)
     {
-        apShader->FUN_00b228d0(0, &kDest, 0);
-        apShader->FUN_00b228d0(1, &kSource, 0);
+        apShader->ImageSpaceEffect_SetTexture(0, &kDest, 0);
+        apShader->ImageSpaceEffect_SetTexture(1, &kSource, 0);
         void** ppGeom = bUseAlt ? &pGeom1f8 : &pGeom1f0;
         void* pGeom = *ppGeom;
         apShader->Render(pGeom, apArg2, apArg5, apArg6);
-        apShader->FUN_00b228d0(0, 0, 0);
-        apShader->FUN_00b228d0(1, 0, 0);
+        apShader->ImageSpaceEffect_SetTexture(0, 0, 0);
+        apShader->ImageSpaceEffect_SetTexture(1, 0, 0);
     }
 }
 
@@ -5637,7 +5641,7 @@ extern Texture* DAT_01091a20[16];
 struct Shader202 { void FUN_00b00830(); };
 struct Shader209 { void FUN_00b00830(); };
 
-extern void __cdecl FUN_00b0e510();
+extern void __cdecl BSBatchRenderer_EndPass();
 
 class Shader
 
@@ -5789,7 +5793,7 @@ extern unsigned int DAT_01175eb8;
 
 extern bool DAT_01067ee4;
 
-extern void __cdecl FUN_00b0da30(bool first,int second);
+extern void __cdecl BSRenderState_SetZEnable(bool first,int second);
 
 }
 
@@ -5802,7 +5806,7 @@ void __cdecl BSBatchRenderer_BeginPass(unsigned int pass,PassSetupFast::Shader* 
 
     using namespace PassSetupFast;
 
-    FUN_00b0e510();
+    BSBatchRenderer_EndPass();
 
     DAT_01068974=0xffff;
 
@@ -5820,7 +5824,7 @@ void __cdecl BSBatchRenderer_BeginPass(unsigned int pass,PassSetupFast::Shader* 
 
         shader->FUN_00b006d0();
 
-        FUN_00b0da30(true,0);
+        BSRenderState_SetZEnable(true,0);
 
         break;
 
@@ -5874,10 +5878,10 @@ public:
     unsigned int extra;
 
     BSBatchRenderer__PassList() throw() : head(0), count(0), spare(0) {}
-    void FUN_00ae7440() throw();
+    void BSTPersistentList_CleanUnusedNodes() throw();
     __forceinline void Clear() throw()
     {
-        FUN_00ae7440();
+        BSTPersistentList_CleanUnusedNodes();
         void* previous = head;
         head = 0;
         count = 0;
@@ -5886,7 +5890,7 @@ public:
     }
     __forceinline void Reset() throw()
     {
-        FUN_00ae7440();
+        BSTPersistentList_CleanUnusedNodes();
         spare = head;
         head = 0;
         count = 0;
@@ -5933,11 +5937,11 @@ struct Transform {
 };
 
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 extern Heap DAT_01090a78;
 struct PlaneLink {
-    void FUN_00b0f640(int index);
+    void BSBatchRenderer_ClearRenderPasses(int index);
 };
 struct RenderPlane {
     unsigned char flags;
@@ -5955,7 +5959,7 @@ struct RenderPlane {
         passCount = 0;
         passes.Reset();
     }
-    static void* operator new(unsigned int size) throw() { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned int size) throw() { return DAT_01090a78.MemoryManager_Allocate(size); }
 };
 
 struct Node {
@@ -5971,7 +5975,7 @@ struct PoolLock {
 extern PoolLock DAT_0106e5a0;
 extern Node* DAT_0106e588;
 extern long (__stdcall* DAT_00d9b06c)(volatile long*, long, long);
-void __cdecl FUN_00422ab0();
+void __cdecl NiTAbstractPoolAllocator_CreateFreeMem();
 struct AtomicValues { long exchange; long comparand; };
 inline void ReleaseOwner(volatile long* destination, AtomicValues values) { DAT_00d9b06c(destination, values.exchange, values.comparand); }
 
@@ -6019,19 +6023,19 @@ struct Owner {
     PlaneList lists[2];
     RenderPlane* planes[2];
 
-    void FUN_00b10860(const Plane& plane, bool mode, const Transform* transform, bool subtractOffset);
+    void BSBatchRenderer_StartGroupingAlphas(const Plane& plane, bool mode, const Transform* transform, bool subtractOffset);
 };
 
 // pdb: BSBatchRenderer::StartGroupingAlphas | BSBatchRenderer.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aBound, abZPrePass, apCamera, abGetSortByClosestPoint
-void Owner::FUN_00b10860(const Plane& plane, bool newMode, const Transform* transform, bool subtractOffset)
+void Owner::BSBatchRenderer_StartGroupingAlphas(const Plane& plane, bool newMode, const Transform* transform, bool subtractOffset)
 {
     if (!requestCount && transform) {
         for (int i = 0; i < 2; i++) {
             RenderPlane* entry = new RenderPlane;
             entry->passes.Reset();
             if (entry->link)
-                entry->link->FUN_00b0f640(0);
+                entry->link->BSBatchRenderer_ClearRenderPasses(0);
             entry->passCount = 0;
             if (subtractOffset) {
                 const Axis normal = { transform->basis[0].x, transform->basis[1].x, transform->basis[2].x };
@@ -6054,7 +6058,7 @@ void Owner::FUN_00b10860(const Plane& plane, bool newMode, const Transform* tran
                     DAT_0106e5a0.FUN_00409a80(0);
                     Node* node = DAT_0106e588;
                     if (!node) {
-                        FUN_00422ab0();
+                        NiTAbstractPoolAllocator_CreateFreeMem();
                         node = DAT_0106e588;
                     }
                     DAT_0106e588 = node->next;
@@ -6104,6 +6108,7 @@ void Owner::FUN_00b10860(const Plane& plane, bool newMode, const Transform* tran
 } // namespace RenderPlanes
 
 // @f3 0x00b102a0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b102a0 {
 namespace task1564 {
 struct NiProperty99
@@ -6199,15 +6204,15 @@ struct PassSubGroup99 {
 };
 struct PassGroup99 {
  PassSubGroup99 groups[5];int m_iArrayLength;
- void FUN_00b0f540(bool bFree);
- void FUN_00b0fb60(int iMode,RenderPass99* pkPass);
- void FUN_00b0fbd0(int iMode,RenderPass99* pkPass);
+ void BSBatchRenderer_PassGroup_Clear(bool bFree);
+ void BSBatchRenderer_PassGroup_AddHead(int iMode,RenderPass99* pkPass);
+ void BSBatchRenderer_PassGroup_AddTail(int iMode,RenderPass99* pkPass);
  bool IsEmpty()const{return m_iArrayLength==0;}
 };
 struct PassMap99
 {
     bool FUN_00bea7b0(unsigned int uiKey, unsigned int& uiValue) const;
-    void FUN_00880f70(unsigned int uiKey, unsigned int uiValue);
+    void NiTMapBase_SetAt_4(unsigned int uiKey, unsigned int uiValue);
     void* m_ppVirtualMethodTable;
     unsigned int m_uiHashSize;
     void* m_ppkHashTable;
@@ -6215,7 +6220,7 @@ struct PassMap99
 };
 struct PassList99
 {
-    void FUN_00b0f470(unsigned int uiPass, int(__cdecl* pfnCompare)(unsigned short, unsigned short));
+    void BSSimpleList_Insert(unsigned int uiPass, int(__cdecl* pfnCompare)(unsigned short, unsigned short));
 };
 int __cdecl FUN_00b0e4f0(unsigned short usA, unsigned short usB);
 struct S00b99c90_Shell
@@ -6229,12 +6234,12 @@ struct S00b99c90_Shell
     int unk24;
     int unk28;
     PassList99 m_kActivePassList;
-    void FUN_00b102a0(RenderPass99* pkPass, unsigned int uiPassEnum);
+    void BSBatchRenderer_RegisterPass(RenderPass99* pkPass, unsigned int uiPassEnum);
 };
 // Classifies the pass using shader, stencil, and alpha state, ensures its pass enum has a group index, then adds it to a pass bucket.
 // pdb: BSBatchRenderer::RegisterPass | BSBatchRenderer.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apRenderPass, auiPassEnum
-void S00b99c90_Shell::FUN_00b102a0(RenderPass99* pkPass, unsigned int uiPassEnum)
+void S00b99c90_Shell::BSBatchRenderer_RegisterPass(RenderPass99* pkPass, unsigned int uiPassEnum)
 {
     if (!pkPass || !pkPass->m_pkRenderableGeometry)
         return;
@@ -6270,18 +6275,18 @@ void S00b99c90_Shell::FUN_00b102a0(RenderPass99* pkPass, unsigned int uiPassEnum
     if (!m_kGroupIndexMap.FUN_00bea7b0(uiPass, uiFound))
     {
         uiIndex = m_kGroupIndexMap.m_uiCount;
-        m_kGroupIndexMap.FUN_00880f70(uiPass, uiIndex);
-        m_pPassBucketEntries[uiIndex].FUN_00b0f540(false);
+        m_kGroupIndexMap.NiTMapBase_SetAt_4(uiPass, uiIndex);
+        m_pPassBucketEntries[uiIndex].BSBatchRenderer_PassGroup_Clear(false);
     }
     else
         uiIndex = uiFound;
     PassGroup99* const buckets = *reinterpret_cast<PassGroup99* const volatile*>(&m_pPassBucketEntries);
     if (buckets[uiIndex].IsEmpty())
-        m_kActivePassList.FUN_00b0f470(uiPass, FUN_00b0e4f0);
+        m_kActivePassList.BSSimpleList_Insert(uiPass, FUN_00b0e4f0);
     if (pkPass->m_bIsAlpha && (uiPass < 0x238 || uiPass > 0x23e))
-        m_pPassBucketEntries[uiIndex].FUN_00b0fb60(iGroup, pkPass);
+        m_pPassBucketEntries[uiIndex].BSBatchRenderer_PassGroup_AddHead(iGroup, pkPass);
     else
-        m_pPassBucketEntries[uiIndex].FUN_00b0fbd0(iGroup, pkPass);
+        m_pPassBucketEntries[uiIndex].BSBatchRenderer_PassGroup_AddTail(iGroup, pkPass);
 }
 }
 
@@ -6298,7 +6303,7 @@ struct SimpleArray {
   unsigned int iSize;
   unsigned int iAllocSize;
   unsigned int unk10;
-  void FUN_00ae7440();
+  void BSTPersistentList_CleanUnusedNodes();
   void Reset() {
     unsigned int buffer = pBuffer;
     iAllocSize = buffer;
@@ -6309,7 +6314,7 @@ struct SimpleArray {
 };
 
 struct PlaneLink {
-  void FUN_00b0f640(int);
+  void BSBatchRenderer_ClearRenderPasses(int);
 };
 
 struct FUN_00b0fc40 {
@@ -6324,18 +6329,18 @@ struct FUN_00b0fc40 {
 
 // pdb: BSBatchRenderer::GeometryGroup::ClearPasses | BSBatchRenderer.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_seq), high
 void FUN_00b0fc40::BSBatchRenderer_GeometryGroup_ClearPasses() {
-  items.FUN_00ae7440();
+  items.BSTPersistentList_CleanUnusedNodes();
   items.Reset();
   if (unk08 != 0)
-    reinterpret_cast<PlaneLink*>(unk08)->FUN_00b0f640(0);
+    reinterpret_cast<PlaneLink*>(unk08)->BSBatchRenderer_ClearRenderPasses(0);
   count = 0;
 }
 }   // namespace f3m_00b0fa90
 
 // @f3 0x00b0f430
 struct Heap {
-    void* FUN_0086b930(unsigned);
-    void FUN_0086ba60(void*);
+    void* MemoryManager_Allocate(unsigned);
+    void MemoryManager_Deallocate(void*);
 };
 
 extern Heap DAT_01090a78;
@@ -6344,7 +6349,7 @@ struct Node {
     unsigned short unk00;
     unsigned short pad02;
     Node* next;
-    void FUN_00ae8980();
+    void BSSimpleList_RemoveAll_3();
 };
 
 struct Container {
@@ -6363,8 +6368,8 @@ void Container::FUN_00b0f430()
         items = node->next;
         unk00 = node->unk00;
         node->next = 0;
-        node->FUN_00ae8980();
-        DAT_01090a78.FUN_0086ba60(node);
+        node->BSSimpleList_RemoveAll_3();
+        DAT_01090a78.MemoryManager_Deallocate(node);
     }
     else
     {
@@ -6381,7 +6386,7 @@ struct BufferMethods {
 };
 extern BufferMethods DAT_00e9e794;
 struct BufferHeap {
-    void FUN_0086ba60(void*);
+    void MemoryManager_Deallocate(void*);
 };
 extern BufferHeap DAT_01090a78;
 struct Buffer {
@@ -6401,7 +6406,7 @@ void* Buffer::FUN_00b1f340(unsigned int flags)
         size = 0;
     }
     if (flags & 1)
-        DAT_01090a78.FUN_0086ba60(this);
+        DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 }   // namespace f3m_00b1f340
@@ -6428,12 +6433,12 @@ struct FUN_00b0f5d0_List
     FUN_00b0f5d0_Node* tail;
     FUN_00b0f5d0_Node* freeList;
     FUN_00b0f5d0_Pool pool;
-    void FUN_00b0f5d0(void* const& value);
+    void BSTPersistentList_AddHead(void* const& value);
 };
 
 // pdb: BSTPersistentList<NiTPointerAllocator<unsigned int>,BSShaderProperty::RenderPass *>::AddHead | BSBatchRenderer.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: atElement
-void FUN_00b0f5d0_List::FUN_00b0f5d0(void* const& value)
+void FUN_00b0f5d0_List::BSTPersistentList_AddHead(void* const& value)
 {
     FUN_00b0f5d0_Node* node;
     if (!freeList) {
@@ -6460,7 +6465,7 @@ void FUN_00b0f5d0_List::FUN_00b0f5d0(void* const& value)
 // @f3 0x00b09cb0
 // Proposed name (inferred, low confidence): BSSimpleArray::ScalarDeletingDestructor
 namespace f3m_00b09cb0 {
-class MemoryManager { public: void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
+class MemoryManager { public: void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); };
 extern void (__stdcall *DAT_00e967b0)(void*);
 
 class Foo {
@@ -6482,7 +6487,7 @@ void* Foo::FUN_00b09cb0(unsigned char flag)
         cap = 0;
         sz = 0;
     }
-    if (flag & 1) DAT_01090a78.FUN_0086ba60(this);
+    if (flag & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 }   // namespace f3m_00b09cb0
@@ -6698,7 +6703,7 @@ struct DescriptionB0EB { OwnerB0EB* owner00; unsigned short selector04; unsigned
 
 // pdb: BSBatchRenderer::RenderPassImmediately_Standard | BSBatchRenderer.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apRenderPass, abAlphaTest, abAlphaPass, abGeometryRenderStates
-void __cdecl FUN_00b0ebc0(DescriptionB0EB* description,bool applyFirst,bool applySecond,bool applyTag)
+void __cdecl BSBatchRenderer_RenderPassImmediately_Standard(DescriptionB0EB* description,bool applyFirst,bool applySecond,bool applyTag)
 {
     unsigned int selector = description->selector04;
     RendererB0EB* renderer = fo3_b0ee50::DAT_0108f048;
@@ -6709,7 +6714,7 @@ void __cdecl FUN_00b0ebc0(DescriptionB0EB* description,bool applyFirst,bool appl
     void* data=&owner->data9c;
 
     renderer->SetProperties(data);
-    renderer->context->FUN_0088b120(renderer->driver,reinterpret_cast<fo3_b0ee50::DrawData*>(property),0,0,0,0);
+    renderer->context->NiD3DGeometryGroupManager_AddObjectToGroup(renderer->driver,reinterpret_cast<fo3_b0ee50::DrawData*>(property),0,0,0,0);
 
     void* value=property->value34;
 
@@ -6741,10 +6746,10 @@ void __cdecl FUN_00b0ebc0(DescriptionB0EB* description,bool applyFirst,bool appl
         operation->Start78(data);
         operation->Start7c(data);
         if(description->tag07) {
-            if(applySecond&&!fo3_b0ee50::FUN_00ae6910(selector)) operation->Apply80(data);
+            if(applySecond&&!fo3_b0ee50::BSShaderAccumulator_IsShadowPass(selector)) operation->Apply80(data);
             if(applyFirst&&(selector<4||selector>5)&&(selector<14||selector>15)&&selector!=0x23a)
                 operation->Apply84(data);
-        } else if(fo3_b0ee50::DAT_01067ee4&&!fo3_b0ee50::FUN_00ae6910(selector)) {
+        } else if(fo3_b0ee50::DAT_01067ee4&&!fo3_b0ee50::BSShaderAccumulator_IsShadowPass(selector)) {
             operation->Apply110(data);
             fo3_b0ee50::DAT_01067ee4=false;
         }
@@ -6856,14 +6861,14 @@ struct AllocationTagGuardB1d860 {
 struct CallerB1d860 {
  unsigned unk00,unk04;
  void** entries;
- void FUN_00b1cb50(void*,int,int,int,int,int);
+ void ImageSpaceManager_RenderEffect_2(void*,int,int,int,int,int);
  void FUN_00b1d860(unsigned,int,int,int,int,int);
 };
 // pdb: ImageSpaceManager::RenderEffect | ImageSpaceManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiEffect, apRenderer, apSourceBuffer, apDestinationBuffer, apParam, abEndFrame
 void CallerB1d860::FUN_00b1d860(unsigned index,int b,int c,int d,int e,int f) {
  AllocationTagGuardB1d860 guard(0x27);
- FUN_00b1cb50(entries[index],b,c,d,e,f);
+ ImageSpaceManager_RenderEffect_2(entries[index],b,c,d,e,f);
 }
 }   // namespace f3m_00b1d860
 
@@ -6878,14 +6883,14 @@ struct AllocationTagGuardB1d900 {
 struct CallerB1d900 {
  unsigned unk00,unk04;
  void** entries;
- void FUN_00b1cca0(void*,int,int,int,int,int);
+ void ImageSpaceManager_RenderEffect(void*,int,int,int,int,int);
  void FUN_00b1d900(unsigned,int,int,int,int,int);
 };
 // pdb: ImageSpaceManager::RenderEffect | ImageSpaceManager.obj | fnv360_1110_retail, call_gap, low
 // pdb params: aiEffect, apRenderer, apSourceBuffer, apDestinationBuffer, apParam, abEndFrame
 void CallerB1d900::FUN_00b1d900(unsigned index,int b,int c,int d,int e,int f) {
  AllocationTagGuardB1d900 guard(0x27);
- FUN_00b1cca0(entries[index],b,c,d,e,f);
+ ImageSpaceManager_RenderEffect(entries[index],b,c,d,e,f);
 }
 }   // namespace f3m_00b1d900
 
@@ -6911,12 +6916,12 @@ struct Map
         }
         return 0;
     }
-    void FUN_0089a5d0(MapIterator& pos, unsigned int& key, unsigned int& value) const;
+    void NiTMapBase_GetNext_2(MapIterator& pos, unsigned int& key, unsigned int& value) const;
 };
 
 struct Slot
 {
-    void FUN_00ae7440();
+    void BSTPersistentList_CleanUnusedNodes();
     int unk00;
     int m_i04;
     int m_i08;
@@ -6932,7 +6937,7 @@ struct Record
 
 struct Cache
 {
-    void FUN_00ae8980();
+    void BSSimpleList_RemoveAll_3();
 };
 }
 
@@ -6945,26 +6950,26 @@ struct f3m_00b0f640_Owner
     int unk1c; int unk20; int unk24; int unk28;
     f3m_00b0f640::Cache m_kCache;
 
-    void FUN_00b0f640(int unused);
+    void BSBatchRenderer_ClearRenderPasses(int unused);
 };
 
 // pdb: BSBatchRenderer::ClearRenderPasses | BSBatchRenderer.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: abReportUnrendered
-void f3m_00b0f640_Owner::FUN_00b0f640(int unused)
+void f3m_00b0f640_Owner::BSBatchRenderer_ClearRenderPasses(int unused)
 {
     f3m_00b0f640::MapIterator pos = m_kMap.GetFirstPos();
     while (pos)
     {
         unsigned int key;
         unsigned int index;
-        m_kMap.FUN_0089a5d0(pos, key, index);
+        m_kMap.NiTMapBase_GetNext_2(pos, key, index);
         f3m_00b0f640::Record* __restrict record = &m_pRecords[index];
         for (int i = 0; i < 5; i++)
         {
             f3m_00b0f640::Slot& slot = record->m_akSlots[i];
             if (slot.m_uiCount > 0)
             {
-                slot.FUN_00ae7440();
+                slot.BSTPersistentList_CleanUnusedNodes();
                 slot.m_i0c = slot.m_i04;
                 slot.m_i04 = 0;
                 slot.m_i08 = 0;
@@ -6973,7 +6978,7 @@ void f3m_00b0f640_Owner::FUN_00b0f640(int unused)
         }
         record->m_i64 = 0;
     }
-    m_kCache.FUN_00ae8980();
+    m_kCache.BSSimpleList_RemoveAll_3();
 }
 }   // namespace f3m_00b0f640
 
@@ -6981,12 +6986,12 @@ void f3m_00b0f640_Owner::FUN_00b0f640(int unused)
 extern Heap DAT_01090a78;
 namespace f3m_00b0eb60 {
 namespace ListB0eb60 {
-struct Heap {void* FUN_0086b930(unsigned);};
+struct Heap {void* MemoryManager_Allocate(unsigned);};
 struct Node {
  unsigned short count;
  Node* head;
  Node(unsigned short value):count(value),head(0) {}
- static void* operator new(unsigned size) throw() {return DAT_01090a78.FUN_0086b930(size);}
+ static void* operator new(unsigned size) throw() {return DAT_01090a78.MemoryManager_Allocate(size);}
  static void operator delete(void*);
 };
 struct Owner {
@@ -7035,12 +7040,12 @@ struct ListB0F {
     struct NodeB0F* freeNode;
     struct CounterB0F counter;
 
-    void FUN_00b0f580(void** parameter);
+    void BSTPersistentList_AddTail(void** parameter);
 };
 
 // pdb: BSTPersistentList<NiTPointerAllocator<unsigned int>,BSShaderProperty::RenderPass *>::AddTail | BSBatchRenderer.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: atElement
-void ListB0F::FUN_00b0f580(void** parameter) {
+void ListB0F::BSTPersistentList_AddTail(void** parameter) {
     struct NodeB0F* node;
 
     if (this->freeNode == 0)
@@ -7071,7 +7076,7 @@ void ListB0F::FUN_00b0f580(void** parameter) {
 // @f3 0x00b0fad0
 namespace f3m_00b0fad0 {
 namespace ActionB0fad0 {
-struct State { void FUN_00ae8980(); };
+struct State { void BSSimpleList_RemoveAll_3(); };
 struct Target {
 virtual void slot0();
 virtual void slot1();
@@ -7130,7 +7135,7 @@ void Object::BSBatchRenderer_GeometryGroup_Render(void* value) {
  if((flags&1)>0u) BSBatchRenderer_RenderPersistentPassList(&payload,value);
  else { Target* object=target; if(object) object->action(1,0x2f1,value); }
  Target* object=target;
- if(object) object->state.FUN_00ae8980();
+ if(object) object->state.BSSimpleList_RemoveAll_3();
  count=0;
 }
 }
@@ -7143,15 +7148,15 @@ namespace DestroyB0fa10 {
 struct Target {virtual ~Target();};
 struct Array {
  const void* table; void* data; unsigned count; void* previous; unsigned capacity;
- void FUN_00ae7440() throw();
+ void BSTPersistentList_CleanUnusedNodes() throw();
  __forceinline ~Array(){
  table=DAT_00e94aec;
- FUN_00ae7440();
+ BSTPersistentList_CleanUnusedNodes();
  previous=data;
  data=0;
  count=0;
  capacity=0;
- FUN_00ae7440();
+ BSTPersistentList_CleanUnusedNodes();
  }
 };
 struct FUN_00b0fa10 {int unk00,unk04;Target* target;Array array;~FUN_00b0fa10();};
@@ -7165,9 +7170,9 @@ FUN_00b0fa10::~FUN_00b0fa10(){if(target){delete target;target=0;}}
 namespace f3m_00b10420 {
 namespace Query299 {
 struct Leaf {int unk00;char unk04,unk05,unk06,value;};struct Value {int unk00,unk04;Leaf* leaf;};struct Cell {int unk00;Value* value;int unk08,unk0c,unk10;};struct Row {Cell cells[5];int tail;};struct Map {void FUN_00bea7b0(void*,int*);};
-struct Object {int unk00,unk04;Row* rows;Map map;bool FUN_00b0e710(int,int*);bool FUN_00b0f980(void**,int*);bool BSBatchRenderer_PrepareNextRenderPass(void**,int*,char*);};
+struct Object {int unk00,unk04;Row* rows;Map map;bool FUN_00b0e710(int,int*);bool BSBatchRenderer_PrepareNextRenderPass_SetNextPass(void**,int*);bool BSBatchRenderer_PrepareNextRenderPass(void**,int*,char*);};
 // pdb: BSBatchRenderer::PrepareNextRenderPass | BSBatchRenderer.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_seq), high
-bool Object::BSBatchRenderer_PrepareNextRenderPass(void** key,int* column,char* out){bool result=true;int row=0;if(!*key){result=FUN_00b0f980(key,column);}else{map.FUN_00bea7b0(*key,&row);if(!FUN_00b0e710(row,column))result=FUN_00b0f980(key,column);}if(result){map.FUN_00bea7b0(*key,&row);*out=rows[row].cells[*column].value->leaf->value;}return result;}
+bool Object::BSBatchRenderer_PrepareNextRenderPass(void** key,int* column,char* out){bool result=true;int row=0;if(!*key){result=BSBatchRenderer_PrepareNextRenderPass_SetNextPass(key,column);}else{map.FUN_00bea7b0(*key,&row);if(!FUN_00b0e710(row,column))result=BSBatchRenderer_PrepareNextRenderPass_SetNextPass(key,column);}if(result){map.FUN_00bea7b0(*key,&row);*out=rows[row].cells[*column].value->leaf->value;}return result;}
 }
 
 }   // namespace f3m_00b10420
@@ -7197,7 +7202,7 @@ bool Class00b0e710::FUN_00b0e710(int row, int* outIndex)
 }   // namespace f3m_00b0e710
 
 // @f3 0x00b0e190
-// Proposed name (inferred, medium confidence): BSRenderState::SetAlphaToCoverageEnable
+// name: inferred, medium confidence: BSRenderState::SetAlphaToCoverageEnable
 namespace f3m_00b0e190 {
 struct RenderState
 {
@@ -7222,7 +7227,7 @@ inline unsigned int FloatBits(float value)
     return *(unsigned int*)&value;
 }
 
-void __cdecl FUN_00b0e190(bool enable, int delta)
+void __cdecl BSRenderState_SetAlphaToCoverageEnable(bool enable, int delta)
 {
     if (DAT_01175ab0 == 0)
     {
@@ -7236,6 +7241,7 @@ void __cdecl FUN_00b0e190(bool enable, int delta)
 }
 
 // @f3 0x00b107a0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b107a0 {
 namespace Group399 {
 extern "C" void* __cdecl FUN_0089eb90(unsigned int);
@@ -7319,17 +7325,17 @@ FUN_00b0fc90(void*,int);
 static void* operator new(unsigned int n) throw() { return FUN_0089eb90(n); }
 static void operator delete(void* p) { FUN_0089e890(p); }
 };
-struct List { void FUN_00b0f5d0(Item**); void FUN_00b0f580(Item**); };
+struct List { void BSTPersistentList_AddHead(Item**); void BSTPersistentList_AddTail(Item**); };
 struct Group {
 unsigned char flags,unk01; unsigned short count; void* owner; FUN_00b0fc90* map; List list;
-void FUN_00b107a0(Item*,bool);
+void BSBatchRenderer_GeometryGroup_RegisterPass(Item*,bool);
 };
 // pdb: BSBatchRenderer::GeometryGroup::RegisterPass | BSBatchRenderer.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apRenderPass, abAddToFront
-void Group::FUN_00b107a0(Item* item,bool front) {
+void Group::BSBatchRenderer_GeometryGroup_RegisterPass(Item* item,bool front) {
  if((flags&1u)>0) {
-  if(front) list.FUN_00b0f5d0(&item);
-  else list.FUN_00b0f580(&item);
+  if(front) list.BSTPersistentList_AddHead(&item);
+  else list.BSTPersistentList_AddTail(&item);
  } else {
   if(!map) map=new FUN_00b0fc90(owner,100);
   unsigned int key=item->key;
@@ -7348,30 +7354,30 @@ struct Item {void* geometry;unsigned short pass;};
 struct Node {Node* next;Node* previous;Item* value;};
 struct List {
  void* vtable;Node* head;Node* tail;Node* freeNodes;unsigned count;
- void FUN_00ae7440();
+ void BSTPersistentList_CleanUnusedNodes();
  Item* next(Node*& position) { Item* const& value=position->value; position=position->next; return value; }
 };
-void FUN_00b0e510();
-void FUN_00b0f230(Item*,unsigned,int,int,int);
+void BSBatchRenderer_EndPass();
+void BSBatchRenderer_RenderPassImmediately(Item*,unsigned,int,int,int);
 // pdb: BSBatchRenderer::RenderPersistentPassList | BSBatchRenderer.obj | fnv360_0822_retail, call_seq + bridge(call_gap|caller_sim), high
 void BSBatchRenderer_RenderPersistentPassList(List* list,int context) {
  if(list->count>0) {
-  FUN_00b0e510();
+  BSBatchRenderer_EndPass();
   Node* position=list->head;
   if(position) {
    Item* item=list->next(position);
    while(item) {
-    if(item->geometry) FUN_00b0f230(item,item->pass,1,context,1);
+    if(item->geometry) BSBatchRenderer_RenderPassImmediately(item,item->pass,1,context,1);
     if(!position) break;
     item=list->next(position);
    }
   }
-  list->FUN_00ae7440();
+  list->BSTPersistentList_CleanUnusedNodes();
   list->freeNodes=list->head;
   list->head=0;
   list->tail=0;
   list->count=0;
-  FUN_00b0e510();
+  BSBatchRenderer_EndPass();
  }
 }
 }
@@ -7381,19 +7387,19 @@ void BSBatchRenderer_RenderPersistentPassList(List* list,int context) {
 extern Heap DAT_01090a78;
 namespace f3m_00b0f470 {
 namespace Insert423 {
-struct Heap {void* FUN_0086b930(unsigned);};
+struct Heap {void* MemoryManager_Allocate(unsigned);};
 struct Node {
  unsigned short value;
  unsigned short unk02;
  Node* next;
- static void* operator new(unsigned size) throw() { return DAT_01090a78.FUN_0086b930(size); }
+ static void* operator new(unsigned size) throw() { return DAT_01090a78.MemoryManager_Allocate(size); }
  Node(unsigned short input) : value(input),next(0) {}
  void FUN_00b0eb60(unsigned*);
- void FUN_00b0f470(unsigned,int (__cdecl*)(unsigned short,unsigned short));
+ void BSSimpleList_Insert(unsigned,int (__cdecl*)(unsigned short,unsigned short));
 };
 // pdb: BSSimpleList<unsigned short>::Insert | BSBatchRenderer.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apNewItem, apCompareFn
-void Node::FUN_00b0f470(unsigned value,int (__cdecl* compare)(unsigned short,unsigned short)) {
+void Node::BSSimpleList_Insert(unsigned value,int (__cdecl* compare)(unsigned short,unsigned short)) {
  const unsigned input=*(volatile unsigned*)&value;
  if((unsigned short)input) {
   Node* previous=0;
@@ -7424,7 +7430,7 @@ void Node::FUN_00b0f470(unsigned value,int (__cdecl* compare)(unsigned short,uns
 // @f3 0x00b10ab0
 namespace f3m_00b10ab0 {
 static int Max(int a, int b) { return a < b ? b : a; }
-struct MemPool { void FUN_0086ba60(void* p); };
+struct MemPool { void MemoryManager_Deallocate(void* p); };
 extern MemPool DAT_01090a78;
 struct SlotFinder { int unk00, unk04, unk08; void FUN_0066bcc0(unsigned short* const& out); };
 struct Item { int unk00, unk04; void FUN_00b0fa10(); };
@@ -7440,10 +7446,10 @@ struct R {
     SlotFinder f78[2];
     unsigned short* s90;
     unsigned short* s94;
-    void FUN_00b10ab0();
+    void BSBatchRenderer_StopGroupingAlphas();
 };
 // pdb: BSBatchRenderer::StopGroupingAlphas | BSBatchRenderer.obj | fnv360_0822_retail, call_seq, medium
-void R::FUN_00b10ab0()
+void R::BSBatchRenderer_StopGroupingAlphas()
 {
     int v = Max(cnt - 1, 0);
     cnt = v;
@@ -7454,7 +7460,7 @@ void R::FUN_00b10ab0()
         Item* q = (Item*)s90;
         if (q) {
             q->FUN_00b0fa10();
-            DAT_01090a78.FUN_0086ba60(q);
+            DAT_01090a78.MemoryManager_Deallocate(q);
         }
     }
     unsigned short* p94 = s94;
@@ -7464,7 +7470,7 @@ void R::FUN_00b10ab0()
         Item* r = (Item*)s94;
         if (r) {
             r->FUN_00b0fa10();
-            DAT_01090a78.FUN_0086ba60(r);
+            DAT_01090a78.MemoryManager_Deallocate(r);
         }
     }
     s94 = 0;

@@ -18,7 +18,7 @@ void NiPSysFieldMaxDistanceCtlr::FUN_00c2b050(float fValue)
     p[0xB] = fValue * fValue;
 }
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int);
 extern char DAT_010bf354[];
 
 struct CtorBase_cls
@@ -31,16 +31,17 @@ struct FUN_00c2b070_cls
     void* m_vtbl;
     unsigned int unk04;
     unsigned int unk08;
-    void FUN_00c32de0(void* obj, unsigned int a1);
-    void* FUN_00c2b070(unsigned int a1);
+    void NiPSysModifierBoolCtlr_CopyMembers(void* obj, unsigned int a1);
+    void* NiPSysFieldMaxDistanceCtlr_CreateClone(unsigned int a1);
 };
 
-// Allocates a 0x40-byte object, runs its base constructor and sets its vtable, then passes it with a1 to FUN_00c32de0 and returns it.
+// Allocates a 0x40-byte object, runs its base constructor and sets its vtable, then passes it with a1 to NiPSysModifierBoolCtlr_CopyMembers and returns it.
 // @fnv 0x00c2b070
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysFieldMaxDistanceCtlr::CreateClone | NiPSysFieldMaxDistanceCtlr.obj | tesv_win, caller_sim, low
-void* FUN_00c2b070_cls::FUN_00c2b070(unsigned int a1)
+void* FUN_00c2b070_cls::NiPSysFieldMaxDistanceCtlr_CreateClone(unsigned int a1)
 {
-    FUN_00c2b070_cls* p = (FUN_00c2b070_cls*)FUN_00aa13e0(0x40);
+    FUN_00c2b070_cls* p = (FUN_00c2b070_cls*)NiMemObject_OperatorNew(0x40);
     if (p != 0)
     {
         ((CtorBase_cls*)p)->ctorBase();
@@ -50,6 +51,6 @@ void* FUN_00c2b070_cls::FUN_00c2b070(unsigned int a1)
     {
         p = 0;
     }
-    this->FUN_00c32de0(p, a1);
+    this->NiPSysModifierBoolCtlr_CopyMembers(p, a1);
     return p;
 }

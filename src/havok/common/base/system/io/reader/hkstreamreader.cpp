@@ -62,7 +62,7 @@ int S_00cb1570::hkEntitySelectorAll_isEntityOk(void* pArg)
 
 // @fnv 0x00cb1580
 // pdb: Random::nelems | IdvRandom.obj | fnv360_0721_beta, vtable, medium
-int __cdecl FUN_00cb1580()
+int __cdecl Random_nelems()
 {
     return 1;
 }
@@ -76,13 +76,13 @@ void __stdcall hkStreamReader_markSupported(char* p)
 
 struct CB1590Object
 {
-    virtual int FUN_00cb1590(const void* a, const void* b) const;
+    virtual int hkFileSystem_listDirectory(const void* a, const void* b) const;
 };
 
 // @fnv 0x00cb1590
 // pdb: hkFileSystem::listDirectory | HavokStream.obj | fnv360_0721_beta, vtable, medium
 // pdb params: basePath, listingOut
-int CB1590Object::FUN_00cb1590(const void* a, const void* b) const
+int CB1590Object::hkFileSystem_listDirectory(const void* a, const void* b) const
 {
     return 1;
 }
@@ -112,7 +112,7 @@ CB15B0Bool CB15B0Object::hkStreamWriter_seekTellSupported() const
 // @fnv 0x00cb15a0
 // pdb: MagicSystem::MagicSchoolToSkill | MagicSystem.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aeSchool
-int FUN_00cb15a0()
+int MagicSystem_MagicSchoolToSkill()
 {
     return -1;
 }

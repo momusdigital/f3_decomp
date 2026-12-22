@@ -129,7 +129,7 @@ struct hkChildInfoCF54
 class hkpShapeCF54
 {
   public:
-    void FUN_00d213e0(hkStatisticsCollectorCF54* pkCollector, const hkClassCF54* pkClass) const throw();
+    void InitHkClass_hkbEvent(hkStatisticsCollectorCF54* pkCollector, const hkClassCF54* pkClass) const throw();
 };
 
 class hkObjCF54 : public hkpShapeCF54
@@ -347,7 +347,7 @@ struct hkMemoryRouterCF56
 namespace fnvc_adapt {
 extern "C" hkMemoryRouterCF56& __cdecl FUN_00c85750() throw();
 }
-void __cdecl FUN_00c908c0(hkMemoryAllocatorCF56& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocatorCF56& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
 
 template <class T> class hkArrayCF56
 {
@@ -370,7 +370,7 @@ template <class T> class hkArrayCF56
         {
             int iCap2 = 2 * iCap;
             int iNewCap = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewCap, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewCap, sizeof(T));
         }
     }
 };
@@ -419,11 +419,11 @@ struct ListShapeCF
     int unk10;
     int unk14;
     ArrCF<Entry_cf50c0> m_kChildInfoList;
-    int FUN_00cf50c0(const bool& input, int spuBufferSizeLeft);
+    int hkpListShape_calcSizeForSpu(const bool& input, int spuBufferSizeLeft);
 };
 // @fnv 0x00cf50c0
-// Proposed name (inferred, medium confidence): hkpListShape::calcSizeForSpu
-int ListShapeCF::FUN_00cf50c0(const bool& input, int spuBufferSizeLeft)
+// name: inferred, medium confidence: hkpListShape::calcSizeForSpu
+int ListShapeCF::hkpListShape_calcSizeForSpu(const bool& input, int spuBufferSizeLeft)
 {
     if (input && m_kChildInfoList.GetLogicalSize() > 252)
         return -1;
@@ -452,7 +452,7 @@ struct ShapeRouter
         return *m_pStreamAllocator;
     }
 };
-void __cdecl FUN_00c908c0(void* allocator, void* array, int capacity, int elementSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* allocator, void* array, int capacity, int elementSize);
 
 union __declspec(intrin_type) __declspec(align(16)) __m128
 {

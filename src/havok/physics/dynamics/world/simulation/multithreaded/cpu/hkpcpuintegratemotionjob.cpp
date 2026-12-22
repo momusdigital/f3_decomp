@@ -294,12 +294,12 @@ struct S_00d943d0_Obj
 };
 
 int __cdecl FUN_00d28a30(int* p1e0, int* p1d0, int* p200, int* ints, int n, int sz);
-int __cdecl FUN_00d29bf0(int* p1e0, int* p1d0, S_00d943d0_Elem* e, int* ints, int n, int sz);
+int __cdecl InitHkClass_hkSoftContactModifierConstraintAtom_2(int* p1e0, int* p1d0, S_00d943d0_Elem* e, int* ints, int n, int sz);
 void __cdecl FUN_00d1a330(int a, int* ints, int n);
 
-// Picks FUN_00d28a30 or FUN_00d29bf0 by item->m_flag to set item->m_result, calls FUN_00d1a330, then obj->ProcessCallback.
+// Picks FUN_00d28a30 or InitHkClass_hkSoftContactModifierConstraintAtom_2 by item->m_flag to set item->m_result, calls FUN_00d1a330, then obj->ProcessCallback.
 // @f3 0x00a23410
-// Proposed name (inferred, medium confidence): hkCpuIntegrateMotionJob
+// name: inferred, medium confidence: hkCpuIntegrateMotionJob
 struct RItem
 {
     int unk00;
@@ -323,12 +323,12 @@ struct RCtx
 };
 struct RObj
 {
-    int FUN_00a21830(int a, RItem* b, RItem* c, int d, int e);
+    int hkJobQueue_finishJobAndGetNextJob(int a, RItem* b, RItem* c, int d, int e);
 };
 int __cdecl hkRigidMotionUtilApplyAccumulators(void* p1, void* p2, void* p3, int* ints, int n, int sz);
-void __cdecl FUN_0099a2d0(int p, int* ints, int n);
+void __cdecl hkpEntityAabbUtil_entityBatchRecalcAabb(int p, int* ints, int n);
 
-void __cdecl FUN_00d943d0(S_00d943d0_Ctx* ctx, S_00d943d0_Obj* obj, S_00d943d0_Item* item)
+void __cdecl hkCpuIntegrateMotionJob(S_00d943d0_Ctx* ctx, S_00d943d0_Obj* obj, S_00d943d0_Item* item)
 {
     S_00d943d0_TimerBeginList("LtIntegrate", "StIntegrateMotions");
 
@@ -340,10 +340,10 @@ void __cdecl FUN_00d943d0(S_00d943d0_Ctx* ctx, S_00d943d0_Obj* obj, S_00d943d0_I
     int* ints = pBlock->m_auiHeaderValues + idx;
 
     it->m_result = hkRigidMotionUtilApplyAccumulators(&((RCtx*)ctx)->m_inner->unk1A0, &((RCtx*)ctx)->m_inner->unk190, e, ints, n, 0xd0);
-    FUN_0099a2d0(((RCtx*)ctx)->m_inner->unk06C, ints, n);
+    hkpEntityAabbUtil_entityBatchRecalcAabb(((RCtx*)ctx)->m_inner->unk06C, ints, n);
 
     S_00d943d0_Timer("lt");
 
-    ((RObj*)obj)->FUN_00a21830(((RCtx*)ctx)->unk08, it, it, 0, 0);
+    ((RObj*)obj)->hkJobQueue_finishJobAndGetNextJob(((RCtx*)ctx)->unk08, it, it, 0, 0);
 }
 

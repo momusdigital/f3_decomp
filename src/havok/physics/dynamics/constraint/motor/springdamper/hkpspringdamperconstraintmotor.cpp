@@ -91,17 +91,17 @@ class S00d862a0_Spring : public S00d862a0_Limited
         : S00d862a0_Limited(o), m_fSpringConstant(o.m_fSpringConstant), m_fSpringDamping(o.m_fSpringDamping)
     {}
 
-    S00d862a0_Spring* FUN_00d862a0() const;
+    S00d862a0_Spring* hkpSpringDamperConstraintMotor_clone() const;
 };
 
 // Allocates a new S00d862a0_Spring via the Havok heap and initializes it as a copy of the current object.
 // @f3 0x00a097e0
-// Proposed name (inferred, medium confidence): hkpSpringDamperConstraintMotor::clone
+// name: inferred, medium confidence: hkpSpringDamperConstraintMotor::clone
 #include <windows.h>
 #include <new>
 extern DWORD DAT_010f3170;
 struct M1_Heap { void* __thiscall FUN_008f6d30(int size, int flags); };
-S00d862a0_Spring* S00d862a0_Spring::FUN_00d862a0() const
+S00d862a0_Spring* S00d862a0_Spring::hkpSpringDamperConstraintMotor_clone() const
 {
     M1_Heap* heap = (M1_Heap*)TlsGetValue(DAT_010f3170);
     S00d862a0_Ref* b = (S00d862a0_Ref*)heap->FUN_008f6d30(0x1c, 0x2c);

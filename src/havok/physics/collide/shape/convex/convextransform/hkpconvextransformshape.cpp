@@ -32,12 +32,13 @@ int FUN_00d5e020_standin::FUN_00d5e020(int a, int aiLimit)
 
 struct GetChildShapeHost : hkpConvexTransformShapeBase
 {
-    hkpSingleShapeContainer* FUN_00d5d760();
+    hkpSingleShapeContainer* hkpBvShape_getContainer();
 };
 
 // @fnv 0x00d5d760
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpBvShape::getContainer | hkpBvShape.obj | fnv360_0822_retail, objrun_open, low
-hkpSingleShapeContainer* GetChildShapeHost::FUN_00d5d760()
+hkpSingleShapeContainer* GetChildShapeHost::hkpBvShape_getContainer()
 {
     return &m_pContainedShape;
 }
@@ -58,7 +59,7 @@ struct Shape_00d5d800
 
 struct Xf_00d5d800 : hkTransform
 {
-    void FUN_00cb2240(const hkTransform& a, const hkTransform& b);
+    void hkTransform_setMul(const hkTransform& a, const hkTransform& b);
 };
 
 struct Cls_00d5d800
@@ -75,14 +76,14 @@ struct Cls_00d5d800
     void GetAabb(const hkTransform& t, float tol, Aabb_00d5d800& out);
 };
 
-// Combines t and m_kMotionTransform via FUN_00cb2240 and calls the contained shape's getAabb with the result, tol and out.
+// Combines t and m_kMotionTransform via hkTransform_setMul and calls the contained shape's getAabb with the result, tol and out.
 // @fnv 0x00d5d800
 // pdb: hkpConvexTransformShape::getAabbImpl | hkpConvexTransformShape.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: localToWorld, tolerance, out
 void Cls_00d5d800::GetAabb(const hkTransform& t, float tol, Aabb_00d5d800& out)
 {
     __declspec(align(16)) Xf_00d5d800 tmp;
-    tmp.FUN_00cb2240(t, m_kMotionTransform);
+    tmp.hkTransform_setMul(t, m_kMotionTransform);
     reinterpret_cast<Shape_00d5d800*>(m_pContainedShape)->getAabb(tmp, tol, out);
 }
 
@@ -341,7 +342,7 @@ class hkpConvexTransformShapeSpheres : public hkpConvexTransformShape
     {
         return (const hkpConvexShapeSpheres*)m_pContainedShape.m_pContainedShape;
     }
-    const hkSphereq* FUN_00d5df10(hkSphereq* sphereBuffer) const;
+    const hkSphereq* InitHkClass_hk2dAngConstraintAtom_7(hkSphereq* sphereBuffer) const;
 };
 
 extern "C"

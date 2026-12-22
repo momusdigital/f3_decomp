@@ -54,12 +54,12 @@ struct Owner04f0 {
     virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
     virtual void v80(); virtual void v84(); virtual void v88();
     virtual void Dispatch(Obj04f0* obj);
-    void FUN_009504f0(int a, int b, float c);
+    void bhkCylinderShape_Init(int a, int b, float c);
 };
 
 // pdb: bhkCylinderShape::Init | bhkCylinderShape.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: arTop, arBottom, afRad
-void Owner04f0::FUN_009504f0(int a, int b, float c)
+void Owner04f0::bhkCylinderShape_Init(int a, int b, float c)
 {
     Obj04f0* obj = new Obj04f0(a, b, c, DAT_00f7ad9c);
     Dispatch(obj);
@@ -73,7 +73,7 @@ namespace f3m_00944050 {
 
 namespace f3m_00944050 {
 extern unsigned int DAT_010f3170;
-struct Allocator944 { void FUN_008f6d90(void* p, int bytes, int tag) throw(); };
+struct Allocator944 { void hkThreadMemory_deallocateChunk(void* p, int bytes, int tag) throw(); };
 
 struct Item944
 {
@@ -108,7 +108,7 @@ FUN_00944050::~FUN_00944050() throw()
     {
         int cap = capacityAndFlags & 0x3fffffff;
         f3m_00944050::Allocator944* allocator = (f3m_00944050::Allocator944*)TlsGetValue(f3m_00944050::DAT_010f3170);
-        allocator->FUN_008f6d90(data, cap * sizeof(void*), 0x17);
+        allocator->hkThreadMemory_deallocateChunk(data, cap * sizeof(void*), 0x17);
     }
 }
 }   // namespace f3m_00944050
@@ -226,8 +226,8 @@ struct hkpModifierConstraintAtom : hkpConstraintAtom
 {
 };
 
-extern "C" hkpModifierConstraintAtom* __cdecl FUN_009a94f0(hkpConstraintInstance* apInstance, unsigned int auiType);
-extern "C" void __cdecl FUN_009a9550(hkpConstraintInstance* apInstance, ConstraintInput* apInput,
+extern "C" hkpModifierConstraintAtom* __cdecl hkpWorldConstraintUtil_findModifier(hkpConstraintInstance* apInstance, unsigned int auiType);
+extern "C" void __cdecl hkpWorldConstraintUtil_addModifier(hkpConstraintInstance* apInstance, ConstraintInput* apInput,
                                       hkpModifierConstraintAtom* apAtom);
 
 // pdb: hkpResponseModifier::disableConstraint | hkpResponseModifier.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
@@ -235,7 +235,7 @@ void __cdecl hkpResponseModifier_disableConstraint(hkpConstraintInstance* apInst
 {
     apInput->disable();
     Timer_Emit("TtDsblConstr");
-    if (!FUN_009a94f0(apInstance, 27))
+    if (!hkpWorldConstraintUtil_findModifier(apInstance, 27))
     {
         MemoryManager* pkHeap = (MemoryManager*)TlsGetValue(DAT_010f3170);
         hkpModifierConstraintAtom* pkAtom = (hkpModifierConstraintAtom*)pkHeap->PopBlock(3, 0x2c);
@@ -249,13 +249,14 @@ void __cdecl hkpResponseModifier_disableConstraint(hkpConstraintInstance* apInst
             pkAtom = 0;
         }
 
-        FUN_009a9550(apInstance, apInput, pkAtom);
+        hkpWorldConstraintUtil_addModifier(apInstance, apInput, pkAtom);
     }
     Timer_Emit("Et");
 }
 }   // namespace f3m_0095aec0
 
 // @f3 0x00949bf0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <windows.h>
 extern DWORD DAT_010f3170;
 namespace f3m_00949bf0 {
@@ -264,7 +265,7 @@ struct Obj { virtual ~Obj(); unsigned short unk4; short unk6; };
 struct Src2 { int unk0; int unk4; int unk8; int unkc; float unk10; };
 struct Vec { void Copy(const Vec* o); };
 struct Holder { virtual void v0(); virtual void v1(); virtual void v2(); virtual Obj* Get(); };
-void FUN_00930d80(float s, struct Node* n);
+void hkHingeConstraintCinfo_ApplyScale(float s, struct Node* n);
 
 struct Blk { int a0; int a1; int a2; int a3; int a4; int a5; int a6; int a7; int a8; int a9; int aa; int ab; int ac; int ad; int ae; int af; };
 struct Node {
@@ -279,10 +280,10 @@ struct Node {
         return (void*)n;
     }
     Node();
-    void FUN_00959c80(float f);
-    Holder* FUN_00959f80();
+    void hkpRagdollConstraintData_setMaxFrictionTorque(float f);
+    Holder* hkpRagdollConstraintData_getTwistMotor();
     void FUN_00959ff0(Obj*);
-    void FUN_0095a030(Obj*);
+    void hkpRagdollConstraintData_setPlaneMotor(Obj*);
     void FUN_0095a010(Obj*);
     Blk blk20;
     Blk blk60;
@@ -301,10 +302,10 @@ struct Node {
     float unk130;
 };
 struct VecA { void Copy(const void*); };
-struct Owner { int unk0; Node* unk4; void FUN_00949bf0(Node* dst, Src2* p); void FUN_008fc3f0(Node*, Src2*); };
+struct Owner { int unk0; Node* unk4; void hkRagdollConstraintCinfo_CloneData(Node* dst, Src2* p); void hkConstraintCinfo_CloneData(Node*, Src2*); };
 // pdb: hkRagdollConstraintCinfo::CloneData | bhkRagdollConstraint.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: apData, arCloneData
-void Owner::FUN_00949bf0(Node* dst, Src2* p) {
+void Owner::hkRagdollConstraintCinfo_CloneData(Node* dst, Src2* p) {
     Node* src = unk4;
     if (dst == 0) dst = new Node() ;
     ((VecA*)&dst->blk20)->Copy(&src->blk20);
@@ -314,19 +315,19 @@ void Owner::FUN_00949bf0(Node* dst, Src2* p) {
     dst->unk130 = src->unk130;
     dst->unk104 = src->unk104;
     dst->unk108 = src->unk108;
-    dst->FUN_00959c80(src->unkf8);
+    dst->hkpRagdollConstraintData_setMaxFrictionTorque(src->unkf8);
     float s = p->unk10;
-    if (s != 1.0f) FUN_00930d80(s, dst);
-    Holder* h = src->FUN_00959f80();
+    if (s != 1.0f) hkHingeConstraintCinfo_ApplyScale(s, dst);
+    Holder* h = src->hkpRagdollConstraintData_getTwistMotor();
     if (h) {
         Obj* o = h->Get();
         dst->FUN_00959ff0(o);
-        dst->FUN_0095a030(o);
+        dst->hkpRagdollConstraintData_setPlaneMotor(o);
         dst->FUN_0095a010(o);
         if (o->unk4 != 0) { if (--o->unk6 == 0) delete o; }
         dst->unka2 = src->unka2;
     }
-    FUN_008fc3f0(dst, p);
+    hkConstraintCinfo_CloneData(dst, p);
 }
 }   // namespace f3m_00949bf0
 
@@ -339,11 +340,11 @@ struct Payload1148 { int unk00; unsigned short type04; unsigned short unk06; int
 extern void FUN_00e7a270();
 struct Object1148 {
  void* unk00; unsigned short unk04,unk06; int unk08;
- Object1148* FUN_00943b30(int value);
+ Object1148* hkOstream_Constructor(int value);
 };
 // pdb: hkOstream::hkOstream | hkOStream.obj | fnv360_0822_retail, call_dedup, high
 // pdb params: buf
-Object1148* Object1148::FUN_00943b30(int value) {
+Object1148* Object1148::hkOstream_Constructor(int value) {
  unk06=1;
  unk00=(void*)FUN_00e7a270;
  Alloc1148* allocator=(Alloc1148*)TlsGetValue(DAT_010f3170);
@@ -355,6 +356,7 @@ Object1148* Object1148::FUN_00943b30(int value) {
 }   // namespace f3m_00943b30
 
 // @f3 0x00946120
+// name: medium confidence, the symbol link and a separate reading agree
 #include <windows.h>
 namespace f3m_00946120 {
 extern "C" void _ReadWriteBarrier(void);
@@ -554,16 +556,16 @@ public:
     virtual void v43() {}
     virtual void v44() {}
     virtual Rec* GetRec(Arg*& a);
-    void FUN_008fb740(Arg* a);
-    void FUN_00946120(Arg* a1);
+    void bhkBinaryAction_LoadBinary(Arg* a);
+    void bhkSpringAction_LoadBinary(Arg* a1);
 };
 
 // pdb: bhkSpringAction::LoadBinary | bhkSpringAction.obj | fnv360_0822_retail, objrun_open, low, conflict (bridge: bhkAngularDashpotAction::LoadBinary)
 // pdb params: arStream
-void Cls00946120::FUN_00946120(Arg* a1)
+void Cls00946120::bhkSpringAction_LoadBinary(Arg* a1)
 {
     Arg* a = *(Arg* volatile*)&a1;
-    FUN_008fb740(a);
+    bhkBinaryAction_LoadBinary(a);
     if (a->m1E5 != 1) {
         Rec* r = GetRec(a1);
         if (r != 0) {
@@ -647,7 +649,7 @@ struct Src
     float f34;
     float f38;
     float f3c;
-    Bnd FUN_008fda10();
+    Bnd bhkTransform_ToHK();
 };
 
 struct Arg
@@ -716,7 +718,7 @@ public:
     virtual void S0B4();
     virtual void S0B8();
     virtual void SBC(Arg* arg);
-    void FUN_009459c0(Arg* arg);
+    void bhkCachingShapePhantom_Init(Arg* arg);
 };
 
 class Geo
@@ -824,10 +826,10 @@ public:
 
 // pdb: bhkCachingShapePhantom::Init | bhkCachingShapePhantom.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: arInfo
-void Owner::FUN_009459c0(Arg* arg)
+void Owner::bhkCachingShapePhantom_Init(Arg* arg)
 {
     if (arg != 0) {
-        Geo* q = new Geo(arg->unk04, arg->src.FUN_008fda10(), arg->unk00);
+        Geo* q = new Geo(arg->unk04, arg->src.bhkTransform_ToHK(), arg->unk00);
         S08C(q);
         q->FUN_009316f0();
         SBC(arg);
@@ -836,6 +838,7 @@ void Owner::FUN_009459c0(Arg* arg)
 }   // namespace f3m_009459c0
 
 // @f3 0x00946380
+// name: medium confidence, the symbol link and a separate reading agree
 #include <windows.h>
 namespace f3m_00946380 {
 
@@ -939,12 +942,12 @@ struct World946380 {
     virtual void vf2c(); virtual void vf2d(); virtual void vf2e();
     virtual void AddDesc(SpringDesc946380* desc);  // +0xbc
 
-    void FUN_00946380(SpringDesc946380* desc);
+    void bhkSpringAction_Init(SpringDesc946380* desc);
 };
 
 // pdb: bhkSpringAction::Init | bhkSpringAction.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arInfo
-void World946380::FUN_00946380(SpringDesc946380* desc) {
+void World946380::bhkSpringAction_Init(SpringDesc946380* desc) {
     if (desc) {
         FUN_00d4d340* action = new FUN_00d4d340(desc->entityA, desc->entityB, 0);
         action->setStrength(desc->strength);
@@ -1053,10 +1056,10 @@ struct Table {
     void* unkB8;
     void(__thiscall* finish)(Owner*, Input*);
 };
-struct Owner { Table* table; void FUN_00946970(Input*); };
+struct Owner { Table* table; void bhkMotorAction_Init(Input*); };
 // pdb: bhkMotorAction::Init | bhkMotorAction.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arInfo
-void Owner::FUN_00946970(Input* input) {
+void Owner::bhkMotorAction_Init(Input* input) {
     if (input) {
         FUN_009da340* shape = new FUN_009da340(input->object, Aligned4(input->direction.x, input->direction.y, input->direction.z, input->direction.w), input->a, input->b);
         table->set(this, shape);
@@ -1070,7 +1073,7 @@ void Owner::FUN_00946970(Input* input) {
 }   // namespace f3m_00946970
 
 // @f3 0x0094ea60
-// Proposed name (inferred, medium confidence): bhkPlaneShape::Init
+// name: inferred, medium confidence: bhkPlaneShape::Init
 #include <windows.h>
 extern DWORD DAT_010f3170;
 namespace f3m_0094ea60 {
@@ -1136,9 +1139,9 @@ virtual void Slotb0();
 virtual void Slotb4();
 virtual void Slotb8();
 virtual void Finish(Info*);
- void FUN_0094ea60(Info* info);
+ void bhkPlaneShape_Init(Info* info);
 };
-void Owner::FUN_0094ea60(Info* info){
+void Owner::bhkPlaneShape_Init(Info* info){
  if(info){FUN_009e2ec0* obj=new FUN_009e2ec0(V(info->a.x,info->a.y,info->a.z,info->a.w),V(info->c.x,info->c.y,info->c.z,info->c.w),V(info->b.x,info->b.y,info->b.z,info->b.w));Add(obj);obj->RemoveReference();Finish(info);}
 }
 }
@@ -1210,7 +1213,7 @@ struct Obj
 
 struct Calc
 {
-    void FUN_00942be0(Obj* o, Blk* elem, void* src, void* dest, int off);
+    void hkpWorldRayCaster_castRay(Obj* o, Blk* elem, void* src, void* dest, int off);
 };
 
 struct Owner
@@ -1267,7 +1270,7 @@ void Owner::hkpWorldRayCaster_castRayGroup(Obj* a1, Blk* a2, int a3, char* a4, i
         char* src = a4;
         int off = a5;
         for (int j = a3 - 1; j >= 0; j--) {
-            ((Calc*)this)->FUN_00942be0(a1, p, src, dest, off);
+            ((Calc*)this)->hkpWorldRayCaster_castRay(a1, p, src, dest, off);
             p++;
             off += a6;
         }
@@ -1438,7 +1441,7 @@ struct S945a80_World {
     char* unk70;
 };
 
-bool FUN_008f62d0(S945a80_Key a, S945a80_Key b);
+bool bhkCollisionFilter_IsCollisionEnabled(S945a80_Key a, S945a80_Key b);
 void __stdcall hkVector4_setRotatedDir(S945a80_Mat* mat, S945a80_Out* out);
 
 struct S945a80_Picker {
@@ -1480,7 +1483,7 @@ void S945a80_Picker::hkpCachingShapePhantomRay_castRay(S945a80_RayIn* in, S945a8
         S945a80_Shape* shape = e->shape;
         if (shape) {
             S945a80_Key ek = e->key;
-            if (FUN_008f62d0(in->key, ek)) {
+            if (bhkCollisionFilter_IsCollisionEnabled(in->key, ek)) {
                 S945a80_Mat* mat = e->mat;
                 S945a80_InvTransform(ray.p0, mat, in->p0);
                 S945a80_InvTransform(ray.p1, mat, in->p1);

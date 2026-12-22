@@ -146,16 +146,16 @@ void FUN_00a4e270_shell::DestroyTransformData()
 }
 
 void __fastcall DestroyTransformData(void*);
-void __cdecl FUN_00aa1460(void*, unsigned int);
+void __cdecl NiMemObject_OperatorDelete(void*, unsigned int);
 
-// Calls DestroyTransformData on pThis, then if flags has bit 1 set calls FUN_00aa1460 with 0x2c, and returns pThis.
+// Calls DestroyTransformData on pThis, then if flags has bit 1 set calls NiMemObject_OperatorDelete with 0x2c, and returns pThis.
 // @fnv 0x00a4e5b0
 // pdb: NiAdditionalGeometryData::`scalar deleting destructor' | TESLand.obj | fnv360_0822_retail, vtable, high
-void* __fastcall FUN_00a4e5b0(void* pThis, int, unsigned int flags)
+void* __fastcall NiAdditionalGeometryData_ScalarDeletingDestructor(void* pThis, int, unsigned int flags)
 {
     DestroyTransformData(pThis);
     if (flags & 1)
-        FUN_00aa1460(pThis, 0x2c);
+        NiMemObject_OperatorDelete(pThis, 0x2c);
     return pThis;
 }
 
@@ -171,7 +171,7 @@ const NiRTTI* __cdecl FUN_00a4e0a0()
 struct NiBlendInterpolator;
 struct FUN_00a4eaa0_shell : public NiFloatsExtraDataPoint3Controller
 {
-    NiBlendInterpolator* FUN_00a4eaa0(unsigned short, bool, bool, float, unsigned char);
+    NiBlendInterpolator* NiFloatsExtraDataPoint3Controller_CreateBlendInterpolator(unsigned short, bool, bool, float, unsigned char);
 };
 
 struct BSFadeNode
@@ -183,9 +183,10 @@ struct BlendPoint3Stub
     BlendPoint3Stub* FUN_00a55a10(bool, float, unsigned char);
 };
 // @fnv 0x00a4eaa0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiFloatsExtraDataPoint3Controller::CreateBlendInterpolator | NiFloatsExtraDataPoint3Controller.obj | fnv360_1110_retail, objopen_prop, low
 // pdb params: usIndex, bManagerControlled, bAccumulateAnimations, fWeightThreshold, ucArraySize
-NiBlendInterpolator* FUN_00a4eaa0_shell::FUN_00a4eaa0(unsigned short usIndex, bool bManagerControlled,
+NiBlendInterpolator* FUN_00a4eaa0_shell::NiFloatsExtraDataPoint3Controller_CreateBlendInterpolator(unsigned short usIndex, bool bManagerControlled,
                                                       bool bAccumulateAnimations, float fWeightThreshold,
                                                       unsigned char ucArraySize)
 {
@@ -259,8 +260,8 @@ struct Base380
 {
     void AppendCameraPathEntries(StrArr*);
 };
-char* FUN_00a7d330(const char*);
-char* __cdecl FUN_00a7d490(const char*, unsigned short);
+char* NiGetViewerString_2(const char*);
+char* __cdecl NiGetViewerString_5(const char*, unsigned short);
 extern const char* g_011f3fbc;
 
 // @fnv 0x00a4e990
@@ -270,10 +271,10 @@ void FUN_00a4e990_shell::AppendTransformKeyCounts(void* pStrArr)
 {
     StrArr* apViewerStrings = (StrArr*)pStrArr;
     ((Base380*)this)->AppendCameraPathEntries(apViewerStrings);
-    apViewerStrings->Add(FUN_00a7d330(g_011f3fbc));
-    apViewerStrings->Add(FUN_00a7d490("m_usNumRotKeys", *(unsigned short*)((char*)this + 8)));
-    apViewerStrings->Add(FUN_00a7d490("m_usNumPosKeys", *(unsigned short*)((char*)this + 0xa)));
-    apViewerStrings->Add(FUN_00a7d490("m_usNumScaleKeys", *(unsigned short*)((char*)this + 0xc)));
+    apViewerStrings->Add(NiGetViewerString_2(g_011f3fbc));
+    apViewerStrings->Add(NiGetViewerString_5("m_usNumRotKeys", *(unsigned short*)((char*)this + 8)));
+    apViewerStrings->Add(NiGetViewerString_5("m_usNumPosKeys", *(unsigned short*)((char*)this + 0xa)));
+    apViewerStrings->Add(NiGetViewerString_5("m_usNumScaleKeys", *(unsigned short*)((char*)this + 0xc)));
 }
 }  // namespace fnv_00a4e990
 
@@ -281,12 +282,12 @@ void UpdateSlotStates(unsigned int content, AnimationKey::KeyType type, Animatio
                       float start, float end);
 struct TransformRange : NiTransformData
 {
-    void FUN_00a4df40(float start, float end);
+    void NiTransformData_GuaranteeKeysAtStartAndEnd(float start, float end);
 };
 // @fnv 0x00a4df40
 // pdb: NiTransformData::GuaranteeKeysAtStartAndEnd | NiTransformData.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: fStartTime, fEndTime
-void TransformRange::FUN_00a4df40(float start, float end)
+void TransformRange::NiTransformData_GuaranteeKeysAtStartAndEnd(float start, float end)
 {
     unsigned int count;
     AnimationKey* keys;
@@ -435,9 +436,9 @@ template <class T> class PSysPtr4e4
 class PSysData4e4 : public PSysRef4e4
 {
   public:
-    void FUN_00a4e2e0(int iA, int iB, void* pvSrc);
-    void FUN_00a4e350(int iA, int iB, void* pvSrc);
-    void FUN_00a4e3b0(int iA, int iB, void* pvSrc);
+    void NiTransformData_ReplaceRotAnim(int iA, int iB, void* pvSrc);
+    void NiTransformData_ReplacePosAnim(int iA, int iB, void* pvSrc);
+    void NiTransformData_ReplaceScaleAnim(int iA, int iB, void* pvSrc);
 };
 
 void __cdecl NiAnimationKey_CopySequence(int iKind, void* pvData, void* pvExtra, unsigned int ItemUpdateArray, float fA, float fB, int* piOutA,
@@ -460,12 +461,12 @@ struct FUN_00a4e410_shell
     void* m_pvExtra2;
 
     void NiObject_CreateDeepCopy(PSysData4e4** ppkData);
-    void FUN_00a4e410(float fA, float fB, PSysPtr4e4<PSysData4e4>& spOut);
+    void NiTransformData_GetSequenceData(float fA, float fB, PSysPtr4e4<PSysData4e4>& spOut);
 };
 
 // @fnv 0x00a4e410
-// Proposed name (inferred, medium confidence): NiTransformData::GetSequenceData
-void FUN_00a4e410_shell::FUN_00a4e410(float fA, float fB, PSysPtr4e4<PSysData4e4>& spOut)
+// name: inferred, medium confidence: NiTransformData::GetSequenceData
+void FUN_00a4e410_shell::NiTransformData_GetSequenceData(float fA, float fB, PSysPtr4e4<PSysData4e4>& spOut)
 {
     PSysData4e4* pkData = 0;
     NiObject_CreateDeepCopy(&pkData);
@@ -477,17 +478,17 @@ void FUN_00a4e410_shell::FUN_00a4e410(float fA, float fB, PSysPtr4e4<PSysData4e4
     if (m_usCount0 > 0)
     {
         NiAnimationKey_CopySequence(2, m_pvData0, m_pvExtra0, m_usCount0, fA, fB, &iOutA, &iOutB);
-        pkResult->FUN_00a4e2e0(iOutA, iOutB, m_pvData0);
+        pkResult->NiTransformData_ReplaceRotAnim(iOutA, iOutB, m_pvData0);
     }
     if (m_usCount1 > 0)
     {
         NiAnimationKey_CopySequence(1, m_pvData1, m_pvExtra1, m_usCount1, fA, fB, &iOutA, &iOutB);
-        pkResult->FUN_00a4e350(iOutA, iOutB, m_pvData1);
+        pkResult->NiTransformData_ReplacePosAnim(iOutA, iOutB, m_pvData1);
     }
     if (m_usCount2 > 0)
     {
         NiAnimationKey_CopySequence(0, m_pvData2, m_pvExtra2, m_usCount2, fA, fB, &iOutA, &iOutB);
-        pkResult->FUN_00a4e3b0(iOutA, iOutB, m_pvData2);
+        pkResult->NiTransformData_ReplaceScaleAnim(iOutA, iOutB, m_pvData2);
     }
     spOut = pkResult;
     if (pkResult)
@@ -935,7 +936,7 @@ inline ScaleLoadFunction GetScaleLoadFunction(AnimationKey::KeyType type)
 {
     return DAT_011f3780[type];
 }
-void __cdecl FUN_00a29680(const char* message);
+void __cdecl TESFullName_ClearDataComponent(const char* message);
 class TransformDataLoader : public NiTransformData
 {
   public:
@@ -959,7 +960,7 @@ void TransformDataLoader::NiTransformData_LoadBinary(NiStream& stream)
         if (numKeys > 65535)
         {
             numKeys = 65535;
-            FUN_00a29680("Transform data loading has more than 65535 rotation keys!");
+            TESFullName_ClearDataComponent("Transform data loading has more than 65535 rotation keys!");
         }
         ReplaceRotAnim(keys, numKeys, type);
     }
@@ -974,7 +975,7 @@ void TransformDataLoader::NiTransformData_LoadBinary(NiStream& stream)
         if (numKeys > 65535)
         {
             numKeys = 65535;
-            FUN_00a29680("Transform data loading has more than 65535 position keys!");
+            TESFullName_ClearDataComponent("Transform data loading has more than 65535 position keys!");
         }
         ReplacePosAnim(keys, numKeys, type);
     }
@@ -989,7 +990,7 @@ void TransformDataLoader::NiTransformData_LoadBinary(NiStream& stream)
         if (numKeys > 65535)
         {
             numKeys = 65535;
-            FUN_00a29680("Transform data loading has more than 65535 scale keys!");
+            TESFullName_ClearDataComponent("Transform data loading has more than 65535 scale keys!");
         }
         ReplaceScaleAnim(keys, numKeys, type);
     }

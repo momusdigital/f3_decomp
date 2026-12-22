@@ -11,7 +11,7 @@ struct __declspec(align(16)) Vec { float x,y,z,w; void hkVector4_setRotatedDir(c
 struct Proxy { void hkpCharacterProxy_setPosition(const Vec*); };
 struct Body { char pad[8]; char* frame; };
 struct Motion { char p0[8]; Proxy* proxy; char pC[0x400-12]; char direction[0x24]; Body* body;
-    void FUN_0092ac40(); void bhkCharacterController_SetPosition(const Vec*);
+    void BSShaderProperty_CopyTo(); void bhkCharacterController_SetPosition(const Vec*);
 };
 // pdb: bhkCharacterController::SetPosition | bhkCharacterController.obj | fnv360_0822_retail, call_seq + bridge(call_gap|objrun), high
 void Motion::bhkCharacterController_SetPosition(const Vec* value) {
@@ -19,8 +19,8 @@ void Motion::bhkCharacterController_SetPosition(const Vec* value) {
     Vec rotated; rotated.hkVector4_setRotatedDir(frame+0xa0,direction);
     Vec sum; sum.x=value->x+rotated.x;sum.y=value->y+rotated.y;sum.z=value->z+rotated.z;sum.w=value->w+rotated.w;
     Proxy* p=proxy;
-    if(p) FUN_0092ac40();
+    if(p) BSShaderProperty_CopyTo();
     p->hkpCharacterProxy_setPosition(&sum);
-    FUN_0092ac40();
+    BSShaderProperty_CopyTo();
 }
 }   // namespace f3m_008ea270

@@ -109,7 +109,7 @@ struct hkThreadMemory
 
 extern "C" hkThreadMemory* FUN_00c85750();
 extern "C" void ResizeAudioStream(hkMemory* memory, void* array, int elemSize);
-extern "C" void FUN_00c908c0(hkMemory* memory, void* array, int numElements, int elemSize);
+extern "C" void InitSetting_iMaxArrowsInQuiver(hkMemory* memory, void* array, int numElements, int elemSize);
 
 template <typename T> __forceinline void hkConstructWithCopy(T* p, int n, const T& t)
 {
@@ -154,7 +154,7 @@ struct hkShapeKeyArray
         {
             int cap2 = cap + cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(memory, this, newSize, sizeof(hkUint32));
+            InitSetting_iMaxArrowsInQuiver(memory, this, newSize, sizeof(hkUint32));
         }
         m_iElementCount = n;
     }
@@ -290,8 +290,8 @@ class hkReferencedObject : public hkBaseObject
 
 namespace hkArrayUtil
 {
-	void __cdecl FUN_00901e90(void*, int numElem, int sizeElem);
-	void __cdecl FUN_00901f10(void* array, int sizeElem);
+	void __cdecl hkArrayUtil__reserve(void*, int numElem, int sizeElem);
+	void __cdecl hkArrayUtil__reserveMore(void* array, int sizeElem);
 	void __cdecl _reduce(void* array, int sizeElem, char* inplaceMem, int requestedCapacity);
 }
 
@@ -300,8 +300,8 @@ template <typename T> class hkObjectArray;
 template <typename T>
 class hkArray
 {
-		friend void __cdecl hkArrayUtil::FUN_00901e90(void*, int numElem, int sizeElem);
-		friend void __cdecl hkArrayUtil::FUN_00901f10(void* array, int sizeElem);
+		friend void __cdecl hkArrayUtil::hkArrayUtil__reserve(void*, int numElem, int sizeElem);
+		friend void __cdecl hkArrayUtil::hkArrayUtil__reserveMore(void* array, int sizeElem);
 		friend void __cdecl hkArrayUtil::_reduce(void* array, int sizeElem, char* inplaceMem, int requestedCapacity);
 		friend class hkObjectArray< hkArray<T> >;
 		friend class hkArraySpu;
@@ -350,7 +350,7 @@ __forceinline void hkArray<T>::reserve(int n)
 	{
 		int cap2 = 2 * capacity;
 		int newSize = (n < cap2) ? cap2 : n;
-		hkArrayUtil::FUN_00901e90(this, newSize, sizeof(T));
+		hkArrayUtil::hkArrayUtil__reserve(this, newSize, sizeof(T));
 	}
 }
 
@@ -359,7 +359,7 @@ __forceinline void hkArray<T>::pushBack(const T& t)
 {
 	if(m_size == getCapacity())
 	{
-		hkArrayUtil::FUN_00901f10( this, sizeof(T) );
+		hkArrayUtil::hkArrayUtil__reserveMore( this, sizeof(T) );
 	}
 	m_data[m_size++] = t;
 }
@@ -657,7 +657,7 @@ class hkpTriSampledHeightFieldCollection : public hkpShapeCollection
 		virtual const hkpShape* getChildShape(  hkpShapeKey key, ShapeBuffer& buffer ) const;
 		virtual void getAabbImpl(  const hkTransform& localToWorld, hkReal tolerance, hkAabb& out ) const;
 		virtual int calcSizeForSpu(const CalcSizeForSpuInput& input, int spuBufferSizeLeft) const;
-		const hkpSampledHeightFieldShape* FUN_009a7e90() const;
+		const hkpSampledHeightFieldShape* hkpTriSampledHeightFieldCollection_getHeightFieldShape() const;
 		inline hkReal getRadius() const { return m_radius; }
 	protected:
 		const hkpSampledHeightFieldShape* m_heightfield;
@@ -771,7 +771,7 @@ const hkpTriSampledHeightFieldCollection* hkpTriSampledHeightFieldBvTreeShape::F
 // pdb params: aabbIn, hits
 void TriSampledHeightFieldBvTreeShapeq::CollectHits(const hkAabbq& aabbInq, hkShapeKeyArray& hitsq) const
 {
-	const hk9a88c0::hkpSampledHeightFieldShape* hf = reinterpret_cast<const hk9a88c0::hkpTriSampledHeightFieldBvTreeShape*>(this)->FUN_009a82b0()->FUN_009a7e90();
+	const hk9a88c0::hkpSampledHeightFieldShape* hf = reinterpret_cast<const hk9a88c0::hkpTriSampledHeightFieldBvTreeShape*>(this)->FUN_009a82b0()->hkpTriSampledHeightFieldCollection_getHeightFieldShape();
 	hk9a88c0::hkAabb aabb;
 	aabb.m_max.setAll( (reinterpret_cast<const hk9a88c0::hkpTriSampledHeightFieldBvTreeShape*>(this)->FUN_009a82b0()->getRadius()) );
 	aabb.m_min.setAll( -reinterpret_cast<const hk9a88c0::hkpTriSampledHeightFieldBvTreeShape*>(this)->FUN_009a82b0()->getRadius() );

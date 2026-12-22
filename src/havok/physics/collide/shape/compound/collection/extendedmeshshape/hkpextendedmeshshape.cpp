@@ -20,7 +20,7 @@ inline AudioMgr* audio()
     return (AudioMgr*)FUN_00c85750();
 }
 
-__declspec(nothrow) void __cdecl FUN_00c908c0(hkMemoryAllocator& alloc, void* arr, int numElem, int sizeElem);
+__declspec(nothrow) void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocator& alloc, void* arr, int numElem, int sizeElem);
 
 struct hkShortArray
 {
@@ -36,7 +36,7 @@ struct hkShortArray
     {
         AudioMgr* m = audio();
         if (getCapacity() < n)
-            FUN_00c908c0(m->heap(), this, n, sizeof(short));
+            InitSetting_iMaxArrowsInQuiver(m->heap(), this, n, sizeof(short));
     }
     __forceinline void reserve(int n)
     {
@@ -44,7 +44,7 @@ struct hkShortArray
         if (getCapacity() < n)
         {
             int cap = 2 * getCapacity();
-            FUN_00c908c0(alloc, this, n < cap ? cap : n, sizeof(short));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, n < cap ? cap : n, sizeof(short));
         }
     }
     __forceinline void SetSizeAndGrow(int n)
@@ -70,7 +70,7 @@ struct S_00d56880_Router
         return *m_pStreamAllocator;
     }
 };
-void __cdecl FUN_00c908c0(S_00d56880_Alloc& a, void* arr, int n, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_00d56880_Alloc& a, void* arr, int n, int elemSize);
 
 inline void* operator new(unsigned int, void* p)
 {
@@ -129,7 +129,7 @@ struct S_00d56880_Array
         {
             int cap2 = 2 * getCapacity();
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(a, this, newSize, sizeof(S_00d56880_Elem));
+            InitSetting_iMaxArrowsInQuiver(a, this, newSize, sizeof(S_00d56880_Elem));
         }
     }
     __forceinline S_00d56880_Elem* expandBy(int n)
@@ -745,7 +745,7 @@ struct bhkShapeOwner
 };
 
 // @f3 0x009e3c70
-extern "C" char* __cdecl FUN_00a564b0(char* result, const void* v0, const void* v1, const void* v2, float tol);
+extern "C" char* __cdecl hkpTriangleUtil_isDegenerate(char* result, const void* v0, const void* v1, const void* v2, float tol);
 // pdb: hkpExtendedMeshShape::getFirstKey | hkpExtendedMeshShape.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, high
 // pdb: hkpExtendedMeshShape::getFirstKey | hkpExtendedMeshShape.obj | fnv360_0822_retail, bridge_fnvpc, high (was: GetShapeKey)
 int bhkShapeOwner::hkpExtendedMeshShape_getFirstKey()
@@ -765,7 +765,7 @@ int bhkShapeOwner::hkpExtendedMeshShape_getFirstKey()
     if (shape->unk0c != 4)
         return (int)key;
 
-    char* result = FUN_00a564b0(&degenerate, &shape->unk20[0], &shape->unk30[0], &shape->unk40[0], 1.0e-7f);
+    char* result = hkpTriangleUtil_isDegenerate(&degenerate, &shape->unk20[0], &shape->unk30[0], &shape->unk40[0], 1.0e-7f);
 
     if (*result == 0)
         return (int)key;
@@ -852,7 +852,7 @@ struct ArrayD562
         if (getCapacity() < n)
         {
             int cap = 2 * getCapacity();
-            FUN_00c908c0(alloc, this, n < cap ? cap : n, sizeof(ElemD562));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, n < cap ? cap : n, sizeof(ElemD562));
         }
     }
     __forceinline ElemD562& AllocatePair()
@@ -940,11 +940,11 @@ class hkpShapeContainerD569
     virtual ~hkpShapeContainerD569() throw();
 };
 
-class FUN_00d21410 : public hkpShapeD569, public hkpShapeContainerD569
+class InitHkClass_hkbGenerator : public hkpShapeD569, public hkpShapeContainerD569
 {
   public:
-    FUN_00d21410(unsigned int uiType, unsigned char ucCollectionType) throw();
-    virtual ~FUN_00d21410() throw();
+    InitHkClass_hkbGenerator(unsigned int uiType, unsigned char ucCollectionType) throw();
+    virtual ~InitHkClass_hkbGenerator() throw();
 
     char m_bDisableWelding;
     unsigned char m_eCollectionType;
@@ -1025,7 +1025,7 @@ struct hkTransformS
     hkVec4 m_kColumn1;
     hkVec4 m_kColumn2;
     hkVec4 m_vTranslation;
-    void FUN_00cb2d90(const hkQuatS& q);
+    void hkRotation_set_2(const hkQuatS& q);
 };
 struct hkShapeS
 {
@@ -1104,7 +1104,7 @@ struct __declspec(align(16)) hkVector4q
     {
         return reinterpret_cast<const hkReal*>(&m_vComponents)[i];
     }
-    void FUN_00c7f640(const hkTransformq& t, const hkVector4q& v);
+    void hkVector4_setTransformedPos_3(const hkTransformq& t, const hkVector4q& v);
 };
 
 struct VertexScratch
@@ -1186,7 +1186,7 @@ struct AudioHolder
 };
 
 AudioHolder* __cdecl FUN_00c85750();
-void __cdecl FUN_00c908c0(void* a, void* b, int c, int d);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* a, void* b, int c, int d);
 
 // FUN_00d56200 wrapper for the pack
 }  // namespace fnv_00d56200
@@ -1223,7 +1223,7 @@ extern "C" __m128 _mm_max_ps(__m128, __m128);
 struct __declspec(align(16)) Vec4Q
 {
     float x, y, z, w;
-    void __thiscall FUN_00c7f640(const void* transform, const Vec4Q* point);
+    void __thiscall hkVector4_setTransformedPos_3(const void* transform, const Vec4Q* point);
 };
 
 extern "C" __m128 _mm_load_ps1(const float* p);
@@ -1363,7 +1363,7 @@ template <typename T> struct hkArrS
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(alloc, this, newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, newSize, sizeof(T));
         }
     }
 
@@ -1517,7 +1517,7 @@ template <typename T> struct hkArray
         if (getCapacity() < n)
         {
             int cap = 2 * getCapacity();
-            FUN_00c908c0(alloc, this, n < cap ? cap : n, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, n < cap ? cap : n, sizeof(T));
         }
     }
 };
@@ -1534,7 +1534,7 @@ struct Base2
     int unk14, unk18, unk1c;
 };
 
-struct FUN_00d21410 : public Base1, public Base2
+struct InitHkClass_hkbGenerator : public Base1, public Base2
 {
-    FUN_00d21410(int, int) throw();
+    InitHkClass_hkbGenerator(int, int) throw();
 };

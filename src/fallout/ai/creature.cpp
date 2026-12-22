@@ -21,7 +21,7 @@ struct S008d48a0
 // Calls FUN_008d4a80 with a and b, then passes the result to FUN_008806d0.
 // @f3 0x005c35d0
 struct Factory {
-    void* FUN_00433ff0(int first, int second);
+    void* TES_GetNavMeshInfoMap(int first, int second);
 };
 extern Factory* DAT_0107a0d8;
 struct SetupMember {
@@ -29,7 +29,7 @@ struct SetupMember {
 };
 void S008d48a0::FUN_008d48a0(int first, int second) {
     *(unsigned int*)this = 0;
-    void* value = DAT_0107a0d8->FUN_00433ff0(first, second);
+    void* value = DAT_0107a0d8->TES_GetNavMeshInfoMap(first, second);
     ((SetupMember*)((char*)this + 4))->FUN_005c41f0(value);
 }
 

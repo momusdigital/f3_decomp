@@ -5,7 +5,7 @@ extern "C" void* g_012005c0;
 
 // @fnv 0x00bb0540
 // pdb: NiFragmentShaderInstanceDescriptor::GetRTTI | NiXenonFragmentShader.obj | fnv360_0822_retail, udata, medium
-void* __cdecl FUN_00bb0540()
+void* __cdecl NiFragmentShaderInstanceDescriptor_GetRTTI()
 {
     return &g_012005c0;
 }
@@ -33,13 +33,13 @@ void* FUN_00bb0d20_shell::FUN_00bb0d20()
 
 struct FUN_00bb0d30_shell
 {
-    void __thiscall FUN_00bb0d30(int value);
+    void __thiscall PrecipitationShaderProperty_SetClampNI(int value);
 };
 
 // @fnv 0x00bb0d30
 // pdb: PrecipitationShaderProperty::SetClampNI | PrecipitationShaderProperty.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aClampMode
-void __thiscall FUN_00bb0d30_shell::FUN_00bb0d30(int value)
+void __thiscall FUN_00bb0d30_shell::PrecipitationShaderProperty_SetClampNI(int value)
 {
     *(int*)((char*)this + 0x94) = value;
 }
@@ -274,7 +274,7 @@ struct SpawnedObject : SpawnedBase
 };
 
 extern "C" void* g_011f9508;
-void* __cdecl FUN_00aa13e0(unsigned int aiSize);
+void* __cdecl NiMemObject_OperatorNew(unsigned int aiSize);
 void* __cdecl FUN_00e76700(void* apTag, int a1, int a2);
 
 // @fnv 0x00bb0660
@@ -366,7 +366,7 @@ struct ShaderPass
     ProgramPtr<ShaderProgram> m_spVertexShaderObject;
     unsigned int m_uiRefCount;
 
-    void FUN_00e7def0(int iFlag);
+    void NiD3DTextureStage_SetFilterMode(int iFlag);
     void FUN_00e802b0(int iIndex, ShaderPass* pkPass);
     void FUN_00e7ecd0();
     void DecRefCount()
@@ -400,19 +400,19 @@ extern ShaderPass* g_pkPass_012005e0;
 extern ShaderProgram* g_pkPixelShader_012005d0;
 extern ShaderProgram* g_pkVertexShader_012005c8;
 
-void __cdecl FUN_00e804d0(ShaderPass** ppkPass);
+void __cdecl NiD3DPass_CreateNewPass(ShaderPass** ppkPass);
 void __cdecl AssignStageFromPool(PassPtr<ShaderPass>* pspPass);
 void __cdecl ConfigureBeamStage(ShaderPass* pkPass, int a1, int a2, int a3, int a4);
 
 // @fnv 0x00bb0770
-// Proposed name (inferred, medium confidence): PrecipitationShader::LoadStagesAndPasses
-bool __cdecl FUN_00bb0770()
+// name: inferred, medium confidence: PrecipitationShader::LoadStagesAndPasses
+bool __cdecl PrecipitationShader_LoadStagesAndPasses()
 {
     PassPtr<ShaderPass> spRenderPass;
-    FUN_00e804d0(&g_pkPass_012005e0);
+    NiD3DPass_CreateNewPass(&g_pkPass_012005e0);
     AssignStageFromPool(&spRenderPass);
     ConfigureBeamStage(spRenderPass, 0, 3, 2, 1);
-    spRenderPass->FUN_00e7def0(1);
+    spRenderPass->NiD3DTextureStage_SetFilterMode(1);
     g_pkPass_012005e0->FUN_00e802b0(g_pkPass_012005e0->unk14, spRenderPass);
     g_pkPass_012005e0->m_spVertexShaderObject = g_pkPixelShader_012005d0;
     g_pkPass_012005e0->m_spPixelShaderObject = g_pkVertexShader_012005c8;
@@ -431,7 +431,7 @@ bool __cdecl FUN_00bb0770()
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* plAddend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* plAddend);
 
-void* __cdecl FUN_00aa13e0(unsigned int uiSize);
+void* __cdecl NiMemObject_OperatorNew(unsigned int uiSize);
 void __cdecl CmFree(void* pvMem);
 
 struct ConstantMap
@@ -447,7 +447,7 @@ struct ConstantMap
     ConstantMap(void* pkRenderer, int iType);
     static void* operator new(unsigned int uiSize)
     {
-        return FUN_00aa13e0(uiSize);
+        return NiMemObject_OperatorNew(uiSize);
     }
     static void operator delete(void* pvMem)
     {
@@ -741,15 +741,15 @@ FUN_00bb0550::~FUN_00bb0550()
 class ShaderManager_bb09
 {
   public:
-    bool FUN_00be0870();
+    bool BSShader_Initialize();
     bool ResetSharedResources();
 };
 
-// Calls FUN_00be0870, zeroes g_aspLarge, g_aspSmall, and g_spSharedResource, then returns the result of FUN_00be0870.
+// Calls BSShader_Initialize, zeroes g_aspLarge, g_aspSmall, and g_spSharedResource, then returns the result of BSShader_Initialize.
 // @fnv 0x00bb09b0
 bool ShaderManager_bb09::ResetSharedResources()
 {
-    bool bResult = FUN_00be0870();
+    bool bResult = BSShader_Initialize();
     for (int i = 0; i < 4; i++)
         g_aspLarge[i] = 0;
     for (int i = 0; i < 2; i++)

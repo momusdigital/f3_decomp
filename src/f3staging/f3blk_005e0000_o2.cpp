@@ -26,12 +26,12 @@ struct FUN_005ecde0_Owner {
     FUN_005ecde0_Elem* unk04;
     int FUN_005ebec0();
     void FUN_005eaa60(FUN_005ecde0_Elem* elem, int flag);
-    int FUN_005ecde0(int value);
+    int BSSimpleArray_Add_2(int value);
 };
 
 // pdb: BSSimpleArray<PathingLocation,1024>::Add | PathBuilder.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aValue
-int FUN_005ecde0_Owner::FUN_005ecde0(int value) {
+int FUN_005ecde0_Owner::BSSimpleArray_Add_2(int value) {
     int index = FUN_005ebec0();
     FUN_005eaa60(unk04 + index, 1);
     (unk04 + index)->FUN_005fc480(value);
@@ -59,14 +59,14 @@ struct Owner303 {
     unsigned int unk40;
     float value44;
     void FUN_005ff580();
-    void FUN_005ffb40(unsigned int* state, float value);
-    void FUN_005ffc00();
+    void PathingLOSGridMap_Initialize(unsigned int* state, float value);
+    void PathingLOSGridMap_ClearSeen();
 };
 // pdb: PathingLOSGridMap::ClearSeen | PathingLOSGridMap.obj | fnv360_0822_retail, objrun, medium
-void Owner303::FUN_005ffc00() {
+void Owner303::PathingLOSGridMap_ClearSeen() {
     value18 = 0.0f;
     FUN_005ff580();
-    FUN_005ffb40(&unk1C, value44);
+    PathingLOSGridMap_Initialize(&unk1C, value44);
 }
 
 // @f3 0x005fd540
@@ -123,6 +123,7 @@ FUN_005f14e0::FUN_005f14e0()
 }
 
 // @f3 0x005f4110
+// name: medium confidence, the symbol link and a separate reading agree
 #include <float.h>
 namespace f3m_005f4110 {
 
@@ -133,14 +134,14 @@ struct Scratch {
     float Value();
 };
 
-bool FUN_005f3f90(int a1, int a2, Scratch* out, int zero, float f, int a4, int a5);
+bool Pathing_BuildTeleportDoorPath(int a1, int a2, Scratch* out, int zero, float f, int a4, int a5);
 
 // pdb: Pathing::ComputeTeleportDoorPathLength | Pathfind.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: aOrigin, aDestination, aMaxDist, apActorLockData, aeDoorLockDisp
-float FUN_005f4110(int a1, int a2, float f, int a4, int a5)
+float Pathing_ComputeTeleportDoorPathLength(int a1, int a2, float f, int a4, int a5)
 {
     Scratch s;
-    if (FUN_005f3f90(a1, a2, &s, 0, f, a4, a5)) {
+    if (Pathing_BuildTeleportDoorPath(a1, a2, &s, 0, f, a4, a5)) {
         float r = s.Value();
         return r;
     }
@@ -153,43 +154,44 @@ namespace f3m_005e9a60 {
 namespace f3m_005e9a60 {
 struct Deletable { virtual void Delete(int flag); };
 struct Mgr {
-    void FUN_00bce350(void* p);
-    void FUN_00bce370(void* p);
+    void BSTaskletManager_CloseTaskGroup(void* p);
+    void BSTaskletManager_DestroyTaskGroup(void* p);
 };
-Mgr* FUN_00bce1f0();
+Mgr* BSTaskletManager_QInstance();
 struct Obj {
     char unk00[0xbc];
     Deletable* unkBC;
     Deletable* unkC0;
     char unkC4[4];
-    void FUN_005e8d50();
+    void NavMeshObstacleManager_ClearAllObstacles();
     void FUN_005e9a60();
 };
 // pdb: NavMeshObstacleManager::Release | NavMeshObstacleManager.obj | fnv360_0822_retail, call_gap, low
 void Obj::FUN_005e9a60() {
-    FUN_005e8d50();
+    NavMeshObstacleManager_ClearAllObstacles();
     if (unkBC) { unkBC->Delete(1); unkBC = 0; }
     if (unkC0) { unkC0->Delete(1); unkC0 = 0; }
-    FUN_00bce1f0()->FUN_00bce350(unkC4);
-    FUN_00bce1f0()->FUN_00bce370(unkC4);
+    BSTaskletManager_QInstance()->BSTaskletManager_CloseTaskGroup(unkC4);
+    BSTaskletManager_QInstance()->BSTaskletManager_DestroyTaskGroup(unkC4);
 }
 }
 }   // namespace f3m_005e9a60
 
 // @f3 0x005f3610
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_00dc4dc0;
 namespace f3m_005f3610 {
 struct Entry1176 { void* vtable; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; void Reset(){vtable=&DAT_00dc4dc0;} };
 inline void DestroyEntries1176(Entry1176* first,unsigned int count) {
  while(count>0) { first->Reset(); ++first; --count; }
 }
-struct Array1176 { int unk00; Entry1176* data04; unsigned int size08,last0C; void FUN_005f24e0(unsigned int,unsigned int); void FUN_005f3610(unsigned int); };
+struct Array1176 { int unk00; Entry1176* data04; unsigned int size08,last0C; void BSSimpleArray__ReallocateBuffer(unsigned int,unsigned int); void BSSimpleArray_SetReservedSize(unsigned int); };
 // pdb: BSSimpleArray<PathingCoverLocation,1024>::SetReservedSize | Pathfind.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiReserveSize
-void Array1176::FUN_005f3610(unsigned int index) {
+void Array1176::BSSimpleArray_SetReservedSize(unsigned int index) {
  if(index!=last0C) {
   if(index<size08) { DestroyEntries1176(data04+index,size08-index); size08=index; }
-  FUN_005f24e0(index,size08);
+  BSSimpleArray__ReallocateBuffer(index,size08);
   last0C=index;
  }
 }
@@ -226,7 +228,7 @@ bool BuildPathWithDoors(void* apFirst, void* apSecond, PathBuildObj* apPath, int
 
 // pdb: Pathing::ComputeLowPathDistance | Pathfind.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aStartLocation, aGoalLocation, apReturnDistance
-bool FUN_005f54e0(void* apFirst, void* apSecond, float* pfResult)
+bool Pathing_ComputeLowPathDistance(void* apFirst, void* apSecond, float* pfResult)
 {
     PathBuildObj o;
     if (BuildPathWithDoors(apFirst, apSecond, &o, 0, 1))
@@ -253,7 +255,7 @@ extern void* DAT_0107a0d8;   // global object pointer
 extern void* DAT_0107a104;   // global object pointer
 
 struct PV;
-struct Mgr { int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28,unk2C,unk30; void* m_34;int FUN_00b35640(); };
+struct Mgr { int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28,unk2C,unk30; void* m_34;int TES_GetWorldSpace(); };
 
 struct PV {
     virtual void u000();
@@ -410,7 +412,7 @@ FUN_005fd450_cls::FUN_005fd450_cls(PV* apObj)
             {
                 v = ((Mgr*)DAT_0107a0d8)->m_34;
                 if (v == 0)
-                    k=((Mgr*)DAT_0107a0d8)->FUN_00b35640();
+                    k=((Mgr*)DAT_0107a0d8)->TES_GetWorldSpace();
             }
         }
     }
@@ -420,14 +422,14 @@ FUN_005fd450_cls::FUN_005fd450_cls(PV* apObj)
 
 // @f3 0x005fc770
 namespace f3m_005fc770 {
-struct Routine_005fc770{unsigned int unk000;unsigned int unk004;unsigned int unk008;unsigned int unk00C;unsigned int unk010;unsigned int unk014;unsigned int unk018;unsigned int unk01C;unsigned int unk020;unsigned short value024;void FUN_005fc770();};
+struct Routine_005fc770{unsigned int unk000;unsigned int unk004;unsigned int unk008;unsigned int unk00C;unsigned int unk010;unsigned int unk014;unsigned int unk018;unsigned int unk01C;unsigned int unk020;unsigned short value024;void PathingLocation_ClearTriangleData();};
 // pdb: PathingLocation::ClearTriangleData | PathingLocation.obj | fnv360_0822_retail, call_gap, medium
-void Routine_005fc770::FUN_005fc770(){value024=65535;}
+void Routine_005fc770::PathingLocation_ClearTriangleData(){value024=65535;}
 }   // namespace f3m_005fc770
 
 // @f3 0x005e9570
 struct FUN_005e9570_Mgr {
-    void FUN_0086ba60(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern FUN_005e9570_Mgr DAT_01090a78;
 
@@ -440,17 +442,17 @@ struct FUN_005e9570 : FUN_005e9570_Base {
     int unk08;
     int unk0C;
     void* unk10;
-    void FUN_005e8c20(int flag);
+    void LockFreeQueue_RemoveAll(int flag);
     virtual ~FUN_005e9570();
 };
 
 // pdb: LockFreeQueue<bhkRigidBody *>::~LockFreeQueue<bhkRigidBody *> | NavMeshObstacleManager.obj | fnv360_0822_debug, call_seq, low, conflict (bridge: LockFreeQueue<bhkRigidBody *>::RemoveAll)
 FUN_005e9570::~FUN_005e9570()
 {
-    FUN_005e8c20(1);
+    LockFreeQueue_RemoveAll(1);
     void* volatile p = unk10;
     void* q = p;
-    DAT_01090a78.FUN_0086ba60(q);
+    DAT_01090a78.MemoryManager_Deallocate(q);
 }
 
 // @f3 0x005e5500
@@ -482,12 +484,12 @@ struct Owner5500 {
     int unk110; int unk114; int unk118; int unk11C;
     Sub120 sub120;
     Sub120 sub128;
-    void FUN_005e5500(unsigned int value);
+    void NavMeshObstacleManager_EnableNavMesh(unsigned int value);
 };
 
 // pdb: NavMeshObstacleManager::EnableNavMesh | NavMeshObstacleManager.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aiNavMeshID
-void Owner5500::FUN_005e5500(unsigned int value)
+void Owner5500::NavMeshObstacleManager_EnableNavMesh(unsigned int value)
 {
     sub120.FUN_0049fac0(value);
 }
@@ -695,7 +697,7 @@ struct PVRef {
     int unk04;
     int unk08;
     int m_0C;
-    bool FUN_004c0d50(void** apArg0, void** apArg1);
+    bool BGSWorldLocation_GetCellOrWorld(void** apArg0, void** apArg1);
 };
 
 class FUN_005fd6d0 {
@@ -711,7 +713,7 @@ FUN_005fd6d0::FUN_005fd6d0(PVRef* apObj)
 {
     unsigned int first = 0;
     unsigned int second = 0;
-    apObj->FUN_004c0d50((void**)&first, (void**)&second);
+    apObj->BGSWorldLocation_GetCellOrWorld((void**)&first, (void**)&second);
     PathingLocation_SetupData(apObj, first, second);
 }
 
@@ -719,7 +721,7 @@ FUN_005fd6d0::FUN_005fd6d0(PVRef* apObj)
 }   // namespace f3m_005fd6d0
 
 // @f3 0x005ebf90
-// Proposed name (inferred, medium confidence): PathingSolution::AddVirtualPathingNode
+// name: inferred, medium confidence: PathingSolution::AddVirtualPathingNode
 inline void* operator new(unsigned int, void* where) { return where; }
 inline void operator delete(void*, void*) {}
 
@@ -745,10 +747,10 @@ struct Owner005ebf90
     int unk00;
     int unk04;
     Arr005ebf90 arr08;
-    int FUN_005ebf90(int arg);
+    int PathingSolution_AddVirtualPathingNode_2(int arg);
 };
 
-int Owner005ebf90::FUN_005ebf90(int arg)
+int Owner005ebf90::PathingSolution_AddVirtualPathingNode_2(int arg)
 {
     int index = arr08.FUN_005eb230();
     FUN_00610140* elem = &arr08.data[index];
@@ -760,7 +762,7 @@ int Owner005ebf90::FUN_005ebf90(int arg)
 namespace f3m_005e47c0 {
 
 struct FUN_005e47c0_Elem {
-    bool FUN_005ea710();
+    bool ObstacleTaskData_ReplaceNavMesh();
 };
 
 struct FUN_005e47c0_Owner {
@@ -783,7 +785,7 @@ bool FUN_005e47c0_Owner::FUN_005e47c0() {
     unsigned int count = unkF0;
     for (unsigned int i = 0; i < count; i++) {
         FUN_005e47c0_Elem* e = unkEC[i];
-        if (e->FUN_005ea710())
+        if (e->ObstacleTaskData_ReplaceNavMesh())
             result = true;
     }
     return result;
@@ -824,14 +826,14 @@ struct Slot
 class Owner
 {
 public:
-    void FUN_005e7750();
+    void ThreadSpecificInterfaceManager_Destructor();
     unsigned int count00;
     unsigned int tlsIndex04;
     Entry* data08;
 };
 
 // pdb: ThreadSpecificInterfaceManager<LockFreeQueue<bhkRigidBody *>::LockFreeQueueInterface>::~ThreadSpecificInterfaceManager<LockFreeQueue<bhkRigidBody *>::LockFreeQueueInterface> | NavMeshObstacleManager.obj | fnv360_0822_retail, call_seq, medium
-void Owner::FUN_005e7750()
+void Owner::ThreadSpecificInterfaceManager_Destructor()
 {
     for (unsigned int i = 0; i < count00; ++i)
     {
@@ -889,7 +891,7 @@ int Arr30::FUN_005eb230()
 
 // @f3 0x005ebdf0
 namespace f3m_005ebdf0 {
-// FUN_005ebdf0 -- resizing a dynamic array of 0x28-byte elements
+// BSSimpleArray_SetSize -- resizing a dynamic array of 0x28-byte elements
 // (this in ecx: unk04 = data, unk08 = size, unk0C = capacity,
 //  the vtable's slot 1 allocates a new buffer).
 
@@ -919,12 +921,12 @@ struct ArrayCls {
     void FUN_005d0d10(Elem40* first, unsigned int count);
     void FUN_005d0d40(bool flag);
     void FUN_005eb0e0(unsigned int count, unsigned int size);
-    void FUN_005ebdf0(unsigned int index, bool flag);
+    void BSSimpleArray_SetSize(unsigned int index, bool flag);
 };
 
 // pdb: BSSimpleArray<PathingLocation,1024>::SetSize | PathBuilder.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiNewSize, abFreeMemory
-void ArrayCls::FUN_005ebdf0(unsigned int index, bool flag)
+void ArrayCls::BSSimpleArray_SetSize(unsigned int index, bool flag)
 {
     if (index == 0)
     {
@@ -1004,20 +1006,20 @@ void Container::FUN_005eb150(int a1, int a2)
 // @f3 0x005f7ae0
 namespace f3m_005f7ae0 {
 
-extern int FUN_005f69c0(int a1, int a2, int a3, int a4, int a5);
+extern int Pathing_ComputeApproximatePathingDistance(int a1, int a2, int a3, int a4, int a5);
 
 // pdb: Pathing::CanCreatePath | Pathfind.obj | fnv360_0721_retail, call_seq, medium
 // pdb params: aStartLocation, aGoalLocation, apAvoidNodeArray
-void FUN_005f7ae0(int a1, int a2, int a3)
+void Pathing_CanCreatePath(int a1, int a2, int a3)
 {
-    FUN_005f69c0(a1, a2, a3, 0, 0);
+    Pathing_ComputeApproximatePathingDistance(a1, a2, a3, 0, 0);
 }
 }   // namespace f3m_005f7ae0
 
 // @f3 0x005fcba0
 namespace f3m_005fcba0 {
 struct Point5fcba0 { float x,y,z; };
-int __cdecl FUN_00501250(Point5fcba0*);
+int __cdecl TESWorldSpace_GetKeyForWorldCoord(Point5fcba0*);
 struct Owner5fcba0 {
  int unk00; Point5fcba0 position; int unk10; int unk14; int unk18; void* unk1C; int unk20; unsigned short unk24;
  void PathingLocation_SetupData(const Point5fcba0*, int, void*);
@@ -1028,12 +1030,13 @@ struct Owner5fcba0 {
 void Owner5fcba0::FUN_005fcba0(const Point5fcba0* point) {
  position=*point;
  unk24=0xffff;
- if(unk1C && FUN_00501250(&position)!=unk20)
+ if(unk1C && TESWorldSpace_GetKeyForWorldCoord(&position)!=unk20)
   PathingLocation_SetupData(point,0,unk1C);
 }
 }   // namespace f3m_005fcba0
 
 // @f3 0x005fc780
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005fc780 {
 namespace match5fc780 {
 struct Vector5fc780 {
@@ -1044,11 +1047,11 @@ struct Vector5fc780 {
 };
 struct Location5fc780 {
  int unk00; Vector5fc780 position; int unk10; int unk14; int unk18; int unk1C; int unk20;
- bool FUN_005fc780(Location5fc780*,float);
+ bool PathingLocation_IsCloseTo(Location5fc780*,float);
 };
 // pdb: PathingLocation::IsCloseTo | PathingLocation.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aOtherLoc, afTolerance
-bool Location5fc780::FUN_005fc780(Location5fc780* other,float radius) {
+bool Location5fc780::PathingLocation_IsCloseTo(Location5fc780* other,float radius) {
  if(other->unk1C!=unk1C) return false;
  if(unk1C) { if(other->unk20!=unk20) return false; }
  else {if(other->unk18!=unk18) return false;}
@@ -1104,7 +1107,7 @@ struct Owner1429{unsigned int unk00;unsigned int unk04;unsigned int unk08;unsign
 extern void* DAT_00e020b0[];
 namespace f3m_005f39f0 {
 extern void (__stdcall* DAT_00e020b8)(void*);
-struct CodexDeleteHeap { void FUN_0086ba60(void*); };
+struct CodexDeleteHeap { void MemoryManager_Deallocate(void*); };
 struct CodexDeleteArray {
     void** vtable;
     void* data;
@@ -1121,21 +1124,21 @@ CodexDeleteArray* CodexDeleteArray::FUN_005f39f0(unsigned flags) {
         capacity = 0;
         size = 0;
     }
-    if (flags & 1) DAT_01090a78.FUN_0086ba60(this);
+    if (flags & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 }   // namespace f3m_005f39f0
 
 // @f3 0x005e0000
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 extern int DAT_00e01ad8;
 namespace f3m_005e0000 {
 extern void (__stdcall *DAT_00e01ae0)(void*);
 struct Cleanup5e0000 {
  void* unk00; void* unk04; int unk08; int unk0C;
- void FUN_005e0000();
+ void BSSimpleArray_Destructor();
 };
-void Cleanup5e0000::FUN_005e0000() {
+void Cleanup5e0000::BSSimpleArray_Destructor() {
  unk00=&DAT_00e01ad8;
  if(unk04) { DAT_00e01ae0(unk04); unk04=0; unk0C=0; unk08=0; }
 }
@@ -1144,7 +1147,7 @@ void Cleanup5e0000::FUN_005e0000() {
 
 // @f3 0x005ec150
 namespace f3m_005ec150 {
-struct Target1450 { void FUN_005ec100(); };
+struct Target1450 { void PathingSolution_ClearCurrentDetailedPath(); };
 struct Owner1450
 {
     unsigned int unk00;
@@ -1154,7 +1157,7 @@ struct Owner1450
 // pdb: PathBuilder::UpdatePathMoveToLow | PathBuilder.obj | fnv360_0721_beta, call_gap, low
 int Owner1450::FUN_005ec150()
 {
-    target04->FUN_005ec100();
+    target04->PathingSolution_ClearCurrentDetailedPath();
     return 1;
 }
 }   // namespace f3m_005ec150
@@ -1190,8 +1193,8 @@ struct Sub1c
 struct Sub4c
 {
     int unk00;
-    void FUN_0086cc50();
-    void FUN_0086cde0();
+    void BSReadWriteLock_LockForWrite();
+    void BSReadWriteLock_UnlockWrite();
 };
 
 unsigned char __cdecl FUN_005f7cc0(void* aP, float aF, Loc14* aOut);
@@ -1209,27 +1212,27 @@ struct FUN_005ffb40_cls
     float m_44;
     int unk48;
     Sub4c m_4c;
-    void FUN_005ff620(Loc14* aOut);
-    void FUN_005ffb40(unsigned int aArg, float aF);
+    void PathingLOSGridMap_Setup(Loc14* aOut);
+    void PathingLOSGridMap_Initialize(unsigned int aArg, float aF);
 };
 
 // pdb: PathingLOSGridMap::Initialize | PathingLOSGridMap.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arCenter, afRadius
-void FUN_005ffb40_cls::FUN_005ffb40(unsigned int aArg, float aF)
+void FUN_005ffb40_cls::PathingLOSGridMap_Initialize(unsigned int aArg, float aF)
 {
-    m_4c.FUN_0086cc50();
+    m_4c.BSReadWriteLock_LockForWrite();
     m_1c.FUN_005fc480(aArg);
     m_44 = aF;
     Loc14 locResult;
     if (FUN_005f7cc0(&m_1c, aF, &locResult) != 0)
     {
-        FUN_005ff620(&locResult);
+        PathingLOSGridMap_Setup(&locResult);
     }
     else
     {
         m_44 = 0.0f;
     }
-    m_4c.FUN_0086cde0();
+    m_4c.BSReadWriteLock_UnlockWrite();
 }
 
 }   // namespace f3m_005ffb40
@@ -1237,21 +1240,21 @@ void FUN_005ffb40_cls::FUN_005ffb40(unsigned int aArg, float aF)
 // @f3 0x005fcbf0
 namespace f3m_005fcbf0 {
 struct Link5f {int unk00; void** unk04;};
-struct Owner5f {int unk00,unk04,unk08,unk0C; void* unk10; Link5f* unk14; int unk18,unk1C,unk20; unsigned short unk24; unsigned char unk26; void* FUN_005fcbf0();};
+struct Owner5f {int unk00,unk04,unk08,unk0C; void* unk10; Link5f* unk14; int unk18,unk1C,unk20; unsigned short unk24; unsigned char unk26; void* PathingLocation_GetBestNavMeshInfo();};
 // pdb: PathingLocation::GetBestNavMeshInfo | PathingLocation.obj | fnv360_0822_retail, call_gap, medium
-void* Owner5f::FUN_005fcbf0(){if(unk10)return unk10;if(unk14 && (unk26&1))return *unk14->unk04;return 0;}
+void* Owner5f::PathingLocation_GetBestNavMeshInfo(){if(unk10)return unk10;if(unk14 && (unk26&1))return *unk14->unk04;return 0;}
 }   // namespace f3m_005fcbf0
 
 // @f3 0x005e4850
 namespace f3m_005e4850 {
-extern void __cdecl FUN_005bb300(void*,int);
+extern void __cdecl NavMesh_SetDisableNavMesh(void*,int);
 struct Node4850 { void* value; Node4850* next; };
 struct List4850 { Node4850 head; Node4850* Head() { return &head; } void FUN_006c8220(); };
 struct Owner4850 {
 int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124;
 List4850 list; bool FUN_005e4850(); };
 // pdb: NavMeshObstacleManager::ProcessDisabledNavMeshes | NavMeshObstacleManager.obj | fnv360_0822_retail, call_dedup, low
-bool Owner4850::FUN_005e4850() { for(Node4850* node=list.Head(); node; node=node->next) { if(!node->next && !node->value) break; FUN_005bb300(node->value,1); } list.FUN_006c8220(); return true; }
+bool Owner4850::FUN_005e4850() { for(Node4850* node=list.Head(); node; node=node->next) { if(!node->next && !node->value) break; NavMesh_SetDisableNavMesh(node->value,1); } list.FUN_006c8220(); return true; }
 }   // namespace f3m_005e4850
 
 // @f3 0x005e5520
@@ -1334,11 +1337,11 @@ struct Owner1476
     unsigned int unk120;
     unsigned int unk124;
     Component1476 component;
-    void FUN_005e5520(unsigned int value);
+    void NavMeshObstacleManager_DisableNavMesh(unsigned int value);
 };
 // pdb: NavMeshObstacleManager::DisableNavMesh | NavMeshObstacleManager.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aiNavMeshID
-void Owner1476::FUN_005e5520(unsigned int value)
+void Owner1476::NavMeshObstacleManager_DisableNavMesh(unsigned int value)
 {
     component.FUN_0049fac0(&value);
 }
@@ -1347,43 +1350,43 @@ void Owner1476::FUN_005e5520(unsigned int value)
 // @f3 0x005f2450
 namespace Allocation1492
 {
-    struct Heap { void* FUN_0086b930(unsigned int); };
+    struct Heap { void* MemoryManager_Allocate(unsigned int); };
     extern Heap DAT_01090a78;
 }
-struct Allocator1492 { void* FUN_005f2450(unsigned int); };
+struct Allocator1492 { void* BSSimpleArray__Allocate_3(unsigned int); };
 // pdb: BSSimpleArray<PathingCoverLocation,1024>::_Allocate | Pathfind.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* Allocator1492::FUN_005f2450(unsigned int count)
+void* Allocator1492::BSSimpleArray__Allocate_3(unsigned int count)
 {
-    return Allocation1492::DAT_01090a78.FUN_0086b930(count*84);
+    return Allocation1492::DAT_01090a78.MemoryManager_Allocate(count*84);
 }
 
 // @f3 0x005f2470
 namespace Allocation1493
 {
-    struct Heap { void* FUN_0086bae0(void*,unsigned int); };
+    struct Heap { void* MemoryManager_Reallocate(void*,unsigned int); };
     extern Heap DAT_01090a78;
 }
-struct Allocator1493 { void* FUN_005f2470(void*,unsigned int); };
+struct Allocator1493 { void* BSSimpleArray__Reallocate_2(void*,unsigned int); };
 // pdb: BSSimpleArray<PathingCoverLocation,1024>::_Reallocate | Pathfind.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* Allocator1493::FUN_005f2470(void* memory,unsigned int count)
+void* Allocator1493::BSSimpleArray__Reallocate_2(void* memory,unsigned int count)
 {
-    return Allocation1493::DAT_01090a78.FUN_0086bae0(memory,count*84);
+    return Allocation1493::DAT_01090a78.MemoryManager_Reallocate(memory,count*84);
 }
 
 // @f3 0x005f2490
 namespace Allocation1494
 {
-    struct Heap { void* FUN_0086bae0(void*,unsigned int); };
+    struct Heap { void* MemoryManager_Reallocate(void*,unsigned int); };
     extern Heap DAT_01090a78;
 }
-struct Allocator1494 { void* FUN_005f2490(void*,unsigned int); };
+struct Allocator1494 { void* BSSimpleArray__Reallocate_3(void*,unsigned int); };
 // pdb: BSSimpleArray<BGSDistantTreeBlock::InstanceData,1024>::_Reallocate | BGSDistantTreeBlock.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* Allocator1494::FUN_005f2490(void* memory,unsigned int count)
+void* Allocator1494::BSSimpleArray__Reallocate_3(void* memory,unsigned int count)
 {
-    return Allocation1494::DAT_01090a78.FUN_0086bae0(memory,count*32);
+    return Allocation1494::DAT_01090a78.MemoryManager_Reallocate(memory,count*32);
 }
 
 // @f3 0x005fff60
@@ -1408,11 +1411,11 @@ namespace f3m_005fc040 {
 struct Stream5fc040 { void FUN_006e1830(void*,unsigned,int); };
 struct State5fc040 {
  int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20;
- void FUN_005fc040(Stream5fc040*);
+ void PathingAvoidNode_SaveGame(Stream5fc040*);
 };
 // pdb: PathingAvoidNode::SaveGame | PathingAvoidNode.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apSaveGameBuffer
-void State5fc040::FUN_005fc040(Stream5fc040* stream) {
+void State5fc040::PathingAvoidNode_SaveGame(Stream5fc040* stream) {
  unsigned char kind=(unsigned char)unk20;
  stream->FUN_006e1830(&kind,1,0);
  stream->FUN_006e1830(&unk18,4,0);
@@ -1443,25 +1446,26 @@ FUN_005ec420::FUN_005ec420() { vtable58=DAT_00e01ec4; unk5C=0; unk60=0; unk64=0;
 extern void* DAT_00e01ac4[];
 namespace f3m_005e0250 {
 extern void (__stdcall *DAT_00e01acc)(void*);
-struct Heap5E02 { void FUN_0086ba60(void*); };
-struct Array5E02 { void** vtable; void* buffer; unsigned size; unsigned capacity; void* FUN_005e0250(unsigned); };
+struct Heap5E02 { void MemoryManager_Deallocate(void*); };
+struct Array5E02 { void** vtable; void* buffer; unsigned size; unsigned capacity; void* BSSimpleArray_ScalarDeletingDestructor_3(unsigned); };
 // pdb: BSSimpleArray<NavMeshObstacleVertex *,1024>::`scalar deleting destructor' | NavMeshObstacleCutter.obj | fnv360_0822_retail, vtable, medium
-void* Array5E02::FUN_005e0250(unsigned flags) {
+void* Array5E02::BSSimpleArray_ScalarDeletingDestructor_3(unsigned flags) {
  vtable=DAT_00e01ac4;
  if(buffer) { DAT_00e01acc(buffer); buffer=0; capacity=0; size=0; }
- if(flags&1) DAT_01090a78.FUN_0086ba60(this);
+ if(flags&1) DAT_01090a78.MemoryManager_Deallocate(this);
  return this;
 }
 }   // namespace f3m_005e0250
 
 // @f3 0x005eb2f0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005eb2f0 {
 struct Element5eb2 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; void FUN_00600960();};
 struct Array5eb2;typedef Element5eb2* (__thiscall *Allocate5eb2)(Array5eb2*,unsigned);typedef void (__thiscall *Free5eb2)(Array5eb2*,Element5eb2*);struct Table5eb2 {int unk00;Allocate5eb2 unk04;Free5eb2 unk08;};
-struct Array5eb2 {Table5eb2* unk00;Element5eb2* unk04;unsigned unk08,unk0C;void FUN_005c44f0(Element5eb2*,Element5eb2*,unsigned);void FUN_005eb2f0(unsigned,bool);};
+struct Array5eb2 {Table5eb2* unk00;Element5eb2* unk04;unsigned unk08,unk0C;void BSSimpleArray__MoveItems_3(Element5eb2*,Element5eb2*,unsigned);void BSSimpleArray_Remove_2(unsigned,bool);};
 // pdb: BSSimpleArray<PathingNode,1024>::Remove | PathBuilder.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aiIndex, abShrink
-void Array5eb2::FUN_005eb2f0(unsigned index,bool shrink){if(shrink){if(unk0C>0x400){if(unk08<=unk0C-0x800)goto resize;}else if(unk08<=unk0C/4)goto resize;} {unk04[index].FUN_00600960();FUN_005c44f0(unk04+index,unk04+index+1,unk08-index-1);--unk08;return;}resize: unsigned capacity=unk0C>0x800?unk0C-0x400:unk0C/2;Element5eb2* storage=unk00->unk04(this,capacity);FUN_005c44f0(storage,unk04,index);unk04[index].FUN_00600960();FUN_005c44f0(storage+index,unk04+index+1,unk08-1);unk00->unk08(this,unk04);--unk08;unk04=storage;unk0C=capacity;}
+void Array5eb2::BSSimpleArray_Remove_2(unsigned index,bool shrink){if(shrink){if(unk0C>0x400){if(unk08<=unk0C-0x800)goto resize;}else if(unk08<=unk0C/4)goto resize;} {unk04[index].FUN_00600960();BSSimpleArray__MoveItems_3(unk04+index,unk04+index+1,unk08-index-1);--unk08;return;}resize: unsigned capacity=unk0C>0x800?unk0C-0x400:unk0C/2;Element5eb2* storage=unk00->unk04(this,capacity);BSSimpleArray__MoveItems_3(storage,unk04,index);unk04[index].FUN_00600960();BSSimpleArray__MoveItems_3(storage+index,unk04+index+1,unk08-1);unk00->unk08(this,unk04);--unk08;unk04=storage;unk0C=capacity;}
 }   // namespace f3m_005eb2f0
 
 // @f3 0x005eb7e0
@@ -1472,11 +1476,11 @@ struct Owner1500
 {
     unsigned int unk00,unk04,unk08,unk0C;
     Heap1500* heap10;
-    void* FUN_005eb7e0(unsigned int);
+    void* BSScrapArray__Allocate(unsigned int);
 };
 // pdb: BSScrapArray<bool,1024>::_Allocate | PathBuilder.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* Owner1500::FUN_005eb7e0(unsigned int bytes)
+void* Owner1500::BSScrapArray__Allocate(unsigned int bytes)
 {
     return heap10->ScrapHeap_Allocate(bytes,DAT_00e27ed4);
 }
@@ -1515,7 +1519,7 @@ void __stdcall FUN_005eb0b0(Item5eb0b0* items,unsigned count) {
 namespace match5fc4d0 {
 extern void* DAT_00dc4dc0;extern void* DAT_00f47a58;extern void* DAT_00f47a3c;extern void* DAT_00f46078;
 void* TESForm_GetFormByNumericID(unsigned);
-void* FUN_00c0050a(void*,int,void*,void*,int);
+void* __RTDynamicCast_2(void*,int,void*,void*,int);
 struct Vector5fc4d0 {float x,y,z;};
 struct Source5fc4d0 {int unk00;unsigned lookupID;int unk08;unsigned id;int unk10;int unk14;int unk18;void* form;void* Get(){return form?form:TESForm_GetFormByNumericID(lookupID);}};
 struct Owner5fc4d0 {
@@ -1526,9 +1530,9 @@ struct Owner5fc4d0 {
 // pdb params: aLocation, apNavMeshInfo
 Owner5fc4d0* Owner5fc4d0::FUN_005fc4d0(Vector5fc4d0* point,Source5fc4d0* value) {
  vtable=&DAT_00dc4dc0;position=*point;flags=0;source=value;unk14=0;
- second=FUN_00c0050a(value->Get(),0,&DAT_00f46078,&DAT_00f47a58,0);
+ second=__RTDynamicCast_2(value->Get(),0,&DAT_00f46078,&DAT_00f47a58,0);
  if(second) {first=0;id=value->id;}
- else {first=FUN_00c0050a(value->Get(),0,&DAT_00f46078,&DAT_00f47a3c,0);id=0xdeaddead;}
+ else {first=__RTDynamicCast_2(value->Get(),0,&DAT_00f46078,&DAT_00f47a3c,0);id=0xdeaddead;}
  flags|=1;index=0xffff;
  return this;
 }
@@ -1567,7 +1571,7 @@ struct Entry5fc8f0
     void* unk54;
 };
 
-void FUN_005b87d0(void** apDest, void* apSource);
+void NavMeshPtr_MakeNavMeshPtr(void** apDest, void* apSource);
 
 struct Holder5fc8f0
 {
@@ -1581,12 +1585,12 @@ struct Holder5fc8f0
     int unk1C;
     int unk20;
     unsigned short unk24;
-    bool FUN_005fc8f0(void** apOut, unsigned short* apIndex);
+    bool PathingLocation_GetNavMeshAndTriangle(void** apOut, unsigned short* apIndex);
 };
 
 // pdb: PathingLocation::GetNavMeshAndTriangle | PathingLocation.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aRetNavMesh, aRetTriangle
-bool Holder5fc8f0::FUN_005fc8f0(void** apOut, unsigned short* apIndex)
+bool Holder5fc8f0::PathingLocation_GetNavMeshAndTriangle(void** apOut, unsigned short* apIndex)
 {
     if (!unk10)
         return false;
@@ -1595,7 +1599,7 @@ bool Holder5fc8f0::FUN_005fc8f0(void** apOut, unsigned short* apIndex)
     bool busy = (unk10->unk08 >> 4) & 1;
     if (busy)
         return false;
-    FUN_005b87d0(apOut, unk10->unk54);
+    NavMeshPtr_MakeNavMeshPtr(apOut, unk10->unk54);
     bool ok = *apOut != 0;
     if (ok)
     {
@@ -1614,38 +1618,39 @@ struct Resource5f2190 {
  int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; Counter5f2190 counter;
  void IncRefCount() { InterlockedIncrement(&counter.refs); }
  void DecRefCount() { counter.Release(); }
- Vec5f2190 FUN_005bd630(int);
+ Vec5f2190 NavMesh_GetNormal(int);
 };
-struct Subject5f2190 { bool FUN_005fda30(int); bool FUN_005fc8f0(NiPointer<Resource5f2190>*,int*); };
+struct Subject5f2190 { bool PathingLocation_ResolveNavMeshInfo(int); bool PathingLocation_GetNavMeshAndTriangle(NiPointer<Resource5f2190>*,int*); };
 // pdb: Pathing::GetNavmeshNormalForLocation | Pathfind.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aLocation, aRetNormal
-bool __cdecl FUN_005f2190(Subject5f2190* subject,Vec5f2190* out) {
- if(!subject->FUN_005fda30(0)) return false;
+bool __cdecl Pathing_GetNavmeshNormalForLocation(Subject5f2190* subject,Vec5f2190* out) {
+ if(!subject->PathingLocation_ResolveNavMeshInfo(0)) return false;
  NiPointer<Resource5f2190> resource; int index;
- if(!subject->FUN_005fc8f0(&resource,&index)) return false;
- *out=resource->FUN_005bd630(index);
+ if(!subject->PathingLocation_GetNavMeshAndTriangle(&resource,&index)) return false;
+ *out=resource->NavMesh_GetNormal(index);
  return true;
 }
 }   // namespace f3m_005f2190
 
 // @f3 0x005fc670
+// name: medium confidence, the symbol link and a separate reading agree
 namespace match5fc670 {
 extern void* DAT_00dc4dc0;extern void* DAT_00f47a58;extern void* DAT_00f47a3c;extern void* DAT_00f46078;
 void* TESForm_GetFormByNumericID(unsigned);
-void* FUN_00c0050a(void*,int,void*,void*,int);
+void* __RTDynamicCast_2(void*,int,void*,void*,int);
 struct Vector5fc670 {float x,y,z;};
 struct Source5fc670 {int unk00;unsigned lookupID;int unk08;unsigned id;int unk10;int unk14;int unk18;void* form;void* Get(){return form?form:TESForm_GetFormByNumericID(lookupID);}};
 struct Owner5fc670 {
  void* vtable;Vector5fc670 position;Source5fc670* source;unsigned unk14;void* first;void* second;unsigned id;unsigned short index;unsigned char flags;
- void FUN_005fc670(Source5fc670*);
+ void PathingLocation_SetNavMeshInfo(Source5fc670*);
 };
 // pdb: PathingLocation::SetNavMeshInfo | PathingLocation.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: apNavMeshInfo
-void Owner5fc670::FUN_005fc670(Source5fc670* value) {
+void Owner5fc670::PathingLocation_SetNavMeshInfo(Source5fc670* value) {
  unk14=0;source=value;
- second=FUN_00c0050a(value->Get(),0,&DAT_00f46078,&DAT_00f47a58,0);
+ second=__RTDynamicCast_2(value->Get(),0,&DAT_00f46078,&DAT_00f47a58,0);
  if(second) {first=0;id=value->id;}
- else {first=FUN_00c0050a(value->Get(),0,&DAT_00f46078,&DAT_00f47a3c,0);id=0xdeaddead;}
+ else {first=__RTDynamicCast_2(value->Get(),0,&DAT_00f46078,&DAT_00f47a3c,0);id=0xdeaddead;}
  flags|=1;index=0xffff;
 
 }
@@ -1654,7 +1659,7 @@ void Owner5fc670::FUN_005fc670(Source5fc670* value) {
 // @f3 0x005f4240
 namespace f3m_005f4240 {
 namespace Destroy4240 {
-class PathingLocation { public: virtual void FUN_005fc810(void*); __forceinline ~PathingLocation() {} int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; };
+class PathingLocation { public: virtual void PathingLocation_SaveGame(void*); __forceinline ~PathingLocation() {} int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; };
 class PathingCoverLocation: public PathingLocation { public: __forceinline ~PathingCoverLocation() {} };
 class CoverArray { public: __forceinline virtual ~CoverArray() { Clear(); } virtual PathingCoverLocation* Allocate(unsigned); virtual void Free(PathingCoverLocation*); PathingCoverLocation* data; unsigned count,capacity; __forceinline void Clear() { if(data) { PathingCoverLocation* p=data; for(unsigned remaining=count;remaining>0;++p,--remaining) p->PathingCoverLocation::~PathingCoverLocation(); Free(data); data=0; capacity=0; count=0; } } void FUN_005f4240(); };
 // pdb: BSSimpleArray<PathingCoverLocation,1024>::~BSSimpleArray<PathingCoverLocation,1024> | Pathfind.obj | fnv360_0822_debug, call_seq, medium
@@ -1678,10 +1683,10 @@ template<class T,unsigned int G> class BSScrapArray;
 template<> class BSScrapArray<Segment5eb9c0,1024>:public Base5eb9c0 {
 public:
  virtual __forceinline ~BSScrapArray() {if(pBuffer) {DAT_00e01f1c(pBuffer);pBuffer=0;capacity=0;size=0;}}
- void FUN_005eb9c0();
+ void BSScrapArray_Destructor_7();
 };
 // pdb: BSScrapArray<PathBuilder::VirtualNodeSegment,1024>::~BSScrapArray<PathBuilder::VirtualNodeSegment,1024> | PathBuilder.obj | fnv360_0822_debug, call_seq, medium
-void BSScrapArray<Segment5eb9c0,1024>::FUN_005eb9c0() {
+void BSScrapArray<Segment5eb9c0,1024>::BSScrapArray_Destructor_7() {
  this->BSScrapArray::~BSScrapArray();
 }
 
@@ -1689,13 +1694,13 @@ void BSScrapArray<Segment5eb9c0,1024>::FUN_005eb9c0() {
 extern int DAT_00e01ce4;
 namespace f3m_005e6280 {
 extern void (__stdcall *DAT_00e01cec)(void*);
-struct Heap5e6280 { void FUN_0086ba60(void*); };
-struct Owner5e6280 { void* unk00; void* unk04; int unk08; int unk0C; Owner5e6280* FUN_005e6280(unsigned); };
+struct Heap5e6280 { void MemoryManager_Deallocate(void*); };
+struct Owner5e6280 { void* unk00; void* unk04; int unk08; int unk0C; Owner5e6280* BSSimpleArray_ScalarDeletingDestructor_6(unsigned); };
 // pdb: BSSimpleArray<TESObjectCELL *,1024>::`scalar deleting destructor' | NavMeshObstacleManager.obj | fnv360_0822_retail, vtable, medium
-Owner5e6280* Owner5e6280::FUN_005e6280(unsigned flags) {
+Owner5e6280* Owner5e6280::BSSimpleArray_ScalarDeletingDestructor_6(unsigned flags) {
  unk00=&DAT_00e01ce4;
  if(unk04) { DAT_00e01cec(unk04); unk04=0; unk0C=0; unk08=0; }
- if(flags&1) ((Heap5e6280*)&DAT_01090a78)->FUN_0086ba60(this);
+ if(flags&1) ((Heap5e6280*)&DAT_01090a78)->MemoryManager_Deallocate(this);
  return this;
 }
 
@@ -1705,14 +1710,15 @@ Owner5e6280* Owner5e6280::FUN_005e6280(unsigned flags) {
 // @f3 0x005eb440
 namespace f3m_005eb440 {
 namespace match5eb440 {
-struct Heap5eb440 {void* FUN_0086b930(unsigned);};extern Heap5eb440 DAT_01090a78;
+struct Heap5eb440 {void* MemoryManager_Allocate(unsigned);};extern Heap5eb440 DAT_01090a78;
 // pdb: BSSimpleArray<NavMeshEdgeLocation,1024>::_Allocate | PathBuilder.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* __stdcall FUN_005eb440(unsigned count) {return DAT_01090a78.FUN_0086b930(count*24);}
+void* __stdcall BSSimpleArray__Allocate_2(unsigned count) {return DAT_01090a78.MemoryManager_Allocate(count*24);}
 }
 }   // namespace f3m_005eb440
 
 // @f3 0x005eb840
+// name: medium confidence, the symbol link and a separate reading agree
 typedef bool Segment5eb840;
 extern void (__stdcall* DAT_00e01f08)(void*);
 template<> class BSSimpleArray<Segment5eb840,1024>;
@@ -1727,10 +1733,10 @@ template<class T,unsigned int G> class BSScrapArray;
 template<> class BSScrapArray<Segment5eb840,1024>:public Base5eb840 {
 public:
  virtual __forceinline ~BSScrapArray() {if(pBuffer) {DAT_00e01f08(pBuffer);pBuffer=0;capacity=0;size=0;}}
- void FUN_005eb840();
+ void BSScrapArray_Destructor_6();
 };
 // pdb: BSScrapArray<bool,1024>::~BSScrapArray<bool,1024> | PathBuilder.obj | fnv360_0822_debug, call_seq, low
-void BSScrapArray<Segment5eb840,1024>::FUN_005eb840() {
+void BSScrapArray<Segment5eb840,1024>::BSScrapArray_Destructor_6() {
  this->BSScrapArray::~BSScrapArray();
 }
 
@@ -1752,10 +1758,10 @@ extern unsigned int DAT_00e27ed4;
 namespace f3m_005eb970 {
 struct Alloc5eb970 {void* ScrapHeap_Allocate(unsigned int,unsigned int);void ScrapHeap_Deallocate(void*);};
 struct Point5eb970 {float x;float y;float z;};
-struct Array5eb970 {int unk00;Point5eb970* buffer;unsigned int size;unsigned int capacity;Alloc5eb970* allocator;Point5eb970* FUN_005eb970(Point5eb970*,unsigned int);};
+struct Array5eb970 {int unk00;Point5eb970* buffer;unsigned int size;unsigned int capacity;Alloc5eb970* allocator;Point5eb970* BSScrapArray__Reallocate_3(Point5eb970*,unsigned int);};
 // pdb: BSScrapArray<EffectTaskData,1024>::_Reallocate | ProcessLists.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-Point5eb970* Array5eb970::FUN_005eb970(Point5eb970* old,unsigned int count) {
+Point5eb970* Array5eb970::BSScrapArray__Reallocate_3(Point5eb970* old,unsigned int count) {
  Point5eb970* replacement=(Point5eb970*)allocator->ScrapHeap_Allocate(count*sizeof(Point5eb970),DAT_00e27ed4);
  memmove(replacement,old,size*sizeof(Point5eb970));
  allocator->ScrapHeap_Deallocate(old);
@@ -1776,13 +1782,13 @@ namespace f3m_005ebbb0 {
 struct Owner5ebbb0;
 extern void (__stdcall *DAT_00e01f44)(void*);
 extern void (__thiscall *DAT_00e00a44)(Owner5ebbb0*,void*);
-struct Owner5ebbb0 { void* table; void* buffer; int count; int capacity; void FUN_005ebbb0(); };
+struct Owner5ebbb0 { void* table; void* buffer; int count; int capacity; void BSScrapArray_Destructor_9(); };
 struct BaseGuard5ebbb0 {
  Owner5ebbb0* p; __forceinline BaseGuard5ebbb0(Owner5ebbb0* owner):p(owner) { p->table=&DAT_00e01f3c; }
  __forceinline ~BaseGuard5ebbb0() { void* buffer=p->buffer; p->table=&DAT_00e00a3c; if(buffer) { DAT_00e00a44(p,buffer); p->buffer=0; p->capacity=0; p->count=0; } }
 };
 // pdb: BSScrapArray<int,1024>::~BSScrapArray<int,1024> | PathBuilder.obj | fnv360_0822_debug, call_seq, medium
-void Owner5ebbb0::FUN_005ebbb0() {
+void Owner5ebbb0::BSScrapArray_Destructor_9() {
  
  BaseGuard5ebbb0 guard(this);
  if(buffer) { DAT_00e01f44(buffer); buffer=0; capacity=0; count=0; }
@@ -1799,23 +1805,23 @@ struct Child_5f1240
 {
     char unk00[0x24];
     int  flags24;
-    void FUN_005d9f10(void* arg);
+    void NavMeshInfoMap_FindNavMeshInfoForCell(void* arg);
 };
 
 struct Mgr_5f1240
 {
     char unk00[0xbc];
     Child_5f1240* m_bc;
-    Child_5f1240* FUN_00433ff0();
+    Child_5f1240* TES_GetNavMeshInfoMap();
 };
 
 extern Mgr_5f1240* DAT_0107a0d8;
 
 // pdb: Pathing::GetPotentialNavMeshInfoForLocation | Pathfind.obj | fnv360_0822_retail, call_seq, high
 // pdb params: apCell
-void FUN_005f1240(void* arg)
+void Pathing_GetPotentialNavMeshInfoForLocation(void* arg)
 {
-    DAT_0107a0d8->FUN_00433ff0()->FUN_005d9f10(arg);
+    DAT_0107a0d8->TES_GetNavMeshInfoMap()->NavMeshInfoMap_FindNavMeshInfoForCell(arg);
 }
 
 // @f3 0x005eabd0
@@ -1851,26 +1857,26 @@ struct CodexFortyArray {
     int unk00;
     CodexFortyCopyElement* data;
     unsigned size;
-    void FUN_005ebdf0(unsigned,bool);
-    void FUN_005ecef0(CodexFortyArray*);
+    void BSSimpleArray_SetSize(unsigned,bool);
+    void BSSimpleArray_CopyTo_3(CodexFortyArray*);
 };
 // pdb: BSSimpleArray<PathingLocation,1024>::CopyTo<1024> | PathBuilder.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: aDestArray
-void CodexFortyArray::FUN_005ecef0(CodexFortyArray* destination) {
-    destination->FUN_005ebdf0(size,true);
+void CodexFortyArray::BSSimpleArray_CopyTo_3(CodexFortyArray* destination) {
+    destination->BSSimpleArray_SetSize(size,true);
     for (unsigned i=0;i<size;++i) destination->data[i].FUN_005fc480(&data[i]);
 }
 }   // namespace f3m_005ecef0
 
 // @f3 0x005e4ce0
-// Proposed name (inferred, medium confidence): NavMeshObstacleManager::GetTaskForNavMesh
+// name: inferred, medium confidence: NavMeshObstacleManager::GetTaskForNavMesh
 namespace f3m_005e4ce0 {
 namespace match5e4ce0 {
 struct Input5e4ce0 {unsigned key;};
-struct Item5e4ce0 {Item5e4ce0* FUN_005ea8e0(Input5e4ce0*);};
-struct Map5e4ce0 {bool FUN_00bea7b0(unsigned,Item5e4ce0**);void FUN_00880f70(unsigned,Item5e4ce0*);};
-struct Heap5e4ce0 {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap5e4ce0 DAT_01090a78;
-struct Allocation5e4ce0 {void* memory;Allocation5e4ce0():memory(DAT_01090a78.FUN_0086b930(88)){}~Allocation5e4ce0(){if(memory)DAT_01090a78.FUN_0086ba60(memory);}};
+struct Item5e4ce0 {Item5e4ce0* ObstacleTaskData_Constructor(Input5e4ce0*);};
+struct Map5e4ce0 {bool FUN_00bea7b0(unsigned,Item5e4ce0**);void NiTMapBase_SetAt_4(unsigned,Item5e4ce0*);};
+struct Heap5e4ce0 {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap5e4ce0 DAT_01090a78;
+struct Allocation5e4ce0 {void* memory;Allocation5e4ce0():memory(DAT_01090a78.MemoryManager_Allocate(88)){}~Allocation5e4ce0(){if(memory)DAT_01090a78.MemoryManager_Deallocate(memory);}};
 struct Owner5e4ce0 {
  int unk00;
  int unk04;
@@ -1922,14 +1928,14 @@ struct Owner5e4ce0 {
  int unkBC;
  int unkC0;
  int unkC4;
- Map5e4ce0 map;Item5e4ce0* FUN_005e4ce0(Input5e4ce0*);
+ Map5e4ce0 map;Item5e4ce0* NavMeshObstacleManager_GetTaskForNavMesh(Input5e4ce0*);
 };
-Item5e4ce0* Owner5e4ce0::FUN_005e4ce0(Input5e4ce0* input) {
+Item5e4ce0* Owner5e4ce0::NavMeshObstacleManager_GetTaskForNavMesh(Input5e4ce0* input) {
  Item5e4ce0* found=0;Item5e4ce0* result=0;
  unsigned key=input->key;Map5e4ce0* table=&map;
  if(!table->FUN_00bea7b0(key,&found)) {
- {Allocation5e4ce0 allocation;if(allocation.memory)result=((Item5e4ce0*)allocation.memory)->FUN_005ea8e0(input);allocation.memory=0;}
- table->FUN_00880f70(input->key,result);return result;
+ {Allocation5e4ce0 allocation;if(allocation.memory)result=((Item5e4ce0*)allocation.memory)->ObstacleTaskData_Constructor(input);allocation.memory=0;}
+ table->NiTMapBase_SetAt_4(input->key,result);return result;
  }
  return found;
 }
@@ -1937,28 +1943,29 @@ Item5e4ce0* Owner5e4ce0::FUN_005e4ce0(Input5e4ce0* input) {
 }   // namespace f3m_005e4ce0
 
 // @f3 0x005f2730
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005f2730 {
 namespace Forward2730 {
-extern void __cdecl FUN_005f1970(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
+extern void __cdecl Pathing_CheckLineOfSight(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
 // pdb: Pathing::CheckLineOfSight | Pathfind.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aStartLocation, aGoalLocation, apReturnIntersectionLocation, apFilter
-void FUN_005f2730(unsigned a,unsigned b,unsigned c,unsigned d) { FUN_005f1970(a,b,0,65535,c,d); }
+void Pathing_CheckLineOfSight_3(unsigned a,unsigned b,unsigned c,unsigned d) { Pathing_CheckLineOfSight(a,b,0,65535,c,d); }
 }
 }   // namespace f3m_005f2730
 
 // @f3 0x005f3660
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 extern void* DAT_00e02118[];
 namespace f3m_005f3660 {
 extern void (__stdcall *DAT_00e02120)(void*);
-struct Array5F36 { void** table; void* data; unsigned size; unsigned capacity; void FUN_005f3660(); };
-void Array5F36::FUN_005f3660(){ table=DAT_00e02118; if(data){DAT_00e02120(data);data=0;capacity=0;size=0;} }
+struct Array5F36 { void** table; void* data; unsigned size; unsigned capacity; void BSSimpleArray_Destructor_6(); };
+void Array5F36::BSSimpleArray_Destructor_6(){ table=DAT_00e02118; if(data){DAT_00e02120(data);data=0;capacity=0;size=0;} }
 }   // namespace f3m_005f3660
 
 // @f3 0x005eb740
 struct Allocator5eb740;
 namespace Heap5eb740 {
-struct Heap { Allocator5eb740* FUN_0086bcb0(); };
+struct Heap { Allocator5eb740* MemoryManager_GetThreadScrapHeap(); };
 extern Heap DAT_01090a78;
 }
 
@@ -1980,7 +1987,7 @@ struct FUN_005eb740 : Array5eb740 {
 // pdb: BSScrapArray<bool,1024>::BSScrapArray<bool,1024> | PathBuilder.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: aiReserveSize, aiInitialSize, apHeap
 FUN_005eb740::FUN_005eb740(unsigned int reserve, unsigned int count, Allocator5eb740* alloc) {
-    if (!alloc) alloc = Heap5eb740::DAT_01090a78.FUN_0086bcb0();
+    if (!alloc) alloc = Heap5eb740::DAT_01090a78.MemoryManager_GetThreadScrapHeap();
     allocator = alloc;
     data = 0;
     size = 0;
@@ -1996,7 +2003,7 @@ FUN_005eb740::FUN_005eb740(unsigned int reserve, unsigned int count, Allocator5e
 }
 
 // @f3 0x005fe8f0
-namespace heap5fe8f0 {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
+namespace heap5fe8f0 {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}
 class PathingLOSGridCell;
 template<> class BSSimpleArray<PathingLOSGridCell*,1024>;
 typedef BSSimpleArray<PathingLOSGridCell*,1024> Array5fe8f0;
@@ -2010,7 +2017,7 @@ public:
 // pdb: BSSimpleArray<PathingLOSGridCell *,1024>::`scalar deleting destructor' | PathingLOSGridMap.obj | fnv360_0822_retail, vtable, medium
 Array5fe8f0* Array5fe8f0::FUN_005fe8f0(unsigned int flags) {
  this->BSSimpleArray::~BSSimpleArray();
- if(flags&1) heap5fe8f0::DAT_01090a78.FUN_0086ba60(this);
+ if(flags&1) heap5fe8f0::DAT_01090a78.MemoryManager_Deallocate(this);
  return this;
 }
 
@@ -2026,17 +2033,17 @@ void Array5F38::FUN_005f3840(){table=DAT_00e02100;if(data){DAT_00e02108(this,dat
 
 // @f3 0x005e6780
 namespace f3m_005e6780 {
-struct Form5e67 {int unk00;unsigned char unk04;bool TESObjectDOOR_IsSlidingDoor();};struct Input5e67 {int unk00,unk04,unk08;void* unk0C;int unk10,unk14,unk18;Form5e67* unk1C;};struct Node5e67 {void* unk00;Node5e67* unk04;};struct List5e67 {Node5e67 head;Node5e67* Head(){return &head;}bool Contains(void* item){for(Node5e67* p=Head();p;p=p->unk04)if(p->unk00==item)return true;return false;}void FUN_00421610(void**);void FUN_0049fac0(void**);};struct Owner5e67 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; List5e67 unk2C;int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; List5e67 unk8C,unk94;void FUN_005e6430(Input5e67*);void FUN_005e6780(Input5e67*);};
+struct Form5e67 {int unk00;unsigned char unk04;bool TESObjectDOOR_IsSlidingDoor();};struct Input5e67 {int unk00,unk04,unk08;void* unk0C;int unk10,unk14,unk18;Form5e67* unk1C;};struct Node5e67 {void* unk00;Node5e67* unk04;};struct List5e67 {Node5e67 head;Node5e67* Head(){return &head;}bool Contains(void* item){for(Node5e67* p=Head();p;p=p->unk04)if(p->unk00==item)return true;return false;}void BSSimpleList_Remove(void**);void FUN_0049fac0(void**);};struct Owner5e67 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; List5e67 unk2C;int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; List5e67 unk8C,unk94;void NavMeshObstacleManager_RemoveObstacleForReference(Input5e67*);void FUN_005e6780(Input5e67*);};
 // pdb: NavMeshObstacleManager::OnDoorRemove | NavMeshObstacleManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apDoorRef
-void Owner5e67::FUN_005e6780(Input5e67* input){Input5e67* original=input;Form5e67* form=original->unk1C;if(form->unk04==0x1c&&!form->TESObjectDOOR_IsSlidingDoor())FUN_005e6430(original);unk2C.FUN_00421610((void**)&input);if(unk8C.Contains(original)){unk8C.FUN_00421610((void**)&input);return;}void* id=original->unk0C;if(!unk94.Contains(id)){input=(Input5e67*)id;unk94.FUN_0049fac0((void**)&input);}}
+void Owner5e67::FUN_005e6780(Input5e67* input){Input5e67* original=input;Form5e67* form=original->unk1C;if(form->unk04==0x1c&&!form->TESObjectDOOR_IsSlidingDoor())NavMeshObstacleManager_RemoveObstacleForReference(original);unk2C.BSSimpleList_Remove((void**)&input);if(unk8C.Contains(original)){unk8C.BSSimpleList_Remove((void**)&input);return;}void* id=original->unk0C;if(!unk94.Contains(id)){input=(Input5e67*)id;unk94.FUN_0049fac0((void**)&input);}}
 }   // namespace f3m_005e6780
 
 // @f3 0x005f3a90
 extern void* DAT_00e020ec[];
 namespace f3m_005f3a90 {
 extern void (__stdcall* DAT_00e020f4)(void*);
-struct CodexDeleteHeap { void FUN_0086ba60(void*); };
+struct CodexDeleteHeap { void MemoryManager_Deallocate(void*); };
 struct CodexDeleteArrayE {
     void** vtable;
     void* data;
@@ -2053,13 +2060,13 @@ CodexDeleteArrayE* CodexDeleteArrayE::FUN_005f3a90(unsigned flags) {
         capacity = 0;
         size = 0;
     }
-    if (flags & 1) DAT_01090a78.FUN_0086ba60(this);
+    if (flags & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 }   // namespace f3m_005f3a90
 
 // @f3 0x005e6170
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 extern void* DAT_00e01cec;
 namespace f3m_005e6170 {
 
@@ -2068,10 +2075,10 @@ struct Obj {
     void* m_p;       // +4
     int   m_8;       // +8
     int   m_c;       // +c
-    void FUN_005e6170();
+    void BSSimpleArray_Destructor_3();
 };
 
-void Obj::FUN_005e6170() {
+void Obj::BSSimpleArray_Destructor_3() {
     void* p = m_p;
     vtable = (void*)0xe01ce4;
     if (p) {
@@ -2084,7 +2091,7 @@ void Obj::FUN_005e6170() {
 }   // namespace f3m_005e6170
 
 // @f3 0x005f8210
-// Proposed name (inferred, medium confidence): Pathing::Pathfind
+// name: inferred, medium confidence: Pathing::Pathfind
 namespace f3m_005f8210 {
 namespace match5f8210 {
 struct Temporary5f8210 {
@@ -2105,7 +2112,7 @@ struct Temporary5f8210 {
  Temporary5f8210(void* a,void* b){FUN_005ee830(a,b);}
  ~Temporary5f8210(){FUN_005f6660();}
 };
-bool FUN_005f8210(void* a,void* b) {Temporary5f8210 temporary(a,b);return temporary.FUN_005f0e10();}
+bool Pathing_Pathfind(void* a,void* b) {Temporary5f8210 temporary(a,b);return temporary.FUN_005f0e10();}
 }
 }   // namespace f3m_005f8210
 
@@ -2114,10 +2121,10 @@ extern unsigned DAT_00e27ed4;
 namespace f3m_005e00d0 {
 extern void* __cdecl FUN_00bffa60(void*,const void*,unsigned);
 struct Allocator5E00 {void* ScrapHeap_Allocate(unsigned,unsigned);void ScrapHeap_Deallocate(void*);};
-struct Array5E00 {int unk00;void* data;unsigned size;unsigned capacity;Allocator5E00* allocator;void* FUN_005e00d0(void*,unsigned);};
+struct Array5E00 {int unk00;void* data;unsigned size;unsigned capacity;Allocator5E00* allocator;void* BSScrapArray__Reallocate(void*,unsigned);};
 // pdb: BSScrapArray<CombatPlanNode *,1024>::_Reallocate | CombatPlanner.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* Array5E00::FUN_005e00d0(void* old,unsigned count){
+void* Array5E00::BSScrapArray__Reallocate(void* old,unsigned count){
  void* result=allocator->ScrapHeap_Allocate(count*4,DAT_00e27ed4);
  FUN_00bffa60(result,old,size*4);
  allocator->ScrapHeap_Deallocate(old);
@@ -2183,10 +2190,10 @@ FUN_005f6660::~FUN_005f6660() {
 namespace f3m_005e0200 {
 namespace match5e0200 {
 struct Owner5e0200;extern void* DAT_00e01ab0;extern void (__thiscall *DAT_00e01ab8)(Owner5e0200*,void*);
-struct Heap5e0200 {void FUN_0086ba60(void*);};extern Heap5e0200 DAT_01090a78;
-struct Owner5e0200 {void* vtable;void* data;unsigned count,capacity;Owner5e0200* FUN_005e0200(unsigned);};
+struct Heap5e0200 {void MemoryManager_Deallocate(void*);};extern Heap5e0200 DAT_01090a78;
+struct Owner5e0200 {void* vtable;void* data;unsigned count,capacity;Owner5e0200* BSSimpleArray_ScalarDeletingDestructor_2(unsigned);};
 // pdb: BSSimpleArray<PortalEdgeSwap,1024>::`scalar deleting destructor' | NavMeshObstacleCutter.obj | fnv360_0822_retail, vtable, medium
-Owner5e0200* Owner5e0200::FUN_005e0200(unsigned flags) {vtable=&DAT_00e01ab0;if(data){DAT_00e01ab8(this,data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.FUN_0086ba60(this);return this;}
+Owner5e0200* Owner5e0200::BSSimpleArray_ScalarDeletingDestructor_2(unsigned flags) {vtable=&DAT_00e01ab0;if(data){DAT_00e01ab8(this,data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }
 }   // namespace f3m_005e0200
 
@@ -2200,13 +2207,13 @@ struct Vector5E45 {float x,y,z;Vector5E45(){}Vector5E45(float a,float b,float c)
 }   // namespace f3m_005e45a0
 
 // @f3 0x005f3780
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 extern void* DAT_00e020ec[];
 namespace f3m_005f3780 {
 struct Array5F37;
 extern void (__thiscall *DAT_00e020f4)(Array5F37*,void*);
-struct Array5F37 {void** table;void* data;unsigned size;unsigned capacity;void FUN_005f3780();};
-void Array5F37::FUN_005f3780(){table=DAT_00e020ec;if(data){DAT_00e020f4(this,data);data=0;capacity=0;size=0;}}
+struct Array5F37 {void** table;void* data;unsigned size;unsigned capacity;void BSSimpleArray_Destructor_9();};
+void Array5F37::BSSimpleArray_Destructor_9(){table=DAT_00e020ec;if(data){DAT_00e020f4(this,data);data=0;capacity=0;size=0;}}
 }   // namespace f3m_005f3780
 
 // @f3 0x005ebec0
@@ -2356,12 +2363,12 @@ extern const float DAT_00e02188;
 namespace f3m_005fc120 {
 namespace SumC120 {
 struct Point { float x,y,z; Point operator-(const Point& rhs) const { Point p={x-rhs.x,y-rhs.y,z-rhs.z}; return p; } float Squared() const { return x*x+y*y+z*z; } float Dot(const Point& rhs) const { return x*rhs.x+y*rhs.y+z*rhs.z; } };
-struct Record { Point start,end; float radius,strength; int kind; float FUN_005fbea0(Point* point) const; };
-float Record::FUN_005fbea0(Point* point) const { float radiusSquared=radius*radius; float distance=DAT_00e02188; float result=0; switch(kind) { case 0: case 2: { Point offset=start-*point; distance=offset.Squared(); break; } case 1: { Point direction=end-start; Point offset=*point-start; float length=direction.Squared(); float projection=direction.Dot(offset); if(projection<0 || length<projection) distance=DAT_00e02188; else distance=offset.Squared()-projection*projection/length; break; } } if(radiusSquared>distance) result=(1-distance/radiusSquared)*strength; return result; }
+struct Record { Point start,end; float radius,strength; int kind; float PathingAvoidNode_GetCostForPoint(Point* point) const; };
+float Record::PathingAvoidNode_GetCostForPoint(Point* point) const { float radiusSquared=radius*radius; float distance=DAT_00e02188; float result=0; switch(kind) { case 0: case 2: { Point offset=start-*point; distance=offset.Squared(); break; } case 1: { Point direction=end-start; Point offset=*point-start; float length=direction.Squared(); float projection=direction.Dot(offset); if(projection<0 || length<projection) distance=DAT_00e02188; else distance=offset.Squared()-projection*projection/length; break; } } if(radiusSquared>distance) result=(1-distance/radiusSquared)*strength; return result; }
 struct Array { void* table; Record* data; unsigned count; float FUN_005fc120(Point*); };
 // pdb: PathingAvoidNodeArray::GetCostForPoint | PathingAvoidNode.obj | fnv360_0822_retail, call_seq, low
 // pdb params: arPoint
-float Array::FUN_005fc120(Point* point) { float total=0; unsigned remaining=count; if(remaining>0) { Record* current=data; do { total+=current->FUN_005fbea0(point); ++current; } while(--remaining); } return total; }
+float Array::FUN_005fc120(Point* point) { float total=0; unsigned remaining=count; if(remaining>0) { Record* current=data; do { total+=current->PathingAvoidNode_GetCostForPoint(point); ++current; } while(--remaining); } return total; }
 }
 }   // namespace f3m_005fc120
 
@@ -2398,7 +2405,7 @@ void Owner5f3690::FUN_005f3690() {Cleanup5f3690 cleanup(this);if(data){DAT_00e02
 
 // @f3 0x005e4810
 namespace f3m_005e4810 {
-void __cdecl FUN_005bb300(void*,int);
+void __cdecl NavMesh_SetDisableNavMesh(void*,int);
 struct Node5e4810 {void* data;Node5e4810* next;void FUN_006c8220();};
 struct Owner5e4810 {
  int unk00;
@@ -2478,7 +2485,7 @@ struct Owner5e4810 {
 // pdb: NavMeshObstacleManager::ProcessEnabledNavMeshes | NavMeshObstacleManager.obj | fnv360_0822_retail, call_dedup, low
 bool Owner5e4810::FUN_005e4810() {
  Node5e4810* node=Head();
- while(node && (node->next || node->data)) {FUN_005bb300(node->data,0);node=node->next;}
+ while(node && (node->next || node->data)) {NavMesh_SetDisableNavMesh(node->data,0);node=node->next;}
  head.FUN_006c8220();
  return true;
 }
@@ -2486,12 +2493,12 @@ bool Owner5e4810::FUN_005e4810() {
 }   // namespace f3m_005e4810
 
 // @f3 0x005eba50
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 extern int DAT_00e01eb0;
 namespace f3m_005eba50 {
 extern void (__stdcall *DAT_00e01eb8)(void*);
-struct Owner5eba50 { void* table; void* buffer; int count; int capacity; void FUN_005eba50(); };
-void Owner5eba50::FUN_005eba50() { table=&DAT_00e01eb0; if(buffer) { DAT_00e01eb8(buffer); buffer=0; capacity=0; count=0; } }
+struct Owner5eba50 { void* table; void* buffer; int count; int capacity; void BSSimpleArray_Destructor_5(); };
+void Owner5eba50::BSSimpleArray_Destructor_5() { table=&DAT_00e01eb0; if(buffer) { DAT_00e01eb8(buffer); buffer=0; capacity=0; count=0; } }
 }   // namespace f3m_005eba50
 
 // @f3 0x005eb710
@@ -2526,11 +2533,11 @@ FUN_005eb710::~FUN_005eb710() {
 namespace f3m_005f13e0 {
 namespace fo3_5f13e0 {
 void* __cdecl FUN_00c01530(void*,const void*,unsigned int);
-struct CopyRecords {void FUN_005f13e0(char*,char*,unsigned int);};
+struct CopyRecords {void BSSimpleArray__MoveItems_5(char*,char*,unsigned int);};
 // @fnv 0x006dbf20
 // pdb: BSSimpleArray<PathingCoverLocation,1024>::_MoveItems | Pathfind.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apDestAddr, apSrcAddr, aiCount
-void __thiscall CopyRecords::FUN_005f13e0(char* dst, char* src, unsigned int count)
+void __thiscall CopyRecords::BSSimpleArray__MoveItems_5(char* dst, char* src, unsigned int count)
 {
     if (!(count > 0))
     {
@@ -2554,6 +2561,7 @@ void __thiscall CopyRecords::FUN_005f13e0(char* dst, char* src, unsigned int cou
 }   // namespace f3m_005f13e0
 
 // @f3 0x005ea3b0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005ea3b0 {
 struct FUN_005e9d60 {
     int values[4];
@@ -2567,13 +2575,13 @@ struct FUN_005ea3b0_cls {
     FUN_005e9d60* data;
     unsigned int count;
     unsigned int capacity;
-    void FUN_005b8560(FUN_005e9d60* dst, FUN_005e9d60* src, unsigned int n);
-    void FUN_005ea3b0(unsigned int index, bool shrink);
+    void BSSimpleArray__MoveItems_2(FUN_005e9d60* dst, FUN_005e9d60* src, unsigned int n);
+    void BSSimpleArray_Remove(unsigned int index, bool shrink);
 };
 
 // pdb: BSSimpleArray<ObstacleTaskNavMeshOperation,1024>::Remove | NavMeshObstacleTask.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aiIndex, abShrink
-void FUN_005ea3b0_cls::FUN_005ea3b0(unsigned int index, bool shrink) {
+void FUN_005ea3b0_cls::BSSimpleArray_Remove(unsigned int index, bool shrink) {
     if (shrink) {
         if (capacity > 0x400) {
             if (count <= capacity - 0x800) {
@@ -2584,16 +2592,16 @@ void FUN_005ea3b0_cls::FUN_005ea3b0(unsigned int index, bool shrink) {
         }
     }
     data[index].~FUN_005e9d60();
-    FUN_005b8560(&data[index], &data[index + 1], count - index - 1);
+    BSSimpleArray__MoveItems_2(&data[index], &data[index + 1], count - index - 1);
     --count;
     return;
 
 shrinkArray:
     unsigned int newCapacity = capacity > 0x800 ? capacity - 0x400 : capacity >> 1;
     FUN_005e9d60* newData = Allocate(newCapacity);
-    FUN_005b8560(newData, data, index);
+    BSSimpleArray__MoveItems_2(newData, data, index);
     data[index].~FUN_005e9d60();
-    FUN_005b8560(newData + index, &data[index + 1], count - 1);
+    BSSimpleArray__MoveItems_2(newData + index, &data[index + 1], count - 1);
     Free(data);
     --count;
     capacity = newCapacity;
@@ -2645,11 +2653,11 @@ __forceinline Temporary6850(unsigned a,unsigned b) { FUN_005ee830(a,b); } __forc
 };
 // pdb: Pathing::UpdateSolution | Pathfind.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apRequest, apSolution, aiCurrentVirtualNodeIndex, aCurrentActorLocation
-int FUN_005f6850(unsigned a,unsigned b,unsigned c,unsigned d) { Temporary6850 temporary(a,b); return temporary.FUN_005f0eb0(c,d); }
+int Pathing_UpdateSolution(unsigned a,unsigned b,unsigned c,unsigned d) { Temporary6850 temporary(a,b); return temporary.FUN_005f0eb0(c,d); }
 }   // namespace f3m_005f6850
 
 // @f3 0x005e6140
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 extern void* DAT_00e01cd0[];
 namespace f3m_005e6140 {
 extern void (__stdcall* DAT_00e01cd8)(void*);
@@ -2658,9 +2666,9 @@ struct ReleasableArray {
  void* data;
  unsigned size;
  unsigned capacity;
- void FUN_005e6140();
+ void BSSimpleArray_Destructor_2();
 };
-void ReleasableArray::FUN_005e6140() {
+void ReleasableArray::BSSimpleArray_Destructor_2() {
  void* storage=data;
  table=DAT_00e01cd0;
  if(storage) {DAT_00e01cd8(storage);data=0;capacity=0;size=0;}
@@ -2668,34 +2676,35 @@ void ReleasableArray::FUN_005e6140() {
 }   // namespace f3m_005e6140
 
 // @f3 0x005e9c10
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005e9c10 {
 struct Input5e9 {int unk00;int unk04;int unk08;void*data;};
 struct Result5e9 {void FUN_005e69b0();};
-struct Owner5e9 {Result5e9* FUN_005e9ad0(void*);void FUN_005e9c10(Input5e9*);};
+struct Owner5e9 {Result5e9* FUN_005e9ad0(void*);void bhkObstacleRemovalListener_entityRemovedCallback(Input5e9*);};
 // pdb: bhkObstacleRemovalListener::entityRemovedCallback | NavMeshObstacleManager.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: entity
-void Owner5e9::FUN_005e9c10(Input5e9*input){if(input&&input->data)FUN_005e9ad0(input->data)->FUN_005e69b0();}
+void Owner5e9::bhkObstacleRemovalListener_entityRemovedCallback(Input5e9*input){if(input&&input->data)FUN_005e9ad0(input->data)->FUN_005e69b0();}
 }   // namespace f3m_005e9c10
 
 // @f3 0x005f3720
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 namespace f3m_005f3720 {
 namespace match5f3720 {
 struct Owner;extern void* DAT_00e020b0;extern void (__thiscall* DAT_00e020b8)(Owner*,void*);
-struct Owner {void* vtable;void* data;unsigned count,capacity;void FUN_005f3720();};
-void Owner::FUN_005f3720(){vtable=&DAT_00e020b0;if(data){DAT_00e020b8(this,data);data=0;capacity=0;count=0;}}
+struct Owner {void* vtable;void* data;unsigned count,capacity;void BSSimpleArray_Destructor_7();};
+void Owner::BSSimpleArray_Destructor_7(){vtable=&DAT_00e020b0;if(data){DAT_00e020b8(this,data);data=0;capacity=0;count=0;}}
 }
 }   // namespace f3m_005f3720
 
 // @f3 0x005eb1c0
 namespace f3m_005eb1c0 {
-struct Array5eb1c0 { void** table; void* buffer; unsigned count,capacity; void FUN_005eac40(void*,void*,unsigned); void FUN_005eb1c0(unsigned,unsigned); };
+struct Array5eb1c0 { void** table; void* buffer; unsigned count,capacity; void BSSimpleArray__MoveItems_4(void*,void*,unsigned); void FUN_005eb1c0(unsigned,unsigned); };
 // pdb: BSSimpleArray<char,1024>::_ReallocateBuffer | PathingLOSGridMap.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: aiNewSize, aiCopyCount
 void Array5eb1c0::FUN_005eb1c0(unsigned size,unsigned copyCount) {
  if(buffer) { if(copyCount==capacity) { buffer=((void* (__thiscall *)(Array5eb1c0*,void*,unsigned))table[3])(this,buffer,size); return; }
  void* replacement=((void* (__thiscall *)(Array5eb1c0*,unsigned))table[1])(this,size);
- FUN_005eac40(replacement,buffer,copyCount); ((void (__thiscall *)(Array5eb1c0*,void*))table[2])(this,buffer); buffer=replacement;
+ BSSimpleArray__MoveItems_4(replacement,buffer,copyCount); ((void (__thiscall *)(Array5eb1c0*,void*))table[2])(this,buffer); buffer=replacement;
  } else { buffer=((void* (__thiscall *)(Array5eb1c0*,unsigned))table[1])(this,size); capacity=size; }
 }
 }   // namespace f3m_005eb1c0
@@ -2717,7 +2726,7 @@ namespace f3m_005f68d0 {
 struct Temporary5f68 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; void FUN_005ee830(int,int);unsigned FUN_005ec150();void FUN_005f6660();Temporary5f68(int a,int b){FUN_005ee830(a,b);}~Temporary5f68(){FUN_005f6660();}};
 // pdb: Pathing::UpdateSolutionMoveToLow | Pathfind.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apRequest, apSolution
-unsigned FUN_005f68d0(int first,int second){Temporary5f68 temporary(first,second);return temporary.FUN_005ec150();}
+unsigned Pathing_UpdateSolutionMoveToLow(int first,int second){Temporary5f68 temporary(first,second);return temporary.FUN_005ec150();}
 }   // namespace f3m_005f68d0
 
 // @f3 0x005e7680
@@ -2777,7 +2786,7 @@ Object5fc430* Object5fc430::FUN_005fc430(const Object5fc430& other)
 // @f3 0x005e3120
 namespace f3m_005e3120 {
 // pdb: NavMeshObstacleManager::GetProcessedTaskCount | NavMeshObstacleManager.obj | fnv360_1110_retail, ustr_rel, medium
-extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long*,long,long);extern char DAT_00e01be0[];struct Lock5E31 {long owner;long count;void FUN_00409a80(const char*);__forceinline void Unlock(){if(--count==0)InterlockedCompareExchange(&owner,0,owner);}};struct Owner5E31 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; void* value;int unkF4;int unkF8;int unkFC;Lock5E31 lock;void* FUN_005e3120();};void* Owner5E31::FUN_005e3120(){lock.FUN_00409a80(DAT_00e01be0);void* result=value;lock.Unlock();return result;}
+extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long*,long,long);extern char DAT_00e01be0[];struct Lock5E31 {long owner;long count;void FUN_00409a80(const char*);__forceinline void Unlock(){if(--count==0)InterlockedCompareExchange(&owner,0,owner);}};struct Owner5E31 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; void* value;int unkF4;int unkF8;int unkFC;Lock5E31 lock;void* NavMeshObstacleManager_GetProcessedTaskCount();};void* Owner5E31::NavMeshObstacleManager_GetProcessedTaskCount(){lock.FUN_00409a80(DAT_00e01be0);void* result=value;lock.Unlock();return result;}
 }   // namespace f3m_005e3120
 
 // @f3 0x005e4e20
@@ -2815,17 +2824,17 @@ FUN_005e4e20::~FUN_005e4e20() {
 extern int DAT_00e01eb0;
 namespace f3m_005ebd60 {
 extern void (__stdcall *DAT_00e01eb8)(void*);
-struct Pool85{void FUN_0086ba60(void*);};
+struct Pool85{void MemoryManager_Deallocate(void*);};
 namespace Heap85{extern Pool85 DAT_01090a78;}
 struct Owner85{
  void* vtable;void* data;unsigned int capacity,length;
- void* FUN_005ebd60(unsigned int flags);
+ void* BSSimpleArray_ScalarDeletingDestructor_9(unsigned int flags);
 };
 // pdb: BSSimpleArray<FastNavMeshTriHandle,1024>::`scalar deleting destructor' | PathBuilder.obj | fnv360_0822_retail, vtable, medium
-void* Owner85::FUN_005ebd60(unsigned int flags){
+void* Owner85::BSSimpleArray_ScalarDeletingDestructor_9(unsigned int flags){
  vtable=&DAT_00e01eb0;
  if(data){DAT_00e01eb8(data);data=0;length=0;capacity=0;}
- if(flags&1)Heap85::DAT_01090a78.FUN_0086ba60(this);
+ if(flags&1)Heap85::DAT_01090a78.MemoryManager_Deallocate(this);
  return this;
 }
 }   // namespace f3m_005ebd60
@@ -2837,11 +2846,11 @@ struct Vec103{float x,y,z;};
 struct Owner103{
  Vec103 position,direction;
  unsigned int first,second,type;
- void FUN_005fc0b0(Reader103*);
+ void PathingAvoidNode_LoadGame(Reader103*);
 };
 // pdb: PathingAvoidNode::LoadGame | PathingAvoidNode.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apLoadGameBuffer
-void Owner103::FUN_005fc0b0(Reader103* reader){
+void Owner103::PathingAvoidNode_LoadGame(Reader103* reader){
  unsigned char value=0;reader->FUN_006e0750(&value,1);type=value;
  reader->FUN_006e0750(&first,4);reader->FUN_006e0750(&second,4);reader->FUN_006e0750(&position,12);
  if(type==1)reader->FUN_006e0750(&direction,12);
@@ -2870,7 +2879,7 @@ extern float DAT_0108d81c,DAT_0108d780,DAT_0108d78c,DAT_00f70e64,DAT_00f70e68,DA
 extern const double DAT_00dc2df0=0.01745329238474369;
 namespace f3m_005f1140 {
 // pdb: Pathing::Init | Pathfind.obj | fnv360_0822_retail, call_gap, medium
-bool __cdecl FUN_005f1140(){
+bool __cdecl Pathing_Init(){
  DAT_00f70e64=cosf(static_cast<float>(DAT_0108d81c*DAT_00dc2df0));
  DAT_00f70e68=cosf(static_cast<float>(DAT_0108d780*DAT_00dc2df0));
  DAT_00f70e6c=cosf(static_cast<float>(DAT_0108d78c*DAT_00dc2df0));
@@ -2886,11 +2895,11 @@ struct Vec132{float x,y,z;};
 struct Descriptor132{unsigned int id;};
 struct Owner132{
  unsigned int unk00;Vec132 position;Descriptor132* descriptor;void* primary;void* first;void* second;unsigned int value;unsigned short index;unsigned char flags;
- void FUN_005fc810(Writer132*);
+ void PathingLocation_SaveGame(Writer132*);
 };
 // pdb: PathingLocation::SaveGame | PathingLocation.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Owner132::FUN_005fc810(Writer132* writer){
+void Owner132::PathingLocation_SaveGame(Writer132* writer){
  writer->FUN_006e1830(&position,12,0);
  writer->BGSSaveGameBuffer_SaveFormID(descriptor?descriptor->id:0,0);
  writer->FUN_006e17e0(first,0);writer->FUN_006e17e0(second,0);
@@ -2904,7 +2913,7 @@ void Owner132::FUN_005fc810(Writer132* writer){
 extern int DAT_00e020c4;
 namespace f3m_005f3a40 {
 extern void (__stdcall *DAT_00e020cc)(void*);
-struct Pool147{void FUN_0086ba60(void*);};
+struct Pool147{void MemoryManager_Deallocate(void*);};
 namespace Heap147{extern Pool147 DAT_01090a78;}
 struct Owner147{
  void* vtable;void* data;unsigned int capacity,length;
@@ -2914,7 +2923,7 @@ struct Owner147{
 void* Owner147::FUN_005f3a40(unsigned int flags){
  vtable=&DAT_00e020c4;
  if(data){DAT_00e020cc(data);data=0;length=0;capacity=0;}
- if(flags&1)Heap147::DAT_01090a78.FUN_0086ba60(this);
+ if(flags&1)Heap147::DAT_01090a78.MemoryManager_Deallocate(this);
  return this;
 }
 
@@ -2933,28 +2942,28 @@ namespace Delete167{
 struct Owner167;
 struct Vtable167{void* slot00;void* slot04;void (__thiscall *Free)(Owner167*,void*);};
 extern Vtable167 DAT_00e01c5c;
-struct Heap167{void FUN_0086ba60(void*);};extern Heap167 DAT_01090a78;
+struct Heap167{void MemoryManager_Deallocate(void*);};extern Heap167 DAT_01090a78;
 struct Owner167{
  Vtable167* vtable;void* data;unsigned int count,capacity;
- void FUN_005e5240(void*,unsigned int);
- void* FUN_005e6df0(unsigned int);
+ void BSSimpleArray__DestructItems_2(void*,unsigned int);
+ void* BSSimpleArray_ScalarDeletingDestructor_7(unsigned int);
 };
 // pdb: BSSimpleArray<NiPointer<ObstacleData>,1024>::`scalar deleting destructor' | NavMeshObstacleManager.obj | fnv360_0822_retail, vtable, medium
-void* Owner167::FUN_005e6df0(unsigned int flags){
- vtable=&DAT_00e01c5c;if(data){FUN_005e5240(data,count);vtable->Free(this,data);data=0;capacity=0;count=0;}
- if(flags&1)DAT_01090a78.FUN_0086ba60(this);return this;
+void* Owner167::BSSimpleArray_ScalarDeletingDestructor_7(unsigned int flags){
+ vtable=&DAT_00e01c5c;if(data){BSSimpleArray__DestructItems_2(data,count);vtable->Free(this,data);data=0;capacity=0;count=0;}
+ if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;
 }
 }
 
 // @f3 0x005fc730
 namespace f3m_005fc730 {
-struct Alternative182{void* FUN_00501d90(unsigned int);};
+struct Alternative182{void* TESWorldSpace_GetCellFromKey(unsigned int);};
 struct Owner182{
  unsigned int unk00,unk04,unk08,unk0c,unk10,unk14;void* first;Alternative182* second;unsigned int value;
  void* PathingLocation_GetCell();
 };
 // pdb: PathingLocation::GetCell | PathingLocation.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap_sim), high
-void* Owner182::PathingLocation_GetCell(){if(first)return first;if(second){void* result=second->FUN_00501d90(value);if(result)return result;}return 0;}
+void* Owner182::PathingLocation_GetCell(){if(first)return first;if(second){void* result=second->TESWorldSpace_GetCellFromKey(value);if(result)return result;}return 0;}
 }   // namespace f3m_005fc730
 
 // @f3 0x005e5de0
@@ -3055,7 +3064,7 @@ int __cdecl FUN_005f11b0(const CoverSortItem* first, const CoverSortItem* second
 // @f3 0x005e3160
 namespace f3m_005e3160 {
 // pdb: NavMeshObstacleManager::GetBackgroundTaskCount | NavMeshObstacleManager.obj | fnv360_1110_retail, ustr_rel, medium
-extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long*,long,long);extern char DAT_00e01c10[];struct Lock5E316 {long owner;long count;void FUN_00409a80(const char*);__forceinline void Unlock(){if(--count==0)InterlockedCompareExchange(&owner,0,owner);}};struct Owner5E316 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; void* value; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; Lock5E316 lock;void* FUN_005e3160();};void* Owner5E316::FUN_005e3160(){lock.FUN_00409a80(DAT_00e01c10);void* result=value;lock.Unlock();return result;}
+extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long*,long,long);extern char DAT_00e01c10[];struct Lock5E316 {long owner;long count;void FUN_00409a80(const char*);__forceinline void Unlock(){if(--count==0)InterlockedCompareExchange(&owner,0,owner);}};struct Owner5E316 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; void* value; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; Lock5E316 lock;void* NavMeshObstacleManager_GetBackgroundTaskCount();};void* Owner5E316::NavMeshObstacleManager_GetBackgroundTaskCount(){lock.FUN_00409a80(DAT_00e01c10);void* result=value;lock.Unlock();return result;}
 }   // namespace f3m_005e3160
 
 // @f3 0x005fc750
@@ -3104,15 +3113,15 @@ void Owner::FUN_005fe150(Stream* stream){stream->FUN_006e1830(this,1,0);stream->
 }   // namespace f3m_005fe150
 
 // @f3 0x005ebf20
-// Proposed name (inferred, medium confidence): PathingSolution::AddVirtualPathingNode
+// name: inferred, medium confidence: PathingSolution::AddVirtualPathingNode
 namespace f3m_005ebf20 {
 typedef unsigned size_t;
 inline void* operator new(size_t,void* destination){return destination;}
 inline void operator delete(void*,void*){}
 struct Element5ebf {int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28,unk2C;Element5ebf(int value){FUN_00610040(value);}void FUN_00610040(int);};
 struct Array5ebf {unsigned FUN_005eb230();};
-struct Owner5ebf {int unk00,unk04;Array5ebf unk08;Element5ebf* unk0C;unsigned FUN_005ebf20(int);};
-unsigned Owner5ebf::FUN_005ebf20(int value){unsigned index=unk08.FUN_005eb230();Element5ebf* destination=unk0C+index;new(destination)Element5ebf(value);return index;}
+struct Owner5ebf {int unk00,unk04;Array5ebf unk08;Element5ebf* unk0C;unsigned PathingSolution_AddVirtualPathingNode(int);};
+unsigned Owner5ebf::PathingSolution_AddVirtualPathingNode(int value){unsigned index=unk08.FUN_005eb230();Element5ebf* destination=unk0C+index;new(destination)Element5ebf(value);return index;}
 }   // namespace f3m_005ebf20
 
 // @f3 0x005ea970
@@ -3141,8 +3150,8 @@ unsigned Owner5e03::FUN_005e0330(){if(unk08==unk0C){if(!unk0C){unk04=unk00->allo
 }   // namespace f3m_005e0330
 
 // @f3 0x005f3b70
-// Proposed name (inferred, medium confidence): BSSimpleArray::ScalarDeletingDestructor
-namespace heap5f3b70 {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
+// name: inferred, medium confidence: BSSimpleArray::ScalarDeletingDestructor
+namespace heap5f3b70 {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}
 struct NavMeshTriHandle;
 template<> class BSSimpleArray<NavMeshTriHandle,1024>;
 typedef BSSimpleArray<NavMeshTriHandle,1024> Array5f3b70;
@@ -3151,11 +3160,11 @@ template<> class BSSimpleArray<NavMeshTriHandle,1024> {
 public:
  virtual __forceinline ~BSSimpleArray() {if(buffer) {DAT_00e020e0(this,buffer);buffer=0;capacity=0;size=0;}}
  NavMeshTriHandle* buffer;unsigned int size;unsigned int capacity;
- Array5f3b70* FUN_005f3b70(unsigned int);
+ Array5f3b70* ScalarDeletingDestructor(unsigned int);
 };
-Array5f3b70* Array5f3b70::FUN_005f3b70(unsigned int flags) {
+Array5f3b70* Array5f3b70::ScalarDeletingDestructor(unsigned int flags) {
  this->BSSimpleArray::~BSSimpleArray();
- if(flags&1) heap5f3b70::DAT_01090a78.FUN_0086ba60(this);
+ if(flags&1) heap5f3b70::DAT_01090a78.MemoryManager_Deallocate(this);
  return this;
 }
 
@@ -3174,11 +3183,12 @@ void* __cdecl FUN_00c01530(void*,const void*,unsigned);
 struct Value5EAA {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;int unk24;int unk28;int unk2C;};
 // pdb: BSSimpleArray<VirtualPathingNode,1024>::_MoveItems | PathBuilder.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apDestAddr, apSrcAddr, aiCount
-void __stdcall FUN_005eaae0(Value5EAA* destination,const Value5EAA* source,unsigned count){if(count>0){if(destination<source){for(unsigned i=0;i<count;++i)FUN_00c01530(destination+i,source+i,sizeof(Value5EAA));}else if(destination>source){for(int i=count-1;i>=0;--i)FUN_00c01530(destination+i,source+i,sizeof(Value5EAA));}}}
+void __stdcall BSSimpleArray__MoveItems(Value5EAA* destination,const Value5EAA* source,unsigned count){if(count>0){if(destination<source){for(unsigned i=0;i<count;++i)FUN_00c01530(destination+i,source+i,sizeof(Value5EAA));}else if(destination>source){for(int i=count-1;i>=0;--i)FUN_00c01530(destination+i,source+i,sizeof(Value5EAA));}}}
 
 }   // namespace f3m_005eaae0
 
 // @f3 0x005fc8b0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005fc8b0 {
 namespace match5fc8b0 {
 struct Data {int unk00;int unk04;unsigned flags;
@@ -3202,11 +3212,11 @@ int unk4C;
 int unk50;
 void* member;bool Disabled(){return (flags>>4)&1;}
 };
-void FUN_005b87d0(void**,void*);
-struct Owner {int unk00;int unk04;int unk08;int unk0C;Data* data;bool FUN_005fc8b0(void**);};
+void NavMeshPtr_MakeNavMeshPtr(void**,void*);
+struct Owner {int unk00;int unk04;int unk08;int unk0C;Data* data;bool PathingLocation_GetNavMesh(void**);};
 // pdb: PathingLocation::GetNavMesh | PathingLocation.obj | fnv360_0721_beta, caller, low, conflict (bridge: PathingLocation::HasNavMeshData)
 // pdb params: aRetNavMesh
-bool Owner::FUN_005fc8b0(void** result){if(data&&!data->Disabled()){FUN_005b87d0(result,data->member);if(*result)return true;return false;}return false;}
+bool Owner::PathingLocation_GetNavMesh(void** result){if(data&&!data->Disabled()){NavMeshPtr_MakeNavMeshPtr(result,data->member);if(*result)return true;return false;}return false;}
 }
 }   // namespace f3m_005fc8b0
 
@@ -3215,10 +3225,10 @@ extern unsigned DAT_00e27ed4;
 namespace f3m_005f3870 {
 struct Alloc5f38 {void* ScrapHeap_Allocate(unsigned,unsigned);void ScrapHeap_Deallocate(void*);};
 void* __cdecl FUN_00bffa60(void*,const void*,unsigned);
-struct Array5f38 {void**table;void*data;unsigned size;unsigned capacity;Alloc5f38*allocator;void* FUN_005f3870(void*,unsigned);};
+struct Array5f38 {void**table;void*data;unsigned size;unsigned capacity;Alloc5f38*allocator;void* BSScrapArray__Reallocate_4(void*,unsigned);};
 // pdb: BSScrapArray<OffsetData,1024>::_Reallocate | BGSReconstructFormsInAllFilesMap.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* Array5f38::FUN_005f3870(void*old,unsigned nextCapacity){void*next=allocator->ScrapHeap_Allocate(nextCapacity*8,DAT_00e27ed4);FUN_00bffa60(next,old,size*8);allocator->ScrapHeap_Deallocate(old);return next;}
+void* Array5f38::BSScrapArray__Reallocate_4(void*old,unsigned nextCapacity){void*next=allocator->ScrapHeap_Allocate(nextCapacity*8,DAT_00e27ed4);FUN_00bffa60(next,old,size*8);allocator->ScrapHeap_Deallocate(old);return next;}
 }   // namespace f3m_005f3870
 
 // @f3 0x005eb680
@@ -3226,10 +3236,10 @@ namespace f3m_005eb680 {
 namespace MatchEB6 {
 struct Base;extern void* DAT_00e01eec;extern void* DAT_00dd8fd0;extern void (__stdcall* DAT_00e01ef4)(void*);extern void (__thiscall* DAT_00dd8fd8)(Base*,void*);
 struct Base {void* table;void* data;unsigned count;unsigned capacity;~Base(){table=&DAT_00dd8fd0;if(data){DAT_00dd8fd8(this,data);data=0;capacity=0;count=0;}}};
-struct Owner:Base {void FUN_005eb680();};
+struct Owner:Base {void BSScrapArray_Destructor_5();};
 struct Cleanup {Base* object;Cleanup(Base* p):object(p){object->table=&DAT_00e01eec;}~Cleanup(){object->~Base();}};
 // pdb: BSScrapArray<TESObjectREFR *,1024>::~BSScrapArray<TESObjectREFR *,1024> | PathBuilder.obj | fnv360_0822_debug, call_seq, medium
-void Owner::FUN_005eb680(){Cleanup cleanup(this);if(data){DAT_00e01ef4(data);data=0;capacity=0;count=0;}}
+void Owner::BSScrapArray_Destructor_5(){Cleanup cleanup(this);if(data){DAT_00e01ef4(data);data=0;capacity=0;count=0;}}
 }
 }   // namespace f3m_005eb680
 
@@ -3247,7 +3257,7 @@ namespace f3m_005eac40 {
 void* __cdecl FUN_00c01530(void*,const void*,unsigned);
 // pdb: BSSimpleArray<char,1024>::_MoveItems | PathingLOSGridMap.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apDestAddr, apSrcAddr, aiCount
-void __stdcall FUN_005eac40(unsigned char* destination,const unsigned char* source,unsigned count){if(count>0){if(destination<source){for(unsigned i=0;i<count;++i)FUN_00c01530(destination+i,source+i,1);}else if(destination>source){for(int i=count-1;i>=0;--i)FUN_00c01530(destination+i,source+i,1);}}}
+void __stdcall BSSimpleArray__MoveItems_4(unsigned char* destination,const unsigned char* source,unsigned count){if(count>0){if(destination<source){for(unsigned i=0;i<count;++i)FUN_00c01530(destination+i,source+i,1);}else if(destination>source){for(int i=count-1;i>=0;--i)FUN_00c01530(destination+i,source+i,1);}}}
 }   // namespace f3m_005eac40
 
 // @f3 0x005f24e0
@@ -3261,18 +3271,18 @@ public:
     void* data;            // +0x04
     unsigned int count;    // +0x08
     unsigned int capacity; // +0x0c
-    void FUN_005f13e0(void* destination, void* source, unsigned int count);
-    void FUN_005f24e0(unsigned int newCapacity, unsigned int oldCount);
+    void BSSimpleArray__MoveItems_5(void* destination, void* source, unsigned int count);
+    void BSSimpleArray__ReallocateBuffer(unsigned int newCapacity, unsigned int oldCount);
 };
 // pdb: BSSimpleArray<PathingCoverLocation,1024>::_ReallocateBuffer | Pathfind.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiNewSize, aiCopyCount
-void Array5f24e0::FUN_005f24e0(unsigned int newCapacity, unsigned int oldCount) {
+void Array5f24e0::BSSimpleArray__ReallocateBuffer(unsigned int newCapacity, unsigned int oldCount) {
     if (data) {
         if (oldCount == capacity) {
             data = Reallocate(data, newCapacity);
         } else {
             void* newData = Allocate(newCapacity);
-            FUN_005f13e0(newData, data, oldCount);
+            BSSimpleArray__MoveItems_5(newData, data, oldCount);
             Free(data);
             data = newData;
         }
@@ -3286,14 +3296,14 @@ void Array5f24e0::FUN_005f24e0(unsigned int newCapacity, unsigned int oldCount) 
 // @f3 0x005ebb20
 namespace f3m_005ebb20 {
 // pdb: BSScrapArray<FastNavMeshTriHandle,1024>::~BSScrapArray<FastNavMeshTriHandle,1024> | PathBuilder.obj | fnv360_0822_debug, call_seq, medium
-namespace N5EBB {struct Owner;extern int DAT_00e01f28,DAT_00e01eb0;extern void (__stdcall *DAT_00e01f30)(void*);extern void (__thiscall *DAT_00e01eb8)(Owner*,void*);struct Owner{void* vtable;void* data;unsigned size,capacity;__forceinline void ClearBase(){vtable=&DAT_00e01eb0;if(data){DAT_00e01eb8(this,data);data=0;capacity=0;size=0;}}void FUN_005ebb20();};struct Guard{Owner* owner;Guard(Owner* p):owner(p){p->vtable=&DAT_00e01f28;}~Guard(){owner->ClearBase();}};void Owner::FUN_005ebb20(){Guard cleanup(this);if(data){DAT_00e01f30(data);data=0;capacity=0;size=0;}}}
+namespace N5EBB {struct Owner;extern int DAT_00e01f28,DAT_00e01eb0;extern void (__stdcall *DAT_00e01f30)(void*);extern void (__thiscall *DAT_00e01eb8)(Owner*,void*);struct Owner{void* vtable;void* data;unsigned size,capacity;__forceinline void ClearBase(){vtable=&DAT_00e01eb0;if(data){DAT_00e01eb8(this,data);data=0;capacity=0;size=0;}}void BSScrapArray_Destructor_8();};struct Guard{Owner* owner;Guard(Owner* p):owner(p){p->vtable=&DAT_00e01f28;}~Guard(){owner->ClearBase();}};void Owner::BSScrapArray_Destructor_8(){Guard cleanup(this);if(data){DAT_00e01f30(data);data=0;capacity=0;size=0;}}}
 }   // namespace f3m_005ebb20
 
 // @f3 0x005f2550
 namespace f3m_005f2550 {
-struct Array5f255 {void**table;void*data;unsigned size;unsigned capacity;void FUN_005f24e0(unsigned,unsigned);unsigned FUN_005f2550();};
+struct Array5f255 {void**table;void*data;unsigned size;unsigned capacity;void BSSimpleArray__ReallocateBuffer(unsigned,unsigned);unsigned FUN_005f2550();};
 // pdb: BSSimpleArray<PathingCoverLocation,1024>::AddUninitialized | Pathfind.obj | fnv360_0822_retail, call_gap, low
-unsigned Array5f255::FUN_005f2550(){if(size==capacity){if(!capacity){data=((void*(__thiscall*)(Array5f255*,unsigned))table[1])(this,4);capacity=4;}else{unsigned next=capacity>1024?capacity+1024:capacity*2;FUN_005f24e0(next,size);capacity=next;}}++size;return size-1;}
+unsigned Array5f255::FUN_005f2550(){if(size==capacity){if(!capacity){data=((void*(__thiscall*)(Array5f255*,unsigned))table[1])(this,4);capacity=4;}else{unsigned next=capacity>1024?capacity+1024:capacity*2;BSSimpleArray__ReallocateBuffer(next,size);capacity=next;}}++size;return size-1;}
 }   // namespace f3m_005f2550
 
 // @f3 0x005f1100
@@ -3836,19 +3846,19 @@ Vector* Owner::FUN_005f1100(Vector* result){result->x=position.x;result->y=posit
 // @f3 0x005f1020
 namespace f3m_005f1020 {
 namespace MatchF10 {
-struct Sub {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;void FUN_005fc770();};struct Element {int unk00;Sub sub;void FUN_006102c0();};
+struct Sub {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;void PathingLocation_ClearTriangleData();};struct Element {int unk00;Sub sub;void FUN_006102c0();};
 struct Storage {int unk00;int unk04;int unk08;Element* data;unsigned count;};
-struct Owner {void* table;Storage* storage;bool FUN_005eacb0(void*,int*,int*);bool PathBuilder_BuildDetailedPath(void*);int FUN_005f1020(void*);};
+struct Owner {void* table;Storage* storage;bool PathBuilder_FindLoadedNodeIndices(void*,int*,int*);bool PathBuilder_BuildDetailedPath(void*);int PathBuilder_UpdatePathMoveToHigh(void*);};
 // pdb: PathBuilder::UpdatePathMoveToHigh | PathBuilder.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: aiCurrentVirtualNodeIndex
-int Owner::FUN_005f1020(void* value){int last,first;first=-1;last=-1;if(!FUN_005eacb0(value,&first,&last))return 0;for(unsigned i=0;i<storage->count;++i)storage->data[i].sub.FUN_005fc770();if(first<=last){unsigned offset=(unsigned)first*sizeof(Element);unsigned remaining=(unsigned)(last-first+1);do{((Element*)((char*)storage->data+offset))->FUN_006102c0();offset+=sizeof(Element);}while(--remaining); }return PathBuilder_BuildDetailedPath(value)?2:-1;}
+int Owner::PathBuilder_UpdatePathMoveToHigh(void* value){int last,first;first=-1;last=-1;if(!PathBuilder_FindLoadedNodeIndices(value,&first,&last))return 0;for(unsigned i=0;i<storage->count;++i)storage->data[i].sub.PathingLocation_ClearTriangleData();if(first<=last){unsigned offset=(unsigned)first*sizeof(Element);unsigned remaining=(unsigned)(last-first+1);do{((Element*)((char*)storage->data+offset))->FUN_006102c0();offset+=sizeof(Element);}while(--remaining); }return PathBuilder_BuildDetailedPath(value)?2:-1;}
 }
 }   // namespace f3m_005f1020
 
 // @f3 0x005ea320
-// Proposed name (inferred, medium confidence): ObstacleTaskNavMeshOperation::operator=
+// name: inferred, medium confidence: ObstacleTaskNavMeshOperation::operator=
 namespace f3m_005ea320 {
-namespace N5EA3{struct Ref;struct VT{void* unk00;void (__thiscall *Destroy)(Ref*);};struct Ref{VT* vtable;long count;};struct Target{int unk00,unk04,unk08,unk0C,unk10,unk14,unk18;Ref ref;};extern long (__stdcall *DAT_00d9b064)(long*);extern long (__stdcall *DAT_00d9b068)(long*);struct Tail{Target* value;__forceinline void Assign(const Tail& other,long (__stdcall *decrement)(long*)){if(value!=other.value){Target* old=value;if(old){Ref* ref=&old->ref;if(!decrement(&ref->count))ref->vtable->Destroy(ref);}value=other.value;if(value)DAT_00d9b068(&value->ref.count);}}};struct Value{Ref* first;int second,third;Tail last;Value& FUN_005ea320(const Value&);};Value& Value::FUN_005ea320(const Value& other){long (__stdcall *decrement)(long*)=DAT_00d9b064;if(first!=other.first){Ref* old=first;if(old && !decrement(&old->count))old->vtable->Destroy(old);first=other.first;if(first)DAT_00d9b068(&first->count);}second=other.second;third=other.third;last.Assign(other.last,decrement);return *this;}}
+namespace N5EA3{struct Ref;struct VT{void* unk00;void (__thiscall *Destroy)(Ref*);};struct Ref{VT* vtable;long count;};struct Target{int unk00,unk04,unk08,unk0C,unk10,unk14,unk18;Ref ref;};extern long (__stdcall *DAT_00d9b064)(long*);extern long (__stdcall *DAT_00d9b068)(long*);struct Tail{Target* value;__forceinline void Assign(const Tail& other,long (__stdcall *decrement)(long*)){if(value!=other.value){Target* old=value;if(old){Ref* ref=&old->ref;if(!decrement(&ref->count))ref->vtable->Destroy(ref);}value=other.value;if(value)DAT_00d9b068(&value->ref.count);}}};struct Value{Ref* first;int second,third;Tail last;Value& ObstacleTaskNavMeshOperation_OperatorAssign(const Value&);};Value& Value::ObstacleTaskNavMeshOperation_OperatorAssign(const Value& other){long (__stdcall *decrement)(long*)=DAT_00d9b064;if(first!=other.first){Ref* old=first;if(old && !decrement(&old->count))old->vtable->Destroy(old);first=other.first;if(first)DAT_00d9b068(&first->count);}second=other.second;third=other.third;last.Assign(other.last,decrement);return *this;}}
 }   // namespace f3m_005ea320
 
 // @f3 0x005e6ef0
@@ -4030,7 +4040,7 @@ struct Owner
     int unk60; int unk64; int unk68; int unk6C;
     int unk70; int unk74; int unk78;
     NameMap map7C;
-    void FUN_005e6430(void* obj);
+    void NavMeshObstacleManager_RemoveObstacleForReference(void* obj);
     void FUN_005e69b0(const char* name);
 };
 
@@ -4043,7 +4053,7 @@ void Owner::FUN_005e69b0(const char* name)
     {
         void* found = TESForm_GetFormByNumericID(obj->unk08->unk08);
         if (found)
-            FUN_005e6430(found);
+            NavMeshObstacleManager_RemoveObstacleForReference(found);
     }
 }
 }   // namespace f3m_005e69b0
@@ -4076,10 +4086,10 @@ void Obj_005f3950::FUN_005f3950()
 
 // @f3 0x005eb040
 namespace f3m_005eb040 {
-struct Array5eb0 {void**table;void*data;unsigned size;unsigned capacity;void FUN_005eaae0(void*,void*,unsigned);void FUN_005eb040(unsigned,unsigned);};
+struct Array5eb0 {void**table;void*data;unsigned size;unsigned capacity;void BSSimpleArray__MoveItems(void*,void*,unsigned);void FUN_005eb040(unsigned,unsigned);};
 // pdb: BSSimpleArray<VirtualPathingNode,1024>::_ReallocateBuffer | PathBuilder.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: aiNewSize, aiCopyCount
-void Array5eb0::FUN_005eb040(unsigned nextCapacity,unsigned copyCount){if(data){if(copyCount==capacity)data=((void*(__thiscall*)(Array5eb0*,void*,unsigned))table[3])(this,data,nextCapacity);else{void*next=((void*(__thiscall*)(Array5eb0*,unsigned))table[1])(this,nextCapacity);FUN_005eaae0(next,data,copyCount);((void(__thiscall*)(Array5eb0*,void*))table[2])(this,data);data=next;}}else{void*next=((void*(__thiscall*)(Array5eb0*,unsigned))table[1])(this,nextCapacity);capacity=nextCapacity;data=next;}}
+void Array5eb0::FUN_005eb040(unsigned nextCapacity,unsigned copyCount){if(data){if(copyCount==capacity)data=((void*(__thiscall*)(Array5eb0*,void*,unsigned))table[3])(this,data,nextCapacity);else{void*next=((void*(__thiscall*)(Array5eb0*,unsigned))table[1])(this,nextCapacity);BSSimpleArray__MoveItems(next,data,copyCount);((void(__thiscall*)(Array5eb0*,void*))table[2])(this,data);data=next;}}else{void*next=((void*(__thiscall*)(Array5eb0*,unsigned))table[1])(this,nextCapacity);capacity=nextCapacity;data=next;}}
 }   // namespace f3m_005eb040
 
 // @f3 0x005e5350
@@ -4224,21 +4234,21 @@ FUN_005ec490::~FUN_005ec490()
 // @f3 0x005eb460
 namespace f3m_005eb460 {
 struct Heap5eb460 {
-    void* FUN_0086bae0(void* p, unsigned int bytes);
+    void* MemoryManager_Reallocate(void* p, unsigned int bytes);
 };
 namespace n5eb460 { extern Heap5eb460 DAT_01090a78; }
 
 struct Elem5eb460 { char data[24]; };
 
 struct Arr5eb460 {
-    void* FUN_005eb460(void* p, unsigned int count);
+    void* BSSimpleArray__Reallocate(void* p, unsigned int count);
 };
 
 // pdb: BSSimpleArray<NavMeshEdgeLocation,1024>::_Reallocate | PathBuilder.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* Arr5eb460::FUN_005eb460(void* p, unsigned int count)
+void* Arr5eb460::BSSimpleArray__Reallocate(void* p, unsigned int count)
 {
-    return n5eb460::DAT_01090a78.FUN_0086bae0(p, count * sizeof(Elem5eb460));
+    return n5eb460::DAT_01090a78.MemoryManager_Reallocate(p, count * sizeof(Elem5eb460));
 }
 }   // namespace f3m_005eb460
 
@@ -4262,11 +4272,11 @@ unsigned int unk30;
 FUN_005ee830(void*,void*);
 void FUN_005f6660();
 ~FUN_005ee830() { FUN_005f6660(); }
-int FUN_005f1020(void*);
+int PathBuilder_UpdatePathMoveToHigh(void*);
 };
 // pdb: Pathing::UpdateSolutionMoveToHigh | Pathfind.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apRequest, apSolution, aiCurrentVirtualNodeIndex
-int __cdecl FUN_005f6940(void* start,void* goal,void* arg) { FUN_005ee830 scope(start,goal); return scope.FUN_005f1020(arg); }
+int __cdecl Pathing_UpdateSolutionMoveToHigh(void* start,void* goal,void* arg) { FUN_005ee830 scope(start,goal); return scope.PathBuilder_UpdatePathMoveToHigh(arg); }
 }
 }   // namespace f3m_005f6940
 
@@ -4295,7 +4305,7 @@ FUN_005fd510::FUN_005fd510(unsigned int first, unsigned int second)
 namespace task0340 {
 extern void (__stdcall *DAT_00e01ecc)(void*);
 struct MemoryManager {
-    void FUN_0086ba60(void*);
+    void MemoryManager_Deallocate(void*);
 };
 extern MemoryManager DAT_01090a78;
 struct Array {
@@ -4312,10 +4322,10 @@ struct Array {
     int capacity;
 };
 // pdb: BSSimpleArray<NavMeshEdgeLocation,1024>::`scalar deleting destructor' | PathBuilder.obj | fnv360_0822_retail, vtable, medium
-Array* __fastcall FUN_005ebc40(Array* object, int, unsigned int flags) {
+Array* __fastcall BSSimpleArray_ScalarDeletingDestructor_8(Array* object, int, unsigned int flags) {
     object->Array::~Array();
     if (flags & 1)
-        DAT_01090a78.FUN_0086ba60(object);
+        DAT_01090a78.MemoryManager_Deallocate(object);
     return object;
 }
 }
@@ -4324,7 +4334,7 @@ Array* __fastcall FUN_005ebc40(Array* object, int, unsigned int flags) {
 namespace f3_005e01b0 {
 extern void (__stdcall *DAT_00e01aa4)(void*);
 struct Heap {
-    void FUN_0086ba60(void*);
+    void MemoryManager_Deallocate(void*);
 };
 extern Heap DAT_01090a78;
 struct ArrayStorage {
@@ -4341,23 +4351,23 @@ struct ArrayStorage {
     unsigned int capacity;
 };
 // pdb: BSSimpleArray<BoundsTriangleInfo,1024>::`scalar deleting destructor' | NavMeshObstacleCutter.obj | fnv360_0822_retail, vtable, medium
-ArrayStorage* __fastcall FUN_005e01b0(ArrayStorage* object, int, unsigned int flags) {
+ArrayStorage* __fastcall BSSimpleArray_ScalarDeletingDestructor(ArrayStorage* object, int, unsigned int flags) {
     object->ArrayStorage::~ArrayStorage();
     if (flags & 1)
-        DAT_01090a78.FUN_0086ba60(object);
+        DAT_01090a78.MemoryManager_Deallocate(object);
     return object;
 }
 }
 
 // @f3 0x005f1260
 namespace PathForward0356 {
-struct Path { void FUN_005d9b20(void*,void*); };
-struct Manager { Path* FUN_00433ff0(); };
+struct Path { void NavMeshInfoMap_FindNavMeshInfoForCellKey(void*,void*); };
+struct Manager { Path* TES_GetNavMeshInfoMap(); };
 extern Manager* DAT_0107a0d8;
 // pdb: Pathing::GetPotentialNavMeshInfoForLocation | Pathfind.obj | fnv360_0822_retail, call_seq, high
 // pdb params: apWorldSpace, aiCellKey
-void __cdecl FUN_005f1260(void* first,void* second) {
- DAT_0107a0d8->FUN_00433ff0()->FUN_005d9b20(first,second);
+void __cdecl Pathing_GetPotentialNavMeshInfoForLocation_2(void* first,void* second) {
+ DAT_0107a0d8->TES_GetNavMeshInfoMap()->NavMeshInfoMap_FindNavMeshInfoForCellKey(first,second);
 }
 }
 
@@ -4420,7 +4430,7 @@ struct Input5fe7 {
 };
 
 struct Found5fe7 {
-    bool __thiscall FUN_005fe6a0(Input5fe7* input);
+    bool __thiscall PathingLOSGrid_IsLocationSeen(Input5fe7* input);
 };
 
 struct Map5fe7 {
@@ -4445,7 +4455,7 @@ bool Owner5fe7::FUN_005fe7b0(Input5fe7* input) {
         Found5fe7* result = 0;
 
         if (unk08.FUN_00bea7b0(key, &result)) {
-            return result->FUN_005fe6a0(original);
+            return result->PathingLOSGrid_IsLocationSeen(original);
         }
     }
 
@@ -4454,8 +4464,9 @@ bool Owner5fe7::FUN_005fe7b0(Input5fe7* input) {
 }   // namespace f3m_005fe7b0
 
 // @f3 0x005f41d0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005f41d0 {
-// FUN_005f41d0 - 0x005f41d0, 109 bytes, __cdecl
+// Pathing_FindTeleportDoorsForLocation - 0x005f41d0, 109 bytes, __cdecl
 
 struct CA0E60Array {
     void* m_vt00;            // +0x00
@@ -4470,13 +4481,13 @@ struct Target {
     unsigned char b04;       // +0x04
     char pad05[0x34 - 5];
     Target* m_34;            // +0x34
-    Target* FUN_00d5e2d0();
-    int FUN_004e1bc0(int a, float f, CA0E60Array* arr);
+    Target* ActorMover_GetPreferredMoveMode();
+    int TESObjectCELL_FindTeleportDoorsForLocation(int a, float f, CA0E60Array* arr);
 };
 
 // pdb: Pathing::FindTeleportDoorsForLocation | Pathfind.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apSpace, arLocation, afRadius, apRetDoors
-int FUN_005f41d0(Target* a1, int a2, float f, CA0E60Array* a4)
+int Pathing_FindTeleportDoorsForLocation(Target* a1, int a2, float f, CA0E60Array* a4)
 {
     if (!a1 || !a4)
         return 0;
@@ -4489,17 +4500,17 @@ int FUN_005f41d0(Target* a1, int a2, float f, CA0E60Array* a4)
         a4->m_0C = 0x20;
     }
 
-    Target* p = a1->b04 == 0x41 ? a1->FUN_00d5e2d0() : a1;
+    Target* p = a1->b04 == 0x41 ? a1->ActorMover_GetPreferredMoveMode() : a1;
     if (!p)
         return 0;
 
-    return p->FUN_004e1bc0(a2, f, a4);
+    return p->TESObjectCELL_FindTeleportDoorsForLocation(a2, f, a4);
 }
 }   // namespace f3m_005f41d0
 
 // @f3 0x005ecf40
 namespace n5ecf40 {
-struct Heap { void* FUN_0086bcb0(); };
+struct Heap { void* MemoryManager_GetThreadScrapHeap(); };
 extern Heap DAT_01090a78;
 struct ArrayBase {
     ArrayBase() : data(0), size(0), capacity(0) {}
@@ -4522,7 +4533,7 @@ struct FUN_005ecf40 : n5ecf40::ArrayBase {
 FUN_005ecf40::FUN_005ecf40(unsigned int cap, unsigned int count, void* p)
 {
     if (!p)
-        p = n5ecf40::DAT_01090a78.FUN_0086bcb0();
+        p = n5ecf40::DAT_01090a78.MemoryManager_GetThreadScrapHeap();
     pool = p;
     data = 0;
     size = 0;
@@ -4558,12 +4569,12 @@ class Cls005ead50 {
 public:
     char unk00[4];
     unsigned char unk04;
-    bool FUN_005ead50(int a1, int a2, int a3, PV005ead50* pv, unsigned short index, int a6);
+    bool CheckLineOfSightFilterWater_CanCrossEdge(int a1, int a2, int a3, PV005ead50* pv, unsigned short index, int a6);
 };
 
 // pdb: CheckLineOfSightFilterWater::CanCrossEdge | PathBuilder.obj | fnv360_0822_retail, vtable, medium
 // pdb params: hEdge, hMatchingEdge
-bool Cls005ead50::FUN_005ead50(int a1, int a2, int a3, PV005ead50* pv, unsigned short index, int a6)
+bool Cls005ead50::CheckLineOfSightFilterWater_CanCrossEdge(int a1, int a2, int a3, PV005ead50* pv, unsigned short index, int a6)
 {
     volatile unsigned int* p = (unsigned int*)((char*)pv->entries + (index << 4));
     unsigned int v = p[3];
@@ -4582,10 +4593,10 @@ bool Cls005ead50::FUN_005ead50(int a1, int a2, int a3, PV005ead50* pv, unsigned 
 }   // namespace f3m_005ead50
 
 // @f3 0x005f24b0
-// Proposed name (inferred, medium confidence): BSSimpleArray<PathingCoverLocation,1024>::_DestructItems
+// name: inferred, medium confidence: BSSimpleArray<PathingCoverLocation,1024>::_DestructItems
 extern int DAT_00dc4dc0;
 namespace f3m_005f24b0 {
-void __stdcall FUN_005f24b0(void* apFirst, unsigned int aiCount) {
+void __stdcall BSSimpleArray__DestructItems(void* apFirst, unsigned int aiCount) {
     while (aiCount > 0) {
         *(void**)apFirst = &DAT_00dc4dc0;
         apFirst = (unsigned char*)apFirst + 0x54;
@@ -4596,14 +4607,14 @@ void __stdcall FUN_005f24b0(void* apFirst, unsigned int aiCount) {
 
 // @f3 0x005ff580
 namespace q44a {
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct Item { void FUN_005ff110(); };
 struct Map {
     void* vtbl;
     unsigned int m_size;
     Item** m_buckets;
-    void FUN_0089a5d0(void** pos, unsigned int* key, Item** val);
+    void NiTMapBase_GetNext_2(void** pos, unsigned int* key, Item** val);
     void FUN_006bd950();
     void* GetFirstPos() {
         for (unsigned int i = 0; i < m_size; i++) {
@@ -4614,8 +4625,8 @@ struct Map {
 };
 struct Lock {
     int unk00;
-    void FUN_0086cc50();
-    void FUN_0086cde0();
+    void BSReadWriteLock_LockForWrite();
+    void BSReadWriteLock_UnlockWrite();
 };
 struct Owner303 {
     int unk00;
@@ -4640,22 +4651,22 @@ struct Owner303 {
 };
 // pdb: PathingLOSGridMap::Clear | PathingLOSGridMap.obj | fnv360_0822_retail, callee_sim, low
 void Owner303::FUN_005ff580() {
-    m_lock.FUN_0086cc50();
+    m_lock.BSReadWriteLock_LockForWrite();
     {
         void* pos = m_map.GetFirstPos();
         while (pos) {
             unsigned int key;
             Item* val = 0;
-            m_map.FUN_0089a5d0(&pos, &key, &val);
+            m_map.NiTMapBase_GetNext_2(&pos, &key, &val);
             Item* v = *(Item* volatile*)&val;
             if (v) {
                 v->FUN_005ff110();
-                DAT_01090a78.FUN_0086ba60(v);
+                DAT_01090a78.MemoryManager_Deallocate(v);
             }
         }
     }
     m_map.FUN_006bd950();
-    m_lock.FUN_0086cde0();
+    m_lock.BSReadWriteLock_UnlockWrite();
 }
 }
 
@@ -4723,6 +4734,7 @@ FUN_005e6370::~FUN_005e6370() {}
 }   // namespace f3m_005e6370
 
 // @f3 0x005f6700
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace f3m_005f6700 {
 namespace f3m_005f6700 {
@@ -4732,9 +4744,9 @@ struct QPt3 {
     QPt3(float a, float b, float c) : x(a), y(b), z(c) {}
     QPt3 operator+(const QPt3& o) const { return QPt3(x + o.x, y + o.y, z + o.z); }
 };
-struct QRng { unsigned int FUN_0086c4b0(unsigned int range); };
+struct QRng { unsigned int BSRandom_UnsignedInt(unsigned int range); };
 QRng* FUN_0044a2d0();
-struct QGround { bool FUN_004d7380(QPt3* pos, float* z); };
+struct QGround { bool TESObjectCELL_GetLandHeight(QPt3* pos, float* z); };
 struct QFinder { int unk00; void* PathingLocation_GetCell(); };
 struct QSpawn {
     int unk00, unk04, unk08;
@@ -4744,18 +4756,18 @@ struct QSpawn {
 struct QSpawnData {
     int unk00;
 };
-bool FUN_005f4d90(QSpawn* obj, QPt3* out);
+bool Pathing_FindClosePointViaNavMesh(QSpawn* obj, QPt3* out);
 // pdb: Pathing::FindClosePoint | Pathfind.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apRequest, apRetPt
-void FUN_005f6700(QSpawn* obj, QPt3* out)
+void Pathing_FindClosePoint(QSpawn* obj, QPt3* out)
 {
-    if (FUN_005f4d90(obj, out))
+    if (Pathing_FindClosePointViaNavMesh(obj, out))
         return;
     QRng* rng = FUN_0044a2d0();
-    float angle = (float)rng->FUN_0086c4b0(0xffffffff) * 1.462918119976564e-09;
+    float angle = (float)rng->BSRandom_UnsignedInt(0xffffffff) * 1.462918119976564e-09;
     float maxR = *(float*)((char*)obj + 0xb4);
     float minR = *(float*)((char*)obj + 0xb0);
-    float r = minR + (maxR - minR) * (float)(rng = FUN_0044a2d0())->FUN_0086c4b0(0xffffffff) * 2.3283064365386963e-10;
+    float r = minR + (maxR - minR) * (float)(rng = FUN_0044a2d0())->BSRandom_UnsignedInt(0xffffffff) * 2.3283064365386963e-10;
     QPt3 off;
     off.x = (float)cos(angle) * r;
     off.y = (float)sin(angle) * r;
@@ -4764,7 +4776,7 @@ void FUN_005f6700(QSpawn* obj, QPt3* out)
     *out = p + off;
     QGround* g = (QGround*)obj->finder.PathingLocation_GetCell();
     float z;
-    if (g && g->FUN_004d7380(out, &z))
+    if (g && g->TESObjectCELL_GetLandHeight(out, &z))
         out->z = z;
 }
 }
@@ -4792,7 +4804,7 @@ struct PathPoint
     PathPoint() { FUN_005fc3f0(); }
     ~PathPoint() { m_vtable = DAT_00dc4dc0; }
     void FUN_005fc3f0();
-    bool FUN_005fda30(int flag);
+    bool PathingLocation_ResolveNavMeshInfo(int flag);
     bool FUN_005fc750();
 };
 
@@ -4816,10 +4828,10 @@ struct PathTable
 
 struct PathOutput
 {
-    int FUN_005ecde0(PathPoint* point);
+    int BSSimpleArray_Add_2(PathPoint* point);
 };
 
-int __cdecl FUN_005f90b0(PathPoint* point, int mode, void* context);
+int __cdecl Pathing_FindClosestEdges(PathPoint* point, int mode, void* context);
 
 struct PathBuilder
 {
@@ -4828,7 +4840,7 @@ struct PathBuilder
     int unk08; int unk0C;
     bool busy;
 
-    bool FUN_005edc00(PathEntry* previous, PathEntry* entry, PathPoint* out);
+    bool PathBuilder_FindEntryPoint(PathEntry* previous, PathEntry* entry, PathPoint* out);
     int FUN_005eebe0(PathPoint* point, PathOutput* output, bool flag, void* context);
     int FUN_005efc20(int index, PathOutput* output, void* context);
 };
@@ -4843,24 +4855,24 @@ int PathBuilder::FUN_005efc20(int index, PathOutput* output, void* context)
         if (index > table->count) {
             if (previous->flags & 2) {
                 PathPoint merged;
-                if (FUN_005edc00(previous, entry, &merged)) {
-                    output->FUN_005ecde0(&merged);
+                if (PathBuilder_FindEntryPoint(previous, entry, &merged)) {
+                    output->BSSimpleArray_Add_2(&merged);
                     return 1;
                 }
             }
         } else if (!(entry->flags & 2)) {
             PathPoint merged;
-            if (FUN_005edc00(previous, entry, &merged)) {
-                output->FUN_005ecde0(&merged);
+            if (PathBuilder_FindEntryPoint(previous, entry, &merged)) {
+                output->BSSimpleArray_Add_2(&merged);
                 return 1;
             }
         }
     }
     if (entry->flags & 2) {
         PathPoint* point = &entry->point;
-        if (point->FUN_005fda30(0)) {
+        if (point->PathingLocation_ResolveNavMeshInfo(0)) {
             if (!point->FUN_005fc750()) {
-                switch (FUN_005f90b0(point, 10, context)) {
+                switch (Pathing_FindClosestEdges(point, 10, context)) {
                 case 1:
                     break;
                 case 2:
@@ -4869,7 +4881,7 @@ int PathBuilder::FUN_005efc20(int index, PathOutput* output, void* context)
                     return 2;
                 }
             }
-            output->FUN_005ecde0(point);
+            output->BSSimpleArray_Add_2(point);
             return 1;
         }
     }
@@ -4883,20 +4895,20 @@ namespace f3m_005fe020 {
 struct QVec { float x, y, z; };
 struct QOwner { int unk00[21]; int unk54; };
 struct QShape;
-extern unsigned char __cdecl FUN_005f2730(QShape* shape, QVec* pos, int a, int b);
+extern unsigned char __cdecl Pathing_CheckLineOfSight_3(QShape* shape, QVec* pos, int a, int b);
 struct QShape {
     int unk00;
     QVec pos;
     QOwner* owner;
     int unk14, unk18, unk1c, unk20;
     unsigned short unk24;
-    bool FUN_005fda30(int);
+    bool PathingLocation_ResolveNavMeshInfo(int);
     bool PathingLocation_IsValidLocation(float r);
 };
 // pdb: PathingLocation::IsValidLocation | PathingLocation.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap_sim), high
 bool QShape::PathingLocation_IsValidLocation(float r)
 {
-    FUN_005fda30(0);
+    PathingLocation_ResolveNavMeshInfo(0);
     if (!owner || !owner->unk54)
         return false;
     if (unk24 == 0xFFFF)
@@ -4905,26 +4917,27 @@ bool QShape::PathingLocation_IsValidLocation(float r)
         return true;
     QVec p = pos;
     QVec v1 = p; v1.x -= r;
-    if (!FUN_005f2730(this, &v1, 0, 0)) return false;
+    if (!Pathing_CheckLineOfSight_3(this, &v1, 0, 0)) return false;
     QVec v2 = p; v2.x = p.x + r;
-    if (!FUN_005f2730(this, &v2, 0, 0)) return false;
+    if (!Pathing_CheckLineOfSight_3(this, &v2, 0, 0)) return false;
     QVec v3 = p; v3.y = p.y - r;
-    if (!FUN_005f2730(this, &v3, 0, 0)) return false;
+    if (!Pathing_CheckLineOfSight_3(this, &v3, 0, 0)) return false;
     QVec v4 = p; v4.y = p.y + r;
-    return FUN_005f2730(this, &v4, 0, 0) ? true : false;
+    return Pathing_CheckLineOfSight_3(this, &v4, 0, 0) ? true : false;
 }
 }
 }   // namespace f3m_005fe020
 
 // @f3 0x005ff330
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005ff330 {
 
-struct QHeap { void* FUN_0086b930(unsigned n); void FUN_0086ba60(void* p); };
+struct QHeap { void* MemoryManager_Allocate(unsigned n); void MemoryManager_Deallocate(void* p); };
 extern QHeap DAT_01090a78;
 
 struct QStream {
     unsigned BGSLoadGameBuffer_LoadVariableSizedValue();
-    void FUN_006e06d0(unsigned* out);
+    void BGSLoadGameBuffer_LoadFormID_2(unsigned* out);
     void FUN_006e0750(void* dst, unsigned size);
 };
 
@@ -4934,12 +4947,12 @@ struct FUN_005ff110 {
     int unk04; int unk08; int unk0c; int unk10;
     FUN_005ff110() : unk04(0), unk08(0), unk0c(0), unk10(0) { if (unk04) QProbe(); }
     ~FUN_005ff110();
-    void FUN_005feea0(QStream* s);
-    static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    void PathingLOSGrid_LoadGame(QStream* s);
+    static void* operator new(unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
-struct QMap { int unk00; int unk04; int unk08; int unk0c; void FUN_00880f70(unsigned key, FUN_005ff110* r); };
+struct QMap { int unk00; int unk04; int unk08; int unk0c; void NiTMapBase_SetAt_4(unsigned key, FUN_005ff110* r); };
 
 struct QMember { virtual void v00(); virtual void Load(QStream* s); };
 
@@ -4950,21 +4963,21 @@ struct QOwner {
     QMember member;
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40;
     unsigned unk44; unsigned unk48;
-    void FUN_005ff330(QStream* stream);
+    void PathingLOSGridMap_LoadGame(QStream* stream);
 };
 
 // pdb: PathingLOSGridMap::LoadGame | PathingLOSGridMap.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apLoadGameBuffer
-void QOwner::FUN_005ff330(QStream* stream)
+void QOwner::PathingLOSGridMap_LoadGame(QStream* stream)
 {
     unsigned count = stream->BGSLoadGameBuffer_LoadVariableSizedValue();
     for (unsigned i = 0; i < count; i++) {
         FUN_005ff110* entry = new FUN_005ff110;
         unsigned key;
-        stream->FUN_006e06d0(&key);
-        entry->FUN_005feea0(stream);
+        stream->BGSLoadGameBuffer_LoadFormID_2(&key);
+        entry->PathingLOSGrid_LoadGame(stream);
         if (key)
-            map.FUN_00880f70(key, entry);
+            map.NiTMapBase_SetAt_4(key, entry);
         else
             delete entry;
     }
@@ -4983,7 +4996,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volati
 void* __cdecl FUN_0089eb90(unsigned int size);
 class FUN_005e62f0;
 typedef FUN_005e62f0 QRec;
-void __cdecl FUN_005e3250(QRec* rec);
+void __cdecl NavMeshObstacleManager_UpdateObstacleData(QRec* rec);
 struct QMember0C { void FUN_008e9650(void* item); };
 class FUN_005e62f0 {
 public:
@@ -5091,12 +5104,12 @@ struct QNode : QAV {
     unsigned short unka4;
     unsigned short count;
 };
-QExtra* __cdecl FUN_00424fe0(QAV* obj);
+QExtra* __cdecl bhkCollisionObject_GetbhkCollisionObject(QAV* obj);
 
 // pdb: NavMeshObstacleManager::AddObstaclesFor3DRecursive | NavMeshObstacleManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: ap3D, apRetObstacleArray
-bool __cdecl FUN_005e7310(QAV* obj, QOwner** owner) {
-    QExtra* extra = FUN_00424fe0(obj);
+bool __cdecl NavMeshObstacleManager_AddObstaclesFor3DRecursive(QAV* obj, QOwner** owner) {
+    QExtra* extra = bhkCollisionObject_GetbhkCollisionObject(obj);
     if (extra) {
         QItem* item = extra->item;
         if (item) {
@@ -5109,7 +5122,7 @@ bool __cdecl FUN_005e7310(QAV* obj, QOwner** owner) {
                 QOwner* o = *owner;
                 sp->owner = o;
                 sp->m0c.FUN_008e9650(item);
-                FUN_005e3250(sp);
+                NavMeshObstacleManager_UpdateObstacleData(sp);
                 QOwner* o2 = *owner;
                 o2->list0c.FUN_006b5880(sp);
             }
@@ -5119,7 +5132,7 @@ bool __cdecl FUN_005e7310(QAV* obj, QOwner** owner) {
     if (node) {
         for (unsigned int i = 0; i < node->count; i++) {
             QAV* child = node->children[i];
-            if (child) FUN_005e7310(child, owner);
+            if (child) NavMeshObstacleManager_AddObstaclesFor3DRecursive(child, owner);
         }
     }
     return true;
@@ -5127,27 +5140,28 @@ bool __cdecl FUN_005e7310(QAV* obj, QOwner** owner) {
 }   // namespace f3m_005e7310
 
 // @f3 0x005f25b0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005f25b0 {
 namespace attempt5f25b0 {
 struct Vec { int x, y, z; };
 struct Counter { void** table; long refs; void Release() { if (!InterlockedDecrement(&refs)) ((void (__thiscall *)(Counter*))table[1])(this); } };
 struct Resource { int unk00, unk04, unk08, unk0c, unk10, unk14, unk18; Counter counter; void IncRefCount() { InterlockedIncrement(&counter.refs); } void DecRefCount() { counter.Release(); } };
-struct Subject { int unk00; Vec vec; unsigned char FUN_005fda30(int); bool FUN_005fc8f0(NiPointer<Resource>*, int*); };
+struct Subject { int unk00; Vec vec; unsigned char PathingLocation_ResolveNavMeshInfo(int); bool PathingLocation_GetNavMeshAndTriangle(NiPointer<Resource>*, int*); };
 struct Copy { void FUN_005fc480(Subject*); };
-bool __cdecl FUN_005f1970(Subject*, Vec*, Resource*, int, Copy*, int);
+bool __cdecl Pathing_CheckLineOfSight(Subject*, Vec*, Resource*, int, Copy*, int);
 // pdb: Pathing::CheckLineOfSight | Pathfind.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: BSPathingLocation::BSPathingLocation)
 // pdb params: aStartLocation, aGoalLocation, apReturnIntersectionLocation, apFilter
-unsigned char __cdecl FUN_005f25b0(Subject* first, Subject* second, Copy* dest, int arg) {
+unsigned char __cdecl Pathing_CheckLineOfSight_2(Subject* first, Subject* second, Copy* dest, int arg) {
     if (dest) dest->FUN_005fc480(first);
-    if (!second->FUN_005fda30(0)) return !first->FUN_005fda30(0);
+    if (!second->PathingLocation_ResolveNavMeshInfo(0)) return !first->PathingLocation_ResolveNavMeshInfo(0);
     NiPointer<Resource> resource;
     int index;
-    if (!second->FUN_005fc8f0(&resource, &index)) {
+    if (!second->PathingLocation_GetNavMeshAndTriangle(&resource, &index)) {
         Vec v = second->vec;
-        return FUN_005f1970(first, &v, 0, 65535, dest, arg);
+        return Pathing_CheckLineOfSight(first, &v, 0, 65535, dest, arg);
     } else {
         Vec v = second->vec;
-        return FUN_005f1970(first, &v, resource, index, dest, arg);
+        return Pathing_CheckLineOfSight(first, &v, resource, index, dest, arg);
     }
 }
 }
@@ -5234,16 +5248,16 @@ void FNVStandin::FUN_005f1490(int newValue)
 }   // namespace f3m_005f1490
 
 // @f3 0x005f1300
-// Proposed name (inferred, medium confidence): NiPointer<PathingAvoidNodeArray>::operator=
+// name: inferred, medium confidence: NiPointer<PathingAvoidNodeArray>::operator=
 #include <windows.h>
 namespace f3m_005f1300 {
 
 struct Cls {
     void* m_p;
-    Cls* FUN_005f1300(void* p);
+    Cls* NiPointer_OperatorAssign_2(void* p);
 };
 
-Cls* Cls::FUN_005f1300(void* p) {
+Cls* Cls::NiPointer_OperatorAssign_2(void* p) {
     void* old = m_p;
     if (old != p) {
         if (old != 0) {
@@ -5277,11 +5291,11 @@ struct Obj005e02c0 {
     void* unk04;
     unsigned int unk08;
     unsigned int unk0C;
-    Obj005e02c0* FUN_005e02c0(unsigned int flag);
+    Obj005e02c0* BSSimpleArray_ScalarDeletingDestructor_4(unsigned int flag);
 };
 
 // pdb: BSSimpleArray<NavMeshObstacleEdge *,1024>::`scalar deleting destructor' | NavMeshObstacleCutter.obj | fnv360_0822_retail, vtable, medium
-Obj005e02c0* Obj005e02c0::FUN_005e02c0(unsigned int flag)
+Obj005e02c0* Obj005e02c0::BSSimpleArray_ScalarDeletingDestructor_4(unsigned int flag)
 {
     vtable = &DAT_00e01ad8;
     if (unk04)
@@ -5338,7 +5352,7 @@ struct MemoryManager {
     void _DeallocateAlias(void* block);
 };
 extern MemoryManager _g_memoryManager;
-extern "C" __declspec(dllimport) void __stdcall FUN_005bb6e0(void* p);
+extern "C" __declspec(dllimport) void __stdcall BSSimpleArray__Deallocate(void* p);
 struct FUN_005ebcd0 {
     virtual ~FUN_005ebcd0();
     virtual void* Allocate(unsigned int count);
@@ -5352,7 +5366,7 @@ struct FUN_005ebcd0 {
 };
 FUN_005ebcd0::~FUN_005ebcd0() {
     if (pBuffer) {
-        FUN_005bb6e0(pBuffer);
+        BSSimpleArray__Deallocate(pBuffer);
         pBuffer = 0;
         SimpleArrayStorage = 0;
         iSize = 0;
@@ -5362,7 +5376,7 @@ FUN_005ebcd0::~FUN_005ebcd0() {
 
 // @f3 0x005e6230
 namespace f3m_005e6230 {
-// FUN_005e6230 — __thiscall scalar-deleting dtor of the obstacle-task array.
+// BSSimpleArray_ScalarDeletingDestructor_5 — __thiscall scalar-deleting dtor of the obstacle-task array.
 // Installs the dispatch table (DAT_00e01cd0), and when the array data is
 // non-null frees it through the DAT_00e01cd8 entry and clears the three
 // fields; deletes this through g_memoryManager when (a2 & 1).
@@ -5382,11 +5396,11 @@ public:
     void* unk04;
     unsigned int unk08;
     unsigned int unk0C;
-    void* FUN_005e6230(char a2);
+    void* BSSimpleArray_ScalarDeletingDestructor_5(char a2);
 };
 
 // pdb: BSSimpleArray<ObstacleTaskData *,1024>::`scalar deleting destructor' | NavMeshObstacleManager.obj | fnv360_0822_retail, vtable, medium
-void* FUN_005e6230_owner::FUN_005e6230(char a2)
+void* FUN_005e6230_owner::BSSimpleArray_ScalarDeletingDestructor_5(char a2)
 {
     unk00 = &DAT_00e01cd0;
     if (unk04 != 0) {
@@ -5588,13 +5602,13 @@ Singleton9AD0* FUN_005e9ad0() { Scope9AD0 scope; static Singleton9AD0 instance; 
 extern int DAT_00e022a4;
 namespace f3m_005ff430 {
 struct Storage5ff {int unk00,unk04,unk08; Storage5ff():unk00(0),unk04(0),unk08(0){} ~Storage5ff();};
-struct Owner5ff {int* unk00; Storage5ff unk04; int unk10; void FUN_005ff1d0(int); Owner5ff(int);};
-Owner5ff::Owner5ff(int arg):unk00(&DAT_00e022a4),unk10(0){FUN_005ff1d0(arg);}
+struct Owner5ff {int* unk00; Storage5ff unk04; int unk10; void PathingLOSGrid_Setup(int); Owner5ff(int);};
+Owner5ff::Owner5ff(int arg):unk00(&DAT_00e022a4),unk10(0){PathingLOSGrid_Setup(arg);}
 }   // namespace f3m_005ff430
 
 // @f3 0x005e0030
 namespace f3m_005e0030 {
-struct Heap5E00 { void* FUN_0086bcb0(); };
+struct Heap5E00 { void* MemoryManager_GetThreadScrapHeap(); };
 extern Heap5E00 DAT_01090a78;
 extern void* DAT_00e01b08[];
 struct SimpleBase5E00 { void** table; void* buffer; unsigned size; unsigned capacity; SimpleBase5E00(){ buffer=0; size=0; capacity=0; } ~SimpleBase5E00(); };
@@ -5606,7 +5620,7 @@ struct FUN_005e0030 : SimpleBase5E00 {
 // pdb params: aiReserveSize, aiInitialSize, apHeap
 FUN_005e0030::FUN_005e0030(unsigned capacityRequested,unsigned sizeRequested,void* owner) {
  table=DAT_00e01b08;
- if(!owner) owner=DAT_01090a78.FUN_0086bcb0();
+ if(!owner) owner=DAT_01090a78.MemoryManager_GetThreadScrapHeap();
  unsigned requestedCapacity=capacityRequested; unsigned requestedSize=sizeRequested; allocator=owner;
  buffer=0; size=0; capacity=0;
  if(requestedSize>requestedCapacity) requestedCapacity=requestedSize;
@@ -5637,12 +5651,12 @@ public:
     unsigned int size;
     int unk0c;
     Allocator5eb800* allocator;
-    void* FUN_005eb800(void* block, unsigned int key);
+    void* BSScrapArray__Reallocate_2(void* block, unsigned int key);
 };
 
 // pdb: BSScrapArray<bool,1024>::_Reallocate | PathBuilder.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* FUN_005eb800_owner::FUN_005eb800(void* block, unsigned int key) {
+void* FUN_005eb800_owner::BSScrapArray__Reallocate_2(void* block, unsigned int key) {
     void* moved = allocator->ScrapHeap_Allocate(key, DAT_00e27ed4);
     memcpy(moved, block, size);
     allocator->ScrapHeap_Deallocate(block);
@@ -5739,7 +5753,7 @@ namespace match5eb5e0 {
 struct Base;
 struct Table {void* unk00;void* (__thiscall* allocate)(Base*,unsigned);void (__thiscall* release)(Base*,void*);};
 extern Table DAT_00dd8fd0,DAT_00e01eec;
-struct Heap {void* FUN_0086bcb0();};extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_GetThreadScrapHeap();};extern Heap DAT_01090a78;
 struct Base {Table* vtable;void* data;unsigned count,capacity;
  Base():data(0),count(0),capacity(0){}
  ~Base(){vtable=&DAT_00dd8fd0;if(data){vtable->release(this,data);data=0;capacity=0;count=0;}}
@@ -5749,7 +5763,7 @@ struct Array:Base {void* allocator;Array(unsigned,unsigned,void*);};
 // pdb params: aiReserveSize, aiInitialSize, apHeap
 Array::Array(unsigned initialCapacity,unsigned initialCount,void* memory){
  vtable=&DAT_00e01eec;
- allocator=memory?memory:DAT_01090a78.FUN_0086bcb0();
+ allocator=memory?memory:DAT_01090a78.MemoryManager_GetThreadScrapHeap();
  data=0;count=0;capacity=0;
  unsigned allocationCount=initialCapacity;
  if(initialCount>allocationCount)allocationCount=initialCount;
@@ -5762,7 +5776,7 @@ Array::Array(unsigned initialCapacity,unsigned initialCount,void* memory){
 extern int DAT_00dc4dc0,DAT_00f47a58,DAT_00f46078,DAT_00f47a3c;
 namespace f3m_005fc5a0 {
 extern void* __cdecl TESForm_GetFormByNumericID(unsigned int);
-extern void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
+extern void* __cdecl __RTDynamicCast_2(void*,int,const void*,const void*,int);
 struct Vec89{float x,y,z;};
 struct Descriptor89{
  unsigned int unk00,id,unk08,value,unk10,unk14,unk18;
@@ -5778,15 +5792,15 @@ struct Owner89{
 // pdb params: aLocation, apNavMeshInfo, ausTriangleIndex
 Owner89::Owner89(const Vec89& point,Descriptor89* desc,unsigned short number){
  vtable=&DAT_00dc4dc0;position=point;flags=0;descriptor=desc;unk14=0;
- primary=FUN_00c0050a(desc->GetObject(),0,&DAT_00f46078,&DAT_00f47a58,0);
+ primary=__RTDynamicCast_2(desc->GetObject(),0,&DAT_00f46078,&DAT_00f47a58,0);
  if(primary){secondary=0;value=desc->value;}
- else{secondary=FUN_00c0050a(desc->GetObject(),0,&DAT_00f46078,&DAT_00f47a3c,0);value=0xdeaddead;}
+ else{secondary=__RTDynamicCast_2(desc->GetObject(),0,&DAT_00f46078,&DAT_00f47a3c,0);value=0xdeaddead;}
  flags|=1;index=number;
 }
 }   // namespace f3m_005fc5a0
 
 // @f3 0x005eb480
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 namespace f3m_005eb480 {
 extern int DAT_00e01ec4;
 extern void (__stdcall *DAT_00e01ecc)(void*);
@@ -5795,9 +5809,9 @@ struct Buffer150 {
  void* data;
  unsigned int capacity;
  unsigned int length;
- void FUN_005eb480();
+ void BSSimpleArray_Destructor_4();
 };
-void Buffer150::FUN_005eb480(){
+void Buffer150::BSSimpleArray_Destructor_4(){
  vtable=&DAT_00e01ec4;
  if(data){DAT_00e01ecc(data);data=0;length=0;capacity=0;}
 }
@@ -5818,7 +5832,7 @@ Owner5e9c::Owner5e9c(const Ref5e9c<Block5e9c>&a,int value,const Ref5e9c<Object5e
 }   // namespace f3m_005e9c80
 
 // @f3 0x005f3750
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 namespace f3m_005f3750 {
 extern void* DAT_00e020c4[];
 extern void (__stdcall* DAT_00e020cc)(void*);
@@ -5827,9 +5841,9 @@ struct ReleasableArray {
  void* data;
  unsigned size;
  unsigned capacity;
- void FUN_005f3750();
+ void BSSimpleArray_Destructor_8();
 };
-void ReleasableArray::FUN_005f3750() {
+void ReleasableArray::BSSimpleArray_Destructor_8() {
  void* storage=data;
  table=DAT_00e020c4;
  if(storage) {DAT_00e020cc(storage);data=0;capacity=0;size=0;}
@@ -6046,12 +6060,12 @@ struct FUN_005ffa60 {
     State state;
     int unk10;
     FUN_005ffa60(int value);
-    void FUN_005ff490(int value);
+    void PathingLOSGrid_Setup_2(int value);
 };
 // pdb: PathingLOSGrid::Setup | PathingLOSGridMap.obj | fnv360_0721_beta, call_dedup, low
 // pdb params: apNavMeshInfo
 FUN_005ffa60::FUN_005ffa60(int value): unk10(0) {
-    FUN_005ff490(value);
+    PathingLOSGrid_Setup_2(value);
 }
 }
 }   // namespace f3m_005ffa60
@@ -6060,7 +6074,7 @@ FUN_005ffa60::FUN_005ffa60(int value): unk10(0) {
 // Proposed name (inferred, medium confidence): BSScrapArray<PathingNode *,1024>::BSScrapArray<PathingNode *,1024>
 namespace f3m_005f43c0 {
 namespace Scrap43C0 {
-struct Heap { void* FUN_0086bcb0(); }; extern Heap DAT_01090a78;
+struct Heap { void* MemoryManager_GetThreadScrapHeap(); }; extern Heap DAT_01090a78;
 class Simple { public: virtual ~Simple(); virtual void* Allocate(unsigned); virtual void Free(void*);
   void* data; unsigned size,capacity;
   __forceinline Simple():data(0),size(0),capacity(0) {} };
@@ -6072,7 +6086,7 @@ class FUN_005f43c0 : public Simple { public:
 };
 FUN_005f43c0::FUN_005f43c0(unsigned cap,unsigned initial,void* alloc) : Simple()
 {
-  if(!alloc) alloc=DAT_01090a78.FUN_0086bcb0();
+  if(!alloc) alloc=DAT_01090a78.MemoryManager_GetThreadScrapHeap();
   allocator=alloc;
   Init(initial,cap);
 }
@@ -6127,29 +6141,29 @@ public:
 struct Request {
     int unk00;
     Key key;
-    bool FUN_005fc8b0(NiPointer<Finder>* out);
+    bool PathingLocation_GetNavMesh(NiPointer<Finder>* out);
 };
-struct Handler { bool FUN_005fe560(Request* req); };
+struct Handler { bool PathingLOSGridCell_IsLocationSeen(Request* req); };
 
 class Dispatcher {
 public:
     int unk00;
     Handler** handlers;
     unsigned int count;
-    bool FUN_005fe6a0(Request* req);
+    bool PathingLOSGrid_IsLocationSeen(Request* req);
 };
 
 // pdb: PathingLOSGrid::IsLocationSeen | PathingLOSGridMap.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arLocation
-bool Dispatcher::FUN_005fe6a0(Request* req)
+bool Dispatcher::PathingLOSGrid_IsLocationSeen(Request* req)
 {
     NiPointer<Finder> finder;
-    if (req->FUN_005fc8b0(&finder)) {
+    if (req->PathingLocation_GetNavMesh(&finder)) {
         Key key = req->key;
         unsigned int index = finder->FUN_005b8df0(key);
         if (index < count) {
             Handler*& handler = handlers[index];
-            return handler->FUN_005fe560(req);
+            return handler->PathingLOSGridCell_IsLocationSeen(req);
         }
     }
     return false;
@@ -6169,7 +6183,7 @@ struct Smart {
     ~Smart() { if(object) { Ref* base=&object->ref; if(!InterlockedDecrement(&base->refs)) base->table->destroy(base); } }
 };
 struct Registry { unsigned unk00,unk04; unsigned size; Smart FUN_0043c300(unsigned); };
-struct Group { Registry* FUN_007e55b0(); };
+struct Group { Registry* DetailedActorPathHandler_GetMoveMode(); };
 struct Manager {
     unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30;
     Group* active;
@@ -6178,21 +6192,21 @@ struct Manager {
     unsigned FUN_00433530();
 };
 extern Manager* DAT_0107a0d8;
-struct Sink { void FUN_0041a4b0(const Smart&); };
+struct Sink { void BSSimpleArray_Add(const Smart&); };
 // pdb: Pathing::GetAllLoadedNavmeshes | Pathfind.obj | fnv360_0721_beta, caller_sim, low
 // pdb params: apRetNavMeshes
 bool __cdecl FUN_005f64f0(Sink* out) {
     Group* active=DAT_0107a0d8->active;
     if(active) {
-        Registry* list=active->FUN_007e55b0();
-        if(list) for(unsigned i=0;i<list->size;++i) out->FUN_0041a4b0(list->FUN_0043c300(i));
+        Registry* list=active->DetailedActorPathHandler_GetMoveMode();
+        if(list) for(unsigned i=0;i<list->size;++i) out->BSSimpleArray_Add(list->FUN_0043c300(i));
     } else {
         unsigned n=DAT_0107a0d8->FUN_00433530();
         for(unsigned j=0;j<n;++j) {
             Group* group=DAT_0107a0d8->groups[j];
             if(group) {
-                Registry* list=group->FUN_007e55b0();
-                if(list) for(unsigned i=0;i<list->size;++i) out->FUN_0041a4b0(list->FUN_0043c300(i));
+                Registry* list=group->DetailedActorPathHandler_GetMoveMode();
+                if(list) for(unsigned i=0;i<list->size;++i) out->BSSimpleArray_Add(list->FUN_0043c300(i));
             }
         }
     }
@@ -6242,7 +6256,7 @@ typedef NiPointer<Resource> ResourcePtr;
 
 struct ResourceQuery
 {
-    bool FUN_005bdc10(int index, Vec* point, float range1, float range2, float* out);
+    bool NavMesh_ComputeTriangleZForLocation(int index, Vec* point, float range1, float range2, float* out);
 };
 
 struct Subject
@@ -6250,17 +6264,17 @@ struct Subject
     int unk00;
     Vec position;
 
-    bool FUN_005fda30(int flag);
+    bool PathingLocation_ResolveNavMeshInfo(int flag);
     bool FUN_005fc750();
-    bool FUN_005fc8f0(ResourcePtr* resource, int* index);
+    bool PathingLocation_GetNavMeshAndTriangle(ResourcePtr* resource, int* index);
 };
 
 // pdb: Pathing::GetNavMeshZForLocation | Pathfind.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aLocation, aRetHeight
-bool __cdecl FUN_005f2290(Subject* subject, float* out)
+bool __cdecl Pathing_GetNavMeshZForLocation(Subject* subject, float* out)
 {
     Vec point;
-    if (!subject->FUN_005fda30(0)) {
+    if (!subject->PathingLocation_ResolveNavMeshInfo(0)) {
         point = subject->position;
         *out = point.z;
         return false;
@@ -6273,7 +6287,7 @@ bool __cdecl FUN_005f2290(Subject* subject, float* out)
 
     ResourcePtr resource;
     int index;
-    if (!subject->FUN_005fc8f0(&resource, &index)) {
+    if (!subject->PathingLocation_GetNavMeshAndTriangle(&resource, &index)) {
         point = subject->position;
         *out = point.z;
         return false;
@@ -6281,7 +6295,7 @@ bool __cdecl FUN_005f2290(Subject* subject, float* out)
 
     point = subject->position;
     ResourceQuery* query = (ResourceQuery*)resource.m_pObject;
-    if (!query->FUN_005bdc10(index, &point, ::DAT_00de7c24, ::DAT_00de7c24, out)) {
+    if (!query->NavMesh_ComputeTriangleZForLocation(index, &point, ::DAT_00de7c24, ::DAT_00de7c24, out)) {
         Vec fallback = subject->position;
         *out = fallback.z;
         return false;
@@ -6297,40 +6311,40 @@ namespace f3m_005fc950 {
 class TESForm {public: virtual ~TESForm();};
 class TESWorldSpace : public TESForm {};
 namespace Task1542 {
-struct Stream {void FUN_006e0750(void*,unsigned);void FUN_006e06d0(unsigned*);unsigned FUN_006e0670();};
+struct Stream {void FUN_006e0750(void*,unsigned);void BGSLoadGameBuffer_LoadFormID_2(unsigned*);unsigned BGSLoadGameBuffer_LoadFormID();};
 struct Map {bool FUN_00bea7b0(unsigned,void**);};
 struct Pathing {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18;Map map;
  void* Find(unsigned id){void* found;return map.FUN_00bea7b0(id,&found)?found:0;}
 };
-struct Manager {Pathing* FUN_00433ff0();};extern Manager* DAT_0107a0d8;
+struct Manager {Pathing* TES_GetNavMeshInfoMap();};extern Manager* DAT_0107a0d8;
 TESForm* TESForm_GetFormByNumericID(unsigned);
-void* FUN_005f1260(TESWorldSpace*,unsigned);
-void* FUN_005f1240(TESObjectCELL*);
+void* Pathing_GetPotentialNavMeshInfoForLocation_2(TESWorldSpace*,unsigned);
+void* Pathing_GetPotentialNavMeshInfoForLocation(TESObjectCELL*);
 struct Point {float x,y,z;};
-struct Location {unsigned unk00;Point position;void* navmesh;void* meshes;TESObjectCELL* cell;TESWorldSpace* world;unsigned flags;unsigned short triangle;unsigned char state;unsigned char unk27;void FUN_005fc950(Stream*);};
+struct Location {unsigned unk00;Point position;void* navmesh;void* meshes;TESObjectCELL* cell;TESWorldSpace* world;unsigned flags;unsigned short triangle;unsigned char state;unsigned char unk27;void PathingLocation_LoadGame(Stream*);};
 // pdb: PathingLocation::LoadGame | PathingLocation.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Location::FUN_005fc950(Stream* stream) {
+void Location::PathingLocation_LoadGame(Stream* stream) {
  stream->FUN_006e0750(&position,12);
  unsigned id=0;
- stream->FUN_006e06d0(&id);
- navmesh=DAT_0107a0d8->FUN_00433ff0()->Find(id);
- cell=dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(stream->FUN_006e0670()));
- world=dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(stream->FUN_006e0670()));
+ stream->BGSLoadGameBuffer_LoadFormID_2(&id);
+ navmesh=DAT_0107a0d8->TES_GetNavMeshInfoMap()->Find(id);
+ cell=dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(stream->BGSLoadGameBuffer_LoadFormID()));
+ world=dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(stream->BGSLoadGameBuffer_LoadFormID()));
  stream->FUN_006e0750(&flags,4);
  stream->FUN_006e0750(&triangle,2);
  triangle=65535;
  stream->FUN_006e0750(&state,1);
  bool hasMeshes=false;
  stream->FUN_006e0750(&hasMeshes,1);
- if(hasMeshes) {if(world) meshes=FUN_005f1260(world,flags);else if(cell) meshes=FUN_005f1240(cell);}
+ if(hasMeshes) {if(world) meshes=Pathing_GetPotentialNavMeshInfoForLocation_2(world,flags);else if(cell) meshes=Pathing_GetPotentialNavMeshInfoForLocation(cell);}
 }
 }
 }   // namespace f3m_005fc950
 
 // @f3 0x005e7610
 namespace task1583 {
-struct Heap { void* FUN_0086bcb0(); };
+struct Heap { void* MemoryManager_GetThreadScrapHeap(); };
 extern Heap DAT_01090a78;
 struct ArrayBase {
  ArrayBase() : data(0), size(0), capacity(0) {}
@@ -6346,7 +6360,7 @@ struct FUN_005e7610 : ArrayBase {
 // pdb: NavMeshObstacleManager::AddBoundingBox3DNode | NavMeshObstacleManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aBox
 FUN_005e7610::FUN_005e7610() {
- allocator=DAT_01090a78.FUN_0086bcb0();
+ allocator=DAT_01090a78.MemoryManager_GetThreadScrapHeap();
  data=0; size=0; capacity=0;
 }
 }
@@ -6355,7 +6369,7 @@ FUN_005e7610::FUN_005e7610() {
 // Proposed name (inferred, medium confidence): BSScrapArray<NavMeshInfo const *,1024>::BSScrapArray<NavMeshInfo const *,1024>
 namespace f3m_005fd3e0 {
 namespace Task1584 {
-struct Heap {void* FUN_0086bcb0();};extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_GetThreadScrapHeap();};extern Heap DAT_01090a78;
 struct FUN_0053a0e0 {
  virtual ~FUN_0053a0e0();
  void* data;unsigned size,capacity;
@@ -6367,7 +6381,7 @@ struct FUN_005fd3e0:FUN_0053a0e0 {
  virtual ~FUN_005fd3e0();
 };
 FUN_005fd3e0::FUN_005fd3e0() {
- allocator=DAT_01090a78.FUN_0086bcb0();
+ allocator=DAT_01090a78.MemoryManager_GetThreadScrapHeap();
  data=0;size=0;capacity=0;
 }
 }
@@ -6396,6 +6410,7 @@ FUN_005ffac0::~FUN_005ffac0() { FUN_005ff580(); }
 }   // namespace f3m_005ffac0
 
 // @f3 0x005f2760
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005f2760 {
 namespace Query1686 {
 struct Point { float x,y,z; }; struct Cell; struct World;
@@ -6404,11 +6419,11 @@ struct FUN_005fd540 {
  unsigned unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24;
  FUN_005fd540(const Point&,Cell*,World*);
 };
-bool __cdecl FUN_005f2290(FUN_005fd540*,void*);
+bool __cdecl Pathing_GetNavMeshZForLocation(FUN_005fd540*,void*);
 // pdb: Pathing::GetNavMeshZForLocation | Pathfind.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aLocation, apCell, apWorldSpace, aRetHeight
-bool __cdecl FUN_005f2760(const Point& p,Cell* c,World* w,void* arg) {
- FUN_005fd540 loc(p,c,w);return FUN_005f2290(&loc,arg);
+bool __cdecl Pathing_GetNavMeshZForLocation_2(const Point& p,Cell* c,World* w,void* arg) {
+ FUN_005fd540 loc(p,c,w);return Pathing_GetNavMeshZForLocation(&loc,arg);
 }
 }
 }   // namespace f3m_005f2760
@@ -6429,6 +6444,7 @@ FUN_005e6e80::FUN_005e6e80(){value=0;}
 }   // namespace f3m_005e6e80
 
 // @f3 0x005f1540
+// name: medium confidence, the symbol link and a separate reading agree
 namespace match5f1540 {
 extern __declspec(thread) int allocationContext;
 struct ContextGuard {
@@ -6461,38 +6477,39 @@ struct Point {
  Point(Vec3* pos,void* second,void* first){FUN_005fd540(pos,second,first);}
  ~Point(){table=DAT_00dc4dc0;}
  void FUN_005fd540(Vec3*,void*,void*);
- bool FUN_005fda30(int);
+ bool PathingLocation_ResolveNavMeshInfo(int);
  bool FUN_005fc750();
- bool FUN_005fcc10();
- bool FUN_005fc8f0(NiPointer<Resource>*,int*);
+ bool PathingLocation_ResolveToClosestNavmeshAndTriangle();
+ bool PathingLocation_GetNavMeshAndTriangle(NiPointer<Resource>*,int*);
 };
 // pdb: Pathing::FindClosestPointOnNavmesh | Pathfind.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apWorldSpace, apCell, aLocation, apRetPt
-bool __cdecl FUN_005f1540(void* first,void* second,Vec3* input,Vec3* out){
+bool __cdecl Pathing_FindClosestPointOnNavmesh(void* first,void* second,Vec3* input,Vec3* out){
  ContextGuard guard;
  Point point(input,second,first);
- if(point.FUN_005fda30(0)&&point.FUN_005fc750()) {*out=*input;return true;}
- if(point.FUN_005fcc10()) {
+ if(point.PathingLocation_ResolveNavMeshInfo(0)&&point.FUN_005fc750()) {*out=*input;return true;}
+ if(point.PathingLocation_ResolveToClosestNavmeshAndTriangle()) {
   NiPointer<Resource> resource; int index;
-  if(point.FUN_005fc8f0(&resource,&index)){Resource* value=resource; *out=value->FUN_004d45e0(index);return true;}
+  if(point.PathingLocation_GetNavMeshAndTriangle(&resource,&index)){Resource* value=resource; *out=value->FUN_004d45e0(index);return true;}
  }
  return false;
 }
 }
 
 // @f3 0x005ed500
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned char DAT_01074880;
 extern int DAT_00e01240;
 namespace f3m_005ed500 {
 namespace task1795 {
 extern unsigned long (__stdcall *DAT_00d9b070)();
 struct TaskManager { virtual void v00(); virtual void v04(); virtual void v08(); virtual bool IsTaskletThread(unsigned long); };
-TaskManager* FUN_00bce1f0();
+TaskManager* BSTaskletManager_QInstance();
 struct Location { void* vt; float x,y,z; void* nav; void* array; void* cell; void* world; unsigned flags; unsigned short triangle; unsigned char state; Location& FUN_005fc480(const Location&); };
 struct Request { int type; void* owner; Location start,goal; void* vt58; void* data; unsigned size,capacity; Request(){FUN_005ec420();} ~Request(){FUN_005ec490();} void FUN_005ec420(); void FUN_005ec490(); };
-struct Path { void* vt; void* data; unsigned size,capacity; Path():vt(&DAT_00e01240),data(0),size(0),capacity(0){} ~Path(){FUN_005d0d90();} void FUN_005d0d90(); void FUN_005ecef0(void*); };
+struct Path { void* vt; void* data; unsigned size,capacity; Path():vt(&DAT_00e01240),data(0),size(0),capacity(0){} ~Path(){FUN_005d0d90();} void FUN_005d0d90(); void BSSimpleArray_CopyTo_3(void*); };
 struct Result { int a,b; Path path; };
-struct Search { Search(){FUN_00603770();} ~Search(){FUN_00603800();} void FUN_00603770(); void FUN_00603800(); int FUN_00604430(Request*,Result*);
+struct Search { Search(){FUN_00603770();} ~Search(){PathingSearchRayCast_Destructor();} void FUN_00603770(); void PathingSearchRayCast_Destructor(); int PathingSearchRayCast_BuildPath(Request*,Result*);
 int unk00;
 int unk04;
 int unk08;
@@ -6532,20 +6549,20 @@ int unk8c;
 int unk90;
 };
 struct Manager { int FUN_00608b80(void*,Location*,Location*,void*); };
-Manager* FUN_0044f4b0();
-struct Builder { void* request; int FUN_005ed500(Location&,Location&,void*); };
+Manager* PathManager_QInstance();
+struct Builder { void* request; int PathBuilder_BuildStraightPathUsingRayCasts(Location&,Location&,void*); };
 // pdb: PathBuilder::BuildStraightPathUsingRayCasts | PathBuilder.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aStartLocation, aGoalLocation, aRetPath
-int Builder::FUN_005ed500(Location& start,Location& goal,void* output) {
+int Builder::PathBuilder_BuildStraightPathUsingRayCasts(Location& start,Location& goal,void* output) {
  if(DAT_01074880) {
-  TaskManager* manager=FUN_00bce1f0();
+  TaskManager* manager=BSTaskletManager_QInstance();
   unsigned long thread=DAT_00d9b070();
-  if(manager->IsTaskletThread(thread)) return FUN_0044f4b0()->FUN_00608b80(request,&start,&goal,output);
+  if(manager->IsTaskletThread(thread)) return PathManager_QInstance()->FUN_00608b80(request,&start,&goal,output);
   Request r;
   r.start.FUN_005fc480(start); r.goal.FUN_005fc480(goal); r.type=2; r.owner=request;
   Result result;
   Search search;
-  if(search.FUN_00604430(&r,&result)==1) { result.path.FUN_005ecef0(output); return 1; }
+  if(search.PathingSearchRayCast_BuildPath(&r,&result)==1) { result.path.BSSimpleArray_CopyTo_3(output); return 1; }
   else return 2;
  }
  return 2;
@@ -6785,7 +6802,7 @@ public:
 class TriangleArray : public SimpleArray<NavMeshTriangle>
 {
 public:
-    void FUN_005b8560(NavMeshTriangle* a_pDest, NavMeshTriangle* a_pSrc, unsigned int a_iCount);
+    void BSSimpleArray__MoveItems_2(NavMeshTriangle* a_pDest, NavMeshTriangle* a_pSrc, unsigned int a_iCount);
     void FUN_005b8620(unsigned int a_iNewSize, unsigned int a_iMoveCount);
 
     void _ReallocateBufferInline(unsigned int a_iNewSize, unsigned int a_iMoveCount)
@@ -6799,7 +6816,7 @@ public:
             else
             {
                 NavMeshTriangle* pNewBuffer = _Allocate(a_iNewSize);
-                FUN_005b8560(pNewBuffer, pBuffer, a_iMoveCount);
+                BSSimpleArray__MoveItems_2(pNewBuffer, pBuffer, a_iMoveCount);
                 _Deallocate(pBuffer);
                 pBuffer = pNewBuffer;
             }
@@ -6864,7 +6881,7 @@ public:
     MapItem** m_ppkHashTable;
     unsigned int m_uiCount;
 
-    bool FUN_005bcd40(unsigned short a_usKey, NiPointer<ObstacleData>& a_spVal) const
+    bool NiTMapBase_GetAt(unsigned short a_usKey, NiPointer<ObstacleData>& a_spVal) const
     {
         unsigned int uiIndex = KeyToHashIndex(a_usKey);
         MapItem* pkItem = m_ppkHashTable[uiIndex];
@@ -6879,8 +6896,8 @@ public:
         }
         return false;
     }
-    void FUN_005bb420(unsigned short a_usKey, NiPointer<ObstacleData> a_spVal);
-    bool FUN_005df1f0(unsigned short a_usKey);
+    void NiTMapBase_SetAt(unsigned short a_usKey, NiPointer<ObstacleData> a_spVal);
+    bool NiTMapBase_RemoveAt(unsigned short a_usKey);
 };
 
 class FUN_005e0390 : public NiRefObject
@@ -6982,10 +6999,10 @@ public:
         return &Triangles[a_usIndex];
     }
 
-    void FUN_005c08a0(const NiPointer<ObstacleData>& a_spObstacle, const NiPoint3& a_rSlop, SimpleArray<unsigned short>* a_pTriangles);
-    bool FUN_005c03c0(unsigned short a_usFirst, unsigned short a_usLast);
-    void FUN_005ba4e0();
-    unsigned int FUN_005c16b0(FUN_005e0390* a_pUndoData);
+    void GetOverlappedTriangleList(const NiPointer<ObstacleData>& a_spObstacle, const NiPoint3& a_rSlop, SimpleArray<unsigned short>* a_pTriangles);
+    bool NavMesh_AddTrianglesToGrid(unsigned short a_usFirst, unsigned short a_usLast);
+    void NavMesh_CreateCoverArray();
+    unsigned int NavMesh_AddObstacleUndoData(FUN_005e0390* a_pUndoData);
 };
 
 class NavMeshObstacleCutter
@@ -7005,28 +7022,28 @@ public:
     unsigned int FUN_005df3b0();
     void FUN_005e0860(SimpleArray<BoundsTriangleInfo>& a_rBoundsTriangles);
     void FUN_005e1810();
-    void FUN_005e1c70();
-    void FUN_005e2110();
-    bool FUN_005df790(const NiPoint3& a_rPt);
+    void GenerateBoxVertsAndEdges();
+    void SplitEdges();
+    bool NavMeshObstacleCutter_IsPointInObstacleArea(const NiPoint3& a_rPt);
     void FUN_005df9a0();
-    void FUN_005e0a60();
-    bool FUN_005e0da0();
-    void FUN_005e0bc0();
+    void CreateNewEdges();
+    bool NavMeshObstacleCutter_CreateNewTriangles();
+    void CreateRemainingEdges();
     void FUN_005df4f0();
-    void FUN_005e27a0(TaskPortalSwap& a_rPortalSwap);
-    void FUN_005df430();
-    void FUN_005e2690();
+    void NavMeshObstacleCutter_CreateSwappedEdgeList(TaskPortalSwap& a_rPortalSwap);
+    void NavMeshObstacleCutter_SetObstacleCount();
+    void AddNewPOVs();
 
     bool IsVertInObstacleArea(NavMeshObstacleVertex* a_pVertex)
     {
-        return FUN_005df790(pNavMesh->GetVertex(a_pVertex->usVertexIndex)->Location);
+        return NavMeshObstacleCutter_IsPointInObstacleArea(pNavMesh->GetVertex(a_pVertex->usVertexIndex)->Location);
     }
 
     void AddNewTrianglesToNavMeshGrid()
     {
         if (pUndoData->iAddedTriangleCount != 0)
         {
-            pNavMesh->FUN_005c03c0(
+            pNavMesh->NavMesh_AddTrianglesToGrid(
                 (unsigned short)pUndoData->iFirstAddedTriangleIndex,
                 (unsigned short)(pUndoData->iFirstAddedTriangleIndex + pUndoData->iAddedTriangleCount - 1));
         }
@@ -7034,15 +7051,15 @@ public:
 
     void UpdateCoverArray()
     {
-        pNavMesh->FUN_005ba4e0();
+        pNavMesh->NavMesh_CreateCoverArray();
     }
 
-    bool FUN_005e2a10(NavMesh* a_pNavMesh, const NiPointer<ObstacleData>& a_spObstacle, TaskPortalSwap& a_rPortalSwap);
+    bool NavMeshObstacleCutter_SplitNavMeshFromObstacle(NavMesh* a_pNavMesh, const NiPointer<ObstacleData>& a_spObstacle, TaskPortalSwap& a_rPortalSwap);
 };
 
 // pdb: NavMeshObstacleCutter::SplitNavMeshFromObstacle | NavMeshObstacleCutter.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apNavMesh, aBox, aPortalSwaps
-bool NavMeshObstacleCutter::FUN_005e2a10(NavMesh* a_pNavMesh, const NiPointer<ObstacleData>& a_spObstacle, TaskPortalSwap& a_rPortalSwap)
+bool NavMeshObstacleCutter::NavMeshObstacleCutter_SplitNavMeshFromObstacle(NavMesh* a_pNavMesh, const NiPointer<ObstacleData>& a_spObstacle, TaskPortalSwap& a_rPortalSwap)
 {
     pNavMesh = a_pNavMesh;
     spObstacle = a_spObstacle;
@@ -7058,7 +7075,7 @@ bool NavMeshObstacleCutter::FUN_005e2a10(NavMesh* a_pNavMesh, const NiPointer<Ob
 
     pUndoData = new FUN_005e0390();
 
-    pNavMesh->FUN_005c08a0(a_spObstacle, NiPoint3(5.0f, 5.0f, 5.0f), &pUndoData->OverlappedTriangles);
+    pNavMesh->GetOverlappedTriangleList(a_spObstacle, NiPoint3(5.0f, 5.0f, 5.0f), &pUndoData->OverlappedTriangles);
 
     if (pUndoData->OverlappedTriangles.IsEmpty())
     {
@@ -7088,15 +7105,15 @@ bool NavMeshObstacleCutter::FUN_005e2a10(NavMesh* a_pNavMesh, const NiPointer<Ob
     {
         unsigned short usTri = pUndoData->OverlappedTriangles[i];
         NiPointer<ObstacleData> spOldObstacle(0);
-        if (pNavMesh->pTriangleToObstacleMap->FUN_005bcd40(usTri, spOldObstacle))
+        if (pNavMesh->pTriangleToObstacleMap->NiTMapBase_GetAt(usTri, spOldObstacle))
         {
-            pUndoData->RemovedTriangleToObstacleMap.FUN_005bb420(usTri, spOldObstacle);
-            pNavMesh->pTriangleToObstacleMap->FUN_005df1f0(usTri);
+            pUndoData->RemovedTriangleToObstacleMap.NiTMapBase_SetAt(usTri, spOldObstacle);
+            pNavMesh->pTriangleToObstacleMap->NiTMapBase_RemoveAt(usTri);
         }
     }
 
-    FUN_005e1c70();
-    FUN_005e2110();
+    GenerateBoxVertsAndEdges();
+    SplitEdges();
 
     for (unsigned int i = 0; i < Vertices.GetSize(); i++)
     {
@@ -7105,9 +7122,9 @@ bool NavMeshObstacleCutter::FUN_005e2a10(NavMesh* a_pNavMesh, const NiPointer<Ob
     }
 
     FUN_005df9a0();
-    FUN_005e0a60();
+    CreateNewEdges();
 
-    if (!FUN_005e0da0())
+    if (!NavMeshObstacleCutter_CreateNewTriangles())
     {
         pNavMesh->Vertices.SetSize(pUndoData->iFirstAddedVertexIndex, true);
         pNavMesh->Triangles.SetSize(pUndoData->iFirstAddedTriangleIndex, true);
@@ -7115,26 +7132,26 @@ bool NavMeshObstacleCutter::FUN_005e2a10(NavMesh* a_pNavMesh, const NiPointer<Ob
         return false;
     }
 
-    FUN_005e0bc0();
-    FUN_005e0da0();
+    CreateRemainingEdges();
+    NavMeshObstacleCutter_CreateNewTriangles();
     FUN_005df4f0();
-    FUN_005e27a0(a_rPortalSwap);
+    NavMeshObstacleCutter_CreateSwappedEdgeList(a_rPortalSwap);
 
     pUndoData->iAddedVertexCount = pNavMesh->GetVertexCount() - pUndoData->iFirstAddedVertexIndex;
     pUndoData->iAddedTriangleCount = pNavMesh->GetTriangleCount() - pUndoData->iFirstAddedTriangleIndex;
 
-    FUN_005df430();
+    NavMeshObstacleCutter_SetObstacleCount();
 
     for (unsigned int i = pUndoData->iFirstAddedTriangleIndex; i < pUndoData->iFirstAddedTriangleIndex + pUndoData->iAddedTriangleCount; i++)
     {
-        pNavMesh->pTriangleToObstacleMap->FUN_005bb420(i, spObstacle);
+        pNavMesh->pTriangleToObstacleMap->NiTMapBase_SetAt(i, spObstacle);
     }
 
     AddNewTrianglesToNavMeshGrid();
     UpdateCoverArray();
-    FUN_005e2690();
+    AddNewPOVs();
 
-    pNavMesh->FUN_005c16b0(pUndoData);
+    pNavMesh->NavMesh_AddObstacleUndoData(pUndoData);
     return true;
 }
 }   // namespace f3m_005e2a10
@@ -7142,9 +7159,9 @@ bool NavMeshObstacleCutter::FUN_005e2a10(NavMesh* a_pNavMesh, const NiPointer<Ob
 // @f3 0x005e6030
 class bhkRigidBody;
 #include <stddef.h>
-namespace QueueMemory2024 {struct Heap{void* FUN_0086b930(unsigned int);};extern Heap DAT_01090a78;}
-void* __cdecl operator new(size_t bytes){return QueueMemory2024::DAT_01090a78.FUN_0086b930(bytes);}
-void* __cdecl operator new[](size_t bytes){return QueueMemory2024::DAT_01090a78.FUN_0086b930(bytes);}
+namespace QueueMemory2024 {struct Heap{void* MemoryManager_Allocate(unsigned int);};extern Heap DAT_01090a78;}
+void* __cdecl operator new(size_t bytes){return QueueMemory2024::DAT_01090a78.MemoryManager_Allocate(bytes);}
+void* __cdecl operator new[](size_t bytes){return QueueMemory2024::DAT_01090a78.MemoryManager_Allocate(bytes);}
 extern __declspec(thread) int DAT_0117c298;
 namespace QueueConstruct2024 {
 struct InterfacedClass{virtual ~InterfacedClass();};
@@ -7158,6 +7175,7 @@ Queue::Queue(unsigned int threads,unsigned int batch){MemoryContext context;coun
 }
 
 // @f3 0x005ec900
+// name: medium confidence, the symbol link and a separate reading agree
 #include <float.h>
 
 extern void* DAT_00dd8fe4[];
@@ -7207,17 +7225,17 @@ struct NavMesh {
     BSRefObject ref1C;
     void IncRefCount() { ref1C.IncRefCount(); }
     void DecRefCount() { ref1C.DecRefCount(); }
-    bool FUN_005bd410(const NiPoint3& ar_Location, float af_Radius, unsigned short* ap_usTriangle, int* ap_iEdgeIndex, bool ab_AllowWater);
-    NavMeshEdgeVertices FUN_005b8900(unsigned short a_usTriangle, int a_iEdgeIndex);
+    bool FindClosestOpenEdgeForLocation(const NiPoint3& ar_Location, float af_Radius, unsigned short* ap_usTriangle, int* ap_iEdgeIndex, bool ab_AllowWater);
+    NavMeshEdgeVertices NavMesh_GetEdgeVertices(unsigned short a_usTriangle, int a_iEdgeIndex);
     __declspec(noinline) NiPoint3 FUN_004d45e0(unsigned short a_usTriangle) const {
         return NiPoint3(a_usTriangle, a_usTriangle, a_usTriangle);
     }
 };
 
-__declspec(noinline) void __cdecl FUN_005b87d0(NiPointer<NavMesh>* ap_spNavMesh, NavMesh* ap_NavMesh) {
+__declspec(noinline) void __cdecl NavMeshPtr_MakeNavMeshPtr(NiPointer<NavMesh>* ap_spNavMesh, NavMesh* ap_NavMesh) {
     ap_spNavMesh->m_pObject = ap_NavMesh;
 }
-bool __cdecl FUN_005dd580(const NiPoint3& ar_P1, const NiPoint3& ar_P2, const NiPoint3& ar_P3, const NiPoint3& ar_P4, NiPoint3* ap_Result);
+bool __cdecl NavMeshMath_Find2DIntersection_2(const NiPoint3& ar_P1, const NiPoint3& ar_P2, const NiPoint3& ar_P3, const NiPoint3& ar_P4, NiPoint3* ap_Result);
 
 struct NavMeshInfo {
     int unk00;
@@ -7229,7 +7247,7 @@ struct NavMeshInfo {
     bool GetNavMesh(NiPointer<NavMesh>& ar_spNavMesh) const {
         if (GetDisabled())
             return false;
-        FUN_005b87d0(&ar_spNavMesh, pNavMesh);
+        NavMeshPtr_MakeNavMeshPtr(&ar_spNavMesh, pNavMesh);
         return ar_spNavMesh.m_pObject != 0;
     }
 };
@@ -7288,12 +7306,12 @@ struct PathingRequest {
 
 struct PathBuilder {
     PathingRequest* pRequest;
-    bool FUN_005ec900(PathingLocation a_Location, PathingLocation& ar_Result, bool ab_AllowWater);
+    bool PathBuilder_FindClosestOpenEdge(PathingLocation a_Location, PathingLocation& ar_Result, bool ab_AllowWater);
 };
 
 // pdb: PathBuilder::FindClosestOpenEdge | PathBuilder.obj | fnv360_0721_beta, objrun_prop, low
 // pdb params: aStartLocation, aRetLocation, abStart
-bool PathBuilder::FUN_005ec900(PathingLocation a_Location, PathingLocation& ar_Result, bool ab_AllowWater)
+bool PathBuilder::PathBuilder_FindClosestOpenEdge(PathingLocation a_Location, PathingLocation& ar_Result, bool ab_AllowWater)
 {
     float fClosestDistSqr = FLT_MAX;
     int iClosestNavMesh = -1;
@@ -7309,11 +7327,11 @@ bool PathBuilder::FUN_005ec900(PathingLocation a_Location, PathingLocation& ar_R
         if (kNavMeshInfos[i]->GetNavMesh(spNavMesh)) {
             unsigned short usTriangle;
             int iEdgeIndex;
-            if (spNavMesh->FUN_005bd410(a_Location.GetLocation(), pRequest->GetTargetRadius(), &usTriangle, &iEdgeIndex, ab_AllowWater)) {
-                NavMeshEdgeVertices kVertices = spNavMesh->FUN_005b8900(usTriangle, iEdgeIndex);
+            if (spNavMesh->FindClosestOpenEdgeForLocation(a_Location.GetLocation(), pRequest->GetTargetRadius(), &usTriangle, &iEdgeIndex, ab_AllowWater)) {
+                NavMeshEdgeVertices kVertices = spNavMesh->NavMesh_GetEdgeVertices(usTriangle, iEdgeIndex);
                 NiPoint3 kCenter = spNavMesh->FUN_004d45e0(usTriangle);
                 NiPoint3 kIntersection = kCenter;
-                if (FUN_005dd580(a_Location.GetLocation(), spNavMesh->FUN_004d45e0(usTriangle), *kVertices.pVertex0, *kVertices.pVertex1, &kIntersection)) {
+                if (NavMeshMath_Find2DIntersection_2(a_Location.GetLocation(), spNavMesh->FUN_004d45e0(usTriangle), *kVertices.pVertex0, *kVertices.pVertex1, &kIntersection)) {
                     kIntersection += (kCenter - kIntersection) * 0.1f;
                 }
                 float fDistSqr = (kIntersection - a_Location.GetLocation()).SqrLength();
@@ -7354,11 +7372,11 @@ struct Owner5ec080 {
     int unk00;
     int unk04;
     Array5ec080 array;
-    int FUN_005ec080(int a, int b, int c);
+    int PathingSolution_AddVirtualPathingNode_3(int a, int b, int c);
 };
 // pdb: PathingSolution::AddVirtualPathingNode | PathBuilder.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apNavMeshInfo, aLocation, apDoor
-int Owner5ec080::FUN_005ec080(int a, int b, int c)
+int Owner5ec080::PathingSolution_AddVirtualPathingNode_3(int a, int b, int c)
 {
     int index = array.FUN_005eb230();
     void* slot = &array.data[index];
@@ -7374,12 +7392,12 @@ namespace ThreadQueue2061 {
 struct Input {unsigned int unk00,unk04,unk08;void* data;};
 struct Buffer;
 struct List {void FUN_005e5070(void**);};
-struct Owner {unsigned int count;unsigned long tlsIndex;List* FUN_0042ba10(Buffer*);};
+struct Owner {unsigned int count;unsigned long tlsIndex;List* ThreadSpecificInterfaceManager_AddInterface(Buffer*);};
 extern List* (__stdcall* DAT_00d9b080)(unsigned long);
 struct Buffer {
     unsigned int unk00,unk04,unk08,unk0C,unk10;
     Owner* owner;
-    List* Get(){Owner* factory=owner;List* list=DAT_00d9b080(factory->tlsIndex);if(!list)list=factory->FUN_0042ba10(this);return list;}
+    List* Get(){Owner* factory=owner;List* list=DAT_00d9b080(factory->tlsIndex);if(!list)list=factory->ThreadSpecificInterfaceManager_AddInterface(this);return list;}
 };
 struct State {
     unsigned int unk00;
@@ -7483,19 +7501,19 @@ struct Shared {
  void FUN_005ba540(unsigned,IndexArray&);
 };
 struct Retained {Shared* value;Retained():value(0){}~Retained(){if(value)value->reference.Release();}};
-struct Request {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;unsigned short id; const unsigned short& GetId()const{return id;} bool FUN_005fc8b0(Retained&);};
-struct Entry {bool FUN_005feb30(Request*,void*);};
-struct Owner {int unk00;Entry** entries;unsigned count;bool FUN_005fed40(Request*,void*);};
+struct Request {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;unsigned short id; const unsigned short& GetId()const{return id;} bool PathingLocation_GetNavMesh(Retained&);};
+struct Entry {bool PathingLOSGridCell_SetLocationSeen(Request*,void*);};
+struct Owner {int unk00;Entry** entries;unsigned count;bool PathingLOSGrid_SetLocationSeen(Request*,void*);};
 // pdb: PathingLOSGrid::SetLocationSeen | PathingLOSGridMap.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arLocation, abSeen
-bool Owner::FUN_005fed40(Request* request,void* context){
+bool Owner::PathingLOSGrid_SetLocationSeen(Request* request,void* context){
  Retained retained;
- if(request->FUN_005fc8b0(retained)) {
+ if(request->PathingLocation_GetNavMesh(retained)) {
   IndexArray indices;
   unsigned id = request->GetId();
   retained.value->FUN_005ba540(id,indices);
   bool result=false;
-  for(unsigned i=0;i<indices.count;++i){const unsigned& index=indices.At(i);if(index<count){Entry** slot = &entries[index]; if((*slot)->FUN_005feb30(request,context))result=true;}}
+  for(unsigned i=0;i<indices.count;++i){const unsigned& index=indices.At(i);if(index<count){Entry** slot = &entries[index]; if((*slot)->PathingLOSGridCell_SetLocationSeen(request,context))result=true;}}
   return result;
  }
  return false;
@@ -7513,7 +7531,7 @@ struct Stream {
     unsigned BGSSaveGameBuffer_StartVariableSizedValue();
     void BGSSaveGameBuffer_SaveFormID(unsigned value, int pad);
     void BGSSaveGameBuffer_SaveVariableSizedValue(unsigned count);
-    void FUN_006e16e0(unsigned count, unsigned start);
+    void BGSSaveGameBuffer_SaveVariableSizedValue_2(unsigned count, unsigned start);
     void FUN_006e1830(void* dst, unsigned size, int flag);
 };
 
@@ -7521,7 +7539,7 @@ struct Map {
     void* vtbl;
     unsigned int m_size;
     Val** m_buckets;
-    void FUN_0089a5d0(Val** pos, unsigned int* key, Val** val);
+    void NiTMapBase_GetNext_2(Val** pos, unsigned int* key, Val** val);
     Val* GetFirstPos() {
         for (unsigned int i = 0; i < m_size; i++) {
             if (m_buckets[i]) return m_buckets[i];
@@ -7550,12 +7568,12 @@ struct Self {
     char pad[0x44 - 0x20];
     int unk44;
     int unk48;
-    void FUN_005fe1c0(Stream* stream);
+    void PathingLOSGridMap_SaveGame(Stream* stream);
 };
 
 // pdb: PathingLOSGridMap::SaveGame | PathingLOSGridMap.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apSaveGameBuffer
-void Self::FUN_005fe1c0(Stream* stream)
+void Self::PathingLOSGridMap_SaveGame(Stream* stream)
 {
     unsigned count = 0;
     unsigned start = stream->BGSSaveGameBuffer_StartVariableSizedValue();
@@ -7564,7 +7582,7 @@ void Self::FUN_005fe1c0(Stream* stream)
         do {
             unsigned int key;
             Val* val = 0;
-            m_map.FUN_0089a5d0(&pos, &key, &val);
+            m_map.NiTMapBase_GetNext_2(&pos, &key, &val);
             Val* v = *(Val* volatile*)&val;
             if (v) {
                 stream->BGSSaveGameBuffer_SaveFormID(key, 0);
@@ -7578,7 +7596,7 @@ void Self::FUN_005fe1c0(Stream* stream)
             }
         } while (pos);
     }
-    stream->FUN_006e16e0(count, start);
+    stream->BGSSaveGameBuffer_SaveVariableSizedValue_2(count, start);
     stream->FUN_006e1830(&unk18, 4, 0);
     stream->FUN_006e1830(&unk44, 4, 0);
     stream->FUN_006e1830(&unk48, 4, 0);
@@ -7693,6 +7711,7 @@ FUN_005feff0::FUN_005feff0() : m_18(0.0f), m_44(0.0f), m_48(0.0f)
 }   // namespace f3m_005feff0
 
 // @f3 0x005e0a60
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005e2a10 {
 struct ScrapHeap5e0a {
     void* ScrapHeap_Allocate(unsigned int a_uiSize, unsigned int a_uiAlign);
@@ -7762,11 +7781,11 @@ struct EdgeInit5e0a {
 };
 
 struct CutterHelper5e0a {
-    bool FUN_005dfc00(NavMeshObstacleVertex* a_pFirst, NavMeshObstacleVertex* a_pSecond);
+    bool NavMeshObstacleCutter_CheckPotentialEdgeAgainstRunningEdgeList(NavMeshObstacleVertex* a_pFirst, NavMeshObstacleVertex* a_pSecond);
 };
 
 // pdb: NavMeshObstacleCutter::CreateNewEdges | NavMeshObstacleCutter.obj | fnv360_0822_retail, call_gap, low
-void NavMeshObstacleCutter::FUN_005e0a60() {
+void NavMeshObstacleCutter::CreateNewEdges() {
     for (unsigned int i = 0; i < Vertices.GetSize(); i++) {
         NavMeshObstacleVertex* pFirst = Vertices[i];
         if (!pFirst->bOnObstacle)
@@ -7777,7 +7796,7 @@ void NavMeshObstacleCutter::FUN_005e0a60() {
                 continue;
             if (!pSecond->bOnBounds && !pSecond->bOnOpenEdge)
                 continue;
-            if (!((CutterHelper5e0a*)this)->FUN_005dfc00(pFirst, pSecond))
+            if (!((CutterHelper5e0a*)this)->NavMeshObstacleCutter_CheckPotentialEdgeAgainstRunningEdgeList(pFirst, pSecond))
                 continue;
             EdgeInit5e0a* pEdge = (EdgeInit5e0a*)((ScrapHeap5e0a*)&unk0c)->ScrapHeap_Allocate(0x30, DAT_00e27ed4);
             if (pEdge)
@@ -8062,7 +8081,7 @@ struct AttachmentOwner {
  unsigned unk134;
  unsigned unk138;
  AttachedNode* node;
- __declspec(noalias) void FUN_005e4890(AttachmentData**,NiPointer<HeldNode>*);
+ __declspec(noalias) void NavMeshObstacleManager_CreateBoundingBox3DNode(AttachmentData**,NiPointer<HeldNode>*);
  void FUN_005e4b90(AttachmentData**);
 };
 void AttachmentOwner::FUN_005e4b90(AttachmentData** input) {
@@ -8070,7 +8089,7 @@ void AttachmentOwner::FUN_005e4b90(AttachmentData** input) {
  void* e=*(void* const volatile*)&d->extra.p;
  if(e){AttachedNode* m=node;m->Property(d->extra);};
  NiPointer<HeldNode> held;
- FUN_005e4890(input,&held);
+ NavMeshObstacleManager_CreateBoundingBox3DNode(input,&held);
  node->Attach(held,1);
  node->FUN_008268a0();
  AttachedNode* n=node;
@@ -8081,7 +8100,7 @@ void AttachmentOwner::FUN_005e4b90(AttachmentData** input) {
 // @f3 0x005eba80
 namespace f3m_005eba80 {
 struct Allocator;
-struct Heap { Allocator* FUN_0086bcb0(); };
+struct Heap { Allocator* MemoryManager_GetThreadScrapHeap(); };
 extern Heap DAT_01090a78;
 struct ArrayBase {
     void* data;
@@ -8099,7 +8118,7 @@ struct ScrapArray : ArrayBase {
 // pdb: BSScrapArray<FastNavMeshTriHandle,1024>::BSScrapArray<FastNavMeshTriHandle,1024> | PathBuilder.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aiReserveSize, aiInitialSize, apHeap
 ScrapArray::ScrapArray(unsigned int reserve, unsigned int count, Allocator* alloc) {
-    if (!alloc) alloc = DAT_01090a78.FUN_0086bcb0();
+    if (!alloc) alloc = DAT_01090a78.MemoryManager_GetThreadScrapHeap();
     allocator = alloc;
     data = 0;
     size = 0;
@@ -8128,10 +8147,10 @@ struct Loc {
 };
 struct LocArray {
  int vtable; Loc* data;
- unsigned int FUN_005ecde0(const Loc&); unsigned int FUN_005ebec0(); void FUN_005eaa60(Loc*,int);
+ unsigned int BSSimpleArray_Add_2(const Loc&); unsigned int FUN_005ebec0(); void FUN_005eaa60(Loc*,int);
  void AppendGoal(const Loc& p){unsigned int n=FUN_005ebec0();FUN_005eaa60(&data[n],1);data[n].FUN_005fc480(p);}
 };
-struct Doors {void FUN_005ece20(void*);};
+struct Doors {void BSSimpleArray_CopyTo_2(void*);};
 struct Query {
  int type; void* request;
  int unk08;
@@ -8167,7 +8186,7 @@ struct PathMap {
  PathMap(){vtable=&DAT_00e01240; data=0;size=0;capacity=0;}
  void FUN_005d0d90(); ~PathMap(){FUN_005d0d90();}
 };
-struct PathData {void FUN_005ecef0(LocArray*);};
+struct PathData {void BSSimpleArray_CopyTo_3(LocArray*);};
 struct Result {int unknown00,unknown04;PathMap map;PathData& Path(){return *reinterpret_cast<PathData*>(&map);}};
 struct Search {
  int unk00;
@@ -8207,49 +8226,49 @@ struct Search {
  int unk88;
  int unk8c;
  int unk90;
- void FUN_00603770();void FUN_00603800();int FUN_00604430(Query*,Result*);
- Search(){FUN_00603770();}~Search(){FUN_00603800();}
+ void FUN_00603770();void PathingSearchRayCast_Destructor();int PathingSearchRayCast_BuildPath(Query*,Result*);
+ Search(){FUN_00603770();}~Search(){PathingSearchRayCast_Destructor();}
 };
 struct Tasklet {virtual void v0();virtual void v4();virtual void v8();virtual bool IsThread(unsigned long);};
-Tasklet& __cdecl FUN_00bce1f0();
+Tasklet& __cdecl BSTaskletManager_QInstance();
 struct Manager {int FUN_00608b20(void*,Doors*,Loc*,LocArray*,bool);};
-Manager* __cdecl FUN_0044f4b0();
-int __cdecl FUN_005f90b0(Loc*,int,Doors*);
+Manager* __cdecl PathManager_QInstance();
+int __cdecl Pathing_FindClosestEdges(Loc*,int,Doors*);
 struct Builder {
  void* request;
- bool FUN_005ec900(Loc,Loc*,bool);
+ bool PathBuilder_FindClosestOpenEdge(Loc,Loc*,bool);
  int FUN_005eebe0(Loc*,LocArray*,int,Doors*);
 };
 // pdb: PathBuilder::BuildPathToValidNavMeshTriangle | PathBuilder.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aStartLocation, aRetPath, abStart, aRetEdges
 int Builder::FUN_005eebe0(Loc* start,LocArray* output,int allowPartial,Doors* doors) {
  if(*reinterpret_cast<const bool*>(&DAT_01074880)){
-  switch(FUN_005f90b0(start,10,doors)) {
+  switch(Pathing_FindClosestEdges(start,10,doors)) {
    case 0:return 2;
-   case 1:output->FUN_005ecde0(*start);return 1;
+   case 1:output->BSSimpleArray_Add_2(*start);return 1;
    case 2:
-    Tasklet& manager=FUN_00bce1f0();
+    Tasklet& manager=BSTaskletManager_QInstance();
     unsigned long thread=GetCurrentThreadId();
     if(manager.IsThread(thread)) {
-      return FUN_0044f4b0()->FUN_00608b20(request,doors,start,output,*reinterpret_cast<bool*>(&allowPartial));
+      return PathManager_QInstance()->FUN_00608b20(request,doors,start,output,*reinterpret_cast<bool*>(&allowPartial));
     } else {
       Query query;
       query.Goal().FUN_005fc480(*start);
       query.type=!*reinterpret_cast<bool*>(&allowPartial);
       query.request=request;
-      doors->FUN_005ece20(query.DoorData());
+      doors->BSSimpleArray_CopyTo_2(query.DoorData());
       Result result;
       Search search;
-      int status=search.FUN_00604430(&query,&result);
-      while(status==0) status=search.FUN_00604430(&query,&result);
-      if(status==1){result.Path().FUN_005ecef0(output);return 1;}else{return 2;}
+      int status=search.PathingSearchRayCast_BuildPath(&query,&result);
+      while(status==0) status=search.PathingSearchRayCast_BuildPath(&query,&result);
+      if(status==1){result.Path().BSSimpleArray_CopyTo_3(output);return 1;}else{return 2;}
     }
   }
   return 2;
  }else{
   Loc goal;
-  if(FUN_005ec900(*start,&goal,*reinterpret_cast<bool*>(&allowPartial))) {
-   output->FUN_005ecde0(*start);output->AppendGoal(goal);return 1;
+  if(PathBuilder_FindClosestOpenEdge(*start,&goal,*reinterpret_cast<bool*>(&allowPartial))) {
+   output->BSSimpleArray_Add_2(*start);output->AppendGoal(goal);return 1;
   }else{return 2;}
  }
 }
@@ -8261,12 +8280,12 @@ namespace ThreadQueue2183 {
 struct Input {unsigned int unk00,unk04,unk08;void* data;};
 struct Buffer;
 struct List {void FUN_005e5070(void**);};
-struct Owner {unsigned int count;unsigned long tlsIndex;List* FUN_0042ba10(Buffer*);};
+struct Owner {unsigned int count;unsigned long tlsIndex;List* ThreadSpecificInterfaceManager_AddInterface(Buffer*);};
 extern List* (__stdcall* DAT_00d9b080)(unsigned long);
 struct Buffer {
     unsigned int unk00,unk04,unk08,unk0C,unk10;
     Owner* owner;
-    List* Get(){Owner* factory=owner;List* list=DAT_00d9b080(factory->tlsIndex);if(!list)list=factory->FUN_0042ba10(this);return list;}
+    List* Get(){Owner* factory=owner;List* list=DAT_00d9b080(factory->tlsIndex);if(!list)list=factory->ThreadSpecificInterfaceManager_AddInterface(this);return list;}
 };
 struct State {
     unsigned int unk00;
@@ -8310,9 +8329,9 @@ struct Element5ec100 { int unk00; int unk04; int unk08; int unk0C; int unk10; in
 struct Array5ec100 { void** table; Element5ec100* data; unsigned count; unsigned capacity;
  __forceinline void Clear() { if(data) { Element5ec100* p=data; unsigned remaining=count; while(remaining>0) { p->FUN_00600960(); ++p; --remaining; } ((void (__thiscall *)(Array5ec100*,Element5ec100*))table[2])(this,data); data=0; capacity=0; count=0; } }
 };
-struct Owner5ec100 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; Array5ec100 array; void FUN_005ec100(); };
+struct Owner5ec100 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; Array5ec100 array; void PathingSolution_ClearCurrentDetailedPath(); };
 // pdb: PathingSolution::ClearCurrentDetailedPath | PathBuilder.obj | fnv360_0721_beta, call_seq, medium
-void Owner5ec100::FUN_005ec100() {
+void Owner5ec100::PathingSolution_ClearCurrentDetailedPath() {
     Array5ec100& storage=array;
     Element5ec100* element=storage.data;
     if(element) {
@@ -8331,6 +8350,7 @@ void Owner5ec100::FUN_005ec100() {
 }   // namespace f3m_005ec100
 
 // @f3 0x005e6fa0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <float.h>
 namespace n5e6fa0 {
 struct NiPoint3 {
@@ -8366,7 +8386,7 @@ struct Array {
 bool __cdecl FUN_005f1280(const NiPoint3& a, const NiPoint3& b, const NiPoint3& c, const NiPoint3& d);
 // pdb: NavMeshObstacleManager::GetCellListForObstacle | NavMeshObstacleManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apData, apReturnCellArray
-bool __cdecl FUN_005e6fa0(Ctx* ctx, Array* out)
+bool __cdecl NavMeshObstacleManager_GetCellListForObstacle(Ctx* ctx, Array* out)
 {
     out->Clear();
     World* w = DAT_0107a0d8->FUN_00435750();
@@ -8394,6 +8414,7 @@ bool __cdecl FUN_005e6fa0(Ctx* ctx, Array* out)
 }
 
 // @f3 0x005e8fd0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <windows.h>
 namespace task2167 {
 extern __declspec(thread) int DAT_0117c298;
@@ -8405,7 +8426,7 @@ struct MemoryContext {
 extern bool DAT_01074864;
 extern float DAT_01090bac;
 struct PathManager { bool FUN_00606e30(); void FUN_00607520(); void FUN_00607510(); };
-PathManager* __cdecl FUN_0044f4b0();
+PathManager* __cdecl PathManager_QInstance();
 struct World {
 unsigned int unk000;
 unsigned int unk004;
@@ -8540,7 +8561,7 @@ unsigned int unk204;
 unsigned int unk208;
 unsigned int unk20c;
 bool ready;
-void FUN_005cbe40();
+void NavMeshRender_UpdateRenderOnlyNavMeshes();
 };
 extern World* DAT_01074570;
 struct StateMachine {
@@ -8620,15 +8641,15 @@ unsigned int unk128;
 unsigned int unk12c;
 int state;
 float time;
-    void FUN_005e8fd0();
-    unsigned FUN_005e3120(); unsigned FUN_005e3160();
-    void FUN_005e5610(); bool FUN_005e47c0(); void FUN_005e5de0(); void FUN_005e74f0();
-    void FUN_005e6a60(); void FUN_005e8a10(); void FUN_005e5e60(); void FUN_005e8390();
+    void NavMeshObstacleManager_Update();
+    unsigned NavMeshObstacleManager_GetProcessedTaskCount(); unsigned NavMeshObstacleManager_GetBackgroundTaskCount();
+    void NavMeshObstacleManager_ReconnectPortals(); bool FUN_005e47c0(); void FUN_005e5de0(); void FUN_005e74f0();
+    void NavMeshObstacleManager_ProcessRemovedReferences(); void NavMeshObstacleManager_ProcessNewReferences(); void FUN_005e5e60(); void FUN_005e8390();
     void FUN_005e4850(); void FUN_005e4810(); void FUN_005e80b0(); void FUN_005e7ed0();
     void FUN_005e7d90(); void FUN_005e81f0();
 };
 // pdb: NavMeshObstacleManager::Update | NavMeshObstacleManager.obj | fnv360_0822_retail, call_gap, low
-void StateMachine::FUN_005e8fd0()
+void StateMachine::NavMeshObstacleManager_Update()
 {
     MemoryContext context;
     if (!DAT_01074864) return;
@@ -8637,30 +8658,30 @@ void StateMachine::FUN_005e8fd0()
     time -= DAT_01090bac;
     switch (state) {
     case 0: {
-        FUN_005e6a60(); FUN_005e8a10(); FUN_005e5e60(); FUN_005e8390(); FUN_005e4850(); FUN_005e4810();
+        NavMeshObstacleManager_ProcessRemovedReferences(); NavMeshObstacleManager_ProcessNewReferences(); FUN_005e5e60(); FUN_005e8390(); FUN_005e4850(); FUN_005e4810();
         if (rebuild) { FUN_005e80b0(); rebuild = false; }
         else { FUN_005e7ed0(); FUN_005e7d90(); }
         FUN_005e81f0();
-        unsigned completed = FUN_005e3120();
-        unsigned background = FUN_005e3160();
+        unsigned completed = NavMeshObstacleManager_GetProcessedTaskCount();
+        unsigned background = NavMeshObstacleManager_GetBackgroundTaskCount();
         bool advance = false;
         if (pending > 0) {
             if (background > 0) {
                 if (background == completed && time <= 0.0) advance = true;
             } else if (time <= 0.0) advance = true;
         } else if (background > 0 && background == completed && time <= 0.0) advance = true;
-        if (advance) { FUN_0044f4b0()->FUN_00607510(); state = 1; }
+        if (advance) { PathManager_QInstance()->FUN_00607510(); state = 1; }
         break;
     }
     case 1:
-        if (FUN_0044f4b0()->FUN_00606e30()) {
-            FUN_005e3120();
-            if (FUN_005e3160() > 0) { FUN_005e5610(); changed = FUN_005e47c0(); FUN_005e5de0(); }
+        if (PathManager_QInstance()->FUN_00606e30()) {
+            NavMeshObstacleManager_GetProcessedTaskCount();
+            if (NavMeshObstacleManager_GetBackgroundTaskCount() > 0) { NavMeshObstacleManager_ReconnectPortals(); changed = FUN_005e47c0(); FUN_005e5de0(); }
             FUN_005e74f0();
-            FUN_0044f4b0()->FUN_00607520();
+            PathManager_QInstance()->FUN_00607520();
             time = 0.5f;
             state = 0;
-            if (changed && DAT_01074570->ready) DAT_01074570->FUN_005cbe40();
+            if (changed && DAT_01074570->ready) DAT_01074570->NavMeshRender_UpdateRenderOnlyNavMeshes();
         }
         break;
     }
@@ -8671,7 +8692,7 @@ void StateMachine::FUN_005e8fd0()
 // @f3 0x005e7120
 #include <windows.h>
 namespace n5e7120 {
-struct Heap { void* FUN_0086bcb0(); };
+struct Heap { void* MemoryManager_GetThreadScrapHeap(); };
 extern Heap DAT_01090a78;
 extern double dbl_00dcc598;
 struct Allocator { void Free(void* p); };
@@ -8702,7 +8723,7 @@ struct Base {
 struct Group;
 struct Derived : Base {
     __forceinline Derived(int n) {
-        m_pAlloc = DAT_01090a78.FUN_0086bcb0();
+        m_pAlloc = DAT_01090a78.MemoryManager_GetThreadScrapHeap();
         Init(n);
     }
     virtual ~Derived();
@@ -8724,22 +8745,22 @@ struct Smart {
     Resource* operator->() const { return object; }
 };
 struct Registry { unsigned unk00,unk04; unsigned size; unsigned GetSize() const { return size; } Smart FUN_0043c300(unsigned); };
-struct Group { Registry* FUN_007e55b0(); };
+struct Group { Registry* DetailedActorPathHandler_GetMoveMode(); };
 struct Obj { unsigned unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c, unk50, unk54; Vec3 p58; Vec3 p64; };
 struct Data { Obj* m0; };
-struct Sink { void FUN_0041a4b0(const Smart&); };
-bool __cdecl FUN_005e6fa0(Data* d, Derived* arr);
+struct Sink { void BSSimpleArray_Add(const Smart&); };
+bool __cdecl NavMeshObstacleManager_GetCellListForObstacle(Data* d, Derived* arr);
 bool __cdecl FUN_005f1280(Vec3* a, Vec3* b, Vec3* c, Vec3* d);
 // pdb: NavMeshObstacleManager::GetNavMeshListForObstacle | NavMeshObstacleManager.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apData, apReturnNavMeshArray
-bool __cdecl FUN_005e7120(Data* d, Sink* s)
+bool __cdecl NavMeshObstacleManager_GetNavMeshListForObstacle(Data* d, Sink* s)
 {
     Derived arr(32);
-    if (FUN_005e6fa0(d, &arr))
+    if (NavMeshObstacleManager_GetCellListForObstacle(d, &arr))
     {
         for (unsigned i = 0; i < arr.m_nSize; i++)
         {
-            Registry* list = arr[i]->FUN_007e55b0();
+            Registry* list = arr[i]->DetailedActorPathHandler_GetMoveMode();
             if (list)
             {
                 for (unsigned j = 0; j < list->GetSize(); j++)
@@ -8750,7 +8771,7 @@ bool __cdecl FUN_005e7120(Data* d, Sink* s)
                     {
                         b.z = (float)(b.z + dbl_00dcc598);
                         if (FUN_005f1280(&a, &b, &d->m0->p58, &d->m0->p64))
-                            s->FUN_0041a4b0(list->FUN_0043c300(j));
+                            s->BSSimpleArray_Add(list->FUN_0043c300(j));
                     }
                 }
             }
@@ -8765,7 +8786,7 @@ namespace NativeScrapCtor005eb4b0 {
 struct Base;
 struct Table {void* unk00;void* (__thiscall* allocate)(Base*,unsigned);void (__thiscall* release)(Base*,void*);};
 extern Table DAT_00dd8fe4,DAT_00e01ed8;
-struct Heap {void* FUN_0086bcb0();};extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_GetThreadScrapHeap();};extern Heap DAT_01090a78;
 struct Base {Table* vtable;void* data;unsigned count,capacity;
  Base():data(0),count(0),capacity(0){}
  ~Base(){vtable=&DAT_00dd8fe4;if(data){vtable->release(this,data);data=0;capacity=0;count=0;}}
@@ -8775,7 +8796,7 @@ struct FUN_005eb4b0:Base {void* allocator;FUN_005eb4b0(unsigned,unsigned,void*);
 // pdb params: aiReserveSize, aiInitialSize, apHeap
 FUN_005eb4b0::FUN_005eb4b0(unsigned initialCapacity,unsigned initialCount,void* memory){
  vtable=&DAT_00e01ed8;
- allocator=memory?memory:DAT_01090a78.FUN_0086bcb0();
+ allocator=memory?memory:DAT_01090a78.MemoryManager_GetThreadScrapHeap();
  data=0;count=0;capacity=0;
  unsigned allocationCount=initialCapacity;
  if(initialCount>allocationCount)allocationCount=initialCount;
@@ -8789,7 +8810,7 @@ namespace NativeScrapCtor005eb8d0 {
 struct Base;
 struct Table {void* unk00;void* (__thiscall* allocate)(Base*,unsigned);void (__thiscall* release)(Base*,void*);};
 extern Table DAT_00e01e9c,DAT_00e01f14;
-struct Heap {void* FUN_0086bcb0();};extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_GetThreadScrapHeap();};extern Heap DAT_01090a78;
 struct Base {Table* vtable;void* data;unsigned count,capacity;
  Base():data(0),count(0),capacity(0){}
  ~Base(){vtable=&DAT_00e01e9c;if(data){vtable->release(this,data);data=0;capacity=0;count=0;}}
@@ -8799,7 +8820,7 @@ struct FUN_005eb8d0:Base {void* allocator;FUN_005eb8d0(unsigned,unsigned,void*);
 // pdb params: aiReserveSize, aiInitialSize, apHeap
 FUN_005eb8d0::FUN_005eb8d0(unsigned initialCapacity,unsigned initialCount,void* memory){
  vtable=&DAT_00e01f14;
- allocator=memory?memory:DAT_01090a78.FUN_0086bcb0();
+ allocator=memory?memory:DAT_01090a78.MemoryManager_GetThreadScrapHeap();
  data=0;count=0;capacity=0;
  unsigned allocationCount=initialCapacity;
  if(initialCount>allocationCount)allocationCount=initialCount;
@@ -8809,6 +8830,7 @@ FUN_005eb8d0::FUN_005eb8d0(unsigned initialCapacity,unsigned initialCount,void* 
 }
 
 // @f3 0x005f3f90
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005f3f90 {
 struct Vector3 { float x, y, z; };
 struct TlsBlock {
@@ -8935,21 +8957,21 @@ struct Big {
     int unk1FE0; int unk1FE4; int unk1FE8; int unk1FEC; int unk1FF0; int unk1FF4; int unk1FF8; int unk1FFC; int unk2000; int unk2004; int unk2008; int unk200C; int unk2010; int unk2014; int unk2018; int unk201C; int unk2020; int unk2024; int unk2028; int unk202C; int unk2030; int unk2034; int unk2038; int unk203C;
     int unk2040; int unk2044; int unk2048; int unk204C; int unk2050; int unk2054; int unk2058; int unk205C; int unk2060; int unk2064; int unk2068; int unk206C; int unk2070; int unk2074; int unk2078; int unk207C; int unk2080; int unk2084; int unk2088; int unk208C; int unk2090; int unk2094; int unk2098; int unk209C;
     int unk20A0; int unk20A4; int unk20A8; int unk20AC; int unk20B0; int unk20B4;
-    void FUN_0060f170(); void FUN_0060f1f0();
-    bool FUN_0060fa90(Loc* a1, Loc* a2, PathBuildObj* out, int a4, float f, int a6, int a7);
+    void FUN_0060f170(); void TeleportDoorSearch_Destructor();
+    bool TeleportDoorSearch_BuildNodePath(Loc* a1, Loc* a2, PathBuildObj* out, int a4, float f, int a6, int a7);
     Big() { FUN_0060f170(); }
-    ~Big() { FUN_0060f1f0(); }
+    ~Big() { TeleportDoorSearch_Destructor(); }
 };
 // pdb: Pathing::BuildTeleportDoorPath | Pathfind.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: aOrigin, aDestination, apRetPath, aRestrictions, afMaxDist, apActorLockData, aeDoorLockDisp
-bool FUN_005f3f90(Loc* a1, Loc* a2, PathBuildObj* out, int a4, float f, int a6, int a7)
+bool Pathing_BuildTeleportDoorPath(Loc* a1, Loc* a2, PathBuildObj* out, int a4, float f, int a6, int a7)
 {
     TlsScope scope;
     Big big;
     out->FUN_0060fe20();
     out->Vertices.SetCapacity(10);
     out->Triangles.SetCapacity(10);
-    bool ok = big.FUN_0060fa90(a1, a2, out, a4, f, a6, a7);
+    bool ok = big.TeleportDoorSearch_BuildNodePath(a1, a2, out, a4, f, a6, a7);
     if (ok) {
         Vector3 tmp1 = a1->pos;
         out->start = tmp1;
@@ -8962,9 +8984,9 @@ bool FUN_005f3f90(Loc* a1, Loc* a2, PathBuildObj* out, int a4, float f, int a6, 
 }   // namespace f3m_005f3f90
 
 // @f3 0x005fc160
-// Proposed name (inferred, medium confidence): PathingAvoidNodeArray::ComputeCenter
+// name: inferred, medium confidence: PathingAvoidNodeArray::ComputeCenter
 struct NormalProxy {
-    float FUN_00457910();
+    float NiPoint3_UnitizeGetLength_2();
 };
 
 namespace f3m_005fc160 {
@@ -8981,7 +9003,7 @@ struct NiPoint3 : NormalProxy {
     NiPoint3& operator/=(float s) { float inv = 1.0f / s; x *= inv; y *= inv; z *= inv; return *this; }
     float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float SqrLength() const { return x * x + y * y + z * z; }
-    float Unitize() { return FUN_00457910(); }
+    float Unitize() { return NiPoint3_UnitizeGetLength_2(); }
 };
 
 extern NiPoint3 DAT_0108ec68;
@@ -9005,11 +9027,11 @@ struct PathingAvoidNodeArray {
     PathingAvoidNode* pBuffer;
     unsigned int uiSize;
     unsigned int uiCapacity;
-    float FUN_005fc160(const NiPoint3& arPoint, NiPoint3& arCenter);
+    float PathingAvoidNodeArray_ComputeCenter(const NiPoint3& arPoint, NiPoint3& arCenter);
 };
 
 
-float PathingAvoidNodeArray::FUN_005fc160(const NiPoint3& arPoint, NiPoint3& arCenter)
+float PathingAvoidNodeArray::PathingAvoidNodeArray_ComputeCenter(const NiPoint3& arPoint, NiPoint3& arCenter)
 {
     float fTotalRadius = 0.0f;
     arCenter = DAT_0108ec68;
@@ -9048,7 +9070,7 @@ float PathingAvoidNodeArray::FUN_005fc160(const NiPoint3& arPoint, NiPoint3& arC
 }
 
 // @f3 0x005ee080
-// Proposed name (inferred, low confidence): PathBuilder::FindExitPoint
+// name: inferred, medium confidence (two separate readings agree): PathBuilder::FindExitPoint
 #include <math.h>
 #include <float.h>
 
@@ -9104,10 +9126,10 @@ struct NavMesh {
     NavMeshTriangle* pTriangles;
     void IncRefCount() { ref1C.IncRefCount(); }
     void DecRefCount() { ref1C.DecRefCount(); }
-    bool FUN_005bd410(const NiPoint3& ar_Location, float af_Radius, unsigned short* ap_usTriangle, int* ap_iEdgeIndex, bool ab_AllowWater);
-    void FUN_005b8960(unsigned short a_usTriangle, int a_iEdgeIndex, NiPoint3& ar_Vertex0, NiPoint3& ar_Vertex1);
-    void* FUN_005b8480();
-    NavMeshInfo* FUN_005b84c0();
+    bool FindClosestOpenEdgeForLocation(const NiPoint3& ar_Location, float af_Radius, unsigned short* ap_usTriangle, int* ap_iEdgeIndex, bool ab_AllowWater);
+    void NavMesh_GetEdgeVertices_2(unsigned short a_usTriangle, int a_iEdgeIndex, NiPoint3& ar_Vertex0, NiPoint3& ar_Vertex1);
+    void* NavMesh_GetParentCell();
+    NavMeshInfo* NavMesh_GetNavMeshInfo();
     void FUN_005c1280(NavMeshInfo* ap_Info, TriArr* ap_Triangles);
     NavMeshTriangle* GetTriangle(unsigned short a_usTriangle) { return &pTriangles[a_usTriangle]; }
     NiPoint3 FUN_004d45e0(unsigned short a_usTriangle) const {
@@ -9122,7 +9144,7 @@ struct NavMesh {
     }
 };
 
-void __cdecl FUN_005b87d0(NiPointer<NavMesh>* ap_spNavMesh, NavMesh* ap_NavMesh) {
+void __cdecl NavMeshPtr_MakeNavMeshPtr(NiPointer<NavMesh>* ap_spNavMesh, NavMesh* ap_NavMesh) {
     NiPointer<NavMesh> spNavMesh(ap_NavMesh);
     *ap_spNavMesh = spNavMesh;
 }
@@ -9139,7 +9161,7 @@ struct NavMeshInfo {
     bool GetNavMesh(NiPointer<NavMesh>& ar_spNavMesh) const {
         if (GetDisabled())
             return false;
-        FUN_005b87d0(&ar_spNavMesh, pNavMesh);
+        NavMeshPtr_MakeNavMeshPtr(&ar_spNavMesh, pNavMesh);
         return ar_spNavMesh.m_pObject != 0;
     }
 };
@@ -9160,8 +9182,8 @@ struct PathingLocation {
     PathingLocation(const NiPoint3& ar_Location, const NavMeshInfo* ap_NavMesh, unsigned short a_usTriangle);
     ~PathingLocation() { m_vtable = &DAT_00dc4dc0; }
     PathingLocation& FUN_005fc480(const PathingLocation& ar_Other);
-    void FUN_005fdde0();
-    NavMeshInfo* FUN_005fcbf0();
+    void PathingLocation_ResolveNavMeshInfoOnly();
+    NavMeshInfo* PathingLocation_GetBestNavMeshInfo();
     NiPoint3 GetLocation() const { return Location; }
 };
 
@@ -9203,35 +9225,35 @@ struct ThisCls {
     Request* m_00;
     int m_04;
     int m_08;
-    bool FUN_005ee080(ArgObj* a0, ArgObj* a1, PathingLocation* apOutLocation);
+    bool PathBuilder_FindExitPoint(ArgObj* a0, ArgObj* a1, PathingLocation* apOutLocation);
 };
 
-bool ThisCls::FUN_005ee080(ArgObj* a0, ArgObj* a1, PathingLocation* apOutLocation)
+bool ThisCls::PathBuilder_FindExitPoint(ArgObj* a0, ArgObj* a1, PathingLocation* apOutLocation)
 {
-    a0->FUN_00717e50()->FUN_005fdde0();
+    a0->FUN_00717e50()->PathingLocation_ResolveNavMeshInfoOnly();
     NiPointer<NavMesh> navPtr;
-    if (!a0->FUN_00717e50()->FUN_005fcbf0()->GetNavMesh(navPtr))
+    if (!a0->FUN_00717e50()->PathingLocation_GetBestNavMeshInfo()->GetNavMesh(navPtr))
         return false;
     if (IsFlag2((const int*)a0))
     {
         unsigned short wIdxW;
         int iIdxT;
         float zlen;
-        zlen = (a1->FUN_00717e50()->GetLocation() - a0->FUN_00717e50()->FUN_005fcbf0()->m_10).Length();
+        zlen = (a1->FUN_00717e50()->GetLocation() - a0->FUN_00717e50()->PathingLocation_GetBestNavMeshInfo()->m_10).Length();
         wIdxW = 0xffff;
         iIdxT = -1;
-        if (navPtr->FUN_005bd410(a1->FUN_00717e50()->GetLocation(), zlen * 2.0, &wIdxW, &iIdxT, 0))
+        if (navPtr->FindClosestOpenEdgeForLocation(a1->FUN_00717e50()->GetLocation(), zlen * 2.0, &wIdxW, &iIdxT, 0))
         {
             NiPoint3 upt4c;
             NiPoint3 pt34G;
-            navPtr->FUN_005b8960(wIdxW, iIdxT, upt4c, pt34G);
+            navPtr->NavMesh_GetEdgeVertices_2(wIdxW, iIdxT, upt4c, pt34G);
             NiPoint3 wpt28 = navPtr->FUN_004d45e0(wIdxW);
             NiPoint3 xtmp40 = (upt4c + pt34G) * 0.45f + wpt28 * 0.1f;
             float vf50;
-            vf50 = DAT_0107a0d8->TES_GetWaterHeight(&xtmp40, navPtr->FUN_005b8480());
+            vf50 = DAT_0107a0d8->TES_GetWaterHeight(&xtmp40, navPtr->NavMesh_GetParentCell());
             if (vf50 + 25.0 > xtmp40.z)
                 xtmp40.z = vf50;
-            apOutLocation->FUN_005fc480(PathingLocation(xtmp40, navPtr->FUN_005b84c0(), wIdxW));
+            apOutLocation->FUN_005fc480(PathingLocation(xtmp40, navPtr->NavMesh_GetNavMeshInfo(), wIdxW));
             return true;
         }
     }
@@ -9244,7 +9266,7 @@ bool ThisCls::FUN_005ee080(ArgObj* a0, ArgObj* a1, PathingLocation* apOutLocatio
         float tlen2;
         NavMeshTriangle* ttri;
         float rf94;
-        navPtr->FUN_005c1280(a1->FUN_00717e50()->FUN_005fcbf0(), &zarr);
+        navPtr->FUN_005c1280(a1->FUN_00717e50()->PathingLocation_GetBestNavMeshInfo(), &zarr);
         bestIdxz = 0xffff;
         ubest = FLT_MAX;
         ui = 0;
@@ -9264,10 +9286,10 @@ bool ThisCls::FUN_005ee080(ArgObj* a0, ArgObj* a1, PathingLocation* apOutLocatio
         if (bestIdxz != 0xffff)
         {
             NiPoint3 pt90N = navPtr->FUN_004d45e0((unsigned short)bestIdxz);
-            rf94 = DAT_0107a0d8->TES_GetWaterHeight(&pt90N, navPtr->FUN_005b8480());
+            rf94 = DAT_0107a0d8->TES_GetWaterHeight(&pt90N, navPtr->NavMesh_GetParentCell());
             if (rf94 + 25.0 > pt90N.z)
                 pt90N.z = rf94;
-            apOutLocation->FUN_005fc480(PathingLocation(pt90N, a0->FUN_00717e50()->FUN_005fcbf0(), (unsigned short)bestIdxz));
+            apOutLocation->FUN_005fc480(PathingLocation(pt90N, a0->FUN_00717e50()->PathingLocation_GetBestNavMeshInfo(), (unsigned short)bestIdxz));
             return true;
         }
     }
@@ -9277,7 +9299,7 @@ bool ThisCls::FUN_005ee080(ArgObj* a0, ArgObj* a1, PathingLocation* apOutLocatio
 }
 
 // @f3 0x005e4890
-// Proposed name (inferred, medium confidence): NavMeshObstacleManager::CreateBoundingBox3DNode
+// name: inferred, medium confidence: NavMeshObstacleManager::CreateBoundingBox3DNode
 namespace f3m_005e4890 {
 namespace f3m_005e4890 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -9396,11 +9418,11 @@ NiAVObject* __cdecl FUN_00479f20(NiPoint3& a, NiPoint3& b, NiPoint3& c, NiPoint3
 class NavMeshObstacleManager
 {
 public:
-    void FUN_005e4890(NiPointer<ObstacleData>& aspObstacleData, NiPointer<NiAVObject>& spResult);
+    void NavMeshObstacleManager_CreateBoundingBox3DNode(NiPointer<ObstacleData>& aspObstacleData, NiPointer<NiAVObject>& spResult);
 };
 
 // FNV twin: NavMeshObstacleManager::CreateObstacleBox (fnv 0x006c5840).
-void NavMeshObstacleManager::FUN_005e4890(NiPointer<ObstacleData>& aspObstacleData, NiPointer<NiAVObject>& spResult)
+void NavMeshObstacleManager::NavMeshObstacleManager_CreateBoundingBox3DNode(NiPointer<ObstacleData>& aspObstacleData, NiPointer<NiAVObject>& spResult)
 {
     NiColorA kBoxColor(1.0f, 0.0f, 1.0f, 0.5f);
     NiPoint3 kCorner0(aspObstacleData->kMinBounds.x, aspObstacleData->kMinBounds.y, aspObstacleData->kMinBounds.z);
@@ -9447,7 +9469,7 @@ struct NavMesh {
     void IncRefCount() { ref1C.IncRefCount(); }
     void DecRefCount() { ref1C.DecRefCount(); }
     Vec3 FUN_004d45e0(unsigned short triangle) const;
-    NavMeshInfo* FUN_005b84c0();
+    NavMeshInfo* NavMesh_GetNavMeshInfo();
 };
 struct PathingLocation {
     void* vtable;
@@ -9459,8 +9481,8 @@ struct PathingLocation {
     unsigned int cellKey;
     unsigned short triangle;
     unsigned char flags;
-    bool FUN_005fcc10();
-    bool FUN_005fc8f0(NiPointer<NavMesh>& mesh, unsigned short& triangle);
+    bool PathingLocation_ResolveToClosestNavmeshAndTriangle();
+    bool PathingLocation_GetNavMeshAndTriangle(NiPointer<NavMesh>& mesh, unsigned short& triangle);
     Vec3 GetLocation() const { return location; }
 };
 struct PathingRequest {
@@ -9790,29 +9812,29 @@ struct DetailedBuilder {
     unsigned int unk00a0, unk00a4, unk00a8, unk00ac, unk00b0, unk00b4;
     DetailedBuilder();
     ~DetailedBuilder();
-    void FUN_0060ebd0(PathingRequest* request, MeshRoute& route, TransitionRoute& transitions, const Vec3& start, const Vec3& end, PathingSolution* solution, unsigned int flags, bool smooth);
+    void PathSmoother_SmoothPath(PathingRequest* request, MeshRoute& route, TransitionRoute& transitions, const Vec3& start, const Vec3& end, PathingSolution* solution, unsigned int flags, bool smooth);
 };
 
 // pdb: Pathing::BuildPathToSafeStraightLine | Pathfind.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apRequest, apSolution
-bool __cdecl FUN_005f4990(PathingRequest* request, PathingSolution* result)
+bool __cdecl Pathing_BuildPathToSafeStraightLine(PathingRequest* request, PathingSolution* result)
 {
     AllocTagScope scope;
-    if (!request->GetStart()->FUN_005fcc10())
+    if (!request->GetStart()->PathingLocation_ResolveToClosestNavmeshAndTriangle())
         return false;
     NiPointer<NavMesh> startMesh;
     unsigned short startTriangle = 0xffff;
-    if (!request->GetStart()->FUN_005fc8f0(startMesh, startTriangle))
+    if (!request->GetStart()->PathingLocation_GetNavMeshAndTriangle(startMesh, startTriangle))
         return false;
     MeshTriangle s;
     s.mesh = startMesh;
     s.triangle = startTriangle;
     Vec3 p = request->GetStart()->GetLocation();
-    if (!request->GetGoal()->FUN_005fcc10())
+    if (!request->GetGoal()->PathingLocation_ResolveToClosestNavmeshAndTriangle())
         return false;
     NiPointer<NavMesh> goalMesh;
     unsigned short goalTriangle = 0xffff;
-    if (!request->GetGoal()->FUN_005fc8f0(goalMesh, goalTriangle))
+    if (!request->GetGoal()->PathingLocation_GetNavMeshAndTriangle(goalMesh, goalTriangle))
         return false;
     MeshTriangle b;
     b.mesh = goalMesh;
@@ -9824,13 +9846,13 @@ bool __cdecl FUN_005f4990(PathingRequest* request, PathingSolution* result)
         return false;
     RouteRecord h = route.GetAt(route.GetSize() - 1);
     Vec3 e = h.mesh->FUN_004d45e0(h.triangle);
-    result->FUN_005ec000(p, s.mesh->FUN_005b84c0());
-    result->FUN_005ec000(e, h.mesh->FUN_005b84c0());
+    result->FUN_005ec000(p, s.mesh->NavMesh_GetNavMeshInfo());
+    result->FUN_005ec000(e, h.mesh->NavMesh_GetNavMeshInfo());
     result->beginIndex = 0;
     result->endIndex = 1;
     DetailedBuilder builder;
     SmoothRoute smooth(32, 0, 0);
-    builder.FUN_0060ebd0(request, route, transitions, p, e, result, 0, true);
+    builder.PathSmoother_SmoothPath(request, route, transitions, p, e, result, 0, true);
     result->beginIndex = 0;
     result->endIndex = result->GetCount() - 1;
     return true;
@@ -9839,6 +9861,7 @@ bool __cdecl FUN_005f4990(PathingRequest* request, PathingSolution* result)
 }   // namespace f3m_005f4990
 
 // @f3 0x005fe990
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005fe990 {
 namespace n5fe990 {
 struct Counter {
@@ -9863,7 +9886,7 @@ struct Resource {
     void DecRefCount() { counter.Release(); }
     Indices* FUN_005b84f0(int key);
 };
-__declspec(noalias) void FUN_005b87d0(NiPointer<Resource>* out, void* source);
+__declspec(noalias) void NavMeshPtr_MakeNavMeshPtr(NiPointer<Resource>* out, void* source);
 struct Source {
     int unk00;
     int unk04;
@@ -9907,16 +9930,16 @@ struct Owner {
     {
         if ((char)(source->flags >> 4) & 1)
             return false;
-        FUN_005b87d0(out, source->unk54);
+        NavMeshPtr_MakeNavMeshPtr(out, source->unk54);
         bool ok = out->m_pObject != 0;
         return ok;
     }
-    bool FUN_005fe990(Lookup** lookup);
+    bool PathingLOSGridCell_SetSeenTrianglesFromLOSMap(Lookup** lookup);
 };
 }
 // pdb: PathingLOSGridCell::SetSeenTrianglesFromLOSMap | PathingLOSGridMap.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aspLOSMap
-bool n5fe990::Owner::FUN_005fe990(Lookup** lookup)
+bool n5fe990::Owner::PathingLOSGridCell_SetSeenTrianglesFromLOSMap(Lookup** lookup)
 {
     int k = source->unk00;
     unsigned char* table = (*lookup)->FUN_005ffe10(k);
@@ -9951,7 +9974,7 @@ bool n5fe990::Owner::FUN_005fe990(Lookup** lookup)
 namespace f3m_005e2a10 {
 extern unsigned int DAT_00e27ed4;
 
-bool __cdecl FUN_005dd580(const NiPoint3& ar_P1, const NiPoint3& ar_P2, const NiPoint3& ar_P3, const NiPoint3& ar_P4, NiPoint3* ap_Result);
+bool __cdecl NavMeshMath_Find2DIntersection_2(const NiPoint3& ar_P1, const NiPoint3& ar_P2, const NiPoint3& ar_P3, const NiPoint3& ar_P4, NiPoint3* ap_Result);
 
 struct ScrapHeap2110 {
     void* ScrapHeap_Allocate(unsigned int a_uiSize, unsigned int a_uiAlign);
@@ -9964,7 +9987,7 @@ struct RefObject2110 {
 struct RefPtr2110 {
     RefObject2110* m_pObject;
     RefObject2110* Get() { return m_pObject; }
-    void FUN_008e9600(const RefPtr2110& a_rOther);
+    void NiPointer_OperatorAssign_4(const RefPtr2110& a_rOther);
 };
 
 struct EdgeData2110 {
@@ -10037,7 +10060,7 @@ inline float GetSquaredXYLength2110(const NiPoint3& a) {
 }
 
 // pdb: NavMeshObstacleCutter::SplitEdges | NavMeshObstacleCutter.obj | fnv360_0721_beta, objrun, medium
-void NavMeshObstacleCutter::FUN_005e2110() {
+void NavMeshObstacleCutter::SplitEdges() {
 
 
     for (unsigned int i = 0; i < Edges.GetSize(); ++i) {
@@ -10059,7 +10082,7 @@ void NavMeshObstacleCutter::FUN_005e2110() {
             if (pC == pA || pD == pA || pC == pB || pD == pB)
                 continue;
             NiPoint3 kCrossing;
-            if (FUN_005dd580(*pPosC, *pPosD, *pPosA, *pPosB, &kCrossing)) {
+            if (NavMeshMath_Find2DIntersection_2(*pPosC, *pPosD, *pPosA, *pPosB, &kCrossing)) {
                 double fTolerance = 0.0001f;
                 bool bSplitFirst = false;
                 bool bSplitSecond = false;
@@ -10107,8 +10130,8 @@ void NavMeshObstacleCutter::FUN_005e2110() {
                         pFirstA->bStartFlag = true;
                     if (pFirst->bEndFlag)
                         pFirstB->bEndFlag = true;
-                    pFirstA->spReference.FUN_008e9600(pFirst->spReference);
-                    pFirstB->spReference.FUN_008e9600(pFirst->spReference);
+                    pFirstA->spReference.NiPointer_OperatorAssign_4(pFirst->spReference);
+                    pFirstB->spReference.NiPointer_OperatorAssign_4(pFirst->spReference);
                 }
                 if (bSplitSecond) {
                     pSecondA = ((Cutter2110*)this)->FUN_005df800(pC, pIntersection, pSecond->iType);
@@ -10125,8 +10148,8 @@ void NavMeshObstacleCutter::FUN_005e2110() {
                         pSecondA->bStartFlag = true;
                     if (pSecond->bEndFlag)
                         pSecondB->bEndFlag = true;
-                    pSecondA->spReference.FUN_008e9600(pSecond->spReference);
-                    pSecondB->spReference.FUN_008e9600(pSecond->spReference);
+                    pSecondA->spReference.NiPointer_OperatorAssign_4(pSecond->spReference);
+                    pSecondB->spReference.NiPointer_OperatorAssign_4(pSecond->spReference);
                 }
                 if (bSplitFirst && bSplitSecond) {
                     if (i > j) {
@@ -10178,8 +10201,8 @@ void NavMeshObstacleCutter::FUN_005e2110() {
 
 // @f3 0x005ff1d0
 namespace n5ff1d0 {
-struct Node { void* FUN_005b84c0(); unsigned int FUN_005b84e0(); };
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Node { void* NavMesh_GetNavMeshInfo(); unsigned int FUN_005b84e0(); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct List {
     virtual ~List() {}
@@ -10194,8 +10217,8 @@ struct Elem {
     void* val;
     unsigned int idx;
     Elem(void* v, unsigned int i) { f0 = 0; val = v; idx = i; }
-    static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct Arr {
     virtual void v0(); virtual Elem** Allocate(unsigned int n);
@@ -10225,11 +10248,11 @@ struct Arr {
         size++;
         data[size - 1] = e;
     }
-    void FUN_005ff1d0(Node** src);
+    void PathingLOSGrid_Setup(Node** src);
 };
 // pdb: PathingLOSGrid::Setup | PathingLOSGridMap.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aspNavMesh
-void Arr::FUN_005ff1d0(Node** src)
+void Arr::PathingLOSGrid_Setup(Node** src)
 {
     unsigned int n = (*src)->FUN_005b84e0();
     if (cached && size == n)
@@ -10238,12 +10261,13 @@ void Arr::FUN_005ff1d0(Node** src)
         size = 0;
     SetCap(n);
     for (unsigned int i = 0; i < n; i++)
-        Add(new Elem((*src)->FUN_005b84c0(), i));
-    cached = (Node*)(*src)->FUN_005b84c0();
+        Add(new Elem((*src)->NavMesh_GetNavMeshInfo(), i));
+    cached = (Node*)(*src)->NavMesh_GetNavMeshInfo();
 }
 }
 
 // @f3 0x005e0720
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005e0720 {
 namespace f3m_005e0720 {
 using f3m_005e2a10::FUN_005e0390;
@@ -10251,7 +10275,7 @@ using f3m_005e2a10::VertexArray;
 using f3m_005e2a10::TriangleArray;
 
 struct NavMesh5e0720 : f3m_005e2a10::NavMesh {
-    void FUN_005be830(unsigned short a_usFirst, unsigned short a_usLast);
+    void NavMesh_RemoveTrianglesFromGrid(unsigned short a_usFirst, unsigned short a_usLast);
 };
 
 __forceinline void Grow(VertexArray& a, unsigned int n, unsigned int m) { a.FUN_0079ecc0(n, m); }
@@ -10290,17 +10314,17 @@ public:
     NavMesh5e0720* pNavMesh;
     int unk04;
     FUN_005e0390* pUndoData;
-    bool FUN_005e0720(NavMesh5e0720* a_pNavMesh, FUN_005e0390* a_pUndoData);
+    bool NavMeshObstacleCutter_ResetNavMeshFromObstacleUndoData(NavMesh5e0720* a_pNavMesh, FUN_005e0390* a_pUndoData);
 };
 
 // pdb: NavMeshObstacleCutter::ResetNavMeshFromObstacleUndoData | NavMeshObstacleCutter.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apNavMesh, apUndoData
-bool Cutter5e0720::FUN_005e0720(NavMesh5e0720* a_pNavMesh, FUN_005e0390* a_pUndoData)
+bool Cutter5e0720::NavMeshObstacleCutter_ResetNavMeshFromObstacleUndoData(NavMesh5e0720* a_pNavMesh, FUN_005e0390* a_pUndoData)
 {
     pNavMesh = a_pNavMesh;
     pUndoData = a_pUndoData;
     if (a_pUndoData->iAddedTriangleCount != 0) {
-        a_pNavMesh->FUN_005be830(
+        a_pNavMesh->NavMesh_RemoveTrianglesFromGrid(
             (unsigned short)a_pUndoData->iFirstAddedTriangleIndex,
             (unsigned short)(a_pUndoData->iFirstAddedTriangleIndex + a_pUndoData->iAddedTriangleCount - 1));
     }
@@ -10312,6 +10336,7 @@ bool Cutter5e0720::FUN_005e0720(NavMesh5e0720* a_pNavMesh, FUN_005e0390* a_pUndo
 }   // namespace f3m_005e0720
 
 // @f3 0x005f42a0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005f42a0 {
 namespace f3m_005f42a0 {
 
@@ -10351,14 +10376,14 @@ public:
     unsigned int count;
     unsigned int capacity;
     void FUN_005f1350(Elem5f42a0* elements, unsigned int number);
-    void FUN_005f13e0(Elem5f42a0* destination, Elem5f42a0* source, unsigned int number);
+    void BSSimpleArray__MoveItems_5(Elem5f42a0* destination, Elem5f42a0* source, unsigned int number);
     unsigned int FUN_005f2550();
-    void FUN_005f42a0(unsigned int index, const Elem5f42a0& item);
+    void BSSimpleArray_Insert(unsigned int index, const Elem5f42a0& item);
 };
 
 // pdb: BSSimpleArray<PathingCoverLocation,1024>::Insert | Pathfind.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiIndex, aValue
-void Array5f42a0::FUN_005f42a0(unsigned int index, const Elem5f42a0& item)
+void Array5f42a0::BSSimpleArray_Insert(unsigned int index, const Elem5f42a0& item)
 {
     if (index == count)
     {
@@ -10371,17 +10396,17 @@ void Array5f42a0::FUN_005f42a0(unsigned int index, const Elem5f42a0& item)
     {
         unsigned int newCapacity = capacity > 0x400 ? capacity + 0x400 : capacity * 2;
         Elem5f42a0* newData = (Elem5f42a0*)Allocate(newCapacity);
-        FUN_005f13e0(newData, data, index);
+        BSSimpleArray__MoveItems_5(newData, data, index);
         Elem5f42a0* slot = &newData[index];
         FUN_005f1350(slot, 1);
-        FUN_005f13e0(slot + 1, &data[index], count - index);
+        BSSimpleArray__MoveItems_5(slot + 1, &data[index], count - index);
         Free(data);
         data = newData;
         capacity = newCapacity;
     }
     else
     {
-        FUN_005f13e0(&data[index] + 1, &data[index], count - index);
+        BSSimpleArray__MoveItems_5(&data[index] + 1, &data[index], count - index);
         FUN_005f1350(&data[index], 1);
     }
     ++count;
@@ -10413,11 +10438,11 @@ struct Object5fb8c0
     virtual unsigned int GetType();
 };
 
-bool __cdecl FUN_005f8210(Object5fb8c0* object, void* context);
-bool __cdecl FUN_005fb040(Object5fb8c0* object, void* context);
-bool __cdecl FUN_005f45c0(Object5fb8c0* object, void* context);
-bool __cdecl FUN_005fb9e0(Object5fb8c0* object, void* context);
-bool __cdecl FUN_005f4990(Object5fb8c0* object, void* context);
+bool __cdecl Pathing_Pathfind(Object5fb8c0* object, void* context);
+bool __cdecl Pathing_BuildFleePath(Object5fb8c0* object, void* context);
+bool __cdecl Pathing_BuildHidePath(Object5fb8c0* object, void* context);
+bool __cdecl Pathing_PathfindLOS(Object5fb8c0* object, void* context);
+bool __cdecl Pathing_BuildPathToSafeStraightLine(Object5fb8c0* object, void* context);
 bool __cdecl FUN_005f8280(Object5fb8c0* object, void* context);
 bool __cdecl FUN_005f89d0(Object5fb8c0* object, void* context);
 
@@ -10427,11 +10452,11 @@ bool __cdecl FUN_005fb8c0(Object5fb8c0* object, void* context)
     MemoryContext5fb8c0 memoryContext;
     switch (object->GetType())
     {
-    case 0: return FUN_005f8210(object, context);
-    case 3: return FUN_005fb040(object, context);
-    case 4: return FUN_005f45c0(object, context);
-    case 5: return FUN_005fb9e0(object, context);
-    case 6: return FUN_005f4990(object, context);
+    case 0: return Pathing_Pathfind(object, context);
+    case 3: return Pathing_BuildFleePath(object, context);
+    case 4: return Pathing_BuildHidePath(object, context);
+    case 5: return Pathing_PathfindLOS(object, context);
+    case 6: return Pathing_BuildPathToSafeStraightLine(object, context);
     case 7: return FUN_005f8280(object, context);
     case 8: return FUN_005f89d0(object, context);
     }
@@ -10488,13 +10513,13 @@ public:
         }
         return 0;
     }
-    __declspec(noalias) void FUN_00ad3cc0(MapItem*& pos, unsigned int& key, OwnedPtr<Group>& val);
+    __declspec(noalias) void NiTMapBase_GetNext_3(MapItem*& pos, unsigned int& key, OwnedPtr<Group>& val);
 };
 class Owner5e80b0 {
 public:
     char pad[0x1c];
     Map map;
-    void FUN_005e77d0(Ptr<Item>& item);
+    void NavMeshObstacleManager_UpdateObstacle(Ptr<Item>& item);
     void FUN_005e80b0();
 };
 }
@@ -10508,16 +10533,17 @@ void Owner5e80b0::FUN_005e80b0()
     while (pos) {
         unsigned int key;
         OwnedPtr<Group> val;
-        map.FUN_00ad3cc0(pos, key, val);
+        map.NiTMapBase_GetNext_3(pos, key, val);
         for (unsigned int i = 0; i < val->count; i++) {
             Ptr<Item> item(val->GetAt(i));
-            FUN_005e77d0(item);
+            NavMeshObstacleManager_UpdateObstacle(item);
         }
     }
 }
 }   // namespace f3m_005e80b0
 
 // @f3 0x005e0bc0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005e2a10 {
 namespace n5e0bc0 {
 __forceinline bool IsCandidate(EdgeInit5e0a* a_pEdge)
@@ -10533,7 +10559,7 @@ __forceinline bool IsCandidate(EdgeInit5e0a* a_pEdge)
 }
 
 // pdb: NavMeshObstacleCutter::CreateRemainingEdges | NavMeshObstacleCutter.obj | fnv360_0822_retail, call_gap, low
-void NavMeshObstacleCutter::FUN_005e0bc0()
+void NavMeshObstacleCutter::CreateRemainingEdges()
 {
     for (unsigned int i = 0; i < Edges.GetSize(); i++) {
         EdgeInit5e0a* pFirst = (EdgeInit5e0a*)Edges[i];
@@ -10559,7 +10585,7 @@ void NavMeshObstacleCutter::FUN_005e0bc0()
                 pEnd = pSecond->pStart;
             } else
                 continue;
-            if (!((CutterHelper5e0a*)this)->FUN_005dfc00(pStart, pEnd))
+            if (!((CutterHelper5e0a*)this)->NavMeshObstacleCutter_CheckPotentialEdgeAgainstRunningEdgeList(pStart, pEnd))
                 continue;
             EdgeInit5e0a* pEdge = (EdgeInit5e0a*)((ScrapHeap5e0a*)&unk0c)->ScrapHeap_Allocate(0x30, DAT_00e27ed4);
             if (pEdge)
@@ -10571,6 +10597,7 @@ void NavMeshObstacleCutter::FUN_005e0bc0()
 }
 
 // @f3 0x005e2690
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005e2a10 {
 struct ObstacleIndexBuffer {
     virtual ~ObstacleIndexBuffer();
@@ -10604,7 +10631,7 @@ struct NavMeshIndexView {
     ObstacleIndexBuffer obstaclePOVs;
 };
 // pdb: NavMeshObstacleCutter::AddNewPOVs | NavMeshObstacleCutter.obj | fnv360_0822_retail, call_gap, low
-void NavMeshObstacleCutter::FUN_005e2690()
+void NavMeshObstacleCutter::AddNewPOVs()
 {
     for (unsigned int i = 0; i < Vertices.iSize; ++i) {
         if (Vertices.pBuffer[i]->bOnObstacle) {
@@ -10617,16 +10644,16 @@ void NavMeshObstacleCutter::FUN_005e2690()
 }
 
 // @f3 0x005f45c0
-// FUN_005f45c0 (0x005f45c0) - PathingRequest route builder (start only).
-// Sibling of the matched FUN_005f4990; the same local set, but only the start
-// location is resolved and the search is FUN_005cf370(request, start, route, transitions).
+// Pathing_BuildHidePath (0x005f45c0) - PathingRequest route builder (start only).
+// Sibling of the matched Pathing_BuildPathToSafeStraightLine; the same local set, but only the start
+// location is resolved and the search is NavMeshSearchHide_BuildNodePath(request, start, route, transitions).
 namespace f3m_005f45c0 {
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
 extern __declspec(thread) int allocContext;
 
-struct Heap { void* FUN_0086bcb0(); };
+struct Heap { void* MemoryManager_GetThreadScrapHeap(); };
 extern Heap DAT_01090a78;
 
 struct AllocTagScope {
@@ -10654,7 +10681,7 @@ struct NavMesh {
     void IncRefCount() { ref1C.IncRefCount(); }
     void DecRefCount() { ref1C.DecRefCount(); }
     Vec3 FUN_004d45e0(unsigned short triangle) const;
-    NavMeshInfo* FUN_005b84c0();
+    NavMeshInfo* NavMesh_GetNavMeshInfo();
 };
 
 template <class T>
@@ -10675,8 +10702,8 @@ struct PathingLocation {
     unsigned int cellKey;
     unsigned short triangle;
     unsigned char flags;
-    bool FUN_005fda30(int flag);
-    bool FUN_005fc8f0(NiPointer<NavMesh>& mesh, unsigned short& triangle);
+    bool PathingLocation_ResolveNavMeshInfo(int flag);
+    bool PathingLocation_GetNavMeshAndTriangle(NiPointer<NavMesh>& mesh, unsigned short& triangle);
     Vec3 GetLocation() const { return location; }
 };
 
@@ -10726,7 +10753,7 @@ public:
         if (initial > 0) size = initial;
     }
     __forceinline MeshRoute(unsigned int cap, unsigned int initial, void* alloc) : Simple() {
-        if (!alloc) alloc = DAT_01090a78.FUN_0086bcb0();
+        if (!alloc) alloc = DAT_01090a78.MemoryManager_GetThreadScrapHeap();
         allocator = alloc;
         Init(initial, cap);
     }
@@ -10745,7 +10772,7 @@ public:
         if (initial > 0) size = initial;
     }
     __forceinline TransitionRoute(unsigned int cap, unsigned int initial, void* alloc) : Simple() {
-        if (!alloc) alloc = DAT_01090a78.FUN_0086bcb0();
+        if (!alloc) alloc = DAT_01090a78.MemoryManager_GetThreadScrapHeap();
         allocator = alloc;
         Init(initial, cap);
     }
@@ -10769,7 +10796,7 @@ struct DetailedBuilder {
     unsigned unk00a0, unk00a4, unk00a8, unk00ac, unk00b0, unk00b4;
     DetailedBuilder();
     ~DetailedBuilder();
-    void FUN_0060ebd0(PathingRequest* request, MeshRoute& route, TransitionRoute& transitions,
+    void PathSmoother_SmoothPath(PathingRequest* request, MeshRoute& route, TransitionRoute& transitions,
                       const Vec3& start, const Vec3& end, PathingSolution* solution,
                       unsigned int flags, bool smooth);
 };
@@ -11040,20 +11067,20 @@ struct SearchState {
     unsigned unk20c0, unk20c4, unk20c8, unk20cc, unk20d0, unk20d4;
     SearchState();
     ~SearchState();
-    bool FUN_005cf370(PathingRequest* request, MeshTriangle& start, MeshRoute& route,
+    bool NavMeshSearchHide_BuildNodePath(PathingRequest* request, MeshTriangle& start, MeshRoute& route,
                       TransitionRoute& transitions);
 };
 
 // pdb: Pathing::BuildHidePath | Pathfind.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apRequest, apSolution
-bool __cdecl FUN_005f45c0(PathingRequest* request, PathingSolution* result)
+bool __cdecl Pathing_BuildHidePath(PathingRequest* request, PathingSolution* result)
 {
     AllocTagScope scope;
-    if (!request->GetStart()->FUN_005fda30(0))
+    if (!request->GetStart()->PathingLocation_ResolveNavMeshInfo(0))
         return false;
     NiPointer<NavMesh> startMesh;
     unsigned short startTriangle = 0xffff;
-    if (!request->GetStart()->FUN_005fc8f0(startMesh, startTriangle))
+    if (!request->GetStart()->PathingLocation_GetNavMeshAndTriangle(startMesh, startTriangle))
         return false;
     MeshTriangle s;
     s.mesh = startMesh;
@@ -11062,17 +11089,17 @@ bool __cdecl FUN_005f45c0(PathingRequest* request, PathingSolution* result)
     SearchState search;
     MeshRoute route(32, 0, 0);
     TransitionRoute transitions(32, 0, 0);
-    if (!search.FUN_005cf370(request, s, route, transitions))
+    if (!search.NavMeshSearchHide_BuildNodePath(request, s, route, transitions))
         return false;
     RouteRecord h = route.GetAt(route.GetSize() - 1);
     Vec3 e = h.mesh->FUN_004d45e0(h.triangle);
-    result->FUN_005ec000(p, s.mesh->FUN_005b84c0());
-    result->FUN_005ec000(e, h.mesh->FUN_005b84c0());
+    result->FUN_005ec000(p, s.mesh->NavMesh_GetNavMeshInfo());
+    result->FUN_005ec000(e, h.mesh->NavMesh_GetNavMeshInfo());
     result->beginIndex = 0;
     result->endIndex = 1;
     DetailedBuilder builder;
     SmoothRoute smooth(32, 0, 0);
-    builder.FUN_0060ebd0(request, route, transitions, p, e, result, 0, true);
+    builder.PathSmoother_SmoothPath(request, route, transitions, p, e, result, 0, true);
     result->beginIndex = 0;
     result->endIndex = result->GetCount() - 1;
     return true;
@@ -11081,6 +11108,7 @@ bool __cdecl FUN_005f45c0(PathingRequest* request, PathingSolution* result)
 }
 
 // @f3 0x005fd1e0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005fd1e0 {
 namespace q173 {
 struct QForm {
@@ -11163,7 +11191,7 @@ struct QForm {
   virtual const char* GetName();
 };
 struct QWorld : QForm {
-  QForm* FUN_005048f0(void* pos);
+  QForm* TESWorldSpace_GetCellFromWorldCoord(void* pos);
 };
 struct QTri { int unk00; int unk04; int unk08; };
 struct QPos { float x; float y; float z; };
@@ -11180,12 +11208,12 @@ struct QPick {
   q173::QWorld* unk1c;
   int unk20;
   unsigned short unk24;
-  void FUN_005fd1e0(char* out, unsigned int size);
+  void PathingLocation_PrintDebugText(char* out, unsigned int size);
 };
 
 // pdb: PathingLocation::PrintDebugText | PathingLocation.obj | fnv360_0822_retail, ustr, low, conflict (skyrim: BSPathingLocation::PrintDebugText)
 // pdb params: apBuffer, aiMaxSize
-void QPick::FUN_005fd1e0(char* out, unsigned int size)
+void QPick::PathingLocation_PrintDebugText(char* out, unsigned int size)
 {
   char buf[256];
   if (unk10 && (!unk14 || unk14->unk08)) {
@@ -11198,7 +11226,7 @@ void QPick::FUN_005fd1e0(char* out, unsigned int size)
   } else {
     int cx = (int)pos.x >> 12;
     int cy = (int)pos.y >> 12;
-    q173::QForm* cell = unk1c->FUN_005048f0(&pos);
+    q173::QForm* cell = unk1c->TESWorldSpace_GetCellFromWorldCoord(&pos);
     if (cell) {
       q173::QWorld* ws = unk1c;
       sprintf_s(out, size, "Cell %s[%d,%d] %s,  %.2f %.2f %.2f", ws->GetName(), cx, cy, cell->GetName(), pos.x, pos.y, pos.z);
@@ -11209,6 +11237,7 @@ void QPick::FUN_005fd1e0(char* out, unsigned int size)
 }   // namespace f3m_005fd1e0
 
 // @f3 0x005faa80
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_00dc4dc0;
 namespace f3m_005faa80 {
 // FO3 pathfinding self-test bench (FNV twin fnv_006da7c0::FUN_006da7c0, pathfind.cpp):
@@ -11217,7 +11246,7 @@ namespace f3m_005faa80 {
 struct FUN_00aa5140
 {
     static FUN_00aa5140& Get();
-    int FUN_00aa5230(int);
+    int BSRandom_UnsignedInt(int);
 };
 
 namespace n5faa80 {
@@ -11274,9 +11303,9 @@ struct BenchLocation
     BenchLocation(const NiPoint3& ar_Location, CellOps* ap_Cell);
     BenchLocation(const NiPoint3& ar_Location, NavMeshInfo* ap_NavMeshInfo);
     ~BenchLocation() { m_vtable = &DAT_00dc4dc0; }
-    bool FUN_005fda30(int);
-    void FUN_005fc8b0(NiPointer<NavMesh>& ar_spNavMesh);
-    NavMeshInfo* FUN_004c0120();
+    bool PathingLocation_ResolveNavMeshInfo(int);
+    void PathingLocation_GetNavMesh(NiPointer<NavMesh>& ar_spNavMesh);
+    NavMeshInfo* PathingLocation_GetWorldspace();
     BenchLocation& FUN_005fc480(const BenchLocation& ar_Other);
 };
 
@@ -11387,15 +11416,15 @@ struct SolutionBench
 inline float RandomFloat(float lo, float hi)
 {
     FUN_00aa5140& generator = FUN_00aa5140::Get();
-    unsigned int r = generator.FUN_00aa5230(-1);
+    unsigned int r = generator.BSRandom_UnsignedInt(-1);
     return lo + (hi - lo) * r * 2.3283064365386963e-10;
 }
 
-bool __cdecl FUN_005f16b0(NavMeshInfo*, int, const NiPoint3&, float, NiPoint3&);
-bool __cdecl FUN_005dd320(const Point2Bench&, const Point2Bench&, const Point2Bench&, const Point2Bench&, Point2Bench&);
+bool __cdecl Pathing_FindPointOnNavMesh(NavMeshInfo*, int, const NiPoint3&, float, NiPoint3&);
+bool __cdecl NavMeshMath_Find2DIntersection(const Point2Bench&, const Point2Bench&, const Point2Bench&, const Point2Bench&, Point2Bench&);
 bool __cdecl FUN_005dd4c0(const Point2Bench&, const Point2Bench&, const Point2Bench&, const Point2Bench&);
-bool __cdecl FUN_005f9e70(CloseRequestBench*, CloseSolutionBench*);
-bool __cdecl FUN_005f8210(RequestBench*, SolutionBench*);
+bool __cdecl Pathing_GetCoverPoints(CloseRequestBench*, CloseSolutionBench*);
+bool __cdecl Pathing_Pathfind(RequestBench*, SolutionBench*);
 
 }  // namespace n5faa80
 
@@ -11403,7 +11432,7 @@ using namespace n5faa80;
 
 // pdb: Pathing::ProfilePathing | Pathfind.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apCell, aLoc, aiTestType, aiNum
-float __cdecl FUN_005faa80(CellOps* cell, const n5faa80::NiPoint3& pos, int mode, unsigned int count)
+float __cdecl Pathing_ProfilePathing(CellOps* cell, const n5faa80::NiPoint3& pos, int mode, unsigned int count)
 {
     float eType;
     int kPosition;
@@ -11427,15 +11456,15 @@ float __cdecl FUN_005faa80(CellOps* cell, const n5faa80::NiPoint3& pos, int mode
         kTargetPoint = eType + 4096.0;
     }
     BenchLocation afWorldOriginY(pos, cell);
-    if (!afWorldOriginY.FUN_005fda30(0))
+    if (!afWorldOriginY.PathingLocation_ResolveNavMeshInfo(0))
         return 0.0f;
-    afWorldOriginY.FUN_005fc8b0(m_fGridOriginX);
+    afWorldOriginY.PathingLocation_GetNavMesh(m_fGridOriginX);
     PointArrayBench kPointArrayBench(count);
     if (kPosition == 2)
     {
         for (unsigned int i = 0; i < count; i++)
         {
-            if (!FUN_005f16b0(afWorldOriginY.FUN_004c0120(), 0, pos, 2000.0f, kPointArrayBench.GetAt(i)))
+            if (!Pathing_FindPointOnNavMesh(afWorldOriginY.PathingLocation_GetWorldspace(), 0, pos, 2000.0f, kPointArrayBench.GetAt(i)))
                 i--;
         }
     }
@@ -11458,7 +11487,7 @@ float __cdecl FUN_005faa80(CellOps* cell, const n5faa80::NiPoint3& pos, int mode
             Point2Bench bSecond(kPointArrayBench.GetAt((k + 1) % count).x, kPointArrayBench.GetAt((k + 1) % count).y);
             Point2Bench kPoint2(kPointArrayBench.GetAt((k + 2) % count).x, kPointArrayBench.GetAt((k + 2) % count).y);
             Point2Bench kPoint0(kPointArrayBench.GetAt((k + 3) % count).x, kPointArrayBench.GetAt((k + 3) % count).y);
-            FUN_005dd320(kPoint1, bSecond, kPoint2, kPoint0, bFirst);
+            NavMeshMath_Find2DIntersection(kPoint1, bSecond, kPoint2, kPoint0, bFirst);
             FUN_005dd4c0(kPoint1, bSecond, kPoint2, kPoint0);
             break;
         }
@@ -11467,16 +11496,16 @@ float __cdecl FUN_005faa80(CellOps* cell, const n5faa80::NiPoint3& pos, int mode
             request.AssignPathingLocation(afWorldOriginY);
             request.SetTarget(kPointArrayBench.GetAt(k));
             CloseSolutionBench solution;
-            FUN_005f9e70(&request, &solution);
+            Pathing_GetCoverPoints(&request, &solution);
             break;
         }
         case 2: {
-            BenchLocation goal(kPointArrayBench.GetAt(k), afWorldOriginY.FUN_004c0120());
+            BenchLocation goal(kPointArrayBench.GetAt(k), afWorldOriginY.PathingLocation_GetWorldspace());
             RequestBench request;
             request.AssignPathingLocation(afWorldOriginY);
             request.SetGoal(goal);
             SolutionBench solution;
-            FUN_005f8210(&request, &solution);
+            Pathing_Pathfind(&request, &solution);
             break;
         }
         }
@@ -11532,7 +11561,7 @@ void Owner::NavMeshObstacleManager_OnDoorOpen(Input5e67* input)
     if (!unkAC.FUN_005c8b00(key, ref))
     {
         if (unk8C.Contains(original))
-            unk8C.FUN_00421610((void**)&input);
+            unk8C.BSSimpleList_Remove((void**)&input);
     }
     void* key2 = original->unk0C;
     if (!unk9C.FUN_005c8b00(key2, ref))
@@ -11587,7 +11616,7 @@ template <class T> struct SimpleArray
 
 struct Entry
 {
-    void FUN_005ea490();
+    void ObstacleTaskData_AddOperation();
 };
 
 struct Item : RefObj
@@ -11616,7 +11645,7 @@ struct NameMap
 
 struct ItemList
 {
-    void FUN_004c25a0(NiPointer<Item>* item);
+    void BSSimpleList_Remove_2(NiPointer<Item>* item);
 };
 
 struct Owner
@@ -11631,13 +11660,13 @@ struct Owner
     bool unk138;
 
     void FUN_005e4c80(NiPointer<Item>* item);
-    Entry* FUN_005e4ce0(void* element, NiPointer<Item>* item, int flags);
-    void FUN_005e6810(const char* name);
+    Entry* NavMeshObstacleManager_GetTaskForNavMesh(void* element, NiPointer<Item>* item, int flags);
+    void NavMeshObstacleManager_ReallyRemoveObstaclesForReference(const char* name);
 };
 
 // pdb: NavMeshObstacleManager::ReallyRemoveObstaclesForReference | NavMeshObstacleManager.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiFormID
-void Owner::FUN_005e6810(const char* name)
+void Owner::NavMeshObstacleManager_ReallyRemoveObstaclesForReference(const char* name)
 {
     NiPointer<Group> group;
     if (!groups.FUN_005c8b00(name, group)) return;
@@ -11647,13 +11676,13 @@ void Owner::FUN_005e6810(const char* name)
         {
             NiPointer<Item> item = group->items.GetAt(i);
             const char* key = item->key; names.FUN_00899cf0(key);
-            list3C.FUN_004c25a0(&item);
+            list3C.BSSimpleList_Remove_2(&item);
             if (unk138)
                 FUN_005e4c80(&item);
             if (item->list.size)
             {
                 for (unsigned int j = 0; j < item->list.size; ++j)
-                    FUN_005e4ce0(item->list.GetAt(j), &item, 0x20)->FUN_005ea490();
+                    NavMeshObstacleManager_GetTaskForNavMesh(item->list.GetAt(j), &item, 0x20)->ObstacleTaskData_AddOperation();
                 item->list.Clear();
             }
         }
@@ -11714,8 +11743,8 @@ void Buffer::FUN_005eb550()
 // @f3 0x005e8c20
 namespace n5e8c20 {
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 struct TlsBlock { char unk000[0x298]; int allocTag; };
@@ -11729,8 +11758,8 @@ struct Node {
     Node* next;
     void* item;
     Node() { next = 0; item = 0; }
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct FUN_005e5280 {
     unsigned int count00;
@@ -11738,10 +11767,10 @@ struct FUN_005e5280 {
     void* data08;
     int unk0C;
     FUN_005e5280(unsigned int count);
-    ~FUN_005e5280() { FUN_005e7750(); }
-    void FUN_005e7750();
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    ~FUN_005e5280() { ThreadSpecificInterfaceManager_Destructor(); }
+    void ThreadSpecificInterfaceManager_Destructor();
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct Owner {
     int unk00;
@@ -11751,11 +11780,11 @@ struct Owner {
     int unk10;
     FUN_005e5280* table;
     int unk18;
-    void FUN_005e8c20(bool keep);
+    void LockFreeQueue_RemoveAll(bool keep);
 };
 // pdb: LockFreeQueue<bhkRigidBody *>::RemoveAll | NavMeshObstacleManager.obj | fnv360_0822_debug, caller, medium
 // pdb params: abCalledByDestructor
-void Owner::FUN_005e8c20(bool keep)
+void Owner::LockFreeQueue_RemoveAll(bool keep)
 {
     TlsTagGuard guard(6);
     unsigned int* raw = (unsigned int*)table;
@@ -11803,7 +11832,7 @@ template <class T> struct SimpleArray
     T& GetAt(unsigned int i) { return data[i]; }
 };
 
-struct Entry { void FUN_005ea490(); };
+struct Entry { void ObstacleTaskData_AddOperation(); };
 
 struct Item : RefObj
 {
@@ -11846,7 +11875,7 @@ struct Owner
     int unkA0[3];
     GroupMap unkAC;
 
-    Entry* FUN_005e4ce0(void* element, NiPointer<Item>* item, int flags);
+    Entry* NavMeshObstacleManager_GetTaskForNavMesh(void* element, NiPointer<Item>* item, int flags);
     bool FUN_005e5e60();
 };
 
@@ -11864,7 +11893,7 @@ bool Owner::FUN_005e5e60()
         if (unkAC.FUN_005c8b00(key, group)) {
             for (unsigned int i = 0; i < group->items.size; ++i) {
                 for (unsigned int j = 0; j < group->items.GetAt(i)->list.size; ++j)
-                    FUN_005e4ce0(group->items.GetAt(i)->list.GetAt(j), &group->items.GetAt(i), 0x40)->FUN_005ea490();
+                    NavMeshObstacleManager_GetTaskForNavMesh(group->items.GetAt(i)->list.GetAt(j), &group->items.GetAt(i), 0x40)->ObstacleTaskData_AddOperation();
             }
             unkAC.FUN_00899cf0(key);
             unk9C.FUN_00ad3b80(key, group);
@@ -11877,6 +11906,7 @@ bool Owner::FUN_005e5e60()
 }   // namespace f3m_005e5e60
 
 // @f3 0x005ee5a0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005ee5a0 {
 namespace Task2282 {
 struct NiPoint3{int x,y,z;};struct TESWorldSpace;struct TESObjectCELL;
@@ -11899,8 +11929,8 @@ struct FUN_005fd540
 
     FUN_005fd540(const NiPoint3&,TESObjectCELL*,TESWorldSpace*);
  ~FUN_005fd540(){}
-    bool FUN_005fdde0();
-    void* FUN_005fcbf0();
+    bool PathingLocation_ResolveNavMeshInfoOnly();
+    void* PathingLocation_GetBestNavMeshInfo();
     NiPoint3 FUN_005c3420() const {return m_kPoint;}
 };
 struct Search_006b8340_Pool
@@ -11974,7 +12004,7 @@ struct FUN_005eb4b0
 };
 struct FUN_005eb5e0
 {
-    void* vtable; void FUN_005eb680(); __forceinline ~FUN_005eb5e0(){FUN_005eb680();}
+    void* vtable; void BSScrapArray_Destructor_5(); __forceinline ~FUN_005eb5e0(){BSScrapArray_Destructor_5();}
     int unk04;
     int unk08;
     int unk0c;
@@ -12043,8 +12073,8 @@ unsigned unk34;
 unsigned unk38;
 unsigned unk3c;
 unsigned char partial; void SetByteAtOffset40(int b){partial=(unsigned char)b;}
-    void* FUN_005ebf20(const FUN_005fd540&);
-    void FUN_005ebf90(void*);
+    void* PathingSolution_AddVirtualPathingNode(const FUN_005fd540&);
+    void PathingSolution_AddVirtualPathingNode_2(void*);
     void FUN_005ecfe0(const FUN_005fd540&, int);
     void FUN_005ec000(void*, void*);
 };
@@ -12055,21 +12085,21 @@ class PathHandler
     PathingSolution* m_pPathingSolution;
     void* m_unk08;
 
-    bool FUN_005ee5a0(const NiPoint3& pt1, const NiPoint3& pt2, PathingContext* ctx, int flag);
+    bool PathBuilder_BuildNavMeshInfoPathInSpace(const NiPoint3& pt1, const NiPoint3& pt2, PathingContext* ctx, int flag);
 };
 
 // @fnv 0x006ce8b0
 // pdb: PathBuilder::BuildNavMeshInfoPathInSpace | PathBuilder.obj | fnv360_0822_debug, caller_sim, low
 // pdb params: aStartLocation, aGoalLocation, pSpace, apTeleportDoor
-bool PathHandler::FUN_005ee5a0(const NiPoint3& pt1, const NiPoint3& pt2, PathingContext* ctx, int flag)
+bool PathHandler::PathBuilder_BuildNavMeshInfoPathInSpace(const NiPoint3& pt1, const NiPoint3& pt2, PathingContext* ctx, int flag)
 {
     FUN_005fd540 loc1(pt1, ctx->cell, ctx->worldSpace);
     FUN_005fd540 loc4(pt2, ctx->cell, ctx->worldSpace);
 
-    if (!loc1.FUN_005fdde0())
+    if (!loc1.PathingLocation_ResolveNavMeshInfoOnly())
         return false;
 
-    if (!loc4.FUN_005fdde0())
+    if (!loc4.PathingLocation_ResolveNavMeshInfoOnly())
         return false;
 
     FUN_005dbb40 var20cc;
@@ -12077,8 +12107,8 @@ bool PathHandler::FUN_005ee5a0(const NiPoint3& pt1, const NiPoint3& pt2, Pathing
     FUN_005eb5e0 var4(0x14, 0, m_unk08);
     int var14 = 0;
 
-    bool retVal = var20cc.FUN_005dc8d0(var14, loc1.FUN_005c3420(), loc1.FUN_005fcbf0(), loc4.FUN_005c3420(),
-                                             loc4.FUN_005fcbf0(), &var5, &var4, 0);
+    bool retVal = var20cc.FUN_005dc8d0(var14, loc1.FUN_005c3420(), loc1.PathingLocation_GetBestNavMeshInfo(), loc4.FUN_005c3420(),
+                                             loc4.PathingLocation_GetBestNavMeshInfo(), &var5, &var4, 0);
 
     if (!retVal)
     {
@@ -12092,11 +12122,11 @@ bool PathHandler::FUN_005ee5a0(const NiPoint3& pt1, const NiPoint3& pt2, Pathing
         }
     }
 
-    m_pPathingSolution->FUN_005ebf20(loc1);
+    m_pPathingSolution->PathingSolution_AddVirtualPathingNode(loc1);
 
     for (unsigned int i2 = 1; i2 < var5.FUN_0044ddc0() - 1; ++i2)
     {
-        m_pPathingSolution->FUN_005ebf90(*var5.FUN_00877a30(i2));
+        m_pPathingSolution->PathingSolution_AddVirtualPathingNode_2(*var5.FUN_00877a30(i2));
     }
 
     if (retVal)
@@ -12107,7 +12137,7 @@ bool PathHandler::FUN_005ee5a0(const NiPoint3& pt1, const NiPoint3& pt2, Pathing
         }
         else
         {
-            m_pPathingSolution->FUN_005ebf20(loc4);
+            m_pPathingSolution->PathingSolution_AddVirtualPathingNode(loc4);
         }
     }
     else
@@ -12265,7 +12295,7 @@ struct Actor {
     virtual void v075();
     virtual NiPoint3 GetBoundMin();
     virtual NiPoint3 GetBoundMax();
-    float FUN_004e6d80();
+    float TESObjectREFR_GetScale();
 };
 struct PathingRequest {
     void* m_vtable;
@@ -12316,7 +12346,7 @@ bool __cdecl FUN_005fb660(Actor* apActor, Actor* apTarget, float afDistance, voi
     float fX = kMax.x - kMin.x;
     float fY = kMax.y - kMin.y;
     float fRadius = Max(fX, fY);
-    fRadius = fRadius * apActor->FUN_004e6d80();
+    fRadius = fRadius * apActor->TESObjectREFR_GetScale();
     fRadius = Max(fRadius, 32.0f);
     float fActorRadius = fRadius * 0.5f;
     kRequest.fGoalRadius = fActorRadius;
@@ -12326,7 +12356,7 @@ bool __cdecl FUN_005fb660(Actor* apActor, Actor* apTarget, float afDistance, voi
     fX = kMax.x - kMin.x;
     fY = kMax.y - kMin.y;
     fRadius = Max(fX, fY);
-    fRadius = fRadius * apTarget->FUN_004e6d80();
+    fRadius = fRadius * apTarget->TESObjectREFR_GetScale();
     fRadius = Max(fRadius, 32.0f);
     kRequest.fTargetRadius = fRadius * 0.5f;
 
@@ -12359,17 +12389,17 @@ struct P3 {
 };
 extern P3 DAT_00f72598;
 extern P3 DAT_00f725a4;
-struct QRng { unsigned int FUN_0086c4b0(unsigned int range); };
+struct QRng { unsigned int BSRandom_UnsignedInt(unsigned int range); };
 QRng* FUN_0044a2d0();
-struct QGround { bool FUN_004d7380(P3* pos, float* z); };
+struct QGround { bool TESObjectCELL_GetLandHeight(P3* pos, float* z); };
 struct QFinder {
     int unk00;
     QGround* PathingLocation_GetCell();
-    int FUN_004c0120();
+    int PathingLocation_GetWorldspace();
 };
 struct QAvoid {
     int unk00; int unk04; unsigned int count;
-    float FUN_005fc160(const P3& point, P3& center);
+    float PathingAvoidNodeArray_ComputeCenter(const P3& point, P3& center);
 };
 struct QSpawn {
     int unk00, unk04, unk08;
@@ -12392,11 +12422,11 @@ int FUN_005f3cb0(QSpawn* obj, QOut* out)
     TlsTagGuard guard(0x2d);
     P3 start = obj->pos;
     QGround* ground = obj->finder.PathingLocation_GetCell();
-    int cell = obj->finder.FUN_004c0120();
+    int cell = obj->finder.PathingLocation_GetWorldspace();
     P3 result;
     P3 center;
     if (obj->avoid && obj->avoid->count) {
-        obj->avoid->FUN_005fc160(start, center);
+        obj->avoid->PathingAvoidNodeArray_ComputeCenter(start, center);
         result = start - center;
         result.FUN_00468d00();
         float r = obj->radius;
@@ -12409,7 +12439,7 @@ int FUN_005f3cb0(QSpawn* obj, QOut* out)
     } else {
         center = start;
         QRng* rng = FUN_0044a2d0();
-        float a = (float)rng->FUN_0086c4b0(0xffffffff) * 1.462918119976564e-09 - 3.1415927410125732;
+        float a = (float)rng->BSRandom_UnsignedInt(0xffffffff) * 1.462918119976564e-09 - 3.1415927410125732;
         P3 ys;
         ys = ((float)sin(a) * obj->radius) * DAT_00f725a4;
         P3 xc;
@@ -12419,7 +12449,7 @@ int FUN_005f3cb0(QSpawn* obj, QOut* out)
     }
     {
     float z;
-    if (ground && ground->FUN_004d7380(&result, &z))
+    if (ground && ground->TESObjectCELL_GetLandHeight(&result, &z))
         result.z = z;
     }
     out->FUN_005f3c10(&start, ground, cell);
@@ -12487,7 +12517,7 @@ struct Tracker {
     int unk000, unk004, unk008, unk00c, unk010, unk014, unk018, unk01c;
     int unk020, unk024, unk028, unk02c, unk030, unk034, unk038;
     Link head;
-    void FUN_005e77d0(ItemLease*);
+    void NavMeshObstacleManager_UpdateObstacle(ItemLease*);
     void FUN_005e81f0();
 };
 
@@ -12514,7 +12544,7 @@ void Tracker::FUN_005e81f0()
         const float dz = scaled.z - entry->z;
         const float squaredDistance = dy * dy + dx * dx + dz * dz;
         if (squaredDistance > 25.0 && DAT_01090bb0 - entry->updatedAt >= delay)
-            FUN_005e77d0(&retained);
+            NavMeshObstacleManager_UpdateObstacle(&retained);
     }
 }
 }
@@ -12533,7 +12563,7 @@ struct Elem {
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
     void FUN_006102e0(FUN_005fd570* t);
 };
-struct List { void FUN_005eb2f0(int i, int f); int a, b; };
+struct List { void BSSimpleArray_Remove_2(int i, int f); int a, b; };
 struct State {
     int unk00, unk04, unk08;
     Elem* mc;
@@ -12544,9 +12574,9 @@ struct State {
     unsigned int m28;
     int unk2c, unk30, unk34, unk38, unk3c;
     bool b40;
-    void FUN_005ec100();
+    void PathingSolution_ClearCurrentDetailedPath();
     unsigned int Count() const { return m28; }
-    void ResetNodes() {m20.FUN_005eb2f0(Count()-1,1);}
+    void ResetNodes() {m20.BSSimpleArray_Remove_2(Count()-1,1);}
     Elem* At(int i) { return &mc[i]; }
     int Last() const { return m1c; }
 };
@@ -12555,9 +12585,9 @@ struct Ctl {
     State* m4;
     int m8, mc;
     bool m10;
-    bool FUN_005eacb0(int idx, int* a, int* b);
+    bool PathBuilder_FindLoadedNodeIndices(int idx, int* a, int* b);
     bool PathBuilder_BuildDetailedPath(int idx);
-    bool FUN_005f09e0();
+    bool PathBuilder_BuildDetailedPathForLoadedVirtualNodes();
     int FUN_005f0eb0(int idx, int a2);
 };
 // pdb: PathBuilder::UpdateDetailedPath | PathBuilder.obj | fnv360_0822_retail, caller_sim, low
@@ -12566,11 +12596,11 @@ int Ctl::FUN_005f0eb0(int idx, int a2)
 {
     int l14 = -1;
     int l10 = -1;
-    if (!FUN_005eacb0(idx, &l14, &l10))
+    if (!PathBuilder_FindLoadedNodeIndices(idx, &l14, &l10))
     {
         if (!m4->m28)
             return 0;
-        m4->FUN_005ec100();
+        m4->PathingSolution_ClearCurrentDetailedPath();
         return 1;
     }
     if (m4->Count() > 0)
@@ -12586,11 +12616,11 @@ int Ctl::FUN_005f0eb0(int idx, int a2)
         m4->ResetNodes();
         m4->m1c = last;
         m10 = true;
-        if (!FUN_005f09e0())
+        if (!PathBuilder_BuildDetailedPathForLoadedVirtualNodes())
             return -1;
         if (m4->b40)
             return -1;
-        m4->m20.FUN_005eb2f0(n - 1, 1);
+        m4->m20.BSSimpleArray_Remove_2(n - 1, 1);
     }
     else if (!PathBuilder_BuildDetailedPath(idx))
         return -1;
@@ -12772,7 +12802,7 @@ struct PathProbe {
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
 };
 
-unsigned char __cdecl FUN_005f25b0(void* first, void* second, void* dest, PathFilter* filter);
+unsigned char __cdecl Pathing_CheckLineOfSight_2(void* first, void* second, void* dest, PathFilter* filter);
 
 struct HeightMgr {
     float TES_GetWaterHeight(Vec3* pt, PathCell* cell);
@@ -12803,7 +12833,7 @@ bool PathCheck::FUN_005ec510(PathNode* a1, PathNode* a2)
 {
     PathFilter filter;
     filter.Set(m_pActor->m_fRadius);
-    if (!FUN_005f25b0(a1, a2, 0, &filter))
+    if (!Pathing_CheckLineOfSight_2(a1, a2, 0, &filter))
         return false;
 
     {
@@ -12822,11 +12852,11 @@ bool PathCheck::FUN_005ec510(PathNode* a1, PathNode* a2)
         Vec3 off = (a2->GetPos() - a1->GetPos()).UnitCross(FUN_00f725b0) * m_pActor->m_fRadius;
         PathProbe o1(a1->GetPos() - off, a1);
         PathProbe o2(a2->GetPos() - off, a2);
-        if (!FUN_005f25b0(&o1, &o2, 0, 0))
+        if (!Pathing_CheckLineOfSight_2(&o1, &o2, 0, 0))
             return false;
         PathProbe o3(a1->GetPos() + off, a1);
         PathProbe o4(a2->GetPos() + off, a2);
-        if (!FUN_005f25b0(&o3, &o4, 0, 0))
+        if (!Pathing_CheckLineOfSight_2(&o3, &o4, 0, 0))
             return false;
         m_pSink->FUN_005c5cf0(a1, (Vec3*)&DAT_0108ec68);
         return true;
@@ -12868,12 +12898,12 @@ void OwnerView5e::NavMeshObstacleManager_OnDoorClose(Input5e67* input) {
     Input5e67* original = input;
     Form5e67* form = original->unk1C;
     if (form->unk04 == 0x1c && !form->TESObjectDOOR_IsSlidingDoor())
-        native.FUN_005e6430(original);
+        native.NavMeshObstacleManager_RemoveObstacleForReference(original);
     Ptr5e<RefObject5e> result;
     void* firstKey = original->unk0C;
     if (!first.FUN_005c8b00(firstKey, result)) {
         void* id = original->unk0C;
-        if (native.unk94.Contains(id)) { void* key = id; native.unk94.FUN_00421610(&key); }
+        if (native.unk94.Contains(id)) { void* key = id; native.unk94.BSSimpleList_Remove(&key); }
     }
     void* secondKey = original->unk0C;
     if (!second.FUN_005c8b00(secondKey, result)) {
@@ -12888,7 +12918,7 @@ void OwnerView5e::NavMeshObstacleManager_OnDoorClose(Input5e67* input) {
 extern char DAT_010746c4;
 namespace f3m_005e74f0 {
 // 0x005e74f0 -- iterate a map at this+0xc8, push each value into the array at
-// this+0xd8 under the lock at this+0x100 (or hand it to FUN_005e6bb0), then
+// this+0xd8 under the lock at this+0x100 (or hand it to NavMeshObstacleManager_PushTask), then
 // clear the map.
 namespace f3m_005e74f0 {
 
@@ -12998,7 +13028,7 @@ public:
     Lock74 m_lock;
 
     void FUN_005e74f0();
-    void FUN_005e6bb0(Val74* val);
+    void NavMeshObstacleManager_PushTask(Val74* val);
 };
 
 // pdb: NavMeshObstacleManager::QueueTasks | NavMeshObstacleManager.obj | fnv360_0822_retail, call_dedup, low
@@ -13013,7 +13043,7 @@ void Owner74::FUN_005e74f0()
             m_map.GetNext(pCur, key, pVal);
             if (DAT_010746c4)
             {
-                FUN_005e6bb0(pVal);
+                NavMeshObstacleManager_PushTask(pVal);
             }
             else
             {
@@ -13031,6 +13061,7 @@ void Owner74::FUN_005e74f0()
 }   // namespace f3m_005e74f0
 
 // @f3 0x005ee8c0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005ee8c0 {
 struct Vec3 { float x, y, z; };
 struct Loc { int unk00; Vec3 pos; };
@@ -13131,11 +13162,11 @@ struct Pather {
     Info2* info;
     Dest* dest;
     bool Check(Vec3* from, Vec3* to, Vec3* pts, void* o);
-    bool FUN_005ee8c0();
+    bool PathBuilder_BuildTeleportDoorPath();
 };
 
 // pdb: PathBuilder::BuildTeleportDoorPath | PathBuilder.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-bool Pather::FUN_005ee8c0()
+bool Pather::PathBuilder_BuildTeleportDoorPath()
 {
     Vec3 X, Y;
     Buf buf;
@@ -13248,7 +13279,7 @@ struct Obj5ea060 {
     static void operator delete(void* p);
     bool FUN_005bcca0(Entry5ea060* entry, int* context);
     bool FUN_005c19f0(Entry5ea060* entry, int* context);
-    bool FUN_005c1740(int value, Ptr5ea060* entry);
+    bool NavMesh_AddClosedDoor(int value, Ptr5ea060* entry);
     bool FUN_005bf390(int value);
 };
 
@@ -13285,7 +13316,7 @@ struct State5ea060 {
 };
 
 State5ea060* __cdecl FUN_005e9ad0();
-void __cdecl FUN_005b87d0(Owner5ea060** out, int value);
+void __cdecl NavMeshPtr_MakeNavMeshPtr(Owner5ea060** out, int value);
 Smart5ea060 __cdecl FUN_0043c2d0(Obj5ea060* object) throw();
 
 struct C5ea060 {
@@ -13314,7 +13345,7 @@ void C5ea060::ObstacleTaskData_Process()
     bool found = false;
     Owner5ea060** pm = &m1c;
     if (!m18->Get()) {
-        FUN_005b87d0(pm, m18->m54);
+        NavMeshPtr_MakeNavMeshPtr(pm, m18->m54);
         found = *pm != 0;
     }
     if (found) {
@@ -13350,7 +13381,7 @@ case 0x30:
 Ptr5ea060* p = arr[i].ptr;
 Obj5ea060* o = m20.object;
 Inner5ea060* in = p->m08;
-if (o->FUN_005c1740(in->m08, p))
+if (o->NavMesh_AddClosedDoor(in->m08, p))
 m28[i].flag = 0;
  else
  m28[i].flag = 1;}
@@ -13424,8 +13455,8 @@ struct PathLocation {
     unsigned short usTriangle;
     unsigned char uiFlags;
     unsigned char unk27;
-    bool FUN_005fcc10();
-    bool FUN_005fc8f0(PathNavMeshPtr* apMesh, unsigned short* apTriangle);
+    bool PathingLocation_ResolveToClosestNavmeshAndTriangle();
+    bool PathingLocation_GetNavMeshAndTriangle(PathNavMeshPtr* apMesh, unsigned short* apTriangle);
     PathLocation& FUN_005fc480(const PathLocation& arOther);
 };
 
@@ -13461,7 +13492,7 @@ struct PathRequestBase {
 struct PathRequest : PathRequestBase {
     float fMinDistance;
     float fMaxDistance;
-    void FUN_00601080(PathRequestBase* apOut);
+    void PathingRequest_CopyTo(PathRequestBase* apOut);
 };
 
 struct PathRequestA : PathRequestBase {
@@ -13564,29 +13595,29 @@ struct PathSolver {
     int unk40;
     PathSolver();
     ~PathSolver();
-    bool FUN_00604f70(float afA, float afB, int aiC, const PathOut& arOut, void* apResult);
+    bool PathingSolution_FindPointOnPath(float afA, float afB, int aiC, const PathOut& arOut, void* apResult);
 };
 
 void __cdecl FUN_005f64f0(PathArray* apArray);
-bool __cdecl FUN_005f8210(PathRequestBase* apRequest, PathSolver* apSolver);
-bool __cdecl FUN_005f4d90(PathRequest* apRequest, void* apResult);
+bool __cdecl Pathing_Pathfind(PathRequestBase* apRequest, PathSolver* apSolver);
+bool __cdecl Pathing_FindClosePointViaNavMesh(PathRequest* apRequest, void* apResult);
 
 bool __cdecl FUN_005f8d20(PathRequest* apRequest, void* apResult, bool abFlag)
 {
-    if (!apRequest->kStart.FUN_005fcc10())
+    if (!apRequest->kStart.PathingLocation_ResolveToClosestNavmeshAndTriangle())
         return false;
     PathNavMeshPtr spStartMesh;
     unsigned short usStartTri = 0xffff;
-    if (!apRequest->kStart.FUN_005fc8f0(&spStartMesh, &usStartTri))
+    if (!apRequest->kStart.PathingLocation_GetNavMeshAndTriangle(&spStartMesh, &usStartTri))
         return false;
     PathNavTriangle kStartTri;
     kStartTri.pNavMesh = spStartMesh;
     kStartTri.usTriangle = usStartTri;
-    if (!apRequest->kDest.FUN_005fcc10())
+    if (!apRequest->kDest.PathingLocation_ResolveToClosestNavmeshAndTriangle())
         return false;
     PathNavMeshPtr spDestMesh;
     unsigned short usDestTri = 0xffff;
-    if (!apRequest->kDest.FUN_005fc8f0(&spDestMesh, &usDestTri))
+    if (!apRequest->kDest.PathingLocation_GetNavMeshAndTriangle(&spDestMesh, &usDestTri))
         return false;
     PathNavTriangle kDestTri;
     kDestTri.pNavMesh = spDestMesh;
@@ -13597,18 +13628,18 @@ bool __cdecl FUN_005f8d20(PathRequest* apRequest, void* apResult, bool abFlag)
     FUN_005f64f0(&kArray);
     if (!kSearch.FUN_005d1d10(apRequest, &kStartTri, &kDestTri)) {
         PathRequestA kRequest;
-        apRequest->FUN_00601080(&kRequest);
+        apRequest->PathingRequest_CopyTo(&kRequest);
         PathSolver kSolver;
-        if (!FUN_005f8210(&kRequest, &kSolver))
+        if (!Pathing_Pathfind(&kRequest, &kSolver))
             return false;
         float fDist = apRequest->fMinDistance;
-        if (!kSolver.FUN_00604f70((float)(kSolver.uiCount - 1), fDist, 0, PathOut(), apResult)) {
+        if (!kSolver.PathingSolution_FindPointOnPath((float)(kSolver.uiCount - 1), fDist, 0, PathOut(), apResult)) {
             PathRequestB kRequest2;
-            apRequest->FUN_00601080(&kRequest2);
+            apRequest->PathingRequest_CopyTo(&kRequest2);
             kRequest2.kStart.FUN_005fc480(apRequest->kDest);
             kRequest2.fMinDistance = apRequest->fMinDistance;
             kRequest2.fMaxDistance = apRequest->fMaxDistance;
-            if (FUN_005f4d90(&kRequest2, apResult))
+            if (Pathing_FindClosePointViaNavMesh(&kRequest2, apResult))
                 return true;
             return false;
         }
@@ -13620,6 +13651,7 @@ bool __cdecl FUN_005f8d20(PathRequest* apRequest, void* apResult, bool abFlag)
 }   // namespace f3m_005f8d20
 
 // @f3 0x005ece20
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005ece20 {
 namespace f3m_005ece20 {
 struct Point5ece20
@@ -13668,11 +13700,11 @@ struct Array5ece20
             size = n;
         }
     }
-    void FUN_005ece20(Array5ece20* out);
+    void BSSimpleArray_CopyTo_2(Array5ece20* out);
 };
 // pdb: BSSimpleArray<NavMeshEdgeLocation,1024>::CopyTo<1024> | PathBuilder.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aDestArray
-void Array5ece20::FUN_005ece20(Array5ece20* out)
+void Array5ece20::BSSimpleArray_CopyTo_2(Array5ece20* out)
 {
     out->SetSize(this->size);
     for (unsigned int i = 0; i < this->size; ++i)
@@ -13705,13 +13737,13 @@ public:
     Flag5f09e0* unk04;
     int unk08;
     bool FUN_005ed080(List5f09e0* list);
-    bool FUN_005f0070(int a, int b);
+    bool PathBuilder_BuildActorPathSegment(int a, int b);
     bool FUN_005eccd0(int a, int b);
-    bool FUN_005f09e0();
+    bool PathBuilder_BuildDetailedPathForLoadedVirtualNodes();
 };
 // pdb: PathBuilder::BuildDetailedPathForLoadedVirtualNodes | PathBuilder.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pActor
-bool Proc5f09e0::FUN_005f09e0()
+bool Proc5f09e0::PathBuilder_BuildDetailedPathForLoadedVirtualNodes()
 {
     List5f09e0 list(0, 0, unk08);
     if (!FUN_005ed080(&list))
@@ -13722,7 +13754,7 @@ bool Proc5f09e0::FUN_005f09e0()
         bool ok;
         if (e->unk08) {
             if (i > 0 && e[-1].unk08 && !flag) { unk04->Set(); return false; }
-            ok = FUN_005f0070(e->unk00, e->unk04);
+            ok = PathBuilder_BuildActorPathSegment(e->unk00, e->unk04);
             if (ok) continue;
             if (!flag) return false;
         }
@@ -13741,7 +13773,7 @@ struct Local
 {
     int m00; int m04; int m08; int m0C; int m10; int m14; int m18; int m1C; int m20;
     Local(unsigned int a, unsigned int b, unsigned int c);
-    bool FUN_005fda30(int flag);
+    bool PathingLocation_ResolveNavMeshInfo(int flag);
     virtual ~Local() {}
 };
 struct Elem
@@ -13763,7 +13795,7 @@ struct Owner
 int Owner::FUN_005f3c10(unsigned int a, unsigned int b, unsigned int c)
 {
     Local local(a, b, c);
-    local.FUN_005fda30(0);
+    local.PathingLocation_ResolveNavMeshInfo(0);
     int index = m_arr.FUN_005eb230();
     Elem* slot = &m_data[index];
     new (slot) Elem(local);
@@ -13816,8 +13848,8 @@ struct Input {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;ShortArr unk20
 struct Arena {int unk00,unk04,unk08,unk0c;void* ScrapHeap_Allocate(unsigned,unsigned);};
 struct Builder {
  Mesh* unk00;int unk04;Input* unk08;Arena unk0c;Array<Vertex*> unk1c;int unk2c;Array<Edge*> unk30;
- bool FUN_005df730(Vec3*);
- bool InArea(Vertex* v){return FUN_005df730(unk00->GetVertex(v->unk00));}
+ bool NavMeshObstacleCutter_IsPointInOverlappedArea(Vec3*);
+ bool InArea(Vertex* v){return NavMeshObstacleCutter_IsPointInOverlappedArea(unk00->GetVertex(v->unk00));}
  unsigned FindVertex(unsigned short id) {for(unsigned i=0;i<unk1c.unk08;++i) if(unk1c.unk04[i]->unk00==id) return i; return (unsigned)-1;}
  void FUN_005e1810();
 };
@@ -13868,15 +13900,15 @@ void Builder::FUN_005e1810() {
 }   // namespace f3m_005e1810
 
 // @f3 0x005fb040
-// Proposed name (inferred, medium confidence): Pathing::BuildFleePath
+// name: inferred, medium confidence: Pathing::BuildFleePath
 namespace f3m_005fb040 {
 namespace path3108 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern __declspec(thread) int DAT_0117c298;struct AutoMemHelper {int previous;AutoMemHelper(int v):previous(DAT_0117c298){DAT_0117c298=v;}~AutoMemHelper(){DAT_0117c298=previous;}};
 struct NiPoint3 {float x,y,z;NiPoint3(){}NiPoint3(float a,float b,float c):x(a),y(b),z(c){}NiPoint3 operator-(const NiPoint3&r)const{return NiPoint3(x-r.x,y-r.y,z-r.z);}NiPoint3 operator+(const NiPoint3&r)const{return NiPoint3(x+r.x,y+r.y,z+r.z);}NiPoint3 operator*(float f)const{return NiPoint3(x*f,y*f,z*f);}float NiPoint3_UnitizeGetLength();};struct ClosePointAccess:NiPoint3 {};
 struct NavMeshInfo;
-struct RefBase {virtual void v0();virtual void Destroy();long refs;void Release(){if(InterlockedDecrement(&refs)==0)Destroy();}};struct NavMesh {int unk0;int unk4;int unk8;int unkC;int unk10;int unk14;int unk18;RefBase ref;};struct CloseMeshAccess:NavMesh {const NavMeshInfo* FUN_005b84c0();NiPoint3 FUN_004d45e0(unsigned short);};struct NavMeshPtr {NavMesh* mesh;NavMeshPtr():mesh(0){}~NavMeshPtr(){if(mesh)mesh->ref.Release();}};struct CloseMeshPointerAccess:NavMeshPtr {NavMesh* FUN_00458b50(){return mesh;}};
-struct PathingLocation {virtual ~PathingLocation(){} NiPoint3 position;int unk10;int unk14;int unk18;int unk1C;int unk20;unsigned short unk24;unsigned char locationFlags,unk27;PathingLocation(const PathingLocation&);PathingLocation(const NiPoint3&,const NavMeshInfo*);bool FUN_005fcc10();bool FUN_005fc8f0(NavMeshPtr&,unsigned short&);bool FUN_005fda30(int);NiPoint3& GetLocation(){return position;}};struct CloseLocationAccess:PathingLocation {bool FUN_006a9520(){return (locationFlags&2u)>0;}};
+struct RefBase {virtual void v0();virtual void Destroy();long refs;void Release(){if(InterlockedDecrement(&refs)==0)Destroy();}};struct NavMesh {int unk0;int unk4;int unk8;int unkC;int unk10;int unk14;int unk18;RefBase ref;};struct CloseMeshAccess:NavMesh {const NavMeshInfo* NavMesh_GetNavMeshInfo();NiPoint3 FUN_004d45e0(unsigned short);};struct NavMeshPtr {NavMesh* mesh;NavMeshPtr():mesh(0){}~NavMeshPtr(){if(mesh)mesh->ref.Release();}};struct CloseMeshPointerAccess:NavMeshPtr {NavMesh* FUN_00458b50(){return mesh;}};
+struct PathingLocation {virtual ~PathingLocation(){} NiPoint3 position;int unk10;int unk14;int unk18;int unk1C;int unk20;unsigned short unk24;unsigned char locationFlags,unk27;PathingLocation(const PathingLocation&);PathingLocation(const NiPoint3&,const NavMeshInfo*);bool PathingLocation_ResolveToClosestNavmeshAndTriangle();bool PathingLocation_GetNavMeshAndTriangle(NavMeshPtr&,unsigned short&);bool PathingLocation_ResolveNavMeshInfo(int);NiPoint3& GetLocation(){return position;}};struct CloseLocationAccess:PathingLocation {bool FUN_006a9520(){return (locationFlags&2u)>0;}};
 struct PathingRequestClosePoint {int unk0;int unk4;int unk8;PathingLocation origin,target;int unk5C;int unk60;int unk64;float radius;int unk6C;int unk70;int unk74;int unk78;int unk7C;int unk80;int unk84;int unk88;int unk8C;float extra;int unk94;int unk98;int unk9C;bool adjust;};struct CloseRequestAccess:PathingRequestClosePoint {PathingLocation& GetOffsetC(){return origin;}PathingLocation* FUN_006a9540(){return &target;}float GetFloatAtOffset68(){return radius;}bool FUN_006ca4c0(){return adjust;}float GetField90Float(){return extra;}};
 struct CloseNodeAccess {int flags;PathingLocation location;NiPoint3 point;int unk38;NiPoint3* FUN_00717e50(){return (NiPoint3*)&location;}void FUN_006b0570(const NiPoint3*p){point=*p;}};
 struct PathingSolution {int unk0;int unk4;int unk8;int unkC;int unk10;int unk14;unsigned currentNode,nextNode;int unk20;CloseNodeAccess* nodes;unsigned nodeCount;int unk2C;int unk30;int unk34;int unk38;int unk3C;unsigned char failed;void FUN_005ec000(const NiPoint3&,const NavMeshInfo*);};struct CloseSolutionAccess:PathingSolution {unsigned GetNodeCount(){return nodeCount;}CloseNodeAccess* FUN_006e7970(unsigned i){return nodes+i;}void SetByteAtOffset40(int b){failed=b;}};
@@ -13968,27 +14000,27 @@ struct ClosePathSmoother : CloseSearchBase
     unsigned int result;
     ClosePathSmoother();
     ~ClosePathSmoother();
-    bool FUN_006ad770(PathingRequestClosePoint*, CloseTriangleArray*, CloseLinkArray*, const NiPoint3&, const NiPoint3&,
+    bool PathSmootherPOVSearch_SmoothPath(PathingRequestClosePoint*, CloseTriangleArray*, CloseLinkArray*, const NiPoint3&, const NiPoint3&,
                       PathingSolution*, int, int);
 };
 
-typedef PathingLocation CloseEndLocation;struct ClosePointPair {NiPoint3 first,second;};bool FUN_005f3cb0(PathingRequestClosePoint*,PathingSolution*);bool FUN_005f9620(PathingLocation*,float,ClosePointPair*);void FUN_005f27d0(NiPoint3*,float,PathingLocation*,PathingLocation*,float);
-bool FUN_005fb040(PathingRequestClosePoint* request, PathingSolution* solution)
+typedef PathingLocation CloseEndLocation;struct ClosePointPair {NiPoint3 first,second;};bool FUN_005f3cb0(PathingRequestClosePoint*,PathingSolution*);bool Pathing_FindClosestOpenEdge(PathingLocation*,float,ClosePointPair*);void Pathing_ComputeInitialTangentForActor(NiPoint3*,float,PathingLocation*,PathingLocation*,float);
+bool Pathing_BuildFleePath(PathingRequestClosePoint* request, PathingSolution* solution)
 {
     AutoMemHelper eb(45);
-    if (!((CloseLocationAccess*)&((CloseRequestAccess*)request)->GetOffsetC())->FUN_005fcc10())
+    if (!((CloseLocationAccess*)&((CloseRequestAccess*)request)->GetOffsetC())->PathingLocation_ResolveToClosestNavmeshAndTriangle())
         return FUN_005f3cb0(request, solution);
     NavMeshPtr h;
     unsigned short q = 0xffff;
-    if (!((CloseRequestAccess*)request)->GetOffsetC().FUN_005fc8f0(h, q))
+    if (!((CloseRequestAccess*)request)->GetOffsetC().PathingLocation_GetNavMeshAndTriangle(h, q))
         return FUN_005f3cb0(request, solution);
     if (!((CloseLocationAccess*)((CloseRequestAccess*)request)->FUN_006a9540())->FUN_006a9520())
     {
-        if (!((CloseLocationAccess*)((CloseRequestAccess*)request)->FUN_006a9540())->FUN_005fda30(0))
+        if (!((CloseLocationAccess*)((CloseRequestAccess*)request)->FUN_006a9540())->PathingLocation_ResolveNavMeshInfo(0))
             return FUN_005f3cb0(request, solution);
         NavMeshPtr targetMesh;
         unsigned short targetTriangle = 0xffff;
-        if (!((CloseRequestAccess*)request)->FUN_006a9540()->FUN_005fc8f0(targetMesh, targetTriangle))
+        if (!((CloseRequestAccess*)request)->FUN_006a9540()->PathingLocation_GetNavMeshAndTriangle(targetMesh, targetTriangle))
             return FUN_005f3cb0(request, solution);
     }
     CloseTriangle f;
@@ -14002,9 +14034,9 @@ bool FUN_005fb040(PathingRequestClosePoint* request, PathingSolution* solution)
         return false;
     CloseTriangle i = ba.FUN_006b3160(ba.GetFlags() - 1);
     NiPoint3 e = i.mesh->FUN_004d45e0(i.triangle);
-    CloseEndLocation b(e, i.mesh->FUN_005b84c0());
+    CloseEndLocation b(e, i.mesh->NavMesh_GetNavMeshInfo());
     { ClosePointPair k;
-    if (FUN_005f9620((PathingLocation*)&b, ((CloseRequestAccess*)request)->GetFloatAtOffset68(), &k))
+    if (Pathing_FindClosestOpenEdge((PathingLocation*)&b, ((CloseRequestAccess*)request)->GetFloatAtOffset68(), &k))
     {
         NiPoint3 j = e - k.second;
         float p = ((ClosePointAccess*)&j)->NiPoint3_UnitizeGetLength();
@@ -14012,13 +14044,13 @@ bool FUN_005fb040(PathingRequestClosePoint* request, PathingSolution* solution)
             e = k.second + j * ((CloseRequestAccess*)request)->GetFloatAtOffset68();
     }
     }
-    ((CloseSolutionAccess*)solution)->FUN_005ec000(a, f.mesh->FUN_005b84c0());
-    ((CloseSolutionAccess*)solution)->FUN_005ec000(e, i.mesh->FUN_005b84c0());
+    ((CloseSolutionAccess*)solution)->FUN_005ec000(a, f.mesh->NavMesh_GetNavMeshInfo());
+    ((CloseSolutionAccess*)solution)->FUN_005ec000(e, i.mesh->NavMesh_GetNavMeshInfo());
     ((CloseSolutionAccess*)solution)->currentNode = 0;
     ((CloseSolutionAccess*)solution)->nextNode = 1;
     ClosePathSmoother l;
     ClosePointArray c(32, 0, 0);
-    bool cf = l.FUN_006ad770(request, &ba, &s, a, e, solution, 0, 0);
+    bool cf = l.PathSmootherPOVSearch_SmoothPath(request, &ba, &s, a, e, solution, 0, 0);
     if (cf)
     {
         if (((CloseRequestAccess*)request)->FUN_006ca4c0() && ((CloseSolutionAccess*)solution)->GetNodeCount() > 2)
@@ -14030,7 +14062,7 @@ bool FUN_005fb040(PathingRequestClosePoint* request, PathingSolution* solution)
                 PathingLocation e(j->location);
                 PathingLocation p(h->location);
                 NiPoint3 i;
-                FUN_005f27d0(&i, ((CloseRequestAccess*)request)->GetField90Float(), &e, &p,
+                Pathing_ComputeInitialTangentForActor(&i, ((CloseRequestAccess*)request)->GetField90Float(), &e, &p,
                              ((CloseRequestAccess*)request)->GetFloatAtOffset68());
                 j->FUN_006b0570(&i);
             }
@@ -14054,13 +14086,13 @@ struct Tag {
     Tag(int value):previous(DAT_0117c298){DAT_0117c298=value;}
     ~Tag(){DAT_0117c298=previous;}
 };
-struct Heap {void* FUN_0086b930(unsigned);};
+struct Heap {void* MemoryManager_Allocate(unsigned);};
 extern Heap DAT_01090a78;
 struct Node {
     Node* volatile next;
     void* data;
     Node() throw():next(0),data(0){}
-    static void* operator new(unsigned size) throw(){return DAT_01090a78.FUN_0086b930(size);}
+    static void* operator new(unsigned size) throw(){return DAT_01090a78.MemoryManager_Allocate(size);}
 };
 typedef Node* (__stdcall* CompareExchange)(Node* volatile*,Node*,Node*);
 extern CompareExchange DAT_00d9b06c;
@@ -14126,7 +14158,7 @@ struct S5ea710_Group;
 struct S5ea710_Target {
     int unk00; int unk04; int unk08; void* unk0C; int unk10; int unk14; int unk18;
     S5ea710_Ref ref;
-    S5ea710_Group* FUN_005b8480();
+    S5ea710_Group* NavMesh_GetParentCell();
     void FUN_005bb120(void* a);
     void FUN_005b84d0(void* a);
 };
@@ -14142,11 +14174,11 @@ struct S5ea710_Ptr {
 
 struct S5ea710_List {
     void NavMeshArray_AddNavMesh(S5ea710_Ptr p);
-    void FUN_005c2740(S5ea710_Ptr p);
+    void NavMeshArray_RemoveNavMesh(S5ea710_Ptr p);
 };
 
 struct S5ea710_Group {
-    S5ea710_List* FUN_007e55b0();
+    S5ea710_List* DetailedActorPathHandler_GetMoveMode();
 };
 
 struct S5ea710_Node {
@@ -14167,11 +14199,11 @@ struct S5ea710_Elem {
     unsigned int unk2C;
     int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50;
     bool unk54;
-    bool FUN_005ea710();
+    bool ObstacleTaskData_ReplaceNavMesh();
 };
 
 // pdb: ObstacleTaskData::ReplaceNavMesh | NavMeshObstacleTask.obj | fnv360_0822_retail, call_seq, medium
-bool S5ea710_Elem::FUN_005ea710() {
+bool S5ea710_Elem::ObstacleTaskData_ReplaceNavMesh() {
     S5ea710_Target* first = unk1C;
     if (!first || !unk20)
         return false;
@@ -14184,10 +14216,10 @@ bool S5ea710_Elem::FUN_005ea710() {
     }
 found:
     void* saved = unk1C->unk0C;
-    S5ea710_Group* group = unk1C->FUN_005b8480();
+    S5ea710_Group* group = unk1C->NavMesh_GetParentCell();
     if (group) {
-        group->FUN_007e55b0()->NavMeshArray_AddNavMesh(unk20);
-        group->FUN_007e55b0()->FUN_005c2740(unk1C);
+        group->DetailedActorPathHandler_GetMoveMode()->NavMeshArray_AddNavMesh(unk20);
+        group->DetailedActorPathHandler_GetMoveMode()->NavMeshArray_RemoveNavMesh(unk1C);
     }
     unk1C->FUN_005bb120(0);
     unk1C->FUN_005b84d0(0);
@@ -14201,6 +14233,7 @@ found:
 }   // namespace f3m_005ea710
 
 // @f3 0x005e8d50
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005e8d50 {
 namespace mf5e8d50 {
 
@@ -14252,7 +14285,7 @@ struct Map {
                 return m_ppkHashTable[i];
         return 0;
     }
-    __declspec(noalias) void FUN_00ad3cc0(MapItem*& pos, unsigned int& key, OwnedPtr<Group>& val);
+    __declspec(noalias) void NiTMapBase_GetNext_3(MapItem*& pos, unsigned int& key, OwnedPtr<Group>& val);
     void FUN_006bd950();
 };
 
@@ -14266,7 +14299,7 @@ struct Group : RefObj {
 
 struct Listener {
     void hkpEntity_removeEntityActivationListener(void* p);
-    void FUN_0090b960(void* p);
+    void hkpEntity_removeEntityListener(void* p);
 };
 
 struct ItemSrc {
@@ -14284,7 +14317,7 @@ inline void AttachA(ItemSrc* src, void* arg)
 inline void AttachB(ItemSrc* src, void* arg)
 {
     if (src && src->unk08)
-        src->unk08->FUN_0090b960(arg);
+        src->unk08->hkpEntity_removeEntityListener(arg);
 }
 
 template <class T> class NiPtr;
@@ -14371,7 +14404,7 @@ struct Resource {
     int unk18;
     Counter counter;
     void DecRefCount() { counter.Release(); }
-    void FUN_005c1610();
+    void NavMesh_ClearAllObstacles();
 };
 
 struct Node {
@@ -14394,11 +14427,11 @@ struct Obj8C20 {
     int unk10;
     void* table;
     int unk18;
-    void FUN_005e8c20(bool keep);
+    void LockFreeQueue_RemoveAll(bool keep);
 };
 
 struct Obj13CSub {
-    void FUN_00aaab30();
+    void NiTArray_RemoveAll();
 };
 
 struct Obj13C {
@@ -14444,11 +14477,11 @@ struct Obj13C {
     Obj13CSub sub9C;
 };
 
-__declspec(noalias) void __cdecl FUN_005b87d0(NiPtr<Resource>* out, void* source);
+__declspec(noalias) void __cdecl NavMeshPtr_MakeNavMeshPtr(NiPtr<Resource>* out, void* source);
 
 inline bool Entry::Load(NiPtr<Resource>* out)
 {
-    FUN_005b87d0(out, unk54);
+    NavMeshPtr_MakeNavMeshPtr(out, unk54);
     return unk54 != 0;
 }
 
@@ -14506,17 +14539,17 @@ struct Cls {
     char unk139;
     short unk13A;
     Obj13C* ptr13C;
-    void FUN_005e8d50();
+    void NavMeshObstacleManager_ClearAllObstacles();
 };
 
 // pdb: NavMeshObstacleManager::ClearAllObstacles | NavMeshObstacleManager.obj | fnv360_0822_retail, call_gap, low
-void Cls::FUN_005e8d50()
+void Cls::NavMeshObstacleManager_ClearAllObstacles()
 {
     OwnedPtr<Group> val;
     MapItem* pos = map1C.GetFirstPos();
     unsigned int key;
     while (pos) {
-        map1C.FUN_00ad3cc0(pos, key, val);
+        map1C.NiTMapBase_GetNext_3(pos, key, val);
         for (unsigned int i = 0; i < val->count; i++) {
             Ptr<Item> item(val->GetAt(i));
             Node* node = &node34;
@@ -14530,7 +14563,7 @@ void Cls::FUN_005e8d50()
             for (unsigned int j = 0; j < item->list.size; j++) {
                 NiPtr<Resource> res;
                 if (item->list.GetAt(j)->Load(&res))
-                    res->FUN_005c1610();
+                    res->NavMesh_ClearAllObstacles();
             }
         }
     }
@@ -14543,11 +14576,11 @@ void Cls::FUN_005e8d50()
     node2C.FUN_006c8220();
     node34.FUN_006c8220();
     obj3C.FUN_005e3010();
-    obj44.FUN_005e8c20(false);
-    obj60.FUN_005e8c20(false);
+    obj44.LockFreeQueue_RemoveAll(false);
+    obj60.LockFreeQueue_RemoveAll(false);
     if (valid138) {
         if (ptr13C)
-            ptr13C->sub9C.FUN_00aaab30();
+            ptr13C->sub9C.NiTArray_RemoveAll();
         valid138 = 0;
     }
 }
@@ -14569,13 +14602,13 @@ struct S5f16b0_Point3
     S5f16b0_Point3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 };
 
-struct S5f16b0_Rng { unsigned int FUN_0086c4b0(unsigned int range); };
+struct S5f16b0_Rng { unsigned int BSRandom_UnsignedInt(unsigned int range); };
 S5f16b0_Rng* FUN_0044a2d0();
 
 inline float S5f16b0_RandomRange(float lo, float hi)
 {
     S5f16b0_Rng* rng = FUN_0044a2d0();
-    unsigned int uiRand = rng->FUN_0086c4b0(0xffffffff);
+    unsigned int uiRand = rng->BSRandom_UnsignedInt(0xffffffff);
     return lo + (hi - lo) * (float)uiRand * 2.3283064365386963e-10;
 }
 
@@ -14594,9 +14627,9 @@ struct S5f16b0_NavMesh
     S5f16b0_RefObject ref1C;
 
     void DecRefCount() { ref1C.DecRefCount(); }
-    bool FUN_005c0690(const S5f16b0_Point3* pos, float range, S5f16b0_Point3* out);
+    bool NavMesh_FindRandomPointWithinRadius(const S5f16b0_Point3* pos, float range, S5f16b0_Point3* out);
     bool FUN_005bf000(S5f16b0_Point3* out, int flag);
-    bool FUN_005becd0(const S5f16b0_Point3* pos, unsigned int* triangle, bool* flag);
+    bool NavMesh_FindClosestTriangleForLocation(const S5f16b0_Point3* pos, unsigned int* triangle, bool* flag);
     __declspec(noinline) S5f16b0_Point3 FUN_004d45e0(unsigned int triangle) const {
         return S5f16b0_Point3((float)triangle, (float)triangle, (float)triangle);
     }
@@ -14618,8 +14651,8 @@ struct S5f16b0_Locator
     S5f16b0_Locator(const S5f16b0_Point3* pos, void* second, void* first) { FUN_005fd540(pos, second, first); }
     ~S5f16b0_Locator() { vtable = DAT_00dc4dc0; }
     void FUN_005fd540(const S5f16b0_Point3*, void*, void*);
-    bool FUN_005fda30(int flag);
-    bool FUN_005fc8b0(S5f16b0_NavPtr& nav);
+    bool PathingLocation_ResolveNavMeshInfo(int flag);
+    bool PathingLocation_GetNavMesh(S5f16b0_NavPtr& nav);
 };
 
 }
@@ -14628,14 +14661,14 @@ using namespace S5f16b0_ns;
 
 // pdb: Pathing::FindPointOnNavMesh | Pathfind.obj | fnv360_0721_retail, call_seq, medium
 // pdb params: apWorldSpace, apCell, aLocation, aRadius, apRetPt
-bool __cdecl FUN_005f16b0(void* apInfo, void* apCell, const S5f16b0_Point3& arPos, float afRange, S5f16b0_Point3& arOut)
+bool __cdecl Pathing_FindPointOnNavMesh(void* apInfo, void* apCell, const S5f16b0_Point3& arPos, float afRange, S5f16b0_Point3& arOut)
 {
     S5f16b0_Locator kLocator(&arPos, apCell, apInfo);
     bool bValid = true;
-    if (!kLocator.FUN_005fda30(0))
+    if (!kLocator.PathingLocation_ResolveNavMeshInfo(0))
         bValid = false;
     S5f16b0_NavPtr spNav;
-    bool bUseNav = kLocator.FUN_005fc8b0(spNav) && bValid;
+    bool bUseNav = kLocator.PathingLocation_GetNavMesh(spNav) && bValid;
     if (!bUseNav)
     {
         float fX = S5f16b0_RandomRange(-afRange, afRange);
@@ -14644,11 +14677,11 @@ bool __cdecl FUN_005f16b0(void* apInfo, void* apCell, const S5f16b0_Point3& arPo
         arOut = S5f16b0_Point3(arPos.x + fX, arPos.y + fHalf, arPos.z + 0.0);
         return true;
     }
-    if (!spNav->FUN_005c0690(&arPos, afRange, &arOut) || !spNav->FUN_005bf000(&arOut, 0))
+    if (!spNav->NavMesh_FindRandomPointWithinRadius(&arPos, afRange, &arOut) || !spNav->FUN_005bf000(&arOut, 0))
     {
         unsigned int uiTriangle = 0xffff;
         bValid = false;
-        if (!spNav->FUN_005becd0(&arPos, &uiTriangle, &bValid))
+        if (!spNav->NavMesh_FindClosestTriangleForLocation(&arPos, &uiTriangle, &bValid))
             return false;
         arOut = spNav->FUN_004d45e0(uiTriangle);
     }
@@ -14656,7 +14689,7 @@ bool __cdecl FUN_005f16b0(void* apInfo, void* apCell, const S5f16b0_Point3& arPo
 }
 
 // @f3 0x005ec160
-// Proposed name (inferred, low confidence): PathBuilder::BuildNavMeshInfoPath
+// name: inferred, medium confidence (two separate readings agree): PathBuilder::BuildNavMeshInfoPath
 namespace f3m_005ee5a0 {
 namespace Task2282 {
 
@@ -14695,9 +14728,9 @@ struct S005ec160_Request
 
 struct S005ec160_Solution
 {
-    void* FUN_005ebf20(const FUN_005fd540&);
-    void FUN_005ebf90(void*);
-    int FUN_005ec080(void* info, NiPoint3* point, S005ec160_Node* node);
+    void* PathingSolution_AddVirtualPathingNode(const FUN_005fd540&);
+    void PathingSolution_AddVirtualPathingNode_2(void*);
+    int PathingSolution_AddVirtualPathingNode_3(void* info, NiPoint3* point, S005ec160_Node* node);
     void FUN_005ec000(const NiPoint3& point, void* info);
 };
 
@@ -14707,10 +14740,10 @@ struct S005ec160_Handler
     S005ec160_Solution* m_pPathingSolution;
     void* m_unk08;
 
-    bool FUN_005ec160(void* a1, void* a2);
+    bool PathBuilder_BuildNavMeshInfoPath(void* a1, void* a2);
 };
 
-bool S005ec160_Handler::FUN_005ec160(void* a1, void* a2)
+bool S005ec160_Handler::PathBuilder_BuildNavMeshInfoPath(void* a1, void* a2)
 {
     FUN_005dbb40 search;
     FUN_005eb4b0 route(20, 0, m_unk08);
@@ -14730,17 +14763,17 @@ bool S005ec160_Handler::FUN_005ec160(void* a1, void* a2)
 
     if (route.FUN_0044ddc0() <= 1)
     {
-        m_pPathingSolution->FUN_005ebf20(m_request->start);
-        m_pPathingSolution->FUN_005ebf20(m_request->goal);
+        m_pPathingSolution->PathingSolution_AddVirtualPathingNode(m_request->start);
+        m_pPathingSolution->PathingSolution_AddVirtualPathingNode(m_request->goal);
     }
     else
     {
-        m_pPathingSolution->FUN_005ebf20(m_request->start);
+        m_pPathingSolution->PathingSolution_AddVirtualPathingNode(m_request->start);
         if (((void**)transitions.unk04)[0])
         {
             S005ec160_Node* node = (S005ec160_Node*)((void**)transitions.unk04)[0];
             NiPoint3 pos = *node->FUN_004e7580();
-            m_pPathingSolution->FUN_005ec080(route.data[0], &pos, node);
+            m_pPathingSolution->PathingSolution_AddVirtualPathingNode_3(route.data[0], &pos, node);
             NiPoint3 dest = *((S005ec160_Mesh*)node->TESObjectREFR_GetTeleport())->FUN_00bd8090();
             m_pPathingSolution->FUN_005ec000(dest, route.data[1]);
         }
@@ -14752,17 +14785,17 @@ bool S005ec160_Handler::FUN_005ec160(void* a1, void* a2)
                 if (node)
                 {
                     NiPoint3 pos = *node->FUN_004e7580();
-                    m_pPathingSolution->FUN_005ec080(route.data[i], &pos, node);
+                    m_pPathingSolution->PathingSolution_AddVirtualPathingNode_3(route.data[i], &pos, node);
                     NiPoint3 dest = *((S005ec160_Mesh*)node->TESObjectREFR_GetTeleport())->FUN_00bd8090();
                     m_pPathingSolution->FUN_005ec000(dest, route.data[i + 1]);
                 }
             }
             else
             {
-                m_pPathingSolution->FUN_005ebf90(route.data[i]);
+                m_pPathingSolution->PathingSolution_AddVirtualPathingNode_2(route.data[i]);
             }
         }
-        m_pPathingSolution->FUN_005ebf20(m_request->goal);
+        m_pPathingSolution->PathingSolution_AddVirtualPathingNode(m_request->goal);
     }
     return ok;
 }
@@ -14771,6 +14804,7 @@ bool S005ec160_Handler::FUN_005ec160(void* a1, void* a2)
 }
 
 // @f3 0x005e6bb0
+// name: medium confidence, the symbol link and a separate reading agree
 extern void* DAT_00e01b54;
 namespace f3m_005e6bb0 {
 
@@ -14790,7 +14824,7 @@ struct Lock {
     __forceinline void Unlock() { if (--count == 0) { long o = owner; FUN_00d9b06c((long*)&owner, 0L, o); } }
 };
 struct Mgr { bool FUN_00bce310(); };
-Mgr* __stdcall FUN_00bce1f0(void* queue, BSTasklet* job, int flags);
+Mgr* __stdcall BSTaskletManager_QInstance(void* queue, BSTasklet* job, int flags);
 int __cdecl FUN_00ae13c0(const void*, const void*);
 struct List {
     void* unk00; int* data; unsigned count, capacity;
@@ -14805,11 +14839,11 @@ struct Owner {
     List list;
     char pad3[0x100 - 0xe8];
     Lock lock;
-    bool FUN_005e6bb0(int value);
+    bool NavMeshObstacleManager_PushTask(int value);
 };
 // pdb: NavMeshObstacleManager::PushTask | NavMeshObstacleManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apTaskData
-bool Owner::FUN_005e6bb0(int value)
+bool Owner::NavMeshObstacleManager_PushTask(int value)
 {
     BSTasklet job;
     job.value = value;
@@ -14818,7 +14852,7 @@ bool Owner::FUN_005e6bb0(int value)
     List* l = &list;
     l->data[l->FUN_005e5350()] = value;
     lock.Unlock();
-    while (!FUN_00bce1f0(&unkC4, &job, 0)->FUN_00bce310()) {
+    while (!BSTaskletManager_QInstance(&unkC4, &job, 0)->FUN_00bce310()) {
         if (++tries >= 100) {
             lock.FUN_00409a80(0);
             int i = l->FUN_00ae1370(&value, 0, FUN_00ae13c0);
@@ -14906,8 +14940,8 @@ struct S5ed080_ScrapBools : S5ed080_Array<bool>
 struct S5ed080_Location
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28;
-    void FUN_005fdde0();
-    S5ed080_NavInfo* FUN_005fcbf0();
+    void PathingLocation_ResolveNavMeshInfoOnly();
+    S5ed080_NavInfo* PathingLocation_GetBestNavMeshInfo();
 };
 
 struct S5ed080_Node
@@ -14988,10 +15022,10 @@ bool S5ed080_Builder::FUN_005ed080(S5ed080_Array<S5ed080_Span>& arSpans)
             {
                 S5ed080_Node* pNode1 = pSolution->GetNode(m);
                 S5ed080_Node* pNode2 = pSolution->GetNode(m + 1);
-                pNode1->kLocation.FUN_005fdde0();
-                pNode2->kLocation.FUN_005fdde0();
-                S5ed080_NavInfo* pInfo1 = pNode1->kLocation.FUN_005fcbf0();
-                S5ed080_NavInfo* pInfo2 = pNode2->kLocation.FUN_005fcbf0();
+                pNode1->kLocation.PathingLocation_ResolveNavMeshInfoOnly();
+                pNode2->kLocation.PathingLocation_ResolveNavMeshInfoOnly();
+                S5ed080_NavInfo* pInfo1 = pNode1->kLocation.PathingLocation_GetBestNavMeshInfo();
+                S5ed080_NavInfo* pInfo2 = pNode2->kLocation.PathingLocation_GetBestNavMeshInfo();
                 if (!pInfo1 || !pInfo2)
                     return false;
 
@@ -15041,34 +15075,34 @@ struct S005edc00_Builder {
     S005edc00_Owner* m_00;
     int m_04;
     int m_08;
-    bool FUN_005edc00(ArgObj* a1, ArgObj* a0, PathingLocation* apOutLocation);
+    bool PathBuilder_FindEntryPoint(ArgObj* a1, ArgObj* a0, PathingLocation* apOutLocation);
 };
 
 // pdb: PathBuilder::FindEntryPoint | PathBuilder.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apPrevNode, apCurrentNode, aRetLocation
-bool S005edc00_Builder::FUN_005edc00(ArgObj* a1, ArgObj* a0, PathingLocation* apOutLocation)
+bool S005edc00_Builder::PathBuilder_FindEntryPoint(ArgObj* a1, ArgObj* a0, PathingLocation* apOutLocation)
 {
-    a0->FUN_00717e50()->FUN_005fdde0();
+    a0->FUN_00717e50()->PathingLocation_ResolveNavMeshInfoOnly();
     NiPointer<NavMesh> navPtr;
-    if (!a0->FUN_00717e50()->FUN_005fcbf0()->GetNavMesh(navPtr))
+    if (!a0->FUN_00717e50()->PathingLocation_GetBestNavMeshInfo()->GetNavMesh(navPtr))
         return false;
     if (IsFlag2((const int*)a0))
     {
         unsigned short wIdxW;
         int iIdxT;
         float zlen;
-        zlen = (a1->FUN_00717e50()->GetLocation() - a0->FUN_00717e50()->FUN_005fcbf0()->m_10).Length();
+        zlen = (a1->FUN_00717e50()->GetLocation() - a0->FUN_00717e50()->PathingLocation_GetBestNavMeshInfo()->m_10).Length();
         wIdxW = 0xffff;
         iIdxT = -1;
-        if (navPtr->FUN_005bd410(a1->FUN_00717e50()->GetLocation(), zlen * 2.0, &wIdxW, &iIdxT, 1))
+        if (navPtr->FindClosestOpenEdgeForLocation(a1->FUN_00717e50()->GetLocation(), zlen * 2.0, &wIdxW, &iIdxT, 1))
         {
             NiPoint3 upt4c;
             NiPoint3 pt34G;
-            navPtr->FUN_005b8960(wIdxW, iIdxT, upt4c, pt34G);
+            navPtr->NavMesh_GetEdgeVertices_2(wIdxW, iIdxT, upt4c, pt34G);
             {
                 NiPoint3 kPoint = navPtr->FUN_004d45e0(wIdxW);
                 S005edc00_Assign(kPoint, (upt4c + pt34G) * 0.45f + kPoint * 0.1f);
-                apOutLocation->FUN_005fc480(PathingLocation(kPoint, navPtr->FUN_005b84c0(), wIdxW));
+                apOutLocation->FUN_005fc480(PathingLocation(kPoint, navPtr->NavMesh_GetNavMeshInfo(), wIdxW));
             }
             return true;
         }
@@ -15081,7 +15115,7 @@ bool S005edc00_Builder::FUN_005edc00(ArgObj* a1, ArgObj* a0, PathingLocation* ap
         unsigned int ui;
         float tlen2;
         NavMeshTriangle* ttri;
-        navPtr->FUN_005c1280(a1->FUN_00717e50()->FUN_005fcbf0(), &zarr);
+        navPtr->FUN_005c1280(a1->FUN_00717e50()->PathingLocation_GetBestNavMeshInfo(), &zarr);
         bestIdxz = 0xffff;
         ubest = FLT_MAX;
         ui = 0;
@@ -15100,7 +15134,7 @@ bool S005edc00_Builder::FUN_005edc00(ArgObj* a1, ArgObj* a0, PathingLocation* ap
         }
         if (bestIdxz != 0xffff)
         {
-            apOutLocation->FUN_005fc480(PathingLocation(navPtr->FUN_004d45e0((unsigned short)bestIdxz), a0->FUN_00717e50()->FUN_005fcbf0(), (unsigned short)bestIdxz));
+            apOutLocation->FUN_005fc480(PathingLocation(navPtr->FUN_004d45e0((unsigned short)bestIdxz), a0->FUN_00717e50()->PathingLocation_GetBestNavMeshInfo(), (unsigned short)bestIdxz));
             return true;
         }
     }
@@ -15112,7 +15146,7 @@ bool S005edc00_Builder::FUN_005edc00(ArgObj* a1, ArgObj* a0, PathingLocation* ap
 // @f3 0x005e1c70
 namespace f3m_005e2a10 {
 
-unsigned short __cdecl FUN_005d1f20(float a_fHeight, bool a_b1, bool a_b2);
+unsigned short __cdecl NavMeshTriangle_GetCoverLevel(float a_fHeight, bool a_b1, bool a_b2);
 
 struct S5e1c70_Matrix {
     float m_pEntry[3][3];
@@ -15253,11 +15287,11 @@ inline float S5e1c70_GetSquaredXYLength(const NiPoint3& a) {
 }
 
 struct S5e1c70_Cutter {
-    bool FUN_005df730(const NiPoint3& a_rPoint);
+    bool NavMeshObstacleCutter_IsPointInOverlappedArea(const NiPoint3& a_rPoint);
 };
 
 // pdb: NavMeshObstacleCutter::GenerateBoxVertsAndEdges | NavMeshObstacleCutter.obj | fnv360_0721_beta, objrun, medium
-void NavMeshObstacleCutter::FUN_005e1c70() {
+void NavMeshObstacleCutter::GenerateBoxVertsAndEdges() {
     S5e1c70_Obstacle* pObs;
     NiPoint3 kCorners[4];
     kCorners[0] = NiPoint3(S5e1c70_GetObstacle(spObstacle)->kMinBounds.x, S5e1c70_GetObstacle(spObstacle)->kMinBounds.y, S5e1c70_GetObstacle(spObstacle)->kMinBounds.z);
@@ -15267,7 +15301,7 @@ void NavMeshObstacleCutter::FUN_005e1c70() {
 
     pObs = (S5e1c70_Obstacle*)(ObstacleData*)spObstacle;
     float fHeight = pObs->kWorldMax.z - pObs->kWorldMin.z;
-    unsigned int uiFlags = FUN_005d1f20(fHeight, true, false);
+    unsigned int uiFlags = NavMeshTriangle_GetCoverLevel(fHeight, true, false);
 
     NiPoint3 kPoints[4];
     for (unsigned int i = 0; i < 4; i++) {
@@ -15295,7 +15329,7 @@ void NavMeshObstacleCutter::FUN_005e1c70() {
         }
         bool bOverlapped;
         if (!pVertex->bOnBounds && !pVertex->bOnOpenEdge)
-            bOverlapped = ((S5e1c70_Cutter*)this)->FUN_005df730(pNavMesh->GetVertex(pVertex->usVertexIndex)->Location);
+            bOverlapped = ((S5e1c70_Cutter*)this)->NavMeshObstacleCutter_IsPointInOverlappedArea(pNavMesh->GetVertex(pVertex->usVertexIndex)->Location);
         else
             bOverlapped = true;
         pVertex->bInOverlappedArea = bOverlapped;
@@ -15327,6 +15361,7 @@ void NavMeshObstacleCutter::FUN_005e1c70() {
 }
 
 // @f3 0x005f0070
+// name: inferred, medium confidence (two separate readings agree): PathBuilder::BuildActorPathSegment
 #include <math.h>
 
 namespace N5f0070 {
@@ -15366,7 +15401,7 @@ struct PathingLocation
     PathingLocation(const Pt& pos, const void* navMesh, unsigned short tri);
     ~PathingLocation() { m_vtable = DAT_00dc4dc0; }
     Pt GetPosition() const { return position; }
-    int FUN_004c0120();
+    int PathingLocation_GetWorldspace();
     void FUN_005fcba0(const Pt* pos);
 };
 
@@ -15457,15 +15492,15 @@ struct DoorArray
     unsigned int capacity;
 
     DoorArray() : m_vtable(DAT_00e01ec4), data(0), count(0), capacity(0) {}
-    ~DoorArray() { FUN_005eb480(); }
-    void FUN_005eb480();
+    ~DoorArray() { BSSimpleArray_Destructor_4(); }
+    void BSSimpleArray_Destructor_4();
     bool IsEmpty() const { return count == 0; }
     DoorHandle* GetAt(unsigned int i) { return &data[i]; }
 };
 
 extern void (DoorArray::*DAT_00e01ecc)(DoorHandle* p);
 
-inline void DoorArray::FUN_005eb480()
+inline void DoorArray::BSSimpleArray_Destructor_4()
 {
     m_vtable = DAT_00e01ec4;
     if (data)
@@ -15487,7 +15522,7 @@ struct PathArray
     PathArray();
     ~PathArray() { FUN_005d0d90(); }
     void FUN_005d0d90();
-    int FUN_005ecde0(const PathingLocation& loc);
+    int BSSimpleArray_Add_2(const PathingLocation& loc);
     unsigned int GetCount() const { return count; }
     bool IsEmpty() const { return count == 0; }
     PathingLocation* GetAt(unsigned int i) { return &data[i]; }
@@ -15529,7 +15564,7 @@ struct Request
     float GetFloat68() const { return unk68; }
 };
 
-unsigned char __cdecl FUN_005f25b0(PathingLocation* a, PathingLocation* b, void* c, void* d);
+unsigned char __cdecl Pathing_CheckLineOfSight_2(PathingLocation* a, PathingLocation* b, void* c, void* d);
 
 struct PathBuilder
 {
@@ -15537,21 +15572,21 @@ struct PathBuilder
     Solution* solution;
 
     int FUN_005efc20(unsigned int index, PathArray* path, DoorArray* doors);
-    int FUN_005efdd0(unsigned int index, PathArray* path, DoorArray* doors);
-    int FUN_005ed500(PathingLocation& start, PathingLocation& goal, PathArray* path);
-    bool FUN_005ed6c0(unsigned int index, DoorArray* doors, PathArray* path);
-    int FUN_005eee90(PathingLocation* start, PathingLocation* goal, unsigned int a, unsigned int b);
-    bool FUN_005f0070(unsigned int a, unsigned int b);
+    int BuildPathFromNavMeshSearchGoal(unsigned int index, PathArray* path, DoorArray* doors);
+    int PathBuilder_BuildStraightPathUsingRayCasts(PathingLocation& start, PathingLocation& goal, PathArray* path);
+    bool PathBuilder_CheckClosestEdgeToGoal(unsigned int index, DoorArray* doors, PathArray* path);
+    int BuildPathBetweenNodes(PathingLocation* start, PathingLocation* goal, unsigned int a, unsigned int b);
+    bool PathBuilder_BuildActorPathSegment(unsigned int a, unsigned int b);
 };
 
-bool PathBuilder::FUN_005f0070(unsigned int a, unsigned int b)
+bool PathBuilder::PathBuilder_BuildActorPathSegment(unsigned int a, unsigned int b)
 {
     DoorArray startDoors;
     PathArray startPath;
     int startResult = FUN_005efc20(a, &startPath, &startDoors);
     DoorArray goalDoors;
     PathArray goalPath;
-    int goalResult = FUN_005efdd0(b, &goalPath, &goalDoors);
+    int goalResult = BuildPathFromNavMeshSearchGoal(b, &goalPath, &goalDoors);
     if (startResult == 0 || goalResult == 0)
         return false;
 
@@ -15581,7 +15616,7 @@ bool PathBuilder::FUN_005f0070(unsigned int a, unsigned int b)
     if (tryDirect)
     {
         PathArray detailed;
-        switch (FUN_005ed500(*solution->GetEntry(a)->GetPoint(), *solution->GetEntry(b)->GetPoint(), &detailed))
+        switch (PathBuilder_BuildStraightPathUsingRayCasts(*solution->GetEntry(a)->GetPoint(), *solution->GetEntry(b)->GetPoint(), &detailed))
         {
         case 1:
         {
@@ -15593,11 +15628,11 @@ bool PathBuilder::FUN_005f0070(unsigned int a, unsigned int b)
             {
                 solution->GetLastSegment()->SetRef(node->GetRef());
             }
-            else if (node->GetPoint()->FUN_004c0120() != 0)
+            else if (node->GetPoint()->PathingLocation_GetWorldspace() != 0)
             {
                 if (solution->GetCount() > b + 1)
                 {
-                    if (solution->GetEntry(b + 1)->GetPoint()->FUN_004c0120() == node->GetPoint()->FUN_004c0120())
+                    if (solution->GetEntry(b + 1)->GetPoint()->PathingLocation_GetWorldspace() == node->GetPoint()->PathingLocation_GetWorldspace())
                     {
                         solution->FUN_005c5cf0(solution->GetEntry(b + 1)->GetPoint(), DAT_0108ec68);
                         solution->FUN_005d20a0()->SetFlag4();
@@ -15616,11 +15651,11 @@ bool PathBuilder::FUN_005f0070(unsigned int a, unsigned int b)
     {
         if (goalDoors.IsEmpty())
             return false;
-        if (!FUN_005ed6c0(b, &goalDoors, &goalPath))
+        if (!PathBuilder_CheckClosestEdgeToGoal(b, &goalDoors, &goalPath))
             solution->SetFailed(true);
         {
             PathingLocation loc(goalDoors.GetAt(0)->position, goalDoors.GetAt(0)->mesh, goalDoors.GetAt(0)->triangle);
-            goalPath.FUN_005ecde0(loc);
+            goalPath.BSSimpleArray_Add_2(loc);
         }
     }
     {
@@ -15628,16 +15663,16 @@ bool PathBuilder::FUN_005f0070(unsigned int a, unsigned int b)
         for (i = 0; i < startPath.GetCount() - 1; i++)
             solution->FUN_005c5cf0(startPath.GetAt(i), DAT_0108ec68);
     }
-    switch (FUN_005eee90(startPath.GetLast(), goalPath.GetLast(), a, b))
+    switch (BuildPathBetweenNodes(startPath.GetLast(), goalPath.GetLast(), a, b))
     {
     case 2:
     {
         if (direct < 512.0 && request->GetFloat68() < DAT_00f67ae0)
         {
-            if (FUN_005f25b0(solution->GetEntry(a)->GetPoint(), solution->GetEntry(b)->GetPoint(), 0, 0))
+            if (Pathing_CheckLineOfSight_2(solution->GetEntry(a)->GetPoint(), solution->GetEntry(b)->GetPoint(), 0, 0))
                 return false;
             PathArray retry;
-            if (FUN_005ed500(*solution->GetEntry(a)->GetPoint(), *solution->GetEntry(b)->GetPoint(), &retry) != 1)
+            if (PathBuilder_BuildStraightPathUsingRayCasts(*solution->GetEntry(a)->GetPoint(), *solution->GetEntry(b)->GetPoint(), &retry) != 1)
                 return false;
             solution->SetFailed(false);
             unsigned int i;
@@ -15660,11 +15695,11 @@ bool PathBuilder::FUN_005f0070(unsigned int a, unsigned int b)
         {
             solution->GetLastSegment()->SetRef(node->GetRef());
         }
-        else if (node->GetPoint()->FUN_004c0120() != 0)
+        else if (node->GetPoint()->PathingLocation_GetWorldspace() != 0)
         {
             if (solution->GetCount() > b + 1)
             {
-                if (solution->GetEntry(b + 1)->GetPoint()->FUN_004c0120() == node->GetPoint()->FUN_004c0120())
+                if (solution->GetEntry(b + 1)->GetPoint()->PathingLocation_GetWorldspace() == node->GetPoint()->PathingLocation_GetWorldspace())
                 {
                     solution->FUN_005c5cf0(solution->GetEntry(b + 1)->GetPoint(), DAT_0108ec68);
                     solution->FUN_005d20a0()->SetFlag4();
@@ -15683,6 +15718,7 @@ bool PathBuilder::FUN_005f0070(unsigned int a, unsigned int b)
 }
 
 // @f3 0x005fe560
+// name: medium confidence, the symbol link and a separate reading agree
 #include <windows.h>
 namespace f3m_005fe560 {
 
@@ -15709,9 +15745,9 @@ struct Resource {
     void DecRefCount() { counter.DecRefCount(); }
 };
 
-void __cdecl FUN_005b87d0(NiPointer<Resource>* out, void* source);
+void __cdecl NavMeshPtr_MakeNavMeshPtr(NiPointer<Resource>* out, void* source);
 
-__declspec(noinline) void __cdecl FUN_005b87d0(NiPointer<Resource>* out, void* source)
+__declspec(noinline) void __cdecl NavMeshPtr_MakeNavMeshPtr(NiPointer<Resource>* out, void* source)
 {
     *out = (Resource*)source;
 }
@@ -15727,7 +15763,7 @@ struct Source {
     {
         if (GetDisabled())
             return false;
-        FUN_005b87d0(&out, unk54);
+        NavMeshPtr_MakeNavMeshPtr(&out, unk54);
         return out.m_pObject != 0;
     }
 };
@@ -15745,12 +15781,12 @@ struct Owner {
     int unk10;
     Source* data;
     int key;
-    bool FUN_005fe560(Arg* arg);
+    bool PathingLOSGridCell_IsLocationSeen(Arg* arg);
 };
 
 // pdb: PathingLOSGridCell::IsLocationSeen | PathingLOSGridMap.obj | fnv360_0822_retail, call_gap, low
 // pdb params: arLocation
-bool Owner::FUN_005fe560(Arg* arg)
+bool Owner::PathingLOSGridCell_IsLocationSeen(Arg* arg)
 {
     if (enabled)
         return true;
@@ -15780,10 +15816,10 @@ namespace S005efb00_ns {
 struct S005efb00_Point
 {
     int unk00;
-    void* FUN_004c0120();
-    void* FUN_005fcbf0();
+    void* PathingLocation_GetWorldspace();
+    void* PathingLocation_GetBestNavMeshInfo();
     void* PathingLocation_GetCell();
-    bool SameA(S005efb00_Point& other) { void* o = FUN_004c0120(); return other.FUN_004c0120() == o; }
+    bool SameA(S005efb00_Point& other) { void* o = PathingLocation_GetWorldspace(); return other.PathingLocation_GetWorldspace() == o; }
     bool SameB(S005efb00_Point& other) { void* o = PathingLocation_GetCell(); return other.PathingLocation_GetCell() == o; }
 };
 
@@ -15842,7 +15878,7 @@ struct S005efb00_List
 {
     int unk00, unk04;
     S005efb00_Array items;
-    unsigned FUN_005ebf20(int value);
+    unsigned PathingSolution_AddVirtualPathingNode(int value);
 };
 
 struct S005efb00_Path
@@ -15850,8 +15886,8 @@ struct S005efb00_Path
     S005efb00_Pair* pair;
     S005efb00_List* list;
 
-    bool FUN_005ec160(void* a, void* b);
-    bool FUN_005ee8c0();
+    bool PathBuilder_BuildNavMeshInfoPath(void* a, void* b);
+    bool PathBuilder_BuildTeleportDoorPath();
     bool FUN_005efb00(void* a0, void* a1);
 };
 
@@ -15861,26 +15897,26 @@ bool S005efb00_Path::FUN_005efb00(void* a0, void* a1)
 {
     if (a0 && a1 && a0 == a1)
     {
-        list->FUN_005ebf20((int)&pair->first);
-        list->FUN_005ebf20((int)&pair->second);
+        list->PathingSolution_AddVirtualPathingNode((int)&pair->first);
+        list->PathingSolution_AddVirtualPathingNode((int)&pair->second);
         return true;
     }
-    if (!a0 || !a1 || !FUN_005ec160(a0, a1))
+    if (!a0 || !a1 || !PathBuilder_BuildNavMeshInfoPath(a0, a1))
     {
-        if (pair->first.FUN_004c0120())
+        if (pair->first.PathingLocation_GetWorldspace())
         {
             if (pair->second.SameA(pair->first)
-                && pair->first.FUN_005fcbf0() && pair->second.FUN_005fcbf0())
+                && pair->first.PathingLocation_GetBestNavMeshInfo() && pair->second.PathingLocation_GetBestNavMeshInfo())
                 return false;
         }
         else
         {
             if (pair->second.SameB(pair->first)
-                && pair->first.FUN_005fcbf0() && pair->second.FUN_005fcbf0())
+                && pair->first.PathingLocation_GetBestNavMeshInfo() && pair->second.PathingLocation_GetBestNavMeshInfo())
                 return false;
         }
         list->items.Clear(false);
-        if (!FUN_005ee8c0())
+        if (!PathBuilder_BuildTeleportDoorPath())
             return false;
     }
     return true;
@@ -15907,7 +15943,7 @@ struct ResPtr {
     __forceinline ~ResPtr() { if (m_pObject) m_pObject->DecRefCount(); }
     Resource* operator->() const { return m_pObject; }
 };
-__declspec(noalias) void FUN_005b87d0(ResPtr* __restrict dest, void* source);
+__declspec(noalias) void NavMeshPtr_MakeNavMeshPtr(ResPtr* __restrict dest, void* source);
 struct Entry { int unk00; int unk04; unsigned int flags; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; void* unk54; };
 struct Array { int unk00; signed char* buffer; unsigned int size; unsigned int capacity; __declspec(noalias) void FUN_005fe850(unsigned int, int); };
 struct Form { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; unsigned short id; };
@@ -15919,16 +15955,16 @@ struct FormOwner {
     Array data;
     Entry* entry;
     int index;
-    bool FUN_005feb30(Form* form, bool enable);
+    bool PathingLOSGridCell_SetLocationSeen(Form* form, bool enable);
 };
 
 // pdb: PathingLOSGridCell::SetLocationSeen | PathingLOSGridMap.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arLocation, abSeen
-bool FormOwner::FUN_005feb30(Form* form, bool enable)
+bool FormOwner::PathingLOSGridCell_SetLocationSeen(Form* form, bool enable)
 {
     ResPtr resource;
     if (!((unsigned char)(entry->flags >> 4) & 1)) {
-        FUN_005b87d0(&resource, entry->unk54);
+        NavMeshPtr_MakeNavMeshPtr(&resource, entry->unk54);
         bool ok = resource.m_pObject != 0;
         if (ok) {
             IdList* list = resource->FUN_005b84f0(index);
@@ -15999,7 +16035,7 @@ struct NavMesh {
     void DecRefCount() { ref1C.DecRefCount(); }
 };
 
-__declspec(noinline) void __cdecl FUN_005b87d0(NiPointer<NavMesh>& arDest, NavMesh* apSource) {
+__declspec(noinline) void __cdecl NavMeshPtr_MakeNavMeshPtr(NiPointer<NavMesh>& arDest, NavMesh* apSource) {
     arDest = apSource;
 }
 
@@ -16013,7 +16049,7 @@ struct NavMeshInfo {
     bool GetNavMesh(NiPointer<NavMesh>& ar_spNavMesh) const {
         if (GetDisabled())
             return false;
-        FUN_005b87d0(ar_spNavMesh, pNavMesh);
+        NavMeshPtr_MakeNavMeshPtr(ar_spNavMesh, pNavMesh);
         return ar_spNavMesh.m_pObject != 0;
     }
 };
@@ -16058,7 +16094,7 @@ struct Map {
 
 struct Lock {
     int unk00, unk04;
-    void FUN_0086cbf0();
+    void BSReadWriteLock_LockForRead();
     void FUN_0086cdd0();
 };
 
@@ -16104,7 +16140,7 @@ struct MeshArray {
 };
 
 struct Ctx {
-    void FUN_006006b0(MeshArray* apArray);
+    void PathingLOSMap_Setup(MeshArray* apArray);
 };
 
 struct Owner {
@@ -16120,7 +16156,7 @@ struct Owner {
 // pdb: PathingLOSGridMap::SetLOSMapFromSeenTriangles | PathingLOSGridMap.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: aspLOSMap
 bool Owner::FUN_005ff750(void* apParam) {
-    lock.FUN_0086cbf0();
+    lock.BSReadWriteLock_LockForRead();
     MeshArray meshes;
     void* pos;
     {
@@ -16136,7 +16172,7 @@ bool Owner::FUN_005ff750(void* apParam) {
         }
     }
     Ctx* ctx = (Ctx*)*(void**)apParam;
-    ctx->FUN_006006b0(&meshes);
+    ctx->PathingLOSMap_Setup(&meshes);
     {
         pos = map.GetFirstPos();
         while (pos) {
@@ -16221,7 +16257,7 @@ struct Holder5FF {
     char pad2C[0x2C - 0x28];
     unsigned int count2C;
 
-    bool __thiscall FUN_005ffe50(unsigned int index, void* firstArgument, void* secondArgument);
+    bool __thiscall PathingLOSMap_GetNavMeshAndTriangleForIndex(unsigned int index, void* firstArgument, void* secondArgument);
 
     bool FUN_005fff00(void* firstArgument, void* secondArgument);
 };
@@ -16234,7 +16270,7 @@ bool Holder5FF::FUN_005fff00(void* firstArgument, void* secondArgument) {
 
     for (unsigned int index = 0; index < this->count2C; ++index) {
         if (this->flags[index] <= 0) {
-            if (this->FUN_005ffe50(index, firstArgument, secondArgument))
+            if (this->PathingLOSMap_GetNavMeshAndTriangleForIndex(index, firstArgument, secondArgument))
                 return true;
         }
     }
@@ -16250,11 +16286,11 @@ bool Holder5FF::FUN_005fff00(void* firstArgument, void* secondArgument) {
 namespace f3m_005f7cc0 {
 struct Loc14;
 
-int __cdecl FUN_005f5eb0(void* aP, float aF, Loc14* aOut, int aFlag);
+int __cdecl Pathing_FindNavmeshesForLocation(void* aP, float aF, Loc14* aOut, int aFlag);
 
 unsigned char __cdecl FUN_005f7cc0(void* aP, float aF, Loc14* aOut)
 {
-    return (unsigned char)FUN_005f5eb0(aP, aF, aOut, 1);
+    return (unsigned char)Pathing_FindNavmeshesForLocation(aP, aF, aOut, 1);
 }
 }   // namespace f3m_005f7cc0
 
@@ -16288,7 +16324,7 @@ struct FUN_005fc430
     int unk24;
     FUN_005fc430(const FUN_005fc430& other);
     ~FUN_005fc430() { vtable = &DAT_00dc4dc0; }
-    Source5eccd0* FUN_005fcbf0();
+    Source5eccd0* PathingLocation_GetBestNavMeshInfo();
     void FUN_005fcba0(const Point5eccd0* point);
 };
 
@@ -16363,7 +16399,7 @@ bool Owner5eccd0::FUN_005eccd0(unsigned int first, unsigned int last)
         Entry5eccd0* entry = &table->entries[i];
         FUN_005fc430 point(entry->point);
         if (!(table->entries[i].flags & 2))
-            point.FUN_005fcba0(&point.FUN_005fcbf0()->position);
+            point.FUN_005fcba0(&point.PathingLocation_GetBestNavMeshInfo()->position);
         table->FUN_005c5cf0(&point, &DAT_0108ec68);
     }
     if (table->entries[last].flags & 4)
@@ -16400,11 +16436,11 @@ struct Storage {
 struct Owner {
     void* vtable;
     Storage* storage;
-    bool FUN_005eacb0(int index, int* outStart, int* outEnd);
+    bool PathBuilder_FindLoadedNodeIndices(int index, int* outStart, int* outEnd);
 };
 // pdb: PathBuilder::FindLoadedNodeIndices | PathBuilder.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aiFirstHighLevelNode, apFirstLoadedNodeIndex, apLastLoadedNodeIndex
-bool Owner::FUN_005eacb0(int index, int* outStart, int* outEnd) {
+bool Owner::PathBuilder_FindLoadedNodeIndices(int index, int* outStart, int* outEnd) {
     Info* info = storage->At(index)->sub.PathingLocation_GetCell();
     if (!info || info->kind != 6)
         return false;
@@ -16430,7 +16466,7 @@ bool Owner::FUN_005eacb0(int index, int* outStart, int* outEnd) {
 namespace f3m_005ff0c0 {
 namespace Dispatch5ff0c0 {
 struct Item {int unk00,unk04,unk08,unk0c;unsigned* key;int unk14,unk18,unk1c,unk20;unsigned short index;};
-struct Target {bool FUN_005fed40(Item*,void*);};
+struct Target {bool PathingLOSGrid_SetLocationSeen(Item*,void*);};
 struct Map {bool FUN_00bea7b0(unsigned,Target**);};
 struct Object {int unk00,unk04;Map map;bool FUN_005ff0c0(Item*,void*);};
 // pdb: PathingLOSGridMap::SetLocationSeen | PathingLOSGridMap.obj | fnv360_0822_retail, call_gap, low
@@ -16439,7 +16475,7 @@ bool Object::FUN_005ff0c0(Item* item,void* context) {
  if(item->key && item->index!=0xffff){
   unsigned key=*item->key;
   Target* target=0;
-  if(map.FUN_00bea7b0(key,&target))return target->FUN_005fed40(item,context);
+  if(map.FUN_00bea7b0(key,&target))return target->PathingLOSGrid_SetLocationSeen(item,context);
  }
  return false;
 }
@@ -16450,7 +16486,7 @@ bool Object::FUN_005ff0c0(Item* item,void* context) {
 // @f3 0x005e7470
 namespace f3m_005e7470 {
 namespace Clean5e7470 {
-struct Array {virtual void slot0();virtual void slot1();virtual void release(void*);void* data;unsigned count,capacity;void FUN_005e5240(void*,unsigned);};
+struct Array {virtual void slot0();virtual void slot1();virtual void release(void*);void* data;unsigned count,capacity;void BSSimpleArray__DestructItems_2(void*,unsigned);};
 struct Holder {int unk00,unk04,unk08;Array array;};
 struct Object {virtual void slot0();
 virtual void slot1();
@@ -16569,10 +16605,10 @@ virtual void slot113();
 virtual void slot114();
 virtual void slot115();
 virtual void* get();};
-bool FUN_005e7310(void*,Holder**);
+bool NavMeshObstacleManager_AddObstaclesFor3DRecursive(void*,Holder**);
 // pdb: NavMeshObstacleManager::UpdateObstacleDataForReference | NavMeshObstacleManager.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apRef, apRetObstacleArray
-bool FUN_005e7470(Object* object,Holder** holder){Array* array=&(*holder)->array;if(array->data){array->FUN_005e5240(array->data,array->count);array->release(array->data);array->data=0;array->capacity=0;array->count=0;}if(object->get())return FUN_005e7310(object->get(),holder);return false;}
+bool NavMeshObstacleManager_UpdateObstacleDataForReference(Object* object,Holder** holder){Array* array=&(*holder)->array;if(array->data){array->BSSimpleArray__DestructItems_2(array->data,array->count);array->release(array->data);array->data=0;array->capacity=0;array->count=0;}if(object->get())return NavMeshObstacleManager_AddObstaclesFor3DRecursive(object->get(),holder);return false;}
 }
 }   // namespace f3m_005e7470
 
@@ -16581,8 +16617,8 @@ class NavMeshPtr;
 template <> class BSSimpleArray<const NavMeshInfo*, 1024> {
 public:
     virtual ~BSSimpleArray();
-    virtual void* FUN_005d2de0(unsigned int count);
-    virtual void FUN_005bb6e0(void* data);
+    virtual void* BSSimpleArray__Allocate(unsigned int count);
+    virtual void BSSimpleArray__Deallocate(void* data);
     const NavMeshInfo** pBuffer;
     unsigned int iSize;
     unsigned int SimpleArrayStorage;
@@ -16591,8 +16627,8 @@ public:
 template <> class BSSimpleArray<NavMeshPtr, 1024> {
 public:
     virtual ~BSSimpleArray();
-    virtual void* FUN_005d2de0(unsigned int count);
-    virtual void FUN_005bb6e0(void* data);
+    virtual void* BSSimpleArray__Allocate(unsigned int count);
+    virtual void BSSimpleArray__Deallocate(void* data);
     NavMeshPtr* pBuffer;
     unsigned int iSize;
     unsigned int SimpleArrayStorage;
@@ -16601,12 +16637,12 @@ public:
 class PathBuilder100 {
 public:
     struct FindTriangleForLocationWaterFilter {
-        virtual bool FUN_005eaa50(void*, void*, void*, void*);
+        virtual bool PathBuilder_FindTriangleForLocationWaterFilter_IsValidTri(void*, void*, void*, void*);
         bool unk04;
     };
 };
 namespace target_005ee830 {
-struct Heap5ee830 { unsigned int FUN_0086bcb0(); };
+struct Heap5ee830 { unsigned int MemoryManager_GetThreadScrapHeap(); };
 extern Heap5ee830 DAT_01090a78;
 }
 namespace target_005ee830 {
@@ -16622,7 +16658,7 @@ struct FUN_005ee830 {
 // pdb: PathBuilder::PathBuilder | PathBuilder.obj | fnv360_0822_retail, uvref, low
 // pdb params: apRequest, apSolution
 FUN_005ee830::FUN_005ee830(void* first, void* second) {
-    unk08 = DAT_01090a78.FUN_0086bcb0();
+    unk08 = DAT_01090a78.MemoryManager_GetThreadScrapHeap();
     unk00 = first;
     unk04 = second;
     unk0C.unk04 = false;
@@ -16682,7 +16718,7 @@ void ListNode::FUN_005e3010()
         ListNode* cur = m_next;
         if (cur) {
             cur->FUN_005e4e20();
-            DAT_01090a78.FUN_0086ba60(cur);
+            DAT_01090a78.MemoryManager_Deallocate(cur);
         }
         m_next = next;
     }
@@ -16719,17 +16755,18 @@ bool FUN_005f1280(const c5f1280::Point3& minA, const c5f1280::Point3& maxA, cons
 // @f3 0x005e31d0
 namespace f3m_005e31d0 {
 namespace Init5e31d0 {
-struct Resource {void* p;};struct Manager {bool FUN_00bce2c0(Resource*);bool FUN_00bce2f0(Resource*);};Manager* FUN_00bce1f0();
-struct Heap {void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;extern char DAT_00e01c48,DAT_00e01b6c;
-struct A {void* table;A(){table=&DAT_00e01c48;}static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}};
-struct B {void* table;B(){table=&DAT_00e01b6c;}static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}};
+struct Resource {void* p;};struct Manager {bool BSTaskletManager_CreateTaskGroup(Resource*);bool BSTaskletManager_OpenTaskGroup(Resource*);};Manager* BSTaskletManager_QInstance();
+struct Heap {void* MemoryManager_Allocate(unsigned);};extern Heap DAT_01090a78;extern char DAT_00e01c48,DAT_00e01b6c;
+struct A {void* table;A(){table=&DAT_00e01c48;}static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}};
+struct B {void* table;B(){table=&DAT_00e01b6c;}static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}};
 struct Object {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; A* a;B* b;Resource resource;bool FUN_005e31d0();};
 // pdb: NavMeshObstacleManager::Initialize | NavMeshObstacleManager.obj | fnv360_0822_retail, uvref, low
-bool Object::FUN_005e31d0(){Resource* r=&resource;if(!FUN_00bce1f0()->FUN_00bce2c0(r))return false;if(!FUN_00bce1f0()->FUN_00bce2f0(r))return false;a=new A;b=new B;return true;}
+bool Object::FUN_005e31d0(){Resource* r=&resource;if(!BSTaskletManager_QInstance()->BSTaskletManager_CreateTaskGroup(r))return false;if(!BSTaskletManager_QInstance()->BSTaskletManager_OpenTaskGroup(r))return false;a=new A;b=new B;return true;}
 }
 }   // namespace f3m_005e31d0
 
 // @f3 0x005f4460
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005f4460 {
 namespace f3m_005f4460 {
 
@@ -16745,13 +16782,13 @@ public:
     unsigned int capacity;
 
     unsigned int FUN_005e5350();
-    void FUN_00cb9930(float* dst, float* src, unsigned int count);
-    void FUN_005f4460(unsigned int index, const float& item);
+    void BSSimpleArray__MoveItems_6(float* dst, float* src, unsigned int count);
+    void BSSimpleArray_Insert_2(unsigned int index, const float& item);
 };
 
 // pdb: BSSimpleArray<float,1024>::Insert | Pathfind.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiIndex, aValue
-void FloatArray::FUN_005f4460(unsigned int index, const float& item)
+void FloatArray::BSSimpleArray_Insert_2(unsigned int index, const float& item)
 {
     if (index == size) {
         data[FUN_005e5350()] = item;
@@ -16760,13 +16797,13 @@ void FloatArray::FUN_005f4460(unsigned int index, const float& item)
     if (size == capacity) {
         unsigned int newCap = capacity > 0x400 ? capacity + 0x400 : capacity * 2;
         float* newData = Allocate(newCap);
-        FUN_00cb9930(newData, data, index);
-        FUN_00cb9930(&newData[index + 1], &data[index], size - index);
+        BSSimpleArray__MoveItems_6(newData, data, index);
+        BSSimpleArray__MoveItems_6(&newData[index + 1], &data[index], size - index);
         Deallocate(data);
         data = newData;
         capacity = newCap;
     } else {
-        FUN_00cb9930(&data[index + 1], &data[index], size - index);
+        BSSimpleArray__MoveItems_6(&data[index + 1], &data[index], size - index);
     }
     ++size;
     data[index] = item;
@@ -16783,9 +16820,9 @@ struct PathPoint {
 };
 struct PathElement {
     unsigned int unk00, unk04, unk08;
-    void FUN_005fc770();
-    bool FUN_005fda30(PathPoint* point);
-    int FUN_005fcbf0();
+    void PathingLocation_ClearTriangleData();
+    bool PathingLocation_ResolveNavMeshInfo(PathPoint* point);
+    int PathingLocation_GetBestNavMeshInfo();
 };
 struct PathStorage {
     unsigned int unk00, unk04, unk08;
@@ -16810,20 +16847,20 @@ struct PathQuery {
 };
 // pdb: PathBuilder::BuildPath | PathBuilder.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 bool PathQuery::FUN_005f0e10() {
-    storage->first.FUN_005fc770();
-    storage->second.FUN_005fc770();
+    storage->first.PathingLocation_ClearTriangleData();
+    storage->second.PathingLocation_ClearTriangleData();
     if (params->flags == 0) {
         int a = 0;
         int b = 0;
-        if (storage->first.FUN_005fda30(&point))
-            a = storage->first.FUN_005fcbf0();
-        if (GetSecond()->FUN_005fda30(&point))
-            b = GetSecond()->FUN_005fcbf0();
+        if (storage->first.PathingLocation_ResolveNavMeshInfo(&point))
+            a = storage->first.PathingLocation_GetBestNavMeshInfo();
+        if (GetSecond()->PathingLocation_ResolveNavMeshInfo(&point))
+            b = GetSecond()->PathingLocation_GetBestNavMeshInfo();
         if (!FUN_005efb00(a, b) && params->flags == 0)
             return false;
     } else {
-        storage->first.FUN_005fda30(&point);
-        storage->second.FUN_005fda30(&point);
+        storage->first.PathingLocation_ResolveNavMeshInfo(&point);
+        storage->second.PathingLocation_ResolveNavMeshInfo(&point);
     }
     return PathBuilder_BuildDetailedPath(0) ? true : false;
 }
@@ -16844,10 +16881,10 @@ struct Cell {
 };
 struct Mesh;
 struct Meshes { unsigned unk00; Mesh** data; unsigned count; };
-unsigned __cdecl FUN_00501250(const Point*);
+unsigned __cdecl TESWorldSpace_GetKeyForWorldCoord(const Point*);
 unsigned __cdecl FUN_00501240(int,int);
-Meshes* __cdecl FUN_005f1260(World*,unsigned);
-Meshes* __cdecl FUN_005f1240(Cell*);
+Meshes* __cdecl Pathing_GetPotentialNavMeshInfoForLocation_2(World*,unsigned);
+Meshes* __cdecl Pathing_GetPotentialNavMeshInfoForLocation(Cell*);
 struct Location {
     unsigned unk00; Point position; Mesh* mesh; Meshes* meshes;
     Cell* cell; World* world; unsigned key; unsigned short triangle;unsigned char state;
@@ -16859,11 +16896,11 @@ void Location::PathingLocation_SetupData(const Point* point,Cell* inputCell,Worl
     state=0;
     if(inputWorld) {
         world=inputWorld;
-        key=FUN_00501250(&position);
+        key=TESWorldSpace_GetKeyForWorldCoord(&position);
         cell=0;
-        meshes=FUN_005f1260(world,key);
+        meshes=Pathing_GetPotentialNavMeshInfoForLocation_2(world,key);
     } else {
-        meshes=FUN_005f1240(inputCell);
+        meshes=Pathing_GetPotentialNavMeshInfoForLocation(inputCell);
         if(inputCell && !(inputCell->flags&1)) {
             world=inputCell->FUN_004d3780();
             key=FUN_00501240(inputCell->TESObjectCELL_GetDataX(),inputCell->TESObjectCELL_GetDataY());
@@ -16969,7 +17006,7 @@ struct List {
                 return n;
         return 0;
     }
-    __declspec(noinline) void FUN_008f2610(const NiPointer<RefObj>& p) {
+    __declspec(noinline) void BSSimpleList_AddHead(const NiPointer<RefObj>& p) {
         if (!head.item)
             head.item = p.m_pObject;
     }
@@ -17014,7 +17051,7 @@ void Owner::FUN_005e7d90()
         if (unk7c.FUN_005c8b00(key, ref)) {
             if (unk3c.Find(ref))
                 continue;
-            unk3c.FUN_008f2610(ref);
+            unk3c.BSSimpleList_AddHead(ref);
         }
     }
 }
@@ -17024,14 +17061,14 @@ void Owner::FUN_005e7d90()
 // @f3 0x005feea0
 namespace f3m_005feea0 {
 struct Heap5fee {
-    void* FUN_0086b930(unsigned int a_uiSize);
-    void FUN_0086ba60(void* a_pMemory);
+    void* MemoryManager_Allocate(unsigned int a_uiSize);
+    void MemoryManager_Deallocate(void* a_pMemory);
 };
 extern Heap5fee DAT_01090a78;
 
 struct Stream5fee {
     unsigned int BGSLoadGameBuffer_LoadVariableSizedValue();
-    void FUN_006e06d0(unsigned int* a_puiOut);
+    void BGSLoadGameBuffer_LoadFormID_2(unsigned int* a_puiOut);
 };
 
 struct FormMap5fee {
@@ -17044,12 +17081,12 @@ struct DataHandler5fee {
 };
 
 struct Manager5fee {
-    DataHandler5fee* FUN_00433ff0();
+    DataHandler5fee* TES_GetNavMeshInfoMap();
 };
 extern Manager5fee* DAT_0107a0d8;
 
 inline void* LookupForm5fee(unsigned int a_uiFormID) {
-    DataHandler5fee* pHandler = DAT_0107a0d8->FUN_00433ff0();
+    DataHandler5fee* pHandler = DAT_0107a0d8->TES_GetNavMeshInfoMap();
     void* pFound;
     return pHandler->kForms.FUN_00bea7b0(a_uiFormID, pFound) ? pFound : 0;
 }
@@ -17074,7 +17111,7 @@ public:
 };
 
 struct Element5fee {
-    static void* operator new(unsigned int a_uiSize) { return DAT_01090a78.FUN_0086b930(a_uiSize); }
+    static void* operator new(unsigned int a_uiSize) { return DAT_01090a78.MemoryManager_Allocate(a_uiSize); }
     static void operator delete(void* a_pMemory);
 
     Element5fee() {
@@ -17122,14 +17159,14 @@ public:
         }
     }
 
-    void FUN_005feea0(Stream5fee* a_pStream);
+    void PathingLOSGrid_LoadGame(Stream5fee* a_pStream);
 };
 
 // pdb: PathingLOSGrid::LoadGame | PathingLOSGridMap.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apLoadGameBuffer
-void FUN_005ff110::FUN_005feea0(Stream5fee* a_pStream) {
+void FUN_005ff110::PathingLOSGrid_LoadGame(Stream5fee* a_pStream) {
     unsigned int uiFormID = 0;
-    a_pStream->FUN_006e06d0(&uiFormID);
+    a_pStream->BGSLoadGameBuffer_LoadFormID_2(&uiFormID);
     pForm = LookupForm5fee(uiFormID);
 
     unsigned int uiCount = a_pStream->BGSLoadGameBuffer_LoadVariableSizedValue();
@@ -17145,7 +17182,7 @@ void FUN_005ff110::FUN_005feea0(Stream5fee* a_pStream) {
 // @f3 0x005ffc30
 namespace f3m_005ffc30 {
 
-struct Heap5ffc { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap5ffc { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap5ffc DAT_01090a78;
 
 struct RefObj5ffc
@@ -17167,7 +17204,7 @@ struct Item5ffc
     int unk14;
     int unk18;
     RefObj5ffc ref;
-    int FUN_005b84c0();
+    int NavMesh_GetNavMeshInfo();
 };
 
 struct ItemRef5ffc
@@ -17179,7 +17216,7 @@ struct ItemRef5ffc
 
 struct Input5ffc;
 
-struct Handler5ffc { void FUN_005fe990(Input5ffc* input); };
+struct Handler5ffc { void PathingLOSGridCell_SetSeenTrianglesFromLOSMap(Input5ffc* input); };
 
 struct State5ffc { Handler5ffc** data; unsigned int count; int unk0C; ~State5ffc(); };
 
@@ -17189,8 +17226,8 @@ struct FUN_005ffa60
     State5ffc state;
     int unk10;
     FUN_005ffa60(int value);
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct Source5ffc
@@ -17210,8 +17247,8 @@ struct Map5ffc
 {
     int unk00; int unk04; int unk08; int unk0C;
     __declspec(noinline) bool FUN_00bea7b0(int key, FUN_005ffa60** out) { if (!unk04) return false; *out = (FUN_005ffa60*)unk08; return key != unk00; }
-    void FUN_00880f70(int key, FUN_005ffa60* value);
-    void Set(int key, FUN_005ffa60* value) { FUN_00880f70(key, value); }
+    void NiTMapBase_SetAt_4(int key, FUN_005ffa60* value);
+    void Set(int key, FUN_005ffa60* value) { NiTMapBase_SetAt_4(key, value); }
     bool Get(int key, FUN_005ffa60** out)
     {
         return FUN_00bea7b0(key, out);
@@ -17220,8 +17257,8 @@ struct Map5ffc
 
 struct Lock5ffc
 {
-    void FUN_0086cc50();
-    void FUN_0086cde0();
+    void BSReadWriteLock_LockForWrite();
+    void BSReadWriteLock_UnlockWrite();
 };
 
 inline float Ratio(unsigned int done, unsigned int remaining)
@@ -17241,15 +17278,15 @@ struct Owner5ffc
     int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38;
     int unk3C; int unk40; int unk44; int unk48;
     Lock5ffc lock;
-    bool FUN_005ffc30(Input5ffc* input);
+    bool PathingLOSGridMap_SetSeenTrianglesFromLOSMap(Input5ffc* input);
 };
 
 // pdb: PathingLOSGridMap::SetSeenTrianglesFromLOSMap | PathingLOSGridMap.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aspLOSMap
-bool Owner5ffc::FUN_005ffc30(Input5ffc* input)
+bool Owner5ffc::PathingLOSGridMap_SetSeenTrianglesFromLOSMap(Input5ffc* input)
 {
     Lock5ffc* guard = &lock;
-    guard->FUN_0086cc50();
+    guard->BSReadWriteLock_LockForWrite();
     unsigned int i = 0;
     unsigned int n = input->source->count;
     if (n > i)
@@ -17261,7 +17298,7 @@ bool Owner5ffc::FUN_005ffc30(Input5ffc* input)
         FUN_005ffa60* found = 0;
         if (!map.Get(item.item->unk0C, &found))
         {
-            list = new FUN_005ffa60(item.item->FUN_005b84c0());
+            list = new FUN_005ffa60(item.item->NavMesh_GetNavMeshInfo());
             map.Set(item.item->unk0C, list);
         }
         else
@@ -17269,17 +17306,18 @@ bool Owner5ffc::FUN_005ffc30(Input5ffc* input)
             list = found;
         }
         for (unsigned int j = 0; j < list->state.count; ++j)
-            list->state.data[j]->FUN_005fe990(input);
+            list->state.data[j]->PathingLOSGridCell_SetSeenTrianglesFromLOSMap(input);
         } while (++i < input->source->count);
     }
     fraction = Ratio(input->source->done, input->source->remaining);
-    guard->FUN_0086cde0();
+    guard->BSReadWriteLock_UnlockWrite();
     return true;
 }
 
 }
 
 // @f3 0x005ea490
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005ea490 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
@@ -17308,7 +17346,7 @@ struct Ptr {
         return *this;
     }
 };
-__declspec(noinline) void __cdecl FUN_005b87d0(Ptr* out, Target* src) {
+__declspec(noinline) void __cdecl NavMeshPtr_MakeNavMeshPtr(Ptr* out, Target* src) {
     Ptr tmp(src);
     *out = tmp;
 }
@@ -17323,7 +17361,7 @@ struct Entry {
 struct Array {
     void* vt; Entry* data; unsigned int count;
     __declspec(noinline) unsigned int FUN_005b90b0() { return count++; }
-    void FUN_005ea3b0(unsigned int index, unsigned int n);
+    void BSSimpleArray_Remove(unsigned int index, unsigned int n);
     void Add(const Entry& e) { unsigned int i = FUN_005b90b0(); new (&data[i]) Entry; data[i] = e; }
 };
 struct Info {
@@ -17335,7 +17373,7 @@ struct Info {
     bool GetNavMesh(Ptr& out) const {
         if (IsDeleted())
             return false;
-        FUN_005b87d0(&out, m54);
+        NavMeshPtr_MakeNavMeshPtr(&out, m54);
         return out.p != 0;
     }
 };
@@ -17344,12 +17382,12 @@ struct Owner {
     Info* info;
     int u1c, u20;
     Array list;
-    bool FUN_005ea490(const int* key, int type);
+    bool ObstacleTaskData_AddOperation(const int* key, int type);
 };
 }
 // pdb: ObstacleTaskData::AddOperation | NavMeshObstacleTask.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apObstacle, aeType
-bool n5ea490::Owner::FUN_005ea490(const int* key, int type)
+bool n5ea490::Owner::ObstacleTaskData_AddOperation(const int* key, int type)
 {
     switch (type) {
     case 0x20:
@@ -17358,7 +17396,7 @@ bool n5ea490::Owner::FUN_005ea490(const int* key, int type)
         for (unsigned int i = 0; i < list.count; i++) {
             if (list.data[i].key == *key) {
                 if ((list.data[i].flags & 0x30) == 0x10) {
-                    list.FUN_005ea3b0(i, 1);
+                    list.BSSimpleArray_Remove(i, 1);
                     i--;
                 } else
                     ok = false;
@@ -17431,11 +17469,11 @@ struct NavMesh
     RefCounter counter;
     void IncRefCount() { InterlockedIncrement(&counter.refs); }
     void DecRefCount() { counter.Release(); }
-    void FUN_005b8960(unsigned short triangle, int edge, Point& first, Point& second);
+    void NavMesh_GetEdgeVertices_2(unsigned short triangle, int edge, Point& first, Point& second);
     void FUN_004d45e0(Point& center, unsigned short triangle);
 };
 
-__declspec(noalias) void __cdecl FUN_005b87d0(NiPointer<NavMesh>* apDest, void* apSource);
+__declspec(noalias) void __cdecl NavMeshPtr_MakeNavMeshPtr(NiPointer<NavMesh>* apDest, void* apSource);
 
 struct NavMeshInfo
 {
@@ -17449,7 +17487,7 @@ struct NavMeshInfo
     {
         if (IsBusy())
             return false;
-        FUN_005b87d0(apOut, unk54);
+        NavMeshPtr_MakeNavMeshPtr(apOut, unk54);
         return apOut->m_pObject != 0;
     }
 };
@@ -17518,7 +17556,7 @@ struct PathLoc
 struct PathArray
 {
     void FUN_005d0d40(bool flag);
-    int FUN_005ecde0(PathLoc* location);
+    int BSSimpleArray_Add_2(PathLoc* location);
 };
 
 void __cdecl FUN_005dd040(Point* out, const Point& point, const Point& first, const Point& second);
@@ -17528,12 +17566,12 @@ struct Builder
     Request* request;
     Request* GetRequest() { return request; }
     Solution* solution;
-    bool FUN_005ed6c0(unsigned int index, EdgeInput* input, PathArray* output);
+    bool PathBuilder_CheckClosestEdgeToGoal(unsigned int index, EdgeInput* input, PathArray* output);
 };
 
 // pdb: PathBuilder::CheckClosestEdgeToGoal | PathBuilder.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiLastVirtualNodeIndex, aEndEdges, aEndNodes
-bool Builder::FUN_005ed6c0(unsigned int index, EdgeInput* input, PathArray* output)
+bool Builder::PathBuilder_CheckClosestEdgeToGoal(unsigned int index, EdgeInput* input, PathArray* output)
 {
     Edge edge;
     edge.Copy(input->GetFirstEntry());
@@ -17543,7 +17581,7 @@ bool Builder::FUN_005ed6c0(unsigned int index, EdgeInput* input, PathArray* outp
     if (edge.info->GetNavMesh(&mesh))
     {
         NavMesh* navMesh = mesh;
-        navMesh->FUN_005b8960(edge.triangle, edge.edge, first, second);
+        navMesh->NavMesh_GetEdgeVertices_2(edge.triangle, edge.edge, first, second);
         Point position = solution->GetNode(index)->GetLocation()->GetPosition();
         Point closest;
         FUN_005dd040(&closest, position, first, second);
@@ -17555,7 +17593,7 @@ bool Builder::FUN_005ed6c0(unsigned int index, EdgeInput* input, PathArray* outp
             closest += (center - closest) * 0.1f;
             output->FUN_005d0d40(false);
             PathLoc location(closest, edge.info, edge.triangle);
-            output->FUN_005ecde0(&location);
+            output->BSSimpleArray_Add_2(&location);
             return true;
         }
     }
@@ -17565,6 +17603,7 @@ bool Builder::FUN_005ed6c0(unsigned int index, EdgeInput* input, PathArray* outp
 }
 
 // @f3 0x005e6a60
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005e6a60 {
 namespace c4_005e6a60 {
 
@@ -17621,7 +17660,7 @@ struct GroupMap
 
 struct ItemList
 {
-    void FUN_004c25a0(Item** item);
+    void BSSimpleList_Remove_2(Item** item);
 };
 
 struct NameNode
@@ -17648,12 +17687,12 @@ struct Owner
     int unk30;
     NameNode names;
     ItemList list3C;
-    void FUN_005e6810(const char* name);
-    void FUN_005e6a60();
+    void NavMeshObstacleManager_ReallyRemoveObstaclesForReference(const char* name);
+    void NavMeshObstacleManager_ProcessRemovedReferences();
 };
 
 // pdb: NavMeshObstacleManager::ProcessRemovedReferences | NavMeshObstacleManager.obj | fnv360_0822_retail, call_dedup, low
-void Owner::FUN_005e6a60()
+void Owner::NavMeshObstacleManager_ProcessRemovedReferences()
 {
     for (NameNode* node = &names; node; )
     {
@@ -17664,9 +17703,9 @@ void Owner::FUN_005e6a60()
         Pointer<Group> group;
         if (groups.FUN_005c8b00(name, group))
         {
-            for (unsigned int i = 0; i < group->items.GetSize(); i++) list3C.FUN_004c25a0(group->items.GetPtr(i));
+            for (unsigned int i = 0; i < group->items.GetSize(); i++) list3C.BSSimpleList_Remove_2(group->items.GetPtr(i));
         }
-        FUN_005e6810(name);
+        NavMeshObstacleManager_ReallyRemoveObstaclesForReference(name);
     }
     names.FUN_006c8220();
 }
@@ -17709,7 +17748,7 @@ struct PathData {
     unsigned unk20;
     PathEntry* entries;
     unsigned count;
-    void FUN_005ec100();
+    void PathingSolution_ClearCurrentDetailedPath();
     int GetLast() const { return last; }
     int GetTotal() const { return total; }
     PathEntry* GetNode(unsigned i) { return entries + i; }
@@ -17735,29 +17774,29 @@ struct Settings {
     bool HasStartCurve() const { return startCurve; }
     bool HasEndCurve() const { return endCurve; }
 };
-extern void __cdecl FUN_005f27d0(Point*, float, const FUN_005fc430&, const FUN_005fc430&, float);
+extern void __cdecl Pathing_ComputeInitialTangentForActor(Point*, float, const FUN_005fc430&, const FUN_005fc430&, float);
 extern void __cdecl FUN_005f30c0(Point*, float, const FUN_005fc430&, float);
 struct Owner {
     Settings* settings;
     PathData* data;
-    bool FUN_005eacb0(void*, int*, int*);
-    bool FUN_005f09e0();
+    bool PathBuilder_FindLoadedNodeIndices(void*, int*, int*);
+    bool PathBuilder_BuildDetailedPathForLoadedVirtualNodes();
     bool PathBuilder_BuildDetailedPath(void*);
 };
 // pdb: PathBuilder::BuildDetailedPath | PathBuilder.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
 bool Owner::PathBuilder_BuildDetailedPath(void* request)
 {
-    data->FUN_005ec100();
+    data->PathingSolution_ClearCurrentDetailedPath();
     {
         int last, first;
         first = -1;
         last = -1;
-        if (!FUN_005eacb0(request, &first, &last))
+        if (!PathBuilder_FindLoadedNodeIndices(request, &first, &last))
             return true;
         data->first = first;
         data->last = last;
     }
-    const bool valid = FUN_005f09e0();
+    const bool valid = PathBuilder_BuildDetailedPathForLoadedVirtualNodes();
     if (!valid && data->count == 0)
         return valid;
     const bool startCurve = settings->startCurve;
@@ -17769,7 +17808,7 @@ bool Owner::PathBuilder_BuildDetailedPath(void* request)
             FUN_005fc430 b(next->sample);
             if ((b.position - a.position).FUN_0046c090() > 4096.0f) {
                 Point tangent;
-                FUN_005f27d0(&tangent, settings->GetStartAngle(), a, b, settings->GetScale());
+                Pathing_ComputeInitialTangentForActor(&tangent, settings->GetStartAngle(), a, b, settings->GetScale());
                 start->SetTangent(&tangent);
             }
         }
@@ -17887,7 +17926,7 @@ extern "C" void _ReadWriteBarrier();
 #include <stddef.h>
 extern __declspec(thread) int DAT_0117c298;
 namespace Q5e53b0 {
-struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct MemoryContext {
     int saved;
@@ -17943,10 +17982,10 @@ void EntryNode::FUN_005e53b0()
             retained = node;
         } else {
             node->next = 0;
-            Q5e53b0::DAT_01090a78.FUN_0086ba60(node);
+            Q5e53b0::DAT_01090a78.MemoryManager_Deallocate(node);
         }
     }
-    Q5e53b0::DAT_01090a78.FUN_0086ba60(keep);
+    Q5e53b0::DAT_01090a78.MemoryManager_Deallocate(keep);
     head = retained;
     count0C = count;
 }
@@ -17959,7 +17998,7 @@ namespace f3m_005e9df0 {
 
 struct Entry;
 struct OrderingContext {
-    int FUN_005be340(const Entry*);
+    int NavMesh_GetUndoDataForObstacle(const Entry*);
 };
 struct ContextRef {
     OrderingContext* volatile value;
@@ -18020,8 +18059,8 @@ int __cdecl FUN_005e9df0(const void* a, const void* b)
                     ContextRef context(first->context);
                     OrderingContext* ordering = context.value;
                     if (ordering) {
-                        int firstIndex = ordering->FUN_005be340(first);
-                        int secondIndex = ordering->FUN_005be340(second);
+                        int firstIndex = ordering->NavMesh_GetUndoDataForObstacle(first);
+                        int secondIndex = ordering->NavMesh_GetUndoDataForObstacle(second);
                         return secondIndex - firstIndex;
                     }
                     return 0;
@@ -18036,6 +18075,7 @@ int __cdecl FUN_005e9df0(const void* a, const void* b)
 }   // namespace f3m_005e9df0
 
 // @f3 0x005e27a0
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_00db72c8;
 namespace f3m_005e27a0 {
 namespace f3m_005e27a0 {
@@ -18136,7 +18176,7 @@ struct ScriptHost {
     int unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C;
     VarArray vars30;
 
-    void FUN_005e27a0(Lists* lists);
+    void NavMeshObstacleCutter_CreateSwappedEdgeList(Lists* lists);
 };
 
 __forceinline void AssignKey(Key& dst, const Key& src)
@@ -18148,7 +18188,7 @@ __forceinline void AssignKey(Key& dst, const Key& src)
 
 // pdb: NavMeshObstacleCutter::CreateSwappedEdgeList | NavMeshObstacleCutter.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aPortalSwaps
-void ScriptHost::FUN_005e27a0(Lists* lists)
+void ScriptHost::NavMeshObstacleCutter_CreateSwappedEdgeList(Lists* lists)
 {
     IdArray ids;
     unsigned count = vars30.size;
@@ -18254,7 +18294,7 @@ struct Src {
     const NiPoint3& GetPosition() const { return m20; }
     float GetScale() const { return m48; }
     void FUN_005ff750(NiPointer<Obj>& p);
-    void FUN_005ffc30(NiPointer<Obj>& p);
+    void PathingLOSGridMap_SetSeenTrianglesFromLOSMap(NiPointer<Obj>& p);
 };
 struct Elem { int u00, u04, u08, u0c, u10, u14, u18, u1c, u20, u24; };
 struct Data {
@@ -18266,7 +18306,7 @@ struct Weights {
     int m0; float* m4;
     float& GetAt(int i) { return m4[i]; }
 };
-void __cdecl FUN_005f5590(Elem* e, NiPointer<Obj>& p, int a, float r, float w);
+void __cdecl Pathing_ComputeLineOfSightMapForLocation(Elem* e, NiPointer<Obj>& p, int a, float r, float w);
 // pdb: Pathing::ComputeLineOfSightMap | Pathfind.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aspGridMap, aLocations, apHeadings
 bool __cdecl FUN_005f7b00(NiPointer<Src>& pSource, Data* entries, Weights* weights)
@@ -18280,7 +18320,7 @@ bool __cdecl FUN_005f7b00(NiPointer<Src>& pSource, Data* entries, Weights* weigh
     {
         Elem* entry = entries->GetAt(i);
         float weight = weights ? weights->GetAt(i) : DAT_00db38b8;
-        FUN_005f5590(entry, holder, 1, ((Src*)pSource)->GetScale(), weight);
+        Pathing_ComputeLineOfSightMapForLocation(entry, holder, 1, ((Src*)pSource)->GetScale(), weight);
     }
     int pos = 0;
     int neg = 0;
@@ -18297,13 +18337,14 @@ bool __cdecl FUN_005f7b00(NiPointer<Src>& pSource, Data* entries, Weights* weigh
     }
     ((Obj*)holder)->SetPositive(pos);
     ((Obj*)holder)->SetNegative(neg);
-    ((Src*)pSource)->FUN_005ffc30(holder);
+    ((Src*)pSource)->PathingLOSGridMap_SetSeenTrianglesFromLOSMap(holder);
     return true;
 }
 }
 }   // namespace f3m_005f7b00
 
 // @f3 0x005e0da0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005e0da0 {
 struct NavVec {
  float x,y,z;
@@ -18341,19 +18382,19 @@ struct NavMeshData {
  int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28;
  NavVec* vertices;
  const NavVec& GetVertexPos(unsigned short i) {return vertices[i];}
- unsigned short FUN_005ba350(const NavTriangle*);
+ unsigned short NavMesh_AddTriangle(const NavTriangle*);
 };
 struct NavBuilder {
  NavMeshData* mesh;
  int unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30;
  NavEdge** edges;
  unsigned int count;
- bool FUN_005df580(NavVertex*,NavVertex*,NavVertex*);
+ bool NavMeshObstacleCutter_CheckTriangleAgainstObstacle(NavVertex*,NavVertex*,NavVertex*);
  bool FUN_005dfb10(NavVertex*,NavVertex*,NavVertex*);
- bool FUN_005e0da0();
+ bool NavMeshObstacleCutter_CreateNewTriangles();
 };
 // pdb: NavMeshObstacleCutter::CreateNewTriangles | NavMeshObstacleCutter.obj | fnv360_0822_retail, call_gap, low
-bool NavBuilder::FUN_005e0da0() {
+bool NavBuilder::NavMeshObstacleCutter_CreateNewTriangles() {
  bool changed=false;
  for(unsigned int i=0;i<count;++i) {
   NavEdge* a=edges[i];
@@ -18373,7 +18414,7 @@ bool NavBuilder::FUN_005e0da0() {
     NavEdge* c=edges[k];
     if(!c->FUN_005df1b0()) continue;
     if((c->first==left && c->second==right) || (c->first==right && c->second==left)) {
-     if(!FUN_005df580(common,left,right)) continue;
+     if(!NavMeshObstacleCutter_CheckTriangleAgainstObstacle(common,left,right)) continue;
      if(!FUN_005dfb10(common,left,right)) continue;
      NavVec dl=mesh->GetVertexPos(left->index)-mesh->GetVertexPos(common->index);
      NavVec dr=mesh->GetVertexPos(right->index)-mesh->GetVertexPos(common->index);
@@ -18395,7 +18436,7 @@ bool NavBuilder::FUN_005e0da0() {
       if(b->kind==4) t.SetSlotValue(2,b->metadata);
       if(c->kind==4) t.SetSlotValue(1,c->metadata);
      }
-     unsigned short tri=mesh->FUN_005ba350(&t);
+     unsigned short tri=mesh->NavMesh_AddTriangle(&t);
      changed=true;
      if(normal.z<0.0f) {
       a->Assign(tri,2);
@@ -18460,9 +18501,9 @@ struct Mat3
                    m_pEntry[1][0] * kV.x + m_pEntry[1][1] * kV.y + m_pEntry[1][2] * kV.z,
                    m_pEntry[2][0] * kV.x + m_pEntry[2][1] * kV.y + m_pEntry[2][2] * kV.z);
     }
-    Mat3 FUN_0044af40() const;
-    Mat3 FUN_00424020(const Mat3& kMat) const;
-    bool FUN_00823590(float& fX, float& fY, float& fZ) const;
+    Mat3 BSMatrix_InvertTo() const;
+    Mat3 NiMatrix3_OperatorMultiply(const Mat3& kMat) const;
+    bool NiMatrix3_ToEulerAnglesXYZ(float& fX, float& fY, float& fZ) const;
 };
 
 struct Xform
@@ -18616,7 +18657,7 @@ struct Timer
     unsigned int GetTime() const { return m_uiTime; }
 };
 
-void __cdecl FUN_0056ac90(Xform& kOut, const HkXform& kIn);
+void __cdecl HK2NI_2(Xform& kOut, const HkXform& kIn);
 
 extern const Pt3 DAT_00f725b0;
 extern Timer DAT_01090bb0;
@@ -18639,7 +18680,7 @@ using namespace N5e3250;
 
 // pdb: NavMeshObstacleManager::UpdateObstacleData | NavMeshObstacleManager.obj | fnv360_0822_retail, caller, medium
 // pdb params: apObstacle
-bool __cdecl FUN_005e3250(Obstacle* pObstacle)
+bool __cdecl NavMeshObstacleManager_UpdateObstacleData(Obstacle* pObstacle)
 {
     CollObj* pCollision = pObstacle->m_pCollision;
     if (!pCollision)
@@ -18654,7 +18695,7 @@ bool __cdecl FUN_005e3250(Obstacle* pObstacle)
     {
         HkXform kHkTransform(pBody->m_transform);
         kTransform.m_fScale = 1.0f;
-        FUN_0056ac90(kTransform, kHkTransform);
+        HK2NI_2(kTransform, kHkTransform);
         ToPt3(kTransform.m_Translate, kHkTransform.m_translation);
     }
 
@@ -18662,7 +18703,7 @@ bool __cdecl FUN_005e3250(Obstacle* pObstacle)
     pCollision->FUN_008febc0(kBounds);
 
     float fX, fY, fZ;
-    kTransform.m_Rotate.FUN_00823590(fX, fY, fZ);
+    kTransform.m_Rotate.NiMatrix3_ToEulerAnglesXYZ(fX, fY, fZ);
 
     pObstacle->m_kPosition = kTransform.m_Translate;
 
@@ -18723,7 +18764,7 @@ bool __cdecl FUN_005e3250(Obstacle* pObstacle)
     Pt3 kLocal[8];
     // Fake match: bare block, so the relative rotation shares the column array's slot with the inverse below.
     {
-    Mat3 kRelRot = pObstacle->m_kOrientation.FUN_0044af40().FUN_00424020(kTransform.m_Rotate);
+    Mat3 kRelRot = pObstacle->m_kOrientation.BSMatrix_InvertTo().NiMatrix3_OperatorMultiply(kTransform.m_Rotate);
 
     kLocal[0] = kRelRot * Pt3(kMin.x, kMin.y, kMin.z);
     kLocal[1] = kRelRot * Pt3(kMax.x, kMin.y, kMin.z);
@@ -18741,7 +18782,7 @@ bool __cdecl FUN_005e3250(Obstacle* pObstacle)
     for (unsigned int j = 0; j < 8; j++)
         kWorld[j] = pObstacle->m_kOrientation * kLocal[j] + pObstacle->m_kPosition;
 
-    Mat3 kInverse = pObstacle->m_kOrientation.FUN_0044af40();
+    Mat3 kInverse = pObstacle->m_kOrientation.BSMatrix_InvertTo();
     for (unsigned int k = 0; k < 8; k++)
     {
         if (Abs(Fmod(kWorld[k].x, 4096.0f)) < 15.0)
@@ -18793,8 +18834,8 @@ extern long (__stdcall* const DAT_00d9b064)(long volatile* addend);
 
 struct Heap5ff620
 {
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap5ff620 DAT_01090a78;
 
@@ -18821,7 +18862,7 @@ struct ObjectHead5ff620
     int unk14;
     int unk18;
     unsigned int GetKey() const { return m_key; }
-    void* FUN_005b84c0();
+    void* NavMesh_GetNavMeshInfo();
     unsigned int FUN_005b84e0();
 };
 
@@ -18865,8 +18906,8 @@ struct Elem5ff620
         val = v;
         idx = i;
     }
-    static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct ElemArray5ff620
@@ -18910,12 +18951,12 @@ struct Entry5ff620
     ElemArray5ff620 items;
     void* cached;
     Entry5ff620(const ObjectPtr5ff620& object);
-    void FUN_005ff1d0(const ObjectPtr5ff620& object);
-    static void* operator new(unsigned int bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
+    void PathingLOSGrid_Setup(const ObjectPtr5ff620& object);
+    static void* operator new(unsigned int bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
     static void operator delete(void* p);
 };
 
-void Entry5ff620::FUN_005ff1d0(const ObjectPtr5ff620& object)
+void Entry5ff620::PathingLOSGrid_Setup(const ObjectPtr5ff620& object)
 {
     unsigned int n = object->FUN_005b84e0();
     if (cached && items.size == n)
@@ -18924,13 +18965,13 @@ void Entry5ff620::FUN_005ff1d0(const ObjectPtr5ff620& object)
         items.size = 0;
     items.SetCap(n);
     for (unsigned int i = 0; i < n; i++)
-        items.Add(new Elem5ff620(object->FUN_005b84c0(), i));
-    cached = object->FUN_005b84c0();
+        items.Add(new Elem5ff620(object->NavMesh_GetNavMeshInfo(), i));
+    cached = object->NavMesh_GetNavMeshInfo();
 }
 
 Entry5ff620::Entry5ff620(const ObjectPtr5ff620& object) : cached(0)
 {
-    FUN_005ff1d0(object);
+    PathingLOSGrid_Setup(object);
 }
 
 struct MapItem5ff620
@@ -18949,7 +18990,7 @@ struct EntryMap5ff620
     MapItem5ff620** m_ppkHashTable;
     unsigned int m_uiCount;
     bool FUN_00bea7b0(unsigned int key, Entry5ff620*& val) const;
-    void FUN_00880f70(unsigned int key, Entry5ff620* entry);
+    void NiTMapBase_SetAt_4(unsigned int key, Entry5ff620* entry);
 };
 
 bool EntryMap5ff620::FUN_00bea7b0(unsigned int key, Entry5ff620*& val) const
@@ -18968,8 +19009,8 @@ bool EntryMap5ff620::FUN_00bea7b0(unsigned int key, Entry5ff620*& val) const
 
 struct Lock5ff620
 {
-    void FUN_0086cc50();
-    void FUN_0086cde0();
+    void BSReadWriteLock_LockForWrite();
+    void BSReadWriteLock_UnlockWrite();
 };
 
 struct ObjectArray5ff620
@@ -19000,25 +19041,25 @@ struct Owner5ff620
     int unk44;
     int unk48;
     Lock5ff620 m_lock;
-    bool FUN_005ff620(ObjectArray5ff620* objects);
+    bool PathingLOSGridMap_Setup(ObjectArray5ff620* objects);
 };
 
 // pdb: PathingLOSGridMap::Setup | PathingLOSGridMap.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aNavMeshes
-bool Owner5ff620::FUN_005ff620(ObjectArray5ff620* objects)
+bool Owner5ff620::PathingLOSGridMap_Setup(ObjectArray5ff620* objects)
 {
-    m_lock.FUN_0086cc50();
+    m_lock.BSReadWriteLock_LockForWrite();
     for (unsigned int i = 0; i < objects->GetSize(); ++i) {
         ObjectPtr5ff620 holder(objects->GetAt(i));
         Entry5ff620* entry = 0;
         if (!m_map.FUN_00bea7b0(holder->GetKey(), entry)) {
             entry = new Entry5ff620(holder);
-            m_map.FUN_00880f70(holder->GetKey(), entry);
+            m_map.NiTMapBase_SetAt_4(holder->GetKey(), entry);
         } else {
-            entry->FUN_005ff1d0(holder);
+            entry->PathingLOSGrid_Setup(holder);
         }
     }
-    m_lock.FUN_0086cde0();
+    m_lock.BSReadWriteLock_UnlockWrite();
     return true;
 }
 }
@@ -19034,7 +19075,7 @@ struct Ref5e64 {
     unsigned int GetID() const { return unk0C; }
 };
 
-struct RefList5e64 { Ref5e64* item; RefList5e64* next; void FUN_00421610(Ref5e64** item); };
+struct RefList5e64 { Ref5e64* item; RefList5e64* next; void BSSimpleList_Remove(Ref5e64** item); };
 
 struct IdList5e64
 {
@@ -19053,7 +19094,7 @@ struct IdList5e64
 struct Target5e64
 {
     void hkpEntity_removeEntityActivationListener(int value);
-    void FUN_0090b960(int value);
+    void hkpEntity_removeEntityListener(int value);
 };
 
 struct Holder5e64
@@ -19061,7 +19102,7 @@ struct Holder5e64
     int unk00; int unk04; Target5e64* unk08;
     Target5e64* Get() { return this ? unk08 : 0; }
     void Apply1(int value) { Target5e64* t = Get(); if (t) t->hkpEntity_removeEntityActivationListener(value); }
-    void Apply2(int value) { Target5e64* t = Get(); if (t) t->FUN_0090b960(value); }
+    void Apply2(int value) { Target5e64* t = Get(); if (t) t->hkpEntity_removeEntityListener(value); }
 };
 
 struct Elem5e64 { int unk00; int unk04; int unk08; Holder5e64* unk0C; Holder5e64* GetHolder() { return unk0C; } };
@@ -19123,7 +19164,7 @@ struct Map5e64
 };
 
 inline void FreeApply1(Holder5e64* holder, int value) { if (holder && holder->unk08) holder->unk08->hkpEntity_removeEntityActivationListener(value); }
-inline void FreeApply2(Holder5e64* holder, int value) { if (holder && holder->unk08) holder->unk08->FUN_0090b960(value); }
+inline void FreeApply2(Holder5e64* holder, int value) { if (holder && holder->unk08) holder->unk08->hkpEntity_removeEntityListener(value); }
 
 struct Owner5e64
 {
@@ -19138,16 +19179,16 @@ struct Owner5e64
     int unkBC;
     int unkC0;
     void Process(Holder5e64* holder) { holder->Apply1(unkBC); holder->Apply2(unkC0); }
-    void FUN_005e6430(Ref5e64* input);
+    void NavMeshObstacleManager_RemoveObstacleForReference(Ref5e64* input);
 };
 
 // pdb: NavMeshObstacleManager::RemoveObstacleForReference | NavMeshObstacleManager.obj | fnv360_0822_debug, caller, medium
 // pdb params: apRef
-void Owner5e64::FUN_005e6430(Ref5e64* input)
+void Owner5e64::NavMeshObstacleManager_RemoveObstacleForReference(Ref5e64* input)
 {
     if (!DAT_01074864)
         return;
-    unk2C.FUN_00421610(&input);
+    unk2C.BSSimpleList_Remove(&input);
     if (!unk34.IsInList(input->GetID()))
     {
         NiPointer<Set5e64> set(0);
@@ -19222,12 +19263,12 @@ struct NavMesh {
     void IncRefCount() { ref.IncRefCount(); }
     void DecRefCount() { ref.DecRefCount(); }
     NavMeshTriangle* GetTriangle(unsigned short index) { return &triangles[index]; }
-    const NavMeshInfo* FUN_005b84c0();
+    const NavMeshInfo* NavMesh_GetNavMeshInfo();
     void FUN_005bcc90(const NiPoint3& minimum, const NiPoint3& maximum, TriangleIndices& result);
-    NavMeshEdgeVertices FUN_005b8900(unsigned short triangle, int edge);
+    NavMeshEdgeVertices NavMesh_GetEdgeVertices(unsigned short triangle, int edge);
 };
 
-void __cdecl FUN_005b87d0(NiPointer<NavMesh>& result, NavMesh* source) {
+void __cdecl NavMeshPtr_MakeNavMeshPtr(NiPointer<NavMesh>& result, NavMesh* source) {
     NiPointer<NavMesh> holder(source);
     result = holder;
 }
@@ -19242,7 +19283,7 @@ struct NavMeshInfo {
     bool GetNavMesh(NiPointer<NavMesh>& result) const {
         if (IsDisabled())
             return false;
-        FUN_005b87d0(result, navMesh);
+        NavMeshPtr_MakeNavMeshPtr(result, navMesh);
         return (NavMesh*)result != 0;
     }
 };
@@ -19353,7 +19394,7 @@ struct TriangleReferences : SimpleArray<TriangleReference, &DAT_00e020d8> {};
 struct TriangleIndices : SimpleArray<unsigned short, &DAT_00dffe50> {};
 struct TriangleScratch : SimpleArray<void*, &DAT_00e00d7c> {};
 
-void __cdecl FUN_005f5eb0(PathingLocation* location, float radius, NearbyMeshes* result, int existingOnly);
+void __cdecl Pathing_FindNavmeshesForLocation(PathingLocation* location, float radius, NearbyMeshes* result, int existingOnly);
 bool __cdecl FUN_005de000(const NiPoint3* first, const NiPoint3* second, const NiPoint3& point, float radius);
 }
 
@@ -19364,7 +19405,7 @@ bool __cdecl FUN_005f7ce0(n5f7ce0::PathingLocation* location, float radius)
     using namespace n5f7ce0;
     TriangleReferences scratch;
     NearbyMeshes meshes;
-    FUN_005f5eb0(location, radius, &meshes, 1);
+    Pathing_FindNavmeshesForLocation(location, radius, &meshes, 1);
     for (unsigned int i = 0; i < meshes.GetSize(); ++i)
     {
         TriangleIndices indices;
@@ -19373,7 +19414,7 @@ bool __cdecl FUN_005f7ce0(n5f7ce0::PathingLocation* location, float radius)
                            location->GetLocation() + n5f7ce0::NiPoint3(radius, radius, 0.0f), indices);
         for (unsigned int j = 0; j < indices.GetSize(); ++j)
         {
-            scratch.Append(TriangleReference(((NavMesh*)meshes.GetAt(i))->FUN_005b84c0(), indices.GetAt(j)));
+            scratch.Append(TriangleReference(((NavMesh*)meshes.GetAt(i))->NavMesh_GetNavMeshInfo(), indices.GetAt(j)));
         }
     }
     TriangleScratch triangles;
@@ -19386,7 +19427,7 @@ bool __cdecl FUN_005f7ce0(n5f7ce0::PathingLocation* location, float radius)
             {
                 if (!((NavMesh*)mesh)->GetTriangle(scratch.GetAt(k).triangle)->HasEdge(edge))
                 {
-                    NavMeshEdgeVertices vertices = ((NavMesh*)mesh)->FUN_005b8900(scratch.GetAt(k).triangle, edge);
+                    NavMeshEdgeVertices vertices = ((NavMesh*)mesh)->NavMesh_GetEdgeVertices(scratch.GetAt(k).triangle, edge);
                     if (FUN_005de000(vertices.first, vertices.second, location->GetLocation(), radius))
                         return false;
                 }
@@ -19432,8 +19473,8 @@ struct Location {
     unsigned char pad27;
     Location(const Location& other);
     virtual ~Location() {}
-    bool FUN_005fda30(int flag);
-    bool FUN_005fc8f0(NiPointer<Mesh>& mesh, unsigned short& triangle);
+    bool PathingLocation_ResolveNavMeshInfo(int flag);
+    bool PathingLocation_GetNavMeshAndTriangle(NiPointer<Mesh>& mesh, unsigned short& triangle);
     void FUN_005fcba0(const Point* point);
     Point GetPosition() const { return position; }
 };
@@ -19582,11 +19623,11 @@ using namespace n5f1f30;
 Location __cdecl FUN_005f1f30(Location& start, Location& end, float cost)
 {
     Triangle from;
-    if (start.FUN_005fda30(0))
+    if (start.PathingLocation_ResolveNavMeshInfo(0))
     {
         unsigned short triangleIndex;
         NiPointer<Mesh> meshHandle;
-        if (start.FUN_005fc8f0(meshHandle, triangleIndex))
+        if (start.PathingLocation_GetNavMeshAndTriangle(meshHandle, triangleIndex))
         {
             from.mesh = meshHandle;
             from.index = triangleIndex;
@@ -19599,11 +19640,11 @@ Location __cdecl FUN_005f1f30(Location& start, Location& end, float cost)
     Triangle to;
     to.mesh = 0;
     to.index = 0xffff;
-    if (end.FUN_005fda30(0))
+    if (end.PathingLocation_ResolveNavMeshInfo(0))
     {
         unsigned short triangleIndex;
         NiPointer<Mesh> meshHandle;
-        if (end.FUN_005fc8f0(meshHandle, triangleIndex))
+        if (end.PathingLocation_GetNavMeshAndTriangle(meshHandle, triangleIndex))
         {
             to.mesh = meshHandle;
             to.index = triangleIndex;
@@ -19648,13 +19689,13 @@ struct NavMesh {
 
 // Faithful port of the smart pointer assignment helper at 0x005b87d0 (a temporary reference on the source, then
 // assignment). Its body is visible so the compiler knows the caller's smart pointer does not escape.
-void __cdecl FUN_005b87d0(NiPointer<NavMesh>* ap_spNavMesh, NavMesh* ap_NavMesh) {
+void __cdecl NavMeshPtr_MakeNavMeshPtr(NiPointer<NavMesh>* ap_spNavMesh, NavMesh* ap_NavMesh) {
     NiPointer<NavMesh> spNavMesh(ap_NavMesh);
     *ap_spNavMesh = spNavMesh;
 }
 
 struct Bounds {
-    bool FUN_005c2870(const NiPoint3* ap_Location);
+    bool NavMeshBounds_IsPointInBounds(const NiPoint3* ap_Location);
 };
 
 struct NavMeshInfo {
@@ -19670,7 +19711,7 @@ struct NavMeshInfo {
     bool GetNavMesh(NiPointer<NavMesh>& ar_spNavMesh) const {
         if (GetDisabled())
             return false;
-        FUN_005b87d0(&ar_spNavMesh, pNavMesh);
+        NavMeshPtr_MakeNavMeshPtr(&ar_spNavMesh, pNavMesh);
         return ar_spNavMesh.m_pObject != 0;
     }
 };
@@ -19694,7 +19735,7 @@ struct NavMeshInfoArray {
             size = 0;
         }
     }
-    void FUN_005e30b0(const NavMeshInfo** dest, const NavMeshInfo** source, unsigned int count);
+    void BSSimpleArray__MoveItems_7(const NavMeshInfo** dest, const NavMeshInfo** source, unsigned int count);
     unsigned int FUN_005e5350();
     static void Destruct(const NavMeshInfo** item) {}
     void FUN_005fca80(unsigned int index, unsigned int count) {
@@ -19704,7 +19745,7 @@ struct NavMeshInfoArray {
         // the loop is empty and emits nothing, but it leaves the 16-byte aligned label at +e0 in the inlined copy.
         for (unsigned int k = 0; k < count; ++k)
             Destruct(&data[index + k]);
-        FUN_005e30b0(&data[index], &data[size - moved], moved);
+        BSSimpleArray__MoveItems_7(&data[index], &data[size - moved], moved);
         size -= count;
     }
     unsigned int GetSize() const { return size; }
@@ -19736,11 +19777,11 @@ struct FUN_005fc5a0 {
     bool GetValid() const { return uiFlags & 1; }
     void SetValid(unsigned int ab_Valid) { uiFlags = (uiFlags & ~1) | ab_Valid; }
     bool FUN_005fd770();
-    bool FUN_005fdde0();
+    bool PathingLocation_ResolveNavMeshInfoOnly();
 };
 
 // pdb: PathingLocation::ResolveNavMeshInfoOnly | PathingLocation.obj | fnv360_0822_retail, call_seq, medium
-bool FUN_005fc5a0::FUN_005fdde0()
+bool FUN_005fc5a0::PathingLocation_ResolveNavMeshInfoOnly()
 {
     if (IsInvalid())
         return false;
@@ -19758,7 +19799,7 @@ bool FUN_005fc5a0::FUN_005fdde0()
             const NavMeshInfo* pInfo = kInfos.GetAt(i);
             Bounds* pBounds = pInfo->NiGeometryData_GetNormalsIterator();
             if (pBounds) {
-                if (pBounds->FUN_005c2870(&Location)) {
+                if (pBounds->NavMeshBounds_IsPointInBounds(&Location)) {
                     kInfos.Clear();
                     kInfos.Add(pInfo);
                     break;
@@ -19894,10 +19935,10 @@ struct Mesh : FormBase, ChildCell, RefObject
         else
             return 0;
     }
-    int FUN_005bde60(unsigned short triangle, int edge, const Point2& start, const Point2& end, Point2& reached);
+    int NavMesh_FindInterectingEdge(unsigned short triangle, int edge, const Point2& start, const Point2& end, Point2& reached);
     bool FUN_005b91b0(unsigned short triangle, int edge, MeshPtr& next, unsigned short& nextTriangle, int& nextEdge);
-    void FUN_005b8900(Point3** endpoints, unsigned short triangle, int edge);
-    const MeshInfo* FUN_005b84c0();
+    void NavMesh_GetEdgeVertices(Point3** endpoints, unsigned short triangle, int edge);
+    const MeshInfo* NavMesh_GetNavMeshInfo();
     Point3 FUN_004d45e0(unsigned short triangle);
 };
 struct Location
@@ -19917,13 +19958,13 @@ struct Location
     Location(const Point3& point, const MeshInfo* info, unsigned short tri);
     ~Location() {}
     Location& operator=(const Location& other);
-    bool FUN_005fda30(int mode);
-    bool FUN_005fc8f0(MeshPtr& mesh, unsigned short& tri);
+    bool PathingLocation_ResolveNavMeshInfo(int mode);
+    bool PathingLocation_GetNavMeshAndTriangle(MeshPtr& mesh, unsigned short& tri);
     Point3 GetLocation() const
     {
         return location;
     }
-    void FUN_005fc670(const MeshInfo* info);
+    void PathingLocation_SetNavMeshInfo(const MeshInfo* info);
     void FUN_005fc720(unsigned short tri);
     void FUN_005fcba0(const Point3& point);
 };
@@ -19949,16 +19990,16 @@ struct EdgeFilter
 {
     virtual bool Test(EdgeRef from, EdgeRef to);
 };
-Point2 __cdecl FUN_005dd850(const Point2& a, const Point2& b, const Point2& c, const Point2& d);
+Point2 __cdecl NavMeshMath_ClosestPointOnSegmentToLine(const Point2& a, const Point2& b, const Point2& c, const Point2& d);
 
 // pdb: Pathing::CheckLineOfSight | Pathfind.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aStartLocation, aGoalLocation, apGoalNavMesh, ausGoalTriangle, apReturnIntersectionLocation, apFilter
-bool __cdecl FUN_005f1970(Location& start, const Point3& end, Mesh* desiredMesh, unsigned short desiredTriangle,
+bool __cdecl Pathing_CheckLineOfSight(Location& start, const Point3& end, Mesh* desiredMesh, unsigned short desiredTriangle,
                           Location* output, EdgeFilter* filter)
 {
     if (output)
         *output = start;
-    if (!start.FUN_005fda30(0))
+    if (!start.PathingLocation_ResolveNavMeshInfo(0))
     {
         if (!desiredMesh)
             return true;
@@ -19966,14 +20007,14 @@ bool __cdecl FUN_005f1970(Location& start, const Point3& end, Mesh* desiredMesh,
     }
     MeshPtr initialMesh;
     unsigned short initialTriangle;
-    if (!start.FUN_005fc8f0(initialMesh, initialTriangle))
+    if (!start.PathingLocation_GetNavMeshAndTriangle(initialMesh, initialTriangle))
         return false;
     Point2 origin(start.GetLocation().x, start.GetLocation().y);
     Point2 destination(end.x, end.y);
     Point2 crossing;
     MeshPtr currentMesh(initialMesh);
     unsigned short triangle = initialTriangle;
-    int edge = initialMesh->FUN_005bde60(triangle, -1, origin, destination, crossing);
+    int edge = initialMesh->NavMesh_FindInterectingEdge(triangle, -1, origin, destination, crossing);
     while (edge != -1)
     {
         MeshPtr nextMesh;
@@ -19997,22 +20038,22 @@ bool __cdecl FUN_005f1970(Location& start, const Point3& end, Mesh* desiredMesh,
             if (nextMesh != currentMesh)
             {
                 Point3* endpoints[2];
-                nextMesh->FUN_005b8900(endpoints, nextTriangle, nextEdge);
+                nextMesh->NavMesh_GetEdgeVertices(endpoints, nextTriangle, nextEdge);
                 Point2 edgeStart(endpoints[0]->x, endpoints[0]->y);
                 Point2 edgeEnd(endpoints[1]->x, endpoints[1]->y);
-                crossing = FUN_005dd850(edgeStart, edgeEnd, crossing, destination);
+                crossing = NavMeshMath_ClosestPointOnSegmentToLine(edgeStart, edgeEnd, crossing, destination);
             }
             triangle = nextTriangle;
             currentMesh = nextMesh;
             Point2 nextCrossing;
-            edge = nextMesh->FUN_005bde60(nextTriangle, nextEdge, crossing, destination, nextCrossing);
+            edge = nextMesh->NavMesh_FindInterectingEdge(nextTriangle, nextEdge, crossing, destination, nextCrossing);
             crossing = nextCrossing;
         }
         else
         {
             if (output)
             {
-                output->FUN_005fc670(currentMesh->FUN_005b84c0());
+                output->PathingLocation_SetNavMeshInfo(currentMesh->NavMesh_GetNavMeshInfo());
                 output->FUN_005fc720(triangle);
                 output->FUN_005fcba0(Point3(crossing.x, crossing.y, currentMesh->FUN_004d45e0(triangle).z));
             }
@@ -20024,7 +20065,7 @@ bool __cdecl FUN_005f1970(Location& start, const Point3& end, Mesh* desiredMesh,
         if ((Mesh*)currentMesh == desiredMesh && triangle == desiredTriangle)
         {
             if (output)
-                *output = Location(end, desiredMesh->FUN_005b84c0(), desiredTriangle);
+                *output = Location(end, desiredMesh->NavMesh_GetNavMeshInfo(), desiredTriangle);
             return true;
         }
         else
@@ -20034,7 +20075,7 @@ bool __cdecl FUN_005f1970(Location& start, const Point3& end, Mesh* desiredMesh,
     {
         if (output)
         {
-            output->FUN_005fc670(currentMesh->FUN_005b84c0());
+            output->PathingLocation_SetNavMeshInfo(currentMesh->NavMesh_GetNavMeshInfo());
             output->FUN_005fc720(triangle);
             output->FUN_005fcba0(end);
         }
@@ -20071,7 +20112,7 @@ struct Mesh {
     void DecRefCount() { counter.Release(); }
     TriList* FUN_005b84f0(int key);
 };
-__declspec(noalias) void FUN_005b87d0(NiPointer<Mesh>* out, void* source);
+__declspec(noalias) void NavMeshPtr_MakeNavMeshPtr(NiPointer<Mesh>* out, void* source);
 struct Location {
     int key;
     int unk04;
@@ -20085,7 +20126,7 @@ struct Location {
     {
         if (IsDisabled())
             return false;
-        FUN_005b87d0(&out, mesh);
+        NavMeshPtr_MakeNavMeshPtr(&out, mesh);
         bool ok = out.m_pObject != 0;
         return ok;
     }
@@ -20155,7 +20196,7 @@ bool Owner::FUN_005fe3c0(GridOwner* owner)
 }   // namespace f3m_005fe3c0
 
 // @f3 0x005eada0
-// Proposed name (inferred, medium confidence): PathBuilder::FindNavMeshRoute
+// name: inferred, medium confidence: PathBuilder::FindNavMeshRoute
 namespace f3m_005eada0 {
 namespace nav5eada0 {
 struct RefCounted {
@@ -20174,7 +20215,7 @@ struct NavMesh {
     void DecRefCount() { ref1C.DecRefCount(); }
 };
 struct PathingLocation {
-    bool FUN_005fc8f0(NiPointer<NavMesh>& mesh, unsigned short& triangle);
+    bool PathingLocation_GetNavMeshAndTriangle(NiPointer<NavMesh>& mesh, unsigned short& triangle);
 };
 struct MeshTriangle {
     NavMesh* mesh;
@@ -20453,34 +20494,34 @@ struct NavMeshSearch {
     NavMeshSearch();
     ~NavMeshSearch();
     void SetTriangleEdges(EdgeRoute* route) { unk2084 = (unsigned int)route; }
-    bool FUN_005cd600(PathingRequest* request, MeshTriangle& start, MeshTriangle& goal, TriangleRoute* nodes, EdgeRoute* links, NavMeshInfoArray* infos);
+    bool NavMeshSearch_BuildNodePath(PathingRequest* request, MeshTriangle& start, MeshTriangle& goal, TriangleRoute* nodes, EdgeRoute* links, NavMeshInfoArray* infos);
 };
 struct PathBuilder {
     PathingRequest* request;
     int unk04, unk08, unk0c, unk10;
     int infos14;
-    bool FUN_005eada0(PathingLocation* start, PathingLocation* goal, EdgeRoute* edges, TriangleRoute* nodes, EdgeRoute* links, int unused6, int unused7);
+    bool FindNavMeshRoute(PathingLocation* start, PathingLocation* goal, EdgeRoute* edges, TriangleRoute* nodes, EdgeRoute* links, int unused6, int unused7);
 };
 // Finds the nav mesh triangles under the two locations and runs a triangle search between them.
-bool PathBuilder::FUN_005eada0(PathingLocation* start, PathingLocation* goal, EdgeRoute* edges, TriangleRoute* nodes, EdgeRoute* links, int unused6, int unused7)
+bool PathBuilder::FindNavMeshRoute(PathingLocation* start, PathingLocation* goal, EdgeRoute* edges, TriangleRoute* nodes, EdgeRoute* links, int unused6, int unused7)
 {
     NiPointer<NavMesh> startMesh;
     unsigned short startTriangle;
-    if (!start->FUN_005fc8f0(startMesh, startTriangle))
+    if (!start->PathingLocation_GetNavMeshAndTriangle(startMesh, startTriangle))
         return false;
     MeshTriangle s;
     s.mesh = startMesh;
     s.triangle = startTriangle;
     NiPointer<NavMesh> goalMesh;
     unsigned short goalTriangle;
-    if (!goal->FUN_005fc8f0(goalMesh, goalTriangle))
+    if (!goal->PathingLocation_GetNavMeshAndTriangle(goalMesh, goalTriangle))
         return false;
     MeshTriangle g;
     g.mesh = goalMesh;
     g.triangle = goalTriangle;
     NavMeshSearch search;
     search.SetTriangleEdges(edges);
-    bool ok = search.FUN_005cd600(request, s, g, nodes, links, (NavMeshInfoArray*)&infos14);
+    bool ok = search.NavMeshSearch_BuildNodePath(request, s, g, nodes, links, (NavMeshInfoArray*)&infos14);
     if (!ok)
         return false;
     return true;
@@ -20489,7 +20530,8 @@ bool PathBuilder::FUN_005eada0(PathingLocation* start, PathingLocation* goal, Ed
 }   // namespace f3m_005eada0
 
 // @f3 0x005e8a10
-// FUN_005e8a10: navmesh obstacle manager, pending-reference sweep.
+// name: medium confidence, the symbol link and a separate reading agree
+// NavMeshObstacleManager_ProcessNewReferences: navmesh obstacle manager, pending-reference sweep.
 // Walks the pending list; an item whose key already has a map entry is handed to the member at 0x005e7990,
 // otherwise an item that has its virtual object is checked through a temporary obstacle record and handed to
 // the member at 0x005e8650. Every handled item is collected in a local array and removed from the list at the end.
@@ -20618,7 +20660,7 @@ struct Node {
 struct ItemList {
     Node head;
     Node* Head() { return &head; }
-    void FUN_00421610(Item** item);
+    void BSSimpleList_Remove(Item** item);
 };
 struct Map {
     __declspec(noalias) bool FUN_005c8b00(void* key, RefPtr& result);
@@ -20629,13 +20671,13 @@ struct Manager {
     Map map;
     int unk20, unk24, unk28;
     ItemList list;
-    void FUN_005e7990(void* key, Item* item);
-    void FUN_005e8650(Item* item);
-    void FUN_005e8a10();
+    void NavMeshObstacleManager_UpdateObstaclesForReference(void* key, Item* item);
+    void NavMeshObstacleManager_ReallyAddObstaclesForReference(Item* item);
+    void NavMeshObstacleManager_ProcessNewReferences();
 };
 
 // pdb: NavMeshObstacleManager::ProcessNewReferences | NavMeshObstacleManager.obj | fnv360_0822_retail, call_dedup, low
-void Manager::FUN_005e8a10()
+void Manager::NavMeshObstacleManager_ProcessNewReferences()
 {
     ItemArray kRemove;
     Node* node = list.Head();
@@ -20646,18 +20688,18 @@ void Manager::FUN_005e8a10()
         node = node->next;
         RefPtr spEntry;
         if (map.FUN_005c8b00(item->GetKey(), spEntry)) {
-            FUN_005e7990(item->GetKey(), item);
+            NavMeshObstacleManager_UpdateObstaclesForReference(item->GetKey(), item);
             kRemove.Add(item);
         } else if (item->GetProcess()) {
             Record kRecord;
             if (FUN_005e5540(item->GetProcess(), &kRecord) && kRecord.process->IsActive()) {
-                FUN_005e8650(item);
+                NavMeshObstacleManager_ReallyAddObstaclesForReference(item);
                 kRemove.data[kRemove.FUN_005e5350()] = item;
             }
         }
     }
     for (unsigned int i = 0; i < kRemove.count; ++i)
-        list.FUN_00421610(&kRemove.data[i]);
+        list.BSSimpleList_Remove(&kRemove.data[i]);
 }
 }
 
@@ -20744,7 +20786,7 @@ struct Param {
 };
 
 struct Node {
-    void* FUN_005b84c0();
+    void* NavMesh_GetNavMeshInfo();
 };
 
 // Smart pointer element of the local scrap array; the inline arrow is needed (a raw pointer element
@@ -20756,7 +20798,7 @@ struct NodePtr {
 };
 
 struct Handler {
-    void FUN_005ea490(Param& p, int type);
+    void ObstacleTaskData_AddOperation(Param& p, int type);
 };
 
 struct LocalArray {
@@ -20773,9 +20815,9 @@ struct LocalArray {
     ~LocalArray() { FUN_005e7680(); }
 };
 
-void __cdecl FUN_005e3250(Obj* obj);
+void __cdecl NavMeshObstacleManager_UpdateObstacleData(Obj* obj);
 void __cdecl FUN_005e45a0(Param& p);
-bool __cdecl FUN_005e7120(Param& p, LocalArray& out);
+bool __cdecl NavMeshObstacleManager_GetNavMeshListForObstacle(Param& p, LocalArray& out);
 
 struct Owner {
     int u_000;
@@ -20857,29 +20899,29 @@ struct Owner {
     int u_130;
     int u_134;
     bool flag138;
-    Handler* FUN_005e4ce0(void* key);
+    Handler* NavMeshObstacleManager_GetTaskForNavMesh(void* key);
     void FUN_005e4b90(Param& p);
-    void FUN_005e77d0(Param& p);
+    void NavMeshObstacleManager_UpdateObstacle(Param& p);
 };
 
 // pdb: NavMeshObstacleManager::UpdateObstacle | NavMeshObstacleManager.obj | fnv360_1110_retail, call_seq, medium
 // pdb params: spObstacle
-void Owner::FUN_005e77d0(Param& p) {
+void Owner::NavMeshObstacleManager_UpdateObstacle(Param& p) {
     if (p->flag74) {
         for (unsigned int i = 0; i < p->arr.GetSize(); i++)
-            FUN_005e4ce0(p->arr.GetAt(i))->FUN_005ea490(p, 0x21);
+            NavMeshObstacleManager_GetTaskForNavMesh(p->arr.GetAt(i))->ObstacleTaskData_AddOperation(p, 0x21);
         p->arr.Clear();
     }
-    FUN_005e3250(p);
+    NavMeshObstacleManager_UpdateObstacleData(p);
     FUN_005e45a0(p);
     if (flag138)
         FUN_005e4b90(p);
     if (p->flag74) {
         LocalArray list;
-        if (FUN_005e7120(p, list)) {
+        if (NavMeshObstacleManager_GetNavMeshListForObstacle(p, list)) {
             for (unsigned int j = 0; j < list.GetSize(); j++) {
-                FUN_005e4ce0(list.GetAt(j)->FUN_005b84c0())->FUN_005ea490(p, 0x11);
-                p->arr.Add(list.GetAt(j)->FUN_005b84c0());
+                NavMeshObstacleManager_GetTaskForNavMesh(list.GetAt(j)->NavMesh_GetNavMeshInfo())->ObstacleTaskData_AddOperation(p, 0x11);
+                p->arr.Add(list.GetAt(j)->NavMesh_GetNavMeshInfo());
             }
         }
     }
@@ -20889,6 +20931,7 @@ void Owner::FUN_005e77d0(Param& p) {
 }   // namespace f3m_005e77d0
 
 // @f3 0x005f4d90
+// name: medium confidence, the symbol link and a separate reading agree
 namespace b1261 {
 struct Pt3 { float x, y, z; };
 
@@ -20915,7 +20958,7 @@ struct Geom {
     Pt3 GetVertex(unsigned short i) { return verts[i]; }
 };
 
-struct Heap { void* FUN_0086bcb0(); };
+struct Heap { void* MemoryManager_GetThreadScrapHeap(); };
 extern Heap DAT_01090a78;
 
 class Simple { public:
@@ -20932,7 +20975,7 @@ template <class T, unsigned int G> class BSScrapArray : public b1261::Simple { p
     void* allocator;
     virtual ~BSScrapArray();
     __forceinline BSScrapArray(unsigned cap, unsigned initial, void* alloc) : Simple() {
-        if (!alloc) alloc = b1261::DAT_01090a78.FUN_0086bcb0();
+        if (!alloc) alloc = b1261::DAT_01090a78.MemoryManager_GetThreadScrapHeap();
         allocator = alloc;
         Init(initial, cap);
     }
@@ -20951,8 +20994,8 @@ typedef NavMeshSearchLink Edge;
 struct Key { Resource* res; unsigned short index; unsigned short unk06; int unk08, unk0C, unk10; };
 
 struct Finder {
-    bool FUN_005fcc10();
-    bool FUN_005fc8f0(NiPointer<Resource>* out, int* index);
+    bool PathingLocation_ResolveToClosestNavmeshAndTriangle();
+    bool PathingLocation_GetNavMeshAndTriangle(NiPointer<Resource>* out, int* index);
 };
 struct Spawn { int unk00, unk04, unk08; Finder finder; };
 
@@ -20965,7 +21008,7 @@ struct SearchBlock400 {
 struct Search {
     Search();
     ~Search();
-    bool FUN_005cdf00(Spawn* spawn, Key* key, BSScrapArray<Hit, 1024>* hits, BSScrapArray<Edge, 1024>* edges);
+    bool NavMeshSearchClosePoint_BuildNodePath(Spawn* spawn, Key* key, BSScrapArray<Hit, 1024>* hits, BSScrapArray<Edge, 1024>* edges);
     SearchBlock400 s0, s1, s2, s3, s4, s5, s6, s7;
     SearchBlock40 t0, t1;
     int unk2080, unk2084, unk2088, unk208c, unk2090, unk2094, unk2098;
@@ -20982,14 +21025,14 @@ using namespace b1261;
 
 // pdb: Pathing::FindClosePointViaNavMesh | Pathfind.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apRequest, apRetPt
-bool FUN_005f4d90(Spawn* spawn, Pt3* out)
+bool Pathing_FindClosePointViaNavMesh(Spawn* spawn, Pt3* out)
 {
     Finder* finder = &spawn->finder;
-    if (!finder->FUN_005fcc10())
+    if (!finder->PathingLocation_ResolveToClosestNavmeshAndTriangle())
         return false;
     NiPointer<Resource> resource;
     int index = 0xffff;
-    if (!finder->FUN_005fc8f0(&resource, &index))
+    if (!finder->PathingLocation_GetNavMeshAndTriangle(&resource, &index))
         return false;
     Key key;
     key.res = resource;
@@ -20997,7 +21040,7 @@ bool FUN_005f4d90(Spawn* spawn, Pt3* out)
     Search search;
     BSScrapArray<Hit, 1024> hits(0x20, 0, 0);
     BSScrapArray<Edge, 1024> edges(0x20, 0, 0);
-    if (!search.FUN_005cdf00(spawn, &key, &hits, &edges))
+    if (!search.NavMeshSearchClosePoint_BuildNodePath(spawn, &key, &hits, &edges))
         return false;
     Hit& last = hits.Last();
     Geom* geom = last.geom;
@@ -21281,24 +21324,24 @@ struct Location {
     int unk00;
     NiPoint3 kPos;
     NiPoint3 GetPos() const { return kPos; }
-    bool FUN_005fda30(int);
+    bool PathingLocation_ResolveNavMeshInfo(int);
     bool FUN_005fc750();
 };
 
-void __cdecl FUN_005f5eb0(Location* loc, float radius, NavMeshArray* out, int flags);
+void __cdecl Pathing_FindNavmeshesForLocation(Location* loc, float radius, NavMeshArray* out, int flags);
 
 // pdb: Pathing::FindClosestEdges | Pathfind.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aLocation, aiMaxCount, aRetEdges
-int __cdecl FUN_005f90b0(Location* loc, unsigned int limit, CoverEntryArray* out)
+int __cdecl Pathing_FindClosestEdges(Location* loc, unsigned int limit, CoverEntryArray* out)
 {
-    loc->FUN_005fda30(0);
+    loc->PathingLocation_ResolveNavMeshInfo(0);
     if (loc->FUN_005fc750())
         return 1;
 
     float fRadius = DAT_01074920;
     float fRadiusSq = fRadius * fRadius;
     NavMeshArray kNavMeshes;
-    FUN_005f5eb0(loc, fRadius, &kNavMeshes, 0);
+    Pathing_FindNavmeshesForLocation(loc, fRadius, &kNavMeshes, 0);
 
     CoverItemArray kItems;
     for (unsigned int i = 0; i < kNavMeshes.GetSize(); ++i) {
@@ -21362,18 +21405,18 @@ struct RefCounter {
 struct Loaded {
     unsigned int unk00,unk04,flags,unk0c,unk10,unk14,unk18;
     RefCounter counter;
-    unsigned short FUN_005beb00(Point* location, int parameter);
+    unsigned short NavMesh_FindTriangleForLocation(Point* location, int parameter);
     void IncRefCount() { InterlockedIncrement(&counter.refs); }
     void DecRefCount() { counter.Release(); }
     bool IsDisabled() const { return (flags >> 11) & 1; }
 };
 typedef NiPointer<Loaded> ResourcePtr;
-void FUN_005b87d0(ResourcePtr* dest, void* token) {
+void NavMeshPtr_MakeNavMeshPtr(ResourcePtr* dest, void* token) {
     ResourcePtr incoming(static_cast<Loaded*>(token));
     *dest=incoming;
 }
 struct Candidate {
-    bool FUN_005c2870(Point*);
+    bool NavMeshBounds_IsPointInBounds(Point*);
     Point FUN_005c29f0(const Point&);
 };
 struct Entry {
@@ -21385,7 +21428,7 @@ struct Entry {
     bool IsDisabled() const { return (flags >> 4) & 1; }
     __forceinline bool GetResource(ResourcePtr& out) const {
         if (IsDisabled()) return false;
-        FUN_005b87d0(&out, token54);
+        NavMeshPtr_MakeNavMeshPtr(&out, token54);
         return out.m_pObject != 0;
     }
 };
@@ -21402,7 +21445,7 @@ struct Type6 {
     unsigned char type26;
     unsigned char unk27;
 };
-struct Provider { Type6* FUN_00501d90(unsigned int); };
+struct Provider { Type6* TESWorldSpace_GetCellFromKey(unsigned int); };
 struct StateBits {
     unsigned char selected : 1;
     unsigned char blocked : 1;
@@ -21420,11 +21463,11 @@ struct Owner {
     unsigned short index;
     State state;
     unsigned char unk27;
-    bool FUN_005fcc10();
+    bool PathingLocation_ResolveToClosestNavmeshAndTriangle();
     bool FUN_005fd770();
     Type6* GetType() {
         if (cached) return cached;
-        if (provider) { Type6* result=provider->FUN_00501d90(id); if (result) return result; }
+        if (provider) { Type6* result=provider->TESWorldSpace_GetCellFromKey(id); if (result) return result; }
         return 0;
     }
     bool GetSelected() const { return (state.raw & 1) != 0; }
@@ -21440,7 +21483,7 @@ struct Owner {
 namespace f3m_005f2190 {
 // pdb: PathingLocation::ResolveNavMeshInfo | PathingLocation.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apFilter
-bool Subject5f2190::FUN_005fda30(int parameter) {
+bool Subject5f2190::PathingLocation_ResolveNavMeshInfo(int parameter) {
     using namespace f3_5fda30;
     f3_5fda30::Owner* self=reinterpret_cast<f3_5fda30::Owner*>(this);
     if ((self->state.raw & 2u) > 0u) return false;
@@ -21450,7 +21493,7 @@ bool Subject5f2190::FUN_005fda30(int parameter) {
         if (self->index==0xffff) {
             f3_5fda30::ResourcePtr selected;
             if (self->current->FUN_005bd090(&selected))
-                self->index=selected->FUN_005beb00(&self->origin,parameter);
+                self->index=selected->NavMesh_FindTriangleForLocation(&self->origin,parameter);
         }
         return true;
     }
@@ -21459,7 +21502,7 @@ bool Subject5f2190::FUN_005fda30(int parameter) {
         if (self->array->count>0) for (unsigned int i=0;i<self->array->count;++i) {
             f3_5fda30::ResourcePtr resource;
             if (self->array->GetAt(i)->GetResource(resource) && !resource->IsDisabled()) {
-                unsigned int triangle=resource->FUN_005beb00(&self->origin,savedParameter);
+                unsigned int triangle=resource->NavMesh_FindTriangleForLocation(&self->origin,savedParameter);
                 if ((unsigned short)triangle!=0xffff) {
                     self->Select(self->array->GetAt(i),triangle);
                     return true;
@@ -21467,7 +21510,7 @@ bool Subject5f2190::FUN_005fda30(int parameter) {
             }
         }
         f3_5fda30::Point original=self->origin;
-        bool done=self->FUN_005fcc10();
+        bool done=self->PathingLocation_ResolveToClosestNavmeshAndTriangle();
         self->index=0xffff;
         self->origin=original;
         if (done) { self->state.raw |= 1; } else { self->SetSelected(done || (self->state.raw & 1)); }
@@ -21480,12 +21523,12 @@ bool Subject5f2190::FUN_005fda30(int parameter) {
             do {
                 _ReadWriteBarrier();
                 f3_5fda30::Entry* entry=self->array->GetAt(i);
-                if (!entry->IsDisabled() && entry->candidate58 && entry->candidate58->FUN_005c2870(&self->origin)) {
+                if (!entry->IsDisabled() && entry->candidate58 && entry->candidate58->NavMeshBounds_IsPointInBounds(&self->origin)) {
                     self->current=self->array->GetAt(i);
                     self->array=0;
                     f3_5fda30::ResourcePtr out;
                     if (self->current->FUN_005bd090(&out))
-                        self->index=out->FUN_005beb00(&self->origin,parameter);
+                        self->index=out->NavMesh_FindTriangleForLocation(&self->origin,parameter);
                     self->state.raw|=1;
                     return true;
                 }
@@ -21576,8 +21619,8 @@ struct ListF3 {
 
     ListF3(unsigned int count, int flags, void* allocator);
     ~ListF3();
-    int FUN_006cb090();
-    void Add(const ListEntryF3& item) { ListEntryF3& dst = data[FUN_006cb090()]; dst.node = item.node; dst.index = item.index; }
+    int BSSimpleArray_AddUninitialized();
+    void Add(const ListEntryF3& item) { ListEntryF3& dst = data[BSSimpleArray_AddUninitialized()]; dst.node = item.node; dst.index = item.index; }
 };
 
 // sizeof == 0x20f8 (8440 bytes)
@@ -21600,7 +21643,7 @@ struct SearchBF3 {
 
     SearchBF3();
     ~SearchBF3();
-    bool FUN_0060ebd0(void* actor, PathEntriesF3* entries, int mode, const PointF3& start, const PointF3& goal, void* owner,
+    bool PathSmoother_SmoothPath(void* actor, PathEntriesF3* entries, int mode, const PointF3& start, const PointF3& goal, void* owner,
                       int flags, int one);
 };
 
@@ -21612,7 +21655,7 @@ struct SearchCF3 {
 
     SearchCF3();
     ~SearchCF3();
-    bool FUN_005d81b0(void* actor, PathEntriesF3* entries, int mode, const PointF3& start, const PointF3& goal, void* owner,
+    bool PathSmootherPOVSearch_SmoothPath(void* actor, PathEntriesF3* entries, int mode, const PointF3& start, const PointF3& goal, void* owner,
                       int flags, void* output);
 };
 
@@ -21656,12 +21699,12 @@ bool PathRequestF3::FUN_005ed960(LocationF3* start, LocationF3* goal, int flags,
     else if (DAT_0107489c)
     {
         SearchBF3 search;
-        result = search.FUN_0060ebd0(actor, entries, mode, start->GetLocation(), goal->GetLocation(), owner, flags, 1);
+        result = search.PathSmoother_SmoothPath(actor, entries, mode, start->GetLocation(), goal->GetLocation(), owner, flags, 1);
     }
     else
     {
         SearchCF3 search;
-        result = search.FUN_005d81b0(actor, entries, mode, start->GetLocation(), goal->GetLocation(), owner, flags, &output);
+        result = search.PathSmootherPOVSearch_SmoothPath(actor, entries, mode, start->GetLocation(), goal->GetLocation(), owner, flags, &output);
     }
     return result;
 }
@@ -21697,7 +21740,7 @@ template <class T> struct SimpleArray
 
 struct ElemRef
 {
-    void* FUN_005b84c0();
+    void* NavMesh_GetNavMeshInfo();
 };
 
 struct PtrArray
@@ -21897,7 +21940,7 @@ struct Target
 
 struct Entry
 {
-    void FUN_005ea490(NiPointer<Item>* item, int flags);
+    void ObstacleTaskData_AddOperation(NiPointer<Item>* item, int flags);
 };
 
 struct Node
@@ -21905,7 +21948,7 @@ struct Node
     Target* data;
     Node* next;
     bool IsEmpty() const { return next == 0 && data == 0; }
-    __declspec(noalias) void FUN_00421610(Target** item);
+    __declspec(noalias) void BSSimpleList_Remove(Target** item);
 };
 
 struct NameMap
@@ -21918,8 +21961,8 @@ struct GroupStore
     void FUN_00ad3b80(const char* key, NiPointer<FUN_005e6e80> group);
 };
 
-bool __cdecl FUN_005e7470(Target* target, NiPointer<FUN_005e6e80>* group);
-bool __cdecl FUN_005e7120(NiPointer<Item>* item, Sink* sink);
+bool __cdecl NavMeshObstacleManager_UpdateObstacleDataForReference(Target* target, NiPointer<FUN_005e6e80>* group);
+bool __cdecl NavMeshObstacleManager_GetNavMeshListForObstacle(NiPointer<Item>* item, Sink* sink);
 
 struct Owner
 {
@@ -21934,7 +21977,7 @@ struct Owner
     int ua0, ua4, ua8;
     GroupStore unkAC;
 
-    Entry* FUN_005e4ce0(void* element);
+    Entry* NavMeshObstacleManager_GetTaskForNavMesh(void* element);
     bool FUN_005e8390();
 };
 
@@ -21953,17 +21996,17 @@ bool Owner::FUN_005e8390()
         {
             NiPointer<FUN_005e6e80> group = new FUN_005e6e80();
             group->key = target->GetKey();
-            if (FUN_005e7470(target, &group))
+            if (NavMeshObstacleManager_UpdateObstacleDataForReference(target, &group))
             {
                 for (unsigned int i = 0; i < group->items.m_uiSize; ++i)
                 {
                     Sink sink;
-                    if (FUN_005e7120(&group->items.GetAt(i), &sink))
+                    if (NavMeshObstacleManager_GetNavMeshListForObstacle(&group->items.GetAt(i), &sink))
                     {
                         for (unsigned int j = 0; j < sink.GetSize(); ++j)
                         {
-                            FUN_005e4ce0(sink.GetAt(j)->FUN_005b84c0())->FUN_005ea490(&group->items.GetAt(i), 0x30);
-                            group->items.GetAt(i)->list.Add(sink.GetAt(j)->FUN_005b84c0());
+                            NavMeshObstacleManager_GetTaskForNavMesh(sink.GetAt(j)->NavMesh_GetNavMeshInfo())->ObstacleTaskData_AddOperation(&group->items.GetAt(i), 0x30);
+                            group->items.GetAt(i)->list.Add(sink.GetAt(j)->NavMesh_GetNavMeshInfo());
                         }
                     }
                 }
@@ -21972,7 +22015,7 @@ bool Owner::FUN_005e8390()
                 result = true;
             }
             node = &unk8C;
-            node->FUN_00421610(&target);
+            node->BSSimpleList_Remove(&target);
         }
         else
         {
@@ -22002,7 +22045,7 @@ struct Ptr490
             m_object->DecRefCount();
     }
 };
-__declspec(noalias) void __cdecl FUN_005b87d0(Ptr490* __restrict out, void* source);
+__declspec(noalias) void __cdecl NavMeshPtr_MakeNavMeshPtr(Ptr490* __restrict out, void* source);
 
 struct Source490
 {
@@ -22016,19 +22059,19 @@ struct Source490
 
 struct Entry490 : Entry5ff620
 {
-    void FUN_005ff490(Source490* source);
+    void PathingLOSGrid_Setup_2(Source490* source);
 };
 
 // pdb: PathingLOSGrid::Setup | PathingLOSGridMap.obj | fnv360_0721_beta, caller, medium
 // pdb params: aspNavMesh
-void Entry490::FUN_005ff490(Source490* source)
+void Entry490::PathingLOSGrid_Setup_2(Source490* source)
 {
     cached = source;
     Ptr490 object;
     bool ok = false;
     if (!((unsigned char)(source->flags >> 4) & 1))
     {
-        FUN_005b87d0(&object, source->unk54);
+        NavMeshPtr_MakeNavMeshPtr(&object, source->unk54);
         ok = object.m_object != 0;
     }
     if (!ok)
@@ -22036,7 +22079,7 @@ void Entry490::FUN_005ff490(Source490* source)
         cached = 0;
         return;
     }
-    FUN_005ff1d0(*reinterpret_cast<const ObjectPtr5ff620*>(&object));
+    PathingLOSGrid_Setup(*reinterpret_cast<const ObjectPtr5ff620*>(&object));
 }
 }
 }   // namespace f3m_005ff490
@@ -22089,6 +22132,7 @@ bool __cdecl FUN_005e4620(Pt4620* pnt, Box4620** ppB, float c, float fz)
 }   // namespace f3m_005e4620
 
 // @f3 0x005fcc10
+// name: medium confidence, the symbol link and a separate reading agree
 namespace S005fcc10_ns {
 
 struct Vec3 {
@@ -22120,12 +22164,12 @@ struct NavMesh {
     RefCounted ref1C;
     void IncRefCount() { InterlockedIncrement(&ref1C.refs); }
     void DecRefCount() { ref1C.DecRefCount(); }
-    bool FUN_005becd0(const Vec3& location, unsigned short* triangle, bool* exact);
+    bool NavMesh_FindClosestTriangleForLocation(const Vec3& location, unsigned short* triangle, bool* exact);
     Vec3 FUN_004d45e0(unsigned short triangle) const;
-    EdgeHit FUN_005bdf70(unsigned short triangle, int edge, const Vec3& center, const Vec3& location);
+    EdgeHit NavMesh_FindInterectingEdge2(unsigned short triangle, int edge, const Vec3& center, const Vec3& location);
 };
 
-__declspec(noinline) void __cdecl FUN_005b87d0(NiPointer<NavMesh>* ap_spNavMesh, NavMesh* ap_NavMesh) {
+__declspec(noinline) void __cdecl NavMeshPtr_MakeNavMeshPtr(NiPointer<NavMesh>* ap_spNavMesh, NavMesh* ap_NavMesh) {
     *ap_spNavMesh = ap_NavMesh;
 }
 
@@ -22139,7 +22183,7 @@ struct NavMeshInfo {
     bool GetNavMesh(NiPointer<NavMesh>& ar_spNavMesh) const {
         if (GetDisabled())
             return false;
-        FUN_005b87d0(&ar_spNavMesh, pNavMesh);
+        NavMeshPtr_MakeNavMeshPtr(&ar_spNavMesh, pNavMesh);
         return ar_spNavMesh.m_pObject != 0;
     }
 };
@@ -22168,11 +22212,11 @@ struct PathingLocation {
     unsigned short triangle;
     unsigned char flags;
     void PathingLocation_SetupData(Vec3* location, void* cell, void* worldSpace);
-    bool FUN_005fcc10();
+    bool PathingLocation_ResolveToClosestNavmeshAndTriangle();
 };
 
 // pdb: PathingLocation::ResolveToClosestNavmeshAndTriangle | PathingLocation.obj | fnv360_0822_retail, call_gap, low
-bool PathingLocation::FUN_005fcc10() {
+bool PathingLocation::PathingLocation_ResolveToClosestNavmeshAndTriangle() {
     PathingLocation_SetupData(&location, cell, worldSpace);
     if (!navMeshInfo && !navMeshes)
         return false;
@@ -22182,11 +22226,11 @@ bool PathingLocation::FUN_005fcc10() {
         bool exact = false;
         NiPointer<NavMesh> spNavMesh;
         if (navMeshInfo->GetNavMesh(spNavMesh)) {
-            if (spNavMesh->FUN_005becd0(location, &triangle, &exact)) {
+            if (spNavMesh->NavMesh_FindClosestTriangleForLocation(location, &triangle, &exact)) {
                 if (!exact) {
                     unsigned short tri = triangle;
                     Vec3 center = spNavMesh->FUN_004d45e0(tri);
-                    EdgeHit hit = spNavMesh->FUN_005bdf70(tri, -1, center, location);
+                    EdgeHit hit = spNavMesh->NavMesh_FindInterectingEdge2(tri, -1, center, location);
                     if (hit.pNavMesh)
                         location = hit.kPoint * 0.9f + center * 0.1f;
                 }
@@ -22207,7 +22251,7 @@ bool PathingLocation::FUN_005fcc10() {
             unsigned int tri = 0xFFFF;
             bool exact = false;
             NiPointer<NavMesh> spNavMesh;
-            if (navMeshes->data[i]->GetNavMesh(spNavMesh) && !spNavMesh->FUN_005becd0(location, reinterpret_cast<unsigned short*>(&tri), &exact))
+            if (navMeshes->data[i]->GetNavMesh(spNavMesh) && !spNavMesh->NavMesh_FindClosestTriangleForLocation(location, reinterpret_cast<unsigned short*>(&tri), &exact))
                 continue;
             if (exact) {
                 navMeshInfo = navMeshes->data[i];
@@ -22247,7 +22291,7 @@ bool PathingLocation::FUN_005fcc10() {
             NiPointer<NavMesh> spNavMesh;
             if (navMeshInfo->GetNavMesh(spNavMesh)) {
                 Vec3 center = spNavMesh->FUN_004d45e0(bestTri);
-                EdgeHit hit = spNavMesh->FUN_005bdf70(bestTri, -1, center, location);
+                EdgeHit hit = spNavMesh->NavMesh_FindInterectingEdge2(bestTri, -1, center, location);
                 if (hit.pNavMesh)
                     location = center * 0.1f + hit.kPoint * 0.9f;
                 return true;
@@ -22452,10 +22496,10 @@ namespace f3m_005e3000 {
 struct S_005e3000 {
     char pad[24];
     unsigned char m;
-    void FUN_005e3000();
+    void NavMeshObstacleManager_QueueUpdateAllObstacle();
 };
 // pdb: NavMeshObstacleManager::QueueUpdateAllObstacle | NavMeshObstacleManager.obj | fnv360_0721_beta, call_seq, medium
-void S_005e3000::FUN_005e3000()
+void S_005e3000::NavMeshObstacleManager_QueueUpdateAllObstacle()
 {
     m = 1;
 }
@@ -22465,7 +22509,7 @@ void S_005e3000::FUN_005e3000()
 namespace f3m_005eaa50 {
 // pdb: PathBuilder::FindTriangleForLocationWaterFilter::IsValidTri | PathBuilder.obj | fnv360_0721_beta, vtable, medium
 // pdb params: aLocation, apNavMesh, aiTri, aPointOnTri
-bool __stdcall FUN_005eaa50(int p0, int p1, int p2, int p3)
+bool __stdcall PathBuilder_FindTriangleForLocationWaterFilter_IsValidTri(int p0, int p1, int p2, int p3)
 {
     return true;
 }
@@ -22521,8 +22565,8 @@ struct Slot {
     void* unk04;
     void FUN_0059acd0();
     Slot() { FUN_0059acd0(); }
-    static void* operator new[](unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new[](unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete[](void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 // pdb: ThreadSpecificInterfaceManager<LockFreeMap<MobileObject *,NiPointer<LipTask> >::LockFreeMapInterface>::ThreadSpecificInterfaceManager<LockFreeMap<MobileObject *,NiPointer<LipTask> >::LockFreeMapInterface> | LipSyncBackgroundManager.obj | fnv360_0822_retail, call_dedup, low
@@ -22543,8 +22587,8 @@ extern __declspec(thread) int DAT_0117c298;
 namespace f3m_005f89d0 {
 
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* ptr);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* ptr);
 };
 extern Heap DAT_01090a78;
 extern void* DAT_00dc4dc0;
@@ -22603,16 +22647,16 @@ struct FUN_005f14e0 {
 
     FUN_005f14e0();
     __forceinline ~FUN_005f14e0() {}
-    static void* operator new(unsigned int sz) { return DAT_01090a78.FUN_0086b930(sz); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int sz) { return DAT_01090a78.MemoryManager_Allocate(sz); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct FUN_005f4550 {
     int u00, u04, u08, u0c, u10, u14, u18, u1c, u20, u24, u28, u2c, u30, u34, u38;
 
     FUN_005f4550();
-    static void* operator new(unsigned int sz) { return DAT_01090a78.FUN_0086b930(sz); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int sz) { return DAT_01090a78.MemoryManager_Allocate(sz); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct Elem3c {
@@ -22656,19 +22700,19 @@ struct PathObj {
     FUN_005f4550* m108;
 
     void FUN_00602bb0(PathObj* other);
-    void FUN_00602c50();
+    void PathingRequestCoveredMove_Destructor();
 
     __forceinline PathObj(PathObj* other) { FUN_00602bb0(other); }
     ~PathObj();
 };
 
-bool __cdecl FUN_005f8210(PathObj* a, void* b);
+bool __cdecl Pathing_Pathfind(PathObj* a, void* b);
 bool __cdecl FUN_007af7b0(PathObj* a, float f, bool flag);
 
 bool __cdecl FUN_005f89d0(PathObj* a0, Arg1* a1)
 {
     TlsGuard guard(0x2d);
-    if (!FUN_005f8210(a0, a1))
+    if (!Pathing_Pathfind(a0, a1))
         return false;
 
     Object5fc430 savedRef(a0->m0c);
@@ -22689,7 +22733,7 @@ bool __cdecl FUN_005f89d0(PathObj* a0, Arg1* a1)
             Object5fc430 stepRef(&tempObj.posC8, curRef);
             tempObj.m34.FUN_005fc480(stepRef);
             Sub74 sub;
-            bool ok = FUN_005f8210(&tempObj, &sub);
+            bool ok = Pathing_Pathfind(&tempObj, &sub);
             if (ok) {
                 a0->posC8 = tempObj.posC8;
                 a0->m34.FUN_005fc480(stepRef);
@@ -22723,7 +22767,7 @@ namespace pathing_005fd570 {
 struct Point { float x, y, z; };
 struct Cell;
 struct World {
-    Cell* FUN_00501d90(unsigned int id);
+    Cell* TESWorldSpace_GetCellFromKey(unsigned int id);
 };
 struct RefObject {
     virtual void Slot0();
@@ -22741,7 +22785,7 @@ struct MeshForm {
     unsigned int unk04, unk08, unk0c, unk10, unk14, unk18;
 };
 struct Mesh : MeshForm, RefObject {
-    unsigned short FUN_005beb00(const Point* point, int flags);
+    unsigned short NavMesh_FindTriangleForLocation(const Point* point, int flags);
 };
 struct MeshRef {
     Mesh* pointer;
@@ -22762,7 +22806,7 @@ struct MeshInfo {
     void* meshSource;
     bool Disabled() const { return (flags >> 4) & 1; }
 };
-__declspec(noalias) void __cdecl FUN_005b87d0(MeshRef* result, void* source);
+__declspec(noalias) void __cdecl NavMeshPtr_MakeNavMeshPtr(MeshRef* result, void* source);
 }
 
 class PathLoc5fd {
@@ -22781,7 +22825,7 @@ public:
     __forceinline bool ResolveMesh(pathing_005fd570::MeshRef& result) const
     {
         if (meshInfo && !meshInfo->Disabled()) {
-            pathing_005fd570::FUN_005b87d0(&result, meshInfo->meshSource);
+            pathing_005fd570::NavMeshPtr_MakeNavMeshPtr(&result, meshInfo->meshSource);
             return result.pointer != 0;
         }
         return false;
@@ -22805,7 +22849,7 @@ f3m_005f0eb0::n5f0eb0::FUN_005fd570::FUN_005fd570(int pointArg, void* hintArg)
     self->triangle = 0xffff;
     MeshRef mesh;
     if (hint->ResolveMesh(mesh)) {
-        self->triangle = mesh.pointer->FUN_005beb00(position, 0);
+        self->triangle = mesh.pointer->NavMesh_FindTriangleForLocation(position, 0);
         if (self->triangle != 0xffff) {
             self->meshInfo = hint->meshInfo;
             self->meshInfoArray = 0;
@@ -22818,7 +22862,7 @@ f3m_005f0eb0::n5f0eb0::FUN_005fd570::FUN_005fd570(int pointArg, void* hintArg)
     Cell* existingCell = hint->cell;
     World* existingWorld = hint->world;
     if (!existingCell) {
-        if (!existingWorld || !(existingCell = existingWorld->FUN_00501d90(hint->pathingFlags)))
+        if (!existingWorld || !(existingCell = existingWorld->TESWorldSpace_GetCellFromKey(hint->pathingFlags)))
             existingCell = 0;
     }
     self->PathingLocation_SetupData(position, existingCell, existingWorld);
@@ -22852,8 +22896,8 @@ struct hkBool {
 };
 
 struct PhysObject {
-    void FUN_0090ba10(int value);
-    void FUN_0090b880(int value);
+    void hkpEntity_addEntityActivationListener(int value);
+    void hkpEntity_addEntityListener(int value);
     hkBool FUN_0090b0e0();
 };
 
@@ -22864,7 +22908,7 @@ struct PhysWrap {
 };
 
 struct Element {
-    void* FUN_005b84c0();
+    void* NavMesh_GetNavMeshInfo();
 };
 
 struct Table5e53;
@@ -23014,7 +23058,7 @@ struct WorkerFactory {
 };
 
 struct Target {
-    void FUN_005ea490(NiPointer<Item>* item, int flags);
+    void ObstacleTaskData_AddOperation(NiPointer<Item>* item, int flags);
 };
 
 struct LocalArray {
@@ -23028,18 +23072,18 @@ struct LocalArray {
     ~LocalArray();
 };
 
-void __cdecl FUN_005e7470(Record* record, NiPointer<Entry>& entry);
+void __cdecl NavMeshObstacleManager_UpdateObstacleDataForReference(Record* record, NiPointer<Entry>& entry);
 void __cdecl FUN_005e45a0(NiPointer<Item>* item);
-bool __cdecl FUN_005e7120(NiPointer<Item>* item, LocalArray* out);
+bool __cdecl NavMeshObstacleManager_GetNavMeshListForObstacle(NiPointer<Item>* item, LocalArray* out);
 
 inline void ApplyA(PhysWrap* wrap, int value) {
     if (wrap && wrap->object)
-        wrap->object->FUN_0090ba10(value);
+        wrap->object->hkpEntity_addEntityActivationListener(value);
 }
 
 inline void ApplyB(PhysWrap* wrap, int value) {
     if (wrap && wrap->object)
-        wrap->object->FUN_0090b880(value);
+        wrap->object->hkpEntity_addEntityListener(value);
 }
 
 inline bool IsActive(PhysWrap* wrap) {
@@ -23067,19 +23111,19 @@ struct Owner {
     int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134;
     bool unk138;
     void FUN_005e4b90(NiPointer<Item>* item);
-    Target* FUN_005e4ce0(void* key);
-    void FUN_005e8650(Record* record);
+    Target* NavMeshObstacleManager_GetTaskForNavMesh(void* key);
+    void NavMeshObstacleManager_ReallyAddObstaclesForReference(Record* record);
 };
 
 // pdb: NavMeshObstacleManager::ReallyAddObstaclesForReference | NavMeshObstacleManager.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apRef
-void Owner::FUN_005e8650(Record* record)
+void Owner::NavMeshObstacleManager_ReallyAddObstaclesForReference(Record* record)
 {
     NiPointer<Entry> entry;
     if (!entries.GetAt(record->GetName(), entry)) {
         entry = new Entry;
         entry->name = record->GetName();
-        FUN_005e7470(record, entry);
+        NavMeshObstacleManager_UpdateObstacleDataForReference(record, entry);
         entries.SetAt(record->GetName(), entry);
     }
     for (unsigned i = 0; i < entry->list.count; i++) {
@@ -23095,10 +23139,10 @@ void Owner::FUN_005e8650(Record* record)
             FUN_005e4b90(&item);
         if (item->split) {
             LocalArray parts;
-            if (FUN_005e7120(&item, &parts)) {
+            if (NavMeshObstacleManager_GetNavMeshListForObstacle(&item, &parts)) {
                 for (unsigned j = 0; j < parts.count; j++) {
-                    FUN_005e4ce0(parts.GetAt(j)->FUN_005b84c0())->FUN_005ea490(&item, 0x10);
-                    item->children.Append(parts.GetAt(j)->FUN_005b84c0());
+                    NavMeshObstacleManager_GetTaskForNavMesh(parts.GetAt(j)->NavMesh_GetNavMeshInfo())->ObstacleTaskData_AddOperation(&item, 0x10);
+                    item->children.Append(parts.GetAt(j)->NavMesh_GetNavMeshInfo());
                 }
             }
         }
@@ -23110,6 +23154,7 @@ void Owner::FUN_005e8650(Record* record)
 }   // namespace f3m_005e8650
 
 // @f3 0x005f5eb0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <windows.h>
 #include <float.h>
 template<> class BSSimpleArray<TESObjectCELL*,1024>;
@@ -23134,7 +23179,7 @@ struct Cell;
 struct FormBase {virtual void form00();unsigned unk04,unk08,unk0c,unk10,unk14,unk18;};
 struct NavMesh : FormBase, Ref {
     // Fake match: noalias exposes the verified read-only getter's effect without exposing its body to register analysis.
-    __declspec(noalias) struct Info* FUN_005b84c0();
+    __declspec(noalias) struct Info* NavMesh_GetNavMeshInfo();
     int unk24;
     int unk28;
     int unk2c;
@@ -23192,7 +23237,7 @@ struct NavMesh : FormBase, Ref {
     int unkfc;
     int unk100;
     Info* unk104;
-    Cell* FUN_005b8480();
+    Cell* NavMesh_GetParentCell();
     bool FUN_005bcc40(Vec3* a, Vec3* b);
 };
 typedef ::NiPointer<NavMesh> NavPtr;
@@ -23205,7 +23250,7 @@ struct NavPtrOut {
     const NavPtr& Get() const { return *reinterpret_cast<const NavPtr*>(this); }
 };
 // The real assignment helper: its visible body shows the compiler what it owns.
-void __cdecl FUN_005b87d0(NavPtr* out, NavMesh* mesh){NavPtr temporary(mesh);*out=temporary;}
+void __cdecl NavMeshPtr_MakeNavMeshPtr(NavPtr* out, NavMesh* mesh){NavPtr temporary(mesh);*out=temporary;}
 struct Entry {
     unsigned unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c,
         unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c, unk50;
@@ -23213,7 +23258,7 @@ struct Entry {
     bool IsBusy() const { return (unk08 >> 4) & 1; }
     bool GetNavMesh(NavPtr& out) const {
         if (IsBusy()) return false;
-        FUN_005b87d0(&out, unk54);
+        NavMeshPtr_MakeNavMeshPtr(&out, unk54);
         return out.m_pObject != 0;
     }
 };
@@ -23235,7 +23280,7 @@ struct Cell {
     int TESObjectCELL_GetDataX();
     int TESObjectCELL_GetDataY();
     World* FUN_004d3780();
-    Registry* FUN_007e55b0();
+    Registry* DetailedActorPathHandler_GetMoveMode();
     bool SameWorld(Cell* other) {
         if (other->flags & 1)
             return this == other;
@@ -23249,7 +23294,7 @@ struct Sink {
     unsigned count;
     unsigned FUN_005e5350();
     // The body is visible so that the compiler sees what the append call does with the pointer.
-    unsigned FUN_0041a4b0(const NavPtr& p) {unsigned i=FUN_005e5350();new (data+i) NavPtr;data[i]=p;return i;}
+    unsigned BSSimpleArray_Add(const NavPtr& p) {unsigned i=FUN_005e5350();new (data+i) NavPtr;data[i]=p;return i;}
     int Find(const NavPtr& p) {
         for (unsigned i = 0; i < count; i++)
             if (data && data[i].m_pObject == p.m_pObject) return i;
@@ -23260,16 +23305,16 @@ struct Location {
     void* vtable;
     Vec3 pos;
     Cell* PathingLocation_GetCell();
-    bool FUN_005fda30(int);
-    bool FUN_005fc8b0(NavPtrOut* out);
+    bool PathingLocation_ResolveNavMeshInfo(int);
+    bool PathingLocation_GetNavMesh(NavPtrOut* out);
     bool AddNavMesh(struct Sink* sink);
 };
 // Fake match: forceinline retains the connected-location branch inside the target function.
 __forceinline bool Location::AddNavMesh(Sink* sink) {
     NavPtrOut tmp;
-    if (!FUN_005fc8b0(&tmp))
+    if (!PathingLocation_GetNavMesh(&tmp))
         return false;
-    sink->FUN_0041a4b0(tmp.Get());
+    sink->BSSimpleArray_Add(tmp.Get());
     return true;
 }
 typedef ::BSSimpleArray<TESObjectCELL*,1024> CellArray;
@@ -23277,7 +23322,7 @@ bool __cdecl FUN_005f1280(Vec3* a, Vec3* b, Vec3* c, Vec3* d);
 
 // pdb: Pathing::FindNavmeshesForLocation | Pathfind.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aLocation, afRadius, apRetNavMeshes, abConnected
-bool __cdecl FUN_005f5eb0(Location* loc, float radius, Sink* sink, bool useLoc)
+bool __cdecl Pathing_FindNavmeshesForLocation(Location* loc, float radius, Sink* sink, bool useLoc)
 {
     Vec3 pos = loc->pos;
     Cell* cell = loc->PathingLocation_GetCell();
@@ -23310,31 +23355,31 @@ bool __cdecl FUN_005f5eb0(Location* loc, float radius, Sink* sink, bool useLoc)
             return false;
         for (unsigned i = 0; i < cells.count; i++) {
             Cell* c = (Cell*)cells.data[i];
-            if (c && c->FUN_007e55b0()) {
-                for (unsigned j = 0; j < c->FUN_007e55b0()->GetSize(); j++)
-                    sink->FUN_0041a4b0(c->FUN_007e55b0()->FUN_0043c300(j));
+            if (c && c->DetailedActorPathHandler_GetMoveMode()) {
+                for (unsigned j = 0; j < c->DetailedActorPathHandler_GetMoveMode()->GetSize(); j++)
+                    sink->BSSimpleArray_Add(c->DetailedActorPathHandler_GetMoveMode()->FUN_0043c300(j));
             }
         }
     } else {
-        if (!loc->FUN_005fda30(0) || !loc->AddNavMesh(sink))
+        if (!loc->PathingLocation_ResolveNavMeshInfo(0) || !loc->AddNavMesh(sink))
             return false;
     }
     if (sink->count == 0)
         return false;
     for (unsigned i = 0; i < sink->count; i++) {
         NavPtr mesh = sink->data[i];
-        unsigned n1 = mesh->FUN_005b84c0()->a.GetSize();
-        unsigned bsz = mesh->FUN_005b84c0()->b.GetSize();
+        unsigned n1 = mesh->NavMesh_GetNavMeshInfo()->a.GetSize();
+        unsigned bsz = mesh->NavMesh_GetNavMeshInfo()->b.GetSize();
         unsigned k = 0;
         unsigned total = bsz + n1;
         if (total) { do {
-            Entry* e = k < n1 ? mesh->FUN_005b84c0()->a.GetAt(k) : mesh->FUN_005b84c0()->b.GetAt(k - n1);
+            Entry* e = k < n1 ? mesh->NavMesh_GetNavMeshInfo()->a.GetAt(k) : mesh->NavMesh_GetNavMeshInfo()->b.GetAt(k - n1);
             if (e) {
                 NavPtr nm;
                 if (e->GetNavMesh(nm)) {
                     if (sink->Find(nm) != -1)
                         continue;
-                    Cell* nc = nm->FUN_005b8480();
+                    Cell* nc = nm->NavMesh_GetParentCell();
                     if (!nc)
                         continue;
                     if (cell->flags & 1) {
@@ -23346,7 +23391,7 @@ bool __cdecl FUN_005f5eb0(Location* loc, float radius, Sink* sink, bool useLoc)
                     {
                         Vec3 a;
                         if (nm->FUN_005bcc40(&a, &cmin) && FUN_005f1280(&a, &cmin, &lo, &hi))
-                            sink->FUN_0041a4b0(nm);
+                            sink->BSSimpleArray_Add(nm);
                     }
                 }
             }
@@ -23424,9 +23469,9 @@ struct NavMesh {
     RefBlock ref1c;
     int unk24, unk28, unk2c, unk30, unk34, unk38;
     NavTriangle* triangles;
-    void FUN_005b8960(unsigned short triangle, int edge, Point& first, Point& second);
-    bool FUN_005b8b80(const MeshEdge* edge, MeshEdge* adjacent);
-    void* FUN_005b84c0();
+    void NavMesh_GetEdgeVertices_2(unsigned short triangle, int edge, Point& first, Point& second);
+    bool NavMesh_GetMatchingEdge_2(const MeshEdge* edge, MeshEdge* adjacent);
+    void* NavMesh_GetNavMeshInfo();
 };
 
 struct NavPtr {
@@ -23439,9 +23484,9 @@ struct PathingLocation {
     void* table;
     Point position;
     Point GetPosition() const { return position; }
-    void FUN_005fda30(int);
+    void PathingLocation_ResolveNavMeshInfo(int);
     bool FUN_005fc750();
-    bool FUN_005fc8f0(NavPtr& mesh, unsigned short& triangle);
+    bool PathingLocation_GetNavMeshAndTriangle(NavPtr& mesh, unsigned short& triangle);
 };
 
 extern void* DAT_00e01ec4;
@@ -23556,18 +23601,18 @@ struct BoundaryArray {
     }
 };
 
-void __cdecl FUN_005f90b0(PathingLocation*, int, ResultArray*);
+void __cdecl Pathing_FindClosestEdges(PathingLocation*, int, ResultArray*);
 float __cdecl FUN_005dce20(const Point&, const Point&, const Point&, bool);
 void __cdecl FUN_005dd040(Point*, const Point&, const Point&, const Point&);
 
 // pdb: Pathing::FindClosestOpenEdge | Pathfind.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aLocation, afMaxRadius, aRetEdge
-bool __cdecl FUN_005f9620(PathingLocation* location, float radius, EdgeLocation* result)
+bool __cdecl Pathing_FindClosestOpenEdge(PathingLocation* location, float radius, EdgeLocation* result)
 {
-    location->FUN_005fda30(0);
+    location->PathingLocation_ResolveNavMeshInfo(0);
     if (!location->FUN_005fc750()) {
         ResultArray locations;
-        FUN_005f90b0(location, 1, &locations);
+        Pathing_FindClosestEdges(location, 1, &locations);
         if (locations.size) {
             EdgeLocation* first = locations.data;
             result->info = first->info;
@@ -23583,7 +23628,7 @@ bool __cdecl FUN_005f9620(PathingLocation* location, float radius, EdgeLocation*
     CandidateArray candidates;
     NavPtr navMesh;
     unsigned short triangle;
-    if (!location->FUN_005fc8f0(navMesh, triangle))
+    if (!location->PathingLocation_GetNavMeshAndTriangle(navMesh, triangle))
         return false;
 
     TriangleCandidate first;
@@ -23591,7 +23636,7 @@ bool __cdecl FUN_005f9620(PathingLocation* location, float radius, EdgeLocation*
     first.triangle = triangle;
     for (int edge = 0; edge < 3; ++edge) {
         Point begin, end;
-        navMesh.mesh->FUN_005b8960(triangle, edge, begin, end);
+        navMesh.mesh->NavMesh_GetEdgeVertices_2(triangle, edge, begin, end);
         first.crossed[edge] = FUN_005dce20(location->GetPosition(), begin, end, false) < radius;
     }
     candidates.data[candidates.FUN_007a1650()] = first;
@@ -23609,7 +23654,7 @@ bool __cdecl FUN_005f9620(PathingLocation* location, float radius, EdgeLocation*
                 continue;
             }
             MeshEdge adjacent;
-            if (!candidate.mesh->FUN_005b8b80(&edgeSource, &adjacent))
+            if (!candidate.mesh->NavMesh_GetMatchingEdge_2(&edgeSource, &adjacent))
                 continue;
             bool found = false;
             for (unsigned int i = 0; i < candidates.size; ++i) {
@@ -23626,7 +23671,7 @@ bool __cdecl FUN_005f9620(PathingLocation* location, float radius, EdgeLocation*
             next.triangle = adjacent.triangle;
             for (int nextEdge = 0; nextEdge < 3; ++nextEdge) {
                 Point begin, end;
-                adjacent.mesh->FUN_005b8960(adjacent.triangle, nextEdge, begin, end);
+                adjacent.mesh->NavMesh_GetEdgeVertices_2(adjacent.triangle, nextEdge, begin, end);
                 next.crossed[nextEdge] = FUN_005dce20(location->GetPosition(), begin, end, false) < radius;
             }
             candidates.Add(next);
@@ -23642,7 +23687,7 @@ bool __cdecl FUN_005f9620(PathingLocation* location, float radius, EdgeLocation*
             Point begin, end, point;
             // The array base is read once into a local: it decides the base/index order of the element addresses.
             MeshEdge* data = boundaries.data;
-            data[i].mesh->FUN_005b8960(data[i].triangle, data[i].edge, begin, end);
+            data[i].mesh->NavMesh_GetEdgeVertices_2(data[i].triangle, data[i].edge, begin, end);
             FUN_005dd040(&point, location->GetPosition(), begin, end);
             float distance = (point - location->GetPosition()).SqrLength();
             if (distance < closestDistance) {
@@ -23652,7 +23697,7 @@ bool __cdecl FUN_005f9620(PathingLocation* location, float radius, EdgeLocation*
             }
         }
 
-        result->info = closest.mesh->FUN_005b84c0();
+        result->info = closest.mesh->NavMesh_GetNavMeshInfo();
         result->triangle = closest.triangle;
         result->edge = closest.edge;
         result->point = closestPoint;
@@ -23692,12 +23737,12 @@ struct Track {
     int unk18, unk1c;
     NiPointer<Key>* keys;
     unsigned int count;
-    bool FUN_005ffe50(unsigned int time, NiPointer<Key>* out, unsigned short* offset);
+    bool PathingLOSMap_GetNavMeshAndTriangleForIndex(unsigned int time, NiPointer<Key>* out, unsigned short* offset);
 };
 
 // pdb: PathingLOSMap::GetNavMeshAndTriangleForIndex | PathingLOSMap.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aiIndex, aRetNavMesh, aRetTriangle
-bool Track::FUN_005ffe50(unsigned int time, NiPointer<Key>* out, unsigned short* offset)
+bool Track::PathingLOSMap_GetNavMeshAndTriangleForIndex(unsigned int time, NiPointer<Key>* out, unsigned short* offset)
 {
     if (!count)
         return false;
@@ -23722,6 +23767,7 @@ bool Track::FUN_005ffe50(unsigned int time, NiPointer<Key>* out, unsigned short*
 }   // namespace f3m_005ffe50
 
 // @f3 0x005e12c0
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_00db72c8;
 namespace f3m_005e12c0 {
 namespace f3m_005e12c0 {
@@ -23808,7 +23854,7 @@ public:
         for (unsigned int i = 0; i < m_uiHashSize; i++) { if (m_ppkHashTable[i]) return m_ppkHashTable[i]; }
         return 0;
     }
-    void FUN_005bb560(void** a_pPos, unsigned short* a_pKey, NiPointer<ObstacleData>* a_pVal) const
+    void NiTMapBase_GetNext(void** a_pPos, unsigned short* a_pKey, NiPointer<ObstacleData>* a_pVal) const
     {
         f3m_005e2a10::MapItem* pkItem = (f3m_005e2a10::MapItem*)*a_pPos;
         *a_pKey = pkItem->m_key;
@@ -23857,13 +23903,13 @@ public:
     NavMesh* pNavMesh;
     NiPointer<ObstacleData> spObstacle;
     S5e12c0_UndoData* pUndoData;
-    void FUN_005dfa80();
-    bool FUN_005e12c0(NavMesh* a_pNavMesh, S5e12c0_UndoData* a_pUndoData, S5e12c0_TaskPortalSwap& a_rPortalSwap);
+    void NavMeshObstacleCutter_RemovePOVs();
+    bool NavMeshObstacleCutter_UndoNavMeshFromObstacleUndoData(NavMesh* a_pNavMesh, S5e12c0_UndoData* a_pUndoData, S5e12c0_TaskPortalSwap& a_rPortalSwap);
 };
 
 // pdb: NavMeshObstacleCutter::UndoNavMeshFromObstacleUndoData | NavMeshObstacleCutter.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apNavMesh, apUndoData, aPortalSwaps
-bool S5e12c0_Cutter::FUN_005e12c0(NavMesh* a_pNavMesh, S5e12c0_UndoData* a_pUndoData, S5e12c0_TaskPortalSwap& a_rPortalSwap)
+bool S5e12c0_Cutter::NavMeshObstacleCutter_UndoNavMeshFromObstacleUndoData(NavMesh* a_pNavMesh, S5e12c0_UndoData* a_pUndoData, S5e12c0_TaskPortalSwap& a_rPortalSwap)
 {
     pNavMesh = a_pNavMesh;
     pUndoData = a_pUndoData;
@@ -23924,19 +23970,19 @@ bool S5e12c0_Cutter::FUN_005e12c0(NavMesh* a_pNavMesh, S5e12c0_UndoData* a_pUndo
     }
 
     for (unsigned int i = pUndoData->iFirstAddedTriangleIndex; i < pUndoData->iFirstAddedTriangleIndex + pUndoData->iAddedTriangleCount; i++)
-        pNavMesh->pTriangleToObstacleMap->FUN_005df1f0(i);
+        pNavMesh->pTriangleToObstacleMap->NiTMapBase_RemoveAt(i);
 
     void* pos = pUndoData->RemovedTriangleToObstacleMap.GetFirstPos();
     while (pos)
     {
         unsigned short usTri;
         NiPointer<ObstacleData> spOld;
-        pUndoData->RemovedTriangleToObstacleMap.FUN_005bb560(&pos, &usTri, &spOld);
-        pNavMesh->pTriangleToObstacleMap->FUN_005bb420(usTri, spOld);
+        pUndoData->RemovedTriangleToObstacleMap.NiTMapBase_GetNext(&pos, &usTri, &spOld);
+        pNavMesh->pTriangleToObstacleMap->NiTMapBase_SetAt(usTri, spOld);
     }
 
-    pNavMesh->FUN_005ba4e0();
-    FUN_005dfa80();
+    pNavMesh->NavMesh_CreateCoverArray();
+    NavMeshObstacleCutter_RemovePOVs();
     pUndoData->eState = 3;
     return true;
 }
@@ -24005,9 +24051,9 @@ struct S005e7990_Array
 struct S005e7990_Sub
 {
     void hkpEntity_removeEntityActivationListener(int value);
-    void FUN_0090b960(int value);
-    void FUN_0090ba10(int value);
-    void FUN_0090b880(int value);
+    void hkpEntity_removeEntityListener(int value);
+    void hkpEntity_addEntityActivationListener(int value);
+    void hkpEntity_addEntityListener(int value);
 };
 
 struct S005e7990_Comp
@@ -24017,9 +24063,9 @@ struct S005e7990_Comp
     S005e7990_Sub* sub;
     S005e7990_Sub* Get() { return this ? sub : 0; }
     void Apply1(int value) { S005e7990_Sub* t = Get(); if (t) t->hkpEntity_removeEntityActivationListener(value); }
-    void Apply2(int value) { S005e7990_Sub* t = Get(); if (t) t->FUN_0090b960(value); }
-    void Remove1(int value) { S005e7990_Sub* t = Get(); if (t) t->FUN_0090ba10(value); }
-    void Remove2(int value) { S005e7990_Sub* t = Get(); if (t) t->FUN_0090b880(value); }
+    void Apply2(int value) { S005e7990_Sub* t = Get(); if (t) t->hkpEntity_removeEntityListener(value); }
+    void Remove1(int value) { S005e7990_Sub* t = Get(); if (t) t->hkpEntity_addEntityActivationListener(value); }
+    void Remove2(int value) { S005e7990_Sub* t = Get(); if (t) t->hkpEntity_addEntityListener(value); }
 };
 
 struct S005e7990_Entry : S005e7990_Ref
@@ -24078,18 +24124,18 @@ struct S005e7990_List : S005e7990_Ref
 struct S005e7990_Entry;
 struct S005e7990_Result
 {
-    void FUN_005ea490(NiPointer<S005e7990_Entry>& entry, int type);
+    void ObstacleTaskData_AddOperation(NiPointer<S005e7990_Entry>& entry, int type);
 };
 
 struct S005e7990_Source
 {
-    S005e7990_Item* FUN_005b84c0();
+    S005e7990_Item* NavMesh_GetNavMeshInfo();
 };
 
 struct S005e7990_Allocator;
 struct S005e7990_Heap
 {
-    S005e7990_Allocator* FUN_0086bcb0();
+    S005e7990_Allocator* MemoryManager_GetThreadScrapHeap();
 };
 extern S005e7990_Heap DAT_01090a78;
 
@@ -24117,7 +24163,7 @@ struct FUN_005e7680 : S005e7990_ArrayBase
     FUN_005e7680()
     {
         table = (void**)&DAT_00e01d68;
-        allocator = DAT_01090a78.FUN_0086bcb0();
+        allocator = DAT_01090a78.MemoryManager_GetThreadScrapHeap();
         data = 0;
         count = 0;
         capacity = 0;
@@ -24133,7 +24179,7 @@ struct S005e7990_Map
 
 struct S005e7990_Set
 {
-    void FUN_004c25a0(NiPointer<S005e7990_Entry>* entry);
+    void BSSimpleList_Remove_2(NiPointer<S005e7990_Entry>* entry);
 };
 
 struct S005e7990_Owner
@@ -24146,9 +24192,9 @@ struct S005e7990_Target
     void** table;
 };
 
-void __cdecl FUN_005e7470(int key, NiPointer<S005e7990_List>* list);
+void __cdecl NavMeshObstacleManager_UpdateObstacleDataForReference(int key, NiPointer<S005e7990_List>* list);
 void __cdecl FUN_005e45a0(NiPointer<S005e7990_Entry>* entry);
-bool __cdecl FUN_005e7120(NiPointer<S005e7990_Entry>* entry, S005e7990_TempArray* items);
+bool __cdecl NavMeshObstacleManager_GetNavMeshListForObstacle(NiPointer<S005e7990_Entry>* entry, S005e7990_TempArray* items);
 
 struct S005e7990_Manager
 {
@@ -24232,18 +24278,18 @@ struct S005e7990_Manager
     int unk134;
     bool enabled;
     S005e7990_Target* target;
-    S005e7990_Result* FUN_005e4ce0(S005e7990_Item* item);
+    S005e7990_Result* NavMeshObstacleManager_GetTaskForNavMesh(S005e7990_Item* item);
     void Process(S005e7990_Comp* comp) { comp->Apply1(unkBC); comp->Apply2(unkC0); }
     void Unprocess(S005e7990_Comp* comp) { comp->Remove1(unkBC); comp->Remove2(unkC0); }
     void FUN_005e4b90(NiPointer<S005e7990_Entry>* entry);
     bool IsEnabled() const { return enabled; }
     S005e7990_Target* GetTarget() const { return target; }
-    void FUN_005e7990(int key, int other);
+    void NavMeshObstacleManager_UpdateObstaclesForReference(int key, int other);
 };
 
 // pdb: NavMeshObstacleManager::UpdateObstaclesForReference | NavMeshObstacleManager.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiRefID, apRef
-void S005e7990_Manager::FUN_005e7990(int key, int other)
+void S005e7990_Manager::NavMeshObstacleManager_UpdateObstaclesForReference(int key, int other)
 {
     NiPointer<S005e7990_List> list;
     if (!map.FUN_005c8b00(key, list))
@@ -24254,7 +24300,7 @@ void S005e7990_Manager::FUN_005e7990(int key, int other)
         if (entry->active)
         {
             for (unsigned k = 0; k < entry->items.count; k++)
-                FUN_005e4ce0(entry->items.GetAt(k))->FUN_005ea490(entry, 0x21);
+                NavMeshObstacleManager_GetTaskForNavMesh(entry->items.GetAt(k))->ObstacleTaskData_AddOperation(entry, 0x21);
             entry->items.Clear();
         }
         if (IsEnabled())
@@ -24268,9 +24314,9 @@ void S005e7990_Manager::FUN_005e7990(int key, int other)
         }
         Process(entry->GetComp());
         owner.FUN_00899cf0(entry->GetComp());
-        set.FUN_004c25a0(&entry);
+        set.BSSimpleList_Remove_2(&entry);
     }
-    FUN_005e7470(other, &list);
+    NavMeshObstacleManager_UpdateObstacleDataForReference(other, &list);
     for (unsigned j = 0; j < list->items.GetSize(); j++)
     {
         NiPointer<S005e7990_Entry> entry = list->items.GetAt(j);
@@ -24278,12 +24324,12 @@ void S005e7990_Manager::FUN_005e7990(int key, int other)
         if (entry->active)
         {
             S005e7990_TempArray sources;
-            if (FUN_005e7120(&entry, &sources))
+            if (NavMeshObstacleManager_GetNavMeshListForObstacle(&entry, &sources))
             {
                 for (unsigned k = 0; k < sources.GetSize(); k++)
                 {
-                    FUN_005e4ce0(sources.GetAt(k)->FUN_005b84c0())->FUN_005ea490(entry, 0x11);
-                    entry->items.Add(sources.GetAt(k)->FUN_005b84c0());
+                    NavMeshObstacleManager_GetTaskForNavMesh(sources.GetAt(k)->NavMesh_GetNavMeshInfo())->ObstacleTaskData_AddOperation(entry, 0x11);
+                    entry->items.Add(sources.GetAt(k)->NavMesh_GetNavMeshInfo());
                 }
             }
         }
@@ -24362,8 +24408,8 @@ struct Location5f30 {
     ~Location5f30() { table = &::DAT_00dc4dc0; }
 };
 
-bool __cdecl FUN_005f1970(Location5f30* from, Point5f30* to, void* resource, int index, Location5f30* result, void* filter);
-unsigned char __cdecl FUN_005f25b0(Location5f30* from, Location5f30* to, Location5f30* result, void* filter);
+bool __cdecl Pathing_CheckLineOfSight(Location5f30* from, Point5f30* to, void* resource, int index, Location5f30* result, void* filter);
+unsigned char __cdecl Pathing_CheckLineOfSight_2(Location5f30* from, Location5f30* to, Location5f30* result, void* filter);
 
 } // namespace n_005f30c0
 
@@ -24383,20 +24429,20 @@ Point5f30 FUN_005f30c0(float angle, const Location5f30& context, float radius)
     direction = base.position - direction;
     Point5f30 endpoint = direction;
     Location5f30 result;
-    if (!FUN_005f1970(&base, &endpoint, 0, 65535, &result, 0))
+    if (!Pathing_CheckLineOfSight(&base, &endpoint, 0, 65535, &result, 0))
         endpoint = result.position;
     Point5f30 displacement = endpoint - origin;
     Point5f30 offset = Point5f30(displacement).NiPoint3_UnitCross(*(const Point5f30*)DAT_00f725b0) * radius;
     Location5f30 minusStart(origin - offset, base);
     Location5f30 minusEnd(endpoint - offset, base);
-    if (!FUN_005f25b0(&minusStart, &minusEnd, &result, 0)) {
+    if (!Pathing_CheckLineOfSight_2(&minusStart, &minusEnd, &result, 0)) {
         Point5f30 hit = result.position - minusStart.position;
         if (hit.SquaredLength() < displacement.SquaredLength())
             endpoint = result.position;
     }
     Location5f30 plusStart(origin + offset, base);
     Location5f30 plusEnd(endpoint + offset, base);
-    if (!FUN_005f25b0(&plusStart, &plusEnd, &result, 0)) {
+    if (!Pathing_CheckLineOfSight_2(&plusStart, &plusEnd, &result, 0)) {
         Point5f30 hit = result.position - plusStart.position;
         if (hit.SquaredLength() < displacement.SquaredLength())
             endpoint = result.position;
@@ -24406,6 +24452,7 @@ Point5f30 FUN_005f30c0(float angle, const Location5f30& context, float radius)
 }   // namespace f3m_005f30c0
 
 // @f3 0x005f27d0
+// name: medium confidence, the symbol link and a separate reading agree
 extern const float DAT_00f725a4[3];
 extern const float DAT_00f725b0[3];
 extern const double DAT_00dcf570;
@@ -24442,8 +24489,8 @@ struct PathPoint {
     PathPoint(const Vec3&, const PathPoint&);
 };
 
-bool __cdecl FUN_005f1970(const PathPoint*, Vec3*, unsigned, unsigned, PathPoint*, unsigned);
-bool __cdecl FUN_005f25b0(const PathPoint*, const PathPoint*, PathPoint*, unsigned);
+bool __cdecl Pathing_CheckLineOfSight(const PathPoint*, Vec3*, unsigned, unsigned, PathPoint*, unsigned);
+bool __cdecl Pathing_CheckLineOfSight_2(const PathPoint*, const PathPoint*, PathPoint*, unsigned);
 
 struct Matrix3 {
     float m_pEntry[3][3];
@@ -24468,7 +24515,7 @@ struct Matrix3 {
 
 // pdb: Pathing::ComputeInitialTangentForActor | Pathfind.obj | fnv360_0822_retail, uconst, low, conflict (skyrim: BSPathing::ComputeInitialTangentForActor)
 // pdb params: afHeading, aLocation, aNextLocation, afRadius
-f3m_005f27d0::Vec3 __cdecl FUN_005f27d0(float angle, const f3m_005f27d0::PathPoint& first, const f3m_005f27d0::PathPoint& second, float radius)
+f3m_005f27d0::Vec3 __cdecl Pathing_ComputeInitialTangentForActor(float angle, const f3m_005f27d0::PathPoint& first, const f3m_005f27d0::PathPoint& second, float radius)
 {
     using namespace f3m_005f27d0;
     Matrix3 rotation; rotation.MakeZRotation(angle);
@@ -24477,19 +24524,19 @@ f3m_005f27d0::Vec3 __cdecl FUN_005f27d0(float angle, const f3m_005f27d0::PathPoi
     Vec3 origin = start.GetLocation();
     Vec3 destination = start.GetLocation() + forward * DAT_00dcf570;
     PathPoint hit;
-    if (!FUN_005f1970(&start, &destination, 0, 65535, &hit, 0))
+    if (!Pathing_CheckLineOfSight(&start, &destination, 0, 65535, &hit, 0))
         destination = hit.GetLocation();
     Vec3 delta = destination - origin;
     Vec3 side = Vec3(delta.x, delta.y, delta.z).NiPoint3_UnitCross(*(const Vec3*)DAT_00f725b0) * radius;
     PathPoint minusStart(origin - side, start);
     PathPoint minusEnd(destination - side, start);
-    if (!FUN_005f25b0(&minusStart, &minusEnd, &hit, 0)) {
+    if (!Pathing_CheckLineOfSight_2(&minusStart, &minusEnd, &hit, 0)) {
         if ((hit.GetLocation() - minusStart.GetLocation()).SquareLength() < delta.SquareLength())
             destination = hit.GetLocation();
     }
     PathPoint plusStart(origin + side, start);
     PathPoint plusEnd(destination + side, start);
-    if (!FUN_005f25b0(&plusStart, &plusEnd, &hit, 0)) {
+    if (!Pathing_CheckLineOfSight_2(&plusStart, &plusEnd, &hit, 0)) {
         if ((hit.GetLocation() - plusStart.GetLocation()).SquareLength() < delta.SquareLength())
             destination = hit.GetLocation();
     }
@@ -24499,17 +24546,17 @@ f3m_005f27d0::Vec3 __cdecl FUN_005f27d0(float angle, const f3m_005f27d0::PathPoi
     PathPoint end(second);
     Vec3 endPosition = end.GetLocation();
     PathPoint endHit;
-    if (!FUN_005f1970(&end, &destination, 0, 65535, &endHit, 0)) {
+    if (!Pathing_CheckLineOfSight(&end, &destination, 0, 65535, &endHit, 0)) {
         return *(const Vec3*)&::DAT_0108ec68;
     }
     PathPoint endMinusStart(endPosition - side, end);
     PathPoint endMinusEnd(destination - side, end);
-    if (!FUN_005f25b0(&endMinusStart, &endMinusEnd, &endHit, 0)) {
+    if (!Pathing_CheckLineOfSight_2(&endMinusStart, &endMinusEnd, &endHit, 0)) {
         return *(const Vec3*)&::DAT_0108ec68;
     }
     PathPoint endPlusStart(endPosition + side, end);
     PathPoint endPlusEnd(destination + side, end);
-    if (!FUN_005f25b0(&endPlusStart, &endPlusEnd, &endHit, 0)) {
+    if (!Pathing_CheckLineOfSight_2(&endPlusStart, &endPlusEnd, &endHit, 0)) {
         return *(const Vec3*)&::DAT_0108ec68;
     } else {
         Vec3 direction = endPosition - origin;
@@ -24527,7 +24574,7 @@ f3m_005f27d0::Vec3 __cdecl FUN_005f27d0(float angle, const f3m_005f27d0::PathPoi
 }   // namespace f3m_005f27d0
 
 // @f3 0x005efdd0
-// Proposed name (inferred, medium confidence): PathBuilder::BuildPathFromNavMeshSearchGoal
+// name: inferred, medium confidence: PathBuilder::BuildPathFromNavMeshSearchGoal
 namespace f3m_005efdd0 {
 extern void* DAT_00dc4dc0[];
 extern const float DAT_00e01370 = -64.0f;
@@ -24554,7 +24601,7 @@ struct PathPoint
     void FUN_005fc3f0();
     void FUN_005fc5a0(const Vec3* point, int item, int flags);
     void FUN_005fc480(const PathPoint* other);
-    bool FUN_005fda30(int flag);
+    bool PathingLocation_ResolveNavMeshInfo(int flag);
     bool FUN_005fc750();
 };
 
@@ -24604,10 +24651,10 @@ struct PathOwner
 
 struct PathOutput
 {
-    int FUN_005ecde0(PathPoint* point);
+    int BSSimpleArray_Add_2(PathPoint* point);
 };
 
-int __cdecl FUN_005f90b0(PathPoint* point, int mode, PathContext* context);
+int __cdecl Pathing_FindClosestEdges(PathPoint* point, int mode, PathContext* context);
 
 struct PathBuilder
 {
@@ -24617,13 +24664,13 @@ struct PathBuilder
     int unk08; int unk0C;
     bool busy;
 
-    bool FUN_005ee080(PathEntry* entry, PathEntry* next, PathPoint* out);
+    bool PathBuilder_FindExitPoint(PathEntry* entry, PathEntry* next, PathPoint* out);
     int FUN_005eebe0(PathPoint* point, PathOutput* output, bool flag, PathContext* context);
-    int FUN_005efdd0(int index, PathOutput* output, PathContext* context);
+    int BuildPathFromNavMeshSearchGoal(int index, PathOutput* output, PathContext* context);
 };
 
 static inline int f3m_005efdd0_count(PathTable* t) { return t->unk10; }
-int PathBuilder::FUN_005efdd0(int index, PathOutput* output, PathContext* context)
+int PathBuilder::BuildPathFromNavMeshSearchGoal(int index, PathOutput* output, PathContext* context)
 {
     PathEntry* next;
     next = &table->entries[index];
@@ -24632,26 +24679,26 @@ int PathBuilder::FUN_005efdd0(int index, PathOutput* output, PathContext* contex
         if (index < table->unk1C) {
             if (dy->flags & 2) {
                 PathPoint radius;
-                if (FUN_005ee080(next, dy, &radius)) {
+                if (PathBuilder_FindExitPoint(next, dy, &radius)) {
                     next->point.FUN_005fc480(&radius);
-                    output->FUN_005ecde0(&radius);
+                    output->BSSimpleArray_Add_2(&radius);
                     return 1;
                 }
             }
         } else if (!(4 & next->flags)) {
             PathPoint radius;
-            if (FUN_005ee080(next, dy, &radius)) {
+            if (PathBuilder_FindExitPoint(next, dy, &radius)) {
                 next->point.FUN_005fc480(&radius);
-                output->FUN_005ecde0(&radius);
+                output->BSSimpleArray_Add_2(&radius);
                 return 1;
             }
         }
     }
     if (next->flags & 2) {
         PathPoint* point = &next->point;
-        if (point->FUN_005fda30(0)) {
+        if (point->PathingLocation_ResolveNavMeshInfo(0)) {
             if (!point->FUN_005fc750()) {
-                switch (FUN_005f90b0(point, 10, context)) {
+                switch (Pathing_FindClosestEdges(point, 10, context)) {
                 case 1:
                     break;
                 case 2: {
@@ -24662,7 +24709,7 @@ int PathBuilder::FUN_005efdd0(int index, PathOutput* output, PathContext* contex
                         if (diff.GetSquaredXYLength() < GetRequest()->GetCenterRadius() * owner->GetCenterRadius() &&
                             diff.z > DAT_00e01370 && diff.z < DAT_00de7c24) {
                             PathPoint found(&context->items[i].position, ((context->items)[i]).unk00, ((((context->items))[i])).unk04);
-                            output->FUN_005ecde0(&found);
+                            output->BSSimpleArray_Add_2(&found);
                             return 1;
                         }
                     }
@@ -24672,7 +24719,7 @@ int PathBuilder::FUN_005efdd0(int index, PathOutput* output, PathContext* contex
                     return 2;
                 }
             }
-            output->FUN_005ecde0(point);
+            output->BSSimpleArray_Add_2(point);
             return 1;
         }
     }
@@ -24834,7 +24881,7 @@ struct WorldState {
     int f208;
     int f20c;
     bool ready;
-    void FUN_005cbe40();
+    void NavMeshRender_UpdateRenderOnlyNavMeshes();
 };
 
 extern WorldState* DAT_01074570;
@@ -24923,15 +24970,15 @@ struct RefState {
     int state;
     float time;
 
-    void* FUN_005e3120();
-    void* FUN_005e3160();
+    void* NavMeshObstacleManager_GetProcessedTaskCount();
+    void* NavMeshObstacleManager_GetBackgroundTaskCount();
 
-    void FUN_005e5610();
+    void NavMeshObstacleManager_ReconnectPortals();
     void FUN_005e47c0();
     void FUN_005e5de0();
     void FUN_005e74f0();
-    void FUN_005e6a60();
-    void FUN_005e8a10();
+    void NavMeshObstacleManager_ProcessRemovedReferences();
+    void NavMeshObstacleManager_ProcessNewReferences();
     void FUN_005e80b0();
     void FUN_005e81f0();
     void FUN_005e5e60();
@@ -24939,10 +24986,10 @@ struct RefState {
     void FUN_005e91d0();
 };
 
-void* RefState::FUN_005e3120() { reflock.FUN_00409a80(DAT_00e01be0); void* result = completed; reflock.Unlock(); return result; }
-void* RefState::FUN_005e3160() { reflock.FUN_00409a80(DAT_00e01c10); void* result = background; reflock.Unlock(); return result; }
+void* RefState::NavMeshObstacleManager_GetProcessedTaskCount() { reflock.FUN_00409a80(DAT_00e01be0); void* result = completed; reflock.Unlock(); return result; }
+void* RefState::NavMeshObstacleManager_GetBackgroundTaskCount() { reflock.FUN_00409a80(DAT_00e01c10); void* result = background; reflock.Unlock(); return result; }
 
-PMgr* __cdecl FUN_0044f4b0();
+PMgr* __cdecl PathManager_QInstance();
 
 // pdb: NavMeshObstacleManager::ForceUpdateAllObstacles | NavMeshObstacleManager.obj | fnv360_0822_retail, call_gap, low
 void RefState::FUN_005e91d0()
@@ -24952,16 +24999,16 @@ void RefState::FUN_005e91d0()
     {
         void* a;
         void* b;
-        for (a = FUN_005e3120(), b = FUN_005e3160(); a != b; a = FUN_005e3120(), b = FUN_005e3160())
+        for (a = NavMeshObstacleManager_GetProcessedTaskCount(), b = NavMeshObstacleManager_GetBackgroundTaskCount(); a != b; a = NavMeshObstacleManager_GetProcessedTaskCount(), b = NavMeshObstacleManager_GetBackgroundTaskCount())
             Sleep(0);
     }
 
-    FUN_0044f4b0()->FUN_00607510();
+    PathManager_QInstance()->FUN_00607510();
     while (!PMgr::GetSingleton()->FUN_00606e30()) {
         PMgr::GetSingleton()->FUN_00608bd0();
     }
 
-    FUN_005e5610();
+    NavMeshObstacleManager_ReconnectPortals();
     FUN_005e47c0();
     FUN_005e5de0();
     FUN_005e74f0();
@@ -24969,15 +25016,15 @@ void RefState::FUN_005e91d0()
     {
         void* a;
         void* b;
-        for (a = FUN_005e3120(), b = FUN_005e3160(); a != b; a = FUN_005e3120(), b = FUN_005e3160())
+        for (a = NavMeshObstacleManager_GetProcessedTaskCount(), b = NavMeshObstacleManager_GetBackgroundTaskCount(); a != b; a = NavMeshObstacleManager_GetProcessedTaskCount(), b = NavMeshObstacleManager_GetBackgroundTaskCount())
             Sleep(0);
     }
 
-    FUN_005e5610();
+    NavMeshObstacleManager_ReconnectPortals();
     FUN_005e47c0();
     FUN_005e5de0();
-    FUN_005e6a60();
-    FUN_005e8a10();
+    NavMeshObstacleManager_ProcessRemovedReferences();
+    NavMeshObstacleManager_ProcessNewReferences();
     FUN_005e80b0();
     FUN_005e81f0();
     FUN_005e5e60();
@@ -24987,18 +25034,18 @@ void RefState::FUN_005e91d0()
     {
         void* a;
         void* b;
-        for (a = FUN_005e3120(), b = FUN_005e3160(); a != b; a = FUN_005e3120(), b = FUN_005e3160())
+        for (a = NavMeshObstacleManager_GetProcessedTaskCount(), b = NavMeshObstacleManager_GetBackgroundTaskCount(); a != b; a = NavMeshObstacleManager_GetProcessedTaskCount(), b = NavMeshObstacleManager_GetBackgroundTaskCount())
             Sleep(0);
     }
 
-    FUN_005e5610();
+    NavMeshObstacleManager_ReconnectPortals();
     FUN_005e47c0();
     FUN_005e5de0();
 
     time = flt_00dbe1e0;
     state = 0;
-    if (DAT_01074570->ready) DAT_01074570->FUN_005cbe40();
-    FUN_0044f4b0()->FUN_00607520();
+    if (DAT_01074570->ready) DAT_01074570->NavMeshRender_UpdateRenderOnlyNavMeshes();
+    PathManager_QInstance()->FUN_00607520();
 
     LeaveCriticalSection(&cs);
 }
@@ -25089,10 +25136,10 @@ struct NavMesh {
             return 0;
     }
     // exit edge of the 2D segment start-end from the triangle (-1: none), reached = the crossing point
-    int FUN_005bde60(unsigned short triangle, int edge, const Vec2& start, const Vec2& end, Vec2& reached);
+    int NavMesh_FindInterectingEdge(unsigned short triangle, int edge, const Vec2& start, const Vec2& end, Vec2& reached);
     // neighbour across an edge: its mesh, triangle and entry edge
     bool NavMesh_GetMatchingEdge(unsigned short triangle, int edge, NavMesh*& adjMesh, unsigned short& adjTriangle, int& adjEdge);
-    VertexPair FUN_005b8900(unsigned short triangle, int edge);  // the two vertices of an edge
+    VertexPair NavMesh_GetEdgeVertices(unsigned short triangle, int edge);  // the two vertices of an edge
 };
 // FUN_004d45e0 and FUN_005f1460 are leaf functions whose bodies the original compiler saw (header inlines left as
 // calls in this large function): with them visible the score base stays in esi across both calls, as in the target.
@@ -25113,12 +25160,12 @@ unsigned char NavMesh::FUN_005f1460(unsigned short triangle) const {
             ++count;
     return count;
 }
-Vec2 __cdecl FUN_005dd850(const Vec2& a, const Vec2& b, const Vec2& c, const Vec2& d);  // 2D segment intersection
+Vec2 __cdecl NavMeshMath_ClosestPointOnSegmentToLine(const Vec2& a, const Vec2& b, const Vec2& c, const Vec2& d);  // 2D segment intersection
 struct PathingLocation {
     void* vtable;
     Vec3 location;
-    bool FUN_005fda30(int mode);
-    bool FUN_005fc8f0(NiPointer<NavMesh>& mesh, unsigned short& triangle);  // navmesh and triangle of the location
+    bool PathingLocation_ResolveNavMeshInfo(int mode);
+    bool PathingLocation_GetNavMeshAndTriangle(NiPointer<NavMesh>& mesh, unsigned short& triangle);  // navmesh and triangle of the location
     Vec3 GetLocation() const { return location; }
 };
 // Line-of-sight scores per navmesh triangle: 127 unknown, > 0 visible, < 0 hidden.
@@ -25151,7 +25198,7 @@ struct LOSMap {
     void SetWorst(char value) { worst = value; }
 };
 struct MemMgr5 {
-    void* FUN_0086bcb0();
+    void* MemoryManager_GetThreadScrapHeap();
 };
 extern MemMgr5 DAT_01090a78;
 struct PathEntry {
@@ -25182,7 +25229,7 @@ struct PathArrayBase {
 struct PathArray : PathArrayBase {
     void* heap;
     __forceinline PathArray(unsigned int n, unsigned int, unsigned int) {
-        heap = DAT_01090a78.FUN_0086bcb0();
+        heap = DAT_01090a78.MemoryManager_GetThreadScrapHeap();
         buffer = 0;
         count = 0;
         capacity = 0;
@@ -25190,7 +25237,7 @@ struct PathArray : PathArrayBase {
             SetCapacity(n);
     }
     ~PathArray();
-    unsigned int FUN_006cb090();  // append a slot, return its index
+    unsigned int BSSimpleArray_AddUninitialized();  // append a slot, return its index
     void FUN_005bb6f0(unsigned int newCapacity, unsigned int keep);
     unsigned int AppendSlotInline() {
         if (count == capacity) {
@@ -25207,7 +25254,7 @@ struct PathArray : PathArrayBase {
         return count - 1;
     }
     void Add(const PathEntry& e) {
-        unsigned int i = FUN_006cb090();
+        unsigned int i = BSSimpleArray_AddUninitialized();
         buffer[i] = e;
     }
     void AddInline(const PathEntry& e) {
@@ -25226,7 +25273,7 @@ struct PathArray : PathArrayBase {
 // whose number decides the base/index order of the lea at +0x4c6 (a guess at the source).
 // pdb: Pathing::ComputeLineOfSightMapForLocation | Pathfind.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aLocation, aspRetMap, abClearUnseen, afSightRadius, afHeading
-bool __cdecl FUN_005f5590(PathingLocation* location, NiPointer<LOSMap>& data, bool reset, float maxDistance,
+bool __cdecl Pathing_ComputeLineOfSightMapForLocation(PathingLocation* location, NiPointer<LOSMap>& data, bool reset, float maxDistance,
                           float angle)
 {
     const char kUnknown = 127;
@@ -25235,12 +25282,12 @@ bool __cdecl FUN_005f5590(PathingLocation* location, NiPointer<LOSMap>& data, bo
     if (!data->GetMeshCount())
         return false;
     float radiusSqr;
-    bool valid = location->FUN_005fda30(0);
+    bool valid = location->PathingLocation_ResolveNavMeshInfo(0);
     if (!valid)
         return false;
     NiPointer<NavMesh> startMesh;
     unsigned short startTriangle = 0xffff;
-    bool located = location->FUN_005fc8f0(startMesh, startTriangle);
+    bool located = location->PathingLocation_GetNavMeshAndTriangle(startMesh, startTriangle);
     if (!located)
         return false;
     if (reset)
@@ -25314,7 +25361,7 @@ bool __cdecl FUN_005f5590(PathingLocation* location, NiPointer<LOSMap>& data, bo
             if (walkTriangle == startTriangle && walkMesh == (NavMesh*)startMesh)
                 visible = true;
             else {
-                exitEdge = walkMesh->FUN_005bde60(walkTriangle, -1, start, end, reached);
+                exitEdge = walkMesh->NavMesh_FindInterectingEdge(walkTriangle, -1, start, end, reached);
                 while (exitEdge != -1) {
                     NavMesh* adjMesh;
                     unsigned short adjTriangle;
@@ -25326,15 +25373,15 @@ bool __cdecl FUN_005f5590(PathingLocation* location, NiPointer<LOSMap>& data, bo
                         if (adjMesh != walkMesh) {
                             if (!data->FUN_005ffe40(adjMesh->GetFormID(), walkScoreBase))
                                 break;
-                            VertexPair ends = adjMesh->FUN_005b8900(adjTriangle, adjEdge);
+                            VertexPair ends = adjMesh->NavMesh_GetEdgeVertices(adjTriangle, adjEdge);
                             Vec2 p0(ends.first->x, ends.first->y);
                             Vec2 p1(ends.second->x, ends.second->y);
-                            reached = FUN_005dd850(p0, p1, reached, end);
+                            reached = NavMeshMath_ClosestPointOnSegmentToLine(p0, p1, reached, end);
                         }
                         walkMesh = adjMesh;
                         walkTriangle = adjTriangle;
                         path.AddInline(PathEntry(walkTriangle + walkScoreBase, walkMesh->CountEdges(walkTriangle)));
-                        exitEdge = adjMesh->FUN_005bde60(adjTriangle, adjEdge, reached, end, nextPoint);
+                        exitEdge = adjMesh->NavMesh_FindInterectingEdge(adjTriangle, adjEdge, reached, end, nextPoint);
                         reached = nextPoint;
                         if (walkTriangle == startTriangle && walkMesh == (NavMesh*)startMesh) {
                             visible = true;
@@ -25372,6 +25419,7 @@ bool __cdecl FUN_005f5590(PathingLocation* location, NiPointer<LOSMap>& data, bo
 }
 
 // @f3 0x005e5610
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005e5610 {
 namespace PortalMatch5610 {
 struct NavMesh;
@@ -25478,7 +25526,7 @@ struct NavMesh : public FormPrefix,public ChildCell,public RefObject {
  Array<Point3> vertices;
  Array<Triangle> triangles;
  Array<LinkRecord> links;
- EdgePair FUN_005b8900(unsigned short triangle,int edge);
+ EdgePair NavMesh_GetEdgeVertices(unsigned short triangle,int edge);
  bool FUN_005b9140(const PortalInfo& source,PortalInfo& result);
  unsigned int FUN_005ba390(const LinkRecord& record);
  unsigned int GetTriangleCount() const { return triangles.count; }
@@ -25520,7 +25568,7 @@ public:
  T& operator*() const { return *value; }
 };
 typedef NiPointer<NavMesh> MeshPtr;
-void __cdecl FUN_005b87d0(MeshPtr& result,NavMesh* mesh);
+void __cdecl NavMeshPtr_MakeNavMeshPtr(MeshPtr& result,NavMesh* mesh);
 
 struct Info {
  unsigned int unk00,unk04,flags;
@@ -25529,7 +25577,7 @@ struct Info {
  bool IsDisabled() const { return (flags>>4)&1; }
  bool Resolve(MeshPtr& result) {
   if(IsDisabled()) return false;
-  FUN_005b87d0(result,mesh);
+  NavMeshPtr_MakeNavMeshPtr(result,mesh);
   return static_cast<NavMesh*>(result)!=0;
  }
 };
@@ -25603,15 +25651,15 @@ struct Manager {
  unsigned int unke4;
  Array<Obstacle*> obstacles;
  bool FUN_005e4710(MeshPtr& first,const PortalInfo& firstPortal,MeshPtr& second,const PortalInfo& secondPortal);
- bool FUN_005e5610();
+ bool NavMeshObstacleManager_ReconnectPortals();
 };
 }
 namespace PortalMatch5610 {
-// FUN_005b87d0 is a small callee the target calls out of line. Its real body is given here (read from the
+// NavMeshPtr_MakeNavMeshPtr is a small callee the target calls out of line. Its real body is given here (read from the
 // game: wrap the raw pointer, assign) because the compiler uses what a visible callee does: with it visible
 // `target` stays in esi across the later calls, as in the original. It emits its own code and is not part of
 // the compared function. FUN_005e4710 below is the same case and was already in the stored draft.
-void __cdecl FUN_005b87d0(MeshPtr& result,NavMesh* mesh)
+void __cdecl NavMeshPtr_MakeNavMeshPtr(MeshPtr& result,NavMesh* mesh)
 {
     MeshPtr temp(mesh);
     result=temp;
@@ -25644,7 +25692,7 @@ bool Manager::FUN_005e4710(MeshPtr& first,const PortalInfo& firstPortal,
 }
 }
 // pdb: NavMeshObstacleManager::ReconnectPortals | NavMeshObstacleManager.obj | fnv360_0822_retail, call_dedup, low
-bool PortalMatch5610::Manager::FUN_005e5610()
+bool PortalMatch5610::Manager::NavMeshObstacleManager_ReconnectPortals()
 {
     const unsigned int obstacleCount=obstacles.GetSize();
     for(unsigned int i=0;i<obstacleCount;++i) {
@@ -25654,8 +25702,8 @@ bool PortalMatch5610::Manager::FUN_005e5610()
         for(unsigned int j=0;j<portals->portals.GetSize();++j) {
             PortalInfo first(portals->portals.GetRecord(j));
             if(first.edge.triangle>=owner->mesh->GetTriangleCount()) continue;
-            Point3 a=*owner->mesh->FUN_005b8900(first.edge.triangle,first.edge.edge).p1;
-            Point3 b=*owner->mesh->FUN_005b8900(first.edge.triangle,first.edge.edge).p2;
+            Point3 a=*owner->mesh->NavMesh_GetEdgeVertices(first.edge.triangle,first.edge.edge).p1;
+            Point3 b=*owner->mesh->NavMesh_GetEdgeVertices(first.edge.triangle,first.edge.edge).p2;
             bool matched=false;
             for(unsigned int k=0;k<obstacleCount;++k) {
                 if(k==i) continue;
@@ -25665,8 +25713,8 @@ bool PortalMatch5610::Manager::FUN_005e5610()
                 for(unsigned int l=0;l<otherPortals->portals.GetSize();++l) {
                     PortalInfo second(otherPortals->portals.GetRecord(l));
                     if(second.edge.triangle>=other->mesh->GetTriangleCount()) continue;
-                    Point3 qa=*other->mesh->FUN_005b8900(second.edge.triangle,second.edge.edge).p1;
-                    Point3 qb=*other->mesh->FUN_005b8900(second.edge.triangle,second.edge.edge).p2;
+                    Point3 qa=*other->mesh->NavMesh_GetEdgeVertices(second.edge.triangle,second.edge.edge).p1;
+                    Point3 qb=*other->mesh->NavMesh_GetEdgeVertices(second.edge.triangle,second.edge.edge).p2;
                     if(SquaredDistanceXY(b,qa)<2500.0f && SquaredDistanceXY(a,qb)<2500.0f) {
                         FUN_005e4710(owner->mesh,first,other->mesh,second);
                         owner->dirty=true;
@@ -25715,8 +25763,8 @@ bool PortalMatch5610::Manager::FUN_005e5610()
                         } else {
                             if(linked.edge.triangle>=target->GetTriangleCount()) continue;
                             if(target->GetTriangle(linked.edge.triangle)->hkClassMember_isNotOwner(0x20)) continue;
-                            Point3 qa=*target->FUN_005b8900(linked.edge.triangle,linked.edge.edge).p1;
-                            Point3 qb=*target->FUN_005b8900(linked.edge.triangle,linked.edge.edge).p2;
+                            Point3 qa=*target->NavMesh_GetEdgeVertices(linked.edge.triangle,linked.edge.edge).p1;
+                            Point3 qb=*target->NavMesh_GetEdgeVertices(linked.edge.triangle,linked.edge.edge).p2;
                             if(SquaredDistanceXY(b,qa)<2500.0f && SquaredDistanceXY(a,qb)<2500.0f) {
                                 FUN_005e4710(owner->mesh,first,target,linked);
                                 owner->dirty=true;
@@ -25738,6 +25786,7 @@ bool PortalMatch5610::Manager::FUN_005e5610()
 }   // namespace f3m_005e5610
 
 // @f3 0x005f9e70
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace N5f9e70 {
 
@@ -25929,14 +25978,14 @@ struct S5f9_NavMesh
     void IncRefCount() { ref1C.IncRefCount(); }
     void DecRefCount() { ref1C.DecRefCount(); }
     S5f9_Pt3 FUN_004d45e0(unsigned short triangle) const;
-    S5f9_Pt3 FUN_005bd630(unsigned short triangle) const;
-    S5f9_VertexPair FUN_005b8900(unsigned short triangle, int edge);
-    void* FUN_005b84c0();
+    S5f9_Pt3 NavMesh_GetNormal(unsigned short triangle) const;
+    S5f9_VertexPair NavMesh_GetEdgeVertices(unsigned short triangle, int edge);
+    void* NavMesh_GetNavMeshInfo();
 };
 
 struct MemMgr5
 {
-    S5f9_MemCtx* FUN_0086bcb0();
+    S5f9_MemCtx* MemoryManager_GetThreadScrapHeap();
 };
 extern MemMgr5 DAT_01090a78;
 struct S5f9_ArrBase
@@ -25959,7 +26008,7 @@ struct S5f9_FloatArr : S5f9_ArrBase
     __forceinline S5f9_FloatArr(unsigned int cap, unsigned int initial, S5f9_MemCtx* allocator) : S5f9_ArrBase()
     {
         if (!allocator)
-            allocator = DAT_01090a78.FUN_0086bcb0();
+            allocator = DAT_01090a78.MemoryManager_GetThreadScrapHeap();
         heap = allocator;
         Init(initial, cap);
     }
@@ -25979,7 +26028,7 @@ struct S5f9_FloatArr : S5f9_ArrBase
             count = initial;
     }
     ~S5f9_FloatArr();
-    void FUN_005f4460(unsigned int index, const float& value);
+    void BSSimpleArray_Insert_2(unsigned int index, const float& value);
     float& GetAt(unsigned int i) { return ((float*)buffer)[i]; }
 };
 
@@ -25989,7 +26038,7 @@ struct S5f9_PtrArr : S5f9_ArrBase
     __forceinline S5f9_PtrArr(unsigned int cap, unsigned int initial, S5f9_MemCtx* allocator) : S5f9_ArrBase()
     {
         if (!allocator)
-            allocator = DAT_01090a78.FUN_0086bcb0();
+            allocator = DAT_01090a78.MemoryManager_GetThreadScrapHeap();
         heap = allocator;
         Init(initial, cap);
     }
@@ -26049,21 +26098,21 @@ struct S5f9_Portal : S5f9_PathLoc
 
 struct S5f9_Out
 {
-    void FUN_005f3610(unsigned int n);
-    void FUN_005f42a0(unsigned int index, const S5f9_PathLoc& portal);
+    void BSSimpleArray_SetReservedSize(unsigned int n);
+    void BSSimpleArray_Insert(unsigned int index, const S5f9_PathLoc& portal);
 };
 
-unsigned short FUN_005d1f20(float value, int a, int b);
-void FUN_005f5eb0(S5f9_Location* origin, float radius, S5f9_PtrArr* out, int flag);
+unsigned short NavMeshTriangle_GetCoverLevel(float value, int a, int b);
+void Pathing_FindNavmeshesForLocation(S5f9_Location* origin, float radius, S5f9_PtrArr* out, int flag);
 bool FUN_005dd4c0(const S5f9_Pt2& p0, const S5f9_Pt2& p1, const S5f9_Pt2& q0, const S5f9_Pt2& q1);
 
 // pdb: Pathing::GetCoverPoints | Pathfind.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apRequest, apReturnArray
-unsigned int FUN_005f9e70(S5f9_Params* p, S5f9_Out* q)
+unsigned int Pathing_GetCoverPoints(S5f9_Params* p, S5f9_Out* q)
 {
     unsigned int result = 0;
     // maxCount is read through the inline accessor (a direct read rotates the scratch registers once more).
-    q->FUN_005f3610(p->GetMaxCount());
+    q->BSSimpleArray_SetReservedSize(p->GetMaxCount());
     S5f9_FloatArr dists(0x20, 0, 0);
     S5f9_Pt3 dir = p->dir;
     S5f9_Pt3 pos = p->start.location;
@@ -26076,12 +26125,12 @@ unsigned int FUN_005f9e70(S5f9_Params* p, S5f9_Out* q)
     S5f9_Pt3 v = p->v;
     S5f9_Pt2 v2(v.x, v.y);
     S5f9_Pt2 delta2(dir.x - v.x, dir.y - v.y);
-    unsigned short r1 = FUN_005d1f20(p->GetC0(), 0, 1);
-    unsigned short r2 = FUN_005d1f20(p->Get6C(), 0, 1);
+    unsigned short r1 = NavMeshTriangle_GetCoverLevel(p->GetC0(), 0, 1);
+    unsigned short r2 = NavMeshTriangle_GetCoverLevel(p->Get6C(), 0, 1);
     float radius = p->radius;
     float radiusSq = p->GetRadius() * radius;
     S5f9_PtrArr cands(8, 0, 0);
-    FUN_005f5eb0(&p->start, p->GetRadius(), &cands, 1);
+    Pathing_FindNavmeshesForLocation(&p->start, p->GetRadius(), &cands, 1);
     NiPointer<S5f9_NavMesh> mesh;
     bool bcc = p->bcc;
     bool bd1 = p->bd1;
@@ -26135,7 +26184,7 @@ unsigned int FUN_005f9e70(S5f9_Params* p, S5f9_Out* q)
             if (!p->bcd && !(side > 0))
                 continue;
             S5f9_Pt3 nrm;
-            nrm = mesh->FUN_005bd630(idx);
+            nrm = mesh->NavMesh_GetNormal(idx);
             for (unsigned short k = 0; k < 2; k++)
             {
                 unsigned char bits = (unsigned char)(tri->flags >> (k * 6 + 0x10));
@@ -26161,7 +26210,7 @@ unsigned int FUN_005f9e70(S5f9_Params* p, S5f9_Out* q)
                     continue;
                 if (!b1 && !b2 && type > r1 && !bd1)
                     continue;
-                S5f9_VertexPair edge = mesh->FUN_005b8900(idx, k);
+                S5f9_VertexPair edge = mesh->NavMesh_GetEdgeVertices(idx, k);
                 S5f9_Pt3 edgeDir = *edge.second - *edge.first;
                 S5f9_Pt3 half(edgeDir.x * 0.5, edgeDir.y * 0.5, edgeDir.z * 0.5);
                 S5f9_Pt3 mid = *edge.first + half;
@@ -26180,7 +26229,7 @@ unsigned int FUN_005f9e70(S5f9_Params* p, S5f9_Out* q)
                 b2v.y = edge.second->y;
                 if (!FUN_005dd4c0(mid2, v2, a2, b2v))
                     continue;
-                S5f9_Portal portal(mid3, mesh->FUN_005b84c0(), idx);
+                S5f9_Portal portal(mid3, mesh->NavMesh_GetNavMeshInfo(), idx);
                 portal.Set(edge, perp);
                 portal.FUN_00602020(type, r2, r1, b1, b2, k);
                 unsigned int at = 0;
@@ -26197,8 +26246,8 @@ unsigned int FUN_005f9e70(S5f9_Params* p, S5f9_Out* q)
                             break;
                     } while (++at < result);
                 }
-                dists.FUN_005f4460(at, lenSq);
-                q->FUN_005f42a0(at, portal);
+                dists.BSSimpleArray_Insert_2(at, lenSq);
+                q->BSSimpleArray_Insert(at, portal);
                 if (++result >= p->maxCount)
                     return result;
             }
@@ -26221,16 +26270,16 @@ extern const double DAT_00db7de8;
 struct Vec {float x,y,z; Vec(){} Vec(float a,float b,float c):x(a),y(b),z(c){} float NiPoint3_UnitizeGetLength(); Vec operator*(float f) const {return Vec(x*f,y*f,z*f);} Vec operator-(const Vec& b) const {return Vec(x-b.x,y-b.y,z-b.z);} void Set(const Vec& o){x=o.x;y=o.y;z=o.z;} float LengthSquared() const {return x*x+y*y+z*z;} };
 struct ContextScope {int previous; ContextScope(int v):previous(::DAT_0117c298){::DAT_0117c298=v;} ~ContextScope(){::DAT_0117c298=previous;} };
 struct RefPart {virtual void v000(); virtual void Destroy(); long references; void Release(){if(!InterlockedDecrement(&references))Destroy();}};
-struct Resource {int unk00,unk04,unk08,unk0C,unk10,unk14,unk18; RefPart ref; void IncRefCount(){InterlockedIncrement(&ref.references);} void DecRefCount(){ref.Release();} void* FUN_005b84c0(); void FUN_004d45e0(Vec&, unsigned short); Vec GetPoint(unsigned short i){Vec r;FUN_004d45e0(r,i);return r;}};
+struct Resource {int unk00,unk04,unk08,unk0C,unk10,unk14,unk18; RefPart ref; void IncRefCount(){InterlockedIncrement(&ref.references);} void DecRefCount(){ref.Release();} void* NavMesh_GetNavMeshInfo(); void FUN_004d45e0(Vec&, unsigned short); Vec GetPoint(unsigned short i){Vec r;FUN_004d45e0(r,i);return r;}};
 typedef NiPointer<Resource> ResourcePtr;
-struct Reader {int unk00; Vec start; int unk10,unk14,unk18,unk1C,unk20,unk24,unk28;Vec end; bool FUN_005fcc10(); bool FUN_005fc8f0(ResourcePtr&,unsigned short&); void* PathingLocation_GetCell(); void* FUN_004c0120();};
+struct Reader {int unk00; Vec start; int unk10,unk14,unk18,unk1C,unk20,unk24,unk28;Vec end; bool PathingLocation_ResolveToClosestNavmeshAndTriangle(); bool PathingLocation_GetNavMeshAndTriangle(ResourcePtr&,unsigned short&); void* PathingLocation_GetCell(); void* PathingLocation_GetWorldspace();};
 struct Request {int unk00,unk04,unk08; Reader reader;};
 struct Output {int unk00,unk04,unk08,unk0C,unk10,unk14; int unk18,unk1C; void FUN_005ec000(const Vec&,void*);};
 struct Record {Resource* resource;unsigned short flags;unsigned short unk06;Vec position; void SetPosition(const Vec& c){position.x=c.x;position.y=c.y;position.z=c.z;} Vec GetPosition() const {Vec r;r.x=position.x;r.y=position.y;r.z=position.z;return r;}};
 struct RecordArray {void* vtable; Record* data;unsigned size,capacity;void* allocator; RecordArray(int a,int b,int c){FUN_005d1bd0(a,b,c);} ~RecordArray(){FUN_005d0260();} void FUN_005d1bd0(int,int,int); void FUN_005d0260();};
-struct ResultArray {void* vtable;void* data;unsigned size,capacity;void* allocator; ResultArray(int a,int b,int c){FUN_005d1c70(a,b,c);} ~ResultArray(){FUN_005d0360();} void FUN_005d1c70(int,int,int); void FUN_005d0360(); };
+struct ResultArray {void* vtable;void* data;unsigned size,capacity;void* allocator; ResultArray(int a,int b,int c){BSScrapArray_Constructor(a,b,c);} ~ResultArray(){BSScrapArray_Destructor_3();} void BSScrapArray_Constructor(int,int,int); void BSScrapArray_Destructor_3(); };
 struct FinalArray {void* vtable;void* data;unsigned size,capacity;void* allocator;FinalArray(int a,int b,int c){FUN_005f43c0(a,b,c);} ~FinalArray(){FUN_005f3690();} void FUN_005f43c0(int,int,int);void FUN_005f3690();};
-struct SearchSource {const void* table; Vec position;Vec direction;Resource* resource;int unk20;unsigned short index;unsigned char flags;unsigned char unk27; SearchSource(const Vec& p,Reader* r){FUN_005fd570(p,r);} ~SearchSource(){table=&DAT_00dc4dc0;} void FUN_005fd570(const Vec&,Reader*);bool FUN_005fda30(int);};
+struct SearchSource {const void* table; Vec position;Vec direction;Resource* resource;int unk20;unsigned short index;unsigned char flags;unsigned char unk27; SearchSource(const Vec& p,Reader* r){FUN_005fd570(p,r);} ~SearchSource(){table=&DAT_00dc4dc0;} void FUN_005fd570(const Vec&,Reader*);bool PathingLocation_ResolveNavMeshInfo(int);};
 struct Filter {const void* table; void* data;int size,capacity; Filter():table(&DAT_00db5c04),data(0),size(0),capacity(0){} ~Filter(){FUN_0041ca00();} void FUN_0041ca00();};
 struct SearchA {
 void* vtable;
@@ -26283,8 +26332,8 @@ int unk209C;
 int unk20A0;
 int unk20A4;
 int unk20A8;
-SearchA(){FUN_005d0170();} ~SearchA(){FUN_005d01a0();} void FUN_005d0170();void FUN_005d01a0();
-bool FUN_005d0840(Request*,const Record&,SearchSource*,RecordArray*,ResultArray*); };
+SearchA(){NavMeshSearchMaxCost_Constructor();} ~SearchA(){NavMeshSearchMaxCost_Destructor();} void NavMeshSearchMaxCost_Constructor();void NavMeshSearchMaxCost_Destructor();
+bool NavMeshSearchMaxCost_BuildNodePath(Request*,const Record&,SearchSource*,RecordArray*,ResultArray*); };
 struct SearchB {
 void* vtable;
 int unk004,unk008,unk00C,unk010;
@@ -26361,21 +26410,21 @@ int unk2100;
 int unk2104;
 int unk2108;
 int unk210C;
-SearchB(){FUN_005d3f30();} ~SearchB(){FUN_005d4080();} void FUN_005d3f30();void FUN_005d4080();
-bool FUN_005d81b0(Request*,RecordArray*,ResultArray*,const Vec&,const Vec&,Output*,int,int); };
+SearchB(){FUN_005d3f30();} ~SearchB(){PathSmootherPOVSearch_Destructor();} void FUN_005d3f30();void PathSmootherPOVSearch_Destructor();
+bool PathSmootherPOVSearch_SmoothPath(Request*,RecordArray*,ResultArray*,const Vec&,const Vec&,Output*,int,int); };
 extern void __cdecl FUN_005f64f0(Filter*);
-extern bool __cdecl FUN_005f1540(void*,void*,const Vec&,Vec&);
-extern bool __cdecl FUN_005f8210(Request*,Output*);
+extern bool __cdecl Pathing_FindClosestPointOnNavmesh(void*,void*,const Vec&,Vec&);
+extern bool __cdecl Pathing_Pathfind(Request*,Output*);
 struct Geometry {int flags; Vec start; int unk10,unk14,unk18,unk1C,unk20,unk24,unk28; Vec end;};
 struct FullRequest {int unk000,unk004,unk008;Reader reader;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;int unk0A8;int unk0AC;float radiusA,radiusB,minDistance,maxDistance; float GetRadiusA() const {return radiusA;} float GetRadiusB() const {return radiusB;} float GetMinDistance() const {return minDistance;} float GetMaxDistance() const {return maxDistance;}
 };
 bool FUN_005f8280(FullRequest* request,Output* output) {
  ContextScope context(45);
  Reader* reader=&request->reader;
- if(!reader->FUN_005fcc10())return false;
+ if(!reader->PathingLocation_ResolveToClosestNavmeshAndTriangle())return false;
  ResourcePtr resource;
  unsigned short marker=0xffff;
- if(!reader->FUN_005fc8f0(resource,marker))return false;
+ if(!reader->PathingLocation_GetNavMeshAndTriangle(resource,marker))return false;
  Vec start=request->reader.start;
  Vec destination=request->reader.end;
  float middle=(float)((request->GetRadiusA()+request->GetRadiusB())*DAT_00db7de8);
@@ -26391,7 +26440,7 @@ bool FUN_005f8280(FullRequest* request,Output* output) {
   adjusted.Set(destination-direction*middle);
   width=(float)fabs(middle-distance);
  }
- if(!FUN_005f1540(reader->FUN_004c0120(),reader->PathingLocation_GetCell(),adjusted,projected))return false;
+ if(!Pathing_FindClosestPointOnNavmesh(reader->PathingLocation_GetWorldspace(),reader->PathingLocation_GetCell(),adjusted,projected))return false;
  Vec delta=projected-adjusted;
  if(delta.LengthSquared()>width*width)return false;
  SearchSource source(projected,reader);
@@ -26401,7 +26450,7 @@ bool FUN_005f8280(FullRequest* request,Output* output) {
  originRecord.flags=marker;
  originRecord.SetPosition(resource->GetPoint(marker));
  Vec origin=request->reader.start;
- if(!source.FUN_005fda30(0))source.flags|=2;
+ if(!source.PathingLocation_ResolveNavMeshInfo(0))source.flags|=2;
  SearchA search;
  RecordArray records(32,0,0);
  ResultArray results(32,0,0);
@@ -26409,7 +26458,7 @@ bool FUN_005f8280(FullRequest* request,Output* output) {
  Filter filter;
  FUN_005f64f0(&filter);
  Vec resultPosition;
- if(search.FUN_005d0840((Request*)request,originRecord,&source,&records,&results)) {
+ if(search.NavMeshSearchMaxCost_BuildNodePath((Request*)request,originRecord,&source,&records,&results)) {
   selected=records.data[records.size-1];
   if(!((source.flags&2u)>0))resultPosition=projected;
   else resultPosition=selected.GetPosition();
@@ -26417,7 +26466,7 @@ bool FUN_005f8280(FullRequest* request,Output* output) {
   selected=*(Record*)((char*)(void*)search.unk2048+8);
   resultPosition=selected.GetPosition();
  } else {
-  if(request->GetMaxDistance()<distance)return FUN_005f8210((Request*)request,output);
+  if(request->GetMaxDistance()<distance)return Pathing_Pathfind((Request*)request,output);
   return false;
  }
  float maxDistance=request->maxDistance;
@@ -26425,17 +26474,17 @@ bool FUN_005f8280(FullRequest* request,Output* output) {
  Vec deviation=resultPosition-destination;
  float squared=deviation.LengthSquared();
  if(squared<minDistance*minDistance || squared>maxDistance*maxDistance)return false;
- output->FUN_005ec000(origin,originRecord.resource->FUN_005b84c0());
- output->FUN_005ec000(resultPosition,selected.resource->FUN_005b84c0());
+ output->FUN_005ec000(origin,originRecord.resource->NavMesh_GetNavMeshInfo());
+ output->FUN_005ec000(resultPosition,selected.resource->NavMesh_GetNavMeshInfo());
  output->unk18=0;output->unk1C=1;
  SearchB second;
  FinalArray finalRecords(32,0,0);
- return second.FUN_005d81b0((Request*)request,&records,&results,origin,resultPosition,output,0,0);
+ return second.PathSmootherPOVSearch_SmoothPath((Request*)request,&records,&results,origin,resultPosition,output,0,0);
 }
 }
 
 // @f3 0x005eee90
-// Proposed name (inferred, medium confidence): PathBuilder::BuildPathBetweenNodes
+// name: inferred, medium confidence: PathBuilder::BuildPathBetweenNodes
 namespace f3m_005eee90 {
 
 extern bool DAT_01074858;
@@ -26467,7 +26516,7 @@ struct NavMesh {
     NiRefObject kRef;
     void IncRefCount() { kRef.IncRefCount(); }
     void DecRefCount() { kRef.DecRefCount(); }
-    NavMeshInfo* FUN_005b84c0();
+    NavMeshInfo* NavMesh_GetNavMeshInfo();
 };
 
 struct PathingLocation {
@@ -26485,7 +26534,7 @@ struct PathingLocation {
     PathingLocation(const NiPoint3& ar_Location, NavMeshInfo* ap_NavMeshInfo);
     ~PathingLocation() { m_vtable = &DAT_00dc4dc0; }
     PathingLocation& FUN_005fc480(const PathingLocation& ar_Other);
-    bool FUN_005fc8b0(NiPointer<NavMesh>& ar_spNavMesh) const;
+    bool PathingLocation_GetNavMesh(NiPointer<NavMesh>& ar_spNavMesh) const;
     NiPoint3 GetLocation() const { return Location; }
 };
 
@@ -26559,7 +26608,7 @@ struct NavMeshArray : SimpleArray<NiPointer<NavMesh> > {
             ap_Data[i].~NiPointer<NavMesh>();
     }
     void FUN_00415f50(NiPointer<NavMesh>* ap_Data, unsigned int a_uiCount);
-    void FUN_0041a4b0(const NiPointer<NavMesh>& ar_spNavMesh);
+    void BSSimpleArray_Add(const NiPointer<NavMesh>& ar_spNavMesh);
     void RemoveAll() {
         if (pBuffer) {
             FUN_00415f50(pBuffer, uiSize);
@@ -26622,7 +26671,7 @@ struct RecordArray : SimpleArray<PathRecord> {
 
 struct PathPointArray : SimpleArray<PathPoint> {
     void FUN_005c4fa0(unsigned int a_uiNewSize, unsigned int a_uiCount);
-    void FUN_005eb2f0(unsigned int a_uiIndex, bool a_bShrink);
+    void BSSimpleArray_Remove_2(unsigned int a_uiIndex, bool a_bShrink);
     PathPoint* GetLast() { return &pBuffer[uiSize - 1]; }
     unsigned int GetNextIndex() {
         if (uiSize == uiAllocSize) {
@@ -26685,14 +26734,14 @@ struct PathBuilder {
     NavMeshArray kNavMeshes;
 
     bool FUN_005ec510(const PathingLocation& ar_Start, const PathingLocation& ar_Goal);
-    bool FUN_005eada0(const PathingLocation& ar_Start, const PathingLocation& ar_Goal, IndexArray* ap_Indices,
+    bool FindNavMeshRoute(const PathingLocation& ar_Start, const PathingLocation& ar_Goal, IndexArray* ap_Indices,
                       RecordArray* ap_Records, IndexArray* ap_Triangles, int a_iStartNode, int a_iGoalNode);
     bool FUN_005ed960(PathingLocation* ap_Start, PathingLocation* ap_Goal, IndexArray* ap_Indices,
                       RecordArray* ap_Records, IndexArray* ap_Triangles);
-    int FUN_005eee90(const PathingLocation& ar_Start, const PathingLocation& ar_Goal, int a_iStartNode, int a_iGoalNode);
+    int BuildPathBetweenNodes(const PathingLocation& ar_Start, const PathingLocation& ar_Goal, int a_iStartNode, int a_iGoalNode);
 };
 
-int PathBuilder::FUN_005eee90(const PathingLocation& ar_Start, const PathingLocation& ar_Goal, int a_iStartNode, int a_iGoalNode)
+int PathBuilder::BuildPathBetweenNodes(const PathingLocation& ar_Start, const PathingLocation& ar_Goal, int a_iStartNode, int a_iGoalNode)
 {
     if (DAT_01074858 && !pRequest->unk94 && !pRequest->unk99 && !pRequest->unkA2 && FUN_005ec510(ar_Start, ar_Goal))
         return 0;
@@ -26710,9 +26759,9 @@ int PathBuilder::FUN_005eee90(const PathingLocation& ar_Start, const PathingLoca
     for (unsigned int i = 0; i < pSolution->GetNodeCount(); ++i) {
         NiPointer<NavMesh> spNavMesh;
         PathNode& rNode = pSolution->pNodes[i];
-        if (rNode.kLocation.FUN_005fc8b0(spNavMesh)) {
-            kNavMeshes.FUN_0041a4b0(spNavMesh);
-            kNavMeshInfos.Add(spNavMesh->FUN_005b84c0());
+        if (rNode.kLocation.PathingLocation_GetNavMesh(spNavMesh)) {
+            kNavMeshes.BSSimpleArray_Add(spNavMesh);
+            kNavMeshInfos.Add(spNavMesh->NavMesh_GetNavMeshInfo());
         }
     }
 
@@ -26724,7 +26773,7 @@ int PathBuilder::FUN_005eee90(const PathingLocation& ar_Start, const PathingLoca
                 NiPointer<NavMesh>& rMesh = kExtra[k];
                 if (kNavMeshes.Find(rMesh) == -1) {
                     kNavMeshes.Add(rMesh);
-                    kNavMeshInfos.Add(kExtra[k]->FUN_005b84c0());
+                    kNavMeshInfos.Add(kExtra[k]->NavMesh_GetNavMeshInfo());
                 }
             }
         }
@@ -26733,14 +26782,14 @@ int PathBuilder::FUN_005eee90(const PathingLocation& ar_Start, const PathingLoca
         IndexArray kTriangles(0x20);
         PathingLocation kStart(ar_Start);
         PathingLocation kGoal(ar_Goal);
-        if (!FUN_005eada0(ar_Start, ar_Goal, &kIndices, &kRecords, &kTriangles, a_iStartNode, a_iGoalNode)) {
+        if (!FindNavMeshRoute(ar_Start, ar_Goal, &kIndices, &kRecords, &kTriangles, a_iStartNode, a_iGoalNode)) {
             if (!kRecords.GetSize()) {
                 if (iAttempt >= 1)
                     return 2;
                 continue;
             }
             PathRecord& rLast = kRecords[kRecords.GetSize() - 1];
-            PathingLocation kLast(NiPoint3(rLast.kPoint.x, rLast.kPoint.y, rLast.kPoint.z), rLast.pNavMesh->FUN_005b84c0(), rLast.usTriangle);
+            PathingLocation kLast(NiPoint3(rLast.kPoint.x, rLast.kPoint.y, rLast.kPoint.z), rLast.pNavMesh->NavMesh_GetNavMeshInfo(), rLast.usTriangle);
             if (pSolution->uiGoalNode == (unsigned int)a_iGoalNode) {
                 PathNode& rGoal = pSolution->pNodes[a_iGoalNode];
                 NiPoint3 kDelta = kLast.Location - rGoal.kLocation.GetLocation();
@@ -26775,7 +26824,7 @@ int PathBuilder::FUN_005eee90(const PathingLocation& ar_Start, const PathingLoca
                     pSolution->SetPartial();
                     bPartial = true;
                     for (unsigned int k = 0; k < kRecords.GetSize(); ++k) {
-                        PathingLocation kLocation(NiPoint3(kRecords.pBuffer[k].kPoint.x, kRecords.pBuffer[k].kPoint.y, kRecords.pBuffer[k].kPoint.z), kRecords.pBuffer[k].pNavMesh->FUN_005b84c0());
+                        PathingLocation kLocation(NiPoint3(kRecords.pBuffer[k].kPoint.x, kRecords.pBuffer[k].kPoint.y, kRecords.pBuffer[k].kPoint.z), kRecords.pBuffer[k].pNavMesh->NavMesh_GetNavMeshInfo());
                         pSolution->AddPoint(kLocation);
                     }
                 } else {
@@ -26795,7 +26844,7 @@ int PathBuilder::FUN_005eee90(const PathingLocation& ar_Start, const PathingLoca
                                 return 1;
                             while (pSolution->kPoints.GetSize() != uiSaved) {
                                 PathingSolution* pSol = pSolution;
-                                pSol->kPoints.FUN_005eb2f0(pSol->kPoints.GetSize() - 1, true);
+                                pSol->kPoints.BSSimpleArray_Remove_2(pSol->kPoints.GetSize() - 1, true);
                             }
                             return 2;
                         }
@@ -26804,7 +26853,7 @@ int PathBuilder::FUN_005eee90(const PathingLocation& ar_Start, const PathingLoca
                         if (iAttempt < iMaxAttempts - 1) {
                             while (pSolution->kPoints.GetSize() != uiSaved) {
                                 PathingSolution* pSol = pSolution;
-                                pSol->kPoints.FUN_005eb2f0(pSol->kPoints.GetSize() - 1, true);
+                                pSol->kPoints.BSSimpleArray_Remove_2(pSol->kPoints.GetSize() - 1, true);
                             }
                         }
                         continue;
@@ -26823,7 +26872,7 @@ int PathBuilder::FUN_005eee90(const PathingLocation& ar_Start, const PathingLoca
 }
 
 // @f3 0x005fb9e0
-// Proposed name (inferred, medium confidence): Pathing::PathfindLOS
+// name: inferred, medium confidence: Pathing::PathfindLOS
 namespace w5fb9e0 {
 extern __declspec(thread) int DAT_0117c298;
 struct AllocTagScope {
@@ -26862,7 +26911,7 @@ struct NavMesh {
     void IncRefCount() { ref1C.IncRefCount(); }
     void DecRefCount() { ref1C.DecRefCount(); }
     Vec3 FUN_004d45e0(unsigned short triangle) const;
-    NavMeshInfo* FUN_005b84c0();
+    NavMeshInfo* NavMesh_GetNavMeshInfo();
 };
 // NavMesh::FUN_004d45e0 (the centre of a triangle: the mean of its three vertices) is a small leaf function that
 // the target calls out of line. Its real body is given here, as in the matched sibling 0x005f5590 of this unit,
@@ -26891,8 +26940,8 @@ struct PathingLocation {
     PathingLocation(const Vec3& location, const NavMeshInfo* info, unsigned short triangle);
     ~PathingLocation() { vtable = &DAT_00dc4dc0; }
     PathingLocation& FUN_005fc480(const PathingLocation& other);
-    bool FUN_005fcc10();
-    bool FUN_005fc8f0(NiPointer<NavMesh>* mesh, int* triangle);
+    bool PathingLocation_ResolveToClosestNavmeshAndTriangle();
+    bool PathingLocation_GetNavMeshAndTriangle(NiPointer<NavMesh>* mesh, int* triangle);
     Vec3 GetLocation() const { return location; }
 };
 struct Request {
@@ -26925,7 +26974,7 @@ struct PathingSolution {
     int unk14;
     unsigned int beginIndex, endIndex;
     void FUN_005ec000(const Vec3& point, NavMeshInfo* info);
-    void FUN_00605ed0();
+    void PathingSolution_Clear();
 };
 struct MeshTriangle {
     NavMesh* mesh;
@@ -26961,14 +27010,14 @@ struct NavMeshSearchLOS {
 };
 bool __cdecl FUN_005fb8c0(RequestCopy* request, PathingSolution* solution);
 
-bool __cdecl FUN_005fb9e0(Request* request, PathingSolution* solution)
+bool __cdecl Pathing_PathfindLOS(Request* request, PathingSolution* solution)
 {
     AllocTagScope scope;
-    if (!request->GetStart()->FUN_005fcc10())
+    if (!request->GetStart()->PathingLocation_ResolveToClosestNavmeshAndTriangle())
         return false;
     NiPointer<NavMesh> startMesh;
     int startTriangle = 0xffff;
-    if (!request->GetStart()->FUN_005fc8f0(&startMesh, &startTriangle))
+    if (!request->GetStart()->PathingLocation_GetNavMeshAndTriangle(&startMesh, &startTriangle))
         return false;
     MeshTriangle s;
     s.mesh = startMesh;
@@ -26989,9 +27038,9 @@ bool __cdecl FUN_005fb9e0(Request* request, PathingSolution* solution)
         NavMeshSearchNode h = nodes.Last();
         NavMesh* m = (NavMesh*)h.geom;
         Vec3 e = m->FUN_004d45e0(h.tri);
-        solution->FUN_00605ed0();
+        solution->PathingSolution_Clear();
         RequestCopy copy(request);
-        PathingLocation goal(e, m->FUN_005b84c0(), h.tri);
+        PathingLocation goal(e, m->NavMesh_GetNavMeshInfo(), h.tri);
         copy.goal.FUN_005fc480(goal);
         result = FUN_005fb8c0(&copy, solution);
     }
@@ -27005,13 +27054,13 @@ bool __cdecl FUN_005fb9e0(Request* request, PathingSolution* solution)
         if (search.unk2070->FUN_005fff00(&mesh, &triangle)) {
             unsigned int index = solution->endIndex;
             if (index == 0xffffffff || !solution->count) {
-                solution->FUN_005ec000(p, s.mesh->FUN_005b84c0());
+                solution->FUN_005ec000(p, s.mesh->NavMesh_GetNavMeshInfo());
                 solution->endIndex = 0;
             }
             SolutionEntry* entry = &solution->data[index];
             if (entry) {
                 Vec3 q = mesh->FUN_004d45e0(triangle);
-                PathingLocation loc(q, mesh->FUN_005b84c0(), triangle);
+                PathingLocation loc(q, mesh->NavMesh_GetNavMeshInfo(), triangle);
                 entry->FUN_006102e0(loc);
             }
         }
@@ -27077,7 +27126,7 @@ struct ThreadCache {
     }
 };
 struct TargetMap { bool FUN_005c8b00(Item* item, NiPointer<Target>* out); };
-struct TargetList { void FUN_004c25a0(NiPointer<Target>* target); };
+struct TargetList { void BSSimpleList_Remove_2(NiPointer<Target>* target); };
 const double kScale = 6.999040126800537;
 const double kMinDistSq = 25.0;
 struct Owner {
@@ -27086,7 +27135,7 @@ struct Owner {
     Factory factory; unsigned int unk64; unsigned int unk68; unsigned int unk6C; unsigned int unk70;
     ThreadCache* cache; unsigned int unk78;
     TargetMap map;
-    void FUN_005e77d0(NiPointer<Target>* target);
+    void NavMeshObstacleManager_UpdateObstacle(NiPointer<Target>* target);
     void FUN_005e7ed0();
 };
 __declspec(noinline) void Worker::FUN_005e6cd0(Item** out) { *out = (Item*)this; }
@@ -27112,8 +27161,8 @@ __declspec(noinline) void Owner::FUN_005e7ed0()
             center.z=(float)(bound.z*kScale);
             Vec3 diff = center - target->position;
             if (diff.SquaredLength() > kMinDistSq)
-                FUN_005e77d0(&target);
-            targets.FUN_004c25a0(&target);
+                NavMeshObstacleManager_UpdateObstacle(&target);
+            targets.BSSimpleList_Remove_2(&target);
         }
     }
 }
@@ -27162,14 +27211,14 @@ public:
     TESForm* pParentSpace;
 
     TESForm* GetParentSpace() const { return pParentSpace ? pParentSpace : TESForm_GetFormByNumericID(ParentSpaceID); }
-    TESWorldSpace* FUN_005b8450() const;   // GetParentWorldSpace
-    TESObjectCELL* FUN_005d96e0() const;   // GetInteriorCell
+    TESWorldSpace* NavMeshInfo_GetWorldSpace() const;   // GetParentWorldSpace
+    TESObjectCELL* NavMeshInfo_GetInteriorCell() const;   // GetInteriorCell
 };
-TESWorldSpace* NavMeshInfo::FUN_005b8450() const
+TESWorldSpace* NavMeshInfo::NavMeshInfo_GetWorldSpace() const
 {
     return dynamic_cast<TESWorldSpace*>(GetParentSpace());
 }
-TESObjectCELL* NavMeshInfo::FUN_005d96e0() const
+TESObjectCELL* NavMeshInfo::NavMeshInfo_GetInteriorCell() const
 {
     return dynamic_cast<TESObjectCELL*>(GetParentSpace());
 }
@@ -27315,7 +27364,7 @@ public:
 
     NiPoint3 GetLocation() const { return Location; }
     const NavMeshInfo* GetNavMeshInfo() const { return pNavMesh; }
-    bool FUN_005fda30(FindTriangleForLocationFilter* apFilter);   // FindContainingTriangle
+    bool PathingLocation_ResolveNavMeshInfo(FindTriangleForLocationFilter* apFilter);   // FindContainingTriangle
 };
 
 // AStarSearch<NodeData, LinkData> storage (twin astarsearch_decls.h / include\AStarSearch.h), 0x2058 bytes.
@@ -27372,7 +27421,7 @@ class TeleportDoorSearch : public AStarSearch
 public:
     TeleportDoorSearch();    // 0x0060f170
     ~TeleportDoorSearch();   // 0x0060f1f0
-    bool FUN_0060fa90(PathingLocation* aStartLocation, PathingLocation* aGoalLocation, PathingPath* apRetPath,
+    bool TeleportDoorSearch_BuildNodePath(PathingLocation* aStartLocation, PathingLocation* aGoalLocation, PathingPath* apRetPath,
                       int aRestrictions, float afMaxDist, PathingActorData* apLockData, int aDisposition);   // BuildNodePath
 
     unsigned int unk2058;
@@ -27389,16 +27438,16 @@ public:
     int DoorLockDisposition;
 };
 
-bool __cdecl FUN_005f50d0(PathingLocation* aOrigin, PathingLocation* aDestination, PathingPath* apRetPath,
+bool __cdecl Pathing_BuildLowPath(PathingLocation* aOrigin, PathingLocation* aDestination, PathingPath* apRetPath,
                           PathingActorData* apActorLockData, int aeDoorLockDisp);
 }
 
 // pdb: Pathing::BuildLowPath | Pathfind.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aOrigin, aDestination, apRetPath, apActorLockData, aeDoorLockDisp
-bool __cdecl w5f50d0::FUN_005f50d0(PathingLocation* aOrigin, PathingLocation* aDestination, PathingPath* apRetPath,
+bool __cdecl w5f50d0::Pathing_BuildLowPath(PathingLocation* aOrigin, PathingLocation* aDestination, PathingPath* apRetPath,
                                    PathingActorData* apActorLockData, int aeDoorLockDisp)
 {
-    if (aOrigin->FUN_005fda30(0) && aDestination->FUN_005fda30(0))
+    if (aOrigin->PathingLocation_ResolveNavMeshInfo(0) && aDestination->PathingLocation_ResolveNavMeshInfo(0))
     {
         NavMeshInfoSearch infoSearch;
         NavMeshInfoArray infos;
@@ -27408,9 +27457,9 @@ bool __cdecl w5f50d0::FUN_005f50d0(PathingLocation* aOrigin, PathingLocation* aD
                                     aeDoorLockDisp))
         {
             ParentSpaceNode space;
-            space.pWorldSpace = infos[0]->FUN_005b8450();
-            space.pInteriorCell = infos[0]->FUN_005d96e0();
-            space.bWorldSpace = infos[0]->FUN_005b8450() != 0;
+            space.pWorldSpace = infos[0]->NavMeshInfo_GetWorldSpace();
+            space.pInteriorCell = infos[0]->NavMeshInfo_GetInteriorCell();
+            space.bWorldSpace = infos[0]->NavMeshInfo_GetWorldSpace() != 0;
             apRetPath->Spaces.Add(space);
             for (unsigned int i = 0; i < doors.GetSize(); ++i)
             {
@@ -27421,9 +27470,9 @@ bool __cdecl w5f50d0::FUN_005f50d0(PathingLocation* aOrigin, PathingLocation* aD
                     link.kLocation = doors[i]->TESObjectREFR_GetTeleport()->FUN_00bd8090();
                     apRetPath->Doors.Add(link);
                     ParentSpaceNode nextSpace;
-                    nextSpace.pWorldSpace = infos[i + 1]->FUN_005b8450();
-                    nextSpace.pInteriorCell = infos[i + 1]->FUN_005d96e0();
-                    nextSpace.bWorldSpace = infos[i + 1]->FUN_005b8450() != 0;
+                    nextSpace.pWorldSpace = infos[i + 1]->NavMeshInfo_GetWorldSpace();
+                    nextSpace.pInteriorCell = infos[i + 1]->NavMeshInfo_GetInteriorCell();
+                    nextSpace.bWorldSpace = infos[i + 1]->NavMeshInfo_GetWorldSpace() != 0;
                     apRetPath->Spaces.Add(nextSpace);
                 }
             }
@@ -27433,7 +27482,7 @@ bool __cdecl w5f50d0::FUN_005f50d0(PathingLocation* aOrigin, PathingLocation* aD
         }
     }
     TeleportDoorSearch teleSearch;
-    return teleSearch.FUN_0060fa90(aOrigin, aDestination, apRetPath, 0, 0.0f, apActorLockData, aeDoorLockDisp);
+    return teleSearch.TeleportDoorSearch_BuildNodePath(aOrigin, aDestination, apRetPath, 0, 0.0f, apActorLockData, aeDoorLockDisp);
 }
 }   // namespace f3m_005f50d0
 
@@ -27471,10 +27520,10 @@ struct MemoryHeap {
 };
 struct Target {
     ~Target();
-    void* FUN_005fe800(unsigned int flags);
+    void* NiTMap_ScalarDeletingDestructor(unsigned int flags);
 };
 // pdb: NiTMap<unsigned int,PathingLOSGrid *>::`scalar deleting destructor' | PathingLOSGridMap.obj | fnv360_0822_debug, vtable, medium
-void* Target::FUN_005fe800(unsigned int flags) {
+void* Target::NiTMap_ScalarDeletingDestructor(unsigned int flags) {
     this->~Target();
     if (flags & 1) {
         reinterpret_cast<MemoryHeap&>(g_heap_005fe800).Free(this);
@@ -27726,13 +27775,13 @@ struct FUN_005e9890 : Lock
     List unk128;
     int unk130; int unk134; int unk138;
     NiPointer<RefObj> unk13c;
-    void FUN_005e8d50();
+    void NavMeshObstacleManager_ClearAllObstacles();
     ~FUN_005e9890();
 };
 // pdb: NavMeshObstacleManager::~NavMeshObstacleManager | NavMeshObstacleManager.obj | fnv360_0822_retail, objrun, medium
 FUN_005e9890::~FUN_005e9890()
 {
-    FUN_005e8d50();
+    NavMeshObstacleManager_ClearAllObstacles();
     if (Deletable* p = unkbc) p->Delete(1);
     if (Deletable* q = unkc0) q->Delete(1);
 }

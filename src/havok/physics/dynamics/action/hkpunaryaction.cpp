@@ -48,7 +48,7 @@ struct FUN_00d2b2b0_class
 // @f3 0x004d8840
 struct FUN_004d8740_elem
 {
-    void FUN_004d8740();
+    void TESObjectCELL_ForceLODFadeIn();
 };
 
 struct FUN_00433530_mgr
@@ -81,7 +81,7 @@ void FUN_00d2b2b0_class::FUN_00d2b2b0()
     {
         FUN_004d8740_elem* e = DAT_0107a0d8->m_arr[i];
         if (e)
-            e->FUN_004d8740();
+            e->TESObjectCELL_ForceLODFadeIn();
     }
 }
 

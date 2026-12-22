@@ -16,7 +16,7 @@ bool __cdecl AreRecordsEqual(const AnimationKey&, const AnimationKey&);
 // @fnv 0x00a26f30
 // pdb: NiBezFloatKey::Equal | NiBezFloatKey.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: key0, key1
-bool FUN_00a26f30(const AnimationKey& key0, const AnimationKey& key1)
+bool NiBezFloatKey_Equal(const AnimationKey& key0, const AnimationKey& key1)
 {
     const TimedAnimationKey* pKey1Floats = (const TimedAnimationKey*)&key1;
     const TimedAnimationKey* pKey0Floats = (const TimedAnimationKey*)&key0;
@@ -38,9 +38,10 @@ struct MyStream
 };
 // Reads 4 bytes from the stream's input into pValue and advances the input position by the bytes read.
 // @fnv 0x00a26df0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiStreamLoadBinary<unsigned int> | NiXenonPersistentSrcTextureRendererData.obj | fnv360_0822_retail, call_gap, low
 // pdb params: kStream, value
-void FUN_00a26df0(MyStream* pkStream, void* pValue)
+void NiStreamLoadBinary(MyStream* pkStream, void* pValue)
 {
     MyIn* __restrict pkInput = pkStream->input;
     unsigned int uiSize = 4;

@@ -62,7 +62,7 @@ struct Derived : BaseUnk
 };
 // @fnv 0x00a49020
 // pdb: NiPosData::CreateObject | NiPosData.obj | fnv360_0822_retail, objopen_prop, medium
-Derived* FUN_00a49020()
+Derived* NiPosData_CreateObject()
 {
     Derived* p = (Derived*)BSFadeNode::operator new(sizeof(Derived));
     if (p)
@@ -86,13 +86,13 @@ struct MyPosData
     unsigned int m_uiNumKeys;
     void* m_pKeyArray;
     int m_eRequestType;
-    void FUN_00a48f70(float, float);
+    void NiPosData_GuaranteeKeysAtStartAndEnd(float, float);
 };
 // Calls UpdateSlotStates with the key count and key pointer, then stores the updated key pointer back.
 // @fnv 0x00a48f70
 // pdb: NiPosData::GuaranteeKeysAtStartAndEnd | NiPosData.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: fStartTime, fEndTime
-void MyPosData::FUN_00a48f70(float afArg1, float afArg2)
+void MyPosData::NiPosData_GuaranteeKeysAtStartAndEnd(float afArg1, float afArg2)
 {
     void* pkKeys = m_pKeyArray;
     UpdateSlotStates(1, m_eRequestType, &pkKeys, &m_uiNumKeys, afArg1, afArg2);
@@ -109,12 +109,12 @@ struct Holder : NiRefObject
     int _08;
     PositionKeyInterpolator* _0C;
     int _10;
-    void FUN_00a48fb0();
+    void NiPosData_Destructor();
 };
 // Restores the vtable, calls the stored callback on the pointer at _0C if set, then destroys the NiRefObject base.
 // @fnv 0x00a48fb0
 // pdb: NiPosData::~NiPosData | NiPosData.obj | fnv360_0822_retail, objopen_prop, medium
-void Holder::FUN_00a48fb0()
+void Holder::NiPosData_Destructor()
 {
     PositionKeyInterpolator* p = _0C;
     *(int*)this = (int)&DAT_0109717c;
@@ -132,13 +132,13 @@ struct S_00a48fe0
     void* _0c;
     int _10;
     unsigned char _14;
-    void FUN_00a48fe0(void* keys, unsigned int numKeys, int type);
+    void NiPosData_SetAnim(void* keys, unsigned int numKeys, int type);
 };
 // Stores the key array, key count and type, setting a byte from DAT_011f375e indexed by type; clears all fields when keys or numKeys is null/zero.
 // @fnv 0x00a48fe0
 // pdb: NiPosData::SetAnim | NiPosData.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pkKeys, uiNumKeys, eType
-void S_00a48fe0::FUN_00a48fe0(void* keys, unsigned int numKeys, int type)
+void S_00a48fe0::NiPosData_SetAnim(void* keys, unsigned int numKeys, int type)
 {
     if (keys && numKeys)
     {
@@ -408,8 +408,8 @@ void A49300Data::SaveToStream(A49300Stream& kStream)
 
 extern char str_01097164[];
 extern int DAT_011f3f68;
-extern int __cdecl FUN_00a7d330(int);
-extern int __cdecl FUN_00a7d510(char*, int);
+extern int __cdecl NiGetViewerString_2(int);
+extern int __cdecl NiGetViewerString_7(char*, int);
 
 struct FUN_0096ad30_param
 {
@@ -419,8 +419,8 @@ struct FUN_0096ad30_param
     unsigned short unk0A;
     unsigned short unk0C;
     unsigned short unk0E;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, unsigned int*);
+    void NiTArray_SetSize_3(unsigned int);
+    void NiTArray_SetAt(unsigned int, unsigned int*);
 };
 
 struct Owner_00a49380
@@ -429,32 +429,33 @@ struct Owner_00a49380
     int unk04;
     int unk08;
     void AppendCameraPathEntries(FUN_0096ad30_param*);
-    void FUN_00a49380(FUN_0096ad30_param*);
+    void NiPosData_GetViewerStrings(FUN_0096ad30_param*);
 };
 
 // @fnv 0x00a49380
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPosData::GetViewerStrings | NiPosData.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pStrings
-void Owner_00a49380::FUN_00a49380(FUN_0096ad30_param* param)
+void Owner_00a49380::NiPosData_GetViewerStrings(FUN_0096ad30_param* param)
 {
     unsigned int value;
     unsigned int index;
 
     AppendCameraPathEntries(param);
-    value = FUN_00a7d330(DAT_011f3f68);
+    value = NiGetViewerString_2(DAT_011f3f68);
     index = param->unk0A;
     if (index >= (unsigned int)param->unk08)
     {
-        param->FUN_0096ad30((unsigned int)param->unk0E + index);
+        param->NiTArray_SetSize_3((unsigned int)param->unk0E + index);
     }
-    param->FUN_0096ae90(index, &value);
-    value = FUN_00a7d510(str_01097164, unk08);
+    param->NiTArray_SetAt(index, &value);
+    value = NiGetViewerString_7(str_01097164, unk08);
     index = param->unk0A;
     if (index >= (unsigned int)param->unk08)
     {
-        param->FUN_0096ad30((unsigned int)param->unk0E + index);
+        param->NiTArray_SetSize_3((unsigned int)param->unk0E + index);
     }
-    param->FUN_0096ae90(index, &value);
+    param->NiTArray_SetAt(index, &value);
 }
 
 #include <windows.h>
@@ -488,13 +489,13 @@ class FUN_00a49140_cls
     int m_10;
 
     void NiObject_CreateDeepCopy(RefCountedObj** out);
-    void FUN_00a49140(float a1, float a2, RefCountedObj** out);
+    void NiPosData_GetSequenceData(float a1, float a2, RefCountedObj** out);
 };
 
 // @fnv 0x00a49140
 // pdb: NiPosData::GetSequenceData | NiPosData.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: fStartTime, fEndTime, aspPosData
-void FUN_00a49140_cls::FUN_00a49140(float a1, float a2, RefCountedObj** apObj)
+void FUN_00a49140_cls::NiPosData_GetSequenceData(float a1, float a2, RefCountedObj** apObj)
 {
     RefCountedObj* tmp;
     unsigned int uiOut2;

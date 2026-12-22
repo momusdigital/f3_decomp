@@ -401,7 +401,7 @@ void FUN_00d7e070()
 }
 
 // pdb: `dynamic initializer for 'BSShaderManager::WindDirection'' | BSShaderManager.obj | fnv360_0822_retail, objrun, high
-void FUN_00d83ca0()
+void Init_BSShaderManager_WindDirection()
 {
     void* a = DAT_00f72ca4;
     void* b = DAT_00f72ca8;

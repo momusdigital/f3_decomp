@@ -65,7 +65,7 @@ extern "C" void* g_012021b8;
 
 // @fnv 0x00bca6b0
 // pdb: NiControllerSequence::GetRTTI | NiControllerSequence.obj | fnv360_0822_retail, udata, medium
-void* __cdecl FUN_00bca6b0()
+void* __cdecl NiControllerSequence_GetRTTI()
 {
     return &g_012021b8;
 }
@@ -186,12 +186,12 @@ struct TileStandin
     VShader* vs[3];
     PShader* ps[3];
     void FUN_00be08b0();
-    void FUN_00bca070();
+    void TileShader_RecreateRendererData();
 };
 // Calls UnkA0 on each non-null vertex shader when unk28 is set, then Unk88 on each non-null pixel shader, and finally calls FUN_00be08b0.
 // @fnv 0x00bca070
 // pdb: TileShader::RecreateRendererData | TileShader.obj | fnv360_0822_retail, objrun_prop, medium
-void TileStandin::FUN_00bca070()
+void TileStandin::TileShader_RecreateRendererData()
 {
     unsigned int i;
     if (unk28)
@@ -733,7 +733,7 @@ struct FUN_00bcaca0 : A51BF0Base
 
 // @fnv 0x00bcae90
 // pdb: PrecipitationShader::CreateShader | PrecipitationShader.obj | fnv360_0822_retail, call_gap, medium
-FUN_00bcaca0* FUN_00bcae90()
+FUN_00bcaca0* PrecipitationShader_CreateShader()
 {
     NiD3DVertexDeclaration* pFirstObject = NiD3DVertexDeclaration::Create(DAT_011f9508, 2, 1);
     NiD3DVertexDeclaration* pSecondObject = NiD3DVertexDeclaration::Create(DAT_011f9508, 3, 1);
@@ -1613,6 +1613,7 @@ struct FUN_00bca510 : FUN_00be0f10
 };
 // Releases the vertex, pixel and pass references, then resets enabled64, other88 and value60.
 // @fnv 0x00bca510
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: TileShader::~TileShader | TileShader.obj | fnv360_0721_beta, objopen_prop, low
 FUN_00bca510::~FUN_00bca510()
 {
@@ -1632,7 +1633,7 @@ struct Stage321
         unk38, unk3c, unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
     unsigned int refCount;
     void ReturnToPool();
-    void FUN_00e7def0(unsigned int mode);
+    void NiD3DTextureStage_SetFilterMode(unsigned int mode);
     void Release()
     {
         --refCount;
@@ -1670,7 +1671,7 @@ struct Pass321
         return state;
     }
 };
-void FUN_00e804d0(Pass321*&);
+void NiD3DPass_CreateNewPass(Pass321*&);
 void AssignStageFromPool(Stage321*&);
 void ConfigureBeamStage(Stage321*, unsigned int, unsigned int, unsigned int, unsigned int);
 struct Shader321
@@ -1684,12 +1685,12 @@ struct Shader321
 // pdb: ParallaxShader::PresetTexturePasses_2x | ParallaxShader_Preset.obj | fnv360_0822_retail, caller_sim, medium
 bool Shader321::ConfigurePassStages()
 {
-    FUN_00e804d0(pass);
+    NiD3DPass_CreateNewPass(pass);
     StagePtr321 stage;
     AssignStageFromPool(stage.object);
     ConfigureBeamStage(stage.object, 0, 1, 2, 1);
     pass->FUN_00e802b0(pass->stageCount, stage.object);
-    stage.object->FUN_00e7def0(1);
+    stage.object->NiD3DTextureStage_SetFilterMode(1);
     AssignStageFromPool(stage.object);
     ConfigureBeamStage(stage.object, 1, 1, 2, 1);
     pass->FUN_00e802b0(pass->stageCount, stage.object);
@@ -1733,7 +1734,7 @@ extern char DAT_011f4288;
 
 void AccumulateAndDispatch(int, int, int, int, int);
 void FUN_00b980c0(unsigned int, unsigned int, unsigned int, unsigned int);
-void FUN_00b98180(unsigned int, unsigned int, unsigned int, unsigned int);
+void BSRenderState_SetStencilFunc(unsigned int, unsigned int, unsigned int, unsigned int);
 
 struct RenderTarget
 {
@@ -2025,7 +2026,7 @@ extern Renderer* DAT_011f4748;
 
 struct ShaderProp
 {
-    void FUN_00e6fbb0(void*, int);
+    void NiDX9Renderer_SetModelTransform(void*, int);
 };
 
 struct TileShaderS
@@ -2044,12 +2045,12 @@ struct TileShaderS
     int unk2C;
     Shader* unk30;
     Shader* unk34;
-    void FUN_00bca980(const NiPropertyState* state);
+    void TileShader_SetupGeometry(const NiPropertyState* state);
 };
 
 // @fnv 0x00bca980
-// Proposed name (inferred, low confidence): TileShader::SetupGeometry
-void TileShaderS::FUN_00bca980(const NiPropertyState* state)
+// name: inferred, medium confidence (two separate readings agree): TileShader::SetupGeometry
+void TileShaderS::TileShader_SetupGeometry(const NiPropertyState* state)
 {
     ShaderManager* mgr = DAT_011f91e0;
     if (!mgr)
@@ -2062,7 +2063,7 @@ void TileShaderS::FUN_00bca980(const NiPropertyState* state)
     void* p34 = ctx->unkB8->unk34;
     void* vBC = ctx->unkBC;
     MaterialProp* mat = (MaterialProp*)state->m_spProperties[3];
-    unk18->FUN_00e6fbb0(sub68, 0);
+    unk18->NiDX9Renderer_SetModelTransform(sub68, 0);
 
     if (mat->unk91)
     {
@@ -2117,7 +2118,7 @@ void TileShaderS::FUN_00bca980(const NiPropertyState* state)
     {
         UpdateRendererStateCount(1, 0);
         FUN_00b980c0((pFlag->unk18 >> 1) & 7, (pFlag->unk18 >> 4) & 7, (pFlag->unk18 >> 7) & 7, 0);
-        FUN_00b98180(pFlag->unk18 >> 12, pFlag->unk1C, pFlag->unk20, 0);
+        BSRenderState_SetStencilFunc(pFlag->unk18 >> 12, pFlag->unk1C, pFlag->unk20, 0);
     }
 }
 }  // namespace fnv_00bca980
@@ -2280,7 +2281,7 @@ struct ShaderState
     ShaderProgram* m_pPixelProgram;
 
     Renderer* FUN_00e7f7c0();
-    void FUN_00b79950(void* pValue);
+    void NiD3DPass_SetVertexShader(void* pValue);
     void FUN_00b80600(void* pValue);
 };
 
@@ -2409,9 +2410,9 @@ void PassShader::ApplyToRenderer(RenderPassArg* pArg)
     if (!bSecond)
     {
         if (bAlt)
-            state->FUN_00b79950(m_pVertexB);
+            state->NiD3DPass_SetVertexShader(m_pVertexB);
         else
-            state->FUN_00b79950(m_pVertexA);
+            state->NiD3DPass_SetVertexShader(m_pVertexA);
         pRenderer->SetPixelShader(DAT_0126f74c->m_pPixelProgram->GetHandle(0));
         state = DAT_0126f74c;
         if (bNext)
@@ -2431,7 +2432,7 @@ void PassShader::ApplyToRenderer(RenderPassArg* pArg)
     }
     else
     {
-        state->FUN_00b79950(m_pVertexC);
+        state->NiD3DPass_SetVertexShader(m_pVertexC);
         void* pPixelC = m_pPixelC;
         DAT_0126f74c->FUN_00b80600(pPixelC);
         pRenderer->SetPixelShader(DAT_0126f74c->m_pPixelProgram->GetHandle(0));

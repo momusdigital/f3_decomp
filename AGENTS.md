@@ -77,8 +77,9 @@ proves it), or move them out when a later lane matches them.
 A link from a Fallout 3 function to a named reference function is made by evidence that does not depend on names:
 unique strings, RTTI class and vtable slot, exact normalised code (x86 references), call-graph position, object-file
 order. Tiers are **measured**: the same linker is run between two references that are both named (Skyrim and the
-Xbox 360 build), and a method's tier is the precision it reached there (high ≥ 99%, medium ≥ 90%, low below). Only
-high-tier links rename; medium and low links appear as comments, labelled with their tier.
+Xbox 360 build), and a method's tier is the precision it reached there (high ≥ 99%, medium ≥ 90%, low below). High and
+medium links rename, and the comment above the function keeps the tier; low links appear only as comments. A low link
+becomes medium when a separate method, itself measured at 90% or better, gives the same method name.
 
 Promotion by agreement counts only between **independent** chains, and only at the precision measured for that
 pair of methods: the direct link to the Xbox 360 build, the link to Skyrim, and the bridge through New Vegas PC (an
@@ -101,7 +102,12 @@ Provenance markers:
 - `// src: <SOURCE> <address or +offset> (old: <previous name>)` at the end of a renamed global, field or type
   declaration, so each rename can be found and reversed.
 - `SOURCE` is one of `F3_EXE` (the executable's own RTTI or strings), `FNV360_PDB`, `TESV_MAP`, `FO4_PDB`.
-- A name we invent is marked `// name: invented` and never presented as original.
+- `// name: inferred, medium confidence: <qualified name>` above a function named from its class layout, its code and its
+  callers, where no reference links it. The name fits the evidence but may not be the original one.
+- `// name: medium confidence, the symbol link and a separate reading agree` next to a low `// pdb:` link that was promoted.
+- A name we invent is marked `// name: invented` and never presented as original. Start-up code gets such names from what
+  the executable shows it doing: `InitSetting_<setting>`, `DestroySetting_<setting>`, `InitHkClass_<class>`, `InitRTTI_<class>`.
+- A number at the end (`ModelLoader_QueueModel_2`) keeps functions with the same original name apart, usually overloads.
 
 ## Project profile
 

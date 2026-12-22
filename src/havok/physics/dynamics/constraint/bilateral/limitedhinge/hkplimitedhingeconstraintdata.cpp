@@ -5,7 +5,7 @@
 
 struct FUN_00cb8af0_cls
 {
-    void* __thiscall FUN_00cb8af0(int arg);
+    void* __thiscall TESDataHandler_AddTopic(int arg);
 };
 
 // @f3 0x0043bce0
@@ -13,7 +13,7 @@ extern void* __cdecl FUN_00564400(int arg, void* member, int mode);
 
 // pdb: TESDataHandler::AddTopic | TESDataHandler.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pNewTopic
-void* FUN_00cb8af0_cls::FUN_00cb8af0(int arg)
+void* FUN_00cb8af0_cls::TESDataHandler_AddTopic(int arg)
 {
     return FUN_00564400(arg, (char*)this + 0xcc, 1);
 }
@@ -36,7 +36,7 @@ void __thiscall FUN_00cb8b10Class::FUN_00cb8b10(int* apUnused, int* a2)
 // @f3 0x0092b6d0
 // pdb: hkpLimitedHingeConstraintData::setMotorActive | hkpLimitedHingeConstraintData.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: instance, toBeEnabled
-void __fastcall FUN_00cb8fe0(char* self, int, int a, bool b)
+void __fastcall hkpLimitedHingeConstraintData_setMotorActive(char* self, int, int a, bool b)
 {
     self[0xa2] = b;
     self[0xb6] = !b;
@@ -97,12 +97,13 @@ class hkObjCB90
     char unkA3[0x1f];
     bool m_cValid;
 
-    hkBoolCB90 FUN_00cb9020() const;
+    hkBoolCB90 hkpLimitedHingeConstraintData_isValid() const;
 };
 
 // @fnv 0x00cb9020
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpLimitedHingeConstraintData::isValid | hkpLimitedHingeConstraintData.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low, conflict (skyrim: hkpHingeConstraintData::isValid)
-hkBoolCB90 hkObjCB90::FUN_00cb9020() const
+hkBoolCB90 hkObjCB90::hkpLimitedHingeConstraintData_isValid() const
 {
     return m_kPointA.IsOrthonormal(1e-3f) && m_kPointB.IsOrthonormal(1e-3f) && (!m_hasC || m_cValid);
 }
@@ -200,10 +201,10 @@ struct hkTransformD4FE
     }
 };
 
-class __declspec(align(16)) FUN_00d4ff60
+class __declspec(align(16)) InitHkClass_hkBitField_4
 {
   public:
-    FUN_00d4ff60() throw();
+    InitHkClass_hkBitField_4() throw();
 
     unsigned short m_transformsType;
     unsigned short unk02;

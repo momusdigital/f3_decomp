@@ -36,7 +36,7 @@ void* __cdecl FUN_00dc0fb0()
 
 struct FUN_00d86980_Class
 {
-    int FUN_00d86980();
+    int hkClassMember_getSizeInBytes();
 };
 
 struct FUN_00d871a0
@@ -50,7 +50,7 @@ struct FUN_00d871a0
     FUN_00d86980_Class* FUN_00d87370();
 };
 
-extern "C" void* __cdecl FUN_00cb1260(void*, const void*, unsigned int);
+extern "C" void* __cdecl hkString_memCpy(void*, const void*, unsigned int);
 
 // @fnv 0x00dc0fc0
 // pdb: hkVersionUtil::renameMember | hkVersionUtil.obj | fnv360_0822_retail, caller_sim, low
@@ -62,7 +62,7 @@ void __cdecl FUN_00dc0fc0(void* a1, int a2, void* a3, int a4)
     bool b;
     if (obj1.FUN_00d871e0(b) && obj2.FUN_00d871e0(b))
     {
-        FUN_00cb1260(obj2.FUN_00d871f0(), obj1.FUN_00d871f0(), obj2.FUN_00d87370()->FUN_00d86980());
+        hkString_memCpy(obj2.FUN_00d871f0(), obj1.FUN_00d871f0(), obj2.FUN_00d87370()->hkClassMember_getSizeInBytes());
     }
 }
 
@@ -139,9 +139,9 @@ class hkVisitorDC12
 
     hkVisitorDC12() throw()
     {
-        FUN_00dc1670();
+        hkStructureLayout_Constructor();
     }
-    void FUN_00dc1670() throw();
+    void hkStructureLayout_Constructor() throw();
     void hkStructureLayout_computeMemberOffsetsInplace(void* pvObject, hkPointerMapDC12& kDone, int iFlags) throw();
 };
 
@@ -156,22 +156,22 @@ struct StubPMDC12 {
 
 struct StubVisitDC12 {
     int unk00;
-    void FUN_009b2530();
-    void FUN_009b2a50(void* pvObject, StubPMDC12& kDone);
+    void hkStructureLayout_Constructor();
+    void hkStructureLayout_computeMemberOffsetsInplace_2(void* pvObject, StubPMDC12& kDone);
 };
 
 // pdb: hkVersionUtil::recomputeClassMemberOffsets | hkVersionUtil.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: classes, classVersion
-extern "C" void __cdecl FUN_00dc1230(int apvList, int iFlags)
+extern "C" void __cdecl hkVersionUtil_recomputeClassMemberOffsets(int apvList, int iFlags)
 {
     void* const* ppvList = reinterpret_cast<void* const*>(apvList);
     ProcessObjectArray(ppvList, iFlags);
     StubVisitDC12 kVisitor;
     StubPMDC12 kDone;
-    kVisitor.FUN_009b2530();
+    kVisitor.hkStructureLayout_Constructor();
     kDone.FUN_00922cb0();
     for (int i = 0; ppvList[i]; i++)
-        kVisitor.FUN_009b2a50(ppvList[i], kDone);
+        kVisitor.hkStructureLayout_computeMemberOffsetsInplace_2(ppvList[i], kDone);
     kDone.FUN_00922cf0();
 }
 
@@ -204,7 +204,7 @@ class FUN_00d274c0 : public FUN_00d27520
 {
   public:
     FUN_00d274c0(void* pvMem, int m_uiSizeAndFlags, hkBoolDC10 bMemoryIsString) throw();
-    int FUN_00d27380(int offset, int whence) throw();
+    int hkBufferedStreamWriter_seek(int offset, int whence) throw();
 };
 
 struct EntryDC10
@@ -220,15 +220,15 @@ struct EntryDC10
 class SetDC10
 {
   public:
-    int FUN_00d46fe0(int key) throw();
+    int hkClass_getMemberByName(int key) throw();
 };
 
 class SectionsDC10
 {
   public:
-    int FUN_00d470d0() throw();
+    int hkClass_getObjectSize() throw();
     int hkClass_getNumMembers() throw();
-    EntryDC10* FUN_00d46f20(int i) throw();
+    EntryDC10* hkClass_getMember(int i) throw();
     void InvokeTarget(int i, FUN_00d27520* pkWriter) throw();
 };
 
@@ -237,15 +237,15 @@ class SectionsDC10
 // pdb: hkVersionUtil::copyDefaults | hkVersionUtil.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
 void __cdecl hkVersionUtil_copyDefaults(void* apvBuffer, SetDC10* pkSet, SectionsDC10* pkSections)
 {
-    FUN_00d274c0 kWriter(apvBuffer, pkSections->FUN_00d470d0(), false);
+    FUN_00d274c0 kWriter(apvBuffer, pkSections->hkClass_getObjectSize(), false);
     for (int i = 0; i < pkSections->hkClass_getNumMembers(); i++)
     {
-        EntryDC10* pkEntry = pkSections->FUN_00d46f20(i);
+        EntryDC10* pkEntry = pkSections->hkClass_getMember(i);
         int key = pkEntry->m_key;
-        if (!pkSet->FUN_00d46fe0(key))
+        if (!pkSet->hkClass_getMemberByName(key))
         {
             int iOffset = pkEntry->m_offset;
-            kWriter.FUN_00d27380(iOffset, 0);
+            kWriter.hkBufferedStreamWriter_seek(iOffset, 0);
             pkSections->InvokeTarget(i, &kWriter);
         }
     }

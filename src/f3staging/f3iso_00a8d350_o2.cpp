@@ -6,10 +6,11 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a8d350
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned long DAT_010f3170;
 namespace f3m_00a8d350 {
-// FUN_00a8d350 (294 bytes): merge a stats tree into another, recursively. For each child of source, find
-// the child with the same name under parent (FUN_00a8c7a0); if there is none, allocate a node from the
+// hkMakeSumRecursive (294 bytes): merge a stats tree into another, recursively. For each child of source, find
+// the child with the same name under parent (hkFindChildByName); if there is none, allocate a node from the
 // thread's free list (or the pool fallback) and build it. Add the child's 8 float and 8 short counters
 // into it, then merge the child's own children.
 
@@ -77,7 +78,7 @@ struct StatsPool
     int unk64;
     void* m_pFree;
     int m_iFreeCount;
-    void* FUN_008f6800(int iBlocks, int iKind);
+    void* hkThreadMemory_onRowEmpty(int iBlocks, int iKind);
     __forceinline void* Allocate()
     {
         void* pvMem = m_pFree;
@@ -87,11 +88,11 @@ struct StatsPool
             m_pFree = *(void**)pvMem;
             return pvMem;
         }
-        return FUN_008f6800(6, 0x1b);
+        return hkThreadMemory_onRowEmpty(6, 0x1b);
     }
 };
 
-static StatsNode* FUN_00a8c7a0(StatsNode* pkOwner, const char* pcName, S_Flag kFallback)
+static StatsNode* hkFindChildByName(StatsNode* pkOwner, const char* pcName, S_Flag kFallback)
 {
     for (int i = 0; i < pkOwner->m_iChildCount; ++i)
     {
@@ -105,12 +106,12 @@ static StatsNode* FUN_00a8c7a0(StatsNode* pkOwner, const char* pcName, S_Flag kF
 }
 
 // pdb: hkMakeSumRecursive | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, call_gap_sim, low, conflict (skyrim: setAllDependeciesToDo)
-void __cdecl FUN_00a8d350(StatsNode* pkParent, StatsNode* pkSource)
+void __cdecl hkMakeSumRecursive(StatsNode* pkParent, StatsNode* pkSource)
 {
     for (int i = 0; i < pkSource->m_iChildCount; ++i)
     {
         StatsNode* pkItem = pkSource->m_ppChildren[i];
-        StatsNode* pkDst = FUN_00a8c7a0(pkParent, pkItem->m_pcName, S_Flag());
+        StatsNode* pkDst = hkFindChildByName(pkParent, pkItem->m_pcName, S_Flag());
         if (!pkDst)
         {
             StatsPool* pkPool = (StatsPool*)TlsGetValue(DAT_010f3170);
@@ -122,7 +123,7 @@ void __cdecl FUN_00a8d350(StatsNode* pkParent, StatsNode* pkSource)
             pkDst->m_afValue[j] += pkItem->m_afValue[j];
             pkDst->m_ausCount[j] += pkItem->m_ausCount[j];
         }
-        FUN_00a8d350(pkDst, pkItem);
+        hkMakeSumRecursive(pkDst, pkItem);
     }
 }
 }   // namespace f3m_00a8d350

@@ -30,7 +30,7 @@ struct OutBa
 // @f3 0x00b284e0
 // pdb: ParticleShader::SetupGeometryTextures | ParticleShader.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apState
-void __stdcall FUN_00ba6240(OutBa* a1)
+void __stdcall ParticleShader_SetupGeometryTextures(OutBa* a1)
 {
     InBa* p = a1->fC;
     int cond = 0;
@@ -102,20 +102,20 @@ struct S86870
     virtual void d43() = 0;
     virtual void d44() = 0;
     virtual void* GetLink(char* p) = 0;
-    void FUN_00c87670(NiStream* s);
-    void FUN_00c86870(NiStream* s);
+    void bhkShape_LinkObject(NiStream* s);
+    void bhkBvTreeShape_LinkObject(NiStream* s);
 };
 // @fnv 0x00c86870
 // pdb: bhkBvTreeShape::LinkObject | bhkBvTreeShape.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arStream
-void S86870::FUN_00c86870(NiStream* s)
+void S86870::bhkBvTreeShape_LinkObject(NiStream* s)
 {
     char tmp;
     void* p = GetLink(&tmp);
     NiObject* o = s->GetLoadedObject();
     if (o)
         *(int*)((char*)p + 4) = *(int*)((char*)o + 8);
-    FUN_00c87670(s);
+    bhkShape_LinkObject(s);
 }
 
 template <class T> struct NiTMallocInterface
@@ -132,14 +132,14 @@ template <class T, class A> struct NiTPrimitiveArray
     void SetAt(unsigned int, T&);
 };
 extern const char* const g_0126811c_arg1;
-char* __cdecl _FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_4(const char*);
 void __stdcall FUN_00c878c0(NiTPrimitiveArray<char*, NiTMallocInterface<char*> >*);
 // @fnv 0x00c87be0
-// Proposed name (inferred, medium confidence): NiPSysInitialRotAngleVarCtlr::GetViewerStrings
-void __stdcall FUN_00c87be0(NiTPrimitiveArray<char*, NiTMallocInterface<char*> >* p)
+// name: inferred, medium confidence: NiPSysInitialRotAngleVarCtlr::GetViewerStrings
+void __stdcall NiPSysInitialRotAngleVarCtlr_GetViewerStrings(NiTPrimitiveArray<char*, NiTMallocInterface<char*> >* p)
 {
     FUN_00c878c0(p);
-    char* v = _FUN_00a7d330(g_0126811c_arg1);
+    char* v = NiGetViewerString_4(g_0126811c_arg1);
     unsigned int idx = p->m_kOutgoingTangent;
     if (idx >= p->m_8)
     {
@@ -229,12 +229,12 @@ bool FUN_00c75460_S::bhkRagdollController_InitGrabIK()
     return bResult;
 }
 
-void __cdecl FUN_00b97e80(int, int);
+void __cdecl BSRenderState_SetZFunc(int, int);
 
 // @f3 0x00b28080
 // pdb: ParticleShader::SetupGeometryRenderStates | ParticleShader.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apState, abFirstPass
-void __stdcall FUN_00ba5de0(OutBa* a1, int unused)
+void __stdcall ParticleShader_SetupGeometryRenderStates(OutBa* a1, int unused)
 {
     InBa* p = a1->fC;
     int c = 0;
@@ -254,24 +254,24 @@ void __stdcall FUN_00ba5de0(OutBa* a1, int unused)
     arr[6] = 6;
     arr[7] = 0;
     int idx = *(int*)((char*)sel + 0x114);
-    FUN_00b97e80(arr[idx - 1], 0);
+    BSRenderState_SetZFunc(arr[idx - 1], 0);
 }
 
 
 struct CallTarget_00ba5320
 {
-    int FUN_00ba5320();
+    int StatsMenu_UpdateHealingMode();
 };
 struct SearchObject
 {
-    int FUN_00ba5ed0(unsigned int arg0);
+    int StatsMenu_DoControllerSwitch(unsigned int arg0);
 };
 // @fnv 0x00ba5ed0
 // pdb: StatsMenu::DoControllerSwitch | StatsMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abHas360Controller
-int SearchObject::FUN_00ba5ed0(unsigned int arg0)
+int SearchObject::StatsMenu_DoControllerSwitch(unsigned int arg0)
 {
-    unsigned int callResult0 = (unsigned int)((CallTarget_00ba5320*)this)->FUN_00ba5320();
+    unsigned int callResult0 = (unsigned int)((CallTarget_00ba5320*)this)->StatsMenu_UpdateHealingMode();
     return (int)callResult0;
 }
 
@@ -334,13 +334,13 @@ class FUN_00c867d0_cls
     void* unk04;
     FUN_00c867d0_inner* unk08;
     void* FUN_00c879e0(FUN_00c867d0_out* out);
-    void FUN_00c867d0(FUN_00c867d0_out* out);
+    void bhkLiquidAction_CopyCinfo(FUN_00c867d0_out* out);
 };
 
 // @fnv 0x00c867d0
 // pdb: bhkLiquidAction::CopyCinfo | bhkLiquidAction.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arInfo
-void FUN_00c867d0_cls::FUN_00c867d0(FUN_00c867d0_out* out)
+void FUN_00c867d0_cls::bhkLiquidAction_CopyCinfo(FUN_00c867d0_out* out)
 {
     this->FUN_00c879e0(out);
 
@@ -386,14 +386,15 @@ struct FUN_00c86800_Table
 
 struct FUN_00c86800_Class : S86870
 {
-    void FUN_00c86800(int a1, FUN_00c86800_Table* a2);
+    void bhkUnaryAction_CopyMembers(int a1, FUN_00c86800_Table* a2);
     void bhkSerializable_CopyMembers(int a1, FUN_00c86800_Table* a2);
 };
 
 // @fnv 0x00c86800
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkUnaryAction::CopyMembers | bhkUnaryAction.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: pDest, arCloneData
-void FUN_00c86800_Class::FUN_00c86800(int a1, FUN_00c86800_Table* a2)
+void FUN_00c86800_Class::bhkUnaryAction_CopyMembers(int a1, FUN_00c86800_Table* a2)
 {
     char key;
     FUN_00c86800_Link* link = (FUN_00c86800_Link*)GetLink(&key);
@@ -480,7 +481,7 @@ class ObjectCandidate
     int unk04;
     int activeObject;
     bool FUN_00c86ab0(class Item* item);
-    void FUN_00c86940(Item*);
+    void bhkUnaryAction_ProcessEntity(Item*);
 };
 class Item
 {
@@ -534,16 +535,16 @@ struct Wrapper86b80
     int unk04;
     HkObject86b80* m_pObject;
 
-    void FUN_00c87be0(StringArray* arr);
-    void FUN_00c86b80(StringArray* arr);
+    void NiPSysInitialRotAngleVarCtlr_GetViewerStrings(StringArray* arr);
+    void bhkMoppBvTreeShape_GetViewerStrings(StringArray* arr);
 };
 
 // @f3 0x0094dd00
 extern "C" int __cdecl FUN_00403230(char*, unsigned, const char*, ...);
-struct ExactWrapper86b80 : Wrapper86b80 { void FUN_00911090(StringArray*); };
+struct ExactWrapper86b80 : Wrapper86b80 { void bhkBvTreeShape_GetViewerStrings(StringArray*); };
 extern char* DAT_01169208;
-extern char* __cdecl FUN_00847b50(const char*);
-extern char* __cdecl FUN_00847e70(const char*, const char*);
+extern char* __cdecl NiGetViewerString_3(const char*);
+extern char* __cdecl NiGetViewerString_7(const char*, const char*);
 extern char FUN_00e329b0[];
 extern char FUN_00e7b2ac[];
 extern char FUN_00e7b29c[];
@@ -552,10 +553,10 @@ struct Float3Formatter { float x, y, z; char* FUN_00823dc0(const char*); };
 
 // pdb: bhkMoppBvTreeShape::GetViewerStrings | bhkMoppBvTreeShape.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apStrings
-void Wrapper86b80::FUN_00c86b80(StringArray* arr)
+void Wrapper86b80::bhkMoppBvTreeShape_GetViewerStrings(StringArray* arr)
 {
-    ((ExactWrapper86b80*)this)->FUN_00911090(arr);
-    char* result = FUN_00847b50(DAT_01169208);
+    ((ExactWrapper86b80*)this)->bhkBvTreeShape_GetViewerStrings(arr);
+    char* result = NiGetViewerString_3(DAT_01169208);
     AddString(arr, result);
     int* ptr;
     if (this && m_pObject)
@@ -564,7 +565,7 @@ void Wrapper86b80::FUN_00c86b80(StringArray* arr)
         ptr = 0;
     char buffer[32];
     FUN_00403230(buffer, 32, FUN_00e329b0, ptr);
-    result = FUN_00847e70(FUN_00e7b2ac, buffer);
+    result = NiGetViewerString_7(FUN_00e7b2ac, buffer);
     AddString(arr, result);
     Float3Formatter p;
     p.x = (float)((float*)((char*)ptr + 0x10))[0] * FUN_00db88e8;
@@ -596,23 +597,23 @@ struct OutputData
     FourFloatVector b20;
     float x30, y34, z38, w3c;
 };
-void __stdcall FUN_00c867d0(OutputData*);
+void __stdcall bhkLiquidAction_CopyCinfo(OutputData*);
 struct FUN_00c86d20_Class
 {
     int unk00, unk04;
     InnerData* inner;
-    void __thiscall FUN_00c86d20(OutputData* dest);
+    void __thiscall bhkMouseSpringAction_CopyCinfo(OutputData* dest);
 };
 // @f3 0x008f8cf0
-struct Base532 {void FUN_008f8840(OutputData*);};
+struct Base532 {void bhkLiquidAction_CopyCinfo(OutputData*);};
 __forceinline float X532(FUN_00c86d20_Class* owner){return owner && owner->inner?owner->inner->x40:0.0f;}
 __forceinline float Y532(FUN_00c86d20_Class* owner){return owner && owner->inner?owner->inner->y44:0.0f;}
 __forceinline float W532(FUN_00c86d20_Class* owner){return owner && owner->inner?owner->inner->w4c:0.0f;}
 __forceinline void Copy532(FourFloatVector& output,const FourFloatVector& input){output.x=input.x;output.y=input.y;output.z=input.z;output.w=input.w;}
 // pdb: bhkMouseSpringAction::CopyCinfo | bhkMouseSpringAction.obj | fnv360_0721_beta, objrun, medium
 // pdb params: arInfo
-void FUN_00c86d20_Class::FUN_00c86d20(OutputData* dest) {
-    reinterpret_cast<Base532*>(this)->FUN_008f8840(dest);
+void FUN_00c86d20_Class::bhkMouseSpringAction_CopyCinfo(OutputData* dest) {
+    reinterpret_cast<Base532*>(this)->bhkLiquidAction_CopyCinfo(dest);
     dest->x30=X532(this);dest->y34=Y532(this);dest->w3c=W532(this);
     if(this) {
         InnerData* current=inner;
@@ -861,7 +862,7 @@ class BC878C0StringArray
 
 extern const char* g_pcC878C0Name;
 
-char* __cdecl FUN_00a7d330(const char* pcString);
+char* __cdecl NiGetViewerString_2(const char* pcString);
 
 class FUN_00c878c0_cls
 {
@@ -875,7 +876,7 @@ void FUN_00c878c0_cls::FUN_00c878c0(BC878C0StringArray* pkArray)
 {
     BC878C0AllocTagScope kScope(0x10);
     AddDebugStrings(pkArray);
-    char* pcName = FUN_00a7d330(g_pcC878C0Name);
+    char* pcName = NiGetViewerString_2(g_pcC878C0Name);
     pkArray->Add(pcName);
 }
 
@@ -937,9 +938,10 @@ void __cdecl DevCallbackMode(int, int);
 void __cdecl AddToTwoCounters(int, int, int);
 
 // @f3 0x00b28100
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: ParticleShader::SetupGeometryAlphaBlending | ParticleShader.obj | fnv360_0822_retail, objrun, low, conflict (bridge: BSShaderNoLighting::SetupGeometryAlphaBlending)
 // pdb params: apState
-void __stdcall FUN_00ba5e60(OutBa* a1)
+void __stdcall ParticleShader_SetupGeometryAlphaBlending(OutBa* a1)
 {
     InBaFull* p = reinterpret_cast<InBaFull*>(a1->fC);
     int bMatch = 0;
@@ -978,7 +980,7 @@ extern void (*DAT_011afe8c)(NiCollisionObject*, CollisionObjectCountContext*);
 // @fnv 0x00c69ee0
 // pdb: bhkWorld::RemoveObjects | bhkWorld.obj | fnv360_0822_retail, call_seq, medium, conflict (bridge: WeaponObject::~WeaponObject)
 // pdb params: apObject, abRecurse, abForce
-bool FUN_00c69ee0(NiAVObject* pkObject, bool bRecurse, bool bForce)
+bool bhkWorld_RemoveObjects(NiAVObject* pkObject, bool bRecurse, bool bForce)
 {
     bool bResult = false;
     if (pkObject && (bForce || C69EE0IsEnabled(pkObject)))
@@ -1128,7 +1130,7 @@ struct NiD3DPass_Standin : NiD3DPass
     }
 
     void FUN_00e802b0(unsigned int, StageReturn*);
-    void FUN_00e80190();
+    void NiPointer_OperatorAssign();
 
     void SetRenderState(unsigned int uiState, unsigned int uiValue, bool bSave)
     {
@@ -1153,7 +1155,7 @@ struct NiD3DPassPtr
         {
             if (--m_pObject->m_uiRefCount == 0)
             {
-                m_pObject->FUN_00e80190();
+                m_pObject->NiPointer_OperatorAssign();
             }
         }
     }
@@ -1165,7 +1167,7 @@ struct NiD3DPassPtr
             {
                 if (--m_pObject->m_uiRefCount == 0)
                 {
-                    m_pObject->FUN_00e80190();
+                    m_pObject->NiPointer_OperatorAssign();
                 }
             }
             m_pObject = ptr.m_pObject;
@@ -1269,11 +1271,11 @@ struct Transform
     Vec3 unk24;
     float unk30;
     void FUN_004b4880(Transform*);
-    Vec3* FUN_00524c40(Vec3*, const Vec3*);
+    Vec3* NiTransform_OperatorMultiply(Vec3*, const Vec3*);
 };
 struct Update
 {
-    void FUN_00e6fbb0(Transform*, int);
+    void NiDX9Renderer_SetModelTransform(Transform*, int);
 };
 struct Shader
 {
@@ -1523,7 +1525,7 @@ struct Obj
     Vec4 unkfc;
     Vec4 unk10c;
     Vec4 unk11c;
-    void FUN_00ba5ee0(Arg*);
+    void ParticleShader_SetupGeometryConstants(Arg*);
 };
 inline int isSource(Source* p)
 {
@@ -1537,22 +1539,22 @@ struct Transform_b28180
     float unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
     Vec3 unk24;
     float unk30;
-    void FUN_00477790(Transform_b28180*);
-    Vec3* FUN_004bbdf0(Vec3*, const Vec3*);
+    void NiTransform_Invert(Transform_b28180*);
+    Vec3* NiTransform_OperatorMultiply(Vec3*, const Vec3*);
 };
 struct Update_b28180
 {
-    void FUN_00874d00(Transform_b28180*, int);
+    void NiDX9Renderer_SetModelTransform(Transform_b28180*, int);
 };
 extern Geom** DAT_0116efd0;
 extern int DAT_01176170;
 inline int isCurrentSource(Source* p) { if (!p) return false; return p->unk1c == 16; }
 // pdb: ParticleShader::SetupGeometryConstants | ParticleShader.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apState
-void Obj::FUN_00ba5ee0(Arg* arg)
+void Obj::ParticleShader_SetupGeometryConstants(Arg* arg)
 {
     Geom* geom = *DAT_0116efd0;
-    reinterpret_cast<Update_b28180*>(unk18)->FUN_00874d00(reinterpret_cast<Transform_b28180*>(&geom->unk68), 0);
+    reinterpret_cast<Update_b28180*>(unk18)->NiDX9Renderer_SetModelTransform(reinterpret_cast<Transform_b28180*>(&geom->unk68), 0);
     Source* raw = arg->unk0c;
     Source* source = isCurrentSource(raw) ? raw : 0;
     if (source)
@@ -1567,9 +1569,9 @@ void Obj::FUN_00ba5ee0(Arg* arg)
         if (!source->unk6c)
         {
             Transform_b28180 transform;
-            reinterpret_cast<Transform_b28180*>(&geom->unk68)->FUN_00477790(&transform);
+            reinterpret_cast<Transform_b28180*>(&geom->unk68)->NiTransform_Invert(&transform);
             Vec3 result;
-            Vec3* __restrict moved = transform.FUN_004bbdf0(&result, &point);
+            Vec3* __restrict moved = transform.NiTransform_OperatorMultiply(&result, &point);
             point = *moved;
         }
         unkec.x = point.x;
@@ -1658,13 +1660,13 @@ class FUN_00c868b0_cls
     int unk00, unk04;
     C868_L2* m_08;
     void bhkSerializable_SaveBinary(C868_Iface* a1);
-    void FUN_00c868b0(C868_Iface* a1);
+    void bhkUnaryAction_SaveBinary(C868_Iface* a1);
 };
 
 // @fnv 0x00c868b0
 // pdb: bhkUnaryAction::SaveBinary | bhkUnaryAction.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arStream
-void FUN_00c868b0_cls::FUN_00c868b0(C868_Iface* a1)
+void FUN_00c868b0_cls::bhkUnaryAction_SaveBinary(C868_Iface* a1)
 {
     C868_L3* l3;
     if (this != 0 && m_08 != 0)
@@ -1726,13 +1728,13 @@ class RefObjC86D : public TESObjectDoorController
 
 // @f3 0x008f8dd0
 // pdb: bhkMouseSpringAction::CreateObject | bhkMouseSpringAction.obj | fnv360_0721_beta, objrun, medium
-RefObjC86D* __cdecl FUN_00c86de0()
+RefObjC86D* __cdecl bhkMouseSpringAction_CreateObject()
 {
     return new RefObjC86D;
 }
 
 
-void* __cdecl FUN_00aa13e0(unsigned int bytes);
+void* __cdecl NiMemObject_OperatorNew(unsigned int bytes);
 extern int DAT_0102016c;
 extern int DAT_0102009c;
 extern int DAT_0101ffcc;
@@ -1747,7 +1749,7 @@ class AllocatedNode
 
     static void* operator new(unsigned int n)
     {
-        return FUN_00aa13e0(n);
+        return NiMemObject_OperatorNew(n);
     }
     void FUN_00c87c30();
 
@@ -1807,7 +1809,7 @@ AllocatedNode* FUN_00c87010_cls::FUN_00c87010(FUN_00c86800_Table* p)
 {
     EnterCriticalSection(&DAT_010f3194);
     SpringNodePrivateC10* node = new SpringNodePrivateC10;
-    FUN_00c86800((int)node, p);
+    bhkUnaryAction_CopyMembers((int)node, p);
     LeaveCriticalSection(&DAT_010f3194);
     return reinterpret_cast<AllocatedNode*>(node);
 }
@@ -1928,10 +1930,10 @@ struct bhkUnaryActionS
     int unk00;
     int unk04;
     bhkWorldRefS* m_pWorld;
-    void FUN_00c86940(hkpActionS* action);
+    void bhkUnaryAction_ProcessEntity(hkpActionS* action);
 };
 // @f3 0x008f8a00
-// Proposed name (inferred, medium confidence): bhkUnaryAction::ProcessEntity
+// name: inferred, medium confidence: bhkUnaryAction::ProcessEntity
 struct F3ActionView
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -1996,7 +1998,7 @@ struct F3WorldView
 
 extern hkErrorS* DAT_010f3364;
 
-void bhkUnaryActionS::FUN_00c86940(hkpActionS* action)
+void bhkUnaryActionS::bhkUnaryAction_ProcessEntity(hkpActionS* action)
 {
     F3ActionView* pAction = (F3ActionView*)action;
     hkWorldHolderS* holder = this && m_pWorld ? m_pWorld->m_pHkObject : 0;
@@ -2488,14 +2490,14 @@ class FUN_00c86e80_t
 // @f3 0x008f8f30
 struct FUN_008f88e0_t
 {
-    void FUN_008f88e0(NiStream86* pkStream);
+    void bhkUnaryAction_LoadBinary(NiStream86* pkStream);
 };
 
 // pdb: bhkMouseSpringAction::SaveBinary | bhkMouseSpringAction.obj | fnv360_0721_beta, objrun, low, conflict (bridge: bhkMouseSpringAction::LoadBinary)
 // pdb params: arStream
 void FUN_00c86e80_t::FUN_00c86e80(NiStream86* pkStream)
 {
-    ((FUN_008f88e0_t*)this)->FUN_008f88e0(pkStream);
+    ((FUN_008f88e0_t*)this)->bhkUnaryAction_LoadBinary(pkStream);
     if (pkStream->m_bSameEndian == 1)
         return;
     int iSize;
@@ -2693,7 +2695,7 @@ class FUN_00c86f10_cls
     virtual void v2B();
     virtual void v2C();
     virtual volatile unsigned int* vGet(unsigned char* out);
-    void FUN_00c868b0(FUN_00c86f10_arg* a);
+    void bhkUnaryAction_SaveBinary(FUN_00c86f10_arg* a);
     void FUN_00c86f10(FUN_00c86f10_arg* a1);
 };
 
@@ -2722,7 +2724,7 @@ void FUN_00c86f10_cls::FUN_00c86f10(FUN_00c86f10_arg* a1)
             p[15] = _byteswap_ulong(p[15]);
         }
     }
-    FUN_00c868b0(a1);
+    bhkUnaryAction_SaveBinary(a1);
     if (a1->m_1e4 != 1)
     {
         volatile unsigned int* p = vGet((unsigned char*)&tmp);

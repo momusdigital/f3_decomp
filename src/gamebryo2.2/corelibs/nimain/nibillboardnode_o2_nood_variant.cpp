@@ -9,7 +9,7 @@ class NiBillboardNode
     virtual const NiRTTI* GetRTTI() const;
 };
 
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 class FUN_00a5ecb0
 {
   public:
@@ -71,12 +71,12 @@ class BillboardNode : public FUN_00a5ecb0
     }
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 // @fnv 0x00a7e770
 // pdb: NiBillboardNode::CreateObject | NiBillboardNode.obj | fnv360_0822_retail, objrun, medium
-BillboardNode* FUN_00a7e770()
+BillboardNode* NiBillboardNode_CreateObject()
 {
     return new BillboardNode;
 }

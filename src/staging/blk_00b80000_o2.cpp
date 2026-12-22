@@ -8,12 +8,13 @@ extern "C" void __cdecl operator delete(void*, unsigned int);
 struct FUN_00b81290_class
 {
     void __thiscall FUN_00b81130();
-    void* __thiscall FUN_00b81290(int);
+    void* __thiscall NiScreenGeometryData_ScalarDeletingDestructor(int);
 };
 // Calls FUN_00b81130, then deletes this with size 0x70 when flags has bit 0 set, and returns this.
 // @fnv 0x00b81290
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiScreenGeometryData::`scalar deleting destructor' | NiOldScreenSpace.obj | fnv360_0822_retail, objrun_prop, low
-void* __thiscall FUN_00b81290_class::FUN_00b81290(int flags)
+void* __thiscall FUN_00b81290_class::NiScreenGeometryData_ScalarDeletingDestructor(int flags)
 {
     FUN_00b81130();
     if (flags & 1)
@@ -40,7 +41,7 @@ FUN_00b8d580_Class* __thiscall FUN_00b8d580_Class::FUN_00b8d580(unsigned int aui
     return this;
 }
 
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 
 void __cdecl operator delete(void* p, unsigned int size);
 
@@ -50,13 +51,14 @@ void __cdecl operator delete(void* p, unsigned int size);
 
 struct FUN_00b924d0_class
 {
-    FUN_00b924d0_class* __thiscall FUN_00b924d0(bool b);
+    FUN_00b924d0_class* __thiscall ImageSpaceShaderTextureMask_ScalarDeletingDestructor(bool b);
 };
 
 // Calls FUN_00b92450, then frees this with operator delete when b has bit 0 set, and returns this.
 // @fnv 0x00b924d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: ImageSpaceShaderTextureMask::`scalar deleting destructor' | ImageSpaceManager.obj | fnv360_0822_retail, objrun_prop, low
-FUN_00b924d0_class* __thiscall FUN_00b924d0_class::FUN_00b924d0(bool abFree)
+FUN_00b924d0_class* __thiscall FUN_00b924d0_class::ImageSpaceShaderTextureMask_ScalarDeletingDestructor(bool abFree)
 {
     FUN_00b92450();
     if (abFree & 1)
@@ -80,16 +82,16 @@ extern "C" void __cdecl _delete(void* p, size_t size);
 
 struct FUN_00b9b380_class
 {
-    void FUN_00b9aa80();
-    FUN_00b9b380_class* FUN_00b9b380(int a);
+    void TallGrassShaderProperty_Destructor();
+    FUN_00b9b380_class* TallGrassShaderProperty_ScalarDeletingDestructor(int a);
 };
 
-// Calls FUN_00b9aa80, then deletes this (size 0x98) when bit 0 of a is set, and returns this.
+// Calls TallGrassShaderProperty_Destructor, then deletes this (size 0x98) when bit 0 of a is set, and returns this.
 // @fnv 0x00b9b380
 // pdb: TallGrassShaderProperty::`scalar deleting destructor' | TallGrassShaderProperty.obj | fnv360_0822_retail, objrun_prop, medium
-FUN_00b9b380_class* FUN_00b9b380_class::FUN_00b9b380(int aiFlags)
+FUN_00b9b380_class* FUN_00b9b380_class::TallGrassShaderProperty_ScalarDeletingDestructor(int aiFlags)
 {
-    FUN_00b9aa80();
+    TallGrassShaderProperty_Destructor();
     if (aiFlags & 1)
         _delete(this, 0x98);
     return this;
@@ -133,7 +135,7 @@ FUN_00b8d6c0_class* __thiscall FUN_00b8d6c0_class::FUN_00b8d6c0(int aiFlags)
 {
     *(int*)this = (int)&DAT_010b06c0;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b06a0;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (aiFlags & 1)
         _delete(this, 0xd0);
     return this;
@@ -180,7 +182,7 @@ FUN_00b8d950_class* __thiscall FUN_00b8d950_class::FUN_00b8d950(bool abFree)
 {
     *(int*)this = (int)&DAT_010b0a00;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b09dc;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if ((int)abFree & 1)
         _delete(this, 0xd0);
     return this;
@@ -214,7 +216,7 @@ FUN_00b8d990::FUN_00b8d990()
 
 extern int DAT_010b0b78;
 extern int DAT_010b0b98;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 void __cdecl operator delete(void* p, unsigned int size);
 
 struct FUN_00b8daa0_class
@@ -230,7 +232,7 @@ void* __thiscall FUN_00b8daa0_class::FUN_00b8daa0(bool abFree)
 {
     vtbl = (int*)&DAT_010b0b98;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b0b78;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         operator delete(this, 0xd0);
     return this;
@@ -249,7 +251,7 @@ FUN_00b8dbf0_Class* __thiscall FUN_00b8dbf0_Class::FUN_00b8dbf0(bool abFree)
 {
     *(void**)this = &DAT_010b0d40;
     *(void**)((char*)this + 0x6c) = &DAT_010b0d1c;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return this;
@@ -258,7 +260,7 @@ FUN_00b8dbf0_Class* __thiscall FUN_00b8dbf0_Class::FUN_00b8dbf0(bool abFree)
 extern "C" void __cdecl _delete(void*, unsigned int);
 extern int DAT_010b0e9c;
 extern int DAT_010b0ec0;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 struct FUN_00b8dd40_class
 {
     FUN_00b8dd40_class* __thiscall FUN_00b8dd40(bool flag);
@@ -269,7 +271,7 @@ FUN_00b8dd40_class* __thiscall FUN_00b8dd40_class::FUN_00b8dd40(bool abFree)
 {
     *reinterpret_cast<int**>(this) = &DAT_010b0ec0;
     *reinterpret_cast<int**>(reinterpret_cast<char*>(this) + 0x6c) = &DAT_010b0e9c;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return this;
@@ -289,14 +291,14 @@ FUN_00b8de90_Class* __thiscall FUN_00b8de90_Class::FUN_00b8de90(bool abFree)
 {
     *(int*)this = (int)&DAT_010b1040;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b101c;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return this;
 }
 
 extern "C" void __cdecl _delete(void*, unsigned int);
-void __cdecl FUN_00c03a20();
+void __cdecl ImageSpaceShader_Destructor();
 extern "C" int DAT_010b119c;
 extern "C" int DAT_010b11c0;
 
@@ -311,7 +313,7 @@ int* __thiscall FUN_00b8dfe0_class::FUN_00b8dfe0(bool abFree)
 {
     *(int**)(this) = &DAT_010b11c0;
     *(int**)((char*)this + 0x6c) = &DAT_010b119c;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return (int*)this;
@@ -333,7 +335,7 @@ struct ImageSpaceEffectShader
 
 extern int DAT_010b1340;
 extern int DAT_010b1320;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 struct FUN_00b8e130_class
 {
     FUN_00b8e130_class* __thiscall FUN_00b8e130(bool flag);
@@ -344,14 +346,14 @@ FUN_00b8e130_class* __thiscall FUN_00b8e130_class::FUN_00b8e130(bool abFree)
 {
     *(int*)this = (int)&DAT_010b1340;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b1320;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         operator delete(this, 0xd0);
     return this;
 }
 
 extern "C" void __cdecl _delete(void* p, unsigned int size);
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 
 namespace fnv_00b8e2c0 {
 extern int DAT_010b1640;
@@ -417,7 +419,7 @@ FUN_00b8ee20_class::FUN_00b8ee20_class()
 extern "C" void __cdecl _delete(void*, unsigned int);
 extern int DAT_010b211c;
 extern int DAT_010b2140;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 struct FUN_00b8ef60_class
 {
     int m_vtbl;
@@ -429,17 +431,17 @@ FUN_00b8ef60_class* __thiscall FUN_00b8ef60_class::FUN_00b8ef60(bool abFree)
 {
     m_vtbl = (int)&DAT_010b2140;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b211c;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return this;
 }
 
 extern "C" void __cdecl _delete(void* p, unsigned int size);
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 
 extern "C" void __cdecl _delete(void*, unsigned int);
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 
 extern int DAT_010b25f0;
 extern int DAT_010b2610;
@@ -453,7 +455,7 @@ int* __thiscall FUN_00b8f470_class::FUN_00b8f470(bool abFree)
 {
     *reinterpret_cast<int**>(this) = &DAT_010b2610;
     *reinterpret_cast<int**>(reinterpret_cast<char*>(this) + 0x6c) = &DAT_010b25f0;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         operator delete(this, 0xd0);
     return reinterpret_cast<int*>(this);
@@ -468,14 +470,14 @@ struct FUN_00b8f620_class
     void* m_06c;
     void* __thiscall FUN_00b8f620(bool flag);
 };
-// Sets the vtbl and the pointer at offset 0x6c, calls FUN_00c03a20, and deletes this with size 208 when flag bit 0 is set.
+// Sets the vtbl and the pointer at offset 0x6c, calls ImageSpaceShader_Destructor, and deletes this with size 208 when flag bit 0 is set.
 // @fnv 0x00b8f620
 // Proposed name (inferred, low confidence): ImageSpaceShaderNull::ScalarDeletingDestructor
 void* __thiscall FUN_00b8f620_class::FUN_00b8f620(bool abDelete)
 {
     vtbl = &DAT_010b27a8;
     *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x6c) = &DAT_010b2784;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abDelete & 1)
         _delete(this, 208);
     return this;
@@ -508,7 +510,7 @@ FUN_00b8f660::FUN_00b8f660()
 }  // namespace fnv_00b8f660
 
 extern "C" void __cdecl _delete(void*, unsigned int);
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 extern "C" void* DAT_010b28fc;
 extern "C" void* DAT_010b2920;
 
@@ -521,7 +523,7 @@ void* __thiscall FUN_00b8f6d0_class::FUN_00b8f6d0(bool abFree)
 {
     *(void**)this = &DAT_010b2920;
     *(void**)((char*)this + 0x6c) = &DAT_010b28fc;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return this;
@@ -532,7 +534,7 @@ extern "C" void __cdecl _delete(void* p, unsigned int size);
 extern "C" void __cdecl _delete(void*, unsigned int);
 extern "C" int DAT_010b2bec;
 extern "C" int DAT_010b2c10;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 struct FUN_00b8f8f0_class
 {
     FUN_00b8f8f0_class* __thiscall FUN_00b8f8f0(bool flag);
@@ -543,7 +545,7 @@ FUN_00b8f8f0_class* __thiscall FUN_00b8f8f0_class::FUN_00b8f8f0(bool abFree)
 {
     *(int*)this = (int)&DAT_010b2c10;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b2bec;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return this;
@@ -585,7 +587,7 @@ struct FUN_00b8fa40_class
     int vtbl;
     int m_00b2d8c;
     int m_00b2db0;
-    void __thiscall FUN_00c03a20();
+    void __thiscall ImageSpaceShader_Destructor();
     FUN_00b8fa40_class(bool flag);
     ~FUN_00b8fa40_class();
 };
@@ -596,7 +598,7 @@ FUN_00b8fa40_class::FUN_00b8fa40_class(bool abDelete)
 {
     vtbl = (int)&DAT_010b2db0;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b2d8c;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abDelete & 1)
         operator delete(this, 0xd0);
 }
@@ -640,7 +642,7 @@ void* __thiscall FUN_00b8fba0_class::FUN_00b8fba0(int aiFlags)
 {
     *(int*)this = (int)&DAT_010b2f50;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b2f30;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (aiFlags & 1)
         _delete(this, 0xd0);
     return this;
@@ -671,7 +673,7 @@ FUN_00b8fbe0::FUN_00b8fbe0()
 
 extern int DAT_010b30c0;
 extern int DAT_010b30e0;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 struct FUN_00b8fd00_Class
 {
     FUN_00b8fd00_Class* __thiscall FUN_00b8fd00(bool flag);
@@ -682,7 +684,7 @@ FUN_00b8fd00_Class* __thiscall FUN_00b8fd00_Class::FUN_00b8fd00(bool abFree)
 {
     *(int*)this = (int)&DAT_010b30e0;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b30c0;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         operator delete(this, 0xd0);
     return this;
@@ -726,7 +728,7 @@ FUN_00b8fe60_class* __thiscall FUN_00b8fe60_class::FUN_00b8fe60(bool abFree)
 {
     *(int*)this = (int)&DAT_010b3268;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b3244;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         operator delete(this, 0xd0);
     return this;
@@ -773,7 +775,7 @@ FUN_00b8ffb0_class* __thiscall FUN_00b8ffb0_class::FUN_00b8ffb0(bool abFree)
 {
     *(int*)this = (int)&DAT_010b33f0;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b33cc;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if ((unsigned char)abFree & 1)
         _delete(this, 0xd0);
     return this;
@@ -823,7 +825,7 @@ extern int DAT_010b4c68;
 struct FUN_00b91780_shell
 {
     int* vtbl;
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
     FUN_00b91780_shell* __thiscall FUN_00b91780(bool flag);
 };
 
@@ -833,7 +835,7 @@ FUN_00b91780_shell* __thiscall FUN_00b91780_shell::FUN_00b91780(bool abFree)
 {
     vtbl = &DAT_010b4c68;
     *(int**)((char*)this + 0x6c) = &DAT_010b4c48;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return this;
@@ -871,7 +873,7 @@ FUN_00b917c0::FUN_00b917c0()
 extern "C" void __cdecl _delete(void*, unsigned int);
 extern int DAT_010b4de8;
 extern int DAT_010b4dc8;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 struct FUN_00b918c0_Class
 {
     int __thiscall FUN_00b918c0(bool flag);
@@ -882,7 +884,7 @@ int FUN_00b918c0_Class::FUN_00b918c0(bool abFree)
 {
     *(int*)this = (int)&DAT_010b4de8;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b4dc8;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return (int)this;
@@ -926,7 +928,7 @@ void* __thiscall FUN_00b91a00_Class::FUN_00b91a00(bool abFree)
 {
     *(void**)this = &DAT_010b4f80;
     *(void**)((char*)this + 0x6c) = &DAT_010b4f60;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         operator delete(this, 0xd0);
     return this;
@@ -935,7 +937,7 @@ void* __thiscall FUN_00b91a00_Class::FUN_00b91a00(bool abFree)
 extern "C" void __cdecl _delete(void*, unsigned int);
 extern void* DAT_010b52c0;
 extern void* DAT_010b52a0;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 struct FUN_00b91cb0_class
 {
     void* vtbl;
@@ -943,14 +945,14 @@ struct FUN_00b91cb0_class
     void* m_6c;
     FUN_00b91cb0_class* __thiscall FUN_00b91cb0(unsigned char flag);
 };
-// Resets the vtbl and m_6c pointers, calls FUN_00c03a20, and frees this with _delete when flag bit 0 is set, returning this.
+// Resets the vtbl and m_6c pointers, calls ImageSpaceShader_Destructor, and frees this with _delete when flag bit 0 is set, returning this.
 // @fnv 0x00b91cb0
 // Proposed name (inferred, low confidence): ImageSpaceShaderMotionBlur::ScalarDeletingDestructor
 FUN_00b91cb0_class* __thiscall FUN_00b91cb0_class::FUN_00b91cb0(unsigned char flag)
 {
     vtbl = &DAT_010b52c0;
     m_6c = &DAT_010b52a0;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (flag & 1)
         _delete(this, 0xd0);
     return this;
@@ -1050,7 +1052,7 @@ FUN_00b91e40::FUN_00b91e40()
 }
 }  // namespace fnv_00b91e40
 
-void __cdecl FUN_00c03a20();
+void __cdecl ImageSpaceShader_Destructor();
 extern int DAT_010b5640;
 extern int DAT_010b5620;
 struct FUN_00b91f50_class
@@ -1064,7 +1066,7 @@ FUN_00b91f50_class* __thiscall FUN_00b91f50_class::FUN_00b91f50(bool abFree)
 {
     vtbl = &DAT_010b5640;
     *(void**)((char*)this + 0x6c) = &DAT_010b5620;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         operator delete(this, 0xd0);
     return this;
@@ -1098,7 +1100,7 @@ FUN_00b92180::FUN_00b92180()
 
 extern int DAT_010b57b0;
 extern int DAT_010b57d0;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 void __cdecl operator delete(void* p, unsigned int size);
 struct FUN_00b92290_shell
 {
@@ -1110,14 +1112,14 @@ FUN_00b92290_shell* __thiscall FUN_00b92290_shell::FUN_00b92290(bool abFree)
 {
     *(int*)this = (int)&DAT_010b57d0;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b57b0;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         operator delete(this, 0xd0);
     return this;
 }
 
 extern "C" void __cdecl _delete(void* p, unsigned int size);
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 
 namespace fnv_00b92690 {
 extern int DAT_010b5cb8;
@@ -1149,7 +1151,7 @@ FUN_00b92690::FUN_00b92690()
 extern "C" void __cdecl _delete(void*, unsigned int);
 extern void* DAT_010b5cb8;
 extern void* DAT_010b5c94;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 struct FUN_00b927a0_class
 {
     void* __thiscall FUN_00b927a0(bool b);
@@ -1159,7 +1161,7 @@ void* __thiscall FUN_00b927a0_class::FUN_00b927a0(bool abFree)
 {
     *(void***)this = &DAT_010b5cb8;
     *(void**)((char*)this + 0x6c) = &DAT_010b5c94;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return this;
@@ -1195,7 +1197,7 @@ FUN_00b927e0::FUN_00b927e0()
 extern "C" void __cdecl _delete(void* p, unsigned int size);
 extern int DAT_010b5ea8;
 extern int DAT_010b5e84;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 
 struct FUN_00b928f0_shell
 {
@@ -1205,14 +1207,14 @@ struct FUN_00b928f0_shell
     FUN_00b928f0_shell(bool del);
 };
 
-// Sets the vtable and field_6c pointers, calls FUN_00c03a20, and deletes this with size 0xd0 when del is set.
+// Sets the vtable and field_6c pointers, calls ImageSpaceShader_Destructor, and deletes this with size 0xd0 when del is set.
 // @fnv 0x00b928f0
 // Proposed name (inferred, low confidence): ImageSpaceShaderWaterTexOffset::ScalarDeletingDestructor
 FUN_00b928f0_shell::FUN_00b928f0_shell(bool abDelete)
 {
     vtbl = &DAT_010b5ea8;
     field_6c = &DAT_010b5e84;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abDelete & 1)
         _delete(this, 0xd0);
 }
@@ -1254,20 +1256,20 @@ struct FUN_00b92a40_class
     FUN_00b92a40_class* __thiscall FUN_00b92a40(bool b);
 };
 
-// Sets the vtbl and unk6c pointers, calls FUN_00c03a20, and if b bit 0 is set deletes this with size 0xd0.
+// Sets the vtbl and unk6c pointers, calls ImageSpaceShader_Destructor, and if b bit 0 is set deletes this with size 0xd0.
 // @fnv 0x00b92a40
 // Proposed name (inferred, low confidence): ImageSpaceShaderWaterWadingRipple::ScalarDeletingDestructor
 FUN_00b92a40_class* __thiscall FUN_00b92a40_class::FUN_00b92a40(bool abDelete)
 {
     vtbl = &DAT_010b6048;
     unk6c = &DAT_010b6028;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abDelete & 1)
         _delete(this, 0xd0);
     return this;
 }
 
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 
 namespace fnv_00b92ee0 {
 struct ImageSpaceEffectShader
@@ -1297,7 +1299,7 @@ FUN_00b92ee0_class::FUN_00b92ee0_class()
 }  // namespace fnv_00b92ee0
 
 extern "C" void __cdecl _delete(void* p, unsigned int size);
-void __cdecl FUN_00c03a20();
+void __cdecl ImageSpaceShader_Destructor();
 extern "C" void* DAT_010b66cc;
 extern "C" void* DAT_010b66f0;
 
@@ -1334,14 +1336,14 @@ struct FUN_00b92ff0_class
     FUN_00b92ff0_class* __thiscall FUN_00b92ff0(bool flag);
 };
 
-// Sets the vtable and m_006c, calls FUN_00c03a20, and if flag bit 0 is set frees this with size 0xd0.
+// Sets the vtable and m_006c, calls ImageSpaceShader_Destructor, and if flag bit 0 is set frees this with size 0xd0.
 // @fnv 0x00b92ff0
 // Proposed name (inferred, low confidence): ImageSpaceShaderWaterDisplacement::ScalarDeletingDestructor
 FUN_00b92ff0_class* __thiscall FUN_00b92ff0_class::FUN_00b92ff0(bool abFree)
 {
     *reinterpret_cast<void***>(this) = &DAT_010b66f0;
     m_006c = &DAT_010b66cc;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return this;
@@ -1350,7 +1352,7 @@ FUN_00b92ff0_class* __thiscall FUN_00b92ff0_class::FUN_00b92ff0(bool abFree)
 extern "C" void __cdecl _delete(void*, unsigned int);
 extern int DAT_010b687c;
 extern int DAT_010b68a0;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 
 namespace fnv_00b93180 {
 struct ImageSpaceEffectShader
@@ -1367,23 +1369,24 @@ struct NiTPrimitiveArray_ImageSpaceTexture___
 extern int DAT_010b6a20;
 extern int DAT_010b6a40;
 extern "C" void __cdecl _delete(void*, unsigned int);
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 struct FUN_00b93290_shell
 {
     int* vft;
     int f1[26];
     int* f27;
-    void __thiscall FUN_00c03a20();
-    FUN_00b93290_shell* __thiscall FUN_00b93290(bool flag);
+    void __thiscall ImageSpaceShader_Destructor();
+    FUN_00b93290_shell* __thiscall BSImagespaceShaderGreyScale_VectorDeletingDestructor(bool flag);
 };
-// Sets the vtable and f27 pointers, calls FUN_00c03a20, and if flag bit 0 is set deletes this with size 0xd0, returning this.
+// Sets the vtable and f27 pointers, calls ImageSpaceShader_Destructor, and if flag bit 0 is set deletes this with size 0xd0, returning this.
 // @fnv 0x00b93290
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSImagespaceShaderGreyScale::`vector deleting destructor' | ImageSpaceManager.obj | tesv_win, objopen_prop, low
-FUN_00b93290_shell* __thiscall FUN_00b93290_shell::FUN_00b93290(bool abFree)
+FUN_00b93290_shell* __thiscall FUN_00b93290_shell::BSImagespaceShaderGreyScale_VectorDeletingDestructor(bool abFree)
 {
     vft = &DAT_010b6a40;
     f27 = &DAT_010b6a20;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return this;
@@ -1392,7 +1395,7 @@ FUN_00b93290_shell* __thiscall FUN_00b93290_shell::FUN_00b93290(bool abFree)
 extern "C" void __cdecl _delete(void*, unsigned int);
 extern int DAT_010b6bb8;
 extern int DAT_010b6bd8;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 struct FUN_00b933e0_class
 {
     int vtbl;
@@ -1404,7 +1407,7 @@ FUN_00b933e0_class* __thiscall FUN_00b933e0_class::FUN_00b933e0(bool abFree)
 {
     *(int**)this = &DAT_010b6bd8;
     *(int**)((char*)this + 0x6c) = &DAT_010b6bb8;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return this;
@@ -1413,7 +1416,7 @@ FUN_00b933e0_class* __thiscall FUN_00b933e0_class::FUN_00b933e0(bool abFree)
 extern "C" void __cdecl _delete(void*, unsigned int);
 extern int DAT_010b6d90;
 extern int DAT_010b6d70;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 struct FUN_00b93710_class
 {
     int __thiscall FUN_00b93710(bool flag);
@@ -1424,7 +1427,7 @@ int __thiscall FUN_00b93710_class::FUN_00b93710(bool abFree)
 {
     *(int*)this = (int)&DAT_010b6d90;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b6d70;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return (int)this;
@@ -1433,7 +1436,7 @@ int __thiscall FUN_00b93710_class::FUN_00b93710(bool abFree)
 extern "C" void __cdecl _delete(void*, unsigned int);
 extern int DAT_010b6f38;
 extern int DAT_010b6f14;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 struct FUN_00b93a60_shell
 {
     FUN_00b93a60_shell* __thiscall FUN_00b93a60(bool flag);
@@ -1444,7 +1447,7 @@ FUN_00b93a60_shell* __thiscall FUN_00b93a60_shell::FUN_00b93a60(bool abFree)
 {
     *(int**)this = &DAT_010b6f38;
     *(int**)((char*)this + 0x6c) = &DAT_010b6f14;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return this;
@@ -1453,7 +1456,7 @@ FUN_00b93a60_shell* __thiscall FUN_00b93a60_shell::FUN_00b93a60(bool abFree)
 extern "C" void __cdecl _delete(void*, unsigned int);
 extern int DAT_010b70b8;
 extern int DAT_010b70d8;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 struct FUN_00b93bb0_class
 {
     void* __thiscall FUN_00b93bb0(bool flag);
@@ -1464,7 +1467,7 @@ void* __thiscall FUN_00b93bb0_class::FUN_00b93bb0(bool abFree)
 {
     *(int*)this = (int)&DAT_010b70d8;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b70b8;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return this;
@@ -1500,12 +1503,12 @@ FUN_00b93bf0::FUN_00b93bf0()
 
 extern int DAT_010b7258;
 extern int DAT_010b7278;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 struct FUN_00b93d00_Class
 {
     int* m_vtbl;
     int* m_6c;
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
     FUN_00b93d00_Class* __thiscall FUN_00b93d00(bool flag);
 };
 // @fnv 0x00b93d00
@@ -1514,7 +1517,7 @@ FUN_00b93d00_Class* __thiscall FUN_00b93d00_Class::FUN_00b93d00(bool abFree)
 {
     m_vtbl = &DAT_010b7278;
     *(int**)((char*)this + 0x6c) = &DAT_010b7258;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         operator delete(this, 0xd0);
     return this;
@@ -1559,7 +1562,7 @@ FUN_00b93e50_class* __thiscall FUN_00b93e50_class::FUN_00b93e50(bool abFree)
 {
     *(int**)this = &DAT_010b7418;
     *(int**)((char*)this + 0x6c) = &DAT_010b73f4;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return this;
@@ -1568,10 +1571,10 @@ FUN_00b93e50_class* __thiscall FUN_00b93e50_class::FUN_00b93e50(bool abFree)
 extern "C" void __cdecl _delete(void*, unsigned int);
 extern "C" int DAT_010b7578;
 extern "C" int DAT_010b7598;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 
 extern "C" void __cdecl _delete(void*, unsigned int);
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 
 extern int DAT_010b78b8;
 extern int DAT_010b7898;
@@ -1605,7 +1608,7 @@ FUN_00b94280_class::FUN_00b94280_class()
 extern "C" void __cdecl _delete(void*, unsigned int);
 extern int DAT_010b7a50;
 extern int DAT_010b7a2c;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 
 struct FUN_00b94390_class
 {
@@ -1618,7 +1621,7 @@ FUN_00b94390_class* __thiscall FUN_00b94390_class::FUN_00b94390(bool abFree)
 {
     *reinterpret_cast<int**>(this) = &DAT_010b7a50;
     *reinterpret_cast<int**>(reinterpret_cast<char*>(this) + 0x6c) = &DAT_010b7a2c;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
         _delete(this, 0xd0);
     return this;
@@ -1627,7 +1630,7 @@ FUN_00b94390_class* __thiscall FUN_00b94390_class::FUN_00b94390(bool abFree)
 extern "C" void __cdecl _delete(void*, unsigned int);
 extern int DAT_010b7bf0;
 extern int DAT_010b7bcc;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 
 struct FUN_00b9cfd0_class
 {
@@ -1756,7 +1759,7 @@ struct FUN_00b8ded0 : ImageSpaceEffectShader
 {
     int m_00b2d8c;
     int m_00b2db0;
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
     FUN_00b8ded0();
     ~FUN_00b8ded0();
 };
@@ -1889,23 +1892,23 @@ void __thiscall FUN_00b8cad0_class::SetValue(int value)
 
 extern int DAT_010b083c;
 extern int DAT_010b0860;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 extern "C" void __cdecl _delete(void*, unsigned int);
 struct FUN_00b8d810_class
 {
     int* vtbl;
     int m_00b083c;
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
     FUN_00b8d810_class(unsigned char flag);
 };
-// Sets the vtable and a pointer at offset 0x6c, calls FUN_00c03a20, and frees this with size 0xd0 when flag bit 0 is set.
+// Sets the vtable and a pointer at offset 0x6c, calls ImageSpaceShader_Destructor, and frees this with size 0xd0 when flag bit 0 is set.
 // @fnv 0x00b8d810
 // Proposed name (inferred, low confidence): ImageSpaceShaderBlend::ScalarDeletingDestructor
 FUN_00b8d810_class::FUN_00b8d810_class(unsigned char flag)
 {
     vtbl = &DAT_010b0860;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b083c;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (flag & 1)
         _delete(this, 0xd0);
 }
@@ -1928,7 +1931,7 @@ FUN_00b8dd80_Class::FUN_00b8dd80_Class()
 
 extern int DAT_010b5460;
 extern int DAT_010b5480;
-void FUN_00c03a20();
+void ImageSpaceShader_Destructor();
 extern "C" void __cdecl _delete(void*, unsigned int);
 
 extern int _data_011c16bc;
@@ -2039,12 +2042,12 @@ extern MemoryManager _g_memoryManager;
 struct FUN_00b9b930_class
 {
     void __thiscall FUN_00b9b450();
-    FUN_00b9b930_class* __thiscall FUN_00b9b930(bool del);
+    FUN_00b9b930_class* __thiscall ExtraCellCanopyShadowMask_ScalarDeletingDestructor(bool del);
 };
 // Calls FUN_00b9b450, then frees this via _g_memoryManager if del is set, and returns this.
 // @fnv 0x00b9b930
 // pdb: ExtraCellCanopyShadowMask::`scalar deleting destructor' | ExtraDataCell.obj | fnv360_0822_retail, vtable, medium
-FUN_00b9b930_class* FUN_00b9b930_class::FUN_00b9b930(bool abDelete)
+FUN_00b9b930_class* FUN_00b9b930_class::ExtraCellCanopyShadowMask_ScalarDeletingDestructor(bool abDelete)
 {
     FUN_00b9b450();
     if (abDelete & 1)
@@ -2204,16 +2207,16 @@ struct FUN_00b812b0_class
     FNVRefCounted* m_refs[2];
     int m_68;
     int unk6c;
-    void __thiscall FUN_00ba8b10(FUN_00b812b0_class* dst, int flag);
-    void __thiscall FUN_00b812b0(FUN_00b812b0_class* dst, int flag);
+    void __thiscall BSShaderProperty_CopyMembers(FUN_00b812b0_class* dst, int flag);
+    void __thiscall BSShaderBloodSplatterProperty_CopyMembers(FUN_00b812b0_class* dst, int flag);
 };
 
 // @fnv 0x00b812b0
 // pdb: BSShaderBloodSplatterProperty::CopyMembers | BSShaderBloodSplatterProperty.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: pDest, arCloneData
-void FUN_00b812b0_class::FUN_00b812b0(FUN_00b812b0_class* dst, int flag)
+void FUN_00b812b0_class::BSShaderBloodSplatterProperty_CopyMembers(FUN_00b812b0_class* dst, int flag)
 {
-    FUN_00ba8b10(dst, flag);
+    BSShaderProperty_CopyMembers(dst, flag);
     for (int i = 0; i < 2; i++)
     {
         FNVRefCounted* pOldRef = dst->m_refs[i];
@@ -3152,11 +3155,11 @@ struct S_00b8d8c0_Cls
     virtual void v148()
     {}
     virtual void v14c();
-    void FUN_00b8d8c0();
+    void ImageSpaceShaderBlur_ReloadShaders();
 };
 // @fnv 0x00b8d8c0
 // pdb: ImageSpaceShaderBlur::ReloadShaders | ImageSpaceManager.obj | fnv360_0822_retail, ustr, medium
-void S_00b8d8c0_Cls::FUN_00b8d8c0()
+void S_00b8d8c0_Cls::ImageSpaceShaderBlur_ReloadShaders()
 {
     S_00b8d8c0_Desc s1;
     S_00b8d8c0_Desc s2;
@@ -4252,7 +4255,7 @@ void FUN_00b8e1e0_cls::InitBlur15Shader()
 
 extern int DAT_010b1fb0;
 extern int DAT_010b1f8c;
-extern "C" void __cdecl FUN_00aa1460(void*, unsigned int);
+extern "C" void __cdecl NiMemObject_OperatorDelete(void*, unsigned int);
 struct Shader
 {
     int* vtable;
@@ -4283,7 +4286,7 @@ struct Shader
     int field_64;
     int field_68;
     int* vtable_6c;
-    void __thiscall FUN_00c03a20();
+    void __thiscall ImageSpaceShader_Destructor();
     Shader* __thiscall DestroyShader(unsigned char flags);
 };
 // @fnv 0x00b8ede0
@@ -4291,9 +4294,9 @@ Shader* Shader::DestroyShader(unsigned char flags)
 {
     vtable = &DAT_010b1fb0;
     vtable_6c = &DAT_010b1f8c;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (flags & 1)
-        FUN_00aa1460(this, 0xd0);
+        NiMemObject_OperatorDelete(this, 0xd0);
     return this;
 }
 
@@ -5269,12 +5272,12 @@ struct FUN_00b8fc50_cls
     virtual void v144();
     virtual void v148();
     virtual void v14c();
-    void FUN_00b8fc50();
+    void ImageSpaceShaderRadialBlurHigh_ReloadShaders();
 };
 // Fills two shader parameter blocks (base.v.hlsl/TEX2 and RadialBlur.p.hlsl/NUM_STEPS=10.0f), passes them to v13c with RBLURH/vs_1_1/ps_2_0, then calls v14c.
 // @fnv 0x00b8fc50
 // pdb: ImageSpaceShaderRadialBlurHigh::ReloadShaders | ImageSpaceManager.obj | fnv360_0822_retail, ustr, medium
-void FUN_00b8fc50_cls::FUN_00b8fc50()
+void FUN_00b8fc50_cls::ImageSpaceShaderRadialBlurHigh_ReloadShaders()
 {
     unsigned int f[0x26];
     f[0x13] = (unsigned int)"imagespace\\1x\\v\\base.v.hlsl";
@@ -5431,8 +5434,8 @@ void FUN_00b8fdb0_cls::CreateDepthOfFieldMaskShader()
 
 extern int DAT_010b4ad0;
 extern int DAT_010b4aac;
-extern "C" void __cdecl FUN_00aa1460(void*, unsigned int);
-void FUN_00c03a20();
+extern "C" void __cdecl NiMemObject_OperatorDelete(void*, unsigned int);
+void ImageSpaceShader_Destructor();
 struct ImageSpacePass
 {
     int* primaryVtable;
@@ -5470,9 +5473,9 @@ ImageSpacePass* ImageSpacePass::FUN_00b91640(unsigned char abFree)
 {
     primaryVtable = &DAT_010b4ad0;
     secondaryVtable = &DAT_010b4aac;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (abFree & 1)
-        FUN_00aa1460(this, 0xd0);
+        NiMemObject_OperatorDelete(this, 0xd0);
     return this;
 }
 
@@ -7534,12 +7537,13 @@ class FUN_00b92e00_cls
     virtual void v51();
     virtual void v52();
     virtual void v53();
-    void FUN_00b92e00();
+    void ImageSpaceShaderWaterRainHeightmap_ReloadShaders();
 };
 
 // @fnv 0x00b92e00
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: ImageSpaceShaderWaterRainHeightmap::ReloadShaders | ImageSpaceManager.obj | fnv360_0822_retail, ustr, low, conflict (skyrim: BSImagespaceShaderWaterRainHeightmap::GetImagespaceFXMacros)
-void FUN_00b92e00_cls::FUN_00b92e00()
+void FUN_00b92e00_cls::ImageSpaceShaderWaterRainHeightmap_ReloadShaders()
 {
     FUN_00b92e00_frame f;
     f.unk4C = "water\\2_ab\\v\\displace.v.hlsl";
@@ -7924,12 +7928,12 @@ class FUN_00b931f0_cls
     virtual void v51();
     virtual void v52();
     virtual void v53();
-    void FUN_00b931f0();
+    void ImageSpaceShaderWaterDisplacementNormals_ReloadShaders();
 };
 
 // @fnv 0x00b931f0
 // pdb: ImageSpaceShaderWaterDisplacementNormals::ReloadShaders | ImageSpaceManager.obj | fnv360_0822_retail, ustr, medium
-void FUN_00b931f0_cls::FUN_00b931f0()
+void FUN_00b931f0_cls::ImageSpaceShaderWaterDisplacementNormals_ReloadShaders()
 {
     FUN_00b931f0_frame f;
     f.unk4C = "water\\2_ab\\v\\displace.v.hlsl";
@@ -8185,7 +8189,7 @@ struct Pass_b93420
     }
 };
 
-void FUN_00e804d0(Pass_b93420** pp);
+void NiD3DPass_CreateNewPass(Pass_b93420** pp);
 void ConfigureBeamStage(StageReturn* stage, unsigned int index, int a, int b, int c);
 
 struct Shader_b93420
@@ -8333,7 +8337,7 @@ struct Shader_b93420
 bool Shader_b93420::FUN_00b93420()
 {
     StageReturnRef stage;
-    FUN_00e804d0(&m_pRenderPass);
+    NiD3DPass_CreateNewPass(&m_pRenderPass);
     for (unsigned int i = 0; i < m_usStageCount; i++)
     {
         AssignStageFromPool(stage.m_p);
@@ -8734,12 +8738,12 @@ class FUN_00b93b10_cls
     virtual void v82();
     virtual void v83();
 
-    void FUN_00b93b10();
+    void ImageSpaceShaderWaterFFTHorizontalScramble_ReloadShaders();
 };
 
 // @fnv 0x00b93b10
 // pdb: ImageSpaceShaderWaterFFTHorizontalScramble::ReloadShaders | ImageSpaceManager.obj | fnv360_0822_retail, ustr, medium
-void FUN_00b93b10_cls::FUN_00b93b10()
+void FUN_00b93b10_cls::ImageSpaceShaderWaterFFTHorizontalScramble_ReloadShaders()
 {
     ShaderSourceA source;
     ShaderSourceB sourceB;
@@ -9020,12 +9024,12 @@ struct FUN_00b93db0_Object
     virtual void vf148();
     virtual void vf14C();
 
-    void __thiscall FUN_00b93db0();
+    void __thiscall ImageSpaceShaderWaterFFTNormals_ReloadShaders();
 };
 
 // @fnv 0x00b93db0
 // pdb: ImageSpaceShaderWaterFFTNormals::ReloadShaders | ImageSpaceManager.obj | fnv360_0822_retail, ustr, medium
-void __thiscall FUN_00b93db0_Object::FUN_00b93db0()
+void __thiscall FUN_00b93db0_Object::ImageSpaceShaderWaterFFTNormals_ReloadShaders()
 {
     FUN_00b93db0_First first;
     FUN_00b93db0_Second second;
@@ -9749,7 +9753,7 @@ struct FUN_00b97e30_obj
 // @fnv 0x00b97e30
 // pdb: BSRenderState::SetZWriteEnable | BSRenderState_Xenon.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: abEnabled, aeLock
-void FUN_00b97e30(unsigned char a1, unsigned int uiAmount)
+void BSRenderState_SetZWriteEnable(unsigned char a1, unsigned int uiAmount)
 {
     unsigned int idx = DAT_011ffa68;
     if (DAT_011ff9d8[idx] == 0)
@@ -9823,7 +9827,7 @@ typedef void(__stdcall* DispatchUI)(UIService*, unsigned int, unsigned int, unsi
 
 // @fnv 0x00b988e0
 // pdb: BSBatchRenderer::EndPass | BSBatchRenderer.obj | fnv360_0822_retail, call_gap, medium
-void __cdecl FUN_00b988e0()
+void __cdecl BSBatchRenderer_EndPass()
 {
     EventHandler* eventHandler = DAT_011ffe2c;
     if (eventHandler != 0)
@@ -10645,14 +10649,14 @@ class B9BB10Effect
     float m_fValue;
     float m_fTimer;
 
-    void FUN_00b9bb10(float fValue, bool bReset);
+    void ShadowSceneLight_SetFadeTarget(float fValue, bool bReset);
 };
 
 // Sets m_fValue when it differs from fValue, resetting m_fTimer to 1.0 or rescaling it by the clamped ratio against g_fB9BB10Duration.
 // @fnv 0x00b9bb10
 // pdb: ShadowSceneLight::SetFadeTarget | ShadowSceneLight.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afTarget, abForce
-void B9BB10Effect::FUN_00b9bb10(float fValue, bool bReset)
+void B9BB10Effect::ShadowSceneLight_SetFadeTarget(float fValue, bool bReset)
 {
     if (m_fValue != fValue)
     {
@@ -11061,7 +11065,7 @@ struct FUN_00bd8290 : NiAVObject
     int unk138;
     int unk13c;
     FUN_00bd8290(int);
-    void FUN_00bd7200(unsigned int);
+    void BSCubeMapCamera_SetupTransformation(unsigned int);
     void FUN_00bd74a0();
     ~FUN_00bd8290()
     {
@@ -11147,7 +11151,7 @@ class ImageSpaceEffectB8C
 class ImageSpaceManagerB8C
 {
   public:
-    void FUN_00b8c730(unsigned int uiEffect, void* pvArg1, SourceB8C* pkSource, void* pvArg2, void* pvArg3);
+    void ImageSpaceManager_RenderEffect(unsigned int uiEffect, void* pvArg1, SourceB8C* pkSource, void* pvArg2, void* pvArg3);
 
     void* m_ppVirtualMethodTable;
     int unk04;
@@ -11281,9 +11285,10 @@ class ImageSpaceManagerB8C
 
 // Sets up a texture from pkSource on the effect at index uiEffect, renders it to the main or alt target, then clears the texture.
 // @fnv 0x00b8c730
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: ImageSpaceManager::RenderEffect | ImageSpaceManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiEffect, apRenderer, apDestinationBuffer, apParam, abEndFrame
-void ImageSpaceManagerB8C::FUN_00b8c730(unsigned int uiEffectIndex, void* pvArg1, SourceB8C* pkSource, void* pvArg2,
+void ImageSpaceManagerB8C::ImageSpaceManager_RenderEffect(unsigned int uiEffectIndex, void* pvArg1, SourceB8C* pkSource, void* pvArg2,
                                         void* pvArg3)
 {
     AllocTagScopeB8C kScope(0x27);
@@ -11671,12 +11676,12 @@ struct FUN_00b8ff10_class : public S_00b8ff10_Base
     virtual void v82();
     virtual void v83();
 
-    void __thiscall FUN_00b8ff10();
+    void __thiscall ImageSpaceShaderDoubleVision_ReloadShaders();
 };
 
 // @fnv 0x00b8ff10
 // pdb: ImageSpaceShaderDoubleVision::ReloadShaders | ImageSpaceManager.obj | fnv360_0822_retail, ustr, medium
-void FUN_00b8ff10_class::FUN_00b8ff10()
+void FUN_00b8ff10_class::ImageSpaceShaderDoubleVision_ReloadShaders()
 {
     S_00b8ff10_Local1 local1;
     S_00b8ff10_Local2 local2;
@@ -11708,7 +11713,7 @@ struct Shader_b91f90 : Shader_b93420
 bool Shader_b91f90::InitShaderPass()
 {
     StageReturnRef stage;
-    FUN_00e804d0(&m_pRenderPass);
+    NiD3DPass_CreateNewPass(&m_pRenderPass);
     for (unsigned int i = 0; i < m_usStageCount; i++)
     {
         AssignStageFromPool(stage.m_p);
@@ -12333,7 +12338,7 @@ extern int g_aiB7DE0PushCounts[];
 // @fnv 0x00b97de0
 // pdb: BSRenderState::SetZEnable | BSRenderState_Xenon.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: abEnabled, aeLock
-void __cdecl FUN_00b97de0(bool bEnable, int iCount)
+void __cdecl BSRenderState_SetZEnable(bool bEnable, int iCount)
 {
     unsigned int uiTreeBlockIndex = g_uiB7DE0Level;
     if (g_aiB7DE0PushCounts[uiTreeBlockIndex] == 0)
@@ -12376,7 +12381,7 @@ struct FUN_00b98480_Sub
 // @f3 0x00b0e0d0
 // pdb: BSRenderState::SetWireframeEnable | BSRenderState_Xenon.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: abEnable, aeLock
-void __cdecl FUN_00b98480(char abFlag, int aiAmount)
+void __cdecl BSRenderState_SetWireframeEnable(char abFlag, int aiAmount)
 {
     unsigned int idx = DAT_011ffa50;
     if (DAT_011ff9d8[idx] == 0)
@@ -12447,9 +12452,9 @@ extern float DAT_011ffe8c, DAT_011ffe90, DAT_011ffe94;
 struct ImageSpaceTexture
 {
     int unk00, unk04, unk08, unk0c;
-    void FUN_00ba3840(unsigned int);
-    void FUN_00ba3760(unsigned int);
-    void FUN_00ba39a0();
+    void ImageSpaceTexture_BorrowRenderedTexture(unsigned int);
+    void NonActorMagicCaster_SetCurrentSpell(unsigned int);
+    void ImageSpaceTexture_ReturnRenderedTexture();
 };
 }  // namespace fnv_00b9b540
 
@@ -12673,7 +12678,7 @@ extern int DAT_011ad888[];
 // @fnv 0x00b97e80
 // pdb: BSRenderState::SetZFunc | BSRenderState_Xenon.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aeZFunc, aeLock
-void __cdecl FUN_00b97e80(int idx, int amount)
+void __cdecl BSRenderState_SetZFunc(int idx, int amount)
 {
     int i = DAT_011ffa8c;
     if (!DAT_011ff9d8[i])
@@ -12685,7 +12690,7 @@ extern unsigned int DAT_011ffa6c;
 // @fnv 0x00b97ed0
 // pdb: BSRenderState::SetAlphaTestEnable | BSRenderState_Xenon.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: abEnabled, aeLock
-void __cdecl FUN_00b97ed0(unsigned char aByteValue, int aiDelta)
+void __cdecl BSRenderState_SetAlphaTestEnable(unsigned char aByteValue, int aiDelta)
 {
     unsigned int index = DAT_011ffa6c;
     if (DAT_011ff9d8[index] == 0)
@@ -12881,7 +12886,7 @@ struct Entry_af60
 };
 struct Mgr_af60
 {
-    void FUN_00aa4060(Entry_af60* e);
+    void MemoryManager_Deallocate(Entry_af60* e);
 };
 struct Point3_af60
 {
@@ -12892,7 +12897,7 @@ struct Point3_af60
     {}
 };
 extern Mgr_af60 DAT_011f6238;
-void __cdecl FUN_00b97e30(int a, int b);
+void __cdecl BSRenderState_SetZWriteEnable(int a, int b);
 }  // namespace fnv_00b9af60
 
 class NiPoint3
@@ -13223,11 +13228,11 @@ struct Tex
 {
     int unk00[0x19];
     int m_64;
-    void FUN_00e80190();
+    void NiPointer_OperatorAssign();
     void DecRef()
     {
         if (--m_64 == 0)
-            FUN_00e80190();
+            NiPointer_OperatorAssign();
     }
 };
 struct TPtr
@@ -13257,15 +13262,15 @@ struct Owner
     TPtr m_aTex[0x4a];
     RPtr m_194, m_198, m_19c;
     RPtr m_aPtr[0x26];
-    bool FUN_00be0870();
-    bool FUN_00b861d0();
+    bool BSShader_Initialize();
+    bool WaterShader_ReleaseResources();
 };
-// Calls FUN_00be0870, clears all RPtr and TPtr members and global arrays, resets quad vectors to g_kQuad, and returns the result.
+// Calls BSShader_Initialize, clears all RPtr and TPtr members and global arrays, resets quad vectors to g_kQuad, and returns the result.
 // @fnv 0x00b861d0
-// Proposed name (inferred, low confidence): WaterShader::ReleaseResources
-bool Owner::FUN_00b861d0()
+// name: inferred, medium confidence (two separate readings agree): WaterShader::ReleaseResources
+bool Owner::WaterShader_ReleaseResources()
 {
-    bool r = FUN_00be0870();
+    bool r = BSShader_Initialize();
     m_194.Clear();
     m_198.Clear();
     m_19c.Clear();
@@ -13312,7 +13317,7 @@ struct FUN_00e80190_Class
     int unk5c;
     int unk60;
     int unk64;
-    void __thiscall FUN_00e80190();
+    void __thiscall NiPointer_OperatorAssign();
 };
 
 struct Self_b89970
@@ -13345,21 +13350,21 @@ struct Self_b89970
     int unk64;
     int unk68;
     FUN_00e80190_Class* unk6c;
-    char FUN_00be0870();
+    char BSShader_Initialize();
     char FUN_00b89970();
 };
 
-// Calls FUN_00be0870, then if unk6c is set decrements its unk64 (calling FUN_00e80190 at zero) and clears unk6c; returns the FUN_00be0870 result.
+// Calls BSShader_Initialize, then if unk6c is set decrements its unk64 (calling NiPointer_OperatorAssign at zero) and clears unk6c; returns the BSShader_Initialize result.
 // @fnv 0x00b89970
 // pdb: SkyShader::Initialize | SkyShader.obj | fnv360_0822_retail, objrun, medium
 char Self_b89970::FUN_00b89970()
 {
-    char result = FUN_00be0870();
+    char result = BSShader_Initialize();
     FUN_00e80190_Class* p = unk6c;
     if (p)
     {
         if (--p->unk64 == 0)
-            p->FUN_00e80190();
+            p->NiPointer_OperatorAssign();
         unk6c = 0;
     }
     return result;
@@ -14184,7 +14189,7 @@ extern "C" void FUN_0045cec0();
 
 struct AllocFree_b9960 : AllocSvc
 {
-    void FUN_00aa4060(void* apMemory);
+    void MemoryManager_Deallocate(void* apMemory);
 };
 static inline AllocFree_b9960& GetAllocFree()
 {
@@ -14214,7 +14219,7 @@ struct Elem_b11320
     ~Elem_b11320();
     static void operator delete[](void* p)
     {
-        GetAllocFree().FUN_00aa4060(p);
+        GetAllocFree().MemoryManager_Deallocate(p);
     }
 };
 struct Sub58_b9960
@@ -14286,6 +14291,7 @@ class FUN_00b8a8e0 : public FUN_00b8a8e0_base
 
 // Destructor that calls Cleanup; the member and base destructors then run implicitly.
 // @fnv 0x00b8a8e0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: ImageSpaceShaderParam::~ImageSpaceShaderParam | ImageSpaceShaderParam.obj | fnv360_0822_retail, call_gap, low
 FUN_00b8a8e0::~FUN_00b8a8e0()
 {
@@ -14295,13 +14301,13 @@ FUN_00b8a8e0::~FUN_00b8a8e0()
 class WaterFFTDisplayEffect : public B8F080ImageSpaceEffect
 {
   public:
-    void FUN_00b941a0();
+    void ImageSpaceShaderWaterFFTDisplayHighW_ReloadShaders();
 };
 
 // Creates vertex and pixel shaders for the FFT display high-water effect and calls SetupShaders.
 // @fnv 0x00b941a0
 // pdb: ImageSpaceShaderWaterFFTDisplayHighW::ReloadShaders | ImageSpaceManager.obj | fnv360_0822_retail, ustr, medium
-void WaterFFTDisplayEffect::FUN_00b941a0()
+void WaterFFTDisplayEffect::ImageSpaceShaderWaterFFTDisplayHighW_ReloadShaders()
 {
     B8F080ShaderFile kVertexDelta = {"imagespace\\1x\\v\\base.v.hlsl", {{NULL, NULL}}};
     B8F080ShaderFile kPixel = {"water\\2_ab\\p\\waterhmap.p.hlsl", {{"DISPLAY_HIGHW", NULL}, {NULL, NULL}}};
@@ -14318,7 +14324,7 @@ extern "C" int DAT_01202410;
 extern "C" void __fastcall FUN_00b8a7e0(void*);
 struct Manager97690
 {
-    void FUN_00b6da10(unsigned int);
+    void BSTextureManager_ReturnRenderedTexture(unsigned int);
 };
 extern Manager97690* DAT_011f91a8;
 
@@ -14545,7 +14551,7 @@ struct FUN_00b97690
     void ClearTextures();
     ~FUN_00b97690();
 };
-// If active, calls ImageSpaceManager_ShutdownEffects, ClearTextures and FUN_00b8a7e0, clears active, and passes m_textureId to DAT_011f91a8->FUN_00b6da10.
+// If active, calls ImageSpaceManager_ShutdownEffects, ClearTextures and FUN_00b8a7e0, clears active, and passes m_textureId to DAT_011f91a8->BSTextureManager_ReturnRenderedTexture.
 // @fnv 0x00b97690
 // pdb: ImageSpaceManager::~ImageSpaceManager | ImageSpaceManager.obj | fnv360_0822_retail, call_gap_sim, medium
 FUN_00b97690::~FUN_00b97690()
@@ -14556,7 +14562,7 @@ FUN_00b97690::~FUN_00b97690()
         ClearTextures();
         FUN_00b8a7e0(&DAT_01202410);
         active = false;
-        DAT_011f91a8->FUN_00b6da10(m_textureId);
+        DAT_011f91a8->BSTextureManager_ReturnRenderedTexture(m_textureId);
     }
 }
 
@@ -16373,7 +16379,7 @@ Derived::Derived()
 }  // namespace fnv_00b922c0
 
 namespace fnv_00b92440 {
-// sub ecx,0x6c; jmp FUN_00b924d0  == MSVC adjustor thunk (multiple inheritance, primary base size 0x6c).
+// sub ecx,0x6c; jmp ImageSpaceShaderTextureMask_ScalarDeletingDestructor  == MSVC adjustor thunk (multiple inheritance, primary base size 0x6c).
 struct PrimaryBase
 {
     virtual void FUN_00b92440();
@@ -17529,13 +17535,13 @@ struct S_00b81760
     int unk18c;
     int unk190;
 
-    void __thiscall FUN_00b81760(int arg);
+    void __thiscall WaterShader_SelectPass(int arg);
 };
 
 // Stores the value of a member field selected by arg into the global DAT_0126f74c.
 // @fnv 0x00b81760
-// Proposed name (inferred, medium confidence): WaterShader::SelectPass
-void S_00b81760::FUN_00b81760(int arg)
+// name: inferred, medium confidence: WaterShader::SelectPass
+void S_00b81760::WaterShader_SelectPass(int arg)
 {
     switch (arg)
     {
@@ -18097,7 +18103,7 @@ struct PassShader : Shader_b93420
 bool PassShader::ConfigureBeamPass()
 {
     StageReturnRef stage;
-    FUN_00e804d0(&m_pRenderPass);
+    NiD3DPass_CreateNewPass(&m_pRenderPass);
     unsigned int next = 0;
     for (unsigned int i = 0; i < m_usStageCount;)
     {
@@ -18291,7 +18297,7 @@ struct B9Light
         ++revision;
     }
     B9Bounds* FUN_00a5bdd0(int);
-    void FUN_00a59c60(B9UpdateData&);
+    void NiAVObject_Update(B9UpdateData&);
 };
 struct B9Entry
 {
@@ -18362,7 +18368,7 @@ struct B9Entry
 struct B9List
 {
     B9Entry* BSShaderLightingProperty_GetFirstActiveNonShadowLight(void** position);
-    B9Entry* FUN_00b70700(void** position);
+    B9Entry* BSShaderLightingProperty_GetNextActiveNonShadowLight(void** position);
 };
 struct B9Manager
 {
@@ -18570,7 +18576,7 @@ void B9D150::UpdateOutputLight(B9List* lights, B9Point3 position)
                 }
             }
             ++index;
-            entry = lights ? lights->FUN_00b70700(&cursor) : B9Mgr()->GetListItemAt(index);
+            entry = lights ? lights->BSShaderLightingProperty_GetNextActiveNonShadowLight(&cursor) : B9Mgr()->GetListItemAt(index);
         } while (entry);
     }
     float distance = 0.0f;
@@ -18615,7 +18621,7 @@ void B9D150::UpdateOutputLight(B9List* lights, B9Point3 position)
                     }
                 }
             }
-            entry = lights ? lights->FUN_00b70700(&cursor) : B9Mgr()->GetListItemAt(++scan);
+            entry = lights ? lights->BSShaderLightingProperty_GetNextActiveNonShadowLight(&cursor) : B9Mgr()->GetListItemAt(++scan);
         }
         direction.FUN_004a0c10();
         if (direction.z < DAT_0101de30)
@@ -18626,7 +18632,7 @@ void B9D150::UpdateOutputLight(B9List* lights, B9Point3 position)
     output->translation = position + (direction * limitedDistance) * (float)DAT_010b7e90;
     distance = (float)(limitedDistance * 8.0);
     B9UpdateData update;
-    output->FUN_00a59c60(update);
+    output->NiAVObject_Update(update);
     float intensity = (float)(color.r * (double)0.4f + color.g * (double)0.4f + color.b * (double)0.4f);
     float clamped = FinalClamp(intensity);
     output->SetDiffuse(NiColor(clamped, clamped, clamped));
@@ -18885,12 +18891,12 @@ int __stdcall FUN_00b81d60(int code)
 class B8EE90CinematicShader : public B92700WaterEffect
 {
   public:
-    void FUN_00b8ee90();
+    void ImageSpaceShaderCinematic_ReloadShaders();
 };
 
 // @fnv 0x00b8ee90
 // pdb: ImageSpaceShaderCinematic::ReloadShaders | ImageSpaceManager.obj | fnv360_0822_retail, ustr, medium
-void B8EE90CinematicShader::FUN_00b8ee90()
+void B8EE90CinematicShader::ImageSpaceShaderCinematic_ReloadShaders()
 {
     B92700ShaderFile kVertexShader;
     kVertexShader.m_pcFile = "imagespace\\1x\\v\\base.v.hlsl";

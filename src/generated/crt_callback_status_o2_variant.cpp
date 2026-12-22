@@ -6942,7 +6942,7 @@ void __cdecl FUN_00a27b60();
 void __cdecl AllocateElem64Array();
 void __cdecl NiBezPosKey_CreateFromStream();
 void __cdecl SaveKeyArray();
-void __cdecl FUN_00a28620(int, int);
+void __cdecl NiBezPosKey_RegisterSupportedFunctions(int, int);
 // @fnv 0x00a28680
 // pdb: NiBezPosKey::RegisterLoader | NiBezPosKey.obj | tesv_win, hash, low
 int __cdecl FUN_00a28680()
@@ -6956,7 +6956,7 @@ int __cdecl FUN_00a28680()
     DAT_011f3950 = (void*)AllocateElem64Array;
     DAT_011f38c0 = (void*)FUN_00a2a600;
     DAT_011f3760 = 0x40;
-    FUN_00a28620(1, 2);
+    NiBezPosKey_RegisterSupportedFunctions(1, 2);
     return 1;
 }
 
@@ -6964,8 +6964,8 @@ void __cdecl AllocateTempArray();
 void __cdecl FUN_00a2a600();
 void __cdecl FUN_00a2a7b0();
 void __cdecl CreateVertexRecords();
-void __cdecl FUN_00a2d470();
-void __cdecl FUN_00a2aa50(int, int);
+void __cdecl NiLinPosKey_SaveToStream();
+void __cdecl NiLinPosKey_RegisterSupportedFunctions(int, int);
 extern unsigned char DAT_011f3693;
 extern unsigned char DAT_011f375f;
 extern int DAT_011f38bc;
@@ -6982,12 +6982,12 @@ int __cdecl FUN_00a2aab0()
         return 0;
     DAT_011f3693 = 1;
     DAT_011f3dcc = (int)CreateVertexRecords;
-    DAT_011f3a6c = (int)FUN_00a2d470;
+    DAT_011f3a6c = (int)NiLinPosKey_SaveToStream;
     DAT_011f39dc = (int)FUN_00a2a7b0;
     DAT_011f394c = (int)AllocateTempArray;
     DAT_011f38bc = (int)FUN_00a2a600;
     DAT_011f375f = 0x10;
-    FUN_00a2aa50(1, 1);
+    NiLinPosKey_RegisterSupportedFunctions(1, 1);
     return 1;
 }
 
@@ -6995,9 +6995,9 @@ namespace fnv_00a2bb90 {
 extern "C" void __cdecl FUN_00a2a600();
 extern "C" void __cdecl CopyFloatBlock();
 extern "C" void __cdecl AllocateBezierKeys();
-extern "C" void __cdecl FUN_00a2baa0(int, int);
+extern "C" void __cdecl NiTCBPosKey_RegisterSupportedFunctions(int, int);
 extern "C" void __cdecl NiTCBPosKey_CreateFromStream();
-extern "C" void __cdecl FUN_00a2bb60();
+extern "C" void __cdecl NiTCBPosKey_SaveToStream();
 extern unsigned char DAT_011f3695;
 extern unsigned char DAT_011f3761;
 extern int DAT_011f38c4;
@@ -7014,12 +7014,12 @@ int __cdecl FUN_00a2bb90()
         return 0;
     DAT_011f3695 = 1;
     DAT_011f3dd4 = (int)&NiTCBPosKey_CreateFromStream;
-    DAT_011f3a74 = (int)&FUN_00a2bb60;
+    DAT_011f3a74 = (int)&NiTCBPosKey_SaveToStream;
     DAT_011f39e4 = (int)&CopyFloatBlock;
     DAT_011f3954 = (int)&AllocateBezierKeys;
     DAT_011f38c4 = (int)&FUN_00a2a600;
     DAT_011f3761 = 0x4c;
-    FUN_00a2baa0(1, 3);
+    NiTCBPosKey_RegisterSupportedFunctions(1, 3);
     return 1;
 }
 }  // namespace fnv_00a2bb90
@@ -7081,13 +7081,13 @@ extern int DAT_011f3d58;
 extern int DAT_011f3c38;
 extern int DAT_011f3ba8;
 extern S_00a29110_Fn DAT_011f3de8;
-void __cdecl FUN_00a290a0();
+void __cdecl NiBezRotKey_CreateFromStream();
 extern S_00a29110_Fn DAT_011f3a88;
-void __cdecl FUN_00a28ed0();
+void __cdecl NiBezRotKey_SaveToStream();
 extern S_00a29110_Fn DAT_011f39f8;
 void __cdecl CopyBlk36();
 extern S_00a29110_Fn DAT_011f3968;
-void __cdecl FUN_00a28f00();
+void __cdecl NiBezRotKey_CreateArray();
 extern S_00a29110_Fn DAT_011f38d8;
 extern S_00a29110_Fn DAT_011f3cc8;
 void __cdecl CallSpawnTarget();
@@ -7096,7 +7096,7 @@ void __cdecl CompareBounds();
 extern S_00a29110_Fn DAT_011f37b8;
 void __cdecl NiBezRotKey_FillDerivedVals();
 extern S_00a29110_Fn DAT_011f3848;
-void __cdecl FUN_00a28f50();
+void __cdecl NiBezRotKey_Insert();
 void __cdecl FUN_00a2a600();
 // @fnv 0x00a29110
 // pdb: NiBezRotKey::RegisterLoader | NiBezRotKey.obj | tesv_win, hash, low
@@ -7108,16 +7108,16 @@ int FUN_00a29110()
     DAT_011f3d58 = 0;
     DAT_011f3c38 = 0;
     DAT_011f3ba8 = 0;
-    DAT_011f3de8 = FUN_00a290a0;
-    DAT_011f3a88 = FUN_00a28ed0;
+    DAT_011f3de8 = NiBezRotKey_CreateFromStream;
+    DAT_011f3a88 = NiBezRotKey_SaveToStream;
     DAT_011f39f8 = CopyBlk36;
-    DAT_011f3968 = FUN_00a28f00;
+    DAT_011f3968 = NiBezRotKey_CreateArray;
     DAT_011f38d8 = FUN_00a2a600;
     DAT_011f3766 = 0x24;
     DAT_011f3cc8 = CallSpawnTarget;
     DAT_011f3b18 = CompareBounds;
     DAT_011f37b8 = NiBezRotKey_FillDerivedVals;
-    DAT_011f3848 = FUN_00a28f50;
+    DAT_011f3848 = NiBezRotKey_Insert;
     return 1;
 }
 
@@ -7138,13 +7138,13 @@ extern void* DAT_011f3818;
 
 void NiBezFloatKey_CreateFromStream();
 void SaveKeys();
-void FUN_00a26f80();
+void NiBezFloatKey_Copy();
 void AllocateTempArray();
 void FUN_00a2a600();
-void FUN_00a26fe0();
-void FUN_00a26f30();
-void FUN_00a29680();
-void FUN_00a27080();
+void NiBezFloatKey_Interpolate();
+void NiBezFloatKey_Equal();
+void TESFullName_ClearDataComponent();
+void NiBezFloatKey_Insert();
 
 // @fnv 0x00a273a0
 // pdb: NiBezFloatKey::RegisterLoader | NiBezFloatKey.obj | tesv_win, hash, low
@@ -7160,14 +7160,14 @@ int __cdecl FUN_00a273a0()
     DAT_011f3b78 = 0;
     DAT_011f3db8 = (void*)NiBezFloatKey_CreateFromStream;
     DAT_011f3a58 = (void*)SaveKeys;
-    DAT_011f39c8 = (void*)FUN_00a26f80;
+    DAT_011f39c8 = (void*)NiBezFloatKey_Copy;
     DAT_011f3938 = (void*)AllocateTempArray;
     DAT_011f38a8 = (void*)FUN_00a2a600;
     DAT_011f375a = 0x10;
-    DAT_011f3c98 = (void*)FUN_00a26fe0;
-    DAT_011f3ae8 = (void*)FUN_00a26f30;
-    DAT_011f3788 = (void*)FUN_00a29680;
-    DAT_011f3818 = (void*)FUN_00a27080;
+    DAT_011f3c98 = (void*)NiBezFloatKey_Interpolate;
+    DAT_011f3ae8 = (void*)NiBezFloatKey_Equal;
+    DAT_011f3788 = (void*)TESFullName_ClearDataComponent;
+    DAT_011f3818 = (void*)NiBezFloatKey_Insert;
     return 1;
 }
 
@@ -7185,7 +7185,7 @@ void Callback3();
 void Callback4();
 void Callback5();
 
-void __cdecl FUN_00a27aa0(int, int);
+void __cdecl NiPosKey_RegisterSupportedFunctions(int, int);
 
 // @fnv 0x00a27b00
 // pdb: NiPosKey::RegisterLoader | NiPosKey.obj | tesv_win, hash, low
@@ -7200,7 +7200,7 @@ int FUN_00a27b00()
     DAT_011f3948 = (void*)Callback4;
     DAT_011f38b8 = (void*)Callback5;
     DAT_011f375e = 0x10;
-    FUN_00a27aa0(1, 0);
+    NiPosKey_RegisterSupportedFunctions(1, 0);
     return 1;
 }
 
@@ -7217,10 +7217,10 @@ extern S_00a294f0_Fn DAT_011f3e28;
 // The original installs one handler address into several slots, and the
 // compiler duplicated that constant at every slot, so each slot below
 // takes its own alias of the handler it stores.
-void __cdecl FUN_00a29680();
+void __cdecl TESFullName_ClearDataComponent();
 void __cdecl FUN_00a29680_b();
 void __cdecl FUN_00a29680_c();
-void __cdecl FUN_00e7cd40();
+void __cdecl hkpAabbPhantom_getMotionState();
 void __cdecl FUN_00e7cd40_b();
 void __cdecl RegisterCurveOps(int, int);
 
@@ -7231,8 +7231,8 @@ int FUN_00a294f0()
     if (DAT_011f367e)
         return 0;
     DAT_011f367e = 1;
-    DAT_011f3e28 = &FUN_00e7cd40;
-    DAT_011f3ac8 = &FUN_00a29680;
+    DAT_011f3e28 = &hkpAabbPhantom_getMotionState;
+    DAT_011f3ac8 = &TESFullName_ClearDataComponent;
     DAT_011f3a38 = &FUN_00a29680_b;
     DAT_011f39a8 = &FUN_00e7cd40_b;
     DAT_011f3918 = &FUN_00a29680_c;
@@ -7242,14 +7242,14 @@ int FUN_00a294f0()
 }
 
 void __cdecl FUN_00a2abc0();
-void __cdecl FUN_00a2d690();
+void __cdecl NiLinRotKey_SaveToStream();
 void __cdecl FUN_00a2ab10();
 void __cdecl FUN_00a2ab40();
 void __cdecl FUN_00a2a600();
-void __cdecl FUN_00a2ab90();
+void __cdecl NiLinRotKey_Interpolate();
 void __cdecl FUN_00a2d680();
-void __cdecl FUN_00a2d670();
-void __cdecl FUN_00a2ac30();
+void __cdecl NiLinRotKey_FillDerivedVals();
+void __cdecl NiLinRotKey_Insert();
 
 typedef void(__cdecl* A2AD80Callback)();
 
@@ -7279,15 +7279,15 @@ int __cdecl FUN_00a2ad80()
     g_A2AD80Callback1 = 0;
     g_A2AD80Callback2 = 0;
     g_A2AD80Callback3 = FUN_00a2abc0;
-    g_A2AD80Callback4 = FUN_00a2d690;
+    g_A2AD80Callback4 = NiLinRotKey_SaveToStream;
     g_A2AD80Callback5 = FUN_00a2ab10;
     g_A2AD80Callback6 = FUN_00a2ab40;
     g_A2AD80Callback7 = FUN_00a2a600;
     g_A2AD80Flags = 0x14;
-    g_A2AD80Callback8 = FUN_00a2ab90;
+    g_A2AD80Callback8 = NiLinRotKey_Interpolate;
     g_A2AD80Callback9 = FUN_00a2d680;
-    g_A2AD80Callback10 = FUN_00a2d670;
-    g_A2AD80Callback11 = FUN_00a2ac30;
+    g_A2AD80Callback10 = NiLinRotKey_FillDerivedVals;
+    g_A2AD80Callback11 = NiLinRotKey_Insert;
     return 1;
 }
 
@@ -7308,15 +7308,15 @@ extern RuntimeCallback DAT_011f3b1c;
 extern RuntimeCallback DAT_011f37bc;
 extern RuntimeCallback DAT_011f384c;
 
-void __cdecl FUN_00a2c420();
-void __cdecl FUN_00a2c490();
+void __cdecl NiTCBRotKey_CreateFromStream();
+void __cdecl NiTCBRotKey_SaveToStream();
 void __cdecl FUN_00a2bbf0();
 void __cdecl NiTCBRotKey_CreateArray();
 void __cdecl FUN_00a2a600();
 void __cdecl InvokeSpawnTarget();
 void __cdecl BezRotKeyEqual();
-void __cdecl FUN_00a2c130();
-void __cdecl FUN_00a2c1b0();
+void __cdecl NiTCBRotKey_FillDerivedVals();
+void __cdecl NiTCBRotKey_Insert();
 
 // @fnv 0x00a2c4c0
 // pdb: NiTCBRotKey::RegisterLoader | NiTCBRotKey.obj | tesv_win, hash, low
@@ -7329,16 +7329,16 @@ int __cdecl FUN_00a2c4c0()
     DAT_011f3d5c = 0;
     DAT_011f3c3c = 0;
     DAT_011f3bac = 0;
-    DAT_011f3dec = FUN_00a2c420;
-    DAT_011f3a8c = FUN_00a2c490;
+    DAT_011f3dec = NiTCBRotKey_CreateFromStream;
+    DAT_011f3a8c = NiTCBRotKey_SaveToStream;
     DAT_011f39fc = FUN_00a2bbf0;
     DAT_011f396c = NiTCBRotKey_CreateArray;
     DAT_011f38dc = FUN_00a2a600;
     DAT_011f3767 = 0x40;
     DAT_011f3ccc = InvokeSpawnTarget;
     DAT_011f3b1c = BezRotKeyEqual;
-    DAT_011f37bc = FUN_00a2c130;
-    DAT_011f384c = FUN_00a2c1b0;
+    DAT_011f37bc = NiTCBRotKey_FillDerivedVals;
+    DAT_011f384c = NiTCBRotKey_Insert;
     return 1;
 }
 
@@ -7357,13 +7357,13 @@ extern void* DAT_011f3aec;
 extern void* DAT_011f378c;
 extern void* DAT_011f381c;
 void __cdecl NiTCBFloatKey_CreateFromStream();
-void __cdecl FUN_00a2cb50();
+void __cdecl NiTCBFloatKey_SaveToStream();
 void __cdecl CopyFloat7();
 void __cdecl AllocateElem28Array();
 void __cdecl FUN_00a2a600();
-void __cdecl FUN_00a2c610();
-void __cdecl FUN_00a2c550();
-void __cdecl FUN_00a2c7a0();
+void __cdecl NiTCBFloatKey_Interpolate();
+void __cdecl NiTCBFloatKey_Equal();
+void __cdecl NiTCBFloatKey_FillDerivedVals();
 void __cdecl NiTCBFloatKey_Insert();
 
 // @fnv 0x00a2cb80
@@ -7379,14 +7379,14 @@ int __cdecl FUN_00a2cb80()
     DAT_011f3c0c = 0;
     DAT_011f3b7c = 0;
     DAT_011f3dbc = (void*)NiTCBFloatKey_CreateFromStream;
-    DAT_011f3a5c = (void*)FUN_00a2cb50;
+    DAT_011f3a5c = (void*)NiTCBFloatKey_SaveToStream;
     DAT_011f39cc = (void*)CopyFloat7;
     DAT_011f393c = (void*)AllocateElem28Array;
     DAT_011f38ac = (void*)FUN_00a2a600;
     DAT_011f375b = 0x1c;
-    DAT_011f3c9c = (void*)FUN_00a2c610;
-    DAT_011f3aec = (void*)FUN_00a2c550;
-    DAT_011f378c = (void*)FUN_00a2c7a0;
+    DAT_011f3c9c = (void*)NiTCBFloatKey_Interpolate;
+    DAT_011f3aec = (void*)NiTCBFloatKey_Equal;
+    DAT_011f378c = (void*)NiTCBFloatKey_FillDerivedVals;
     DAT_011f381c = (void*)NiTCBFloatKey_Insert;
     return 1;
 }
@@ -7406,14 +7406,14 @@ extern void* DAT_011f3b6c;
 extern void* DAT_011f380c;
 extern void* DAT_011f389c;
 void __cdecl NiStepBoolKey_CreateFromStream();
-void __cdecl FUN_00a2cc60();
+void __cdecl NiStepBoolKey_SaveToStream();
 void __cdecl FUN_00a2cc10();
 void __cdecl AllocateArr8Array();
 void __cdecl FUN_00a2a600();
 void __cdecl SelectByteByThreshold();
 void __cdecl FUN_00a2cc30();
-void __cdecl FUN_00a29680();
-void __cdecl FUN_00a2ccd0();
+void __cdecl TESFullName_ClearDataComponent();
+void __cdecl NiStepBoolKey_Insert();
 
 // @fnv 0x00a2ce20
 // Proposed name (inferred, low confidence): NiStepBoolKey::_SDMInit
@@ -7428,15 +7428,15 @@ int __cdecl FUN_00a2ce20()
     DAT_011f3c8c = 0;
     DAT_011f3bfc = 0;
     DAT_011f3e3c = (void*)NiStepBoolKey_CreateFromStream;
-    DAT_011f3adc = (void*)FUN_00a2cc60;
+    DAT_011f3adc = (void*)NiStepBoolKey_SaveToStream;
     DAT_011f3a4c = (void*)FUN_00a2cc10;
     DAT_011f39bc = (void*)AllocateArr8Array;
     DAT_011f392c = (void*)FUN_00a2a600;
     DAT_011f377b = 8;
     DAT_011f3d1c = (void*)SelectByteByThreshold;
     DAT_011f3b6c = (void*)FUN_00a2cc30;
-    DAT_011f380c = (void*)FUN_00a29680;
-    DAT_011f389c = (void*)FUN_00a2ccd0;
+    DAT_011f380c = (void*)TESFullName_ClearDataComponent;
+    DAT_011f389c = (void*)NiStepBoolKey_Insert;
     return 1;
 }
 
@@ -7458,13 +7458,13 @@ extern RuntimeCallbackFn DAT_011f3b3c;
 extern RuntimeCallbackFn DAT_011f386c;
 
 void __cdecl FUN_00a2cf60();
-void __cdecl FUN_00a2cfd0();
+void __cdecl NiLinColorKey_SaveToStream();
 void __cdecl FUN_00a2ab10();
 void __cdecl FUN_00a2ced0();
 void __cdecl FUN_00a2a600();
 void __cdecl SelectPayloadByThreshold();
 void __cdecl FUN_00a2a1a0();
-void __cdecl FUN_00a2d000();
+void __cdecl NiStepColorKey_Insert();
 
 // @fnv 0x00a2d140
 // Proposed name (inferred, low confidence): NiStepColorKey::_SDMInit
@@ -7478,14 +7478,14 @@ int FUN_00a2d140()
     DAT_011f3bcc = 0;
     DAT_011f37dc = 0;
     *(RuntimeCallbackFn volatile*)&DAT_011f3e0c = FUN_00a2cf60;
-    DAT_011f3aac = FUN_00a2cfd0;
+    DAT_011f3aac = NiLinColorKey_SaveToStream;
     DAT_011f3a1c = FUN_00a2ab10;
     DAT_011f398c = FUN_00a2ced0;
     DAT_011f38fc = FUN_00a2a600;
     DAT_011f376f = 0x14;
     DAT_011f3cec = SelectPayloadByThreshold;
     DAT_011f3b3c = FUN_00a2a1a0;
-    DAT_011f386c = FUN_00a2d000;
+    DAT_011f386c = NiStepColorKey_Insert;
     return 1;
 }
 
@@ -7505,13 +7505,13 @@ extern void* DAT_011f37c4;
 extern void* DAT_011f3854;
 
 void __cdecl FUN_00a2abc0();
-void __cdecl FUN_00a2d690();
+void __cdecl NiLinRotKey_SaveToStream();
 void __cdecl FUN_00a2ab10();
 void __cdecl FUN_00a2ab40();
 void __cdecl SelectPayloadByThreshold();
 void __cdecl FUN_00a2d680();
-void __cdecl FUN_00a2d670();
-void __cdecl FUN_00a2d6c0();
+void __cdecl NiLinRotKey_FillDerivedVals();
+void __cdecl NiStepRotKey_Insert();
 
 // @fnv 0x00a2d810
 // Proposed name (inferred, low confidence): NiStepRotKey::_SDMInit
@@ -7526,15 +7526,15 @@ int __cdecl FUN_00a2d810()
     DAT_011f3c44 = 0;
     DAT_011f3bb4 = 0;
     DAT_011f3df4 = (void*)FUN_00a2abc0;
-    DAT_011f3a94 = (void*)FUN_00a2d690;
+    DAT_011f3a94 = (void*)NiLinRotKey_SaveToStream;
     DAT_011f3a04 = (void*)FUN_00a2ab10;
     DAT_011f3974 = (void*)FUN_00a2ab40;
     DAT_011f38e4 = (void*)FUN_00a2a600;
     DAT_011f3769 = 0x14;
     DAT_011f3cd4 = (void*)SelectPayloadByThreshold;
     DAT_011f3b24 = (void*)FUN_00a2d680;
-    DAT_011f37c4 = (void*)FUN_00a2d670;
-    DAT_011f3854 = (void*)FUN_00a2d6c0;
+    DAT_011f37c4 = (void*)NiLinRotKey_FillDerivedVals;
+    DAT_011f3854 = (void*)NiStepRotKey_Insert;
     return 1;
 }
 
@@ -7556,13 +7556,13 @@ extern S_00a2d360_Fn DAT_011f3794;
 extern S_00a2d360_Fn DAT_011f3824;
 
 void __cdecl CreateInitializedElems();
-void __cdecl FUN_00a2d230();
+void __cdecl NiLinFloatKey_SaveToStream();
 void __cdecl CopyFloat2();
 void __cdecl AllocateArr8Array();
 void __cdecl FUN_00a2a600();
-void __cdecl FUN_00a2d200();
-void __cdecl FUN_00a2d1d0();
-void __cdecl FUN_00a29680();
+void __cdecl NiStepFloatKey_Interpolate();
+void __cdecl NiLinFloatKey_Equal();
+void __cdecl TESFullName_ClearDataComponent();
 void __cdecl InsertKeyPair();
 
 // @fnv 0x00a2d360
@@ -7577,14 +7577,14 @@ int __cdecl FUN_00a2d360()
     DAT_011f369a = 1;
     DAT_011f3b84 = 0;
     DAT_011f3dc4 = CreateInitializedElems;
-    DAT_011f3a64 = FUN_00a2d230;
+    DAT_011f3a64 = NiLinFloatKey_SaveToStream;
     DAT_011f39d4 = CopyFloat2;
     DAT_011f3944 = AllocateArr8Array;
     DAT_011f38b4 = FUN_00a2a600;
     DAT_011f375d = 8;
-    DAT_011f3ca4 = FUN_00a2d200;
-    DAT_011f3af4 = FUN_00a2d1d0;
-    DAT_011f3794 = FUN_00a29680;
+    DAT_011f3ca4 = NiStepFloatKey_Interpolate;
+    DAT_011f3af4 = NiLinFloatKey_Equal;
+    DAT_011f3794 = TESFullName_ClearDataComponent;
     DAT_011f3824 = InsertKeyPair;
     return 1;
 }
@@ -7611,11 +7611,11 @@ extern void (*volatile DAT_011f38e8)(ColorAnimationKey*);
 extern unsigned char DAT_011f376a;
 extern int* (*volatile DAT_011f3cd8)(int, int, int, int*);
 extern bool (*volatile DAT_011f3b28)(const Helper*, const Helper*);
-extern void FUN_00e7cd40(CallbackTypeA*);
-extern void FUN_00e7cd40(CallbackTypeB*);
-extern void FUN_00a29680(CallbackTypeA*);
-extern void FUN_00a29680(CallbackTypeB*);
-extern void FUN_00a29680(ColorAnimationKey*);
+extern void hkpAabbPhantom_getMotionState(CallbackTypeA*);
+extern void hkpAabbPhantom_getMotionState(CallbackTypeB*);
+extern void TESFullName_ClearDataComponent(CallbackTypeA*);
+extern void TESFullName_ClearDataComponent(CallbackTypeB*);
+extern void TESFullName_ClearDataComponent(ColorAnimationKey*);
 extern int* NiColorKey_Interpolate(int, int, int, int*);
 extern bool CompareHelpers(const Helper*, const Helper*);
 
@@ -7632,11 +7632,11 @@ int FUN_00a299f0()
     DAT_011f37c8 = 0;
     DAT_011f3858 = 0;
     memset(&DAT_011f367f, 1, 1);
-    DAT_011f3df8 = &FUN_00e7cd40;
-    DAT_011f3a98 = &FUN_00a29680;
-    DAT_011f3a08 = &FUN_00a29680;
-    DAT_011f3978 = &FUN_00e7cd40;
-    DAT_011f38e8 = &FUN_00a29680;
+    DAT_011f3df8 = &hkpAabbPhantom_getMotionState;
+    DAT_011f3a98 = &TESFullName_ClearDataComponent;
+    DAT_011f3a08 = &TESFullName_ClearDataComponent;
+    DAT_011f3978 = &hkpAabbPhantom_getMotionState;
+    DAT_011f38e8 = &TESFullName_ClearDataComponent;
     DAT_011f376a = 0x14;
     DAT_011f3cd8 = &NiColorKey_Interpolate;
     DAT_011f3b28 = &CompareHelpers;
@@ -7646,13 +7646,13 @@ int FUN_00a299f0()
 extern unsigned char DAT_011f3690;
 extern unsigned char DAT_011f3768;
 extern unsigned int DAT_011f3d60, DAT_011f3c40, DAT_011f3bb0;
-extern void FUN_00a2a070();
-extern void FUN_00a2a0e0();
+extern void NiEulerRotKey_CreateFromStream();
+extern void NiEulerRotKey_SaveToStream();
 extern void NiEulerRotKey_Copy();
 extern void FUN_00a29db0();
 extern void FUN_00a2a600();
 extern void NiEulerRotKey_Interpolate();
-extern void FUN_00a29c20();
+extern void NiEulerRotKey_Equal();
 extern void DispatchEntryCallbacks();
 extern void NiEulerRotKey_Insert();
 extern void (*DAT_011f3df0)();
@@ -7674,14 +7674,14 @@ int __cdecl FUN_00a2a110()
     DAT_011f3c40 = 0;
     DAT_011f3bb0 = 0;
     memset(&DAT_011f3690, 1, 1);
-    DAT_011f3df0 = &FUN_00a2a070;
-    DAT_011f3a90 = &FUN_00a2a0e0;
+    DAT_011f3df0 = &NiEulerRotKey_CreateFromStream;
+    DAT_011f3a90 = &NiEulerRotKey_SaveToStream;
     DAT_011f3a00 = &NiEulerRotKey_Copy;
     DAT_011f3970 = &FUN_00a29db0;
     DAT_011f38e0 = &FUN_00a2a600;
     DAT_011f3768 = 0x48;
     DAT_011f3cd0 = &NiEulerRotKey_Interpolate;
-    DAT_011f3b20 = &FUN_00a29c20;
+    DAT_011f3b20 = &NiEulerRotKey_Equal;
     DAT_011f37c0 = &DispatchEntryCallbacks;
     DAT_011f3850 = &NiEulerRotKey_Insert;
     return 1;
@@ -7698,14 +7698,14 @@ extern void (*volatile DAT_011f38ec)();
 extern void (*volatile DAT_011f3cdc)();
 extern void (*volatile DAT_011f3b2c)();
 extern void (*volatile DAT_011f385c)();
-void FUN_00a2a320();
-void FUN_00a2cfd0();
+void NiLinColorKey_CreateFromStream();
+void NiLinColorKey_SaveToStream();
 void FUN_00a2ab10();
 void FUN_00a2a1b0();
 void FUN_00a2a600();
 void InterpolateQuaternion();
 void FUN_00a2a1a0();
-void FUN_00a2a390();
+void NiLinColorKey_Insert();
 // @fnv 0x00a2a4d0
 // Proposed name (inferred, low confidence): NiLinColorKey::_SDMInit
 int __cdecl FUN_00a2a4d0()
@@ -7717,15 +7717,15 @@ int __cdecl FUN_00a2a4d0()
     DAT_011f3bbc = 0;
     DAT_011f37cc = 0;
     memset(&DAT_011f3691, 1, 1);
-    DAT_011f3dfc = &FUN_00a2a320;
-    DAT_011f3a9c = &FUN_00a2cfd0;
+    DAT_011f3dfc = &NiLinColorKey_CreateFromStream;
+    DAT_011f3a9c = &NiLinColorKey_SaveToStream;
     DAT_011f3a0c = &FUN_00a2ab10;
     DAT_011f397c = &FUN_00a2a1b0;
     DAT_011f38ec = &FUN_00a2a600;
     DAT_011f376b = 0x14;
     DAT_011f3cdc = &InterpolateQuaternion;
     DAT_011f3b2c = &FUN_00a2a1a0;
-    DAT_011f385c = &FUN_00a2a390;
+    DAT_011f385c = &NiLinColorKey_Insert;
     return 1;
 }
 
@@ -7733,13 +7733,13 @@ extern unsigned char DAT_011f3692;
 extern unsigned char DAT_011f3759;
 extern int DAT_011f3d24, DAT_011f3c04, DAT_011f3b74;
 void CreateInitializedElems();
-void FUN_00a2d230();
+void NiLinFloatKey_SaveToStream();
 void CopyFloat2();
 void AllocateArr8Array();
-void FUN_00a2a560();
-void FUN_00a2d1d0();
-void FUN_00a29680();
-void FUN_00a2a620();
+void NiLinFloatKey_Interpolate();
+void NiLinFloatKey_Equal();
+void TESFullName_ClearDataComponent();
+void NiLinFloatKey_Insert();
 extern void (*DAT_011f3db4)();
 extern void (*DAT_011f3a54)();
 extern void (*DAT_011f39c4)();
@@ -7760,14 +7760,14 @@ int FUN_00a2a720()
     DAT_011f3b74 = 0;
     memset(&DAT_011f3692, 1, 1);
     DAT_011f3db4 = CreateInitializedElems;
-    DAT_011f3a54 = FUN_00a2d230;
+    DAT_011f3a54 = NiLinFloatKey_SaveToStream;
     DAT_011f39c4 = CopyFloat2;
     DAT_011f3934 = AllocateArr8Array;
     DAT_011f38a4 = FUN_00a2a600;
     DAT_011f3759 = 8;
-    DAT_011f3c94 = FUN_00a2a560;
-    DAT_011f3ae4 = FUN_00a2d1d0;
-    DAT_011f3784 = FUN_00a29680;
-    DAT_011f3814 = FUN_00a2a620;
+    DAT_011f3c94 = NiLinFloatKey_Interpolate;
+    DAT_011f3ae4 = NiLinFloatKey_Equal;
+    DAT_011f3784 = TESFullName_ClearDataComponent;
+    DAT_011f3814 = NiLinFloatKey_Insert;
     return 1;
 }

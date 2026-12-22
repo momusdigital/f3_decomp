@@ -63,7 +63,7 @@ CC0D30Result __cdecl FUN_00cc0bc0(const void* data, const CC0D30Registry& regist
 // @fnv 0x00cc0d30
 // pdb: hkpHavokSnapshot::save | hkpHavokSnapshot.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: data, writer, binaryFormat, targetLayout
-CC0D30Result __cdecl FUN_00cc0d30(const void* data, const void* pClassInfo, void* out, int flags)
+CC0D30Result __cdecl hkpHavokSnapshot_save(const void* data, const void* pClassInfo, void* out, int flags)
 {
     return FUN_00cc0bc0(data, g_CC0D30DefaultRegistry, pClassInfo, out, flags);
 }
@@ -82,15 +82,15 @@ struct S_00cc0d60_A
     int unkC;
     int unk10;
     int unk14;
-    void FUN_00d4c220();
+    void hkpPhysicsData_Constructor();
     void hkpPhysicsData_populateFromWorld(void* a, int b);
-    void FUN_00d4c250();
+    void hkpPhysicsData_Destructor();
 };
-S_00cc0d60_R* FUN_00cc0d30(void** pa, S_00cc0d60_A* a, void* b, int c, int d);
+S_00cc0d60_R* hkpHavokSnapshot_save(void** pa, S_00cc0d60_A* a, void* b, int c, int d);
 // @fnv 0x00cc0d60
 // pdb: hkpHavokSnapshot::save | hkpHavokSnapshot.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: world, writer, binaryFormat, targetLayout, saveContactPoints
-S_00cc0d60_R FUN_00cc0d60(void* a2, void* a3, int a4, int a5, int a6)
+S_00cc0d60_R hkpHavokSnapshot_save_2(void* a2, void* a3, int a4, int a5, int a6)
 {
     S_00cc0d60_R res;
     void* c;
@@ -98,10 +98,10 @@ S_00cc0d60_R FUN_00cc0d60(void* a2, void* a3, int a4, int a5, int a6)
     if (c && a3)
     {
         S_00cc0d60_A obj;
-        obj.FUN_00d4c220();
+        obj.hkpPhysicsData_Constructor();
         obj.hkpPhysicsData_populateFromWorld(c, a6);
-        char r = FUN_00cc0d30(&a2, &obj, a3, a4, a5)->v;
-        obj.FUN_00d4c250();
+        char r = hkpHavokSnapshot_save(&a2, &obj, a3, a4, a5)->v;
+        obj.hkpPhysicsData_Destructor();
         res.v = r;
     }
     else
@@ -175,13 +175,13 @@ extern QMatcher39 DAT_011693f4;
 extern int DAT_01169674;
 extern int DAT_01169524;
 extern int DAT_01169434;
-void __cdecl FUN_00901f10(PtrList* l, unsigned int n);
+void __cdecl hkArrayUtil__reserveMore(PtrList* l, unsigned int n);
 
 struct QObjA39
 {
     unsigned int unk00;
     unsigned short m_04;
-    QObjA39* FUN_009d69b0(void* v);
+    QObjA39* hkpStorageMeshShape_Constructor(void* v);
 };
 struct QObjB39
 {
@@ -193,7 +193,7 @@ struct QObjC39
 {
     unsigned int unk00;
     unsigned short m_04;
-    QObjC39* FUN_009d49a0(void* v);
+    QObjC39* hkpStorageSampledHeightFieldShape_Constructor(void* v);
 };
 struct QLink39
 {
@@ -223,10 +223,10 @@ void FUN_00cc08f0_cls::hkpHavokSnapshot_ConvertListener_addObjectCallback(void**
         void* v = *a1;
         QObjA39* o = (QObjA39*)QAlloc39(0x70);
         o->m_04 = 0x70;
-        o = o->FUN_009d69b0(v);
+        o = o->hkpStorageMeshShape_Constructor(v);
         PtrList* list = &m_08;
         if (list->m_04 == (list->m_08 & 0x3fffffff))
-            FUN_00901f10(list, 4);
+            hkArrayUtil__reserveMore(list, 4);
         list->m_00[list->m_04] = o;
         list->m_04++;
         *a1 = o;
@@ -240,7 +240,7 @@ void FUN_00cc08f0_cls::hkpHavokSnapshot_ConvertListener_addObjectCallback(void**
         o = o->FUN_009d5cb0(v);
         PtrList* list = &m_08;
         if (list->m_04 == (list->m_08 & 0x3fffffff))
-            FUN_00901f10(list, 4);
+            hkArrayUtil__reserveMore(list, 4);
         list->m_00[list->m_04] = o;
         list->m_04++;
         *a1 = o;
@@ -252,10 +252,10 @@ void FUN_00cc08f0_cls::hkpHavokSnapshot_ConvertListener_addObjectCallback(void**
         void* v = *a1;
         QObjC39* o = (QObjC39*)QAlloc39(0x70);
         o->m_04 = 0x70;
-        o = o->FUN_009d49a0(v);
+        o = o->hkpStorageSampledHeightFieldShape_Constructor(v);
         PtrList* list = &m_08;
         if (list->m_04 == (list->m_08 & 0x3fffffff))
-            FUN_00901f10(list, 4);
+            hkArrayUtil__reserveMore(list, 4);
         list->m_00[list->m_04] = o;
         list->m_04++;
         *a1 = o;

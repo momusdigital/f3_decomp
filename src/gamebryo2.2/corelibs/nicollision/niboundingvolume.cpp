@@ -217,7 +217,7 @@ typedef unsigned int(__cdecl* e9Dispatch)(e9Obj*);
 // @fnv 0x00e9cab0
 // pdb: NiBoundingVolume::CreateFromStream | NiBoundingVolume.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: kStream
-unsigned int __cdecl FUN_00e9cab0(e9Obj* pObj)
+unsigned int __cdecl NiBoundingVolume_CreateFromStream(e9Obj* pObj)
 {
     int iType;
     pObj->m_pSink->Read(&iType, 4);

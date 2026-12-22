@@ -3,7 +3,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x0098b810
-// Proposed name (inferred, medium confidence): hkMultiThreadCheck::staticInit
+// name: inferred, medium confidence: hkMultiThreadCheck::staticInit
 namespace f3m_0098b810 {
 namespace w98b810
 {
@@ -11,7 +11,7 @@ extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
 struct Heap98b810
 {
-    void* FUN_008f6800(unsigned int uiSize, unsigned int uiType);
+    void* hkThreadMemory_onRowEmpty(unsigned int uiSize, unsigned int uiType);
 
     // The heap object is only known through this function's uses; fields are named by offset, as the unit does.
     int m_iUnk00, m_iUnk04, m_iUnk08, m_iUnk0C, m_iUnk10, m_iUnk14, m_iUnk18, m_iUnk1C;
@@ -45,7 +45,7 @@ extern int DAT_01169304;
 extern Node98b810* DAT_01169318;
 }
 
-void __cdecl FUN_0098b810(void)
+void __cdecl hkMultiThreadCheck_staticInit(void)
 {
     using namespace w98b810;
 
@@ -57,7 +57,7 @@ void __cdecl FUN_0098b810(void)
         pHeap->m_iCount += iUnset;
         pHeap->m_pFree = pNode->m_pNext;
     } else {
-        pNode = (Node98b810*)pHeap->FUN_008f6800(4, 0x15);
+        pNode = (Node98b810*)pHeap->hkThreadMemory_onRowEmpty(4, 0x15);
     }
 
     if (pNode != 0) {
@@ -142,7 +142,7 @@ struct BlockArray { unsigned char** data; int size; int capAndFlags; };
 struct Track { unsigned int used; BlockArray blocks; };
 struct Allocator { void* FUN_008f6d30(int bytes, int memoryClass); };
 extern Allocator* (__stdcall* DAT_00d9b080)(unsigned long);
-void __cdecl FUN_00901f10(void* array, int elementSize);
+void __cdecl hkArrayUtil__reserveMore(void* array, int elementSize);
 // pdb: hkAgentNnMachine_AllocateEntry | hkpAgentNnMachine.obj | fnv360_0822_retail, call_seq + bridge(caller|call_gap) + skyrim(call_seq), high
 static Obj* hkAgentNnMachine_AllocateEntry(Track* track) {
  if(track->used<0x200u) {
@@ -154,7 +154,7 @@ static Obj* hkAgentNnMachine_AllocateEntry(Track* track) {
  Allocator* allocator=DAT_00d9b080(DAT_010f3170);
  unsigned char* page=static_cast<unsigned char*>(allocator->FUN_008f6d30(0x200,0x27));
  BlockArray* blocks=&track->blocks;
- if(blocks->size==(blocks->capAndFlags&0x3fffffff))FUN_00901f10(blocks,4);
+ if(blocks->size==(blocks->capAndFlags&0x3fffffff))hkArrayUtil__reserveMore(blocks,4);
  blocks->data[blocks->size++]=page;
  track->used=0x80;
  return reinterpret_cast<Obj*>(page);
@@ -171,7 +171,7 @@ namespace f3m_009988c0 {
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 struct LifoAllocator
 {
-    void FUN_008f6d90(void* block, int bytes, int memoryClass);
+    void hkThreadMemory_deallocateChunk(void* block, int bytes, int memoryClass);
 };
 void __cdecl hkArrayUtil__reduce(void* array, int elemSize, void* storage, int capacity);
 struct BlockArray
@@ -197,7 +197,7 @@ static void hkAgentNnMachine_DeallocateLastEntry(LifoState* state)
         char* block = state->blocks.back();
         state->blocks.popBack();
         LifoAllocator* allocator = (LifoAllocator*)DAT_00d9b080(DAT_010f3170);
-        allocator->FUN_008f6d90(block, 0x200, 0x27);
+        allocator->hkThreadMemory_deallocateChunk(block, 0x200, 0x27);
         state->free = 0x200;
     }
     BlockArray* blocks = &state->blocks;

@@ -352,7 +352,7 @@ class FUN_00a5d3d0
     ~FUN_00a5d3d0();
 };
 void __cdecl operator delete(void* pv, int iSize);
-void __cdecl FUN_00aa1490(void* pv, unsigned int uiSize);
+void __cdecl NiMemObject_OperatorDeleteArray(void* pv, unsigned int uiSize);
 
 struct Elem_c25 : FUN_00a5d3d0
 {
@@ -398,7 +398,7 @@ void* Elem_c25::DestroyElements(unsigned int uiFlags)
             pkElem->Destruct();
         }
         if (uiFlags & 1)
-            FUN_00aa1490(piCount, 0x14);
+            NiMemObject_OperatorDeleteArray(piCount, 0x14);
         return piCount;
     }
     ((S*)this)->Destroy();

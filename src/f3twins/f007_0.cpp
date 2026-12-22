@@ -3,185 +3,185 @@
 // New Vegas source, at other addresses with other targets. Names are by address; not hand-written source.
 // Compiler-made start-up code in this file: 1 clean-up of a static object.
 
-void FUN_00aa5240();
-void FUN_00455570();
-void FUN_008ae420();
+void QueuedFile_CheckFinished();
+void TESForm_AddChunkArray32();
+void NiControllerSequence_GetViewerStrings();
 void FUN_00c24b70();
-void FUN_00614610();
-void FUN_00644790();
-void FUN_0063fda0();
-void FUN_006a1980();
-void FUN_006bc7f0();
-void FUN_006bce80();
-void FUN_006c0f70();
-void FUN_006caf60();
-void FUN_00765380();
-void FUN_007003c0();
-void FUN_0070fd50();
-void FUN_007c9720();
-void FUN_004f4350();
-void FUN_007ab580();
-void FUN_00824e10();
-void FUN_008254b0();
-void FUN_0082fdc0();
-void FUN_008553f0();
-void FUN_00853ec0();
-void FUN_0084b7b0();
-void FUN_0083c460();
-void FUN_008459a0();
+void BGSTerrainChunk_EnableLODWaterProcessing();
+void HUDMainMenu_GetEnemyActor();
+void BSSimpleList_RemoveAll();
+void ActiveEffect_GetSaveSize();
+void ValueModifierEffect_CopyData();
+void ValueModifierEffect_Finish();
+void BSSimpleList_RemoveAll_2();
+void BSScrapArray__Reallocate();
+void MobileObject_SetHeading();
+void Actor_SaveGame();
+void Actor_InitLoadGame();
+void Projectile_FinishLoadGame();
+void TESObjectREFR_Load();
+void CombatProcedure_ClearLookAtTarget();
+void NiObjectNET_RegisterStreamables();
+void NiObjectNET_IsEqual();
+void NiSourceTexture_SaveBinary();
+void NiTriBasedGeom_LinkObject();
+void NiParticles_CopyMembers();
+void NiGeometry_LoadBinary();
+void NiLight_LoadBinary();
+void NiExtraData_RegisterStreamables();
 void FUN_00863100();
-void FUN_0084afd0();
+void NiGeometry_RegisterStreamables();
 void FUN_0088d3e0();
 void FUN_0088bd60();
-void FUN_008a0540();
-void FUN_00ac88b0();
-void FUN_008d0e40();
-void FUN_008257d0();
+void NiFilename_Makepath();
+void NiPSysResetOnLoopCtlr_IsEqual();
+void NiExtraDataController_IsEqual();
+void NiObject_RegisterStreamables();
 void FUN_008f3310();
-void FUN_008f7650();
+void bhkShape_CanShare();
 void FUN_008d1f50();
-void FUN_00825890();
-void FUN_009dd840();
-void FUN_00910eb0();
-void FUN_00910ef0();
-void FUN_008f7450();
-void FUN_008f7550();
-void FUN_00964800();
+void NiObject_ProcessClone();
+void hkGenericConstraintCinfo_SaveBinary();
+void bhkBvTreeShape_LinkObject();
+void bhkBvTreeShape_RegisterStreamables();
+void bhkShape_LinkObject();
+void bhkShape_IsEqual();
+void hkQsTransform_get4x4ColumnMajor();
 void FUN_008f75b0();
 void FUN_00984a80();
-void FUN_009b0650();
-void FUN_009b1ae0();
+void hkClass_getMember_2();
+void hkVersionRegistry_getClassNameRegistry();
 void FUN_009be640();
-void FUN_009be680();
-void FUN_009be600();
-void FUN_008fc580();
-void FUN_008fc5d0();
-void FUN_008fbf30();
-void FUN_00a57ba0();
-void FUN_00a05900();
+void hkpSymmetricAgentLinearCast_staticLinearCast_3();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_2();
+void hkConstraintCinfo_LoadBinary_2();
+void hkConstraintCinfo_SaveBinary();
+void bhkConstraint_SaveBinary();
+void hkGeometryUtility_createVerticesFromPlaneEquations();
+void hkMathUtil_decompose4x4ColTransform();
 void FUN_00a2a1c0();
-void FUN_00a4a7b0();
+void hkPackfileWriter_sectionTagToIndex();
 void hkSolverExport_exportImpulsesAndRhs();
-void FUN_00a80660();
-void FUN_00929ad0();
+void hkObjectInspector_getPointers();
+void hkArray_swap();
 void FUN_00863fa0();
-void FUN_008646e0();
-void FUN_00864a70();
-void FUN_00863eb0();
-void FUN_0082e780();
+void BSBound_LinkObject();
+void NiFloatExtraData_SaveBinary();
+void NiIntegerExtraData_IsEqual();
+void NiNode_LinkObject();
 void FUN_008f24c0();
 void FUN_008f17c0();
-void FUN_00aa9bd0();
-void FUN_00aa9b20();
-void FUN_00aa6f70();
-void FUN_00aa9880();
-void FUN_008cbd30();
-void FUN_0082ee90();
-void FUN_00845af0();
+void BSRangeNode_SaveBinary();
+void BSRangeNode_LoadBinary();
+void BSRangeNode_LinkObject();
+void BSRangeNode_IsEqual();
+void CombatProcedureUseCombatItem_InitLoadGame();
+void NiNode_GetViewerStrings();
+void NiExtraData_IsEqual();
 void FUN_00abb340();
-void FUN_0083f700();
+void NiTriShape_GetViewerStrings();
 void FUN_0082daa0();
-void FUN_00ac5dd0();
-void FUN_00863c60();
-void FUN_00863cf0();
-void FUN_00863ae0();
-void FUN_00ac6210();
-void FUN_00ac6260();
-void FUN_00ac6280();
+void NiPSysModifier_RegisterStreamables();
+void NiFloatsExtraData_LoadBinary();
+void NiFloatsExtraData_SaveBinary();
+void NiIntegersExtraData_IsEqual();
+void NiPSysVolumeEmitter_LoadBinary();
+void NiPSysVolumeEmitter_SaveBinary();
+void NiPSysVolumeEmitter_IsEqual();
 void FUN_00ac5e40();
-void FUN_00ac62f0();
+void NiPSysVolumeEmitter_ProcessClone();
 void FUN_008553e0();
-void FUN_00abaec0();
-void FUN_00abb210();
-void FUN_00ac5db0();
+void NiParticleSystem_RegisterStreamables();
+void NiParticleSystem_SaveBinary();
+void NiPSysModifier_LinkObject();
 void FUN_00855550();
 void FUN_0084a950();
-void FUN_00abb1b0();
+void NiParticleSystem_LoadBinary();
 void FUN_00abb5b0();
-void FUN_00abafe0();
-void FUN_00ac1a70();
-void FUN_00ab6230();
-void FUN_00838320();
-void FUN_008381d0();
-void FUN_00837860();
-void FUN_00ac5fa0();
+void NiParticleSystem_IsEqual();
+void NiPSysEmitter_CopyMembers();
+void BSParentVelocityModifier_RegisterStreamables();
+void NiTimeController_SaveBinary();
+void NiTimeController_LoadBinary();
+void NiTimeController_IsEqual();
+void NiPSysModifier_LoadBinary();
 void FUN_00ac6040();
-void FUN_00ac5f20();
-void FUN_008bb690();
-void FUN_008d0610();
+void NiPSysModifier_IsEqual();
+void NiPSysModifierBoolCtlr_LoadBinary();
+void NiPSysModifierBoolCtlr_RegisterStreamables();
 void FUN_00ac2550();
-void FUN_00ac6560();
-void FUN_00ac64b0();
-void FUN_00ac6610();
-void FUN_0082db90();
-void FUN_0082db60();
-void FUN_0082e820();
-void FUN_0082e460();
+void NiPSysModifierCtlr_CopyMembers();
+void NiPSysModifierCtlr_SaveBinary();
+void NiPSysModifierCtlr_IsEqual();
+void NiNode_UpdateDownwardPass();
+void NiNode_LoadBinary();
+void NiNode_SaveBinary();
+void NiNode_IsEqual();
 void FUN_0089f1d0();
-void FUN_00af2f20();
-void FUN_00aed1a0();
-void FUN_00ae8980();
-void FUN_00b2ace0();
-void FUN_00b2acd0();
+void BSDistantTreeShaderProperty_LinkObject();
+void BSDistantTreeShaderProperty_RegisterStreamables();
+void BSSimpleList_RemoveAll_3();
+void BSShaderProperty_RegisterStreamables();
+void BSShaderProperty_LinkObject();
 void FUN_00b022b0();
-void FUN_00ae9bd0();
-void FUN_00864b40();
-void FUN_00839510();
-void FUN_00882710();
-void FUN_00b35a50();
-void FUN_00aec6a0();
-void FUN_00af4060();
-void FUN_00b35a40();
-void FUN_00aec160();
-void FUN_00aec270();
-void FUN_00aec350();
-void FUN_00b58540();
-void FUN_00b2b420();
-void FUN_00825330();
-void FUN_008d1170();
+void BSShaderPPLightingProperty_RegisterStreamables();
+void NiAlphaProperty_LinkObject();
+void NiAlphaProperty_RegisterStreamables();
+void Menu_DoKey();
+void DistantLODShaderProperty_GetViewerStrings();
+void BSShaderPPLightingProperty_GetViewerStrings();
+void BSShaderLightingProperty_GetViewerStrings();
+void SpeedTreeShaderPPLightingProperty_GetViewerStrings();
+void BSShaderPPLightingProperty_LoadBinary();
+void BSShaderPPLightingProperty_SaveBinary();
+void BSShaderPPLightingProperty_PostLinkObject();
+void BSShader_Initialize();
+void BSShaderProperty_LoadBinary();
+void NiObjectNET_PostLinkObject();
+void NiBoolInterpController_SaveBinary();
 void FUN_00ae9b70();
-void FUN_0088e670();
-void FUN_00b54d60();
-void FUN_00afddc0();
-void FUN_0088e2a0();
+void NiD3DShader_SetupGeometry();
+void DebugShader_LoadShaders();
+void ShadowLightShader_SetupPassConstants();
+void NiD3DShader_RecreateRendererData();
 void FUN_00ad59e0();
-void FUN_0083f6b0();
+void NiTriShape_CreateClone();
 void FUN_00bc2980();
-void FUN_00bc7180();
-void FUN_00bce0c0();
+void Random_Next();
+void BSSystemDir_DoClose();
 void FUN_00bcd130();
-void FUN_00be48a0();
+void FutBinaryFileC_writeHeader();
 void FutBinaryFileC_readHeader();
-void FUN_00bfcb40();
+void Menu_GetMaxDepth();
 void FUN_00bf5110();
-void FUN_00bf9990();
+void TileRect_MakeNode();
 void FUN_00c047cd();
-void FUN_00825ad0();
+void NiObject_LoadBinary();
 void FUN_0048c5c0();
 void FUN_005a26a0();
 
 // pdb: QueuedReplacementKFList::CheckFinished | ModelLoader.obj | fnv360_0822_retail, vtable, medium
-void FUN_00424570()
+void QueuedReplacementKFList_CheckFinished()
 {
-    FUN_00aa5240();
+    QueuedFile_CheckFinished();
 }
 
 // pdb: TESForm::AddChunkArray | TESForm.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aeChunkID, aeChunkID, apData, apData, aiCount, aiCount
-void FUN_00455b30()
+void TESForm_AddChunkArray()
 {
-    FUN_00455570();
+    TESForm_AddChunkArray32();
 }
 
 // pdb: BSAnimGroupSequence::GetViewerStrings | BSAnimGroupSequence.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkStrings
-void FUN_0049cab0()
+void BSAnimGroupSequence_GetViewerStrings()
 {
-    FUN_008ae420();
+    NiControllerSequence_GetViewerStrings();
 }
 
 // pdb: BGSStaticCollection::ClearData | BGSStaticCollection.obj | fnv360_0721_beta, objrun, medium
-void FUN_004a7320()
+void BGSStaticCollection_ClearData()
 {
     FUN_00c24b70();
 }
@@ -190,146 +190,146 @@ void FUN_004a7320()
 // pdb params: abEnable
 void FUN_00615510()
 {
-    FUN_00614610();
+    BGSTerrainChunk_EnableLODWaterProcessing();
 }
 
 // pdb: Interface::GetEnemyActor | Interface.obj | fnv360_0822_retail, call_gap, low
 void FUN_00619560()
 {
-    FUN_00644790();
+    HUDMainMenu_GetEnemyActor();
 }
 
 // Only jumps to BSSimpleList<BSSoundHandle>::RemoveAll (0x0063fda0).
 void FUN_00640080()
 {
-    FUN_0063fda0();
+    BSSimpleList_RemoveAll();
 }
 
 // pdb: ValueModifierEffect::GetSaveSize | AbsorbEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void FUN_006a05d0()
+void ValueModifierEffect_GetSaveSize()
 {
-    FUN_006a1980();
+    ActiveEffect_GetSaveSize();
 }
 
 // pdb: TelekinesisEffect::CopyData | TelekinesisEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apDestination
-void FUN_006a7f70()
+void TelekinesisEffect_CopyData()
 {
-    FUN_006bc7f0();
+    ValueModifierEffect_CopyData();
 }
 
 // pdb: ParalysisEffect::Finish | ParalysisEffect.obj | fnv360_0721_retail, vtable, medium
-void FUN_006b9070()
+void ParalysisEffect_Finish()
 {
-    FUN_006bce80();
+    ValueModifierEffect_Finish();
 }
 
 // Only jumps to BSSimpleList<float>::RemoveAll (0x006c0f70).
 void FUN_006c16a0()
 {
-    FUN_006c0f70();
+    BSSimpleList_RemoveAll_2();
 }
 
 // Only jumps to 0x006caf60.
 void FUN_006cbce0()
 {
-    FUN_006caf60();
+    BSScrapArray__Reallocate();
 }
 
 // pdb: Actor::SetHeading | Actor.obj | fnv360_0822_retail, vtable_prefix, medium
 // pdb params: apTargetObject
-void FUN_0070c850()
+void Actor_SetHeading()
 {
-    FUN_00765380();
+    MobileObject_SetHeading();
 }
 
 // pdb: Character::SaveGame | Character.obj | fnv360_0822_retail, vtable_prefix, medium
 // pdb params: aiFlags
-void FUN_007289d0()
+void Character_SaveGame_2()
 {
-    FUN_007003c0();
+    Actor_SaveGame();
 }
 
 // pdb: Character::InitLoadGame | Character.obj | fnv360_0822_retail, vtable_prefix, medium
 // pdb params: aiFlags, aiOldFlags
-void FUN_00728a20()
+void Character_InitLoadGame()
 {
-    FUN_0070fd50();
+    Actor_InitLoadGame();
 }
 
 // pdb: GrenadeProjectile::FinishLoadGame | GrenadeProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void FUN_007c1d80()
+void GrenadeProjectile_FinishLoadGame()
 {
-    FUN_007c9720();
+    Projectile_FinishLoadGame();
 }
 
 // pdb: Projectile::Load | Projectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-void FUN_007c75f0()
+void Projectile_Load()
 {
-    FUN_004f4350();
+    TESObjectREFR_Load();
 }
 
 // pdb: CombatProcedureAttackGrenade::Shutdown | CombatProcedureAttackGrenade.obj | fnv360_0822_retail, vtable, medium
-void FUN_007d1e30()
+void CombatProcedureAttackGrenade_Shutdown()
 {
-    FUN_007ab580();
+    CombatProcedure_ClearLookAtTarget();
 }
 
 // pdb: NiSequenceStreamHelper::RegisterStreamables | NiSequenceStreamHelper.obj | fnv360_0822_retail, call_seq, high
 // pdb params: stream
-void FUN_00825c20()
+void NiSequenceStreamHelper_RegisterStreamables()
 {
-    FUN_00824e10();
+    NiObjectNET_RegisterStreamables();
 }
 
 // pdb: NiSequenceStreamHelper::IsEqual | NiSequenceStreamHelper.obj | fnv360_0822_retail, call_seq, high
 // pdb params: pObject
-void FUN_00827b30()
+void NiSequenceStreamHelper_IsEqual()
 {
-    FUN_008254b0();
+    NiObjectNET_IsEqual();
 }
 
 // pdb: NiSourceCubeMap::SaveBinary | NiSourceCubeMap.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: kStream
-void FUN_00830030()
+void NiSourceCubeMap_SaveBinary()
 {
-    FUN_0082fdc0();
+    NiSourceTexture_SaveBinary();
 }
 
 // pdb: NiTriShape::LinkObject | NiTriShape.obj | fnv360_0721_beta, objrun_prop + bridge(vtable|objopen_prop) + skyrim(caller_sim), high
 void NiTriShape_LinkObject()
 {
-    FUN_008553f0();
+    NiTriBasedGeom_LinkObject();
 }
 
 // pdb: NiTriShape::CopyMembers | NiTriShape.obj | fnv360_0822_retail, caller_sim + bridge(call_dedup|caller_sim) + skyrim(objrun_prop), high
 void NiTriShape_CopyMembers()
 {
-    FUN_00853ec0();
+    NiParticles_CopyMembers();
 }
 
 // pdb: NiLines::LoadBinary | NiLines.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: kStream
-void FUN_0083f7f0()
+void NiLines_LoadBinary()
 {
-    FUN_0084b7b0();
+    NiGeometry_LoadBinary();
 }
 
 // pdb: NiAmbientLight::LoadBinary | NiAmbientLight.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: stream
-void FUN_008401f0()
+void NiAmbientLight_LoadBinary()
 {
-    FUN_0083c460();
+    NiLight_LoadBinary();
 }
 
 // pdb: BSFurnitureMarker::RegisterStreamables | BSFurnitureMarker.obj | fnv360_0822_retail, vtable, high
 // pdb params: arStream
-void FUN_00849750()
+void BSFurnitureMarker_RegisterStreamables()
 {
-    FUN_008459a0();
+    NiExtraData_RegisterStreamables();
 }
 
 // pdb: NiScreenGeometry::LoadBinary | NiOldScreenSpace.obj | fnv360_0822_retail, caller_sim, low
@@ -343,7 +343,7 @@ void FUN_00853200()
 // pdb params: kStream
 void FUN_00853f00()
 {
-    FUN_0084afd0();
+    NiGeometry_RegisterStreamables();
 }
 
 // pdb: NiXenonFragmentShader::NextPass | NiXenonFragmentShader.obj | fnv360_0822_retail, objrun_sim, low, conflict (bridge: NiD3DDefaultShader::PostProcessPipeline)
@@ -353,7 +353,7 @@ void FUN_008862f0()
 }
 
 // pdb: NiD3DShader::Initialize | NiD3DShader.obj | fnv360_0822_retail, call_seq, medium
-void FUN_0088d360()
+void NiD3DShader_Initialize()
 {
     FUN_0088bd60();
 }
@@ -361,46 +361,47 @@ void FUN_0088d360()
 // pdb: NiFilename::GetFullPath | NiFilename.obj | fnv360_0822_retail, call_gap_sim + bridge(call_seq|call_gap) + skyrim(call_seq), high
 void NiFilename_GetFullPath()
 {
-    FUN_008a0540();
+    NiFilename_Makepath();
 }
 
 // pdb: BSMultiTargetTreadTransfController::IsEqual | BSMultiTargetTreadTransfController.obj | fnv360_0822_retail, caller_sim + bridge(vtable|caller_sim) + skyrim(caller_sim), high
 void BSMultiTargetTreadTransfController_IsEqual()
 {
-    FUN_00ac88b0();
+    NiPSysResetOnLoopCtlr_IsEqual();
 }
 
 // pdb: NiColorExtraDataController::IsEqual | NiColorExtraDataController.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: pkObject
-void FUN_008bb5e0()
+void NiColorExtraDataController_IsEqual()
 {
-    FUN_008d0e40();
+    NiExtraDataController_IsEqual();
 }
 
 // pdb: BSNodeReferences::RegisterStreamables | BSReference.obj | fnv360_0822_retail, vtable, high
 // pdb params: arStream
-void FUN_008c1240()
+void BSNodeReferences_RegisterStreamables()
 {
-    FUN_008257d0();
+    NiObject_RegisterStreamables();
 }
 
 // pdb: bhkBlendCollisionObjectAddRotation::LinkObject | bhkBlendCollisionObjectAddRotation.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void FUN_00901ac0()
+// name: medium confidence, the symbol link and a separate reading agree
+void bhkBlendCollisionObjectAddRotation_LinkObject()
 {
     FUN_008f3310();
 }
 
 // pdb: bhkExtendedMeshShape::CanShare | bhkExtendedMeshShape.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: arCloneData
-void FUN_00911180()
+void bhkExtendedMeshShape_CanShare()
 {
-    FUN_008f7650();
+    bhkShape_CanShare();
 }
 
 // pdb: bhkSPCollisionObject::IsEqual | bhkSPCollisionObject.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apObject
-void FUN_00929cd0()
+void bhkSPCollisionObject_IsEqual()
 {
     FUN_008d1f50();
 }
@@ -409,49 +410,52 @@ void FUN_00929cd0()
 // pdb params: arCloneData
 void FUN_00945070()
 {
-    FUN_00825890();
+    NiObject_ProcessClone();
 }
 
 // pdb: hkFixedConstraintCinfo::SaveBinary | bhkFixedConstraint.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: arStream
-void FUN_0094b740()
+void hkFixedConstraintCinfo_SaveBinary()
 {
-    FUN_009dd840();
+    hkGenericConstraintCinfo_SaveBinary();
 }
 
 // pdb: bhkMoppBvTreeShape::LinkObject | bhkMoppBvTreeShape.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: arStream
-void FUN_0094d480()
+// name: medium confidence, the symbol link and a separate reading agree
+void bhkMoppBvTreeShape_LinkObject()
 {
-    FUN_00910eb0();
+    bhkBvTreeShape_LinkObject();
 }
 
 // pdb: bhkMoppBvTreeShape::RegisterStreamables | bhkMoppBvTreeShape.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: arStream
-void FUN_0094d490()
+// name: medium confidence, the symbol link and a separate reading agree
+void bhkMoppBvTreeShape_RegisterStreamables()
 {
-    FUN_00910ef0();
+    bhkBvTreeShape_RegisterStreamables();
 }
 
 // pdb: bhkConvexSweepShape::LinkObject | bhkConvexSweepShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void FUN_009520a0()
+// name: medium confidence, the symbol link and a separate reading agree
+void bhkConvexSweepShape_LinkObject()
 {
-    FUN_008f7450();
+    bhkShape_LinkObject();
 }
 
 // pdb: bhkBvTreeShape::IsEqual | bhkBvTreeShape.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: apObject
 void FUN_009522b0()
 {
-    FUN_008f7550();
+    bhkShape_IsEqual();
 }
 
 // pdb: hkQsTransform::copyToTransform | hkQsTransform.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: transformOut
 void FUN_009649e0()
 {
-    FUN_00964800();
+    hkQsTransform_get4x4ColumnMajor();
 }
 
 // Only jumps to 0x008f75b0.
@@ -469,13 +473,13 @@ void FUN_00984b30()
 // pdb: hkClass::getMember | hkClass.obj | fnv360_0822_retail, call_gap + bridge(call_gap|call_seq) + skyrim(call_gap), high
 void hkClass_getMember()
 {
-    FUN_009b0650();
+    hkClass_getMember_2();
 }
 
 // Only jumps to 0x009b1ae0.
 void FUN_009b20b0()
 {
-    FUN_009b1ae0();
+    hkVersionRegistry_getClassNameRegistry();
 }
 
 // pdb: hkpListAgent::invalidateTim | hkpListAgent.obj | fnv360_0822_debug, objrun_open, low, conflict (skyrim: hkpListAgent::staticGetClosestPoints)
@@ -488,49 +492,49 @@ void FUN_009bed90()
 // pdb: hkpListAgent::staticLinearCast | hkpListAgent.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|objrun) + skyrim(caller_sim), high
 void hkpListAgent_staticLinearCast()
 {
-    FUN_009be680();
+    hkpSymmetricAgentLinearCast_staticLinearCast_3();
 }
 
 // pdb: hkpListAgent::calcContentStatistics | hkpListAgent.obj | fnv360_0822_debug, objrun_open, low, conflict (skyrim: hkpListAgent::staticGetPenetrations)
 // pdb params: collector, cls
 void FUN_009bedd0()
 {
-    FUN_009be600();
+    hkpSymmetricAgentLinearCast_staticGetPenetrations_2();
 }
 
 // pdb: hkGenericConstraintCinfo::LoadBinary | bhkGenericConstraint.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: arStream
-void FUN_009dd830()
+void hkGenericConstraintCinfo_LoadBinary()
 {
-    FUN_008fc580();
+    hkConstraintCinfo_LoadBinary_2();
 }
 
 // pdb: hkGenericConstraintCinfo::SaveBinary | bhkGenericConstraint.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: arStream
-__declspec(noinline) void FUN_009dd840()
+__declspec(noinline) void hkGenericConstraintCinfo_SaveBinary()
 {
-    FUN_008fc5d0();
+    hkConstraintCinfo_SaveBinary();
 }
 
 // pdb: bhkConstraintChain::SaveBinary | bhkConstraintChain.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arStream
-void FUN_009e0cc0()
+void bhkConstraintChain_SaveBinary()
 {
-    FUN_008fbf30();
+    bhkConstraint_SaveBinary();
 }
 
 // pdb: hkGeometryUtility::createVerticesFromPlaneEquations | hkGeometryUtility.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: planeEquationsIn, vertsOut
 void FUN_009e8bb0()
 {
-    FUN_00a57ba0();
+    hkGeometryUtility_createVerticesFromPlaneEquations();
 }
 
 // pdb: hkMathUtil::decomposeMatrix | hkMathUtil.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: matrixIn, decompOut
 void FUN_00a061f0()
 {
-    FUN_00a05900();
+    hkMathUtil_decompose4x4ColTransform();
 }
 
 // pdb: hkPackfileData::setContentsWithName | hkPackfileData.obj | fnv360_0822_retail, callee_sim, low
@@ -543,7 +547,7 @@ void FUN_00a297c0()
 // pdb: hkPackfileWriter::addSection | hkPackfileWriter.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(vtable), high
 void hkPackfileWriter_addSection()
 {
-    FUN_00a4a7b0();
+    hkPackfileWriter_sectionTagToIndex();
 }
 
 // pdb: hkExportImpulsesAndRhs | hkpSolverExport.obj | fnv360_0822_retail, call_seq + skyrim(call_seq), high
@@ -555,48 +559,48 @@ void hkExportImpulsesAndRhs()
 // Only jumps to 0x00a80660.
 void FUN_00a808a0()
 {
-    FUN_00a80660();
+    hkObjectInspector_getPointers();
 }
 
 // Only jumps to 0x00929ad0.
 void FUN_00a82280()
 {
-    FUN_00929ad0();
+    hkArray_swap();
 }
 
 // pdb: BSXFlags::LoadBinary | BSXFlags.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-void FUN_00aa5ee0()
+void BSXFlags_LoadBinary()
 {
     FUN_00863fa0();
 }
 
 // pdb: BSDecalPlacementVectorExtraData::LinkObject | BSDecalPVExtraData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-void FUN_00aa5ef0()
+void BSDecalPlacementVectorExtraData_LinkObject()
 {
-    FUN_008646e0();
+    BSBound_LinkObject();
 }
 
 // pdb: BSXFlags::SaveBinary | BSXFlags.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-void FUN_00aa5f00()
+void BSXFlags_SaveBinary()
 {
-    FUN_00864a70();
+    NiFloatExtraData_SaveBinary();
 }
 
 // pdb: BSDecalPlacementVectorExtraData::IsEqual | BSDecalPVExtraData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apObject
-void FUN_00aa5f10()
+void BSDecalPlacementVectorExtraData_IsEqual()
 {
-    FUN_00863eb0();
+    NiIntegerExtraData_IsEqual();
 }
 
 // pdb: BSRangeNode::LinkObject | BSRangeNode.obj | fnv360_0822_retail, vtable, high
 // pdb params: arStream
-__declspec(noinline) void FUN_00aa6f70()
+__declspec(noinline) void BSRangeNode_LinkObject()
 {
-    FUN_0082e780();
+    NiNode_LinkObject();
 }
 
 // Only jumps to 0x008f24c0.
@@ -606,58 +610,58 @@ void FUN_00aa9dc0()
 }
 
 // pdb: BSParallelTaskThread::OnShutdown | BSParallelTaskManager.obj | fnv360_0822_retail, vtable, medium
-void FUN_00aa9dd0()
+void BSParallelTaskThread_OnShutdown()
 {
     FUN_008f17c0();
 }
 
 // pdb: BSBlastNode::SaveBinary | BSBlastNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-void FUN_00aaaed0()
+void BSBlastNode_SaveBinary()
 {
-    FUN_00aa9bd0();
+    BSRangeNode_SaveBinary();
 }
 
 // pdb: BSBlastNode::LoadBinary | BSBlastNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-void FUN_00aab020()
+void BSBlastNode_LoadBinary()
 {
-    FUN_00aa9b20();
+    BSRangeNode_LoadBinary();
 }
 
 // pdb: BSBlastNode::LinkObject | BSBlastNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-void FUN_00aab190()
+void BSBlastNode_LinkObject()
 {
-    FUN_00aa6f70();
+    BSRangeNode_LinkObject();
 }
 
 // pdb: BSBlastNode::IsEqual | BSBlastNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apObject
-void FUN_00aab1a0()
+void BSBlastNode_IsEqual()
 {
-    FUN_00aa9880();
+    BSRangeNode_IsEqual();
 }
 
 // pdb: TESCreature::Revert | TESCreature.obj | fnv360_0822_retail, vtable, high
 // pdb params: apLoadGameBuffer
-void FUN_00aad680()
+void TESCreature_Revert()
 {
-    FUN_008cbd30();
+    CombatProcedureUseCombatItem_InitLoadGame();
 }
 
 // pdb: BSParticleSystemManager::GetViewerStrings | BSParticleSystemManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkStrings
-void FUN_00aae270()
+void BSParticleSystemManager_GetViewerStrings()
 {
-    FUN_0082ee90();
+    NiNode_GetViewerStrings();
 }
 
 // pdb: BSFurnitureMarker::IsEqual | BSFurnitureMarker.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apObject
-void FUN_00ab0090()
+void BSFurnitureMarker_IsEqual()
 {
-    FUN_00845af0();
+    NiExtraData_IsEqual();
 }
 
 // Only jumps to NiTPointerListBase<NiTPointerAllocator<unsigned int>,NiPointer<NiProperty> >::RemoveAll (0x00abb340).
@@ -668,65 +672,66 @@ void FUN_00ab40a0()
 
 // pdb: BSScissorTriShape::GetViewerStrings | BSScissorTriShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkStrings
-void FUN_00ab5560()
+// name: medium confidence, the symbol link and a separate reading agree
+void BSScissorTriShape_GetViewerStrings()
 {
-    FUN_0083f700();
+    NiTriShape_GetViewerStrings();
 }
 
 // pdb: BSNiNode::CopyMembers | BSNiNode.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pDest, arCloneData
-void FUN_00ab5d90()
+void BSNiNode_CopyMembers()
 {
     FUN_0082daa0();
 }
 
 // pdb: BSParentVelocityModifier::RegisterStreamables | BSParentVelocityModifier.obj | fnv360_0822_retail, vtable, high
 // pdb params: arStream
-__declspec(noinline) void FUN_00ab6230()
+__declspec(noinline) void BSParentVelocityModifier_RegisterStreamables()
 {
-    FUN_00ac5dd0();
+    NiPSysModifier_RegisterStreamables();
 }
 
 // pdb: BSWArray::LoadBinary | BSWArray.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-void FUN_00ab7b30()
+void BSWArray_LoadBinary()
 {
-    FUN_00863c60();
+    NiFloatsExtraData_LoadBinary();
 }
 
 // pdb: BSWArray::SaveBinary | BSWArray.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-void FUN_00ab7b60()
+void BSWArray_SaveBinary()
 {
-    FUN_00863cf0();
+    NiFloatsExtraData_SaveBinary();
 }
 
 // pdb: BSWArray::IsEqual | BSWArray.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apObject
-void FUN_00ab7b70()
+void BSWArray_IsEqual()
 {
-    FUN_00863ae0();
+    NiIntegersExtraData_IsEqual();
 }
 
 // pdb: BSPSysArrayEmitter::LoadBinary | BSPSysArrayEmitter.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-void FUN_00ab7de0()
+void BSPSysArrayEmitter_LoadBinary()
 {
-    FUN_00ac6210();
+    NiPSysVolumeEmitter_LoadBinary();
 }
 
 // pdb: BSPSysArrayEmitter::SaveBinary | BSPSysArrayEmitter.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-void FUN_00ab7df0()
+void BSPSysArrayEmitter_SaveBinary()
 {
-    FUN_00ac6260();
+    NiPSysVolumeEmitter_SaveBinary();
 }
 
 // pdb: BSPSysArrayEmitter::IsEqual | BSPSysArrayEmitter.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apObject
-void FUN_00ab7e00()
+void BSPSysArrayEmitter_IsEqual()
 {
-    FUN_00ac6280();
+    NiPSysVolumeEmitter_IsEqual();
 }
 
 // Only jumps to 0x00ac5e40.
@@ -739,7 +744,7 @@ void FUN_00ab7ec0()
 // pdb params: kCloning
 void FUN_00abf4f0()
 {
-    FUN_00ac62f0();
+    NiPSysVolumeEmitter_ProcessClone();
 }
 
 // pdb: NiMeshParticleSystem::SetModelData | NiMeshParticleSystem.obj | fnv360_0822_retail, objrun_open, low, conflict (bridge: BSStripParticleSystem::LinkObject)
@@ -753,21 +758,21 @@ void FUN_00ac1410()
 // pdb params: kStream
 void FUN_00ac1450()
 {
-    FUN_00abaec0();
+    NiParticleSystem_RegisterStreamables();
 }
 
 // pdb: BSStripParticleSystem::SaveBinary | BSStripParticleSystem.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
 void FUN_00ac1460()
 {
-    FUN_00abb210();
+    NiParticleSystem_SaveBinary();
 }
 
 // pdb: BSParentVelocityModifier::LinkObject | BSParentVelocityModifier.obj | fnv360_0822_retail, vtable, high
 // pdb params: arStream
-void FUN_00ac1ae0()
+void BSParentVelocityModifier_LinkObject()
 {
-    FUN_00ac5db0();
+    NiPSysModifier_LinkObject();
 }
 
 // pdb: NiPSysData::RegisterStreamables | NiPSysData.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: NiTriStripsData::LinkObject)
@@ -779,16 +784,18 @@ void FUN_00ac4830()
 
 // pdb: BSStripParticleSystem::OnVisible | BSStripParticleSystem.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: kCuller
-void FUN_00ac5140()
+// name: medium confidence, the symbol link and a separate reading agree
+void BSStripParticleSystem_OnVisible()
 {
     FUN_0084a950();
 }
 
 // pdb: BSStripParticleSystem::LoadBinary | BSStripParticleSystem.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void FUN_00ac5150()
+// name: medium confidence, the symbol link and a separate reading agree
+void BSStripParticleSystem_LoadBinary()
 {
-    FUN_00abb1b0();
+    NiParticleSystem_LoadBinary();
 }
 
 // pdb: BSStripParticleSystem::LinkObject | BSStripParticleSystem.obj | fnv360_1110_retail, objrun_open, low
@@ -800,49 +807,49 @@ void FUN_00ac5160()
 
 // pdb: BSStripParticleSystem::IsEqual | BSStripParticleSystem.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: pkObject
-void FUN_00ac5170()
+void BSStripParticleSystem_IsEqual()
 {
-    FUN_00abafe0();
+    NiParticleSystem_IsEqual();
 }
 
 // pdb: NiPSysVolumeEmitter::CopyMembers | NiPSysVolumeEmitter.obj | fnv360_0822_retail, call_seq + bridge(call_seq|call_seq) + skyrim(objrun_open), high
 void NiPSysVolumeEmitter_CopyMembers()
 {
-    FUN_00ac1a70();
+    NiPSysEmitter_CopyMembers();
 }
 
 // pdb: NiPSysAirFieldModifier::RegisterStreamables | NiPSysAirFieldModifier.obj | fnv360_0822_retail, call_seq, high
 // pdb params: kStream
-void FUN_00ac6250()
+void NiPSysAirFieldModifier_RegisterStreamables()
 {
-    FUN_00ab6230();
+    BSParentVelocityModifier_RegisterStreamables();
 }
 
 // pdb: NiPSysResetOnLoopCtlr::SaveBinary | NiPSysResetOnLoopCtlr.obj | fnv360_0822_retail, call_seq, high
 // pdb params: kStream
-void FUN_00ac75b0()
+void NiPSysResetOnLoopCtlr_SaveBinary()
 {
-    FUN_00838320();
+    NiTimeController_SaveBinary();
 }
 
 // pdb: NiPSysResetOnLoopCtlr::LoadBinary | NiPSysResetOnLoopCtlr.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
 void FUN_00ac88a0()
 {
-    FUN_008381d0();
+    NiTimeController_LoadBinary();
 }
 
 // pdb: NiPSysResetOnLoopCtlr::IsEqual | NiPSysResetOnLoopCtlr.obj | fnv360_0822_retail, call_seq, high
 // pdb params: pkObject
-__declspec(noinline) void FUN_00ac88b0()
+__declspec(noinline) void NiPSysResetOnLoopCtlr_IsEqual()
 {
-    FUN_00837860();
+    NiTimeController_IsEqual();
 }
 
 // pdb: NiPSysPositionModifier::LoadBinary | NiPSysPositionModifier.obj | fnv360_0822_retail, caller_sim + bridge(vtable|caller_sim) + skyrim(caller_sim), high
 void NiPSysPositionModifier_LoadBinary()
 {
-    FUN_00ac5fa0();
+    NiPSysModifier_LoadBinary();
 }
 
 // pdb: NiPSysPositionModifier::SaveBinary | NiPSysPositionModifier.obj | fnv360_0822_retail, caller_sim + bridge(vtable|caller_sim) + skyrim(caller_sim), high
@@ -854,21 +861,21 @@ void NiPSysPositionModifier_SaveBinary()
 // pdb: NiPSysPositionModifier::IsEqual | NiPSysPositionModifier.obj | fnv360_0822_retail, caller_sim + bridge(vtable|caller_sim) + skyrim(caller_sim), high
 void NiPSysPositionModifier_IsEqual()
 {
-    FUN_00ac5f20();
+    NiPSysModifier_IsEqual();
 }
 
 // pdb: NiPSysAirFieldAirFrictionCtlr::LoadBinary | NiPSysAirFieldAirFrictionCtlr.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-void FUN_00aca3f0()
+void NiPSysAirFieldAirFrictionCtlr_LoadBinary()
 {
-    FUN_008bb690();
+    NiPSysModifierBoolCtlr_LoadBinary();
 }
 
 // pdb: NiPSysAirFieldAirFrictionCtlr::RegisterStreamables | NiPSysAirFieldAirFrictionCtlr.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-void FUN_00acb6e0()
+void NiPSysAirFieldAirFrictionCtlr_RegisterStreamables()
 {
-    FUN_008d0610();
+    NiPSysModifierBoolCtlr_RegisterStreamables();
 }
 
 // pdb: NiPSysDragFieldModifier::LinkObject | NiPSysDragFieldModifier.obj | fnv360_0721_beta, objrun_open + bridge(vtable|objrun_open) + skyrim(caller_sim), high
@@ -879,92 +886,92 @@ void NiPSysDragFieldModifier_LinkObject()
 
 // pdb: NiPSysModifierBoolCtlr::CopyMembers | NiPSysModifierBoolCtlr.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: pkDest, kCloning
-void FUN_00ad2420()
+void NiPSysModifierBoolCtlr_CopyMembers()
 {
-    FUN_00ac6560();
+    NiPSysModifierCtlr_CopyMembers();
 }
 
 // pdb: NiPSysModifierBoolCtlr::SaveBinary | NiPSysModifierBoolCtlr.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-void FUN_00ad2430()
+void NiPSysModifierBoolCtlr_SaveBinary()
 {
-    FUN_00ac64b0();
+    NiPSysModifierCtlr_SaveBinary();
 }
 
 // pdb: NiPSysModifierBoolCtlr::IsEqual | NiPSysModifierBoolCtlr.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: pkObject
-void FUN_00ad2440()
+void NiPSysModifierBoolCtlr_IsEqual()
 {
-    FUN_00ac6610();
+    NiPSysModifierCtlr_IsEqual();
 }
 
 // pdb: BSFadeNode::UpdateDownwardPass | BSFadeNode.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: arUpdateData, aiFlags
-void FUN_00ad2850()
+void BSFadeNode_UpdateDownwardPass()
 {
-    FUN_0082db90();
+    NiNode_UpdateDownwardPass();
 }
 
 // pdb: BSFadeNode::LoadBinary | BSFadeNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-void FUN_00ad2860()
+void BSFadeNode_LoadBinary()
 {
-    FUN_0082db60();
+    NiNode_LoadBinary();
 }
 
 // pdb: BSFadeNode::SaveBinary | BSFadeNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-void FUN_00ad2890()
+void BSFadeNode_SaveBinary()
 {
-    FUN_0082e820();
+    NiNode_SaveBinary();
 }
 
 // pdb: BSFadeNode::IsEqual | BSFadeNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apObject
-void FUN_00ad28a0()
+void BSFadeNode_IsEqual()
 {
-    FUN_0082e460();
+    NiNode_IsEqual();
 }
 
 // pdb: BSShaderManager::DefaultFileCreateFunc | BSShaderManager.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apName, aeMode, auiSize
-void FUN_00ad57b0()
+void BSShaderManager_DefaultFileCreateFunc()
 {
     FUN_0089f1d0();
 }
 
 // pdb: TallGrassShaderProperty::LinkObject | TallGrassShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: kStream
-void FUN_00ade430()
+void TallGrassShaderProperty_LinkObject()
 {
-    FUN_00af2f20();
+    BSDistantTreeShaderProperty_LinkObject();
 }
 
 // pdb: TallGrassShaderProperty::RegisterStreamables | TallGrassShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: kStream
-void FUN_00ade440()
+void TallGrassShaderProperty_RegisterStreamables()
 {
-    FUN_00aed1a0();
+    BSDistantTreeShaderProperty_RegisterStreamables();
 }
 
 // Only jumps to 0x00ae8980.
 void FUN_00ae89d0()
 {
-    FUN_00ae8980();
+    BSSimpleList_RemoveAll_3();
 }
 
 // pdb: BSDistantTreeShaderProperty::RegisterStreamables | BSDistantTreeShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: kStream
-__declspec(noinline) void FUN_00aed1a0()
+__declspec(noinline) void BSDistantTreeShaderProperty_RegisterStreamables()
 {
-    FUN_00b2ace0();
+    BSShaderProperty_RegisterStreamables();
 }
 
 // pdb: BSDistantTreeShaderProperty::LinkObject | BSDistantTreeShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: kStream
-__declspec(noinline) void FUN_00af2f20()
+__declspec(noinline) void BSDistantTreeShaderProperty_LinkObject()
 {
-    FUN_00b2acd0();
+    BSShaderProperty_LinkObject();
 }
 
 // Only jumps to 0x00b022b0.
@@ -975,151 +982,151 @@ void FUN_00b023e0()
 
 // pdb: HairShaderProperty::RegisterStreamables | HairShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: kStream
-void FUN_00b2ab60()
+void HairShaderProperty_RegisterStreamables()
 {
-    FUN_00ae9bd0();
+    BSShaderPPLightingProperty_RegisterStreamables();
 }
 
 // pdb: BSShaderProperty::LinkObject | BSShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: kStream
-__declspec(noinline) void FUN_00b2acd0()
+__declspec(noinline) void BSShaderProperty_LinkObject()
 {
-    FUN_00864b40();
+    NiAlphaProperty_LinkObject();
 }
 
 // pdb: BSShaderProperty::RegisterStreamables | BSShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: kStream
-__declspec(noinline) void FUN_00b2ace0()
+__declspec(noinline) void BSShaderProperty_RegisterStreamables()
 {
-    FUN_00839510();
+    NiAlphaProperty_RegisterStreamables();
 }
 
 // Only jumps to 0x00882710.
 void FUN_00b308f0()
 {
-    FUN_00882710();
+    Menu_DoKey();
 }
 
 // pdb: SpeedTreeLeafShaderProperty::GetViewerStrings | SpeedTreeLeafShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apStrings
-void FUN_00b35240()
+void SpeedTreeLeafShaderProperty_GetViewerStrings()
 {
-    FUN_00b35a50();
+    DistantLODShaderProperty_GetViewerStrings();
 }
 
 // pdb: SpeedTreeShaderPPLightingProperty::GetViewerStrings | SpeedTreeShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apStrings
-__declspec(noinline) void FUN_00b35a40()
+__declspec(noinline) void SpeedTreeShaderPPLightingProperty_GetViewerStrings()
 {
-    FUN_00aec6a0();
+    BSShaderPPLightingProperty_GetViewerStrings();
 }
 
 // pdb: DistantLODShaderProperty::GetViewerStrings | DistantLODShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apStrings
-__declspec(noinline) void FUN_00b35a50()
+__declspec(noinline) void DistantLODShaderProperty_GetViewerStrings()
 {
-    FUN_00af4060();
+    BSShaderLightingProperty_GetViewerStrings();
 }
 
 // pdb: SpeedTreeBranchShaderProperty::GetViewerStrings | SpeedTreeBranchShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apStrings
-void FUN_00b35fb0()
+void SpeedTreeBranchShaderProperty_GetViewerStrings()
 {
-    FUN_00b35a40();
+    SpeedTreeShaderPPLightingProperty_GetViewerStrings();
 }
 
 // pdb: HairShaderProperty::LoadBinary | HairShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: kStream
-void FUN_00b36690()
+void HairShaderProperty_LoadBinary()
 {
-    FUN_00aec160();
+    BSShaderPPLightingProperty_LoadBinary();
 }
 
 // pdb: HairShaderProperty::SaveBinary | HairShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: kStream
-void FUN_00b366a0()
+void HairShaderProperty_SaveBinary()
 {
-    FUN_00aec270();
+    BSShaderPPLightingProperty_SaveBinary();
 }
 
 // pdb: Lighting30ShaderProperty::PostLinkObject | Lighting30ShaderProperty.obj | fnv360_0721_beta, objrun_open, medium
 // pdb params: kStream
-void FUN_00b366b0()
+void Lighting30ShaderProperty_PostLinkObject()
 {
-    FUN_00aec350();
+    BSShaderPPLightingProperty_PostLinkObject();
 }
 
 // pdb: BSDistantTreeShader::Initialize | BSDistantTreeShader.obj | fnv360_0822_retail, caller_sim, medium
-void FUN_00b38020()
+void BSDistantTreeShader_Initialize()
 {
-    FUN_00b58540();
+    BSShader_Initialize();
 }
 
 // pdb: BSDistantTreeShaderProperty::LoadBinary | BSDistantTreeShaderProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: kStream
-void FUN_00b39170()
+void BSDistantTreeShaderProperty_LoadBinary()
 {
-    FUN_00b2b420();
+    BSShaderProperty_LoadBinary();
 }
 
 // pdb: BSDistantTreeShaderProperty::PostLinkObject | BSDistantTreeShaderProperty.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
 void FUN_00b39180()
 {
-    FUN_00825330();
+    NiObjectNET_PostLinkObject();
 }
 
 // pdb: BSMaterialEmittanceMultController::SaveBinary | BSMaterialEmittanceMultController.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-void FUN_00b46b50()
+void BSMaterialEmittanceMultController_SaveBinary()
 {
-    FUN_008d1170();
+    NiBoolInterpController_SaveBinary();
 }
 
 // pdb: HairShaderProperty::LinkObject | HairShaderProperty.obj | fnv360_0721_beta, objrun_open, medium
 // pdb params: kStream
-void FUN_00b470d0()
+void HairShaderProperty_LinkObject()
 {
     FUN_00ae9b70();
 }
 
 // pdb: DebugShader::SetupGeometry | DebugShader.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apGeometry
-void FUN_00b54d50()
+void DebugShader_SetupGeometry()
 {
-    FUN_0088e670();
+    NiD3DShader_SetupGeometry();
 }
 
 // pdb: DebugShader::ReloadShaders | DebugShader.obj | fnv360_0822_retail, caller_sim, medium
-void FUN_00b54fb0()
+void DebugShader_ReloadShaders()
 {
-    FUN_00b54d60();
+    DebugShader_LoadShaders();
 }
 
 // pdb: SpeedTreeBranchShader::SetupPassConstants | SpeedTreeBranchShader.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: auiCurrentPass
-void FUN_00b568e0()
+void SpeedTreeBranchShader_SetupPassConstants()
 {
-    FUN_00afddc0();
+    ShadowLightShader_SetupPassConstants();
 }
 
 // pdb: NiXenonFragmentShader::RecreateRendererData | NiXenonFragmentShader.obj | fnv360_0822_retail, objrun_prop, low
 void FUN_00b62b50()
 {
-    FUN_0088e2a0();
+    NiD3DShader_RecreateRendererData();
 }
 
 // pdb: ImageSpaceEffectMotionBlur::Shutdown | ImageSpaceEffectMotionBlur.obj | fnv360_0822_retail, caller_sim, medium
-void FUN_00b873f0()
+void ImageSpaceEffectMotionBlur_Shutdown()
 {
     FUN_00ad59e0();
 }
 
 // pdb: TallGrassTriShape::CreateClone | TallGrassTriShape.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: arCloneData
-void FUN_00b8e810()
+void TallGrassTriShape_CreateClone()
 {
-    FUN_0083f6b0();
+    NiTriShape_CreateClone();
 }
 
 // Only jumps to 0x00bc2980.
@@ -1129,15 +1136,15 @@ void FUN_00bc2aa0()
 }
 
 // pdb: Uniform::Next | IdvRandom.obj | fnv360_0822_retail, vtable, medium
-void FUN_00bc4ab0()
+void Uniform_Next()
 {
-    FUN_00bc7180();
+    Random_Next();
 }
 
 // pdb: BSSystemDir::~BSSystemDir | BSSystemDir.obj | fnv360_0822_retail, call_gap_sim, low
 void FUN_00bce190()
 {
-    FUN_00bce0c0();
+    BSSystemDir_DoClose();
 }
 
 // pdb: Sleep | sleep.obj | fnv360_0822_retail, call_dedup, low
@@ -1149,14 +1156,14 @@ void FUN_00bce1e0()
 
 // pdb: FutBinaryFileC::write | binaryFile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: data, size, num
-void FUN_00be49c0()
+void FutBinaryFileC_write()
 {
-    FUN_00be48a0();
+    FutBinaryFileC_writeHeader();
 }
 
 // pdb: FutBinaryFileC::read | binaryFile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: data, size, num
-void FUN_00be49d0()
+void FutBinaryFileC_read()
 {
     FutBinaryFileC_readHeader();
 }
@@ -1164,7 +1171,7 @@ void FUN_00be49d0()
 // pdb: Tile::GetMaximumDepth | Tile.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
 void Tile_GetMaximumDepth()
 {
-    FUN_00bfcb40();
+    Menu_GetMaxDepth();
 }
 
 // pdb: `TESObjectCELL::EnumReferencesCloseToPointFromInterior'::`4'::`dynamic atexit destructor for 'checkedcells'' | TESObjectCELL.obj | fnv360_0822_retail, caller_sim, low
@@ -1174,23 +1181,24 @@ void FUN_00bf65e0()
 }
 
 // pdb: TileMenu::MakeNode | TileMenu.obj | fnv360_0822_retail, caller_sim, low
-void FUN_00bfc270()
+// name: medium confidence, the symbol link and a separate reading agree
+void TileMenu_MakeNode()
 {
-    FUN_00bf9990();
+    TileRect_MakeNode();
 }
 
 // pdb: atol | atox.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: nptr
-void FUN_00c047de()
+void crt_atol()
 {
     FUN_00c047cd();
 }
 
 // pdb: BSMultiBoundShape::LoadBinary | BSMultiBoundShape.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-void FUN_00c22010()
+void BSMultiBoundShape_LoadBinary()
 {
-    FUN_00825ad0();
+    NiObject_LoadBinary();
 }
 
 // pdb: `dynamic atexit destructor for 'msm'' | MiscStats.obj | fnv360_0822_retail, caller_sim, low

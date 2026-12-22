@@ -104,8 +104,9 @@ int FUN_00e49290_Class::hkpConvexPieceMeshShape_getCollisionFilterInfo(unsigned 
 }
 
 // @fnv 0x00e49030
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpConvexPieceShape::getFirstKey | hkpConvexPieceShape.obj | fnv360_0822_retail, objrun_open, low
-int FUN_00e49030()
+int hkpConvexPieceShape_getFirstKey()
 {
     return 0;
 }

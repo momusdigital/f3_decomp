@@ -71,7 +71,7 @@ struct MessageStream {
 
     void FUN_00cb1600(char*, int);
 
-    void FUN_00cc01c0(const char*);
+    void hkOstream_OperatorShiftLeft_2(const char*);
 
     void FUN_00cc00e0();
 
@@ -96,7 +96,7 @@ struct Interpreter {
     int mask;
     __forceinline void evaluate(int id, const int* props) { active = visitor->terminal(id, props); }
 
-    __declspec(noalias) BoolResult* FUN_00e66950(BoolResult* result, const VMState* state, const Byte* code, int codeOffset);
+    __declspec(noalias) BoolResult* hkpMoppModifyVirtualMachine_queryModicationPointsRecursive(BoolResult* result, const VMState* state, const Byte* code, int codeOffset);
 
 };
 
@@ -111,7 +111,7 @@ struct SplitWorkspace { int leftJump,rightJump; BoolResult c4,c2,c1,c3; };
 struct MatchStream {
  int unk00,unk04,unk08;
  void FUN_00923070(char*,int);
- MatchStream& FUN_00943710(const char*);
+ MatchStream& hkOstream_OperatorShiftLeft_3(const char*);
  void FUN_00943a60();
 };
 extern Diagnostic* DAT_010f3364;
@@ -119,7 +119,7 @@ extern const char DAT_00e85ef0[];
 extern const char DAT_00e891c4[];
 // pdb: hkpMoppModifyVirtualMachine::queryModicationPointsRecursive | hkpMoppModifyVirtualMachine.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: query, PC, chunkOffset
-BoolResult* Interpreter::FUN_00e66950(BoolResult* __restrict result, const VMState* state, const Byte* code, int codeOffset)
+BoolResult* Interpreter::hkpMoppModifyVirtualMachine_queryModicationPointsRecursive(BoolResult* __restrict result, const VMState* state, const Byte* code, int codeOffset)
 {
     VMState local;
 SplitWorkspace work;
@@ -183,7 +183,7 @@ SplitWorkspace work;
             {
                 int buffer[128]; MatchStream message;
                 message.FUN_00923070((char*)buffer, 512);
-                message.FUN_00943710(DAT_00e85ef0);
+                message.hkOstream_OperatorShiftLeft_3(DAT_00e85ef0);
                 DAT_010f3364->report(3, 0x1298fedd, (char*)buffer, DAT_00e891c4, 0x11b);
                 message.FUN_00943a60();
             }
@@ -226,13 +226,13 @@ SplitWorkspace work;
                 BoolResult a(false), b(false); int notifiedLeft;
                 if (boundLow <= splitHigh) {
                     if (boundHigh < splitLow) {
-                        {BoolResult* __restrict out1=&work.c1;notifiedLeft=work.leftJump; a = *FUN_00e66950(out1, state, code+notifiedLeft, codeOffset);}
+                        {BoolResult* __restrict out1=&work.c1;notifiedLeft=work.leftJump; a = *hkpMoppModifyVirtualMachine_queryModicationPointsRecursive(out1, state, code+notifiedLeft, codeOffset);}
                     } else { reject: result->value = 0; return result; }
                 } else if (boundHigh >= splitLow) {
-                    {BoolResult* __restrict out2=&work.c2; b=*FUN_00e66950(out2,state,code+work.rightJump,codeOffset);} notifiedLeft=work.leftJump;
+                    {BoolResult* __restrict out2=&work.c2; b=*hkpMoppModifyVirtualMachine_queryModicationPointsRecursive(out2,state,code+work.rightJump,codeOffset);} notifiedLeft=work.leftJump;
                 } else {
-                    {BoolResult* __restrict out3=&work.c3;a = *FUN_00e66950(out3, state, code+work.leftJump, codeOffset);}
-                    b = *FUN_00e66950(&work.c4, state, code+work.rightJump, codeOffset); notifiedLeft=work.leftJump;
+                    {BoolResult* __restrict out3=&work.c3;a = *hkpMoppModifyVirtualMachine_queryModicationPointsRecursive(out3, state, code+work.leftJump, codeOffset);}
+                    b = *hkpMoppModifyVirtualMachine_queryModicationPointsRecursive(&work.c4, state, code+work.rightJump, codeOffset); notifiedLeft=work.leftJump;
                 }
                 if ((int)(a.value != 0) & (int)(b.value == 0)) visitor->branch(int(code + notifiedLeft - store->data));
                 if ((int)(a.value == 0) & (int)(b.value != 0)) visitor->branch(int(code+work.rightJump-store->data));
@@ -310,7 +310,7 @@ struct S00e67230_Machine {
     Visitor* modifier;
     int mask;
 
-    BoolResult FUN_00e66950(const VMState* state, const Byte* base, int offset);
+    BoolResult hkpMoppModifyVirtualMachine_queryModicationPointsRecursive(const VMState* state, const Byte* base, int offset);
 
     __forceinline void generateQueryFromAabb(const S00e67230_Aabb& aabb, VMState& query)
     {
@@ -339,23 +339,23 @@ struct S00e67230_Machine {
         query.properties[0] = 0;
     }
 
-    void FUN_00e67230(const S00e67230_Code* codeIn, const S00e67230_Aabb& aabb, Visitor* modifierOut);
+    void hkpMoppModifyVirtualMachine_queryAabb(const S00e67230_Code* codeIn, const S00e67230_Aabb& aabb, Visitor* modifierOut);
 };
 
 // @f3 0x00a9d740
 extern Byte DAT_0116d0a2;
-Byte __cdecl FUN_00a284b0(int value);
+Byte __cdecl hkpProcessFlyingColors(int value);
 struct FUN_00a9ce90_cls
 {
-    BoolResult FUN_00a9ce90(const VMState* state, const Byte* base, int offset);
+    BoolResult hkpMoppModifyVirtualMachine_queryModicationPointsRecursive(const VMState* state, const Byte* base, int offset);
 };
 
 // pdb: hkpMoppModifyVirtualMachine::queryAabb | hkpMoppModifyVirtualMachine.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: code, aabb, modifierOut
-void S00e67230_Machine::FUN_00e67230(const S00e67230_Code* codeIn, const S00e67230_Aabb& aabb, Visitor* modifierOut)
+void S00e67230_Machine::hkpMoppModifyVirtualMachine_queryAabb(const S00e67230_Code* codeIn, const S00e67230_Aabb& aabb, Visitor* modifierOut)
 {
     if (!DAT_0116d0a2) {
-        DAT_0116d0a2 = FUN_00a284b0(4);
+        DAT_0116d0a2 = hkpProcessFlyingColors(4);
         if (!DAT_0116d0a2) {
             return;
         }
@@ -371,7 +371,7 @@ void S00e67230_Machine::FUN_00e67230(const S00e67230_Code* codeIn, const S00e672
     mask = (*base != 13) - 1;
 
 
-    BoolResult hit = reinterpret_cast<FUN_00a9ce90_cls*>(this)->FUN_00a9ce90(&query, base, 0);
+    BoolResult hit = reinterpret_cast<FUN_00a9ce90_cls*>(this)->hkpMoppModifyVirtualMachine_queryModicationPointsRecursive(&query, base, 0);
     if (hit) {
         modifierOut->branch(code->data[0] == 13 ? 5 : 0);
     }

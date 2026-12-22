@@ -46,7 +46,7 @@ struct Island98MultiThreadCheck
     Island98MultiThreadCheck() { m_threadId = 0xffffffd1; m_markCount = 0; }
 };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-struct Island98ThreadMemory { void FUN_008f6d90(void* data, int bytes, int memoryClass) throw(); };
+struct Island98ThreadMemory { void hkThreadMemory_deallocateChunk(void* data, int bytes, int memoryClass) throw(); };
 inline Island98ThreadMemory& island98ThreadMemory() { return *static_cast<Island98ThreadMemory*>(TlsGetValue(DAT_010f3170)); }
 template <class T> struct Island98Array
 {
@@ -55,7 +55,7 @@ template <class T> struct Island98Array
     int m_capacityAndFlags;
     ~Island98Array() {
         if ((m_capacityAndFlags & 0x80000000u) == 0)
-            island98ThreadMemory().FUN_008f6d90(m_data, (m_capacityAndFlags & 0x3fffffffu) * sizeof(T), 0x17);
+            island98ThreadMemory().hkThreadMemory_deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffffu) * sizeof(T), 0x17);
     }
     Island98Array() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
     Island98Array(T* buffer, int size, int capacity) : m_data(buffer), m_size(size), m_capacityAndFlags(capacity | 0x80000000) {}

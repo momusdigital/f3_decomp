@@ -19,12 +19,12 @@ public:
     unsigned unk04;
     unsigned unk08;
     unsigned flags;
-    unsigned char FUN_00450be0(const FilterForm* form);
+    unsigned char TESAIForm_SellBuysItem(const FilterForm* form);
 };
 
 // pdb: TESAIForm::SellBuysItem | TESAIForm.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apObject
-unsigned char FormFilter::FUN_00450be0(const FilterForm* form)
+unsigned char FormFilter::TESAIForm_SellBuysItem(const FilterForm* form)
 {
     unsigned char result = 0;
     switch (form->type) {

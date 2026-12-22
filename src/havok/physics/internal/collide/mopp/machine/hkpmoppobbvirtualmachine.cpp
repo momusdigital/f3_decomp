@@ -88,14 +88,14 @@ struct GridCell {
     void* m30;
     int m34;
 
-    void FUN_00dd1da0(GridSource* a1, GridBounds* a2, int a3);
+    void hkpMoppObbVirtualMachine_queryAabb(GridSource* a1, GridBounds* a2, int a3);
     void Execute(GridScratch* s, unsigned char* p, int z);
 };
 
 // @f3 0x00a52f70
 // pdb: hkpMoppObbVirtualMachine::queryAabb | hkpMoppObbVirtualMachine.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: code, aabb, primitives_out
-void GridCell::FUN_00dd1da0(GridSource* a1, GridBounds* a2, int a3) {
+void GridCell::hkpMoppObbVirtualMachine_queryAabb(GridSource* a1, GridBounds* a2, int a3) {
     m30 = a1;
     m00 = a3;
     float s = a1->f1c;
@@ -150,7 +150,7 @@ extern AllocatorContext* __cdecl FUN_00c85750();
 extern void __cdecl ResizeAudioStream(void*, void*, int);
 extern unsigned char DAT_01269cbc;
 extern void __cdecl ValidateHavokKeyCode(unsigned char*);
-struct ErrorText { char* data; int length; int capacity; void FUN_00cb1600(char*,int); void FUN_00cc01c0(const char*); void FUN_00cc00e0(); };
+struct ErrorText { char* data; int length; int capacity; void FUN_00cb1600(char*,int); void hkOstream_OperatorShiftLeft_2(const char*); void FUN_00cc00e0(); };
 struct ErrorReporter { virtual void ReportDiagnostic(); virtual void unused1(); virtual void unused2(); virtual int report(int,unsigned,const char*,const char*,int); };
 extern ErrorReporter* DAT_01268360;
 struct VirtualMachine {
@@ -179,14 +179,14 @@ struct VirtualMachine {
 // @f3 0x00a52420
 extern ErrorReporter* DAT_010f3364;
 extern unsigned char DAT_0116c47c;
-extern bool __cdecl FUN_00a284b0(int);
-extern void __cdecl FUN_00901f10(HitArray*,int);
+extern bool __cdecl hkpProcessFlyingColors(int);
+extern void __cdecl hkArrayUtil__reserveMore(HitArray*,int);
 extern const char str_00e85ef0[];
 extern const char str_00e86b1c[];
 struct TargetErrorText {
     char* data; int length; int capacity;
     void FUN_00923070(void*,int);
-    TargetErrorText& FUN_00943710(const char*);
+    TargetErrorText& hkOstream_OperatorShiftLeft_3(const char*);
     void FUN_00943a60();
 };
 // pdb: hkpMoppObbVirtualMachine::queryAabbOnTree | hkpMoppObbVirtualMachine.obj | fnv360_0822_retail, objrun_prop, medium
@@ -194,7 +194,7 @@ struct TargetErrorText {
 void VirtualMachine::Execute(const QueryState* __restrict apQueryState,unsigned char* __restrict pc,int codeOffset) {
     QueryState localQueryState;
     if (!DAT_0116c47c) {
-        DAT_0116c47c=FUN_00a284b0(4);
+        DAT_0116c47c=hkpProcessFlyingColors(4);
         if (!DAT_0116c47c) return;
     }
     for (;;) {
@@ -304,13 +304,13 @@ void VirtualMachine::Execute(const QueryState* __restrict apQueryState,unsigned 
         default:
         badCommand:
             {unsigned int errorBuffer[128];TargetErrorText errorText;errorText.FUN_00923070(reinterpret_cast<char*>(errorBuffer),512);
-            errorText.FUN_00943710(str_00e85ef0);
+            errorText.hkOstream_OperatorShiftLeft_3(str_00e85ef0);
             DAT_010f3364->report(3,0x1298fedd,reinterpret_cast<char*>(errorBuffer),str_00e86b1c,450);
             errorText.FUN_00943a60();}break;
         emit:
             {unsigned key=apQueryState->primitiveOffset+term; unsigned value=(((unsigned)codeOffset<<8)&primitiveMask)|key;
             HitArray* out=hits;
-            if(out->size==(out->capacity&0x3fffffff)) FUN_00901f10(out,4);
+            if(out->size==(out->capacity&0x3fffffff)) hkArrayUtil__reserveMore(out,4);
             int* destination=&out->data[out->size]; ++out->size; *destination=value;return;}
         }
     }

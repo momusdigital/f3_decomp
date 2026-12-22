@@ -10,7 +10,7 @@ extern char DAT_01090a78[];
 namespace f3m_0042dba0 {
 struct F0042dba0_Mem
 {
-    void FUN_0086ba60(void* pMemory);
+    void MemoryManager_Deallocate(void* pMemory);
 };
 
 struct F0042dba0_Str
@@ -30,7 +30,7 @@ F0042dba0_Str* __fastcall FUN_0042dba0(F0042dba0_Str* p)
 {
     if (p->m_uiCapacity >= 0x10)
     {
-        ((F0042dba0_Mem*)DAT_01090a78)->FUN_0086ba60(p->m_pcData);
+        ((F0042dba0_Mem*)DAT_01090a78)->MemoryManager_Deallocate(p->m_pcData);
     }
     p->m_uiCapacity = 0xF;
     p->m_uiLength = 0;

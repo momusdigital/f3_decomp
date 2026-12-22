@@ -14,7 +14,7 @@ extern int g_011f3ee8;
 
 // @fnv 0x00a43f80
 // pdb: NiObject::GetRTTI | ImageSpaceModifierInstance.obj | fnv360_0822_retail, vtable, medium
-int* __cdecl FUN_00a43f80()
+int* __cdecl NiObject_GetRTTI()
 {
     return &g_011f3ee8;
 }
@@ -23,16 +23,16 @@ extern "C" void __cdecl _delete(void* p, unsigned int size);
 
 struct BSLookIKNote
 {
-    void FUN_00a44830();
+    void NiFloatData_Destructor();
     void* __thiscall Destroy(unsigned int flags);
 };
 
-// Calls FUN_00a44830, then if flags has bit 0 set frees this with _delete, and returns this.
+// Calls NiFloatData_Destructor, then if flags has bit 0 set frees this with _delete, and returns this.
 // @fnv 0x00a43f90
 // pdb: NiFloatData::`scalar deleting destructor' | TESImageSpaceModifier.obj | fnv360_0822_retail, vtable, high
 void* __thiscall BSLookIKNote::Destroy(unsigned int flags)
 {
-    FUN_00a44830();
+    NiFloatData_Destructor();
     if (flags & 1)
         _delete(this, 0x18);
     return this;
@@ -51,7 +51,7 @@ struct BSLookIKNote
     void* m_p14;
     void* operator new(unsigned int size);
     BSLookIKNote();
-    void FUN_00a43fa0();
+    void NiObject_Constructor();
 };
 
 // @fnv 0x00a43fb0
@@ -62,7 +62,7 @@ BSLookIKNote* __cdecl BSLookIKNote_CreateObject()
     BSLookIKNote* pNote = static_cast<BSLookIKNote*>(BSLookIKNote::operator new(0x18));
     if (pNote)
     {
-        pNote->FUN_00a43fa0();
+        pNote->NiObject_Constructor();
         pNote->m_f0c = 0.0f;
         pNote->m_i08 = 2;
         pNote->m_f10 = 0.0f;
@@ -497,13 +497,13 @@ struct S_00a44190 : S_00a44190_Base
 {
     float unk10;
     float unk14;
-    void FUN_00a44190(S_00a44190_Stream& kStream);
+    void BSLookIKNote_SaveBinary(S_00a44190_Stream& kStream);
 };
 // Calls the base class save routine, then serializes the two float members unk10 and unk14 to the stream.
 // @fnv 0x00a44190
 // pdb: BSLookIKNote::SaveBinary | BSLookIKNote.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arStream
-void S_00a44190::FUN_00a44190(S_00a44190_Stream& kStream)
+void S_00a44190::BSLookIKNote_SaveBinary(S_00a44190_Stream& kStream)
 {
     S_00a44190_Base::BSAnimNote_SaveBinary(kStream);
     S_00a44190_SaveBinary(kStream, unk10);
@@ -656,8 +656,8 @@ struct S_00a441f0_arg
     unsigned short m_0a;
     unsigned short unk0c;
     unsigned short m_0e;
-    void FUN_0096ad30(unsigned int n);
-    void FUN_0096ae90(unsigned int idx, char* const& v);
+    void NiTArray_SetSize_3(unsigned int n);
+    void NiTArray_SetAt(unsigned int idx, char* const& v);
 };
 
 extern const char str_01097d24[];
@@ -665,7 +665,7 @@ extern const char str_01044a7c[];
 extern const char str_010477f4[];
 extern const char str_010639ec[];
 extern const char str_0102909c[];
-char* __cdecl FUN_00a7d550(const char* fmt, float v);
+char* __cdecl NiGetViewerString_8(const char* fmt, float v);
 char* __cdecl FUN_00a7d5e0(const char* fmt, const char* s);
 
 struct S_00a441f0_cls
@@ -676,7 +676,7 @@ struct S_00a441f0_cls
     unsigned int unk0c;
     float m_10;
     int m_14;
-    void FUN_00a44bf0(S_00a441f0_arg* p);
+    void BSAnimNote_GetViewerStrings(S_00a441f0_arg* p);
     void AppendFormattedFields(S_00a441f0_arg* p);
 };
 
@@ -685,9 +685,9 @@ inline void S_Push(S_00a441f0_arg* p, char* s)
     unsigned int n = p->m_0a;
     if (n >= p->m_08)
     {
-        p->FUN_0096ad30(n + p->m_0e);
+        p->NiTArray_SetSize_3(n + p->m_0e);
     }
-    p->FUN_0096ae90(n, s);
+    p->NiTArray_SetAt(n, s);
 }
 
 // @fnv 0x00a441f0
@@ -695,8 +695,8 @@ inline void S_Push(S_00a441f0_arg* p, char* s)
 // pdb params: apStrings
 void S_00a441f0_cls::AppendFormattedFields(S_00a441f0_arg* p)
 {
-    FUN_00a44bf0(p);
-    S_Push(p, FUN_00a7d550(str_01097d24, m_10));
+    BSAnimNote_GetViewerStrings(p);
+    S_Push(p, NiGetViewerString_8(str_01097d24, m_10));
     switch (m_14)
     {
     case 1:

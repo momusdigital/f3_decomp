@@ -12,14 +12,14 @@ struct Keyframe {
     Keyframe();
     ~Keyframe();
 };
-struct RandomSource { unsigned int FUN_0086c4b0(int); };
+struct RandomSource { unsigned int BSRandom_UnsignedInt(int); };
 RandomSource* FUN_0044a2d0();
-inline unsigned int Random55() { RandomSource* r=FUN_0044a2d0();  return r->FUN_0086c4b0(-1); }
+inline unsigned int Random55() { RandomSource* r=FUN_0044a2d0();  return r->BSRandom_UnsignedInt(-1); }
 void FUN_0058e100(Keyframe*);
 void FUN_0058f8a0(float, void*, Keyframe*);
 float FUN_0058f580(Keyframe*, int, int);
-void FUN_00592370(Keyframe*, int, int, float);
-void FUN_0058e510(void*, Keyframe*, Keyframe*, int);
+void BSFaceGenManager_SetFaceCoordAttribute(Keyframe*, int, int, float);
+void BSFaceGenManager_OffsetFaceGenCoord(void*, Keyframe*, Keyframe*, int);
 bool FUN_0058ca80(Keyframe*, void*);
 void BSFaceGenManager_CopyFaceGenCoord(Keyframe*, void*, int, int);
 struct RefCache { virtual void slot00(); virtual void destroy(); long unk04; };
@@ -154,8 +154,8 @@ void Actor55::FUN_0055a310(bool keepFirst, bool keepSecond, bool keepStored)
     x = y - (x - amount);
     amount=Min55(Max55(amount,15.0f),65.0f);
     x=Min55(Max55(x,15.0f),65.0f);
-    FUN_00592370(working,0,0,amount);
-    FUN_00592370(working,0,1,x);
+    BSFaceGenManager_SetFaceCoordAttribute(working,0,0,amount);
+    BSFaceGenManager_SetFaceCoordAttribute(working,0,1,x);
     x=FUN_0058f580(working,1,0);
     y=FUN_0058f580(working,1,1);
     if (keepSecond) { amount=x; x=y; }
@@ -165,13 +165,13 @@ void Actor55::FUN_0055a310(bool keepFirst, bool keepSecond, bool keepStored)
     }
     amount=Min55(Max55(amount,-2.0f),2.0f);
     x=Min55(Max55(x,-2.0f),2.0f);
-    FUN_00592370(working,1,0,amount);
-    FUN_00592370(working,1,1,x);
+    BSFaceGenManager_SetFaceCoordAttribute(working,1,0,amount);
+    BSFaceGenManager_SetFaceCoordAttribute(working,1,1,x);
     if (!keepStored)
         unk19c=(float)((float)Random55() * 2.3283064365386963e-10);
     model=unk110;
     if (!FUN_0054a930()) source=model+0x458; else source=model+0x3f8;
-    FUN_0058e510(source,working,baseline,0);
+    BSFaceGenManager_OffsetFaceGenCoord(source,working,baseline,0);
     void* saved=unk194 ? unk194 : &unk134;
     if (FUN_0058ca80(baseline,saved)) {
         saved=unk194 ? unk194 : &unk134;
@@ -250,10 +250,10 @@ FUN_00553f10::~FUN_00553f10() {
 extern char DAT_00de14f8[],DAT_00de13a0[],DAT_00de13c0[];
 namespace f3m_005441b0 {
 namespace PerkFactory2078 {
-struct Heap {void* __thiscall FUN_0086b930(unsigned int);};extern Heap DAT_01090a78;
+struct Heap {void* __thiscall MemoryManager_Allocate(unsigned int);};extern Heap DAT_01090a78;
 struct Data {
     void* vtable;
-    static void* operator new(size_t n){return DAT_01090a78.FUN_0086b930(n);}
+    static void* operator new(size_t n){return DAT_01090a78.MemoryManager_Allocate(n);}
     static void operator delete(void*);
 };
 struct One:Data {float value;One(){vtable=DAT_00de14f8;value=0.0f;}};
@@ -287,7 +287,7 @@ struct Choice:Data {
 };
 // pdb: BGSEntryPointFunctionData::CreateFunctionDataOfType | BGSEntryPointFunction.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aeFunctionDataType
-Data* __cdecl FUN_005441b0(unsigned int type){
+Data* __cdecl BGSEntryPointFunctionData_CreateFunctionDataOfType(unsigned int type){
     switch(type){
         case 1:return new One;
         case 2:return new Two;

@@ -26,13 +26,13 @@ struct FNVFlags
     unsigned char flags;
 };
 // @f3 0x009cb230
-int FUN_009cc0e0(FNVPair*,int,FNVFlags*);
+int hkPredGskAgent3_create(FNVPair*,int,FNVFlags*);
 // pdb: hkPredGskCylinderAgent3::create | hkpPredGskCylinderAgent3.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: input, entry, agentData
 // pdb: hkPredGskCylinderAgent3::create | hkpPredGskCylinderAgent3.obj | fnv360_0822_retail, caller_sim, high (was: ConvertPairFlags)
 int __cdecl hkPredGskCylinderAgent3_create(FNVPair* pair, int mode, FNVFlags* result)
 {
-    int converted = FUN_009cc0e0(pair, mode, result);
+    int converted = hkPredGskAgent3_create(pair, mode, result);
     result->flags &= 0xF0;
     if (pair->first->record->type == 3)
     {
@@ -56,7 +56,7 @@ struct Allocator
     virtual Node* allocate(unsigned int size);
 };
 
-extern "C" void __cdecl FUN_00d41930(void*, void*, void*, void*);
+extern "C" void __cdecl hkPredGskAgent3_sepNormal(void*, void*, void*, void*);
 
 struct Node
 {
@@ -137,7 +137,7 @@ struct __declspec(align(16)) LocalSource
     void CopyBase(LocalSource* src);
 };
 
-// Copies the source, wraps flagged slots in new nodes, runs the flags init and FUN_00d41930, restores old objects, and returns result.val.
+// Copies the source, wraps flagged slots in new nodes, runs the flags init and hkPredGskAgent3_sepNormal, restores old objects, and returns result.val.
 // @f3 0x009cb280
 #include <windows.h>
 extern DWORD DAT_010f3170;
@@ -265,7 +265,7 @@ float __cdecl separatingDistanceUsingCapsuleRepresentations(LocalSource* source,
     local_flags.Init(pFirstRecord, pSecondRecord, (char*)source + 0x10);
 
     FNVResult result;
-    FUN_00d41930(&local_source, apArg, &local_flags, &result);
+    hkPredGskAgent3_sepNormal(&local_source, apArg, &local_flags, &result);
 
     for (int i = 0; i < 2; ++i)
     {

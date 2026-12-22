@@ -70,7 +70,7 @@ struct S_00b6fa40_Obj
     S_00b6fa40_Obj** unka0;
     short unka4;
     unsigned short unka6;
-    S_00b6fa40_Prop* FUN_00a59d30(int mode);
+    S_00b6fa40_Prop* NiAVObject_GetProperty(int mode);
 };
 
 static inline int IsLighting(S_00b6fa40_Prop* p)
@@ -81,6 +81,7 @@ static inline int IsLighting(S_00b6fa40_Prop* p)
 }
 
 // @f3 0x00af2870
+// name: medium confidence, the symbol link and a separate reading agree
 struct S_00826590_Obj : S_00b6fa40_Obj
 {
     S_00b6fa40_Prop* FUN_00826590(int mode);
@@ -94,7 +95,7 @@ static inline int FnvLightingMatch(S_00b6fa40_Prop* p)
 
 // pdb: BSShaderNoLightingProperty::SetFalloffRecurse | BSShaderNoLightingProperty.obj | fnv360_0822_debug, call_gap, low
 // pdb params: apObject, aFalloffData
-void __cdecl FUN_00b6fa40(S_00b6fa40_Obj* obj, const float* pf)
+void __cdecl BSShaderNoLightingProperty_SetFalloffRecurse(S_00b6fa40_Obj* obj, const float* pf)
 {
     if (!obj)
         return;
@@ -135,7 +136,7 @@ void __cdecl FUN_00b6fa40(S_00b6fa40_Obj* obj, const float* pf)
             S_00b6fa40_Obj* c = n->unka0[i];
             if (c)
             {
-                FUN_00b6fa40(c, pf);
+                BSShaderNoLightingProperty_SetFalloffRecurse(c, pf);
             }
         }
     }

@@ -4,14 +4,14 @@
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct RC_00b50c60 { virtual void V0(); virtual void Release(); long refs; };
-struct R_00b50c60 { char pad[0x64]; int refs; void FUN_00888c10(); };
-struct C_00b50c60 { char pad[0x8c]; RC_00b50c60* a1[20]; RC_00b50c60* a2[33]; void FUN_00b58540(); bool ParallaxShader_Initialize(); };
+struct R_00b50c60 { char pad[0x64]; int refs; void NiPointer_OperatorAssign(); };
+struct C_00b50c60 { char pad[0x8c]; RC_00b50c60* a1[20]; RC_00b50c60* a2[33]; void BSShader_Initialize(); bool ParallaxShader_Initialize(); };
 extern R_00b50c60* DAT_01177fd0[33];
 
 // pdb: ParallaxShader::Initialize | ParallaxShader.obj | fnv360_0822_retail, objrun + bridge(hash|objrun), high
 bool C_00b50c60::ParallaxShader_Initialize()
 {
-    FUN_00b58540();
+    BSShader_Initialize();
     for (int i = 0; i < 20; i++) {
         RC_00b50c60* p = a1[i];
         if (p) {
@@ -32,7 +32,7 @@ bool C_00b50c60::ParallaxShader_Initialize()
         R_00b50c60* r = DAT_01177fd0[j];
         if (r) {
             if (--r->refs == 0)
-                r->FUN_00888c10();
+                r->NiPointer_OperatorAssign();
             DAT_01177fd0[j] = 0;
         }
     }
@@ -43,7 +43,7 @@ bool C_00b50c60::ParallaxShader_Initialize()
 
 
 
-struct C_00b51e90 { void FUN_00afeaf0(int); void FUN_00afeb10(int); void FUN_00aff930(int); void FUN_00b51e90(int); };
+struct C_00b51e90 { void ShadowLightShader_SetProjectedShadowMap(int); void ShadowLightShader_SetProjectedShadowMaskMap(int); void FUN_00aff930(int); void FUN_00b51e90(int); };
 void C_00b51e90::FUN_00b51e90(int v)
 {
     switch (v)
@@ -71,15 +71,15 @@ void C_00b51e90::FUN_00b51e90(int v)
     case 231:
     case 246:
     case 249:
-        FUN_00afeaf0(5);
-        FUN_00afeb10(6);
+        ShadowLightShader_SetProjectedShadowMap(5);
+        ShadowLightShader_SetProjectedShadowMaskMap(6);
         break;
     case 269:
     case 275:
     case 291:
     case 297:
-        FUN_00afeaf0(6);
-        FUN_00afeb10(7);
+        ShadowLightShader_SetProjectedShadowMap(6);
+        ShadowLightShader_SetProjectedShadowMaskMap(7);
         break;
     default:
         FUN_00aff930(v);
@@ -92,7 +92,7 @@ void C_00b51e90::FUN_00b51e90(int v)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
 struct RC_00b52fb0 { virtual void v0(); virtual void v1(); long rc; };
-struct R_00b52fb0 { char pad[0x64]; int refs; void FUN_00888c10(); };
+struct R_00b52fb0 { char pad[0x64]; int refs; void NiPointer_OperatorAssign(); };
 struct SP_00b52fb0 { RC_00b52fb0* p; ~SP_00b52fb0(); };
 struct Base_00b52fb0 { virtual ~Base_00b52fb0(); char pad[0x88]; };
 struct D_00b52fb0 : Base_00b52fb0 { SP_00b52fb0 a1[26]; SP_00b52fb0 a2[13]; virtual ~D_00b52fb0(); };
@@ -120,7 +120,7 @@ D_00b52fb0::~D_00b52fb0()
         R_00b52fb0* r = DAT_01178060[j];
         if (r) {
             if (--r->refs == 0)
-                r->FUN_00888c10();
+                r->NiPointer_OperatorAssign();
             DAT_01178060[j] = 0;
         }
     }

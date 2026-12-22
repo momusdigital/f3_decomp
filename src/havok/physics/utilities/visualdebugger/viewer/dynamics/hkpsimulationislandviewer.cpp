@@ -279,7 +279,7 @@ FUN_00d64a50::FUN_00d64a50(void* pkInfo) throw() : FUN_00ddccb0(pkInfo)
 
 struct Prim
 {
-    virtual void FUN_00d651f0();
+    virtual void InitHkClass_hkxMaterialEffect_2();
     int p04;
     int p08;
     int p0c;
@@ -291,13 +291,13 @@ struct Prim
 
 struct B1
 {
-    virtual void FUN_00d651f0();
+    virtual void InitHkClass_hkxMaterialEffect_2();
 };
 
 struct ThunkOwner : Prim, B1
 {
 // @fnv 0x00d651f0
-    virtual void FUN_00d651f0();
+    virtual void InitHkClass_hkxMaterialEffect_2();
 };
 
 static ThunkOwner g_thunk;
@@ -327,7 +327,7 @@ AdjustedDerived::AdjustedDerived()
 
 struct IslandRemovalCallback
 {
-    virtual void FUN_00d64a20(S_Elem2* world);
+    virtual void hkpToiContactPointViewer_worldRemovedCallback(S_Elem2* world);
 };
 
 struct IslandRemovalParent : hkBaseAD64A, hkBaseBD64A, IslandRemovalCallback
@@ -337,14 +337,14 @@ struct IslandRemovalParent : hkBaseAD64A, hkBaseBD64A, IslandRemovalCallback
 
 struct IslandWorldRemoval : IslandRemovalParent, hkListenerD64A
 {
-    virtual void FUN_00d64a20(S_Elem2* world);
+    virtual void hkpToiContactPointViewer_worldRemovedCallback(S_Elem2* world);
 };
 
 // Calls ClearValue on world with this object's listener base.
 // @fnv 0x00d64a20
 // pdb: hkpToiContactPointViewer::worldRemovedCallback | hkpToiContactPointViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: w
-void IslandWorldRemoval::FUN_00d64a20(S_Elem2* world)
+void IslandWorldRemoval::hkpToiContactPointViewer_worldRemovedCallback(S_Elem2* world)
 {
     world->ClearValue(static_cast<hkListenerD64A*>(this));
 }

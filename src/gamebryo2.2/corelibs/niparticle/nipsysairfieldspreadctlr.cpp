@@ -2,8 +2,8 @@
 // src/gamebryo2.2/corelibs/niparticle/nipsysairfieldspreadctlr.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysairfieldspreadctlr.cpp)
 
 extern int DAT_012027a0;
-void __stdcall FUN_00c32f60(void* p);
-void* __cdecl FUN_00a7d330(int v);
+void __stdcall NiTimeController_GetViewerStrings(void* p);
+void* __cdecl NiGetViewerString_2(int v);
 
 struct ObjHdr
 {
@@ -13,23 +13,23 @@ struct ObjHdr
     unsigned short unkA;
     unsigned short unkC;
     unsigned short unkE;
-    void FUN_0096ad30(int v);
-    void FUN_0096ae90(unsigned int count, void** out);
+    void NiTArray_SetSize_3(int v);
+    void NiTArray_SetAt(unsigned int count, void** out);
 };
 
-// Calls FUN_00c32f60 on p, gets a value from FUN_00a7d330, grows the buffer if unkA >= unk8, then stores the value at index unkA via FUN_0096ae90.
+// Calls NiTimeController_GetViewerStrings on p, gets a value from NiGetViewerString_2, grows the buffer if unkA >= unk8, then stores the value at index unkA via NiTArray_SetAt.
 // @fnv 0x00c2f490
 // pdb: NiPSysResetOnLoopCtlr::GetViewerStrings | NiPSysResetOnLoopCtlr.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: pkStrings
 void __stdcall AppendElement(ObjHdr* apObj)
 {
     ObjHdr* pObj = apObj;
-    FUN_00c32f60(pObj);
-    void* pValue = FUN_00a7d330(DAT_012027a0);
+    NiTimeController_GetViewerStrings(pObj);
+    void* pValue = NiGetViewerString_2(DAT_012027a0);
     unsigned int count = pObj->unkA;
     if (count >= pObj->unk8)
     {
-        pObj->FUN_0096ad30((int)(pObj->unkE + count));
+        pObj->NiTArray_SetSize_3((int)(pObj->unkE + count));
     }
-    pObj->FUN_0096ae90(count, &pValue);
+    pObj->NiTArray_SetAt(count, &pValue);
 }

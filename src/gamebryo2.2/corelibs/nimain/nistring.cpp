@@ -10,13 +10,13 @@ extern int __cdecl _FUN_00ecbf20(const char*, const char*);
 
 struct FUN_00a88c00_shell : StringPointerRecord
 {
-    bool FUN_00a88c00(float* out);
+    bool NiString_ToFloat(float* out);
 };
 
 // @fnv 0x00a88c00
 // pdb: NiString::ToFloat | NiString.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: f
-bool FUN_00a88c00_shell::FUN_00a88c00(float* out)
+bool FUN_00a88c00_shell::NiString_ToFloat(float* out)
 {
     if (!m_kHandle)
         return false;

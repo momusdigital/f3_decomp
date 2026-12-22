@@ -373,9 +373,9 @@ void __fastcall FUN_00bbbe30(void* this_ptr, int edx_unused, DummyVTable* param_
 }
 
 extern unsigned int DAT_011f91e4;
-void __stdcall FUN_00be1ff0(int arg);
+void __stdcall BSShader_SetupGeometryAlphaBlending(int arg);
 
-// Calls FUN_00be1ff0 with arg unless DAT_011f91e4 falls within any of four excluded ranges.
+// Calls BSShader_SetupGeometryAlphaBlending with arg unless DAT_011f91e4 falls within any of four excluded ranges.
 // @fnv 0x00bbc5c0
 // pdb: Lighting30Shader::DetermineShaderDeclaration | Lighting30Shader.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: apData
@@ -384,7 +384,7 @@ void __stdcall DispatchIfNotExcluded(int arg)
     if ((DAT_011f91e4 < 0x1cc || DAT_011f91e4 > 0x1dc) && (DAT_011f91e4 < 0x1bd || DAT_011f91e4 > 0x1c3) &&
         (DAT_011f91e4 < 0x1e0 || DAT_011f91e4 > 0x1e1) && (DAT_011f91e4 < 0x2d8 || DAT_011f91e4 > 0x2ef))
     {
-        FUN_00be1ff0(arg);
+        BSShader_SetupGeometryAlphaBlending(arg);
     }
 }
 
@@ -407,13 +407,13 @@ int __fastcall FUN_00bbd820(char* pThis, int, char* arg1, char* apFlags)
     return *reinterpret_cast<int*>(pThis + 0x7C);
 }
 
-void __cdecl FUN_00b97e30(unsigned int, unsigned int);
-void __cdecl FUN_00b97e80(unsigned int, unsigned int);
+void __cdecl BSRenderState_SetZWriteEnable(unsigned int, unsigned int);
+void __cdecl BSRenderState_SetZFunc(unsigned int, unsigned int);
 void __cdecl UpdateRendererStateCount(unsigned int, unsigned int);
 extern unsigned int DAT_011f91e4;
 extern int DAT_011ff9dc;
 
-// Checks DAT_011f91e4 and state entries, calling FUN_00b97e80, UpdateRendererStateCount or decrementing DAT_011ff9dc and calling FUN_00b97e30 based on flags.
+// Checks DAT_011f91e4 and state entries, calling BSRenderState_SetZFunc, UpdateRendererStateCount or decrementing DAT_011ff9dc and calling BSRenderState_SetZWriteEnable based on flags.
 // @fnv 0x00bbeef0
 // pdb: Lighting30Shader::PostGeometry | Lighting30Shader.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apState
@@ -421,7 +421,7 @@ void __fastcall FUN_00bbeef0(void* this_ptr, int, unsigned char** state)
 {
     unsigned int val = DAT_011f91e4;
     if (val == 0x1e0 || val == 0x1e1)
-        FUN_00b97e80(3, 0);
+        BSRenderState_SetZFunc(3, 0);
 
     unsigned char* rendererSpecific = state[4];
     if (rendererSpecific && (rendererSpecific[0x18] & 1))
@@ -433,7 +433,7 @@ void __fastcall FUN_00bbeef0(void* this_ptr, int, unsigned char** state)
         if (alpha[0x18] & 1)
         {
             --DAT_011ff9dc;
-            FUN_00b97e30(1, 0);
+            BSRenderState_SetZWriteEnable(1, 0);
         }
     }
 }
@@ -888,7 +888,7 @@ class BSFogProperty
     float m_fFogPower;
 };
 
-BSFogProperty* __cdecl FUN_00b55520(int iIndex);
+BSFogProperty* __cdecl BSShaderManager_GetFogProperty(int iIndex);
 
 struct ShadowSceneData
 {
@@ -1004,7 +1004,7 @@ void __stdcall FUN_00bbde20(int bFog, ShadowSceneOwner* pOwner, int iUnused)
     if (!bFog)
         return;
 
-    BSFogProperty* pFog = FUN_00b55520(DAT_011f91c4);
+    BSFogProperty* pFog = BSShaderManager_GetFogProperty(DAT_011f91c4);
     if (!pFog)
         return;
 
@@ -1065,17 +1065,17 @@ struct StateView
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
     int unk60, refs;
-    void FUN_00e80190();
+    void NiPointer_OperatorAssign();
 };
 }
 struct ShaderStateReference;
 extern ShaderStateReference* shaderStates[112];
 extern NiPointer<NiRefObject> shaderSettings[10];
 extern NiPointer<NiRefObject> shaderResources[17];
-Lighting30Shader* __cdecl FUN_00adb960(int);
+Lighting30Shader* __cdecl BSShaderManager_GetShader(int);
 D3DRenderStateGroup* __cdecl FUN_00890750();
 struct clm_0f379a96f4d74f97a479_Map {
-    void FUN_008e9600(const NiPointer<NiD3DShaderConstantMap>*);
+    void NiPointer_OperatorAssign_4(const NiPointer<NiD3DShaderConstantMap>*);
 };
 extern unsigned int DAT_011767c8[];
 extern unsigned int DAT_01176608[];
@@ -1107,13 +1107,13 @@ inline void AssignMap_b3fec0(NiPointer<NiD3DShaderConstantMap>& dst, const NiPoi
 // pdb params: auiPassEnum, abAlphaPass
 void __cdecl UpdateLightingPassState(unsigned int pass)
 {
-    Lighting30Shader* shader = FUN_00adb960(29);
+    Lighting30Shader* shader = BSShaderManager_GetShader(29);
     if (shader && (pass == 480 || pass == 481))
     {
         reinterpret_cast<clm_0f379a96f4d74f97a479_Map*>(&shader->m_spFirstShaderConstantMap)
-            ->FUN_008e9600(&shader->m_spFillColorConstantMap);
+            ->NiPointer_OperatorAssign_4(&shader->m_spFillColorConstantMap);
         reinterpret_cast<clm_0f379a96f4d74f97a479_Map*>(&shader->m_spSecondShaderConstantMap)
-            ->FUN_008e9600(&shader->m_spFogConstantMap);
+            ->NiPointer_OperatorAssign_4(&shader->m_spFogConstantMap);
         return;
     }
     PFN_RefCb_b3fec0 decFn = DAT_00d9b064;
@@ -1407,7 +1407,7 @@ void __stdcall ApplyLightSource(LightSource* light, RenderContext* context)
 namespace ConstantMaps {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 struct Object
 {
     virtual void slot00();
@@ -1499,7 +1499,7 @@ struct FUN_00b7e330 : Object
     FUN_00b7e330(void*, unsigned int);
     static __forceinline void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     static __forceinline void operator delete(void*)
     {}
@@ -2034,7 +2034,7 @@ class NiD3DGPUProgramCache
 void __cdecl FUN_00be0c00(const char* pFileName, char* pPath);
 int __cdecl FUN_00406d00(char* pBuffer, int iSize, const char* pFormat, ...);
 int __cdecl sprintf(char* pBuffer, const char* pFormat, ...);
-int __cdecl FUN_004dc060(bool bArg);
+int __cdecl BSShaderManager_GetShaderLevel(bool bArg);
 
 extern int DAT_011f91b0;
 extern bool DAT_011f94a4;
@@ -2045,13 +2045,13 @@ class SM3ShaderLoader
 {
   public:
     BSPixelShader* CreatePixelShader(const char* pPath, D3DXMACRO* apMacros, const char* pProfile, const char* pName);
-    void FUN_00bba5d0();
+    void Lighting30Shader_LoadPixelShaders();
 };
 
 // Creates SM3 pixel shaders into DAT_01200c48 and DAT_01200d10 from kDescs, adjusting macro definitions by iVersion and DAT_011f94a4.
 // @fnv 0x00bba5d0
 // pdb: Lighting30Shader::LoadPixelShaders | Lighting30Shader.obj | fnv360_0822_retail, ustr, medium
-void SM3ShaderLoader::FUN_00bba5d0()
+void SM3ShaderLoader::Lighting30Shader_LoadPixelShaders()
 {
     ShaderDescriptor kDescs[50] = {
         {"lighting\\3x\\SM3Lighting.p.hlsl", "MAXLIGHTS", "9", NULL},
@@ -2126,7 +2126,7 @@ void SM3ShaderLoader::FUN_00bba5d0()
         D3DXMACRO* apMacros = kDescs[i].kMacros;
         FUN_00be0c00(kDescs[i].pFileName, szShaderPath);
         FUN_00406d00(szShaderName, 260, "SM3%03i.pso", i);
-        int iVersion = FUN_004dc060(false);
+        int iVersion = BSShaderManager_GetShaderLevel(false);
         if (iVersion == 7)
         {
             if (i < 24)
@@ -2760,7 +2760,7 @@ struct ActorOrigin
 extern ActorOrigin* DAT_011f91c8;
 extern RenderState* DAT_012010e8;
 extern const float DAT_01016248;
-RenderData* __cdecl FUN_00b4f5d0();
+RenderData* __cdecl BSShaderManager_GetCurrentAccumulator();
 void __cdecl SetLightColor(int i, int v, float amount);
 void __cdecl ApplyWaterLighting(int i, int v, float amount);
 void __stdcall FUN_00ee6df2(LocalPoint3* dst, const LocalPoint3* src, const Matrix* matrix);
@@ -2768,16 +2768,17 @@ void __stdcall FUN_00ee6dec(LocalPoint3* dst, const LocalPoint3* src);
 void __stdcall FUN_00ee6df8(LocalPoint3* dst, const LocalPoint3* src, const Matrix* matrix);
 // Sets light colors and updates position/alpha entries in DAT_01201c90 using matrix transforms, actor origin, and scale adjustments.
 // @fnv 0x00bbc050
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: Lighting30Shader::SetupGeometryConstants_Lights | Lighting30Shader.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: pprop, apRenderPass, auiCurrentPass, pmaterialProperty, d3dInvWorld, pskin, worldTransform
-void __stdcall FUN_00bbc050(LightingSource* source, EffectOp* op, unsigned int type, OtherData* detail, Matrix* matrix,
+void __stdcall Lighting30Shader_SetupGeometryConstants_Lights(LightingSource* source, EffectOp* op, unsigned int type, OtherData* detail, Matrix* matrix,
                             int adjustScale, SizeScale* size)
 {
     LocalPoint3 vPoint, v;
     float amount = source->intensity6c;
     if (DAT_011f91b8 == 15)
     {
-        RenderData* data = FUN_00b4f5d0();
+        RenderData* data = BSShaderManager_GetCurrentAccumulator();
         DAT_01201b30.x = data->light154.x;
         DAT_01201b30.y = data->light154.y;
         DAT_01201b30.z = data->light154.z;
@@ -2936,7 +2937,7 @@ class BSFogProperty
     float f60;
 };
 
-BSFogProperty* __cdecl FUN_00b55520(int);
+BSFogProperty* __cdecl BSShaderManager_GetFogProperty(int);
 
 struct PacketF
 {
@@ -4048,11 +4049,11 @@ FUN_00bbc640::FUN_00bbc640(NiD3DVertexDeclaration* apDecl, NiD3DVertexDeclaratio
 #include <windows.h>
 namespace fnv_00bbe020 {
 extern unsigned int DAT_0126f74c;
-unsigned int __stdcall FUN_00c0abd0(int a1);
+unsigned int __stdcall Lighting30Shader_GetRenderPass(int a1);
 class Lighting30Sub_cls
 {
   public:
-    void FUN_00c663d0(void* p);
+    void NiPointer_OperatorAssign_2(void* p);
 };
 
 class FUN_00bbe020_cls
@@ -4070,12 +4071,12 @@ class FUN_00bbe020_cls
     void* m_78;
 };
 
-// Stores a1 via FUN_00c0abd0, marks globals dirty, and either swaps m_30/m_34 with m_6c/m_70 or calls FUN_00c663d0 on them when a1 is not 0x1e0/0x1e1.
+// Stores a1 via Lighting30Shader_GetRenderPass, marks globals dirty, and either swaps m_30/m_34 with m_6c/m_70 or calls NiPointer_OperatorAssign_2 on them when a1 is not 0x1e0/0x1e1.
 // @fnv 0x00bbe020
 // Proposed name (inferred, low confidence): Lighting30Shader::SetupPass
 void FUN_00bbe020_cls::SetLighting(int a1)
 {
-    DAT_0126f74c = FUN_00c0abd0(a1);
+    DAT_0126f74c = Lighting30Shader_GetRenderPass(a1);
     DAT_01201b30 = DAT_011a9bd0;
     DAT_012010c4->dirty = true;
     DAT_01200bf4 = true;
@@ -4124,8 +4125,8 @@ void FUN_00bbe020_cls::SetLighting(int a1)
     }
     else
     {
-        reinterpret_cast<Lighting30Sub_cls*>(&m_30)->FUN_00c663d0(&m_74);
-        reinterpret_cast<Lighting30Sub_cls*>(&m_34)->FUN_00c663d0(&m_78);
+        reinterpret_cast<Lighting30Sub_cls*>(&m_30)->NiPointer_OperatorAssign_2(&m_74);
+        reinterpret_cast<Lighting30Sub_cls*>(&m_34)->NiPointer_OperatorAssign_2(&m_78);
     }
 }
 }  // namespace fnv_00bbe020
@@ -4186,13 +4187,13 @@ extern BSVertexShaderPtr DAT_01200dd8[57];
 class SM3ShaderLoader
 {
   public:
-    BSVertexShader* FUN_00be0fe0(const char*, D3DXMACRO*, const char*, const char*);
-    void FUN_00bb96f0();
+    BSVertexShader* BSShader_CompileVertexShaderHLSL(const char*, D3DXMACRO*, const char*, const char*);
+    void Lighting30Shader_LoadVertexShaders();
 };
 // Loads 57 vertex shader entries using the selected profile, with four entries that may instead use vs_3_0.
 // @fnv 0x00bb96f0
 // pdb: Lighting30Shader::LoadVertexShaders | Lighting30Shader.obj | fnv360_0822_retail, ustr, medium
-void SM3ShaderLoader::FUN_00bb96f0()
+void SM3ShaderLoader::Lighting30Shader_LoadVertexShaders()
 {
     ShaderDescriptor shaderEntries[57] = {
         {"lighting\\3x\\SM3Lighting.v.hlsl", 0},
@@ -4265,12 +4266,12 @@ void SM3ShaderLoader::FUN_00bb96f0()
         if (i == 1 || i == 4 || i == 7 || i == 10)
         {
             if (DAT_011f94a4)
-                DAT_01200dd8[i] = FUN_00be0fe0(shaderPath, macros, "vs_3_0", name);
+                DAT_01200dd8[i] = BSShader_CompileVertexShaderHLSL(shaderPath, macros, "vs_3_0", name);
             else
-                DAT_01200dd8[i] = FUN_00be0fe0(shaderPath, macros, shaderProfile, name);
+                DAT_01200dd8[i] = BSShader_CompileVertexShaderHLSL(shaderPath, macros, shaderProfile, name);
         }
         else
-            DAT_01200dd8[i] = FUN_00be0fe0(shaderPath, macros, shaderProfile, name);
+            DAT_01200dd8[i] = BSShader_CompileVertexShaderHLSL(shaderPath, macros, shaderProfile, name);
     }
 }
 }  // namespace fnv_00bb96f0
@@ -4921,7 +4922,7 @@ struct Renderer
     int field_97c;
     RawMat view;
     RawMat projection;
-    void FUN_00e6fbb0(void* p, int z);
+    void NiDX9Renderer_SetModelTransform(void* p, int z);
 };
 struct ClipFull
 {
@@ -5265,7 +5266,7 @@ extern Cam* DAT_011f91c8;
 struct PlaneTarget;
 extern float DAT_011f474c, DAT_011f4750, DAT_011f4754;
 
-void FUN_00b97e30(int, int);
+void BSRenderState_SetZWriteEnable(int, int);
 void __stdcall FUN_00bbbe30(P0c* p);
 
 struct PlaneTarget
@@ -5347,8 +5348,8 @@ struct Shadow
     void SetupTextureStages(P0c* p, Glob* g);
     void ApplyTextureStages(P0c* p, Glob* g);
     void FUN_00bbde20(Obj* o, P0c* p, Glob* g);
-    void FUN_00bbc050(P0c* p, Root* r, int mode, int p8, Mat* m, int b, void* sub);
-    void FUN_00bbe6b0(Root* r, int mode, int b, void* sub);
+    void Lighting30Shader_SetupGeometryConstants_Lights(P0c* p, Root* r, int mode, int p8, Mat* m, int b, void* sub);
+    void Lighting30Shader_SetupGeometryConstants_ObjToCubemap(Root* r, int mode, int b, void* sub);
     void UpdateShaderMatrices(int b, void* sub);
     void UpdatePositionOffset(const char* n);
     void UpdateTransformedPosition(Mat m, void* sub);
@@ -5556,7 +5557,7 @@ struct ShaderStateReference
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
     int unk60, refs;
-    void FUN_00e80190();
+    void NiPointer_OperatorAssign();
 };
 extern NiPointer<NiRefObject> DAT_01200dd8[57];
 __if_not_exists(BSPixelShader)
@@ -5634,7 +5635,7 @@ FUN_00bbc9c0::~FUN_00bbc9c0()
         if (state)
         {
             if (!--state->refs)
-                state->FUN_00e80190();
+                state->NiPointer_OperatorAssign();
             shaderStates[i] = 0;
         }
     }

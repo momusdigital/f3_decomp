@@ -3,12 +3,13 @@
 
 struct FUN_00ee8220_shell
 {
-    void* __thiscall FUN_00ee8220();
+    void* __thiscall NiRenderedCubeMap_GetWidth();
 };
 
 // @fnv 0x00ee8220
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiRenderedCubeMap::GetWidth | NiRenderedCubeMap.obj | fnv360_0822_retail, objrun_open, low
-void* __thiscall FUN_00ee8220_shell::FUN_00ee8220()
+void* __thiscall FUN_00ee8220_shell::NiRenderedCubeMap_GetWidth()
 {
     void* p = *(void**)(this + 0x4C);
     return *(void**)((char*)p + 8);
@@ -16,12 +17,13 @@ void* __thiscall FUN_00ee8220_shell::FUN_00ee8220()
 
 struct FUN_00ee8230_shell
 {
-    int __thiscall FUN_00ee8230();
+    int __thiscall NiRenderedCubeMap_GetHeight();
 };
 
 // @fnv 0x00ee8230
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiRenderedCubeMap::GetHeight | NiRenderedCubeMap.obj | fnv360_0822_retail, objrun_open, low
-int __thiscall FUN_00ee8230_shell::FUN_00ee8230()
+int __thiscall FUN_00ee8230_shell::NiRenderedCubeMap_GetHeight()
 {
     int* p = *(int**)((char*)this + 0x4c);
     return *(int*)((char*)p + 0xc);
@@ -36,12 +38,12 @@ struct NiRenderedCubeMap
 };
 struct NiRenderedCubeMap_shell : NiRenderedCubeMap
 {
-    void* __thiscall FUN_00ee8440(unsigned int flags);
+    void* __thiscall NiPSysBoxEmitter_ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_00ee82b0, then frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00ee8440
 // pdb: NiPSysBoxEmitter::`scalar deleting destructor' | NiPSysBoxEmitter.obj | fnv360_0822_retail, objrun, medium
-void* __thiscall NiRenderedCubeMap_shell::FUN_00ee8440(unsigned int flags)
+void* __thiscall NiRenderedCubeMap_shell::NiPSysBoxEmitter_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00ee82b0();
     if (flags & 1)
@@ -72,11 +74,11 @@ struct Mid_ee8240 : NiProperty
         m_iB = 3;
         m_iC = 2;
         m_iD = 0;
-        FUN_00a5f7b0();
+        NiTexture_AddTextureToList();
         m_i30 = 0;
         _ReadWriteBarrier();
     }
-    void FUN_00a5f7b0() throw();
+    void NiTexture_AddTextureToList() throw();
     int m_iA;
     int m_iB;
     int m_iC;

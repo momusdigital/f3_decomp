@@ -4,7 +4,7 @@
 
 // Maps a NiPixelFormat to a D3DFORMAT: returns the renderer hint if set, otherwise selects a format from the pixel format, bit depth and channel masks.
 // @f3 0x00881ef0
-struct PixelBitReader { unsigned char FUN_00842010(NiPixelFormat::Component) const; };
+struct PixelBitReader { unsigned char NiPixelFormat_GetBits(NiPixelFormat::Component) const; };
 // pdb: NiXenonPixelFormat::DetermineD3DFormat | NiXenonPixelFormat.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: NiDX9PixelFormat::DetermineD3DFormat)
 // pdb params: kDesc
 D3DFORMAT __cdecl NiD3DTextureData::ConvertPixelFormatToD3DFormat(const NiPixelFormat& kPixelFormat)
@@ -173,9 +173,9 @@ D3DFORMAT __cdecl NiD3DTextureData::ConvertPixelFormatToD3DFormat(const NiPixelF
         switch (ucBitsPerPixel)
         {
         case 16:
-            return reinterpret_cast<const PixelBitReader&>(kPixelFormat).FUN_00842010(COMP_STENCIL) == 1 ? D3DFMT_D15S1 : D3DFMT_D16;
+            return reinterpret_cast<const PixelBitReader&>(kPixelFormat).NiPixelFormat_GetBits(COMP_STENCIL) == 1 ? D3DFMT_D15S1 : D3DFMT_D16;
         case 32: {
-            unsigned char ucStencilBits = reinterpret_cast<const PixelBitReader&>(kPixelFormat).FUN_00842010(COMP_STENCIL);
+            unsigned char ucStencilBits = reinterpret_cast<const PixelBitReader&>(kPixelFormat).NiPixelFormat_GetBits(COMP_STENCIL);
             switch (ucStencilBits)
             {
             case 4:
@@ -183,7 +183,7 @@ D3DFORMAT __cdecl NiD3DTextureData::ConvertPixelFormatToD3DFormat(const NiPixelF
             case 8:
                 return D3DFMT_D24S8;
             default:
-                return reinterpret_cast<const PixelBitReader&>(kPixelFormat).FUN_00842010(COMP_DEPTH) == 24 ? D3DFMT_D24X8 : D3DFMT_D32;
+                return reinterpret_cast<const PixelBitReader&>(kPixelFormat).NiPixelFormat_GetBits(COMP_DEPTH) == 24 ? D3DFMT_D24X8 : D3DFMT_D32;
             }
         }
         }

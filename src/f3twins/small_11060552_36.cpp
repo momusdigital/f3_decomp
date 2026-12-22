@@ -12,7 +12,7 @@ extern char DAT_009bab00;
 
 struct S_009d1020 { void* vt; void* f4; int f8; int fc; int f10; int f14; void* f18; void* f1c; void* f20; void* f24; int f28; void* f2c; char b30; };
 // pdb: hkpCollectionCollectionAgent3::initAgentFunc | hkpCollectionCollectionAgent3.obj | tesv_win, call_seq, medium
-void FUN_009d1020(S_009d1020* p)
+void hkpCollectionCollectionAgent3_initAgentFunc(S_009d1020* p)
 {
     p->vt = &DAT_009bad20;
     p->f2c = &DAT_009cfcf0;
@@ -45,7 +45,7 @@ struct C_009d7850
 {
     void* m_vft;
     void hkPackfileWriter_addSection(int);
-    void FUN_00a4a9f0(GO_009d7850*, int);
+    void hkPackfileWriter_setSectionForClass(GO_009d7850*, int);
     C_009d7850();
 };
 // pdb: hkBinaryPackfileWriter::hkBinaryPackfileWriter | hkBinaryPackfileWriter.obj | fnv360_0822_retail, caller_sim, high
@@ -54,10 +54,10 @@ C_009d7850::C_009d7850()
     FUN_00a4aa20();
     m_vft = &DAT_00e80090;
     hkPackfileWriter_addSection(DAT_01062b58);
-    FUN_00a4a9f0(&O_0116a994, DAT_01065194);
-    FUN_00a4a9f0(&O_011693b0, DAT_01065194);
-    FUN_00a4a9f0(&O_0116a964, DAT_01065194);
-    FUN_00a4a9f0(&O_0116a934, DAT_01065194);
+    hkPackfileWriter_setSectionForClass(&O_0116a994, DAT_01065194);
+    hkPackfileWriter_setSectionForClass(&O_011693b0, DAT_01065194);
+    hkPackfileWriter_setSectionForClass(&O_0116a964, DAT_01065194);
+    hkPackfileWriter_setSectionForClass(&O_0116a934, DAT_01065194);
 }
 
 // ---- family f317
@@ -65,14 +65,15 @@ C_009d7850::C_009d7850()
 
 
 // pdb: hkpBallSocketChainData::getType | hkpBallSocketChainData.obj | fnv360_0822_retail, objrun_open, low
-int FUN_009e1510()
+// name: medium confidence, the symbol link and a separate reading agree
+int hkpBallSocketChainData_getType()
 {
     return 0x65;
 }
 
 // ---- family f319
 
-void __cdecl FUN_009a7a80(int, void*, void*, float, int);
+void __cdecl hkAabbUtil_calcAabb(int, void*, void*, float, int);
 
 struct S_009e2f60
 {
@@ -84,7 +85,7 @@ struct S_009e2f60
 // pdb: hkpPlaneShape::getAabbImpl | hkpPlaneShape.obj | fnv360_0822_retail, objrun + bridge(hash|vtable) + skyrim(objrun), high
 void S_009e2f60::hkpPlaneShape_getAabbImpl(int a1, float f, int c)
 {
-    FUN_009a7a80(a1, b, a, f, c);
+    hkAabbUtil_calcAabb(a1, b, a, f, c);
 }
 
 // ---- family f320
@@ -159,13 +160,13 @@ void FUN_00a07700(void** p)
 
 // ---- family f329
 
-struct T_009227d0 { int __thiscall FUN_009227d0(int, int); };
+struct T_009227d0 { int __thiscall hkMapBase_getWithDefault(int, int); };
 
 struct S_00a4df50 { int pad; int __thiscall hkEntitySelectorListed_isEntityOk(int); };
 // pdb: `anonymous namespace'::hkEntitySelectorListed::isEntityOk | hkpSaveContactPointsUtil.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(vtable), high
 int S_00a4df50::hkEntitySelectorListed_isEntityOk(int a)
 {
-    return ((T_009227d0*)((char*)this + 4))->FUN_009227d0(a, 0);
+    return ((T_009227d0*)((char*)this + 4))->hkMapBase_getWithDefault(a, 0);
 }
 
 // ---- family f331
@@ -183,9 +184,10 @@ void C_00a64ae0::FUN_00a64ae0_()
 
 
 
-struct C_00a6b1d0 { char* FUN_00a6b1d0(); };
+struct C_00a6b1d0 { char* hkDisplayPlane_getPerpToNormal(); };
 // pdb: hkDisplayPlane::getPerpToNormal | hkDisplayPlane.obj | fnv360_0822_retail, objrun_open, low
-char* C_00a6b1d0::FUN_00a6b1d0()
+// name: medium confidence, the symbol link and a separate reading agree
+char* C_00a6b1d0::hkDisplayPlane_getPerpToNormal()
 {
     return (char*)this + 128;
 }
@@ -196,7 +198,7 @@ char* C_00a6b1d0::FUN_00a6b1d0()
 
 // pdb: hkpDisableEntityCollisionFilter::isCollisionEnabled | hkpDisableEntityCollisionFilter.obj | fnv360_0822_retail, vtable, high
 // pdb params: aInput, shape, bContainer, bKey
-void __stdcall FUN_00a73f50(char* a, int b, int c, int d, int e)
+void __stdcall hkpDisableEntityCollisionFilter_isCollisionEnabled(char* a, int b, int c, int d, int e)
 {
     *a = 1;
 }
@@ -236,9 +238,9 @@ void FUN_00a85720(unsigned char* p)
 void __fastcall FUN_00aadf30(void*);
 void __cdecl FUN_0089ec10(void*, unsigned int);
 
-struct C_00aae100 { void* FUN_00aae100(unsigned char f); };
+struct C_00aae100 { void* BSPortalSharedNode_ScalarDeletingDestructor(unsigned char f); };
 // pdb: BSPortalSharedNode::`scalar deleting destructor' | BSPortal.obj | fnv360_0822_retail, vtable, high
-void* C_00aae100::FUN_00aae100(unsigned char f)
+void* C_00aae100::BSPortalSharedNode_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00aadf30(this);
     if (f & 1) FUN_0089ec10(this, 196);
@@ -248,47 +250,48 @@ void* C_00aae100::FUN_00aae100(unsigned char f)
 // ---- family f340
 
 struct T_0078c030 { void FUN_0078c030(int); };
-struct T_00aaf610 { void FUN_00aaf610(int); };
+struct T_00aaf610 { void NiBSBoneLODController_SetBoneLOD(int); };
 
-struct C_00aaf700 { char pad[0x34]; int m34; void FUN_00aaf700(int); };
+struct C_00aaf700 { char pad[0x34]; int m34; void NiBSBoneLODController_PostLinkObject(int); };
 // pdb: NiBSBoneLODController::PostLinkObject | NiBSBoneLODController.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kStream
-void C_00aaf700::FUN_00aaf700(int a)
+void C_00aaf700::NiBSBoneLODController_PostLinkObject(int a)
 {
     ((T_0078c030*)this)->FUN_0078c030(a);
     int t = m34;
     m34 = -1;
-    ((T_00aaf610*)this)->FUN_00aaf610(t);
+    ((T_00aaf610*)this)->NiBSBoneLODController_SetBoneLOD(t);
 }
 
 // ---- family f342
 
-struct O_00ac5340 { void FUN_00ac5340(int); };
+struct O_00ac5340 { void BSStripPSysData_InitializePoint(int); };
 
 // pdb: BSPSysStripUpdateModifier::Initialize | BSPSysStripUpdateModifier.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(objrun_prop), high
 void __stdcall BSPSysStripUpdateModifier_Initialize(O_00ac5340* o, int v)
 {
-    o->FUN_00ac5340(v);
+    o->BSStripPSysData_InitializePoint(v);
 }
 
 // ---- family f343
 
 
 
-void __fastcall FUN_00863b50(void*);
+void __fastcall NiIntegersExtraData_Destructor(void*);
 void __cdecl FUN_0089ec10(void*, unsigned int);
 // pdb: BSWArray::`scalar deleting destructor' | BSWArray.obj | fnv360_0822_debug, vtable, high
 struct BSWArray { virtual ~BSWArray(); char p[20 - 4]; static void operator delete(void* q, unsigned int s) { FUN_0089ec10(q, s); } }; // src: F3_EXE vtable 0x00e8b7a4 (old: C_00ab7c70)
-BSWArray::~BSWArray() { FUN_00863b50(this); }
+BSWArray::~BSWArray() { NiIntegersExtraData_Destructor(this); }
 
 // ---- family f346
 
 void __fastcall FUN_00ac5e40(void*);
 void FUN_0089ec10(void*, int);
 
-struct C_00ac1b00 { void* FUN_00ac1b00(unsigned char); };
+struct C_00ac1b00 { void* NiPSysEmitter_ScalarDeletingDestructor(unsigned char); };
 // pdb: NiPSysEmitter::`scalar deleting destructor' | NiPSysEmitter.obj | fnv360_0822_retail, objopen_prop, low
-void* C_00ac1b00::FUN_00ac1b00(unsigned char f)
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_00ac1b00::NiPSysEmitter_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00ac5e40(this);
     if (f & 1) FUN_0089ec10(this, 84);
@@ -300,9 +303,9 @@ void* C_00ac1b00::FUN_00ac1b00(unsigned char f)
 void __fastcall FUN_00ac5e40(void*);
 void FUN_0089ec10(void*, int);
 
-struct C_00aca7e0 { void* FUN_00aca7e0(unsigned char); };
+struct C_00aca7e0 { void* NiPSysGrowFadeModifier_ScalarDeletingDestructor(unsigned char); };
 // pdb: NiPSysGrowFadeModifier::`scalar deleting destructor' | NiPSysGrowFadeModifier.obj | fnv360_0822_retail, objrun, medium
-void* C_00aca7e0::FUN_00aca7e0(unsigned char f)
+void* C_00aca7e0::NiPSysGrowFadeModifier_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00ac5e40(this);
     if (f & 1) FUN_0089ec10(this, 44);
@@ -314,9 +317,9 @@ void* C_00aca7e0::FUN_00aca7e0(unsigned char f)
 void __fastcall FUN_00ac5e40(void*);
 void FUN_0089ec10(void*, int);
 
-struct C_00acae50 { void* FUN_00acae50(unsigned char); };
-// Proposed name (inferred, medium confidence): NiPSysGravityFieldModifier::ScalarDeletingDestructor
-void* C_00acae50::FUN_00acae50(unsigned char f)
+struct C_00acae50 { void* NiPSysGravityFieldModifier_ScalarDeletingDestructor(unsigned char); };
+// name: inferred, medium confidence: NiPSysGravityFieldModifier::ScalarDeletingDestructor
+void* C_00acae50::NiPSysGravityFieldModifier_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00ac5e40(this);
     if (f & 1) FUN_0089ec10(this, 72);
@@ -328,9 +331,9 @@ void* C_00acae50::FUN_00acae50(unsigned char f)
 void __fastcall FUN_00ac5e40(void*);
 void __cdecl FUN_0089ec10(void*, unsigned int);
 
-struct C_00acf450 { void* FUN_00acf450(unsigned char f); };
+struct C_00acf450 { void* NiPSysAgeDeathModifier_ScalarDeletingDestructor(unsigned char f); };
 // pdb: NiPSysAgeDeathModifier::`scalar deleting destructor' | NiPSysAgeDeathModifier.obj | fnv360_0822_retail, objrun, medium
-void* C_00acf450::FUN_00acf450(unsigned char f)
+void* C_00acf450::NiPSysAgeDeathModifier_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00ac5e40(this);
     if (f & 1) FUN_0089ec10(this, 32);
@@ -339,39 +342,39 @@ void* C_00acf450::FUN_00acf450(unsigned char f)
 
 // ---- family f353
 
-void __fastcall FUN_00ad3ea0(void*);
+void __fastcall DistantLODShaderProperty_CachedGeometry_Destructor(void*);
 void FUN_0089ec10(void*, int);
 
 struct C_00ad4ff0 { void* FUN_00ad4ff0(unsigned char); };
 // pdb: DistantLODShaderProperty::CachedGeometry::`scalar deleting destructor' | DistantLODShaderProperty.obj | fnv360_0822_retail, objopen_prop, low
 void* C_00ad4ff0::FUN_00ad4ff0(unsigned char f)
 {
-    FUN_00ad3ea0(this);
+    DistantLODShaderProperty_CachedGeometry_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 52);
     return this;
 }
 
 // ---- family f354
 
-struct O_00b22530 { int FUN_00b22530(); };
+struct O_00b22530 { int ImageSpaceTexture_ReturnRenderedTexture(); };
 extern char* DAT_0116ef9c;
 
 // pdb: BSShaderManager::ReturnSceneDepthTexture | BSShaderManager.obj | fnv360_0822_retail, call_gap, medium
-int FUN_00ada4c0()
+int BSShaderManager_ReturnSceneDepthTexture()
 {
-    return ((O_00b22530*)(DAT_0116ef9c + 0x204))->FUN_00b22530();
+    return ((O_00b22530*)(DAT_0116ef9c + 0x204))->ImageSpaceTexture_ReturnRenderedTexture();
 }
 
 // ---- family f358
 
-void __fastcall FUN_00ae9de0(void*);
+void __fastcall BSShaderPPLightingProperty_TextureEffectData_Destructor(void*);
 void FUN_0089ec10(void*, int);
 
-struct C_00aea940 { void* FUN_00aea940(unsigned char); };
+struct C_00aea940 { void* BSShaderPPLightingProperty_TextureEffectData_ScalarDeletingDestructor(unsigned char); };
 // pdb: BSShaderPPLightingProperty::TextureEffectData::`scalar deleting destructor' | BSShaderPPLightingProperty.obj | fnv360_0822_retail, objrun, medium
-void* C_00aea940::FUN_00aea940(unsigned char f)
+void* C_00aea940::BSShaderPPLightingProperty_TextureEffectData_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00ae9de0(this);
+    BSShaderPPLightingProperty_TextureEffectData_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 116);
     return this;
 }
@@ -394,7 +397,7 @@ extern float DAT_011736d4;
 extern float DAT_011736d8;
 
 // pdb: ShadowLightShader::UpdateFarNear | ShadowLightShader.obj | fnv360_0822_retail, objrun_prop, medium
-void FUN_00afb5f0()
+void ShadowLightShader_UpdateFarNear()
 {
     DAT_011736d4 = 1.0f / DAT_01178188;
     DAT_011736d8 = 0.0f;
@@ -412,7 +415,7 @@ extern float DAT_011735e8;
 struct P_00afbc20 { char pad[0xe4]; int e4; };
 // pdb: ShadowLightShader::SetupGeometryConstants_RefractionTime | ShadowLightShader.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: pprop
-void __stdcall FUN_00afbc20(P_00afbc20* p)
+void __stdcall ShadowLightShader_SetupGeometryConstants_RefractionTime(P_00afbc20* p)
 {
     if (DAT_01174994->m8)
         DAT_011735e8 = (float)(DAT_0116f1fc / DAT_00db3e18 * DAT_00de7d20 * p->e4);
@@ -422,10 +425,10 @@ void __stdcall FUN_00afbc20(P_00afbc20* p)
 
 
 
-struct S_00afc6f0 { char pad[0x60]; int a; char b; void __thiscall FUN_00afc6f0(int, char); };
+struct S_00afc6f0 { char pad[0x60]; int a; char b; void __thiscall BSShader_SetCurrentPass(int, char); };
 // pdb: BSShader::SetCurrentPass | ShadowLightShader.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aPass, aFirstPass
-void S_00afc6f0::FUN_00afc6f0(int x, char y)
+void S_00afc6f0::BSShader_SetCurrentPass(int x, char y)
 {
     a = x;
     b = y;
@@ -452,9 +455,10 @@ int C_00afd030::ShadowLightShader_GetShaderDecl(A_00afd030* a, B_00afd030* b)
 void __fastcall FUN_00afc720(void*);
 void FUN_0089ec10(void*, int);
 
-struct C_00aff7e0 { void* FUN_00aff7e0(unsigned char); };
+struct C_00aff7e0 { void* ShadowLightShader_ScalarDeletingDestructor(unsigned char); };
 // pdb: ShadowLightShader::`scalar deleting destructor' | ShadowLightShader.obj | fnv360_0822_retail, objrun_prop, low
-void* C_00aff7e0::FUN_00aff7e0(unsigned char f)
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_00aff7e0::ShadowLightShader_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00afc720(this);
     if (f & 1) FUN_0089ec10(this, 140);
@@ -463,28 +467,28 @@ void* C_00aff7e0::FUN_00aff7e0(unsigned char f)
 
 // ---- family f373
 
-void __fastcall FUN_00b038c0(void*);
+void __fastcall BSShaderBloodSplatterProperty_Destructor(void*);
 void FUN_0089ec10(void*, int);
 
-struct C_00b03a10 { void* FUN_00b03a10(unsigned char); };
+struct C_00b03a10 { void* BSShaderBloodSplatterProperty_ScalarDeletingDestructor(unsigned char); };
 // pdb: BSShaderBloodSplatterProperty::`scalar deleting destructor' | BSShaderBloodSplatterProperty.obj | fnv360_0822_retail, objrun, medium
-void* C_00b03a10::FUN_00b03a10(unsigned char f)
+void* C_00b03a10::BSShaderBloodSplatterProperty_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00b038c0(this);
+    BSShaderBloodSplatterProperty_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 112);
     return this;
 }
 
 // ---- family f374
 
-struct P_0086bae0 { void* FUN_0086bae0(int, unsigned int); };
+struct P_0086bae0 { void* MemoryManager_Reallocate(int, unsigned int); };
 extern P_0086bae0 DAT_01090a78;
 
 // pdb: BSSimpleArray<DetailedActorPathHandler::ActorAvoidanceData,1024>::_Reallocate | DetailedActorPathHandler.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* __stdcall FUN_00b09c90(int a, unsigned int n)
+void* __stdcall BSSimpleArray__Reallocate(int a, unsigned int n)
 {
-    return DAT_01090a78.FUN_0086bae0(a, n * 8);
+    return DAT_01090a78.MemoryManager_Reallocate(a, n * 8);
 }
 
 // ---- family f375
@@ -499,27 +503,27 @@ void C_00b0ce70::FUN_00b0ce70_()
 
 // ---- family f376
 
-struct T_0089c0d0 { void FUN_0089c0d0(int, int); };
+struct T_0089c0d0 { void NiD3DRenderState_SetCullMode(int, int); };
 struct G_00b0e120 { char pad[2232]; T_0089c0d0* m; };
 extern G_00b0e120* DAT_0116f2f8;
 
 void FUN_00b0e120(int a)
 {
-    DAT_0116f2f8->m->FUN_0089c0d0(a, 0);
+    DAT_0116f2f8->m->NiD3DRenderState_SetCullMode(a, 0);
 }
 
 // ---- family f378
 
-struct E_00ae7440 { void FUN_00ae7440(); int f0; int f4; int f8; int fc; unsigned int f10; };
+struct E_00ae7440 { void BSTPersistentList_CleanUnusedNodes(); int f0; int f4; int f8; int fc; unsigned int f10; };
 
-struct C_00b0f540 { E_00ae7440 e[5]; int f64; void FUN_00b0f540(int a); };
+struct C_00b0f540 { E_00ae7440 e[5]; int f64; void BSBatchRenderer_PassGroup_Clear(int a); };
 // pdb: BSBatchRenderer::PassGroup::Clear | BSBatchRenderer.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: abReportNotEmpty
-void C_00b0f540::FUN_00b0f540(int a)
+void C_00b0f540::BSBatchRenderer_PassGroup_Clear(int a)
 {
     for (int i = 0; i < 5; i++) {
         if (e[i].f10 > 0) {
-            e[i].FUN_00ae7440();
+            e[i].BSTPersistentList_CleanUnusedNodes();
             e[i].fc = e[i].f4;
             e[i].f4 = 0;
             e[i].f8 = 0;

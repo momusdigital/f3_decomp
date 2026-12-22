@@ -61,6 +61,7 @@ struct FUN_00da30a0_cls
 
 // Calls FUN_00d2b850, sets the vtable to DAT_010d5030 and m_field_0x20 to param, calls hkBsdSocket_createSocket if param is -1, and returns this.
 // @fnv 0x00da30a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkBsdSocket::hkBsdSocket | hkBsdSocket.obj | tesv_win, call_gap, low
 void* __thiscall FUN_00da30a0_cls::InitWithParam(int param)
 {
@@ -87,8 +88,8 @@ bool* FUN_00da2db0_cls::hkBsdSocket_isOk(bool* pOut)
     return pOut;
 }
 
-extern "C" int __stdcall FUN_00ee6d5c(int, int, int, int);
-extern "C" int __cdecl FUN_00ee6d50(void);
+extern "C" int __stdcall crt_send(int, int, int, int);
+extern "C" int __cdecl crt_WSAGetLastError(void);
 
 struct FUN_00da2e60_cls
 {
@@ -105,10 +106,10 @@ int FUN_00da2e60_cls::hkBsdSocket_write(int a, int b)
     int r;
     if (m_pSocket != -1)
     {
-        r = FUN_00ee6d5c(m_pSocket, a, b, 0);
+        r = crt_send(m_pSocket, a, b, 0);
         if (r > 0 && r != -1)
             return r;
-        if (FUN_00ee6d50() != 0x2733)
+        if (crt_WSAGetLastError() != 0x2733)
         {
             void** vft = *(void***)this;
             void(__thiscall * fn)(void*) = (void(__thiscall*)(void*))vft[4];
@@ -118,7 +119,7 @@ int FUN_00da2e60_cls::hkBsdSocket_write(int a, int b)
     return 0;
 }
 
-int __stdcall FUN_00ee6d4a(int, int, int);
+int __stdcall crt_socket(int, int, int);
 
 struct FUN_00da2de0_class
 {
@@ -140,7 +141,7 @@ int FUN_00da2de0_class::hkBsdSocket_createSocket()
 {
     this->f4();
 
-    int result = FUN_00ee6d4a(2, 1, 0);
+    int result = crt_socket(2, 1, 0);
     bool success = result == -1;
     m_pSocket = result;
     return success;
@@ -150,14 +151,15 @@ struct FUN_00da2f90_cls
 {
     char m_auiShapeKeys[0x20];
     int m_pSocket;
-    bool FUN_00da2f90(int a, int b, int c);
+    bool hkBsdSocket_asyncSelect(int a, int b, int c);
 };
-extern "C" int __stdcall FUN_00ee6d7a(int, int, int, int);
+extern "C" int __stdcall crt_WSAAsyncSelect(int, int, int, int);
 // @fnv 0x00da2f90
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkBsdSocket::asyncSelect | hkBsdSocket.obj | tesv_win, hash, low
-bool FUN_00da2f90_cls::FUN_00da2f90(int aiArg1, int aiArg2, int c)
+bool FUN_00da2f90_cls::hkBsdSocket_asyncSelect(int aiArg1, int aiArg2, int c)
 {
-    return FUN_00ee6d7a(m_pSocket, aiArg1, aiArg2, ((c & 3) | ((c & 0xc) << 2))) != 0;
+    return crt_WSAAsyncSelect(m_pSocket, aiArg1, aiArg2, ((c & 3) | ((c & 0xc) << 2))) != 0;
 }
 
 // FUN_00ee6d9e: 6-byte 'jmp [IAT]' forwarder to WSOCK32 ordinal 21 (setsockopt, stdcall, 5 args).
@@ -171,8 +173,8 @@ int __stdcall FUN_00ee6d9e(unsigned int s, int level, int optname, const char* o
     return setsockopt(s, level, optname, optval, optlen);
 }
 
-extern "C" int __stdcall FUN_00ee6d56(int, void*, int, int);
-extern "C" int __cdecl FUN_00ee6d50(void);
+extern "C" int __stdcall crt_recv(int, void*, int, int);
+extern "C" int __cdecl crt_WSAGetLastError(void);
 
 struct FUN_00da2e10_cls
 {
@@ -201,12 +203,12 @@ int FUN_00da2e10_cls::Read(void* buf, int len)
 {
     if (m_pSocket != -1)
     {
-        int res = FUN_00ee6d56(m_pSocket, buf, len, 0);
+        int res = crt_recv(m_pSocket, buf, len, 0);
         if (res > 0 && res != -1)
         {
             return res;
         }
-        if (FUN_00ee6d50() != 0x2733)
+        if (crt_WSAGetLastError() != 0x2733)
         {
             v4();
         }
@@ -297,13 +299,13 @@ void hkBsdNetworkInit()
 }
 
 
-extern "C" void __cdecl FUN_00cb1280(void*, int, unsigned int);
-extern "C" void __cdecl FUN_00cb1260(void*, const void*, unsigned int);
+extern "C" void __cdecl hkString_memSet(void*, int, unsigned int);
+extern "C" void __cdecl hkString_memCpy(void*, const void*, unsigned int);
 extern "C" int __stdcall FUN_00ee6d74(int);
 extern "C" int __stdcall FUN_00ee6d6e(const char*);
-extern "C" int __stdcall FUN_00ee6d68(const char*);
-extern "C" int __stdcall FUN_00ee6d62(int, void*, int);
-extern "C" int __cdecl FUN_00ee6d50(void);
+extern "C" int __stdcall crt_gethostbyname(const char*);
+extern "C" int __stdcall crt_connect(int, void*, int);
+extern "C" int __cdecl crt_WSAGetLastError(void);
 
 static __declspec(noinline) bool* FUN_00da2eb0(int c, bool* out)
 {
@@ -354,7 +356,7 @@ struct SocketConnector
 int SocketConnector::hkBsdSocket_connect(const char* host, int port)
 {
     IPv4SocketAddress target;
-    FUN_00cb1280(&target, 0, sizeof(target));
+    hkString_memSet(&target, 0, sizeof(target));
     target.family = 2;
     target.port = (unsigned short)FUN_00ee6d74(port);
 
@@ -364,18 +366,18 @@ int SocketConnector::hkBsdSocket_connect(const char* host, int port)
     }
     else
     {
-        HostEntry* pHostEntry = (HostEntry*)FUN_00ee6d68(host);
+        HostEntry* pHostEntry = (HostEntry*)crt_gethostbyname(host);
         if (!pHostEntry)
             return 1;
-        FUN_00cb1260(&target.address, pHostEntry->addresses[0], pHostEntry->address_length);
+        hkString_memCpy(&target.address, pHostEntry->addresses[0], pHostEntry->address_length);
     }
 
     if (socket == -1 && hkBsdSocket_createSocket())
         return 1;
-    int iResult = FUN_00ee6d62(socket, &target, sizeof(target));
+    int iResult = crt_connect(socket, &target, sizeof(target));
     if (iResult != -1)
         goto success;
-    if (FUN_00ee6d50() == 0x2733)
+    if (crt_WSAGetLastError() == 0x2733)
         goto success;
     onConnectionFailure();
     return 1;
@@ -404,7 +406,7 @@ class hkStringBufDA30
 
     void InitBuffer() throw();
     void FUN_00cbbd40() throw();
-    void FUN_00d61c10(const char* pcString) throw();
+    void InitHkClass_hkPlaneShape(const char* pcString) throw();
 
     hkStringBufDA30()
     {
@@ -416,7 +418,7 @@ class hkStringBufDA30
     }
     void operator=(const char* pcString)
     {
-        FUN_00d61c10(pcString);
+        InitHkClass_hkPlaneShape(pcString);
     }
 };
 
@@ -429,7 +431,7 @@ class hkOstreamDA30
 
     void FUN_00cb1600(void* pvBuffer, int iSize) throw();
     void FUN_00cc00e0() throw();
-    hkOstreamDA30& FUN_00cc01c0(const char* pcString) throw();
+    hkOstreamDA30& hkOstream_OperatorShiftLeft_2(const char* pcString) throw();
     hkOstreamDA30& GridCellArray_MoveItem(const hkStringBufDA30& kString) throw();
     hkOstreamDA30& WriteInt(int i) throw();
 
@@ -470,27 +472,27 @@ class hkBsdSocketDA30
 int __stdcall FUN_00c2090a(unsigned int,const void*,int);
 int __stdcall FUN_00c20904(unsigned int,int);
 int __stdcall FUN_00c208fe(char*,int);
-struct Heap573 {char* FUN_008f6d30(unsigned int,int);void FUN_008f6d90(void*,unsigned int,int);};
+struct Heap573 {char* FUN_008f6d30(unsigned int,int);void hkThreadMemory_deallocateChunk(void*,unsigned int,int);};
 extern unsigned long DAT_010f3170;
 extern Heap573* (__stdcall* DAT_00d9b080)(unsigned long);
-void __cdecl FUN_00901e90(void*,int,int);
-int __cdecl FUN_009233f0(const char*);
+void __cdecl hkArrayUtil__reserve(void*,int,int);
+int __cdecl hkString_strLen_2(const char*);
 void __cdecl FUN_009234e0(void*,const void*,unsigned int);
 extern char DAT_00e85a58,DAT_00e85a6c,DAT_00e859d8;
 struct String573 {
     char* data;int count;unsigned int flags;
-    __forceinline void Reserve(int requested){int capacity=flags&0x3fffffff;if(capacity<requested){int grown=2*capacity;if(requested>=grown)grown=requested;FUN_00901e90(this,grown,1);}}
+    __forceinline void Reserve(int requested){int capacity=flags&0x3fffffff;if(capacity<requested){int grown=2*capacity;if(requested>=grown)grown=requested;hkArrayUtil__reserve(this,grown,1);}}
     __forceinline void Assign(const char* source){
-        if(*source){int length=FUN_009233f0(source);Reserve(length+1);count=length+1;FUN_009234e0(data,source,count);}
+        if(*source){int length=hkString_strLen_2(source);Reserve(length+1);count=length+1;FUN_009234e0(data,source,count);}
         else{Reserve(1);count=1;*data=0;}
     }
 };
 struct Report573 {
     int unk00,unk04,unk08;
     void FUN_00923070(void*,int);
-    Report573& FUN_00943710(const char*);
+    Report573& hkOstream_OperatorShiftLeft_3(const char*);
     Report573& FUN_00943b80(const String573&);
-    Report573& FUN_009437d0(int);
+    Report573& hkOstream_OperatorShiftLeft_4(int);
     void FUN_00943a60();
 };
 // pdb: hkBsdSocket::listen | hkBsdSocket.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(ustr), high
@@ -512,9 +514,9 @@ int hkBsdSocketDA30::hkBsdSocket_listen(int port) throw(){
     unsigned int reportBuffer[128];
     Report573 report;
     report.FUN_00923070(reportBuffer,512);
-    report.FUN_00943710(&DAT_00e85a58).FUN_00943b80(host).FUN_00943710(&DAT_00e85a6c).FUN_009437d0(port);
+    report.hkOstream_OperatorShiftLeft_3(&DAT_00e85a58).FUN_00943b80(host).hkOstream_OperatorShiftLeft_3(&DAT_00e85a6c).hkOstream_OperatorShiftLeft_4(port);
     DAT_010f3364->v3(0,-1,reportBuffer,&DAT_00e859d8,364);
     report.FUN_00943a60();
-    if((host.flags&0x80000000u)==0){unsigned int capacity=host.flags&0x3fffffff;Heap573* oldHeap=lookup(DAT_010f3170);oldHeap->FUN_008f6d90(host.data,capacity,23);}
+    if((host.flags&0x80000000u)==0){unsigned int capacity=host.flags&0x3fffffff;Heap573* oldHeap=lookup(DAT_010f3170);oldHeap->hkThreadMemory_deallocateChunk(host.data,capacity,23);}
     return 0;
 }

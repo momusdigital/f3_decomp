@@ -4,7 +4,7 @@
 // src/havok/animation/ragdoll/utils/hkaragdollutils.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/utils/hkaragdollutils.cpp)
 extern "C"
 {
-    int __cdecl FUN_00ce9e90(void*);
+    int __cdecl alignConstraintSpacesToChildren(void*);
 }
 
 struct Inner
@@ -47,7 +47,7 @@ struct Builder390
 {
     unsigned int unk00, unk04, unk08;
     void FUN_00cb1600(void*, int);
-    void FUN_00cc01c0(const char*);
+    void hkOstream_OperatorShiftLeft_2(const char*);
     void FUN_00cc00e0();
 };
 struct Constraint390
@@ -105,10 +105,10 @@ struct Owner390
 };
 // @f3 0x0095e4d0
 // hkaRagdollUtils: returns the constraint data's pivot/transform block by
-// constraint type (FNV twin FUN_00ce9cf0). The project's Constraint390 has
+// constraint type (FNV twin _isConstraintSupported_2). The project's Constraint390 has
 // GetType in the wrong vtable slot (0x20; the code calls +0x10), so the data is
 // read through a view of our own instead of redefining the shared class.
-// Only names declared before FUN_00ce9cf0 in the project file are used.
+// Only names declared before _isConstraintSupported_2 in the project file are used.
 
 struct RagdollConstraintView0095e4d0
 {
@@ -155,7 +155,7 @@ struct RagdollConstraintView0095e4d0
     unsigned int unk90;
 };
 
-static void* FUN_00ce9cf0(Owner390* owner)
+static void* _isConstraintSupported_2(Owner390* owner)
 {
     RagdollConstraintView0095e4d0* data = (RagdollConstraintView0095e4d0*)owner->data;
     switch (data->GetType())
@@ -179,7 +179,7 @@ static void* FUN_00ce9cf0(Owner390* owner)
         char message[512];
         Builder390 stream;
         stream.FUN_00cb1600(message, sizeof(message));
-        stream.FUN_00cc01c0("Unsupported type of constraint in rag doll.");
+        stream.hkOstream_OperatorShiftLeft_2("Unsupported type of constraint in rag doll.");
         DAT_01268360->message(1, 0xabbabf3b, message, ".\\Utils\\hkaRagdollUtils.cpp", 229);
         stream.FUN_00cc00e0();
         return 0;
@@ -191,12 +191,12 @@ volatile Owner390* g_owner_0095e4d0;
 volatile void* g_data_0095e4d0;
 void caller_of_FUN_0095e4d0()
 {
-    g_data_0095e4d0 = FUN_00ce9cf0((Owner390*)g_owner_0095e4d0);
+    g_data_0095e4d0 = _isConstraintSupported_2((Owner390*)g_owner_0095e4d0);
 }
 
 void* ConstraintData390(Owner390* owner)
 {
-    return FUN_00ce9cf0(owner);
+    return _isConstraintSupported_2(owner);
 }
 
 #include <xmmintrin.h>
@@ -210,7 +210,7 @@ __declspec(align(16)) struct Vec4
 
 struct Target
 {
-    void FUN_00c7f690(void* where, Vec4* v);
+    void hkVector4_setTransformedInversePos(void* where, Vec4* v);
 };
 
 struct Body : public Obj
@@ -250,7 +250,7 @@ static Vec4* _accessConstraintPivotA(Obj* obj) throw()
     return 0;
 }
 
-static Target* FUN_00ce9cf0(Obj* obj) throw()
+static Target* _isConstraintSupported_2(Obj* obj) throw()
 {
     Inner* inner = obj->inner;
     int t = inner->getSomething();
@@ -271,7 +271,7 @@ struct InnerX
 
 struct TargetX
 {
-    void FUN_008d2970(void* where, Vec4* v);
+    void hkVector4_setTransformedInversePos(void* where, Vec4* v);
 };
 
 struct StreamX
@@ -280,43 +280,43 @@ struct StreamX
     void* p2;
     void* p3;
     void FUN_00923070(void* buf, int size);
-    void FUN_00943710(const char* str);
+    void hkOstream_OperatorShiftLeft_3(const char* str);
     void FUN_00943a60();
 };
 
-static __declspec(noinline) bool FUN_0095e380(Obj* obj, bool reportError) throw();
-static __declspec(noinline) Vec4* FUN_0095e420(Obj* obj) throw();
-static __declspec(noinline) TargetX* FUN_0095e4d0(Obj* obj) throw();
+static __declspec(noinline) bool _isConstraintSupported_3(Obj* obj, bool reportError) throw();
+static __declspec(noinline) Vec4* _accessConstraintPivotA_2(Obj* obj) throw();
+static __declspec(noinline) TargetX* _isConstraintSupported_4(Obj* obj) throw();
 
 extern hkError* DAT_010f3364;
 extern const char DAT_00e7c21c[];
 extern const char DAT_00e7c1a8[];
 
 // pdb: alignConstraintSpacesToChildren | hkaRagdollUtils.obj | fnv360_0822_retail, ustr, high
-extern "C" int __cdecl FUN_00ce9e90(void* p)
+extern "C" int __cdecl alignConstraintSpacesToChildren(void* p)
 {
     List* list = (List*)p;
     int count = list->count;
     for (int i = 0; i < count; i++)
     {
         Body* b = list->items[i];
-        if (FUN_0095e380(b, true))
+        if (_isConstraintSupported_3(b, true))
         {
             char* shape = b->shape;
             Vec4 v = *(Vec4*)(shape + 0x110);
             char* owner = b->owner;
-            Vec4* vel = FUN_0095e420(b);
+            Vec4* vel = _accessConstraintPivotA_2(b);
             float* f = (float*)vel;
             f[0] = f[1] = f[2] = f[3] = 0.0f;
-            TargetX* target = FUN_0095e4d0(b);
-            target->FUN_008d2970(owner + 0xe0, &v);
+            TargetX* target = _isConstraintSupported_4(b);
+            target->hkVector4_setTransformedInversePos(owner + 0xe0, &v);
         }
         if (((InnerX*)b->inner)->getSomething() == 8)
         {
             int buf[0x80];
             StreamX stream;
             stream.FUN_00923070(buf, 0x200);
-            stream.FUN_00943710(DAT_00e7c21c);
+            stream.hkOstream_OperatorShiftLeft_3(DAT_00e7c21c);
             DAT_010f3364->message(1, 0xabba876d, (const char*)buf,
                                   DAT_00e7c1a8, 0x134);
             stream.FUN_00943a60();
@@ -325,7 +325,7 @@ extern "C" int __cdecl FUN_00ce9e90(void* p)
     return 0;
 }
 
-static __declspec(noinline) Vec4* FUN_0095e420(Obj* obj) throw()
+static __declspec(noinline) Vec4* _accessConstraintPivotA_2(Obj* obj) throw()
 {
     Inner* inner = obj->inner;
     int t = inner->getSomething();
@@ -334,7 +334,7 @@ static __declspec(noinline) Vec4* FUN_0095e420(Obj* obj) throw()
     return 0;
 }
 
-static __declspec(noinline) TargetX* FUN_0095e4d0(Obj* obj) throw()
+static __declspec(noinline) TargetX* _isConstraintSupported_4(Obj* obj) throw()
 {
     Inner* inner = obj->inner;
     int t = inner->getSomething();
@@ -343,7 +343,7 @@ static __declspec(noinline) TargetX* FUN_0095e4d0(Obj* obj) throw()
     return 0;
 }
 
-static __declspec(noinline) bool FUN_0095e380(Obj* obj, bool reportError) throw()
+static __declspec(noinline) bool _isConstraintSupported_3(Obj* obj, bool reportError) throw()
 {
     Inner* inner = obj->inner;
     int t = inner->getSomething();

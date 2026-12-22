@@ -103,7 +103,7 @@ bool FUN_00707b50();
 
 extern char* DAT_011f91c8;
 extern unsigned char DAT_011f91d8;
-void __fastcall FUN_00b5fd60(char*);
+void __fastcall ShadowSceneNode_ProcessQueuedLights(char*);
 // @fnv 0x00b60040
 // Proposed name (inferred, low confidence): BSShaderManager::ProcessAllQueuedLights
 void FUN_00b60040()
@@ -112,7 +112,7 @@ void FUN_00b60040()
     do
     {
         if (*p)
-            FUN_00b5fd60(*p);
+            ShadowSceneNode_ProcessQueuedLights(*p);
         p += 1;
     } while ((int)p < (int)&DAT_011f91d8);
 }
@@ -166,14 +166,15 @@ extern "C" char DAT_010ade08[];
 
 struct QueuedTreeModel
 {
-    bool FUN_00c3d0e0(char* pBuf, unsigned int uiSize, char const* pszName);
-    bool FUN_00b600c0(char* pBuf, unsigned int uiSize);
+    bool QueuedFileEntry_GetDescription(char* pBuf, unsigned int uiSize, char const* pszName);
+    bool QueuedTexture_GetDescription(char* pBuf, unsigned int uiSize);
 };
 
 // @fnv 0x00b600c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: QueuedTexture::GetDescription | ModelLoader.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: Actor::GetForceUpdateQuestTarget)
 // pdb params: apDescription, aiBufferSize
-bool QueuedTreeModel::FUN_00b600c0(char* pBuf, unsigned int uiSize)
+bool QueuedTreeModel::QueuedTexture_GetDescription(char* pBuf, unsigned int uiSize)
 {
-    return FUN_00c3d0e0(pBuf, uiSize, DAT_010ade08);
+    return QueuedFileEntry_GetDescription(pBuf, uiSize, DAT_010ade08);
 }

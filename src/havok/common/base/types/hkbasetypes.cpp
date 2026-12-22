@@ -8,7 +8,7 @@ extern unsigned char str_010c7d44;
 struct FUN_00ca9360_cls
 {
     unsigned char m_00;
-    FUN_00ca9360_cls* FUN_00ca9360(const float* key);
+    FUN_00ca9360_cls* hkUFloat8_OperatorAssign(const float* key);
 };
 
 // Binary-searches a sorted float table for the value at key and stores the resulting index in m_00, or 0 if below the first entry.
@@ -18,7 +18,7 @@ extern int DAT_00e35380;
 extern int DAT_00e35580;
 // pdb: hkUFloat8::operator= | hkBaseTypes.obj | fnv360_0822_retail, uconst, high
 // pdb params: fv
-FUN_00ca9360_cls* FUN_00ca9360_cls::FUN_00ca9360(const float* key)
+FUN_00ca9360_cls* FUN_00ca9360_cls::hkUFloat8_OperatorAssign(const float* key)
 {
     FUN_00ca9360_cls* pResult = this;
     int iKey = *(const int*)key;

@@ -269,7 +269,7 @@ struct S_00d87f60_Obj
     int unk8c;
     int unk90;
     int unk94;
-    void FUN_00c91160(S_00d87f60_Data*);
+    void hkpWorld_queueOperation(S_00d87f60_Data*);
 };
 
 typedef void(__thiscall* SlotFn)(void* self, void* arg);
@@ -358,7 +358,7 @@ Derived::Derived()
 namespace fnv_00d88030 {
 struct Base1
 {
-    virtual void FUN_00d88030();
+    virtual void Destroy_BSRenderer_bIniAllow20HairShader();
     int unk04;
     int unk08;
     int unk0C;
@@ -377,13 +377,13 @@ struct Base1
 };
 struct Base2
 {
-    virtual void FUN_00d88030();
+    virtual void Destroy_BSRenderer_bIniAllow20HairShader();
 };
 struct Derived : Base1, Base2
 {
     Derived();
 // @fnv 0x00d88030
-    virtual void FUN_00d88030();
+    virtual void Destroy_BSRenderer_bIniAllow20HairShader();
 };
 Derived::Derived()
 {}
@@ -458,7 +458,7 @@ struct Obj_d87f00
     unsigned int unk90;
     unsigned int m_94;
 
-    void FUN_00c91160(Event_d87f00* apEvent);
+    void hkpWorld_queueOperation(Event_d87f00* apEvent);
 };
 
 struct Owner_d87f00

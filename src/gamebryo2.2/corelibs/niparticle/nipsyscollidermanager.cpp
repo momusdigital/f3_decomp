@@ -13,8 +13,8 @@ extern int DAT_010c008c;
 
 // Allocates and constructs a NiPSysPositionModifier, sets its vtable pointer and clears m_0x18, returning the new object or null.
 // @fnv 0x00c2d5b0
-// Proposed name (inferred, medium confidence): NiPSysColliderManager::CreateObject
-NiPSysPositionModifier* __cdecl FUN_00c2d5b0()
+// name: inferred, medium confidence: NiPSysColliderManager::CreateObject
+NiPSysPositionModifier* __cdecl NiPSysColliderManager_CreateObject()
 {
     NiPSysPositionModifier* p = static_cast<NiPSysPositionModifier*>(NiPSysPositionModifier::operator new(0x1c));
     if (p)
@@ -140,13 +140,13 @@ struct NiPSysCollider
 struct NiPSysColliderManager : NiPSysModifier
 {
     NiPSysCollider* m_pFirstCollider;
-    void FUN_00c2d410(CloningProcess&);
+    void NiPSysColliderManager_ProcessClone(CloningProcess&);
 };
 // Calls the base modifier's ProcessClone, then forwards the clone request to the collider if one is set.
 // @fnv 0x00c2d410
 // pdb: NiPSysColliderManager::ProcessClone | NiPSysColliderManager.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: kCloning
-void NiPSysColliderManager::FUN_00c2d410(CloningProcess& kCloning)
+void NiPSysColliderManager::NiPSysColliderManager_ProcessClone(CloningProcess& kCloning)
 {
     NiPSysModifier::ProcessClone(kCloning);
     NiPSysCollider* pkColliders = m_pFirstCollider;
@@ -176,13 +176,14 @@ struct NiPSysModifier
 struct NiPSysColliderManager : NiPSysModifier
 {
     NiObject* m_pFirstCollider;
-    void FUN_00c2d440(NiStream&);
+    void NiPSysColliderManager_LinkObject(NiStream&);
 };
 // Links the modifier to the stream: calls NiPSysModifier::LinkObject, then swaps the referenced NiObject with refcount decrement/increment.
 // @fnv 0x00c2d440
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysColliderManager::LinkObject | NiPSysColliderManager.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: kStream
-void NiPSysColliderManager::FUN_00c2d440(NiStream& kStream)
+void NiPSysColliderManager::NiPSysColliderManager_LinkObject(NiStream& kStream)
 {
     NiPSysModifier::LinkObject(kStream);
     NiObject* pNewObject = kStream.GetLoadedObject();
@@ -205,7 +206,7 @@ namespace fnv_00c2d4a0 {
 struct NiStream;
 struct Base31670
 {
-    bool FUN_00c31670(NiStream&);
+    bool NiPSysModifier_RegisterStreamables(NiStream&);
 };
 struct NiPSysCollider
 {
@@ -240,13 +241,13 @@ struct NiPSysColliderManager
 {
     char _pad[24];
     NiPSysColliderPtr m_pFirstCollider;
-    bool FUN_00c2d4a0(NiStream&);
+    bool NiPSysColorModifier_RegisterStreamables(NiStream&);
 };
 // @fnv 0x00c2d4a0
-// Proposed name (inferred, medium confidence): NiPSysColorModifier::RegisterStreamables
-bool NiPSysColliderManager::FUN_00c2d4a0(NiStream& kStream)
+// name: inferred, medium confidence: NiPSysColorModifier::RegisterStreamables
+bool NiPSysColliderManager::NiPSysColorModifier_RegisterStreamables(NiStream& kStream)
 {
-    if (!((Base31670*)this)->FUN_00c31670(kStream))
+    if (!((Base31670*)this)->NiPSysModifier_RegisterStreamables(kStream))
         return false;
     NiPSysCollider* pkColliders = m_pFirstCollider.m_pObject;
     if (pkColliders)
@@ -280,12 +281,13 @@ struct NiPSysModifier
 struct NiPSysColliderManager : NiPSysModifier
 {
     void* m_pFirstCollider;
-    void FUN_00c2d4d0(NiStream&);
+    void SaveBinary(NiStream&);
 };
 // @fnv 0x00c2d4d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysColliderManager::SaveBinary | NiPSysColliderManager.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: kStream
-void NiPSysColliderManager::FUN_00c2d4d0(NiStream& kStream)
+void NiPSysColliderManager::SaveBinary(NiStream& kStream)
 {
     NiPSysModifier::FUN_00c31950(kStream);
     kStream.Func30(m_pFirstCollider);
@@ -297,7 +299,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 void __cdecl _delete(void*, unsigned int);
 struct Holder31750
 {
-    void FUN_00c31750();
+    void NiPSysModifier_Destructor();
 };
 struct Collider
 {
@@ -321,7 +323,7 @@ void* NiPSysColliderManager::ReleaseCollider(unsigned int flag)
         if (InterlockedDecrement((long volatile*)&p->m_ref) == 0)
             p->f1();
     }
-    ((Holder31750*)this)->FUN_00c31750();
+    ((Holder31750*)this)->NiPSysModifier_Destructor();
     if (flag & 1)
         _delete(this, 0x1c);
     return this;
@@ -371,7 +373,7 @@ struct NiPSysCollider
 struct BaseMod
 {
     char _0[0x18];
-    void FUN_00c319e0(StrArr*);
+    void NiPSysModifier_GetViewerStrings(StrArr*);
 };
 struct NiPSysColliderManager : BaseMod
 {
@@ -572,7 +574,7 @@ struct ColliderProbe
 
 struct FUN_00c2d4f0_cls : NiPSysColliderManager
 {
-    bool FUN_00c31830(NiObject* other);
+    bool NiPSysModifier_IsEqual(NiObject* other);
     bool IsCompatibleWith(NiObject* other);
 };
 
@@ -581,7 +583,7 @@ struct FUN_00c2d4f0_cls : NiPSysColliderManager
 // pdb params: pkObject
 bool FUN_00c2d4f0_cls::IsCompatibleWith(NiObject* other)
 {
-    if (!FUN_00c31830(other))
+    if (!NiPSysModifier_IsEqual(other))
         return false;
 
     NiPSysColliderManager* pOtherManager = (NiPSysColliderManager*)other;

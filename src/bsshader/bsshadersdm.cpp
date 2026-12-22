@@ -14,9 +14,9 @@ void BSShaderInitializer::InitializeMultiBounds()
     }
 }
 
-void __stdcall FUN_00bc2660(float, float);
-void __stdcall FUN_00bc1cc0(float, float);
-// Calls FUN_00bc2660 with a and b when flag is false, otherwise calls FUN_00bc1cc0 with a and c.
+void __stdcall BoltShaderProperty_ExtendBolt(float, float);
+void __stdcall BoltShaderProperty_CleanupBolt(float, float);
+// Calls BoltShaderProperty_ExtendBolt with a and b when flag is false, otherwise calls BoltShaderProperty_CleanupBolt with a and c.
 // @fnv 0x00bc28b0
 // pdb: BoltShaderProperty::UpdateBolt | BoltShaderProperty.obj | fnv360_0721_beta, objrun, high
 // pdb params: afTimeDelta, afDesiredBoltDistance, afSpeed, abCleanup
@@ -25,10 +25,10 @@ void __stdcall BoltShaderProperty_UpdateBolt(float afFirst, float afSecond, floa
 {
     if (!abUseThird)
     {
-        FUN_00bc2660(afFirst, afSecond);
+        BoltShaderProperty_ExtendBolt(afFirst, afSecond);
         return;
     }
-    FUN_00bc1cc0(afFirst, afThird);
+    BoltShaderProperty_CleanupBolt(afFirst, afThird);
 }
 
 struct StrArr
@@ -42,19 +42,20 @@ struct StrArr
     void SetAt(unsigned int, char*&);
 };
 void __stdcall WriteToSettingArray(StrArr*);
-char* _FUN_00a7d330(const char*);
+char* NiGetViewerString_4(const char*);
 struct GlobalObjectO2_00a7b610
 {
     const char* f0;
 };
 extern GlobalObjectO2_00a7b610 g_01201f68;
 // @fnv 0x00bc28f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkAabbPhantom::GetViewerStrings | bhkAabbPhantom.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apStrings
-void __stdcall FUN_00bc28f0(StrArr* pStrArr)
+void __stdcall bhkAabbPhantom_GetViewerStrings(StrArr* pStrArr)
 {
     WriteToSettingArray(pStrArr);
-    char* pStr = _FUN_00a7d330(g_01201f68.f0);
+    char* pStr = NiGetViewerString_4(g_01201f68.f0);
     unsigned int uiIndex = pStrArr->mA;
     unsigned int cnt = pStrArr->m8;
     if (uiIndex >= cnt)

@@ -20,7 +20,7 @@ struct BlockPoolMemoryRouter {
     BlockPoolAllocator& heap() { return *m_pStreamAllocator; }
 };
 extern "C" BlockPoolMemoryRouter& __cdecl FUN_00c85750();
-void __cdecl FUN_00c908c0(BlockPoolAllocator* alloc, void* array, int numElements, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(BlockPoolAllocator* alloc, void* array, int numElements, int sizeElem);
 void __cdecl ResizeAudioStream(void* alloc, void* array, int sizeElem);
 struct BlockPoolBlock {
     int unk00;
@@ -50,7 +50,7 @@ struct BlockPoolArray {
         if (cap < n) {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(BlockPoolBlock*));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(BlockPoolBlock*));
         }
     }
 

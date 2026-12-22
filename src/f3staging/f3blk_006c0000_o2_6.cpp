@@ -147,7 +147,7 @@ struct Value
     unsigned int value;
 
     void FUN_006d3000(const Raw12* raw);
-    void FUN_006d3040(const Raw12* raw);
+    void CellInitialData_Initialize(const Raw12* raw);
     void FUN_006d3080(const Record4* record);
     void FUN_006d30d0(const Record5* record);
     void FUN_006d3130(const Record6* record);
@@ -156,7 +156,7 @@ struct Value
 
 // pdb: BGSSaveLoadInitialData::LoadInitialDataStruct | BGSSaveLoadInitialData.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apBuffer, aeType, apInitialDataBuffer
-int __cdecl FUN_006d3530(const void* src, int type, Value* out)
+int __cdecl BGSSaveLoadInitialData_LoadInitialDataStruct(const void* src, int type, Value* out)
 {
     unsigned int size = DAT_00f6cfb8[type].size;
     switch (type) {
@@ -169,7 +169,7 @@ int __cdecl FUN_006d3530(const void* src, int type, Value* out)
     case 2: {
         Raw12 raw;
         memcpy(&raw, src, size);
-        out->FUN_006d3040(&raw);
+        out->CellInitialData_Initialize(&raw);
         return DAT_00f6cfb8[type].size + 1;
     }
     case 3: {

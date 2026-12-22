@@ -9,12 +9,12 @@ extern unsigned char DAT_011f4a54;
 extern int DAT_011f4a50;
 
 int __cdecl FUN_00a74880();
-int __cdecl FUN_00a74900();
+int __cdecl NiTransformPointsPentium();
 void __cdecl FUN_00a74a10();
 int __cdecl FUN_00a74bc0();
 int __cdecl FUN_00a74cb0();
-void __cdecl FUN_00a74d80(int);
-void __cdecl FUN_00a74d90(int);
+void __cdecl NiProcessorSpecificCode_SetVectorTransformFunction(int);
+void __cdecl NiProcessorSpecificCode_SetPointTransformFunction(int);
 
 // @fnv 0x00a74da0
 // pdb: NiMaterial::_SDMInit | NiMaterial.obj | fnv360_0822_retail, call_gap_sim, low, conflict (skyrim: NiProcessorSpecificCode::OptimizeMainEngineForProcessor)
@@ -22,15 +22,15 @@ void __cdecl FUN_00a74da0()
 {
     if (DAT_011f4a54 == 0)
         FUN_00a74a10();
-    FUN_00a74d90((int)FUN_00a74bc0);
-    FUN_00a74d80((int)FUN_00a74cb0);
+    NiProcessorSpecificCode_SetPointTransformFunction((int)FUN_00a74bc0);
+    NiProcessorSpecificCode_SetVectorTransformFunction((int)FUN_00a74cb0);
     int count = DAT_011f4a50;
     if (count > 0)
     {
         if (count > 6)
             goto done;
-        FUN_00a74d90((int)FUN_00a74900);
-        FUN_00a74d80((int)FUN_00a74880);
+        NiProcessorSpecificCode_SetPointTransformFunction((int)NiTransformPointsPentium);
+        NiProcessorSpecificCode_SetVectorTransformFunction((int)FUN_00a74880);
     }
 done:
     ;

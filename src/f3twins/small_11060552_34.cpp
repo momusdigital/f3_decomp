@@ -17,7 +17,7 @@ void __stdcall FUN_008e3050(int n)
 
 
 // pdb: bhkCachingShapePhantom::QCinfoSize | bhkCharacterController.obj | fnv360_0721_beta, objrun, medium
-int FUN_008e8b00()
+int bhkCachingShapePhantom_QCinfoSize()
 {
     return 96;
 }
@@ -27,7 +27,8 @@ int FUN_008e8b00()
 
 
 // pdb: bhkCharacterProxy::QCinfoSize | bhkCharacterController.obj | fnv360_0822_retail, objrun_open, low
-int FUN_008e8c70()
+// name: medium confidence, the symbol link and a separate reading agree
+int bhkCharacterProxy_QCinfoSize()
 {
     return 0x80;
 }

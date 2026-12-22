@@ -1,13 +1,13 @@
 #include "f3_common.h"
 // src/gamebryo2.2/corelibs/nianimation/nilightdimmercontroller.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilightdimmercontroller.cpp)
 
-extern "C" char __stdcall FUN_00a57c10(void* a);
+extern "C" char __stdcall NiBackToFrontAccumulator_IsEqual(void* a);
 
 // @fnv 0x00a4cf50
 // pdb: NiAlphaAccumulator::IsEqual | NiAlphaAccumulator.obj | fnv360_0822_retail, objrun + bridge(vtable|objrun) + skyrim(caller_sim), high
 char __stdcall NiAlphaAccumulator_IsEqual(void* pThis)
 {
-    return FUN_00a57c10(pThis) != 0;
+    return NiBackToFrontAccumulator_IsEqual(pThis) != 0;
 }
 
 struct NiLight
@@ -46,8 +46,9 @@ inline void* __cdecl operator new(unsigned int, void* p)
     return p;
 }
 // @fnv 0x00a4d0d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiLightDimmerController::CreateObject | NiLightDimmerController.obj | fnv360_0822_retail, objopen_prop, low
-void* FUN_00a4d0d0()
+void* NiLightDimmerController_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x38);
     if (p)
@@ -73,11 +74,11 @@ template <typename T, typename A> struct NiTPrimitiveArray
     void SetAt(unsigned int, T&);
 };
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int size);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct FloatInterpOwner
 {
-    void FUN_00a57620(void* obj, int arg);
+    void NiBoolInterpController_CopyMembers(void* obj, int arg);
     void* CreateFloatInterpController(int arg);
 };
 
@@ -86,7 +87,7 @@ struct FloatInterpOwner
 // pdb params: kCloning
 void* FloatInterpOwner::CreateFloatInterpController(int arg)
 {
-    NiFloatInterpController* obj = (NiFloatInterpController*)FUN_00aa13e0(0x38);
+    NiFloatInterpController* obj = (NiFloatInterpController*)NiMemObject_OperatorNew(0x38);
     if (obj != 0)
     {
         obj->NiFloatInterpController::NiFloatInterpController();
@@ -96,7 +97,7 @@ void* FloatInterpOwner::CreateFloatInterpController(int arg)
     {
         obj = 0;
     }
-    FUN_00a57620(obj, arg);
+    NiBoolInterpController_CopyMembers(obj, arg);
     return obj;
 }
 
@@ -198,7 +199,7 @@ class NiLightDimmerControllerW
 
 // @f3 0x008c6ee0
 extern int DAT_0108f41c;
-void* __cdecl FUN_00424d50(const void* pkType, void* pkObject);
+void* __cdecl BSFaceGenMorphData_DynamicCast(const void* pkType, void* pkObject);
 // pdb: NiLightDimmerController::Update | NiLightDimmerController.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: UpdateData
 // pdb: NiLightDimmerController::Update | NiLightDimmerController.obj | fnv360_0822_retail, caller_sim, high (was: UpdateDimmer)
@@ -221,7 +222,7 @@ void NiLightDimmerControllerW::NiLightDimmerController_Update(const float& fTime
             if (m_pkTarget)
             {
                 NiLightW* pkLight =
-                    (NiLightW*)FUN_00424d50(&DAT_0108f41c, m_pkTarget);
+                    (NiLightW*)BSFaceGenMorphData_DynamicCast(&DAT_0108f41c, m_pkTarget);
                 pkLight->SetDimmer(fValue);
             }
         }
@@ -248,7 +249,7 @@ struct a4d030_Counted
     int refCount;
 };
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
 struct FUN_00a4d030_cls
 {
@@ -268,13 +269,14 @@ struct FUN_00a4d030_cls
     a4d030_Counted* m_pCounted;
 
     void BaseCleanup();
-    FUN_00a4d030_cls* FUN_00a4d030(unsigned char acFlags);
+    FUN_00a4d030_cls* NiLightDimmerController_ScalarDeletingDestructor(unsigned char acFlags);
 };
 
-// Decrements m_pCounted's reference count and calls Release at zero, then runs BaseCleanup and calls FUN_00aa1460 when bit 0 is set.
+// Decrements m_pCounted's reference count and calls Release at zero, then runs BaseCleanup and calls NiMemObject_OperatorDelete when bit 0 is set.
 // @fnv 0x00a4d030
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiLightDimmerController::`scalar deleting destructor' | NiLightDimmerController.obj | fnv360_0822_retail, objopen_prop, low
-FUN_00a4d030_cls* FUN_00a4d030_cls::FUN_00a4d030(unsigned char acFlags)
+FUN_00a4d030_cls* FUN_00a4d030_cls::NiLightDimmerController_ScalarDeletingDestructor(unsigned char acFlags)
 {
     *(volatile int*)&m_vptr = (int)&DAT_01098ccc;
     a4d030_Counted* pCounted = *(a4d030_Counted* volatile*)&m_pCounted;
@@ -288,7 +290,7 @@ FUN_00a4d030_cls* FUN_00a4d030_cls::FUN_00a4d030(unsigned char acFlags)
     BaseCleanup();
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x38);
+        NiMemObject_OperatorDelete(this, 0x38);
     }
     return this;
 }

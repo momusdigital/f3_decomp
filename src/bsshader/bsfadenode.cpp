@@ -101,7 +101,7 @@ struct BSTreeNode : public BSFadeNode
 typedef char _sizecheck_BSTreeNode[sizeof(BSTreeNode) == 304 ? 1 : -1];
 struct FUN_00b4def0_shell : public BSFadeNode
 {
-    bool FUN_00b4def0(NiStream*);
+    bool BSMultiBoundOBB_RegisterStreamables(NiStream*);
 };
 
 struct FUN_00a5e5b0_helper
@@ -112,7 +112,7 @@ struct FUN_00a5e5b0_helper
 // @fnv 0x00b4def0
 // pdb: BSMultiBoundOBB::RegisterStreamables | BSMultiBoundOBB.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-bool FUN_00b4def0_shell::FUN_00b4def0(NiStream* arStream)
+bool FUN_00b4def0_shell::BSMultiBoundOBB_RegisterStreamables(NiStream* arStream)
 {
     if (!((FUN_00a5e5b0_helper*)this)->RegisterChildStreamables(arStream))
         return false;
@@ -212,7 +212,7 @@ struct NiNode_Helper : public NiNode
 // @fnv 0x00b4e3f0
 // pdb: BSFadeNode::CreateClone | BSFadeNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arCloneData
-void* __fastcall FUN_00b4e3f0(void* apSource, int dummy, void* kCloning)
+void* __fastcall BSFadeNode_CreateClone(void* apSource, int dummy, void* kCloning)
 {
     BSFadeNode* pFadeNode = new BSFadeNode();
     ((NiNode_Helper*)apSource)->CopyMemberData((NiNode*)pFadeNode, kCloning);
@@ -301,20 +301,21 @@ class FUN_00b4ea20_cls
     unsigned char unkA8[0x18];
     float m_fC0;
     void Tail(float* p, int v);
-    void FUN_00b4ea20(float* p, int v);
+    void BSFadeNode_UpdateSelectedDownwardPass(float* p, int v);
 };
 
 // @f3 0x00ad32f0
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned char DAT_01067af0;
 extern int DAT_01091f04;
-void __cdecl FUN_00424d50(int* apFlag, FUN_00b4ea20_child* apChild);
+void __cdecl BSFaceGenMorphData_DynamicCast(int* apFlag, FUN_00b4ea20_child* apChild);
 struct FUN_0082dcf0_owner
 {
-    void FUN_0082dcf0(float* apValue, int aiValue);
+    void NiNode_UpdateSelectedDownwardPass(float* apValue, int aiValue);
 };
 // pdb: BSFadeNode::UpdateSelectedDownwardPass | BSFadeNode.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: UpdateData, uFlags
-void FUN_00b4ea20_cls::FUN_00b4ea20(float* apValue, int aiValue)
+void FUN_00b4ea20_cls::BSFadeNode_UpdateSelectedDownwardPass(float* apValue, int aiValue)
 {
     if (DAT_01067af0 == 0)
     {
@@ -332,14 +333,14 @@ void FUN_00b4ea20_cls::FUN_00b4ea20(float* apValue, int aiValue)
                         FUN_00b4ea20_child* pChild = pMid->m_pChildObject;
                         if (pChild != 0)
                         {
-                            FUN_00424d50(&DAT_01091f04, pChild);
+                            BSFaceGenMorphData_DynamicCast(&DAT_01091f04, pChild);
                         }
                     }
                 }
             }
         }
     }
-    ((FUN_0082dcf0_owner*)this)->FUN_0082dcf0(apValue, aiValue);
+    ((FUN_0082dcf0_owner*)this)->NiNode_UpdateSelectedDownwardPass(apValue, aiValue);
 }
 
 
@@ -348,14 +349,14 @@ struct Strings
     void* vtable;
     char** data;
     unsigned short capacity, size, count, grow;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, char*&);
+    void NiTArray_SetSize_3(unsigned int);
+    void NiTArray_SetAt(unsigned int, char*&);
     void Add(char*& text)
     {
         unsigned int index = size;
         if (index >= capacity)
-            FUN_0096ad30(index + grow);
-        FUN_0096ae90(index, text);
+            NiTArray_SetSize_3(index + grow);
+        NiTArray_SetAt(index, text);
     }
 };
 struct Extra
@@ -388,9 +389,9 @@ struct Extra
 };
 extern const char* DAT_011f9140;
 extern void* DAT_01202ddc;
-char* __cdecl FUN_00a7d330(const char*);
-char* __cdecl FUN_00a7d550(const char*, float);
-char* __cdecl FUN_00a7d4d0(const char*, int);
+char* __cdecl NiGetViewerString_2(const char*);
+char* __cdecl NiGetViewerString_8(const char*, float);
+char* __cdecl NiGetViewerString_6(const char*, int);
 struct ViewerBool
 {
     bool value;
@@ -449,19 +450,19 @@ struct FadeViewer
     unsigned int fielda8;
     float nearDist, farDist, lastFade, currentFade, boundRadius, timeSinceUpdate;
     int multType, frameCounter;
-    void FUN_00a5ea70(Strings*);
+    void NiNode_GetViewerStrings(Strings*);
     Extra* FUN_00a5bdd0(void*);
-    void FUN_00b4ed70(Strings* strings);
+    void BSFadeNode_GetViewerStrings(Strings* strings);
 };
 // Appends formatted fade-viewer fields and bit flags from field30 to the strings list, then forwards to an Extra viewer if found.
 // @fnv 0x00b4ed70
 // pdb: BSFadeNode::GetViewerStrings | BSFadeNode.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void FadeViewer::FUN_00b4ed70(Strings* strings)
+void FadeViewer::BSFadeNode_GetViewerStrings(Strings* strings)
 {
-    FUN_00a5ea70(strings);
+    NiNode_GetViewerStrings(strings);
     {
-        char* text = FUN_00a7d330(DAT_011f9140);
+        char* text = NiGetViewerString_2(DAT_011f9140);
         strings->Add(text);
         float fNearDist = nearDist;
         float fFarDist = farDist;
@@ -480,13 +481,13 @@ void FadeViewer::FUN_00b4ed70(Strings* strings)
         text = (char*)_g_memoryManager.Allocate(64);
         FUN_00406d00(text, 64, "eMultType = %d", multType);
         strings->Add(text);
-        text = FUN_00a7d550("fLastFade", lastFade);
+        text = NiGetViewerString_8("fLastFade", lastFade);
         strings->Add(text);
-        text = FUN_00a7d550("fCurrentFade", currentFade);
+        text = NiGetViewerString_8("fCurrentFade", currentFade);
         strings->Add(text);
-        text = FUN_00a7d550("fTimeSinceUpdate", timeSinceUpdate);
+        text = NiGetViewerString_8("fTimeSinceUpdate", timeSinceUpdate);
         strings->Add(text);
-        text = FUN_00a7d4d0("iFrameCounter", frameCounter);
+        text = NiGetViewerString_6("iFrameCounter", frameCounter);
         strings->Add(text);
     }
     {
@@ -524,13 +525,13 @@ void FadeViewer::FUN_00b4ed70(Strings* strings)
         extra->Viewer(strings);
 }
 
-void FUN_00a5dd70();
+void TESPackage_InitLoadGame();
 
 // @fnv 0x00b4ded0
 // pdb: SpectatorPackage::InitLoadGame | SpectatorPackage.obj | fnv360_0822_retail, vtable, medium
-void FUN_00b4ded0()
+void SpectatorPackage_InitLoadGame()
 {
-    FUN_00a5dd70();
+    TESPackage_InitLoadGame();
 }
 
 void FUN_00a5dd40();
@@ -543,7 +544,7 @@ void FUN_00b4dee0()
 
 struct Cls00b4df20
 {
-    bool FUN_00a5e600(Cls00b4df20* other);
+    bool NiObjectNET_CopyMembers(Cls00b4df20* other);
     bool NiProperty_CopyMembers(Cls00b4df20* other);
 };
 
@@ -551,7 +552,7 @@ struct Cls00b4df20
 // pdb: NiProperty::CopyMembers | NiProperty.obj | fnv360_0822_retail, call_seq + bridge(call_seq|call_seq) + skyrim(call_seq), high
 bool Cls00b4df20::NiProperty_CopyMembers(Cls00b4df20* other)
 {
-    return FUN_00a5e600(other);
+    return NiObjectNET_CopyMembers(other);
 }
 
 struct Vec
@@ -649,7 +650,7 @@ extern float DAT_01067af4[];
 extern int DAT_0116eee4;
 extern float DAT_01067b2c;
 extern float DAT_01067b28;
-void FUN_00aeeec0(Fade*, float);
+void BSShaderUtil_RecursiveSetPropertyFadeAlpha(Fade*, float);
 
 // pdb: BSFadeNode::CheckFadeRadius | BSFadeNode.obj | fnv360_0822_retail, uconst, low
 // pdb params: apCamera, abNoFade
@@ -714,13 +715,13 @@ bool Fade::UpdateFade(Fade* camera, int unused)
         {
             unk30 |= 0x4000;
             unkb4 = unkb8 = 1.0f;
-            FUN_00aeeec0(this, 1.0f);
+            BSShaderUtil_RecursiveSetPropertyFadeAlpha(this, 1.0f);
             return true;
         }
     }
     unk30 |= 0x4000;
     unkb4 = unkb8 = alpha;
-    FUN_00aeeec0(this, alpha);
+    BSShaderUtil_RecursiveSetPropertyFadeAlpha(this, alpha);
     return true;
 }
 

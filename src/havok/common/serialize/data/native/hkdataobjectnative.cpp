@@ -204,7 +204,7 @@ class hkRefObjDBB5
 class hkStringDBB5
 {
   public:
-    void FUN_00d873b0(const char* name, int len) throw();
+    void DestroySetting_sKarmicTitleNeutral16(const char* name, int len) throw();
     int unk00;
     int unk04;
 };
@@ -281,8 +281,8 @@ struct hkOstreamDBB7
     char* m_pString;
     int m_uiLogicalSize;
     void FUN_00cc00e0() throw();
-    hkOstreamDBB7& FUN_00cc01c0(const char* pcString) throw();
-    hkOstreamDBB7& FUN_00cc0120(const void* pvPointer) throw();
+    hkOstreamDBB7& hkOstream_OperatorShiftLeft_2(const char* pcString) throw();
+    hkOstreamDBB7& hkOstream_OperatorShiftLeft(const void* pvPointer) throw();
 };
 
 struct hkBoolDBB7
@@ -294,7 +294,7 @@ struct hkBoolDBB7
 
 struct FUN_00d46d40_s
 {
-    const char* FUN_00d46d40() throw();
+    const char* hkClass_getName() throw();
 };
 
 struct hkClassDBB7 : FUN_00d46d40_s
@@ -516,7 +516,7 @@ class hkObjdbbe50 : public hkBaseDBBE
 namespace fnv_00dbbe80 {
 struct FUN_00d46d40_s
 {
-    const char* FUN_00d46d40();
+    const char* hkClass_getName();
 };
 
 struct hkClassMemberDBBE
@@ -666,12 +666,12 @@ class hkClassMemberAccessorDBC3
     signed char& FUN_00d872e0(int iIndex) throw();
     unsigned char& FUN_00d872f0(int iIndex) throw();
     short& FUN_00d872c0(int iIndex) throw();
-    unsigned short& FUN_00d872d0(int iIndex) throw();
+    unsigned short& DestroySetting_sKarmicTitleNeutral02(int iIndex) throw();
     int& FUN_00d87270(int iIndex) throw();
     unsigned int& FUN_00d87280(int iIndex) throw();
     __int64& FUN_00d87290(int iIndex) throw();
     unsigned __int64& FUN_00d872a0(int iIndex) throw();
-    unsigned long& FUN_00d872b0(int iIndex) throw();
+    unsigned long& DestroySetting_sKarmicTitleGood30(int iIndex) throw();
 };
 
 }  // namespace fnv_00dbc370
@@ -841,9 +841,10 @@ static __declspec(noinline) void FUN_00cc0080(WriterC12* pkWriter, const char* p
         pkWriter->write(pcString, hkString_strLen(pcString));
 }
 // @fnv 0x00cc0120
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkOstream::operator<< | hkOStream.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: p
-hkOstreamDBB7& hkOstreamDBB7::FUN_00cc0120(const void* pvPointer) throw()
+hkOstreamDBB7& hkOstreamDBB7::hkOstream_OperatorShiftLeft(const void* pvPointer) throw()
 {
     int buffer[2506];
     hkString_snprintf((char*)buffer, 0x2728u, str_010a5824, pvPointer);

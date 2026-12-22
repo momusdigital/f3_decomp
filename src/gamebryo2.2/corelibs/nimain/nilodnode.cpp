@@ -21,10 +21,10 @@ struct NiSwitchNode
 };
 struct NiLODNode : public NiSwitchNode
 {
-    bool __thiscall FUN_00a93c40(NiStream*);
+    bool __thiscall NiBillboardNode_RegisterStreamables(NiStream*);
     NiStream* m_spLODData;  // src: FNV360_PDB NiLODNode (X360 +0xF0, PC +0xCC) (old: m_pBinaryStream)
     bool m_bLODActive;  // src: FNV360_PDB NiLODNode (X360 +0xF4, PC +0xD0)
-    bool __thiscall FUN_00a992e0(NiStream* stream);
+    bool __thiscall RegisterStreamables(NiStream* stream);
 };
 
 extern int DAT_010a0b64;
@@ -32,7 +32,7 @@ extern int DAT_010a0b64;
 // Allocates a 0xd4-byte BSFadeNode, runs its constructor, installs the vtable, zeroes two fields, sets a byte flag to 1 and returns the object.
 // @fnv 0x00a99710
 // pdb: NiLODNode::CreateObject | NiLODNode.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-void* __cdecl FUN_00a99710()
+void* __cdecl NiLODNode_CreateObject()
 {
     void* p = BSFadeNode::operator new(0xd4);
     if (p)
@@ -52,9 +52,9 @@ struct NiStream;
 // @fnv 0x00a992e0
 // pdb: NiLODNode::RegisterStreamables | NiLODNode.obj | fnv360_0721_beta, objrun, medium
 // pdb params: kStream
-bool __thiscall NiLODNode::FUN_00a992e0(NiStream* stream)
+bool __thiscall NiLODNode::RegisterStreamables(NiStream* stream)
 {
-    if (!FUN_00a93c40(stream))
+    if (!NiBillboardNode_RegisterStreamables(stream))
         return false;
     NiStream* node = m_spLODData;
     if (node)
@@ -66,15 +66,16 @@ namespace fnv_00a99670 {
 void __cdecl operator delete(void* p, unsigned int size);
 struct NiLODNode : public NiSwitchNode
 {
-    void __thiscall FUN_00a99470();
-    NiLODNode* __thiscall FUN_00a99670(unsigned int flags);
+    void __thiscall Destructor();
+    NiLODNode* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00a99470, frees this with operator delete when flags has bit 0 set, and returns this.
+// Calls Destructor, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00a99670
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiLODNode::`scalar deleting destructor' | NiLODNode.obj | fnv360_0822_retail, caller_sim, low
-NiLODNode* __thiscall NiLODNode::FUN_00a99670(unsigned int flags)
+NiLODNode* __thiscall NiLODNode::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00a99470();
+    Destructor();
     if (flags & 1)
         operator delete(this, 0xd4);
     return this;
@@ -129,13 +130,14 @@ struct Helper
 };
 struct LODNodeStandIn : NiLODNode
 {
-    void __thiscall FUN_00a99110(class NiUpdateData&);
+    void __thiscall NiLODNode_UpdateWorldData(class NiUpdateData&);
 };
 // Updates this object's world data, then calls Sel on the helper stored at offset 0xCC if it is non-null.
 // @fnv 0x00a99110
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiLODNode::UpdateWorldData | NiLODNode.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: UpdateData
-void __thiscall LODNodeStandIn::FUN_00a99110(class NiUpdateData& UpdateData)
+void __thiscall LODNodeStandIn::NiLODNode_UpdateWorldData(class NiUpdateData& UpdateData)
 {
     ((NiAVObject*)this)->UpdateWorldData(UpdateData);
     Helper* p = (Helper*)m_spLODData;
@@ -165,12 +167,13 @@ struct Unk94610
 };
 struct NodeStandIn : NiLODNode
 {
-    void __thiscall FUN_00a99310(NiStream&);
+    void __thiscall NiLODNode_SaveBinary(NiStream&);
 };
 // @fnv 0x00a99310
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiLODNode::SaveBinary | NiLODNode.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void NodeStandIn::FUN_00a99310(NiStream& kStream)
+void NodeStandIn::NiLODNode_SaveBinary(NiStream& kStream)
 {
     ((Unk94610*)this)->FUN_00a94610(kStream);
     kStream.f12((int)m_spLODData);
@@ -321,7 +324,7 @@ struct CloningProcess;
 
 struct FUN_00a93c00_shell
 {
-    void __thiscall FUN_00a93c00(NiSwitchNode* pkDest, CloningProcess& kCloning);
+    void __thiscall NiSwitchNode_CopyMembers(NiSwitchNode* pkDest, CloningProcess& kCloning);
 };
 
 struct Helper2
@@ -368,15 +371,15 @@ struct Helper2
 
 struct FUN_00a99390_shell : public NiLODNode
 {
-    void __thiscall FUN_00a99390(NiSwitchNode* pkDest, CloningProcess& kCloning);
+    void __thiscall NiLODNode_CopyMembers(NiSwitchNode* pkDest, CloningProcess& kCloning);
 };
 
 // @fnv 0x00a99390
 // pdb: NiLODNode::CopyMembers | NiLODNode.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: pkDest, kCloning
-void FUN_00a99390_shell::FUN_00a99390(NiSwitchNode* pkDest, CloningProcess& kCloning)
+void FUN_00a99390_shell::NiLODNode_CopyMembers(NiSwitchNode* pkDest, CloningProcess& kCloning)
 {
-    ((FUN_00a93c00_shell*)this)->FUN_00a93c00(pkDest, kCloning);
+    ((FUN_00a93c00_shell*)this)->NiSwitchNode_CopyMembers(pkDest, kCloning);
 
     Obj* pObj = (Obj*)m_spLODData;
     if (pObj)
@@ -645,12 +648,12 @@ CloneLODNode* FUN_00a996a0_shell::CreateCloneLODNode(CloningProcess& process)
         clone->m_iIndex = 0;
         clone->m_bLODActive = 1;
     }
-    FUN_00a99390(reinterpret_cast<NiSwitchNode*>(clone), process);
+    NiLODNode_CopyMembers(reinterpret_cast<NiSwitchNode*>(clone), process);
     return clone;
 }
 
 extern "C" const void* g_011f5f1c;
-extern "C" char* __cdecl FUN_00a7d330(const void* pvName);
+extern "C" char* __cdecl NiGetViewerString_2(const void* pvName);
 
 class A99760StrArray
 {
@@ -709,7 +712,7 @@ class A99760Node
 {
   public:
     void GetViewerStringsBase(A99760StrArray* pkStrings);
-    void FUN_00a99760(A99760StrArray* pkStrings);
+    void NiLODNode_GetViewerStrings(A99760StrArray* pkStrings);
 
     void* m_ppVirtualMethodTable;
     int unk004;
@@ -768,10 +771,10 @@ class A99760Node
 // @f3 0x008639d0
 // pdb: NiLODNode::GetViewerStrings | NiLODNode.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void A99760Node::FUN_00a99760(A99760StrArray* pkStrings)
+void A99760Node::NiLODNode_GetViewerStrings(A99760StrArray* pkStrings)
 {
     GetViewerStringsBase(pkStrings);
-    pkStrings->Add(FUN_00a7d330(g_011f5f1c));
+    pkStrings->Add(NiGetViewerString_2(g_011f5f1c));
     A99760Data* pkLODData = m_pkLODData;
     if (pkLODData)
     {
@@ -843,7 +846,7 @@ struct Stream_A99270
     unsigned int m_version;
     Obj* FUN_00a63430();
 };
-void __stdcall FUN_00a9a730(Stream_A99270* stream);
+void __stdcall BSRangeNode_LinkObject(Stream_A99270* stream);
 struct Owner_A99270
 {
     unsigned int unk000;
@@ -905,7 +908,7 @@ struct Owner_A99270
 // pdb params: kStream
 void Owner_A99270::LoadRefFromStream(Stream_A99270* stream)
 {
-    FUN_00a9a730(stream);
+    BSRangeNode_LinkObject(stream);
     if (stream->m_version >= 0x0a00010cu)
     {
         Obj* replacement = stream->FUN_00a63430();
@@ -950,16 +953,17 @@ struct PropObj
 };
 struct Cls : Holder
 {
-    bool FUN_00a94000(Holder* other);
-    bool FUN_00a99400(Holder* other);
+    bool NiSortAdjustNode_IsEqual(Holder* other);
+    bool NiLODNode_IsEqual(Holder* other);
 };
-// Calls FUN_00a94000, checks m_sp nullness, then compares v02 results and calls v23 when they match.
+// Calls NiSortAdjustNode_IsEqual, checks m_sp nullness, then compares v02 results and calls v23 when they match.
 // @fnv 0x00a99400
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiLODNode::IsEqual | NiLODNode.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: pkObject
-bool Cls::FUN_00a99400(Holder* other)
+bool Cls::NiLODNode_IsEqual(Holder* other)
 {
-    if (!FUN_00a94000(other))
+    if (!NiSortAdjustNode_IsEqual(other))
         return false;
     PropObj* pOtherProp = (PropObj*)other->m_sp;
     if ((m_sp && !pOtherProp) || (!m_sp && pOtherProp))
@@ -973,7 +977,7 @@ bool Cls::FUN_00a99400(Holder* other)
     return true;
 }
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned);
 
 struct LODBinStream
 {
@@ -1043,7 +1047,7 @@ struct NiRangeLODData : public Obj
 struct LODLoader : Holder
 {
     void __thiscall FUN_00a94570(NiStream*);
-    void __thiscall FUN_00a994d0(NiStream*);
+    void __thiscall NiLODNode_LoadBinary(NiStream*);
     void SetLODData(NiRangeLODData* data)
     {
         if (m_sp != data)
@@ -1056,15 +1060,16 @@ struct LODLoader : Holder
     }
 };
 // @fnv 0x00a994d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiLODNode::LoadBinary | NiLODNode.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void __thiscall LODLoader::FUN_00a994d0(NiStream* pStream)
+void __thiscall LODLoader::NiLODNode_LoadBinary(NiStream* pStream)
 {
     LODStreamEx* stream = (LODStreamEx*)pStream;
     FUN_00a94570(stream);
     if (stream->GetFileVersion() <= 0xa00010b)
     {
-        void* memory = FUN_00aa13e0(sizeof(NiRangeLODData));
+        void* memory = NiMemObject_OperatorNew(sizeof(NiRangeLODData));
         NiRangeLODData* data;
         if (memory)
             data = ((NiRangeLODData*)memory)->InitializeRangeLODData();

@@ -41,12 +41,13 @@ class NiNode
 };
 struct TargetCls : public NiNode
 {
-    void __thiscall FUN_00a95410(NiStream&);
+    void __thiscall NiSortAdjustNode_LinkObject(NiStream&);
 };
 // @fnv 0x00a95410
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSortAdjustNode::LinkObject | NiSortAdjustNode.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: stream
-void __thiscall TargetCls::FUN_00a95410(NiStream& stream)
+void __thiscall TargetCls::NiSortAdjustNode_LinkObject(NiStream& stream)
 {
     ReadChildListFromStream(stream);
     if (stream.m_uiNifVersion < 0x14000004)
@@ -74,7 +75,7 @@ struct NiStream
 };
 struct MyBase
 {
-    void FUN_00a5e880(NiStream&);
+    void NiNode_SaveBinary(NiStream&);
 };
 struct MyNode
 {
@@ -88,32 +89,33 @@ struct MyNode
 // pdb params: stream
 void MyNode::WriteToStream(NiStream& stream)
 {
-    ((MyBase*)this)->FUN_00a5e880(stream);
+    ((MyBase*)this)->NiNode_SaveBinary(stream);
     stream._250->Write(&_ac);
 }
 
 struct MyOther;
 struct CompareBase
 {
-    bool FUN_00a5e600(MyOther* other);
+    bool NiNode_IsEqual(MyOther* other);
 };
 struct MyOther : CompareBase
 {
-    unsigned char FUN_00a952e0(MyOther* other);
+    unsigned char NiSortAdjustNode_IsEqual(MyOther* other);
 };
-// Calls FUN_00a5e600(other); if that succeeds, returns whether the int at offset 0xac matches between this and other.
+// Calls NiNode_IsEqual(other); if that succeeds, returns whether the int at offset 0xac matches between this and other.
 // @fnv 0x00a952e0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSortAdjustNode::IsEqual | NiSortAdjustNode.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low, conflict (skyrim: NiBillboardNode::IsEqual)
 // pdb params: pObject
-unsigned char MyOther::FUN_00a952e0(MyOther* other)
+unsigned char MyOther::NiSortAdjustNode_IsEqual(MyOther* other)
 {
-    unsigned char result = FUN_00a5e600(other);
+    unsigned char result = NiNode_IsEqual(other);
     if (!result)
         return result;
     return (unsigned char)(*(int*)((char*)this + 0xac) == *(int*)((char*)other + 0xac));
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 
 struct S_00a953b0_Node
 {
@@ -163,7 +165,7 @@ struct S_00a953b0_Node
     virtual void v0();
     void* operator new(unsigned int n)
     {
-        return FUN_00aa13e0(n);
+        return NiMemObject_OperatorNew(n);
     }
     void operator delete(void*)
     {}
@@ -178,13 +180,14 @@ struct S_00a953b0_Sort : S_00a953b0_Node
         m_ac = 0;
     }
     virtual void v0();
-    S_00a953b0_Node* FUN_00a953b0(void* process);
+    S_00a953b0_Node* NiSortAdjustNode_CreateClone(void* process);
 };
 
 // @fnv 0x00a953b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSortAdjustNode::CreateClone | NiSortAdjustNode.obj | fnv360_0822_retail, caller_sim, low, conflict (bridge: BSClearZNode::CreateClone)
 // pdb params: kCloning
-S_00a953b0_Node* S_00a953b0_Sort::FUN_00a953b0(void* process)
+S_00a953b0_Node* S_00a953b0_Sort::NiSortAdjustNode_CreateClone(void* process)
 {
     S_00a953b0_Sort* p = new S_00a953b0_Sort;
     CopyMemberData(p, process);
@@ -411,13 +414,14 @@ struct S_00a95440_Node
 struct S_00a95440_SortAdjustNode : S_00a95440_Node
 {
     int m_iSortAdjust;
-    void FUN_00a95440(S_00a95440_Stream& kStream);
+    void NiSortAdjustNode_LoadBinary(S_00a95440_Stream& kStream);
 };
 
 // @fnv 0x00a95440
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSortAdjustNode::LoadBinary | NiSortAdjustNode.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: stream
-void S_00a95440_SortAdjustNode::FUN_00a95440(S_00a95440_Stream& kStream)
+void S_00a95440_SortAdjustNode::NiSortAdjustNode_LoadBinary(S_00a95440_Stream& kStream)
 {
     S_00a95440_Node::LoadBinary(kStream);
     int eMode;
@@ -538,12 +542,12 @@ void FUN_00a95350_cls::UpdateItemFlags(FUN_00a95350_Arg* pArg)
     }
 }
 
-void __cdecl FUN_00a5dce0();
-// Calls FUN_00a5dce0.
+void __cdecl NiNode_ProcessClone();
+// Calls NiNode_ProcessClone.
 // @fnv 0x00a95290
 // pdb: NiSortAdjustNode::ProcessClone | NiSortAdjustNode.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: NiBillboardNode::RegisterStreamables)
 // pdb params: kCloning
 void __cdecl FUN_00a95290()
 {
-    FUN_00a5dce0();
+    NiNode_ProcessClone();
 }

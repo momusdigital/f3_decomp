@@ -53,12 +53,12 @@ struct StandIn_00a537a0
     unsigned int m_uiNumKeys;
     void* m_pKeyArray;
     unsigned int m_eRequestType;
-    void FUN_00a537a0(float m_fStartTime, float m_fMaximumDistance);
+    void NiBoolData_GuaranteeKeysAtStartAndEnd(float m_fStartTime, float m_fMaximumDistance);
 };
 // @fnv 0x00a537a0
 // pdb: NiBoolData::GuaranteeKeysAtStartAndEnd | NiBoolData.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: fStartTime, fEndTime
-void StandIn_00a537a0::FUN_00a537a0(float m_fStartTime, float m_fMaximumDistance)
+void StandIn_00a537a0::NiBoolData_GuaranteeKeysAtStartAndEnd(float m_fStartTime, float m_fMaximumDistance)
 {
     void* pkKeys = m_pKeyArray;
     UpdateSlotStates(5, m_eRequestType, pkKeys, m_uiNumKeys, m_fStartTime, m_fMaximumDistance);
@@ -85,25 +85,26 @@ struct GlobalObjectO2_00a7b610
 extern GlobalObjectO2_00a7b610 g_011f4054;
 
 void __stdcall AppendCameraPathEntries(StrArr*);
-void* __cdecl _FUN_00a7d330(void*);
-char* __cdecl FUN_00a7d510(char const*, unsigned int);
+void* __cdecl NiGetViewerString_4(void*);
+char* __cdecl NiGetViewerString_7(char const*, unsigned int);
 
 struct FUN_00a53ba0_shell
 {
     void* _pad00[2];
     unsigned int m_uiNumKeys;
 
-    void FUN_00a53ba0(StrArr*);
+    void NiBoolData_GetViewerStrings(StrArr*);
 };
 
 // @fnv 0x00a53ba0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBoolData::GetViewerStrings | NiBoolData.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pStrings
-void FUN_00a53ba0_shell::FUN_00a53ba0(StrArr* apViewerStrings)
+void FUN_00a53ba0_shell::NiBoolData_GetViewerStrings(StrArr* apViewerStrings)
 {
     AppendCameraPathEntries(apViewerStrings);
 
-    char* pString = static_cast<char*>(_FUN_00a7d330(g_011f4054.pObject));
+    char* pString = static_cast<char*>(NiGetViewerString_4(g_011f4054.pObject));
     unsigned int uiIndex = apViewerStrings->m_uiSize;
     unsigned int uiCapacity = apViewerStrings->m_uiCapacity;
 
@@ -112,7 +113,7 @@ void FUN_00a53ba0_shell::FUN_00a53ba0(StrArr* apViewerStrings)
 
     apViewerStrings->SetAt(uiIndex, pString);
 
-    pString = FUN_00a7d510("m_uiNumKeys", m_uiNumKeys);
+    pString = NiGetViewerString_7("m_uiNumKeys", m_uiNumKeys);
     uiIndex = apViewerStrings->m_uiSize;
     uiCapacity = apViewerStrings->m_uiCapacity;
 

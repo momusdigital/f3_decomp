@@ -24,10 +24,10 @@ struct FrondGuide {
 extern bool DAT_01178398;
 class LeafRandom {
 public:
-    void FUN_00bc4b70(long seed);
-    __declspec(noinline) LeafRandom() { if (!DAT_01178398) FUN_00bc4b70(-1); }
+    void CIdvRandom_Reseed(long seed);
+    __declspec(noinline) LeafRandom() { if (!DAT_01178398) CIdvRandom_Reseed(-1); }
     __declspec(noinline) ~LeafRandom() {}
-    float FUN_00bc4b40(float low,float high);
+    float CIdvRandom_GetUniform(float low,float high);
 };
 
 
@@ -44,7 +44,7 @@ struct FrondEngine {
     int settings[10];
     unsigned levelCount;
     float firstCoverage,lastCoverage,randomWeight,retainFraction;
-    void FUN_00bbc5b0();
+    void CFrondEngine_BuildGuideLods();
 };
 }
 namespace std {
@@ -61,7 +61,7 @@ template<> vector<speedtree_lod::GuideVector>::iterator vector<speedtree_lod::Gu
 }
 namespace speedtree_lod {
 // pdb: CFrondEngine::BuildGuideLods | FrondEngine.obj | fnv360_0822_retail, objrun, medium
-void FrondEngine::FUN_00bbc5b0()
+void FrondEngine::CFrondEngine_BuildGuideLods()
 {
 
     float fCombinedGuideArea = 0.0f;
@@ -83,7 +83,7 @@ void FrondEngine::FUN_00bbc5b0()
             getSourceGuides().erase(getSourceGuides().begin() + index);
             --index;
         } else {
-            float noiseInfluence = guideRandomStream.FUN_00bc4b40(0.0f, randomWeight);
+            float noiseInfluence = guideRandomStream.CIdvRandom_GetUniform(0.0f, randomWeight);
             float remainingFraction = 1.0f - noiseInfluence;
             area = remainingFraction * area + noiseInfluence * maximumAreaSquared;
             getSourceGuides()[index].f24 = area;

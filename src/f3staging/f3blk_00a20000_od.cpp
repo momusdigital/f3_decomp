@@ -147,12 +147,12 @@ struct S00a35270_hkpGskBaseAgent
     int m_contactMgr;
     S00a35270_hkpGskCache m_cache;
 
-    S00a35270_hkBool FUN_00a35270(const S00a35270_hkCdBody& bodyA, const S00a35270_hkCdBody& bodyB, const S00a35270_hkpCollisionInput& input, S00a35270_hkpExtendedGskOut& output);
+    S00a35270_hkBool hkpGskBaseAgent_getClosestPoint(const S00a35270_hkCdBody& bodyA, const S00a35270_hkCdBody& bodyB, const S00a35270_hkpCollisionInput& input, S00a35270_hkpExtendedGskOut& output);
 };
 
 // pdb: hkpGskBaseAgent::getClosestPoint | hkpGskBaseAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, output
-S00a35270_hkBool S00a35270_hkpGskBaseAgent::FUN_00a35270(const S00a35270_hkCdBody& bodyA, const S00a35270_hkCdBody& bodyB, const S00a35270_hkpCollisionInput& input, S00a35270_hkpExtendedGskOut& output)
+S00a35270_hkBool S00a35270_hkpGskBaseAgent::hkpGskBaseAgent_getClosestPoint(const S00a35270_hkCdBody& bodyA, const S00a35270_hkCdBody& bodyB, const S00a35270_hkpCollisionInput& input, S00a35270_hkpExtendedGskOut& output)
 {
     const S00a35270_hkpConvexShape* shapeA = bodyA.m_shape;
     const S00a35270_hkpConvexShape* shapeB = bodyB.m_shape;
@@ -943,8 +943,8 @@ public:
     __forceinline const hkVector4& getColumn(int i) const;
     __forceinline void setZero();
     __forceinline void setDiagonalMul(const hkMatrix3& m, const hkVector4& d);
-    void FUN_0096cf70(const hkMatrix3& a, const hkMatrix3& b);
-    void FUN_0096c410();
+    void hkMatrix3_setMulInverse(const hkMatrix3& a, const hkMatrix3& b);
+    void transpose();
 private:
     hkVector4 m_col0;
     hkVector4 m_col1;
@@ -1064,8 +1064,8 @@ struct Solver
     virtual void v30(const Contact&,Input&,Pair&,Input&,Pair&);
     virtual void v34(const Contact&,float,Input&,Pair&,Input&,Pair&);
 };
-extern "C" void __cdecl FUN_00a7ce70(const Input&,const Input&,const Matrix&,Cache&);
-extern "C" float __cdecl FUN_00a7da50(const Cache&,void*,Pair&,Pair&);
+extern "C" void __cdecl hkSimpleConstraintUtil_InitInfo(const Input&,const Input&,const Matrix&,Cache&);
+extern "C" float __cdecl hkSimpleConstraintUtil_Collide(const Cache&,void*,Pair&,Pair&);
 __forceinline void perpendicular(const Vector& v,Vector& r)
 {
     int least=0,first=1,second=2;
@@ -1112,16 +1112,16 @@ void __cdecl hkpSimpleCollisionResponse_solveSingleContact2(Solver* solver,const
                 
                 Matrix scaled;
                 scaled.setDiagonalMul(acc->unk50,acc->unk30);
-                input.unk10.FUN_0096cf70(scaled,acc->unk50);
-                input.unk10.FUN_0096c410();
+                input.unk10.hkMatrix3_setMulInverse(scaled,acc->unk50);
+                input.unk10.transpose();
             }
             acc=accB;
         }
     }
     basis(contact.unk10,axes);
     solver->v30(contact,inputs[0],velocities[0],inputs[1],velocities[1]);
-    FUN_00a7ce70(inputs[0],inputs[1],axes,cache);
-    result=FUN_00a7da50(cache,params,velocities[0],velocities[1]);
+    hkSimpleConstraintUtil_InitInfo(inputs[0],inputs[1],axes,cache);
+    result=hkSimpleConstraintUtil_Collide(cache,params,velocities[0],velocities[1]);
     solver->v34(contact,result,inputs[0],velocities[0],inputs[1],velocities[1]);
     accA->unk10=velocities[0].unk00;
     if (ownerA->unk0d8!=7)
@@ -1749,9 +1749,9 @@ int hkpBoxBoxCollisionDetection::hkpBoxBoxCollisionDetection_findClosestPoint( h
 }   // namespace f3m_00a3d7c0
 
 // @f3 0x00a30fb0
-// Proposed name (inferred, medium confidence): hkpGsk::linearCast
+// name: inferred, medium confidence: hkpGsk::linearCast
 namespace f3m_00a30fb0 {
-// FUN_00a30fb0 = Havok 5.5.0 hkpGsk::linearCast (hkpInternal.lib, hkpGsk.obj; the stock release object is byte-exact
+// hkpGsk_linearCast = Havok 5.5.0 hkpGsk::linearCast (hkpInternal.lib, hkpGsk.obj; the stock release object is byte-exact
 // against the game). The .cpp and hkpGsk.h are not shipped: the class is reconstructed from the pdb, and linearCast,
 // the inline member reduceDimension, the static helpers findClosestTriangle / findClosestTriangleBackup and the
 // force-inline process_point_edge are reconstructed from the hybrid and debug_multithreaded objects' line records and
@@ -2425,7 +2425,7 @@ class hkpGsk
 			hkPadSpu<const hkpConvexShape*> m_shapeB;
 			hkPadSpu<hkReal> m_collisionTolerance;
 		};
-		hkBool FUN_00a30fb0( const hkpConvexShape* shapeA, const hkpConvexShape* shapeB, const hkRotation& aRb, const hkpShapeRayCastInput& input, hkpShapeRayCastOutput& output );
+		hkBool hkpGsk_linearCast( const hkpConvexShape* shapeA, const hkpConvexShape* shapeB, const hkRotation& aRb, const hkpShapeRayCastInput& input, hkpShapeRayCastOutput& output );
 	protected:
 		ReduceDimensionResult reduceDimension();
 	protected:
@@ -2808,7 +2808,7 @@ penetration:
 	return REDUCE_DIMENSION_OK;
 }
 
-hkBool hkpGsk::FUN_00a30fb0( const hkpConvexShape* shapeA, const hkpConvexShape* shapeB, const hkRotation& aRb, const hkpShapeRayCastInput& input, hkpShapeRayCastOutput& output )
+hkBool hkpGsk::hkpGsk_linearCast( const hkpConvexShape* shapeA, const hkpConvexShape* shapeB, const hkRotation& aRb, const hkpShapeRayCastInput& input, hkpShapeRayCastOutput& output )
 {
 	hkVector4 ray; ray.setSub4( input.m_to, input.m_from );
 	hkReal eps = 0.001f;
@@ -3022,18 +3022,18 @@ struct ArrayValue {void* data;int count;};
 struct Variant {
     void* object;
     Class* type;
-    void FUN_0093d7d0(void*,Class*);
-    __forceinline Variant(void* p,Class* t){FUN_0093d7d0(p,t);}
+    void hkClassAccessor_Constructor(void*,Class*);
+    __forceinline Variant(void* p,Class* t){hkClassAccessor_Constructor(p,t);}
 };
 struct Value {
     void* data;
     const void* member;
     void FUN_0093d600(const Variant&,const char*);
     __forceinline Value(const Variant& v,const char* name){FUN_0093d600(v,name);}
-    void* FUN_0093d660();
-    const ArrayValue& FUN_0093d760(int);
-    void*& FUN_0093d670(int);
-    int* FUN_0093d6c0(int);
+    void* hkClassMemberAccessor_getAddress();
+    const ArrayValue& hkClassMemberAccessor_asSimpleArray(int);
+    void*& hkClassMemberAccessor_asPointer(int);
+    int* hkClassMemberAccessor_asStringPtr(int);
     const int& FUN_0093d6b0(int);
 };
 struct Class {
@@ -3049,14 +3049,14 @@ struct Class {
     Attributes* attributes;
     unsigned flags;
     int describedVersion;
-    Class* FUN_009b04a0();
-    const char* FUN_009b0490();
+    Class* hkClass_getParent();
+    const char* hkClass_getName();
     void FUN_009b08a0(const char*,Class*,int,const Interfaces*,int,Enum*,int,Member*,int,void*,Attributes*,unsigned);
 };
 struct Converter {void FUN_00a29760(Class*,Class**);};
-char* __cdecl FUN_00923640(const char*);
+char* __cdecl hkString_strDup(const char*);
 struct Owner;
-void __cdecl FUN_00901e90(Owner*,int count,int elementSize);
+void __cdecl hkArrayUtil__reserve(Owner*,int count,int elementSize);
 struct Owner {
     Record* data;
     int count;
@@ -3074,7 +3074,7 @@ Class* Owner::FUN_00a29960(Class* source,const char* optionalName,Converter* con
     if(capacity<required) {
         int grown=capacity*2;
         if(required>=grown)grown=required;
-        FUN_00901e90(this,grown,sizeof(Record));
+        hkArrayUtil__reserve(this,grown,sizeof(Record));
     }
     count=required;
     Record* record=data+previous;
@@ -3083,36 +3083,36 @@ Class* Owner::FUN_00a29960(Class* source,const char* optionalName,Converter* con
     Cache* cache=&record->offsets;
     // Fake match: express the original placement-construction null check explicitly.
     if(cache)cache->FUN_00922cb0();
-    if(source->FUN_009b04a0()) {
+    if(source->hkClass_getParent()) {
         Variant destination(record->output,&DAT_0116a994);
         Value parent(destination,::DAT_00e3c118);
-        Class** parentAddress=static_cast<Class**>(parent.FUN_0093d660());
-        converter->FUN_00a29760(source->FUN_009b04a0(),parentAddress);
+        Class** parentAddress=static_cast<Class**>(parent.hkClassMemberAccessor_getAddress());
+        converter->FUN_00a29760(source->hkClass_getParent(),parentAddress);
     }
     Variant input(source,&DAT_0116a994);
     char* name;
     // Fake match: split the string-copy call across the name-selection arms to reproduce scalar spill allocation.
-    if(optionalName) name=FUN_00923640(optionalName); else name=FUN_00923640(source->FUN_009b0490());
+    if(optionalName) name=hkString_strDup(optionalName); else name=hkString_strDup(source->hkClass_getName());
     Value enumField(input,::DAT_00e3c0e0);
-    const ArrayValue& enums=enumField.FUN_0093d760(0);
+    const ArrayValue& enums=enumField.hkClassMemberAccessor_asSimpleArray(0);
     Enum* copiedEnums=FUN_00a29500(enums.data,enums.count);
     Value memberField(input,::DAT_00e3c0d0);
-    const ArrayValue& members=memberField.FUN_0093d760(0);
+    const ArrayValue& members=memberField.hkClassMemberAccessor_asSimpleArray(0);
     Member* copiedMembers=FUN_00a297f0(members.data,members.count,enums.data,copiedEnums,enums.count,&record->offsets,converter);
     Value defaultField(input,::DAT_00e3c0c4);
-    void* copiedDefaults=FUN_00a295f0(source,defaultField.FUN_0093d670(0));
+    void* copiedDefaults=FUN_00a295f0(source,defaultField.hkClassMemberAccessor_asPointer(0));
     Class* output=record->output;
     if(output) {
         Value flagsField(input,::DAT_00e3ee04);
         Value interfacesField(input,::DAT_00e3c0f0);
-        output->FUN_009b08a0(name,source->FUN_009b04a0(),0,0,interfacesField.FUN_0093d6b0(0),copiedEnums,enums.count,copiedMembers,members.count,copiedDefaults,0,static_cast<unsigned>(*flagsField.FUN_0093d6c0(0)));
+        output->FUN_009b08a0(name,source->hkClass_getParent(),0,0,interfacesField.FUN_0093d6b0(0),copiedEnums,enums.count,copiedMembers,members.count,copiedDefaults,0,static_cast<unsigned>(*flagsField.hkClassMemberAccessor_asStringPtr(0)));
     }
     return record->output;
 }
 }
 
 // @f3 0x00a21830
-// FUN_00a21830 = Havok 5.5.0 hkJobQueue::finishJobAndGetNextJob (hkBase.lib, hkJobQueue.obj; the stock release object
+// hkJobQueue_finishJobAndGetNextJob = Havok 5.5.0 hkJobQueue::finishJobAndGetNextJob (hkBase.lib, hkJobQueue.obj; the stock release object
 // is byte-exact against the game). Finishes the old job (the queue's finish callback may create a follow-up job, which is
 // queued), then takes the next job by the thread type's query rules; with none left it releases or wakes waiting threads
 // and reports ALL_JOBS_FINISHED, or blocks on the thread type's semaphore and tries again.
@@ -3491,7 +3491,7 @@ class hkJobQueue
 			JOBS_AVAILABLE_BUT_NOT_FOR_CURRENT_ELF,
 			ALL_JOBS_FINISHED
 		};
-		JobStatus FUN_00a21830( ThreadType threadType, const JobQueueEntry* oldJob, JobQueueEntry& jobOut, void* params = 0, WaitStatus waitStatus = WAIT_FOR_NEXT_JOB );
+		JobStatus hkJobQueue_finishJobAndGetNextJob( ThreadType threadType, const JobQueueEntry* oldJob, JobQueueEntry& jobOut, void* params = 0, WaitStatus waitStatus = WAIT_FOR_NEXT_JOB );
 	public:
 		__forceinline void checkQueueAndReleaseOneWaitingThread( ThreadType threadType, DynamicData* data  );
 		__forceinline JobStatus findNextJob(ThreadType threadType, JobQueueEntry& jobOut, DynamicData* data );
@@ -3577,7 +3577,7 @@ __forceinline hkBool hkJobQueue::allQueuesEmpty( DynamicData* data )
 
 // pdb: hkJobQueue::finishJobAndGetNextJob | hkJobQueue.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: oldJob, jobOut, waitStatus
-hkJobQueue::JobStatus hkJobQueue::FUN_00a21830( ThreadType threadType, const JobQueueEntry* oldJob, JobQueueEntry& jobOut, void* params, WaitStatus waitStatus )
+hkJobQueue::JobStatus hkJobQueue::hkJobQueue_finishJobAndGetNextJob( ThreadType threadType, const JobQueueEntry* oldJob, JobQueueEntry& jobOut, void* params, WaitStatus waitStatus )
 {
 	// HK_TIME_CODE_BLOCK( "GetNextJob", HK_NULL ): HK_TIMER_BEGIN, then a helper whose destructor ends the timer
 	{ // HK_TIMER_BEGIN( "GetNextJob" )
@@ -4887,7 +4887,7 @@ hkpGskStatus hkpGsk::hkpGsk_getClosestFeature( const hkpConvexShape* shapeA, con
 
 // @f3 0x00a3bc00
 namespace f3m_00a3bc00 {
-// FUN_00a3bc00 = Havok 5.5.0 hkpBoxBoxCollisionDetection::checkIntersection (hkpInternal.lib,
+// hkpBoxBoxCollisionDetection_checkIntersection = Havok 5.5.0 hkpBoxBoxCollisionDetection::checkIntersection (hkpInternal.lib,
 // hkpBoxBoxCollisionDetection.obj; the stock release object is byte-exact against the game).
 // Reconstructed (the .cpp is not shipped) from the hybrid object's line records 990-1130 and locals, the release
 // object's out-of-line setvdProj / rsqrtAll3 / selectIfGT3 copies, the pdb layouts and the SDK's verbatim inline
@@ -5368,7 +5368,7 @@ class hkpBoxBoxCollisionDetection
 				int m_featureIndexB;
 		};
 	public:
-		hkResult FUN_00a3bc00( const hkVector4& tolerance ) const;
+		hkResult hkpBoxBoxCollisionDetection_checkIntersection( const hkVector4& tolerance ) const;
 		__forceinline void setvdProj( const hkRotation& bRa, int edgeNext, int edgeNextNext, hkVector4& vdproj ) const;
 	public:
 		const hkpCdBody& m_bodyA;
@@ -5427,7 +5427,7 @@ void __cdecl hkBoxBoxUtils::rsqrtAll3( hkVector4& v )
 
 // pdb: hkpBoxBoxCollisionDetection::checkIntersection | hkpBoxBoxCollisionDetection.obj | fnv360_0822_retail, objrun, medium
 // pdb params: tolerance
-hkResult hkpBoxBoxCollisionDetection::FUN_00a3bc00( const hkVector4& tolerance ) const
+hkResult hkpBoxBoxCollisionDetection::hkpBoxBoxCollisionDetection_checkIntersection( const hkVector4& tolerance ) const
 {
 	const hkReal HK_EDGE_IGNORE_TOLERANCE = 1.0f / 0.001f;
 	const hkReal FLT_MINPS = -1e17f;
@@ -6394,7 +6394,7 @@ void FUN_00a38200( hkpGskManifold& manifold, const hkpGskManifoldWork& work, int
 
 // @f3 0x00a3d0e0
 namespace f3m_00a3d0e0 {
-// FUN_00a3d0e0 = Havok 5.5.0 hkpBoxBoxCollisionDetection::addAdditionalEdgeHelper (hkpInternal.lib,
+// hkpBoxBoxCollisionDetection_addAdditionalEdgeHelper = Havok 5.5.0 hkpBoxBoxCollisionDetection::addAdditionalEdgeHelper (hkpInternal.lib,
 // hkpBoxBoxCollisionDetection.obj; the stock release object is byte-exact against the game).
 // RECONSTRUCTED (the .cpp is not shipped) from the library objects' debug records: the target from the hybrid
 // object's lines 796-810 and locals; addPoint (515-619), contactPointFromFeaturePointCache (495-511), the three
@@ -7038,7 +7038,7 @@ class hkpBoxBoxCollisionDetection
 				int m_featureIndexB;
 		};
 	protected:
-		void FUN_00a3d0e0( hkpBoxBoxManifold& manifold, hkpFeatureContactPoint& fcp, hkReal closestPointDist ) const;
+		void hkpBoxBoxCollisionDetection_addAdditionalEdgeHelper( hkpBoxBoxManifold& manifold, hkpFeatureContactPoint& fcp, hkReal closestPointDist ) const;
 		__forceinline hkResult addPoint( hkpBoxBoxManifold& manifold, const hkpFeaturePointCache& fpp, hkpFeatureContactPoint& fcp ) const;
 		__forceinline void contactPointFromFeaturePointCache( hkpProcessCdPoint& ccpOut, const hkpFeatureContactPoint& fcp, const hkpFeaturePointCache& fpp ) const;
 		__forceinline void faceAVertexBContactPointFromFeaturePointCache( hkpProcessCdPoint& ccpOut, const hkpFeatureContactPoint& fcp, const hkpFeaturePointCache& fpp ) const;
@@ -7276,7 +7276,7 @@ hkResult hkpBoxBoxCollisionDetection::addPoint( hkpBoxBoxManifold& manifold, con
 
 // pdb: hkpBoxBoxCollisionDetection::addAdditionalEdgeHelper | hkpBoxBoxCollisionDetection.obj | fnv360_0822_retail, objrun, medium
 // pdb params: manifold, fcp, closestPointDist
-void hkpBoxBoxCollisionDetection::FUN_00a3d0e0( hkpBoxBoxManifold& manifold, hkpFeatureContactPoint& fcp, hkReal closestPointDist ) const
+void hkpBoxBoxCollisionDetection::hkpBoxBoxCollisionDetection_addAdditionalEdgeHelper( hkpBoxBoxManifold& manifold, hkpFeatureContactPoint& fcp, hkReal closestPointDist ) const
 {
 	if ( !manifold.findInManifold( fcp ) )
 	{
@@ -7301,7 +7301,7 @@ namespace f3m_00a3d5d0 {
 // RECONSTRUCTED (the .cpp is not shipped) from the library objects' debug records: the target from the hybrid
 // object's lines 816-871 and locals; setEdgeFeatureBitSetFromAxisMap (232-245) from its release /
 // debug_multithreaded copies. Built on my matched 0x00a3d0e0 file (work\a3d0e0\w2\cand_final.cpp), whose
-// FUN_00a3d0e0 is here again under its own name addAdditionalEdgeHelper with its helpers; class layouts from the
+// hkpBoxBoxCollisionDetection_addAdditionalEdgeHelper is here again under its own name addAdditionalEdgeHelper with its helpers; class layouts from the
 // pdb; SDK inline bodies verbatim. New parts reduced with hktrim.py.
 namespace f3m_00a3d5d0 {
 typedef float  hkReal;
@@ -8298,8 +8298,8 @@ void hkpBoxBoxCollisionDetection::hkpBoxBoxCollisionDetection_tryToAddPointOnEdg
 }   // namespace f3m_00a3d5d0
 
 // @f3 0x00a2b910
-// Proposed name (inferred, medium confidence): hkAgent1nMachine_Process
-// FUN_00a2b910 = Havok 5.5.0 hkAgent1nMachine_Process (hkpInternal.lib, hkpAgent1nMachineProcess.obj) as the game
+// name: inferred, medium confidence: hkAgent1nMachine_Process
+// hkAgent1nMachine_Process_2 = Havok 5.5.0 hkAgent1nMachine_Process (hkpInternal.lib, hkpAgent1nMachineProcess.obj) as the game
 // links it: the game's Havok build passes the memory class to hkThreadMemory::onRowEmpty / onRowFull (FUN_008f6800,
 // FUN_008f6890), which the SDK library's hkThreadMemory does not; nothing else differs. Written from the SDK's debug
 // records (release and hybrid line records, locals, blocks; hkpAgent1nMachineProcess.cpp is not shipped) on the SDK
@@ -9843,7 +9843,7 @@ static inline void extractChildShapes( hkpShapeKey shapeKey, const hkpShapeConta
 	const hkpShape* childShape = shapeContainerB->getChildShape( shapeKey, shapeBufferB );
 	modifiedBodyB.setShape( childShape, shapeKey );
 }
-void __cdecl FUN_00a2b910( hkpAgent1nTrack& agentTrack, hkpAgent1nTrack* agentTrackOnPpu, const hkpAgent3ProcessInput& inputIn, const hkpShapeContainer* shapeContainerB, const hkpShapeKey* newKeys, hkpProcessCollisionOutput& output )
+void __cdecl hkAgent1nMachine_Process_2( hkpAgent1nTrack& agentTrack, hkpAgent1nTrack* agentTrackOnPpu, const hkpAgent3ProcessInput& inputIn, const hkpShapeContainer* shapeContainerB, const hkpShapeKey* newKeys, hkpProcessCollisionOutput& output )
 {
 	hkMath::prefetch128( agentTrack.m_sectors.begin() );
 	hkpProcessCollisionOutput::PotentialInfo* oldPotentialInfo = output.m_potentialContacts;
@@ -10204,7 +10204,7 @@ checkReadSector:
 }
 
 // @f3 0x00a36e30
-// Proposed name (inferred, low confidence): hkGskManifold_convertFeature
+// name: inferred, medium confidence (two separate readings agree): hkGskManifold_convertFeature
 namespace f3m_00a36e30 {
 // Havok 5.5.0, hkpInternal.lib, hkpGskManifoldUtil.obj.
 // Reconstructed from the release and hybrid records of hkpGskManifoldUtil.cpp:
@@ -10981,7 +10981,7 @@ static __forceinline int hkGskManifold_convertEdgeEdge( const hkpGskManifoldWork
 	return 0;
 }
 
-static __forceinline int FUN_00a36e30( const hkpGskManifoldWork& work, const hkpGskManifold::ContactPoint& feature, hkGskManifoldConvertOut& out )
+static __forceinline int hkGskManifold_convertFeature_2( const hkpGskManifoldWork& work, const hkpGskManifold::ContactPoint& feature, hkGskManifoldConvertOut& out )
 {
 	switch ( feature.m_dimA * 4 + feature.m_dimB )
 	{
@@ -11060,7 +11060,7 @@ extern "C" void hkGskManifold_verifyAndGetPoints( hkpGskManifold& manifold, cons
 		hkpProcessCdPoint* point = processOut.m_firstFreeContactPoint;
 		hkpGskManifold::ContactPoint& feature = manifold.m_contactPoints[i];
 		hkGskManifoldConvertOut convertOut;
-		int convertFeatureResult = FUN_00a36e30( work, feature, convertOut );
+		int convertFeatureResult = hkGskManifold_convertFeature_2( work, feature, convertOut );
 		if ( convertFeatureResult == 0 )
 		{
 			const hkVector4& normal = convertOut.m_normal;
@@ -11098,8 +11098,8 @@ extern "C" void hkGskManifold_verifyAndGetPoints( hkpGskManifold& manifold, cons
 }   // namespace f3m_00a36e30
 
 // @f3 0x00a2c5b0
-// Proposed name (inferred, medium confidence): hkAgentNmMachine_Process
-// FUN_00a2c5b0 = Havok 5.5.0 hkAgentNmMachine_Process (hkpInternal.lib, hkpAgent1nMachineProcess.obj), with its two
+// name: inferred, medium confidence: hkAgentNmMachine_Process
+// hkAgentNmMachine_Process = Havok 5.5.0 hkAgentNmMachine_Process (hkpInternal.lib, hkpAgent1nMachineProcess.obj), with its two
 // file-static helpers hkAgent1nMachine_initInputAtTime and hkAgent1nMachine_flipInput. Written from the SDK headers
 // and the library objects' debug records (the .cpp is not shipped); reduced from sdk.cpp with hktrim.py. See note.txt.
 namespace f3m_00a2c5b0 {
@@ -12658,7 +12658,7 @@ static __forceinline void hkAgentNmMachine_extractShapes( const hkShapeKeyPairLo
 		}
 	}
 }
-void FUN_00a2c5b0( hkpAgent1nTrack& agentTrack, hkpAgent1nTrack* agentTrackOnPpu, const hkpAgent3ProcessInput& inputIn, const hkpShapeContainer* shapeContainerA, const hkpShapeContainer* shapeContainerB, const hkShapeKeyPair* newKeys, hkpProcessCollisionOutput& output )
+void hkAgentNmMachine_Process( hkpAgent1nTrack& agentTrack, hkpAgent1nTrack* agentTrackOnPpu, const hkpAgent3ProcessInput& inputIn, const hkpShapeContainer* shapeContainerA, const hkpShapeContainer* shapeContainerB, const hkShapeKeyPair* newKeys, hkpProcessCollisionOutput& output )
 {
 	hkMath::prefetch128( agentTrack.m_sectors.begin() );
 	hkpAgent3ProcessInput input;
@@ -12999,7 +12999,7 @@ checkReadSector:
 // @f3 0x00a3e820
 // hkpBoxBoxCollisionDetection_calcManifold = Havok 5.5.0 hkpBoxBoxCollisionDetection::calcManifold (hkpInternal.lib, hkpBoxBoxCollisionDetection.obj).
 // Built /MT /Ox /Ob1 /Oi /Ot /GF /GS- (Havok release set; the pack lists /Od). Body: another contributor's draft
-// ( real bodies for hkpBoxBoxCollisionDetection_findClosestPoint / FUN_00a3cc40, SDK accessors) plus one dead `if ( 0 )` block in
+// ( real bodies for hkpBoxBoxCollisionDetection_findClosestPoint / hkpBoxBoxCollisionDetection_isValidEdgeEdge, SDK accessors) plus one dead `if ( 0 )` block in
 // findAdditionalManifoldPoints. That block emits no code; it only adds 23 reader temporaries before the first inlined
 // calcFaceFeatureBitSetFromAxisMap. The x|y|z|w mask chain is one flattened OPOR sorted by the multi-def ?: temps'
 // hash ((key << 6) & 0xffff): the y temp must lie past key 4096 while x stays below it, so that y is or-ed last (and
@@ -13846,7 +13846,7 @@ class hkpBoxBoxCollisionDetection
 		__forceinline void edgeEdgeValidationDataFromFeatureIndex( hkpFeaturePointCache& fpp ) const;
 		__forceinline hkBool isValidFaceAVertexB( hkpFeaturePointCache& fpp ) const;
 		__forceinline hkBool isValidFaceBVertexA( hkpFeaturePointCache& fpp ) const;
-		__declspec(noalias) hkBool FUN_00a3cc40( hkpFeaturePointCache& fpp ) const;
+		__declspec(noalias) hkBool hkpBoxBoxCollisionDetection_isValidEdgeEdge( hkpFeaturePointCache& fpp ) const;
 	public:
 		void hkpBoxBoxCollisionDetection_calcManifold( hkpBoxBoxManifold& manifold ) const;
 		hkResult checkIntersection( const hkVector4& tolerance ) const;
@@ -14380,7 +14380,7 @@ void hkpBoxBoxCollisionDetection::refreshManifold( hkpBoxBoxManifold& manifold )
 		{
 			hkpFeaturePointCache fpp;
 			edgeEdgeValidationDataFromFeatureId( fpp, fcp );
-			if ( FUN_00a3cc40( fpp ) )
+			if ( hkpBoxBoxCollisionDetection_isValidEdgeEdge( fpp ) )
 			{
 				hkpProcessCdPoint* ccp = m_result->reserveContactPoints();
 				m_result->commitContactPoints();

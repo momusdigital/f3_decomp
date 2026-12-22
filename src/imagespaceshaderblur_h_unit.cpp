@@ -4,7 +4,7 @@
 
 extern int DAT_010b1640;
 extern int DAT_010b1620;
-void __cdecl FUN_00c03a20();
+void __cdecl ImageSpaceShader_Destructor();
 void __cdecl _delete(void* p, int size);
 
 struct FUN_00b8e420_shell
@@ -14,14 +14,14 @@ struct FUN_00b8e420_shell
     FUN_00b8e420_shell* FUN_00b8e420(int);
 };
 
-// Sets two vtable pointers, calls FUN_00c03a20, and if f has bit 1 set, deletes this with size 0xd0.
+// Sets two vtable pointers, calls ImageSpaceShader_Destructor, and if f has bit 1 set, deletes this with size 0xd0.
 // @fnv 0x00b8e420
 // Proposed name (inferred, low confidence): ImageSpaceBlurShader::ScalarDeletingDestructor
 FUN_00b8e420_shell* FUN_00b8e420_shell::FUN_00b8e420(int aiFlags)
 {
     m_vft = (int)&DAT_010b1640;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010b1620;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (aiFlags & 1)
         _delete(this, 0xd0);
     return this;
@@ -29,11 +29,11 @@ FUN_00b8e420_shell* FUN_00b8e420_shell::FUN_00b8e420(int aiFlags)
 
 extern int DAT_010b17f8;
 extern int DAT_010b17d8;
-extern void __cdecl FUN_00aa1460(void* object, unsigned int size);
+extern void __cdecl NiMemObject_OperatorDelete(void* object, unsigned int size);
 
 struct FUN_00b8e5c0_class
 {
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
     void* FUN_00b8e5c0(unsigned int flags);
 };
 
@@ -42,18 +42,18 @@ void* FUN_00b8e5c0_class::FUN_00b8e5c0(unsigned int flags)
 {
     *reinterpret_cast<int**>(this) = &DAT_010b17f8;
     *reinterpret_cast<int**>(reinterpret_cast<char*>(this) + 0x6c) = &DAT_010b17d8;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (flags & 1)
     {
-        FUN_00aa1460(this, 0xd0);
+        NiMemObject_OperatorDelete(this, 0xd0);
     }
     return this;
 }
 
 extern char DAT_010b1c90;
 extern char DAT_010b1c70;
-void __cdecl FUN_00c03a20();
-void __cdecl FUN_00aa1460(void* object, unsigned int size);
+void __cdecl ImageSpaceShader_Destructor();
+void __cdecl NiMemObject_OperatorDelete(void* object, unsigned int size);
 
 struct FNVObjectToDispose
 {
@@ -93,16 +93,16 @@ FNVObjectToDispose* FNVObjectToDispose::FUN_00b8eaa0(unsigned char flags)
 {
     m_primaryVtable = &DAT_010b1c90;
     m_secondaryVtable = &DAT_010b1c70;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (flags & 1)
-        FUN_00aa1460(this, 208);
+        NiMemObject_OperatorDelete(this, 208);
     return this;
 }
 
 extern int DAT_010b1e20;
 extern int DAT_010b1dfc;
-extern void __cdecl FUN_00c03a20();
-extern void __cdecl FUN_00aa1460(void* object, unsigned int size);
+extern void __cdecl ImageSpaceShader_Destructor();
+extern void __cdecl NiMemObject_OperatorDelete(void* object, unsigned int size);
 
 struct FUN_00b8ec40_cls
 {
@@ -143,10 +143,10 @@ FUN_00b8ec40_cls* FUN_00b8ec40_cls::FUN_00b8ec40(unsigned int flags)
 {
     m_primaryVtable = (void*)&DAT_010b1e20;
     m_secondaryVtable = (void*)&DAT_010b1dfc;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (flags & 1)
     {
-        FUN_00aa1460(this, 0xd0);
+        NiMemObject_OperatorDelete(this, 0xd0);
     }
     return this;
 }

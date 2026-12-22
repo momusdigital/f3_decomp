@@ -10,7 +10,7 @@ NiBlendInterpolator* __fastcall ConstructBlendInterpolator(NiBlendInterpolator*,
 // @fnv 0x00a57750
 // pdb: NiPSysModifierBoolCtlr::CreateBlendInterpolator | NiPSysModifierBoolCtlr.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: usIndex, bManagerControlled, bAccumulateAnimations, fWeightThreshold, ucArraySize
-NiBlendInterpolator* __stdcall FUN_00a57750(int aiUnused, int aiArg, int aiUnused2, float a4, int a5)
+NiBlendInterpolator* __stdcall NiPSysModifierBoolCtlr_CreateBlendInterpolator(int aiUnused, int aiArg, int aiUnused2, float a4, int a5)
 {
     void* pMemory = BSFadeNode::operator new(0x34);
     if (pMemory)
@@ -24,16 +24,17 @@ struct StrArr
     void SetSize(unsigned int);
     void SetAt(unsigned int, char*&);
 };
-void __stdcall FUN_00a390a0(StrArr*);
-char* __cdecl FUN_00a7d330(const char*);
-// Appends the string returned by FUN_00a7d330(g_011f3f08_arg1) to the StrArr at index e, growing it by the value at offset 14 plus e when e >= c.
+void __stdcall NiObject_GetViewerStrings(StrArr*);
+char* __cdecl NiGetViewerString_2(const char*);
+// Appends the string returned by NiGetViewerString_2(g_011f3f08_arg1) to the StrArr at index e, growing it by the value at offset 14 plus e when e >= c.
 // @fnv 0x00a57800
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiRenderer::GetViewerStrings | NiRenderer.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkStrings
-void __stdcall FUN_00a57800(StrArr* apStrings)
+void __stdcall NiRenderer_GetViewerStrings(StrArr* apStrings)
 {
-    FUN_00a390a0(apStrings);
-    char* pString = FUN_00a7d330(g_011f3f08_arg1);
+    NiObject_GetViewerStrings(apStrings);
+    char* pString = NiGetViewerString_2(g_011f3f08_arg1);
     unsigned int e = *(unsigned short*)((char*)apStrings + 10);
     unsigned int c = *(unsigned short*)((char*)apStrings + 8);
     if (e >= c)
@@ -128,12 +129,13 @@ class S2
 class NiBoolInterpControllerShim : public NiBoolInterpController
 {
   public:
-    NiInterpolator* FUN_00a57710(int unused);
+    NiInterpolator* NiPSysModifierBoolCtlr_CreatePoseInterpolator(int unused);
 };
 // @fnv 0x00a57710
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysModifierBoolCtlr::CreatePoseInterpolator | NiPSysModifierBoolCtlr.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: usIndex
-NiInterpolator* NiBoolInterpControllerShim::FUN_00a57710(int unused)
+NiInterpolator* NiBoolInterpControllerShim::NiPSysModifierBoolCtlr_CreatePoseInterpolator(int unused)
 {
     union BoolWord
     {

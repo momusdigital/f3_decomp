@@ -5,7 +5,7 @@
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
 struct RC_00b57be0 { virtual void v0(); virtual void v1(); long rc; };
-struct R_00b57be0 { char pad[0x64]; int refs; void FUN_00888c10(); };
+struct R_00b57be0 { char pad[0x64]; int refs; void NiPointer_OperatorAssign(); };
 struct SP_00b57be0 { RC_00b57be0* p; ~SP_00b57be0(); };
 struct Base_00b57be0 { virtual ~Base_00b57be0(); char pad[0x88]; };
 struct D_00b57be0 : Base_00b57be0 { SP_00b57be0 a1[30]; SP_00b57be0 a2[10]; virtual ~D_00b57be0(); };
@@ -33,7 +33,7 @@ D_00b57be0::~D_00b57be0()
         R_00b57be0* r = DAT_011780f0[j];
         if (r) {
             if (--r->refs == 0)
-                r->FUN_00888c10();
+                r->NiPointer_OperatorAssign();
             DAT_011780f0[j] = 0;
         }
     }

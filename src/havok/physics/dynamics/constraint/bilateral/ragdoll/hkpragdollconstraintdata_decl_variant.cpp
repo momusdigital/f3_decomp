@@ -114,7 +114,7 @@ struct FUN_00cde970_cls
     int unk134;
     int unk138;
     float m_13c;
-    float FUN_00cde970();
+    float InitSetting_fEyePitchMaxOffsetEmotionHappy();
 };
 // FUN_00cde9a0
 //   movzx eax, byte ptr [ecx + 0x13a]
@@ -129,7 +129,7 @@ struct RagdollBodiesToNotify : public hkpRagdollConstraintData
 {
     int __thiscall FUN_00cde9a0();
 };
-int __cdecl FUN_00cdead0();
+int __cdecl CombatProcedureBeInCover_GetType();
 union __declspec(intrin_type) __declspec(align(16)) __m128
 {
     float m128_f32[4];

@@ -69,7 +69,7 @@ bool NiScreenElementsData::SetRectangleBounds(int iPolygonIndex, unsigned short 
     return false;
 }
 
-void __fastcall FUN_00a7b8c0(void*);
+void __fastcall NiTriShapeData_Destructor(void*);
 void __cdecl _NiFreeAlias(void*);
 void __cdecl _delete(void*, unsigned int);
 extern int DAT_0109ea94;
@@ -77,7 +77,7 @@ struct Holder00a87aa0
 {
     void* Destroy(unsigned int);
 };
-// Frees the two pointers at offsets 0x58 and 0x5c, calls FUN_00a7b8c0 on this, and deletes this (0x70 bytes) when f has bit 0 set.
+// Frees the two pointers at offsets 0x58 and 0x5c, calls NiTriShapeData_Destructor on this, and deletes this (0x70 bytes) when f has bit 0 set.
 // @fnv 0x00a87aa0
 // pdb: NiScreenElementsData::`scalar deleting destructor' | NiScreenElementsData.obj | fnv360_0822_retail, objrun, high
 void* Holder00a87aa0::Destroy(unsigned int auiFlags)
@@ -86,7 +86,7 @@ void* Holder00a87aa0::Destroy(unsigned int auiFlags)
     *(void**)this = (void*)&DAT_0109ea94;
     _NiFreeAlias(p);
     _NiFreeAlias(*(void**)((char*)this + 0x5c));
-    FUN_00a7b8c0(this);
+    NiTriShapeData_Destructor(this);
     if (auiFlags & 1)
         _delete(this, 0x70);
     return this;
@@ -108,7 +108,7 @@ extern void* __cdecl FUN_00ec61c0(void*, int, unsigned int);
 struct NiMemorySystem
 {
     void* FUN_00aa3e40(unsigned int);
-    void FUN_00aa4060(void*);
+    void MemoryManager_Deallocate(void*);
 };
 extern NiMemorySystem g_011f6238;
 
@@ -118,7 +118,7 @@ inline void* __cdecl operator new[](unsigned int n)
 }
 inline void __cdecl operator delete[](void* p)
 {
-    g_011f6238.FUN_00aa4060(p);
+    g_011f6238.MemoryManager_Deallocate(p);
 }
 
 extern const NiPoint3 DAT_011a9484;
@@ -126,7 +126,7 @@ extern const NiPoint3 DAT_011a9484;
 struct NiScreenElementsDataShell : NiScreenElementsData
 {
     unsigned int FUN_00a87ae0(unsigned short usVertices, unsigned short usTriangles, const unsigned short* pusTriList);
-    void FUN_00a67090(unsigned int);
+    void NiGeometryData_MarkAsChanged(unsigned int);
 };
 
 // @fnv 0x00a87ae0
@@ -276,7 +276,7 @@ unsigned int NiScreenElementsDataShell::FUN_00a87ae0(unsigned short usVertexCoun
         }
     }
 
-    FUN_00a67090(1);
+    NiGeometryData_MarkAsChanged(1);
     return usPolygonIndex;
 }
 
@@ -555,14 +555,15 @@ struct TriShapeDataEq : public NiTriShapeData
 
 struct FUN_00a87980_shell : public NiScreenElementsData
 {
-    bool FUN_00a87980(const FUN_00a87980_shell* pkOther);
+    bool NiScreenElementsData_IsEqual(const FUN_00a87980_shell* pkOther);
 };
 
 // Compares this NiScreenElementsData with pkOther, checking base equality, quantity fields, polygon data, and polygon index arrays.
 // @fnv 0x00a87980
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiScreenElementsData::IsEqual | NiScreenElementsData.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: pkObject
-bool FUN_00a87980_shell::FUN_00a87980(const FUN_00a87980_shell* pkOther)
+bool FUN_00a87980_shell::NiScreenElementsData_IsEqual(const FUN_00a87980_shell* pkOther)
 {
     if (!((TriShapeDataEq*)this)->IsEqualBase((const TriShapeDataEq*)pkOther))
         return false;

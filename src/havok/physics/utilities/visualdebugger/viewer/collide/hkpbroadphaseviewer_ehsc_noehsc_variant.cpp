@@ -123,7 +123,7 @@ static inline S00d6a9b0_Alloc& S00d6a9b0_heap()
 {
     return reinterpret_cast<S00d6a9b0_Holder*>(FUN_00c85750())->heap();
 }
-void __cdecl FUN_00c908c0(S00d6a9b0_Alloc* a, void* arr, int cap, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S00d6a9b0_Alloc* a, void* arr, int cap, int elemSize);
 
 template <typename T>
 struct S00d6a9b0_Arr
@@ -156,7 +156,7 @@ struct S00d6a9b0_Arr
         {
             int cap2 = 2 * cap;
             int nc = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&a, this, nc, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&a, this, nc, sizeof(T));
         }
     }
 };
@@ -263,7 +263,7 @@ struct S00d6a9b0_Obj
     int unk00;
     S00d6a9b0_Arr<S00d6a9b0_Item> m_aiIndexedValues;
 
-    void FUN_00d6a9b0(S00d6a9b0_Ctx* a1);
+    void hkpBroadphaseViewer_postSimulationCallback(S00d6a9b0_Ctx* a1);
 };
 
 // @f3 0x009f76f0
@@ -272,7 +272,7 @@ struct S00d6a9b0_Obj
 extern unsigned long DAT_0116913c;
 extern unsigned long DAT_010f3170;
 extern int DAT_01169840;
-void __cdecl FUN_00901e90(void* arr, int cap, int elemSize);
+void __cdecl hkArrayUtil__reserve(void* arr, int cap, int elemSize);
 
 struct FUN_009f2150
 {
@@ -310,7 +310,7 @@ struct __declspec(align(16)) GCap { int n; };
 struct GHeap
 {
     void* FUN_008f6d30(int size, int tag);
-    void FUN_008f6d90(void* p, int size, int tag);
+    void hkThreadMemory_deallocateChunk(void* p, int size, int tag);
 };
 static inline GHeap* GetHeap() { return (GHeap*)TlsGetValue(DAT_010f3170); }
 
@@ -359,7 +359,7 @@ struct GArr
         if (cap < n)
         {
             int nc = (n >= cap * 2) ? n : cap * 2;
-            FUN_00901e90(this, nc, sizeof(T));
+            hkArrayUtil__reserve(this, nc, sizeof(T));
         }
     }
     __forceinline void FreeBuf()
@@ -367,7 +367,7 @@ struct GArr
         if ((m_capFlags & 0x80000000) == 0)
         {
             int capacity = m_capFlags & 0x3fffffff;
-            GetHeap()->FUN_008f6d90(m_data, capacity * sizeof(T), 0x17);
+            GetHeap()->hkThreadMemory_deallocateChunk(m_data, capacity * sizeof(T), 0x17);
         }
     }
 };
@@ -540,7 +540,7 @@ __forceinline void GObject::Run(GCtx* a1)
 
 // pdb: hkpBroadphaseViewer::postSimulationCallback | hkpBroadphaseViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void S00d6a9b0_Obj::FUN_00d6a9b0(S00d6a9b0_Ctx* ctx)
+void S00d6a9b0_Obj::hkpBroadphaseViewer_postSimulationCallback(S00d6a9b0_Ctx* ctx)
 {
     reinterpret_cast<f3m_009f76f0::GObject*>(this)->Run(reinterpret_cast<f3m_009f76f0::GCtx*>(ctx));
 }

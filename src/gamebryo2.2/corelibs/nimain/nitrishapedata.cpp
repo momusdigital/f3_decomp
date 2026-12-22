@@ -2,7 +2,7 @@
 #include "f3_common.h"
 #include "nitrishapedata_decls.h"
 
-void __fastcall FUN_00a7b8c0(void*);
+void __fastcall NiPSysModifier_Destructor(void*);
 
 class NiMemObject
 {
@@ -10,12 +10,12 @@ class NiMemObject
     static void __cdecl operator delete(void*, unsigned int);
 };
 
-// Calls FUN_00a7b8c0 on pThis, then frees pThis with NiMemObject::operator delete when flags has bit 1 set, and returns pThis.
+// Calls NiPSysModifier_Destructor on pThis, then frees pThis with NiMemObject::operator delete when flags has bit 1 set, and returns pThis.
 // @fnv 0x00a7b920
 // pdb: NiPSysVolumeEmitter::`scalar deleting destructor' | NiPSysVolumeEmitter.obj | fnv360_0822_retail, objrun, medium
-void* __fastcall FUN_00a7b920(void* pThis, int, unsigned int flags)
+void* __fastcall NiPSysVolumeEmitter_ScalarDeletingDestructor(void* pThis, int, unsigned int flags)
 {
-    FUN_00a7b8c0(pThis);
+    NiPSysModifier_Destructor(pThis);
     if (flags & 1)
         NiMemObject::operator delete(pThis, 0x58);
     return pThis;
@@ -70,9 +70,10 @@ struct FUN_00a7b720_T
 
 // Reads three consecutive unsigned shorts from self->c at offset i*3 and writes them to the three output pointers.
 // @fnv 0x00a7b720
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTriShapeData::GetTriangleIndices | NiTriShapeData.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: i, i0, i1, i2
-void __fastcall FUN_00a7b720(FUN_00a7b720_T* self, int, unsigned short i, unsigned short* i0, unsigned short* i1,
+void __fastcall NiTriShapeData_GetTriangleIndices(FUN_00a7b720_T* self, int, unsigned short i, unsigned short* i0, unsigned short* i1,
                              unsigned short* i2)
 {
     unsigned int j = i * 3;
@@ -196,12 +197,12 @@ struct Obj : FUN_00a8a990_S
     void* tail;
     unsigned int sz;
     Blk* shared;
-    void FUN_00a7b8c0();
+    void NiPSysModifier_Destructor();
 };
 
 // Resets vtbl, frees list and shared, deallocates tail through the memory manager, then calls FUN_00a8a990.
 // @fnv 0x00a7b8c0
-void Obj::FUN_00a7b8c0()
+void Obj::NiPSysModifier_Destructor()
 {
     vtbl = DAT_0109dac4;
     if (list)
@@ -214,9 +215,9 @@ void Obj::FUN_00a7b8c0()
 }  // namespace fnv_00a7b8c0
 
 extern const char* const g_011f5af4_arg1;
-char* __cdecl FUN_00a7d330(const char*);
-char* __cdecl FUN_00a7d510(const char*, unsigned int);
-char* __cdecl FUN_00a7d5a0(const char*, void*);
+char* __cdecl NiGetViewerString_2(const char*);
+char* __cdecl NiGetViewerString_7(const char*, unsigned int);
+char* __cdecl NiGetViewerString(const char*, void*);
 
 struct StrArr
 {
@@ -256,9 +257,9 @@ struct Obj : Base1
 void Obj::AppendTriListInfo(StrArr* pStrArr)
 {
     AppendTrianglesInfo(pStrArr);
-    pStrArr->Add(FUN_00a7d330(g_011f5af4_arg1));
-    pStrArr->Add(FUN_00a7d510("m_uiTriListLength", len));
-    pStrArr->Add(FUN_00a7d5a0("m_pusTriList", list));
+    pStrArr->Add(NiGetViewerString_2(g_011f5af4_arg1));
+    pStrArr->Add(NiGetViewerString_7("m_uiTriListLength", len));
+    pStrArr->Add(NiGetViewerString("m_pusTriList", list));
 }
 
 struct NiAVObject;
@@ -596,7 +597,7 @@ void __cdecl FUN_00aa10f0(void*);
 class MemoryManagerDealloc
 {
   public:
-    void __thiscall FUN_00aa4060(void* object);
+    void __thiscall MemoryManager_Deallocate(void* object);
 };
 
 extern "C" MemoryManagerDealloc DAT_011f6238;
@@ -664,7 +665,7 @@ class HolderArray
     unsigned short m_usUnknown0C;
     unsigned short m_usUnknown0E;
 
-    void __thiscall FUN_00ba3aa0(unsigned int index, void*& value);
+    void __thiscall NiTArray_SetAt(unsigned int index, void*& value);
 
     virtual ~HolderArray();
 };
@@ -713,9 +714,9 @@ FUN_00ba3d30::~FUN_00ba3d30()
         if (((void**)m_holder38.m_pData)[index])
         {
             void* element = ((void**)m_holder38.m_pData)[index];
-            DAT_011f6238.FUN_00aa4060(element);
+            DAT_011f6238.MemoryManager_Deallocate(element);
             void* cleared = 0;
-            m_holder38.FUN_00ba3aa0(index, cleared);
+            m_holder38.NiTArray_SetAt(index, cleared);
         }
     }
     m_holder48.Release();

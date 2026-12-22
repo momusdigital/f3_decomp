@@ -54,16 +54,16 @@ struct StrArr
 struct NiPSysModifierBoolCtlr
 {
     void AppendModifierInfo(StrArr*);
-    void FUN_00c32d30(StrArr*);
+    void NiPSysInitialRotSpeedCtlr_GetViewerStrings(StrArr*);
 };
-char* __cdecl _FUN_00a7d330(char const*);
+char* __cdecl NiGetViewerString_4(char const*);
 extern char const* const g_012026d0_arg1;
 // @fnv 0x00c32d30
-// Proposed name (inferred, medium confidence): NiPSysInitialRotSpeedCtlr::GetViewerStrings
-void NiPSysModifierBoolCtlr::FUN_00c32d30(StrArr* pkStrings)
+// name: inferred, medium confidence: NiPSysInitialRotSpeedCtlr::GetViewerStrings
+void NiPSysModifierBoolCtlr::NiPSysInitialRotSpeedCtlr_GetViewerStrings(StrArr* pkStrings)
 {
     AppendModifierInfo(pkStrings);
-    char* tmp = _FUN_00a7d330(g_012026d0_arg1);
+    char* tmp = NiGetViewerString_4(g_012026d0_arg1);
     unsigned int size = pkStrings->m_usSize;
     unsigned int maxs = pkStrings->m_usMaxSize;
     if (size >= maxs)
@@ -204,7 +204,7 @@ class C32CB0Controller
     {
         return ((unsigned char)(m_usFlags >> 5) & 1) != 0;
     }
-    void FUN_00c32cb0(const float& fTime);
+    void NiPSysModifierBoolCtlr_Update(const float& fTime);
 
     int unk04;
     unsigned short m_usFlags;
@@ -225,7 +225,7 @@ class C32CB0Controller
 // @fnv 0x00c32cb0
 // pdb: NiPSysModifierBoolCtlr::Update | NiPSysModifierBoolCtlr.obj | fnv360_0822_retail, objrun, medium
 // pdb params: UpdateData
-void C32CB0Controller::FUN_00c32cb0(const float& fTime)
+void C32CB0Controller::NiPSysModifierBoolCtlr_Update(const float& fTime)
 {
     if (GetManagerControlled())
     {

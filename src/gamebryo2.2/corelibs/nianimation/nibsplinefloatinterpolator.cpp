@@ -15,7 +15,7 @@ void NiBSplineFloatInterpolator::LoadBinary(NiStream& stream)
 // @fnv 0x00a50a20
 // pdb: NiBSplineFloatInterpolator::GetDimension | NiBSplineFloatInterpolator.obj | fnv360_1110_retail, objrun, medium
 // pdb params: usChannel
-int __stdcall FUN_00a50a20(unsigned short v)
+int __stdcall NiBSplineFloatInterpolator_GetDimension(unsigned short v)
 {
     unsigned short z = 0;
     return z == v;
@@ -82,7 +82,7 @@ void __fastcall FUN_00a57f80(void*);
 void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 // @fnv 0x00a50b80
 // pdb: BSFaceGenImage::`scalar deleting destructor' | BSFaceGenImage.obj | fnv360_0822_retail, vtable, medium
-void* __fastcall FUN_00a50b80(void* self, int, unsigned int flags)
+void* __fastcall BSFaceGenImage_ScalarDeletingDestructor(void* self, int, unsigned int flags)
 {
     FUN_00a57f80(self);
     if (flags & 1)
@@ -95,7 +95,7 @@ struct CloningProcess
 };
 struct FUN_00a57f20_shell
 {
-    void FUN_00a57f20(int, int);
+    void NiBSplineInterpolator_Constructor(int, int);
 };
 struct FUN_00a50110_obj
 {
@@ -122,7 +122,7 @@ FUN_00a50c20Cls* FUN_00a50c20Cls::Clone(CloningProcess& kCloning)
     FUN_00a50c20Cls* pkObject = (FUN_00a50c20Cls*)BSFadeNode::operator new(0x24);
     if (pkObject)
     {
-        ((FUN_00a57f20_shell*)pkObject)->FUN_00a57f20(0, 0);
+        ((FUN_00a57f20_shell*)pkObject)->NiBSplineInterpolator_Constructor(0, 0);
         *(void**)pkObject = (void*)&DAT_010997f4;
         pkObject->m_kFloatCPHandle = 0xffff;
     }
@@ -138,7 +138,7 @@ FUN_00a50c20Cls* FUN_00a50c20Cls::Clone(CloningProcess& kCloning)
 
 struct NiBSplineEvalTarget
 {
-    void FUN_00a52550(float t, float* out, int one, unsigned int m18, unsigned int handle);
+    void NiBSplineData_GetValueDegree3(float t, float* out, int one, unsigned int m18, unsigned int handle);
 };
 
 struct FUN_00a50ba0_cls
@@ -171,7 +171,7 @@ bool FUN_00a50ba0_cls::EvaluateAt(float afTime, unsigned int unused, float* pfOu
     if (handle != 0xffff)
     {
         t = (afTime - m0c) / (m10 - m0c);
-        m14->FUN_00a52550(t, &m1c, 1, m18, handle);
+        m14->NiBSplineData_GetValueDegree3(t, &m1c, 1, m18, handle);
     }
     *pfOut = m1c;
     m08 = afTime;

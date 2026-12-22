@@ -33,15 +33,15 @@ struct CloneInterpItem
 
 struct BlendCopy : NiBlendInterpolator
 {
-    void FUN_00aa1000(NiBlendInterpolator* destination, CloningProcess* process);
-    void FUN_00a37510(NiBlendInterpolator* destination, CloningProcess* process);
+    void NiInterpolator_CopyMembers(NiBlendInterpolator* destination, CloningProcess* process);
+    void NiBlendInterpolator_CopyMembers(NiBlendInterpolator* destination, CloningProcess* process);
 };
 
 // @fnv 0x00a37510
-// Proposed name (inferred, medium confidence): NiBlendInterpolator::CopyMembers
-void BlendCopy::FUN_00a37510(NiBlendInterpolator* destination, CloningProcess* process)
+// name: inferred, medium confidence: NiBlendInterpolator::CopyMembers
+void BlendCopy::NiBlendInterpolator_CopyMembers(NiBlendInterpolator* destination, CloningProcess* process)
 {
-    FUN_00aa1000(destination, process);
+    NiInterpolator_CopyMembers(destination, process);
     destination->m_uiObjectFlags = m_uiObjectFlags;
     destination->m_ucArraySize = m_ucArraySize;
     destination->m_pInterpArray = (NiBlendInterpolator__InterpArrayItem*)new CloneInterpItem[m_ucArraySize];
@@ -475,7 +475,7 @@ struct Stream100
     unsigned int unk248;
 
     Binary100* binary;
-    void* FUN_00a64620();
+    void* NiStream_ResolveLinkID();
 };
 
 struct Blend100
@@ -487,16 +487,16 @@ struct Blend100
     Item100* array;
     void* singleInterpolator;
     float weightThreshold, singleTime, highSum, nextSum, highEase;
-    void FUN_00a88a40(Stream100&);
-    void FUN_00a37980(Stream100&);
+    void BSMultiBoundShape_LoadBinary(Stream100&);
+    void NiBlendInterpolator_LoadBinary(Stream100&);
 };
 
 // @fnv 0x00a37980
-// Proposed name (inferred, medium confidence): NiBlendInterpolator::LoadBinary
-void Blend100::FUN_00a37980(Stream100& stream)
+// name: inferred, medium confidence: NiBlendInterpolator::LoadBinary
+void Blend100::NiBlendInterpolator_LoadBinary(Stream100& stream)
 {
 
-    FUN_00a88a40(stream);
+    BSMultiBoundShape_LoadBinary(stream);
 
     if (stream.version >= 0x0a010070)
     {
@@ -556,7 +556,7 @@ void Blend100::FUN_00a37980(Stream100& stream)
 
         if (stream.version >= 0x0a01006c)
         {
-            singleInterpolator = stream.FUN_00a64620();
+            singleInterpolator = stream.NiStream_ResolveLinkID();
             stream.binary->Read(&singleTime, 4);
         }
 
@@ -600,7 +600,7 @@ void Blend100::FUN_00a37980(Stream100& stream)
             for (unsigned char i = 0; i < size; ++i)
                 array[i].LoadFromStream(stream);
 
-            singleInterpolator = stream.FUN_00a64620();
+            singleInterpolator = stream.NiStream_ResolveLinkID();
         }
     }
 }

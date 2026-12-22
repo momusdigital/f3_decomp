@@ -17,13 +17,13 @@ class NiStringExtraData : public NiExtraData
 {
   public:
     char m_kStringBuffer[1];
-    void FUN_00a74200(NiStream& stream);
+    void NiStringExtraData_SaveBinary(NiStream& stream);
 };
 
 // @fnv 0x00a74200
 // pdb: NiStringExtraData::SaveBinary | NiStringExtraData.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: stream
-void NiStringExtraData::FUN_00a74200(NiStream& stream)
+void NiStringExtraData::NiStringExtraData_SaveBinary(NiStream& stream)
 {
     NiExtraData::SaveBinary(stream);
     stream.SerializeString(m_kStringBuffer + 0xc);
@@ -34,7 +34,7 @@ extern "C" void* DAT_011f4a38;
 // Returns the address of the global DAT_011f4a38.
 // @fnv 0x00a74220
 // pdb: NiStringExtraData::GetRTTI | NiStringExtraData.obj | fnv360_0822_retail, objrun, medium
-void* __cdecl FUN_00a74220()
+void* __cdecl NiStringExtraData_GetRTTI()
 {
     return &DAT_011f4a38;
 }
@@ -80,12 +80,13 @@ struct NiExtraDataHelper
 };
 struct NiStringExtraDataShell : NiStringExtraData
 {
-    void FUN_00a74260(NiStream& stream);
+    void NiStringExtraData_LoadBinary(NiStream& stream);
 };
 // @fnv 0x00a74260
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiStringExtraData::LoadBinary | NiStringExtraData.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: stream
-void NiStringExtraDataShell::FUN_00a74260(NiStream& stream)
+void NiStringExtraDataShell::NiStringExtraData_LoadBinary(NiStream& stream)
 {
     ((NiExtraDataHelper*)this)->LoadBinary(stream);
     if (*(unsigned int*)((char*)&stream + 0xd8) < 0x14010001)
@@ -97,7 +98,7 @@ void NiStringExtraDataShell::FUN_00a74260(NiStream& stream)
 
 struct FUN_00a7b290_shell
 {
-    bool FUN_00a7b290(NiStream&);
+    bool NiExtraData_RegisterStreamables(NiStream&);
 };
 struct VHack
 {
@@ -120,7 +121,7 @@ struct FUN_00a741d0_shell : NiStringExtraData
 // pdb params: stream
 bool FUN_00a741d0_shell::LoadStringExtraData(NiStream& stream)
 {
-    if (!((FUN_00a7b290_shell*)this)->FUN_00a7b290(stream))
+    if (!((FUN_00a7b290_shell*)this)->NiExtraData_RegisterStreamables(stream))
         return false;
     ((VHack*)&stream)->v8((char*)this + 12);
     return true;
@@ -152,7 +153,7 @@ unsigned char S_00a742a0::Equals(S_00a742a0* pOther)
 extern "C" void* DAT_0109d39c;
 extern "C" void* DAT_0109b220;
 extern "C" __declspec(dllimport) void __stdcall FUN_00fdf1c4_import(void* apMemory);
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
 struct FUN_00a742c0_cls
 {
@@ -161,12 +162,12 @@ struct FUN_00a742c0_cls
     int unk08;
     char* m_pData;
 
-    void FUN_00a7b300();
+    void NiExtraData_Destructor();
 
     FUN_00a742c0_cls* Destroy(unsigned int acFlags);
 };
 
-// Resets the vtable pointer, frees the data buffer if it is not the default, calls FUN_00a7b300, and optionally deallocates the object.
+// Resets the vtable pointer, frees the data buffer if it is not the default, calls NiExtraData_Destructor, and optionally deallocates the object.
 // @fnv 0x00a742c0
 // pdb: NiFloatExtraData::`scalar deleting destructor' | NiFloatExtraData.obj | fnv360_1110_retail, objrun_prop, low, conflict (skyrim: NiStringExtraData::`scalar deleting destructor')
 FUN_00a742c0_cls* FUN_00a742c0_cls::Destroy(unsigned int acFlags)
@@ -177,16 +178,16 @@ FUN_00a742c0_cls* FUN_00a742c0_cls::Destroy(unsigned int acFlags)
     {
         FUN_00fdf1c4_import(pData - 8);
     }
-    FUN_00a7b300();
+    NiExtraData_Destructor();
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x10);
+        NiMemObject_OperatorDelete(this, 0x10);
     }
     return this;
 }
 
 namespace fnv_00a74300 {
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int);
 extern "C" char* DAT_0109b220;
 extern "C" void* DAT_0109d39c;
 extern "C" void(__stdcall* DAT_00fdf1c0)(void*);
@@ -200,14 +201,14 @@ struct FUN_00a74300_cls
     char* m_0c;
 
     void* CreateCopy(int arg);
-    void FUN_00a7b330(FUN_00a74300_cls* obj, int arg);
+    void NiExtraData_CopyMembers(FUN_00a74300_cls* obj, int arg);
 };
 
 // @fnv 0x00a74300
 // pdb: NiStringExtraData::CreateClone | NiStringExtraData.obj | tesv_win, caller_sim, low
 void* FUN_00a74300_cls::CreateCopy(int arg)
 {
-    FUN_00a74300_cls* esi = (FUN_00a74300_cls*)FUN_00aa13e0(0x10);
+    FUN_00a74300_cls* esi = (FUN_00a74300_cls*)NiMemObject_OperatorNew(0x10);
     if (esi != 0)
     {
         reinterpret_cast<NiExtraDataHelper*>(esi)->FUN_00a7b2e0();
@@ -218,7 +219,7 @@ void* FUN_00a74300_cls::CreateCopy(int arg)
     {
         esi = 0;
     }
-    FUN_00a7b330(esi, arg);
+    NiExtraData_CopyMembers(esi, arg);
     char* edi = m_0c;
     if (esi->m_0c != edi)
     {
@@ -257,22 +258,22 @@ struct NiStrTable
     }
 };
 
-extern "C" char* __cdecl FUN_00a7d330(char* s);
+extern "C" char* __cdecl NiGetViewerString_2(char* s);
 extern "C" char* __cdecl FUN_00a7d5e0(const char* key, char* value);
 
 struct FUN_00a74380_shell : NiStringExtraData
 {
-    void FUN_00a7b580(NiStream& stream);
-    void FUN_00a74380(NiStream& stream);
+    void NiExtraData_GetViewerStrings(NiStream& stream);
+    void NiStringExtraData_GetViewerStrings(NiStream& stream);
 };
 
 // @fnv 0x00a74380
 // pdb: NiStringExtraData::GetViewerStrings | NiStringExtraData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pStrings
-void FUN_00a74380_shell::FUN_00a74380(NiStream& stream)
+void FUN_00a74380_shell::NiStringExtraData_GetViewerStrings(NiStream& stream)
 {
-    FUN_00a7b580(stream);
-    reinterpret_cast<NiStrTable&>(stream).Add(FUN_00a7d330((char*)DAT_011f4a38));
+    NiExtraData_GetViewerStrings(stream);
+    reinterpret_cast<NiStrTable&>(stream).Add(NiGetViewerString_2((char*)DAT_011f4a38));
     char* s = *(char**)((char*)this + 0x0c);
     reinterpret_cast<NiStrTable&>(stream).Add(FUN_00a7d5e0("m_kString", s));
 }

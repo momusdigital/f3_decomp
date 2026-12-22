@@ -134,7 +134,7 @@ struct FUN_00dd8480_sub
     int m_numElems;
     int m_hashMod;
     int unk0C;
-    int FUN_009b10f0(int a, int b);
+    int hkCachedHashMap_getWithDefault(int a, int b);
 };
 
 // hkClassNameRegistry: the slots of the Fallout 3 hkChainedClassNameRegistry vtable (0x00e87e30) up to getClassByName,
@@ -162,10 +162,10 @@ struct FUN_00dd8480_cls
 
 // Looks the name up in this registry's map, then in the next registry of the chain.
 // @f3 0x00a7df80
-// Proposed name (inferred, medium confidence): hkChainedClassNameRegistry::getClassByName
+// name: inferred, medium confidence: hkChainedClassNameRegistry::getClassByName
 int FUN_00dd8480_cls::Allocate(int aiSize)
 {
-    int r = m_map.FUN_009b10f0(aiSize, 0);
+    int r = m_map.hkCachedHashMap_getWithDefault(aiSize, 0);
     if (r != 0)
     {
         return r;
@@ -237,7 +237,7 @@ struct FUN_00dd8750_cls
     int unk94;
     Heap* m_pHeap;
 
-    void FUN_00dd8750(void* apBlock, unsigned int auiSize);
+    void BSParticleSystemManager_AddEmitter(void* apBlock, unsigned int auiSize);
 };
 
 // @f3 0x00aae990
@@ -255,7 +255,7 @@ void FUN_00887da0(const char* fmt, ...);
 
 // pdb: BSParticleSystemManager::AddEmitter | BSParticleSystemManager.obj | fnv360_0822_retail, ustr, medium
 // pdb params: auiMasterParticleSystemIndex, apEmitter
-void FUN_00dd8750_cls::FUN_00dd8750(void* apBlock, unsigned int auiSize)
+void FUN_00dd8750_cls::BSParticleSystemManager_AddEmitter(void* apBlock, unsigned int auiSize)
 {
     unsigned int index = (unsigned int)apBlock;
     f3m_00aae990::Emitter_e990* emitter = (f3m_00aae990::Emitter_e990*)auiSize;

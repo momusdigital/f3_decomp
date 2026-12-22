@@ -12,6 +12,7 @@ D_0044bb20::~D_0044bb20() { FUN_006bd950(); }
 struct B_004558b0 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_004558b0() { FUN_006bd950(); FUN_0089e890(t); } };
 struct D_004558b0 : B_004558b0 { virtual ~D_004558b0(); };
 // pdb: NiTMap<char const *,TESForm *>::~NiTMap<char const *,TESForm *> | TESForm.obj | fnv360_0822_debug, call_seq, low
+// name: medium confidence, the symbol link and a separate reading agree
 D_004558b0::~D_004558b0() { FUN_006bd950(); }
 
 struct B_00455ba0 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_00455ba0() { FUN_006bd950(); FUN_0089e890(t); } };
@@ -23,6 +24,7 @@ struct B_00460570 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_004605
 struct D_00460570 : B_00460570 { virtual ~D_00460570(); };
 // pdb: NiTPointerMap<unsigned short,AnimSequenceBase *>::NiTPointerMap<unsigned short,AnimSequenceBase *> | Animation.obj | fnv360_1110_retail, objrun, low
 // pdb params: uiHashSize
+// name: medium confidence, the symbol link and a separate reading agree
 D_00460570::~D_00460570() { FUN_006bd950(); }
 
 struct B_0046e9b0 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_0046e9b0() { FUN_006bd950(); FUN_0089e890(t); } };
@@ -77,7 +79,7 @@ D_0047fc80::~D_0047fc80() { FUN_006bd950(); }
 
 struct B_0048ccf0 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_0048ccf0() { FUN_006bd950(); FUN_0089e890(t); } };
 struct D_0048ccf0 : B_0048ccf0 { virtual ~D_0048ccf0(); };
-// Proposed name (inferred, medium confidence): NiTMap::~NiTMap
+// name: inferred, medium confidence: NiTMap::~NiTMap
 D_0048ccf0::~D_0048ccf0() { FUN_006bd950(); }
 
 struct B_00494d50 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_00494d50() { FUN_006bd950(); FUN_0089e890(t); } };
@@ -155,6 +157,7 @@ struct B_00504c90 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_00504c
 struct D_00504c90 : B_00504c90 { virtual ~D_00504c90(); };
 // pdb: NiTPointerMap<int,TESObjectCELL *>::NiTPointerMap<int,TESObjectCELL *> | TESWorldSpace.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: NiTPointerMap<int,class TESObjectCELL *>::~NiTPointerMap<int,class TESObjectCELL *>)
 // pdb params: uiHashSize
+// name: medium confidence, the symbol link and a separate reading agree
 D_00504c90::~D_00504c90() { FUN_006bd950(); }
 
 struct B_00553ea0 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_00553ea0() { FUN_006bd950(); FUN_0089e890(t); } };
@@ -175,6 +178,7 @@ D_0056d150::~D_0056d150() { FUN_006bd950(); }
 struct B_00572ca0 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_00572ca0() { FUN_006bd950(); FUN_0089e890(t); } };
 struct D_00572ca0 : B_00572ca0 { virtual ~D_00572ca0(); };
 // pdb: NiTMap<hkpRigidBody *,bool>::~NiTMap<hkpRigidBody *,bool> | TESWaterListener.obj | fnv360_0822_debug, call_seq, low, conflict (skyrim: BSTArray<class NiPointer<class bhkMouseSpringAction>,class BSTSmallArrayHeapAllocator<16> >::Clear)
+// name: medium confidence, the symbol link and a separate reading agree
 D_00572ca0::~D_00572ca0() { FUN_006bd950(); }
 
 struct B_0058b800 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_0058b800() { FUN_006bd950(); FUN_0089e890(t); } };
@@ -392,6 +396,7 @@ struct B_007a8a70 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_007a8a
 struct D_007a8a70 : B_007a8a70 { virtual ~D_007a8a70(); };
 // pdb: NiTMap<Actor *,__int64>::NiTMap<Actor *,__int64> | CombatManager.obj | fnv360_1110_retail, objrun, low
 // pdb params: uiHashSize
+// name: medium confidence, the symbol link and a separate reading agree
 D_007a8a70::~D_007a8a70() { FUN_006bd950(); }
 
 struct B_007b5b80 { unsigned h; void** t; void FUN_006bd950(); virtual ~B_007b5b80() { FUN_006bd950(); FUN_0089e890(t); } };

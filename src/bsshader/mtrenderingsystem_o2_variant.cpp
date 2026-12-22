@@ -80,7 +80,7 @@ struct ThreadStages : ::TaskThreadManager
 // @fnv 0x00ba3130
 // pdb: MTRenderingSystem::WaitOnThreadStage | MTRenderingSystem.obj | fnv360_0822_retail, call_seq, high
 // pdb params: aiThreadIndex, aiStage
-extern "C" void __fastcall FUN_00ba3130(ThreadStages* system, void*, int threadIndex, int stage)
+extern "C" void __fastcall MTRenderingSystem_WaitOnThreadStage(ThreadStages* system, void*, int threadIndex, int stage)
 {
     if (!::DAT_011f94b4)
         return;
@@ -283,7 +283,7 @@ class BSCullingProcess : public FUN_00a69400
         field_c4 = 0;
     }
 
-    void FUN_004a0f60();
+    void BSCullingProcess_Destructor();
 
     void SetAccumulator(NiRefObject* accumulator)
     {
@@ -306,12 +306,12 @@ class BSCullingProcess : public FUN_00a69400
 
     __forceinline ~BSCullingProcess()
     {
-        FUN_004a0f60();
+        BSCullingProcess_Destructor();
     }
 };
 
 void __cdecl FUN_00b6bee0(void* arg0, void* arg2, BSCullingProcess* pCulling);
-void __cdecl FUN_00b6bfc0(void* arg0, void* arg, BSCullingProcess* pCulling);
+void __cdecl BSShaderUtil_AccumulateSceneList(void* arg0, void* arg, BSCullingProcess* pCulling);
 
 struct TaskItem
 {
@@ -387,11 +387,11 @@ void __fastcall FUN_00ba3390(AccumTaskReceiver* self, void*, NiRefObject* a1, Ta
         }
         if (a4)
         {
-            FUN_00b6bfc0(a1, a4, &culling);
+            BSShaderUtil_AccumulateSceneList(a1, a4, &culling);
         }
         if (a5)
         {
-            FUN_00b6bfc0(a1, a5, &culling);
+            BSShaderUtil_AccumulateSceneList(a1, a5, &culling);
         }
     }
 }
@@ -444,8 +444,9 @@ struct RenderTaskManager : ::TaskThreadManager
     RenderTask* tasks[2];
 };
 // @fnv 0x00ba2d80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: MTRenderingSystem::DestroyThreads | MTRenderingSystem.obj | fnv360_0822_retail, call_gap, low, conflict (bridge: BeamShader::Free)
-void __fastcall FUN_00ba2d80(RenderTaskManager* manager)
+void __fastcall MTRenderingSystem_DestroyThreads(RenderTaskManager* manager)
 {
     if (!::DAT_011f94b4)
         return;
@@ -518,12 +519,12 @@ struct RenderTaskThread : BSLinearTaskThread
 struct ThreadOwner
 {
     RenderTaskThread* m_threads[2];
-    void FUN_00ba2e00(int index, unsigned int affinity, void(__cdecl* task)(), const char* name,
+    void AILinearTaskThreadManager_AddThread(int index, unsigned int affinity, void(__cdecl* task)(), const char* name,
                       unsigned int stackSize);
 };
 // @f3 0x00724220
 namespace Task1449 {
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
 struct FUN_007240a0 {
     FUN_007240a0();
@@ -546,7 +547,7 @@ struct FUN_007240a0 {
     unsigned unk40;
     unsigned unk44;
     unsigned unk48;
-    void FUN_0086ce90(unsigned,const char*);
+    void BSThread_Initialize(unsigned,const char*);
     void FUN_0078c030(unsigned);
     void FUN_0078c030(const char*);
     void FUN_0086ce30(int);
@@ -555,18 +556,18 @@ struct RenderTaskThread : FUN_007240a0 {
     void (__cdecl* task)();
     RenderTaskThread(void (__cdecl* f)()) {task=f;}
     virtual ~RenderTaskThread();
-    static void* operator new(unsigned n) {return DAT_01090a78.FUN_0086b930(n);}
-    static void operator delete(void* p) {DAT_01090a78.FUN_0086ba60(p);}
+    static void* operator new(unsigned n) {return DAT_01090a78.MemoryManager_Allocate(n);}
+    static void operator delete(void* p) {DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 }
 // pdb: AILinearTaskThreadManager::AddThread | AILinearTaskThreadManager.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aiThreadIndex, aiHWThread, apfnTaskFunc, apThreadName, aeStackSize
-void ThreadOwner::FUN_00ba2e00(int index,unsigned affinity,void (__cdecl* task)(),const char* name,unsigned stackSize) {
+void ThreadOwner::AILinearTaskThreadManager_AddThread(int index,unsigned affinity,void (__cdecl* task)(),const char* name,unsigned stackSize) {
     using namespace Task1449;
     Task1449::RenderTaskThread** threads=(Task1449::RenderTaskThread**)this;
     if(index<3 && index<2 && !threads[index]) {
         threads[index]=new Task1449::RenderTaskThread(task);
-        threads[index]->FUN_0086ce90(stackSize,name);
+        threads[index]->BSThread_Initialize(stackSize,name);
         threads[index]->FUN_0078c030(affinity);
         threads[index]->FUN_0086ce30(0);
         if(!name) {
@@ -676,12 +677,12 @@ class FUN_00ba2fa0_C
   public:
     TaskThreadBA2* m_apThreads[2];
 
-    void FUN_00ba2fa0();
+    void MTRenderingSystem_WaitForThreads();
 };
 
 // @fnv 0x00ba2fa0
 // pdb: MTRenderingSystem::WaitForThreads | MTRenderingSystem.obj | fnv360_0822_retail, call_gap, medium
-void FUN_00ba2fa0_C::FUN_00ba2fa0()
+void FUN_00ba2fa0_C::MTRenderingSystem_WaitForThreads()
 {
     if (DAT_011f94b4)
     {
@@ -727,8 +728,9 @@ struct WorkerThreadState : ThreadState
     bool killThread;
 };
 // @fnv 0x00ba2ff0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: AITaskThread::`scalar deleting destructor' | AITaskManager.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: RenderingTaskThread::RunLinearTasks)
-void* __fastcall FUN_00ba2ff0(WorkerThreadState* self, void*, unsigned int flags)
+void* __fastcall AITaskThread_ScalarDeletingDestructor(WorkerThreadState* self, void*, unsigned int flags)
 {
     self->finishedProcessing.Release();
     self->startProcessing.Release();
@@ -851,7 +853,7 @@ struct RefObjMt
 
 struct SubObjMt
 {
-    void FUN_00c47770();
+    void BSCompoundFrustum_Destructor();
 };
 
 struct MemoryManagerMt
@@ -862,7 +864,7 @@ extern MemoryManagerMt g_memoryManager;
 
 struct MTRenderingSystem_Helper
 {
-    void FUN_00ba3130(int a, int b);
+    void MTRenderingSystem_WaitOnThreadStage(int a, int b);
 };
 
 struct FUN_00a69400
@@ -875,7 +877,7 @@ extern const void* DAT_0101e2ec;
 
 struct BSCullingProcess
 {
-    void FUN_004a0f60();
+    void BSCullingProcess_Destructor();
 };
 
 struct CullProc : FUN_00a69400
@@ -939,18 +941,18 @@ struct CullProc : FUN_00a69400
     }
     ~CullProc()
     {
-        ((BSCullingProcess*)this)->FUN_004a0f60();
+        ((BSCullingProcess*)this)->BSCullingProcess_Destructor();
     }
 };
 void FUN_00b6bee0(RefObjMt* a, RefObjMt* b, CullProc* c);
-void FUN_00b6bfc0(RefObjMt* a, void* b, CullProc* c);
+void BSShaderUtil_AccumulateSceneList(RefObjMt* a, void* b, CullProc* c);
 static inline void AddB(RefObjMt* a, RefObjMt* b, CullProc* c)
 {
     FUN_00b6bee0(a, b, c);
 }
 static inline void AddC(RefObjMt* a, void* b, CullProc* c)
 {
-    FUN_00b6bfc0(a, b, c);
+    BSShaderUtil_AccumulateSceneList(a, b, c);
 }
 
 struct TaskRecordMt
@@ -1027,7 +1029,7 @@ template <class T> struct RefPtr
 
 struct SubObj
 {
-    void FUN_00c47770();
+    void BSCompoundFrustum_Destructor();
 };
 
 // The project's file declares fnv_00ba3190::MemoryManagerMt, whose deallocation
@@ -1096,24 +1098,24 @@ struct Cull : CullBase
         field_c0 = frustum;
     }
 
-    void FUN_004a0f60();
+    void BSCullingProcess_Destructor();
 
     __forceinline ~Cull()
     {
-        FUN_004a0f60();
+        BSCullingProcess_Destructor();
     }
 };
 
 struct StageWait
 {
-    void FUN_00ba3130(int threadIndex, int stage);
+    void MTRenderingSystem_WaitOnThreadStage(int threadIndex, int stage);
 };
 
 void __cdecl FUN_00b6bee0(void* arg0, void* arg2, Cull* pCulling);
-void __cdecl FUN_00b6bfc0(void* arg0, void* arg, Cull* pCulling);
+void __cdecl BSShaderUtil_AccumulateSceneList(void* arg0, void* arg, Cull* pCulling);
 
 static void AddB(void* a, void* b, Cull* c) { FUN_00b6bee0(a, b, c); }
-static void AddC(void* a, void* b, Cull* c) { FUN_00b6bfc0(a, b, c); }
+static void AddC(void* a, void* b, Cull* c) { BSShaderUtil_AccumulateSceneList(a, b, c); }
 
 extern StageWait DAT_01175720;
 extern TaskItem DAT_0117577c[24];
@@ -1125,7 +1127,7 @@ void __cdecl ::fnv_00ba3190::FUN_00ba3190()
 {
     for (int i = 1; i < 24; i++) {
         h_00b0d290::TaskItem* rec = &h_00b0d290::DAT_0117577c[i - 1];
-        h_00b0d290::DAT_01175720.FUN_00ba3130(0, i);
+        h_00b0d290::DAT_01175720.MTRenderingSystem_WaitOnThreadStage(0, i);
         if (rec->sp14.m_pObject) {
             *(void**)(((char**)__readfsdword(0x2c))[__tls_index] + 0x2a4) = rec->unk1c;
             h_00b0d290::Cull cull;
@@ -1146,7 +1148,7 @@ void __cdecl ::fnv_00ba3190::FUN_00ba3190()
             rec->sp08 = 0;
             h_00b0d290::SubObj* s = rec->p04;
             if (s) {
-                s->FUN_00c47770();
+                s->BSCompoundFrustum_Destructor();
                 ((h_00b0d290::MemoryManagerDeallocView*)&g_memoryManager)->Deallocate(s);
                 rec->p04 = 0;
             }

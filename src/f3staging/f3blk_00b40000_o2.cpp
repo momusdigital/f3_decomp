@@ -97,7 +97,7 @@ struct FUN_00b54940 {
 };
 
 // pdb: HairShader::CreateShader | HairShader.obj | fnv360_0822_retail, call_gap, medium
-FUN_00b54940* FUN_00b54b30()
+FUN_00b54940* HairShader_CreateShader()
 {
     void* a = FUN_0087e9a0(DAT_0116f2f8, 6, 1);
     void* b = FUN_0087e9a0(DAT_0116f2f8, 8, 1);
@@ -145,7 +145,7 @@ typedef void (__thiscall* FUN_00b53190_V1)(void*, void*);
 typedef void (__thiscall* FUN_00b53190_V5)(void*, int, int, int, int, int);
 
 // pdb: SkinShader::CreateShader | SkinShader.obj | fnv360_0822_retail, call_gap, medium
-void* FUN_00b53190()
+void* SkinShader_CreateShader()
 {
     void* a = FUN_0087e9a0(DAT_0116f2f8, 6, 1);
     void* b = FUN_0087e9a0(DAT_0116f2f8, 8, 1);
@@ -182,7 +182,7 @@ void* FUN_00b53190()
 // @f3 0x00b51b90
 extern int DAT_0116efd4;
 namespace f3m_00b51b90 {
-// FUN_00b51b90 stand-in: switch on global, shared tail via goto
+// ParallaxShader_SetupGeometryTextures stand-in: switch on global, shared tail via goto
 
 struct UnkReq {
     int unk00;
@@ -266,12 +266,12 @@ struct FUN_00b51b90_cls {
     void c_9905c0(int, int, int, int);
     void c_afeac0(int);
     void c_affb80(UnkReq*);
-    void FUN_00b51b90(UnkReq* p);
+    void ParallaxShader_SetupGeometryTextures(UnkReq* p);
 };
 
 // pdb: ParallaxShader::SetupGeometryTextures | ParallaxShader.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apState
-void FUN_00b51b90_cls::FUN_00b51b90(UnkReq* p)
+void FUN_00b51b90_cls::ParallaxShader_SetupGeometryTextures(UnkReq* p)
 {
     unsigned int sel = (unsigned int)DAT_0116efd4;
     int m = p->unk0c;
@@ -345,7 +345,7 @@ struct RefObj {
 };
 
 struct Sub {
-    void FUN_008905a0(int a, int b, int c);
+    void NiD3DRenderStateGroup_SetRenderState(int a, int b, int c);
 };
 
 Sub* FUN_00890750();
@@ -461,8 +461,8 @@ struct Slot {
 };
 
 
-void FUN_00888f80(Slot** pp);
-void FUN_0088ff50(Tmp** pp);
+void NiD3DPass_CreateNewPass(Slot** pp);
+void NiPointer_OperatorAssign_2(Tmp** pp);
 void FUN_00b62c70(Tmp* t, int a, int b, int c, int d);
 
 
@@ -515,11 +515,11 @@ struct FUN_00b48bd0_cls {
     RefObj* unk7c;
     RefObj* unk80;
     RefObj* unk84;
-    bool FUN_00b48bd0();
+    bool VolumetricFogShader_LoadStagesAndPasses();
 };
 
 // pdb: VolumetricFogShader::LoadStagesAndPasses | VolumetricFogShader.obj | fnv360_0822_retail, objrun_prop, medium
-bool FUN_00b48bd0_cls::FUN_00b48bd0()
+bool FUN_00b48bd0_cls::VolumetricFogShader_LoadStagesAndPasses()
 {
     Slot** slots = &unk6c;
     for (int i = 0; i < 3; i++) {
@@ -527,9 +527,9 @@ bool FUN_00b48bd0_cls::FUN_00b48bd0()
             continue;
         Slot** pp = &slots[i];
         if (*pp == 0) {
-            FUN_00888f80(pp);
+            NiD3DPass_CreateNewPass(pp);
             TmpPtr tmp;
-            FUN_0088ff50(&tmp.p);
+            NiPointer_OperatorAssign_2(&tmp.p);
             FUN_00b62c70(tmp.p, 0, 3, 2, 1);
             tmp.p->FUN_0088f0b0(0);
             Slot* s = *pp;
@@ -547,26 +547,26 @@ bool FUN_00b48bd0_cls::FUN_00b48bd0()
             break;
         }
     skip:
-        (*pp)->GetSub()->FUN_008905a0(0xa8, 0xf, 1);
-        (*pp)->GetSub()->FUN_008905a0(7, 0, 1);
-        (*pp)->GetSub()->FUN_008905a0(0xe, 0, 1);
-        (*pp)->GetSub()->FUN_008905a0(0x17, 8, 1);
-        (*pp)->GetSub()->FUN_008905a0(0x1b, 1, 1);
+        (*pp)->GetSub()->NiD3DRenderStateGroup_SetRenderState(0xa8, 0xf, 1);
+        (*pp)->GetSub()->NiD3DRenderStateGroup_SetRenderState(7, 0, 1);
+        (*pp)->GetSub()->NiD3DRenderStateGroup_SetRenderState(0xe, 0, 1);
+        (*pp)->GetSub()->NiD3DRenderStateGroup_SetRenderState(0x17, 8, 1);
+        (*pp)->GetSub()->NiD3DRenderStateGroup_SetRenderState(0x1b, 1, 1);
         Slot* o2 = *pp;
-        o2->GetSub()->FUN_008905a0(0x13, 2, 1);
-        o2->GetSub()->FUN_008905a0(0x14, 2, 1);
+        o2->GetSub()->NiD3DRenderStateGroup_SetRenderState(0x13, 2, 1);
+        o2->GetSub()->NiD3DRenderStateGroup_SetRenderState(0x14, 2, 1);
         if (i == 1) {
-            unk70->GetSub()->FUN_008905a0(0x16, 3, 1);
+            unk70->GetSub()->NiD3DRenderStateGroup_SetRenderState(0x16, 3, 1);
         } else if (i == 0) {
-            unk6c->GetSub()->FUN_008905a0(0x16, 2, 1);
+            unk6c->GetSub()->NiD3DRenderStateGroup_SetRenderState(0x16, 2, 1);
         } else if (i == 2) {
-            unk74->GetSub()->FUN_008905a0(0x16, 1, 1);
+            unk74->GetSub()->NiD3DRenderStateGroup_SetRenderState(0x16, 1, 1);
         }
-        (*pp)->GetSub()->FUN_008905a0(0x34, 1, 1);
-        (*pp)->GetSub()->FUN_008905a0(0x38, 8, 1);
-        (*pp)->GetSub()->FUN_008905a0(0x39, 1, 1);
-        (*pp)->GetSub()->FUN_008905a0(0x37, 3, 1);
-        (*pp)->GetSub()->FUN_008905a0(0x36, 3, 1);
+        (*pp)->GetSub()->NiD3DRenderStateGroup_SetRenderState(0x34, 1, 1);
+        (*pp)->GetSub()->NiD3DRenderStateGroup_SetRenderState(0x38, 8, 1);
+        (*pp)->GetSub()->NiD3DRenderStateGroup_SetRenderState(0x39, 1, 1);
+        (*pp)->GetSub()->NiD3DRenderStateGroup_SetRenderState(0x37, 3, 1);
+        (*pp)->GetSub()->NiD3DRenderStateGroup_SetRenderState(0x36, 3, 1);
     }
     return true;
 }
@@ -638,11 +638,11 @@ struct ObjectReferences
     void FUN_00b54710();
 };
 
-ObjectReferences* __cdecl FUN_00adb960(unsigned int selector);
+ObjectReferences* __cdecl BSShaderManager_GetShader(unsigned int selector);
 
 void ObjectReferences::FUN_00b54710()
 {
-    ObjectReferences* source = FUN_00adb960(1);
+    ObjectReferences* source = BSShaderManager_GetShader(1);
     NiPointer<NiRefObject> first(source->object30);
     NiPointer<NiRefObject> second(source->object34);
 
@@ -664,7 +664,7 @@ namespace EffectConstruction {
 
 class Heap {
 public:
-    void* FUN_0086b930(size_t bytes);
+    void* MemoryManager_Allocate(size_t bytes);
 };
 
 extern Heap DAT_01090a78;
@@ -674,7 +674,7 @@ struct Sample {
 
     static void* operator new[](size_t bytes)
     {
-        return DAT_01090a78.FUN_0086b930(bytes);
+        return DAT_01090a78.MemoryManager_Allocate(bytes);
     }
 };
 
@@ -766,8 +766,8 @@ extern const Color DAT_00f73220;
 extern unsigned int DAT_01068958;
 extern unsigned int DAT_01177ce4;
 
-unsigned int __cdecl FUN_00b42bd0();
-void __cdecl FUN_00b42c00();
+unsigned int __cdecl BoltShader_GetMaxSegments();
+void __cdecl BoltShader_GetSegmentIndices();
 
 // pdb: BoltShaderProperty::BoltShaderProperty | BoltShaderProperty.obj | fnv360_0822_retail, call_gap, low
 FUN_00b43df0::FUN_00b43df0()
@@ -785,7 +785,7 @@ FUN_00b43df0::FUN_00b43df0()
     position = Point(0.0f, distance, 0.0f);
     field74 = 4;
 
-    sampleCount = FUN_00b42bd0();
+    sampleCount = BoltShader_GetMaxSegments();
     field144 = 1.0f;
     field148 = 1.0f;
     field14c = DAT_01068958;
@@ -800,10 +800,10 @@ FUN_00b43df0::FUN_00b43df0()
     startColor = DAT_00f73220;
     endColor = DAT_00f73220;
     field175 = true;
-    FUN_00b42c00();
+    BoltShader_GetSegmentIndices();
     field178 = 0;
 
-    const unsigned int count = FUN_00b42bd0();
+    const unsigned int count = BoltShader_GetMaxSegments();
     samples = new Sample[count];
     memset(samples, 0, count * sizeof(Sample));
 
@@ -826,7 +826,7 @@ struct NiGeometry;
 struct ShadowSceneLight;
 struct RenderPassSink
 {
-    void FUN_00b2c0b0(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*,
+    void BSShaderProperty_RenderPassArray_Add(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*,
                     ShadowSceneLight*, ShadowSceneLight*);
 };
 struct ShaderSelector
@@ -847,14 +847,14 @@ struct ShaderSelector
     int unk34;
     int unk38;
     RenderPassSink* pPasses;
-    int FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsigned short* count, unsigned char type, bool* out,
+    int BSShaderPPLightingProperty_AddAmbDiffTexPass_1x(NiGeometry* geom, ShadowSceneLight* light, unsigned short* count, unsigned char type, bool* out,
                      bool a, bool b, bool c, bool d, bool e, bool f, bool g);
 };
 // Chooses a pass id from the seven boolean flags and type, submits it via pPasses when type is 1, otherwise increments count; sets out to false and returns 0.
 // @fnv 0x00bda0a0
 // pdb: BSShaderPPLightingProperty::AddAmbDiffTexPass_1x | BSShaderPPLightingProperty_Passes_1x.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apGeom, apSunlight, asCount, abUpdateList, abFirst, abSkinned, abAlphaTest, abGlowMap, abFacegenBlend, abFog, abVertexColors, abTreeBranch
-int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsigned short* count, unsigned char type,
+int ShaderSelector::BSShaderPPLightingProperty_AddAmbDiffTexPass_1x(NiGeometry* geom, ShadowSceneLight* light, unsigned short* count, unsigned char type,
                                  bool* out, bool a, bool b, bool c, bool d, bool e, bool f, bool g)
 {
     if (!a)
@@ -870,7 +870,7 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x88, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x88, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -883,7 +883,7 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x6e, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x6e, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -899,14 +899,14 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x86, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x86, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x87, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x87, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -916,14 +916,14 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x6b, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x6b, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x6c, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x6c, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -939,7 +939,7 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x6d, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x6d, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -958,14 +958,14 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x83, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x83, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x84, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x84, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -975,14 +975,14 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x69, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x69, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x6a, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x6a, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1001,14 +1001,14 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x81, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x81, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x82, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x82, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1018,14 +1018,14 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x66, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x66, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x67, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x67, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1044,7 +1044,7 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x85, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x85, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1057,7 +1057,7 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x68, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x68, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1073,7 +1073,7 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x7f, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x7f, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1082,14 +1082,14 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                             if (!g)
                             {
                                 if (type == 1)
-                                    pPasses->FUN_00b2c0b0(geom, 0x80, true, 1, light, 0, 0, 0);
+                                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x80, true, 1, light, 0, 0, 0);
                                 else
                                     ++*count;
                             }
                             else
                             {
                                 if (type == 1)
-                                    pPasses->FUN_00b2c0b0(geom, 0x7b, true, 1, light, 0, 0, 0);
+                                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x7b, true, 1, light, 0, 0, 0);
                                 else
                                     ++*count;
                             }
@@ -1100,7 +1100,7 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x64, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x64, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1109,14 +1109,14 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                             if (!g)
                             {
                                 if (type == 1)
-                                    pPasses->FUN_00b2c0b0(geom, 0x65, true, 1, light, 0, 0, 0);
+                                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x65, true, 1, light, 0, 0, 0);
                                 else
                                     ++*count;
                             }
                             else
                             {
                                 if (type == 1)
-                                    pPasses->FUN_00b2c0b0(geom, 0x7a, true, 1, light, 0, 0, 0);
+                                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x7a, true, 1, light, 0, 0, 0);
                                 else
                                     ++*count;
                             }
@@ -1139,7 +1139,7 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x92, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x92, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1152,7 +1152,7 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x79, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x79, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1168,14 +1168,14 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x90, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x90, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x91, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x91, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1185,14 +1185,14 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x76, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x76, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x77, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x77, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1208,7 +1208,7 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x78, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x78, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1227,14 +1227,14 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x8d, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x8d, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x8e, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x8e, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1244,14 +1244,14 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x74, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x74, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x75, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x75, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1270,14 +1270,14 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x8b, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x8b, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x8c, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x8c, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1287,14 +1287,14 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x71, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x71, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x72, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x72, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1313,7 +1313,7 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x8f, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x8f, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1326,7 +1326,7 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x73, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x73, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1342,14 +1342,14 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x89, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x89, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x8a, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x8a, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1359,14 +1359,14 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x6f, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x6f, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geom, 0x70, true, 1, light, 0, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x70, true, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -1382,7 +1382,7 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
 }   // namespace f3m_00b5c2c0
 
 // @f3 0x00b50e50
-// Proposed name (inferred, medium confidence): ParallaxShader::LoadPixelShaders
+// name: inferred, medium confidence: ParallaxShader::LoadPixelShaders
 extern int DAT_0116efb0;
 namespace f3m_00b50e50 {
 extern "C" void* __cdecl memset(void*, int, unsigned int);
@@ -1490,11 +1490,11 @@ struct PixelLoader
     int unk0d4;
     int unk0d8;
     PixelPtr shaders[33];
-    PixelRef* FUN_00b636d0(char*, const char**, const char*, char*);
-    void FUN_00b50e50();
+    PixelRef* BSShader_CompilePixelShaderHLSL(char*, const char**, const char*, char*);
+    void ParallaxShader_LoadPixelShaders();
 };
 // @fnv 0x00bcd7c0
-void PixelLoader::FUN_00b50e50()
+void PixelLoader::ParallaxShader_LoadPixelShaders()
 {
     PixelDesc desc[33];
     desc[0].file = "lighting\\2x\\p\\ADTS.p.hlsl";
@@ -1786,7 +1786,7 @@ void PixelLoader::FUN_00b50e50()
         {
             FUN_00b62b90(desc[index].file, path);
             FUN_00403230(name, 260, format, index);
-            shaders[index] = FUN_00b636d0(path, desc[index].macros, "ps_2_0", name);
+            shaders[index] = BSShader_CompilePixelShaderHLSL(path, desc[index].macros, "ps_2_0", name);
         }
         if (shaderLevel >= 5)
         {
@@ -1794,7 +1794,7 @@ void PixelLoader::FUN_00b50e50()
             {
                 FUN_00b62b90(desc[index].file, path);
                 FUN_00403230(name, 260, format, index);
-                shaders[index] = FUN_00b636d0(path, desc[index].macros, "ps_2_0", name);
+                shaders[index] = BSShader_CompilePixelShaderHLSL(path, desc[index].macros, "ps_2_0", name);
             }
         }
     }
@@ -1904,12 +1904,12 @@ struct ShaderManager
     unsigned int unk84;
     unsigned int unk88;
     NiPointer<ShaderObject> m_programs[26];
-    ShaderObject* FUN_00b62f60(const char*, const char* const*, const char*, const char*);
-    void FUN_00b51fe0();
+    ShaderObject* BSShader_CompileVertexShaderHLSL(const char*, const char* const*, const char*, const char*);
+    void SkinShader_LoadVertexShaders();
 };
 // @fnv 0x00bce950
 // pdb: SkinShader::LoadVertexShaders | SkinShader.obj | fnv360_0822_retail, ustr, medium
-void ShaderManager::FUN_00b51fe0()
+void ShaderManager::SkinShader_LoadVertexShaders()
 {
     ShaderEntry entries[26];
     // Shader variant 0
@@ -2181,7 +2181,7 @@ void ShaderManager::FUN_00b51fe0()
             {
                 FUN_00b62b90(entry.filename, path);
                 FUN_00403230(name, 260, &DAT_00ea24ac, i);
-                m_programs[i] = FUN_00b62f60(path, &entry.arg00, &DAT_00e2a53c, name);
+                m_programs[i] = BSShader_CompileVertexShaderHLSL(path, &entry.arg00, &DAT_00e2a53c, name);
             }
         }
     }
@@ -2264,7 +2264,7 @@ struct ParallaxShader
     int unk84;
     int unk88;
     BeamPtr shaders[20];
-    RefObject* FUN_00b62f60(const char*, unsigned int*, const char*, const char*);
+    RefObject* BSShader_CompileVertexShaderHLSL(const char*, unsigned int*, const char*, const char*);
     void FUN_00b4fde0();
 };
 // @fnv 0x00bcc750
@@ -2432,7 +2432,7 @@ void ParallaxShader::FUN_00b4fde0()
         {
             FUN_00b62b90(descriptors[i].file, sourceName);
             FUN_00403230(binaryName, 260, "PAR2%03i.vso", i);
-            shaders[i].Assign(FUN_00b62f60(sourceName, (unsigned int*)descriptors[i].macros, "vs_2_0", binaryName));
+            shaders[i].Assign(BSShader_CompileVertexShaderHLSL(sourceName, (unsigned int*)descriptors[i].macros, "vs_2_0", binaryName));
         }
     }
 }
@@ -2553,12 +2553,12 @@ struct FeatureManager
     int unkec;
     int unkf0;
     FeatureObject* features[13];
-    FeatureObject* __thiscall FUN_00b636d0(char*, const char**, const char*, char*);
-    void __thiscall FUN_00b529b0();
+    FeatureObject* __thiscall BSShader_CompilePixelShaderHLSL(char*, const char**, const char*, char*);
+    void __thiscall SkinShader_LoadPixelShaders();
 };
 // @fnv 0x00bcf320
 // pdb: SkinShader::LoadPixelShaders | SkinShader.obj | fnv360_0822_retail, ustr, medium
-void FeatureManager::FUN_00b529b0()
+void FeatureManager::SkinShader_LoadPixelShaders()
 {
     FeatureDescription descriptors[13];
     descriptors[0].name = &DAT_00e95c44;
@@ -2671,7 +2671,7 @@ void FeatureManager::FUN_00b529b0()
                 continue;
             FUN_00b62b90(descriptor->name, qualifiedName);
             FUN_00403230(formatBuffer, 0x104, &DAT_00ea24bc, index);
-            FeatureObject* next = FUN_00b636d0(qualifiedName, &descriptor->family, &DAT_00e2a504, formatBuffer);
+            FeatureObject* next = BSShader_CompilePixelShaderHLSL(qualifiedName, &descriptor->family, &DAT_00e2a504, formatBuffer);
             FeatureObject* old = *destination;
             if (old != next)
             {
@@ -2687,11 +2687,12 @@ void FeatureManager::FUN_00b529b0()
 }   // namespace f3m_00b529b0
 
 // @f3 0x00b5e380
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b5e380 {
 class NiGeometry;
 class ShadowSceneLight;
 struct ShaderPassList {
-    void FUN_00b2c0b0(NiGeometry*, unsigned short, bool, unsigned char,
+    void BSShaderProperty_RenderPassArray_Add(NiGeometry*, unsigned short, bool, unsigned char,
                      ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*);
 };
 struct ShaderTarget
@@ -2712,13 +2713,13 @@ struct ShaderTarget
     int unk34;
     int unk38;
     ShaderPassList* pPasses;
-    int FUN_00b5e380(NiGeometry*, ShadowSceneLight*, ShadowSceneLight*, unsigned short*, unsigned char, bool*, bool,
+    int BSShaderPPLightingProperty_AddAmbDiff2Pass_2x(NiGeometry*, ShadowSceneLight*, ShadowSceneLight*, unsigned short*, unsigned char, bool*, bool,
                      bool, bool, bool, bool, bool, bool);
 };
 // @fnv 0x00bdc0d0
 // pdb: BSShaderPPLightingProperty::AddAmbDiff2Pass_2x | BSShaderPPLightingProperty_Passes_2x.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apGeom, apSunlight, apPtLight, asCount, abUpdateList, abFirst, abSkinned, abGlowMap, abFacegenBlend, abMultitexture, abProjShadow, abParallax, abTreeBranch
-int ShaderTarget::FUN_00b5e380(NiGeometry* geometry, ShadowSceneLight* light0, ShadowSceneLight* light1,
+int ShaderTarget::BSShaderPPLightingProperty_AddAmbDiff2Pass_2x(NiGeometry* geometry, ShadowSceneLight* light0, ShadowSceneLight* light1,
                                unsigned short* count, unsigned char type, bool* out, bool a, bool b, bool c,
                                bool unused, bool d, bool e, bool f)
 {
@@ -2735,14 +2736,14 @@ int ShaderTarget::FUN_00b5e380(NiGeometry* geometry, ShadowSceneLight* light0, S
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geometry, 0xd7, true, 2, light0, light1, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xd7, true, 2, light0, light1, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geometry, 0xdf, true, 2, light0, light1, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xdf, true, 2, light0, light1, 0, 0);
                             else
                                 ++*count;
                         }
@@ -2752,14 +2753,14 @@ int ShaderTarget::FUN_00b5e380(NiGeometry* geometry, ShadowSceneLight* light0, S
                         if (!f)
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geometry, 0xe0, true, 2, light0, light1, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xe0, true, 2, light0, light1, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geometry, 0xe8, true, 2, light0, light1, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xe8, true, 2, light0, light1, 0, 0);
                             else
                                 ++*count;
                         }
@@ -2770,14 +2771,14 @@ int ShaderTarget::FUN_00b5e380(NiGeometry* geometry, ShadowSceneLight* light0, S
                     if (!d)
                     {
                         if (type == 1)
-                            pPasses->FUN_00b2c0b0(geometry, 0xd9, true, 2, light0, light1, 0, 0);
+                            pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xd9, true, 2, light0, light1, 0, 0);
                         else
                             ++*count;
                     }
                     else
                     {
                         if (type == 1)
-                            pPasses->FUN_00b2c0b0(geometry, 0xe2, true, 2, light0, light1, 0, 0);
+                            pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xe2, true, 2, light0, light1, 0, 0);
                         else
                             ++*count;
                     }
@@ -2788,14 +2789,14 @@ int ShaderTarget::FUN_00b5e380(NiGeometry* geometry, ShadowSceneLight* light0, S
                 if (!d)
                 {
                     if (type == 1)
-                        pPasses->FUN_00b2c0b0(geometry, 0xdb, true, 2, light0, light1, 0, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xdb, true, 2, light0, light1, 0, 0);
                     else
                         ++*count;
                 }
                 else
                 {
                     if (type == 1)
-                        pPasses->FUN_00b2c0b0(geometry, 0xe4, true, 2, light0, light1, 0, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xe4, true, 2, light0, light1, 0, 0);
                     else
                         ++*count;
                 }
@@ -2808,14 +2809,14 @@ int ShaderTarget::FUN_00b5e380(NiGeometry* geometry, ShadowSceneLight* light0, S
                 if (!d)
                 {
                     if (type == 1)
-                        pPasses->FUN_00b2c0b0(geometry, 0xd8, true, 2, light0, light1, 0, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xd8, true, 2, light0, light1, 0, 0);
                     else
                         ++*count;
                 }
                 else
                 {
                     if (type == 1)
-                        pPasses->FUN_00b2c0b0(geometry, 0xe1, true, 2, light0, light1, 0, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xe1, true, 2, light0, light1, 0, 0);
                     else
                         ++*count;
                 }
@@ -2833,14 +2834,14 @@ int ShaderTarget::FUN_00b5e380(NiGeometry* geometry, ShadowSceneLight* light0, S
                     if (!d)
                     {
                         if (type == 1)
-                            pPasses->FUN_00b2c0b0(geometry, 0xdc, true, 2, light0, light1, 0, 0);
+                            pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xdc, true, 2, light0, light1, 0, 0);
                         else
                             ++*count;
                     }
                     else
                     {
                         if (type == 1)
-                            pPasses->FUN_00b2c0b0(geometry, 0xe5, true, 2, light0, light1, 0, 0);
+                            pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xe5, true, 2, light0, light1, 0, 0);
                         else
                             ++*count;
                     }
@@ -2851,14 +2852,14 @@ int ShaderTarget::FUN_00b5e380(NiGeometry* geometry, ShadowSceneLight* light0, S
                 if (!d)
                 {
                     if (type == 1)
-                        pPasses->FUN_00b2c0b0(geometry, 0xde, true, 2, light0, light1, 0, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xde, true, 2, light0, light1, 0, 0);
                     else
                         ++*count;
                 }
                 else
                 {
                     if (type == 1)
-                        pPasses->FUN_00b2c0b0(geometry, 0xe7, true, 2, light0, light1, 0, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xe7, true, 2, light0, light1, 0, 0);
                     else
                         ++*count;
                 }
@@ -2871,14 +2872,14 @@ int ShaderTarget::FUN_00b5e380(NiGeometry* geometry, ShadowSceneLight* light0, S
                 if (!d)
                 {
                     if (type == 1)
-                        pPasses->FUN_00b2c0b0(geometry, 0xdd, true, 2, light0, light1, 0, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xdd, true, 2, light0, light1, 0, 0);
                     else
                         ++*count;
                 }
                 else
                 {
                     if (type == 1)
-                        pPasses->FUN_00b2c0b0(geometry, 0xe6, true, 2, light0, light1, 0, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xe6, true, 2, light0, light1, 0, 0);
                     else
                         ++*count;
                 }
@@ -2894,7 +2895,7 @@ int ShaderTarget::FUN_00b5e380(NiGeometry* geometry, ShadowSceneLight* light0, S
 namespace f3m_00b5ed10 {
 namespace fo3_b5ed10 {
 struct NiGeometry; struct ShadowSceneLight;
-struct PassArray { void FUN_00b2c0b0(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*); };
+struct PassArray { void BSShaderProperty_RenderPassArray_Add(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*); };
 struct ShaderTwoLightSelector
 {
     int unk00;
@@ -2918,7 +2919,7 @@ struct ShaderTwoLightSelector
                                     unsigned short* count, unsigned char type, unsigned short pass)
     {
         if (type == 1)
-            passes->FUN_00b2c0b0(geometry, pass, true, 2, light0, light1, 0, 0);
+            passes->BSShaderProperty_RenderPassArray_Add(geometry, pass, true, 2, light0, light1, 0, 0);
         else
             ++*count;
     }
@@ -3119,7 +3120,7 @@ namespace f3m_00b5b760 {
 class NiGeometry;
 class ShadowSceneLight;
 struct ShaderPassList {
-    void FUN_00b2c0b0(NiGeometry*, unsigned short, bool, unsigned char,
+    void BSShaderProperty_RenderPassArray_Add(NiGeometry*, unsigned short, bool, unsigned char,
                      ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*);
 };
 struct ShaderSelector {
@@ -3154,14 +3155,14 @@ int ShaderSelector::FUN_00b5b760(NiGeometry* geom, ShadowSceneLight* light, unsi
             if (c)
             {
                 if (type == 1)
-                    pPasses->FUN_00b2c0b0(geom, 0x5b, true, 1, light, 0, 0, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x5b, true, 1, light, 0, 0, 0);
                 else
                     ++*pusCount;
             }
             else
             {
                 if (type == 1)
-                    pPasses->FUN_00b2c0b0(geom, 0x5a, true, 1, light, 0, 0, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x5a, true, 1, light, 0, 0, 0);
                 else
                     ++*pusCount;
             }
@@ -3171,21 +3172,21 @@ int ShaderSelector::FUN_00b5b760(NiGeometry* geom, ShadowSceneLight* light, unsi
             if (c)
             {
                 if (type == 1)
-                    pPasses->FUN_00b2c0b0(geom, 0x59, true, 1, light, 0, 0, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x59, true, 1, light, 0, 0, 0);
                 else
                     ++*pusCount;
             }
             else if (!d)
             {
                 if (type == 1)
-                    pPasses->FUN_00b2c0b0(geom, 0x58, true, 1, light, 0, 0, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x58, true, 1, light, 0, 0, 0);
                 else
                     ++*pusCount;
             }
             else
             {
                 if (type == 1)
-                    pPasses->FUN_00b2c0b0(geom, 0x60, true, 1, light, 0, 0, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x60, true, 1, light, 0, 0, 0);
                 else
                     ++*pusCount;
             }
@@ -3198,14 +3199,14 @@ int ShaderSelector::FUN_00b5b760(NiGeometry* geom, ShadowSceneLight* light, unsi
             if (c)
             {
                 if (type == 1)
-                    pPasses->FUN_00b2c0b0(geom, 0x5f, true, 1, light, 0, 0, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x5f, true, 1, light, 0, 0, 0);
                 else
                     ++*pusCount;
             }
             else
             {
                 if (type == 1)
-                    pPasses->FUN_00b2c0b0(geom, 0x5e, true, 1, light, 0, 0, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x5e, true, 1, light, 0, 0, 0);
                 else
                     ++*pusCount;
             }
@@ -3215,14 +3216,14 @@ int ShaderSelector::FUN_00b5b760(NiGeometry* geom, ShadowSceneLight* light, unsi
             if (c)
             {
                 if (type == 1)
-                    pPasses->FUN_00b2c0b0(geom, 0x5d, true, 1, light, 0, 0, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x5d, true, 1, light, 0, 0, 0);
                 else
                     ++*pusCount;
             }
             else
             {
                 if (type == 1)
-                    pPasses->FUN_00b2c0b0(geom, 0x5c, true, 1, light, 0, 0, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x5c, true, 1, light, 0, 0, 0);
                 else
                     ++*pusCount;
             }
@@ -3326,13 +3327,13 @@ struct Manager0214
     RefObject* m_arr94[7];
     unsigned int unkB0, unkB4, unkB8;
     RefObject* m_arrBC[7];
-    RefObject* __thiscall FUN_00b62f60(void* buf, void* pField, const char* str, char* buf2);
-    void FUN_00b53bb0();
+    RefObject* __thiscall BSShader_CompileVertexShaderHLSL(void* buf, void* pField, const char* str, char* buf2);
+    void HairShader_LoadVertexShaders();
 };
 
 // @fnv 0x00bd0540
 // pdb: HairShader::LoadVertexShaders | HairShader.obj | fnv360_0822_retail, ustr, medium
-void Manager0214::FUN_00b53bb0()
+void Manager0214::HairShader_LoadVertexShaders()
 {
     Elem540 arrB[7];
     Elem540 arrA[7];
@@ -3453,7 +3454,7 @@ void Manager0214::FUN_00b53bb0()
         {
             FUN_00b62b90((void*)arrA[i].f00, bufB);
             FUN_00403230(bufA, 0x104, DAT_00ea2648, i);
-            RefObject* nv = FUN_00b62f60(bufB, &arrA[i].f04, DAT_00e2a544, bufA);
+            RefObject* nv = BSShader_CompileVertexShaderHLSL(bufB, &arrA[i].f04, DAT_00e2a544, bufA);
             RefObject* old = m_arr94[i];
             if (old != nv)
             {
@@ -3474,7 +3475,7 @@ void Manager0214::FUN_00b53bb0()
         {
             FUN_00b62b90((void*)arrB[i].f00, bufB);
             FUN_00403230(bufA, 0x104, DAT_00ea2638, i);
-            RefObject* nv = FUN_00b62f60(bufB, &arrB[i].f04, DAT_00e2a53c, bufA);
+            RefObject* nv = BSShader_CompileVertexShaderHLSL(bufB, &arrB[i].f04, DAT_00e2a53c, bufA);
             RefObject* old = m_arrBC[i];
             if (old != nv)
             {
@@ -3537,7 +3538,7 @@ struct PassView
     int unk5c;
     int unk60;
     int references;
-    void FUN_00888c10();
+    void NiPointer_OperatorAssign();
 };
 struct PassPtr
 {
@@ -3547,7 +3548,7 @@ struct PassPtr
     ~PassPtr()
     {
         if (ptr && --ptr->references == 0)
-            ptr->FUN_00888c10();
+            ptr->NiPointer_OperatorAssign();
     }
     void clear()
     {
@@ -3555,7 +3556,7 @@ struct PassPtr
         if (old)
         {
             if (--old->references == 0)
-                old->FUN_00888c10();
+                old->NiPointer_OperatorAssign();
             ptr = 0;
         }
     }
@@ -3633,11 +3634,12 @@ FUN_00b54360::~FUN_00b54360()
 }   // namespace f3m_00b54360
 
 // @f3 0x00b5e7e0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b5e7e0 {
 class NiGeometry;
 class ShadowSceneLight;
 struct ShaderPassList {
-    void FUN_00b2c0b0(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*);
+    void BSShaderProperty_RenderPassArray_Add(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*);
 };
 struct ShaderPassOwner
 {
@@ -3658,14 +3660,14 @@ struct ShaderPassOwner
     unsigned int unk38;
     ShaderPassList* pPasses;
     typedef ShaderPassList RPA;
-    int __thiscall FUN_00b5e7e0(NiGeometry* geom, ShadowSceneLight* l0, ShadowSceneLight* l1, ShadowSceneLight* l2,
+    int __thiscall BSShaderPPLightingProperty_AddAmbDiff3Pass_2x(NiGeometry* geom, ShadowSceneLight* l0, ShadowSceneLight* l1, ShadowSceneLight* l2,
                                  unsigned short* count, bool flag, bool* out, bool b8, bool b9, bool b10, bool b11,
                                  bool b12, bool b13, bool b14);
 };
 // @fnv 0x00bdc530
 // pdb: BSShaderPPLightingProperty::AddAmbDiff3Pass_2x | BSShaderPPLightingProperty_Passes_2x.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apGeom, apSunlight, apPtLight, apPtLight2, asCount, abUpdateList, abFirst, abSkinned, abGlowMap, abFacegenBlend, abMultitexture, abProjShadow, abParallax, abTreeBranch
-int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowSceneLight* apLight0,
+int __thiscall ShaderPassOwner::BSShaderPPLightingProperty_AddAmbDiff3Pass_2x(NiGeometry* apGeometry, ShadowSceneLight* apLight0,
                                               ShadowSceneLight* apLight1, ShadowSceneLight* apLight2,
                                               unsigned short* count, bool flag, bool* out, bool b8, bool b9, bool b10,
                                               bool b11, bool b12, bool b13, bool b14)
@@ -3684,7 +3686,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
                         {
                             if (flag == true)
                             {
-                                pPasses->FUN_00b2c0b0(apGeometry, 233, true, 3, apLight0, apLight1, apLight2, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 233, true, 3, apLight0, apLight1, apLight2, 0);
                             }
                             else
                                 ++*count;
@@ -3693,7 +3695,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
                         {
                             if (flag == true)
                             {
-                                pPasses->FUN_00b2c0b0(apGeometry, 241, true, 3, apLight0, apLight1, apLight2, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 241, true, 3, apLight0, apLight1, apLight2, 0);
                             }
                             else
                                 ++*count;
@@ -3705,7 +3707,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
                         {
                             if (flag == true)
                             {
-                                pPasses->FUN_00b2c0b0(apGeometry, 242, true, 3, apLight0, apLight1, apLight2, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 242, true, 3, apLight0, apLight1, apLight2, 0);
                             }
                             else
                                 ++*count;
@@ -3714,7 +3716,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
                         {
                             if (flag == true)
                             {
-                                pPasses->FUN_00b2c0b0(apGeometry, 250, true, 3, apLight0, apLight1, apLight2, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 250, true, 3, apLight0, apLight1, apLight2, 0);
                             }
                             else
                                 ++*count;
@@ -3727,7 +3729,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
                     {
                         if (flag == true)
                         {
-                            pPasses->FUN_00b2c0b0(apGeometry, 235, true, 3, apLight0, apLight1, apLight2, 0);
+                            pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 235, true, 3, apLight0, apLight1, apLight2, 0);
                         }
                         else
                             ++*count;
@@ -3736,7 +3738,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
                     {
                         if (flag == true)
                         {
-                            pPasses->FUN_00b2c0b0(apGeometry, 244, true, 3, apLight0, apLight1, apLight2, 0);
+                            pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 244, true, 3, apLight0, apLight1, apLight2, 0);
                         }
                         else
                             ++*count;
@@ -3749,7 +3751,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
                 {
                     if (flag == true)
                     {
-                        pPasses->FUN_00b2c0b0(apGeometry, 237, true, 3, apLight0, apLight1, apLight2, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 237, true, 3, apLight0, apLight1, apLight2, 0);
                     }
                     else
                         ++*count;
@@ -3758,7 +3760,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
                 {
                     if (flag == true)
                     {
-                        pPasses->FUN_00b2c0b0(apGeometry, 246, true, 3, apLight0, apLight1, apLight2, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 246, true, 3, apLight0, apLight1, apLight2, 0);
                     }
                     else
                         ++*count;
@@ -3775,7 +3777,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
                 {
                     if (flag == true)
                     {
-                        pPasses->FUN_00b2c0b0(apGeometry, 234, true, 3, apLight0, apLight1, apLight2, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 234, true, 3, apLight0, apLight1, apLight2, 0);
                     }
                     else
                         ++*count;
@@ -3784,7 +3786,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
                 {
                     if (flag == true)
                     {
-                        pPasses->FUN_00b2c0b0(apGeometry, 243, true, 3, apLight0, apLight1, apLight2, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 243, true, 3, apLight0, apLight1, apLight2, 0);
                     }
                     else
                         ++*count;
@@ -3796,7 +3798,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
                 {
                     if (flag == true)
                     {
-                        pPasses->FUN_00b2c0b0(apGeometry, 236, true, 3, apLight0, apLight1, apLight2, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 236, true, 3, apLight0, apLight1, apLight2, 0);
                     }
                     else
                         ++*count;
@@ -3805,7 +3807,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
                 {
                     if (flag == true)
                     {
-                        pPasses->FUN_00b2c0b0(apGeometry, 245, true, 3, apLight0, apLight1, apLight2, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 245, true, 3, apLight0, apLight1, apLight2, 0);
                     }
                     else
                         ++*count;
@@ -3825,7 +3827,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
                 {
                     if (flag == true)
                     {
-                        pPasses->FUN_00b2c0b0(apGeometry, 238, true, 3, apLight0, apLight1, apLight2, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 238, true, 3, apLight0, apLight1, apLight2, 0);
                     }
                     else
                         ++*count;
@@ -3834,7 +3836,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
                 {
                     if (flag == true)
                     {
-                        pPasses->FUN_00b2c0b0(apGeometry, 247, true, 3, apLight0, apLight1, apLight2, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 247, true, 3, apLight0, apLight1, apLight2, 0);
                     }
                     else
                         ++*count;
@@ -3846,7 +3848,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
                 {
                     if (flag == true)
                     {
-                        pPasses->FUN_00b2c0b0(apGeometry, 240, true, 3, apLight0, apLight1, apLight2, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 240, true, 3, apLight0, apLight1, apLight2, 0);
                     }
                     else
                         ++*count;
@@ -3855,7 +3857,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
                 {
                     if (flag == true)
                     {
-                        pPasses->FUN_00b2c0b0(apGeometry, 249, true, 3, apLight0, apLight1, apLight2, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 249, true, 3, apLight0, apLight1, apLight2, 0);
                     }
                     else
                         ++*count;
@@ -3872,7 +3874,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
             {
                 if (flag == true)
                 {
-                    pPasses->FUN_00b2c0b0(apGeometry, 239, true, 3, apLight0, apLight1, apLight2, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 239, true, 3, apLight0, apLight1, apLight2, 0);
                 }
                 else
                     ++*count;
@@ -3881,7 +3883,7 @@ int __thiscall ShaderPassOwner::FUN_00b5e7e0(NiGeometry* apGeometry, ShadowScene
             {
                 if (flag == true)
                 {
-                    pPasses->FUN_00b2c0b0(apGeometry, 248, true, 3, apLight0, apLight1, apLight2, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(apGeometry, 248, true, 3, apLight0, apLight1, apLight2, 0);
                 }
                 else
                     ++*count;
@@ -3903,7 +3905,7 @@ struct BSShaderProperty
 {
     struct ShaderPassList
     {
-        void FUN_00b2c0b0(NiGeometry* geom, unsigned short pass, bool enabled, unsigned char numLights, ShadowSceneLight* l0,
+        void BSShaderProperty_RenderPassArray_Add(NiGeometry* geom, unsigned short pass, bool enabled, unsigned char numLights, ShadowSceneLight* l0,
                  ShadowSceneLight* l1, ShadowSceneLight* l2, ShadowSceneLight* l3);
     };
 };
@@ -3952,14 +3954,14 @@ int ShaderPassBuilder::FUN_00b5f7e0(NiGeometry* geometry, ShadowSceneLight* ligh
                     if (!e)
                     {
                         if (type == 1)
-                            pPasses->FUN_00b2c0b0(geometry, 0xac, true, 2, light0, light1, 0, 0);
+                            pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xac, true, 2, light0, light1, 0, 0);
                         else
                             ++*count;
                     }
                     else
                     {
                         if (type == 1)
-                            pPasses->FUN_00b2c0b0(geometry, 0xb7, true, 2, light0, light1, 0, 0);
+                            pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xb7, true, 2, light0, light1, 0, 0);
                         else
                             ++*count;
                     }
@@ -3969,14 +3971,14 @@ int ShaderPassBuilder::FUN_00b5f7e0(NiGeometry* geometry, ShadowSceneLight* ligh
                     if (!e)
                     {
                         if (type == 1)
-                            pPasses->FUN_00b2c0b0(geometry, 0xb0, true, 1, light0, 0, 0, 0);
+                            pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xb0, true, 1, light0, 0, 0, 0);
                         else
                             ++*count;
                     }
                     else
                     {
                         if (type == 1)
-                            pPasses->FUN_00b2c0b0(geometry, 0xbb, true, 1, light0, 0, 0, 0);
+                            pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xbb, true, 1, light0, 0, 0, 0);
                         else
                             ++*count;
                     }
@@ -3996,14 +3998,14 @@ int ShaderPassBuilder::FUN_00b5f7e0(NiGeometry* geometry, ShadowSceneLight* ligh
                             if (!h)
                             {
                                 if (type == 1)
-                                    pPasses->FUN_00b2c0b0(geometry, 0xab, true, 2, light0, light1, 0, 0);
+                                    pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xab, true, 2, light0, light1, 0, 0);
                                 else
                                     ++*count;
                             }
                             else
                             {
                                 if (type == 1)
-                                    pPasses->FUN_00b2c0b0(geometry, 0xad, true, 2, light0, light1, 0, 0);
+                                    pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xad, true, 2, light0, light1, 0, 0);
                                 else
                                     ++*count;
                             }
@@ -4011,7 +4013,7 @@ int ShaderPassBuilder::FUN_00b5f7e0(NiGeometry* geometry, ShadowSceneLight* ligh
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geometry, 0xb5, true, 2, light0, light1, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xb5, true, 2, light0, light1, 0, 0);
                             else
                                 ++*count;
                         }
@@ -4023,14 +4025,14 @@ int ShaderPassBuilder::FUN_00b5f7e0(NiGeometry* geometry, ShadowSceneLight* ligh
                             if (!h)
                             {
                                 if (type == 1)
-                                    pPasses->FUN_00b2c0b0(geometry, 0xb6, true, 2, light0, light1, 0, 0);
+                                    pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xb6, true, 2, light0, light1, 0, 0);
                                 else
                                     ++*count;
                             }
                             else
                             {
                                 if (type == 1)
-                                    pPasses->FUN_00b2c0b0(geometry, 0xb8, true, 2, light0, light1, 0, 0);
+                                    pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xb8, true, 2, light0, light1, 0, 0);
                                 else
                                     ++*count;
                             }
@@ -4038,7 +4040,7 @@ int ShaderPassBuilder::FUN_00b5f7e0(NiGeometry* geometry, ShadowSceneLight* ligh
                         else
                         {
                             if (type == 1)
-                                pPasses->FUN_00b2c0b0(geometry, 0xc0, true, 2, light0, light1, 0, 0);
+                                pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xc0, true, 2, light0, light1, 0, 0);
                             else
                                 ++*count;
                         }
@@ -4049,14 +4051,14 @@ int ShaderPassBuilder::FUN_00b5f7e0(NiGeometry* geometry, ShadowSceneLight* ligh
                     if (!e)
                     {
                         if (type == 1)
-                            pPasses->FUN_00b2c0b0(geometry, 0xaf, true, 2, light0, light1, 0, 0);
+                            pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xaf, true, 2, light0, light1, 0, 0);
                         else
                             ++*count;
                     }
                     else
                     {
                         if (type == 1)
-                            pPasses->FUN_00b2c0b0(geometry, 0xba, true, 2, light0, light1, 0, 0);
+                            pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xba, true, 2, light0, light1, 0, 0);
                         else
                             ++*count;
                     }
@@ -4073,14 +4075,14 @@ int ShaderPassBuilder::FUN_00b5f7e0(NiGeometry* geometry, ShadowSceneLight* ligh
                 if (!e)
                 {
                     if (type == 1)
-                        pPasses->FUN_00b2c0b0(geometry, 0xb2, true, 2, light0, light1, 0, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xb2, true, 2, light0, light1, 0, 0);
                     else
                         ++*count;
                 }
                 else
                 {
                     if (type == 1)
-                        pPasses->FUN_00b2c0b0(geometry, 0xbd, true, 2, light0, light1, 0, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xbd, true, 2, light0, light1, 0, 0);
                     else
                         ++*count;
                 }
@@ -4095,14 +4097,14 @@ int ShaderPassBuilder::FUN_00b5f7e0(NiGeometry* geometry, ShadowSceneLight* ligh
                     if (!h)
                     {
                         if (type == 1)
-                            pPasses->FUN_00b2c0b0(geometry, 0xb1, true, 2, light0, light1, 0, 0);
+                            pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xb1, true, 2, light0, light1, 0, 0);
                         else
                             ++*count;
                     }
                     else
                     {
                         if (type == 1)
-                            pPasses->FUN_00b2c0b0(geometry, 0xb3, true, 2, light0, light1, 0, 0);
+                            pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xb3, true, 2, light0, light1, 0, 0);
                         else
                             ++*count;
                     }
@@ -4112,14 +4114,14 @@ int ShaderPassBuilder::FUN_00b5f7e0(NiGeometry* geometry, ShadowSceneLight* ligh
                     if (!h)
                     {
                         if (type == 1)
-                            pPasses->FUN_00b2c0b0(geometry, 0xbc, true, 2, light0, light1, 0, 0);
+                            pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xbc, true, 2, light0, light1, 0, 0);
                         else
                             ++*count;
                     }
                     else
                     {
                         if (type == 1)
-                            pPasses->FUN_00b2c0b0(geometry, 0xbe, true, 2, light0, light1, 0, 0);
+                            pPasses->BSShaderProperty_RenderPassArray_Add(geometry, 0xbe, true, 2, light0, light1, 0, 0);
                         else
                             ++*count;
                     }
@@ -4142,7 +4144,7 @@ struct NiGeometry;
 struct ShadowSceneLight;
 struct PassArray
 {
-    void FUN_00b2c0b0(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*);
+    void BSShaderProperty_RenderPassArray_Add(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*);
 };
 struct ShaderPassSelector
 {
@@ -4162,12 +4164,12 @@ struct ShaderPassSelector
     unsigned int unk34;
     unsigned int unk38;
     PassArray* pPasses;
-    int FUN_00b5fce0(NiGeometry* geom, ShadowSceneLight* light0, ShadowSceneLight* light1, unsigned short* count, unsigned char type, bool* out, bool a, bool b, bool c, bool d, bool e);
+    int BSShaderPPLightingProperty_AddDiffusePt2Pass_2x(NiGeometry* geom, ShadowSceneLight* light0, ShadowSceneLight* light1, unsigned short* count, unsigned char type, bool* out, bool a, bool b, bool c, bool d, bool e);
 };
 // @fnv 0x00bdda20
 // pdb: BSShaderPPLightingProperty::AddDiffusePt2Pass_2x | BSShaderPPLightingProperty_Passes_2x.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apGeom, apPtLight1, apPtLight2, asCount, abUpdateList, abFirst, abSkinned, abFacegenBlend, abMultitexture, abParallax, abTreeBranch
-int ShaderPassSelector::FUN_00b5fce0(NiGeometry* geom, ShadowSceneLight* light0, ShadowSceneLight* light1,
+int ShaderPassSelector::BSShaderPPLightingProperty_AddDiffusePt2Pass_2x(NiGeometry* geom, ShadowSceneLight* light0, ShadowSceneLight* light1,
                                      unsigned short* count, unsigned char type, bool* out, bool a, bool b, bool c,
                                      bool d, bool e)
 {
@@ -4181,7 +4183,7 @@ int ShaderPassSelector::FUN_00b5fce0(NiGeometry* geom, ShadowSceneLight* light0,
                 {
                     if (type == 1)
                     {
-                        ((PassArray*)pPasses)->FUN_00b2c0b0(geom, 0x132, *out, 2, light0, light1, 0, 0);
+                        ((PassArray*)pPasses)->BSShaderProperty_RenderPassArray_Add(geom, 0x132, *out, 2, light0, light1, 0, 0);
                     }
                     else
                     {
@@ -4192,7 +4194,7 @@ int ShaderPassSelector::FUN_00b5fce0(NiGeometry* geom, ShadowSceneLight* light0,
                 {
                     if (type == 1)
                     {
-                        ((PassArray*)pPasses)->FUN_00b2c0b0(geom, 0x137, *out, 2, light0, light1, 0, 0);
+                        ((PassArray*)pPasses)->BSShaderProperty_RenderPassArray_Add(geom, 0x137, *out, 2, light0, light1, 0, 0);
                     }
                     else
                     {
@@ -4204,7 +4206,7 @@ int ShaderPassSelector::FUN_00b5fce0(NiGeometry* geom, ShadowSceneLight* light0,
             {
                 if (type == 1)
                 {
-                    ((PassArray*)pPasses)->FUN_00b2c0b0(geom, 0x134, *out, 2, light0, light1, 0, 0);
+                    ((PassArray*)pPasses)->BSShaderProperty_RenderPassArray_Add(geom, 0x134, *out, 2, light0, light1, 0, 0);
                 }
                 else
                 {
@@ -4216,7 +4218,7 @@ int ShaderPassSelector::FUN_00b5fce0(NiGeometry* geom, ShadowSceneLight* light0,
         {
             if (type == 1)
             {
-                ((PassArray*)pPasses)->FUN_00b2c0b0(geom, 0x133, *out, 2, light0, light1, 0, 0);
+                ((PassArray*)pPasses)->BSShaderProperty_RenderPassArray_Add(geom, 0x133, *out, 2, light0, light1, 0, 0);
             }
             else
             {
@@ -4232,7 +4234,7 @@ int ShaderPassSelector::FUN_00b5fce0(NiGeometry* geom, ShadowSceneLight* light0,
             {
                 if (type == 1)
                 {
-                    ((PassArray*)pPasses)->FUN_00b2c0b0(geom, 0x135, *out, 2, light0, light1, 0, 0);
+                    ((PassArray*)pPasses)->BSShaderProperty_RenderPassArray_Add(geom, 0x135, *out, 2, light0, light1, 0, 0);
                 }
                 else
                 {
@@ -4244,7 +4246,7 @@ int ShaderPassSelector::FUN_00b5fce0(NiGeometry* geom, ShadowSceneLight* light0,
         {
             if (type == 1)
             {
-                ((PassArray*)pPasses)->FUN_00b2c0b0(geom, 0x136, *out, 2, light0, light1, 0, 0);
+                ((PassArray*)pPasses)->BSShaderProperty_RenderPassArray_Add(geom, 0x136, *out, 2, light0, light1, 0, 0);
             }
             else
             {
@@ -4265,7 +4267,7 @@ class NiGeometry;
 class ShadowSceneLight;
 struct Passes
 {
-    void FUN_00b2c0b0(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*,
+    void BSShaderProperty_RenderPassArray_Add(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*,
                       ShadowSceneLight*, ShadowSceneLight*);
 };
 struct Shader
@@ -4307,7 +4309,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 0x96, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 0x96, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -4318,7 +4320,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 0xa1, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 0xa1, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -4332,7 +4334,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 0x9a, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 0x9a, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -4343,7 +4345,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 0xa5, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 0xa5, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -4367,7 +4369,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                             {
                                 if (type == 1)
                                 {
-                                    passes->FUN_00b2c0b0(geom, 0x95, true, 1, light, 0, 0, 0);
+                                    passes->BSShaderProperty_RenderPassArray_Add(geom, 0x95, true, 1, light, 0, 0, 0);
                                 }
                                 else
                                 {
@@ -4378,7 +4380,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                             {
                                 if (type == 1)
                                 {
-                                    passes->FUN_00b2c0b0(geom, 0x97, true, 1, light, 0, 0, 0);
+                                    passes->BSShaderProperty_RenderPassArray_Add(geom, 0x97, true, 1, light, 0, 0, 0);
                                 }
                                 else
                                 {
@@ -4390,7 +4392,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                         {
                             if (type == 1)
                             {
-                                passes->FUN_00b2c0b0(geom, 0x9f, true, 1, light, 0, 0, 0);
+                                passes->BSShaderProperty_RenderPassArray_Add(geom, 0x9f, true, 1, light, 0, 0, 0);
                             }
                             else
                             {
@@ -4406,7 +4408,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                             {
                                 if (type == 1)
                                 {
-                                    passes->FUN_00b2c0b0(geom, 0xa0, true, 1, light, 0, 0, 0);
+                                    passes->BSShaderProperty_RenderPassArray_Add(geom, 0xa0, true, 1, light, 0, 0, 0);
                                 }
                                 else
                                 {
@@ -4417,7 +4419,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                             {
                                 if (type == 1)
                                 {
-                                    passes->FUN_00b2c0b0(geom, 0xa2, true, 1, light, 0, 0, 0);
+                                    passes->BSShaderProperty_RenderPassArray_Add(geom, 0xa2, true, 1, light, 0, 0, 0);
                                 }
                                 else
                                 {
@@ -4429,7 +4431,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                         {
                             if (type == 1)
                             {
-                                passes->FUN_00b2c0b0(geom, 0xaa, true, 1, light, 0, 0, 0);
+                                passes->BSShaderProperty_RenderPassArray_Add(geom, 0xaa, true, 1, light, 0, 0, 0);
                             }
                             else
                             {
@@ -4444,7 +4446,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 0x99, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 0x99, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -4455,7 +4457,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 0xa4, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 0xa4, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -4476,7 +4478,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                 {
                     if (type == 1)
                     {
-                        passes->FUN_00b2c0b0(geom, 0x9c, true, 1, light, 0, 0, 0);
+                        passes->BSShaderProperty_RenderPassArray_Add(geom, 0x9c, true, 1, light, 0, 0, 0);
                     }
                     else
                     {
@@ -4487,7 +4489,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                 {
                     if (type == 1)
                     {
-                        passes->FUN_00b2c0b0(geom, 0xa7, true, 1, light, 0, 0, 0);
+                        passes->BSShaderProperty_RenderPassArray_Add(geom, 0xa7, true, 1, light, 0, 0, 0);
                     }
                     else
                     {
@@ -4506,7 +4508,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 0x9b, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 0x9b, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -4517,7 +4519,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 0x9d, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 0x9d, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -4531,7 +4533,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 0xa6, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 0xa6, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -4542,7 +4544,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 0xa8, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 0xa8, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -4559,7 +4561,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
 }   // namespace f3m_00b5f310
 
 // @f3 0x00b583a0
-// Proposed name (inferred, low confidence): SpeedTreeBranchShader::CreateConstantMaps
+// name: inferred, medium confidence (two separate readings agree): SpeedTreeBranchShader::CreateConstantMaps
 namespace f3m_00b583a0 {
 namespace task0250 {
 void* __cdecl FUN_0089eb90(unsigned int size);
@@ -4640,11 +4642,11 @@ struct Shader0250
     NiPointer<FUN_00886f30> m_spCurrPixelConstantMap;
     NiPointer<FUN_00886f30> m_spCurrVertexConstantMap;
 
-    void FUN_00b583a0();
+    void SpeedTreeBranchShader_CreateConstantMaps();
 };
 
 // @fnv 0x00bd4d30
-void Shader0250::FUN_00b583a0()
+void Shader0250::SpeedTreeBranchShader_CreateConstantMaps()
 {
     if (m_spSecondShaderConstantMap == 0)
         m_spSecondShaderConstantMap = new FUN_00886f30(m_pD3DDevice, 0);
@@ -4661,7 +4663,7 @@ void Shader0250::FUN_00b583a0()
 
 // @f3 0x00b45d40
 namespace f3_0227 {
-struct Heap0227 { void* FUN_0086b930(unsigned int); };
+struct Heap0227 { void* MemoryManager_Allocate(unsigned int); };
 extern Heap0227 DAT_01090a78;
 void* __cdecl FUN_0089eb90(unsigned int);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -4730,7 +4732,7 @@ struct Vec
     float x, y, z, w;
     static void* operator new[](unsigned n)
     {
-        return DAT_01090a78.FUN_0086b930(n);
+        return DAT_01090a78.MemoryManager_Allocate(n);
     }
 };
 struct IntElement
@@ -4738,7 +4740,7 @@ struct IntElement
     void* value;
     static void* operator new[](unsigned n)
     {
-        return DAT_01090a78.FUN_0086b930(n);
+        return DAT_01090a78.MemoryManager_Allocate(n);
     }
 };
 struct FUN_00ad3a50
@@ -4768,9 +4770,9 @@ struct FUN_00b28610
         return FUN_0089eb90(size);
     }
     int u00, u04, u08, u0c, u10, u14, u18, u1c, u20, u24, u28;
-    void FUN_0083d070(bool);
-    void FUN_0083cf80(int, int, unsigned, int);
-    void FUN_0083ca40(int, int, int, int, int, int, int);
+    void NiAdditionalGeometryData_SetDataBlockCount(bool);
+    void NiAdditionalGeometryData_SetDataBlock(int, int, unsigned, int);
+    void NiAdditionalGeometryData_SetDataStream(int, int, int, int, int, int, int);
 };
 struct Owner
 {
@@ -4847,7 +4849,7 @@ struct Geometry : Ref
     {
         return FUN_0089eb90(size);
     }
-    void FUN_004236f0(Ref*);
+    void NiAVObject_AttachProperty(Ref*);
 };
 struct FUN_00b8e660 : Geometry
 {
@@ -4897,7 +4899,7 @@ struct FUN_00ad3a80 : Ref
     }
 };
 extern int DAT_0116efb0;
-void __cdecl FUN_00ade300(Geometry*, int, int);
+void __cdecl BSShaderManager_PrepareObject(Geometry*, int, int);
 struct FUN_00b45d40
 {
     Ptr<Geometry> geometry;
@@ -4909,7 +4911,7 @@ struct FUN_00b45d40
     FUN_00ad3a50 member;
     int arg;
     FUN_00b45d40(Source*, int, bool);
-    void FUN_00b459e0();
+    void DistantLODGroup_UpdateGroupBound();
 };
 // @fnv 0x00bd6190
 // pdb: DistantLODGroup::DistantLODGroup | DistantLODGroup.obj | fnv360_0822_retail, call_gap, medium
@@ -4937,7 +4939,7 @@ FUN_00b45d40::FUN_00b45d40(Source* src, int argValue, bool flag)
         indices[index].value = 0;
     }
     count = 0;
-    FUN_00b459e0();
+    DistantLODGroup_UpdateGroupBound();
     geometry = (Geometry*)0;
     int data = src->data;
     if (src->mode == 1)
@@ -4946,9 +4948,9 @@ FUN_00b45d40::FUN_00b45d40(Source* src, int argValue, bool flag)
         geometry = new FUN_00b8e870(data);
     Ref* prop = DAT_0116efb0 < 2 ? src->prop2 : src->prop1;
     if (prop)
-        geometry->FUN_004236f0(prop);
+        geometry->NiAVObject_AttachProperty(prop);
     if (src->prop3)
-        geometry->FUN_004236f0(src->prop3);
+        geometry->NiAVObject_AttachProperty(src->prop3);
     FUN_00ad3a80* shader = new FUN_00ad3a80;
     shader->texture = src->texture;
     shader->parent = this;
@@ -4976,17 +4978,17 @@ FUN_00b45d40::FUN_00b45d40(Source* src, int argValue, bool flag)
             shader->dirty = 0;
         shader->flags24 &= ~0x2000;
     }
-    geometry->FUN_004236f0(shader);
+    geometry->NiAVObject_AttachProperty(shader);
     property = shader;
-    FUN_00ade300(geometry, 0, 0);
+    BSShaderManager_PrepareObject(geometry, 0, 0);
     Owner* owner = geometry->owner;
     if (!owner || !owner->program)
     {
         int total = src->multiplier * src->count;
         FUN_00b28610* program = new FUN_00b28610(total, true);
-        program->FUN_0083d070(true);
-        program->FUN_0083cf80(0, src->indices, total * 4, 0);
-        program->FUN_0083ca40(0, 0, 0, 1, total, 4, 4);
+        program->NiAdditionalGeometryData_SetDataBlockCount(true);
+        program->NiAdditionalGeometryData_SetDataBlock(0, src->indices, total * 4, 0);
+        program->NiAdditionalGeometryData_SetDataStream(0, 0, 0, 1, total, 4, 4);
         geometry->owner->FUN_00831580(program);
     }
 }
@@ -5109,13 +5111,14 @@ FUN_00b5a2a0::~FUN_00b5a2a0()
 }   // namespace f3m_00b5a2a0
 
 // @f3 0x00b5ba60
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b5ba60 {
 namespace task0256 {
 struct NiGeometry;
 struct ShadowSceneLight;
 struct PassArray9840
 {
-    void __thiscall FUN_00b2c0b0(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*,
+    void __thiscall BSShaderProperty_RenderPassArray_Add(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*,
                                  ShadowSceneLight*, ShadowSceneLight*);
 };
 struct Shader9840
@@ -5136,14 +5139,14 @@ struct Shader9840
     void* field34;
     void* field38;
     PassArray9840* passes;
-    int __thiscall FUN_00b5ba60(NiGeometry*, ShadowSceneLight*, unsigned short*, unsigned char, bool&, bool, bool, bool,
+    int __thiscall BSShaderPPLightingProperty_AddDiffusePass_1x(NiGeometry*, ShadowSceneLight*, unsigned short*, unsigned char, bool&, bool, bool, bool,
                                 bool);
 };
 // Chooses a pass index from the boolean flags and type, calls the pass array for type 1 or increments count otherwise, then clears out and returns 0.
 // @fnv 0x00bd9840
 // pdb: BSShaderPPLightingProperty::AddDiffusePass_1x | BSShaderPPLightingProperty_Passes_1x.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apGeom, apLight, asCount, abUpdateList, abFirst, abSkinned, abPointLight, abMultitexture, abTreeBranch
-int Shader9840::FUN_00b5ba60(NiGeometry* geometry, ShadowSceneLight* light, unsigned short* count, unsigned char type,
+int Shader9840::BSShaderPPLightingProperty_AddDiffusePass_1x(NiGeometry* geometry, ShadowSceneLight* light, unsigned short* count, unsigned char type,
                              bool& out, bool a, bool b, bool c, bool d)
 {
     if (!a)
@@ -5154,7 +5157,7 @@ int Shader9840::FUN_00b5ba60(NiGeometry* geometry, ShadowSceneLight* light, unsi
             {
                 if (type == 1)
                 {
-                    passes->FUN_00b2c0b0(geometry, 300, out, 1, light, 0, 0, 0);
+                    passes->BSShaderProperty_RenderPassArray_Add(geometry, 300, out, 1, light, 0, 0, 0);
                 }
                 else
                 {
@@ -5165,7 +5168,7 @@ int Shader9840::FUN_00b5ba60(NiGeometry* geometry, ShadowSceneLight* light, unsi
             {
                 if (type == 1)
                 {
-                    passes->FUN_00b2c0b0(geometry, 304, out, 1, light, 0, 0, 0);
+                    passes->BSShaderProperty_RenderPassArray_Add(geometry, 304, out, 1, light, 0, 0, 0);
                 }
                 else
                 {
@@ -5179,7 +5182,7 @@ int Shader9840::FUN_00b5ba60(NiGeometry* geometry, ShadowSceneLight* light, unsi
             {
                 if (type == 1)
                 {
-                    passes->FUN_00b2c0b0(geometry, 301, out, 1, light, 0, 0, 0);
+                    passes->BSShaderProperty_RenderPassArray_Add(geometry, 301, out, 1, light, 0, 0, 0);
                 }
                 else
                 {
@@ -5190,7 +5193,7 @@ int Shader9840::FUN_00b5ba60(NiGeometry* geometry, ShadowSceneLight* light, unsi
             {
                 if (type == 1)
                 {
-                    passes->FUN_00b2c0b0(geometry, 305, out, 1, light, 0, 0, 0);
+                    passes->BSShaderProperty_RenderPassArray_Add(geometry, 305, out, 1, light, 0, 0, 0);
                 }
                 else
                 {
@@ -5205,7 +5208,7 @@ int Shader9840::FUN_00b5ba60(NiGeometry* geometry, ShadowSceneLight* light, unsi
         {
             if (type == 1)
             {
-                passes->FUN_00b2c0b0(geometry, 302, out, 1, light, 0, 0, 0);
+                passes->BSShaderProperty_RenderPassArray_Add(geometry, 302, out, 1, light, 0, 0, 0);
             }
             else
             {
@@ -5216,7 +5219,7 @@ int Shader9840::FUN_00b5ba60(NiGeometry* geometry, ShadowSceneLight* light, unsi
         {
             if (type == 1)
             {
-                passes->FUN_00b2c0b0(geometry, 303, out, 1, light, 0, 0, 0);
+                passes->BSShaderProperty_RenderPassArray_Add(geometry, 303, out, 1, light, 0, 0, 0);
             }
             else
             {
@@ -5233,6 +5236,7 @@ int Shader9840::FUN_00b5ba60(NiGeometry* geometry, ShadowSceneLight* light, unsi
 }   // namespace f3m_00b5ba60
 
 // @f3 0x00b47b50
+// name: medium confidence, the symbol link and a separate reading agree
 namespace fo3_b47b50 {
 struct StrArray
 {
@@ -5242,14 +5246,14 @@ struct StrArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_00555790(unsigned int);
-    void FUN_005b3880(unsigned int, char*&);
+    void NiTArray_SetSize_4(unsigned int);
+    void NiTArray_SetAt_5(unsigned int, char*&);
     unsigned int Add(char* item)
     {
         unsigned int idx = m_usSize;
         if (idx >= m_usMaxSize)
-            FUN_00555790(idx + m_usGrowBy);
-        FUN_005b3880(idx, item);
+            NiTArray_SetSize_4(idx + m_usGrowBy);
+        NiTArray_SetAt_5(idx, item);
         return idx;
     }
 };
@@ -5267,13 +5271,13 @@ struct DebugStrGlobal
     char* pData;
 };
 extern DebugStrGlobal DAT_01177d54;
-char* __cdecl FUN_00847b50(char*);
-char* __cdecl FUN_00847e20(const char*, void*);
-char* __cdecl FUN_00847b90(const char*, bool);
+char* __cdecl NiGetViewerString_3(char*);
+char* __cdecl NiGetViewerString_6(const char*, void*);
+char* __cdecl NiGetViewerString(const char*, bool);
 
 struct ShaderBase_00b690d0
 {
-    void FUN_00aec6a0(StrArray* arr);
+    void BSShaderPPLightingProperty_GetViewerStrings(StrArray* arr);
 };
 struct TerrainShader : ShaderBase_00b690d0
 {
@@ -5377,21 +5381,21 @@ struct TerrainShader : ShaderBase_00b690d0
     {
         return (flags24 & mask) > 0;
     }
-    void FUN_00b47b50(StrArray* arr);
+    void HairShaderProperty_GetViewerStrings(StrArray* arr);
 };
 
 // Appends base debug info plus height map, light flags and point-light status strings to arr.
 // @fnv 0x00bc4460
 // pdb: HairShaderProperty::GetViewerStrings | HairShaderProperty.obj | fnv360_0822_retail, ustr, low, conflict (skyrim: BSLightingShaderMaterialMultiLayerParallax::ComputeCRC32)
 // pdb params: apStrings
-void TerrainShader::FUN_00b47b50(StrArray* arr)
+void TerrainShader::HairShaderProperty_GetViewerStrings(StrArray* arr)
 {
-    FUN_00aec6a0(arr);
-    arr->Add(FUN_00847b50(DAT_01177d54.pData));
-    arr->Add(FUN_00847e20("height map", m_kTerrainTexture));
-    arr->Add(FUN_00847b90("primary light is point", GetFlag(0x80)));
-    arr->Add(FUN_00847b90("second light", GetFlag(0x100)));
-    arr->Add(FUN_00847b90("third light", GetFlag(0x200)));
+    BSShaderPPLightingProperty_GetViewerStrings(arr);
+    arr->Add(NiGetViewerString_3(DAT_01177d54.pData));
+    arr->Add(NiGetViewerString_6("height map", m_kTerrainTexture));
+    arr->Add(NiGetViewerString("primary light is point", GetFlag(0x80)));
+    arr->Add(NiGetViewerString("second light", GetFlag(0x100)));
+    arr->Add(NiGetViewerString("third light", GetFlag(0x200)));
 }
 
 
@@ -5405,7 +5409,7 @@ struct RGBWords { unsigned int r,g,b; };
 extern RGBWords DAT_00f73220;
 extern int DAT_0116efb0;
 extern unsigned int DAT_01177cd0;
-struct Bd9120Allocator { void* FUN_0086b930(unsigned int); };
+struct Bd9120Allocator { void* MemoryManager_Allocate(unsigned int); };
 extern Bd9120Allocator DAT_01090a78;
 struct CountedRef
 {
@@ -5441,7 +5445,7 @@ struct PassView
     int unk5c;
     int unk60;
     int references;
-    void FUN_00888c10();
+    void NiPointer_OperatorAssign();
 };
 struct PassPtr
 {
@@ -5451,7 +5455,7 @@ struct PassPtr
     ~PassPtr()
     {
         if (ptr && --ptr->references == 0)
-            ptr->FUN_00888c10();
+            ptr->NiPointer_OperatorAssign();
     }
     void clear()
     {
@@ -5459,7 +5463,7 @@ struct PassPtr
         if (old)
         {
             if (--old->references == 0)
-                old->FUN_00888c10();
+                old->NiPointer_OperatorAssign();
             ptr = 0;
         }
     }
@@ -5557,7 +5561,7 @@ struct BoltAllocElem
     float x, y, z, w;
     static void* operator new[](unsigned int bytes)
     {
-        return DAT_01090a78.FUN_0086b930(bytes);
+        return DAT_01090a78.MemoryManager_Allocate(bytes);
     }
 };
 
@@ -5798,26 +5802,26 @@ struct TargetBeam
     int unk188;
     BeamPtr vertex;
     BeamPtr pixel;
-    RefObject* FUN_00b62f60(const char*, unsigned int*, const char*, const char*);
-    RefObject* FUN_00b636d0(const char*, unsigned int*, const char*, const char*);
-    void FUN_00b42a40();
+    RefObject* BSShader_CompileVertexShaderHLSL(const char*, unsigned int*, const char*, const char*);
+    RefObject* BSShader_CompilePixelShaderHLSL(const char*, unsigned int*, const char*, const char*);
+    void BoltShader_LoadShaders();
 };
 // Builds source and binary paths for the beam vertex and pixel shaders and assigns the compiled shader objects to vertex and pixel.
 // @fnv 0x00bc4680
 // pdb: BoltShader::LoadShaders | BoltShader.obj | fnv360_0822_retail, ustr, medium
-void TargetBeam::FUN_00b42a40()
+void TargetBeam::BoltShader_LoadShaders()
 {
     BeamDesc vertexDesc("bolt\\v\\bolt.v.hlsl");
     char sourcePath[260];
     char binaryPath[260];
     FUN_00b62b90(vertexDesc.file, sourcePath);
     FUN_00403230(binaryPath, 260, "BOLT.vso");
-    vertex.Assign(FUN_00b62f60(sourcePath, &vertexDesc.count, "vs_1_1", binaryPath));
+    vertex.Assign(BSShader_CompileVertexShaderHLSL(sourcePath, &vertexDesc.count, "vs_1_1", binaryPath));
     const char* profile = FUN_00ad5850(true);
     BeamDesc pixelDesc("bolt\\p\\bolt.p.hlsl");
     FUN_00b62b90(pixelDesc.file, sourcePath);
     FUN_00403230(binaryPath, 260, "BOLT.pso");
-    pixel.Assign(FUN_00b636d0(sourcePath, &pixelDesc.count, profile, binaryPath));
+    pixel.Assign(BSShader_CompilePixelShaderHLSL(sourcePath, &pixelDesc.count, profile, binaryPath));
 }
 
 }
@@ -6218,7 +6222,7 @@ struct StageReturnPtr
     }
 };
 
-void __cdecl FUN_0088ff50(StageReturnPtr& out);
+void __cdecl NiPointer_OperatorAssign_2(StageReturnPtr& out);
 struct ShaderPassOwner
 {
     int unk00;
@@ -6238,10 +6242,10 @@ struct ShaderPassOwnerPtr
         return m_p;
     }
 };
-void __cdecl FUN_00888f80(ShaderPassOwnerPtr& owner);
+void __cdecl NiD3DPass_CreateNewPass(ShaderPassOwnerPtr& owner);
 void __cdecl FUN_00b62c70(StageReturn* pass, int index, int a, int b, int c);
 
-int __cdecl FUN_0048f8f0(int arg);
+int __cdecl BSShaderManager_GetShaderLevel(int arg);
 
 
 struct ShaderBase
@@ -6287,41 +6291,41 @@ struct FUN_00b54160_class : ShaderBase
     int unk88;
     ShaderPassOwnerPtr m_spOwners[2];
 
-    bool FUN_00b54160();
+    bool HairShader_LoadStagesAndPasses();
 };
 
 // @fnv 0x00bd0ae0
 // pdb: HairShader::LoadStagesAndPasses | HairShader.obj | fnv360_0822_retail, objrun, medium
-bool FUN_00b54160_class::FUN_00b54160()
+bool FUN_00b54160_class::HairShader_LoadStagesAndPasses()
 {
     for (int i = 0; i < 2; i++)
     {
-        FUN_00888f80(m_spOwners[i]);
+        NiD3DPass_CreateNewPass(m_spOwners[i]);
         StageReturnPtr spRenderPass;
 
-        FUN_0088ff50(spRenderPass);
+        NiPointer_OperatorAssign_2(spRenderPass);
         FUN_00b62c70(spRenderPass.m_p, 0, 1, 2, 1);
         m_spOwners[i]->FUN_00888d30(m_spOwners[i]->m_pDirectInputDevice, spRenderPass);
 
-        FUN_0088ff50(spRenderPass);
+        NiPointer_OperatorAssign_2(spRenderPass);
         FUN_00b62c70(spRenderPass.m_p, 1, 1, 2, 1);
         m_spOwners[i]->FUN_00888d30(m_spOwners[i]->m_pDirectInputDevice, spRenderPass);
 
-        FUN_0088ff50(spRenderPass);
+        NiPointer_OperatorAssign_2(spRenderPass);
         FUN_00b62c70(spRenderPass.m_p, 2, 1, 2, 1);
         m_spOwners[i]->FUN_00888d30(m_spOwners[i]->m_pDirectInputDevice, spRenderPass);
 
-        FUN_0088ff50(spRenderPass);
+        NiPointer_OperatorAssign_2(spRenderPass);
         FUN_00b62c70(spRenderPass.m_p, 3, 3, 2, 1);
         m_spOwners[i]->FUN_00888d30(m_spOwners[i]->m_pDirectInputDevice, spRenderPass);
 
-        FUN_0088ff50(spRenderPass);
+        NiPointer_OperatorAssign_2(spRenderPass);
         FUN_00b62c70(spRenderPass.m_p, 4, 1, 2, 1);
         m_spOwners[i]->FUN_00888d30(m_spOwners[i]->m_pDirectInputDevice, spRenderPass);
 
-        if (FUN_0048f8f0(0) >= 2)
+        if (BSShaderManager_GetShaderLevel(0) >= 2)
         {
-            FUN_0088ff50(spRenderPass);
+            NiPointer_OperatorAssign_2(spRenderPass);
             FUN_00b62c70(spRenderPass.m_p, 5, 3, 2, 1);
             m_spOwners[i]->FUN_00888d30(m_spOwners[i]->m_pDirectInputDevice, spRenderPass);
         }
@@ -6482,6 +6486,7 @@ FUN_00b472a0::FUN_00b472a0()
 }
 
 // @f3 0x00b47d60
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b47d60 {
 namespace f3_0255 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -6574,25 +6579,25 @@ struct TargetBeam
     int unkb4;
     BeamPtr vertex;
     BeamPtr pixel;
-    RefObject* FUN_00b62f60(const char*, unsigned int*, const char*, const char*);
-    RefObject* FUN_00b636d0(const char*, unsigned int*, const char*, const char*);
-    void FUN_00b47d60();
+    RefObject* BSShader_CompileVertexShaderHLSL(const char*, unsigned int*, const char*, const char*);
+    RefObject* BSShader_CompilePixelShaderHLSL(const char*, unsigned int*, const char*, const char*);
+    void BeamShader_LoadShaders();
 };
 // @fnv 0x00bc4680
 // pdb: BeamShader::LoadShaders | BeamShader.obj | fnv360_0822_retail, ustr, low, conflict (skyrim: BSLightingShaderMaterialMultiLayerParallax::GetTextures)
-void TargetBeam::FUN_00b47d60()
+void TargetBeam::BeamShader_LoadShaders()
 {
     BeamDesc vertexDesc("beam\\v\\beam.v.hlsl");
     char sourcePath[260];
     char binaryPath[260];
     FUN_00b62b90(vertexDesc.file, sourcePath);
     FUN_00403230(binaryPath, 260, "BEAM.vso");
-    vertex.Assign(FUN_00b62f60(sourcePath, &vertexDesc.count, "vs_1_1", binaryPath));
+    vertex.Assign(BSShader_CompileVertexShaderHLSL(sourcePath, &vertexDesc.count, "vs_1_1", binaryPath));
     const char* profile = FUN_00ad5850(true);
     BeamDesc pixelDesc("beam\\p\\beam.p.hlsl");
     FUN_00b62b90(pixelDesc.file, sourcePath);
     FUN_00403230(binaryPath, 260, "BEAM.pso");
-    pixel.Assign(FUN_00b636d0(sourcePath, &pixelDesc.count, profile, binaryPath));
+    pixel.Assign(BSShader_CompilePixelShaderHLSL(sourcePath, &pixelDesc.count, profile, binaryPath));
 }
 
 }
@@ -6600,7 +6605,7 @@ void TargetBeam::FUN_00b47d60()
 
 // @f3 0x00b46120
 namespace task0267 {
-struct MM { void FUN_0086ba60(void*); };
+struct MM { void MemoryManager_Deallocate(void*); };
 extern MM DAT_01090a78;
 struct CallbackOwner;
 struct ReleaseCallback
@@ -6725,12 +6730,12 @@ FUN_00b46120::~FUN_00b46120()
     FUN_00b45cf0();
     if (allocation10)
     {
-        DAT_01090a78.FUN_0086ba60(allocation10);
+        DAT_01090a78.MemoryManager_Deallocate(allocation10);
         allocation10 = 0;
     }
     {
         void* buffer = allocation14;
-        DAT_01090a78.FUN_0086ba60(buffer);
+        DAT_01090a78.MemoryManager_Deallocate(buffer);
     }
     allocation14 = 0;
 }
@@ -6818,13 +6823,13 @@ struct VolumetricFog
     int unk7c;
     BeamPtr pixelShaders[2];
 
-    RefObject* FUN_00b636d0(const char*, unsigned int*, const char*, const char*);
-    void FUN_00b48860();
+    RefObject* BSShader_CompilePixelShaderHLSL(const char*, unsigned int*, const char*, const char*);
+    void VolumetricFogShader_LoadPixelShaders();
 };
 
 // @fnv 0x00bc51a0
 // pdb: VolumetricFogShader::LoadPixelShaders | VolumetricFogShader.obj | fnv360_0822_retail, ustr, medium
-void VolumetricFog::FUN_00b48860()
+void VolumetricFog::VolumetricFogShader_LoadPixelShaders()
 {
     const char* shaderTargets[2];
     shaderTargets[0] = "ps_2_a";
@@ -6853,7 +6858,7 @@ void VolumetricFog::FUN_00b48860()
         FUN_00403230(szShaderName, 260, "VolumetricFog%03d.pso", i);
 
         RefObject* pShader =
-            FUN_00b636d0(szFullPath, (unsigned int*)shaderDescs[i].macros, shaderTargets[i], szShaderName);
+            BSShader_CompilePixelShaderHLSL(szFullPath, (unsigned int*)shaderDescs[i].macros, shaderTargets[i], szShaderName);
         pixelShaders[i].Assign(pShader);
     }
 }
@@ -6963,10 +6968,11 @@ FUN_00b54940::FUN_00b54940(Ref_bd12c0* apRefA, Ref_bd12c0* apRefB) : FUN_00afc48
 }   // namespace f3m_00b54940
 
 // @f3 0x00b5fe80
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b5fe80 {
 namespace fo3_b5fe80 {
 struct NiGeometry; struct ShadowSceneLight;
-struct PassList { void FUN_00b2c0b0(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*); };
+struct PassList { void BSShaderProperty_RenderPassArray_Add(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*); };
 struct Shader244 {
 int unk00;
 int unk04;
@@ -6984,14 +6990,14 @@ int unk30;
 int unk34;
 int unk38;
 PassList* pPasses;
-int FUN_00b5fe80(NiGeometry* geom, ShadowSceneLight* l0, ShadowSceneLight* l1, ShadowSceneLight* l2,
+int BSShaderPPLightingProperty_AddDiffusePt3Pass_2x(NiGeometry* geom, ShadowSceneLight* l0, ShadowSceneLight* l1, ShadowSceneLight* l2,
                                      unsigned short* count, unsigned char type, bool* out, bool abFlagA, bool abFlagB,
                                      bool abFlagC, bool abFlagD, bool abFlagE);
 };
 // @fnv 0x00bddbc0
 // pdb: BSShaderPPLightingProperty::AddDiffusePt3Pass_2x | BSShaderPPLightingProperty_Passes_2x.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apGeom, apPtLight1, apPtLight2, apPtLight3, asCount, abUpdateList, abFirst, abSkinned, abFacegenBlend, abMultitexture, abParallax, abTreeBranch
-int Shader244::FUN_00b5fe80(NiGeometry* geom, ShadowSceneLight* l0, ShadowSceneLight* l1, ShadowSceneLight* l2,
+int Shader244::BSShaderPPLightingProperty_AddDiffusePt3Pass_2x(NiGeometry* geom, ShadowSceneLight* l0, ShadowSceneLight* l1, ShadowSceneLight* l2,
                                      unsigned short* count, unsigned char type, bool* out, bool abFlagA, bool abFlagB,
                                      bool abFlagC, bool abFlagD, bool abFlagE)
 {
@@ -7005,7 +7011,7 @@ int Shader244::FUN_00b5fe80(NiGeometry* geom, ShadowSceneLight* l0, ShadowSceneL
                 {
                     if (type == 1)
                     {
-                        pPasses->FUN_00b2c0b0(geom, 0x13e, *out, 3, l0, l1, l2, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x13e, *out, 3, l0, l1, l2, 0);
                     }
                     else
                     {
@@ -7016,7 +7022,7 @@ int Shader244::FUN_00b5fe80(NiGeometry* geom, ShadowSceneLight* l0, ShadowSceneL
                 {
                     if (type == 1)
                     {
-                        pPasses->FUN_00b2c0b0(geom, 0x143, *out, 3, l0, l1, l2, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x143, *out, 3, l0, l1, l2, 0);
                     }
                     else
                     {
@@ -7028,7 +7034,7 @@ int Shader244::FUN_00b5fe80(NiGeometry* geom, ShadowSceneLight* l0, ShadowSceneL
             {
                 if (type == 1)
                 {
-                    pPasses->FUN_00b2c0b0(geom, 0x140, *out, 3, l0, l1, l2, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x140, *out, 3, l0, l1, l2, 0);
                 }
                 else
                 {
@@ -7040,7 +7046,7 @@ int Shader244::FUN_00b5fe80(NiGeometry* geom, ShadowSceneLight* l0, ShadowSceneL
         {
             if (type == 1)
             {
-                pPasses->FUN_00b2c0b0(geom, 0x13f, *out, 3, l0, l1, l2, 0);
+                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x13f, *out, 3, l0, l1, l2, 0);
             }
             else
             {
@@ -7056,7 +7062,7 @@ int Shader244::FUN_00b5fe80(NiGeometry* geom, ShadowSceneLight* l0, ShadowSceneL
             {
                 if (type == 1)
                 {
-                    pPasses->FUN_00b2c0b0(geom, 0x141, *out, 3, l0, l1, l2, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x141, *out, 3, l0, l1, l2, 0);
                 }
                 else
                 {
@@ -7068,7 +7074,7 @@ int Shader244::FUN_00b5fe80(NiGeometry* geom, ShadowSceneLight* l0, ShadowSceneL
         {
             if (type == 1)
             {
-                pPasses->FUN_00b2c0b0(geom, 0x142, *out, 3, l0, l1, l2, 0);
+                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x142, *out, 3, l0, l1, l2, 0);
             }
             else
             {
@@ -7084,6 +7090,7 @@ int Shader244::FUN_00b5fe80(NiGeometry* geom, ShadowSceneLight* l0, ShadowSceneL
 }   // namespace f3m_00b5fe80
 
 // @f3 0x00b5a420
+// name: medium confidence, the symbol link and a separate reading agree
 extern void* DAT_0116f2f8;
 namespace f3m_00b5a420 {
 struct Renderer_bd7620;
@@ -7484,14 +7491,14 @@ struct Culler_bd7620
     int unk088;
     int unk08c;
     void FUN_00833810(void* vis);
-    void FUN_008337f0();
+    void NiCullingProcess_Destructor();
     Culler_bd7620(void* vis) { FUN_00833810(vis); }
-    ~Culler_bd7620() { FUN_008337f0(); }
+    ~Culler_bd7620() { NiCullingProcess_Destructor(); }
     void FUN_008338b0(const Frustum_bd7620* fr);
 };
 struct Scene_bd7620
 {
-    void FUN_00b1f390(Culler_bd7620* c);
+    void ShadowSceneLight_Display(Culler_bd7620* c);
 };
 struct Cam_bd7620
 {
@@ -7565,13 +7572,13 @@ struct Cam_bd7620
     int unk138;
     Accum_bd7620* m_p13c;
     void FUN_008264c0(UpdData_bd7620& d);
-    void FUN_00b5a420(Scene_bd7620* scene);
+    void BSCubeMapCamera_RenderGeomForLight(Scene_bd7620* scene);
 };
 
 // @fnv 0x00bd7620
 // pdb: BSCubeMapCamera::RenderGeomForLight | BSCubeMapCamera.obj | fnv360_1110_retail, call_gap, low
 // pdb params: apLight
-void Cam_bd7620::FUN_00b5a420(Scene_bd7620* scene)
+void Cam_bd7620::BSCubeMapCamera_RenderGeomForLight(Scene_bd7620* scene)
 {
     if (!scene)
         return;
@@ -7593,7 +7600,7 @@ void Cam_bd7620::FUN_00b5a420(Scene_bd7620* scene)
     FUN_008264c0(kData);
     kCuller.m_pkAccumulationCamera = this;
     kCuller.FUN_008338b0(&m_kCameraFrustum);
-    scene->FUN_00b1f390(&kCuller);
+    scene->ShadowSceneLight_Display(&kCuller);
     m_p13c->End();
     if (m_p13c->GetRefCount() < 2)
         m_p13c->IncRefCount();
@@ -7775,7 +7782,7 @@ struct PassView
     int unk5c;
     int unk60;
     int references;
-    void FUN_00888c10();
+    void NiPointer_OperatorAssign();
 };
 struct PassPtr
 {
@@ -7785,7 +7792,7 @@ struct PassPtr
     ~PassPtr()
     {
         if (ptr && --ptr->references == 0)
-            ptr->FUN_00888c10();
+            ptr->NiPointer_OperatorAssign();
     }
     void clear()
     {
@@ -7793,7 +7800,7 @@ struct PassPtr
         if (old)
         {
             if (--old->references == 0)
-                old->FUN_00888c10();
+                old->NiPointer_OperatorAssign();
             ptr = 0;
         }
     }
@@ -7925,7 +7932,7 @@ int unk54;
 int unk58;
 int unk5c;
 int unk60;
-int references; void FUN_00888c10(); };
+int references; void NiPointer_OperatorAssign(); };
 struct NiD3DPassPtr
 {
     PassView* m_pObject;
@@ -7933,7 +7940,7 @@ struct NiD3DPassPtr
     {
         PassView* pkPass = m_pObject;
         if (pkPass && --pkPass->references == 0)
-            pkPass->FUN_00888c10();
+            pkPass->NiPointer_OperatorAssign();
     }
 };
 struct FUN_00b62e90
@@ -8010,12 +8017,12 @@ namespace fnv_00bdb380 {
 struct Key
 {
     unsigned int first, second, third;
-    bool FUN_00914770(const Key* other);
+    bool NiPoint3_OperatorNotEquals(const Key* other);
 };
 extern "C" Key DAT_0108f450;
 struct AllocationManager
 {
-    void* FUN_0086b930(unsigned int count);
+    void* MemoryManager_Allocate(unsigned int count);
 };
 extern "C" AllocationManager DAT_01090a78;
 struct ShaderPassEntry
@@ -8047,7 +8054,7 @@ struct FUN_00b2b020
     __cdecl FUN_00b2b020(void* actor, unsigned int code, int first, int second, int third, ...);
     static void* operator new(unsigned int count)
     {
-        return DAT_01090a78.FUN_0086b930(count);
+        return DAT_01090a78.MemoryManager_Allocate(count);
     }
 };
 struct Resource {
@@ -8124,14 +8131,14 @@ int unk34;
 int unk38;
 RenderPassStack* stack;
 
-    FUN_00b2b020* FUN_00b5d5b0(void* actor, unsigned short* missed, unsigned char passType, unsigned char useAlternate,
+    FUN_00b2b020* BSShaderPPLightingProperty_AddSelfIllumAlphaPass(void* actor, unsigned short* missed, unsigned char passType, unsigned char useAlternate,
                                unsigned int context);
 };
 // Checks the actor's resource key against DAT_0108f450, enables the last render pass, and returns a new FUN_00b2b020 (0x2d6/0x2d7) or increments missed.
 // @fnv 0x00bdb380
 // pdb: BSShaderPPLightingProperty::AddSelfIllumAlphaPass | BSShaderPPLightingProperty_Passes_1x.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apGeom, asCount, abUpdateList, abSkinned, abGlow
-FUN_00b2b020* Shader::FUN_00b5d5b0(void* actor, unsigned short* missed, unsigned char passType,
+FUN_00b2b020* Shader::BSShaderPPLightingProperty_AddSelfIllumAlphaPass(void* actor, unsigned short* missed, unsigned char passType,
                                    unsigned char useAlternate, unsigned int context)
 {
     FUN_00b2b020* result = 0;
@@ -8141,7 +8148,7 @@ FUN_00b2b020* Shader::FUN_00b5d5b0(void* actor, unsigned short* missed, unsigned
         Key* key = resource->key;
         if (!key)
             key = &resource->embeddedKey;
-        if (Key(*key).FUN_00914770(&DAT_0108f450))
+        if (Key(*key).NiPoint3_OperatorNotEquals(&DAT_0108f450))
         {
             RenderPassStack* stack = this->stack;
             ShaderPassEntry* last = stack->Last();
@@ -8194,7 +8201,7 @@ struct ShaderObject
     }
 };
 
-struct MM { void FUN_0086ba60(void*); };
+struct MM { void MemoryManager_Deallocate(void*); };
 extern MM DAT_01090a78;
 
 struct Pass_bc0f80
@@ -8225,7 +8232,7 @@ struct Pass_bc0f80
     int unk5c;
     int unk60;
     int count;
-    void FUN_00888c10();
+    void NiPointer_OperatorAssign();
     void IncRefCount()
     {
         ++count;
@@ -8233,7 +8240,7 @@ struct Pass_bc0f80
     void DecRefCount()
     {
         if (--count == 0)
-            FUN_00888c10();
+            NiPointer_OperatorAssign();
     }
 };
 
@@ -8352,7 +8359,7 @@ struct FUN_00b43020 : FUN_00b62e90
 FUN_00b43020::~FUN_00b43020()
 {
     DAT_01177cd8 = 0;
-    DAT_01090a78.FUN_0086ba60(unk070);
+    DAT_01090a78.MemoryManager_Deallocate(unk070);
     unk070 = 0;
     pass = 0;
     if (ShaderObject* obj = refA)
@@ -8534,8 +8541,8 @@ struct PassOwner
 extern GeomStub** DAT_0116efd0;
 extern BoundStub DAT_0108edc8;
 extern unsigned char DAT_0116efb4;
-FogStub* __cdecl FUN_00adb920(int idx);
-PassOwner* __cdecl FUN_00adb960(int idx);
+FogStub* __cdecl BSShaderManager_GetFogProperty(int idx);
+PassOwner* __cdecl BSShaderManager_GetShader(int idx);
 struct FUN_00bd4ba0_class
 {
     virtual void v00();
@@ -8637,14 +8644,14 @@ struct FUN_00bd4ba0_class
     int unk2c;
     PassShader* unk30;
     PassShader* unk34;
-    void FUN_00b00430(PassArg* arg);
-    void FUN_00b58210(PassArg* arg);
+    void ShadowLightShader_SetupGeometryConstants(PassArg* arg);
+    void SpeedTreeBranchShader_SetupGeometryConstants(PassArg* arg);
 };
 
 // @fnv 0x00bd4ba0
 // pdb: SpeedTreeBranchShader::SetupGeometryConstants | SpeedTreeBranchShader.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apState
-void FUN_00bd4ba0_class::FUN_00b58210(PassArg* pPassArg)
+void FUN_00bd4ba0_class::SpeedTreeBranchShader_SetupGeometryConstants(PassArg* pPassArg)
 {
     GeomStub* geom = *DAT_0116efd0;
     BoundStub* bound = geom->bound;
@@ -8653,10 +8660,10 @@ void FUN_00bd4ba0_class::FUN_00b58210(PassArg* pPassArg)
     int b8 = geom->unkb8->unk34;
     int bc = geom->unkbc;
     int x = pPassArg->unk08;
-    FUN_00b00430(pPassArg);
-    FogStub* fog = FUN_00adb920(DAT_0116efb4);
+    ShadowLightShader_SetupGeometryConstants(pPassArg);
+    FogStub* fog = BSShaderManager_GetFogProperty(DAT_0116efb4);
     Apply(geom, fog, x);
-    PassOwner* owner = FUN_00adb960(1);
+    PassOwner* owner = BSShaderManager_GetShader(1);
     owner->unk30->SetupPass((void*)DAT_01091980->unk44, geom, bc, 0, b8, pPassArg, 0, &geom->unk68, bound, 0, 1);
     owner->unk34->SetupPass(DAT_01091980->handler, geom, bc, 0, b8, pPassArg, 0, &geom->unk68, bound, 0, 1);
     PassShader* pShader30 = unk30;
@@ -8902,7 +8909,7 @@ struct FUN_00b57b30 : NiMemObject
 };
 // @fnv 0x00bd4750
 // pdb: SpeedTreeBranchShader::CreateShader | SpeedTreeBranchShader.obj | fnv360_0822_retail, call_gap, medium
-FUN_00b57b30* FUN_00b57dc0()
+FUN_00b57b30* SpeedTreeBranchShader_CreateShader()
 {
     NiD3DShaderDeclaration* pDecl = (NiD3DShaderDeclaration*)FUN_0087e9a0(DAT_0116f2f8, 6, 1);
     pDecl->SetEntry(0, 0, 0, 2, 0);
@@ -9044,8 +9051,8 @@ struct ShaderPassPtr
     }
 };
 
-void __cdecl FUN_00888f80(ShaderPassPtr& pass);
-void __cdecl FUN_0088ff50(StagePtr& stage);
+void __cdecl NiD3DPass_CreateNewPass(ShaderPassPtr& pass);
+void __cdecl NiPointer_OperatorAssign_2(StagePtr& stage);
 void __cdecl FUN_00b62c70(StageReturn* stage, int a, int b, int c, int d);
 
 struct FUN_00bd2d50_class
@@ -9084,17 +9091,17 @@ struct FUN_00bd2d50_class
     ShaderRefObject* m_pObject7c;
     int unk80;
     ShaderPassPtr m_spPass;
-    void FUN_00b563c0();
+    void SpeedTreeFrondShader_LoadStagesAndPasses();
 };
 
 // Creates a shader pass, builds a stage, configures it with FUN_00b62c70, assigns the stage to the pass, and sets the pass's two shader objects.
 // @fnv 0x00bd2d50
 // pdb: SpeedTreeFrondShader::LoadStagesAndPasses | SpeedTreeFrondShader.obj | fnv360_0822_retail, call_seq, medium
-void FUN_00bd2d50_class::FUN_00b563c0()
+void FUN_00bd2d50_class::SpeedTreeFrondShader_LoadStagesAndPasses()
 {
-    FUN_00888f80(m_spPass);
+    NiD3DPass_CreateNewPass(m_spPass);
     StagePtr stage;
-    FUN_0088ff50(stage);
+    NiPointer_OperatorAssign_2(stage);
     FUN_00b62c70(stage.m_pObject, 0, 3, 2, 1);
     m_spPass->FUN_00888d30(m_spPass->m_kTextureStages, stage.m_pObject);
     m_spPass->m_spObject5c = m_pObject6c;
@@ -9341,7 +9348,7 @@ struct FUN_00b50a20
 // Creates a pass with six stages, finishes it, constructs a FUN_00b50a20 from it, runs several init calls, sets the pass and returns the object.
 // @fnv 0x00bcd680
 // pdb: ParallaxShader::CreateShader | ParallaxShader.obj | fnv360_0822_retail, call_gap, medium
-FUN_00b50a20* __cdecl FUN_00b50d10()
+FUN_00b50a20* __cdecl ParallaxShader_CreateShader()
 {
     PassStub* pass = FUN_0087e9a0(DAT_0116f2f8, 6, 1);
     pass->SetStage(0, 0, 0, 2, 0);
@@ -9362,10 +9369,11 @@ FUN_00b50a20* __cdecl FUN_00b50d10()
 }  // namespace f3_0271
 
 // @f3 0x00b5bde0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b5bde0 {
 namespace f3_0276 {
 struct NiGeometry;
-struct PassList { void FUN_00b2c0b0(NiGeometry*, unsigned int, bool, unsigned char, void*, void*, void*, unsigned int); };
+struct PassList { void BSShaderProperty_RenderPassArray_Add(NiGeometry*, unsigned int, bool, unsigned char, void*, void*, void*, unsigned int); };
 struct Shader_00bd9bc0
 {
     int unk00;
@@ -9385,14 +9393,14 @@ struct Shader_00bd9bc0
     int unk38;
     PassList* pPasses;
 
-    int FUN_00b5bde0(NiGeometry* geom, unsigned short* count, unsigned char type, bool* enabled, bool a, bool b,
+    int BSShaderPPLightingProperty_AddFogPass_1x(NiGeometry* geom, unsigned short* count, unsigned char type, bool* enabled, bool a, bool b,
                      bool c);
 };
 
 // @fnv 0x00bd9bc0
 // pdb: BSShaderPPLightingProperty::AddFogPass_1x | BSShaderPPLightingProperty_Passes_1x.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apGeom, asCount, abUpdateList, abFirst, abSkinned, abTreeBranch, abAlphaBlend
-int Shader_00bd9bc0::FUN_00b5bde0(NiGeometry* geom, unsigned short* count, unsigned char type, bool* enabled, bool a,
+int Shader_00bd9bc0::BSShaderPPLightingProperty_AddFogPass_1x(NiGeometry* geom, unsigned short* count, unsigned char type, bool* enabled, bool a,
                                   bool b, bool c)
 {
     if (!b)
@@ -9402,14 +9410,14 @@ int Shader_00bd9bc0::FUN_00b5bde0(NiGeometry* geom, unsigned short* count, unsig
             if (!c)
             {
                 if (type == 1)
-                    pPasses->FUN_00b2c0b0(geom, 0x252, *enabled, 0, 0, 0, 0, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x252, *enabled, 0, 0, 0, 0, 0);
                 else
                     ++*count;
             }
             else
             {
                 if (type == 1)
-                    pPasses->FUN_00b2c0b0(geom, 0x253, *enabled, 0, 0, 0, 0, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x253, *enabled, 0, 0, 0, 0, 0);
                 else
                     ++*count;
             }
@@ -9419,14 +9427,14 @@ int Shader_00bd9bc0::FUN_00b5bde0(NiGeometry* geom, unsigned short* count, unsig
             if (!c)
             {
                 if (type == 1)
-                    pPasses->FUN_00b2c0b0(geom, 0x254, *enabled, 0, 0, 0, 0, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x254, *enabled, 0, 0, 0, 0, 0);
                 else
                     ++*count;
             }
             else
             {
                 if (type == 1)
-                    pPasses->FUN_00b2c0b0(geom, 0x255, *enabled, 0, 0, 0, 0, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x255, *enabled, 0, 0, 0, 0, 0);
                 else
                     ++*count;
             }
@@ -9435,7 +9443,7 @@ int Shader_00bd9bc0::FUN_00b5bde0(NiGeometry* geom, unsigned short* count, unsig
     else
     {
         if (type == 1)
-            pPasses->FUN_00b2c0b0(geom, 0x256, *enabled, 0, 0, 0, 0, 0);
+            pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x256, *enabled, 0, 0, 0, 0, 0);
         else
             ++*count;
     }
@@ -9517,12 +9525,12 @@ struct FUN_00bc5070_shell
     int unk70;
     int unk74;
     NiPointer<ShaderRef_bc5070> shaders[2];
-    ShaderRef_bc5070* FUN_00b62f60(const char*, unsigned int*, const char*, const char*);
-    void FUN_00b48730();
+    ShaderRef_bc5070* BSShader_CompileVertexShaderHLSL(const char*, unsigned int*, const char*, const char*);
+    void VolumetricFogShader_LoadVertexShaders();
 };
 // @fnv 0x00bc5070
 // pdb: VolumetricFogShader::LoadVertexShaders | VolumetricFogShader.obj | fnv360_0822_retail, ustr, medium
-void FUN_00bc5070_shell::FUN_00b48730()
+void FUN_00bc5070_shell::VolumetricFogShader_LoadVertexShaders()
 {
     const char* profileNames[2] = {"vs_2_0", "vs_3_0"};
     Config_bc5070 configs[2] = {Config_bc5070("vfog\\VolumetricFog.v.hlsl"),
@@ -9535,7 +9543,7 @@ void FUN_00bc5070_shell::FUN_00b48730()
             continue;
         FUN_00b62b90(configs[i].filename, sourceName);
         FUN_00403230(binaryName, 260, "VolumetricFog%03d.vso", i);
-        shaders[i] = FUN_00b62f60(sourceName, &configs[i].flags, profileNames[i], binaryName);
+        shaders[i] = BSShader_CompileVertexShaderHLSL(sourceName, &configs[i].flags, profileNames[i], binaryName);
     }
 }
 
@@ -9680,7 +9688,7 @@ struct PassSinkBdaf10
     int unk08;
     int unk0c;
     int m_10;
-    void __thiscall FUN_00b2c0b0(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*,
+    void __thiscall BSShaderProperty_RenderPassArray_Add(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*,
                                  ShadowSceneLight*, ShadowSceneLight*);
 };
 
@@ -9919,7 +9927,7 @@ struct ShaderBdaf10
     unsigned short m_c8;
     short unk_ca;
     unsigned short GetShadowCount() const { return m_c8; }
-    IterObj* __thiscall FUN_00af32e0(void*);
+    IterObj* __thiscall BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(void*);
     IterObj* __thiscall FUN_00af33d0(void*);
     void __thiscall BSShaderPPLightingProperty_AddLandscapePasses_1x(NiGeometry* geom, ShadowSceneLight* light, unsigned short* count,
                                      unsigned char type, bool* out, bool flag6);
@@ -9938,7 +9946,7 @@ void __thiscall ShaderBdaf10::BSShaderPPLightingProperty_AddLandscapePasses_1x(N
     if (DAT_0116ef97)
     {
         if (type == 1)
-            m_3c->FUN_00b2c0b0(geom, 0x93, *pOut, 0, 0, 0, 0, 0);
+            m_3c->BSShaderProperty_RenderPassArray_Add(geom, 0x93, *pOut, 0, 0, 0, 0, 0);
         else
             ++*count;
         *pOut = false;
@@ -9948,7 +9956,7 @@ void __thiscall ShaderBdaf10::BSShaderPPLightingProperty_AddLandscapePasses_1x(N
             {
                 if (type == 1)
                 {
-                    m_3c->FUN_00b2c0b0(geom, 0x1f2, *pOut, 0, 0, 0, 0, 0);
+                    m_3c->BSShaderProperty_RenderPassArray_Add(geom, 0x1f2, *pOut, 0, 0, 0, 0, 0);
                     ((PassSinkBdaf10*)m_3c)->m_04[((PassSinkBdaf10*)m_3c)->m_10 - 1]->m_0b = i + 1;
                 }
                 else
@@ -9962,14 +9970,14 @@ void __thiscall ShaderBdaf10::BSShaderPPLightingProperty_AddLandscapePasses_1x(N
     if (!flag6)
     {
         if (type == 1)
-            m_3c->FUN_00b2c0b0(geom, 0x93, *pOut, 1, light, 0, 0, 0);
+            m_3c->BSShaderProperty_RenderPassArray_Add(geom, 0x93, *pOut, 1, light, 0, 0, 0);
         else
             ++*count;
     }
     else
     {
         if (type == 1)
-            m_3c->FUN_00b2c0b0(geom, 0x94, *pOut, 1, light, 0, 0, 0);
+            m_3c->BSShaderProperty_RenderPassArray_Add(geom, 0x94, *pOut, 1, light, 0, 0, 0);
         else
             ++*count;
     }
@@ -9977,14 +9985,14 @@ void __thiscall ShaderBdaf10::BSShaderPPLightingProperty_AddLandscapePasses_1x(N
     if (*info->m_b4 != 0)
     {
         if (type == 1)
-            m_3c->FUN_00b2c0b0(geom, 0x1f1, false, 0, 0, 0, 0, 0);
+            m_3c->BSShaderProperty_RenderPassArray_Add(geom, 0x1f1, false, 0, 0, 0, 0, 0);
         else
             ++*count;
     }
     if (flag)
     {
         void* cursor;
-        IterObj* obj = FUN_00af32e0(&cursor);
+        IterObj* obj = BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(&cursor);
         while (obj)
         {
             if (!obj)
@@ -9993,7 +10001,7 @@ void __thiscall ShaderBdaf10::BSShaderPPLightingProperty_AddLandscapePasses_1x(N
             if (!(col.r == DAT_0108f450.r && col.g == DAT_0108f450.g && col.b == DAT_0108f450.b))
             {
                 if (type == 1)
-                    m_3c->FUN_00b2c0b0(geom, 0x1ef, *pOut, 1, (ShadowSceneLight*)obj, 0, 0, 0);
+                    m_3c->BSShaderProperty_RenderPassArray_Add(geom, 0x1ef, *pOut, 1, (ShadowSceneLight*)obj, 0, 0, 0);
                 else
                     ++*count;
             }
@@ -10008,7 +10016,7 @@ void __thiscall ShaderBdaf10::BSShaderPPLightingProperty_AddLandscapePasses_1x(N
             {
                 if (type == 1)
                 {
-                    m_3c->FUN_00b2c0b0(geom, 0x1f2, *pOut, 1, light, 0, 0, 0);
+                    m_3c->BSShaderProperty_RenderPassArray_Add(geom, 0x1f2, *pOut, 1, light, 0, 0, 0);
                     ((PassSinkBdaf10*)m_3c)->m_04[((PassSinkBdaf10*)m_3c)->m_10 - 1]->m_0b = i + 1;
                 }
                 else
@@ -10020,7 +10028,7 @@ void __thiscall ShaderBdaf10::BSShaderPPLightingProperty_AddLandscapePasses_1x(N
             {
                 if (type == 1)
                 {
-                    m_3c->FUN_00b2c0b0(geom, 0x1f3, *pOut, 1, light, 0, 0, 0);
+                    m_3c->BSShaderProperty_RenderPassArray_Add(geom, 0x1f3, *pOut, 1, light, 0, 0, 0);
                     ((PassSinkBdaf10*)m_3c)->m_04[((PassSinkBdaf10*)m_3c)->m_10 - 1]->m_0b = i + 1;
                 }
                 else
@@ -10038,7 +10046,7 @@ void __thiscall ShaderBdaf10::BSShaderPPLightingProperty_AddLandscapePasses_1x(N
         {
             if (type == 1)
             {
-                m_3c->FUN_00b2c0b0(geom, 0x1f4, *pOut, 0, 0, 0, 0, 0);
+                m_3c->BSShaderProperty_RenderPassArray_Add(geom, 0x1f4, *pOut, 0, 0, 0, 0, 0);
                 ((PassSinkBdaf10*)m_3c)->m_04[((PassSinkBdaf10*)m_3c)->m_10 - 1]->m_0b = i + 1;
             }
             else
@@ -10049,7 +10057,7 @@ void __thiscall ShaderBdaf10::BSShaderPPLightingProperty_AddLandscapePasses_1x(N
         if (flag)
         {
             void* cursor;
-            IterObj* obj = FUN_00af32e0(&cursor);
+            IterObj* obj = BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(&cursor);
             while (obj)
             {
                 if (!obj)
@@ -10059,7 +10067,7 @@ void __thiscall ShaderBdaf10::BSShaderPPLightingProperty_AddLandscapePasses_1x(N
                 {
                     if (type == 1)
                     {
-                        m_3c->FUN_00b2c0b0(geom, 0x1f5, *pOut, 1, (ShadowSceneLight*)obj, 0, 0, 0);
+                        m_3c->BSShaderProperty_RenderPassArray_Add(geom, 0x1f5, *pOut, 1, (ShadowSceneLight*)obj, 0, 0, 0);
                         ((PassSinkBdaf10*)m_3c)->m_04[((PassSinkBdaf10*)m_3c)->m_10 - 1]->m_0b = i + 1;
                     }
                     else
@@ -10197,7 +10205,7 @@ class ParticleNiObject
     }
 };
 extern ParticleRTTI DAT_01178250;
-ParticleNiObject* __cdecl FUN_00424d50(const ParticleRTTI*, ParticleNiObject*);
+ParticleNiObject* __cdecl BSFaceGenMorphData_DynamicCast(const ParticleRTTI*, ParticleNiObject*);
 extern ParticleRTTI DAT_01178258;
 struct BoundDataBlock
 {
@@ -10222,14 +10230,14 @@ struct ParticleBounds0568
     float* m_kFloatData;
     int* m_intData;
 
-    void __thiscall FUN_00b459e0();
+    void __thiscall DistantLODGroup_UpdateGroupBound();
     
 };
 
 // Computes a bounding sphere from m_kFloatData positions (skipping z <= -2147483648.0f) and passes it to unk00's SetObjectBound and SetCount.
 // @fnv 0x00bd5e40
 // pdb: DistantLODGroup::UpdateGroupBound | DistantLODGroup.obj | fnv360_0822_retail, call_dedup, medium
-void ParticleBounds0568::FUN_00b459e0()
+void ParticleBounds0568::DistantLODGroup_UpdateGroupBound()
 {
     float limit = 5000000000.0f;
     if (m_uiItemCount == 0)
@@ -10273,7 +10281,7 @@ void ParticleBounds0568::FUN_00b459e0()
             else
             {
                 object = (ParticleNiObject*)unk00;
-                geometry = FUN_00424d50(&DAT_01178250, object);
+                geometry = BSFaceGenMorphData_DynamicCast(&DAT_01178250, object);
                 if (geometry)
                 {
                     geometry->SetObjectBound(bound);
@@ -10287,6 +10295,7 @@ void ParticleBounds0568::FUN_00b459e0()
 }
 
 // @f3 0x00b41030
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b41030 {
 struct P36 { float x,y,z; P36 FUN_004229a0(const P36& other) { P36 out; out.x=x-other.x; out.y=y-other.y; out.z=z-other.z; return out; } float FUN_00432bd0(); };
 struct C36 { float r,g,b; float FUN_00af4630(); C36 FUN_00575500(float scale); float ComputeWeightedSum() { return FUN_00af4630(); } C36 ScaleTo(float s) { return FUN_00575500(s); } };
@@ -10475,7 +10484,7 @@ struct O36 {
     int unk18;
     int unk1c;
     int unk20;
- unsigned int flags; float opacity; float FUN_00aea020(); bool FUN_00468ec0(int); N36* FUN_00af32e0(int*); };
+ unsigned int flags; float opacity; float BSShaderPPLightingProperty_GetEnvMapLODFade(); bool FUN_00468ec0(int); N36* BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(int*); };
 struct F36 {
     int unk00;
     int unk04;
@@ -10495,7 +10504,7 @@ double __cdecl FUN_005b4fe0(double,float);
 double __cdecl FUN_00af4610(double,double);
 // pdb: Lighting30Shader::SetupGeometryConstants_MaterialAlpha | Lighting30Shader.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: aWorldBound, apProp, apState, auiCurrentPass
-void __stdcall FUN_00b41030(const P36* original, O36* lighting, F36** state,
+void __stdcall Lighting30Shader_SetupGeometryConstants_MaterialAlpha(const P36* original, O36* lighting, F36** state,
                             unsigned int renderMode)
 {
     DAT_01177900 = DAT_00f73220;
@@ -10519,14 +10528,14 @@ void __stdcall FUN_00b41030(const P36* original, O36* lighting, F36** state,
     }
     else
     {
-        float modifier = lighting->FUN_00aea020();
+        float modifier = lighting->BSShaderPPLightingProperty_GetEnvMapLODFade();
         float illumination = lighting->opacity * modifier;
         DAT_01177900.ambient = illumination < 1.0f ? illumination : 1.0f;
         if (((lighting->flags & 0x8000u) > 0u) && !lighting->FUN_00468ec0(0x11))
         {
             renderMode = 0;
             illumination = 0.0f;
-            N36* node = lighting->FUN_00af32e0((int*)&renderMode);
+            N36* node = lighting->BSShaderLightingProperty_GetFirstActiveNonShadowLight_2((int*)&renderMode);
             T36* __restrict cam = ((H36*)DAT_0116efb8)->listE0->target;
             float alpha;
             {
@@ -10601,7 +10610,7 @@ public:
 class RendererResource
 {
 public:
-    void FUN_00888c10();
+    void NiPointer_OperatorAssign();
 
     __forceinline void IncRefCount()
     {
@@ -10611,7 +10620,7 @@ public:
     __forceinline void DecRefCount()
     {
         if (--referenceCount == 0)
-            FUN_00888c10();
+            NiPointer_OperatorAssign();
     }
 
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
@@ -10919,7 +10928,7 @@ struct FUN_00b561d0
     static void* operator new(unsigned int uiSize) { return FUN_0089eb90(uiSize); }
     static void operator delete(void* p);
     FUN_00b561d0();
-    void FUN_00b563c0();
+    void SpeedTreeFrondShader_LoadStagesAndPasses();
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -11045,7 +11054,7 @@ struct FUN_00b561d0
 
 // @fnv 0x00bd2e70
 // pdb: SpeedTreeFrondShader::CreateShader | SpeedTreeFrondShader.obj | fnv360_0822_retail, call_gap, medium
-FUN_00b561d0* __cdecl FUN_00b564e0()
+FUN_00b561d0* __cdecl SpeedTreeFrondShader_CreateShader()
 {
     MemContextGuard kGuard(0x1f);
     ShaderDecl* pDecl = ShaderDecl::FUN_0087e9a0(DAT_0116f2f8, 5, 1);
@@ -11058,7 +11067,7 @@ FUN_00b561d0* __cdecl FUN_00b564e0()
     FUN_00b561d0* pShader = new FUN_00b561d0;
     pShader->Initialize();
     pShader->CreatePasses();
-    pShader->FUN_00b563c0();
+    pShader->SpeedTreeFrondShader_LoadStagesAndPasses();
     pShader->InitPasses();
     pShader->SetShaderDeclaration(pDecl);
     return pShader;
@@ -11189,7 +11198,7 @@ struct SceneGeometry : PropHelper
 };
 struct AttributeTester
 {
-    bool FUN_00914770(const void* property);
+    bool NiPoint3_OperatorNotEquals(const void* property);
 };
 struct LightProperties
 {
@@ -11320,11 +11329,11 @@ struct DrawLight
     LightProperties* properties;
     bool Matches(const void* property)
     {
-        return properties->primary.FUN_00914770(property);
+        return properties->primary.NiPoint3_OperatorNotEquals(property);
     }
     bool MatchesAlternate(const void* property)
     {
-        return properties->alternate.FUN_00914770(property);
+        return properties->alternate.NiPoint3_OperatorNotEquals(property);
     }
 };
 struct ExtraPassContext
@@ -11404,30 +11413,30 @@ struct ShaderPassBuilder : DynCastHelper
     unsigned int unkb8, unkbc, unkc0, unkc4, unkc8, unkcc, unkd0, unkd4, unkd8;
     ExtraPassContext* extraContext;
     unsigned short FUN_00af3490();
-    DrawLight* FUN_00af32e0(void**);
+    DrawLight* BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(void**);
     DrawLight* FUN_00af33d0(void**);
-    ShaderPassEntry* FUN_00b5c120(SceneGeometry*, unsigned short*, unsigned char, bool*, bool, bool);
-    ShaderPassEntry* FUN_00b5c080(SceneGeometry*, unsigned short*, unsigned char, bool*, bool);
+    ShaderPassEntry* BSShaderPPLightingProperty_AddZOnlyPass_1x(SceneGeometry*, unsigned short*, unsigned char, bool*, bool, bool);
+    ShaderPassEntry* BSShaderPPLightingProperty_AddRenderNormalsClearPass_1x(SceneGeometry*, unsigned short*, unsigned char, bool*, bool);
     void FUN_00b5b990(SceneGeometry*, DrawLight*, DrawLight*, unsigned short*, unsigned char, bool*, bool, bool);
     void FUN_00b5b760(SceneGeometry*, DrawLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool);
-    void FUN_00b5ba60(SceneGeometry*, DrawLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool);
-    void FUN_00b5ce20(SceneGeometry*, DrawLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool,
+    void BSShaderPPLightingProperty_AddDiffusePass_1x(SceneGeometry*, DrawLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool);
+    void BSShaderPPLightingProperty_AddTexturePass_1x(SceneGeometry*, DrawLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool,
                       bool);
-    void FUN_00b5bbe0(SceneGeometry*, DrawLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool,
+    void BSShaderPPLightingProperty_AddSpecularPass_1x(SceneGeometry*, DrawLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool,
                       bool);
     void FUN_00b5bce0(SceneGeometry*, unsigned short*, unsigned char, bool*, bool, bool);
     void BSShaderPPLightingProperty_AddLandscapePasses_1x(SceneGeometry*, DrawLight*, unsigned short*, unsigned char, bool*, bool);
-    void FUN_00b5bde0(SceneGeometry*, unsigned short*, unsigned char, bool*, bool, bool, bool);
-    ShaderPassEntry* FUN_00b5c1b0(SceneGeometry*, unsigned short*, unsigned char, bool*, bool);
-    ShaderPassEntry* FUN_00b5bf20(SceneGeometry*, unsigned short*, unsigned char, bool*, bool);
-    void FUN_00b5d5b0(SceneGeometry*, unsigned short*, unsigned char, bool, bool);
-    void FUN_00b5c2c0(SceneGeometry*, DrawLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool,
+    void BSShaderPPLightingProperty_AddFogPass_1x(SceneGeometry*, unsigned short*, unsigned char, bool*, bool, bool, bool);
+    ShaderPassEntry* BSShaderPPLightingProperty_AddZOnlyTextureEffectPass_1x(SceneGeometry*, unsigned short*, unsigned char, bool*, bool);
+    ShaderPassEntry* BSShaderPPLightingProperty_AddTextureEffectPass_1x(SceneGeometry*, unsigned short*, unsigned char, bool*, bool);
+    void BSShaderPPLightingProperty_AddSelfIllumAlphaPass(SceneGeometry*, unsigned short*, unsigned char, bool, bool);
+    void BSShaderPPLightingProperty_AddAmbDiffTexPass_1x(SceneGeometry*, DrawLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool,
                       bool, bool);
-    ShaderPassEntry* FUN_00b5bfc0(SceneGeometry*, unsigned short*, unsigned char, bool*, bool, bool);
+    ShaderPassEntry* BSShaderPPLightingProperty_AddRenderNormalsPass_1x(SceneGeometry*, unsigned short*, unsigned char, bool*, bool, bool);
     ShaderPassEntry* AddEffectPass(SceneGeometry* geometry, unsigned short* count, unsigned char type, bool* first,
                                    bool overlay, bool effect)
     {
-        FUN_00b5bfc0(geometry, count, type, first, overlay, effect);
+        BSShaderPPLightingProperty_AddRenderNormalsPass_1x(geometry, count, type, first, overlay, effect);
         return 0;
     }
     __forceinline void GenerateLightingPasses(SceneGeometry* geometry, unsigned int passMask, unsigned short* count,
@@ -11438,10 +11447,10 @@ struct ShaderPassBuilder : DynCastHelper
                                               bool blockedByEffect, bool allowFirstPass, bool specialBlend,
                                               bool hasHighFlags, bool lightingCondition, bool extraLight, bool useAlpha,
                                               bool useAlternate, DrawLight* primaryLight);
-    void FUN_00b5d6d0(SceneGeometry* geometry, unsigned int passMask, unsigned short* count, int mode,
+    void BSShaderPPLightingProperty_GetRenderPasses_1x(SceneGeometry* geometry, unsigned int passMask, unsigned short* count, int mode,
                       LightConfiguration* config, unsigned char effectType);
 };
-extern void* __cdecl FUN_00ad5a50();
+extern void* __cdecl BSShaderManager_GetAccumulator();
 struct DefaultRenderer
 {
     unsigned int unk00;
@@ -11609,7 +11618,7 @@ struct ShaderEngine
 };
 static DrawLight* GetDefaultLight()
 {
-    return static_cast<ShaderEngine*>(FUN_00ad5a50())->renderer->light;
+    return static_cast<ShaderEngine*>(BSShaderManager_GetAccumulator())->renderer->light;
 }
 __forceinline void ShaderPassBuilder::GenerateLightingPasses(
     SceneGeometry* geometry, unsigned int passMask, unsigned short* count, unsigned char effectType, bool hasNoBasePass,
@@ -11625,7 +11634,7 @@ __forceinline void ShaderPassBuilder::GenerateLightingPasses(
         return;
     }
     if ((propertyFlags & 0x40) > 0)
-        FUN_00b5c080(geometry, count, effectType, &first, hasNoOverlay)->status = 7;
+        BSShaderPPLightingProperty_AddRenderNormalsClearPass_1x(geometry, count, effectType, &first, hasNoOverlay)->status = 7;
     unsigned short numLights = FUN_00af3490();
     if (allowFirstPass && (needsShadow || passMask == DAT_00e8ff6c))
     {
@@ -11635,7 +11644,7 @@ __forceinline void ShaderPassBuilder::GenerateLightingPasses(
         {
             DrawLight* light;
             void* cursor = 0;
-            light = FUN_00af32e0(&cursor);
+            light = BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(&cursor);
             if (!extraLight && !hasNoOverlay && !hasRenderContext)
             {
                 FUN_00b5b990(geometry, primaryLight, light, count, effectType, &first, false, attr0);
@@ -11646,35 +11655,35 @@ __forceinline void ShaderPassBuilder::GenerateLightingPasses(
                     FUN_00b5b760(geometry, primaryLight, count, effectType, &first, hasNoOverlay, extraLight,
                                  hasRenderContext, attr0);
                 if (primaryLight->Matches(&DAT_0108f450))
-                    FUN_00b5ba60(geometry, primaryLight, count, effectType, &first, hasNoOverlay, false, false, attr0);
+                    BSShaderPPLightingProperty_AddDiffusePass_1x(geometry, primaryLight, count, effectType, &first, hasNoOverlay, false, false, attr0);
                 if (light->Matches(&DAT_0108f450))
-                    FUN_00b5ba60(geometry, light, count, effectType, &first, hasNoOverlay, true, false, attr0);
+                    BSShaderPPLightingProperty_AddDiffusePass_1x(geometry, light, count, effectType, &first, hasNoOverlay, true, false, attr0);
             }
             for (light = FUN_00af33d0(&cursor); light; light = FUN_00af33d0(&cursor))
             {
                 if (light->Matches(&DAT_0108f450))
-                    FUN_00b5ba60(geometry, light, count, effectType, &first, hasNoOverlay, true, false, attr0);
+                    BSShaderPPLightingProperty_AddDiffusePass_1x(geometry, light, count, effectType, &first, hasNoOverlay, true, false, attr0);
             }
-            FUN_00b5ce20(geometry, primaryLight, count, effectType, &first, hasNoOverlay, false, needsExtraPass,
+            BSShaderPPLightingProperty_AddTexturePass_1x(geometry, primaryLight, count, effectType, &first, hasNoOverlay, false, needsExtraPass,
                          needsNormal, attr0, specialBlend);
             if (basePass)
             {
-                light = FUN_00af32e0(&cursor);
+                light = BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(&cursor);
                 if (useAlternate && primaryLight->Matches(&DAT_0108f450))
                 {
-                    FUN_00b5bbe0(geometry, primaryLight, count, effectType, &first, hasNoOverlay, false, false,
+                    BSShaderPPLightingProperty_AddSpecularPass_1x(geometry, primaryLight, count, effectType, &first, hasNoOverlay, false, false,
                                  hasNoBasePass, false, attr0);
                 }
                 else
                 {
-                    FUN_00b5bbe0(geometry, light, count, effectType, &first, hasNoOverlay, true, false, hasNoBasePass,
+                    BSShaderPPLightingProperty_AddSpecularPass_1x(geometry, light, count, effectType, &first, hasNoOverlay, true, false, hasNoBasePass,
                                  false, attr0);
                     light = FUN_00af33d0(&cursor);
                 }
                 while (light)
                 {
                     if (light->Matches(&DAT_0108f450))
-                        FUN_00b5bbe0(geometry, light, count, effectType, &first, hasNoOverlay, true, false,
+                        BSShaderPPLightingProperty_AddSpecularPass_1x(geometry, light, count, effectType, &first, hasNoOverlay, true, false,
                                      hasNoBasePass, false, attr0);
                     light = FUN_00af33d0(&cursor);
                 }
@@ -11686,17 +11695,17 @@ __forceinline void ShaderPassBuilder::GenerateLightingPasses(
         {
             if ((needsShadow || !useAlternate) && !attr1 && !attr2)
             {
-                FUN_00b5c2c0(geometry, primaryLight, count, effectType, &first, hasNoOverlay, extraLight,
+                BSShaderPPLightingProperty_AddAmbDiffTexPass_1x(geometry, primaryLight, count, effectType, &first, hasNoOverlay, extraLight,
                              hasRenderContext, needsExtraPass, true, needsNormal, attr0);
                 needsShadow = true;
             }
             else
             {
-                FUN_00b5c2c0(geometry, primaryLight, count, effectType, &first, hasNoOverlay, extraLight,
+                BSShaderPPLightingProperty_AddAmbDiffTexPass_1x(geometry, primaryLight, count, effectType, &first, hasNoOverlay, extraLight,
                              hasRenderContext, needsExtraPass, false, needsNormal, attr0);
             }
             if (useAlternate && !needsShadow)
-                FUN_00b5bbe0(geometry, primaryLight, count, effectType, &first, hasNoOverlay, false, false,
+                BSShaderPPLightingProperty_AddSpecularPass_1x(geometry, primaryLight, count, effectType, &first, hasNoOverlay, false, false,
                              hasNoBasePass, false, attr0);
             if (addAdditional)
                 FUN_00b5bce0(geometry, count, effectType, &first, hasNoOverlay, needsNormal);
@@ -11714,36 +11723,36 @@ __forceinline void ShaderPassBuilder::GenerateLightingPasses(
         {
             DrawLight* light;
             if (primaryLight->Matches(&DAT_0108f450))
-                FUN_00b5ba60(geometry, primaryLight, count, effectType, &first, hasNoOverlay, false, false, attr0);
+                BSShaderPPLightingProperty_AddDiffusePass_1x(geometry, primaryLight, count, effectType, &first, hasNoOverlay, false, false, attr0);
             void* cursor = 0;
-            for (light = FUN_00af32e0(&cursor); light; light = FUN_00af33d0(&cursor))
+            for (light = BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(&cursor); light; light = FUN_00af33d0(&cursor))
                 if (light->Matches(&DAT_0108f450))
-                    FUN_00b5ba60(geometry, light, count, effectType, &first, hasNoOverlay, true, false, attr0);
+                    BSShaderPPLightingProperty_AddDiffusePass_1x(geometry, light, count, effectType, &first, hasNoOverlay, true, false, attr0);
         }
         if (passMask & 4)
-            FUN_00b5ce20(geometry, primaryLight, count, effectType, &first, hasNoOverlay, false, needsExtraPass,
+            BSShaderPPLightingProperty_AddTexturePass_1x(geometry, primaryLight, count, effectType, &first, hasNoOverlay, false, needsExtraPass,
                          needsNormal, attr0, specialBlend);
         if (basePass && (passMask & 8))
         {
             DrawLight* light;
             void* cursor = 0;
-            light = FUN_00af32e0(&cursor);
+            light = BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(&cursor);
             if (useAlternate && primaryLight->Matches(&DAT_0108f450))
             {
-                FUN_00b5bbe0(geometry, primaryLight, count, effectType, &first, hasNoOverlay, false, false,
+                BSShaderPPLightingProperty_AddSpecularPass_1x(geometry, primaryLight, count, effectType, &first, hasNoOverlay, false, false,
                              hasNoBasePass, false, attr0);
                 first = false;
             }
             else if (light && light->Matches(&DAT_0108f450))
             {
-                FUN_00b5bbe0(geometry, light, count, effectType, &first, hasNoOverlay, true, false, hasNoBasePass,
+                BSShaderPPLightingProperty_AddSpecularPass_1x(geometry, light, count, effectType, &first, hasNoOverlay, true, false, hasNoBasePass,
                              false, attr0);
                 light = FUN_00af33d0(&cursor);
             }
             while (light)
             {
                 if (light->Matches(&DAT_0108f450))
-                    FUN_00b5bbe0(geometry, light, count, effectType, &first, hasNoOverlay, true, false, hasNoBasePass,
+                    BSShaderPPLightingProperty_AddSpecularPass_1x(geometry, light, count, effectType, &first, hasNoOverlay, true, false, hasNoBasePass,
                                  false, attr0);
                 light = FUN_00af33d0(&cursor);
             }
@@ -11755,15 +11764,15 @@ afterLighting:
     if (opaque)
         BSShaderPPLightingProperty_AddLandscapePasses_1x(geometry, primaryLight, count, effectType, &first, false);
     if (passMask == DAT_00e8ff6c && !needsShadow)
-        FUN_00b5bde0(geometry, count, effectType, &first, hasNoOverlay, attr0, useAlpha);
+        BSShaderPPLightingProperty_AddFogPass_1x(geometry, count, effectType, &first, hasNoOverlay, attr0, useAlpha);
     if (extraContext)
     {
         if (0 != extraContext->enabled)
-            FUN_00b5c1b0(geometry, count, effectType, &first, hasNoOverlay)->status = 1;
-        FUN_00b5bf20(geometry, count, effectType, &first, hasNoOverlay)->status = 1;
+            BSShaderPPLightingProperty_AddZOnlyTextureEffectPass_1x(geometry, count, effectType, &first, hasNoOverlay)->status = 1;
+        BSShaderPPLightingProperty_AddTextureEffectPass_1x(geometry, count, effectType, &first, hasNoOverlay)->status = 1;
     }
     if (DAT_0116f212 && (passMask & 1))
-        FUN_00b5d5b0(geometry, count, effectType, hasNoOverlay, hasRenderContext);
+        BSShaderPPLightingProperty_AddSelfIllumAlphaPass(geometry, count, effectType, hasNoOverlay, hasRenderContext);
     unsigned long missingPassStatus = 0;
     if (lightingCondition)
         missingPassStatus = 10;
@@ -11778,7 +11787,7 @@ afterLighting:
 // @fnv 0x00b5d6d0
 // pdb: BSShaderPPLightingProperty::GetRenderPasses_1x | BSShaderPPLightingProperty_Passes_1x.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apGeom, aiEnabledPasses, asCount, auiRenderMode, apAccumulator, abUpdateList
-void ShaderPassBuilder::FUN_00b5d6d0(SceneGeometry* geometry, unsigned int passMask, unsigned short* count, int mode,
+void ShaderPassBuilder::BSShaderPPLightingProperty_GetRenderPasses_1x(SceneGeometry* geometry, unsigned int passMask, unsigned short* count, int mode,
                                      LightConfiguration* config, unsigned char effectType)
 {
     const unsigned int initialFlags = renderFlags;
@@ -11836,7 +11845,7 @@ void ShaderPassBuilder::FUN_00b5d6d0(SceneGeometry* geometry, unsigned int passM
         bool alphaFirst = true;
         if (shadowPass)
         {
-            FUN_00b5c120(geometry, count, effectType, &alphaFirst, hasNoOverlay, extraLight);
+            BSShaderPPLightingProperty_AddZOnlyPass_1x(geometry, count, effectType, &alphaFirst, hasNoOverlay, extraLight);
             basePass = false;
         }
         needsShadow = true;
@@ -12074,20 +12083,20 @@ Finish();
 // @f3 0x00b449a0
 extern const char* DAT_01177ce8;
 namespace f3m_00b449a0 {
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 
 class ViewerStrings
 {
 public:
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            FUN_00555790(growBy + index);
-        FUN_005b3880(index, value);
+            NiTArray_SetSize_4(growBy + index);
+        NiTArray_SetAt_5(index, value);
     }
 
     void** table;
@@ -12098,7 +12107,7 @@ public:
 class Owner
 {
 public:
-    void FUN_00b2b9f0(ViewerStrings* strings);
+    void BSShaderProperty_GetViewerStrings(ViewerStrings* strings);
     void FUN_00b449a0(ViewerStrings* strings);
 };
 
@@ -12106,28 +12115,28 @@ public:
 // pdb params: apStrings
 void Owner::FUN_00b449a0(ViewerStrings* strings)
 {
-    FUN_00b2b9f0(strings);
-    strings->Add(FUN_00847b50(DAT_01177ce8));
+    BSShaderProperty_GetViewerStrings(strings);
+    strings->Add(NiGetViewerString_3(DAT_01177ce8));
 }
 }   // namespace f3m_00b449a0
 
 // @f3 0x00b46b00
 extern const char* DAT_01177d38;
 namespace f3m_00b46b00 {
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 
 class ViewerStrings
 {
 public:
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            FUN_00555790(growBy + index);
-        FUN_005b3880(index, value);
+            NiTArray_SetSize_4(growBy + index);
+        NiTArray_SetAt_5(index, value);
     }
 
     void** table;
@@ -12147,27 +12156,27 @@ public:
 void Owner::FUN_00b46b00(ViewerStrings* strings)
 {
     FUN_008d1230(strings);
-    strings->Add(FUN_00847b50(DAT_01177d38));
+    strings->Add(NiGetViewerString_3(DAT_01177d38));
 }
 }   // namespace f3m_00b46b00
 
 // @f3 0x00b46df0
 extern const char* DAT_01177d44;
 namespace f3m_00b46df0 {
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 void __stdcall FUN_008d1230(struct ViewerStrings* strings);
 
 struct ViewerStrings
 {
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            FUN_00555790(index + growBy);
-        FUN_005b3880(index, value);
+            NiTArray_SetSize_4(index + growBy);
+        NiTArray_SetAt_5(index, value);
     }
 
     void** table;
@@ -12178,7 +12187,7 @@ struct ViewerStrings
 void __stdcall FUN_00b46df0(ViewerStrings* strings)
 {
     FUN_008d1230(strings);
-    strings->Add(FUN_00847b50(DAT_01177d44));
+    strings->Add(NiGetViewerString_3(DAT_01177d44));
 }
 }   // namespace f3m_00b46df0
 
@@ -12255,7 +12264,7 @@ struct FUN_00b51f80_child {
 };
 
 struct FUN_00b71b90_class {
-    void FUN_00b71b90();
+    void ShadowLightShader_RecreateRendererData();
 };
 
 struct FUN_00b51f80_cls {
@@ -12296,11 +12305,11 @@ struct FUN_00b51f80_cls {
     unsigned int unk88;
     FUN_00b51f80_child* unk8C[26];
     FUN_00b51f80_child* unkF4[13];
-    void FUN_00b51f80();
+    void SkinShader_RecreateRendererData();
 };
 
 // pdb: SkinShader::RecreateRendererData | SkinShader.obj | fnv360_0822_retail, objrun_open, medium
-void FUN_00b51f80_cls::FUN_00b51f80()
+void FUN_00b51f80_cls::SkinShader_RecreateRendererData()
 {
     FUN_00b51f80_child** slot = unk8C;
     int n = 26;
@@ -12320,7 +12329,7 @@ void FUN_00b51f80_cls::FUN_00b51f80()
         ++slot;
     } while (--n);
 
-    reinterpret_cast<FUN_00b71b90_class*>(this)->FUN_00b71b90();
+    reinterpret_cast<FUN_00b71b90_class*>(this)->ShadowLightShader_RecreateRendererData();
 }
 }   // namespace f3m_00b51f80
 
@@ -12484,6 +12493,7 @@ NiNew* Holder::FUN_00b46d10(CloningProcess* process)
 }   // namespace f3m_00b46d10
 
 // @f3 0x00b46360
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b46360 {
 void* FUN_0089eb90(unsigned int size);
 
@@ -12541,13 +12551,14 @@ struct SpawnedObject {
 };
 
 // pdb: BSOrderedNode::CreateObject | BSOrderedNode.obj | fnv360_0721_beta, objrun_sim, low
-SpawnedObject* FUN_00b46360()
+SpawnedObject* BSOrderedNode_CreateObject()
 {
     return new SpawnedObject();
 }
 }   // namespace f3m_00b46360
 
 // @f3 0x00b46fa0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b46fa0 {
 void* FUN_0089eb90(unsigned int size);
 
@@ -12585,13 +12596,14 @@ struct FUN_00b46e90_cls {
 };
 
 // pdb: VolumetricFogShaderProperty::CreateObject | VolumetricFogShaderProperty.obj | fnv360_0822_retail, objrun, low, conflict (bridge: VolumetricFogShaderProperty::CreateClone)
-FUN_00b46e90_cls* FUN_00b46fa0()
+FUN_00b46e90_cls* VolumetricFogShaderProperty_CreateObject()
 {
     return new FUN_00b46e90_cls();
 }
 }   // namespace f3m_00b46fa0
 
 // @f3 0x00b47a30
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b47a30 {
 void* FUN_0089eb90(unsigned int size);
 
@@ -12697,14 +12709,14 @@ struct FUN_00b472a0_cls {
 };
 
 // pdb: HairShaderProperty::CreateObject | HairShaderProperty.obj | fnv360_0721_beta, objrun_prop, low
-FUN_00b472a0_cls* FUN_00b47a30()
+FUN_00b472a0_cls* HairShaderProperty_CreateObject()
 {
     return new FUN_00b472a0_cls();
 }
 }   // namespace f3m_00b47a30
 
 // @f3 0x00b440d0
-// Proposed name (inferred, medium confidence): BoltShaderProperty::CreateClone
+// name: inferred, medium confidence: BoltShaderProperty::CreateClone
 namespace f3m_00b440d0 {
 void* FUN_0089eb90(unsigned int size);
 
@@ -12712,7 +12724,7 @@ struct BB0ED0CloningProcess;
 
 struct BB0ED0Base {
     void CopyMemberData(BB0ED0Base* dst, BB0ED0CloningProcess& process);
-    BB0ED0Base* FUN_00b440d0(BB0ED0CloningProcess& process);
+    BB0ED0Base* BoltShaderProperty_CreateClone(BB0ED0CloningProcess& process);
 };
 
 struct FUN_00b43df0_stand {
@@ -12820,7 +12832,7 @@ struct FUN_00b43df0_stand {
     unsigned int unk18C;
 };
 
-BB0ED0Base* BB0ED0Base::FUN_00b440d0(BB0ED0CloningProcess& process)
+BB0ED0Base* BB0ED0Base::BoltShaderProperty_CreateClone(BB0ED0CloningProcess& process)
 {
     BB0ED0Base* copy = reinterpret_cast<BB0ED0Base*>(new FUN_00b43df0_stand());
     CopyMemberData(copy, process);
@@ -12832,27 +12844,27 @@ BB0ED0Base* BB0ED0Base::FUN_00b440d0(BB0ED0CloningProcess& process)
 extern int DAT_0126bea0;
 extern const char* const DAT_010babec;
 namespace f3m_00b47040 {
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 
 struct ViewerStrings_b47040
 {
     void** table;
     char** buffer;
     unsigned short capacity, firstFree, count, growBy;
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            FUN_00555790(index + growBy);
-        FUN_005b3880(index, value);
+            NiTArray_SetSize_4(index + growBy);
+        NiTArray_SetAt_5(index, value);
     }
 };
 
 struct ViewerColor_b47040
 {
-    char* FUN_0083f9c0(const char* label);
+    char* NiColorA_GetViewerString(const char* label);
     float r, g, b, a;
 };
 
@@ -12861,16 +12873,16 @@ struct Owner_b47040
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C;
     int unk40, unk44, unk48, unk4C, unk50, unk54, unk58, unk5C;
     ViewerColor_b47040 color60;
-    void FUN_00b2b9f0(ViewerStrings_b47040* strings);
+    void BSShaderProperty_GetViewerStrings(ViewerStrings_b47040* strings);
     void VolumetricFogShaderProperty_GetViewerStrings(ViewerStrings_b47040* strings);
 };
 
 // pdb: VolumetricFogShaderProperty::GetViewerStrings | VolumetricFogShaderProperty.obj | fnv360_0822_retail, ustr_rel + bridge(ustr_rel|ustr_rel), high
 void Owner_b47040::VolumetricFogShaderProperty_GetViewerStrings(ViewerStrings_b47040* strings)
 {
-    FUN_00b2b9f0(strings);
-    strings->Add(FUN_00847b50((const char*)DAT_0126bea0));
-    strings->Add(color60.FUN_0083f9c0((const char*)&DAT_010babec));
+    BSShaderProperty_GetViewerStrings(strings);
+    strings->Add(NiGetViewerString_3((const char*)DAT_0126bea0));
+    strings->Add(color60.NiColorA_GetViewerString((const char*)&DAT_010babec));
 }
 }   // namespace f3m_00b47040
 
@@ -12973,12 +12985,12 @@ struct ShellBC_00b44150 {
  int unk140;
  float unk144;
  float unk148;
- void FUN_00b44150(int row,int col,int previous,int next);
+ void BoltShaderProperty_CreateSegment(int row,int col,int previous,int next);
 };
 
 // pdb: BoltShaderProperty::CreateSegment | BoltShaderProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiBolt, aiSegment, aiLastSegment, aiLookBackSegment
-void ShellBC_00b44150::FUN_00b44150(int row,int col,int previous,int next) {
+void ShellBC_00b44150::BoltShaderProperty_CreateSegment(int row,int col,int previous,int next) {
  int index=row*unk140+col;
  Point4 a=points[row*unk140+previous];
  int width=unk140;
@@ -13021,26 +13033,26 @@ struct FUN_00b468a0_Param {
     unsigned short unk0C;
     unsigned short unk0E;
 
-    void FUN_00555790(unsigned int value);
-    void FUN_005b3880(unsigned int value, char*& result);
+    void NiTArray_SetSize_4(unsigned int value);
+    void NiTArray_SetAt_5(unsigned int value, char*& result);
 };
 
 void __stdcall FUN_008d1230(FUN_00b468a0_Param* param);
-char* __cdecl FUN_00847b50(char* value);
+char* __cdecl NiGetViewerString_3(char* value);
 
 
 // pdb: BSMaterialEmittanceMultController::GetViewerStrings | BSMaterialEmittanceMultController.obj | fnv360_0721_retail, objrun_open, low
 // pdb params: pkStrings
 void __stdcall FUN_00b468a0(FUN_00b468a0_Param* object) {
     FUN_008d1230(object);
-    char* str = FUN_00847b50(DAT_01177d2c);
+    char* str = NiGetViewerString_3(DAT_01177d2c);
 
     unsigned int size = object->unk0A;
 
     if (size >= object->unk08)
-        object->FUN_00555790(size + object->unk0E);
+        object->NiTArray_SetSize_4(size + object->unk0E);
 
-    object->FUN_005b3880(size, str);
+    object->NiTArray_SetAt_5(size, str);
 }
 }   // namespace f3m_00b468a0
 
@@ -13127,7 +13139,7 @@ struct f3m_00b46730_Controller
     f3m_00b46730::Target* m_pTarget;
 
     unsigned char GetMC() const { return (m_uiObjectFlags >> 5) & 1; }
-    bool FUN_008b0270(float time);
+    bool NiTimeController_DontDoUpdate_2(float time);
     void FUN_00b46730(const float& time);
 };
 
@@ -13139,7 +13151,7 @@ void f3m_00b46730_Controller::FUN_00b46730(const float& time)
     {
         m_fTime = DAT_01096324;
     }
-    else if (FUN_008b0270(time) && (!m_pTarget || !m_pTarget->IsActive()))
+    else if (NiTimeController_DontDoUpdate_2(time) && (!m_pTarget || !m_pTarget->IsActive()))
     {
         return;
     }
@@ -13229,7 +13241,7 @@ struct __declspec(novtable) Derived467c0 : public NiFloatInterpController
 
 struct Owner467c0
 {
-    void FUN_008d1800(void* obj, int arg);
+    void NiBoolInterpController_CopyMembers(void* obj, int arg);
     Derived467c0* FUN_00b467c0(int arg);
 };
 
@@ -13238,12 +13250,13 @@ struct Owner467c0
 Derived467c0* Owner467c0::FUN_00b467c0(int arg)
 {
     Derived467c0* p = new Derived467c0();
-    FUN_008d1800(p, arg);
+    NiBoolInterpController_CopyMembers(p, arg);
     return p;
 }
 }   // namespace f3m_00b467c0
 
 // @f3 0x00b47aa0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b47aa0 {
 void* operator new(unsigned int size)
 {
@@ -13252,17 +13265,17 @@ void* operator new(unsigned int size)
 
 struct FUN_00b47aa0_owner
 {
-    void FUN_00b474a0(fo3_b472a0::FUN_00b472a0* obj, int arg);
-    fo3_b472a0::FUN_00b472a0* FUN_00b47aa0(int arg);
+    void HairShaderProperty_CopyMembers(fo3_b472a0::FUN_00b472a0* obj, int arg);
+    fo3_b472a0::FUN_00b472a0* HairShaderProperty_CreateClone(int arg);
 };
 
 // pdb: HairShaderProperty::CreateClone | HairShaderProperty.obj | fnv360_0721_beta, objrun, low, conflict (skyrim: BSLightingShaderMaterialMultiLayerParallax::CopyMembers)
 // pdb params: arCloneData
-fo3_b472a0::FUN_00b472a0* FUN_00b47aa0_owner::FUN_00b47aa0(int arg)
+fo3_b472a0::FUN_00b472a0* FUN_00b47aa0_owner::HairShaderProperty_CreateClone(int arg)
 {
     f3_0262::MemContextGuard guard(0x28);
     fo3_b472a0::FUN_00b472a0* obj = new fo3_b472a0::FUN_00b472a0();
-    FUN_00b474a0(obj, arg);
+    HairShaderProperty_CopyMembers(obj, arg);
     return obj;
 }
 }   // namespace f3m_00b47aa0
@@ -13273,7 +13286,7 @@ extern unsigned int DAT_01177cd0;
 namespace f3m_00b42bd0 {
 
 // pdb: BoltShader::GetMaxSegments | BoltShader.obj | fnv360_0822_retail, call_gap, medium
-unsigned int __cdecl FUN_00b42bd0()
+unsigned int __cdecl BoltShader_GetMaxSegments()
 {
     unsigned int v = DAT_01177cd0;
     if (v == 0)
@@ -13287,26 +13300,27 @@ unsigned int __cdecl FUN_00b42bd0()
 }   // namespace f3m_00b42bd0
 
 // @f3 0x00b5c1b0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b5c1b0 {
 struct SceneGeometry;
 struct ShaderPassEntry;
 struct RenderPassSink {
-    void FUN_00b2c0b0(SceneGeometry*, unsigned short, bool, unsigned char,
+    void BSShaderProperty_RenderPassArray_Add(SceneGeometry*, unsigned short, bool, unsigned char,
                      void*, void*, void*, void*);
 };
 struct ShaderSelector {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     unsigned int unk20, unk24, unk28, unk2c, unk30, unk34, unk38;
     RenderPassSink* passes;
-    ShaderPassEntry* FUN_00b5c1b0(SceneGeometry*, unsigned short*, unsigned char, bool*, bool);
+    ShaderPassEntry* BSShaderPPLightingProperty_AddZOnlyTextureEffectPass_1x(SceneGeometry*, unsigned short*, unsigned char, bool*, bool);
 };
 // pdb: BSShaderPPLightingProperty::AddZOnlyTextureEffectPass_1x | BSShaderPPLightingProperty_Passes_1x.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apGeom, asCount, abUpdateList, abFirst, abSkinned
-ShaderPassEntry* ShaderSelector::FUN_00b5c1b0(SceneGeometry* geometry, unsigned short* count,
+ShaderPassEntry* ShaderSelector::BSShaderPPLightingProperty_AddZOnlyTextureEffectPass_1x(SceneGeometry* geometry, unsigned short* count,
  unsigned char type, bool* first, bool overlay) {
  if (overlay) {
   if (type == 1) {
-   passes->FUN_00b2c0b0(geometry, 5, *first, 0, 0, 0, 0, 0);
+   passes->BSShaderProperty_RenderPassArray_Add(geometry, 5, *first, 0, 0, 0, 0, 0);
    *first = false;
    return 0;
   } else {
@@ -13316,7 +13330,7 @@ ShaderPassEntry* ShaderSelector::FUN_00b5c1b0(SceneGeometry* geometry, unsigned 
   }
  } else {
   if (type == 1) {
-   passes->FUN_00b2c0b0(geometry, 4, *first, 0, 0, 0, 0, 0);
+   passes->BSShaderProperty_RenderPassArray_Add(geometry, 4, *first, 0, 0, 0, 0, 0);
    *first = false;
    return 0;
   } else {
@@ -13329,19 +13343,20 @@ ShaderPassEntry* ShaderSelector::FUN_00b5c1b0(SceneGeometry* geometry, unsigned 
 }   // namespace f3m_00b5c1b0
 
 // @f3 0x00b5e2e0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b5e2e0 {
 
 struct PassArray {
-    void FUN_00b2c0b0(void* geom, unsigned short pass, unsigned char enabled, unsigned char lights, void* l0, void* l1, void* l2, void* l3);
+    void BSShaderProperty_RenderPassArray_Add(void* geom, unsigned short pass, unsigned char enabled, unsigned char lights, void* l0, void* l1, void* l2, void* l3);
 };
 
 struct Holder {
-    int FUN_00b5e2e0(void* geom, unsigned short* counter, unsigned char flag, unsigned char* enabled, unsigned char outer);
+    int BSShaderPPLightingProperty_AddTextureEffectPass_2x(void* geom, unsigned short* counter, unsigned char flag, unsigned char* enabled, unsigned char outer);
 };
 
 // pdb: BSShaderPPLightingProperty::AddTextureEffectPass_2x | BSShaderPPLightingProperty_Passes_2x.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apGeom, asCount, abUpdateList, abFirst, abSkinned
-int Holder::FUN_00b5e2e0(void* geom, unsigned short* counter, unsigned char flag, unsigned char* enabled, unsigned char outer)
+int Holder::BSShaderPPLightingProperty_AddTextureEffectPass_2x(void* geom, unsigned short* counter, unsigned char flag, unsigned char* enabled, unsigned char outer)
 {
     if (outer != 0)
     {
@@ -13350,7 +13365,7 @@ int Holder::FUN_00b5e2e0(void* geom, unsigned short* counter, unsigned char flag
             unsigned char value = *enabled;
             void* geom2 = geom;
             PassArray* array = *(PassArray**)((unsigned char*)this + 0x3c);
-            array->FUN_00b2c0b0(geom2, 0x251, value, 0, 0, 0, 0, 0);
+            array->BSShaderProperty_RenderPassArray_Add(geom2, 0x251, value, 0, 0, 0, 0, 0);
             *enabled = 0;
         }
         else
@@ -13366,7 +13381,7 @@ int Holder::FUN_00b5e2e0(void* geom, unsigned short* counter, unsigned char flag
             unsigned char value = *enabled;
             void* geom2 = geom;
             PassArray* array = *(PassArray**)((unsigned char*)this + 0x3c);
-            array->FUN_00b2c0b0(geom2, 0x250, value, 0, 0, 0, 0, 0);
+            array->BSShaderProperty_RenderPassArray_Add(geom2, 0x250, value, 0, 0, 0, 0, 0);
             *enabled = 0;
         }
         else
@@ -13380,7 +13395,7 @@ int Holder::FUN_00b5e2e0(void* geom, unsigned short* counter, unsigned char flag
 }   // namespace f3m_00b5e2e0
 
 // @f3 0x00b46c30
-// Proposed name (inferred, low confidence): BSRefractionStrengthController::LoadBinary
+// name: inferred, medium confidence (two separate readings agree): BSRefractionStrengthController::LoadBinary
 namespace f3m_00b46c30 {
 namespace f3m_00b46c30 {
 void* __cdecl FUN_0089eb90(unsigned int size);
@@ -13408,7 +13423,7 @@ struct Stream_b46c30 {
     int unka0, unka4, unka8, unkac, unkb0, unkb4, unkb8, unkbc;
     int unkc0, unkc4, unkc8, unkcc, unkd0, unkd4;
     unsigned int version;
-    void* FUN_0082a280();
+    void* NiStream_GetObjectFromLinkID();
 };
 }
 
@@ -13440,15 +13455,15 @@ struct Controller_b46c30 {
     int unk20, unk24, unk28, unk2c, unk30;
     NiPointer<A42D00Interpolator> m_spInterpolator;
 
-    void FUN_008d1310(Stream_b46c30& stream);
-    void FUN_00b46c30(Stream_b46c30& stream);
+    void NiPSysModifierCtlr_LinkObject(Stream_b46c30& stream);
+    void BSRefractionStrengthController_LoadBinary(Stream_b46c30& stream);
 };
 
-void Controller_b46c30::FUN_00b46c30(Stream_b46c30& stream)
+void Controller_b46c30::BSRefractionStrengthController_LoadBinary(Stream_b46c30& stream)
 {
-    FUN_008d1310(stream);
+    NiPSysModifierCtlr_LinkObject(stream);
     if (stream.version < 0x0A010068) {
-        void* data = stream.FUN_0082a280();
+        void* data = stream.NiStream_GetObjectFromLinkID();
         m_spInterpolator = new A42D00Interpolator(data);
         m_spInterpolator->Collapse();
     }
@@ -13475,7 +13490,7 @@ struct Owner {
     Elem16* arr10;
     int* arr14;
 
-    void FUN_00b459e0();
+    void DistantLODGroup_UpdateGroupBound();
     void FUN_00b45cf0();
 };
 
@@ -13489,7 +13504,7 @@ void Owner::FUN_00b45cf0()
         arr14[i] = 0;
     }
     count = 0;
-    FUN_00b459e0();
+    DistantLODGroup_UpdateGroupBound();
 }
 }
 }   // namespace f3m_00b45cf0
@@ -13713,11 +13728,11 @@ int unk80;
 int unk84;
 int unk88;
 void* resource;
-int FUN_00b4eaf0(void*,First*,Second*,void*,void*,void*,void*,void*);
+int GeometryDecalShader_SetupBoneMatrices(void*,First*,Second*,void*,void*,void*,void*,void*);
 };
 // pdb: GeometryDecalShader::SetupBoneMatrices | GeometryDecalShader.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apGeometry, apSkin, apPartition, apBuffData, apState, apEffects, aWorld, aWorldBound
-int Object::FUN_00b4eaf0(void* a,First* first,Second* second,void* d,void* e,void* f,void* context,void* h) {
+int Object::GeometryDecalShader_SetupBoneMatrices(void* a,First* first,Second* second,void* d,void* e,void* f,void* context,void* h) {
  if(first && second && !busy && resource) {
  DAT_0116f2f8->FUN_00874f80(first,context,0,3,1);
  DAT_01091980->dispatcher->dispatch(resource,first->data,second->count,3,second->data);
@@ -13727,11 +13742,12 @@ int Object::FUN_00b4eaf0(void* a,First* first,Second* second,void* d,void* e,voi
 }
 
 // @f3 0x00b5bbe0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b5bbe0 {
 namespace f3m_00b5bbe0 {
 struct NiGeometry;
 struct ShadowSceneLight;
-struct PassArray { void FUN_00b2c0b0(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*); };
+struct PassArray { void BSShaderProperty_RenderPassArray_Add(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*); };
 struct ShaderOneLightSelector
 {
     int unk00;
@@ -13755,18 +13771,18 @@ struct ShaderOneLightSelector
                                     unsigned char type, bool* first, unsigned short pass)
     {
         if (type == 1)
-            passes->FUN_00b2c0b0(geometry, pass, *first, 1, light, 0, 0, 0);
+            passes->BSShaderProperty_RenderPassArray_Add(geometry, pass, *first, 1, light, 0, 0, 0);
         else
             ++*count;
     }
 
-    int FUN_00b5bbe0(NiGeometry* geometry, ShadowSceneLight* light, unsigned short* count, unsigned char type,
+    int BSShaderPPLightingProperty_AddSpecularPass_1x(NiGeometry* geometry, ShadowSceneLight* light, unsigned short* count, unsigned char type,
                      bool* first, bool a, bool b, bool c, bool d, bool e, bool f);
 };
 
 // pdb: BSShaderPPLightingProperty::AddSpecularPass_1x | BSShaderPPLightingProperty_Passes_1x.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apGeom, apLight, asCount, abUpdateList, abFirst, abSkinned, abPointLight, abMultitexture, abBaseSpecular, abDecalSpecular, abTreeBranch
-int ShaderOneLightSelector::FUN_00b5bbe0(NiGeometry* geometry, ShadowSceneLight* light, unsigned short* count,
+int ShaderOneLightSelector::BSShaderPPLightingProperty_AddSpecularPass_1x(NiGeometry* geometry, ShadowSceneLight* light, unsigned short* count,
                                          unsigned char type, bool* first, bool a, bool b, bool c, bool d, bool e,
                                          bool f)
 {
@@ -13788,12 +13804,12 @@ int ShaderOneLightSelector::FUN_00b5bbe0(NiGeometry* geometry, ShadowSceneLight*
 }   // namespace f3m_00b5bbe0
 
 // @f3 0x00b474a0
-// Proposed name (inferred, medium confidence): HairShaderProperty::CopyMembers
+// name: inferred, medium confidence: HairShaderProperty::CopyMembers
 namespace f3m_00b474a0 {
 namespace Copyb474a0 {
 struct Ref {virtual void v00();virtual void destroy();long refs;};struct Data {unsigned a,b,c,d;};extern long (__stdcall* DAT_00d9b064)(volatile long*);extern long (__stdcall* DAT_00d9b068)(volatile long*);
-struct Object {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; Data data;Ref* ref;void FUN_00ae99b0(Object*,int);void FUN_00b474a0(Object*,int);};
-void Object::FUN_00b474a0(Object* dst,int value){FUN_00ae99b0(dst,value);Ref* old=dst->ref;if(old!=ref){if(old&&!DAT_00d9b064(&old->refs))old->destroy();Ref* incoming=ref;dst->ref=incoming;if(incoming)DAT_00d9b068(&incoming->refs);}dst->data=data;}
+struct Object {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; Data data;Ref* ref;void BSShaderPPLightingProperty_CopyMembers(Object*,int);void HairShaderProperty_CopyMembers(Object*,int);};
+void Object::HairShaderProperty_CopyMembers(Object* dst,int value){BSShaderPPLightingProperty_CopyMembers(dst,value);Ref* old=dst->ref;if(old!=ref){if(old&&!DAT_00d9b064(&old->refs))old->destroy();Ref* incoming=ref;dst->ref=incoming;if(incoming)DAT_00d9b068(&incoming->refs);}dst->data=data;}
 }
 
 }   // namespace f3m_00b474a0
@@ -13804,10 +13820,10 @@ namespace Clone284 {
 void* FUN_0089eb90(unsigned);
 struct Data {int a,b,c,d;};
 struct FUN_00b46e90 {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c;Data data;FUN_00b46e90();static void* operator new(unsigned n){return FUN_0089eb90(n);}static void operator delete(void*);};
-struct Object {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c;Data data;void FUN_00b2ad60(FUN_00b46e90*,int);FUN_00b46e90* FUN_00b46f10(int);};
+struct Object {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c;Data data;void BSShaderProperty_CopyMembers(FUN_00b46e90*,int);FUN_00b46e90* VolumetricFogShaderProperty_CreateClone(int);};
 // pdb: VolumetricFogShaderProperty::CreateClone | VolumetricFogShaderProperty.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arCloneData
-FUN_00b46e90* Object::FUN_00b46f10(int mode){FUN_00b46e90* clone=new FUN_00b46e90;FUN_00b2ad60(clone,mode);clone->data=data;return clone;}
+FUN_00b46e90* Object::VolumetricFogShaderProperty_CreateClone(int mode){FUN_00b46e90* clone=new FUN_00b46e90;BSShaderProperty_CopyMembers(clone,mode);clone->data=data;return clone;}
 }
 }   // namespace f3m_00b46f10
 
@@ -13816,7 +13832,7 @@ namespace f3m_00b5bce0 {
 namespace f3m_00b5bce0 {
 
 struct PassArray {
-    void FUN_00b2c0b0(void* geom, unsigned short pass, bool enabled, unsigned char lights, void* l0, void* l1, void* l2, void* l3);
+    void BSShaderProperty_RenderPassArray_Add(void* geom, unsigned short pass, bool enabled, unsigned char lights, void* l0, void* l1, void* l2, void* l3);
 };
 
 struct Holder {
@@ -13835,14 +13851,14 @@ int Holder::FUN_00b5bce0(void* geom, unsigned short* counter, unsigned char flag
         if (!inner)
         {
             if (flag == 1)
-                array->FUN_00b2c0b0(geom, 0x244, *enabled, 0, 0, 0, 0, 0);
+                array->BSShaderProperty_RenderPassArray_Add(geom, 0x244, *enabled, 0, 0, 0, 0, 0);
             else
                 ++(*counter);
         }
         else
         {
             if (flag == 1)
-                array->FUN_00b2c0b0(geom, 0x245, *enabled, 0, 0, 0, 0, 0);
+                array->BSShaderProperty_RenderPassArray_Add(geom, 0x245, *enabled, 0, 0, 0, 0, 0);
             else
                 ++(*counter);
         }
@@ -13852,14 +13868,14 @@ int Holder::FUN_00b5bce0(void* geom, unsigned short* counter, unsigned char flag
         if (!inner)
         {
             if (flag == 1)
-                array->FUN_00b2c0b0(geom, 0x246, *enabled, 0, 0, 0, 0, 0);
+                array->BSShaderProperty_RenderPassArray_Add(geom, 0x246, *enabled, 0, 0, 0, 0, 0);
             else
                 ++(*counter);
         }
         else
         {
             if (flag == 1)
-                array->FUN_00b2c0b0(geom, 0x247, *enabled, 0, 0, 0, 0, 0);
+                array->BSShaderProperty_RenderPassArray_Add(geom, 0x247, *enabled, 0, 0, 0, 0, 0);
             else
                 ++(*counter);
         }
@@ -13878,7 +13894,7 @@ struct ShadowSceneLight;
 struct ShaderPassEntry;
 struct PassList
 {
-    void FUN_00b2c0b0(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*,
+    void BSShaderProperty_RenderPassArray_Add(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*,
                       ShadowSceneLight*, ShadowSceneLight*);
 };
 struct Shader_00b5bf20
@@ -13900,19 +13916,19 @@ struct Shader_00b5bf20
     int unk38;
     PassList* passes;
 
-    ShaderPassEntry* FUN_00b5bf20(NiGeometry* geom, unsigned short* count, unsigned char type, bool* enabled, bool flag);
+    ShaderPassEntry* BSShaderPPLightingProperty_AddTextureEffectPass_1x(NiGeometry* geom, unsigned short* count, unsigned char type, bool* enabled, bool flag);
 };
 
 // pdb: BSShaderPPLightingProperty::AddTextureEffectPass_1x | BSShaderPPLightingProperty_Passes_1x.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: apGeom, asCount, abUpdateList, abFirst, abSkinned
-ShaderPassEntry* Shader_00b5bf20::FUN_00b5bf20(NiGeometry* geom, unsigned short* count, unsigned char type,
+ShaderPassEntry* Shader_00b5bf20::BSShaderPPLightingProperty_AddTextureEffectPass_1x(NiGeometry* geom, unsigned short* count, unsigned char type,
                                                bool* enabled, bool flag)
 {
     if (flag)
     {
         if (type == 1)
         {
-            passes->FUN_00b2c0b0(geom, 0x24f, *enabled, 0, 0, 0, 0, 0);
+            passes->BSShaderProperty_RenderPassArray_Add(geom, 0x24f, *enabled, 0, 0, 0, 0, 0);
             *enabled = false;
             return 0;
         }
@@ -13927,7 +13943,7 @@ ShaderPassEntry* Shader_00b5bf20::FUN_00b5bf20(NiGeometry* geom, unsigned short*
     {
         if (type == 1)
         {
-            passes->FUN_00b2c0b0(geom, 0x24e, *enabled, 0, 0, 0, 0, 0);
+            passes->BSShaderProperty_RenderPassArray_Add(geom, 0x24e, *enabled, 0, 0, 0, 0, 0);
             *enabled = false;
             return 0;
         }
@@ -13983,19 +13999,19 @@ struct ShaderState
     RefPtr passes[6];
     RefPtr extra;
     void Idle() {}
-    void FUN_00b5a5c0();
+    void BSCubeMapCamera_ClickCubeMap();
     void FUN_00b5a9b0(int arg);
-    void FUN_00b5b2b0(int arg);
+    void BSCubeMapCamera_Click(int arg);
 };
 
 // pdb: BSCubeMapCamera::Click | BSCubeMapCamera.obj | fnv360_1110_retail, caller_sim, medium
 // pdb params: aiFace
-void ShaderState::FUN_00b5b2b0(int arg)
+void ShaderState::BSCubeMapCamera_Click(int arg)
 {
     switch (state)
     {
     case 0:
-        FUN_00b5a5c0();
+        BSCubeMapCamera_ClickCubeMap();
         break;
     case 1:
         Idle();
@@ -14061,9 +14077,10 @@ void O00b59570::FUN_00b59570(const char* name)
 }   // namespace f3m_00b59570
 
 // @f3 0x00b5bfc0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b5bfc0 {
 namespace Select394 {
-struct Passes { void FUN_00b2c0b0(void*,unsigned short,bool,unsigned char,void*,void*,void*,void*); };
+struct Passes { void BSShaderProperty_RenderPassArray_Add(void*,unsigned short,bool,unsigned char,void*,void*,void*,void*); };
 struct Owner {
 int unk00;
 int unk04;
@@ -14081,19 +14098,19 @@ int unk30;
 int unk34;
 int unk38;
 Passes* passes;
-void* FUN_00b5bfc0(void*,unsigned short*,unsigned char,bool*,bool,bool);
+void* BSShaderPPLightingProperty_AddRenderNormalsPass_1x(void*,unsigned short*,unsigned char,bool*,bool,bool);
 };
 // pdb: BSShaderPPLightingProperty::AddRenderNormalsPass_1x | BSShaderPPLightingProperty_Passes_1x.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apGeom, asCount, abUpdateList, abFirst, abSkinned, abRefractionFire
-void* Owner::FUN_00b5bfc0(void* geometry,unsigned short* count,unsigned char type,bool* first,bool overlay,bool effect) {
+void* Owner::BSShaderPPLightingProperty_AddRenderNormalsPass_1x(void* geometry,unsigned short* count,unsigned char type,bool* first,bool overlay,bool effect) {
  if(effect) {
-  if(type==1) { passes->FUN_00b2c0b0(geometry,0x1e4,*first,0,0,0,0,0); }
+  if(type==1) { passes->BSShaderProperty_RenderPassArray_Add(geometry,0x1e4,*first,0,0,0,0,0); }
   else { ++*count; }
  } else if(!overlay) {
-  if(type==1) { passes->FUN_00b2c0b0(geometry,0x1e2,*first,0,0,0,0,0); }
+  if(type==1) { passes->BSShaderProperty_RenderPassArray_Add(geometry,0x1e2,*first,0,0,0,0,0); }
   else { ++*count; }
  } else {
-  if(type==1) { passes->FUN_00b2c0b0(geometry,0x1e3,*first,0,0,0,0,0); }
+  if(type==1) { passes->BSShaderProperty_RenderPassArray_Add(geometry,0x1e3,*first,0,0,0,0,0); }
   else { ++*count; }
  }
  *first=false; return 0;
@@ -14156,13 +14173,13 @@ struct OwnerB44640 {
     int a144, a148, a14C, a150, a154, a158, a15C, a160, a164, a168, a16C, a170;
     bool unk174;
 
-    void __thiscall FUN_00b44150(int row, int col, int previous, int next);
-    void __thiscall FUN_00b44640(int steps);
+    void __thiscall BoltShaderProperty_CreateSegment(int row, int col, int previous, int next);
+    void __thiscall BoltShaderProperty_ExtendSegments(int steps);
 };
 
 // pdb: BoltShaderProperty::ExtendSegments | BoltShaderProperty.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aiNewSegments
-void OwnerB44640::FUN_00b44640(int steps) {
+void OwnerB44640::BoltShaderProperty_ExtendSegments(int steps) {
     for (int s = 0; s < steps; ++s) {
         ++unk7C;
         if (unk7C >= unk140) {
@@ -14197,7 +14214,7 @@ void OwnerB44640::FUN_00b44640(int steps) {
             } else {
                 next = col - unk74;
             }
-            FUN_00b44150(row, col, previous, next);
+            BoltShaderProperty_CreateSegment(row, col, previous, next);
         }
     }
 }
@@ -14264,11 +14281,11 @@ static void operator delete(void* p) { FUN_0089e890(p); }
 };
 struct Owner {
 void FUN_0082daa0(Derived*,void*);
-Derived* FUN_00b44b40(void*);
+Derived* BSClearZNode_CreateClone(void*);
 };
 // pdb: BSClearZNode::CreateClone | BSClearZNode.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arCloneData
-Derived* Owner::FUN_00b44b40(void* context) {
+Derived* Owner::BSClearZNode_CreateClone(void* context) {
  Derived* result=new Derived;
  FUN_0082daa0(result,context);
  return result;
@@ -14280,7 +14297,7 @@ Derived* Owner::FUN_00b44b40(void* context) {
 // @f3 0x00b5b990
 namespace f3m_00b5b990 {
 namespace Select421 {
-struct Passes { void FUN_00b2c0b0(void*,unsigned short,bool,unsigned char,void*,void*,void*,void*); };
+struct Passes { void BSShaderProperty_RenderPassArray_Add(void*,unsigned short,bool,unsigned char,void*,void*,void*,void*); };
 struct Owner {
 int unk00;
 int unk04;
@@ -14305,14 +14322,14 @@ void* FUN_00b5b990(void*,void*,void*,unsigned short*,unsigned char,bool*,bool,bo
 void* Owner::FUN_00b5b990(void* geometry,void* light0,void* light1,unsigned short* count,unsigned char type,bool* first,bool overlay,bool effect) {
  if(!overlay) {
   if(!effect) {
-   if(type==1) { passes->FUN_00b2c0b0(geometry,0x7c,true,2,light0,light1,0,0); }
+   if(type==1) { passes->BSShaderProperty_RenderPassArray_Add(geometry,0x7c,true,2,light0,light1,0,0); }
    else { ++*count; }
   } else {
-   if(type==1) { passes->FUN_00b2c0b0(geometry,0x7e,true,2,light0,light1,0,0); }
+   if(type==1) { passes->BSShaderProperty_RenderPassArray_Add(geometry,0x7e,true,2,light0,light1,0,0); }
    else { ++*count; }
   }
  } else {
-  if(type==1) { passes->FUN_00b2c0b0(geometry,0x7d,true,2,light0,light1,0,0); }
+  if(type==1) { passes->BSShaderProperty_RenderPassArray_Add(geometry,0x7d,true,2,light0,light1,0,0); }
   else { ++*count; }
  }
  *first=false; return 0;
@@ -14321,9 +14338,10 @@ void* Owner::FUN_00b5b990(void* geometry,void* light0,void* light1,unsigned shor
 }   // namespace f3m_00b5b990
 
 // @f3 0x00b5c120
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b5c120 {
 namespace Select432 {
-struct Passes { void FUN_00b2c0b0(void*,unsigned int,bool,unsigned char,void*,void*,void*,void*); };
+struct Passes { void BSShaderProperty_RenderPassArray_Add(void*,unsigned int,bool,unsigned char,void*,void*,void*,void*); };
 struct Owner {
 int unk00;
 int unk04;
@@ -14341,16 +14359,16 @@ int unk30;
 int unk34;
 int unk38;
 Passes* passes;
-void* FUN_00b5c120(void*,unsigned short*,unsigned char,bool*,bool,bool);
+void* BSShaderPPLightingProperty_AddZOnlyPass_1x(void*,unsigned short*,unsigned char,bool*,bool,bool);
 };
 // pdb: BSShaderPPLightingProperty::AddZOnlyPass_1x | BSShaderPPLightingProperty_Passes_1x.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apGeom, asCount, abUpdateList, abFirst, abSkinned, abAlphaTest
-void* Owner::FUN_00b5c120(void* geometry,unsigned short* count,unsigned char type,bool* first,bool overlay,bool effect) {
+void* Owner::BSShaderPPLightingProperty_AddZOnlyPass_1x(void* geometry,unsigned short* count,unsigned char type,bool* first,bool overlay,bool effect) {
  if(overlay) {
-  if(type==1) passes->FUN_00b2c0b0(geometry,3,*first,0,0,0,0,0);
+  if(type==1) passes->BSShaderProperty_RenderPassArray_Add(geometry,3,*first,0,0,0,0,0);
   else ++*count;
  } else {
-  if(type==1) passes->FUN_00b2c0b0(geometry,(effect!=0)+1,*first,0,0,0,0,0);
+  if(type==1) passes->BSShaderProperty_RenderPassArray_Add(geometry,(effect!=0)+1,*first,0,0,0,0,0);
   else ++*count;
  }
  *first=false;
@@ -14440,18 +14458,18 @@ FUN_00b50a20::FUN_00b50a20(Ref_b50a20* a) : FUN_00afc480(a, 0, 0, 0)
 
 // @f3 0x00b42c00
 namespace Table411 {
-struct Heap { void* FUN_0086b930(unsigned int); };
+struct Heap { void* MemoryManager_Allocate(unsigned int); };
 extern Heap DAT_01090a78;
 struct Scalar {
  float value;
- static void* operator new[](unsigned int bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
+ static void* operator new[](unsigned int bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
 };
 extern Scalar* DAT_01177ccc;
 extern unsigned int DAT_01177cd0;
 extern int DAT_0116efb0,DAT_01068958;
 inline unsigned int GetCount() { if(!DAT_01177cd0) DAT_01177cd0=DAT_0116efb0>=2 ? 235:75; return DAT_01177cd0; }
 // pdb: BoltShader::GetSegmentIndices | BoltShader.obj | fnv360_0721_beta, objrun, medium
-Scalar* __cdecl FUN_00b42c00() {
+Scalar* __cdecl BoltShader_GetSegmentIndices() {
  if(!DAT_01177ccc) {
   unsigned int count=GetCount()*DAT_01068958;
   Scalar* data=new Scalar[count*4];
@@ -14473,8 +14491,8 @@ Scalar* __cdecl FUN_00b42c00() {
 
 // @f3 0x00b5c080
 namespace f3m_00b5c080 {
-// Model of FUN_00b5c080 (154 B, thiscall, ret 14h) - ported from the verified sibling body this same unit
-// carries at line 9220 (f3m_00b5c1b0::ShaderSelector plus RenderPassSink::FUN_00b2c0b0), whose shipped
+// Model of BSShaderPPLightingProperty_AddRenderNormalsClearPass_1x (154 B, thiscall, ret 14h) - ported from the verified sibling body this same unit
+// carries at line 9220 (f3m_00b5c1b0::ShaderSelector plus RenderPassSink::BSShaderProperty_RenderPassArray_Add), whose shipped
 // listing at 0xb5c120 is the identical shape. Read from capstone: param5 byte compared against zero picks
 // which duplicated half runs (fall-through is the zero case, so source order tests NOT overlay); each half
 // byte-compares param3 against one - on equality it calls this plus 3Ch receiver with (geometry, code,
@@ -14485,22 +14503,22 @@ namespace f3m_00b5c080 {
 struct SceneGeometry;
 struct ShaderPassEntry;
 struct RenderPassSink {
-    void FUN_00b2c0b0(SceneGeometry*, unsigned short, bool, unsigned char, void*, void*, void*, void*);
+    void BSShaderProperty_RenderPassArray_Add(SceneGeometry*, unsigned short, bool, unsigned char, void*, void*, void*, void*);
 };
 struct ShaderSelector {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     unsigned int unk20, unk24, unk28, unk2c, unk30, unk34, unk38;
     RenderPassSink* passes;
-    ShaderPassEntry* FUN_00b5c080(SceneGeometry*, unsigned short*, unsigned char, bool*, bool);
+    ShaderPassEntry* BSShaderPPLightingProperty_AddRenderNormalsClearPass_1x(SceneGeometry*, unsigned short*, unsigned char, bool*, bool);
 };
 
 // pdb: BSShaderPPLightingProperty::AddRenderNormalsClearPass_1x | BSShaderPPLightingProperty_Passes_1x.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apGeom, asCount, abUpdateList, abFirst, abSkinned
-ShaderPassEntry* ShaderSelector::FUN_00b5c080(SceneGeometry* geometry, unsigned short* count,
+ShaderPassEntry* ShaderSelector::BSShaderPPLightingProperty_AddRenderNormalsClearPass_1x(SceneGeometry* geometry, unsigned short* count,
     unsigned char type, bool* first, bool overlay) {
     if (!overlay) {
         if (type == 1) {
-            passes->FUN_00b2c0b0(geometry, 0x1e5, *first, 0, 0, 0, 0, 0);
+            passes->BSShaderProperty_RenderPassArray_Add(geometry, 0x1e5, *first, 0, 0, 0, 0, 0);
             *first = false;
         } else {
             ++*count;
@@ -14508,7 +14526,7 @@ ShaderPassEntry* ShaderSelector::FUN_00b5c080(SceneGeometry* geometry, unsigned 
         }
     } else {
         if (type == 1) {
-            passes->FUN_00b2c0b0(geometry, 0x1e6, *first, 0, 0, 0, 0, 0);
+            passes->BSShaderProperty_RenderPassArray_Add(geometry, 0x1e6, *first, 0, 0, 0, 0, 0);
             *first = false;
         } else {
             ++*count;
@@ -14533,7 +14551,7 @@ namespace f3m_00b5e210 {
 struct SceneGeometry;
 struct ShadowSceneLight;
 struct RenderPassSink {
-    void FUN_00b2c0b0(SceneGeometry*, unsigned short, bool, unsigned char,
+    void BSShaderProperty_RenderPassArray_Add(SceneGeometry*, unsigned short, bool, unsigned char,
                      ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*);
 };
 struct ShaderSelector {
@@ -14557,13 +14575,13 @@ int ShaderSelector::FUN_00b5e210(SceneGeometry* geometry, ShadowSceneLight* fall
             } else if (!extra) {
                 pass = 0x248;
             } else {
-                passes->FUN_00b2c0b0(geometry, 0x24a, *first, 0, 0, 0, 0, 0);
+                passes->BSShaderProperty_RenderPassArray_Add(geometry, 0x24a, *first, 0, 0, 0, 0, 0);
                 return 0;
             }
             if (light)
-                passes->FUN_00b2c0b0(geometry, pass, *first, 1, light, 0, 0, 0);
+                passes->BSShaderProperty_RenderPassArray_Add(geometry, pass, *first, 1, light, 0, 0, 0);
             else
-                passes->FUN_00b2c0b0(geometry, pass, *first, 1, fallback, 0, 0, 0);
+                passes->BSShaderProperty_RenderPassArray_Add(geometry, pass, *first, 1, fallback, 0, 0, 0);
             return 0;
         }
         ++*count;
@@ -14571,10 +14589,10 @@ int ShaderSelector::FUN_00b5e210(SceneGeometry* geometry, ShadowSceneLight* fall
     }
     if (type == 1) {
         if (light) {
-            passes->FUN_00b2c0b0(geometry, 0x249, *first, 1, light, 0, 0, 0);
+            passes->BSShaderProperty_RenderPassArray_Add(geometry, 0x249, *first, 1, light, 0, 0, 0);
             return 0;
         }
-        passes->FUN_00b2c0b0(geometry, 0x249, *first, 1, fallback, 0, 0, 0);
+        passes->BSShaderProperty_RenderPassArray_Add(geometry, 0x249, *first, 1, fallback, 0, 0, 0);
         return 0;
     }
     ++*count;
@@ -14681,12 +14699,12 @@ struct Ring216_b43c50 {
     unsigned int unk16c;
     unsigned int unk170;
     char wrapped;
-    void FUN_00b43c50(float value);
+    void BoltShaderProperty_MoveAllSegments(float value);
 };
 
 // pdb: BoltShaderProperty::MoveAllSegments | BoltShaderProperty.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: afMoveDelta
-void Ring216_b43c50::FUN_00b43c50(float value)
+void Ring216_b43c50::BoltShaderProperty_MoveAllSegments(float value)
 {
     int i = this->index;
     char wrapped = this->wrapped;
@@ -14756,7 +14774,7 @@ virtual void SetCount(unsigned int);
 int field04,field08,field0c,field10,field14; V3 displacement;
 };
 }
-ns_00b59620::Obj* __cdecl FUN_00424d50(const ns_00b59620::Type*,ns_00b59620::Obj*);
+ns_00b59620::Obj* __cdecl BSFaceGenMorphData_DynamicCast(const ns_00b59620::Type*,ns_00b59620::Obj*);
 namespace ns_00b59620 {
 struct Params {int field00,field04,field08,field0c,field10,field14,field18,field1c,field20,field24;float size;};
 struct Link {int field00,field04,field08;Obj* obj;};
@@ -14765,11 +14783,11 @@ template<class T> inline T Min(T a,T b) {return a<b?a:b;}
 template<class T> inline T Max(T a,T b) {return a>b?a:b;}
 struct Worker {
  Obj* obj;Owner* owner;Params* params;int field0c;unsigned short capacity,count;Point* points;
- void FUN_00b59620();
+ void TallGrassGroup_UpdateGroupBound();
 };
 
 // pdb: TallGrassGroup::UpdateGroupBound | TallGrassGroup.obj | fnv360_0822_retail, call_gap, medium
-void Worker::FUN_00b59620() {
+void Worker::TallGrassGroup_UpdateGroupBound() {
  float limit=FUN_00ea1280;
  if(!count) limit=0.0f;
  V3 lo(limit,limit,limit),hi(-limit,-limit,-limit);
@@ -14787,7 +14805,7 @@ void Worker::FUN_00b59620() {
  result=IsKindOf(result->GetType(),&DAT_01178258)?result:0;
  if(!result) {
   Obj* o=obj;
-  result=FUN_00424d50(&DAT_01178250,o);
+  result=BSFaceGenMorphData_DynamicCast(&DAT_01178250,o);
  }
  if(result){result->SetBound(sphere);result->SetCount(count);}
  Obj* associated=owner->link->obj;
@@ -14798,14 +14816,15 @@ void Worker::FUN_00b59620() {
 }
 
 // @f3 0x00b5b4d0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_b5b4d0 {
 struct Sub58 {
-    void* FUN_00b22300();
-    void FUN_00b22440();
+    void* ImageSpaceTexture_GetRenderedTexture();
+    void ImageSpaceTexture_ClearTexture();
 };
 
 struct GlobalMgr {
-    void FUN_00af0de0(void* p);
+    void BSTextureManager_ReturnRenderedTexture(void* p);
 };
 }
 extern "C" f3m_b5b4d0::GlobalMgr* DAT_0116ef98;
@@ -14815,7 +14834,7 @@ class BaseRenderer {
 public:
     virtual void Unk00();
     virtual void Draw(int a, int b, void* c, int d);
-    void FUN_00b228d0(int stage, void* tex, int flags);
+    void ImageSpaceEffect_SetTexture(int stage, void* tex, int flags);
 };
 
 struct OtherBase {
@@ -14871,12 +14890,12 @@ public:
     int m_30, m_34, m_38, m_3c, m_40, m_44, m_48, m_4c, m_50, m_54;
     Sub58 m_58;
 
-    void FUN_00b5b4d0(int a1, int a2, int a3, int a4);
+    void ImageSpaceEffectRefraction_Render(int a1, int a2, int a3, int a4);
 };
 
 // pdb: ImageSpaceEffectRefraction::Render | ImageSpaceEffectRefraction.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apGeometry, apRenderer, apParam, abEndFrame
-void Owner::FUN_00b5b4d0(int a1, int a2, int a3, int a4)
+void Owner::ImageSpaceEffectRefraction_Render(int a1, int a2, int a3, int a4)
 {
     if (m_05) {
         m_05 = UpdateFlag(a3);
@@ -14884,16 +14903,16 @@ void Owner::FUN_00b5b4d0(int a1, int a2, int a3, int a4)
     DerivedRenderer* d = static_cast<DerivedRenderer*>(*(OtherBase* volatile*)&m_0c->m_pBase);
     BaseRenderer* r = &d->m_renderer;
     void* p1c = m_1c->m_p00;
-    r->FUN_00b228d0(0, m_2c->m_p00, 0);
-    r->FUN_00b228d0(1, m_2c->m_p04, 0);
-    r->FUN_00b228d0(2, &m_58, 0);
+    r->ImageSpaceEffect_SetTexture(0, m_2c->m_p00, 0);
+    r->ImageSpaceEffect_SetTexture(1, m_2c->m_p04, 0);
+    r->ImageSpaceEffect_SetTexture(2, &m_58, 0);
     r->Draw(a1, a2, p1c, 1);
-    r->FUN_00b228d0(0, 0, 0);
-    r->FUN_00b228d0(1, 0, 0);
-    r->FUN_00b228d0(2, 0, 0);
+    r->ImageSpaceEffect_SetTexture(0, 0, 0);
+    r->ImageSpaceEffect_SetTexture(1, 0, 0);
+    r->ImageSpaceEffect_SetTexture(2, 0, 0);
     GlobalMgr* mgr = DAT_0116ef98;
-    mgr->FUN_00af0de0(m_58.FUN_00b22300());
-    m_58.FUN_00b22440();
+    mgr->BSTextureManager_ReturnRenderedTexture(m_58.ImageSpaceTexture_GetRenderedTexture());
+    m_58.ImageSpaceTexture_ClearTexture();
 }
 }
 
@@ -14930,7 +14949,7 @@ extern unsigned char DAT_011765f1;
 extern Switch* DAT_01176e5c;
 extern Switch* DAT_01176e60;
 extern unsigned char DAT_0116efb4;
-extern Info* FUN_00adb920(unsigned char k);
+extern Info* BSShaderManager_GetFogProperty(unsigned char k);
 extern float DAT_00e943f4;
 extern V4 DAT_00f73210;
 extern V4 DAT_01177150;
@@ -15015,7 +15034,7 @@ void FUN_00b40790_cls::FUN_00b40790(int aiShaderIndex) {
     unk34->s9();
     unk30->s9();
     if (DAT_01176e5c->b) {
-        Info* p = FUN_00adb920(DAT_0116efb4);
+        Info* p = BSShaderManager_GetFogProperty(DAT_0116efb4);
         if (p) {
             V3 v = p->v;
             float a = p->a;
@@ -15191,11 +15210,11 @@ struct S00b41c10_SkinShader {
     S00b41c10_ConstantMapPtr m_spRimVertexConstantMap;
     S00b41c10_ConstantMapPtr m_spPassPixelConstantMap;
     S00b41c10_ConstantMapPtr m_spPassVertexConstantMap;
-    void FUN_00b41c10();
+    void Lighting30Shader_CreateConstantMaps();
 };
 
 // pdb: Lighting30Shader::CreateConstantMaps | Lighting30Shader.obj | fnv360_0822_retail, ustr, medium
-void S00b41c10_SkinShader::FUN_00b41c10()
+void S00b41c10_SkinShader::Lighting30Shader_CreateConstantMaps()
 {
     if (m_spVertexConstantMap == 0 && !g_S00b41c10_initGlobals)
     {
@@ -15287,6 +15306,7 @@ void S00b41c10_SkinShader::FUN_00b41c10()
 }
 
 // @f3 0x00b415f0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
 namespace ShaderB415F0 {
 struct Point3 {
@@ -15631,7 +15651,7 @@ struct Root {
     Clip** clip;
 };
 struct Renderer {
-    void FUN_00874d00(void*,int);
+    void NiDX9Renderer_SetModelTransform(void*,int);
     unsigned int unk000;
     unsigned int unk004;
     unsigned int unk008;
@@ -16558,9 +16578,9 @@ extern float DAT_01177944;
 extern Camera* DAT_0116efb8;
 extern float DAT_0108f04c, DAT_0108f050, DAT_0108f054;
 extern PlaneGlobals* DAT_0108f048;
-void __cdecl FUN_00b0da80(int,int);
-void __cdecl FUN_00aabd50(void*,int,Matrix*);
-Settings* __cdecl FUN_00ad5a50();
+void __cdecl BSRenderState_SetZWriteEnable(int,int);
+void __cdecl BSUtilities_GetInverseWorldMatrix(void*,int,Matrix*);
+Settings* __cdecl BSShaderManager_GetAccumulator();
 Matrix* __stdcall FUN_00c2082c(Matrix*,Matrix*,Matrix*);
 Matrix* __stdcall FUN_00c20844(Matrix*,float*,Matrix*);
 Matrix* __stdcall FUN_00c2083e(Matrix*,Matrix*);
@@ -16568,20 +16588,20 @@ Plane* __stdcall FUN_00c20838(Plane*,Plane*);
 Plane* __stdcall FUN_00c20832(Plane*,Plane*,Matrix*);
 void __stdcall FUN_00b3e480(RenderData*);
 struct Shader {
-    void FUN_00b415f0(Args*);
+    void Lighting30Shader_SetupGeometryConstants(Args*);
     Shader* UpdateFrustum(Clip* clip, Plane* src, Shader* volatile& owner);
     void FUN_00b40410(RenderData*,RenderGlobals*);
-    void FUN_00b3e6a0(RenderData*,Root*,unsigned,int,Matrix*,int,void*);
-    void FUN_00b40d30(Root*,unsigned,int,void*);
+    void Lighting30Shader_SetupGeometryConstants_Lights(RenderData*,Root*,unsigned,int,Matrix*,int,void*);
+    void Lighting30Shader_SetupGeometryConstants_ObjToCubemap(Root*,unsigned,int,void*);
     void FUN_00b3e050(int,void*);
     void FUN_00b3e340(const char*);
     void FUN_00b3dee0(Matrix,void*);
     void FUN_00b3e3f0(RenderData*);
-    void FUN_00b41030(const char*,RenderData*,Args*,unsigned);
+    void Lighting30Shader_SetupGeometryConstants_MaterialAlpha(const char*,RenderData*,Args*,unsigned);
     void FUN_00b41330(int,RenderData*);
     void FUN_00b3e440(RenderData*);
-    void FUN_00b3e4d0();
-    void FUN_00b40340(RenderData*,RenderGlobals*);
+    void Lighting30Shader_SetupGeometryConstants_WaterFog();
+    void Lighting30Shader_UpdatePipelineTexEffect(RenderData*,RenderGlobals*);
     void FUN_00b40490(Geometry*,RenderData*,RenderGlobals*);
     unsigned int unk000;
     unsigned int unk004;
@@ -16669,7 +16689,7 @@ __forceinline Shader* Shader::UpdateFrustum(Clip* clip, Plane* src, Shader* vola
 }
 // pdb: Lighting30Shader::SetupGeometryConstants | Lighting30Shader.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: apState
-void Shader::FUN_00b415f0(Args* args)
+void Shader::Lighting30Shader_SetupGeometryConstants(Args* args)
 {
     Shader* self=this;
     Shader* volatile frustumOwner = this;
@@ -16684,24 +16704,24 @@ void Shader::FUN_00b415f0(Args* args)
     RenderData* pc=args->data;
     int p8=args->param;
     Matrix mat;
-    if(unsigned(mode-0x1d3)<=3 && (args->g0->flags&1)) FUN_00b0da80(0,1);
-    FUN_00aabd50(sub,b,&mat);
-    renderer->FUN_00874d00(sub,0);
+    if(unsigned(mode-0x1d3)<=3 && (args->g0->flags&1)) BSRenderState_SetZWriteEnable(0,1);
+    BSUtilities_GetInverseWorldMatrix(sub,b,&mat);
+    renderer->NiDX9Renderer_SetModelTransform(sub,0);
     if(mode==0x1e0 || mode==0x1e1) {
-        FUN_00b40340(pc,DAT_01091980);
+        Lighting30Shader_UpdatePipelineTexEffect(pc,DAT_01091980);
         FUN_00b40490(obj,pc,DAT_01091980);
         FUN_00b3dee0(mat,sub);
     } else {
         if(mode==0xe || mode==0xf) FUN_00b40410(pc,DAT_01091980);
-        FUN_00b3e6a0(pc,root,mode,p8,&mat,b,sub);
-        FUN_00b40d30(root,mode,b,sub);
+        Lighting30Shader_SetupGeometryConstants_Lights(pc,root,mode,p8,&mat,b,sub);
+        Lighting30Shader_SetupGeometryConstants_ObjToCubemap(root,mode,b,sub);
         FUN_00b3e050(b,sub);
         if(DAT_01176e4c->enabled)
             DAT_011770f0=float(DAT_0116f1fc/3600.0*6.283180236816406*pc->frequency);
         FUN_00b3e340(name);
         FUN_00b3dee0(mat,sub);
         FUN_00b3e3f0(pc);
-        FUN_00b41030(name,pc,args,mode);
+        Lighting30Shader_SetupGeometryConstants_MaterialAlpha(name,pc,args,mode);
         FUN_00b41330(p8,pc);
         FUN_00b3e440(pc);
         if(DAT_01176e7c->enabled) {
@@ -16709,12 +16729,12 @@ void Shader::FUN_00b415f0(Args* args)
             DAT_01177944=pc->fogFar;
         }
         FUN_00b3e480(pc);
-        FUN_00b3e4d0();
+        Lighting30Shader_SetupGeometryConstants_WaterFog();
         if(unsigned(mode-0x1c4)<=3) {
             Clip* clip=*DAT_0116efd0->clip;
-            if(!clip->frozen && !FUN_00ad5a50()->a && !FUN_00ad5a50()->b) {
+            if(!clip->frozen && !BSShaderManager_GetAccumulator()->a && !BSShaderManager_GetAccumulator()->b) {
                 self=UpdateFrustum(clip, clip->planes, frustumOwner);
-            } else if(!FUN_00ad5a50()->a && !FUN_00ad5a50()->b) {
+            } else if(!BSShaderManager_GetAccumulator()->a && !BSShaderManager_GetAccumulator()->b) {
                 Plane (&planes)[6] = clip->planes2;
                 int i = 0;
                 PlaneTarget** targets=&DAT_0108f048->target;
@@ -16738,7 +16758,7 @@ struct V3 { float x, y, z; };
 struct V4 { float x, y, z, w; V4() {} V4(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } };
 struct Info { unsigned int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C; V3 v; float a; float b; unsigned int unk34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C; float c; };
 extern unsigned char DAT_0116efb4;
-extern Info* FUN_00adb920(unsigned char k);
+extern Info* BSShaderManager_GetFogProperty(unsigned char k);
 extern float DAT_00e943f4;
 extern V4 DAT_00f73210;
 extern V4 DAT_01177ee8;
@@ -16854,7 +16874,7 @@ void Pass::FUN_00b4a480(unsigned int id)
         unk178->b = true;
     else
         unk178->b = false;
-    Info* p = FUN_00adb920(DAT_0116efb4);
+    Info* p = BSShaderManager_GetFogProperty(DAT_0116efb4);
     if (p) {
         V3 v = p->v;
         float a = p->a;

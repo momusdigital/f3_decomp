@@ -4,8 +4,8 @@
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct R_00afcab0 { virtual void V0(); virtual void Release(); long refs; };
-struct T_00afcab0 { char pad[0x64]; int rc; void FUN_00888c10(void); };
-void __cdecl FUN_00b58540(void);
+struct T_00afcab0 { char pad[0x64]; int rc; void NiPointer_OperatorAssign(void); };
+void __cdecl BSShader_Initialize(void);
 void* __cdecl FUN_00c00610(void*, int, unsigned);
 extern R_00afcab0* DAT_01173b08[];
 extern R_00afcab0* DAT_011737c8[];
@@ -20,7 +20,7 @@ extern char DAT_01170660[];
 // pdb: ShadowLightShader::Initialize | ShadowLightShader.obj | fnv360_0822_retail, objrun + bridge(hash|objrun), high
 bool ShadowLightShader_Initialize()
 {
-    FUN_00b58540();
+    BSShader_Initialize();
     for (R_00afcab0** p = DAT_01173b08; (int)p < (int)(DAT_01173b08 + 156); p++) {
         R_00afcab0* q = *p;
         if (q) {
@@ -41,7 +41,7 @@ bool ShadowLightShader_Initialize()
         T_00afcab0* q = *p;
         if (q) {
             if (--q->rc == 0)
-                q->FUN_00888c10();
+                q->NiPointer_OperatorAssign();
             *p = 0;
         }
     }
@@ -73,17 +73,17 @@ bool ShadowLightShader_Initialize()
 extern "C" char DAT_01175ebd;
 extern "C" int DAT_01175ec0;
 void RenderPassDepthSort();
-struct S_00b0ea50 { void FUN_00b0ea50(void (*)()); };
+struct S_00b0ea50 { void BSTPersistentList_Sort(void (*)()); };
 
-struct C_00b0f3f0 { void FUN_00b0f3f0(int a, char b); };
+struct C_00b0f3f0 { void BSBatchRenderer_SortAlphaPasses(int a, char b); };
 // pdb: BSBatchRenderer::SortAlphaPasses | BSBatchRenderer.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apCamera, abGetSortByClosestPoint
-void C_00b0f3f0::FUN_00b0f3f0(int a, char b)
+void C_00b0f3f0::BSBatchRenderer_SortAlphaPasses(int a, char b)
 {
     DAT_01175ec0 = a;
     DAT_01175ebd = b;
-    ((S_00b0ea50*)(*(char**)((char*)this + 0x70) + 0xc))->FUN_00b0ea50(RenderPassDepthSort);
-    ((S_00b0ea50*)(*(char**)((char*)this + 0x74) + 0xc))->FUN_00b0ea50(RenderPassDepthSort);
+    ((S_00b0ea50*)(*(char**)((char*)this + 0x70) + 0xc))->BSTPersistentList_Sort(RenderPassDepthSort);
+    ((S_00b0ea50*)(*(char**)((char*)this + 0x74) + 0xc))->BSTPersistentList_Sort(RenderPassDepthSort);
 }
 
 // ---- family f382
@@ -93,10 +93,10 @@ void C_00b0f3f0::FUN_00b0f3f0(int a, char b)
 struct N_00b0fb60 { N_00b0fb60* a; N_00b0fb60* b; int c; };
 struct P_00b0fb60 { int count; N_00b0fb60* FUN_00423640(); };
 struct L_00b0fb60 { int p0; N_00b0fb60* p4; N_00b0fb60* p8; N_00b0fb60* free; P_00b0fb60 pool; };
-struct C_00b0fb60 { L_00b0fb60 lists[5]; int total; int FUN_00b0fb60(int idx, int data); };
+struct C_00b0fb60 { L_00b0fb60 lists[5]; int total; int BSBatchRenderer_PassGroup_AddHead(int idx, int data); };
 // pdb: BSBatchRenderer::PassGroup::AddHead | BSBatchRenderer.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiBucket, apRenderPass
-int C_00b0fb60::FUN_00b0fb60(int idx, int data)
+int C_00b0fb60::BSBatchRenderer_PassGroup_AddHead(int idx, int data)
 {
     L_00b0fb60* l = &lists[idx];
     N_00b0fb60* n = l->free;

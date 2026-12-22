@@ -36,7 +36,7 @@ public:
 typedef hkBool (__cdecl* SortLess1142)(const SortElem16&, const SortElem16&);
 
 // pdb: hkAlgorithm::quickSortRecursive<struct hkGeomConvexHullBuilder::WeightedNeighbour,class hkBool (__cdecl*)(struct hkGeomConvexHullBuilder::WeightedNeighbour const &,struct hkGeomConvexHullBuilder::WeightedNeighbour const &)> | hkGeomConvexHullBuilder.obj | tesv_win, call_seq, medium
-void __cdecl FUN_00cf83c0(SortElem16* storage, int low, int high, SortLess1142 less)
+void __cdecl hkAlgorithm_quickSortRecursive(SortElem16* storage, int low, int high, SortLess1142 less)
 {
     SortRecord1142* values = reinterpret_cast<SortRecord1142*>(storage);
     for (;;)
@@ -65,7 +65,7 @@ void __cdecl FUN_00cf83c0(SortElem16* storage, int low, int high, SortLess1142 l
             }
         } while (i <= j);
         if (low < j)
-            FUN_00cf83c0(storage, low, j, less);
+            hkAlgorithm_quickSortRecursive(storage, low, j, less);
         if (i >= high)
             break;
         low = i;
@@ -134,12 +134,12 @@ struct SortRec
 
 typedef char*(__cdecl* SortCmp)(void* tag, const SortRec* lhs, const SortRec* rhs);
 
-void __cdecl FUN_00ce245a(SortRec* a, int low, int high, SortCmp cmp);
+void __cdecl hkAlgorithm_quickSortRecursive_3(SortRec* a, int low, int high, SortCmp cmp);
 
 // @fnv 0x00cf8510
 // pdb: hkAlgorithm::quickSortRecursive<hkWorldOperation::BiggestOperation,hkBool (__cdecl*)(hkWorldOperation::BiggestOperation const &,hkWorldOperation::BiggestOperation const &)> | hkpWorldOperationQueue.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: pArr, d, h, cmpLess
-void __cdecl FUN_00cf8510(SortRec* a, int low, int high, SortCmp cmp)
+void __cdecl hkAlgorithm_quickSortRecursive_2(SortRec* a, int low, int high, SortCmp cmp)
 {
     char tagLo;
     char tagHi;
@@ -169,7 +169,7 @@ void __cdecl FUN_00cf8510(SortRec* a, int low, int high, SortCmp cmp)
             ++i;
         } while (i <= j);
         if (low < j)
-            FUN_00ce245a(a, low, j, cmp);
+            hkAlgorithm_quickSortRecursive_3(a, low, j, cmp);
         if (i >= high)
             return;
         low = i;
@@ -325,7 +325,7 @@ __forceinline hkMemoryAllocator& containerHeap()
     return static_cast<NineIntegerRecord*>(FUN_00c85750())->heap();
 }
 
-void __cdecl FUN_00c908c0(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
 
 template <typename T> __forceinline void hkConstructWithArray(T* t, int n, const T* tcopy)
 {
@@ -391,7 +391,7 @@ template <typename T> struct hkArray
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(alloc, this, newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, newSize, sizeof(T));
         }
     }
 

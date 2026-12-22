@@ -18,23 +18,24 @@ struct NiBoundingVolume
 };
 struct NiCapsuleBV : NiBoundingVolume
 {
-    NiCapsuleBV* FUN_00ea0640(const NiCapsuleBV&);
-    NiBoundingVolume* FUN_00ea0700();
+    NiCapsuleBV* NiCapsuleBV_Constructor(const NiCapsuleBV&);
+    NiBoundingVolume* Clone();
 };
 // @fnv 0x00ea0700
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiCapsuleBV::Clone | NiCapsuleBV.obj | fnv360_0822_retail, objrun, low
-NiBoundingVolume* NiCapsuleBV::FUN_00ea0700()
+NiBoundingVolume* NiCapsuleBV::Clone()
 {
     NiCapsuleBV* pNewInstance = (NiCapsuleBV*)g_memoryManager.Allocate(0x3c);
     if (pNewInstance)
-        return pNewInstance->FUN_00ea0640(*this);
+        return pNewInstance->NiCapsuleBV_Constructor(*this);
     return 0;
 }
 
 namespace fnv_00e9f170 {
 struct ComparableRecord
 {
-    bool FUN_00eae690(const ComparableRecord&) const;
+    bool NiCapsule_OperatorEquals(const ComparableRecord&) const;
 };
 struct NiBoundingVolume
 {
@@ -47,14 +48,15 @@ struct NiCapsuleBV : NiBoundingVolume
 {
     char _pad[28];
     ComparableRecord m_kComparableRecord;
-    int FUN_00e9f170(const NiBoundingVolume&) const;
+    int OperatorEquals(const NiBoundingVolume&) const;
 };
 // @fnv 0x00e9f170
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiCapsuleBV::operator== | NiCapsuleBV.obj | fnv360_0721_beta, objrun_open, low
 // pdb params: kABV
-int NiCapsuleBV::FUN_00e9f170(const NiBoundingVolume& kABV) const
+int NiCapsuleBV::OperatorEquals(const NiBoundingVolume& kABV) const
 {
-    if (kABV.F3() == 2 && ((const NiCapsuleBV&)kABV).m_kComparableRecord.FUN_00eae690(m_kComparableRecord))
+    if (kABV.F3() == 2 && ((const NiCapsuleBV&)kABV).m_kComparableRecord.NiCapsule_OperatorEquals(m_kComparableRecord))
         return 1;
     return 0;
 }
@@ -77,12 +79,13 @@ struct NiCapsuleBV : NiBoundingVolume
     char _pad[0x18];
     float m_fBoundRadius;
     void FUN_00e9f1b0();
-    void FUN_00e9f280(const NiBoundingVolume& kABV);
+    void Copy(const NiBoundingVolume& kABV);
 };
 // @fnv 0x00e9f280
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiCapsuleBV::Copy | NiCapsuleBV.obj | fnv360_0721_beta, caller_sim, low
 // pdb params: kABV
-void NiCapsuleBV::FUN_00e9f280(const NiBoundingVolume& kABV)
+void NiCapsuleBV::Copy(const NiBoundingVolume& kABV)
 {
     NiCapsuleBV* kCBV = (NiCapsuleBV*)&kABV;
     m_kCenter = kCBV->m_kCenter;
@@ -107,12 +110,12 @@ struct S00ea0640
     char pad[24];
     float vf2;
     void FUN_00e9f1b0();
-    S00ea0640* FUN_00ea0640(S00ea0640* a1);
+    S00ea0640* NiCapsuleBV_Constructor(S00ea0640* a1);
 };
 // @fnv 0x00ea0640
 // pdb: NiCapsuleBV::NiCapsuleBV | NiCapsuleBV.obj | fnv360_0822_retail, objrun, high
 // pdb params: kABV
-S00ea0640* S00ea0640::FUN_00ea0640(S00ea0640* apSource)
+S00ea0640* S00ea0640::NiCapsuleBV_Constructor(S00ea0640* apSource)
 {
     v0 = (int)&DAT_010f17d0;
     v1 = apSource->v1;
@@ -238,11 +241,11 @@ struct S_00e9f400_Obj
     int unk44;
     void InitFromParams(int a, int b, float c, float d, float e, int f);
     void Solve(int a, int b);
-    float FUN_00eae6f0();
+    float NiIntersector_GetContactTime();
     int FUN_00be0aa0();
     S_00e9f400_P3* FUN_00eae700();
     S_00e9f400_P3* FUN_00eae710();
-    void FUN_00eae6d0();
+    void NiIntersector_Destructor();
 };
 
 // @fnv 0x00e9f400
@@ -252,10 +255,10 @@ bool __cdecl FUN_00e9f400(float p1, int p2, int p3, int p4, int p5, float* p6, S
     S_00e9f400_Obj obj;
     obj.InitFromParams(p2, p4, p1, DAT_01017d00, DAT_010141cc, 0x20);
     obj.Solve(p3, p5);
-    *p6 = obj.FUN_00eae6f0();
+    *p6 = obj.NiIntersector_GetContactTime();
     if (obj.FUN_00be0aa0() != 3 && obj.FUN_00be0aa0() != 2)
     {
-        obj.FUN_00eae6d0();
+        obj.NiIntersector_Destructor();
         return false;
     }
     *p7 = *obj.FUN_00eae700();
@@ -268,7 +271,7 @@ bool __cdecl FUN_00e9f400(float p1, int p2, int p3, int p4, int p5, float* p6, S
         n.z = -p9->z;
         *p10 = n;
     }
-    obj.FUN_00eae6d0();
+    obj.NiIntersector_Destructor();
     return true;
 }
 
@@ -308,7 +311,7 @@ extern float DAT_011f426c;
 extern float DAT_011f4270;
 extern float DAT_011f4274;
 
-float __cdecl FUN_00eaf310(const S_Seg* a, const S_Seg* b, float* s, float* t);
+float __cdecl NiSqrDistance_Compute(const S_Seg* a, const S_Seg* b, float* s, float* t);
 float __cdecl DistanceSquaredToSegment(const S_Vec3* p, const S_Seg* b, float* s);
 
 // @fnv 0x00e9f620
@@ -333,7 +336,7 @@ bool __cdecl SweepSphereAgainstCapsule(float t, S_Capsule* apCapsule, const S_Ve
         d.z *= t;
         sweepSeg.p = apSphere->pos;
         sweepSeg.d = d;
-        fDistSq = FUN_00eaf310(&sweepSeg, &apCapsule->seg, &s, &fSegParam2);
+        fDistSq = NiSqrDistance_Compute(&sweepSeg, &apCapsule->seg, &s, &fSegParam2);
     }
     else
     {
@@ -423,13 +426,14 @@ struct SubA
 struct FUN_00ea0540_cls
 {
     void FUN_00a89af0(unsigned int a1);
-    void FUN_00ea0540(unsigned int a1);
+    void NiCapsuleBV_LoadBinary(unsigned int a1);
 };
 
 // @fnv 0x00ea0540
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiCapsuleBV::LoadBinary | NiCapsuleBV.obj | fnv360_0721_beta, caller_sim, low, conflict (skyrim: NiFogProperty::LoadBinary)
 // pdb params: stream
-void FUN_00ea0540_cls::FUN_00ea0540(unsigned int a1)
+void FUN_00ea0540_cls::NiCapsuleBV_LoadBinary(unsigned int a1)
 {
     unsigned int obj = a1;
     this->FUN_00a89af0(obj);
@@ -654,14 +658,15 @@ struct S_00ea05c0_Cls : NiBoundingVolume_SaveHelper
     int unk30;
     int unk34;
     int m38;
-    void FUN_00ea05c0(NiStream& s);
+    void NiCapsuleBV_SaveBinary(NiStream& s);
 };
 
 // Saves the base bounding volume, two color helpers, and the 4-byte fields m1c and m38 to the stream.
 // @fnv 0x00ea05c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiCapsuleBV::SaveBinary | NiCapsuleBV.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: stream
-void S_00ea05c0_Cls::FUN_00ea05c0(NiStream& aStream)
+void S_00ea05c0_Cls::NiCapsuleBV_SaveBinary(NiStream& aStream)
 {
     NiBoundingVolume_SaveHelper::SaveBinary(aStream);
     m04.SaveBinary(aStream);
@@ -700,7 +705,7 @@ extern int DAT_011a9474;
 // Allocates a 0x3c-byte object, initializes its vtable, center and axis vectors and two floats to 1.0, calls FUN_00e9f1b0, and returns it.
 // @fnv 0x00ea0690
 // pdb: NiCapsuleBV::Create | NiCapsuleBV.obj | fnv360_0822_retail, objrun, medium
-S_00ea0690* __cdecl FUN_00ea0690()
+S_00ea0690* __cdecl NiCapsuleBV_Create()
 {
     S_00ea0690* p = (S_00ea0690*)g_memoryManager.Allocate(0x3c);
     if (p)
@@ -746,11 +751,11 @@ struct IsectObj
     int unk48;
     void Initialize(int a, int b, float c, float d, float e, int f);
     void Solve(int a, int b);
-    float FUN_00eae6f0();
+    float NiIntersector_GetContactTime();
     int FUN_00be0aa0();
     Vec3e* FUN_00eae700();
     Vec3e* FUN_00eae710();
-    void FUN_00eae6d0();
+    void NiIntersector_Destructor();
 };
 extern float DAT_010141cc;
 extern float DAT_01017d00;
@@ -761,10 +766,10 @@ bool __cdecl FUN_00e9f510(float p1, int p2, int p3, int p4, int p5, float* p6, V
     IsectObj o;
     o.Initialize(p2, p4, p1, DAT_01017d00, DAT_010141cc, 0x20);
     o.Solve(p3, p5);
-    *p6 = o.FUN_00eae6f0();
+    *p6 = o.NiIntersector_GetContactTime();
     if (o.FUN_00be0aa0() != 3 && o.FUN_00be0aa0() != 2)
     {
-        o.FUN_00eae6d0();
+        o.NiIntersector_Destructor();
         return false;
     }
     *p7 = *o.FUN_00eae700();
@@ -774,7 +779,7 @@ bool __cdecl FUN_00e9f510(float p1, int p2, int p3, int p4, int p5, float* p6, V
         Vec3e n = {-p9->x, -p9->y, -p9->z};
         *p10 = n;
     }
-    o.FUN_00eae6d0();
+    o.NiIntersector_Destructor();
     return true;
 }
 
@@ -787,7 +792,7 @@ struct TrianglePointSet
 
 extern const S_Vec3 NiPoint3_ZERO;
 
-float __cdecl FUN_00eaff20(const S_Seg* pkSeg, const TrianglePointSet* pkPgm, float* pfSegParam, float* pfPgmParam0,
+float __cdecl NiSqrDistance_Compute_2(const S_Seg* pkSeg, const TrianglePointSet* pkPgm, float* pfSegParam, float* pfPgmParam0,
                            float* pfPgmParam1);
 
 inline S_Vec3 operator-(const S_Vec3& kA, const S_Vec3& kB)
@@ -827,11 +832,11 @@ bool __cdecl IsCapsuleSweptHit(float fTime, S_Capsule* pkCapsule0, const S_Vec3*
         kSwept.m_kStartPoint = pkCapsule1->seg.p;
         kSwept.m_kPoint1 = pkCapsule1->seg.d;
         kSwept.m_kPoint2 = kRelVelocity * fTime;
-        fSqrDist = FUN_00eaff20(&pkCapsule0->seg, &kSwept, &fSqrDist, &fParam0, &fParam1);
+        fSqrDist = NiSqrDistance_Compute_2(&pkCapsule0->seg, &kSwept, &fSqrDist, &fParam0, &fParam1);
     }
     else
     {
-        fSqrDist = FUN_00eaf310(&pkCapsule0->seg, &pkCapsule1->seg, &fSqrDist, &fParam1);
+        fSqrDist = NiSqrDistance_Compute(&pkCapsule0->seg, &pkCapsule1->seg, &fSqrDist, &fParam1);
     }
 
     float fRadiusSum = pkCapsule0->radius + pkCapsule1->radius;
@@ -1003,7 +1008,7 @@ struct BigStruct
     Vec3 c2c;
     Vec3 prod;
 };
-float __cdecl FUN_00eb1d20(Vec3* c20, Query* q, float* pf3c, float* p30, float* pftmp);
+float __cdecl NiSqrDistance_Compute_3(Vec3* c20, Query* q, float* pf3c, float* p30, float* pftmp);
 float __cdecl TriangleTriangleDistance(Query* q, BigStruct* bs, float* p30, float* pftmp, float* pR, float* pf3c);
 // Tests capsule proximity to the triangle formed by pOrg, pA, and pB, then compares the computed squared distance with the squared radius.
 // @fnv 0x00e9f8c0
@@ -1060,7 +1065,7 @@ bool __cdecl CapsuleTriangleIntersect(float afScale, Capsule* apCapsule, Vec3* p
         goto ftmp;
     if (vDir.z != DAT_011f4274)
         goto ftmp;
-    fResult = FUN_00eb1d20(&apCapsule->c20, &s, &i, &fResult, &tr);
+    fResult = NiSqrDistance_Compute_3(&apCapsule->c20, &s, &i, &fResult, &tr);
     goto done;
 ftmp: {
     BigStruct bigStruct;
@@ -1097,9 +1102,10 @@ inline S_Vec3 cross3(const S_Vec3& a, const S_Vec3& b)
 
 // Computes the squared distance between segments a and b and writes the closest-point parameters s and t.
 // @fnv 0x00eaf310
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSqrDistance::Compute | NiDistSegPgm.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: kSeg, kPgm, fSegParam, fPgmParam0, fPgmParam1
-float __cdecl FUN_00eaf310(const S_Seg& a, const S_Seg& b, float& s, float& t)
+float __cdecl NiSqrDistance_Compute(const S_Seg& a, const S_Seg& b, float& s, float& t)
 {
     float edge;
     S_Vec3 vDelta = a.p - b.p;
@@ -1357,8 +1363,8 @@ struct S_00ea0730_Arr
     unsigned short esize;
     unsigned short unk0c;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, char*&);
+    void NiTArray_SetSize_3(unsigned int);
+    void NiTArray_SetAt(unsigned int, char*&);
 };
 // Formats name as "name = CAPSULE_BV", grows the array if needed, and appends the buffer pointer to arr.
 // @fnv 0x00ea0730
@@ -1371,8 +1377,8 @@ void __stdcall AddCapsuleBV(const char* name, S_00ea0730_Arr* arr)
     FUN_00a305b0(buf, n, "%s = CAPSULE_BV", name);
     unsigned int i = arr->esize;
     if (i >= arr->size)
-        arr->FUN_0096ad30(i + arr->growBy);
-    arr->FUN_0096ae90(i, buf);
+        arr->NiTArray_SetSize_3(i + arr->growBy);
+    arr->NiTArray_SetAt(i, buf);
 }
 
 namespace fnv_00e9fdc0 {
@@ -1476,13 +1482,13 @@ struct CapsuleTriangleQuery
     float inverseRadiusSquared, segmentParameter, triangleParameter;
     void FUN_00eb3750(Capsule*, const Vec3*, const Vec3*, const Vec3*, float, float, float, int);
     void Solve(int, int);
-    float FUN_00eae6f0();
+    float NiIntersector_GetContactTime();
     int FUN_00be0aa0();
     const Vec3* FUN_00eae700();
     const Vec3* FUN_00eae710();
-    void FUN_00eae6d0();
+    void NiIntersector_Destructor();
 };
-__declspec(noalias) float __cdecl FUN_00eb1d20(const CapsuleSegment*, const CollisionTriangle*, float*, float*, float*);
+__declspec(noalias) float __cdecl NiSqrDistance_Compute_3(const CapsuleSegment*, const CollisionTriangle*, float*, float*, float*);
 Vec3 __cdecl FUN_004a3760(float s, const Vec3& v)
 {
     return Vec3(s * v.x, s * v.y, s * v.z);
@@ -1499,8 +1505,8 @@ struct DistanceData
 };
 // Tests a moving capsule against a triangle for static overlap and swept collision, returning contact time, point, and normal.
 // @fnv 0x00e9fdc0
-// Proposed name (inferred, low confidence): NiCapsuleBV::CapsuleTriFindIntersect
-bool __cdecl FUN_00e9fdc0(float afTime, Capsule* apCapsule, Vec3* a2, const Vec3* apTriA, Vec3* apTriB, Vec3* apTriC,
+// name: inferred, medium confidence (two separate readings agree): NiCapsuleBV::CapsuleTriFindIntersect
+bool __cdecl NiCapsuleBV_CapsuleTriFindIntersect(float afTime, Capsule* apCapsule, Vec3* a2, const Vec3* apTriA, Vec3* apTriB, Vec3* apTriC,
                           Vec3* a6, float* a7, Vec3* apPoint, bool abNormal, Vec3* apNormal, Vec3* apNormal2)
 {
     DistanceData collisionData;
@@ -1510,7 +1516,7 @@ bool __cdecl FUN_00e9fdc0(float afTime, Capsule* apCapsule, Vec3* a2, const Vec3
     collisionData.triangle.p = *apTriA;
     collisionData.triangle.u = *apTriB - *apTriA;
     collisionData.triangle.v = *apTriC - *apTriA;
-    float separation = FUN_00eb1d20(&collisionData.segment, &collisionData.triangle, &collisionData.segmentParameter,
+    float separation = NiSqrDistance_Compute_3(&collisionData.segment, &collisionData.triangle, &collisionData.segmentParameter,
                                     &collisionData.triangleU, &collisionData.triangleV) -
                        collisionData.radiusSquared;
     if (separation <= 0.0f)
@@ -1567,10 +1573,10 @@ bool __cdecl FUN_00e9fdc0(float afTime, Capsule* apCapsule, Vec3* a2, const Vec3
     CapsuleTriangleQuery query;
     query.FUN_00eb3750(apCapsule, apTriA, apTriB, apTriC, afTime, DAT_01017d00, DAT_010141cc, 0x20);
     query.Solve((int)a2, (int)a6);
-    *a7 = query.FUN_00eae6f0();
+    *a7 = query.NiIntersector_GetContactTime();
     if (query.FUN_00be0aa0() != 3 && query.FUN_00be0aa0() != 2)
     {
-        query.FUN_00eae6d0();
+        query.NiIntersector_Destructor();
         return false;
     }
     const Vec3* point = query.FUN_00eae700();
@@ -1581,7 +1587,7 @@ bool __cdecl FUN_00e9fdc0(float afTime, Capsule* apCapsule, Vec3* a2, const Vec3
         *apNormal = *pNormal;
         *apNormal2 = -*apNormal;
     }
-    query.FUN_00eae6d0();
+    query.NiIntersector_Destructor();
     return true;
 }
 }  // namespace fnv_00e9fdc0

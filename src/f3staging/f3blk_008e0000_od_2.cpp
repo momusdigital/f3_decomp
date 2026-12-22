@@ -302,7 +302,7 @@ unsigned field_478;
 unsigned field_47c;
 unsigned field_480;
 float field_484;
-void FUN_008ea4f0(int,AimVector_c70060*);bool IsFlagSet(unsigned bit)const{return (field_294>>bit)&1;}
+void bhkCharacterController_FindSupportPoint(int,AimVector_c70060*);bool IsFlagSet(unsigned bit)const{return (field_294>>bit)&1;}
 void FUN_008ecb40();};
 // pdb: bhkCharacterController::~bhkCharacterController | bhkCharacterController.obj | fnv360_0822_debug, udata, low, conflict (bridge: bhkCharacterController::CalculatePitchAndRoll)
 void AimController_c70060::FUN_008ecb40()
@@ -320,13 +320,13 @@ void AimController_c70060::FUN_008ecb40()
             angle = field_2e4;
             if (difference == 1.1754943508222875e-38f)
             {
-                FUN_008ea4f0(0, &position);
+                bhkCharacterController_FindSupportPoint(0, &position);
                 difference =
                     position.z;
             }
             if (angle == 1.1754943508222875e-38f)
             {
-                FUN_008ea4f0(1, &position);
+                bhkCharacterController_FindSupportPoint(1, &position);
                 angle = position.z;
             }
             difference = angle - difference;
@@ -362,13 +362,13 @@ void AimController_c70060::FUN_008ecb40()
             angle = field_2ec;
             if (difference == 1.1754943508222875e-38f)
             {
-                FUN_008ea4f0(2, &position);
+                bhkCharacterController_FindSupportPoint(2, &position);
                 difference =
                     position.z;
             }
             if (angle == 1.1754943508222875e-38f)
             {
-                FUN_008ea4f0(3, &position);
+                bhkCharacterController_FindSupportPoint(3, &position);
                 angle = position.z;
             }
             difference = angle - difference;

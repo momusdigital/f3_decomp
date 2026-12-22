@@ -73,7 +73,7 @@ class PathingRequest : public PathingInfo
     float GetFloatAtOffset68();
     PathingActorData* FUN_006c9900();
     float GetCenterRadius();
-    NiPoint3 FUN_006a7910();
+    NiPoint3 DisintegrateWeaponEffect_ScalarDeletingDestructor();
     float GetTargetRadius();
     float GetSmoothingRandomness();
     BSSimpleArray<void*, 1024>* GetString();

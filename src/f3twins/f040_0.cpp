@@ -10,13 +10,13 @@ int __cdecl FUN_00c00d1f(void (__cdecl*)());
 struct S_0043b7f0 { void FUN_0043b7f0(char*, int); };
 extern S_0043b7f0 DAT_0106fde4;
 extern char DAT_00dc31fc;
-void __cdecl FUN_00d88cd0();
+void __cdecl Destroy_TESWaterSystem_uMaxInteriorWaterReflections();
 extern S_0043b7f0 DAT_01076a20;
 extern char DAT_00e0648c;
 void __cdecl FUN_00d95bc0();
 extern S_0043b7f0 DAT_0107ad60;
 extern char DAT_00e1349c;
-void __cdecl FUN_00d97620();
+void __cdecl Destroy_iMaxHiPerfCombatCount();
 extern S_0043b7f0 DAT_0107b010;
 extern char DAT_00e13838;
 void __cdecl FUN_00d97780();
@@ -28,80 +28,90 @@ extern char DAT_00e1af20;
 void __cdecl FUN_00d97e60();
 extern S_0043b7f0 DAT_010f2a8c;
 extern char DAT_00e327ac;
-void __cdecl FUN_00d988f0();
+void __cdecl Destroy_iHWThread1();
 extern S_0043b7f0 DAT_010f2a98;
 extern char DAT_00e327c0;
-void __cdecl FUN_00d98900();
+void __cdecl Destroy_iHWThread2();
 extern S_0043b7f0 DAT_010f2aa4;
 extern char DAT_00e327d4;
-void __cdecl FUN_00d98910();
+void __cdecl Destroy_iHWThread3();
 
 // pdb: `dynamic initializer for 'Renderer::iActorShadowCountInt'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8d660()
+// name: invented
+void InitSetting_iActorShadowCountInt_Display()
 {
     DAT_0106f7fc.FUN_00491570(&DAT_00dc2460, 4);
     FUN_00c00d1f(FUN_00d88640);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::uMaxInteriorWaterReflections'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8edf0()
+// name: invented
+void InitSetting_uMaxInteriorWaterReflections_Water()
 {
     DAT_0106fde4.FUN_0043b7f0(&DAT_00dc31fc, 4);
-    FUN_00c00d1f(FUN_00d88cd0);
+    FUN_00c00d1f(Destroy_TESWaterSystem_uMaxInteriorWaterReflections);
 }
 
 // pdb: `dynamic initializer for 'LoadingMenu::iMaxScreens'' | LoadingMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce87e0()
+// name: invented
+void InitSetting_iMaxScreens_Loading()
 {
     DAT_01076a20.FUN_0043b7f0(&DAT_00e0648c, 4);
     FUN_00c00d1f(FUN_00d95bc0);
 }
 
 // pdb: `dynamic initializer for 'iMaxHiPerfCombatCount'' | Actor.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf6020()
+// name: invented
+void InitSetting_iMaxHiPerfCombatCount_Combat()
 {
     DAT_0107ad60.FUN_0043b7f0(&DAT_00e1349c, 4);
-    FUN_00c00d1f(FUN_00d97620);
+    FUN_00c00d1f(Destroy_iMaxHiPerfCombatCount);
 }
 
 // pdb: `dynamic initializer for 'iAIThread2HWThread'' | AILinearTaskThreadManager.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: AILinearTaskThreadManager::`dynamic initializer for 'iAIThread2HWThread'')
-void FUN_00cf69e0()
+// name: invented
+void InitSetting_iAIThread2HWThread_General()
 {
     DAT_0107b010.FUN_0043b7f0(&DAT_00e13838, 4);
     FUN_00c00d1f(FUN_00d97780);
 }
 
 // pdb: `dynamic initializer for 'iMaxHiPerfPCTargetCount'' | CombatState.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfad20()
+// name: invented
+void InitSetting_iMaxHiPerfPCTargetCount_Combat()
 {
     DAT_0108ca64.FUN_0043b7f0(&DAT_00e1af00, 4);
     FUN_00c00d1f(FUN_00d97e50);
 }
 
 // pdb: `dynamic initializer for 'iMaxHiPerfNPCTargetCount'' | CombatState.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfad40()
+// name: invented
+void InitSetting_iMaxHiPerfNPCTargetCount_Combat()
 {
     DAT_0108ca14.FUN_0043b7f0(&DAT_00e1af20, 4);
     FUN_00c00d1f(FUN_00d97e60);
 }
 
 // pdb: `dynamic initializer for 'iHWThread1'' | bhkWorld.obj | fnv360_0822_debug, ustr, high
-void FUN_00d01ea0()
+// name: invented
+void InitSetting_iHWThread1_General()
 {
     DAT_010f2a8c.FUN_0043b7f0(&DAT_00e327ac, 4);
-    FUN_00c00d1f(FUN_00d988f0);
+    FUN_00c00d1f(Destroy_iHWThread1);
 }
 
 // pdb: `dynamic initializer for 'iHWThread2'' | bhkWorld.obj | fnv360_0822_debug, ustr, high
-void FUN_00d01ec0()
+// name: invented
+void InitSetting_iHWThread2_General()
 {
     DAT_010f2a98.FUN_0043b7f0(&DAT_00e327c0, 4);
-    FUN_00c00d1f(FUN_00d98900);
+    FUN_00c00d1f(Destroy_iHWThread2);
 }
 
 // pdb: `dynamic initializer for 'iHWThread3'' | bhkWorld.obj | fnv360_0822_debug, ustr, high
-void FUN_00d01ee0()
+// name: invented
+void InitSetting_iHWThread3_General()
 {
     DAT_010f2aa4.FUN_0043b7f0(&DAT_00e327d4, 4);
-    FUN_00c00d1f(FUN_00d98910);
+    FUN_00c00d1f(Destroy_iHWThread3);
 }

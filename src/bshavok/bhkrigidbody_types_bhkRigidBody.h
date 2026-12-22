@@ -170,7 +170,7 @@ class bhkRigidBody : public bhkEntity
     float GetBodyMass();
     hkpMotion* FUN_005d3d10();
     float FUN_004b5400();
-    void FUN_00c8d1d0(const NiPoint3&, const NiQuaternion&);
+    void SetPosRot(const NiPoint3&, const NiQuaternion&);
     void* FUN_00c87a50();
     NiPoint3& FUN_00c8d200(NiPoint3&);
     __forceinline const __m128& FUN_00c8d200Vector();

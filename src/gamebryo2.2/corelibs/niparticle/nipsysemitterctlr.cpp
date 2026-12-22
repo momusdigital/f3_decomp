@@ -313,7 +313,7 @@ NiInterpolator* ThisStruct::NiPSysEmitterCtlr_GetInterpolator(unsigned short usI
     return 0;
 }
 
-bool __stdcall FUN_00a57780(NiStream& kStream);
+bool __stdcall NiPSysModifierCtlr_RegisterStreamables(NiStream& kStream);
 struct FakeInterp00c1be10
 {
     virtual void f00();
@@ -343,14 +343,14 @@ struct FUN_00c1be10_shell : NiPSysEmitterCtlr
 {
     bool NiPSysEmitterCtlr_RegisterStreamables(NiStream& kStream);
 };
-// Calls FUN_00a57780, then if the interpolator at offset 0x40 is non-null, registers its streamables with kStream; returns true.
+// Calls NiPSysModifierCtlr_RegisterStreamables, then if the interpolator at offset 0x40 is non-null, registers its streamables with kStream; returns true.
 // @fnv 0x00c1be10
 // pdb: NiPSysEmitterCtlr::RegisterStreamables | NiPSysEmitterCtlr.obj | fnv360_0822_retail, call_seq, high
 // pdb params: kStream
 // pdb: NiPSysEmitterCtlr::RegisterStreamables | NiPSysEmitterCtlr.obj | fnv360_0822_retail, call_seq, high (was: RegisterEmitterInterpolatorStreamables)
 bool FUN_00c1be10_shell::NiPSysEmitterCtlr_RegisterStreamables(NiStream& kStream)
 {
-    if (!FUN_00a57780(kStream))
+    if (!NiPSysModifierCtlr_RegisterStreamables(kStream))
         return false;
     NiInterpolator* pkEmitter = m_spEmitterActiveInterpolator.m_pObject;
     if (pkEmitter)
@@ -360,7 +360,7 @@ bool FUN_00c1be10_shell::NiPSysEmitterCtlr_RegisterStreamables(NiStream& kStream
 
 struct BaseHack
 {
-    void FUN_00a57130(NiStream&);
+    void NiPSysModifierCtlr_SaveBinary(NiStream&);
 };
 struct FakeStream
 {
@@ -380,14 +380,14 @@ struct FakeStream
 };
 struct S_00c1be40 : NiPSysEmitterCtlr
 {
-    void FUN_00c1be40(NiStream&);
+    void NiPSysEmitterCtlr_SaveBinary(NiStream&);
 };
 // @fnv 0x00c1be40
 // pdb: NiPSysEmitterCtlr::SaveBinary | NiPSysEmitterCtlr.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: kStream
-void S_00c1be40::FUN_00c1be40(NiStream& kStream)
+void S_00c1be40::NiPSysEmitterCtlr_SaveBinary(NiStream& kStream)
 {
-    ((BaseHack*)this)->FUN_00a57130(kStream);
+    ((BaseHack*)this)->NiPSysModifierCtlr_SaveBinary(kStream);
     ((FakeStream&)kStream).f12(m_spEmitterActiveInterpolator.m_pObject);
 }
 
@@ -398,13 +398,13 @@ struct S_00c1beb0
     float* m_pBase;
     unsigned int m_uiMaxSize;
     unsigned int m_uiSize;
-    void FUN_00c1beb0(unsigned int);
+    void NiTSet_Realloc(unsigned int);
 };
 // Reallocates m_pBase to hold uiNewMax floats, copies the existing m_uiSize elements, frees the old buffer and updates m_uiMaxSize.
 // @fnv 0x00c1beb0
 // pdb: NiTSet<float,NiTMallocInterface<float> >::Realloc | BSPSysMultiTargetEmitterCtlr.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: uiNewSize
-void S_00c1beb0::FUN_00c1beb0(unsigned int uiNewCapacity)
+void S_00c1beb0::NiTSet_Realloc(unsigned int uiNewCapacity)
 {
     if (uiNewCapacity == m_uiMaxSize)
         return;
@@ -430,7 +430,7 @@ struct A00c1bff0
 };
 struct B00c1bff0
 {
-    void* FUN_00c1b0f0(void*);
+    void* NiParticleSystem_GetModifierByName(void*);
 };
 struct RTTI_00c1bff0
 {
@@ -450,16 +450,16 @@ struct H00c1bff0
     B00c1bff0* _b;
     char _c[8];
     int _d;
-    bool FUN_00c1bff0();
+    bool NiPSysEmitterCtlr_TargetIsRequiredType();
 };
-// Checks NiSingleInterpController_TargetIsRequiredType, resolves a modifier via _b->FUN_00c1b0f0(&_d), then scans its RTTI chain for g_01202500_arg1 and returns whether it is found.
+// Checks NiSingleInterpController_TargetIsRequiredType, resolves a modifier via _b->NiParticleSystem_GetModifierByName(&_d), then scans its RTTI chain for g_01202500_arg1 and returns whether it is found.
 // @fnv 0x00c1bff0
 // pdb: NiPSysEmitterCtlr::TargetIsRequiredType | NiPSysEmitterCtlr.obj | fnv360_0822_retail, vtable, medium
-bool H00c1bff0::FUN_00c1bff0()
+bool H00c1bff0::NiPSysEmitterCtlr_TargetIsRequiredType()
 {
     if (!((A00c1bff0*)this)->NiSingleInterpController_TargetIsRequiredType())
         return false;
-    M00c1bff0* pkModifier = (M00c1bff0*)_b->FUN_00c1b0f0(&_d);
+    M00c1bff0* pkModifier = (M00c1bff0*)_b->NiParticleSystem_GetModifierByName(&_d);
     if (!pkModifier)
         return false;
     void* pRttiEntry = pkModifier->v2();
@@ -476,10 +476,10 @@ struct S240
     float* m0;
     unsigned int m4;
     unsigned int m8;
-    void FUN_00c1beb0(unsigned int);
+    void NiTSet_Realloc(unsigned int);
     void PushBack(float const&);
 };
-// Grows the buffer via FUN_00c1beb0 when full, then stores x at m0[m8] and increments m8.
+// Grows the buffer via NiTSet_Realloc when full, then stores x at m0[m8] and increments m8.
 // @fnv 0x00c1c240
 // pdb: NiTSet<float,NiTMallocInterface<float> >::Add | BSPSysMultiTargetEmitterCtlr.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: element
@@ -488,7 +488,7 @@ void S240::PushBack(float const& afValue)
     if (m8 == m4)
     {
         unsigned int n = m4 > 0 ? m4 + m4 : 1;
-        FUN_00c1beb0(n);
+        NiTSet_Realloc(n);
     }
     m0[m8++] = afValue;
 }
@@ -499,10 +499,10 @@ void __cdecl _NiFreeAlias(void*);
 void __cdecl _delete(void*, unsigned int);
 struct Host : NiPSysEmitterCtlr
 {
-    void FUN_00c312a0();
+    void NiPSysModifierCtlr_Destructor();
     void* ReleaseAndMaybeDelete(unsigned int);
 };
-// Frees the pointer at offset 0x50, decrements the ref count of the object at 0x40, calls FUN_00c312a0, and deletes this if flag bit 0 is set.
+// Frees the pointer at offset 0x50, decrements the ref count of the object at 0x40, calls NiPSysModifierCtlr_Destructor, and deletes this if flag bit 0 is set.
 // @fnv 0x00c1c340
 // pdb: NiPSysEmitterCtlr::`scalar deleting destructor' | NiPSysEmitterCtlr.obj | fnv360_0822_retail, objrun, high
 void* Host::ReleaseAndMaybeDelete(unsigned int flag)
@@ -511,7 +511,7 @@ void* Host::ReleaseAndMaybeDelete(unsigned int flag)
     NiObject* pk = (NiObject*)m_spEmitterActiveInterpolator.m_pObject;
     if (pk)
         pk->DecRefCount();
-    this->FUN_00c312a0();
+    this->NiPSysModifierCtlr_Destructor();
     if (flag & 1)
         _delete(this, 0x5c);
     return this;
@@ -530,7 +530,7 @@ struct S_00c31530
 };
 struct S_00c1b0f0
 {
-    void* FUN_00c1b0f0(void* p);
+    void* NiParticleSystem_GetModifierByName(void* p);
 };
 struct Mod_00c2b7d0
 {
@@ -540,18 +540,18 @@ struct Mod_00c2b7d0
 };
 struct Holder00c2b7d0 : NiPSysEmitterCtlr
 {
-    bool FUN_00c2b7d0(void* pkTarget);
+    bool NiPSysEmitterCtlr_InterpTargetIsCorrectType(void* pkTarget);
 };
 // Checks the target via NiPSysModifierCtlr_InterpTargetIsCorrectType, resolves a modifier from this+0x38, then walks its RTTI base chain looking for g_01202500_arg1.
 // @fnv 0x00c2b7d0
 // pdb: NiPSysEmitterCtlr::InterpTargetIsCorrectType | NiPSysEmitterCtlr.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkTarget
-bool Holder00c2b7d0::FUN_00c2b7d0(void* pkTarget)
+bool Holder00c2b7d0::NiPSysEmitterCtlr_InterpTargetIsCorrectType(void* pkTarget)
 {
     void* pkModifier;
     if (!((S_00c31530*)this)->NiPSysModifierCtlr_InterpTargetIsCorrectType(pkTarget))
         return false;
-    pkModifier = ((S_00c1b0f0*)pkTarget)->FUN_00c1b0f0((void*)&m_kModifierName);
+    pkModifier = ((S_00c1b0f0*)pkTarget)->NiParticleSystem_GetModifierByName((void*)&m_kModifierName);
     if (!pkModifier)
         return false;
     RTTI_00c2b7d0* pkRTTI = ((Mod_00c2b7d0*)pkModifier)->_v2();
@@ -881,7 +881,7 @@ extern GlobalObjectO2_00a7b610 DAT_011f407c;
 
 // Returns vf54() if nonzero; otherwise looks up an object by DAT_011f407c and returns a value indexed by its key, or 0.
 // @f3 0x00abbd40
-C1BF90Result* __cdecl FUN_00424d50(const void* objectType, C1BF90Target* target);
+C1BF90Result* __cdecl BSFaceGenMorphData_DynamicCast(const void* objectType, C1BF90Target* target);
 
 // pdb: NiPSysEmitterCtlr::GetEmitterActiveInterpolator | NiPSysEmitterCtlr.obj | fnv360_0822_retail, caller_sim, high
 // pdb: NiPSysEmitterCtlr::GetEmitterActiveInterpolator | NiPSysEmitterCtlr.obj | fnv360_0822_retail, caller_sim, high (was: GetObjectValueByKey)
@@ -891,7 +891,7 @@ int C1BF90Owner::NiPSysEmitterCtlr_GetEmitterActiveInterpolator()
     if (iVf54Result == 0)
     {
         C1BF90Target* target = this->unk40;
-        C1BF90Result* pResult = FUN_00424d50(&DAT_011f407c, target);
+        C1BF90Result* pResult = BSFaceGenMorphData_DynamicCast(&DAT_011f407c, target);
         if (pResult != 0)
         {
             unsigned char key = pResult->NiBlendInterpolator_GetHighestWeightedIndex();
@@ -1224,7 +1224,7 @@ struct AgeSet : NiTPrimitiveSet_float_
     void Add(const float& fValue)
     {
         if (m_uiUsed == m_uiAlloced)
-            ((S_00c1beb0*)this)->FUN_00c1beb0(m_uiAlloced > 0 ? 2 * m_uiAlloced : 1);
+            ((S_00c1beb0*)this)->NiTSet_Realloc(m_uiAlloced > 0 ? 2 * m_uiAlloced : 1);
         m_pBase[m_uiUsed++] = fValue;
     }
 };
@@ -1441,18 +1441,18 @@ class NiPSysEmitterCtlrC1C5 : public FUN_00c31260
         unsigned int m_uiMaxSize;
     } m_kRequests;
 
-    void FUN_00c1bd30(NiPSysEmitterCtlrC1C5* pkDest, CloningProcessC1C5& kCloning);
-    NiPSysEmitterCtlrC1C5* FUN_00c1c570(CloningProcessC1C5& kCloning);
+    void NiPSysEmitterCtlr_CopyMembers(NiPSysEmitterCtlrC1C5* pkDest, CloningProcessC1C5& kCloning);
+    NiPSysEmitterCtlrC1C5* NiPSysEmitterCtlr_CreateClone(CloningProcessC1C5& kCloning);
 };
 
-// Allocates a new NiPSysEmitterCtlrC1C5, calls FUN_00c1bd30 with it and kCloning, then returns it.
+// Allocates a new NiPSysEmitterCtlrC1C5, calls NiPSysEmitterCtlr_CopyMembers with it and kCloning, then returns it.
 // @fnv 0x00c1c570
 // pdb: NiPSysEmitterCtlr::CreateClone | NiPSysEmitterCtlr.obj | fnv360_0822_retail, objrun, medium
 // pdb params: kCloning
-NiPSysEmitterCtlrC1C5* NiPSysEmitterCtlrC1C5::FUN_00c1c570(CloningProcessC1C5& kCloning)
+NiPSysEmitterCtlrC1C5* NiPSysEmitterCtlrC1C5::NiPSysEmitterCtlr_CreateClone(CloningProcessC1C5& kCloning)
 {
     NiPSysEmitterCtlrC1C5* pkClone = new NiPSysEmitterCtlrC1C5;
-    FUN_00c1bd30(pkClone, kCloning);
+    NiPSysEmitterCtlr_CopyMembers(pkClone, kCloning);
     return pkClone;
 }
 
@@ -1537,7 +1537,7 @@ struct C630Interp
     virtual void vf59();
     virtual void vf60();
     virtual bool Posed(unsigned short channel);
-    __declspec(noalias) ActiveKey* FUN_00a52d20(unsigned int&, unsigned int&, unsigned char&);
+    __declspec(noalias) ActiveKey* NiBoolInterpolator_GetKeys(unsigned int&, unsigned int&, unsigned char&);
     __declspec(noalias) ActiveKey* FUN_00533000(unsigned int&, unsigned int&, unsigned char&);
 };
 struct C630Blend
@@ -1595,7 +1595,7 @@ struct C630Ctlr
 
     bool NiTimeController_DontDoUpdate(float);
     C630Interp* NiPSysEmitterCtlr_GetEmitterActiveInterpolator();
-    C630Interp* FUN_00639b60();
+    C630Interp* NiPSysEmitterCtlr_GetBirthRateInterpolator();
     bool Manager() const
     {
         return (bool)(((m_uFlags & 0x20) >> 5) & 1);
@@ -1640,7 +1640,7 @@ void C630Ctlr::NiPSysEmitterCtlr_Update(float* time)
         if (index != DAT_01096968)
             birthRateTime = blend->GetValueForIndex(index);
     }
-    C630Interp* rateInterp = FUN_00639b60();
+    C630Interp* rateInterp = NiPSysEmitterCtlr_GetBirthRateInterpolator();
     bool rateTimeSet = birthRateTime != DAT_010241b0;
     if (!emitterActive || !rateInterp)
         return;
@@ -1657,7 +1657,7 @@ void C630Ctlr::NiPSysEmitterCtlr_Update(float* time)
     m_pkLastBirthRateInterpolator = (NiInterpolator*)rateInterp;
     unsigned int activeCount, activeType;
     unsigned char boolKeySize;
-    ActiveKey* emitterKeys = emitterActive->FUN_00a52d20(activeCount, activeType, boolKeySize);
+    ActiveKey* emitterKeys = emitterActive->NiBoolInterpolator_GetKeys(activeCount, activeType, boolKeySize);
     if (!activeCount && !emitterActive->Posed(0))
         return;
     if (emitterActive->Posed(0))

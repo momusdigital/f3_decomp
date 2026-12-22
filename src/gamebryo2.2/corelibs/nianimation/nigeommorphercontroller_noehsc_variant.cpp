@@ -189,7 +189,7 @@ struct MorphStream
     unsigned short legacyFlags;
     void NiStream_ReadLinkID();
     void NiStream_ReadMultipleLinkIDs();
-    NiInterpolator* FUN_00a64620();
+    NiInterpolator* NiStream_ResolveLinkID();
 };
 struct LoadBase : NiInterpController
 {
@@ -218,12 +218,13 @@ struct MorphLoad : LoadBase
     bool m_bUpdateNormals;
     bool m_bNeedsUpdate;
     bool m_bUpdateBounds;
-    void FUN_00a3b150(MorphStream& stream);
+    void NiGeomMorpherController_LoadBinary(MorphStream& stream);
 };
 // @fnv 0x00a3b150
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiGeomMorpherController::LoadBinary | NiGeomMorpherController.obj | fnv360_0822_retail, uconst, low
 // pdb params: kStream
-void MorphLoad::FUN_00a3b150(MorphStream& stream)
+void MorphLoad::NiGeomMorpherController_LoadBinary(MorphStream& stream)
 {
     LoadBase::LoadBinary(stream);
     if (stream.version < 0x0a000102)
@@ -250,7 +251,7 @@ void MorphLoad::FUN_00a3b150(MorphStream& stream)
             m_pInterpolatorItems = new LoadItem[count];
             for (unsigned short index = 0; index < count; ++index)
             {
-                m_pInterpolatorItems[index].interpolator = stream.FUN_00a64620();
+                m_pInterpolatorItems[index].interpolator = stream.NiStream_ResolveLinkID();
                 stream.reader->Read(&m_pInterpolatorItems[index].weight, 4);
             }
         }

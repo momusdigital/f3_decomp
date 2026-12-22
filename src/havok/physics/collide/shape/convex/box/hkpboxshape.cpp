@@ -5,7 +5,7 @@
 
 // @fnv 0x00c9db70
 // pdb: CombatProcedureActivateObject::GetType | CombatProcedureActivateObject.obj | fnv360_0822_retail, vtable, medium
-int __cdecl FUN_00c9db70()
+int __cdecl CombatProcedureActivateObject_GetType()
 {
     return 8;
 }
@@ -40,11 +40,11 @@ struct MemoryManager
     virtual void Free(void* object, unsigned short size) = 0;
 };
 
-// FUN_00c9e1a0: __stdcall stub returning constant 0x30 (two unused stack params).
+// hkpBoxShape_calcSizeForSpu: __stdcall stub returning constant 0x30 (two unused stack params).
 // @fnv 0x00c9e1a0
 // pdb: hkpBoxShape::calcSizeForSpu | hkpBoxShape.obj | fnv360_0721_beta, objrun_sim, medium
 // pdb params: input, spuBufferSizeLeft
-int __stdcall FUN_00c9e1a0(int a1, int a2)
+int __stdcall hkpBoxShape_calcSizeForSpu(int a1, int a2)
 {
     return 0x30;
 }

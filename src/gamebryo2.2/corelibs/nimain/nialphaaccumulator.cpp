@@ -66,12 +66,12 @@ DummyObj* __fastcall InitFromGlobals(DummyObj* pThis)
 
 struct FUN_00a43350_shell
 {
-    unsigned int FUN_00a43350(unsigned short usChannel);
+    unsigned int BSTreadTransfInterpolator_GetKeyContent(unsigned short usChannel);
 };
 // @fnv 0x00a43350
 // pdb: BSTreadTransfInterpolator::GetKeyContent | BSTreadTransfInterpolator.obj | fnv360_0822_retail, objrun_sim, medium
 // pdb params: usChannel
-unsigned int FUN_00a43350_shell::FUN_00a43350(unsigned short usChannel)
+unsigned int FUN_00a43350_shell::BSTreadTransfInterpolator_GetKeyContent(unsigned short usChannel)
 {
     return usChannel ? 6 : 0;
 }
@@ -174,7 +174,7 @@ struct NiMemObject
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
 struct FUN_00a9b510_shell : public NiAlphaAccumulator
 {
-    bool FUN_00a9b510(NiObject*);
+    bool NiBSplineColorInterpolator_RegisterStreamables(NiObject*);
 };
 
 struct FUN_00aa0ae0_stub
@@ -182,9 +182,10 @@ struct FUN_00aa0ae0_stub
     char FUN_00aa0ae0(NiObject* pkObject);
 };
 // @fnv 0x00a9b510
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBSplineColorInterpolator::RegisterStreamables | NiBSplineColorInterpolator.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: kStream
-bool FUN_00a9b510_shell::FUN_00a9b510(NiObject* pkObject)
+bool FUN_00a9b510_shell::NiBSplineColorInterpolator_RegisterStreamables(NiObject* pkObject)
 {
     bool b = ((FUN_00aa0ae0_stub*)this)->FUN_00aa0ae0(pkObject) != 0;
     return b;
@@ -203,7 +204,7 @@ void* FUN_00a9b530_shell::NiParticleMeshes_GetRTTI()
     return (void*)&g_011fa000_arg1;
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 
 struct Base0_a43370
 {
@@ -238,7 +239,7 @@ struct Derived_a43370 : Base1_a43370
     {}
     static void* __cdecl operator new(unsigned int s) throw()
     {
-        return FUN_00aa13e0(s);
+        return NiMemObject_OperatorNew(s);
     }
 };
 
@@ -255,7 +256,7 @@ extern int DAT_011f4748;
 
 struct FUN_00b58570_Class
 {
-    void* __thiscall FUN_00b58570(void* arg);
+    void* __thiscall NiTPointerListBase_AddTail_2(void* arg);
 };
 
 struct FUN_00a9b850_Prop
@@ -387,20 +388,20 @@ bool FUN_00a9b850_shell::FUN_00a9b850(FUN_00a9b850_Obj* pObject)
     if ((p->unk18 & 1) && (!m_bSkipObjectsWithFlag13 || !((unsigned char)(p->unk18w >> 13) & 1)) &&
         ((unsigned char)~(pObject->unk30 >> 6) & 1))
     {
-        reinterpret_cast<FUN_00b58570_Class*>(&m_kUnsortedGeometryList)->FUN_00b58570(&pObject);
+        reinterpret_cast<FUN_00b58570_Class*>(&m_kUnsortedGeometryList)->NiTPointerListBase_AddTail_2(&pObject);
         return true;
     }
     pObject->vfn_0DC(g);
     return true;
 }
 
-void FUN_00a95ca0();
+void TESForm_SetAltered();
 // @fnv 0x00a43330
 // pdb: MagicItemForm::SetAltered | EnchantmentItem.obj | fnv360_0822_retail, vtable_prefix, medium
 // pdb params: abValue
-void FUN_00a43330()
+void MagicItemForm_SetAltered()
 {
-    FUN_00a95ca0();
+    TESForm_SetAltered();
 }
 
 struct C8CCC0Base
@@ -552,7 +553,7 @@ struct S00a9b570_Acc
     bool m_bInterface;
 
     void NiAlphaAccumulator_Sort();
-    void FUN_00aa0b40(int start, int finish);
+    void NiBackToFrontAccumulator_SortObjectsByDepth(int start, int finish);
 };
 
 // @fnv 0x00a9b570
@@ -601,7 +602,7 @@ void S00a9b570_Acc::NiAlphaAccumulator_Sort()
             m_pfGeometrySortValues[i] = S00a9b570_Dot(m_ppGeometries[i]->GetBoundingVolume().m_kCenter, kViewDir);
         }
     }
-    FUN_00aa0b40(0, m_iGeometryCount - 1);
+    NiBackToFrontAccumulator_SortObjectsByDepth(0, m_iGeometryCount - 1);
 }
 
 struct DelS
@@ -857,12 +858,13 @@ void S00a9b790_VNiAlphaAccumulator::Body(S00a9b790_NiVisibleArray& kArray)
 
 struct S00a9b790_Acc : NiAlphaAccumulator
 {
-    void FUN_00a9b790(S00a9b790_NiVisibleArray& kArray);
+    void NiAlphaAccumulator_RegisterObjectArray(S00a9b790_NiVisibleArray& kArray);
 };
 // @fnv 0x00a9b790
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiAlphaAccumulator::RegisterObjectArray | NiAlphaAccumulator.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kArray
-void S00a9b790_Acc::FUN_00a9b790(S00a9b790_NiVisibleArray& kArray)
+void S00a9b790_Acc::NiAlphaAccumulator_RegisterObjectArray(S00a9b790_NiVisibleArray& kArray)
 {
     ((S00a9b790_VNiAlphaAccumulator*)this)->Body(kArray);
 }
@@ -873,11 +875,11 @@ struct CloningProcess;
 extern unsigned int kVtbl_NiAlphaAccumulator;
 struct CloneBaseInitializer
 {
-    void FUN_00aa0f00();
+    void NiBackToFrontAccumulator_Constructor();
 };
 struct CloneCopyHelper
 {
-    void FUN_00aa0ab0(void*, CloningProcess*);
+    void NiKeyBasedInterpolator_CopyMembers(void*, CloningProcess*);
 };
 struct CloneAccumulator : NiAlphaAccumulator
 {
@@ -889,10 +891,10 @@ struct CloneAccumulator : NiAlphaAccumulator
 // pdb: NiAlphaAccumulator::CreateClone | NiAlphaAccumulator.obj | fnv360_0822_retail, caller_sim + bridge(vtable|objrun_prop) + skyrim(caller_sim), high
 NiObject* CloneAccumulator::NiAlphaAccumulator_CreateClone(CloningProcess* cloning)
 {
-    NiAlphaAccumulator* clone = (NiAlphaAccumulator*)FUN_00aa13e0(sizeof(NiAlphaAccumulator));
+    NiAlphaAccumulator* clone = (NiAlphaAccumulator*)NiMemObject_OperatorNew(sizeof(NiAlphaAccumulator));
     if (clone)
     {
-        ((CloneBaseInitializer*)clone)->FUN_00aa0f00();
+        ((CloneBaseInitializer*)clone)->NiBackToFrontAccumulator_Constructor();
         clone->m_layout0 = (unsigned int)&kVtbl_NiAlphaAccumulator;
         clone->m_bSkipObjectsWithFlag13 = true;
         clone->m_bSkipObjectsWithFlag14 = false;
@@ -902,7 +904,7 @@ NiObject* CloneAccumulator::NiAlphaAccumulator_CreateClone(CloningProcess* cloni
     {
         clone = 0;
     }
-    ((CloneCopyHelper*)this)->FUN_00aa0ab0(clone, cloning);
+    ((CloneCopyHelper*)this)->NiKeyBasedInterpolator_CopyMembers(clone, cloning);
     clone->m_bSkipObjectsWithFlag13 = m_bSkipObjectsWithFlag13;
     clone->m_bSkipObjectsWithFlag14 = m_bSkipObjectsWithFlag14;
     return (NiObject*)clone;

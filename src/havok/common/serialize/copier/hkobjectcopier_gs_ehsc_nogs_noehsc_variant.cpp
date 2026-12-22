@@ -7,7 +7,7 @@ int __cdecl FUN_00e049c0(int a, int b);
 extern int DAT_0102e388;
 struct Object {
     int* vtable;
-    void FUN_00e03160();
+    void TESAttackDamageForm_Destructor();
 };
 struct E04A00Allocator;
 struct E04A00MemoryRouter {
@@ -145,9 +145,9 @@ struct Scratch16 {
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0C;
-    void FUN_00d60830(unsigned int a, unsigned int b);
+    void hkOArchive_Constructor(unsigned int a, unsigned int b);
     unsigned char* ForwardValueToObject(unsigned int* out);
-    void FUN_00d60590();
+    void hkOArchive_Destructor();
 };
 struct FUN_00e04920_cls {
     unsigned int unk00;
@@ -156,7 +156,7 @@ struct FUN_00e04920_cls {
     unsigned int unk0C;
     unsigned int unk10;
     unsigned char m_flag14;
-    unsigned int FUN_00e036b0(unsigned int a, unsigned int b, Scratch16* scratch, unsigned int c);
+    unsigned int hkObjectCopier_saveBody_2(unsigned int a, unsigned int b, Scratch16* scratch, unsigned int c);
     unsigned int hkObjectCopier_saveExtras(unsigned int a, unsigned int b, Scratch16* scratch,
                                 unsigned int c, unsigned int d, unsigned int e, unsigned int f);
     int hkObjectCopier_copyObject(unsigned int a1, unsigned int a2, unsigned int a3,
@@ -181,7 +181,7 @@ struct MemRouter
     HeapAlloc* m_pStreamAllocator;
 };
 inline MemRouter& Router() { return reinterpret_cast<MemRouter&>(FUN_00c85750()); }
-void __cdecl FUN_00c908c0(HeapAlloc* alloc, void* arr, int cap, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(HeapAlloc* alloc, void* arr, int cap, int elemSize);
 extern "C" void* __cdecl FUN_00ec61c0(void* dst, int val, int n);
 static __forceinline void Construct(char* p, int c)
 {
@@ -223,7 +223,7 @@ struct CharArray
         if (cap < n)
         {
             int c2 = cap + cap;
-            FUN_00c908c0(h, this, n < c2 ? c2 : n, 1);
+            InitSetting_iMaxArrowsInQuiver(h, this, n < c2 ? c2 : n, 1);
         }
     }
     __forceinline void SetSizeAndGrow(int n)
@@ -262,7 +262,7 @@ struct DiagnosticWriter {
     int unk04;                                             // +4
     void* p;                                               // +8
     void FUN_00cb1600(void* buf, int size);                // (this,buf,size), ret 8
-    void FUN_00cc01c0(const char* msg);                    // (this,msg), ret 4
+    void hkOstream_OperatorShiftLeft_2(const char* msg);                    // (this,msg), ret 4
     void FUN_00cc00e0();                                   // (this), ret
 };
 struct Target {
@@ -384,7 +384,7 @@ struct S00e03ea0_Ostream {
     int unk04;
     int unk08;
     void FUN_00cb1600(char* buf, int size);
-    void FUN_00cc01c0(const char* s);
+    void hkOstream_OperatorShiftLeft_2(const char* s);
     void FUN_00cc00e0();
 };
 
@@ -463,7 +463,7 @@ static void writePodArray(Target* w, unsigned int count, unsigned int stride, un
         char text[512];
         S00e03ea0_Ostream diagnostic;
         diagnostic.FUN_00cb1600(text, sizeof(text));
-        diagnostic.FUN_00cc01c0(str_010ea3e4);
+        diagnostic.hkOstream_OperatorShiftLeft_2(str_010ea3e4);
         if (DAT_01268360->v3(3, 0x747e1e03, text, DAT_010ea3c8, 0xfb))
             __debugbreak();
         diagnostic.FUN_00cc00e0();
@@ -489,7 +489,7 @@ struct S00e03ea0_Ser {
 
     void hkObjectCopier_saveExtras(char* src, S00e03ea0_Schema* srcClass, S00e03ea0_Writer* writer,
                       S00e03ea0_Schema* dstClass, int dst, S00e03ea0_Out* out, int depth);
-    void FUN_00e036b0(char* src, S00e03ea0_Schema* srcClass, S00e03ea0_Writer* writer,
+    void hkObjectCopier_saveBody_2(char* src, S00e03ea0_Schema* srcClass, S00e03ea0_Writer* writer,
                       S00e03ea0_Schema* dstClass);
 };
 
@@ -522,7 +522,7 @@ struct hkThreadMemory {
  virtual void* allocateTemporary(int);virtual void freeTemporary(void*);
  unsigned u04,u08,u0c,u10,u14,u18,u1c;
  char* stackCurrent;char* u24;char* singleBlock;char* stackEnd;
- void FUN_008f6d90(void*,int,int);
+ void hkThreadMemory_deallocateChunk(void*,int,int);
  __forceinline void* allocateStack(int bytes) {
   int rounded=(bytes+16)&~15;char* result=stackCurrent;
   if(result+rounded<=stackEnd) {stackCurrent=result+rounded;return result;}
@@ -534,20 +534,20 @@ struct hkThreadMemory {
  }
 };
 __forceinline hkThreadMemory* hkThreadMemory::get() {return static_cast<hkThreadMemory*>(TlsGetValue(ZeroFill::DAT_010f3170));}
-struct hkArrayUtil { static void FUN_00901f10(void*,int);static void FUN_00901e90(void*,int,int); };
+struct hkArrayUtil { static void hkArrayUtil__reserveMore(void*,int);static void hkArrayUtil__reserve(void*,int,int); };
 template<class T> struct hkArray {
  T* data;int size;unsigned capacityAndFlags;
  __forceinline hkArray() : data(0),size(0),capacityAndFlags(0x80000000) {}
- __forceinline ~hkArray() {if(!(capacityAndFlags&0x80000000))hkThreadMemory::get()->FUN_008f6d90(data,(capacityAndFlags&0x3fffffff)*sizeof(T),0x17);}
+ __forceinline ~hkArray() {if(!(capacityAndFlags&0x80000000))hkThreadMemory::get()->hkThreadMemory_deallocateChunk(data,(capacityAndFlags&0x3fffffff)*sizeof(T),0x17);}
  void addBack(const T& value) {
-  if(size==int(capacityAndFlags&0x3fffffff))hkArrayUtil::FUN_00901f10(this,sizeof(T));
+  if(size==int(capacityAndFlags&0x3fffffff))hkArrayUtil::hkArrayUtil__reserveMore(this,sizeof(T));
   data[size++]=value;
  }
  __forceinline void setSize(int requested,const T&fill) {
   int old=size;
   if(requested>old) {
    int capacity=capacityAndFlags&0x3fffffff;
-   if(capacity<requested)hkArrayUtil::FUN_00901e90(this,requested>=capacity*2?requested:capacity*2,sizeof(T));
+   if(capacity<requested)hkArrayUtil::hkArrayUtil__reserve(this,requested>=capacity*2?requested:capacity*2,sizeof(T));
    for(int i=old;i<requested;i++)data[i]=fill;
   }
   size=requested;
@@ -572,12 +572,12 @@ struct CopierClassMember {
  const char*name;S00e03ea0_Schema*objectClass;const hkClassEnum*enumeration;
  unsigned char type,subtype;unsigned short cArraySize,flags,offset;const void*attributes;
  int getOffset()const{return offset;} int getSubType()const{return subtype;}
- int FUN_0093d8c0()const;S00e03ea0_Schema*FUN_0093d8a0()const;int FUN_0093dac0()const;
+ int hkClassMember_getCstyleArraySize()const;S00e03ea0_Schema*FUN_0093d8a0()const;int FUN_0093dac0()const;
 };
 struct S00e03ea0_Member;
 struct CandidateSchema {
- const char*FUN_009b0490()const;int FUN_009b0630()const;const CopierClassMember&FUN_009b0650(int)const;
- const CopierClassMember*FUN_009b06c0(const char*)const;int FUN_009b0760()const;
+ const char*hkClass_getName()const;int hkClass_getNumMembers_2()const;const CopierClassMember&hkClass_getMember_2(int)const;
+ const CopierClassMember*hkClass_getMemberByName(const char*)const;int FUN_009b0760()const;
 };
 struct hkStreamWriter {
  virtual void v00();virtual void v04();virtual void v08();virtual void v0c();
@@ -586,24 +586,24 @@ struct hkStreamWriter {
 struct VObj;
 struct CandidateWriter {
  VObj* FUN_00d60800();void FUN_00d607b0(void*,int);void hkOArchive_writeArrayGeneric(const void*,int,int);
- hkStreamWriter*FUN_009ee790();void FUN_009ee740(const void*,int);void FUN_009ee590(const void*,int,int);
+ hkStreamWriter*hkOArchive_getStreamWriter();void hkOArchive_writeRaw(const void*,int);void hkOArchive_writeArrayGeneric_2(const void*,int,int);
 };
 struct hkOstream {
  unsigned unk00,u04;hkStreamWriter*writer;
  void FUN_00923070(char*,int);void FUN_00943a60();
  hkOstream(char* text,int n){FUN_00923070(text,n);}
  ~hkOstream(){FUN_00943a60();}
- hkOstream&FUN_00943710(const char*);
+ hkOstream&hkOstream_OperatorShiftLeft_3(const char*);
 };
 extern const char DAT_00e7e8b4[],DAT_00e7e8d0[],DAT_00e7e934[],DAT_00e7e968[];
 extern const S00e03ea0_Schema DAT_0116a994;
-int FUN_009233f0(const char*);int FUN_009b4900(int,int);
+int hkString_strLen_2(const char*);int FUN_009b4900(int,int);
 struct LocalFixup {int from,to;};
 struct GlobalFixup {int from;const void*object;S00e03ea0_Schema*objectClass;};
 struct CopierRootPair {int object;const char*className;};
 struct CandidateOut {
  hkArray<LocalFixup>local;hkArray<GlobalFixup>global;hkArray<CopierRootPair>roots;
- void FUN_009b4940(int,int);void FUN_009b4980(int,const void*,const S00e03ea0_Schema*);
+ void FUN_009b4940(int,int);void hkRelocationInfo_addGlobal(int,const void*,const S00e03ea0_Schema*);
 };
 struct CandidateSer {
  virtual void v00();virtual void v04();virtual void v08();virtual void v0c();virtual int v10(S00e03ea0_Member*,S00e03ea0_Member*);
@@ -611,29 +611,29 @@ struct CandidateSer {
  void hkObjectCopier_saveBody(char*,CandidateSchema*,CandidateWriter*,CandidateSchema*);
 };
 static int FUN_009b31e0(const CopierClassMember*member) {
- return member->FUN_0093d8c0()?member->FUN_0093d8c0():1;
+ return member->hkClassMember_getCstyleArraySize()?member->hkClassMember_getCstyleArraySize():1;
 }
 // pdb: saveCstring | hkObjectCopier.obj | fnv360_0822_retail, call_gap + bridge(call_gap|objrun) + skyrim(call_gap), high
 static int saveCstring(const char*text,CandidateWriter*writer,hkArray<LocalFixup>*local,int destination) {
- LocalFixup pair;pair.from=destination;pair.to=writer->FUN_009ee790()->tell();local->addBack(pair);
- writer->FUN_009ee740(text,FUN_009233f0(text)+1);return 0;
+ LocalFixup pair;pair.from=destination;pair.to=writer->hkOArchive_getStreamWriter()->tell();local->addBack(pair);
+ writer->hkOArchive_writeRaw(text,hkString_strLen_2(text)+1);return 0;
 }
-static void FUN_009b33c0(hkStreamWriter*stream,int alignment) {
+static void objectCopierPadUp_2(hkStreamWriter*stream,int alignment) {
  int position=stream->tell();hkLocalArray<char> zeros(alignment);zeros.setSize(alignment,char(0));
  int remainder=position&(alignment-1);if(remainder)stream->write(zeros.data,alignment-remainder);
 }
 template<class T> static T readValue(const char*);
-static void FUN_009b3760(const char*data,int count,CandidateWriter*writer,int pointerSize) {
- if(pointerSize==4)writer->FUN_009ee590(data,4,count);
- else {hkLocalBuffer<unsigned __int64> wide(count);for(int i=0;i<count;i++)wide.data[i]=readValue<unsigned>(data+sizeof(unsigned)*i);writer->FUN_009ee590(wide.data,pointerSize,count);}
+static void writeUlongArray_2(const char*data,int count,CandidateWriter*writer,int pointerSize) {
+ if(pointerSize==4)writer->hkOArchive_writeArrayGeneric_2(data,4,count);
+ else {hkLocalBuffer<unsigned __int64> wide(count);for(int i=0;i<count;i++)wide.data[i]=readValue<unsigned>(data+sizeof(unsigned)*i);writer->hkOArchive_writeArrayGeneric_2(wide.data,pointerSize,count);}
 }
-static void FUN_009b3200(CandidateWriter*writer,unsigned count,unsigned elementSize,unsigned type,const void*data) {
+static void writePodArray_2(CandidateWriter*writer,unsigned count,unsigned elementSize,unsigned type,const void*data) {
  switch(type) {
  case 12:case 13:case 14:case 15:case 16:case 17:case 18:
   count*=elementSize>>2;elementSize=4;
  case 1:case 2:case 3:case 4:case 5:case 6:case 7:case 8:case 9:case 10:case 11:
-  writer->FUN_009ee590(data,elementSize,count);break;
- default: {char buffer[512];hkOstream message(buffer,512);message.FUN_00943710(::DAT_00e7e8d0);ZeroFill::DAT_010f3364->v3(3,0x747e1e03,buffer,::DAT_00e7e8b4,0xfb);break;}
+  writer->hkOArchive_writeArrayGeneric_2(data,elementSize,count);break;
+ default: {char buffer[512];hkOstream message(buffer,512);message.hkOstream_OperatorShiftLeft_3(::DAT_00e7e8d0);ZeroFill::DAT_010f3364->v3(3,0x747e1e03,buffer,::DAT_00e7e8b4,0xfb);break;}
  }
 }
 // Runtime reflection intentionally reads source object representation through memcpy.
@@ -652,11 +652,11 @@ void S00e03ea0_Ser::hkObjectCopier_saveExtras(char*source,S00e03ea0_Schema*sourc
  CandidateOut*out=reinterpret_cast<CandidateOut*>(rawOut);
  CandidateSer*self=reinterpret_cast<CandidateSer*>(this);
  char errorBuffer[512];
- if(depth==0) {CopierRootPair pair;pair.object=destination;pair.className=destinationView->FUN_009b0490();out->roots.addBack(pair);}
+ if(depth==0) {CopierRootPair pair;pair.object=destination;pair.className=destinationView->hkClass_getName();out->roots.addBack(pair);}
  ++depth;
- for(int i=0;i<destinationView->FUN_009b0630();i++) {
-  const CopierClassMember&member=destinationView->FUN_009b0650(i);
-  const CopierClassMember*original=sourceView->FUN_009b06c0(member.name);
+ for(int i=0;i<destinationView->hkClass_getNumMembers_2();i++) {
+  const CopierClassMember&member=destinationView->hkClass_getMember_2(i);
+  const CopierClassMember*original=sourceView->hkClass_getMemberByName(member.name);
   if(!original)continue;
   char*s=source+original->offset;
   if(original->type!=member.type || original->subtype!=member.subtype)continue;
@@ -673,7 +673,7 @@ void S00e03ea0_Ser::hkObjectCopier_saveExtras(char*source,S00e03ea0_Schema*sourc
     if(object) {
      int target=member.offset+m_dstPtrSize*j;
      if(member.subtype==2)saveCstring(static_cast<const char*>(object),writer,&out->local,destination+target);
-     else out->FUN_009b4980(destination+target,object,member.FUN_0093d8a0());
+     else out->hkRelocationInfo_addGlobal(destination+target,object,member.FUN_0093d8a0());
     }
    }break;
   }
@@ -682,18 +682,18 @@ void S00e03ea0_Ser::hkObjectCopier_saveExtras(char*source,S00e03ea0_Schema*sourc
    
    if(member.subtype==20) {
     CopierArrayView<const void*>* objects=reinterpret_cast<CopierArrayView<const void*>*>(s);
-    hkStreamWriter* fixupStream=writer->FUN_009ee790();int fixupOffset=member.offset;out->FUN_009b4940(destination+fixupOffset,fixupStream->tell());
+    hkStreamWriter* fixupStream=writer->hkOArchive_getStreamWriter();int fixupOffset=member.offset;out->FUN_009b4940(destination+fixupOffset,fixupStream->tell());
     unsigned zero[2]={0,0};
     for(int j=0;j<objects->size;j++) {
-     if(objects->data[j]) {hkStreamWriter*stream=writer->FUN_009ee790();S00e03ea0_Schema*klass=original->FUN_0093d8a0();out->FUN_009b4980(stream->tell(),objects->data[j],klass);}
-     writer->FUN_009ee740(zero,m_dstPtrSize);
+     if(objects->data[j]) {hkStreamWriter*stream=writer->hkOArchive_getStreamWriter();S00e03ea0_Schema*klass=original->FUN_0093d8a0();out->hkRelocationInfo_addGlobal(stream->tell(),objects->data[j],klass);}
+     writer->hkOArchive_writeRaw(zero,m_dstPtrSize);
     }
    } else if(member.subtype==29) {
-    hkStreamWriter* fixupStream=writer->FUN_009ee790();int fixupOffset=member.offset;out->FUN_009b4940(destination+fixupOffset,fixupStream->tell());unsigned zero[2]={0,0};int start=writer->FUN_009ee790()->tell();
-    for(int j=0;j<readValue<int>(s+sizeof(void*));j++)writer->FUN_009ee740(zero,m_dstPtrSize);
+    hkStreamWriter* fixupStream=writer->hkOArchive_getStreamWriter();int fixupOffset=member.offset;out->FUN_009b4940(destination+fixupOffset,fixupStream->tell());unsigned zero[2]={0,0};int start=writer->hkOArchive_getStreamWriter()->tell();
+    for(int j=0;j<readValue<int>(s+sizeof(void*));j++)writer->hkOArchive_writeRaw(zero,m_dstPtrSize);
     for(int j=0;j<readValue<int>(s+sizeof(void*));j++) {const char**text=reinterpret_cast<const char**>(readValue<char*>(s))+j;if(*text)saveCstring(*reinterpret_cast<const char* const volatile*>(text),writer,&out->local,start+m_dstPtrSize*j);}
    } else if(member.subtype==25) {
-    int start=writer->FUN_009ee790()->tell();out->FUN_009b4940(destination+member.offset,start);
+    int start=writer->hkOArchive_getStreamWriter()->tell();out->FUN_009b4940(destination+member.offset,start);
     CandidateSchema*sc=reinterpret_cast<CandidateSchema*>(original->FUN_0093d8a0());CandidateSchema*dc=reinterpret_cast<CandidateSchema*>(member.FUN_0093d8a0());
     if(sc&&dc) {
      char* arrayData=readValue<char*>(s);
@@ -701,26 +701,26 @@ void S00e03ea0_Ser::hkObjectCopier_saveExtras(char*source,S00e03ea0_Schema*sourc
      for(int j=0;j<readValue<int>(s+sizeof(void*));j++)hkObjectCopier_saveExtras(arrayData+sc->FUN_009b0760()*j,reinterpret_cast<S00e03ea0_Schema*>(sc),rawWriter,reinterpret_cast<S00e03ea0_Schema*>(dc),start+dc->FUN_009b0760()*j,rawOut,depth);
     }
    } else if(member.subtype==28) {
-    int start=writer->FUN_009ee790()->tell();out->FUN_009b4940(destination+member.offset,start);
-    for(int j=0;j<readValue<int>(s+sizeof(void*));j++) {unsigned zero[4]={0,0,0,0};writer->FUN_009ee590(zero,m_dstPtrSize,2);}
+    int start=writer->hkOArchive_getStreamWriter()->tell();out->FUN_009b4940(destination+member.offset,start);
+    for(int j=0;j<readValue<int>(s+sizeof(void*));j++) {unsigned zero[4]={0,0,0,0};writer->hkOArchive_writeArrayGeneric_2(zero,m_dstPtrSize,2);}
     for(int j=0;j<readValue<int>(s+sizeof(void*));j++) {
      int target=m_dstPtrSize*j*2;
      if(reinterpret_cast<Variant*>(readValue<char*>(s))[j].object)
-      out->FUN_009b4980(start+target,reinterpret_cast<Variant*>(readValue<char*>(s))[j].object,reinterpret_cast<Variant*>(readValue<char*>(s))[j].objectClass);
+      out->hkRelocationInfo_addGlobal(start+target,reinterpret_cast<Variant*>(readValue<char*>(s))[j].object,reinterpret_cast<Variant*>(readValue<char*>(s))[j].objectClass);
      S00e03ea0_Schema*klass=reinterpret_cast<Variant*>(readValue<char*>(s))[j].objectClass;
-     if(klass)out->FUN_009b4980(start+target+m_dstPtrSize,klass,&DAT_0116a994);
+     if(klass)out->hkRelocationInfo_addGlobal(start+target+m_dstPtrSize,klass,&DAT_0116a994);
     }
    } else {
-    hkStreamWriter* fixupStream=writer->FUN_009ee790();int fixupOffset=member.offset;int start=fixupStream->tell();out->FUN_009b4940(destination+fixupOffset,start);
-    if(member.getSubType()==30)FUN_009b3760(readValue<char*>(s),readValue<int>(s+sizeof(void*)),writer,m_dstPtrSize);
-    else { FUN_009b3200(writer,*reinterpret_cast<int*>(s+sizeof(void*)),member.FUN_0093dac0(),member.getSubType(),reinterpret_cast<ArrayHeader*>(s)->data); }
+    hkStreamWriter* fixupStream=writer->hkOArchive_getStreamWriter();int fixupOffset=member.offset;int start=fixupStream->tell();out->FUN_009b4940(destination+fixupOffset,start);
+    if(member.getSubType()==30)writeUlongArray_2(readValue<char*>(s),readValue<int>(s+sizeof(void*)),writer,m_dstPtrSize);
+    else { writePodArray_2(writer,*reinterpret_cast<int*>(s+sizeof(void*)),member.FUN_0093dac0(),member.getSubType(),reinterpret_cast<ArrayHeader*>(s)->data); }
    }
    break;
   }
   case 27: {
    CandidateSchema*klass=reinterpret_cast<CandidateSchema*>(readValue<S00e03ea0_Schema*>(s));if(!klass)break;
-   int target=destination+member.getOffset();out->FUN_009b4980(target,reinterpret_cast<S00e03ea0_Schema*>(klass),&DAT_0116a994);
-   int start=writer->FUN_009ee790()->tell();out->FUN_009b4940(destination+m_dstPtrSize+member.offset,start);
+   int target=destination+member.getOffset();out->hkRelocationInfo_addGlobal(target,reinterpret_cast<S00e03ea0_Schema*>(klass),&DAT_0116a994);
+   int start=writer->hkOArchive_getStreamWriter()->tell();out->FUN_009b4940(destination+m_dstPtrSize+member.offset,start);
    char*data=readValue<char*>(s+sizeof(void*));
    for(int j=0;j<readValue<int>(s+sizeof(void*)*2);j++)self->hkObjectCopier_saveBody(data+klass->FUN_009b0760()*j,klass,writer,klass);
    for(int j=0;j<readValue<int>(s+sizeof(void*)*2);j++)hkObjectCopier_saveExtras(data+klass->FUN_009b0760()*j,reinterpret_cast<S00e03ea0_Schema*>(klass),rawWriter,reinterpret_cast<S00e03ea0_Schema*>(klass),start+klass->FUN_009b0760()*j,rawOut,depth);
@@ -741,14 +741,14 @@ void S00e03ea0_Ser::hkObjectCopier_saveExtras(char*source,S00e03ea0_Schema*sourc
     const void*object=readValue<const void*>(s+m_srcPtrSize*j*2);
     S00e03ea0_Schema*klass=readValue<S00e03ea0_Schema*>(s+m_srcPtrSize*(j*2+1));
     int target=destination+member.offset+m_dstPtrSize*j*2;
-    if(object)out->FUN_009b4980(target,object,klass);
-    if(klass)out->FUN_009b4980(destination+member.offset+m_dstPtrSize*(j*2+1),klass,&DAT_0116a994);
+    if(object)out->hkRelocationInfo_addGlobal(target,object,klass);
+    if(klass)out->hkRelocationInfo_addGlobal(destination+member.offset+m_dstPtrSize*(j*2+1),klass,&DAT_0116a994);
    }break;
   }
-  case 19: {hkOstream message(errorBuffer,512);message.FUN_00943710(::DAT_00e7e968);ZeroFill::DAT_010f3364->v3(3,0x641e3e05,errorBuffer,::DAT_00e7e8b4,0x365);break;}
-  default: {hkOstream message(errorBuffer,512);message.FUN_00943710(::DAT_00e7e934);ZeroFill::DAT_010f3364->v3(3,0x641e3e05,errorBuffer,::DAT_00e7e8b4,0x36a);break;}
+  case 19: {hkOstream message(errorBuffer,512);message.hkOstream_OperatorShiftLeft_3(::DAT_00e7e968);ZeroFill::DAT_010f3364->v3(3,0x641e3e05,errorBuffer,::DAT_00e7e8b4,0x365);break;}
+  default: {hkOstream message(errorBuffer,512);message.hkOstream_OperatorShiftLeft_3(::DAT_00e7e934);ZeroFill::DAT_010f3364->v3(3,0x641e3e05,errorBuffer,::DAT_00e7e8b4,0x36a);break;}
   }
-  FUN_009b33c0(writer->FUN_009ee790(),16);
+  objectCopierPadUp_2(writer->hkOArchive_getStreamWriter(),16);
  }
 }
 
@@ -796,8 +796,8 @@ struct ZeroCopier {
 namespace ZeroFill {
 
 struct MemberInfo {
-    int FUN_0093d900() const;
-    int FUN_0093d8c0() const;
+    int hkClassMember_getSizeInBytes() const;
+    int hkClassMember_getCstyleArraySize() const;
     const void* FUN_0093d890() const;
 };
 
@@ -806,8 +806,8 @@ struct ClassInfo {
 };
 
 struct ArchiveWriter {
-    void FUN_009ee740(const void* bytes, int count);
-    void FUN_009ee8f0(unsigned int marker);
+    void hkOArchive_writeRaw(const void* bytes, int count);
+    void hkOArchive_write32u_2(unsigned int marker);
 };
 
 struct Writer {
@@ -815,7 +815,7 @@ struct Writer {
     unsigned int flags;
     void* buffer;
     void FUN_00923070(void*, int);
-    void FUN_00943710(const char*);
+    void hkOstream_OperatorShiftLeft_3(const char*);
     void FUN_00943a60();
 };
 
@@ -830,7 +830,7 @@ struct ByteBuffer {
     ByteBuffer() : data(0), size(0), capacity(0x80000000) {}
 };
 
-void __cdecl FUN_00901e90(ByteBuffer* buffer, int count, int elementSize);
+void __cdecl hkArrayUtil__reserve(ByteBuffer* buffer, int count, int elementSize);
 
 struct Heap {
     virtual void Slot00();
@@ -847,7 +847,7 @@ struct Heap {
     char* start;
     char* end;
 
-    void FUN_008f6d90(void* data, int capacity, int category);
+    void hkThreadMemory_deallocateChunk(void* data, int capacity, int category);
 
     char* AllocateScratch(int bytes)
     {
@@ -884,7 +884,7 @@ struct ScratchBuffer : ByteBuffer {
             const int oldSize = size;
             if (available < count) {
                 const int doubled = available + available;
-                FUN_00901e90(this, count < doubled ? doubled : count, 1);
+                hkArrayUtil__reserve(this, count < doubled ? doubled : count, 1);
             }
             int i = oldSize;
             if (i < count) {
@@ -899,7 +899,7 @@ struct ScratchBuffer : ByteBuffer {
 
 static __declspec(noinline) int FUN_009b31e0(const MemberInfo& member)
 {
-    return member.FUN_0093d8c0() ? member.FUN_0093d8c0() : 1;
+    return member.hkClassMember_getCstyleArraySize() ? member.hkClassMember_getCstyleArraySize() : 1;
 }
 
 }
@@ -917,7 +917,7 @@ void ZeroCopier::hkObjectCopier_writeZero(ZeroArchive& archive, const ZeroMember
     case 7: case 8: case 9: case 10: case 11: case 12:
     case 13: case 14: case 15: case 16: case 17: case 18:
     case 24: case 31:
-        bytes = info.FUN_0093d900();
+        bytes = info.hkClassMember_getSizeInBytes();
         break;
     case 20: case 21: case 30:
         bytes = FUN_009b31e0(info) * m_outputPointerSize;
@@ -929,8 +929,8 @@ void ZeroCopier::hkObjectCopier_writeZero(ZeroArchive& archive, const ZeroMember
         bytes += 4;
         if (type == 22) {
             char header[12] = {0};
-            output.FUN_009ee740(header, bytes);
-            output.FUN_009ee8f0(0x80000000u);
+            output.hkOArchive_writeRaw(header, bytes);
+            output.hkOArchive_write32u_2(0x80000000u);
             return;
         }
         break;
@@ -946,7 +946,7 @@ void ZeroCopier::hkObjectCopier_writeZero(ZeroArchive& archive, const ZeroMember
         char report[512];
         ZeroFill::Writer stream;
         stream.FUN_00923070(report, sizeof(report));
-        stream.FUN_00943710(str_00e7e910);
+        stream.hkOstream_OperatorShiftLeft_3(str_00e7e910);
         DAT_010f3364->v3(3, 0x5ef4e5a4u, report, str_00e7e8b4, 169);
         stream.FUN_00943a60();
         break;
@@ -956,7 +956,7 @@ void ZeroCopier::hkObjectCopier_writeZero(ZeroArchive& archive, const ZeroMember
     const GetTls getTls = DAT_00fdf044;
     ScratchBuffer buffer(getTls, bytes);
     buffer.Resize(bytes);
-    output.FUN_009ee740(buffer.data, bytes);
+    output.hkOArchive_writeRaw(buffer.data, bytes);
 
     char* scratch = buffer.initial;
     Heap* heap = static_cast<Heap*>(getTls(DAT_010f3170));
@@ -966,7 +966,7 @@ void ZeroCopier::hkObjectCopier_writeZero(ZeroArchive& archive, const ZeroMember
     if ((buffer.capacity & 0x80000000u) == 0) {
         const int capacity = buffer.capacity & 0x3fffffff;
         heap = static_cast<Heap*>(getTls(DAT_010f3170));
-        heap->FUN_008f6d90(buffer.data, capacity, 0x17);
+        heap->hkThreadMemory_deallocateChunk(buffer.data, capacity, 0x17);
     }
 }
 

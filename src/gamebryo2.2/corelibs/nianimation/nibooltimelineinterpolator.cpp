@@ -283,7 +283,7 @@ class A53480Base
     int unk04;
     int unk08;
 
-    void FUN_00aa0ab0(A53480Base* pkDest, A53480CloningProcess& kCloning);
+    void NiKeyBasedInterpolator_CopyMembers(A53480Base* pkDest, A53480CloningProcess& kCloning);
 };
 
 class A53480Object : public A53480Base
@@ -301,7 +301,7 @@ class A53480Object : public A53480Base
 // pdb params: pkDest, kCloning
 void A53480Object::CloneTo(A53480Object* pkDest, A53480CloningProcess& kCloning)
 {
-    FUN_00aa0ab0(pkDest, kCloning);
+    NiKeyBasedInterpolator_CopyMembers(pkDest, kCloning);
     pkDest->m_bFlag = m_bFlag;
     pkDest->m_spTransformData = m_spTransformData;
     pkDest->m_uiCurrentValue = m_uiCurrentValue;
@@ -311,7 +311,7 @@ void __cdecl SaveToStream();
 
 // @fnv 0x00a52d00
 // pdb: Interface::CloseMessageMenu | Interface.obj | fnv360_0822_retail, call_gap, medium
-void __cdecl FUN_00a52d00()
+void __cdecl Interface_CloseMessageMenu()
 {
     SaveToStream();
 }
@@ -338,11 +338,11 @@ void FUN_00a52cf0()
 struct BoolInterpolator
 {
     bool FUN_00a53220();
-    bool FUN_00a52d10();
+    bool Interface_GetScreenHeight();
 };
 // @fnv 0x00a52d10
 // pdb: Interface::GetScreenHeight | Interface.obj | fnv360_0721_beta, call_seq, medium
-bool BoolInterpolator::FUN_00a52d10()
+bool BoolInterpolator::Interface_GetScreenHeight()
 {
     return FUN_00a53220();
 }

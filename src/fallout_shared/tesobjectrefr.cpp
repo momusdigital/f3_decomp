@@ -1354,7 +1354,7 @@ struct TESForm
 };
 struct TESDataHandler
 {
-    bool FUN_004226e0();
+    bool ExtraDismemberedLimbs_ScalarDeletingDestructor();
     bool FormIDExists(unsigned int);
 };
 struct BGSSaveLoadGame
@@ -1618,7 +1618,7 @@ typedef char _sizecheck_TESFile[sizeof(TESFile) == 1068 ? 1 : -1];
 struct TESDataHandler
 {
     bool FUN_004516b0();
-    bool FUN_004226e0();
+    bool ExtraDismemberedLimbs_ScalarDeletingDestructor();
 };
 extern TESDataHandler* g_dataHandler;
 
@@ -2187,7 +2187,7 @@ struct HavokTransformData
 };
 typedef char _sizecheck_bhkTransform[sizeof(HavokTransformData) == 64 ? 1 : -1];
 
-void __fastcall FUN_004b4fc0(void*);
+void __fastcall TESObjectCLOT_LoadGame(void*);
 
 struct CFilter;
 struct hkSerializableCinfo
@@ -3627,7 +3627,7 @@ void* __fastcall FUN_0057c2a0(void*);
 
 struct MobileObjectCellAccess
 {
-    bool FUN_004518e0() const;
+    bool TESBipedModelForm_ClearDataComponent() const;
 };
 
 struct BSOcclusionPlane
@@ -5641,7 +5641,7 @@ struct XActor
 
 }  // namespace fnv_0056b1d0
 
-void __fastcall FUN_004b4fc0(void* p);
+void __fastcall TESObjectCLOT_LoadGame(void* p);
 
 extern "C" void __cdecl __Dummy_00b6fef0(void* ptr, unsigned int size);
 
@@ -5662,7 +5662,7 @@ struct S0041b470
 struct XActor
 {
     S0041b470* GetExtra() const;
-    unsigned int FUN_00572d10();
+    unsigned int NiTMap_DeleteItem();
 };
 
 }  // namespace fnv_00572d10
@@ -5865,7 +5865,7 @@ struct FUN_0057b700_class
 {
     int FUN_0057b730(int a);
     void FUN_0061ff30(int a);
-    void FUN_0057b700(int a);
+    void Sky_UpdateColors(int a);
 };
 
 namespace fnv_006546e0 {
@@ -6885,7 +6885,7 @@ struct MapX
 };
 struct FUN_0057b700_class
 {
-    void FUN_0057b700(int);
+    void Sky_UpdateColors(int);
 };
 TESObjectREFR* __fastcall _ref_0084e3a0(void*);
 struct BSOcclusionPlane
@@ -6900,7 +6900,7 @@ struct bhkWorld;
 struct TESWaterListener;
 struct MobileObjectCellAccess
 {
-    bool FUN_004518e0() const;
+    bool TESBipedModelForm_ClearDataComponent() const;
 };
 struct MobileObject
 {
@@ -6920,7 +6920,7 @@ void __fastcall FUN_0057b1d0(char*, float);
 namespace fnv_00560870 {
 class NiRTTI;
 class NiAVObject;
-int FUN_00408b20(const char*, const char*);
+int SpellItem_InitializeData(const char*, const char*);
 class NiFixedStr
 {
   public:
@@ -7006,7 +7006,7 @@ struct InventoryChanges
 {
     bool CreateForReference();
     static InventoryChanges* __cdecl CreateForReference(TESObjectREFR*);
-    void FUN_004d42f0(BGSLoadFormBuffer*);
+    void BSMapBase_ScalarDeletingDestructor(BGSLoadFormBuffer*);
 };
 struct ExtraDataList
 {
@@ -7147,12 +7147,12 @@ struct DropList_t
 {
     bool FUN_008256d0();
     TESObjectREFR** FUN_006815c0();
-    void FUN_0063f7b0();
+    void HackingMenu_CommonPositions();
 };
 struct ShellH : ExtraDataList
 {
     DropList_t* FUN_0041df90();
-    void FUN_0041de40(TESObjectREFR*);
+    void ExtraMerchantContainer_Constructor(TESObjectREFR*);
 };
 struct XActor
 {
@@ -8065,7 +8065,7 @@ struct ArrSI
 
 struct FUN_00588030_shell
 {
-    void FUN_00588030(TESObjectREFR* object);
+    void BSFaceGenAnimationData_SetAnimModifierValue(TESObjectREFR* object);
 };
 
 struct TESWorldSpace : public FUN_00588030_shell
@@ -8399,7 +8399,7 @@ struct ThreeByThreeMatrix
     float matrix[9];
 
     void _ref_006815c0();
-    void FUN_004a0c90(float);
+    void NiMatrix3_MakeZRotation(float);
     NiPoint3 operator*(NiPoint3 const&) const;
 };
 
@@ -9078,7 +9078,7 @@ struct QuatX
 {
     float w, x, y, z;
     QuatX();
-    void FUN_00a6df40(const Mat33& m);
+    void NiQuaternion_FromRotation(const Mat33& m);
 };
 struct WorldObjX;
 struct CtrlX
@@ -9149,7 +9149,7 @@ extern SaveLoadX* g_TESSaveLoadGame;
 extern RttiX DAT_011f9140;
 extern RttiX DAT_012681c0;
 extern Pt3 NiPoint3_ZERO;
-int FUN_00408b20(const char* a, const char* b);
+int SpellItem_InitializeData(const char* a, const char* b);
 bool FUN_0043b300(const RttiX* rtti, AvObj* obj);
 CtrlX* FUN_00653270(const RttiX* rtti, WorldObjX* obj);
 
@@ -9170,7 +9170,7 @@ struct SecondaryObject
 };
 struct SearchTable
 {
-    bool FUN_004511e0(ReferenceObject*, int);
+    bool TESAIForm_CopyComponent(ReferenceObject*, int);
 };
 extern SearchTable* DAT_011dea10;
 void __cdecl FUN_00573800(void*, ReferenceObject*, SecondaryObject*);
@@ -9510,7 +9510,7 @@ struct ActorX : RefX
 struct FUN_00564c60_cls
 {
     void FUN_00564c60(unsigned char flag);
-    void FUN_00403550(int flags);
+    void EffectItemList_HasTouchEffect(int flags);
 };
 
 void* __fastcall FUN_007af430(FUN_00564c60_cls* self);
@@ -9588,7 +9588,7 @@ struct NodeCollection
 };
 struct FUN_00569cb0_Class
 {
-    FUN_00569cb0_Class* FUN_00569b80();
+    FUN_00569cb0_Class* bhkShapePhantom_SetPosition();
     void FUN_00569be0(unsigned char flag);
     NodeCollection* FUN_005d43c0();
     void FUN_00569cb0(unsigned char flag, NetworkStream* stream);
@@ -9600,7 +9600,7 @@ class B56ACB0ExtraList
 {
   public:
     void FUN_0041e000(B56ACB0Ref* pkRef);
-    void FUN_0041de40(B56ACB0Ref* pkRef);
+    void ExtraMerchantContainer_Constructor(B56ACB0Ref* pkRef);
 };
 
 class B56ACB0Ref
@@ -9707,7 +9707,7 @@ class FUN_0056d500_cls
     FUN_0056d500_cls* FUN_0056d500(int nFlag);
 };
 
-void __cdecl FUN_00aa1460(FUN_0056d500_cls* pSelf, int nValue);
+void __cdecl NiMemObject_OperatorDelete(FUN_0056d500_cls* pSelf, int nValue);
 
 struct ListHead
 {
@@ -9754,13 +9754,13 @@ FUN_0056e1e0::FUN_0056e1e0()
 // Calls a member helper on this, then when the flag param has bit 0 set it
 // hands this plus size 0x18 to the cdecl helper, and returns this.
 
-void __cdecl FUN_00aa1460(void* pObject, unsigned int uSize);
+void __cdecl NiMemObject_OperatorDelete(void* pObject, unsigned int uSize);
 
 // FUN_0056e6c0: constructor-like member that calls the base routine with
 // `this`, installs the class vtable pointer into the object, bumps a global
 // counter and returns itself.
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
 struct ActorController
 {
@@ -10584,7 +10584,7 @@ struct XRef
     void FUN_00693ef0(bool);
     void FUN_00570f70(XNode*);
     bool FUN_00448a20();
-    void FUN_005659f0();
+    void TESTopicInfo_SavesBefore();
     float GetScale();
     XM3 FUN_0056fa00();
     XNode* FUN_0081e570(int);
@@ -11235,7 +11235,7 @@ struct EL
     void FUN_0041e600(Cls*);
     void FUN_0041ef20(Cls*);
     void FUN_0041e960(Cls*);
-    void FUN_0041de40(int);
+    void ExtraMerchantContainer_Constructor(int);
 };
 EL* __fastcall FUN_005d43c0(Cls*);
 struct Obj28
@@ -11310,7 +11310,7 @@ struct Player
     void FUN_0055ac40(Cls*);
     void FUN_00962cd0(Cls*);
     void FUN_0055ac20();
-    Cls* FUN_0089f4e0();
+    Cls* NiBinaryStream_Destructor();
 };
 extern Player* DAT_011dea3c;
 struct ObjA10
@@ -11322,12 +11322,12 @@ struct Obj45c
 {
     bool FUN_008a81c0();
     void FUN_008a8150(int);
-    void FUN_008623a0(Cls*);
+    void NiTexture_RendererData_ScalarDeletingDestructor(Cls*);
 };
 extern Obj45c* DAT_011de45c;
 struct DHand
 {
-    bool FUN_004226e0();
+    bool ExtraDismemberedLimbs_ScalarDeletingDestructor();
 };
 extern DHand* DAT_011c3f2c;
 struct FUN_00483630
@@ -11381,12 +11381,12 @@ struct FUN_0055a430 : FUN_00483630, Base2
     bool FUN_004077c0();
     void FUN_00576760();
     Cls* FUN_0056a9f0();
-    N38* FUN_0056ac90();
+    N38* HK2NI_2();
     bool FUN_00564d80();
     bool FUN_005725b0();
     bool FUN_0055abe0();
     bool FUN_00452370();
-    Cls* FUN_00569b80();
+    Cls* bhkShapePhantom_SetPosition();
     void FUN_00564930(int);
     void FUN_0055ad20();
     bool FUN_005653d0();
@@ -11472,19 +11472,19 @@ Cls::~FUN_0055a430()
     {
         FUN_00576760();
         FUN_008d15b0(this);
-        DAT_011de45c->FUN_008623a0(this);
-        if (!DAT_011c3f2c->FUN_004226e0())
+        DAT_011de45c->NiTexture_RendererData_ScalarDeletingDestructor(this);
+        if (!DAT_011c3f2c->ExtraDismemberedLimbs_ScalarDeletingDestructor())
         {
             data = FUN_0056a9f0();
             if (data != 0)
             {
                 FUN_005d43c0(data)->FUN_0041dda0(this);
             }
-            head = FUN_0056ac90();
+            head = HK2NI_2();
             while (head != 0 && !head->FUN_008256d0())
             {
                 (*head->FUN_006815c0())->FUN_0056aa10(0);
-                head = FUN_0056ac90();
+                head = HK2NI_2();
             }
         }
         walk = FUN_005d43c0(this)->FUN_0041de00();
@@ -11495,14 +11495,14 @@ Cls::~FUN_0055a430()
         link3 = FUN_005d43c0(this)->FUN_0041df90();
         while (link3 != 0 && !link3->FUN_008256d0())
         {
-            FUN_005d43c0(*link3->FUN_006815c0())->FUN_0041de40(0);
+            FUN_005d43c0(*link3->FUN_006815c0())->ExtraMerchantContainer_Constructor(0);
             if ((*link3->FUN_006815c0())->FUN_00567790() == this)
             {
                 (*link3->FUN_006815c0())->FUN_00567c50();
             }
             link3 = link3->FUN_00726070();
         }
-        if (!DAT_011c3f2c->FUN_004226e0())
+        if (!DAT_011c3f2c->ExtraDismemberedLimbs_ScalarDeletingDestructor())
         {
             obj = FUN_005d43c0(this)->FUN_0041e310();
             if (obj != 0)
@@ -11547,7 +11547,7 @@ Cls::~FUN_0055a430()
         {
             DAT_011dea3c->FUN_0055ac40(this);
         }
-        if (!DAT_011c3f2c->FUN_004226e0())
+        if (!DAT_011c3f2c->ExtraDismemberedLimbs_ScalarDeletingDestructor())
         {
             if (FUN_00568680())
             {
@@ -11560,7 +11560,7 @@ Cls::~FUN_0055a430()
             FUN_00477410(this);
         }
     }
-    aTmp68 = FUN_00569b80();
+    aTmp68 = bhkShapePhantom_SetPosition();
     if (aTmp68 != 0)
     {
         FUN_005d43c0(aTmp68)->FUN_0041e600(this);
@@ -11593,7 +11593,7 @@ Cls::~FUN_0055a430()
     {
         if (DAT_011c3f2c != 0)
         {
-            if (!DAT_011c3f2c->FUN_004226e0())
+            if (!DAT_011c3f2c->ExtraDismemberedLimbs_ScalarDeletingDestructor())
             {
                 p4c = Base2::FUN_00575dc0();
                 if (p4c != 0)
@@ -11622,7 +11622,7 @@ Cls::~FUN_0055a430()
     {
         FUN_0055ac80();
     }
-    if (!DAT_011c3f2c->FUN_004226e0())
+    if (!DAT_011c3f2c->ExtraDismemberedLimbs_ScalarDeletingDestructor())
     {
         if (FUN_007038d0() == this)
         {
@@ -11633,7 +11633,7 @@ Cls::~FUN_0055a430()
             DAT_011dea3c->FUN_00962cd0(this);
         }
     }
-    if (DAT_011dea3c->FUN_0089f4e0() == this)
+    if (DAT_011dea3c->NiBinaryStream_Destructor() == this)
     {
         DAT_011dea3c->FUN_0055ac20();
     }
@@ -11663,7 +11663,7 @@ struct InitComponent
 {
     bool FUN_0047cdb0();
     void FUN_0047ce10(InitReference*);
-    bool FUN_0055e200();
+    bool TESQuest_ClearData();
     int FUN_00401170();
 };
 struct InitBase
@@ -12312,7 +12312,7 @@ struct InitReference
     void FUN_0046a010(int);
     void FUN_0055d760();
 };
-void FUN_005b5e40(const char*, ...);
+void hkpAabbPhantom_getMotionState(const char*, ...);
 int FUN_00ec7595(double);
 int FUN_00ec75b1(double);
 struct InitModeManager
@@ -13074,7 +13074,7 @@ struct BGSOpenCloseForm
 struct Reference
 {
 
-    void FUN_00a59c60(void* position);
+    void NiAVObject_Update(void* position);
 };
 struct Effect
 {
@@ -13686,7 +13686,7 @@ extern int DAT_011f9140, DAT_012681c0;
 extern VecLoad NiPoint3_ZERO;
 bool FUN_0043b300(const void*, NodeLoad*);
 BodyLoad* FUN_00653270(const void*, BodyLoad*);
-int FUN_00408b20(const char*, const char*);
+int SpellItem_InitializeData(const char*, const char*);
 }  // namespace fnv_00560e70
 
 struct BGSSaveFormBuffer;
@@ -13929,8 +13929,8 @@ struct Node79
     virtual void v40();
     virtual void Update(const Update79&, int);
     Controller79* FUN_0043b230();
-    void FUN_00a59c60(const Update79&);
-    Node79* FUN_00a5c570(void*);
+    void NiAVObject_Update(const Update79&);
+    Node79* NiObjectNET_GetController(void*);
     void FUN_00566930(int);
 };
 struct ModelList79
@@ -14650,7 +14650,7 @@ struct Actor79
     bool FUN_008a16d0();
     void* FUN_008b70d0();
     Extra79* FUN_005d43c0();
-    void FUN_005659f0();
+    void TESTopicInfo_SavesBefore();
 };
 extern Actor79* DAT_011dea3c;
 extern const char* DAT_011977d8;
@@ -14661,11 +14661,11 @@ bool FUN_0047a490(Base79*);
 bool FUN_0047aec0(Actor79*, bool, int);
 Inventory79* FUN_004bf220(Actor79*);
 bool FUN_008c7aa0();
-Equip79* __stdcall FUN_004537b0(Actor79*);
+Equip79* __stdcall TESDescription_CopyComponent(Actor79*);
 int FUN_00ec7750(const char*, const char*);
 void FUN_00406d30(char*, unsigned int, const char*);
 char* FUN_0040ab30(char*, int);
-void __cdecl FUN_005b5e40(const char*, ...);
+void __cdecl hkpAabbPhantom_getMotionState(const char*, ...);
 void* operator new(unsigned int);
 void operator delete(void*);
 }  // namespace fnv_005659f0
@@ -14866,7 +14866,7 @@ struct TargetMatrix
 {
     float m0, m1, m2, m3, m4, m5, m6, m7, m8;
     TargetMatrix FUN_004b45b0() const;
-    TargetPoint FUN_004b4500(const TargetPoint*) const;
+    TargetPoint NiMatrix3_OperatorMultiply_3(const TargetPoint*) const;
 };
 
 struct TargetNode;
@@ -14948,7 +14948,7 @@ struct TargetNode : public TargetObj
     static void operator delete(void*, unsigned int);
     void SetName(const NiFixedString&);
     void RemoveAllChildren();
-    void FUN_00a5a040();
+    void NiAVObject_UpdateProperties();
     void Update(const NiUpdateData&);
     void* p0;
     void* p1;
@@ -15041,8 +15041,8 @@ struct Matrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
     Matrix();
-    void FUN_004a0c90(float);
-    Vector FUN_004b4500(const Vector&);
+    void NiMatrix3_MakeZRotation(float);
+    Vector NiMatrix3_OperatorMultiply_3(const Vector&);
 };
 struct Update
 {
@@ -15118,11 +15118,11 @@ struct Scene
     void FUN_00476ab0();
     void FUN_00440460(const Vector&);
     void FUN_0043fa80(const Matrix&);
-    void FUN_00a59c60(const Update&);
+    void NiAVObject_Update(const Update&);
     WorldPosition* FUN_0043d450();
     void FUN_0056c7d0(Reference*);
     void FUN_00440490(float);
-    void FUN_00a5a040();
+    void NiAVObject_UpdateProperties();
 };
 struct ScenePointer
 {
@@ -15240,7 +15240,7 @@ struct Body
 };
 struct SequenceTime
 {
-    float FUN_005f3780();
+    float BSSimpleArray_Destructor_9();
 };
 struct Sequence
 {
@@ -15393,7 +15393,7 @@ struct Geometry
 struct AttachedScene
 {
     GeometryType* FUN_004030b0();
-    Geometry* FUN_00a59d30(int);
+    Geometry* NiAVObject_GetProperty(int);
 };
 struct AttachedSceneProvider
 {
@@ -15401,7 +15401,7 @@ struct AttachedSceneProvider
 };
 struct Manager
 {
-    void FUN_00b5eed0(Scene*);
+    void ShadowSceneNode_RemoveLight(Scene*);
 };
 Manager* FUN_00450b80(int);
 struct ExtraLink
@@ -15832,10 +15832,10 @@ struct Reference
     bool FUN_008d4ab0(Scene*);
     bool FUN_00448a20();
     Matrix FUN_0056fa00();
-    bool FUN_00564cd0();
+    bool TESTopic_CreateConversation();
     EnableData* FUN_00568e50();
     float FUN_00567400();
-    void FUN_005659f0();
+    void TESTopicInfo_SavesBefore();
     void FUN_008b0bd0(Scene*);
     Process* FUN_008d8520();
     void FUN_008d4b60();
@@ -15862,7 +15862,7 @@ void FUN_00c6bd00(Scene*, int);
 void FUN_00c9b670(Scene*, Vector*, int, float, int);
 bool FUN_0062c3c0(Reference*, Scene*);
 void FUN_00406d00(char*, int, const char*, ...);
-void FUN_005b5e40(const char*, ...);
+void hkpAabbPhantom_getMotionState(const char*, ...);
 void FUN_0055d6d0(Reference*, Scene*);
 
 }
@@ -16079,7 +16079,7 @@ struct XObj
     void FUN_004e52f0(XObj* a1);
     XObj* FUN_004030b0();
     int FUN_008d8520();
-    Node38* FUN_00a59d30(int a1);
+    Node38* NiAVObject_GetProperty(int a1);
     void FUN_00545360(XObj* a1);
     void FUN_005454f0(XObj* a1);
     XObj* FUN_0059bb30();
@@ -16094,7 +16094,7 @@ struct XObj
     void FUN_0057c730(void* a1);
     void FUN_009707f0(int a1);
     void FUN_00420ba0(int a1);
-    void FUN_0057c5d0();
+    void NiTPointerListBase_Remove();
     void FUN_0056fcb0();
 };
 
@@ -16253,7 +16253,7 @@ class B5729E0Light;
 class B5729E0ShadowSceneNode
 {
   public:
-    void FUN_00b5eed0(B5729E0Light* pkLight);
+    void ShadowSceneNode_RemoveLight(B5729E0Light* pkLight);
 };
 
 B5729E0ShadowSceneNode* __cdecl FUN_00450b80(unsigned int uiIndex);
@@ -18490,7 +18490,7 @@ struct Point577
 {
     float x, y, z;
     Point577& FUN_006815c0();
-    bool FUN_00439090(const Point577&);
+    bool NiPoint3_OperatorNotEquals(const Point577&);
 };
 struct Plane577
 {
@@ -18511,7 +18511,7 @@ struct Node577
     const Point577& FUN_0045bb80();
     void FUN_00440460(const Point577&);
     void FUN_0043fa80(const void*);
-    void FUN_00a59c60(Update577&);
+    void NiAVObject_Update(Update577&);
     Plane577& FUN_0043d450();
 };
 struct World577;
@@ -18522,7 +18522,7 @@ struct Cell577
     World577* FUN_00546fb0();
     void FUN_0054cfd0(Point577&, Point577&);
     Node577* FUN_005497a0();
-    void FUN_005496b0(void*, Node577*);
+    void GrabIK_DATA_Copy(void*, Node577*);
 };
 struct Point2_577
 {
@@ -18703,7 +18703,7 @@ void __cdecl FUN_00573800(Ref577*, int, World577*);
 bool __cdecl FUN_008c7aa0();
 int __cdecl FUN_00ec7595(double);
 int __cdecl FUN_00ec75b1(double);
-void __cdecl FUN_005b5e40(const char*, ...);
+void __cdecl hkpAabbPhantom_getMotionState(const char*, ...);
 Scene577* __cdecl FUN_00450b80(int);
 }  // namespace fnv_00577450
 
@@ -19643,7 +19643,7 @@ struct Actor
 
 struct BipedAnim
 {
-    void FUN_004ab750(TESObjectWEAP* w, bool b);
+    void TESEffectShader_InitItem(TESObjectWEAP* w, bool b);
 };
 
 struct Obj14
@@ -19699,7 +19699,7 @@ extern LoaderShell* DAT_011c3b3c;
 extern int DAT_0118a838[];
 
 int __cdecl FUN_00ec7750(const char* a, const char* b);
-void __cdecl FUN_005b5e40(const char* s);
+void __cdecl hkpAabbPhantom_getMotionState(const char* s);
 
 }  // namespace fnv_00571760
 
@@ -19900,7 +19900,7 @@ struct RemapRef
     void FUN_0056aa90(bool);
     RemapRef* FUN_00569b20();
     void FUN_00569b40(RemapRef*);
-    RemapRef* FUN_00569b80();
+    RemapRef* bhkShapePhantom_SetPosition();
     void FUN_00569ba0(RemapRef*);
     void FUN_0056a470(RemapRef*, RemapPoint*, RemapPoint*);
     RemapRef* FUN_0056a990();
@@ -20055,13 +20055,13 @@ struct CopyNode
 {
     void FUN_00440460(const Vec*);
     void FUN_0043fa80(const Matrix*);
-    void FUN_00a59c60(NiUpdateData&);
+    void NiAVObject_Update(NiUpdateData&);
     void FUN_00440490(float);
     CopyNode* FUN_009611e0();
-    void FUN_00a5a040();
+    void NiAVObject_UpdateProperties();
     CopyNode* FUN_004030b0();
     int FUN_008d8520();
-    Property* FUN_00a59d30(int);
+    Property* NiAVObject_GetProperty(int);
     virtual void v000();
     virtual void v004();
     virtual void v008();
@@ -20272,7 +20272,7 @@ struct Ref
     struct Cell* FUN_008d6f30();
     CopyHolder* FUN_00568e50();
     void FUN_00568f30();
-    Ref* FUN_00569b80();
+    Ref* bhkShapePhantom_SetPosition();
     void FUN_00569be0(Ref*);
     void FUN_00569df0(int);
     void FUN_00569cb0(bool, int);
@@ -20295,7 +20295,7 @@ struct Cell
 struct WorldManager
 {
     struct Scene* FUN_0070ec90();
-    bool FUN_004511e0(Cell*, bool);
+    bool TESAIForm_CopyComponent(Cell*, bool);
     void FUN_00451ef0(Ref*, Cell*, int, int);
 };
 extern WorldManager* g_TES;
@@ -20305,7 +20305,7 @@ struct Scene
 };
 struct Shadow
 {
-    void FUN_00b5eed0(Ref*);
+    void ShadowSceneNode_RemoveLight(Ref*);
 };
 Shadow* FUN_00450b80(int);
 void FUN_00c6bd00(CopyNode*, bool);
@@ -20777,7 +20777,7 @@ struct ShadowSceneNode
 
 struct G11DEA10
 {
-    bool FUN_004511e0(void* p, int n);
+    bool TESAIForm_CopyComponent(void* p, int n);
 };
 
 struct M40
@@ -20915,7 +20915,7 @@ struct Ref
 struct NiAVObject
 {
     NiAVObject* FUN_0043b230();
-    void FUN_00a59c60(NiUpdateData const& d);
+    void NiAVObject_Update(NiUpdateData const& d);
 };
 
 struct Seq
@@ -20965,7 +20965,7 @@ struct NiUpdateData
 struct NiAVObject
 {
     void FUN_00a59c90(NiUpdateData&);
-    void FUN_00a59c60(NiUpdateData&);
+    void NiAVObject_Update(NiUpdateData&);
 };
 
 struct Buf
@@ -21004,7 +21004,7 @@ struct Pkg
     float FUN_00639aa0();
 };
 
-int FUN_00408b20(const char*, const char*);
+int SpellItem_InitializeData(const char*, const char*);
 bool FUN_004b5c80(NiAVObject*);
 void FUN_00c6bd00(NiAVObject*, bool);
 
@@ -21876,7 +21876,7 @@ struct Owner
     NiPointer<Actor>* FUN_00568e50();
     Faction* FUN_00567d20();
     Class* FUN_008d6f30();
-    int FUN_005679f0();
+    int BGSAcousticSpaceListener_Update();
 };
 
 }
@@ -21907,7 +21907,7 @@ struct Owner
 {
     int FUN_007af430();
     Entry* FUN_005d43c0();
-    int FUN_005693d0();
+    int CellMopp_Make();
 };
 
 }
@@ -22252,7 +22252,7 @@ class Owner
     virtual void SetFlag(int iFlag);
 
     Entry* FUN_005d43c0();
-    void FUN_0056ae10(int iArg0, int iArg1, int iArg2, float fArg3);
+    void FOIslandActivationListener_ScalarDeletingDestructor(int iArg0, int iArg1, int iArg2, float fArg3);
 };
 
 }
@@ -22629,7 +22629,7 @@ struct Controller : HeapObject
 {
     Controller(NiNode* pkNode);
 
-    void FUN_00c6b980(RigidBody* pkBody);
+    void bhkNiCollisionObject_SetWorldObject(RigidBody* pkBody);
 
     int unk000;
     int unk004;
@@ -22642,7 +22642,7 @@ class NiNode
 {
   public:
     void FUN_00440490(float fScale);
-    void FUN_00a59c60(UpdateParams& kParams);
+    void NiAVObject_Update(UpdateParams& kParams);
     void SetExtraDataName(Motion* pkMotion);
     void FUN_0056d230(FourFloatVector& kRotationBasis);
 };
@@ -23040,7 +23040,7 @@ struct AuxX
 {
     void FUN_0087b2b0();
 };
-AuxX* __stdcall FUN_004537b0(void* p);
+AuxX* __stdcall TESDescription_CopyComponent(void* p);
 extern FormX* DAT_011ca238;
 extern FormX* DAT_011ca23c;
 
@@ -23067,7 +23067,7 @@ struct Entry
 struct Owner
 {
     Entry* FUN_005d43c0(int iKey);
-    int FUN_00572e10(int iKey);
+    int TESWaterListener_collidableLeaveCallback(int iKey);
 };
 
 }
@@ -23915,7 +23915,7 @@ struct R
     N* FUN_005725f0();
     void FUN_008a6ce0(int, int);
     float FUN_0056b190();
-    L* FUN_0056ac90();
+    L* HK2NI_2();
     bool FUN_0056aa70();
     void FUN_00574400();
     void FUN_0056c780(bool);
@@ -24494,7 +24494,7 @@ struct Vec2
 struct TObject;
 struct RetObj
 {
-    void FUN_00a59c60(TObject* p);
+    void NiAVObject_Update(TObject* p);
 };
 RetObj* FUN_00450b80(int a);
 struct TObject
@@ -25577,7 +25577,7 @@ struct DlgActor
     DlgConversation* FUN_00934430();
     void* FUN_0057bd40();
     DlgCheck* FUN_008dd860();
-    void FUN_0057ad20(int aiValue);
+    void Sky_SetFastTravel(int aiValue);
     DlgExtraList* FUN_005d43c0();
     DlgProcess* FUN_008d8520();
     DlgPackage* FUN_009344a0();
@@ -25679,7 +25679,7 @@ struct ModelNode
     virtual void v54();
     virtual void Attach(ModelNode*, bool);
     ModelNode* FUN_009611e0();
-    ModelNode* FUN_00a5d2c0(FUN_004ad050*);
+    ModelNode* NiObject_Clone_2(FUN_004ad050*);
 };
 struct ModelNames
 {
@@ -26169,7 +26169,7 @@ struct BSFadeNode
     void* FUN_0043b1b0();
 };
 
-int __cdecl FUN_00408b20(const char* a, const char* b);
+int __cdecl SpellItem_InitializeData(const char* a, const char* b);
 unsigned char __cdecl FUN_004b5c80(NiNode* node);
 int __cdecl FUN_00406d30(char* dst, unsigned int size, const char* src);
 void* __cdecl memset(void* dst, int val, unsigned int n);

@@ -25,18 +25,19 @@ struct NiPathInterpolator
     unsigned char unk00[0x18];
     PathKeyData_00a3dae0* m_spPathData;  // src: FNV360_PDB +0x18
     PathKeyData_00a3dae0* m_spPctData;  // src: FNV360_PDB +0x1C
-    void __thiscall FUN_00a3dc50(float m_fStartTime, float m_fMaximumDistance);
+    void __thiscall NiPathInterpolator_GuaranteeTimeRange(float m_fStartTime, float m_fMaximumDistance);
 };
 struct FUN_00a3dae0_shell : NiPathInterpolator
 {
-    void* __thiscall FUN_00a3dae0(short idx);
+    void* __thiscall NiPathInterpolator_GetKeyCount(short idx);
 };
 
 // Returns the pointer stored at offset 8 of the object at this+0x18 for idx 0 or this+0x1c for idx 1, or null if absent.
 // @fnv 0x00a3dae0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPathInterpolator::GetKeyCount | NiPathInterpolator.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: usChannel
-void* __thiscall FUN_00a3dae0_shell::FUN_00a3dae0(short idx)
+void* __thiscall FUN_00a3dae0_shell::NiPathInterpolator_GetKeyCount(short idx)
 {
     if (idx == 0)
     {
@@ -81,14 +82,15 @@ int __thiscall FUN_00a3db10_shell::GetValueByIndex(short aiIndex)
 
 struct FUN_00a3db40_shell
 {
-    int __thiscall FUN_00a3db40(short arg);
+    int __thiscall NiPathInterpolator_GetKeyArray(short arg);
 };
 
 // Returns the int at offset 0xC of the object stored at this+0x18 when arg is 0, or at this+0x1C when arg is 1; otherwise returns 0.
 // @fnv 0x00a3db40
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPathInterpolator::GetKeyArray | NiPathInterpolator.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: usChannel
-int __thiscall FUN_00a3db40_shell::FUN_00a3db40(short aiSlot)
+int __thiscall FUN_00a3db40_shell::NiPathInterpolator_GetKeyArray(short aiSlot)
 {
     if (aiSlot == 0)
     {
@@ -135,26 +137,27 @@ extern "C" void* g_011f3e48;
 
 // @fnv 0x00a3dde0
 // pdb: bhkAction::GetRTTI | GlobalFunc.obj | fnv360_0822_retail, objrun, medium
-void* __cdecl FUN_00a3dde0()
+void* __cdecl bhkAction_GetRTTI()
 {
     return &g_011f3e48;
 }
 
 struct FloatDataHelper
 {
-    void __thiscall FUN_00a3cc40(float m_fStartTime, float m_fMaximumDistance);
+    void __thiscall NiFloatData_GuaranteeKeysAtStartAndEnd(float m_fStartTime, float m_fMaximumDistance);
 };
 
 
 // Forwards the two float arguments to the FloatDataHelper stored at offset 0x1c, if that pointer is non-null.
 // @fnv 0x00a3dc50
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPathInterpolator::GuaranteeTimeRange | NiPathInterpolator.obj | tesv_win, objrun_open, low
-void __thiscall NiPathInterpolator::FUN_00a3dc50(float m_fStartTime, float m_fMaximumDistance)
+void __thiscall NiPathInterpolator::NiPathInterpolator_GuaranteeTimeRange(float m_fStartTime, float m_fMaximumDistance)
 {
     FloatDataHelper* p = (FloatDataHelper*)m_spPctData;
     if (p)
     {
-        p->FUN_00a3cc40(m_fStartTime, m_fMaximumDistance);
+        p->NiFloatData_GuaranteeKeysAtStartAndEnd(m_fStartTime, m_fMaximumDistance);
     }
 }
 
@@ -169,7 +172,7 @@ int __stdcall GetChannelIndex(unsigned short usChannel)
     return usChannel == 1 ? 0 : 6;
 }
 
-extern "C" void __cdecl FUN_00a48fb0();
+extern "C" void __cdecl BGSAddonNodeSoundHandleExtra_Destructor();
 extern "C" void __cdecl _delete(void*, unsigned int);
 
 struct FUN_00a3dac0_shell
@@ -177,12 +180,12 @@ struct FUN_00a3dac0_shell
     void* __thiscall DestroyIfOdd(short idx);
 };
 
-// Calls FUN_00a48fb0, then deletes this with size 24 when idx has bit 0 set, and returns this.
+// Calls BGSAddonNodeSoundHandleExtra_Destructor, then deletes this with size 24 when idx has bit 0 set, and returns this.
 // @fnv 0x00a3dac0
 // pdb: BGSAddonNodeSoundHandleExtra::`scalar deleting destructor' | BGSAddonNode.obj | fnv360_0822_debug, vtable, high
 void* __thiscall FUN_00a3dac0_shell::DestroyIfOdd(short idx)
 {
-    FUN_00a48fb0();
+    BGSAddonNodeSoundHandleExtra_Destructor();
     if (idx & 1)
         _delete(this, 24);
     return this;
@@ -249,22 +252,22 @@ struct StrArr
 };
 struct FUN_00a3cbf0_shell
 {
-    void __thiscall FUN_00a3cbf0(StrArr*);
+    void __thiscall NiGeometry_GetViewerStrings(StrArr*);
 };
-char* __cdecl _FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_4(const char*);
 extern const char* _g_011f3e48;
 struct TargetHolder : FUN_00a3cbf0_shell
 {
     void __thiscall AppendString(StrArr*);
 };
-// Appends the string returned by _FUN_00a7d330(_g_011f3e48) to pkStrings, growing the array if the size limit is reached.
+// Appends the string returned by NiGetViewerString_4(_g_011f3e48) to pkStrings, growing the array if the size limit is reached.
 // @fnv 0x00a3f4d0
 // pdb: NiParticles::GetViewerStrings | NiParticles.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pStrings
 void __thiscall TargetHolder::AppendString(StrArr* pkStrings)
 {
-    FUN_00a3cbf0(pkStrings);
-    char* pcString = _FUN_00a7d330(_g_011f3e48);
+    NiGeometry_GetViewerStrings(pkStrings);
+    char* pcString = NiGetViewerString_4(_g_011f3e48);
     unsigned int uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiIndex + pkStrings->m_usGrowBy);
@@ -319,13 +322,14 @@ struct FUN_00a3dc80_shell
     char _pad[0x18];
     PathPtr m_pPathObject;
     PctPtr m_pPathInterp;
-    void __thiscall FUN_00a3dc80(CloningProcess&);
+    void __thiscall NiMeshPSysData_ProcessClone(CloningProcess&);
 };
 // Calls ProcessClone on this object and on the path and percentage objects if they are set.
 // @fnv 0x00a3dc80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMeshPSysData::ProcessClone | NiMeshPSysData.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: NiPathInterpolator::ProcessClone)
 // pdb params: kCloning
-void __thiscall FUN_00a3dc80_shell::FUN_00a3dc80(CloningProcess& kCloning)
+void __thiscall FUN_00a3dc80_shell::NiMeshPSysData_ProcessClone(CloningProcess& kCloning)
 {
     ((NiObject*)this)->NiObject::ProcessClone(kCloning);
     NiObject* pkPath = m_pPathObject.m_pObject;
@@ -338,7 +342,7 @@ void __thiscall FUN_00a3dc80_shell::FUN_00a3dc80(CloningProcess& kCloning)
 
 struct HC1Base
 {
-    bool __thiscall FUN_00aa0ad0(void*);
+    bool __thiscall bhkShape_RegisterStreamables(void*);
 };
 struct FUN_00a3dcc0_Reg
 {
@@ -370,14 +374,15 @@ struct FUN_00a3dcc0_cls
     char _pad[0x18];
     FUN_00a3dcc0_Reg* m_path;
     FUN_00a3dcc0_Reg* m_pct;
-    bool __thiscall FUN_00a3dcc0(void*);
+    bool __thiscall bhkPackedNiTriStripsShape_RegisterStreamables(void*);
 };
 // @fnv 0x00a3dcc0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkPackedNiTriStripsShape::RegisterStreamables | bhkPackedNiTriStripsShape.obj | fnv360_0822_retail, objopen_prop, low, conflict (skyrim: NiPathInterpolator::RegisterStreamables)
 // pdb params: arStream
-bool FUN_00a3dcc0_cls::FUN_00a3dcc0(void* pkStream)
+bool FUN_00a3dcc0_cls::bhkPackedNiTriStripsShape_RegisterStreamables(void* pkStream)
 {
-    if (!((HC1Base*)this)->FUN_00aa0ad0(pkStream))
+    if (!((HC1Base*)this)->bhkShape_RegisterStreamables(pkStream))
         return false;
     FUN_00a3dcc0_Reg* pPath = m_path;
     if (pPath)
@@ -579,7 +584,7 @@ struct Source
     }
     void __thiscall NiStream_ReadLinkID();
 };
-void __stdcall FUN_00aa0ac0(Source*);
+void __stdcall NiKeyBasedInterpolator_LoadBinary(Source*);
 struct PathData
 {
     unsigned int unk00, unk04, unk08;
@@ -596,7 +601,7 @@ struct PathData
 // pdb params: kStream
 void PathData::ReadFromStream(Source* source)
 {
-    FUN_00aa0ac0(source);
+    NiKeyBasedInterpolator_LoadBinary(source);
     Stream* stream = source->stream();
     stream->bytesRead += stream->Read(&channel, 2);
     unsigned int value;
@@ -813,7 +818,7 @@ struct FNV_Writer
     unsigned short unk32;
     float unk34;
     int unk38;
-    void __thiscall FUN_00a95ca0(FNV_NiStream* pStream);
+    void __thiscall TESCreature_Revert(FNV_NiStream* pStream);
     void __thiscall WriteToStream(FNV_NiStream* pStream);
 };
 
@@ -826,13 +831,13 @@ static __forceinline void FNV_WriteField(FNV_WriteStream* pWriter, void* pData, 
     pWriter->m_uiItemCount += r;
 }
 
-// Writes unk0c, unk38, unk28, unk2c and unk30 to the stream's writer, then calls f12 with unk18 and unk1c after FUN_00a95ca0.
+// Writes unk0c, unk38, unk28, unk2c and unk30 to the stream's writer, then calls f12 with unk18 and unk1c after TESCreature_Revert.
 // @fnv 0x00a3ef70
 // pdb: NiPathInterpolator::SaveBinary | NiPathInterpolator.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
 void FNV_Writer::WriteToStream(FNV_NiStream* pStream)
 {
-    FUN_00a95ca0(pStream);
+    TESCreature_Revert(pStream);
     FNV_WriteField(pStream->m_pWriter, &unk0c, 2);
     FNV_WriteField(pStream->m_pWriter, &unk38, 4);
     FNV_WriteField(pStream->m_pWriter, &unk28, 4);
@@ -963,13 +968,13 @@ class NiPathInterp : public NiInterpolatorBase
             SetBit(false, 1);
         }
     }
-    void FUN_00a3f2f0(NiPathInterp* pDest, CloningProcess& kCloning);
+    void NiPathInterpolator_CopyMembers(NiPathInterp* pDest, CloningProcess& kCloning);
 };
 
 // @fnv 0x00a3f2f0
 // pdb: NiPathInterpolator::CopyMembers | NiPathInterpolator.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkDest, kCloning
-void NiPathInterp::FUN_00a3f2f0(NiPathInterp* pDest, CloningProcess& kCloning)
+void NiPathInterp::NiPathInterpolator_CopyMembers(NiPathInterp* pDest, CloningProcess& kCloning)
 {
     NiInterpolatorBase::CopyMemberData(pDest, kCloning);
     pDest->m_uiObjectFlags = m_uiObjectFlags;
@@ -1326,17 +1331,17 @@ struct PathInterpLink : public NiPathInterp
     {
         SetBit(x, 1);
     }
-    void FUN_00a95ca0(NiStream&);
+    void TESCreature_Revert(NiStream&);
     float NiPathInterpolator_GetTotalPathLength();
-    void FUN_00a3ee80(NiStream&);
+    void NiPathInterpolator_LinkObject(NiStream&);
 };
 // Reads path data from a stream, updates constant-velocity state, and computes curvature from the path object's position keys.
 // @fnv 0x00a3ee80
 // pdb: NiPathInterpolator::LinkObject | NiPathInterpolator.obj | fnv360_0822_retail, objrun, medium
 // pdb params: kStream
-void PathInterpLink::FUN_00a3ee80(NiStream& stream)
+void PathInterpLink::NiPathInterpolator_LinkObject(NiStream& stream)
 {
-    FUN_00a95ca0(stream);
+    TESCreature_Revert(stream);
     m_pPathObject = (NiPosData*)stream.FUN_00a63430();
     m_pPathInterp = (NiPosData*)stream.FUN_00a63430();
     SetCVDataNeedsUpdate(true);
@@ -1370,7 +1375,7 @@ class NiQuatQ
 {
   public:
     float m_fVectorX, m_fVectorY, m_fVectorZ, m_fScalarPart;
-    void FUN_00a6df40(const NiMatrix3Q& kRot);
+    void NiQuaternion_FromRotation(const NiMatrix3Q& kRot);
 };
 
 inline bool PointEquals(const NiPoint3& a, const NiPoint3& b)
@@ -1514,7 +1519,7 @@ bool NiPathInterpQ::NiPathInterpolator_Update(float fTime, NiObjectNETQ* pkTarge
     {
         NiMatrix3Q kRot;
         NiPathInterpolator_CalcRefFrame(iI1, iI2, fPct, kRot);
-        m_kRotationMatrix.FUN_00a6df40(kRot);
+        m_kRotationMatrix.NiQuaternion_FromRotation(kRot);
     }
 
     m_kPathOffset = NiPathInterpolator_GenPathInterp(iI1, iI2, fPct);
@@ -1731,8 +1736,8 @@ struct FM3
     float values[3][3];
     FM3()
     {}
-    void __thiscall FUN_004168a0(float, float, float, float);
-    FM3 __thiscall FUN_0043f8d0(const FM3&) const;
+    void __thiscall NiMatrix3_MakeRotation(float, float, float, float);
+    FM3 __thiscall NiMatrix3_OperatorMultiply_2(const FM3&) const;
     void SetCol(int c, const FV3& v)
     {
         values[0][c] = v.x;
@@ -1758,7 +1763,7 @@ struct PathKeyBlock
 struct PathBasis
 {
     float x, y, z;
-    FV3 __thiscall FUN_0053d1a0(const FV3&) const;
+    FV3 __thiscall NiPoint3_UnitCross(const FV3&) const;
 };
 extern char DAT_011a9448;
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
@@ -1803,7 +1808,7 @@ struct PathMotion : NiKeyBasedInterpolatorStub
 
 extern "C" double __cdecl sqrt(double);
 extern double DAT_01017cf8;
-FV3 PathBasis::FUN_0053d1a0(const FV3& v) const
+FV3 PathBasis::NiPoint3_UnitCross(const FV3& v) const
 {
     FV3 cross(y * v.z - z * v.y, z * v.x - x * v.z, x * v.y - y * v.x);
     float length = float(sqrt(cross.x * cross.x + cross.y * cross.y + cross.z * cross.z));
@@ -1900,7 +1905,7 @@ void __thiscall PathMotion::NiPathInterpolator_CalcRefFrame(unsigned int aiFirst
             NiPosKey_CoordinateFrame(time, GetKey(pKeys, aiFirstKey, stride), GetKey(pKeys, aiSecondKey, stride), type,
                                &vPosition, &vTangent, &normal, &curvature);
             transform.SetCol(0, vPosition);
-            FV3 vBasis = DAT_011a9484.FUN_0053d1a0(vPosition);
+            FV3 vBasis = DAT_011a9484.NiPoint3_UnitCross(vPosition);
             transform.SetCol(1, vBasis);
             FV3 vBinormal;
             float fCrossPosY = vPosition.y;
@@ -1949,8 +1954,8 @@ void __thiscall PathMotion::NiPathInterpolator_CalcRefFrame(unsigned int aiFirst
                 otherCurvature *= bankFactor * float(atan(ratio));
             }
             FM3 rotation;
-            rotation.FUN_004168a0(otherCurvature, vPosition.x, vPosition.y, vPosition.z);
-            transform = rotation.FUN_0043f8d0(transform);
+            rotation.NiMatrix3_MakeRotation(otherCurvature, vPosition.x, vPosition.y, vPosition.z);
+            transform = rotation.NiMatrix3_OperatorMultiply_2(transform);
         }
     }
     *out = transform;

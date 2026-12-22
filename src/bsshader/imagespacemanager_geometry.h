@@ -21,7 +21,7 @@ class NiScreenElementsData : public NiObject
     NiScreenElementsData(bool, bool, unsigned short, int, int, int, int, int, int);
     bool FUN_00a87ae0(int, int, int);
     bool SetRectangleBounds(int, float, float, float, float);
-    bool FUN_00a88130(int, int, float, float, float, float);
+    bool NiScreenElementsData_SetTextures(int, int, float, float, float, float);
     void FUN_00a87900();
 };
 class NiAVObject : public NiObject

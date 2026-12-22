@@ -2800,7 +2800,7 @@ struct Group97
 struct MM97
 {
     void* FUN_00aa3e40(unsigned int);
-    void FUN_00aa4060(void*);
+    void MemoryManager_Deallocate(void*);
 };
 extern MM97 DAT_011f6238;
 inline void Copy97(char* d, unsigned int n, const char* s)
@@ -2950,7 +2950,7 @@ extern "C" int __cdecl _strnicmp(const char*, const char*, unsigned int);
 
 struct FUN_00afb520_mm
 {
-    void FUN_00aa4060(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern FUN_00afb520_mm DAT_011f6238;
 
@@ -4328,13 +4328,13 @@ extern int DAT_010a2480;
 extern int DAT_010a2484;
 struct ArcMemMgr
 {
-    void FUN_00aa4060(void* p);
+    void MemoryManager_Deallocate(void* p);
     void* FUN_00aa3e40(unsigned int uiSize);
 };
 extern ArcMemMgr DAT_011f6238;
 inline void ArcFree(void* p)
 {
-    DAT_011f6238.FUN_00aa4060(p);
+    DAT_011f6238.MemoryManager_Deallocate(p);
 }
 inline void* ArcAlloc(unsigned int uiSize)
 {
@@ -4402,7 +4402,7 @@ namespace fnv_00afa8e0 {
 struct PoolY
 {
     void* FUN_00aa3e40(unsigned int uiSize);
-    void FUN_00aa4060(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern PoolY DAT_011f6238;
 extern bool DAT_011f8154;
@@ -4497,7 +4497,7 @@ struct FUN_00aff180 : FileBase
 {
     FUN_00aff180();
     void FUN_00afbfa0(int);
-    void FUN_00afb5f0(int, int);
+    void ShadowLightShader_UpdateFarNear(int, int);
     unsigned int ReadAtOffset(char*, unsigned int, int);
     void DebugCheck()
     {
@@ -4530,7 +4530,7 @@ FUN_00afb300::FUN_00afb300(const char* name, Archive* arch, unsigned int off, un
     m_uiValueId = size;
     FUN_00afbfa0(0);
     m_uiBufferAllocSize = (size > DAT_011f8164 && mode != -1) ? DAT_011f8164 : size;
-    FUN_00afb5f0(0, 0);
+    ShadowLightShader_UpdateFarNear(0, 0);
     if (mode == -1 || m_pArchive->IsFlag())
     {
         int x = 0;
@@ -4729,14 +4729,14 @@ class FUN_00aa5140
 {
   public:
     FUN_00aa5140();
-    const char* FUN_00aa5230(int);
+    const char* BSRandom_UnsignedInt(int);
 };
 
 __forceinline const char* ResolveNameInline(ArchiveEntry& entry, NP_afc& archive, int& index)
 {
     int id = entry.unk08;
     static FUN_00aa5140 s_obj;
-    const char* name = s_obj.FUN_00aa5230(id);
+    const char* name = s_obj.BSRandom_UnsignedInt(id);
     return (const char*)((FUN_00af9ba0_shell*)(Archive*)archive)->FUN_00af96d0(index, (unsigned int)name);
 }
 
@@ -4750,7 +4750,7 @@ struct S_00afea20_Arr
     unsigned int* m_pBuffer;
     unsigned int m_uiSize;
 
-    void FUN_0042fb60(unsigned int* pDst, unsigned int* pSrc, unsigned int ItemUpdateArray)
+    void QueuedCharacter_QueueModels(unsigned int* pDst, unsigned int* pSrc, unsigned int ItemUpdateArray)
     {
         if (ItemUpdateArray <= 0)
             return;

@@ -275,11 +275,11 @@ void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 struct FUN_00a68800_shell
 {
     void DestroyGeometryData();
-    void* FUN_00a68800(unsigned int flags);
+    void* NiBlendQuaternionInterpolator_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00a68800
 // pdb: NiBlendQuaternionInterpolator::`scalar deleting destructor' | NiBlendQuaternionInterpolator.obj | fnv360_0721_beta, objrun, medium
-void* FUN_00a68800_shell::FUN_00a68800(unsigned int flags)
+void* FUN_00a68800_shell::NiBlendQuaternionInterpolator_ScalarDeletingDestructor(unsigned int flags)
 {
     DestroyGeometryData();
     if (flags & 1)
@@ -432,12 +432,12 @@ struct NiObjectGroup
 {
     unsigned char pad[0xc];
     unsigned int m_uiRefCount;
-    void FUN_00a8a670();
+    void NiObjectGroup_Destructor();
     void DecRefCount()
     {
         if (--m_uiRefCount == 0)
         {
-            FUN_00a8a670();
+            NiObjectGroup_Destructor();
             _delete(this, 0x10);
         }
     }
@@ -518,13 +518,14 @@ struct NiGeometryDataRecovered : NiGeometryData
     virtual void ReservedGeometryMethod34();
     virtual void ReservedGeometryMethod35();
     virtual unsigned short GetActualVertexCount();
-    void FUN_00a66b30(unsigned short vertexCount, NiPoint3* vertices, NiPoint3* normals, RgbaColor* colors,
+    void NiGeometryData_SetData(unsigned short vertexCount, NiPoint3* vertices, NiPoint3* normals, RgbaColor* colors,
                       NiPoint2* textureCoords, unsigned short textureSetCount, unsigned short normalBinormalMethod);
 };
 // @fnv 0x00a66b30
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiGeometryData::SetData | NiGeometryData.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: usVertices, pkVertex, pkNormal, pkColor, pkTexture, usNumTextureSets, eNBTMethod
-void NiGeometryDataRecovered::FUN_00a66b30(unsigned short vertexCount, NiPoint3* vertices, NiPoint3* normals,
+void NiGeometryDataRecovered::NiGeometryData_SetData(unsigned short vertexCount, NiPoint3* vertices, NiPoint3* normals,
                                            RgbaColor* colors, NiPoint2* textureCoords, unsigned short textureSetCount,
                                            unsigned short normalBinormalMethod)
 {
@@ -633,14 +634,14 @@ int NiGeometryDataCmp::CompareVertices(unsigned short usVertexA, unsigned short 
 
 struct FUN_00a66f90_cls : public NiGeometryData
 {
-    unsigned int FUN_00a66f90();
+    unsigned int NiGeometryData_GetBlockAllocationSize();
     unsigned int FUN_00e7cd40_base();
 };
 
 // Computes the total geometry data size from vertex, normal, color and texture buffers and adds the base size.
 // @f3 0x008312c0
 // pdb: NiGeometryData::GetBlockAllocationSize | NiGeometryData.obj | fnv360_0822_retail, objrun, medium
-unsigned int FUN_00a66f90_cls::FUN_00a66f90()
+unsigned int FUN_00a66f90_cls::NiGeometryData_GetBlockAllocationSize()
 {
     unsigned int total;
 
@@ -721,11 +722,11 @@ struct StrArr
 };
 
 extern char* DAT_011f4884;
-char* __cdecl FUN_00a7d330(char* pName);
-char* __cdecl FUN_00a7d490(const char* pName, unsigned short usValue);
-char* __cdecl FUN_00a7d5a0(const char* pName, void* pValue);
-char* __cdecl FUN_00a7d4d0(const char* pName, int iValue);
-char* __cdecl FUN_00a7d410(const char* pName, unsigned char ucValue);
+char* __cdecl NiGetViewerString_2(char* pName);
+char* __cdecl NiGetViewerString_5(const char* pName, unsigned short usValue);
+char* __cdecl NiGetViewerString(const char* pName, void* pValue);
+char* __cdecl NiGetViewerString_6(const char* pName, int iValue);
+char* __cdecl NiGetViewerString_3(const char* pName, unsigned char ucValue);
 
 struct BoundVal
 {
@@ -733,7 +734,7 @@ struct BoundVal
     float m_fCenterY;
     float m_fCenterZ;
     float m_fBoundRadius;
-    char* FUN_00a7fb20(const char* pName);
+    char* NiBound_GetViewerString(const char* pName);
 };
 
 struct AddObj
@@ -809,31 +810,31 @@ void GeomData::RegisterFields(StrArr* arr)
 {
     AppendCameraPathEntries(arr);
     char* pValue;
-    pValue = FUN_00a7d330(DAT_011f4884);
+    pValue = NiGetViewerString_2(DAT_011f4884);
     AppendValue(arr, pValue);
-    pValue = FUN_00a7d490("m_usVertices", m_usVertices);
+    pValue = NiGetViewerString_5("m_usVertices", m_usVertices);
     AppendValue(arr, pValue);
-    pValue = FUN_00a7d5a0("m_pkVertex", m_pkVertex);
+    pValue = NiGetViewerString("m_pkVertex", m_pkVertex);
     AppendValue(arr, pValue);
-    pValue = FUN_00a7d5a0("m_pkNormal", m_pkNormal);
+    pValue = NiGetViewerString("m_pkNormal", m_pkNormal);
     AppendValue(arr, pValue);
     int iNBTMethod = m_usTrianglePoints & 0xf000;
-    pValue = FUN_00a7d4d0("NormalBinormalTangent", iNBTMethod);
+    pValue = NiGetViewerString_6("NormalBinormalTangent", iNBTMethod);
     AppendValue(arr, pValue);
-    pValue = m_kBound.FUN_00a7fb20("m_kBound");
+    pValue = m_kBound.NiBound_GetViewerString("m_kBound");
     AppendValue(arr, pValue);
-    pValue = FUN_00a7d5a0("m_pkColor", m_pkColor);
+    pValue = NiGetViewerString("m_pkColor", m_pkColor);
     AppendValue(arr, pValue);
     unsigned short usNumTextureSets = (unsigned short)(m_usTrianglePoints & 1);
-    pValue = FUN_00a7d490("Num Texture Sets", usNumTextureSets);
+    pValue = NiGetViewerString_5("Num Texture Sets", usNumTextureSets);
     AppendValue(arr, pValue);
-    pValue = FUN_00a7d5a0("m_pkTexture", m_pkTexture);
+    pValue = NiGetViewerString("m_pkTexture", m_pkTexture);
     AppendValue(arr, pValue);
-    pValue = FUN_00a7d490("m_usDirtyFlags", m_usDirtyFlags);
+    pValue = NiGetViewerString_5("m_usDirtyFlags", m_usDirtyFlags);
     AppendValue(arr, pValue);
-    pValue = FUN_00a7d410("m_ucKeepFlags", m_ucKeepFlags);
+    pValue = NiGetViewerString_3("m_ucKeepFlags", m_ucKeepFlags);
     AppendValue(arr, pValue);
-    pValue = FUN_00a7d410("m_ucCompressFlags", m_ucCompressFlags);
+    pValue = NiGetViewerString_3("m_ucCompressFlags", m_ucCompressFlags);
     AppendValue(arr, pValue);
     AddObj* pAddObj = m_spAdd;
     if (pAddObj)
@@ -842,7 +843,7 @@ void GeomData::RegisterFields(StrArr* arr)
     }
     else
     {
-        pValue = FUN_00a7d4d0("m_spAdditionalGeomData", 0);
+        pValue = NiGetViewerString_6("m_spAdditionalGeomData", 0);
         AppendValue(arr, pValue);
     }
 }
@@ -1003,7 +1004,7 @@ struct FUN_00a67720_obj
     virtual bool v35();
     unsigned int m_i04, m_i08, m_i0c, m_i10, m_i14, m_i18, m_i1c, m_i20, m_i24, m_i28;
     unsigned int m_uiKey2c;
-    void FUN_00a72720(unsigned int uiFlags, unsigned int* pA, unsigned int* pW, unsigned int* pC, unsigned int* pV,
+    void NiAdditionalGeometryData_GetDataStream(unsigned int uiFlags, unsigned int* pA, unsigned int* pW, unsigned int* pC, unsigned int* pV,
                       unsigned int* pU, unsigned int* pB);
 };
 
@@ -1044,7 +1045,7 @@ void FUN_00a67720_cls::GetKeyAndMode(unsigned int uiArg, FUN_00a67720_res* pOut)
         unsigned int bit1 = (key >> 1) & 1;
         unsigned int uiMode = ((key & 1) != 0) ? 4 : 2;
         u = 0;
-        obj->FUN_00a72720(uiMode + bit1, &a, &w, &c, &v, &u, &b);
+        obj->NiAdditionalGeometryData_GetDataStream(uiMode + bit1, &a, &w, &c, &v, &u, &b);
     }
     unsigned int x, y;
     if (a == 0)
@@ -1236,9 +1237,10 @@ struct Owner
 
 // Doubles a3 three times (multiplying by 8) and writes a2 with that size via the owner's callable BinaryWrite.
 // @fnv 0x00a67ae0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiColorA::SaveBinary | NiGeometryData.obj | fnv360_0822_retail, call_gap_sim, low, conflict (skyrim: NiPoint2::SaveBinary)
 // pdb params: stream, pkValues, uiNumValues
-void __cdecl FUN_00a67ae0(Owner* pOwner, unsigned int pData, unsigned int a3)
+void __cdecl NiColorA_SaveBinary(Owner* pOwner, unsigned int pData, unsigned int a3)
 {
     Callable* pkCallable = pOwner->m_callable;
     for (unsigned int ui = 0; ui < 3; ++ui)
@@ -1380,7 +1382,7 @@ struct NiRenderObj30
     unsigned int unk24;
     unsigned int unk28;
     unsigned int m_uiFlags2c;
-    void FUN_00a72720(unsigned int uiFlags, unsigned int* pA, unsigned int* pB, unsigned int* pC, unsigned int* pD,
+    void NiAdditionalGeometryData_GetDataStream(unsigned int uiFlags, unsigned int* pA, unsigned int* pB, unsigned int* pC, unsigned int* pD,
                       unsigned int* pE, unsigned int* pF);
 };
 
@@ -1424,7 +1426,7 @@ void RenderOwner::NiGeometryData_GetNormalsIterator(BoundOut* pOut)
         {
             unsigned int uiFlags = (pObj30->m_uiFlags2c & 1) * 2 | 1;
             unsigned int uiB = 0;
-            pObj30->FUN_00a72720(uiFlags, &uiC, &pObj, &uiD, &uiE, &uiB, &uiA);
+            pObj30->NiAdditionalGeometryData_GetDataStream(uiFlags, &uiC, &pObj, &uiD, &uiE, &uiB, &uiA);
         }
         unsigned int uiPtr;
         unsigned int ItemUpdateArray;
@@ -1490,9 +1492,10 @@ template <class T> inline void WriteBinaryArray(NiBinaryStreamA67& os, const T* 
 
 // Writes an array of NiPoint2A67 values to the backing stream of kStream as a flat array of floats.
 // @fnv 0x00a67aa0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPoint2::LoadBinary | NiGeometryData.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: NiColorA::LoadBinary)
 // pdb params: stream, pkValues, uiNumValues
-void __cdecl FUN_00a67aa0(NiStreamA67& kStream, const NiPoint2A67* pkValue, unsigned int uiNumEls)
+void __cdecl NiPoint2_LoadBinary(NiStreamA67& kStream, const NiPoint2A67* pkValue, unsigned int uiNumEls)
 {
     WriteBinaryArray(*kStream.m_pBackingStream, (const float*)pkValue, uiNumEls * 2);
 }
@@ -1679,7 +1682,7 @@ struct SaveStream : NiStream
     unsigned int FUN_00a634f0(NiObjectGroup* pkGroup);
 };
 
-void FUN_00a67ae0(SaveStream& kStream, NiPoint2* pkTexture, unsigned int ItemUpdateArray);
+void NiColorA_SaveBinary(SaveStream& kStream, NiPoint2* pkTexture, unsigned int ItemUpdateArray);
 
 // The bounding volume's saving entry point (declared on the real class).
 struct NiBoundSave : NiBound
@@ -1778,7 +1781,7 @@ void NiGeometryDataSave::NiGeometryData_SaveBinary(SaveStream& kStream)
 
     unsigned int uiTextureCount = m_usVertices * (m_usTrianglePoints & NiGeometryData::TEXTURE_SET_MASK);
     if (uiTextureCount && m_pkTexture && m_bVerticesDirty)
-        FUN_00a67ae0(kStream, m_pkTexture, uiTextureCount);
+        NiColorA_SaveBinary(kStream, m_pkTexture, uiTextureCount);
 
     SerializeValue(kStream, (unsigned short)(m_usDirtyFlags & 0x7000));
 
@@ -1814,14 +1817,15 @@ class SlotOwner
     int unk30;
     SlotOverride* m_pOverride;  // +0x34
 
-    bool FUN_00a66c00(int iSlot);
+    bool NiGeometryData_ContainsVertexData(int iSlot);
 };
 
 // Returns true if the slot is occupied, checking m_pOverride first, then the specific slot pointer or m_pLeveled with m_uiLevel thresholds.
 // @fnv 0x00a66c00
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiGeometryData::ContainsVertexData | NiGeometryData.obj | fnv360_0721_beta, objrun, low
 // pdb params: eParameter
-bool SlotOwner::FUN_00a66c00(int iSlot)
+bool SlotOwner::NiGeometryData_ContainsVertexData(int iSlot)
 {
     if (m_pOverride && m_pOverride->HasSlot(iSlot))
         return true;
@@ -1894,7 +1898,7 @@ struct FUN_00a67660_obj
     virtual void v33();
     virtual void v34();
     virtual bool v35();
-    void FUN_00a72720(unsigned int uiFlags, unsigned int* pA, unsigned int* pB, unsigned int* pC, unsigned int* pD,
+    void NiAdditionalGeometryData_GetDataStream(unsigned int uiFlags, unsigned int* pA, unsigned int* pB, unsigned int* pC, unsigned int* pD,
                       unsigned int* pE, unsigned int* pF);
     int unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28;
     unsigned int m_uiValue1;
@@ -1916,14 +1920,14 @@ struct FUN_00a67660_cls
     int unk34;
     unsigned short unk38;
     unsigned char m_bEnableState;
-    void FUN_00a67660(StreamOut_a676* out);
+    void NiGeometryData_GetColorsIterator(StreamOut_a676* out);
 };
 
 // When enabled, it may return early; otherwise it writes data and stride from the entry object or defaults.
 // @fnv 0x00a67660
 // pdb: NiGeometryData::GetColorsIterator | NiGeometryData.obj | fnv360_1110_retail, call_seq, medium
 // pdb params: arIterator
-void FUN_00a67660_cls::FUN_00a67660(StreamOut_a676* apStreamOut)
+void FUN_00a67660_cls::NiGeometryData_GetColorsIterator(StreamOut_a676* apStreamOut)
 {
     if (!m_bEnableState)
         return;
@@ -1940,7 +1944,7 @@ void FUN_00a67660_cls::FUN_00a67660(StreamOut_a676* apStreamOut)
         unsigned int uiZ = 0;
         unsigned int uiU;
         unsigned int uiV;
-        obj->FUN_00a72720((fl & 1) ? 4 : 2, &uiData, &uiV, &uiW, &uiU, &uiZ, &uiStride);
+        obj->NiAdditionalGeometryData_GetDataStream((fl & 1) ? 4 : 2, &uiData, &uiV, &uiW, &uiU, &uiZ, &uiStride);
         if (fl & 0x20)
             bFlag = true;
     }
@@ -1960,7 +1964,7 @@ struct Point3Equality : NiPoint3
     {
         return (x == pt.x && y == pt.y && z == pt.z);
     }
-    bool FUN_00439090(const NiPoint3& pt) const
+    bool NiPoint3_OperatorNotEquals(const NiPoint3& pt) const
     {
         return !(*this == pt);
     }
@@ -1973,7 +1977,7 @@ struct BoundEquality : NiBound
         return (static_cast<const Point3Equality&>(m_kCenter) == kBound.m_kCenter &&
                 m_fBoundRadius == kBound.m_fBoundRadius);
     }
-    bool FUN_00a926b0(const NiBound& kBound) const
+    bool NiColorA_OperatorNotEquals(const NiBound& kBound) const
     {
         return !(*this == kBound);
     }
@@ -1987,7 +1991,7 @@ class RgbaColor
     {
         return (r == c.r && g == c.g && b == c.b && a == c.a);
     }
-    bool FUN_004a4c90(const RgbaColor& c) const
+    bool NiColorA_OperatorNotEquals(const RgbaColor& c) const
     {
         return !(*this == c);
     }
@@ -2040,7 +2044,7 @@ bool GeometryEquality::NiGeometryData_IsEqual(NiObject* pkObject)
     {
         for (i = 0; i < m_usVertices; i++)
         {
-            if (static_cast<Point3Equality*>(&m_pkVertex[i])->FUN_00439090(pkData->m_pkVertex[i]))
+            if (static_cast<Point3Equality*>(&m_pkVertex[i])->NiPoint3_OperatorNotEquals(pkData->m_pkVertex[i]))
                 return false;
         }
     }
@@ -2057,12 +2061,12 @@ bool GeometryEquality::NiGeometryData_IsEqual(NiObject* pkObject)
             ((m_usTrianglePoints & NBT_METHOD_MASK) == NBT_METHOD_NONE) ? m_usVertices : 3 * m_usVertices;
         for (i = 0; i < ItemUpdateArray; i++)
         {
-            if (static_cast<Point3Equality*>(&m_pkNormal[i])->FUN_00439090(pkData->m_pkNormal[i]))
+            if (static_cast<Point3Equality*>(&m_pkNormal[i])->NiPoint3_OperatorNotEquals(pkData->m_pkNormal[i]))
                 return false;
         }
     }
 
-    if (static_cast<BoundEquality*>(&m_kBound)->FUN_00a926b0(pkData->m_kBound))
+    if (static_cast<BoundEquality*>(&m_kBound)->NiColorA_OperatorNotEquals(pkData->m_kBound))
         return false;
 
     if ((m_pkColor && !pkData->m_pkColor) || (!m_pkTexture && pkData->m_pkTexture))
@@ -2072,7 +2076,7 @@ bool GeometryEquality::NiGeometryData_IsEqual(NiObject* pkObject)
     {
         for (i = 0; i < m_usVertices; i++)
         {
-            if (m_pkColor[i].FUN_004a4c90(pkData->m_pkColor[i]))
+            if (m_pkColor[i].NiColorA_OperatorNotEquals(pkData->m_pkColor[i]))
                 return false;
         }
     }
@@ -2337,6 +2341,6 @@ struct Point3EA0 : AllocEA0
 
 void* FUN_00ec61c0(void* pvDest, int iValue, unsigned int uiSize);
 typedef void*(__thiscall* CtorStubEA0)(void*);
-void FUN_00a67aa0(StreamEA0& kStream, void* pvDest, int iCount);
+void NiPoint2_LoadBinary(StreamEA0& kStream, void* pvDest, int iCount);
 
 }  // namespace fnv_00a67ea0

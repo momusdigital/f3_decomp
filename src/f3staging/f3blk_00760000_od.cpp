@@ -41,11 +41,11 @@ struct Owner {
     EList entries;
     int unk90[0x59];
     Node* known;
-    int FUN_00772370();
+    int PlayerCharacter_GetCurrentPotionCount();
 };
 
 // pdb: PlayerCharacter::GetCurrentPotionCount | PlayerCharacter.obj | fnv360_0822_retail, call_seq, medium
-int Owner::FUN_00772370()
+int Owner::PlayerCharacter_GetCurrentPotionCount()
 {
     Owner* self = this;
     int count = 0;

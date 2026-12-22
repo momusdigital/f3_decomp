@@ -171,12 +171,12 @@ struct FUN_00a69400 : FUN_00a693e0
     FUN_00a69400(void*);
     ~FUN_00a69400()
     {}
-    void FUN_00a694a0(void*);
+    void NiCullingProcess_SetFrustum(void*);
 };
 // @f3 0x00b1e2f0
-// Proposed name (inferred, medium confidence): ShadowSceneLight::FrustumFrustumIntersection
+// name: inferred, medium confidence: ShadowSceneLight::FrustumFrustumIntersection
 __forceinline int RetrySide(const NiPlane& q,const FNVVec3& p) {float d=(q.normal.x*p.x + q.normal.y*p.y + q.normal.z*p.z) - q.constant; if(d<0.0f)return 2; if(d>0.0f)return 1; return 0;}
-unsigned char __stdcall FUN_00b9c020(FNVCuboid* p1, FNVCuboid* p2)
+unsigned char __stdcall ShadowSceneLight_FrustumFrustumIntersection(FNVCuboid* p1, FNVCuboid* p2)
 {
     unsigned char adjacency[8][2] = {{0, 1}, {0, 2}, {0, 3}, {0, 4}, {1, 2}, {1, 3}, {2, 4}, {3, 4}};
     FNVPlaneArray first, second;
@@ -203,10 +203,10 @@ unsigned char __stdcall FUN_00b9c020(FNVCuboid* p1, FNVCuboid* p2)
     vertsB[4] = pos + farDist * forward - farDist * up - farDist * right;
     FUN_00a69400 scratch(0);
     scratch.camera = p1;
-    scratch.FUN_00a694a0(&p1->fdc);
+    scratch.NiCullingProcess_SetFrustum(&p1->fdc);
     first = scratch.poly;
     scratch.camera = p2;
-    scratch.FUN_00a694a0(&p2->fdc);
+    scratch.NiCullingProcess_SetFrustum(&p2->fdc);
     second = scratch.poly;
     FNVPlaneArray active;
     FNVVec3* verts = 0;

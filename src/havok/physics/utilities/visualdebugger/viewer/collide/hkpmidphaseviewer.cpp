@@ -20,7 +20,7 @@ struct FirstBase
 {
     int unk00;
     int unk04;
-    void FUN_00d6a250(Receiver* apReceiver);
+    void hkpBroadphaseViewer_worldRemovedCallback(Receiver* apReceiver);
 };
 
 struct SecondBase
@@ -43,7 +43,7 @@ struct Receiver
 // @fnv 0x00d6a250
 // pdb: hkpBroadphaseViewer::worldRemovedCallback | hkpBroadphaseViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void FirstBase::FUN_00d6a250(Receiver* apReceiver)
+void FirstBase::hkpBroadphaseViewer_worldRemovedCallback(Receiver* apReceiver)
 {
     apReceiver->ClearValue((FullObject*)((char*)this - 0x20));
 }
@@ -253,7 +253,7 @@ inline void* hkAlloc(int n)
 }
 
 // @fnv 0x00d6a810
-void* __cdecl FUN_00d6a810(int a)
+void* __cdecl hkStatisticsProcess_create(int a)
 {
     Obj* o = ((Obj*)hkAlloc(sizeof(Obj)))->FUN_00d6a280(a);
     return o ? (char*)o + 8 : 0;
@@ -268,13 +268,13 @@ struct Registry_00dd9380
 extern Registry_00dd9380* DAT_01269cd0;
 extern char DAT_010d22e0[];
 extern void* DAT_01269024;
-void FUN_00d6a810();
+void hkStatisticsProcess_create();
 
 // @fnv 0x00d6a850
-// Proposed name (inferred, medium confidence): hkStatisticsProcess::registerProcess
-void FUN_00d6a850()
+// name: inferred, medium confidence: hkStatisticsProcess::registerProcess
+void hkStatisticsProcess_registerProcess()
 {
-    DAT_01269024 = DAT_01269cd0->Register(DAT_010d22e0, FUN_00d6a810);
+    DAT_01269024 = DAT_01269cd0->Register(DAT_010d22e0, hkStatisticsProcess_create);
 }
 
 struct Target
@@ -414,7 +414,7 @@ FUN_00d6a280::FUN_00d6a280(int a) : FUN_00ddccb0(a)
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0x20).
 struct PrimaryBase
 {
-    virtual void FUN_00d6a880();
+    virtual void InitHkClass_hkPoweredChainMapperLinkInfo_3();
     int unk04;
     int unk08;
     int unk0C;
@@ -426,14 +426,14 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00d6a880();
+    virtual void InitHkClass_hkPoweredChainMapperLinkInfo_3();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d6a880
-    virtual void FUN_00d6a880();
+    virtual void InitHkClass_hkPoweredChainMapperLinkInfo_3();
 };
 
 Derived::Derived()
@@ -536,14 +536,14 @@ extern int DAT_01269024;
 
 // @fnv 0x00d6a870
 // pdb: hkpWorldMemoryViewer::getProcessTag | hkpWorldMemoryViewer.obj | fnv360_0822_retail, vtable, medium
-int __cdecl FUN_00d6a870()
+int __cdecl hkpWorldMemoryViewer_getProcessTag()
 {
     return DAT_01269024;
 }
 }  // namespace fnv_00d6a870
 
 namespace fnv_00d6a8b0 {
-// FUN_00d6a8b0 - hkpMidphaseViewer: tears the viewer down and, when the
+// InitHkClass_hkPoweredChainMapper_3 - hkpMidphaseViewer: tears the viewer down and, when the
 // deleting flag is set, unregisters it from the physics world.
 struct hkpWorldViewerRegistry
 {
@@ -568,7 +568,7 @@ struct hkpMidphaseViewer
     void* unk00;
     unsigned short unk04;
     void FUN_00d6a750();
-    void* FUN_00d6a8b0(int flags);
+    void* InitHkClass_hkPoweredChainMapper_3(int flags);
 };
 
 }  // namespace fnv_00d6a8b0

@@ -3,11 +3,11 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x009fccc0
-// Proposed name (inferred, medium confidence): hkSolverBuildJacobianFromAtoms
+// name: inferred, medium confidence: hkSolverBuildJacobianFromAtoms
 extern "C" float hkTransformIdentity[];
 extern "C" const unsigned char _modulo3Table[];
 namespace f3m_009fccc0 {
-// FUN_009fccc0: Havok hkSolverBuildJacobianFromAtomsNotContact (x87 build): the atom loop with every atom builder inlined.
+// hkSolverBuildJacobianFromAtoms_2: Havok hkSolverBuildJacobianFromAtomsNotContact (x87 build): the atom loop with every atom builder inlined.
 // Reuses the Havok declarations that this file already provides for FUN_009fac30 (ragdoll motor atom), and adds the
 // inline members and solver types that the atom builders use. Statement order, named locals and helper forms follow the
 // unoptimised build of the same library function; where this game's older Havok differs (ball socket call, stabilized
@@ -2555,7 +2555,7 @@ static __forceinline void __cdecl buildJacobianFromPulleyAtom( const hkpPulleyCo
 
 // ---------------------------------------------------------------- the atom loop
 
-void __cdecl FUN_009fccc0( const hkpConstraintAtom* atoms, int sizeOfAllAtoms, const hkpConstraintQueryIn &tmpIn, hkpConstraintQueryOut &out )
+void __cdecl hkSolverBuildJacobianFromAtoms_2( const hkpConstraintAtom* atoms, int sizeOfAllAtoms, const hkpConstraintQueryIn &tmpIn, hkpConstraintQueryOut &out )
 {
 	const hkpConstraintAtom* currentAtom = atoms;
 	hkpConstraintQueryIn in = tmpIn;

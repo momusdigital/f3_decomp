@@ -11,34 +11,34 @@ struct FUN_00cdd3f0_s
 // @f3 0x00957b80
 // pdb: hkaSkeletonUtils::unlockTranslations | hkaSkeletonUtils.obj | fnv360_0822_retail, objrun_sim, medium
 // pdb params: skeleton
-void FUN_00cdd3f0(FUN_00cdd3f0_s* entries) {
+void hkaSkeletonUtils_unlockTranslations(FUN_00cdd3f0_s* entries) {
     int count = entries->a[4];
     for (int index = 0; index < count; ++index)
         *((unsigned char*)(((int**)entries->a[3])[index]) + 4) = 0;
 }
 
 
-extern "C" void __cdecl FUN_00cddad0(int, int, int*, int, int);
+extern "C" void __cdecl hkaSkeletonUtils_transformLocalPoseToWorldPose(int, int, int*, int, int);
 extern int DAT_01268700;
 
-// Calls FUN_00cddad0 with a, b, the address of DAT_01268700, c and d.
+// Calls hkaSkeletonUtils_transformLocalPoseToWorldPose with a, b, the address of DAT_01268700, c and d.
 // @fnv 0x00cddcf0
 // pdb: hkaSkeletonUtils::transformLocalPoseToModelPose | hkaSkeletonUtils.obj | fnv360_0822_debug, caller, medium
 // pdb params: numTransforms, parentIndices, poseLocal, poseModelOut
 void __cdecl CallWithGlobal(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
 {
-    FUN_00cddad0(aiArg1, aiArg2, &DAT_01268700, aiArg3, aiArg4);
+    hkaSkeletonUtils_transformLocalPoseToWorldPose(aiArg1, aiArg2, &DAT_01268700, aiArg3, aiArg4);
 }
 
-extern "C" void __cdecl FUN_00cddd20(void* a, void* b, void* c, void* d, void* e);
+extern "C" void __cdecl hkaSkeletonUtils_transformWorldPoseToLocalPose(void* a, void* b, void* c, void* d, void* e);
 extern int DAT_01268700;
 
-// Calls FUN_00cddd20 with a, b, the address of DAT_01268700, c and d.
+// Calls hkaSkeletonUtils_transformWorldPoseToLocalPose with a, b, the address of DAT_01268700, c and d.
 // @fnv 0x00cddef0
 // pdb: hkaSkeletonUtils::transformModelPoseToLocalPose | hkaSkeletonUtils.obj | fnv360_0822_retail, call_gap + skyrim(objrun), high
 void hkaSkeletonUtils_transformModelPoseToLocalPose(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
-    FUN_00cddd20(apArg1, apArg2, &DAT_01268700, apArg3, apArg4);
+    hkaSkeletonUtils_transformWorldPoseToLocalPose(apArg1, apArg2, &DAT_01268700, apArg3, apArg4);
 }
 
 int __cdecl hkString_strCasecmp(const void* pKey, const void* pItem);
@@ -630,7 +630,7 @@ struct Property
     }
 };
 extern "C" Property* __cdecl hkpWorldConstraintUtil_findModifier(HkEntity*, int);
-extern "C" void __cdecl FUN_00d27960(HkEntity*, HkObj*, Property*);
+extern "C" void __cdecl hkpWorldConstraintUtil_addModifier(HkEntity*, HkObj*, Property*);
 
 // Stores a Vec4 into a Property's vector field on an HkEntity, XORing it with DAT_010c44d0 when the entity's owner matches the given owner.
 // @f3 0x0095abd0
@@ -688,7 +688,7 @@ struct ThreadMemory
     unsigned int unk54;
     void* freeList58;
     int freeCount5c;
-    void* FUN_008f6800(int row, int memoryClass);
+    void* hkThreadMemory_onRowEmpty(int row, int memoryClass);
 };
 
 struct ModifierAtom
@@ -715,7 +715,7 @@ struct ModifierAtom
             memory->freeList58 = *static_cast<void**>(result);
             return result;
         }
-        return memory->FUN_008f6800(4, 0x2c);
+        return memory->hkThreadMemory_onRowEmpty(4, 0x2c);
     }
     ModifierAtom()
     {
@@ -751,7 +751,7 @@ void hkpResponseModifier_setSurfaceVelocity(HkWorld* apWorld, int owner, HkObj* 
         {
             p = new ModifierAtom;
             p->vector = t;
-            FUN_00d27960(e, apObj, reinterpret_cast<Property*>(p));
+            hkpWorldConstraintUtil_addModifier(e, apObj, reinterpret_cast<Property*>(p));
         }
         timer(DAT_010c41f8);
     }
@@ -1119,7 +1119,7 @@ __forceinline void toLocal(int count, const short* parents, const QsXform& root,
 
 // Converts world-space QsXform transforms to local-space by calling toLocal with the given count, parents, root, world, and localOut arguments.
 // @fnv 0x00cddd20
-extern "C" void __cdecl FUN_00cddd20(void* aiCount, void* apParents, void* apRoot, void* apWorld, void* apLocalOut)
+extern "C" void __cdecl hkaSkeletonUtils_transformWorldPoseToLocalPose(void* aiCount, void* apParents, void* apRoot, void* apWorld, void* apLocalOut)
 {
     toLocal((int)aiCount, (const short*)apParents, *(const QsXform*)apRoot, (const QsXform*)apWorld,
             (QsXform*)apLocalOut);

@@ -72,16 +72,17 @@ struct NiObject
 };
 struct NiSwitchNode : public NiObject
 {
-    bool __thiscall FUN_00a5e600(NiObject*);
-    bool __thiscall FUN_00a94000(NiObject*);
+    bool __thiscall NiNode_IsEqual(NiObject*);
+    bool __thiscall NiSortAdjustNode_IsEqual(NiObject*);
 };
-// Calls FUN_00a5e600, then returns true only if m_iIndex matches and the low bit of m_uFlags matches the other object's.
+// Calls NiNode_IsEqual, then returns true only if m_iIndex matches and the low bit of m_uFlags matches the other object's.
 // @fnv 0x00a94000
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSortAdjustNode::IsEqual | NiSortAdjustNode.obj | fnv360_0822_retail, caller_sim, low, conflict (bridge: NiSwitchNode::IsEqual)
 // pdb params: pObject
-bool __thiscall NiSwitchNode::FUN_00a94000(NiObject* other)
+bool __thiscall NiSwitchNode::NiSortAdjustNode_IsEqual(NiObject* other)
 {
-    if (!FUN_00a5e600(other) || m_iIndex != other->m_iIndex || (m_uFlags ^ other->m_uFlags) & 1)
+    if (!NiNode_IsEqual(other) || m_iIndex != other->m_iIndex || (m_uFlags ^ other->m_uFlags) & 1)
         return false;
     return true;
 }
@@ -94,13 +95,13 @@ struct NiObjectNET
     unsigned char unk00[0x14];
     unsigned short m_usExtraDataSize;  // src: FNV360_PDB +0x14
     void __thiscall DeleteExtraData(unsigned short);
-    bool __thiscall FUN_00a5bf50(unsigned short);
+    bool __thiscall NiObjectNET_RemoveExtraDataAt(unsigned short);
 };
 // Locks DAT_011f4380, deletes the extra data at index a1 if it is below the count at offset 0x14, and returns whether it was removed.
 // @fnv 0x00a5bf50
 // pdb: NiObjectNET::RemoveExtraDataAt | NiObjectNET.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: usExtraDataIndex
-bool __thiscall NiObjectNET::FUN_00a5bf50(unsigned short ausIndex)
+bool __thiscall NiObjectNET::NiObjectNET_RemoveExtraDataAt(unsigned short ausIndex)
 {
     EnterCriticalSection(&DAT_011f4380);
     if (ausIndex < m_usExtraDataSize)
@@ -122,12 +123,12 @@ struct NiNode_Helper
 };
 struct FUN_00a93c00_shell : NiSwitchNode
 {
-    void __thiscall FUN_00a93c00(NiSwitchNode*, CloningProcess&);
+    void __thiscall NiSwitchNode_CopyMembers(NiSwitchNode*, CloningProcess&);
 };
 // @fnv 0x00a93c00
 // pdb: NiSwitchNode::CopyMembers | NiSwitchNode.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: pkDest, kCloning
-void __thiscall FUN_00a93c00_shell::FUN_00a93c00(NiSwitchNode* pkDest, CloningProcess& kCloning)
+void __thiscall FUN_00a93c00_shell::NiSwitchNode_CopyMembers(NiSwitchNode* pkDest, CloningProcess& kCloning)
 {
     ((NiNode_Helper*)this)->CopyMemberData(pkDest, kCloning);
     *(unsigned short*)&pkDest->m_uFlags = *(unsigned short*)&m_uFlags;
@@ -186,12 +187,13 @@ struct NiNodeHack
 };
 struct SwitchHack : public NiObject
 {
-    void FUN_00a94300(NiUpdateData&);
+    void NiSwitchNode_UpdateControllers(NiUpdateData&);
 };
 // @fnv 0x00a94300
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSwitchNode::UpdateControllers | NiSwitchNode.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: UpdateData
-void SwitchHack::FUN_00a94300(NiUpdateData& data)
+void SwitchHack::NiSwitchNode_UpdateControllers(NiUpdateData& data)
 {
     if (m_uFlags & 1)
     {
@@ -350,7 +352,7 @@ struct RefPtr
 };
 struct S2
 {
-    void __thiscall FUN_00a5e780(RefObj*, RefPtr&);
+    void __thiscall NiNode_DetachChild(RefObj*, RefPtr&);
 };
 struct Target : NiObject
 {
@@ -359,12 +361,13 @@ struct Target : NiObject
     unsigned int unkBC;
     RefObj** arr;
     unsigned short capacity, length, count;
-    void __thiscall FUN_00a93ca0(RefObj*, RefPtr&);
+    void __thiscall NiSwitchNode_DetachChild(RefObj*, RefPtr&);
 };
 // @fnv 0x00a93ca0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSwitchNode::DetachChild | NiSwitchNode.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkChild, aspAVObject
-void Target::FUN_00a93ca0(RefObj* child, RefPtr& out)
+void Target::NiSwitchNode_DetachChild(RefObj* child, RefPtr& out)
 {
     unkB8 = 1;
     unsigned int uiIndex = 0;
@@ -387,7 +390,7 @@ void Target::FUN_00a93ca0(RefObj* child, RefPtr& out)
     }
     RefPtr refTemp;
     refTemp.p = 0;
-    ((S2*)this)->FUN_00a5e780(child, refTemp);
+    ((S2*)this)->NiNode_DetachChild(child, refTemp);
     int active = (int)m_iIndex;
     if (active > -1 && (active >= (int)*((unsigned short*)&m_0a4 + 1) || !((RefObj**)m_0a0)[active]))
         m_iIndex = (void*)-1;
@@ -496,7 +499,7 @@ struct SwitchChildB10050
 
 struct SwitchHolderB10050
 {
-    void __thiscall FUN_0096ae90(unsigned int, void*);
+    void __thiscall NiTArray_SetAt(unsigned int, void*);
 };
 
 struct SwitchOutB10050
@@ -532,7 +535,7 @@ void __thiscall FUN_00a93ef0_cls::UpdateSwitchChild(unsigned int arg)
             SwitchOutB10050 block;
             if (m_0c0[idx] != m_0b8)
             {
-                m_0bc.FUN_0096ae90((unsigned int)idx, &m_0b8);
+                m_0bc.NiTArray_SetAt((unsigned int)idx, &m_0b8);
                 block.m_00 = m_0b4;
                 block.m_04 = (unsigned char)(((unsigned char)m_uFlags >> 1) & 1);
                 block.m_05 = 0;
@@ -602,7 +605,7 @@ struct FNV_Color4
     float fourth;
 };
 extern FNV_Color4 DAT_011f4288;
-extern "C" void __stdcall FUN_004eff50(FNV_UpdateFlags*, unsigned int);
+extern "C" void __stdcall NiAVObject_UpdateObjectControllers(FNV_UpdateFlags*, unsigned int);
 struct FNV_SwitchVirtual : NiAVObject
 {
     virtual void f35();
@@ -628,17 +631,17 @@ struct FNV_ChildVirtual : NiAVObject
 };
 struct FNV_SwitchTracker
 {
-    void FUN_0096ae90(int, unsigned int*);
+    void NiTArray_SetAt(int, unsigned int*);
 };
 struct FUN_00a94040_shell : NiSwitchNode
 {
     float m_uiCommandId;
     unsigned int m_revision;
     FNV_SwitchTracker m_pTracker;
-    void FUN_00a5dd70(FNV_UpdateFlags*, unsigned int);
+    void NiNode_UpdateDownwardPass(FNV_UpdateFlags*, unsigned int);
     void UpdateSwitchState(FNV_UpdateFlags*, unsigned int);
 };
-// Updates the switch node's active state and time, notifies the selected child, and copies its color, or delegates to FUN_00a5dd70 when inactive.
+// Updates the switch node's active state and time, notifies the selected child, and copies its color, or delegates to NiNode_UpdateDownwardPass when inactive.
 // @fnv 0x00a94040
 // pdb: NiSwitchNode::UpdateDownwardPass | NiSwitchNode.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: UpdateData, uFlags
@@ -655,7 +658,7 @@ void FUN_00a94040_shell::UpdateSwitchState(FNV_UpdateFlags* update, unsigned int
         ++m_revision;
         unsigned int* count = &m_revision;
         if (update->shouldActivate)
-            FUN_004eff50(update, 1);
+            NiAVObject_UpdateObjectControllers(update, 1);
         reinterpret_cast<FNV_SwitchVirtual*>(this)->NotifyUpdated(update);
         if ((int)m_iIndex >= 0)
         {
@@ -663,7 +666,7 @@ void FUN_00a94040_shell::UpdateSwitchState(FNV_UpdateFlags* update, unsigned int
             if (child)
             {
                 child->NotifySelected(update, flags);
-                m_pTracker.FUN_0096ae90((int)m_iIndex, count);
+                m_pTracker.NiTArray_SetAt((int)m_iIndex, count);
                 NiObject* raw = reinterpret_cast<NiObject*>(child);
                 FNV_Color4* color = raw->m_020 ? reinterpret_cast<FNV_Color4*>(raw->m_020) : &DAT_011f4288;
                 FNV_Color4* out = reinterpret_cast<FNV_Color4*>(m_020);
@@ -677,7 +680,7 @@ void FUN_00a94040_shell::UpdateSwitchState(FNV_UpdateFlags* update, unsigned int
     }
     else
     {
-        FUN_00a5dd70(update, flags);
+        NiNode_UpdateDownwardPass(update, flags);
     }
 }
 
@@ -747,10 +750,10 @@ class SwitchChildX
 struct SwitchSubX
 {
     unsigned int unk00;
-    void FUN_0096ae90(int idx, int* counter);
+    void NiTArray_SetAt(int idx, int* counter);
 };
 
-void __stdcall FUN_004eff50(NiUpdateData* upd, int value);
+void __stdcall NiAVObject_UpdateObjectControllers(NiUpdateData* upd, int value);
 extern unsigned char DAT_011f4288;
 
 class FUN_00a94130_cls
@@ -820,14 +823,15 @@ class FUN_00a94130_cls
     int m_b8;
     SwitchSubX m_bc;
 
-    void FUN_00a5ded0(NiUpdateData& upd, bool flag);
-    void FUN_00a94130(NiUpdateData& upd, bool flag);
+    void NiNode_UpdateSelectedDownwardPass(NiUpdateData& upd, bool flag);
+    void NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& upd, bool flag);
 };
 
 // @fnv 0x00a94130
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSwitchNode::UpdateSelectedDownwardPass | NiSwitchNode.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: UpdateData, uFlags
-void FUN_00a94130_cls::FUN_00a94130(NiUpdateData& upd, bool flag)
+void FUN_00a94130_cls::NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& upd, bool flag)
 {
     unsigned char* pUpdBytes = (unsigned char*)&upd;
     m_b4 = upd.fTime;
@@ -837,7 +841,7 @@ void FUN_00a94130_cls::FUN_00a94130(NiUpdateData& upd, bool flag)
         m_b8++;
         unsigned char ucSavedFlag = pUpdBytes[4];
         pUpdBytes[4] = (unsigned char)((flags >> 3) & 1);
-        FUN_004eff50(&upd, 1);
+        NiAVObject_UpdateObjectControllers(&upd, 1);
         pUpdBytes[4] = ucSavedFlag;
         f46(upd);
         if (m_b0 < 0)
@@ -863,7 +867,7 @@ void FUN_00a94130_cls::FUN_00a94130(NiUpdateData& upd, bool flag)
                 child->f42(upd, flag);
             }
         }
-        m_bc.FUN_0096ae90(m_b0, &m_b8);
+        m_bc.NiTArray_SetAt(m_b0, &m_b8);
         SwitchValX* src = child->m_20;
         if (src == 0)
         {
@@ -879,7 +883,7 @@ void FUN_00a94130_cls::FUN_00a94130(NiUpdateData& upd, bool flag)
     }
     else
     {
-        FUN_00a5ded0(upd, flag);
+        NiNode_UpdateSelectedDownwardPass(upd, flag);
     }
 }
 }  // namespace fnv_00a94130
@@ -1015,21 +1019,21 @@ struct Node_a94440
     int unk[46];
     int m_b8;
     Arr_a94440 m_kArrBC;
-    void FUN_00a5ed10(void* a1, int a2);
+    void NiNode_AttachChild(void* a1, int a2);
     void FUN_00a94440(void* a1, int a2);
 };
 
-// Calls FUN_00a5ed10 with the given arguments, sets m_b8 to 1, and appends a null entry to m_kArrBC.
+// Calls NiNode_AttachChild with the given arguments, sets m_b8 to 1, and appends a null entry to m_kArrBC.
 // @fnv 0x00a94440
 // pdb: NiSwitchNode::CreateObject | NiSwitchNode.obj | fnv360_0822_debug, objrun, low, conflict (bridge: NiSwitchNode::AttachChild)
 void Node_a94440::FUN_00a94440(void* a1, int a2)
 {
-    FUN_00a5ed10(a1, a2);
+    NiNode_AttachChild(a1, a2);
     m_b8 = 1;
     m_kArrBC.Add(0);
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 
 struct SwitchNode_a94550
 {
@@ -1041,7 +1045,7 @@ struct SwitchNode_a94550
 // pdb params: kStream
 SwitchNode_a94550* __cdecl CreateSwitchNode()
 {
-    SwitchNode_a94550* p = (SwitchNode_a94550*)FUN_00aa13e0(0xcc);
+    SwitchNode_a94550* p = (SwitchNode_a94550*)NiMemObject_OperatorNew(0xcc);
     if (p)
         return p->FUN_00a94360();
     return 0;
@@ -1317,13 +1321,13 @@ void FUN_00a94570_Node::FUN_00a94570(BA94570Stream& kStream)
 }
 
 extern char* DAT_011f5eb4;
-char* __cdecl FUN_00a7d330(char const*);
-char* __cdecl FUN_00a7d4d0(char const*, int);
-char* __cdecl FUN_00a7d370(char const*, bool);
+char* __cdecl NiGetViewerString_2(char const*);
+char* __cdecl NiGetViewerString_6(char const*, int);
+char* __cdecl NiGetViewerString(char const*, bool);
 
 struct FUN_00a5ea70_Obj
 {
-    void FUN_00a5ea70(StrArr* pkStrings);
+    void NiNode_GetViewerStrings(StrArr* pkStrings);
 };
 
 struct StrArrView
@@ -1358,14 +1362,14 @@ struct FUN_00a94680_shell : public NiSwitchNode
 // pdb params: pkStrings
 void FUN_00a94680_shell::AppendDebugStrings(StrArr* pkStrings)
 {
-    reinterpret_cast<FUN_00a5ea70_Obj*>(this)->FUN_00a5ea70(pkStrings);
-    AddString(pkStrings, FUN_00a7d330(DAT_011f5eb4));
-    AddString(pkStrings, FUN_00a7d4d0("m_iIndex", reinterpret_cast<int>(m_iIndex)));
+    reinterpret_cast<FUN_00a5ea70_Obj*>(this)->NiNode_GetViewerStrings(pkStrings);
+    AddString(pkStrings, NiGetViewerString_2(DAT_011f5eb4));
+    AddString(pkStrings, NiGetViewerString_6("m_iIndex", reinterpret_cast<int>(m_iIndex)));
     bool bUpdateOnlyActive = m_uFlags & 1;
-    AddString(pkStrings, FUN_00a7d370("m_bUpdateOnlyActive", bUpdateOnlyActive));
+    AddString(pkStrings, NiGetViewerString("m_bUpdateOnlyActive", bUpdateOnlyActive));
 }
 
-// FNV_UpdateFlags, FNV_Color4, DAT_011f4288 and FUN_004eff50 are declared by the translation unit.
+// FNV_UpdateFlags, FNV_Color4, DAT_011f4288 and NiAVObject_UpdateObjectControllers are declared by the translation unit.
 class SwitchAVObject
 {
   public:
@@ -1478,7 +1482,7 @@ class SwitchNodeBase : public SwitchAVObject
 class SwitchRevList
 {
   public:
-    void FUN_0096ae90(int aiIndex, unsigned int* apuiRevID);
+    void NiTArray_SetAt(int aiIndex, unsigned int* apuiRevID);
 };
 
 class SwitchNodeUpdate : public SwitchNodeBase
@@ -1490,13 +1494,14 @@ class SwitchNodeUpdate : public SwitchNodeBase
     unsigned int m_uiRevID;        // +0xb8
     SwitchRevList m_kRevList;      // +0xbc
 
-    void FUN_00a94220(FNV_UpdateFlags* apData, unsigned int auiFlags);
+    void NiSwitchNode_UpdateRigidDownwardPass(FNV_UpdateFlags* apData, unsigned int auiFlags);
 };
 
 // @fnv 0x00a94220
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSwitchNode::UpdateRigidDownwardPass | NiSwitchNode.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: UpdateData, uFlags
-void SwitchNodeUpdate::FUN_00a94220(FNV_UpdateFlags* apData, unsigned int auiFlags)
+void SwitchNodeUpdate::NiSwitchNode_UpdateRigidDownwardPass(FNV_UpdateFlags* apData, unsigned int auiFlags)
 {
     m_fSwitchValue = apData->time;
     if (m_uiSwitchFlags & 1)
@@ -1504,7 +1509,7 @@ void SwitchNodeUpdate::FUN_00a94220(FNV_UpdateFlags* apData, unsigned int auiFla
         ++m_uiRevID;
         unsigned char bSavedActivate = apData->shouldActivate;
         apData->shouldActivate = m_bUpdate;
-        FUN_004eff50(apData, 1);
+        NiAVObject_UpdateObjectControllers(apData, 1);
         apData->shouldActivate = bSavedActivate;
         UpdateWorldData(apData);
         if (m_iIndex >= 0)
@@ -1514,7 +1519,7 @@ void SwitchNodeUpdate::FUN_00a94220(FNV_UpdateFlags* apData, unsigned int auiFla
             {
                 if (pkChild->GetSelectiveUpdate())
                     pkChild->UpdateDownwardPass(apData, auiFlags);
-                m_kRevList.FUN_0096ae90(m_iIndex, &m_uiRevID);
+                m_kRevList.NiTArray_SetAt(m_iIndex, &m_uiRevID);
                 const FNV_Color4* pkBound = pkChild->m_pWorldBound ? pkChild->m_pWorldBound : &DAT_011f4288;
                 float fFourth = pkBound->fourth;
                 FNV_Color4* pkDest = m_pWorldBound;

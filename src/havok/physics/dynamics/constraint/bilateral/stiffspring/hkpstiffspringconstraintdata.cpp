@@ -4,8 +4,9 @@
 #include "havok/hkpStiffSpringConstraintData.h"
 
 // @fnv 0x00d4f090
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpStiffSpringConstraintData::getRuntimeInfo | hkpStiffSpringConstraintData.obj | tesv_win, objrun_open, low
-void __stdcall FUN_00d4f090(char a, int* pData)
+void __stdcall hkpStiffSpringConstraintData_getRuntimeInfo(char a, int* pData)
 {
     if (a)
     {
@@ -19,18 +20,18 @@ void __stdcall FUN_00d4f090(char a, int* pData)
     }
 }
 
-extern "C" void* __cdecl FUN_00d21a60(void* a, int b, int c);
+extern "C" void* __cdecl hkpConstraintData_getConstraintInfoUtil(void* a, int b, int c);
 
 struct FUN_00d4f070_t : public hkpStiffSpringConstraintData
 {
-    void* FUN_00d4f070(int a);
+    void* hkpStiffSpringConstraintData_getConstraintInfo(int a);
 };
 
 // @fnv 0x00d4f070
-// Proposed name (inferred, medium confidence): hkpStiffSpringConstraintData::getConstraintInfo
-void* FUN_00d4f070_t::FUN_00d4f070(int aiIndex)
+// name: inferred, medium confidence: hkpStiffSpringConstraintData::getConstraintInfo
+void* FUN_00d4f070_t::hkpStiffSpringConstraintData_getConstraintInfo(int aiIndex)
 {
-    return FUN_00d21a60(&m_kBridgeAtoms, m_kBridgeAtoms.getSizeOfAllAtoms(), aiIndex);
+    return hkpConstraintData_getConstraintInfoUtil(&m_kBridgeAtoms, m_kBridgeAtoms.getSizeOfAllAtoms(), aiIndex);
 }
 
 // @fnv 0x00d4f0e0

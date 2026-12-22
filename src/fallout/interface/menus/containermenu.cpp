@@ -24,14 +24,14 @@ int __cdecl FUN_00406d00(char* buf, unsigned size, const char* fmt, char* name, 
 // @f3 0x0063acf0
 struct FUN_004019c0_owner
 {
-    void FUN_004019c0(char*, int);
+    void BSStringT_Set(char*, int);
 };
 struct ContainerUpdate63
 {
     bool ItemChange_GetWorn(int);
-    int FUN_007270f0();
-    char* FUN_0047d5b0();
-    void FUN_00bf11a0(int, char*, int);
+    int BaseProcess_GetCurrentPackage();
+    char* ItemChange_GetFullName();
+    void Tile_Set(int, char*, int);
     void FUN_00bee190(int, float, int);
     char* Tile_GetString(int);
 };
@@ -39,7 +39,7 @@ void __cdecl FUN_00403230(char* buf, unsigned size, const char* fmt, char* name,
 
 // pdb: ContainerMenu::InitFunc | ContainerMenu.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apTile, apItem
-void __cdecl FUN_0075d160(void* param1, void* param2)
+void __cdecl ContainerMenu_InitFunc(void* param1, void* param2)
 {
     char buf[0x80];
     ContainerUpdate63* other = (ContainerUpdate63*)param2;
@@ -51,16 +51,16 @@ void __cdecl FUN_0075d160(void* param1, void* param2)
         sub->FUN_00bee190(0xfa3, 1.0f, 1);
     }
 
-    if (other->FUN_007270f0() > 1)
+    if (other->BaseProcess_GetCurrentPackage() > 1)
     {
-        FUN_00403230(buf, 0x80, "%s (%d)", other->FUN_0047d5b0(), other->FUN_007270f0());
-        self->FUN_00bf11a0(0xfc4, buf, 1);
+        FUN_00403230(buf, 0x80, "%s (%d)", other->ItemChange_GetFullName(), other->BaseProcess_GetCurrentPackage());
+        self->Tile_Set(0xfc4, buf, 1);
     }
 
-    char* name = other->FUN_0047d5b0();
-    ((FUN_004019c0_owner*)((char*)param1 + 0x20))->FUN_004019c0(name, 0);
+    char* name = other->ItemChange_GetFullName();
+    ((FUN_004019c0_owner*)((char*)param1 + 0x20))->BSStringT_Set(name, 0);
     ContainerUpdate63** pp = (ContainerUpdate63**)(*(char**)((char*)param1 + 8) + 8);
-    (*pp)->FUN_00bf11a0(0xfc4, self->Tile_GetString(0xfc4), 1);
+    (*pp)->Tile_Set(0xfc4, self->Tile_GetString(0xfc4), 1);
     self->FUN_00bee190(0xfb0, 0.0f, 1);
 }
 
@@ -981,7 +981,7 @@ struct FUN_00410360
     int unk1c;
 
     FUN_00410360();
-    void FUN_0041de40(MenuReference*);
+    void ExtraMerchantContainer_Constructor(MenuReference*);
     void FUN_00419970(float);
 };
 struct FUN_0096a2d0
@@ -1006,7 +1006,7 @@ struct MenuInventory
 };
 struct MenuProcess
 {
-    MenuReference* FUN_0041df00();
+    MenuReference* ExtraLevCreaModifier_GetMultiplier();
 };
 struct MenuReference
 {
@@ -1222,7 +1222,7 @@ struct MenuSetting
 extern MenuSetting DAT_011d3f70, DAT_011d1e60;
 extern MenuReference* DAT_011dea3c;
 extern const char DAT_01012058[], DAT_010722d0[];
-void FUN_0075d160();
+void ContainerMenu_InitFunc();
 void FUN_0075e650();
 void* FUN_004bf220(MenuReference*);
 int FUN_00406d00(char*, unsigned int, const char*, ...);

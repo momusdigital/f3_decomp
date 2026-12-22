@@ -207,14 +207,15 @@ struct FUN_00a88f00_Class
     int unk3c;
     int unk40;
     unsigned int unk44;
-    void FUN_00a88f00(NiStream& stream);
+    void NiTextureTransform_LoadBinary(NiStream& stream);
 };
 
 // Reads point00, point0c, unk08, a value into unk44 and point14 from the stream, then sets loaded to true.
 // @fnv 0x00a88f00
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTextureTransform::LoadBinary | NiTextureTransform.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: kStream
-void FUN_00a88f00_Class::FUN_00a88f00(NiStream& stream)
+void FUN_00a88f00_Class::NiTextureTransform_LoadBinary(NiStream& stream)
 {
     point00.LoadBinary(stream);
     point0c.LoadBinary(stream);
@@ -426,14 +427,14 @@ class FUN_00a88f80_cls
     int unk3c;
     int unk40;
     unsigned int unk44;
-    void FUN_00a88f80(NiStream& stream);
+    void NiTextureTransform_SaveBinary(NiStream& stream);
 };
 
 // Reads point00, point0c, unk08, unk44 and point14 from the stream in that order.
 // @fnv 0x00a88f80
 // pdb: NiTextureTransform::SaveBinary | NiTextureTransform.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: kStream
-void FUN_00a88f80_cls::FUN_00a88f80(NiStream& stream)
+void FUN_00a88f80_cls::NiTextureTransform_SaveBinary(NiStream& stream)
 {
     point00.LoadStream(stream);
     point0c.LoadStream(stream);

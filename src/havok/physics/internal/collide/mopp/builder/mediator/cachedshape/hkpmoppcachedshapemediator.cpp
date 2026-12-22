@@ -78,7 +78,7 @@ struct S_00d54cd0_Result
     int unk28;
     bool unk2C;
 };
-S_00d54cd0_Result* FUN_00d54a40(S_00d54cd0_Base* col, void* world, S_00d54cd0_Input* in, void* out) throw();
+S_00d54cd0_Result* hkpMoppUtility_buildCodeInternal(S_00d54cd0_Base* col, void* world, S_00d54cd0_Input* in, void* out) throw();
 // @fnv 0x00d54cd0
 // pdb: hkpMoppUtility::buildCode | hkpMoppUtility.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|callee_sim) + skyrim(caller_sim), high
 S_00d54cd0_Result* hkpMoppUtility_buildCode(void* world, S_00d54cd0_Input* pInput, void* out)
@@ -87,12 +87,12 @@ S_00d54cd0_Result* hkpMoppUtility_buildCode(void* world, S_00d54cd0_Input* pInpu
     if (pInput->unk20)
     {
         S_00d54cd0_All col(world);
-        r = FUN_00d54a40(&col, world, pInput, out);
+        r = hkpMoppUtility_buildCodeInternal(&col, world, pInput, out);
     }
     else
     {
         S_00d54cd0_Closest col(world);
-        r = FUN_00d54a40(&col, world, pInput, out);
+        r = hkpMoppUtility_buildCodeInternal(&col, world, pInput, out);
     }
     r->unk2C = pInput->unk1E == 0;
     return r;

@@ -22,19 +22,19 @@ void NiPSysEmitter::LoadBinary(NiStream& stream)
     ReadFloat(stream, m_fLifeSpanVar);
 }
 
-void __cdecl FUN_00c31750(void);
+void __cdecl NiFlipController_Destructor(void);
 void __cdecl _delete(void*, unsigned int);
 
 struct FUN_00c220a0_shell
 {
-    void* __thiscall FUN_00c220a0(unsigned int flags);
+    void* __thiscall NiFlipController_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00c220a0
-// Proposed name (inferred, medium confidence): NiFlipController::ScalarDeletingDestructor
-void* __thiscall FUN_00c220a0_shell::FUN_00c220a0(unsigned int flags)
+// name: inferred, medium confidence: NiFlipController::ScalarDeletingDestructor
+void* __thiscall FUN_00c220a0_shell::NiFlipController_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c31750();
+    NiFlipController_Destructor();
     if (flags & 1)
         _delete(this, 0x54);
     return this;
@@ -264,7 +264,7 @@ class NiParticleSystem
     unsigned int unkb0;
     unsigned int unkb4;
     NiPSysData* m_spGeometryData;
-    void FUN_00c1aee0(unsigned short usParticle);
+    void NiParticleSystem_InitializeNewParticle(unsigned short usParticle);
 };
 class Emitter : public NiPSysEmitter
 {
@@ -320,7 +320,7 @@ void Emitter::NiPSysEmitter_EmitParticles(float fTime, unsigned short usNumParti
         if (pucTex)
             pucTex[usNew] = FUN_00ecadb8() % ucTexCount;
         pkInfo->m_fZValue = fTime - pkInfo->m_fXValue;
-        m_pkTarget->FUN_00c1aee0(usNew);
+        m_pkTarget->NiParticleSystem_InitializeNewParticle(usNew);
     }
 }
 

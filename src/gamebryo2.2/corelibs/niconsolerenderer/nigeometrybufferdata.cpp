@@ -100,7 +100,7 @@ extern MemoryManager g_memoryManager;
 // Calls the object's destructor, then frees the object via g_memoryManager when _flags has bit 0 set, and returns _this.
 // @fnv 0x00e8f170
 // pdb: ExtraSavedHavokData::`scalar deleting destructor' | ExtraDataObjects.obj | fnv360_0822_debug, vtable, high
-void* __fastcall FUN_00e8f170(void* _this, int, unsigned int auiFlags)
+void* __fastcall ExtraSavedHavokData_ScalarDeletingDestructor(void* _this, int, unsigned int auiFlags)
 {
     ((FUN_00e8f0f0_shell*)_this)->DestroyGeometryBufferData();
     if (auiFlags & 1)

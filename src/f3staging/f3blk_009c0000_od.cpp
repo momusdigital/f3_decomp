@@ -9,10 +9,10 @@ namespace f3m_009de740 {
 struct __declspec(align(16)) V4 { float x, y, z, w; };
 struct Out { V4 a, b, c; };
 struct Stream { char pad[0xb8]; int numDecoded; };
-extern "C" void FUN_00a4e410(Out* o, int a4, int a5);
+extern "C" void hk1dAngularBilateralConstraintBuildJacobian(Out* o, int a4, int a5);
 static inline void cp(V4& d, const V4& s) { d.x = s.x; d.y = s.y; d.z = s.z; d.w = s.w; }
 // pdb: hkpGenericConstraintData::constrainToAngularW | hkpGenericConstraintData.obj | tesv_win, objrun, medium
-void __stdcall FUN_009de740(unsigned int** a0, int u1, int u2, V4* apStream, int a4, int a5)
+void __stdcall hkpGenericConstraintData_constrainToAngularW(unsigned int** a0, int u1, int u2, V4* apStream, int a4, int a5)
 {
     Out out;
     ++*a0;
@@ -20,11 +20,11 @@ void __stdcall FUN_009de740(unsigned int** a0, int u1, int u2, V4* apStream, int
     cp(out.b, apStream[g_tab[idx] + 5]);
     cp(out.a, apStream[g_tab[idx+1] + 5]);
     cp(out.c, apStream[idx + 8]);
-    FUN_00a4e410(&out, a4, a5);
+    hk1dAngularBilateralConstraintBuildJacobian(&out, a4, a5);
     V4 t; t.x = -out.b.x; t.y = -out.b.y; t.z = -out.b.z; t.w = -out.b.w;
     cp(out.b, out.a);
     cp(out.a, t);
-    FUN_00a4e410(&out, a4, a5);
+    hk1dAngularBilateralConstraintBuildJacobian(&out, a4, a5);
     ((Stream*)apStream)->numDecoded += 2;
 }
 }   // namespace f3m_009de740
@@ -91,6 +91,7 @@ void hkpMultiSphereAgent_staticGetPenetrations(const Body_x& a,const Body_x& b,c
 }   // namespace f3m_009d29b0
 
 // @f3 0x009d1840
+// name: medium confidence, the symbol link and a separate reading agree
 #include <intrin.h>
 extern unsigned DAT_0116913c;
 namespace f3m_009d1840 {
@@ -260,7 +261,7 @@ struct __declspec(align(16)) hkpShapeBuffer {unsigned long m_data[128];};
 // @fnv 0x00d43b90
 // pdb: hkpShapeCollectionAgent::staticLinearCast | hkpShapeCollectionAgent.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void __cdecl FUN_009d1840(const hkpCdBody* bodyA, const hkpCdBody* bodyB, const CollisionAgentContext* input, void* a4,
+void __cdecl hkpShapeCollectionAgent_staticLinearCast(const hkpCdBody* bodyA, const hkpCdBody* bodyB, const CollisionAgentContext* input, void* a4,
                           void* a5)
 {
     hkTimerBegin("TtShapeCollection");
@@ -354,7 +355,7 @@ struct __declspec(align(16)) hkVector4
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
 
-    void FUN_008d2970(const hkTransform& t, const hkVector4& v);
+    void hkVector4_setTransformedInversePos(const hkTransform& t, const hkVector4& v);
 
     __forceinline void setAbs4(const hkVector4& v)
     {
@@ -596,7 +597,7 @@ __forceinline bool ComputeClosestPoints(const hkpCdBody& bodyA, const hkpCdBody&
 {
     const hkVector4& posA = bodyA.getTransform().getTranslation();
     hkVector4 posLocalB;
-    posLocalB.FUN_008d2970(bodyB.getTransform(), posA);
+    posLocalB.hkVector4_setTransformedInversePos(bodyB.getTransform(), posA);
 
     const hkpBoxShape* boxB = static_cast<const hkpBoxShape*>(bodyB.getShape());
     const hkpSphereShape* sphereA = static_cast<const hkpSphereShape*>(bodyA.getShape());
@@ -689,7 +690,7 @@ void __cdecl hkpSphereBoxAgent_staticGetClosestPoints(const N9c6780::hkpCdBody& 
 }   // namespace f3m_009c6780
 
 // @f3 0x009db1a0
-// Proposed name (inferred, low confidence): hkpWheelConstraintData::setSteeringAngle
+// name: inferred, medium confidence (two separate readings agree): hkpWheelConstraintData::setSteeringAngle
 #include <math.h>
 extern double DAT_00db38b0;
 namespace f3m_009db1a0 {
@@ -707,10 +708,10 @@ struct Obj {
     Vector4 out2;
     char pad130[0x10];
     Vector4 row[2];
-    void FUN_009db1a0(float angle);
+    void hkpWheelConstraintData_setSteeringAngle(float angle);
 };
 
-void Obj::FUN_009db1a0(float angle)
+void Obj::hkpWheelConstraintData_setSteeringAngle(float angle)
 {
     float sn = sinf(angle);
     Vector4 c;
@@ -817,7 +818,7 @@ struct S009c5c30_Vec {
     float x;
     float y;
     float z;
-    void FUN_008d2970(void* r, void* qv);
+    void hkVector4_setTransformedInversePos(void* r, void* qv);
 };
 
 struct S009c5c30_Y {
@@ -870,7 +871,7 @@ void hkpSphereBoxAgent_staticGetPenetrations(S009c5c30_A* a, S009c5c30_B* b, uns
     S009c5c30_D* d = b->d;
 
     __declspec(align(16)) S009c5c30_Vec v;
-    v.FUN_008d2970(r, pos);
+    v.hkVector4_setTransformedInversePos(r, pos);
 
     __declspec(align(16)) S009c5c30_Vec w;
     w.x = fabsf(v.x);
@@ -1899,7 +1900,7 @@ void __cdecl FUN_0096d120(const hkVector4* capsAPoints, float capsARadius, const
                           hkContactPoint* points);
 
 // pdb: getThreeClosestPointsInl | hkpCapsuleCapsuleAgent.obj | fnv360_0822_retail, objrun, medium
-static void FUN_009c4bb0(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input,
+static void getThreeClosestPointsInl(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input,
                                               hkContactPoint* points)
 {
     float tolerance = input.getTolerance();
@@ -1919,7 +1920,7 @@ static void FUN_009c4bb0(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const h
 int S009c4bb0_in;
 void S009c4bb0_caller()
 {
-    FUN_009c4bb0(*(const hkpCdBody*)S009c4bb0_in, *(const hkpCdBody*)S009c4bb0_in, *(const hkpCollisionInput*)S009c4bb0_in,
+    getThreeClosestPointsInl(*(const hkpCdBody*)S009c4bb0_in, *(const hkpCdBody*)S009c4bb0_in, *(const hkpCollisionInput*)S009c4bb0_in,
                  (hkContactPoint*)S009c4bb0_in);
 }
 
@@ -4155,7 +4156,7 @@ inline void __cdecl hkVector4Util::uncompressExpandedAabbUint32(const hkAabbUint
 using namespace S9ceea0_;
 
 // pdb: hkCollectionBvTreeAgent3_extractCachedAabbsOrRecalculate | hkpCollectionCollectionAgent3.obj | fnv360_0822_retail, call_gap, medium, conflict (bridge: hk1AxisSweep::collide)
-static int __cdecl FUN_009ceea0( const hkpCdBody* cdBody, const hkpShapeContainer* collection, const hkpProcessCollisionInput& input, hk1AxisSweep::AabbInt* aabbs, int aabbsCapacity )
+static int __cdecl hkCollectionBvTreeAgent3_extractCachedAabbsOrRecalculate( const hkpCdBody* cdBody, const hkpShapeContainer* collection, const hkpProcessCollisionInput& input, hk1AxisSweep::AabbInt* aabbs, int aabbsCapacity )
 {
 	const int useContinuousPhysics = input.m_collisionQualityInfo->m_useContinuousPhysics;
 	int numChildAabbs = 0;
@@ -4221,5 +4222,5 @@ DONT_SORT:
 
 int extractCaller( const hkpCdBody* cdBody, const hkpShapeContainer* collection, const hkpProcessCollisionInput& input, hk1AxisSweep::AabbInt* aabbs, int aabbsCapacity )
 {
-	return FUN_009ceea0( cdBody, collection, input, aabbs, aabbsCapacity );
+	return hkCollectionBvTreeAgent3_extractCachedAabbsOrRecalculate( cdBody, collection, input, aabbs, aabbsCapacity );
 }

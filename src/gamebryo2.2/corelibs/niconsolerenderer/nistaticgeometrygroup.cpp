@@ -31,7 +31,7 @@ void NiGeometryGroup::RemoveAndDeleteBuffer(FUN_00e94740_Param* p)
 namespace fnv_00e94770 {
 struct FUN_00e94490_Holder
 {
-    void __thiscall FUN_00e94490(void* a, unsigned int b);
+    void __thiscall NiVBSet_FreeChip(void* a, unsigned int b);
 };
 struct NiVBBlock
 {
@@ -65,7 +65,7 @@ void __stdcall NiStaticGeometryGroup_ReleaseChip(NiGeometryBufferData* pkBuffDat
             if (pkChip->m_pkOwningStream)
             {
                 pkBlock = pkChip->m_pkTreeBlock;
-                pkBlock->field0->FUN_00e94490(pkBlock->field1, pkChip->m_uiPosition);
+                pkBlock->field0->NiVBSet_FreeChip(pkBlock->field1, pkChip->m_uiPosition);
             }
             if (uiStream < pkBuffData->m_uiRegisterStreamCount)
                 pkBuffData->m_ppkVertexBuffers[uiStream] = 0;
@@ -91,8 +91,8 @@ struct NiStaticGeometryGroup
     void* vtbl;
     char _04[8];
     NiTMapBaseStub map;
-    void FUN_00e946b0();
-    void FUN_00e98710();
+    void NiStaticGeometryGroup_Purge();
+    void NiGeometryGroup_Destructor();
     void* Destroy(unsigned int);
 };
 // Resets vtables, clears the map at offset 12, frees its buffer, calls cleanup, and optionally deletes the object.
@@ -101,14 +101,14 @@ struct NiStaticGeometryGroup
 void* NiStaticGeometryGroup::Destroy(unsigned int flag)
 {
     vtbl = (void*)&DAT_010f0fd4;
-    FUN_00e946b0();
+    NiStaticGeometryGroup_Purge();
     NiTMapBaseStub* pSets = (NiTMapBaseStub*)((char*)this + 12);
     pSets->vtbl = (void*)&DAT_010f0fb4;
     pSets->RemoveAll();
     pSets->vtbl = (void*)&DAT_010f0f94;
     pSets->RemoveAll();
     _NiFreeAlias(pSets->unk8);
-    FUN_00e98710();
+    NiGeometryGroup_Destructor();
     if (flag & 1)
         _delete(this, 0x1c);
     return this;
@@ -232,8 +232,9 @@ __declspec(noinline) FUN_00e94ab0::FUN_00e94ab0()
     unk18 = 0;
 }
 // @fnv 0x00e94c00
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiStaticGeometryGroup::Create | NiStaticGeometryGroup.obj | tesv_win, caller_sim, low
-FUN_00e94ab0* __cdecl FUN_00e94c00()
+FUN_00e94ab0* __cdecl NiStaticGeometryGroup_Create()
 {
     return new FUN_00e94ab0;
 }
@@ -256,7 +257,7 @@ struct GeomMap
 };
 
 // @fnv 0x00e946b0
-void NiStaticGeometryGroup::FUN_00e946b0()
+void NiStaticGeometryGroup::NiStaticGeometryGroup_Purge()
 {
     GeomMapNode* pFirstNode = 0;
     GeomMap* pMap = (GeomMap*)&map;
@@ -415,7 +416,7 @@ bool __cdecl FUN_0043b300(const S_00e948f0_Rtti* r, S_00e948f0_Obj* o);
 
 struct S_00e948f0_Holder
 {
-    void FUN_00e98730(S_00e948f0_Data* d);
+    void NiGeometryGroup_AddObject(S_00e948f0_Data* d);
     void InitData(S_00e948f0_Obj* p1, int p2, S_00e948f0_Y* p3);
 };
 
@@ -483,7 +484,7 @@ void S_00e948f0_Holder::InitData(S_00e948f0_Obj* apObj, int aiUnused, S_00e948f0
         flags |= 0x200000;
     }
     d->m_flags = (t << 24) | flags;
-    FUN_00e98730(d);
+    NiGeometryGroup_AddObject(d);
 }
 
 extern int DAT_011c0ce0;
@@ -563,7 +564,7 @@ struct FUN_00b57ea0_cls
 };
 struct FUN_00e94650_cls
 {
-    VbNode* FUN_00e94650(unsigned int size, bool flag);
+    VbNode* NiVBSet_AllocateChip(unsigned int size, bool flag);
 };
 void* __cdecl NiVBSet_Create(unsigned int a, void* b, unsigned int key, unsigned int usage, unsigned int c);
 
@@ -624,7 +625,7 @@ struct FUN_00e94c20_cls
     VbNode* GetOrCreateNode(VbDesc* d, unsigned int idx);
 };
 
-// Looks up or creates a VbNode, calls FUN_00e94650 with vertex-count times stride and count>1, then stores a quotient in d->m_38.
+// Looks up or creates a VbNode, calls NiVBSet_AllocateChip with vertex-count times stride and count>1, then stores a quotient in d->m_38.
 // @fnv 0x00e94c20
 // pdb: NiStaticGeometryGroup::CreateChip | NiStaticGeometryGroup.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: pkBuffData, uiStream
@@ -652,12 +653,12 @@ VbNode* FUN_00e94c20_cls::GetOrCreateNode(VbDesc* apDesc, unsigned int uiStrideI
         ((FUN_00b57ea0_cls*)&owner->map)->InsertOrUpdate(key, object);
     }
     unsigned int count = apDesc->GetCount();
-    VbNode* r = ((FUN_00e94650_cls*)object)->FUN_00e94650(apDesc->GetVertexCount() * stride, count > 1);
+    VbNode* r = ((FUN_00e94650_cls*)object)->NiVBSet_AllocateChip(apDesc->GetVertexCount() * stride, count > 1);
     apDesc->m_38 = r->m_0c / stride;
     return r;
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int n);
+void* __cdecl NiMemObject_OperatorNew(unsigned int n);
 void __cdecl FUN_00e941a0(void* object);
 struct S00e94b80_Unknown
 {
@@ -671,7 +672,7 @@ struct S00e94b80_Heap
 static S00e94b80_Heap s00e94b80_heap;
 inline void* operator new(unsigned int n, S00e94b80_Heap) throw()
 {
-    return FUN_00aa13e0(n);
+    return NiMemObject_OperatorNew(n);
 }
 // Allocates a FUN_00e94b00, assigns its fields, AddRefs b when nonnull, releases the prior stored pointer otherwise, and calls FUN_00e941a0.
 // @fnv 0x00e94b80

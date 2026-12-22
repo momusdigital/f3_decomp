@@ -29,7 +29,7 @@ class KFModel
 {
   public:
     void FUN_0044b050();
-    void FUN_0044b010();
+    void BGSDestructibleObjectForm_IsDestructible();
 };
 
 class LoadedFile

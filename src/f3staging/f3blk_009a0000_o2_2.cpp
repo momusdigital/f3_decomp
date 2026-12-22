@@ -21,7 +21,7 @@ struct Array_5e00 {
 struct Key_5e00 {
     int value;
 };
-void __cdecl FUN_00a2a560(Array_5e00* arr) throw();
+void __cdecl hkAgent1nMachine_Create(Array_5e00* arr) throw();
 class Base_5e00 {
 public:
     virtual ~Base_5e00() throw();
@@ -49,12 +49,12 @@ FUN_009b5e00::FUN_009b5e00(int p1, int p2, const Key_5e00& k, int userData) : Ba
     key = k;
     a.setZero4();
     b.setZero4();
-    FUN_00a2a560(&arr);
+    hkAgent1nMachine_Create(&arr);
 }
 }   // namespace f3m_009b5e00
 
 // @f3 0x009a7f50
-// Proposed name (inferred, medium confidence): hkpTriSampledHeightFieldCollection::getChildShape
+// name: inferred, medium confidence: hkpTriSampledHeightFieldCollection::getChildShape
 #include <new>
 namespace f3m_009a7f50 {
 namespace HeightTriangles2051 {
@@ -93,15 +93,15 @@ struct Root {
     const HeightField* heightField;
 
 };
-__declspec(noinline) const HeightField* __fastcall FUN_009a7e90(const Root* owner){return owner->heightField;}
+__declspec(noinline) const HeightField* __fastcall hkpTriSampledHeightFieldCollection_getHeightFieldShape(const Root* owner){return owner->heightField;}
 struct Container {
     unsigned int unk00,unk04,unk08,unk0C;
     float radius;
-    const Triangle* FUN_009a7f50(unsigned int,void*)const;
+    const Triangle* hkpTriSampledHeightFieldCollection_getChildShape(unsigned int,void*)const;
 };
-const Triangle* Container::FUN_009a7f50(unsigned int key,void* buffer)const {
+const Triangle* Container::hkpTriSampledHeightFieldCollection_getChildShape(unsigned int key,void* buffer)const {
     const Root* owner=reinterpret_cast<const Root*>(reinterpret_cast<const char*>(this)-16);
-    const HeightField* field=FUN_009a7e90(owner);
+    const HeightField* field=hkpTriSampledHeightFieldCollection_getHeightFieldShape(owner);
     int x=(key>>1)&0x7fff;
     int z=key>>16;
     Triangle* result=new(buffer)Triangle(radius);
@@ -138,7 +138,7 @@ struct Shape {
     unsigned short memoryFlags;short references;unsigned int userData,type;
     Shape(unsigned int t):references(1),userData(0),type(t){}
 };
-__declspec(nothrow) float __cdecl FUN_00a09ce0();
+__declspec(nothrow) float __cdecl hkpSampledHeightFieldShape_Constructor();
 struct Height:Shape {
     int xResolution,zResolution;float center;unsigned char projection,unk1D,unk1E,unk1F;
     Quad scale,inverse,offset,extents;
@@ -154,7 +154,7 @@ Height::Height(const Info& ci):Shape(14){
     else center=(ci.maxHeight+ci.minHeight)*0.5*ci.scale.y;
     scale=ci.scale;
     inverse.Set(1.0f/ci.scale.x,1.0f/ci.scale.y,1.0f/ci.scale.z);
-    Quad corrected;corrected.SetMul(FUN_00a09ce0(),scale);corrected.y=0.0f;offset=corrected;
+    Quad corrected;corrected.SetMul(hkpSampledHeightFieldShape_Constructor(),scale);corrected.y=0.0f;offset=corrected;
 }
 }
 }   // namespace f3m_009a5fa0
@@ -473,11 +473,11 @@ struct PairFinder
     int m_uiItemCount;
     N9a1000::hkArray<int> m_aiIndexedValues;
     bool m_flag;
-    hkBool FUN_009a1000(BoxSet* boxes, N9a1000::hkObjectArray<PairRecord>* out);
+    hkBool hkaDetectRagdollPenetration_detectPenetration(BoxSet* boxes, N9a1000::hkObjectArray<PairRecord>* out);
 };
 
 // pdb: hkaDetectRagdollPenetration::detectPenetration | hkaDetectRagdollPenetration.obj | tesv_win, objrun, medium
-hkBool PairFinder::FUN_009a1000(BoxSet* boxes, N9a1000::hkObjectArray<PairRecord>* out)
+hkBool PairFinder::hkaDetectRagdollPenetration_detectPenetration(BoxSet* boxes, N9a1000::hkObjectArray<PairRecord>* out)
 {
     out->m_array.m_size = 0;
     if (!m_flag)
@@ -574,14 +574,14 @@ struct Simplex {
     unsigned char dimensionA,dimensionB;
     Nibbles nibbles;
 };
-struct AgentBase {void FUN_009d1460(int,int,int,Simplex*);};
-struct Agent:AgentBase {void FUN_009b7580(int,int,int,Simplex*);};
+struct AgentBase {void hkpShapeCollectionAgent_processCollision(int,int,int,Simplex*);};
+struct Agent:AgentBase {void hkpSymmetricAgentLinearCast_processCollision_2(int,int,int,Simplex*);};
 // pdb: hkpSymmetricAgentLinearCast<hkpShapeCollectionAgent>::processCollision | hkpBvTreeStreamAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, result
-void Agent::FUN_009b7580(int a,int b,int c,Simplex* out) {
+void Agent::hkpSymmetricAgentLinearCast_processCollision_2(int a,int b,int c,Simplex* out) {
     Vertex* vertex=out->cursor;
     float oldDistance=out->distance;
-    AgentBase::FUN_009d1460(b,a,c,out);
+    AgentBase::hkpShapeCollectionAgent_processCollision(b,a,c,out);
     for(;vertex<out->cursor;++vertex) {
         Vec4 multiplier; multiplier.SetAll(vertex->pointB.w);
         vertex->pointA.AddScaled(multiplier,vertex->pointB);
@@ -660,20 +660,20 @@ struct Simplex2358
 };
 struct AgentBase2358
 {
-    void FUN_009bdcf0(int a, int b, int context, Simplex2358* simplex);
+    void hkpConvexListAgent_processCollision(int a, int b, int context, Simplex2358* simplex);
 };
 struct Agent2358 : AgentBase2358
 {
-    void FUN_009beb30(int a, int b, int context, Simplex2358* simplex);
+    void hkpSymmetricAgentLinearCast_processCollision_5(int a, int b, int context, Simplex2358* simplex);
 };
 
 // pdb: hkpSymmetricAgentLinearCast<hkpConvexListAgent>::processCollision | hkpConvexListAgent.obj | fnv360_0822_retail, vtable_prefix, high
 // pdb params: bodyA, bodyB, input, result
-void Agent2358::FUN_009beb30(int a, int b, int context, Simplex2358* simplex)
+void Agent2358::hkpSymmetricAgentLinearCast_processCollision_5(int a, int b, int context, Simplex2358* simplex)
 {
     Vertex2358* vertex = simplex->end;
     float oldDistance = simplex->distance;
-    AgentBase2358::FUN_009bdcf0(b, a, context, simplex);
+    AgentBase2358::hkpConvexListAgent_processCollision(b, a, context, simplex);
     for (; vertex < simplex->end; ++vertex)
     {
         Vector2358 factor;
@@ -712,11 +712,11 @@ void Agent2358::FUN_009beb30(int a, int b, int context, Simplex2358* simplex)
 namespace f3m_009bada0 {
 struct ScratchBlock;
 struct ScratchOwner { void AddEntry(ScratchBlock* block, int a, int b); };
-void FUN_00da6fd0(void* p);
+void hkListAgent3_initAgentFunc(void* p);
 
 // pdb: hkpCollectionAgent3::registerAgent3 | hkpCollectionAgent3.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: dispatcher
-void FUN_009bada0(ScratchOwner* owner)
+void hkpCollectionAgent3_registerAgent3(ScratchOwner* owner)
 {
     __declspec(align(16)) struct
     {
@@ -733,7 +733,7 @@ void FUN_009bada0(ScratchOwner* owner)
     f.unk20 = 0;
     f.unk24 = 0;
     f.unk28 = 0;
-    FUN_00da6fd0(&f.unk00);
+    hkListAgent3_initAgentFunc(&f.unk00);
     owner->AddEntry((ScratchBlock*)&f.unk00, -1, 10);
 }
 }   // namespace f3m_009bada0
@@ -791,7 +791,7 @@ void __cdecl hkpHeightFieldAgent_staticLinearCast(void* a1, void* a2, void* a3, 
 
 // pdb: hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>::staticLinearCast | hkpHeightFieldAgent.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void __cdecl FUN_009bc4d0(void* a1, void* a2, F3CastInput* input, int a4, int a5)
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_2(void* a1, void* a2, F3CastInput* input, int a4, int a5)
 {
     F3CastInput copiedInput;
 
@@ -816,6 +816,7 @@ void __cdecl FUN_009bc4d0(void* a1, void* a2, F3CastInput* input, int a4, int a5
 }   // namespace f3m_009bc4d0
 
 // @f3 0x009b7110
+// name: medium confidence, the symbol link and a separate reading agree
 extern char F3SymAgentFlipCastVt;
 namespace f3m_009b7110 {
 // Wrapper around hkpBvTreeAgent_staticLinearCast (void(void*,void*,void*,void*,void*)): copies a 112-byte cast input,
@@ -857,7 +858,7 @@ struct F3CastInput
 void hkpBvTreeAgent_staticLinearCast(void*, void*, void*, void*, void*);
 
 // pdb: hkpSymmetricAgentLinearCast<class hkpBvTreeAgent>::staticLinearCast | hkpBvTreeStreamAgent.obj | tesv_win, caller_sim, low
-void FUN_009b7110(void* a1, void* a2, F3CastInput* p, int a4, int a5)
+void hkpSymmetricAgentLinearCast_staticLinearCast(void* a1, void* a2, F3CastInput* p, int a4, int a5)
 {
     F3CastInput in = *p;
     in.m_dir.x = -p->m_dir.x;
@@ -947,7 +948,7 @@ HK_ASSERT_OBJECT_SIZE_OK_FUNC_t& HK_ASSERT_OBJECT_SIZE_OK_FUNC_t::FUN_009bd090(c
 namespace f3m_009be8a0 {
 // pdb: hkpSymmetricAgentLinearCast<hkpConvexListAgent>::staticLinearCast | hkpConvexListAgent.obj | fnv360_0822_retail, objrun, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
-namespace Task9be8{struct Vector{__declspec(align(16)) float x;float y,z,w;};struct Transform{Vector v00,v10,v20,v30,v40,v50,v60;};extern float DAT_00de6e60;extern int DAT_00e7e9c8;struct Query{void*methods;float tolerance;int unk08;int unk0c;Vector position;void*target;int unk24;int unk28;int unk2c;Query(const Vector&v,void*p):methods(&DAT_00e7e9c8),tolerance(DAT_00de6e60),position(v),target(p){}};void __cdecl hkpConvexListAgent_staticLinearCast(void*,void*,Transform*,Query*,Query*);void __cdecl FUN_009be8a0(void*a,void*b,const Transform*source,void*first,void*second){Transform inverse=*source;inverse.v50.x=-source->v50.x;inverse.v50.y=-source->v50.y;inverse.v50.z=-source->v50.z;inverse.v50.w=-source->v50.w;Query left(source->v50,first);if(second){Query right(source->v50,second);hkpConvexListAgent_staticLinearCast(b,a,&inverse,&left,&right);}else hkpConvexListAgent_staticLinearCast(b,a,&inverse,&left,0);}}
+namespace Task9be8{struct Vector{__declspec(align(16)) float x;float y,z,w;};struct Transform{Vector v00,v10,v20,v30,v40,v50,v60;};extern float DAT_00de6e60;extern int DAT_00e7e9c8;struct Query{void*methods;float tolerance;int unk08;int unk0c;Vector position;void*target;int unk24;int unk28;int unk2c;Query(const Vector&v,void*p):methods(&DAT_00e7e9c8),tolerance(DAT_00de6e60),position(v),target(p){}};void __cdecl hkpConvexListAgent_staticLinearCast(void*,void*,Transform*,Query*,Query*);void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_4(void*a,void*b,const Transform*source,void*first,void*second){Transform inverse=*source;inverse.v50.x=-source->v50.x;inverse.v50.y=-source->v50.y;inverse.v50.z=-source->v50.z;inverse.v50.w=-source->v50.w;Query left(source->v50,first);if(second){Query right(source->v50,second);hkpConvexListAgent_staticLinearCast(b,a,&inverse,&left,&right);}else hkpConvexListAgent_staticLinearCast(b,a,&inverse,&left,0);}}
 }   // namespace f3m_009be8a0
 
 // @f3 0x009be680
@@ -956,10 +957,10 @@ namespace f3m_009be680 {
 namespace Forward409{
 struct Vec{float x,y,z,w;};struct __declspec(align(16)) Input{Vec a,b,c,d,e,vector,g;};
 struct __declspec(align(16)) Shape{void*vtable;float radius;unsigned int unk08,unk0c;Vec vector;void*object;__forceinline Shape(const Vec&v,void*o){vtable=&DAT_00e7e9c8;radius=DAT_00de6e60;vector=v;object=o;}};
-void __cdecl FUN_009d1840(void*,void*,Input*,Shape*,Shape*);
+void __cdecl hkpShapeCollectionAgent_staticLinearCast(void*,void*,Input*,Shape*,Shape*);
 // pdb: hkpSymmetricAgentLinearCast<hkpShapeCollectionAgent>::staticLinearCast | hkpConvexListAgent.obj | fnv360_0822_retail, call_seq, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void __cdecl FUN_009be680(void*a,void*b,Input*input,void*object,void*optional){Input copy=*input;copy.vector.x=-input->vector.x;copy.vector.y=-input->vector.y;copy.vector.z=-input->vector.z;copy.vector.w=-input->vector.w;Shape first(input->vector,object);if(optional){Shape second(input->vector,optional);FUN_009d1840(b,a,&copy,&first,&second);}else FUN_009d1840(b,a,&copy,&first,0);}
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_3(void*a,void*b,Input*input,void*object,void*optional){Input copy=*input;copy.vector.x=-input->vector.x;copy.vector.y=-input->vector.y;copy.vector.z=-input->vector.z;copy.vector.w=-input->vector.w;Shape first(input->vector,object);if(optional){Shape second(input->vector,optional);hkpShapeCollectionAgent_staticLinearCast(b,a,&copy,&first,&second);}else hkpShapeCollectionAgent_staticLinearCast(b,a,&copy,&first,0);}
 }
 
 
@@ -990,12 +991,12 @@ struct Filter : Collector {
 };
 }
 struct Agent2840 {
-    void FUN_009ba6b0(int a, int b, const task2840::Body* body, task2840::Filter* f1, task2840::Filter* f2);
-    void FUN_009baa10(int a, int b, const task2840::Body* body, void* p1, void* p2);
+    void hkpBvTreeAgent_linearCast(int a, int b, const task2840::Body* body, task2840::Filter* f1, task2840::Filter* f2);
+    void hkpSymmetricAgent_linearCast_3(int a, int b, const task2840::Body* body, void* p1, void* p2);
 };
 // pdb: hkpSymmetricAgent<hkpMoppAgent>::linearCast | hkpMoppAgent.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void Agent2840::FUN_009baa10(int a, int b, const task2840::Body* body, void* p1, void* p2)
+void Agent2840::hkpSymmetricAgent_linearCast_3(int a, int b, const task2840::Body* body, void* p1, void* p2)
 {
     task2840::Body c = *body;
     c.v.x = -body->v.x;
@@ -1005,9 +1006,9 @@ void Agent2840::FUN_009baa10(int a, int b, const task2840::Body* body, void* p1,
     task2840::Filter f1(body->v, p1);
     if (p2) {
         task2840::Filter f2(body->v, p2);
-        FUN_009ba6b0(b, a, &c, &f1, &f2);
+        hkpBvTreeAgent_linearCast(b, a, &c, &f1, &f2);
     } else {
-        FUN_009ba6b0(b, a, &c, &f1, 0);
+        hkpBvTreeAgent_linearCast(b, a, &c, &f1, 0);
     }
 }
 }   // namespace f3m_009baa10
@@ -1034,12 +1035,12 @@ struct Filter : Collector {
 };
 }
 struct C9b76e0 {
-    void FUN_009b5c80(int a, int b, const n9b76e0::Body* body, n9b76e0::Filter* f1, n9b76e0::Filter* f2);
-    void FUN_009b76e0(int a, int b, const n9b76e0::Body* body, void* p1, void* p2);
+    void hkpBvTreeStreamAgent_linearCast(int a, int b, const n9b76e0::Body* body, n9b76e0::Filter* f1, n9b76e0::Filter* f2);
+    void hkpSymmetricAgent_linearCast(int a, int b, const n9b76e0::Body* body, void* p1, void* p2);
 };
 // pdb: hkpSymmetricAgent<hkpBvTreeStreamAgent>::linearCast | hkpBvTreeStreamAgent.obj | fnv360_0721_beta, vtable, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void C9b76e0::FUN_009b76e0(int a, int b, const n9b76e0::Body* body, void* p1, void* p2)
+void C9b76e0::hkpSymmetricAgent_linearCast(int a, int b, const n9b76e0::Body* body, void* p1, void* p2)
 {
     n9b76e0::Body c = *body;
     c.v.x = -body->v.x;
@@ -1049,9 +1050,9 @@ void C9b76e0::FUN_009b76e0(int a, int b, const n9b76e0::Body* body, void* p1, vo
     n9b76e0::Filter f1(body->v, p1);
     if (p2) {
         n9b76e0::Filter f2(body->v, p2);
-        FUN_009b5c80(b, a, &c, &f1, &f2);
+        hkpBvTreeStreamAgent_linearCast(b, a, &c, &f1, &f2);
     } else {
-        FUN_009b5c80(b, a, &c, &f1, 0);
+        hkpBvTreeStreamAgent_linearCast(b, a, &c, &f1, 0);
     }
 }
 }   // namespace f3m_009b76e0
@@ -1083,10 +1084,10 @@ struct Output {
     unsigned char countA,countB;
     struct {unsigned char low:4; unsigned char high:4;} flags;
 };
-struct S009bc5d0_Agent { void hkpHeightFieldAgent_processCollision(void*,void*,void*,Output*); void FUN_009bc5d0(void* first,void* second,void* context,Output* output); };
+struct S009bc5d0_Agent { void hkpHeightFieldAgent_processCollision(void*,void*,void*,Output*); void hkpSymmetricAgentLinearCast_processCollision_4(void* first,void* second,void* context,Output* output); };
 // pdb: hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>::processCollision | hkpHeightFieldAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, result
-void S009bc5d0_Agent::FUN_009bc5d0(void* first,void* second,void* context,Output* output) {
+void S009bc5d0_Agent::hkpSymmetricAgentLinearCast_processCollision_4(void* first,void* second,void* context,Output* output) {
     Contact* begin=output->end;
     float oldDistance=output->distance;
     hkpHeightFieldAgent_processCollision(second,first,context,output);
@@ -1194,7 +1195,7 @@ struct S009ba7e0_Rot : hkVector4
 
 // pdb: hkpBvTreeAgent::calcAabbLinearCast | hkpBvTreeAgent.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: bodyA, bodyB, input, aabbOut
-void __cdecl FUN_009ba7e0(const S009ba7e0_Body* a, const S009ba7e0_Body* b, const S009ba7e0_Input* input, hkAabb* out)
+void __cdecl hkpBvTreeAgent_calcAabbLinearCast(const S009ba7e0_Body* a, const S009ba7e0_Body* b, const S009ba7e0_Input* input, hkAabb* out)
 {
     hkTransform composed;
     composed.FUN_00925300(b->transform, a->transform);
@@ -1222,6 +1223,7 @@ void __cdecl FUN_009ba7e0(const S009ba7e0_Body* a, const S009ba7e0_Body* b, cons
 }   // namespace f3m_009ba7e0
 
 // @f3 0x009a1cc0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_009a1cc0 {
 __declspec(align(16)) struct hkVector4_9a1cc0
 {
@@ -1274,10 +1276,10 @@ struct hkpMovingSurfaceModifier_9a1cc0
     int unk18;
     int unk1c;
     hkVector4_9a1cc0 m_velocity;
-    void FUN_009a1cc0(const hkContactPoint_9a1cc0& cp, void* a, void* b, void* c, hkVector4_9a1cc0& velOut);
+    void hkpCenterOfMassChangerModifierConstraintAtom_collisionResponseBeginCallback(const hkContactPoint_9a1cc0& cp, void* a, void* b, void* c, hkVector4_9a1cc0& velOut);
 };
 // pdb: hkpCenterOfMassChangerModifierConstraintAtom::collisionResponseBeginCallback | hkpConstraintAtom.obj | tesv_win, objrun_sim, low
-void hkpMovingSurfaceModifier_9a1cc0::FUN_009a1cc0(const hkContactPoint_9a1cc0& cp, void* a, void* b, void* c, hkVector4_9a1cc0& velOut)
+void hkpMovingSurfaceModifier_9a1cc0::hkpCenterOfMassChangerModifierConstraintAtom_collisionResponseBeginCallback(const hkContactPoint_9a1cc0& cp, void* a, void* b, void* c, hkVector4_9a1cc0& velOut)
 {
     hkVector4_9a1cc0 vel = m_velocity;
     vel.subMul4(vel.dot3(cp.m_separatingNormal), vel);
@@ -1286,7 +1288,7 @@ void hkpMovingSurfaceModifier_9a1cc0::FUN_009a1cc0(const hkContactPoint_9a1cc0& 
 }   // namespace f3m_009a1cc0
 
 // @f3 0x009a1f90
-// Proposed name (inferred, medium confidence): hkpCapsuleShape::getSupportingVertex
+// name: inferred, medium confidence: hkpCapsuleShape::getSupportingVertex
 namespace f3m_009a1f90 {
 namespace f3m_009a1f90 {
 
@@ -1312,10 +1314,10 @@ struct LineSegment {
     int unk1c;
     hkVector4 m_start;
     hkVector4 m_end;
-    void FUN_009a1f90(const hkVector4& direction, hkVector4& supportOut);
+    void hkpCapsuleShape_getSupportingVertex(const hkVector4& direction, hkVector4& supportOut);
 };
 
-void LineSegment::FUN_009a1f90(const hkVector4& direction, hkVector4& supportOut)
+void LineSegment::hkpCapsuleShape_getSupportingVertex(const hkVector4& direction, hkVector4& supportOut)
 {
     hkVector4 diff;
     diff.setSub4(m_end, m_start);
@@ -1578,12 +1580,12 @@ using namespace f3m_009b7ce0;
 struct hkpSymmetricAgentStandIn9b7
 {
     void hkpBvTreeAgent_processCollision(const void* bodyA, const void* bodyB, const void* input, hkpProcessCollisionOutput* result);
-    void FUN_009b7ce0(const void* bodyA, const void* bodyB, const void* input, hkpProcessCollisionOutput* result);
+    void hkpSymmetricAgentLinearCast_processCollision_3(const void* bodyA, const void* bodyB, const void* input, hkpProcessCollisionOutput* result);
 };
 
 // pdb: hkpSymmetricAgentLinearCast<hkpMoppAgent>::processCollision | hkpMoppAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, result
-void hkpSymmetricAgentStandIn9b7::FUN_009b7ce0(const void* bodyA, const void* bodyB, const void* input,
+void hkpSymmetricAgentStandIn9b7::hkpSymmetricAgentLinearCast_processCollision_3(const void* bodyA, const void* bodyB, const void* input,
                                             hkpProcessCollisionOutput* result)
 {
     hkpProcessCdPoint* p = result->m_firstFreeContactPoint;
@@ -1601,7 +1603,7 @@ void hkpSymmetricAgentStandIn9b7::FUN_009b7ce0(const void* bodyA, const void* bo
 }   // namespace f3m_009b7ce0
 
 // @f3 0x009a83f0
-// Proposed name (inferred, medium confidence): hkpTriSampledHeightFieldBvTreeShape::queryAabb
+// name: inferred, medium confidence: hkpTriSampledHeightFieldBvTreeShape::queryAabb
 namespace f3m_009a83f0 {
 struct Vec9 { float x,y,z,w; __forceinline unsigned bits(int i) const { return *(const unsigned*)((const char*)this+i*4); }
  __forceinline void setAdd(const Vec9& a,const Vec9& b) { x=a.x+b.x;y=a.y+b.y;z=a.z+b.z;w=a.w+b.w; }
@@ -1621,15 +1623,15 @@ struct Height9 {
  float scaledHeight(int x,int z) const { float raw=height(x,z); return unk24*raw; }
 };
 struct Collection9 { int unk00,unk04,unk08,unk0c,unk10,unk14; Height9* hf; int unk1c; float radius;
- __declspec(noinline) Height9* FUN_009a7e90() const;
+ __declspec(noinline) Height9* hkpTriSampledHeightFieldCollection_getHeightFieldShape() const;
 };
 struct Tree9 { int unk00,unk04,unk08,unk0c,unk10; Collection9* child; int unk18; bool m_bCheckHeightFieldBounds;
  __declspec(noinline) Collection9* FUN_009a82b0() const;
- unsigned FUN_009a83f0(const Aabb9& in, unsigned* hits,int maxNumKeys) const;
+ unsigned hkpTriSampledHeightFieldBvTreeShape_queryAabb(const Aabb9& in, unsigned* hits,int maxNumKeys) const;
 };
 Collection9* Tree9::FUN_009a82b0() const { return child; }
-unsigned Tree9::FUN_009a83f0(const Aabb9& in, unsigned* hits,int maxNumKeys) const {
- const Height9* hf=FUN_009a82b0()->FUN_009a7e90();
+unsigned Tree9::hkpTriSampledHeightFieldBvTreeShape_queryAabb(const Aabb9& in, unsigned* hits,int maxNumKeys) const {
+ const Height9* hf=FUN_009a82b0()->hkpTriSampledHeightFieldCollection_getHeightFieldShape();
  float positive=FUN_009a82b0()->radius;
  float negative=-FUN_009a82b0()->radius;
  Aabb9 aabb;
@@ -1799,7 +1801,7 @@ struct Collector {
 };
 struct Agent {
     void hkpBvTreeStreamAgent_processCollision(int a, int b, int c, Collector* o);
-    void FUN_009b7380(int p1, int p2, int p3, Collector* o);
+    void hkpSymmetricAgentLinearCast_processCollision(int p1, int p2, int p3, Collector* o);
 };
 }
 
@@ -1807,7 +1809,7 @@ struct Agent {
 // (and, when the stored result changed, the collector's own direction and index data) around.
 // pdb: hkpSymmetricAgentLinearCast<hkpBvTreeStreamAgent>::processCollision | hkpBvTreeStreamAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, result
-void f3m_009b7380::Agent::FUN_009b7380(int p1, int p2, int p3, f3m_009b7380::Collector* o)
+void f3m_009b7380::Agent::hkpSymmetricAgentLinearCast_processCollision(int p1, int p2, int p3, f3m_009b7380::Collector* o)
 {
     using namespace f3m_009b7380;
     RootCdPoint* e = o->end;
@@ -1906,14 +1908,14 @@ struct ProcessOutput {
 };
 struct SymmetricAgent {
     void hkpListAgent_processCollision(int bodyA, int bodyB, int input, ProcessOutput* result);
-    void FUN_009bf2b0(int bodyA, int bodyB, int input, ProcessOutput* result);
+    void hkpSymmetricAgentLinearCast_processCollision_6(int bodyA, int bodyB, int input, ProcessOutput* result);
 };
 }
 using namespace N9bf2b0;
 
 // pdb: hkpSymmetricAgentLinearCast<hkpListAgent>::processCollision | hkpListAgent.obj | fnv360_0822_retail, objrun, high
 // pdb params: bodyA, bodyB, input, result
-void SymmetricAgent::FUN_009bf2b0(int bodyA, int bodyB, int input, ProcessOutput* result) {
+void SymmetricAgent::hkpSymmetricAgentLinearCast_processCollision_6(int bodyA, int bodyB, int input, ProcessOutput* result) {
     ProcessPoint* pp = result->m_firstFree;
     float oldTime = result->m_toiTime;
     hkpListAgent_processCollision(bodyB, bodyA, input, result);
@@ -2285,12 +2287,12 @@ template <class ENUM, class TYPE> struct hkEnum
 struct hkArrayUtil
 {
     // grows the array to at least iNumElem elements
-    static void __cdecl FUN_00901e90(void* pvArray, int iNumElem, int iSizeElem);
+    static void __cdecl hkArrayUtil__reserve(void* pvArray, int iNumElem, int iSizeElem);
     // grows the array for one more element
-    static void __cdecl FUN_00901f10(void* pvArray, int iSizeElem);
+    static void __cdecl hkArrayUtil__reserveMore(void* pvArray, int iSizeElem);
 };
 // moves iNumBytes bytes, overlapping ranges allowed
-void __cdecl FUN_009234f0(void* pvDst, const void* pvSrc, int iNumBytes);
+void __cdecl hkString_memMove(void* pvDst, const void* pvSrc, int iNumBytes);
 
 template <class T> struct hkArray
 {
@@ -2304,13 +2306,13 @@ template <class T> struct hkArray
     void reserve(int n)
     {
         if (getCapacity() < n)
-            hkArrayUtil::FUN_00901e90(this, n, sizeof(T));
+            hkArrayUtil::hkArrayUtil__reserve(this, n, sizeof(T));
     }
     void setSizeUnchecked(int n) { m_size = n; }
     void pushBack(const T& t)
     {
         if (m_size == getCapacity())
-            hkArrayUtil::FUN_00901f10(this, sizeof(T));
+            hkArrayUtil::hkArrayUtil__reserveMore(this, sizeof(T));
         m_data[m_size++] = t;
     }
 };
@@ -2325,7 +2327,7 @@ template <class T> struct hkSmallArray
     hkUint16 getCapacity() const { return m_capacityAndFlags & 0x3fff; }
     T& operator[](int i) { return m_data[i]; }
     // inserts t before element i
-    void FUN_009a9b10(int i, const T& t);
+    void hkSmallArray_insertAt_2(int i, const T& t);
 };
 
 struct hkpConstraintAtom
@@ -2378,7 +2380,7 @@ enum ConstraintPriority
 };
 
 // adds the modifier atoms' sizes to cinfo and returns their callback request bits
-hkUint8 __cdecl FUN_009a1f20(hkpModifierConstraintAtom* pkModifier, hkpConstraintData::ConstraintInfo& cinfo);
+hkUint8 __cdecl hkpModifierConstraintAtom_addAllModifierDataToConstraintInfo(hkpModifierConstraintAtom* pkModifier, hkpConstraintData::ConstraintInfo& cinfo);
 
 struct hkpWorld;
 struct hkpEntity;
@@ -2389,7 +2391,7 @@ struct hkpSimulationIsland
     int m_numConstraints;
 
     // hkpConstraintOwner's bookkeeping of a new constraint's sizes (hkpConstraintOwner_addConstraintInfo in the project's names)
-    void FUN_00929b70(hkpConstraintInstance* pkConstraint, const hkpConstraintData::ConstraintInfo& cinfo);
+    void hkpConstraintOwner_addConstraintInfo_2(hkpConstraintInstance* pkConstraint, const hkpConstraintData::ConstraintInfo& cinfo);
 };
 
 __declspec(align(16)) struct hkConstraintInternal
@@ -2459,7 +2461,7 @@ struct hkpConstraintInstance
 };
 
 // merges the simulation islands of the two entities
-void __cdecl FUN_00928630(hkpWorld* pkWorld, hkpEntity* pkEntityA, hkpEntity* pkEntityB);
+void __cdecl hkpWorldOperationUtil_mergeIslands(hkpWorld* pkWorld, hkpEntity* pkEntityA, hkpEntity* pkEntityB);
 
 // pdb: hkpWorldConstraintUtil::addConstraint | hkpWorldConstraintUtil.obj | fnv360_0822_retail, call_seq + bridge(call_seq|call_seq) + skyrim(call_gap_sim), high
 void __cdecl hkpWorldConstraintUtil_addConstraint(hkpWorld* world, hkpConstraintInstance* constraint)
@@ -2489,7 +2491,7 @@ void __cdecl hkpWorldConstraintUtil_addConstraint(hkpWorld* world, hkpConstraint
     if (!ci.m_entities[0]->isFixed() && !ci.m_entities[1]->isFixed() &&
         ci.m_entities[0]->getSimulationIsland() != ci.m_entities[1]->getSimulationIsland())
     {
-        FUN_00928630(ci.m_entities[0]->getWorld(), ci.m_entities[0], ci.m_entities[1]);
+        hkpWorldOperationUtil_mergeIslands(ci.m_entities[0]->getWorld(), ci.m_entities[0], ci.m_entities[1]);
     }
 
     // the first entity is the master unless it is fixed
@@ -2513,13 +2515,13 @@ void __cdecl hkpWorldConstraintUtil_addConstraint(hkpWorld* world, hkpConstraint
         ci.m_callbackRequest = 2;
     }
     if (constraint->m_constraintModifiers)
-        ci.m_callbackRequest |= FUN_009a1f20(constraint->m_constraintModifiers, info);
+        ci.m_callbackRequest |= hkpModifierConstraintAtom_addAllModifierDataToConstraintInfo(constraint->m_constraintModifiers, info);
 
     ci.m_numSolverResults = 0;
     ci.m_numSolverElemTemps = 0;
     ci.m_sizeOfSchemas = 0;
     constraint->m_internal = &ci;
-    constraint->m_owner->FUN_00929b70(constraint, info);
+    constraint->m_owner->hkpConstraintOwner_addConstraintInfo_2(constraint, info);
 
     // the master's list is sorted by priority, then by the uids of the two entities
     hkSmallArray<hkConstraintInternal>& masters = masterEntity->m_constraintsMaster;
@@ -2547,7 +2549,7 @@ void __cdecl hkpWorldConstraintUtil_addConstraint(hkpWorld* world, hkpConstraint
     // the insert moves the entries behind insertPos, or all of them when the list has to grow:
     // every moved entry's instance gets its new address
     int firstChanged = numMasters < masters.getCapacity() ? insertPos : 0;
-    masters.FUN_009a9b10(insertPos, ci);
+    masters.hkSmallArray_insertAt_2(insertPos, ci);
     for (int i = firstChanged; i < masters.getSize(); i++)
     {
         hkConstraintInternal* moved = &masters[i];
@@ -2586,7 +2588,7 @@ void __cdecl hkpWorldConstraintUtil_addConstraint(hkpWorld* world, hkpConstraint
 
             // the rest of the buffer moves up by the new entry's size
             int restLen = runtimes.getSize() - internal->m_runtimeSize - (int)(position - runtimes.begin());
-            FUN_009234f0(position + internal->m_runtimeSize, position, restLen);
+            hkString_memMove(position + internal->m_runtimeSize, position, restLen);
             internal->m_runtime = (hkpConstraintRuntime*)position;
             offset += internal->m_runtimeSize;
 
@@ -4552,7 +4554,7 @@ public:
     };
 
     // aabbCast
-    void FUN_00a2e7f0(const hkpAabbCastInput& input, hkpCdPointCollector& castCollector, hkpCdPointCollector* startCollector);
+    void hkpMoppAabbCastVirtualMachine_aabbCast(const hkpAabbCastInput& input, hkpCdPointCollector& castCollector, hkpCdPointCollector* startCollector);
 
     int unk00[4];
     const void* m_code;
@@ -4611,7 +4613,7 @@ void __cdecl hkpMoppAgent_staticLinearCast(const hkpCdBody& bodyA, const hkpCdBo
         tol4.setAll(input.m_tolerance);
         ai.m_extents.add4(tol4);
     }
-    machine.FUN_00a2e7f0(ai, collector, startCollector);
+    machine.hkpMoppAabbCastVirtualMachine_aabbCast(ai, collector, startCollector);
 
     {
         hkMonitorStream& mStream = hkMonitorStream::getInstance();
@@ -5269,6 +5271,7 @@ void hkpMultiRayConvexAgent::hkpMultiRayConvexAgent_getClosestPoints(const hkpCd
 }   // namespace f3m_009bf5c0
 
 // @f3 0x009a7a80
+// name: inferred, medium confidence (two separate readings agree): hkAabbUtil::calcAabb
 #include <math.h>
 namespace f3m_009a7a80 {
 
@@ -5397,7 +5400,7 @@ struct hkAabb
     hkVector4 m_max;
 };
 
-void __cdecl FUN_009a7a80(const hkTransform& localToWorld, const hkVector4& halfExtents, const hkVector4& center, hkReal extraRadius, hkAabb& aabbOut)
+void __cdecl hkAabbUtil_calcAabb(const hkTransform& localToWorld, const hkVector4& halfExtents, const hkVector4& center, hkReal extraRadius, hkAabb& aabbOut)
 {
     hkVector4 he0;
     he0.setBroadcast(halfExtents, 0);
@@ -8852,6 +8855,7 @@ buildRigidBodyAccumulator:
 }   // namespace f3m_009abb20
 
 // @f3 0x009a52d0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 extern volatile int g_sink_009a52d0;
 namespace f3m_009a52d0 {
@@ -8991,10 +8995,10 @@ struct SimplexSolverInfo
     hkpSimplexSolverOutput* m_output;
 };
 
-void __cdecl FUN_009a46d0(void* info);
+void __cdecl hkSimplexSolverSortInfo(void* info);
 void __cdecl Opaque_009a52d0();
 
-static __declspec(noinline) void FUN_009a4d00(SimplexSolverInfo* info, const hkpSurfaceConstraintInfo* sci0,
+static __declspec(noinline) void hkSimplexSolverSolve2d(SimplexSolverInfo* info, const hkpSurfaceConstraintInfo* sci0,
     const hkpSurfaceConstraintInfo* sci1, const hkVector4* velocityIn, hkVector4* velocityOut)
 {
     velocityOut->w = 0.0f;
@@ -9003,7 +9007,7 @@ static __declspec(noinline) void FUN_009a4d00(SimplexSolverInfo* info, const hkp
 }
 
 // pdb: hkSimplexSolverSolve3d | hkpSimplexSolver.obj | tesv_win, call_dedup, low
-static __declspec(noinline) void FUN_009a52d0(SimplexSolverInfo* info, const hkpSurfaceConstraintInfo* sci0,
+static __declspec(noinline) void hkSimplexSolverSolve3d(SimplexSolverInfo* info, const hkpSurfaceConstraintInfo* sci0,
     const hkpSurfaceConstraintInfo* sci1, const hkpSurfaceConstraintInfo* sci2, int allowResort,
     const hkVector4* velocityIn, hkVector4* velocityOut)
 {
@@ -9046,7 +9050,7 @@ static __declspec(noinline) void FUN_009a52d0(SimplexSolverInfo* info, const hkp
     {
         if (allowResort)
         {
-            FUN_009a46d0((void*)info);
+            hkSimplexSolverSortInfo((void*)info);
             sci0 = info->m_supportPlanes[0].m_constraint;
             sci1 = info->m_supportPlanes[1].m_constraint;
             sci2 = info->m_supportPlanes[2].m_constraint;
@@ -9057,14 +9061,14 @@ static __declspec(noinline) void FUN_009a52d0(SimplexSolverInfo* info, const hkp
         info->m_output->m_planeInteractions[sci2 - info->m_input->m_constraints].m_touched = 1;
 
         int oldNum = info->m_numSupportPlanes;
-        FUN_009a4d00(info, sci0, sci1, velocityIn, velocityOut);
+        hkSimplexSolverSolve2d(info, sci0, sci1, velocityIn, velocityOut);
         if (oldNum == info->m_numSupportPlanes)
         {
-            FUN_009a4d00(info, sci0, sci2, velocityOut, velocityOut);
+            hkSimplexSolverSolve2d(info, sci0, sci2, velocityOut, velocityOut);
         }
         if (oldNum == info->m_numSupportPlanes)
         {
-            FUN_009a4d00(info, sci1, sci2, velocityOut, velocityOut);
+            hkSimplexSolverSolve2d(info, sci1, sci2, velocityOut, velocityOut);
         }
     }
     else
@@ -9083,7 +9087,7 @@ hkVector4* volatile g_velocityOut;
 
 void f3m_009a52d0_call()
 {
-    FUN_009a52d0(g_info, g_sci0, g_sci1, g_sci2, g_allowResort, g_velocityIn, g_velocityOut);
+    hkSimplexSolverSolve3d(g_info, g_sci0, g_sci1, g_sci2, g_allowResort, g_velocityIn, g_velocityOut);
 }
 }
 }   // namespace f3m_009a52d0
@@ -10766,7 +10770,7 @@ struct hkpShapeRayCastOutput : public hkpShapeRayCastCollectorOutput
     __forceinline void setKey(unsigned int key) { m_shapeKeys[m_shapeKeyIndex] = key; }
 };
 
-void __cdecl FUN_009a24d0(const hkVector4& a, const hkVector4& b, const hkVector4& b2, hkVector4& pt);
+void __cdecl hkpCapsuleShape_closestPointLineSeg(const hkVector4& a, const hkVector4& b, const hkVector4& b2, hkVector4& pt);
 void __cdecl FUN_009a2230(const hkVector4& a, const hkVector4& dA, const hkVector4& b, const hkVector4& dB,
                           hkReal& distSquared, hkReal& t, hkReal& u, hkVector4& p, hkVector4& q);
 hkBool __cdecl hkpSphereUtil_castRayUtil(hkReal radius, const hkpShapeRayCastInput& input, hkpShapeRayCastOutput& results);
@@ -10803,7 +10807,7 @@ public:
     hkBool hkpCapsuleShape_castRayImpl(const hkpShapeRayCastInput& input, hkpShapeRayCastOutput& results) const;
 };
 
-void __cdecl FUN_009a24d0(
+void __cdecl hkpCapsuleShape_closestPointLineSeg(
     const hkVector4& point, const hkVector4& pointA, const hkVector4& pointB, hkVector4& closest)
 {
     hkVector4 fromQuery;
@@ -10876,7 +10880,7 @@ hkBool N009a28f0::hkpCapsuleShape::hkpCapsuleShape_castRayImpl(const hkpShapeRay
     timerCommand("TtrcCapsule");
     {
         hkVector4 res;
-        FUN_009a24d0(input.m_from, getVertex(0), getVertex(1), res);
+        hkpCapsuleShape_closestPointLineSeg(input.m_from, getVertex(0), getVertex(1), res);
         hkVector4 join;
         join.setSub4(input.m_from, res);
         if (join.lengthSquared3() < m_radius * m_radius)
@@ -10975,7 +10979,7 @@ returnFalse:
 }   // namespace f3m_009a28f0
 
 // @f3 0x009ae220
-// Proposed name (inferred, medium confidence): hkOrientHingedBodyAction::applyAction
+// name: inferred, medium confidence: hkOrientHingedBodyAction::applyAction
 extern const float hkUFloat8_intToReal[256];
 namespace f3m_009ae220 {
 // 0x009ae220: hinged-body reorientation wrapper.
@@ -12544,7 +12548,7 @@ class hkpReorientAction : public hkpUnaryAction
 };
 
 // The wrapper uses independent desired/reference axes and stores its signed angle.
-float __cdecl FUN_008d3240(float);
+float __cdecl hkMath_acos(float);
 struct HingedBodyAction {
  unsigned int unk000, unk004, unk008, unk00c, unk010, unk014;
  hkpRigidBody* body;
@@ -12552,7 +12556,7 @@ struct HingedBodyAction {
  hkVector4 localAxis, localReference, desiredReference;
  float correctionGain, dampingGain, signedAngle;
  unsigned char enabled;
- void FUN_009ae220(const hkStepInfo& stepInfo);
+ void hkOrientHingedBodyAction_applyAction(const hkStepInfo& stepInfo);
 };
 static __forceinline hkVector4 MakeCorrectiveImpulse(float gain, const hkVector4& axis, const hkVector4& damping) {
  hkVector4 result;
@@ -12560,7 +12564,7 @@ static __forceinline hkVector4 MakeCorrectiveImpulse(float gain, const hkVector4
  result.sub4(damping);
  return result;
 }
-void HingedBodyAction::FUN_009ae220(const hkStepInfo& stepInfo) {
+void HingedBodyAction::hkOrientHingedBodyAction_applyAction(const hkStepInfo& stepInfo) {
  if (!enabled) return;
  hkpRigidBody* rb = body;
  hkVector4 bodyReference; bodyReference.setRotatedDir(rb->getRotation(), localReference);
@@ -12569,7 +12573,7 @@ void HingedBodyAction::FUN_009ae220(const hkStepInfo& stepInfo) {
  const hkReal distance = projectedReference.dot3(bodyAxis);
  projectedReference.addMul4(-distance, bodyAxis);
  projectedReference.normalize3();
- signedAngle = FUN_008d3240(projectedReference.dot3(bodyReference));
+ signedAngle = hkMath_acos(projectedReference.dot3(bodyReference));
  hkVector4 calculatedAxis; calculatedAxis.setCross(bodyReference, projectedReference);
  const hkReal crossComponent = calculatedAxis(calculatedAxis.getMajorAxis());
  const hkReal axisComponent = bodyAxis(bodyAxis.getMajorAxis());
@@ -12581,6 +12585,7 @@ void HingedBodyAction::FUN_009ae220(const hkStepInfo& stepInfo) {
 }   // namespace f3m_009ae220
 
 // @f3 0x009a1da0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_009a1da0 {
 namespace f3m_009a1da0 {
 
@@ -12612,11 +12617,11 @@ struct Owner1da0
     int unk18;
     int unk1c;
     hkVector4 m_vec;
-    void FUN_009a1da0(const Input1da0& input, int a2, int a3, int a4, int a5, hkVector4& out);
+    void hkpCenterOfMassChangerModifierConstraintAtom_collisionResponseEndCallback(const Input1da0& input, int a2, int a3, int a4, int a5, hkVector4& out);
 };
 
 // pdb: hkpCenterOfMassChangerModifierConstraintAtom::collisionResponseEndCallback | hkpConstraintAtom.obj | tesv_win, objrun_sim, low
-void Owner1da0::FUN_009a1da0(const Input1da0& input, int a2, int a3, int a4, int a5, hkVector4& out)
+void Owner1da0::hkpCenterOfMassChangerModifierConstraintAtom_collisionResponseEndCallback(const Input1da0& input, int a2, int a3, int a4, int a5, hkVector4& out)
 {
     hkVector4 v = m_vec;
     float d = input.m_normal.dot3(v);
@@ -12714,12 +12719,12 @@ struct Self_009afd60
     Owner_009afd60* unk18;
     int unk1c;
     int unk20;
-    void FUN_009afd60(const Arg_009afd60& p);
+    void hkLiquidAction_applyAction(const Arg_009afd60& p);
 };
 
 // pdb: hkLiquidAction::applyAction | hkLiquidAction.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: stepInfo
-void Self_009afd60::FUN_009afd60(const Arg_009afd60& p)
+void Self_009afd60::hkLiquidAction_applyAction(const Arg_009afd60& p)
 {
     Owner_009afd60* o = unk18;
     Vec_009afd60 v = *(Vec_009afd60*)((char*)o + 0x110);
@@ -12731,7 +12736,7 @@ void Self_009afd60::FUN_009afd60(const Arg_009afd60& p)
 }   // namespace f3m_009afd60
 
 // @f3 0x009b7210
-// Proposed name (inferred, medium confidence): hkContactPoint::setFlipped
+// name: inferred, medium confidence: hkContactPoint::setFlipped
 namespace f3m_009b7210 {
 namespace f3m_009b7210 {
 
@@ -12774,10 +12779,10 @@ struct hkContactPoint
     hkVector4 m_separatingNormal;
 
     __forceinline hkSimdReal getDistanceSimdReal() const { return m_separatingNormal.getSimdAt(3); }
-    void FUN_009b7210(const hkContactPoint& src);
+    void hkContactPoint_setFlipped(const hkContactPoint& src);
 };
 
-void hkContactPoint::FUN_009b7210(const hkContactPoint& src)
+void hkContactPoint::hkContactPoint_setFlipped(const hkContactPoint& src)
 {
     m_position.setAddMul4(src.m_position, src.m_separatingNormal, src.getDistanceSimdReal());
     m_separatingNormal.setNeg3(src.m_separatingNormal);
@@ -12836,13 +12841,13 @@ struct Arg5
 
 struct Owner
 {
-    void FUN_009d1750(int, int, Big70*, Arg5*, Arg5*);
-    void FUN_009b7840(int a0, int a1, Big70* p, int a3, void* a4);
+    void hkpShapeCollectionAgent_linearCast(int, int, Big70*, Arg5*, Arg5*);
+    void hkpSymmetricAgent_linearCast_2(int a0, int a1, Big70* p, int a3, void* a4);
 };
 
 // pdb: hkpSymmetricAgent<hkpShapeCollectionAgent>::linearCast | hkpBvTreeStreamAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void Owner::FUN_009b7840(int a0, int a1, Big70* p, int a3, void* a4)
+void Owner::hkpSymmetricAgent_linearCast_2(int a0, int a1, Big70* p, int a3, void* a4)
 {
     Big70 copy = *p;
     copy.v.x = -p->v.x;
@@ -12861,11 +12866,11 @@ void Owner::FUN_009b7840(int a0, int a1, Big70* p, int a3, void* a4)
         b.f04 = DAT_00de6e60;
         b.v = p->v;
         b.last = (int)a4;
-        FUN_009d1750(a1, a0, &copy, &a, &b);
+        hkpShapeCollectionAgent_linearCast(a1, a0, &copy, &a, &b);
     }
     else
     {
-        FUN_009d1750(a1, a0, &copy, &a, 0);
+        hkpShapeCollectionAgent_linearCast(a1, a0, &copy, &a, 0);
     }
 }
 }   // namespace f3m_009b7840
@@ -12911,19 +12916,19 @@ struct hkpSymmetricAgentFlipCastCollector : public hkpCdPointCollector
 
 struct hkpAgentBase
 {
-    void FUN_009bbc00(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpLinearCastCollisionInput& input,
+    void hkpHeightFieldAgent_linearCast(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpLinearCastCollisionInput& input,
                       hkpCdPointCollector& collector, hkpCdPointCollector* startCollector);
 };
 
 struct hkpSymmetricAgent : public hkpAgentBase
 {
-    void FUN_009bc7b0(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpLinearCastCollisionInput& input,
+    void hkpSymmetricAgent_linearCast_4(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpLinearCastCollisionInput& input,
                       hkpCdPointCollector& collector, hkpCdPointCollector* startCollector);
 };
 
 // pdb: hkpSymmetricAgent<hkpHeightFieldAgent>::linearCast | hkpHeightFieldAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void hkpSymmetricAgent::FUN_009bc7b0(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
+void hkpSymmetricAgent::hkpSymmetricAgent_linearCast_4(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
                                      const hkpLinearCastCollisionInput& input, hkpCdPointCollector& collector,
                                      hkpCdPointCollector* startCollector)
 {
@@ -12933,11 +12938,11 @@ void hkpSymmetricAgent::FUN_009bc7b0(const hkpCdBody& bodyA, const hkpCdBody& bo
     if (startCollector)
     {
         hkpSymmetricAgentFlipCastCollector flippedStartCollector(input.m_path, *startCollector);
-        FUN_009bbc00(bodyB, bodyA, flippedInput, flippedCollector, &flippedStartCollector);
+        hkpHeightFieldAgent_linearCast(bodyB, bodyA, flippedInput, flippedCollector, &flippedStartCollector);
     }
     else
     {
-        FUN_009bbc00(bodyB, bodyA, flippedInput, flippedCollector, 0);
+        hkpHeightFieldAgent_linearCast(bodyB, bodyA, flippedInput, flippedCollector, 0);
     }
 }
 }
@@ -13162,8 +13167,8 @@ struct OutCache9bcad0 {
     Vector9bcad0 transform0;
     Vector9bcad0 transform1;
     Vector9bcad0 transform2;
-    void FUN_009bcfd0(OutCache9bcad0* apOther);
-    void assign(OutCache9bcad0& arOther) { FUN_009bcfd0(&arOther); }
+    void hkpProcessCollisionData_ToiInfo_OperatorAssign(OutCache9bcad0* apOther);
+    void assign(OutCache9bcad0& arOther) { hkpProcessCollisionData_ToiInfo_OperatorAssign(&arOther); }
 };
 
 struct Output9bcad0 {
@@ -13182,7 +13187,7 @@ struct Temporary9bcad0 {
     int unk100C;
     OutCache9bcad0 cache;
     Temporary9bcad0(Output9bcad0* apOutput);
-    void FUN_009bd1a0(Body9bcad0* apA, Body9bcad0* apB, Output9bcad0* apOutput, Manager9bcad0* apManager);
+    void hkpProcessCollisionOutputBackup_rollbackOutput(Body9bcad0* apA, Body9bcad0* apB, Output9bcad0* apOutput, Manager9bcad0* apManager);
 };
 
 struct ProbeInput9bcad0 {
@@ -13234,12 +13239,12 @@ struct ProcessInput9bcad0 {
     void FUN_009bd090(Context9bcad0* apContext);
 };
 
-int __cdecl FUN_00a345e0(ProbeInput9bcad0* apInput, Agent9bcad0* apAgent, CollisionResult9bcad0* apResult, Vector9bcad0* apSeparating);
-void __cdecl FUN_00a2b5b0(Cache9bcad0* apCache, int a, Manager9bcad0* apManager, void* apOwner);
-void* __cdecl FUN_009cc270(ProcessInput9bcad0* apInput, int aiStream, Agent9bcad0* apAgent, CollisionResult9bcad0* apResult, Output9bcad0* apOutput);
-void __cdecl FUN_009cc070(int aiStream, Agent9bcad0* apAgent, Manager9bcad0* apManager, void* apOwner);
-void __cdecl FUN_00a2a560(Cache9bcad0* apCache);
-void __cdecl FUN_00a2b910(Cache9bcad0* apCache, int a, Context9bcad0* apContext, int* apSub, int* apKeys, Output9bcad0* apOutput);
+int __cdecl hkpGsk_getClosestPoint(ProbeInput9bcad0* apInput, Agent9bcad0* apAgent, CollisionResult9bcad0* apResult, Vector9bcad0* apSeparating);
+void __cdecl hkAgent1nMachine_Destroy(Cache9bcad0* apCache, int a, Manager9bcad0* apManager, void* apOwner);
+void* __cdecl hkPredGskAgent3_process_2(ProcessInput9bcad0* apInput, int aiStream, Agent9bcad0* apAgent, CollisionResult9bcad0* apResult, Output9bcad0* apOutput);
+void __cdecl hkPredGskAgent3_cleanup(int aiStream, Agent9bcad0* apAgent, Manager9bcad0* apManager, void* apOwner);
+void __cdecl hkAgent1nMachine_Create(Cache9bcad0* apCache);
+void __cdecl hkAgent1nMachine_Process_2(Cache9bcad0* apCache, int a, Context9bcad0* apContext, int* apSub, int* apKeys, Output9bcad0* apOutput);
 
 // pdb: hkConvexListAgent3::process | hkpConvexListAgent3.obj | fnv360_0822_retail, ustr_rel + bridge(ustr_rel|ustr_rel) + skyrim(ustr_rel), high
 void* __cdecl hkConvexListAgent3_process(Context9bcad0* context, int stream, Agent9bcad0* agent, CollisionResult9bcad0* collisionOutput, Output9bcad0* output)
@@ -13319,13 +13324,13 @@ void* __cdecl hkConvexListAgent3_process(Context9bcad0* context, int stream, Age
                 arguments.probe.world = context->bodyA->transform;
                 arguments.probe.tolerance = context->input->tolerance;
 
-                if (!FUN_00a345e0(&arguments.probe, agent, collisionOutput, &separating))
+                if (!hkpGsk_getClosestPoint(&arguments.probe, agent, collisionOutput, &separating))
                     goto fallback;
             }
-            FUN_00a2b5b0(&agent->state.cache, context->input->unk00, context->manager, output->owner);
+            hkAgent1nMachine_Destroy(&agent->state.cache, context->input->unk00, context->manager, output->owner);
             agent->flags |= 0x20;
             agent->state.packed = 0;
-            temporary.FUN_009bd1a0(context->bodyA, context->bodyB, output, context->manager);
+            temporary.hkpProcessCollisionOutputBackup_rollbackOutput(context->bodyA, context->bodyB, output, context->manager);
         }
     processStream: {
         arguments.collector.manager = context->manager;
@@ -13342,7 +13347,7 @@ void* __cdecl hkConvexListAgent3_process(Context9bcad0* context, int stream, Age
         phase.process.extra68 = context->extra68;
         phase.process.extra6C = context->extra6C;
         phase.process.manager = (Manager9bcad0*)&arguments.collector;
-        scratch.outcome.result = FUN_009cc270(&phase.process, stream, agent, collisionOutput, output);
+        scratch.outcome.result = hkPredGskAgent3_process_2(&phase.process, stream, agent, collisionOutput, output);
         phase.process.manager = arguments.collector.manager;
         if (!arguments.collector.hit)
         {
@@ -13371,7 +13376,7 @@ void* __cdecl hkConvexListAgent3_process(Context9bcad0* context, int stream, Age
         output->count = temporary.count;
         if (output->savedContacts)
             memmove(output->savedContacts, &temporary.owner, 0x1008);
-        FUN_009cc070(stream, agent, context->manager, output->owner);
+        hkPredGskAgent3_cleanup(stream, agent, context->manager, output->owner);
         agent->flags &= 0xdf;
         StateRecord9bcad0* state = &agent->state;
         // Fake match: retain the constructor-style null guard on this interior address.
@@ -13381,7 +13386,7 @@ void* __cdecl hkConvexListAgent3_process(Context9bcad0* context, int stream, Age
             state->cache.second = 0;
             state->cache.state = 0x80000000;
         }
-        FUN_00a2a560(&agent->state.cache);
+        hkAgent1nMachine_Create(&agent->state.cache);
         agent->state.countdown = 25;
     }
     }
@@ -13400,7 +13405,7 @@ fallback:
         for (int i = 0; i < count; ++i)
             keys[i] = i;
         keys[count] = -1;
-        FUN_00a2b910(&agent->state.cache, 0, context, &scratch.shapeEnd.shape->unk14, keys, output);
+        hkAgent1nMachine_Process_2(&agent->state.cache, 0, context, &scratch.shapeEnd.shape->unk14, keys, output);
         allocator = (StackAllocator9bcad0*)DAT_00d9b080(DAT_010f3170);
         allocator->m_cur = (char*)keys;
         if ((char*)keys == allocator->m_base)
@@ -13466,19 +13471,19 @@ struct hkpSymmetricAgentFlipCastCollector : public hkpCdPointCollector
 
 struct hkpAgentBase
 {
-    void FUN_009bdb50(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpLinearCastCollisionInput& input,
+    void hkpConvexListAgent_linearCast(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpLinearCastCollisionInput& input,
                       hkpCdPointCollector& collector, hkpCdPointCollector* startCollector);
 };
 
 struct hkpSymmetricAgent : public hkpAgentBase
 {
-    void FUN_009bea40(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpLinearCastCollisionInput& input,
+    void hkpSymmetricAgent_linearCast_5(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpLinearCastCollisionInput& input,
                       hkpCdPointCollector& collector, hkpCdPointCollector* startCollector);
 };
 
 // pdb: hkpSymmetricAgent<hkpConvexListAgent>::linearCast | hkpConvexListAgent.obj | fnv360_0822_retail, vtable_prefix, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void hkpSymmetricAgent::FUN_009bea40(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
+void hkpSymmetricAgent::hkpSymmetricAgent_linearCast_5(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
                                      const hkpLinearCastCollisionInput& input, hkpCdPointCollector& collector,
                                      hkpCdPointCollector* startCollector)
 {
@@ -13488,11 +13493,11 @@ void hkpSymmetricAgent::FUN_009bea40(const hkpCdBody& bodyA, const hkpCdBody& bo
     if (startCollector)
     {
         hkpSymmetricAgentFlipCastCollector flippedStartCollector(input.m_path, *startCollector);
-        FUN_009bdb50(bodyB, bodyA, flippedInput, flippedCollector, &flippedStartCollector);
+        hkpConvexListAgent_linearCast(bodyB, bodyA, flippedInput, flippedCollector, &flippedStartCollector);
     }
     else
     {
-        FUN_009bdb50(bodyB, bodyA, flippedInput, flippedCollector, 0);
+        hkpConvexListAgent_linearCast(bodyB, bodyA, flippedInput, flippedCollector, 0);
     }
 }
 }
@@ -13539,19 +13544,19 @@ struct hkpSymmetricAgentFlipCastCollector : public hkpCdPointCollector
 
 struct hkpAgentBase
 {
-    void FUN_009bf020(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpLinearCastCollisionInput& input,
+    void hkpListAgent_linearCast(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpLinearCastCollisionInput& input,
                       hkpCdPointCollector& collector, hkpCdPointCollector* startCollector);
 };
 
 struct hkpSymmetricAgent : public hkpAgentBase
 {
-    void FUN_009bf410(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpLinearCastCollisionInput& input,
+    void hkpSymmetricAgent_linearCast_6(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpLinearCastCollisionInput& input,
                       hkpCdPointCollector& collector, hkpCdPointCollector* startCollector);
 };
 
 // pdb: hkpSymmetricAgent<hkpListAgent>::linearCast | hkpListAgent.obj | fnv360_0822_retail, objrun, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void hkpSymmetricAgent::FUN_009bf410(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
+void hkpSymmetricAgent::hkpSymmetricAgent_linearCast_6(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
                                      const hkpLinearCastCollisionInput& input, hkpCdPointCollector& collector,
                                      hkpCdPointCollector* startCollector)
 {
@@ -13561,11 +13566,11 @@ void hkpSymmetricAgent::FUN_009bf410(const hkpCdBody& bodyA, const hkpCdBody& bo
     if (startCollector)
     {
         hkpSymmetricAgentFlipCastCollector flippedStartCollector(input.m_path, *startCollector);
-        FUN_009bf020(bodyB, bodyA, flippedInput, flippedCollector, &flippedStartCollector);
+        hkpListAgent_linearCast(bodyB, bodyA, flippedInput, flippedCollector, &flippedStartCollector);
     }
     else
     {
-        FUN_009bf020(bodyB, bodyA, flippedInput, flippedCollector, 0);
+        hkpListAgent_linearCast(bodyB, bodyA, flippedInput, flippedCollector, 0);
     }
 }
 }
@@ -13658,7 +13663,7 @@ struct __declspec(align(16)) hkVector4 {
 struct hkTransform;
 struct hkAabb;
 struct hkAabbUtil {
-    static void __cdecl FUN_009a7a80(const hkTransform& localToWorld, const hkVector4& halfExtents, const hkVector4& center, hkReal tolerance, hkAabb& aabbOut);
+    static void __cdecl hkAabbUtil_calcAabb(const hkTransform& localToWorld, const hkVector4& halfExtents, const hkVector4& center, hkReal tolerance, hkAabb& aabbOut);
 };
 namespace hkMath {
     template <typename T> __forceinline T min2(T a, T b) { return a < b ? a : b; }
@@ -13692,10 +13697,10 @@ public:
     hkVector4 m_floatToIntScale;
     hkVector4 m_floatToIntOffsetFloorCorrected;
     hkVector4 m_extents;
-    void FUN_009a60f0(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const;
+    void hkpSampledHeightFieldShape_getAabbImpl(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const;
 };
 // pdb: hkpSampledHeightFieldShape::getAabbImpl | hkpSampledHeightFieldShape.obj | tesv_win, objrun, medium
-void hkpSampledHeightFieldShape::FUN_009a60f0(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const
+void hkpSampledHeightFieldShape::hkpSampledHeightFieldShape_getAabbImpl(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const
 {
     hkReal minHeight = getHeightAt(0, 0);
     hkReal maxHeight = minHeight;
@@ -13720,7 +13725,7 @@ void hkpSampledHeightFieldShape::FUN_009a60f0(const hkTransform& localToWorld, h
     center.setMul4(0.5f, m_extents);
     hkVector4 halfExtents = center;
     center.y = m_heightCenter;
-    hkAabbUtil::FUN_009a7a80(localToWorld, halfExtents, center, tolerance, out);
+    hkAabbUtil::hkAabbUtil_calcAabb(localToWorld, halfExtents, center, tolerance, out);
 }
 }
 }   // namespace f3m_009a60f0

@@ -112,12 +112,12 @@ struct NiObject;
 struct GraphicsRenderer;
 struct FUN_00e81420_shell : public NiD3DShader
 {
-    void FUN_00e81420(NiD3DShaderDeclaration*);
+    void NiD3DShader_SetShaderDecl(NiD3DShaderDeclaration*);
 };
 
 // @fnv 0x00e81420
-// Proposed name (inferred, medium confidence): NiD3DShader::SetShaderDecl
-void FUN_00e81420_shell::FUN_00e81420(NiD3DShaderDeclaration* pkShaderDecl)
+// name: inferred, medium confidence: NiD3DShader::SetShaderDecl
+void FUN_00e81420_shell::NiD3DShader_SetShaderDecl(NiD3DShaderDeclaration* pkShaderDecl)
 {
     NiRefObject*& pObj = *reinterpret_cast<NiRefObject**>(reinterpret_cast<char*>(this) + 0x28);
     NiRefObject* pNew = reinterpret_cast<NiRefObject*>(pkShaderDecl);
@@ -133,15 +133,16 @@ void FUN_00e81420_shell::FUN_00e81420(NiD3DShaderDeclaration* pkShaderDecl)
 
 struct FUN_00e81880_shell : public NiD3DShader
 {
-    bool FUN_00e81880(NiGeometry* pkGeometry);
+    bool NiD3DShader_SetupGeometry(NiGeometry* pkGeometry);
 };
 
 extern "C" void __cdecl BindShaderConstants(NiD3DShader*, NiGeometry*);
 
 // @fnv 0x00e81880
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DShader::SetupGeometry | NiD3DShader.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkGeometry
-bool FUN_00e81880_shell::FUN_00e81880(NiGeometry* pkGeometry)
+bool FUN_00e81880_shell::NiD3DShader_SetupGeometry(NiGeometry* pkGeometry)
 {
     BindShaderConstants(this, pkGeometry);
     return true;
@@ -204,17 +205,17 @@ unsigned int ShaderStandIn::FUN_00e81170(void* a1, void* a2, void* a3, void* a4,
 extern int DAT_010ef39c;
 struct Helper00a8f440
 {
-    void FUN_00a8f440();
+    void NiShader_Constructor();
 };
 struct FUN_00e818a0_t
 {
-    void* FUN_00e818a0();
+    void* NiD3DShaderInterface_Constructor();
 };
 // @fnv 0x00e818a0
 // pdb: NiD3DShaderInterface::NiD3DShaderInterface | NiD3DShaderInterface.obj | fnv360_0822_retail, call_seq, medium
-void* FUN_00e818a0_t::FUN_00e818a0()
+void* FUN_00e818a0_t::NiD3DShaderInterface_Constructor()
 {
-    ((Helper00a8f440*)this)->FUN_00a8f440();
+    ((Helper00a8f440*)this)->NiShader_Constructor();
     *(int*)((char*)this + 0x14) = 0;
     *(int*)((char*)this + 0x18) = 0;
     *(int*)((char*)this + 0x1c) = 0;
@@ -432,11 +433,12 @@ struct UnkShader
     bool b10;
     char _11[7];
     int i18;
-    void FUN_00e814b0();
+    void NiD3DShader_RecreateRendererData();
 };
 // @fnv 0x00e814b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DShader::RecreateRendererData | NiD3DShader.obj | fnv360_0822_retail, objrun_prop, low
-void UnkShader::FUN_00e814b0()
+void UnkShader::NiD3DShader_RecreateRendererData()
 {
     if (i18)
     {
@@ -458,7 +460,7 @@ void UnkShader::FUN_00e814b0()
 }  // namespace fnv_00e814b0
 
 // placeholder declaration for the referenced helper (C++ linkage)
-void __fastcall FUN_00e7ef40(void*);
+void __fastcall NiD3DRenderStateGroup_RestoreRenderStates(void*);
 
 struct FUN_00e805f0_shell
 {
@@ -471,7 +473,7 @@ unsigned int FUN_00e805f0_shell::FUN_00e805f0(void* a1, void* a2, void* a3, void
 {
     void* decl = *(void**)((char*)this + 0x2c);
     if (decl)
-        FUN_00e7ef40(decl);
+        NiD3DRenderStateGroup_RestoreRenderStates(decl);
     return 0;
 }
 
@@ -668,7 +670,7 @@ struct RenderState
 {
     void FUN_00e6fe30(void* geometry, void* context, int flags, int mode, int reserved);
     void ApplyGeometryTransforms(void* geometry, void* info, void* context);
-    void FUN_00e6fbb0(void* context, int enabled);
+    void NiDX9Renderer_SetModelTransform(void* context, int enabled);
 };
 struct IndexController
 {
@@ -687,13 +689,14 @@ struct IndexController
 };
 struct FUN_00e807d0_shell
 {
-    int FUN_00e807d0(void* unusedFirst, void* geometry, void* info, void* unusedFourth, void* unusedFifth,
+    int NiD3DShader_SetupTransformations(void* unusedFirst, void* geometry, void* info, void* unusedFourth, void* unusedFifth,
                      void* unusedSixth, void* context, void* unusedEighth);
 };
 // @fnv 0x00e807d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DShader::SetupTransformations | NiD3DShader.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: pkGeometry, pkSkin, pkPartition, pkRendererData, pkState, pkEffects, kWorld, kWorldBound
-int FUN_00e807d0_shell::FUN_00e807d0(void* unusedFirst, void* geometry, void* info, void* unusedFourth,
+int FUN_00e807d0_shell::NiD3DShader_SetupTransformations(void* unusedFirst, void* geometry, void* info, void* unusedFourth,
                                      void* unusedFifth, void* unusedSixth, void* context, void* unusedEighth)
 {
     if (info != 0)
@@ -714,7 +717,7 @@ int FUN_00e807d0_shell::FUN_00e807d0(void* unusedFirst, void* geometry, void* in
     {
         reinterpret_cast<IndexController*>(*reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x1c))->vfn_2c(0);
         reinterpret_cast<RenderState*>(*reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x18))
-            ->FUN_00e6fbb0(context, 1);
+            ->NiDX9Renderer_SetModelTransform(context, 1);
     }
     return 0;
 }
@@ -921,12 +924,12 @@ struct ShaderE811d0
     SubShader* unk30;
     SubShader* unk34;
     void* unk38;
-    unsigned int FUN_00e811d0(NiAVObjectStub* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8);
+    unsigned int NiD3DShader_SetupShaderPrograms(NiAVObjectStub* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8);
 };
 
 // @fnv 0x00e811d0
-// Proposed name (inferred, medium confidence): NiD3DShader::SetupShaderPrograms
-unsigned int ShaderE811d0::FUN_00e811d0(NiAVObjectStub* apObject, void* a2, void* a3, void* a4, void* a5, void* a6,
+// name: inferred, medium confidence: NiD3DShader::SetupShaderPrograms
+unsigned int ShaderE811d0::NiD3DShader_SetupShaderPrograms(NiAVObjectStub* apObject, void* a2, void* a3, void* a4, void* a5, void* a6,
                                         void* a7, void* a8)
 {
     if (apObject)
@@ -1723,7 +1726,7 @@ void __cdecl FUN_00e80a50(const ModelMatrix3* pkRot, const ModelPoint3* pkTrans,
     M._14 = M._24 = M._34 = M._44 = 0.0f;
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 struct ConstantEntry
 {
     unsigned int unk00, unk04, unk08;
@@ -1783,7 +1786,7 @@ struct FUN_00ee8910
     Binding* pixels;
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     FUN_00ee8910(char**, unsigned int, unsigned int);
     void AddVertex(unsigned int pass, ConstantEntry* entry, void* data)
@@ -1813,7 +1816,7 @@ struct PassConstants
     unsigned int unk38, unk3c, unk40, unk44;
     NiD3DShaderConstantMap* vertexMap;
 };
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 // @fnv 0x00e81510
 // pdb: NiD3DShader::SetupSCMExtraData | NiD3DShader.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: pkD3DShader, pkGeometry
@@ -1941,7 +1944,7 @@ extern "C" void __cdecl FUN_00e81a90();
 // @fnv 0x00e80570
 // pdb: bhkSPCollisionObject::SaveBinary | bhkSPCollisionObject.obj | fnv360_0721_beta, objrun, medium
 // pdb params: arStream
-void __cdecl FUN_00e80570()
+void __cdecl bhkSPCollisionObject_SaveBinary()
 {
     FUN_00e81a90();
 }

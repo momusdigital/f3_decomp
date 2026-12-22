@@ -5,7 +5,7 @@
 // @f3 0x006f7fa0
 struct FUN_0045e360_cls
 {
-    bool FUN_0045e360();
+    bool Animation_ReloadTargets();
 };
 struct FUN_006f7fa0_obj
 {
@@ -196,7 +196,7 @@ bool EffectItem::IsHostile()
 {
     FUN_006f7fa0_obj* pObject = (FUN_006f7fa0_obj*)this;
     int iValue = pObject->unk0e5;
-    bool bResult = pObject->vfn1e4(iValue)->FUN_0045e360();
+    bool bResult = pObject->vfn1e4(iValue)->Animation_ReloadTargets();
     pObject->unk0e5 = 0;
     return bResult;
 }
@@ -301,7 +301,7 @@ struct S4eb0
     unsigned int b;
     int c;
     void FUN_00404f00(int, bool, char*, int);
-    S4eb0* FUN_00404eb0(int, bool, char*, int);
+    S4eb0* EffectSetting_SetEffectName(int, bool, char*, int);
 };
 
 struct AutoMemContext
@@ -400,7 +400,7 @@ struct ScopedContext
     int previousContext;
     __forceinline ScopedContext(int context, bool temporary, char* file, int line)
     {
-        reinterpret_cast<S4eb0*>(this)->FUN_00404eb0(context, temporary, file, line);
+        reinterpret_cast<S4eb0*>(this)->EffectSetting_SetEffectName(context, temporary, file, line);
     }
     __forceinline ~ScopedContext()
     {

@@ -26,19 +26,19 @@ extern int DAT_0101dce4;
 extern char* DAT_0109b220;
 extern volatile long DAT_011f4400;
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-void __cdecl FUN_00aa1460(void*, unsigned int);
+void __cdecl NiMemObject_OperatorDelete(void*, unsigned int);
 
 struct FUN_00a8f4d0_shell
 {
     int* volatile vtable;
     unsigned int instanceId;
     char* volatile text;
-    FUN_00a8f4d0_shell* FUN_00a8f4d0(unsigned char flags);
+    FUN_00a8f4d0_shell* NiShader_ScalarDeletingDestructor(unsigned char flags);
 };
 
 // @fnv 0x00a8f4d0
-// Proposed name (inferred, medium confidence): NiShader::ScalarDeletingDestructor
-FUN_00a8f4d0_shell* FUN_00a8f4d0_shell::FUN_00a8f4d0(unsigned char flags)
+// name: inferred, medium confidence: NiShader::ScalarDeletingDestructor
+FUN_00a8f4d0_shell* FUN_00a8f4d0_shell::NiShader_ScalarDeletingDestructor(unsigned char flags)
 {
     vtable = &DAT_0109f584;
     char* stringData = text;
@@ -47,7 +47,7 @@ FUN_00a8f4d0_shell* FUN_00a8f4d0_shell::FUN_00a8f4d0(unsigned char flags)
     vtable = &DAT_0101dce4;
     InterlockedDecrement(&DAT_011f4400);
     if (flags & 1)
-        FUN_00aa1460(this, 20);
+        NiMemObject_OperatorDelete(this, 20);
     return this;
 }
 
@@ -96,7 +96,7 @@ char __stdcall FUN_00a8f430(int a, int b, int c, int d, int e)
 // @fnv 0x00c9a420
 // pdb: Menu::DoKey | MenuManager.obj | fnv360_0721_beta, vtable, medium
 // pdb params: aiKey
-bool __stdcall FUN_00c9a420(void* unk00)
+bool __stdcall Menu_DoKey(void* unk00)
 {
     return false;
 }

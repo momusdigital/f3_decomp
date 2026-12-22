@@ -109,15 +109,15 @@ struct MyClass
     float m_1c;
     NiColor m_20;
 
-    void* FUN_00a99f60(int arg);
+    void* NiFogProperty_CreateClone(int arg);
 };
 
 struct CalleeA5d7a0
 {
-    void FUN_00a5d7a0(void* prop, int arg);
+    void NiProperty_CopyMembers(void* prop, int arg);
 };
 
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 void __stdcall CreateVertexBufferSet(void*, int);
 
 void* __cdecl operator new(unsigned int, void* p)
@@ -126,13 +126,14 @@ void* __cdecl operator new(unsigned int, void* p)
 }
 
 // @fnv 0x00a99f60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiFogProperty::CreateClone | NiFogProperty.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kCloning
-void* MyClass::FUN_00a99f60(int arg)
+void* MyClass::NiFogProperty_CreateClone(int arg)
 {
     if (this->m_0c != 0)
     {
-        void* raw = FUN_00aa13e0(0x2c);
+        void* raw = NiMemObject_OperatorNew(0x2c);
         FUN_00a99ed0* esi;
         if (raw)
         {
@@ -142,7 +143,7 @@ void* MyClass::FUN_00a99f60(int arg)
         {
             esi = 0;
         }
-        ((CalleeA5d7a0*)this)->FUN_00a5d7a0(esi, arg);
+        ((CalleeA5d7a0*)this)->NiProperty_CopyMembers(esi, arg);
         unsigned short cx = this->m_18;
         esi->m_uiObjectFlags = cx;
         esi->m_fFogDepth = this->m_1c;
@@ -156,7 +157,7 @@ void* MyClass::FUN_00a99f60(int arg)
     }
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int bytes);
+void* __cdecl NiMemObject_OperatorNew(unsigned int bytes);
 
 struct NiFogProperty : NiProperty
 {
@@ -182,7 +183,7 @@ struct NiFogProperty : NiProperty
 // pdb: NiFogProperty::CreateObject | NiFogProperty.obj | fnv360_0822_retail, objrun, medium
 NiFogProperty* __cdecl CreateNiFogProperty()
 {
-    void* memory = FUN_00aa13e0(sizeof(NiFogProperty));
+    void* memory = NiMemObject_OperatorNew(sizeof(NiFogProperty));
     if (memory != 0)
         return new (memory) NiFogProperty;
     return 0;
@@ -192,7 +193,7 @@ class NiObject;
 
 struct EqBase
 {
-    bool __thiscall FUN_00a62140(NiObject* object);
+    bool __thiscall NiSequenceStreamHelper_IsEqual(NiObject* object);
 };
 
 struct NiPlane
@@ -201,22 +202,22 @@ struct NiPlane
     float y;
     float z;
 
-    bool __thiscall FUN_00439090(const NiPlane* other);
+    bool __thiscall NiPoint3_OperatorNotEquals(const NiPlane* other);
 };
 
 struct A9a030Fog : FUN_00a99ed0
 {
-    bool __thiscall FUN_00a9a030(FUN_00a99ed0* other);
+    bool __thiscall NiFogProperty_IsEqual(FUN_00a99ed0* other);
 };
 
 // @fnv 0x00a9a030
 // pdb: NiFogProperty::IsEqual | NiFogProperty.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkObject
-bool __thiscall A9a030Fog::FUN_00a9a030(FUN_00a99ed0* other)
+bool __thiscall A9a030Fog::NiFogProperty_IsEqual(FUN_00a99ed0* other)
 {
     EqBase* base = reinterpret_cast<EqBase*>(this);
 
-    if (base->FUN_00a62140(reinterpret_cast<NiObject*>(other)))
+    if (base->NiSequenceStreamHelper_IsEqual(reinterpret_cast<NiObject*>(other)))
     {
         volatile unsigned char* ownFlags = reinterpret_cast<unsigned char*>(&m_uiObjectFlags);
         unsigned char* otherFlags = reinterpret_cast<unsigned char*>(&other->m_uiObjectFlags);
@@ -230,7 +231,7 @@ bool __thiscall A9a030Fog::FUN_00a9a030(FUN_00a99ed0* other)
                     NiPlane* color = reinterpret_cast<NiPlane*>(&m_kFogTint);
                     const NiPlane* otherColor = reinterpret_cast<const NiPlane*>(&other->m_kFogTint);
 
-                    if (!color->FUN_00439090(otherColor))
+                    if (!color->NiPoint3_OperatorNotEquals(otherColor))
                         return true;
                 }
             }
@@ -292,7 +293,7 @@ struct NiPropertyData
 };
 // Loads property flags and extra data from the stream based on version, then loads the sub-object at offset 0x20.
 // @f3 0x008643a0
-void __stdcall FUN_00825c70(LoadStream*);
+void __stdcall NiProperty_LoadBinary(LoadStream*);
 struct F3PropertySub {void FUN_00823eb0(LoadStream*);};
 static __forceinline void QStreamRead(Reader* pReader, void* value, unsigned int bytes, unsigned int uiSize)
 {
@@ -302,7 +303,7 @@ static __forceinline void QStreamRead(Reader* pReader, void* value, unsigned int
 // pdb params: kStream
 void NiPropertyData::LoadPropertyData(LoadStream* stream)
 {
-    FUN_00825c70(stream);
+    NiProperty_LoadBinary(stream);
     if (stream->version() < 0x0a000102)
     {
         unsigned raw = stream->legacyFlags();
@@ -398,13 +399,13 @@ struct FogViewer : PropertyBase
     {
         return (m_uiObjectFlags & 1) != 0;
     }
-    void FUN_00a9a2a0(ViewerStrings* apViewerStrings);
+    void NiFogProperty_GetViewerStrings(ViewerStrings* apViewerStrings);
 };
 
 // @fnv 0x00a9a2a0
 // pdb: NiFogProperty::GetViewerStrings | NiFogProperty.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void FogViewer::FUN_00a9a2a0(ViewerStrings* pViewerStrings)
+void FogViewer::NiFogProperty_GetViewerStrings(ViewerStrings* pViewerStrings)
 {
     GetViewerStringsBase(pViewerStrings);
     pViewerStrings->Add(MakeViewerString(g_fogRTTI.m_pcName));
@@ -458,14 +459,14 @@ template <class T> inline void ReadBinaryValue(NiStreamA9A2& kStream, T& value)
 class FUN_00a5d7b0_helper
 {
   public:
-    void FUN_00a5d7b0(NiStreamA9A2& kStream);
+    void NiSequenceStreamHelper_SaveBinary(NiStreamA9A2& kStream);
 };
 
 class NiColorA9A2
 {
   public:
     float r, g, b;
-    void FUN_00a69780(NiStreamA9A2& kStream);
+    void NiColor_SaveBinary(NiStreamA9A2& kStream);
 };
 
 class SaverA9A2 : public FUN_00a5d7b0_helper
@@ -480,15 +481,15 @@ class SaverA9A2 : public FUN_00a5d7b0_helper
     void NiFogProperty_SaveBinary(NiStreamA9A2& kStream);
 };
 
-// Calls FUN_00a5d7b0, reads m_us18 and m_f1C, then calls m_kFogTint.FUN_00a69780 with kStream.
+// Calls NiSequenceStreamHelper_SaveBinary, reads m_us18 and m_f1C, then calls m_kFogTint.NiColor_SaveBinary with kStream.
 // @fnv 0x00a9a230
 // pdb: NiFogProperty::SaveBinary | NiFogProperty.obj | fnv360_0721_beta, objrun + bridge(vtable|objrun) + skyrim(caller_sim), high
 void SaverA9A2::NiFogProperty_SaveBinary(NiStreamA9A2& kStream)
 {
-    FUN_00a5d7b0(kStream);
+    NiSequenceStreamHelper_SaveBinary(kStream);
     ReadBinaryValue(kStream, m_us18);
     ReadBinaryValue(kStream, m_f1C);
-    m_kFogTint.FUN_00a69780(kStream);
+    m_kFogTint.NiColor_SaveBinary(kStream);
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
@@ -524,8 +525,8 @@ template <class T> struct PtrRef
 // Allocates a NiFogProperty and assigns it to DAT_011f5f3c through a reference-counting smart pointer.
 // @fnv 0x00a9a090
 // pdb: NiFogProperty::_SDMInit | NiFogProperty.obj | fnv360_0721_beta, objrun, medium
-void FUN_00a9a090()
+void NiFogProperty__SDMInit()
 {
     PtrRef<Obj00a9a120> r(DAT_011f5f3c);
-    r = (Obj00a9a120*)new (FUN_00aa13e0(sizeof(NiFogProperty))) NiFogProperty;
+    r = (Obj00a9a120*)new (NiMemObject_OperatorNew(sizeof(NiFogProperty))) NiFogProperty;
 }

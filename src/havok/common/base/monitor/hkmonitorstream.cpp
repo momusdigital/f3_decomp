@@ -8,8 +8,9 @@ struct S_00cb0da0
 };
 
 // @fnv 0x00cb0da0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkMonitorStream::reset | hkMonitorStream.obj | tesv_win, objrun_open, low
-void FUN_00cb0da0(S_00cb0da0* p)
+void hkMonitorStream_reset(S_00cb0da0* p)
 {
     p->m_04 = p->m_00;
 }
@@ -60,7 +61,7 @@ char* FUN_00c85750();
 // @f3 0x009448d0
 extern unsigned long DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-void FUN_00944860(SpawnedBuffer* buf);
+void hkMonitorStream_quit(SpawnedBuffer* buf);
 
 struct StubAllocF3 {
     int unk00;
@@ -95,7 +96,7 @@ void ResizeBuffer(SpawnedBuffer* pBuffer, int iSize)
     }
     else
     {
-        FUN_00944860(pBuffer);
+        hkMonitorStream_quit(pBuffer);
     }
 }
 
@@ -134,7 +135,7 @@ struct SpawnedObject
 
 // Allocates a SpawnedObject via the AllocHolder's SpawnedAllocator, stores it in TLS, and zeroes its fields.
 // @fnv 0x00cb0db0
-void __cdecl FUN_00cb0db0()
+void __cdecl hkMonitorStream_init()
 {
     AllocHolder* holder = FUN_00c85750();
     SpawnedAllocator* alloc = holder->m_14;

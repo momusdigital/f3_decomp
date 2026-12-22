@@ -11,7 +11,7 @@ struct RgbaColor
 
 struct FUN_00a37ec0_tgt
 {
-    void FUN_00a37ec0(NiStream& kStream);
+    void NiBlendInterpolator_LoadBinary(NiStream& kStream);
 };
 
 struct NiBlendColorInterpolator
@@ -21,15 +21,16 @@ struct NiBlendColorInterpolator
     char unk0F[0x30 - 0xf];
     RgbaColor m_kColorValue;  // src: FNV360_PDB +0x30
     bool m_bValidValue;  // src: FNV360_PDB +0x40
-    void FUN_00a56040(NiStream& kStream);
+    void NiBlendQuaternionInterpolator_LoadBinary(NiStream& kStream);
 };
 
 // @fnv 0x00a56040
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBlendQuaternionInterpolator::LoadBinary | NiBlendQuaternionInterpolator.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: kStream
-void NiBlendColorInterpolator::FUN_00a56040(NiStream& kStream)
+void NiBlendColorInterpolator::NiBlendQuaternionInterpolator_LoadBinary(NiStream& kStream)
 {
-    ((FUN_00a37ec0_tgt*)this)->FUN_00a37ec0(kStream);
+    ((FUN_00a37ec0_tgt*)this)->NiBlendInterpolator_LoadBinary(kStream);
     m_kColorValue.SaveBinary(kStream);
 }
 
@@ -97,11 +98,11 @@ void __fastcall DestroyInterpolatorArray(void*);
 void __cdecl _delete(void*, unsigned int);
 struct NiBlendColorInterpolator_shell : NiBlendColorInterpolator
 {
-    void* FUN_00a56070(unsigned int flags);
+    void* NiD3DShaderConstantMap_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00a56070
-// Proposed name (inferred, medium confidence): NiD3DShaderConstantMap::ScalarDeletingDestructor
-void* NiBlendColorInterpolator_shell::FUN_00a56070(unsigned int flags)
+// name: inferred, medium confidence: NiD3DShaderConstantMap::ScalarDeletingDestructor
+void* NiBlendColorInterpolator_shell::NiD3DShaderConstantMap_ScalarDeletingDestructor(unsigned int flags)
 {
     DestroyInterpolatorArray(this);
     if (flags & 1)
@@ -128,13 +129,14 @@ struct NiBlendColorInterpolator_shell : public NiBlendInterpolator
     char unk00[0x30];
     char m_kColorValue[0x10];  // src: FNV360_PDB NiBlendColorInterpolator +0x30 (NiColorA)
     bool m_bValidValue;  // src: FNV360_PDB NiBlendColorInterpolator +0x40
-    void FUN_00a56460(NiStream& kStream);
+    void NiBlendColorInterpolator_LoadBinary(NiStream& kStream);
 };
 
 // @fnv 0x00a56460
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBlendColorInterpolator::LoadBinary | NiBlendColorInterpolator.obj | fnv360_0822_retail, objrun, low, conflict (bridge: NiBlendQuaternionInterpolator::LoadBinary)
 // pdb params: kStream
-void NiBlendColorInterpolator_shell::FUN_00a56460(NiStream& kStream)
+void NiBlendColorInterpolator_shell::NiBlendColorInterpolator_LoadBinary(NiStream& kStream)
 {
     ((NiBlendInterpolator*)this)->LoadBinary(kStream);
     ((NiColorA_Helper*)m_kColorValue)->LoadBinary(kStream);
@@ -196,9 +198,10 @@ struct NiInterpolator
 
 // Calls the interpolator's virtual method at slot 44 and returns its boolean result.
 // @fnv 0x00a55fd0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBlendColorInterpolator::InterpolatorIsCorrectType | NiBlendColorInterpolator.obj | fnv360_1110_retail, objrun_open, low
 // pdb params: pkInterpolator
-bool __stdcall FUN_00a55fd0(NiInterpolator* pkInterpolator)
+bool __stdcall NiBlendColorInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
     return pkInterpolator->ControlsTransform();
 }
@@ -209,7 +212,7 @@ struct CloningProcess
 };
 struct CloneOwner
 {
-    void FUN_00a37510(void*, void*);
+    void NiBlendInterpolator_CopyMembers(void*, void*);
 };
 struct FUN_00a56090_shell : NiBlendColorInterpolator
 {
@@ -235,7 +238,7 @@ void* FUN_00a56090_shell::NiBlendColorInterpolator_CreateClone(CloningProcess& k
     {
         pkObject = 0;
     }
-    ((CloneOwner*)this)->FUN_00a37510(pkObject, &kCloning);
+    ((CloneOwner*)this)->NiBlendInterpolator_CopyMembers(pkObject, &kCloning);
     pkObject->m_kColorValue = m_kColorValue;
     pkObject->m_bValidValue = m_bValidValue;
     return pkObject;
@@ -379,29 +382,30 @@ bool FUN_00a56110_shell::NiBlendColorInterpolator_StoreSingleValue(float fTime, 
     return false;
 }
 
-bool __stdcall FUN_00a36fd0(void* pkObject);
+bool __stdcall NiBlendInterpolator_IsEqual(void* pkObject);
 
 struct NiColorA_shell : RgbaColor
 {
-    bool FUN_004a4c90(void* pkOther);
+    bool NiColorA_OperatorNotEquals(void* pkOther);
 };
 
 struct FUN_00a564a0_cls : NiBlendColorInterpolator
 {
-    bool FUN_00a564a0(void* pkOther);
+    bool NiBlendColorInterpolator_IsEqual(void* pkOther);
 };
 
 // @fnv 0x00a564a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBlendColorInterpolator::IsEqual | NiBlendColorInterpolator.obj | tesv_win, caller_sim, low
-bool FUN_00a564a0_cls::FUN_00a564a0(void* pkOther)
+bool FUN_00a564a0_cls::NiBlendColorInterpolator_IsEqual(void* pkOther)
 {
-    if (!FUN_00a36fd0(pkOther))
+    if (!NiBlendInterpolator_IsEqual(pkOther))
     {
         return false;
     }
     void* pkSub = (char*)pkOther + 0x30;
     NiColorA_shell* pkColor = (NiColorA_shell*)&m_kColorValue;
-    unsigned char bOk = pkColor->FUN_004a4c90(pkSub) == 0;
+    unsigned char bOk = pkColor->NiColorA_OperatorNotEquals(pkSub) == 0;
     return bOk;
 }
 

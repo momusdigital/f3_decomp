@@ -6,18 +6,18 @@ void __fastcall FUN_00aa6820(void*);
 void FUN_0089ec10(void*, int);
 void __fastcall FUN_00825830(void*);
 
-struct C_00aa6880 { void* FUN_00aa6880(unsigned char); };
+struct C_00aa6880 { void* BSReference_ScalarDeletingDestructor(unsigned char); };
 // pdb: BSReference::`scalar deleting destructor' | BSStream.obj | fnv360_0822_debug, vtable, high
-void* C_00aa6880::FUN_00aa6880(unsigned char f)
+void* C_00aa6880::BSReference_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00aa6820(this);
     if (f & 1) FUN_0089ec10(this, 12);
     return this;
 }
 
-struct C_00aad640 { void* FUN_00aad640(unsigned char); };
+struct C_00aad640 { void* BSMultiBoundShape_ScalarDeletingDestructor(unsigned char); };
 // pdb: BSMultiBoundShape::`scalar deleting destructor' | BSMultiBoundShape.obj | fnv360_0822_retail, vtable, medium
-void* C_00aad640::FUN_00aad640(unsigned char f)
+void* C_00aad640::BSMultiBoundShape_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00825830(this);
     if (f & 1) FUN_0089ec10(this, 12);
@@ -28,22 +28,22 @@ void* C_00aad640::FUN_00aad640(unsigned char f)
 
 void __fastcall FUN_00825830(void*);
 void FUN_0089ec10(void*, int);
-void __fastcall FUN_00c220f0(void*);
+void __fastcall NiRenderTargetGroup_Destructor(void*);
 
-struct C_00ab6c40 { void* FUN_00ab6c40(unsigned char); };
+struct C_00ab6c40 { void* BSMultiBoundCapsule_ScalarDeletingDestructor(unsigned char); };
 // pdb: BSMultiBoundCapsule::`scalar deleting destructor' | BSMultiBoundCapsule.obj | fnv360_0822_retail, vtable, medium
-void* C_00ab6c40::FUN_00ab6c40(unsigned char f)
+void* C_00ab6c40::BSMultiBoundCapsule_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00825830(this);
     if (f & 1) FUN_0089ec10(this, 40);
     return this;
 }
 
-struct C_00c22370 { void* FUN_00c22370(unsigned char); };
+struct C_00c22370 { void* NiRenderTargetGroup_ScalarDeletingDestructor(unsigned char); };
 // pdb: NiRenderTargetGroup::`scalar deleting destructor' | NiRenderTargetGroup.obj | fnv360_0822_retail, objopen_prop, high
-void* C_00c22370::FUN_00c22370(unsigned char f)
+void* C_00c22370::NiRenderTargetGroup_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00c220f0(this);
+    NiRenderTargetGroup_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 40);
     return this;
 }
@@ -54,18 +54,19 @@ void __fastcall FUN_00ab8500(void*);
 void __cdecl FUN_0089ec10(void*, unsigned int);
 void __fastcall FUN_00b62e90(void*);
 
-struct C_00ab8570 { void* FUN_00ab8570(unsigned char f); };
+struct C_00ab8570 { void* BSPSysArrayEmitter_ScalarDeletingDestructor(unsigned char f); };
 // pdb: BSPSysArrayEmitter::`scalar deleting destructor' | BSPSysArrayEmitter.obj | fnv360_0822_debug, vtable, high
-void* C_00ab8570::FUN_00ab8570(unsigned char f)
+void* C_00ab8570::BSPSysArrayEmitter_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00ab8500(this);
     if (f & 1) FUN_0089ec10(this, 108);
     return this;
 }
 
-struct C_00b64200 { void* FUN_00b64200(unsigned char f); };
+struct C_00b64200 { void* BSShader_ScalarDeletingDestructor(unsigned char f); };
 // pdb: BSShader::`scalar deleting destructor' | BSShader.obj | fnv360_0822_retail, objrun_prop, low
-void* C_00b64200::FUN_00b64200(unsigned char f)
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_00b64200::BSShader_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00b62e90(this);
     if (f & 1) FUN_0089ec10(this, 108);
@@ -76,47 +77,47 @@ void* C_00b64200::FUN_00b64200(unsigned char f)
 
 void __fastcall FUN_00ac5e40(void*);
 void __cdecl FUN_0089ec10(void*, unsigned int);
-void __fastcall FUN_00c22d70(void*);
+void __fastcall NiGPUProgramCache_Destructor(void*);
 
-struct C_00ab8f40 { void* FUN_00ab8f40(unsigned char f); };
+struct C_00ab8f40 { void* BSParentVelocityModifier_ScalarDeletingDestructor(unsigned char f); };
 // pdb: BSParentVelocityModifier::`scalar deleting destructor' | BSParentVelocityModifier.obj | fnv360_0822_retail, vtable, medium
-void* C_00ab8f40::FUN_00ab8f40(unsigned char f)
+void* C_00ab8f40::BSParentVelocityModifier_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00ac5e40(this);
     if (f & 1) FUN_0089ec10(this, 60);
     return this;
 }
 
-struct C_00c235e0 { void* FUN_00c235e0(unsigned char f); };
-// Proposed name (inferred, medium confidence): NiGPUProgramCache::ScalarDeletingDestructor
-void* C_00c235e0::FUN_00c235e0(unsigned char f)
+struct C_00c235e0 { void* NiGPUProgramCache_ScalarDeletingDestructor(unsigned char f); };
+// name: inferred, medium confidence: NiGPUProgramCache::ScalarDeletingDestructor
+void* C_00c235e0::NiGPUProgramCache_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00c22d70(this);
+    NiGPUProgramCache_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 60);
     return this;
 }
 
 // ---- family f124
 
-void __stdcall FUN_00825ad0(void*);
-void __fastcall FUN_0082b620(void*);
-void __stdcall FUN_00ac5fa0(void*);
-void __fastcall FUN_0082b560(void*);
+void __stdcall NiObject_LoadBinary(void*);
+void __fastcall NiStream_ReadMultipleLinkIDs_2(void*);
+void __stdcall NiPSysModifier_LoadBinary(void*);
+void __fastcall NiStream_ReadLinkID_2(void*);
 
 // pdb: BSNodeReferences::LoadBinary | BSReference.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-void __stdcall FUN_00ab9b70(void* p)
+void __stdcall BSNodeReferences_LoadBinary(void* p)
 {
-    FUN_00825ad0(p);
-    FUN_0082b620(p);
+    NiObject_LoadBinary(p);
+    NiStream_ReadMultipleLinkIDs_2(p);
 }
 
 // pdb: NiPSysColliderManager::LoadBinary | NiPSysColliderManager.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-void __stdcall FUN_00acd430(void* p)
+void __stdcall NiPSysColliderManager_LoadBinary(void* p)
 {
-    FUN_00ac5fa0(p);
-    FUN_0082b560(p);
+    NiPSysModifier_LoadBinary(p);
+    NiStream_ReadLinkID_2(p);
 }
 
 // ---- family f125
@@ -125,26 +126,26 @@ void* __cdecl FUN_0089eb90(unsigned int);
 extern char DAT_00e8eb7c;
 extern char DAT_00e8f604;
 
-struct S_00acbe10 { void __thiscall FUN_00ad2610(void); };
-// Proposed name (inferred, medium confidence): NiPSysEmitterDeclinationCtlr::CreateObject
-void* FUN_00acbe10()
+struct S_00acbe10 { void __thiscall NiPSysModifierFloatCtlr_Constructor(void); };
+// name: inferred, medium confidence: NiPSysEmitterDeclinationCtlr::CreateObject
+void* NiPSysEmitterDeclinationCtlr_CreateObject()
 {
     S_00acbe10* p = (S_00acbe10*)FUN_0089eb90(0x40);
     if (p) {
-        p->FUN_00ad2610();
+        p->NiPSysModifierFloatCtlr_Constructor();
         *(void**)p = &DAT_00e8eb7c;
         return p;
     }
     return 0;
 }
 
-struct S_00ad0bd0 { void __thiscall FUN_00ad2610(void); };
-// Proposed name (inferred, medium confidence): NiPSysAirFieldAirFrictionCtlr::CreateObject
-void* FUN_00ad0bd0()
+struct S_00ad0bd0 { void __thiscall NiPSysModifierFloatCtlr_Constructor(void); };
+// name: inferred, medium confidence: NiPSysAirFieldAirFrictionCtlr::CreateObject
+void* NiPSysAirFieldAirFrictionCtlr_CreateObject()
 {
     S_00ad0bd0* p = (S_00ad0bd0*)FUN_0089eb90(0x40);
     if (p) {
-        p->FUN_00ad2610();
+        p->NiPSysModifierFloatCtlr_Constructor();
         *(void**)p = &DAT_00e8f604;
         return p;
     }
@@ -155,22 +156,22 @@ void* FUN_00ad0bd0()
 
 void __fastcall FUN_00ac5e40(void*);
 void __cdecl FUN_0089ec10(void*, unsigned int);
-void __fastcall FUN_00aee3c0(void*);
+void __fastcall BSRenderedTexture_Destructor(void*);
 
-struct C_00acccb0 { void* FUN_00acccb0(unsigned char f); };
+struct C_00acccb0 { void* NiPSysDragFieldModifier_ScalarDeletingDestructor(unsigned char f); };
 // pdb: NiPSysDragFieldModifier::`scalar deleting destructor' | NiPSysDragFieldModifier.obj | fnv360_0721_retail, objrun, medium
-void* C_00acccb0::FUN_00acccb0(unsigned char f)
+void* C_00acccb0::NiPSysDragFieldModifier_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00ac5e40(this);
     if (f & 1) FUN_0089ec10(this, 64);
     return this;
 }
 
-struct C_00aee980 { void* FUN_00aee980(unsigned char f); };
+struct C_00aee980 { void* BSRenderedTexture_ScalarDeletingDestructor(unsigned char f); };
 // pdb: BSRenderedTexture::`scalar deleting destructor' | BSRenderedTexture.obj | fnv360_0822_retail, objrun, medium
-void* C_00aee980::FUN_00aee980(unsigned char f)
+void* C_00aee980::BSRenderedTexture_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00aee3c0(this);
+    BSRenderedTexture_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 64);
     return this;
 }

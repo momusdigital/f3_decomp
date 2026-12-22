@@ -38,7 +38,7 @@ struct CloningProcess
 struct NiFloatsExtraData_shell : NiFloatsExtraData
 {
     void __thiscall NiFloatsExtraData_CopyMembers(NiFloatsExtraData* pDest, CloningProcess* pCloning);
-    void __thiscall FUN_00a7b330(NiFloatsExtraData*, CloningProcess*);
+    void __thiscall NiExtraData_CopyMembers(NiFloatsExtraData*, CloningProcess*);
 };
 
 // Copies the base extra data, then allocates and copies the float array from this object into pDest, or clears pDest's array when empty.
@@ -48,7 +48,7 @@ struct NiFloatsExtraData_shell : NiFloatsExtraData
 // pdb: NiFloatsExtraData::CopyMembers | NiFloatsExtraData.obj | fnv360_0822_retail, caller_sim, high (was: CopyFloatsExtraData)
 void __thiscall NiFloatsExtraData_shell::NiFloatsExtraData_CopyMembers(NiFloatsExtraData* pDest, CloningProcess* pCloning)
 {
-    FUN_00a7b330(pDest, pCloning);
+    NiExtraData_CopyMembers(pDest, pCloning);
     if (!m_pfValue || m_uiSize <= 0)
     {
         pDest->m_pfValue = 0;
@@ -66,7 +66,7 @@ void __thiscall NiFloatsExtraData_shell::NiFloatsExtraData_CopyMembers(NiFloatsE
 void __cdecl _NiFreeAlias(void*);
 struct FUN_00a7b300_shell
 {
-    void __thiscall _FUN_00a7b300();
+    void __thiscall NiExtraData_Destructor();
 };
 extern int DAT_0109ec0c;
 void __cdecl operator delete(void*, unsigned int);
@@ -84,7 +84,7 @@ void* __thiscall FUN_00a891d0_shell::DestroyNiFloatsExtraData(unsigned int flags
     *(void**)this = (void*)&DAT_0109ec0c;
     _NiFreeAlias(v);
     p->m_pfValue = 0;
-    ((FUN_00a7b300_shell*)this)->_FUN_00a7b300();
+    ((FUN_00a7b300_shell*)this)->NiExtraData_Destructor();
     if (flags & 1)
         ::operator delete(this, 0x14);
     return this;
@@ -347,7 +347,7 @@ class A89210IntsExtraData : public A89210ExtraData
     unsigned int m_uiSize;
     int* m_piValue;
 
-    void FUN_00a89210(A89210Stream& kStream);
+    void NiFloatsExtraData_SaveBinary(A89210Stream& kStream);
 };
 
 // SaveBinary
@@ -355,7 +355,7 @@ class A89210IntsExtraData : public A89210ExtraData
 // @fnv 0x00a89210
 // pdb: NiFloatsExtraData::SaveBinary | NiFloatsExtraData.obj | fnv360_0822_retail, vtable, high
 // pdb params: kStream
-void A89210IntsExtraData::FUN_00a89210(A89210Stream& kStream)
+void A89210IntsExtraData::NiFloatsExtraData_SaveBinary(A89210Stream& kStream)
 {
     A89210ExtraData::SaveBinary(kStream);
     A89210SaveBinary(kStream, m_uiSize);
@@ -363,9 +363,9 @@ void A89210IntsExtraData::FUN_00a89210(A89210Stream& kStream)
 }
 
 extern "C" void* g_011f5b60;
-char* __cdecl FUN_00a7d330(const char* pcText);
-char* __cdecl FUN_00a7d510(const char* pcPrefix, unsigned int uiValue);
-char* __cdecl FUN_00a7d550(const char* pcPrefix, float fValue);
+char* __cdecl NiGetViewerString_2(const char* pcText);
+char* __cdecl NiGetViewerString_7(const char* pcPrefix, unsigned int uiValue);
+char* __cdecl NiGetViewerString_8(const char* pcPrefix, float fValue);
 
 template <class T> struct NiTMallocInterface
 {
@@ -432,20 +432,20 @@ struct NiFloatsExtraDataStub : NiExtraDataStub
     int unk08;
     unsigned int m_uiSize;
     float* m_pfValue;
-    void FUN_00a89280(NiViewerStringsArray* pkStrings);
+    void NiFloatsExtraData_GetViewerStrings(NiViewerStringsArray* pkStrings);
 };
 
 // Appends the base viewer strings, the m_uiSize entry and one entry per element of m_pfValue to pkStrings.
 // @f3 0x00864850
 // pdb: NiFloatsExtraData::GetViewerStrings | NiFloatsExtraData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pStrings
-void NiFloatsExtraDataStub::FUN_00a89280(NiViewerStringsArray* pkStrings)
+void NiFloatsExtraDataStub::NiFloatsExtraData_GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     NiExtraDataStub::GetViewerStrings(pkStrings);
-    pkStrings->Add(FUN_00a7d330((const char*)g_011f5b60));
-    pkStrings->Add(FUN_00a7d510("m_uiSize", m_uiSize));
+    pkStrings->Add(NiGetViewerString_2((const char*)g_011f5b60));
+    pkStrings->Add(NiGetViewerString_7("m_uiSize", m_uiSize));
     for (unsigned int i = 0; i < m_uiSize; i++)
-        pkStrings->Add(FUN_00a7d550("m_pfValue[i]", m_pfValue[i]));
+        pkStrings->Add(NiGetViewerString_8("m_pfValue[i]", m_pfValue[i]));
 }
 
 

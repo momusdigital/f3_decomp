@@ -22,18 +22,18 @@ D_00b48f60::D_00b48f60()
 
 
 
-struct C_00b4fc20 { void FUN_00afeaf0(int); void FUN_00afeb10(int); void FUN_00aff930(int); void FUN_00b4fc20(int); };
-// Proposed name (inferred, medium confidence): ParallaxShader::SetupPassTextures
-void C_00b4fc20::FUN_00b4fc20(int sel)
+struct C_00b4fc20 { void ShadowLightShader_SetProjectedShadowMap(int); void ShadowLightShader_SetProjectedShadowMaskMap(int); void FUN_00aff930(int); void ParallaxShader_SetupPassTextures(int); };
+// name: inferred, medium confidence: ParallaxShader::SetupPassTextures
+void C_00b4fc20::ParallaxShader_SetupPassTextures(int sel)
 {
     switch (sel) {
     case 0x162:
-        FUN_00afeaf0(4); FUN_00afeb10(5); break;
+        ShadowLightShader_SetProjectedShadowMap(4); ShadowLightShader_SetProjectedShadowMaskMap(5); break;
     case 0xe2:
     case 0xe3:
     case 0xf4:
     case 0xf5:
-        FUN_00afeaf0(5); FUN_00afeb10(6); break;
+        ShadowLightShader_SetProjectedShadowMap(5); ShadowLightShader_SetProjectedShadowMaskMap(6); break;
     case 0xa4:
     case 0xa5:
     case 0xba:
@@ -42,7 +42,7 @@ void C_00b4fc20::FUN_00b4fc20(int sel)
     case 0x10f:
     case 0x124:
     case 0x125:
-        FUN_00afeaf0(6); FUN_00afeb10(7); break;
+        ShadowLightShader_SetProjectedShadowMap(6); ShadowLightShader_SetProjectedShadowMaskMap(7); break;
     case 0x99:
     case 0x9a:
     case 0xaf:
@@ -71,7 +71,7 @@ void C_00b4fc20::FUN_00b4fc20(int sel)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
 struct RC_00b50b30 { virtual void v0(); virtual void v1(); long rc; };
-struct R_00b50b30 { char pad[0x64]; int refs; void FUN_00888c10(); };
+struct R_00b50b30 { char pad[0x64]; int refs; void NiPointer_OperatorAssign(); };
 struct SP_00b50b30 { RC_00b50b30* p; ~SP_00b50b30(); };
 struct Base_00b50b30 { virtual ~Base_00b50b30(); char pad[0x88]; };
 struct D_00b50b30 : Base_00b50b30 { SP_00b50b30 a1[20]; SP_00b50b30 a2[33]; virtual ~D_00b50b30(); };
@@ -99,7 +99,7 @@ D_00b50b30::~D_00b50b30()
         R_00b50b30* r = DAT_01177fd0[j];
         if (r) {
             if (--r->refs == 0)
-                r->FUN_00888c10();
+                r->NiPointer_OperatorAssign();
             DAT_01177fd0[j] = 0;
         }
     }

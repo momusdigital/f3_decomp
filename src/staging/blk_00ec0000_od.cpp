@@ -38,28 +38,29 @@ struct FUN_00ec19a0_Class
 {
     int m_0000;
     void* m_0004;
-    void __thiscall FUN_00ec19a0(void*);
-    void* __thiscall FUN_00ec19a0(const void*);
+    void __thiscall std_basic_string_Constructor(void*);
+    void* __thiscall std_basic_string_Constructor(const void*);
 };
 
 extern "C" __declspec(dllimport) void __stdcall FUN_00fdf1c8(void* a, int b);
 
 // If m_0004 is non-null, calls FUN_00fdf1c8 with m_0004 and -1.
 // @f3 0x00430260
+// name: medium confidence, the symbol link and a separate reading agree
 namespace str_00430260 {
 struct StringX
 {
-    void FUN_0042eff0(const void* right, int pos, int count);
+    void std_basic_string_assign(const void* right, int pos, int count);
 };
 }
 
 // pdb: std::basic_string<char,std::char_traits<char>,std::allocator<char> >::basic_string<char,std::char_traits<char>,std::allocator<char> > | FanCtlFile.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: _Right
-void* FUN_00ec19a0_Class::FUN_00ec19a0(const void* right)
+void* FUN_00ec19a0_Class::std_basic_string_Constructor(const void* right)
 {
     *(int*)((char*)this + 0x18) = 0xf;
     *((char*)this + 4 + (*(int*)((char*)this + 0x14) = 0)) = 0;
-    ((str_00430260::StringX*)this)->FUN_0042eff0(right, 0, -1);
+    ((str_00430260::StringX*)this)->std_basic_string_assign(right, 0, -1);
     return this;
 }
 
@@ -99,7 +100,7 @@ extern int DAT_010f1ca4;
 
 struct FUN_00ec1df0_pool
 {
-    void FUN_00aa4060(void* apMemory);
+    void MemoryManager_Deallocate(void* apMemory);
 };
 extern FUN_00ec1df0_pool DAT_011f6238;
 
@@ -109,7 +110,7 @@ extern int DAT_010f1c20;
 class FUN_00ec1ee0_pool
 {
   public:
-    void FUN_00aa4060(void* apMemory);
+    void MemoryManager_Deallocate(void* apMemory);
 };
 extern FUN_00ec1ee0_pool DAT_011f6238;
 
@@ -122,7 +123,7 @@ extern "C" __declspec(dllimport) void __stdcall _BinkPause_8(void*, int);
 namespace fnv_00ec25e0 {
 struct FUN_00aa4060_Obj
 {
-    void __thiscall FUN_00aa4060(FUN_00ec1f40Class* p);
+    void __thiscall MemoryManager_Deallocate(FUN_00ec1f40Class* p);
 };
 extern FUN_00aa4060_Obj DAT_011f6238;
 

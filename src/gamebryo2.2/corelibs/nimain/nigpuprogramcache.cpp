@@ -34,17 +34,17 @@ struct MemoryManager
 extern MemoryManager g_memoryManager;
 extern int DAT_01101378;
 
-void __cdecl FUN_00ee9a60();
+void __cdecl NiBSplineInterpolator_Destructor();
 void __cdecl operator delete(void*, unsigned int);
 struct FUN_00ee9ca0_shell
 {
-    void* __thiscall FUN_00ee9ca0(unsigned int flags);
+    void* __thiscall NiBSplineCompColorInterpolator_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00ee9ca0
 // pdb: NiBSplineCompColorInterpolator::`scalar deleting destructor' | NiBSplineCompColorInterpolator.obj | fnv360_0822_retail, objrun, medium
-void* __thiscall FUN_00ee9ca0_shell::FUN_00ee9ca0(unsigned int flags)
+void* __thiscall FUN_00ee9ca0_shell::NiBSplineCompColorInterpolator_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00ee9a60();
+    NiBSplineInterpolator_Destructor();
     if (flags & 1)
         operator delete(this, 0x3c);
     return this;
@@ -90,12 +90,12 @@ struct NiTFixedStringMap_NiAVObject___
 struct FUN_00ee9070_shell : NiTFixedStringMap_NiAVObject___
 {
     void* m_p;
-    FUN_00ee9070_shell* __thiscall FUN_00ee9070(bool);
+    FUN_00ee9070_shell* __thiscall NiTMapBase_ScalarDeletingDestructor(bool);
 };
 // Sets the vtable, removes all entries, frees the object at offset 8, and optionally deallocates this instance.
 // @fnv 0x00ee9070
 // pdb: NiTMapBase<DFALL<NiTMapItem<TESFile *,TESWorldSpace::OFFSET_DATA *> >,TESFile *,TESWorldSpace::OFFSET_DATA *>::`scalar deleting destructor' | TESWorldSpace.obj | fnv360_0822_retail, vtable, high
-FUN_00ee9070_shell* __thiscall FUN_00ee9070_shell::FUN_00ee9070(bool b)
+FUN_00ee9070_shell* __thiscall FUN_00ee9070_shell::NiTMapBase_ScalarDeletingDestructor(bool b)
 {
     *(void**)this = &DAT_01101378;
     RemoveAll();
@@ -459,12 +459,13 @@ struct S_00ee8e10_Arr
     char** data;
     unsigned int count;
     int size;
-    void FUN_00ee8e10();
+    void NiTPtrSet_RemoveAll();
 };
 // Releases each stored string pointer, decrementing its reference count when non-null and not the empty-string sentinel, then resets size to 0.
 // @fnv 0x00ee8e10
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTPtrSet<NiFixedString,NiTNewInterface<NiFixedString> >::RemoveAll | NiGPUProgramCache.obj | fnv360_0822_retail, objrun_sim, low
-void S_00ee8e10_Arr::FUN_00ee8e10()
+void S_00ee8e10_Arr::NiTPtrSet_RemoveAll()
 {
     for (unsigned int i = 0; i < count; i++)
     {
@@ -536,7 +537,7 @@ void __cdecl AdvancePosition(S_00a8d8b0* a, void* b, unsigned int c);
 // @fnv 0x00ee92d0
 // pdb: NiGPUProgramCache::LoadString | NiGPUProgramCache.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: kStream, pcBuffer, stBufferSize
-bool __stdcall FUN_00ee92d0(S_00a8d8b0* self, unsigned int pBuffer, unsigned int a3)
+bool __stdcall NiGPUProgramCache_LoadString(S_00a8d8b0* self, unsigned int pBuffer, unsigned int a3)
 {
     if (a3 == 0)
         goto fail;
@@ -573,14 +574,14 @@ struct S_00ee97e0_Stream
 
 struct S_00ee97e0_Elem
 {
-    int* FUN_00a62660();
-    int* FUN_00eea4f0();
+    int* NiExtraData_GetName();
+    int* NiMaterialResource_GetSemantic();
     int* FUN_00eea500();
-    int* FUN_00eea510();
+    int* NonActorMagicTarget_GetActiveEffectList();
     int* FUN_00eea520();
-    int FUN_00be0ad0();
+    int PathingLocation_GetWorldspace();
     int FUN_00aa1ac0();
-    int FUN_00dbbc00();
+    int NavMesh_GetParentCell();
     int FUN_00eea530();
 };
 
@@ -671,16 +672,16 @@ bool S_00ee97e0_Cls::WriteToStream(S_00ee97e0_Stream* pStream, S_00ee97e0_Obj* p
     for (unsigned int i = 0; i < count; i++)
     {
         S_00ee97e0_Elem* e = pObj->unk0c[i];
-        FUN_00ee9230(pStream, *e->FUN_00a62660());
-        FUN_00ee9230(pStream, *e->FUN_00eea4f0());
+        FUN_00ee9230(pStream, *e->NiExtraData_GetName());
+        FUN_00ee9230(pStream, *e->NiMaterialResource_GetSemantic());
         FUN_00ee9230(pStream, *e->FUN_00eea500());
-        FUN_00ee9230(pStream, *e->FUN_00eea510());
+        FUN_00ee9230(pStream, *e->NonActorMagicTarget_GetActiveEffectList());
         FUN_00ee9230(pStream, *e->FUN_00eea520());
-        int a = e->FUN_00be0ad0();
+        int a = e->PathingLocation_GetWorldspace();
         S_00ee97e0_Write(pStream, &a);
         int b = e->FUN_00aa1ac0();
         S_00ee97e0_Write(pStream, &b);
-        int c = e->FUN_00dbbc00();
+        int c = e->NavMesh_GetParentCell();
         S_00ee97e0_Write(pStream, &c);
         int iValD = e->FUN_00eea530();
         S_00ee97e0_Write(pStream, &iValD);
@@ -805,7 +806,7 @@ struct ReleaseHelper
 };
 struct MapClearHelper
 {
-    void FUN_00ee8e10();
+    void NiTPtrSet_RemoveAll();
 };
 
 class SpawnedRoot
@@ -857,7 +858,7 @@ class FUN_00ee9a60_cls : public SpawnedRoot
 // pdb: NiGPUProgramCache::~NiGPUProgramCache | NiGPUProgramCache.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 FUN_00ee9a60_cls::~FUN_00ee9a60_cls() throw()
 {
-    reinterpret_cast<MapClearHelper*>(&m_mapHead)->FUN_00ee8e10();
+    reinterpret_cast<MapClearHelper*>(&m_mapHead)->NiTPtrSet_RemoveAll();
     FreeTable(reinterpret_cast<void*>(m_mapHead));
     if (m_s3.m_kHandle != DAT_0109b220)
         InterlockedDecrement((long*)(m_s3.m_kHandle - 8));
@@ -988,7 +989,7 @@ extern long DAT_011f4400;
 extern unsigned int DAT_0109b220;
 void* __cdecl FUN_00aa1070(unsigned int);
 void* __cdecl FUN_00ec61c0(void*, unsigned int, unsigned int);
-void* __cdecl FUN_00a63ae0(unsigned int);
+void* __cdecl NiTNewInterface_Allocate(unsigned int);
 
 struct S_00ee9bf0_Base
 {
@@ -1030,7 +1031,7 @@ struct S_00ee9bf0_C : S_00ee9bf0_B
         unk1c = DAT_0109b220;
         unk20 = DAT_0109b220;
         unk24 = DAT_0109b220;
-        unk28 = FUN_00a63ae0(0xa);
+        unk28 = NiTNewInterface_Allocate(0xa);
         unk30 = 0;
         unk2c = 0xa;
     }
@@ -1086,10 +1087,10 @@ struct KeyObj
 
 struct KeyEntry
 {
-    char** FUN_00eea510();
+    char** NonActorMagicTarget_GetActiveEffectList();
     __forceinline bool CompareKey(const char* key)
     {
-        char* hk = *FUN_00eea510();
+        char* hk = *NonActorMagicTarget_GetActiveEffectList();
         if (hk == key)
             return true;
         if (!key || !hk)
@@ -1150,12 +1151,12 @@ struct C00ee8a70
 {
     char pad00[0x28];
     int field28;
-    int* FUN_00ee8a70();
+    int* hkClass_getFlags();
 };
 
 // @fnv 0x00ee8a70
 // pdb: hkClass::getFlags | hkClass.obj | fnv360_0822_retail, objrun_sim, medium
-int* C00ee8a70::FUN_00ee8a70()
+int* C00ee8a70::hkClass_getFlags()
 {
     return &field28;
 }
@@ -1419,9 +1420,9 @@ class NiFileE93
 };
 
 bool __cdecl FUN_00aa1ab0(const char* pcName);
-bool __cdecl FUN_00aa1bb0(const char* pcName);
+bool __cdecl NiFile_CreateDirectoryRecursive(const char* pcName);
 void __cdecl AdvancePosition(NiFileE93* pkFile, char* pcBuffer, unsigned int uiLen);
-int __cdecl FUN_00aa1360(const char* pc1, const char* pc2);
+int __cdecl NiStricmp_2(const char* pc1, const char* pc2);
 void __cdecl InvokeAndAccumulate(NiFileE93* pkFile, bool* pbValue);
 
 class NiFixedStringE93
@@ -1473,7 +1474,7 @@ class NiGPUProgramCacheE93 : public FixedStringMap
     virtual void vf88();
     virtual bool FiveIntegerLoadRecord(NiFileE93* pkFile, bool* pbUpdated);
 
-    bool FUN_00ee92d0(NiFileE93* pkFile, char* pcBuffer, unsigned int uiBufferSize);
+    bool NiGPUProgramCache_LoadString(NiFileE93* pkFile, char* pcBuffer, unsigned int uiBufferSize);
     bool LoadCacheFile();
 
     void* m_pkEntryMap;
@@ -1507,12 +1508,12 @@ struct CacheStringReader {
     bool FUN_00c22cf0(NiFileE93*, char*, unsigned int);
 };
 NiFileE93* __cdecl FUN_0089f1d0(const char*, int, unsigned int);
-void __cdecl FUN_00857070(NiFileE93*, unsigned int*);
+void __cdecl NiStreamLoadBinary(NiFileE93*, unsigned int*);
 extern bool DAT_0106c4de;
 // pdb: NiGPUProgramCache::Load | NiGPUProgramCache.obj | fnv360_0822_retail, call_gap_sim, low
 bool NiGPUProgramCacheE93::LoadCacheFile()
 {
-    bool bExists = m_pcWorkingDir != DAT_0109b220 && (FUN_00aa1ab0(m_pcWorkingDir) || FUN_00aa1bb0(m_pcWorkingDir));
+    bool bExists = m_pcWorkingDir != DAT_0109b220 && (FUN_00aa1ab0(m_pcWorkingDir) || NiFile_CreateDirectoryRecursive(m_pcWorkingDir));
     if (!bExists)
         return false;
 
@@ -1527,7 +1528,7 @@ bool NiGPUProgramCacheE93::LoadCacheFile()
         {
             const char* pcHeader = "NiGPUProgram Cache File";
             AdvancePosition(pkFile, acBuffer, strlen(pcHeader) + 1);
-            if (FUN_00aa1360(acBuffer, pcHeader) != 0)
+            if (NiStricmp_2(acBuffer, pcHeader) != 0)
             {
                 delete pkFile;
                 return false;
@@ -1536,7 +1537,7 @@ bool NiGPUProgramCacheE93::LoadCacheFile()
             bool bLittleEndian;
             InvokeAndAccumulate(pkFile, &bLittleEndian);
             unsigned int uiVersion;
-            FUN_00857070(pkFile, &uiVersion);
+            NiStreamLoadBinary(pkFile, &uiVersion);
             if (uiVersion < 5)
             {
                 delete pkFile;
@@ -1546,19 +1547,19 @@ bool NiGPUProgramCacheE93::LoadCacheFile()
             }
 
             reinterpret_cast<CacheStringReader*>(this)->FUN_00c22cf0(pkFile, acBuffer, 0x200);
-            if (FUN_00aa1360(acBuffer, GetShaderType()) != 0)
+            if (NiStricmp_2(acBuffer, GetShaderType()) != 0)
             {
                 delete pkFile;
                 return false;
             }
             reinterpret_cast<CacheStringReader*>(this)->FUN_00c22cf0(pkFile, acBuffer, 0x200);
-            if (FUN_00aa1360(acBuffer, GetRendererName()) != 0)
+            if (NiStricmp_2(acBuffer, GetRendererName()) != 0)
             {
                 delete pkFile;
                 return false;
             }
             reinterpret_cast<CacheStringReader*>(this)->FUN_00c22cf0(pkFile, acBuffer, 0x200);
-            if (FUN_00aa1360(acBuffer, GetPlatformName()) != 0)
+            if (NiStricmp_2(acBuffer, GetPlatformName()) != 0)
             {
                 delete pkFile;
                 return false;
@@ -1591,7 +1592,7 @@ bool NiGPUProgramCacheE93::LoadCacheFile()
 
 extern "C" size_t strlen(const char*);
 extern char* _EmptyFS;
-bool __cdecl FUN_00aa1bb0(const char* h);
+bool __cdecl NiFile_CreateDirectoryRecursive(const char* h);
 void __cdecl FUN_00e984d0(void* s, const char* name, unsigned int len);
 
 struct StreamObj : public NiFile
@@ -1618,7 +1619,7 @@ template <class T> inline void S00ee9620_SaveBinary(StreamObj* s, const T& v)
 
 struct OwnerMap : public FixedStringMap
 {
-    MapItem* FUN_00ee8ac0();
+    MapItem* NiTMapBase_GetFirstPos();
     void GetNextEntry(MapItem*& pos, NiFixedString& key, NiObjPtr& val);
 };
 
@@ -1705,15 +1706,15 @@ class GpuCacheWriter
     void FUN_00ee9230(StreamObj* s, unsigned int v);
     __forceinline bool CanSave()
     {
-        return m_1c.Exists() && (((bool(__cdecl*)(const char*))FUN_00aa1ab0)(m_1c) || FUN_00aa1bb0(m_1c));
+        return m_1c.Exists() && (((bool(__cdecl*)(const char*))FUN_00aa1ab0)(m_1c) || NiFile_CreateDirectoryRecursive(m_1c));
     }
-    bool FUN_00ee9620();
+    bool NiGPUProgramCache_Save();
 };
 
 // Writes the GPU cache file header and all map entries to a stream opened from m_20, returning true on success.
 // @fnv 0x00ee9620
 // pdb: NiGPUProgramCache::Save | NiGPUProgramCache.obj | fnv360_0822_retail, ustr_rel, medium
-bool GpuCacheWriter::FUN_00ee9620()
+bool GpuCacheWriter::NiGPUProgramCache_Save()
 {
     if (!CanSave())
         return false;
@@ -1733,7 +1734,7 @@ bool GpuCacheWriter::FUN_00ee9620()
         FUN_00ee9230(s, v18());
         FUN_00ee9230(s, *v15());
 
-        MapItem* pItem = m_map.FUN_00ee8ac0();
+        MapItem* pItem = m_map.NiTMapBase_GetFirstPos();
         while (pItem != 0)
         {
             NiObjPtr val;

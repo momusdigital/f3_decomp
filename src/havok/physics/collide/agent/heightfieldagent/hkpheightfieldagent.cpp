@@ -12,7 +12,7 @@ struct BSAudio {
 
 BSAudio* FUN_00c85750();
 
-void __cdecl FUN_00c908c0(hkMemoryAllocator& alloc, void* arr, int numElem, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocator& alloc, void* arr, int numElem, int sizeElem);
 
 struct hkArrayU16 {
     unsigned short* m_data;
@@ -28,7 +28,7 @@ struct hkArrayU16 {
         int c = m_iCapacityState & 0x3fffffff;
         if (c < n) {
             c = c * 2;
-            FUN_00c908c0(*alloc, this, n < c ? c : n, 2);
+            InitSetting_iMaxArrowsInQuiver(*alloc, this, n < c ? c : n, 2);
         }
     }
     __forceinline void SetSizeAndGrow(int n, const unsigned short& fill)
@@ -61,20 +61,20 @@ BSAudio* FUN_00c85750();
 
 }  // namespace fnv_00d32110
 
-extern void __cdecl FUN_00d319e0(void*, void*, void*, void*);
+extern void __cdecl hkpHeightFieldAgent_staticGetClosestPoints(void*, void*, void*, void*);
 // @fnv 0x00d32170
 // pdb: hkpHeightFieldAgent::getClosestPoints | hkpHeightFieldAgent.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(vtable), high
 void __stdcall hkpHeightFieldAgent_getClosestPoints(void* apArg1, void* apArg2, void* apArg3, void* apArg4) {
-    FUN_00d319e0(apArg1, apArg2, apArg3, apArg4);
+    hkpHeightFieldAgent_staticGetClosestPoints(apArg1, apArg2, apArg3, apArg4);
 }
 
 typedef void (*S_00d321e0_Func)();
 
-void FUN_00d32370();
-void FUN_00d323b0();
-void FUN_00d317d0();
-void FUN_00d319e0();
-void FUN_00d31d30();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints();
+void hkpHeightFieldAgent_staticGetPenetrations();
+void hkpHeightFieldAgent_staticGetClosestPoints();
+void hkpHeightFieldAgent_staticLinearCast();
 
 extern float g_D323B0MaxDistance;
 
@@ -97,16 +97,16 @@ struct D323B0Collector : D323B0CollectorBase {
     virtual void unk04();
 };
 
-void __cdecl FUN_00d319e0(int a, int b, int c, D323B0CollectorBase* collector);
+void __cdecl hkpHeightFieldAgent_staticGetClosestPoints(int a, int b, int c, D323B0CollectorBase* collector);
 
-// Constructs a D323B0Collector from d and passes it with b, a, c to FUN_00d319e0.
+// Constructs a D323B0Collector from d and passes it with b, a, c to hkpHeightFieldAgent_staticGetClosestPoints.
 // @fnv 0x00d323b0
 // pdb: hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>::staticGetClosestPoints | hkpHeightFieldAgent.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl FUN_00d323b0(int aiArg1, int aiArg2, int aiArg3, int aiData)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints(int aiArg1, int aiArg2, int aiArg3, int aiData)
 {
     D323B0Collector collector(aiData);
-    FUN_00d319e0(aiArg2, aiArg1, aiArg3, &collector);
+    hkpHeightFieldAgent_staticGetClosestPoints(aiArg2, aiArg1, aiArg3, &collector);
 }
 
 struct Handler {
@@ -141,28 +141,28 @@ void Owner::hkpHeightFieldAgent_cleanup(int value) {
     clear(1);
 }
 
-extern "C" void __cdecl FUN_00d31d30(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4);
-// Forwards all five arguments unchanged to FUN_00d31d30.
+extern "C" void __cdecl hkpHeightFieldAgent_staticLinearCast(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4);
+// Forwards all five arguments unchanged to hkpHeightFieldAgent_staticLinearCast.
 // @fnv 0x00d32030
 // pdb: hkpHeightFieldAgent::linearCast | hkpHeightFieldAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: csBody, hfBody, input, collector, startCollector
-extern "C" void __stdcall FUN_00d32030(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4)
+extern "C" void __stdcall hkpHeightFieldAgent_linearCast(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4)
 {
-    FUN_00d31d30(arg0, arg1, arg2, arg3, arg4);
+    hkpHeightFieldAgent_staticLinearCast(arg0, arg1, arg2, arg3, arg4);
 }
 
-extern "C" void __cdecl FUN_00d317d0(void* arg0, void* arg1, void* arg2, void* arg3);
+extern "C" void __cdecl hkpHeightFieldAgent_staticGetPenetrations(void* arg0, void* arg1, void* arg2, void* arg3);
 // @fnv 0x00d32150
 // pdb: hkpHeightFieldAgent::getPenetrations | hkpHeightFieldAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: csBody, hfBody, input, collector
-extern "C" void __stdcall FUN_00d32150(void* arg0, void* arg1, void* arg2, void* arg3)
+extern "C" void __stdcall hkpHeightFieldAgent_getPenetrations(void* arg0, void* arg1, void* arg2, void* arg3)
 {
-    FUN_00d317d0(arg0, arg1, arg2, arg3);
+    hkpHeightFieldAgent_staticGetPenetrations(arg0, arg1, arg2, arg3);
 }
 
 extern char DAT_010ce81c;
 
-void __cdecl FUN_00d317d0(int a1, int a2, int a3, void* a4);
+void __cdecl hkpHeightFieldAgent_staticGetPenetrations(int a1, int a2, int a3, void* a4);
 
 struct FUN_00d32370_cls {
     void* vt;
@@ -170,16 +170,16 @@ struct FUN_00d32370_cls {
     int d;
 };
 
-// Builds a FUN_00d32370_cls with vt set to DAT_010ce81c and d set to a4, then calls FUN_00d317d0 with a2, a1, a3 and the struct.
+// Builds a FUN_00d32370_cls with vt set to DAT_010ce81c and d set to a4, then calls hkpHeightFieldAgent_staticGetPenetrations with a2, a1, a3 and the struct.
 // @fnv 0x00d32370
 // pdb: hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>::staticGetPenetrations | hkpHeightFieldAgent.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl FUN_00d32370(int aiArg1, int aiArg2, int aiArg3, int a4) {
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations(int aiArg1, int aiArg2, int aiArg3, int a4) {
     FUN_00d32370_cls local;
     local.flag = 0;
     local.d = a4;
     local.vt = &DAT_010ce81c;
-    FUN_00d317d0(aiArg2, aiArg1, aiArg3, &local);
+    hkpHeightFieldAgent_staticGetPenetrations(aiArg2, aiArg1, aiArg3, &local);
 }
 
 #include <xmmintrin.h>
@@ -203,7 +203,7 @@ struct Argument {
     int identifier;
     unsigned int unk24, unk28, unk2c;
 };
-extern "C" void __cdecl FUN_00d31d30(int, int, const CopyPacket*, const Argument*, const Argument*);
+extern "C" void __cdecl hkpHeightFieldAgent_staticLinearCast(int, int, const CopyPacket*, const Argument*, const Argument*);
 
 }  // namespace fnv_00d323f0
 
@@ -398,7 +398,7 @@ struct hkpCdBodyPairCollector {
 };
 
 // @fnv 0x00d317d0
-void __cdecl FUN_00d317d0(int a1, int a2, int a3, void* a4)
+void __cdecl hkpHeightFieldAgent_staticGetPenetrations(int a1, int a2, int a3, void* a4)
 {
     const hkpCdBody* bodyA = (const hkpCdBody*)a1;
     const hkpCdBody* bodyB = (const hkpCdBody*)a2;

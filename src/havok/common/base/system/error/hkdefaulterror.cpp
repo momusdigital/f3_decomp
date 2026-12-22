@@ -10,12 +10,12 @@ struct FUN_00d2b3b0_Class
     int unk00;
     int unk04;
     FUN_00626490_Class helper;
-    unsigned char* FUN_00d2b3b0(unsigned char* result, int value);
+    unsigned char* hkDefaultError_isEnabled(unsigned char* result, int value);
 };
 // @fnv 0x00d2b3b0
 // pdb: hkDefaultError::isEnabled | hkDefaultError.obj | fnv360_0822_retail, vtable, medium
 // pdb params: id
-unsigned char* FUN_00d2b3b0_Class::FUN_00d2b3b0(unsigned char* result, int value)
+unsigned char* FUN_00d2b3b0_Class::hkDefaultError_isEnabled(unsigned char* result, int value)
 {
     *result = (helper.LookupHashEntry(value, 0) == 0);
     return result;
@@ -161,8 +161,8 @@ struct D3Out
     int unk10;
     int unk14;
     int unk18;
-    void FUN_009a8fd0(char* buf, int size, D3Flag own);
-    void FUN_009a9120();
+    void hkBufferedStreamWriter_Constructor(char* buf, int size, D3Flag own);
+    void hkBufferedStreamWriter_Destructor();
 };
 struct D3Trace
 {
@@ -170,8 +170,8 @@ struct D3Trace
     int unk04;
     void FUN_009af940();
     int FUN_009af930(void** frames, int max);
-    void FUN_009af7a0(void** frames, int count, void(__cdecl* cb)(const char*, int), int user);
-    void FUN_009afa50();
+    void hkStackTracer_dumpStackTrace(void** frames, int count, void(__cdecl* cb)(const char*, int), int user);
+    void hkStackTracer_Destructor();
 };
 struct D3Stream
 {
@@ -179,12 +179,12 @@ struct D3Stream
     int unk04;
     int unk08;
     void FUN_00943a00(D3Out* out);
-    D3Stream* FUN_00943710(const void* s);
-    D3Stream* FUN_009436f0(char c);
-    D3Stream* FUN_009437d0(int v);
+    D3Stream* hkOstream_OperatorShiftLeft_3(const void* s);
+    D3Stream* hkOstream_OperatorShiftLeft(char c);
+    D3Stream* hkOstream_OperatorShiftLeft_4(int v);
     void FUN_00943a60();
 };
-void __cdecl FUN_009232a0(D3Str* out, const char* fmt, int v);
+void __cdecl hkString_sprintf(D3Str* out, const char* fmt, int v);
 
 // pdb: hkDefaultError::showMessage | hkDefaultError.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 void S_00d2b3e0::hkDefaultError_showMessage(const char* kind, int code, const char* msg, const char* file, int line, char trace)
@@ -197,10 +197,10 @@ void S_00d2b3e0::hkDefaultError_showMessage(const char* kind, int code, const ch
     int output[128];
     int count;
 
-    FUN_009232a0(&num, "0x%x", code);
-    out.FUN_009a8fd0((char*)output, 512, D3Flag(true));
+    hkString_sprintf(&num, "0x%x", code);
+    out.hkBufferedStreamWriter_Constructor((char*)output, 512, D3Flag(true));
     st.FUN_00943a00(&out);
-    st.FUN_00943710(file)->FUN_009436f0('(')->FUN_009437d0(line)->FUN_00943710("): [")->FUN_00943710(&num)->FUN_00943710("] ")->FUN_00943710(kind)->FUN_00943710(" : '")->FUN_00943710(msg)->FUN_00943710("'\n");
+    st.hkOstream_OperatorShiftLeft_3(file)->hkOstream_OperatorShiftLeft('(')->hkOstream_OperatorShiftLeft_4(line)->hkOstream_OperatorShiftLeft_3("): [")->hkOstream_OperatorShiftLeft_3(&num)->hkOstream_OperatorShiftLeft_3("] ")->hkOstream_OperatorShiftLeft_3(kind)->hkOstream_OperatorShiftLeft_3(" : '")->hkOstream_OperatorShiftLeft_3(msg)->hkOstream_OperatorShiftLeft_3("'\n");
     m_callback((char*)output, m_user);
     if (trace)
     {
@@ -209,12 +209,12 @@ void S_00d2b3e0::hkDefaultError_showMessage(const char* kind, int code, const ch
         if (count > 2)
         {
             m_callback("Stack trace is:\n", m_user);
-            tr.FUN_009af7a0(frames + 2, count - 2, m_callback, m_user);
+            tr.hkStackTracer_dumpStackTrace(frames + 2, count - 2, m_callback, m_user);
         }
-        tr.FUN_009afa50();
+        tr.hkStackTracer_Destructor();
     }
     st.FUN_00943a60();
-    out.FUN_009a9120();
+    out.hkBufferedStreamWriter_Destructor();
 }
 
 
@@ -227,11 +227,11 @@ struct FUN_00d2b5b0_Class
     int unk10;
     int unk14;
     int unk18;
-    void FUN_00d2b5b0();
+    void hkDefaultError_sectionEnd();
 };
 // @fnv 0x00d2b5b0
 // pdb: hkDefaultError::sectionEnd | hkDefaultError.obj | fnv360_0822_retail, vtable, medium
-void FUN_00d2b5b0_Class::FUN_00d2b5b0()
+void FUN_00d2b5b0_Class::hkDefaultError_sectionEnd()
 {
     unk18--;
 }
@@ -272,14 +272,14 @@ struct D2ErrorHost
         }
     } items;
     void hkDefaultError_showMessage(const char* name, int key, int a3, int a4, int a5, Bool8 flags);
-    int FUN_00d2b4f0(int mode, int index, int a3, int a4, int a5);
+    int hkDefaultError_message(int mode, int index, int a3, int a4, int a5);
 };
 
 // Resolves index to last item if -1, validates it via v14, maps mode to a name and flag, calls hkDefaultError_showMessage, returns 1 for modes 2 or 3.
 // @fnv 0x00d2b4f0
 // pdb: hkDefaultError::message | hkDefaultError.obj | fnv360_0822_retail, vtable, medium
 // pdb params: msg, id, description, file, line
-int D2ErrorHost::FUN_00d2b4f0(int mode, int index, int aiArg3, int aiArg4, int aiArg5)
+int D2ErrorHost::hkDefaultError_message(int mode, int index, int aiArg3, int aiArg4, int aiArg5)
 {
     if (index == -1)
     {

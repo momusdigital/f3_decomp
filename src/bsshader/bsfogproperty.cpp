@@ -94,7 +94,7 @@ extern char const* const g_012007e0_arg1;
 
 // @fnv 0x00a99f20
 // pdb: NiShadeProperty::GetRTTI | BSShaderProperty.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-char const* const* __cdecl FUN_00a99f20()
+char const* const* __cdecl NiShadeProperty_GetRTTI()
 {
     return &g_012007e0_arg1;
 }
@@ -143,7 +143,7 @@ void DestroyFogProperty();
 // @fnv 0x00a99f30
 // pdb: PlayerCharacter::TransferDisease | PlayerCharacter.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSpell, apDesiredTarget, abLoadCast
-void FUN_00a99f30()
+void PlayerCharacter_TransferDisease()
 {
     DestroyFogProperty();
 }

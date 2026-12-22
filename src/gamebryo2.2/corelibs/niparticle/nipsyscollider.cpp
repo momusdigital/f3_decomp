@@ -82,10 +82,10 @@ struct StrArr
 };
 
 void __stdcall AppendCameraPathEntries(StrArr* arr);
-char* __cdecl _FUN_00a7d330(char const* value);
-char* __cdecl _FUN_00a7d370(char const* value, bool flag);
-char* __cdecl FUN_00a7d550(char const* value, float number);
-char* __cdecl FUN_00a7d5a0(char const* value, void* object);
+char* __cdecl NiGetViewerString_4(char const* value);
+char* __cdecl NiGetViewerString_2(char const* value, bool flag);
+char* __cdecl NiGetViewerString_8(char const* value, float number);
+char* __cdecl NiGetViewerString(char const* value, void* object);
 char* __cdecl FUN_00a7d5e0(char const* value, char const* name);
 
 extern const char g_011d1f8c_arg1[];
@@ -185,28 +185,28 @@ void FUN_00c329c0_object::AppendProperties(StrArr* arr)
 
     AppendCameraPathEntries(arr);
 
-    value = _FUN_00a7d330((char const*)DAT_0126b708);
+    value = NiGetViewerString_4((char const*)DAT_0126b708);
     index = arr->size;
     capacity = arr->capacity;
     if (index >= capacity)
         arr->SetSize(arr->growth + index);
     arr->SetAt(index, value);
 
-    value = FUN_00a7d550("Bounce", this->bounce);
+    value = NiGetViewerString_8("Bounce", this->bounce);
     index = arr->size;
     capacity = arr->capacity;
     if (index >= capacity)
         arr->SetSize(arr->growth + index);
     arr->SetAt(index, value);
 
-    value = _FUN_00a7d370("Spawn on Collide", this->spawnOnCollide);
+    value = NiGetViewerString_2("Spawn on Collide", this->spawnOnCollide);
     index = arr->size;
     capacity = arr->capacity;
     if (index >= capacity)
         arr->SetSize(arr->growth + index);
     arr->SetAt(index, value);
 
-    value = _FUN_00a7d370("Die on Collide", this->dieOnCollide);
+    value = NiGetViewerString_2("Die on Collide", this->dieOnCollide);
     index = arr->size;
     capacity = arr->capacity;
     if (index >= capacity)
@@ -223,7 +223,7 @@ void FUN_00c329c0_object::AppendProperties(StrArr* arr)
         arr->SetSize(arr->growth + index);
     arr->SetAt(index, value);
 
-    value = FUN_00a7d5a0("Manager", this->manager);
+    value = NiGetViewerString("Manager", this->manager);
     index = arr->size;
     capacity = arr->capacity;
     if (index >= capacity)
@@ -279,14 +279,14 @@ struct FUN_00c32450_target
 
 struct FUN_00c32450_shell : public NiPSysCollider
 {
-    unsigned int FUN_00c32450(float param1, unsigned int param2, unsigned int param3, unsigned int param4);
+    unsigned int NiPSysCollider_Resolve(float param1, unsigned int param2, unsigned int param3, unsigned int param4);
 };
 
 // Forwards the four arguments to the collider's m_pObject target and returns its result, or 0 if there is no target or it returns 0.
 // @fnv 0x00c32450
 // pdb: NiPSysCollider::Resolve | NiPSysCollider.obj | fnv360_0822_retail, callee_sim, medium
 // pdb params: fInitialTime, fCollisionTime, pkData, usCurParticle
-unsigned int FUN_00c32450_shell::FUN_00c32450(float param1, unsigned int param2, unsigned int param3,
+unsigned int FUN_00c32450_shell::NiPSysCollider_Resolve(float param1, unsigned int param2, unsigned int param3,
                                               unsigned int param4)
 {
     FUN_00c32450_target* target = reinterpret_cast<FUN_00c32450_target*>(m_spNextController.m_pObject);
@@ -428,13 +428,13 @@ class NiPSysColliderStandin
     // Implemented elsewhere: tests the collider against the given name.
     bool CheckCollision(const char* aName);
 
-    bool FUN_00c32680(const char* aName);
+    bool NiPSysCollider_RegisterStreamables(const char* aName);
 };
 
 // Calls CheckCollision(aName); if it passes, invokes v021(aName) on m_pNext when present, and returns whether the check passed.
 // @fnv 0x00c32680
-// Proposed name (inferred, medium confidence): NiPSysCollider::RegisterStreamables
-bool NiPSysColliderStandin::FUN_00c32680(const char* aName)
+// name: inferred, medium confidence: NiPSysCollider::RegisterStreamables
+bool NiPSysColliderStandin::NiPSysCollider_RegisterStreamables(const char* aName)
 {
     if (!CheckCollision(aName))
     {
@@ -539,7 +539,7 @@ struct c327f0_Counted
     int refCount;
 };
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
 struct FUN_00c327f0_cls
 {
@@ -556,12 +556,12 @@ struct FUN_00c327f0_cls
     c327f0_Counted* m_pCounted;
 
     void BaseCleanup();
-    FUN_00c327f0_cls* FUN_00c327f0(unsigned char acFlags);
+    FUN_00c327f0_cls* NiPSysCollider_ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // @fnv 0x00c327f0
 // pdb: NiPSysCollider::`scalar deleting destructor' | NiPSysCollider.obj | fnv360_0822_retail, objrun, medium
-FUN_00c327f0_cls* FUN_00c327f0_cls::FUN_00c327f0(unsigned char acFlags)
+FUN_00c327f0_cls* FUN_00c327f0_cls::NiPSysCollider_ScalarDeletingDestructor(unsigned char acFlags)
 {
     c327f0_Counted* pCounted = *(c327f0_Counted* volatile*)&m_pCounted;
     if (pCounted != 0)
@@ -574,7 +574,7 @@ FUN_00c327f0_cls* FUN_00c327f0_cls::FUN_00c327f0(unsigned char acFlags)
     BaseCleanup();
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x2c);
+        NiMemObject_OperatorDelete(this, 0x2c);
     }
     return this;
 }

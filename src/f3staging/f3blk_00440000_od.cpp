@@ -16,11 +16,11 @@ virtual void v3();
 virtual void v4();
 virtual void v5();
 virtual void setName(char*);
-void FUN_00459340(void*,unsigned int,unsigned short);
+void TESModelTextureSwap_UnpackTextureSwapChunkData(void*,unsigned int,unsigned short);
 };
 struct Stage { unsigned char health, index, flags, unk03; unsigned int damage, explosion, debris, count; Model* model; void FUN_0044a1a0(); };
 struct Destruction { unsigned int health; unsigned char count, flags; unsigned short unk06; Stage** stages; };
-class BGSDestructibleObjectForm { public: virtual void dummy(); Destruction* data; void FUN_0044be90(); void FUN_0044bed0(); Stage** FUN_0044adf0(unsigned int); };
+class BGSDestructibleObjectForm { public: virtual void dummy(); Destruction* data; void FUN_0044be90(); void ClearDataComponent(); Stage** BGSDestructibleObjectForm_AllocateStages(unsigned int); };
 class TESForm { public:
 virtual void v0();
 virtual void v1();
@@ -265,15 +265,15 @@ unsigned int unk28c;
 unsigned int unk290;
 unsigned int unk294;
 unsigned char unk298,swapped;
-unsigned int TESFile_GetTESChunk(); void FUN_00447d60(void*,unsigned int); bool TESFile_NextChunk();
+unsigned int TESFile_GetTESChunk(); void TESFile_GetChunkData_2(void*,unsigned int); bool TESFile_NextChunk();
 };
 void FUN_00887da0(const char*,...);
-void FUN_004580b0(Model*,TESFile*);
+void TESModel_LoadModelTextureChunk(Model*,TESFile*);
 struct Header { unsigned int health; unsigned char count,flags; unsigned short unused; };
 struct DiskStage { union { unsigned int packed; struct { unsigned char index,stage,health,flags; }; }; unsigned int damage,explosion,debris,count; };
 // pdb: BGSDestructibleObjectForm::LoadChunk | BGSDestructibleObjectForm.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apDestruct, apFile
-void FUN_0044c110(BGSDestructibleObjectForm* obj,TESFile* file) {
+void BGSDestructibleObjectForm_LoadChunk(BGSDestructibleObjectForm* obj,TESFile* file) {
  if (!file || !obj) return;
  unsigned int type=file->TESFile_GetTESChunk();
  obj->FUN_0044be90();
@@ -284,16 +284,16 @@ void FUN_0044c110(BGSDestructibleObjectForm* obj,TESFile* file) {
  if(file->chunkSize!=8) {
  TESForm* form=dynamic_cast<TESForm*>(obj);
  unsigned int id=form->id; FUN_00887da0("MASTERFILE: Old Destruction data found on form %08X %s.  It needs to be resaved.",id,form->name());
- obj->FUN_0044bed0(); return;
+ obj->ClearDataComponent(); return;
  }
- file->FUN_00447d60(&h,0);
+ file->TESFile_GetChunkData_2(&h,0);
  if(file->swapped) h.health=_byteswap_ulong(h.health);
  data->health=h.health; data->count=h.count; data->flags=h.flags;
- if(h.count) data->stages=obj->FUN_0044adf0(*(unsigned int*)&h.count);
+ if(h.count) data->stages=obj->BGSDestructibleObjectForm_AllocateStages(*(unsigned int*)&h.count);
  return;
  }
  case 0x44545344: {
- DiskStage d={0}; file->FUN_00447d60(&d,20);
+ DiskStage d={0}; file->TESFile_GetChunkData_2(&d,20);
  if(file->swapped) {d.damage=_byteswap_ulong(d.damage);d.explosion=_byteswap_ulong(d.explosion);d.debris=_byteswap_ulong(d.debris);d.count=_byteswap_ulong(d.count);}
  if(d.stage>=data->count)return;
  unsigned int index=d.stage;
@@ -308,9 +308,9 @@ void FUN_0044c110(BGSDestructibleObjectForm* obj,TESFile* file) {
  while(sub) {
  switch(sub) {
  case 0x46545344: return;
- case 0x4c444d44: { data->stages[index]->FUN_0044a1a0(); char* buf=(char*)_alloca(file->chunkSize); file->FUN_00447d60(buf,0); data->stages[index]->model->setName(buf); break; }
- case 0x53444d44: { data->stages[index]->FUN_0044a1a0(); unsigned int size=file->chunkSize; void* buf=_alloca(size); file->FUN_00447d60(buf,size); data->stages[index]->model->FUN_00459340(buf,size,file->version); break; }
- case 0x54444d44: data->stages[index]->FUN_0044a1a0(); FUN_004580b0(data->stages[index]->model,file); break;
+ case 0x4c444d44: { data->stages[index]->FUN_0044a1a0(); char* buf=(char*)_alloca(file->chunkSize); file->TESFile_GetChunkData_2(buf,0); data->stages[index]->model->setName(buf); break; }
+ case 0x53444d44: { data->stages[index]->FUN_0044a1a0(); unsigned int size=file->chunkSize; void* buf=_alloca(size); file->TESFile_GetChunkData_2(buf,size); data->stages[index]->model->TESModelTextureSwap_UnpackTextureSwapChunkData(buf,size,file->version); break; }
+ case 0x54444d44: data->stages[index]->FUN_0044a1a0(); TESModel_LoadModelTextureChunk(data->stages[index]->model,file); break;
  }
  if(!file->TESFile_NextChunk())break;
  sub=file->TESFile_GetTESChunk();
@@ -341,21 +341,21 @@ public:
     char            unk06[2];
     UnkSub**        list;
     float           field0C;
-    void FUN_0044d3b0();
+    void BGSIdleCollection_Save();
 };
 
 extern "C" void FUN_004556a0(int tag, unsigned char value);
-extern "C" void FUN_00455710(int tag, float value);
-extern "C" void FUN_00455b30(int tag, int* arr, unsigned int count);
+extern "C" void TESForm_AddChunk_3(int tag, float value);
+extern "C" void TESForm_AddChunkArray(int tag, int* arr, unsigned int count);
 
 // pdb: BGSIdleCollection::Save | BGSIdleCollection.obj | fnv360_0822_retail, call_seq, medium
-void CThing::FUN_0044d3b0()
+void CThing::BGSIdleCollection_Save()
 {
     if (field05 == 0)
         return;
     FUN_004556a0(0x464c4449, field04);
     FUN_004556a0(0x434c4449, field05);
-    FUN_00455710(0x544c4449, field0C);
+    TESForm_AddChunk_3(0x544c4449, field0C);
     int* tmp = (int*)_alloca(field05 * 4);
     for (unsigned int i = 0; i < field05; i++)
     {
@@ -364,7 +364,7 @@ void CThing::FUN_0044d3b0()
         else
             tmp[i] = 0;
     }
-    FUN_00455b30(0x414c4449, tmp, field05);
+    TESForm_AddChunkArray(0x414c4449, tmp, field05);
 }
 }   // namespace f3m_0044d3b0
 
@@ -414,11 +414,11 @@ struct TESModel458 {
     char flags14;
 };
 
-void __cdecl FUN_004580b0(TESModel458* model, TESFile458* file);
+void __cdecl TESModel_LoadModelTextureChunk(TESModel458* model, TESFile458* file);
 
 // pdb: TESModel::LoadModelChunk | TESModel.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apModel, apFile
-void __cdecl FUN_00458210(TESModel458* model, TESFile458* file)
+void __cdecl TESModel_LoadModelChunk(TESModel458* model, TESFile458* file)
 {
     if (file && model) {
         switch (file->GetChunkType_4487d0()) {
@@ -437,7 +437,7 @@ void __cdecl FUN_00458210(TESModel458* model, TESFile458* file)
             break;
         }
         case 0x54444f4d:
-            FUN_004580b0(model, file);
+            TESModel_LoadModelTextureChunk(model, file);
             break;
         }
     }
@@ -475,7 +475,7 @@ extern "C" void* __cdecl _alloca(unsigned int);
 class MemoryHeap
 {
 public:
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 extern MemoryHeap DAT_01090a78;
 
@@ -487,7 +487,7 @@ public:
     char pad260[0x39];
     bool bigEndian;
     unsigned int GetChunkSize() { return chunkSize; }
-    void FUN_00447d60(void* buffer, unsigned int size);
+    void TESFile_GetChunkData_2(void* buffer, unsigned int size);
 };
 
 inline void BSEndian(unsigned int* data, int count)
@@ -502,14 +502,14 @@ public:
     unsigned char count;
     void* entries;
     FileEntryList() : count(0), entries(0) {}
-    static void* operator new(size_t size) { return DAT_01090a78.FUN_0086b930(size); }
-    void FUN_00457e80(char* data, unsigned int entryCount, TESForm* form, void* item);
+    static void* operator new(size_t size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    void TESTextureList_LoadFromBuffer(char* data, unsigned int entryCount, TESForm* form, void* item);
 };
 
 struct FileEntrySlot
 {
     FileEntryList* list;
-    static void* operator new[](size_t size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new[](size_t size) { return DAT_01090a78.MemoryManager_Allocate(size); }
 };
 
 class FileEntryListCollection
@@ -518,19 +518,19 @@ public:
     unsigned int m_uiCount;
     FileEntrySlot* m_ppArray;
     void FUN_004584b0();
-    void FUN_00458510(TESModelList* owner, TESFile* file);
+    void TESTextureListArray_Load(TESModelList* owner, TESFile* file);
 };
 
 }
 
 // pdb: TESTextureListArray::Load | TESModelList.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apModelList, apFile
-void f3m_00458510::FileEntryListCollection::FUN_00458510(TESModelList* owner, TESFile* file)
+void f3m_00458510::FileEntryListCollection::TESTextureListArray_Load(TESModelList* owner, TESFile* file)
 {
     FUN_004584b0();
     unsigned int size = file->GetChunkSize();
     char* buffer = (char*)_alloca(size);
-    file->FUN_00447d60(buffer, size);
+    file->TESFile_GetChunkData_2(buffer, size);
     memcpy(this, buffer, 4);
     if (file->bigEndian)
         BSEndian(&m_uiCount, 1);
@@ -546,7 +546,7 @@ void f3m_00458510::FileEntryListCollection::FUN_00458510(TESModelList* owner, TE
         m_ppArray[i].list = new FileEntryList;
         unsigned char count = buffer[offset];
         offset++;
-        m_ppArray[i].list->FUN_00457e80(buffer + offset, count, dynamic_cast<TESForm*>(owner), item);
+        m_ppArray[i].list->TESTextureList_LoadFromBuffer(buffer + offset, count, dynamic_cast<TESForm*>(owner), item);
         offset += count * 0x18;
     }
 }
@@ -571,7 +571,7 @@ class TESFile
   public:
     unsigned short GetChunkSize() { return usChunkSize; }
     bool IsEndianConversionRequired() { return bSwap != 0; }
-    void FUN_00447d60(void* apBuf, unsigned int auiSize);
+    void TESFile_GetChunkData_2(void* apBuf, unsigned int auiSize);
     unsigned int unk000, unk004, unk008, unk00c, unk010, unk014, unk018, unk01c, unk020, unk024, unk028, unk02c;
     unsigned int unk030, unk034, unk038, unk03c, unk040, unk044, unk048, unk04c, unk050, unk054, unk058, unk05c;
     unsigned int unk060, unk064, unk068, unk06c, unk070, unk074, unk078, unk07c, unk080, unk084, unk088, unk08c;
@@ -689,7 +689,7 @@ void f3m_00454d10::TESForm454::TESForm_LoadData(f3m_00454d10::TESFile* file, voi
     unsigned short chunkSize = file->GetChunkSize();
     unsigned short pos = count;
     char* buffer = (char*)_alloca(chunkSize);
-    file->FUN_00447d60(buffer, chunkSize);
+    file->TESFile_GetChunkData_2(buffer, chunkSize);
     memcpy(dest, buffer, MinUShort(chunkSize, count));
 
     ::TESForm* form = this;

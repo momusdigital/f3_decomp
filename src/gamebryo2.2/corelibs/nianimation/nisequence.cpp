@@ -7,7 +7,7 @@ extern "C" void* g_011f3f48;
 
 // @fnv 0x00a47a10
 // pdb: bhkWorldObject::GetRTTI | TESObjectREFR.obj | fnv360_0822_retail, objrun, medium
-void* __cdecl FUN_00a47a10()
+void* __cdecl bhkWorldObject_GetRTTI()
 {
     return &g_011f3f48;
 }
@@ -74,7 +74,7 @@ struct S_00a47ae0_Arr
     int unk04;
     int unk08;
     int unk0C;
-    void FUN_00a47770(unsigned int n) throw();
+    void NiTArray_SetSize(unsigned int n) throw();
     void SetItem(unsigned int i, S_00a47ae0_Rc* const* p) throw();
 };
 struct S_00a47ae0_Base
@@ -103,7 +103,7 @@ void S_00a47ae0_Obj::CopyFromSource(S_00a47ae0_Src* pSource) throw()
     FUN_00a89af0(pSource);
     ptr = pSource->FUN_00a63430();
     unsigned int n = count;
-    arr.FUN_00a47770(n);
+    arr.NiTArray_SetSize(n);
     for (unsigned int i = 0; i < n; i++)
     {
         S_00a47ae0_Rc* pObject = pSource->FUN_00a63430();
@@ -210,8 +210,8 @@ struct AHNameArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int uiMaxSize) throw();
-    __declspec(noinline) void FUN_0096ae90(unsigned int uiIndex, char* const& element) throw()
+    void NiTArray_SetSize_3(unsigned int uiMaxSize) throw();
+    __declspec(noinline) void NiTArray_SetAt(unsigned int uiIndex, char* const& element) throw()
     {
         if (uiIndex >= m_usSize)
         {
@@ -228,8 +228,8 @@ struct AHNameArray
     unsigned int SetAtGrow(unsigned int uiIndex, char* const& element)
     {
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
-        FUN_0096ae90(uiIndex, element);
+            NiTArray_SetSize_3(uiIndex + m_usGrowBy);
+        NiTArray_SetAt(uiIndex, element);
         return uiIndex;
     }
 };
@@ -242,7 +242,7 @@ struct AHSeqArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_00a47770(unsigned int uiMaxSize) throw();
+    void NiTArray_SetSize(unsigned int uiMaxSize) throw();
     void SetItem(unsigned int uiIndex, const S_00a47ae0_Ptr& element) throw()
     {
         if (uiIndex >= m_usSize)
@@ -256,7 +256,7 @@ struct AHSeqArray
     unsigned int SetAtGrow(unsigned int uiIndex, const S_00a47ae0_Ptr& element)
     {
         if (uiIndex >= m_usMaxSize)
-            FUN_00a47770(uiIndex + m_usGrowBy);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
         SetItem(uiIndex, element);
         return uiIndex;
     }

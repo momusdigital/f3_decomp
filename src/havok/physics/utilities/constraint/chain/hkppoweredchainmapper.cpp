@@ -97,7 +97,7 @@ class hkSetE3A5
 
 // Iterates the refs of a range and appends the slot value from each owner's table row to out when non-zero.
 // @f3 0x00a6fa50
-extern "C" void __cdecl FUN_00901f10(void*, int);
+extern "C" void __cdecl hkArrayUtil__reserveMore(void*, int);
 
 // pdb: hkpPoweredChainMapper::getMotors | hkpPoweredChainMapper.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: linkIndex, coordinateIndex, motorsOut
@@ -111,7 +111,7 @@ void hkSetE3A5::CollectSlotValues(int range, int slot, hkArrayE3A5<int>& out)
         if (v)
         {
             if (out.m_iElementCount == (out.m_iCapacityState & 0x3fffffff))
-                FUN_00901f10(&out, 4);
+                hkArrayUtil__reserveMore(&out, 4);
             out.m_data[out.m_iElementCount] = v;
             out.m_iElementCount++;
         }
@@ -147,7 +147,7 @@ struct FnMemory
     }
 };
 extern "C" FnMemory* __cdecl FUN_00c85750();
-extern "C" void __cdecl FUN_00c908c0(FnAllocator*, void*, int, int);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(FnAllocator*, void*, int, int);
 extern "C" void __cdecl ResizeAudioStream(FnAllocator*, void*, int);
 extern "C" int DAT_010e0654;
 
@@ -179,7 +179,7 @@ template <class T> struct FnArray
             cap *= 2;
             if (n >= cap)
                 cap = n;
-            FUN_00c908c0(&heap, this, cap, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&heap, this, cap, sizeof(T));
         }
     }
     __forceinline void SetSizeAndGrow(FnAllocator& allocator, int count)
@@ -308,7 +308,7 @@ struct FnDiagnostic
     int cursor;
     int capacity;
     void __thiscall FUN_00cb1600(char*, int) throw();
-    void __thiscall FUN_00cc01c0(const char*) throw();
+    void __thiscall hkOstream_OperatorShiftLeft_2(const char*) throw();
     void __thiscall FUN_00cc00e0() throw();
 };
 struct FnLogger
@@ -324,7 +324,7 @@ inline void reportError(const char* message, unsigned int id, int line)
     unsigned int buffer[128];
     FnDiagnostic diagnostic;
     diagnostic.FUN_00cb1600((char*)buffer, 512);
-    diagnostic.FUN_00cc01c0(message);
+    diagnostic.hkOstream_OperatorShiftLeft_2(message);
     DAT_01268360->report(1, id, (char*)buffer, ".\\Constraint\\Chain\\hkpPoweredChainMapper.cpp", line);
     diagnostic.FUN_00cc00e0();
 }

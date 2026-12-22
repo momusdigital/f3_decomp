@@ -11,7 +11,7 @@ struct String {
     char* value;
     unsigned short length;
     unsigned short capacity;
-    bool FUN_004019c0(const char* value, unsigned int length);
+    bool BSStringT_Set(const char* value, unsigned int length);
     int CompareNoCase(const char* other) const {
         if (other) {
             if (value)
@@ -44,17 +44,17 @@ struct Owner {
     unsigned int unk44;
     unsigned int unk48;
     String name;
-    bool FUN_00552e30(const char* value);
+    bool TESIdleForm_SetFormEditorID(const char* value);
 };
 // pdb: TESIdleForm::SetFormEditorID | TESIdleForm.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apEditorID
-bool Owner::FUN_00552e30(const char* value) {
+bool Owner::TESIdleForm_SetFormEditorID(const char* value) {
     unsigned int size = static_cast<unsigned int>(strlen(value)) + 1;
     char* copy = static_cast<char*>(_alloca(size));
     strcpy_s(copy, size, value);
     if (name.CompareNoCase(copy) == 0)
         return false;
-    name.FUN_004019c0(copy, 0);
+    name.BSStringT_Set(copy, 0);
     return true;
 }
 }

@@ -10,13 +10,13 @@ struct B { B(); ~B(); unsigned int m_vft; unsigned int m_04; unsigned int m_08; 
 struct SA : public B { unsigned int m_0c; unsigned int m_10; SA() { m_0c = 0; m_10 = 0; m_vft = (unsigned int)&DAT_00dcdc8c; DAT_010f31d8 += 1; } };
 struct SB : public SA { SB() { m_vft = (unsigned int)&DAT_00dcde2c; DAT_010f324c += 1; } };
 struct SC : public SB { unsigned char m_14; SC() { m_vft = (unsigned int)&DAT_00dce194; DAT_010f3270 += 1; m_14 = 0; } };
-struct F : public SC { F(unsigned int a); void FUN_0090e600(unsigned int a); };
+struct F : public SC { F(unsigned int a); void bhkSimpleShapePhantom_Init(unsigned int a); };
 // pdb: bhkSimpleShapePhantom::bhkSimpleShapePhantom | TESObjectREFR.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: arInfo
 F::F(unsigned int a)
 {
     m_vft = (unsigned int)&DAT_00dce334;
-    FUN_0090e600(a);
+    bhkSimpleShapePhantom_Init(a);
     DAT_010f32a0 += 1;
     m_14 = 0;
 }
@@ -28,13 +28,13 @@ struct B { B(); ~B(); unsigned int m_vft; unsigned int m_04; unsigned int m_08; 
 struct SA : public B { unsigned int m_0c; unsigned int m_10; SA() { m_0c = 0; m_10 = 0; m_vft = (unsigned int)&DAT_00dcdc8c; DAT_010f31d8 += 1; } };
 struct SB : public SA { SB() { m_vft = (unsigned int)&DAT_00dcde2c; DAT_010f324c += 1; } };
 struct SC : public SB { unsigned char m_14; SC() { m_vft = (unsigned int)&DAT_00dce194; DAT_010f3270 += 1; m_14 = 0; } };
-struct F : public SC { F(unsigned int a); void FUN_009459c0(unsigned int a); };
+struct F : public SC { F(unsigned int a); void bhkCachingShapePhantom_Init(unsigned int a); };
 // pdb: bhkCachingShapePhantom::bhkCachingShapePhantom | bhkCharacterController.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: arInfo
 F::F(unsigned int a)
 {
     m_vft = (unsigned int)&DAT_00e3314c;
-    FUN_009459c0(a);
+    bhkCachingShapePhantom_Init(a);
     DAT_01169150 += 1;
     m_14 = 0;
 }
@@ -55,23 +55,23 @@ static __forceinline Vec3 diffVec(const Vec3& a, const Vec3& b) {
 static __forceinline Vec3 sumVecB(const Vec3& a, const Vec3& b) { Vec3 r; const volatile float& first=a.x; r.x=first+b.x; r.y=a.y+b.y; r.z=a.z+b.z; return r; }
 struct Triangle3 { Vec3 origin, edge0, edge1; };
 struct Segment3 { Vec3 origin, direction; };
-extern float __cdecl FUN_00812c90(const Segment3*, const Triangle3*, float*, float*, float*);
-extern float __cdecl FUN_00814a90(const Segment3*, const Triangle3*, float*, float*, float*);
+extern float __cdecl NiSqrDistance_Compute_2(const Segment3*, const Triangle3*, float*, float*, float*);
+extern float __cdecl NiSqrDistance_Compute_3(const Segment3*, const Triangle3*, float*, float*, float*);
 // @fnv 0x00eb3230
-// Proposed name (inferred, low confidence): NiSqrDistance::Compute
-float __cdecl FUN_00815fa0(const Triangle3* aTriA, const Triangle3* aTriB,
+// name: inferred, medium confidence (two separate readings agree): NiSqrDistance::Compute
+float __cdecl NiSqrDistance_Compute(const Triangle3* aTriA, const Triangle3* aTriB,
                             float* aU, float* aV, float* bU, float* bV)
 {
     Segment3 segEdge;
     segEdge.origin = aTriA->origin;
     segEdge.direction = aTriA->edge0;
-    float fBestDist = FUN_00812c90(&segEdge, aTriB, aU, bU, bV);
+    float fBestDist = NiSqrDistance_Compute_2(&segEdge, aTriB, aU, bU, bV);
     *aV = 0.0f;
 
     float av, au;
     struct Pair { float bv, bu; } baryB;
     segEdge.direction = aTriA->edge1;
-    float candidate = FUN_00812c90(&segEdge, aTriB, &av, &baryB.bu, &baryB.bv);
+    float candidate = NiSqrDistance_Compute_2(&segEdge, aTriB, &av, &baryB.bu, &baryB.bv);
     au = 0.0f;
     if (candidate < fBestDist) {
         fBestDist = candidate;
@@ -82,7 +82,7 @@ float __cdecl FUN_00815fa0(const Triangle3* aTriA, const Triangle3* aTriB,
     }
     segEdge.origin = sumVec(aTriA->edge0, segEdge.origin);
     segEdge.direction = diffVec(segEdge.direction, aTriA->edge0);
-    candidate = FUN_00812c90(&segEdge, aTriB, &av, &baryB.bu, &baryB.bv);
+    candidate = NiSqrDistance_Compute_2(&segEdge, aTriB, &av, &baryB.bu, &baryB.bv);
     au = 1.0f - av;
     if (candidate < fBestDist) {
         fBestDist = candidate;
@@ -94,7 +94,7 @@ float __cdecl FUN_00815fa0(const Triangle3* aTriA, const Triangle3* aTriB,
 
     segEdge.origin = aTriB->origin;
     segEdge.direction = aTriB->edge0;
-    candidate = FUN_00814a90(&segEdge, aTriA, &baryB.bu, &au, &av);
+    candidate = NiSqrDistance_Compute_3(&segEdge, aTriA, &baryB.bu, &au, &av);
     baryB.bv = 0.0f;
     if (candidate < fBestDist) {
         fBestDist = candidate;
@@ -104,7 +104,7 @@ float __cdecl FUN_00815fa0(const Triangle3* aTriA, const Triangle3* aTriB,
         *bV = baryB.bv;
     }
     segEdge.direction = aTriB->edge1;
-    candidate = FUN_00814a90(&segEdge, aTriA, &baryB.bv, &au, &av);
+    candidate = NiSqrDistance_Compute_3(&segEdge, aTriA, &baryB.bv, &au, &av);
     baryB.bu = 0.0f;
     if (candidate < fBestDist) {
         fBestDist = candidate;
@@ -115,7 +115,7 @@ float __cdecl FUN_00815fa0(const Triangle3* aTriA, const Triangle3* aTriB,
     }
     segEdge.origin = sumVecB(aTriB->edge1, aTriB->origin);
     segEdge.direction = aTriB->edge0;
-    candidate = FUN_00814a90(&segEdge, aTriA, &baryB.bu, &au, &av);
+    candidate = NiSqrDistance_Compute_3(&segEdge, aTriA, &baryB.bu, &au, &av);
     baryB.bv = 1.0f;
     if (candidate < fBestDist) {
         fBestDist = candidate;
@@ -126,7 +126,7 @@ float __cdecl FUN_00815fa0(const Triangle3* aTriA, const Triangle3* aTriB,
     }
     segEdge.origin = sumVec(aTriB->origin, aTriB->edge0);
     segEdge.direction = aTriB->edge1;
-    candidate = FUN_00814a90(&segEdge, aTriA, &baryB.bv, &au, &av);
+    candidate = NiSqrDistance_Compute_3(&segEdge, aTriA, &baryB.bv, &au, &av);
     if (candidate < fBestDist) {
         fBestDist = candidate;
         *aU = au;

@@ -58,7 +58,7 @@ void FUN_00c20a00_shell::NiPSysRotationModifier_PostLinkObject(NiStream* kStream
 
 struct FUN_00c20a60_shell : public NiPSysRotationModifier
 {
-    bool FUN_00c20a60(NiObject*);
+    bool NiPSysRotationModifier_IsEqual(NiObject*);
 };
 
 struct Call_439090_tgt
@@ -69,7 +69,7 @@ struct Call_439090_tgt
 // @fnv 0x00c20a60
 // pdb: NiPSysRotationModifier::IsEqual | NiPSysRotationModifier.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkObject
-bool FUN_00c20a60_shell::FUN_00c20a60(NiObject* object)
+bool FUN_00c20a60_shell::NiPSysRotationModifier_IsEqual(NiObject* object)
 {
     NiPSysRotationModifier* pkDest = static_cast<NiPSysRotationModifier*>(object);
     if (NiPSysModifier::IsEqual(pkDest) && pkDest->m_fInitialRotationSpeed == m_fInitialRotationSpeed &&
@@ -114,7 +114,7 @@ inline void* __cdecl operator new(unsigned int, void* p)
 // Allocates and constructs a NiPSysPositionModifier, sets its vtable, zeroes four floats, copies three globals and initializes two flags.
 // @fnv 0x00c20640
 // pdb: NiPSysRotationModifier::CreateObject | NiPSysRotationModifier.obj | fnv360_0822_retail, objrun, medium
-NiPSysPositionModifier* FUN_00c20640()
+NiPSysPositionModifier* NiPSysRotationModifier_CreateObject()
 {
     NiPSysPositionModifier* pModifier = (NiPSysPositionModifier*)BSFadeNode::operator new(56);
     if (pModifier)
@@ -152,16 +152,16 @@ struct StrArr
 
 struct Base00c319e0
 {
-    void FUN_00c319e0(StrArr*);
+    void NiPSysModifier_GetViewerStrings(StrArr*);
 };
 
-char* _FUN_00a7d330(char const*);
-char* _FUN_00a7d370(char const*, bool);
-char* FUN_00a7d550(char const*, float);
+char* NiGetViewerString_4(char const*);
+char* NiGetViewerString_2(char const*, bool);
+char* NiGetViewerString_8(char const*, float);
 
 struct NiPoint3Proxy
 {
-    char* FUN_00a59af0(char const*);
+    char* NiPoint3_GetViewerString(char const*);
 };
 
 // Appends the rotation modifier's property names and values to a string array, growing it as needed via SetSize and SetAt.
@@ -180,37 +180,37 @@ extern const char DAT_00e8c8cc[];
 void FUN_00c20d00_shell::AddRotationStrings(void* ptr)
 {
     StrArr* strings = reinterpret_cast<StrArr*>(ptr);
-    reinterpret_cast<Base00c319e0*>(this)->FUN_00c319e0(strings);
+    reinterpret_cast<Base00c319e0*>(this)->NiPSysModifier_GetViewerStrings(strings);
     char* value;
-    value = _FUN_00a7d330(DAT_0116ec28);
+    value = NiGetViewerString_4(DAT_0116ec28);
     unsigned int index0 = strings->_a;
     if (index0 >= strings->_8) strings->SetSize(index0 + strings->_e);
     strings->SetAt(index0, value);
-    value = FUN_00a7d550(DAT_00e8c968, m_fInitialRotationSpeed);
+    value = NiGetViewerString_8(DAT_00e8c968, m_fInitialRotationSpeed);
     unsigned int index1 = strings->_a;
     if (index1 >= strings->_8) strings->SetSize(index1 + strings->_e);
     strings->SetAt(index1, value);
-    value = FUN_00a7d550(DAT_00e8c944, m_fInitialRotationSpeedVariation);
+    value = NiGetViewerString_8(DAT_00e8c944, m_fInitialRotationSpeedVariation);
     unsigned int index2 = strings->_a;
     if (index2 >= strings->_8) strings->SetSize(index2 + strings->_e);
     strings->SetAt(index2, value);
-    value = _FUN_00a7d370(DAT_00e8c92c, m_bRandomInitialRotationSpeedSign);
+    value = NiGetViewerString_2(DAT_00e8c92c, m_bRandomInitialRotationSpeedSign);
     unsigned int index3 = strings->_a;
     if (index3 >= strings->_8) strings->SetSize(index3 + strings->_e);
     strings->SetAt(index3, value);
-    value = FUN_00a7d550(DAT_00e8c914, m_fInitialRotationAngle);
+    value = NiGetViewerString_8(DAT_00e8c914, m_fInitialRotationAngle);
     unsigned int index4 = strings->_a;
     if (index4 >= strings->_8) strings->SetSize(index4 + strings->_e);
     strings->SetAt(index4, value);
-    value = FUN_00a7d550(DAT_00e8c8f0, m_fInitialRotationAngleVariation);
+    value = NiGetViewerString_8(DAT_00e8c8f0, m_fInitialRotationAngleVariation);
     unsigned int index5 = strings->_a;
     if (index5 >= strings->_8) strings->SetSize(index5 + strings->_e);
     strings->SetAt(index5, value);
-    value = _FUN_00a7d370(DAT_00e8c8dc, m_bUseRandomRotationAxis);
+    value = NiGetViewerString_2(DAT_00e8c8dc, m_bUseRandomRotationAxis);
     unsigned int index6 = strings->_a;
     if (index6 >= strings->_8) strings->SetSize(index6 + strings->_e);
     strings->SetAt(index6, value);
-    value = reinterpret_cast<NiPoint3Proxy*>(&m_kRotationAxis)->FUN_00a59af0(DAT_00e8c8cc);
+    value = reinterpret_cast<NiPoint3Proxy*>(&m_kRotationAxis)->NiPoint3_GetViewerString(DAT_00e8c8cc);
     unsigned int index7 = strings->_a;
     if (index7 >= strings->_8) strings->SetSize(index7 + strings->_e);
     strings->SetAt(index7, value);
@@ -644,7 +644,7 @@ void __stdcall NiPSysRotationModifier_Update(float fTime, NiPSysData* pkData)
     }
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct C20980_Base
 {
     void FUN_00c31720() throw();
@@ -669,7 +669,7 @@ struct C20980_Modifier : C20980_Base
 
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     C20980_Modifier()
     {

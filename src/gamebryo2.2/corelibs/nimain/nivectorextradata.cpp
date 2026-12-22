@@ -12,13 +12,14 @@ struct NiVectorExtraData : NiObject
 {
     char m_auiShapeKeys[8];
     float m_afVectorComponents[4];
-    bool FUN_00a92020(NiObject* pObject);
+    bool IsEqual(NiObject* pObject);
 };
 
 // @fnv 0x00a92020
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiVectorExtraData::IsEqual | NiVectorExtraData.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: pObject
-bool NiVectorExtraData::FUN_00a92020(NiObject* pObject)
+bool NiVectorExtraData::IsEqual(NiObject* pObject)
 {
     if (pObject)
     {
@@ -63,24 +64,24 @@ struct A89C70Base
     void GetViewerStrings(A89C70StringArray* apViewerStrings);
 };
 
-char* __cdecl _FUN_00a7d330(char* pString);
+char* __cdecl NiGetViewerString_4(char* pString);
 void* __cdecl _NiMalloc(unsigned int uiSize);
 int __cdecl _NiSprintf(char* pBuffer, unsigned int uiSize, const char* pFormat, double EntryPointTwoValueFunctionData,
                        double fSecondFunctionValue, double fValue3, double fValue4);
 
 struct FUN_00a92290_shell : NiVectorExtraData
 {
-    void FUN_00a92290(StrArr* apViewerStrings);
+    void NiVectorExtraData_GetViewerStrings(StrArr* apViewerStrings);
 };
 
 // @f3 0x0085e0f0
 // pdb: NiVectorExtraData::GetViewerStrings | NiVectorExtraData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pStrings
-void FUN_00a92290_shell::FUN_00a92290(StrArr* pStringArray)
+void FUN_00a92290_shell::NiVectorExtraData_GetViewerStrings(StrArr* pStringArray)
 {
     reinterpret_cast<A89C70Base*>(this)->GetViewerStrings(pStringArray);
 
-    char* pcVectorString = _FUN_00a7d330(reinterpret_cast<char*>(g_011f5e84));
+    char* pcVectorString = NiGetViewerString_4(reinterpret_cast<char*>(g_011f5e84));
 
     unsigned int uiIndex = pStringArray->m_uiPosition;
     unsigned int ItemUpdateArray = pStringArray->m_uiCount;
@@ -322,16 +323,17 @@ struct FUN_00a59be0_tmp
 class FUN_00a92110_cls : public NiVectorExtraData
 {
   public:
-    void FUN_00a7b4a0(S_00a921f0_Stream* s);
-    void FUN_00a92110(S_00a921f0_Stream* s);
+    void NiExtraData_LoadBinary(S_00a921f0_Stream* s);
+    void NiVectorExtraData_LoadBinary(S_00a921f0_Stream* s);
 };
 
 // @fnv 0x00a92110
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiVectorExtraData::LoadBinary | NiVectorExtraData.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void FUN_00a92110_cls::FUN_00a92110(S_00a921f0_Stream* s)
+void FUN_00a92110_cls::NiVectorExtraData_LoadBinary(S_00a921f0_Stream* s)
 {
-    FUN_00a7b4a0(s);
+    NiExtraData_LoadBinary(s);
     if ((unsigned int)s->unk0d8 < 0x500000e)
     {
         FUN_00a59be0_tmp tmp;

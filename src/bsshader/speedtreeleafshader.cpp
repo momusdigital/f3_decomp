@@ -265,12 +265,12 @@ SpeedTreeLeafShader* CreateSpeedTreeLeafShader()
 
 struct FUN_00bb2be0_shell : LeafV
 {
-    void FUN_00bb2be0();
+    void SpeedTreeLeafShader_ReloadShaders();
 };
 
 // @fnv 0x00bb2be0
 // pdb: SpeedTreeLeafShader::ReloadShaders | SpeedTreeLeafShader.obj | fnv360_0822_retail, caller_sim, medium
-void FUN_00bb2be0_shell::FUN_00bb2be0()
+void FUN_00bb2be0_shell::SpeedTreeLeafShader_ReloadShaders()
 {
     this->Init79();
     reinterpret_cast<FUN_00bb1d40_t*>(this)->CreatePasses();

@@ -7,40 +7,40 @@ extern S_0043b7f0 DAT_0106cd2c;
 extern char DAT_00db903c;
 void __cdecl FUN_00d86c60();
 int __cdecl FUN_00c00d1f(void (__cdecl*)());
-struct S_0043b8a0 { void FUN_0043b8a0(char*, int); };
+struct S_0043b8a0 { void SettingT_Constructor(char*, int); };
 extern S_0043b8a0 DAT_0106cc44;
 extern char DAT_00db9114;
 void __cdecl FUN_00d86ce0();
 extern S_0043b8a0 DAT_0106cbe8;
 extern char DAT_00db92b4;
-void __cdecl FUN_00d86dc0();
+void __cdecl Destroy_bUseMultiThreadedTrees();
 extern S_0043b8a0 DAT_0106cdf4;
 extern char DAT_00dba7bc;
-void __cdecl FUN_00d86f10();
+void __cdecl Destroy_bDisableDuplicateReferenceCheck_G();
 extern S_0043b8a0 DAT_0106ced4;
 extern char DAT_00dbaa14;
-void __cdecl FUN_00d86fa0();
+void __cdecl Destroy_bFileNeededMessage();
 extern S_0043b8a0 DAT_0106ce18;
 extern char DAT_00dbaa94;
-void __cdecl FUN_00d86fe0();
+void __cdecl Destroy_bFileShowIcons();
 extern S_0043b8a0 DAT_0106cee0;
 extern char DAT_00dbaab0;
-void __cdecl FUN_00d86ff0();
+void __cdecl Destroy_bFileShowTextures();
 extern S_0043b8a0 DAT_0106da64;
 extern char DAT_00dbb718;
 void __cdecl FUN_00d87020();
 extern S_0043b8a0 DAT_0106dd68;
 extern char DAT_00dbd890;
-void __cdecl FUN_00d87730();
+void __cdecl Destroy_bUseOptimizedTextureLoading();
 extern S_0043b8a0 DAT_0106df88;
 extern char DAT_00dbec54;
 void __cdecl FUN_00d87850();
 extern S_0043b8a0 DAT_0106df30;
 extern char DAT_00dbec8c;
-void __cdecl FUN_00d87870();
+void __cdecl Destroy_BGSDecalManager_bDecals();
 extern S_0043b8a0 DAT_0106df98;
 extern char DAT_00dbec9c;
-void __cdecl FUN_00d87880();
+void __cdecl Destroy_BGSDecalManager_bSkinnedDecals();
 extern S_0043b8a0 DAT_0106e044;
 extern char DAT_00dbfa7c;
 void __cdecl FUN_00d87c90();
@@ -62,25 +62,25 @@ extern char DAT_00dc1968;
 void __cdecl FUN_00d87ec0();
 extern S_0043b8a0 DAT_0106f67c;
 extern char DAT_00dc1984;
-void __cdecl FUN_00d87ed0();
+void __cdecl Destroy_BSRenderer_bDoAmbientPass();
 extern S_0043b8a0 DAT_0106fa60;
 extern char DAT_00dc199c;
-void __cdecl FUN_00d87ee0();
+void __cdecl Destroy_BSRenderer_bDoDiffusePass();
 extern S_0043b8a0 DAT_0106f654;
 extern char DAT_00dc19b4;
-void __cdecl FUN_00d87ef0();
+void __cdecl Destroy_BSRenderer_bDoSpecularPass();
 extern S_0043b8a0 DAT_0106f6a8;
 extern char DAT_00dc19cc;
-void __cdecl FUN_00d87f00();
+void __cdecl Destroy_BSRenderer_bDoTexturePass();
 extern S_0043b8a0 DAT_0106f88c;
 extern char DAT_00dc19e4;
 void __cdecl FUN_00d87f10();
 extern S_0043b8a0 DAT_0106f76c;
 extern char DAT_00dc1a1c;
-void __cdecl FUN_00d87f30();
+void __cdecl Destroy_BSRenderer_bForceMultiPass();
 extern S_0043b8a0 DAT_0106f6e8;
 extern char DAT_00dc1a34;
-void __cdecl FUN_00d87f40();
+void __cdecl Destroy_BSRenderer_bDoTallGrassEffect();
 extern S_00491620 DAT_0106fc74;
 extern char DAT_00dc1b30;
 void __cdecl FUN_00d885c0();
@@ -89,10 +89,10 @@ extern char DAT_00dc1b64;
 void __cdecl FUN_00d87f70();
 extern S_0043b8a0 DAT_0106f8c8;
 extern char DAT_00dc1cbc;
-void __cdecl FUN_00d88030();
+void __cdecl Destroy_BSRenderer_bIniAllow20HairShader();
 extern S_0043b8a0 DAT_0106fa6c;
 extern char DAT_00dc1d24;
-void __cdecl FUN_00d88070();
+void __cdecl Destroy_BSRenderer_bStaticMenuBG();
 extern S_00491620 DAT_0106fbd8;
 extern char DAT_00dc1da4;
 void __cdecl FUN_00d885d0();
@@ -101,13 +101,13 @@ extern char DAT_00dc1fb8;
 void __cdecl FUN_00d881b0();
 extern S_0043b8a0 DAT_0106fc1c;
 extern char DAT_00dc24d4;
-void __cdecl FUN_00d883d0();
+void __cdecl Destroy_BSRenderer_bAllowPartialPrecision();
 extern S_0043b8a0 DAT_0106f99c;
 extern char DAT_00dc250c;
 void __cdecl FUN_00d883e0();
 extern S_0043b8a0 DAT_0106fc10;
 extern char DAT_00dc2604;
-void __cdecl FUN_00d88450();
+void __cdecl Destroy_BSRenderer_bDecalsOnSkinnedGeometry();
 extern S_0043b7f0 DAT_0106fb44;
 extern char DAT_00dc2638;
 void __cdecl FUN_00d88470();
@@ -116,13 +116,13 @@ extern char DAT_00dc282c;
 void __cdecl FUN_00d88710();
 extern S_0043b8a0 DAT_0106fdc8;
 extern char DAT_00dc2fc8;
-void __cdecl FUN_00d88ba0();
+void __cdecl Destroy_TESWaterSystem_bUseWater();
 extern S_0043b8a0 DAT_0106fe08;
 extern char DAT_00dc2fd8;
-void __cdecl FUN_00d88bb0();
+void __cdecl Destroy_TESWaterSystem_bUseWaterShader();
 extern S_0043b8a0 DAT_0106fdf0;
 extern char DAT_00dc3008;
-void __cdecl FUN_00d88bd0();
+void __cdecl Destroy_TESWaterSystem_bUseWaterHDR();
 extern S_00491620 DAT_0106fea0;
 extern char DAT_00dc3018;
 void __cdecl FUN_00d88be0();
@@ -144,13 +144,13 @@ extern char DAT_00dc30e0;
 void __cdecl FUN_00d88c50();
 extern S_00491620 DAT_0106fdb0;
 extern char DAT_00dc3270;
-void __cdecl FUN_00d88d00();
+void __cdecl Destroy_TESWaterSystem_bUseWaterDisplacements();
 extern S_0043b8a0 DAT_0106ff60;
 extern char DAT_00dc3290;
-void __cdecl FUN_00d88d10();
+void __cdecl Destroy_TESWaterSystem_bUseBulletWaterDisplacements();
 extern S_0043b8a0 DAT_0106ff34;
 extern char DAT_00dc32b4;
-void __cdecl FUN_00d88d20();
+void __cdecl Destroy_TESWaterSystem_bUseWaterLOD();
 extern S_0043b8a0 DAT_01070764;
 extern char DAT_00dc8324;
 void __cdecl FUN_00d899b0();
@@ -165,13 +165,13 @@ extern char DAT_00dcdb58;
 void __cdecl FUN_00d89d40();
 extern S_0043b8a0 DAT_01071704;
 extern char DAT_00dcf4e4;
-void __cdecl FUN_00d89dd0();
+void __cdecl Destroy_bFileControllerOnRoot();
 extern S_0043b8a0 DAT_01071810;
 extern char DAT_00dcf578;
 void __cdecl FUN_00d89e00();
 extern S_0043b8a0 DAT_01071914;
 extern char DAT_00dd035c;
-void __cdecl FUN_00d89f00();
+void __cdecl Destroy_bExternalLODDataFiles();
 extern S_0043b8a0 DAT_0107240c;
 extern char DAT_00de5f68;
 void __cdecl FUN_00d8a140();
@@ -186,7 +186,7 @@ extern char DAT_00de7f38;
 void __cdecl FUN_00d8a7c0();
 extern S_0043b8a0 DAT_010739e0;
 extern char DAT_00dfbb5c;
-void __cdecl FUN_00d94860();
+void __cdecl Destroy_BSFaceGenImage_bFaceMipMaps();
 extern S_0043b8a0 DAT_01073a5c;
 extern char DAT_00dfbfc8;
 void __cdecl FUN_00d948a0();
@@ -195,7 +195,7 @@ extern char DAT_00dfc03c;
 void __cdecl FUN_00d948f0();
 extern S_0043b8a0 DAT_01073acc;
 extern char DAT_00dfc064;
-void __cdecl FUN_00d94900();
+void __cdecl Destroy_BSFaceGenManager_bUseEyeEnvMapping();
 extern S_0043b8a0 DAT_01073c84;
 extern char DAT_00dfcb14;
 void __cdecl FUN_00d94990();
@@ -240,8 +240,8 @@ extern char DAT_00e03050;
 void __cdecl FUN_00d95600();
 extern S_0043b8a0 DAT_01075914;
 extern char DAT_00e032b4;
-void __cdecl FUN_00d956f0();
-struct S_0061d5f0 { void FUN_0061d5f0(char*, int); };
+void __cdecl Destroy_bKeepLowDetailTerrain();
+struct S_0061d5f0 { void INIPrefSetting_Constructor(char*, int); };
 extern S_0061d5f0 DAT_01075a30;
 extern char DAT_00e03694;
 void __cdecl FUN_00d95740();
@@ -295,34 +295,34 @@ extern char DAT_00e0f3fc;
 void __cdecl FUN_00d96b60();
 extern S_0043b8a0 DAT_0107a4b0;
 extern char DAT_00e114d0;
-void __cdecl FUN_00d96f70();
+void __cdecl Destroy_bUseArchives();
 extern S_0043b8a0 DAT_0107a16c;
 extern char DAT_00e11858;
-void __cdecl FUN_00d97080();
+void __cdecl Destroy_bUseMyGamesDirectory();
 extern S_0043b8a0 DAT_0107a434;
 extern char DAT_00e118ec;
 void __cdecl FUN_00d970e0();
 extern S_0043b8a0 DAT_0107a400;
 extern char DAT_00e11a44;
-void __cdecl FUN_00d97190();
+void __cdecl Destroy_bPreCullActors();
 extern S_0043b8a0 DAT_0107a51c;
 extern char DAT_00e11a78;
 void __cdecl FUN_00d971b0();
 extern S_0043b7f0 DAT_0107a1cc;
 extern char DAT_00e11db8;
-void __cdecl FUN_00d972f0();
+void __cdecl Destroy_iRetainDirectoryStringTable();
 extern S_0043b7f0 DAT_0107a15c;
 extern char DAT_00e11ddc;
-void __cdecl FUN_00d97300();
+void __cdecl Destroy_iRetainFilenameStringTable();
 extern S_0043b7f0 DAT_0107a2e0;
 extern char DAT_00e11e00;
-void __cdecl FUN_00d97310();
+void __cdecl Destroy_iRetainFilenameOffsetTable();
 extern S_0043b8a0 DAT_0107a2ec;
 extern char DAT_00e11e58;
-void __cdecl FUN_00d97330();
+void __cdecl Destroy_bInvalidateOlderFiles();
 extern S_0043b8a0 DAT_0107a330;
 extern char DAT_00e11ea4;
-void __cdecl FUN_00d97360();
+void __cdecl Destroy_bShowMenuTextureUse();
 extern S_0043b8a0 DAT_0107a320;
 extern char DAT_00e12094;
 void __cdecl FUN_00d97400();
@@ -340,10 +340,10 @@ extern char DAT_00e12604;
 void __cdecl FUN_00d975b0();
 extern S_0043b8a0 DAT_0107ad20;
 extern char DAT_00e13508;
-void __cdecl FUN_00d97660();
+void __cdecl Destroy_bPlayStaggers();
 extern S_0043b8a0 DAT_0107ad50;
 extern char DAT_00e13520;
-void __cdecl FUN_00d97670();
+void __cdecl Destroy_bPlayHitLocationIdles();
 extern S_0043b7f0 DAT_0107ae0c;
 extern char DAT_00e135bc;
 void __cdecl FUN_00d976c0();
@@ -364,7 +364,7 @@ extern char DAT_00e18bc0;
 void __cdecl FUN_00d97ac0();
 extern S_0043b8a0 DAT_0107bc00;
 extern char DAT_00e18dfc;
-void __cdecl FUN_00d97bf0();
+void __cdecl Destroy_bIronSightsZoomEnable();
 extern S_0043b8a0 DAT_0107bb64;
 extern char DAT_00e18e74;
 void __cdecl FUN_00d97c30();
@@ -394,7 +394,7 @@ extern char DAT_00e3288c;
 void __cdecl FUN_00d98990();
 extern S_0043b8a0 DAT_010f2c60;
 extern char DAT_00e329dc;
-void __cdecl FUN_00d989d0();
+void __cdecl Destroy_bhkNiCollisionObject_bWONameSync();
 extern S_0043b8a0 DAT_010f2c78;
 extern char DAT_00e32c90;
 void __cdecl FUN_00d98a00();
@@ -415,10 +415,10 @@ extern char DAT_00e32d08;
 void __cdecl FUN_00d98a50();
 extern S_0043b8a0 DAT_010f2dd4;
 extern char DAT_00e32fc4;
-void __cdecl FUN_00d98bd0();
+void __cdecl Destroy_bhkRagdollController_bFootPlacementOn();
 extern S_0043b8a0 DAT_010f2e70;
 extern char DAT_00e33128;
-void __cdecl FUN_00d98ca0();
+void __cdecl Destroy_bhkRagdollController_bRigidBodyController();
 extern S_0043b8a0 DAT_0116f2c4;
 extern char DAT_00e9478c;
 void __cdecl FUN_00d99720();
@@ -457,182 +457,208 @@ extern char DAT_00ea94ac;
 void __cdecl FUN_00d9a3a0();
 
 // pdb: `dynamic initializer for 'iNumHWThreads'' | TES.obj | fnv360_0822_debug, ustr, high
-void FUN_00c85cb0()
+// name: invented
+void InitSetting_iNumHWThreads_General()
 {
     DAT_0106cd2c.FUN_0043b7f0(&DAT_00db903c, 1);
     FUN_00c00d1f(FUN_00d86c60);
 }
 
 // pdb: `dynamic initializer for 'bAddBipedWhenKeyframed'' | TES.obj | fnv360_0822_debug, ustr, high
-void FUN_00c85dd0()
+// name: invented
+void InitSetting_bAddBipedWhenKeyframed_HAVOK()
 {
-    DAT_0106cc44.FUN_0043b8a0(&DAT_00db9114, 1);
+    DAT_0106cc44.SettingT_Constructor(&DAT_00db9114, 1);
     FUN_00c00d1f(FUN_00d86ce0);
 }
 
 // pdb: `dynamic initializer for 'bUseMultiThreadedTrees'' | TES.obj | fnv360_0822_debug, ustr, high
-void FUN_00c860f0()
+// name: invented
+void InitSetting_bUseMultiThreadedTrees_BackgroundLoad()
 {
-    DAT_0106cbe8.FUN_0043b8a0(&DAT_00db92b4, 1);
-    FUN_00c00d1f(FUN_00d86dc0);
+    DAT_0106cbe8.SettingT_Constructor(&DAT_00db92b4, 1);
+    FUN_00c00d1f(Destroy_bUseMultiThreadedTrees);
 }
 
 // pdb: `dynamic initializer for 'bDisableDuplicateReferenceCheck'' | TESDataHandler.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'bDisableDuplicateReferenceCheck_G'')
-void FUN_00c865b0()
+// name: invented
+void InitSetting_bDisableDuplicateReferenceCheck_General()
 {
-    DAT_0106cdf4.FUN_0043b8a0(&DAT_00dba7bc, 1);
-    FUN_00c00d1f(FUN_00d86f10);
+    DAT_0106cdf4.SettingT_Constructor(&DAT_00dba7bc, 1);
+    FUN_00c00d1f(Destroy_bDisableDuplicateReferenceCheck_G);
 }
 
 // pdb: `dynamic initializer for 'bFileNeededMessage'' | TESDataHandler.obj | fnv360_0822_debug, ustr, high
-void FUN_00c866d0()
+// name: invented
+void InitSetting_bFileNeededMessage_TestAllCells()
 {
-    DAT_0106ced4.FUN_0043b8a0(&DAT_00dbaa14, 1);
-    FUN_00c00d1f(FUN_00d86fa0);
+    DAT_0106ced4.SettingT_Constructor(&DAT_00dbaa14, 1);
+    FUN_00c00d1f(Destroy_bFileNeededMessage);
 }
 
 // pdb: `dynamic initializer for 'bFileShowIcons'' | TESDataHandler.obj | fnv360_0822_debug, ustr, high
-void FUN_00c86750()
+// name: invented
+void InitSetting_bFileShowIcons_TestAllCells()
 {
-    DAT_0106ce18.FUN_0043b8a0(&DAT_00dbaa94, 1);
-    FUN_00c00d1f(FUN_00d86fe0);
+    DAT_0106ce18.SettingT_Constructor(&DAT_00dbaa94, 1);
+    FUN_00c00d1f(Destroy_bFileShowIcons);
 }
 
 // pdb: `dynamic initializer for 'bFileShowTextures'' | TESDataHandler.obj | fnv360_0822_debug, ustr, high
-void FUN_00c86770()
+// name: invented
+void InitSetting_bFileShowTextures_TestAllCells()
 {
-    DAT_0106cee0.FUN_0043b8a0(&DAT_00dbaab0, 1);
-    FUN_00c00d1f(FUN_00d86ff0);
+    DAT_0106cee0.SettingT_Constructor(&DAT_00dbaab0, 1);
+    FUN_00c00d1f(Destroy_bFileShowTextures);
 }
 
 // pdb: `dynamic initializer for 'bAnimateDoorPhysics'' | BGSOpenCloseForm.obj | fnv360_0822_debug, ustr, high
-void FUN_00c86e00()
+// name: invented
+void InitSetting_bAnimateDoorPhysics_General()
 {
-    DAT_0106da64.FUN_0043b8a0(&DAT_00dbb718, 1);
+    DAT_0106da64.SettingT_Constructor(&DAT_00dbb718, 1);
     FUN_00c00d1f(FUN_00d87020);
 }
 
 // pdb: `dynamic initializer for 'bUseOptimizedTextureLoading'' | TESModel.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8a060()
+// name: invented
+void InitSetting_bUseOptimizedTextureLoading_General()
 {
-    DAT_0106dd68.FUN_0043b8a0(&DAT_00dbd890, 1);
-    FUN_00c00d1f(FUN_00d87730);
+    DAT_0106dd68.SettingT_Constructor(&DAT_00dbd890, 1);
+    FUN_00c00d1f(Destroy_bUseOptimizedTextureLoading);
 }
 
 // pdb: `dynamic initializer for 'BGSDecalManager::bDecalOcclusionQuery'' | BGSDecalManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8aa10()
+// name: invented
+void InitSetting_bDecalOcclusionQuery_Decals()
 {
-    DAT_0106df88.FUN_0043b8a0(&DAT_00dbec54, 1);
+    DAT_0106df88.SettingT_Constructor(&DAT_00dbec54, 1);
     FUN_00c00d1f(FUN_00d87850);
 }
 
 // pdb: `dynamic initializer for 'BGSDecalManager::bDecals'' | BGSDecalManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8aa50()
+// name: invented
+void InitSetting_bDecals_Decals()
 {
-    DAT_0106df30.FUN_0043b8a0(&DAT_00dbec8c, 1);
-    FUN_00c00d1f(FUN_00d87870);
+    DAT_0106df30.SettingT_Constructor(&DAT_00dbec8c, 1);
+    FUN_00c00d1f(Destroy_BGSDecalManager_bDecals);
 }
 
 // pdb: `dynamic initializer for 'BGSDecalManager::bSkinnedDecals'' | BGSDecalManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8aa70()
+// name: invented
+void InitSetting_bSkinnedDecals_Decals()
 {
-    DAT_0106df98.FUN_0043b8a0(&DAT_00dbec9c, 1);
-    FUN_00c00d1f(FUN_00d87880);
+    DAT_0106df98.SettingT_Constructor(&DAT_00dbec9c, 1);
+    FUN_00c00d1f(Destroy_BGSDecalManager_bSkinnedDecals);
 }
 
 // pdb: `dynamic initializer for 'bIncludeWaterInMNumberCalculations'' | BGSSceneInfo.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8b620()
+// name: invented
+void InitSetting_bIncludeWaterInMNumberCalculations_BudgetCaps()
 {
-    DAT_0106e044.FUN_0043b8a0(&DAT_00dbfa7c, 1);
+    DAT_0106e044.SettingT_Constructor(&DAT_00dbfa7c, 1);
     FUN_00c00d1f(FUN_00d87c90);
 }
 
 // pdb: `dynamic initializer for 'bLoadHelmetsInBackground'' | BipedAnim.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8b8a0()
+// name: invented
+void InitSetting_bLoadHelmetsInBackground_BackgroundLoad()
 {
-    DAT_0106e530.FUN_0043b8a0(&DAT_00dc0278, 1);
+    DAT_0106e530.SettingT_Constructor(&DAT_00dc0278, 1);
     FUN_00c00d1f(FUN_00d87d00);
 }
 
 // pdb: `dynamic initializer for 'Renderer::bFullScreen'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::bFullScreen'')
-void FUN_00c8c5b0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_bFullScreen()
 {
     DAT_0106fcc0.FUN_00491620(&DAT_00dc1880, 1);
     FUN_00c00d1f(FUN_00d88520);
 }
 
 // pdb: `dynamic initializer for 'Renderer::bUseShaders'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::bUseShaders'')
-void FUN_00c8c670()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_bUseShaders()
 {
-    DAT_0106f790.FUN_0043b8a0(&DAT_00dc1904, 1);
+    DAT_0106f790.SettingT_Constructor(&DAT_00dc1904, 1);
     FUN_00c00d1f(FUN_00d87ea0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::bUseRefractionShader'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::bUseRefractionShader'')
-void FUN_00c8c690()
+// name: invented
+void InitSetting_bUseRefractionShader_Display()
 {
-    DAT_0106fa24.FUN_0043b8a0(&DAT_00dc191c, 1);
+    DAT_0106fa24.SettingT_Constructor(&DAT_00dc191c, 1);
     FUN_00c00d1f(FUN_00d87eb0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::bDoCanopyShadowPass'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8c6f0()
+// name: invented
+void InitSetting_bDoCanopyShadowPass_Display()
 {
-    DAT_0106fac0.FUN_0043b8a0(&DAT_00dc1968, 1);
+    DAT_0106fac0.SettingT_Constructor(&DAT_00dc1968, 1);
     FUN_00c00d1f(FUN_00d87ec0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::bDoAmbientPass'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::bDoAmbientPass'')
-void FUN_00c8c710()
+// name: invented
+void InitSetting_bDoAmbientPass_Display()
 {
-    DAT_0106f67c.FUN_0043b8a0(&DAT_00dc1984, 1);
-    FUN_00c00d1f(FUN_00d87ed0);
+    DAT_0106f67c.SettingT_Constructor(&DAT_00dc1984, 1);
+    FUN_00c00d1f(Destroy_BSRenderer_bDoAmbientPass);
 }
 
 // pdb: `dynamic initializer for 'Renderer::bDoDiffusePass'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::bDoDiffusePass'')
-void FUN_00c8c730()
+// name: invented
+void InitSetting_bDoDiffusePass_Display()
 {
-    DAT_0106fa60.FUN_0043b8a0(&DAT_00dc199c, 1);
-    FUN_00c00d1f(FUN_00d87ee0);
+    DAT_0106fa60.SettingT_Constructor(&DAT_00dc199c, 1);
+    FUN_00c00d1f(Destroy_BSRenderer_bDoDiffusePass);
 }
 
 // pdb: `dynamic initializer for 'Renderer::bDoSpecularPass'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::bDoSpecularPass'')
-void FUN_00c8c750()
+// name: invented
+void InitSetting_bDoSpecularPass_Display()
 {
-    DAT_0106f654.FUN_0043b8a0(&DAT_00dc19b4, 1);
-    FUN_00c00d1f(FUN_00d87ef0);
+    DAT_0106f654.SettingT_Constructor(&DAT_00dc19b4, 1);
+    FUN_00c00d1f(Destroy_BSRenderer_bDoSpecularPass);
 }
 
 // pdb: `dynamic initializer for 'Renderer::bDoTexturePass'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::bDoTexturePass'')
-void FUN_00c8c770()
+// name: invented
+void InitSetting_bDoTexturePass_Display()
 {
-    DAT_0106f6a8.FUN_0043b8a0(&DAT_00dc19cc, 1);
-    FUN_00c00d1f(FUN_00d87f00);
+    DAT_0106f6a8.SettingT_Constructor(&DAT_00dc19cc, 1);
+    FUN_00c00d1f(Destroy_BSRenderer_bDoTexturePass);
 }
 
 // pdb: `dynamic initializer for 'Renderer::bDoActorShadows'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8c790()
+// name: invented
+void InitSetting_bDoActorShadows_Display()
 {
-    DAT_0106f88c.FUN_0043b8a0(&DAT_00dc19e4, 1);
+    DAT_0106f88c.SettingT_Constructor(&DAT_00dc19e4, 1);
     FUN_00c00d1f(FUN_00d87f10);
 }
 
 // pdb: `dynamic initializer for 'Renderer::bForceMultiPass'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::bForceMultiPass'')
-void FUN_00c8c7d0()
+// name: invented
+void InitSetting_bForceMultiPass_Display()
 {
-    DAT_0106f76c.FUN_0043b8a0(&DAT_00dc1a1c, 1);
-    FUN_00c00d1f(FUN_00d87f30);
+    DAT_0106f76c.SettingT_Constructor(&DAT_00dc1a1c, 1);
+    FUN_00c00d1f(Destroy_BSRenderer_bForceMultiPass);
 }
 
 // pdb: `dynamic initializer for 'Renderer::bDoTallGrassEffect'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::bDoTallGrassEffect'')
-void FUN_00c8c7f0()
+// name: invented
+void InitSetting_bDoTallGrassEffect_Display()
 {
-    DAT_0106f6e8.FUN_0043b8a0(&DAT_00dc1a34, 1);
-    FUN_00c00d1f(FUN_00d87f40);
+    DAT_0106f6e8.SettingT_Constructor(&DAT_00dc1a34, 1);
+    FUN_00c00d1f(Destroy_BSRenderer_bDoTallGrassEffect);
 }
 
 // pdb: `dynamic initializer for 'Renderer::bUseBlurShader'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8c910()
+// name: invented
+void InitSetting_bUseBlurShader_BlurShader()
 {
     DAT_0106fc74.FUN_00491620(&DAT_00dc1b30, 1);
     FUN_00c00d1f(FUN_00d885c0);
@@ -646,17 +672,19 @@ void FUN_00c8c950()
 }
 
 // pdb: `dynamic initializer for 'Renderer::bIniAllow20HairShader'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::bIniAllow20HairShader'')
-void FUN_00c8cb70()
+// name: invented
+void InitSetting_bAllow20HairShader_Display()
 {
-    DAT_0106f8c8.FUN_0043b8a0(&DAT_00dc1cbc, 1);
-    FUN_00c00d1f(FUN_00d88030);
+    DAT_0106f8c8.SettingT_Constructor(&DAT_00dc1cbc, 1);
+    FUN_00c00d1f(Destroy_BSRenderer_bIniAllow20HairShader);
 }
 
 // pdb: `dynamic initializer for 'Renderer::bStaticMenuBG'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::bStaticMenuBG'')
-void FUN_00c8cbf0()
+// name: invented
+void InitSetting_bStaticMenuBackground_Display()
 {
-    DAT_0106fa6c.FUN_0043b8a0(&DAT_00dc1d24, 1);
-    FUN_00c00d1f(FUN_00d88070);
+    DAT_0106fa6c.SettingT_Constructor(&DAT_00dc1d24, 1);
+    FUN_00c00d1f(Destroy_BSRenderer_bStaticMenuBG);
 }
 
 // pdb: `dynamic initializer for 'Renderer::bHighDynamicRange'' | Renderer.obj | fnv360_0822_debug, ustr, medium
@@ -674,827 +702,942 @@ void FUN_00c8cf80()
 }
 
 // pdb: `dynamic initializer for 'Renderer::bAllowPartialPrecision'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::bAllowPartialPrecision'')
-void FUN_00c8d6e0()
+// name: invented
+void InitSetting_bAllowPartialPrecision_Display()
 {
-    DAT_0106fc1c.FUN_0043b8a0(&DAT_00dc24d4, 1);
-    FUN_00c00d1f(FUN_00d883d0);
+    DAT_0106fc1c.SettingT_Constructor(&DAT_00dc24d4, 1);
+    FUN_00c00d1f(Destroy_BSRenderer_bAllowPartialPrecision);
 }
 
 // pdb: `dynamic initializer for 'Renderer::bUseResolvableDepth'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8d720()
+// name: invented
+void InitSetting_bUseResolvableDepth_Display()
 {
-    DAT_0106f99c.FUN_0043b8a0(&DAT_00dc250c, 1);
+    DAT_0106f99c.SettingT_Constructor(&DAT_00dc250c, 1);
     FUN_00c00d1f(FUN_00d883e0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::bDecalsOnSkinnedGeometry'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::bDecalsOnSkinnedGeometry'')
-void FUN_00c8d820()
+// name: invented
+void InitSetting_bDecalsOnSkinnedGeometry_Display()
 {
-    DAT_0106fc10.FUN_0043b8a0(&DAT_00dc2604, 1);
-    FUN_00c00d1f(FUN_00d88450);
+    DAT_0106fc10.SettingT_Constructor(&DAT_00dc2604, 1);
+    FUN_00c00d1f(Destroy_BSRenderer_bDecalsOnSkinnedGeometry);
 }
 
 // pdb: `dynamic initializer for 'Renderer::iPresentInterval'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::iPresentInterval'')
-void FUN_00c8d870()
+// name: invented
+void InitSetting_iPresentInterval_Display()
 {
     DAT_0106fb44.FUN_0043b7f0(&DAT_00dc2638, 1);
     FUN_00c00d1f(FUN_00d88470);
 }
 
 // pdb: `dynamic initializer for 'bBloodSplatterEnabled'' | ScreenSplatter.obj | fnv360_0822_debug, ustr, medium, conflict (bridge: `dynamic initializer for 'ScreenSplatter::spTextures'')
-void FUN_00c8dad0()
+// name: invented
+void InitSetting_bBloodSplatterEnabled_ScreenSplatter()
 {
-    DAT_0106fd08.FUN_0043b8a0(&DAT_00dc282c, 1);
+    DAT_0106fd08.SettingT_Constructor(&DAT_00dc282c, 1);
     FUN_00c00d1f(FUN_00d88710);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::bUseWater'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8eb60()
+// name: invented
+void InitSetting_bUseWater_Water()
 {
-    DAT_0106fdc8.FUN_0043b8a0(&DAT_00dc2fc8, 1);
-    FUN_00c00d1f(FUN_00d88ba0);
+    DAT_0106fdc8.SettingT_Constructor(&DAT_00dc2fc8, 1);
+    FUN_00c00d1f(Destroy_TESWaterSystem_bUseWater);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::bUseWaterShader'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8eb80()
+// name: invented
+void InitSetting_bUseWaterShader_Water()
 {
-    DAT_0106fe08.FUN_0043b8a0(&DAT_00dc2fd8, 1);
-    FUN_00c00d1f(FUN_00d88bb0);
+    DAT_0106fe08.SettingT_Constructor(&DAT_00dc2fd8, 1);
+    FUN_00c00d1f(Destroy_TESWaterSystem_bUseWaterShader);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::bUseWaterHDR'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8ebc0()
+// name: invented
+void InitSetting_bUseWaterHDR()
 {
-    DAT_0106fdf0.FUN_0043b8a0(&DAT_00dc3008, 1);
-    FUN_00c00d1f(FUN_00d88bd0);
+    DAT_0106fdf0.SettingT_Constructor(&DAT_00dc3008, 1);
+    FUN_00c00d1f(Destroy_TESWaterSystem_bUseWaterHDR);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::bUseWaterDepth'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8ebe0()
+// name: invented
+void InitSetting_bUseWaterDepth_Water()
 {
     DAT_0106fea0.FUN_00491620(&DAT_00dc3018, 1);
     FUN_00c00d1f(FUN_00d88be0);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::bUsePerWorldSpaceWaterNoise'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8ec00()
+// name: invented
+void InitSetting_bUsePerWorldSpaceWaterNoise_Water()
 {
-    DAT_0106fe7c.FUN_0043b8a0(&DAT_00dc3030, 1);
+    DAT_0106fe7c.SettingT_Constructor(&DAT_00dc3030, 1);
     FUN_00c00d1f(FUN_00d88bf0);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::bUseWaterReflections'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8ec20()
+// name: invented
+void InitSetting_bUseWaterReflections_Water()
 {
     DAT_0106fe54.FUN_00491620(&DAT_00dc3054, 1);
     FUN_00c00d1f(FUN_00d88c00);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::iWaterBlurAmount'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8ec60()
+// name: invented
+void InitSetting_iWaterBlurAmount_Water()
 {
     DAT_0106fefc.FUN_00491570(&DAT_00dc3090, 1);
     FUN_00c00d1f(FUN_00d88c20);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::bUseWaterRefractions'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8ec80()
+// name: invented
+void InitSetting_bUseWaterRefractions_Water()
 {
     DAT_0106ff40.FUN_00491620(&DAT_00dc30a8, 1);
     FUN_00c00d1f(FUN_00d88c30);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::bAutoWaterSilhouetteReflections'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8ecc0()
+// name: invented
+void InitSetting_bAutoWaterSilhouetteReflections_Water()
 {
     DAT_0106fd7c.FUN_00491620(&DAT_00dc30e0, 1);
     FUN_00c00d1f(FUN_00d88c50);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::bUseWaterDisplacements'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8ee80()
+// name: invented
+void InitSetting_bUseWaterDisplacements_Water()
 {
     DAT_0106fdb0.FUN_00491620(&DAT_00dc3270, 1);
-    FUN_00c00d1f(FUN_00d88d00);
+    FUN_00c00d1f(Destroy_TESWaterSystem_bUseWaterDisplacements);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::bUseBulletWaterDisplacements'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8eea0()
+// name: invented
+void InitSetting_bUseBulletWaterDisplacements_Water()
 {
-    DAT_0106ff60.FUN_0043b8a0(&DAT_00dc3290, 1);
-    FUN_00c00d1f(FUN_00d88d10);
+    DAT_0106ff60.SettingT_Constructor(&DAT_00dc3290, 1);
+    FUN_00c00d1f(Destroy_TESWaterSystem_bUseBulletWaterDisplacements);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::bUseWaterLOD'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8eec0()
+// name: invented
+void InitSetting_bUseWaterLOD_Water()
 {
-    DAT_0106ff34.FUN_0043b8a0(&DAT_00dc32b4, 1);
-    FUN_00c00d1f(FUN_00d88d20);
+    DAT_0106ff34.SettingT_Constructor(&DAT_00dc32b4, 1);
+    FUN_00c00d1f(Destroy_TESWaterSystem_bUseWaterLOD);
 }
 
 // pdb: `dynamic initializer for 'bUseQuadratic'' | TESLight.obj | fnv360_0822_debug, ustr, high
-void FUN_00c95430()
+// name: invented
+void InitSetting_bUseQuadratic_bLightAttenuation()
 {
-    DAT_01070764.FUN_0043b8a0(&DAT_00dc8324, 1);
+    DAT_01070764.SettingT_Constructor(&DAT_00dc8324, 1);
     FUN_00c00d1f(FUN_00d899b0);
 }
 
 // pdb: `dynamic initializer for 'ATTENUATION_SETTINGS::eLinearMethod'' | TESLight.obj | fnv360_0822_debug, ustr, high
-void FUN_00c95480()
+// name: invented
+void InitSetting_uLinearMethod_bLightAttenuation()
 {
     DAT_0107078c.FUN_0043b7f0(&DAT_00dc836c, 1);
     FUN_00c00d1f(FUN_00d899d0);
 }
 
 // pdb: `dynamic initializer for 'bBackgroundCellLoads'' | ExteriorCellLoader.obj | fnv360_0822_debug, ustr, high
-void FUN_00c96a20()
+// name: invented
+void InitSetting_bBackgroundCellLoads_BackgroundLoad()
 {
-    DAT_01070b98.FUN_0043b8a0(&DAT_00dcba70, 1);
+    DAT_01070b98.SettingT_Constructor(&DAT_00dcba70, 1);
     FUN_00c00d1f(FUN_00d89b40);
 }
 
 // pdb: `dynamic initializer for 'bUseMultibounds'' | TESObjectCELL.obj | fnv360_0822_debug, ustr, high
-void FUN_00c97530()
+// name: invented
+void InitSetting_bUseMultibounds_General()
 {
-    DAT_01071570.FUN_0043b8a0(&DAT_00dcdb58, 1);
+    DAT_01071570.SettingT_Constructor(&DAT_00dcdb58, 1);
     FUN_00c00d1f(FUN_00d89d40);
 }
 
 // pdb: `dynamic initializer for 'bFileControllerOnRoot'' | TESObjectREFR.obj | fnv360_0822_debug, ustr, high
-void FUN_00c97780()
+// name: invented
+void InitSetting_bFileControllerOnRoot_TestAllCells()
 {
-    DAT_01071704.FUN_0043b8a0(&DAT_00dcf4e4, 1);
-    FUN_00c00d1f(FUN_00d89dd0);
+    DAT_01071704.SettingT_Constructor(&DAT_00dcf4e4, 1);
+    FUN_00c00d1f(Destroy_bFileControllerOnRoot);
 }
 
 // pdb: `dynamic initializer for 'bDrawShaderGrass'' | TESTerrainLODManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00c97a50()
+// name: invented
+void InitSetting_bDrawShaderGrass_Grass()
 {
-    DAT_01071810.FUN_0043b8a0(&DAT_00dcf578, 1);
+    DAT_01071810.SettingT_Constructor(&DAT_00dcf578, 1);
     FUN_00c00d1f(FUN_00d89e00);
 }
 
 // pdb: `dynamic initializer for 'bExternalLODDataFiles'' | TESWorldSpace.obj | fnv360_0822_debug, ustr, high
-void FUN_00c97f00()
+// name: invented
+void InitSetting_bExternalLODDataFiles_General()
 {
-    DAT_01071914.FUN_0043b8a0(&DAT_00dd035c, 1);
-    FUN_00c00d1f(FUN_00d89f00);
+    DAT_01071914.SettingT_Constructor(&DAT_00dd035c, 1);
+    FUN_00c00d1f(Destroy_bExternalLODDataFiles);
 }
 
 // pdb: `dynamic initializer for 'TESRace::bFaceGenTexturing'' | TESRace.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c9b480()
+// name: invented
+void InitSetting_bFaceGenTexturing_General()
 {
-    DAT_0107240c.FUN_0043b8a0(&DAT_00de5f68, 1);
+    DAT_0107240c.SettingT_Constructor(&DAT_00de5f68, 1);
     FUN_00c00d1f(FUN_00d8a140);
 }
 
 // pdb: `dynamic initializer for 'iSimType'' | HavokStream.obj | fnv360_0822_debug, ustr, high
-void FUN_00c9c5d0()
+// name: invented
+void InitSetting_iSimType_HAVOK()
 {
     DAT_01072840.FUN_0043b7f0(&DAT_00de72c0, 1);
     FUN_00c00d1f(FUN_00d8a350);
 }
 
 // pdb: `dynamic initializer for 'bUseFuzzyPicking'' | ViewCaster.obj | fnv360_0822_debug, ustr, high
-void FUN_00c9d1e0()
+// name: invented
+void InitSetting_bUseFuzzyPicking_Interface()
 {
-    DAT_01072ab8.FUN_0043b8a0(&DAT_00de7644, 1);
+    DAT_01072ab8.SettingT_Constructor(&DAT_00de7644, 1);
     FUN_00c00d1f(FUN_00d8a3b0);
 }
 
 // pdb: `dynamic initializer for 'bPrecipitation'' | Sky.obj | fnv360_0822_debug, ustr, high
-void FUN_00c9ebc0()
+// name: invented
+void InitSetting_bPrecipitation_Weather()
 {
-    DAT_01072fa0.FUN_0043b8a0(&DAT_00de7f38, 1);
+    DAT_01072fa0.SettingT_Constructor(&DAT_00de7f38, 1);
     FUN_00c00d1f(FUN_00d8a7c0);
 }
 
 // pdb: `dynamic initializer for 'BSFaceGenImage::bFaceMipMaps'' | BSFaceGenImage.obj | fnv360_0822_debug, ustr, high
-void FUN_00cdf140()
+// name: invented
+void InitSetting_bFaceMipMaps_General()
 {
-    DAT_010739e0.FUN_0043b8a0(&DAT_00dfbb5c, 1);
-    FUN_00c00d1f(FUN_00d94860);
+    DAT_010739e0.SettingT_Constructor(&DAT_00dfbb5c, 1);
+    FUN_00c00d1f(Destroy_BSFaceGenImage_bFaceMipMaps);
 }
 
 // pdb: `dynamic initializer for 'BSFaceGenManager::bUseFaceGenHeads'' | BSFaceGenManager.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSFaceGenManager::bUseFaceGenPreprocessedHeads'')
-void FUN_00cdf380()
+// name: invented
+void InitSetting_bUseFaceGenHeads_General()
 {
-    DAT_01073a5c.FUN_0043b8a0(&DAT_00dfbfc8, 1);
+    DAT_01073a5c.SettingT_Constructor(&DAT_00dfbfc8, 1);
     FUN_00c00d1f(FUN_00d948a0);
 }
 
 // pdb: `dynamic initializer for 'BSFaceGenManager::bUseMultiThreadedFaceGen'' | BSFaceGenManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00cdf440()
+// name: invented
+void InitSetting_bUseMultiThreadedFaceGen_BackgroundLoad()
 {
-    DAT_01073a2c.FUN_0043b8a0(&DAT_00dfc03c, 1);
+    DAT_01073a2c.SettingT_Constructor(&DAT_00dfc03c, 1);
     FUN_00c00d1f(FUN_00d948f0);
 }
 
 // pdb: `dynamic initializer for 'BSFaceGenManager::bUseEyeEnvMapping'' | BSFaceGenManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00cdf460()
+// name: invented
+void InitSetting_bUseEyeEnvMapping_General()
 {
-    DAT_01073acc.FUN_0043b8a0(&DAT_00dfc064, 1);
-    FUN_00c00d1f(FUN_00d94900);
+    DAT_01073acc.SettingT_Constructor(&DAT_00dfc064, 1);
+    FUN_00c00d1f(Destroy_BSFaceGenManager_bUseEyeEnvMapping);
 }
 
 // pdb: `dynamic initializer for 'BSTreeManager::bEnableTrees'' | BSTreeManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cdfe90()
+// name: invented
+void InitSetting_bEnableTrees_SpeedTree()
 {
-    DAT_01073c84.FUN_0043b8a0(&DAT_00dfcb14, 1);
+    DAT_01073c84.SettingT_Constructor(&DAT_00dfcb14, 1);
     FUN_00c00d1f(FUN_00d94990);
 }
 
 // pdb: `dynamic initializer for 'fObstacleUpdateDeltaWhenUnknown'' | NavMeshObstacleManager.obj | fnv360_0822_retail, objopen_prop, low, conflict (skyrim: `dynamic initializer for 'bBackgroundNavmeshUpdate'')
-void FUN_00ce4bd0()
+// name: invented
+void InitSetting_bBackgroundNavmeshUpdate_Pathfinding()
 {
-    DAT_010746c0.FUN_0043b8a0(&DAT_00e01d78, 1);
+    DAT_010746c0.SettingT_Constructor(&DAT_00e01d78, 1);
     FUN_00c00d1f(FUN_00d952f0);
 }
 
 // pdb: `dynamic initializer for 'bCutDoors'' | NavMeshObstacleManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00ce4c50()
+// name: invented
+void InitSetting_bCutDoors_Pathfinding()
 {
-    DAT_010746a8.FUN_0043b8a0(&DAT_00e01df8, 1);
+    DAT_010746a8.SettingT_Constructor(&DAT_00e01df8, 1);
     FUN_00c00d1f(FUN_00d95320);
 }
 
 // pdb: `dynamic initializer for 'bUseStraightLineCheckFirst'' | PathBuilder.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `anonymous namespace'::`dynamic initializer for 'bUseStraightLineCheckFirst'')
-void FUN_00ce4d10()
+// name: invented
+void InitSetting_bUseStraightLineCheckFirst_Pathfinding()
 {
-    DAT_01074854.FUN_0043b8a0(&DAT_00e01f50, 1);
+    DAT_01074854.SettingT_Constructor(&DAT_00e01f50, 1);
     FUN_00c00d1f(FUN_00d95340);
 }
 
 // pdb: `dynamic initializer for 'bUseObstacleAvoidance'' | PathBuilder.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce4d30()
+// name: invented
+void InitSetting_bUseObstacleAvoidance_Pathfinding()
 {
-    DAT_01074860.FUN_0043b8a0(&DAT_00e01f78, 1);
+    DAT_01074860.SettingT_Constructor(&DAT_00e01f78, 1);
     FUN_00c00d1f(FUN_00d95350);
 }
 
 // pdb: `dynamic initializer for 'bUsePathSmoothing'' | PathBuilder.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `anonymous namespace'::`dynamic initializer for 'bUsePathSmoothing'')
-void FUN_00ce4d50()
+// name: invented
+void InitSetting_bUsePathSmoothing_Pathfinding()
 {
-    DAT_0107486c.FUN_0043b8a0(&DAT_00e01f9c, 1);
+    DAT_0107486c.SettingT_Constructor(&DAT_00e01f9c, 1);
     FUN_00c00d1f(FUN_00d95360);
 }
 
 // pdb: `dynamic initializer for 'bRebuildPathIfSmootherFailed'' | PathBuilder.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `anonymous namespace'::`dynamic initializer for 'bRebuildPathIfSmootherFailed'')
-void FUN_00ce4d90()
+// name: invented
+void InitSetting_bRebuildPathIfSmootherFailed_Pathfinding()
 {
-    DAT_0107488c.FUN_0043b8a0(&DAT_00e01fdc, 1);
+    DAT_0107488c.SettingT_Constructor(&DAT_00e01fdc, 1);
     FUN_00c00d1f(FUN_00d95380);
 }
 
 // pdb: `dynamic initializer for 'bUseRayCasts'' | PathBuilder.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `anonymous namespace'::`dynamic initializer for 'bUseRayCasts'')
-void FUN_00ce4dd0()
+// name: invented
+void InitSetting_bUseRayCasts_Pathfinding()
 {
-    DAT_0107487c.FUN_0043b8a0(&DAT_00e0202c, 1);
+    DAT_0107487c.SettingT_Constructor(&DAT_00e0202c, 1);
     FUN_00c00d1f(FUN_00d953a0);
 }
 
 // pdb: `dynamic initializer for 'bUseAlternateSmoothingForPrime'' | PathBuilder.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `anonymous namespace'::`dynamic initializer for 'bUseAlternateSmoothingForPrime'')
-void FUN_00ce4df0()
+// name: invented
+void InitSetting_bUseAlternateSmoothingForPrime_Pathfinding()
 {
-    DAT_010748a4.FUN_0043b8a0(&DAT_00e02048, 1);
+    DAT_010748a4.SettingT_Constructor(&DAT_00e02048, 1);
     FUN_00c00d1f(FUN_00d953b0);
 }
 
 // pdb: `dynamic initializer for 'bBackgroundPathing'' | PathManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00ce5880()
+// name: invented
+void InitSetting_bBackgroundPathing_Pathfinding()
 {
-    DAT_01074a80.FUN_0043b8a0(&DAT_00e02884, 1);
+    DAT_01074a80.SettingT_Constructor(&DAT_00e02884, 1);
     FUN_00c00d1f(FUN_00d95410);
 }
 
 // pdb: `dynamic initializer for 'uDistantTreeBlockCacheSizePerCell'' | BGSDistantTreeBlock.obj | fnv360_0822_debug, ustr, high
-void FUN_00ce5c70()
+// name: invented
+void InitSetting_uDistantTreeBlockCacheSizePerCell_TerrainManager()
 {
     DAT_010757b4.FUN_0043b7f0(&DAT_00e02dd4, 1);
     FUN_00c00d1f(FUN_00d95530);
 }
 
 // pdb: `dynamic initializer for 'bUseNewTerrainSystem'' | BGSTerrainManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00ce5ea0()
+// name: invented
+void InitSetting_bUseNewTerrainSystem_TerrainManager()
 {
-    DAT_01075874.FUN_0043b8a0(&DAT_00e03004, 1);
+    DAT_01075874.SettingT_Constructor(&DAT_00e03004, 1);
     FUN_00c00d1f(FUN_00d955e0);
 }
 
 // pdb: `dynamic initializer for 'bUseDistantObjectBlocks'' | BGSTerrainManager.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'bDisplayCloudLOD'')
-void FUN_00ce5ec0()
+// name: invented
+void InitSetting_bUseDistantObjectBlocks_TerrainManager()
 {
-    DAT_01075864.FUN_0043b8a0(&DAT_00e03028, 1);
+    DAT_01075864.SettingT_Constructor(&DAT_00e03028, 1);
     FUN_00c00d1f(FUN_00d955f0);
 }
 
 // pdb: `dynamic initializer for 'bUseDistantTrees'' | BGSTerrainManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce5ee0()
+// name: invented
+void InitSetting_bUseDistantTrees_TerrainManager()
 {
-    DAT_01075850.FUN_0043b8a0(&DAT_00e03050, 1);
+    DAT_01075850.SettingT_Constructor(&DAT_00e03050, 1);
     FUN_00c00d1f(FUN_00d95600);
 }
 
 // pdb: `dynamic initializer for 'bKeepLowDetailTerrain'' | BGSTerrainNode.obj | fnv360_0822_debug, ustr, high
-void FUN_00ce6210()
+// name: invented
+void InitSetting_bKeepLowDetailTerrain_TerrainManager()
 {
-    DAT_01075914.FUN_0043b8a0(&DAT_00e032b4, 1);
-    FUN_00c00d1f(FUN_00d956f0);
+    DAT_01075914.SettingT_Constructor(&DAT_00e032b4, 1);
+    FUN_00c00d1f(Destroy_bKeepLowDetailTerrain);
 }
 
 // pdb: `dynamic initializer for 'bDialogueSubtitles'' | Interface.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce66f0()
+// name: invented
+void InitSetting_bDialogueSubtitles_GamePlay()
 {
-    DAT_01075a30.FUN_0061d5f0(&DAT_00e03694, 1);
+    DAT_01075a30.INIPrefSetting_Constructor(&DAT_00e03694, 1);
     FUN_00c00d1f(FUN_00d95740);
 }
 
 // pdb: `dynamic initializer for 'bCrossHair'' | Interface.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6730()
+// name: invented
+void InitSetting_bCrossHair_GamePlay()
 {
-    DAT_01075ae8.FUN_0061d5f0(&DAT_00e036cc, 1);
+    DAT_01075ae8.INIPrefSetting_Constructor(&DAT_00e036cc, 1);
     FUN_00c00d1f(FUN_00d95760);
 }
 
 // pdb: `dynamic initializer for 'bSaveOnRest'' | Interface.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6750()
+// name: invented
+void InitSetting_bSaveOnRest_GamePlay()
 {
-    DAT_01075aa4.FUN_0061d5f0(&DAT_00e036e0, 1);
+    DAT_01075aa4.INIPrefSetting_Constructor(&DAT_00e036e0, 1);
     FUN_00c00d1f(FUN_00d95770);
 }
 
 // pdb: `dynamic initializer for 'bSaveOnWait'' | Interface.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6770()
+// name: invented
+void InitSetting_bSaveOnWait_GamePlay()
 {
-    DAT_01075a54.FUN_0061d5f0(&DAT_00e036f8, 1);
+    DAT_01075a54.INIPrefSetting_Constructor(&DAT_00e036f8, 1);
     FUN_00c00d1f(FUN_00d95780);
 }
 
 // pdb: `dynamic initializer for 'bSaveOnTravel'' | Interface.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6790()
+// name: invented
+void InitSetting_bSaveOnTravel_GamePlay()
 {
-    DAT_01075a60.FUN_0061d5f0(&DAT_00e03710, 1);
+    DAT_01075a60.INIPrefSetting_Constructor(&DAT_00e03710, 1);
     FUN_00c00d1f(FUN_00d95790);
 }
 
 // pdb: `dynamic initializer for 'bSaveOnInteriorExteriorSwitch'' | Interface.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce67b0()
+// name: invented
+void InitSetting_bSaveOnInteriorExteriorSwitch_GamePlay()
 {
-    DAT_01075ad0.FUN_0061d5f0(&DAT_00e03728, 1);
+    DAT_01075ad0.INIPrefSetting_Constructor(&DAT_00e03728, 1);
     FUN_00c00d1f(FUN_00d957a0);
 }
 
 // pdb: `dynamic initializer for 'bAllowConsole'' | InterfaceManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6b10()
+// name: invented
+void InitSetting_bAllowConsole_Interface()
 {
-    DAT_01075c10.FUN_0043b8a0(&DAT_00e03cf8, 1);
+    DAT_01075c10.SettingT_Constructor(&DAT_00e03cf8, 1);
     FUN_00c00d1f(FUN_00d95890);
 }
 
 // pdb: `dynamic initializer for 'bUseImageSpaceMenuFX'' | InterfaceManager.obj | fnv360_0822_debug, ustr, low
-void FUN_00ce6d00()
+// name: invented
+void InitSetting_bUseImageSpaceMenuFX_InterfaceFX()
 {
-    DAT_01075c1c.FUN_0043b8a0(&DAT_00e03e8c, 1);
+    DAT_01075c1c.SettingT_Constructor(&DAT_00e03e8c, 1);
     FUN_00c00d1f(FUN_00d95950);
 }
 
 // pdb: `dynamic initializer for 'LoadingMenu::iNumLocationSpecificScreens'' | LoadingMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce88e0()
+// name: invented
+void InitSetting_iNumLocationSpecificScreens_Loading()
 {
     DAT_010769f8.FUN_0043b7f0(&DAT_00e06550, 1);
     FUN_00c00d1f(FUN_00d95c20);
 }
 
 // pdb: `dynamic initializer for 'TutorialMenu::bHelpEnabled'' | TutorialMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cea430()
+// name: invented
+void InitSetting_bHelpEnabled_Interface()
 {
-    DAT_01077424.FUN_0061d5f0(&DAT_00e08a88, 1);
+    DAT_01077424.INIPrefSetting_Constructor(&DAT_00e08a88, 1);
     FUN_00c00d1f(FUN_00d961f0);
 }
 
 // pdb: `dynamic initializer for 'bUsePipboyMode'' | FOPipboyManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceaaa0()
+// name: invented
+void InitSetting_bUsePipboyMode_Pipboy()
 {
-    DAT_0107760c.FUN_0043b8a0(&DAT_00e08ee8, 1);
+    DAT_0107760c.SettingT_Constructor(&DAT_00e08ee8, 1);
     FUN_00c00d1f(FUN_00d962f0);
 }
 
 // pdb: `dynamic initializer for 'bEnableFlickerPipboy'' | FOPipboyManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceaac0()
+// name: invented
+void InitSetting_bEnableFlickerPipboy_Pipboy()
 {
-    DAT_010775e4.FUN_0043b8a0(&DAT_00e08f00, 1);
+    DAT_010775e4.SettingT_Constructor(&DAT_00e08f00, 1);
     FUN_00c00d1f(FUN_00d96300);
 }
 
 // pdb: `dynamic initializer for 'bUseRenderedTerminals'' | FORenderedTerminal.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb740()
+// name: invented
+void InitSetting_bUseRenderedTerminals_RenderedTerminal()
 {
-    DAT_01077928.FUN_0043b8a0(&DAT_00e097f4, 1);
+    DAT_01077928.SettingT_Constructor(&DAT_00e097f4, 1);
     FUN_00c00d1f(FUN_00d96630);
 }
 
 // pdb: `dynamic initializer for 'bAllowScriptedAutosave'' | BGSSaveLoadManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf3240()
+// name: invented
+void InitSetting_bAllowScriptedAutosave_SaveGame()
 {
-    DAT_01079b44.FUN_0043b8a0(&DAT_00e0f304, 1);
+    DAT_01079b44.SettingT_Constructor(&DAT_00e0f304, 1);
     FUN_00c00d1f(FUN_00d96af0);
 }
 
 // pdb: `dynamic initializer for 'bAllowScriptedForceSave'' | BGSSaveLoadManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf3260()
+// name: invented
+void InitSetting_bAllowScriptedForceSave_SaveGame()
 {
-    DAT_01079b60.FUN_0043b8a0(&DAT_00e0f324, 1);
+    DAT_01079b60.SettingT_Constructor(&DAT_00e0f324, 1);
     FUN_00c00d1f(FUN_00d96b00);
 }
 
 // pdb: `dynamic initializer for 'iSaveGameBackupCount'' | BGSSaveLoadManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf32a0()
+// name: invented
+void InitSetting_iSaveGameBackupCount_SaveGame()
 {
     DAT_01079b6c.FUN_0043b7f0(&DAT_00e0f370, 1);
     FUN_00c00d1f(FUN_00d96b20);
 }
 
 // pdb: `dynamic initializer for 'bDisplayMissingContentDialogue'' | BGSSaveLoadManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf3320()
+// name: invented
+void InitSetting_bDisplayMissingContentDialogue_SaveGame()
 {
-    DAT_01079b0c.FUN_0043b8a0(&DAT_00e0f3fc, 1);
+    DAT_01079b0c.SettingT_Constructor(&DAT_00e0f3fc, 1);
     FUN_00c00d1f(FUN_00d96b60);
 }
 
 // pdb: `dynamic initializer for 'bUseArchives'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf45a0()
+// name: invented
+void InitSetting_bUseArchives_Archive()
 {
-    DAT_0107a4b0.FUN_0043b8a0(&DAT_00e114d0, 1);
-    FUN_00c00d1f(FUN_00d96f70);
+    DAT_0107a4b0.SettingT_Constructor(&DAT_00e114d0, 1);
+    FUN_00c00d1f(Destroy_bUseArchives);
 }
 
 // pdb: `dynamic initializer for 'bUseMyGamesDirectory'' | Main.obj | tesv_win, ustr, medium
-void FUN_00cf47c0()
+// name: invented
+void InitSetting_bUseMyGamesDirectory_General()
 {
-    DAT_0107a16c.FUN_0043b8a0(&DAT_00e11858, 1);
-    FUN_00c00d1f(FUN_00d97080);
+    DAT_0107a16c.SettingT_Constructor(&DAT_00e11858, 1);
+    FUN_00c00d1f(Destroy_bUseMyGamesDirectory);
 }
 
 // pdb: `dynamic initializer for 'bChangeTimeMultSlowly'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf4880()
+// name: invented
+void InitSetting_bChangeTimeMultSlowly_General()
 {
-    DAT_0107a434.FUN_0043b8a0(&DAT_00e118ec, 1);
+    DAT_0107a434.SettingT_Constructor(&DAT_00e118ec, 1);
     FUN_00c00d1f(FUN_00d970e0);
 }
 
 // pdb: `dynamic initializer for 'bPreCullActors'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf49e0()
+// name: invented
+void InitSetting_bPreCullActors_General()
 {
-    DAT_0107a400.FUN_0043b8a0(&DAT_00e11a44, 1);
-    FUN_00c00d1f(FUN_00d97190);
+    DAT_0107a400.SettingT_Constructor(&DAT_00e11a44, 1);
+    FUN_00c00d1f(Destroy_bPreCullActors);
 }
 
 // pdb: `dynamic initializer for 'bDisplayLODLandINI'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf4a30()
+// name: invented
+void InitSetting_bDisplayLODLand_LOD()
 {
-    DAT_0107a51c.FUN_0043b8a0(&DAT_00e11a78, 1);
+    DAT_0107a51c.SettingT_Constructor(&DAT_00e11a78, 1);
     FUN_00c00d1f(FUN_00d971b0);
 }
 
 // pdb: `dynamic initializer for 'iRetainDirectoryStringTable'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf4d90()
+// name: invented
+void InitSetting_iRetainDirectoryStringTable_Archive()
 {
     DAT_0107a1cc.FUN_0043b7f0(&DAT_00e11db8, 1);
-    FUN_00c00d1f(FUN_00d972f0);
+    FUN_00c00d1f(Destroy_iRetainDirectoryStringTable);
 }
 
 // pdb: `dynamic initializer for 'iRetainFilenameStringTable'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf4db0()
+// name: invented
+void InitSetting_iRetainFilenameStringTable_Archive()
 {
     DAT_0107a15c.FUN_0043b7f0(&DAT_00e11ddc, 1);
-    FUN_00c00d1f(FUN_00d97300);
+    FUN_00c00d1f(Destroy_iRetainFilenameStringTable);
 }
 
 // pdb: `dynamic initializer for 'iRetainFilenameOffsetTable'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf4dd0()
+// name: invented
+void InitSetting_iRetainFilenameOffsetTable_Archive()
 {
     DAT_0107a2e0.FUN_0043b7f0(&DAT_00e11e00, 1);
-    FUN_00c00d1f(FUN_00d97310);
+    FUN_00c00d1f(Destroy_iRetainFilenameOffsetTable);
 }
 
 // pdb: `dynamic initializer for 'bInvalidateOlderFiles'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf4e10()
+// name: invented
+void InitSetting_bInvalidateOlderFiles_Archive()
 {
-    DAT_0107a2ec.FUN_0043b8a0(&DAT_00e11e58, 1);
-    FUN_00c00d1f(FUN_00d97330);
+    DAT_0107a2ec.SettingT_Constructor(&DAT_00e11e58, 1);
+    FUN_00c00d1f(Destroy_bInvalidateOlderFiles);
 }
 
 // pdb: `dynamic initializer for 'bShowMenuTextureUse'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf4e70()
+// name: invented
+void InitSetting_bShowMenuTextureUse_Display()
 {
-    DAT_0107a330.FUN_0043b8a0(&DAT_00e11ea4, 1);
-    FUN_00c00d1f(FUN_00d97360);
+    DAT_0107a330.SettingT_Constructor(&DAT_00e11ea4, 1);
+    FUN_00c00d1f(Destroy_bShowMenuTextureUse);
 }
 
 // pdb: `dynamic initializer for 'bAllowYesToAll'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf5370()
+// name: invented
+void InitSetting_bAllowYesToAll_MESSAGES()
 {
-    DAT_0107a320.FUN_0043b8a0(&DAT_00e12094, 1);
+    DAT_0107a320.SettingT_Constructor(&DAT_00e12094, 1);
     FUN_00c00d1f(FUN_00d97400);
 }
 
 // pdb: `dynamic initializer for 'bSkipProgramFlows'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf5390()
+// name: invented
+void InitSetting_bSkipProgramFlows_MESSAGES()
 {
-    DAT_0107a494.FUN_0043b8a0(&DAT_00e120ac, 1);
+    DAT_0107a494.SettingT_Constructor(&DAT_00e120ac, 1);
     FUN_00c00d1f(FUN_00d97410);
 }
 
 // pdb: `dynamic initializer for 'bSkipInitializationFlows'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf53b0()
+// name: invented
+void InitSetting_bSkipInitializationFlows_MESSAGES()
 {
-    DAT_0107a3f4.FUN_0043b8a0(&DAT_00e120c8, 1);
+    DAT_0107a3f4.SettingT_Constructor(&DAT_00e120c8, 1);
     FUN_00c00d1f(FUN_00d97420);
 }
 
 // pdb: `dynamic initializer for 'bTaskletActorHavokSync'' | TaskQueueInterface.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf5b80()
+// name: invented
+void InitSetting_bTaskletActorHavokSync_General()
 {
-    DAT_0107a7dc.FUN_0043b8a0(&DAT_00e125e4, 1);
+    DAT_0107a7dc.SettingT_Constructor(&DAT_00e125e4, 1);
     FUN_00c00d1f(FUN_00d975a0);
 }
 
 // pdb: `dynamic initializer for 'bTaskletCellTransformsUpdate'' | TaskQueueInterface.obj | fnv360_0822_debug, objrun_open, low
-void FUN_00cf5ba0()
+// name: invented
+void InitSetting_bTaskletCellTransformsUpdate_General()
 {
-    DAT_0107a7a8.FUN_0043b8a0(&DAT_00e12604, 1);
+    DAT_0107a7a8.SettingT_Constructor(&DAT_00e12604, 1);
     FUN_00c00d1f(FUN_00d975b0);
 }
 
 // pdb: `dynamic initializer for 'bPlayStaggers'' | Actor.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf60b0()
+// name: invented
+void InitSetting_bPlayStaggers_Combat()
 {
-    DAT_0107ad20.FUN_0043b8a0(&DAT_00e13508, 1);
-    FUN_00c00d1f(FUN_00d97660);
+    DAT_0107ad20.SettingT_Constructor(&DAT_00e13508, 1);
+    FUN_00c00d1f(Destroy_bPlayStaggers);
 }
 
 // pdb: `dynamic initializer for 'bPlayHitLocationIdles'' | Actor.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf60d0()
+// name: invented
+void InitSetting_bPlayHitLocationIdles_Combat()
 {
-    DAT_0107ad50.FUN_0043b8a0(&DAT_00e13520, 1);
-    FUN_00c00d1f(FUN_00d97670);
+    DAT_0107ad50.SettingT_Constructor(&DAT_00e13520, 1);
+    FUN_00c00d1f(Destroy_bPlayHitLocationIdles);
 }
 
 // pdb: `dynamic initializer for 'iUpdateActorsPerFrame'' | Actor.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf6170()
+// name: invented
+void InitSetting_iUpdateActorsPerFrame_HeadTracking()
 {
     DAT_0107ae0c.FUN_0043b7f0(&DAT_00e135bc, 1);
     FUN_00c00d1f(FUN_00d976c0);
 }
 
 // pdb: `dynamic initializer for 'bRunDetectionDuringRendering'' | AITaskManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf6c30()
+// name: invented
+void InitSetting_bRunDetectionDuringRendering_General()
 {
-    DAT_0107b14c.FUN_0043b8a0(&DAT_00e13988, 1);
+    DAT_0107b14c.SettingT_Constructor(&DAT_00e13988, 1);
     FUN_00c00d1f(FUN_00d977d0);
 }
 
 // pdb: `dynamic initializer for 'bRunActorMovementDuringRendering'' | AITaskManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf6c50()
+// name: invented
+void InitSetting_bRunActorMovementDuringRendering_General()
 {
-    DAT_0107b070.FUN_0043b8a0(&DAT_00e139b0, 1);
+    DAT_0107b070.SettingT_Constructor(&DAT_00e139b0, 1);
     FUN_00c00d1f(FUN_00d977e0);
 }
 
 // pdb: `dynamic initializer for 'bEssentialTakeNoDamage'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf8b20()
+// name: invented
+void InitSetting_bEssentialTakeNoDamage_GamePlay()
 {
-    DAT_0107bb18.FUN_0043b8a0(&DAT_00e18988, 1);
+    DAT_0107bb18.SettingT_Constructor(&DAT_00e18988, 1);
     FUN_00c00d1f(FUN_00d979a0);
 }
 
 // pdb: `dynamic initializer for 'bShowQuestMarkers'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf8bc0()
+// name: invented
+void InitSetting_bShowQuestMarkers_GamePlay()
 {
-    DAT_0107ba94.FUN_0061d5f0(&DAT_00e18a20, 1);
+    DAT_0107ba94.INIPrefSetting_Constructor(&DAT_00e18a20, 1);
     FUN_00c00d1f(FUN_00d979f0);
 }
 
 // pdb: `dynamic initializer for 'iJoystickMoveLeftRight'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf8df0()
+// name: invented
+void InitSetting_iJoystickMoveLeftRight_Controls()
 {
     DAT_0107bc24.FUN_0043b7f0(&DAT_00e18bc0, 1);
     FUN_00c00d1f(FUN_00d97ac0);
 }
 
 // pdb: `dynamic initializer for 'bIronSightsZoomEnable'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf9130()
+// name: invented
+void InitSetting_bIronSightsZoomEnable_Combat()
 {
-    DAT_0107bc00.FUN_0043b8a0(&DAT_00e18dfc, 1);
-    FUN_00c00d1f(FUN_00d97bf0);
+    DAT_0107bc00.SettingT_Constructor(&DAT_00e18dfc, 1);
+    FUN_00c00d1f(Destroy_bIronSightsZoomEnable);
 }
 
 // pdb: `dynamic initializer for 'bEnableBorderRegion'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf91d0()
+// name: invented
+void InitSetting_bBorderRegionsEnabled_General()
 {
-    DAT_0107bb64.FUN_0043b8a0(&DAT_00e18e74, 1);
+    DAT_0107bb64.SettingT_Constructor(&DAT_00e18e74, 1);
     FUN_00c00d1f(FUN_00d97c30);
 }
 
 // pdb: `dynamic initializer for 'bGamePadRumble'' | PlayerCharacter.obj | fnv360_0822_debug, caller_sim, low, conflict (skyrim: `dynamic initializer for 'bGamePadRumble_G'')
-void FUN_00cf91f0()
+// name: invented
+void InitSetting_bGamePadRumble_Controls()
 {
-    DAT_0107baf0.FUN_0061d5f0(&DAT_00e18e94, 1);
+    DAT_0107baf0.INIPrefSetting_Constructor(&DAT_00e18e94, 1);
     FUN_00c00d1f(FUN_00d97c40);
 }
 
 // pdb: `dynamic initializer for 'bRunMiddleLowLevelProcess'' | ProcessLists.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf97e0()
+// name: invented
+void InitSetting_bRunMiddleLowLevelProcess_General()
 {
-    DAT_0107c064.FUN_0043b8a0(&DAT_00e19534, 1);
+    DAT_0107c064.SettingT_Constructor(&DAT_00e19534, 1);
     FUN_00c00d1f(FUN_00d97d00);
 }
 
 // pdb: `dynamic initializer for 'bTaskletActorAnimMovementUpdates'' | ProcessLists.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf9820()
+// name: invented
+void InitSetting_bTaskletActorAnimMovementUpdates_General()
 {
-    DAT_0108c420.FUN_0043b8a0(&DAT_00e19580, 1);
+    DAT_0108c420.SettingT_Constructor(&DAT_00e19580, 1);
     FUN_00c00d1f(FUN_00d97d20);
 }
 
 // pdb: `dynamic initializer for 'bEncounterZoneTargetRestrict'' | CombatGroup.obj | fnv360_0822_debug, ustr, high
-void FUN_00cfa6c0()
+// name: invented
+void InitSetting_bEncounterZoneTargetRestrict_Combat()
 {
-    DAT_0108c8a4.FUN_0043b8a0(&DAT_00e1a880, 1);
+    DAT_0108c8a4.SettingT_Constructor(&DAT_00e1a880, 1);
     FUN_00c00d1f(FUN_00d97e20);
 }
 
 // pdb: `dynamic initializer for 'bDisableCombatGroupStrategies'' | CombatGroupStrategy.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfa890()
+// name: invented
+void InitSetting_bDisableCombatGroupStrategies_Combat()
 {
-    DAT_0108c924.FUN_0043b8a0(&DAT_00e1a9b0, 1);
+    DAT_0108c924.SettingT_Constructor(&DAT_00e1a9b0, 1);
     FUN_00c00d1f(FUN_00d97e30);
 }
 
 // pdb: `dynamic initializer for 'bINIUseActorAvoidance'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `anonymous namespace'::`dynamic initializer for 'bUseActorAvoidanceSC'')
-void FUN_00cfe470()
+// name: invented
+void InitSetting_bUseActorAvoidance_Pathfinding()
 {
-    DAT_0108d828.FUN_0043b8a0(&DAT_00e1eb14, 1);
+    DAT_0108d828.SettingT_Constructor(&DAT_00e1eb14, 1);
     FUN_00c00d1f(FUN_00d98060);
 }
 
 // pdb: `dynamic initializer for 'bPreloadIntroSequence'' | MoviePlayer.obj | fnv360_0822_debug, ustr, high
-void FUN_00cffc80()
+// name: invented
+void InitSetting_bPreloadIntroSequence_General()
 {
-    DAT_0108ebc0.FUN_0043b8a0(&DAT_00e2020c, 1);
+    DAT_0108ebc0.SettingT_Constructor(&DAT_00e2020c, 1);
     FUN_00c00d1f(FUN_00d98230);
 }
 
 // pdb: bhkMultithreadedSystem::bhkMultithreadedSystem | bhkMultithreadedSystem.obj | tesv_win, ustr, medium
-void FUN_00d020a0()
+// name: invented
+void InitSetting_iNumThreads_HAVOK()
 {
     DAT_010f2bf0.FUN_0043b7f0(&DAT_00e3288c, 1);
     FUN_00c00d1f(FUN_00d98990);
 }
 
 // pdb: `dynamic initializer for 'bhkNiCollisionObject::bWONameSync'' | bhkNiCollisionObject.obj | fnv360_0822_debug, ustr, high
-void FUN_00d020f0()
+// name: invented
+void InitSetting_bWONameSync_Havok()
 {
-    DAT_010f2c60.FUN_0043b8a0(&DAT_00e329dc, 1);
-    FUN_00c00d1f(FUN_00d989d0);
+    DAT_010f2c60.SettingT_Constructor(&DAT_00e329dc, 1);
+    FUN_00c00d1f(Destroy_bhkNiCollisionObject_bWONameSync);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::bRagdollAnim'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02110()
+// name: invented
+void InitSetting_bRagdollAnim_RagdollAnim()
 {
-    DAT_010f2c78.FUN_0043b8a0(&DAT_00e32c90, 1);
+    DAT_010f2c78.SettingT_Constructor(&DAT_00e32c90, 1);
     FUN_00c00d1f(FUN_00d98a00);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::bFootIK'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02130()
+// name: invented
+void InitSetting_bFootIK_RagdollAnim()
 {
-    DAT_010f2c84.FUN_0043b8a0(&DAT_00e32cac, 1);
+    DAT_010f2c84.SettingT_Constructor(&DAT_00e32cac, 1);
     FUN_00c00d1f(FUN_00d98a10);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::bGrabIK'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02150()
+// name: invented
+void InitSetting_bGrabIK_RagdollAnim()
 {
-    DAT_010f2c90.FUN_0043b8a0(&DAT_00e32cc0, 1);
+    DAT_010f2c90.SettingT_Constructor(&DAT_00e32cc0, 1);
     FUN_00c00d1f(FUN_00d98a20);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::bLookIK'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02170()
+// name: invented
+void InitSetting_bLookIK_RagdollAnim()
 {
-    DAT_010f2c9c.FUN_0043b8a0(&DAT_00e32cd4, 1);
+    DAT_010f2c9c.SettingT_Constructor(&DAT_00e32cd4, 1);
     FUN_00c00d1f(FUN_00d98a30);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::bRagdollFeedback'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02190()
+// name: invented
+void InitSetting_bRagdollFeedback_RagdollAnim()
 {
-    DAT_010f2ca8.FUN_0043b8a0(&DAT_00e32ce8, 1);
+    DAT_010f2ca8.SettingT_Constructor(&DAT_00e32ce8, 1);
     FUN_00c00d1f(FUN_00d98a40);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::bPoseMatching'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d021b0()
+// name: invented
+void InitSetting_bPoseMatching_RagdollAnim()
 {
-    DAT_010f2cb4.FUN_0043b8a0(&DAT_00e32d08, 1);
+    DAT_010f2cb4.SettingT_Constructor(&DAT_00e32d08, 1);
     FUN_00c00d1f(FUN_00d98a50);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::bFootPlacementOn'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02620()
+// name: invented
+void InitSetting_bFootPlacementOn_FootIK()
 {
-    DAT_010f2dd4.FUN_0043b8a0(&DAT_00e32fc4, 1);
-    FUN_00c00d1f(FUN_00d98bd0);
+    DAT_010f2dd4.SettingT_Constructor(&DAT_00e32fc4, 1);
+    FUN_00c00d1f(Destroy_bhkRagdollController_bFootPlacementOn);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::bRigidBodyController'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02860()
+// name: invented
+void InitSetting_bRigidBodyController_FootIK()
 {
-    DAT_010f2e70.FUN_0043b8a0(&DAT_00e33128, 1);
-    FUN_00c00d1f(FUN_00d98ca0);
+    DAT_010f2e70.SettingT_Constructor(&DAT_00e33128, 1);
+    FUN_00c00d1f(Destroy_bhkRagdollController_bRigidBodyController);
 }
 
 // pdb: `dynamic initializer for 'bDo30VFog'' | BSShaderManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00d83ab0()
+// name: invented
+void InitSetting_bDo30VFog_Display()
 {
-    DAT_0116f2c4.FUN_0043b8a0(&DAT_00e9478c, 1);
+    DAT_0116f2c4.SettingT_Constructor(&DAT_00e9478c, 1);
     FUN_00c00d1f(FUN_00d99720);
 }
 
 // pdb: `dynamic initializer for 'bImageSpace'' | BSShaderManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00d83ad0()
+// name: invented
+void InitSetting_bImageSpaceEffects_Display()
 {
-    DAT_0116f2d0.FUN_0043b8a0(&DAT_00e947a0, 1);
+    DAT_0116f2d0.SettingT_Constructor(&DAT_00e947a0, 1);
     FUN_00c00d1f(FUN_00d99730);
 }
 
 // pdb: `dynamic initializer for 'iRenderingThread2HWThread'' | MTRenderingSystem.obj | fnv360_0822_debug, ustr, high
-void FUN_00d844c0()
+// name: invented
+void InitSetting_iRenderingThread2HWThread_General()
 {
     DAT_01175714.FUN_0043b7f0(&DAT_00e968b8, 1);
     FUN_00c00d1f(FUN_00d99990);
 }
 
 // pdb: `dynamic initializer for 'bDoRadialBlur'' | ImageSpaceEffectRadialBlur.obj | fnv360_0822_debug, ustr, high
-void FUN_00d84ee0()
+// name: invented
+void InitSetting_bDoRadialBlur_Imagespace()
 {
-    DAT_01177d04.FUN_0043b8a0(&DAT_00ea1248, 1);
+    DAT_01177d04.SettingT_Constructor(&DAT_00ea1248, 1);
     FUN_00c00d1f(FUN_00d99d30);
 }
 
 // pdb: `dynamic initializer for 'bDoDepthOfField'' | ImageSpaceEffectDepthOfField.obj | fnv360_0822_debug, ustr, high
-void FUN_00d85320()
+// name: invented
+void InitSetting_bDoDepthOfField_Imagespace()
 {
     DAT_01178178.FUN_00491620(&DAT_00ea33b8, 1);
     FUN_00c00d1f(FUN_00d99e80);
 }
 
 // pdb: `dynamic initializer for 'bDoMotionBlur'' | ImageSpaceEffectMotionBlur.obj | fnv360_0822_debug, ustr, medium
-void FUN_00d853b0()
+// name: invented
+void InitSetting_bDoMotionBlur_Imagespace()
 {
-    DAT_01178240.FUN_0043b8a0(&DAT_00ea363c, 1);
+    DAT_01178240.SettingT_Constructor(&DAT_00ea363c, 1);
     FUN_00c00d1f(FUN_00d99ea0);
 }
 
 // pdb: `dynamic initializer for 'BSAudio::bEnableAudio'' | BSAudio.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'bEnableAudio'')
-void FUN_00d85620()
+// name: invented
+void InitSetting_bEnableAudio_Audio()
 {
-    DAT_011790cc.FUN_0043b8a0(&DAT_00ea84fc, 1);
+    DAT_011790cc.SettingT_Constructor(&DAT_00ea84fc, 1);
     FUN_00c00d1f(FUN_00d9a1a0);
 }
 
 // pdb: `dynamic initializer for 'bUseAudioDebugInformation'' | BSAudioManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00d857e0()
+// name: invented
+void InitSetting_bUseAudioDebugInformation_Audio()
 {
-    DAT_01179150.FUN_0043b8a0(&DAT_00ea87dc, 1);
+    DAT_01179150.SettingT_Constructor(&DAT_00ea87dc, 1);
     FUN_00c00d1f(FUN_00d9a1f0);
 }
 
 // pdb: `dynamic initializer for 'bEnableAudioCache'' | BSAudioManager.obj | fnv360_0822_debug, objrun, medium
-void FUN_00d85900()
+// name: invented
+void InitSetting_bEnableAudioCache_Audio()
 {
-    DAT_011791a4.FUN_0043b8a0(&DAT_00ea88b8, 1);
+    DAT_011791a4.SettingT_Constructor(&DAT_00ea88b8, 1);
     FUN_00c00d1f(FUN_00d9a260);
 }
 
 // Start-up code: registers the setting "bXenonLoadDownloadedContent:Online".
 void FUN_00d85c90()
 {
-    DAT_01179594.FUN_0043b8a0(&DAT_00ea9380, 1);
+    DAT_01179594.SettingT_Constructor(&DAT_00ea9380, 1);
     FUN_00c00d1f(FUN_00d9a380);
 }
 
 // Start-up code: builds a static object from "bUse Joystick:Controls".
 void FUN_00d85cb0()
 {
-    DAT_011795c8.FUN_0043b8a0(&DAT_00ea9494, 1);
+    DAT_011795c8.SettingT_Constructor(&DAT_00ea9494, 1);
     FUN_00c00d1f(FUN_00d9a390);
 }
 
 // Start-up code: builds a static object from "bBackground Keyboard:Controls".
 void FUN_00d85cd0()
 {
-    DAT_011795d4.FUN_0043b8a0(&DAT_00ea94ac, 1);
+    DAT_011795d4.SettingT_Constructor(&DAT_00ea94ac, 1);
     FUN_00c00d1f(FUN_00d9a3a0);
 }

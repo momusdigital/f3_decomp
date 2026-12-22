@@ -285,7 +285,7 @@ void FUN_00cf52e0()
 }
 
 // pdb: `dynamic initializer for 'vanityModePos'' | PlayerCharacter.obj | fnv360_0822_debug, objrun, medium
-void FUN_00cf9360()
+void Init_vanityModePos()
 {
     void* a = DAT_0108ec68;
     void* b = DAT_0108ec6c;
@@ -296,7 +296,7 @@ void FUN_00cf9360()
 }
 
 // pdb: `dynamic initializer for 'autoVanityModePos'' | PlayerCharacter.obj | fnv360_0822_debug, objrun, medium
-void FUN_00cf9390()
+void Init_autoVanityModePos()
 {
     void* a = DAT_0108ec68;
     void* b = DAT_0108ec6c;
@@ -307,7 +307,7 @@ void FUN_00cf9390()
 }
 
 // pdb: `dynamic initializer for 'chaseCameraPos'' | PlayerCharacter.obj | fnv360_0822_debug, objrun, medium
-void FUN_00cf93e0()
+void Init_chaseCameraPos()
 {
     void* a = DAT_0108ec68;
     void* b = DAT_0108ec6c;
@@ -318,7 +318,7 @@ void FUN_00cf93e0()
 }
 
 // pdb: `dynamic initializer for 'NiPosKey::ms_kDefault'' | NiPosKey.obj | tesv_win, udata, high
-void FUN_00d01210()
+void Init_NiPosKey_ms_kDefault()
 {
     void* a = DAT_0108ec68;
     void* b = DAT_0108ec6c;

@@ -14,8 +14,8 @@ struct hkpBpNode {
     unsigned short min_y, min_z, max_y, max_z, min_x, max_x;
     hkpBroadPhaseHandle* m_handle;
 };
-void __cdecl FUN_00901e90(void* arr, int cap, int esz);
-void __cdecl FUN_00901f10(void* arr, int esz);
+void __cdecl hkArrayUtil__reserve(void* arr, int cap, int esz);
+void __cdecl hkArrayUtil__reserveMore(void* arr, int esz);
 }
 
 namespace Native2183 {
@@ -49,7 +49,7 @@ struct Arr996140 {
     Arr996140() : m_data(0), m_size(0), m_capacityAndFlags((int)0x80000000) {}
     __forceinline T& expandOne() {
         if (m_size == (m_capacityAndFlags & 0x3fffffff))
-            f3m_00994260::FUN_00901f10(this, (int)sizeof(T));
+            f3m_00994260::hkArrayUtil__reserveMore(this, (int)sizeof(T));
         return m_data[m_size++];
     }
 };
@@ -63,10 +63,10 @@ struct Marker996140 {
 
 struct Base996140 {
     Base996140() {
-        FUN_00a25ba0();
+        hkpBroadPhase_Constructor();
         *(void***)this = &DAT_00e7dd3c;
     }
-    void FUN_00a25ba0();
+    void hkpBroadPhase_Constructor();
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
 };
 
@@ -77,7 +77,7 @@ __forceinline void reserve996140(Arr996140<T>& a, int n)
     if (c < n) {
         int g = c + c;
         if (n >= g) g = n;
-        f3m_00994260::FUN_00901e90(&a, g, (int)sizeof(T));
+        f3m_00994260::hkArrayUtil__reserve(&a, g, (int)sizeof(T));
     }
 }
 

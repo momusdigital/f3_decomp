@@ -34,13 +34,14 @@ struct AlphaList
     AlphaNode* head;
 
     unsigned int RemovePos(AlphaNode** pos);
-    unsigned int FUN_00e7db70(unsigned int* keyPtr);
+    unsigned int NiTPointerListBase_Remove(unsigned int* keyPtr);
 };
 
 // @fnv 0x00e7db70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTPointerListBase<DFALL<NiTListItem<BSAnimGroupSequence const *> >,BSAnimGroupSequence const *>::Remove | Animation.obj | fnv360_0721_beta, objrun, low, conflict (skyrim: BSTempEffectSimpleDecal::ClipMesh)
 // pdb params: element
-unsigned int AlphaList::FUN_00e7db70(unsigned int* keyPtr)
+unsigned int AlphaList::NiTPointerListBase_Remove(unsigned int* keyPtr)
 {
     AlphaNode* sel;
     AlphaNode* node = head;
@@ -83,13 +84,13 @@ struct A5E930RefObject
     }
 };
 
-extern "C" void __cdecl FUN_004b0220(void* p);
+extern "C" void __cdecl NiTNewInterface_Deallocate(void* p);
 
 struct A5E930Buffer
 {
     virtual ~A5E930Buffer()
     {
-        FUN_004b0220(m_pBase);
+        NiTNewInterface_Deallocate(m_pBase);
     }
 
     void* m_pBase;

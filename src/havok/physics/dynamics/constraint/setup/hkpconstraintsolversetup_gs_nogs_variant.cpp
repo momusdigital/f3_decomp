@@ -301,15 +301,15 @@ struct D88580Entity
     D88580Sub m_e0;
 };
 
-void __cdecl FUN_00d29bf0(void* a0, void* a1, hkAccum* acc, D88580Sub** sub, int a4, int a5);
+void __cdecl InitHkClass_hkSoftContactModifierConstraintAtom_2(void* a0, void* a1, hkAccum* acc, D88580Sub** sub, int a4, int a5);
 void __cdecl FUN_00d1a330(void* world78, D88580Entity** ent, int count);
 
 // @f3 0x00a0ab70
-// Proposed name (inferred, medium confidence): hkpConstraintSolverSetup::oneStepIntegrate
+// name: inferred, medium confidence: hkpConstraintSolverSetup::oneStepIntegrate
 struct __declspec(align(16)) Acc538 {
     unsigned int unk00,unk04;float unk08,unk0c;
     float linear[4],angular[4],mass[4],center[4],scratch[4],secondScratch[4],thirdScratch[4];
-    void FUN_00a00cf0(const void*);
+    void hkpVelocityAccumulator_OperatorAssign(const void*);
 };
 struct Sub538 {unsigned int unk00,unk04;unsigned char unk08,flag;};
 struct World538 {unsigned int unk0,unk4,unk8,unkc,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48,unk4c,unk50,unk54,unk58,unk5c,unk60,unk64,unk68;void* target;};
@@ -319,19 +319,19 @@ struct Entity538 {
     unsigned int unk94,unk98,unk9c,unka0,unka4,unka8,unkac,unkb0,unkb4,unkb8,unkbc,unkc0,unkc4,unkc8,unkcc;Sub538 sub;
 };
 void __cdecl hkRigidMotionUtilApplyAccumulators(void*,void*,Acc538*,Sub538**,int,int);
-void __cdecl FUN_0099a2d0(void*,D88580Entity**,int);
-void __cdecl FUN_00d88580(void* a0,void* a1,int offset,D88580Entity** entities,int count) {
+void __cdecl hkpEntityAabbUtil_entityBatchRecalcAabb(void*,D88580Entity**,int);
+void __cdecl hkpConstraintSolverSetup_oneStepIntegrate(void* a0,void* a1,int offset,D88580Entity** entities,int count) {
     for(int i=0;i<count;++i) {
         D88580Entity* current=entities[i];Entity538* entity=reinterpret_cast<Entity538*>(current);
         Sub538* sub=&entity->sub;
-        Acc538 accumulator;accumulator.FUN_00a00cf0(entity->data+offset);
+        Acc538 accumulator;accumulator.hkpVelocityAccumulator_OperatorAssign(entity->data+offset);
         accumulator.center[0]=accumulator.linear[0];accumulator.center[1]=accumulator.linear[1];
         accumulator.center[2]=accumulator.linear[2];accumulator.center[3]=accumulator.linear[3];
         accumulator.scratch[0]=accumulator.angular[0];accumulator.scratch[1]=accumulator.angular[1];
         accumulator.scratch[2]=accumulator.angular[2];accumulator.scratch[3]=accumulator.angular[3];
         unsigned char saved=sub->flag;sub->flag=255;
         hkRigidMotionUtilApplyAccumulators(a0,a1,&accumulator,&sub,1,0);
-        FUN_0099a2d0(reinterpret_cast<Entity538*>(current)->world->target,&current,1);
+        hkpEntityAabbUtil_entityBatchRecalcAabb(reinterpret_cast<Entity538*>(current)->world->target,&current,1);
         sub->flag=saved;
     }
 }

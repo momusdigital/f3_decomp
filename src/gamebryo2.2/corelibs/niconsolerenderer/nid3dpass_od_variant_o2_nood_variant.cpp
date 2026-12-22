@@ -159,7 +159,7 @@ extern S00b7c750_Globals* DAT_0126f74c;
 class S00b7c750_Camera
 {
   public:
-    void FUN_00e6fbb0(unsigned int auiCameraValue, unsigned int uiFlags);
+    void NiDX9Renderer_SetModelTransform(unsigned int auiCameraValue, unsigned int uiFlags);
     unsigned int unk000;
     unsigned int unk004;
     unsigned int unk008;
@@ -807,7 +807,7 @@ class FUN_00b7c750_cls
 // pdb params: apGeometry, aWorld
 long FUN_00b7c750_cls::FUN_00b7c750(unsigned int uiUnused, unsigned int auiCameraValue)
 {
-    m_pkAccumulationCamera->FUN_00e6fbb0(auiCameraValue, 0);
+    m_pkAccumulationCamera->NiDX9Renderer_SetModelTransform(auiCameraValue, 0);
     S00b7c750_Matrix kViewProj;
     FUN_00ee6dfe(&kViewProj, &m_pkAccumulationCamera->m_kView, &m_pkAccumulationCamera->m_kProj);
     S00b7c750_Renderer* pkRenderer = DAT_0126f74c->m_pOwnerShader;

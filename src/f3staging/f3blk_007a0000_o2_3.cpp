@@ -8,10 +8,10 @@
 // @f3 0x007ab5e0
 namespace f3m_007ab5e0 {
 namespace task1956 {
-struct Heap {void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};
+struct Heap {void* MemoryManager_Allocate(unsigned int);void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
 struct Weapon; struct BoundObject;
-struct Allocated {static void* operator new(unsigned int n){return DAT_01090a78.FUN_0086b930(n);} static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
+struct Allocated {static void* operator new(unsigned int n){return DAT_01090a78.MemoryManager_Allocate(n);} static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 struct FUN_007d6500:Allocated {
  unsigned int unk000;
  unsigned int unk004;
@@ -268,7 +268,7 @@ struct FUN_007d87e0:Allocated {
 };
 // pdb: CombatProcedure::CreateProcedure | CombatProcedure.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiType
-void* __cdecl FUN_007ab5e0(int kind){
+void* __cdecl CombatProcedure_CreateProcedure(int kind){
  switch(kind){
  case 0: return new FUN_007d6500();
  case 1: return new FUN_007d30f0();

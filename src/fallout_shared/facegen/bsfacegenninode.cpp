@@ -1121,7 +1121,7 @@ struct BSFaceGenMorphData
 class MorphGeometryData
 {
   public:
-    bool FUN_00a67360(bool);
+    bool NiGeometryData_LockPackedVertexData(bool);
     void NiGeometryData_GetVerticesIterator(BSFaceGenMorphData*);
     void NiGeometryData_UnlockPackedVertexData();
 };
@@ -1129,7 +1129,7 @@ class NiTriBasedGeom
 {
   public:
     MorphGeometryData* FUN_005495f0();
-    unsigned short FUN_00456650();
+    unsigned short TESHealthForm_CopyComponent();
 };
 class NiAVObject
 {
@@ -1452,12 +1452,12 @@ struct FUN_006628c0 : NodeBase6628
 // Constructs the node, initializes spAnimationData, copies DAT_011a9448 into block, and assigns the listed fields.
 // @f3 0x006b9260
 #include <string.h>
-// candidate v2 FUN_006b9260 (184B) — new-expression clone
+// candidate v2 ReanimateEffect_Copy (184B) — new-expression clone
 namespace f3m_006b9260 {
 
 struct Heap6b9 {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap6b9 DAT_01090a78;
 
@@ -1465,8 +1465,8 @@ struct Obj6b9;
 
 struct FUN_006b91e0 {
     char pad0[0x70];
-    static void* operator new(unsigned int s) { return DAT_01090a78.FUN_0086b930(s); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int s) { return DAT_01090a78.MemoryManager_Allocate(s); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     FUN_006b91e0(unsigned int a, unsigned int b, unsigned int c);
     ~FUN_006b91e0();
 };
@@ -1504,7 +1504,7 @@ struct Obj6b9 {
     unsigned int u58;
     unsigned int u5c;
     unsigned int arr[4];      // +0x60..0x6c
-    Obj6b9* FUN_006b9260();
+    Obj6b9* ReanimateEffect_Copy();
 };
 
 }
@@ -1512,7 +1512,7 @@ struct Obj6b9 {
 using namespace f3m_006b9260;
 
 // pdb: ReanimateEffect::Copy | ReanimateEffect.obj | fnv360_0721_retail, vtable, medium
-Obj6b9* Obj6b9::FUN_006b9260() {
+Obj6b9* Obj6b9::ReanimateEffect_Copy() {
     Obj6b9* obj = (Obj6b9*)new FUN_006b91e0(u28, u8, uc);
     vf44(obj);
     obj->u48 = u48;

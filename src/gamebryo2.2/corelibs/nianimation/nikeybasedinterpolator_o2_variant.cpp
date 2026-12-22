@@ -45,11 +45,11 @@ struct NiKeyBasedInterpolator
 {
     void* m_pVTable;
     void __thiscall FUN_00a57010();
-    NiKeyBasedInterpolator* __thiscall FUN_00a3ca50(unsigned int flags);
+    NiKeyBasedInterpolator* __thiscall NiTask_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00a3ca50
 // pdb: NiTask::`scalar deleting destructor' | BSTECreateTask.obj | fnv360_0822_retail, vtable, medium
-NiKeyBasedInterpolator* __thiscall NiKeyBasedInterpolator::FUN_00a3ca50(unsigned int flags)
+NiKeyBasedInterpolator* __thiscall NiKeyBasedInterpolator::NiTask_ScalarDeletingDestructor(unsigned int flags)
 {
     m_pVTable = &DAT_01097054;
     FUN_00a57010();
@@ -89,21 +89,22 @@ struct StrArr
 };
 struct NiInterpolator
 {
-    void FUN_00a570b0(StrArr*);
+    void NiTriShape_GetViewerStrings(StrArr*);
 };
 struct NiKeyBasedInterpolator : public NiInterpolator
 {
-    void FUN_00a3cbf0(StrArr*);
+    void NiScreenElements_GetViewerStrings(StrArr*);
 };
-char* _FUN_00a7d330(const char*);
+char* NiGetViewerString_4(const char*);
 extern const char* _DAT_011f3740;
 // @fnv 0x00a3cbf0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiScreenElements::GetViewerStrings | NiScreenElements.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: pkStrings
-void NiKeyBasedInterpolator::FUN_00a3cbf0(StrArr* pkStrings)
+void NiKeyBasedInterpolator::NiScreenElements_GetViewerStrings(StrArr* pkStrings)
 {
-    NiInterpolator::FUN_00a570b0(pkStrings);
-    char* pcStr = _FUN_00a7d330(_DAT_011f3740);
+    NiInterpolator::NiTriShape_GetViewerStrings(pkStrings);
+    char* pcStr = NiGetViewerString_4(_DAT_011f3740);
     unsigned int uiSize = pkStrings->m_usSize;
     if (uiSize >= pkStrings->m_usMax)
         pkStrings->SetSize(uiSize + pkStrings->m_usGrow);

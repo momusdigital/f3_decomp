@@ -152,9 +152,9 @@ struct inflate_state {
     code codes[1440];         
 };
 unsigned long __cdecl FUN_00b9f650(unsigned long,const unsigned char*,unsigned int);
-unsigned long __cdecl FUN_00b9f270(unsigned long,const unsigned char*,unsigned int);
-int __cdecl FUN_00b9ed90(codetype,unsigned short*,unsigned,code**,unsigned*,unsigned short*);
-void __cdecl FUN_00b9e8d0(z_streamp,unsigned);
+unsigned long __cdecl adler32(unsigned long,const unsigned char*,unsigned int);
+int __cdecl inflate_table(codetype,unsigned short*,unsigned,code**,unsigned*,unsigned short*);
+void __cdecl inflate_fast(z_streamp,unsigned);
 static int updatewindow(z_streamp,unsigned);
 void* __cdecl FUN_00bffa60(void*,const void*,unsigned int);
 
@@ -365,7 +365,7 @@ int __cdecl inflate(z_streamp strm,int flush)
                 state->mode = BAD;
                 break;
             }
-            strm->adler = state->check = FUN_00b9f270(0L, 0, 0);
+            strm->adler = state->check = adler32(0L, 0, 0);
             state->mode = hold & 0x200 ? DICTID : TYPE;
             do { hold = 0; bits = 0; } while (0);
             break;
@@ -470,7 +470,7 @@ int __cdecl inflate(z_streamp strm,int flush)
                 do { strm->next_out = put; strm->avail_out = left; strm->next_in = next; strm->avail_in = have; state->hold = hold; state->bits = bits; } while (0);
                 return 2;
             }
-            strm->adler = state->check = FUN_00b9f270(0L, 0, 0);
+            strm->adler = state->check = adler32(0L, 0, 0);
             state->mode = TYPE;
         case TYPE:
             if (flush == 5) goto inf_leave;
@@ -557,7 +557,7 @@ int __cdecl inflate(z_streamp strm,int flush)
             state->next = state->codes;
             state->lencode = (code const  *)(state->next);
             state->lenbits = 7;
-            ret = FUN_00b9ed90(CODES, state->lens, 19, &(state->next),
+            ret = inflate_table(CODES, state->lens, 19, &(state->next),
                                 &(state->lenbits), state->work);
             if (ret) {
                 strm->msg = (char *)"invalid code lengths set";
@@ -618,7 +618,7 @@ int __cdecl inflate(z_streamp strm,int flush)
             state->next = state->codes;
             state->lencode = (code const  *)(state->next);
             state->lenbits = 9;
-            ret = FUN_00b9ed90(LENS, state->lens, state->nlen, &(state->next),
+            ret = inflate_table(LENS, state->lens, state->nlen, &(state->next),
                                 &(state->lenbits), state->work);
             if (ret) {
                 strm->msg = (char *)"invalid literal/lengths set";
@@ -627,7 +627,7 @@ int __cdecl inflate(z_streamp strm,int flush)
             }
             state->distcode = (code const  *)(state->next);
             state->distbits = 6;
-            ret = FUN_00b9ed90(DISTS, state->lens + state->nlen, state->ndist,
+            ret = inflate_table(DISTS, state->lens + state->nlen, state->ndist,
                             &(state->next), &(state->distbits), state->work);
             if (ret) {
                 strm->msg = (char *)"invalid distances set";
@@ -638,7 +638,7 @@ int __cdecl inflate(z_streamp strm,int flush)
         case LEN:
             if (have >= 6 && left >= 258) {
                 do { strm->next_out = put; strm->avail_out = left; strm->next_in = next; strm->avail_in = have; state->hold = hold; state->bits = bits; } while (0);
-                FUN_00b9e8d0(strm, out);
+                inflate_fast(strm, out);
                 do { put = strm->next_out; left = strm->avail_out; next = strm->next_in; have = strm->avail_in; hold = state->hold; bits = state->bits; } while (0);
                 break;
             }

@@ -40,7 +40,7 @@ void FUN_00cffad0()
 }
 
 // pdb: `dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT'' | NiBSplineTransformInterpolator.obj | tesv_win, udata, high
-void FUN_00d00120()
+void Init_ISQRT_ADDITIVE_CONSTANT()
 {
     float s = (float)sqrt(DAT_00db36a0);
     DAT_0108f3e8 = (float)(DAT_00db3698 / s);

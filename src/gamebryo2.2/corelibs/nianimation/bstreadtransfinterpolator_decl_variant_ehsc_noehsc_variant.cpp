@@ -119,7 +119,7 @@ struct FUN_00a435e0_shell
     int unk1c;
     int unk20;
 
-    bool __thiscall FUN_00a435e0(int arg);
+    bool __thiscall BSTreadTransfInterpolator_GetChannelPosed(int arg);
 };
 inline void FUN_00a435e0_shell::v01()
 {}
@@ -457,7 +457,7 @@ class A43600Base
 class A43600Controller : public A43600Base
 {
   public:
-    void FUN_00a43600(A43600Stream& kStream);
+    void BSTreadTransfInterpolator_SaveBinary(A43600Stream& kStream);
 
     int unk00;
     int unk04;
@@ -550,7 +550,7 @@ class NiInterpolator : public NiObject
 {
   public:
     float lastTime;
-    void FUN_00aa0ab0(NiInterpolator*, void*);
+    void NiKeyBasedInterpolator_CopyMembers(NiInterpolator*, void*);
 };
 template <class T> struct NiPointer
 {
@@ -577,14 +577,14 @@ class BSTreadTransfInterpolator : public NiInterpolator
     float secondValue;
     unsigned int unk1c;
     NiPointer<NiObject> reference;
-    void FUN_00a43690(BSTreadTransfInterpolator*, void*);
+    void BSTreadTransfInterpolator_CopyMembers(BSTreadTransfInterpolator*, void*);
 };
 // @fnv 0x00a43690
 // pdb: BSTreadTransfInterpolator::CopyMembers | BSTreadTransfInterpolator.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkDest, kCloning
-void BSTreadTransfInterpolator::FUN_00a43690(BSTreadTransfInterpolator* destination, void* context)
+void BSTreadTransfInterpolator::BSTreadTransfInterpolator_CopyMembers(BSTreadTransfInterpolator* destination, void* context)
 {
-    FUN_00aa0ab0(destination, context);
+    NiKeyBasedInterpolator_CopyMembers(destination, context);
     delete[] destination->entries;
     destination->count = count;
     destination->entries = new TreadTransformEntry[count];

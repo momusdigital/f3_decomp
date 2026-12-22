@@ -6,11 +6,12 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x009a24d0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_009a24d0 {
 struct __declspec(align(16)) SegmentVec4 { float x,y,z,w; };
 // pdb: hkpCapsuleShape::closestPointLineSeg | hkpCapsuleShape.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: A, B, B2, pt
-void FUN_009a24d0(const float* a, const float* b, const float* c, float* out)
+void hkpCapsuleShape_closestPointLineSeg(const float* a, const float* b, const float* c, float* out)
 {
     SegmentVec4 n;
     SegmentVec4 res;

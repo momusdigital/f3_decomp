@@ -38,19 +38,19 @@ void NiBSplineTransformInterpolator::CopyUnknownFields(NiBSplineTransformInterpo
     d[10] = p[10];
 }
 
-void __fastcall FUN_00a57f80(void*);
+void __fastcall NiObjectNET_Destructor(void*);
 void __cdecl __Dummy_00b6fef0(void*, int);
 
 struct FUN_00a506f0_shell
 {
-    void* FUN_00a506f0(unsigned char a2);
+    void* NiFogProperty_ScalarDeletingDestructor(unsigned char a2);
 };
 
 // @fnv 0x00a506f0
-// Proposed name (inferred, medium confidence): NiFogProperty::ScalarDeletingDestructor
-void* FUN_00a506f0_shell::FUN_00a506f0(unsigned char a2)
+// name: inferred, medium confidence: NiFogProperty::ScalarDeletingDestructor
+void* FUN_00a506f0_shell::NiFogProperty_ScalarDeletingDestructor(unsigned char a2)
 {
-    FUN_00a57f80(this);
+    NiObjectNET_Destructor(this);
     if (a2 & 1)
         __Dummy_00b6fef0(this, 0x2c);
     return this;
@@ -91,17 +91,17 @@ struct BSFadeNode
 extern int DAT_010996dc;
 struct FUN_00a57f20_shell
 {
-    void __thiscall FUN_00a57f20(int, int);
+    void __thiscall NiBSplineInterpolator_Constructor(int, int);
 };
 
 // @fnv 0x00a50840
 // pdb: NiBSplinePoint3Interpolator::CreateObject | NiBSplinePoint3Interpolator.obj | fnv360_0822_retail, objrun, medium
-void* __cdecl FUN_00a50840()
+void* __cdecl NiBSplinePoint3Interpolator_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x2c);
     if (p)
     {
-        ((FUN_00a57f20_shell*)p)->FUN_00a57f20(0, 0);
+        ((FUN_00a57f20_shell*)p)->NiBSplineInterpolator_Constructor(0, 0);
         *(void**)p = &DAT_010996dc;
         *(int*)((char*)p + 0x28) = 0xffff;
     }
@@ -121,7 +121,7 @@ struct FUN_00a506c0_shell
 // pdb params: pkData, kPoint3CPHandle, pkBasisData
 void* FUN_00a506c0_shell::FUN_00a506c0(int a1, int aiValue, int a3)
 {
-    ((FUN_00a57f20_shell*)this)->FUN_00a57f20(a1, a3);
+    ((FUN_00a57f20_shell*)this)->NiBSplineInterpolator_Constructor(a1, a3);
     *(void**)this = (void*)&DAT_010996dc;
     *(int*)((char*)this + 0x28) = aiValue;
     return this;
@@ -149,7 +149,7 @@ NiObject* FUN_00a507e0_obj::Clone(CloningProcess& kCloning)
     FUN_00a507e0_obj* pkObject = (FUN_00a507e0_obj*)BSFadeNode::operator new(44);
     if (pkObject)
     {
-        ((FUN_00a57f20_shell*)pkObject)->FUN_00a57f20(0, 0);
+        ((FUN_00a57f20_shell*)pkObject)->NiBSplineInterpolator_Constructor(0, 0);
         *(int*)pkObject = (int)&DAT_010996dc;
         pkObject->_28 = 0xffff;
     }
@@ -183,7 +183,7 @@ struct Point3
 };
 struct BSplineData
 {
-    void __thiscall FUN_00a52550(float time, float* output, int components, int offset, int handle);
+    void __thiscall NiBSplineData_GetValueDegree3(float time, float* output, int components, int offset, int handle);
 };
 struct FUN_00a50710_shell
 {
@@ -211,7 +211,7 @@ bool FUN_00a50710_shell::SampleBSpline(float time, int aiUnused, Point3* output)
     if (handle != 0xffff)
     {
         float sample[3];
-        data->FUN_00a52550((time - startTime) / (endTime - startTime), sample, 3, dataOffset, handle);
+        data->NiBSplineData_GetValueDegree3((time - startTime) / (endTime - startTime), sample, 3, dataOffset, handle);
         Point3 value(sample[0], sample[1], sample[2]);
         lastValue = value;
     }
@@ -449,7 +449,7 @@ struct S_00a508d0_Sub
     int unk00;
     int unk04;
     int unk08;
-    bool FUN_00439090(S_00a508d0_Sub* p);
+    bool NiPoint3_OperatorNotEquals(S_00a508d0_Sub* p);
 };
 
 struct S_00a508d0_Obj
@@ -464,17 +464,17 @@ struct S_00a508d0_Obj
     S_00a508d0_Sub sub1c;
     int unk28;
     bool NiBSplineInterpolator_IsEqual(S_00a508d0_Obj* p);
-    bool FUN_00a508d0(S_00a508d0_Obj* p);
+    bool NiBSplinePoint3Interpolator_IsEqual(S_00a508d0_Obj* p);
 };
 
 // @fnv 0x00a508d0
 // pdb: NiBSplinePoint3Interpolator::IsEqual | NiBSplinePoint3Interpolator.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkObject
-bool S_00a508d0_Obj::FUN_00a508d0(S_00a508d0_Obj* pOther)
+bool S_00a508d0_Obj::NiBSplinePoint3Interpolator_IsEqual(S_00a508d0_Obj* pOther)
 {
     if (!NiBSplineInterpolator_IsEqual(pOther))
         return false;
-    if (sub1c.FUN_00439090(&pOther->sub1c))
+    if (sub1c.NiPoint3_OperatorNotEquals(&pOther->sub1c))
         return false;
     bool r = pOther->unk28 == unk28;
     return r;

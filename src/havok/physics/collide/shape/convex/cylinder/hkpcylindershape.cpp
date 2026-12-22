@@ -65,7 +65,7 @@ struct S00d57b20_Obj {
     int unk08;
     int unk0C;
 
-    S00d57b20_Obj* __thiscall FUN_00d57b20(int condition);
+    S00d57b20_Obj* __thiscall hkpCylinderShape_Constructor(int condition);
 };
 
 // @f3 0x009e5f30
@@ -79,7 +79,7 @@ static __declspec(noinline) float FUN_009e5290()
 
 // pdb: hkpCylinderShape::hkpCylinderShape | hkpCylinderShape.obj | fnv360_0822_retail, objrun, high
 // pdb params: flag
-S00d57b20_Obj* __thiscall S00d57b20_Obj::FUN_00d57b20(int condition)
+S00d57b20_Obj* __thiscall S00d57b20_Obj::hkpCylinderShape_Constructor(int condition)
 {
     *(unsigned short*)((char*)this + 6) = 1;
     unk0C = 1;

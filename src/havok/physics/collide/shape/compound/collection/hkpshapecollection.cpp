@@ -8,12 +8,13 @@ class hkpShapeCollection_L
 {
   public:
     virtual ~hkpShapeCollection_L();
-    virtual int FUN_00d213d0();
+    virtual int hkpShapeCollection_getContainer();
 };
 
 // @fnv 0x00d213d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpShapeCollection::getContainer | hkpShapeCollection.obj | fnv360_0822_retail, objrun_open, low
-int hkpShapeCollection_L::FUN_00d213d0()
+int hkpShapeCollection_L::hkpShapeCollection_getContainer()
 {
     if (this != 0)
     {
@@ -427,7 +428,7 @@ class ShapeContainerLite
 {
   public:
     virtual ~ShapeContainerLite();
-    virtual int FUN_00d213d0();
+    virtual int hkpShapeCollection_getContainer();
     ShapeContainerLite()
     {}
 };

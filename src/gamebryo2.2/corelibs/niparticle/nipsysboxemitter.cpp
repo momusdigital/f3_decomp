@@ -56,7 +56,7 @@ BSFadeNode* __cdecl NiPSysBoxEmitter_CreateObject()
     return 0;
 }
 
-void __cdecl FUN_00c31750();
+void __cdecl NiPathController_Destructor();
 void __cdecl _delete(void*, unsigned int);
 struct S
 {
@@ -66,7 +66,7 @@ struct S
 // pdb: NiPathController::`scalar deleting destructor' | NiPathController.obj | fnv360_0822_retail, objrun, high
 void* __thiscall S::DestroyIfFlagged(unsigned int uiFlags)
 {
-    FUN_00c31750();
+    NiPathController_Destructor();
     if (uiFlags & 1)
         _delete(this, 0x64);
     return this;
@@ -113,7 +113,7 @@ struct A51BF0Base
 
 struct FUN_00c1ffa0_s
 {
-    void* __thiscall FUN_00c31b10(BSFadeNode*, void*);
+    void* __thiscall NiPSysVolumeEmitter_CopyMembers(BSFadeNode*, void*);
 };
 
 struct NiPSysBoxEmitter_shell
@@ -143,7 +143,7 @@ NiObject* NiPSysBoxEmitter_shell::Clone(CloningProcess& kCloning)
     {
         pkObject = 0;
     }
-    ((FUN_00c1ffa0_s*)this)->FUN_00c31b10(pkObject, &kCloning);
+    ((FUN_00c1ffa0_s*)this)->NiPSysVolumeEmitter_CopyMembers(pkObject, &kCloning);
     *(float*)((char*)pkObject + 0x58) = m_fValueAtOffset58;
     *(float*)((char*)pkObject + 0x5c) = m_fCylinderHeight;
     *(float*)((char*)pkObject + 0x60) = m_fValueAtOffset60;
@@ -216,27 +216,28 @@ extern const char* DAT_01202518;
 extern const char DAT_0109dc8c[];
 extern const char DAT_0109dc84[];
 extern const char DAT_010a0eb4[];
-char* __cdecl FUN_00a7d330(const char*);
-char* __cdecl FUN_00a7d550(const char*, float);
+char* __cdecl NiGetViewerString_2(const char*);
+char* __cdecl NiGetViewerString_8(const char*, float);
 struct VolumeViewer : NiPSysVolumeEmitter
 {
-    void FUN_00c31db0(StrArr*);
+    void NiPSysVolumeEmitter_GetViewerStrings(StrArr*);
 };
 struct BoxViewer : NiPSysBoxEmitter
 {
-    void FUN_00c204d0(StrArr*);
+    void NiPSysBoxEmitter_GetViewerStrings(StrArr*);
 };
 // Appends the base volume emitter's debug strings, then the box emitter's width, height and depth values to the string array.
 // @fnv 0x00c204d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysBoxEmitter::GetViewerStrings | NiPSysBoxEmitter.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkStrings
-void BoxViewer::FUN_00c204d0(StrArr* strings)
+void BoxViewer::NiPSysBoxEmitter_GetViewerStrings(StrArr* strings)
 {
-    ((VolumeViewer*)this)->FUN_00c31db0(strings);
-    strings->Add(FUN_00a7d330(DAT_01202518));
-    strings->Add(FUN_00a7d550(DAT_0109dc8c, width));
-    strings->Add(FUN_00a7d550(DAT_0109dc84, height));
-    strings->Add(FUN_00a7d550(DAT_010a0eb4, depth));
+    ((VolumeViewer*)this)->NiPSysVolumeEmitter_GetViewerStrings(strings);
+    strings->Add(NiGetViewerString_2(DAT_01202518));
+    strings->Add(NiGetViewerString_8(DAT_0109dc8c, width));
+    strings->Add(NiGetViewerString_8(DAT_0109dc84, height));
+    strings->Add(NiGetViewerString_8(DAT_010a0eb4, depth));
 }
 
 struct FUN_00c61f60_class
@@ -255,23 +256,25 @@ void FUN_00c1fdd0::FUN_00c2f4f0(int a)
     ((FUN_00c61f60_class*)this)->FUN_00c2f4f0(a);
 }
 
-void __cdecl FUN_00c31c90();
+void __cdecl NiCamera_LoadBinary();
 // @fnv 0x00c20150
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiScreenSpaceCamera::LoadBinary | NiOldScreenSpace.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void __cdecl FUN_00c20150()
+void __cdecl NiScreenSpaceCamera_LoadBinary()
 {
-    FUN_00c31c90();
+    NiCamera_LoadBinary();
 }
 
-extern void __cdecl FUN_00c31b40();
+extern void __cdecl NiCamera_SaveBinary();
 
 // @fnv 0x00c20160
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiScreenSpaceCamera::SaveBinary | NiOldScreenSpace.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void __cdecl FUN_00c20160()
+void __cdecl NiScreenSpaceCamera_SaveBinary()
 {
-    FUN_00c31b40();
+    NiCamera_SaveBinary();
 }
 
 namespace fnv_00c201d0 {

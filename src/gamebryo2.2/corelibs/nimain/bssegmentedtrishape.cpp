@@ -24,7 +24,7 @@ void __thiscall FUN_00a86ff0_shell::SetEntryActive(unsigned int index)
     *(p + 0xcc) = 1;
 }
 
-void __fastcall FUN_00a89760(void*);
+void __fastcall NiTriBasedGeom_Destructor(void*);
 void __cdecl _delete(void*, unsigned int);
 extern "C" void* g_memoryManager;
 extern "C" void* DAT_0109e834;
@@ -36,18 +36,18 @@ struct MemoryManager
 
 struct FUN_00a87290_shell
 {
-    void* __thiscall FUN_00a87290(unsigned int flags);
+    void* __thiscall BSSegmentedTriShape_ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Sets the vtable, deallocates the pointer at offset 0xc4, calls FUN_00a89760 on this, and frees the object with _delete when flags has bit 0 set.
+// Sets the vtable, deallocates the pointer at offset 0xc4, calls NiTriBasedGeom_Destructor on this, and frees the object with _delete when flags has bit 0 set.
 // @fnv 0x00a87290
 // pdb: BSSegmentedTriShape::`scalar deleting destructor' | BSSegmentedTriShape.obj | fnv360_0822_retail, objrun, high
-void* __thiscall FUN_00a87290_shell::FUN_00a87290(unsigned int flags)
+void* __thiscall FUN_00a87290_shell::BSSegmentedTriShape_ScalarDeletingDestructor(unsigned int flags)
 {
     void* old = *(void**)((char*)this + 0xc4);
     *(void**)this = &DAT_0109e834;
     ((MemoryManager*)&g_memoryManager)->DeallocateAlias(old);
-    FUN_00a89760(this);
+    NiTriBasedGeom_Destructor(this);
     if (flags & 1)
         _delete(this, 0xd0);
     return this;
@@ -217,6 +217,7 @@ struct FUN_00a872d0_shell
 
 // Marks the first record selected with the input count, deselects the rest, activates records with a non-null object, and clears dirty.
 // @fnv 0x00a872d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSSegmentedTriShape::EnableAllSegments | BSSegmentedTriShape.obj | fnv360_0822_retail, call_gap_sim, low
 void FUN_00a872d0_shell::ResetRecordSelection()
 {
@@ -259,17 +260,17 @@ struct EntryPod70
 
 struct FUN_00a871a0_cls : Target
 {
-    void FUN_00a744c0(Target* apDst, unsigned int aFlag);
+    void NiTriShape_CopyMembers(Target* apDst, unsigned int aFlag);
     void BSSegmentedTriShape_CopyMembers(Target* apDst, unsigned int aFlag);
 };
-// Calls FUN_00a744c0, frees apDst->entries, then copies unkC8 and active and deep-copies the entries array into apDst, or clears it when entries is null.
+// Calls NiTriShape_CopyMembers, frees apDst->entries, then copies unkC8 and active and deep-copies the entries array into apDst, or clears it when entries is null.
 // @fnv 0x00a871a0
 // pdb: BSSegmentedTriShape::CopyMembers | BSSegmentedTriShape.obj | fnv360_0822_retail, objrun_prop, high
 // pdb params: pkDest, kCloning
 // pdb: BSSegmentedTriShape::CopyMembers | BSSegmentedTriShape.obj | fnv360_0822_retail, objrun_prop, high (was: CopyEntries)
 void FUN_00a871a0_cls::BSSegmentedTriShape_CopyMembers(Target* apDst, unsigned int aFlag)
 {
-    FUN_00a744c0(apDst, aFlag);
+    NiTriShape_CopyMembers(apDst, aFlag);
     if (apDst->entries != 0)
     {
         DAT_011f6238.Free(apDst->entries);
@@ -291,7 +292,7 @@ void FUN_00a871a0_cls::BSSegmentedTriShape_CopyMembers(Target* apDst, unsigned i
 
 extern "C" void* DAT_0109e834;
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct FUN_00a744a0_shell
 {
@@ -314,7 +315,7 @@ struct FUN_00a87340_cls
 Target* FUN_00a87340_cls::CreateTarget(unsigned int volatile flags)
 {
     Target* self = reinterpret_cast<Target*>(this);
-    Target* obj = reinterpret_cast<Target*>(FUN_00aa13e0(0xd0));
+    Target* obj = reinterpret_cast<Target*>(NiMemObject_OperatorNew(0xd0));
     if (obj != 0)
     {
         reinterpret_cast<FUN_00a744a0_shell*>(obj)->FUN_00a744a0();
@@ -492,7 +493,7 @@ struct S_a873b0_Stream
 struct S_a873b0_Alloc
 {
     void* FUN_00aa3e40(unsigned int n);
-    void FUN_00aa4060(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern S_a873b0_Alloc DAT_011f6238;
 struct S_a873b0_E : Entry
@@ -576,7 +577,7 @@ void S_a873b0_T::ReadFromStream(S_a873b0_Stream* pStream)
 {
     FUN_00a98ea0(pStream);
     if (entries)
-        DAT_011f6238.FUN_00aa4060(entries);
+        DAT_011f6238.MemoryManager_Deallocate(entries);
     S_a873b0_BinRead(pStream->istr, &count, 4);
     entries = new S_a873b0_E[count];
     for (unsigned int i = 0; i < count; i++)
@@ -786,16 +787,16 @@ struct ItemList
     unsigned short count;
     unsigned short unk0c;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int newCapacity);
+    void NiTArray_SetSize_3(unsigned int newCapacity);
 
-    void FUN_0096ae90(unsigned int index, void** item);
+    void NiTArray_SetAt(unsigned int index, void** item);
     inline unsigned int SetAtGrow(unsigned int index, void* item)
     {
         if (index >= this->capacity)
         {
-            this->FUN_0096ad30(index + this->growBy);
+            this->NiTArray_SetSize_3(index + this->growBy);
         }
-        this->FUN_0096ae90(index, &item);
+        this->NiTArray_SetAt(index, &item);
         return index;
     }
     inline unsigned int Add(void* item)
@@ -809,8 +810,8 @@ extern "C" const char DAT_0109e938[];
 extern "C" const char DAT_0109e94c[];
 extern "C" const char DAT_0109e95c[];
 extern "C" void* g_011f5b40;
-void* __cdecl FUN_00a7d330(void* value);
-void* __cdecl FUN_00a7d510(const char* fmt, unsigned int value);
+void* __cdecl NiGetViewerString_2(void* value);
+void* __cdecl NiGetViewerString_7(const char* fmt, unsigned int value);
 
 struct S00a87620_Obj
 {
@@ -866,7 +867,7 @@ struct S00a87620_Obj
     Entry* entries;
     unsigned int count;
     unsigned char active;
-    void FUN_00a74690(ItemList* list);
+    void NiTriShape_GetViewerStrings(ItemList* list);
     void AddToItemList(ItemList* list);
 };
 
@@ -875,9 +876,9 @@ struct S00a87620_Obj
 // pdb params: pkStrings
 void S00a87620_Obj::AddToItemList(ItemList* apItemList)
 {
-    this->FUN_00a74690(apItemList);
-    apItemList->Add(FUN_00a7d330(g_011f5b40));
-    apItemList->Add(FUN_00a7d510(DAT_0109e95c, this->count));
+    this->NiTriShape_GetViewerStrings(apItemList);
+    apItemList->Add(NiGetViewerString_2(g_011f5b40));
+    apItemList->Add(NiGetViewerString_7(DAT_0109e95c, this->count));
 
     if (this->entries != 0)
     {
@@ -888,12 +889,12 @@ void S00a87620_Obj::AddToItemList(ItemList* apItemList)
             {
                 if (this->entries[i].enabled)
                 {
-                    void* item = FUN_00a7d510(DAT_0109e94c, i);
+                    void* item = NiGetViewerString_7(DAT_0109e94c, i);
                     apItemList->Add(item);
                 }
                 else
                 {
-                    void* item = FUN_00a7d510(DAT_0109e938, i);
+                    void* item = NiGetViewerString_7(DAT_0109e938, i);
                     apItemList->Add(item);
                 }
             }
@@ -902,7 +903,7 @@ void S00a87620_Obj::AddToItemList(ItemList* apItemList)
                 nullCount++;
             }
         }
-        apItemList->Add(FUN_00a7d510(DAT_0109e928, nullCount));
+        apItemList->Add(NiGetViewerString_7(DAT_0109e928, nullCount));
     }
 }
 

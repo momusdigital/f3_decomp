@@ -3,7 +3,7 @@
 // @fnv 0x00cbfe20
 // pdb: hkMath::hkFloorToInt | hkMathTypes.obj | fnv360_0822_retail, objrun, medium
 // pdb params: r
-int __cdecl FUN_00cbfe20(float afValue)
+int __cdecl hkMath_hkFloorToInt(float afValue)
 {
     union fiu
     {

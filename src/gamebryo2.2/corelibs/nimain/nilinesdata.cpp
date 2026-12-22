@@ -23,12 +23,12 @@ void __cdecl operator delete(void* p, unsigned int size);
 
 struct FUN_00a8a7c0_shell : public FUN_00a68800_shell
 {
-    void* __thiscall FUN_00a8a7c0(unsigned int flags);
+    void* __thiscall NiLinesData_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00a8a7c0
 // pdb: NiLinesData::`scalar deleting destructor' | NiLinesData.obj | fnv360_0822_retail, objrun, high
-void* __thiscall FUN_00a8a7c0_shell::FUN_00a8a7c0(unsigned int flags)
+void* __thiscall FUN_00a8a7c0_shell::NiLinesData_ScalarDeletingDestructor(unsigned int flags)
 {
     void* pkFlags = *(void**)((char*)this + 0x40);
     *(void**)this = (void*)&DAT_0109f23c;
@@ -309,39 +309,40 @@ struct S_00a8a890_Arr
     unsigned short m_iElementCount;
     unsigned short unk0c;
     unsigned short m_growBy;
-    void FUN_0096ad30(unsigned int n);
-    void FUN_0096ae90(unsigned int i, const char** p);
+    void NiTArray_SetSize_3(unsigned int n);
+    void NiTArray_SetAt(unsigned int i, const char** p);
     void Add(const char* s)
     {
         unsigned int i = m_iElementCount;
         const char* t = s;
         if (i >= m_maxSize)
-            FUN_0096ad30(i + m_growBy);
-        FUN_0096ae90(i, &t);
+            NiTArray_SetSize_3(i + m_growBy);
+        NiTArray_SetAt(i, &t);
     }
 };
 
 extern int DAT_011f5b88;
 void RegisterFields(S_00a8a890_Arr* arr);
-const char* FUN_00a7d330(int g);
-const char* FUN_00a7d5a0(const char* fmt, int v);
+const char* NiGetViewerString_2(int g);
+const char* NiGetViewerString(const char* fmt, int v);
 
 struct S_00a8a890_Obj
 {
     int unk00[16];
     int unk40;
     void RegisterFields(S_00a8a890_Arr* arr);
-    void FUN_00a8a890(S_00a8a890_Arr* arr);
+    void NiFloatsExtraDataController_GetViewerStrings(S_00a8a890_Arr* arr);
 };
 
 // @fnv 0x00a8a890
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiFloatsExtraDataController::GetViewerStrings | NiFloatsExtraDataController.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: pkStrings
-void S_00a8a890_Obj::FUN_00a8a890(S_00a8a890_Arr* arr)
+void S_00a8a890_Obj::NiFloatsExtraDataController_GetViewerStrings(S_00a8a890_Arr* arr)
 {
     RegisterFields(arr);
-    arr->Add(FUN_00a7d330(DAT_011f5b88));
-    arr->Add(FUN_00a7d5a0("m_pkFlags", unk40));
+    arr->Add(NiGetViewerString_2(DAT_011f5b88));
+    arr->Add(NiGetViewerString("m_pkFlags", unk40));
 }
 
 class NiBinaryStreamA8A8

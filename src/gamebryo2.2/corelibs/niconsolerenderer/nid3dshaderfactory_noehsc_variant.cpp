@@ -47,13 +47,13 @@ class ShaderStringPointerMap
     ShaderMapAllocator m_kItemCount;
     bool m_bCopy;
 
-    void FUN_00e927f0(const char* key, NiPointer<ShaderRefObject> val) throw();
+    void NiTStringTemplateMap_SetAt(const char* key, NiPointer<ShaderRefObject> val) throw();
 };
 
 // @fnv 0x00e927f0
 // pdb: NiTStringTemplateMap<NiTPointerMap<char const *,NiPointer<NiSequence> >,NiPointer<NiSequence> >::SetAt | NiKeyframeManager.obj | fnv360_0721_beta, call_seq, medium, conflict (bridge: NiSequence::AddNameControllerPair)
 // pdb params: pcKey, val
-void ShaderStringPointerMap::FUN_00e927f0(const char* key, NiPointer<ShaderRefObject> val)
+void ShaderStringPointerMap::NiTStringTemplateMap_SetAt(const char* key, NiPointer<ShaderRefObject> val)
 {
     unsigned int uiIndex = KeyToHashIndex(key);
     ShaderMapItem* pkItem = m_ppkHashTable[uiIndex];

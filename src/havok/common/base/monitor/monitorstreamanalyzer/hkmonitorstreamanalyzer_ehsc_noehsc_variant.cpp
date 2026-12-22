@@ -137,7 +137,7 @@ struct S_e0ce00_Bool
 // @fnv 0x00e0ce00
 // Calls FUN_00e0c700 on first, then FUN_00e0d180 on first and second with index, limit and amount.
 // @fnv 0x00e0d280
-void __cdecl FUN_00cc0410(void* stream, const char* format, ...);
+void __cdecl hkOstream_printf(void* stream, const char* format, ...);
 // Formats the item's name, max count and percentage into a buffer, then writes the values with nonzero counts to the stream.
 // @fnv 0x00e0bfe0
 extern "C" void __cdecl FUN_00cb1280(void* dst, int c, int n);
@@ -269,7 +269,7 @@ struct __declspec(align(64)) LineBuf_e0c8e0
 // @fnv 0x00e0c8e0
 int __cdecl FUN_00cb0fa0(int a, int b);
 // @fnv 0x00e0cbe0
-void __cdecl FUN_00c908c0(S_e0ce00_Alloc* alloc, void* array, int count, int size);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_e0ce00_Alloc* alloc, void* array, int count, int size);
 struct TempArray830
 {
     void** data;
@@ -287,7 +287,7 @@ struct TempArray830
             int newCap = cap * 2;
             if (count >= newCap)
                 newCap = count;
-            FUN_00c908c0(&heap, this, newCap, 4);
+            InitSetting_iMaxArrowsInQuiver(&heap, this, newCap, 4);
         }
     }
     void release()
@@ -298,36 +298,36 @@ struct TempArray830
             heap.v10(data, (capacity & 0x3fffffff) * 4);
     }
 };
-void __cdecl FUN_00c908c0(S_e0ce00_Alloc* alloc, void* array, int count, int size);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_e0ce00_Alloc* alloc, void* array, int count, int size);
 // @fnv 0x00e0f5e0
-struct FUN_00e0d000;
+struct hkMonitorStreamAnalyzer_Node_Constructor;
 struct FUN_00e0d000Array
 {
-    FUN_00e0d000* data;
+    hkMonitorStreamAnalyzer_Node_Constructor* data;
     int size;
     int capacity;
     FUN_00e0d000Array() : data(0), size(0), capacity(0x80000000)
     {}
-    FUN_00e0d000& AllocatePair();
+    hkMonitorStreamAnalyzer_Node_Constructor& AllocatePair();
 };
-struct FUN_00e0d000
+struct hkMonitorStreamAnalyzer_Node_Constructor
 {
     float values[8];
     unsigned short counts[8];
-    FUN_00e0d000** children;
+    hkMonitorStreamAnalyzer_Node_Constructor** children;
     int childCount;
     int childCapacity;
     int unk3c;
     int unk40;
     int unk44;
-    FUN_00e0d000* linked;
+    hkMonitorStreamAnalyzer_Node_Constructor* linked;
     const char* name;
     int flags;
     int unk54;
-    FUN_00e0d000() : children(0), childCount(0), childCapacity(0x80000000)
+    hkMonitorStreamAnalyzer_Node_Constructor() : children(0), childCount(0), childCapacity(0x80000000)
     {}
-    FUN_00e0d000(int, const char*, int);
-    __forceinline void accumulate(const FUN_00e0d000& src)
+    hkMonitorStreamAnalyzer_Node_Constructor(int, const char*, int);
+    __forceinline void accumulate(const hkMonitorStreamAnalyzer_Node_Constructor& src)
     {
         for (int i = 0; i < 8; ++i)
         {
@@ -349,15 +349,15 @@ struct FUN_00e0d000Router : S_e0ce00_Router
         return *statsHeap;
     }
 };
-struct FUN_00e0d000Total : FUN_00e0d000
+struct FUN_00e0d000Total : hkMonitorStreamAnalyzer_Node_Constructor
 {
     FUN_00e0d000Array linkedFUN_00e0d000;
     FUN_00e0d000Array childFUN_00e0d000;
-    FUN_00e0d000Total() : FUN_00e0d000(0, 0, 0)
+    FUN_00e0d000Total() : hkMonitorStreamAnalyzer_Node_Constructor(0, 0, 0)
     {}
 };
 int __cdecl FUN_00cb0fa0(const char*, const char*);
-void __cdecl FUN_00c908c0(FUN_00e0d000Heap*, FUN_00e0d000Array*, int, int);
+void __cdecl InitSetting_iMaxArrowsInQuiver(FUN_00e0d000Heap*, FUN_00e0d000Array*, int, int);
 // @fnv 0x00e0f880
 extern unsigned int DAT_011bdea0[];
 // @fnv 0x00e0c1c0
@@ -484,8 +484,8 @@ struct DumpRouter
         return *allocator;
     }
 };
-void __cdecl FUN_00c908c0(S_e0ce00_Alloc*, void*, int, int);
-void __cdecl FUN_00cc0410(void*, const char*, ...);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_e0ce00_Alloc*, void*, int, int);
+void __cdecl hkOstream_printf(void*, const char*, ...);
 struct FUN_00e108b0
 {
     char* data;
@@ -499,7 +499,7 @@ struct FUN_00e108b0
             int c = (capacity & 0x3fffffff) * 2;
             if (c <= n)
                 c = n;
-            FUN_00c908c0(&a, this, c, 1);
+            InitSetting_iMaxArrowsInQuiver(&a, this, c, 1);
         }
     }
     void reserve(int n)
@@ -703,7 +703,7 @@ static __forceinline float getOffset(const AnimationTimingInfo& i)
     return i.m_startTimeOffset;
 }
 // @fnv 0x00e0dd30
-void __cdecl FUN_00e0dd30(const MonNodeList& threadNodes, const AnimationTimingInfo& input,
+void __cdecl hkMonitorStreamAnalyzer_getTimerLimits(const MonNodeList& threadNodes, const AnimationTimingInfo& input,
                           const FrameInfoArrays& frameInfos, float& maxFrameTime, FloatArray& startTimes)
 {
     int numThreads = threadNodes.GetLogicalSize();
@@ -728,7 +728,7 @@ void __cdecl FUN_00e0dd30(const MonNodeList& threadNodes, const AnimationTimingI
             int cap2 = cap * 2;
             if (n >= cap2)
                 cap2 = n;
-            FUN_00c908c0(heap, &startTimes, cap2, 4);
+            InitSetting_iMaxArrowsInQuiver(heap, &startTimes, cap2, 4);
         }
         int numToFill = n - startTimes.m_iElementCount;
         float* p = startTimes.m_data + startTimes.m_iElementCount;
@@ -885,7 +885,7 @@ struct ReportRouter
         return *nodeHeap;
     }
 };
-void __cdecl FUN_00c908c0(ReportHeap*, void*, int, int);
+void __cdecl InitSetting_iMaxArrowsInQuiver(ReportHeap*, void*, int, int);
 struct ReportArray
 {
     ReportNode** data;
@@ -902,7 +902,7 @@ struct ReportArray
             int next = cap * 2;
             if (n >= next)
                 next = n;
-            FUN_00c908c0(&heap, this, next, 4);
+            InitSetting_iMaxArrowsInQuiver(&heap, this, next, 4);
         }
     }
     void release()
@@ -914,7 +914,7 @@ struct ReportArray
     }
 };
 // @fnv 0x00e0fc50
-volatile FUN_00e0d000* reportRoot;
+volatile hkMonitorStreamAnalyzer_Node_Constructor* reportRoot;
 void* volatile reportStream;
 float reportThreshold;
 
@@ -1132,7 +1132,7 @@ extern float Se0e0c0_lastFrameTime;
 void Se0e0c0_setSize(Se0e0c0_Array<float>& a, int n, const float& fill);
 unsigned int __cdecl Se0e0c0_roundUpPow2(unsigned int v);
 
-void __cdecl FUN_00e0dd30(const Se0e0c0_ArrayBase<Se0e0c0_Node*>& nodes, const Se0e0c0_Input& input,
+void __cdecl hkMonitorStreamAnalyzer_getTimerLimits(const Se0e0c0_ArrayBase<Se0e0c0_Node*>& nodes, const Se0e0c0_Input& input,
                           Se0e0c0_ArrayBase<Se0e0c0_Array<Se0e0c0_FrameInfo> >& frameInfos, float& maxFrameTime,
                           Se0e0c0_Array<float>& startTimes)
 {
@@ -1211,7 +1211,7 @@ void __cdecl FUN_00e0e0c0(const Se0e0c0_ArrayBase<Se0e0c0_Node*>& nodes, const S
     }
     float maxFrameTime = -1.0f;
     Se0e0c0_Array<float> startTimes;
-    FUN_00e0dd30(nodes, input, frameInfos, maxFrameTime, startTimes);
+    hkMonitorStreamAnalyzer_getTimerLimits(nodes, input, frameInfos, maxFrameTime, startTimes);
 
     int maxFrames = frameInfos[0].GetLogicalSize() - input.m_iValueAt00;
     int numFrames = input.m_iFrameCount > maxFrames ? maxFrames : input.m_iFrameCount;
@@ -1346,7 +1346,7 @@ template <class T> struct SampleArrayBase
     __forceinline void reserveExactly(S_e0ce00_Alloc& allocator, int count)
     {
         if (capacity() < count)
-            FUN_00c908c0(&allocator, this, count, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&allocator, this, count, sizeof(T));
     }
     __forceinline void release(S_e0ce00_Alloc& allocator)
     {
@@ -1392,7 +1392,7 @@ struct SampleNode
     const char* m_name;
 };
 
-static void FUN_00e0cec0(SampleNode* root, float start, float delta, int count,
+static void outputStatsForFrame(SampleNode* root, float start, float delta, int count,
                                               SampleArray<SampleNode*>& output, int axis)
 {
     SampleNode* firstChild = root->m_children[0];
@@ -1506,7 +1506,7 @@ static __forceinline void renderTextureColumns(const TextureFrame& info, int fra
     {
         ticks.clear();
         int axis = info.m_uiTimer1 == 0 ? info.m_iColor : info.m_iTimer0;
-        FUN_00e0cec0(trees[frame], start, increment, samples, ticks, axis);
+        outputStatsForFrame(trees[frame], start, increment, samples, ticks, axis);
         int size = ticks.GetLogicalSize();
         for (int column = 0; column < size && column < samples; ++column)
         {
@@ -1635,7 +1635,7 @@ static __declspec(noinline) void FUN_00e0daf0(const Se0e0c0_FrameInfo& info, int
     {
         ticks.clear();
         int axis = info.m_uiTimer1 == 0 ? info.m_iColor : info.m_iTimer0;
-        FUN_00e0cec0((SampleNode*)trees[frame], start, increment, samples, *(SampleArray<SampleNode*>*)&ticks, axis);
+        outputStatsForFrame((SampleNode*)trees[frame], start, increment, samples, *(SampleArray<SampleNode*>*)&ticks, axis);
         int size = ticks.GetLogicalSize();
         for (int column = 0; column < size && column < samples; ++column)
         {

@@ -6,7 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x009ce380
-// Proposed name (inferred, medium confidence): hkCollectionBvTreeAgent3_calcAabbs
+// name: inferred, medium confidence: hkCollectionBvTreeAgent3_calcAabbs
 #include <math.h>
 namespace f3m_009ce380 {
 namespace Bounds009ce380 {
@@ -810,7 +810,7 @@ inline void __cdecl hkVector4Util::convertAabbToUint32( const hkAabb& aabb, cons
 
 
 }
-void __cdecl FUN_009ce380( const Bounds009ce380::hkpAgent3ProcessInput& input, const Bounds009ce380::hkpShapeContainer* container, const Bounds009ce380::hkpCdBody* cdBody, const Bounds009ce380::hkpShapeKey* hitList, int numHits, Bounds009ce380::hk1AxisSweep::AabbInt* __restrict aabbsOut )
+void __cdecl hkCollectionBvTreeAgent3_calcAabbs( const Bounds009ce380::hkpAgent3ProcessInput& input, const Bounds009ce380::hkpShapeContainer* container, const Bounds009ce380::hkpCdBody* cdBody, const Bounds009ce380::hkpShapeKey* hitList, int numHits, Bounds009ce380::hk1AxisSweep::AabbInt* __restrict aabbsOut )
 {
     using namespace Bounds009ce380;
 

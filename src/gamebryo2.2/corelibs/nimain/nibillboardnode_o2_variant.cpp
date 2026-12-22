@@ -66,12 +66,12 @@ struct NiNode
 };
 struct UnkBoard : NiNode
 {
-    void FUN_00a7da80(NiUpdateData&, unsigned int);
+    void NiBillboardNode_UpdateSelectedDownwardPass(NiUpdateData&, unsigned int);
 };
 // @fnv 0x00a7da80
 // pdb: NiBillboardNode::UpdateSelectedDownwardPass | NiBillboardNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: UpdateData, uFlags
-void UnkBoard::FUN_00a7da80(NiUpdateData& a, unsigned int b)
+void UnkBoard::NiBillboardNode_UpdateSelectedDownwardPass(NiUpdateData& a, unsigned int b)
 {
     *(float*)((char*)this + 0xB0) = a.m_fTime;
     NiNode::UpdateSelectedDownwardPass(a, b);
@@ -89,12 +89,12 @@ struct BaseNode
 };
 struct StandIn
 {
-    void FUN_00a7dab0(NiUpdateData&, unsigned int);
+    void NiBillboardNode_UpdateRigidDownwardPass(NiUpdateData&, unsigned int);
 };
 // @fnv 0x00a7dab0
 // pdb: NiBillboardNode::UpdateRigidDownwardPass | NiBillboardNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: UpdateData, uFlags
-void StandIn::FUN_00a7dab0(NiUpdateData& UpdateData, unsigned int uFlags)
+void StandIn::NiBillboardNode_UpdateRigidDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags)
 {
     *(float*)((char*)this + 0xb0) = UpdateData.m_fTime;
     ((BaseNode*)this)->NiNode_UpdateRigidDownwardPass(UpdateData, uFlags);
@@ -183,12 +183,12 @@ struct NiNode
     char _pad2[2];
     float m_uiCommandId;
     void UpdateDownwardPass(NiUpdateData&, unsigned int);
-    void FUN_00a7dae0(NiUpdateData&, unsigned int);
+    void NiBillboardNode_UpdateDownwardPass(NiUpdateData&, unsigned int);
 };
 // @fnv 0x00a7dae0
 // pdb: NiBillboardNode::UpdateDownwardPass | NiBillboardNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: UpdateData, uFlags
-void NiNode::FUN_00a7dae0(NiUpdateData& UpdateData, unsigned int uFlags)
+void NiNode::NiBillboardNode_UpdateDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags)
 {
     m_uiCommandId = UpdateData.m_fTime;
     if (UpdateData.m_bUpdate)
@@ -203,20 +203,20 @@ void NiNode::FUN_00a7dae0(NiUpdateData& UpdateData, unsigned int uFlags)
 class NiObject;
 struct BaseForCall
 {
-    bool FUN_00a5e600(NiObject* pkObject);
+    bool NiNode_IsEqual(NiObject* pkObject);
 };
 struct MyNode
 {
     char _pad[0xAD];
-    unsigned char FUN_00a7db30(NiObject* pkObject);
+    unsigned char NiBillboardNode_IsEqual(NiObject* pkObject);
 };
 // @fnv 0x00a7db30
 // pdb: NiBillboardNode::IsEqual | NiBillboardNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkObject
-unsigned char MyNode::FUN_00a7db30(NiObject* pkObject)
+unsigned char MyNode::NiBillboardNode_IsEqual(NiObject* pkObject)
 {
     NiBillboardNode* pkNode = (NiBillboardNode*)pkObject;
-    if (!((BaseForCall*)this)->FUN_00a5e600(pkObject))
+    if (!((BaseForCall*)this)->NiNode_IsEqual(pkObject))
         return 0;
     return ((((unsigned char*)pkNode)[0xAC] ^ ((unsigned char*)this)[0xAC]) & 7) == 0;
 }
@@ -235,7 +235,7 @@ struct NiStream
 };
 struct NiNodeBase
 {
-    void FUN_00a5e880(NiStream&);
+    void NiNode_SaveBinary(NiStream&);
 };
 struct StandIn
 {
@@ -247,7 +247,7 @@ struct StandIn
 // pdb: NiBillboardNode::SaveBinary | NiBillboardNode.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(objrun_open), high
 void StandIn::NiBillboardNode_SaveBinary(NiStream& kStream)
 {
-    ((NiNodeBase*)this)->FUN_00a5e880(kStream);
+    ((NiNodeBase*)this)->NiNode_SaveBinary(kStream);
     NiBinaryStream* __restrict pkOstr = kStream.m_pBackingStream;
     unsigned int size = 2;
     pkOstr->m_pos += pkOstr->m_pfnWrite(pkOstr, &m_field, 2, &size, 1);
@@ -410,16 +410,16 @@ class Prop
     char unk00[0xac];
     unsigned short m_usFlags;
 
-    void FUN_00a5dd40(NiStreamImpl& stream);
-    void FUN_00a7e7b0(NiStreamImpl& stream);
+    void NiNode_LoadBinary(NiStreamImpl& stream);
+    void NiBillboardNode_LoadBinary(NiStreamImpl& stream);
 };
 
 // @fnv 0x00a7e7b0
 // pdb: NiBillboardNode::LoadBinary | NiBillboardNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kStream
-void Prop::FUN_00a7e7b0(NiStreamImpl& stream)
+void Prop::NiBillboardNode_LoadBinary(NiStreamImpl& stream)
 {
-    FUN_00a5dd40(stream);
+    NiNode_LoadBinary(stream);
     if (stream.GetFileVersion() < 0x0a000102)
     {
         m_usFlags = stream.m_usOldFlags;
@@ -571,12 +571,12 @@ class NiNodeA7E
     int unkA4;
     unsigned short m_usChildCount;
 
-    void FUN_00a7e630();
+    void NiBillboardNode_UpdateWorldBound();
 };
 
 // @f3 0x00848ef0
 // pdb: NiBillboardNode::UpdateWorldBound | NiBillboardNode.obj | fnv360_0822_retail, vtable, medium
-void NiNodeA7E::FUN_00a7e630()
+void NiNodeA7E::NiBillboardNode_UpdateWorldBound()
 {
     if (!m_usChildCount)
         return;
@@ -614,7 +614,7 @@ struct StrArr
 
 struct FUN_00a5ea70_t
 {
-    void FUN_00a5ea70(StrArr* array);
+    void NiNode_GetViewerStrings(StrArr* array);
 };
 
 class GlobalObjectO2_00a7b610
@@ -623,23 +623,23 @@ class GlobalObjectO2_00a7b610
     char* m_pString;
 };
 extern GlobalObjectO2_00a7b610 g_011f4aa0;
-char* __cdecl FUN_00a7d330(char* value);
-char* __cdecl FUN_00a7db60(const char* pName, unsigned int uiValue);
+char* __cdecl NiGetViewerString_2(char* value);
+char* __cdecl NiBillboardNode_GetViewerString(const char* pName, unsigned int uiValue);
 
 struct PropTarget : Prop
 {
-    void FUN_00a7e890(StrArr* array);
+    void NiBillboardNode_GetViewerStrings(StrArr* array);
 };
 
 // @fnv 0x00a7e890
 // pdb: NiBillboardNode::GetViewerStrings | NiBillboardNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkStrings
-void PropTarget::FUN_00a7e890(StrArr* array)
+void PropTarget::NiBillboardNode_GetViewerStrings(StrArr* array)
 {
-    ((FUN_00a5ea70_t*)this)->FUN_00a5ea70(array);
-    array->Add(FUN_00a7d330(g_011f4aa0.m_pString));
+    ((FUN_00a5ea70_t*)this)->NiNode_GetViewerStrings(array);
+    array->Add(NiGetViewerString_2(g_011f4aa0.m_pString));
     unsigned int uiFlags = m_usFlags & 7;
-    array->Add(FUN_00a7db60("m_eMode", uiFlags));
+    array->Add(NiBillboardNode_GetViewerString("m_eMode", uiFlags));
 }
 
 extern "C" unsigned int __cdecl strlen(const char* s);
@@ -650,7 +650,7 @@ int __cdecl FUN_00a305b0(char* buffer, unsigned int size, const char* format, ..
 // @fnv 0x00a7db60
 // pdb: NiBillboardNode::GetViewerString | NiBillboardNode.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pcPrefix, eMode
-char* __cdecl FUN_00a7db60(const char* name, int type)
+char* __cdecl NiBillboardNode_GetViewerString(const char* name, int type)
 {
     unsigned int size = strlen(name) + 0x16;
     char* buffer = (char*)FUN_00aa1070(size);
@@ -696,7 +696,7 @@ struct BoardVector : XY
         out.y = -y;
         out.z = -z;
     }
-    __declspec(noalias) void FUN_0053d280(BoardVector&, float) const;
+    __declspec(noalias) void NiPoint3_OperatorDivide(BoardVector&, float) const;
 };
 inline float LengthPair(float a, float b)
 {
@@ -737,7 +737,7 @@ struct BoardMatrix : ThreeByThreeMatrix
         e12 = 0.0f;
         e22 = 1.0f;
     }
-    BoardMatrix* FUN_0043f8d0(BoardMatrix*, const BoardMatrix&) const;
+    BoardMatrix* NiMatrix3_OperatorMultiply_2(BoardMatrix*, const BoardMatrix&) const;
 };
 __declspec(noalias) BoardVector* FUN_004b3ae0(BoardVector*, const BoardVector&, const BoardMatrix&);
 struct BoardTransform
@@ -929,7 +929,7 @@ void BoardObject::NiBillboardNode_RotateToCamera(const BoardObject* camera)
         kTmp.x = camera->world.translate.x - world.translate.x;
         kTmp.y = camera->world.translate.y - world.translate.y;
         kTmp.z = camera->world.translate.z - world.translate.z;
-        (*FUN_004b3ae0(&results.dir1, kTmp, world.rotate)).FUN_0053d280(kWorldPosition, world.scale);
+        (*FUN_004b3ae0(&results.dir1, kTmp, world.rotate)).NiPoint3_OperatorDivide(kWorldPosition, world.scale);
         double vz = kWorldPosition.z;
         double vx = kWorldPosition.x;
         fScaleMultiplier = BoardRootFloat((float)(vx * vx + vz * vz));
@@ -980,7 +980,7 @@ void BoardObject::NiBillboardNode_RotateToCamera(const BoardObject* camera)
         kTmp.x = camera->world.translate.x - world.translate.x;
         kTmp.y = camera->world.translate.y - world.translate.y;
         kTmp.z = camera->world.translate.z - world.translate.z;
-        (*FUN_004b3ae0(&results.dir5, kTmp, world.rotate)).FUN_0053d280(kWorldPosition, world.scale);
+        (*FUN_004b3ae0(&results.dir5, kTmp, world.rotate)).NiPoint3_OperatorDivide(kWorldPosition, world.scale);
         double vy = kWorldPosition.y;
         double vx = kWorldPosition.x;
         fScaleMultiplier = BoardRootFloat((float)(vx * vx + vy * vy));
@@ -1006,7 +1006,7 @@ void BoardObject::NiBillboardNode_RotateToCamera(const BoardObject* camera)
     default:
         break;
     }
-    world.rotate = *world.rotate.FUN_0043f8d0(&composition.product, kRot);
+    world.rotate = *world.rotate.NiMatrix3_OperatorMultiply_2(&composition.product, kRot);
     BoardUpdate& kUpdate = results.update;
     kUpdate.time = time;
     kUpdate.updateControllers = (flags & 8) != 0;
@@ -1023,7 +1023,7 @@ void BoardObject::NiBillboardNode_RotateToCamera(const BoardObject* camera)
 }
 
 
-void* __cdecl FUN_00aa13e0(unsigned int bytes);
+void* __cdecl NiMemObject_OperatorNew(unsigned int bytes);
 
 struct BillboardCloneBaseCall
 {
@@ -1058,15 +1058,15 @@ struct BillboardClone : StandIn
 struct BillboardCloneSource : StandIn
 {
     void FUN_00a5dc80(BillboardClone* dest, void* context);
-    BillboardClone* FUN_00a7e710(void* context);
+    BillboardClone* NiBillboardNode_CreateClone(void* context);
 };
 
 // @fnv 0x00a7e710
 // pdb: NiBillboardNode::CreateClone | NiBillboardNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kCloning
-BillboardClone* BillboardCloneSource::FUN_00a7e710(void* context)
+BillboardClone* BillboardCloneSource::NiBillboardNode_CreateClone(void* context)
 {
-    void* storage = FUN_00aa13e0(sizeof(BillboardClone));
+    void* storage = NiMemObject_OperatorNew(sizeof(BillboardClone));
     BillboardClone* clone = storage ? new (storage) BillboardClone() : 0;
     FUN_00a5dc80(clone, context);
     clone->m_field = m_field;

@@ -3,9 +3,9 @@
 
 extern "C"
 {
-    int __cdecl FUN_00cea030(void*, void*);
-    int __cdecl FUN_00ce9db0(void*, void*);
-    int __cdecl FUN_00ce9e90(void*);
+    int __cdecl hkaRagdollUtils_reorderForRagdoll(void*, void*);
+    int __cdecl moveRigidBodyPivot(void*, void*);
+    int __cdecl alignConstraintSpacesToChildren(void*);
 }
 
 // @fnv 0x00cea7c0
@@ -13,11 +13,11 @@ extern "C"
 // pdb params: rigidBodiesInOut, constraintsInOut, warnOnAlignment
 int __cdecl FUN_00cea7c0(void* apFirst, void* apSecond, void* apThird)
 {
-    if (FUN_00cea030(apFirst, apSecond))
+    if (hkaRagdollUtils_reorderForRagdoll(apFirst, apSecond))
         return 1;
-    if (FUN_00ce9db0(apSecond, apThird))
+    if (moveRigidBodyPivot(apSecond, apThird))
         return 1;
-    if (FUN_00ce9e90(apSecond))
+    if (alignConstraintSpacesToChildren(apSecond))
         return 1;
     return 0;
 }
@@ -206,11 +206,11 @@ struct LogText
     {
         FUN_00cc00e0();
     }
-    LogText* FUN_00cc01c0(const char* value) throw();
+    LogText* hkOstream_OperatorShiftLeft_2(const char* value) throw();
     LogText* WriteInt(int value) throw();
     void FUN_00cc00e0() throw();
 };
-extern "C" void __cdecl FUN_00c908c0(HeapAllocator* allocator, ScratchArray* array, int capacity, int itemSize);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(HeapAllocator* allocator, ScratchArray* array, int capacity, int itemSize);
 extern "C" const char DAT_010cbde0[];
 extern "C" const char DAT_010cbdec[];
 extern "C" const char DAT_010cbe00[];
@@ -235,7 +235,7 @@ static __forceinline void reserveArray(HeapAllocator* allocator, ScratchArray* a
     {
         int doubled = capacity * 2;
         int newCapacity = size < doubled ? doubled : size;
-        FUN_00c908c0(allocator, array, newCapacity, 4);
+        InitSetting_iMaxArrowsInQuiver(allocator, array, newCapacity, 4);
     }
 }
 static __forceinline void fillWords(int* destination, int value, int count) throw()
@@ -353,7 +353,7 @@ static int findNode(const IntArray* nodes, void* value)
 }
 // Checks link count and endpoint membership, then orders nodes by successor-chain length and reorders links accordingly.
 // @fnv 0x00cea030
-extern "C" int __cdecl FUN_00cea030(void* apNodes, void* apLinks)
+extern "C" int __cdecl hkaRagdollUtils_reorderForRagdoll(void* apNodes, void* apLinks)
 {
     IntArray* nodes = static_cast<IntArray*>(apNodes);
     NodeArray* links = static_cast<NodeArray*>(apLinks);
@@ -364,11 +364,11 @@ extern "C" int __cdecl FUN_00cea030(void* apNodes, void* apLinks)
         int messageStorage[128];
         hkErrStream message(messageStorage, 512);
         reinterpret_cast<LogText*>(&message)
-            ->FUN_00cc01c0(DAT_010cbde0)
+            ->hkOstream_OperatorShiftLeft_2(DAT_010cbde0)
             ->WriteInt(nodeCount - 1)
-            ->FUN_00cc01c0(DAT_010cbdec)
+            ->hkOstream_OperatorShiftLeft_2(DAT_010cbdec)
             ->WriteInt(linkCount)
-            ->FUN_00cc01c0(DAT_010cbe00);
+            ->hkOstream_OperatorShiftLeft_2(DAT_010cbe00);
         DAT_01268360->message(1, 0xabba54bb, reinterpret_cast<const char*>(messageStorage), DAT_010cbd34, 0x144);
         return 1;
     }
@@ -648,7 +648,7 @@ class hkVec4
     void setXYZ0(const hkVec4& a);
     void SetRotatedDirection(const hkQuaternion& a, const hkVec4& b);
     void setRotatedInverseDir(const hkQuaternion& a, const hkVec4& b);
-    void FUN_00c7f690(const hkXform& t, const hkVec4& p);
+    void hkVector4_setTransformedInversePos(const hkXform& t, const hkVec4& p);
 };
 struct hkQuaternion
 {

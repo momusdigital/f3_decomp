@@ -11,12 +11,12 @@ void __fastcall FUN_004580f0(void*);
 extern char DAT_00e04614;
 void __fastcall FUN_00bfcfe0(void*);
 extern char DAT_00e24a5c;
-void __fastcall FUN_0084b0e0(void*);
+void __fastcall NiGeometry_Constructor(void*);
 extern char DAT_00e31624;
-void __fastcall FUN_008b2590(void*);
+void __fastcall NiSingleInterpController_Constructor(void*);
 extern char DAT_00e31744;
 extern char DAT_00e7cfbc;
-void __fastcall FUN_00a09760(void*);
+void __fastcall hkpSpringDamperConstraintMotor_Constructor(void*);
 extern char DAT_00dbefb4;
 void __fastcall FUN_00aa0b10(void*);
 extern char DAT_00dbeef4;
@@ -25,16 +25,17 @@ extern char DAT_00e8a594;
 void __fastcall FUN_00825800(void*);
 extern char DAT_00dbed9c;
 extern char DAT_00e8f99c;
-void __fastcall FUN_00ac64d0(void*);
+void __fastcall NiPSysModifierCtlr_Constructor(void*);
 extern char DAT_00e9f44c;
-void __fastcall FUN_00b22930(void*);
+void __fastcall ImageSpaceEffect_Constructor(void*);
 extern char DAT_00ea8424;
 void __fastcall FUN_00bce590(void*);
 extern char DAT_00eb9d64;
 
-struct C_004b2dd0 { void* vt; void* FUN_004b2dd0(); };
+struct C_004b2dd0 { void* vt; void* TESBoundTreeObject_Constructor(); };
 // pdb: TESBoundTreeObject::TESBoundTreeObject | TESObject.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-void* C_004b2dd0::FUN_004b2dd0()
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_004b2dd0::TESBoundTreeObject_Constructor()
 {
     FUN_004b2ce0(this);
     vt = &DAT_00dc8c44;
@@ -50,9 +51,9 @@ void* C_004ba400::FUN_004ba400()
     return this;
 }
 
-struct C_0055f0d0 { void* vt; void* FUN_0055f0d0(); };
+struct C_0055f0d0 { void* vt; void* BGSTextureModel_Constructor(); };
 // pdb: BGSTextureModel::BGSTextureModel | TESRace.obj | tesv_win, uvref, medium
-void* C_0055f0d0::FUN_0055f0d0()
+void* C_0055f0d0::BGSTextureModel_Constructor()
 {
     FUN_004580f0(this);
     vt = &DAT_00de5a80;
@@ -74,34 +75,35 @@ struct C_008553b0 { void* vt; void* FUN_008553b0(); };
 // pdb params: kStream
 void* C_008553b0::FUN_008553b0()
 {
-    FUN_0084b0e0(this);
+    NiGeometry_Constructor(this);
     vt = &DAT_00e24a5c;
     return this;
 }
 
-struct C_008d1320 { void* vt; void* FUN_008d1320(); };
+struct C_008d1320 { void* vt; void* NiBoolInterpController_Constructor(); };
 // pdb: NiBoolInterpController::NiBoolInterpController | NiBoolInterpController.obj | tesv_win, uvref, medium
-void* C_008d1320::FUN_008d1320()
+void* C_008d1320::NiBoolInterpController_Constructor()
 {
-    FUN_008b2590(this);
+    NiSingleInterpController_Constructor(this);
     vt = &DAT_00e31624;
     return this;
 }
 
-struct C_008d1880 { void* vt; void* FUN_008d1880(); };
+struct C_008d1880 { void* vt; void* NiPoint3InterpController_Constructor(); };
 // pdb: NiPoint3InterpController::NiPoint3InterpController | NiPoint3InterpController.obj | tesv_win, uvref, medium
-void* C_008d1880::FUN_008d1880()
+void* C_008d1880::NiPoint3InterpController_Constructor()
 {
-    FUN_008b2590(this);
+    NiSingleInterpController_Constructor(this);
     vt = &DAT_00e31744;
     return this;
 }
 
-struct C_0097a610 { void* vt; void* FUN_0097a610(); };
+struct C_0097a610 { void* vt; void* bhkSpringDamperConstraintMotor_Constructor(); };
 // pdb: bhkSpringDamperConstraintMotor::bhkSpringDamperConstraintMotor | bhkSpringDamperConstraintMotor.obj | tesv_win, objopen_prop, low
-void* C_0097a610::FUN_0097a610()
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_0097a610::bhkSpringDamperConstraintMotor_Constructor()
 {
-    FUN_00a09760(this);
+    hkpSpringDamperConstraintMotor_Constructor(this);
     vt = &DAT_00e7cfbc;
     return this;
 }
@@ -133,20 +135,20 @@ void* C_00aad5f0::FUN_00aad5f0()
     return this;
 }
 
-struct C_00aad690 { void* vt; void* FUN_00aad690(); };
-// Proposed name (inferred, medium confidence): BSMultiBoundSphere::BSMultiBoundSphere
-void* C_00aad690::FUN_00aad690()
+struct C_00aad690 { void* vt; void* BSMultiBoundSphere_Constructor(); };
+// name: inferred, medium confidence: BSMultiBoundSphere::BSMultiBoundSphere
+void* C_00aad690::BSMultiBoundSphere_Constructor()
 {
     FUN_00aad5f0(this);
     vt = &DAT_00dbed9c;
     return this;
 }
 
-struct C_00ad23c0 { void* vt; void* FUN_00ad23c0(); };
+struct C_00ad23c0 { void* vt; void* NiPSysModifierBoolCtlr_Constructor(); };
 // pdb: NiPSysModifierBoolCtlr::NiPSysModifierBoolCtlr | NiPSysModifierBoolCtlr.obj | tesv_win, uvref, medium
-void* C_00ad23c0::FUN_00ad23c0()
+void* C_00ad23c0::NiPSysModifierBoolCtlr_Constructor()
 {
-    FUN_00ac64d0(this);
+    NiPSysModifierCtlr_Constructor(this);
     vt = &DAT_00e8f99c;
     return this;
 }
@@ -155,7 +157,7 @@ struct C_00b2c330 { void* vt; void* FUN_00b2c330(); };
 // pdb: NiShadeProperty::~NiShadeProperty | BSShaderProperty.obj | fnv360_0822_debug, objrun_open, low
 void* C_00b2c330::FUN_00b2c330()
 {
-    FUN_00b22930(this);
+    ImageSpaceEffect_Constructor(this);
     vt = &DAT_00e9f44c;
     return this;
 }
@@ -169,9 +171,9 @@ void* C_00bcec80::FUN_00bcec80()
     return this;
 }
 
-struct C_00c223e0 { void* vt; void* FUN_00c223e0(); };
+struct C_00c223e0 { void* vt; void* NiShaderDeclaration_Constructor(); };
 // pdb: NiShaderDeclaration::NiShaderDeclaration | NiShaderDeclaration.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-void* C_00c223e0::FUN_00c223e0()
+void* C_00c223e0::NiShaderDeclaration_Constructor()
 {
     FUN_00825800(this);
     vt = &DAT_00eb9d64;

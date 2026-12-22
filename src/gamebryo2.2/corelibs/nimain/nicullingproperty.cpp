@@ -10,7 +10,7 @@ struct BSFadeNode
 
 struct FUN_00a8fce0_shell
 {
-    void* __thiscall FUN_00a8fce0();
+    void* __thiscall NiSingleShaderMaterialLibrary_Constructor();
 };
 extern int DAT_011f5e40;
 
@@ -23,7 +23,7 @@ void __cdecl NiSingleShaderMaterialLibrary__SDMInit()
     if (p)
     {
         FUN_00a8fce0_shell* pFadeNode = reinterpret_cast<FUN_00a8fce0_shell*>(p);
-        DAT_011f5e40 = (int)pFadeNode->FUN_00a8fce0();
+        DAT_011f5e40 = (int)pFadeNode->NiSingleShaderMaterialLibrary_Constructor();
     }
     else
     {
@@ -49,14 +49,14 @@ struct CloningProcess
 };
 struct NiCullingProperty : NiProperty
 {
-    NiCullingProperty* FUN_00a8f530(CloningProcess& kCloning);
-    void __thiscall FUN_00a5d7a0(NiCullingProperty* p, CloningProcess& kCloning);
+    NiCullingProperty* CreateClone(CloningProcess& kCloning);
+    void __thiscall NiProperty_CopyMembers(NiCullingProperty* p, CloningProcess& kCloning);
 };
 // Allocates a NiCullingProperty, initialises its vtable and flags, runs the cloning routine, then copies m_flags and returns it.
 // @fnv 0x00a8f530
 // pdb: NiCullingProperty::CreateClone | NiCullingProperty.obj | fnv360_1110_retail, objrun, medium
 // pdb params: kCloning
-NiCullingProperty* NiCullingProperty::FUN_00a8f530(CloningProcess& kCloning)
+NiCullingProperty* NiCullingProperty::CreateClone(CloningProcess& kCloning)
 {
     NiCullingProperty* p = static_cast<NiCullingProperty*>(BSFadeNode::operator new(0x1c));
     if (p)
@@ -67,7 +67,7 @@ NiCullingProperty* NiCullingProperty::FUN_00a8f530(CloningProcess& kCloning)
     }
     else
         p = 0;
-    FUN_00a5d7a0(p, kCloning);
+    NiProperty_CopyMembers(p, kCloning);
     p->m_flags = m_flags;
     return p;
 }
@@ -92,13 +92,14 @@ struct NiProperty
 struct NiCullingProperty : NiProperty
 {
     unsigned short m_usFlags;
-    void __thiscall FUN_00a8f650(NiStream&);
+    void __thiscall NiCullingProperty_LoadBinary(NiStream&);
 };
 // Calls NiProperty::LoadBinary then reads 2 bytes from the stream into m_usFlags, advancing the stream position.
 // @fnv 0x00a8f650
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiCullingProperty::LoadBinary | NiCullingProperty.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void __thiscall NiCullingProperty::FUN_00a8f650(NiStream& stream)
+void __thiscall NiCullingProperty::NiCullingProperty_LoadBinary(NiStream& stream)
 {
     NiProperty::LoadBinary(stream);
     NiBinaryStream* __restrict input = stream.m_pUnderlyingStream;
@@ -173,7 +174,7 @@ extern NiRefCountedObj* DAT_011f5d28;
 // If the global ref-counted object exists, decrements its reference count, destroys it when the count reaches zero, and clears the global pointer.
 // @fnv 0x00a8f620
 // pdb: NiCullingProperty::_SDMShutdown | NiCullingProperty.obj | fnv360_0822_retail, call_seq, medium
-void __cdecl FUN_00a8f620()
+void __cdecl NiCullingProperty__SDMShutdown()
 {
     if (DAT_011f5d28 != 0)
     {
@@ -285,8 +286,8 @@ class BA8F690StringArray
 
 extern const char* g_pcA8F690Name;
 
-char* __cdecl FUN_00a7d330(const char* pcString);
-char* __cdecl FUN_00a7d370(const char* pcName, bool bValue);
+char* __cdecl NiGetViewerString_2(const char* pcString);
+char* __cdecl NiGetViewerString(const char* pcName, bool bValue);
 
 class BA8F690Property
 {
@@ -310,9 +311,9 @@ class BA8F690Property
 void BA8F690Property::GetViewerStrings(BA8F690StringArray* pkStrings)
 {
     BaseGetViewerStrings(pkStrings);
-    pkStrings->Add(FUN_00a7d330(g_pcA8F690Name));
+    pkStrings->Add(NiGetViewerString_2(g_pcA8F690Name));
     bool bCulled = (m_ucFlags & 1) != 0;
-    pkStrings->Add(FUN_00a7d370("bCulled", bCulled));
+    pkStrings->Add(NiGetViewerString("bCulled", bCulled));
 }
 
 extern int DAT_0109f68c;

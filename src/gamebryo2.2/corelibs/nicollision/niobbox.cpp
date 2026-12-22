@@ -1332,13 +1332,13 @@ struct BoxE
     {
         return extents[i];
     }
-    int FUN_00eba680(const BoxE& other);
+    int NiOBBox_TestIntersection(const BoxE& other);
 };
 // Performs a swept OBB vs OBB collision test using relative motion over root->Time(), returning 1 if the boxes intersect during the sweep.
 // @fnv 0x00eba680
 // pdb: NiOBBox::TestIntersection | NiOBBox.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: box
-int BoxE::FUN_00eba680(const BoxE& other)
+int BoxE::NiOBBox_TestIntersection(const BoxE& other)
 {
     const NiPoint3* a = axes;
     const NiPoint3* b = other.axes;

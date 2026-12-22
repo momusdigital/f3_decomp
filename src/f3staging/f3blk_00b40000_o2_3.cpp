@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00b504d0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b504d0 {
 
 struct PassProgram1534 {
@@ -88,7 +89,7 @@ struct PassRenderer1534 {
     virtual void UnknownEC();
     virtual void SetPassF0(unsigned int);
 };
-PassRenderer1534* FUN_00adb960(unsigned int);
+PassRenderer1534* BSShaderManager_GetShader(unsigned int);
 struct DispatchRegistry;
 extern DispatchRegistry* DAT_01091980;
 extern DispatchRegistry* DAT_01177fd0;
@@ -154,12 +155,12 @@ struct PassProperty1534 {
     unsigned int unk68;
     PassProgram1534* defaultProgram6C;
     void FUN_00afd8f0(unsigned int);
-    void FUN_00b504d0(unsigned int pass);
+    void ParallaxShader_InitPass(unsigned int pass);
 };
 
 // pdb: ParallaxShader::InitPass | ParallaxShader.obj | fnv360_0721_beta, objopen_prop, low
 // pdb params: auiCurrentPass
-void PassProperty1534::FUN_00b504d0(unsigned int pass)
+void PassProperty1534::ParallaxShader_InitPass(unsigned int pass)
 {
     program28=defaultProgram6C;
     switch (pass) {
@@ -213,7 +214,7 @@ void PassProperty1534::FUN_00b504d0(unsigned int pass)
         return;
     case 1: case 2:
         FUN_00afd8f0(pass);
-        FUN_00adb960(1)->SetPassF0(pass);
+        BSShaderManager_GetShader(1)->SetPassF0(pass);
         program28.FUN_008e9650(defaultProgram6C);
         return;
     case 257:
@@ -269,7 +270,7 @@ void PassProperty1534::FUN_00b504d0(unsigned int pass)
         return;
     default:
         FUN_00afd8f0(pass);
-        FUN_00adb960(1)->SetPassF0(pass);
+        BSShaderManager_GetShader(1)->SetPassF0(pass);
         return;
     }
 }

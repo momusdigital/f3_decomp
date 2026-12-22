@@ -476,15 +476,15 @@ struct S78ed50_Process {
 
 struct S78ed50_Node2 {
     S78ed50_Ref* data;
-    bool FUN_00645c20();
-    void FUN_00415d70();
+    bool BSSimpleList_IsEmpty();
+    void BSSimpleList_RemoveHead();
 };
 
 struct S78ed50_List2 {
     int unk00;
-    S78ed50_Node2* FUN_0040c6b0();
-    void FUN_0040c5f0(int a);
-    void FUN_0040c6d0();
+    S78ed50_Node2* ExtraDataList_GetDroppedItemList();
+    void ExtraDataList_SetItemDropper(int a);
+    void ExtraDataList_RemoveDroppedItemList();
 };
 
 struct S78ed50_Form {
@@ -730,25 +730,25 @@ struct S78ed50_Ref : S78ed50_Form {
     bool IsBit5() { return (flags >> 5) & 1; }
     bool IsBit11() { return (flags >> 11) & 1; }
     int GetUnk3c() { return unk3c; }
-    S78ed50_Ref* FUN_00619bf0();
-    bool FUN_00764e60();
+    S78ed50_Ref* Interface_InDialogWith();
+    bool MobileObject_IsTalking();
     int TESForm_GetFile(int a);
     int FUN_007650b0();
     void FUN_007654f0();
-    int FUN_006191f0();
-    bool FUN_006f4a10();
+    int Interface_GetMenuModeType();
+    bool Actor_GetEssential();
     bool FUN_006f4a40();
-    S78ed50_Info* FUN_004ebfc0();
+    S78ed50_Info* TESObjectREFR_GetEncounterZone();
     void FUN_004e7d50();
 };
 
 struct S78ed50_Owner {
     int unk00;
-    void FUN_0078bc20(S78ed50_Ref* ref, int a);
-    void FUN_0078ba80(S78ed50_Ref* ref, int a);
+    void ProcessArray_AddActor(S78ed50_Ref* ref, int a);
+    void ProcessArray_RemoveActor_2(S78ed50_Ref* ref, int a);
 };
 
-struct S78ed50_Checker { bool FUN_0076c8e0(); };
+struct S78ed50_Checker { bool PlayerCharacter_IsSleepingorResting(); };
 struct S78ed50_Lookup { bool TES_IsCellLoaded(int a, int b); };
 struct S78ed50_Clock { unsigned int Calendar_GetHoursPassed(); };
 
@@ -791,13 +791,13 @@ struct S78ed50_Mgr {
     int unk70;
     int unk74;
     FUN_00cbc810_cls list78;
-    void FUN_0078ed50();
+    void ProcessLists_ChangeProcessLevelTempList();
 };
 
 // pdb: ProcessLists::ChangeProcessLevelTempList | ProcessLists.obj | fnv360_0822_retail, call_gap, medium
-void S78ed50_Mgr::FUN_0078ed50()
+void S78ed50_Mgr::ProcessLists_ChangeProcessLevelTempList()
 {
-    if (DAT_0107a104->FUN_0076c8e0())
+    if (DAT_0107a104->PlayerCharacter_IsSleepingorResting())
         return;
 
     FUN_00cbc810_cls* head = &list78;
@@ -819,17 +819,17 @@ void S78ed50_Mgr::FUN_0078ed50()
             continue;
 
         if ((DAT_0107c054->v100() && !DAT_0107c054->unk60)
-            || (DAT_0107c054->unk79 && DAT_0107c054->FUN_00619bf0() != DAT_0107c054)) {
-            if (DAT_0107c054->unk79 && DAT_0107c054->FUN_00764e60()) {
-                DAT_0107c0a4.FUN_0078bc20(DAT_0107c054, 0);
+            || (DAT_0107c054->unk79 && DAT_0107c054->Interface_InDialogWith() != DAT_0107c054)) {
+            if (DAT_0107c054->unk79 && DAT_0107c054->MobileObject_IsTalking()) {
+                DAT_0107c0a4.ProcessArray_AddActor(DAT_0107c054, 0);
             } else if ((DAT_0107c054->IsBit5() && !DAT_0107c054->TESForm_GetFile(-1))
-                || (DAT_0107c054->unk79 && !DAT_0107c054->FUN_00764e60())) {
+                || (DAT_0107c054->unk79 && !DAT_0107c054->MobileObject_IsTalking())) {
                 if (DAT_0107c054->unk60)
-                    owner.FUN_0078ba80(DAT_0107c054, DAT_0107c054->FUN_007650b0());
+                    owner.ProcessArray_RemoveActor_2(DAT_0107c054, DAT_0107c054->FUN_007650b0());
                 if (DAT_0107c054)
                     DAT_0107c054->v010(1);
             } else if ((DAT_0107c054->IsBit5() || DAT_0107c054->IsBit11()) && DAT_0107c054->unk60) {
-                owner.FUN_0078ba80(DAT_0107c054, DAT_0107c054->FUN_007650b0());
+                owner.ProcessArray_RemoveActor_2(DAT_0107c054, DAT_0107c054->FUN_007650b0());
                 DAT_0107c054->FUN_007654f0();
             }
             head->Remove(DAT_0107c054);
@@ -839,25 +839,25 @@ void S78ed50_Mgr::FUN_0078ed50()
             continue;
         }
 
-        if (actor && actor->v22c(0) && !actor->FUN_006f4a10() && actor->FUN_006f4a40()
+        if (actor && actor->v22c(0) && !actor->Actor_GetEssential() && actor->FUN_006f4a40()
             && !DAT_0107a0d8->TES_IsCellLoaded(actor->GetUnk3c(), 0)
             && actor->unk60->v694() != 0.0f) {
             unsigned int now = DAT_00f4fab4;
             if (now + actor->unk60->v694() < DAT_01079f68.Calendar_GetHoursPassed()) {
-                S78ed50_Info* info = actor->FUN_004ebfc0();
+                S78ed50_Info* info = actor->TESObjectREFR_GetEncounterZone();
                 if (info && (info->unk1e & 1))
                     continue;
                 actor->v324(1, 0, 0);
-                S78ed50_Node2* n = actor->list40.FUN_0040c6b0();
-                while (n && !n->FUN_00645c20()) {
+                S78ed50_Node2* n = actor->list40.ExtraDataList_GetDroppedItemList();
+                while (n && !n->BSSimpleList_IsEmpty()) {
                     S78ed50_Ref* d = n->data;
-                    d->list40.FUN_0040c5f0(0);
+                    d->list40.ExtraDataList_SetItemDropper(0);
                     if (!d->v160())
                         d->FUN_004e7d50();
-                    n->FUN_00415d70();
+                    n->BSSimpleList_RemoveHead();
                 }
                 if (n)
-                    actor->list40.FUN_0040c6d0();
+                    actor->list40.ExtraDataList_RemoveDroppedItemList();
                 head->Remove(DAT_0107c054);
                 if (DAT_0107c054)
                     DAT_0107c054->unk7a = 0;
@@ -868,7 +868,7 @@ void S78ed50_Mgr::FUN_0078ed50()
 
         if (DAT_0107c054->IsBit11()) {
             if (DAT_0107c054->unk60)
-                owner.FUN_0078ba80(DAT_0107c054, DAT_0107c054->FUN_007650b0());
+                owner.ProcessArray_RemoveActor_2(DAT_0107c054, DAT_0107c054->FUN_007650b0());
             DAT_0107c054->FUN_007654f0();
             head->Remove(DAT_0107c054);
             if (DAT_0107c054)
@@ -877,7 +877,7 @@ void S78ed50_Mgr::FUN_0078ed50()
             continue;
         }
 
-        if ((DAT_0107c054->unk79 && DAT_0107c054->FUN_006191f0() != 0x3f1)
+        if ((DAT_0107c054->unk79 && DAT_0107c054->Interface_GetMenuModeType() != 0x3f1)
             || ((DAT_0107c054->flags & 0x20000) && !DAT_0107c054->unk79)) {
             DAT_0107c054->v0d8(0);
             head->Remove(DAT_0107c054);
@@ -887,7 +887,7 @@ void S78ed50_Mgr::FUN_0078ed50()
             removed->v224();
             if (DAT_0107c054->IsBit5() && !DAT_0107c054->TESForm_GetFile(-1)) {
                 if (DAT_0107c054->unk60)
-                    owner.FUN_0078ba80(DAT_0107c054, DAT_0107c054->FUN_007650b0());
+                    owner.ProcessArray_RemoveActor_2(DAT_0107c054, DAT_0107c054->FUN_007650b0());
                 if (DAT_0107c054)
                     DAT_0107c054->v010(1);
             } else if (!DAT_0107c054->IsBit5() && !DAT_0107c054->IsBit11()) {
@@ -896,7 +896,7 @@ void S78ed50_Mgr::FUN_0078ed50()
                     S78ed50_Pkg* pkg = DAT_0107c054->unk60->v228();
                     if (!pkg || (pkg->unk20 != 1 && pkg->unk20 != 2)) {
                         DAT_0107c054->unk60->v360(0);
-                        owner.FUN_0078bc20(DAT_0107c054, DAT_0107c054->unk60->unk28);
+                        owner.ProcessArray_AddActor(DAT_0107c054, DAT_0107c054->unk60->unk28);
                     }
                 } else {
                     DAT_0107c054->v260();
@@ -904,7 +904,7 @@ void S78ed50_Mgr::FUN_0078ed50()
                         DAT_0107c054->v0d8(0);
                 }
             } else if (DAT_0107c054->unk60) {
-                owner.FUN_0078ba80(DAT_0107c054, DAT_0107c054->FUN_007650b0());
+                owner.ProcessArray_RemoveActor_2(DAT_0107c054, DAT_0107c054->FUN_007650b0());
                 DAT_0107c054->FUN_007654f0();
             }
             node = head;
@@ -932,7 +932,7 @@ struct __declspec(align(16)) Vec3A_78 {
 
 struct Mat3_78 {
     float m[9];
-    Mat3_78 FUN_00424020(const Mat3_78& rhs) const;
+    Mat3_78 NiMatrix3_OperatorMultiply(const Mat3_78& rhs) const;
     void MakeZRot(double fAngle) {
         float c, s;
         fnv_SinCos((float)fAngle, s, c);
@@ -997,7 +997,7 @@ struct MenuObj78 {
 };
 
 struct MenuSlot78 {
-    MenuObj78* FUN_00beab90();
+    MenuObj78* Tile_GetMenu();
 };
 
 struct MenuBase78 {
@@ -1051,10 +1051,10 @@ struct Cell78 {
     unsigned int unk24;
     World78* FUN_004d3780();
     Location78* TESObjectCELL_GetEncounterZone();
-    void FUN_004de880(void* ref);
-    int FUN_004d55b0(void* arg);
+    void TESObjectCELL_RemoveReference(void* ref);
+    int TESObjectCELL_GetMusicType(void* arg);
     void TESObjectCELL_AddReference(void* ref, int a);
-    bool FUN_004d7380(Vec3_78* p, float* h);
+    bool TESObjectCELL_GetLandHeight(Vec3_78* p, float* h);
 };
 
 struct UnkCellHolder78 {
@@ -1074,13 +1074,13 @@ struct Hud78 {
 };
 
 struct Stream78 {
-    void FUN_00615b90(Vec3_78* p, unsigned int flags);
+    void BGSTerrainManager_Update(Vec3_78* p, unsigned int flags);
     void FUN_00615310(Vec3_78* p);
 };
 
 struct Unk8c_78 {
     bool MagicTarget_IsSpellTarget(void* node, int a);
-    void FUN_006b76e0(void* node, int a, int b);
+    void MagicTarget_Dispel_5(void* node, int a, int b);
 };
 
 struct Unk57d_78 {
@@ -1265,20 +1265,20 @@ struct Player78 {
     int unk980, unk984, unk988, unk98c, unk990, unk994, unk998, unk99c;
     Unk9a0_78* unk9a0;
 
-    void FUN_004e86c0(Vec3_78 rot);
-    void FUN_004e8790(Cell78* cell);
-    void FUN_00767f10(float dt, Vec3_78* vel, int flag);
+    void TESObjectREFR_SetAngleOnReference(Vec3_78 rot);
+    void TESObjectREFR_SetParentCell(Cell78* cell);
+    void MobileObject_Move(float dt, Vec3_78* vel, int flag);
     void PlayerCharacter_CheckForQuestTargetUpdate(Player78* self);
     void Character_Update(float a);
     int Actor_GetAnimation();
-    void FUN_0070d7d0(int a, float b);
+    void Actor_UpdateAnimationMovement(int a, float b);
     void PlayerCharacter_UpdateCamera(int a);
     World78* FUN_004e8880();
-    void FUN_007820f0(Vec3_78 pos, Vec3_78 rot, Cell78* targetCell, bool flag24);
+    void PlayerCharacter_PositionPlayer(Vec3_78 pos, Vec3_78 rot, Cell78* targetCell, bool flag24);
 };
 
 struct Unk08_78 {
-    void FUN_0047ba30();
+    void GridCellArray_ClearCanopyShadowMaskTexture();
 };
 struct Unk0c_78 {
     void FUN_008268a0();
@@ -1292,17 +1292,17 @@ struct TES78 {
     int unk34;
     int unk38, unk3c, unk40, unk44, unk48, unk4c;
     char unk50, unk51, unk52, unk53;
-    UnkCellHolder78* FUN_00b35640();
+    UnkCellHolder78* TES_GetWorldSpace();
     void FUN_0043a040(Cell78* cell, Vec3_78* pos);
     void TES_SetWorldSpace(World78* world);
-    void FUN_0043a670(Vec3_78* pos);
-    void FUN_00437290(float a);
+    void TES_LeaveInterior(Vec3_78* pos);
+    void TES_UpdateCellAnimations(float a);
     void FUN_00439030();
-    void FUN_00433a30(int a, int b);
+    void TES_ShowLoadingMenu(int a, int b);
 };
 
 struct ObjMgr78 {
-    void FUN_006ecc50();
+    void Main_RenderMenuBackground();
     void FUN_00c24b70();
 };
 struct C0a0_78 {
@@ -1314,7 +1314,7 @@ struct Clock78 {
 struct Ebbc_78 {
     bool MoviePlayer_GetPlayingSequence();
     void FUN_007f9d50();
-    void FUN_007fb230(void* p, bool a, bool b, bool c, bool d, bool e, bool f, bool g, bool h);
+    void MoviePlayer_Play(void* p, bool a, bool b, bool c, bool d, bool e, bool f, bool g, bool h);
 };
 struct C86c_78 {
     int unk00, unk04, unk08, unk0c, unk10, unk14;
@@ -1322,17 +1322,17 @@ struct C86c_78 {
 };
 struct Audio78 {
     void FUN_0078c030(int a);
-    void FUN_00bcf510(Vec3_78 pos);
+    void BSAudio_PositionListener(Vec3_78 pos);
     void FUN_00bcf6e0(Vec3_78 a, Vec3_78 b);
 };
 struct B38_78 {
-    void FUN_00aa4b30(int a);
+    void IOManager_LoadQueuedPriority(int a);
 };
 struct D974_78 {
-    void FUN_006181f0(int a, float b, int c);
+    void FaderManager_CreateFader(int a, float b, int c);
 };
 struct Ad5_78 {
-    void FUN_00ae87d0();
+    void BSShaderAccumulator_ClearAllBoundVolumes();
 };
 struct Unk9858_78 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -1383,35 +1383,35 @@ void __cdecl FUN_0061a020();
 MenuSlot78* __cdecl Tile_GetMenuByClass(int id);
 bool __cdecl FUN_006bdcd0(int id);
 void __cdecl FUN_006be910();
-void __cdecl FUN_006bebf0();
+void __cdecl FalloutAudioMedia_MediaPlay();
 void __cdecl BSTreeManager_ClearCanopyShadow();
-void __cdecl FUN_0059bfa0();
+void __cdecl BSTreeManager_GetCanopyShadow();
 Hud78* __cdecl Interface_GetPipboy();
 Unk57d_78* __cdecl Sky_GetInstance();
-Ad5_78* __cdecl FUN_00ad5a50();
-void __fastcall FUN_00ae6580(char* s);
-void __cdecl FUN_0059bd60(int a, bool b);
-void __cdecl FUN_00657ab0();
-void __cdecl FUN_0064de10(int a);
-void __cdecl FUN_00644490(const char* name);
+Ad5_78* __cdecl BSShaderManager_GetAccumulator();
+void __fastcall ShadowSceneNode_ProcessQueuedLights(char* s);
+void __cdecl BSTreeManager_Update(int a, bool b);
+void __cdecl LoadingMenu_SuspendBackgroundThread();
+void __cdecl HUDMainMenu_SetMenuMode(int a);
+void __cdecl HUDMainMenu_SetWorldspaceText(const char* name);
 
 // pdb: PlayerCharacter::PositionPlayer | PlayerCharacter.obj | fnv360_0822_debug, caller, medium
 // pdb params: aPos, aAngle, apCell, abResetWeather
-void Player78::FUN_007820f0(Vec3_78 pos, Vec3_78 rot, Cell78* targetCell, bool flag24)
+void Player78::PlayerCharacter_PositionPlayer(Vec3_78 pos, Vec3_78 rot, Cell78* targetCell, bool flag24)
 {
     if (!((TES78*)DAT_0107a0d8)->unk51 && !((TES78*)DAT_0107a0d8)->unk52)
-        DAT_0107a0d4->FUN_006ecc50();
+        DAT_0107a0d4->Main_RenderMenuBackground();
     DAT_0107c0a0.FUN_0078e2b0();
     if (DAT_010770ac && !(DAT_010770ac->unk1a0 & 1))
     {
         FUN_0061a020();
-        MenuObj78* menu = Tile_GetMenuByClass(0x3f5)->FUN_00beab90();
+        MenuObj78* menu = Tile_GetMenuByClass(0x3f5)->Tile_GetMenu();
         if (menu)
             menu->Destroy(true);
     }
 
     bool flag23 = (((TES78*)DAT_0107a0d8)->unk34 != 0);
-    UnkCellHolder78* holder = ((TES78*)DAT_0107a0d8)->FUN_00b35640();
+    UnkCellHolder78* holder = ((TES78*)DAT_0107a0d8)->TES_GetWorldSpace();
     targetCell->FUN_004d3780();
     Location78* newLoc = targetCell->TESObjectCELL_GetEncounterZone();
     Location78* oldLoc = 0;
@@ -1430,18 +1430,18 @@ void Player78::FUN_007820f0(Vec3_78 pos, Vec3_78 rot, Cell78* targetCell, bool f
 
     bool flag17 = DAT_0108ebbc->MoviePlayer_GetPlayingSequence();
     if (unk3c)
-        unk3c->FUN_004de880(this);
+        unk3c->TESObjectCELL_RemoveReference(this);
     v2a8(&pos);
-    FUN_004e86c0(rot);
-    FUN_004e8790(targetCell);
+    TESObjectREFR_SetAngleOnReference(rot);
+    TESObjectREFR_SetParentCell(targetCell);
 
     if (targetCell && (targetCell->unk24 & 1))
     {
-        unk700 = targetCell->FUN_004d55b0(0);
-        if (!DAT_01079041 && FUN_006bdcd0(targetCell->FUN_004d55b0(0)) && !flag17)
+        unk700 = targetCell->TESObjectCELL_GetMusicType(0);
+        if (!DAT_01079041 && FUN_006bdcd0(targetCell->TESObjectCELL_GetMusicType(0)) && !flag17)
         {
             FUN_006be910();
-            FUN_006bebf0();
+            FalloutAudioMedia_MediaPlay();
         }
         ((TES78*)DAT_0107a0d8)->FUN_0043a040(targetCell, &pos);
         BSTreeManager_ClearCanopyShadow();
@@ -1450,16 +1450,16 @@ void Player78::FUN_007820f0(Vec3_78 pos, Vec3_78 rot, Cell78* targetCell, bool f
     {
         if (targetCell)
         {
-            unk700 = targetCell->FUN_004d55b0(0);
-            if (FUN_006bdcd0(targetCell->FUN_004d55b0(&pos)) && !flag17)
-                FUN_006bebf0();
+            unk700 = targetCell->TESObjectCELL_GetMusicType(0);
+            if (FUN_006bdcd0(targetCell->TESObjectCELL_GetMusicType(&pos)) && !flag17)
+                FalloutAudioMedia_MediaPlay();
             const char* name;
             if (DAT_00f65ef0 && (name = targetCell->FUN_004d3780()->unkd4.GetStr()) != 0 && *name)
-                FUN_0059bfa0();
+                BSTreeManager_GetCanopyShadow();
             else
             {
                 BSTreeManager_ClearCanopyShadow();
-                ((TES78*)DAT_0107a0d8)->unk08->FUN_0047ba30();
+                ((TES78*)DAT_0107a0d8)->unk08->GridCellArray_ClearCanopyShadowMaskTexture();
             }
             ((TES78*)DAT_0107a0d8)->TES_SetWorldSpace(targetCell->FUN_004d3780());
         }
@@ -1472,22 +1472,22 @@ void Player78::FUN_007820f0(Vec3_78 pos, Vec3_78 rot, Cell78* targetCell, bool f
                 Interface_GetPipboy()->FOPipboyManager_ShowPipboyLightEffect(1, 0, 1);
                 Interface_GetPipboy()->FOPipboyManager_ShowPipboyLightEffect(0, 0, 1);
                 void* n2 = DAT_0106c86c ? &DAT_0106c86c->unk18 : 0;
-                unk8c.FUN_006b76e0(n2, 0, 0);
+                unk8c.MagicTarget_Dispel_5(n2, 0, 0);
             }
         }
 
-        ((TES78*)DAT_0107a0d8)->FUN_0043a670(&pos);
+        ((TES78*)DAT_0107a0d8)->TES_LeaveInterior(&pos);
     }
     DAT_011790c8->FUN_0078c030(0x1000);
     if (flag24)
         Sky_GetInstance()->Sky_ResetWeather();
-    FUN_004e8790(0);
+    TESObjectREFR_SetParentCell(0);
     targetCell->TESObjectCELL_AddReference(this, 0);
 
     if (!v1d0() && !DAT_01079858->IsBit1())
     {
-        DAT_0116d138->FUN_00aa4b30(5);
-        DAT_01075974->FUN_006181f0(1, 0.0f, 0);
+        DAT_0116d138->IOManager_LoadQueuedPriority(5);
+        DAT_01075974->FaderManager_CreateFader(1, 0.0f, 0);
     }
 
     Mat3_78 m0 = DAT_00f72574;
@@ -1498,7 +1498,7 @@ void Player78::FUN_007820f0(Vec3_78 pos, Vec3_78 rot, Cell78* targetCell, bool f
 
     Mat3_78 rotMat;
     rotMat.MakeZRot(rot.z);
-    m0 = m0.FUN_00424020(rotMat);
+    m0 = m0.NiMatrix3_OperatorMultiply(rotMat);
 
     if (rot.z >= 0.0f)
         rotMat.MakeXRot(rot.x - rot.y);
@@ -1508,13 +1508,13 @@ void Player78::FUN_007820f0(Vec3_78 pos, Vec3_78 rot, Cell78* targetCell, bool f
     if (v1d0())
         v1d0()->m_localRotate = rotMat;
 
-    DAT_0107a224->SetRootRotate(rotMat.FUN_00424020(m0));
+    DAT_0107a224->SetRootRotate(rotMat.NiMatrix3_OperatorMultiply(m0));
     DAT_0107a224->GetRoot()->m_localTranslate = pos;
 
     B9UpdateData78 b9data;
     DAT_0107a224->GetRoot()->FUN_008264c0(b9data);
     ((TES78*)DAT_0107a0d8)->unk0c->FUN_008268a0();
-    DAT_011790c8->FUN_00bcf510(pos);
+    DAT_011790c8->BSAudio_PositionListener(pos);
 
     float fYaw = v2bc(0);
     Vec3_78 dir;
@@ -1523,13 +1523,13 @@ void Player78::FUN_007820f0(Vec3_78 pos, Vec3_78 rot, Cell78* targetCell, bool f
     dir.z = 0.0f;
     DAT_011790c8->FUN_00bcf6e0(dir, DAT_00f725b0);
     PlayerCharacter_CheckForQuestTargetUpdate(this);
-    Ad5_78* ad5 = FUN_00ad5a50();
+    Ad5_78* ad5 = BSShaderManager_GetAccumulator();
     if (ad5)
-        ad5->FUN_00ae87d0();
+        ad5->BSShaderAccumulator_ClearAllBoundVolumes();
     if (unk5f0)
     {
         Interface_GetPipboy()->FUN_00698300();
-        FUN_00ae6580(DAT_0116efb8);
+        ShadowSceneNode_ProcessQueuedLights(DAT_0116efb8);
 
         if (!DAT_01079858->IsBit1())
         {
@@ -1537,7 +1537,7 @@ void Player78::FUN_007820f0(Vec3_78 pos, Vec3_78 rot, Cell78* targetCell, bool f
             if (targetCell && !(targetCell->unk24 & 1))
             {
                 float h = 0.0f;
-                if (targetCell->FUN_004d7380(&p, &h) && p.z < h + 32.0)
+                if (targetCell->TESObjectCELL_GetLandHeight(&p, &h) && p.z < h + 32.0)
                 {
                     p.z = (float)(h + 32.0);
                     v2a8(&p);
@@ -1548,7 +1548,7 @@ void Player78::FUN_007820f0(Vec3_78 pos, Vec3_78 rot, Cell78* targetCell, bool f
             {
                 Vec3_78 prev = *v1f4();
                 Vec3_78 vel = DAT_0108ec68;
-                FUN_00767f10(0.16f, &vel, 0);
+                MobileObject_Move(0.16f, &vel, 0);
                 Vec3_78 cur = *v1f4();
                 if (fabs(cur.z - prev.z) < 0.1f)
                     break;
@@ -1560,20 +1560,20 @@ void Player78::FUN_007820f0(Vec3_78 pos, Vec3_78 rot, Cell78* targetCell, bool f
 
         unk5a8 = !unk5a8;
         Character_Update(0.0f);
-        FUN_0070d7d0(!unk5a8 ? unk5ec : Actor_GetAnimation(), 0.0f);
+        Actor_UpdateAnimationMovement(!unk5a8 ? unk5ec : Actor_GetAnimation(), 0.0f);
         unk5a8 = !unk5a8;
         Character_Update(0.0f);
-        FUN_0070d7d0(!unk5a8 ? unk5ec : Actor_GetAnimation(), 0.0f);
+        Actor_UpdateAnimationMovement(!unk5a8 ? unk5ec : Actor_GetAnimation(), 0.0f);
         PlayerCharacter_UpdateCamera(0);
     }
 
     if (unk9a0)
         unk9a0->SetPos(*v1f4());
 
-    FUN_0059bd60(DAT_0107a224->unk_ac, false);
-    ((TES78*)DAT_0107a0d8)->FUN_00437290(DAT_01090bac);
+    BSTreeManager_Update(DAT_0107a224->unk_ac, false);
+    ((TES78*)DAT_0107a0d8)->TES_UpdateCellAnimations(DAT_01090bac);
     if (!DAT_01079858->IsBit1())
-        FUN_00657ab0();
+        LoadingMenu_SuspendBackgroundThread();
     if (flag17)
         DAT_0108ebbc->FUN_007f9d50();
     if (unk730.BSSoundHandle_IsValid())
@@ -1584,16 +1584,16 @@ void Player78::FUN_007820f0(Vec3_78 pos, Vec3_78 rot, Cell78* targetCell, bool f
     ((TES78*)DAT_0107a0d8)->FUN_00439030();
     if (FUN_004e8880())
     {
-        ((Stream78*)((WorldSub78*)FUN_004e8880())->FUN_00501cc0())->FUN_00615b90(v1f4(), 0xf);
+        ((Stream78*)((WorldSub78*)FUN_004e8880())->FUN_00501cc0())->BGSTerrainManager_Update(v1f4(), 0xf);
         ((Stream78*)((WorldSub78*)FUN_004e8880())->FUN_00501cc0())->FUN_00615310(v1f4());
     }
     DAT_0107a0d4->FUN_00c24b70();
     if (DAT_01075a07)
     {
-        ((TES78*)DAT_0107a0d8)->FUN_00433a30(0, 0);
-        FUN_0064de10(0x17);
-        DAT_0108ebbc->FUN_007fb230(DAT_01079ee8, true, true, false, true, true, false, true, true);
-        FUN_0064de10(0xc);
+        ((TES78*)DAT_0107a0d8)->TES_ShowLoadingMenu(0, 0);
+        HUDMainMenu_SetMenuMode(0x17);
+        DAT_0108ebbc->MoviePlayer_Play(DAT_01079ee8, true, true, false, true, true, false, true, true);
+        HUDMainMenu_SetMenuMode(0xc);
     }
-    FUN_00644490(((Player78*)DAT_0107a104)->FUN_004e8880() ? ((Player78*)DAT_0107a104)->FUN_004e8880()->fullName.GetName() : 0);
+    HUDMainMenu_SetWorldspaceText(((Player78*)DAT_0107a104)->FUN_004e8880() ? ((Player78*)DAT_0107a104)->FUN_004e8880()->fullName.GetName() : 0);
 }

@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00988180
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7d880[];
 extern const char DAT_00e32798[];
@@ -103,7 +104,7 @@ struct ListenerOwner
 // @fnv 0x00988180
 // pdb: hkpEntityCallbackUtil::fireContactPointAddedInternal | hkpEntityCallbackUtil.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: entity, event
-void __cdecl FUN_00988180(ListenerOwner* owner, ListenerEvent* event)
+void __cdecl hkpEntityCallbackUtil_fireContactPointAddedInternal(ListenerOwner* owner, ListenerEvent* event)
 {
     CFF9B0SmallArray& kListeners = owner->m_kListeners;
     event->m_pObservedSource = owner;
@@ -137,7 +138,7 @@ struct PtrArray_00989760 {
 };
 
 // pdb: hkpPhantom::removeNullPhantomListeners | hkpPhantom.obj | tesv_win, call_seq, medium
-static void FUN_00989760(PtrArray_00989760* arr)
+static void hkpPhantom_removeNullPhantomListeners(PtrArray_00989760* arr)
 {
     for (int i = arr->m_size - 1; i >= 0; i--)
     {
@@ -148,7 +149,7 @@ static void FUN_00989760(PtrArray_00989760* arr)
 
 void FUN_00989760_caller(PtrArray_00989760* arr)
 {
-    FUN_00989760(arr);
+    hkpPhantom_removeNullPhantomListeners(arr);
 }
 }   // namespace f3m_00989760
 
@@ -995,7 +996,7 @@ hkReal hkpSimpleWorldRayCaster::hkpSimpleWorldRayCaster_addBroadPhaseHandle( con
 }   // namespace f3m_009841b0
 
 // @f3 0x0098b8c0
-// Proposed name (inferred, medium confidence): hkMultiThreadCheck::staticQuit
+// name: inferred, medium confidence: hkMultiThreadCheck::staticQuit
 namespace f3m_0098b8c0 {
 namespace n98b8c0 {
 struct Lock {
@@ -1003,7 +1004,7 @@ struct Lock {
 };
 extern Lock* DAT_01169318;
 }
-void FUN_0098b8c0()
+void hkMultiThreadCheck_staticQuit()
 {
     if (n98b8c0::DAT_01169318) {
         n98b8c0::DAT_01169318->FUN_00908ab0(1);
@@ -1013,8 +1014,9 @@ void FUN_0098b8c0()
 }   // namespace f3m_0098b8c0
 
 // @f3 0x00996690
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00996690 {
-// FUN_00996690 = Havok 5.5.0 hkp3AxisSweep::queryBatchAabbSub (hkpInternal.lib, hkp3AxisSweep.obj).
+// queryBatchAabbSub = Havok 5.5.0 hkp3AxisSweep::queryBatchAabbSub (hkpInternal.lib, hkp3AxisSweep.obj).
 // Written from the SDK headers and the library objects' debug records (hkp3AxisSweep.h/.cpp are not shipped: the
 // hkp3AxisSweep class text, addNodePair and yzDisjoint are ours); reduced from sdk_final.cpp
 // with hktrim.py. The other declarations and inline bodies are SDK text in reduced form. See note.txt.
@@ -1604,7 +1606,7 @@ class hkp3AxisSweep : public hkpBroadPhase
 		};
 	protected:
 		__forceinline void addNodePair( const hkpBpNode* n0, const hkpBpNode* n1, hkArray<hkpBroadPhaseHandlePair>& pairsOut, hkBool addMode ) const;
-		void FUN_00996690( hkUint32* bitFieldOfQueryNodes, hkArray<hkpBroadPhaseHandlePair>& pairsOut, hkBool addMode ) const;
+		void queryBatchAabbSub( hkUint32* bitFieldOfQueryNodes, hkArray<hkpBroadPhaseHandlePair>& pairsOut, hkBool addMode ) const;
 	public:
 		hkAabb m_aabb;
 		hkVector4 m_offsetLow;
@@ -1653,7 +1655,7 @@ __forceinline void hkp3AxisSweep::addNodePair( const hkpBpNode* n0, const hkpBpN
 
 // pdb: hkp3AxisSweep::queryBatchAabbSub | hkp3AxisSweep.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: bitFieldOfQueryNodes, pairsOut, addMode
-void hkp3AxisSweep::FUN_00996690( hkUint32* bitFieldOfQueryNodes, hkArray<hkpBroadPhaseHandlePair>& pairsOut, hkBool addMode ) const
+void hkp3AxisSweep::queryBatchAabbSub( hkUint32* bitFieldOfQueryNodes, hkArray<hkpBroadPhaseHandlePair>& pairsOut, hkBool addMode ) const
 {
 	hkInplaceArray<BpInt,256> openQueryNodes;
 	hkInplaceArray<BpInt,256> openOtherNodes;

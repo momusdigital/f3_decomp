@@ -150,12 +150,12 @@ struct BranchShader
     unsigned int unk80, unk84, unk88;
     NiPointer_s<NiRefObject_s> vertexShaders1[10];
     NiPointer_s<NiRefObject_s> vertexShaders2[20];
-    NiRefObject_s* FUN_00be0fe0(const char*, const char* const*, const char*, const char*);
-    void FUN_00bd3280();
+    NiRefObject_s* BSShader_CompileVertexShaderHLSL(const char*, const char* const*, const char*, const char*);
+    void SpeedTreeBranchShader_LoadVertexShaders();
 };
 // @fnv 0x00bd3280
 // pdb: SpeedTreeBranchShader::LoadVertexShaders | SpeedTreeBranchShader.obj | fnv360_0822_retail, ustr, medium
-void BranchShader::FUN_00bd3280()
+void BranchShader::SpeedTreeBranchShader_LoadVertexShaders()
 {
     ShaderProgram shaderPrograms1x[10] = {{"lighting\\1x\\v\\base.v.hlsl", {"TREE", "", 0}},
                                           {"lighting\\1x\\v\\ambDiffuseDirTexture.v.hlsl", {"TREE", "", "VC", "", 0}},
@@ -196,7 +196,7 @@ void BranchShader::FUN_00bd3280()
         {
             FUN_00be0c00(shaderPrograms1x[i].file, shaderPath);
             FUN_00406d00(name, 260, "STB1%03i.vso", i);
-            vertexShaders1[i] = FUN_00be0fe0(shaderPath, shaderPrograms1x[i].defines, "vs_1_1", name);
+            vertexShaders1[i] = BSShader_CompileVertexShaderHLSL(shaderPath, shaderPrograms1x[i].defines, "vs_1_1", name);
         }
         else
         {
@@ -209,7 +209,7 @@ void BranchShader::FUN_00bd3280()
         {
             FUN_00be0c00(shaderPrograms2x[i].file, shaderPath);
             FUN_00406d00(name, 260, "STB2%03i.vso", i);
-            vertexShaders2[i] = FUN_00be0fe0(shaderPath, shaderPrograms2x[i].defines, "vs_2_0", name);
+            vertexShaders2[i] = BSShader_CompileVertexShaderHLSL(shaderPath, shaderPrograms2x[i].defines, "vs_2_0", name);
         }
     }
 }
@@ -258,7 +258,7 @@ struct Frond
     float m_kDirectionalLightDir[4];
     char pad3[0x104 - 0xa8];
     NiPointer_s<NiD3DShaderConstantMap> m_slots[10];
-    NiD3DShaderConstantMap* FUN_00be1750(char* buf, void* entryPart, const char* profile, char* psoName);
+    NiD3DShaderConstantMap* BSShader_CompilePixelShaderHLSL(char* buf, void* entryPart, const char* profile, char* psoName);
     void CreateShaderConstantMaps();
 };
 // Builds ten shader entry descriptors, then for each one formats its name and creates a shader constant map stored in m_slots.
@@ -325,7 +325,7 @@ void Frond::CreateShaderConstantMaps()
         {
             FUN_00be0c00(pEntry->f00, shaderPathBuf);
             _sprintf_s(psoNameBuf, 0x104, "STB1%03i.pso", i);
-            NiD3DShaderConstantMap* pConstantMap = FUN_00be1750(shaderPathBuf, &pEntry->f04, profile, psoNameBuf);
+            NiD3DShaderConstantMap* pConstantMap = BSShader_CompilePixelShaderHLSL(shaderPathBuf, &pEntry->f04, profile, psoNameBuf);
             *slot = pConstantMap;
         }
         else

@@ -30,12 +30,12 @@ struct NiExtraDataController : NiObjectNET
     unsigned char unk30[0x38 - 0x30];
     const char* m_kExtraDataName;  // src: FNV360_PDB +0x38 (NiFixedString)
     void* m_spExtraData;  // src: FNV360_PDB +0x3C
-    void FUN_00a57400(NiStream& kStream);
+    void PostLinkObject(NiStream& kStream);
 };
 
 // @fnv 0x00a57400
-// Proposed name (inferred, medium confidence): NiExtraDataController::PostLinkObject
-void NiExtraDataController::FUN_00a57400(NiStream& kStream)
+// name: inferred, medium confidence: NiExtraDataController::PostLinkObject
+void NiExtraDataController::PostLinkObject(NiStream& kStream)
 {
     NiObjectNET::LinkObject(kStream);
     if (m_pkTarget)
@@ -60,13 +60,14 @@ struct StreamVTable
 };
 struct FUN_00a57100_Caller : NiExtraDataController
 {
-    bool FUN_00a57100(NiStream&);
+    bool NiExtraDataController_RegisterStreamables(NiStream&);
 };
 // Calls the base RegisterInterpolatorStreamables on kStream; if it succeeds, calls kStream's f8 on this+0x38 and returns true, otherwise false.
 // @fnv 0x00a57100
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiExtraDataController::RegisterStreamables | NiExtraDataController.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-bool FUN_00a57100_Caller::FUN_00a57100(NiStream& kStream)
+bool FUN_00a57100_Caller::NiExtraDataController_RegisterStreamables(NiStream& kStream)
 {
     if (!((BaseFake*)this)->RegisterInterpolatorStreamables(kStream))
         return false;
@@ -91,13 +92,13 @@ struct FakeController : NiTimeController
     void* m_pkTarget;  // src: FNV360_PDB NiTimeController +0x2C
     unsigned char unk30[0x3c - 0x30];
     RefObj* m_spExtraData;  // src: FNV360_PDB NiExtraDataController +0x3C
-    void FUN_00a57330(NiObjectNET*);
+    void NiExtraDataController_SetTarget(NiObjectNET*);
 };
 // Releases the object at offset 0x3c, calls NiTimeController::SetTarget, and refreshes extra data if offset 0x2c is set.
 // @fnv 0x00a57330
 // pdb: NiExtraDataController::SetTarget | NiExtraDataController.obj | fnv360_0721_beta, objrun, medium
 // pdb params: pkTarget
-void FakeController::FUN_00a57330(NiObjectNET* pkTarget)
+void FakeController::NiExtraDataController_SetTarget(NiObjectNET* pkTarget)
 {
     RefObj* p = m_spExtraData;
     if (p)
@@ -129,25 +130,25 @@ template <class T> struct NiTPrimitiveArray : public StrArr
 
 extern char const* const g_011f3e6c_arg1;
 
-void __stdcall _FUN_00a390a0(StrArr* array);
-void* __cdecl _FUN_00a7d330(void* value);
+void __stdcall NiSingleInterpController_GetViewerStrings(StrArr* array);
+void* __cdecl NiGetViewerString_4(void* value);
 char* __cdecl FUN_00a7d5e0(char const* lhs, char const* rhs);
 
 struct FUN_00a57420_Shell : public NiExtraDataController
 {
-    void FUN_00a57420(NiTPrimitiveArray<char*>* strings);
+    void NiExtraDataController_GetViewerStrings(NiTPrimitiveArray<char*>* strings);
 };
 
 // @fnv 0x00a57420
 // pdb: NiExtraDataController::GetViewerStrings | NiExtraDataController.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void FUN_00a57420_Shell::FUN_00a57420(NiTPrimitiveArray<char*>* strings)
+void FUN_00a57420_Shell::NiExtraDataController_GetViewerStrings(NiTPrimitiveArray<char*>* strings)
 {
     StrArr* array = strings;
 
-    _FUN_00a390a0(array);
+    NiSingleInterpController_GetViewerStrings(array);
 
-    char* value = static_cast<char*>(_FUN_00a7d330(const_cast<char*>(g_011f3e6c_arg1)));
+    char* value = static_cast<char*>(NiGetViewerString_4(const_cast<char*>(g_011f3e6c_arg1)));
 
     unsigned int index = array->m_usSize;
     if (index >= array->m_usCapacity)
@@ -183,13 +184,14 @@ struct FUN_00a57150_cls
     void* m_3c;
 
     void FUN_00a38f50(void* arg);
-    void FUN_00a57150(void* arg);
+    void NiExtraDataController_ProcessClone(void* arg);
 };
 
 // @fnv 0x00a57150
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiExtraDataController::ProcessClone | NiExtraDataController.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kCloning
-void FUN_00a57150_cls::FUN_00a57150(void* arg)
+void FUN_00a57150_cls::NiExtraDataController_ProcessClone(void* arg)
 {
     void* src = arg;
     FUN_00a38f50(src);
@@ -304,7 +306,7 @@ struct TypeRecord
     TypeRecord* next;
 };
 
-void* __fastcall FUN_00a62660(void* item);
+void* __fastcall NiExtraData_GetName(void* item);
 
 extern char g_011f4304;
 extern unsigned int g_0109b220;
@@ -343,7 +345,7 @@ bool TargetController::HasMatchingItem(TargetCandidate* pCandidate)
         return false;
     for (unsigned int uiIndex = 0; uiIndex < pCandidate->m_usElementCount; ++uiIndex)
     {
-        void* pResolved = FUN_00a62660(pCandidate->m_ppItems[(unsigned short)uiIndex]);
+        void* pResolved = NiExtraData_GetName(pCandidate->m_ppItems[(unsigned short)uiIndex]);
         if (*(void**)pResolved == m_pFlagTarget)
             return true;
     }

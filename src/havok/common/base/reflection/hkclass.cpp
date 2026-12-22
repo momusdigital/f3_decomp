@@ -9,7 +9,7 @@ struct FUN_00d46f80_class
 };
 
 // @fnv 0x00d46f80
-// Proposed name (inferred, medium confidence): hkClass::getDeclaredMember
+// name: inferred, medium confidence: hkClass::getDeclaredMember
 void* FUN_00d46f80_class::FUN_00d46f80(int aiIndex) const
 {
     return (void*)((const char*)*(const void**)(this + 0x18) + aiIndex * 24);
@@ -24,13 +24,13 @@ struct FUN_00d47260_cls
 {
     char pad[0x24];
     FUN_00d46cf0_obj* m_pCustomAttributes;
-    void* __thiscall FUN_00d47260(const char* name) const;
+    void* __thiscall hkClass_getAttribute(const char* name) const;
 };
 
 // @fnv 0x00d47260
 // pdb: hkClass::getAttribute | hkClass.obj | fnv360_0822_retail, objrun_sim, medium
 // pdb params: id
-void* FUN_00d47260_cls::FUN_00d47260(const char* name) const
+void* FUN_00d47260_cls::hkClass_getAttribute(const char* name) const
 {
     if (m_pCustomAttributes)
         return m_pCustomAttributes->FindEntry(name);
@@ -101,12 +101,12 @@ struct FUN_00d46fe0_Class
 {
     int hkClass_getNumMembers(void);
     int* FUN_00d46f20(int i);
-    int* FUN_00d46fe0(const int* name);
+    int* hkClass_getMemberByName_2(const int* name);
 };
 
 // Scans entries by index and returns the first whose first field matches name via FUN_00cb0fa0, or 0 if none match.
 // @fnv 0x00d46fe0
-int* FUN_00d46fe0_Class::FUN_00d46fe0(const int* name)
+int* FUN_00d46fe0_Class::hkClass_getMemberByName_2(const int* name)
 {
     for (int i = 0; i < hkClass_getNumMembers(); i++)
     {
@@ -142,7 +142,7 @@ struct FUN_00d46fe0_result
 
 struct FUN_00d46fe0_class
 {
-    FUN_00d46fe0_result* __thiscall FUN_00d46fe0(const char* name) const;
+    FUN_00d46fe0_result* __thiscall hkClass_getMemberByName_2(const char* name) const;
 };
 
 struct FUN_00d87150_class
@@ -159,7 +159,7 @@ struct FUN_00d87150_class
 void FUN_00d87150_class::InitBitOffset(int baseOffset, FUN_00d46fe0_class* apClass, const char* name)
 {
     m_offset = 0;
-    m_kMemberDescriptor = apClass->FUN_00d46fe0(name);
+    m_kMemberDescriptor = apClass->hkClass_getMemberByName_2(name);
     if (m_kMemberDescriptor)
         m_offset = baseOffset + m_kMemberDescriptor->m_bitOffset;
 }
@@ -215,13 +215,14 @@ void* ReflectObj::FUN_00d46d50()
 struct FUN_00d46f60_Class
 {
     void* FUN_00d46f20(int a1);
-    void* FUN_00d46f60(int a1);
+    void* bhkBlendCollisionObjectAddRotation_SaveBinary(int a1);
 };
 
 // @fnv 0x00d46f60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkBlendCollisionObjectAddRotation::SaveBinary | bhkBlendCollisionObjectAddRotation.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: arStream
-void* FUN_00d46f60_Class::FUN_00d46f60(int a1)
+void* FUN_00d46f60_Class::bhkBlendCollisionObjectAddRotation_SaveBinary(int a1)
 {
     return FUN_00d46f20(a1);
 }
@@ -251,11 +252,11 @@ struct FnvCpu_FUN_00d470d0_CpuObject
     unsigned int unk00;
     unsigned int unk04;
     int value;
-    int FUN_00d470d0();
+    int BaseProcess_GetInstanceDataThatIsRunning();
 };
 // @fnv 0x00d470d0
 // pdb: BaseProcess::GetInstanceDataThatIsRunning | BaseProcess.obj | fnv360_0822_retail, vtable, medium
-int FnvCpu_FUN_00d470d0_CpuObject::FUN_00d470d0()
+int FnvCpu_FUN_00d470d0_CpuObject::BaseProcess_GetInstanceDataThatIsRunning()
 {
     return value;
 }
@@ -294,7 +295,7 @@ class hkStreamWriterD472
 
 struct hkItemD472
 {
-    int FUN_00d86980() const;
+    int hkClassMember_getSizeInBytes() const;
     int unk00[6];
 };
 
@@ -333,16 +334,16 @@ struct SmallFlag
 struct Archive
 {
     unsigned int unk00, unk04, unk08, unk0c;
-    void __thiscall FUN_00d60830(void* stream, SmallFlag swap);
+    void __thiscall hkOArchive_Constructor(void* stream, SmallFlag swap);
     void __thiscall WriteInt(int value);
     void __thiscall hkOArchive_write16(unsigned short value);
-    int __thiscall FUN_00d607b0(const void* data, int bytes);
-    void __thiscall FUN_00d60590();
+    int __thiscall hkOArchive_writeRaw(const void* data, int bytes);
+    void __thiscall hkOArchive_Destructor();
 };
 struct EnumRec
 {
     unsigned int unk00, unk04, unk08, unk0c, unk10;
-    void __thiscall FUN_00db7600(void* stream);
+    void __thiscall hkClassEnum_writeSignature(void* stream);
 };
 struct Prop
 {
@@ -364,7 +365,7 @@ struct MemberRec
     unsigned short m_offset;
     const void* m_pCustomAttributes;
     ClassRec* __thiscall FUN_00d86920() const;
-    EnumRec* __thiscall FUN_00d86930() const;
+    EnumRec* __thiscall hkClassMember_getEnumClass() const;
 };
 struct ClassRec
 {
@@ -385,11 +386,11 @@ struct ClassRec
 void ClassRec::WriteToStream(void* stream) const
 {
     Archive out;
-    out.FUN_00d60830(stream, SmallFlag(false));
+    out.hkOArchive_Constructor(stream, SmallFlag(false));
     out.WriteInt(m_numInterfaces);
     for (int enumIndex = 0; enumIndex < m_numEnums; ++enumIndex)
     {
-        m_pEnums[enumIndex].FUN_00db7600(stream);
+        m_pEnums[enumIndex].hkClassEnum_writeSignature(stream);
     }
     out.WriteInt(m_numEnums);
     for (int memberIndex = 0; memberIndex < m_numMembers; ++memberIndex)
@@ -421,8 +422,8 @@ void ClassRec::WriteToStream(void* stream) const
             }
         }
         if (info.m_pClassEnum)
-            member.FUN_00d86930()->FUN_00db7600(stream);
-        out.FUN_00d607b0(info.m_name, hkString_strLen(info.m_name));
+            member.hkClassMember_getEnumClass()->hkClassEnum_writeSignature(stream);
+        out.hkOArchive_writeRaw(info.m_name, hkString_strLen(info.m_name));
         out.hkOArchive_write16(info.m_type);
         out.hkOArchive_write16(info.m_eSubtype);
         if (altType != 0)
@@ -431,7 +432,7 @@ void ClassRec::WriteToStream(void* stream) const
         out.hkOArchive_write16(info.m_flags);
     }
     out.WriteInt(m_numMembers);
-    out.FUN_00d60590();
+    out.hkOArchive_Destructor();
 }
 
 struct FUN_00db7870
@@ -452,6 +453,7 @@ struct FUN_00d47690_class
 
 // Computes a CRC over this class and, unless SIGNATURE_LOCAL is set, over its parent chain, returning the CRC value.
 // @fnv 0x00d47690
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkClass::getSignature | hkClass.obj | tesv_win, call_dedup, low
 unsigned int FUN_00d47690_class::ComputeSignature(int signatureFlags) const
 {
@@ -477,7 +479,7 @@ struct hkTypeInfoD476
 };
 
 hkTypeInfoD476* __cdecl FUN_00d868a0(const void* type);
-void __cdecl FUN_00cb1260(void* dst, const void* src, int n);
+void __cdecl hkString_memCpy(void* dst, const void* src, int n);
 
 struct hkVariantD476
 {
@@ -500,7 +502,7 @@ int hkVariantD476::SetData(const void* src, const void* type)
     if ((unsigned short)info->m_iElementCount <= 0x40)
     {
         m_type = type;
-        FUN_00cb1260(m_data, src, info->m_iElementCount);
+        hkString_memCpy(m_data, src, info->m_iElementCount);
         return 0;
     }
     return 1;
@@ -688,7 +690,7 @@ void ZNegotiate(ZN0d46d50* n)
 
 struct FUN_00d86980_class
 {
-    int __thiscall FUN_00d86980();
+    int __thiscall hkClassMember_getSizeInBytes();
 };
 struct FUN_00d471c0_target
 {
@@ -703,7 +705,7 @@ struct FUN_00d47130_class
     int FUN_00d47130(const char* name, int* out, FUN_00d86980_class** pp);
     int __thiscall InvokeTarget(const char* name, FUN_00d471c0_target* target);
 };
-// Looks up name via FUN_00d47130 and, on success, calls target->vf10 with the index and p->FUN_00d86980().
+// Looks up name via FUN_00d47130 and, on success, calls target->vf10 with the index and p->hkClassMember_getSizeInBytes().
 // @fnv 0x00d471c0
 // pdb: hkClass::getDefault | hkClass.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: memberIndex, writer
@@ -713,7 +715,7 @@ int __thiscall FUN_00d47130_class::InvokeTarget(const char* name, FUN_00d471c0_t
     FUN_00d86980_class* p;
     int result = FUN_00d47130(name, &index, &p);
     if (result == 0)
-        target->vf10(index, p->FUN_00d86980());
+        target->vf10(index, p->hkClassMember_getSizeInBytes());
     return result;
 }
 
@@ -732,7 +734,7 @@ struct MemberD4728
 class OwnerD4728
 {
   public:
-    MemberD4728* FUN_00d47280();
+    MemberD4728* hkClass_getFlags();
 
     int unk00;
     int unk04;
@@ -749,7 +751,7 @@ class OwnerD4728
 
 // @fnv 0x00d47280
 // pdb: hkClass::getFlags | hkClass.obj | fnv360_0822_retail, objrun_sim, medium
-MemberD4728* OwnerD4728::FUN_00d47280()
+MemberD4728* OwnerD4728::hkClass_getFlags()
 {
     return &m_kMember;
 }
@@ -766,7 +768,7 @@ struct S00d47350_Member
     const void* enumDescriptor;
     unsigned char type;
     const void* FUN_00d86920();
-    const void* FUN_00d86930();
+    const void* hkClassMember_getEnumClass();
     int ReadSignedValueBySize(void* data);
 };
 
@@ -802,8 +804,9 @@ S00d47350_Res __fastcall FUN_00d47130(Zt* self, DataS obj, Outs r);
 
 // Uses the member returned by FUN_00d47130 to populate output according to the member's type.
 // @fnv 0x00d47350
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkClass::getDefault | hkClass.obj | tesv_win, hash, low
-S00d47350_Res __fastcall FUN_00d47350(Zt* self, int, void* data, S00d47350_Out* output)
+S00d47350_Res __fastcall hkClass_getDefault(Zt* self, int, void* data, S00d47350_Out* output)
 {
     S00d47350_Member* holder;
     Outs r;
@@ -826,7 +829,7 @@ S00d47350_Res __fastcall FUN_00d47350(Zt* self, int, void* data, S00d47350_Out* 
     }
     if (type == 0x18)
     {
-        const void* descriptor = member->FUN_00d86930();
+        const void* descriptor = member->hkClassMember_getEnumClass();
         int enumValue = member->ReadSignedValueBySize(data);
         output->enumValue = enumValue;
         output->descriptor = descriptor;

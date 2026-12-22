@@ -16,11 +16,11 @@ extern "C" void* __cdecl _alloca(unsigned int);
 extern "C" unsigned int __cdecl strlen(const char* s);
 
 struct ArgCh {
-    void FUN_00447d60(char* buf, int a);
+    void TESFile_GetChunkData_2(char* buf, int a);
 };
 
 struct Sub4 {
-    void FUN_004037f0(int buf, int a);
+    void BSStringT_Set(int buf, int a);
 };
 
 struct Obj8 {
@@ -40,7 +40,7 @@ void __cdecl TESTexture_LoadTextureChunk(Obj8* arg_8h, int* arg_ch) {
     if (arg_ch != 0 && arg_8h != 0) {
         if (arg_ch[0x25c / 4] != 0) {
             char* buf = (char*)_alloca(arg_ch[0x25c / 4]);
-            ((ArgCh*)arg_ch)->FUN_00447d60(buf, 0);
+            ((ArgCh*)arg_ch)->TESFile_GetChunkData_2(buf, 0);
             if (strlen(buf) != 0 && buf[0] == '\\') {
                 unsigned int i = 0;
                 if (strlen(buf) != 0) {
@@ -50,7 +50,7 @@ void __cdecl TESTexture_LoadTextureChunk(Obj8* arg_8h, int* arg_ch) {
                     } while (i < strlen(buf));
                 }
             }
-            ((Sub4*)((char*)arg_8h + 4))->FUN_004037f0((int)buf, 0);
+            ((Sub4*)((char*)arg_8h + 4))->BSStringT_Set((int)buf, 0);
         } else {
             if (arg_8h->ptr4 != 0) {
                 ((A1450MemoryManager*)&DAT_011f6238)->Deallocate(arg_8h->ptr4);

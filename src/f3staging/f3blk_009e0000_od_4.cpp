@@ -3,6 +3,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x009e97e0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace f3m_009e97e0 {
 // getVolumeFromAxes (Havok 5.5.0, hkpInternal hkpGeometryUtility.cpp): a file-local function, so /O2 gives it a
@@ -108,7 +109,7 @@ public:
 };
 
 // makeOBBUsingAxes: the extents of the vertices along three axes (min/max of the projections), as half extents
-// and a center. Its own bytes are not the target here; it fixes the call convention used by FUN_009e97e0.
+// and a center. Its own bytes are not the target here; it fixes the call convention used by getVolumeFromAxes.
 static void FUN_009e93b0(const float* vertices, int numVertices, int striding, hkVector4& halfExtents,
                          const hkVector4* axes, hkVector4& center)
 {
@@ -152,7 +153,7 @@ static void FUN_009e93b0(const float* vertices, int numVertices, int striding, h
 
 // The volume of the box around the vertices, with the axes made orthonormal first.
 // pdb: getVolumeFromAxes | hkGeometryUtility.obj | tesv_win, objrun_prop, low
-static hkReal FUN_009e97e0(const float* vertices, int numVertices, int striding, const hkVector4* axesIn)
+static hkReal getVolumeFromAxes(const float* vertices, int numVertices, int striding, const hkVector4* axesIn)
 {
     hkVector4 axes[3];
     axes[0] = axesIn[0];
@@ -171,7 +172,7 @@ static hkReal FUN_009e97e0(const float* vertices, int numVertices, int striding,
 // Callers in the same file (the real ones are the steepest-descent OBB fitting functions).
 float getVolumeFromAxesCallerStandIn(const float* v, int n, int s, const hkVector4* a)
 {
-    return FUN_009e97e0(v, n, s, a) + FUN_009e97e0(v, n, s, a + 3);
+    return getVolumeFromAxes(v, n, s, a) + getVolumeFromAxes(v, n, s, a + 3);
 }
 
 } // namespace f3h_009e97e0

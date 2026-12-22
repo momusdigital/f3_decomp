@@ -145,7 +145,7 @@ void __cdecl _NiFreeAlias(void*);
 void __cdecl _delete(void*, unsigned int);
 struct FUN_00aa09c0_shell
 {
-    void __thiscall FUN_00aa09c0();
+    void __thiscall NiLODData_Destructor();
 };
 struct FUN_00a97740_shell : NiRangeLODData
 {
@@ -159,7 +159,7 @@ void* __thiscall FUN_00a97740_shell::DestroyRangeLODData(unsigned int auiFlags)
     void* pk = m_pRanges;
     *(void**)this = (void*)&DAT_010a073c;
     _NiFreeAlias(pk);
-    ((FUN_00aa09c0_shell*)this)->FUN_00aa09c0();
+    ((FUN_00aa09c0_shell*)this)->NiLODData_Destructor();
     if (auiFlags & 1)
         _delete(this, 0x28);
     return this;
@@ -284,13 +284,13 @@ class BA97CE0Controller : public BA97CE0Object
     void* m_pkSecond;
 
     void CopyMemberData(BA97CE0Controller* pkDest, BA97CE0Cloning& kCloning);
-    BA97CE0Object* FUN_00a97ce0(BA97CE0Cloning& kCloning);
+    BA97CE0Object* NiRangeLODData_CreateClone(BA97CE0Cloning& kCloning);
 };
 
 // @fnv 0x00a97ce0
 // pdb: NiRangeLODData::CreateClone | NiRangeLODData.obj | fnv360_0721_beta, objrun, medium
 // pdb params: kCloning
-BA97CE0Object* BA97CE0Controller::FUN_00a97ce0(BA97CE0Cloning& kCloning)
+BA97CE0Object* BA97CE0Controller::NiRangeLODData_CreateClone(BA97CE0Cloning& kCloning)
 {
     BA97CE0Controller* pkClone = new BA97CE0Controller;
     CopyMemberData(pkClone, kCloning);
@@ -521,13 +521,14 @@ class A97E20RangeLODData : public A97E20LODData
     A97E20Range* m_pRanges;
 
     void AllocateRanges(unsigned int uiNumRanges);
-    void FUN_00a97e20(A97E20Stream& kStream);
+    void NiRangeLODData_LoadBinary(A97E20Stream& kStream);
 };
 
 // @fnv 0x00a97e20
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiRangeLODData::LoadBinary | NiRangeLODData.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void A97E20RangeLODData::FUN_00a97e20(A97E20Stream& kStream)
+void A97E20RangeLODData::NiRangeLODData_LoadBinary(A97E20Stream& kStream)
 {
     A97E20LODData::LoadBinary(kStream);
     m_kWorldCenter.LoadBinary(kStream);
@@ -779,14 +780,14 @@ class D60Data : public D60Base
     unsigned int m_uiNumKeys;
     D60Key* m_pKeyArray;
 
-    void FUN_00a97d60(D60Stream& kStream);
+    void NiRangeLODData_SaveBinary(D60Stream& kStream);
 };
 
 // Saves the base data, color, key count and each key's time and value to the stream.
 // @fnv 0x00a97d60
 // pdb: NiRangeLODData::SaveBinary | NiRangeLODData.obj | fnv360_0721_beta, objrun, medium
 // pdb params: kStream
-void D60Data::FUN_00a97d60(D60Stream& kStream)
+void D60Data::NiRangeLODData_SaveBinary(D60Stream& kStream)
 {
     D60Base::SaveBinary(kStream);
     m_kFogTint.SaveBinary(kStream);
@@ -871,14 +872,14 @@ struct A97EF0RangeLODData
     A97EF0Point3 m_kWorldCenter;
     unsigned int m_uiRangeCount;
     A97EF0Range* m_pRanges;
-    void FUN_00a97ef0(A97EF0Strings* pkStrings);
+    void NiRangeLODData_GetViewerStrings(A97EF0Strings* pkStrings);
 };
 
 // Appends formatted strings for m_kCenter, m_kWorldCenter, and each range entry to pkStrings.
 // @fnv 0x00a97ef0
 // pdb: NiRangeLODData::GetViewerStrings | NiRangeLODData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void A97EF0RangeLODData::FUN_00a97ef0(A97EF0Strings* pkStrings)
+void A97EF0RangeLODData::NiRangeLODData_GetViewerStrings(A97EF0Strings* pkStrings)
 {
     pkStrings->Add(A97EF0GetViewerString(DAT_011f5ef8));
     pkStrings->Add(m_kCenter.FormatToBuffer("m_kCenter"));
@@ -989,14 +990,14 @@ struct WorldRangeLODData
     WPoint3 m_kWorldCenter;
     unsigned int m_uiRangeCount;
     WorldRange* m_pRanges;
-    void FUN_00a97780(const LODObject* pkLOD);
+    void NiRangeLODData_UpdateWorldData(const LODObject* pkLOD);
 };
 
 // Transforms m_kCenter into m_kWorldCenter and scales each range's near and far planes by the LOD object's world scale.
 // @fnv 0x00a97780
 // pdb: NiRangeLODData::UpdateWorldData | NiRangeLODData.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkLOD
-void WorldRangeLODData::FUN_00a97780(const LODObject* pkLOD)
+void WorldRangeLODData::NiRangeLODData_UpdateWorldData(const LODObject* pkLOD)
 {
     const WTransform& kWorld = pkLOD->m_kWorldSpaceTransform;
     m_kWorldCenter = kWorld.m_kOrientation * (kWorld.m_fScale * m_kCenter) + kWorld.m_kTranslation;

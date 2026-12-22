@@ -901,7 +901,7 @@ class hkpPredGskfAgent:public hkpGskfAgent
 {
 public:
 static void __cdecl RegisterCapsuleCapsuleAgent(hkpCollisionDispatcher*dispatcher);
-virtual void FUN_00d42020(const hkpCdBody&a,const hkpCdBody&b,const GskAgentInput&input,WorldOperationEntry&result);
+virtual void hkpPredGskfAgent_processCollision(const hkpCdBody&a,const hkpCdBody&b,const GskAgentInput&input,WorldOperationEntry&result);
 public:
 static hkpCollisionAgent*__cdecl CreateCollisionAgent(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const CollisionAgentContext&input,hkpContactMgr*mgr);
 public:
@@ -1025,7 +1025,7 @@ hkVector4Util_S::TransformPointArray(m_ucPackageByte.getTransform(),verts,manifo
 }
 }
 // @f3 0x009cc920
-// Proposed name (inferred, medium confidence): hkpPredGskfAgent::processCollision
+// name: inferred, medium confidence: hkpPredGskfAgent::processCollision
 struct F3CollisionInputPrefix9cc920 { class hkpCollisionDispatcher* dispatcher; float tolerance; };
 class hkpShape9cc920:public hkReferencedObject
 {
@@ -1192,7 +1192,7 @@ struct ConvexShapePairCache9cc920 : ::ConvexShapePairCache {
  }
 };
 
-void hkpPredGskfAgent::FUN_00d42020(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const GskAgentInput&input,WorldOperationEntry&output)
+void hkpPredGskfAgent::hkpPredGskfAgent_processCollision(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const GskAgentInput&input,WorldOperationEntry&output)
 {
 {StringCursor&mStream=StringCursor::GetMonitorStream();if(mStream.memoryAvailable()){StringCursor::CommandTimingEntry*h=reinterpret_cast<StringCursor::CommandTimingEntry*>(mStream.GetStreamEnd());h->m_pCommandName="T" "t" "Gsk";h->setTime();mStream.setEnd((char*)(h+1));}};ScopedTimer timeblock155;
 char names[2][128];

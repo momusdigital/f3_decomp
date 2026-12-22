@@ -35,7 +35,7 @@ struct NiObjectNET
 };
 struct B00c1bff0
 {
-    void* FUN_00c1b0f0(void*);
+    void* NiParticleSystem_GetModifierByName(void*);
 };
 struct BaseStandIn
 {
@@ -45,16 +45,17 @@ struct BaseStandIn
 struct NiPSysGravityStrengthCtlr : BaseStandIn
 {
     void* m_p38;
-    bool FUN_00c2a910(NiObjectNET*);
+    bool InterpTargetIsCorrectType(NiObjectNET*);
 };
 // @fnv 0x00c2a910
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysGravityStrengthCtlr::InterpTargetIsCorrectType | NiPSysGravityStrengthCtlr.obj | fnv360_0721_retail, objopen_prop, low
 // pdb params: pkTarget
-bool NiPSysGravityStrengthCtlr::FUN_00c2a910(NiObjectNET* pkTarget)
+bool NiPSysGravityStrengthCtlr::InterpTargetIsCorrectType(NiObjectNET* pkTarget)
 {
     if (!BaseStandIn::NiPSysModifierCtlr_InterpTargetIsCorrectType(pkTarget))
         return false;
-    NiPSysModifier* pkModifier = (NiPSysModifier*)((B00c1bff0*)pkTarget)->FUN_00c1b0f0((void*)&m_p38);
+    NiPSysModifier* pkModifier = (NiPSysModifier*)((B00c1bff0*)pkTarget)->NiParticleSystem_GetModifierByName((void*)&m_p38);
     if (!pkModifier)
         return false;
     return pkModifier->IsKindOfType(&g_01202548);
@@ -112,12 +113,13 @@ class C2A8C0Object : public C2A8C0Base
     virtual ~C2A8C0Object();
 
     void CopyMemberData(C2A8C0Object* pkDest, C2A8C0CloningProcess& kCloning);
-    C2A8C0Object* FUN_00c2a8c0(C2A8C0CloningProcess& kCloning);
+    C2A8C0Object* NiPSysGravityStrengthCtlr_CreateClone(C2A8C0CloningProcess& kCloning);
 };
 
 // @fnv 0x00c2a8c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysGravityStrengthCtlr::CreateClone | NiPSysGravityStrengthCtlr.obj | tesv_win, caller_sim, low
-C2A8C0Object* C2A8C0Object::FUN_00c2a8c0(C2A8C0CloningProcess& kCloning)
+C2A8C0Object* C2A8C0Object::NiPSysGravityStrengthCtlr_CreateClone(C2A8C0CloningProcess& kCloning)
 {
     C2A8C0Object* pkDest = new C2A8C0Object;
     CopyMemberData(pkDest, kCloning);

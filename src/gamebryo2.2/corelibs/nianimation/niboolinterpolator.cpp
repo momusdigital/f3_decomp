@@ -4,7 +4,7 @@
 // @fnv 0x00a53070
 // pdb: ActorPathHandler::NoPathUpdate | ActorPathHandler.obj | fnv360_0721_beta, vtable, medium
 // pdb params: afDeltaT
-int __stdcall FUN_00a53070(unsigned short usChannel)
+int __stdcall ActorPathHandler_NoPathUpdate(unsigned short usChannel)
 {
     return 5;
 }
@@ -48,7 +48,7 @@ struct NiStream
 struct HC1Base
 {
     int _p[4];
-    bool __thiscall FUN_00aa0ad0(NiStream*);
+    bool __thiscall bhkShape_RegisterStreamables(NiStream*);
 };
 struct NiBoolData
 {
@@ -88,7 +88,7 @@ struct NiBoolInterpolator : HC1Base
 // pdb: NiFloatInterpolator::CreateObject | NiFloatInterpolator.obj | fnv360_0721_beta, objrun, low, conflict (skyrim: NiBoolInterpolator::RegisterStreamables)
 bool __thiscall NiBoolInterpolator::FUN_00a3c5b0(NiStream* kStream)
 {
-    if (!HC1Base::FUN_00aa0ad0(kStream))
+    if (!HC1Base::bhkShape_RegisterStreamables(kStream))
         return false;
     NiBoolData* pkBoolData = m_spBoolData.m_pObject;
     if (pkBoolData)
@@ -151,13 +151,13 @@ struct NiBoolInterpolator_shell
 {
     int _pad[4];
     NiBoolData_shell* m_spBoolData;
-    void FUN_00a531f0(float m_fStartTime, float m_fMaximumDistance);
+    void NiBoolInterpolator_GuaranteeTimeRange(float m_fStartTime, float m_fMaximumDistance);
 };
 
 // @fnv 0x00a531f0
 // pdb: NiBoolInterpolator::GuaranteeTimeRange | NiBoolInterpolator.obj | fnv360_1110_retail, objrun, medium
 // pdb params: fStartTime, fEndTime
-void NiBoolInterpolator_shell::FUN_00a531f0(float afArg1, float afArg2)
+void NiBoolInterpolator_shell::NiBoolInterpolator_GuaranteeTimeRange(float afArg1, float afArg2)
 {
     if (m_spBoolData)
     {
@@ -173,15 +173,16 @@ struct FUN_00a530a0_shell
     unsigned char unk0c;
     int unk10;
 
-    unsigned char __thiscall FUN_00a530a0(int unused);
+    unsigned char __thiscall NiBoolInterpolator_GetChannelPosed(int unused);
 };
 
 extern unsigned char DAT_0109a914;
 
 // @fnv 0x00a530a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBoolInterpolator::GetChannelPosed | NiBoolInterpolator.obj | fnv360_0822_retail, objrun_open, low, conflict (bridge: NiBoolInterpolator::GetKeyArray)
 // pdb params: usChannel
-unsigned char __thiscall FUN_00a530a0_shell::FUN_00a530a0(int unused)
+unsigned char __thiscall FUN_00a530a0_shell::NiBoolInterpolator_GetChannelPosed(int unused)
 {
     if (unk10 != 0)
         return 0;
@@ -374,7 +375,7 @@ struct S_00a53680_Base
     int unk00;
     int unk04;
     int unk08;
-    void FUN_00a95ca0(S_00a53680_Stream* s);
+    void TESCreature_Revert(S_00a53680_Stream* s);
 };
 struct S_00a53680_Child : S_00a53680_Base
 {
@@ -387,7 +388,7 @@ struct S_00a53680_Child : S_00a53680_Base
 // pdb params: kStream
 void S_00a53680_Child::SaveToStream(S_00a53680_Stream* kStream)
 {
-    FUN_00a95ca0(kStream);
+    TESCreature_Revert(kStream);
     S_00a53680_Save(kStream->unk250, &unk0C, 1, 1);
     kStream->vf12(unk10);
 }
@@ -400,8 +401,8 @@ struct FUN_00a536d0_arr
     unsigned short m_usElementCount;
     unsigned short unk0c;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int newSize);
-    void FUN_0096ae90(unsigned int index, void* item);
+    void NiTArray_SetSize_3(unsigned int newSize);
+    void NiTArray_SetAt(unsigned int index, void* item);
 };
 
 struct FUN_00a536d0_self
@@ -410,53 +411,53 @@ struct FUN_00a536d0_self
     unsigned char m_bBoolValue;
     unsigned char unk0d[3];
     void* m_spBoolData;
-    void FUN_00a3cbf0(FUN_00a536d0_arr* pArr);
+    void NiKeyBasedInterpolator_GetViewerStrings(FUN_00a536d0_arr* pArr);
 };
 
-void* FUN_00a7d330(int value);
-void* FUN_00a7d410(const char* fmt, unsigned int value);
-void* FUN_00a7d5a0(const char* fmt, void* value);
+void* NiGetViewerString_2(int value);
+void* NiGetViewerString_3(const char* fmt, unsigned int value);
+void* NiGetViewerString(const char* fmt, void* value);
 extern int DAT_011f404c;
 
 struct FUN_00a536d0_cls
 {
-    void FUN_00a536d0(FUN_00a536d0_arr* pArr);
+    void NiBoolInterpolator_GetViewerStrings(FUN_00a536d0_arr* pArr);
 };
 
 // @fnv 0x00a536d0
 // pdb: NiBoolInterpolator::GetViewerStrings | NiBoolInterpolator.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void FUN_00a536d0_cls::FUN_00a536d0(FUN_00a536d0_arr* pArr)
+void FUN_00a536d0_cls::NiBoolInterpolator_GetViewerStrings(FUN_00a536d0_arr* pArr)
 {
     FUN_00a536d0_self* self = reinterpret_cast<FUN_00a536d0_self*>(this);
     void* v;
     unsigned int idx;
 
-    self->FUN_00a3cbf0(pArr);
-    v = FUN_00a7d330(DAT_011f404c);
+    self->NiKeyBasedInterpolator_GetViewerStrings(pArr);
+    v = NiGetViewerString_2(DAT_011f404c);
     idx = pArr->m_usElementCount;
     if (idx >= pArr->m_usCapacity)
     {
-        pArr->FUN_0096ad30(idx + pArr->m_usGrowBy);
+        pArr->NiTArray_SetSize_3(idx + pArr->m_usGrowBy);
     }
-    pArr->FUN_0096ae90(idx, &v);
+    pArr->NiTArray_SetAt(idx, &v);
 
-    v = FUN_00a7d410("m_bBoolValue", self->m_bBoolValue);
+    v = NiGetViewerString_3("m_bBoolValue", self->m_bBoolValue);
     idx = pArr->m_usElementCount;
     if (idx >= pArr->m_usCapacity)
     {
-        pArr->FUN_0096ad30(idx + pArr->m_usGrowBy);
+        pArr->NiTArray_SetSize_3(idx + pArr->m_usGrowBy);
     }
-    pArr->FUN_0096ae90(idx, &v);
+    pArr->NiTArray_SetAt(idx, &v);
 
     void* pBoolData = self->m_spBoolData;
-    v = FUN_00a7d5a0("m_spBoolData", pBoolData);
+    v = NiGetViewerString("m_spBoolData", pBoolData);
     idx = pArr->m_usElementCount;
     if (idx >= pArr->m_usCapacity)
     {
-        pArr->FUN_0096ad30(idx + pArr->m_usGrowBy);
+        pArr->NiTArray_SetSize_3(idx + pArr->m_usGrowBy);
     }
-    pArr->FUN_0096ae90(idx, &v);
+    pArr->NiTArray_SetAt(idx, &v);
 }
 
 // Based on unverified previous work by another contributor (2026-10-22).
@@ -494,14 +495,14 @@ struct BoolInterpolator
     int unk08;
     unsigned char m_uiFilterValue, unk0D, unk0E, unk0F;
     BoolData* m_data;
-    bool FUN_00c85800(BoolInterpolator* other);
-    bool FUN_00a53220(BoolInterpolator* other);
+    bool bhkCharacterProxy_IsEqual(BoolInterpolator* other);
+    bool NiBoolInterpolator_IsEqual(BoolInterpolator* other);
 };
 // @fnv 0x00a53220
-// Proposed name (inferred, medium confidence): NiBoolInterpolator::IsEqual
-bool BoolInterpolator::FUN_00a53220(BoolInterpolator* other)
+// name: inferred, medium confidence: NiBoolInterpolator::IsEqual
+bool BoolInterpolator::NiBoolInterpolator_IsEqual(BoolInterpolator* other)
 {
-    if (!FUN_00c85800(other))
+    if (!bhkCharacterProxy_IsEqual(other))
         return false;
     if (m_uiFilterValue != other->m_uiFilterValue)
         return false;
@@ -752,7 +753,7 @@ struct NiStreamData
     int unk240, unk244, unk248;
     NiBinaryStream* m_pUnderlyingStream;
 
-    NiBoolData* FUN_00a64620();
+    NiBoolData* NiStream_ResolveLinkID();
 };
 
 }
@@ -774,7 +775,7 @@ class NiBoolInterpolatorA536 : public NiKeyBasedInterpolator_LoadBinary_Helper
     void FUN_00a53600(NiStream& kStream);
 };
 
-// Calls base LoadBinary, reads m_bBoolValue from the underlying stream, then assigns m_spBoolData from FUN_00a64620().
+// Calls base LoadBinary, reads m_bBoolValue from the underlying stream, then assigns m_spBoolData from NiStream_ResolveLinkID().
 // @fnv 0x00a53600
 // pdb: NiBoolInterpolator::RegisterStreamables | NiBoolInterpolator.obj | fnv360_0822_retail, objopen_prop, low, conflict (skyrim: NiBoolInterpolator::LoadBinary)
 // pdb params: kStream
@@ -783,7 +784,7 @@ void NiBoolInterpolatorA536::FUN_00a53600(NiStream& kStream)
     NiKeyBasedInterpolator_LoadBinary_Helper::LoadBinary(kStream);
     A536::NiStreamData& kData = reinterpret_cast<A536::NiStreamData&>(kStream);
     kData.m_pUnderlyingStream->Read(m_bBoolValue);
-    m_spBoolData = kData.FUN_00a64620();
+    m_spBoolData = kData.NiStream_ResolveLinkID();
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

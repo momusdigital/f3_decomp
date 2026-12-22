@@ -28,7 +28,7 @@ class BSFaceGenKeyframeMultiple:public BSFaceGenKeyframe {
 public:
  float* values;unsigned int count;
  virtual ~BSFaceGenKeyframeMultiple();
- void FUN_0058a0c0(unsigned int,int);
+ void BSFaceGenKeyframeMultiple_ResetQuantityArray(unsigned int,int);
  float GetValue(unsigned int i) {if(i<count) return values[i];return 0.0f;}
  void SetValue(unsigned int i,float value) {if(i<count && values[i]!=value) values[i]=value;}
  BSFaceGenKeyframeMultiple(BSFaceGenKeyframeMultiple*);
@@ -39,7 +39,7 @@ BSFaceGenKeyframeMultiple::BSFaceGenKeyframeMultiple(BSFaceGenKeyframeMultiple* 
  SetType(other->GetType());
  SetWeight(other->GetWeight());
  values=0;count=0;
- FUN_0058a0c0(other->count,1);
+ BSFaceGenKeyframeMultiple_ResetQuantityArray(other->count,1);
  for(unsigned int i=0;i<count;++i) SetValue(i,other->GetValue(i));
 }
 }   // namespace f3m_0058a280
@@ -84,14 +84,14 @@ struct FUN_0058a210 : Base {
  unsigned count;
  FUN_0058a210(int,unsigned);
  virtual ~FUN_0058a210();
- void FUN_0058a0c0(unsigned,bool);
+ void BSFaceGenKeyframeMultiple_ResetQuantityArray(unsigned,bool);
 };
 // pdb: BSFaceGenKeyframeMultiple::BSFaceGenKeyframeMultiple | BSFaceGenKeyframe.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aeType, aiNumQuantities
 FUN_0058a210::FUN_0058a210(int t,unsigned n): Base(t) {
  values=0;
  count=0;
- FUN_0058a0c0(n,true);
+ BSFaceGenKeyframeMultiple_ResetQuantityArray(n,true);
 }
 }
 }   // namespace f3m_0058a210

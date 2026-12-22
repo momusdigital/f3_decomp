@@ -4,8 +4,9 @@
 #include "havok/hkpRagdollConstraintData.h"
 
 // @fnv 0x00cde9d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpRagdollConstraintData::getRuntimeInfo | hkpRagdollConstraintData.obj | tesv_win, objrun_open, low
-void __stdcall FUN_00cde9d0(int* apUnused, int* apiOut)
+void __stdcall hkpRagdollConstraintData_getRuntimeInfo(int* apUnused, int* apiOut)
 {
     apiOut[1] = 0xc;
     apiOut[0] = 0x80;
@@ -53,7 +54,7 @@ FUN_00cdf1f0::~FUN_00cdf1f0() {
 
 // @fnv 0x00cdead0
 // pdb: CombatProcedureBeInCover::GetType | CombatProcedureBeInCover.obj | fnv360_0822_retail, vtable, high
-int __cdecl FUN_00cdead0()
+int __cdecl CombatProcedureBeInCover_GetType()
 {
     return 7;
 }

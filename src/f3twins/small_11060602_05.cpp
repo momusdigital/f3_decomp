@@ -5,7 +5,7 @@
 extern char DAT_00e2c0d4, DAT_00e2bfd0, DAT_00e2c090, DAT_00e2c030, DAT_00e2c0b0;
 void* FUN_0089e810(unsigned);
 void* FUN_00c00610(void*, int, unsigned);
-struct Pool_0089be80 { void* FUN_0086b930(unsigned); };
+struct Pool_0089be80 { void* MemoryManager_Allocate(unsigned); };
 extern Pool_0089be80 DAT_01090a78;
 extern "C" __declspec(dllimport) void __stdcall IMP_0089be80(void*);
 
@@ -14,13 +14,13 @@ struct A_0089be80 { void* vp; unsigned n; void* p8; int fc; char b10;
     {
         vp = &DAT_00e2bfd0; n = 0x3b; fc = 0; p8 = FUN_0089e810(0xec); FUN_00c00610(p8, 0, n * 4); b10 = 1; vp = &DAT_00e2c090;
     }
-    __forceinline static void* operator new(unsigned s) throw() { return DAT_01090a78.FUN_0086b930(s); } };
+    __forceinline static void* operator new(unsigned s) throw() { return DAT_01090a78.MemoryManager_Allocate(s); } };
 struct B_0089be80 { void* vp; unsigned n; void* p8; int fc; char b10;
     __forceinline B_0089be80() throw()
     {
         vp = &DAT_00e2c030; n = 0x25; fc = 0; p8 = FUN_0089e810(0x94); FUN_00c00610(p8, 0, n * 4); b10 = 0; vp = &DAT_00e2c0b0;
     }
-    __forceinline static void* operator new(unsigned s) throw() { return DAT_01090a78.FUN_0086b930(s); } };
+    __forceinline static void* operator new(unsigned s) throw() { return DAT_01090a78.MemoryManager_Allocate(s); } };
 struct Base_0089be80 { void* vp; Base_0089be80(); };
 struct C_0089be80 : Base_0089be80 { char pad[0x20]; int f24; A_0089be80* f28; char pad2[4]; B_0089be80* f30; char pad3[0x4c]; char f80[0x18]; C_0089be80(); };
 // pdb: NiD3DShaderFactory::Create | NiD3DShaderFactory.obj | fnv360_0822_retail, call_gap, low
@@ -59,15 +59,16 @@ void FUN_0089bff0()
 // ---- family f237
 
 bool __cdecl FUN_008a2f30(char*, char*);
-struct M_008a3350 { bool FUN_007ff810(char*); };
+struct M_008a3350 { bool NiColorA_OperatorEquals(char*); };
 
 // pdb: NiBezRotKey::Equal | NiBezRotKey.obj | tesv_win, hash, low
-bool FUN_008a3350(char* a, char* b)
+// name: medium confidence, the symbol link and a separate reading agree
+bool NiBezRotKey_Equal(char* a, char* b)
 {
     bool r = FUN_008a2f30(a, b);
     if (!r)
         return r;
-    return ((M_008a3350*)(a + 0x14))->FUN_007ff810(b + 0x14);
+    return ((M_008a3350*)(a + 0x14))->NiColorA_OperatorEquals(b + 0x14);
 }
 
 // ---- family f243
@@ -96,13 +97,13 @@ D_008c73c0::D_008c73c0() {}
 
 
 namespace n_008d31f0 {
-struct Q { void FUN_008f3850(); void FUN_008f37f0(); };
+struct Q { void bhkBlendCollisionObject_DecForceAdd(); void bhkBlendCollisionObject_IncForceAdd(); };
 struct P { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual Q* get(); };
 struct B { char pad[0xc]; int on; };
 }
 // pdb: bhkWorld::AdjustForceAddCount | bhkWorld.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: apCollision, arData
-void __cdecl FUN_008d31f0(n_008d31f0::P* p, n_008d31f0::B* b)
+void __cdecl bhkWorld_AdjustForceAddCount(n_008d31f0::P* p, n_008d31f0::B* b)
 {
     if (p)
     {
@@ -110,9 +111,9 @@ void __cdecl FUN_008d31f0(n_008d31f0::P* p, n_008d31f0::B* b)
         if (q)
         {
             if (b->on == 0)
-                q->FUN_008f3850();
+                q->bhkBlendCollisionObject_DecForceAdd();
             else
-                q->FUN_008f37f0();
+                q->bhkBlendCollisionObject_IncForceAdd();
         }
     }
 }

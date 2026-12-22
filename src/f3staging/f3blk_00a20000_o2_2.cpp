@@ -121,10 +121,10 @@ class hkCachedHashMap
 {
 public:
     typedef Dummy* Iterator;
-    Iterator FUN_009b0dc0() const throw();
-    unsigned long FUN_009b0df0(Iterator iter) const throw();
-    Iterator FUN_009b0e10(Iterator iter) const throw();
-    hkBool FUN_009b0e40(Iterator iter) const throw();
+    Iterator hkCachedHashMap_getIterator() const throw();
+    unsigned long hkCachedHashMap_getValue(Iterator iter) const throw();
+    Iterator hkCachedHashMap_getNext(Iterator iter) const throw();
+    hkBool hkCachedHashMap_isValid(Iterator iter) const throw();
 
 private:
     unsigned long* m_elem;
@@ -141,10 +141,10 @@ class hkStringMap
 public:
     typedef hkStringMapBase::Iterator Iterator;
 
-    Iterator getIterator() const { return m_map.FUN_009b0dc0(); }
-    V getValue(Iterator iter) const { return reinterpret_cast<V>(m_map.FUN_009b0df0(iter)); }
-    Iterator getNext(Iterator iter) const { return m_map.FUN_009b0e10(iter); }
-    hkBool isValid(Iterator iter) const { return m_map.FUN_009b0e40(iter); }
+    Iterator getIterator() const { return m_map.hkCachedHashMap_getIterator(); }
+    V getValue(Iterator iter) const { return reinterpret_cast<V>(m_map.hkCachedHashMap_getValue(iter)); }
+    Iterator getNext(Iterator iter) const { return m_map.hkCachedHashMap_getNext(iter); }
+    hkBool isValid(Iterator iter) const { return m_map.hkCachedHashMap_isValid(iter); }
 
 private:
     hkStringMapBase m_map;
@@ -153,11 +153,11 @@ private:
 class hkStructureLayout
 {
 public:
-    hkStructureLayout() throw() { FUN_009b2530(); }
-    void FUN_009b2a50(hkClass& klass, hkPointerMap<const hkClass*, int>& done) const throw();
+    hkStructureLayout() throw() { hkStructureLayout_Constructor(); }
+    void hkStructureLayout_computeMemberOffsetsInplace_2(hkClass& klass, hkPointerMap<const hkClass*, int>& done) const throw();
 
 private:
-    void FUN_009b2530() throw();
+    void hkStructureLayout_Constructor() throw();
 
     struct LayoutRules
     {
@@ -176,7 +176,7 @@ static void FUN_00a292e0(const hkStringMap<hkClass*>& classes)
     while (classes.isValid(iter))
     {
         hkClass* klass = classes.getValue(iter);
-        layout.FUN_009b2a50(*klass, done);
+        layout.hkStructureLayout_computeMemberOffsetsInplace_2(*klass, done);
         iter = classes.getNext(iter);
     }
 }

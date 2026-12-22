@@ -10,7 +10,7 @@
 namespace f3m_006d3130 {
 
 namespace moved_record {
-struct Id { unsigned char bytes[3]; unsigned FUN_006d6cd0() const; };
+struct Id { unsigned char bytes[3]; unsigned BGSNumericIDIndex_GetNumericID() const; };
 struct Vec { float x,y,z; };
 
 struct Basic { Id ref; Vec pos, rot; };
@@ -21,7 +21,7 @@ struct Decoded { unsigned ref,cell,world; int x,y; Vec pos,rot; unsigned char fl
 void basic(const Basic&); void interior(const Interior&); void FUN_006d3130(const Exterior&); };
 // pdb: ReferenceInitialData::Initialize | BGSSaveLoadInitialData.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: apMovedReferenceInitialData
-void Decoded::FUN_006d3130(const Exterior& r){ref=r.ref.FUN_006d6cd0();cell=0;world=r.world.FUN_006d6cd0();x=r.x;y=r.y; memcpy(&pos,r.pos,sizeof(pos));memcpy(&rot,r.rot,sizeof(rot));flag=0;}
+void Decoded::FUN_006d3130(const Exterior& r){ref=r.ref.BGSNumericIDIndex_GetNumericID();cell=0;world=r.world.BGSNumericIDIndex_GetNumericID();x=r.x;y=r.y; memcpy(&pos,r.pos,sizeof(pos));memcpy(&rot,r.rot,sizeof(rot));flag=0;}
 }
 
 }   // namespace f3m_006d3130

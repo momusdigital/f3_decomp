@@ -45,7 +45,7 @@ extern "C" int __cdecl FUN_00c03d19(FILE_* stream);
 extern "C" void __cdecl FUN_00c07bfa(FILE_* stream);
 // pdb: fclose | fclose.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: stream
-extern "C" int __cdecl FUN_00c03d8b(FILE_* stream)
+extern "C" int __cdecl crt_fclose(FILE_* stream)
 {
     int result = -1;
     int valid = !!(stream != 0);
@@ -115,7 +115,7 @@ extern int DAT_0117a760;
 namespace f3m_00c0f5da {
 
 // pdb: _crt_debugger_hook | dbghook.obj | tesv_win, call_seq, medium
-void __cdecl FUN_00c0f5da()
+void __cdecl _crt_debugger_hook()
 {
     DAT_0117a760 = 0;
 }
@@ -171,7 +171,7 @@ int __cdecl FUN_00c0aff1(void* p)
 namespace f3m_00c1b6ed {
 // pdb: _ValidateRead | validate.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb params: data, size
-int __cdecl FUN_00c1b6ed(int value)
+int __cdecl _ValidateRead(int value)
 {
     int result = 1;
     if (value == 0)
@@ -256,7 +256,7 @@ struct ioinfo { long osfhnd; char osfile; char pipech; short unk06; int lockinit
 extern "C" unsigned long* __cdecl FUN_00c02a89();   // __doserrno
 extern "C" int* __cdecl FUN_00c02a76();             // _errno
 extern "C" void __cdecl FUN_00c01e67(const wchar_t*, const wchar_t*, const wchar_t*, unsigned int, unsigned int); // _invalid_parameter
-extern "C" int __cdecl FUN_00c1d471(int fh);        // _lock_fhandle
+extern "C" int __cdecl crt_lock_fhandle(int fh);        // _lock_fhandle
 extern "C" void __cdecl FUN_00c1d511(int fh);       // _unlock_fhandle
 extern "C" int __cdecl FUN_00c1297b(int fh);        // _close_nolock
 extern "C" int DAT_0117a644;                        // _nhandle
@@ -266,7 +266,7 @@ inline f3m_00c12a0f::ioinfo* pioinfo(int fh) { return DAT_0117a660[fh >> 5] + (f
 
 // pdb: _close | close.obj | fnv360_0822_retail, call_seq, high
 // pdb params: fh
-extern "C" int __cdecl FUN_00c12a0f(int fh)
+extern "C" int __cdecl crt_close(int fh)
 {
     int r;
     if (fh == -2) {
@@ -292,7 +292,7 @@ extern "C" int __cdecl FUN_00c12a0f(int fh)
             return -1;
         }
     }
-    FUN_00c1d471(fh);
+    crt_lock_fhandle(fh);
     __try {
         if (pioinfo(fh)->osfile & 1)
             r = FUN_00c1297b(fh);
@@ -309,6 +309,7 @@ extern "C" int __cdecl FUN_00c12a0f(int fh)
 }   // namespace f3m_00c12a0f
 
 // @f3 0x00c07fe5
+// name: medium confidence, the symbol link and a separate reading agree
 namespace crt_c07fe5 {
 struct Descriptor {
     long handle;
@@ -340,7 +341,7 @@ __forceinline Descriptor* GetDescriptor(FILE* stream)
 }
 // pdb: fgetc | fgetc.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: fputs)
 // pdb params: stream
-int __cdecl FUN_00c07fe5(FILE* stream)
+int __cdecl crt_fgetc(FILE* stream)
 {
     using namespace crt_c07fe5;
     int result=0;
@@ -370,6 +371,7 @@ int __cdecl FUN_00c07fe5(FILE* stream)
 }
 
 // @f3 0x00c0811c
+// name: medium confidence, the symbol link and a separate reading agree
 #include <stdio.h>
 #include <windows.h>
 namespace crt_c0811c {
@@ -403,7 +405,7 @@ __forceinline Descriptor* GetDescriptor(FILE* stream)
 }
 // pdb: fputc | fputc.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: ch, str
-int __cdecl FUN_00c0811c(int character,FILE* stream)
+int __cdecl crt_fputc(int character,FILE* stream)
 {
     using namespace crt_c0811c;
     int result=0;
@@ -458,13 +460,13 @@ extern "C" int DAT_0117a644;
 extern "C" int* __cdecl FUN_00c02a76();
 extern "C" unsigned long* __cdecl FUN_00c02a89();
 extern "C" void __cdecl FUN_00c01e67(const wchar_t*, const wchar_t*, const wchar_t*, unsigned int, unsigned int);
-extern "C" int __cdecl FUN_00c1d471(int fh);
+extern "C" int __cdecl crt_lock_fhandle(int fh);
 extern "C" void __cdecl FUN_00c1d511(int fh);
 extern "C" __int64 __cdecl FUN_00c1c454(int fh, __int64 pos, int mthd);
 
 // pdb: _lseeki64 | lseeki64.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: fh, pos, mthd
-extern "C" __int64 __cdecl FUN_00c1c4d7(int fh, __int64 pos, int mthd)
+extern "C" __int64 __cdecl crt_lseeki64(int fh, __int64 pos, int mthd)
 {
     __int64 r = -1i64;
     if (fh == -2)
@@ -493,7 +495,7 @@ extern "C" __int64 __cdecl FUN_00c1c4d7(int fh, __int64 pos, int mthd)
         return -1i64;
     }
     }
-    FUN_00c1d471(fh);
+    crt_lock_fhandle(fh);
     __try
     {
         if (DAT_0117a660[fh >> 5][fh & 0x1f].osfile & 1)
@@ -531,7 +533,7 @@ extern _PVFV DAT_00db3094[];  // __xt_z
 void __cdecl FUN_00c16621(int locknum);   // _lock
 void __cdecl FUN_00c16549(int locknum);   // _unlock
 void* __cdecl FUN_00c0c00d(void* ptr);    // _decode_pointer
-void* __cdecl FUN_00c0c004(void);         // _encoded_null
+void* __cdecl _encoded_null(void);         // _encoded_null
 __declspec(noreturn) void __cdecl FUN_00c068c7(int status);  // __crtExitProcess
 
 static __declspec(noinline) void __cdecl FUN_00c068ee(_PVFV* pfbegin, _PVFV* pfend)  // _initterm
@@ -544,7 +546,7 @@ static __declspec(noinline) void __cdecl FUN_00c068ee(_PVFV* pfbegin, _PVFV* pfe
 }
 
 // pdb: doexit | crt0dat.obj | fnv360_0822_retail, udata, high
-static void __cdecl FUN_00c06a2b(int code, int quick, int retcaller)  // doexit
+static void __cdecl doexit(int code, int quick, int retcaller)  // doexit
 {
     FUN_00c16621(_EXIT_LOCK1);
     __try {
@@ -556,7 +558,7 @@ static void __cdecl FUN_00c06a2b(int code, int quick, int retcaller)  // doexit
                 _PVFV* onexitend = (_PVFV*)FUN_00c0c00d(DAT_0117b788);
                 if (onexitbegin) {
                     while (--onexitend >= onexitbegin) {
-                        if (*onexitend && *onexitend != (_PVFV)FUN_00c0c004())
+                        if (*onexitend && *onexitend != (_PVFV)_encoded_null())
                             ((_PVFV)FUN_00c0c00d((void*)*onexitend))();
                     }
                 }
@@ -578,7 +580,7 @@ static void __cdecl FUN_00c06a2b(int code, int quick, int retcaller)  // doexit
 
 void __cdecl FUN_00c06b3e(void)  // _c_exit
 {
-    FUN_00c06a2b(0, 1, 1);
+    doexit(0, 1, 1);
 }
 
 }  // extern "C"

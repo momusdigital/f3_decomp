@@ -43,17 +43,17 @@ extern bool DAT_011a9594;
 extern bool DAT_011f4780;
 
 void FUN_00a57500(NiFixedString*);
-void FUN_00a76960(void*, void*);
+void NiImageConverter_ConvertFilenameToPlatformSpecific(void*, void*);
 void FUN_00a47350();
 void NiStream_LoadCStringAsFixedString();
-void FUN_00a64700();
+void NiStream_SetNumberOfLinkIDs();
 void FUN_00a5b690();
 void NiStream_ReadLinkID();
-void FUN_00a636f0();
-void FUN_00a636b0();
-void FUN_00a633d0();
+void NiStream_SetFilePath();
+void NiStream_GetNextSearchPath();
+void NiStream_GetTexture();
 void FUN_00a2e750();
-void FUN_00a633b0();
+void NiStream_SetTexture();
 
 class NiBinaryStream
 {

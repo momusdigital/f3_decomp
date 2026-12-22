@@ -95,7 +95,7 @@ class TESWorldSpace
     static int BuildCellKey(short, short);
     void FUN_00584150(float);
     void FUN_00586110(float);
-    void FUN_00586130(float);
+    void BSFaceGenAnimationData_ResetSpeechCurrentMorphs(float);
     bool GetSmallWorld();
     bool IsFlag4C20Set();
     void NiAVObject_AttachParent(TESWorldSpace*);

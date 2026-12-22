@@ -12,18 +12,18 @@ NiPSysPositionModifier::NiPSysPositionModifier()
     m_bModifierActive = true;
 }
 
-void __cdecl FUN_00c31750(void);
+void __cdecl bhkShapePhantom_Destructor(void);
 void __cdecl _delete(void*, unsigned int);
 struct Helper
 {
     void* DestroyIfFlagged(unsigned int);
 };
-// Calls FUN_00c31750, then deletes this with size 0x18 when bit 0 of flags is set, and returns this.
+// Calls bhkShapePhantom_Destructor, then deletes this with size 0x18 when bit 0 of flags is set, and returns this.
 // @fnv 0x00c28ba0
 // pdb: bhkShapePhantom::`scalar deleting destructor' | TESObjectREFR.obj | fnv360_0822_retail, vtable_prefix, high
 void* Helper::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00c31750();
+    bhkShapePhantom_Destructor();
     if (flags & 1)
         _delete(this, 0x18);
     return this;
@@ -196,30 +196,30 @@ class NiPSysModifier
 {
   public:
     void LoadBinary(NiStream& stream);
-    void FUN_00c28b50(NiStream& a1);
+    void NiAmbientLight_IsEqual(NiStream& a1);
 };
 // @fnv 0x00c28b50
 // pdb: NiAmbientLight::IsEqual | NiAmbientLight.obj | fnv360_0822_retail, objrun_prop, high
 // pdb params: pObject
-void NiPSysModifier::FUN_00c28b50(NiStream& a1)
+void NiPSysModifier::NiAmbientLight_IsEqual(NiStream& a1)
 {
     LoadBinary(a1);
 }
 
-void __cdecl FUN_00c31830();
+void __cdecl bhkShape_RegisterStreamables();
 // @fnv 0x00c28b80
 // pdb: NiAlphaAccumulator::RegisterStreamables | NiAlphaAccumulator.obj | fnv360_0822_retail, caller_sim + bridge(vtable|caller_sim) + skyrim(caller_sim), high
 void __cdecl NiAlphaAccumulator_RegisterStreamables()
 {
-    FUN_00c31830();
+    bhkShape_RegisterStreamables();
 }
 
-void __cdecl FUN_00c31950();
+void __cdecl TESCreature_Revert();
 
 // @fnv 0x00c28b70
 // pdb: BSMultiBoundOBB::LinkObject | BSMultiBoundOBB.obj | fnv360_0822_retail, vtable, high
 // pdb params: arStream
-void __cdecl FUN_00c28b70()
+void __cdecl BSMultiBoundOBB_LinkObject()
 {
-    FUN_00c31950();
+    TESCreature_Revert();
 }

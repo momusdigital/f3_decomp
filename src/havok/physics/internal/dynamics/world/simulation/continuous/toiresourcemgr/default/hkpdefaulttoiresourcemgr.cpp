@@ -42,21 +42,23 @@ FUN_00d9fc70_Router* _D1A0E0GetMemoryRouter();
 }  // namespace fnv_00d9fc70
 
 // @fnv 0x00d9fb70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpSimpleShapePhantom::getType | hkpSimpleShapePhantom.obj | fnv360_0822_retail, objrun_open, low
-int __cdecl FUN_00d9fb70()
+int __cdecl hkpSimpleShapePhantom_getType()
 {
     return 1;
 }
 
-// FUN_00d9fc60
+// getVtablehkpSerializedDisplayMarker
 // Returns the address of the global registration object that lives at
 // DAT_0126955c.  The startup code fills that object (13 dwords) through a
 // constructor call, and this getter hands out its address.
 extern int DAT_0126955c;
 
 // @fnv 0x00d9fc60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: getVtablehkpSerializedDisplayMarker | hkpSerializedDisplayMarkerClass.obj | fnv360_0721_beta, objrun_open, low
-int* __cdecl FUN_00d9fc60()
+int* __cdecl getVtablehkpSerializedDisplayMarker()
 {
     return &DAT_0126955c;
 }

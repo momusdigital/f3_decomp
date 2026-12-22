@@ -1,12 +1,12 @@
 #include "f3_common.h"
 // src/havok/common/serialize/util/hkserializeutil_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
-// with declarations corrected to what the original code does (unit: extern "C" void __cdecl FUN_00d485a0(int, int, int, int, int -> extern "C" int __cdecl FUN_00d485a0(int, int, int, int, int)). Move the function to its real unit once
+// with declarations corrected to what the original code does (unit: extern "C" void __cdecl hkSerializeUtil_saveTagfile(int, int, int, int, int -> extern "C" int __cdecl hkSerializeUtil_saveTagfile(int, int, int, int, int)). Move the function to its real unit once
 // that unit declares it this way.
 
 // src/havok/common/serialize/util/hkserializeutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkserializeutil.cpp)
-void __cdecl FUN_00d48620(int a, int b, int c);
+void __cdecl BSUtilities_GetObjectByName(int a, int b, int c);
 void __cdecl FUN_00d48640(int a, int b);
-extern "C" int __cdecl FUN_00d485a0(int, int, int, int, int);
+extern "C" int __cdecl hkSerializeUtil_saveTagfile(int, int, int, int, int);
 void __cdecl FUN_00d48660(int a, int b, int c);
 extern int DAT_0102e388;
 extern int DAT_010d7540;
@@ -93,7 +93,7 @@ struct GlobalDispatch
 };
 extern GlobalDispatch* DAT_01269b74;
 int __cdecl FUN_00d484a0(int a1, int a2, int a3, int a4, int useLocal, int a6);
-extern void* FUN_00d48d30(void* obj_b, int a2, int a3);
+extern void* InitHkClass_hkAngConstraintAtom_2(void* obj_b, int a2, int a3);
 struct CtorBox
 {
     CtorBox* InitFromValue(void* arg);
@@ -117,8 +117,8 @@ struct S_00d49310_Result
     S_00d49310_Result(int v) : m_uiFilterValue(v)
     {}
 };
-void FUN_00d48af0(void* stream, int* out) throw();
-S_00d49310_Result FUN_00d49310(void* stream);
+void InitHkClass_hkBridgeConstraintAtom_2(void* stream, int* out) throw();
+S_00d49310_Result InitHkClass_hkLinearParametricCurve_2(void* stream);
 int FUN_00cb0fa0(const char* a, const char* b);
 static inline int S_00d49350_Compare(const char* a, const char* b)
 {
@@ -271,7 +271,7 @@ static int helper(int a, void* b, int* c)
     return dispatch(&p, c, a, b);
 }
 // @f3 0x00934d00
-// Proposed name (inferred, medium confidence): hkSerializeUtil::saveTagfile
+// name: inferred, medium confidence: hkSerializeUtil::saveTagfile
 struct D871A0Array;
 struct FUN_00d873b0_t
 {
@@ -302,7 +302,7 @@ static int sub_934C90(D871A0Buffer* b1, D871A0Buffer* b2, int a3)
     return sub_934C20(v2, v1, a3);
 }
 
-extern "C" int __cdecl FUN_00d485a0(int a1, int a2, int a3, int a4, int a5)
+extern "C" int __cdecl hkSerializeUtil_saveTagfile(int a1, int a2, int a3, int a4, int a5)
 {
     D871A0Buffer v[2];
 

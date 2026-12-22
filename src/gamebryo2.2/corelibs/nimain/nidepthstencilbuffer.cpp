@@ -18,20 +18,20 @@ const NiRTTI* __cdecl NiLODNode_GetRTTI()
 extern int vftable_NiDepthStencilBuffer;
 struct Helper
 {
-    void __thiscall FUN_00a8f1c0();
+    void __thiscall Ni2DBuffer_Destructor();
 };
 void _delete(void*, unsigned int);
 struct NiDepthStencilBuffer
 {
     void* Destroy(unsigned int);
 };
-// Sets the vftable, calls FUN_00a8f1c0, and if flag bit 0 is set frees this with size 0x14, returning this.
+// Sets the vftable, calls Ni2DBuffer_Destructor, and if flag bit 0 is set frees this with size 0x14, returning this.
 // @fnv 0x00a9fe60
 // pdb: NiDepthStencilBuffer::`scalar deleting destructor' | NiDepthStencilBuffer.obj | fnv360_0822_retail, objopen_prop, low
 void* NiDepthStencilBuffer::Destroy(unsigned int auiFlags)
 {
     *(void**)this = (void*)&vftable_NiDepthStencilBuffer;
-    ((Helper*)this)->FUN_00a8f1c0();
+    ((Helper*)this)->Ni2DBuffer_Destructor();
     if (auiFlags & 1)
         _delete(this, 0x14);
     return this;

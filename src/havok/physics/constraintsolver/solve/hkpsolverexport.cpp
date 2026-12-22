@@ -1,12 +1,12 @@
 // src/havok/physics/constraintsolver/solve/hkpsolverexport.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/solve/hkpsolverexport.cpp)
 
-// FUN_00df0680: cdecl forwarder to FUN_00def570 (single jmp body).
-void FUN_00def570();
+// hkBallSocketChainCinfo_GetViewerStrings: cdecl forwarder to hkBallAndSocketConstraintCinfo_GetViewerStrings (single jmp body).
+void hkBallAndSocketConstraintCinfo_GetViewerStrings();
 
 // @fnv 0x00df0680
 // pdb: hkBallSocketChainCinfo::GetViewerStrings | bhkBallSocketConstraintChain.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apStrings
-void __cdecl FUN_00df0680()
+void __cdecl hkBallSocketChainCinfo_GetViewerStrings()
 {
-    FUN_00def570();
+    hkBallAndSocketConstraintCinfo_GetViewerStrings();
 }

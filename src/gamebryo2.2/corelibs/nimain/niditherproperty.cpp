@@ -2,8 +2,9 @@
 // src/gamebryo2.2/corelibs/nimain/niditherproperty.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/niditherproperty.cpp)
 
 // @fnv 0x00dc9bc0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpStiffSpringConstraintData::getType | hkpStiffSpringConstraintData.obj | tesv_win, objopen_prop, low
-int __cdecl FUN_00dc9bc0()
+int __cdecl hkpStiffSpringConstraintData_getType()
 {
     return 8;
 }
@@ -30,14 +31,15 @@ struct NiCullingProperty : NiProperty
     int unk10;
     int unk14;
     unsigned short unk18;
-    void FUN_00a5d7a0(NiCullingProperty*, CloningProcess&);
-    NiCullingProperty* FUN_00a9a5f0(CloningProcess&);
+    void NiProperty_CopyMembers(NiCullingProperty*, CloningProcess&);
+    NiCullingProperty* NiDitherProperty_CreateClone(CloningProcess&);
 };
-// Allocates and constructs a copy of this NiCullingProperty, runs FUN_00a5d7a0 on it, copies unk18, and returns the copy.
+// Allocates and constructs a copy of this NiCullingProperty, runs NiProperty_CopyMembers on it, copies unk18, and returns the copy.
 // @fnv 0x00a9a5f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiDitherProperty::CreateClone | NiDitherProperty.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: kCloning
-NiCullingProperty* NiCullingProperty::FUN_00a9a5f0(CloningProcess& process)
+NiCullingProperty* NiCullingProperty::NiDitherProperty_CreateClone(CloningProcess& process)
 {
     NiCullingProperty* copy = (NiCullingProperty*)BSFadeNode::operator new(0x1c);
     if (copy)
@@ -50,7 +52,7 @@ NiCullingProperty* NiCullingProperty::FUN_00a9a5f0(CloningProcess& process)
     {
         copy = 0;
     }
-    FUN_00a5d7a0(copy, process);
+    NiProperty_CopyMembers(copy, process);
     copy->unk18 = unk18;
     return copy;
 }

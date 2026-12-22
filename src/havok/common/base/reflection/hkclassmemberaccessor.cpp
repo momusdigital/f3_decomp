@@ -4,12 +4,12 @@
 struct FUN_00d87210_class
 {
     char* m_p;
-    char* __thiscall FUN_00d87210(int index);
+    char* __thiscall hkClassMemberAccessor_asPointer(int index);
 };
 
 // @fnv 0x00d87210
 // pdb: hkClassMemberAccessor::asPointer | hkClassMemberAccessor.obj | tesv_win, objrun, medium
-char* __thiscall FUN_00d87210_class::FUN_00d87210(int index)
+char* __thiscall FUN_00d87210_class::hkClassMemberAccessor_asPointer(int index)
 {
     return m_p + index * 4;
 }
@@ -35,22 +35,24 @@ char* __thiscall FUN_00d87260_cls::FUN_00d87260(int a)
 }
 
 // @fnv 0x00d87290
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkClassMemberAccessor::asSimpleArray | hkClassMemberAccessor.obj | fnv360_0822_retail, objrun, low
 // pdb params: index
-const void* __fastcall FUN_00d87290(const void* pThis, int, int index)
+const void* __fastcall hkClassMemberAccessor_asSimpleArray(const void* pThis, int, int index)
 {
     return (const char*)(*(const char**)pThis) + index * 8;
 }
 
 struct FUN_00d872a0_t
 {
-    void* __thiscall FUN_00d872a0(int arg);
+    void* __thiscall hkClassMemberAccessor_asVariant(int arg);
 };
 
 // @fnv 0x00d872a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkClassMemberAccessor::asVariant | hkClassMemberAccessor.obj | fnv360_0822_retail, objrun_sim, low, conflict (skyrim: hkClassMemberAccessor::asHomogeneousArray)
 // pdb params: index
-void* __thiscall FUN_00d872a0_t::FUN_00d872a0(int arg)
+void* __thiscall FUN_00d872a0_t::hkClassMemberAccessor_asVariant(int arg)
 {
     return (char*)*(void**)this + 8 * arg;
 }
@@ -65,12 +67,12 @@ int __fastcall FUN_00d872c0(int* self, int edx, int offset)
 
 struct FUN_00d87300_class
 {
-    int* FUN_00d87300(int index);
+    int* hkClassMemberAccessor_asVector4(int index);
 };
 
 // @fnv 0x00d87300
 // pdb: hkClassMemberAccessor::asVector4 | hkClassMemberAccessor.obj | tesv_win, objrun, medium
-int* FUN_00d87300_class::FUN_00d87300(int index)
+int* FUN_00d87300_class::hkClassMemberAccessor_asVector4(int index)
 {
     return *(int**)this + index * 4;
 }
@@ -78,7 +80,7 @@ int* FUN_00d87300_class::FUN_00d87300(int index)
 // @fnv 0x00d87310
 // pdb: hkClassMemberAccessor::asMatrix3 | hkClassMemberAccessor.obj | fnv360_0822_retail, objrun_sim, medium
 // pdb params: index
-void* __fastcall FUN_00d87310(void* self, int, int index)
+void* __fastcall hkClassMemberAccessor_asMatrix3(void* self, int, int index)
 {
     return (char*)*(void**)self + index * 3 * 16;
 }
@@ -95,12 +97,12 @@ int __fastcall FUN_00d87350(int* self, int, int idx)
 struct IntArrayView
 {
     int* data;
-    int* FUN_00d87270(int index);
+    int* hkClassMemberAccessor_asStringPtr(int index);
 };
 // @fnv 0x00d87270
 // pdb: hkClassMemberAccessor::asStringPtr | hkClassMemberAccessor.obj | fnv360_0822_retail, objrun_sim, medium
 // pdb params: index
-int* IntArrayView::FUN_00d87270(int index)
+int* IntArrayView::hkClassMemberAccessor_asStringPtr(int index)
 {
     return data + index;
 }
@@ -108,13 +110,13 @@ int* IntArrayView::FUN_00d87270(int index)
 struct FUN_00d87280_class
 {
     int* m_p;
-    int* __thiscall FUN_00d87280(int index);
+    int* __thiscall hkClassMemberAccessor_asReal(int index);
 };
 
 // @fnv 0x00d87280
 // pdb: hkClassMemberAccessor::asReal | hkClassMemberAccessor.obj | fnv360_0822_retail, objrun_sim, medium
 // pdb params: index
-int* __thiscall FUN_00d87280_class::FUN_00d87280(int index)
+int* __thiscall FUN_00d87280_class::hkClassMemberAccessor_asReal(int index)
 {
     return m_p + index;
 }
@@ -122,11 +124,12 @@ int* __thiscall FUN_00d87280_class::FUN_00d87280(int index)
 struct CpuObject
 {
     int value;
-    int FUN_00d872e0(int amount);
+    int hkClassMemberAccessor_asInt8(int amount);
 };
 // @fnv 0x00d872e0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkClassMemberAccessor::asInt8 | hkClassMemberAccessor.obj | tesv_win, objrun_sim, low
-int CpuObject::FUN_00d872e0(int amount)
+int CpuObject::hkClassMemberAccessor_asInt8(int amount)
 {
     return value + amount;
 }
@@ -221,12 +224,12 @@ int& D87250Array::FUN_00d87250(int i)
 struct FUN_00d872f0_class
 {
     int m_uiFilterValue;
-    int __thiscall FUN_00d872f0(int offset);
+    int __thiscall hkClassMemberAccessor_asUint8(int offset);
 };
 
 // @fnv 0x00d872f0
 // pdb: hkClassMemberAccessor::asUint8 | hkClassMemberAccessor.obj | tesv_win, objrun, medium
-int __thiscall FUN_00d872f0_class::FUN_00d872f0(int offset)
+int __thiscall FUN_00d872f0_class::hkClassMemberAccessor_asUint8(int offset)
 {
     return m_uiFilterValue + offset;
 }
@@ -246,13 +249,13 @@ int SearchObject::FUN_00d87320(unsigned int arg0)
 struct FUN_00d87330_class
 {
     char* m_p;
-    char* FUN_00d87330(int index);
+    char* hkClassMemberAccessor_asRotation(int index);
 };
 
 // @fnv 0x00d87330
 // pdb: hkClassMemberAccessor::asRotation | hkClassMemberAccessor.obj | fnv360_0822_retail, objrun_sim, medium
 // pdb params: index
-char* FUN_00d87330_class::FUN_00d87330(int index)
+char* FUN_00d87330_class::hkClassMemberAccessor_asRotation(int index)
 {
     return m_p + index * 0x30;
 }
@@ -260,11 +263,11 @@ char* FUN_00d87330_class::FUN_00d87330(int index)
 struct FnvCpu_FUN_00d871f0_CpuObject
 {
     int value;
-    int FUN_00d871f0();
+    int hkClassMemberAccessor_getAddress();
 };
 // @fnv 0x00d871f0
 // pdb: hkClassMemberAccessor::getAddress | hkClassMemberAccessor.obj | tesv_win, objrun, medium
-int FnvCpu_FUN_00d871f0_CpuObject::FUN_00d871f0()
+int FnvCpu_FUN_00d871f0_CpuObject::hkClassMemberAccessor_getAddress()
 {
     return value;
 }
@@ -286,12 +289,12 @@ struct D87370Obj
 {
     void* unk00;
     int unk04;
-    int __thiscall FUN_00d87370();
+    int __thiscall hkClass_getParent();
 };
 
 // @fnv 0x00d87370
 // pdb: hkClass::getParent | hkClass.obj | fnv360_0822_retail, call_gap, high
-int __thiscall D87370Obj::FUN_00d87370()
+int __thiscall D87370Obj::hkClass_getParent()
 {
     return unk04;
 }

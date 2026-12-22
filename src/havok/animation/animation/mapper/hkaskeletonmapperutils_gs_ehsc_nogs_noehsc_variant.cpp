@@ -93,7 +93,7 @@ struct hkError
 };
 extern hkError* DAT_01268360;
 // @f3 0x00964aa0
-// Proposed name (inferred, medium confidence): hkaSkeletonMapperUtils::lockTranslationsAutomatically
+// name: inferred, medium confidence: hkaSkeletonMapperUtils::lockTranslationsAutomatically
 extern const char DAT_00e7c488[];
 extern const char DAT_00e7c4ac[];
 extern const char DAT_00e7c4b8[];
@@ -111,7 +111,7 @@ struct SkeletonView964
 
 extern hkError* DAT_010f3364;
 
-int __cdecl FUN_00ce5840(hkaSkeletonMapperData* mapping)
+int __cdecl hkaSkeletonMapperUtils_lockTranslationsAutomatically(hkaSkeletonMapperData* mapping)
 {
     int i = 0;
     int count = mapping->m_kSimpleMappings.GetLogicalSize();

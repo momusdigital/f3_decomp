@@ -4,15 +4,15 @@
 
 extern int DAT_01091968;
 struct C_0088d2f0 { C_0088d2f0(); };
-void __cdecl FUN_0088d140();
+void __cdecl NiDX9RendererSDM_Shutdown();
 void __cdecl FUN_0088d280();
-void __cdecl FUN_0089f820(void (__cdecl*)(), void (__cdecl*)());
+void __cdecl NiStaticDataManager_AddLibrary(void (__cdecl*)(), void (__cdecl*)());
 
 // pdb: NiXenonRendererSDM::NiXenonRendererSDM | NiXenonRendererSDM.obj | fnv360_0822_retail, objopen_prop, low, conflict (skyrim: NiDX9RendererSDM::NiDX9RendererSDM)
 C_0088d2f0::C_0088d2f0()
 {
     if (DAT_01091968++ == 0)
-        FUN_0089f820(FUN_0088d280, FUN_0088d140);
+        NiStaticDataManager_AddLibrary(FUN_0088d280, NiDX9RendererSDM_Shutdown);
 }
 
 // ---- family s048
@@ -82,7 +82,8 @@ struct B_008d1f60 { int a[4]; B_008d1f60(); virtual void vf(); };
 struct D_008d1f60 : B_008d1f60 { D_008d1f60() {} virtual void vf(); };
 
 // pdb: bhkCollisionObject::CreateObject | bhkCollisionObject.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-B_008d1f60* FUN_008d1f60()
+// name: medium confidence, the symbol link and a separate reading agree
+B_008d1f60* bhkCollisionObject_CreateObject()
 {
     return new D_008d1f60;
 }
@@ -91,16 +92,17 @@ B_008d1f60* FUN_008d1f60()
 
 struct Q_008d22c0 { void __thiscall FUN_008330a0(); };
 struct Y_008d22c0 { char pad[0x10]; unsigned flags; bool __thiscall b6() { return (flags >> 6) & 1; } };
-struct S_008d22c0 { char pad[8]; Q_008d22c0* q; int pad2; Y_008d22c0* y; void __thiscall FUN_008d22c0(int); void __thiscall FUN_008d9d50(int); };
+struct S_008d22c0 { char pad[8]; Q_008d22c0* q; int pad2; Y_008d22c0* y; void __thiscall bhkCollisionObject_UpdateWorldData(int); void __thiscall bhkNiCollisionObject_UpdateWorldData(int); };
 
 // pdb: bhkCollisionObject::UpdateWorldData | bhkCollisionObject.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: UpdateData
-void S_008d22c0::FUN_008d22c0(int a)
+// name: medium confidence, the symbol link and a separate reading agree
+void S_008d22c0::bhkCollisionObject_UpdateWorldData(int a)
 {
     if (y && y->b6()) {
         if (q) q->FUN_008330a0();
     } else {
-        FUN_008d9d50(a);
+        bhkNiCollisionObject_UpdateWorldData(a);
     }
 }
 
@@ -111,10 +113,10 @@ extern V3_008d22f0 DAT_01092a50;
 extern V3_008d22f0 DAT_0108ec68;
 struct Z_008d22f0 { char pad[416]; V3_008d22f0 v; };
 struct P_008d22f0 { char pad[8]; Z_008d22f0* z; };
-struct S_008d22f0 { char pad[0x10]; P_008d22f0* p; V3_008d22f0 __thiscall FUN_008d22f0(); };
+struct S_008d22f0 { char pad[0x10]; P_008d22f0* p; V3_008d22f0 __thiscall bhkCollisionObject_GetVelocity(); };
 
-// Proposed name (inferred, medium confidence): bhkCollisionObject::GetVelocity
-V3_008d22f0 S_008d22f0::FUN_008d22f0()
+// name: inferred, medium confidence: bhkCollisionObject::GetVelocity
+V3_008d22f0 S_008d22f0::bhkCollisionObject_GetVelocity()
 {
     V3_008d22f0 r;
     if (p) {
@@ -132,13 +134,13 @@ V3_008d22f0 S_008d22f0::FUN_008d22f0()
 
 // ---- family s065
 
-struct T_00987bc0 { void __thiscall FUN_00987bc0(); };
+struct T_00987bc0 { void __thiscall hkpDynamicsCpIdMgr_getAllUsedIds(); };
 struct S_009874e0 { void __thiscall FUN_009874e0(); };
 
 // pdb: hkpSimpleConstraintContactMgr::getAllContactPointIds | hkpSimpleConstraintContactMgr.obj | tesv_win, objrun_prop, low
 void S_009874e0::FUN_009874e0()
 {
-    ((T_00987bc0*)((char*)this + 32))->FUN_00987bc0();
+    ((T_00987bc0*)((char*)this + 32))->hkpDynamicsCpIdMgr_getAllUsedIds();
 }
 
 // ---- family s067
@@ -147,7 +149,7 @@ struct Obj_009bca20 { virtual void v0(); virtual void v1(); virtual void v2(); v
 struct H_009bca20 { Obj_009bca20* p; };
 struct T_009bca20 { char pad[0xb]; unsigned char fb; char pad2[4]; };
 struct Info_009bca20 { int a; int b; int pad8; int c; int d; int e; int f; int pad1c; };
-void __cdecl FUN_00a2b420(void*, Info_009bca20*);
+void __cdecl hkAgent1nMachine_UpdateShapeCollectionFilter_2(void*, Info_009bca20*);
 
 // pdb: hkConvexListAgent3::updateFilter | hkpConvexListAgent3.obj | fnv360_0822_retail, objrun + bridge(caller_sim|objrun) + skyrim(caller_sim), high
 void __cdecl hkConvexListAgent3_updateFilter(int a1, T_009bca20* a2, int a3, H_009bca20* a4, int a5, int a6, int a7)
@@ -161,7 +163,7 @@ void __cdecl hkConvexListAgent3_updateFilter(int a1, T_009bca20* a2, int a3, H_0
         i.e = a6;
         i.c = r;
         i.f = a7;
-        FUN_00a2b420((char*)a2 + 0x10, &i);
+        hkAgent1nMachine_UpdateShapeCollectionFilter_2((char*)a2 + 0x10, &i);
     }
 }
 
@@ -169,22 +171,23 @@ void __cdecl hkConvexListAgent3_updateFilter(int a1, T_009bca20* a2, int a3, H_0
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned int DAT_010f3170;
-struct A_009f39a0 { void FUN_008f6d90(void* p, int bytes, int tag); };
+struct A_009f39a0 { void hkThreadMemory_deallocateChunk(void* p, int bytes, int tag); };
 extern void* DAT_00dcc494;
-struct S_009f39a0 { void* vptr; unsigned short unk04; unsigned short pad; void* ptr; int pad2; unsigned int flags; S_009f39a0* __thiscall FUN_009f39a0(int); };
+struct S_009f39a0 { void* vptr; unsigned short unk04; unsigned short pad; void* ptr; int pad2; unsigned int flags; S_009f39a0* __thiscall hkpUserShapePhantomTypeIdentifier_ScalarDeletingDestructor(int); };
 
 // pdb: hkpUserShapePhantomTypeIdentifier::`scalar deleting destructor' | hkpPhantomDisplayViewer.obj | fnv360_0822_retail, vtable, low, conflict (bridge: hkxVertexSelectionChannel::`scalar deleting destructor')
-S_009f39a0* S_009f39a0::FUN_009f39a0(int f)
+// name: medium confidence, the symbol link and a separate reading agree
+S_009f39a0* S_009f39a0::hkpUserShapePhantomTypeIdentifier_ScalarDeletingDestructor(int f)
 {
     if (!(flags & 0x80000000)) {
         unsigned int n = flags & 0x3fffffff;
         A_009f39a0* a = (A_009f39a0*)TlsGetValue(DAT_010f3170);
-        a->FUN_008f6d90(ptr, n * 4, 0x17);
+        a->hkThreadMemory_deallocateChunk(ptr, n * 4, 0x17);
     }
     vptr = &DAT_00dcc494;
     if (f & 1) {
         A_009f39a0* a = (A_009f39a0*)TlsGetValue(DAT_010f3170);
-        a->FUN_008f6d90(this, unk04, 0x15);
+        a->hkThreadMemory_deallocateChunk(this, unk04, 0x15);
     }
     return this;
 }
@@ -193,7 +196,7 @@ S_009f39a0* S_009f39a0::FUN_009f39a0(int f)
 
 extern char DAT_0116ebc8;
 void __cdecl NiStream_UnregisterLoader(const char*);
-void __cdecl FUN_00ac6ac0(void);
+void __cdecl NiPSysUpdateTask__SDMShutdown(void);
 extern const char DAT_00e8c090;
 extern const char DAT_00e8c080;
 extern const char DAT_00e8c06c;
@@ -247,7 +250,8 @@ extern const char DAT_00e8bbac;
 extern const char DAT_00e8bb90;
 
 // pdb: NiParticleSDM::Shutdown | NiParticleSDM.obj | fnv360_0822_retail, strset, low
-void FUN_00aba5f0()
+// name: medium confidence, the symbol link and a separate reading agree
+void NiParticleSDM_Shutdown()
 {
     if (DAT_0116ebc8) {
         DAT_0116ebc8 = 0;
@@ -302,19 +306,19 @@ void FUN_00aba5f0()
         NiStream_UnregisterLoader(&DAT_00e8bbc0);
         NiStream_UnregisterLoader(&DAT_00e8bbac);
         NiStream_UnregisterLoader(&DAT_00e8bb90);
-        FUN_00ac6ac0();
+        NiPSysUpdateTask__SDMShutdown();
     }
 }
 
 // ---- family s076
 
-struct Q_00b125b0 { int __thiscall FUN_00b22310(); };
+struct Q_00b125b0 { int __thiscall ImageSpaceTexture_GetTexture(); };
 struct M_00b125b0 { char pad[8]; Q_00b125b0* q; };
-struct S_00b125b0 { char pad[0x2c]; M_00b125b0* m; int __thiscall FUN_00b125b0(); };
+struct S_00b125b0 { char pad[0x2c]; M_00b125b0* m; int __thiscall ImageSpaceEffectRefraction_IsActive(); };
 
 // pdb: ImageSpaceEffectRefraction::IsActive | ImageSpaceEffectRefraction.obj | fnv360_0822_retail, caller_sim, medium
-int S_00b125b0::FUN_00b125b0()
+int S_00b125b0::ImageSpaceEffectRefraction_IsActive()
 {
-    if (((int*)m)[2] && ((Q_00b125b0**)m)[2]->FUN_00b22310()) return 1;
+    if (((int*)m)[2] && ((Q_00b125b0**)m)[2]->ImageSpaceTexture_GetTexture()) return 1;
     return 0;
 }

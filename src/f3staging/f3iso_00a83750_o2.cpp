@@ -17,7 +17,7 @@ struct Buffer83310 {
     int __thiscall FUN_00a84d20(int length, int alignment);
 };
 void __cdecl FUN_009234e0(void* dst, const void* src, unsigned int size);
-void __cdecl FUN_00901f10(Entries83310* entries, int stride);
+void __cdecl hkArrayUtil__reserveMore(Entries83310* entries, int stride);
 static __declspec(noinline) int FUN_00a83310(Entries83310* entries, int key, Text83310* str, Buffer83310* buffer)
 {
     int length = str->length;
@@ -28,7 +28,7 @@ static __declspec(noinline) int FUN_00a83310(Entries83310* entries, int key, Tex
     char* source = str->data;
     FUN_009234e0(output->data + offset, source, length);
     if (entries->size == (entries->capacity & 0x3fffffff))
-        FUN_00901f10(entries, 8);
+        hkArrayUtil__reserveMore(entries, 8);
     Entry83310* data = entries->data;
     int index = entries->size;
     data[index].key = key;
@@ -90,9 +90,9 @@ struct XBool {
 };
 
 struct XIstream {
-    XBool FUN_00a49c20() const throw();          
-    XIstream& FUN_00a49f40(bool& v) throw();
-    XIstream& FUN_00a4a100(char* v, int n) throw();
+    XBool hkIstream_isOk() const throw();          
+    XIstream& hkIstream_OperatorShiftRight(bool& v) throw();
+    XIstream& hkIstream_read(char* v, int n) throw();
     XIstream& FUN_00a4a170(short& v) throw();
     XIstream& FUN_00a4a1c0(unsigned short& v) throw();
     XIstream& FUN_00a4a210(int& v) throw();
@@ -100,7 +100,7 @@ struct XIstream {
     XIstream& FUN_00a4a290(__int64& v) throw();
     XIstream& FUN_00a4a2d0(unsigned __int64& v) throw();
     XIstream& operator>>(float& v) throw();       
-    XIstream& operator>>(bool& v) throw() { return FUN_00a49f40(v); }
+    XIstream& operator>>(bool& v) throw() { return hkIstream_OperatorShiftRight(v); }
     XIstream& operator>>(short& v) throw() { return FUN_00a4a170(v); }
     XIstream& operator>>(unsigned short& v) throw() { return FUN_00a4a1c0(v); }
     XIstream& operator>>(int& v) throw() { return FUN_00a4a210(v); }
@@ -132,12 +132,12 @@ extern XLogger* DAT_010f3364; void __cdecl FUN_00923500(void* p, int v, int n) t
 
 using namespace b1821;
 
-static __declspec(noinline) int FUN_00a82e90(void* addr, XIstream* is, int type)
+static __declspec(noinline) int readSinglePod_2(void* addr, XIstream* is, int type)
 {
     float* f = (float*)addr;
     switch (type) {
     case 1: *is >> *(bool*)addr; break;
-    case 2: is->FUN_00a4a100((char*)addr, 1); break;
+    case 2: is->hkIstream_read((char*)addr, 1); break;
     case 3: { int t; *is >> t; *(char*)addr = (char)t; break; }
     case 4: { int t; *is >> t; *(unsigned char*)addr = (unsigned char)t; break; }
     case 5: *is >> *(short*)addr; break;
@@ -189,7 +189,7 @@ static __declspec(noinline) int FUN_00a82e90(void* addr, XIstream* is, int type)
         break;
     }
     }
-    return is->FUN_00a49c20() ? 0 : 1;
+    return is->hkIstream_isOk() ? 0 : 1;
 }
 
 }
@@ -214,7 +214,7 @@ struct A832B0_Owner
 
 int __cdecl hkString_strCmp(int a, int b);
 
-static __declspec(noinline) int FUN_00a832b0(A832B0_Owner* owner, A832B0_Obj* item, A832B0_Obj* other)
+static __declspec(noinline) int consumeEndElement(A832B0_Owner* owner, A832B0_Obj* item, A832B0_Obj* other)
 {
     int result = 0;
     A832B0_Obj* found = 0;
@@ -297,8 +297,8 @@ struct hkThreadMemory
     }
 };
 
-extern "C" void FUN_00901e90(void* arr, int newCap, int elemSize);
-extern "C" void FUN_00901f10(void* arr, int elemSize);
+extern "C" void hkArrayUtil__reserve(void* arr, int newCap, int elemSize);
+extern "C" void hkArrayUtil__reserveMore(void* arr, int elemSize);
 void __cdecl hkMemCpy(void* dst, const void* src, int n);
 void __cdecl hkStrNcpy(char* dst, const char* src, int n);
 char* __cdecl hkStrChr(const char* s, int c);
@@ -338,7 +338,7 @@ struct hkArray
         {
             int cap2 = 2 * cap;
             int newCap = (n < cap2) ? cap2 : n;
-            FUN_00901e90(this, newCap, sizeof(T));
+            hkArrayUtil__reserve(this, newCap, sizeof(T));
         }
     }
     __forceinline void setSize(int n)
@@ -349,7 +349,7 @@ struct hkArray
     __forceinline void pushBack(const T& t)
     {
         if (m_size == getCapacity())
-            FUN_00901f10(this, sizeof(T));
+            hkArrayUtil__reserveMore(this, sizeof(T));
         m_data[m_size] = t;
         m_size++;
     }
@@ -653,12 +653,12 @@ static __forceinline void skipElement(XmlParser* parser, hkStreamReader* reader)
 
 static __forceinline int readSinglePod(void* addr, hkIstream* is, int type)
 {
-    return f3m_00a82e90::FUN_00a82e90(addr, (f3m_00a82e90::b1821::XIstream*)is, type);
+    return f3m_00a82e90::readSinglePod_2(addr, (f3m_00a82e90::b1821::XIstream*)is, type);
 }
 
 static __forceinline int consumeEnd(XmlParser* parser, hkStreamReader* reader, XmlNode* start)
 {
-    return f3m_00a832b0::FUN_00a832b0((f3m_00a832b0::A832B0_Owner*)parser, (f3m_00a832b0::A832B0_Obj*)reader,
+    return f3m_00a832b0::consumeEndElement((f3m_00a832b0::A832B0_Owner*)parser, (f3m_00a832b0::A832B0_Obj*)reader,
                                       (f3m_00a832b0::A832B0_Obj*)start);
 }
 

@@ -8,8 +8,8 @@
 
 #include <string.h>
 #include <stdio.h>
-char* FUN_00a7d330(char*);
-char* FUN_00a7d510(const char*, unsigned int);
+char* NiGetViewerString_2(char*);
+char* NiGetViewerString_7(const char*, unsigned int);
 void* NiMalloc(unsigned int);
 extern char* DAT_011f3728;
 extern NiRTTI DAT_011f3e58, DAT_011f3738;
@@ -71,7 +71,7 @@ struct FloatValueView : InterpolatorView
 };
 struct MorphViewer : NiGeomMorpherController
 {
-    void FUN_00a3b700(StrArr*);
+    void NiGeomMorpherController_GetViewerStrings(StrArr*);
 };
 // @f3 0x008b56f0
 extern char* DAT_01091f78;
@@ -79,7 +79,7 @@ extern NiRTTI DAT_010926a8, DAT_01091f90;
 
 // pdb: NiGeomMorpherController::GetViewerStrings | NiGeomMorpherController.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void MorphViewer::FUN_00a3b700(StrArr* array)
+void MorphViewer::NiGeomMorpherController_GetViewerStrings(StrArr* array)
 {
     union HeaderScratch
     {
@@ -87,13 +87,13 @@ void MorphViewer::FUN_00a3b700(StrArr* array)
         unsigned int count;
     } header;
     {
-        header.text = FUN_00a7d330(DAT_01091f78);
+        header.text = NiGetViewerString_2(DAT_01091f78);
         array->append(header.text);
-        header.text = FUN_00a7d510("NumTargets",
+        header.text = NiGetViewerString_7("NumTargets",
                                    m_spMorphTargetData.m_pObject ? m_spMorphTargetData.m_pObject->m_uiNumTargets : 0);
         array->append(header.text);
         header.text =
-            FUN_00a7d510("NumVertsPerTarget",
+            NiGetViewerString_7("NumVertsPerTarget",
                          m_spMorphTargetData.m_pObject ? m_spMorphTargetData.m_pObject->m_uiNumVertsPerTarget : 0);
         array->append(header.text);
     }

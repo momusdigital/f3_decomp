@@ -98,7 +98,7 @@ void __fastcall ReleaseSpawnedRefs(void*);
 
 // @fnv 0x00a7c450
 // pdb: NiPixelData::`scalar deleting destructor' | NiPixelData.obj | fnv360_0822_retail, objrun, high
-void* __fastcall FUN_00a7c450(void* pThis, int, unsigned int flags)
+void* __fastcall NiPixelData_ScalarDeletingDestructor(void* pThis, int, unsigned int flags)
 {
     ReleaseSpawnedRefs(pThis);
     if (flags & 1)
@@ -183,7 +183,7 @@ bool FUN_00a7bee0_cls::NiPixelData_RegisterStreamables(unsigned int flags)
     return true;
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct SpawnedPixelData : NiObject
 {
@@ -216,7 +216,7 @@ struct SpawnedPixelData : NiObject
     }
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 
@@ -541,8 +541,8 @@ void NiPixelDataLoad::NiPixelData_LoadBinary(NiStreamLoad& stream)
 
 struct GlobalObjectO2_00a7b610;
 extern GlobalObjectO2_00a7b610 g_011f4a90;
-char* __cdecl FUN_00a7d330(char* pcText);
-char* __cdecl FUN_00a7d510(const char* pcName, unsigned int uiValue);
+char* __cdecl NiGetViewerString_2(char* pcText);
+char* __cdecl NiGetViewerString_7(const char* pcName, unsigned int uiValue);
 struct StrArr
 {
     void* vtable;
@@ -596,19 +596,19 @@ void FUN_00a7c820_shell::AppendPixelDataDebugStrings(StrArr* pkStrings)
 {
     ((Base00a5d6e0*)this)->AppendCameraPathEntries(pkStrings);
     const PixelView* pkThis = (const PixelView*)this;
-    char* pcString = FUN_00a7d330(*(char**)&g_011f4a90);
+    char* pcString = NiGetViewerString_2(*(char**)&g_011f4a90);
     pkStrings->Add(pcString);
-    pcString = FUN_00a7d510("Width", pkThis->GetWidth());
+    pcString = NiGetViewerString_7("Width", pkThis->GetWidth());
     pkStrings->Add(pcString);
-    pcString = FUN_00a7d510("Height", pkThis->GetHeight());
+    pcString = NiGetViewerString_7("Height", pkThis->GetHeight());
     pkStrings->Add(pcString);
-    pcString = FUN_00a7d510("m_uiMipmapLevels", m_uiMipmapLevels);
+    pcString = NiGetViewerString_7("m_uiMipmapLevels", m_uiMipmapLevels);
     pkStrings->Add(pcString);
-    pcString = FUN_00a7d510("m_uiFaces", m_uiFaces);
+    pcString = NiGetViewerString_7("m_uiFaces", m_uiFaces);
     pkStrings->Add(pcString);
-    pcString = FUN_00a7d510("TotalSizeInBytes", PixelTotalSize(this));
+    pcString = NiGetViewerString_7("TotalSizeInBytes", PixelTotalSize(this));
     pkStrings->Add(pcString);
-    pcString = FUN_00a7d510("FaceSizeInBytes", PixelFaceSize(this));
+    pcString = NiGetViewerString_7("FaceSizeInBytes", PixelFaceSize(this));
     pkStrings->Add(pcString);
 }
 
@@ -667,14 +667,14 @@ struct PixelDataBE80 : public RendererDataBase_s
     int unk44;
     int unk48;
     NiPointerBE80<NiObject> m_spPalette;
-    void FUN_00a7be80(NiStream& kStream);
+    void NiPixelData_LinkObject(NiStream& kStream);
 };
 
 // Calls the base LinkObject on kStream, then loads m_spPalette from the stream via FUN_00a63430.
 // @fnv 0x00a7be80
 // pdb: NiPixelData::LinkObject | NiPixelData.obj | fnv360_0721_retail, objrun, medium
 // pdb params: kStream
-void PixelDataBE80::FUN_00a7be80(NiStream& kStream)
+void PixelDataBE80::NiPixelData_LinkObject(NiStream& kStream)
 {
     RendererDataBase_s::LinkObject(kStream);
     m_spPalette = kStream.FUN_00a63430();
@@ -770,7 +770,7 @@ class NiPixelDataEq : public NiPixelData
 // Compares pixel format, palette, mipmap dimensions, face count, and pixel data of two NiPixelData objects, returning true only if all match.
 // @f3 0x008466c0
 #include <string.h>
-struct PixelBaseCmp { bool FUN_008258d0(NiObject*); };
+struct PixelBaseCmp { bool NiObject_IsEqual(NiObject*); };
 struct PaletteEqCall {
   virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
   virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
@@ -789,7 +789,7 @@ __forceinline NiObject* ReadOtherPalette(void* const volatile& pointer)
 bool NiPixelDataEq::NiPixelData_IsEqual(NiObject* pkObject)
 {
     NiPixelDataEq* rhs = (NiPixelDataEq*)pkObject;
-    if (!((PixelBaseCmp*)this)->FUN_008258d0(pkObject))
+    if (!((PixelBaseCmp*)this)->NiObject_IsEqual(pkObject))
         return false;
     if (((NiPixelFormatCmp*)&m_kPixelFormat)->operator!=(*(NiPixelFormatCmp*)&rhs->m_kPixelFormat))
         return false;

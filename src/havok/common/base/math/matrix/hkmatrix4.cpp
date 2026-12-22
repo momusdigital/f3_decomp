@@ -40,7 +40,7 @@ struct hkMatrix4
 
 struct CB20B0_Class
 {
-    void FUN_00cb20b0(void* src);
+    void TESFile_LoadForm(void* src);
 };
 struct Matrix44_shell
 {
@@ -51,7 +51,7 @@ struct Matrix44_shell
 // pdb: TESForm::LoadForm | TESForm.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap) + skyrim(call_gap), high
 void Matrix44_shell::TESForm_LoadForm(CB20B0_Class* dst)
 {
-    dst->FUN_00cb20b0(this);
+    dst->TESFile_LoadForm(this);
 }
 
 extern "C" __m128 _mm_add_ps(__m128 a, __m128 b);

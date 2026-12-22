@@ -7,19 +7,19 @@ extern int DAT_010cf9a4;
 extern int DAT_010cfb34;
 struct FUN_00d4b250_vt
 {
-    virtual void __thiscall FUN_00d4b250(int);
+    virtual void __thiscall cleanupLoadedObjecthkpStorageMeshShape(int);
 };
-void __cdecl FUN_00d4b250(FUN_00d4b250_vt* p);
+void __cdecl cleanupLoadedObjecthkpStorageMeshShape(FUN_00d4b250_vt* p);
 struct FUN_00d4be50_vt
 {
-    virtual void FUN_00d4be50(int);
+    virtual void cleanupLoadedObjecthkpPhysicsData(int);
 };
-void __cdecl FUN_00d4be50(FUN_00d4be50_vt* p);
+void __cdecl cleanupLoadedObjecthkpPhysicsData(FUN_00d4be50_vt* p);
 struct FUN_00d4b1f0_vt
 {
-    virtual void __thiscall FUN_00d4b1f0(int);
+    virtual void __thiscall cleanupLoadedObjecthkpStorageMeshShapeSubpartStorage(int);
 };
-void __cdecl FUN_00d4b1f0(FUN_00d4b1f0_vt* p);
+void __cdecl cleanupLoadedObjecthkpStorageMeshShapeSubpartStorage(FUN_00d4b1f0_vt* p);
 struct FUN_00d4bf30_vt
 {
     virtual void FUN_00d4bf30(int);
@@ -77,7 +77,7 @@ static FNVDispatchNode* FNVTailOf(FNVDispatchNode* n)
     }
     return t;
 }
-void __cdecl FUN_00d42760();
+void __cdecl hkpPhantomAgent_staticGetClosestPoints();
 void __cdecl FUN_00d42780();
 extern int DAT_010cf9a4;
 struct S_00d483a0_Result
@@ -103,7 +103,7 @@ static inline unsigned S_00d483a0_Swap(unsigned value)
 // InitAndCall: cdecl, 5 stack args. Builds a 12-byte temp from (a1, a2),
 // reads a field of the temp's returned pointer, calls a 4-arg cdecl helper,
 // then disposes the temp and returns the helper result.
-void* __cdecl FUN_00d48fc0(void* p, void* b, void* c, void* d);
+void* __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_2(void* p, void* b, void* c, void* d);
 extern int DAT_010cfb34;
 // @fnv 0x00d4b160
 // Forwarding helper: if the object pointer is valid, pass the second
@@ -135,14 +135,14 @@ extern int DAT_01268f74;
 extern int DAT_01268188;
 extern int DAT_01268f74;
 extern __declspec(thread) int g_ThreadMemoryContext;
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct DataBase
 {
     DataBase();
     virtual ~DataBase();
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 struct DataIntermediate : DataBase
@@ -639,14 +639,14 @@ struct D53970Scope
         *m_pVar = m_saved;
     }
 };
-void __cdecl FUN_00c908c0(D53970Alloc* alloc, D53970Array* arr, int n, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(D53970Alloc* alloc, D53970Array* arr, int n, int elemSize);
 inline void D53970Array::Reserve(D53970Alloc& alloc, int n)
 {
     if (GetCapacity() < n)
     {
         int cap2 = 2 * GetCapacity();
         int newSize = (n < cap2) ? cap2 : n;
-        FUN_00c908c0(&alloc, this, newSize, 4);
+        InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, 4);
     }
 }
 struct PlaceTag
@@ -692,7 +692,7 @@ struct Writer
     }
 };
 }
-void FUN_00d42760();
+void hkpPhantomAgent_staticGetClosestPoints();
 void __cdecl FUN_00d42780();
 struct FUN_00c90510_Obj
 {
@@ -715,7 +715,7 @@ struct hkMemoryRouterD539
 namespace hkRouterD539 {
 extern "C" hkMemoryRouterD539& __cdecl FUN_00c85750() throw();
 }
-void __cdecl FUN_00c908c0(hkMemoryAllocatorD539& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocatorD539& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
 template <class T> class hkArrayD539
 {
   public:
@@ -734,7 +734,7 @@ template <class T> class hkArrayD539
         {
             int iCap2 = 2 * iCap;
             int iNewCap = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewCap, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewCap, sizeof(T));
         }
     }
     __forceinline void SetSizeAndGrow(int n)
@@ -815,7 +815,7 @@ class hkpSingleShapeContainerD5E0 : public hkpShapeContainerD5E0
             m_pContainedShape->removeReference();
     }
 };
-// FUN_00d48fc0 - loads a Havok packfile/tagfile from a stream and dispatches
+// InitHkClass_hkViscousSurfaceModifierConstraintAtom_2 - loads a Havok packfile/tagfile from a stream and dispatches
 // on the format that was detected in it.
 extern void* DAT_01269b70;
 struct Hk48fc0_Bool
@@ -832,7 +832,7 @@ struct Hk48fc0_String
 {
     char* m_pText;
     void __thiscall FUN_00cb0a60();
-    void __thiscall FUN_00cb0c00();
+    void __thiscall ShadowLightShader_RecreateRendererData();
     Hk48fc0_String* __thiscall FUN_00cb0c10(const char* pText);
     int __thiscall Equals(const char* pText);
 };
@@ -862,8 +862,8 @@ struct Hk48fc0_Data
     void __thiscall FUN_00dc8080();
     void* __thiscall ForwardToReceiver(Hk48fc0_Contents* pOut);
 };
-void* __cdecl FUN_00dc32c0(void* pData, void* pAllocator, void* pLoader);
-int __cdecl FUN_00d48950(void* pObj, void* pArg1, void* pArg2, void* pArg3);
+void* __cdecl hkDataObjectUtil_toObjectWithRegistry(void* pData, void* pAllocator, void* pLoader);
+int __cdecl InitHkClass_hkStorageMeshShape_2(void* pObj, void* pArg1, void* pArg2, void* pArg3);
 void __cdecl FUN_00dc5d50(void* pArg1, void* pArg2, void* pArg3);
 static int Hk48fc0_ReadTagfile(Hk48fc0_Data* pObj, void* pError, void* pStream, void* pAllocator)
 {
@@ -871,7 +871,7 @@ static int Hk48fc0_ReadTagfile(Hk48fc0_Data* pObj, void* pError, void* pStream, 
     FUN_00dc5d50(&kBuf, &pStream, pObj);
     if (pError)
     {
-        if (FUN_00d48950(pObj, pError, DAT_01269b70, pAllocator) == 0)
+        if (InitHkClass_hkStorageMeshShape_2(pObj, pError, DAT_01269b70, pAllocator) == 0)
         {
             return 1;
         }
@@ -887,9 +887,9 @@ static void* Hk48fc0_LoadPackfile(void* pAllocator, void* pStream, Hk48fc0_Forma
         return 0;
     }
     FUN_00dc5d50(pAllocator, &pStream, &pFormat);
-    return FUN_00dc32c0(&pError, &pLoader, 0);
+    return hkDataObjectUtil_toObjectWithRegistry(&pError, &pLoader, 0);
 }
-void* __cdecl FUN_00d48fc0(void* pStream, void* pError, void* pAllocator, void* pLoader);
+void* __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_2(void* pStream, void* pError, void* pAllocator, void* pLoader);
 struct d20base
 {
     int f0;
@@ -1808,10 +1808,10 @@ class hkStringPtrD47F
 {
   public:
     const char* m_pcText;
-    void FUN_00cb0c00() throw();
+    void ShadowLightShader_RecreateRendererData() throw();
     ~hkStringPtrD47F()
     {
-        FUN_00cb0c00();
+        ShadowLightShader_RecreateRendererData();
     }
 };
 template <class T> class hkRefPtrD47F
@@ -2369,7 +2369,7 @@ struct FUN_00dd4bf0_Class
     void CopyFromSourceData(const Sub3*);
     void AssignFromSource(const FUN_00dd50f0_Class*);
     int ComputeRequiredSize(void*);
-    void* FUN_00dd4cb0(void*, void*, int);
+    void* hkpMoppCompiler_compile(void*, void*, int);
     void FUN_00dd4b00();
 };
 
@@ -2383,7 +2383,7 @@ struct Arg2Struct
 
     float FUN_00d54db0();
     float FUN_00d54dd0();
-    float FUN_00d54d70();
+    float hkpMoppCompilerInput_getAbsoluteFitToleranceOfTriangles();
     hkQuadReal* GetValue(hkQuadReal* out);
 };
 
@@ -2419,7 +2419,7 @@ __forceinline MyHkError& GetHkError()
 }
 
 // @f3 0x009e24a0
-// Proposed name (inferred, medium confidence): hkpMoppUtility::buildCodeInternal
+// name: inferred, medium confidence: hkpMoppUtility::buildCodeInternal
 namespace f3m_009e24a0 {
 struct SettingsVector { float x, y, z, w; };
 struct Sub3 {
@@ -2480,7 +2480,7 @@ public:
     virtual hkB isEnabled(int id);
 };
 extern ErrIface* DAT_010f3364;
-struct SearchIface { int FUN_009e2360(int flags, int* data, int size); };
+struct SearchIface { int hkArray_insertAt(int flags, int* data, int size); };
 }
 static __forceinline f3m_009e24a0::ErrIface& NativeError() { return *f3m_009e24a0::DAT_010f3364; }
 static __forceinline bool BoolValue(f3m_009e24a0::hkB value) { return value; }
@@ -2488,7 +2488,7 @@ static __forceinline void ConfigureTail(FUN_00dd5150_Class& settings, f3m_009e24
     if (noFirst || BoolValue(input->m_1e == 1))
         settings.f4 = 0.0f;
 }
-void* __cdecl FUN_00d54a40(void* arg0, void* arg1, Arg2Struct* arg2, ::SearchObject* arg3)
+void* __cdecl hkpMoppUtility_buildCodeInternal(void* arg0, void* arg1, Arg2Struct* arg2, ::SearchObject* arg3)
 {
     void* buffer;
     bool flag17;
@@ -2511,7 +2511,7 @@ void* __cdecl FUN_00d54a40(void* arg0, void* arg1, Arg2Struct* arg2, ::SearchObj
         f3m_009e24a0::Sub3 sub3;
         sub3.f0 = arg2->FUN_00d54db0();
         sub3.f1 = arg2->FUN_00d54dd0();
-        sub3.f2 = arg2->FUN_00d54d70();
+        sub3.f2 = arg2->hkpMoppCompilerInput_getAbsoluteFitToleranceOfTriangles();
         hkQuadReal tmp;
         const hkQuadReal* value = arg2->GetValue(&tmp);
         sub3.v.x = value->x;
@@ -2559,14 +2559,14 @@ void* __cdecl FUN_00d54a40(void* arg0, void* arg1, Arg2Struct* arg2, ::SearchObj
     f3m_009e24a0::hkB prevWarning = f3m_009e24a0::DAT_010f3364->isEnabled(0x7dd65995);
     NativeError().SetErrorCodeEnabled(0x7dd65995, false);
 
-    void* retVal = big_obj.FUN_00dd4cb0(arg0, buffer, size);
+    void* retVal = big_obj.hkpMoppCompiler_compile(arg0, buffer, size);
 
     f3m_009e24a0::DAT_010f3364->SetErrorCodeEnabled(0x7dd65995, prevWarning);
 
     f3m_009e24a0::SearchIface* s3 = reinterpret_cast<f3m_009e24a0::SearchIface*>(arg3);
     if (s3 != 0)
     {
-        s3->FUN_009e2360(0, struct4c.m_arr1_data, struct4c.m_arr1_size);
+        s3->hkArray_insertAt(0, struct4c.m_arr1_data, struct4c.m_arr1_size);
     }
 
     NativeStackArena* releaseArena = CurrentStackArena();

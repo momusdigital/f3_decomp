@@ -9,11 +9,11 @@
 struct ByteReader9380 {
     unsigned int offset;
     std::vector<char> data;
-    int FUN_00ba9380();
+    int CTreeFileAccess_PeekToken();
 };
 
 // pdb: CTreeFileAccess::PeekToken | FileAccess.obj | fnv360_0822_retail, call_gap, medium
-int ByteReader9380::FUN_00ba9380() {
+int ByteReader9380::CTreeFileAccess_PeekToken() {
     return *(int*)&data[offset];
 }
 
@@ -58,11 +58,11 @@ void FUN_00baab70(SortedEntry_aab70** first, SortedEntry_aab70** mid, SortedEntr
 }
 
 // @f3 0x00ba1ad0
-// Proposed name (inferred, low confidence): CWindEngine::SetNumWindMatrices
+// name: inferred, medium confidence (two separate readings agree): CWindEngine::SetNumWindMatrices
 class HeapAL_ba1 {
 public:
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern HeapAL_ba1 g_heapAL_ba1;
 
@@ -70,8 +70,8 @@ class Elem40AL_ba1 {
 public:
     Elem40AL_ba1();
     void FUN_00bc19e0();
-    static void* operator new[](unsigned int size) { return g_heapAL_ba1.FUN_0086b930(size); }
-    static void operator delete[](void* memory) { g_heapAL_ba1.FUN_0086ba60(memory); }
+    static void* operator new[](unsigned int size) { return g_heapAL_ba1.MemoryManager_Allocate(size); }
+    static void operator delete[](void* memory) { g_heapAL_ba1.MemoryManager_Deallocate(memory); }
     int unk00;
     int unk04;
     int unk08;
@@ -94,13 +94,13 @@ class ElemArrayAL_ba1 {
 public:
     unsigned short m_count;
     Elem40AL_ba1* m_items;
-    void FUN_00ba1ad0(unsigned short count);
+    void CWindEngine_SetNumWindMatrices(unsigned short count);
 };
 
-void ElemArrayAL_ba1::FUN_00ba1ad0(unsigned short count)
+void ElemArrayAL_ba1::CWindEngine_SetNumWindMatrices(unsigned short count)
 {
     if (m_count != count) {
-        g_heapAL_ba1.FUN_0086ba60(m_items);
+        g_heapAL_ba1.MemoryManager_Deallocate(m_items);
         m_count = count;
         m_items = new Elem40AL_ba1[count];
     }
@@ -111,7 +111,7 @@ void ElemArrayAL_ba1::FUN_00ba1ad0(unsigned short count)
 
 // @f3 0x00bb0ce0
 struct StoredPoint3 { float x, y, z; };
-class FloatWriter { public: void FUN_0058da30(float* value); };
+class FloatWriter { public: void std_vector_push_back(float* value); };
 class PointWriterOwner {
 public:
     unsigned int unk00;
@@ -163,14 +163,14 @@ public:
 // pdb params: pTangent
 void PointWriterOwner::FUN_00bb0ce0(const StoredPoint3* source) {
     StoredPoint3 local = { source->x, source->y, source->z };
-    writer.FUN_0058da30(&local.x);
-    writer.FUN_0058da30(&local.y);
-    writer.FUN_0058da30(&local.z);
+    writer.std_vector_push_back(&local.x);
+    writer.std_vector_push_back(&local.y);
+    writer.std_vector_push_back(&local.z);
 }
 
 // @f3 0x00bbdcb0
-// Proposed name (inferred, medium confidence): std::fill
-void __cdecl FUN_00bbdcb0(unsigned int* first, unsigned int* last, const unsigned int& value) {
+// name: inferred, medium confidence: std::fill
+void __cdecl std_fill_8(unsigned int* first, unsigned int* last, const unsigned int& value) {
     for (; first != last; ++first) *first = value;
 }
 
@@ -330,11 +330,11 @@ void __stdcall FUN_00bbad10(Holder_bbad10* self)
 }   // namespace f3m_00bbad10
 
 // @f3 0x00bb5830
-// Proposed name (inferred, medium confidence): std::vector::_Buy
+// name: inferred, medium confidence: std::vector::_Buy
 namespace f3m_00bb5830 {
 
-unsigned int __cdecl FUN_00bc5f00();
-int __cdecl FUN_00bb4760(unsigned int count, unsigned int base);
+unsigned int __cdecl std_vector__Xlen();
+int __cdecl std_allocator_allocate_7(unsigned int count, unsigned int base);
 
 struct FUN_00bb5830_Obj {
     int unk00;
@@ -342,10 +342,10 @@ struct FUN_00bb5830_Obj {
     int unk08;
     int unk0C;
 
-    unsigned char __thiscall FUN_00bb5830(unsigned int count);
+    unsigned char __thiscall std_vector__Buy_4(unsigned int count);
 };
 
-unsigned char __thiscall FUN_00bb5830_Obj::FUN_00bb5830(unsigned int count) {
+unsigned char __thiscall FUN_00bb5830_Obj::std_vector__Buy_4(unsigned int count) {
     unsigned int base = 0;
 
     this->unk04 = 0;
@@ -356,9 +356,9 @@ unsigned char __thiscall FUN_00bb5830_Obj::FUN_00bb5830(unsigned int count) {
         return 0;
 
     if (count > 0x5555555)
-        base = FUN_00bc5f00();
+        base = std_vector__Xlen();
 
-    int result = FUN_00bb4760(count, base);
+    int result = std_allocator_allocate_7(count, base);
     this->unk04 = result;
     this->unk08 = result;
     this->unk0C = count * 0x30 + result;
@@ -368,6 +368,7 @@ unsigned char __thiscall FUN_00bb5830_Obj::FUN_00bb5830(unsigned int count) {
 }   // namespace f3m_00bb5830
 
 // @f3 0x00baad80
+// name: medium confidence, the symbol link and a separate reading agree
 #include <algorithm>
 #include <utility>
 namespace f3m_00baad80 {
@@ -401,7 +402,7 @@ void FUN_00baac90(EP* a, EP* b, EP* c, PriorityGreater_aad80 p);
 
 // pdb: std::_Unguarded_partition<CIdvBranch * *,CBranchVolumeSorter> | Branch.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: _First, _Last, _Pred
-std::pair<EP*, EP*> FUN_00baad80(EP* _First, EP* _Last, PriorityGreater_aad80 _Pred)
+std::pair<EP*, EP*> std__Unguarded_partition(EP* _First, EP* _Last, PriorityGreater_aad80 _Pred)
 {
     EP* _Mid = _First + (_Last - _First) / 2;
     FUN_00baac90(_First, _Mid, _Last - 1, _Pred);
@@ -455,6 +456,7 @@ std::pair<EP*, EP*> FUN_00baad80(EP* _First, EP* _Last, PriorityGreater_aad80 _P
 }   // namespace f3m_00baad80
 
 // @f3 0x00ba0230
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned char DAT_00ea6e80[];
 extern unsigned char DAT_00ea6c80[];
 extern unsigned char DAT_00ea6d80[];
@@ -579,7 +581,7 @@ __forceinline void codeBits(const Code& entry) {
 
 };
 // pdb: compress_block | trees.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: send_all_trees)
-static void FUN_00ba0230(Stream* s,Code* literal,Code* distance) {
+static void compress_block(Stream* s,Code* literal,Code* distance) {
  unsigned int i=0;
  if(s->unk1698!=0)do {
   unsigned int dist=s->unk169c[i];
@@ -611,7 +613,7 @@ static void FUN_00ba0230(Stream* s,Code* literal,Code* distance) {
  s->unk16ac=literal[256].len;
 }
 Stream* volatile inputStream;Code* volatile literalCodes;Code* volatile distanceCodes;
-void caller_of_FUN_00ba0230() {FUN_00ba0230(inputStream,literalCodes,distanceCodes);}
+void caller_of_FUN_00ba0230() {compress_block(inputStream,literalCodes,distanceCodes);}
 }   // namespace f3m_00ba0230
 
 // @f3 0x00ba26e0
@@ -667,7 +669,7 @@ struct HelperC780
 {
     void* FUN_00ba1ba0(float, float);
 };
-void __cdecl FUN_00ba14c0(float, unsigned short, float, float, float, float, float*, float*, short*, short*);
+void __cdecl CSpeedTreeRT_GetTransitionValues(float, unsigned short, float, float, float, float, float*, float*, short*, short*);
 struct BlockC4
 {
     unsigned int unk000;
@@ -813,13 +815,13 @@ struct TreeC4
     unsigned char unk06e;
     unsigned char unk06f;
     int data;
-    void FUN_00ba26e0(OutC4* out);
+    void CSpeedTreeRT_GetSimpleBillboardGeometry(OutC4* out);
 };
-// Fills OutC4 from the speed tree: computes weight from FUN_00ba14c0, sets active flags, data/value pointers and list endpoints.
+// Fills OutC4 from the speed tree: computes weight from CSpeedTreeRT_GetTransitionValues, sets active flags, data/value pointers and list endpoints.
 // @fnv 0x00b0c4f0
 // pdb: CSpeedTreeRT::GetSimpleBillboardGeometry | SpeedTreeRT.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: sGeometry
-void TreeC4::FUN_00ba26e0(OutC4* out)
+void TreeC4::CSpeedTreeRT_GetSimpleBillboardGeometry(OutC4* out)
 {
     if (DAT_01178274)
     {
@@ -829,7 +831,7 @@ void TreeC4::FUN_00ba26e0(OutC4* out)
         short h = -1;
         short a = -1;
         float f, eb, cf, q;
-        FUN_00ba14c0(((FUN_00b08440_shell*)this)->FUN_00b08440(), p, x, z, y, (float)mode, &s, &i, &h, &a);
+        CSpeedTreeRT_GetTransitionValues(((FUN_00b08440_shell*)this)->FUN_00b08440(), p, x, z, y, (float)mode, &s, &i, &h, &a);
         out->weight = -1.0f;
         if (h == p - 1)
             out->weight = s;
@@ -1009,7 +1011,7 @@ typedef struct internal_state {
 
 static unsigned bi_reverse(unsigned code, int len);
 
-static void FUN_00b9f6e0(deflate_state* s, ct_data* tree, int k)
+static void pqdownheap_2(deflate_state* s, ct_data* tree, int k)
 {
     int v = s->heap[k];
     int j = k << 1;  
@@ -1029,7 +1031,7 @@ static void FUN_00b9f6e0(deflate_state* s, ct_data* tree, int k)
     s->heap[k] = v;
 }
 
-static void FUN_00b9f7b0(deflate_state* s, tree_desc* desc)
+static void gen_bitlen_2(deflate_state* s, tree_desc* desc)
 {
     ct_data *tree        = desc->dyn_tree;
     int max_code         = desc->max_code;
@@ -1141,11 +1143,11 @@ static void build_tree(deflate_state* s, tree_desc* desc)
     }
     desc->max_code = max_code;
 
-    for (n = s->heap_len/2; n >= 1; n--) FUN_00b9f6e0(s, tree, n);
+    for (n = s->heap_len/2; n >= 1; n--) pqdownheap_2(s, tree, n);
 
     node = elems;              
     do {
-        { n = s->heap[1]; s->heap[1] = s->heap[s->heap_len--]; FUN_00b9f6e0(s, tree, 1); }  
+        { n = s->heap[1]; s->heap[1] = s->heap[s->heap_len--]; pqdownheap_2(s, tree, 1); }  
         m = s->heap[1]; 
 
         s->heap[--(s->heap_max)] = n; 
@@ -1157,13 +1159,13 @@ static void build_tree(deflate_state* s, tree_desc* desc)
         tree[n].dl.dad = tree[m].dl.dad = (ush)node;
 
         s->heap[1] = node++;
-        FUN_00b9f6e0(s, tree, 1);
+        pqdownheap_2(s, tree, 1);
 
     } while (s->heap_len >= 2);
 
     s->heap[--(s->heap_max)] = s->heap[1];
 
-    FUN_00b9f7b0(s, (tree_desc *)desc);
+    gen_bitlen_2(s, (tree_desc *)desc);
 
     FUN_00ba08d0 ((ct_data *)tree, max_code, s->bl_count);
 }
@@ -1401,7 +1403,8 @@ static const ct_data static_ltree[288] = {
 {{163},{  8}}, {{ 99},{  8}}, {{227},{  8}}
 };
 // pdb: bi_flush | trees.obj | fnv360_0822_retail, call_dedup, low
-static void FUN_00ba06d0(deflate_state* s)
+// name: medium confidence, the symbol link and a separate reading agree
+static void bi_flush(deflate_state* s)
 {
     if (s->bi_valid == 16) {
         s->pending_buf[s->pending++] = (uch)((s->bi_buf) & 0xff);
@@ -1445,7 +1448,7 @@ void __cdecl _tr_align(deflate_state* s)
         s->bi_valid += len;
     }
 }
-FUN_00ba06d0(s);
+bi_flush(s);
 if (1 + s->last_eob_len + 10 - s->bi_valid < 9) {
 {
     int len = 3;
@@ -1475,7 +1478,7 @@ if (1 + s->last_eob_len + 10 - s->bi_valid < 9) {
         s->bi_valid += len;
     }
 }
-FUN_00ba06d0(s);
+bi_flush(s);
 }
 s->last_eob_len = 7;
 }
@@ -1483,6 +1486,7 @@ s->last_eob_len = 7;
 }   // namespace f3m_00ba0cd0
 
 // @f3 0x00ba0ec0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00ba0ec0 {
 /* zlib.h -- interface of the 'zlib' general purpose compression library
   version 1.2.1, November 17th, 2003
@@ -1767,7 +1771,7 @@ static static_tree_desc  static_d_desc =
 static static_tree_desc  static_bl_desc =
 {(const ct_data *)0, extra_blbits, 0,   19, 7};
 
-static void FUN_00b9f670     (deflate_state *s);
+static void init_block     (deflate_state *s);
 static void pqdownheap     (deflate_state *s, ct_data *tree, int k);
 static void gen_bitlen     (deflate_state *s, tree_desc *desc);
 static void gen_codes      (ct_data *tree, int max_code, ushf *bl_count);
@@ -1775,14 +1779,14 @@ static void build_tree     (deflate_state *s, tree_desc *desc);
 static void scan_tree      (deflate_state *s, ct_data *tree, int max_code);
 static void send_tree      (deflate_state *s, ct_data *tree, int max_code);
 static int  build_bl_tree  (deflate_state *s);
-static void FUN_00b9ffd0 (deflate_state *s, int lcodes, int dcodes, int blcodes);
-static void FUN_00ba0230 (deflate_state *s, ct_data *ltree, ct_data *dtree);
-static void FUN_00ba0640  (deflate_state *s);
+static void send_all_trees (deflate_state *s, int lcodes, int dcodes, int blcodes);
+static void compress_block (deflate_state *s, ct_data *ltree, ct_data *dtree);
+static void set_data_type  (deflate_state *s);
 static unsigned bi_reverse (unsigned value, int length);
-static void FUN_00ba0750      (deflate_state *s);
+static void bi_windup      (deflate_state *s);
 static void copy_block     (deflate_state *s, charf *buf, unsigned len, int header);
 
-static void FUN_00b9f670(deflate_state *s)
+static void init_block(deflate_state *s)
 {
     int n; 
 
@@ -2059,7 +2063,7 @@ static int build_bl_tree(deflate_state *s)
     return max_blindex;
 }
 
-static void FUN_00b9ffd0(deflate_state *s, int lcodes, int dcodes, int blcodes) 
+static void send_all_trees(deflate_state *s, int lcodes, int dcodes, int blcodes) 
 {
     int rank;                    
 
@@ -2092,14 +2096,14 @@ void _tr_stored_block(deflate_state *s, charf *buf, ulg stored_len, int eof)
 
 // pdb: _tr_flush_block | trees.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: s, buf, stored_len, eof
-void FUN_00ba0ec0(deflate_state *s, charf *buf, ulg stored_len, int eof)
+void _tr_flush_block(deflate_state *s, charf *buf, ulg stored_len, int eof)
 {
     ulg opt_lenb, static_lenb; 
     int max_blindex = 0;  
 
     if (s->level > 0) {
 
-        if (s->data_type == 2) FUN_00ba0640(s);
+        if (s->data_type == 2) set_data_type(s);
 
         build_tree(s, (tree_desc *)(&(s->l_desc)));
 
@@ -2124,25 +2128,25 @@ void FUN_00ba0ec0(deflate_state *s, charf *buf, ulg stored_len, int eof)
     } else if (static_lenb == opt_lenb) {
 
         { int len = 3; if (s->bi_valid > (int)(8 * 2*sizeof(char)) - len) { int val = (1<<1)+eof; s->bi_buf |= (val << s->bi_valid); { {s->pending_buf[s->pending++] = ((uch)((s->bi_buf) & 0xff));}; {s->pending_buf[s->pending++] = ((uch)((ush)(s->bi_buf) >> 8));}; }; s->bi_buf = (ush)val >> ((8 * 2*sizeof(char)) - s->bi_valid); s->bi_valid += len - (8 * 2*sizeof(char)); } else { s->bi_buf |= ((1<<1)+eof) << s->bi_valid; s->bi_valid += len; }};
-        FUN_00ba0230(s, (ct_data *)DAT_00ea6788, (ct_data *)DAT_00ea6c08);
+        compress_block(s, (ct_data *)DAT_00ea6788, (ct_data *)DAT_00ea6c08);
 
     } else {
         { int len = 3; if (s->bi_valid > (int)(8 * 2*sizeof(char)) - len) { int val = (2<<1)+eof; s->bi_buf |= (val << s->bi_valid); { {s->pending_buf[s->pending++] = ((uch)((s->bi_buf) & 0xff));}; {s->pending_buf[s->pending++] = ((uch)((ush)(s->bi_buf) >> 8));}; }; s->bi_buf = (ush)val >> ((8 * 2*sizeof(char)) - s->bi_valid); s->bi_valid += len - (8 * 2*sizeof(char)); } else { s->bi_buf |= ((2<<1)+eof) << s->bi_valid; s->bi_valid += len; }};
-        FUN_00b9ffd0(s, s->l_desc.max_code+1, s->d_desc.max_code+1,
+        send_all_trees(s, s->l_desc.max_code+1, s->d_desc.max_code+1,
                        max_blindex+1);
-        FUN_00ba0230(s, (ct_data *)s->dyn_ltree, (ct_data *)s->dyn_dtree);
+        compress_block(s, (ct_data *)s->dyn_ltree, (ct_data *)s->dyn_dtree);
 
     }
 
-    FUN_00b9f670(s);
+    init_block(s);
 
     if (eof) {
-        FUN_00ba0750(s);
+        bi_windup(s);
 
     }
 }
 
-static void FUN_00ba0230(deflate_state *s, ct_data *ltree, ct_data *dtree)
+static void compress_block(deflate_state *s, ct_data *ltree, ct_data *dtree)
 {
     unsigned dist;      
     int lc;             
@@ -2186,7 +2190,7 @@ static void FUN_00ba0230(deflate_state *s, ct_data *ltree, ct_data *dtree)
 }
 
 // pdb: set_data_type | trees.obj | tesv_win, call_seq, medium
-static void FUN_00ba0640(deflate_state *s)
+static void set_data_type(deflate_state *s)
 {
     int n = 0;
     unsigned ascii_freq = 0;
@@ -2208,7 +2212,7 @@ static unsigned bi_reverse(unsigned code, int len)
 }
 
 // pdb: bi_windup | trees.obj | tesv_win, call_seq, medium
-static void FUN_00ba0750(deflate_state *s)
+static void bi_windup(deflate_state *s)
 {
     if (s->bi_valid > 8) {
         { {s->pending_buf[s->pending++] = ((uch)((s->bi_buf) & 0xff));}; {s->pending_buf[s->pending++] = ((uch)((ush)(s->bi_buf) >> 8));}; };
@@ -2222,7 +2226,7 @@ static void FUN_00ba0750(deflate_state *s)
 
 static void copy_block(deflate_state *s, charf    *buf, unsigned len, int      header)
 {
-    FUN_00ba0750(s);        
+    bi_windup(s);        
     s->last_eob_len = 8; 
 
     if (header) {
@@ -2401,12 +2405,12 @@ struct CB28
     unsigned short count;
     unsigned short unk2a;
     LodB28* lods;
-    void FUN_00bb3070();
+    void CLeafGeometry_FreeLODDataArrays();
 };
 // Frees the twelve heap buffers of each of the count LOD entries and nulls the pointers.
 // @fnv 0x00b28ed0
 // pdb: CLeafGeometry::FreeLODDataArrays | LeafGeometry.obj | fnv360_0822_retail, call_seq, medium
-void CB28::FUN_00bb3070()
+void CB28::CLeafGeometry_FreeLODDataArrays()
 {
     if (lods && count)
     {
@@ -2442,7 +2446,7 @@ void CB28::FUN_00bb3070()
 }   // namespace f3m_00bb3070
 
 // @f3 0x00bae3d0
-// Proposed name (inferred, medium confidence): CLightingEngine::CLightingEngine
+// name: inferred, medium confidence: CLightingEngine::CLightingEngine
 #include <string.h>
 namespace f3m_00bae3d0 {
 namespace fo3_00bae3d0 {
@@ -2473,12 +2477,12 @@ struct FUN_00bae3d0_cls
     int unk74;
     int unk78;
     FUN_00bae3d0_Params m_7c;
-    FUN_00bae3d0_cls* FUN_00bae3d0();
+    FUN_00bae3d0_cls* CLightingEngine_Constructor();
 };
 
 // Initializes the object's fields and copies three default parameter blocks into m_04, m_3c, and m_7c.
 // @fnv 0x00b29fd0
-FUN_00bae3d0_cls* FUN_00bae3d0_cls::FUN_00bae3d0()
+FUN_00bae3d0_cls* FUN_00bae3d0_cls::CLightingEngine_Constructor()
 {
     unk00 = 0;
     unk38 = 0;
@@ -2554,7 +2558,7 @@ struct UIntVector {
  unsigned int capacity() const { return _Myfirst == 0 ? 0 : _Myend - _Myfirst; }
  void FUN_00bab240();
  unsigned int* FUN_00bab280(unsigned int*,unsigned int*,unsigned int*);
- bool FUN_00baf7a0(unsigned int);
+ bool std_vector__Buy(unsigned int);
  UIntVector& FUN_00bafd80(const UIntVector&);
 };
 // pdb: std::_Move<std::vector<unsigned short,std::allocator<unsigned short> > *,std::vector<unsigned short,std::allocator<unsigned short> > *> | IndexedGeometry.obj | fnv360_0822_retail, call_gap, low
@@ -2571,7 +2575,7 @@ UIntVector& UIntVector::FUN_00bafd80(const UIntVector& r) {
    _Mylast = FUN_00bab280(split,r._Mylast,_Mylast);
   } else {
    if (_Myfirst != 0) ::operator delete(_Myfirst);
-   if (FUN_00baf7a0(r.size())) _Mylast = FUN_00bab280(r._Myfirst,r._Mylast,_Myfirst);
+   if (std_vector__Buy(r.size())) _Mylast = FUN_00bab280(r._Myfirst,r._Mylast,_Myfirst);
   }
  }
  return *this;
@@ -2595,11 +2599,11 @@ struct UIntVector
     void FUN_00bab240();
     unsigned int* FUN_00bab280(unsigned int*, unsigned int*, unsigned int*);
     bool FUN_004315d0(unsigned int);
-    UIntVector& FUN_00bb6160(const UIntVector& source);
+    UIntVector& std_vector_OperatorAssign_6(const UIntVector& source);
 };
 // pdb: std::vector<float,std::allocator<float> >::operator= | FrondEngine.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: _Right
-UIntVector& UIntVector::FUN_00bb6160(const UIntVector& source)
+UIntVector& UIntVector::std_vector_OperatorAssign_6(const UIntVector& source)
 {
     if (this != &source)
     {
@@ -2631,17 +2635,17 @@ UIntVector& UIntVector::FUN_00bb6160(const UIntVector& source)
 }   // namespace f3m_00bb6160
 
 // @f3 0x00bb95b0
-// Proposed name (inferred, low confidence): std::_Unguarded_partition
+// name: inferred, medium confidence (two separate readings agree): std::_Unguarded_partition
 namespace f3m_00bb95b0 {
 struct Entry_bb95b0 { unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20; float priority; unsigned int unk28,unk2c; };
-extern void __cdecl FUN_00bb9080(Entry_bb95b0*,Entry_bb95b0*,Entry_bb95b0*,int);
+extern void __cdecl std__Median(Entry_bb95b0*,Entry_bb95b0*,Entry_bb95b0*,int);
 extern void __cdecl FUN_00bb6600(Entry_bb95b0*,Entry_bb95b0*);
 struct Pred_bb95b0 { bool operator()(const Entry_bb95b0& a,const Entry_bb95b0& b) const { return a.priority > b.priority; } };
-void __cdecl FUN_00bb95b0(Entry_bb95b0** result,Entry_bb95b0* first,Entry_bb95b0* last,int comp)
+void __cdecl std__Unguarded_partition_2(Entry_bb95b0** result,Entry_bb95b0* first,Entry_bb95b0* last,int comp)
 {
  Pred_bb95b0 pred;
  Entry_bb95b0* mid=first+(last-first)/2;
- FUN_00bb9080(first,mid,last-1,comp);
+ std__Median(first,mid,last-1,comp);
  Entry_bb95b0* left=mid;
  Entry_bb95b0* right=mid+1;
  while (first<left && !pred(*(left-1),*left) && !pred(*left,*(left-1))) --left;
@@ -2683,16 +2687,16 @@ void __cdecl FUN_00bb95b0(Entry_bb95b0** result,Entry_bb95b0* first,Entry_bb95b0
 }   // namespace f3m_00bb95b0
 
 // @f3 0x00bafc60
-// Proposed name (inferred, low confidence): std::vector<>::operator=
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::operator=
 #include <vector>
 #include <algorithm>
 namespace f3m_00bafc60 {
 class WordVector0590 : public std::vector<unsigned short>
 {
 public:
-    WordVector0590& FUN_00bafc60(const WordVector0590& _Right);
+    WordVector0590& std_vector_OperatorAssign(const WordVector0590& _Right);
 };
-WordVector0590& WordVector0590::FUN_00bafc60(const WordVector0590& _Right)
+WordVector0590& WordVector0590::std_vector_OperatorAssign(const WordVector0590& _Right)
 {
     if (this != &_Right)
     {
@@ -2728,9 +2732,9 @@ WordVector0590& WordVector0590::FUN_00bafc60(const WordVector0590& _Right)
 // @f3 0x00baf7f0
 namespace f3m_00baf7f0 {
 void __cdecl FUN_00401010(void* memory);
-__declspec(noreturn) void __cdecl FUN_00bc5f00();
+__declspec(noreturn) void __cdecl std_vector__Xlen();
 unsigned int* __cdecl FUN_00bbdbe0(unsigned int count, const void* hint);
-void __cdecl FUN_00bbdcb0(unsigned int* first, unsigned int* last, const unsigned int& value);
+void __cdecl std_fill_8(unsigned int* first, unsigned int* last, const unsigned int& value);
 unsigned int* __cdecl FUN_00ba2d80(unsigned int* first, unsigned int* last, unsigned int* end);
 struct WordIterator580 { void* container; unsigned int* pointer; };
 struct WordVector580 {
@@ -2741,7 +2745,7 @@ struct WordVector580 {
     unsigned int size() const { return first == 0 ? 0 : last - first; }
     unsigned int capacity() const { return first == 0 ? 0 : end - first; }
     unsigned int* FUN_00bab280(unsigned int*, unsigned int*, unsigned int*);
-    unsigned int* FUN_00bab360(unsigned int*, unsigned int, const unsigned int&);
+    unsigned int* std_vector__Ufill_2(unsigned int*, unsigned int, const unsigned int&);
     void FUN_00baf7f0(WordIterator580 where, unsigned int count, const unsigned int& value);
 };
 // pdb: std::vector<int,std::allocator<int> >::reserve | Branch.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
@@ -2751,14 +2755,14 @@ void WordVector580::FUN_00baf7f0(WordIterator580 where, unsigned int count, cons
     unsigned int temporary = value;
     unsigned int capacityValue = capacity();
     if (count == 0) ;
-    else if (0x3fffffffU - size() < count) FUN_00bc5f00();
+    else if (0x3fffffffU - size() < count) std_vector__Xlen();
     else if (capacityValue < size() + count) {
         capacityValue = 0x3fffffffU - capacityValue / 2 < capacityValue ? 0 : capacityValue + capacityValue / 2;
         if (capacityValue < size() + count) capacityValue = size() + count;
         unsigned int* newVector = FUN_00bbdbe0(capacityValue, 0);
         unsigned int* ptr = newVector;
         ptr = FUN_00bab280(first, where.pointer, newVector);
-        ptr = FUN_00bab360(ptr, count, temporary);
+        ptr = std_vector__Ufill_2(ptr, count, temporary);
         FUN_00bab280(where.pointer, last, ptr);
         count += size();
         if (first != 0) FUN_00401010(first);
@@ -2767,14 +2771,14 @@ void WordVector580::FUN_00baf7f0(WordIterator580 where, unsigned int count, cons
         first = newVector;
     } else if ((unsigned int)(last - where.pointer) < count) {
         FUN_00bab280(where.pointer, last, where.pointer + count);
-        FUN_00bab360(last, count - (last - where.pointer), temporary);
+        std_vector__Ufill_2(last, count - (last - where.pointer), temporary);
         last += count;
-        FUN_00bbdcb0(where.pointer, last - count, temporary);
+        std_fill_8(where.pointer, last - count, temporary);
     } else {
         unsigned int* oldEnd = last;
         last = FUN_00bab280(oldEnd - count, oldEnd, last);
         FUN_00ba2d80(where.pointer, oldEnd - count, oldEnd);
-        FUN_00bbdcb0(where.pointer, where.pointer + count, temporary);
+        std_fill_8(where.pointer, where.pointer + count, temporary);
     }
 }
 }   // namespace f3m_00baf7f0
@@ -2786,12 +2790,12 @@ void WordVector580::FUN_00baf7f0(WordIterator580 where, unsigned int count, cons
 namespace f3m_00bbfa10 {
 struct Vec3 { float x,y,z; Vec3(float a,float b,float c):x(a),y(b),z(c){} };
 struct Matrix { float a,b,c,d,e,f,g,h,i; Matrix():a(1),b(0),c(0),d(0),e(1),f(0),g(0),h(0),i(1){} };
-struct Generator { unsigned a,b,c,d,e,f,g,h,i,j; void FUN_00bc4b70(unsigned); float FUN_00bc4b40(float,float); };
-struct System { void FUN_00bb2a70(unsigned); void FUN_00baf1d0(int); };
-struct FUN_00babd50 { int a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p; FUN_00babd50(int); void FUN_00bacd10(unsigned,float,int,void*,float,float,Matrix*,Vec3*,System*,Vec3*,float,unsigned,float); };
+struct Generator { unsigned a,b,c,d,e,f,g,h,i,j; void CIdvRandom_Reseed(unsigned); float CIdvRandom_GetUniform(float,float); };
+struct System { void CIndexedGeometry_SetNumLodLevels(unsigned); void FUN_00baf1d0(int); };
+struct FUN_00babd50 { int a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p; FUN_00babd50(int); void CIdvBranch_Compute(unsigned,float,int,void*,float,float,Matrix*,Vec3*,System*,Vec3*,float,unsigned,float); };
 struct Elem { int a,b,c,d; Elem(); ~Elem(); };
 struct Record {float f00; float f04; float f08; float f0c; float f10; float f14; float f18; float f1c; float f20; float f24; float f28; float f2c; float f30; float f34; float f38; float f3c; float f40; float f44; float f48; float f4c; float f50;};
-extern float DAT_00db38b8; extern bool DAT_01068b30; extern int DAT_01068b34; extern int* DAT_011782b0; extern unsigned DAT_011782b8; extern std::vector<void*> DAT_011782d4; void FUN_00bab300();
+extern float DAT_00db38b8; extern bool DAT_01068b30; extern int DAT_01068b34; extern int* DAT_011782b0; extern unsigned DAT_011782b8; extern std::vector<void*> DAT_011782d4; void CIdvBranch_BuildBranchVector();
 struct Owner {
 int unk00;
 int unk04;
@@ -2837,30 +2841,30 @@ int unke4;
 int unke8;
 int unkec;
 int global;
-void FUN_00bbf090(); void FUN_00bbed60(float); void FUN_00bbfa10(float);
+void CTreeEngine_BuildBranchLods(); void CTreeEngine_BuildLeafLods(float); void CTreeEngine_Compute(float);
 };
 // pdb: CTreeEngine::Compute | TreeEngine.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: fLeafSizeIncreaseFactor
-void Owner::FUN_00bbfa10(float dt) {
+void Owner::CTreeEngine_Compute(float dt) {
  DAT_01068b30 = !mode;
  engine = new FUN_00babd50(0);
  if (!mode) elems = new Elem[count];
  DAT_01068b34 = global;
- FUN_00bab300();
+ CIdvBranch_BuildBranchVector();
  DAT_011782b0 = &shared;
  for (unsigned i=0; i<pointers.size(); ++i) { void* value=pointers[i]; DAT_011782d4.push_back(value); }
- rng.FUN_00bc4b70(seed);
- float random = rng.FUN_00bc4b40(scale-spread, scale+spread);
+ rng.CIdvRandom_Reseed(seed);
+ float random = rng.CIdvRandom_GetUniform(scale-spread, scale+spread);
  srand(cseed);
  if (scale > 0) for (unsigned i=0; i<records.size(); ++i) { Record& r=records[i]; r.f48=r.f3c*scale; r.f4c=r.f40*scale; }
- rng.FUN_00bc4b70(seed);
- system->FUN_00bb2a70(count70);
+ rng.CIdvRandom_Reseed(seed);
+ system->CIndexedGeometry_SetNumLodLevels(count70);
  system->FUN_00baf1d0(0);
  Vec3 direction(0,0,1); Matrix rotation;
  DAT_011782b8=seed;
- engine->FUN_00bacd10(seed,random,0,&unk04,0,0,&rotation,&direction,system,&pos,1,seed,DAT_00db38b8);
- FUN_00bbf090();
- if (!mode) FUN_00bbed60(dt);
+ engine->CIdvBranch_Compute(seed,random,0,&unk04,0,0,&rotation,&direction,system,&pos,1,seed,DAT_00db38b8);
+ CTreeEngine_BuildBranchLods();
+ if (!mode) CTreeEngine_BuildLeafLods(dt);
  srand((unsigned)_time64(0));
 }
 }   // namespace f3m_00bbfa10
@@ -2904,7 +2908,7 @@ std::vector<float> vd8;
 std::vector<float> ve8;
 std::vector<float> vf8;
 std::vector<char> v108;
-short FUN_00ba29a0(unsigned short); void* FUN_00ba2a00(unsigned short); void* FUN_00baecf0(unsigned short);
+short FUN_00ba29a0(unsigned short); void* CIndexedGeometry_GetNumStrips(unsigned short); void* FUN_00baecf0(unsigned short);
 };
 struct Tree {
 unsigned int unk00;
@@ -2987,12 +2991,12 @@ unsigned int unk10;
 unsigned int unk14;
 unsigned int unk18;
 float a,b,c,d; unsigned int unk2c,unk30; Override* overrideData; unsigned int unk38,unk3c,unk40; unsigned char blend; unsigned int unk48,unk4c,unk50,unk54,unk58,unk5c; Geometry* geometry;
-unsigned short FUN_00ba1f20(float); void FUN_00ba4bd0(Output*,short); };
-struct Logger { void FUN_0042f100(const char*,int); }; extern Logger DAT_01068a70; extern char str_00ea72a0[]; extern unsigned char DAT_01178274;
-void __cdecl FUN_00ba14c0(float,unsigned short,float,float,float,float,float*,float*,short*,float*);
+unsigned short CSpeedTreeRT_GetDiscreteFrondLodLevel(float); void CSpeedTreeRT_GetFrondGeometry(Output*,short); };
+struct Logger { void std_basic_string_assign_2(const char*,int); }; extern Logger DAT_01068a70; extern char str_00ea72a0[]; extern unsigned char DAT_01178274;
+void __cdecl CSpeedTreeRT_GetTransitionValues(float,unsigned short,float,float,float,float,float*,float*,short*,float*);
 // pdb: CSpeedTreeRT::GetFrondGeometry | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: sGeometry, sOverrideLodValue
-void Owner::FUN_00ba4bd0(Output* out,short level) {
+void Owner::CSpeedTreeRT_GetFrondGeometry(Output* out,short level) {
 if(geometry) {
 unsigned short& vertices=out->vertices; vertices=(unsigned short)(geometry->v68.size()/3);
 out->positions=geometry->v58.empty()?0:&geometry->v58[0];
@@ -3004,27 +3008,28 @@ out->tangents=geometry->vb8.empty()?0:&geometry->vb8[0];
 out->attr1=geometry->ve8.empty()?0:&geometry->ve8[0];
 out->attr2=geometry->vf8.empty()?0:&geometry->vf8[0];
 out->bytes=geometry->v108.empty()?0:&geometry->v108[0];
-unsigned short index=level==-1?FUN_00ba1f20(-1.0f):level;
+unsigned short index=level==-1?CSpeedTreeRT_GetDiscreteFrondLodLevel(-1.0f):level;
 out->level=(short)index;
 out->count=geometry->FUN_00ba29a0(index);
-out->data=geometry->FUN_00ba2a00(index);
+out->data=geometry->CIndexedGeometry_GetNumStrips(index);
 out->extra=geometry->FUN_00baecf0(index);
 if(DAT_01178274) {
 unsigned short count=tree->levels+1;
 float weightA=-1.0f,weightB,aux;
 short selectedA=-1;
 float distance=overrideData?overrideData->distance:tree->distance; weightB=(float)blend;
-FUN_00ba14c0(distance,count,a,d,b,weightB,&weightA,&aux,&selectedA,&distance);
+CSpeedTreeRT_GetTransitionValues(distance,count,a,d,b,weightB,&weightA,&aux,&selectedA,&distance);
 if(selectedA==count-2) out->blend=weightA;
 else if(selectedA==count-1) {out->blend=255.0f;out->level=-1;}
 else out->blend=weightB;
 } else out->blend=(float)blend;
-} else DAT_01068a70.FUN_0042f100(str_00ea72a0,0x44);
+} else DAT_01068a70.std_basic_string_assign_2(str_00ea72a0,0x44);
 }
 }
 }   // namespace f3m_00ba4bd0
 
 // @f3 0x00bb4860
+// name: medium confidence, the symbol link and a separate reading agree
 #include <vector>
 extern float FUN_00e09708;
 namespace f3m_00bb4860 {
@@ -3032,11 +3037,11 @@ struct V5 { float x,y,z; V5 operator-(const V5& b) const { V5 v={x-b.x,y-b.y,z-b
 struct P56 : V5 { int u0c,u10,u14,u18,u1c,u20,u24,u28,u2c,u30,u34; };
 struct Record48 { std::vector<P56> points; float length,half; unsigned char style; float offset,scaled; int u24,u28,u2c; unsigned int FUN_00bb4600(); };
 struct Style44 { int u00,u04,u08,u0c,u10,u14,u18; float factor,mult,low,high; };
-struct Random5 { Random5() { FUN_00bc4c50(); } ~Random5() { FUN_00a29680(); } void FUN_00bc4c50(); void FUN_00a29680(); float FUN_00bc4b40(float,float); };
-struct Target5 { int u00,u04; std::vector<Record48> records; int u18,u1c,u20,u24,u28,u2c,u30,u34,u38,u3c; std::vector<Style44> styles; void FUN_00bb4860(float); };
+struct Random5 { Random5() { FUN_00bc4c50(); } ~Random5() { TESFullName_ClearDataComponent(); } void FUN_00bc4c50(); void TESFullName_ClearDataComponent(); float CIdvRandom_GetUniform(float,float); };
+struct Target5 { int u00,u04; std::vector<Record48> records; int u18,u1c,u20,u24,u28,u2c,u30,u34,u38,u3c; std::vector<Style44> styles; void CFrondEngine_EndGuide(float); };
 // pdb: CFrondEngine::EndGuide | FrondEngine.obj | fnv360_0721_beta, objrun_prop, low
 // pdb params: fLodSizeScalar
-void Target5::FUN_00bb4860(float scale) {
+void Target5::CFrondEngine_EndGuide(float scale) {
  Record48& r=records[records.size()-1];
  unsigned i=0;
  for(;i<r.FUN_00bb4600()-1;++i) {
@@ -3046,10 +3051,10 @@ void Target5::FUN_00bb4860(float scale) {
  Random5 rng;
  if(styles.size()==0) { records[i].style=0; r.half=r.length*0.5; r.offset=0.0f; }
  else {
-  r.style=(unsigned int)rng.FUN_00bc4b40(0.0f,FUN_00e09708)%styles.size();
+  r.style=(unsigned int)rng.CIdvRandom_GetUniform(0.0f,FUN_00e09708)%styles.size();
   r.half=styles[r.style].factor*r.length*0.5;
   r.half*=styles[r.style].mult;
-  r.offset=rng.FUN_00bc4b40(styles[r.style].low,styles[r.style].high);
+  r.offset=rng.CIdvRandom_GetUniform(styles[r.style].low,styles[r.style].high);
   if(records.size()&1) r.offset*=-1.0;
  }
  double factor=*(float*)&scale; r.scaled=factor*(*(float*)&r.length);
@@ -3059,10 +3064,10 @@ void Target5::FUN_00bb4860(float scale) {
 // @f3 0x00ba4820
 #include <vector>
 extern unsigned char DAT_01178274;
-struct Log4820 { void FUN_0042f100(const char*, int); };
+struct Log4820 { void std_basic_string_assign_2(const char*, int); };
 extern Log4820 DAT_01068a70;
 extern char DAT_00ea7258[];
-void __cdecl FUN_00ba14c0(float,unsigned short,float,float,float,float,float*,float*,short*,short*);
+void __cdecl CSpeedTreeRT_GetTransitionValues(float,unsigned short,float,float,float,float,float*,float*,short*,short*);
 struct Data4820 {
     int unk000;
     int unk004;
@@ -3099,7 +3104,7 @@ struct Data4820 {
     std::vector<int> vecf8;
     std::vector<unsigned char> vec108;
     short FUN_00ba29a0(unsigned short);
-    void* FUN_00ba2a00(unsigned short);
+    void* CIndexedGeometry_GetNumStrips(unsigned short);
     void* FUN_00baecf0(unsigned short);
 };
 struct Tree4820 {
@@ -3161,12 +3166,12 @@ struct Out4820 {
 struct Obj4820 {
  Tree4820* tree; Data4820* data;
  int unk08,unk0c,unk10,unk14,unk18; float a,b,c,d; int unk2c,unk30; Branch4820* branch; int unk38,unk3c,unk40; unsigned char value;
- unsigned short FUN_00ba1ec0(float);
- void FUN_00ba4820(Out4820*,short);
+ unsigned short CSpeedTreeRT_GetDiscreteBranchLodLevel(float);
+ void CSpeedTreeRT_GetBranchGeometry(Out4820*,short);
 };
 // pdb: CSpeedTreeRT::GetBranchGeometry | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: sGeometry, sOverrideLodValue
-void Obj4820::FUN_00ba4820(Out4820* out,short index) {
+void Obj4820::CSpeedTreeRT_GetBranchGeometry(Out4820* out,short index) {
  if(data) {
  out->count=(unsigned short)(data->vec68.size()/3);
  out->p14 = data->vec58.empty()?0:&data->vec58[0];
@@ -3178,10 +3183,10 @@ void Obj4820::FUN_00ba4820(Out4820* out,short index) {
  out->p2c = data->vece8.empty()?0:&data->vece8[0];
  out->p30 = data->vecf8.empty()?0:&data->vecf8[0];
  out->p34 = data->vec108.empty()?0:&data->vec108[0];
- unsigned short chosen=(index==-1)?FUN_00ba1ec0(-1.0f):index;
+ unsigned short chosen=(index==-1)?CSpeedTreeRT_GetDiscreteBranchLodLevel(-1.0f):index;
  out->index=(short)chosen;
  out->value=data->FUN_00ba29a0(chosen);
- out->ptr8=data->FUN_00ba2a00(chosen);
+ out->ptr8=data->CIndexedGeometry_GetNumStrips(chosen);
  out->ptrc=data->FUN_00baecf0(chosen);
  if(DAT_01178274) {
   unsigned short levels=tree->levels+1;
@@ -3190,16 +3195,16 @@ void Obj4820::FUN_00ba4820(Out4820* out,short index) {
   float distance=branch?branch->distance:tree->unk014;
   float other;
   float val=(float)value;
-  FUN_00ba14c0(distance,levels,a,d,b,val,&result,&other,&selected,&otherSelected);
+  CSpeedTreeRT_GetTransitionValues(distance,levels,a,d,b,val,&result,&other,&selected,&otherSelected);
   if((short)selected==levels-2) out->blend=result;
   else if((short)selected==levels-1) { out->index=-1; out->blend=255.0f; }
   else out->blend=val;
  } else out->blend=(float)value;
- } else DAT_01068a70.FUN_0042f100(DAT_00ea7258,70);
+ } else DAT_01068a70.std_basic_string_assign_2(DAT_00ea7258,70);
 }
 
 // @f3 0x00bb6850
-// Proposed name (inferred, medium confidence): std::_Rotate
+// name: inferred, medium confidence: std::_Rotate
 #include <vector>
 namespace f3m_00bb6850 {
 namespace f3m_00bb6850 {
@@ -3220,7 +3225,7 @@ struct QElem39
     int i2c;
 };
 
-void __cdecl FUN_00bb6850(QElem39* _First, QElem39* _Mid, QElem39* _Last)
+void __cdecl std__Rotate_2(QElem39* _First, QElem39* _Mid, QElem39* _Last)
 {
     int _Shift = _Mid - _First;
     int _Count = _Last - _First;
@@ -3262,7 +3267,7 @@ public:
     IdvFileError(const std::string&,int);
 };
 struct FlareReader1540 {
-    unsigned int FUN_00ba92d0();
+    unsigned int CTreeFileAccess_ParseInt();
     float FUN_00ba92a0();
 };
 struct Flare1540 {
@@ -3313,61 +3318,62 @@ struct FlareOwner1540 {
     unsigned int unk58;
     unsigned int unk5C;
     std::vector<Flare1540*> flares60;
-    void FUN_00bbe370(FlareReader1540*);
+    void CTreeEngine_ParseFlareInfo(FlareReader1540*);
 };
 // pdb: CTreeEngine::ParseFlareInfo | TreeEngine.obj | fnv360_0822_retail, ustr, medium
 // pdb params: cFile
-void FlareOwner1540::FUN_00bbe370(FlareReader1540* reader)
+void FlareOwner1540::CTreeEngine_ParseFlareInfo(FlareReader1540* reader)
 {
     for (unsigned int i=0;i<flares60.size();++i) {
-        if (reader->FUN_00ba92d0()!=0x3e82) throw IdvFileError("malformed flare info",0);
+        if (reader->CTreeFileAccess_ParseInt()!=0x3e82) throw IdvFileError("malformed flare info",0);
         flares60[i]->unk24=reader->FUN_00ba92a0();
-        if (reader->FUN_00ba92d0()!=0x3e83) throw IdvFileError("malformed flare info",0);
-        flares60[i]->unk28=reader->FUN_00ba92d0();
-        if (reader->FUN_00ba92d0()!=0x3e84) throw IdvFileError("malformed flare info",0);
+        if (reader->CTreeFileAccess_ParseInt()!=0x3e83) throw IdvFileError("malformed flare info",0);
+        flares60[i]->unk28=reader->CTreeFileAccess_ParseInt();
+        if (reader->CTreeFileAccess_ParseInt()!=0x3e84) throw IdvFileError("malformed flare info",0);
         flares60[i]->unk2C=reader->FUN_00ba92a0();
-        if (reader->FUN_00ba92d0()!=0x3e85) throw IdvFileError("malformed flare info",0);
+        if (reader->CTreeFileAccess_ParseInt()!=0x3e85) throw IdvFileError("malformed flare info",0);
         flares60[i]->unk30=reader->FUN_00ba92a0();
-        if (reader->FUN_00ba92d0()!=0x3e86) throw IdvFileError("malformed flare info",0);
+        if (reader->CTreeFileAccess_ParseInt()!=0x3e86) throw IdvFileError("malformed flare info",0);
         flares60[i]->unk34=reader->FUN_00ba92a0();
-        if (reader->FUN_00ba92d0()!=0x3e87) throw IdvFileError("malformed flare info",0);
+        if (reader->CTreeFileAccess_ParseInt()!=0x3e87) throw IdvFileError("malformed flare info",0);
         flares60[i]->unk38=reader->FUN_00ba92a0();
-        if (reader->FUN_00ba92d0()!=0x3e88) throw IdvFileError("malformed flare info",0);
+        if (reader->CTreeFileAccess_ParseInt()!=0x3e88) throw IdvFileError("malformed flare info",0);
         flares60[i]->unk3C=reader->FUN_00ba92a0();
-        if (reader->FUN_00ba92d0()!=0x3e89) throw IdvFileError("malformed flare info",0);
+        if (reader->CTreeFileAccess_ParseInt()!=0x3e89) throw IdvFileError("malformed flare info",0);
         flares60[i]->unk40=reader->FUN_00ba92a0();
-        if (reader->FUN_00ba92d0()!=0x3e8a) throw IdvFileError("malformed flare info",0);
+        if (reader->CTreeFileAccess_ParseInt()!=0x3e8a) throw IdvFileError("malformed flare info",0);
         flares60[i]->unk44=reader->FUN_00ba92a0();
-        if (reader->FUN_00ba92d0()!=0x3e8b) throw IdvFileError("malformed flare info",0);
+        if (reader->CTreeFileAccess_ParseInt()!=0x3e8b) throw IdvFileError("malformed flare info",0);
         flares60[i]->unk48=reader->FUN_00ba92a0();
-        if (reader->FUN_00ba92d0()!=0x3e8c) throw IdvFileError("malformed flare info",0);
+        if (reader->CTreeFileAccess_ParseInt()!=0x3e8c) throw IdvFileError("malformed flare info",0);
         flares60[i]->unk4C=reader->FUN_00ba92a0();
     }
-    if (reader->FUN_00ba92d0()!=0x3e81) throw IdvFileError("malformed flare info",0);
+    if (reader->CTreeFileAccess_ParseInt()!=0x3e81) throw IdvFileError("malformed flare info",0);
 }
 }   // namespace f3m_00bbe370
 
 // @f3 0x00ba40c0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <new>
 #include <vector>
 #include <string>
 #include <stdexcept>
 
 struct TreeHeap1541 {
-    void* FUN_0086b930(unsigned int);
-    void FUN_0086ba60(void*);
+    void* MemoryManager_Allocate(unsigned int);
+    void MemoryManager_Deallocate(void*);
 };
 extern TreeHeap1541 DAT_01090a78;
-inline void* operator new(size_t size,TreeHeap1541& heap) { return heap.FUN_0086b930(size); }
-inline void* operator new[](size_t size,TreeHeap1541& heap) { return heap.FUN_0086b930(size); }
-inline void operator delete(void* memory,TreeHeap1541& heap) { heap.FUN_0086ba60(memory); }
-inline void operator delete[](void* memory,TreeHeap1541& heap) { heap.FUN_0086ba60(memory); }
+inline void* operator new(size_t size,TreeHeap1541& heap) { return heap.MemoryManager_Allocate(size); }
+inline void* operator new[](size_t size,TreeHeap1541& heap) { return heap.MemoryManager_Allocate(size); }
+inline void operator delete(void* memory,TreeHeap1541& heap) { heap.MemoryManager_Deallocate(memory); }
+inline void operator delete[](void* memory,TreeHeap1541& heap) { heap.MemoryManager_Deallocate(memory); }
 template<class T> struct TreeAllocator1541 : std::allocator<T> {
     template<class U> struct rebind { typedef TreeAllocator1541<U> other; };
     TreeAllocator1541() throw() {}
     template<class U> TreeAllocator1541(const TreeAllocator1541<U>&) throw() {}
-    T* allocate(size_t count,const void* =0) { return (T*)DAT_01090a78.FUN_0086b930(count*sizeof(T)); }
-    void deallocate(T* memory,size_t) { DAT_01090a78.FUN_0086ba60(memory); }
+    T* allocate(size_t count,const void* =0) { return (T*)DAT_01090a78.MemoryManager_Allocate(count*sizeof(T)); }
+    void deallocate(T* memory,size_t) { DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
 template<class T,class U> bool operator==(const TreeAllocator1541<T>&,const TreeAllocator1541<U>&) { return true; }
 template<class T,class U> bool operator!=(const TreeAllocator1541<T>&,const TreeAllocator1541<U>&) { return false; }
@@ -3379,14 +3385,14 @@ public:
 struct TreePath1541 {
     TreeString1541 text;
     TreePath1541(TreeString1541);
-    TreeString1541 FUN_00ba3c00();
+    TreeString1541 CIdvFilename_NoPath();
 };
 struct TreeReader1541 {
     unsigned int offset;
     std::vector<char> data;
-    int FUN_00ba92d0();
+    int CTreeFileAccess_ParseInt();
     float FUN_00ba92a0();
-    TreeString1541 FUN_00ba9460();
+    TreeString1541 CTreeFileAccess_ParseString();
     bool FUN_00ba1ab0();
     bool ReadBool() { return data[offset++]!=0; }
 };
@@ -3426,19 +3432,19 @@ struct TreeOwner1541 {
     TreeMesh1541* mesh4C;
     unsigned int unk50,unk54,unk58,unk5C,unk60,unk64,unk68;
     bool flag6C,flag6D;
-    void FUN_00ba40c0(TreeReader1541*);
+    void CSpeedTreeRT_ParseTextureCoordInfo(TreeReader1541*);
 };
 
 // pdb: CSpeedTreeRT::ParseTextureCoordInfo | SpeedTreeRT.obj | fnv360_0822_retail, call_gap, low
 // pdb params: pFile
-void TreeOwner1541::FUN_00ba40c0(TreeReader1541* reader)
+void TreeOwner1541::CSpeedTreeRT_ParseTextureCoordInfo(TreeReader1541* reader)
 {
     mesh4C=new(DAT_01090a78) TreeMesh1541;
-    int tag=reader->FUN_00ba92d0();
+    int tag=reader->CTreeFileAccess_ParseInt();
     do {
         switch(tag) {
         case 0x2712:
-            mesh4C->count00=reader->FUN_00ba92d0();
+            mesh4C->count00=reader->CTreeFileAccess_ParseInt();
             if(mesh4C->count00>0) {
                 mesh4C->values04=new(DAT_01090a78) float[mesh4C->count00*8];
                 for(int i=0;i<mesh4C->count00;++i)
@@ -3446,7 +3452,7 @@ void TreeOwner1541::FUN_00ba40c0(TreeReader1541* reader)
             }
             break;
         case 0x2713:
-            mesh4C->count08=reader->FUN_00ba92d0();
+            mesh4C->count08=reader->CTreeFileAccess_ParseInt();
             if(mesh4C->count08>0) {
                 mesh4C->values0C=new(DAT_01090a78) float[mesh4C->count08*8];
                 for(int i=0;i<mesh4C->count08;++i) {
@@ -3458,7 +3464,7 @@ void TreeOwner1541::FUN_00ba40c0(TreeReader1541* reader)
             }
             break;
         case 0x2714:
-            mesh4C->count10=reader->FUN_00ba92d0();
+            mesh4C->count10=reader->CTreeFileAccess_ParseInt();
             if(mesh4C->count10>0) {
                 mesh4C->values14=new(DAT_01090a78) float[mesh4C->count10*8];
                 for(int i=0;i<mesh4C->count10;++i)
@@ -3466,8 +3472,8 @@ void TreeOwner1541::FUN_00ba40c0(TreeReader1541* reader)
             }
             break;
         case 0x2715: {
-            TreePath1541 path(reader->FUN_00ba9460());
-            mesh4C->name18=path.FUN_00ba3c00();
+            TreePath1541 path(reader->CTreeFileAccess_ParseString());
+            mesh4C->name18=path.CIdvFilename_NoPath();
             break;
         }
         case 0x2716:
@@ -3480,11 +3486,12 @@ void TreeOwner1541::FUN_00ba40c0(TreeReader1541* reader)
             throw IdvFileError("malformed texture coord info",0);
         }
         if(reader->FUN_00ba1ab0()) throw IdvFileError("premature end of file reached parsing texture coordinate info",0);
-        tag=reader->FUN_00ba92d0();
+        tag=reader->CTreeFileAccess_ParseInt();
     } while(tag!=0x2711);
 }
 
 // @f3 0x00bb3d00
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bb3d00 {
 struct Q3d00 {
     float x, y, z;
@@ -3517,11 +3524,11 @@ public:
     Q3d00* unk20;
     Q3d00* unk24;
     void FUN_00bb36a0(int a, int b);
-    void FUN_00bb3d00(int a, int b, const QSrc3d00* src);
+    void CLeafGeometry_Init(int a, int b, const QSrc3d00* src);
 };
 // pdb: CLeafGeometry::Init | LeafGeometry.obj | fnv360_0822_retail, call_gap, low
 // pdb params: usNumLeafLods, pvLeafLods, sLeafInfo
-void Q3d00Owner::FUN_00bb3d00(int a, int b, const QSrc3d00* src)
+void Q3d00Owner::CLeafGeometry_Init(int a, int b, const QSrc3d00* src)
 {
     unk08 = src->unk38;
     unk0C = src->unk4C;
@@ -3545,7 +3552,7 @@ void Q3d00Owner::FUN_00bb3d00(int a, int b, const QSrc3d00* src)
 #include <stdarg.h>
 namespace f3m_00ba4560 {
 
-struct QHeap { void FUN_0086ba60(void*); };
+struct QHeap { void MemoryManager_Deallocate(void*); };
 extern QHeap DAT_01090a78;
 
 struct QText {
@@ -3553,11 +3560,11 @@ struct QText {
     union { char buffer[16]; char* heap; };
     unsigned size;
     unsigned capacity;
-    void FUN_0042f100(const char* p, unsigned len);
-    void Assign(const char* p) { FUN_0042f100(p, (unsigned)strlen(p)); }
+    void std_basic_string_assign_2(const char* p, unsigned len);
+    void Assign(const char* p) { std_basic_string_assign_2(p, (unsigned)strlen(p)); }
     const char* c_str() const { return capacity >= 16 ? heap : buffer; }
     QText(const char* p) { capacity = 15; size = 0; buffer[0] = 0; Assign(p); }
-    ~QText() { if (capacity >= 16) DAT_01090a78.FUN_0086ba60(heap); }
+    ~QText() { if (capacity >= 16) DAT_01090a78.MemoryManager_Deallocate(heap); }
 };
 
 extern QText DAT_01068a70;
@@ -3595,12 +3602,12 @@ public:
     int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54;
     QObjectList* objects;
 
-    void FUN_00ba4560(unsigned index, int* id, QVec3* a, QVec3* b);
+    void CSpeedTreeRT_GetCollisionObject(unsigned index, int* id, QVec3* a, QVec3* b);
 };
 
 // pdb: CSpeedTreeRT::GetCollisionObject | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: nIndex, eType, pPosition, pDimensions
-void QTree::FUN_00ba4560(unsigned index, int* id, QVec3* a, QVec3* b)
+void QTree::CSpeedTreeRT_GetCollisionObject(unsigned index, int* id, QVec3* a, QVec3* b)
 {
     if (objects) {
         if (index >= objects->Size()) {
@@ -3618,15 +3625,15 @@ void QTree::FUN_00ba4560(unsigned index, int* id, QVec3* a, QVec3* b)
 }
 
 // @f3 0x00ba5630
-// Proposed name (inferred, low confidence): std::vector<unsigned int>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<unsigned int>::_Insert_n
 namespace InsertUInt683 {
 struct Iterator { void* owner; unsigned int* ptr; };
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
-unsigned int* __cdecl FUN_00424af0(unsigned int count, const void* hint);
-__declspec(noreturn) void __cdecl FUN_00bc5f00();
+unsigned int* __cdecl std_allocator_allocate(unsigned int count, const void* hint);
+__declspec(noreturn) void __cdecl std_vector__Xlen();
 unsigned int* __cdecl FUN_00ba2d80(unsigned int* first, unsigned int* last, unsigned int* dest);
-void __cdecl FUN_00bbdcb0(unsigned int* first, unsigned int* last, const unsigned int& value);
+void __cdecl std_fill_8(unsigned int* first, unsigned int* last, const unsigned int& value);
 struct UIntVector {
  unsigned int allocator;
  unsigned int* first;
@@ -3638,51 +3645,52 @@ struct UIntVector {
   for(;begin!=finish;++begin,++dest) *dest=*begin;
   return dest;
  }
- unsigned int* FUN_00bab360(unsigned int* dest,unsigned int count,const unsigned int& value) {
+ unsigned int* std_vector__Ufill_2(unsigned int* dest,unsigned int count,const unsigned int& value) {
   for(;count;--count,++dest) *dest=value;
   return dest;
  }
- void FUN_00ba5630(Iterator where,unsigned int count,const unsigned int& value);
+ void std_vector__Insert_n(Iterator where,unsigned int count,const unsigned int& value);
 };
-void UIntVector::FUN_00ba5630(Iterator where,unsigned int count,const unsigned int& value) {
+void UIntVector::std_vector__Insert_n(Iterator where,unsigned int count,const unsigned int& value) {
  unsigned int tmp=value;
  unsigned int cap=capacity();
  if(count==0) ;
- else if(0x3fffffffU-size()<count) FUN_00bc5f00();
+ else if(0x3fffffffU-size()<count) std_vector__Xlen();
  else if(cap<size()+count) {
   cap=0x3fffffffU-cap/2<cap ? 0 : cap+cap/2;
   if(cap<size()+count) cap=size()+count;
-  unsigned int* newvec=FUN_00424af0(cap,0);
+  unsigned int* newvec=std_allocator_allocate(cap,0);
   unsigned int* ptr=newvec;
   ptr=FUN_00bab280(first,where.ptr,newvec);
-  ptr=FUN_00bab360(ptr,count,tmp);
+  ptr=std_vector__Ufill_2(ptr,count,tmp);
   FUN_00bab280(where.ptr,last,ptr);
   count+=size();
-  if(first!=0) DAT_01090a78.FUN_0086ba60(first);
+  if(first!=0) DAT_01090a78.MemoryManager_Deallocate(first);
   end=newvec+cap;
   last=newvec+count;
   first=newvec;
  } else if((unsigned int)(last-where.ptr)<count) {
   FUN_00bab280(where.ptr,last,where.ptr+count);
-  FUN_00bab360(last,count-(last-where.ptr),tmp);
+  std_vector__Ufill_2(last,count-(last-where.ptr),tmp);
   last+=count;
-  FUN_00bbdcb0(where.ptr,last-count,tmp);
+  std_fill_8(where.ptr,last-count,tmp);
  } else {
   unsigned int* oldend=last;
   last=FUN_00bab280(oldend-count,oldend,last);
   FUN_00ba2d80(where.ptr,oldend-count,oldend);
-  FUN_00bbdcb0(where.ptr,where.ptr+count,tmp);
+  std_fill_8(where.ptr,where.ptr+count,tmp);
  }
 }
 }
 
 // @f3 0x00ba14c0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace f3m_00ba14c0 {
 
 // pdb: CSpeedTreeRT::GetTransitionValues | SpeedTreeRT.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: fLodLevel, usLodCount, fOverlapRadius, fTransitionFactor, fCurveExponent, fTargetAlphaValue, fHighValue, fLowValue, sHighLod, sLowLod
-void __cdecl FUN_00ba14c0(float start, unsigned short count, float x, float z, float p, float base,
+void __cdecl CSpeedTreeRT_GetTransitionValues(float start, unsigned short count, float x, float z, float p, float base,
                           float* out1, float* out2, short* out3, short* out4)
 {
     float inv = 1.0f / (float)count;
@@ -3720,14 +3728,14 @@ void __cdecl FUN_00ba14c0(float start, unsigned short count, float x, float z, f
 }   // namespace f3m_00ba14c0
 
 // @f3 0x00bb70c0
-// Proposed name (inferred, medium confidence): std::_Pop_heap
+// name: inferred, medium confidence: std::_Pop_heap
 #include <vector>
 namespace f3m_00bb70c0 {
 namespace task1272 {
 struct Inner {int a,b,c,d,e,f,g,h,i,j,k,l,m,n;};
 struct Element {std::vector<Inner> elements;float a,b;bool flag;float c,d,e;int f,g;};
-void FUN_00bb6e70(Element*,int,int,Element,unsigned);
-void FUN_00bb70c0(Element* first,Element* last,Element* destination,Element value,unsigned compare){*destination=*first;FUN_00bb6e70(first,0,last-first,value,compare);}
+void std__Adjust_heap(Element*,int,int,Element,unsigned);
+void std__Pop_heap(Element* first,Element* last,Element* destination,Element value,unsigned compare){*destination=*first;std__Adjust_heap(first,0,last-first,value,compare);}
 }
 }   // namespace f3m_00bb70c0
 
@@ -3776,23 +3784,23 @@ TreeNode::~TreeNode()
 namespace f3m_00ba3920 {
 extern "C" unsigned int __cdecl strlen(const char*);
 namespace Task1406 {
-struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap{void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 int* __cdecl FUN_00c02a76();
 char* __cdecl FUN_00c07efc(int);
-struct Allocator {Allocator(){} Allocator(const Allocator&){} void deallocate(char*p,unsigned){DAT_01090a78.FUN_0086ba60(p);}};
+struct Allocator {Allocator(){} Allocator(const Allocator&){} void deallocate(char*p,unsigned){DAT_01090a78.MemoryManager_Deallocate(p);}};
 struct StringBase {Allocator allocator;StringBase(Allocator a=Allocator()):allocator(a){}};
 struct String:StringBase {
  union {char buffer[16];char* ptr;} data;
  unsigned size,capacity;
- String& FUN_0042f100(const char*,unsigned);
- String(const char* p):StringBase(){Tidy();FUN_0042f100(p,strlen(p));}
+ String& std_basic_string_assign_2(const char*,unsigned);
+ String(const char* p):StringBase(){Tidy();std_basic_string_assign_2(p,strlen(p));}
  ~String(){Tidy(true);}
  void Tidy(bool built=false){if(built && capacity>=16)allocator.deallocate(data.ptr,capacity+1);capacity=15;size=0;data.buffer[0]=0;}
 };
-String __cdecl FUN_00ba3850(const String&,const char*);
-String __cdecl FUN_00ba3640(const String&,const String&);
-inline String operator+(const String&a,const char*b){return FUN_00ba3850(a,b);}
-inline String operator+(const String&a,const String&b){return FUN_00ba3640(a,b);}
+String __cdecl std_OperatorAdd_2(const String&,const char*);
+String __cdecl std_OperatorAdd(const String&,const String&);
+inline String operator+(const String&a,const char*b){return std_OperatorAdd_2(a,b);}
+inline String operator+(const String&a,const String&b){return std_OperatorAdd(a,b);}
 struct FUN_00ba3730 {
  virtual ~FUN_00ba3730();
  const char* whatText;int doFree;
@@ -3830,14 +3838,14 @@ void Stream::std_ios_base_clear(int value,bool reraise) {
 }   // namespace f3m_00bbd8d0
 
 // @f3 0x00ba9890
-// Proposed name (inferred, medium confidence): CRotTransform::RotateAxis
+// name: inferred, medium confidence: CRotTransform::RotateAxis
 #include <math.h>
 extern const double DAT_00e31f80;
 namespace f3m_00ba9890 {
 namespace task1533 {
 struct Point { float x,y,z; };
-struct Matrix { float m[9]; Matrix FUN_00ba9610(const Matrix&); void FUN_00ba9890(float,Point); };
-void Matrix::FUN_00ba9890(float angle,Point axis) {
+struct Matrix { float m[9]; Matrix CRotTransform_OperatorMultiply(const Matrix&); void CRotTransform_RotateAxis(float,Point); };
+void Matrix::CRotTransform_RotateAxis(float angle,Point axis) {
  Matrix rotation;
  float sine=(float)sin((float)(angle/DAT_00e31f80));
  float cosine=(float)cos((float)(angle/DAT_00e31f80));
@@ -3852,7 +3860,7 @@ void Matrix::FUN_00ba9890(float angle,Point axis) {
  rotation.m[6]=t*x*z+sine*y;
  rotation.m[7]=t*y*z-sine*x;
  rotation.m[8]=t*z*z+cosine;
- *this=rotation.FUN_00ba9610(*this);
+ *this=rotation.CRotTransform_OperatorMultiply(*this);
 }
 }
 }   // namespace f3m_00ba9890
@@ -3948,13 +3956,13 @@ class CLeafGeometryWind
     unsigned short unk2a;
     SLeafLod* m_pLeafLod;
 
-    void FUN_00bb31b0(unsigned short usLod);
+    void CLeafGeometry_ComputeWindEffect(unsigned short usLod);
 };
 
 // @fnv 0x00b29190
 // pdb: CLeafGeometry::ComputeWindEffect | LeafGeometry.obj | fnv360_0822_retail, caller, medium
 // pdb params: nLodLevel
-void CLeafGeometryWind::FUN_00bb31b0(unsigned short usLod)
+void CLeafGeometryWind::CLeafGeometry_ComputeWindEffect(unsigned short usLod)
 {
     SLeafLod* pLod;
 
@@ -4267,12 +4275,12 @@ struct IdvFilename : public String
 {
     IdvFilename(String strName) : String(strName)
     {}
-    IdvFilename FUN_00ba3c00() const;
+    IdvFilename CIdvFilename_NoPath() const;
 };
 
 // @fnv 0x00b09f90
 // pdb: CIdvFilename::NoPath | SpeedTreeRT.obj | fnv360_0822_retail, call_gap, medium
-IdvFilename IdvFilename::FUN_00ba3c00() const
+IdvFilename IdvFilename::CIdvFilename_NoPath() const
 {
     char szBuffer[1024];
     const char* source = c_str();
@@ -4317,13 +4325,13 @@ struct Vector {
     void FUN_00bb5600();
     void FUN_00bb54f0(Element*,Element*);
     unsigned FUN_00bb4670()const;
-    Element* FUN_00bab3c0(Element*,Element*,Element*);
+    Element* std_vector__Ucopy_3(Element*,Element*,Element*);
     bool FUN_00bb5780(unsigned);
-    Vector& FUN_00bb5fe0(const Vector&);
+    Vector& std_vector_OperatorAssign_5(const Vector&);
 };
 // pdb: std::vector<CVec,std::allocator<CVec> >::operator= | FrondEngine.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: _Right
-Vector& Vector::FUN_00bb5fe0(const Vector& other) {
+Vector& Vector::std_vector_OperatorAssign_5(const Vector& other) {
     if(this!=&other) {
         Element* sourceBegin=other.begin;
         unsigned count=sourceBegin?(unsigned)(other.end-sourceBegin):0;
@@ -4336,10 +4344,10 @@ Vector& Vector::FUN_00bb5fe0(const Vector& other) {
             Element* destBegin=begin;
             Element* split=sourceBegin+FUN_00bb4670();
             FUN_00bb5220(sourceBegin,split,destBegin);
-            end=FUN_00bab3c0(split,other.end,end);
+            end=std_vector__Ucopy_3(split,other.end,end);
         } else {
             if(begin) {FUN_00bb54f0(begin,end);FUN_00401010(begin);}
-            if(FUN_00bb5780(other.FUN_00bb4670())) end=FUN_00bab3c0(other.begin,other.end,begin);
+            if(FUN_00bb5780(other.FUN_00bb4670())) end=std_vector__Ucopy_3(other.begin,other.end,begin);
         }
     }
     return *this;
@@ -4348,14 +4356,14 @@ Vector& Vector::FUN_00bb5fe0(const Vector& other) {
 }   // namespace f3m_00bb5fe0
 
 // @f3 0x00bb6720
-// Proposed name (inferred, low confidence): std::_Push_heap
+// name: inferred, medium confidence (two separate readings agree): std::_Push_heap
 namespace f3m_00bb6720 {
 namespace task1840 {
 
-struct Vector {unsigned allocator;void* begin;void* end;void* capacity;~Vector(){if(begin)f3m_00bbad10::FUN_00401010(begin);}Vector& FUN_00bb5d10(const Vector&);Vector& operator=(const Vector& other){return FUN_00bb5d10(other);}};
+struct Vector {unsigned allocator;void* begin;void* end;void* capacity;~Vector(){if(begin)f3m_00bbad10::FUN_00401010(begin);}Vector& std_vector_OperatorAssign_4(const Vector&);Vector& operator=(const Vector& other){return std_vector_OperatorAssign_4(other);}};
 struct Entry {Vector vector;float a,b;bool flag;float c,d,key;int x,y;};
 struct Less {bool operator()(const Entry& a,const Entry& b)const{return a.key>b.key;}};
-void FUN_00bb6720(Entry* first,int hole,int top,Entry value,Less pred){
+void std__Push_heap_2(Entry* first,int hole,int top,Entry value,Less pred){
  for(int parent=(hole-1)/2;top<hole && pred(first[parent],value);parent=(hole-1)/2){first[hole]=first[parent];hole=parent;}
  first[hole]=value;
 }
@@ -4363,7 +4371,7 @@ void FUN_00bb6720(Entry* first,int hole,int top,Entry value,Less pred){
 }   // namespace f3m_00bb6720
 
 // @f3 0x00baf000
-// Proposed name (inferred, medium confidence): CIndexedGeometry::Transform
+// name: inferred, medium confidence: CIndexedGeometry::Transform
 #include <vector>
 namespace f3m_00baf000 {
 
@@ -4400,10 +4408,10 @@ struct Geometry
     unsigned int unk0cTo64[23];
     std::vector<float> positions;
     std::vector<float> secondary;
-    void FUN_00baf000(const Matrix* matrix);
+    void CIndexedGeometry_Transform(const Matrix* matrix);
 };
 
-void Geometry::FUN_00baf000(const Matrix* matrix)
+void Geometry::CIndexedGeometry_Transform(const Matrix* matrix)
 {
     unsigned short count = (unsigned short)(positions.size() / 3);
     Point input;
@@ -4495,43 +4503,44 @@ Tree::Tree(unsigned int source):scaleX(1.0f),scaleY(1.0f),threshold(-1.0f),phase
 }   // namespace f3m_00bbeb20
 
 // @f3 0x00bba8a0
-// Proposed name (inferred, low confidence): std::_Sort
+// name: inferred, medium confidence (two separate readings agree): std::_Sort
 namespace f3m_00bba8a0 {
 namespace SortBBA {
 struct Element {unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c;};
 struct Compare {};
 struct Pair {Element* first;Element* second;Pair(Element* a,Element* b):first(a),second(b) {}};
-__declspec(noalias) Pair __cdecl FUN_00bb95b0(Element*,Element*,Compare);
-void __cdecl FUN_00bb9830(Element*,Element*,Compare);
-void __cdecl FUN_00bb9140(Element*,Element*,Compare,int,int);
-void __cdecl FUN_00bb9ba0(Element*,Element*,Compare);
-void __cdecl FUN_00bba8a0(Element* first,Element* last,int ideal,Compare compare) {
+__declspec(noalias) Pair __cdecl std__Unguarded_partition_2(Element*,Element*,Compare);
+void __cdecl std__Insertion_sort(Element*,Element*,Compare);
+void __cdecl std__Make_heap(Element*,Element*,Compare,int,int);
+void __cdecl std__Sort_heap(Element*,Element*,Compare);
+void __cdecl std__Sort_2(Element* first,Element* last,int ideal,Compare compare) {
  int size=last-first;
  while(size>32 && ideal>0) {
-  Pair middle=FUN_00bb95b0(first,last,compare);
+  Pair middle=std__Unguarded_partition_2(first,last,compare);
   ideal/=2;ideal+=ideal/2;
   if(middle.first-first < last-middle.second) {
-   FUN_00bba8a0(first,middle.first,ideal,compare);
+   std__Sort_2(first,middle.first,ideal,compare);
    first=middle.second;
   } else {
-   FUN_00bba8a0(middle.second,last,ideal,compare);
+   std__Sort_2(middle.second,last,ideal,compare);
    last=middle.first;
   }
   size=last-first;
  }
  if(size>32) {
-  if(last-first>1) FUN_00bb9140(first,last,compare,0,0);
-  FUN_00bb9ba0(first,last,compare);
- } else if(size>1) FUN_00bb9830(first,last,compare);
+  if(last-first>1) std__Make_heap(first,last,compare,0,0);
+  std__Sort_heap(first,last,compare);
+ } else if(size>1) std__Insertion_sort(first,last,compare);
 }
 }
 }   // namespace f3m_00bba8a0
 
 // @f3 0x00bb0a70
+// name: medium confidence, the symbol link and a separate reading agree
 #include <vector>
 namespace f3m_00bb0a70 {
 namespace f3m_00bb0a70 {
-bool __cdecl FUN_00ba1920();
+bool __cdecl CSpeedTreeRT_GetTextureFlip();
 struct Geom0a70
 {
     unsigned char flag00;
@@ -4543,11 +4552,11 @@ struct Geom0a70
     std::vector<float> uvs;
     std::vector<float> uv2;
     std::vector<unsigned char> sel;
-    void FUN_00bb0a70(const float* uv, short selection);
+    void CIndexedGeometry_AddVertexTexCoord0(const float* uv, short selection);
 };
 // pdb: CIndexedGeometry::AddVertexTexCoord0 | IndexedGeometry.obj | fnv360_0822_retail, call_gap, low
 // pdb params: pTexCoord, sIndex
-void Geom0a70::FUN_00bb0a70(const float* uv, short selection)
+void Geom0a70::CIndexedGeometry_AddVertexTexCoord0(const float* uv, short selection)
 {
     if (index22 == uvs.size() / 2)
     {
@@ -4565,16 +4574,17 @@ void Geom0a70::FUN_00bb0a70(const float* uv, short selection)
         uv2[index22 * 2 + 1] = uv[1];
     }
     uvs[index22 * 2] = uv[0];
-    uvs[index22 * 2 + 1] = FUN_00ba1920() ? -uv[1] : uv[1];
+    uvs[index22 * 2 + 1] = CSpeedTreeRT_GetTextureFlip() ? -uv[1] : uv[1];
 }
 }
 }   // namespace f3m_00bb0a70
 
 // @f3 0x00ba2a80
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 extern int DAT_01068af4, DAT_01068b04;
 extern const double DAT_00e31f80, DAT_00de7c38;
-namespace f3m_00ba14c0 { void __cdecl FUN_00ba14c0(float,unsigned short,float,float,float,float,float*,float*,short*,short*); }
+namespace f3m_00ba14c0 { void __cdecl CSpeedTreeRT_GetTransitionValues(float,unsigned short,float,float,float,float,float*,float*,short*,short*); }
 namespace Task1945 {
 inline float HalfPass1945(unsigned short n) { return (float)(0.5 / n); }
 struct V0c
@@ -4640,15 +4650,15 @@ struct T0c
     L0c* pList;
     unsigned char reservedByte9_0; unsigned char reservedByte9_1; unsigned char reservedByte9_2; unsigned char reservedByte9_3;
     unsigned short m_usPassCountLocal;
-    void FUN_00ba26e0(O0c* out);
-    void FUN_00ba2a80(O0c* pOut, unsigned int uiFlags);
+    void CSpeedTreeRT_GetSimpleBillboardGeometry(O0c* out);
+    void CSpeedTreeRT_Get360BillboardGeometry(O0c* pOut, unsigned int uiFlags);
 };
 // @fnv 0x00b0c050
 // pdb: CSpeedTreeRT::Get360BillboardGeometry | SpeedTreeRT.obj | fnv360_0822_retail, call_gap, low
 // pdb params: sGeometry, ulBitVector
-void T0c::FUN_00ba2a80(O0c* pOut, unsigned int uiFlags)
+void T0c::CSpeedTreeRT_Get360BillboardGeometry(O0c* pOut, unsigned int uiFlags)
 {
-    FUN_00ba26e0(pOut);
+    CSpeedTreeRT_GetSimpleBillboardGeometry(pOut);
     if (pOut->bActive && m_usPassCountLocal)
     {
         float fScale2 = (pOut->fWeight - ucMin) / (255.0 - ucMin);
@@ -4667,7 +4677,7 @@ void T0c::FUN_00ba2a80(O0c* pOut, unsigned int uiFlags)
         unsigned short usN = m_usPassCountLocal;
         float fHalf3 = HalfPass1945(usN);
         float fTVal = Lerp0c(fAngleTmp / DAT_00de7c38, fHalf3, 1.0f - fHalf3);
-        f3m_00ba14c0::FUN_00ba14c0(fTVal, usN, HalfPass1945(usN), f28, f20, ucMin, &fW3, &fWTmp, &sA, &s3);
+        f3m_00ba14c0::CSpeedTreeRT_GetTransitionValues(fTVal, usN, HalfPass1945(usN), f28, f20, ucMin, &fW3, &fWTmp, &sA, &s3);
         sA = m_usPassCountLocal - 1 - sA;
         s3 = m_usPassCountLocal - 1 - s3;
         while (sA >= usN)
@@ -4713,13 +4723,13 @@ void T0c::FUN_00ba2a80(O0c* pOut, unsigned int uiFlags)
 
 // @f3 0x00ba2070
 #include <math.h>
-namespace f3m_00ba14c0 {void __cdecl FUN_00ba14c0(float,unsigned short,float,float,float,float,float*,float*,short*,short*);}
+namespace f3m_00ba14c0 {void __cdecl CSpeedTreeRT_GetTransitionValues(float,unsigned short,float,float,float,float,float*,float*,short*,short*);}
 namespace Task1957 {
 extern const double DAT_00e31f80,DAT_00ea7078;
 extern int DAT_01068af4,DAT_01068b04;
 extern unsigned char DAT_01178274;
 struct CSpeedTreeRT { void* first; unsigned short FUN_00b08710() {return *(unsigned short*)((char*)first+0xc0);} };
-struct FUN_00ba1f80_shell {unsigned short FUN_00ba1f80(float);};
+struct FUN_00ba1f80_shell {unsigned short CSpeedTreeRT_GetDiscreteLeafLodLevel(float);};
 struct Eng28 {void FUN_00bb3010(bool*,unsigned short,float,float,float);};
 struct OutAd00
 {
@@ -4865,7 +4875,7 @@ void __thiscall SelfAd00::CSpeedTreeRT_GetBSGeometryLODData(OutAd00* out, float 
     pf9 = -1.0f;
     _s1 = -1;
     sZ = -1;
-    f3m_00ba14c0::FUN_00ba14c0(param, nW, m1c, m28, m20, (float)m44, &fPf1, &pf9, &_s1, &sZ);
+    f3m_00ba14c0::CSpeedTreeRT_GetTransitionValues(param, nW, m1c, m28, m20, (float)m44, &fPf1, &pf9, &_s1, &sZ);
     if (DAT_01178274)
     {
         out->mfc = -1.0f;
@@ -4953,7 +4963,7 @@ void __thiscall SelfAd00::CSpeedTreeRT_GetBSGeometryLODData(OutAd00* out, float 
         }
         else
         {
-            tfbk = ((FUN_00ba1f80_shell*)this)->FUN_00ba1f80(-1.0f);
+            tfbk = ((FUN_00ba1f80_shell*)this)->CSpeedTreeRT_GetDiscreteLeafLodLevel(-1.0f);
             if (tfbk < ((CSpeedTreeRT*)this)->FUN_00b08710())
             {
                 m08->FUN_00bb3010(&out->m78, tfbk, deg4, negDeg8, m24);
@@ -4968,6 +4978,7 @@ void __thiscall SelfAd00::CSpeedTreeRT_GetBSGeometryLODData(OutAd00* out, float 
 }
 
 // @f3 0x00ba23d0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace tree1967 {
 struct Vector3D {float x,y,z;};
@@ -4994,10 +5005,10 @@ struct TreeOutput
 };
 struct TreeEngine
 {
-    void FUN_00bb3390(TreeGeometry*, unsigned short, float, float, float);
+    void CLeafGeometry_Update(TreeGeometry*, unsigned short, float, float, float);
     void FUN_00bb3010(TreeGeometry*, unsigned short, float, float, float);
 };
-void __cdecl FUN_00ba14c0(float, unsigned short, float, float, float, float, float*, float*, short*, short*);
+void __cdecl CSpeedTreeRT_GetTransitionValues(float, unsigned short, float, float, float, float, float*, float*, short*, short*);
 struct TreeRuntime
 {
     TreeData* data;
@@ -5008,16 +5019,16 @@ struct TreeRuntime
     float lodNear, lodFar, scale, lodTransition;
     int unk2c, unk30; LodState* state; int unk38, unk3c, unk40;
     unsigned char alpha;
-    unsigned short FUN_00ba1f80(float);
+    unsigned short CSpeedTreeRT_GetDiscreteLeafLodLevel(float);
     unsigned short FUN_00b08710(){unsigned v=data->count;return *reinterpret_cast<unsigned short*>(&v);}
     float Lod(){return state?state->lod:data->lod;}
-    void FUN_00ba23d0(TreeOutput*, short);
+    void CSpeedTreeRT_GetLeafGeometry(TreeOutput*, short);
 };
 
 // @fnv 0x00b0bc00
 // pdb: CSpeedTreeRT::GetLeafGeometry | SpeedTreeRT.obj | fnv360_0822_retail, call_gap, low
 // pdb params: sGeometry, sOverrideLeafLodValue
-void TreeRuntime::FUN_00ba23d0(TreeOutput* output, short forcedLod)
+void TreeRuntime::CSpeedTreeRT_GetLeafGeometry(TreeOutput* output, short forcedLod)
 {
     float resultVal;
     float pointX;
@@ -5060,7 +5071,7 @@ void TreeRuntime::FUN_00ba23d0(TreeOutput* output, short forcedLod)
     index_ = 0;
     while (index_ < FUN_00b08710())
     {
-        geometry->FUN_00bb3390(&output->first, index_, angleVal, angle5, scale);
+        geometry->CLeafGeometry_Update(&output->first, index_, angleVal, angle5, scale);
         ++index_;
     }
     if (forcedLod > -1)
@@ -5081,7 +5092,7 @@ void TreeRuntime::FUN_00ba23d0(TreeOutput* output, short forcedLod)
         angle3 = -1.0f;
         index6 = -1;
         indexX = -1;
-        FUN_00ba14c0(Lod(), count2, lodNear, lodTransition,
+        CSpeedTreeRT_GetTransitionValues(Lod(), count2, lodNear, lodTransition,
                      lodFar, (float)alpha, &aAngle, &angle3, &index6, &indexX);
         output->first.active = index6 != -1 && index6 < count4;
         if (output->first.active)
@@ -5105,7 +5116,7 @@ void TreeRuntime::FUN_00ba23d0(TreeOutput* output, short forcedLod)
     }
     else
     {
-        indexVal = FUN_00ba1f80(-1.0f);
+        indexVal = CSpeedTreeRT_GetDiscreteLeafLodLevel(-1.0f);
         if (indexVal < FUN_00b08710())
         {
             geometry->FUN_00bb3010(&output->first, indexVal, angleVal, angle5, scale);
@@ -5122,14 +5133,14 @@ void TreeRuntime::FUN_00ba23d0(TreeOutput* output, short forcedLod)
 #include <vector>
 namespace f3m_00ba89c0 {
 namespace worker06_2038 {
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct V3 {float x,y,z;};struct Shape {int iType;V3 a,b;};
 struct CollisionList : std::vector<Shape> {
- static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}
- static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}
+ static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}
+ static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}
  void FUN_00ba81b0(const Shape&);
 };
-struct Parser {int FUN_00ba92d0();float FUN_00ba92a0();bool FUN_00ba1ab0();};
+struct Parser {int CTreeFileAccess_ParseInt();float FUN_00ba92a0();bool FUN_00ba1ab0();};
 struct Tree {
 unsigned unk00;
 unsigned unk04;
@@ -5153,13 +5164,13 @@ unsigned unk48;
 unsigned unk4c;
 unsigned unk50;
 unsigned unk54;
-CollisionList* pColl;void FUN_00ba89c0(Parser*);};
+CollisionList* pColl;void CSpeedTreeRT_ParseCollisionObjects(Parser*);};
 // pdb: CSpeedTreeRT::ParseCollisionObjects | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pFile
-void Tree::FUN_00ba89c0(Parser* p)
+void Tree::CSpeedTreeRT_ParseCollisionObjects(Parser* p)
 {
     pColl = new CollisionList;
-    int iToken3 = p->FUN_00ba92d0();
+    int iToken3 = p->CTreeFileAccess_ParseInt();
     V3 kPos2;
     do
     {
@@ -5214,7 +5225,7 @@ void Tree::FUN_00ba89c0(Parser* p)
         if (p->FUN_00ba1ab0())
             throw f3m_00bbe370::IdvFileError("premature end of file reached parsing collision object info", false);
         else
-            iToken3 = p->FUN_00ba92d0();
+            iToken3 = p->CTreeFileAccess_ParseInt();
     } while (iToken3 != 0x2ee1);
 
 }
@@ -5247,10 +5258,10 @@ struct Message
         capacity = 15;
         size = 0;
         data[0] = 0;
-        FUN_0042f100(text, length);
+        std_basic_string_assign_2(text, length);
     }
     ~Message();
-    void FUN_0042f100(const char*, unsigned int);
+    void std_basic_string_assign_2(const char*, unsigned int);
     __forceinline const std::string& String() const
     {
         return *reinterpret_cast<const std::string*>(this);
@@ -5258,30 +5269,30 @@ struct Message
 };
 struct Reader
 {
-    int FUN_00ba92d0();
+    int CTreeFileAccess_ParseInt();
     float FUN_00ba92a0();
     bool FUN_00ba1ab0();
 };
-struct Settings { void FUN_00bbdff0(Reader*); };
+struct Settings { void CTreeEngine_ParseLodInfo(Reader*); };
 struct Owner
 {
     Settings* settings;
     char pad04[0x14];
     int count;
     float nearDistance, farDistance, bias;
-    void FUN_00ba3d80(Reader*);
+    void CSpeedTreeRT_ParseLodInfo(Reader*);
 };
 // pdb: CSpeedTreeRT::ParseLodInfo | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pFile
-void Owner::FUN_00ba3d80(Reader* reader)
+void Owner::CSpeedTreeRT_ParseLodInfo(Reader* reader)
 {
-    int tag = reader->FUN_00ba92d0();
+    int tag = reader->CTreeFileAccess_ParseInt();
     do
     {
         switch (tag)
         {
         case 9002:
-            count = reader->FUN_00ba92d0();
+            count = reader->CTreeFileAccess_ParseInt();
             break;
         case 9003:
             nearDistance = reader->FUN_00ba92a0();
@@ -5293,14 +5304,14 @@ void Owner::FUN_00ba3d80(Reader* reader)
             bias = reader->FUN_00ba92a0();
             break;
         case 9005:
-            settings->FUN_00bbdff0(reader);
+            settings->CTreeEngine_ParseLodInfo(reader);
             break;
         default:
             throw IdvFileError(Message(DAT_00ea709c, 18).String(), false);
         }
         if (reader->FUN_00ba1ab0())
             throw IdvFileError(Message(DAT_00ea70b0, 50).String(), false);
-        tag = reader->FUN_00ba92d0();
+        tag = reader->CTreeFileAccess_ParseInt();
     } while (tag != 9001);
 }
 }
@@ -5325,11 +5336,11 @@ inline Vec Xform(const Mat& M, const Vec& v)
 }
 struct List {
     std::vector<Elem> v;
-    void FUN_00ba3010(const Mat& M);
+    void SCollisionObjects_TransformAll(const Mat& M);
 };
 // pdb: SCollisionObjects::TransformAll | SpeedTreeRT.obj | fnv360_0822_retail, objrun, medium
 // pdb params: cTransform
-void List::FUN_00ba3010(const Mat& M)
+void List::SCollisionObjects_TransformAll(const Mat& M)
 {
     for (std::vector<Elem>::iterator it = v.begin(); it != v.end(); ++it)
     {
@@ -5370,7 +5381,7 @@ public:
 struct TextureReader150 {
     unsigned int offset;
     std::vector<char> data;
-    int FUN_00ba92d0();
+    int CTreeFileAccess_ParseInt();
     float FUN_00ba92a0();
     bool ReadBool() { return data[offset++]!=0; }
 };
@@ -5413,19 +5424,19 @@ struct TextureOwner150 {
     unsigned int unk58;
     unsigned int unk5C;
     std::vector<TextureControl150*> controls60;
-    void FUN_00bbe150(TextureReader150*);
+    void CTreeEngine_ParseTextureControls(TextureReader150*);
 };
 // pdb: CTreeEngine::ParseTextureControls | TreeEngine.obj | fnv360_0822_retail, ustr, medium
 // pdb params: cFile
-void TextureOwner150::FUN_00bbe150(TextureReader150* reader)
+void TextureOwner150::CTreeEngine_ParseTextureControls(TextureReader150* reader)
 {
     for (unsigned int i=0;i<controls60.size();++i) {
-        if (reader->FUN_00ba92d0()!=15002) throw IdvFileError("malformed texture controls",0);
+        if (reader->CTreeFileAccess_ParseInt()!=15002) throw IdvFileError("malformed texture controls",0);
         controls60[i]->flag1E=reader->ReadBool();
-        if (reader->FUN_00ba92d0()!=15003) throw IdvFileError("malformed texture controls",0);
+        if (reader->CTreeFileAccess_ParseInt()!=15003) throw IdvFileError("malformed texture controls",0);
         controls60[i]->value20=reader->FUN_00ba92a0();
     }
-    if (reader->FUN_00ba92d0()!=15001) throw IdvFileError("malformed texture controls",0);
+    if (reader->CTreeFileAccess_ParseInt()!=15001) throw IdvFileError("malformed texture controls",0);
 }
 }
 }   // namespace f3m_00bbe150
@@ -5436,9 +5447,9 @@ void TextureOwner150::FUN_00bbe150(TextureReader150* reader)
 namespace f3m_00ba3fa0 {
 
 struct SpdParser3fa0 {
-    int FUN_00ba92d0();
+    int CTreeFileAccess_ParseInt();
     bool FUN_00ba1ab0();
-    int ParseToken() { return FUN_00ba92d0(); }
+    int ParseToken() { return CTreeFileAccess_ParseInt(); }
     bool AtEnd() { return FUN_00ba1ab0(); }
 };
 
@@ -5509,12 +5520,12 @@ struct SpdWindInfo3fa0 {
 
 struct SpdWindReader {
     SpdWindInfo3fa0* m_pWind;
-    void FUN_00ba3fa0(SpdParser3fa0* pParser);
+    void CSpeedTreeRT_ParseWindInfo(SpdParser3fa0* pParser);
 };
 
 // pdb: CSpeedTreeRT::ParseWindInfo | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pFile
-void SpdWindReader::FUN_00ba3fa0(SpdParser3fa0* pParser)
+void SpdWindReader::CSpeedTreeRT_ParseWindInfo(SpdParser3fa0* pParser)
 {
     int nToken = pParser->ParseToken();
     do
@@ -5567,7 +5578,7 @@ struct FrondGuide {
 };
 
 struct FrondGeometry {
-    void FUN_00bb2a70(unsigned short);
+    void CIndexedGeometry_SetNumLodLevels(unsigned short);
     void FUN_00baf1d0(unsigned short);
 };
 
@@ -5585,22 +5596,22 @@ struct FrondEngine {
     int extrusionCount;
     int state38, state3c, state40, state44, state48, state4c;
     unsigned short geometryType;
-    void FUN_00bbc5b0();
+    void CFrondEngine_BuildGuideLods();
     void FUN_00bb7280(FrondGuide&);
     void FUN_00bb4bf0(unsigned int, int, FrondGuide&);
     void FUN_00bbad60(FrondGuide&);
     void FUN_00bb4cb0(unsigned int, int, FrondGuide&);
-    void FUN_00bbca30(FrondGeometry*, void*);
+    void CFrondEngine_Compute(FrondGeometry*, void*);
 };
 
 // pdb: CFrondEngine::Compute | FrondEngine.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pGeometry, pLightingEngine
-void FrondEngine::FUN_00bbca30(FrondGeometry* output, void* context)
+void FrondEngine::CFrondEngine_Compute(FrondGeometry* output, void* context)
 {
     geometry = output;
     auxiliary = context;
     int vertexCount = 0;
-    FUN_00bbc5b0();
+    CFrondEngine_BuildGuideLods();
     for (unsigned i = 0; i < guides[0].size(); ++i)
     {
         switch (mode)
@@ -5619,7 +5630,7 @@ void FrondEngine::FUN_00bbca30(FrondGeometry* output, void* context)
     }
     if (vertexCount > 65535)
         throw std::runtime_error(FUN_00bb56f0(vertexLimitMessage, 65535));
-    geometry->FUN_00bb2a70(geometryType);
+    geometry->CIndexedGeometry_SetNumLodLevels(geometryType);
     switch (mode)
     {
     case 0: {
@@ -5668,8 +5679,8 @@ void FrondEngine::FUN_00bbca30(FrondGeometry* output, void* context)
 namespace f3m_00bbf5b0 {
 
 struct BranchRecord5b0;
-struct BinaryReader5b0 { int FUN_00ba92d0(); };
-BranchRecord5b0* FUN_00bc4f60(BinaryReader5b0*);
+struct BinaryReader5b0 { int CTreeFileAccess_ParseInt(); };
+BranchRecord5b0* SIdvBranchInfo_Parse(BinaryReader5b0*);
 class IdvFileError : public std::runtime_error {
 public:
     IdvFileError(const std::string&, bool);
@@ -5683,16 +5694,16 @@ struct BranchLoader5b0 {
 void BranchLoader5b0::CTreeEngine_ParseBranchInfo(BinaryReader5b0* reader)
 {
     branches.clear();
-    int count = reader->FUN_00ba92d0();
+    int count = reader->CTreeFileAccess_ParseInt();
     for (int i = 0; i < count; ++i)
-        branches.push_back(FUN_00bc4f60(reader));
-    if (reader->FUN_00ba92d0() != 1015)
+        branches.push_back(SIdvBranchInfo_Parse(reader));
+    if (reader->CTreeFileAccess_ParseInt() != 1015)
         throw IdvFileError(std::string("malformed branch data"), false);
 }
 }   // namespace f3m_00bbf5b0
 
 // @f3 0x00bb1460
-// Proposed name (inferred, low confidence): std::vector<>::operator=
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::operator=
 namespace f3m_00bb1460 {
 namespace vec16_bb1460 {
 
@@ -5700,8 +5711,8 @@ struct Elem16 { int a, b, c, d; };
 struct CategoryTag {};
 inline CategoryTag PtrCategory(Elem16*, Elem16*) { CategoryTag cat; return cat; }
 struct Vec16;
-Elem16* __cdecl FUN_00bb0340(Elem16* first, Elem16* last, Elem16* dest);
-void __cdecl FUN_00baf710(Elem16* first, Elem16* last, Vec16& alloc, CategoryTag tag);
+Elem16* __cdecl std__Copy_opt(Elem16* first, Elem16* last, Elem16* dest);
+void __cdecl std__Destroy_range(Elem16* first, Elem16* last, Vec16& alloc, CategoryTag tag);
 
 struct Vec16 {
     char alval;
@@ -5712,32 +5723,32 @@ struct Vec16 {
     unsigned int size() const { return first == 0 ? 0 : last - first; }
     unsigned int capacity() const { return first == 0 ? 0 : end - first; }
     void FUN_00bb0fe0();
-    Elem16* FUN_00bb0f70(Elem16* from, Elem16* to, Elem16* dest);
-    void FUN_00bafeb0(Elem16* from, Elem16* to);
+    Elem16* std_vector__Ucopy_5(Elem16* from, Elem16* to, Elem16* dest);
+    void std_vector__Destroy(Elem16* from, Elem16* to);
     bool FUN_00baf750(unsigned int count);
-    Vec16& FUN_00bb1460(const Vec16& right);
+    Vec16& std_vector_OperatorAssign_3(const Vec16& right);
 };
 
-Vec16& Vec16::FUN_00bb1460(const Vec16& right)
+Vec16& Vec16::std_vector_OperatorAssign_3(const Vec16& right)
 {
     if (this != &right) {
         if (right.size() == 0)
             FUN_00bb0fe0();
         else if (right.size() <= size()) {
-            Elem16* ptr = FUN_00bb0340(right.first, right.last, first);
-            FUN_00baf710(ptr, last, *this, PtrCategory(ptr, last));
+            Elem16* ptr = std__Copy_opt(right.first, right.last, first);
+            std__Destroy_range(ptr, last, *this, PtrCategory(ptr, last));
             last = first + right.size();
         } else if (right.size() <= capacity()) {
             Elem16* ptr = right.first + size();
-            FUN_00bb0340(right.first, ptr, first);
-            last = FUN_00bb0f70(ptr, right.last, last);
+            std__Copy_opt(right.first, ptr, first);
+            last = std_vector__Ucopy_5(ptr, right.last, last);
         } else {
             if (first != 0) {
-                FUN_00bafeb0(first, last);
+                std_vector__Destroy(first, last);
                 operator delete(first);
             }
             if (FUN_00baf750(right.size()))
-                last = FUN_00bb0f70(right.first, right.last, first);
+                last = std_vector__Ucopy_5(right.first, right.last, first);
         }
     }
     return *this;
@@ -5747,7 +5758,7 @@ Vec16& Vec16::FUN_00bb1460(const Vec16& right)
 }   // namespace f3m_00bb1460
 
 // @f3 0x00bac000
-// Proposed name (inferred, medium confidence): CIdvBranch::BuildBlossomVectors
+// name: inferred, medium confidence: CIdvBranch::BuildBlossomVectors
 #include <vector>
 
 namespace split_bac000 {
@@ -5758,7 +5769,7 @@ extern split_bac000::ItemOwner* DAT_011782b0;
 extern std::vector<int> DAT_011782e4;
 extern std::vector<int> DAT_011782c4;
 
-void __cdecl FUN_00bac000()
+void __cdecl CIdvBranch_BuildBlossomVectors()
 {
     DAT_011782e4.clear();
     DAT_011782c4.clear();
@@ -5774,7 +5785,7 @@ void __cdecl FUN_00bac000()
 }
 
 // @f3 0x00bba9f0
-// Proposed name (inferred, low confidence): std::vector<>::operator=
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::operator=
 #include <vector>
 namespace f3m_00bba9f0 {
 
@@ -5788,7 +5799,7 @@ struct Elem48 {
 };
 
 struct Vec48 : std::vector<Elem48> {
-    Vec48& FUN_00bba9f0(const Vec48& _Right)
+    Vec48& std_vector_OperatorAssign_7(const Vec48& _Right)
     {
         if (this != &_Right) {
             if (_Right.size() == 0)
@@ -5814,7 +5825,7 @@ struct Vec48 : std::vector<Elem48> {
     }
 };
 
-Vec48& (Vec48::*keep)(const Vec48&) = &Vec48::FUN_00bba9f0;
+Vec48& (Vec48::*keep)(const Vec48&) = &Vec48::std_vector_OperatorAssign_7;
 
 } // namespace vec48_bba9f0
 }   // namespace f3m_00bba9f0
@@ -5860,7 +5871,7 @@ typedef std::vector<FrondPoint> FrondPointVec;
 
 struct FrondCurve
 {
-    float FUN_00bc2170(float t);
+    float CIdvBezierSpline_Evaluate(float t);
 };
 
 struct FrondScale
@@ -5883,14 +5894,14 @@ struct FrondProfileOwner
 
 void FrondProfileOwner::FUN_00bb8740(FrondScale* scale, FrondPointVec& points, FrondPointVec& normals)
 {
-    float base = m_profile->FUN_00bc2170(0.0f) * scale->m_height;
+    float base = m_profile->CIdvBezierSpline_Evaluate(0.0f) * scale->m_height;
     for (unsigned i = 0; i < m_uiItemCount; i++)
     {
         float t = 1.0 - (float)i / ((float)m_uiItemCount - 1.0);
         FrondPoint p;
         p[0] = 0.0f;
         p[1] = -t * scale->m_height;
-        p[2] = m_profile->FUN_00bc2170(t) * scale->m_height - base;
+        p[2] = m_profile->CIdvBezierSpline_Evaluate(t) * scale->m_height - base;
         points.push_back(p);
     }
     for (int j = m_uiItemCount - 2; j >= 0; j--)
@@ -5963,8 +5974,8 @@ namespace f3m_00bbf6f0 {
 inline void* __cdecl operator new[](size_t size) { return operator new(size); }
 inline void __cdecl operator delete[](void* p) { operator delete(p); }
 struct LeafRecord716;
-struct BinaryReader716 { int FUN_00ba92d0(); };
-LeafRecord716* FUN_00bc58c0(BinaryReader716*);
+struct BinaryReader716 { int CTreeFileAccess_ParseInt(); };
+LeafRecord716* CBillboardLeaf_Parse(BinaryReader716*);
 class IdvFileError : public std::runtime_error {
 public:
     IdvFileError(const std::string&,bool);
@@ -5975,39 +5986,40 @@ struct LeafLodLoader716 {
     char unknownc4[0x10];
     std::vector<LeafRecord716*>* levels;
     bool loaded;
-    void FUN_00bbf6f0(BinaryReader716*);
+    void CTreeEngine_ParseLeafCluster(BinaryReader716*);
 };
 // pdb: CTreeEngine::ParseLeafCluster | TreeEngine.obj | fnv360_0822_retail, ustr, medium
 // pdb params: cFile
-void LeafLodLoader716::FUN_00bbf6f0(BinaryReader716* reader)
+void LeafLodLoader716::CTreeEngine_ParseLeafCluster(BinaryReader716* reader)
 {
     int level = 0;
-    levelCount=reader->FUN_00ba92d0();
+    levelCount=reader->CTreeFileAccess_ParseInt();
     delete[] levels;
     levels=new std::vector<LeafRecord716*>[levelCount];
-    int token=reader->FUN_00ba92d0();
+    int token=reader->CTreeFileAccess_ParseInt();
     while(token!=7001)
     {
         if(level>=levelCount)
             throw IdvFileError(std::string("too many leaf lod levels"),false);
         if(token!=7002)
             throw IdvFileError(std::string("malformed leaf lod data"),false);
-        token=reader->FUN_00ba92d0();
+        token=reader->CTreeFileAccess_ParseInt();
         while(token!=7003)
         {
             if(token!=7004)
                 throw IdvFileError(std::string("malformed leaf lod data"),false);
-            levels[level].push_back(FUN_00bc58c0(reader));
-            token=reader->FUN_00ba92d0();
+            levels[level].push_back(CBillboardLeaf_Parse(reader));
+            token=reader->CTreeFileAccess_ParseInt();
         }
         ++level;
-        token=reader->FUN_00ba92d0();
+        token=reader->CTreeFileAccess_ParseInt();
     }
     loaded=true;
 }
 }   // namespace f3m_00bbf6f0
 
 // @f3 0x00bbf090
+// name: medium confidence, the symbol link and a separate reading agree
 #include <vector>
 namespace f3m_00bbf090 {
 inline void* __cdecl operator new[](size_t size) { return operator new(size); }
@@ -6030,7 +6042,7 @@ struct LodTarget {
     unsigned short TriangleCount() const { return (unsigned short)(indices.size() / 3); }
     void FUN_00baed70(int lod);
     void FUN_00baf1d0(unsigned int lod);
-    void FUN_00bb0850(int a, int b, int c);
+    void CIndexedGeometry_AddStrip(int a, int b, int c);
 };
 
 struct LeafSource {
@@ -6041,7 +6053,7 @@ class LeafRandom {
 public:
     void FUN_00bc4c50();
     void FUN_00c24b70();
-    float FUN_00bc4b40(float low, float high);
+    float CIdvRandom_GetUniform(float low, float high);
     LeafRandom() { FUN_00bc4c50(); }
     ~LeafRandom() { FUN_00c24b70(); }
 };
@@ -6062,11 +6074,11 @@ struct LeafLodBuilder {
     float randomFade;
     float bigFraction;
 
-    void FUN_00bbf090();
+    void CTreeEngine_BuildBranchLods();
 };
 
 // pdb: CTreeEngine::BuildBranchLods | TreeEngine.obj | fnv360_0822_retail, call_gap, low
-void LeafLodBuilder::FUN_00bbf090()
+void LeafLodBuilder::CTreeEngine_BuildBranchLods()
 {
     std::vector<LeafCluster*> leaves;
     if (source && target->TriangleCount() > 0)
@@ -6091,7 +6103,7 @@ void LeafLodBuilder::FUN_00bbf090()
             leaves.erase(leaves.begin() + j);
             --j;
         } else {
-            float r = random.FUN_00bc4b40(0.0f, randomFade);
+            float r = random.CIdvRandom_GetUniform(0.0f, randomFade);
             float keep = 1.0f - r;
             size = keep * size + r * largest;
             size = std::max(size, 0.0f);
@@ -6126,7 +6138,7 @@ void LeafLodBuilder::FUN_00bbf090()
         }
         target->FUN_00baf1d0(lod);
         if (lod == 0 && used == 0)
-            target->FUN_00bb0850(0, 0, 0);
+            target->CIndexedGeometry_AddStrip(0, 0, 0);
         else
             for (int k = 0; k < used; ++k)
                 leaves[k]->FUN_00ba9c60(lod, target);
@@ -6137,6 +6149,7 @@ void LeafLodBuilder::FUN_00bbf090()
 }   // namespace f3m_00bbf090
 
 // @f3 0x00bb1310
+// name: medium confidence, the symbol link and a separate reading agree
 #include <new>
 namespace f3m_00bb1310 {
 
@@ -6146,7 +6159,7 @@ struct Category {};
 inline Category PtrCategory(Element*, Element*) { Category tag; return tag; }
 struct Vector;
 Element* __cdecl FUN_00bb0300(Element* first, Element* last, Element* dest);
-void __cdecl FUN_00baf710(Element* first, Element* last, Vector& alloc, Category tag);
+void __cdecl std__Destroy_range(Element* first, Element* last, Vector& alloc, Category tag);
 
 struct Vector {
     char allocator;
@@ -6157,34 +6170,34 @@ struct Vector {
     unsigned int size() const { return first == 0 ? 0 : last - first; }
     unsigned int capacity() const { return first == 0 ? 0 : end - first; }
     void FUN_00bb0fa0();
-    Element* FUN_00bb0f40(Element* from, Element* to, Element* dest);
-    void FUN_00bafeb0(Element* from, Element* to);
+    Element* std_vector__Ucopy_4(Element* from, Element* to, Element* dest);
+    void std_vector__Destroy(Element* from, Element* to);
     bool FUN_00baf750(unsigned int count);
-    Vector& FUN_00bb1310(const Vector& right);
+    Vector& std_vector_OperatorAssign_2(const Vector& right);
 };
 
 // pdb: std::vector<std::vector<unsigned short,std::allocator<unsigned short> >,std::allocator<std::vector<unsigned short,std::allocator<unsigned short> > > >::operator= | IndexedGeometry.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: _Right
-Vector& Vector::FUN_00bb1310(const Vector& right)
+Vector& Vector::std_vector_OperatorAssign_2(const Vector& right)
 {
     if (this != &right) {
         if (right.size() == 0)
             FUN_00bb0fa0();
         else if (right.size() <= size()) {
             Element* ptr = FUN_00bb0300(right.first, right.last, first);
-            FUN_00baf710(ptr, last, *this, PtrCategory(ptr, last));
+            std__Destroy_range(ptr, last, *this, PtrCategory(ptr, last));
             last = first + right.size();
         } else if (right.size() <= capacity()) {
             Element* ptr = right.first + size();
             FUN_00bb0300(right.first, ptr, first);
-            last = FUN_00bb0f40(ptr, right.last, last);
+            last = std_vector__Ucopy_4(ptr, right.last, last);
         } else {
             if (first != 0) {
-                FUN_00bafeb0(first, last);
+                std_vector__Destroy(first, last);
                 operator delete(first);
             }
             if (FUN_00baf750(right.size()))
-                last = FUN_00bb0f40(right.first, right.last, first);
+                last = std_vector__Ucopy_4(right.first, right.last, first);
         }
     }
     return *this;
@@ -6193,6 +6206,7 @@ Vector& Vector::FUN_00bb1310(const Vector& right)
 }   // namespace f3m_00bb1310
 
 // @f3 0x00baeee0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <vector>
 namespace f3m_00baeee0 {
 namespace nbaeee0 {
@@ -6209,11 +6223,11 @@ struct Bound {
 struct Shape {
     char pad[0x68];
     std::vector<float> m_points;
-    void FUN_00baeee0(Bound* bound);
+    void CIndexedGeometry_ComputeExtents(Bound* bound);
 };
 // pdb: CIndexedGeometry::ComputeExtents | IndexedGeometry.obj | fnv360_0822_retail, call_gap, low
 // pdb params: cExtents
-void Shape::FUN_00baeee0(Bound* bound)
+void Shape::CIndexedGeometry_ComputeExtents(Bound* bound)
 {
     unsigned short count = (unsigned short)(m_points.size() / 3);
     for (int i = 0; i < count; i++)
@@ -6255,12 +6269,12 @@ char* ptr;
 }
 ;
 unsigned length,capacity;
-void FUN_0042f100(const char*,unsigned);
+void std_basic_string_assign_2(const char*,unsigned);
 String(const char* text,unsigned n){
 capacity=15;
 length=0;
 small[0]=0;
-FUN_0042f100(text,n);
+std_basic_string_assign_2(text,n);
 }
 ~String(){
 if(capacity>=16)::operator delete(ptr);
@@ -6334,15 +6348,15 @@ object=new FUN_00bc4810(String(DAT_00ea7d00,153));
 }   // namespace f3m_00bbc300
 
 // @f3 0x00bafa00
-// Proposed name (inferred, low confidence): std::vector<unsigned short>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<unsigned short>::_Insert_n
 namespace f3m_00bafa00 {
 namespace w_bafa00 {
 class WordVector : public std::vector<unsigned short>
 {
 public:
-    void FUN_00bafa00(iterator _Where, size_type _Count, const unsigned short& _Val);
+    void std_vector__Insert_n_5(iterator _Where, size_type _Count, const unsigned short& _Val);
 };
-void WordVector::FUN_00bafa00(iterator _Where, size_type _Count, const unsigned short& _Val)
+void WordVector::std_vector__Insert_n_5(iterator _Where, size_type _Count, const unsigned short& _Val)
 {
     unsigned short _Tmp = _Val;
     size_type _Capacity = capacity();
@@ -6404,6 +6418,7 @@ void WordVector::FUN_00bafa00(iterator _Where, size_type _Count, const unsigned 
 }   // namespace f3m_00bafa00
 
 // @f3 0x00bbed60
+// name: medium confidence, the symbol link and a separate reading agree
 #include <new>
 #include <vector>
 namespace f3m_00bbed60 {
@@ -6429,17 +6444,17 @@ struct PairVector {
 struct FUN_00bc6580 : PairVector {
  float maximum,parameter;void* source;float factor;
  FUN_00bc6580(void*,float,float,float);
- Vector FUN_00bc6dc0(Vector);
+ Vector CLeafLodEngine_ComputeNextLevel(Vector);
 };
 typedef FUN_00bc6580 Init;
 struct Target {
  int pad00[29]; Vector initial; int pad84[4]; std::vector<Record> records;
  float scale;int pada8[6];int count;int padc4[4];Vector* values;int padd8[3];float parameter;
- void FUN_00bbed60(float);
+ void CTreeEngine_BuildLeafLods(float);
 };
 // pdb: CTreeEngine::BuildLeafLods | TreeEngine.obj | fnv360_0822_retail, call_gap, low
 // pdb params: fLeafSizeIncreaseFactor
-void Target::FUN_00bbed60(float step) {
+void Target::CTreeEngine_BuildLeafLods(float step) {
  float maximum=-1.0f;
  for(unsigned i=0;i<records.size();i++) {
   Record* record=&records[i];
@@ -6452,14 +6467,14 @@ void Target::FUN_00bbed60(float step) {
   for(int iteration=1;iteration<count;iteration++) {
    float stepFactor=1.0f+iteration*step;
    Init operation(&pad84,(float)(maximum*10.0),parameter,stepFactor);
-   values[iteration].FUN_00bafd80(operation.FUN_00bc6dc0(values[iteration-1]));
+   values[iteration].FUN_00bafd80(operation.CLeafLodEngine_ComputeNextLevel(values[iteration-1]));
   }
  }
 }
 }   // namespace f3m_00bbed60
 
 // @f3 0x00baa550
-// Proposed name (inferred, low confidence): CIdvBranch::RoomForLeaf
+// name: inferred, medium confidence (two separate readings agree): CIdvBranch::RoomForLeaf
 namespace w3_baa550 {
 void __cdecl FUN_00c01e8b();
 struct Pt3 { float x, y, z; };
@@ -6480,7 +6495,7 @@ struct BoxVec {
 };
 struct Table { char pad[0x10]; RecVec recs; float scale; };
 extern Table* DAT_011782b0;
-bool __stdcall FUN_00baa550(const Pt3* center, unsigned index, BoxVec* boxes)
+bool __stdcall CIdvBranch_RoomForLeaf(const Pt3* center, unsigned index, BoxVec* boxes)
 {
     bool result = true;
     if (DAT_011782b0->recs.size() != 0) {
@@ -6507,7 +6522,7 @@ namespace f3m_00bbdd30 {
 struct Node { virtual ~Node(); };
 struct Res { ~Res(); };     // FUN_00bc4e60
 struct Sub { ~Sub(); };     // FUN_00bab4e0
-typedef std::vector<Node*> NodeVec;   // dtor FUN_00bbdcd0
+typedef std::vector<Node*> NodeVec;   // dtor std_vector__Tidy_5
 struct Mgr {
     char pad00[0x21];
     bool active;
@@ -6519,10 +6534,10 @@ struct Mgr {
     int count;
     char padc4[0xd4 - 0xc4];
     NodeVec* lists;
-    void FUN_00bbdd30();
+    void CTreeEngine_FreeTransientData();
 };
 // pdb: CTreeEngine::FreeTransientData | TreeEngine.obj | fnv360_0822_retail, call_seq, medium
-void Mgr::FUN_00bbdd30()
+void Mgr::CTreeEngine_FreeTransientData()
 {
     if (!active) return;
     delete sub;
@@ -6556,7 +6571,7 @@ typedef unsigned short u16;
 struct Strip {
     char pad00[0x26];
     unsigned short unk26;
-    void FUN_00bb0850(void* owner, unsigned short* indices, int count);
+    void CIndexedGeometry_AddStrip(void* owner, unsigned short* indices, int count);
 };
 struct Grid {
     char pad00[0x1c];
@@ -6579,7 +6594,7 @@ void Grid::FUN_00ba9c60(void* owner, Strip* strip)
     int count = ((cols + 2) + (cols + 2)) * (rows - 1);
     NewTag_ba9c60 tag;
     unsigned short* indices = new (tag) u16[count];
-    strip->FUN_00bb0850(owner, indices, count);
+    strip->CIndexedGeometry_AddStrip(owner, indices, count);
     float v = 0.0f;
     int i = 0;
     for (int r = 0; r < rows - 1; r++) {
@@ -6604,6 +6619,7 @@ void Grid::FUN_00ba9c60(void* owner, Strip* strip)
 }
 
 // @f3 0x00bb5d10
+// name: medium confidence, the symbol link and a separate reading agree
 #include <vector>
 namespace f3m_00bb5d10 {
 
@@ -6618,7 +6634,7 @@ struct Elem56 {
 struct Vec56 : std::vector<Elem56> {
     // pdb: std::vector<SFrondVertex,std::allocator<SFrondVertex> >::operator= | FrondEngine.obj | fnv360_0721_beta, objrun_prop, low
     // pdb params: _Right
-    Vec56& FUN_00bb5d10(const Vec56& _Right)
+    Vec56& std_vector_OperatorAssign_4(const Vec56& _Right)
     {
         if (this != &_Right) {
             if (_Right.size() == 0)
@@ -6644,7 +6660,7 @@ struct Vec56 : std::vector<Elem56> {
     }
 };
 
-Vec56& (Vec56::*keep)(const Vec56&) = &Vec56::FUN_00bb5d10;
+Vec56& (Vec56::*keep)(const Vec56&) = &Vec56::std_vector_OperatorAssign_4;
 
 } // namespace vec56_bb5d10
 }   // namespace f3m_00bb5d10
@@ -6664,7 +6680,7 @@ struct FUN_00bb1c50 {
     std::vector<std::vector<int> > v48;
     std::vector<int> v58, v68, v78, v88, v98, va8, vb8, vc8, vd8, ve8, vf8, v108;
 
-    void FUN_00bb1100();
+    void CIndexedGeometry_DeleteIndexData();
     ~FUN_00bb1c50();
 };
 
@@ -6673,7 +6689,7 @@ FUN_00bb1c50::~FUN_00bb1c50()
 {
     delete buffer;
     buffer = 0;
-    FUN_00bb1100();
+    CIndexedGeometry_DeleteIndexData();
 }
 
 } // namespace leafdata_bb1c50
@@ -6695,7 +6711,7 @@ unsigned Vector::FUN_00bb4670() const
 // @f3 0x00ba3540
 namespace f3m_00ba3540 {
 struct Inner00ba3420 {
-    void FUN_00ba3420();
+    void CIndexedGeometry_FreeVertexWindData();
 };
 
 struct Outer00ba3540 {
@@ -6706,7 +6722,7 @@ struct Outer00ba3540 {
 
 // pdb: CSpeedTreeRT::FreeBranchWindData | SpeedTreeRT.obj | fnv360_0822_retail, call_gap, low
 void Outer00ba3540::FUN_00ba3540() {
-    if (unk04) unk04->FUN_00ba3420();
+    if (unk04) unk04->CIndexedGeometry_FreeVertexWindData();
 }
 }   // namespace f3m_00ba3540
 
@@ -6725,7 +6741,7 @@ struct FUN_00bb5f90_Element {
     float unk24;
     float unk28;
 
-    void __thiscall FUN_0042eff0(FUN_00bb5f90_Element* source, int b, int a);
+    void __thiscall std_basic_string_assign(FUN_00bb5f90_Element* source, int b, int a);
 };
 
 // pdb: std::vector<SFrondVertex,std::allocator<SFrondVertex> >::vector<SFrondVertex,std::allocator<SFrondVertex> > | FrondEngine.obj | fnv360_1110_retail, objopen_prop, low
@@ -6740,7 +6756,7 @@ int __cdecl FUN_00bb5f90(FUN_00bb5f90_Element* first,
             dest = reinterpret_cast<FUN_00bb5f90_Element*>(
                 reinterpret_cast<char*>(dest) - 0x2C);
 
-            dest->FUN_0042eff0(last, 0, -1);
+            dest->std_basic_string_assign(last, 0, -1);
 
             dest->unk1C = last->unk1C;
             dest->unk20 = last->unk20;
@@ -6768,33 +6784,34 @@ struct FUN_00ba5ae0_Data {
     unsigned char unk20;
     unsigned char unk21;
 
-    void FUN_00bbdd30();
+    void CTreeEngine_FreeTransientData();
 };
 
 struct Logger_01068a70 {
-    void FUN_0042f100(const char* message, int code);
+    void std_basic_string_assign_2(const char* message, int code);
 };
 
 
 struct FUN_00ba5ae0_Obj {
     FUN_00ba5ae0_Data* unk00;
 
-    void FUN_00ba5ae0();
+    void CSpeedTreeRT_DeleteTransientData();
 };
 
 // pdb: CSpeedTreeRT::DeleteTransientData | SpeedTreeRT.obj | fnv360_0822_retail, ustr_rel, medium
-void FUN_00ba5ae0_Obj::FUN_00ba5ae0() {
+void FUN_00ba5ae0_Obj::CSpeedTreeRT_DeleteTransientData() {
     FUN_00ba5ae0_Data* data = unk00;
 
     if (data->unk21 != 0) {
-        data->FUN_00bbdd30();
+        data->CTreeEngine_FreeTransientData();
     } else {
-        reinterpret_cast<Logger_01068a70*>(&DAT_01068a70)->FUN_0042f100(DAT_00ea732c, 0x3a);
+        reinterpret_cast<Logger_01068a70*>(&DAT_01068a70)->std_basic_string_assign_2(DAT_00ea732c, 0x3a);
     }
 }
 }   // namespace f3m_00ba5ae0
 
 // @f3 0x00bacd10
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 #include <vector>
 extern const double DAT_00e31f80;
@@ -6820,7 +6837,7 @@ struct BranchPoint
     {
         return x * p.x + y * p.y + z * p.z;
     }
-    float FUN_00baa4e0(const BranchPoint& p);
+    float CVec3_AngleBetween(const BranchPoint& p);
     float AngleBetween(const BranchPoint& p)
     {
         float dot = Dot(p);
@@ -6877,10 +6894,10 @@ struct BranchMatrix
         return BranchPoint(p.z * m02 + (p.y * m01 + p.x * m00), p.z * m12 + (p.y * m11 + p.x * m10),
                            p.z * m22 + (p.y * m21 + p.x * m20));
     }
-    void FUN_00ba9890(float, BranchPoint);
-    void FUN_00ba97a0(float, float);
+    void CRotTransform_RotateAxis(float, BranchPoint);
+    void CRotTransform_RotateYZ(float, float);
     void FUN_00ba99a0(float, BranchPoint);
-    BranchMatrix FUN_00ba9610(const BranchMatrix&);
+    BranchMatrix CRotTransform_OperatorMultiply(const BranchMatrix&);
 };
 
 inline float BranchDegrees(float a)
@@ -6898,8 +6915,8 @@ inline float BranchInterpolate(float a, float b, float t)
 
 struct BranchCurve
 {
-    float FUN_00bc2170(float);
-    float FUN_00bc22d0(float);
+    float CIdvBezierSpline_Evaluate(float);
+    float CIdvBezierSpline_ScaledVariance(float);
 };
 
 struct BranchCurvePtr
@@ -6943,7 +6960,7 @@ struct BranchMesh
     {
         start = f;
     }
-    void FUN_00bb0850(int, unsigned short*, unsigned short);
+    void CIndexedGeometry_AddStrip(int, unsigned short*, unsigned short);
 };
 
 struct BranchEntry
@@ -6957,8 +6974,8 @@ struct BranchEntry
 
 struct BranchRandom
 {
-    float FUN_00bc4b40(float, float);
-    void FUN_00bc4b70(unsigned int);
+    float CIdvRandom_GetUniform(float, float);
+    void CIdvRandom_Reseed(unsigned int);
 };
 
 struct BranchTransform
@@ -6977,7 +6994,7 @@ struct BranchManager
     int FUN_00896c70();
     void FUN_00bbbe30();
     void FUN_00bb71d0(BranchPoint, BranchMatrix, float, unsigned int);
-    void FUN_00bb4860(float);
+    void CFrondEngine_EndGuide(float);
 };
 
 extern const float DAT_00e00d60;
@@ -7034,8 +7051,8 @@ struct BranchNode
     {
         return childList.size();
     }
-    void FUN_00bac000();
-    void FUN_00bac610(BranchConfig*);
+    void CIdvBranch_BuildBlossomVectors();
+    void CIdvBranch_ComputeFlareEntries(BranchConfig*);
     float BaseWeight(int id, float a, float b)
     {
         float result = 1.0f;
@@ -7050,18 +7067,18 @@ struct BranchNode
     }
     void FUN_00baa6d0(BranchEntry*, float, float, unsigned short, BranchMesh*, const BranchPoint&, float, unsigned int,
                       float, int);
-    void FUN_00ba9fe0(BranchMesh*, unsigned short);
+    void CIdvBranch_ComputeBranchNormals(BranchMesh*, unsigned short);
     void FUN_00ba9f60(BranchChild*, float);
     void FUN_00bac830(BranchNode*, float, int, BranchPoint*, float, const BranchMatrix*, BranchEntry*, void*, float,
                       unsigned int);
-    void FUN_00ba9ed0();
-    void FUN_00bacd10(unsigned int, float, int, const BranchPoint&, float, float, const BranchMatrix&,
+    void CIdvBranch_ComputeVolume();
+    void CIdvBranch_Compute(unsigned int, float, int, const BranchPoint&, float, float, const BranchMatrix&,
                       const BranchPoint&, BranchMesh*, void*, float, unsigned int, float);
 };
 
 // pdb: CIdvBranch::Compute | Branch.obj | fnv360_0822_retail, call_gap, low
 // pdb params: nSeed, fSize, nLevel, cBasePos, fPercentOfParent, fCombinedPercentOfParent, cBaseTransform, cZAxis, pBranchGeometry, vLeaves, fWindWeight, nWindGroup, fParentRadius
-void BranchNode::FUN_00bacd10(unsigned int seed, float scale, int level, const BranchPoint& origin, float age,
+void BranchNode::CIdvBranch_Compute(unsigned int seed, float scale, int level, const BranchPoint& origin, float age,
                               float parentFactor, const BranchMatrix& transform, const BranchPoint& axis,
                               BranchMesh* mesh, void* context, float weight, unsigned int id, float cap)
 {
@@ -7069,28 +7086,28 @@ void BranchNode::FUN_00bacd10(unsigned int seed, float scale, int level, const B
     if (level == DAT_01068b34)
         id = DAT_011782b8++;
     if (level == 0)
-        FUN_00bac000();
+        CIdvBranch_BuildBlossomVectors();
     float thickness;
     BranchConfig* material = DAT_011782d4[level];
     if (!animation)
         firstVertex = mesh->GetVertices();
     time = age;
     if (!animation)
-        FUN_00bac610(material);
-    float angle = (float)(material->length->FUN_00bc2170(age) * scale);
+        CIdvBranch_ComputeFlareEntries(material);
+    float angle = (float)(material->length->CIdvBezierSpline_Evaluate(age) * scale);
     float radius = angle / material->segments;
-    float base = DAT_011782c1.FUN_00bc4b40(DAT_00e00d60, DAT_00de7c24);
-    float config = material->base->FUN_00bc2170(age);
-    float managed = material->bend->FUN_00bc2170(age);
-    float length = material->thickness->FUN_00bc2170(age) * scale;
-    thickness = material->material->FUN_00bc2170(age);
+    float base = DAT_011782c1.CIdvRandom_GetUniform(DAT_00e00d60, DAT_00de7c24);
+    float config = material->base->CIdvBezierSpline_Evaluate(age);
+    float managed = material->bend->CIdvBezierSpline_Evaluate(age);
+    float length = material->thickness->CIdvBezierSpline_Evaluate(age) * scale;
+    thickness = material->material->CIdvBezierSpline_Evaluate(age);
     type = (unsigned short)material->sides;
     float step = material->animate ? base + 0.5 + age : 0.0;
     {
         BranchPoint shape(material->fixedWidth ? material->width : material->width * length * DAT_01068b40,
                           material->fixedHeight ? material->height : angle / scale * material->height,
                           (seed + Count()) % 2 == 0 ? material->twist : -material->twist);
-        float bend = material->radius->FUN_00bc2170(0.0f) * length;
+        float bend = material->radius->CIdvBezierSpline_Evaluate(0.0f) * length;
         if (cap > 0.0 && bend > cap * 0.85f)
         {
             bend = (float)(cap * 0.85f);
@@ -7123,28 +7140,28 @@ void BranchNode::FUN_00bacd10(unsigned int seed, float scale, int level, const B
                 indices[vertex] = column + (first + (material->sides + 1));
                 vertex++;
             }
-            mesh->FUN_00bb0850(0, indices, index);
+            mesh->CIndexedGeometry_AddStrip(0, indices, index);
             mesh->groups++;
         }
         BranchEntry* current = entries;
         current->position = origin;
-        float roll = material->orientation->FUN_00bc22d0(0.0f);
-        float pitch = material->orientation->FUN_00bc22d0(0.0f);
+        float roll = material->orientation->CIdvBezierSpline_ScaledVariance(0.0f);
+        float pitch = material->orientation->CIdvBezierSpline_ScaledVariance(0.0f);
         current->matrix = transform;
         BranchPoint rotationAxis = transform.TransformVector(axis);
-        current->matrix.FUN_00ba9890(base, rotationAxis);
-        current->matrix.FUN_00ba97a0(config + pitch, roll);
+        current->matrix.CRotTransform_RotateAxis(base, rotationAxis);
+        current->matrix.CRotTransform_RotateYZ(config + pitch, roll);
         current->direction = DAT_01068b44.RotateBy(current->matrix);
-        current->radius = (float)(material->radius->FUN_00bc2170(0.0f) * length);
-        float variation = (float)(material->variation->FUN_00bc2170(0.0f) * thickness);
-        float degrees = (float)(current->direction.FUN_00baa4e0(DAT_01068b50) * DAT_00e31f80);
+        current->radius = (float)(material->radius->CIdvBezierSpline_Evaluate(0.0f) * length);
+        float variation = (float)(material->variation->CIdvBezierSpline_Evaluate(0.0f) * thickness);
+        float degrees = (float)(current->direction.CVec3_AngleBetween(DAT_01068b50) * DAT_00e31f80);
         float falloff = 1.0f - 0.011111111f * fabs((float)(90.0 - degrees));
         BranchPoint gravityAxis = current->direction.Cross(DAT_01068b50);
         gravityAxis.Normalize();
-        float noise = (float)((material->noise->FUN_00bc2170(0.0f) - 0.5) * 2.0 * -1.0);
+        float noise = (float)((material->noise->CIdvBezierSpline_Evaluate(0.0f) - 0.5) * 2.0 * -1.0);
         BranchMatrix gravity;
         gravity.FUN_00ba99a0(noise * managed * degrees * falloff, gravityAxis);
-        current->matrix = current->matrix.FUN_00ba9610(gravity);
+        current->matrix = current->matrix.CRotTransform_OperatorMultiply(gravity);
         current->direction = DAT_01068b44.RotateBy(current->matrix);
         if (mesh && level == 0)
         {
@@ -7183,20 +7200,20 @@ void BranchNode::FUN_00bacd10(unsigned int seed, float scale, int level, const B
             float fraction = (float)segment / (entryCount - 1);
             float position = powf(fraction, material->exponent);
             radius = position * angle - distance;
-            entry->radius = material->radius->FUN_00bc2170(position) * length;
-            float segmentVariation = material->variation->FUN_00bc2170(position) * thickness;
+            entry->radius = material->radius->CIdvBezierSpline_Evaluate(position) * length;
+            float segmentVariation = material->variation->CIdvBezierSpline_Evaluate(position) * thickness;
             entry->matrix = previous->matrix;
             entry->direction = DAT_01068b44.RotateBy(entry->matrix);
             float segmentDegrees = BranchDegrees(entry->direction.AngleBetween(DAT_01068b50));
             float segmentFalloff = 1.0f - 0.011111111f * fabs((float)(90.0 - segmentDegrees));
             BranchPoint segmentAxis = entry->direction.Cross(DAT_01068b50);
             segmentAxis.Normalize();
-            float segmentNoise = (material->noise->FUN_00bc2170(position) - 0.5) * 2.0 * -1.0;
+            float segmentNoise = (material->noise->CIdvBezierSpline_Evaluate(position) - 0.5) * 2.0 * -1.0;
             gravity.FUN_00ba99a0(segmentNoise * managed * segmentDegrees * segmentFalloff, segmentAxis);
-            entry->matrix = entry->matrix.FUN_00ba9610(gravity);
-            float segmentRoll = material->orientation->FUN_00bc22d0(position);
-            float segmentPitch = material->orientation->FUN_00bc22d0(position);
-            entry->matrix.FUN_00ba97a0(segmentPitch, segmentRoll);
+            entry->matrix = entry->matrix.CRotTransform_OperatorMultiply(gravity);
+            float segmentRoll = material->orientation->CIdvBezierSpline_ScaledVariance(position);
+            float segmentPitch = material->orientation->CIdvBezierSpline_ScaledVariance(position);
+            entry->matrix.CRotTransform_RotateYZ(segmentPitch, segmentRoll);
             entry->direction = DAT_01068b44.RotateBy(entry->matrix);
             entry->position = previous ? previous->position + previous->direction * radius : origin;
             float segmentWeight = weight;
@@ -7232,11 +7249,11 @@ void BranchNode::FUN_00bacd10(unsigned int seed, float scale, int level, const B
             entries[segment].distance = distance;
         }
         if (animation)
-            DAT_011782bc->FUN_00bb4860(bend);
+            DAT_011782bc->CFrondEngine_EndGuide(bend);
         else
         {
             mesh->SetVertices((unsigned short)firstVertex);
-            FUN_00ba9fe0(mesh, type);
+            CIdvBranch_ComputeBranchNormals(mesh, type);
         }
     }
         int childCount = (int)(material->children / scale * angle);
@@ -7253,16 +7270,16 @@ void BranchNode::FUN_00bacd10(unsigned int seed, float scale, int level, const B
                 if (!last)
                 {
                     seed += 3;
-                    DAT_011782c1.FUN_00bc4b70(seed);
+                    DAT_011782c1.CIdvRandom_Reseed(seed);
                 }
                 float offset = 0.0f;
                 if (!last && child == 0)
                 {
-                    offset = DAT_011782c1.FUN_00bc4b40(BranchInterpolate(material->lower, material->upper, 0.85f),
+                    offset = DAT_011782c1.CIdvRandom_GetUniform(BranchInterpolate(material->lower, material->upper, 0.85f),
                                                        BranchInterpolate(material->lower, material->upper, 0.95f));
                 }
                 else
-                    offset = DAT_011782c1.FUN_00bc4b40(material->lower, material->upper);
+                    offset = DAT_011782c1.CIdvRandom_GetUniform(material->lower, material->upper);
                 FUN_00ba9f60(&entryChild, offset * angle);
                 int index = entryChild.idx;
                 float childWeight = weight;
@@ -7273,8 +7290,8 @@ void BranchNode::FUN_00bacd10(unsigned int seed, float scale, int level, const B
                 }
                 if (!last)
                 {
-                    DAT_011782c1.FUN_00bc4b70(seed);
-                    DAT_011782c1.FUN_00bc4b40(0.0f, 100.0f);
+                    DAT_011782c1.CIdvRandom_Reseed(seed);
+                    DAT_011782c1.CIdvRandom_GetUniform(0.0f, 100.0f);
                 }
                 BranchPoint childOrigin;
                 BranchEntry* segmentStart = &entries[index];
@@ -7297,7 +7314,7 @@ void BranchNode::FUN_00bacd10(unsigned int seed, float scale, int level, const B
                     float childFactor = parentFactor + (1.0f - parentFactor) * childAge;
                     if (level <= 1)
                         childFactor *= childFactor;
-                    node->FUN_00bacd10(seed, scale, level, childOrigin, childAge, childFactor,
+                    node->CIdvBranch_Compute(seed, scale, level, childOrigin, childAge, childFactor,
                                                     entries[index].matrix, entries[index].direction,
                                                     mesh, context, childWeight, id, childCap);
                     if (!DAT_011782bc->FUN_00bb45c0() || level < DAT_011782bc->FUN_00896c70())
@@ -7312,7 +7329,7 @@ void BranchNode::FUN_00bacd10(unsigned int seed, float scale, int level, const B
         }
         if (last)
             DAT_011782f4.clear();
-        FUN_00ba9ed0();
+        CIdvBranch_ComputeVolume();
 }
 
 }
@@ -7468,9 +7485,9 @@ FUN_00bb2c70::FUN_00bb2c70(int value)
 }   // namespace f3m_00bb2c70
 
 // @f3 0x00bb52b0
-// Proposed name (inferred, medium confidence): std::fill
+// name: inferred, medium confidence: std::fill
 namespace f3m_00bb52b0 {
-void FUN_00bb52b0(f3m_00bbe9c0::f3m_00bbe9c0::Triple* first, f3m_00bbe9c0::f3m_00bbe9c0::Triple* last, const f3m_00bbe9c0::f3m_00bbe9c0::Triple& value)
+void std_fill_4(f3m_00bbe9c0::f3m_00bbe9c0::Triple* first, f3m_00bbe9c0::f3m_00bbe9c0::Triple* last, const f3m_00bbe9c0::f3m_00bbe9c0::Triple& value)
 {
     for (; first != last; ++first)
         *first = value;
@@ -7493,12 +7510,12 @@ public:
     char* unk18;
     unsigned short unk1C;
 
-    int FUN_00bb2ce0(int* out);
+    int CLeafGeometry_GetLeafBillboardTable(int* out);
 };
 
 // pdb: CLeafGeometry::GetLeafBillboardTable | LeafGeometry.obj | fnv360_0721_beta, objrun, medium
 // pdb params: nEntryCount
-int FNV_Bb2ce0_Obj::FUN_00bb2ce0(int* out)
+int FNV_Bb2ce0_Obj::CLeafGeometry_GetLeafBillboardTable(int* out)
 {
     int count = (unk1C * unk08) << 5;
     char* begin = unk18;
@@ -7511,7 +7528,7 @@ int FNV_Bb2ce0_Obj::FUN_00bb2ce0(int* out)
 }   // namespace f3m_00bb2ce0
 
 // @f3 0x00bb6be0
-// Proposed name (inferred, medium confidence): std::fill
+// name: inferred, medium confidence: std::fill
 namespace f3m_00bb6be0 {
 struct FUN_00bb6160_Obj {
     int unk00;
@@ -7519,38 +7536,39 @@ struct FUN_00bb6160_Obj {
     int unk08;
     int unk0C;
 
-    void __thiscall FUN_00bb6160(unsigned int value);
+    void __thiscall std_vector_OperatorAssign_6(unsigned int value);
 };
 
-void __cdecl FUN_00bb6be0(FUN_00bb6160_Obj* first, FUN_00bb6160_Obj* last, unsigned int value)
+void __cdecl std_fill_6(FUN_00bb6160_Obj* first, FUN_00bb6160_Obj* last, unsigned int value)
 {
     FUN_00bb6160_Obj* current = first;
     while (current != last) {
-        current->FUN_00bb6160(value);
+        current->std_vector_OperatorAssign_6(value);
         ++current;
     }
 }
 }   // namespace f3m_00bb6be0
 
 // @f3 0x00bb2f30
+// name: medium confidence, the symbol link and a separate reading agree
 extern float DAT_00db38b8;
 namespace f3m_00bb2f30 {
-bool __cdecl FUN_00ba1920();
+bool __cdecl CSpeedTreeRT_GetTextureFlip();
 
 struct Ow00bb2f30
 {
     int unk00, unk04, unk08, unk0C, unk10;
     float* unk14;
-    void FUN_00bb2f30(int idx, const float* src);
+    void CLeafGeometry_SetTextureCoords(int idx, const float* src);
 };
 
 // pdb: CLeafGeometry::SetTextureCoords | LeafGeometry.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: nLeafMapIndex, pTexCoords
-void Ow00bb2f30::FUN_00bb2f30(int idx, const float* src)
+void Ow00bb2f30::CLeafGeometry_SetTextureCoords(int idx, const float* src)
 {
     if (unk14 == 0) return;
     if (src == 0) return;
-    float s = FUN_00ba1920() ? DAT_00db38b8 : 1.0f;
+    float s = CSpeedTreeRT_GetTextureFlip() ? DAT_00db38b8 : 1.0f;
     int off = idx << 6;
     float* p = (float*)((char*)unk14 + off);
     *p++ = src[0];
@@ -7625,10 +7643,10 @@ public:
     int FUN_00bb2ba0();
 };
 
-void __cdecl FUN_00ba11c0();
+void __cdecl CSpeedTreeRT_SGeometry_SLeaf_Constructor();
 
 int FUN_00bb2ba0_Obj::FUN_00bb2ba0() {
-    FUN_00ba11c0();
+    CSpeedTreeRT_SGeometry_SLeaf_Constructor();
     unk3C = 0;
     unk40 = 0;
     return reinterpret_cast<int>(this);
@@ -7672,7 +7690,7 @@ float FUN_00ba1440_Obj::CSpeedTreeRT_GetLodLevel()
 }   // namespace f3m_00ba1440
 
 // @f3 0x00ba7470
-// Proposed name (inferred, medium confidence): std::vector<SShape>::insert
+// name: inferred, medium confidence: std::vector<SShape>::insert
 namespace f3m_00ba7470 {
 void __cdecl FUN_00c01e8b();
 
@@ -7710,8 +7728,8 @@ struct VecBA7470 {
 
     unsigned int size() const { return first == 0 ? 0 : last - first; }
     Iter28 begin() { return Iter28(first, this); }
-    void FUN_00ba57f0(Iter28 where, unsigned int count, const Elem28& value);
-    Iter28 FUN_00ba7470(Iter28 where, const Elem28& value);
+    void std_vector__Insert_n_2(Iter28 where, unsigned int count, const Elem28& value);
+    Iter28 std_vector_insert_2(Iter28 where, const Elem28& value);
 };
 
 Iter28::Iter28(Elem28* p, VecBA7470* c)
@@ -7730,10 +7748,10 @@ Iter28& Iter28::operator+=(int off)
     return *this;
 }
 
-Iter28 VecBA7470::FUN_00ba7470(Iter28 where, const Elem28& value)
+Iter28 VecBA7470::std_vector_insert_2(Iter28 where, const Elem28& value)
 {
     unsigned int off = size() == 0 ? 0 : where - begin();
-    FUN_00ba57f0(where, 1, value);
+    std_vector__Insert_n_2(where, 1, value);
     return begin() + off;
 }
 }   // namespace f3m_00ba7470
@@ -7742,17 +7760,17 @@ Iter28 VecBA7470::FUN_00ba7470(Iter28 where, const Elem28& value)
 namespace f3m_00ba16a0 {
 
 struct MemoryManager {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern MemoryManager DAT_01090a78;
 
 struct Child {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
     Child();
-    void FUN_00bc08b0(int value);
+    void CProjectedShadow_Parse(int value);
 };
 
 struct Owner {
@@ -7766,17 +7784,17 @@ struct Owner {
 void Owner::FUN_00ba16a0(int value)
 {
     child = new Child;
-    child->FUN_00bc08b0(value);
+    child->CProjectedShadow_Parse(value);
 }
 
 }
 
 // @f3 0x00baf5d0
-// Proposed name (inferred, medium confidence): std::_Copy_backward_opt
+// name: inferred, medium confidence: std::_Copy_backward_opt
 #include <string.h>
 namespace f3m_00baf5d0 {
 
-unsigned short* __cdecl FUN_00baf5d0(unsigned short* first, unsigned short* last, unsigned short* dest)
+unsigned short* __cdecl std__Copy_backward_opt(unsigned short* first, unsigned short* last, unsigned short* dest)
 {
     int off = last - first;
     unsigned short* result = dest - off;
@@ -7787,7 +7805,7 @@ unsigned short* __cdecl FUN_00baf5d0(unsigned short* first, unsigned short* last
 }   // namespace f3m_00baf5d0
 
 // @f3 0x00ba32c0
-// Proposed name (inferred, medium confidence): std::vector::_Ufill
+// name: inferred, medium confidence: std::vector::_Ufill
 namespace f3m_00ba32c0 {
 namespace f3m_00ba32c0 {
 
@@ -7806,10 +7824,10 @@ inline void UncheckedFill(Elem28* first, unsigned int count, const Elem28& value
 }
 
 struct Vec : Alloc {
-    Elem28* FUN_00ba32c0(Elem28* ptr, unsigned int count, const Elem28& value);
+    Elem28* std_vector__Ufill(Elem28* ptr, unsigned int count, const Elem28& value);
 };
 
-Elem28* Vec::FUN_00ba32c0(Elem28* ptr, unsigned int count, const Elem28& value)
+Elem28* Vec::std_vector__Ufill(Elem28* ptr, unsigned int count, const Elem28& value)
 {
     UncheckedFill(ptr, count, value, *this);
     return ptr + count;
@@ -7842,7 +7860,7 @@ unsigned int Vec56::FUN_00bb4600()
 }   // namespace f3m_00bb4600
 
 // @f3 0x00ba7350
-// Proposed name (inferred, medium confidence): std::vector<unsigned char>::insert
+// name: inferred, medium confidence: std::vector<unsigned char>::insert
 namespace f3m_00ba7350 {
 void __cdecl FUN_00c01e8b();
 
@@ -7881,7 +7899,7 @@ struct VecBA7350 {
     unsigned int size() const { return first == 0 ? 0 : last - first; }
     Iter1 begin() { return Iter1(first, this); }
     void FUN_00bde000(Iter1 where, unsigned int count, const Elem1& value);
-    Iter1 FUN_00ba7350(Iter1 where, const Elem1& value);
+    Iter1 std_vector_insert(Iter1 where, const Elem1& value);
 };
 
 Iter1::Iter1(Elem1* p, VecBA7350* c)
@@ -7900,7 +7918,7 @@ Iter1& Iter1::operator+=(int off)
     return *this;
 }
 
-Iter1 VecBA7350::FUN_00ba7350(Iter1 where, const Elem1& value)
+Iter1 VecBA7350::std_vector_insert(Iter1 where, const Elem1& value)
 {
     unsigned int off = size() == 0 ? 0 : where - begin();
     FUN_00bde000(where, 1, value);
@@ -7947,8 +7965,8 @@ bool Reader::FUN_00ba1ab0()
 namespace f3m_00bb0c90 {
 namespace f3m_00bb0c90 {
 struct Info { int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24; unsigned char base; unsigned char unk29, unk2a, unk2b; unsigned int count; };
-struct FloatTrack { int unk00, unk04, unk08, unk0c; void FUN_0058da30(const float& value); };
-struct ByteTrack { void FUN_00ba80d0(const unsigned char& value); };
+struct FloatTrack { int unk00, unk04, unk08, unk0c; void std_vector_push_back(const float& value); };
+struct ByteTrack { void std_vector_push_back_2(const unsigned char& value); };
 struct Obj {
     void* vtable;
     Info* info;
@@ -7962,15 +7980,15 @@ struct Obj {
 void Obj::FUN_00bb0c90(float t, unsigned char index)
 {
     index = (unsigned char)(index % info->count + info->base);
-    weight.FUN_0058da30(1.0f - t);
-    frame.FUN_00ba80d0(index);
+    weight.std_vector_push_back(1.0f - t);
+    frame.std_vector_push_back_2(index);
 }
 }
 }   // namespace f3m_00bb0c90
 
 // @f3 0x00baabd0
 namespace f3m_00baabd0 {
-void FUN_00baa3e0(SortedEntry_aab70** first, int hole, int top, SortedEntry_aab70* value, PriorityGreater_aab70 pred);
+void std__Push_heap(SortedEntry_aab70** first, int hole, int top, SortedEntry_aab70* value, PriorityGreater_aab70 pred);
 
 // pdb: std::_Adjust_heap<CIdvBranch * *,int,CIdvBranch *,CBranchVolumeSorter> | Branch.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: _First, _Hole, _Bottom, _Val, _Pred
@@ -7990,7 +8008,7 @@ void FUN_00baabd0(SortedEntry_aab70** first, int hole, int bottom, SortedEntry_a
         first[hole] = first[bottom - 1];
         hole = bottom - 1;
     }
-    FUN_00baa3e0(first, hole, top, value, pred);
+    std__Push_heap(first, hole, top, value, pred);
 }
 }   // namespace f3m_00baabd0
 
@@ -8001,7 +8019,7 @@ namespace f3m_00baec30 {
 struct Elem16 { int a, b, c, d; };
 // pdb: std::allocator<std::vector<SFrondGuide,std::allocator<SFrondGuide> > >::allocate | FrondEngine.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: _Count
-Elem16* __cdecl FUN_00baec30(unsigned int count, Elem16*)
+Elem16* __cdecl std_allocator_allocate_4(unsigned int count, Elem16*)
 {
     if (count <= 0)
         count = 0;
@@ -8055,20 +8073,20 @@ Elem44* __cdecl FUN_00bb64a0(Elem44* first, Elem44* last, Elem44* dest)
 }   // namespace f3m_00bb64a0
 
 // @f3 0x00bb6b60
-// Proposed name (inferred, medium confidence): std::vector::_Destroy
+// name: inferred, medium confidence: std::vector::_Destroy
 namespace f3m_00bb6b60 {
 namespace f3m_00bb6b60 {
 struct Elem { int a, b; };
 struct Alloc { };
 struct NonscalarTag { };
-void __cdecl FUN_00bb5cd0(Elem* first, Elem* last, Alloc& al, NonscalarTag);
+void __cdecl std__Destroy_range_2(Elem* first, Elem* last, Alloc& al, NonscalarTag);
 inline NonscalarTag PtrCat(Elem*, Elem*) { NonscalarTag cat; return cat; }
 struct Vec : Alloc {
-    void FUN_00bb6b60(Elem* first, Elem* last);
+    void std_vector__Destroy_2(Elem* first, Elem* last);
 };
-void Vec::FUN_00bb6b60(Elem* first, Elem* last)
+void Vec::std_vector__Destroy_2(Elem* first, Elem* last)
 {
-    FUN_00bb5cd0(first, last, *this, PtrCat(first, last));
+    std__Destroy_range_2(first, last, *this, PtrCat(first, last));
 }
 }
 }   // namespace f3m_00bb6b60
@@ -8111,7 +8129,7 @@ void Handle::FUN_00ba1380(float value)
 }   // namespace f3m_00ba1380
 
 // @f3 0x00bbdd00
-// Proposed name (inferred, medium confidence): std::basic_string::_Tidy
+// name: inferred, medium confidence: std::basic_string::_Tidy
 namespace f3m_00bbdd00 {
 class StringSlot00bbdd00
 {
@@ -8124,9 +8142,9 @@ public:
     } m_kBx;
     unsigned int m_uiSize;
     unsigned int m_uiRes;
-    void FUN_00bbdd00();
+    void std_basic_string__Tidy();
 };
-void StringSlot00bbdd00::FUN_00bbdd00()
+void StringSlot00bbdd00::std_basic_string__Tidy()
 {
     if (16 <= m_uiRes)
         ::operator delete(m_kBx.m_pcPtr);
@@ -8137,21 +8155,21 @@ void StringSlot00bbdd00::FUN_00bbdd00()
 }   // namespace f3m_00bbdd00
 
 // @f3 0x00ba33f0
-// Proposed name (inferred, medium confidence): std::vector::_Ucopy
+// name: inferred, medium confidence: std::vector::_Ucopy
 namespace f3m_00ba33f0 {
 namespace f3m_00ba33f0 {
 struct Elem { int a, b; };
 struct Alloc { };
 struct NonscalarTag { };
 struct RangeCheckedTag { };
-Elem* __cdecl FUN_00ba2910(Elem* first, Elem* last, Elem* dest, Alloc& al, NonscalarTag, RangeCheckedTag);
+Elem* __cdecl std__Uninit_copy(Elem* first, Elem* last, Elem* dest, Alloc& al, NonscalarTag, RangeCheckedTag);
 inline NonscalarTag PtrCat(Elem*, Elem*) { NonscalarTag cat; return cat; }
 struct Vec : Alloc {
-    Elem* FUN_00ba33f0(Elem* first, Elem* last, Elem* dest);
+    Elem* std_vector__Ucopy(Elem* first, Elem* last, Elem* dest);
 };
-Elem* Vec::FUN_00ba33f0(Elem* first, Elem* last, Elem* dest)
+Elem* Vec::std_vector__Ucopy(Elem* first, Elem* last, Elem* dest)
 {
-    return FUN_00ba2910(first, last, dest, *this, PtrCat(first, dest), RangeCheckedTag());
+    return std__Uninit_copy(first, last, dest, *this, PtrCat(first, dest), RangeCheckedTag());
 }
 }
 }   // namespace f3m_00ba33f0
@@ -8163,7 +8181,7 @@ namespace f3m_00bb4690 {
 struct Elem24 { int a, b, c, d, e, f; };
 // pdb: std::allocator<SIdvBranchFlare>::allocate | Branch.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: _Count
-Elem24* __cdecl FUN_00bb4690(unsigned int count, Elem24*)
+Elem24* __cdecl std_allocator_allocate_5(unsigned int count, Elem24*)
 {
     if (count <= 0)
         count = 0;
@@ -8179,11 +8197,11 @@ Elem24* __cdecl FUN_00bb4690(unsigned int count, Elem24*)
 extern Log4820 DAT_01068a70;
 namespace f3m_00ba3d50 {
 
-struct Log4820 { void FUN_0042f100(const char*, int); };
+struct Log4820 { void std_basic_string_assign_2(const char*, int); };
 
 // pdb: CLeafGeometry::Invalidate | LeafGeometry.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 void FUN_00ba3d50(const char* p) {
-    DAT_01068a70.FUN_0042f100(p, (int)strlen(p));
+    DAT_01068a70.std_basic_string_assign_2(p, (int)strlen(p));
 }
 }   // namespace f3m_00ba3d50
 
@@ -8191,7 +8209,7 @@ void FUN_00ba3d50(const char* p) {
 namespace f3m_00bb0a40 {
 namespace f3m_00bb0a40 {
 struct Vec3 { float x, y, z; };
-struct FloatTrack { void FUN_0058da30(const float& value); };
+struct FloatTrack { void std_vector_push_back(const float& value); };
 struct Obj {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84;
     FloatTrack track;
@@ -8201,9 +8219,9 @@ struct Obj {
 // pdb params: pNormal
 void Obj::FUN_00bb0a40(const Vec3& v)
 {
-    track.FUN_0058da30(v.x);
-    track.FUN_0058da30(v.y);
-    track.FUN_0058da30(v.z);
+    track.std_vector_push_back(v.x);
+    track.std_vector_push_back(v.y);
+    track.std_vector_push_back(v.z);
 }
 }
 }   // namespace f3m_00bb0a40
@@ -8216,11 +8234,11 @@ struct Branch { int unk00, unk04, unk08, unk0c; float distance; };
 struct Obj {
     Tree* tree; void* data;
     int unk08, unk0c, unk10, unk14, unk18; float a, b, c, d; int unk2c, unk30; Branch* branch;
-    unsigned short FUN_00ba1ec0(float t);
+    unsigned short CSpeedTreeRT_GetDiscreteBranchLodLevel(float t);
 };
 // pdb: CSpeedTreeRT::GetDiscreteBranchLodLevel | SpeedTreeRT.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: fLodLevel
-unsigned short Obj::FUN_00ba1ec0(float t)
+unsigned short Obj::CSpeedTreeRT_GetDiscreteBranchLodLevel(float t)
 {
     if (t == -1.0f) {
         float d = branch ? branch->distance : tree->distance;
@@ -8239,7 +8257,7 @@ unsigned short Obj::FUN_00ba1ec0(float t)
 namespace f3m_00bb0d30 {
 namespace f3m_00bb0d30 {
 struct Vec3 { float x, y, z; Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };
-struct FloatTrack { void FUN_0058da30(const float& value); };
+struct FloatTrack { void std_vector_push_back(const float& value); };
 struct Obj {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94;
     FloatTrack track;
@@ -8250,9 +8268,9 @@ struct Obj {
 void Obj::FUN_00bb0d30(const Vec3& v)
 {
     Vec3 copy(v);
-    track.FUN_0058da30(copy.x);
-    track.FUN_0058da30(copy.y);
-    track.FUN_0058da30(copy.z);
+    track.std_vector_push_back(copy.x);
+    track.std_vector_push_back(copy.y);
+    track.std_vector_push_back(copy.z);
 }
 }
 }   // namespace f3m_00bb0d30
@@ -8318,21 +8336,21 @@ f3m_00bb9580::Elem* __cdecl FUN_00bb9580(f3m_00bb9580::Elem* first, f3m_00bb9580
 }   // namespace f3m_00bb9580
 
 // @f3 0x00bab390
-// Proposed name (inferred, medium confidence): std::vector::_Ucopy
+// name: inferred, medium confidence: std::vector::_Ucopy
 namespace f3m_00bab390 {
 namespace f3m_00bab390 {
 struct Elem { int a, b; };
 struct Alloc { };
 struct NonscalarTag { };
 struct RangeCheckedTag { };
-Elem* __cdecl FUN_00bdff70(Elem* first, Elem* last, Elem* dest, Alloc& al, NonscalarTag, RangeCheckedTag);
+Elem* __cdecl std__Uninit_copy_8(Elem* first, Elem* last, Elem* dest, Alloc& al, NonscalarTag, RangeCheckedTag);
 inline NonscalarTag PtrCat(Elem*, Elem*) { NonscalarTag cat; return cat; }
 struct Vec : Alloc {
-    Elem* FUN_00bab390(Elem* first, Elem* last, Elem* dest);
+    Elem* std_vector__Ucopy_2(Elem* first, Elem* last, Elem* dest);
 };
-Elem* Vec::FUN_00bab390(Elem* first, Elem* last, Elem* dest)
+Elem* Vec::std_vector__Ucopy_2(Elem* first, Elem* last, Elem* dest)
 {
-    return FUN_00bdff70(first, last, dest, *this, PtrCat(first, dest), RangeCheckedTag());
+    return std__Uninit_copy_8(first, last, dest, *this, PtrCat(first, dest), RangeCheckedTag());
 }
 }
 }   // namespace f3m_00bab390
@@ -8410,14 +8428,14 @@ Owner_00bbd270* Owner_00bbd270::FUN_00bbd270()
 }   // namespace f3m_00bbd270
 
 // @f3 0x00ba3300
-// Proposed name (inferred, medium confidence): std::basic_string<char,std::char_traits<char>,std::allocator<char> >::append
+// name: inferred, medium confidence: std::basic_string<char,std::char_traits<char>,std::allocator<char> >::append
 #include <string>
 namespace f3m_00ba3300 {
 namespace f3m_00ba3300 {
 struct Str : std::string {
-    Str& FUN_00ba3300(const char* ptr, size_type count);
+    Str& std_basic_string_append_2(const char* ptr, size_type count);
 };
-Str& Str::FUN_00ba3300(const char* ptr, size_type count)
+Str& Str::std_basic_string_append_2(const char* ptr, size_type count)
 {
     if (_Inside(ptr))
         return (Str&)append(*this, ptr - _Myptr(), count);
@@ -8434,11 +8452,11 @@ Str& Str::FUN_00ba3300(const char* ptr, size_type count)
 }   // namespace f3m_00ba3300
 
 // @f3 0x00baa2e0
-// Proposed name (inferred, medium confidence): std::vector<unsigned int>::operator[]
+// name: inferred, medium confidence: std::vector<unsigned int>::operator[]
 #include <vector>
 namespace f3m_00baa2e0 {
 
-unsigned int& __fastcall FUN_00baa2e0(std::vector<unsigned int>* self, int, unsigned int index)
+unsigned int& __fastcall std_vector_OperatorIndex(std::vector<unsigned int>* self, int, unsigned int index)
 {
     return (*self)[index];
 }
@@ -8522,7 +8540,7 @@ void FUN_00bb3320_cls::FUN_00bb3320()
 }   // namespace f3m_00bb3320
 
 // @f3 0x00baf9b0
-// Proposed name (inferred, medium confidence): std::vector<unsigned short>::_Buy
+// name: inferred, medium confidence: std::vector<unsigned short>::_Buy
 namespace f3m_00baf9b0 {
 struct Baf9b0Obj {
     int unk00;
@@ -8530,13 +8548,13 @@ struct Baf9b0Obj {
     int unk08;
     int unk0C;
 
-    unsigned char __thiscall FUN_00baf9b0(unsigned int count);
+    unsigned char __thiscall std_vector__Buy_2(unsigned int count);
 };
 
-unsigned int __cdecl FUN_00bc5f00();
+unsigned int __cdecl std_vector__Xlen();
 int __cdecl FUN_00baec90(unsigned int count, unsigned int base);
 
-unsigned char __thiscall Baf9b0Obj::FUN_00baf9b0(unsigned int count)
+unsigned char __thiscall Baf9b0Obj::std_vector__Buy_2(unsigned int count)
 {
     this->unk04 = 0;
     this->unk08 = 0;
@@ -8547,7 +8565,7 @@ unsigned char __thiscall Baf9b0Obj::FUN_00baf9b0(unsigned int count)
 
     unsigned int base = 0;
     if (count > 0x7FFFFFFF)
-        base = FUN_00bc5f00();
+        base = std_vector__Xlen();
 
     int result = FUN_00baec90(count, base);
     this->unk04 = result;
@@ -8592,12 +8610,12 @@ struct State {
     int unk0c8, unk0cc, unk0d0, unk0d4, unk0d8, unk0dc, unk0e0, unk0e4, unk0e8, unk0ec;
     int unk0f0, unk0f4, unk0f8, unk0fc, unk100, unk104, unk108, unk10c, unk110, unk114;
     int unk118, unk11c, unk120;
-    void FUN_00ba1dd0();
+    void CSpeedTreeRT_SGeometry_Destructor();
 };
 }
 
 // pdb: CSpeedTreeRT::SGeometry::~SGeometry | SpeedTreeRT.obj | fnv360_0822_retail, call_seq, medium
-void f3m_00ba1dd0::State::FUN_00ba1dd0()
+void f3m_00ba1dd0::State::CSpeedTreeRT_SGeometry_Destructor()
 {
     unk11c = 0;
     unk120 = 0;
@@ -8659,13 +8677,13 @@ namespace f3m_00ba80d0 {
 namespace f3m_00ba80d0 {
 // std::vector<char>::push_back, written out on a derived class (the library body, VC8 release)
 struct CharBuffer : std::vector<char> {
-    void FUN_00ba80d0(const char& value);
+    void std_vector_push_back_2(const char& value);
 };
 }
 
 // pdb: std::vector<unsigned char,std::allocator<unsigned char> >::push_back | FileAccess.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: _Val
-void f3m_00ba80d0::CharBuffer::FUN_00ba80d0(const char& value)
+void f3m_00ba80d0::CharBuffer::std_vector_push_back_2(const char& value)
 {
     if (size() < capacity())
         _Mylast = _Ufill(_Mylast, 1, value);
@@ -8679,8 +8697,8 @@ namespace f3m_00bb6c70 {
 namespace f3m_00bb6c70 {
 struct Header {
     int unk00, unk04, unk08, unk0c;
-    Header& FUN_00bb5d10(const Header& other);   // operator=
-    Header& operator=(const Header& other) { return FUN_00bb5d10(other); }
+    Header& std_vector_OperatorAssign_4(const Header& other);   // operator=
+    Header& operator=(const Header& other) { return std_vector_OperatorAssign_4(other); }
 };
 struct Elem {
     Header header;
@@ -8762,7 +8780,7 @@ void TreeEngine::FUN_00bb3010(TreeGeometry* out, unsigned short index, float, fl
 }   // namespace f3m_00bb3010
 
 // @f3 0x00bb5cd0
-// Proposed name (inferred, medium confidence): std::_Destroy_range
+// name: inferred, medium confidence: std::_Destroy_range
 namespace f3m_00bb5cd0 {
 void __cdecl FUN_00401010(void* memory);
 
@@ -8780,7 +8798,7 @@ struct Elem44 {
     int unk28;
 };
 
-void __cdecl FUN_00bb5cd0(Elem44* first, Elem44* last) {
+void __cdecl std__Destroy_range_2(Elem44* first, Elem44* last) {
     if (first == last) {
         return;
     }
@@ -8830,7 +8848,7 @@ void __cdecl FUN_00ba2d60(char* first, char* last, const char* value) {
 }   // namespace f3m_00ba2d60
 
 // @f3 0x00bb47c0
-// Proposed name (inferred, medium confidence): std::allocator::allocate
+// name: inferred, medium confidence: std::allocator::allocate
 #include <new>
 namespace f3m_00bb47c0 {
 
@@ -8839,7 +8857,7 @@ struct Elem { int v[11]; };   // 0x2c bytes
 }
 
 // std::_Allocate<Elem> (VC8 xmemory body)
-f3m_00bb47c0::Elem* __cdecl FUN_00bb47c0(unsigned int count, f3m_00bb47c0::Elem*)
+f3m_00bb47c0::Elem* __cdecl std_allocator_allocate_8(unsigned int count, f3m_00bb47c0::Elem*)
 {
     if (count <= 0)
         count = 0;
@@ -8893,18 +8911,18 @@ int* f3m_00baecf0::Owner::FUN_00baecf0(unsigned short index)
 }   // namespace f3m_00baecf0
 
 // @f3 0x00baf7a0
-// Proposed name (inferred, medium confidence): std::vector<unsigned int>::_Buy
+// name: inferred, medium confidence: std::vector<unsigned int>::_Buy
 #include <vector>
 namespace f3m_00baf7a0 {
 
 namespace f3m_00baf7a0 {
 // std::vector<int>::_Buy (VC8 release)
 struct List : std::vector<int> {
-    bool FUN_00baf7a0(size_type capacity);
+    bool std_vector__Buy(size_type capacity);
 };
 }
 
-bool f3m_00baf7a0::List::FUN_00baf7a0(size_type capacity)
+bool f3m_00baf7a0::List::std_vector__Buy(size_type capacity)
 {
     _Myfirst = 0;
     _Mylast = 0;
@@ -9032,12 +9050,12 @@ struct State {
     int index;
     unsigned short flags;
     int unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38;
-    State* FUN_00ba11c0();
+    State* CSpeedTreeRT_SGeometry_SLeaf_Constructor();
 };
 }
 
 // pdb: CSpeedTreeRT::SGeometry::SLeaf::SLeaf | SpeedTreeRT.obj | fnv360_0822_retail, objrun, medium
-f3m_00ba11c0::State* f3m_00ba11c0::State::FUN_00ba11c0()
+f3m_00ba11c0::State* f3m_00ba11c0::State::CSpeedTreeRT_SGeometry_SLeaf_Constructor()
 {
     value = -1.0f;
     active = false;
@@ -9087,12 +9105,12 @@ namespace f3m_00ba12f0 {
 struct Owner {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30;
     int* value;
-    int FUN_00ba12f0();
+    int CSpeedTreeRT_InstanceOf();
 };
 }
 
 // pdb: CSpeedTreeRT::InstanceOf | SpeedTreeRT.obj | fnv360_0822_retail, call_seq, medium
-int f3m_00ba12f0::Owner::FUN_00ba12f0()
+int f3m_00ba12f0::Owner::CSpeedTreeRT_InstanceOf()
 {
     int* p = value;
     int result = 0;
@@ -9147,7 +9165,7 @@ namespace f3m_00ba13c0 {
 namespace f3m_00ba13c0 {
 template <class T> T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
 struct Impl {
-    void FUN_00bbdaf0(float a, float b);
+    void CTreeEngine_SetLodLimits(float a, float b);
 };
 struct Owner {
     Impl* impl;
@@ -9174,7 +9192,7 @@ namespace f3m_00ba1400 {
 namespace f3m_00ba1400 {
 template <class T> T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
 struct Impl {
-    void FUN_00bbdaf0(float a, float b);
+    void CTreeEngine_SetLodLimits(float a, float b);
 };
 struct Owner {
     Impl* impl;
@@ -9198,7 +9216,7 @@ namespace f3m_00ba1420 {
 namespace f3m_00ba1420 {
 template <class T> T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
 struct Impl {
-    void FUN_00bbdaf0(float a, float b);
+    void CTreeEngine_SetLodLimits(float a, float b);
 };
 struct Owner {
     Impl* impl;
@@ -9222,7 +9240,7 @@ namespace f3m_00ba1470 {
 namespace f3m_00ba1470 {
 template <class T> T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
 struct Impl {
-    void FUN_00bbdaf0(float a, float b);
+    void CTreeEngine_SetLodLimits(float a, float b);
 };
 struct Owner {
     Impl* impl;
@@ -9236,7 +9254,7 @@ struct Owner {
 // pdb params: fNear, fFar
 void f3m_00ba1470::Owner::FUN_00ba1470(float a, float b)
 {
-    impl->FUN_00bbdaf0(a, b);
+    impl->CTreeEngine_SetLodLimits(a, b);
 }
 }   // namespace f3m_00ba1470
 
@@ -9245,7 +9263,7 @@ namespace f3m_00ba14a0 {
 namespace f3m_00ba14a0 {
 template <class T> T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
 struct Impl {
-    void FUN_00bbdaf0(float a, float b);
+    void CTreeEngine_SetLodLimits(float a, float b);
 };
 struct Owner {
     Impl* impl;
@@ -9267,9 +9285,9 @@ namespace f3m_00ba14b0 {
 namespace f3m_00ba14b0 {
 template <class T> T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
 struct Impl {
-    void FUN_00bbdaf0(float a, float b);
+    void CTreeEngine_SetLodLimits(float a, float b);
 };
-struct Other { void FUN_00bb3070(); };
+struct Other { void CLeafGeometry_FreeLODDataArrays(); };
 struct Owner {
     Impl* impl;
     int unk04;
@@ -9282,7 +9300,7 @@ struct Owner {
 void f3m_00ba14b0::Owner::FUN_00ba14b0()
 {
     if (other)
-        ((Other*)other)->FUN_00bb3070();
+        ((Other*)other)->CLeafGeometry_FreeLODDataArrays();
 }
 }   // namespace f3m_00ba14b0
 
@@ -9459,7 +9477,7 @@ f3m_00ba28e0::Elem& f3m_00ba28e0::List::FUN_00ba28e0(size_type index)
 }   // namespace f3m_00ba28e0
 
 // @f3 0x00ba2910
-// Proposed name (inferred, medium confidence): std::_Uninit_copy
+// name: inferred, medium confidence: std::_Uninit_copy
 #include <memory>
 namespace f3m_00ba2910 {
 
@@ -9468,7 +9486,7 @@ struct Elem { int v[7]; };   // 0x1c bytes
 }
 
 // std::_Uninit_copy for a trivially copyable 0x1c-byte element (VC8 xmemory body)
-f3m_00ba2910::Elem* __cdecl FUN_00ba2910(f3m_00ba2910::Elem* first, f3m_00ba2910::Elem* last, f3m_00ba2910::Elem* dest,
+f3m_00ba2910::Elem* __cdecl std__Uninit_copy(f3m_00ba2910::Elem* first, f3m_00ba2910::Elem* last, f3m_00ba2910::Elem* dest,
                                          std::allocator<f3m_00ba2910::Elem>& al, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag)
 {
     f3m_00ba2910::Elem* next = dest;
@@ -9511,17 +9529,17 @@ void __cdecl FUN_00ba2de0(f3m_00ba2de0::Elem* first, unsigned int count, const f
 }   // namespace f3m_00ba2de0
 
 // @f3 0x00ba10c0
-// Proposed name (inferred, medium confidence): CVec3::Distance
+// name: inferred, medium confidence: CVec3::Distance
 namespace f3m_00ba10c0 {
 namespace f3m_00ba10c0 {
 struct Vec3 {
     float x, y, z;
-    float FUN_00ba10c0(const Vec3& o) const;
+    float CVec3_Distance(const Vec3& o) const;
 };
 }
 
 // approximate distance (sqrt by exponent halving)
-float f3m_00ba10c0::Vec3::FUN_00ba10c0(const Vec3& o) const
+float f3m_00ba10c0::Vec3::CVec3_Distance(const Vec3& o) const
 {
     float d = (o.x - x) * (o.x - x) + (o.y - y) * (o.y - y) + (o.z - z) * (o.z - z);
     int bits = *(int*)&d;
@@ -9532,7 +9550,7 @@ float f3m_00ba10c0::Vec3::FUN_00ba10c0(const Vec3& o) const
 
 // @f3 0x00ba34c0
 namespace f3m_00ba34c0 {
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct Buffer {
     int unk00, unk04;
@@ -9547,7 +9565,7 @@ struct Buffer {
 void f3m_00ba34c0::Buffer::FUN_00ba34c0()
 {
     if (first)
-        DAT_01090a78.FUN_0086ba60(first);
+        DAT_01090a78.MemoryManager_Deallocate(first);
     first = 0;
     last = 0;
     end = 0;
@@ -9555,7 +9573,7 @@ void f3m_00ba34c0::Buffer::FUN_00ba34c0()
 
 // @f3 0x00ba2fb0
 namespace f3m_00ba2fb0 {
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct String {          // std::string layout with the game allocator
     int allocator;
@@ -9567,7 +9585,7 @@ struct String {          // std::string layout with the game allocator
     void Tidy()
     {
         if (reserved >= 16)
-            DAT_01090a78.FUN_0086ba60(bx.pointer);
+            DAT_01090a78.MemoryManager_Deallocate(bx.pointer);
         reserved = 15;
         Eos(0);
     }
@@ -9587,11 +9605,11 @@ struct Data {
 // pdb: SEmbeddedTexCoords::~SEmbeddedTexCoords | SpeedTreeRT.obj | fnv360_0822_retail, call_gap, low
 void f3m_00ba2fb0::Data::FUN_00ba2fb0()
 {
-    DAT_01090a78.FUN_0086ba60(first);
+    DAT_01090a78.MemoryManager_Deallocate(first);
     first = 0;
-    DAT_01090a78.FUN_0086ba60(second);
+    DAT_01090a78.MemoryManager_Deallocate(second);
     second = 0;
-    DAT_01090a78.FUN_0086ba60(third);
+    DAT_01090a78.MemoryManager_Deallocate(third);
     third = 0;
     name.Tidy();
 }
@@ -9634,12 +9652,12 @@ struct Buffers {
     int unk0f0, unk0f4;
     std::vector<int> indices;   // 0xf8
     std::vector<char> bytes;    // 0x108
-    void FUN_00ba3420();
+    void CIndexedGeometry_FreeVertexWindData();
 };
 }
 
 // pdb: CIndexedGeometry::FreeVertexWindData | SpeedTreeRT.obj | fnv360_0822_retail, call_seq, medium
-void f3m_00ba3420::Buffers::FUN_00ba3420()
+void f3m_00ba3420::Buffers::CIndexedGeometry_FreeVertexWindData()
 {
     indices.clear();
     bytes.clear();
@@ -9647,7 +9665,7 @@ void f3m_00ba3420::Buffers::FUN_00ba3420()
 }   // namespace f3m_00ba3420
 
 // @f3 0x00bbdcd0
-// Proposed name (inferred, medium confidence): std::vector::_Tidy
+// name: inferred, medium confidence: std::vector::_Tidy
 namespace f3m_00bbdcd0 {
 void __cdecl FUN_00401010(void* p);
 
@@ -9656,10 +9674,10 @@ struct FUN_00bbdcd0_Obj {
     int unk04;
     int unk08;
     int unk0C;
-    void FUN_00bbdcd0();
+    void std_vector__Tidy_5();
 };
 
-void FUN_00bbdcd0_Obj::FUN_00bbdcd0() {
+void FUN_00bbdcd0_Obj::std_vector__Tidy_5() {
     if (this->unk04 != 0) {
         FUN_00401010((void*)this->unk04);
     }
@@ -9670,10 +9688,11 @@ void FUN_00bbdcd0_Obj::FUN_00bbdcd0() {
 }   // namespace f3m_00bbdcd0
 
 // @f3 0x00ba31d0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00ba31d0 {
 struct Heap {
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 void* __cdecl FUN_00bffa60(void* dest, const void* src, unsigned int count);   // memcpy
@@ -9688,7 +9707,7 @@ struct String {          // std::string layout with the game allocator
     ~String()
     {
         if (reserved >= 16)
-            DAT_01090a78.FUN_0086ba60(bx.pointer);
+            DAT_01090a78.MemoryManager_Deallocate(bx.pointer);
         reserved = 15;
         Eos(0);
     }
@@ -9696,32 +9715,32 @@ struct String {          // std::string layout with the game allocator
 inline char* Duplicate(const char* s)
 {
     unsigned int length = strlen(s) + 1;
-    char* copy = (char*)DAT_01090a78.FUN_0086b930(length);
+    char* copy = (char*)DAT_01090a78.MemoryManager_Allocate(length);
     FUN_00bffa60(copy, s, length);
     return copy;
 }
 struct Reader {
-    int FUN_00ba92d0();            // next token
-    String FUN_00ba9460();         // token text
+    int CTreeFileAccess_ParseInt();            // next token
+    String CTreeFileAccess_ParseString();         // token text
 };
 struct Element {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30;
     int unk34, unk38, unk3c, unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64;
     char* text;   // 0x68
-    void FUN_00ba31d0(Reader* reader);
+    void CSpeedTreeRT_ParseUserData(Reader* reader);
 };
 }
 
 // pdb: CSpeedTreeRT::ParseUserData | SpeedTreeRT.obj | fnv360_0822_retail, call_gap, low
 // pdb params: pFile
-void f3m_00ba31d0::Element::FUN_00ba31d0(Reader* reader)
+void f3m_00ba31d0::Element::CSpeedTreeRT_ParseUserData(Reader* reader)
 {
-    int token = reader->FUN_00ba92d0();
+    int token = reader->CTreeFileAccess_ParseInt();
     do {
         if (token == 0x4a3a) {
-            text = Duplicate(reader->FUN_00ba9460().c_str());
+            text = Duplicate(reader->CTreeFileAccess_ParseString().c_str());
         }
-        token = reader->FUN_00ba92d0();
+        token = reader->CTreeFileAccess_ParseInt();
     } while (token != 0x4a39);
 }
 
@@ -9730,8 +9749,8 @@ void f3m_00ba31d0::Element::FUN_00ba31d0(Reader* reader)
 
 namespace f3m_00ba3550 {
 struct Heap {
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 struct String {          // std::string layout with the game allocator
@@ -9745,7 +9764,7 @@ struct String {          // std::string layout with the game allocator
     ~String()
     {
         if (reserved >= 16)
-            DAT_01090a78.FUN_0086ba60(bx.pointer);
+            DAT_01090a78.MemoryManager_Deallocate(bx.pointer);
         reserved = 15;
         Eos(0);
     }
@@ -9753,7 +9772,7 @@ struct String {          // std::string layout with the game allocator
 struct Named {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
     String name;   // 0x24
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct Part {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
@@ -9771,12 +9790,12 @@ struct Model {
     Named* named;   // 0x50
     int unk54, unk58, unk5c;
     Part* second;   // 0x60
-    void FUN_00ba3550();
+    void CSpeedTreeRT_FreeProjectedShadowData();
 };
 }
 
 // pdb: CSpeedTreeRT::FreeProjectedShadowData | SpeedTreeRT.obj | fnv360_0822_retail, call_gap, medium
-void f3m_00ba3550::Model::FUN_00ba3550()
+void f3m_00ba3550::Model::CSpeedTreeRT_FreeProjectedShadowData()
 {
     if (named) {
         delete named;
@@ -9793,8 +9812,8 @@ void f3m_00ba3550::Model::FUN_00ba3550()
 
 namespace f3m_00ba3700 {
 struct Heap {
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 // the game's STL allocator (memory manager at 0x1090a78)
@@ -9813,9 +9832,9 @@ public:
     template <class U> Alloc(const Alloc<U>&) {}
     pointer address(reference x) const { return &x; }
     const_pointer address(const_reference x) const { return &x; }
-    pointer allocate(size_type n) { return (pointer)DAT_01090a78.FUN_0086b930(n * sizeof(T)); }
+    pointer allocate(size_type n) { return (pointer)DAT_01090a78.MemoryManager_Allocate(n * sizeof(T)); }
     pointer allocate(size_type n, const void*) { return allocate(n); }
-    void deallocate(pointer p, size_type) { DAT_01090a78.FUN_0086ba60(p); }
+    void deallocate(pointer p, size_type) { DAT_01090a78.MemoryManager_Deallocate(p); }
     void construct(pointer p, const T& v) { ::new ((void*)p) T(v); }
     void destroy(pointer p) { p->~T(); }
     size_type max_size() const { size_type n = (size_type)(-1) / sizeof(T); return 0 < n ? n : 1; }
@@ -9839,8 +9858,8 @@ f3m_00ba3700::Str& f3m_00ba3700::Str::FUN_00ba3700(const char* s)
 
 namespace f3m_00ba3820 {
 struct Heap {
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 // the game's STL allocator (memory manager at 0x1090a78)
@@ -9859,9 +9878,9 @@ public:
     template <class U> Alloc(const Alloc<U>&) {}
     pointer address(reference x) const { return &x; }
     const_pointer address(const_reference x) const { return &x; }
-    pointer allocate(size_type n) { return (pointer)DAT_01090a78.FUN_0086b930(n * sizeof(T)); }
+    pointer allocate(size_type n) { return (pointer)DAT_01090a78.MemoryManager_Allocate(n * sizeof(T)); }
     pointer allocate(size_type n, const void*) { return allocate(n); }
-    void deallocate(pointer p, size_type) { DAT_01090a78.FUN_0086ba60(p); }
+    void deallocate(pointer p, size_type) { DAT_01090a78.MemoryManager_Deallocate(p); }
     void construct(pointer p, const T& v) { ::new ((void*)p) T(v); }
     void destroy(pointer p) { p->~T(); }
     size_type max_size() const { size_type n = (size_type)(-1) / sizeof(T); return 0 < n ? n : 1; }
@@ -9870,12 +9889,12 @@ template <class T, class U> inline bool operator==(const Alloc<T>&, const Alloc<
 template <class T, class U> inline bool operator!=(const Alloc<T>&, const Alloc<U>&) { return false; }
 typedef std::basic_string<char, std::char_traits<char>, Alloc<char> > String;
 struct Str : String {
-    Str& FUN_00ba3820(const char* s);
+    Str& std_basic_string_assign_3(const char* s);
 };
 }
 
 // pdb: std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::assign | BipedAnim.obj | tesv_win, call_seq, medium
-f3m_00ba3820::Str& f3m_00ba3820::Str::FUN_00ba3820(const char* s)
+f3m_00ba3820::Str& f3m_00ba3820::Str::std_basic_string_assign_3(const char* s)
 {
     return (Str&)assign(s, traits_type::length(s));
 }
@@ -9885,8 +9904,8 @@ f3m_00ba3820::Str& f3m_00ba3820::Str::FUN_00ba3820(const char* s)
 
 namespace f3m_00ba37a0 {
 struct Heap {
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 // the game's STL allocator (memory manager at 0x1090a78)
@@ -9905,9 +9924,9 @@ public:
     template <class U> Alloc(const Alloc<U>&) {}
     pointer address(reference x) const { return &x; }
     const_pointer address(const_reference x) const { return &x; }
-    pointer allocate(size_type n) { return (pointer)DAT_01090a78.FUN_0086b930(n * sizeof(T)); }
+    pointer allocate(size_type n) { return (pointer)DAT_01090a78.MemoryManager_Allocate(n * sizeof(T)); }
     pointer allocate(size_type n, const void*) { return allocate(n); }
-    void deallocate(pointer p, size_type) { DAT_01090a78.FUN_0086ba60(p); }
+    void deallocate(pointer p, size_type) { DAT_01090a78.MemoryManager_Deallocate(p); }
     void construct(pointer p, const T& v) { ::new ((void*)p) T(v); }
     void destroy(pointer p) { p->~T(); }
     size_type max_size() const { size_type n = (size_type)(-1) / sizeof(T); return 0 < n ? n : 1; }
@@ -9927,12 +9946,13 @@ f3m_00ba37a0::Str::Str(String s) : String(s)
 }
 
 // @f3 0x00ba3850
+// name: inferred, medium confidence (two separate readings agree): std::operator+
 #include <string>
 
 namespace f3m_00ba3850 {
 struct Heap {
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 // the game's STL allocator (memory manager at 0x1090a78)
@@ -9951,9 +9971,9 @@ public:
     template <class U> Alloc(const Alloc<U>&) {}
     pointer address(reference x) const { return &x; }
     const_pointer address(const_reference x) const { return &x; }
-    pointer allocate(size_type n) { return (pointer)DAT_01090a78.FUN_0086b930(n * sizeof(T)); }
+    pointer allocate(size_type n) { return (pointer)DAT_01090a78.MemoryManager_Allocate(n * sizeof(T)); }
     pointer allocate(size_type n, const void*) { return allocate(n); }
-    void deallocate(pointer p, size_type) { DAT_01090a78.FUN_0086ba60(p); }
+    void deallocate(pointer p, size_type) { DAT_01090a78.MemoryManager_Deallocate(p); }
     void construct(pointer p, const T& v) { ::new ((void*)p) T(v); }
     void destroy(pointer p) { p->~T(); }
     size_type max_size() const { size_type n = (size_type)(-1) / sizeof(T); return 0 < n ? n : 1; }
@@ -9963,7 +9983,7 @@ template <class T, class U> inline bool operator!=(const Alloc<T>&, const Alloc<
 typedef std::basic_string<char, std::char_traits<char>, Alloc<char> > String;
 }
 
-f3m_00ba3850::String __cdecl FUN_00ba3850(const f3m_00ba3850::String& left, const char* right)
+f3m_00ba3850::String __cdecl std_OperatorAdd_2(const f3m_00ba3850::String& left, const char* right)
 {
     return (f3m_00ba3850::String(left) += right);
 }
@@ -9974,8 +9994,8 @@ f3m_00ba3850::String __cdecl FUN_00ba3850(const f3m_00ba3850::String& left, cons
 
 namespace f3m_00ba3b70 {
 struct Heap {
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* p) throw();
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* p) throw();
 };
 extern Heap DAT_01090a78;
 // the game's STL allocator (memory manager at 0x1090a78)
@@ -9994,9 +10014,9 @@ public:
     template <class U> Alloc(const Alloc<U>&) {}
     pointer address(reference x) const { return &x; }
     const_pointer address(const_reference x) const { return &x; }
-    pointer allocate(size_type n) { return (pointer)DAT_01090a78.FUN_0086b930(n * sizeof(T)); }
+    pointer allocate(size_type n) { return (pointer)DAT_01090a78.MemoryManager_Allocate(n * sizeof(T)); }
     pointer allocate(size_type n, const void*) { return allocate(n); }
-    void deallocate(pointer p, size_type) { DAT_01090a78.FUN_0086ba60(p); }
+    void deallocate(pointer p, size_type) { DAT_01090a78.MemoryManager_Deallocate(p); }
     void construct(pointer p, const T& v) { ::new ((void*)p) T(v); }
     void destroy(pointer p) { p->~T(); }
     size_type max_size() const { size_type n = (size_type)(-1) / sizeof(T); return 0 < n ? n : 1; }
@@ -10034,8 +10054,8 @@ char* __stdcall FUN_00ba3610(char* first, unsigned int count, const char* ch)
 
 namespace f3m_00ba3bb0 {
 struct Heap {
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* p) throw();
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* p) throw();
 };
 extern Heap DAT_01090a78;
 // the game's STL allocator (memory manager at 0x1090a78)
@@ -10054,9 +10074,9 @@ public:
     template <class U> Alloc(const Alloc<U>&) {}
     pointer address(reference x) const { return &x; }
     const_pointer address(const_reference x) const { return &x; }
-    pointer allocate(size_type n) { return (pointer)DAT_01090a78.FUN_0086b930(n * sizeof(T)); }
+    pointer allocate(size_type n) { return (pointer)DAT_01090a78.MemoryManager_Allocate(n * sizeof(T)); }
     pointer allocate(size_type n, const void*) { return allocate(n); }
-    void deallocate(pointer p, size_type) { DAT_01090a78.FUN_0086ba60(p); }
+    void deallocate(pointer p, size_type) { DAT_01090a78.MemoryManager_Deallocate(p); }
     void construct(pointer p, const T& v) { ::new ((void*)p) T(v); }
     void destroy(pointer p) { p->~T(); }
     size_type max_size() const { size_type n = (size_type)(-1) / sizeof(T); return 0 < n ? n : 1; }
@@ -10071,16 +10091,16 @@ class Error : public std::exception {
 public:
     virtual __forceinline ~Error() {}
     String message;
-    Error* FUN_00ba3bb0(unsigned int flags);
+    Error* std_runtime_error_VectorDeletingDestructor(unsigned int flags);
 };
 }
 
 // pdb: std::runtime_error::`vector deleting destructor' | TESScriptFunctions_Console.obj | tesv_win, vtable_prefix, medium
-f3m_00ba3bb0::Error* f3m_00ba3bb0::Error::FUN_00ba3bb0(unsigned int flags)
+f3m_00ba3bb0::Error* f3m_00ba3bb0::Error::std_runtime_error_VectorDeletingDestructor(unsigned int flags)
 {
     this->Error::~Error();
     if (flags & 1)
-        DAT_01090a78.FUN_0086ba60(this);
+        DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
@@ -10089,8 +10109,8 @@ f3m_00ba3bb0::Error* f3m_00ba3bb0::Error::FUN_00ba3bb0(unsigned int flags)
 
 namespace f3m_00ba3f00 {
 struct Heap {
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* p) throw();
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* p) throw();
 };
 extern Heap DAT_01090a78;
 // the game's STL allocator (memory manager at 0x1090a78)
@@ -10109,9 +10129,9 @@ public:
     template <class U> Alloc(const Alloc<U>&) {}
     pointer address(reference x) const { return &x; }
     const_pointer address(const_reference x) const { return &x; }
-    pointer allocate(size_type n) { return (pointer)DAT_01090a78.FUN_0086b930(n * sizeof(T)); }
+    pointer allocate(size_type n) { return (pointer)DAT_01090a78.MemoryManager_Allocate(n * sizeof(T)); }
     pointer allocate(size_type n, const void*) { return allocate(n); }
-    void deallocate(pointer p, size_type) { DAT_01090a78.FUN_0086ba60(p); }
+    void deallocate(pointer p, size_type) { DAT_01090a78.MemoryManager_Deallocate(p); }
     void construct(pointer p, const T& v) { ::new ((void*)p) T(v); }
     void destroy(pointer p) { p->~T(); }
     size_type max_size() const { size_type n = (size_type)(-1) / sizeof(T); return 0 < n ? n : 1; }
@@ -10139,8 +10159,8 @@ FUN_00ba3f00::FUN_00ba3f00(const FUN_00ba3f00& other) : std::exception(other), m
 
 namespace f3m_00ba60e0 {
 struct Heap {
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 // the game's STL allocator (memory manager at 0x1090a78)
@@ -10159,9 +10179,9 @@ public:
     template <class U> Alloc(const Alloc<U>&) {}
     pointer address(reference x) const { return &x; }
     const_pointer address(const_reference x) const { return &x; }
-    pointer allocate(size_type n) { return (pointer)DAT_01090a78.FUN_0086b930(n * sizeof(T)); }
+    pointer allocate(size_type n) { return (pointer)DAT_01090a78.MemoryManager_Allocate(n * sizeof(T)); }
     pointer allocate(size_type n, const void*) { return allocate(n); }
-    void deallocate(pointer p, size_type) { DAT_01090a78.FUN_0086ba60(p); }
+    void deallocate(pointer p, size_type) { DAT_01090a78.MemoryManager_Deallocate(p); }
     void construct(pointer p, const T& v) { ::new ((void*)p) T(v); }
     void destroy(pointer p) { p->~T(); }
     size_type max_size() const { size_type n = (size_type)(-1) / sizeof(T); return 0 < n ? n : 1; }
@@ -10177,7 +10197,7 @@ extern String DAT_01068a70; // last error
 
 // pdb: CSpeedTreeRT::GetCamera | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pPosition, pDirection
-void __cdecl FUN_00ba60e0(f3m_00ba60e0::Vec3* position, f3m_00ba60e0::Vec3* direction)
+void __cdecl CSpeedTreeRT_GetCamera(f3m_00ba60e0::Vec3* position, f3m_00ba60e0::Vec3* direction)
 {
     if (position && direction) {
         f3m_00ba60e0::Vec3 p = f3m_00ba60e0::DAT_011782a4;
@@ -10190,17 +10210,17 @@ void __cdecl FUN_00ba60e0(f3m_00ba60e0::Vec3* position, f3m_00ba60e0::Vec3* dire
 }
 
 // @f3 0x00bb0060
-// Proposed name (inferred, medium confidence): std::vector<unsigned short>::resize
+// name: inferred, medium confidence: std::vector<unsigned short>::resize
 #include <vector>
 namespace f3m_00bb0060 {
 
 namespace Task2402 {
 class ShortVector : public std::vector<short> {
 public:
-    void FUN_00bb0060(size_type newSize, short value);
+    void std_vector_resize_2(size_type newSize, short value);
 };
 
-void ShortVector::FUN_00bb0060(size_type newSize, short value) {
+void ShortVector::std_vector_resize_2(size_type newSize, short value) {
     if (size() < newSize)
         _Insert_n(end(), newSize - size(), value);
     else if (newSize < size())
@@ -10213,7 +10233,7 @@ void ShortVector::FUN_00bb0060(size_type newSize, short value) {
 namespace f3m_00bb09b0 {
 namespace task2408 {
 struct Vector3 {float x,y,z;};
-struct FloatList {int allocator;float* first;float* last;float* limit;void FUN_0058da30(const float&);};
+struct FloatList {int allocator;float* first;float* last;float* limit;void std_vector_push_back(const float&);};
 struct Geometry {
  int vertexData,vertexFlags;
  unsigned char hasWind,renderFlags;unsigned short material;
@@ -10227,13 +10247,14 @@ struct Geometry {
 // pdb params: pCoord
 void Geometry::FUN_00bb09b0(const Vector3& point){
  Vector3 copy={point.x,point.y,point.z};
- positions.FUN_0058da30(copy.x);positions.FUN_0058da30(copy.y);positions.FUN_0058da30(copy.z);
- if(hasWind && colorData==1){windPositions.FUN_0058da30(copy.x);windPositions.FUN_0058da30(copy.y);windPositions.FUN_0058da30(copy.z);}
+ positions.std_vector_push_back(copy.x);positions.std_vector_push_back(copy.y);positions.std_vector_push_back(copy.z);
+ if(hasWind && colorData==1){windPositions.std_vector_push_back(copy.x);windPositions.std_vector_push_back(copy.y);windPositions.std_vector_push_back(copy.z);}
 }
 }
 }   // namespace f3m_00bb09b0
 
 // @f3 0x00bab3f0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bab3f0 {
 namespace task2407 {
 struct Entry { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28; float key; };
@@ -10370,7 +10391,7 @@ template <class _RanIt, class _Pr> inline void pop_heap(_RanIt _First, _RanIt _L
 }
 
 template <class _RanIt, class _Diff, class _Ty, class _Pr>
-inline void FUN_00baad40(_RanIt _First, _RanIt _Last, _Pr _Pred, _Diff*, _Ty*)
+inline void std_vector__Reserve(_RanIt _First, _RanIt _Last, _Pr _Pred, _Diff*, _Ty*)
 {  // make nontrivial [_First, _Last) into a heap, using _Pred
     _Diff _Bottom = _Last - _First;
     for (_Diff _Hole = _Bottom / 2; 0 < _Hole;)
@@ -10384,7 +10405,7 @@ template <class _RanIt, class _Pr> inline void make_heap(_RanIt _First, _RanIt _
 {  // make [_First, _Last) into a heap, using _Pred
 
     if (1 < _Last - _First)
-        FUN_00baad40(CheckedBase(_First), CheckedBase(_Last), _Pred, _Dist_type(_First), _Val_type(_First));
+        std_vector__Reserve(CheckedBase(_First), CheckedBase(_Last), _Pred, _Dist_type(_First), _Val_type(_First));
 }
 
 template <class _RanIt, class _Pr> inline void FUN_00bab2b0(_RanIt _First, _RanIt _Last, _Pr _Pred)
@@ -10451,7 +10472,7 @@ template <class _RanIt, class _Pr> inline void _Median(_RanIt _First, _RanIt _Mi
 }
 
 template <class _RanIt, class _Pr>
-inline pair<_RanIt, _RanIt> FUN_00baad80(_RanIt _First, _RanIt _Last, _Pr _Pred)
+inline pair<_RanIt, _RanIt> std__Unguarded_partition(_RanIt _First, _RanIt _Last, _Pr _Pred)
 {  // partition [_First, _Last), using _Pred
     _RanIt _Pfirst = _First + (_Last - _First) / 2;
     _Median(_First, _Pfirst, _Last - 1, _Pred);
@@ -10505,21 +10526,21 @@ inline pair<_RanIt, _RanIt> FUN_00baad80(_RanIt _First, _RanIt _Last, _Pr _Pred)
 // @fnv 0x00b16b60
 // pdb: std::_Sort<CIdvBranch * *,int,CBranchVolumeSorter> | Branch.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: _First, _Last, _Ideal, _Pred
-void __cdecl FUN_00bab3f0(Entry** first, Entry** last, int ideal, Predicate pred)
+void __cdecl std__Sort(Entry** first, Entry** last, int ideal, Predicate pred)
 {
     int count;
     for (; 32 < (count = last - first) && 0 < ideal;)
     {
-        pair<Entry**, Entry**> mid = FUN_00baad80(first, last, pred);
+        pair<Entry**, Entry**> mid = std__Unguarded_partition(first, last, pred);
         ideal /= 2, ideal += ideal / 2;
         if (mid.first - first < last - mid.second)
         {
-            FUN_00bab3f0(first, mid.first, ideal, pred);
+            std__Sort(first, mid.first, ideal, pred);
             first = mid.second;
         }
         else
         {
-            FUN_00bab3f0(mid.second, last, ideal, pred);
+            std__Sort(mid.second, last, ideal, pred);
             last = mid.first;
         }
     }
@@ -10535,6 +10556,7 @@ void __cdecl FUN_00bab3f0(Entry** first, Entry** last, int ideal, Predicate pred
 }   // namespace f3m_00bab3f0
 
 // @f3 0x00ba1f80
+// name: medium confidence, the symbol link and a separate reading agree
 extern float DAT_00db38b8;
 extern unsigned char DAT_01178274;
 namespace f3m_00ba1f80 {
@@ -10616,11 +10638,11 @@ struct Tree {
         return level;
     }
     unsigned short GetCount() { unsigned int value = data->count; return (unsigned short)value; }
-    unsigned short FUN_00ba1f80(float lod);
+    unsigned short CSpeedTreeRT_GetDiscreteLeafLodLevel(float lod);
 };
 // pdb: CSpeedTreeRT::GetDiscreteLeafLodLevel | SpeedTreeRT.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: fLodLevel
-unsigned short Tree::FUN_00ba1f80(float lod)
+unsigned short Tree::CSpeedTreeRT_GetDiscreteLeafLodLevel(float lod)
 {
     unsigned short level = 0;
     if (lod == -1.0f)
@@ -10640,37 +10662,37 @@ unsigned short Tree::FUN_00ba1f80(float lod)
 }   // namespace f3m_00ba1f80
 
 // @f3 0x00ba3640
-// Proposed name (inferred, medium confidence): std::operator+
+// name: inferred, medium confidence: std::operator+
 namespace f3m_00ba3640 {
 namespace task2438 {
-struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-struct Allocator{Allocator(){}Allocator(const Allocator&){}void deallocate(char*p,unsigned){DAT_01090a78.FUN_0086ba60(p);}};
+struct Heap{void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
+struct Allocator{Allocator(){}Allocator(const Allocator&){}void deallocate(char*p,unsigned){DAT_01090a78.MemoryManager_Deallocate(p);}};
 struct StringBase{Allocator allocator;StringBase(Allocator a=Allocator()):allocator(a){}};
 struct String:StringBase{
  union{char buffer[16];char* ptr;}data;unsigned size,capacity;
- String& FUN_0042eff0(const String&,unsigned,unsigned);
- String& FUN_00ba2e70(const String&,unsigned,unsigned);
- String(const String&other):StringBase(other){Tidy();FUN_0042eff0(other,0,-1);}
+ String& std_basic_string_assign(const String&,unsigned,unsigned);
+ String& std_basic_string_append(const String&,unsigned,unsigned);
+ String(const String&other):StringBase(other){Tidy();std_basic_string_assign(other,0,-1);}
  ~String(){Tidy(true);}
  char* Ptr(){return capacity>=16?data.ptr:data.buffer;}
  static void AssignChar(char&d,const char&s){d=s;}
  void Eos(unsigned n){AssignChar(Ptr()[size=n],char());}
  void Tidy(bool built=false){if(built&&capacity>=16)allocator.deallocate(data.ptr,capacity+1);capacity=15;Eos(0);}
 };
-String __cdecl FUN_00ba3640(const String&left,const String&right){return String(left).FUN_00ba2e70(right,0,-1);}
+String __cdecl std_OperatorAdd(const String&left,const String&right){return String(left).std_basic_string_append(right,0,-1);}
 }
 }   // namespace f3m_00ba3640
 
 // @f3 0x00ba19e0
-// Proposed name (inferred, medium confidence): std::allocator::allocate
+// name: inferred, medium confidence: std::allocator::allocate
 #include <new>
 namespace Task2449 {
-struct Heap {void* FUN_0086b930(unsigned int);};
+struct Heap {void* MemoryManager_Allocate(unsigned int);};
 extern Heap DAT_01090a78;
-void* FUN_00ba19e0(unsigned int count){
+void* std_allocator_allocate_2(unsigned int count){
  if(count<=0){count=0;}
  else if((unsigned int)-1/count<28){const char* msg=0;throw std::bad_alloc(msg);}
- return DAT_01090a78.FUN_0086b930(count*28);
+ return DAT_01090a78.MemoryManager_Allocate(count*28);
 }
 }
 
@@ -10703,12 +10725,12 @@ void Matrix::FUN_00ba99a0(float angle, Point axis)
 }
 
 // @f3 0x00bb46f0
-// Proposed name (inferred, medium confidence): std::allocator::allocate
+// name: inferred, medium confidence: std::allocator::allocate
 #include <new>
 namespace f3m_00bb46f0 {
 namespace task2448 {
 struct Element {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34;};
-Element* __cdecl FUN_00bb46f0(unsigned count,Element*){
+Element* __cdecl std_allocator_allocate_6(unsigned count,Element*){
  if(count<=0)count=0;
  else if((unsigned(-1)/count)<sizeof(Element))throw std::bad_alloc(0);
  return (Element*)::operator new(count*sizeof(Element));
@@ -10717,12 +10739,12 @@ Element* __cdecl FUN_00bb46f0(unsigned count,Element*){
 }   // namespace f3m_00bb46f0
 
 // @f3 0x00bb4760
-// Proposed name (inferred, medium confidence): std::allocator::allocate
+// name: inferred, medium confidence: std::allocator::allocate
 #include <new>
 namespace f3m_00bb4760 {
 namespace task2451 {
 struct Element {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c;};
-Element* __cdecl FUN_00bb4760(unsigned count,Element*){
+Element* __cdecl std_allocator_allocate_7(unsigned count,Element*){
  if(count<=0)count=0;
  else if((unsigned(-1)/count)<sizeof(Element))throw std::bad_alloc(0);
  return (Element*)::operator new(count*sizeof(Element));
@@ -10732,12 +10754,12 @@ Element* __cdecl FUN_00bb4760(unsigned count,Element*){
 }   // namespace f3m_00bb4760
 
 // @f3 0x00bbdb80
-// Proposed name (inferred, medium confidence): std::allocator::allocate
+// name: inferred, medium confidence: std::allocator::allocate
 #include <new>
 namespace f3m_00bbdb80 {
 namespace task2455 {
 struct Element {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48,unk4c,unk50;};
-Element* __cdecl FUN_00bbdb80(unsigned count,Element*){
+Element* __cdecl std_allocator_allocate_9(unsigned count,Element*){
  if(count<=0)count=0;
  else if((unsigned(-1)/count)<sizeof(Element))throw std::bad_alloc(0);
  return (Element*)::operator new(count*sizeof(Element));
@@ -10748,7 +10770,7 @@ Element* __cdecl FUN_00bbdb80(unsigned count,Element*){
 }   // namespace f3m_00bbdb80
 
 // @f3 0x00bb1020
-// Proposed name (inferred, medium confidence): std::vector::_Ufill
+// name: inferred, medium confidence: std::vector::_Ufill
 namespace f3m_00bb1020 {
 namespace Task2461 {
 struct Element { unsigned a,b,c,d; };
@@ -10759,9 +10781,9 @@ inline NonScalarTag PtrCat(Element*&,Element*&) { NonScalarTag tag; return tag; 
 void __cdecl FUN_00bb03e0(Element*,unsigned,const Element&,Allocator&,NonScalarTag,CheckedTag);
 struct Vector {
     Allocator allocator;
-    Element* FUN_00bb1020(Element* first,unsigned count,const Element& value);
+    Element* std_vector__Ufill_4(Element* first,unsigned count,const Element& value);
 };
-Element* Vector::FUN_00bb1020(Element* first,unsigned count,const Element& value) {
+Element* Vector::std_vector__Ufill_4(Element* first,unsigned count,const Element& value) {
     FUN_00bb03e0(first,count,value,allocator,PtrCat(first,first),CheckedTag());
     return first+count;
 }
@@ -10772,23 +10794,23 @@ Element* Vector::FUN_00bb1020(Element* first,unsigned count,const Element& value
 // Proposed name (inferred, medium confidence): std::allocator<unsigned int>::allocate
 #include <new>
 namespace f3m_00bbdbe0 {
-void* __cdecl FUN_00401000(unsigned int size);
+void* __cdecl OperatorNew(unsigned int size);
 unsigned int* __cdecl FUN_00bbdbe0(unsigned int count, unsigned int*)
 {
     if (count <= 0)
         count = 0;
     else if ((unsigned int)(-1) / count < sizeof(unsigned int))
         throw std::bad_alloc(0);
-    return (unsigned int*)FUN_00401000(count * sizeof(unsigned int));
+    return (unsigned int*)OperatorNew(count * sizeof(unsigned int));
 }
 }   // namespace f3m_00bbdbe0
 
 // @f3 0x00baa330
-// Proposed name (inferred, medium confidence): std::allocator::allocate
+// name: inferred, medium confidence: std::allocator::allocate
 #include <new>
 namespace f3m_00baa330 {
 struct Element2450 { int x,y,z; };
-Element2450* FUN_00baa330(unsigned int count,Element2450*) {
+Element2450* std_allocator_allocate_3(unsigned int count,Element2450*) {
  if(count<=0) count=0;
  else if((unsigned int)-1/count<sizeof(Element2450)) { const char* message=0; throw std::bad_alloc(message); }
  return static_cast<Element2450*>(operator new(count*sizeof(Element2450)));
@@ -10796,7 +10818,7 @@ Element2450* FUN_00baa330(unsigned int count,Element2450*) {
 }   // namespace f3m_00baa330
 
 // @f3 0x00bb5410
-// Proposed name (inferred, medium confidence): std::vector::_Ufill
+// name: inferred, medium confidence: std::vector::_Ufill
 namespace f3m_00bb5410 {
 namespace task2460 {
 struct Element {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34;};
@@ -10804,15 +10826,15 @@ struct Allocator {};
 struct PointerCategory {};
 struct CheckedTag {};
 inline PointerCategory Category(Element*&,Element*&) {PointerCategory c;return c;}
-void __cdecl FUN_00bb52e0(Element*,unsigned,const Element&,Allocator&,PointerCategory,CheckedTag);
-inline void Fill(Element* first,unsigned count,const Element& value,Allocator& al){FUN_00bb52e0(first,count,value,al,Category(first,first),CheckedTag());}
-struct Vector {Allocator allocator;Element* FUN_00bb5410(Element*,unsigned,const Element&);};
-Element* Vector::FUN_00bb5410(Element* first,unsigned count,const Element& value){Fill(first,count,value,allocator);return first+count;}
+void __cdecl std__Uninit_fill_n_2(Element*,unsigned,const Element&,Allocator&,PointerCategory,CheckedTag);
+inline void Fill(Element* first,unsigned count,const Element& value,Allocator& al){std__Uninit_fill_n_2(first,count,value,al,Category(first,first),CheckedTag());}
+struct Vector {Allocator allocator;Element* std_vector__Ufill_6(Element*,unsigned,const Element&);};
+Element* Vector::std_vector__Ufill_6(Element* first,unsigned count,const Element& value){Fill(first,count,value,allocator);return first+count;}
 }
 }   // namespace f3m_00bb5410
 
 // @f3 0x00bb1060
-// Proposed name (inferred, medium confidence): std::vector::_Ufill
+// name: inferred, medium confidence: std::vector::_Ufill
 namespace f3m_00bb1060 {
 namespace worker2462 {
 struct Element { int a,b,c,d; };
@@ -10820,16 +10842,16 @@ struct Allocator {};
 struct NonscalarTag {};
 struct RangeCheckedTag {};
 inline NonscalarTag PtrCat(Element*&,Element*&) { NonscalarTag c; return c; }
-void __cdecl FUN_00bb0490(Element*,unsigned,const Element&,Allocator&,NonscalarTag,RangeCheckedTag);
+void __cdecl std__Uninit_fill_n(Element*,unsigned,const Element&,Allocator&,NonscalarTag,RangeCheckedTag);
 inline void UncheckedFill(Element* p,unsigned n,const Element& val,Allocator& alloc) {
- FUN_00bb0490(p,n,val,alloc,PtrCat(p,p),RangeCheckedTag());
+ std__Uninit_fill_n(p,n,val,alloc,PtrCat(p,p),RangeCheckedTag());
 }
 struct Vector {
  Allocator alloc;
  Element* first; Element* last; Element* end;
- Element* FUN_00bb1060(Element* p,unsigned n,const Element& val);
+ Element* std_vector__Ufill_5(Element* p,unsigned n,const Element& val);
 };
-Element* Vector::FUN_00bb1060(Element* p,unsigned n,const Element& val) {
+Element* Vector::std_vector__Ufill_5(Element* p,unsigned n,const Element& val) {
  UncheckedFill(p,n,val,alloc);
  return p+n;
 }
@@ -10849,7 +10871,7 @@ Element2454* FUN_00baec90(unsigned int count,Element2454*) {
 }   // namespace f3m_00baec90
 
 // @f3 0x00bb5450
-// Proposed name (inferred, medium confidence): std::vector::_Ufill
+// name: inferred, medium confidence: std::vector::_Ufill
 namespace f3m_00bb5450 {
 namespace task2466 {
 struct Element {unsigned unk00,unk04,unk08;};
@@ -10857,16 +10879,16 @@ struct Allocator {};
 struct PointerCategory {};
 struct CheckedTag {};
 inline PointerCategory Category(Element*&,Element*&) {PointerCategory c;return c;}
-void __cdecl FUN_00bb5310(Element*,unsigned,const Element&,Allocator&,PointerCategory,CheckedTag);
-inline void Fill(Element* first,unsigned count,const Element& value,Allocator& al){FUN_00bb5310(first,count,value,al,Category(first,first),CheckedTag());}
-struct Vector {Allocator allocator;Element* FUN_00bb5450(Element*,unsigned,const Element&);};
-Element* Vector::FUN_00bb5450(Element* first,unsigned count,const Element& value){Fill(first,count,value,allocator);return first+count;}
+void __cdecl std__Uninit_fill_n_3(Element*,unsigned,const Element&,Allocator&,PointerCategory,CheckedTag);
+inline void Fill(Element* first,unsigned count,const Element& value,Allocator& al){std__Uninit_fill_n_3(first,count,value,al,Category(first,first),CheckedTag());}
+struct Vector {Allocator allocator;Element* std_vector__Ufill_7(Element*,unsigned,const Element&);};
+Element* Vector::std_vector__Ufill_7(Element* first,unsigned count,const Element& value){Fill(first,count,value,allocator);return first+count;}
 }
 
 }   // namespace f3m_00bb5450
 
 // @f3 0x00bbacc0
-// Proposed name (inferred, medium confidence): std::sort
+// name: inferred, medium confidence: std::sort
 namespace f3m_00bbacc0 {
 extern "C" void __cdecl _invalid_parameter_noinfo();
 namespace task2457 {
@@ -10883,9 +10905,9 @@ struct Iterator {
     }
 };
 struct Compare { bool operator()(const Entry& a,const Entry& b) const { return a.key > b.key; } };
-void __cdecl FUN_00bba8a0(Entry*, Entry*, int, Compare);
-void __cdecl FUN_00bbacc0(Iterator first,Iterator last,Compare comp) {
-    FUN_00bba8a0(first.pointer,last.pointer,last-first,comp);
+void __cdecl std__Sort_2(Entry*, Entry*, int, Compare);
+void __cdecl std_sort(Iterator first,Iterator last,Compare comp) {
+    std__Sort_2(first.pointer,last.pointer,last-first,comp);
 }
 }
 }   // namespace f3m_00bbacc0
@@ -10898,7 +10920,7 @@ struct Allocator { unsigned int state; };
 struct NonScalar {};
 struct RangeChecked {};
 inline NonScalar PointerCategory(Block*,Block*) { NonScalar category; return category; }
-void __cdecl FUN_00bbbb70(Block*,unsigned int,const Block&,Allocator&,NonScalar,RangeChecked);
+void __cdecl std__Uninit_fill_n_6(Block*,unsigned int,const Block&,Allocator&,NonScalar,RangeChecked);
 struct Vector {
     Allocator allocator;
     Block* FUN_00bbbec0(Block* pointer,unsigned int count,const Block& value);
@@ -10907,14 +10929,14 @@ struct Vector {
 // pdb params: _Where
 Block* Vector::FUN_00bbbec0(Block* pointer,unsigned int count,const Block& value)
 {
-    FUN_00bbbb70(pointer,count,value,allocator,PointerCategory(pointer,pointer),RangeChecked());
+    std__Uninit_fill_n_6(pointer,count,value,allocator,PointerCategory(pointer,pointer),RangeChecked());
     return pointer+count;
 }
 }
 }   // namespace f3m_00bbbec0
 
 // @f3 0x00bb9220
-// Proposed name (inferred, medium confidence): std::vector::_Ufill
+// name: inferred, medium confidence: std::vector::_Ufill
 namespace f3m_00bb9220 {
 namespace task2463 {
 struct Entry { unsigned field0,field4,field8,fieldc; };
@@ -10922,15 +10944,15 @@ struct Allocator {};
 struct NonScalarTag {};
 struct RangeCheckedTag {};
 template<class T> inline NonScalarTag PointerCategory(T&,T&) { NonScalarTag tag; return tag; }
-void __cdecl FUN_00bb6cd0(Entry*,unsigned,const Entry&,Allocator&,NonScalarTag,RangeCheckedTag);
+void __cdecl std__Uninit_fill_n_5(Entry*,unsigned,const Entry&,Allocator&,NonScalarTag,RangeCheckedTag);
 inline void UncheckedFill(Entry* first,unsigned count,const Entry& value,Allocator& allocator) {
-    FUN_00bb6cd0(first,count,value,allocator,PointerCategory(first,first),RangeCheckedTag());
+    std__Uninit_fill_n_5(first,count,value,allocator,PointerCategory(first,first),RangeCheckedTag());
 }
 struct Container {
     Allocator allocator;
-    Entry* FUN_00bb9220(Entry* first,unsigned count,const Entry& value);
+    Entry* std_vector__Ufill_9(Entry* first,unsigned count,const Entry& value);
 };
-Entry* Container::FUN_00bb9220(Entry* first,unsigned count,const Entry& value) {
+Entry* Container::std_vector__Ufill_9(Entry* first,unsigned count,const Entry& value) {
     UncheckedFill(first,count,value,allocator);
     return first+count;
 }
@@ -10997,7 +11019,7 @@ struct Vec {
         Iter it; it.cont = this; it.ptr = p; return it;
     }
     Iter begin() { return mk(first); }
-    void FUN_00bafa00(Iter where, unsigned int n, const short& val);
+    void std_vector__Insert_n_5(Iter where, unsigned int n, const short& val);
     Iter FUN_00bb0110(Iter where, const short& val);
 };
 inline int diff(const Iter& a, const Iter& b) {
@@ -11013,7 +11035,7 @@ inline Iter add(Iter it, int n) {
 Iter Vec::FUN_00bb0110(Iter where, const short& val)
 {
     unsigned int off = size() == 0 ? 0 : diff(where, begin());
-    FUN_00bafa00(where, 1, val);
+    std_vector__Insert_n_5(where, 1, val);
     return add(begin(), off);
 }
 }
@@ -11041,11 +11063,11 @@ struct Obj {
     int unk3c;
     float unk40;
     float unk44;
-    void FUN_00bbdaf0(float a, float b);
+    void CTreeEngine_SetLodLimits(float a, float b);
 };
 // pdb: CTreeEngine::SetLodLimits | TreeEngine.obj | fnv360_0822_retail, objrun, medium
 // pdb params: fNear, fFar
-void Obj::FUN_00bbdaf0(float a, float b)
+void Obj::CTreeEngine_SetLodLimits(float a, float b)
 {
     unk44 = a;
     unk40 = b;
@@ -11054,20 +11076,20 @@ void Obj::FUN_00bbdaf0(float a, float b)
 }   // namespace f3m_00bbdaf0
 
 // @f3 0x00bb57d0
-// Proposed name (inferred, medium confidence): std::vector::_Buy
+// name: inferred, medium confidence: std::vector::_Buy
 namespace f3m_00bb57d0 {
 namespace f3m_00bb57d0 {
 struct Elem56 { int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34; };
-__declspec(noreturn) void __cdecl FUN_00bc5f00();
-Elem56* __cdecl FUN_00bb46f0(unsigned int n, Elem56* hint);
+__declspec(noreturn) void __cdecl std_vector__Xlen();
+Elem56* __cdecl std_allocator_allocate_6(unsigned int n, Elem56* hint);
 struct Vec {
     int alloc;
     Elem56* first;
     Elem56* last;
     Elem56* end;
-    bool FUN_00bb57d0(unsigned int n);
+    bool std_vector__Buy_3(unsigned int n);
 };
-bool Vec::FUN_00bb57d0(unsigned int n)
+bool Vec::std_vector__Buy_3(unsigned int n)
 {
     first = 0;
     last = 0;
@@ -11075,8 +11097,8 @@ bool Vec::FUN_00bb57d0(unsigned int n)
     if (n == 0)
         return false;
     if (0x4924924 < n)
-        FUN_00bc5f00();
-    first = FUN_00bb46f0(n, 0);
+        std_vector__Xlen();
+    first = std_allocator_allocate_6(n, 0);
     last = first;
     end = first + n;
     return true;
@@ -11143,8 +11165,8 @@ FUN_00bbd2c0::FUN_00bbd2c0(float x, float y)
 namespace f3m_00baf750 {
 namespace Worker2471 {
 struct Block { unsigned int a,b,c,d; };
-__declspec(noreturn) void __cdecl FUN_00bc5f00();
-Block* __cdecl FUN_00baec30(unsigned int,Block*);
+__declspec(noreturn) void __cdecl std_vector__Xlen();
+Block* __cdecl std_allocator_allocate_4(unsigned int,Block*);
 struct Vector {
     unsigned int allocator;
     Block* first;
@@ -11159,8 +11181,8 @@ bool Vector::FUN_00baf750(unsigned int capacity)
     first=0, last=0, end=0;
     if (capacity==0) return false;
     if (capacity > (unsigned int)(-1)/sizeof(Block))
-        FUN_00bc5f00();
-    first=FUN_00baec30(capacity,0);
+        std_vector__Xlen();
+    first=std_allocator_allocate_4(capacity,0);
     last=first;
     end=first+capacity;
     return true;
@@ -11227,7 +11249,7 @@ extern "C" void __cdecl FUN_00401010(int);
 
 // pdb: std::_Destroy_range<std::allocator<std::vector<float,std::allocator<float> > > > | FrondEngine.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: _First, _Last, _Al
-void __cdecl FUN_00baf710(Elem16* first, Elem16* last, Vec16& alloc, vec16_bb1460::CategoryTag tag) {
+void __cdecl std__Destroy_range(Elem16* first, Elem16* last, Vec16& alloc, vec16_bb1460::CategoryTag tag) {
     for (; first != last; first = (Elem16*)((char*)first + 0x10)) {
         if (first->b != 0) {
             FUN_00401010(first->b);
@@ -11240,7 +11262,7 @@ void __cdecl FUN_00baf710(Elem16* first, Elem16* last, Vec16& alloc, vec16_bb146
 }   // namespace f3m_00baf710
 
 // @f3 0x00ba2e70
-// Proposed name (inferred, medium confidence): std::basic_string<char,std::char_traits<char>,std::allocator<char> >::append
+// name: inferred, medium confidence: std::basic_string<char,std::char_traits<char>,std::allocator<char> >::append
 namespace f3m_00ba2e70 {
 namespace Task2499 {
 extern "C" char* __cdecl FUN_00c01c20(char* pcDst, unsigned int uiDstSize, const char* pcSrc, unsigned int uiCount);
@@ -11256,7 +11278,7 @@ struct Str00ba2e70
     unsigned int m_uiRes;
     static void FUN_00bff073();
     static void FUN_00bff0b2();
-    void FUN_0042a750(unsigned int uiNewsize, unsigned int uiOldlen);
+    void std_basic_string__Copy(unsigned int uiNewsize, unsigned int uiOldlen);
     char* _Myptr()
     {
         return 16 <= m_uiRes ? m_kBx.m_pcPtr : m_kBx.m_acBuf;
@@ -11274,14 +11296,14 @@ struct Str00ba2e70
         if (0xfffffffe < uiNewsize)
             FUN_00bff073();
         if (m_uiRes < uiNewsize)
-            FUN_0042a750(uiNewsize, m_uiSize);
+            std_basic_string__Copy(uiNewsize, m_uiSize);
         else if (uiNewsize == 0)
             _Eos(0);
         return 0 < uiNewsize;
     }
-    Str00ba2e70& FUN_00ba2e70(const Str00ba2e70& kRight, unsigned int uiRoff, unsigned int ItemUpdateArray);
+    Str00ba2e70& std_basic_string_append(const Str00ba2e70& kRight, unsigned int uiRoff, unsigned int ItemUpdateArray);
 };
-Str00ba2e70& Str00ba2e70::FUN_00ba2e70(const Str00ba2e70& kRight,unsigned int uiRoff,unsigned int uiCount) {
+Str00ba2e70& Str00ba2e70::std_basic_string_append(const Str00ba2e70& kRight,unsigned int uiRoff,unsigned int uiCount) {
     if(kRight.m_uiSize < uiRoff) FUN_00bff0b2();
     unsigned int num=kRight.m_uiSize-uiRoff;
     if(num<uiCount) uiCount=num;
@@ -11296,16 +11318,17 @@ Str00ba2e70& Str00ba2e70::FUN_00ba2e70(const Str00ba2e70& kRight,unsigned int ui
 }   // namespace f3m_00ba2e70
 
 // @f3 0x00ba9610
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00ba9610 {
 namespace task2502 {
 struct BranchMatrix {
 float m00,m01,m02,m10,m11,m12,m20,m21,m22;
 BranchMatrix() { m00=1.0f; m01=0.0f; m02=0.0f; m10=0.0f; m11=1.0f; m12=0.0f; m20=0.0f; m21=0.0f; m22=1.0f; }
-BranchMatrix FUN_00ba9610(const BranchMatrix&);
+BranchMatrix CRotTransform_OperatorMultiply(const BranchMatrix&);
 };
 // pdb: CRotTransform::operator* | Branch.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: cTrans
-BranchMatrix BranchMatrix::FUN_00ba9610(const BranchMatrix& a)
+BranchMatrix BranchMatrix::CRotTransform_OperatorMultiply(const BranchMatrix& a)
 {
     BranchMatrix result;
     result.m00 = m00 * a.m00 + m01 * a.m10 + m02 * a.m20;
@@ -11324,17 +11347,17 @@ BranchMatrix BranchMatrix::FUN_00ba9610(const BranchMatrix& a)
 }   // namespace f3m_00ba9610
 
 // @f3 0x00baff10
-// Proposed name (inferred, medium confidence): std::vector<float>::resize
+// name: inferred, medium confidence: std::vector<float>::resize
 #include <vector>
 namespace f3m_00baff10 {
 
 namespace Task2527 {
 class FloatVector : public std::vector<float> {
 public:
-    void FUN_00baff10(size_type newSize, float value);
+    void std_vector_resize(size_type newSize, float value);
 };
 
-void FloatVector::FUN_00baff10(size_type newSize, float value) {
+void FloatVector::std_vector_resize(size_type newSize, float value) {
     if (size() < newSize)
         _Insert_n(end(), newSize - size(), value);
     else if (newSize < size())
@@ -11383,7 +11406,7 @@ struct BufferOwner2543
     int unk3c;
     unsigned char* buffer40;
 
-    void FUN_00ba1200();
+    void CSpeedTreeRT_SGeometry_SLeaf_Destructor();
     void FUN_00bb2bc0();
 };
 // @fnv 0x00b274d0
@@ -11415,12 +11438,12 @@ void BufferOwner2543::FUN_00bb2bc0()
 
     delete[] buffer40;
     buffer40 = 0;
-    FUN_00ba1200();
+    CSpeedTreeRT_SGeometry_SLeaf_Destructor();
 }
 }   // namespace f3m_00bb2bc0
 
 // @f3 0x00ba93b0
-// Proposed name (inferred, medium confidence): std::basic_string::append
+// name: inferred, medium confidence: std::basic_string::append
 namespace f3m_00ba93b0 {
 namespace task2538 {
 struct BasicText {
@@ -11428,14 +11451,14 @@ unsigned proxy;
 union Storage { char chars[16]; char* ptr; } storage;
 unsigned length,capacity;
 static void FUN_00bff073();
-void FUN_0042a750(unsigned,unsigned);
+void std_basic_string__Copy(unsigned,unsigned);
 void FUN_00ba9240(unsigned,unsigned,char);
 char* data() { return 16 <= capacity ? storage.ptr : storage.chars; }
 void eos(unsigned n) { length=n; data()[n]=char(); }
-__forceinline bool grow(unsigned n) { if (0xfffffffeU<n) FUN_00bff073(); if (capacity<n) FUN_0042a750(n,length); else if(n==0) eos(0); return 0<n; }
-BasicText& FUN_00ba93b0(unsigned count,char ch);
+__forceinline bool grow(unsigned n) { if (0xfffffffeU<n) FUN_00bff073(); if (capacity<n) std_basic_string__Copy(n,length); else if(n==0) eos(0); return 0<n; }
+BasicText& std_basic_string_append_3(unsigned count,char ch);
 };
-BasicText& BasicText::FUN_00ba93b0(unsigned count,char ch) {
+BasicText& BasicText::std_basic_string_append_3(unsigned count,char ch) {
 if ((unsigned)-1-length<=count) FUN_00bff073();
 unsigned num;
 if(0<count && grow(num=length+count)) { FUN_00ba9240(length,count,ch); eos(num); }
@@ -11498,12 +11521,12 @@ unsigned int __stdcall FUN_00baeba0(const Color2566& color)
 }   // namespace f3m_00baeba0
 
 // @f3 0x00bb5c30
-// Proposed name (inferred, medium confidence): std::vector<unsigned int>::vector
+// name: inferred, medium confidence: std::vector<unsigned int>::vector
 #include <vector>
 namespace f3m_00bb5c30 {
 namespace task2558 {
-struct UIntVector:std::vector<unsigned> {UIntVector* FUN_00bb5c30(const std::vector<unsigned>&);};
-UIntVector* UIntVector::FUN_00bb5c30(const std::vector<unsigned>& other){if(_Buy(other.size())) {try{_Mylast=_Ucopy(other.begin(),other.end(),_Myfirst);}catch(...){_Tidy();throw;}}return this;}
+struct UIntVector:std::vector<unsigned> {UIntVector* std_vector_Constructor_2(const std::vector<unsigned>&);};
+UIntVector* UIntVector::std_vector_Constructor_2(const std::vector<unsigned>& other){if(_Buy(other.size())) {try{_Mylast=_Ucopy(other.begin(),other.end(),_Myfirst);}catch(...){_Tidy();throw;}}return this;}
 }
 }   // namespace f3m_00bb5c30
 
@@ -11569,7 +11592,7 @@ struct State
 extern State* DAT_011782b0;
 struct GlobalObject_00b3f100
 {
-    float FUN_00bc4b40(float, float);
+    float CIdvRandom_GetUniform(float, float);
 };
 extern GlobalObject_00b3f100 DAT_011782c1;
 struct Link
@@ -11604,7 +11627,7 @@ bool Owner::FUN_00ba9e40(Link* link, float input)
         }
         if (value > DAT_011782b0->threshold)
         {
-            if (DAT_011782c1.FUN_00bc4b40(0.0f, 1.0f) <= DAT_011782b0->upper)
+            if (DAT_011782c1.CIdvRandom_GetUniform(0.0f, 1.0f) <= DAT_011782b0->upper)
                 result = true;
         }
     }
@@ -11800,7 +11823,7 @@ struct State {
 
 };
 extern StaticTree DAT_01068a18,DAT_01068a2c,DAT_01068a40;
-static void __cdecl FUN_00b9f670(State* s) {
+static void __cdecl init_block(State* s) {
  int n;
  for(n=0;n<286;n++) s->dyn_ltree[n].fc.freq=0;
  for(n=0;n<30;n++) s->dyn_dtree[n].fc.freq=0;
@@ -11820,7 +11843,7 @@ void __cdecl _tr_init(State* s) {
  s->bi_buf=0;
  s->bi_valid=0;
  s->last_eob_len=8;
- FUN_00b9f670(s);
+ init_block(s);
 }
 }
 
@@ -11840,13 +11863,13 @@ RuntimeError::RuntimeError(const std::string& text) : message(text) {}
 }   // namespace f3m_00ba3730
 
 // @f3 0x00bb6590
-// Proposed name (inferred, medium confidence): std::_Copy_backward_opt
+// name: inferred, medium confidence: std::_Copy_backward_opt
 namespace f3m_00bb6590 {
 namespace task2657 {
-struct Vector {int allocator;void* first;void* last;void* end; Vector& FUN_00bb5d10(const Vector&);Vector& operator=(const Vector& r){return FUN_00bb5d10(r);} };
+struct Vector {int allocator;void* first;void* last;void* end; Vector& std_vector_OperatorAssign_4(const Vector&);Vector& operator=(const Vector& r){return std_vector_OperatorAssign_4(r);} };
 struct Elem {Vector values;float f10,f14;bool b18;float f1c,f20,f24;int i28,i2c;};
 struct ForwardTag {};struct NonScalarTag {};struct RangeCheckedTag {};
-Elem* FUN_00bb6590(Elem* first,Elem* last,Elem* dest,ForwardTag,NonScalarTag,RangeCheckedTag){while(first!=last)*--dest=*--last;return dest;}
+Elem* std__Copy_backward_opt_2(Elem* first,Elem* last,Elem* dest,ForwardTag,NonScalarTag,RangeCheckedTag){while(first!=last)*--dest=*--last;return dest;}
 }
 }   // namespace f3m_00bb6590
 
@@ -11854,7 +11877,7 @@ Elem* FUN_00bb6590(Elem* first,Elem* last,Elem* dest,ForwardTag,NonScalarTag,Ran
 // Proposed name (inferred, low confidence): std::_Copy_opt
 namespace f3m_00bb6430 {
 namespace task2656 {
-struct List {unsigned unk00;void*first;void*last;void*end;List& FUN_00bb5d10(const List&);List&operator=(const List&r){return FUN_00bb5d10(r);}};
+struct List {unsigned unk00;void*first;void*last;void*end;List& std_vector_OperatorAssign_4(const List&);List&operator=(const List&r){return std_vector_OperatorAssign_4(r);}};
 struct Element {List list;float a,b;bool flag;float c,d,e;int f,g;};
 struct ForwardTag{};struct NonscalarTag{};struct RangeCheckedTag{};
 Element* __cdecl FUN_00bb6430(Element*first,Element*last,Element*dest,ForwardTag,NonscalarTag,RangeCheckedTag){for(;first!=last;++dest,++first)*dest=*first;return dest;}
@@ -11862,17 +11885,18 @@ Element* __cdecl FUN_00bb6430(Element*first,Element*last,Element*dest,ForwardTag
 }   // namespace f3m_00bb6430
 
 // @f3 0x00bb6a50
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bb6a50 {
 namespace task2682 {
 struct VecTE_00b1d130
 {
     unsigned int allocatorState; void* first; void* last; void* end;
-    VecTE_00b1d130& FUN_00bb5fe0(const VecTE_00b1d130& that);
+    VecTE_00b1d130& std_vector_OperatorAssign_5(const VecTE_00b1d130& that);
 };
 struct VecPI_00b1d5d0
 {
     unsigned int allocatorState; void* first; void* last; void* end;
-    VecPI_00b1d5d0& FUN_00bb6160(const VecPI_00b1d5d0& that);
+    VecPI_00b1d5d0& std_vector_OperatorAssign_6(const VecPI_00b1d5d0& that);
 };
 struct FUN_00b1c7a0_cls
 {
@@ -11884,22 +11908,22 @@ struct FUN_00b1c7a0_cls
     VecPI_00b1d5d0 m3c;
     VecTE_00b1d130 m54;
     VecTE_00b1d130 m6c;
-    FUN_00b1c7a0_cls& FUN_00bb6a50(const FUN_00b1c7a0_cls& that);
+    FUN_00b1c7a0_cls& CIdvBezierSpline_OperatorAssign(const FUN_00b1c7a0_cls& that);
 };
 
 // @fnv 0x00b1c7a0
 // pdb: CIdvBezierSpline::operator= | FrondEngine.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: __that
-FUN_00b1c7a0_cls& FUN_00b1c7a0_cls::FUN_00bb6a50(const FUN_00b1c7a0_cls& that)
+FUN_00b1c7a0_cls& FUN_00b1c7a0_cls::CIdvBezierSpline_OperatorAssign(const FUN_00b1c7a0_cls& that)
 {
     f00 = that.f00;
     f04 = that.f04;
     f08 = that.f08;
-    m0c.FUN_00bb5fe0(that.m0c);
-    m24.FUN_00bb5fe0(that.m24);
-    m3c.FUN_00bb6160(that.m3c);
-    m54.FUN_00bb5fe0(that.m54);
-    m6c.FUN_00bb5fe0(that.m6c);
+    m0c.std_vector_OperatorAssign_5(that.m0c);
+    m24.std_vector_OperatorAssign_5(that.m24);
+    m3c.std_vector_OperatorAssign_6(that.m3c);
+    m54.std_vector_OperatorAssign_5(that.m54);
+    m6c.std_vector_OperatorAssign_5(that.m6c);
     return *this;
 }
 
@@ -11992,10 +12016,10 @@ namespace f3m_00bb6db0 {
 struct Element2680 {
  unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c;
 };
-Element2680* __cdecl FUN_00bb6590(Element2680*,Element2680*,Element2680*,std::forward_iterator_tag,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
+Element2680* __cdecl std__Copy_backward_opt_2(Element2680*,Element2680*,Element2680*,std::forward_iterator_tag,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
 Element2680* __cdecl FUN_00bb6db0(Element2680* first,Element2680* last,Element2680* dest,std::random_access_iterator_tag,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag) {
  Element2680* result=dest-(last-first);
- FUN_00bb6590(first,last,dest,std::forward_iterator_tag(),std::_Nonscalar_ptr_iterator_tag(),std::_Range_checked_iterator_tag());
+ std__Copy_backward_opt_2(first,last,dest,std::forward_iterator_tag(),std::_Nonscalar_ptr_iterator_tag(),std::_Range_checked_iterator_tag());
  return result;
 }
 }   // namespace f3m_00bb6db0
@@ -12056,10 +12080,10 @@ std::string message;
 public:
 virtual ~Error() {}
 virtual const char* what() const { return message.c_str(); }
-void* FUN_00bbd7b0(unsigned int flags);
+void* std_ios_base_failure_ScalarDeletingDestructor(unsigned int flags);
 };
 // pdb: std::ios_base::failure::`scalar deleting destructor' | TESScriptFunctions_Console.obj | tesv_win, vtable_prefix, medium
-void* Error::FUN_00bbd7b0(unsigned int flags) {
+void* Error::std_ios_base_failure_ScalarDeletingDestructor(unsigned int flags) {
 this->Error::~Error();
 if(flags&1) ::operator delete(this);
 return this;
@@ -12071,16 +12095,16 @@ return this;
 namespace f3m_00bb5780 {
 namespace task2733 {
 struct Elem {unsigned int f00,f04,f08,f0c,f10,f14;};
-__declspec(noreturn) void __cdecl FUN_00bc5f00();
-Elem* __cdecl FUN_00bb4690(unsigned int,const void*);
+__declspec(noreturn) void __cdecl std_vector__Xlen();
+Elem* __cdecl std_allocator_allocate_5(unsigned int,const void*);
 struct Vector {unsigned int allocatorState; Elem* first; Elem* last; Elem* limit; bool FUN_00bb5780(unsigned int);};
 // pdb: std::vector<CVec,std::allocator<CVec> >::_Buy | FrondEngine.obj | fnv360_0822_retail, call_gap, low
 // pdb params: _Capacity
 bool Vector::FUN_00bb5780(unsigned int capacity) {
  first=0; last=0; limit=0;
  if(capacity==0) return false;
- else if((unsigned int)-1/sizeof(Elem)<capacity) FUN_00bc5f00();
- else {first=FUN_00bb4690(capacity,0);last=first;limit=first+capacity;}
+ else if((unsigned int)-1/sizeof(Elem)<capacity) std_vector__Xlen();
+ else {first=std_allocator_allocate_5(capacity,0);last=first;limit=first+capacity;}
  return true;
 }
 }
@@ -12149,13 +12173,13 @@ Elem48_bb4630* Owner_bb4630::FUN_00bb4630(unsigned int index) {
 }   // namespace f3m_00bb4630
 
 // @f3 0x00baac40
-// Proposed name (inferred, medium confidence): std::_Uninit_copy
+// name: inferred, medium confidence: std::_Uninit_copy
 #include <new>
 namespace f3m_00baac40 {
 namespace f3_2767 {
 struct Record { int a,b,c,d,e,f; ~Record(); };
 // @fnv 0x00b25a90
-Record* __cdecl FUN_00baac40(Record* pkCurrentObject, Record* pkLast,
+Record* __cdecl std__Uninit_copy_2(Record* pkCurrentObject, Record* pkLast,
                                             Record* pkDest)
 {
     Record* pkNext = pkDest;
@@ -12187,7 +12211,7 @@ struct Comparator { bool operator()(const Node*,const Node*) const; };
 void FUN_00baabd0(Node**,int,int,Node*,Comparator);
 // pdb: std::vector<int,std::allocator<int> >::_Reserve | Branch.obj | fnv360_0822_retail, objrun, medium
 // pdb params: _Count
-void FUN_00baad40(Node** first,Node** last,Comparator pred,int*,Node**) {
+void std_vector__Reserve(Node** first,Node** last,Comparator pred,int*,Node**) {
 int bottom=last-first;
 for(int hole=bottom/2;0<hole;) {
 --hole;
@@ -12201,8 +12225,8 @@ FUN_00baabd0(first,hole,bottom,first[hole],pred);
 // @f3 0x00bb0c40
 namespace f3m_00bb0c40 {
 namespace task2756 {
-bool __cdecl FUN_00ba1920();
-struct Floats {unsigned int allocatorState; float* first; float* last; float* end; void FUN_0058da30(const float&);};
+bool __cdecl CSpeedTreeRT_GetTextureFlip();
+struct Floats {unsigned int allocatorState; float* first; float* last; float* end; void std_vector_push_back(const float&);};
 struct Owner {
  int field000;
  int field004;
@@ -12262,23 +12286,23 @@ struct Owner {
  int field0dc;
  int field0e0;
  int field0e4;
- Floats values; void FUN_00bb0c40(const float&);
+ Floats values; void CIndexedGeometry_AddVertexTexCoord1(const float&);
 };
 // @fnv 0x00b304f0
 // pdb: CIndexedGeometry::AddVertexTexCoord1 | IndexedGeometry.obj | fnv360_0721_beta, objrun, medium
 // pdb params: pTexCoord
-void Owner::FUN_00bb0c40(const float& afValue)
+void Owner::CIndexedGeometry_AddVertexTexCoord1(const float& afValue)
 {
     float f;
-    values.FUN_0058da30(afValue);
-    if (FUN_00ba1920())
+    values.std_vector_push_back(afValue);
+    if (CSpeedTreeRT_GetTextureFlip())
     {
         f = -(&afValue)[1];
-        values.FUN_0058da30(f);
+        values.std_vector_push_back(f);
     }
     else
     {
-        values.FUN_0058da30((&afValue)[1]);
+        values.std_vector_push_back((&afValue)[1]);
     }
 }
 
@@ -12374,8 +12398,8 @@ int unk48;
 int unk4c;
 int unk50;
 };
-__declspec(noreturn) void FUN_00bc5f00();
-Row* FUN_00bbdb80(unsigned int,Row*);
+__declspec(noreturn) void std_vector__Xlen();
+Row* std_allocator_allocate_9(unsigned int,Row*);
 struct Vector {
 unsigned char allocator; Row* first; Row* last; Row* end;
 bool FUN_00bbe940(unsigned int);
@@ -12385,9 +12409,9 @@ bool FUN_00bbe940(unsigned int);
 bool Vector::FUN_00bbe940(unsigned int capacity) {
 first=0,last=0,end=0;
 if(capacity==0) return false;
-else if((unsigned int)(-1)/sizeof(Row)<capacity) FUN_00bc5f00();
+else if((unsigned int)(-1)/sizeof(Row)<capacity) std_vector__Xlen();
 else {
-first=FUN_00bbdb80(capacity,(Row*)0);
+first=std_allocator_allocate_9(capacity,(Row*)0);
 last=first; end=first+capacity;
 }
 return true;
@@ -12479,16 +12503,16 @@ for(;first!=last;++first) first->~Row();
 }   // namespace f3m_00bbead0
 
 // @f3 0x00bbbb40
-// Proposed name (inferred, medium confidence): std::fill
+// name: inferred, medium confidence: std::fill
 namespace f3m_00bbbb40 {
 struct Elem16_bbbb40 {
     f3m_00bba9f0::vec48_bba9f0::Vec48 vec;
 };
-void __cdecl FUN_00bbbb40(Elem16_bbbb40* first, Elem16_bbbb40* last, const f3m_00bba9f0::vec48_bba9f0::Vec48& value)
+void __cdecl std_fill_7(Elem16_bbbb40* first, Elem16_bbbb40* last, const f3m_00bba9f0::vec48_bba9f0::Vec48& value)
 {
     if (first != last) {
         do {
-            first->vec.FUN_00bba9f0(value);
+            first->vec.std_vector_OperatorAssign_7(value);
             ++first;
         } while (first != last);
     }
@@ -12602,15 +12626,15 @@ public:
   if(first>p) FUN_00c01e8b();
   return Iterator(p,this);
  }
- Iterator FUN_00bb9d60(Iterator,Iterator);
+ Iterator std_vector__Reserve_2(Iterator,Iterator);
  void FUN_00bba4a0();
 };
-void Vector::FUN_00bba4a0() { FUN_00bb9d60(begin(),end()); }
+void Vector::FUN_00bba4a0() { std_vector__Reserve_2(begin(),end()); }
 }
 }   // namespace f3m_00bba4a0
 
 // @f3 0x00bb8db0
-// Proposed name (inferred, medium confidence): std::vector::_Ufill
+// name: inferred, medium confidence: std::vector::_Ufill
 #include <memory>
 namespace f3m_00bb8db0 {
 namespace fill2805 {
@@ -12628,13 +12652,13 @@ struct Element {
  int unk28;
  ~Element();
 };
-void __cdecl FUN_00bb6350(Element*,unsigned int,const Element&,std::allocator<Element>&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
+void __cdecl std__Uninit_fill_n_4(Element*,unsigned int,const Element&,std::allocator<Element>&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
 struct Vector {
  std::allocator<Element> allocator;
- Element* FUN_00bb8db0(Element*,unsigned int,const Element&);
+ Element* std_vector__Ufill_8(Element*,unsigned int,const Element&);
 };
-Element* Vector::FUN_00bb8db0(Element* ptr,unsigned int count,const Element& value) {
- FUN_00bb6350(ptr,count,value,allocator,std::_Ptr_cat(ptr,ptr),std::_Range_checked_iterator_tag());
+Element* Vector::std_vector__Ufill_8(Element* ptr,unsigned int count,const Element& value) {
+ std__Uninit_fill_n_4(ptr,count,value,allocator,std::_Ptr_cat(ptr,ptr),std::_Range_checked_iterator_tag());
  return ptr+count;
 }
 }
@@ -12663,10 +12687,10 @@ public:
   return Iterator(p,this);
  }
  Iterator FUN_00bb8d50(Iterator,Iterator);
- void FUN_00bb91e0();
+ void std_vector_clear();
 };
 // pdb: std::vector<SFrondTexture,std::allocator<SFrondTexture> >::clear | FrondEngine.obj | fnv360_0822_retail, call_seq, medium
-void Vector::FUN_00bb91e0() { FUN_00bb8d50(begin(),end()); }
+void Vector::std_vector_clear() { FUN_00bb8d50(begin(),end()); }
 }
 
 }   // namespace f3m_00bb91e0
@@ -12718,12 +12742,12 @@ void S00bbda40::FUN_00bbda40(float a, float b)
 }   // namespace f3m_00bbda40
 
 // @f3 0x00baa4e0
-// Proposed name (inferred, medium confidence): CVec3::AngleBetween
+// name: inferred, medium confidence: CVec3::AngleBetween
 #include <math.h>
 namespace f3m_00baa4e0 {
 namespace task2888 {
-struct Point { float x,y,z; float FUN_00baa4e0(const Point&); };
-float Point::FUN_00baa4e0(const Point& p) {
+struct Point { float x,y,z; float CVec3_AngleBetween(const Point&); };
+float Point::CVec3_AngleBetween(const Point& p) {
 float value=p.x*x+p.y*y+p.z*z;
 if(value < -1.0f) value=-1.0f;
 if(value > 1.0f) value=1.0f;
@@ -12736,7 +12760,7 @@ return (float)acos(value);
 namespace f3m_00ba6b90 {
 namespace task2908 {
 struct Lod {int unk00,unk04,unk08,unk0c;float value10,value14;};
-struct Text {void FUN_0042f100(const char*,unsigned);};extern Text DAT_01068a70;
+struct Text {void std_basic_string_assign_2(const char*,unsigned);};extern Text DAT_01068a70;
 struct Owner {Lod* root;
 int unk04;
 int unk08;
@@ -12750,10 +12774,10 @@ int unk24;
 int unk28;
 int unk2c;
 int unk30;
-Lod* lod;void FUN_00ba6b90(float);};
+Lod* lod;void CSpeedTreeRT_SetLodLevel(float);};
 // pdb: CSpeedTreeRT::SetLodLevel | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: fLevel
-void Owner::FUN_00ba6b90(float level){if(level>=0.0 && level<=1.0){if(lod)lod->value10=level;else root->value14=level;}else DAT_01068a70.FUN_0042f100("SetLodLevel() expects a value in the range of 0.0 to 1.0",56);}
+void Owner::CSpeedTreeRT_SetLodLevel(float level){if(level>=0.0 && level<=1.0){if(lod)lod->value10=level;else root->value14=level;}else DAT_01068a70.std_basic_string_assign_2("SetLodLevel() expects a value in the range of 0.0 to 1.0",56);}
 }
 }   // namespace f3m_00ba6b90
 
@@ -12762,10 +12786,10 @@ namespace f3m_00ba1310 {
 namespace Task2900 {
 struct Vec {float x,y,z;Vec(float a,float b,float c):x(a),y(b),z(c){}};
 struct Data {int header;Vec value;};
-struct Owner {Data* primary;int pad[12];Data* alternate;void FUN_00ba1310(float,float,float);};
+struct Owner {Data* primary;int pad[12];Data* alternate;void CSpeedTreeRT_SetTreePosition(float,float,float);};
 // pdb: CSpeedTreeRT::SetTreePosition | SpeedTreeRT.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: x, y, z
-void Owner::FUN_00ba1310(float a,float b,float c) {
+void Owner::CSpeedTreeRT_SetTreePosition(float a,float b,float c) {
  Data* target=alternate; if(target){target->value.x=a;target->value.y=b;target->value.z=c;}
  else {Vec temp(a,b,c);primary->value=temp;}
 }
@@ -12795,6 +12819,7 @@ std::vector<Leaf>::iterator Iterator::FUN_00bb51e0(int n) const {return *this+n;
 }   // namespace f3m_00bb51e0
 
 // @f3 0x00ba1f20
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3_2899 {
 extern const float DAT_00db38b8;
 struct Primary { unsigned int unk00,unk04,unk08,unk0c,unk10; float level; };
@@ -12827,11 +12852,11 @@ unsigned int unk5c;
 unsigned int unk60;
 unsigned short count;
 float GetLevel() { float level=-1.0f; if(optional) level=optional->level; else level=primary->level; return level; }
-short FUN_00ba1f20(float);
+short CSpeedTreeRT_GetDiscreteFrondLodLevel(float);
 };
 // pdb: CSpeedTreeRT::GetDiscreteFrondLodLevel | SpeedTreeRT.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: fLodLevel
-short Levels::FUN_00ba1f20(float level) {
+short Levels::CSpeedTreeRT_GetDiscreteFrondLodLevel(float level) {
 short index=0;
 if(level==-1.0f) level=GetLevel();
 int size=count;
@@ -12849,8 +12874,8 @@ struct String {
     int allocator;
     union { char* pointer; char buffer[16]; } data;
     unsigned int size,capacity;
-    String& FUN_0042eff0(const String&,unsigned int,unsigned int);
-    String& operator=(const String& rhs) { return FUN_0042eff0(rhs,0,(unsigned int)-1); }
+    String& std_basic_string_assign(const String&,unsigned int,unsigned int);
+    String& operator=(const String& rhs) { return std_basic_string_assign(rhs,0,(unsigned int)-1); }
 };
 struct Element { String name; float x,y,z,w; };
 Element* __cdecl FUN_00bb5ea0(Element* first,Element* last,Element* dest) {
@@ -12895,13 +12920,13 @@ struct Object {
     Object(const std::string& name);
 };
 struct Reader {
-    std::string FUN_00ba9460();
+    std::string CTreeFileAccess_ParseString();
     Object* CTreeFileAccess_ParseBranchParameter();
 };
 // pdb: CTreeFileAccess::ParseBranchParameter | Branch.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
 Object* Reader::CTreeFileAccess_ParseBranchParameter()
 {
-    return new Object(FUN_00ba9460());
+    return new Object(CTreeFileAccess_ParseString());
 }
 }
 }   // namespace f3m_00bab1a0
@@ -12917,7 +12942,7 @@ namespace task1533 {
 
 struct Matrix {
     float m[9];
-    Matrix FUN_00ba9610(const Matrix&);
+    Matrix CRotTransform_OperatorMultiply(const Matrix&);
     void FUN_00ba9700(float);
 };
 
@@ -12934,7 +12959,7 @@ void Matrix::FUN_00ba9700(float angle) {
     rotation.m[6]=sine;
     rotation.m[7]=0.0f;
     rotation.m[8]=cosine;
-    *this=rotation.FUN_00ba9610(*this);
+    *this=rotation.CRotTransform_OperatorMultiply(*this);
 }
 
 }
@@ -12983,7 +13008,7 @@ int State00baa310::FUN_00baa310() const {
 
 // @f3 0x00bbdb60
 namespace f3m_00bbdb60 {
-struct SourceView_ba92d0 { unsigned int FUN_00ba92d0(); };
+struct SourceView_ba92d0 { unsigned int CTreeFileAccess_ParseInt(); };
 struct ReceiverView_bbdb60 {
     unsigned int unk00;
     unsigned int unk04;
@@ -13011,7 +13036,7 @@ struct ReceiverView_bbdb60 {
 };
 // pdb: CTreeEngine::ParseFlareSeed | TreeEngine.obj | fnv360_0822_retail, call_gap, low
 // pdb params: cFile
-void ReceiverView_bbdb60::FUN_00bbdb60(SourceView_ba92d0* source) { value54 = source->FUN_00ba92d0(); }
+void ReceiverView_bbdb60::FUN_00bbdb60(SourceView_ba92d0* source) { value54 = source->CTreeFileAccess_ParseInt(); }
 }   // namespace f3m_00bbdb60
 
 // @f3 0x00ba9530
@@ -13033,14 +13058,14 @@ State00ba9530* State00ba9530::FUN_00ba9530() {
 }   // namespace f3m_00ba9530
 
 // @f3 0x00bafeb0
-// Proposed name (inferred, medium confidence): std::vector::_Destroy
-void f3m_00bb1460::vec16_bb1460::Vec16::FUN_00bafeb0(Elem16* from, Elem16* to)
+// name: inferred, medium confidence: std::vector::_Destroy
+void f3m_00bb1460::vec16_bb1460::Vec16::std_vector__Destroy(Elem16* from, Elem16* to)
 {
-    FUN_00baf710(from, to, *this, PtrCategory(from, to));
+    std__Destroy_range(from, to, *this, PtrCategory(from, to));
 }
 
 // @f3 0x00bbf9c0
-// Proposed name (inferred, medium confidence): std::vector<SIdvLeafTexture>::_Destroy
+// name: inferred, medium confidence: std::vector<SIdvLeafTexture>::_Destroy
 namespace f3m_00bbf9c0 {
 struct Element00bbf9c0 {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -13053,10 +13078,10 @@ inline Category00bbf9c0 PtrCategory00bbf9c0(Element00bbf9c0*, Element00bbf9c0*) 
     return category;
 }
 struct Allocator00bbf9c0 {
-    void FUN_00bbf9c0(Element00bbf9c0* first, Element00bbf9c0* last);
+    void std_vector__Destroy_5(Element00bbf9c0* first, Element00bbf9c0* last);
 };
 void __cdecl FUN_00bbead0(Element00bbf9c0*, Element00bbf9c0*, Allocator00bbf9c0&, Category00bbf9c0);
-void Allocator00bbf9c0::FUN_00bbf9c0(Element00bbf9c0* first, Element00bbf9c0* last) {
+void Allocator00bbf9c0::std_vector__Destroy_5(Element00bbf9c0* first, Element00bbf9c0* last) {
     FUN_00bbead0(first, last, *this, PtrCategory00bbf9c0(first, last));
 }
 }   // namespace f3m_00bbf9c0
@@ -13067,11 +13092,11 @@ struct Vector00ba9560 { float x, y, z; };
 struct State00ba9560 {
     void* table;
     Vector00ba9560 vector;
-    State00ba9560* FUN_00ba9560(const State00ba9560* other);
+    State00ba9560* CIdvCamera_OperatorAssign(const State00ba9560* other);
 };
 // pdb: CIdvCamera::operator= | Camera.obj | fnv360_0822_retail, vtable, medium
 // pdb params: cRight
-State00ba9560* State00ba9560::FUN_00ba9560(const State00ba9560* other) {
+State00ba9560* State00ba9560::CIdvCamera_OperatorAssign(const State00ba9560* other) {
     if (other != this)
         vector = other->vector;
     return this;
@@ -13098,10 +13123,10 @@ void RangeOwner_bb54f0::FUN_00bb54f0(Element_bb54f0* first, Element_bb54f0* last
 }   // namespace f3m_00bb54f0
 
 // @f3 0x00bb03b0
-// Proposed name (inferred, medium confidence): std::fill
+// name: inferred, medium confidence: std::fill
 namespace f3m_00bb03b0 {
 typedef f3m_00bafd80::fo3_bafd80::UIntVector Vector_bb03b0;
-void __cdecl FUN_00bb03b0(Vector_bb03b0* first, Vector_bb03b0* last, const Vector_bb03b0& value)
+void __cdecl std_fill_2(Vector_bb03b0* first, Vector_bb03b0* last, const Vector_bb03b0& value)
 {
     while (first != last) {
         first->FUN_00bafd80(value);
@@ -13116,10 +13141,10 @@ namespace f3m_00ba92d0 {
 struct Reader_ba92d0 {
     unsigned int offset;
     std::vector<char> data;
-    unsigned int FUN_00ba92d0();
+    unsigned int CTreeFileAccess_ParseInt();
 };
 // pdb: CTreeFileAccess::ParseInt | FileAccess.obj | fnv360_0822_retail, call_dedup, medium
-unsigned int Reader_ba92d0::FUN_00ba92d0()
+unsigned int Reader_ba92d0::CTreeFileAccess_ParseInt()
 {
     unsigned int index = offset;
     char* current = &data[index];
@@ -13151,12 +13176,12 @@ Element& Vector::FUN_00ba1990(unsigned int index) {
 }   // namespace f3m_00ba1990
 
 // @f3 0x00bb9080
-// Proposed name (inferred, medium confidence): std::_Median
+// name: inferred, medium confidence: std::_Median
 namespace f3m_00bb9080 {
 struct MedianEntry2923 { unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20; float priority; unsigned unk28,unk2c; };
 struct MedianPred2923 {};
 void __cdecl FUN_00bb6e10(MedianEntry2923*,MedianEntry2923*,MedianEntry2923*,MedianPred2923);
-void __cdecl FUN_00bb9080(MedianEntry2923* first, MedianEntry2923* middle, MedianEntry2923* last, MedianPred2923 comp) {
+void __cdecl std__Median(MedianEntry2923* first, MedianEntry2923* middle, MedianEntry2923* last, MedianPred2923 comp) {
     if (40 < last-first) {
         unsigned step = (last-first+1)/8;
         FUN_00bb6e10(first, first+step, first+2*step, comp);
@@ -13213,20 +13238,20 @@ unsigned int Reader00ba9300::FUN_00ba9300() {
 }   // namespace f3m_00ba9300
 
 // @f3 0x00bab3c0
-// Proposed name (inferred, medium confidence): std::vector::_Ucopy
+// name: inferred, medium confidence: std::vector::_Ucopy
 #include <memory>
 namespace f3m_00bb5fe0 {
 namespace Slot1VectorBB {
-Element* __cdecl FUN_00baac40(Element*, Element*, Element*, Vector&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
-Element* Vector::FUN_00bab3c0(Element* first, Element* last, Element* dest)
+Element* __cdecl std__Uninit_copy_2(Element*, Element*, Element*, Vector&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+Element* Vector::std_vector__Ucopy_3(Element* first, Element* last, Element* dest)
 {
-    return FUN_00baac40(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
+    return std__Uninit_copy_2(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
 }
 }
 }
 
 // @f3 0x00bb10d0
-// Proposed name (inferred, medium confidence): std::vector::_Umove
+// name: inferred, medium confidence: std::vector::_Umove
 #include <memory>
 namespace f3m_00bb10d0 {
 struct Elem00bb10d0 {
@@ -13236,11 +13261,11 @@ struct Elem00bb10d0 {
     unsigned int unk0c;
 };
 struct Alloc00bb10d0 {
-    Elem00bb10d0* FUN_00bb10d0(Elem00bb10d0* first, Elem00bb10d0* last, Elem00bb10d0* dest);
+    Elem00bb10d0* std_vector__Umove(Elem00bb10d0* first, Elem00bb10d0* last, Elem00bb10d0* dest);
 };
-Elem00bb10d0* __cdecl FUN_00bb0620(Elem00bb10d0*, Elem00bb10d0*, Elem00bb10d0*, Alloc00bb10d0&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
-Elem00bb10d0* Alloc00bb10d0::FUN_00bb10d0(Elem00bb10d0* first, Elem00bb10d0* last, Elem00bb10d0* dest) {
-    return FUN_00bb0620(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
+Elem00bb10d0* __cdecl std__Uninit_move_2(Elem00bb10d0*, Elem00bb10d0*, Elem00bb10d0*, Alloc00bb10d0&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+Elem00bb10d0* Alloc00bb10d0::std_vector__Umove(Elem00bb10d0* first, Elem00bb10d0* last, Elem00bb10d0* dest) {
+    return std__Uninit_move_2(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
 }
 
 }   // namespace f3m_00bb10d0
@@ -13292,7 +13317,7 @@ void List_bb2cb0::FUN_00bb2cb0()
 }   // namespace f3m_00bb2cb0
 
 // @f3 0x00bb5280
-// Proposed name (inferred, medium confidence): std::fill
+// name: inferred, medium confidence: std::fill
 namespace f3m_00bb5280 {
 struct Element00bb5280 {
     unsigned int unk0;
@@ -13310,7 +13335,7 @@ struct Element00bb5280 {
     unsigned int unk30;
     unsigned int unk34;
 };
-void __cdecl FUN_00bb5280(Element00bb5280* first, Element00bb5280* last, const Element00bb5280* value) {
+void __cdecl std_fill_3(Element00bb5280* first, Element00bb5280* last, const Element00bb5280* value) {
     for (; first != last; ++first)
         *first = *value;
 }
@@ -13332,7 +13357,7 @@ std::vector<Element_bb53b0>::iterator Vector_bb53b0::FUN_00bb53b0()
 }   // namespace f3m_00bb53b0
 
 // @f3 0x00bbbf20
-// Proposed name (inferred, medium confidence): std::vector::_Umove
+// name: inferred, medium confidence: std::vector::_Umove
 #include <memory>
 namespace f3m_00bbbf20 {
 struct Elem00bbbf20 {
@@ -13342,11 +13367,11 @@ struct Elem00bbbf20 {
     unsigned int unk0c;
 };
 struct Alloc00bbbf20 {
-    Elem00bbbf20* FUN_00bbbf20(Elem00bbbf20* first, Elem00bbbf20* last, Elem00bbbf20* dest);
+    Elem00bbbf20* std_vector__Umove_3(Elem00bbbf20* first, Elem00bbbf20* last, Elem00bbbf20* dest);
 };
-Elem00bbbf20* __cdecl FUN_00bbbc90(Elem00bbbf20*, Elem00bbbf20*, Elem00bbbf20*, Alloc00bbbf20&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
-Elem00bbbf20* Alloc00bbbf20::FUN_00bbbf20(Elem00bbbf20* first, Elem00bbbf20* last, Elem00bbbf20* dest) {
-    return FUN_00bbbc90(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
+Elem00bbbf20* __cdecl std__Uninit_move_4(Elem00bbbf20*, Elem00bbbf20*, Elem00bbbf20*, Alloc00bbbf20&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+Elem00bbbf20* Alloc00bbbf20::std_vector__Umove_3(Elem00bbbf20* first, Elem00bbbf20* last, Elem00bbbf20* dest) {
+    return std__Uninit_move_4(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
 }
 
 }   // namespace f3m_00bbbf20
@@ -13397,8 +13422,8 @@ struct FUN_00bbdb10_Helper {
     int unk20;
     int unk24;
 
-    void FUN_00bc4b70(int value);
-    void FUN_00bc4b40(float value0, float value1);
+    void CIdvRandom_Reseed(int value);
+    void CIdvRandom_GetUniform(float value0, float value1);
 };
 
 struct FUN_00bbdb10_Obj {
@@ -13415,16 +13440,16 @@ struct FUN_00bbdb10_Obj {
 
     unsigned int unk48;
 
-    void FUN_00bbdb10(int value);
+    void CTreeEngine_SetSeed(int value);
 };
 
 // pdb: CTreeEngine::SetSeed | TreeEngine.obj | fnv360_0822_retail, caller, medium
 // pdb params: nSeed
-void FUN_00bbdb10_Obj::FUN_00bbdb10(int value)
+void FUN_00bbdb10_Obj::CTreeEngine_SetSeed(int value)
 {
     if (value == 0) {
-        helper.FUN_00bc4b70(-1);
-        helper.FUN_00bc4b40(DAT_00dbcbd0, DAT_00e19cbc);
+        helper.CIdvRandom_Reseed(-1);
+        helper.CIdvRandom_GetUniform(DAT_00dbcbd0, DAT_00e19cbc);
         unk48 = FUN_00c00690();
         return;
     }
@@ -13460,11 +13485,11 @@ struct Obj {
     int unk48;
     float unk4c;
     float unk50;
-    void FUN_00bbda20(float& a, float& b) const;
+    void CTreeEngine_GetSize(float& a, float& b) const;
 };
 // pdb: CTreeEngine::GetSize | TreeEngine.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: fSize, fVariance
-void Obj::FUN_00bbda20(float& a, float& b) const
+void Obj::CTreeEngine_GetSize(float& a, float& b) const
 {
     a = unk4c;
     b = unk50;
@@ -13556,7 +13581,7 @@ short* __cdecl FUN_00baf580(const short* first, const short* last, short* dest)
 }   // namespace f3m_00baf580
 
 // @f3 0x00bbab80
-// Proposed name (inferred, medium confidence): std::vector::insert
+// name: inferred, medium confidence: std::vector::insert
 namespace f3m_00bbab80 {
 namespace f3m_00bbab80 {
 struct Elem48 { int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c; };
@@ -13578,7 +13603,7 @@ struct Vec {
     }
     Iter begin() { return mk(first); }
     void FUN_00bba4e0(Iter where, unsigned int n, const Elem48& val);
-    Iter FUN_00bbab80(Iter where, const Elem48& val);
+    Iter std_vector_insert_6(Iter where, const Elem48& val);
 };
 inline int diff(const Iter& a, const Iter& b) {
     if (a.cont == 0 || a.cont != b.cont) FUN_00c01e8b();
@@ -13588,7 +13613,7 @@ inline Iter add(Iter it, int n) {
     if (it.ptr + n > it.cont->last || it.ptr + n < it.cont->first) FUN_00c01e8b();
     it.ptr += n; return it;
 }
-Iter Vec::FUN_00bbab80(Iter where, const Elem48& val)
+Iter Vec::std_vector_insert_6(Iter where, const Elem48& val)
 {
     unsigned int off = size() == 0 ? 0 : diff(where, begin());
     FUN_00bba4e0(where, 1, val);
@@ -13637,10 +13662,10 @@ struct Str {
     union { char buf[16]; char* ptr; };
     unsigned int size;
     unsigned int capacity;
-    Str& FUN_0042eff0(const Str& o, unsigned int pos, unsigned int n);
-    Str(const Str& o) { capacity = 15; size = 0; buf[0] = 0; FUN_0042eff0(o, 0, (unsigned int)-1); }
+    Str& std_basic_string_assign(const Str& o, unsigned int pos, unsigned int n);
+    Str(const Str& o) { capacity = 15; size = 0; buf[0] = 0; std_basic_string_assign(o, 0, (unsigned int)-1); }
     ~Str() { if (capacity >= 16) FUN_00401010(ptr); }
-    Str& operator=(const Str& o) { return FUN_0042eff0(o, 0, (unsigned int)-1); }
+    Str& operator=(const Str& o) { return std_basic_string_assign(o, 0, (unsigned int)-1); }
 };
 struct Obj {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
@@ -13734,14 +13759,14 @@ Iter Vec::FUN_00bbc270(Iter where, const Elem16& val)
 }   // namespace f3m_00bbc270
 
 // @f3 0x00bb98e0
-// Proposed name (inferred, medium confidence): std::vector::_Destroy
+// name: inferred, medium confidence: std::vector::_Destroy
 namespace f3m_00bbad10 {
 
 struct Obj_bb98e0 {
-    void FUN_00bb98e0(void* a, unsigned int b);
+    void std_vector__Destroy_3(void* a, unsigned int b);
 };
 
-void Obj_bb98e0::FUN_00bb98e0(void* a, unsigned int b)
+void Obj_bb98e0::std_vector__Destroy_3(void* a, unsigned int b)
 {
     FUN_00bb8e80(a, *(unsigned int volatile*)&b, (Holder_bbad10*)this, (Holder_bbad10*)b);
 }
@@ -13821,7 +13846,7 @@ Values_bbd2f0* Values_bbd2f0::FUN_00bbd2f0(float a, float b, float c, float d, f
 }   // namespace f3m_00bbd2f0
 
 // @f3 0x00bb50f0
-// Proposed name (inferred, medium confidence): std::_Uninit_copy
+// name: inferred, medium confidence: std::_Uninit_copy
 namespace f3m_00bb50f0 {
 struct Element00bb50f0 {
     unsigned int unk0;
@@ -13839,7 +13864,7 @@ struct Element00bb50f0 {
     unsigned int unk30;
     unsigned int unk34;
 };
-Element00bb50f0* __cdecl FUN_00bb50f0(Element00bb50f0* first, Element00bb50f0* last, Element00bb50f0* output) {
+Element00bb50f0* __cdecl std__Uninit_copy_4(Element00bb50f0* first, Element00bb50f0* last, Element00bb50f0* output) {
     unsigned int address = reinterpret_cast<unsigned int>(output);
     while (first != last) {
         if (address)
@@ -13852,13 +13877,13 @@ Element00bb50f0* __cdecl FUN_00bb50f0(Element00bb50f0* first, Element00bb50f0* l
 }   // namespace f3m_00bb50f0
 
 // @f3 0x00bb52e0
-// Proposed name (inferred, medium confidence): std::_Uninit_fill_n
+// name: inferred, medium confidence: std::_Uninit_fill_n
 namespace f3m_00bb52e0 {
 struct Record_bb52e0 {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
     unsigned int unk1c, unk20, unk24, unk28, unk2c, unk30, unk34;
 };
-void __cdecl FUN_00bb52e0(Record_bb52e0* dest, unsigned int count, const Record_bb52e0& value)
+void __cdecl std__Uninit_fill_n_2(Record_bb52e0* dest, unsigned int count, const Record_bb52e0& value)
 {
     if (count > 0) {
         unsigned int address = (unsigned int)dest;
@@ -13873,7 +13898,7 @@ void __cdecl FUN_00bb52e0(Record_bb52e0* dest, unsigned int count, const Record_
 }   // namespace f3m_00bb52e0
 
 // @f3 0x00bb6290
-// Proposed name (inferred, medium confidence): std::vector<SFrondVertex>::insert
+// name: inferred, medium confidence: std::vector<SFrondVertex>::insert
 namespace f3m_00bb6290 {
 namespace f3_2945 {
 void __cdecl FUN_00c01e8b();
@@ -13892,80 +13917,80 @@ public:
  Element* first;Element* last;Element* endStorage;
  unsigned int size()const{return first==0?0:last-first;}
  Iterator begin(){Element* p=first;if(p>last)FUN_00c01e8b();return Iterator(p,this);}
- void FUN_00bb5950(Iterator,unsigned int,const Element&);
- Iterator FUN_00bb6290(Iterator where,const Element& value);
+ void std_vector__Insert_n_8(Iterator,unsigned int,const Element&);
+ Iterator std_vector_insert_5(Iterator where,const Element& value);
 };
 Iterator& Iterator::operator+=(int n){
  Element* p=current+n;
  if(p>owner->last || p<owner->first)FUN_00c01e8b();
  current=p;return *this;
 }
-Iterator Vector::FUN_00bb6290(Iterator where,const Element& value){
+Iterator Vector::std_vector_insert_5(Iterator where,const Element& value){
  unsigned int offset=size()==0?0:where-begin();
- FUN_00bb5950(where,1,value);
+ std_vector__Insert_n_8(where,1,value);
  return begin()+offset;
 }
 }
 }   // namespace f3m_00bb6290
 
 // @f3 0x00babca0
-// Proposed name (inferred, medium confidence): std::vector<SIdvBranchFlare>::insert
+// name: inferred, medium confidence: std::vector<SIdvBranchFlare>::insert
 #include <vector>
 namespace f3m_00babca0 {
 namespace Task2940 {
 struct Element {int values[6];};
 struct Vector:std::vector<Element> {
- void FUN_00bab8d0(const_iterator,unsigned int,const Element&);
- iterator FUN_00babca0(const_iterator,const Element&);
+ void std_vector__Insert_n_4(const_iterator,unsigned int,const Element&);
+ iterator std_vector_insert_4(const_iterator,const Element&);
 };
-Vector::iterator Vector::FUN_00babca0(const_iterator where,const Element& value){unsigned int offset=size()==0?0:where-begin();FUN_00bab8d0(where,1,value);return begin()+offset;}
+Vector::iterator Vector::std_vector_insert_4(const_iterator where,const Element& value){unsigned int offset=size()==0?0:where-begin();std_vector__Insert_n_4(where,1,value);return begin()+offset;}
 }
 }   // namespace f3m_00babca0
 
 // @f3 0x00babbf0
-// Proposed name (inferred, medium confidence): std::vector<SIdvBranch>::insert
+// name: inferred, medium confidence: std::vector<SIdvBranch>::insert
 #include <vector>
 namespace f3m_00babbf0 {
 struct Rec2941 { int x,y,z; };
 struct Vec2941 : std::vector<Rec2941> {
-    void FUN_00bab620(const_iterator where,unsigned count,const Rec2941& value);
-    iterator FUN_00babbf0(const_iterator where,const Rec2941& value);
+    void std_vector__Insert_n_3(const_iterator where,unsigned count,const Rec2941& value);
+    iterator std_vector_insert_3(const_iterator where,const Rec2941& value);
 };
-Vec2941::iterator Vec2941::FUN_00babbf0(const_iterator where,const Rec2941& value) {
+Vec2941::iterator Vec2941::std_vector_insert_3(const_iterator where,const Rec2941& value) {
     unsigned off=size()==0 ? 0 : where-begin();
-    FUN_00bab620(where,1,value);
+    std_vector__Insert_n_3(where,1,value);
     return begin()+off;
 }
 }   // namespace f3m_00babbf0
 
 // @f3 0x00bafed0
-// Proposed name (inferred, medium confidence): std::vector::_Tidy
+// name: inferred, medium confidence: std::vector::_Tidy
 #include <memory>
 namespace f3m_00bafed0 {
 namespace task2950 {
 struct Element;
-void __cdecl FUN_00baf710(Element*,Element*,std::allocator<Element>&,std::_Nonscalar_ptr_iterator_tag);
+void __cdecl std__Destroy_range(Element*,Element*,std::allocator<Element>&,std::_Nonscalar_ptr_iterator_tag);
 void __cdecl FUN_00401010(void*);
-struct Vector {std::allocator<Element> allocator;Element* first;Element* last;Element* end;void FUN_00bafed0();};
-void Vector::FUN_00bafed0(){if(first){FUN_00baf710(first,last,allocator,std::_Ptr_cat(first,last));FUN_00401010(first);}first=0;last=0;end=0;}
+struct Vector {std::allocator<Element> allocator;Element* first;Element* last;Element* end;void std_vector__Tidy();};
+void Vector::std_vector__Tidy(){if(first){std__Destroy_range(first,last,allocator,std::_Ptr_cat(first,last));FUN_00401010(first);}first=0;last=0;end=0;}
 }
 }   // namespace f3m_00bafed0
 
 // @f3 0x00bb8d10
-// Proposed name (inferred, medium confidence): std::vector::_Tidy
+// name: inferred, medium confidence: std::vector::_Tidy
 #include <memory>
 #include <iterator>
 namespace f3m_00bb8d10 {
 namespace f3_2951 {
 struct Element { unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34; };
-void FUN_00bb5cd0(Element*,Element*,std::allocator<Element>&,std::_Nonscalar_ptr_iterator_tag);
+void std__Destroy_range_2(Element*,Element*,std::allocator<Element>&,std::_Nonscalar_ptr_iterator_tag);
 struct Vector {
  std::allocator<Element> allocator;
  Element* first;Element* last;Element* endStorage;
- void Destroy(Element* start,Element* finish){FUN_00bb5cd0(start,finish,allocator,std::_Ptr_cat(start,finish));}
- void FUN_00bb8d10();
+ void Destroy(Element* start,Element* finish){std__Destroy_range_2(start,finish,allocator,std::_Ptr_cat(start,finish));}
+ void std_vector__Tidy_2();
 };
-void Vector::FUN_00bb8d10(){
+void Vector::std_vector__Tidy_2(){
  if(first){Destroy(first,last);allocator.deallocate(first,endStorage-first);}
  first=0,last=0,endStorage=0;
 }
@@ -13973,7 +13998,7 @@ void Vector::FUN_00bb8d10(){
 }   // namespace f3m_00bb8d10
 
 // @f3 0x00bb9900
-// Proposed name (inferred, medium confidence): std::vector::_Tidy
+// name: inferred, medium confidence: std::vector::_Tidy
 namespace f3m_00bb9900 {
 namespace Task2952 {
 struct Element {int values[12];};
@@ -13983,41 +14008,41 @@ void __cdecl FUN_00bb8e80(Element*,Element*,Alloc&,Nonscalar);
 void __cdecl FUN_00401010(void*);
 inline Nonscalar category(Element*&,Element*&){Nonscalar tag;return tag;}
 inline void destroy(Element* first,Element* last,Alloc& alloc){FUN_00bb8e80(first,last,alloc,category(first,last));}
-struct Vector {Alloc alloc;Element* first;Element* last;Element* end;void FUN_00bb9900();};
-void Vector::FUN_00bb9900(){if(first){destroy(first,last,alloc);FUN_00401010(first);}first=0;last=0;end=0;}
+struct Vector {Alloc alloc;Element* first;Element* last;Element* end;void std_vector__Tidy_3();};
+void Vector::std_vector__Tidy_3(){if(first){destroy(first,last,alloc);FUN_00401010(first);}first=0;last=0;end=0;}
 }
 }   // namespace f3m_00bb9900
 
 // @f3 0x00ba97a0
-// Proposed name (inferred, low confidence): CRotTransform::RotateYZ
+// name: inferred, medium confidence (two separate readings agree): CRotTransform::RotateYZ
 #include <math.h>
 extern const double DAT_00e31f80;
 namespace f3m_00ba97a0 {
 namespace task2961 {
-struct Matrix {float m00,m01,m02,m10,m11,m12,m20,m21,m22;Matrix FUN_00ba9610(const Matrix&);void FUN_00ba97a0(float,float);};
-void Matrix::FUN_00ba97a0(float first,float second){Matrix rotation;float c1=(float)cos((float)(first/DAT_00e31f80));float s1=(float)sin((float)(first/DAT_00e31f80));float c2=(float)cos((float)(second/DAT_00e31f80));float s2=(float)sin((float)(second/DAT_00e31f80));rotation.m00=c1*c2;rotation.m01=c1*s2;rotation.m02=-s1;rotation.m10=-s2;rotation.m11=c2;rotation.m12=0.0f;rotation.m20=s1*c2;rotation.m21=s1*s2;rotation.m22=c1;*this=rotation.FUN_00ba9610(*this);}
+struct Matrix {float m00,m01,m02,m10,m11,m12,m20,m21,m22;Matrix CRotTransform_OperatorMultiply(const Matrix&);void CRotTransform_RotateYZ(float,float);};
+void Matrix::CRotTransform_RotateYZ(float first,float second){Matrix rotation;float c1=(float)cos((float)(first/DAT_00e31f80));float s1=(float)sin((float)(first/DAT_00e31f80));float c2=(float)cos((float)(second/DAT_00e31f80));float s2=(float)sin((float)(second/DAT_00e31f80));rotation.m00=c1*c2;rotation.m01=c1*s2;rotation.m02=-s1;rotation.m10=-s2;rotation.m11=c2;rotation.m12=0.0f;rotation.m20=s1*c2;rotation.m21=s1*s2;rotation.m22=c1;*this=rotation.CRotTransform_OperatorMultiply(*this);}
 }
 }   // namespace f3m_00ba97a0
 
 // @f3 0x00bbc230
-// Proposed name (inferred, medium confidence): std::vector::_Tidy
+// name: inferred, medium confidence: std::vector::_Tidy
 #include <new>
 namespace f3m_00bbc230 {
 struct Element2953;
 struct Alloc2953 {};
 struct DestroyTag2953 {};
-void __cdecl FUN_00bbbc20(Element2953*,Element2953*,Alloc2953&,DestroyTag2953);
+void __cdecl std__Destroy_range_3(Element2953*,Element2953*,Alloc2953&,DestroyTag2953);
 struct Vector2953 {
     Alloc2953 allocator;
     Element2953* first;
     Element2953* last;
     Element2953* end;
-    void FUN_00bbc230();
+    void std_vector__Tidy_4();
 };
-void Vector2953::FUN_00bbc230() {
+void Vector2953::std_vector__Tidy_4() {
     if (first) {
         DestroyTag2953 tag;
-        FUN_00bbbc20(first,last,allocator,tag);
+        std__Destroy_range_3(first,last,allocator,tag);
         ::operator delete(first);
     }
     first=0;last=0;end=0;
@@ -14047,15 +14072,16 @@ FUN_00bbd800::FUN_00bbd800(const char* name):lock(0){
 }   // namespace f3m_00bbd800
 
 // @f3 0x00ba9b00
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 extern double DAT_00dc0770;extern float DAT_01068b40;
 namespace f3m_00ba9b00 {
 namespace task2992 {
 inline float difference(float a,float b){return a-b;}
-struct ParticleFalloff{float unk00,unk04,unk08,unk0c,unk10,unk14;float FUN_00ba9b00(float,float);};
+struct ParticleFalloff{float unk00,unk04,unk08,unk0c,unk10,unk14;float SIdvBranchFlare_Distance(float,float);};
 // pdb: SIdvBranchFlare::Distance | Branch.obj | fnv360_0721_beta, objrun_prop, low
 // pdb params: fInputAngle, fInputProgress
-float ParticleFalloff::FUN_00ba9b00(float a, float b)
+float ParticleFalloff::SIdvBranchFlare_Distance(float a, float b)
 {
     float result2 = 0.0f;
     float loTmp;
@@ -14087,10 +14113,10 @@ float ParticleFalloff::FUN_00ba9b00(float a, float b)
 }   // namespace f3m_00ba9b00
 
 // @f3 0x00bb0340
-// Proposed name (inferred, medium confidence): std::_Copy_opt
+// name: inferred, medium confidence: std::_Copy_opt
 namespace f3m_00bb0340 {
 typedef f3m_00bafd80::fo3_bafd80::UIntVector VectBB;
-VectBB* __cdecl FUN_00bb0340(VectBB* first, VectBB* last, VectBB* dest) {
+VectBB* __cdecl std__Copy_opt(VectBB* first, VectBB* last, VectBB* dest) {
     VectBB* result = dest + (last - first);
     if (first != last) {
         dest = (VectBB*)((unsigned int)dest - (unsigned int)first);
@@ -14180,12 +14206,12 @@ int* FNV_00baeea0_Obj::FUN_00baeea0(unsigned int index)
 }   // namespace f3m_00baeea0
 
 // @f3 0x00bbbc20
-// Proposed name (inferred, medium confidence): std::_Destroy_range
+// name: inferred, medium confidence: std::_Destroy_range
 namespace f3m_00bbbc20 {
 extern "C" void __cdecl FUN_00401010(void*);
 struct ElementBBBC { int allocator; void* first; void* last; void* end; int unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c; };
 struct VectorBBBC { int allocator; ElementBBBC* first; ElementBBBC* last; ElementBBBC* end; };
-void __cdecl FUN_00bbbc20(VectorBBBC* first, VectorBBBC* last) {
+void __cdecl std__Destroy_range_3(VectorBBBC* first, VectorBBBC* last) {
  for (; first != last; ++first) {
   if (first->first) {
    ElementBBBC* end=first->last;
@@ -14219,7 +14245,7 @@ struct Grid {
 struct Resource {
  unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;
  unsigned short unk24,counter;
- void FUN_00bb0850(unsigned int id,unsigned short* indices,unsigned int count);
+ void CIndexedGeometry_AddStrip(unsigned int id,unsigned short* indices,unsigned int count);
 };
 struct Builder {
  Resource* resource;
@@ -14280,7 +14306,7 @@ void Builder::FUN_00bb4cb0(unsigned int level,unsigned int base,Grid* grid) {
    if(row<rows-2) {indices[out]=indices[out-1];++out;}
   }
  }
- resource->FUN_00bb0850(level,indices,count);
+ resource->CIndexedGeometry_AddStrip(level,indices,count);
  ++resource->counter;
 }
 
@@ -14291,81 +14317,81 @@ namespace f3m_00ba1200 {
 struct State1200 {
     int unk00, unk04, unk08, unk0c;
     int unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38;
-    void FUN_00ba1200();
+    void CSpeedTreeRT_SGeometry_SLeaf_Destructor();
 };
 // pdb: CSpeedTreeRT::SGeometry::SLeaf::~SLeaf | SpeedTreeRT.obj | fnv360_0822_retail, objrun, medium
-void State1200::FUN_00ba1200() {
+void State1200::CSpeedTreeRT_SGeometry_SLeaf_Destructor() {
     unk10=0; unk14=0; unk18=0; unk24=0; unk28=0; unk2c=0; unk30=0;
     unk1c=0; unk20=0; unk34=0; unk38=0;
 }
 }   // namespace f3m_00ba1200
 
 // @f3 0x00bb0f70
-// Proposed name (inferred, medium confidence): std::vector::_Ucopy
+// name: inferred, medium confidence: std::vector::_Ucopy
 #include <memory>
 namespace f3m_00bb1460 { namespace vec16_bb1460 {
-Elem16* __cdecl FUN_00bb0250(Elem16*, Elem16*, Elem16*, Vec16&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
-Elem16* Vec16::FUN_00bb0f70(Elem16* first, Elem16* last, Elem16* dest) {
- return FUN_00bb0250(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
+Elem16* __cdecl std__Uninit_copy_3(Elem16*, Elem16*, Elem16*, Vec16&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+Elem16* Vec16::std_vector__Ucopy_5(Elem16* first, Elem16* last, Elem16* dest) {
+ return std__Uninit_copy_3(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
 }
 } }
 
 // @f3 0x00bb5590
-// Proposed name (inferred, medium confidence): std::vector::_Ucopy
+// name: inferred, medium confidence: std::vector::_Ucopy
 #include <memory>
 namespace f3m_00bb5590 {
 struct Entry5590 { unsigned int words[14]; };
-struct Alloc5590 { Entry5590* FUN_00bb5590(Entry5590*, Entry5590*, Entry5590*); };
-Entry5590* __cdecl FUN_00bb50f0(Entry5590*, Entry5590*, Entry5590*, Alloc5590&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
-Entry5590* Alloc5590::FUN_00bb5590(Entry5590* first, Entry5590* last, Entry5590* dest) {
- return FUN_00bb50f0(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
+struct Alloc5590 { Entry5590* std_vector__Ucopy_6(Entry5590*, Entry5590*, Entry5590*); };
+Entry5590* __cdecl std__Uninit_copy_4(Entry5590*, Entry5590*, Entry5590*, Alloc5590&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+Entry5590* Alloc5590::std_vector__Ucopy_6(Entry5590* first, Entry5590* last, Entry5590* dest) {
+ return std__Uninit_copy_4(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
 }
 
 }   // namespace f3m_00bb5590
 
 // @f3 0x00bb98b0
-// Proposed name (inferred, medium confidence): std::vector::_Ucopy
+// name: inferred, medium confidence: std::vector::_Ucopy
 #include <memory>
 namespace f3m_00bb98b0 {
 struct ElemBB98 { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c; ~ElemBB98(); };
-struct VecBB98 { ElemBB98* FUN_00bb98b0(ElemBB98*,ElemBB98*,ElemBB98*); };
-ElemBB98* __cdecl FUN_00bb7020(ElemBB98*,ElemBB98*,ElemBB98*,VecBB98&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
-ElemBB98* VecBB98::FUN_00bb98b0(ElemBB98* first, ElemBB98* last, ElemBB98* dest) {
- return FUN_00bb7020(first,last,dest,*this,std::_Ptr_cat(first,dest),std::_Range_checked_iterator_tag());
+struct VecBB98 { ElemBB98* std_vector__Ucopy_8(ElemBB98*,ElemBB98*,ElemBB98*); };
+ElemBB98* __cdecl std__Uninit_copy_6(ElemBB98*,ElemBB98*,ElemBB98*,VecBB98&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
+ElemBB98* VecBB98::std_vector__Ucopy_8(ElemBB98* first, ElemBB98* last, ElemBB98* dest) {
+ return std__Uninit_copy_6(first,last,dest,*this,std::_Ptr_cat(first,dest),std::_Range_checked_iterator_tag());
 }
 
 }   // namespace f3m_00bb98b0
 
 // @f3 0x00bb9b30
-// Proposed name (inferred, medium confidence): std::vector::_Umove
+// name: inferred, medium confidence: std::vector::_Umove
 #include <memory>
 namespace f3m_00bb9b30 {
 struct Entry9b30 { unsigned int words[4]; };
-struct Alloc9b30 { Entry9b30* FUN_00bb9b30(Entry9b30*, Entry9b30*, Entry9b30*); };
-Entry9b30* __cdecl FUN_00bb8f50(Entry9b30*, Entry9b30*, Entry9b30*, Alloc9b30&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
-Entry9b30* Alloc9b30::FUN_00bb9b30(Entry9b30* first, Entry9b30* last, Entry9b30* dest) {
- return FUN_00bb8f50(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
+struct Alloc9b30 { Entry9b30* std_vector__Umove_2(Entry9b30*, Entry9b30*, Entry9b30*); };
+Entry9b30* __cdecl std__Uninit_move_3(Entry9b30*, Entry9b30*, Entry9b30*, Alloc9b30&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+Entry9b30* Alloc9b30::std_vector__Umove_2(Entry9b30* first, Entry9b30* last, Entry9b30* dest) {
+ return std__Uninit_move_3(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
 }
 
 }   // namespace f3m_00bb9b30
 
 // @f3 0x00bb8e20
-// Proposed name (inferred, medium confidence): std::vector::_Ucopy
+// name: inferred, medium confidence: std::vector::_Ucopy
 #include <memory>
 namespace f3m_00bb8e20 {
 struct ElemBB8 { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28; ~ElemBB8(); };
-struct VecBB8 { ElemBB8* FUN_00bb8e20(ElemBB8*,ElemBB8*,ElemBB8*); };
-ElemBB8* __cdecl FUN_00bb5ef0(ElemBB8*,ElemBB8*,ElemBB8*,VecBB8&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
-ElemBB8* VecBB8::FUN_00bb8e20(ElemBB8* first, ElemBB8* last, ElemBB8* dest) {
- return FUN_00bb5ef0(first,last,dest,*this,std::_Ptr_cat(first,dest),std::_Range_checked_iterator_tag());
+struct VecBB8 { ElemBB8* std_vector__Ucopy_7(ElemBB8*,ElemBB8*,ElemBB8*); };
+ElemBB8* __cdecl std__Uninit_copy_5(ElemBB8*,ElemBB8*,ElemBB8*,VecBB8&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
+ElemBB8* VecBB8::std_vector__Ucopy_7(ElemBB8* first, ElemBB8* last, ElemBB8* dest) {
+ return std__Uninit_copy_5(first,last,dest,*this,std::_Ptr_cat(first,dest),std::_Range_checked_iterator_tag());
 }
 
 }   // namespace f3m_00bb8e20
 
 // @f3 0x00baf6e0
-// Proposed name (inferred, medium confidence): std::vector<unsigned short>::_Ufill
+// name: inferred, medium confidence: std::vector<unsigned short>::_Ufill
 namespace f3m_00baf6e0 {
-unsigned short* __stdcall FUN_00baf6e0(unsigned short* dst, unsigned int count, const unsigned short* src)
+unsigned short* __stdcall std_vector__Ufill_3(unsigned short* dst, unsigned int count, const unsigned short* src)
 {
     unsigned int n = count;
     unsigned short* out = dst;
@@ -14438,7 +14464,7 @@ struct Iterator
 };
 extern "C" void __cdecl FUN_00c01e8b();
 Elem* __cdecl FUN_00bb0300(Elem* first, Elem* last, Elem* dest);
-void __cdecl FUN_00baf710(Elem* first, Elem* last, Alloc& al, NonscalarTag tag);
+void __cdecl std__Destroy_range(Elem* first, Elem* last, Alloc& al, NonscalarTag tag);
 }
 
 struct FUN_00bb0e80_Vector
@@ -14461,7 +14487,7 @@ f3m_00bb0e80::Iterator FUN_00bb0e80_Vector::FUN_00bb0e80(f3m_00bb0e80::Iterator 
     {
         f3m_00bb0e80::Elem* ptr = f3m_00bb0e80::FUN_00bb0300(last.m_pPtr, m_pLast, first.m_pPtr);
         f3m_00bb0e80::NonscalarTag tag;
-        f3m_00bb0e80::FUN_00baf710(ptr, m_pLast, m_kAlval, tag);
+        f3m_00bb0e80::std__Destroy_range(ptr, m_pLast, m_kAlval, tag);
         m_pLast = ptr;
     }
     return first;
@@ -14471,7 +14497,7 @@ f3m_00bb0e80::Iterator FUN_00bb0e80_Vector::FUN_00bb0e80(f3m_00bb0e80::Iterator 
 // @f3 0x00ba1300
 namespace f3m_00ba1300 {
 struct Node {
-    int FUN_00bbda20();
+    int CTreeEngine_GetSize();
 };
 struct Root {
     Node* node;
@@ -14481,7 +14507,7 @@ struct Root {
 // pdb params: fSize, fVariance
 int Root::FUN_00ba1300()
 {
-    return node->FUN_00bbda20();
+    return node->CTreeEngine_GetSize();
 }
 }   // namespace f3m_00ba1300
 
@@ -14503,35 +14529,35 @@ short Outer::FUN_00ba1490()
 }   // namespace f3m_00ba1490
 
 // @f3 0x00bbbf00
-// Proposed name (inferred, medium confidence): std::vector::_Destroy
+// name: inferred, medium confidence: std::vector::_Destroy
 namespace f3m_00bbbf00 {
 namespace f3m_00bbbf00 {
 class Object_bf00;
-void* __cdecl FUN_00bbbc20(void* a_pFirst, unsigned int a_uiSecond, Object_bf00* a_pThis, unsigned int a_uiFourth);
+void* __cdecl std__Destroy_range_3(void* a_pFirst, unsigned int a_uiSecond, Object_bf00* a_pThis, unsigned int a_uiFourth);
 
 class Object_bf00 {
 public:
-    void* FUN_00bbbf00(void* a_pFirst, volatile unsigned int a_uiCount);
+    void* std_vector__Destroy_4(void* a_pFirst, volatile unsigned int a_uiCount);
 };
 
-void* Object_bf00::FUN_00bbbf00(void* a_pFirst, volatile unsigned int a_uiCount) {
-    return FUN_00bbbc20(a_pFirst, a_uiCount, this, a_uiCount);
+void* Object_bf00::std_vector__Destroy_4(void* a_pFirst, volatile unsigned int a_uiCount) {
+    return std__Destroy_range_3(a_pFirst, a_uiCount, this, a_uiCount);
 }
 }
 }   // namespace f3m_00bbbf00
 
 // @f3 0x00bb1fd0
-// Proposed name (inferred, medium confidence): std::vector::resize
+// name: inferred, medium confidence: std::vector::resize
 #include <vector>
 namespace f3m_00bb1fd0 {
 namespace Resize3076 {
 struct Entry { unsigned key; void* memory; unsigned unk08,unk0c; ~Entry(){if(memory) ::operator delete(memory);} };
 struct Vector : std::vector<Entry> {
- void FUN_00bb1730(iterator,unsigned,const Entry&);
+ void std_vector__Insert_n_6(iterator,unsigned,const Entry&);
  iterator FUN_00bb0e80(iterator,iterator);
- void FUN_00bb1fd0(unsigned count,Entry value);
+ void std_vector_resize_3(unsigned count,Entry value);
 };
-void Vector::FUN_00bb1fd0(unsigned count,Entry value) {
+void Vector::std_vector_resize_3(unsigned count,Entry value) {
  if(size()<count) _Insert_n(end(),count-size(),value);
  else if(count<size()) erase(begin()+count,end());
 }
@@ -14727,6 +14753,7 @@ void GroupBuilder::FUN_00bb36a0(unsigned short count, PointVector* input)
 }   // namespace f3m_00bb36a0
 
 // @f3 0x00bac610
+// name: medium confidence, the symbol link and a separate reading agree
 extern float DAT_01068b40;
 extern const double DAT_00e31f80;
 extern const double DAT_00dc8dc8;
@@ -14755,7 +14782,7 @@ struct CreationValues
     float sideways;
 };
 
-struct CreationValuesVector {void FUN_00babe60(CreationValues*);};
+struct CreationValuesVector {void std_vector_push_back_4(CreationValues*);};
 struct CreationSettings
 {
     int unk00;
@@ -14795,13 +14822,13 @@ struct ParticleEmitter
     int unk28;
     int unk2c;
     CreationValuesVector channel;
-    void FUN_00bac610(CreationSettings* settings);
+    void CIdvBranch_ComputeFlareEntries(CreationSettings* settings);
 };
 
 // @fnv 0x00b14ca0
 // pdb: CIdvBranch::ComputeFlareEntries | Branch.obj | fnv360_0721_beta, call_gap, low
 // pdb params: sInfo
-void ParticleEmitter::FUN_00bac610(CreationSettings* settings)
+void ParticleEmitter::CIdvBranch_ComputeFlareEntries(CreationSettings* settings)
 {
     if (settings->count != 0)
     {
@@ -14820,7 +14847,7 @@ void ParticleEmitter::FUN_00bac610(CreationSettings* settings)
             values.vertical = FUN_00b14e90(settings->vertical - settings->verticalRange,
                                            settings->vertical + settings->verticalRange);
             values.sideways = FUN_00b14e90(settings->tilt - settings->sideways, settings->tilt + settings->sideways);
-            channel.FUN_00babe60(&values);
+            channel.std_vector_push_back_4(&values);
         }
     }
 }
@@ -14839,9 +14866,9 @@ struct FUN_00bb0ee0_Obj {
 };
 
 void __cdecl FUN_00c01e8b();
-unsigned int __cdecl FUN_00bb0340(unsigned int value2, unsigned int context,
+unsigned int __cdecl std__Copy_opt(unsigned int value2, unsigned int context,
                                   unsigned int value);
-void __cdecl FUN_00baf710(unsigned int result, unsigned int context,
+void __cdecl std__Destroy_range(unsigned int result, unsigned int context,
                           FUN_00bb0ee0_Obj* self, int* volatile output);
 
 // pdb: std::_Destroy_range<std::allocator<std::vector<unsigned short *,std::allocator<unsigned short *> > > > | IndexedGeometry.obj | fnv360_0721_beta, objopen_prop, low
@@ -14857,8 +14884,8 @@ void __thiscall FUN_00bb0ee0_Obj::FUN_00bb0ee0(int* volatile output,
 
     if (value != value2)
     {
-        unsigned int result = FUN_00bb0340(value2, this->unk08, value);
-        FUN_00baf710(result, this->unk08, this, output);
+        unsigned int result = std__Copy_opt(value2, this->unk08, value);
+        std__Destroy_range(result, this->unk08, this, output);
         this->unk08 = result;
     }
 
@@ -14880,7 +14907,7 @@ struct FUN_00bb8d50_Obj {
 
 extern "C" void __cdecl FUN_00c01e8b();
 extern "C" int __cdecl FUN_00bb6b80(int other, int allocator, int value);
-extern "C" void __cdecl FUN_00bb5cd0(int entry, int allocator, FUN_00bb8d50_Obj* owner, int* output);
+extern "C" void __cdecl std__Destroy_range_2(int entry, int allocator, FUN_00bb8d50_Obj* owner, int* output);
 
 // pdb: std::_Destroy_range<std::allocator<SFrondTexture> > | FrondEngine.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: _First, _Last, _Al, __formal
@@ -14892,7 +14919,7 @@ void __thiscall FUN_00bb8d50_Obj::FUN_00bb8d50(int* volatile output, int key, in
     if (value != other)
     {
         int entry = FUN_00bb6b80(other, unk08, value);
-        FUN_00bb5cd0(entry, unk08, this, output);
+        std__Destroy_range_2(entry, unk08, this, output);
         unk08 = entry;
     }
     int* o = output;
@@ -14926,7 +14953,7 @@ namespace f3m_00babba0 {
 struct LeafClusterBBA0;
 
 void __cdecl FUN_00c01e8b();
-void __cdecl FUN_00bab3f0(LeafClusterBBA0** first, LeafClusterBBA0** last, int count, int flag);
+void __cdecl std__Sort(LeafClusterBBA0** first, LeafClusterBBA0** last, int count, int flag);
 
 struct VectorStorageBBA0 {
     LeafClusterBBA0** first;
@@ -14950,7 +14977,7 @@ void __cdecl FUN_00babba0(VectorStorageBBA0* storage)
         FUN_00c01e8b();
 
     int count = (int)(end - last);
-    FUN_00bab3f0(last, end, count, *(int*)&flag);
+    std__Sort(last, end, count, *(int*)&flag);
 }
 }   // namespace f3m_00babba0
 
@@ -15074,7 +15101,7 @@ struct UIntVector {
  unsigned int size() const {return first==0 ? 0 : last-first;}
  unsigned int capacity() const {return first==0 ? 0 : end-first;}
  Iterator begin() {unsigned int* p=first;if(p>last)FUN_00c01e8b();return Iterator(p,this);}
- void FUN_00ba5630(Iterator where,unsigned int count,const unsigned int& value);
+ void std_vector__Insert_n(Iterator where,unsigned int count,const unsigned int& value);
  Iterator FUN_00ba73e0(Iterator where,const unsigned int& value);
 };
 Iterator& Iterator::operator+=(int n) {
@@ -15084,7 +15111,7 @@ Iterator& Iterator::operator+=(int n) {
 }
 Iterator UIntVector::FUN_00ba73e0(Iterator where,const unsigned int& value) {
  unsigned int offset=size()==0?0:where-begin();
- FUN_00ba5630(where,1,value);
+ std_vector__Insert_n(where,1,value);
  return begin()+offset;
 }
 }   // namespace f3m_00ba73e0
@@ -15114,13 +15141,13 @@ struct FUN_00bb6ab0_Obj {
     Elem* last;
     Elem* endcap;
 
-    void FUN_00bb6290(Iter* out, FUN_00bb6ab0_Obj* al, Elem* where, const Elem* val);
+    void std_vector_insert_5(Iter* out, FUN_00bb6ab0_Obj* al, Elem* where, const Elem* val);
     void FUN_00bb6ab0(const Elem* volatile val);
     unsigned int size() const { return first == 0 ? 0 : (unsigned int)(last - first); }
     unsigned int capacity() const { return first == 0 ? 0 : (unsigned int)(endcap - first); }
 };
 
-void __cdecl FUN_00bb52e0(Elem* dest, unsigned int count, const Elem* val,
+void __cdecl std__Uninit_fill_n_2(Elem* dest, unsigned int count, const Elem* val,
                           FUN_00bb6ab0_Obj* al, const Elem* val2, Tag tag);
 void __cdecl FUN_00c01e8b();
 
@@ -15133,13 +15160,13 @@ void FUN_00bb6ab0_Obj::FUN_00bb6ab0(const Elem* volatile val)
         Elem* d = last;
         Tag t;
         t.c = 0;
-        FUN_00bb52e0(d, 1, val, this, val, t);
+        std__Uninit_fill_n_2(d, 1, val, this, val, t);
         last = d + 1;
     } else {
         Elem* w = last;
         if (first > w)
             FUN_00c01e8b();
-        FUN_00bb6290(&it, this, w, val);
+        std_vector_insert_5(&it, this, w, val);
     }
 }
 }   // namespace f3m_00bb6ab0
@@ -15166,12 +15193,12 @@ public:
     std::vector<std::vector<unsigned short> > m_kWords;
     std::vector<std::vector<unsigned int> > m_kDwords;
 
-    void FUN_00bb0850(unsigned short usIdx, unsigned int uiVal, unsigned short usDelta);
+    void CIndexedGeometry_AddStrip(unsigned short usIdx, unsigned int uiVal, unsigned short usDelta);
 };
 
 // pdb: CIndexedGeometry::AddStrip | IndexedGeometry.obj | fnv360_0721_beta, caller, medium
 // pdb params: nLodLevel, pStrip, nStripLength
-void Owner_bb0850::FUN_00bb0850(unsigned short usIdx, unsigned int uiVal, unsigned short usDelta)
+void Owner_bb0850::CIndexedGeometry_AddStrip(unsigned short usIdx, unsigned int uiVal, unsigned short usDelta)
 {
     m_kWords[usIdx].resize(m_usCount + 1, 0);
     m_kWords[usIdx][m_usCount] = usDelta;
@@ -15182,15 +15209,15 @@ void Owner_bb0850::FUN_00bb0850(unsigned short usIdx, unsigned int uiVal, unsign
 }   // namespace f3m_00bb0850
 
 // @f3 0x00bae170
-// Proposed name (inferred, medium confidence): CRotTransform::RotateX
+// name: inferred, medium confidence: CRotTransform::RotateX
 #include <math.h>
 namespace f3m_00bae170 {
 struct Mat33x {
     float unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20;
     Mat33x MulX(const Mat33x& o) const;
-    void FUN_00bae170(float angle);
+    void CRotTransform_RotateX(float angle);
 };
-void Mat33x::FUN_00bae170(float angle)
+void Mat33x::CRotTransform_RotateX(float angle)
 {
     float r = (float)(angle / DAT_00e31f80);
     float c = cosf(r);
@@ -15204,6 +15231,7 @@ void Mat33x::FUN_00bae170(float angle)
 }   // namespace f3m_00bae170
 
 // @f3 0x00bb2a70
+// name: medium confidence, the symbol link and a separate reading agree
 #include <vector>
 namespace f3m_00bb2a70 {
 
@@ -15217,12 +15245,12 @@ struct FrondGeometryB2a70 {
     std::vector<int> indices28;
     std::vector<std::vector<FrondVertA> > strips38;
     std::vector<std::vector<FrondVertB> > strips48;
-    void FUN_00bb2a70(unsigned short n);
+    void CIndexedGeometry_SetNumLodLevels(unsigned short n);
 };
 
 // pdb: CIndexedGeometry::SetNumLodLevels | IndexedGeometry.obj | fnv360_0822_retail, call_gap, low
 // pdb params: nLevels
-void FrondGeometryB2a70::FUN_00bb2a70(unsigned short n)
+void FrondGeometryB2a70::CIndexedGeometry_SetNumLodLevels(unsigned short n)
 {
     strips38.clear();
     strips48.clear();
@@ -15237,7 +15265,7 @@ void FrondGeometryB2a70::FUN_00bb2a70(unsigned short n)
 }   // namespace f3m_00bb2a70
 
 // @f3 0x00bae4f0
-// Proposed name (inferred, medium confidence): CLightingEngine::ComputeLeafStaticLighting
+// name: inferred, medium confidence: CLightingEngine::ComputeLeafStaticLighting
 #include <vector>
 #include <math.h>
 
@@ -15320,9 +15348,9 @@ struct GameContext
     unsigned int packed14;
     unsigned char alpha18, unk19, unk1a, unk1b;
     Vec3 location;
-    void FUN_00bc5520(float*);
-    void FUN_00bc5570(const Color&,bool);
-    void FUN_00bc5700(int, Vec3*, float);
+    void CBillboardLeaf_GetColor(float*);
+    void CBillboardLeaf_SetColor(const Color&,bool);
+    void CBillboardLeaf_AdjustStaticLighting(int, Vec3*, float);
     float FUN_00b04d40(Vec3*);
 };
 typedef std::vector<GameContext*> Record;
@@ -15362,10 +15390,10 @@ struct Scene
     {
         return blend70;
     }
-    void FUN_00bae4f0(int output, Record* records, int count);
+    void CLightingEngine_ComputeLeafStaticLighting(int output, Record* records, int count);
 };
 // @fnv 0x00b2a210
-void Scene::FUN_00bae4f0(int output, Record* records, int count)
+void Scene::CLightingEngine_ComputeLeafStaticLighting(int output, Record* records, int count)
 {
     if (state38 == 1 && flags74 != 0)
     {
@@ -15377,7 +15405,7 @@ void Scene::FUN_00bae4f0(int output, Record* records, int count)
                 void* location = &(*it)->location;
                 void* rotationW = &(*it)->rotation;
                 Color origin20;
-                (*it)->FUN_00bc5520(&origin20.r);
+                (*it)->CBillboardLeaf_GetColor(&origin20.r);
                 Vec3 best;
                 float maximumW2 = -1.0f;
                 Vec3 result5;
@@ -15428,11 +15456,11 @@ void Scene::FUN_00bae4f0(int output, Record* records, int count)
                                                                                       : result5[2] = result5[2];
                 if ((flags74 & 1) != 0)
                 {
-                    (*it)->FUN_00bc5570((Color&)result5, 0);
+                    (*it)->CBillboardLeaf_SetColor((Color&)result5, 0);
                 }
                 if ((flags74 & 2) != 0)
                 {
-                    (*it)->FUN_00bc5700(output, &best, blend70);
+                    (*it)->CBillboardLeaf_AdjustStaticLighting(output, &best, blend70);
                 }
             }
         }
@@ -15440,9 +15468,9 @@ void Scene::FUN_00bae4f0(int output, Record* records, int count)
 }
 
 // @f3 0x00baa440
-// Proposed name (inferred, medium confidence): std::_Rotate
+// name: inferred, medium confidence: std::_Rotate
 namespace f3m_00baa440 {
-void __cdecl FUN_00baa440(int* _First, int* _Mid, int* _Last)
+void __cdecl std__Rotate(int* _First, int* _Mid, int* _Last)
 {
     int _Shift = _Mid - _First;
     int _Count = _Last - _First;
@@ -15479,8 +15507,8 @@ struct Str {
     union { char buf[16]; char* ptr; };
     unsigned int size;
     unsigned int capacity;
-    Str& FUN_0042eff0(const Str& o, unsigned int pos, unsigned int n);
-    __forceinline Str(const Str& o) { capacity = 15; size = 0; *(volatile char*)&buf[0] = 0; FUN_0042eff0(o, 0, (unsigned int)-1); }
+    Str& std_basic_string_assign(const Str& o, unsigned int pos, unsigned int n);
+    __forceinline Str(const Str& o) { capacity = 15; size = 0; *(volatile char*)&buf[0] = 0; std_basic_string_assign(o, 0, (unsigned int)-1); }
     ~Str() { if (capacity >= 16) FUN_00401010(ptr); }
 };
 struct Obj {
@@ -15550,7 +15578,7 @@ struct Allocator {};
 struct NonScalarTag {};
 struct RangeCheckedTag {};
 template<class T> inline NonScalarTag PointerCategory(T&, T&) { NonScalarTag tag; return tag; }
-void __cdecl FUN_00bb6cd0(Elem*, unsigned, const Elem&, Allocator&, NonScalarTag, RangeCheckedTag);
+void __cdecl std__Uninit_fill_n_5(Elem*, unsigned, const Elem&, Allocator&, NonScalarTag, RangeCheckedTag);
 void __cdecl FUN_00c01e8b();
 
 struct Iter { unsigned int unk00; void* owner; };
@@ -15576,7 +15604,7 @@ void Obj_bbac30::FUN_00bbac30(const Elem* pv)
     unsigned int sz = size();
     if (unk04 != 0 && sz < capacity()) {
         Elem* end = unk08;
-        FUN_00bb6cd0(end, 1, *pv, allocator, PointerCategory(pv, pv), RangeCheckedTag());
+        std__Uninit_fill_n_5(end, 1, *pv, allocator, PointerCategory(pv, pv), RangeCheckedTag());
         unk08 = end + 1;
         return;
     }
@@ -15647,20 +15675,20 @@ template<class T> struct TreeAllocatorReader : std::allocator<T> {
  template<class U> struct rebind { typedef TreeAllocatorReader<U> other; };
  TreeAllocatorReader() throw() {}
  template<class U> TreeAllocatorReader(const TreeAllocatorReader<U>&) throw() {}
- T* allocate(size_t n,const void* =0) { return (T*)DAT_01090a78.FUN_0086b930(n*sizeof(T)); }
- void deallocate(T* p,size_t) { DAT_01090a78.FUN_0086ba60(p); }
+ T* allocate(size_t n,const void* =0) { return (T*)DAT_01090a78.MemoryManager_Allocate(n*sizeof(T)); }
+ void deallocate(T* p,size_t) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 template<class T,class U> bool operator==(const TreeAllocatorReader<T>&,const TreeAllocatorReader<U>&) { return true; }
 template<class T,class U> bool operator!=(const TreeAllocatorReader<T>&,const TreeAllocatorReader<U>&) { return false; }
 typedef std::basic_string<char,std::char_traits<char>,TreeAllocatorReader<char> > ReaderString;
 
 struct Reader {
- int FUN_00ba92d0(); float FUN_00ba92a0(); bool FUN_00ba1a80(); void* CTreeFileAccess_ParseBranchParameter(); ReaderString FUN_00ba9460();
+ int CTreeFileAccess_ParseInt(); float FUN_00ba92a0(); bool FUN_00ba1a80(); void* CTreeFileAccess_ParseBranchParameter(); ReaderString CTreeFileAccess_ParseString();
 };
 struct FUN_00ba37a0 : std::string {
  FUN_00ba37a0() {}
  FUN_00ba37a0(ReaderString s);
- FUN_00ba37a0 FUN_00ba3c00() const;
+ FUN_00ba37a0 CIdvFilename_NoPath() const;
 };
 
 static std::string __cdecl FUN_00bb56f0(const char* fmt, ...) {
@@ -15671,59 +15699,59 @@ struct Record {
  float a,b,c,d;
  Record() : name(),a(.5f),b(1),c(0),d(0) {}
 };
-struct Collection { unsigned unk00,unk04,unk08,unk0C; void FUN_00bb91e0(); void FUN_00bb9cc0(const Record&); };
+struct Collection { unsigned unk00,unk04,unk08,unk0C; void std_vector_clear(); void FUN_00bb9cc0(const Record&); };
 struct Target {
  unsigned unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24;
  int unk28,unk2C,unk30,unk34,unk38; bool unk3C;
  Collection unk40;
  int unk50; float unk54,unk58,unk5C,unk60; int unk64,unk68;
  void FUN_00bb45d0(void*);
- void FUN_00bba060(Reader*);
+ void CFrondEngine_Parse(Reader*);
 };
 // pdb: CFrondEngine::Parse | FrondEngine.obj | fnv360_0822_retail, ustr, medium
 // pdb params: cFile
-void Target::FUN_00bba060(Reader* r) {
- int token=r->FUN_00ba92d0();
+void Target::CFrondEngine_Parse(Reader* r) {
+ int token=r->CTreeFileAccess_ParseInt();
  do {
  switch(token) {
- case 0x32ca: unk38=r->FUN_00ba92d0(); break;
- case 0x32cb: unk28=r->FUN_00ba92d0(); break;
- case 0x32cc: unk2C=r->FUN_00ba92d0(); break;
+ case 0x32ca: unk38=r->CTreeFileAccess_ParseInt(); break;
+ case 0x32cb: unk28=r->CTreeFileAccess_ParseInt(); break;
+ case 0x32cc: unk2C=r->CTreeFileAccess_ParseInt(); break;
  case 0x32cd: FUN_00bb45d0(r->CTreeFileAccess_ParseBranchParameter()); break;
- case 0x32ce: unk34=r->FUN_00ba92d0(); break;
+ case 0x32ce: unk34=r->CTreeFileAccess_ParseInt(); break;
  case 0x32cf: unk3C=r->FUN_00ba1a80(); break;
- case 0x32d1: unk50=r->FUN_00ba92d0(); break;
+ case 0x32d1: unk50=r->CTreeFileAccess_ParseInt(); break;
  case 0x32d2: unk54=r->FUN_00ba92a0(); break;
  case 0x32d3: unk58=r->FUN_00ba92a0(); break;
  case 0x32d4: unk5C=r->FUN_00ba92a0(); break;
  case 0x32d5: unk60=r->FUN_00ba92a0(); break;
  case 0x32d0: {
-  unk40.FUN_00bb91e0();
-  int count=r->FUN_00ba92d0();
+  unk40.std_vector_clear();
+  int count=r->CTreeFileAccess_ParseInt();
   for(int i=0;i<count;++i) {
    Record rec;
-   r->FUN_00ba92d0();
-   token=r->FUN_00ba92d0();
+   r->CTreeFileAccess_ParseInt();
+   token=r->CTreeFileAccess_ParseInt();
    do {
     switch(token) {
-    case 0x36b2: rec.name = r->FUN_00ba9460(); rec.name = rec.name.FUN_00ba3c00(); break;
+    case 0x36b2: rec.name = r->CTreeFileAccess_ParseString(); rec.name = rec.name.CIdvFilename_NoPath(); break;
     case 0x36b3: rec.a=r->FUN_00ba92a0(); break;
     case 0x36b4: rec.b=r->FUN_00ba92a0(); break;
     case 0x36b5: rec.c=r->FUN_00ba92a0(); break;
     case 0x36b6: rec.d=r->FUN_00ba92a0(); break;
     default: throw IdvFileError(FUN_00bb56f0(DAT_00ea7cd0,token),0);
     }
-    token=r->FUN_00ba92d0();
+    token=r->CTreeFileAccess_ParseInt();
    } while(token!=0x36b1);
    unk40.FUN_00bb9cc0(rec);
   }
   break;
  }
- case 0x36b7: unk64=r->FUN_00ba92d0(); break;
- case 0x36b8: unk68=r->FUN_00ba92d0(); break;
+ case 0x36b7: unk64=r->CTreeFileAccess_ParseInt(); break;
+ case 0x36b8: unk68=r->CTreeFileAccess_ParseInt(); break;
  default: throw IdvFileError(FUN_00bb56f0(DAT_00ea7cb0,token),0);
  }
- token=r->FUN_00ba92d0();
+ token=r->CTreeFileAccess_ParseInt();
  } while(token!=0x32c9);
 }
 
@@ -15875,7 +15903,7 @@ struct IntVec
         if (first == 0 || i >= size()) FUN_00c01e8b();
         return first[i];
     }
-    int& FUN_00baa2e0(unsigned int i);
+    int& std_vector_OperatorIndex(unsigned int i);
 };
 
 struct Shared
@@ -15898,7 +15926,7 @@ extern Shared* DAT_011782b0;
 
 struct Random
 {
-    float FUN_00bc4b40(float lo, float hi);
+    float CIdvRandom_GetUniform(float lo, float hi);
 };
 extern Random DAT_011782c1;
 
@@ -15928,7 +15956,7 @@ struct FUN_00bc5370 : FUN_00ba9530
     void SetA(const Vec3& v) {dir=v;}
     void SetB(const Vec3& v) {dir2=v;}
     void SetC(const Vec3& v) {side=v;}
-    void FUN_00bc5570(const Vec3& offset, bool flag);
+    void CBillboardLeaf_SetColor(const Vec3& offset, bool flag);
 };
 
 
@@ -15946,7 +15974,7 @@ FUN_00bc5370::FUN_00bc5370(const Vec3& a, char b, int c, float d, int e):FUN_00b
 struct Emitter
 {
     bool FUN_00ba9e40(Node* a, float b);
-    bool FUN_00baa550(const Vec3& a, int b, ParticleList* list);
+    bool CIdvBranch_RoomForLeaf(const Vec3& a, int b, ParticleList* list);
     void FUN_00bac160(const Vec3& a0, float a1, Node* a2, Vec3* a3, Vec3* a4, float a5, int a6, ParticleList* a7);
 };
 
@@ -15958,30 +15986,30 @@ void Emitter::FUN_00bac160(const Vec3& a0, float a1, Node* a2, Vec3* a3, Vec3* a
     {
         unsigned int i = 0;
         if (DAT_011782e4.size() > 1)
-            i = (unsigned int)DAT_011782c1.FUN_00bc4b40(0.0f, ::FUN_00e09708) % DAT_011782e4.size();
+            i = (unsigned int)DAT_011782c1.CIdvRandom_GetUniform(0.0f, ::FUN_00e09708) % DAT_011782e4.size();
         index = DAT_011782e4[i];
     }
     else
     {
         if (DAT_011782c4.size() > 1)
         {
-            float r = DAT_011782c1.FUN_00bc4b40(0.0f, 1000000.0f);
+            float r = DAT_011782c1.CIdvRandom_GetUniform(0.0f, 1000000.0f);
             unsigned int i = (unsigned int)r % DAT_011782c4.size();
             index = DAT_011782c4[i];
         }
         else if (DAT_011782c4.size() == 0)
             return;
         else
-            index = DAT_011782c4.FUN_00baa2e0(0);
+            index = DAT_011782c4.std_vector_OperatorIndex(0);
     }
     bool ok = true;
     switch (DAT_011782b0->mode)
     {
     case 1:
-        ok = FUN_00baa550(a0, index / 2, &DAT_011782f4);
+        ok = CIdvBranch_RoomForLeaf(a0, index / 2, &DAT_011782f4);
         break;
     case 2:
-        ok = FUN_00baa550(a0, index / 2, a7);
+        ok = CIdvBranch_RoomForLeaf(a0, index / 2, a7);
         break;
     }
     if (!ok) return;
@@ -15993,7 +16021,7 @@ void Emitter::FUN_00bac160(const Vec3& a0, float a1, Node* a2, Vec3* a3, Vec3* a
         t = t * t * t;
         alpha = Blend(t, 1.0f - DAT_011782b0->f4);
     }
-    FUN_00bc5370* p = new FUN_00bc5370(a0, (int)(alpha * 255.0), (int)DAT_011782c1.FUN_00bc4b40(0.0f, 10000.0f) % DAT_011782b0->count38, a5, a6);
+    FUN_00bc5370* p = new FUN_00bc5370(a0, (int)(alpha * 255.0), (int)DAT_011782c1.CIdvRandom_GetUniform(0.0f, 10000.0f) % DAT_011782b0->count38, a5, a6);
     {
         FUN_00bc5370* item = p;
         a7->FUN_00babf00(item);
@@ -16011,9 +16039,9 @@ void Emitter::FUN_00bac160(const Vec3& a0, float a1, Node* a2, Vec3* a3, Vec3* a
     Vec3 side = dir.Cross(dir);
     side.FUN_00ba95b0();
     p->SetC(side);
-    float r = DAT_011782c1.FUN_00bc4b40(-info.f10, info.f10);
+    float r = DAT_011782c1.CIdvRandom_GetUniform(-info.f10, info.f10);
     Vec3 offset(info.f4 + r, info.f8 + r, info.fc + r);
-    p->FUN_00bc5570(offset, true);
+    p->CBillboardLeaf_SetColor(offset, true);
 }
 
 }
@@ -16051,7 +16079,7 @@ namespace f3m_00bb1f50 {
 
 namespace f3m_00bb1f50 {
 struct Loader {
-    void FUN_00bb1670(int source, std::vector<int>& scratch);
+    void std_vector__Construct_n_2(int source, std::vector<int>& scratch);
     Loader* FUN_00bb1f50(int source);
 };
 }
@@ -16059,7 +16087,7 @@ struct Loader {
 f3m_00bb1f50::Loader* f3m_00bb1f50::Loader::FUN_00bb1f50(int source)
 {
     std::vector<int> scratch;
-    FUN_00bb1670(source, scratch);
+    std_vector__Construct_n_2(source, scratch);
     return this;
 }
 }   // namespace f3m_00bb1f50
@@ -16127,12 +16155,12 @@ struct Reader {
         position += 4;
         return *(const float*)&c;
     }
-    Vec3& FUN_00ba9330(Vec3& v);
+    Vec3& CTreeFileAccess_ParseVector3(Vec3& v);
 };
 }
 
 // pdb: CTreeFileAccess::ParseVector3 | FileAccess.obj | fnv360_0822_retail, objrun, medium
-f3m_00ba9330::Vec3& f3m_00ba9330::Reader::FUN_00ba9330(Vec3& v)
+f3m_00ba9330::Vec3& f3m_00ba9330::Reader::CTreeFileAccess_ParseVector3(Vec3& v)
 {
     v.x = v.y = v.z = 0.0f;
     for (int i = 0; i < 3; i++)
@@ -16195,13 +16223,13 @@ namespace f3m_00babe60 {
 struct Elem { int v[6]; };
 // std::vector<Elem>::push_back, written out on a derived class (the library body, VC8 release)
 struct List : std::vector<Elem> {
-    void FUN_00babe60(const Elem& value);
+    void std_vector_push_back_4(const Elem& value);
 };
 }
 
 // pdb: std::vector<SIdvBranchFlare,std::allocator<SIdvBranchFlare> >::push_back | Branch.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: _Val
-void f3m_00babe60::List::FUN_00babe60(const Elem& value)
+void f3m_00babe60::List::std_vector_push_back_4(const Elem& value)
 {
     if (size() < capacity())
         _Mylast = _Ufill(_Mylast, 1, value);
@@ -16211,13 +16239,13 @@ void f3m_00babe60::List::FUN_00babe60(const Elem& value)
 }   // namespace f3m_00babe60
 
 // @f3 0x00bb63e0
-// Proposed name (inferred, medium confidence): std::fill
+// name: inferred, medium confidence: std::fill
 #include <string>
 
 namespace f3m_00bb63e0 {
 struct Heap {
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 // the game's STL allocator (memory manager at 0x1090a78)
@@ -16236,9 +16264,9 @@ public:
     template <class U> Alloc(const Alloc<U>&) {}
     pointer address(reference x) const { return &x; }
     const_pointer address(const_reference x) const { return &x; }
-    pointer allocate(size_type n) { return (pointer)DAT_01090a78.FUN_0086b930(n * sizeof(T)); }
+    pointer allocate(size_type n) { return (pointer)DAT_01090a78.MemoryManager_Allocate(n * sizeof(T)); }
     pointer allocate(size_type n, const void*) { return allocate(n); }
-    void deallocate(pointer p, size_type) { DAT_01090a78.FUN_0086ba60(p); }
+    void deallocate(pointer p, size_type) { DAT_01090a78.MemoryManager_Deallocate(p); }
     void construct(pointer p, const T& v) { ::new ((void*)p) T(v); }
     void destroy(pointer p) { p->~T(); }
     size_type max_size() const { size_type n = (size_type)(-1) / sizeof(T); return 0 < n ? n : 1; }
@@ -16253,7 +16281,7 @@ struct Elem {
 }
 
 // std::_Fill for a {string, 4 floats} element (VC8 xutility body)
-void __cdecl FUN_00bb63e0(f3m_00bb63e0::Elem* first, f3m_00bb63e0::Elem* last, const f3m_00bb63e0::Elem& value)
+void __cdecl std_fill_5(f3m_00bb63e0::Elem* first, f3m_00bb63e0::Elem* last, const f3m_00bb63e0::Elem& value)
 {
     for (; first != last; ++first)
         *first = value;
@@ -16267,8 +16295,8 @@ namespace f3m_00bb0300 {
 namespace f3m_00bb0300 {
 struct Elem {
     int a, b, c, d;
-    Elem& FUN_00bafc60(const Elem& other);   // operator=
-    Elem& operator=(const Elem& other) { return FUN_00bafc60(other); }
+    Elem& std_vector_OperatorAssign(const Elem& other);   // operator=
+    Elem& operator=(const Elem& other) { return std_vector_OperatorAssign(other); }
 };
 }
 
@@ -16306,7 +16334,7 @@ void f3m_00babdc0::List::FUN_00babdc0(const Elem& value)
 }   // namespace f3m_00babdc0
 
 // @f3 0x00bbbaa0
-// Proposed name (inferred, medium confidence): std::vector::push_back
+// name: inferred, medium confidence: std::vector::push_back
 #include <vector>
 namespace f3m_00bbbaa0 {
 
@@ -16314,11 +16342,11 @@ namespace f3m_00bbbaa0 {
 struct Elem { int v[12]; };
 // std::vector<Elem>::push_back, written out on a derived class (the library body, VC8 release)
 struct List : std::vector<Elem> {
-    void FUN_00bbbaa0(const Elem& value);
+    void std_vector_push_back_5(const Elem& value);
 };
 }
 
-void f3m_00bbbaa0::List::FUN_00bbbaa0(const Elem& value)
+void f3m_00bbbaa0::List::std_vector_push_back_5(const Elem& value)
 {
     if (size() < capacity())
         _Mylast = _Ufill(_Mylast, 1, value);
@@ -16334,14 +16362,14 @@ namespace f3m_00bb9980 {
 namespace f3m_00bb9980 {
 struct Elem { int v[11]; Elem(const Elem& o) { for (int i = 0; i < 11; i++) v[i] = o.v[i]; } };
 struct List : std::vector<Elem> {
-    iterator FUN_00bb9980(iterator where, const Elem& value);
+    iterator SFrondTexture_Constructor(iterator where, const Elem& value);
 };
 }
 
 // std::vector::insert(where, value) (VC8 release body)
 // pdb: SFrondTexture::SFrondTexture | FrondEngine.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: __that
-f3m_00bb9980::List::iterator f3m_00bb9980::List::FUN_00bb9980(iterator where, const Elem& value)
+f3m_00bb9980::List::iterator f3m_00bb9980::List::SFrondTexture_Constructor(iterator where, const Elem& value)
 {
     size_type off = size() == 0 ? 0 : where - begin();
     _Insert_n(where, (size_type)1, value);
@@ -16350,19 +16378,19 @@ f3m_00bb9980::List::iterator f3m_00bb9980::List::FUN_00bb9980(iterator where, co
 }   // namespace f3m_00bb9980
 
 // @f3 0x00bb20c0
-// Proposed name (inferred, medium confidence): std::vector::resize
+// name: inferred, medium confidence: std::vector::resize
 #include <vector>
 namespace f3m_00bb20c0 {
 
 namespace f3m_00bb20c0 {
 typedef std::vector<int> Elem;
 struct List : std::vector<Elem> {
-    void FUN_00bb20c0(size_type newSize, Elem value);
+    void std_vector_resize_4(size_type newSize, Elem value);
 };
 }
 
 // std::vector::resize(n, value) (VC8 release body)
-void f3m_00bb20c0::List::FUN_00bb20c0(size_type newSize, Elem value)
+void f3m_00bb20c0::List::std_vector_resize_4(size_type newSize, Elem value)
 {
     if (size() < newSize)
         _Insert_n(end(), newSize - size(), value);
@@ -16378,7 +16406,7 @@ namespace f3m_00bb1ed0 {
 
 namespace f3m_00bb1ed0 {
 struct Loader {
-    void FUN_00bb15b0(int source, std::vector<int>& scratch);
+    void std_vector__Construct_n(int source, std::vector<int>& scratch);
     Loader* FUN_00bb1ed0(int source);
 };
 }
@@ -16386,31 +16414,31 @@ struct Loader {
 f3m_00bb1ed0::Loader* f3m_00bb1ed0::Loader::FUN_00bb1ed0(int source)
 {
     std::vector<int> scratch;
-    FUN_00bb15b0(source, scratch);
+    std_vector__Construct_n(source, scratch);
     return this;
 }
 }   // namespace f3m_00bb1ed0
 
 // @f3 0x00bb0f40
-// Proposed name (inferred, medium confidence): std::vector::_Ucopy
+// name: inferred, medium confidence: std::vector::_Ucopy
 #include <vector>
 namespace f3m_00bb0f40 {
 
 namespace f3m_00bb0f40 {
 struct Elem { int a, b, c, d; Elem(const Elem& o) : a(o.a), b(o.b), c(o.c), d(o.d) {} };
 struct List : std::vector<Elem> {
-    pointer FUN_00bb0f40(const Elem* first, const Elem* last, pointer ptr);
+    pointer std_vector__Ucopy_4(const Elem* first, const Elem* last, pointer ptr);
 };
 }
 
-f3m_00bb0f40::List::pointer f3m_00bb0f40::List::FUN_00bb0f40(const Elem* first, const Elem* last, pointer ptr)
+f3m_00bb0f40::List::pointer f3m_00bb0f40::List::std_vector__Ucopy_4(const Elem* first, const Elem* last, pointer ptr)
 {
     return stdext::unchecked_uninitialized_copy(first, last, ptr, this->_Alval);
 }
 }   // namespace f3m_00bb0f40
 
 // @f3 0x00bb5310
-// Proposed name (inferred, medium confidence): std::_Uninit_fill_n
+// name: inferred, medium confidence: std::_Uninit_fill_n
 #include <vector>
 namespace f3m_00bb5310 {
 
@@ -16419,7 +16447,7 @@ struct Vec2 { int a, b, c; };
 }
 
 // std::_Uninit_fill_n for Vec2 (VC8 xmemory body)
-void __cdecl FUN_00bb5310(f3m_00bb5310::Vec2* first, unsigned int count, const f3m_00bb5310::Vec2& value,
+void __cdecl std__Uninit_fill_n_3(f3m_00bb5310::Vec2* first, unsigned int count, const f3m_00bb5310::Vec2& value,
                           std::allocator<f3m_00bb5310::Vec2>& al, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag)
 {
     f3m_00bb5310::Vec2* next = first;
@@ -16444,12 +16472,12 @@ struct Owner {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     int unk40, unk44;
     std::vector<std::vector<Item*> > lists;   // 0x48
-    void FUN_00bb1100();
+    void CIndexedGeometry_DeleteIndexData();
 };
 }
 
 // pdb: CIndexedGeometry::DeleteIndexData | IndexedGeometry.obj | fnv360_0822_retail, call_seq, medium
-void f3m_00bb1100::Owner::FUN_00bb1100()
+void f3m_00bb1100::Owner::CIndexedGeometry_DeleteIndexData()
 {
     for (unsigned int i = 0; i < lists.size(); i++) {
         for (unsigned int j = 0; j < lists[i].size(); j++) {
@@ -16463,7 +16491,7 @@ void f3m_00bb1100::Owner::FUN_00bb1100()
 }   // namespace f3m_00bb1100
 
 // @f3 0x00bb9140
-// Proposed name (inferred, medium confidence): std::_Make_heap
+// name: inferred, medium confidence: std::_Make_heap
 namespace f3m_00bb9140 {
 namespace f3m_00bb9140 {
 struct FUN_00bb5880 {
@@ -16481,16 +16509,16 @@ struct Element {
     float z, w, v;
     int first, last;
 };
-void __cdecl FUN_00bb6e70(Element* first, int hole, int bottom, Element value, unsigned compare);
+void __cdecl std__Adjust_heap(Element* first, int hole, int bottom, Element value, unsigned compare);
 
 // std::_Make_heap: sift down every parent from the middle to the root
-void __cdecl FUN_00bb9140(Element* first, Element* last, unsigned compare, int*, Element*)
+void __cdecl std__Make_heap(Element* first, Element* last, unsigned compare, int*, Element*)
 {
     int bottom = last - first;
     for (int hole = bottom / 2; 0 < hole;)
     {
         --hole;
-        FUN_00bb6e70(first, hole, bottom, first[hole], compare);
+        std__Adjust_heap(first, hole, bottom, first[hole], compare);
     }
 }
 }
@@ -16552,7 +16580,7 @@ Iter Vec::FUN_00bb9c60(Iter where)
 }   // namespace f3m_00bb9c60
 
 // @f3 0x00ba2a00
-// Proposed name (inferred, medium confidence): CIndexedGeometry::GetNumStrips
+// name: inferred, medium confidence: CIndexedGeometry::GetNumStrips
 namespace f3m_00ba2a00 {
 namespace f3m_00ba2a00 {
 struct Owner {
@@ -16572,9 +16600,9 @@ struct Owner {
     int unk30;
     int unk34;
     std::vector<std::vector<short> > table38;
-    void* FUN_00ba2a00(unsigned short index);
+    void* CIndexedGeometry_GetNumStrips(unsigned short index);
 };
-void* Owner::FUN_00ba2a00(unsigned short index)
+void* Owner::CIndexedGeometry_GetNumStrips(unsigned short index)
 {
     short i = (short)index;
     if (i >= 0 && i < count20 && !table38[i].empty())
@@ -16608,7 +16636,7 @@ struct Query {
     int i2c;
     Query() : f10(0.0f), f14(0.0f), b18(false), f1c(0.0f), f20(0.0f), f24(0.0f), i28(0), i2c(0) {}
 };
-struct Sub { void FUN_00bbbaa0(Query*); };
+struct Sub { void std_vector_push_back_5(Query*); };
 struct Obj {
     int unk00;
     int unk04;
@@ -16619,7 +16647,7 @@ struct Obj {
 void Obj::FUN_00bbbe30()
 {
     Query q;
-    sub.FUN_00bbbaa0(&q);
+    sub.std_vector_push_back_5(&q);
 }
 }
 }   // namespace f3m_00bbbe30
@@ -16657,13 +16685,13 @@ struct Alloc {};
 struct NonscalarTag {};
 struct RangeCheckedTag {};
 
-Elem* __cdecl FUN_00bb0540(Elem* first, Elem* last, Elem* dest, Alloc& al, NonscalarTag, RangeCheckedTag);
+Elem* __cdecl std__Uninit_move(Elem* first, Elem* last, Elem* dest, Alloc& al, NonscalarTag, RangeCheckedTag);
 
 inline NonscalarTag PtrCat(Elem*, Elem*) { NonscalarTag cat; return cat; }
 
 inline Elem* UncheckedCopy(Elem* first, Elem* last, Elem* dest, Alloc& al)
 {
-    return FUN_00bb0540(first, last, dest, al, PtrCat(first, dest), RangeCheckedTag());
+    return std__Uninit_move(first, last, dest, al, PtrCat(first, dest), RangeCheckedTag());
 }
 
 struct Vec : Alloc {
@@ -16728,7 +16756,7 @@ struct FloatMatrix3
         return Vector3(v.z * m02 + (v.y * m01 + v.x * m00), v.z * m12 + (v.y * m11 + v.x * m10),
                        v.z * m22 + (v.y * m21 + v.x * m20));
     }
-    void FUN_00ba9890(float, Vector3);
+    void CRotTransform_RotateAxis(float, Vector3);
     FloatMatrix3() : m00(1), m01(0), m02(0), m10(0), m11(1), m12(0), m20(0), m21(0), m22(1)
     {}
     FloatMatrix3 Multiply(const FloatMatrix3&) const;
@@ -16754,7 +16782,7 @@ struct TransformData
 }
 struct Curve
 {
-    float FUN_00bc2170(float);
+    float CIdvBezierSpline_Evaluate(float);
 };
 struct Config
 {
@@ -16788,7 +16816,7 @@ template <class T> struct ConfigVector
 extern ConfigVector<Config*> DAT_011782d4;
 struct RandomSource
 {
-    float FUN_00bc4b40(float, float);
+    float CIdvRandom_GetUniform(float, float);
 };
 extern RandomSource DAT_011782c1;
 extern Vector3 DAT_01068b44;
@@ -16820,14 +16848,14 @@ void Effect::FUN_00bac830(ParentNode* node, float amount, unsigned int index, co
     Config* profile = DAT_011782d4[index];
     const int samplesCount = 2;
     TransformRecord::TransformData transforms[samplesCount];
-    float distance = profile->GetCurve()->FUN_00bc2170(time) * amount;
+    float distance = profile->GetCurve()->CIdvBezierSpline_Evaluate(time) * amount;
     float step = max_value(distance / profile->count, 0.01f);
-    float randomAngle = DAT_011782c1.FUN_00bc4b40(DAT_00e00d60, DAT_00de7c24);
+    float randomAngle = DAT_011782c1.CIdvRandom_GetUniform(DAT_00e00d60, DAT_00de7c24);
     Vector3 rotated = rotation.TransformVector(axis);
     TransformRecord::TransformData* from = &transforms[0];
     from->position = position;
     from->rotation = rotation;
-    from->rotation.FUN_00ba9890(randomAngle, rotated);
+    from->rotation.CRotTransform_RotateAxis(randomAngle, rotated);
     from->rotation.FUN_00ba9700(DAT_00e05de4);
     Vector3 forward = DAT_01068b44.FUN_00b12890(from->rotation);
     from->direction = forward;
@@ -16908,7 +16936,7 @@ FUN_00bb0700::FUN_00bb0700(void* s, unsigned char k) : Header(s,k) { try { } cat
 }   // namespace f3m_00bb0700
 
 // @f3 0x00bbd770
-// Proposed name (inferred, medium confidence): std::runtime_error::~runtime_error
+// name: inferred, medium confidence: std::runtime_error::~runtime_error
 namespace f3m_00bbd770 {
 extern char off_00ea7084;                 // value ORIG stores at +0x00
 
@@ -16920,13 +16948,13 @@ struct BBD {                              // +00 slot, +10 ptr/flag (union), +20
     unsigned int field20;                 // 0x20
     unsigned int capacity;                // 0x24
 
-    void FUN_00bbd770();
+    void std_runtime_error_Destructor();
     void FUN_00c01af5();                  // member: ecx = this (ORIG tail-jumps into it)
 };
 
 void FUN_00401010(void* p);               // cdecl free-style call (push / call / add esp, 4)
 
-void BBD::FUN_00bbd770() {
+void BBD::std_runtime_error_Destructor() {
     unsigned int* cap = &capacity;      // address escapes: defeats the optimizer's reordering
     slot0 = (unsigned int)&off_00ea7084;
 
@@ -16965,17 +16993,17 @@ PtrVec::iterator PtrVec::FUN_00baffd0(iterator _Where, unsigned int* const& _Val
 }   // namespace f3m_00baffd0
 
 // @f3 0x00bb9830
-// Proposed name (inferred, medium confidence): std::_Insertion_sort
+// name: inferred, medium confidence: std::_Insertion_sort
 // TARGET: 0x00bb9830
 namespace f3m_00bba8a0 {
 namespace SortBBA {
 
-void __cdecl FUN_00bb6850(Element* first, Element* middle, Element* last, int value0, int value1);
+void __cdecl std__Rotate_2(Element* first, Element* middle, Element* last, int value0, int value1);
 
 inline void Rotate(Element* first, Element* mid, Element* last)
 {
     if (first != mid && mid != last)
-        FUN_00bb6850(first, mid, last, 0, 0);
+        std__Rotate_2(first, mid, last, 0, 0);
 }
 
 inline bool Pred(const Element& a, const Element& b)
@@ -16983,7 +17011,7 @@ inline bool Pred(const Element& a, const Element& b)
     return *reinterpret_cast<const float*>(&a.unk24) > *reinterpret_cast<const float*>(&b.unk24);
 }
 
-void __cdecl FUN_00bb9830(Element* first, Element* last, Compare compare)
+void __cdecl std__Insertion_sort(Element* first, Element* last, Compare compare)
 {
     if (first != last)
         for (Element* next = first; ++next != last; )
@@ -17009,7 +17037,7 @@ void __cdecl FUN_00bb9830(Element* first, Element* last, Compare compare)
 }
 
 // @f3 0x00bb9ba0
-// Proposed name (inferred, medium confidence): std::_Sort_heap
+// name: inferred, medium confidence: std::_Sort_heap
 namespace f3m_00bb9ba0 {
 namespace work_bb9ba0 {
 
@@ -17030,11 +17058,11 @@ struct Element {
     int first, last;
 };
 
-void __cdecl FUN_00bb70c0(Element* first, Element* last, Element* dest, Element val, unsigned compare, int* dist);
+void __cdecl std__Pop_heap(Element* first, Element* last, Element* dest, Element val, unsigned compare, int* dist);
 
 __forceinline void PopHeap0(Element* first, Element* last, unsigned compare, Element*)
 {
-    FUN_00bb70c0(first, last - 1, last - 1, Element(*(last - 1)), compare, 0);
+    std__Pop_heap(first, last - 1, last - 1, Element(*(last - 1)), compare, 0);
 }
 
 __forceinline void PopHeap(Element* first, Element* last, unsigned compare)
@@ -17043,7 +17071,7 @@ __forceinline void PopHeap(Element* first, Element* last, unsigned compare)
         PopHeap0(first, last, compare, 0);
 }
 
-void __cdecl FUN_00bb9ba0(Element* first, Element* last, unsigned compare)
+void __cdecl std__Sort_heap(Element* first, Element* last, unsigned compare)
 {
     for (; 1 < last - first; --last)
         PopHeap(first, last, compare);
@@ -17053,6 +17081,7 @@ void __cdecl FUN_00bb9ba0(Element* first, Element* last, unsigned compare)
 }   // namespace f3m_00bb9ba0
 
 // @f3 0x00ba9ed0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00ba9ed0 {
 namespace work_ba9ed0 {
 
@@ -17085,11 +17114,11 @@ struct Ctx00ba9ed0 {
     int unk20, unk24;
     float sum;
 
-    void FUN_00ba9ed0();
+    void CIdvBranch_ComputeVolume();
 };
 
 // pdb: CIdvBranch::ComputeVolume | Branch.obj | fnv360_0822_retail, call_gap, low
-void Ctx00ba9ed0::FUN_00ba9ed0()
+void Ctx00ba9ed0::CIdvBranch_ComputeVolume()
 {
     if (this->elems != 0) {
         if (this->count > 1) {
@@ -17111,17 +17140,17 @@ void Ctx00ba9ed0::FUN_00ba9ed0()
 }   // namespace f3m_00ba9ed0
 
 // @f3 0x00bae210
-// Proposed name (inferred, medium confidence): CRotTransform::RotateY
+// name: inferred, medium confidence: CRotTransform::RotateY
 #include <math.h>
 extern double FUN_00e31f80;
 namespace f3m_00bae210 {
 namespace work_bae210 {
 struct Mat33z {
     float unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20;
-    Mat33z FUN_00ba9610(const Mat33z& o) const;
-    void FUN_00bae210(float angle);
+    Mat33z CRotTransform_OperatorMultiply(const Mat33z& o) const;
+    void CRotTransform_RotateY(float angle);
 };
-void Mat33z::FUN_00bae210(float angle)
+void Mat33z::CRotTransform_RotateY(float angle)
 {
     float r = (float)(angle / FUN_00e31f80);
     float c = cosf(r);
@@ -17130,13 +17159,13 @@ void Mat33z::FUN_00bae210(float angle)
     m.unk00 = c; m.unk04 = s; m.unk08 = 0.0f;
     m.unk0C = -s; m.unk10 = c; m.unk14 = 0.0f;
     m.unk18 = 0.0f; m.unk1C = 0.0f; m.unk20 = 1.0f;
-    *this = m.FUN_00ba9610(*this);
+    *this = m.CRotTransform_OperatorMultiply(*this);
 }
 }
 }   // namespace f3m_00bae210
 
 // @f3 0x00bbd400
-// Proposed name (inferred, low confidence): CVec::operator+
+// name: inferred, medium confidence (two separate readings agree): CVec::operator+
 namespace f3m_00bbd400 {
 struct VectorData {
     float data[5];
@@ -17156,10 +17185,10 @@ struct VectorData {
     VectorData(int n) {
         init(n);
     }
-    VectorData FUN_00bbd400(const VectorData& rhs) const;
+    VectorData CVec_OperatorAdd(const VectorData& rhs) const;
 };
 
-VectorData VectorData::FUN_00bbd400(const VectorData& rhs) const
+VectorData VectorData::CVec_OperatorAdd(const VectorData& rhs) const
 {
     VectorData result(count < rhs.count ? count : rhs.count);
     for (int i = 0; i < count; ++i)
@@ -17190,26 +17219,26 @@ struct Object00bb0d80 {
     std::vector<float> vecFloat;
     std::vector<char> vecChar;
 
-    void FUN_00bb0a70(float* point, int index);
+    void CIndexedGeometry_AddVertexTexCoord0(float* point, int index);
     void FUN_00bb0d80(char key, float* values);
 };
 
-bool __cdecl FUN_00ba1920();
+bool __cdecl CSpeedTreeRT_GetTextureFlip();
 
 void Object00bb0d80::FUN_00bb0d80(char key, float* values) {
     if (key == vecChar[unk22]) {
         float point[2];
         point[0] = Lerp(values[2], values[0], vecFloat[unk22 * 2]);
         point[1] = Lerp(values[5], values[1], vecFloat[unk22 * 2 + 1]);
-        if (FUN_00ba1920())
+        if (CSpeedTreeRT_GetTextureFlip())
             point[1] = -point[1];
-        FUN_00bb0a70(point, -1);
+        CIndexedGeometry_AddVertexTexCoord0(point, -1);
     }
 }
 }   // namespace f3m_00bb0d80
 
 // @f3 0x00bbd5c0
-// Proposed name (inferred, low confidence): CVec::operator*
+// name: inferred, medium confidence (two separate readings agree): CVec::operator*
 namespace f3m_00bbd5c0 {
 struct Vec5 {
     float v[5];
@@ -17226,10 +17255,10 @@ struct Vec5 {
         count = n;
     }
 
-    Vec5 FUN_00bbd5c0(float scale);
+    Vec5 CVec_OperatorMultiply(float scale);
 };
 
-Vec5 Vec5::FUN_00bbd5c0(float scale)
+Vec5 Vec5::CVec_OperatorMultiply(float scale)
 {
     Vec5 result(count);
     for (int i = 0; i < count; ++i) {
@@ -17258,20 +17287,20 @@ struct S00ba53b0_Owner {
     S00ba53b0_Leaf* mesh4C;
     unsigned int unk50,unk54,unk58,unk5C,unk60,unk64,unk68;
     bool flag6C,flag6D;
-    void FUN_00ba53b0(TreeReader1541*);
+    void CSpeedTreeRT_ParseSupplementalTexCoordInfo(TreeReader1541*);
 };
 }
 // pdb: CSpeedTreeRT::ParseSupplementalTexCoordInfo | SpeedTreeRT.obj | fnv360_0822_retail, ustr_rel, medium
 // pdb params: pFile
-void S00ba53b0_ns::S00ba53b0_Owner::FUN_00ba53b0(TreeReader1541* reader)
+void S00ba53b0_ns::S00ba53b0_Owner::CSpeedTreeRT_ParseSupplementalTexCoordInfo(TreeReader1541* reader)
 {
     if(mesh4C) {
-        int tag=reader->FUN_00ba92d0();
+        int tag=reader->CTreeFileAccess_ParseInt();
         do {
             switch(tag) {
             case 0x4e22: {
-                TreePath1541 path(reader->FUN_00ba9460());
-                mesh4C->name18=path.FUN_00ba3c00();
+                TreePath1541 path(reader->CTreeFileAccess_ParseString());
+                mesh4C->name18=path.CIdvFilename_NoPath();
                 break;
             }
             case 0x4e23:
@@ -17287,16 +17316,17 @@ void S00ba53b0_ns::S00ba53b0_Owner::FUN_00ba53b0(TreeReader1541* reader)
                 throw IdvFileError("malformed texture coord info",0);
             }
             if(reader->FUN_00ba1ab0()) throw IdvFileError("premature end of file reached parsing texture coordinate info",0);
-            tag=reader->FUN_00ba92d0();
+            tag=reader->CTreeFileAccess_ParseInt();
         } while(tag!=0x4e21);
     }
 }
 }   // namespace f3m_00ba53b0
 
 // @f3 0x00baf220
+// name: medium confidence, the symbol link and a separate reading agree
 #include <vector>
 
-void* __cdecl FUN_00401000(unsigned int size);
+void* __cdecl OperatorNew(unsigned int size);
 
 namespace f3m_00baf220 {
 
@@ -17362,19 +17392,19 @@ struct S00baf220_Leaves
             return (unsigned short)lists[group].size();
         return 0;
     }
-    bool FUN_00baf220(short group);
+    bool CIndexedGeometry_ComputeWindEffect(short group);
 };
 
 // pdb: CIndexedGeometry::ComputeWindEffect | IndexedGeometry.obj | fnv360_0822_retail, call_gap, low
 // pdb params: nLodLevel
-bool S00baf220_Leaves::FUN_00baf220(short group)
+bool S00baf220_Leaves::CIndexedGeometry_ComputeWindEffect(short group)
 {
     bool ok = false;
     if (!computed)
     {
         unsigned short count = (unsigned short)(positions.size() / 3);
         if (!flags)
-            flags = (unsigned char*)FUN_00401000(count);
+            flags = (unsigned char*)OperatorNew(count);
         for (int k = 0; k < count; ++k)
             flags[k] = 0;
 
@@ -17413,11 +17443,11 @@ bool S00baf220_Leaves::FUN_00baf220(short group)
 }
 
 // @f3 0x00baf5b0
-// Proposed name (inferred, medium confidence): std::fill
+// name: inferred, medium confidence: std::fill
 namespace f3m_00baf5b0 {
 // Fills a range with one 16-bit value read once per element.
 
-void __cdecl FUN_00baf5b0(unsigned short* pDest, unsigned short* pEnd, unsigned short* pSrc)
+void __cdecl std_fill(unsigned short* pDest, unsigned short* pEnd, unsigned short* pSrc)
 {
     while (pDest != pEnd)
     {
@@ -17620,7 +17650,7 @@ using namespace f3m_00ba0ec0;
 // pdb: bi_windup | trees.obj | fnv360_0822_retail, call_dedup, low, conflict (skyrim: copy_block)
 static void FUN_00ba07d0(deflate_state *s, charf *buf, unsigned len, int header)
 {
-    FUN_00ba0750(s);
+    bi_windup(s);
     s->last_eob_len = 8;
 
     if (header) {
@@ -17641,7 +17671,7 @@ void caller_of_FUN_00ba07d0()
 }   // namespace f3m_00ba07d0
 
 // @f3 0x00baa3e0
-// Proposed name (inferred, medium confidence): std::_Push_heap
+// name: inferred, medium confidence: std::_Push_heap
 namespace f3m_00baa3e0 {
 namespace ns_baa3e0 {
 struct Node {
@@ -17650,7 +17680,7 @@ struct Node {
     int unk20; int unk24; int unk28;
     float key;
 };
-void __cdecl FUN_00baa3e0(Node** heap, int i, int lo, Node* item)
+void __cdecl std__Push_heap(Node** heap, int i, int lo, Node* item)
 {
     int parent = (i - 1) / 2;
     while (lo < i && heap[parent]->key > item->key)
@@ -17667,7 +17697,7 @@ void __cdecl FUN_00baa3e0(Node** heap, int i, int lo, Node* item)
 // @f3 0x00bbdc40
 namespace f3m_00bbdc40 {
 namespace ns_bbdc40 {
-int __cdecl FUN_004b20a0(const char* first1, const char* first2, unsigned int count);
+int __cdecl std_char_traits_compare(const char* first1, const char* first2, unsigned int count);
 void __cdecl FUN_00bff0b2();
 struct String
 {
@@ -17693,7 +17723,7 @@ int String::FUN_00bbdc40(unsigned int off, unsigned int n0, const char* ptr, uns
         FUN_00bff0b2();
     if (size - off < n0)
         n0 = size - off;
-    unsigned int ans = FUN_004b20a0(Myptr() + off, ptr, n0 < count ? n0 : count);
+    unsigned int ans = std_char_traits_compare(Myptr() + off, ptr, n0 < count ? n0 : count);
     return ans != 0 ? (int)ans : n0 < count ? -1 : n0 == count ? 0 : +1;
 }
 }
@@ -17758,11 +17788,11 @@ struct Vector
     {
         DestroyRange(first, last, al);
     }
-    Iterator FUN_00bb9d60(Iterator first, Iterator last);
+    Iterator std_vector__Reserve_2(Iterator first, Iterator last);
 };
 // pdb: std::vector<std::vector<float,std::allocator<float> >,std::allocator<std::vector<float,std::allocator<float> > > >::_Reserve | FrondEngine.obj | fnv360_0721_beta, objrun, medium
 // pdb params: _Count
-Iterator Vector::FUN_00bb9d60(Iterator first, Iterator last)
+Iterator Vector::std_vector__Reserve_2(Iterator first, Iterator last)
 {
     if (first != last)
     {
@@ -17782,7 +17812,7 @@ struct Guide {unsigned FUN_00bb4600();};
 struct Geometry {
  unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;
  unsigned short unk24,count;
- void FUN_00bb0850(unsigned,unsigned short*,unsigned short);
+ void CIndexedGeometry_AddStrip(unsigned,unsigned short*,unsigned short);
 };
 struct Engine {
  Geometry* geometry;unsigned unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,blades;
@@ -17797,7 +17827,7 @@ void Engine::FUN_00bb4bf0(unsigned level,int start,Guide& guide){
    unsigned short* indices=new unsigned short[count];
    for(unsigned i=0;i<guide.FUN_00bb4600()*2;++i)
     indices[i]=(unsigned short)(start+guide.FUN_00bb4600()*blade*2+i);
-   geometry->FUN_00bb0850(level,indices,count);
+   geometry->CIndexedGeometry_AddStrip(level,indices,count);
    ++geometry->count;
   }
  }
@@ -17806,14 +17836,14 @@ void Engine::FUN_00bb4bf0(unsigned level,int start,Guide& guide){
 }   // namespace f3m_00bb4bf0
 
 // @f3 0x00bafbd0
-// Proposed name (inferred, medium confidence): std::vector::vector
+// name: inferred, medium confidence: std::vector::vector
 #include <vector>
 namespace f3m_00bafbd0 {
 namespace match637 {
 struct Vector : std::vector<unsigned short> {
- Vector* FUN_00bafbd0(const Vector& other);
+ Vector* std_vector_Constructor(const Vector& other);
 };
-Vector* Vector::FUN_00bafbd0(const Vector& other){
+Vector* Vector::std_vector_Constructor(const Vector& other){
  if(_Buy(other.size()))_Mylast=_Ucopy(other.begin(),other.end(),_Myfirst);
  return this;
 }
@@ -17821,7 +17851,7 @@ Vector* Vector::FUN_00bafbd0(const Vector& other){
 }   // namespace f3m_00bafbd0
 
 // @f3 0x00bbd4e0
-// Proposed name (inferred, low confidence): CVec::operator-
+// name: inferred, medium confidence (two separate readings agree): CVec::operator-
 namespace f3m_00bbd4e0 {
 namespace match638b {
 struct VectorData {
@@ -17842,10 +17872,10 @@ struct VectorData {
     VectorData(int n) {
         init(n);
     }
-    VectorData FUN_00bbd4e0(const VectorData& rhs) const;
+    VectorData CVec_OperatorSubtract(const VectorData& rhs) const;
 };
 
-VectorData VectorData::FUN_00bbd4e0(const VectorData& rhs) const
+VectorData VectorData::CVec_OperatorSubtract(const VectorData& rhs) const
 {
     VectorData result(count < rhs.count ? count : rhs.count);
     for (int i = 0; i < count; ++i)
@@ -17893,18 +17923,18 @@ struct S00bb3390_Wind
     unsigned short count;
     unsigned short unk2a;
     LeafEntry* entries;
-    void FUN_00bb31b0(unsigned short usLod);
-    void FUN_00bb3390(TreeGeometry* out, unsigned short index, float a, float b, float t);
+    void CLeafGeometry_ComputeWindEffect(unsigned short usLod);
+    void CLeafGeometry_Update(TreeGeometry* out, unsigned short index, float a, float b, float t);
 };
 // pdb: CLeafGeometry::Update | LeafGeometry.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: sGeometry, usLodLevel, fAzimuth, fPitch, fSizeIncreaseFactor
-void S00bb3390_Wind::FUN_00bb3390(TreeGeometry* out, unsigned short index, float, float, float t)
+void S00bb3390_Wind::CLeafGeometry_Update(TreeGeometry* out, unsigned short index, float, float, float t)
 {
     if (entries && index < count && blocks && centers && sizes && runtime && p0c) {
         LeafEntry* entry = &entries[index];
         if (!entry->computed) {
             if (runtime->mode == 1)
-                FUN_00bb31b0(index);
+                CLeafGeometry_ComputeWindEffect(index);
             float scale = 1.0f;
             if (index > 0)
                 scale = index * t + 1.0;
@@ -17952,8 +17982,8 @@ struct ElemA;
 struct ElemB;
 struct ElemC;
 void __cdecl FUN_00bb8e80(ElemA* first, ElemA* last, Alloc& al, Tag tag) throw();
-void __cdecl FUN_00bbbc20(ElemB* first, ElemB* last, Alloc& al, Tag tag) throw();
-void __cdecl FUN_00bb5cd0(ElemC* first, ElemC* last, Alloc& al, Tag tag) throw();
+void __cdecl std__Destroy_range_3(ElemB* first, ElemB* last, Alloc& al, Tag tag) throw();
+void __cdecl std__Destroy_range_2(ElemC* first, ElemC* last, Alloc& al, Tag tag) throw();
 void __cdecl FUN_00401010(void* p) throw();
 
 template <class E, void (__cdecl* Destroy)(E*, E*, Alloc&, Tag) throw()>
@@ -17983,14 +18013,14 @@ struct TreeData {
     int unk00;
     int unk04;
     Vec<ElemA, FUN_00bb8e80> vec08;
-    Vec<ElemB, FUN_00bbbc20> vec18;
+    Vec<ElemB, std__Destroy_range_3> vec18;
     int unk28;
     int unk2C;
     Child* child;
     int unk34;
     int unk38;
     int unk3C;
-    Vec<ElemC, FUN_00bb5cd0> vec40;
+    Vec<ElemC, std__Destroy_range_2> vec40;
     ~TreeData();
 };
 
@@ -18013,7 +18043,7 @@ extern std::vector<void*> DAT_011782d4;
 namespace f3m_00bab300 {
 // pdb: CIdvBranch::BuildBranchVector | Branch.obj | fnv360_0721_retail, objrun, medium
 // pdb params: vAllBranches
-void __cdecl FUN_00bab300()
+void __cdecl CIdvBranch_BuildBranchVector()
 {
     DAT_011782d4.clear();
 }
@@ -18030,8 +18060,8 @@ struct TreeAlloc70 : std::allocator<T> {
     template<class U> struct rebind { typedef TreeAlloc70<U> other; };
     TreeAlloc70() throw() {}
     template<class U> TreeAlloc70(const TreeAlloc70<U>&) throw() {}
-    T* allocate(size_t n, const void* = 0) { return (T*)DAT_01090a78.FUN_0086b930(n * sizeof(T)); }
-    void deallocate(T* p, size_t) { DAT_01090a78.FUN_0086ba60(p); }
+    T* allocate(size_t n, const void* = 0) { return (T*)DAT_01090a78.MemoryManager_Allocate(n * sizeof(T)); }
+    void deallocate(T* p, size_t) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 template<class T, class U> inline bool operator==(const TreeAlloc70<T>&, const TreeAlloc70<U>&) { return true; }
 template<class T, class U> inline bool operator!=(const TreeAlloc70<T>&, const TreeAlloc70<U>&) { return false; }
@@ -18041,15 +18071,15 @@ typedef std::basic_string<char, std::char_traits<char>, TreeAlloc70<char> > Read
 struct FUN_00ba37a0 : std::string {
     FUN_00ba37a0() {}
     FUN_00ba37a0(ReaderString70 s);
-    FUN_00ba37a0 FUN_00ba3c00() const;
+    FUN_00ba37a0 CIdvFilename_NoPath() const;
 };
 
 struct BinaryReader70 {
     unsigned int offset;
     std::vector<char> data;
-    int FUN_00ba92d0();
+    int CTreeFileAccess_ParseInt();
     float FUN_00ba92a0();
-    ReaderString70 FUN_00ba9460();
+    ReaderString70 CTreeFileAccess_ParseString();
     bool ParseBool() { return data[offset++] != 0; }
 };
 
@@ -18071,26 +18101,26 @@ struct GeneralTreeLoader70 {
     float f50;
 
     void CTreeEngine_ParseBranchInfo(BinaryReader70*);
-    void FUN_00bbdb10(int);
-    void FUN_00bbfd70(BinaryReader70* reader);
+    void CTreeEngine_SetSeed(int);
+    void CTreeEngine_ParseTreeInfo(BinaryReader70* reader);
 };
 
 // pdb: CTreeEngine::ParseTreeInfo | TreeEngine.obj | fnv360_0822_retail, ustr, medium
 // pdb params: cFile
-void GeneralTreeLoader70::FUN_00bbfd70(BinaryReader70* reader)
+void GeneralTreeLoader70::CTreeEngine_ParseTreeInfo(BinaryReader70* reader)
 {
-    int token = reader->FUN_00ba92d0();
+    int token = reader->CTreeFileAccess_ParseInt();
     do {
         switch (token) {
         case 1014:
             CTreeEngine_ParseBranchInfo(reader);
             break;
         case 2000:
-            textureName = reader->FUN_00ba9460();
-            textureName = textureName.FUN_00ba3c00();
+            textureName = reader->CTreeFileAccess_ParseString();
+            textureName = textureName.CIdvFilename_NoPath();
             break;
         case 2005:
-            FUN_00bbdb10(reader->FUN_00ba92d0());
+            CTreeEngine_SetSeed(reader->CTreeFileAccess_ParseInt());
             break;
         case 2003:
             f44 = reader->FUN_00ba92a0();
@@ -18099,7 +18129,7 @@ void GeneralTreeLoader70::FUN_00bbfd70(BinaryReader70* reader)
             f40 = reader->FUN_00ba92a0();
             break;
         case 2004:
-            reader->FUN_00ba92d0();
+            reader->CTreeFileAccess_ParseInt();
             break;
         case 2002:
             reader->ParseBool();
@@ -18113,12 +18143,13 @@ void GeneralTreeLoader70::FUN_00bbfd70(BinaryReader70* reader)
         default:
             throw IdvFileError("malformed general tree information", false);
         }
-        token = reader->FUN_00ba92d0();
+        token = reader->CTreeFileAccess_ParseInt();
     } while (token != 1003);
 }
 }   // namespace f3m_00bbfd70
 
 // @f3 0x00ba9fe0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace f3m_00ba9fe0 {
 
@@ -18173,12 +18204,12 @@ struct Branch_ba9fe0
     unsigned short unk22;
     int firstVertex;
 
-    void FUN_00ba9fe0(Mesh_ba9fe0* pGeometry, unsigned short nSides);
+    void CIdvBranch_ComputeBranchNormals(Mesh_ba9fe0* pGeometry, unsigned short nSides);
 };
 
 // pdb: CIdvBranch::ComputeBranchNormals | Branch.obj | fnv360_0721_beta, objrun_prop, low
 // pdb params: pBranchGeometry, usSegments
-void Branch_ba9fe0::FUN_00ba9fe0(Mesh_ba9fe0* pGeometry, unsigned short nSides)
+void Branch_ba9fe0::CIdvBranch_ComputeBranchNormals(Mesh_ba9fe0* pGeometry, unsigned short nSides)
 {
     for (int i = 0; i < entryCount; ++i)
     {
@@ -18229,7 +18260,7 @@ class RotTransform
 {
 public:
     float m[3][3];
-    void FUN_00bae170(float angle);
+    void CRotTransform_RotateX(float angle);
 };
 
 class Vec3
@@ -18369,7 +18400,7 @@ public:
         count = (unsigned short)n;
     }
     void FUN_00bb09b0(const float* coord);
-    void FUN_00bb0a70(const float* coord, unsigned short layer);
+    void CIndexedGeometry_AddVertexTexCoord0(const float* coord, unsigned short layer);
     void FUN_00bb0980(const float* color);
     void FUN_00bb0a40(const float* normal);
     void FUN_00bb0ce0(const float* tangent);
@@ -18427,7 +18458,7 @@ void FrondEngine::FUN_00bb7280(FrondGuide& guide)
                     trans = guide.points[i].rotation;
                 else
                     trans = guide.points[i - 1].rotation;
-                trans.FUN_00bae170(k * angleBetween + guide.angle);
+                trans.CRotTransform_RotateX(k * angleBetween + guide.angle);
 
                 Vec3 rightDir = Vec3(0.0f, 1.0f, 0.0f) * trans;
                 rightDirections.push_back(rightDir);
@@ -18467,7 +18498,7 @@ void FrondEngine::FUN_00bb7280(FrondGuide& guide)
                 float texCoords[2];
                 texCoords[0] = 1.0f;
                 texCoords[1] = lengthPercent;
-                geometry->FUN_00bb0a70(texCoords, (unsigned short)guide.layer);
+                geometry->CIndexedGeometry_AddVertexTexCoord0(texCoords, (unsigned short)guide.layer);
                 color[0] = color[1] = color[2] = color[3] = 1.0f;
                 geometry->FUN_00bb0980(color);
                 geometry->FUN_00bb0a40(normal.v);
@@ -18484,7 +18515,7 @@ void FrondEngine::FUN_00bb7280(FrondGuide& guide)
 
                 geometry->FUN_00bb09b0(right.v);
                 texCoords[0] = 0.0f;
-                geometry->FUN_00bb0a70(texCoords, (unsigned short)guide.layer);
+                geometry->CIndexedGeometry_AddVertexTexCoord0(texCoords, (unsigned short)guide.layer);
                 color[0] = color[1] = color[2] = color[3] = 1.0f;
                 geometry->FUN_00bb0980(color);
                 geometry->FUN_00bb0a40(normal.v);
@@ -18527,14 +18558,14 @@ void FrondEngine::FUN_00bb7280(FrondGuide& guide)
                 float leftTexCoord[2];
                 leftTexCoord[0] = texCoord[0];
                 leftTexCoord[1] = leftLengths[i - 1] / leftLength * (double)0.999f;
-                geometry->FUN_00bb0a70(leftTexCoord, (unsigned short)guide.layer);
+                geometry->CIndexedGeometry_AddVertexTexCoord0(leftTexCoord, (unsigned short)guide.layer);
                 geometry->Advance();
 
                 texCoord = geometry->FUN_00baeea0(guide.start + i * 2 + 1);
                 float rightTexCoord[2];
                 rightTexCoord[0] = texCoord[0];
                 rightTexCoord[1] = rightLengths[i - 1] / rightLength * (double)0.999f;
-                geometry->FUN_00bb0a70(rightTexCoord, (unsigned short)guide.layer);
+                geometry->CIndexedGeometry_AddVertexTexCoord0(rightTexCoord, (unsigned short)guide.layer);
                 geometry->Advance();
             }
             geometry->Advance();
@@ -18558,9 +18589,9 @@ unsigned int* f3m_00bafd80::fo3_bafd80::UIntVector::FUN_00bab280(unsigned int* f
 }
 
 // @f3 0x00bab360
-// Proposed name (inferred, medium confidence): std::vector<unsigned int>::_Ufill
+// name: inferred, medium confidence: std::vector<unsigned int>::_Ufill
 inline void FillBab360(unsigned* dest,unsigned count,const unsigned& value) { for(;count>0;--count,++dest)*dest=value; }
-unsigned* __stdcall FUN_00bab360(unsigned* dest,unsigned count,const unsigned& value) { FillBab360(dest,count,value);return dest+count; }
+unsigned* __stdcall std_vector__Ufill_2(unsigned* dest,unsigned count,const unsigned& value) { FillBab360(dest,count,value);return dest+count; }
 
 // @f3 0x00ba2fa0
 #include <string>
@@ -18569,11 +18600,11 @@ namespace f3m_00ba2fa0 {
 struct Owner {
     int unk00; int unk04; int unk08;
     std::string name;
-    const char* FUN_00ba2fa0() const;
+    const char* std_logic_error_what() const;
 };
 }
 // pdb: std::logic_error::what | BipedAnim.obj | tesv_win, vtable, medium
-const char* f3m_00ba2fa0::Owner::FUN_00ba2fa0() const
+const char* f3m_00ba2fa0::Owner::std_logic_error_what() const
 {
     return name.c_str();
 }
@@ -18587,10 +18618,10 @@ struct State {
  int unk00; float x,y,z; int unk10; float result;
  int unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c;
  float upper,lower;
- float FUN_00bbda60();
+ float CTreeEngine_ComputeLod();
 };
 // pdb: CTreeEngine::ComputeLod | TreeEngine.obj | fnv360_0822_retail, objrun, medium
-float State::FUN_00bbda60() {
+float State::CTreeEngine_ComputeLod() {
  
  union { float f; int i; } d;
  d.f=(x-DAT_011782a4)*(x-DAT_011782a4)+(y-DAT_011782a8)*(y-DAT_011782a8)+(z-DAT_011782ac)*(z-DAT_011782ac);
@@ -18619,6 +18650,7 @@ char S_00bb45c0::FUN_00bb45c0()
 }   // namespace f3m_00bb45c0
 
 // @f3 0x00ba7530
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 #include <vector>
@@ -18626,17 +18658,17 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 #include <algorithm>
 
 namespace F_BA7530 {
-struct Heap { void FUN_0086ba60(void*); void* FUN_0086b930(unsigned int); };
+struct Heap { void MemoryManager_Deallocate(void*); void* MemoryManager_Allocate(unsigned int); };
 extern Heap DAT_01090a78;
 struct Allocated {
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 template<class T> struct Allocator : std::allocator<T> {
     template<class U> struct rebind { typedef Allocator<U> other; };
     Allocator() throw() {}
     template<class U> Allocator(const Allocator<U>&) throw() {}
-    T* allocate(size_t n, const void* = 0) { return (T*)DAT_01090a78.FUN_0086b930(n*sizeof(T)); }
-    void deallocate(T* p,size_t) { DAT_01090a78.FUN_0086ba60(p); }
+    T* allocate(size_t n, const void* = 0) { return (T*)DAT_01090a78.MemoryManager_Allocate(n*sizeof(T)); }
+    void deallocate(T* p,size_t) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 template<class T,class U> bool operator==(const Allocator<T>&,const Allocator<U>&) { return true; }
 template<class T,class U> bool operator!=(const Allocator<T>&,const Allocator<U>&) { return false; }
@@ -18651,7 +18683,7 @@ struct Resource {
     virtual ~Resource();
     unsigned char unknown04[0x1d];
     bool active;
-    void FUN_00bbdd30();
+    void CTreeEngine_FreeTransientData();
 };
 struct SubA : Allocated { void FUN_00bb1c50(); ~SubA() { FUN_00bb1c50(); } };
 struct SubB : Allocated { void FUN_00bb3320(); ~SubB() { FUN_00bb3320(); } };
@@ -18659,7 +18691,7 @@ struct SubC : Allocated { void FUN_00ba2fb0(); ~SubC() { FUN_00ba2fb0(); } };
 struct SubD : Allocated { void FUN_00bbc430(); ~SubD() { FUN_00bbc430(); } };
 typedef std::basic_string<char,std::char_traits<char>,Allocator<char> > Text;
 struct NamedData : Allocated { unsigned int unknown00[9]; Text text; };
-struct Logger { void FUN_0042f100(const char*,int); };
+struct Logger { void std_basic_string_assign_2(const char*,int); };
 extern Logger DAT_01068a70;
 extern const char DAT_00ea732c[];
 
@@ -18686,11 +18718,11 @@ struct Owner {
     SubA* sub60;
     unsigned int unknown64;
     void* raw68;
-    void FUN_00ba7530();
+    void CSpeedTreeRT_Destructor();
 };
 
 // pdb: CSpeedTreeRT::~CSpeedTreeRT | SpeedTreeRT.obj | fnv360_0822_retail, call_gap, low
-void Owner::FUN_00ba7530() {
+void Owner::CSpeedTreeRT_Destructor() {
     if (!instanceData) {
         EnterCriticalSection(&DAT_0117827c);
         Registry::iterator found = std::find(DAT_01178294.begin(),DAT_01178294.end(),this);
@@ -18700,28 +18732,28 @@ void Owner::FUN_00ba7530() {
     --*references;
     if (instanceData) {
         instances->erase(std::find(instances->begin(),instances->end(),this));
-        DAT_01090a78.FUN_0086ba60(instanceData);
+        DAT_01090a78.MemoryManager_Deallocate(instanceData);
         instanceData = 0;
     }
     if (!*references) {
-        if (resource->active) resource->FUN_00bbdd30();
-        else DAT_01068a70.FUN_0042f100(DAT_00ea732c,0x3a);
+        if (resource->active) resource->CTreeEngine_FreeTransientData();
+        else DAT_01068a70.std_basic_string_assign_2(DAT_00ea732c,0x3a);
         delete sub04;
-        DAT_01090a78.FUN_0086ba60(raw0c);
-        DAT_01090a78.FUN_0086ba60(raw10);
+        DAT_01090a78.MemoryManager_Deallocate(raw0c);
+        DAT_01090a78.MemoryManager_Deallocate(raw10);
         delete sub08;
-        DAT_01090a78.FUN_0086ba60(raw14);
+        DAT_01090a78.MemoryManager_Deallocate(raw14);
         delete resource;
-        DAT_01090a78.FUN_0086ba60(references);
+        DAT_01090a78.MemoryManager_Deallocate(references);
         delete instances;
-        DAT_01090a78.FUN_0086ba60(raw40);
+        DAT_01090a78.MemoryManager_Deallocate(raw40);
         delete list58;
         delete sub4c;
         delete sub5c;
         delete sub60;
-        DAT_01090a78.FUN_0086ba60(raw2c);
+        DAT_01090a78.MemoryManager_Deallocate(raw2c);
         delete named50;
-        DAT_01090a78.FUN_0086ba60(raw68);
+        DAT_01090a78.MemoryManager_Deallocate(raw68);
     }
     sub04=0; raw0c=0; raw10=0; sub08=0; raw14=0;
     resource=0; references=0; raw40=0; instances=0; list58=0;
@@ -18796,12 +18828,12 @@ struct QMesh {
     unsigned short unk28;
     unsigned short unk2A;
     QPart* unk2C;
-    void FUN_00bb2d40(const QMatrix& m);
+    void CLeafGeometry_Transform(const QMatrix& m);
 };
 
 // pdb: CLeafGeometry::Transform | LeafGeometry.obj | fnv360_0822_retail, objrun, medium
 // pdb params: cTransform
-void QMesh::FUN_00bb2d40(const QMatrix& m)
+void QMesh::CLeafGeometry_Transform(const QMatrix& m)
 {
     if (!unk2C || !unk20)
         return;
@@ -18829,7 +18861,7 @@ void QMesh::FUN_00bb2d40(const QMatrix& m)
 }   // namespace f3m_00bb2d40
 
 // @f3 0x00bb6e70
-// Proposed name (inferred, low confidence): std::_Adjust_heap
+// name: inferred, medium confidence (two separate readings agree): std::_Adjust_heap
 namespace f3m_00bb6e70 {
 struct FUN_00bb5880
 {
@@ -18842,8 +18874,8 @@ struct FUN_00bb5880
     // capture or write through the source), so the integer loads of the by-value SortEntry copy hoist as in the
     // original. SortEntry itself uses the plain compiler-generated copy.
     __declspec(noalias) FUN_00bb5880(const FUN_00bb5880& other);
-    FUN_00bb5880& FUN_00bb5d10(const FUN_00bb5880& other);
-    FUN_00bb5880& operator=(const FUN_00bb5880& other) { return FUN_00bb5d10(other); }
+    FUN_00bb5880& std_vector_OperatorAssign_4(const FUN_00bb5880& other);
+    FUN_00bb5880& operator=(const FUN_00bb5880& other) { return std_vector_OperatorAssign_4(other); }
     ~FUN_00bb5880()
     {
         if (buffer)
@@ -18870,7 +18902,7 @@ struct SortEntryLess
     bool operator()(const SortEntry& a, const SortEntry& b) const { return a.key > b.key; }
 };
 
-void __cdecl FUN_00bb6e70(SortEntry* _First, int _Hole, int _Bottom, SortEntry _Val, SortEntryLess _Pred)
+void __cdecl std__Adjust_heap(SortEntry* _First, int _Hole, int _Bottom, SortEntry _Val, SortEntryLess _Pred)
 {
     int _Top = _Hole;
     int _Idx = 2 * _Hole + 2;
@@ -18891,6 +18923,7 @@ void __cdecl FUN_00bb6e70(SortEntry* _First, int _Hole, int _Bottom, SortEntry _
 }   // namespace f3m_00bb6e70
 
 // @f3 0x00ba1720
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00ba1720 {
 namespace f3m_00ba1720 {
 // Vertex as stored in the array at +0x40.
@@ -18903,17 +18936,17 @@ struct Point3 {
     Point3(const Vertex& v) { x = v.x; y = v.y; z = v.z; }
     Point3 operator+(const Point3& pt) const { return Point3(x + pt.x, y + pt.y, z + pt.z); }
     Point3 operator*(float f) const { return Point3(x * f, y * f, z * f); }
-    float FUN_00ba10c0(const Point3& pt) const;
+    float CVec3_Distance(const Point3& pt) const;
 };
-struct Obj { void FUN_00bc05e0(int a, Point3 center, float radius, char* p); };
+struct Obj { void CProjectedShadow_ComputeTexCoords(int a, Point3 center, float radius, char* p); };
 struct Self {
     int unk00; int unk04; int unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     Vertex* unk40; int unk44, unk48; char* unk4c; Obj* unk50;
     int unk54, unk58, unk5c; int unk60;
-    void FUN_00ba1720();
+    void CSpeedTreeRT_ComputeSelfShadowTexCoords();
 };
 // pdb: CSpeedTreeRT::ComputeSelfShadowTexCoords | SpeedTreeRT.obj | fnv360_0822_retail, call_gap, low
-void Self::FUN_00ba1720()
+void Self::CSpeedTreeRT_ComputeSelfShadowTexCoords()
 {
     int first = unk04;
     if (!first) return;
@@ -18926,23 +18959,24 @@ void Self::FUN_00ba1720()
     float radius;
     {
         Point3 p1(unk40[1]);
-        float dist = p0.FUN_00ba10c0(p1);
+        float dist = p0.CVec3_Distance(p1);
         radius = dist * 0.5;
         center = (p0 + p1) * 0.5;
     }
 
     if (unk4c) {
-        obj->FUN_00bc05e0(first, center, radius, (char*)unk4c + 0x34);
-        unk50->FUN_00bc05e0(unk60, center, radius, (char*)unk4c + 0x34);
+        obj->CProjectedShadow_ComputeTexCoords(first, center, radius, (char*)unk4c + 0x34);
+        unk50->CProjectedShadow_ComputeTexCoords(unk60, center, radius, (char*)unk4c + 0x34);
     } else {
-        obj->FUN_00bc05e0(first, center, radius, 0);
-        unk50->FUN_00bc05e0(unk60, center, radius, 0);
+        obj->CProjectedShadow_ComputeTexCoords(first, center, radius, 0);
+        unk50->CProjectedShadow_ComputeTexCoords(unk60, center, radius, 0);
     }
 }
 }
 }   // namespace f3m_00ba1720
 
 // @f3 0x00bb3f10
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bb3f10 {
 void __cdecl operator delete(void*);
 namespace T2107 {
@@ -18982,7 +19016,7 @@ void __cdecl FUN_00401010(void*);void __cdecl FUN_00c01e8b();
 struct Radii {int allocator;float* first;float* last;float* end;
  Radii():first(0),last(0),end(0){}
  ~Radii(){if(first)::operator delete(first);}
- void FUN_0058da30(const float&);
+ void std_vector_push_back(const float&);
  // std::vector<float> shape: size() and the checked subscript of the VS2005 library.
  unsigned int size() const { return first == 0 ? 0 : (unsigned int)(last - first); }
  float& operator[](unsigned int n){if(!(n<size()))FUN_00c01e8b();return first[n];}
@@ -19004,12 +19038,12 @@ struct LeafGeometry
     Vec3* origins;
     unsigned short lodCount, unk2a;
     LeafRecord* lods;
-    void FUN_00bb3f10(FUN_00bc4990& output);
+    void CLeafGeometry_ComputeExtents(FUN_00bc4990& output);
 };
 
 // pdb: CLeafGeometry::ComputeExtents | LeafGeometry.obj | fnv360_0822_retail, call_gap, low
 // pdb params: cExtents
-void LeafGeometry::FUN_00bb3f10(FUN_00bc4990& output)
+void LeafGeometry::CLeafGeometry_ComputeExtents(FUN_00bc4990& output)
 {
     if (origins && sizes && lods)
     {
@@ -19027,7 +19061,7 @@ void LeafGeometry::FUN_00bb3f10(FUN_00bc4990& output)
                 radius = center.FUN_00b04d40(Vec3(sizes[i][0], sizes[i].v[1], 0));
             if (center.FUN_00b04d40(Vec3(0, sizes[i].v[1], 0)) > radius)
                 radius = center.FUN_00b04d40(Vec3(0, sizes[i].v[1], 0));
-            radii.FUN_0058da30(radius);
+            radii.std_vector_push_back(radius);
         }
         for (int j = 0; j < lodCount; ++j)
         {
@@ -19094,7 +19128,7 @@ struct BranchMesh
     int unk0c, unk10, unk14;
     float diameter, start;
     unsigned short unk20, vertices, unk24, groups;
-    void FUN_00bb0a70(const float* uv, short selection);
+    void CIndexedGeometry_AddVertexTexCoord0(const float* uv, short selection);
     void FUN_00bb0ce0(const BranchPoint* tangent);
     void FUN_00bb0d30(const BranchPoint& normal);
     void FUN_00bb09b0(const BranchPoint& point);
@@ -19105,7 +19139,7 @@ struct BranchMesh
 struct BranchFlare
 {
     float unk00, unk04, unk08, unk0c, unk10, unk14;
-    float FUN_00ba9b00(float angle, float position);
+    float SIdvBranchFlare_Distance(float angle, float position);
 };
 
 struct BranchShading
@@ -19135,7 +19169,7 @@ struct BranchNode
 
 // The flare callee (0x00ba9b00) comes earlier in the same source file; VC8 uses what it knows about this body
 // when it allocates registers in FUN_00baa6d0 (with the body hidden, mesh is split around the flare loop).
-float BranchFlare::FUN_00ba9b00(float angle, float position)
+float BranchFlare::SIdvBranchFlare_Distance(float angle, float position)
 {
     float offset = 0.0f;
     float flareAngle = unk00;
@@ -19197,7 +19231,7 @@ void BranchNode::FUN_00baa6d0(BranchEntry* entry, float position, float factor, 
         uv[0] = progress * shape.x;
         uv[0] += shape.z * position;
         uv[1] = (position + step) * shape.y;
-        mesh->FUN_00bb0a70(uv, -1);
+        mesh->CIndexedGeometry_AddVertexTexCoord0(uv, -1);
         float c = cos(angle);
         float s = sin(angle);
         BranchPoint direction;
@@ -19214,7 +19248,7 @@ void BranchNode::FUN_00baa6d0(BranchEntry* entry, float position, float factor, 
         mesh->FUN_00bb0d30(tangent.Cross(direction));
         float flareSum = 0.0f;
         for (unsigned int j = 0; j < flares.size(); ++j)
-            flareSum += flares[j].FUN_00ba9b00(angle, position);
+            flareSum += flares[j].SIdvBranchFlare_Distance(angle, position);
         float radiusScale = flareSum + 1.0;
         BranchPoint point;
         point.x = direction.x * entry->radius + entry->position.x;
@@ -19240,14 +19274,14 @@ void BranchNode::FUN_00baa6d0(BranchEntry* entry, float position, float factor, 
 }
 
 // @f3 0x00ba8680
-// Proposed name (inferred, medium confidence): CSpeedTreeRT::CSpeedTreeRT
+// name: inferred, medium confidence: CSpeedTreeRT::CSpeedTreeRT
 struct W474Vec3 { float x, y, z; };
 struct W474Shape { int f00; W474Vec3 vec; int f10; float f14; };
 struct W474Ref { void* owner; W474Vec3 vec; float f10; };
-struct W474Heap { void* FUN_0086b930(unsigned size); };
+struct W474Heap { void* MemoryManager_Allocate(unsigned size); };
 struct W474Tree;
 
-struct W474Coll { void FUN_00ba8140(W474Tree** p); };
+struct W474Coll { void std_vector_push_back_3(W474Tree** p); };
 
 struct W474Text {
     W474Text();
@@ -19303,10 +19337,10 @@ struct W474Tree {
     unsigned char f6d;
     int block70[12];
 
-    void* FUN_00ba8680(W474Tree* src);
+    void* CSpeedTreeRT_Constructor(W474Tree* src);
 };
 
-void* W474Tree::FUN_00ba8680(W474Tree* src)
+void* W474Tree::CSpeedTreeRT_Constructor(W474Tree* src)
 {
     extern W474Heap w474_heap;
     extern int w474_counter;
@@ -19350,11 +19384,11 @@ void* W474Tree::FUN_00ba8680(W474Tree* src)
         f6c = other->f6c;
         f6d = other->f6d;
 
-        f38->FUN_00ba8140(&src);
+        f38->std_vector_push_back_3(&src);
         w474_copy(block70, other->block70, 0x30);
         ++*f30;
 
-        W474Ref* node = (W474Ref*)w474_heap.FUN_0086b930(0x14);
+        W474Ref* node = (W474Ref*)w474_heap.MemoryManager_Allocate(0x14);
         if (node != 0)
         {
             node->owner = 0;
@@ -19487,7 +19521,7 @@ extern const char DAT_00ea7220[];
 extern const char DAT_00ea71f8[];
 namespace f3m_00ba50e0 {
 namespace sol_bfc6 {
-struct Heap { void* FUN_0086b930(unsigned); };
+struct Heap { void* MemoryManager_Allocate(unsigned); };
 
 void FUN_00ba3d50(const char*);
 void FUN_00c01e8b();
@@ -19505,7 +19539,7 @@ static Text FUN_00bb56f0(const char* fmt, ...) {
 }
 struct TexturePtr {
  const char* ptr;
- static void* operator new[](unsigned size) { return DAT_01090a78.FUN_0086b930(size); }
+ static void* operator new[](unsigned size) { return DAT_01090a78.MemoryManager_Allocate(size); }
 };
 struct Leaf { int unk00,unk04,unk08,unk0c,unk10; Text name; int unk30,unk34,unk38,unk3c,unk40,unk44,unk48,unk4c,unk50; };
 struct Frond { Text name; int unk1c,unk20,unk24,unk28; };
@@ -19528,11 +19562,11 @@ struct Output {const char* branch; unsigned leafCount; TexturePtr* leaves; unsig
 struct Tree {
  Data* data; int unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48;
  BranchData* branch; CompositeData* composite; int unk54,unk58; FrondData* frondData;
- void FUN_00ba50e0(Output* out);
+ void CSpeedTreeRT_GetTextures(Output* out);
 };
 // pdb: CSpeedTreeRT::GetTextures | SpeedTreeRT.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: sTextures
-void Tree::FUN_00ba50e0(Output* out) {
+void Tree::CSpeedTreeRT_GetTextures(Output* out) {
  try {
  out->branch=data->name.c_str();
  Vec<Leaf>& leaves=data->leaves;
@@ -19558,7 +19592,7 @@ void Tree::FUN_00ba50e0(Output* out) {
 }   // namespace f3m_00ba50e0
 
 // @f3 0x00bab8d0
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
 #include <memory>
 namespace f3m_00bab8d0 {
 namespace sol_bab8 {
@@ -19566,10 +19600,10 @@ struct Element {int unk00,unk04,unk08,unk0C,unk10,unk14;};
 struct Vector;
 struct Iterator {void* owner; Element* pointer;};
 void __cdecl FUN_00401010(void*) throw();
-__declspec(noreturn) void __cdecl FUN_00bc5f00();
-Element* __cdecl FUN_00bb4690(unsigned,Element*);
-Element* __cdecl FUN_00baac40(Element*,Element*,Element*,Vector&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
-void __cdecl FUN_00bc2130(Element*,Element*,const Element&) throw();
+__declspec(noreturn) void __cdecl std_vector__Xlen();
+Element* __cdecl std_allocator_allocate_5(unsigned,Element*);
+Element* __cdecl std__Uninit_copy_2(Element*,Element*,Element*,Vector&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
+void __cdecl std_fill_9(Element*,Element*,const Element&) throw();
 Element* __cdecl FUN_00bc2900(Element*,Element*,Element*);
 struct Vector {
  int allocator;
@@ -19579,20 +19613,20 @@ struct Vector {
  unsigned size()const{return begin==0?0:(unsigned)(end-begin);}
  unsigned capacity()const{return begin==0?0:(unsigned)(limit-begin);}
  unsigned FUN_00bb4670()const;
- Element* FUN_00bab3c0(Element*,Element*,Element*);
+ Element* std_vector__Ucopy_3(Element*,Element*,Element*);
  Element* FUN_00bc29d0(Element*,unsigned,const Element&);
- void FUN_00bab8d0(Iterator,unsigned,const Element&);
- __forceinline Element* move_inline(Element* a,Element* b,Element* c){return FUN_00baac40(a,b,c,*this,std::_Ptr_cat(a,c),std::_Range_checked_iterator_tag());}
+ void std_vector__Insert_n_4(Iterator,unsigned,const Element&);
+ __forceinline Element* move_inline(Element* a,Element* b,Element* c){return std__Uninit_copy_2(a,b,c,*this,std::_Ptr_cat(a,c),std::_Range_checked_iterator_tag());}
 };
-void Vector::FUN_00bab8d0(Iterator where,unsigned count,const Element& value){
+void Vector::std_vector__Insert_n_4(Iterator where,unsigned count,const Element& value){
  Element temporary=value;
  unsigned capacityValue=capacity();
  if(count==0);
- else if(0xaaaaaaaU-size()<count)FUN_00bc5f00();
+ else if(0xaaaaaaaU-size()<count)std_vector__Xlen();
  else if(capacityValue<size()+count){
   capacityValue=0xaaaaaaaU-capacityValue/2<capacityValue?0:capacityValue+capacityValue/2;
   if(capacityValue<size()+count)capacityValue=FUN_00bb4670()+count;
-  Element* newVector=FUN_00bb4690(capacityValue,0);
+  Element* newVector=std_allocator_allocate_5(capacityValue,0);
   Element* ptr=newVector;
   try{
    ptr=move_inline(begin,where.pointer,newVector);
@@ -19605,24 +19639,24 @@ void Vector::FUN_00bab8d0(Iterator where,unsigned count,const Element& value){
   end=newVector+count;
   begin=newVector;
  }else if((unsigned)(end-where.pointer)<count){
-  FUN_00bab3c0(where.pointer,end,where.pointer+count);
+  std_vector__Ucopy_3(where.pointer,end,where.pointer+count);
   try{
    FUN_00bc29d0(end,count-(end-where.pointer),temporary);
   }catch(...){throw;}
   end+=count;
-  FUN_00bc2130(where.pointer,end-count,temporary);
+  std_fill_9(where.pointer,end-count,temporary);
  }else{
   Element* oldEnd=end;
-  end=FUN_00bab3c0(oldEnd-count,oldEnd,end);
+  end=std_vector__Ucopy_3(oldEnd-count,oldEnd,end);
   FUN_00bc2900(where.pointer,oldEnd-count,oldEnd);
-  FUN_00bc2130(where.pointer,where.pointer+count,temporary);
+  std_fill_9(where.pointer,where.pointer+count,temporary);
  }
 }
 }
 }   // namespace f3m_00bab8d0
 
 // @f3 0x00ba57f0
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
 namespace sol_ba57 {
 struct Elem28 { int unk00, unk04, unk08, unk0C, unk10, unk14, unk18; };
 struct Iter28 { void* cont; Elem28* ptr; };
@@ -19630,11 +19664,11 @@ struct Alloc { int unk00; };
 struct NonscalarTag {};
 struct RangeCheckedTag {};
 inline NonscalarTag PtrCat(Elem28*,Elem28*) { NonscalarTag cat; return cat; }
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
-__declspec(noreturn) void __cdecl FUN_00bc5f00();
-Elem28* __cdecl FUN_00ba19e0(unsigned int, const void*);
-Elem28* __cdecl FUN_00ba2910(Elem28*, Elem28*, Elem28*, Alloc&, NonscalarTag, RangeCheckedTag);
+__declspec(noreturn) void __cdecl std_vector__Xlen();
+Elem28* __cdecl std_allocator_allocate_2(unsigned int, const void*);
+Elem28* __cdecl std__Uninit_copy(Elem28*, Elem28*, Elem28*, Alloc&, NonscalarTag, RangeCheckedTag);
 __declspec(nothrow) void __cdecl FUN_00ba2db0(Elem28*, Elem28*, const Elem28&);
 Elem28* __cdecl FUN_00ba2f70(Elem28*, Elem28*, Elem28*);
 struct Vec : Alloc {
@@ -19642,38 +19676,38 @@ struct Vec : Alloc {
  unsigned int size() const { return first == 0 ? 0 : last-first; }
  unsigned int capacity() const { return first == 0 ? 0 : end-first; }
  unsigned int FUN_00ba1960();
- Elem28* FUN_00ba32c0(Elem28*,unsigned int,const Elem28&);
- Elem28* FUN_00ba33f0(Elem28*,Elem28*,Elem28*);
- void FUN_00ba57f0(Iter28 where,unsigned int count,const Elem28& value);
- __forceinline Elem28* copy(Elem28* a,Elem28* b,Elem28* d) { return FUN_00ba2910(a,b,d,*this,PtrCat(a,d),RangeCheckedTag()); }
+ Elem28* std_vector__Ufill(Elem28*,unsigned int,const Elem28&);
+ Elem28* std_vector__Ucopy(Elem28*,Elem28*,Elem28*);
+ void std_vector__Insert_n_2(Iter28 where,unsigned int count,const Elem28& value);
+ __forceinline Elem28* copy(Elem28* a,Elem28* b,Elem28* d) { return std__Uninit_copy(a,b,d,*this,PtrCat(a,d),RangeCheckedTag()); }
 };
-void Vec::FUN_00ba57f0(Iter28 where,unsigned int count,const Elem28& value) {
+void Vec::std_vector__Insert_n_2(Iter28 where,unsigned int count,const Elem28& value) {
  Elem28 tmp=value;
  unsigned int cap=capacity();
  if(count==0) ;
- else if(0x9249249u-size()<count) FUN_00bc5f00();
+ else if(0x9249249u-size()<count) std_vector__Xlen();
  else if(cap<size()+count) {
   cap=0x9249249u-cap/2<cap?0:cap+cap/2;
   if(cap<size()+count) cap=FUN_00ba1960()+count;
-  Elem28* newvec=FUN_00ba19e0(cap,0);
+  Elem28* newvec=std_allocator_allocate_2(cap,0);
   Elem28* ptr=newvec;
   try {
    ptr=copy(first,where.ptr,newvec);
-   ptr=FUN_00ba32c0(ptr,count,tmp);
+   ptr=std_vector__Ufill(ptr,count,tmp);
    copy(where.ptr,last,ptr);
-  } catch(...) { DAT_01090a78.FUN_0086ba60(newvec); throw; }
+  } catch(...) { DAT_01090a78.MemoryManager_Deallocate(newvec); throw; }
   count+=size();
-  if(first!=0) DAT_01090a78.FUN_0086ba60(first);
+  if(first!=0) DAT_01090a78.MemoryManager_Deallocate(first);
   end=newvec+cap; last=newvec+count; first=newvec;
  } else if((unsigned int)(last-where.ptr)<count) {
-  FUN_00ba33f0(where.ptr,last,where.ptr+count);
-  try { FUN_00ba32c0(last,count-(last-where.ptr),tmp); }
+  std_vector__Ucopy(where.ptr,last,where.ptr+count);
+  try { std_vector__Ufill(last,count-(last-where.ptr),tmp); }
   catch(...) { throw; }
   last+=count;
   FUN_00ba2db0(where.ptr,last-count,tmp);
  } else {
   Elem28* oldend=last;
-  last=FUN_00ba33f0(oldend-count,oldend,last);
+  last=std_vector__Ucopy(oldend-count,oldend,last);
   FUN_00ba2f70(where.ptr,oldend-count,oldend);
   FUN_00ba2db0(where.ptr,where.ptr+count,tmp);
  }
@@ -19704,12 +19738,12 @@ struct Text {
  void FUN_0042dba0();
  ~Text(){ FUN_0042dba0(); }
  const char* c_str() const {return capacity>=16 ? heap:buffer;}
- void FUN_0042f100(const char*,unsigned);
+ void std_basic_string_assign_2(const char*,unsigned);
 };
 extern Text DAT_01068a70;
 extern const char DAT_00ea79d8[],DAT_00ea79c0[],DAT_00ea7220[],DAT_00ea71f8[];
 void FUN_00ba3d50(const char*);
-void FUN_00ba6f70(bool);
+void CSpeedTreeRT_NotifyAllTreesOfEvent(bool);
 void FUN_00bc1a70(const Vec3*);
 static Text FUN_00bb56f0(const char* format,...) {
  char text[1024];
@@ -19719,7 +19753,7 @@ static Text FUN_00bb56f0(const char* format,...) {
 }
 // pdb: CSpeedTreeRT::SetCamera | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pPosition, pDirection
-void FUN_00ba7d10(const float* position,const float* direction) {
+void CSpeedTreeRT_SetCamera(const float* position,const float* direction) {
  try {
   if(position && direction) {
    Vec3 oldP=DAT_011782a4;
@@ -19729,9 +19763,9 @@ void FUN_00ba7d10(const float* position,const float* direction) {
    if(p!=oldP || oldD.FUN_00ba1100(d)) {
     DAT_011782a4=p;
     DAT_01068b04=d;
-    FUN_00ba6f70(true);
+    CSpeedTreeRT_NotifyAllTreesOfEvent(true);
     FUN_00bc1a70(&d);
-    FUN_00ba6f70(true);
+    CSpeedTreeRT_NotifyAllTreesOfEvent(true);
     float angle=(float)asin(d.z);
     angle *= 57.295780181884766;
     float t=1.0-(angle-DAT_01068a58)/(DAT_01068a5c-DAT_01068a58);
@@ -19739,7 +19773,7 @@ void FUN_00ba7d10(const float* position,const float* direction) {
     if(1.0<t) t=1.0;
     DAT_01068a60=t*171.0+84.0;
    }
-  } else DAT_01068a70.FUN_0042f100(DAT_00ea79d8,59);
+  } else DAT_01068a70.std_basic_string_assign_2(DAT_00ea79d8,59);
  } catch(std::exception& e) {
   FUN_00ba3d50(FUN_00bb56f0(DAT_00ea7220,DAT_00ea79c0,e.what()).c_str());
  } catch(...) {
@@ -19749,7 +19783,7 @@ void FUN_00ba7d10(const float* position,const float* direction) {
 }
 
 // @f3 0x00ba6f70
-// Proposed name (inferred, medium confidence): CSpeedTreeRT::NotifyAllTreesOfEvent
+// name: inferred, medium confidence: CSpeedTreeRT::NotifyAllTreesOfEvent
 #include <vector>
 #include <string>
 #include <exception>
@@ -19758,14 +19792,14 @@ void FUN_00ba7d10(const float* position,const float* direction) {
 extern "C" __declspec(dllimport) void __stdcall fnv_EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall fnv_LeaveCriticalSection(void*);
 namespace f3m_00ba6f70 {
-struct Heap { void FUN_0086ba60(void*); void* FUN_0086b930(unsigned int); };
+struct Heap { void MemoryManager_Deallocate(void*); void* MemoryManager_Allocate(unsigned int); };
 extern Heap DAT_01090a78;
 template<class T> struct Allocator : std::allocator<T> {
     template<class U> struct rebind { typedef Allocator<U> other; };
     Allocator() throw() {}
     template<class U> Allocator(const Allocator<U>&) throw() {}
-    T* allocate(size_t n, const void* = 0) { return (T*)DAT_01090a78.FUN_0086b930(n*sizeof(T)); }
-    void deallocate(T* p,size_t) { DAT_01090a78.FUN_0086ba60(p); }
+    T* allocate(size_t n, const void* = 0) { return (T*)DAT_01090a78.MemoryManager_Allocate(n*sizeof(T)); }
+    void deallocate(T* p,size_t) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 template<class T,class U> bool operator==(const Allocator<T>&,const Allocator<U>&) { return true; }
 template<class T,class U> bool operator!=(const Allocator<T>&,const Allocator<U>&) { return false; }
@@ -19868,7 +19902,7 @@ static StrQ FUN_00bb56f0(const char* format, ...)
 }
 void FUN_00ba3d50(const char* p);
 
-void FUN_00ba6f70(int event)
+void CSpeedTreeRT_NotifyAllTreesOfEvent(int event)
 {
     try
     {
@@ -19918,7 +19952,7 @@ struct PoolAlloc { void* Alloc(unsigned int size); void Free(void* p); };
 extern PoolAlloc DAT_01090a78;
 
 struct CSpeedTreeRT;
-struct RegistryStandIn { void FUN_00ba8140(CSpeedTreeRT* const& ref); };
+struct RegistryStandIn { void std_vector_push_back_3(CSpeedTreeRT* const& ref); };
 extern RegistryStandIn DAT_01178294;
 
 extern unsigned char DAT_0117827c[];
@@ -20356,7 +20390,7 @@ CSpeedTreeRT::CSpeedTreeRT()
         m_5c = new T6c();
         m_60 = new T118(m_10, 1);
         fnv_EnterCriticalSection(&DAT_0117827c);
-        DAT_01178294.FUN_00ba8140(this);
+        DAT_01178294.std_vector_push_back_3(this);
         DAT_01178278 += 1;
         fnv_LeaveCriticalSection(&DAT_0117827c);
         DAT_011782b4 = m_0c;
@@ -20380,7 +20414,7 @@ CSpeedTreeRT::CSpeedTreeRT()
 }
 
 // @f3 0x00bb19c0
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
 #include <memory>
 namespace f3m_00bb19c0 {
 namespace NativeInsert650 {
@@ -20404,65 +20438,65 @@ struct Vector {
     unsigned size() const { return first==0?0:unsigned(last-first); }
     unsigned capacity() const { return first==0?0:unsigned(end-first); }
     unsigned max_size() const { return unsigned(-1)/sizeof(Record); }
-    Record* FUN_00bb10d0(Record*,Record*,Record*);
-    Record* FUN_00bb1060(Record*,unsigned,const Record&);
-    void FUN_00bafeb0(Record*,Record*) throw();
+    Record* std_vector__Umove(Record*,Record*,Record*);
+    Record* std_vector__Ufill_5(Record*,unsigned,const Record&);
+    void std_vector__Destroy(Record*,Record*) throw();
     Record* copyToRaw(Record* begin,Record* finish,Record* destination);
-    void FUN_00bb19c0(Iterator where,unsigned count,const Record& value);
+    void std_vector__Insert_n_7(Iterator where,unsigned count,const Record& value);
 };
-Record* __cdecl FUN_00baec30(unsigned,Record*);
-Record* __cdecl FUN_00bb0620(Record*,Record*,Record*,std::allocator<Record>&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
-void __cdecl FUN_00baf710(Record*,Record*,std::allocator<Record>&,std::_Nonscalar_ptr_iterator_tag) throw();
-void __cdecl FUN_00bb03b0(Record*,Record*,const Record&);
+Record* __cdecl std_allocator_allocate_4(unsigned,Record*);
+Record* __cdecl std__Uninit_move_2(Record*,Record*,Record*,std::allocator<Record>&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
+void __cdecl std__Destroy_range(Record*,Record*,std::allocator<Record>&,std::_Nonscalar_ptr_iterator_tag) throw();
+void __cdecl std_fill_2(Record*,Record*,const Record&);
 Record* __cdecl FUN_00bb9b60(Record*,Record*,Record*);
-__declspec(noreturn) void __cdecl FUN_00bc5f00();
+__declspec(noreturn) void __cdecl std_vector__Xlen();
 inline Record* Vector::copyToRaw(Record* begin,Record* finish,Record* destination)
-{ return FUN_00bb0620(begin,finish,destination,allocator,std::_Ptr_cat(begin,destination),std::_Range_checked_iterator_tag()); }
-void Vector::FUN_00bb19c0(Iterator where,unsigned count,const Record& value)
+{ return std__Uninit_move_2(begin,finish,destination,allocator,std::_Ptr_cat(begin,destination),std::_Range_checked_iterator_tag()); }
+void Vector::std_vector__Insert_n_7(Iterator where,unsigned count,const Record& value)
 {
     Record saved(value);
     unsigned capacity=this->capacity();
     if(count==0) {
     } else if(max_size()-size()<count) {
-        FUN_00bc5f00();
+        std_vector__Xlen();
     } else if(capacity<size()+count) {
         capacity=max_size()-capacity/2<capacity?0:capacity+capacity/2;
         if(capacity<size()+count)
             capacity=size()+count;
-        Record* newFirst=FUN_00baec30(capacity,0);
+        Record* newFirst=std_allocator_allocate_4(capacity,0);
         Record* constructedEnd=newFirst;
         try {
             constructedEnd=copyToRaw(first,where.position,constructedEnd);
-            constructedEnd=FUN_00bb1060(constructedEnd,count,saved);
+            constructedEnd=std_vector__Ufill_5(constructedEnd,count,saved);
             copyToRaw(where.position,last,constructedEnd);
         } catch(...) {
-            FUN_00bafeb0(newFirst,constructedEnd);
+            std_vector__Destroy(newFirst,constructedEnd);
             ::operator delete(newFirst);
             throw;
         }
         count+=size();
         if(first) {
-            FUN_00baf710(first,last,allocator,std::_Ptr_cat(first,last));
+            std__Destroy_range(first,last,allocator,std::_Ptr_cat(first,last));
             ::operator delete(first);
         }
         end=newFirst+capacity;
         last=newFirst+count;
         first=newFirst;
     } else if(unsigned(last-where.position)<count) {
-        FUN_00bb10d0(where.position,last,where.position+count);
+        std_vector__Umove(where.position,last,where.position+count);
         try {
-            FUN_00bb1060(last,count-unsigned(last-where.position),saved);
+            std_vector__Ufill_5(last,count-unsigned(last-where.position),saved);
         } catch(...) {
-            FUN_00bafeb0(where.position+count,last+count);
+            std_vector__Destroy(where.position+count,last+count);
             throw;
         }
         last+=count;
-        FUN_00bb03b0(where.position,last-count,saved);
+        std_fill_2(where.position,last-count,saved);
     } else {
         Record* oldEnd=last;
-        last=FUN_00bb10d0(oldEnd-count,oldEnd,last);
+        last=std_vector__Umove(oldEnd-count,oldEnd,last);
         FUN_00bb9b60(where.position,oldEnd-count,oldEnd);
-        FUN_00bb03b0(where.position,where.position+count,saved);
+        std_fill_2(where.position,where.position+count,saved);
     }
 }
 }
@@ -20485,13 +20519,13 @@ class RotTransform
 {
 public:
     float m[3][3];
-    void FUN_00bae170(float angle);
-    RotTransform FUN_00ba9610(const RotTransform& right) const;
+    void CRotTransform_RotateX(float angle);
+    RotTransform CRotTransform_OperatorMultiply(const RotTransform& right) const;
 };
 
 // Native helper rotates around the x axis in degrees, then pre-multiplies
 // the existing transformation. Both callees are present in the original file.
-RotTransform RotTransform::FUN_00ba9610(const RotTransform& right) const
+RotTransform RotTransform::CRotTransform_OperatorMultiply(const RotTransform& right) const
 {
     RotTransform result;
     result.m[0][0] = m[0][0] * right.m[0][0] + m[0][1] * right.m[1][0] + m[0][2] * right.m[2][0];
@@ -20506,7 +20540,7 @@ RotTransform RotTransform::FUN_00ba9610(const RotTransform& right) const
     return result;
 }
 
-void RotTransform::FUN_00bae170(float angle)
+void RotTransform::CRotTransform_RotateX(float angle)
 {
     float cosine = (float)cos(angle / 57.29578f);
     float sine = (float)sin(angle / 57.29578f);
@@ -20520,7 +20554,7 @@ void RotTransform::FUN_00bae170(float angle)
     rotation.m[2][0] = 0.0f;
     rotation.m[2][1] = -sine;
     rotation.m[2][2] = cosine;
-    *this = rotation.FUN_00ba9610(*this);
+    *this = rotation.CRotTransform_OperatorMultiply(*this);
 }
 
 class Vec3
@@ -20681,7 +20715,7 @@ public:
         count = n;
     }
     void FUN_00bb09b0(const float* coord);
-    void FUN_00bb0a70(const float* coord, unsigned short layer);
+    void CIndexedGeometry_AddVertexTexCoord0(const float* coord, unsigned short layer);
     void FUN_00bb0980(const float* color);
     void FUN_00bb0a40(const float* normal);
     void FUN_00bb0ce0(const float* tangent);
@@ -20723,8 +20757,8 @@ void FrondEngine::FUN_00bbad60(FrondSpine& spine)
 
                 RotTransform trans = spine.points[i].rotation;
                 RotTransform previousTrans = i ? spine.points[i - 1].rotation : trans;
-                trans.FUN_00bae170(spine.angle);
-                previousTrans.FUN_00bae170(spine.angle);
+                trans.CRotTransform_RotateX(spine.angle);
+                previousTrans.CRotTransform_RotateX(spine.angle);
 
                 Vec3 pos1 = ProfileVector<Vec3>::ReadChecked(profile, j).Rotate(trans);
                 Vec3 pos2 = profile[j] * previousTrans;
@@ -20734,7 +20768,7 @@ void FrondEngine::FUN_00bbad60(FrondSpine& spine)
 
                 mesh->FUN_00bb09b0(pos.v);
                 float texCoords[2] = { widthPercent, lengthPercent };
-                mesh->FUN_00bb0a70(texCoords, (unsigned short)spine.layer);
+                mesh->CIndexedGeometry_AddVertexTexCoord0(texCoords, (unsigned short)spine.layer);
 
                 Vec3 normal1 = profileNormals[j].RotateNormal(trans);
                 Vec3 normal2 = profileNormals[j].RotateNormal(previousTrans);
@@ -20787,7 +20821,7 @@ void FrondEngine::FUN_00bbad60(FrondSpine& spine)
                 float newTexCoord[2];
                 newTexCoord[0] = texCoord[0];
                 newTexCoord[1] = runningLengths[i][j] / lengths[i] * 0.999f;
-                mesh->FUN_00bb0a70(newTexCoord, (unsigned short)spine.layer);
+                mesh->CIndexedGeometry_AddVertexTexCoord0(newTexCoord, (unsigned short)spine.layer);
                 mesh->Advance();
             }
         }
@@ -20799,7 +20833,7 @@ void FrondEngine::FUN_00bbad60(FrondSpine& spine)
 }   // namespace f3m_00bbad60
 
 // @f3 0x00bbbb70
-// Proposed name (inferred, medium confidence): std::_Uninit_fill_n
+// name: inferred, medium confidence: std::_Uninit_fill_n
 #include <memory>
 namespace f3m_00bbbb70 {
 // std::_Uninit_fill_n<Elem*, unsigned, Elem, Alloc>(first, count, val, alloc, _Nonscalar_ptr_iterator_tag) from the VS2005 <xmemory>
@@ -20817,7 +20851,7 @@ struct Alloc {
     void FUN_00bbad10(Elem* p);
 };
 
-void __cdecl FUN_00bbbb70(Elem* first, unsigned n, const Elem& value, Alloc& al)
+void __cdecl std__Uninit_fill_n_6(Elem* first, unsigned n, const Elem& value, Alloc& al)
 {
     Elem* next = first;
     try {
@@ -20838,7 +20872,7 @@ void __cdecl FUN_00bbbb70(Elem* first, unsigned n, const Elem& value, Alloc& al)
 }   // namespace f3m_00bbbb70
 
 // @f3 0x00bb0490
-// Proposed name (inferred, medium confidence): std::_Uninit_fill_n
+// name: inferred, medium confidence: std::_Uninit_fill_n
 #include <memory>
 namespace f3m_00bb0490 {
 // std::_Uninit_fill_n<Elem*, unsigned, Elem, Alloc> from the VS2005 <xmemory> (16-byte Elem, copy ctor 0x00be0df0; Alloc::destroy instance 0x00bb6d80).
@@ -20855,7 +20889,7 @@ struct Alloc {
     void FUN_00bb6d80(Elem* p);
 };
 
-void __cdecl FUN_00bb0490(Elem* first, unsigned n, const Elem& value, Alloc& al)
+void __cdecl std__Uninit_fill_n(Elem* first, unsigned n, const Elem& value, Alloc& al)
 {
     Elem* next = first;
     try {
@@ -20873,7 +20907,7 @@ void __cdecl FUN_00bb0490(Elem* first, unsigned n, const Elem& value, Alloc& al)
 }   // namespace f3m_00bb0490
 
 // @f3 0x00bb6cd0
-// Proposed name (inferred, medium confidence): std::_Uninit_fill_n
+// name: inferred, medium confidence: std::_Uninit_fill_n
 #include <memory>
 namespace f3m_00bb6cd0 {
 // std::_Uninit_fill_n<Elem*, unsigned, Elem, Alloc> from the VS2005 <xmemory> (16-byte Elem, copy ctor 0x00bb5c30; Alloc::destroy instance 0x00bb6d80).
@@ -20891,7 +20925,7 @@ struct Alloc {
     void FUN_00bb6d80(Elem* p);
 };
 
-void __cdecl FUN_00bb6cd0(Elem* first, unsigned n, const Elem& value, Alloc& al)
+void __cdecl std__Uninit_fill_n_5(Elem* first, unsigned n, const Elem& value, Alloc& al)
 {
     Elem* next = first;
     try {
@@ -20910,7 +20944,7 @@ void __cdecl FUN_00bb6cd0(Elem* first, unsigned n, const Elem& value, Alloc& al)
 }   // namespace f3m_00bb6cd0
 
 // @f3 0x00bb5ef0
-// Proposed name (inferred, medium confidence): std::_Uninit_copy
+// name: inferred, medium confidence: std::_Uninit_copy
 #include <memory>
 namespace f3m_00bb5ef0 {
 // std::_Uninit_copy<Elem*, Elem*, Alloc> from the VS2005 <xmemory> (44-byte Elem). Alloc::construct is the header's
@@ -20930,7 +20964,7 @@ struct Alloc {
     void FUN_00bb5640(Elem* p);
 };
 
-Elem* __cdecl FUN_00bb5ef0(Elem* first, Elem* last, Elem* dest, Alloc& al)
+Elem* __cdecl std__Uninit_copy_5(Elem* first, Elem* last, Elem* dest, Alloc& al)
 {
     Elem* next = dest;
     try {
@@ -20949,9 +20983,9 @@ Elem* __cdecl FUN_00bb5ef0(Elem* first, Elem* last, Elem* dest, Alloc& al)
 }   // namespace f3m_00bb5ef0
 
 // @f3 0x00bb0540
-// Proposed name (inferred, medium confidence): std::_Uninit_move
+// name: inferred, medium confidence: std::_Uninit_move
 namespace f3m_00bb0540 {
-// FUN_00bb0540 (223B, __cdecl, unit_423cda705058) — range move/copy over 16-byte vector elements
+// std__Uninit_move (223B, __cdecl, unit_423cda705058) — range move/copy over 16-byte vector elements
 namespace f3m_00bb0540 {
 
 extern "C" void __cdecl FUN_00401010(void* p);
@@ -20978,7 +21012,7 @@ inline void swap_ptr(unsigned short*& a, unsigned short*& b)
     unsigned short* t = a; a = b; b = t;
 }
 
-Element* __cdecl FUN_00bb0540(Element* first, Element* last, Element* dest, Alloc& al, NonscalarTag, RangeCheckedTag)
+Element* __cdecl std__Uninit_move(Element* first, Element* last, Element* dest, Alloc& al, NonscalarTag, RangeCheckedTag)
 {
     Element* next = dest;
     Element temp;
@@ -21002,7 +21036,7 @@ Element* __cdecl FUN_00bb0540(Element* first, Element* last, Element* dest, Allo
 }   // namespace f3m_00bb0540
 
 // @f3 0x00bbbc90
-// Proposed name (inferred, low confidence): std::_Uninit_move
+// name: inferred, medium confidence (two separate readings agree): std::_Uninit_move
 #include <vector>
 #include <memory>
 namespace f3m_00bbbc90 {
@@ -21030,7 +21064,7 @@ struct Alloc : std::allocator<Outer> {
     void FUN_00bbad10(Outer* p);
 };
 
-Outer* __cdecl FUN_00bbbc90(Outer* first, Outer* last, Outer* dest, Alloc& al,
+Outer* __cdecl std__Uninit_move_4(Outer* first, Outer* last, Outer* dest, Alloc& al,
                             std::_Swap_move_tag, std::_Range_checked_iterator_tag)
 {
     Outer* next = dest;
@@ -21052,7 +21086,7 @@ Outer* __cdecl FUN_00bbbc90(Outer* first, Outer* last, Outer* dest, Alloc& al,
 }   // namespace f3m_00bbbc90
 
 // @f3 0x00ba4f80
-// Proposed name (inferred, medium confidence): CSpeedTreeRT::GetLeafLodSizeAdjustments
+// name: inferred, medium confidence: CSpeedTreeRT::GetLeafLodSizeAdjustments
 #include <string.h>
 #include <stdio.h>
 #include <stdarg.h>
@@ -21060,7 +21094,7 @@ Outer* __cdecl FUN_00bbbc90(Outer* first, Outer* last, Outer* dest, Alloc& al,
 
 namespace b1713 {
 
-struct STHeap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void*); };
+struct STHeap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void*); };
 extern STHeap DAT_01090a78;
 
 struct STText {
@@ -21068,11 +21102,11 @@ struct STText {
     union { char buffer[16]; char* heap; };
     unsigned size;
     unsigned capacity;
-    void FUN_0042f100(const char* p, unsigned len);
-    void Assign(const char* p) { FUN_0042f100(p, (unsigned)strlen(p)); }
+    void std_basic_string_assign_2(const char* p, unsigned len);
+    void Assign(const char* p) { std_basic_string_assign_2(p, (unsigned)strlen(p)); }
     const char* c_str() const { return capacity >= 16 ? heap : buffer; }
     STText(const char* p) { capacity = 15; size = 0; buffer[0] = 0; Assign(p); }
-    ~STText() { if (capacity >= 16) DAT_01090a78.FUN_0086ba60(heap); }
+    ~STText() { if (capacity >= 16) DAT_01090a78.MemoryManager_Deallocate(heap); }
 };
 
 static STText FUN_00bb56f0(const char* format, ...)
@@ -21086,7 +21120,7 @@ static STText FUN_00bb56f0(const char* format, ...)
 
 void FUN_00ba3d50(const char* p);
 }
-inline void* operator new[](size_t size, b1713::STHeap& heap) { return heap.FUN_0086b930(size); }
+inline void* operator new[](size_t size, b1713::STHeap& heap) { return heap.MemoryManager_Allocate(size); }
 namespace b1713 {
 
 struct CSpeedTreeEngine {
@@ -21156,10 +21190,10 @@ public:
     int unk28;
     float* m_pLeafLodSizeAdjustments;
 
-    const float* FUN_00ba4f80();
+    const float* CSpeedTreeRT_GetLeafLodSizeAdjustments();
 };
 
-const float* CSpeedTreeRT::FUN_00ba4f80()
+const float* CSpeedTreeRT::CSpeedTreeRT_GetLeafLodSizeAdjustments()
 {
     try {
         if (m_pLeafLodSizeAdjustments == 0) {
@@ -21180,7 +21214,7 @@ const float* CSpeedTreeRT::FUN_00ba4f80()
 }
 
 // @f3 0x00bab620
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
 #include <vector>
 #include <memory>
 namespace f3m_00bab620 {
@@ -21189,10 +21223,10 @@ namespace f3m_00bab620 {
 struct Elem { int a; int b; int c; };
 
 struct Vec : std::vector<Elem> {
-    void FUN_00bab620(iterator _Where, size_type _Count, const Elem& _Val);
+    void std_vector__Insert_n_3(iterator _Where, size_type _Count, const Elem& _Val);
 };
 
-void Vec::FUN_00bab620(iterator _Where, size_type _Count, const Elem& _Val)
+void Vec::std_vector__Insert_n_3(iterator _Where, size_type _Count, const Elem& _Val)
 {
     Elem _Tmp = _Val;
     size_type _Capacity = capacity();
@@ -21260,7 +21294,7 @@ void Vec::FUN_00bab620(iterator _Where, size_type _Count, const Elem& _Val)
 }   // namespace f3m_00bab620
 
 // @f3 0x00bb5950
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
 #include <vector>
 #include <memory>
 namespace f3m_00bb5950 {
@@ -21269,10 +21303,10 @@ namespace f3m_00bb5950 {
 struct Elem { unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34; };
 
 struct Vec : std::vector<Elem> {
-    void FUN_00bb5950(iterator _Where, size_type _Count, const Elem& _Val);
+    void std_vector__Insert_n_8(iterator _Where, size_type _Count, const Elem& _Val);
 };
 
-void Vec::FUN_00bb5950(iterator _Where, size_type _Count, const Elem& _Val)
+void Vec::std_vector__Insert_n_8(iterator _Where, size_type _Count, const Elem& _Val)
 {
     Elem _Tmp = _Val;
     size_type _Capacity = capacity();
@@ -21484,7 +21518,7 @@ void __cdecl FUN_00bb03e0(Elem* _First, unsigned int _Count, const Elem& _Val, s
 }   // namespace f3m_00bb03e0
 
 // @f3 0x00bb0620
-// Proposed name (inferred, medium confidence): std::_Uninit_move
+// name: inferred, medium confidence: std::_Uninit_move
 #include <vector>
 #include <string>
 #include <memory>
@@ -21493,7 +21527,7 @@ namespace f3m_00bb0620 {
 
 typedef std::vector<unsigned short> Elem;
 
-Elem* __cdecl FUN_00bb0620(Elem* _First, Elem* _Last, Elem* _Dest, std::allocator<Elem>& _Al,
+Elem* __cdecl std__Uninit_move_2(Elem* _First, Elem* _Last, Elem* _Dest, std::allocator<Elem>& _Al,
                           std::_Swap_move_tag, std::_Range_checked_iterator_tag)
 {
     Elem* _Next = _Dest;
@@ -21515,7 +21549,7 @@ Elem* __cdecl FUN_00bb0620(Elem* _First, Elem* _Last, Elem* _Dest, std::allocato
 }   // namespace f3m_00bb0620
 
 // @f3 0x00bb6350
-// Proposed name (inferred, medium confidence): std::_Uninit_fill_n
+// name: inferred, medium confidence: std::_Uninit_fill_n
 #include <vector>
 #include <string>
 #include <memory>
@@ -21527,7 +21561,7 @@ struct Elem {
     float unk1C, unk20, unk24, unk28;
 };
 
-void __cdecl FUN_00bb6350(Elem* _First, unsigned int _Count, const Elem& _Val, std::allocator<Elem>& _Al,
+void __cdecl std__Uninit_fill_n_4(Elem* _First, unsigned int _Count, const Elem& _Val, std::allocator<Elem>& _Al,
                           std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag)
 {
     Elem* _Next = _First;
@@ -21545,7 +21579,7 @@ void __cdecl FUN_00bb6350(Elem* _First, unsigned int _Count, const Elem& _Val, s
 }   // namespace f3m_00bb6350
 
 // @f3 0x00bb7020
-// Proposed name (inferred, medium confidence): std::_Uninit_copy
+// name: inferred, medium confidence: std::_Uninit_copy
 #include <vector>
 #include <string>
 #include <memory>
@@ -21561,7 +21595,7 @@ struct Elem {
     int first, last;
 };
 
-Elem* __cdecl FUN_00bb7020(Elem* _First, Elem* _Last, Elem* _Dest, std::allocator<Elem>& _Al,
+Elem* __cdecl std__Uninit_copy_6(Elem* _First, Elem* _Last, Elem* _Dest, std::allocator<Elem>& _Al,
                           std::_Undefined_move_tag, std::_Range_checked_iterator_tag)
 {
     Elem* _Next = _Dest;
@@ -21614,7 +21648,7 @@ void __cdecl FUN_00bb8ec0(Elem* _First, unsigned int _Count, const Elem& _Val, s
 }   // namespace f3m_00bb8ec0
 
 // @f3 0x00bbefe0
-// Proposed name (inferred, medium confidence): std::_Uninit_copy
+// name: inferred, medium confidence: std::_Uninit_copy
 #include <vector>
 #include <string>
 #include <memory>
@@ -21630,7 +21664,7 @@ struct Elem {
     Point p30, p3c, p48;
 };
 
-Elem* __cdecl FUN_00bbefe0(Elem* _First, Elem* _Last, Elem* _Dest, std::allocator<Elem>& _Al,
+Elem* __cdecl std__Uninit_copy_7(Elem* _First, Elem* _Last, Elem* _Dest, std::allocator<Elem>& _Al,
                           std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag)
 {
     Elem* _Next = _Dest;
@@ -21740,12 +21774,12 @@ struct CSpeedTreeRT {
     char unk46[0x1a];
     IndexedGeometry* frondGeometry;
     char unk64[0x3c];
-    void FUN_00ba5fb0(int method);
+    void CSpeedTreeRT_SetFrondLightingMethod(int method);
 };
 
 // pdb: CSpeedTreeRT::SetFrondLightingMethod | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: eMethod
-void CSpeedTreeRT::FUN_00ba5fb0(int method)
+void CSpeedTreeRT::CSpeedTreeRT_SetFrondLightingMethod(int method)
 {
     try {
         if (!computed) {
@@ -21762,14 +21796,14 @@ void CSpeedTreeRT::FUN_00ba5fb0(int method)
 }
 
 // @f3 0x00bb15b0
-// Proposed name (inferred, medium confidence): std::vector::_Construct_n
+// name: inferred, medium confidence: std::vector::_Construct_n
 #include <vector>
 #include <stdexcept>
 namespace f3m_00bb15b0 {
 
 namespace f3m_00bb15b0 {
 typedef ::f3m_00bb03e0::f3m_00bb03e0::Elem Elem;
-Elem* __cdecl FUN_00baec30(unsigned count, Elem*);
+Elem* __cdecl std_allocator_allocate_4(unsigned count, Elem*);
 
 struct VectorE16a {
     std::allocator<Elem> _Alval;
@@ -21779,7 +21813,7 @@ struct VectorE16a {
 
     unsigned max_size() const { return 0x0fffffff; }
 
-    void FUN_00bb15b0(unsigned _Count, const Elem& _Val);   // _Construct_n
+    void std_vector__Construct_n(unsigned _Count, const Elem& _Val);   // _Construct_n
 
     bool _Buy(unsigned _Capacity)
     {
@@ -21787,10 +21821,10 @@ struct VectorE16a {
         if (_Capacity == 0)
             return (false);
         else if (max_size() < _Capacity)
-            ::f3m_00bb19c0::NativeInsert650::FUN_00bc5f00();
+            ::f3m_00bb19c0::NativeInsert650::std_vector__Xlen();
         else
         {
-            _Myfirst = FUN_00baec30(_Capacity, (Elem*)0);
+            _Myfirst = std_allocator_allocate_4(_Capacity, (Elem*)0);
             _Mylast = _Myfirst;
             _Myend = _Myfirst + _Capacity;
         }
@@ -21804,10 +21838,10 @@ struct VectorE16a {
         return (_Ptr + _Count);
     }
 
-    void FUN_00bafed0();                                                               // _Tidy
+    void std_vector__Tidy();                                                               // _Tidy
 };
 
-void VectorE16a::FUN_00bb15b0(unsigned _Count, const Elem& _Val)
+void VectorE16a::std_vector__Construct_n(unsigned _Count, const Elem& _Val)
 {
     if (_Buy(_Count))
     {
@@ -21815,7 +21849,7 @@ void VectorE16a::FUN_00bb15b0(unsigned _Count, const Elem& _Val)
             _Mylast = _Ufill(_Myfirst, _Count, _Val);
         }
         catch (...) {
-            FUN_00bafed0();
+            std_vector__Tidy();
             throw;
         }
     }
@@ -21825,6 +21859,7 @@ void VectorE16a::FUN_00bb15b0(unsigned _Count, const Elem& _Val)
 }   // namespace f3m_00bb15b0
 
 // @f3 0x00ba7fd0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <exception>
 namespace f3m_00ba7fd0 {
 
@@ -21833,12 +21868,12 @@ namespace f3m_00ba7fd0 {
 namespace f3m_00ba7fd0 {
 // pdb: CSpeedTreeRT::SetTime | SpeedTreeRT.obj | fnv360_0822_retail, call_gap, low
 // pdb params: fTime
-void FUN_00ba7fd0(float time)
+void CSpeedTreeRT_SetTime(float time)
 {
     using namespace sol7d10;
     try {
         ::DAT_01178304 = time;
-        FUN_00ba6f70(false);
+        CSpeedTreeRT_NotifyAllTreesOfEvent(false);
     } catch (std::exception& error) {
         FUN_00ba3d50(FUN_00bb56f0("%s - failed [%s]", "CSpeedTreeRT::SetTime", error.what()).c_str());
     } catch (...) {
@@ -21856,24 +21891,24 @@ namespace f3m_00ba6d10 {
 // the SpeedTree formatter and error sink. The table accessor returns a float array.
 namespace f3m_00ba6d10 {
 struct LeafGeometry {
-    const float* FUN_00bb2ce0(int* entryCount);
+    const float* CLeafGeometry_GetLeafBillboardTable(int* entryCount);
 };
 
 struct CSpeedTreeRT {
     void* engine;
     void* branchGeometry;
     LeafGeometry* leafGeometry;
-    const float* FUN_00ba6d10(int* entryCount);
+    const float* CSpeedTreeRT_GetLeafBillboardTable(int* entryCount);
 };
 
 // pdb: CSpeedTreeRT::GetLeafBillboardTable | SpeedTreeRT.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: nEntryCount
-const float* CSpeedTreeRT::FUN_00ba6d10(int* entryCount)
+const float* CSpeedTreeRT::CSpeedTreeRT_GetLeafBillboardTable(int* entryCount)
 {
     using namespace sol7d10;
     const float* billboardTable = 0;
     try {
-        billboardTable = leafGeometry->FUN_00bb2ce0(entryCount);
+        billboardTable = leafGeometry->CLeafGeometry_GetLeafBillboardTable(entryCount);
     } catch (std::exception& error) {
         FUN_00ba3d50(FUN_00bb56f0("%s - failed [%s]", "CSpeedTreeRT::GetLeafBillboardTable", error.what()).c_str());
     } catch (...) {
@@ -21911,7 +21946,7 @@ unsigned int Tree::CSpeedTreeRT_GetSeed() const {
             result = data->value;
         } else {
             static const char message[] = "SetTreeSize() has no effect after DeleteTransientData() has been called";
-            sol7d10::DAT_01068a70.FUN_0042f100(message, sizeof(message) - 1);
+            sol7d10::DAT_01068a70.std_basic_string_assign_2(message, sizeof(message) - 1);
         }
     } catch (std::exception& error) {
         FUN_00ba3d50(FUN_00bb56f0("%s - failed [%s]", "CSpeedTreeRT::SetTreeSize", error.what()).c_str());
@@ -21945,12 +21980,12 @@ struct CSpeedTreeRT {
     char reserved[0x35];
     bool computed;
 
-    void FUN_00ba5d50(int method);
+    void CSpeedTreeRT_SetBranchLightingMethod(int method);
 };
 
 // pdb: CSpeedTreeRT::SetBranchLightingMethod | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: eMethod
-void CSpeedTreeRT::FUN_00ba5d50(int method)
+void CSpeedTreeRT::CSpeedTreeRT_SetBranchLightingMethod(int method)
 {
     using namespace sol7d10;
     try {
@@ -21991,12 +22026,12 @@ struct CSpeedTreeRT {
     CLightingEngine* m_pLightingEngine;
     char beforeComputed[0x45 - 0x10];
     bool m_bTreeComputed;
-    void FUN_00ba5e80(ELightingMethod method);
+    void CSpeedTreeRT_SetLeafLightingMethod(ELightingMethod method);
 };
 
 // pdb: CSpeedTreeRT::SetLeafLightingMethod | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: eMethod
-void CSpeedTreeRT::FUN_00ba5e80(ELightingMethod method) {
+void CSpeedTreeRT::CSpeedTreeRT_SetLeafLightingMethod(ELightingMethod method) {
     using namespace sol7d10;
     try {
         if (!m_bTreeComputed) {
@@ -22004,7 +22039,7 @@ void CSpeedTreeRT::FUN_00ba5e80(ELightingMethod method) {
             m_pLeafGeometry->staticLighting = (method == LIGHT_STATIC);
         } else {
             static const char message[] = "SetLeafLightingMethod() has no effect after Compute() has been called";
-            sol7d10::DAT_01068a70.FUN_0042f100(message, sizeof(message) - 1);
+            sol7d10::DAT_01068a70.std_basic_string_assign_2(message, sizeof(message) - 1);
         }
     } catch (std::exception& error) {
         FUN_00ba3d50(FUN_00bb56f0("%s - failed [%s]", "CSpeedTreeRT::SetLeafLightingMethod", error.what()).c_str());
@@ -22016,6 +22051,7 @@ void CSpeedTreeRT::FUN_00ba5e80(ELightingMethod method) {
 }   // namespace f3m_00ba5e80
 
 // @f3 0x00ba88b0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <exception>
 extern const char DAT_00ea7a8c[];
 namespace f3m_00ba88b0 {
@@ -22025,16 +22061,16 @@ namespace f3m_00ba88b0 {
 struct CSpeedTreeRT : W474Tree {
     CSpeedTreeRT(CSpeedTreeRT*);
     static void* operator new(unsigned size) {
-        return b1713::DAT_01090a78.FUN_0086b930(size);
+        return b1713::DAT_01090a78.MemoryManager_Allocate(size);
     }
     static void operator delete(void* memory) {
-        b1713::DAT_01090a78.FUN_0086ba60(memory);
+        b1713::DAT_01090a78.MemoryManager_Deallocate(memory);
     }
-    CSpeedTreeRT* FUN_00ba88b0();
+    CSpeedTreeRT* CSpeedTreeRT_MakeInstance();
 };
 
 // pdb: CSpeedTreeRT::MakeInstance | SpeedTreeRT.obj | fnv360_0822_retail, call_gap, low
-CSpeedTreeRT* CSpeedTreeRT::FUN_00ba88b0()
+CSpeedTreeRT* CSpeedTreeRT::CSpeedTreeRT_MakeInstance()
 {
     CSpeedTreeRT* instance = 0;
     try {
@@ -22052,6 +22088,7 @@ CSpeedTreeRT* CSpeedTreeRT::FUN_00ba88b0()
 }   // namespace f3m_00ba88b0
 
 // @f3 0x00ba6be0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <exception>
 extern const char DAT_00ea78b8[];
 namespace f3m_00ba6be0 {
@@ -22072,11 +22109,11 @@ struct Tree {
     int other38, other3c, other40;
     char other44;
     bool ownsGeometry;
-    void FUN_00ba6be0();
+    void CSpeedTreeRT_DeleteBranchGeometry();
 };
 
 // pdb: CSpeedTreeRT::DeleteBranchGeometry | SpeedTreeRT.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-void Tree::FUN_00ba6be0() {
+void Tree::CSpeedTreeRT_DeleteBranchGeometry() {
     try {
         if (ownsGeometry && branchGeometry && !instanceData && *referenceCount == 1) {
             delete branchGeometry;
@@ -22098,6 +22135,7 @@ void Tree::FUN_00ba6be0() {
 }   // namespace f3m_00ba6be0
 
 // @f3 0x00ba46f0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <exception>
 namespace f3m_00ba46f0 {
 
@@ -22114,11 +22152,11 @@ struct CSpeedTreeRT {
     char reserved46[0x1a];
     FrondGeometry* frondGeometry;
 
-    void FUN_00ba46f0();
+    void CSpeedTreeRT_DeleteFrondGeometry();
 };
 
 // pdb: CSpeedTreeRT::DeleteFrondGeometry | SpeedTreeRT.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-void CSpeedTreeRT::FUN_00ba46f0()
+void CSpeedTreeRT::CSpeedTreeRT_DeleteFrondGeometry()
 {
     using namespace sol7d10;
     try {
@@ -22190,7 +22228,7 @@ struct IndexedGeometry {
     bool vertexWeighting;
     char unk13;
     int windMethod;
-    void FUN_00baf220(bool enable);
+    void CIndexedGeometry_ComputeWindEffect(bool enable);
     void SetVertexWeighting(bool enable) { vertexWeighting = enable; }
     void SetManualWind(bool enable) { manualWind = enable; }
     void SetWindMethod(int method) { windMethod = method; }
@@ -22231,18 +22269,18 @@ struct CSpeedTreeRT {
     char unk46[0x1a];
     IndexedGeometry* frondGeometry;
     char unk64[0x3c];
-    void FUN_00ba63b0(int method);
+    void CSpeedTreeRT_SetBranchWindMethod(int method);
 };
 
 // pdb: CSpeedTreeRT::SetBranchWindMethod | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: eMethod
-void CSpeedTreeRT::FUN_00ba63b0(int method)
+void CSpeedTreeRT::CSpeedTreeRT_SetBranchWindMethod(int method)
 {
     try {
         if (!computed) {
             if (method == 2 && windInfo->branchMethod == 1) {
                 branchGeometry->SetVertexWeighting(false);
-                branchGeometry->FUN_00baf220(false);
+                branchGeometry->CIndexedGeometry_ComputeWindEffect(false);
             }
             windInfo->branchMethod = method;
             branchGeometry->SetManualWind(method != 2);
@@ -22312,7 +22350,7 @@ struct IndexedGeometry {
     bool vertexWeighting;
     char unk13;
     int windMethod;
-    void FUN_00baf220(bool enable);
+    void CIndexedGeometry_ComputeWindEffect(bool enable);
     void SetVertexWeighting(bool enable) { vertexWeighting = enable; }
     void SetManualWind(bool enable) { manualWind = enable; }
     void SetWindMethod(int method) { windMethod = method; }
@@ -22353,18 +22391,18 @@ struct CSpeedTreeRT {
     char unk46[0x1a];
     IndexedGeometry* frondGeometry;
     char unk64[0x3c];
-    void FUN_00ba6500(int method);
+    void CSpeedTreeRT_SetFrondWindMethod(int method);
 };
 
 // pdb: CSpeedTreeRT::SetFrondWindMethod | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: eMethod
-void CSpeedTreeRT::FUN_00ba6500(int method)
+void CSpeedTreeRT::CSpeedTreeRT_SetFrondWindMethod(int method)
 {
     try {
         if (!computed) {
             if (method == 2 && windInfo->frondMethod == 1) {
                 frondGeometry->SetVertexWeighting(false);
-                frondGeometry->FUN_00baf220(false);
+                frondGeometry->CIndexedGeometry_ComputeWindEffect(false);
             }
             windInfo->frondMethod = method;
             frondGeometry->SetManualWind(method != 2);
@@ -22380,7 +22418,7 @@ void CSpeedTreeRT::FUN_00ba6500(int method)
 }
 
 // @f3 0x00ba67f0
-// Proposed name (inferred, medium confidence): CSpeedTreeRT::SetNumWindMatrices
+// name: inferred, medium confidence: CSpeedTreeRT::SetNumWindMatrices
 #include <string>
 #include <exception>
 #include <stdio.h>
@@ -22411,15 +22449,15 @@ static String FUN_00bb56f0(const char* format, ...)
     return String(text);
 }
 
-struct WindMatrices { unsigned short count; void FUN_00ba1ad0(int count); };
+struct WindMatrices { unsigned short count; void CWindEngine_SetNumWindMatrices(int count); };
 extern WindMatrices DAT_01178308;
 
-struct CSpeedTreeRT { static void FUN_00ba67f0(int count); };
+struct CSpeedTreeRT { static void CSpeedTreeRT_SetNumWindMatrices(int count); };
 
-void CSpeedTreeRT::FUN_00ba67f0(int count)
+void CSpeedTreeRT::CSpeedTreeRT_SetNumWindMatrices(int count)
 {
     try {
-        DAT_01178308.FUN_00ba1ad0(count);
+        DAT_01178308.CWindEngine_SetNumWindMatrices(count);
     } catch (std::exception& e) {
         FUN_00ba3d50(FUN_00bb56f0("%s - failed [%s]", "CSpeedTreeRT::SetNumWindMatrices", e.what()).c_str());
     } catch (...) {
@@ -22520,12 +22558,12 @@ struct CSpeedTreeRT {
     char unk46[0x1a];
     IndexedGeometry* frondGeometry;
     char unk64[0x3c];
-    void FUN_00ba6150(int groups);
+    void CSpeedTreeRT_SetNumLeafRockingGroups(int groups);
 };
 
 // pdb: CSpeedTreeRT::SetNumLeafRockingGroups | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: nRockingGroups
-void CSpeedTreeRT::FUN_00ba6150(int groups)
+void CSpeedTreeRT::CSpeedTreeRT_SetNumLeafRockingGroups(int groups)
 {
     try {
         if (!computed) {
@@ -22634,12 +22672,12 @@ struct CSpeedTreeRT {
     char unk46[0x1a];
     IndexedGeometry* frondGeometry;
     char unk64[0x3c];
-    void FUN_00ba6280(int method);
+    void CSpeedTreeRT_SetLeafWindMethod(int method);
 };
 
 // pdb: CSpeedTreeRT::SetLeafWindMethod | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: eMethod
-void CSpeedTreeRT::FUN_00ba6280(int method)
+void CSpeedTreeRT::CSpeedTreeRT_SetLeafWindMethod(int method)
 {
     try {
         if (!computed) {
@@ -22667,7 +22705,7 @@ struct Engine {
     Position position;
     float state10;
     float level;
-    float FUN_00bbda60();
+    float CTreeEngine_ComputeLod();
 };
 struct Instance {
     int state00;
@@ -22687,11 +22725,11 @@ void Tree::CSpeedTreeRT_ComputeLodLevel() {
             Position savedPosition = engine->position;
             float savedLevel = engine->level;
             engine->position = instance->position;
-            instance->level = engine->FUN_00bbda60();
+            instance->level = engine->CTreeEngine_ComputeLod();
             engine->level = savedLevel;
             engine->position = savedPosition;
         } else {
-            engine->FUN_00bbda60();
+            engine->CTreeEngine_ComputeLod();
         }
     } catch (std::exception& error) {
         sol7d10::FUN_00ba3d50(sol7d10::FUN_00bb56f0(
@@ -22709,21 +22747,21 @@ void Tree::CSpeedTreeRT_ComputeLodLevel() {
 #include <memory>
 namespace f3m_00bb9a30 {
 void __cdecl FUN_00c01e8b();
-__declspec(noreturn) void __cdecl FUN_00bc5f00();
+__declspec(noreturn) void __cdecl std_vector__Xlen();
 namespace f3m_00bb9a30 {
 struct Elem48 { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c; ~Elem48(); };
 
 struct Alloc9a30 { int unused; };
-Elem48* __cdecl FUN_00bb4760(unsigned int count, unsigned int base);
+Elem48* __cdecl std_allocator_allocate_7(unsigned int count, unsigned int base);
 struct FUN_00bb9a30 {
     Alloc9a30 alloc;
     Elem48* first;
     Elem48* last;
     Elem48* end;
     FUN_00bb9a30(const FUN_00bb9a30& right);
-    void FUN_00bb9900();
+    void std_vector__Tidy_3();
 };
-Elem48* __cdecl FUN_00bb7020(Elem48* f, Elem48* l, Elem48* dest, Alloc9a30& a, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+Elem48* __cdecl std__Uninit_copy_6(Elem48* f, Elem48* l, Elem48* dest, Alloc9a30& a, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
 FUN_00bb9a30::FUN_00bb9a30(const FUN_00bb9a30& right)
 {
     unsigned int count = right.first == 0 ? 0 : (unsigned int)(right.last - right.first);
@@ -22732,8 +22770,8 @@ FUN_00bb9a30::FUN_00bb9a30(const FUN_00bb9a30& right)
     end = 0;
     if (count != 0) {
         if (count > 0x5555555)
-            FUN_00bc5f00();
-        Elem48* p = FUN_00bb4760(count, 0);
+            std_vector__Xlen();
+        Elem48* p = std_allocator_allocate_7(count, 0);
         first = p;
         last = p;
         end = p + count;
@@ -22745,9 +22783,9 @@ FUN_00bb9a30::FUN_00bb9a30(const FUN_00bb9a30& right)
             if (b > right.last)
                 FUN_00c01e8b();
             Elem48* d = first;
-            last = FUN_00bb7020(b, e, d, alloc, std::_Ptr_cat(b, d), std::_Range_checked_iterator_tag());
+            last = std__Uninit_copy_6(b, e, d, alloc, std::_Ptr_cat(b, d), std::_Range_checked_iterator_tag());
         } catch (...) {
-            FUN_00bb9900();
+            std_vector__Tidy_3();
             throw;
         }
     }
@@ -22774,12 +22812,12 @@ struct CSpeedTreeRT {
     char beforeComputed[0x45 - 0x14];
     bool m_bTreeComputed;
 
-    void FUN_00ba68f0(unsigned int startingMatrix, unsigned int matrixSpan);
+    void CSpeedTreeRT_SetLocalMatrices(unsigned int startingMatrix, unsigned int matrixSpan);
 };
 
 // pdb: CSpeedTreeRT::SetLocalMatrices | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: nStartingMatrix, nMatrixSpan
-void CSpeedTreeRT::FUN_00ba68f0(unsigned int startingMatrix, unsigned int matrixSpan) {
+void CSpeedTreeRT::CSpeedTreeRT_SetLocalMatrices(unsigned int startingMatrix, unsigned int matrixSpan) {
     using namespace sol7d10;
     try {
         if (!m_bTreeComputed) {
@@ -22787,11 +22825,11 @@ void CSpeedTreeRT::FUN_00ba68f0(unsigned int startingMatrix, unsigned int matrix
                 m_pWindEngine->FUN_00bae3b0(startingMatrix, matrixSpan);
             } else {
                 static const char message[] = "SetLocalMatrices() parameters exceed available wind matrices";
-                sol7d10::DAT_01068a70.FUN_0042f100(message, sizeof(message) - 1);
+                sol7d10::DAT_01068a70.std_basic_string_assign_2(message, sizeof(message) - 1);
             }
         } else {
             static const char message[] = "SetLocalMatrices() has no effect after Compute() has been called";
-            sol7d10::DAT_01068a70.FUN_0042f100(message, sizeof(message) - 1);
+            sol7d10::DAT_01068a70.std_basic_string_assign_2(message, sizeof(message) - 1);
         }
     } catch (std::exception& error) {
         FUN_00ba3d50(FUN_00bb56f0("%s - failed [%s]", "CSpeedTreeRT::SetLocalMatrices", error.what()).c_str());
@@ -22808,8 +22846,8 @@ void CSpeedTreeRT::FUN_00ba68f0(unsigned int startingMatrix, unsigned int matrix
 extern const char DAT_00ea7bd8[], DAT_00ea7bb8[], DAT_00ea7b98[], DAT_00ea7b78[], DAT_00ea7b3c[];
 namespace f3m_00ba8fd0 {
 struct TreeHeap {
-    void* FUN_0086b930(unsigned size);
-    void FUN_0086ba60(void* p) throw();
+    void* MemoryManager_Allocate(unsigned size);
+    void MemoryManager_Deallocate(void* p) throw();
 };
 extern TreeHeap DAT_01090a78;
 struct TreeFile {
@@ -22825,31 +22863,31 @@ struct TreeFile {
     virtual int GetSize();
     int NiBinaryStream_Read(unsigned char* buffer, int size);
 };
-TreeFile* FUN_00bc7fc0(const char* filename, int mode, int flags, bool buffered);
+TreeFile* FileFinder_GetFile(const char* filename, int mode, int flags, bool buffered);
 int* FUN_00c02a76() throw();
 char* FUN_00c07efc(int error) throw();
 struct Tree {
-    bool FUN_00ba8c40(unsigned char* buffer, int size);
-    bool FUN_00ba8fd0(const char* filename);
+    bool CSpeedTreeRT_LoadTree(unsigned char* buffer, int size);
+    bool CSpeedTreeRT_LoadTree_2(const char* filename);
 };
 
 // pdb: CSpeedTreeRT::LoadTree | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pFilename
-bool Tree::FUN_00ba8fd0(const char* filename) {
+bool Tree::CSpeedTreeRT_LoadTree_2(const char* filename) {
     bool loaded = false;
     TreeFile* file = 0;
     try {
         if (filename) {
-            file = FUN_00bc7fc0(filename, 0, 0x2800, true);
+            file = FileFinder_GetFile(filename, 0, 0x2800, true);
             if (file) {
                 int size = file->GetSize();
                 if (size > 0) {
                     unsigned char* buffer = static_cast<unsigned char*>(
-                        DAT_01090a78.FUN_0086b930(size));
+                        DAT_01090a78.MemoryManager_Allocate(size));
                     int count = file->NiBinaryStream_Read(buffer, size);
                     if (count == size) {
-                        loaded = FUN_00ba8c40(buffer, size);
-                        DAT_01090a78.FUN_0086ba60(buffer);
+                        loaded = CSpeedTreeRT_LoadTree(buffer, size);
+                        DAT_01090a78.MemoryManager_Deallocate(buffer);
                         delete file;
                     } else {
                         throw std::exception(sol7d10::FUN_00bb56f0(
@@ -22876,7 +22914,7 @@ bool Tree::FUN_00ba8fd0(const char* filename) {
 }
 
 // @f3 0x00bb9260
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
 #include <string>
 #include <memory>
 #include <iterator>
@@ -22891,16 +22929,16 @@ struct _Iterator_base {
 struct Iter : _Iterator_base {
     Elem* _Myptr;
 };
-__declspec(noreturn) void __cdecl FUN_00bc5f00();
-Elem* __cdecl FUN_00bb47c0(unsigned int count, Elem* hint);
-Elem* __cdecl FUN_00bb5ef0(Elem* first, Elem* last, Elem* dest, Vec& al, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+__declspec(noreturn) void __cdecl std_vector__Xlen();
+Elem* __cdecl std_allocator_allocate_8(unsigned int count, Elem* hint);
+Elem* __cdecl std__Uninit_copy_5(Elem* first, Elem* last, Elem* dest, Vec& al, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
 inline Elem* _Unchecked_uninitialized_move(Elem* first, Elem* last, Elem* dest, Vec& al)
 {
-    return FUN_00bb5ef0(first, last, dest, al, std::_Ptr_cat(dest, dest), std::_Range_checked_iterator_tag());
+    return std__Uninit_copy_5(first, last, dest, al, std::_Ptr_cat(dest, dest), std::_Range_checked_iterator_tag());
 }
-void __cdecl FUN_00bb5cd0(Elem* first, Elem* last, Vec& al, std::_Nonscalar_ptr_iterator_tag) throw();
+void __cdecl std__Destroy_range_2(Elem* first, Elem* last, Vec& al, std::_Nonscalar_ptr_iterator_tag) throw();
 Elem* __cdecl FUN_00bb8e50(Elem* first, Elem* last, Elem* dest);
-void __cdecl FUN_00bb63e0(Elem* first, Elem* last, const Elem& val);
+void __cdecl std_fill_5(Elem* first, Elem* last, const Elem& val);
 struct Vec {
     unsigned char _Alval;
     Elem* _Myfirst;
@@ -22911,13 +22949,13 @@ struct Vec {
     unsigned int max_size() const { return size_t(-1) / sizeof(Elem); }
     unsigned int FUN_00bdfe40() const;
     Elem* _Umove_inl(Elem* first, Elem* last, Elem* ptr) { return _Unchecked_uninitialized_move(first, last, ptr, *this); }
-    Elem* FUN_00bb8db0(Elem* ptr, unsigned int count, const Elem& val);
-    Elem* FUN_00bb8e20(Elem* first, Elem* last, Elem* dest);
-    void FUN_00bb6b60(Elem* first, Elem* last);
-    void FUN_00bb9260(Iter _Where, unsigned int _Count, const Elem& _Val);
+    Elem* std_vector__Ufill_8(Elem* ptr, unsigned int count, const Elem& val);
+    Elem* std_vector__Ucopy_7(Elem* first, Elem* last, Elem* dest);
+    void std_vector__Destroy_2(Elem* first, Elem* last);
+    void std_vector__Insert_n_9(Iter _Where, unsigned int _Count, const Elem& _Val);
 };
 
-void Vec::FUN_00bb9260(Iter _Where, unsigned int _Count, const Elem& _Val)
+void Vec::std_vector__Insert_n_9(Iter _Where, unsigned int _Count, const Elem& _Val)
 {
     Elem _Tmp = _Val;
     unsigned int _Capacity = capacity();
@@ -22925,24 +22963,24 @@ void Vec::FUN_00bb9260(Iter _Where, unsigned int _Count, const Elem& _Val)
     if (_Count == 0)
         ;
     else if (max_size() - size() < _Count)
-        FUN_00bc5f00();
+        std_vector__Xlen();
     else if (_Capacity < size() + _Count)
     {
         _Capacity = max_size() - _Capacity / 2 < _Capacity ? 0 : _Capacity + _Capacity / 2;
         if (_Capacity < size() + _Count)
             _Capacity = FUN_00bdfe40() + _Count;
-        Elem* _Newvec = FUN_00bb47c0(_Capacity, (Elem*)0);
+        Elem* _Newvec = std_allocator_allocate_8(_Capacity, (Elem*)0);
         Elem* _Ptr = _Newvec;
 
         try
         {
             _Ptr = _Umove_inl(_Myfirst, _Where._Myptr, _Newvec);
-            _Ptr = FUN_00bb8db0(_Ptr, _Count, _Tmp);
+            _Ptr = std_vector__Ufill_8(_Ptr, _Count, _Tmp);
             _Umove_inl(_Where._Myptr, _Mylast, _Ptr);
         }
         catch (...)
         {
-            FUN_00bb6b60(_Newvec, _Ptr);
+            std_vector__Destroy_2(_Newvec, _Ptr);
             ::operator delete(_Newvec);
             throw;
         }
@@ -22951,7 +22989,7 @@ void Vec::FUN_00bb9260(Iter _Where, unsigned int _Count, const Elem& _Val)
         if (_Myfirst != 0)
         {
             std::_Nonscalar_ptr_iterator_tag _Tag;
-            FUN_00bb5cd0(_Myfirst, _Mylast, *this, _Tag);
+            std__Destroy_range_2(_Myfirst, _Mylast, *this, _Tag);
             ::operator delete(_Myfirst);
         }
         _Myend = _Newvec + _Capacity;
@@ -22960,41 +22998,41 @@ void Vec::FUN_00bb9260(Iter _Where, unsigned int _Count, const Elem& _Val)
     }
     else if ((unsigned int)(_Mylast - _Where._Myptr) < _Count)
     {
-        FUN_00bb8e20(_Where._Myptr, _Mylast, _Where._Myptr + _Count);
+        std_vector__Ucopy_7(_Where._Myptr, _Mylast, _Where._Myptr + _Count);
 
         try
         {
-            FUN_00bb8db0(_Mylast, _Count - (_Mylast - _Where._Myptr), _Tmp);
+            std_vector__Ufill_8(_Mylast, _Count - (_Mylast - _Where._Myptr), _Tmp);
         }
         catch (...)
         {
-            FUN_00bb6b60(_Where._Myptr + _Count, _Mylast + _Count);
+            std_vector__Destroy_2(_Where._Myptr + _Count, _Mylast + _Count);
             throw;
         }
 
         _Mylast += _Count;
-        FUN_00bb63e0(_Where._Myptr, _Mylast - _Count, _Tmp);
+        std_fill_5(_Where._Myptr, _Mylast - _Count, _Tmp);
     }
     else
     {
         Elem* _Oldend = _Mylast;
-        _Mylast = FUN_00bb8e20(_Oldend - _Count, _Oldend, _Mylast);
+        _Mylast = std_vector__Ucopy_7(_Oldend - _Count, _Oldend, _Mylast);
         FUN_00bb8e50(_Where._Myptr, _Oldend - _Count, _Oldend);
-        FUN_00bb63e0(_Where._Myptr, _Where._Myptr + _Count, _Tmp);
+        std_fill_5(_Where._Myptr, _Where._Myptr + _Count, _Tmp);
     }
 }
 }
 }   // namespace f3m_00bb9260
 
 // @f3 0x00bb1670
-// Proposed name (inferred, medium confidence): std::vector::_Construct_n
+// name: inferred, medium confidence: std::vector::_Construct_n
 #include <vector>
 #include <stdexcept>
 namespace f3m_00bb1670 {
 
 namespace f3m_00bb1670 {
 typedef ::f3m_00bb1060::worker2462::Element Elem;
-Elem* __cdecl FUN_00baec30(unsigned count, Elem*);
+Elem* __cdecl std_allocator_allocate_4(unsigned count, Elem*);
 
 struct VectorE16a {
     ::f3m_00bb1060::worker2462::Allocator _Alval;
@@ -23004,7 +23042,7 @@ struct VectorE16a {
 
     unsigned max_size() const { return 0x0fffffff; }
 
-    void FUN_00bb1670(unsigned _Count, const Elem& _Val);   // _Construct_n
+    void std_vector__Construct_n_2(unsigned _Count, const Elem& _Val);   // _Construct_n
 
     bool _Buy(unsigned _Capacity)
     {
@@ -23012,10 +23050,10 @@ struct VectorE16a {
         if (_Capacity == 0)
             return (false);
         else if (max_size() < _Capacity)
-            ::f3m_00bb19c0::NativeInsert650::FUN_00bc5f00();
+            ::f3m_00bb19c0::NativeInsert650::std_vector__Xlen();
         else
         {
-            _Myfirst = FUN_00baec30(_Capacity, (Elem*)0);
+            _Myfirst = std_allocator_allocate_4(_Capacity, (Elem*)0);
             _Mylast = _Myfirst;
             _Myend = _Myfirst + _Capacity;
         }
@@ -23028,10 +23066,10 @@ struct VectorE16a {
         return (_Ptr + _Count);
     }
 
-    void FUN_00bafed0();                                                               // _Tidy
+    void std_vector__Tidy();                                                               // _Tidy
 };
 
-void VectorE16a::FUN_00bb1670(unsigned _Count, const Elem& _Val)
+void VectorE16a::std_vector__Construct_n_2(unsigned _Count, const Elem& _Val)
 {
     if (_Buy(_Count))
     {
@@ -23039,7 +23077,7 @@ void VectorE16a::FUN_00bb1670(unsigned _Count, const Elem& _Val)
             _Mylast = _Ufill(_Myfirst, _Count, _Val);
         }
         catch (...) {
-            FUN_00bafed0();
+            std_vector__Tidy();
             throw;
         }
     }
@@ -23061,7 +23099,7 @@ struct Text {
  void FUN_0042dba0();
  ~Text(){ FUN_0042dba0(); }
  const char* c_str() const {return capacity>=16 ? heap:buffer;}
- void FUN_0042f100(const char*,unsigned);
+ void std_basic_string_assign_2(const char*,unsigned);
 };
 extern Text DAT_01068a70;
 extern const char DAT_00ea73d0[],DAT_00ea7388[],DAT_00ea7368[],DAT_00ea7220[],DAT_00ea71f8[];
@@ -23079,17 +23117,17 @@ struct Engine {
 };
 struct Tree {
  Engine* engine;
- void FUN_00ba5b00(float size, float variance);
+ void CSpeedTreeRT_SetTreeSize(float size, float variance);
 };
 // pdb: CSpeedTreeRT::SetTreeSize | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: fNewSize, fNewVariance
-void Tree::FUN_00ba5b00(float size, float variance) {
+void Tree::CSpeedTreeRT_SetTreeSize(float size, float variance) {
  try {
   if (engine->flag21) {
    if (size > 0.0) engine->FUN_00bbda40(size, variance);
-   else DAT_01068a70.FUN_0042f100(DAT_00ea73d0, 0x3c);
+   else DAT_01068a70.std_basic_string_assign_2(DAT_00ea73d0, 0x3c);
   }
-  else DAT_01068a70.FUN_0042f100(DAT_00ea7388, 0x47);
+  else DAT_01068a70.std_basic_string_assign_2(DAT_00ea7388, 0x47);
  } catch (std::exception& e) {
   FUN_00ba3d50(FUN_00bb56f0(DAT_00ea7220, DAT_00ea7368, e.what()).c_str());
  } catch (...) {
@@ -23099,6 +23137,7 @@ void Tree::FUN_00ba5b00(float size, float variance) {
 }
 
 // @f3 0x00ba6e00
+// name: medium confidence, the symbol link and a separate reading agree
 #include <exception>
 #include <stdio.h>
 #include <stdarg.h>
@@ -23128,7 +23167,7 @@ struct CVec3 {
 };
 
 struct CLightingEngine {
-    void FUN_00bae4f0(const CVec3& cTreeCenter, void* pAllLeaves, unsigned short nNumLeafLods);   // ComputeLeafStaticLighting
+    void CLightingEngine_ComputeLeafStaticLighting(const CVec3& cTreeCenter, void* pAllLeaves, unsigned short nNumLeafLods);   // ComputeLeafStaticLighting
 };
 
 struct CTreeEngine {
@@ -23153,11 +23192,11 @@ struct CSpeedTreeRT {
             FUN_00ba3d50("GetBoundingBox() expects a non-NULL parameter");
     }
     unsigned short GetNumLeafLodLevels() const { return m_pEngine->m_nNumLeafLodLevels; }
-    void FUN_00ba6e00();                    // ComputeLeafStaticLighting
+    void CSpeedTreeRT_ComputeLeafStaticLighting();                    // ComputeLeafStaticLighting
 };
 
 // pdb: CSpeedTreeRT::ComputeLeafStaticLighting | SpeedTreeRT.obj | fnv360_0822_retail, call_gap, low
-void CSpeedTreeRT::FUN_00ba6e00()
+void CSpeedTreeRT::CSpeedTreeRT_ComputeLeafStaticLighting()
 {
     try {
         float afBoundingBox[6];
@@ -23166,7 +23205,7 @@ void CSpeedTreeRT::FUN_00ba6e00()
                           (afBoundingBox[1] + afBoundingBox[4]) * 0.5,
                           (afBoundingBox[2] + afBoundingBox[5]) * 0.5);
         void* pAllLeaves = m_pEngine->m_pAllLeaves;
-        m_pLightingEngine->FUN_00bae4f0(cTreeCenter, pAllLeaves, GetNumLeafLodLevels());
+        m_pLightingEngine->CLightingEngine_ComputeLeafStaticLighting(cTreeCenter, pAllLeaves, GetNumLeafLodLevels());
     } catch (std::exception& cException) {
         FUN_00ba3d50(FUN_00bb56f0(DAT_00ea7220, DAT_00ea7900, cException.what()).c_str());
     } catch (...) {
@@ -23178,6 +23217,7 @@ void CSpeedTreeRT::FUN_00ba6e00()
 }   // namespace f3m_00ba6e00
 
 // @f3 0x00ba71d0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <exception>
 #include <stdio.h>
 #include <stdarg.h>
@@ -23213,33 +23253,33 @@ class CSpeedTreeRT {
 public:
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64, unk68;
     unsigned char unk6c_flag;   // +0x6c: 360 billboards available
-    void FUN_00ba4820(Geometry* g, unsigned short lod);   // GetBranchGeometry
-    void FUN_00ba4bd0(Geometry* g, unsigned short lod);   // GetFrondGeometry
-    void FUN_00ba23d0(Geometry* g, unsigned short lod);   // GetLeafGeometry
-    void FUN_00ba2a80(Geometry* g, unsigned long flags);  // Get360BillboardGeometry
-    void FUN_00ba26e0(Geometry* g) throw();               // GetSimpleBillboardGeometry (nothrow, see above)
-    void FUN_00ba71d0(Geometry* g, unsigned long flags, unsigned short branchLod, unsigned short frondLod, unsigned short leafLod);
+    void CSpeedTreeRT_GetBranchGeometry(Geometry* g, unsigned short lod);   // GetBranchGeometry
+    void CSpeedTreeRT_GetFrondGeometry(Geometry* g, unsigned short lod);   // GetFrondGeometry
+    void CSpeedTreeRT_GetLeafGeometry(Geometry* g, unsigned short lod);   // GetLeafGeometry
+    void CSpeedTreeRT_Get360BillboardGeometry(Geometry* g, unsigned long flags);  // Get360BillboardGeometry
+    void CSpeedTreeRT_GetSimpleBillboardGeometry(Geometry* g) throw();               // GetSimpleBillboardGeometry (nothrow, see above)
+    void CSpeedTreeRT_GetGeometry(Geometry* g, unsigned long flags, unsigned short branchLod, unsigned short frondLod, unsigned short leafLod);
 };
 
 // CSpeedTreeRT::GetGeometry
 // pdb: CSpeedTreeRT::GetGeometry | SpeedTreeRT.obj | fnv360_0822_retail, call_gap, low
 // pdb params: sGeometry, ulBitVector, sOverrideBranchLodValue, sOverrideFrondLodValue, sOverrideLeafLodValue
-void CSpeedTreeRT::FUN_00ba71d0(Geometry* g, unsigned long flags, unsigned short branchLod, unsigned short frondLod, unsigned short leafLod)
+void CSpeedTreeRT::CSpeedTreeRT_GetGeometry(Geometry* g, unsigned long flags, unsigned short branchLod, unsigned short frondLod, unsigned short leafLod)
 {
     try
     {
         if (flags & 1)
-            FUN_00ba4820(g, branchLod);
+            CSpeedTreeRT_GetBranchGeometry(g, branchLod);
         if (flags & 2)
-            FUN_00ba4bd0(g, frondLod);
+            CSpeedTreeRT_GetFrondGeometry(g, frondLod);
         if (flags & 4)
-            FUN_00ba23d0(g, leafLod);
+            CSpeedTreeRT_GetLeafGeometry(g, leafLod);
         if (flags & 8)
         {
             if (unk6c_flag && !(flags & 0x10))
-                FUN_00ba2a80(g, flags);
+                CSpeedTreeRT_Get360BillboardGeometry(g, flags);
             else
-                FUN_00ba26e0(g);
+                CSpeedTreeRT_GetSimpleBillboardGeometry(g);
         }
     }
     catch (const std::exception& e)
@@ -23268,7 +23308,7 @@ struct Text {
  Text(); Text(const Text&); Text(const char*);
  void FUN_0042dba0();
  ~Text(){ FUN_0042dba0(); }
- void FUN_0042f100(const char*,unsigned);
+ void std_basic_string_assign_2(const char*,unsigned);
  const char* c_str() const {return capacity>=16 ? heap:buffer;}
 };
 extern const char DAT_00ea773c[],DAT_00ea7220[],DAT_00ea71f8[];
@@ -23343,12 +23383,12 @@ struct CSpeedTreeRT {
     int GetFrondWindMethod() const { return m_pWind->m_eFrondMethod; }
     int GetLeafWindMethod() const { return m_pWind->m_eLeafMethod; }
     bool LeafWindOverride() const { return m_pWind->m_bLeafWindOverride; }
-    float FUN_00ba6650(float fNewStrength, float fOldStrength, float fFrequencyTimeOffset);   // SetWindStrength
+    float CSpeedTreeRT_SetWindStrength(float fNewStrength, float fOldStrength, float fFrequencyTimeOffset);   // SetWindStrength
 };
 
 // pdb: CSpeedTreeRT::SetWindStrength | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: fNewStrength, fOldStrength, fFrequencyTimeOffset
-float CSpeedTreeRT::FUN_00ba6650(float fNewStrength, float fOldStrength, float fFrequencyTimeOffset)
+float CSpeedTreeRT::CSpeedTreeRT_SetWindStrength(float fNewStrength, float fOldStrength, float fFrequencyTimeOffset)
 {
     float fNewFrequencyTimeShift = 0.0f;
     try {
@@ -23365,7 +23405,7 @@ float CSpeedTreeRT::FUN_00ba6650(float fNewStrength, float fOldStrength, float f
             if (GetLeafWindMethod() == 1 || LeafWindOverride())
                 m_pLeafGeometry->FUN_00bb2cb0();
         } else {
-            DAT_01068a70.FUN_0042f100(DAT_00ea775c, 0x32);
+            DAT_01068a70.std_basic_string_assign_2(DAT_00ea775c, 0x32);
         }
     } catch (std::exception& cException) {
         FUN_00ba3d50(FUN_00bb56f0(DAT_00ea7220, DAT_00ea773c, cException.what()).c_str());
@@ -23404,8 +23444,8 @@ struct FUN_00ba8260 {
     char* m_pLast;
     char* m_pEnd;
     FUN_00ba8260(const char* block, int size);
-    ~FUN_00ba8260() { if (m_pFirst != 0) DAT_01090a78.FUN_0086ba60(m_pFirst); }
-    int FUN_00ba92d0();     // ParseToken
+    ~FUN_00ba8260() { if (m_pFirst != 0) DAT_01090a78.MemoryManager_Deallocate(m_pFirst); }
+    int CTreeFileAccess_ParseInt();     // ParseToken
     float FUN_00ba92a0();   // ParseFloat
     unsigned int Size() const { return m_pFirst == 0 ? 0 : (unsigned int)(m_pLast - m_pFirst); }
     char& At(unsigned int i) { if (!(i < Size())) _invalid_parameter_noinfo(); return *(m_pFirst + i); }
@@ -23417,9 +23457,9 @@ struct CTreeEngine {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64, unk68, unk6c, unk70, unk74, unk78, unk7c, unk80, unk84, unk88, unk8c, unk90, unk94, unk98, unk9c, unka0, unka4, unka8, unkac, unkb0, unkb4, unkb8, unkbc, unkc0, unkc4, unkc8, unkcc, unkd0, unkd4, unkd8, unkdc, unke0, unke4, unke8, unkec;
     int m_nNumBranchLevels;   // +0xf0
     int GetNumBranchLevels() const { return m_nNumBranchLevels; }
-    bool FUN_00bc0210(FUN_00ba8260* file);
-    void FUN_00bbe370(FUN_00ba8260* file);
-    void FUN_00bbe150(FUN_00ba8260* file);
+    bool CTreeEngine_Parse(FUN_00ba8260* file);
+    void CTreeEngine_ParseFlareInfo(FUN_00ba8260* file);
+    void CTreeEngine_ParseTextureControls(FUN_00ba8260* file);
     void FUN_00bbdb60(FUN_00ba8260* file);
 };
 
@@ -23429,7 +23469,7 @@ struct CLightingEngine {
     int m_eLeafLightingMethod;     // +0x38
     int unk3c, unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64, unk68, unk6c, unk70, unk74;
     int m_eFrondLightingMethod;    // +0x78
-    void FUN_00baea20(FUN_00ba8260* file);
+    void CLightingEngine_Parse(FUN_00ba8260* file);
     int GetBranchLightingMethod() const { return m_eBranchLightingMethod; }
     int GetLeafLightingMethod() const { return m_eLeafLightingMethod; }
     int GetFrondLightingMethod() const { return m_eFrondLightingMethod; }
@@ -23446,7 +23486,7 @@ struct CWindEngine {
 
 struct CFrondEngine {
     int FUN_00896c70() const;                // GetLevel: a trivial accessor folded with others at 0x00896c70
-    void FUN_00bba060(FUN_00ba8260* file);   // Parse
+    void CFrondEngine_Parse(FUN_00ba8260* file);   // Parse
 };
 
 
@@ -23486,56 +23526,56 @@ public:
     int unk58;
     CFrondEngine* m_pFrondEngine;      // +0x5c
 
-    void FUN_00ba3d80(FUN_00ba8260* file);   // ParseLodInfo
-    void FUN_00ba40c0(FUN_00ba8260* file);   // ParseTextureCoordInfo
-    void FUN_00ba3fa0(FUN_00ba8260* file);   // ParseWindInfo
-    void FUN_00ba89c0(FUN_00ba8260* file);   // ParseCollisionObjects
-    void FUN_00ba31d0(FUN_00ba8260* file);   // ParseUserData
+    void CSpeedTreeRT_ParseLodInfo(FUN_00ba8260* file);   // ParseLodInfo
+    void CSpeedTreeRT_ParseTextureCoordInfo(FUN_00ba8260* file);   // ParseTextureCoordInfo
+    void CSpeedTreeRT_ParseWindInfo(FUN_00ba8260* file);   // ParseWindInfo
+    void CSpeedTreeRT_ParseCollisionObjects(FUN_00ba8260* file);   // ParseCollisionObjects
+    void CSpeedTreeRT_ParseUserData(FUN_00ba8260* file);   // ParseUserData
     void FUN_00ba16a0(FUN_00ba8260* file);   // ParseShadowProjectionInfo
-    void FUN_00ba53b0(FUN_00ba8260* file);   // ParseSupplementalTexCoordInfo
-    void FUN_00ba5d50(int method);           // SetBranchLightingMethod
-    void FUN_00ba5e80(int method);           // SetLeafLightingMethod
-    void FUN_00ba5fb0(int method);           // SetFrondLightingMethod
+    void CSpeedTreeRT_ParseSupplementalTexCoordInfo(FUN_00ba8260* file);   // ParseSupplementalTexCoordInfo
+    void CSpeedTreeRT_SetBranchLightingMethod(int method);           // SetBranchLightingMethod
+    void CSpeedTreeRT_SetLeafLightingMethod(int method);           // SetLeafLightingMethod
+    void CSpeedTreeRT_SetFrondLightingMethod(int method);           // SetFrondLightingMethod
 
-    bool FUN_00ba8c40(const char* block, int size);
+    bool CSpeedTreeRT_LoadTree(const char* block, int size);
 };
 
 // pdb: CSpeedTreeRT::LoadTree | SpeedTreeRT.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: pBlock, nNumBytes
-bool CSpeedTreeRT::FUN_00ba8c40(const char* block, int size)
+bool CSpeedTreeRT::CSpeedTreeRT_LoadTree(const char* block, int size)
 {
     bool bSuccess = false;
     try {
         FUN_00ba8260 cFile(block, size);
-        if (m_pEngine->FUN_00bc0210(&cFile)) {
+        if (m_pEngine->CTreeEngine_Parse(&cFile)) {
             if (!cFile.EndOfFile()) {
                 bool bDone = false;
-                int nToken = cFile.FUN_00ba92d0();
+                int nToken = cFile.CTreeFileAccess_ParseInt();
                 do {
                     switch (nToken) {
                     case 8000:
-                        m_pLightingEngine->FUN_00baea20(&cFile);
+                        m_pLightingEngine->CLightingEngine_Parse(&cFile);
                         break;
                     case 9000:
-                        FUN_00ba3d80(&cFile);
+                        CSpeedTreeRT_ParseLodInfo(&cFile);
                         break;
                     case 11000:
-                        FUN_00ba3fa0(&cFile);
+                        CSpeedTreeRT_ParseWindInfo(&cFile);
                         break;
                     case 10000:
-                        FUN_00ba40c0(&cFile);
+                        CSpeedTreeRT_ParseTextureCoordInfo(&cFile);
                         break;
                     case 12000:
-                        FUN_00ba89c0(&cFile);
+                        CSpeedTreeRT_ParseCollisionObjects(&cFile);
                         break;
                     case 13000:
-                        m_pFrondEngine->FUN_00bba060(&cFile);
+                        m_pFrondEngine->CFrondEngine_Parse(&cFile);
                         break;
                     case 15000:
-                        m_pEngine->FUN_00bbe150(&cFile);
+                        m_pEngine->CTreeEngine_ParseTextureControls(&cFile);
                         break;
                     case 16000:
-                        m_pEngine->FUN_00bbe370(&cFile);
+                        m_pEngine->CTreeEngine_ParseFlareInfo(&cFile);
                         break;
                     case 16013:
                         m_pEngine->FUN_00bbdb60(&cFile);
@@ -23547,10 +23587,10 @@ bool CSpeedTreeRT::FUN_00ba8c40(const char* block, int size)
                         FUN_00ba16a0(&cFile);
                         break;
                     case 19000:
-                        FUN_00ba31d0(&cFile);
+                        CSpeedTreeRT_ParseUserData(&cFile);
                         break;
                     case 20000:
-                        FUN_00ba53b0(&cFile);
+                        CSpeedTreeRT_ParseSupplementalTexCoordInfo(&cFile);
                         break;
                     case 21000:
                         m_pWindEngine->SetStrength(cFile.FUN_00ba92a0());
@@ -23568,12 +23608,12 @@ bool CSpeedTreeRT::FUN_00ba8c40(const char* block, int size)
                     if (cFile.EndOfFile())
                         bDone = true;
                     else
-                        nToken = cFile.FUN_00ba92d0();
+                        nToken = cFile.CTreeFileAccess_ParseInt();
                 } while (!bDone);
             }
-            FUN_00ba5d50(m_pLightingEngine->GetBranchLightingMethod());
-            FUN_00ba5e80(m_pLightingEngine->GetLeafLightingMethod());
-            FUN_00ba5fb0(m_pLightingEngine->GetFrondLightingMethod());
+            CSpeedTreeRT_SetBranchLightingMethod(m_pLightingEngine->GetBranchLightingMethod());
+            CSpeedTreeRT_SetLeafLightingMethod(m_pLightingEngine->GetLeafLightingMethod());
+            CSpeedTreeRT_SetFrondLightingMethod(m_pLightingEngine->GetFrondLightingMethod());
             m_nBranchLevels = m_pEngine->GetNumBranchLevels();
             m_nFrondLevel = m_pFrondEngine->FUN_00896c70();
             if (m_eShadowMode == 2) {
@@ -23609,7 +23649,7 @@ struct Text {
  void FUN_0042dba0();
  ~Text(){ FUN_0042dba0(); }
  const char* c_str() const {return capacity>=16 ? heap:buffer;}
- void FUN_0042f100(const char*,unsigned);
+ void std_basic_string_assign_2(const char*,unsigned);
 };
 extern Text DAT_01068a70;
 extern const char DAT_00ea7980[],DAT_00ea7968[],DAT_00ea7220[],DAT_00ea71f8[];
@@ -23673,7 +23713,7 @@ struct CTreeSizes {
 };
 
 struct CLeafLodArray {                      // a vector of 0x54-byte leaf records
-    void FUN_00bc0ab0(unsigned int nCount);
+    void SIdvLeafInfo_InitTables(unsigned int nCount);
 };
 
 struct SLeaf { int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c, unk50; };          // one 0x54-byte leaf record
@@ -23703,24 +23743,24 @@ struct CTreeEngine {
     CLeafLodArray* GetLeafLods() { return &m_cLeafLods; }
     int GetNumLeafTextures() const { return m_nLeafTextureCount; }
     int GetNumLeafLods() const { return m_nLeafLodCount; }
-    void FUN_00bbdb10(unsigned int nSeed);  // SetSeed
-    void FUN_00bbfa10(float fSize);         // Compute
+    void CTreeEngine_SetSeed(unsigned int nSeed);  // SetSeed
+    void CTreeEngine_Compute(float fSize);         // Compute
 };
 
 struct CIndexedGeometry {
     unsigned short unk00, unk02, unk04, unk06, unk08, unk0a, unk0c, unk0e, unk10, unk12, unk14, unk16, unk18, unk1a, unk1c, unk1e;
     unsigned short m_usNumStrips;           // +0x20
     unsigned short GetNumStrips() const { return m_usNumStrips; }
-    void FUN_00bb21b0(int nMode);           // CombineStrips
-    void FUN_00baf000(const CTransform& cTransform);   // Transform
-    void FUN_00baeee0(CRegion& cExtents);   // ComputeExtents
+    void CIndexedGeometry_CombineStrips(int nMode);           // CombineStrips
+    void CIndexedGeometry_Transform(const CTransform& cTransform);   // Transform
+    void CIndexedGeometry_ComputeExtents(CRegion& cExtents);   // ComputeExtents
 };
 
 struct CLeafGeometry {
-    void FUN_00bb3d00(int nNumTextures, int nNumLods, CLeafLodArray* pLods);   // Init
-    void FUN_00bb2f30(int nIndex, const float* pTexCoords);                     // SetTextureCoords
-    void FUN_00bb2d40(const CTransform& cTransform);                            // Transform
-    void FUN_00bb3f10(CRegion& cExtents);                                       // ComputeExtents
+    void CLeafGeometry_Init(int nNumTextures, int nNumLods, CLeafLodArray* pLods);   // Init
+    void CLeafGeometry_SetTextureCoords(int nIndex, const float* pTexCoords);                     // SetTextureCoords
+    void CLeafGeometry_Transform(const CTransform& cTransform);                            // Transform
+    void CLeafGeometry_ComputeExtents(CRegion& cExtents);                                       // ComputeExtents
 };
 
 struct CLightingEngine {
@@ -23742,11 +23782,11 @@ struct STextureCoords {
 };
 
 struct SCollisionObjects {
-    void FUN_00ba3010(const CTransform& cTransform);   // Transform
+    void SCollisionObjects_TransformAll(const CTransform& cTransform);   // Transform
 };
 
 struct CFrondEngine {
-    void FUN_00bbca30(CIndexedGeometry* pGeometry, CLightingEngine* pLighting);   // Compute
+    void CFrondEngine_Compute(CIndexedGeometry* pGeometry, CLightingEngine* pLighting);   // Compute
     void FUN_00bb5070(CIndexedGeometry* pGeometry, int nIndex, const float* pTexCoords, bool bFlip);   // SetTextureCoords
 };
 
@@ -23775,53 +23815,53 @@ public:
     CIndexedGeometry* m_pFrondGeometry;     // +0x60
     unsigned short m_usNumFrondStrips;      // +0x64
 
-    void FUN_00ba6e00();                    // ComputeLeafStaticLighting
-    void FUN_00ba1720();                    // ComputeSelfShadowTexCoords
+    void CSpeedTreeRT_ComputeLeafStaticLighting();                    // ComputeLeafStaticLighting
+    void CSpeedTreeRT_ComputeSelfShadowTexCoords();                    // ComputeSelfShadowTexCoords
     void FUN_00ba1870();                    // InitBoundingBoxCorners
-    bool FUN_00ba7860(const float* pTransform, unsigned int nSeed, bool bCompositeStrips);
+    bool CSpeedTreeRT_Compute(const float* pTransform, unsigned int nSeed, bool bCompositeStrips);
 };
 
 // pdb: CSpeedTreeRT::Compute | SpeedTreeRT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pTransform, nSeed, bCompositeStrips
-bool CSpeedTreeRT::FUN_00ba7860(const float* pTransform, unsigned int nSeed, bool bCompositeStrips)
+bool CSpeedTreeRT::CSpeedTreeRT_Compute(const float* pTransform, unsigned int nSeed, bool bCompositeStrips)
 {
     try {
         if (!m_bTreeComputed) {
             DAT_011782bc = m_pFrondEngine;
-            m_pEngine->FUN_00bbdb10(nSeed);
-            m_pEngine->FUN_00bbfa10(m_fTreeSize);
-            m_pFrondEngine->FUN_00bbca30(m_pFrondGeometry, m_pLightingEngine);
+            m_pEngine->CTreeEngine_SetSeed(nSeed);
+            m_pEngine->CTreeEngine_Compute(m_fTreeSize);
+            m_pFrondEngine->CFrondEngine_Compute(m_pFrondGeometry, m_pLightingEngine);
             m_usNumFrondStrips = m_pFrondGeometry->GetNumStrips();
-            m_pEngine->m_cLeafLods.FUN_00bc0ab0(m_pEngine->m_vLeaves.size());
+            m_pEngine->m_cLeafLods.SIdvLeafInfo_InitTables(m_pEngine->m_vLeaves.size());
             if (m_pLightingEngine->GetLeafLightingMethod() == 1)
-                FUN_00ba6e00();
+                CSpeedTreeRT_ComputeLeafStaticLighting();
             const SWindInfo& sWindInfo = m_pEngine->m_sWindInfo;
             m_pWindEngine->FUN_00bae370(sWindInfo);
-            m_pLeafGeometry->FUN_00bb3d00(m_pEngine->GetNumLeafTextures(), m_pEngine->GetNumLeafLods(), m_pEngine->GetLeafLods());
+            m_pLeafGeometry->CLeafGeometry_Init(m_pEngine->GetNumLeafTextures(), m_pEngine->GetNumLeafLods(), m_pEngine->GetLeafLods());
             if (m_pTextureCoords) {
                 for (int i = 0; i < m_pTextureCoords->m_nNumLeafMaps; ++i)
-                    m_pLeafGeometry->FUN_00bb2f30(i, m_pTextureCoords->m_pLeafTexCoords + i * 8);
+                    m_pLeafGeometry->CLeafGeometry_SetTextureCoords(i, m_pTextureCoords->m_pLeafTexCoords + i * 8);
                 for (int i = 0; i < m_pTextureCoords->m_nNumFrondMaps; ++i)
                     m_pFrondEngine->FUN_00bb5070(m_pFrondGeometry, i, m_pTextureCoords->m_pFrondTexCoords + i * 8, DAT_01178275);
             }
             if (bCompositeStrips) {
-                m_pBranchGeometry->FUN_00bb21b0(0);
-                m_pFrondGeometry->FUN_00bb21b0(0);
+                m_pBranchGeometry->CIndexedGeometry_CombineStrips(0);
+                m_pFrondGeometry->CIndexedGeometry_CombineStrips(0);
             }
             if (pTransform) {
                 CTransform cTransform;
                 memmove(cTransform.m_afData, pTransform, 16 * sizeof(float));
-                m_pBranchGeometry->FUN_00baf000(cTransform);
-                m_pLeafGeometry->FUN_00bb2d40(cTransform);
-                m_pFrondGeometry->FUN_00baf000(cTransform);
+                m_pBranchGeometry->CIndexedGeometry_Transform(cTransform);
+                m_pLeafGeometry->CLeafGeometry_Transform(cTransform);
+                m_pFrondGeometry->CIndexedGeometry_Transform(cTransform);
                 if (m_pCollisionObjects)
-                    m_pCollisionObjects->FUN_00ba3010(cTransform);
+                    m_pCollisionObjects->SCollisionObjects_TransformAll(cTransform);
             }
             CVec3 cOrigin(0.0f, 0.0f, 0.0f);
             CRegion cExtents;
-            m_pBranchGeometry->FUN_00baeee0(cExtents);
-            m_pLeafGeometry->FUN_00bb3f10(cExtents);
-            m_pFrondGeometry->FUN_00baeee0(cExtents);
+            m_pBranchGeometry->CIndexedGeometry_ComputeExtents(cExtents);
+            m_pLeafGeometry->CLeafGeometry_ComputeExtents(cExtents);
+            m_pFrondGeometry->CIndexedGeometry_ComputeExtents(cExtents);
             CopyCorner(m_pTreeSizes->m_afBoundingBox, cExtents.m_cMin);
             CopyCorner(m_pTreeSizes->m_afBoundingBox + 3, cExtents.m_cMax);
 
@@ -23832,11 +23872,11 @@ bool CSpeedTreeRT::FUN_00ba7860(const float* pTransform, unsigned int nSeed, boo
             m_pTreeSizes->m_fSize = fDimension * 2.0f;
 
             if (m_pSelfShadow)
-                FUN_00ba1720();
+                CSpeedTreeRT_ComputeSelfShadowTexCoords();
             FUN_00ba1870();
             m_bTreeComputed = true;
         } else {
-            DAT_01068a70.FUN_0042f100(DAT_00ea7980, 0x3f);
+            DAT_01068a70.std_basic_string_assign_2(DAT_00ea7980, 0x3f);
         }
     } catch (std::exception& cException) {
         FUN_00ba3d50(FUN_00bb56f0(DAT_00ea7220, DAT_00ea7968, cException.what()).c_str());
@@ -23861,7 +23901,7 @@ struct Text {
     Text() { capacity = 15; eos(0); }
     ~Text() { FUN_0042dba0(); }
     void FUN_0042dba0();
-    Text& FUN_00ba93b0(unsigned count, char ch);
+    Text& std_basic_string_append_3(unsigned count, char ch);
 };
 struct Buffer {
     int alloc;
@@ -23876,15 +23916,15 @@ struct Stream {
     Buffer buffer;
     int ReadInt() { const int* p = (const int*)&buffer[pos]; pos += 4; return *p; }
     char ReadChar() { return buffer[pos++]; }
-    Text FUN_00ba9460();
+    Text CTreeFileAccess_ParseString();
 };
 // pdb: CTreeFileAccess::ParseString | FileAccess.obj | fnv360_0822_retail, call_seq, medium
-Text Stream::FUN_00ba9460()
+Text Stream::CTreeFileAccess_ParseString()
 {
     Text result;
     int count = ReadInt();
     for (int i = 0; i < count; ++i)
-        result.FUN_00ba93b0(1, ReadChar());
+        result.std_basic_string_append_3(1, ReadChar());
     return result;
 }
 }

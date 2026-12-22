@@ -106,8 +106,9 @@ struct NiFileHack
 };
 int __cdecl SwapBufferBySizes(void*, unsigned int, void*, void*);
 // @fnv 0x00aa19e0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiFile::ReadAndSwap | NiFile.obj | tesv_win, hash, low
-unsigned int __cdecl FUN_00aa19e0(NiFile* apFile, void* apBuffer, unsigned int auiSize, void* apArg4, void* apArg5)
+unsigned int __cdecl NiFile_ReadAndSwap(NiFile* apFile, void* apBuffer, unsigned int auiSize, void* apArg4, void* apArg5)
 {
     if (auiSize <= 0)
         return 0;
@@ -142,7 +143,7 @@ struct NiGlobalConstantEntryStub
     NiGlobalConstantEntry* Init(unsigned int uiKey, unsigned int a2, unsigned int a3, unsigned int a4);
 };
 
-void* __cdecl FUN_00aa13e0(unsigned int uiSize);
+void* __cdecl NiMemObject_OperatorNew(unsigned int uiSize);
 
 // @f3 0x0086ab60
 // pdb: NiShaderFactory::RegisterGlobalShaderConstant | NiShaderFactory.obj | fnv360_0822_retail, caller_sim, medium
@@ -171,7 +172,7 @@ bool __cdecl AcquireGlobalConstantEntry(const NiFixedString* pkName, unsigned in
         pkItem = pkItem->m_pkNext;
     }
 
-    void* pvMem = FUN_00aa13e0(0x18);
+    void* pvMem = NiMemObject_OperatorNew(0x18);
     if (pvMem == 0)
         return false;
     unsigned int uiKey = (unsigned int)pkName->m_kHandle;
@@ -366,7 +367,7 @@ typedef int(__stdcall* FUN_00aa0190_Decrement)(void*);
 extern FUN_00aa0190_Decrement DAT_00fdf1c4;
 
 void __cdecl FUN_00aa10f0(void* p);
-void __cdecl FUN_00aa1460(void* p, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* p, unsigned int size);
 
 struct FUN_00aa0190_Obj
 {
@@ -400,7 +401,7 @@ void* __thiscall FUN_00aa0190_Obj::Destroy(int aiFlags)
 
     if ((aiFlags & 1) != 0)
     {
-        FUN_00aa1460(this, 0x18);
+        NiMemObject_OperatorDelete(this, 0x18);
     }
 
     return this;

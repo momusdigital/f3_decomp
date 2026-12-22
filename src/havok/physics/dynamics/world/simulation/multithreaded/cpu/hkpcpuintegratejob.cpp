@@ -55,7 +55,7 @@ struct SizePointer { unsigned int* value; SizePointer(unsigned int* p):value(p) 
 #include <windows.h>
 inline void* operator new(unsigned int, void* ptr) { return ptr; }
 __declspec(nothrow) void* FUN_00c85750();
-__declspec(nothrow) void FUN_00c908c0(void*,void*,int,int);
+__declspec(nothrow) void InitSetting_iMaxArrowsInQuiver(void*,void*,int,int);
 extern DWORD DAT_0126835c;
 struct FlagByte {
     char value;
@@ -124,7 +124,7 @@ public:
     void setSizeUnchecked(int n) { destroyRange(data+n,count-n); defaultRange(data+count,n-count); count=n; }
     void reserveWith(TaskAllocator& alloc,int n) {
         int old=capacity&0x3fffffff;
-        if (old<n) { int grown=old+old; if(n>=grown) grown=n; FUN_00c908c0(&alloc,this,grown,sizeof(T)); }
+        if (old<n) { int grown=old+old; if(n>=grown) grown=n; InitSetting_iMaxArrowsInQuiver(&alloc,this,grown,sizeof(T)); }
     }
     void pushBackUnchecked(const T& entry) {
         copyRange(data+count,1,entry);
@@ -1916,12 +1916,13 @@ void hkCpuIntegrateJobCaller( SceneIsland* island, JobHeader* taskHeader, FlagBy
 }
 
 // @f3 0x00a23e70
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00a23e70 {
 namespace f3m_00a23e70
 {
 // 0x00a23e70 is Havok's createAndAppendNewTask compiled out of line (0x00a240d0 inlines it at both call sites).
 // pdb: createAndAppendNewTask | hkpCpuIntegrateJob.obj | fnv360_0822_retail, objrun_open, low
-static void FUN_00a23e70( const hkpBuildJacobianTaskHeader* taskHeader, hkpBuildJacobianTaskCollection* outBuildCollection, hkpSolveJacobiansTaskCollection* outSolveCollection,
+static void createAndAppendNewTask_2( const hkpBuildJacobianTaskHeader* taskHeader, hkpBuildJacobianTaskCollection* outBuildCollection, hkpSolveJacobiansTaskCollection* outSolveCollection,
 	hkpBuildJacobianTask*& prevBuildTask, hkpSolveConstraintBatchTask*& prevSolveTask, hkpSolveConstraintBatchTask*& firstTaskOfPreviousBatch, hkpSolveConstraintBatchTask*& firstTaskOfCurrentBatch,
 	hkpJacobianSchema*& schemas, hkpSolverElemTemp*& elemTemp, hkLocalArray<hkConstraintInternalInfo>& constraintsForThisTask,
 	int& batchIndexOfLastTask, int currentBatchIndex, hkUint16*& ptrToBatchSize,
@@ -2022,7 +2023,7 @@ void Caller00a23e70( const hkpBuildJacobianTaskHeader* taskHeader, hkpBuildJacob
 	int& batchIndexOfLastTask, int currentBatchIndex, hkUint16*& ptrToBatchSize,
 	hkBool putOnPpuOnlyBuildJacobianTaskList, hkBool generateSolveTasks )
 {
-	FUN_00a23e70( taskHeader, outBuildCollection, outSolveCollection, prevBuildTask, prevSolveTask, firstTaskOfPreviousBatch, firstTaskOfCurrentBatch,
+	createAndAppendNewTask_2( taskHeader, outBuildCollection, outSolveCollection, prevBuildTask, prevSolveTask, firstTaskOfPreviousBatch, firstTaskOfCurrentBatch,
 		schemas, elemTemp, constraintsForThisTask, batchIndexOfLastTask, currentBatchIndex, ptrToBatchSize, putOnPpuOnlyBuildJacobianTaskList, generateSolveTasks );
 }
 }

@@ -120,7 +120,7 @@ struct S_A
         DAT_011f6238.Free(this);
     }
     void FUN_00b6f0b0();
-    void FUN_00b6e450(unsigned int v);
+    void BSTextureManager_PrecreateTextures(unsigned int v);
     static void* operator new(unsigned int n)
     {
         return DAT_011f6238.Alloc(n);
@@ -342,11 +342,11 @@ struct S_B
 };
 
 // @f3 0x00addd70
-// Proposed name (inferred, medium confidence): BSShaderManager::Reinitialize
+// name: inferred, medium confidence: BSShaderManager::Reinitialize
 namespace NativeDistantLodReset {
 struct NativeRenderPool {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* memory);
 };
 
 extern NativeRenderPool DAT_01090a78;
@@ -355,7 +355,7 @@ extern unsigned int DAT_0116efd0;
 extern unsigned int DAT_0116f2f8;
 
 void FUN_00add8f0();
-void FUN_00ad5db0();
+void BSShaderManager_ClearAllShaderPassStages();
 void FUN_00b27390();
 void FUN_00b429d0();
 void FUN_00b47cf0();
@@ -563,15 +563,15 @@ public:
     unsigned unk314;
     unsigned unk318;
     FUN_00b1d9a0();
-    void FUN_00b1db20();
+    void ImageSpaceManager_Destructor();
     void Release()
     {
-        FUN_00b1db20();
-        DAT_01090a78.FUN_0086ba60(this);
+        ImageSpaceManager_Destructor();
+        DAT_01090a78.MemoryManager_Deallocate(this);
     }
     static void* operator new(unsigned int n)
     {
-        return DAT_01090a78.FUN_0086b930(n);
+        return DAT_01090a78.MemoryManager_Allocate(n);
     }
 };
 
@@ -617,16 +617,16 @@ public:
     unsigned unk090;
     unsigned unk094;
     FUN_00af10f0();
-    void FUN_00af1dd0();
-    void FUN_00af1500(unsigned int v);
+    void BSTextureManager_Destructor();
+    void BSTextureManager_PrecreateTextures(unsigned int v);
     void Release()
     {
-        FUN_00af1dd0();
-        DAT_01090a78.FUN_0086ba60(this);
+        BSTextureManager_Destructor();
+        DAT_01090a78.MemoryManager_Deallocate(this);
     }
     static void* operator new(unsigned int n)
     {
-        return DAT_01090a78.FUN_0086b930(n);
+        return DAT_01090a78.MemoryManager_Allocate(n);
     }
 };
 
@@ -635,7 +635,7 @@ extern FUN_00b1d9a0* DAT_0116ef9c;
 
 }
 
-void FUN_00b578a0()
+void BSShaderManager_Reinitialize()
 {
     using namespace NativeDistantLodReset;
     if (DAT_0116efb6 == 0)
@@ -644,7 +644,7 @@ void FUN_00b578a0()
         return;
     }
 
-    FUN_00ad5db0();
+    BSShaderManager_ClearAllShaderPassStages();
     FUN_00b27390();
     FUN_00b429d0();
     FUN_00b47cf0();
@@ -668,7 +668,7 @@ void FUN_00b578a0()
         DAT_0116ef9c = new FUN_00b1d9a0;
     }
 
-    DAT_0116ef98->FUN_00af1500(DAT_0116f2f8);
+    DAT_0116ef98->BSTextureManager_PrecreateTextures(DAT_0116f2f8);
 }
 
 
@@ -699,7 +699,7 @@ struct ListNode
 struct KeyedList
 {
     ListNode* first;
-    void __thiscall FUN_00b584e0(unsigned int* key);
+    void __thiscall NiTPointerListBase_AddTail(unsigned int* key);
     bool Find(const unsigned int& k, ListNode** out)
     {
         ListNode* n = first;
@@ -731,8 +731,8 @@ struct FnvOwner
     unsigned int m_14;
     unsigned int m_18;
     KeyedList m_1c;
-    void __thiscall FUN_00bd5d70(Vec4* v, unsigned int key);
-    void __thiscall FUN_00bd5e40();
+    void __thiscall DistantLODGroup_Add(Vec4* v, unsigned int key);
+    void __thiscall DistantLODGroup_UpdateGroupBound();
 };
 
 struct ObjR
@@ -800,13 +800,13 @@ struct Obj3
 };
 
 unsigned short __cdecl GetOrCreateItem(ObjA4* a4, void* a1, FnvOwner** out, Obj3* a3);
-ObjR* __stdcall FUN_00b585c0(void* v, FnvOwner** out);
+ObjR* __stdcall DistantLODShaderProperty_GetDistantLODMap(void* v, FnvOwner** out);
 
 // Passes Vec4 values assembled from a5 and a6 to the located object, then inserts key when absent from its KeyedList.
 // @fnv 0x00b59ae0
 // pdb: DistantLODShaderProperty::AddDistantLOD | DistantLODShaderProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiCellChunk, aiCellKey, apDistantLODNode, apDistantLODParam, apPositions, afColors, aiNumPositions
-void __cdecl FUN_00b59ae0(void* a1, unsigned int key, Obj3* apObj3, ObjA4* apObjA4, Vec3* apPoints, float* a6,
+void __cdecl DistantLODShaderProperty_AddDistantLOD(void* a1, unsigned int key, Obj3* apObj3, ObjA4* apObjA4, Vec3* apPoints, float* a6,
                           unsigned short count)
 {
     DAT_011f9640 += count;
@@ -831,23 +831,23 @@ void __cdecl FUN_00b59ae0(void* a1, unsigned int key, Obj3* apObj3, ObjA4* apObj
             v.y = apPoints[i].y;
             v.z = apPoints[i].z;
             v.w = a6[i];
-            pOwner->FUN_00bd5d70(&v, key);
+            pOwner->DistantLODGroup_Add(&v, key);
             --count;
         }
-        pOwner->FUN_00bd5e40();
+        pOwner->DistantLODGroup_UpdateGroupBound();
         iIndex = 0;
     }
 
     apObj3->v47();
     pOwner = 0;
-    ObjR* r = FUN_00b585c0(apObjA4->m_08, &pOwner);
+    ObjR* r = DistantLODShaderProperty_GetDistantLODMap(apObjA4->m_08, &pOwner);
     r->FUN_00a53c30();
 
     KeyedList* pKeyedList = &pOwner->m_1c;
     ListNode* node;
     if (!pKeyedList->Find(key, &node) || node == 0)
     {
-        pKeyedList->FUN_00b584e0(&key);
+        pKeyedList->NiTPointerListBase_AddTail(&key);
     }
 }
 
@@ -1459,7 +1459,7 @@ struct Scene : NiObject
 
     GeometryData* data;
 
-    NiProperty* FUN_00a59d30(int);
+    NiProperty* NiAVObject_GetProperty(int);
 
     void FUN_00a5b230(unsigned int);
 };
@@ -2427,8 +2427,8 @@ struct MeshIndex {
         MemoryManager* manager=&DAT_01090a78; void* result=manager->Allocate(n); return result;
     }
 };
-NiObject* __cdecl FUN_00424d50(const NiRTTI*, NiObject*);
-struct LocalStream : NiStream { bool FUN_00aa68a0(const char*, bool); };
+NiObject* __cdecl BSFaceGenMorphData_DynamicCast(const NiRTTI*, NiObject*);
+struct LocalStream : NiStream { bool BSStream_Load(const char*, bool); };
 struct LocalCache : Cache {
     bool FUN_005c8b00(void*, Ref<Resource>*);
     void FUN_00ad3b80(void*, Ref<Resource>);
@@ -2442,7 +2442,7 @@ bool LocalCache::FUN_005c8b00(void* key, Ref<Resource>* out)
     }
     return false;
 }
-struct LocalScene : Scene { void FUN_00827ac0(unsigned int); NiProperty* FUN_00826590(int); GeometryData* GetData() const { return data; } };
+struct LocalScene : Scene { void NiAVObject_RemoveProperty(unsigned int); NiProperty* FUN_00826590(int); GeometryData* GetData() const { return data; } };
 struct LocalData : GeometryData {
     unsigned short* FUN_006a05c0(); unsigned short* FUN_008404e0();
     CopyPoint3* GetPositions() const { return (CopyPoint3*)positions; }
@@ -2458,7 +2458,7 @@ extern "C" void* __cdecl FUN_00bffa60(void*, const void*, unsigned int);
 extern "C" int __cdecl FUN_00403230(char*, unsigned int, const char*, ...);
 // pdb: DistantLODShaderProperty::GetCachedGeometry | DistantLODShaderProperty.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apDistantLODParam
-Resource* __cdecl FUN_00b587c0(Input* input)
+Resource* __cdecl DistantLODShaderProperty_GetCachedGeometry(Input* input)
 {
 
     if (DAT_011f91c0 == 0)
@@ -2476,7 +2476,7 @@ Resource* __cdecl FUN_00b587c0(Input* input)
     if (!((LocalCache*)GetNiTStringMap())->FUN_005c8b00(input->key, &cachedResource))
     {
 
-        if (!input->scene && input->path && ((LocalStream*)&stream)->FUN_00aa68a0(input->path, false))
+        if (!input->scene && input->path && ((LocalStream*)&stream)->BSStream_Load(input->path, false))
         {
 
             Scene* loaded = stream.objects[0];
@@ -2513,7 +2513,7 @@ Resource* __cdecl FUN_00b587c0(Input* input)
             {
 
                 NiObject* stripShape;
-                stripShape = FUN_00424d50(&g_011f4a20, geometry);
+                stripShape = BSFaceGenMorphData_DynamicCast(&g_011f4a20, geometry);
 
                 unsigned short vertexCount = 0;
 
@@ -2542,7 +2542,7 @@ Resource* __cdecl FUN_00b587c0(Input* input)
 
                     GeometryData* source;
 
-                    source = (GeometryData*)FUN_00424d50(&g_011f4a88, ((LocalScene*)geometry)->GetData());
+                    source = (GeometryData*)BSFaceGenMorphData_DynamicCast(&g_011f4a88, ((LocalScene*)geometry)->GetData());
 
                     CopyPoint3* srcPositions = ((LocalData*)source)->GetPositions();
                     CopyPoint3* srcNormals = ((LocalData*)source)->GetNormals();
@@ -2629,7 +2629,7 @@ Resource* __cdecl FUN_00b587c0(Input* input)
 
                     GeometryData* source;
 
-                    source = (GeometryData*)FUN_00424d50(&g_011f4a70, ((LocalScene*)geometry)->GetData());
+                    source = (GeometryData*)BSFaceGenMorphData_DynamicCast(&g_011f4a70, ((LocalScene*)geometry)->GetData());
 
                     CopyPoint3* srcPositions = ((LocalData*)source)->GetPositions();
                     CopyPoint3* srcNormals = ((LocalData*)source)->GetNormals();
@@ -2737,7 +2737,7 @@ Resource* __cdecl FUN_00b587c0(Input* input)
                         texture = shader->GetTexture(0, 0);
                 }
 
-                ((LocalScene*)geometry)->FUN_00827ac0(0);
+                ((LocalScene*)geometry)->NiAVObject_RemoveProperty(0);
 
                 NiAlphaProperty* alpha = new NiAlphaProperty;
 

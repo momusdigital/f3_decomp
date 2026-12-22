@@ -132,7 +132,7 @@ void* __cdecl FUN_00dc0eb0()
     return DAT_010d6ab4;
 }
 
-extern "C" void __cdecl FUN_00c908c0(void*, void*, int, int) throw();
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(void*, void*, int, int) throw();
 extern "C" void* DAT_010d6a94;
 
 struct S_00dc0cd0_Alloc
@@ -214,7 +214,7 @@ struct S_00dc0cd0_Array
             int newCap = 2 * cap;
             if (n >= newCap)
                 newCap = n;
-            FUN_00c908c0(&alloc, this, newCap, 1);
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newCap, 1);
         }
     }
 

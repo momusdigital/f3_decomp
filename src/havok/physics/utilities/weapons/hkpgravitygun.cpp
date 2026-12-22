@@ -52,6 +52,7 @@ class FUN_00e46300 : public FUN_00e466a0
 };
 
 // @f3 0x00448e80
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
 
 extern int DAT_00e2c4d0;
@@ -200,10 +201,10 @@ class FUN_00cb0c00_class
   public:
     const char* m_pcText;
 
-    void FUN_00cb0c00() throw();
+    void ShadowLightShader_RecreateRendererData() throw();
     ~FUN_00cb0c00_class()
     {
-        FUN_00cb0c00();
+        ShadowLightShader_RecreateRendererData();
     }
 };
 

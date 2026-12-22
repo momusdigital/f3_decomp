@@ -6,7 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0093ed10
-// Proposed name (inferred, medium confidence): writeClassDefaults
+// name: inferred, medium confidence: writeClassDefaults
 extern unsigned long DAT_010f3170;
 namespace f3m_0093ed10 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -14,7 +14,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 struct hkThreadMemory
 {
     void* FUN_008f6d30(int bytes, int memoryClass);
-    void FUN_008f6d90(void* pointer, int bytes, int memoryClass);
+    void hkThreadMemory_deallocateChunk(void* pointer, int bytes, int memoryClass);
 
     static hkThreadMemory& getInstance()
     {
@@ -22,8 +22,8 @@ struct hkThreadMemory
     }
 };
 
-extern void __cdecl FUN_00901e90(void* array, int capacity, int elementBytes);
-extern int __cdecl FUN_009233f0(const char* text);
+extern void __cdecl hkArrayUtil__reserve(void* array, int capacity, int elementBytes);
+extern int __cdecl hkString_strLen_2(const char* text);
 extern void __cdecl FUN_009234e0(void* dest, const void* source, int size);
 
 template<class T>
@@ -44,7 +44,7 @@ struct hkArray
     __forceinline ~hkArray()
     {
         if (!(m_capacityAndFlags & 0x80000000))
-            hkThreadMemory::getInstance().FUN_008f6d90(m_data, getCapacity() * sizeof(T), 23);
+            hkThreadMemory::getInstance().hkThreadMemory_deallocateChunk(m_data, getCapacity() * sizeof(T), 23);
     }
 
     __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
@@ -59,7 +59,7 @@ struct hkArray
         if (capacity < size)
         {
             int doubled = 2 * capacity;
-            FUN_00901e90(this, size < doubled ? doubled : size, sizeof(T));
+            hkArrayUtil__reserve(this, size < doubled ? doubled : size, sizeof(T));
         }
         m_size = size;
     }
@@ -77,7 +77,7 @@ struct hkString
     {
         if (text && *text)
         {
-            int length = FUN_009233f0(text);
+            int length = hkString_strLen_2(text);
             setLength(length);
             FUN_009234e0(m_string.begin(), text, length + 1);
         }
@@ -89,7 +89,7 @@ struct hkString
         return *this;
     }
 
-    void FUN_009236d0(const char* format, ...);
+    void hkStringBuf_printf(const char* format, ...);
     hkString& FUN_00923830(const hkString& suffix);
     hkString& FUN_00923890(const char* suffix);
     hkString FUN_00923c20(const char* suffix) const;
@@ -158,9 +158,9 @@ class hkClass
 public:
     int FUN_009b06a0() const;
     const hkClassMember& FUN_009b06b0(int i) const;
-    const char* FUN_009b0490() const;
-    int FUN_009b0710(const char* name) const;
-    int FUN_009b0910(int memberIndex, hkTypedUnion& value) const;
+    const char* hkClass_getName() const;
+    int hkClass_getMemberIndexByName(const char* name) const;
+    int hkClass_getDefault(int memberIndex, hkTypedUnion& value) const;
 };
 
 static void FUN_0093e980(hkClassMember::Type type, hkClassMember::Type subType, hkString& outputString)
@@ -185,7 +185,7 @@ template<class T> const T& __cdecl FUN_00a4c6e0(const void* address)
     return *static_cast<const T*>(address);
 }
 
-static void FUN_0093e650(const hkTypedUnion& value, hkClassMember::Type type,
+static void formatMemberValue(const hkTypedUnion& value, hkClassMember::Type type,
                          hkClassMember::Type subType, hkString& outputString)
 {
     typedef hkClassMember M;
@@ -196,46 +196,46 @@ static void FUN_0093e650(const hkTypedUnion& value, hkClassMember::Type type,
         outputString = FUN_00a4c6e0<hkBool>(valueAddress) ? "true" : "false";
         break;
     case M::TYPE_CHAR:
-        outputString.FUN_009236d0("'%c'", FUN_00a4c6e0<char>(valueAddress));
+        outputString.hkStringBuf_printf("'%c'", FUN_00a4c6e0<char>(valueAddress));
         break;
     case M::TYPE_INT8:
     {
         int i = FUN_00a4c6e0<signed char>(valueAddress);
-        outputString.FUN_009236d0("%i", i);
+        outputString.hkStringBuf_printf("%i", i);
         break;
     }
     case M::TYPE_UINT8:
-        outputString.FUN_009236d0("%u", FUN_00a4c6e0<unsigned char>(valueAddress));
+        outputString.hkStringBuf_printf("%u", FUN_00a4c6e0<unsigned char>(valueAddress));
         break;
     case M::TYPE_INT16:
-        outputString.FUN_009236d0("%i", FUN_00a4c6e0<short>(valueAddress));
+        outputString.hkStringBuf_printf("%i", FUN_00a4c6e0<short>(valueAddress));
         break;
     case M::TYPE_UINT16:
-        outputString.FUN_009236d0("%u", FUN_00a4c6e0<unsigned short>(valueAddress));
+        outputString.hkStringBuf_printf("%u", FUN_00a4c6e0<unsigned short>(valueAddress));
         break;
     case M::TYPE_INT32:
-        outputString.FUN_009236d0("%i", FUN_00a4c6e0<int>(valueAddress));
+        outputString.hkStringBuf_printf("%i", FUN_00a4c6e0<int>(valueAddress));
         break;
     case M::TYPE_UINT32:
-        outputString.FUN_009236d0("%u", FUN_00a4c6e0<unsigned>(valueAddress));
+        outputString.hkStringBuf_printf("%u", FUN_00a4c6e0<unsigned>(valueAddress));
         break;
     case M::TYPE_INT64:
-        outputString.FUN_009236d0("%I64i", FUN_00a4c6e0<__int64>(valueAddress));
+        outputString.hkStringBuf_printf("%I64i", FUN_00a4c6e0<__int64>(valueAddress));
         break;
     case M::TYPE_UINT64:
-        outputString.FUN_009236d0("%I64u", FUN_00a4c6e0<unsigned __int64>(valueAddress));
+        outputString.hkStringBuf_printf("%I64u", FUN_00a4c6e0<unsigned __int64>(valueAddress));
         break;
     case M::TYPE_ULONG:
-        outputString.FUN_009236d0("%u", FUN_00a4c6e0<unsigned long>(valueAddress));
+        outputString.hkStringBuf_printf("%u", FUN_00a4c6e0<unsigned long>(valueAddress));
         break;
     case M::TYPE_REAL:
-        outputString.FUN_009236d0("%ff", FUN_00a4c6e0<float>(valueAddress));
+        outputString.hkStringBuf_printf("%ff", FUN_00a4c6e0<float>(valueAddress));
         break;
     case M::TYPE_VECTOR4:
     case M::TYPE_QUATERNION:
     {
         const float* r = value.m_elem.float4;
-        outputString.FUN_009236d0("{%ff, %ff, %ff, %ff}", r[0], r[1], r[2], r[3]);
+        outputString.hkStringBuf_printf("{%ff, %ff, %ff, %ff}", r[0], r[1], r[2], r[3]);
         break;
     }
     case M::TYPE_MATRIX3:
@@ -243,7 +243,7 @@ static void FUN_0093e650(const hkTypedUnion& value, hkClassMember::Type type,
     case M::TYPE_QSTRANSFORM:
     {
         const float* r = value.m_elem.float12;
-        outputString.FUN_009236d0("{%ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff}",
+        outputString.hkStringBuf_printf("{%ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff}",
                                   r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[11]);
         break;
     }
@@ -251,19 +251,19 @@ static void FUN_0093e650(const hkTypedUnion& value, hkClassMember::Type type,
     case M::TYPE_TRANSFORM:
     {
         const float* r = value.m_elem.float16;
-        outputString.FUN_009236d0("{%ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff}",
+        outputString.hkStringBuf_printf("{%ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff, %ff}",
                                   r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7],
                                   r[8], r[9], r[10], r[11], r[12], r[13], r[14], r[15]);
         break;
     }
     case M::TYPE_ENUM:
     case M::TYPE_FLAGS:
-        FUN_0093e650(value, subType, M::TYPE_VOID, outputString);
+        formatMemberValue(value, subType, M::TYPE_VOID, outputString);
         break;
     }
 }
 
-void __cdecl FUN_0093ed10(const hkClass& klass, hkArray<int>& memIdxWithDefault, hkString& outputString)
+void __cdecl writeClassDefaults(const hkClass& klass, hkArray<int>& memIdxWithDefault, hkString& outputString)
 {
     outputString = "\tnamespace\r\n\t{\r\n";
     hkString buffer;
@@ -274,15 +274,15 @@ void __cdecl FUN_0093ed10(const hkClass& klass, hkArray<int>& memIdxWithDefault,
         const hkClassMember& mem = klass.FUN_009b06b0(memIdxWithDefault[i]);
         hkString memType;
         FUN_0093e980(mem.getType(), mem.getSubType(), memType);
-        buffer.FUN_009236d0("\t\t\t%s m_%s;\r\n", memType.cString(), mem.getName());
+        buffer.hkStringBuf_printf("\t\t\t%s m_%s;\r\n", memType.cString(), mem.getName());
         membersList.FUN_00923830(buffer);
     }
-    buffer.FUN_009236d0("\t\tstruct %s_DefaultStruct\r\n\t\t{\r\n\t\t\tint s_defaultOffsets[%d];\r\n"
+    buffer.hkStringBuf_printf("\t\tstruct %s_DefaultStruct\r\n\t\t{\r\n\t\t\tint s_defaultOffsets[%d];\r\n"
         "\t\t\ttypedef hkInt8 _hkBool;\r\n\t\t\ttypedef hkReal _hkVector4[4];\r\n"
         "\t\t\ttypedef hkReal _hkQuaternion[4];\r\n\t\t\ttypedef hkReal _hkMatrix3[12];\r\n"
         "\t\t\ttypedef hkReal _hkRotation[12];\r\n\t\t\ttypedef hkReal _hkQsTransform[12];\r\n"
         "\t\t\ttypedef hkReal _hkMatrix4[16];\r\n\t\t\ttypedef hkReal _hkTransform[16];\r\n%s\t\t};\r\n",
-        klass.FUN_009b0490(), klass.FUN_009b06a0(), membersList.cString());
+        klass.hkClass_getName(), klass.FUN_009b06a0(), membersList.cString());
     outputString.FUN_00923830(buffer);
     hkString defaultOffsetsList;
     hkString defaultValuesList;
@@ -291,19 +291,19 @@ void __cdecl FUN_0093ed10(const hkClass& klass, hkArray<int>& memIdxWithDefault,
         if (defaultIdx < memIdxWithDefault.getSize() && memIdxWithDefault[defaultIdx] == i)
         {
             const hkClassMember& mem = klass.FUN_009b06b0(i);
-            buffer.FUN_009236d0("HK_OFFSET_OF(%s_DefaultStruct,m_%s)", klass.FUN_009b0490(), mem.getName());
+            buffer.hkStringBuf_printf("HK_OFFSET_OF(%s_DefaultStruct,m_%s)", klass.hkClass_getName(), mem.getName());
             defaultOffsetsList.FUN_00923830(buffer.FUN_00923c20(","));
             hkTypedUnion val;
-            klass.FUN_009b0910(klass.FUN_009b0710(mem.getName()), val);
-            FUN_0093e650(val, mem.getType(), mem.getSubType(), buffer);
+            klass.hkClass_getDefault(klass.hkClass_getMemberIndexByName(mem.getName()), val);
+            formatMemberValue(val, mem.getType(), mem.getSubType(), buffer);
             defaultValuesList.FUN_00923830(buffer.FUN_00923c20(","));
             ++defaultIdx;
         }
         else
             defaultOffsetsList.FUN_00923890("-1,");
     }
-    buffer.FUN_009236d0("\t\tconst %s_DefaultStruct %s_Default =\r\n\t\t{\r\n\t\t\t{%s},\r\n\t\t\t%s\r\n\t\t};\r\n",
-                        klass.FUN_009b0490(), klass.FUN_009b0490(), defaultOffsetsList.cString(), defaultValuesList.cString());
+    buffer.hkStringBuf_printf("\t\tconst %s_DefaultStruct %s_Default =\r\n\t\t{\r\n\t\t\t{%s},\r\n\t\t\t%s\r\n\t\t};\r\n",
+                        klass.hkClass_getName(), klass.hkClass_getName(), defaultOffsetsList.cString(), defaultValuesList.cString());
     outputString.FUN_00923830(buffer);
     outputString.FUN_00923890("\t}\r\n");
 }

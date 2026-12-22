@@ -5,7 +5,7 @@ extern "C" void* g_012026e0;
 
 extern void* g_012026e0;
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int);
 extern char DAT_010bedbc[];
 
 struct CtorBase_cls
@@ -18,16 +18,17 @@ struct FUN_00c29fb0_cls
     void* m_vtbl;
     unsigned int unk04;
     unsigned int unk08;
-    void FUN_00c32de0(void* obj, unsigned int a1);
-    void* FUN_00c29fb0(unsigned int a1);
+    void NiPSysModifierBoolCtlr_CopyMembers(void* obj, unsigned int a1);
+    void* NiPSysInitialRotSpeedCtlr_CreateClone(unsigned int a1);
 };
 
-// Allocates a 0x40-byte object, runs its base constructor, sets its vtable, passes it to FUN_00c32de0 with a1, and returns it.
+// Allocates a 0x40-byte object, runs its base constructor, sets its vtable, passes it to NiPSysModifierBoolCtlr_CopyMembers with a1, and returns it.
 // @fnv 0x00c29fb0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysInitialRotSpeedCtlr::CreateClone | NiPSysInitialRotSpeedCtlr.obj | tesv_win, caller_sim, low
-void* FUN_00c29fb0_cls::FUN_00c29fb0(unsigned int a1)
+void* FUN_00c29fb0_cls::NiPSysInitialRotSpeedCtlr_CreateClone(unsigned int a1)
 {
-    FUN_00c29fb0_cls* p = (FUN_00c29fb0_cls*)FUN_00aa13e0(0x40);
+    FUN_00c29fb0_cls* p = (FUN_00c29fb0_cls*)NiMemObject_OperatorNew(0x40);
     if (p != 0)
     {
         ((CtorBase_cls*)p)->ctorBase();
@@ -37,6 +38,6 @@ void* FUN_00c29fb0_cls::FUN_00c29fb0(unsigned int a1)
     {
         p = 0;
     }
-    this->FUN_00c32de0(p, a1);
+    this->NiPSysModifierBoolCtlr_CopyMembers(p, a1);
     return p;
 }

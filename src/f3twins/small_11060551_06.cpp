@@ -9,7 +9,7 @@ void __cdecl FUN_00d88d50();
 int __cdecl FUN_00c00d1f(void (__cdecl*)());
 extern S_0043b7f0 DAT_010f2bcc;
 extern char DAT_00e3284c;
-void __cdecl FUN_00d98960();
+void __cdecl Destroy_bhkWorld_iMinNumSubSteps();
 extern S_0043b7f0 DAT_0116ef24;
 extern char DAT_00e8ff48;
 void __cdecl FUN_00d992c0();
@@ -19,28 +19,32 @@ extern char DAT_00e947bc;
 void __cdecl FUN_00d99750();
 
 // pdb: `dynamic initializer for 'TESWaterSystem::iNearWaterPoints'' | TESWater.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'TESWaterReflections::ExplosionsList'')
-void FUN_00c8ef20()
+// name: invented
+void InitSetting_uNearWaterPoints_Water()
 {
     DAT_0106fe94.FUN_0043b7f0(&DAT_00dc32f4, 8);
     FUN_00c00d1f(FUN_00d88d50);
 }
 
 // pdb: `dynamic initializer for 'bhkWorld::iMinNumSubSteps'' | bhkWorld.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02030()
+// name: invented
+void InitSetting_iMinNumSubSteps_HAVOK()
 {
     DAT_010f2bcc.FUN_0043b7f0(&DAT_00e3284c, 8);
-    FUN_00c00d1f(FUN_00d98960);
+    FUN_00c00d1f(Destroy_bhkWorld_iMinNumSubSteps);
 }
 
 // pdb: `dynamic initializer for 'iDistantLODGroupWidth'' | DistantLODShaderProperty.obj | fnv360_0822_debug, ustr, medium
-void FUN_00d83a90()
+// name: invented
+void InitSetting_iDistantLODGroupWidth_DistantLOD()
 {
     DAT_0116ef24.FUN_0043b7f0(&DAT_00e8ff48, 8);
     FUN_00c00d1f(FUN_00d992c0);
 }
 
 // pdb: `dynamic initializer for 'iMaxAnisotropy'' | BSShaderManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00d83af0()
+// name: invented
+void InitSetting_iMaxAnisotropy_Display()
 {
     DAT_0116f2dc.FUN_00491570(&DAT_00e947bc, 8);
     FUN_00c00d1f(FUN_00d99750);
@@ -48,21 +52,21 @@ void FUN_00d83af0()
 
 // ---- family f072
 
-void __fastcall FUN_005ac770(void*);
-void __fastcall FUN_004ab970(void*);
+void __fastcall VATS_QueueAction(void*);
+void __fastcall EffectShaderData_Initialize(void*);
 void __fastcall FUN_007fb8f0(void*);
 
 // pdb: TESAIForm::AddPackage | TESAIForm.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apPack
-void __fastcall FUN_00450b60(char* p)
+void __fastcall TESAIForm_AddPackage(char* p)
 {
-    FUN_005ac770(p + 24);
+    VATS_QueueAction(p + 24);
 }
 
 // pdb: TESEffectShader::InitializeData | TESEffectShader.obj | fnv360_0822_retail, vtable, medium
-void __fastcall FUN_004ac1b0(char* p)
+void __fastcall TESEffectShader_InitializeData(char* p)
 {
-    FUN_004ab970(p + 24);
+    EffectShaderData_Initialize(p + 24);
 }
 
 // pdb: NiPick::ClearResultsArray | NiPick.obj | fnv360_0822_retail, call_gap, low
@@ -77,31 +81,31 @@ void __fastcall FUN_007fb9f0(char* p)
 void __fastcall FUN_00600ff0(void*);
 void FUN_0089ec10(void*, int);
 void __fastcall FUN_00ab5d80(void*);
-void __fastcall FUN_00b39bb0(void*);
+void __fastcall TileShaderProperty_Destructor(void*);
 
-struct C_006014f0 { void* FUN_006014f0(unsigned char); };
+struct C_006014f0 { void* PathingRequest_ScalarDeletingDestructor(unsigned char); };
 // pdb: PathingRequest::`scalar deleting destructor' | PathingRequest.obj | fnv360_0822_retail, vtable_prefix, high
-void* C_006014f0::FUN_006014f0(unsigned char f)
+void* C_006014f0::PathingRequest_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00600ff0(this);
     if (f & 1) FUN_0089ec10(this, 176);
     return this;
 }
 
-struct C_00aab2d0 { void* FUN_00aab2d0(unsigned char); };
+struct C_00aab2d0 { void* BSBlastNode_ScalarDeletingDestructor(unsigned char); };
 // pdb: BSBlastNode::`scalar deleting destructor' | BSBlastNode.obj | fnv360_0822_retail, vtable, high
-void* C_00aab2d0::FUN_00aab2d0(unsigned char f)
+void* C_00aab2d0::BSBlastNode_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00ab5d80(this);
     if (f & 1) FUN_0089ec10(this, 176);
     return this;
 }
 
-struct C_00b39ee0 { void* FUN_00b39ee0(unsigned char); };
+struct C_00b39ee0 { void* TileShaderProperty_ScalarDeletingDestructor(unsigned char); };
 // pdb: TileShaderProperty::`scalar deleting destructor' | TileShaderProperty.obj | fnv360_0822_retail, objopen_prop, medium
-void* C_00b39ee0::FUN_00b39ee0(unsigned char f)
+void* C_00b39ee0::TileShaderProperty_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00b39bb0(this);
+    TileShaderProperty_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 176);
     return this;
 }
@@ -110,30 +114,30 @@ void* C_00b39ee0::FUN_00b39ee0(unsigned char f)
 
 void __fastcall FUN_00600ff0(void*);
 void __cdecl FUN_0089ec10(void*, unsigned int);
-void __fastcall FUN_00aa2220(void*);
+void __fastcall BSMultiBoundRoom_Destructor(void*);
 void __fastcall FUN_00b54360(void*);
 
-struct C_00602270 { void* FUN_00602270(unsigned char f); };
+struct C_00602270 { void* PathingRequestCover_ScalarDeletingDestructor(unsigned char f); };
 // pdb: PathingRequestCover::`scalar deleting destructor' | PathingRequestCover.obj | fnv360_0822_retail, vtable, medium
-void* C_00602270::FUN_00602270(unsigned char f)
+void* C_00602270::PathingRequestCover_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00600ff0(this);
     if (f & 1) FUN_0089ec10(this, 236);
     return this;
 }
 
-struct C_00aa2530 { void* FUN_00aa2530(unsigned char f); };
+struct C_00aa2530 { void* BSMultiBoundRoom_ScalarDeletingDestructor(unsigned char f); };
 // pdb: BSMultiBoundRoom::`scalar deleting destructor' | BSMultiBoundRoom.obj | fnv360_0822_retail, vtable_prefix, medium
-void* C_00aa2530::FUN_00aa2530(unsigned char f)
+void* C_00aa2530::BSMultiBoundRoom_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00aa2220(this);
+    BSMultiBoundRoom_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 236);
     return this;
 }
 
-struct C_00b54b00 { void* FUN_00b54b00(unsigned char f); };
+struct C_00b54b00 { void* HairShader_ScalarDeletingDestructor(unsigned char f); };
 // pdb: HairShader::`scalar deleting destructor' | HairShader.obj | fnv360_0822_retail, objrun, medium
-void* C_00b54b00::FUN_00b54b00(unsigned char f)
+void* C_00b54b00::HairShader_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00b54360(this);
     if (f & 1) FUN_0089ec10(this, 236);
@@ -142,18 +146,18 @@ void* C_00b54b00::FUN_00b54b00(unsigned char f)
 
 // ---- family f075
 
-struct S_006551a0 { void FUN_006551a0(int); };
+struct S_006551a0 { void LevelUpMenu_SetDisplayString(int); };
 extern S_006551a0* DAT_010768ec;
 struct S_00899cf0 { void FUN_00899cf0(int); };
 extern S_00899cf0* DAT_0108f104;
-struct S_00b1cdf0 { void FUN_00b1cdf0(int); };
+struct S_00b1cdf0 { void ImageSpaceManager_SetBaseParameterData(int); };
 extern S_00b1cdf0* DAT_0116ef9c;
 
 // pdb: LevelUpMenu::UpdateSkillsFunc | LevelUpMenu.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apTile, aeIndex
 void FUN_006557a0(int a)
 {
-    DAT_010768ec->FUN_006551a0(a);
+    DAT_010768ec->LevelUpMenu_SetDisplayString(a);
 }
 
 // pdb: NiStream::UnregisterLoader | NiStream.obj | fnv360_0822_retail, call_seq + bridge(call_seq|call_seq) + skyrim(call_seq), high
@@ -166,7 +170,7 @@ void NiStream_UnregisterLoader(int a)
 // pdb params: apParamData
 void FUN_00ad5900(int a)
 {
-    DAT_0116ef9c->FUN_00b1cdf0(a);
+    DAT_0116ef9c->ImageSpaceManager_SetBaseParameterData(a);
 }
 
 // ---- family f076
@@ -177,7 +181,8 @@ extern V_obj* DAT_01072f90;
 extern V_obj* DAT_0109082c;
 
 // pdb: BGSMoviePlayer::Destroy | BGSMoviePlayer.obj | fnv360_0822_retail, call_gap, low
-void FUN_006e2360()
+// name: medium confidence, the symbol link and a separate reading agree
+void BGSMoviePlayer_Destroy()
 {
     delete DAT_0108ebbc;
     DAT_0108ebbc = 0;
@@ -190,7 +195,7 @@ void FUN_006e4010()
 }
 
 // pdb: NiMaterial::_SDMShutdown | NiMaterial.obj | fnv360_0822_retail, call_seq, medium
-void FUN_0085b610()
+void NiMaterial__SDMShutdown()
 {
     delete DAT_0109082c;
     DAT_0109082c = 0;
@@ -211,9 +216,10 @@ extern int DAT_010f32ec;
 extern char DAT_00e7ba74;
 extern int DAT_01169268;
 
-struct S_0076b430 { void* v; int a, b, c, d; void __thiscall FUN_008f7c10(void); void* __thiscall FUN_0076b430(void); };
+struct S_0076b430 { void* v; int a, b, c, d; void __thiscall FUN_008f7c10(void); void* __thiscall bhkSphereShape_Constructor(void); };
 // pdb: bhkSphereShape::bhkSphereShape | PlayerCharacter.obj | fnv360_0822_retail, call_gap, low
-void* S_0076b430::FUN_0076b430(void)
+// name: medium confidence, the symbol link and a separate reading agree
+void* S_0076b430::bhkSphereShape_Constructor(void)
 {
     this->FUN_008f7c10();
     c = 0;
@@ -229,9 +235,10 @@ void* S_0076b430::FUN_0076b430(void)
     return this;
 }
 
-struct S_009140d0 { void* v; int a, b, c, d; void __thiscall FUN_008f7c10(void); void* __thiscall FUN_009140d0(void); };
+struct S_009140d0 { void* v; int a, b, c, d; void __thiscall FUN_008f7c10(void); void* __thiscall bhkBoxShape_Constructor(void); };
 // pdb: bhkBoxShape::bhkBoxShape | bhkBoxShape.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-void* S_009140d0::FUN_009140d0(void)
+// name: medium confidence, the symbol link and a separate reading agree
+void* S_009140d0::bhkBoxShape_Constructor(void)
 {
     this->FUN_008f7c10();
     c = 0;
@@ -247,9 +254,9 @@ void* S_009140d0::FUN_009140d0(void)
     return this;
 }
 
-struct S_009522d0 { void* v; int a, b, c, d; void __thiscall FUN_008f7c10(void); void* __thiscall FUN_009522d0(void); };
+struct S_009522d0 { void* v; int a, b, c, d; void __thiscall FUN_008f7c10(void); void* __thiscall bhkConvexListShape_Constructor(void); };
 // pdb: bhkConvexListShape::bhkConvexListShape | bhkConvexListShape.obj | fnv360_0822_retail, objrun, medium
-void* S_009522d0::FUN_009522d0(void)
+void* S_009522d0::bhkConvexListShape_Constructor(void)
 {
     this->FUN_008f7c10();
     c = 0;
@@ -267,54 +274,54 @@ void* S_009522d0::FUN_009522d0(void)
 
 // ---- family f078
 
-void __cdecl FUN_007971b0(int, int);
-void __cdecl FUN_00797ee0(int, int);
-void __cdecl FUN_00829350(int, int);
+void __cdecl CombatActionMove_StartMovementProcedure(int, int);
+void __cdecl CombatActionMove_CheckLocationIdentical(int, int);
+void __cdecl BSTexturePalette_GetTexture(int, int);
 
 // pdb: CombatActionMove::Execute | CombatActions.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCombatController, aiActionValue
-void __stdcall FUN_00797e90(int a, int b)
+void __stdcall CombatActionMove_Execute(int a, int b)
 {
-    FUN_007971b0(a, b);
+    CombatActionMove_StartMovementProcedure(a, b);
 }
 
 // pdb: CombatActionMove::CheckIdentical | CombatActions.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCombatController, aiActionValue
-void __stdcall FUN_00798310(int a, int b)
+void __stdcall CombatActionMove_CheckIdentical(int a, int b)
 {
-    FUN_00797ee0(a, b);
+    CombatActionMove_CheckLocationIdentical(a, b);
 }
 
 // pdb: NiStream::GetTexture | NiStream.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: pcURL, arTexture
-void __stdcall FUN_0082a130(int a, int b)
+void __stdcall NiStream_GetTexture(int a, int b)
 {
-    FUN_00829350(a, b);
+    BSTexturePalette_GetTexture(a, b);
 }
 
 // ---- family f079
 
 
 
-struct C_0083b590 { void FUN_00833110(int); void FUN_0083af80(); void NiCamera_UpdateWorldData(int); };
+struct C_0083b590 { void FUN_00833110(int); void NiCamera_WorldToCameraMatrix(); void NiCamera_UpdateWorldData(int); };
 // pdb: NiCamera::UpdateWorldData | NiCamera.obj | fnv360_0822_retail, caller_sim + bridge(vtable|caller_sim) + skyrim(caller_sim), high
 void C_0083b590::NiCamera_UpdateWorldData(int a)
 {
     FUN_00833110(a);
-    FUN_0083af80();
+    NiCamera_WorldToCameraMatrix();
 }
 
-struct C_0085ecc0 { void FUN_00833110(int); void FUN_0085ea10(); void FUN_0085ecc0_(int); };
+struct C_0085ecc0 { void FUN_00833110(int); void NiTextureEffect_CopyMembers(); void FUN_0085ecc0_(int); };
 void C_0085ecc0::FUN_0085ecc0_(int a)
 {
     FUN_00833110(a);
-    FUN_0085ea10();
+    NiTextureEffect_CopyMembers();
 }
 
-struct C_008650b0 { void FUN_00833110(int); void FUN_00864fd0(); void FUN_008650b0_(int); };
+struct C_008650b0 { void FUN_00833110(int); void NiBSPNode_UpdateWorldPlane(); void FUN_008650b0_(int); };
 // Proposed name (inferred, medium confidence): NiBSPNode::UpdateWorldData
 void C_008650b0::FUN_008650b0_(int a)
 {
     FUN_00833110(a);
-    FUN_00864fd0();
+    NiBSPNode_UpdateWorldPlane();
 }

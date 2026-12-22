@@ -53,8 +53,9 @@ void NiD3DShaderProgramFactory_Shutdown()
 }
 
 // @fnv 0x00e93df0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DShaderProgramFactory::_SDMInit | NiD3DShaderProgramFactory.obj | fnv360_0822_retail, objrun, low
-void FUN_00e93df0()
+void NiD3DShaderProgramFactory__SDMInit()
 {
     if (DAT_0126fa14 == 0)
         NiD3DShaderProgramFactory::CreateFactoryInstance();
@@ -92,13 +93,13 @@ struct NiD3DShaderProgramFactory_00e93060
 {
     int m_auiShapeKeys[6];
     NiTStringPointerMap_00e93060* m_pShaderBufferMap;
-    ShaderBufferRecord* __thiscall FUN_00e93060(const char* pcShaderName);
+    ShaderBufferRecord* __thiscall NiD3DShaderProgramFactory_GetPixelShader(const char* pcShaderName);
 };
 
 // @fnv 0x00e93060
 // pdb: NiD3DShaderProgramFactory::GetPixelShader | NiD3DShaderProgramFactory.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pcShaderName
-ShaderBufferRecord* NiD3DShaderProgramFactory_00e93060::FUN_00e93060(const char* pcShaderName)
+ShaderBufferRecord* NiD3DShaderProgramFactory_00e93060::NiD3DShaderProgramFactory_GetPixelShader(const char* pcShaderName)
 {
     NiTStringPointerMap_00e93060* map = m_pShaderBufferMap;
     if (!map)
@@ -277,14 +278,14 @@ struct Dealloc_00e93ab0
 };
 struct Owner_00e93ab0
 {
-    void __thiscall FUN_00e93540();
+    void __thiscall ExtraRunOncePacks_Destructor();
     void* __thiscall DestroyIfFlagged(unsigned int);
 };
 // @fnv 0x00e93ab0
 // pdb: ExtraRunOncePacks::`scalar deleting destructor' | ExtraDataObjects.obj | fnv360_0822_retail, vtable, high
 void* __thiscall Owner_00e93ab0::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00e93540();
+    ExtraRunOncePacks_Destructor();
     if (flags & 1)
         ((Dealloc_00e93ab0*)&g_memoryManager)->_DeallocateAlias(this);
     return this;
@@ -401,7 +402,7 @@ extern "C" int __cdecl strcmp(const char*, const char*);
 extern "C" unsigned int __cdecl strlen(const char*);
 int strcpy_s(char* dst, unsigned int size, const char* src);
 void* NiMalloc(unsigned int size);
-extern "C" int __cdecl FUN_00aa1360(const char* a, const char* b);
+extern "C" int __cdecl NiStricmp_2(const char* a, const char* b);
 struct DirNode
 {
     DirNode* m_pkNext;
@@ -464,7 +465,7 @@ void ProgFactoryDirs::AddDirectory(const char* pcDir)
     while (pos)
     {
         char* e = m_kDirs.GetNext(pos);
-        if (e && FUN_00aa1360(e, acDir) == 0)
+        if (e && NiStricmp_2(e, acDir) == 0)
             return;
     }
     unsigned int len = strlen(acDir) + 1;
@@ -552,13 +553,13 @@ extern int(__stdcall* DAT_00fdf1c4)(void*);
 struct ShaderProgramStandIn_00e93e00
 {
     virtual void __thiscall vf00(int);
-    void __thiscall FUN_00b601a0();
+    void __thiscall NiTMapBase_RemoveAll();
 };
 
 struct FUN_00e93cc0_Obj
 {
     virtual void vf00();
-    void __thiscall FUN_00e93cc0();
+    void __thiscall NiD3DShaderProgramFactory_RemoveAllProgramDirectories();
 };
 
 struct FUN_00b71300_Obj
@@ -580,24 +581,25 @@ struct FUN_00e93e00_Obj : public FUN_00e93cc0_Obj
 };
 
 // @fnv 0x00e93e00
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DShaderProgramFactory::~NiD3DShaderProgramFactory | NiD3DShaderProgramFactory.obj | fnv360_0822_retail, caller_sim, low
 void FUN_00e93e00_Obj::FUN_00e93e00()
 {
     *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_010f0f70);
 
     if (unk14 != 0)
-        unk14->FUN_00b601a0();
+        unk14->NiTMapBase_RemoveAll();
 
     if (unk14 != 0)
         unk14->vf00(1);
 
     if (unk18 != 0)
-        unk18->FUN_00b601a0();
+        unk18->NiTMapBase_RemoveAll();
 
     if (unk18 != 0)
         unk18->vf00(1);
 
-    FUN_00e93cc0();
+    NiD3DShaderProgramFactory_RemoveAllProgramDirectories();
     unk08.FUN_00b71300();
 
     *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_0101dce4);
@@ -629,7 +631,7 @@ class NiTMapBase
 // @fnv 0x00e93260
 // pdb: NiD3DShaderProgramFactory::UnregisterShaderCreator | NiD3DShaderProgramFactory.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkCreator
-void __cdecl FUN_00e93260(NiD3DShaderProgramCreator* pkCreator)
+void __cdecl NiD3DShaderProgramFactory_UnregisterShaderCreator(NiD3DShaderProgramCreator* pkCreator)
 {
     if (DAT_0126fa14 == 0)
         return;
@@ -672,7 +674,7 @@ void* __cdecl FUN_00e938e0(void* pkDesc, void* pkRenderer, const char* pcLibName
     if (!pkDesc || !pkRenderer)
         return 0;
     ShaderBufferRecord* pkEntry =
-        reinterpret_cast<NiD3DShaderProgramFactory_00e93060*>(DAT_0126fa10)->FUN_00e93060(pcName);
+        reinterpret_cast<NiD3DShaderProgramFactory_00e93060*>(DAT_0126fa10)->NiD3DShaderProgramFactory_GetPixelShader(pcName);
     if (pkEntry)
         return pkEntry;
     NiShaderLibraryE93* pkLibrary = NiD3DShaderProgramFactory_GetShaderCreator(pcLibName);
@@ -818,7 +820,7 @@ struct ShaderEntryOwner
     int unknown00;
     int unknown04;
     ShaderEntryList entries;
-    void FUN_00e93cc0();
+    void NiD3DShaderProgramFactory_RemoveAllProgramDirectories();
 };
 // Iterates nonnull elements, searches for matching list nodes, removes matches, and passes each element to FUN_00aa10f0.
 // @f3 0x00898890
@@ -832,7 +834,7 @@ struct ShaderEntryListStandIn
 void __cdecl FUN_0089e890(void* element);
 
 // pdb: NiD3DShaderProgramFactory::RemoveAllProgramDirectories | NiD3DShaderProgramFactory.obj | fnv360_0822_retail, call_seq, medium
-void ShaderEntryOwner::FUN_00e93cc0()
+void ShaderEntryOwner::NiD3DShaderProgramFactory_RemoveAllProgramDirectories()
 {
     ShaderEntryNode* pNode = entries.head;
     ShaderEntryList* pEntries = &entries;
@@ -907,7 +909,7 @@ NiD3DShaderProgramCreator* NiD3DShaderProgramFactory_GetShaderCreator(const char
 // @fnv 0x00e93850
 // pdb: NiD3DShaderProgramFactory::CreateVertexShaderFromBuffer | NiD3DShaderProgramFactory.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: pvBuffer, uiBufferSize, pcExt, pcShaderName, pcEntryPoint, pcShaderTarget, hDecl, uiUsage, bSoftwareVP, bRecoverable
-ShaderArg* FUN_00e93850(const char* p0, const char* p1, const char* apCreatorName, const char* apShaderName,
+ShaderArg* NiD3DShaderProgramFactory_CreateVertexShaderFromBuffer(const char* p0, const char* p1, const char* apCreatorName, const char* apShaderName,
                         unsigned int aiParam0, unsigned int aiParam1, unsigned int aiParam2, unsigned int aiParam3,
                         unsigned int aiParam4, unsigned int aiParam5)
 {
@@ -934,7 +936,7 @@ ShaderArg* FUN_00e93850(const char* p0, const char* p1, const char* apCreatorNam
 
 bool __cdecl FUN_00aa1a30(const char* pcName, int eMode);
 extern "C" int __cdecl FUN_00ec65a6(char* d, unsigned int n, const char* s);
-int __cdecl FUN_00aa0020(int, bool, const char*, ...);
+int __cdecl NiShaderFactory_ReportError(int, bool, const char*, ...);
 void __cdecl FUN_00e983f0(const char* pcPath, char* pcDrive, char* pcDir, char* pcFName, char* pcExt);
 int __cdecl FUN_00a305b0(char* d, unsigned int n, const char* fmt, ...);
 struct ShPF_Node
@@ -989,7 +991,7 @@ bool FindShaderProgramFile(const char* pcShaderName, char* pcResolvedPath, unsig
     }
     if (!ShPF_Get())
     {
-        FUN_00aa0020(1, false, "No valid shader program factory\n");
+        NiShaderFactory_ReportError(1, false, "No valid shader program factory\n");
         return false;
     }
     char acDrive[4];
@@ -1011,13 +1013,13 @@ bool FindShaderProgramFile(const char* pcShaderName, char* pcResolvedPath, unsig
         }
         else
         {
-            FUN_00aa0020(1, false, "Invalid or no shader program directory\n");
+            NiShaderFactory_ReportError(1, false, "Invalid or no shader program directory\n");
         }
         if (valid)
         {
             if (FUN_00aa1a30(pcResolvedPath, 0))
                 return true;
-            FUN_00aa0020(1, true, "Shader program file not found %s in directory %s\n", pcShaderName, pcDir);
+            NiShaderFactory_ReportError(1, true, "Shader program file not found %s in directory %s\n", pcShaderName, pcDir);
         }
         pcDir = ShPF_Get()->GetNextDir(kIter);
     }
@@ -1030,7 +1032,7 @@ struct FUN_00a53c30_Map
     bool __thiscall FUN_00a53c30(const char* key, void*& value);
 };
 
-void __cdecl FUN_00e98430(const char* source, char* destination, unsigned int size);
+void __cdecl NiD3DUtility_GetFileExtension(const char* source, char* destination, unsigned int size);
 char __cdecl FUN_00ec67aa(int c);
 
 // Looks up a value in DAT_0126fa14 using the lowercased extension, or the filename when no extension is extracted.
@@ -1049,7 +1051,7 @@ void* __cdecl NiD3DShaderProgramFactory_GetShaderCreator(const char* pcFilename)
     if (pcFilename == 0 || *pcFilename == 0)
         return 0;
 
-    FUN_00e98430(pcFilename, acFileExt, 0x100);
+    NiD3DUtility_GetFileExtension(pcFilename, acFileExt, 0x100);
     source = acFileExt + 1;
     if (acFileExt[1] == 0)
         source = pcFilename;

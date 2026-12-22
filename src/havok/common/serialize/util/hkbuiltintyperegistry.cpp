@@ -53,7 +53,7 @@ struct D481D0Class
 };
 struct FUN_00d874d0_s
 {
-    void FUN_00d874d0(const char*, int);
+    void hkCachedHashMap_insert(const char*, int);
 };
 struct FUN_00d47aa0_s
 {
@@ -62,17 +62,17 @@ struct FUN_00d47aa0_s
     int c;
     void hkDynamicClassNameRegistry_registerClass(int a, const char* name);
 };
-// Calls FUN_00d874d0 on the object at this+0xc with the given name (or the name from a) and a.
+// Calls hkCachedHashMap_insert on the object at this+0xc with the given name (or the name from a) and a.
 // @fnv 0x00d47aa0
 // pdb: hkDynamicClassNameRegistry::registerClass | hkBuiltinTypeRegistry.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(vtable), high
 void FUN_00d47aa0_s::hkDynamicClassNameRegistry_registerClass(int a, const char* name)
 {
-    ((FUN_00d874d0_s*)((char*)this + 0xc))->FUN_00d874d0(name ? name : ((D481D0Class*)a)->getName(), a);
+    ((FUN_00d874d0_s*)((char*)this + 0xc))->hkCachedHashMap_insert(name ? name : ((D481D0Class*)a)->getName(), a);
 }
 
 struct FUN_00d87440_Class
 {
-    int __thiscall FUN_00d87440(int);
+    int __thiscall hkCachedHashMap_getValue(int);
 };
 struct SlotBitmap
 {
@@ -84,7 +84,7 @@ struct FUN_00d874b0_class
 };
 struct FUN_00d87410_Class
 {
-    int __thiscall FUN_00d87410();
+    int __thiscall hkCachedHashMap_getIterator();
 };
 
 struct FUN_00d47ad0_class
@@ -97,12 +97,12 @@ struct FUN_00d47ad0_class
 // pdb params: mergeFromMap
 void FUN_00d47ad0_class::ProcessRegistryEntries(FUN_00d874b0_class* reg)
 {
-    int key = ((FUN_00d87410_Class*)reg)->FUN_00d87410();
+    int key = ((FUN_00d87410_Class*)reg)->hkCachedHashMap_getIterator();
     char flag;
     reg->SetBoolFromThreshold(&flag, key);
     while (flag)
     {
-        int val = ((FUN_00d87440_Class*)reg)->FUN_00d87440(key);
+        int val = ((FUN_00d87440_Class*)reg)->hkCachedHashMap_getValue(key);
         (*(void(__thiscall**)(void*, int, int))(*(int*)this + 0x1c))(this, val, 0);
         key = ((SlotBitmap*)reg)->FindNextUsedSlot(key);
         reg->SetBoolFromThreshold(&flag, key);
@@ -121,8 +121,9 @@ int __cdecl FUN_00d47a00()
 extern int DAT_01269b14;
 
 // @fnv 0x00d47a10
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: TESIdleManager::GetUsedItem | TESIdleManager.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: BGSCollisionLayer::QDebugColor)
-int __cdecl FUN_00d47a10()
+int __cdecl TESIdleManager_GetUsedItem()
 {
     return DAT_01269b14;
 }
@@ -131,7 +132,7 @@ extern int DAT_01269b10;
 
 // @fnv 0x00d47a20
 // pdb: TESIdleManager::GetUsedItemLevel | TESIdleManager.obj | fnv360_0822_retail, call_seq, medium
-int FUN_00d47a20()
+int TESIdleManager_GetUsedItemLevel()
 {
     return DAT_01269b10;
 }
@@ -143,7 +144,7 @@ struct D477C0Input
 };
 struct D477C0Source
 {
-    int FUN_00d46d40();
+    int hkClass_getName();
     int hkClass_getNumInterfaces();
 };
 struct D477C0RegistryA
@@ -174,7 +175,7 @@ struct D477C0RegistryC
 // @f3 0x00932620
 struct S00dbddc0_Node
 {
-    int FUN_00d46d40();
+    int hkClass_getName();
 };
 extern int DAT_011693a0;
 extern int DAT_0126900c;
@@ -182,7 +183,7 @@ extern int DAT_011693a8;
 void __stdcall RegisterInputSource(D477C0Input* input, D477C0Source* source)
 {
     D477C0RegistryA* registryA = *(D477C0RegistryA**)&DAT_011693a0;
-    registryA->registerObject(source, reinterpret_cast<S00dbddc0_Node*>(source)->FUN_00d46d40());
+    registryA->registerObject(source, reinterpret_cast<S00dbddc0_Node*>(source)->hkClass_getName());
     D477C0RegistryB* registryB = *(D477C0RegistryB**)&DAT_0126900c;
     registryB->registerInput(input);
     D477C0RegistryC* registryC = *(D477C0RegistryC**)&DAT_011693a8;
@@ -216,7 +217,7 @@ class hkClassNameRegistryD478
 // pdb: hkTypeInfoRegistry::registerTypeInfo | hkBuiltinTypeRegistry.obj | fnv360_0721_beta, caller_sim, high (was: RegisterClass)
 void hkClassNameRegistryD478::hkTypeInfoRegistry_registerTypeInfo(const hkClassD478* pkClass)
 {
-    m_map.FUN_00d874d0(pkClass->getName(), (int)pkClass);
+    m_map.hkCachedHashMap_insert(pkClass->getName(), (int)pkClass);
 }
 
 struct FUN_00d47940_Result
@@ -264,25 +265,25 @@ struct FUN_00d47970_Class
     int unk04;
     FUN_00d874d0_s m_map08;
 
-    void FUN_00d47970(void* iterator);
+    void hkTypeInfoRegistry_merge(void* iterator);
 };
 
 // @fnv 0x00d47970
 // pdb: hkTypeInfoRegistry::merge | hkBuiltinTypeRegistry.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: mergeFrom
-void FUN_00d47970_Class::FUN_00d47970(void* iterator)
+void FUN_00d47970_Class::hkTypeInfoRegistry_merge(void* iterator)
 {
     FUN_00d87410_Class* registry = (FUN_00d87410_Class*)((char*)iterator + 8);
-    int index = registry->FUN_00d87410();
+    int index = registry->hkCachedHashMap_getIterator();
     ((FUN_00d874b0_class*)registry)->SetBoolFromThreshold((char*)&iterator, index);
     if (*(char*)&iterator != 0)
     {
         FUN_00d874d0_s* destination = &m_map08;
         do
         {
-            int key = ((FUN_00d87440_Class*)registry)->FUN_00d87440(index);
+            int key = ((FUN_00d87440_Class*)registry)->hkCachedHashMap_getValue(index);
             int value = ((FUN_00d87430_Class*)registry)->GetEntry(index);
-            destination->FUN_00d874d0((const char*)value, key);
+            destination->hkCachedHashMap_insert((const char*)value, key);
             index = ((SlotBitmap*)registry)->FindNextUsedSlot(index);
             ((FUN_00d874b0_class*)registry)->SetBoolFromThreshold((char*)&iterator, index);
         } while (*(char*)&iterator != 0);

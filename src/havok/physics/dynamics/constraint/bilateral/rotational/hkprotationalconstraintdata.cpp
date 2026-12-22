@@ -5,8 +5,8 @@
 
 // Writes 3 and 0x18 into out[1] and out[0] when flag is set, otherwise writes 0 into both.
 // @fnv 0x00e3b520
-// Proposed name (inferred, medium confidence): hkpBallAndSocketConstraintData::getRuntimeInfo
-void __stdcall FUN_00e3b520(char flag, int* out)
+// name: inferred, medium confidence: hkpBallAndSocketConstraintData::getRuntimeInfo
+void __stdcall hkpBallAndSocketConstraintData_getRuntimeInfo(char flag, int* out)
 {
     if (flag)
     {
@@ -20,22 +20,23 @@ void __stdcall FUN_00e3b520(char flag, int* out)
     }
 }
 
-void* __cdecl FUN_00d21a60(void*, int, int);
+void* __cdecl hkpConstraintData_getConstraintInfoUtil(void*, int, int);
 struct FUN_00e3b500_cls : public hkpRotationalConstraintData
 {
-    void __thiscall FUN_00e3b500(int arg);
+    void __thiscall hkpRotationalConstraintData_getConstraintInfo(int arg);
 };
 // @fnv 0x00e3b500
-// Proposed name (inferred, medium confidence): hkpRotationalConstraintData::getConstraintInfo
-void __thiscall FUN_00e3b500_cls::FUN_00e3b500(int arg)
+// name: inferred, medium confidence: hkpRotationalConstraintData::getConstraintInfo
+void __thiscall FUN_00e3b500_cls::hkpRotationalConstraintData_getConstraintInfo(int arg)
 {
-    FUN_00d21a60(&m_kBridgeAtoms, m_kBridgeAtoms.getSizeOfAllAtoms(), arg);
+    hkpConstraintData_getConstraintInfoUtil(&m_kBridgeAtoms, m_kBridgeAtoms.getSizeOfAllAtoms(), arg);
 }
 
 // Returns the constant value 16.
 // @fnv 0x00e3b5b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpRotationalConstraintData::getType | hkpRotationalConstraintData.obj | fnv360_0822_retail, objrun_open, low
-int __cdecl FUN_00e3b5b0()
+int __cdecl hkpRotationalConstraintData_getType()
 {
     return 16;
 }
@@ -56,12 +57,13 @@ struct RotationHelper
 
 struct hkpRotationalConstraintDataHelper : public hkpRotationalConstraintData
 {
-    hkBool_ret __thiscall FUN_00e3b550();
+    hkBool_ret __thiscall hkpRotationalConstraintData_isValid();
 };
 
 // @fnv 0x00e3b550
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpRotationalConstraintData::isValid | hkpRotationalConstraintData.obj | fnv360_0822_retail, objrun_open, low
-hkBool_ret __thiscall hkpRotationalConstraintDataHelper::FUN_00e3b550()
+hkBool_ret __thiscall hkpRotationalConstraintDataHelper::hkpRotationalConstraintData_isValid()
 {
     float eps = 0.001f;
     return ((RotationHelper*)&m_kBridgeAtoms.m_kLocalRotations.m_kRotationA)->IsOrthonormal(eps).m_cBooleanValue &&

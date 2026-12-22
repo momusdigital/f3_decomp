@@ -101,7 +101,7 @@ struct NineIntegerRecord
 };
 
 extern "C" NineIntegerRecord* FUN_00c85750();
-void __cdecl FUN_00c908c0(hkMemoryAllocator* alloc, void* array, int reqCapacity, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocator* alloc, void* array, int reqCapacity, int elemSize);
 
 struct __declspec(align(16)) hkWorldRay
 {
@@ -126,7 +126,7 @@ struct hkWorldRayArray
         {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(hkWorldRay));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(hkWorldRay));
         }
     }
     __forceinline void _setSize(hkMemoryAllocator& alloc, int n)
@@ -168,7 +168,7 @@ extern "C"
     __m128 _mm_andnot_ps(__m128, __m128);
     __m128 _mm_cmpeq_ss(__m128, __m128);
 }
-extern "C" void __cdecl FUN_00c908c0(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 struct RayStandIn
 {
     __m128 m_kRayStart;
@@ -193,7 +193,7 @@ struct RayArrayStandIn
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(alloc, this, newSize, sizeof(RayStandIn));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, newSize, sizeof(RayStandIn));
         }
     }
     RayStandIn* _expandBy(hkMemoryAllocator& alloc, int n)

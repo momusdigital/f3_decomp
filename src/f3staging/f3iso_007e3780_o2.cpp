@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x007e3780
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace native2108 {
 struct P3Update { float x, y, z; P3Update() {} P3Update Difference(const P3Update& rhs) const { P3Update d; d.x=x-rhs.x; d.y=y-rhs.y; d.z=z-rhs.z; return d; } };
@@ -317,7 +318,7 @@ struct UpdateNodeList {
     unsigned int unk24;
     unsigned int count;
     unsigned int Count() const { return count; }
-    void FUN_00605d50(float, P3Update&);
+    void PathingSolution_ComputeLocationFromParameter(float, P3Update&);
 };
 struct UpdateHandler {
     unsigned int unk00;
@@ -383,20 +384,20 @@ struct UpdateHandler {
     unsigned char unkE0;
     bool ignoreLook;
 };
-float FUN_00477b20(const P3Update&);
-P3Update FUN_007b7bf0(UpdateActor*);
+float GetZAngleFromVector(const P3Update&);
+P3Update CombatUtilities_GetAttackerFiringLocation(UpdateActor*);
 P3Update CombatUtilities_GetAngleToProjectedPoint(UpdateActor*, P3Update);
 }
 
 namespace ns_007e3780 {
 
 struct HeadingHandler7e3780 : ::native2108::UpdateHandler {
-    void FUN_007e3780(float& headingOut, float& lookingOut);
+    void DetailedActorPathHandler_ComputeHeadingAndLooking(float& headingOut, float& lookingOut);
 };
 
 // pdb: DetailedActorPathHandler::ComputeHeadingAndLooking | DetailedActorPathHandler.obj | fnv360_0822_retail, call_gap, low
 // pdb params: arfHeading, arfLooking
-void HeadingHandler7e3780::FUN_007e3780(float& headingOut, float& lookingOut)
+void HeadingHandler7e3780::DetailedActorPathHandler_ComputeHeadingAndLooking(float& headingOut, float& lookingOut)
 {
     using namespace ::native2108;
     float angle = 0.0f, looking = 0.0f;
@@ -407,21 +408,21 @@ void HeadingHandler7e3780::FUN_007e3780(float& headingOut, float& lookingOut)
             angle = actor->Heading(false);
         } else if ((UpdateNodeList*)path) {
             P3Update target;
-            ((UpdateNodeList*)path)->FUN_00605d50(ignoreTether, target);
+            ((UpdateNodeList*)path)->PathingSolution_ComputeLocationFromParameter(ignoreTether, target);
             P3Update& position = actor->Position();
             float dy = target.y - position.y;
             P3Update d;
             d.x = target.x - position.x;
             d.y = dy;
             d.z = 0.0f;
-            angle = FUN_00477b20(d);
+            angle = GetZAngleFromVector(d);
         } else {
             angle = actor->Heading(false);
         }
     } else if (!ignoreLook && mover->hasDestination) {
         P3Update target;
         mover->FUN_007ddb50(target);
-        P3Update position = FUN_007b7bf0(actor);
+        P3Update position = CombatUtilities_GetAttackerFiringLocation(actor);
         P3Update d = position.Difference(target);
         float distance2 = (float)((double)d.x * d.x + (double)d.y * d.y);
         if (distance2 < actor->FUN_006f9ec0() * actor->FUN_006f9ec0() * 0.25) {
@@ -437,7 +438,7 @@ void HeadingHandler7e3780::FUN_007e3780(float& headingOut, float& lookingOut)
                 v.x = target.x - position2.x;
                 v.y = dy;
                 v.z = 0;
-                angle = FUN_00477b20(v);
+                angle = GetZAngleFromVector(v);
             } else {
                 angle = angles.z;
             }
@@ -445,7 +446,7 @@ void HeadingHandler7e3780::FUN_007e3780(float& headingOut, float& lookingOut)
     } else {
         P3Update destination;
         if ((UpdateNodeList*)path && ((UpdateNodeList*)path)->Count() > 0)
-            ((UpdateNodeList*)path)->FUN_00605d50(float(splineT + 0.10000000149011612), destination);
+            ((UpdateNodeList*)path)->PathingSolution_ComputeLocationFromParameter(float(splineT + 0.10000000149011612), destination);
         else
             destination = tether;
         P3Update& position3 = actor->Position();
@@ -459,7 +460,7 @@ void HeadingHandler7e3780::FUN_007e3780(float& headingOut, float& lookingOut)
         if (actor->special141 && length * 0.949999988079071 <= (float)fabs(direction.z))
             angle = actor->Heading(false);
         else
-            angle = FUN_00477b20(direction);
+            angle = GetZAngleFromVector(direction);
         if (actor->special141)
             looking = 0;
     }

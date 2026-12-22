@@ -3,7 +3,7 @@
 
 struct S_Dst
 {
-    void FUN_00b8a790(int a, float b, float c, float d, float e);
+    void ImageSpaceShaderParam_SetPixelConstant(int a, float b, float c, float d, float e);
 };
 struct S_Obj
 {
@@ -49,7 +49,7 @@ struct S_Obj
 };
 struct S_Src
 {
-    S_Obj* FUN_00ba3780();
+    S_Obj* ImageSpaceTexture_GetTexture();
 };
 struct S_Mid
 {
@@ -70,17 +70,17 @@ struct S_00baa330_Cls
     int unk24;
     int unk28;
     S_Mid* m2c;
-    bool FUN_00baa330(int a);
+    bool ImageSpaceEffectMap_UpdateParams(int a);
 };
 
 // @fnv 0x00baa330
 // pdb: ImageSpaceEffectMap::UpdateParams | ImageSpaceEffectMap.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParam
-bool S_00baa330_Cls::FUN_00baa330(int aiUnused)
+bool S_00baa330_Cls::ImageSpaceEffectMap_UpdateParams(int aiUnused)
 {
     S_Dst* dst = *m1c;
-    S_Obj* pObj = m2c->m4->FUN_00ba3780();
-    dst->FUN_00b8a790(0, 1.0f / (float)pObj->v94(), 1.0f / (float)pObj->v98(), 0.0f, 0.0f);
+    S_Obj* pObj = m2c->m4->ImageSpaceTexture_GetTexture();
+    dst->ImageSpaceShaderParam_SetPixelConstant(0, 1.0f / (float)pObj->v94(), 1.0f / (float)pObj->v98(), 0.0f, 0.0f);
     return true;
 }
 
@@ -187,9 +187,9 @@ struct FUN_00b8a9e0
     {
         return DAT_011f6238.FUN_00aa3e40(size);
     }
-    void FUN_00b8ab10(int a1, int a2);
-    void FUN_00b8a790(int a1, float f0, float f1, float f2, float f3);
-    void FUN_00b8a8d0(int a1, int a2);
+    void ImageSpaceShaderParam_InitConstantMap(int a1, int a2);
+    void ImageSpaceShaderParam_SetPixelConstant(int a1, float f0, float f1, float f2, float f3);
+    void ImageSpaceShaderParam_SetRenderState(int a1, int a2);
 };
 
 struct Sub18_cls
@@ -200,13 +200,13 @@ struct Sub18_cls
     unsigned short size;
     unsigned short effectiveSize;
     unsigned short growBy;
-    void FUN_00ba3aa0(int index, FUN_00b8a9e0* const& value);
+    void NiTArray_SetAt(int index, FUN_00b8a9e0* const& value);
 };
 
 struct Sub28_cls
 {
     int unk00;
-    void FUN_00a90180(int a1);
+    void NiTArray_SetSize_2(int a1);
 };
 
 struct FUN_00baa240_cls
@@ -222,7 +222,7 @@ struct FUN_00baa240_cls
 
     void SetTextureArraySize(int a1);
     void SetEffectParamAt(int a1, int a2, int a3);
-    void FUN_00ba3c70(int a1, int a2, FUN_00b8a9e0* a3, int a4);
+    void ImageSpaceEffect_SetEffect(int a1, int a2, FUN_00b8a9e0* a3, int a4);
     void Initialize(FUN_00baa240_cls* a1, int a2);
 };
 
@@ -232,15 +232,15 @@ struct FUN_00baa240_cls
 void FUN_00baa240_cls::Initialize(FUN_00baa240_cls* a1, int aiArg)
 {
     SetTextureArraySize(1);
-    m_28.FUN_00a90180(2);
+    m_28.NiTArray_SetSize_2(2);
     FUN_00b8a9e0* obj = new FUN_00b8a9e0();
-    obj->FUN_00b8ab10(0, 1);
-    obj->FUN_00b8a790(0, 1.0f, 1.0f, 1.0f, 1.0f);
-    obj->FUN_00b8a8d0(0xa8, 0xf);
+    obj->ImageSpaceShaderParam_InitConstantMap(0, 1);
+    obj->ImageSpaceShaderParam_SetPixelConstant(0, 1.0f, 1.0f, 1.0f, 1.0f);
+    obj->ImageSpaceShaderParam_SetRenderState(0xa8, 0xf);
     {
         FUN_00b8a9e0* toStore = obj;
-        m_18.FUN_00ba3aa0(0, toStore);
+        m_18.NiTArray_SetAt(0, toStore);
     }
     SetEffectParamAt(0, 1, 0);
-    FUN_00ba3c70(0, a1->m_08->m_c0, obj, 0);
+    ImageSpaceEffect_SetEffect(0, a1->m_08->m_c0, obj, 0);
 }

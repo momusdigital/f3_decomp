@@ -22,12 +22,12 @@ struct QActor {
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
     int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c;
     QProc* unk60;
-    bool FUN_006f73e0(int which);
+    bool Actor_ShouldSkipFallOutBehavior(int which);
 };
 
 // pdb: Actor::ShouldSkipFallOutBehavior | Actor.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aeFalloutType
-bool QActor::FUN_006f73e0(int which)
+bool QActor::Actor_ShouldSkipFallOutBehavior(int which)
 {
     QForm* form = unk60->v138();
     bool result = false;

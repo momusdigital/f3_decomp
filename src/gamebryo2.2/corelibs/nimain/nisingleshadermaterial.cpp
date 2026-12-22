@@ -135,15 +135,16 @@ struct FUN_00aa06f0_shell
     void* m_pGeometryShader;
     bool m_bFlag;
 
-    FUN_00aa06f0_shell* FUN_00aa06f0(void*, char const*, bool);
+    FUN_00aa06f0_shell* NiSingleShaderMaterial_Constructor(void*, char const*, bool);
 };
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 
 // @fnv 0x00aa06f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSingleShaderMaterial::NiSingleShaderMaterial | NiSingleShaderMaterial.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: kName, pcName, bPreloadShader
-FUN_00aa06f0_shell* FUN_00aa06f0_shell::FUN_00aa06f0(void* arg1, char const* apcString, bool abCreateShader)
+FUN_00aa06f0_shell* FUN_00aa06f0_shell::NiSingleShaderMaterial_Constructor(void* arg1, char const* apcString, bool abCreateShader)
 {
     reinterpret_cast<FUN_00a8f950_shell*>(this)->FUN_00a8f950(arg1);
 
@@ -204,7 +205,7 @@ struct S_00aa07a0_Obj
     virtual bool v4c();
     int unk04;
     int unk08;
-    int FUN_00cc0760();
+    int NonActorMagicCaster_GetCurrentSpell();
 };
 struct S_00aa07a0_Mgr
 {
@@ -219,7 +220,7 @@ struct S_00aa07a0_Mgr
     virtual void v20();
     virtual bool v24(S_00aa07a0_Obj*);
 };
-S_00aa07a0_Mgr* FUN_00a9fff0();
+S_00aa07a0_Mgr* D3DDevice_ReleaseThreadOwnership();
 struct S_00aa07a0_Class
 {
     int unk00;
@@ -227,17 +228,17 @@ struct S_00aa07a0_Class
     int unk08;
     int unk0c;
     S_00aa07a0_Obj* unk10;
-    S_00aa07a0_Obj* FUN_00aa07a0(int a, int b, int c, int d, int key);
+    S_00aa07a0_Obj* NiSingleShaderMaterial_GetCurrentShader(int a, int b, int c, int d, int key);
 };
-// Returns unk10 if its FUN_00cc0760 matches key (or key is -1 and mgr->v24 accepts it), otherwise asks mgr->v08 for an object and returns it if v48 or v4c holds.
+// Returns unk10 if its NonActorMagicCaster_GetCurrentSpell matches key (or key is -1 and mgr->v24 accepts it), otherwise asks mgr->v08 for an object and returns it if v48 or v4c holds.
 // @fnv 0x00aa07a0
-// Proposed name (inferred, medium confidence): NiSingleShaderMaterial::GetCurrentShader
-S_00aa07a0_Obj* S_00aa07a0_Class::FUN_00aa07a0(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int key)
+// name: inferred, medium confidence: NiSingleShaderMaterial::GetCurrentShader
+S_00aa07a0_Obj* S_00aa07a0_Class::NiSingleShaderMaterial_GetCurrentShader(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int key)
 {
-    S_00aa07a0_Mgr* pManager = FUN_00a9fff0();
+    S_00aa07a0_Mgr* pManager = D3DDevice_ReleaseThreadOwnership();
     if (unk10)
     {
-        if (unk10->FUN_00cc0760() == key)
+        if (unk10->NonActorMagicCaster_GetCurrentSpell() == key)
             return unk10;
         if (key == -1)
         {
@@ -263,7 +264,7 @@ S_00aa07a0_Obj* S_00aa07a0_Class::FUN_00aa07a0(int aiArg1, int aiArg2, int aiArg
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern int DAT_010a21dc;
 extern int DAT_0109b220;
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
 struct FUN_00aa0870_cls
 {
@@ -301,13 +302,13 @@ FUN_00aa0870_cls* FUN_00aa0870_cls::Destroy(unsigned char acFlags)
     BaseCleanup();
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x18);
+        NiMemObject_OperatorDelete(this, 0x18);
     }
     return this;
 }
 
 char* __cdecl FUN_00a5b690(const char* pcString) throw();
-void* __cdecl FUN_00aa13e0(unsigned int uiSize) throw();
+void* __cdecl NiMemObject_OperatorNew(unsigned int uiSize) throw();
 
 class BSFixedString
 {
@@ -348,7 +349,7 @@ class ShaderEntry
   public:
     static void* operator new(unsigned int uiSize) throw()
     {
-        return FUN_00aa13e0(uiSize);
+        return NiMemObject_OperatorNew(uiSize);
     }
     static void operator delete(void*) throw()
     {}
@@ -362,15 +363,15 @@ class ShaderEntry
     bool m_bFlag;
 };
 
-ShaderEntry* __cdecl FUN_00a8fe20(const char* const& pcName) throw();
+ShaderEntry* __cdecl NiMaterial_GetMaterial(const char* const& pcName) throw();
 
-// Looks up a ShaderEntry by pcName via FUN_00a8fe20 and returns it, otherwise allocates a new ShaderEntry with pcName and bFlag.
+// Looks up a ShaderEntry by pcName via NiMaterial_GetMaterial and returns it, otherwise allocates a new ShaderEntry with pcName and bFlag.
 // @fnv 0x00aa08d0
 // pdb: NiSingleShaderMaterial::Create | NiSingleShaderMaterial.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: pcName, bPreloadShader
 ShaderEntry* __cdecl FindOrCreateShaderEntry(const char* pcName, bool bFlag)
 {
-    ShaderEntry* pkFound = FUN_00a8fe20(BSFixedString(pcName));
+    ShaderEntry* pkFound = NiMaterial_GetMaterial(BSFixedString(pcName));
     if (pkFound)
         return pkFound;
     return new ShaderEntry(BSFixedString() = pcName, pcName, bFlag);

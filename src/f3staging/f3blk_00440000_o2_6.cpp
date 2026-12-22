@@ -15,24 +15,24 @@ struct FUN_00455330_node {
     unsigned int unk0c;
 };
 
-int __cdecl FUN_00455100(int);
+int __cdecl TESForm_GetFormTypeFromFormString(int);
 
 struct FUN_00455330_cls {
     int unk00;
     unsigned char unk04;
-    bool FUN_00455330(FUN_00455330_node* p);
+    bool TESForm_SavesBefore(FUN_00455330_node* p);
 };
 
 // pdb: TESForm::SavesBefore | TESForm.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apGroupFORM
-bool FUN_00455330_cls::FUN_00455330(FUN_00455330_node* p)
+bool FUN_00455330_cls::TESForm_SavesBefore(FUN_00455330_node* p)
 {
     bool r = false;
     if (p != 0 && p->vptr == FUN_00f4a768) {
         switch (p->unk0c) {
         case 0: {
             int c = unk04;
-            if (c < FUN_00455100(p->unk08))
+            if (c < TESForm_GetFormTypeFromFormString(p->unk08))
                 r = true;
             break;
         }
@@ -59,6 +59,7 @@ bool FUN_00455330_cls::FUN_00455330(FUN_00455330_node* p)
 }   // namespace f3m_00455330
 
 // @f3 0x00453cd0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00453cd0 {
 class FUN_00c24b70 {
 public:
@@ -68,7 +69,7 @@ class FUN_0044ed00 : public FUN_00c24b70 {
 public:
     void* items[38];
     FUN_0044ed00();
-    void FUN_0044ed20(void* form);
+    void FormComponentCollection_InitFormComponentArray(void* form);
     void FormComponentCollection_ClearDataAllComponents();
 };
 namespace f3m_00453cd0 {
@@ -85,10 +86,10 @@ struct Form {
     int unk10;
     int unk14;
     Member18 unk18;
-    void FUN_00453cd0();
+    void TESForm_ClearDataAllComponents();
 };
 // pdb: TESForm::ClearDataAllComponents | TESForm.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: TESForm::InitializeDataAllComponents)
-void Form::FUN_00453cd0()
+void Form::TESForm_ClearDataAllComponents()
 {
     switch (kind) {
     case 0x11:
@@ -101,7 +102,7 @@ void Form::FUN_00453cd0()
         return;
     }
     FUN_0044ed00 cache;
-    cache.FUN_0044ed20(this);
+    cache.FormComponentCollection_InitFormComponentArray(this);
     cache.FormComponentCollection_ClearDataAllComponents();
 }
 }

@@ -67,19 +67,20 @@ struct S_00d1bcb0_Array
     }
 };
 
-extern int __cdecl FUN_00d1c560(void*, int, int, int, int, int);
+extern int __cdecl InitHkClass_hkbVariableInfo_5(void*, int, int, int, int, int);
 
-int __cdecl FUN_00d1c560(void* a, void* b, int c, int d, void* e, void* f);
+int __cdecl InitHkClass_hkbVariableInfo_5(void* a, void* b, int c, int d, void* e, void* f);
 
-extern int __cdecl FUN_00d1c560(void*, int, int, int, int, int);
+extern int __cdecl InitHkClass_hkbVariableInfo_5(void*, int, int, int, int, int);
 
-extern "C" void __cdecl FUN_00d1ca00();
+extern "C" void __cdecl bhkSerializable_LinkObject();
 // @fnv 0x00d1d530
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkShape::LinkObject | bhkShape.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: arStream
-extern "C" void __cdecl FUN_00d1d530()
+extern "C" void __cdecl bhkShape_LinkObject()
 {
-    FUN_00d1ca00();
+    bhkSerializable_LinkObject();
 }
 
 extern int __cdecl FUN_00d1bfa0();
@@ -140,7 +141,7 @@ extern "C" __m128 _mm_cmpge_ps(__m128 a, __m128 b);
 extern "C" __m128 _mm_and_ps(__m128 a, __m128 b);
 extern "C" int _mm_movemask_ps(__m128 a);
 
-void __cdecl FUN_00c908c0(S_00d1bcb0_Allocator* alloc, void* array, int reqCapacity, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_00d1bcb0_Allocator* alloc, void* array, int reqCapacity, int elemSize);
 
 struct hkMemoryAllocatorV
 {
@@ -213,7 +214,7 @@ struct TreePairStack
         {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(TreePair));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(TreePair));
         }
     }
     __forceinline void SetSizeAndGrow(int n)
@@ -1149,5 +1150,5 @@ class hkpFixedBufferRayHitCollector
     int m_pCollidable;
 };
 
-void __cdecl FUN_00d1ca00(const FilterRays_Tree* tree, const FilterRays_Node* node, const void* skipNode,
+void __cdecl bhkSerializable_LinkObject(const FilterRays_Tree* tree, const FilterRays_Node* node, const void* skipNode,
                           const RayQuerySet* bundle, FilterRays_FilterCollector** collectors, float* fractions);

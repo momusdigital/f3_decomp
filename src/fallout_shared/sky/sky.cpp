@@ -486,8 +486,8 @@ struct Update
 };
 struct Object
 {
-    void FUN_00a5a040();
-    void FUN_00a59c60(Update*);
+    void NiAVObject_UpdateProperties();
+    void NiAVObject_Update(Update*);
 };
 struct ScenePointer
 {
@@ -500,7 +500,7 @@ struct Texture
 };
 struct Property
 {
-    Texture* FUN_00a59d30();
+    Texture* NiAVObject_GetProperty();
 };
 struct Visible
 {
@@ -583,7 +583,7 @@ struct Setting
 extern bool DAT_011f941e;
 extern char DAT_0102d7c4, DAT_0104eeb8, DAT_0104eeb0, DAT_0104eea8;
 int FUN_00404dc0(const char*, const char*);
-void FUN_00b55840(const char*, int, Pointer*, int, int);
+void BSShaderManager_GetTexture(const char*, int, Pointer*, int, int);
 struct Sky
 {
     unsigned int unk0;
@@ -672,7 +672,7 @@ struct SndX
 };
 
 class Texture139;
-void __cdecl FUN_00b55840(const char*, bool, NiPointer<Texture139>&, bool, bool);
+void __cdecl BSShaderManager_GetTexture(const char*, bool, NiPointer<Texture139>&, bool, bool);
 int __cdecl FUN_00404dc0(const char*, const char*);
 extern unsigned char DAT_011f941e;
 
@@ -976,7 +976,7 @@ class NiNode
     void FUN_004902f0(bool);
     void FUN_00440460(const void*);
     void FUN_00439410(NiAlphaProperty*);
-    void FUN_00a5a040();
+    void NiAVObject_UpdateProperties();
 };
 class AtmosphereObj
 {

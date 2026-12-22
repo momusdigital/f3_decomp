@@ -20,7 +20,7 @@ struct NiProperty : NiObject
 };
 struct NiCullingProperty
 {
-    void FUN_00a5d7a0(void*, CloningProcess&);
+    void NiProperty_CopyMembers(void*, CloningProcess&);
 };
 struct NiSpecularProperty : NiProperty
 {
@@ -30,23 +30,24 @@ struct NiSpecularProperty : NiProperty
         *(void**)this = (void*)&DAT_010a02e4;
         m_uiObjectFlags = 0;
     }
-    NiObject* FUN_00a95110(CloningProcess&);
+    NiObject* CreateClone(CloningProcess&);
 };
 // @fnv 0x00a95110
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSpecularProperty::CreateClone | NiSpecularProperty.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: kCloning
-NiObject* NiSpecularProperty::FUN_00a95110(CloningProcess& kCloning)
+NiObject* NiSpecularProperty::CreateClone(CloningProcess& kCloning)
 {
     NiSpecularProperty* pkObject = new NiSpecularProperty;
-    ((NiCullingProperty*)this)->FUN_00a5d7a0(pkObject, kCloning);
+    ((NiCullingProperty*)this)->NiProperty_CopyMembers(pkObject, kCloning);
     pkObject->m_uiObjectFlags = m_uiObjectFlags;
     return pkObject;
 }
 
 extern unsigned int DAT_011f5ecc;
 
-unsigned int __cdecl FUN_00a7d330(unsigned int key);
-unsigned int __cdecl FUN_00a7d370(const char* name, unsigned int value);
+unsigned int __cdecl NiGetViewerString_2(unsigned int key);
+unsigned int __cdecl NiGetViewerString(const char* name, unsigned int value);
 
 struct FUN_00a951f0_list
 {
@@ -56,8 +57,8 @@ struct FUN_00a951f0_list
     unsigned short m_0a;
     unsigned short unk0c;
     unsigned short m_0e;
-    void FUN_0096ad30(unsigned int newCapacity);
-    void FUN_0096ae90(unsigned int index, void* item);
+    void NiTArray_SetSize_3(unsigned int newCapacity);
+    void NiTArray_SetAt(unsigned int index, void* item);
 };
 
 struct FUN_00a951f0_cls
@@ -70,29 +71,29 @@ struct FUN_00a951f0_cls
     int unk14;
     unsigned char m_18;
     void AppendString(FUN_00a951f0_list* list);
-    void FUN_00a951f0(FUN_00a951f0_list* list);
+    void NiDitherProperty_GetViewerStrings(FUN_00a951f0_list* list);
 };
 
 // @fnv 0x00a951f0
 // pdb: NiDitherProperty::GetViewerStrings | NiDitherProperty.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void FUN_00a951f0_cls::FUN_00a951f0(FUN_00a951f0_list* list)
+void FUN_00a951f0_cls::NiDitherProperty_GetViewerStrings(FUN_00a951f0_list* list)
 {
     AppendString(list);
-    unsigned int item = FUN_00a7d330(DAT_011f5ecc);
+    unsigned int item = NiGetViewerString_2(DAT_011f5ecc);
     unsigned int count = list->m_0a;
     if (count >= list->m_08)
-        list->FUN_0096ad30(count + list->m_0e);
-    list->FUN_0096ae90(count, &item);
+        list->NiTArray_SetSize_3(count + list->m_0e);
+    list->NiTArray_SetAt(count, &item);
 
     unsigned char ucSpecFlag = m_18;
     ucSpecFlag &= 1;
     *(unsigned char*)&item = ucSpecFlag;
-    unsigned int result = FUN_00a7d370("m_bSpec", *(unsigned int*)&item);
+    unsigned int result = NiGetViewerString("m_bSpec", *(unsigned int*)&item);
     *(unsigned int*)&item = result;
 
     count = list->m_0a;
     if (count >= list->m_08)
-        list->FUN_0096ad30(count + list->m_0e);
-    list->FUN_0096ae90(count, &item);
+        list->NiTArray_SetSize_3(count + list->m_0e);
+    list->NiTArray_SetAt(count, &item);
 }

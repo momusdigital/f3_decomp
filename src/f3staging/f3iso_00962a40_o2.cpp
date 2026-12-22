@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00962a40
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_00e7c424;
 extern int DAT_00dcc494;
 namespace f3m_00962a40 {
@@ -14,7 +15,7 @@ namespace f3m_00962a40 {
 
 struct S00962a40_Member
 {
-    void FUN_008e4590();
+    void hkaSkeletonMapperData_Destructor();
 };
 
 struct S00962a40_Owner
@@ -25,10 +26,10 @@ struct S00962a40_Owner
 };
 
 // pdb: hkaSkeletonMapper::~hkaSkeletonMapper | hkaSkeletonMapper.obj | tesv_win, callee_sim, low
-void __fastcall FUN_00962a40(S00962a40_Owner* pThis, int)
+void __fastcall hkaSkeletonMapper_Destructor(S00962a40_Owner* pThis, int)
 {
     pThis->m_pVTable = &DAT_00e7c424;
-    pThis->m_kMember.FUN_008e4590();
+    pThis->m_kMember.hkaSkeletonMapperData_Destructor();
     pThis->m_pVTable = &DAT_00dcc494;
 }
 }   // namespace f3m_00962a40

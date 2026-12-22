@@ -63,7 +63,7 @@ void __stdcall FUN_0058dd60(SlotRecordU58d* first, SlotRecordU58d* last)
 #include <string.h>
 // pdb: BSFaceGenManager::ResetQuantityArray | BSFaceGenManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apQuantities, aiNumQuantities, abForceZero
-void __cdecl FUN_0058a990(float* values, unsigned int count, bool zero)
+void __cdecl BSFaceGenManager_ResetQuantityArray(float* values, unsigned int count, bool zero)
 {
     if (values && count)
     {
@@ -243,7 +243,7 @@ void MotionU587::FUN_00587170(int state,float* x,float* y,float dt) {
 
 // @f3 0x0059c5e0
 struct State {
- void FUN_00ba1c50(); void FUN_00ba1dd0(); State(){FUN_00ba1c50();} ~State(){FUN_00ba1dd0();}
+ void FUN_00ba1c50(); void CSpeedTreeRT_SGeometry_Destructor(); State(){FUN_00ba1c50();} ~State(){CSpeedTreeRT_SGeometry_Destructor();}
  int f00;
  int f04;
  int f08;
@@ -439,7 +439,7 @@ struct Subject {
  Vec pos; __forceinline Vec GetPos() {return pos;}
 };
 struct Controller {
- void FUN_00ba1310(float,float,float); void FUN_00ba6b90(float); void CSpeedTreeRT_ComputeLodLevel(); float CSpeedTreeRT_GetLodLevel(); void CSpeedTreeRT_GetBSGeometryLODData(State*,float); short FUN_00ba1ec0(float); short FUN_00ba14a0(); Controller* FUN_00ba12f0(); int FUN_00ba6d10(int*);
+ void CSpeedTreeRT_SetTreePosition(float,float,float); void CSpeedTreeRT_SetLodLevel(float); void CSpeedTreeRT_ComputeLodLevel(); float CSpeedTreeRT_GetLodLevel(); void CSpeedTreeRT_GetBSGeometryLODData(State*,float); short CSpeedTreeRT_GetDiscreteBranchLodLevel(float); short FUN_00ba14a0(); Controller* CSpeedTreeRT_InstanceOf(); int CSpeedTreeRT_GetLeafBillboardTable(int*);
 };
 struct Output {void FUN_00b352e0(int,int);};
 struct Settings {
@@ -451,19 +451,19 @@ struct Settings {
  int f14;
  bool enabled; bool f19; bool f1a; bool mode;
 };
-Settings* FUN_0059baa0(int); bool FUN_0051df70(); extern bool DAT_01073c88;
+Settings* FUN_0059baa0(int); bool BSTreeManager_AreLeavesVisible(); extern bool DAT_01073c88;
 struct Owner {
- int f00,f04,f08; Controller* ctrl; int f10,f14,f18,f1c; Output* output; short FUN_0059c3d0(); void FUN_0059c5e0(Subject*);
+ int f00,f04,f08; Controller* ctrl; int f10,f14,f18,f1c; Output* output; short FUN_0059c3d0(); void BSTreeModel_Update(Subject*);
 };
 // pdb: BSTreeModel::Update | BSTreeModel.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apNode
-void Owner::FUN_0059c5e0(Subject* obj) {
+void Owner::BSTreeModel_Update(Subject* obj) {
  State state;
  int value=0;
  if(obj && obj->v100() && ctrl && DAT_01073c88 && FUN_0059baa0(1)->enabled) {
-  Vec position=obj->GetPos(); ctrl->FUN_00ba1310(position.x,position.y,position.z);
+  Vec position=obj->GetPos(); ctrl->CSpeedTreeRT_SetTreePosition(position.x,position.y,position.z);
   float weight;
-  if(FUN_0059baa0(1)->mode) { ctrl->FUN_00ba6b90(1.0f); weight=1.0f; }
+  if(FUN_0059baa0(1)->mode) { ctrl->CSpeedTreeRT_SetLodLevel(1.0f); weight=1.0f; }
   else {ctrl->CSpeedTreeRT_ComputeLodLevel(); weight=ctrl->CSpeedTreeRT_GetLodLevel();}
   ctrl->CSpeedTreeRT_GetBSGeometryLODData(&state,weight);
   bool changed=false;
@@ -474,14 +474,14 @@ void Owner::FUN_0059c5e0(Subject* obj) {
    changed=false;
    short count=FUN_0059c3d0();
    if(count>0) {
-    short current=ctrl->FUN_00ba1ec0(ctrl->CSpeedTreeRT_GetLodLevel());
+    short current=ctrl->CSpeedTreeRT_GetDiscreteBranchLodLevel(ctrl->CSpeedTreeRT_GetLodLevel());
     for(short i=0;i<count;++i) {
      if(current==i) {changed=true;obj->v134(i,(unsigned char)state.f38);}
      else obj->v134(i,255);
     }
    }
    obj->v128(changed);
-   if(!FUN_0051df70()) obj->v12c(false);
+   if(!BSTreeManager_AreLeavesVisible()) obj->v12c(false);
    else {
     changed=false;
     if(ctrl) {
@@ -496,8 +496,8 @@ void Owner::FUN_0059c5e0(Subject* obj) {
       }
       if(output) {
        int result;
-       if(ctrl->FUN_00ba12f0()) result=ctrl->FUN_00ba12f0()->FUN_00ba6d10(&value);
-       else result=ctrl->FUN_00ba6d10(&value);
+       if(ctrl->CSpeedTreeRT_InstanceOf()) result=ctrl->CSpeedTreeRT_InstanceOf()->CSpeedTreeRT_GetLeafBillboardTable(&value);
+       else result=ctrl->CSpeedTreeRT_GetLeafBillboardTable(&value);
        output->FUN_00b352e0(result,value);
       }
      }
@@ -509,13 +509,14 @@ void Owner::FUN_0059c5e0(Subject* obj) {
 }
 
 // @f3 0x00599c30
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00599c30 {
 struct Actor; struct Context; struct Data { int a,b; bool c; Data():a(0),b(0),c(false){} };
 struct Controller {
     int unk00;
     int unk04;
     unsigned short count;
-    bool FUN_00831680(int); void FUN_00831730(Data*); void FUN_008316f0();
+    bool NiGeometryData_LockPackedVertexData(int); void NiGeometryData_GetVerticesIterator_2(Data*); void NiGeometryData_UnlockPackedVertexData_2();
 };
 struct Vec { float x,y,z; float FUN_00432bd0(); };
 struct Actor {
@@ -754,20 +755,20 @@ struct Owner {
     int unkd8;
     int unkdc;
     char unkE0,unkE1; bool disabled,blocked,reload;
-    void FUN_00599c30(bool);
-    void FUN_00599550(Context*); void FUN_005992d0(Context*); void FUN_00599370(Context*); void FUN_005995f0(Context*);
+    void BSFaceGenNiNode_UpdateAllChildrenMorphData(bool);
+    void FUN_00599550(Context*); void FUN_005992d0(Context*); void BSFaceGenNiNode_ApplyFacialModifiers(Context*); void FUN_005995f0(Context*);
 };
 extern void* BSFaceGenManager_GetFaceGenMorphDataHead(Actor*);
 extern void FUN_0058ae60(Actor*,Data*);
 extern Vec* BSFaceGenManager_GetCameraPosition();
-extern bool FUN_00619160();
+extern bool Interface_IsInMenuMode();
 extern void* DAT_01073b7c;
 extern float DAT_01073b38,DAT_01073b44;
 extern bool DAT_0107a0f2;
 struct AnimList { int unk00,unk04,unk08; float* values; unsigned count; __forceinline bool get(unsigned i,float& out){if(i<count){out=values[i];return true;}return false;} };
 // pdb: BSFaceGenNiNode::UpdateAllChildrenMorphData | BSFaceGenNiNode.obj | fnv360_0822_retail, call_gap, low
 // pdb params: abChanged
-void Owner::FUN_00599c30(bool force) {
+void Owner::BSFaceGenNiNode_UpdateAllChildrenMorphData(bool force) {
  Context ctx;
  unsigned n=count;
  for(unsigned i=0;i<n;++i) {
@@ -780,8 +781,8 @@ void Owner::FUN_00599c30(bool force) {
   if(!ctx.helper) continue;
   ctx.keyword=ctx.actor?ctx.actor->FUN_00824a50(DAT_01073b7c):0;
   if(!ctx.keyword) continue;
-  if(!ctx.actor->controller->FUN_00831680(1)) continue;
-  ctx.actor->controller->FUN_00831730(&ctx.data);
+  if(!ctx.actor->controller->NiGeometryData_LockPackedVertexData(1)) continue;
+  ctx.actor->controller->NiGeometryData_GetVerticesIterator_2(&ctx.data);
   ctx.count=ctx.actor->controller->count;
   if(force || reset) { FUN_0058ae60(ctx.actor,&ctx.data);ctx.loaded=true;reset=false; }
   bool completed=false,acted=false;
@@ -791,24 +792,24 @@ void Owner::FUN_00599c30(bool force) {
   float nearThreshold=DAT_01073b38,farThreshold=DAT_01073b44;
   if(DAT_0107a0f2){nearThreshold*=0.25;farThreshold*=0.25;}
   bool near=false; bool far=false;
-  if(distance<=farThreshold+10.0 || disabled || FUN_00619160()) {
+  if(distance<=farThreshold+10.0 || disabled || Interface_IsInMenuMode()) {
    near=true;
-   if(distance<=nearThreshold+10.0 || disabled || FUN_00619160()) far=true;
+   if(distance<=nearThreshold+10.0 || disabled || Interface_IsInMenuMode()) far=true;
   }  if(reload && !ctx.loaded) {FUN_0058ae60(ctx.actor,&ctx.data);ctx.loaded=true;}
   if(near && !blocked) {
    FUN_00599550(&ctx);acted=true;
-   if(far) {FUN_005992d0(&ctx);FUN_00599370(&ctx);FUN_005995f0(&ctx);completed=true;}
+   if(far) {FUN_005992d0(&ctx);BSFaceGenNiNode_ApplyFacialModifiers(&ctx);FUN_005995f0(&ctx);completed=true;}
 
   }
   if(getActor()->active()) {
    if(!completed) {
     AnimList* list=(AnimList*)((char*)getActor()+0xa8);
-    float value; if(list->get(0,value)) { if(value>0.0f && unk18->available()) FUN_00599370(&ctx); }
+    float value; if(list->get(0,value)) { if(value>0.0f && unk18->available()) BSFaceGenNiNode_ApplyFacialModifiers(&ctx); }
    }
   } else if(!acted && distance>DAT_01073b38-10.0) {
    getActor()->stop(0.0f,1,1,1,1,0);
   }
-  ctx.actor->controller->FUN_008316f0();
+  ctx.actor->controller->NiGeometryData_UnlockPackedVertexData_2();
  }
  reload=false;
 }
@@ -819,8 +820,8 @@ struct Keyframe586 {
  void* vtable; int type; float weight; float* values; unsigned count;
  void FUN_0058a210(int, int);
  void FUN_0058a380();
- bool FUN_00589a40(float);
- bool FUN_0058a730(void*);
+ bool BSFaceGenKeyframe_SetTime(float);
+ bool BSFaceGenKeyframeMultiple_AddToList(void*);
  Keyframe586(int t,int n) { FUN_0058a210(t,n); }
  ~Keyframe586() { FUN_0058a380(); }
  void set(unsigned i,float v) { if(i<count && values[i]!=v) values[i]=v; }
@@ -933,9 +934,9 @@ struct Owner586 {
 void Owner586::FUN_00586720(const float* src,float weight) {
  Keyframe586 temp(2,17);
  if(!disabled && src && !(weight<0.0f)) {
-  temp.FUN_00589a40(weight);
+  temp.BSFaceGenKeyframe_SetTime(weight);
   for(unsigned i=0;i<17;++i) temp.set(i,src[i]);
-  temp.FUN_0058a730(&unk088);
+  temp.BSFaceGenKeyframeMultiple_AddToList(&unk088);
  }
 }
 
@@ -987,13 +988,13 @@ struct State351 {
 namespace StateGlobals351 { extern unsigned char DAT_01073c88; }
 State351* __cdecl FUN_0059baa0(unsigned int create);
 struct Owner351 {
-    void FUN_0082d9f0(unsigned int value);
-    void FUN_0059fcc0(unsigned int value);
+    void NiNode_OnVisible(unsigned int value);
+    void BSTreeNode_OnVisible(unsigned int value);
 };
 // pdb: BSTreeNode::OnVisible | BSTreeNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arCuller
-void Owner351::FUN_0059fcc0(unsigned int value) {
-    if (StateGlobals351::DAT_01073c88 && FUN_0059baa0(1)->enabled) FUN_0082d9f0(value);
+void Owner351::BSTreeNode_OnVisible(unsigned int value) {
+    if (StateGlobals351::DAT_01073c88 && FUN_0059baa0(1)->enabled) NiNode_OnVisible(value);
 }
 
 // @f3 0x00588e70
@@ -1009,7 +1010,7 @@ void __cdecl FUN_00588e70(Value364* first, Value364* last, const Value364& value
 }
 
 // @f3 0x00594090
-// Proposed name (inferred, medium confidence): std::vector::erase
+// name: inferred, medium confidence: std::vector::erase
 struct Container410;
 struct Iterator410 {
     Container410* owner;
@@ -1023,9 +1024,9 @@ struct Container410 {
     char* begin;
     char* end;
     char* capacity;
-    Iterator410 FUN_00594090(Iterator410 first, Iterator410 last);
+    Iterator410 std_vector_erase(Iterator410 first, Iterator410 last);
 };
-Iterator410 Container410::FUN_00594090(Iterator410 first, Iterator410 last) {
+Iterator410 Container410::std_vector_erase(Iterator410 first, Iterator410 last) {
     if (!first.owner || first.owner != last.owner)
         FUN_00c01e8b();
     if (first.position != last.position) {
@@ -1047,9 +1048,9 @@ void __cdecl FUN_005943a0() {
 // @f3 0x0058a380
 extern int DAT_00dfbb8c;
 namespace Helpers452 {
-struct Heap { void FUN_0086ba60(void* data); };
+struct Heap { void MemoryManager_Deallocate(void* data); };
 extern Heap DAT_01090a78;
-void __cdecl FUN_0058a990(void* data, unsigned int count, int mode) throw();
+void __cdecl BSFaceGenManager_ResetQuantityArray(void* data, unsigned int count, int mode) throw();
 }
 struct TableHeader452 { void* table; };
 struct Storage452 { void* data; unsigned int count; };
@@ -1057,7 +1058,7 @@ class __declspec(novtable) Base452 {
 public:
     virtual ~Base452() throw() {
         if (storage.count > 0)
-            Helpers452::FUN_0058a990(storage.data,storage.count,1);
+            Helpers452::BSFaceGenManager_ResetQuantityArray(storage.data,storage.count,1);
         reinterpret_cast<TableHeader452*>(this)->table = &DAT_00dfbb8c;
     }
     unsigned int unk04,unk08;
@@ -1070,7 +1071,7 @@ struct FUN_0058a380 : public Base452 {
 FUN_0058a380::~FUN_0058a380() {
     if (storage.count) {
         if (storage.data) {
-            Helpers452::DAT_01090a78.FUN_0086ba60(storage.data);
+            Helpers452::DAT_01090a78.MemoryManager_Deallocate(storage.data);
             storage.data = 0;
         }
         storage.count = 0;
@@ -1087,12 +1088,12 @@ struct Obj_59ff40 {
     Sub_59c3d0* m_e4;
     void** m_e8;
 
-    void* FUN_0059ff40(unsigned short index);
+    void* BSTreeNode_GetBranchLevel(unsigned short index);
 };
 
 // pdb: BSTreeNode::GetBranchLevel | BSTreeNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: asLevel
-void* Obj_59ff40::FUN_0059ff40(unsigned short index)
+void* Obj_59ff40::BSTreeNode_GetBranchLevel(unsigned short index)
 {
     if (m_e4 && m_e8) {
         if (index < m_e4->FUN_0059c3d0()) {
@@ -1200,15 +1201,15 @@ public:
 };
 
 struct BSFaceGenNiNode : public NiNode {
-    void FUN_00599f90(NiUpdateData& data);
-    virtual void FUN_0059a2b0(NiUpdateData& data);
+    void BSFaceGenNiNode_UpdateMorphing(NiUpdateData& data);
+    virtual void BSFaceGenNiNode_UpdateTransformAndBounds(NiUpdateData& data);
 };
 
 // pdb: BSFaceGenNiNode::UpdateTransformAndBounds | BSFaceGenNiNode.obj | fnv360_0822_debug, vtable, medium
 // pdb params: UpdateData
-void BSFaceGenNiNode::FUN_0059a2b0(NiUpdateData& data)
+void BSFaceGenNiNode::BSFaceGenNiNode_UpdateTransformAndBounds(NiUpdateData& data)
 {
-    FUN_00599f90(data);
+    BSFaceGenNiNode_UpdateMorphing(data);
     NiNode::UpdateTransformAndBounds(data);
 }
 }   // namespace f3m_0059a2b0
@@ -1222,7 +1223,7 @@ struct Vector595b00 {
     Element595b00* first;
     Element595b00* last;
     Element595b00* capacity;
-    void FUN_00594b00(Element595b00* from, Element595b00* to);
+    void std__Destroy_range_2(Element595b00* from, Element595b00* to);
     void FUN_00595b00();
 };
 // pdb: std::vector<FffModeTexS,std::allocator<FffModeTexS> >::clear | BSFaceGenModel.obj | fnv360_0822_retail, call_gap_sim, low
@@ -1235,7 +1236,7 @@ void Vector595b00::FUN_00595b00() {
         FUN_00c01e8b();
     if (eraseFirst != eraseLast) {
         Element595b00* newLast = FUN_00594f40(eraseLast, last, eraseFirst);
-        FUN_00594b00(newLast, last);
+        std__Destroy_range_2(newLast, last);
         last = newLast;
     }
 }
@@ -1300,7 +1301,7 @@ struct TreeCollisionObject
     unsigned int unk00, unk04, unk08, unk0C;
     TreeCollisionShape* shape;
 };
-NiObject* __cdecl FUN_00424d50(const NiRTTI*, NiObject*);
+NiObject* __cdecl BSFaceGenMorphData_DynamicCast(const NiRTTI*, NiObject*);
 TreeCollisionObject* __cdecl FUN_0046e6b0(NiObject*);
 TreeCollisionShape* __cdecl FUN_008f2e60(float radius, float halfHeight);
 
@@ -1649,7 +1650,7 @@ class BSStream : public NiStream
 public:
     BSStream() : streamOwner(0) { file = 0; }
     virtual ~BSStream();
-    bool FUN_00aa68a0(const char*, void*);
+    bool BSStream_Load(const char*, void*);
     void* file;
     NiRefObject* streamOwner;
 };
@@ -1657,10 +1658,10 @@ public:
 class TreeCollisionSetup
 {
 public:
-    void FUN_0059f650(TreeSource* source);
-    void FUN_0059da90();
-    void FUN_0059ce80(TreeSource* source);
-    void FUN_0059e5a0(TreeSource* source);
+    void BSTreeModel_CreateGeometry(TreeSource* source);
+    void BSTreeModel_CreateBranchGeometry();
+    void BSTreeModel_CreateLeafGeometry(TreeSource* source);
+    void BSTreeModel_CreateBillboardGeometry(TreeSource* source);
 
     unsigned int unk00, unk04;
     unsigned int state;
@@ -1687,15 +1688,15 @@ __forceinline TreeCollisionShape* MakeTreeShape(const float& radius, const float
 
 // pdb: BSTreeModel::CreateGeometry | BSTreeModel.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apTreeObj
-void TreeCollisionSetup::FUN_0059f650(TreeSource* source)
+void TreeCollisionSetup::BSTreeModel_CreateGeometry(TreeSource* source)
 {
     if (!sourceData || state == 2)
         return;
 
-    FUN_0059da90();
-    FUN_0059ce80(source);
+    BSTreeModel_CreateBranchGeometry();
+    BSTreeModel_CreateLeafGeometry(source);
     if (source->FUN_004ba520())
-        FUN_0059e5a0(source);
+        BSTreeModel_CreateBillboardGeometry(source);
     if (TreeCollisionShape* oldShape = shape.m_pObject)
     {
         oldShape->DecRefCount();
@@ -1718,10 +1719,10 @@ void TreeCollisionSetup::FUN_0059f650(TreeSource* source)
     strcat_s(path, sizeof(path), DAT_00dfcd38);
 
     int location = DAT_011785d0 ? DAT_011785d0->FUN_00bc7d50(path, 0, 6, true) : 0;
-    if (location != 0 && stream.FUN_00aa68a0(path, 0) && stream.rootCount == 1)
+    if (location != 0 && stream.BSStream_Load(path, 0) && stream.rootCount == 1)
     {
         TreeCollisionObject* collision =
-            FUN_0046e6b0(FUN_00424d50(&DAT_0108edc0, stream.roots[0]));
+            FUN_0046e6b0(BSFaceGenMorphData_DynamicCast(&DAT_0108edc0, stream.roots[0]));
         if (collision && collision->shape)
             destination.FUN_008e9650(collision->shape);
     }
@@ -1783,7 +1784,7 @@ struct Actor_5847e0 {
 
 // pdb: GamePlayFormulas::GetActorFlySpeed | GamePlayFormulas.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apActor, afEncumbrance
-float FUN_005847e0(Actor_5847e0* actor, float arg2)
+float GamePlayFormulas_GetActorFlySpeed(Actor_5847e0* actor, float arg2)
 {
     float val = actor->GetActorValue(0x15) * DAT_00dcf568;
     val = (DAT_00f61128 - DAT_00f6111c) * val + DAT_00f6111c;
@@ -1931,12 +1932,12 @@ struct FUN_005880c0_cls {
     char unk188; char unk189; char unk18A; char unk18B; char unk18C; char unk18D; char unk18E; char unk18F; char unk190;
     char unk191; short unk192; int unk194; int unk198; int unk19C;
     Guard g;
-    char FUN_005880c0(float dt);
+    char BSFaceGenAnimationData_Update(float dt);
 };
 
 // pdb: BSFaceGenAnimationData::Update | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afTime
-char FUN_005880c0_cls::FUN_005880c0(float dt)
+char FUN_005880c0_cls::BSFaceGenAnimationData_Update(float dt)
 {
     Guard* gp = &g;
     gp->Enter(0);
@@ -1993,8 +1994,8 @@ extern unsigned char DAT_01073a60;
 namespace f3m_00596e90 {
 
 struct PackageU596 {
-    unsigned char FUN_005969d0(int, int, int, int, int);
-    unsigned char FUN_00593f80(int);
+    unsigned char BSFaceGenModel_LoadModelMesh(int, int, int, int, int);
+    unsigned char BSFaceGenModel_LoadModelTexture(int);
     unsigned char FUN_00596e90(int, int, int, int, int, int);
 };
 
@@ -2006,8 +2007,8 @@ unsigned char PackageU596::FUN_00596e90(int param1, int param2, int param3,
     if (DAT_01073a60 == 0)
         return 0;
 
-    unsigned char firstResult = FUN_005969d0(param1, param2, param3, param5, param6);
-    unsigned char secondResult = FUN_00593f80(param4);
+    unsigned char firstResult = BSFaceGenModel_LoadModelMesh(param1, param2, param3, param5, param6);
+    unsigned char secondResult = BSFaceGenModel_LoadModelTexture(param4);
     unsigned char result = secondResult;
     result = result | firstResult;
     return result;
@@ -2020,11 +2021,11 @@ class Foo {
 public:
     char pad[0xa0];
     int* unkA0;
-    int FUN_0059ff10();
+    int BSTreeNode_GetBranchNode();
 };
 
 // pdb: BSTreeNode::GetBranchNode | BSTreeNode.obj | fnv360_0822_retail, vtable, medium
-int Foo::FUN_0059ff10() {
+int Foo::BSTreeNode_GetBranchNode() {
     return *unkA0;
 }
 }   // namespace f3m_0059ff10
@@ -2079,11 +2080,11 @@ struct OuterU59ff {
     int unk9C;
     InnerU59ff* unkA0;
 
-    int FUN_0059ff20();
+    int BSTreeNode_GetLeafNode();
 };
 
 // pdb: BSTreeNode::GetLeafNode | BSTreeNode.obj | fnv360_0822_retail, vtable, medium
-int OuterU59ff::FUN_0059ff20()
+int OuterU59ff::BSTreeNode_GetLeafNode()
 {
     return unkA0->unk04;
 }
@@ -2094,11 +2095,11 @@ namespace f3m_0059ff30 {
 struct Foo59ff30 {
     char pad[0xa0];
     struct { int a; int b; int c; } *ptr;
-    int FUN_0059ff30();
+    int BSTreeNode_GetBillboardNode();
 };
 
 // pdb: BSTreeNode::GetBillboardNode | BSTreeNode.obj | fnv360_0822_retail, vtable, medium
-int Foo59ff30::FUN_0059ff30() {
+int Foo59ff30::BSTreeNode_GetBillboardNode() {
     return ptr->c;
 }
 }   // namespace f3m_0059ff30
@@ -2124,12 +2125,12 @@ namespace f3m_005998d0 {
 struct Foo {
     char pad[0xd8];
     unsigned char unkD8;
-    void FUN_005998d0(unsigned char);
+    void BSFaceGenNiNode_SetApplyRotToParent(unsigned char);
 };
 
 // pdb: BSFaceGenNiNode::SetApplyRotToParent | BSFaceGenNiNode.obj | fnv360_0822_debug, vtable, medium
 // pdb params: abApply
-void Foo::FUN_005998d0(unsigned char a) {
+void Foo::BSFaceGenNiNode_SetApplyRotToParent(unsigned char a) {
     unkD8 = a;
 }
 }   // namespace f3m_005998d0
@@ -2137,12 +2138,12 @@ void Foo::FUN_005998d0(unsigned char a) {
 // @f3 0x005998f0
 namespace f3m_005998f0 {
 struct S5998f0 {
-    void FUN_005998f0(char a);
+    void BSFaceGenNiNode_SetFixedNormals(char a);
 };
 
 // pdb: BSFaceGenNiNode::SetFixedNormals | BSFaceGenNiNode.obj | fnv360_0822_debug, vtable, medium
 // pdb params: abFixedNormals
-void S5998f0::FUN_005998f0(char a) {
+void S5998f0::BSFaceGenNiNode_SetFixedNormals(char a) {
     *(char*)((char*)this + 0xd5) = a;
 }
 }   // namespace f3m_005998f0
@@ -2250,8 +2251,8 @@ struct FUN_0058a210 {
     FUN_0058a210(BS_FACEGEN_MORPH_TYPE, unsigned int);
     void FUN_0058a380();
     __forceinline ~FUN_0058a210() { FUN_0058a380(); }
-    bool FUN_00589a40(float);
-    bool FUN_0058a730(void*);
+    bool BSFaceGenKeyframe_SetTime(float);
+    bool BSFaceGenKeyframeMultiple_AddToList(void*);
     bool SetValue(unsigned int index, float value) {
         if (index < count && quantities[index] != value) {
             quantities[index] = value;
@@ -2362,12 +2363,12 @@ struct PhonemeAnimation {
     unsigned int unk188;
     unsigned char unk18c, unk18d;
     bool dead;
-    void FUN_00586520(float*, float);
+    void BSFaceGenAnimationData_AddPhonemeKeyframe(float*, float);
 };
 // @fnv 0x0064aa00
 // pdb: BSFaceGenAnimationData::AddPhonemeKeyframe | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apQuantities, afTime
-void PhonemeAnimation::FUN_00586520(float* values, float time)
+void PhonemeAnimation::BSFaceGenAnimationData_AddPhonemeKeyframe(float* values, float time)
 {
     FUN_0058a210 frame(BS_FACEGEN_MORPH_TYPE_BS_FG_MORPH_PHONEME, 16);
     if (dead || !values || time < 0.0)
@@ -2378,10 +2379,10 @@ void PhonemeAnimation::FUN_00586520(float* values, float time)
         if (values[i] < 0.0 || values[i] > 1.0)
             return;
     }
-    frame.FUN_00589a40(time);
+    frame.BSFaceGenKeyframe_SetTime(time);
     for (i = 0; i < 16; i++)
         frame.SetValue(i, values[i]);
-    frame.FUN_0058a730((char*)this + 0xbc);
+    frame.BSFaceGenKeyframeMultiple_AddToList((char*)this + 0xbc);
 }
 }   // namespace f3m_00586520
 
@@ -2392,7 +2393,7 @@ namespace f3m_00585c80 {
 
 // pdb: BSFaceGenAnimationData::GetTrackDeadZoneXYMinMax | BSFaceGenAnimationData.obj | fnv360_0822_debug, objrun, medium
 // pdb params: afMinOut, afMaxOut
-float* __cdecl FUN_00585c80(float* a1, float* a2) {
+float* __cdecl BSFaceGenAnimationData_GetTrackDeadZoneXYMinMax(float* a1, float* a2) {
     float v = DAT_00f6582c * 0.01745329238474369;
     *a2 = v;
     if (v < 0.0)
@@ -2443,6 +2444,7 @@ float __cdecl FUN_005838d0(Actor350* actor) {
 }   // namespace f3m_005838d0
 
 // @f3 0x00583720
+// name: medium confidence, the symbol link and a separate reading agree
 struct Setting583720 { int unk00; float value; };
 extern Setting583720* DAT_00f5f230[10];
 extern float DAT_0116d104;
@@ -2454,7 +2456,7 @@ inline float* GetSetting583720(unsigned int index) {
 }
 // pdb: CombatFormulas::GetWeaponConditionReloadJamMult | CombatFormulas.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiCondition
-float FUN_00583720(unsigned int index) {
+float CombatFormulas_GetWeaponConditionReloadJamMult(unsigned int index) {
  float result=0.0f;
  if(index<=9) result=*GetSetting583720(index);
  return result;
@@ -2464,7 +2466,7 @@ float FUN_00583720(unsigned int index) {
 namespace f3m_00581aa0 {
 // pdb: BSSimpleArray<FollowerDist,1024>::QuickSortFunction | AiFormulas.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apPtr1, apPtr2
-int FUN_00581aa0(float *a1, float *a2)
+int BSSimpleArray_QuickSortFunction(float *a1, float *a2)
 {
     if (a1[2] == a2[2] ? a1[1] > a2[1] : a1[2] > a2[2])
         return 1;
@@ -2475,7 +2477,7 @@ int FUN_00581aa0(float *a1, float *a2)
 }   // namespace f3m_00581aa0
 
 // @f3 0x005944c0
-struct Heap5944c0 { void FUN_0086ba60(void* data); };
+struct Heap5944c0 { void MemoryManager_Deallocate(void* data); };
 extern Heap5944c0 DAT_01090a78;
 struct Str5944c0 {
     int alloc;
@@ -2488,7 +2490,7 @@ struct Str5944c0 {
     Str5944c0() { ptr = buf; len = 0; res = 15; buf[0] = 0; }
     ~Str5944c0() {
         if (res >= 16)
-            DAT_01090a78.FUN_0086ba60(ptr);
+            DAT_01090a78.MemoryManager_Deallocate(ptr);
         res = 15;
         len = 0;
         buf[0] = 0;
@@ -2510,6 +2512,7 @@ void __cdecl FUN_005944c0(Element5944c0* first, Element5944c0* last)
 }
 
 // @f3 0x0059aa00
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 
 namespace WaveUpdate {
@@ -2527,13 +2530,13 @@ extern float DAT_0108fce0[512], DAT_0108f4e0[512];
 extern float DAT_00f65f54, DAT_00f65f3c, DAT_00f65f48, DAT_00f65f30;
 extern float DAT_00f65f6c, DAT_00f65f60;
 
-void __cdecl FUN_00b35190(int index, float first, float second);
+void __cdecl SpeedTreeLeafShader_SetWindMatrix(int index, float first, float second);
 void __cdecl FUN_00b33550(float first, float second, float third, float fourth);
 
 struct WaveState {
     unsigned char unknown00[0x14];
     float magnitude;
-    void FUN_0059aa00();
+    void BSTreeManager_UpdateWindMatrices();
 };
 
 __forceinline float Blend(float coefficient, float sum)
@@ -2542,7 +2545,7 @@ __forceinline float Blend(float coefficient, float sum)
 }
 
 // pdb: BSTreeManager::UpdateWindMatrices | BSTreeManager.obj | fnv360_0822_retail, call_gap, low
-void WaveState::FUN_0059aa00()
+void WaveState::BSTreeManager_UpdateWindMatrices()
 {
     static float previousMagnitude = magnitude;
     const float waveScale = static_cast<float>(magnitude * 0.61000001430511474609375);
@@ -2564,7 +2567,7 @@ void WaveState::FUN_0059aa00()
             sum += static_cast<float>(fabs(second));
         }
 
-        FUN_00b35190(i, first * waveScale, second * waveScale);
+        SpeedTreeLeafShader_SetWindMatrix(i, first * waveScale, second * waveScale);
     }
 
     const float blendFourth = Blend(DAT_00f65f54, sum);
@@ -2591,13 +2594,13 @@ struct OwnerAV_5827f0 {
     float GetScaledAV(int av);          // FUN_005a28e0
 };
 
-// A global object whose Float() returns a float* (FUN_00401eb0).
+// A global object whose Float() returns a float* (CombatController_SetActualMoveMode).
 struct FloatSetting_5827f0 {
     float* Float();
 };
 
 struct Provider_5827f0 {
-    unsigned int FUN_0086c4b0(int value);
+    unsigned int BSRandom_UnsignedInt(int value);
 };
 
 extern FloatSetting_5827f0 DAT_00f602b4;
@@ -2615,7 +2618,7 @@ extern "C" Provider_5827f0* FUN_0044a2d0();
 
 // pdb: CombatFormulas::CheckKnockdown | CombatFormulas.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, aiDamage
-bool FUN_005827f0(OwnerAV_5827f0* owner, int value)
+bool CombatFormulas_CheckKnockdown(OwnerAV_5827f0* owner, int value)
 {
     bool result2 = false;
     float current4 = owner->GetCurAV(16);
@@ -2644,7 +2647,7 @@ bool FUN_005827f0(OwnerAV_5827f0* owner, int value)
                         chance7 = *DAT_00f602b4.Float();
                     chance7 = chance7 * 1000.0;
                     Provider_5827f0* p = FUN_0044a2d0();
-                    int roll = p->FUN_0086c4b0(-1) % 1000;
+                    int roll = p->BSRandom_UnsignedInt(-1) % 1000;
                     if (roll < (int)chance7)
                         result2 = true;
                 }
@@ -2760,11 +2763,11 @@ struct FieldOwner00588000
     unsigned char unk18c;
     unsigned char unk18d;
     unsigned char value18e;
-    unsigned char FUN_00588000() const;
+    unsigned char BSFaceGenAnimationData_GetDead() const;
 };
 
 // pdb: BSFaceGenAnimationData::GetDead | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
-unsigned char FieldOwner00588000::FUN_00588000() const
+unsigned char FieldOwner00588000::BSFaceGenAnimationData_GetDead() const
 {
     return value18e;
 }
@@ -2899,11 +2902,11 @@ struct FieldOwner005998c0
     unsigned int unkd0;
     unsigned int unkd4;
     unsigned char valued8;
-    unsigned char FUN_005998c0() const;
+    unsigned char BSFaceGenNiNode_GetApplyRotToParent() const;
 };
 
 // pdb: BSFaceGenNiNode::GetApplyRotToParent | BSFaceGenNiNode.obj | fnv360_0822_debug, vtable, medium
-unsigned char FieldOwner005998c0::FUN_005998c0() const
+unsigned char FieldOwner005998c0::BSFaceGenNiNode_GetApplyRotToParent() const
 {
     return valued8;
 }
@@ -3041,12 +3044,12 @@ struct Owner59 {
     char unkD5, unkD6, unkD7;
     int unkd8;
 
-    void FUN_005998b0(char value);
+    void BSFaceGenNiNode_SetAnimationUpdate(char value);
 };
 
 // pdb: BSFaceGenNiNode::SetAnimationUpdate | BSFaceGenNiNode.obj | fnv360_0822_debug, vtable, medium
 // pdb params: abUpdate
-void Owner59::FUN_005998b0(char value)
+void Owner59::BSFaceGenNiNode_SetAnimationUpdate(char value)
 {
     unkD6 = value;
 }
@@ -3072,7 +3075,7 @@ struct StrRef {
 void __stdcall FUN_005942e0(StrRef* p)
 {
     if (p->capacity >= 16)
-        Helpers452::DAT_01090a78.FUN_0086ba60(p->data.ptr);
+        Helpers452::DAT_01090a78.MemoryManager_Deallocate(p->data.ptr);
     p->capacity = 15;
     p->size = 0;
     p->data.buf[0] = 0;
@@ -3081,7 +3084,7 @@ void __stdcall FUN_005942e0(StrRef* p)
 
 // @f3 0x00589e80
 namespace f3m_00589e80 {
-extern void __cdecl FUN_0058a9d0(float* values, unsigned int count);
+extern void __cdecl BSFaceGenManager_SetToZero(float* values, unsigned int count);
 
 struct U589e80 {
     int unk00;
@@ -3090,13 +3093,13 @@ struct U589e80 {
     float* values;
     unsigned int count;
 
-    void FUN_00589e80();
+    void BSFaceGenKeyframeMultiple_SetToZero();
 };
 
 // pdb: BSFaceGenKeyframeMultiple::SetToZero | BSFaceGenKeyframe.obj | fnv360_0822_retail, vtable, medium
-void U589e80::FUN_00589e80()
+void U589e80::BSFaceGenKeyframeMultiple_SetToZero()
 {
-    FUN_0058a9d0(values, count);
+    BSFaceGenManager_SetToZero(values, count);
 }
 }   // namespace f3m_00589e80
 
@@ -3136,12 +3139,12 @@ struct KeyA080 {
     int unk008;
     float* values;
     unsigned int count;
-    bool FUN_0058a080(unsigned int index);
+    bool BSFaceGenKeyframeMultiple_IsValidQuantity(unsigned int index);
 };
 
 // pdb: BSFaceGenKeyframeMultiple::IsValidQuantity | BSFaceGenKeyframe.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiWhichMorph
-bool KeyA080::FUN_0058a080(unsigned int index)
+bool KeyA080::BSFaceGenKeyframeMultiple_IsValidQuantity(unsigned int index)
 {
     return index < count && values[index] >= 0.0f && values[index] <= 1.0f;
 }
@@ -3156,7 +3159,7 @@ extern Holder587500* DAT_01073968;
 extern char* DAT_0109b220;
 
 // pdb: BSFaceGenAnimationData::KillSDM | BSFaceGenAnimationData.obj | fnv360_0822_retail, call_seq, medium
-void FUN_00587500()
+void BSFaceGenAnimationData_KillSDM()
 {
     Holder587500* guard = DAT_01073968;
     Holder587500* holder = DAT_01073968;
@@ -3164,7 +3167,7 @@ void FUN_00587500()
     {
         if (guard->name != DAT_0109b220)
             InterlockedDecrement((volatile long*)(guard->name - 8));
-        Helpers452::DAT_01090a78.FUN_0086ba60(holder);
+        Helpers452::DAT_01090a78.MemoryManager_Deallocate(holder);
     }
     DAT_01073968 = 0;
 }
@@ -3172,10 +3175,10 @@ void FUN_00587500()
 // @f3 0x00593380
 extern void* DAT_01073b5c;
 namespace f3m_00593380 {
-void* __cdecl FUN_008242a0(const char* name);
+void* __cdecl NiGlobalStringTable_AddString(const char* name);
 
 struct F3Heap {
-    void* FUN_0086b930(int size);
+    void* MemoryManager_Allocate(int size);
 };
 
 
@@ -3183,13 +3186,13 @@ struct NameHolder {
     void* m_name;
 
     NameHolder(const char* name)
-        : m_name(FUN_008242a0(name))
+        : m_name(NiGlobalStringTable_AddString(name))
     {
     }
 
     static void* operator new(unsigned int size)
     {
-        return ((F3Heap*)(void*)&Helpers452::DAT_01090a78)->FUN_0086b930((int)size);
+        return ((F3Heap*)(void*)&Helpers452::DAT_01090a78)->MemoryManager_Allocate((int)size);
     }
 };
 
@@ -3207,12 +3210,12 @@ public:
     int m_unk00;
     int m_unk04;
 
-    bool FUN_00589a20(int value);
+    bool BSFaceGenKeyframe_SetType(int value);
 };
 
 // pdb: BSFaceGenKeyframe::SetType | BSFaceGenKeyframe.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeType
-bool Setter589a20::FUN_00589a20(int value)
+bool Setter589a20::BSFaceGenKeyframe_SetType(int value)
 {
     if (value != m_unk04) {
         m_unk04 = value;
@@ -3238,7 +3241,7 @@ struct S82150 {
 
 // pdb: CombatFormulas::ChooseDodge | CombatFormulas.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apCombatStyle, aiWalkSpeed, afFatiguePercent, abTargetAttacking
-float FUN_00582150(S82150* a, int n, float f, bool flag)
+float CombatFormulas_ChooseDodge(S82150* a, int n, float f, bool flag)
 {
     float v = a->unkBC + a->unkC0 * n;
     float w = a->unkB8 + (1.0f - f) * a->unkB4;
@@ -3283,7 +3286,7 @@ struct FooU58a820 { char pad[0xdac]; int value; };
 extern FooU58a820* DAT_01073a08;
 
 // pdb: BSFaceGenManager::GetModelCache | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, medium
-int __cdecl FUN_0058a820()
+int __cdecl BSFaceGenManager_GetModelCache()
 {
     FooU58a820* p = DAT_01073a08;
     if (p == 0)
@@ -3297,7 +3300,7 @@ namespace f3m_00581a30 {
 
 // pdb: AiFormulas::GetFollowRadiusWalk | AiFormulas.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afbasePackRadius
-float __cdecl FUN_00581a30(float a)
+float __cdecl AiFormulas_GetFollowRadiusWalk(float a)
 {
     return FUN_00f5ef20 * a;
 }
@@ -3309,7 +3312,7 @@ namespace f3m_00581a80 {
 
 // pdb: AiFormulas::GetFollowRadiusMatchSpeed | AiFormulas.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afbasePackRadius
-float FUN_00581a80(float a) {
+float AiFormulas_GetFollowRadiusMatchSpeed(float a) {
     a += FUN_00f5ef2c;
     return a;
 }
@@ -3321,7 +3324,7 @@ namespace f3m_005827d0 {
 
 // pdb: CombatFormulas::CalcWeaponReach | CombatFormulas.obj | fnv360_1110_retail, call_seq, medium
 // pdb params: afReachMultiplier
-float __cdecl FUN_005827d0(float x)
+float __cdecl CombatFormulas_CalcWeaponReach(float x)
 {
     x = FUN_00f601ec * x;
     return x;
@@ -3368,7 +3371,7 @@ namespace f3m_0058a850 {
 extern void (__stdcall *DAT_0xd9b09c)(void*);
 
 // pdb: BSFaceGenManager::LockFaceGenAccess | BSFaceGenManager.obj | fnv360_0822_retail, call_dedup, medium
-void __cdecl FUN_0058a850()
+void __cdecl BSFaceGenManager_LockFaceGenAccess()
 {
     DAT_0xd9b09c(&DAT_01073ab4);
     ++DAT_01268fb8;
@@ -3465,12 +3468,12 @@ struct FloatArrayHolder
     float* unk80;
     unsigned int unk84;
 
-    float FUN_00587eb0(int index);
+    float BSFaceGenAnimationData_GetExpressionValue(int index);
 };
 
 // pdb: BSFaceGenAnimationData::GetExpressionValue | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeExpression
-float FloatArrayHolder::FUN_00587eb0(int index)
+float FloatArrayHolder::BSFaceGenAnimationData_GetExpressionValue(int index)
 {
     float value;
     if (index < 15 && (unsigned int)index < unk84)
@@ -3487,7 +3490,7 @@ namespace f3m_00580ec0 {
 
 // pdb: AiFormulas::GetActorDetectionSize | AiFormulas.obj | fnv360_0721_beta, objrun, medium
 // pdb params: afHeightOrLength
-int FUN_00580ec0(float value)
+int AiFormulas_GetActorDetectionSize(float value)
 {
     int result = 1;
     if (value > DAT_00f5ef9c)
@@ -3497,15 +3500,15 @@ int FUN_00580ec0(float value)
 }   // namespace f3m_00580ec0
 
 // @f3 0x0059c3f0
-// Proposed name (inferred, medium confidence): BSTreeModel::GetNumLeafLODLevels
+// name: inferred, medium confidence: BSTreeModel::GetNumLeafLODLevels
 namespace f3m_0059c3f0 {
 struct Standin {
     int f00, f04, f08;
     Controller* ctrl;
-    int FUN_0059c3f0();
+    int BSTreeModel_GetNumLeafLODLevels();
 };
 
-int Standin::FUN_0059c3f0() {
+int Standin::BSTreeModel_GetNumLeafLODLevels() {
     if (ctrl) {
         int r = ctrl->FUN_00ba14a0();
         return r & 0xFFFF;
@@ -3541,12 +3544,12 @@ struct FloatSet {
     float* values;
     unsigned int count;
 
-    bool FUN_00589d50(FloatSet* other);
+    bool BSFaceGenKeyframeMultiple_Compare(FloatSet* other);
 };
 
 // pdb: BSFaceGenKeyframeMultiple::Compare | BSFaceGenKeyframe.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apOther
-bool FloatSet::FUN_00589d50(FloatSet* other)
+bool FloatSet::BSFaceGenKeyframeMultiple_Compare(FloatSet* other)
 {
     if (other && other->v44() && other->v04() == v04())
     {
@@ -3574,7 +3577,7 @@ bool FloatSet::FUN_00589d50(FloatSet* other)
 class ModifierSetting_584aa0
 {
 public:
-    const float* FUN_00401eb0();
+    const float* CombatController_SetActualMoveMode();
 };
 
 extern float DAT_00f6195c, DAT_00f62b74, DAT_00f62484;
@@ -3584,7 +3587,7 @@ extern ModifierSetting_584aa0 DAT_00f61994, DAT_00f619a0;
 
 inline double ReadModifier_584aa0(ModifierSetting_584aa0& setting)
 {
-    return *setting.FUN_00401eb0();
+    return *setting.CombatController_SetActualMoveMode();
 }
 
 // pdb: GamePlayFormulas::CalculatePotionDurationMagnitude | GamePlayFormulas.obj | fnv360_0822_retail, call_gap, low, conflict (bridge: GamePlayFormulas::CalculatePotionMagnitude)
@@ -3606,8 +3609,8 @@ void __cdecl FUN_00584aa0(float* first, float* second, float divisor, float nume
             goto alternateAdjustment;
         if (!skip)
         {
-            *first += *DAT_00f61964.FUN_00401eb0() * primary * *first;
-            const volatile float& coefficient = *DAT_00f61970.FUN_00401eb0();
+            *first += *DAT_00f61964.CombatController_SetActualMoveMode() * primary * *first;
+            const volatile float& coefficient = *DAT_00f61970.CombatController_SetActualMoveMode();
             *second += coefficient * primary * *second;
         }
         return;
@@ -3626,11 +3629,11 @@ void __cdecl FUN_00584aa0(float* first, float* second, float divisor, float nume
     case 5:
         if (alternate && !skip)
         {
-            double extra = *DAT_00f6197c.FUN_00401eb0() * static_cast<double>(tertiary) * *first;
-            *first = static_cast<float>(*DAT_00f61994.FUN_00401eb0() * static_cast<double>(secondary) * *first + extra + *first);
-            const volatile float& coefficient = *DAT_00f6197c.FUN_00401eb0();
+            double extra = *DAT_00f6197c.CombatController_SetActualMoveMode() * static_cast<double>(tertiary) * *first;
+            *first = static_cast<float>(*DAT_00f61994.CombatController_SetActualMoveMode() * static_cast<double>(secondary) * *first + extra + *first);
+            const volatile float& coefficient = *DAT_00f6197c.CombatController_SetActualMoveMode();
             extra = coefficient * static_cast<double>(tertiary) * *second;
-            *second = static_cast<float>(*DAT_00f619a0.FUN_00401eb0() * static_cast<double>(secondary) * *second + extra + *second);
+            *second = static_cast<float>(*DAT_00f619a0.CombatController_SetActualMoveMode() * static_cast<double>(secondary) * *second + extra + *second);
         }
         else
         {
@@ -3647,9 +3650,9 @@ void __cdecl FUN_00584aa0(float* first, float* second, float divisor, float nume
         if (!alternate && !skip)
         {
             double extra = ReadModifier_584aa0(DAT_00f61964) * (static_cast<double>(*first) * primary);
-            *first = static_cast<float>(*second * static_cast<double>(tertiary) * *DAT_00f6197c.FUN_00401eb0() + extra + *first);
+            *first = static_cast<float>(*second * static_cast<double>(tertiary) * *DAT_00f6197c.CombatController_SetActualMoveMode() + extra + *first);
             extra = ReadModifier_584aa0(DAT_00f61970) * (static_cast<double>(*second) * primary);
-            *second = static_cast<float>(*second * static_cast<double>(tertiary) * *DAT_00f6197c.FUN_00401eb0() + extra + *second);
+            *second = static_cast<float>(*second * static_cast<double>(tertiary) * *DAT_00f6197c.CombatController_SetActualMoveMode() + extra + *second);
         }
         else
         {
@@ -3666,7 +3669,7 @@ namespace f3m_0058a9d0 {
 
 // pdb: BSFaceGenManager::SetToZero | BSFaceGenManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apQuantities, aiNumQuantities
-void __cdecl FUN_0058a9d0(float* values, unsigned int count)
+void __cdecl BSFaceGenManager_SetToZero(float* values, unsigned int count)
 {
     if (values && count)
     {
@@ -3677,13 +3680,13 @@ void __cdecl FUN_0058a9d0(float* values, unsigned int count)
 
 // @f3 0x00581b50
 namespace f3m_00581b50 {
-extern void __cdecl FUN_005817e0(int, int, int);
+extern void __cdecl AiFormulas_AVDeriveSkill(int, int, int);
 
 // pdb: AiFormulas::AVDeriveSkill | AiFormulas.obj | fnv360_0822_debug, caller_sim, low
 // pdb params: apActor, aiWhich
 void __cdecl FUN_00581b50(int a, int b)
 {
-    FUN_005817e0(a, b, 0);
+    AiFormulas_AVDeriveSkill(a, b, 0);
 }
 }   // namespace f3m_00581b50
 
@@ -3702,6 +3705,7 @@ Vec* BSFaceGenManager_GetCameraPosition() {
 }   // namespace f3m_00599260
 
 // @f3 0x00583920
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00583920 {
 struct ActorValue583920 {
     virtual void slot00();
@@ -3737,7 +3741,7 @@ struct Scale583920 {
 };
 // pdb: CombatFormulas::CalcTargetedLimbDamage | CombatFormulas.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apTarget, apBodyPart, afHealthDamage
-float FUN_00583920(ActorValue583920* actor, Scale583920* data, float amount) {
+float CombatFormulas_CalcTargetedLimbDamage(ActorValue583920* actor, Scale583920* data, float amount) {
     float result=0.0f;
     if(actor && data) {
         float scale=data->unk62 * 0.01f;
@@ -3778,7 +3782,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 struct CodexRTTI580 { const char* name; const CodexRTTI580* parent; };
 extern const CodexRTTI580 DAT_01176338;
 extern void* DAT_0108f3fc;
-struct CodexList580 { void FUN_004019c0(void*,int); };
+struct CodexList580 { void BSStringT_Set(void*,int); };
 struct CodexObject580 {
     virtual ~CodexObject580();
     virtual void DeleteThis();
@@ -3838,7 +3842,7 @@ inline void Clear580(CodexObject580* object) {
             if (!InterlockedDecrement(&old->references)) old->DeleteThis();
             object->unk70 = 0;
         }
-        object->unk74.FUN_004019c0(DAT_0108f3fc,0);
+        object->unk74.BSStringT_Set(DAT_0108f3fc,0);
     }
 }
 // pdb: Sun::RemoveTextures | Sun.obj | fnv360_0822_retail, call_gap_sim, low
@@ -3858,12 +3862,12 @@ struct FloatArray00587ef0 {
     int unk14;
     int unk18;
     float* values;
-    void FUN_00587ef0(int index, float value);
+    void BSFaceGenAnimationData_SetExpressionValue(int index, float value);
 };
 
 // pdb: BSFaceGenAnimationData::SetExpressionValue | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeExpression, afValue
-void FloatArray00587ef0::FUN_00587ef0(int index, float value)
+void FloatArray00587ef0::BSFaceGenAnimationData_SetExpressionValue(int index, float value)
 {
     if (index < 15)
         values[index] = value;
@@ -3886,12 +3890,12 @@ struct FloatArray00588010 {
     int unk28;
     int unk2C;
     float* values;
-    void FUN_00588010(int index, float value);
+    void BSFaceGenAnimationData_SetAnimExpressionValue(int index, float value);
 };
 
 // pdb: BSFaceGenAnimationData::SetAnimExpressionValue | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeExpression, afValue
-void FloatArray00588010::FUN_00588010(int index, float value)
+void FloatArray00588010::BSFaceGenAnimationData_SetAnimExpressionValue(int index, float value)
 {
     if (index < 15)
         values[index] = value;
@@ -3919,12 +3923,12 @@ struct FloatArray00588030 {
     int unk3C;
     int unk40;
     float* values;
-    void FUN_00588030(int index, float value);
+    void BSFaceGenAnimationData_SetAnimModifierValue(int index, float value);
 };
 
 // pdb: BSFaceGenAnimationData::SetAnimModifierValue | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeModifier, afValue
-void FloatArray00588030::FUN_00588030(int index, float value)
+void FloatArray00588030::BSFaceGenAnimationData_SetAnimModifierValue(int index, float value)
 {
     if (index < 17)
         values[index] = value;
@@ -3957,12 +3961,12 @@ struct FloatArray00588050 {
     int unk50;
     int unk54;
     float* values;
-    void FUN_00588050(int index, float value);
+    void BSFaceGenAnimationData_SetAnimPhonemeValue(int index, float value);
 };
 
 // pdb: BSFaceGenAnimationData::SetAnimPhonemeValue | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aePhoneme, afValue
-void FloatArray00588050::FUN_00588050(int index, float value)
+void FloatArray00588050::BSFaceGenAnimationData_SetAnimPhonemeValue(int index, float value)
 {
     if (index < 16)
         values[index] = value;
@@ -4000,12 +4004,12 @@ struct FloatArray00588070 {
     int unk64;
     int unk68;
     float* values;
-    void FUN_00588070(int index, float value);
+    void BSFaceGenAnimationData_SetAnimCustomMorphValue(int index, float value);
 };
 
 // pdb: BSFaceGenAnimationData::SetAnimCustomMorphValue | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeCustomMorph, afValue
-void FloatArray00588070::FUN_00588070(int index, float value)
+void FloatArray00588070::BSFaceGenAnimationData_SetAnimCustomMorphValue(int index, float value)
 {
     if (index < 1)
         values[index] = value;
@@ -4040,7 +4044,7 @@ namespace f3m_00593e00 {
 struct Record593 { short unk00; short unk02; short unk04; };
 // pdb: std::allocator<FffModeTexS>::allocate | BSFaceGenModel.obj | fnv360_0721_retail, objrun, medium
 // pdb params: _Count
-Record593* __cdecl FUN_00593e00(Record593* first, Record593* last, Record593* dest) {
+Record593* __cdecl std_allocator_allocate_2(Record593* first, Record593* last, Record593* dest) {
  for (; first != last; ++first, ++dest) { if (dest) *dest = *first; }
  return dest;
 }
@@ -4078,14 +4082,14 @@ public:
 
 // pdb: AiFormulas::AVDeriveCriticalChance | AiFormulas.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, aiWhich
-float __cdecl FUN_005816a0(Obj5816a0* obj) {
+float __cdecl AiFormulas_AVDeriveCriticalChance(Obj5816a0* obj) {
     float r = obj->FUN_005a28e0(0xb) * flt_00f5f080 + flt_00f5f074;
     return r;
 }
 }   // namespace f3m_005816a0
 
 // @f3 0x00582f00
-// Proposed name (inferred, medium confidence): CombatFormulas::CalcCriticalChance
+// name: inferred, medium confidence: CombatFormulas::CalcCriticalChance
 extern float DAT_00f60060;
 namespace f3m_00582f00 {
 struct CodexActor2F0;
@@ -4193,7 +4197,7 @@ struct CodexWeapon2F0 {
     int unk17C;
     float unk180;
 };
-float __cdecl FUN_00582f00(CodexActor2F0* actor,CodexWeapon2F0* weapon,int count) {
+float __cdecl CombatFormulas_CalcCriticalChance(CodexActor2F0* actor,CodexWeapon2F0* weapon,int count) {
     int kind = weapon ? weapon->unkF4 : -1;
     float divisor = 1.0f;
     if (weapon && (weapon->flags & 2)) {
@@ -4216,7 +4220,7 @@ extern const double DAT_00dc0438;
 namespace f3m_0058a940 {
 // pdb: BSFaceGenManager::FixExclusiveValues | BSFaceGenManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afNeg, afPos, afOutNeg, afOutPos
-void FUN_0058a940(float a,float b,float* left,float* right){a=a*DAT_00dc0438+b;if(a>=0.0f){*left=0.0f;*right=a;}else{*left=a*DAT_00dc0438;*right=0.0f;}}
+void BSFaceGenManager_FixExclusiveValues(float a,float b,float* left,float* right){a=a*DAT_00dc0438+b;if(a>=0.0f){*left=0.0f;*right=a;}else{*left=a*DAT_00dc0438;*right=0.0f;}}
 }   // namespace f3m_0058a940
 
 // @f3 0x00594510
@@ -4253,18 +4257,18 @@ char* __cdecl FUN_00593e80(const char* first,const char* last,char* dest) {
 }   // namespace f3m_00593e80
 
 // @f3 0x005815f0
-// Proposed name (inferred, medium confidence): AiFormulas::AVDeriveCarryWeight
+// name: inferred, medium confidence: AiFormulas::AVDeriveCarryWeight
 extern float DAT_00f5f014;
 extern float DAT_00f5f020;
 namespace f3m_005815f0 {
 struct ValueSource581 { float FUN_005a28e0(int); };
-float __cdecl FUN_005815f0(ValueSource581* source) {
+float __cdecl AiFormulas_AVDeriveCarryWeight(ValueSource581* source) {
  return source->FUN_005a28e0(5)*DAT_00f5f014+DAT_00f5f020;
 }
 }   // namespace f3m_005815f0
 
 // @f3 0x00594270
-// Proposed name (inferred, medium confidence): std::vector::clear
+// name: inferred, medium confidence: std::vector::clear
 namespace f3m_00594270 {
 namespace match594270 {
 void FUN_00c01e8b();
@@ -4274,17 +4278,17 @@ struct Owner594270 {
  int unk00;void** first;void** last;void** end;
  Iterator594270 Begin() {void** p=first;if(p>last) FUN_00c01e8b();return Iterator594270(this,p);}
  Iterator594270 End() {void** p=last;if(first>p) FUN_00c01e8b();return Iterator594270(this,p);}
- Iterator594270 FUN_005941e0(Iterator594270,Iterator594270);
- void FUN_00594270();
+ Iterator594270 std_vector_erase_2(Iterator594270,Iterator594270);
+ void std_vector_clear();
 };
-void Owner594270::FUN_00594270() {FUN_005941e0(Begin(),End());}
+void Owner594270::std_vector_clear() {std_vector_erase_2(Begin(),End());}
 }
 }   // namespace f3m_00594270
 
 // @f3 0x00594580
-// Proposed name (inferred, medium confidence): std::vector::_Buy
+// name: inferred, medium confidence: std::vector::_Buy
 namespace f3m_00594580 {
-void* __cdecl FUN_0058ac10(unsigned int count, const void* hint = 0);
+void* __cdecl std__Allocate_3(unsigned int count, const void* hint = 0);
 
 struct Vector_00594580 {
     unsigned int unk00;
@@ -4297,17 +4301,17 @@ struct Vector_00594580 {
         return (0 < count ? count : 1);
     }
 
-    bool FUN_00594580(unsigned int count);
+    bool std_vector__Buy_3(unsigned int count);
 };
 
-bool Vector_00594580::FUN_00594580(unsigned int count) {
+bool Vector_00594580::std_vector__Buy_3(unsigned int count) {
     begin = 0, end = 0, capacity = 0;
     if (count == 0)
         return false;
     else if (max_size() < count)
         FUN_005943a0();
     else {
-        begin = (char*)FUN_0058ac10(count, 0);
+        begin = (char*)std__Allocate_3(count, 0);
         end = begin;
         capacity = begin + count;
     }
@@ -4320,13 +4324,13 @@ extern const double DAT_00db88e8;
 namespace f3m_0059fb50 {
 namespace match59fb50 {
 struct Vector59fb50 {float x,y,z;};
-struct Link59fb50 {Vector59fb50* FUN_0091dda0();};
+struct Link59fb50 {Vector59fb50* hkpCharacterProxy_getLinearVelocity();};
 struct Owner59fb50 {int unk00;int unk04;Link59fb50* link;void FUN_0059fb50(Vector59fb50*);};
 // pdb: bhkCharacterProxy::GetLinearVelocity | BSTreeNode.obj | fnv360_0822_debug, call_gap_sim, low
 // pdb params: arVel
 void Owner59fb50::FUN_0059fb50(Vector59fb50* result) {
  if(this && link) {
-  Vector59fb50* vector=link->FUN_0091dda0();
+  Vector59fb50* vector=link->hkpCharacterProxy_getLinearVelocity();
   float x=vector->x;
   const double scale=6.999040126800537;
   result->x=(float)(x*scale);
@@ -4338,25 +4342,25 @@ void Owner59fb50::FUN_0059fb50(Vector59fb50* result) {
 }   // namespace f3m_0059fb50
 
 // @f3 0x00594420
-// Proposed name (inferred, medium confidence): std::vector::_Buy
+// name: inferred, medium confidence: std::vector::_Buy
 namespace f3m_00594420 {
 
 struct CodexTwelveElement { int unk00; int unk04; int unk08; };
-CodexTwelveElement* __cdecl FUN_00593470(unsigned,void*);
+CodexTwelveElement* __cdecl std__Allocate_4(unsigned,void*);
 struct CodexVectorInit {
     int unk00;
     CodexTwelveElement* begin;
     CodexTwelveElement* end;
     CodexTwelveElement* limit;
-    bool FUN_00594420(unsigned);
+    bool std_vector__Buy(unsigned);
 };
-bool CodexVectorInit::FUN_00594420(unsigned count) {
+bool CodexVectorInit::std_vector__Buy(unsigned count) {
     begin=0;
     end=0;
     limit=0;
     if (!count) return false;
     if (count > 0x15555555) FUN_005943a0();
-    CodexTwelveElement* memory=FUN_00593470(count,0);
+    CodexTwelveElement* memory=std__Allocate_4(count,0);
     begin=memory;
     end=memory;
     limit=memory+count;
@@ -4375,21 +4379,22 @@ void Vector5941::FUN_00594190(){values.erase(values.begin(),values.end());}
 
 // @f3 0x0058c300
 namespace f3m_0058c300 {
-struct Child58c3 {void FUN_0058c200();};
+struct Child58c3 {void BSFaceGenModelMap_ClearEGTData();};
 struct Owner58c3 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; int unk428; int unk42C; int unk430; int unk434; int unk438; int unk43C; int unk440; int unk444; int unk448; int unk44C; int unk450; int unk454; int unk458; int unk45C; int unk460; int unk464; int unk468; int unk46C; int unk470; int unk474; int unk478; int unk47C; int unk480; int unk484; int unk488; int unk48C; int unk490; int unk494; int unk498; int unk49C; int unk4A0; int unk4A4; int unk4A8; int unk4AC; int unk4B0; int unk4B4; int unk4B8; int unk4BC; int unk4C0; int unk4C4; int unk4C8; int unk4CC; int unk4D0; int unk4D4; int unk4D8; int unk4DC; int unk4E0; int unk4E4; int unk4E8; int unk4EC; int unk4F0; int unk4F4; int unk4F8; int unk4FC; int unk500; int unk504; int unk508; int unk50C; int unk510; int unk514; int unk518; int unk51C; int unk520; int unk524; int unk528; int unk52C; int unk530; int unk534; int unk538; int unk53C; int unk540; int unk544; int unk548; int unk54C; int unk550; int unk554; int unk558; int unk55C; int unk560; int unk564; int unk568; int unk56C; int unk570; int unk574; int unk578; int unk57C; int unk580; int unk584; int unk588; int unk58C; int unk590; int unk594; int unk598; int unk59C; int unk5A0; int unk5A4; int unk5A8; int unk5AC; int unk5B0; int unk5B4; int unk5B8; int unk5BC; int unk5C0; int unk5C4; int unk5C8; int unk5CC; int unk5D0; int unk5D4; int unk5D8; int unk5DC; int unk5E0; int unk5E4; int unk5E8; int unk5EC; int unk5F0; int unk5F4; int unk5F8; int unk5FC; int unk600; int unk604; int unk608; int unk60C; int unk610; int unk614; int unk618; int unk61C; int unk620; int unk624; int unk628; int unk62C; int unk630; int unk634; int unk638; int unk63C; int unk640; int unk644; int unk648; int unk64C; int unk650; int unk654; int unk658; int unk65C; int unk660; int unk664; int unk668; int unk66C; int unk670; int unk674; int unk678; int unk67C; int unk680; int unk684; int unk688; int unk68C; int unk690; int unk694; int unk698; int unk69C; int unk6A0; int unk6A4; int unk6A8; int unk6AC; int unk6B0; int unk6B4; int unk6B8; int unk6BC; int unk6C0; int unk6C4; int unk6C8; int unk6CC; int unk6D0; int unk6D4; int unk6D8; int unk6DC; int unk6E0; int unk6E4; int unk6E8; int unk6EC; int unk6F0; int unk6F4; int unk6F8; int unk6FC; int unk700; int unk704; int unk708; int unk70C; int unk710; int unk714; int unk718; int unk71C; int unk720; int unk724; int unk728; int unk72C; int unk730; int unk734; int unk738; int unk73C; int unk740; int unk744; int unk748; int unk74C; int unk750; int unk754; int unk758; int unk75C; int unk760; int unk764; int unk768; int unk76C; int unk770; int unk774; int unk778; int unk77C; int unk780; int unk784; int unk788; int unk78C; int unk790; int unk794; int unk798; int unk79C; int unk7A0; int unk7A4; int unk7A8; int unk7AC; int unk7B0; int unk7B4; int unk7B8; int unk7BC; int unk7C0; int unk7C4; int unk7C8; int unk7CC; int unk7D0; int unk7D4; int unk7D8; int unk7DC; int unk7E0; int unk7E4; int unk7E8; int unk7EC; int unk7F0; int unk7F4; int unk7F8; int unk7FC; int unk800; int unk804; int unk808; int unk80C; int unk810; int unk814; int unk818; int unk81C; int unk820; int unk824; int unk828; int unk82C; int unk830; int unk834; int unk838; int unk83C; int unk840; int unk844; int unk848; int unk84C; int unk850; int unk854; int unk858; int unk85C; int unk860; int unk864; int unk868; int unk86C; int unk870; int unk874; int unk878; int unk87C; int unk880; int unk884; int unk888; int unk88C; int unk890; int unk894; int unk898; int unk89C; int unk8A0; int unk8A4; int unk8A8; int unk8AC; int unk8B0; int unk8B4; int unk8B8; int unk8BC; int unk8C0; int unk8C4; int unk8C8; int unk8CC; int unk8D0; int unk8D4; int unk8D8; int unk8DC; int unk8E0; int unk8E4; int unk8E8; int unk8EC; int unk8F0; int unk8F4; int unk8F8; int unk8FC; int unk900; int unk904; int unk908; int unk90C; int unk910; int unk914; int unk918; int unk91C; int unk920; int unk924; int unk928; int unk92C; int unk930; int unk934; int unk938; int unk93C; int unk940; int unk944; int unk948; int unk94C; int unk950; int unk954; int unk958; int unk95C; int unk960; int unk964; int unk968; int unk96C; int unk970; int unk974; int unk978; int unk97C; int unk980; int unk984; int unk988; int unk98C; int unk990; int unk994; int unk998; int unk99C; int unk9A0; int unk9A4; int unk9A8; int unk9AC; int unk9B0; int unk9B4; int unk9B8; int unk9BC; int unk9C0; int unk9C4; int unk9C8; int unk9CC; int unk9D0; int unk9D4; int unk9D8; int unk9DC; int unk9E0; int unk9E4; int unk9E8; int unk9EC; int unk9F0; int unk9F4; int unk9F8; int unk9FC; int unkA00; int unkA04; int unkA08; int unkA0C; int unkA10; int unkA14; int unkA18; int unkA1C; int unkA20; int unkA24; int unkA28; int unkA2C; int unkA30; int unkA34; int unkA38; int unkA3C; int unkA40; int unkA44; int unkA48; int unkA4C; int unkA50; int unkA54; int unkA58; int unkA5C; int unkA60; int unkA64; int unkA68; int unkA6C; int unkA70; int unkA74; int unkA78; int unkA7C; int unkA80; int unkA84; int unkA88; int unkA8C; int unkA90; int unkA94; int unkA98; int unkA9C; int unkAA0; int unkAA4; int unkAA8; int unkAAC; int unkAB0; int unkAB4; int unkAB8; int unkABC; int unkAC0; int unkAC4; int unkAC8; int unkACC; int unkAD0; int unkAD4; int unkAD8; int unkADC; int unkAE0; int unkAE4; int unkAE8; int unkAEC; int unkAF0; int unkAF4; int unkAF8; int unkAFC; int unkB00; int unkB04; int unkB08; int unkB0C; int unkB10; int unkB14; int unkB18; int unkB1C; int unkB20; int unkB24; int unkB28; int unkB2C; int unkB30; int unkB34; int unkB38; int unkB3C; int unkB40; int unkB44; int unkB48; int unkB4C; int unkB50; int unkB54; int unkB58; int unkB5C; int unkB60; int unkB64; int unkB68; int unkB6C; int unkB70; int unkB74; int unkB78; int unkB7C; int unkB80; int unkB84; int unkB88; int unkB8C; int unkB90; int unkB94; int unkB98; int unkB9C; int unkBA0; int unkBA4; int unkBA8; int unkBAC; int unkBB0; int unkBB4; int unkBB8; int unkBBC; int unkBC0; int unkBC4; int unkBC8; int unkBCC; int unkBD0; int unkBD4; int unkBD8; int unkBDC; int unkBE0; int unkBE4; int unkBE8; int unkBEC; int unkBF0; int unkBF4; int unkBF8; int unkBFC; int unkC00; int unkC04; int unkC08; int unkC0C; int unkC10; int unkC14; int unkC18; int unkC1C; int unkC20; int unkC24; int unkC28; int unkC2C; int unkC30; int unkC34; int unkC38; int unkC3C; int unkC40; int unkC44; int unkC48; int unkC4C; int unkC50; int unkC54; int unkC58; int unkC5C; int unkC60; int unkC64; int unkC68; int unkC6C; int unkC70; int unkC74; int unkC78; int unkC7C; int unkC80; int unkC84; int unkC88; int unkC8C; int unkC90; int unkC94; int unkC98; int unkC9C; int unkCA0; int unkCA4; int unkCA8; int unkCAC; int unkCB0; int unkCB4; int unkCB8; int unkCBC; int unkCC0; int unkCC4; int unkCC8; int unkCCC; int unkCD0; int unkCD4; int unkCD8; int unkCDC; int unkCE0; int unkCE4; int unkCE8; int unkCEC; int unkCF0; int unkCF4; int unkCF8; int unkCFC; int unkD00; int unkD04; int unkD08; int unkD0C; int unkD10; int unkD14; int unkD18; int unkD1C; int unkD20; int unkD24; int unkD28; int unkD2C; int unkD30; int unkD34; int unkD38; int unkD3C; int unkD40; int unkD44; int unkD48; int unkD4C; int unkD50; int unkD54; int unkD58; int unkD5C; int unkD60; int unkD64; int unkD68; int unkD6C; int unkD70; int unkD74; int unkD78; int unkD7C; int unkD80; int unkD84; int unkD88; int unkD8C; int unkD90; int unkD94; int unkD98; int unkD9C; int unkDA0; int unkDA4; int unkDA8; Child58c3* unkDAC;};extern Owner58c3* DAT_01073a08;
 // pdb: BSFaceGenManager::ClearEGTCache | BSFaceGenManager.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
-void BSFaceGenManager_ClearEGTCache(){if(DAT_01073a08&&DAT_01073a08->unkDAC)DAT_01073a08->unkDAC->FUN_0058c200();}
+void BSFaceGenManager_ClearEGTCache(){if(DAT_01073a08&&DAT_01073a08->unkDAC)DAT_01073a08->unkDAC->BSFaceGenModelMap_ClearEGTData();}
 }   // namespace f3m_0058c300
 
 // @f3 0x0058aa00
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0058aa00 {
 struct InputAA00;
-struct ContextAA00 { void FUN_0055f490(InputAA00*,char*); void FUN_0055f580(InputAA00*,char*,char*); };
+struct ContextAA00 { void TESRace_GetBodyModTextureName(InputAA00*,char*); void TESRace_GetBodyModTextureFileName(InputAA00*,char*,char*); };
 struct InputAA00 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; ContextAA00* context; };
-extern void __cdecl FUN_00829790(char*);
+extern void __cdecl BSTexturePalette_RemoveTexture(char*);
 // pdb: BSFaceGenManager::ClearBodyTexturesFromPalette | BSFaceGenManager.obj | fnv360_0822_retail, caller, low, conflict (bridge: AutoPauseFileCaching::AutoPauseFileCaching)
 // pdb params: apNPC
-void FUN_0058aa00(InputAA00* input) { char first[260]; char second[260]; input->context->FUN_0055f490(input,first); input->context->FUN_0055f580(input,first,second); FUN_00829790(second); }
+void BSFaceGenManager_ClearBodyTexturesFromPalette(InputAA00* input) { char first[260]; char second[260]; input->context->TESRace_GetBodyModTextureName(input,first); input->context->TESRace_GetBodyModTextureFileName(input,first,second); BSTexturePalette_RemoveTexture(second); }
 }   // namespace f3m_0058aa00
 
 // @f3 0x00587f90
@@ -4468,7 +4473,7 @@ struct CodexFloatArrayOwner {
     int unk118;
     float* values;
     unsigned count;
-    float FUN_00587f90(int);
+    float BSFaceGenAnimationData_GetCustomMorphValue(int);
     double Value(int index) {
         if (index < 1 && (unsigned)index < count) return values[index];
         return 0.0;
@@ -4476,7 +4481,7 @@ struct CodexFloatArrayOwner {
 };
 // pdb: BSFaceGenAnimationData::GetCustomMorphValue | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeCustomMorph
-float CodexFloatArrayOwner::FUN_00587f90(int index) {
+float CodexFloatArrayOwner::BSFaceGenAnimationData_GetCustomMorphValue(int index) {
     return (float)Value(index);
 }
 }   // namespace f3m_00587f90
@@ -4570,11 +4575,11 @@ struct CodexToggleVtable {
 };
 struct CodexToggleObject {
     CodexToggleVtable* table;
-    bool FUN_0059fbc0(bool);
+    bool BSTreeNode_SetVisibilityForLeaves(bool);
 };
 // pdb: BSTreeNode::SetVisibilityForLeaves | BSTreeNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abVisible
-bool CodexToggleObject::FUN_0059fbc0(bool enabled) {
+bool CodexToggleObject::BSTreeNode_SetVisibilityForLeaves(bool enabled) {
     CodexToggleFlags* state=table->getFlags(this);
     if (!state) return false;
     if (!enabled) state->flags |= 1;
@@ -4597,12 +4602,12 @@ struct FloatVector58da30 {
  unsigned Size() const { if(!first) return 0; return last-first; }
  unsigned Capacity() const { if(!first) return 0; return end-first; }
  Iterator58da30 FUN_0058d9a0(Iterator58da30,const float*);
- void FUN_0058da30(const float*);
+ void std_vector_push_back(const float*);
 };
 inline Iterator58da30::Iterator58da30(FloatVector58da30* v,float* p):owner(v),current(p) {}
 // pdb: std::vector<float,std::allocator<float> >::push_back | BSFaceGenManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: _Val, _Val
-void FloatVector58da30::FUN_0058da30(const float* value) {
+void FloatVector58da30::std_vector_push_back(const float* value) {
  if(Size()<Capacity()) { float* destination=last; *destination=*value; last=destination+1; return; }
  { float* position=last; if(first>position) FUN_00c01e8b(); FUN_0058d9a0(Iterator58da30(this,position),value); }
 }
@@ -4619,7 +4624,7 @@ public:
  typedef T value_type;typedef T* pointer;typedef const T* const_pointer;typedef T& reference;typedef const T& const_reference;typedef size_t size_type;typedef ptrdiff_t difference_type;
  template<class U> struct rebind {typedef Allocator594310<U> other;};
  Allocator594310() {} template<class U> Allocator594310(const Allocator594310<U>&) {}
- void deallocate(T* p,size_t) {Helpers452::DAT_01090a78.FUN_0086ba60(p);}
+ void deallocate(T* p,size_t) {Helpers452::DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 struct Owner594310 {
  std::basic_string<char,std::char_traits<char>,Allocator594310<char> > name;
@@ -4731,12 +4736,12 @@ struct Caller59fc70 {
     virtual Geom59fc70* slot110();
     virtual Geom59fc70* slot114(int arg);
 
-    bool FUN_0059fc70(int arg1, unsigned char arg2);
+    bool BSTreeNode_SetVisibilityOnLeaf(int arg1, unsigned char arg2);
 };
 
 // pdb: BSTreeNode::SetVisibilityOnLeaf | BSTreeNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: asLevel, acTest
-bool Caller59fc70::FUN_0059fc70(int arg1, unsigned char arg2)
+bool Caller59fc70::BSTreeNode_SetVisibilityOnLeaf(int arg1, unsigned char arg2)
 {
     Geom59fc70* obj = slot114(arg1);
     if (!obj)
@@ -4761,9 +4766,9 @@ struct Text5942b0 {
  union { char* heap; char text[16]; } storage;
  unsigned length; unsigned capacity;
 };
-struct Heap5942b0 { void FUN_0086ba60(void*); };
+struct Heap5942b0 { void MemoryManager_Deallocate(void*); };
 void __stdcall FUN_005942b0(Text5942b0* text) {
- if(text->capacity>=16) ((Heap5942b0*)&DAT_01090a78)->FUN_0086ba60(text->storage.heap);
+ if(text->capacity>=16) ((Heap5942b0*)&DAT_01090a78)->MemoryManager_Deallocate(text->storage.heap);
  text->capacity=15; text->length=0; text->storage.text[0]=0;
 }
 
@@ -4776,7 +4781,7 @@ namespace f3m_005850f0 {
 
 // pdb: GamePlayFormulas::GetRequiredExperiencePoints | GamePlayFormulas.obj | fnv360_0822_retail, call_seq, medium, conflict (skyrim: SortObjectsByDepth<class TESForm *,int __cdecl(class TESForm *,class TESForm *),class BSTArrayHeapAllocator>)
 // pdb params: aiWhichLevel
-int FUN_005850f0(int count)
+int GamePlayFormulas_GetRequiredExperiencePoints(int count)
 {
     if (count <= 1)
         return 0;
@@ -4795,18 +4800,18 @@ int FUN_005850f0(int count)
 
 // @f3 0x0058c7c0
 namespace f3m_0058c7c0 {
-extern int DAT_00dfbe90;struct Owner58c7 {int* unk00;void FUN_0058b870();Owner58c7* FUN_0058c7c0(unsigned);};
+extern int DAT_00dfbe90;struct Owner58c7 {int* unk00;void FUN_0058b870();Owner58c7* BSTCaseInsensitiveStringMap_ScalarDeletingDestructor(unsigned);};
 // pdb: BSTCaseInsensitiveStringMap<NiPointer<BSFaceGenModelMap::Entry> >::`scalar deleting destructor' | BSFaceGenManager.obj | fnv360_0822_retail, vtable, medium
-Owner58c7* Owner58c7::FUN_0058c7c0(unsigned flags){unk00=&DAT_00dfbe90;FUN_0058b870();if(flags&1)Helpers452::DAT_01090a78.FUN_0086ba60(this);return this;}
+Owner58c7* Owner58c7::BSTCaseInsensitiveStringMap_ScalarDeletingDestructor(unsigned flags){unk00=&DAT_00dfbe90;FUN_0058b870();if(flags&1)Helpers452::DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }   // namespace f3m_0058c7c0
 
 // @f3 0x00587580
 namespace f3m_00587580 {
-struct Vector5875 {float unk00,unk04,unk08;bool FUN_00914770(const Vector5875*);};extern Vector5875 DAT_0108ec68;
-struct Owner5875 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; Vector5875 unk124; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174;float unk178;int unk17C,unk180,unk184;unsigned char unk188,unk189;void FUN_00587580(Vector5875,int);};
+struct Vector5875 {float unk00,unk04,unk08;bool NiPoint3_OperatorNotEquals(const Vector5875*);};extern Vector5875 DAT_0108ec68;
+struct Owner5875 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; Vector5875 unk124; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174;float unk178;int unk17C,unk180,unk184;unsigned char unk188,unk189;void BSFaceGenAnimationData_SetHeadTrackVector(Vector5875,int);};
 // pdb: BSFaceGenAnimationData::SetHeadTrackVector | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aPoint, abInstant
-void Owner5875::FUN_00587580(Vector5875 value,int unused){if(unk124.unk00==DAT_0108ec68.unk00&&unk124.unk04==DAT_0108ec68.unk04&&unk124.unk08==DAT_0108ec68.unk08&&value.FUN_00914770(&DAT_0108ec68)){unk174=1;unk178=0.0f;}if(value.unk00==DAT_0108ec68.unk00&&value.unk04==DAT_0108ec68.unk04&&value.unk08==DAT_0108ec68.unk08)unk174=0;unk124=value;unk189=1;}
+void Owner5875::BSFaceGenAnimationData_SetHeadTrackVector(Vector5875 value,int unused){if(unk124.unk00==DAT_0108ec68.unk00&&unk124.unk04==DAT_0108ec68.unk04&&unk124.unk08==DAT_0108ec68.unk08&&value.NiPoint3_OperatorNotEquals(&DAT_0108ec68)){unk174=1;unk178=0.0f;}if(value.unk00==DAT_0108ec68.unk00&&value.unk04==DAT_0108ec68.unk04&&value.unk08==DAT_0108ec68.unk08)unk174=0;unk124=value;unk189=1;}
 }   // namespace f3m_00587580
 
 // @f3 0x005940e0
@@ -4819,7 +4824,7 @@ public:
  typedef T value_type;typedef T* pointer;typedef const T* const_pointer;typedef T& reference;typedef const T& const_reference;typedef size_t size_type;typedef ptrdiff_t difference_type;
  template<class U> struct rebind {typedef Allocator5940e0<U> other;};
  Allocator5940e0() {} template<class U> Allocator5940e0(const Allocator5940e0<U>&) {}
- void deallocate(T* p,size_t) {Helpers452::DAT_01090a78.FUN_0086ba60(p);}
+ void deallocate(T* p,size_t) {Helpers452::DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 struct Owner5940e0 {
  std::basic_string<char,std::char_traits<char>,Allocator5940e0<char> > name;
@@ -4841,18 +4846,19 @@ public:
     char pad00[0x10];
     unsigned int width;
     unsigned int height;
-    void* FUN_00baa2e0(int level);
+    void* std_vector_OperatorIndex(int level);
     bool FUN_0058b6e0(FUN_0058b6e0_owner* other);
 };
 
 bool FUN_0058b6e0_owner::FUN_0058b6e0(FUN_0058b6e0_owner* other) {
     if (other->width != width || other->height != height) return false;
     if (!width || !height) return true;
-    return memcmp(FUN_00baa2e0(0), other->FUN_00baa2e0(0), height * width * 4) == 0;
+    return memcmp(std_vector_OperatorIndex(0), other->std_vector_OperatorIndex(0), height * width * 4) == 0;
 }
 }   // namespace f3m_0058b6e0
 
 // @f3 0x00593ca0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <vector>
 namespace f3m_00593ca0 {
 struct Record593ca0 {
@@ -4862,9 +4868,9 @@ struct Record593ca0 {
 };
 struct Pair593ca0 {int unk00;std::vector<Record593ca0> groups[2];};
 struct Link593ca0 {int unk00;int unk04;Pair593ca0* data;};
-struct Owner593ca0 {int unk00;int unk04;int unk08;Link593ca0* link;unsigned int FUN_00593ca0();};
+struct Owner593ca0 {int unk00;int unk04;int unk08;Link593ca0* link;unsigned int BSFaceGenModel_GetEGTDataSize();};
 // pdb: BSFaceGenModel::GetEGTDataSize | BSFaceGenModel.obj | fnv360_0822_retail, call_seq, low
-unsigned int Owner593ca0::FUN_00593ca0() {
+unsigned int Owner593ca0::BSFaceGenModel_GetEGTDataSize() {
  unsigned int total=0;
  if(link && link->data) {
  total=sizeof(Pair593ca0);
@@ -4883,7 +4889,7 @@ namespace f3m_0058c660 {
 extern int __cdecl FUN_00c007fc(char*,unsigned,const char*);
 extern char* __cdecl FUN_00c010d0(const char*,int);
 extern int __cdecl FUN_00403230(char*,unsigned,const char*,...);
-struct Text58c660 { const char* text; void FUN_004019c0(const char*,unsigned); };
+struct Text58c660 { const char* text; void BSStringT_Set(const char*,unsigned); };
 // pdb: BSFaceGenManager::GetAsNIFFileHighLOD | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aOutFilename, apModel
 const char* __cdecl FUN_0058c660(Text58c660* text,const char* input) {
@@ -4894,7 +4900,7 @@ const char* __cdecl FUN_0058c660(Text58c660* text,const char* input) {
  if(!underscore) return input;
  *underscore=0;
  FUN_00403230(result,260,DAT_00dfbe68,prefix);
- text->FUN_004019c0(result,0);
+ text->BSStringT_Set(result,0);
  return text->text;
 }
 }   // namespace f3m_0058c660
@@ -4925,10 +4931,10 @@ int* FUN_0058f300() { if(!DAT_01073a08) FUN_0058ee80(); return &DAT_01073a08->va
 // @f3 0x00594990
 // Proposed name (inferred, low confidence): std::allocator::destroy
 namespace f3m_00594990 {
-struct Heap5949 { void FUN_0086ba60(void*); };
+struct Heap5949 { void MemoryManager_Deallocate(void*); };
 struct Buffer5949 { int unk00; int unk04; void* data; unsigned size; unsigned capacity; };
 void __stdcall FUN_00594990(Buffer5949* buffer) {
- if(buffer->data) DAT_01090a78.FUN_0086ba60(buffer->data);
+ if(buffer->data) DAT_01090a78.MemoryManager_Deallocate(buffer->data);
  buffer->data=0; buffer->size=0; buffer->capacity=0;
 }
 }   // namespace f3m_00594990
@@ -4938,16 +4944,16 @@ extern float DAT_00f60dd4,DAT_00f60de0;
 namespace f3m_00582720 {
 // pdb: CombatFormulas::CalcArmorRating | CombatFormulas.obj | fnv360_0822_retail, caller, medium
 // pdb params: asArmorRating, afcondition
-float __cdecl FUN_00582720(unsigned short count,float t) { return count*(DAT_00f60de0+(DAT_00f60dd4-DAT_00f60de0)*t); }
+float __cdecl CombatFormulas_CalcArmorRating(unsigned short count,float t) { return count*(DAT_00f60de0+(DAT_00f60dd4-DAT_00f60de0)*t); }
 }   // namespace f3m_00582720
 
 // @f3 0x00585b00
 namespace f3m_00585b00 {
 namespace match585b00 {
-struct Owner585b00 {int unk00;int unk04;int unk08;float* data;unsigned count;bool FUN_00585b00(unsigned,float);};
+struct Owner585b00 {int unk00;int unk04;int unk08;float* data;unsigned count;bool BSFaceGenKeyframeMultiple_SetQuantity(unsigned,float);};
 // pdb: BSFaceGenKeyframeMultiple::SetQuantity | BSFaceGenAnimationData.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: aiWhichMorph, afQuantity
-bool Owner585b00::FUN_00585b00(unsigned index,float value) {
+bool Owner585b00::BSFaceGenKeyframeMultiple_SetQuantity(unsigned index,float value) {
  if(index<count && data[index]!=value) {data[index]=value;return true;}
  return false;
 }
@@ -4985,7 +4991,7 @@ struct Iterator {
 void __cdecl FUN_00c01e8b();
 char* __cdecl FUN_00594ee0(char* last, char* end, char* first);
 struct _Nonscalar_ptr_iterator_tag {};
-void __cdecl FUN_00594b30(char* first, char* last, void* al, _Nonscalar_ptr_iterator_tag tag);
+void __cdecl std__Destroy_range_3(char* first, char* last, void* al, _Nonscalar_ptr_iterator_tag tag);
 
 struct Container {
     unsigned int unk00;
@@ -5004,7 +5010,7 @@ Iterator Container::FUN_00595900(Iterator first, Iterator last) {
     if (first.position != last.position) {
         char* newEnd = FUN_00594ee0(last.position, end, first.position);
         _Nonscalar_ptr_iterator_tag tag;
-        FUN_00594b30(newEnd, end, this, tag);
+        std__Destroy_range_3(newEnd, end, this, tag);
         end = newEnd;
     }
     return first;
@@ -5020,7 +5026,7 @@ namespace f3m_005850b0 {
 
 // pdb: GamePlayFormulas::GetHealingRate | GamePlayFormulas.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afHealingRate, abIsSleeping
-float FUN_005850b0(float value, bool adjust)
+float GamePlayFormulas_GetHealingRate(float value, bool adjust)
 {
     float v = value / dbl_00db3e18;
     if (adjust)
@@ -5030,6 +5036,7 @@ float FUN_005850b0(float value, bool adjust)
 }   // namespace f3m_005850b0
 
 // @f3 0x0058daa0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <vector>
 #include <string.h>
 namespace f3m_0058daa0 {
@@ -5037,16 +5044,16 @@ struct CodexStandardMatrix {
     std::vector<float> values;
     unsigned rows;
     unsigned columns;
-    void FUN_0055a0a0(unsigned,float);
-    CodexStandardMatrix* FUN_0058daa0(const CodexStandardMatrix*);
+    void FR2MatrixVTC_resize(unsigned,float);
+    CodexStandardMatrix* FR2MatrixVTC_OperatorAssign(const CodexStandardMatrix*);
 };
 // pdb: FR2MatrixVTC<float>::operator= | BSFaceGenManager.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: m
-CodexStandardMatrix* CodexStandardMatrix::FUN_0058daa0(const CodexStandardMatrix* other) {
+CodexStandardMatrix* CodexStandardMatrix::FR2MatrixVTC_OperatorAssign(const CodexStandardMatrix* other) {
     if (this != other) {
         rows=other->rows;
         columns=other->columns;
-        FUN_0055a0a0(rows*columns,0.0f);
+        FR2MatrixVTC_resize(rows*columns,0.0f);
         const float* source=&other->values[0];
         float* destination=&values[0];
         memmove(destination,source,rows*columns*sizeof(float));
@@ -5062,7 +5069,7 @@ extern const float DAT_00dc076c;
 namespace f3m_00585d40 {
 // pdb: BSFaceGenAnimationData::GetTrackDeadZoneZMinMax | BSFaceGenAnimationData.obj | fnv360_0822_debug, objrun, medium
 // pdb params: afMinOut, afMaxOut
-void __cdecl FUN_00585d40(float* left,float* right) {
+void __cdecl BSFaceGenAnimationData_GetTrackDeadZoneZMinMax(float* left,float* right) {
  *right=(float)(DAT_00f65838*0.01745329238474369);
  if(*right<0.0f) *right=0.0f;
  if(1.5707963267948966<*right) *right=1.5707963705062866f;
@@ -5091,7 +5098,7 @@ void Owner::FUN_005874c0(bool value) { if(value!=enabled) { if(value) table->Res
 // @f3 0x0058f580
 namespace f3m_0058f580 {
 namespace match58f580 {
-struct Part58f580 {unsigned FUN_00bdc9c0(int,void*,void*,void*);};
+struct Part58f580 {unsigned FanGenCtlsGrpC_getAttribute(int,void*,void*,void*);};
 struct Manager58f580 {
  int unk00;
  int unk04;
@@ -5148,7 +5155,7 @@ struct Manager58f580 {
 extern Manager58f580* DAT_01073a08;void FUN_0058ee80();
 // pdb: BSFaceGenManager::GetFaceCoordAttribute | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apCoord, aeFanAttribute, aeFanType
-unsigned FUN_0058f580(void* a,void* b,void* c) {if(!DAT_01073a08) FUN_0058ee80();return DAT_01073a08->part.FUN_00bdc9c0(0,b,c,a);}
+unsigned FUN_0058f580(void* a,void* b,void* c) {if(!DAT_01073a08) FUN_0058ee80();return DAT_01073a08->part.FanGenCtlsGrpC_getAttribute(0,b,c,a);}
 }
 }   // namespace f3m_0058f580
 
@@ -5161,9 +5168,9 @@ __forceinline float Multiplier(float amount) { int index=(int)(amount*DAT_00dc2d
 struct Input { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; unsigned char kind; unsigned char unkF5; unsigned short unkF6; float base; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; unsigned short unk11C; unsigned char count; };
 extern "C" void* __cdecl __RTDynamicCast(void*,long,void*,void*,int);
 extern char DAT_00f5c824; extern char DAT_00f47aa8;
-extern float __cdecl FUN_00582460(void*,Input*,int);
+extern float __cdecl CombatFormulas_GetWeaponShotsPerSecond(void*,Input*,int);
 // pdb: CombatFormulas::GetWeaponRateOfFire | CombatFormulas.obj | fnv360_0822_retail, objrun + bridge(call_gap|call_gap_sim), high
-float CombatFormulas_GetWeaponRateOfFire(void* object,Input* input,float amount) { float result; if(input->kind<=2) { float base=input->base; result=Multiplier(amount)*base; } else { float factor=Multiplier(amount); result=FUN_00582460(__RTDynamicCast(object,0,&DAT_00f5c824,&DAT_00f47aa8,0),input,1)*factor; } return input->count*result; }
+float CombatFormulas_GetWeaponRateOfFire(void* object,Input* input,float amount) { float result; if(input->kind<=2) { float base=input->base; result=Multiplier(amount)*base; } else { float factor=Multiplier(amount); result=CombatFormulas_GetWeaponShotsPerSecond(__RTDynamicCast(object,0,&DAT_00f5c824,&DAT_00f47aa8,0),input,1)*factor; } return input->count*result; }
 }
 
 // @f3 0x00593770
@@ -5183,11 +5190,12 @@ extern unsigned char DAT_01073d64; extern float DAT_00f66104; extern int DAT_00f
 }   // namespace f3m_0059fcf0
 
 // @f3 0x0058aef0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0058aef0 {
 namespace match58aef0 {
 struct Object58aef0;
 struct State58aef0 {unsigned first,second;bool flag;State58aef0():first(0),second(0),flag(false){}};
-struct Lock58aef0 {bool FUN_00831680(int);void FUN_00831730(State58aef0*);void FUN_008316f0();};
+struct Lock58aef0 {bool NiGeometryData_LockPackedVertexData(int);void NiGeometryData_GetVerticesIterator_2(State58aef0*);void NiGeometryData_UnlockPackedVertexData_2();};
 struct Object58aef0 {
  int unk00;
  int unk04;
@@ -5238,24 +5246,24 @@ struct Object58aef0 {
  Lock58aef0* lock;
 };
 struct Manager58aef0 {void FUN_00597850(Object58aef0*,int,float);};
-Manager58aef0* FUN_0058ae00(Object58aef0*);void FUN_0058ae60(Object58aef0*,State58aef0*);
+Manager58aef0* BSFaceGenManager_GetFaceGenMorphDataHair(Object58aef0*);void FUN_0058ae60(Object58aef0*,State58aef0*);
 // pdb: BSFaceGenManager::ApplyHairMorph | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: BSFaceGenUtils::CopyToBackBufferFunctor::operator())
 // pdb params: apGeom, afModifierValue
-void FUN_0058aef0(Object58aef0* object,float value) {
+void BSFaceGenManager_ApplyHairMorph(Object58aef0* object,float value) {
  if(!object || value<0.0f) return;
- Manager58aef0* manager=FUN_0058ae00(object);
- if(manager && object->lock->FUN_00831680(1)) {
+ Manager58aef0* manager=BSFaceGenManager_GetFaceGenMorphDataHair(object);
+ if(manager && object->lock->NiGeometryData_LockPackedVertexData(1)) {
   State58aef0 state;
-  object->lock->FUN_00831730(&state);FUN_0058ae60(object,&state);
+  object->lock->NiGeometryData_GetVerticesIterator_2(&state);FUN_0058ae60(object,&state);
   if(state.first) manager->FUN_00597850(object,0,value);
-  object->lock->FUN_008316f0();
+  object->lock->NiGeometryData_UnlockPackedVertexData_2();
  }
 }
 }
 }   // namespace f3m_0058aef0
 
 // @f3 0x00594530
-// Proposed name (inferred, medium confidence): std::vector::_Buy
+// name: inferred, medium confidence: std::vector::_Buy
 struct Element594530 {
     short unk00;
     short unk02;
@@ -5271,10 +5279,10 @@ struct Vector594530 {
     Element594530* last;
     Element594530* capacity;
 
-    bool FUN_00594530(unsigned int count);
+    bool std_vector__Buy_2(unsigned int count);
 };
 
-bool Vector594530::FUN_00594530(unsigned int count) {
+bool Vector594530::std_vector__Buy_2(unsigned int count) {
     first = 0;
     last = 0;
     capacity = 0;
@@ -5290,11 +5298,12 @@ bool Vector594530::FUN_00594530(unsigned int count) {
 }
 
 // @f3 0x00596870
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00596870 {
-struct Ref5968;typedef void (__thiscall *Destroy5968)(Ref5968*);struct Table5968 {int unk00;Destroy5968 unk04;};extern long (__stdcall *DAT_00d9b064)(long*);struct Ref5968 {Table5968* unk00;long unk04;void IncRefCount();void DecRefCount(){if(!DAT_00d9b064(&unk04))unk00->unk04(this);}};struct Owner5968 {bool FUN_00593970(NiPointer<Ref5968>*);bool FUN_00596070(void*,Ref5968*,bool);bool FUN_00596870(void*,NiPointer<Ref5968>*);};
+struct Ref5968;typedef void (__thiscall *Destroy5968)(Ref5968*);struct Table5968 {int unk00;Destroy5968 unk04;};extern long (__stdcall *DAT_00d9b064)(long*);struct Ref5968 {Table5968* unk00;long unk04;void IncRefCount();void DecRefCount(){if(!DAT_00d9b064(&unk04))unk00->unk04(this);}};struct Owner5968 {bool BSFaceGenModel_CreateNewMesh(NiPointer<Ref5968>*);bool BSFaceGenModel_ApplyCoordinateToExistingMesh(void*,Ref5968*,bool);bool BSFaceGenModel_ApplyCoordinateToNewMesh(void*,NiPointer<Ref5968>*);};
 // pdb: BSFaceGenModel::ApplyCoordinateToNewMesh | BSFaceGenModel.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apCoord, aspReturnMesh
-bool Owner5968::FUN_00596870(void* input,NiPointer<Ref5968>* output){if(!input)return false;if(!FUN_00593970(output))return false;if(!FUN_00596070(input,*output,true)){*output=(Ref5968*)0;return false;}return true;}
+bool Owner5968::BSFaceGenModel_ApplyCoordinateToNewMesh(void* input,NiPointer<Ref5968>* output){if(!input)return false;if(!BSFaceGenModel_CreateNewMesh(output))return false;if(!BSFaceGenModel_ApplyCoordinateToExistingMesh(input,*output,true)){*output=(Ref5968*)0;return false;}return true;}
 }   // namespace f3m_00596870
 
 // @f3 0x00585020
@@ -5354,10 +5363,10 @@ struct Vt589c20 {
  bool (__thiscall* reset)(Obj589c20*,unsigned int);
  void (__thiscall* resize)(Obj589c20*,unsigned int,int);
 };
-struct Obj589c20 {Vt589c20* vtable;int unk04;float unk08;float* unk0C;unsigned int count;bool FUN_00589c20(int);};
+struct Obj589c20 {Vt589c20* vtable;int unk04;float unk08;float* unk0C;unsigned int count;bool BSFaceGenKeyframeMultiple_ClearData(int);};
 // pdb: BSFaceGenKeyframeMultiple::ClearData | BSFaceGenKeyframe.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abForceZero
-bool Obj589c20::FUN_00589c20(int arg) {
+bool Obj589c20::BSFaceGenKeyframeMultiple_ClearData(int arg) {
  bool changed=false;
  if(vtable->get(this)!=0.0f) changed=true;
  vtable->set(this,0.0f);
@@ -5411,11 +5420,11 @@ struct CodexValues7F1 {
     int unk98;
     int unk9C;
     float* values;
-    void FUN_00587f10(int,float);
+    void BSFaceGenAnimationData_SetModifierValue(int,float);
 };
 // pdb: BSFaceGenAnimationData::SetModifierValue | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeModifier, afValue
-void CodexValues7F1::FUN_00587f10(int index,float value) {
+void CodexValues7F1::BSFaceGenAnimationData_SetModifierValue(int index,float value) {
     if(index<17) values[index]=value;
 }
 }   // namespace f3m_00587f10
@@ -5425,13 +5434,13 @@ void CodexValues7F1::FUN_00587f10(int index,float value) {
 #include <memory>
 namespace f3m_00594240 {
 struct CodexSixCopyElement { short first,second,third; CodexSixCopyElement(const CodexSixCopyElement&); };
-CodexSixCopyElement* __cdecl FUN_00593e00(CodexSixCopyElement*,CodexSixCopyElement*,CodexSixCopyElement*,std::allocator<CodexSixCopyElement>&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
+CodexSixCopyElement* __cdecl std_allocator_allocate_2(CodexSixCopyElement*,CodexSixCopyElement*,CodexSixCopyElement*,std::allocator<CodexSixCopyElement>&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
 struct CodexSixCopyOwner {
     std::allocator<CodexSixCopyElement> allocator;
     CodexSixCopyElement* FUN_00594240(CodexSixCopyElement*,CodexSixCopyElement*,CodexSixCopyElement*);
 };
 CodexSixCopyElement* CodexSixCopyOwner::FUN_00594240(CodexSixCopyElement* first,CodexSixCopyElement* last,CodexSixCopyElement* destination) {
-    return FUN_00593e00(first,last,destination,allocator,std::_Ptr_cat(first,destination),std::_Range_checked_iterator_tag());
+    return std_allocator_allocate_2(first,last,destination,allocator,std::_Ptr_cat(first,destination),std::_Range_checked_iterator_tag());
 }
 }   // namespace f3m_00594240
 
@@ -5462,10 +5471,10 @@ Record58ab30* Owner58ab30::FUN_0058ab30(unsigned int index) {return &values[inde
 extern const double DAT_00db38b0;
 extern float DAT_00f61098;
 namespace f3m_00584710 {
-extern float __cdecl FUN_005845b0(int,float,int,int,int,int);
+extern float __cdecl GamePlayFormulas_GetActorWalkSpeed(int,float,int,int,int,int);
 // pdb: GamePlayFormulas::GetActorRunSpeed | GamePlayFormulas.obj | fnv360_0822_debug, objrun, medium
 // pdb params: apActor, pWeap, pArmor, abNoWeapon, abIsNpc, abIsSneaking, abOverEncumbered
-float __cdecl FUN_00584710(int a,float b,int c,int d,int e,int f) { float result=(float)(FUN_005845b0(a,b,e,c,d,f)+DAT_00db38b0); result=DAT_00f61098*result; return result; }
+float __cdecl GamePlayFormulas_GetActorRunSpeed(int a,float b,int c,int d,int e,int f) { float result=(float)(GamePlayFormulas_GetActorWalkSpeed(a,b,e,c,d,f)+DAT_00db38b0); result=DAT_00f61098*result; return result; }
 
 }   // namespace f3m_00584710
 
@@ -5481,13 +5490,13 @@ struct CodexTwentyCopyElement {
     int unk10;
     CodexTwentyCopyElement(const CodexTwentyCopyElement&);
 };
-CodexTwentyCopyElement* __cdecl FUN_00594c10(CodexTwentyCopyElement*,CodexTwentyCopyElement*,CodexTwentyCopyElement*,std::allocator<CodexTwentyCopyElement>&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
+CodexTwentyCopyElement* __cdecl std__Uninit_copy(CodexTwentyCopyElement*,CodexTwentyCopyElement*,CodexTwentyCopyElement*,std::allocator<CodexTwentyCopyElement>&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
 struct CodexTwentyCopyOwner {
     std::allocator<CodexTwentyCopyElement> allocator;
     CodexTwentyCopyElement* FUN_00595b50(CodexTwentyCopyElement*,CodexTwentyCopyElement*,CodexTwentyCopyElement*);
 };
 CodexTwentyCopyElement* CodexTwentyCopyOwner::FUN_00595b50(CodexTwentyCopyElement* first,CodexTwentyCopyElement* last,CodexTwentyCopyElement* destination) {
-    return FUN_00594c10(first,last,destination,allocator,std::_Ptr_cat(first,destination),std::_Range_checked_iterator_tag());
+    return std__Uninit_copy(first,last,destination,allocator,std::_Ptr_cat(first,destination),std::_Range_checked_iterator_tag());
 }
 }   // namespace f3m_00595b50
 
@@ -5517,12 +5526,12 @@ FUN_005977d0::~FUN_005977d0() {
 }   // namespace f3m_005977d0
 
 // @f3 0x00594b00
-// Proposed name (inferred, medium confidence): std::_Destroy_range
+// name: inferred, medium confidence: std::_Destroy_range
 namespace f3m_00594b00 {
 struct Part594b00 { int unk00; void* buffer; int count; int capacity; void FUN_0042f0d0(); };
 extern void __stdcall FUN_00c00799(void*,unsigned,int,void (Part594b00::*)());
 struct Entry594b00 { int unk00; int unk04; int unk08; int unk0C; Part594b00 parts[3]; };
-void __stdcall FUN_00594b00(Entry594b00* first,Entry594b00* last) {
+void __stdcall std__Destroy_range_2(Entry594b00* first,Entry594b00* last) {
  while(first!=last) { FUN_00c00799(first->parts,16,3,&Part594b00::FUN_0042f0d0); ++first; }
 }
 }   // namespace f3m_00594b00
@@ -5560,11 +5569,11 @@ struct Item58e6f0 {
  void FUN_0058d760();
 };
 inline void Destroy58e6f0(Item58e6f0* first,Item58e6f0* last){while(first!=last){first->FUN_0058d760();++first;}}
-struct Heap58e6f0 {void FUN_0086ba60(void*);};extern Heap58e6f0 DAT_01090a78;
+struct Heap58e6f0 {void MemoryManager_Deallocate(void*);};extern Heap58e6f0 DAT_01090a78;
 struct Owner58e6f0 {int unk00;Item58e6f0* first;Item58e6f0* last;Item58e6f0* end;void FUN_0058e6f0();};
 // pdb: NiFloatData::CreateObject | NiFloatData.obj | tesv_win, objopen_prop, low
 void Owner58e6f0::FUN_0058e6f0() {
- if(first) {Destroy58e6f0(first,last);DAT_01090a78.FUN_0086ba60(first);}
+ if(first) {Destroy58e6f0(first,last);DAT_01090a78.MemoryManager_Deallocate(first);}
  first=0;last=0;end=0;
 }
 }
@@ -5574,18 +5583,18 @@ void Owner58e6f0::FUN_0058e6f0() {
 namespace f3m_00588090 {
 // pdb: BSFaceGenAnimationData::ClearHeadTracking | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abInstant
-struct Position5880 { float x; float y; float z; }; extern Position5880 DAT_0108ec68; struct Owner5880 { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; Position5880 position; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; bool enabled; void FUN_00588090(bool); }; void Owner5880::FUN_00588090(bool state){ position=DAT_0108ec68; enabled=state; }
+struct Position5880 { float x; float y; float z; }; extern Position5880 DAT_0108ec68; struct Owner5880 { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; Position5880 position; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; bool enabled; void BSFaceGenAnimationData_ClearHeadTracking(bool); }; void Owner5880::BSFaceGenAnimationData_ClearHeadTracking(bool state){ position=DAT_0108ec68; enabled=state; }
 }   // namespace f3m_00588090
 
 // @f3 0x00587540
 namespace f3m_00587540 {
 struct Foo {
-    unsigned char FUN_00587540(int a);
+    unsigned char BSFaceGenAnimationData_IsSpeechKeyframeListEmpty(int a);
 };
 
 // pdb: BSFaceGenAnimationData::IsSpeechKeyframeListEmpty | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeType
-unsigned char Foo::FUN_00587540(int a)
+unsigned char Foo::BSFaceGenAnimationData_IsSpeechKeyframeListEmpty(int a)
 {
     switch (a) {
     case 0:
@@ -5603,10 +5612,10 @@ unsigned char Foo::FUN_00587540(int a)
 // @f3 0x00594b70
 // Proposed name (inferred, low confidence): std::_Copy_opt
 namespace f3m_00594b70 {
-struct Part594b70 { int unk00; int unk04; int unk08; int unk0C; void FUN_005946e0(const Part594b70*); };
+struct Part594b70 { int unk00; int unk04; int unk08; int unk0C; void std_vector_OperatorAssign(const Part594b70*); };
 struct Entry594b70 { float value; Part594b70 part; };
 Entry594b70* __cdecl FUN_00594b70(Entry594b70* first,Entry594b70* last,Entry594b70* dest) {
- while(first!=last) { dest->value=first->value; dest->part.FUN_005946e0(&first->part); ++first; ++dest; }
+ while(first!=last) { dest->value=first->value; dest->part.std_vector_OperatorAssign(&first->part); ++first; ++dest; }
  return dest;
 }
 }   // namespace f3m_00594b70
@@ -5614,11 +5623,11 @@ Entry594b70* __cdecl FUN_00594b70(Entry594b70* first,Entry594b70* last,Entry594b
 // @f3 0x00584790
 extern float DAT_00f61098;
 namespace f3m_00584790 {
-float __cdecl FUN_005845b0(void*,float,int,int,int,int);
+float __cdecl GamePlayFormulas_GetActorWalkSpeed(void*,float,int,int,int,int);
 // pdb: GamePlayFormulas::GetActorSwimRunSpeed | GamePlayFormulas.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, pWeap, pArmor, abNoWeapon, abIsNpc, abOverEncumbered
-float __cdecl FUN_00584790(void* object,float input,int third,int fourth,int fifth) {
-    float adjusted=(float)(FUN_005845b0(object,input,0,third,fourth,fifth)+0.0);
+float __cdecl GamePlayFormulas_GetActorSwimRunSpeed(void* object,float input,int third,int fourth,int fifth) {
+    float adjusted=(float)(GamePlayFormulas_GetActorWalkSpeed(object,input,0,third,fourth,fifth)+0.0);
     return DAT_00f61098*adjusted;
 }
 }   // namespace f3m_00584790
@@ -5649,7 +5658,7 @@ struct CodexScopedReader {
 };
 // pdb: BSSystemFile::GetSizeOfFile | BSFaceGenModel.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apcPath, auiSize
-void* __cdecl FUN_005932b0(const char* path,CodexOutputPair* output) {
+void* __cdecl BSSystemFile_GetSizeOfFile(const char* path,CodexOutputPair* output) {
     CodexScopedReader reader(path);
     if (!reader.status) {
         reader.status=reader.FUN_00bcd0e0(output);
@@ -5663,7 +5672,7 @@ void* __cdecl FUN_005932b0(const char* path,CodexOutputPair* output) {
 
 // @f3 0x00594db0
 namespace Heap594db0 {
-struct Heap { void FUN_0086ba60(void* memory); };
+struct Heap { void MemoryManager_Deallocate(void* memory); };
 extern Heap DAT_01090a78;
 }
 
@@ -5685,7 +5694,7 @@ void FUN_00594db0_owner::FUN_00594db0() {
     if (data) {
         Destroy594db0 op;
         FUN_005944c0(data, size, this, op);
-        Heap594db0::DAT_01090a78.FUN_0086ba60(data);
+        Heap594db0::DAT_01090a78.MemoryManager_Deallocate(data);
     }
     data = 0;
     size = 0;
@@ -5721,11 +5730,11 @@ struct Cand_00589e40 {
     char pad04[8];
     float* values;
     unsigned int count;
-    bool FUN_00589e40();
+    bool BSFaceGenKeyframeMultiple_IsEmpty();
 };
 
 // pdb: BSFaceGenKeyframeMultiple::IsEmpty | BSFaceGenKeyframe.obj | fnv360_0822_retail, vtable, medium
-bool Cand_00589e40::FUN_00589e40() {
+bool Cand_00589e40::BSFaceGenKeyframeMultiple_IsEmpty() {
     unsigned int i;
     for (i = 0; i < count; i++) {
         if (v4c(i) && values[i] > 0.0f)
@@ -5893,7 +5902,7 @@ void BSFaceGenAnimationData::FUN_00586310(float time, bool expression, bool phon
 
 // @f3 0x0059c330
 namespace Heap59c330 {
-struct Heap { void FUN_0086ba60(void* memory); };
+struct Heap { void MemoryManager_Deallocate(void* memory); };
 extern Heap DAT_01090a78;
 }
 
@@ -5909,18 +5918,18 @@ struct FUN_0059c330 : Base59c330 {
     Buckets59c330 buckets;
     int unk08;
     void* unk0c;
-    void FUN_004312c0(int flag);
+    void LockFreeMap_RemoveAll(int flag);
     virtual ~FUN_0059c330();
 };
 
 // pdb: LockFreeMap<TESObjectREFR *,BSTreeNode *>::~LockFreeMap<TESObjectREFR *,BSTreeNode *> | BSTreeManager.obj | fnv360_0822_retail, call_seq, medium
 FUN_0059c330::~FUN_0059c330() {
-    FUN_004312c0(1);
+    LockFreeMap_RemoveAll(1);
     void* a = unk0c;
-    Heap59c330::DAT_01090a78.FUN_0086ba60(a);
+    Heap59c330::DAT_01090a78.MemoryManager_Deallocate(a);
     void* volatile p = buckets.data;
     void* b = p;
-    Heap59c330::DAT_01090a78.FUN_0086ba60(b);
+    Heap59c330::DAT_01090a78.MemoryManager_Deallocate(b);
 }
 
 // @f3 0x00594970
@@ -5941,17 +5950,17 @@ struct Base5814 { unsigned FUN_005550f0(int); };
 struct Actor5814 { void** table; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; Base5814* base; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; Owner5814 owner;
  bool First(){return ((bool(__thiscall*)(Actor5814*))table[134])(this);}
  bool Second(){return ((bool(__thiscall*)(Actor5814*))table[215])(this);}
- bool FUN_006f4a60();
+ bool Actor_IsAutoCalc();
 };
 // pdb: AiFormulas::CalculateDerivedHealth | AiFormulas.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apActor, afEndurance
-float __cdecl FUN_005814d0(Owner5814* owner,float score){
+float __cdecl AiFormulas_CalculateDerivedHealth(Owner5814* owner,float score){
  float result=0.0f;
  Actor5814* actor=owner?(Actor5814*)((char*)owner - offsetof(Actor5814,owner)):0;
  bool first=actor->First(); bool second=actor->Second();
  if(second) result=(DAT_00f5efc0+score)*DAT_00f5efb4;
  else if(first) result=(DAT_00f5efe4+score)*DAT_00f5efd8;
- if(actor->FUN_006f4a60() && first && !second) { Base5814* base=actor->base; result=(float)base->FUN_005550f0(0); }
+ if(actor->Actor_IsAutoCalc() && first && !second) { Base5814* base=actor->base; result=(float)base->FUN_005550f0(0); }
  else if(second && ((unsigned short(__thiscall*)(Owner5814*))actor->owner.table[10])(&actor->owner)>0) result+=(((unsigned short(__thiscall*)(Owner5814*))actor->owner.table[10])(&actor->owner)-1)*DAT_00f5efcc;
  return result;
 }
@@ -5984,10 +5993,10 @@ unsigned int Owner593400::FUN_00593400() {return values.size();}
 
 // @f3 0x0059b360
 namespace f3m_0059b360 {
-struct Owner59b3;typedef bool (__thiscall *Test59b3)(Owner59b3*,unsigned,int);struct Table59b3 {int unk00,unk04,unk08,unk0C,unk10,unk14;Test59b3 unk18;};struct Owner59b3 {Table59b3* unk00;int unk04;unsigned unk08;bool FUN_0059b360(int);};
+struct Owner59b3;typedef bool (__thiscall *Test59b3)(Owner59b3*,unsigned,int);struct Table59b3 {int unk00,unk04,unk08,unk0C,unk10,unk14;Test59b3 unk18;};struct Owner59b3 {Table59b3* unk00;int unk04;unsigned unk08;bool LockFreeMap_Remove(int);};
 // pdb: LockFreeMap<PathingRequest *,PathingTaskData *>::Remove | PathManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aData
-bool Owner59b3::FUN_0059b360(int value){bool result=false;for(unsigned i=0;i<unk08&&!result;++i)result=unk00->unk18(this,i,value);return result;}
+bool Owner59b3::LockFreeMap_Remove(int value){bool result=false;for(unsigned i=0;i<unk08&&!result;++i)result=unk00->unk18(this,i,value);return result;}
 }   // namespace f3m_0059b360
 
 // @f3 0x0058d890
@@ -6004,26 +6013,26 @@ Owner58d890* Owner58d890::FUN_0058d890() { unk00=&DAT_00dfbeb0; ((Member58d890*)
 }   // namespace f3m_0058d890
 
 // @f3 0x00588d10
-// Proposed name (inferred, medium confidence): std::_Allocate
+// name: inferred, medium confidence: std::_Allocate
 #include <new>
 namespace f3m_00588d10 {
-namespace Heap588d {struct Heap {void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;}
+namespace Heap588d {struct Heap {void* MemoryManager_Allocate(unsigned);};extern Heap DAT_01090a78;}
 struct Element588d {int unk00,unk04,unk08,unk0C;};
-Element588d* FUN_00588d10(unsigned count){if(count<=0)count=0;else if((unsigned(-1)/count)<sizeof(Element588d))throw std::bad_alloc(0);return (Element588d*)Heap588d::DAT_01090a78.FUN_0086b930(count*sizeof(Element588d));}
+Element588d* std__Allocate(unsigned count){if(count<=0)count=0;else if((unsigned(-1)/count)<sizeof(Element588d))throw std::bad_alloc(0);return (Element588d*)Heap588d::DAT_01090a78.MemoryManager_Allocate(count*sizeof(Element588d));}
 }   // namespace f3m_00588d10
 
 // @f3 0x0058c1e0
 namespace f3m_0058c1e0 {
-struct Child58c1 {void FUN_0058bb80();};struct Owner58c1 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; int unk428; int unk42C; int unk430; int unk434; int unk438; int unk43C; int unk440; int unk444; int unk448; int unk44C; int unk450; int unk454; int unk458; int unk45C; int unk460; int unk464; int unk468; int unk46C; int unk470; int unk474; int unk478; int unk47C; int unk480; int unk484; int unk488; int unk48C; int unk490; int unk494; int unk498; int unk49C; int unk4A0; int unk4A4; int unk4A8; int unk4AC; int unk4B0; int unk4B4; int unk4B8; int unk4BC; int unk4C0; int unk4C4; int unk4C8; int unk4CC; int unk4D0; int unk4D4; int unk4D8; int unk4DC; int unk4E0; int unk4E4; int unk4E8; int unk4EC; int unk4F0; int unk4F4; int unk4F8; int unk4FC; int unk500; int unk504; int unk508; int unk50C; int unk510; int unk514; int unk518; int unk51C; int unk520; int unk524; int unk528; int unk52C; int unk530; int unk534; int unk538; int unk53C; int unk540; int unk544; int unk548; int unk54C; int unk550; int unk554; int unk558; int unk55C; int unk560; int unk564; int unk568; int unk56C; int unk570; int unk574; int unk578; int unk57C; int unk580; int unk584; int unk588; int unk58C; int unk590; int unk594; int unk598; int unk59C; int unk5A0; int unk5A4; int unk5A8; int unk5AC; int unk5B0; int unk5B4; int unk5B8; int unk5BC; int unk5C0; int unk5C4; int unk5C8; int unk5CC; int unk5D0; int unk5D4; int unk5D8; int unk5DC; int unk5E0; int unk5E4; int unk5E8; int unk5EC; int unk5F0; int unk5F4; int unk5F8; int unk5FC; int unk600; int unk604; int unk608; int unk60C; int unk610; int unk614; int unk618; int unk61C; int unk620; int unk624; int unk628; int unk62C; int unk630; int unk634; int unk638; int unk63C; int unk640; int unk644; int unk648; int unk64C; int unk650; int unk654; int unk658; int unk65C; int unk660; int unk664; int unk668; int unk66C; int unk670; int unk674; int unk678; int unk67C; int unk680; int unk684; int unk688; int unk68C; int unk690; int unk694; int unk698; int unk69C; int unk6A0; int unk6A4; int unk6A8; int unk6AC; int unk6B0; int unk6B4; int unk6B8; int unk6BC; int unk6C0; int unk6C4; int unk6C8; int unk6CC; int unk6D0; int unk6D4; int unk6D8; int unk6DC; int unk6E0; int unk6E4; int unk6E8; int unk6EC; int unk6F0; int unk6F4; int unk6F8; int unk6FC; int unk700; int unk704; int unk708; int unk70C; int unk710; int unk714; int unk718; int unk71C; int unk720; int unk724; int unk728; int unk72C; int unk730; int unk734; int unk738; int unk73C; int unk740; int unk744; int unk748; int unk74C; int unk750; int unk754; int unk758; int unk75C; int unk760; int unk764; int unk768; int unk76C; int unk770; int unk774; int unk778; int unk77C; int unk780; int unk784; int unk788; int unk78C; int unk790; int unk794; int unk798; int unk79C; int unk7A0; int unk7A4; int unk7A8; int unk7AC; int unk7B0; int unk7B4; int unk7B8; int unk7BC; int unk7C0; int unk7C4; int unk7C8; int unk7CC; int unk7D0; int unk7D4; int unk7D8; int unk7DC; int unk7E0; int unk7E4; int unk7E8; int unk7EC; int unk7F0; int unk7F4; int unk7F8; int unk7FC; int unk800; int unk804; int unk808; int unk80C; int unk810; int unk814; int unk818; int unk81C; int unk820; int unk824; int unk828; int unk82C; int unk830; int unk834; int unk838; int unk83C; int unk840; int unk844; int unk848; int unk84C; int unk850; int unk854; int unk858; int unk85C; int unk860; int unk864; int unk868; int unk86C; int unk870; int unk874; int unk878; int unk87C; int unk880; int unk884; int unk888; int unk88C; int unk890; int unk894; int unk898; int unk89C; int unk8A0; int unk8A4; int unk8A8; int unk8AC; int unk8B0; int unk8B4; int unk8B8; int unk8BC; int unk8C0; int unk8C4; int unk8C8; int unk8CC; int unk8D0; int unk8D4; int unk8D8; int unk8DC; int unk8E0; int unk8E4; int unk8E8; int unk8EC; int unk8F0; int unk8F4; int unk8F8; int unk8FC; int unk900; int unk904; int unk908; int unk90C; int unk910; int unk914; int unk918; int unk91C; int unk920; int unk924; int unk928; int unk92C; int unk930; int unk934; int unk938; int unk93C; int unk940; int unk944; int unk948; int unk94C; int unk950; int unk954; int unk958; int unk95C; int unk960; int unk964; int unk968; int unk96C; int unk970; int unk974; int unk978; int unk97C; int unk980; int unk984; int unk988; int unk98C; int unk990; int unk994; int unk998; int unk99C; int unk9A0; int unk9A4; int unk9A8; int unk9AC; int unk9B0; int unk9B4; int unk9B8; int unk9BC; int unk9C0; int unk9C4; int unk9C8; int unk9CC; int unk9D0; int unk9D4; int unk9D8; int unk9DC; int unk9E0; int unk9E4; int unk9E8; int unk9EC; int unk9F0; int unk9F4; int unk9F8; int unk9FC; int unkA00; int unkA04; int unkA08; int unkA0C; int unkA10; int unkA14; int unkA18; int unkA1C; int unkA20; int unkA24; int unkA28; int unkA2C; int unkA30; int unkA34; int unkA38; int unkA3C; int unkA40; int unkA44; int unkA48; int unkA4C; int unkA50; int unkA54; int unkA58; int unkA5C; int unkA60; int unkA64; int unkA68; int unkA6C; int unkA70; int unkA74; int unkA78; int unkA7C; int unkA80; int unkA84; int unkA88; int unkA8C; int unkA90; int unkA94; int unkA98; int unkA9C; int unkAA0; int unkAA4; int unkAA8; int unkAAC; int unkAB0; int unkAB4; int unkAB8; int unkABC; int unkAC0; int unkAC4; int unkAC8; int unkACC; int unkAD0; int unkAD4; int unkAD8; int unkADC; int unkAE0; int unkAE4; int unkAE8; int unkAEC; int unkAF0; int unkAF4; int unkAF8; int unkAFC; int unkB00; int unkB04; int unkB08; int unkB0C; int unkB10; int unkB14; int unkB18; int unkB1C; int unkB20; int unkB24; int unkB28; int unkB2C; int unkB30; int unkB34; int unkB38; int unkB3C; int unkB40; int unkB44; int unkB48; int unkB4C; int unkB50; int unkB54; int unkB58; int unkB5C; int unkB60; int unkB64; int unkB68; int unkB6C; int unkB70; int unkB74; int unkB78; int unkB7C; int unkB80; int unkB84; int unkB88; int unkB8C; int unkB90; int unkB94; int unkB98; int unkB9C; int unkBA0; int unkBA4; int unkBA8; int unkBAC; int unkBB0; int unkBB4; int unkBB8; int unkBBC; int unkBC0; int unkBC4; int unkBC8; int unkBCC; int unkBD0; int unkBD4; int unkBD8; int unkBDC; int unkBE0; int unkBE4; int unkBE8; int unkBEC; int unkBF0; int unkBF4; int unkBF8; int unkBFC; int unkC00; int unkC04; int unkC08; int unkC0C; int unkC10; int unkC14; int unkC18; int unkC1C; int unkC20; int unkC24; int unkC28; int unkC2C; int unkC30; int unkC34; int unkC38; int unkC3C; int unkC40; int unkC44; int unkC48; int unkC4C; int unkC50; int unkC54; int unkC58; int unkC5C; int unkC60; int unkC64; int unkC68; int unkC6C; int unkC70; int unkC74; int unkC78; int unkC7C; int unkC80; int unkC84; int unkC88; int unkC8C; int unkC90; int unkC94; int unkC98; int unkC9C; int unkCA0; int unkCA4; int unkCA8; int unkCAC; int unkCB0; int unkCB4; int unkCB8; int unkCBC; int unkCC0; int unkCC4; int unkCC8; int unkCCC; int unkCD0; int unkCD4; int unkCD8; int unkCDC; int unkCE0; int unkCE4; int unkCE8; int unkCEC; int unkCF0; int unkCF4; int unkCF8; int unkCFC; int unkD00; int unkD04; int unkD08; int unkD0C; int unkD10; int unkD14; int unkD18; int unkD1C; int unkD20; int unkD24; int unkD28; int unkD2C; int unkD30; int unkD34; int unkD38; int unkD3C; int unkD40; int unkD44; int unkD48; int unkD4C; int unkD50; int unkD54; int unkD58; int unkD5C; int unkD60; int unkD64; int unkD68; int unkD6C; int unkD70; int unkD74; int unkD78; int unkD7C; int unkD80; int unkD84; int unkD88; int unkD8C; int unkD90; int unkD94; int unkD98; int unkD9C; int unkDA0; int unkDA4; int unkDA8; Child58c1* unkDAC;};extern Owner58c1* DAT_01073a08;
+struct Child58c1 {void BSFaceGenModelMap_RemoveAllUnusedModels();};struct Owner58c1 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; int unk428; int unk42C; int unk430; int unk434; int unk438; int unk43C; int unk440; int unk444; int unk448; int unk44C; int unk450; int unk454; int unk458; int unk45C; int unk460; int unk464; int unk468; int unk46C; int unk470; int unk474; int unk478; int unk47C; int unk480; int unk484; int unk488; int unk48C; int unk490; int unk494; int unk498; int unk49C; int unk4A0; int unk4A4; int unk4A8; int unk4AC; int unk4B0; int unk4B4; int unk4B8; int unk4BC; int unk4C0; int unk4C4; int unk4C8; int unk4CC; int unk4D0; int unk4D4; int unk4D8; int unk4DC; int unk4E0; int unk4E4; int unk4E8; int unk4EC; int unk4F0; int unk4F4; int unk4F8; int unk4FC; int unk500; int unk504; int unk508; int unk50C; int unk510; int unk514; int unk518; int unk51C; int unk520; int unk524; int unk528; int unk52C; int unk530; int unk534; int unk538; int unk53C; int unk540; int unk544; int unk548; int unk54C; int unk550; int unk554; int unk558; int unk55C; int unk560; int unk564; int unk568; int unk56C; int unk570; int unk574; int unk578; int unk57C; int unk580; int unk584; int unk588; int unk58C; int unk590; int unk594; int unk598; int unk59C; int unk5A0; int unk5A4; int unk5A8; int unk5AC; int unk5B0; int unk5B4; int unk5B8; int unk5BC; int unk5C0; int unk5C4; int unk5C8; int unk5CC; int unk5D0; int unk5D4; int unk5D8; int unk5DC; int unk5E0; int unk5E4; int unk5E8; int unk5EC; int unk5F0; int unk5F4; int unk5F8; int unk5FC; int unk600; int unk604; int unk608; int unk60C; int unk610; int unk614; int unk618; int unk61C; int unk620; int unk624; int unk628; int unk62C; int unk630; int unk634; int unk638; int unk63C; int unk640; int unk644; int unk648; int unk64C; int unk650; int unk654; int unk658; int unk65C; int unk660; int unk664; int unk668; int unk66C; int unk670; int unk674; int unk678; int unk67C; int unk680; int unk684; int unk688; int unk68C; int unk690; int unk694; int unk698; int unk69C; int unk6A0; int unk6A4; int unk6A8; int unk6AC; int unk6B0; int unk6B4; int unk6B8; int unk6BC; int unk6C0; int unk6C4; int unk6C8; int unk6CC; int unk6D0; int unk6D4; int unk6D8; int unk6DC; int unk6E0; int unk6E4; int unk6E8; int unk6EC; int unk6F0; int unk6F4; int unk6F8; int unk6FC; int unk700; int unk704; int unk708; int unk70C; int unk710; int unk714; int unk718; int unk71C; int unk720; int unk724; int unk728; int unk72C; int unk730; int unk734; int unk738; int unk73C; int unk740; int unk744; int unk748; int unk74C; int unk750; int unk754; int unk758; int unk75C; int unk760; int unk764; int unk768; int unk76C; int unk770; int unk774; int unk778; int unk77C; int unk780; int unk784; int unk788; int unk78C; int unk790; int unk794; int unk798; int unk79C; int unk7A0; int unk7A4; int unk7A8; int unk7AC; int unk7B0; int unk7B4; int unk7B8; int unk7BC; int unk7C0; int unk7C4; int unk7C8; int unk7CC; int unk7D0; int unk7D4; int unk7D8; int unk7DC; int unk7E0; int unk7E4; int unk7E8; int unk7EC; int unk7F0; int unk7F4; int unk7F8; int unk7FC; int unk800; int unk804; int unk808; int unk80C; int unk810; int unk814; int unk818; int unk81C; int unk820; int unk824; int unk828; int unk82C; int unk830; int unk834; int unk838; int unk83C; int unk840; int unk844; int unk848; int unk84C; int unk850; int unk854; int unk858; int unk85C; int unk860; int unk864; int unk868; int unk86C; int unk870; int unk874; int unk878; int unk87C; int unk880; int unk884; int unk888; int unk88C; int unk890; int unk894; int unk898; int unk89C; int unk8A0; int unk8A4; int unk8A8; int unk8AC; int unk8B0; int unk8B4; int unk8B8; int unk8BC; int unk8C0; int unk8C4; int unk8C8; int unk8CC; int unk8D0; int unk8D4; int unk8D8; int unk8DC; int unk8E0; int unk8E4; int unk8E8; int unk8EC; int unk8F0; int unk8F4; int unk8F8; int unk8FC; int unk900; int unk904; int unk908; int unk90C; int unk910; int unk914; int unk918; int unk91C; int unk920; int unk924; int unk928; int unk92C; int unk930; int unk934; int unk938; int unk93C; int unk940; int unk944; int unk948; int unk94C; int unk950; int unk954; int unk958; int unk95C; int unk960; int unk964; int unk968; int unk96C; int unk970; int unk974; int unk978; int unk97C; int unk980; int unk984; int unk988; int unk98C; int unk990; int unk994; int unk998; int unk99C; int unk9A0; int unk9A4; int unk9A8; int unk9AC; int unk9B0; int unk9B4; int unk9B8; int unk9BC; int unk9C0; int unk9C4; int unk9C8; int unk9CC; int unk9D0; int unk9D4; int unk9D8; int unk9DC; int unk9E0; int unk9E4; int unk9E8; int unk9EC; int unk9F0; int unk9F4; int unk9F8; int unk9FC; int unkA00; int unkA04; int unkA08; int unkA0C; int unkA10; int unkA14; int unkA18; int unkA1C; int unkA20; int unkA24; int unkA28; int unkA2C; int unkA30; int unkA34; int unkA38; int unkA3C; int unkA40; int unkA44; int unkA48; int unkA4C; int unkA50; int unkA54; int unkA58; int unkA5C; int unkA60; int unkA64; int unkA68; int unkA6C; int unkA70; int unkA74; int unkA78; int unkA7C; int unkA80; int unkA84; int unkA88; int unkA8C; int unkA90; int unkA94; int unkA98; int unkA9C; int unkAA0; int unkAA4; int unkAA8; int unkAAC; int unkAB0; int unkAB4; int unkAB8; int unkABC; int unkAC0; int unkAC4; int unkAC8; int unkACC; int unkAD0; int unkAD4; int unkAD8; int unkADC; int unkAE0; int unkAE4; int unkAE8; int unkAEC; int unkAF0; int unkAF4; int unkAF8; int unkAFC; int unkB00; int unkB04; int unkB08; int unkB0C; int unkB10; int unkB14; int unkB18; int unkB1C; int unkB20; int unkB24; int unkB28; int unkB2C; int unkB30; int unkB34; int unkB38; int unkB3C; int unkB40; int unkB44; int unkB48; int unkB4C; int unkB50; int unkB54; int unkB58; int unkB5C; int unkB60; int unkB64; int unkB68; int unkB6C; int unkB70; int unkB74; int unkB78; int unkB7C; int unkB80; int unkB84; int unkB88; int unkB8C; int unkB90; int unkB94; int unkB98; int unkB9C; int unkBA0; int unkBA4; int unkBA8; int unkBAC; int unkBB0; int unkBB4; int unkBB8; int unkBBC; int unkBC0; int unkBC4; int unkBC8; int unkBCC; int unkBD0; int unkBD4; int unkBD8; int unkBDC; int unkBE0; int unkBE4; int unkBE8; int unkBEC; int unkBF0; int unkBF4; int unkBF8; int unkBFC; int unkC00; int unkC04; int unkC08; int unkC0C; int unkC10; int unkC14; int unkC18; int unkC1C; int unkC20; int unkC24; int unkC28; int unkC2C; int unkC30; int unkC34; int unkC38; int unkC3C; int unkC40; int unkC44; int unkC48; int unkC4C; int unkC50; int unkC54; int unkC58; int unkC5C; int unkC60; int unkC64; int unkC68; int unkC6C; int unkC70; int unkC74; int unkC78; int unkC7C; int unkC80; int unkC84; int unkC88; int unkC8C; int unkC90; int unkC94; int unkC98; int unkC9C; int unkCA0; int unkCA4; int unkCA8; int unkCAC; int unkCB0; int unkCB4; int unkCB8; int unkCBC; int unkCC0; int unkCC4; int unkCC8; int unkCCC; int unkCD0; int unkCD4; int unkCD8; int unkCDC; int unkCE0; int unkCE4; int unkCE8; int unkCEC; int unkCF0; int unkCF4; int unkCF8; int unkCFC; int unkD00; int unkD04; int unkD08; int unkD0C; int unkD10; int unkD14; int unkD18; int unkD1C; int unkD20; int unkD24; int unkD28; int unkD2C; int unkD30; int unkD34; int unkD38; int unkD3C; int unkD40; int unkD44; int unkD48; int unkD4C; int unkD50; int unkD54; int unkD58; int unkD5C; int unkD60; int unkD64; int unkD68; int unkD6C; int unkD70; int unkD74; int unkD78; int unkD7C; int unkD80; int unkD84; int unkD88; int unkD8C; int unkD90; int unkD94; int unkD98; int unkD9C; int unkDA0; int unkDA4; int unkDA8; Child58c1* unkDAC;};extern Owner58c1* DAT_01073a08;
 // pdb: BSFaceGenManager::ClearModelCache | BSFaceGenManager.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
-void BSFaceGenManager_ClearModelCache(){if(DAT_01073a08&&DAT_01073a08->unkDAC)DAT_01073a08->unkDAC->FUN_0058bb80();}
+void BSFaceGenManager_ClearModelCache(){if(DAT_01073a08&&DAT_01073a08->unkDAC)DAT_01073a08->unkDAC->BSFaceGenModelMap_RemoveAllUnusedModels();}
 }   // namespace f3m_0058c1e0
 
 // @f3 0x0059fb90
 namespace f3m_0059fb90 {
 // pdb: BSTreeNode::SetVisibilityForBranches | BSTreeNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abVisible
-struct Object59FB { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; unsigned flags; }; struct Owner59FB {void** table; bool FUN_0059fb90(bool);}; bool Owner59FB::FUN_0059fb90(bool enabled){Object59FB* object=((Object59FB*(__thiscall*)(Owner59FB*))table[65])(this);if(!object)return false;if(!enabled){object->flags|=1;return true;}object->flags&=~1u;return true;}
+struct Object59FB { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; unsigned flags; }; struct Owner59FB {void** table; bool BSTreeNode_SetVisibilityForBranches(bool);}; bool Owner59FB::BSTreeNode_SetVisibilityForBranches(bool enabled){Object59FB* object=((Object59FB*(__thiscall*)(Owner59FB*))table[65])(this);if(!object)return false;if(!enabled){object->flags|=1;return true;}object->flags&=~1u;return true;}
 }   // namespace f3m_0059fb90
 
 // @f3 0x00593440
@@ -6117,7 +6126,7 @@ struct ActorV {
     virtual float v43(int);
 };
 struct Helper97740 {
-    void FUN_00597740(int, int, Actor*, int, float);
+    void BSFaceGenMorphDataHead_ApplyMorph(int, int, Actor*, int, float);
 };
 // pdb: BSFaceGenNiNode::ApplyFacialCustomMorphs | BSFaceGenNiNode.obj | fnv360_0822_retail, call_gap_sim, low, conflict (skyrim: BSTArray<unsigned char,class BSTSmallArrayHeapAllocator<4> >::ConstructItems<unsigned char const &>)
 // pdb params: arObjData
@@ -6131,7 +6140,7 @@ void Owner::FUN_005995f0(Context* ctx)
         FUN_0058ae60(ctx->actor, &ctx->data);
         ctx->loaded = true;
     }
-    reinterpret_cast<Helper97740*>(ctx->helper)->FUN_00597740(3, 0, ctx->actor, (int)ctx->keyword, value);
+    reinterpret_cast<Helper97740*>(ctx->helper)->BSFaceGenMorphDataHead_ApplyMorph(3, 0, ctx->actor, (int)ctx->keyword, value);
 }
 }
 
@@ -6173,20 +6182,20 @@ namespace f3m_005819b0 {
 struct Owner5819 {void** table;};
 // pdb: AiFormulas::AVDeriveUnarmedDamage | AiFormulas.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, aiWhich
-float __cdecl FUN_005819b0(Owner5819* owner,unsigned selector){float result=0.0f;if(selector==0x38)result=((float(__thiscall*)(Owner5819*,int))owner->table[3])(owner,0x2d)*DAT_00f5f194+DAT_00f5f1a0;return result;}
+float __cdecl AiFormulas_AVDeriveUnarmedDamage(Owner5819* owner,unsigned selector){float result=0.0f;if(selector==0x38)result=((float(__thiscall*)(Owner5819*,int))owner->table[3])(owner,0x2d)*DAT_00f5f194+DAT_00f5f1a0;return result;}
 }   // namespace f3m_005819b0
 
 // @f3 0x00580be0
 namespace f3m_00580be0 {
-struct Random580be0 {unsigned int FUN_0086c4b0(int);};
+struct Random580be0 {unsigned int BSRandom_UnsignedInt(int);};
 Random580be0* __cdecl FUN_0044a2d0();
 inline float Wrap580be0(float value) {float wrapped=(float)(value-24.0);if(wrapped>=0.0f) return wrapped;return value;}
 // pdb: AiFormulas::RandomHour | AiFormulas.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: afMin, afMax
-float __cdecl FUN_00580be0(float first,float second) {
+float __cdecl AiFormulas_RandomHour(float first,float second) {
  double upper=first>second ? second+24.0 : second;
  Random580be0* generator=FUN_0044a2d0();
- unsigned int random=generator->FUN_0086c4b0(-1);
+ unsigned int random=generator->BSRandom_UnsignedInt(-1);
  float value=(float)(first+(float)random*((float)upper-first)*2.3283064365386963e-10);
  if((float)(value-24.0)>=0.0f) return Wrap580be0(value);
  return value;
@@ -6196,7 +6205,7 @@ float __cdecl FUN_00580be0(float first,float second) {
 
 // @f3 0x00596610
 namespace f3m_00596610 {
-namespace heap596610 {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
+namespace heap596610 {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}
 struct Data596610 {void FUN_00595d30();};
 struct State596610 {int unk00;int unk04;Data596610* data;int unk0C;int unk10;int unk14;int unk18;int unk1C;unsigned int count;};
 struct Owner596610 {int unk00;int unk04;State596610* state;bool FUN_00596610();};
@@ -6208,7 +6217,7 @@ bool Owner596610::FUN_00596610() {
  if(data) {
  if(local->count==0) {
  data->FUN_00595d30();
- heap596610::DAT_01090a78.FUN_0086ba60(data);
+ heap596610::DAT_01090a78.MemoryManager_Deallocate(data);
  state->data=0;
  } else return false;
  }
@@ -6221,7 +6230,7 @@ bool Owner596610::FUN_00596610() {
 namespace f3m_00585810 {
 // pdb: MagicFormulas::GetMagicTargetResistance | MagicFormulas.obj | fnv360_0822_retail, objrun, medium
 // pdb params: afTargetMagicTypeResistance, afTargetEffectResistance
-float FUN_00585810(float a, float b) {
+float MagicFormulas_GetMagicTargetResistance(float a, float b) {
     if (a >= 100.0) {
         return 0.0f;
     }
@@ -6264,7 +6273,7 @@ struct CodexDestroyVector {
 void CodexDestroyVector::FUN_00594e00() {
     if (begin) {
         CodexDestroyRange(begin,end);
-        Helpers452::DAT_01090a78.FUN_0086ba60(begin);
+        Helpers452::DAT_01090a78.MemoryManager_Deallocate(begin);
     }
     begin=0;
     end=0;
@@ -6273,8 +6282,8 @@ void CodexDestroyVector::FUN_00594e00() {
 }   // namespace f3m_00594e00
 
 // @f3 0x00593470
-// Proposed name (inferred, medium confidence): std::_Allocate
-// FUN_00593470: allocator for an array of 12-byte elements (std::_Allocate).
+// name: inferred, medium confidence: std::_Allocate
+// std__Allocate_4: allocator for an array of 12-byte elements (std::_Allocate).
 //   if (count <= 0) count = 0;
 //   else if (0xFFFFFFFF / count < 12) throw std::bad_alloc();
 //   return _g_memoryManager.RawAllocate(count * 12);
@@ -6301,7 +6310,7 @@ __declspec(noreturn) void __stdcall FUN_00c01e9b(ExceptionObject* object, void* 
 extern char DAT_00db774c;
 extern char DAT_00ef3668;
 
-void* FUN_00593470(unsigned int count)
+void* std__Allocate_4(unsigned int count)
 {
     if (count <= 0)
         count = 0;
@@ -6327,6 +6336,7 @@ void Owner581b70::FUN_00581b70() {vtable=&DAT_00de8124;if(data){DAT_00de812c(thi
 }   // namespace f3m_00581b70
 
 // @f3 0x0059a280
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0059a280 {
 namespace f3m_0059a280 {
 class NiUpdateData;
@@ -6340,25 +6350,26 @@ public:
 };
 
 struct BSFaceGenNiNode : public NiNode {
-    void FUN_00599f90(NiUpdateData& data);
-    void FUN_0059a280(NiUpdateData& data, unsigned int flags);
+    void BSFaceGenNiNode_UpdateMorphing(NiUpdateData& data);
+    void BSFaceGenNiNode_UpdateDownwardPass(NiUpdateData& data, unsigned int flags);
 };
 
 // pdb: BSFaceGenNiNode::UpdateDownwardPass | BSFaceGenNiNode.obj | fnv360_0822_debug, vtable, low, conflict (skyrim: BSDamageStage::UpdateDownwardPass)
 // pdb params: UpdateData, uFlags
-void BSFaceGenNiNode::FUN_0059a280(NiUpdateData& data, unsigned int flags)
+void BSFaceGenNiNode::BSFaceGenNiNode_UpdateDownwardPass(NiUpdateData& data, unsigned int flags)
 {
     if (!(flags30 & 1))
-        FUN_00599f90(data);
+        BSFaceGenNiNode_UpdateMorphing(data);
     NiNode::UpdateDownwardPass(data, flags);
 }
 }
 }   // namespace f3m_0059a280
 
 // @f3 0x0059c550
+// name: medium confidence, the symbol link and a separate reading agree
 extern void* DAT_00db7534;
 namespace f3m_0059c550 {
-// FUN_0059c550 - factory: allocates a 0x1c-byte object, constructs it (base ctor
+// BSTreeModel_CreateAlphaProperty - factory: allocates a 0x1c-byte object, constructs it (base ctor
 // 0x824e90, own vtable 0xdb7534), then sets two flag fields and returns it.
 
 void* __cdecl NiAllocBlock(unsigned int);
@@ -6387,7 +6398,7 @@ struct X : Base {
 };
 
 // pdb: BSTreeModel::CreateAlphaProperty | BSTreeModel.obj | fnv360_0822_retail, call_dedup, low
-X* FUN_0059c550() {
+X* BSTreeModel_CreateAlphaProperty() {
     X* p = new X;
     p->f18 = (unsigned short)((p->f18 & 0xf3fe) | 0x1200);
     p->f1a = 0x54;
@@ -6456,8 +6467,8 @@ namespace f3m_00594a10 {
 struct Element594a10 {unsigned short unk00;unsigned short unk02;unsigned short unk04;};
 struct Member594a10 {
  int unk00;Element594a10* begin;Element594a10* end;Element594a10* capacity;
- void FUN_005946e0(const Member594a10*);
- Member594a10& operator=(const Member594a10& other) {FUN_005946e0(&other);return *this;}
+ void std_vector_OperatorAssign(const Member594a10*);
+ Member594a10& operator=(const Member594a10& other) {std_vector_OperatorAssign(&other);return *this;}
 };
 struct Record594a10 {float value;Member594a10 member;};
 Record594a10* __cdecl FUN_00594a10(Record594a10* first,Record594a10* last,Record594a10* out) {
@@ -6467,14 +6478,14 @@ Record594a10* __cdecl FUN_00594a10(Record594a10* first,Record594a10* last,Record
 }   // namespace f3m_00594a10
 
 // @f3 0x005815d0
-// Proposed name (inferred, medium confidence): AiFormulas::AVDeriveActionPoints
+// name: inferred, medium confidence: AiFormulas::AVDeriveActionPoints
 extern float flt_00f5effc;
 extern float flt_00f5f008;
 namespace f3m_005815d0 {
 struct Actor350 { float FUN_005a28e0(unsigned int value); };
 
 
-float __cdecl FUN_005815d0(Actor350* actor) {
+float __cdecl AiFormulas_AVDeriveActionPoints(Actor350* actor) {
     float value = actor->FUN_005a28e0(0xa) * flt_00f5effc + flt_00f5f008;
     return value;
 }
@@ -6503,11 +6514,11 @@ struct FUN_00589ea0_cls {
     char pad00[0xc];
     float* values;
     unsigned int count;
-    bool FUN_00589ea0();
+    bool BSFaceGenKeyframeMultiple_IsTargetAvailable();
 };
 
 // pdb: BSFaceGenKeyframeMultiple::IsTargetAvailable | BSFaceGenKeyframe.obj | fnv360_0822_retail, vtable, medium
-bool FUN_00589ea0_cls::FUN_00589ea0() {
+bool FUN_00589ea0_cls::BSFaceGenKeyframeMultiple_IsTargetAvailable() {
     for (unsigned int i = 0; i < count; ++i) {
         float v = values[i];
         if (!(v < 0.0f) && !(v > 1.0f) && v > 0.0f) {
@@ -6523,7 +6534,7 @@ namespace f3m_00581950 {
 struct Object5819 {float FUN_005a28e0(int);};extern const float DAT_00f5f188,DAT_00f5f17c,DAT_00f5f170,DAT_00f5f164;
 // pdb: AiFormulas::AVDeriveResistance | AiFormulas.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, aiWhich
-float FUN_00581950(Object5819* object,int type){float result=0.0f;switch(type){case 19:result=(object->FUN_005a28e0(7)+DAT_00f5f170)*DAT_00f5f164;break;case 20:result=(object->FUN_005a28e0(7)+DAT_00f5f188)*DAT_00f5f17c;break;}return result;}
+float AiFormulas_AVDeriveResistance(Object5819* object,int type){float result=0.0f;switch(type){case 19:result=(object->FUN_005a28e0(7)+DAT_00f5f170)*DAT_00f5f164;break;case 20:result=(object->FUN_005a28e0(7)+DAT_00f5f188)*DAT_00f5f17c;break;}return result;}
 }   // namespace f3m_00581950
 
 // @f3 0x00586c30
@@ -6597,10 +6608,10 @@ struct Operations {
  void (__thiscall* first)(DispatchOwner*,int,int,int,int);
  void (__thiscall* second)(DispatchOwner*,int,int,int,int);
 };
-struct DispatchOwner { Operations* operations; void FUN_00586c30(int a,int b,int c,int d); };
+struct DispatchOwner { Operations* operations; void BSFaceGenAnimationData_ClearKeyframeLists(int a,int b,int c,int d); };
 // pdb: BSFaceGenAnimationData::ClearKeyframeLists | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abClearExpression, abClearPhonemes, abClearModifiers, abClearCustomMorphs
-void DispatchOwner::FUN_00586c30(int a,int b,int c,int d) { operations->first(this,a,b,c,d); operations->second(this,a,b,c,d); }
+void DispatchOwner::BSFaceGenAnimationData_ClearKeyframeLists(int a,int b,int c,int d) { operations->first(this,a,b,c,d); operations->second(this,a,b,c,d); }
 
 }   // namespace f3m_00586c30
 
@@ -6609,12 +6620,12 @@ namespace f3m_00587f70 {
 struct FUN_00587f70_cls {
     char pad00[0xd4];
     float* values;
-    void FUN_00587f70(int index, float value);
+    void BSFaceGenAnimationData_SetPhonemeValue(int index, float value);
 };
 
 // pdb: BSFaceGenAnimationData::SetPhonemeValue | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aePhoneme, afValue
-void FUN_00587f70_cls::FUN_00587f70(int index, float value) {
+void FUN_00587f70_cls::BSFaceGenAnimationData_SetPhonemeValue(int index, float value) {
     if (index < 16) {
         values[index] = value;
     }
@@ -6636,8 +6647,8 @@ struct FUN_0058a210 {
     FUN_0058a210(BS_FACEGEN_MORPH_TYPE, unsigned int);
     void FUN_0058a380();
     ~FUN_0058a210() { FUN_0058a380(); }
-    bool FUN_00589a40(float);
-    bool FUN_0058a730(NiTPointerList<BSFaceGenKeyframe*>*);
+    bool BSFaceGenKeyframe_SetTime(float);
+    bool BSFaceGenKeyframeMultiple_AddToList(NiTPointerList<BSFaceGenKeyframe*>*);
 };
 struct BSFaceGenAnimationData {
     unsigned int unk000;
@@ -6741,12 +6752,12 @@ struct BSFaceGenAnimationData {
     unsigned int unk188;
     unsigned char unk18C, unk18D;
     bool dead;
-    void FUN_00586b20(BS_FACEGEN_MORPH_TYPE, float, bool);
+    void AddSpeechEmptyKeyframe(BS_FACEGEN_MORPH_TYPE, float, bool);
 };
 // @fnv 0x0064ad20
 // pdb: BSFaceGenAnimationData::AddSpeechEmptyKeyframe | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeType, afTime, abForceZero
-void BSFaceGenAnimationData::FUN_00586b20(BS_FACEGEN_MORPH_TYPE type, float time, bool unused)
+void BSFaceGenAnimationData::AddSpeechEmptyKeyframe(BS_FACEGEN_MORPH_TYPE type, float time, bool unused)
 {
     if (dead)
         return;
@@ -6754,20 +6765,20 @@ void BSFaceGenAnimationData::FUN_00586b20(BS_FACEGEN_MORPH_TYPE type, float time
     {
     case PHONEME: {
         FUN_0058a210 frame(PHONEME, 16);
-        frame.FUN_00589a40(time);
-        frame.FUN_0058a730((NiTPointerList<BSFaceGenKeyframe*>*)((char*)this + 0xbc));
+        frame.BSFaceGenKeyframe_SetTime(time);
+        frame.BSFaceGenKeyframeMultiple_AddToList((NiTPointerList<BSFaceGenKeyframe*>*)((char*)this + 0xbc));
         break;
     }
     case MODIFIER: {
         FUN_0058a210 frame(MODIFIER, 17);
-        frame.FUN_00589a40(time);
-        frame.FUN_0058a730((NiTPointerList<BSFaceGenKeyframe*>*)((char*)this + 0x88));
+        frame.BSFaceGenKeyframe_SetTime(time);
+        frame.BSFaceGenKeyframeMultiple_AddToList((NiTPointerList<BSFaceGenKeyframe*>*)((char*)this + 0x88));
         break;
     }
     case CUSTOM: {
         FUN_0058a210 frame(CUSTOM, 1);
-        frame.FUN_00589a40(time);
-        frame.FUN_0058a730((NiTPointerList<BSFaceGenKeyframe*>*)((char*)this + 0xf0));
+        frame.BSFaceGenKeyframe_SetTime(time);
+        frame.BSFaceGenKeyframeMultiple_AddToList((NiTPointerList<BSFaceGenKeyframe*>*)((char*)this + 0xf0));
         break;
     }
     }
@@ -6779,12 +6790,12 @@ void BSFaceGenAnimationData::FUN_00586b20(BS_FACEGEN_MORPH_TYPE type, float time
 // @f3 0x0058c5b0
 namespace f3m_0058c5b0 {
 namespace PathC5B0 {
-struct Text { char* data; unsigned length; bool FUN_004019c0(const char*,unsigned); };
+struct Text { char* data; unsigned length; bool BSStringT_Set(const char*,unsigned); };
 extern int __cdecl FUN_00c007fc(char*,unsigned,const char*); extern char* __cdecl FUN_00c010d0(char*,int);
 extern int __cdecl FUN_00403230(char*,unsigned,const char*,...); extern const char DAT_00dfbe84[];
 // pdb: BSFaceGenManager::GetAsEGTFile | BSFaceGenManager.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aOutFilename, apModel
-char* FUN_0058c5b0(Text* output,const char* input) { char path[260]; char formatted[260]; if(!input) return 0; FUN_00c007fc(path,260,input); char* separator=FUN_00c010d0(path,'.'); if(!separator) return 0; *separator=0; FUN_00403230(formatted,260,DAT_00dfbe84,path); output->FUN_004019c0(formatted,0); return output->data; }
+char* BSFaceGenManager_GetAsEGTFile(Text* output,const char* input) { char path[260]; char formatted[260]; if(!input) return 0; FUN_00c007fc(path,260,input); char* separator=FUN_00c010d0(path,'.'); if(!separator) return 0; *separator=0; FUN_00403230(formatted,260,DAT_00dfbe84,path); output->BSStringT_Set(formatted,0); return output->data; }
 }
 }   // namespace f3m_0058c5b0
 
@@ -6794,7 +6805,7 @@ extern void* DAT_01073b5c;
 class NiRTTI;
 extern const NiRTTI DAT_01073b94;
 struct NiObject;
-NiObject* __cdecl FUN_00424d50(const NiRTTI*, NiObject*);
+NiObject* __cdecl BSFaceGenMorphData_DynamicCast(const NiRTTI*, NiObject*);
 struct ResultObject {
     virtual void* slot00();
     virtual void* slot01();
@@ -6838,7 +6849,7 @@ struct ResultObject {
 };
 // pdb: BSFaceGenManager::GetFaceGenMorphDataHair | BSFaceGenManager.obj | fnv360_0822_debug, udata, medium
 // pdb params: apGeom
-NiObject* FUN_0058ae00(f3m_00599c30::Actor* actor)
+NiObject* BSFaceGenManager_GetFaceGenMorphDataHair(f3m_00599c30::Actor* actor)
 {
     if (!actor) goto failed;
     ResultObject* result = (ResultObject*)actor->FUN_00824a50(DAT_01073b5c);
@@ -6847,7 +6858,7 @@ NiObject* FUN_0058ae00(f3m_00599c30::Actor* actor)
     ResultObject* object = (ResultObject*)result->slot37();
     object = object->FUN_0058ac70();
     if (!object) goto failed;
-    return FUN_00424d50(&DAT_01073b94, (NiObject*)object);
+    return BSFaceGenMorphData_DynamicCast(&DAT_01073b94, (NiObject*)object);
 failed:
     return 0;
 }
@@ -6882,28 +6893,29 @@ int FUN_00585790(float value) {
 }   // namespace f3m_00585790
 
 // @f3 0x005941e0
-// Proposed name (inferred, medium confidence): std::vector::erase
+// name: inferred, medium confidence: std::vector::erase
 #include <vector>
 struct Triple41E0 { unsigned short a,b,c; };
 namespace std {
 template<> __forceinline vector<Triple41E0>::iterator vector<Triple41E0>::erase(iterator first,iterator last) { if(first!=last) { pointer result=stdext::unchecked_copy(last._Myptr,_Mylast,first._Myptr); _Destroy(result,_Mylast); _Mylast=result; } return first; }
 }
-struct Vector41E0 { std::vector<Triple41E0> values; std::vector<Triple41E0>::iterator FUN_005941e0(std::vector<Triple41E0>::iterator first,std::vector<Triple41E0>::iterator last); };
-std::vector<Triple41E0>::iterator Vector41E0::FUN_005941e0(std::vector<Triple41E0>::iterator first,std::vector<Triple41E0>::iterator last) { return values.erase(first,last); }
+struct Vector41E0 { std::vector<Triple41E0> values; std::vector<Triple41E0>::iterator std_vector_erase_2(std::vector<Triple41E0>::iterator first,std::vector<Triple41E0>::iterator last); };
+std::vector<Triple41E0>::iterator Vector41E0::std_vector_erase_2(std::vector<Triple41E0>::iterator first,std::vector<Triple41E0>::iterator last) { return values.erase(first,last); }
 
 // @f3 0x00583840
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace f3m_00583840 {
 // pdb: CombatFormulas::CalcExplosionDamageDistance | CombatFormulas.obj | fnv360_0822_retail, call_gap, low
 // pdb params: afExplosionRadius, afBaseExplosionDamage, afActualDamage
-float FUN_00583840(float amplitude,float radius,float distance) { float factor=distance/radius; if(factor>1) return 0; factor=1-factor; if(factor<0) factor=0; else factor=sqrtf(factor)*amplitude; return factor; }
+float CombatFormulas_CalcExplosionDamageDistance(float amplitude,float radius,float distance) { float factor=distance/radius; if(factor>1) return 0; factor=1-factor; if(factor<0) factor=0; else factor=sqrtf(factor)*amplitude; return factor; }
 }   // namespace f3m_00583840
 
 // @f3 0x00585210
 namespace f3m_00585210 {
 // pdb: GamePlayFormulas::CalculateToolResistance | GamePlayFormulas.obj | fnv360_0822_retail, objrun, medium
 // pdb params: afResistanceTime, afMagnitude, afMouseScalar, afInjuryPercent, afPainPercent, aiMedicineSkill
-void FUN_00585210(float* first,float* second,float* third,float x,float y,int n){float value=(float)n;float output=(float)((value/(100.0))*(0.69999998807907104)+(1.0-x)*(0.20000000298023224)+(1.0-y)*(0.10000000149011612));*first=output;*second=(float)((((100.0)-value)/(100.0))*(0.69999998807907104)+x*(0.20000000298023224)+y*(0.10000000149011612));*third=output;}
+void GamePlayFormulas_CalculateToolResistance(float* first,float* second,float* third,float x,float y,int n){float value=(float)n;float output=(float)((value/(100.0))*(0.69999998807907104)+(1.0-x)*(0.20000000298023224)+(1.0-y)*(0.10000000149011612));*first=output;*second=(float)((((100.0)-value)/(100.0))*(0.69999998807907104)+x*(0.20000000298023224)+y*(0.10000000149011612));*third=output;}
 }   // namespace f3m_00585210
 
 // @f3 0x00581b10
@@ -6920,14 +6932,14 @@ public:
     virtual void Unk07();
     virtual float GetActorValue(int actorValue);
 };
-float FUN_005a26d0(int actorValue, float value);
-void FUN_005814d0(ActorValueOwner581b10* owner, float value);
+float ActorValue_ClampActorValue(int actorValue, float value);
+void AiFormulas_CalculateDerivedHealth(ActorValueOwner581b10* owner, float value);
 // pdb: AiFormulas::AVDeriveHealth | AiFormulas.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor, aiWhich
 void FUN_00581b10(ActorValueOwner581b10* owner) {
     float value = owner->GetActorValue(7);
-    float scaled = FUN_005a26d0(7, value);
-    FUN_005814d0(owner, scaled);
+    float scaled = ActorValue_ClampActorValue(7, value);
+    AiFormulas_CalculateDerivedHealth(owner, scaled);
 }
 }   // namespace f3m_00581b10
 
@@ -6940,27 +6952,27 @@ float FUN_00585060(float value){if(value>DAT_00f622c8)return 0.0f;value=1.0f-val
 
 // @f3 0x005992d0
 namespace f3m_005992d0 {
-struct Provider5992;typedef float (__thiscall *Weight5992)(Provider5992*,int);struct ProviderTable5992 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; Weight5992 unk94;};struct Provider5992 {ProviderTable5992* unk00;};struct Owner5992;typedef Provider5992* (__thiscall *Get5992)(Owner5992*);struct Table5992 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; Get5992 unk100;};struct Receiver5992 {void FUN_00597740(int,int,void*,unsigned,float);};struct Vector5992 {float unk00,unk04,unk08;};struct Payload5992 {void* unk00;Vector5992 unk04;Receiver5992* unk10;unsigned unk14;int unk18;bool unk1C;};extern void __cdecl FUN_0058ae60(void*,Vector5992*);struct Owner5992 {Table5992* unk00;void FUN_005992d0(Payload5992*);};
+struct Provider5992;typedef float (__thiscall *Weight5992)(Provider5992*,int);struct ProviderTable5992 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; Weight5992 unk94;};struct Provider5992 {ProviderTable5992* unk00;};struct Owner5992;typedef Provider5992* (__thiscall *Get5992)(Owner5992*);struct Table5992 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; Get5992 unk100;};struct Receiver5992 {void BSFaceGenMorphDataHead_ApplyMorph(int,int,void*,unsigned,float);};struct Vector5992 {float unk00,unk04,unk08;};struct Payload5992 {void* unk00;Vector5992 unk04;Receiver5992* unk10;unsigned unk14;int unk18;bool unk1C;};extern void __cdecl FUN_0058ae60(void*,Vector5992*);struct Owner5992 {Table5992* unk00;void FUN_005992d0(Payload5992*);};
 // pdb: BSFaceGenNiNode::ApplyFacialExpressions | BSFaceGenNiNode.obj | fnv360_0822_retail, call_gap, low
 // pdb params: arObjData
-void Owner5992::FUN_005992d0(Payload5992* payload){for(int i=0;i<15;++i){Provider5992* provider=unk00->unk100(this);float weight=provider->unk00->unk94(provider,i);if(weight>0.0f&&weight<=1.0f){if(!payload->unk1C){FUN_0058ae60(payload->unk00,&payload->unk04);payload->unk1C=true;}payload->unk10->FUN_00597740(1,i,payload->unk00,payload->unk14,weight);}}}
+void Owner5992::FUN_005992d0(Payload5992* payload){for(int i=0;i<15;++i){Provider5992* provider=unk00->unk100(this);float weight=provider->unk00->unk94(provider,i);if(weight>0.0f&&weight<=1.0f){if(!payload->unk1C){FUN_0058ae60(payload->unk00,&payload->unk04);payload->unk1C=true;}payload->unk10->BSFaceGenMorphDataHead_ApplyMorph(1,i,payload->unk00,payload->unk14,weight);}}}
 }   // namespace f3m_005992d0
 
 // @f3 0x0058a6a0
 namespace H58a6a0 {
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* memory); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* memory); };
 extern Heap DAT_01090a78;
 }
 class FUN_0058a280 {
 public:
     FUN_0058a280(const FUN_0058a280& other);
-    static void* operator new(unsigned int size) { return H58a6a0::DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* memory) { H58a6a0::DAT_01090a78.FUN_0086ba60(memory); }
-    FUN_0058a280* FUN_0058a6a0();
+    static void* operator new(unsigned int size) { return H58a6a0::DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* memory) { H58a6a0::DAT_01090a78.MemoryManager_Deallocate(memory); }
+    FUN_0058a280* BSFaceGenKeyframeMultiple_CreateCopy();
     int data[5];
 };
 // pdb: BSFaceGenKeyframeMultiple::CreateCopy | BSFaceGenKeyframe.obj | fnv360_0822_retail, vtable, medium
-FUN_0058a280* FUN_0058a280::FUN_0058a6a0() {
+FUN_0058a280* FUN_0058a280::BSFaceGenKeyframeMultiple_CreateCopy() {
     return new FUN_0058a280(*this);
 }
 
@@ -6987,9 +6999,9 @@ void AiFormulas_AVGetDerivedSkillPrimaryAttributeAndBase(int index, int* outId, 
 
 // @f3 0x00599280
 namespace f3m_00599280 {
-// 0x00599280 - FUN_00599280 (70 bytes, /MT /O2 /GS /EHsc /Gy)
+// 0x00599280 - BSFaceGenNiNode_SetBaseRotation (70 bytes, /MT /O2 /GS /EHsc /Gy)
 //
-//   void Owner599280::FUN_00599280(Blob599280* src)
+//   void Owner599280::BSFaceGenNiNode_SetBaseRotation(Blob599280* src)
 //   {
 //       m_b0 = *src;        // 36-byte struct copy  -> rep movsd ecx=9
 //       unkD7 = 1;
@@ -7119,12 +7131,12 @@ struct Owner599280 {
     char unkD6;
     char unkD7;
 
-    void FUN_00599280(Blob599280* src);
+    void BSFaceGenNiNode_SetBaseRotation(Blob599280* src);
 };
 
 // pdb: BSFaceGenNiNode::SetBaseRotation | BSFaceGenNiNode.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aRot
-void Owner599280::FUN_00599280(Blob599280* src)
+void Owner599280::BSFaceGenNiNode_SetBaseRotation(Blob599280* src)
 {
     mb0 = *src;
     unkD7 = 1;
@@ -7140,14 +7152,14 @@ struct Obj;
 void __cdecl FUN_0089ec10(void* p, unsigned int size);
 
 struct Obj {
-    void FUN_00587d50();
-    void* FUN_00588820(unsigned int flags);
+    void BSFaceGenAnimationData_Destructor();
+    void* BSFaceGenAnimationData_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // pdb: BSFaceGenAnimationData::`scalar deleting destructor' | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, high
-void* Obj::FUN_00588820(unsigned int flags)
+void* Obj::BSFaceGenAnimationData_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00587d50();
+    BSFaceGenAnimationData_Destructor();
     if (flags & 1)
         FUN_0089ec10(this, 0x1c0);
     return this;
@@ -7156,19 +7168,19 @@ void* Obj::FUN_00588820(unsigned int flags)
 
 // @f3 0x00587fd0
 namespace f3m_00587fd0 {
-// FUN_00587fd0: store a float into the array at this+0x108 when the index is
+// BSFaceGenAnimationData_SetCustomMorphValue: store a float into the array at this+0x108 when the index is
 // below one (a one-element slot table).
 
 struct Unk00587fd0 {
     char pad[0x108];
     float* m_values;
 
-    void FUN_00587fd0(int index, float value);
+    void BSFaceGenAnimationData_SetCustomMorphValue(int index, float value);
 };
 
 // pdb: BSFaceGenAnimationData::SetCustomMorphValue | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeCustomMorph, afValue
-void Unk00587fd0::FUN_00587fd0(int index, float value)
+void Unk00587fd0::BSFaceGenAnimationData_SetCustomMorphValue(int index, float value)
 {
     if (index < 1)
         m_values[index] = value;
@@ -7259,10 +7271,10 @@ struct DataObj {
     int unk08;
     float* values;
     unsigned int count;
-    float FUN_00589df0();
+    float BSFaceGenKeyframeMultiple_GetStrength();
 };
 // pdb: BSFaceGenKeyframeMultiple::GetStrength | BSFaceGenKeyframe.obj | fnv360_0822_retail, vtable, medium
-float DataObj::FUN_00589df0() {
+float DataObj::BSFaceGenKeyframeMultiple_GetStrength() {
     float result = 0.0f;
     for (unsigned int i = 0; i < count; ++i) {
         if (Valid(i)) {
@@ -7292,7 +7304,7 @@ unsigned int Array76::FUN_0058ab70()const{Record76* first=begin;if(!first)return
 // @f3 0x00594030
 // Proposed name (inferred, low confidence): std::basic_string::_Tidy
 namespace f3m_00594030 {
-struct Pool78{void FUN_0086ba60(void*);};
+struct Pool78{void MemoryManager_Deallocate(void*);};
 namespace Heap78{extern Pool78 DAT_01090a78;}
 union StringStorage78{char* heap;char local[16];};
 struct Owner78{
@@ -7302,19 +7314,19 @@ struct Owner78{
  void FUN_00594030();
 };
 void Owner78::FUN_00594030(){
- if(capacity>=16)Heap78::DAT_01090a78.FUN_0086ba60(storage.heap);
+ if(capacity>=16)Heap78::DAT_01090a78.MemoryManager_Deallocate(storage.heap);
  capacity=15;length=0;storage.local[0]=0;
 }
 }   // namespace f3m_00594030
 
 // @f3 0x00594e90
-// Proposed name (inferred, medium confidence): std::_Destroy_range
+// name: inferred, medium confidence: std::_Destroy_range
 namespace f3m_00594e90 {
 struct Entry102{
  unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28;
  void FUN_00594310();
 };
-void __stdcall FUN_00594e90(Entry102* first,Entry102* last){while(first!=last){first->FUN_00594310();++first;}}
+void __stdcall std__Destroy_range_4(Entry102* first,Entry102* last){while(first!=last){first->FUN_00594310();++first;}}
 }   // namespace f3m_00594e90
 
 // @f3 0x0058c320
@@ -7324,16 +7336,16 @@ extern const char DAT_00dfbe5c[],DAT_00dfbe54[];
 namespace f3m_0058c320 {
 namespace Path115{
 extern int __cdecl FUN_00403230(char*,unsigned int,const char*,...);
-struct String115{char* data;void FUN_004019c0(const char*,int);};
+struct String115{char* data;void BSStringT_Set(const char*,int);};
 // pdb: BSFaceGenManager::GetAsEGMFile | BSFaceGenManager.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aOutFilename, apModel, aeHairPart
-char* __cdecl FUN_0058c320(String115* output,const char* path,int mode){
+char* __cdecl BSFaceGenManager_GetAsEGMFile(String115* output,const char* path,int mode){
  char base[260],name[260];
  if(!path)return 0;
  strcpy_s(base,260,path);
  char* extension=strrchr(base,'.');if(!extension)return 0;*extension=0;
  switch(mode){case 0:case 1:FUN_00403230(name,260,DAT_00dfbe5c,base,DAT_00f65d3c[mode]);break;default:FUN_00403230(name,260,DAT_00dfbe54,base);}
- output->FUN_004019c0(name,0);return output->data;
+ output->BSStringT_Set(name,0);return output->data;
 }
 }
 }   // namespace f3m_0058c320
@@ -7360,19 +7372,19 @@ extern float DAT_00f62430,DAT_00f6243c;
 namespace f3m_005853d0 {
 // pdb: GamePlayFormulas::GetSpeechFailPenalty | GamePlayFormulas.obj | fnv360_0721_retail, objrun, medium
 // pdb params: aiSuccessChance
-float __cdecl FUN_005853d0(int value){return -DAT_00f62430-(1.0-value/100.0)*DAT_00f6243c;}
+float __cdecl GamePlayFormulas_GetSpeechFailPenalty(int value){return -DAT_00f62430-(1.0-value/100.0)*DAT_00f6243c;}
 }   // namespace f3m_005853d0
 
 // @f3 0x005978a0
 namespace Global141{
-struct Heap141{void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};extern Heap141 DAT_01090a78;
+struct Heap141{void* MemoryManager_Allocate(unsigned int);void MemoryManager_Deallocate(void*);};extern Heap141 DAT_01090a78;
 extern const char DAT_00dfc460[];
-extern const char* __cdecl FUN_008242a0(const char*);
+extern const char* __cdecl NiGlobalStringTable_AddString(const char*);
 struct Owner141{
  const char* name;
- Owner141(){name=FUN_008242a0(DAT_00dfc460);}
- static void* operator new(unsigned int n){return DAT_01090a78.FUN_0086b930(n);}
- static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}
+ Owner141(){name=NiGlobalStringTable_AddString(DAT_00dfc460);}
+ static void* operator new(unsigned int n){return DAT_01090a78.MemoryManager_Allocate(n);}
+ static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 extern Owner141* DAT_01073b7c;
 // pdb: BSFaceGenBaseMorphExtraData::InitSDM | BSFaceGenMorphData.obj | fnv360_0822_retail, call_gap, low
@@ -7487,7 +7499,7 @@ unsigned int unk18c;
 unsigned int unk190;
 unsigned int unk194;
 unsigned int unk198;
-void* active;void FUN_00ae6dc0(void*,int);void FUN_00ae68b0();
+void* active;void BSShaderAccumulator_StartGroupingAlphas(void*,int);void FUN_00ae68b0();
 };
 struct Object181{
 unsigned int unk00;
@@ -7541,20 +7553,20 @@ unsigned int unkbc;
 unsigned int unkc0;
 Factory181* factory;
 };
-struct Owner181{unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;void* context;void FUN_0082d9f0(Object181*);void FUN_005999e0(Object181*);};
+struct Owner181{unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;void* context;void NiNode_OnVisible(Object181*);void BSFaceGenNiNode_OnVisible(Object181*);};
 // pdb: BSFaceGenNiNode::OnVisible | BSFaceGenNiNode.obj | fnv360_0822_debug, vtable, medium
 // pdb params: arCuller
-void Owner181::FUN_005999e0(Object181* object){
+void Owner181::BSFaceGenNiNode_OnVisible(Object181* object){
  Factory181* factory=object->factory;void* active=factory->active;
- if(!active)factory->FUN_00ae6dc0(context?context:&DAT_0108edc8,0);
- FUN_0082d9f0(object);if(!active)factory->FUN_00ae68b0();
+ if(!active)factory->BSShaderAccumulator_StartGroupingAlphas(context?context:&DAT_0108edc8,0);
+ NiNode_OnVisible(object);if(!active)factory->FUN_00ae68b0();
 }
 }
 }   // namespace f3m_005999e0
 
 // @f3 0x0059ff80
 namespace f3m_0059ff80 {
-struct Header184{unsigned short FUN_0059c3f0();};
+struct Header184{unsigned short BSTreeModel_GetNumLeafLODLevels();};
 struct Owner184{unsigned int unk00;
 unsigned int unk04;
 unsigned int unk08;
@@ -7613,21 +7625,21 @@ unsigned int unkd8;
 unsigned int unkdc;
 unsigned int unke0;
 Header184* header;unsigned int unkE8;void** data;
-void* FUN_0059ff80(unsigned short);
+void* BSTreeNode_GetLeafLevel(unsigned short);
 };
 // pdb: BSTreeNode::GetLeafLevel | BSTreeNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: asLevel
-void* Owner184::FUN_0059ff80(unsigned short index){if(header&&data&&index<header->FUN_0059c3f0())return data[index];return 0;}
+void* Owner184::BSTreeNode_GetLeafLevel(unsigned short index){if(header&&data&&index<header->BSTreeModel_GetNumLeafLODLevels())return data[index];return 0;}
 }   // namespace f3m_0059ff80
 
 // @f3 0x005949c0
 namespace f3m_005949c0 {
-struct Block4830 { unsigned unk00,unk04,unk08,unk0c; Block4830& FUN_00594830(const Block4830&); };
-struct Value49c0 { float scale; unsigned unk04,unk08,unk0c; Block4830 blocks[3]; Value49c0& FUN_005949c0(const Value49c0&); };
+struct Block4830 { unsigned unk00,unk04,unk08,unk0c; Block4830& std_vector_OperatorAssign_2(const Block4830&); };
+struct Value49c0 { float scale; unsigned unk04,unk08,unk0c; Block4830 blocks[3]; Value49c0& FffModeTexS_Destructor(const Value49c0&); };
 // pdb: FffModeTexS::~FffModeTexS | BSFaceGenModel.obj | fnv360_0822_retail, call_seq, medium
-Value49c0& Value49c0::FUN_005949c0(const Value49c0& source) {
+Value49c0& Value49c0::FffModeTexS_Destructor(const Value49c0& source) {
  scale=source.scale; unk04=source.unk04; unk08=source.unk08; unk0c=source.unk0c;
- for(unsigned i=0;i<3;++i) blocks[i].FUN_00594830(source.blocks[i]);
+ for(unsigned i=0;i<3;++i) blocks[i].std_vector_OperatorAssign_2(source.blocks[i]);
  return *this;
 }
 }   // namespace f3m_005949c0
@@ -7636,14 +7648,14 @@ Value49c0& Value49c0::FUN_005949c0(const Value49c0& source) {
 #include <string.h>
 namespace f3m_00595c60 {
 namespace Read5c60 {
-struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
-struct Text { unsigned char allocator; union { char buffer[16]; char* heap; }; unsigned size,capacity; void FUN_0042f100(const char*,unsigned); Text(const char* p) {capacity=15; size=0; buffer[0]=0; FUN_0042f100(p,(unsigned)strlen(p));} ~Text(){if(capacity>=16) DAT_01090a78.FUN_0086ba60(heap);} };
+struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78;
+struct Text { unsigned char allocator; union { char buffer[16]; char* heap; }; unsigned size,capacity; void std_basic_string_assign_2(const char*,unsigned); Text(const char* p) {capacity=15; size=0; buffer[0]=0; std_basic_string_assign_2(p,(unsigned)strlen(p));} ~Text(){if(capacity>=16) DAT_01090a78.MemoryManager_Deallocate(heap);} };
 struct FUN_005946d0 { unsigned allocator; void* first; void* last; void* end; FUN_005946d0(); ~FUN_005946d0(); };
 struct FUN_00595c60 { unsigned header; FUN_005946d0 blocks[2]; FUN_00595c60(const char*); };
-void __cdecl FUN_00bdf740(Text*, FUN_00595c60*,FUN_005946d0*,FUN_005946d0*);
+void __cdecl fffReadEgmFile(Text*, FUN_00595c60*,FUN_005946d0*,FUN_005946d0*);
 // pdb: EGMData::EGMData | BSFaceGenModel.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apEGMFilename
-FUN_00595c60::FUN_00595c60(const char* filename) { Text path(filename); FUN_00bdf740(&path,this,&blocks[0],&blocks[1]); }
+FUN_00595c60::FUN_00595c60(const char* filename) { Text path(filename); fffReadEgmFile(&path,this,&blocks[0],&blocks[1]); }
 }
 }   // namespace f3m_00595c60
 
@@ -7660,10 +7672,10 @@ namespace f3m_00599a30 {
 extern long (__stdcall *DAT_00d9b064)(long*);extern long (__stdcall *DAT_00d9b068)(long*);
 struct Ref599a30 {void** table;long refs;void IncRefCount(){DAT_00d9b068(&refs);}void DecRefCount(){if(!DAT_00d9b064(&refs))((void(__thiscall*)(Ref599a30*))table[1])(this);}};
 struct State599a30 {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;};
-struct Owner599a30 {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;int unk24;int unk28;int unk2C;int unk30;int unk34;int unk38;int unk3C;int unk40;int unk44;int unk48;int unk4C;int unk50;int unk54;int unk58;int unk5C;int unk60;int unk64;int unk68;int unk6C;int unk70;int unk74;int unk78;int unk7C;int unk80;int unk84;int unk88;int unk8C;int unk90;int unk94;int unk98;int unk9C;int unkA0;int unkA4;int unkA8; NiPointer<Ref599a30> ref;State599a30 state;unsigned char unkD4;unsigned char unkD5;unsigned char unkD6;unsigned char unkD7;int unkD8;float unkDC;unsigned char unkE0;unsigned char unkE1;void FUN_0082daa0(Owner599a30*,void*);void FUN_00599a30(Owner599a30*,void*);};
+struct Owner599a30 {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;int unk24;int unk28;int unk2C;int unk30;int unk34;int unk38;int unk3C;int unk40;int unk44;int unk48;int unk4C;int unk50;int unk54;int unk58;int unk5C;int unk60;int unk64;int unk68;int unk6C;int unk70;int unk74;int unk78;int unk7C;int unk80;int unk84;int unk88;int unk8C;int unk90;int unk94;int unk98;int unk9C;int unkA0;int unkA4;int unkA8; NiPointer<Ref599a30> ref;State599a30 state;unsigned char unkD4;unsigned char unkD5;unsigned char unkD6;unsigned char unkD7;int unkD8;float unkDC;unsigned char unkE0;unsigned char unkE1;void FUN_0082daa0(Owner599a30*,void*);void BSFaceGenNiNode_CopyMembers(Owner599a30*,void*);};
 // pdb: BSFaceGenNiNode::CopyMembers | BSFaceGenNiNode.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apDest, arCloneData
-void Owner599a30::FUN_00599a30(Owner599a30* out,void* context){if(out){FUN_0082daa0(out,context);out->ref=ref;out->state=state;out->unkD4=unkD4;out->unkD5=unkD5;out->unkD6=unkD6;out->unkD7=unkD7;out->unkDC=unkDC;out->unkE0=unkE0;out->unkE1=unkE1;}}
+void Owner599a30::BSFaceGenNiNode_CopyMembers(Owner599a30* out,void* context){if(out){FUN_0082daa0(out,context);out->ref=ref;out->state=state;out->unkD4=unkD4;out->unkD5=unkD5;out->unkD6=unkD6;out->unkD7=unkD7;out->unkDC=unkDC;out->unkE0=unkE0;out->unkE1=unkE1;}}
 }   // namespace f3m_00599a30
 
 // @f3 0x00584840
@@ -7677,33 +7689,33 @@ float FUN_00584840(float value){return (float)(value*DAT_00dc2d10*DAT_00f61290+D
 // @f3 0x00593d70
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 namespace Cleanup192{
-struct Heap192{void FUN_0086ba60(void*);};extern Heap192 DAT_01090a78;
+struct Heap192{void MemoryManager_Deallocate(void*);};extern Heap192 DAT_01090a78;
 extern char* DAT_00e207a8;
 struct Holder192{
  char* data;
  ~Holder192(){if(data!=DAT_00e207a8)InterlockedDecrement(reinterpret_cast<volatile long*>(data)-2);}
- static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}
+ static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 extern Holder192* DAT_01073b5c;
 // pdb: BSFaceGenModelExtraData::KillSDM | BSFaceGenModel.obj | fnv360_0822_retail, call_seq, medium
-void __cdecl FUN_00593d70(){delete DAT_01073b5c;DAT_01073b5c=0;}
+void __cdecl BSFaceGenModelExtraData_KillSDM(){delete DAT_01073b5c;DAT_01073b5c=0;}
 }
 
 // @f3 0x00581ba0
 extern int DAT_00de8124;
 namespace f3m_00581ba0 {
 extern void (__stdcall *DAT_00de812c)(void*);
-struct Pool194{void FUN_0086ba60(void*);};
+struct Pool194{void MemoryManager_Deallocate(void*);};
 namespace Heap194{extern Pool194 DAT_01090a78;}
 struct Owner194{
  void* vtable;void* data;unsigned int capacity,length;
- void* FUN_00581ba0(unsigned int flags);
+ void* BSSimpleArray_ScalarDeletingDestructor(unsigned int flags);
 };
 // pdb: BSSimpleArray<FollowerDist,1024>::`scalar deleting destructor' | AiFormulas.obj | fnv360_0822_retail, vtable, medium
-void* Owner194::FUN_00581ba0(unsigned int flags){
+void* Owner194::BSSimpleArray_ScalarDeletingDestructor(unsigned int flags){
  vtable=&DAT_00de8124;
  if(data){DAT_00de812c(data);data=0;length=0;capacity=0;}
- if(flags&1)Heap194::DAT_01090a78.FUN_0086ba60(this);
+ if(flags&1)Heap194::DAT_01090a78.MemoryManager_Deallocate(this);
  return this;
 }
 
@@ -7712,9 +7724,9 @@ void* Owner194::FUN_00581ba0(unsigned int flags){
 // @f3 0x00594e50
 // Proposed name (inferred, low confidence): std::vector::_Tidy
 namespace f3m_00594e50 {
-struct Manager594e50 {void FUN_0086ba60(void*);};extern Manager594e50 DAT_01090a78;
-struct Owner594e50 {int unk00;void* data;unsigned count;unsigned capacity;void FUN_00594b00(void*,unsigned);void FUN_00594e50();};
-void Owner594e50::FUN_00594e50(){if(data){FUN_00594b00(data,count);DAT_01090a78.FUN_0086ba60(data);}data=0;count=0;capacity=0;}
+struct Manager594e50 {void MemoryManager_Deallocate(void*);};extern Manager594e50 DAT_01090a78;
+struct Owner594e50 {int unk00;void* data;unsigned count;unsigned capacity;void std__Destroy_range_2(void*,unsigned);void FUN_00594e50();};
+void Owner594e50::FUN_00594e50(){if(data){std__Destroy_range_2(data,count);DAT_01090a78.MemoryManager_Deallocate(data);}data=0;count=0;capacity=0;}
 }   // namespace f3m_00594e50
 
 // @f3 0x00588ea0
@@ -7730,10 +7742,10 @@ namespace f3m_0059ac40 {
 namespace StreamAc40 {
 struct Item; struct ItemOps { void (__thiscall* Release)(Item*,int); }; struct Item { ItemOps* ops; };
 struct Stream; struct StreamOps { void* unk00; void* unk04; void* unk08; void* unk0c; bool (__thiscall* Read)(Stream*,unsigned,Item**,int); }; struct Stream { StreamOps* ops; };
-struct Owner { unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18; Stream* stream; void FUN_0059ac40(unsigned,Item*); };
+struct Owner { unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18; Stream* stream; void BSTreeManager_AddBackgroundLoadedTree(unsigned,Item*); };
 // pdb: BSTreeManager::AddBackgroundLoadedTree | BSTreeManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apRef, apTreeNode
-void Owner::FUN_0059ac40(unsigned key,Item* item) { if(!stream->ops->Read(stream,key,&item,0)) {if(item) item->ops->Release(item,1);} }
+void Owner::BSTreeManager_AddBackgroundLoadedTree(unsigned key,Item* item) { if(!stream->ops->Read(stream,key,&item,0)) {if(item) item->ops->Release(item,1);} }
 }
 }   // namespace f3m_0059ac40
 
@@ -7853,7 +7865,7 @@ struct OwnerOperations {
  void* unk0FC;
  WeightProvider* (__thiscall* provider)(WeightOwner*);
 };
-struct WeightService {void FUN_00597740(int,int,unsigned,unsigned,float);};
+struct WeightService {void BSFaceGenMorphDataHead_ApplyMorph(int,int,unsigned,unsigned,float);};
 struct WeightState {unsigned handle;unsigned unk04,unk08,unk0C;WeightService* service;unsigned argument;unsigned unk18;bool initialized;};
 void __cdecl FUN_0058ae60(unsigned,void*);
 struct WeightOwner {OwnerOperations* operations;void FUN_00599550(WeightState*);};
@@ -7865,7 +7877,7 @@ void WeightOwner::FUN_00599550(WeightState* state) {
   float weight=(float)provider->operations->weight(provider,i);
   if(weight>0.0f&&weight<=1.0f) {
    if(!state->initialized) {FUN_0058ae60(state->handle,&state->unk04);state->initialized=true;}
-   state->service->FUN_00597740(0,i,state->handle,state->argument,weight);
+   state->service->BSFaceGenMorphDataHead_ApplyMorph(0,i,state->handle,state->argument,weight);
   }
  }
 }
@@ -7892,7 +7904,7 @@ namespace f3m_00581a60 {
 
 // pdb: AiFormulas::GetFollowRadiusStartMoving | AiFormulas.obj | fnv360_0721_beta, objrun, medium
 // pdb params: afbasePackRadius
-float FUN_00581a60(float x)
+float AiFormulas_GetFollowRadiusStartMoving(float x)
 {
     return flt_00f5ef2c * DAT_00db7de8 + x;
 }
@@ -7900,11 +7912,11 @@ float FUN_00581a60(float x)
 
 // @f3 0x005813f0
 namespace f3m_005813f0 {
-struct Setting5813 {int type;float value;};extern Setting5813* DAT_00f5e13c[];extern Setting5813* DAT_00f5e154[];extern float DAT_0116d104,DAT_00f5edf4,DAT_00f5ee30,DAT_00f5ee6c;struct Random5813 {unsigned FUN_0086c4b0(unsigned);};Random5813* __cdecl FUN_0044a2d0();
+struct Setting5813 {int type;float value;};extern Setting5813* DAT_00f5e13c[];extern Setting5813* DAT_00f5e154[];extern float DAT_0116d104,DAT_00f5edf4,DAT_00f5ee30,DAT_00f5ee6c;struct Random5813 {unsigned BSRandom_UnsignedInt(unsigned);};Random5813* __cdecl FUN_0044a2d0();
 __forceinline float& Get5813(Setting5813* setting){if(setting)return setting->value;DAT_0116d104=0.0f;return DAT_0116d104;}
 // pdb: AiFormulas::ComputeRandomSandboxSubProcessDuration | AiFormulas.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiEngergyLevel, aiProcIndex
-float __cdecl FUN_005813f0(int level,unsigned category){float flevel=(float)level;float base=Get5813(DAT_00f5e13c[category])*DAT_00f5edf4;float growth=Get5813(DAT_00f5e154[category])*DAT_00f5ee30;base=base*(1.0f+growth*flevel);float low=(1.0f-DAT_00f5ee6c)*base;float high=(1.0f+DAT_00f5ee6c)*base;Random5813* generator=FUN_0044a2d0();unsigned random=generator->FUN_0086c4b0(0xffffffff);float result=(float)(low+(high-low)*(float)random*(1.0/4294967296.0));return result;}
+float __cdecl AiFormulas_ComputeRandomSandboxSubProcessDuration(int level,unsigned category){float flevel=(float)level;float base=Get5813(DAT_00f5e13c[category])*DAT_00f5edf4;float growth=Get5813(DAT_00f5e154[category])*DAT_00f5ee30;base=base*(1.0f+growth*flevel);float low=(1.0f-DAT_00f5ee6c)*base;float high=(1.0f+DAT_00f5ee6c)*base;Random5813* generator=FUN_0044a2d0();unsigned random=generator->BSRandom_UnsignedInt(0xffffffff);float result=(float)(low+(high-low)*(float)random*(1.0/4294967296.0));return result;}
 }   // namespace f3m_005813f0
 
 // @f3 0x005843d0
@@ -7912,10 +7924,10 @@ namespace f3m_005843d0 {
 namespace Match843 {
 struct Object {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;unsigned char kind;unsigned char unk0f5;unsigned char unk0f6;unsigned char unk0f7;unsigned char unk0f8;unsigned char unk0f9;unsigned char unk0fa;unsigned char unk0fb;unsigned char unk0fc;unsigned char unk0fd;unsigned char unk0fe;unsigned char unk0ff;unsigned char flags;};extern void* DAT_0107a104;
 __forceinline void* Context(){return DAT_0107a104?(char*)DAT_0107a104+0x9c:0;}
-float __cdecl FUN_00583a40(void*,Object*,float,float,int,int);void __cdecl FUN_00543420(int,void*,Object*,void*,float*);float __cdecl CombatFormulas_GetWeaponRateOfFire(void*,Object*,float);
+float __cdecl CombatFormulas_CalcWeaponDamage(void*,Object*,float,float,int,int);void __cdecl BGSEntryPoint_HandleEntryPoint(int,void*,Object*,void*,float*);float __cdecl CombatFormulas_GetWeaponRateOfFire(void*,Object*,float);
 // pdb: CombatFormulas::CalcWeaponDamageForDisplay | CombatFormulas.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apWeapon, afCondition, apItem, apLoadedAmmo
-float __cdecl FUN_005843d0(Object* object,float input){float result=0.0f;if(object && (object->flags&2) && object->kind<=2){object->flags&=~2;result=FUN_00583a40(Context(),object,input,1.0f,0,0);object->flags|=2;}else result=FUN_00583a40(Context(),object,input,1.0f,0,0);FUN_00543420(0,DAT_0107a104,object,DAT_0107a104,&result);if((object->flags&2) && object->kind>2)result=CombatFormulas_GetWeaponRateOfFire(Context(),object,input)*result;return result;}
+float __cdecl CombatFormulas_CalcWeaponDamageForDisplay(Object* object,float input){float result=0.0f;if(object && (object->flags&2) && object->kind<=2){object->flags&=~2;result=CombatFormulas_CalcWeaponDamage(Context(),object,input,1.0f,0,0);object->flags|=2;}else result=CombatFormulas_CalcWeaponDamage(Context(),object,input,1.0f,0,0);BGSEntryPoint_HandleEntryPoint(0,DAT_0107a104,object,DAT_0107a104,&result);if((object->flags&2) && object->kind>2)result=CombatFormulas_GetWeaponRateOfFire(Context(),object,input)*result;return result;}
 }
 }   // namespace f3m_005843d0
 
@@ -7928,21 +7940,21 @@ float __cdecl FUN_005899a0(){float value=DAT_00f65790>0.0f?DAT_00f65790:0.0f;ret
 // @f3 0x00595a70
 // Proposed name (inferred, low confidence): std::vector::_Tidy
 namespace f3m_00595a70 {
-namespace Heap595a {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
-struct Tag595a {Tag595a(){}};struct Vector595a;void __cdecl FUN_00594b30(void*,void*,Vector595a&,Tag595a);
+namespace Heap595a {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}
+struct Tag595a {Tag595a(){}};struct Vector595a;void __cdecl std__Destroy_range_3(void*,void*,Vector595a&,Tag595a);
 struct Vector595a {void*proxy;void*first;void*last;void*end;void FUN_00595a70();};
-void Vector595a::FUN_00595a70(){if(first){FUN_00594b30(first,last,*this,Tag595a());Heap595a::DAT_01090a78.FUN_0086ba60(first);}first=0;last=0;end=0;}
+void Vector595a::FUN_00595a70(){if(first){std__Destroy_range_3(first,last,*this,Tag595a());Heap595a::DAT_01090a78.MemoryManager_Deallocate(first);}first=0;last=0;end=0;}
 }   // namespace f3m_00595a70
 
 // @f3 0x00596940
 namespace Match5969 {
 extern const char DAT_00dfc184[],DAT_00db7764[];
 extern long DAT_0108ed80;extern "C" __declspec(dllimport) __declspec(nothrow) long __stdcall InterlockedDecrement(long*);
-struct Pool5969 {void FUN_0086ba60(void*);};extern Pool5969 DAT_01090a78;
+struct Pool5969 {void MemoryManager_Deallocate(void*);};extern Pool5969 DAT_01090a78;
 struct Header5969 {const void* table;};
 struct __declspec(novtable) Base5969 {int unk04;virtual ~Base5969() throw(){reinterpret_cast<Header5969*>(this)->table=DAT_00db7764;InterlockedDecrement(&DAT_0108ed80);}};
-struct First5969 {~First5969(){FUN_00596690();}void FUN_00596690();static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
-struct Second5969 {~Second5969(){FUN_005967e0();}void FUN_005967e0();static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
+struct First5969 {~First5969(){FUN_00596690();}void FUN_00596690();static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
+struct Second5969 {~Second5969(){FUN_005967e0();}void FUN_005967e0();static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 struct FUN_00596940:Base5969 {First5969* unk08;Second5969* unk0C;~FUN_00596940();};
 // pdb: BSFaceGenModel::~BSFaceGenModel | BSFaceGenModel.obj | fnv360_0822_retail, call_seq, high
 FUN_00596940::~FUN_00596940(){delete unk08;delete unk0C;}
@@ -7952,7 +7964,7 @@ FUN_00596940::~FUN_00596940(){delete unk08;delete unk0C;}
 namespace f3m_0059c2f0 {
 // pdb: LockFreeMap<PathingRequest *,PathingTaskData *>::Remove | PathManager.obj | fnv360_0822_retail, vtable, low, conflict (bridge: bhkObstacleRemovalListener::entityRemovedCallback)
 // pdb params: aiBucket, aData
-struct Owner59C2;struct Thread59C2 {int FUN_0059b9a0(void*,unsigned*);};struct Manager59C2 {int unk00;unsigned key;Thread59C2* FUN_0042ba10(Owner59C2*);};extern Thread59C2* (__stdcall *DAT_00d9b080)(unsigned);struct Owner59C2 {int unk00;int unk04;int unk08;int unk0C;int unk10;Manager59C2* manager;int FUN_0059c2f0(void*,unsigned);};int Owner59C2::FUN_0059c2f0(void* input,unsigned value){Manager59C2* owner=manager;Thread59C2* thread=DAT_00d9b080(owner->key);if(!thread)thread=owner->FUN_0042ba10(this);return thread->FUN_0059b9a0(input,&value);}
+struct Owner59C2;struct Thread59C2 {int FUN_0059b9a0(void*,unsigned*);};struct Manager59C2 {int unk00;unsigned key;Thread59C2* ThreadSpecificInterfaceManager_AddInterface(Owner59C2*);};extern Thread59C2* (__stdcall *DAT_00d9b080)(unsigned);struct Owner59C2 {int unk00;int unk04;int unk08;int unk0C;int unk10;Manager59C2* manager;int FUN_0059c2f0(void*,unsigned);};int Owner59C2::FUN_0059c2f0(void* input,unsigned value){Manager59C2* owner=manager;Thread59C2* thread=DAT_00d9b080(owner->key);if(!thread)thread=owner->ThreadSpecificInterfaceManager_AddInterface(this);return thread->FUN_0059b9a0(input,&value);}
 }   // namespace f3m_0059c2f0
 
 // @f3 0x0058ad40
@@ -7964,16 +7976,16 @@ struct Object58ad;struct Table58ad {void* unk00;void (__thiscall *unk04)(Object5
 struct Object58ad {Table58ad* unk00;long unk04;void IncRefCount(){InterlockedIncrement(&unk04);}void DecRefCount(){if(InterlockedDecrement(&unk04)==0)unk00->unk04(this);}};
 struct Manager58ad {int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;int unk0A8;int unk0AC;int unk0B0;int unk0B4;int unk0B8;int unk0BC;int unk0C0;int unk0C4;int unk0C8;int unk0CC;int unk0D0;int unk0D4;int unk0D8;int unk0DC;int unk0E0;int unk0E4;int unk0E8;int unk0EC;int unk0F0;int unk0F4;int unk0F8;int unk0FC;int unk100;int unk104;int unk108;int unk10C;int unk110;int unk114;int unk118;int unk11C;int unk120;int unk124;int unk128;int unk12C;int unk130;int unk134;int unk138;int unk13C;int unk140;int unk144;int unk148;int unk14C;int unk150;int unk154;int unk158;int unk15C;int unk160;int unk164;int unk168;int unk16C;int unk170;int unk174;int unk178;int unk17C;int unk180;int unk184;int unk188;int unk18C;int unk190;int unk194;int unk198;int unk19C;int unk1A0;int unk1A4;int unk1A8;int unk1AC;int unk1B0;int unk1B4;int unk1B8;int unk1BC;int unk1C0;int unk1C4;int unk1C8;int unk1CC;int unk1D0;int unk1D4;int unk1D8;int unk1DC;int unk1E0;int unk1E4;int unk1E8;int unk1EC;int unk1F0;int unk1F4;int unk1F8;int unk1FC;int unk200;int unk204;int unk208;int unk20C;int unk210;int unk214;int unk218;int unk21C;int unk220;int unk224;int unk228;int unk22C;int unk230;int unk234;int unk238;int unk23C;int unk240;int unk244;int unk248;int unk24C;int unk250;int unk254;int unk258;int unk25C;int unk260;int unk264;int unk268;int unk26C;int unk270;int unk274;int unk278;int unk27C;int unk280;int unk284;int unk288;int unk28C;int unk290;int unk294;int unk298;int unk29C;int unk2A0;int unk2A4;int unk2A8;int unk2AC;int unk2B0;int unk2B4;int unk2B8;int unk2BC;int unk2C0;int unk2C4;int unk2C8;int unk2CC;int unk2D0;int unk2D4;int unk2D8;int unk2DC;int unk2E0;int unk2E4;int unk2E8;int unk2EC;int unk2F0;int unk2F4;int unk2F8;int unk2FC;int unk300;int unk304;int unk308;int unk30C;int unk310;int unk314;int unk318;int unk31C;int unk320;int unk324;int unk328;int unk32C;int unk330;int unk334;int unk338;int unk33C;int unk340;int unk344;int unk348;int unk34C;int unk350;int unk354;int unk358;int unk35C;int unk360;int unk364;int unk368;int unk36C;int unk370;int unk374;int unk378;int unk37C;int unk380;int unk384;int unk388;int unk38C;int unk390;int unk394;int unk398;int unk39C;int unk3A0;int unk3A4;int unk3A8;int unk3AC;int unk3B0;int unk3B4;int unk3B8;int unk3BC;int unk3C0;int unk3C4;int unk3C8;int unk3CC;int unk3D0;int unk3D4;int unk3D8;int unk3DC;int unk3E0;int unk3E4;int unk3E8;int unk3EC;int unk3F0;int unk3F4;int unk3F8;int unk3FC;int unk400;int unk404;int unk408;int unk40C;int unk410;int unk414;int unk418;int unk41C;int unk420;int unk424;int unk428;int unk42C;int unk430;int unk434;int unk438;int unk43C;int unk440;int unk444;int unk448;int unk44C;int unk450;int unk454;int unk458;int unk45C;int unk460;int unk464;int unk468;int unk46C;int unk470;int unk474;int unk478;int unk47C;int unk480;int unk484;int unk488;int unk48C;int unk490;int unk494;int unk498;int unk49C;int unk4A0;int unk4A4;int unk4A8;int unk4AC;int unk4B0;int unk4B4;int unk4B8;int unk4BC;int unk4C0;int unk4C4;int unk4C8;int unk4CC;int unk4D0;int unk4D4;int unk4D8;int unk4DC;int unk4E0;int unk4E4;int unk4E8;int unk4EC;int unk4F0;int unk4F4;int unk4F8;int unk4FC;int unk500;int unk504;int unk508;int unk50C;int unk510;int unk514;int unk518;int unk51C;int unk520;int unk524;int unk528;int unk52C;int unk530;int unk534;int unk538;int unk53C;int unk540;int unk544;int unk548;int unk54C;int unk550;int unk554;int unk558;int unk55C;int unk560;int unk564;int unk568;int unk56C;int unk570;int unk574;int unk578;int unk57C;int unk580;int unk584;int unk588;int unk58C;int unk590;int unk594;int unk598;int unk59C;int unk5A0;int unk5A4;int unk5A8;int unk5AC;int unk5B0;int unk5B4;int unk5B8;int unk5BC;int unk5C0;int unk5C4;int unk5C8;int unk5CC;int unk5D0;int unk5D4;int unk5D8;int unk5DC;int unk5E0;int unk5E4;int unk5E8;int unk5EC;int unk5F0;int unk5F4;int unk5F8;int unk5FC;int unk600;int unk604;int unk608;int unk60C;int unk610;int unk614;int unk618;int unk61C;int unk620;int unk624;int unk628;int unk62C;int unk630;int unk634;int unk638;int unk63C;int unk640;int unk644;int unk648;int unk64C;int unk650;int unk654;int unk658;int unk65C;int unk660;int unk664;int unk668;int unk66C;int unk670;int unk674;int unk678;int unk67C;int unk680;int unk684;int unk688;int unk68C;int unk690;int unk694;int unk698;int unk69C;int unk6A0;int unk6A4;int unk6A8;int unk6AC;int unk6B0;int unk6B4;int unk6B8;int unk6BC;int unk6C0;int unk6C4;int unk6C8;int unk6CC;int unk6D0;int unk6D4;int unk6D8;int unk6DC;int unk6E0;int unk6E4;int unk6E8;int unk6EC;int unk6F0;int unk6F4;int unk6F8;int unk6FC;int unk700;int unk704;int unk708;int unk70C;int unk710;int unk714;int unk718;int unk71C;int unk720;int unk724;int unk728;int unk72C;int unk730;int unk734;int unk738;int unk73C;int unk740;int unk744;int unk748;int unk74C;int unk750;int unk754;int unk758;int unk75C;int unk760;int unk764;int unk768;int unk76C;int unk770;int unk774;int unk778;int unk77C;int unk780;int unk784;int unk788;int unk78C;int unk790;int unk794;int unk798;int unk79C;int unk7A0;int unk7A4;int unk7A8;int unk7AC;int unk7B0;int unk7B4;int unk7B8;int unk7BC;int unk7C0;int unk7C4;int unk7C8;int unk7CC;int unk7D0;int unk7D4;int unk7D8;int unk7DC;int unk7E0;int unk7E4;int unk7E8;int unk7EC;int unk7F0;int unk7F4;int unk7F8;int unk7FC;int unk800;int unk804;int unk808;int unk80C;int unk810;int unk814;int unk818;int unk81C;int unk820;int unk824;int unk828;int unk82C;int unk830;int unk834;int unk838;int unk83C;int unk840;int unk844;int unk848;int unk84C;int unk850;int unk854;int unk858;int unk85C;int unk860;int unk864;int unk868;int unk86C;int unk870;int unk874;int unk878;int unk87C;int unk880;int unk884;int unk888;int unk88C;int unk890;int unk894;int unk898;int unk89C;int unk8A0;int unk8A4;int unk8A8;int unk8AC;int unk8B0;int unk8B4;int unk8B8;int unk8BC;int unk8C0;int unk8C4;int unk8C8;int unk8CC;int unk8D0;int unk8D4;int unk8D8;int unk8DC;int unk8E0;int unk8E4;int unk8E8;int unk8EC;int unk8F0;int unk8F4;int unk8F8;int unk8FC;int unk900;int unk904;int unk908;int unk90C;int unk910;int unk914;int unk918;int unk91C;int unk920;int unk924;int unk928;int unk92C;int unk930;int unk934;int unk938;int unk93C;int unk940;int unk944;int unk948;int unk94C;int unk950;int unk954;int unk958;int unk95C;int unk960;int unk964;int unk968;int unk96C;int unk970;int unk974;int unk978;int unk97C;int unk980;int unk984;int unk988;int unk98C;int unk990;int unk994;int unk998;int unk99C;int unk9A0;int unk9A4;int unk9A8;int unk9AC;int unk9B0;int unk9B4;int unk9B8;int unk9BC;int unk9C0;int unk9C4;int unk9C8;int unk9CC;int unk9D0;int unk9D4;int unk9D8;int unk9DC;int unk9E0;int unk9E4;int unk9E8;int unk9EC;int unk9F0;int unk9F4;int unk9F8;int unk9FC;int unkA00;int unkA04;int unkA08;int unkA0C;int unkA10;int unkA14;int unkA18;int unkA1C;int unkA20;int unkA24;int unkA28;int unkA2C;int unkA30;int unkA34;int unkA38;int unkA3C;int unkA40;int unkA44;int unkA48;int unkA4C;int unkA50;int unkA54;int unkA58;int unkA5C;int unkA60;int unkA64;int unkA68;int unkA6C;int unkA70;int unkA74;int unkA78;int unkA7C;int unkA80;int unkA84;int unkA88;int unkA8C;int unkA90;int unkA94;int unkA98;int unkA9C;int unkAA0;int unkAA4;int unkAA8;int unkAAC;int unkAB0;int unkAB4;int unkAB8;int unkABC;int unkAC0;int unkAC4;int unkAC8;int unkACC;int unkAD0;int unkAD4;int unkAD8;int unkADC;int unkAE0;int unkAE4;int unkAE8;int unkAEC;int unkAF0;int unkAF4;int unkAF8;int unkAFC;int unkB00;int unkB04;int unkB08;int unkB0C;int unkB10;int unkB14;int unkB18;int unkB1C;int unkB20;int unkB24;int unkB28;int unkB2C;int unkB30;int unkB34;int unkB38;int unkB3C;int unkB40;int unkB44;int unkB48;int unkB4C;int unkB50;int unkB54;int unkB58;int unkB5C;int unkB60;int unkB64;int unkB68;int unkB6C;int unkB70;int unkB74;int unkB78;int unkB7C;int unkB80;int unkB84;int unkB88;int unkB8C;int unkB90;int unkB94;int unkB98;int unkB9C;int unkBA0;int unkBA4;int unkBA8;int unkBAC;int unkBB0;int unkBB4;int unkBB8;int unkBBC;int unkBC0;int unkBC4;int unkBC8;int unkBCC;int unkBD0;int unkBD4;int unkBD8;int unkBDC;int unkBE0;int unkBE4;int unkBE8;int unkBEC;int unkBF0;int unkBF4;int unkBF8;int unkBFC;int unkC00;int unkC04;int unkC08;int unkC0C;int unkC10;int unkC14;int unkC18;int unkC1C;int unkC20;int unkC24;int unkC28;int unkC2C;int unkC30;int unkC34;int unkC38;int unkC3C;int unkC40;int unkC44;int unkC48;int unkC4C;int unkC50;int unkC54;int unkC58;int unkC5C;int unkC60;int unkC64;int unkC68;int unkC6C;int unkC70;int unkC74;int unkC78;int unkC7C;int unkC80;int unkC84;int unkC88;int unkC8C;int unkC90;int unkC94;int unkC98;int unkC9C;int unkCA0;int unkCA4;int unkCA8;int unkCAC;int unkCB0;int unkCB4;int unkCB8;int unkCBC;int unkCC0;int unkCC4;int unkCC8;int unkCCC;int unkCD0;int unkCD4;int unkCD8;int unkCDC;int unkCE0;int unkCE4;int unkCE8;int unkCEC;int unkCF0;int unkCF4;int unkCF8;int unkCFC;int unkD00;int unkD04;int unkD08;int unkD0C;int unkD10;int unkD14;int unkD18;int unkD1C;int unkD20;int unkD24;int unkD28;int unkD2C;int unkD30;int unkD34;int unkD38;int unkD3C;int unkD40;int unkD44;int unkD48;int unkD4C;int unkD50;int unkD54;int unkD58;int unkD5C;int unkD60;int unkD64;int unkD68;int unkD6C;int unkD70;int unkD74;int unkD78;int unkD7C;int unkD80;int unkD84;int unkD88;int unkD8C;int unkD90;int unkD94;int unkD98;int unkD9C;int unkDA0;int unkDA4;int unkDA8;int unkDAC;NiPointer<Object58ad> unkDB0;};extern Manager58ad* DAT_01073a08;
 // pdb: BSFaceGenManager::GetHairTeethAlphaProperty | BSFaceGenManager.obj | fnv360_0822_debug, call_gap, medium
-Object58ad* FUN_0058ad40(){return DAT_01073a08?DAT_01073a08->unkDB0:NiPointer<Object58ad>();}
+Object58ad* BSFaceGenManager_GetHairTeethAlphaProperty(){return DAT_01073a08?DAT_01073a08->unkDB0:NiPointer<Object58ad>();}
 }
 }   // namespace f3m_0058ad40
 
 // @f3 0x0058cd90
-// Proposed name (inferred, medium confidence): FR2MatrixVTC<float>::operator*=
+// name: inferred, medium confidence: FR2MatrixVTC<float>::operator*=
 #include <vector>
 namespace f3m_0058cd90 {
-struct Owner58cd{std::vector<float> values;Owner58cd& FUN_0058cd90(float);};
-Owner58cd& Owner58cd::FUN_0058cd90(float scale){for(std::vector<float>::iterator i=values.begin();i!=values.end();++i)*i*=scale;return *this;}
+struct Owner58cd{std::vector<float> values;Owner58cd& FR2MatrixVTC_OperatorMultiplyAssign(float);};
+Owner58cd& Owner58cd::FR2MatrixVTC_OperatorMultiplyAssign(float scale){for(std::vector<float>::iterator i=values.begin();i!=values.end();++i)*i*=scale;return *this;}
 }   // namespace f3m_0058cd90
 
 // @f3 0x00581240
@@ -7982,7 +7994,7 @@ namespace f3m_00581240 {
 namespace match581240 {
 // pdb: AiFormulas::ComputePickpocketSuccess | AiFormulas.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aiSneakSkillModed, aiTargetSneakModed, fAmountofItem
-int FUN_00581240(int first,int second,float third){
+int AiFormulas_ComputePickpocketSuccess(int first,int second,float third){
  double total=(float)(second*DAT_00f5e6bc+DAT_00f5e6b0);
  total+=(float)(first*DAT_00f5e6a4+DAT_00f5e698);
  total+=(float)(DAT_00f5e6d4*third+DAT_00f5e6c8);
@@ -8002,10 +8014,10 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 struct Object5999;struct Table5999 {void* unk00;void (__thiscall *unk04)(Object5999*);};
 struct Object5999 {Table5999* unk00;long unk04;void IncRefCount(){InterlockedIncrement(&unk04);}void DecRefCount(){if(InterlockedDecrement(&unk04)==0)unk00->unk04(this);}};
-struct Owner5999 {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;int unk24;int unk28;int unk2C;int unk30;int unk34;int unk38;int unk3C;int unk40;int unk44;int unk48;int unk4C;int unk50;int unk54;int unk58;int unk5C;int unk60;int unk64;int unk68;int unk6C;int unk70;int unk74;int unk78;int unk7C;int unk80;int unk84;int unk88;int unk8C;int unk90;int unk94;int unk98;int unk9C;int unkA0;int unkA4;int unkA8;NiPointer<Object5999> unkAC;void FUN_00599910(Object5999*);};
+struct Owner5999 {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;int unk24;int unk28;int unk2C;int unk30;int unk34;int unk38;int unk3C;int unk40;int unk44;int unk48;int unk4C;int unk50;int unk54;int unk58;int unk5C;int unk60;int unk64;int unk68;int unk6C;int unk70;int unk74;int unk78;int unk7C;int unk80;int unk84;int unk88;int unk8C;int unk90;int unk94;int unk98;int unk9C;int unkA0;int unkA4;int unkA8;NiPointer<Object5999> unkAC;void BSFaceGenNiNode_SetAnimationData(Object5999*);};
 // pdb: BSFaceGenNiNode::SetAnimationData | BSFaceGenNiNode.obj | fnv360_0822_debug, vtable, medium
 // pdb params: apData
-void Owner5999::FUN_00599910(Object5999* object){unkAC=object;}
+void Owner5999::BSFaceGenNiNode_SetAnimationData(Object5999* object){unkAC=object;}
 }
 }   // namespace f3m_00599910
 
@@ -8070,22 +8082,22 @@ unsigned unk0d8;
 unsigned unk0dc;
 unsigned unk0e0;
 unsigned unk0e4;
-float* values; unsigned count; float FUN_00587f30(int);};
+float* values; unsigned count; float BSFaceGenAnimationData_GetPhonemeValue(int);};
 // pdb: BSFaceGenAnimationData::GetPhonemeValue | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aePhoneme
-float Values7f30::FUN_00587f30(int index){return index<16 && (unsigned)index<count ? values[index] : 0.0f;}
+float Values7f30::BSFaceGenAnimationData_GetPhonemeValue(int index){return index<16 && (unsigned)index<count ? values[index] : 0.0f;}
 }   // namespace f3m_00587f30
 
 // @f3 0x00594470
 #include <string>
 namespace f3m_00594470 {
-namespace Heap944 {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
+namespace Heap944 {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}
 template<class T> class Allocator944 {
 public:
  typedef T value_type;typedef T* pointer;typedef const T* const_pointer;typedef T& reference;typedef const T& const_reference;typedef size_t size_type;typedef ptrdiff_t difference_type;
  template<class U> struct rebind {typedef Allocator944<U> other;};
  Allocator944() {} template<class U> Allocator944(const Allocator944<U>&) {}
- void deallocate(T* p,size_t) {Heap944::DAT_01090a78.FUN_0086ba60(p);}
+ void deallocate(T* p,size_t) {Heap944::DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 typedef std::basic_string<char,std::char_traits<char>,Allocator944<char> > Text944;
 struct Entry944 {int unk00;Text944 text;};
@@ -8117,10 +8129,10 @@ struct CopyElement64 {
  unsigned unk3C;
  CopyElement64(const CopyElement64&);
 };
-CopyElement64* __cdecl FUN_00594cc0(CopyElement64*,CopyElement64*,CopyElement64*,std::allocator<CopyElement64>&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
+CopyElement64* __cdecl std__Uninit_copy_2(CopyElement64*,CopyElement64*,CopyElement64*,std::allocator<CopyElement64>&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
 struct CopyOwner64 {std::allocator<CopyElement64> allocator;CopyElement64* FUN_00595b80(CopyElement64*,CopyElement64*,CopyElement64*);};
 CopyElement64* CopyOwner64::FUN_00595b80(CopyElement64* first,CopyElement64* last,CopyElement64* destination) {
- return FUN_00594cc0(first,last,destination,allocator,std::_Ptr_cat(first,destination),std::_Range_checked_iterator_tag());
+ return std__Uninit_copy_2(first,last,destination,allocator,std::_Ptr_cat(first,destination),std::_Range_checked_iterator_tag());
 }
 }   // namespace f3m_00595b80
 
@@ -8142,7 +8154,7 @@ namespace f3m_005856a0 {
 
 // pdb: MagicFormulas::GetMagicEffectCost | MagicFormulas.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afBaseEffectCost, aiArea, aiDuration, aiMagnitude, abIsRangeTarget
-float __cdecl FUN_005856a0(float a, int b, int c, int d, bool e)
+float __cdecl MagicFormulas_GetMagicEffectCost(float a, int b, int c, int d, bool e)
 {
     float x = b * DAT_00f62478;
     float t = x; if (t > 1.0f) x = t; else x = 1.0f;
@@ -8158,14 +8170,14 @@ float __cdecl FUN_005856a0(float a, int b, int c, int d, bool e)
 // @f3 0x005968e0
 namespace f3m_005968e0 {
 // pdb: BSFaceGenModel::KillTextureData | BSFaceGenModel.obj | fnv360_0721_beta, objrun_prop, low
-namespace N5968 {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;struct Value{void FUN_00595df0();};struct Storage {int unk00,unk04;Value* value;void FUN_005967e0();};struct Owner{int unk00,unk04,unk08;Storage* storage;void FUN_005968e0();};void Owner::FUN_005968e0(){if(storage){Value* value=storage->value;if(value){value->FUN_00595df0();DAT_01090a78.FUN_0086ba60(value);}storage->value=0;Storage* old=storage;if(old){old->FUN_005967e0();DAT_01090a78.FUN_0086ba60(old);}storage=0;}}}
+namespace N5968 {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;struct Value{void FUN_00595df0();};struct Storage {int unk00,unk04;Value* value;void FUN_005967e0();};struct Owner{int unk00,unk04,unk08;Storage* storage;void FUN_005968e0();};void Owner::FUN_005968e0(){if(storage){Value* value=storage->value;if(value){value->FUN_00595df0();DAT_01090a78.MemoryManager_Deallocate(value);}storage->value=0;Storage* old=storage;if(old){old->FUN_005967e0();DAT_01090a78.MemoryManager_Deallocate(old);}storage=0;}}}
 }   // namespace f3m_005968e0
 
 // @f3 0x0059fc20
 namespace f3m_0059fc20 {
 // pdb: BSTreeNode::SetVisibilityOnBranch | BSTreeNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: asLevel, acTest
-struct Extra59FC{unsigned char unk00;unsigned char unk01;unsigned char unk02;unsigned char unk03;unsigned char unk04;unsigned char unk05;unsigned char unk06;unsigned char unk07;unsigned char unk08;unsigned char unk09;unsigned char unk0A;unsigned char unk0B;unsigned char unk0C;unsigned char unk0D;unsigned char unk0E;unsigned char unk0F;unsigned char unk10;unsigned char unk11;unsigned char unk12;unsigned char unk13;unsigned char unk14;unsigned char unk15;unsigned char unk16;unsigned char unk17;unsigned char unk18;unsigned char unk19;unsigned char value;};struct Record59FC{int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;int unk24;int unk28;int unk2C;unsigned flags;Extra59FC* FUN_00826590(int);};struct Owner59FC;struct Vtable59FC{void* unk000;void* unk004;void* unk008;void* unk00C;void* unk010;void* unk014;void* unk018;void* unk01C;void* unk020;void* unk024;void* unk028;void* unk02C;void* unk030;void* unk034;void* unk038;void* unk03C;void* unk040;void* unk044;void* unk048;void* unk04C;void* unk050;void* unk054;void* unk058;void* unk05C;void* unk060;void* unk064;void* unk068;void* unk06C;void* unk070;void* unk074;void* unk078;void* unk07C;void* unk080;void* unk084;void* unk088;void* unk08C;void* unk090;void* unk094;void* unk098;void* unk09C;void* unk0A0;void* unk0A4;void* unk0A8;void* unk0AC;void* unk0B0;void* unk0B4;void* unk0B8;void* unk0BC;void* unk0C0;void* unk0C4;void* unk0C8;void* unk0CC;void* unk0D0;void* unk0D4;void* unk0D8;void* unk0DC;void* unk0E0;void* unk0E4;void* unk0E8;void* unk0EC;void* unk0F0;void* unk0F4;void* unk0F8;void* unk0FC;void* unk100;void* unk104;void* unk108;void* unk10C;Record59FC* (__thiscall *Lookup)(Owner59FC*,unsigned);};struct Owner59FC{Vtable59FC* vtable;bool FUN_0059fc20(unsigned,unsigned char);};bool Owner59FC::FUN_0059fc20(unsigned key,unsigned char value){Record59FC* record=vtable->Lookup(this,key);if(!record)return false;if(value==0xff){record->flags|=1;return true;}record->flags&=~1u;Extra59FC* extra=record->FUN_00826590(0);if(extra)extra->value=value;return true;}
+struct Extra59FC{unsigned char unk00;unsigned char unk01;unsigned char unk02;unsigned char unk03;unsigned char unk04;unsigned char unk05;unsigned char unk06;unsigned char unk07;unsigned char unk08;unsigned char unk09;unsigned char unk0A;unsigned char unk0B;unsigned char unk0C;unsigned char unk0D;unsigned char unk0E;unsigned char unk0F;unsigned char unk10;unsigned char unk11;unsigned char unk12;unsigned char unk13;unsigned char unk14;unsigned char unk15;unsigned char unk16;unsigned char unk17;unsigned char unk18;unsigned char unk19;unsigned char value;};struct Record59FC{int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;int unk24;int unk28;int unk2C;unsigned flags;Extra59FC* FUN_00826590(int);};struct Owner59FC;struct Vtable59FC{void* unk000;void* unk004;void* unk008;void* unk00C;void* unk010;void* unk014;void* unk018;void* unk01C;void* unk020;void* unk024;void* unk028;void* unk02C;void* unk030;void* unk034;void* unk038;void* unk03C;void* unk040;void* unk044;void* unk048;void* unk04C;void* unk050;void* unk054;void* unk058;void* unk05C;void* unk060;void* unk064;void* unk068;void* unk06C;void* unk070;void* unk074;void* unk078;void* unk07C;void* unk080;void* unk084;void* unk088;void* unk08C;void* unk090;void* unk094;void* unk098;void* unk09C;void* unk0A0;void* unk0A4;void* unk0A8;void* unk0AC;void* unk0B0;void* unk0B4;void* unk0B8;void* unk0BC;void* unk0C0;void* unk0C4;void* unk0C8;void* unk0CC;void* unk0D0;void* unk0D4;void* unk0D8;void* unk0DC;void* unk0E0;void* unk0E4;void* unk0E8;void* unk0EC;void* unk0F0;void* unk0F4;void* unk0F8;void* unk0FC;void* unk100;void* unk104;void* unk108;void* unk10C;Record59FC* (__thiscall *Lookup)(Owner59FC*,unsigned);};struct Owner59FC{Vtable59FC* vtable;bool BSTreeNode_SetVisibilityOnBranch(unsigned,unsigned char);};bool Owner59FC::BSTreeNode_SetVisibilityOnBranch(unsigned key,unsigned char value){Record59FC* record=vtable->Lookup(this,key);if(!record)return false;if(value==0xff){record->flags|=1;return true;}record->flags&=~1u;Extra59FC* extra=record->FUN_00826590(0);if(extra)extra->value=value;return true;}
 }   // namespace f3m_0059fc20
 
 // @f3 0x00588e30
@@ -8356,12 +8368,12 @@ struct Obj59ffc0
     char pad0004[0xec];
     Ptr59ffc0 m_ptr;
 
-    void FUN_0059ffc0(void* arg);
+    void BSTreeNode_SetBillboard(void* arg);
 };
 
 // pdb: BSTreeNode::SetBillboard | BSTreeNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apGeom
-void Obj59ffc0::FUN_0059ffc0(void* arg)
+void Obj59ffc0::BSTreeNode_SetBillboard(void* arg)
 {
     if (!arg)
         return;
@@ -8383,7 +8395,7 @@ namespace f3m_00599c30 {
 extern void* DAT_01073a0c;
 extern float DAT_0108ec68[3];
 extern double DAT_00dc2d10;
-extern void __cdecl FUN_0058f8e0(void* owner, int value);
+extern void __cdecl BSFaceGenManager_ReplaceFaceMeshLOD(void* owner, int value);
 
 struct Owner2 : Owner {
     void FUN_00599670(int);
@@ -8404,16 +8416,16 @@ void Owner2::FUN_00599670(int param) {
     delta.z = pos.z - unk94;
     float dist = (float)sqrt(delta.x*delta.x + delta.y*delta.y + delta.z*delta.z);
     if ((dist > DAT_01073b38 + DAT_00dc2d10 && !unkE0) || param == 0) {
-        FUN_0058f8e0(this, 0);
+        BSFaceGenManager_ReplaceFaceMeshLOD(this, 0);
     } else if ((DAT_01073b38 - DAT_00dc2d10 > dist && unkE0) || param == 1) {
-        FUN_0058f8e0(this, 1);
+        BSFaceGenManager_ReplaceFaceMeshLOD(this, 1);
     }
 }
 
 }
 
 // @f3 0x00594ad0
-// Proposed name (inferred, medium confidence): std::_Destroy_range
+// name: inferred, medium confidence: std::_Destroy_range
 namespace f3m_00594ad0 {
 struct Record594ad0 {
     unsigned int unk00;
@@ -8430,7 +8442,7 @@ struct Record594ad0 {
     unsigned int unk2C;
     void FUN_005940e0();
 };
-void __stdcall FUN_00594ad0(Record594ad0* first, Record594ad0* last) {
+void __stdcall std__Destroy_range(Record594ad0* first, Record594ad0* last) {
     for (; first != last; ++first) first->FUN_005940e0();
 }
 }   // namespace f3m_00594ad0
@@ -8454,7 +8466,7 @@ struct String594060 {
 
 void String594060::FUN_00594060() {
     if (capacity >= 0x10)
-        Helpers452::DAT_01090a78.FUN_0086ba60(bx.ptr);
+        Helpers452::DAT_01090a78.MemoryManager_Deallocate(bx.ptr);
     capacity = 0xf;
     length = 0;
     bx.buf[0] = 0;
@@ -8473,7 +8485,7 @@ namespace f3m_005858d0 {
 
 // pdb: MagicFormulas::CalcSunDamage | MagicFormulas.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afMagnitude, afTimeOfDay, afSunrise, afSunset, abSunVisible, afWeatherScale, abUnderWater
-float FUN_005858d0(float arg1, float arg2, float arg3, float arg4, char arg5, float arg6, char arg7)
+float MagicFormulas_CalcSunDamage(float arg1, float arg2, float arg3, float arg4, char arg5, float arg6, char arg7)
 {
     if (arg2 < arg3 || arg2 > arg4)
         return 0.0f;
@@ -8506,21 +8518,21 @@ extern S5813Entry DAT_00f5ef58[];
 extern float DAT_0116d104;
 
 struct FUN_00aa5140 {
-    int __thiscall FUN_00aa5230(int);
+    int __thiscall BSRandom_UnsignedInt(int);
 };
 
 namespace fnvc_adapt { extern "C" FUN_00aa5140& __cdecl FUN_0044a2d0(void); }
-extern "C" float __cdecl FUN_00580be0(float, float);
+extern "C" float __cdecl AiFormulas_RandomHour(float, float);
 
 // pdb: AiFormulas::ComputeRandomSandboxActivityStartAndDuration | AiFormulas.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiActivity, afStartOut, afDurationOut
-void FUN_00581310(int index, float* pOutA, float* pOutB)
+void AiFormulas_ComputeRandomSandboxActivityStartAndDuration(int index, float* pOutA, float* pOutB)
 {
     S5813Entry* e = &DAT_00f5ef58[index];
 
     float& r1 = e->f04 ? e->f04->value : (DAT_0116d104 = 0.0f);
     float& r0 = e->f00 ? e->f00->value : (DAT_0116d104 = 0.0f);
-    *pOutA = FUN_00580be0(r0, r1);
+    *pOutA = AiFormulas_RandomHour(r0, r1);
 
     float& r3 = e->f0c ? e->f0c->value : (DAT_0116d104 = 0.0f);
     float& r2 = e->f08 ? e->f08->value : (DAT_0116d104 = 0.0f);
@@ -8528,7 +8540,7 @@ void FUN_00581310(int index, float* pOutA, float* pOutB)
     float b = r3;
 
     FUN_00aa5140& gen = fnvc_adapt::FUN_0044a2d0();
-    int i = gen.FUN_00aa5230(-1);
+    int i = gen.BSRandom_UnsignedInt(-1);
 
     *pOutB = a + (b - a) * (float)(unsigned int)i * 2.3283064365386963e-10;
 }
@@ -8606,11 +8618,11 @@ struct PartU587100 {
     virtual void v8c();
     virtual void v90();
     virtual float v94(int i);
-    int FUN_00587100();
+    int BSFaceGenAnimationData_GetCurrentExpression();
 };
 
 // pdb: BSFaceGenAnimationData::GetCurrentExpression | BSFaceGenAnimationData.obj | fnv360_0822_retail, call_seq, medium
-int PartU587100::FUN_00587100()
+int PartU587100::BSFaceGenAnimationData_GetCurrentExpression()
 {
     float best = 0.0f;
     int index = -1;
@@ -8634,22 +8646,22 @@ struct SmallArg593e50 {
     char zero;
 };
 
-void __cdecl FUN_00593db0(void* first, void* last, void* dest, void* extra0, void* extra1, SmallArg593e50 tag);
+void __cdecl std_allocator_allocate(void* first, void* last, void* dest, void* extra0, void* extra1, SmallArg593e50 tag);
 
 void __cdecl FUN_00593e50(void* first, void* volatile position, void* dest)
 {
     SmallArg593e50 tag;
     tag.zero = 0;
-    FUN_00593db0(first, position, dest, position, position, tag);
+    std_allocator_allocate(first, position, dest, position, position, tag);
 }
 }   // namespace f3m_00593e50
 
 // @f3 0x00589a40
 namespace f3m_00589a40 {
-struct Owner589a{int unk00;int unk04;float value;bool FUN_00589a40(float);};
+struct Owner589a{int unk00;int unk04;float value;bool BSFaceGenKeyframe_SetTime(float);};
 // pdb: BSFaceGenKeyframe::SetTime | BSFaceGenKeyframe.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afTime
-bool Owner589a::FUN_00589a40(float next){if(next!=value){value=next;return true;}return false;}
+bool Owner589a::BSFaceGenKeyframe_SetTime(float next){if(next!=value){value=next;return true;}return false;}
 }   // namespace f3m_00589a40
 
 // @f3 0x0058ada0
@@ -8702,7 +8714,7 @@ struct FUN_0058ada0_Obj {
 struct FUN_0058ada0_Node {
     FUN_0058ada0_Obj* FUN_00824a50(void* key);
 };
-void* __cdecl FUN_00424d50(void* table, void* key);
+void* __cdecl BSFaceGenMorphData_DynamicCast(void* table, void* key);
 
 // pdb: BSFaceGenManager::GetFaceGenMorphDataHead | BSFaceGenManager.obj | fnv360_0822_retail, udata + bridge(udata|udata), high
 void* __cdecl BSFaceGenManager_GetFaceGenMorphDataHead(FUN_0058ada0_Node* node)
@@ -8716,23 +8728,24 @@ void* __cdecl BSFaceGenManager_GetFaceGenMorphDataHead(FUN_0058ada0_Node* node)
     }
     if (!r)
         return 0;
-    return FUN_00424d50(DAT_01073ba0, r);
+    return BSFaceGenMorphData_DynamicCast(DAT_01073ba0, r);
 }
 }   // namespace f3m_0058ada0
 
 // @f3 0x00596650
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00596650 {
-struct Heap665 { void FUN_0086ba60(void*); };
+struct Heap665 { void MemoryManager_Deallocate(void*); };
 struct Child665 { void FUN_00595df0(); };
 struct Link665 { int unk00; int unk04; Child665* unk08; };
-struct Owner665 { int unk00; int unk04; int unk08; Link665* unk0c; void FUN_00596650(); };
+struct Owner665 { int unk00; int unk04; int unk08; Link665* unk0c; void BSFaceGenModel_UnloadEGTData(); };
 // pdb: BSFaceGenModel::UnloadEGTData | BSFaceGenModel.obj | fnv360_0822_retail, call_dedup, low
-void Owner665::FUN_00596650() { if(unk0c) { Child665* p=unk0c->unk08; if(p) { p->FUN_00595df0(); DAT_01090a78.FUN_0086ba60(p); unk0c->unk08=0; } } }
+void Owner665::BSFaceGenModel_UnloadEGTData() { if(unk0c) { Child665* p=unk0c->unk08; if(p) { p->FUN_00595df0(); DAT_01090a78.MemoryManager_Deallocate(p); unk0c->unk08=0; } } }
 }   // namespace f3m_00596650
 
 // @f3 0x0059b5f0
-struct HeapB5 { void FUN_0086ba60(void*); };
-struct GlobalB5 { void FUN_0059b000(); ~GlobalB5() { FUN_0059b000(); } void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); } };
+struct HeapB5 { void MemoryManager_Deallocate(void*); };
+struct GlobalB5 { void BSTreeManager_Destructor(); ~GlobalB5() { BSTreeManager_Destructor(); } void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); } };
 extern GlobalB5* DAT_01073c1c;
 // pdb: BSTreeManager::Destroy | BSTreeManager.obj | fnv360_0822_retail, call_gap, low
 void FUN_0059b5f0() { if(DAT_01073c1c) { delete DAT_01073c1c; DAT_01073c1c=0; } }
@@ -8742,10 +8755,10 @@ namespace f3m_00594d60 {
 namespace match594d60 {
 struct Owner;struct DestroyPolicy {};
 void FUN_00594470(void*,unsigned,Owner*,DestroyPolicy);
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct Owner {int unk00;void* data;unsigned count,capacity;void FUN_00594d60();};
 // pdb: TESEffectShader::CalculateEdgeEffectPulse | TESEffectShader.obj | tesv_win, objrun_open, low
-void Owner::FUN_00594d60(){DestroyPolicy policy;if(data){FUN_00594470(data,count,this,policy);DAT_01090a78.FUN_0086ba60(data);}data=0;count=0;capacity=0;}
+void Owner::FUN_00594d60(){DestroyPolicy policy;if(data){FUN_00594470(data,count,this,policy);DAT_01090a78.MemoryManager_Deallocate(data);}data=0;count=0;capacity=0;}
 }
 }   // namespace f3m_00594d60
 
@@ -8763,10 +8776,10 @@ unsigned __cdecl FUN_0058f2a0(unsigned row,unsigned column){if(!Global58f2::DAT_
 // @f3 0x0058dd90
 #include <vector>
 namespace f3m_0058dd90 {
-struct Owner8DD {std::vector<float> values;unsigned a,b;Owner8DD(unsigned,unsigned);Owner8DD FUN_0058dd90(float);};
+struct Owner8DD {std::vector<float> values;unsigned a,b;Owner8DD(unsigned,unsigned);Owner8DD FR2MatrixVTC_OperatorMultiply(float);};
 // pdb: FR2MatrixVTC<float>::operator* | BSFaceGenManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: d
-Owner8DD Owner8DD::FUN_0058dd90(float scale){Owner8DD result(a,b);std::vector<float>::iterator input=values.begin();std::vector<float>::iterator output=result.values.begin();for(;input!=values.end();++input,++output)*output=*input*scale;return result;}
+Owner8DD Owner8DD::FR2MatrixVTC_OperatorMultiply(float scale){Owner8DD result(a,b);std::vector<float>::iterator input=values.begin();std::vector<float>::iterator output=result.values.begin();for(;input!=values.end();++input,++output)*output=*input*scale;return result;}
 }   // namespace f3m_0058dd90
 
 // @f3 0x00585a30
@@ -8848,16 +8861,16 @@ float __cdecl FUN_005838a0(const ScaleSource* source, float value)
 
 // @f3 0x00597420
 namespace f3m_00597420 {
-struct Heap742 { void FUN_0086ba60(void*); };
+struct Heap742 { void MemoryManager_Deallocate(void*); };
 class BSFaceGenMorph { public: virtual __forceinline ~BSFaceGenMorph() {} };
 class BSFaceGenMorphStatistical : public BSFaceGenMorph {
 public:
 void* unk04;
-virtual __forceinline ~BSFaceGenMorphStatistical() { if(unk04) DAT_01090a78.FUN_0086ba60(unk04); }
-BSFaceGenMorphStatistical* FUN_00597420(unsigned flags);
+virtual __forceinline ~BSFaceGenMorphStatistical() { if(unk04) DAT_01090a78.MemoryManager_Deallocate(unk04); }
+BSFaceGenMorphStatistical* BSFaceGenMorphStatistical_ScalarDeletingDestructor(unsigned flags);
 };
 // pdb: BSFaceGenMorphStatistical::`scalar deleting destructor' | BSFaceGenMorph.obj | fnv360_0822_retail, vtable, medium
-BSFaceGenMorphStatistical* BSFaceGenMorphStatistical::FUN_00597420(unsigned flags) { this->BSFaceGenMorphStatistical::~BSFaceGenMorphStatistical(); if(flags&1) DAT_01090a78.FUN_0086ba60(this); return this; }
+BSFaceGenMorphStatistical* BSFaceGenMorphStatistical::BSFaceGenMorphStatistical_ScalarDeletingDestructor(unsigned flags) { this->BSFaceGenMorphStatistical::~BSFaceGenMorphStatistical(); if(flags&1) DAT_01090a78.MemoryManager_Deallocate(this); return this; }
 }   // namespace f3m_00597420
 
 // @f3 0x00588da0
@@ -8870,15 +8883,15 @@ Iterator588d Wrapper588d::FUN_00588da0(int){return current++;}
 }   // namespace f3m_00588da0
 
 // @f3 0x0058ac10
-// Proposed name (inferred, medium confidence): std::_Allocate
+// name: inferred, medium confidence: std::_Allocate
 #include <new>
 namespace f3m_0058ac10 {
 namespace Match8AC {
-struct Heap {void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;
-void* __cdecl FUN_0058ac10(unsigned count){
+struct Heap {void* MemoryManager_Allocate(unsigned);};extern Heap DAT_01090a78;
+void* __cdecl std__Allocate_3(unsigned count){
  if(count<=0)count=0;
  else if(0xffffffffu/count<1)throw std::bad_alloc(0);
- return DAT_01090a78.FUN_0086b930(count);
+ return DAT_01090a78.MemoryManager_Allocate(count);
 }
 }
 }   // namespace f3m_0058ac10
@@ -8939,12 +8952,12 @@ struct Obj586470 {
     bool unk18c;
     bool unk18d;
     bool unk18e;
-    void FUN_00586470(bool on, bool instant);
+    void BSFaceGenAnimationData_SetDead(bool on, bool instant);
 };
 
 // pdb: BSFaceGenAnimationData::SetDead | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abDead, abInstant
-void Obj586470::FUN_00586470(bool on, bool instant)
+void Obj586470::BSFaceGenAnimationData_SetDead(bool on, bool instant)
 {
     if (on) {
         if (!unk18e) {
@@ -9053,12 +9066,12 @@ struct Base0059fbf0
     virtual void slot108();
     virtual Obj0059fbf0* Get();
 
-    bool FUN_0059fbf0(bool enable);
+    bool BSTreeNode_SetVisibilityForBillboards(bool enable);
 };
 
 // pdb: BSTreeNode::SetVisibilityForBillboards | BSTreeNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abVisible
-bool Base0059fbf0::FUN_0059fbf0(bool enable)
+bool Base0059fbf0::BSTreeNode_SetVisibilityForBillboards(bool enable)
 {
     Obj0059fbf0* object = Get();
     if (!object)
@@ -9081,7 +9094,7 @@ struct Actor5816c0 { float FUN_005a28e0(unsigned int value); };
 
 // pdb: AiFormulas::AVDeriveFromPrimary | AiFormulas.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, aiWhich
-float FUN_005816c0(Actor5816c0* actor, int type)
+float AiFormulas_AVDeriveFromPrimary(Actor5816c0* actor, int type)
 {
     float result = 0.0f;
     if (type == 0x11) {
@@ -9097,7 +9110,7 @@ float FUN_005816c0(Actor5816c0* actor, int type)
 // @f3 0x005829d0
 // Proposed name (inferred, low confidence): GetRandomFloatInRange
 namespace f3m_005829d0 {
-struct Rng5829d0 { unsigned int FUN_0086c4b0(unsigned int max); };
+struct Rng5829d0 { unsigned int BSRandom_UnsignedInt(unsigned int max); };
 Rng5829d0* FUN_0044a2d0();
 
 float FUN_005829d0(float a, float b)
@@ -9107,7 +9120,7 @@ float FUN_005829d0(float a, float b)
     if (lo == hi)
         return lo;
     Rng5829d0* g = FUN_0044a2d0();
-    unsigned int r = g->FUN_0086c4b0(0xffffffff);
+    unsigned int r = g->BSRandom_UnsignedInt(0xffffffff);
     return (float)(lo + (float)r * (hi - lo) * 2.3283064365386963e-10);
 }
 }   // namespace f3m_005829d0
@@ -9231,13 +9244,13 @@ float __cdecl FUN_00582750(int value, int, int, bool first, bool second) {
 
 // @f3 0x0059fde0
 struct LeafPixelShader : public NiRefObject {};
-struct Heap59fde0 { void* FUN_0086b930(unsigned int bytes); void FUN_0086ba60(void* p); };
+struct Heap59fde0 { void* MemoryManager_Allocate(unsigned int bytes); void MemoryManager_Deallocate(void* p); };
 namespace n59fde0 { extern Heap59fde0 DAT_01090a78; }
 template <> class NiPointer<LeafPixelShader> {
 public:
     LeafPixelShader* m_pObject;
     ~NiPointer();
-    static void operator delete[](void* p) { n59fde0::DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete[](void* p) { n59fde0::DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct FUN_00ad2ad0 {
     virtual void v0();
@@ -9276,7 +9289,7 @@ struct FixedString {
         InterlockedDecrement((volatile long*)(handle - 8));
     }
     static void operator delete(void* memory) {
-        Helpers452::DAT_01090a78.FUN_0086ba60(memory);
+        Helpers452::DAT_01090a78.MemoryManager_Deallocate(memory);
     }
 };
 // pdb: BSFaceGenBaseMorphExtraData::KillSDM | BSFaceGenMorphData.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: BSTArray<unsigned char,class BSTSmallArrayHeapAllocator<4> >::DestructItems)
@@ -9373,7 +9386,7 @@ struct Vec58{
     void* alloc;void** first;void** last;void** end;
     __forceinline unsigned int size()const{return first==0?0:last-first;}
     __forceinline It58 begin(){return It58(first,this);}
-    void FUN_00559c90(It58 where,unsigned int count,void* const& val);
+    void std_vector__Insert_n(It58 where,unsigned int count,void* const& val);
     It58 FUN_0058d9a0(It58 where,void* const& val);
 };
 __forceinline It58::It58(void** p,Vec58* c){
@@ -9389,7 +9402,7 @@ __forceinline It58& It58::operator+=(int off){
 // pdb params: _Val
 It58 Vec58::FUN_0058d9a0(It58 where,void* const& val){
     unsigned int off=size()==0?0:where-begin();
-    FUN_00559c90(where,1,val);
+    std_vector__Insert_n(where,1,val);
     return begin()+off;
 }
 }   // namespace f3m_0058d9a0
@@ -9418,15 +9431,15 @@ struct C665be0_shell
     void* unk18;
     FUN_0059ac70_interface* unk1c;
 
-    void FUN_0059ac70(int value);
+    void BSTreeManager_RemoveBackgroundLoadedTree(int value);
 };
 
-extern "C" void __cdecl FUN_00aaace0(void*);
+extern "C" void __cdecl NiObjectGarbage_Add(void*);
 
 // @fnv 0x00665be0
 // pdb: BSTreeManager::RemoveBackgroundLoadedTree | BSTreeManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apRef
-void C665be0_shell::FUN_0059ac70(int value)
+void C665be0_shell::BSTreeManager_RemoveBackgroundLoadedTree(int value)
 {
     void* result = 0;
 
@@ -9436,7 +9449,7 @@ void C665be0_shell::FUN_0059ac70(int value)
 
         if (result != 0)
         {
-            FUN_00aaace0(result);
+            NiObjectGarbage_Add(result);
         }
     }
 }
@@ -9473,11 +9486,11 @@ extern float flt_00f61938;
 extern double DAT_01020758;
 namespace f3m_00584a00 {
 
-float __cdecl FUN_0047ca30(float, float);
+float __cdecl BSRoundToNearest(float, float);
 
 // pdb: GamePlayFormulas::GetRepairCost | GamePlayFormulas.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiVendorRepairSkill, afCondition, afValue
-int __cdecl FUN_00584a00(int percent, float value, float scale)
+int __cdecl GamePlayFormulas_GetRepairCost(int percent, float value, float scale)
 {
     int count = 0;
     float t = flt_00f61920 + (flt_00f6192c - flt_00f61920) * percent / 100.0;
@@ -9486,7 +9499,7 @@ int __cdecl FUN_00584a00(int percent, float value, float scale)
 
     if (u > 0.5f)
     {
-        count = (int)FUN_0047ca30(u, 1.0f);
+        count = (int)BSRoundToNearest(u, 1.0f);
         if (count <= 1)
             count = 1;
     }
@@ -9501,7 +9514,7 @@ namespace f3m_005819e0 {
 static __forceinline float Max58(float a,float b){return a>b?a:b;}
 // pdb: AiFormulas::GetFollowRadiusStop | AiFormulas.obj | fnv360_0822_retail, objrun, medium
 // pdb params: afbasePackRadius
-float __cdecl FUN_005819e0(float x){
+float __cdecl AiFormulas_GetFollowRadiusStop(float x){
     return Max58(x*DAT_00f5ef14,x-DAT_00f5ef08);
 }
 }   // namespace f3m_005819e0
@@ -9580,7 +9593,7 @@ FUN_00599780::FUN_00599780() : NiNode(0), m_spAC(0)
 // @f3 0x0058cde0
 namespace f3m_0058cde0 {
 namespace match58cde0 {
-void FUN_00c01e8b();void FUN_00bdc3d0(const char*,unsigned);extern const char DAT_00dfbef0[];
+void FUN_00c01e8b();void fr2Assert(const char*,unsigned);extern const char DAT_00dfbef0[];
 struct Owner58cde0 {
  int unk00;float* first;float* last;float* capacity;unsigned width,height;
  float* Begin(){float* p=first;if(p>last)FUN_00c01e8b();return p;}
@@ -9591,12 +9604,12 @@ struct Owner58cde0 {
   float& Value(){if(p>=o->last)FUN_00c01e8b();return *p;}
   void Next(){if(p>=o->last)FUN_00c01e8b();++p;}
  };
- Owner58cde0* FUN_0058cde0(Owner58cde0* other);
+ Owner58cde0* FR2MatrixVTC_OperatorAddAssign(Owner58cde0* other);
 };
 // pdb: FR2MatrixVTC<float>::operator+= | BSFaceGenManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: m
-Owner58cde0* Owner58cde0::FUN_0058cde0(Owner58cde0* other) {
- if(width!=other->width || height!=other->height)FUN_00bdc3d0(DAT_00dfbef0,0x24f);
+Owner58cde0* Owner58cde0::FR2MatrixVTC_OperatorAddAssign(Owner58cde0* other) {
+ if(width!=other->width || height!=other->height)fr2Assert(DAT_00dfbef0,0x24f);
  Iter i(this,Begin());Iter j(other,other->Begin());
  while(i.p!=End() && j.p!=other->End()) {i.Value()+=j.Value();i.Next();j.Next();}
  return this;
@@ -9629,24 +9642,24 @@ struct EntryRange
     void FUN_00594ec0(Entry* begin, Entry* end);
 };
 
-void FUN_00594b30(Entry* begin, Entry* end, EntryRange* range, Entry* contextEnd);
+void std__Destroy_range_3(Entry* begin, Entry* end, EntryRange* range, Entry* contextEnd);
 
 void EntryRange::FUN_00594ec0(Entry* begin, Entry* volatile end)
 {
-    FUN_00594b30(begin, end, this, end);
+    std__Destroy_range_3(begin, end, this, end);
 }
 }   // namespace f3m_00594ec0
 
 // @f3 0x00586c80
 namespace Task577 {
-struct Heap { void* FUN_0086b930(unsigned bytes); void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned bytes); void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct FUN_0058a210 {
     virtual ~FUN_0058a210();
     int type; float time; float* quantities; unsigned count;
     FUN_0058a210(int, unsigned);
-    static void* operator new(unsigned bytes) {return DAT_01090a78.FUN_0086b930(bytes);}
-    static void operator delete(void* p) {DAT_01090a78.FUN_0086ba60(p);}
+    static void* operator new(unsigned bytes) {return DAT_01090a78.MemoryManager_Allocate(bytes);}
+    static void operator delete(void* p) {DAT_01090a78.MemoryManager_Deallocate(p);}
     bool Set(unsigned index,float value) {
         if(index<count && quantities[index]!=value) {quantities[index]=value;return true;}
         return false;
@@ -9839,11 +9852,11 @@ struct Owner {
     unsigned unk188;
     unsigned short unk18c;
     bool dead;
-    void FUN_00586c80(float*);
+    void BSFaceGenAnimationData_SetExpressionTarget(float*);
 };
 // pdb: BSFaceGenAnimationData::SetExpressionTarget | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apQuantities
-void Owner::FUN_00586c80(float* quantities) {
+void Owner::BSFaceGenAnimationData_SetExpressionTarget(float* quantities) {
     if(dead || quantities==0) {Reset();return;}
     if(target) delete target;
     target=new FUN_0058a210(1,15);
@@ -9855,7 +9868,7 @@ void Owner::FUN_00586c80(float* quantities) {
 // @f3 0x00586e80
 namespace f3m_00586e80 {
 namespace task0591 {
-struct Heap { void* FUN_0086b930(unsigned int); }; extern Heap DAT_01090a78;
+struct Heap { void* MemoryManager_Allocate(unsigned int); }; extern Heap DAT_01090a78;
 class Frame { public:
 virtual ~Frame();
 virtual void v04();
@@ -9873,8 +9886,8 @@ virtual void v30();
 virtual void v34();
 virtual void v38();
 int type; float time; float* quantities; unsigned count;
-Frame(int,unsigned); bool FUN_00585b00(unsigned,float);
-static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
+Frame(int,unsigned); bool BSFaceGenKeyframeMultiple_SetQuantity(unsigned,float);
+static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
 };
 class Animation { public:
 virtual void v000();
@@ -9951,16 +9964,16 @@ virtual void v118();
 virtual void v11c();
 virtual void v120();
 unsigned unk04,unk08; Frame* target; Frame current;
-void FUN_00586e80(int expression,float quantity);
+void BSFaceGenAnimationData_SetExpressionTarget_2(int expression,float quantity);
 };
 // pdb: BSFaceGenAnimationData::SetExpressionTarget | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeExpression, afValue
-void Animation::FUN_00586e80(int expression,float quantity) {
+void Animation::BSFaceGenAnimationData_SetExpressionTarget_2(int expression,float quantity) {
  if(expression < -1 || expression > 15 || quantity < 0.0 || quantity > 1.0) return;
  if(target) target->v20(true);
  else { target=new Frame(1,15); target->v38(); }
  if(expression == -1 || quantity == 0.0) return;
- target->FUN_00585b00(expression,quantity);
+ target->BSFaceGenKeyframeMultiple_SetQuantity(expression,quantity);
  if(!current.v2c(target)) v120();
 }
 }
@@ -10053,7 +10066,7 @@ struct Finder { int FUN_00bc7d50(const char*, unsigned int, unsigned int, unsign
 extern Finder* DAT_011785d0;
 extern const char DAT_00dfbed0[];
 extern const char DAT_00db3438[];
-struct Str { char* data; void FUN_004019c0(const char*, int); };
+struct Str { char* data; void BSStringT_Set(const char*, int); };
 extern int __cdecl FUN_00403a00(Str*, const char*, ...);
 __forceinline bool FileExists(const char* name) { return DAT_011785d0 && DAT_011785d0->FUN_00bc7d50(name, 0, 6, 2); }
 }
@@ -10061,7 +10074,7 @@ using namespace a4_58caf0;
 
 // pdb: BSFaceGenManager::GetAsNearestDetailDDSFile | BSFaceGenManager.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aOutFilename, aeSex, acAge, apModel
-char* __cdecl FUN_0058caf0(Str* out, int mode, unsigned char percent, const char* path)
+char* __cdecl BSFaceGenManager_GetAsNearestDetailDDSFile(Str* out, int mode, unsigned char percent, const char* path)
 {
     char base[260];
     char kind = 'M';
@@ -10087,7 +10100,7 @@ char* __cdecl FUN_0058caf0(Str* out, int mode, unsigned char percent, const char
             return out->data;
         value -= 10;
     } while (value >= 0);
-    out->FUN_004019c0(DAT_00db3438, 0);
+    out->BSStringT_Set(DAT_00db3438, 0);
     return 0;
 }
 
@@ -10460,7 +10473,7 @@ public:
     unsigned int unkf0;
     signed char kind;
 
-    int FUN_0073b220();
+    int MiddleHighProcess_GetLastBoundWeapon();
 };
 
 float __cdecl FUN_00582b90(SpreadValues_582c90* owner, int weaponKind);
@@ -10470,7 +10483,7 @@ float __cdecl FUN_00582c90(SpreadValues_582c90* owner, SpreadWeapon_582c90* weap
                           bool third, bool useThird)
 {
     int actorValue;
-    if (!weapon || (actorValue = weapon->FUN_0073b220()) == -1)
+    if (!weapon || (actorValue = weapon->MiddleHighProcess_GetLastBoundWeapon()) == -1)
         actorValue = 0x2d;
 
     float conditionTerm = DAT_00f603cc * condition + DAT_00f603c0;
@@ -10522,7 +10535,7 @@ float __cdecl FUN_00582c90(SpreadValues_582c90* owner, SpreadWeapon_582c90* weap
 // @f3 0x0058de30
 extern const char DAT_00dfbef0[];
 namespace f3m_0058de30 {
-void FUN_00bdc3d0(const char*, unsigned);
+void fr2Assert(const char*, unsigned);
 
 namespace f3m_0058de30 {
 struct RowRef58de30
@@ -10551,15 +10564,15 @@ inline float* RowOf(::FUN_0058dc00& m, unsigned i)
 struct Mat58de30 : ::FUN_0058dc00
 {
     Mat58de30();
-    ::FUN_0058dc00 FUN_0058de30(::FUN_0058dc00& b);
+    ::FUN_0058dc00 FR2MatrixVTC_OperatorMultiply_2(::FUN_0058dc00& b);
 };
 
 // pdb: FR2MatrixVTC<float>::operator* | BSFaceGenManager.obj | fnv360_0822_retail, objrun, medium
 // pdb params: m
-::FUN_0058dc00 Mat58de30::FUN_0058de30(::FUN_0058dc00& b)
+::FUN_0058dc00 Mat58de30::FR2MatrixVTC_OperatorMultiply_2(::FUN_0058dc00& b)
 {
     if (cols != b.rows)
-        FUN_00bdc3d0(DAT_00dfbef0, 0x113);
+        fr2Assert(DAT_00dfbef0, 0x113);
     ::FUN_0058dc00 result(rows, b.cols);
     for (unsigned i = 0; i < (unsigned)rows; i++)
     {
@@ -10673,7 +10686,7 @@ float __cdecl FUN_00582b30(Actor* actor, int index, bool fractional);
 
 // pdb: GamePlayFormulas::GetActorWalkSpeed | GamePlayFormulas.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apActor, pWeap, pArmor, abSneaking, abNoWeapon, abIsNpc, abOverEncumbered
-float __cdecl FUN_005845b0(Actor* actor, float level, bool flagA, bool flagB, bool flagC, bool skip)
+float __cdecl GamePlayFormulas_GetActorWalkSpeed(Actor* actor, float level, bool flagA, bool flagB, bool flagC, bool skip)
 {
     level = (level > DAT_00f610b0) ? DAT_00f610b0 : level;
     float sum = (1.0f - FUN_00582b30(actor, 30, 0)) + (1.0f - FUN_00582b30(actor, 29, 0));
@@ -10728,7 +10741,7 @@ public:
  typedef T value_type;typedef T* pointer;typedef const T* const_pointer;typedef T& reference;typedef const T& const_reference;typedef size_t size_type;typedef ptrdiff_t difference_type;
  template<class U> struct rebind {typedef Alloc58d760<U> other;};
  Alloc58d760() {} template<class U> Alloc58d760(const Alloc58d760<U>&) {}
- void deallocate(T* p,size_t) {Helpers452::DAT_01090a78.FUN_0086ba60(p);}
+ void deallocate(T* p,size_t) {Helpers452::DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 struct Rec58d760 {
  std::vector<int,Alloc58d760<int> > list;
@@ -10917,12 +10930,12 @@ struct Cls {
     QList listbc;
     int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; int unke8; int unkec;
     QList listf0;
-    void FUN_00587960(bool a, bool b, bool c, bool d);
+    void BSFaceGenAnimationData_ClearSpeechKeyframeLists(bool a, bool b, bool c, bool d);
 };
 
 // pdb: BSFaceGenAnimationData::ClearSpeechKeyframeLists | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abClearExpression, abClearPhonemes, abClearModifiers, abClearCustomMorphs
-void Cls::FUN_00587960(bool a, bool b, bool c, bool d) {
+void Cls::BSFaceGenAnimationData_ClearSpeechKeyframeLists(bool a, bool b, bool c, bool d) {
     QItem* it;
     if (a) this->Action();
     if (c) {
@@ -11014,12 +11027,12 @@ typedef NiTMapBase<Alloc58bc80, const char*, NiPointer<Ref58bc80> > Map58bc80;
 struct Owner58bc80 {
     int unk00;
     Map58bc80 map;
-    bool FUN_0058bc80(const char* name);
+    bool BSFaceGenModelMap_KillModelTextureData(const char* name);
 };
 
 // pdb: BSFaceGenModelMap::KillModelTextureData | BSFaceGenManager.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apKey
-bool Owner58bc80::FUN_0058bc80(const char* name)
+bool Owner58bc80::BSFaceGenModelMap_KillModelTextureData(const char* name)
 {
     if (!name || !*name)
         return false;
@@ -11054,9 +11067,9 @@ struct Keyframe {
  virtual ~Keyframe();
  int type; float time; float* quantities; unsigned count;
  Keyframe(int, unsigned);
- bool FUN_00589a40(float);
+ bool BSFaceGenKeyframe_SetTime(float);
  bool SetQuantity(unsigned index,float value) {if(index<count && quantities[index]!=value){quantities[index]=value;return true;}return false;}
- void FUN_0058a730(void*);
+ void BSFaceGenKeyframeMultiple_AddToList(void*);
 };
 struct Owner {
 int unk000;
@@ -11159,16 +11172,16 @@ int unk180;
 int unk184;
 int unk188;
  unsigned short unk18c; bool dead;
- void FUN_00586a40(float*,float);
+ void BSFaceGenAnimationData_AddCustomMorphKeyframe(float*,float);
 };
 // pdb: BSFaceGenAnimationData::AddCustomMorphKeyframe | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apQuantities, afTime
-void Owner::FUN_00586a40(float* quantities,float time) {
+void Owner::BSFaceGenAnimationData_AddCustomMorphKeyframe(float* quantities,float time) {
  Keyframe keyframe(3,1);
  if(dead || quantities==0 || time<0.0) return;
- keyframe.FUN_00589a40(time);
+ keyframe.BSFaceGenKeyframe_SetTime(time);
  for(unsigned i=0;i<1;++i) keyframe.SetQuantity(i,quantities[i]);
- keyframe.FUN_0058a730(&unk0f0);
+ keyframe.BSFaceGenKeyframeMultiple_AddToList(&unk0f0);
 }
 }
 }   // namespace f3m_00586a40
@@ -11176,13 +11189,13 @@ void Owner::FUN_00586a40(float* quantities,float time) {
 // @f3 0x0058c410
 namespace f3m_0058c410 {
 namespace Task1133 {
-struct String { char* data; void FUN_004019c0(const char*,unsigned int); };
+struct String { char* data; void BSStringT_Set(const char*,unsigned int); };
 extern "C" int __cdecl strcpy_s(char*,unsigned int,const char*);
 extern "C" char* __cdecl strrchr(const char*,int);
 extern "C" int __cdecl sprintf_s(char*,unsigned int,const char*,...);
 // pdb: BSFaceGenManager::GetAsNIFFile | BSFaceGenManager.obj | fnv360_0822_debug, objrun, medium
 // pdb params: aOutFilename, apModel
-const char* __cdecl FUN_0058c410(String& result,const char* path) {
+const char* __cdecl BSFaceGenManager_GetAsNIFFile(String& result,const char* path) {
     char normalPath[260];
     char sourcePath[260];
     if(!path) return 0;
@@ -11191,7 +11204,7 @@ const char* __cdecl FUN_0058c410(String& result,const char* path) {
     if(!extension) return 0;
     *extension=0;
     sprintf_s(normalPath,260,"%s.nif",sourcePath);
-    result.FUN_004019c0(normalPath,0);
+    result.BSStringT_Set(normalPath,0);
     return result.data;
 }
 }
@@ -11199,9 +11212,10 @@ const char* __cdecl FUN_0058c410(String& result,const char* path) {
 }   // namespace f3m_0058c410
 
 // @f3 0x005950c0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005950c0 {
 namespace task1170 {
-struct Memory {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Memory DAT_01090a78;
+struct Memory {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Memory DAT_01090a78;
 struct FUN_00594ff0 {
 int unk00;
 int unk04;
@@ -11212,10 +11226,10 @@ int unk14;
 int unk18;
 int unk1c;
 int unk20;
-FUN_00594ff0(unsigned);static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
+FUN_00594ff0(unsigned);static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 // pdb: EGTData::Create | BSFaceGenModel.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: `anonymous namespace'::CreateNiColorA)
 // pdb params: apEGTFilename
-FUN_00594ff0* __cdecl FUN_005950c0(unsigned arg){return new FUN_00594ff0(arg);}
+FUN_00594ff0* __cdecl EGTData_Create(unsigned arg){return new FUN_00594ff0(arg);}
 }
 }   // namespace f3m_005950c0
 
@@ -11226,10 +11240,10 @@ extern const char str_00dfbe70[];
 extern const char str_00dfbe78[];
 namespace f3m_0058c4c0 {
 int __cdecl FUN_00403230(char*,unsigned,const char*,...);
-struct Filename { char* text; void FUN_004019c0(const char*,unsigned); };
+struct Filename { char* text; void BSStringT_Set(const char*,unsigned); };
 // pdb: BSFaceGenManager::GetAsTRIFile | BSFaceGenManager.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aOutFilename, apModel, aeHairPart
-const char* __cdecl FUN_0058c4c0(Filename* output,const char* source,int variant) {
+const char* __cdecl BSFaceGenManager_GetAsTRIFile(Filename* output,const char* source,int variant) {
  char base[260];
  char result[260];
  if(!source) return 0;
@@ -11238,7 +11252,7 @@ const char* __cdecl FUN_0058c4c0(Filename* output,const char* source,int variant
  if(!dot) return 0;
  *dot=0;
  switch(variant){case 0:case 1:FUN_00403230(result,260,str_00dfbe78,base,DAT_00f65d3c[variant]);break;default:FUN_00403230(result,260,str_00dfbe70,base);break;}
- output->FUN_004019c0(result,0);
+ output->BSStringT_Set(result,0);
  return output->text;
 }
 
@@ -11432,11 +11446,11 @@ struct MemScope {
 struct Arg59 { void* p; Arg59(const Arg59&); };
 struct MemoryManager { void* Allocate(unsigned); void Deallocate(void*); };
 extern MemoryManager g_memoryManager;
-struct Info59 { Info59(); ~Info59() { FUN_00ba1250(); } void FUN_00ba1250(); unsigned a,b,c,d,e,f,g; };
+struct Info59 { Info59(); ~Info59() { CSpeedTreeRT_STextures_Destructor(); } void CSpeedTreeRT_STextures_Destructor(); unsigned a,b,c,d,e,f,g; };
 struct Resource59 {
  static void* operator new(size_t n) { return g_memoryManager.Allocate(n); }
  static void operator delete(void* p) { g_memoryManager.Deallocate(p); }
- Resource59(); ~Resource59() { FUN_00ba7530(); } void FUN_00ba7530();
+ Resource59(); ~Resource59() { CSpeedTreeRT_Destructor(); } void CSpeedTreeRT_Destructor();
  int a,b,c,d,e,f,enabled;
 int unk1c;
 int unk20;
@@ -11471,19 +11485,19 @@ int unk90;
 int unk94;
 int unk98;
 int unk9c;
- bool FUN_00ba8fd0(const char*);
- void FUN_00ba50e0(Info59*);
- void FUN_00ba6150(int);
+ bool CSpeedTreeRT_LoadTree_2(const char*);
+ void CSpeedTreeRT_GetTextures(Info59*);
+ void CSpeedTreeRT_SetNumLeafRockingGroups(int);
  void FUN_00ba1370(int);
  void FUN_00ba1300(float*,float*);
- void FUN_00ba5b00(float,float);
- float FUN_00ba6650(float,float,float);
- void FUN_00ba68f0(int,int);
- void FUN_00ba63b0(int); void FUN_00ba6500(int); void FUN_00ba6280(int); void FUN_00ba5d50(int); void FUN_00ba5fb0(int); void FUN_00ba5e80(int);
+ void CSpeedTreeRT_SetTreeSize(float,float);
+ float CSpeedTreeRT_SetWindStrength(float,float,float);
+ void CSpeedTreeRT_SetLocalMatrices(int,int);
+ void CSpeedTreeRT_SetBranchWindMethod(int); void CSpeedTreeRT_SetFrondWindMethod(int); void CSpeedTreeRT_SetLeafWindMethod(int); void CSpeedTreeRT_SetBranchLightingMethod(int); void CSpeedTreeRT_SetFrondLightingMethod(int); void CSpeedTreeRT_SetLeafLightingMethod(int);
  void FUN_00ba1470(float,float);
- bool FUN_00ba7860(int,void*,int);
- void FUN_00ba3550(); unsigned CSpeedTreeRT_GetSeed(); float FUN_00ba13e0(); float FUN_00ba13c0();
- void FUN_00ba5ae0(); void FUN_00ba6be0(); void FUN_00ba46f0();
+ bool CSpeedTreeRT_Compute(int,void*,int);
+ void CSpeedTreeRT_FreeProjectedShadowData(); unsigned CSpeedTreeRT_GetSeed(); float FUN_00ba13e0(); float FUN_00ba13c0();
+ void CSpeedTreeRT_DeleteTransientData(); void CSpeedTreeRT_DeleteBranchGeometry(); void CSpeedTreeRT_DeleteFrondGeometry();
 };
 struct Name59 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual const char* name(); };
 struct Input59 { int a,b,c,d,e,f,g,h,i,j,k,l; Name59 name; };
@@ -11492,32 +11506,32 @@ extern float DAT_0116ef08;
 struct Owner59 {
  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void attach(Input59*); virtual void v5(); virtual void notify(Input59*);
  int unk04,active; Resource59* resource; int unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c; unsigned handle; int unk44; float width,height;
- bool FUN_0059c9c0(Input59*,Arg59);
+ bool BSTreeModel_InitFromBase(Input59*,Arg59);
 };
 // pdb: BSTreeModel::InitFromBase | BSTreeModel.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apTreeObj, aiSeed
-bool Owner59::FUN_0059c9c0(Input59* input,Arg59 arg) {
+bool Owner59::BSTreeModel_InitFromBase(Input59* input,Arg59 arg) {
  if (!input || !input->name.name() || !*input->name.name() || active) return true;
  MemScope scope(31);
  char path[260]; strcpy_s(path,260,str_00dfcce8); strcat_s(path,260,input->name.name());
  Resource59* r=new Resource59;
- if (r->FUN_00ba8fd0(path)) {
+ if (r->CSpeedTreeRT_LoadTree_2(path)) {
   {
-   Info59 info; r->FUN_00ba50e0(&info);
-   if(info.b<=3) r->FUN_00ba6150(2);
-   else { r->FUN_00ba6150(1); if(info.b>6) FUN_00887da0(str_00dfcc88,input->name.name()); }
+   Info59 info; r->CSpeedTreeRT_GetTextures(&info);
+   if(info.b<=3) r->CSpeedTreeRT_SetNumLeafRockingGroups(2);
+   else { r->CSpeedTreeRT_SetNumLeafRockingGroups(1); if(info.b>6) FUN_00887da0(str_00dfcc88,input->name.name()); }
    r->FUN_00ba1370(1);
    float w,h; r->FUN_00ba1300(&w,&h);
-   r->FUN_00ba5b00(DAT_00f65f18*w,DAT_00f65f18*h);
-   r->FUN_00ba6650(0.0f,-1.0f,-1.0f);
-   r->FUN_00ba68f0(0,4); r->enabled=1;
-   r->FUN_00ba63b0(0); r->FUN_00ba6500(0); r->FUN_00ba6280(0); r->FUN_00ba5d50(0); r->FUN_00ba5fb0(0); r->FUN_00ba5e80(0);
+   r->CSpeedTreeRT_SetTreeSize(DAT_00f65f18*w,DAT_00f65f18*h);
+   r->CSpeedTreeRT_SetWindStrength(0.0f,-1.0f,-1.0f);
+   r->CSpeedTreeRT_SetLocalMatrices(0,4); r->enabled=1;
+   r->CSpeedTreeRT_SetBranchWindMethod(0); r->CSpeedTreeRT_SetFrondWindMethod(0); r->CSpeedTreeRT_SetLeafWindMethod(0); r->CSpeedTreeRT_SetBranchLightingMethod(0); r->CSpeedTreeRT_SetFrondLightingMethod(0); r->CSpeedTreeRT_SetLeafLightingMethod(0);
    r->FUN_00ba1470(DAT_00f65f00*DAT_0116ef08,DAT_00f65f0c*DAT_0116ef08);
   }
   active=1;resource=r;attach(input);
-  bool started=r->FUN_00ba7860(0,arg.p,1); if(!started) return started;
-  r->FUN_00ba3550();handle=r->CSpeedTreeRT_GetSeed();width=r->FUN_00ba13e0();height=r->FUN_00ba13c0();notify(input);
-  r->FUN_00ba5ae0();r->FUN_00ba6be0();r->FUN_00ba46f0();return true;
+  bool started=r->CSpeedTreeRT_Compute(0,arg.p,1); if(!started) return started;
+  r->CSpeedTreeRT_FreeProjectedShadowData();handle=r->CSpeedTreeRT_GetSeed();width=r->FUN_00ba13e0();height=r->FUN_00ba13c0();notify(input);
+  r->CSpeedTreeRT_DeleteTransientData();r->CSpeedTreeRT_DeleteBranchGeometry();r->CSpeedTreeRT_DeleteFrondGeometry();return true;
  }
  delete r;return false;
 }
@@ -11574,12 +11588,12 @@ struct TreeData59 {
     void FUN_00ba13a0(float);
     void FUN_00ba1400(float);
     void FUN_00ba1420(float);
-    void FUN_00ba50e0(struct TextureInfo59*);
+    void CSpeedTreeRT_GetTextures(struct TextureInfo59*);
 };
 struct TextureInfo59 {
     char* path; unsigned unk04,unk08,unk0c,unk10,unk14,unk18;
-    void FUN_00ba1230(); void FUN_00ba1250();
-    TextureInfo59(){FUN_00ba1230();} ~TextureInfo59(){FUN_00ba1250();}
+    void FUN_00ba1230(); void CSpeedTreeRT_STextures_Destructor();
+    TextureInfo59(){FUN_00ba1230();} ~TextureInfo59(){CSpeedTreeRT_STextures_Destructor();}
 };
 struct ModelPath59 {void* unk00; char* text; unsigned short length,capacity; unsigned FUN_0045a840(); const char* String(){return text?text:"";}};
 struct Tree59 {
@@ -11711,7 +11725,7 @@ struct Tree59 {
     unsigned unk40;
     unsigned unk44;
     ModelPath59 model;
-    void FUN_004ba470(char*);
+    void TESObjectTREE_GetBillboardTextureFilename(char*);
 };
 extern float DAT_01073d10,DAT_01073cbc,DAT_01073cac,DAT_01073c48,DAT_01073c30;
 extern __declspec(thread) unsigned DAT_0117c298;
@@ -11722,7 +11736,7 @@ struct Context59 {
 };
 struct GuardObject59 {void IncRefCount(); void DecRefCount();};
 struct BSShaderManager {static void GetModifiedTextureFilename(char*,const char*,const char*,bool);};
-struct Manager59 {void FUN_004353f0(const char*,SetRef59*,int,int);};
+struct Manager59 {void TES_CreateTextureImage(const char*,SetRef59*,int,int);};
 extern Manager59* DAT_0107a0d8;
 extern const char DAT_00dfcd1c[],DAT_00dfcd04[],DAT_00dbfbf8[];
 struct Owner59 {
@@ -11732,11 +11746,11 @@ struct Owner59 {
     SetRef59 branch,leaf,extra;
     unsigned unk38;
     float unk3c;
-    void FUN_0059f1b0(Tree59* tree);
+    void BSTreeModel_ApplyBaseObject(Tree59* tree);
 };
 // pdb: BSTreeModel::ApplyBaseObject | BSTreeModel.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apTreeObj
-void Owner59::FUN_0059f1b0(Tree59* tree)
+void Owner59::BSTreeModel_ApplyBaseObject(Tree59* tree)
 {
     NiPointer<GuardObject59> guard;
     if(!tree || !unk0c || unk08==2) return;
@@ -11762,7 +11776,7 @@ void Owner59::FUN_0059f1b0(Tree59* tree)
     char path[260]; char normal[260];
     if(!branch) {
         TextureInfo59 info;
-        unk0c->FUN_00ba50e0(&info);
+        unk0c->CSpeedTreeRT_GetTextures(&info);
         strcpy_s(path,260,DAT_00dfcd1c);
         strcat_s(path,260,info.path);
         unsigned n=(unsigned)strlen(path);
@@ -11776,11 +11790,11 @@ void Owner59::FUN_0059f1b0(Tree59* tree)
         if(tree->model.FUN_0045a840()) {
         strcpy_s(path,260,DAT_00dfcd04);
         strcat_s(path,260,tree->model.String());
-        DAT_0107a0d8->FUN_004353f0(path,&leaf,1,0);
+        DAT_0107a0d8->TES_CreateTextureImage(path,&leaf,1,0);
     }
     }
     if(!extra) {
-        tree->FUN_004ba470(normal);
+        tree->TESObjectTREE_GetBillboardTextureFilename(normal);
         extra.FUN_008e9650(new BSShaderTextureSet);
         extra.ptr->SetTexture(0,normal);
     }
@@ -11991,7 +12005,7 @@ namespace FaceGenAllocation
     class Heap
     {
     public:
-        void* FUN_0086b930(unsigned int bytes);
+        void* MemoryManager_Allocate(unsigned int bytes);
         void FUN_00401010(void* memory);
     };
 
@@ -12008,7 +12022,7 @@ public:
 
     static void* operator new(unsigned int size) throw()
     {
-        return FaceGenAllocation::DAT_01090a78.FUN_0086b930(size);
+        return FaceGenAllocation::DAT_01090a78.MemoryManager_Allocate(size);
     }
 
     static void operator delete(void* memory)
@@ -12141,7 +12155,7 @@ namespace TreeAllocation
     class Heap
     {
     public:
-        void* FUN_0086b930(unsigned int size);
+        void* MemoryManager_Allocate(unsigned int size);
     };
     extern Heap DAT_01090a78;
 }
@@ -12155,14 +12169,14 @@ public:
 
     static void* operator new(unsigned int bytes) throw()
     {
-        return TreeAllocation::DAT_01090a78.FUN_0086b930(bytes);
+        return TreeAllocation::DAT_01090a78.MemoryManager_Allocate(bytes);
     }
     static void operator delete(void* memory) { FUN_00401010(memory); }
 
     unsigned int fields04[6];
 };
 
-void __cdecl FUN_00ba67f0(unsigned int value);
+void __cdecl CSpeedTreeRT_SetNumWindMatrices(unsigned int value);
 void __cdecl CSpeedTreeRT_SetDropToBillboard(unsigned int value);
 void __cdecl CSpeedTreeRT_SetTextureFlip(unsigned int value);
 extern unsigned char DAT_01073c98;
@@ -12205,7 +12219,7 @@ TreeRenderResources::TreeRenderResources() : timer(0.0f)
     alpha->flags &= 0xfffe;
 
     flags = new BSXFlags(3);
-    FUN_00ba67f0(4);
+    CSpeedTreeRT_SetNumWindMatrices(4);
     CSpeedTreeRT_SetDropToBillboard(1);
     CSpeedTreeRT_SetTextureFlip(1);
     DAT_01173610 = static_cast<float>(DAT_01073cfc);
@@ -12215,7 +12229,7 @@ TreeRenderResources::TreeRenderResources() : timer(0.0f)
 }   // namespace f3m_0059b390
 
 // @f3 0x005935f0
-// Proposed name (inferred, medium confidence): std::_Allocate
+// name: inferred, medium confidence: std::_Allocate
 namespace f3m_005935f0 {
 
 
@@ -12224,7 +12238,7 @@ struct Allocator_005935f0 {
 };
 extern Allocator_005935f0 DAT_01090a78;
 
-void* __cdecl FUN_005935f0(unsigned int count)
+void* __cdecl std__Allocate_8(unsigned int count)
 {
     if (count <= 0)
         count = 0;
@@ -12256,7 +12270,7 @@ extern int DAT_01268fb8;
 extern void (__stdcall *DAT_00d9b0a0)(const char*);
 
 // pdb: BSFaceGenManager::UnlockFaceGenAccess | BSFaceGenManager.obj | fnv360_0822_retail, caller, medium
-void __cdecl FUN_0058a890()
+void __cdecl BSFaceGenManager_UnlockFaceGenAccess()
 {
     DAT_00d9b0a0(DAT_01073ab4);
     --DAT_01268fb8;
@@ -12378,7 +12392,7 @@ extern const double DAT_00dba730;
 
 // pdb: GamePlayFormulas::GetSpeechChallengeChance | GamePlayFormulas.obj | fnv360_0721_retail, objrun, medium
 // pdb params: afPlayerSpeech, afTargetDisposition, aiTopicDifficulty
-int FUN_00585330(float a, float b, int n)
+int GamePlayFormulas_GetSpeechChallengeChance(float a, float b, int n)
 {
     float t1 = (a - DAT_00f62418) * DAT_00f62400 / DAT_00dba730 + 1.0f;
     float t2 = (b - DAT_00f62424) * DAT_00f6240c / DAT_00dba730 + 1.0f;
@@ -12396,7 +12410,7 @@ namespace f3m_005967e0 {
 // class-specific operator delete that forwards to the global memory manager.
 struct Sub5967 {
     void* unk00;
-    static void operator delete(void* p) { Helpers452::DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { Helpers452::DAT_01090a78.MemoryManager_Deallocate(p); }
     ~Sub5967();
 };
 
@@ -12410,7 +12424,7 @@ struct Str5967 {
     ~Str5967()
     {
         if (pString)
-            Helpers452::DAT_01090a78.FUN_0086ba60(pString);
+            Helpers452::DAT_01090a78.MemoryManager_Deallocate(pString);
         pString = 0;
         sMaxLen = 0;
         sLen = 0;
@@ -12439,7 +12453,7 @@ struct Settings {
 };
 
 extern Settings* DAT_01073c1c;
-void FUN_0059b8e0(int);
+void BSTreeManager_Create(int);
 
 // pdb: BSTreeManager::GetInstance | BSTreeManager.obj | fnv360_0822_retail, call_dedup, low, conflict (skyrim: NiAVObject::UpdateObjectControllers)
 // pdb params: abCreateIfNotFound
@@ -12447,7 +12461,7 @@ Settings* FUN_0059baa0(int a) {
     Settings* p = DAT_01073c1c;
     if (p == 0) {
         if ((unsigned char)a != 0) {
-            FUN_0059b8e0(0);
+            BSTreeManager_Create(0);
             p = DAT_01073c1c;
         }
     }
@@ -12467,10 +12481,10 @@ class BSFaceGenMorphDifferential: public BSFaceGenMorph {
 public:
  void* unk04;
  virtual __forceinline ~BSFaceGenMorphDifferential() { if(unk04) DAT_01090a78.Deallocate(unk04); }
- void* FUN_00597040(unsigned int flags);
+ void* ScalarDeletingDestructor(unsigned int flags);
 };
 // pdb: BSFaceGenMorphDifferential::`scalar deleting destructor' | BSFaceGenMorph.obj | fnv360_0822_retail, vtable, medium
-void* BSFaceGenMorphDifferential::FUN_00597040(unsigned int flags) {
+void* BSFaceGenMorphDifferential::ScalarDeletingDestructor(unsigned int flags) {
  this->BSFaceGenMorphDifferential::~BSFaceGenMorphDifferential();
  if(flags&1) DAT_01090a78.Deallocate(this);
  return this;
@@ -12548,8 +12562,8 @@ extern void* DAT_00dfc304;
 namespace f3m_00596ef0 {
 struct BSFaceGenMorph {void* vtable;~BSFaceGenMorph();};
 namespace match596ef0 {
-struct Heap596ef0 {void* FUN_0086b930(unsigned);};extern Heap596ef0 DAT_01090a78;
-struct Vector596ef0 {float x,y,z;static void* operator new[](size_t bytes){return DAT_01090a78.FUN_0086b930(bytes);}};
+struct Heap596ef0 {void* MemoryManager_Allocate(unsigned);};extern Heap596ef0 DAT_01090a78;
+struct Vector596ef0 {float x,y,z;static void* operator new[](size_t bytes){return DAT_01090a78.MemoryManager_Allocate(bytes);}};
 struct Owner596ef0:BSFaceGenMorph {Vector596ef0* data;unsigned count;Owner596ef0(unsigned);};
 // pdb: BSFaceGenMorphDifferential::BSFaceGenMorphDifferential | BSFaceGenMorph.obj | fnv360_0721_beta, call_gap, low
 // pdb params: aiVertsCount
@@ -12563,7 +12577,7 @@ namespace f3m_00593710 {
 
 
 struct Pool {
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 extern Pool DAT_01090a78;
 
@@ -12576,7 +12590,7 @@ void* __cdecl FUN_00593710(unsigned int count)
         if (0xffffffffu / count < 6)
             throw std::bad_alloc(0);
     }
-    return DAT_01090a78.FUN_0086b930(6 * count);
+    return DAT_01090a78.MemoryManager_Allocate(6 * count);
 }
 }   // namespace f3m_00593710
 
@@ -12620,7 +12634,7 @@ struct FUN_00c86720 : public FUN_00c84c50
 struct FUN_00cb83f0 : public FUN_00c86720
 {
     virtual ~FUN_00cb83f0();
-    void FUN_0092a320(int a2);
+    void bhkMultiSphereShape_Init(int a2);
 
     FUN_00cb83f0(int a2);
 };
@@ -12629,15 +12643,15 @@ struct FUN_00cb83f0 : public FUN_00c86720
 // pdb params: arInfo
 FUN_00cb83f0::FUN_00cb83f0(int a2)
 {
-    FUN_0092a320(a2);
+    bhkMultiSphereShape_Init(a2);
     DAT_012683e8 += 1;
 }
 }   // namespace f3m_0059f900
 
 // @f3 0x00593eb0
 namespace f3m_00593eb0 {
-namespace Heap593 {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
-struct Text593 {char*text;unsigned short length,capacity;Text593():text(0),length(0),capacity(0){} ~Text593(){if(text)Heap593::DAT_01090a78.FUN_0086ba60(text);}};
+namespace Heap593 {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}
+struct Text593 {char*text;unsigned short length,capacity;Text593():text(0),length(0),capacity(0){} ~Text593(){if(text)Heap593::DAT_01090a78.MemoryManager_Deallocate(text);}};
 struct RefObject593 {void** table;long refs;};
 struct Ref593 {RefObject593*p;Ref593():p(0){} __forceinline void Clear(){RefObject593* old=p;if(old){if(!InterlockedDecrement(&old->refs))((void(__thiscall*)(RefObject593*))old->table[1])(old);p=0;}} ~Ref593(){Clear();}};
 struct Owner593 {Text593 text;int unk08;Ref593 first;Ref593 second;int unk14;int unk18;Ref593 third;int unk20;Owner593();};
@@ -12661,17 +12675,17 @@ State::State():unk00(0),weight(DAT_00f7a690){first.Set(0,0,0,0);second.Set(1,0,0
 
 // @f3 0x0058d7f0
 namespace f3m_0058d7f0 {
-namespace Heap58d7 {struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
+namespace Heap58d7 {struct Heap{void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}
 struct Element58d7 {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;void FUN_0042f0d0();__forceinline ~Element58d7(){FUN_0042f0d0();}};
-struct Buffer58d7 {void*data;int size;int capacity;~Buffer58d7(){if(data)Heap58d7::DAT_01090a78.FUN_0086ba60(data);data=0;size=0;capacity=0;}};
+struct Buffer58d7 {void*data;int size;int capacity;~Buffer58d7(){if(data)Heap58d7::DAT_01090a78.MemoryManager_Deallocate(data);data=0;size=0;capacity=0;}};
 struct Owner58d7 {Element58d7 first[2];int unk30;Buffer58d7 buffer;int unk40;int unk44;Element58d7 second[2];~Owner58d7();};
 Owner58d7::~Owner58d7(){}
 }   // namespace f3m_0058d7f0
 
 // @f3 0x00594b30
-// Proposed name (inferred, medium confidence): std::_Destroy_range
+// name: inferred, medium confidence: std::_Destroy_range
 namespace f3m_00594b30 {
-// FUN_00594b30: release a range of 20-byte entries.  Each entry carries a
+// std__Destroy_range_3: release a range of 20-byte entries.  Each entry carries a
 // 12-byte sub-record at +8 whose leading pointer goes back to the global
 // memory manager; the sub-record's three dwords (+8, +0xC, +0x10) are cleared
 // afterwards.  The first two dwords of the entry are left alone.
@@ -12698,7 +12712,7 @@ struct Entry594b30
     Sub594b30 sub;
 };
 
-void __cdecl FUN_00594b30(Entry594b30* first, Entry594b30* last)
+void __cdecl std__Destroy_range_3(Entry594b30* first, Entry594b30* last)
 {
     if (first == last)
         return;
@@ -12888,7 +12902,7 @@ unsigned unk294;
 unsigned unk298;};
 __declspec(thread) ThreadState state={0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0xffffffff,0,0,0xffffffff,0,0,0,0,0,3,0,3,0,0,0,59};
 struct Guard { unsigned saved; Guard():saved(state.unk298) {state.unk298=57;} ~Guard() {state.unk298=saved;} };
-struct Target { bool FUN_0058d480(void*); };
+struct Target { bool BSFaceGenModelMap_LoadEGTData(void*); };
 struct Manager {
 unsigned unk000;
 unsigned unk004;
@@ -13768,7 +13782,7 @@ unsigned unkda8;
 Target* target; }; extern Manager* DAT_01073a08;
 // pdb: BSFaceGenManager::LoadEGTData | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apModel
-bool __cdecl FUN_0058d650(void* argument) { Guard scope; bool result; if(!DAT_01073a08) result=false; else if(!DAT_01073a08->target) result=false; else result=DAT_01073a08->target->FUN_0058d480(argument); return result; }
+bool __cdecl FUN_0058d650(void* argument) { Guard scope; bool result; if(!DAT_01073a08) result=false; else if(!DAT_01073a08->target) result=false; else result=DAT_01073a08->target->BSFaceGenModelMap_LoadEGTData(argument); return result; }
 }
 }   // namespace f3m_0058d650
 
@@ -13808,7 +13822,7 @@ struct SlotRecordU58d {
     SlotEntryU58d entries[4];
 };
 
-struct Heap58e8 { void FUN_0086ba60(void* data); };
+struct Heap58e8 { void MemoryManager_Deallocate(void* data); };
 extern Heap58e8 DAT_01090a78;
 
 struct Records58e8 {
@@ -13824,7 +13838,7 @@ Records58e8::~Records58e8()
     if (begin) {
         FUN_0058dd60(begin, end);
         SlotRecordU58d* p = begin;
-        DAT_01090a78.FUN_0086ba60(p);
+        DAT_01090a78.MemoryManager_Deallocate(p);
     }
     begin = 0;
     end = 0;
@@ -13840,7 +13854,7 @@ struct Items58e8 {
 Items58e8::~Items58e8()
 {
     if (begin)
-        DAT_01090a78.FUN_0086ba60(begin);
+        DAT_01090a78.MemoryManager_Deallocate(begin);
     begin = 0;
     end = 0;
     capacity = 0;
@@ -13865,37 +13879,37 @@ namespace f3m_0058c9d0 {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern unsigned DAT_01073ab4,DAT_010739fc;
-struct GrowthState {unsigned FUN_00593b90();unsigned FUN_00593ca0();};
+struct GrowthState {unsigned BSFaceGenModel_GetEGMDataSize();unsigned BSFaceGenModel_GetEGTDataSize();};
 struct GrowthContext {unsigned unk00,unk04;GrowthState* state;};
 struct GrowthOwner {
  unsigned unk00,unk04,unk08,unk0C,unk10,unk14;
  unsigned capacity[2];
- unsigned FUN_0058bde0(unsigned);
- void FUN_0058c020(unsigned,GrowthContext*);
- void FUN_0058c9d0(GrowthContext*);
+ unsigned BSFaceGenModelMap_GetTotalDataSize(unsigned);
+ void BSFaceGenModelMap_FreeLRUData(unsigned,GrowthContext*);
+ void BSFaceGenModelMap_VerifyData(GrowthContext*);
 };
 // pdb: BSFaceGenModelMap::VerifyData | BSFaceGenManager.obj | fnv360_0721_beta, caller, medium
 // pdb params: aspNewEntry
-void GrowthOwner::FUN_0058c9d0(GrowthContext* context) {
+void GrowthOwner::BSFaceGenModelMap_VerifyData(GrowthContext* context) {
  unsigned margin=0;
  EnterCriticalSection(&DAT_01073ab4);++DAT_010739fc;
  for(unsigned i=0;i<2;++i) {
   if(context) {
    unsigned amount;
    switch(i) {
-    case 0:amount=context->state->FUN_00593b90();break;
-    case 1:amount=context->state->FUN_00593ca0();break;
+    case 0:amount=context->state->BSFaceGenModel_GetEGMDataSize();break;
+    case 1:amount=context->state->BSFaceGenModel_GetEGTDataSize();break;
     default:margin=0;goto grow;
    }
    if(amount>0)continue;
    margin=10;
   }
  grow:
-  unsigned count=FUN_0058bde0(i);
+  unsigned count=BSFaceGenModelMap_GetTotalDataSize(i);
   while(count+margin>capacity[i]) {
    unsigned old=count;
-   FUN_0058c020(i,context);
-   count=FUN_0058bde0(i);
+   BSFaceGenModelMap_FreeLRUData(i,context);
+   count=BSFaceGenModelMap_GetTotalDataSize(i);
    if(count==old)break;
   }
  }
@@ -14074,31 +14088,31 @@ int unk290;
 int unk294;
 unsigned context;};__declspec(thread) Tls593f tls593f={0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,59};
 struct Context593f{unsigned previous;Context593f():previous(tls593f.context){tls593f.context=57;}~Context593f(){tls593f.context=previous;}};
-namespace Heap593f{struct Heap{void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;}
-struct String593f{char*text;unsigned short length,capacity;int unk08;String593f():text(0),length(0),capacity(0),unk08(0){}static void*operator new(unsigned size){return Heap593f::DAT_01090a78.FUN_0086b930(size);}void FUN_004019c0(const char*,int);};
-struct Owner593f{int unk00;int unk04;int unk08;String593f*value;bool FUN_00593f80(const char*);};
+namespace Heap593f{struct Heap{void* MemoryManager_Allocate(unsigned);};extern Heap DAT_01090a78;}
+struct String593f{char*text;unsigned short length,capacity;int unk08;String593f():text(0),length(0),capacity(0),unk08(0){}static void*operator new(unsigned size){return Heap593f::DAT_01090a78.MemoryManager_Allocate(size);}void BSStringT_Set(const char*,int);};
+struct Owner593f{int unk00;int unk04;int unk08;String593f*value;bool BSFaceGenModel_LoadModelTexture(const char*);};
 // pdb: BSFaceGenModel::LoadModelTexture | BSFaceGenModel.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apEGTFilename
-bool Owner593f::FUN_00593f80(const char*text){if(!value&&text){Context593f scope;value=new String593f;value->FUN_004019c0(text,0);}return true;}
+bool Owner593f::BSFaceGenModel_LoadModelTexture(const char*text){if(!value&&text){Context593f scope;value=new String593f;value->BSStringT_Set(text,0);}return true;}
 }   // namespace f3m_00593f80
 
 // @f3 0x005934d0
-// Proposed name (inferred, medium confidence): std::_Allocate
+// name: inferred, medium confidence: std::_Allocate
 namespace f3m_005934d0 {
 
 
 struct MemMgr59 {
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 extern MemMgr59 DAT_01090a78;
 
-void* FUN_005934d0(unsigned int count)
+void* std__Allocate_5(unsigned int count)
 {
     if (count <= 0)
         count = 0;
     else if (0xFFFFFFFFu / count < 8)
         throw std::bad_alloc(NULL);
-    return DAT_01090a78.FUN_0086b930(count * 8);
+    return DAT_01090a78.MemoryManager_Allocate(count * 8);
 }
 }   // namespace f3m_005934d0
 
@@ -14209,7 +14223,7 @@ Big0058e040::Big0058e040()
 }   // namespace f3m_0058e040
 
 // @f3 0x0058abb0
-// Proposed name (inferred, medium confidence): std::_Allocate
+// name: inferred, medium confidence: std::_Allocate
 namespace f3m_0058abb0 {
 
 
@@ -14218,7 +14232,7 @@ struct Heap {
 };
 extern Heap DAT_01090a78;
 
-void* FUN_0058abb0(unsigned int count)
+void* std__Allocate_2(unsigned int count)
 {
     if (count <= 0)
         count = 0;
@@ -14229,23 +14243,23 @@ void* FUN_0058abb0(unsigned int count)
 }   // namespace f3m_0058abb0
 
 // @f3 0x00593530
-// Proposed name (inferred, medium confidence): std::_Allocate
+// name: inferred, medium confidence: std::_Allocate
 namespace f3m_00593530 {
 
 
 struct GameHeapStandIn {
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 extern GameHeapStandIn DAT_01090a78;
 
 struct Block32 { unsigned int data[8]; };
 
-void* __cdecl FUN_00593530(unsigned int count) {
+void* __cdecl std__Allocate_6(unsigned int count) {
     if (count <= 0)
         count = 0;
     else if (((unsigned int)(-1) / count) < sizeof(Block32))
         throw std::bad_alloc(NULL);
-    return DAT_01090a78.FUN_0086b930(count * sizeof(Block32));
+    return DAT_01090a78.MemoryManager_Allocate(count * sizeof(Block32));
 }
 }   // namespace f3m_00593530
 
@@ -14253,7 +14267,7 @@ void* __cdecl FUN_00593530(unsigned int count) {
 namespace f3m_0058ef20 {
 struct Obj5ef20 {
     ~Obj5ef20();
-    static void operator delete(void* p) { Helpers452::DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { Helpers452::DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 extern Obj5ef20* DAT_01073a08;
 // pdb: BSFaceGenManager::DestroySystem | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, low
@@ -14293,7 +14307,7 @@ void __cdecl BSFaceGenAnimationData_InitSDM() {
 // @f3 0x0058f8a0
 namespace f3m_0058f8a0 {
 struct FUN_0058f8a0_Sub {
-    void FUN_00bdccc0(float value, void* a, void* b);
+    void FanGenCtlsGrpC_geneticRandomSymmetrical(float value, void* a, void* b);
 };
 struct FUN_0058f8a0_Mgr {
     char pad[0xc8];
@@ -14309,7 +14323,7 @@ void __cdecl FUN_0058f8a0(float value, void* a, void* b)
     if (b && a) {
         if (!DAT_01073a08)
             FUN_0058ee80();
-        DAT_01073a08->sub.FUN_00bdccc0(value, a, b);
+        DAT_01073a08->sub.FanGenCtlsGrpC_geneticRandomSymmetrical(value, a, b);
     }
 }
 }   // namespace f3m_0058f8a0
@@ -14377,7 +14391,7 @@ struct CDC40LevelA : public CDC40Root, public CDC40Payload {
 };
 
 struct bhkTransformShape : public CDC40LevelA { // src: F3_EXE vtable 0x00dfcfd4 (old: FUN_00c8bed0_cls)
-    void FUN_008fe050(hkGeometry* geometry);
+    void bhkTransformShape_Init(hkGeometry* geometry);
     bhkTransformShape(hkGeometry* geometry);
 };
 
@@ -14385,7 +14399,7 @@ struct bhkTransformShape : public CDC40LevelA { // src: F3_EXE vtable 0x00dfcfd4
 // pdb params: arInfo
 bhkTransformShape::bhkTransformShape(hkGeometry* geometry)
 {
-    FUN_008fe050(geometry);
+    bhkTransformShape_Init(geometry);
     ++DAT_012681b0;
 }
 }   // namespace f3m_0059f9c0
@@ -14394,7 +14408,7 @@ bhkTransformShape::bhkTransformShape(hkGeometry* geometry)
 namespace f3m_0058d5c0 {
 __declspec(thread) unsigned DAT_0117c298=59;
 struct ScopedContext {unsigned previous;ScopedContext(){previous=DAT_0117c298;DAT_0117c298=56;}~ScopedContext(){DAT_0117c298=previous;}};
-struct ScopedService {bool FUN_0058d340(void*);};
+struct ScopedService {bool BSFaceGenModelMap_LoadEGMData(void*);};
 struct ScopedManager {
  unsigned unk000;
  unsigned unk004;
@@ -15280,13 +15294,13 @@ bool __cdecl FUN_0058d5c0(void* argument) {
  ScopedContext context;
  if(!DAT_01073a08)return false;
  if(!DAT_01073a08->service)return false;
- return DAT_01073a08->service->FUN_0058d340(argument);
+ return DAT_01073a08->service->BSFaceGenModelMap_LoadEGMData(argument);
 }
 }   // namespace f3m_0058d5c0
 
 // @f3 0x00596f80
-namespace Array109{struct Pool109{void* FUN_0086b930(unsigned int);};extern Pool109 DAT_01090a78;}
-inline void* operator new[](unsigned int size){return Array109::DAT_01090a78.FUN_0086b930(size);}
+namespace Array109{struct Pool109{void* MemoryManager_Allocate(unsigned int);};extern Pool109 DAT_01090a78;}
+inline void* operator new[](unsigned int size){return Array109::DAT_01090a78.MemoryManager_Allocate(size);}
 namespace Array109{
 
 extern Pool109 DAT_01090a78;
@@ -15294,10 +15308,10 @@ extern int DAT_00dfc310;
 struct Base109{void* vtable;~Base109();};
 struct Owner109:Base109{
  void** data;unsigned int count,mode;
- static void* operator new[](unsigned int size){return DAT_01090a78.FUN_0086b930(size);}
+ static void* operator new[](unsigned int size){return DAT_01090a78.MemoryManager_Allocate(size);}
  Owner109(unsigned int,unsigned int);
 };
-struct Element109{void* value;static void* operator new[](unsigned int size){return DAT_01090a78.FUN_0086b930(size);}};
+struct Element109{void* value;static void* operator new[](unsigned int size){return DAT_01090a78.MemoryManager_Allocate(size);}};
 // pdb: BSFaceGenMorphStatistical::BSFaceGenMorphStatistical | BSFaceGenMorph.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiVertsCount, aiFirstIndex
 Owner109::Owner109(unsigned int size,unsigned int flags){
@@ -15310,7 +15324,7 @@ Owner109::Owner109(unsigned int size,unsigned int flags){
 namespace f3m_00596690 {
 
 namespace heap596690 {
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 }
 
@@ -15323,7 +15337,7 @@ struct Base596690 {
     ~Base596690()
     {
         if (pString)
-            heap596690::DAT_01090a78.FUN_0086ba60(pString);
+            heap596690::DAT_01090a78.MemoryManager_Deallocate(pString);
         pString = 0;
         sMaxLen = 0;
         sLen = 0;
@@ -15347,11 +15361,11 @@ Obj596690::~Obj596690()
     sp0C = (NiRefObject*)0;
     sp1C = (NiRefObject*)0;
     if (unk14)
-        heap596690::DAT_01090a78.FUN_0086ba60(unk14);
+        heap596690::DAT_01090a78.MemoryManager_Deallocate(unk14);
     Data596690* local = data;
     if (local) {
         local->FUN_00595d30();
-        heap596690::DAT_01090a78.FUN_0086ba60(local);
+        heap596690::DAT_01090a78.MemoryManager_Deallocate(local);
     }
 }
 
@@ -15379,7 +15393,7 @@ struct ArrPtr {
 
     ~ArrPtr() {
         if (first)
-            DAT_01090a78.FUN_0086ba60(first);
+            DAT_01090a78.MemoryManager_Deallocate(first);
         first = 0;
         last = 0;
         end = 0;
@@ -15399,7 +15413,7 @@ struct Arr20 {
             f3m_00594470::Entry944* pLast = last;
             DestroyPolicy20 op;
             DestroyRange20(first, pLast, this, op);
-            DAT_01090a78.FUN_0086ba60(first);
+            DAT_01090a78.MemoryManager_Deallocate(first);
         }
         first = 0;
         last = 0;
@@ -15419,7 +15433,7 @@ struct Arr2c {
             Element5944c0* pLast = last;
             DestroyPolicy2c op;
             DestroyRange2c(first, pLast, this, op);
-            DAT_01090a78.FUN_0086ba60(first);
+            DAT_01090a78.MemoryManager_Deallocate(first);
         }
         first = 0;
         last = 0;
@@ -15485,37 +15499,37 @@ Element* __cdecl FUN_00594bb0(Element* first,Element* last,Element* dest,RandomT
 }   // namespace f3m_00594bb0
 
 // @f3 0x00593650
-// Proposed name (inferred, medium confidence): std::_Allocate
+// name: inferred, medium confidence: std::_Allocate
 #include <new>
 namespace f3m_00593650 {
 namespace Helpers452 { struct Heap; extern Heap DAT_01090a78; }
-struct AllocHeap { void* FUN_0086b930(unsigned int bytes); };
-void* FUN_00593650(unsigned int count)
+struct AllocHeap { void* MemoryManager_Allocate(unsigned int bytes); };
+void* std__Allocate_9(unsigned int count)
 {
     if (count <= 0) count = 0;
     else if ((unsigned int)-1 / count < 20) throw std::bad_alloc(0);
-    return reinterpret_cast<AllocHeap*>(&Helpers452::DAT_01090a78)->FUN_0086b930(count * 20);
+    return reinterpret_cast<AllocHeap*>(&Helpers452::DAT_01090a78)->MemoryManager_Allocate(count * 20);
 }
 }   // namespace f3m_00593650
 
 // @f3 0x005958b0
-// Proposed name (inferred, medium confidence): std::vector::_Tidy
+// name: inferred, medium confidence: std::vector::_Tidy
 namespace f3m_005958b0 {
 struct Element1289 {
     int u00,u04,u08,u0c,u10,u14,u18,u1c,u20,u24,u28;
     void FUN_00594310();
 };
-struct Heap1289 { void FUN_0086ba60(void* p); };
+struct Heap1289 { void MemoryManager_Deallocate(void* p); };
 struct Container1289 {
     int u00;
     Element1289 *first,*last,*end;
-    void FUN_005958b0();
+    void std_vector__Tidy();
 };
-void Container1289::FUN_005958b0() {
+void Container1289::std_vector__Tidy() {
     if(first) {
         Element1289* stop=last;
         for(Element1289* it=first;it!=stop;++it) it->FUN_00594310();
-        reinterpret_cast<Heap1289*>(&DAT_01090a78)->FUN_0086ba60(first);
+        reinterpret_cast<Heap1289*>(&DAT_01090a78)->MemoryManager_Deallocate(first);
     }
     first=0;last=0;end=0;
 }
@@ -15528,7 +15542,7 @@ struct Values896 { int x; int y; int z; int w; };
 void __cdecl FUN_00c01e8b();
 struct Vec896 { int unk00; char* begin; char* end; char* capacity;
 Iter896* FUN_00589500(Iter896*,void*,char*,void*,char*);
-void FUN_00be0810(void*,char*,int,Values896*);
+void std_vector__Insert_n_2(void*,char*,int,Values896*);
 char* End() {char* p=end; if(begin>p) FUN_00c01e8b(); return p;}
 char* Begin() {char* p=begin; if(p>end) FUN_00c01e8b(); return p;}
 void FUN_00589680(int count,Values896* source);
@@ -15540,37 +15554,38 @@ Values896 value=*source;
 char* last=End(); char* first=Begin();
 Iter896 result; FUN_00589500(&result,this,first,this,last);
 char* dest=Begin();
-FUN_00be0810(this,dest,count,&value);
+std_vector__Insert_n_2(this,dest,count,&value);
 }
 }   // namespace f3m_00589680
 
 // @f3 0x005957f0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
 namespace f3m_005957f0 {
 struct Thread5957 { unsigned int unk000; unsigned int unk004; unsigned int unk008; unsigned int unk00c; unsigned int unk010; unsigned int unk014; unsigned int unk018; unsigned int unk01c; unsigned int unk020; unsigned int unk024; unsigned int unk028; unsigned int unk02c; unsigned int unk030; unsigned int unk034; unsigned int unk038; unsigned int unk03c; unsigned int unk040; unsigned int unk044; unsigned int unk048; unsigned int unk04c; unsigned int unk050; unsigned int unk054; unsigned int unk058; unsigned int unk05c; unsigned int unk060; unsigned int unk064; unsigned int unk068; unsigned int unk06c; unsigned int unk070; unsigned int unk074; unsigned int unk078; unsigned int unk07c; unsigned int unk080; unsigned int unk084; unsigned int unk088; unsigned int unk08c; unsigned int unk090; unsigned int unk094; unsigned int unk098; unsigned int unk09c; unsigned int unk0a0; unsigned int unk0a4; unsigned int unk0a8; unsigned int unk0ac; unsigned int unk0b0; unsigned int unk0b4; unsigned int unk0b8; unsigned int unk0bc; unsigned int unk0c0; unsigned int unk0c4; unsigned int unk0c8; unsigned int unk0cc; unsigned int unk0d0; unsigned int unk0d4; unsigned int unk0d8; unsigned int unk0dc; unsigned int unk0e0; unsigned int unk0e4; unsigned int unk0e8; unsigned int unk0ec; unsigned int unk0f0; unsigned int unk0f4; unsigned int unk0f8; unsigned int unk0fc; unsigned int unk100; unsigned int unk104; unsigned int unk108; unsigned int unk10c; unsigned int unk110; unsigned int unk114; unsigned int unk118; unsigned int unk11c; unsigned int unk120; unsigned int unk124; unsigned int unk128; unsigned int unk12c; unsigned int unk130; unsigned int unk134; unsigned int unk138; unsigned int unk13c; unsigned int unk140; unsigned int unk144; unsigned int unk148; unsigned int unk14c; unsigned int unk150; unsigned int unk154; unsigned int unk158; unsigned int unk15c; unsigned int unk160; unsigned int unk164; unsigned int unk168; unsigned int unk16c; unsigned int unk170; unsigned int unk174; unsigned int unk178; unsigned int unk17c; unsigned int unk180; unsigned int unk184; unsigned int unk188; unsigned int unk18c; unsigned int unk190; unsigned int unk194; unsigned int unk198; unsigned int unk19c; unsigned int unk1a0; unsigned int unk1a4; unsigned int unk1a8; unsigned int unk1ac; unsigned int unk1b0; unsigned int unk1b4; unsigned int unk1b8; unsigned int unk1bc; unsigned int unk1c0; unsigned int unk1c4; unsigned int unk1c8; unsigned int unk1cc; unsigned int unk1d0; unsigned int unk1d4; unsigned int unk1d8; unsigned int unk1dc; unsigned int unk1e0; unsigned int unk1e4; unsigned int unk1e8; unsigned int unk1ec; unsigned int unk1f0; unsigned int unk1f4; unsigned int unk1f8; unsigned int unk1fc; unsigned int unk200; unsigned int unk204; unsigned int unk208; unsigned int unk20c; unsigned int unk210; unsigned int unk214; unsigned int unk218; unsigned int unk21c; unsigned int unk220; unsigned int unk224; unsigned int unk228; unsigned int unk22c; unsigned int unk230; unsigned int unk234; unsigned int unk238; unsigned int unk23c; unsigned int unk240; unsigned int unk244; unsigned int unk248; unsigned int unk24c; unsigned int unk250; unsigned int unk254; unsigned int unk258; unsigned int unk25c; unsigned int unk260; unsigned int unk264; unsigned int unk268; unsigned int unk26c; unsigned int unk270; unsigned int unk274; unsigned int unk278; unsigned int unk27c; unsigned int unk280; unsigned int unk284; unsigned int unk288; unsigned int unk28c; unsigned int unk290; unsigned int unk294; unsigned int unk298; };
 __declspec(thread) Thread5957 thread5957={0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,0u,4294967295u,0u,0u,4294967295u,0u,0u,0u,0u,0u,3u,0u,3u,0u,0u,0u,59u};
 struct Scope5957 { unsigned int old; Scope5957(){old=thread5957.unk298;thread5957.unk298=0x39;} ~Scope5957(){thread5957.unk298=old;} };
 struct String5957 { char* text; unsigned short length; unsigned short unk06; void* compiled; unsigned int Length(){return length==0xffff ? strlen(text) : length;} };
-extern void* __cdecl FUN_005950c0(void*);
-struct Owner5957 { int unk00; int unk04; int unk08; String5957* string; char FUN_005957f0(); };
+extern void* __cdecl EGTData_Create(void*);
+struct Owner5957 { int unk00; int unk04; int unk08; String5957* string; char BSFaceGenModel_LoadEGTData(); };
 // pdb: BSFaceGenModel::LoadEGTData | BSFaceGenModel.obj | fnv360_0822_retail, call_gap, low
-char Owner5957::FUN_005957f0(){Scope5957 scope; if(!string)return 0;if(!string->compiled){if(!string->Length())return 0;void* text=string->text; string->compiled=FUN_005950c0(text);}return 1;}
+char Owner5957::BSFaceGenModel_LoadEGTData(){Scope5957 scope; if(!string)return 0;if(!string->compiled){if(!string->Length())return 0;void* text=string->text; string->compiled=EGTData_Create(text);}return 1;}
 }   // namespace f3m_005957f0
 
 // @f3 0x00597ad0
 namespace task1348 {
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 void __cdecl FUN_0089ec10(void*,unsigned int);
 struct FUN_00845a20 { virtual ~FUN_00845a20(); int unk04,unk08; };
 struct Object : FUN_00845a20 {
  void* data0c;
  int unk10,unk14;
- __forceinline virtual ~Object() { if(data0c) DAT_01090a78.FUN_0086ba60(data0c); }
- Object* FUN_00597ad0(unsigned);
+ __forceinline virtual ~Object() { if(data0c) DAT_01090a78.MemoryManager_Deallocate(data0c); }
+ Object* BSFaceGenBaseMorphExtraData_ScalarDeletingDestructor(unsigned);
 };
 // pdb: BSFaceGenBaseMorphExtraData::`scalar deleting destructor' | BSFaceGenMorphData.obj | fnv360_0822_retail, vtable, high
-Object* Object::FUN_00597ad0(unsigned flags) {
+Object* Object::BSFaceGenBaseMorphExtraData_ScalarDeletingDestructor(unsigned flags) {
  this->Object::~Object();
  if(flags&1) FUN_0089ec10(this,0x18);
  return this;
@@ -15605,14 +15620,14 @@ public:
 };
 class bhkCapsuleShape: public bhkConvexShape {
 public:
- void FUN_0091db00(int);
+ void bhkCapsuleShape_Init(int);
  bhkCapsuleShape(int arg);
  virtual void slot_bhkCapsuleShape();
 };
 
 // pdb: bhkCapsuleShape::bhkCapsuleShape | BSTreeNode.obj | fnv360_0721_beta, objrun, high
 // pdb params: arInfo
-bhkCapsuleShape::bhkCapsuleShape(int arg) { FUN_0091db00(arg); ++DAT_010f334c; }
+bhkCapsuleShape::bhkCapsuleShape(int arg) { bhkCapsuleShape_Init(arg); ++DAT_010f334c; }
 }   // namespace f3m_0059fa80
 
 // @f3 0x00585fb0
@@ -15770,11 +15785,11 @@ int unk194;
 int unk198;
 int unk19c;
 Lock lock;
-void FUN_00585fb0(float t,bool expr,bool phon,bool mod,bool cust,bool death);
+void BSFaceGenAnimationData_ResetCurrentMorphs(float t,bool expr,bool phon,bool mod,bool cust,bool death);
 };
 // pdb: BSFaceGenAnimationData::ResetCurrentMorphs | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afTime, abResetExpression, abResetPhoneme, abResetModifier, abResetCustomMorph, abForDeath
-void Anim::FUN_00585fb0(float t,bool expr,bool phon,bool mod,bool cust,bool death) {
+void Anim::BSFaceGenAnimationData_ResetCurrentMorphs(float t,bool expr,bool phon,bool mod,bool cust,bool death) {
 lock.FUN_00409a80(0);
 first(t,expr,phon,mod,cust,death);
 second(t,expr,phon,mod,cust);
@@ -15791,7 +15806,7 @@ lock.Release();
 
 // @f3 0x00586130
 namespace f3m_00586130 {
-void __cdecl FUN_0058a990(float*,int,int);
+void __cdecl BSFaceGenManager_ResetQuantityArray(float*,int,int);
 struct Key1397 {
 virtual void unused00();
 virtual void unused04();
@@ -15911,15 +15926,15 @@ int unk88;
 int unk8c;
 int unk90;
 Key1397 modifier,phoneme,custom;
-void FUN_00586130(float,bool,bool,bool,bool,bool);
+void BSFaceGenAnimationData_ResetSpeechCurrentMorphs(float,bool,bool,bool,bool,bool);
 };
 // pdb: BSFaceGenAnimationData::ResetSpeechCurrentMorphs | BSFaceGenAnimationData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afTime, abResetExpression, abResetPhoneme, abResetModifier, abResetCustomMorph, abForDeath
-void Face1397::FUN_00586130(float time,bool exp,bool phon,bool mod,bool cust,bool death){
+void Face1397::BSFaceGenAnimationData_ResetSpeechCurrentMorphs(float time,bool exp,bool phon,bool mod,bool cust,bool death){
 float pmods[17];
 Begin(exp,phon,mod,cust);
 if(exp){expression.Set(0.0f);if(time>0.0f)Expression(-1,1.0f);else expression.Reset(1);}
-if(mod){modifier.Set(0.0f);if(time>0.0f){if(death){FUN_0058a990(pmods,17,1);pmods[0]=1.0f;pmods[1]=1.0f;Modifiers(pmods,time);}else Fade(2,time,1);}else{modifier.Reset(1);if(death){Modifier(0,1.0f);Modifier(1,1.0f);}}}
+if(mod){modifier.Set(0.0f);if(time>0.0f){if(death){BSFaceGenManager_ResetQuantityArray(pmods,17,1);pmods[0]=1.0f;pmods[1]=1.0f;Modifiers(pmods,time);}else Fade(2,time,1);}else{modifier.Reset(1);if(death){Modifier(0,1.0f);Modifier(1,1.0f);}}}
 if(phon){phoneme.Set(0.0f);if(time>0.0f)Fade(0,time,1);else phoneme.Reset(1);}
 if(cust){custom.Set(0.0f);if(time>0.0f)Fade(3,time,1);else custom.Reset(1);}
 }
@@ -15928,11 +15943,11 @@ if(cust){custom.Set(0.0f);if(time>0.0f)Fade(3,time,1);else custom.Reset(1);}
 // @f3 0x0058a410
 namespace f3m_0058a410 {
 namespace task1407 {
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct FUN_0058a280
 {
-    static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}
-    static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}
+    static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}
+    static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}
     virtual ~FUN_0058a280();
     virtual unsigned GetType();
     virtual bool SetType(unsigned);
@@ -15960,14 +15975,14 @@ struct FUN_0058a280
     FUN_0058a280(const FUN_0058a280&);
     unsigned GetCount(){return count;}
     float FUN_0051df00(unsigned i){return i<count?quantities[i]:0.0f;}
-    bool FUN_00585b00(unsigned, float);
-    bool FUN_0058a410(FUN_0058a280*, FUN_0058a280*, float);
+    bool BSFaceGenKeyframeMultiple_SetQuantity(unsigned, float);
+    bool BSFaceGenKeyframeMultiple_MergeMorphDataFrom_2(FUN_0058a280*, FUN_0058a280*, float);
 };
-// Blends this frame's quantities with frames a and b using weight clamped to [0,1], copying or interpolating per index, and returns the last FUN_00585b00 result.
+// Blends this frame's quantities with frames a and b using weight clamped to [0,1], copying or interpolating per index, and returns the last BSFaceGenKeyframeMultiple_SetQuantity result.
 // @fnv 0x0064f0b0
 // pdb: BSFaceGenKeyframeMultiple::MergeMorphDataFrom | BSFaceGenKeyframe.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSource1, apSource2, afBlend
-bool FUN_0058a280::FUN_0058a410(FUN_0058a280* apLeft, FUN_0058a280* apRight, float weight)
+bool FUN_0058a280::BSFaceGenKeyframeMultiple_MergeMorphDataFrom_2(FUN_0058a280* apLeft, FUN_0058a280* apRight, float weight)
 {
     FUN_0058a280* leftX = apLeft && apLeft->IsValid() ? apLeft : 0;
     FUN_0058a280* right3 = apRight && apRight->IsValid() ? apRight : 0;
@@ -16004,17 +16019,17 @@ bool FUN_0058a280::FUN_0058a410(FUN_0058a280* apLeft, FUN_0058a280* apRight, flo
         if (blendA == 0.0 || !right3->IsQuantityInRange(index))
         {
             if (leftX->IsQuantityInRange(index))
-                resultB = FUN_00585b00(index, leftX->FUN_0051df00(index));
+                resultB = BSFaceGenKeyframeMultiple_SetQuantity(index, leftX->FUN_0051df00(index));
         }
         else if (blendA == 1.0 || !leftX->IsQuantityInRange(index))
         {
             if (right3->IsQuantityInRange(index))
-                resultB = FUN_00585b00(index, right3->FUN_0051df00(index));
+                resultB = BSFaceGenKeyframeMultiple_SetQuantity(index, right3->FUN_0051df00(index));
         }
         else if (leftX->IsQuantityInRange(index) && right3->IsQuantityInRange(index))
         {
             resultB =
-                FUN_00585b00(index, leftX->FUN_0051df00(index) * (1.0 - blendA) + blendA * right3->FUN_0051df00(index));
+                BSFaceGenKeyframeMultiple_SetQuantity(index, leftX->FUN_0051df00(index) * (1.0 - blendA) + blendA * right3->FUN_0051df00(index));
         }
     }
     if (_deleteLeft)
@@ -16075,14 +16090,14 @@ FUN_0058e8c0::~FUN_0058e8c0() {}
 }   // namespace f3m_0058e8c0
 
 // @f3 0x00593590
-// Proposed name (inferred, medium confidence): std::_Allocate
+// name: inferred, medium confidence: std::_Allocate
 #include <memory>
 namespace task1460 {
-struct Heap { void* FUN_0086b930(unsigned); }; extern Heap DAT_01090a78;
+struct Heap { void* MemoryManager_Allocate(unsigned); }; extern Heap DAT_01090a78;
 struct Item { int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28; };
 }
-__forceinline void* __cdecl operator new(unsigned size) { return task1460::DAT_01090a78.FUN_0086b930(size); }
-task1460::Item* __cdecl FUN_00593590(size_t count, task1460::Item* hint) { if (count <= 0) count = 0; else if ((size_t(-1) / count) < sizeof(task1460::Item)) throw std::bad_alloc(0); return (task1460::Item*)::operator new(count*sizeof(task1460::Item)); }
+__forceinline void* __cdecl operator new(unsigned size) { return task1460::DAT_01090a78.MemoryManager_Allocate(size); }
+task1460::Item* __cdecl std__Allocate_7(size_t count, task1460::Item* hint) { if (count <= 0) count = 0; else if ((size_t(-1) / count) < sizeof(task1460::Item)) throw std::bad_alloc(0); return (task1460::Item*)::operator new(count*sizeof(task1460::Item)); }
 
 // @f3 0x0059d930
 namespace f3m_0059d930 {
@@ -16099,9 +16114,9 @@ struct __declspec(novtable) Base59d930 {
 };
 
 struct SourceData59d930 {
-    void FUN_00ba7530();
-    ~SourceData59d930() { FUN_00ba7530(); }
-    static void operator delete(void* p) { Helpers452::DAT_01090a78.FUN_0086ba60(p); }
+    void CSpeedTreeRT_Destructor();
+    ~SourceData59d930() { CSpeedTreeRT_Destructor(); }
+    static void operator delete(void* p) { Helpers452::DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct FUN_0059d930 : Base59d930 {
@@ -16119,14 +16134,14 @@ struct FUN_0059d930 : Base59d930 {
     NiPointer<NiRefObject> sp34;
     NiPointer<NiRefObject> sp38;
 
-    void FUN_0059cd10();
+    void BSTreeModel_ClearModel();
     virtual ~FUN_0059d930();
 };
 
 // pdb: BSTreeModel::~BSTreeModel | BSTreeModel.obj | fnv360_0822_retail, call_seq, medium
 FUN_0059d930::~FUN_0059d930()
 {
-    FUN_0059cd10();
+    BSTreeModel_ClearModel();
     if (sourceData) {
         delete sourceData;
         sourceData = 0;
@@ -16307,7 +16322,7 @@ struct ThreadData {
 };
 extern __declspec(thread) ThreadData threadData;
 struct ScopedContext { unsigned previous; ScopedContext(unsigned value) {previous=threadData.context;threadData.context=value;} ~ScopedContext(){threadData.context=previous;} };
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086b9f0(void*);};
+struct Heap {void* MemoryManager_Allocate(unsigned);void FUN_0086b9f0(void*);};
 extern Heap DAT_01090a78;
 struct FUN_0058ea10 {
  unsigned unk000;
@@ -17190,7 +17205,7 @@ struct FUN_0058ea10 {
  unsigned unkdb4;
  unsigned unkdb8;
  FUN_0058ea10();
- static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}
+ static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}
  static void operator delete(void* p){DAT_01090a78.FUN_0086b9f0(p);}
 };
 extern FUN_0058ea10* DAT_01073a08;
@@ -17205,7 +17220,7 @@ struct Record {unsigned short x,y,z;};
 inline Record* CopyLoop(Record* first,Record* last,Record* out){for(;first!=last;++out,++first)*out=*first;return out;}
 // pdb: std::allocator<signed char>::allocate | BSFaceGenModel.obj | fnv360_0721_retail, objrun, medium
 // pdb params: _Count
-Record* __cdecl FUN_00593db0(Record* first,Record* last,Record* out){Record* result=out+(last-first);CopyLoop(first,last,out);return result;}
+Record* __cdecl std_allocator_allocate(Record* first,Record* last,Record* out){Record* result=out+(last-first);CopyLoop(first,last,out);return result;}
 }
 }   // namespace f3m_00593db0
 
@@ -17310,7 +17325,7 @@ struct Slot7Actor
     unsigned int flags;
     bool IsCategory() const { switch(category) { case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12: return true; default: return false; } }
     bool IsSuppressed() const { return (flags >> 6) & 1; }
-    int FUN_004bcca0();
+    int TESObjectWEAP_GetCombatWeaponType();
 };
 struct Slot7Attachment
 {
@@ -17403,7 +17418,7 @@ struct Slot7Form
     int unk100;
     Slot7Attachment* FUN_006f74c0();
 };
-float __cdecl FUN_00583cb0(void*, Slot7Actor*, float, int);
+float __cdecl CombatFormulas_CalcWeaponDamagePerSecond(void*, Slot7Actor*, float, int);
 // pdb: CombatFormulas::CalcCombatWeaponDPS | CombatFormulas.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apActorForm, apWeapon, afCondition, apCombatStyle, apItem, apAmmo
 float __cdecl FUN_00584210(Slot7Form* form, Slot7Actor* actor, float value, Slot7Attachment* attachment)
@@ -17412,7 +17427,7 @@ float __cdecl FUN_00584210(Slot7Form* form, Slot7Actor* actor, float value, Slot
     if (actor && actor->IsSuppressed()) return 0.0f;
     if (form->type == 43 || form->type == 42)
     {
-        result = FUN_00583cb0(&form->unk100, actor, value, 0);
+        result = CombatFormulas_CalcWeaponDamagePerSecond(&form->unk100, actor, value, 0);
         if (!attachment)
         {
             typedef Slot7Attachment* (__thiscall *GetAttachment)(Slot7Form*);
@@ -17421,12 +17436,12 @@ float __cdecl FUN_00584210(Slot7Form* form, Slot7Actor* actor, float value, Slot
     }
     else
     {
-        result = FUN_00583cb0(&form->unk9c, actor, value, 0);
+        result = CombatFormulas_CalcWeaponDamagePerSecond(&form->unk9c, actor, value, 0);
         if (!attachment) attachment = form->FUN_006f74c0();
     }
     if (actor)
     {
-        int state = actor->FUN_004bcca0();
+        int state = actor->TESObjectWEAP_GetCombatWeaponType();
         if (state == 3) result = result / DAT_00dc2d10;
         else if (state == 4) result = 0.0f;
     }
@@ -17485,19 +17500,19 @@ class BSFaceGenModelMap::Entry:public RefObject2009 {public:
  static void* operator new(size_t size){return FUN_0089eb90(size);}
 };
 typedef BSFaceGenModelMap::Entry FaceEntry2009;
-struct FaceMap2009 {void FUN_00899cf0(const char*);void FUN_0058cea0(const char*,RefPointer2009<FaceEntry2009>);};
-struct FaceCache2009 {unsigned int unk00;FaceMap2009 map;void FUN_0058c9d0(FaceEntry2009*);void FUN_0058d0d0(const char*,RefObject2009*);};
+struct FaceMap2009 {void FUN_00899cf0(const char*);void NiTStringTemplateMap_SetAt(const char*,RefPointer2009<FaceEntry2009>);};
+struct FaceCache2009 {unsigned int unk00;FaceMap2009 map;void BSFaceGenModelMap_VerifyData(FaceEntry2009*);void BSFaceGenModelMap_SetAt(const char*,RefObject2009*);};
 // pdb: BSFaceGenModelMap::SetAt | BSFaceGenManager.obj | fnv360_0822_retail, uvref, medium
 // pdb params: apcKey, apModel
-void FaceCache2009::FUN_0058d0d0(const char* name,RefObject2009* model){
+void FaceCache2009::BSFaceGenModelMap_SetAt(const char* name,RefObject2009* model){
  FUN_00d9b09c(&DAT_01073ab4);++DAT_010739fc;
  RefPointer2009<FaceEntry2009> entry;
  if(!model){map.FUN_00899cf0(name);LeaveCriticalSection(&DAT_01073ab4);--DAT_010739fc;return;}
  entry=new FaceEntry2009;
  entry->model=model;
  entry->tick=FUN_00d9b090();
- map.FUN_0058cea0(name,entry);
- FUN_0058c9d0(entry.value);
+ map.NiTStringTemplateMap_SetAt(name,entry);
+ BSFaceGenModelMap_VerifyData(entry.value);
  LeaveCriticalSection(&DAT_01073ab4);--DAT_010739fc;
 }
 }   // namespace f3m_0058d0d0
@@ -17505,9 +17520,9 @@ void FaceCache2009::FUN_0058d0d0(const char* name,RefObject2009* model){
 // @f3 0x0059b220
 namespace f3m_0059b220 {
 
-namespace MapMemory2021 {struct Heap {void* FUN_0086b930(unsigned int);};extern Heap DAT_01090a78;}
-void* __cdecl operator new(size_t bytes){return MapMemory2021::DAT_01090a78.FUN_0086b930(bytes);}
-void* __cdecl operator new[](size_t bytes){return MapMemory2021::DAT_01090a78.FUN_0086b930(bytes);}
+namespace MapMemory2021 {struct Heap {void* MemoryManager_Allocate(unsigned int);};extern Heap DAT_01090a78;}
+void* __cdecl operator new(size_t bytes){return MapMemory2021::DAT_01090a78.MemoryManager_Allocate(bytes);}
+void* __cdecl operator new[](size_t bytes){return MapMemory2021::DAT_01090a78.MemoryManager_Allocate(bytes);}
 extern __declspec(thread) int DAT_0117c298;
 namespace MapConstruct2021 {
 struct InterfacedClass {virtual ~InterfacedClass();};
@@ -17544,21 +17559,21 @@ Owner5975::~Owner5975() {
     if (unk08) {
         for (unsigned i = 0; i < 15; ++i)
             if (unk08[i]) delete unk08[i];
-        Helpers452::DAT_01090a78.FUN_0086ba60(unk08);
+        Helpers452::DAT_01090a78.MemoryManager_Deallocate(unk08);
     }
     if (unk0C) {
         for (unsigned i = 0; i < 17; ++i)
             if (unk0C[i]) delete unk0C[i];
-        Helpers452::DAT_01090a78.FUN_0086ba60(unk0C);
+        Helpers452::DAT_01090a78.MemoryManager_Deallocate(unk0C);
     }
     if (unk10) {
         for (unsigned i = 0; i < 16; ++i)
             if (unk10[i]) delete unk10[i];
-        Helpers452::DAT_01090a78.FUN_0086ba60(unk10);
+        Helpers452::DAT_01090a78.MemoryManager_Deallocate(unk10);
     }
     if (unk14) {
         if (*unk14) delete *unk14;
-        Helpers452::DAT_01090a78.FUN_0086ba60(unk14);
+        Helpers452::DAT_01090a78.MemoryManager_Deallocate(unk14);
     }
 }
 }   // namespace f3m_005975f0
@@ -17572,13 +17587,13 @@ struct FUN_0058db20 {
     std::vector<float> values;
     unsigned rows;
     unsigned columns;
-    void FUN_0055a0a0(unsigned,float);
+    void FR2MatrixVTC_resize(unsigned,float);
     FUN_0058db20(const FUN_0058db20* source);
 };
 FUN_0058db20::FUN_0058db20(const FUN_0058db20* source) {
     rows = source->rows;
     columns = source->columns;
-    FUN_0055a0a0(rows*columns,0.0f);
+    FR2MatrixVTC_resize(rows*columns,0.0f);
     if (!values.empty() && !source->values.empty()) {
         const float* from = &source->values[0];
         float* to = &values[0];
@@ -17593,7 +17608,7 @@ extern double FUN_00db38a8;
 namespace f3m_005852d0 {
 // pdb: GamePlayFormulas::GetRadiationLevel | GamePlayFormulas.obj | fnv360_0822_retail, objrun, medium
 // pdb params: afRadiation, afRadius, afDistance
-float FUN_005852d0(float a, float b, float c)
+float GamePlayFormulas_GetRadiationLevel(float a, float b, float c)
 {
     float r = (b - c) / b;
     float s = (r < FUN_00db38b0) ? 0.0f : r;
@@ -17681,7 +17696,7 @@ struct ActorValueOwner {
 
 // pdb: GamePlayFormulas::GetLevelUpSkillPoints | GamePlayFormulas.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apActor
-int FUN_00585620(ActorValueOwner* owner) {
+int GamePlayFormulas_GetLevelUpSkillPoints(ActorValueOwner* owner) {
     const int v = owner->GetActorValueInt(9) - 1;
     return (v >= 10 ? 10 : v) * DAT_00f62334 + DAT_00f62328;
 }
@@ -17800,7 +17815,7 @@ namespace f3m_005839b0 {
 static inline float Rand5839b0(float lo, float hi)
 {
     Provider_5827f0* g = FUN_0044a2d0();
-    unsigned int r = g->FUN_0086c4b0(-1);
+    unsigned int r = g->BSRandom_UnsignedInt(-1);
     return (float)(lo + (float)r * (hi - lo) * 2.3283064365386963e-10);
 }
 
@@ -17823,13 +17838,13 @@ struct Ref59c260 {VTable59c260* vtable;long refs;void IncRefCount(){InterlockedI
 struct Owner59c260 {int unk00;NiPointer<Ref59c260> object;};
 struct RawOwner59c260 {int unk00;Ref59c260* raw;};
 extern Owner59c260* DAT_01073c1c;extern NiPointer<Ref59c260> DAT_0116f3d4;
-struct Manager59c260 {void FUN_00435310(const char*,int);};extern Manager59c260* DAT_0107a0d8;extern const char DAT_00dfc9ec[];
-void FUN_0059b8e0(int);
-inline Owner59c260* Get59c260(){if(!DAT_01073c1c)FUN_0059b8e0(0);return DAT_01073c1c;}
+struct Manager59c260 {void TES_RemoveTextureImage(const char*,int);};extern Manager59c260* DAT_0107a0d8;extern const char DAT_00dfc9ec[];
+void BSTreeManager_Create(int);
+inline Owner59c260* Get59c260(){if(!DAT_01073c1c)BSTreeManager_Create(0);return DAT_01073c1c;}
 // pdb: BSTreeManager::ClearCanopyShadow | BSTreeManager.obj | fnv360_0822_debug, ustr_rel + bridge(ustr_rel|ustr_rel), high
 void BSTreeManager_ClearCanopyShadow() {
  Owner59c260* o=Get59c260();
- if(((RawOwner59c260*)o)->raw) {o->object=(Ref59c260*)0;DAT_0116f3d4=(Ref59c260*)0;DAT_0107a0d8->FUN_00435310(DAT_00dfc9ec,0);}
+ if(((RawOwner59c260*)o)->raw) {o->object=(Ref59c260*)0;DAT_0116f3d4=(Ref59c260*)0;DAT_0107a0d8->TES_RemoveTextureImage(DAT_00dfc9ec,0);}
 }
 }
 
@@ -17846,6 +17861,7 @@ void __cdecl FUN_00594a50(Record* destination,const Record* source){void* locati
 }   // namespace f3m_00594a50
 
 // @f3 0x00580d50
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 #include <algorithm>
 extern float DAT_00f5e1e8,DAT_00f5e1f4,DAT_00f5e2c0,DAT_00f5e2cc,DAT_00f5e224,DAT_00f5e260,DAT_00f5e248,DAT_00f5e26c,DAT_00f5e23c;
@@ -17854,7 +17870,7 @@ namespace Match580d50 {
 inline float MaxValue(float a,float b) { float result=a; if (b>a) result=b; return result; }
 // pdb: AiFormulas::GetDetectedEvent | AiFormulas.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiPercep, aiLineofSite, afDistance, aiBlindess, aiLightLevel, absleeping, abAlert, abInCombat, aiActionSound, aiVisual, abExterior
-int __cdecl FUN_00580d50(int unused0,int kind,float distance,int percent,int skill,int unused5,int unused6,int unused7,int scaleCount,int contribution,bool boosted)
+int __cdecl AiFormulas_GetDetectedEvent(int unused0,int kind,float distance,int percent,int skill,int unused5,int unused6,int unused7,int scaleCount,int contribution,bool boosted)
 {
     float base=DAT_00f5e1e8;
     int direction=0;
@@ -17882,28 +17898,28 @@ int __cdecl FUN_00580d50(int unused0,int kind,float distance,int percent,int ski
 }   // namespace f3m_00580d50
 
 // @f3 0x005946e0
-// Proposed name (inferred, low confidence): std::vector<>::operator=
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::operator=
 #include <memory>
 namespace f3m_005946e0 {
 namespace sol5946 {
 struct Item { unsigned short x,y,z; };
-Item* __cdecl FUN_00593db0(Item*,Item*,Item*,std::random_access_iterator_tag,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
-inline Item* Copy(Item* from,Item* to,Item* dest) { return FUN_00593db0(from,to,dest,std::_Iter_random(from,dest),std::_Ptr_cat(from,dest),std::_Range_checked_iterator_tag()); }
+Item* __cdecl std_allocator_allocate(Item*,Item*,Item*,std::random_access_iterator_tag,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
+inline Item* Copy(Item* from,Item* to,Item* dest) { return std_allocator_allocate(from,to,dest,std::_Iter_random(from,dest),std::_Ptr_cat(from,dest),std::_Range_checked_iterator_tag()); }
 Item* __cdecl FUN_00593e50(Item*,Item*,Item*);
-struct Heap {void FUN_0086ba60(void*);}; extern Heap DAT_01090a78;
+struct Heap {void MemoryManager_Deallocate(void*);}; extern Heap DAT_01090a78;
 struct Owner {
  int allocator; Item* first; Item* last; Item* end;
  unsigned size() const {return first==0?0:unsigned(last-first);}
  unsigned capacity() const {return first==0?0:unsigned(end-first);}
  unsigned FUN_0058ab70() const {return size();}
- void FUN_00594270();
- bool FUN_00594530(unsigned);
+ void std_vector_clear();
+ bool std_vector__Buy_2(unsigned);
  Item* FUN_00594240(Item*,Item*,Item*);
- Owner& FUN_005946e0(const Owner&);
+ Owner& std_vector_OperatorAssign(const Owner&);
 };
-Owner& Owner::FUN_005946e0(const Owner& source) {
+Owner& Owner::std_vector_OperatorAssign(const Owner& source) {
  if(this!=&source) {
-  if(source.size()==0) FUN_00594270();
+  if(source.size()==0) std_vector_clear();
   else if(source.size()<=size()) {
    Item* result=Copy(source.first,source.last,first);
    last=first+source.size();
@@ -17914,8 +17930,8 @@ Owner& Owner::FUN_005946e0(const Owner& source) {
    last=FUN_00594240(split,source.last,last);
   }
   else {
-   if(first!=0) DAT_01090a78.FUN_0086ba60(first);
-   if(FUN_00594530(source.FUN_0058ab70()))
+   if(first!=0) DAT_01090a78.MemoryManager_Deallocate(first);
+   if(std_vector__Buy_2(source.FUN_0058ab70()))
     last=FUN_00594240(source.first,source.last,first);
   }
  }
@@ -18145,8 +18161,8 @@ struct TlsSaver {
   ~TlsSaver() { tlsData.tag = m_old; }
 };
 struct Mgr {
-  void* FUN_0086b930(unsigned int);
-  void FUN_0086ba60(void*);
+  void* MemoryManager_Allocate(unsigned int);
+  void MemoryManager_Deallocate(void*);
 };
 extern Mgr DAT_01090a78;
 struct Obj {
@@ -18160,13 +18176,13 @@ struct Obj {
   int unk1c;
   Obj();
   ~Obj();
-  static void* operator new(unsigned int bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
-  static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+  static void* operator new(unsigned int bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
+  static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 extern Obj* DAT_01073c1c;
 // pdb: BSTreeManager::Create | BSTreeManager.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: abRecreateIfFound
-void __cdecl FUN_0059b8e0(bool flag) {
+void __cdecl BSTreeManager_Create(bool flag) {
   TlsSaver guard;
   if (DAT_01073c1c) {
     if (!flag) return;
@@ -18182,8 +18198,8 @@ void __cdecl FUN_0059b8e0(bool flag) {
 namespace f3m_0059cd10 {
 namespace Release59 {
 extern __declspec(dllimport) long __stdcall FUN_00d9b064(volatile long*);
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-struct FUN_00424aa0 {void* value;~FUN_00424aa0();static void operator delete[](void* p){DAT_01090a78.FUN_0086ba60(p);}};
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
+struct FUN_00424aa0 {void* value;~FUN_00424aa0();static void operator delete[](void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 struct Ref {
  virtual void Slot00();virtual void Destroy();volatile long references;
  void Release(){if(FUN_00d9b064(&references)==0)Destroy();}
@@ -18193,11 +18209,11 @@ struct Owner {
  unsigned int unk00,unk04,unk08,unk0c,unk10;
  FUN_00424aa0* first;FUN_00424aa0* second;Smart ref1,ref2;
  FUN_00424aa0* third;FUN_00424aa0* fourth;Smart ref3,ref4,ref5,ref6;
- void FUN_0059cd10();
+ void BSTreeModel_ClearModel();
 };
 }
 // pdb: BSTreeModel::ClearModel | BSTreeModel.obj | fnv360_0822_retail, vtable, medium
-void Release59::Owner::FUN_0059cd10() {
+void Release59::Owner::BSTreeModel_ClearModel() {
  if(first){delete[] first;first=0;}
  if(second){delete[] second;second=0;}
  ref1.Clear();ref2.Clear();
@@ -18212,12 +18228,12 @@ extern float DAT_00f61908, DAT_00f618fc, DAT_00f61914;
 extern float DAT_00f6192c, DAT_00f61920;
 extern const double Ten584;
 namespace f3m_00584860 {
-extern float __cdecl FUN_0047ca30(float, float);
+extern float __cdecl BSRoundToNearest(float, float);
 inline float Min584(float a, float b) { return a < b ? a : b; }
 inline float Scale584(float a) { return a * DAT_00f61914; }
 // pdb: GamePlayFormulas::GetRepairedCondition | GamePlayFormulas.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aiRepairSkill, afCondition1, afCondition2, apiMinSkillNeeded
-float __cdecl FUN_00584860(int skill, float a, float b, int* output)
+float __cdecl GamePlayFormulas_GetRepairedCondition(int skill, float a, float b, int* output)
 {
     a = a / 10.0;
     b = b / 10.0;
@@ -18231,8 +18247,8 @@ float __cdecl FUN_00584860(int skill, float a, float b, int* output)
     float result = Min584(total, cap);
     int* target = *(int* volatile*)&output;
     if (target) {
-        int oldValue = (int)FUN_0047ca30(high * 100.0, 1.0f);
-        int newValue = (int)FUN_0047ca30(result * 100.0, 1.0f);
+        int oldValue = (int)BSRoundToNearest(high * 100.0, 1.0f);
+        int newValue = (int)BSRoundToNearest(result * 100.0, 1.0f);
         if (newValue <= oldValue)
             *target = (int)((high + 0.10000000149011612 - DAT_00f61920) * 100.0 / range);
     }
@@ -18263,8 +18279,8 @@ struct Blend {
     float* values;
     virtual float GetValue(unsigned int index);
     float FUN_0051df00(unsigned int index);
-    void FUN_00585b00(unsigned int index, float value);
-    bool FUN_00589f00(float step, Blend* other);
+    void BSFaceGenKeyframeMultiple_SetQuantity(unsigned int index, float value);
+    bool BSFaceGenKeyframeMultiple_UpdateToTarget(float step, Blend* other);
 };
 }
 using namespace f3m_00589f00;
@@ -18273,7 +18289,7 @@ float Blend::FUN_0051df00(unsigned int index) { return index < count ? values[in
 
 // pdb: BSFaceGenKeyframeMultiple::UpdateToTarget | BSFaceGenKeyframe.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afTime, apTarget
-bool Blend::FUN_00589f00(float step, Blend* other)
+bool Blend::BSFaceGenKeyframeMultiple_UpdateToTarget(float step, Blend* other)
 {
     Blend* target = (other && other->IsBlendable()) ? other : 0;
     if (step <= 0 || !target)
@@ -18292,11 +18308,11 @@ bool Blend::FUN_00589f00(float step, Blend* other)
             float diff = theirs - FUN_0051df00(i);
             float dist = fabsf(diff);
             if (dist < step)
-                FUN_00585b00(i, target->FUN_0051df00(i));
+                BSFaceGenKeyframeMultiple_SetQuantity(i, target->FUN_0051df00(i));
             else if (diff < 0)
-                FUN_00585b00(i, FUN_0051df00(i) - step);
+                BSFaceGenKeyframeMultiple_SetQuantity(i, FUN_0051df00(i) - step);
             else if (diff > 0)
-                FUN_00585b00(i, FUN_0051df00(i) + step);
+                BSFaceGenKeyframeMultiple_SetQuantity(i, FUN_0051df00(i) + step);
         }
     }
     return true;
@@ -18304,6 +18320,7 @@ bool Blend::FUN_00589f00(float step, Blend* other)
 }   // namespace f3m_00589f00
 
 // @f3 0x0058f5c0
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_01073a10;
 extern bool DAT_01073a01;
 namespace f3m_0058f5c0 {
@@ -18381,7 +18398,7 @@ struct FG652_Mat
 struct FG652_Node {virtual void anchor();unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;FG652_Child** children;unsigned short unkA4,count;unsigned FUN_0043b480(){return count;}FG652_Child* FUN_0043b4a0(unsigned i){return children[i];}};
 struct FG652_Applier
 {
-    void FUN_00596070(FG652_Mat*, void*, int);
+    void BSFaceGenModel_ApplyCoordinateToExistingMesh(FG652_Mat*, void*, int);
 };
 extern void* DAT_01073b5c;struct Geometry1949 {void* FUN_00824a50(void*);}; inline void* GetGeomExtraData(void* geom){return ((Geometry1949*)geom)->FUN_00824a50(DAT_01073b5c);}
 struct FG652_List
@@ -18393,10 +18410,10 @@ struct FG652_Name
     void* FUN_005d9fb0();
 };
 struct Race1949 {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;unsigned unk0a0;unsigned unk0a4;unsigned unk0a8;unsigned unk0ac;unsigned unk0b0;unsigned unk0b4;unsigned unk0b8;unsigned unk0bc;unsigned unk0c0;unsigned unk0c4;unsigned unk0c8;unsigned unk0cc;unsigned unk0d0;unsigned unk0d4;unsigned unk0d8;unsigned unk0dc;unsigned unk0e0;unsigned unk0e4;unsigned unk0e8;unsigned unk0ec;unsigned unk0f0;unsigned unk0f4;unsigned unk0f8;unsigned unk0fc;unsigned unk100;unsigned unk104;unsigned unk108;unsigned unk10c;unsigned unk110;unsigned unk114;unsigned unk118;unsigned unk11c;unsigned unk120;unsigned unk124;unsigned unk128;unsigned unk12c;unsigned unk130;unsigned unk134;unsigned unk138;unsigned unk13c;unsigned unk140;unsigned unk144;unsigned unk148;unsigned unk14c;unsigned unk150;unsigned unk154;unsigned unk158;unsigned unk15c;unsigned unk160;unsigned unk164;unsigned unk168;unsigned unk16c;unsigned unk170;unsigned unk174;unsigned unk178;unsigned unk17c;unsigned unk180;unsigned unk184;unsigned unk188;unsigned unk18c;unsigned unk190;unsigned unk194;unsigned unk198;unsigned unk19c;unsigned unk1a0;unsigned unk1a4;unsigned unk1a8;unsigned unk1ac;unsigned unk1b0;unsigned unk1b4;unsigned unk1b8;unsigned unk1bc;unsigned unk1c0;unsigned unk1c4;unsigned unk1c8;unsigned unk1cc;unsigned unk1d0;unsigned unk1d4;unsigned unk1d8;unsigned unk1dc;unsigned unk1e0;unsigned unk1e4;unsigned unk1e8;unsigned unk1ec;unsigned unk1f0;unsigned unk1f4;unsigned unk1f8;unsigned unk1fc;unsigned unk200;unsigned unk204;unsigned unk208;unsigned unk20c;unsigned unk210;unsigned unk214;unsigned unk218;unsigned unk21c;unsigned unk220;unsigned unk224;unsigned unk228;unsigned unk22c;unsigned unk230;unsigned unk234;unsigned unk238;unsigned unk23c;unsigned unk240;unsigned unk244;unsigned unk248;unsigned unk24c;unsigned unk250;unsigned unk254;unsigned unk258;unsigned unk25c;unsigned unk260;unsigned unk264;unsigned unk268;unsigned unk26c;unsigned unk270;unsigned unk274;unsigned unk278;unsigned unk27c;unsigned unk280;unsigned unk284;unsigned unk288;unsigned unk28c;unsigned unk290;unsigned unk294;unsigned unk298;unsigned unk29c;unsigned unk2a0;unsigned unk2a4;unsigned unk2a8;unsigned unk2ac;unsigned unk2b0;unsigned unk2b4;unsigned unk2b8;unsigned unk2bc;unsigned unk2c0;unsigned unk2c4;unsigned unk2c8;unsigned unk2cc;unsigned unk2d0;unsigned unk2d4;unsigned unk2d8;unsigned unk2dc;unsigned unk2e0;unsigned unk2e4;unsigned unk2e8;unsigned unk2ec;unsigned unk2f0;unsigned unk2f4;unsigned unk2f8;unsigned unk2fc;unsigned unk300;unsigned unk304;unsigned unk308;unsigned unk30c;unsigned unk310;unsigned unk314;unsigned unk318;unsigned unk31c;unsigned unk320;unsigned unk324;unsigned unk328;unsigned unk32c;unsigned unk330;unsigned unk334;unsigned unk338;unsigned unk33c;unsigned unk340;unsigned unk344;unsigned unk348;unsigned unk34c;unsigned unk350;unsigned unk354;unsigned unk358;unsigned unk35c;unsigned unk360;unsigned unk364;unsigned unk368;unsigned unk36c;unsigned unk370;unsigned unk374;unsigned unk378;unsigned unk37c;unsigned unk380;unsigned unk384;unsigned unk388;unsigned unk38c;unsigned unk390;unsigned unk394;unsigned unk398;unsigned unk39c;unsigned unk3a0;unsigned unk3a4;unsigned unk3a8;unsigned unk3ac;unsigned unk3b0;unsigned unk3b4;unsigned unk3b8;unsigned unk3bc;unsigned unk3c0;unsigned unk3c4;unsigned unk3c8;unsigned unk3cc;unsigned unk3d0;unsigned unk3d4;unsigned unk3d8;unsigned unk3dc;unsigned unk3e0;unsigned unk3e4;unsigned unk3e8;unsigned unk3ec;unsigned unk3f0;unsigned unk3f4;FG652_Mat male[4];FG652_Mat female[4];};
-struct FG652_NPC {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;unsigned unk0a0;unsigned unk0a4;unsigned unk0a8;unsigned unk0ac;unsigned unk0b0;unsigned unk0b4;unsigned unk0b8;unsigned unk0bc;unsigned unk0c0;unsigned unk0c4;unsigned unk0c8;unsigned unk0cc;unsigned unk0d0;unsigned unk0d4;unsigned unk0d8;unsigned unk0dc;unsigned unk0e0;unsigned unk0e4;unsigned unk0e8;unsigned unk0ec;unsigned unk0f0;unsigned unk0f4;unsigned unk0f8;unsigned unk0fc;unsigned unk100;unsigned unk104;unsigned unk108;unsigned unk10c;Race1949* race;void FUN_00554d10(FG652_Mat*);int FUN_0054a930();FG652_Mat* FUN_00554cb0();};
-float __cdecl FUN_0058f320(FG652_Mat*, int, int, int);
-void __cdecl FUN_0058f420(FG652_Mat*, int, int, int, float);
-void __cdecl FUN_0058e510(void*, void*, void*, void*);
+struct FG652_NPC {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;unsigned unk0a0;unsigned unk0a4;unsigned unk0a8;unsigned unk0ac;unsigned unk0b0;unsigned unk0b4;unsigned unk0b8;unsigned unk0bc;unsigned unk0c0;unsigned unk0c4;unsigned unk0c8;unsigned unk0cc;unsigned unk0d0;unsigned unk0d4;unsigned unk0d8;unsigned unk0dc;unsigned unk0e0;unsigned unk0e4;unsigned unk0e8;unsigned unk0ec;unsigned unk0f0;unsigned unk0f4;unsigned unk0f8;unsigned unk0fc;unsigned unk100;unsigned unk104;unsigned unk108;unsigned unk10c;Race1949* race;void TESNPC_GetFaceCoord(FG652_Mat*);int FUN_0054a930();FG652_Mat* FUN_00554cb0();};
+float __cdecl BSFaceGenManager_GetFaceCoordValue(FG652_Mat*, int, int, int);
+void __cdecl BSFaceGenManager_SetFaceCoordValue(FG652_Mat*, int, int, int, float);
+void __cdecl BSFaceGenManager_OffsetFaceGenCoord(void*, void*, void*, void*);
 
 struct FG652_Actor
 {
@@ -18523,7 +18540,7 @@ unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;
 // @fnv 0x00652510
 // pdb: BSFaceGenManager::CycleFaceGenCoordValue | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apActor
-void FUN_0058f5c0(FG652_Actor* apActor)
+void BSFaceGenManager_CycleFaceGenCoordValue(FG652_Actor* apActor)
 {
     FG652_NPC* pNPC4 = apActor->FUN_007af430();
     FG652_Obj90* p9 = apActor->GetObj90();
@@ -18531,9 +18548,9 @@ void FUN_0058f5c0(FG652_Actor* apActor)
     FG652_Mat kA[4];
     FG652_Mat kB9[4];
     FG652_Mat kC3[4];
-    pNPC4->FUN_00554d10(kA);
-    pNPC4->FUN_00554d10(kB9);
-    float fAge8 = FUN_0058f320(kA, 0, 0, DAT_01073a10);
+    pNPC4->TESNPC_GetFaceCoord(kA);
+    pNPC4->TESNPC_GetFaceCoord(kB9);
+    float fAge8 = BSFaceGenManager_GetFaceCoordValue(kA, 0, 0, DAT_01073a10);
     if (DAT_01073a01)
     {
         fAge8 += (double)0.1f;
@@ -18546,8 +18563,8 @@ void FUN_0058f5c0(FG652_Actor* apActor)
         if (fAge8 <= -10.0)
             DAT_01073a01 = true;
     }
-    FUN_0058f420(kB9, 0, 0, DAT_01073a10, fAge8);
-    FUN_0058e510(kA, kB9, kC3, 0);
+    BSFaceGenManager_SetFaceCoordValue(kB9, 0, 0, DAT_01073a10, fAge8);
+    BSFaceGenManager_OffsetFaceGenCoord(kA, kB9, kC3, 0);
     FG652_Node* pNodeVal = apActor->GetNode3D(0);
     for (int i4 = 0; i4 < 2; i4++)
     {
@@ -18562,13 +18579,13 @@ void FUN_0058f5c0(FG652_Actor* apActor)
             FG652_Applier* pApp3 = pED4 ? pED4->GetApplier() : 0;
             if (!pApp3)
                 continue;
-            pApp3->FUN_00596070(kC3, aPGeom, 0);
+            pApp3->BSFaceGenModel_ApplyCoordinateToExistingMesh(kC3, aPGeom, 0);
         }
         pNodeVal = apActor->GetNode1st(0);
     }
     Race1949* race=pNPC4->race;
     FG652_Mat* raceMorphs=!pNPC4->FUN_0054a930()?race->female:race->male;
-    FUN_0058e510(raceMorphs,kB9,pNPC4->FUN_00554cb0(),0);
+    BSFaceGenManager_OffsetFaceGenCoord(raceMorphs,kB9,pNPC4->FUN_00554cb0(),0);
 }
 
 }
@@ -19104,14 +19121,14 @@ virtual void v11c();
 virtual void v120();
 virtual void v124();
 virtual bool UpdateAnimation(float);
-char pad[0x185]; bool tracking; bool FUN_00587a50(float,unsigned); };
+char pad[0x185]; bool tracking; bool BSFaceGenAnimationData_UpdateEyeTracking(float,unsigned); };
 struct Lists { unsigned char* FUN_00405070(); bool FUN_0078bf40(Actor*,int); };
 extern Lists DAT_0107acdc, DAT_0107c0a0;
 extern unsigned char DAT_01073a78,DAT_01090bb9;
 extern float DAT_0106de64,DAT_01090bac;
 extern Actor* DAT_0107a104;
-bool __cdecl FUN_00619160();
-void __cdecl FUN_0058f5c0(Actor*);
+bool __cdecl Interface_IsInMenuMode();
+void __cdecl BSFaceGenManager_CycleFaceGenCoordValue(Actor*);
 struct Update {float time; bool enabled;};
 struct Node {
 virtual void v000();
@@ -19184,14 +19201,14 @@ char pad34[0xa0]; bool pending; char padD5; bool animation; char padD7; bool rot
 char padD9[3]; float time; char padE0; bool e1; char padE2[2]; bool dirty; char padE5[3]; Actor* actor; bool eC;
 unsigned GetDays(){return days;}
 void FUN_00599670(int);
-void FUN_00599c30(bool);
+void BSFaceGenNiNode_UpdateAllChildrenMorphData(bool);
 bool hidden(){return (flags&1)!=0;}
 bool active(){return ((flags>>1)&1)!=0;}
-void FUN_00599f90(Update* u);
+void BSFaceGenNiNode_UpdateMorphing(Update* u);
 };
 // pdb: BSFaceGenNiNode::UpdateMorphing | BSFaceGenNiNode.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: UpdateData
-void Node::FUN_00599f90(Update* u) {
+void Node::BSFaceGenNiNode_UpdateMorphing(Update* u) {
 if(hidden()) return;
 bool changed=false;
 bool dead=GetAnimationData()->IsDead();
@@ -19205,21 +19222,21 @@ if(animation) {
 } else changed=GetAnimationData()->UpdateMorphs();
 if(animation && actor && actor->GetProcess() && actor->GetProcess()->GetCurrentPackage() && GetAnimationData()->tracking && rotate && !*DAT_0107acdc.FUN_00405070() && active()) {
  bool eye;
- if(DAT_01090bb9) eye=GetAnimationData()->FUN_00587a50(0.0f,GetDays());
- else eye=GetAnimationData()->FUN_00587a50(DAT_01090bac,GetDays());
+ if(DAT_01090bb9) eye=GetAnimationData()->BSFaceGenAnimationData_UpdateEyeTracking(0.0f,GetDays());
+ else eye=GetAnimationData()->BSFaceGenAnimationData_UpdateEyeTracking(DAT_01090bac,GetDays());
  changed=changed||eye;
 }
 if(changed||dirty) {
  int count=10; bool update=false;
  if(active()) {
-  if(GetAnimationData()->IsDead() || DAT_0107c0a0.FUN_0078bf40(actor,count) || actor==DAT_0107a104 || FUN_00619160()) update=true;
+  if(GetAnimationData()->IsDead() || DAT_0107c0a0.FUN_0078bf40(actor,count) || actor==DAT_0107a104 || Interface_IsInMenuMode()) update=true;
   if(actor && !actor->FUN_007650b0() && actor->GetProcess()->IsArrested() && actor->GetProcess()->GetCombatTarget() && actor->GetProcess()->GetCombatTarget()==DAT_0107a104) update=true;
  }
- if(update||dirty) FUN_00599c30(changed);
+ if(update||dirty) BSFaceGenNiNode_UpdateAllChildrenMorphData(changed);
  else {pending=true;dirty=true;}
 }
 GetAnimationData()->tracking=true;
-if(eC&&actor) FUN_0058f5c0(actor);
+if(eC&&actor) BSFaceGenManager_CycleFaceGenCoordValue(actor);
 }
 }
 
@@ -19229,7 +19246,7 @@ extern int DAT_00f60ea0;
 namespace f3m_00582fd0 {
 namespace f3m_00582fd0 {
 struct Rng2fd0 {
-    unsigned int FUN_0086c4b0(int a_iMax);
+    unsigned int BSRandom_UnsignedInt(int a_iMax);
 };
 Rng2fd0* FUN_0044a2d0();
 
@@ -19319,7 +19336,7 @@ void __cdecl FUN_00582fd0(void* a_pUnused, Actor2fd0* a_pActor, int a_iChance, i
     *a_pbSecond = false;
     *a_pbFirst = false;
     Rng2fd0* pRng = FUN_0044a2d0();
-    int iRoll = pRng->FUN_0086c4b0(-1) % 100;
+    int iRoll = pRng->BSRandom_UnsignedInt(-1) % 100;
     int iLimit;
     if (a_bFlat)
         iLimit = a_iChance + a_iBonus;
@@ -19373,7 +19390,7 @@ void __cdecl FUN_00584d20(float* out, float a, float b, int type, bool alternate
         if (alternate)
             goto alternateAdjustment;
         if (!skip)
-            *out += *out * primary * *DAT_00f619ac.FUN_00401eb0();
+            *out += *out * primary * *DAT_00f619ac.CombatController_SetActualMoveMode();
         return;
 
     case 2:
@@ -19392,7 +19409,7 @@ void __cdecl FUN_00584d20(float* out, float a, float b, int type, bool alternate
         if (alternate && !skip)
         {
             double extra = ReadModifier_584aa0(DAT_00f619c4) * (static_cast<double>(*out) * secondary);
-            *out = static_cast<float>(*out * static_cast<double>(tertiary) * *DAT_00f619b8.FUN_00401eb0() + extra + *out);
+            *out = static_cast<float>(*out * static_cast<double>(tertiary) * *DAT_00f619b8.CombatController_SetActualMoveMode() + extra + *out);
         }
         else
             *out = t * tertiary * DAT_00f619bc + t;
@@ -19402,7 +19419,7 @@ void __cdecl FUN_00584d20(float* out, float a, float b, int type, bool alternate
         if (!alternate && !skip)
         {
             double extra = ReadModifier_584aa0(DAT_00f619ac) * (static_cast<double>(*out) * primary);
-            *out = static_cast<float>(*out * static_cast<double>(tertiary) * *DAT_00f619b8.FUN_00401eb0() + extra + *out);
+            *out = static_cast<float>(*out * static_cast<double>(tertiary) * *DAT_00f619b8.CombatController_SetActualMoveMode() + extra + *out);
         }
         else
             *out = t * tertiary * DAT_00f619bc + t;
@@ -19416,15 +19433,15 @@ namespace f3m_0058a730 {
 
 struct Heap
 {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 
 struct FUN_0058a280
 {
-    static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     virtual ~FUN_0058a280();
     virtual int GetType();
     virtual void slot2();
@@ -19448,7 +19465,7 @@ struct FUN_0058a280
     int unk0c;
     int unk10;
     FUN_0058a280(const FUN_0058a280& other);
-    bool FUN_0058a730(struct FrameList* list);
+    bool BSFaceGenKeyframeMultiple_AddToList(struct FrameList* list);
 };
 
 struct Entry
@@ -19463,13 +19480,13 @@ struct FrameList
     int unk00;
     Entry* tail;
     unsigned int count;
-    void FUN_006e9670(FUN_0058a280** item);
-    __forceinline void Append(FUN_0058a280* item) { FUN_006e9670(&item); }
+    void NiTPointerListBase_AddTail(FUN_0058a280** item);
+    __forceinline void Append(FUN_0058a280* item) { NiTPointerListBase_AddTail(&item); }
 };
 
 // pdb: BSFaceGenKeyframeMultiple::AddToList | BSFaceGenKeyframe.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apList
-bool FUN_0058a280::FUN_0058a730(FrameList* list)
+bool FUN_0058a280::BSFaceGenKeyframeMultiple_AddToList(FrameList* list)
 {
     if (!list)
         return false;
@@ -19491,6 +19508,7 @@ bool FUN_0058a280::FUN_0058a730(FrameList* list)
 }
 
 // @f3 0x005821e0
+// name: medium confidence, the symbol link and a separate reading agree
 extern const float DAT_00f5f31c;
 extern const float DAT_00f5f310;
 extern const double DAT_00db7de8;
@@ -19508,7 +19526,7 @@ struct WeightedChoice {
     float secondDefault;
 };
 struct ChoiceRandom {
-    unsigned int FUN_0086c4b0(unsigned int limit);
+    unsigned int BSRandom_UnsignedInt(unsigned int limit);
 };
 ChoiceRandom* FUN_0044a2d0();
 
@@ -19516,14 +19534,14 @@ ChoiceRandom* FUN_0044a2d0();
 static __forceinline float RandomWeight(float weight)
 {
     ChoiceRandom* random = FUN_0044a2d0();
-    const unsigned int value = random->FUN_0086c4b0(-1);
+    const unsigned int value = random->BSRandom_UnsignedInt(-1);
     const unsigned int roll = value - (value / 5) * 5 + 1;
     return weight * DAT_00f5f31c * static_cast<float>(roll);
 }
 
 // pdb: CombatFormulas::SelectDodgeDirection | CombatFormulas.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apCombatStyle, abDodgerAttacking, abTargetAttacking, fTargetDistance, fWeaponReach, abFavorLeftRight, abTargetUsingRanged, asMovementRestrictions
-unsigned short FUN_005821e0(const WeightedChoice* weights, bool secondAlternate,
+unsigned short CombatFormulas_SelectDodgeDirection(const WeightedChoice* weights, bool secondAlternate,
     bool firstAlternate, float current, float reference, bool doubleThird,
     bool suppressFirst, unsigned int inputMask)
 {
@@ -19543,10 +19561,10 @@ unsigned short FUN_005821e0(const WeightedChoice* weights, bool secondAlternate,
         choice=1;
     } else {
         ChoiceRandom* random=FUN_0044a2d0();
-        float roll=static_cast<float>(random->FUN_0086c4b0(-1)%100);
+        float roll=static_cast<float>(random->BSRandom_UnsignedInt(-1)%100);
         if(roll<=weights->fallbackChance){
             random=FUN_0044a2d0();
-            roll=static_cast<float>(random->FUN_0086c4b0(-1)%100);
+            roll=static_cast<float>(random->BSRandom_UnsignedInt(-1)%100);
             if(roll<=DAT_00dea16c){if(!(mask&4))choice=4;}
             else {if(!(mask&8))choice=8;}
         }
@@ -19557,8 +19575,9 @@ unsigned short FUN_005821e0(const WeightedChoice* weights, bool secondAlternate,
 }   // namespace f3m_005821e0
 
 // @f3 0x0058cea0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace n58cea0 {
-struct Heap { void* FUN_0086b930(unsigned int size); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); };
 extern Heap DAT_01090a78;
 struct RefObj {
     virtual void v0();
@@ -19589,7 +19608,7 @@ struct Item {
     Item* next;
     unsigned int key;
     Ptr val;
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     static void operator delete(void* p);
 };
 struct Map {
@@ -19601,11 +19620,11 @@ struct Map {
     Item** table;
     unsigned int count;
     bool keepKey;
-    void FUN_0058cea0(unsigned int key, Ptr val);
+    void NiTStringTemplateMap_SetAt(unsigned int key, Ptr val);
 };
 // pdb: NiTStringTemplateMap<NiTMap<char const *,NiPointer<BSFaceGenModelMap::Entry> >,NiPointer<BSFaceGenModelMap::Entry> >::SetAt | BSFaceGenManager.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: pcKey, val
-void Map::FUN_0058cea0(unsigned int key, Ptr val)
+void Map::NiTStringTemplateMap_SetAt(unsigned int key, Ptr val)
 {
     unsigned int idx = KeyToHashIndex(key);
     Item* item = table[idx];
@@ -19634,11 +19653,11 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 namespace T2110 {
 template<class T>struct Pointer;
-struct Object {virtual void vf0();virtual void DeleteThis();long refs;void Release(){if(!InterlockedDecrement(&refs))DeleteThis();}Object* FUN_00825a70();void FUN_00825970(Pointer<Object>&);};
+struct Object {virtual void vf0();virtual void DeleteThis();long refs;void Release(){if(!InterlockedDecrement(&refs))DeleteThis();}Object* NiObject_Clone_2();void NiObject_CreateDeepCopy(Pointer<Object>&);};
 struct GeometryData:Object {};struct SkinPartition:Object {};
 template<class T> struct Pointer {T* p;Pointer():p(0){}~Pointer(){if(p)p->Release();}void Clear(){if(p){p->Release();p=0;}}Pointer& FUN_008e9650(T* value){if(p!=value){if(p)p->Release();p=value;if(p)InterlockedIncrement(&p->refs);}return *this;}operator T*()const{return p;}T* operator->()const{return p;}};
 struct FUN_00424aa0 {Object* p;FUN_00424aa0():p(0){}~FUN_00424aa0();};
-struct Skin {int a,b,c;Object* partition;void FUN_00824c90(Object*);};
+struct Skin {int a,b,c;Object* partition;void NiObjectNET_SetControllers(Object*);};
 struct Node: Object {
 virtual void vf008();
 virtual void vf00c();
@@ -19740,35 +19759,35 @@ int field0a8;
 int field0ac;
 int field0b0;
 int field0b4;
-Object* model;Object* GetModel(){return model;}Skin* skin;bool FUN_00824920(void*);
+Object* model;Object* GetModel(){return model;}Skin* skin;bool NiObjectNET_AddExtraData(void*);
 };
 struct Holder {int a,b,c,d;Pointer<Node> geom;int field14,field18;};
 struct Owner;
 class NiMemObject {public:static void* operator new(unsigned int);static void operator delete(void*);};
 struct FUN_00597960:NiMemObject {int a,b,c,d,e,f;FUN_00597960(Node*,int,int);};
 struct FUN_00593850:NiMemObject {int a,b,c,d;FUN_00593850(Owner*);};
-struct Owner {int a,b;Holder* data;bool FUN_00593970(Pointer<Node>&);};
+struct Owner {int a,b;Holder* data;bool BSFaceGenModel_CreateNewMesh(Pointer<Node>&);};
 // pdb: BSFaceGenModel::CreateNewMesh | BSFaceGenModel.obj | fnv360_1110_retail, objrun, medium
 // pdb params: aspReturnMesh
-bool Owner::FUN_00593970(Pointer<Node>& out){
+bool Owner::BSFaceGenModel_CreateNewMesh(Pointer<Node>& out){
  Pointer<GeometryData> modelData;Pointer<SkinPartition> skinPartition;
  out.Clear();
  if(!data||!data->geom||!data->geom->GetModel())return false;
- out.FUN_008e9650((Node*)data->geom->FUN_00825a70());
+ out.FUN_008e9650((Node*)data->geom->NiObject_Clone_2());
  Pointer<Object> dataCopy;
- data->geom->GetModel()->FUN_00825970(dataCopy);
+ data->geom->GetModel()->NiObject_CreateDeepCopy(dataCopy);
  modelData.FUN_008e9650((GeometryData*)dataCopy.p);
  out->Replace(modelData.p);
  Skin* skin=out->skin;
  if(skin&&skin->partition){
   Pointer<Object> partitionCopy;
-  skin->partition->FUN_00825970(partitionCopy);
+  skin->partition->NiObject_CreateDeepCopy(partitionCopy);
   skinPartition.FUN_008e9650((SkinPartition*)partitionCopy.p);
-  skin->FUN_00824c90(skinPartition.p);
+  skin->NiObjectNET_SetControllers(skinPartition.p);
  }
  FUN_00597960* extra=new FUN_00597960(out,data->field14,data->field18);
- if(extra)out->FUN_00824920(extra);
- out->FUN_00824920(new FUN_00593850(this));
+ if(extra)out->NiObjectNET_AddExtraData(extra);
+ out->NiObjectNET_AddExtraData(new FUN_00593850(this));
  return true;
 }
 }
@@ -19784,13 +19803,13 @@ void __cdecl FUN_00585400(float* first, float* second, int level,
     FUN_00aa5140& gen = fnvc_adapt::FUN_0044a2d0();
     float value = (float)level;
     double half = 0.5 * flag;
-    int r1 = gen.FUN_00aa5230(-1);
+    int r1 = gen.BSRandom_UnsignedInt(-1);
 
     float high = (float)(value * 100.0 / 100.0 * (1.0 + half));
     *first = 0.0f + (high - 0.0f) * (float)(unsigned int)r1 * 2.3283064365386963e-10;
 
     FUN_00aa5140& gen2 = fnvc_adapt::FUN_0044a2d0();
-    int r2 = gen2.FUN_00aa5230(-1);
+    int r2 = gen2.BSRandom_UnsignedInt(-1);
     float high2 = (float)(((value - 100.0) / 100.0) * ((scale - 100.0) / 100.0)
                           * 100.0 * (1.0 - half));
     *second = 0.0f + (high2 - 0.0f) * (float)(unsigned int)r2 * 2.3283064365386963e-10;
@@ -19798,6 +19817,7 @@ void __cdecl FUN_00585400(float* first, float* second, int level,
 }   // namespace f3m_00585400
 
 // @f3 0x005817e0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005817e0 {
 
 class Tail5817e0;
@@ -19906,17 +19926,17 @@ public:
 
 class Setting5817e0 {
 public:
-    const float* FUN_00401eb0();
+    const float* CombatController_SetActualMoveMode();
 };
 }
 
 extern f3m_005817e0::Setting5817e0 DAT_00f5f154;
-float FUN_00581770(float, float, float);
-float FUN_005a26d0(int, float);
+float AiFormulas_CalculateDerivedSkillValue(float, float, float);
+float ActorValue_ClampActorValue(int, float);
 
 // pdb: AiFormulas::AVDeriveSkill | AiFormulas.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: apActor, aiWhich, abBaseDerivation
-float __cdecl FUN_005817e0(f3m_005817e0::Actor5817e0* obj, unsigned int index, bool flag)
+float __cdecl AiFormulas_AVDeriveSkill(f3m_005817e0::Actor5817e0* obj, unsigned int index, bool flag)
 {
     volatile float result = 0.0f;
     if (index - 0x20 <= 0xd)
@@ -19929,15 +19949,15 @@ float __cdecl FUN_005817e0(f3m_005817e0::Actor5817e0* obj, unsigned int index, b
     {
         if (!flag)
         {
-            result = FUN_00581770(result, obj->FUN_005a28e0(id), obj->FUN_005a28e0(0xb));
+            result = AiFormulas_CalculateDerivedSkillValue(result, obj->FUN_005a28e0(id), obj->FUN_005a28e0(0xb));
         }
         else
         {
             double base0b = obj->v06(0xb);
             double baseId = obj->v06(id);
-            result = FUN_00581770(result,
-                FUN_005a26d0(id, obj->v01(id) + baseId),
-                FUN_005a26d0(0xb, obj->v01(0xb) + base0b));
+            result = AiFormulas_CalculateDerivedSkillValue(result,
+                ActorValue_ClampActorValue(id, obj->v01(id) + baseId),
+                ActorValue_ClampActorValue(0xb, obj->v01(0xb) + base0b));
         }
     }
 
@@ -19946,7 +19966,7 @@ float __cdecl FUN_005817e0(f3m_005817e0::Actor5817e0* obj, unsigned int index, b
         && ((f3m_005817e0::Get5817e0*)ctx)->Actor_GetClass()
         && ((f3m_005817e0::Check5817e0*)((f3m_005817e0::Get2_5817e0*)ctx)->Actor_GetClass(index))->FUN_0051dfb0())
     {
-        result += *DAT_00f5f154.FUN_00401eb0();
+        result += *DAT_00f5f154.CombatController_SetActualMoveMode();
     }
     return result;
     }
@@ -19956,7 +19976,7 @@ float __cdecl FUN_005817e0(f3m_005817e0::Actor5817e0* obj, unsigned int index, b
 // @f3 0x00584e70
 #include <math.h>
 namespace n584e70 {
-struct Setting { const float* FUN_00401eb0(); };
+struct Setting { const float* CombatController_SetActualMoveMode(); };
 extern Setting DAT_00f619d0;
 extern Setting DAT_00f619dc;
 extern Setting DAT_00f619e8;
@@ -19978,7 +19998,7 @@ void __cdecl FUN_00584e70(float* out, float a2, float a3, int type, bool b5, flo
         if (!b5)
         {
             if (!b9)
-                *out += *out * f6 * *DAT_00f619d0.FUN_00401eb0();
+                *out += *out * f6 * *DAT_00f619d0.CombatController_SetActualMoveMode();
             break;
         }
     case 2:
@@ -19991,7 +20011,7 @@ void __cdecl FUN_00584e70(float* out, float a2, float a3, int type, bool b5, flo
     case 5:
         if (b5 && !b9)
         {
-            *out += *out * f7 * *DAT_00f619e8.FUN_00401eb0() * f8 * *DAT_00f619dc.FUN_00401eb0();
+            *out += *out * f7 * *DAT_00f619e8.CombatController_SetActualMoveMode() * f8 * *DAT_00f619dc.CombatController_SetActualMoveMode();
             break;
         }
         *out += *out * f8 * flt_00f619e0;
@@ -19999,7 +20019,7 @@ void __cdecl FUN_00584e70(float* out, float a2, float a3, int type, bool b5, flo
     case 4:
         if (!b5 && !b9)
         {
-            *out += *out * f6 * *DAT_00f619d0.FUN_00401eb0() * f8 * *DAT_00f619dc.FUN_00401eb0();
+            *out += *out * f6 * *DAT_00f619d0.CombatController_SetActualMoveMode() * f8 * *DAT_00f619dc.CombatController_SetActualMoveMode();
             break;
         }
         *out += *out * f8 * flt_00f619e0;
@@ -20026,7 +20046,7 @@ struct Ptr {
     ~Ptr() { if (p) Release(p); }
 };
 struct Obj { virtual ~Obj(); };
-void __cdecl FUN_0059ace0(int a);
+void __cdecl BSTreeManager_ClearModelCache(int a);
 void __cdecl FUN_0049f550();
 extern RC* DAT_0116f3d4;
 extern RC* DAT_0116f3d8;
@@ -20044,7 +20064,7 @@ struct Self {
 // pdb: BSTreeManager::~BSTreeManager | BSTreeManager.obj | fnv360_0822_retail, call_seq, medium
 Self::~Self()
 {
-    FUN_0059ace0(0);
+    BSTreeManager_ClearModelCache(0);
     if (DAT_0116f3d4) { Release(DAT_0116f3d4); DAT_0116f3d4 = 0; }
     if (DAT_0116f3d8) { Release(DAT_0116f3d8); DAT_0116f3d8 = 0; }
     DAT_00f4c96c = true;
@@ -20066,7 +20086,7 @@ struct Obj582040 {
 };
 // pdb: CombatFormulas::ChoosePowerAttack | CombatFormulas.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apCombatStyle, afFatiguePercent, abTargetRecoiling, abTargetUnconscious, abEncumbered
-bool __cdecl FUN_00582040(Obj582040* obj, float scale, bool use90, bool use94, bool disabled)
+bool __cdecl CombatFormulas_ChoosePowerAttack(Obj582040* obj, float scale, bool use90, bool use94, bool disabled)
 {
     if (disabled) return false;
     float chance = (float)obj->chance;
@@ -20080,7 +20100,7 @@ bool __cdecl FUN_00582040(Obj582040* obj, float scale, bool use90, bool use94, b
     float c = obj->f100;
     float d = obj->f104;
     Provider_5827f0* provider = FUN_0044a2d0();
-    unsigned int roll = provider->FUN_0086c4b0(-1) % 100;
+    unsigned int roll = provider->BSRandom_UnsignedInt(-1) % 100;
     float val = (1.0f - scale) * d + c;
     float total = val + (bonus + a) + chance;
     return (float)roll <= total;
@@ -20090,16 +20110,16 @@ bool __cdecl FUN_00582040(Obj582040* obj, float scale, bool use90, bool use94, b
 // @f3 0x00582460
 namespace f3m_00582460 {
 struct Entry2460 {
-    float FUN_0054bb40(int a_iWhich);
+    float TESAnimGroup_GetTime(int a_iWhich);
 };
 
 struct Stats2460 {
     unsigned short FUN_0045d6a0(unsigned int a_uiKey, int a_iArg);
-    Entry2460* FUN_0045dd90(unsigned short a_usIndex);
+    Entry2460* Animation_GetTESAnimGroup(unsigned short a_usIndex);
 };
 
 struct Player2460 {
-    Stats2460* FUN_0076cce0(int a_iIndex);
+    Stats2460* PlayerCharacter_GetAnimation_2(int a_iIndex);
 };
 extern Player2460* DAT_0107a104;
 extern int DAT_00f4eb6c[];
@@ -20207,10 +20227,10 @@ inline bool IsGun2460(char a_cType) {
 
 // pdb: CombatFormulas::GetWeaponShotsPerSecond | CombatFormulas.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActorRef, apWeapon, abUseReload, apItem
-float __cdecl FUN_00582460(void* a_pObject, Item2460* a_pItem, bool a_bAverage) {
+float __cdecl CombatFormulas_GetWeaponShotsPerSecond(void* a_pObject, Item2460* a_pItem, bool a_bAverage) {
     float fRate = 0.0f;
     float fUse = 0.0f;
-    Stats2460* pStats = DAT_0107a104->FUN_0076cce0(0);
+    Stats2460* pStats = DAT_0107a104->PlayerCharacter_GetAnimation_2(0);
 
     if (pStats && a_bAverage) {
         unsigned int uiSkill = a_pItem->ucSkill + 0x8e;
@@ -20219,10 +20239,10 @@ float __cdecl FUN_00582460(void* a_pObject, Item2460* a_pItem, bool a_bAverage) 
         unsigned int uiKeyId = FUN_0054b730(0, DAT_00f4eb6c[a_pItem->GetType()], uiSkill, 0);
         unsigned short usIndex = pStats->FUN_0045d6a0(uiKeyId, 0);
         if (TESAnimGroup_GetType(usIndex) == uiSkill) {
-            Entry2460* pEntry = pStats->FUN_0045dd90(usIndex);
+            Entry2460* pEntry = pStats->Animation_GetTESAnimGroup(usIndex);
             if (pEntry) {
                 float fBase = a_pItem->fBase;
-                fUse = fBase * pEntry->FUN_0054bb40(1);
+                fUse = fBase * pEntry->TESAnimGroup_GetTime(1);
             }
         }
     }
@@ -20235,8 +20255,8 @@ float __cdecl FUN_00582460(void* a_pObject, Item2460* a_pItem, bool a_bAverage) 
         unsigned short usIndex = pStats->FUN_0045d6a0(uiKeyId, 0);
         if (TESAnimGroup_GetType(usIndex) == uiKey)
         {
-            Entry2460* pEntry = pStats->FUN_0045dd90(usIndex);
-            fRate = 1.0f / pEntry->FUN_0054bb40(3);
+            Entry2460* pEntry = pStats->Animation_GetTESAnimGroup(usIndex);
+            fRate = 1.0f / pEntry->TESAnimGroup_GetTime(3);
         }
     } else {
         fRate = a_pItem->fDefaultRate;
@@ -20272,7 +20292,7 @@ static inline float& Value(Entry* e) {
 }
 // pdb: GamePlayFormulas::GetDifficultyMultiplier | GamePlayFormulas.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aeDifficulty, aiWhich, abToPC
-float __cdecl FUN_00585150(int index, int type, bool flag) {
+float __cdecl GamePlayFormulas_GetDifficultyMultiplier(int index, int type, bool flag) {
     float r = 1.0f;
     switch (type) {
     case 0x18:
@@ -20288,6 +20308,7 @@ float __cdecl FUN_00585150(int index, int type, bool flag) {
 }
 
 // @f3 0x0058c020
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0058c020 {
 extern void (__stdcall* FUN_00d9b09c)(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -20295,10 +20316,10 @@ extern unsigned long (__stdcall* FUN_00d9b090)();
 extern unsigned DAT_01073ab4, DAT_010739fc;
 
 struct FaceModel {
-    unsigned FUN_00593b90();
-    unsigned FUN_00593ca0();
+    unsigned BSFaceGenModel_GetEGMDataSize();
+    unsigned BSFaceGenModel_GetEGTDataSize();
     bool FUN_00596610();
-    void FUN_00596650();
+    void BSFaceGenModel_UnloadEGTData();
 };
 
 struct RefObject {
@@ -20332,7 +20353,7 @@ struct ModelMap {
         }
         return 0;
     }
-    __declspec(noinline) void FUN_00ad3cc0(void*& pos, const char*& key, NiPointer<ModelEntry>& val) const
+    __declspec(noinline) void NiTMapBase_GetNext_3(void*& pos, const char*& key, NiPointer<ModelEntry>& val) const
     {
         ModelMapItem* item = (ModelMapItem*)pos;
         key = item->key;
@@ -20344,12 +20365,12 @@ struct ModelMap {
 struct FaceModelCache {
     unsigned unk00;
     ModelMap map;
-    void FUN_0058c020(unsigned type, ModelEntry* exclude);
+    void BSFaceGenModelMap_FreeLRUData(unsigned type, ModelEntry* exclude);
 };
 
 // pdb: BSFaceGenModelMap::FreeLRUData | BSFaceGenManager.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: aDataType, aspNewEntry
-void FaceModelCache::FUN_0058c020(unsigned type, ModelEntry* exclude)
+void FaceModelCache::BSFaceGenModelMap_FreeLRUData(unsigned type, ModelEntry* exclude)
 {
     NiPointer<ModelEntry> entry;
     NiPointer<ModelEntry> oldest;
@@ -20359,12 +20380,12 @@ void FaceModelCache::FUN_0058c020(unsigned type, ModelEntry* exclude)
     ++DAT_010739fc;
     void* pos = map.GetFirstPos();
     while (pos) {
-        map.FUN_00ad3cc0(pos, key, entry);
+        map.NiTMapBase_GetNext_3(pos, key, entry);
         if (entry.m_pObject != exclude) {
             unsigned amount;
             switch (type) {
-            case 0: amount = entry->model->FUN_00593b90(); break;
-            case 1: amount = entry->model->FUN_00593ca0(); break;
+            case 0: amount = entry->model->BSFaceGenModel_GetEGMDataSize(); break;
+            case 1: amount = entry->model->BSFaceGenModel_GetEGTDataSize(); break;
             default: continue;
             }
             if (amount) {
@@ -20378,7 +20399,7 @@ void FaceModelCache::FUN_0058c020(unsigned type, ModelEntry* exclude)
     if (oldest) {
         switch (type) {
         case 0: oldest->model->FUN_00596610(); break;
-        case 1: oldest->model->FUN_00596650(); break;
+        case 1: oldest->model->BSFaceGenModel_UnloadEGTData(); break;
         }
     }
     LeaveCriticalSection(&DAT_01073ab4);
@@ -20387,9 +20408,9 @@ void FaceModelCache::FUN_0058c020(unsigned type, ModelEntry* exclude)
 }
 
 // @f3 0x00594830
-// Proposed name (inferred, medium confidence): std::vector<char>::operator=
+// name: inferred, medium confidence: std::vector<char>::operator=
 namespace w594830 {
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 int __cdecl FUN_00c01c9b(void*, unsigned, const void*, unsigned);
 char* __cdecl FUN_00593e80(const char* first, const char* last, char* dest);
@@ -20401,11 +20422,11 @@ struct CharVector {
     unsigned size() const { return first == 0 ? 0 : (unsigned)(last - first); }
     unsigned capacity() const { return first == 0 ? 0 : (unsigned)(end - first); }
     void FUN_00594190();
-    bool FUN_00594580(unsigned count);
+    bool std_vector__Buy_3(unsigned count);
     char* FUN_00bddfd0(char* src, char* srcEnd, char* dest);
-    CharVector& FUN_00594830(const CharVector& right);
+    CharVector& std_vector_OperatorAssign_2(const CharVector& right);
 };
-CharVector& CharVector::FUN_00594830(const CharVector& right) {
+CharVector& CharVector::std_vector_OperatorAssign_2(const CharVector& right) {
     if (this != &right) {
         if (right.size() == 0)
             FUN_00594190();
@@ -20418,8 +20439,8 @@ CharVector& CharVector::FUN_00594830(const CharVector& right) {
             last = FUN_00bddfd0(mid, right.last, last);
         } else {
             if (first)
-                DAT_01090a78.FUN_0086ba60(first);
-            if (FUN_00594580(right.size()))
+                DAT_01090a78.MemoryManager_Deallocate(first);
+            if (std_vector__Buy_3(right.size()))
                 last = FUN_00bddfd0(right.first, right.last, first);
         }
     }
@@ -20428,12 +20449,13 @@ CharVector& CharVector::FUN_00594830(const CharVector& right) {
 }
 
 // @f3 0x0058f320
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0058f320 {
 namespace match58f320 {
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 void FUN_00c01e8b();
 struct Floats {int unk00;float* first;float* last;float* end;int Size(){if(!first)return 0;return last-first;} bool Empty(){return Size()==0;} const float& Front(){if(Empty())FUN_00c01e8b();return *first;} };
-struct Temporary {int unk00;void* data;int unk08;int unk0C;int unk10;int unk14;Floats* FUN_0058de30();};
+struct Temporary {int unk00;void* data;int unk08;int unk0C;int unk10;int unk14;Floats* FR2MatrixVTC_OperatorMultiply_2();};
 struct Record {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30;};
 struct Bucket {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14;};
 struct Table {int unk00;Record* first;Record* last;Record* end;unsigned Size(){return first?last-first:0;}Temporary* FUN_0058ab30(unsigned,Temporary*,Bucket*);};
@@ -20478,16 +20500,16 @@ extern Manager* DAT_01073a08;void FUN_0058ee80();
 inline Manager* Get(){if(!DAT_01073a08)FUN_0058ee80();return DAT_01073a08;}
 // pdb: BSFaceGenManager::GetFaceCoordValue | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apCoord, aeFanType, aeFanSymm, aiCtrlID
-float FUN_0058f320(Bucket* owner,unsigned a,unsigned b,unsigned index){
+float BSFaceGenManager_GetFaceCoordValue(Bucket* owner,unsigned a,unsigned b,unsigned index){
  float result=0;
  if(owner){Manager* manager=Get();unsigned slot=b+a*2;
  if(index<manager->tables[slot].Size()){
  Temporary temp;
- Floats* values=Get()->tables[slot].FUN_0058ab30(index,&temp,&owner[slot])->FUN_0058de30();
+ Floats* values=Get()->tables[slot].FUN_0058ab30(index,&temp,&owner[slot])->FR2MatrixVTC_OperatorMultiply_2();
  const float& sample=values->Front();
  void* buffer=temp.data;
  result=sample;
- if(buffer)DAT_01090a78.FUN_0086ba60(buffer);
+ if(buffer)DAT_01090a78.MemoryManager_Deallocate(buffer);
  }
  }
  return result;
@@ -20510,7 +20532,7 @@ extern float flt_00f612fc;     /* 0.03162f */
 extern float flt_00f61308;     /* 1.5f */
 extern float flt_00f61314;     /* 0.25f */
 
-float __cdecl FUN_0047ca30(float, float);
+float __cdecl BSRoundToNearest(float, float);
 
 float __cdecl FUN_005844d0(float value, float level)
 {
@@ -20525,7 +20547,7 @@ float __cdecl FUN_005844d0(float value, float level)
     }
     float r = fabsf(result);
     if (r >= 1.0f)
-        r = FUN_0047ca30(result, 1.0f);
+        r = BSRoundToNearest(result, 1.0f);
     else
         r = result;
     return r;
@@ -20537,15 +20559,15 @@ float __cdecl FUN_005844d0(float value, float level)
 // @f3 0x00597960
 namespace w597960 {
 struct Data;
-struct Heap { void* FUN_0086b930(unsigned int size); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); };
 extern Heap DAT_01090a78;
 struct Controller {
     int unk00;
     int unk04;
     unsigned short count;
-    bool FUN_00831680(int);
-    void FUN_00831730(Data*);
-    void FUN_008316f0();
+    bool NiGeometryData_LockPackedVertexData(int);
+    void NiGeometryData_GetVerticesIterator_2(Data*);
+    void NiGeometryData_UnlockPackedVertexData_2();
 };
 struct Actor {
     char pad[0xb8];
@@ -20560,7 +20582,7 @@ struct Elem {
 };
 
 struct Data { char* ptr; int stride; bool flag; Data() : ptr(0), stride(0), flag(false) {} };
-inline void* Elem::operator new[](unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
+inline void* Elem::operator new[](unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
 struct FUN_00845b60 {
     int unk04;
     int unk08;
@@ -20587,8 +20609,8 @@ BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData(w597960::Actor* actor, 
 {
     w597960::Data data;
     if (actor && actor->controller) {
-        if (actor->controller->FUN_00831680(1))
-            actor->controller->FUN_00831730(&data);
+        if (actor->controller->NiGeometryData_LockPackedVertexData(1))
+            actor->controller->NiGeometryData_GetVerticesIterator_2(&data);
         if (data.ptr) {
             capacity = count = actor->controller->count;
             if (extra && extraCount)
@@ -20601,7 +20623,7 @@ BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData(w597960::Actor* actor, 
             }
             if (extra && extraCount)
                 memcpy(&items[count], extra, extraCount * sizeof(w597960::Elem));
-            actor->controller->FUN_008316f0();
+            actor->controller->NiGeometryData_UnlockPackedVertexData_2();
             return;
         }
     }
@@ -20675,7 +20697,7 @@ struct Entry58bef0 {
     int unk00;
     int refs;
     bool FUN_00596610();
-    void FUN_00596650();
+    void BSFaceGenModel_UnloadEGTData();
 };
 
 struct Ref58bef0 {
@@ -20702,7 +20724,7 @@ struct Map58bef0 {
                 return m_ppkHashTable[i];
         return 0;
     }
-    __declspec(noalias) void FUN_00ad3cc0(void*& pos, unsigned int& key, NiPointer<Ref58bef0>& val);
+    __declspec(noalias) void NiTMapBase_GetNext_3(void*& pos, unsigned int& key, NiPointer<Ref58bef0>& val);
     void FUN_00899cf0(unsigned int key);
 };
 
@@ -20711,13 +20733,13 @@ struct Owner58bef0 {
     Map58bef0 map;
     int unk14, unk18, unk1C;
     bool active;
-    void FUN_0058bef0();
+    void BSFaceGenModelMap_UnloadAllEGMAndEGTData();
 };
 }
 using namespace n58bef0;
 
 // pdb: BSFaceGenModelMap::UnloadAllEGMAndEGTData | BSFaceGenManager.obj | fnv360_0822_retail, caller, medium
-void Owner58bef0::FUN_0058bef0()
+void Owner58bef0::BSFaceGenModelMap_UnloadAllEGMAndEGTData()
 {
     unsigned int key = 0;
     NiPointer<Ref58bef0> val;
@@ -20727,14 +20749,14 @@ void Owner58bef0::FUN_0058bef0()
     void* pos = map.GetFirstPos();
     while (pos)
     {
-        map.FUN_00ad3cc0(pos, key, val);
+        map.NiTMapBase_GetNext_3(pos, key, val);
         if (val->entry->refs == 1)
             map.FUN_00899cf0(key);
         else if (val->entry)
         {
             if (!val->entry->FUN_00596610())
                 busy = true;
-            val->entry->FUN_00596650();
+            val->entry->BSFaceGenModel_UnloadEGTData();
         }
     }
     if (!busy)
@@ -20752,7 +20774,7 @@ extern void(__stdcall*FUN_00d9b09c)(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern unsigned long(__stdcall*FUN_00d9b090)();
 extern int DAT_01073ab4;
-struct Model58d4 { char FUN_005957f0(); };
+struct Model58d4 { char BSFaceGenModel_LoadEGTData(); };
 struct Entry58d4 {
     virtual ~Entry58d4();
     virtual void Destroy();
@@ -20774,12 +20796,12 @@ struct Cache58d4 {
     Map58d4 map;
     unsigned int unk08, unk0c, unk10, unk14, unk18, unk1c;
     bool dirty;
-    void FUN_0058c9d0(Entry58d4*);
-    bool FUN_0058d480(Request58d4* request);
+    void BSFaceGenModelMap_VerifyData(Entry58d4*);
+    bool BSFaceGenModelMap_LoadEGTData(Request58d4* request);
 };
 // pdb: BSFaceGenModelMap::LoadEGTData | BSFaceGenManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apModel
-bool Cache58d4::FUN_0058d480(Request58d4* request)
+bool Cache58d4::BSFaceGenModelMap_LoadEGTData(Request58d4* request)
 {
     RefPointer58d4<Entry58d4> entry;
     if (!request || !request->name || !request->name->text || !strlen(request->name->text))
@@ -20790,8 +20812,8 @@ bool Cache58d4::FUN_0058d480(Request58d4* request)
     if (map.FUN_005c8b00(request->name ? request->name->text : 0, entry)
         || (request->altName && request->altName->text && map.FUN_005c8b00(request->altName->text, entry))) {
         entry->tick = FUN_00d9b090();
-        FUN_0058c9d0(entry.value);
-        entry->model->FUN_005957f0();
+        BSFaceGenModelMap_VerifyData(entry.value);
+        entry->model->BSFaceGenModel_LoadEGTData();
         dirty = true;
         found = true;
     }
@@ -20803,6 +20825,7 @@ bool Cache58d4::FUN_0058d480(Request58d4* request)
 }   // namespace f3m_0058d480
 
 // @f3 0x0058d230
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0058d230 {
 extern unsigned int DAT_010739fc;
 namespace f3m_0058d230 {
@@ -20816,8 +20839,8 @@ struct Model58d2 {
     long refs;
     void IncRefCount() { InterlockedIncrement(&refs); }
     void DecRefCount() { if (InterlockedDecrement(&refs) == 0) Destroy(); }
-    void FUN_00596530();
-    char FUN_005957f0();
+    void BSFaceGenModel_LoadEGMData();
+    char BSFaceGenModel_LoadEGTData();
 };
 struct Entry58d2 {
     virtual ~Entry58d2();
@@ -20838,12 +20861,12 @@ struct Cache58d2 {
     Map58d2 map;
     unsigned int unk08, unk0c, unk10, unk14, unk18, unk1c;
     bool dirty;
-    void FUN_0058c9d0(Entry58d2*);
-    bool FUN_0058d230(const char* name, NiPointer<Model58d2>& model);
+    void BSFaceGenModelMap_VerifyData(Entry58d2*);
+    bool BSFaceGenModelMap_GetAt_2(const char* name, NiPointer<Model58d2>& model);
 };
 // pdb: BSFaceGenModelMap::GetAt | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apcKey, aspModel
-bool Cache58d2::FUN_0058d230(const char* name, NiPointer<Model58d2>& model)
+bool Cache58d2::BSFaceGenModelMap_GetAt_2(const char* name, NiPointer<Model58d2>& model)
 {
     FUN_00d9b09c(&DAT_01073ab4);
     ++DAT_010739fc;
@@ -20852,9 +20875,9 @@ bool Cache58d2::FUN_0058d230(const char* name, NiPointer<Model58d2>& model)
     if (map.FUN_005c8b00(name, entry)) {
         entry->tick = FUN_00d9b090();
         model = entry->model;
-        FUN_0058c9d0(entry.value);
-        model->FUN_00596530();
-        model->FUN_005957f0();
+        BSFaceGenModelMap_VerifyData(entry.value);
+        model->BSFaceGenModel_LoadEGMData();
+        model->BSFaceGenModel_LoadEGTData();
         dirty = true;
         found = true;
     }
@@ -20869,22 +20892,22 @@ bool Cache58d2::FUN_0058d230(const char* name, NiPointer<Model58d2>& model)
 #include <string.h>
 namespace Read619
 {
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct Text
 {
     unsigned char allocator;
     union { char buffer[16]; char* heap; };
     unsigned size, capacity;
-    void FUN_0042f100(const char*, unsigned);
+    void std_basic_string_assign_2(const char*, unsigned);
     Text(const char* path)
     {
         capacity = 15;
         size = 0;
         buffer[0] = 0;
-        FUN_0042f100(path, strlen(path));
+        std_basic_string_assign_2(path, strlen(path));
     }
-    ~Text() { if (capacity >= 16) DAT_01090a78.FUN_0086ba60(heap); }
+    ~Text() { if (capacity >= 16) DAT_01090a78.MemoryManager_Deallocate(heap); }
 };
 struct FUN_005946d0
 {
@@ -20901,24 +20924,25 @@ struct FUN_00594ff0
     FUN_005946d0 blocks[2];
     FUN_00594ff0(const char*);
 };
-void __cdecl FUN_00bde750(Text*, FUN_00594ff0*, FUN_005946d0*, FUN_005946d0*);
+void __cdecl fffReadEgtFile(Text*, FUN_00594ff0*, FUN_005946d0*, FUN_005946d0*);
 // pdb: EGTData::EGTData | BSFaceGenModel.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: NiColorA::operator/)
 // pdb params: apEGTFilename
 FUN_00594ff0::FUN_00594ff0(const char* filename)
 {
     Text path(filename);
-    FUN_00bde750(&path, this, &blocks[0], &blocks[1]);
+    fffReadEgtFile(&path, this, &blocks[0], &blocks[1]);
 }
 }
 
 // @f3 0x00581770
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 extern const float DAT_00f5f14c, DAT_00f5f0a4;
 namespace f3m_00581770 {
 
 // pdb: AiFormulas::CalculateDerivedSkillValue | AiFormulas.obj | fnv360_0822_retail, call_gap, low
 // pdb params: afSkillBase, afPrimaryAttribute, afLuck
-float __cdecl FUN_00581770(float a, float b, float c)
+float __cdecl AiFormulas_CalculateDerivedSkillValue(float a, float b, float c)
 {
     const float base = DAT_00f5f14c * b;
     b = DAT_00f5f0a4 * c;
@@ -20935,17 +20959,17 @@ float __cdecl FUN_00581770(float a, float b, float c)
 namespace f3m_0058a0c0 {
 namespace NativeValueBuffer {
 typedef float Item58a0c0;
-extern void __cdecl FUN_0058a990(Item58a0c0*,unsigned,bool);
-struct Owner58a0c0 { int unk00; int unk04; int unk08; Item58a0c0* buffer; unsigned count; void FUN_0058a0c0(unsigned,bool); };
+extern void __cdecl BSFaceGenManager_ResetQuantityArray(Item58a0c0*,unsigned,bool);
+struct Owner58a0c0 { int unk00; int unk04; int unk08; Item58a0c0* buffer; unsigned count; void BSFaceGenKeyframeMultiple_ResetQuantityArray(unsigned,bool); };
 // pdb: BSFaceGenKeyframeMultiple::ResetQuantityArray | BSFaceGenKeyframe.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiNumQuantities, abForceZero
-void Owner58a0c0::FUN_0058a0c0(unsigned size,bool value) {
+void Owner58a0c0::BSFaceGenKeyframeMultiple_ResetQuantityArray(unsigned size,bool value) {
  if(size!=count) {
-  if(buffer) { DAT_01090a78.FUN_0086ba60(buffer); buffer=0; }
+  if(buffer) { DAT_01090a78.MemoryManager_Deallocate(buffer); buffer=0; }
   count=size;
-  if(size>0) { buffer=new Item58a0c0[count]; FUN_0058a990(buffer,count,value); }
+  if(size>0) { buffer=new Item58a0c0[count]; BSFaceGenManager_ResetQuantityArray(buffer,count,value); }
  }
- if(count>0) FUN_0058a990(buffer,count,value);
+ if(count>0) BSFaceGenManager_ResetQuantityArray(buffer,count,value);
 }
 
 
@@ -21057,6 +21081,7 @@ void __cdecl FUN_0058af90(n58af90::BoundingSphere* sphere, n58af90::PointIterato
 }
 
 // @f3 0x00596530
+// name: medium confidence, the symbol link and a separate reading agree
 #include <intrin.h>
 #include <string.h>
 namespace Text566
@@ -21070,16 +21095,16 @@ struct Tag
 };
 struct Heap
 {
-    void* FUN_0086b930(unsigned);
-    void FUN_0086ba60(void*);
+    void* MemoryManager_Allocate(unsigned);
+    void MemoryManager_Deallocate(void*);
 };
 extern Heap DAT_01090a78;
 struct Cached
 {
     char payload[36];
     Cached(const char*);
-    static void* operator new(unsigned size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct Text
 {
@@ -21092,10 +21117,10 @@ struct Owner
 {
     int pad[2];
     Text* text;
-    bool FUN_00596530();
+    bool BSFaceGenModel_LoadEGMData();
 };
 // pdb: BSFaceGenModel::LoadEGMData | BSFaceGenModel.obj | fnv360_0822_retail, call_gap, low
-bool Owner::FUN_00596530()
+bool Owner::BSFaceGenModel_LoadEGMData()
 {
     Tag tag;
     Text* current = text;
@@ -21142,8 +21167,8 @@ public:
     virtual bool IsUsable();
 
     float FUN_0051df00(unsigned int index);
-    bool FUN_00585b00(unsigned int index, float value);
-    bool FUN_00589a70(ValueSet589a70* other, float factor, bool includeZero, bool clearUnset);
+    bool BSFaceGenKeyframeMultiple_SetQuantity(unsigned int index, float value);
+    bool BSFaceGenKeyframeMultiple_MergeMorphDataFrom(ValueSet589a70* other, float factor, bool includeZero, bool clearUnset);
 
     int unk04;
     int unk08;
@@ -21153,7 +21178,7 @@ public:
 
 // pdb: BSFaceGenKeyframeMultiple::MergeMorphDataFrom | BSFaceGenKeyframe.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSource, afBlend, abMergeZeroes, abClearValueIfNoUpdate
-bool ValueSet589a70::FUN_00589a70(ValueSet589a70* other, float factor, bool includeZero, bool clearUnset)
+bool ValueSet589a70::BSFaceGenKeyframeMultiple_MergeMorphDataFrom(ValueSet589a70* other, float factor, bool includeZero, bool clearUnset)
 {
     ValueSet589a70* source = (other && other->IsUsable()) ? other : 0;
     bool changed = false;
@@ -21170,12 +21195,12 @@ bool ValueSet589a70::FUN_00589a70(ValueSet589a70* other, float factor, bool incl
         if (value < (double)FLT_MAX) {
             if (factor < 1.0f && FUN_0051df00(i) < (double)FLT_MAX) {
                 float mixed = FUN_0051df00(i) * (1.0f - blend) + source->FUN_0051df00(i) * blend;
-                changed |= FUN_00585b00(i, mixed);
+                changed |= BSFaceGenKeyframeMultiple_SetQuantity(i, mixed);
             } else {
-                changed |= FUN_00585b00(i, source->FUN_0051df00(i));
+                changed |= BSFaceGenKeyframeMultiple_SetQuantity(i, source->FUN_0051df00(i));
             }
         } else if (clearUnset) {
-            changed |= FUN_00585b00(i, FLT_MAX);
+            changed |= BSFaceGenKeyframeMultiple_SetQuantity(i, FLT_MAX);
         }
     }
     return changed;
@@ -21257,12 +21282,12 @@ struct Owner
 {
     int unk00;
     Map map;
-    bool FUN_0058ba60(const char* key, NiPointer<Inner>* inner, NiPointer<Leaf>* leaf);
+    bool BSFaceGenModelMap_GetAt(const char* key, NiPointer<Inner>* inner, NiPointer<Leaf>* leaf);
 };
 
 // pdb: BSFaceGenModelMap::GetAt | BSFaceGenManager.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apcKey, aspModel, aspModelMeshData
-bool Owner::FUN_0058ba60(const char* key, NiPointer<Inner>* inner, NiPointer<Leaf>* leaf)
+bool Owner::BSFaceGenModelMap_GetAt(const char* key, NiPointer<Inner>* inner, NiPointer<Leaf>* leaf)
 {
     EnterCriticalSection(&DAT_01073ab4);
     ++DAT_010739fc;
@@ -21329,12 +21354,12 @@ struct FaceSet {
 struct FaceOwner {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
     FaceSet entries;
-    void FUN_0058d000(RefObject* object);
+    void NiAVObject_DetachProperty(RefObject* object);
 };
 
 // pdb: NiAVObject::DetachProperty | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: pkProperty
-void FaceOwner::FUN_0058d000(RefObject* object)
+void FaceOwner::NiAVObject_DetachProperty(RefObject* object)
 {
     const RetainedInput retained(object);
     entries.FUN_00af0700(retained);
@@ -21352,10 +21377,10 @@ struct Data { int unk00, unk04; Groups* groups; };
 struct Growth {
     int unk00, unk04;
     Data* data;
-    unsigned int FUN_00593b90();
+    unsigned int BSFaceGenModel_GetEGMDataSize();
 };
 // pdb: BSFaceGenModel::GetEGMDataSize | BSFaceGenModel.obj | fnv360_0822_retail, call_seq, medium
-unsigned int Growth::FUN_00593b90()
+unsigned int Growth::BSFaceGenModel_GetEGMDataSize()
 {
     unsigned int total = 0;
     if (data) {
@@ -21677,7 +21702,7 @@ unsigned int unk108;
 unsigned int unk10c;
 unsigned int unk110;
 unsigned int unk114;
-Explosion* explosion; unsigned char ammo; unsigned char unk11d,unk11e,unk11f; unsigned unk120; float range; unsigned unk128; unsigned flags; bool IsLimited() const {return (flags&0x20)?true:false;} int FUN_0073b220();};
+Explosion* explosion; unsigned char ammo; unsigned char unk11d,unk11e,unk11f; unsigned unk120; float range; unsigned unk128; unsigned flags; bool IsLimited() const {return (flags&0x20)?true:false;} int MiddleHighProcess_GetLastBoundWeapon();};
 struct Ammo {unsigned int unk000;
 unsigned int unk004;
 unsigned int unk008;
@@ -21711,14 +21736,14 @@ virtual void v00c();
 virtual void v010();
 virtual void Print(int,int,const char*,...);
 };
-struct Setting {float* FUN_00401eb0();}; extern Setting DAT_00f60f5c;
+struct Setting {float* CombatController_SetActualMoveMode();}; extern Setting DAT_00f60f5c;
 float FUN_00401e20(float,float); float FUN_0090d870(float,float); float FUN_00582b90(ActorValueOwner*,int);
 inline bool IsGun(Weapon* w){unsigned char k=w->kind;return k>=3 && k<=9;}
 inline bool IsRanged(Weapon* w){unsigned char k=w->kind;return (unsigned char)(k-3)<=9;}
 inline float Min(float a,float b){return a<b?a:b;}
 // pdb: CombatFormulas::GetVATSChanceToHit | CombatFormulas.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apActor, apTarget, apWeapon, afWeaponCondition, afReach, afGunSkill, apTargetedLimb, apTargetedWeapon, afScreenPercentage, afTargetRange, afTargetSize, apDebugText
-float FUN_005830a0(ActorValueOwner* attacker,Ref* target,Weapon* weapon,void* unused14,void* unused18,float spreadBonus,Ammo* ammo,Weapon* mod,float damage,float distance,float bound,Log* log)
+float CombatFormulas_GetVATSChanceToHit(ActorValueOwner* attacker,Ref* target,Weapon* weapon,void* unused14,void* unused18,float spreadBonus,Ammo* ammo,Weapon* mod,float damage,float distance,float bound,Log* log)
 {
     float finalValue=0.0f;
     float odds=0.0f;
@@ -21749,7 +21774,7 @@ float FUN_005830a0(ActorValueOwner* attacker,Ref* target,Weapon* weapon,void* un
             float gap=modRange-DAT_00f60f84;
             float falloff=1.0f-FUN_00401e20(distance-DAT_00f60f84,0.0f)/gap;
             float arm=FUN_00582b90(attacker,weapon ? (signed char)kind : 0)*DAT_00f60f24+DAT_00f60f30;
-            float skill=(attacker->FUN_005a28e0(weapon->FUN_0073b220())*DAT_00f60f90/100.0+(1.0f-DAT_00f60f18))*arm;
+            float skill=(attacker->FUN_005a28e0(weapon->MiddleHighProcess_GetLastBoundWeapon())*DAT_00f60f90/100.0+(1.0f-DAT_00f60f18))*arm;
             odds=DAT_00f60f6c*(falloff+skill)*100.0;
             if(log){log->Print(1,3,"mod max range: %.2f, range gap: %.2f, range odds: %.2f",(double)modRange,(double)gap,(double)falloff);
                 log->Print(1,3,"arm condition: %.2f, skill calc %.2f, final chance %.2f",(double)arm,(double)skill,(double)odds);}
@@ -21764,7 +21789,7 @@ float FUN_005830a0(ActorValueOwner* attacker,Ref* target,Weapon* weapon,void* un
             if(thrown)targetArea=DAT_00f60f48;
             else{
                 if(radius*2.0f<bound)targetArea=(radius*2.0f)/bound*targetArea;
-                if(destructible)targetArea=targetArea * *DAT_00f60f5c.FUN_00401eb0();
+                if(destructible)targetArea=targetArea * *DAT_00f60f5c.CombatController_SetActualMoveMode();
             }
             float ratio=FUN_0090d870(targetArea/area,DAT_00f60ed0);
             odds=DAT_00f60edc*condition*ratio*ammoChance;
@@ -21822,8 +21847,8 @@ int FUN_00403a00(Str* s, const char* fmt, ...);
 struct FaceObj {
     int unk00;
     int references;
-    unsigned FUN_00593ca0();
-    unsigned FUN_00593b90();
+    unsigned BSFaceGenModel_GetEGTDataSize();
+    unsigned BSFaceGenModel_GetEGMDataSize();
 };
 struct Entry {
     virtual void v0();
@@ -21862,7 +21887,7 @@ struct Map {
         }
         return 0;
     }
-    void FUN_00ad3cc0(MapItem*& cur, const char*& key, Entry*& out);
+    void NiTMapBase_GetNext_3(MapItem*& cur, const char*& key, Entry*& out);
 };
 struct Param {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -21874,9 +21899,9 @@ struct Param {
 struct Outer {
     int unk00;
     Map map;
-    void FUN_0058c860(Param* param);
+    void BSFaceGenModelMap_OutputModelMapContents(Param* param);
 };
-void Map::FUN_00ad3cc0(MapItem*& position, const char*& key, Entry*& entry)
+void Map::NiTMapBase_GetNext_3(MapItem*& position, const char*& key, Entry*& entry)
 {
     MapItem* current = position;
     key = current->key;
@@ -21905,19 +21930,19 @@ void Map::FUN_00ad3cc0(MapItem*& position, const char*& key, Entry*& entry)
 
 // pdb: BSFaceGenModelMap::OutputModelMapContents | BSFaceGenManager.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apFile
-void Outer::FUN_0058c860(Param* param)
+void Outer::BSFaceGenModelMap_OutputModelMapContents(Param* param)
 {
     Map* mapPtr = &map;
     MapItem* cur = mapPtr->FirstPosition();
     NiPtr out(0);
     const char* key;
     while (cur) {
-        mapPtr->FUN_00ad3cc0(cur, key, out.p);
+        mapPtr->NiTMapBase_GetNext_3(cur, key, out.p);
         if (out.p) {
             Str str;
             FaceObj* obj = out.p->pObj;
             int references = obj->references;
-            FUN_00403a00(&str, "FACEGEN:\t%3d\t%s\t%iKB\t%iKB\r\n", references - 1, key, obj->FUN_00593b90() >> 10, obj->FUN_00593ca0() >> 10);
+            FUN_00403a00(&str, "FACEGEN:\t%3d\t%s\t%iKB\t%iKB\r\n", references - 1, key, obj->BSFaceGenModel_GetEGMDataSize() >> 10, obj->BSFaceGenModel_GetEGTDataSize() >> 10);
             if (param) param->Process(&str, 1);
         }
     }
@@ -21939,26 +21964,26 @@ struct Lock { long owner; long count; void FUN_00409a80(const char*);
 struct Owner {
   char pad0[0x140]; float x; float y; char pad148[8]; float goalX; float goalY; char pad158[0x18e-0x158];
   bool disabled; char pad18f[0x1a0-0x18f]; Lock lock;
-  int FUN_00587100(); void FUN_00587170(int, float*, float*, float); void FUN_00587660(float, float);
-  bool FUN_00587a50(float dt, int);
+  int BSFaceGenAnimationData_GetCurrentExpression(); void FUN_00587170(int, float*, float*, float); void BSFaceGenAnimationData_SetEyePosition(float, float);
+  bool BSFaceGenAnimationData_UpdateEyeTracking(float dt, int);
 };
 template<class T> inline void Clamp(T& v, T lo, T hi) { if (v > hi) v = hi; else if (v < lo) v = lo; }
 struct P2 { float x, y; };
 // pdb: BSFaceGenAnimationData::UpdateEyeTracking | BSFaceGenAnimationData.obj | fnv360_0721_beta, objrun, medium
 // pdb params: afTime, apHeadNode
-bool Owner::FUN_00587a50(float dt, int) {
+bool Owner::BSFaceGenAnimationData_UpdateEyeTracking(float dt, int) {
   lock.FUN_00409a80(0);
   bool active = !disabled;
   if (active) {
     active = true;
-    int index = FUN_00587100();
+    int index = BSFaceGenAnimationData_GetCurrentExpression();
     P2 g; g.x = goalX; g.y = goalY;
     if (index < 15) FUN_00587170(index, &g.x, &g.y, dt);
     float dx = g.x - x; g.x = g.y - y;
     float s = DAT_00f657e4 * dt;
     Clamp(dx, -s, s); Clamp(g.x, -s, s);
     x += dx; y += g.x;
-    FUN_00587660(x, y);
+    BSFaceGenAnimationData_SetEyePosition(x, y);
   }
   lock.Release();
   return active;
@@ -22021,7 +22046,7 @@ struct FollowerPackage {
     unsigned int unk18;
     unsigned int unk1c;
     unsigned char type;
-    float FUN_005a6550(Follower* target, bool option);
+    float TESPackage_GetPackageRadiusActorToRefTarget(Follower* target, bool option);
 };
 struct FollowerNode {
     Follower* follower;
@@ -22181,7 +22206,7 @@ struct Follower {
     float FUN_006f9ec0();
 };
 
-int __cdecl FUN_00581aa0(const void* first, const void* second);
+int __cdecl BSSimpleArray_QuickSortFunction(const void* first, const void* second);
 
 float __cdecl FUN_00581bf0(Follower* wanted, Follower* owner)
 {
@@ -22218,12 +22243,12 @@ float __cdecl FUN_00581bf0(Follower* wanted, Follower* owner)
                 entry.distanceSquared = dx * dx + dy * dy + dz * dz;
                 entry.size = static_cast<float>(DAT_00f5e938);
                 entry.spacing = follower->FUN_006f9ec0();
-                entry.size = package->FUN_005a6550(wanted, false);
+                entry.size = package->TESPackage_GetPackageRadiusActorToRefTarget(wanted, false);
                 ++index;
             }
         }
 
-        qsort(distances.entries, distances.size, sizeof(FollowerDist), FUN_00581aa0);
+        qsort(distances.entries, distances.size, sizeof(FollowerDist), BSSimpleArray_QuickSortFunction);
         float spacing = 0.0f;
         for (unsigned int index = 0; index < distances.size; ++index) {
             const FollowerDist& entry = distances.entries[index];
@@ -22244,14 +22269,15 @@ finish:
 }   // namespace f3m_00581bf0
 
 // @f3 0x0058bde0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace n58bde0 {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern unsigned DAT_01073ab4, DAT_010739fc;
 
 struct Entry58bde0 {
-    unsigned int FUN_00593b90();
-    unsigned int FUN_00593ca0();
+    unsigned int BSFaceGenModel_GetEGMDataSize();
+    unsigned int BSFaceGenModel_GetEGTDataSize();
 };
 
 struct Ref58bde0 {
@@ -22278,20 +22304,20 @@ struct Map58bde0 {
                 return m_ppkHashTable[i];
         return 0;
     }
-    __declspec(noalias) void FUN_00ad3cc0(void*& pos, unsigned int& key, NiPointer<Ref58bde0>& val);
+    __declspec(noalias) void NiTMapBase_GetNext_3(void*& pos, unsigned int& key, NiPointer<Ref58bde0>& val);
 };
 
 struct Owner58bde0 {
     int unk00;
     Map58bde0 map;
-    unsigned int FUN_0058bde0(unsigned int type);
+    unsigned int BSFaceGenModelMap_GetTotalDataSize(unsigned int type);
 };
 }
 using namespace n58bde0;
 
 // pdb: BSFaceGenModelMap::GetTotalDataSize | BSFaceGenManager.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: aDataType
-unsigned int Owner58bde0::FUN_0058bde0(unsigned int type)
+unsigned int Owner58bde0::BSFaceGenModelMap_GetTotalDataSize(unsigned int type)
 {
     NiPointer<Ref58bde0> val;
     unsigned int total = 0;
@@ -22301,15 +22327,15 @@ unsigned int Owner58bde0::FUN_0058bde0(unsigned int type)
     while (pos)
     {
         unsigned int key;
-        map.FUN_00ad3cc0(pos, key, val);
+        map.NiTMapBase_GetNext_3(pos, key, val);
         unsigned int n = 0;
         switch (type)
         {
         case 0:
-            n = val->entry->FUN_00593b90(); total += n;
+            n = val->entry->BSFaceGenModel_GetEGMDataSize(); total += n;
             break;
         case 1:
-            n = val->entry->FUN_00593ca0(); total += n;
+            n = val->entry->BSFaceGenModel_GetEGTDataSize(); total += n;
             break;
         }
     }
@@ -22327,13 +22353,13 @@ struct Matrix {
     std::vector<float> values;
     unsigned rows;
     unsigned columns;
-    void FUN_0055a0a0(unsigned size, float value);
-    Matrix* FUN_0058daa0(const Matrix* other);
+    void FR2MatrixVTC_resize(unsigned size, float value);
+    Matrix* FR2MatrixVTC_OperatorAssign(const Matrix* other);
     void SetSize(unsigned r, unsigned c)
     {
         rows = r;
         columns = c;
-        FUN_0055a0a0(r * c, 0.0f);
+        FR2MatrixVTC_resize(r * c, 0.0f);
     }
 };
 
@@ -22353,7 +22379,7 @@ void __cdecl BSFaceGenManager_CopyFaceGenCoord(const Grid* source, Grid* destina
             if (from.rows && from.columns) {
                 to.SetSize(from.rows, from.columns);
                 if ((first && i == 0) || (second && i == 1) || first == second)
-                    to.FUN_0058daa0(&from);
+                    to.FR2MatrixVTC_OperatorAssign(&from);
             } else {
                 to.SetSize(0, 0);
             }
@@ -22368,7 +22394,7 @@ void __cdecl BSFaceGenManager_CopyFaceGenCoord(const Grid* source, Grid* destina
 #include <string.h>
 namespace f3m_0058f8e0 {
 
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 
 // BSStringT<char>: inline ctor, inline dtor (its out-of-line copy is 0x00401b10)
@@ -22381,7 +22407,7 @@ struct BSString {
     {
         if (pString)
         {
-            DAT_01090a78.FUN_0086ba60(pString);
+            DAT_01090a78.MemoryManager_Deallocate(pString);
             pString = 0;
         }
         sMaxLen = 0;
@@ -22478,8 +22504,8 @@ struct GeomData : RefObj {
     int unk0C;
     Point3 m_kBoundCenter;
     float m_fBoundRadius;
-    bool FUN_00831680(int iLock);
-    void FUN_00831730(VertexIter* pkIter);
+    bool NiGeometryData_LockPackedVertexData(int iLock);
+    void NiGeometryData_GetVerticesIterator_2(VertexIter* pkIter);
     void* GetBound() { return &m_kBoundCenter; }
 };
 
@@ -22575,10 +22601,10 @@ struct AVObj : RefObj {
     int m_spSkinInstance;
     ExtraData* FUN_00824a50(void* pKey);
     Property* FUN_00826590(int iType);
-    void FUN_0058d000(Property* pkProp);
-    void FUN_004236f0(Property* pkProp);
+    void NiAVObject_DetachProperty(Property* pkProp);
+    void NiAVObject_AttachProperty(Property* pkProp);
     void FUN_008268a0();
-    void FUN_008245d0(const NiFixedString& kName);
+    void NiObjectNET_SetName(const NiFixedString& kName);
     const char* GetName() const { return m_kName; }
     const Point3& GetTranslate() const { return m_kLocalTranslate; }
     void SetTranslate(const Point3& kTrn) { m_kLocalTranslate = kTrn; }
@@ -22773,7 +22799,7 @@ struct Property {
     int unkC8;
     int unkCC;
     void* m_pExtraData;
-    Property* FUN_008257a0(CloningProcess& kCloning);
+    Property* NiObject_Clone(CloningProcess& kCloning);
     void FUN_004ca500(void* pData);
     float GetShineness() const { return m_fShine; }
     void SetShineness(float f) { m_fShine = f; m_uiRevID++; }
@@ -22795,7 +22821,7 @@ struct ModelFile { const char* m_pcName; };
 struct FaceGenModel : RefObj {
     ModelFile* m_pFile;
     const char* GetFileName() const { return m_pFile ? m_pFile->m_pcName : 0; }
-    bool FUN_00596870(FaceGenCoord* pkCoord, Ptr<AVObj>* pspOut);
+    bool BSFaceGenModel_ApplyCoordinateToNewMesh(FaceGenCoord* pkCoord, Ptr<AVObj>* pspOut);
 };
 
 struct FaceGenManager {
@@ -22829,15 +22855,15 @@ inline FaceGenModel* GetFaceGenModelFromGeom(AVObj* pkGeom)
 }
 
 __declspec(noalias) void __cdecl BSFaceGenManager_CopyFaceGenCoord(int* pkSrc, FaceGenCoord* pkCoord, bool a, bool b);
-__declspec(noalias) const char* __cdecl FUN_0058c410(BSString* pkOut, const char* pcPath);
+__declspec(noalias) const char* __cdecl BSFaceGenManager_GetAsNIFFile(BSString* pkOut, const char* pcPath);
 __declspec(noalias) const char* __cdecl FUN_0058c660(BSString* pkOut, const char* pcPath);
-__declspec(noalias) const char* __cdecl FUN_0058cc20(BSString* pkOut, const char* pcPath);
-__declspec(noalias) const char* __cdecl FUN_0058c5b0(BSString* pkOut, const char* pcPath);
-__declspec(noalias) const char* __cdecl FUN_0058c4c0(BSString* pkOut, const char* pcPath, int iIndex);
-__declspec(noalias) const char* __cdecl FUN_0058c320(BSString* pkOut, const char* pcPath, int iIndex);
-FaceGenModel* __cdecl FUN_0058ef70(const char* pcEGM, const char* pcNIF, const char* pcTRI, const char* pcEGT, bool a,
+__declspec(noalias) const char* __cdecl BSFaceGenManager_GetAsNIFFileLowLOD(BSString* pkOut, const char* pcPath);
+__declspec(noalias) const char* __cdecl BSFaceGenManager_GetAsEGTFile(BSString* pkOut, const char* pcPath);
+__declspec(noalias) const char* __cdecl BSFaceGenManager_GetAsTRIFile(BSString* pkOut, const char* pcPath, int iIndex);
+__declspec(noalias) const char* __cdecl BSFaceGenManager_GetAsEGMFile(BSString* pkOut, const char* pcPath, int iIndex);
+FaceGenModel* __cdecl BSFaceGenManager_GetFaceGenModel(const char* pcEGM, const char* pcNIF, const char* pcTRI, const char* pcEGT, bool a,
                                    int iIndex, bool b);
-void __cdecl FUN_00ade300(AVObj* pkObject, bool a, bool b);
+void __cdecl BSShaderManager_PrepareObject(AVObj* pkObject, bool a, bool b);
 void __cdecl FUN_0058af90(void* pkBound, VertexIter* pkIter, int usVerts);
 
 
@@ -22846,7 +22872,7 @@ void __cdecl FUN_0058af90(void* pkBound, VertexIter* pkIter, int usVerts);
 // FNV twin: FUN_00653e50 (racesexmenu.cpp).
 // pdb: BSFaceGenManager::ReplaceFaceMeshLOD | BSFaceGenManager.obj | fnv360_0822_retail, ustr_rel, medium
 // pdb params: apNode, aDetail
-void __cdecl FUN_0058f8e0(Node* apFaceNode, int aiLOD)
+void __cdecl BSFaceGenManager_ReplaceFaceMeshLOD(Node* apFaceNode, int aiLOD)
 {
     for (unsigned int i = 0; i < apFaceNode->GetArrayCount(); i++)
     {
@@ -22867,42 +22893,42 @@ void __cdecl FUN_0058f8e0(Node* apFaceNode, int aiLOD)
                 FaceGenCoord akCoord[4];
                 int* pkCoordSrc = GetFaceGenCoordSrc();
                 BSFaceGenManager_CopyFaceGenCoord(pkCoordSrc, akCoord, false, false);
-                FUN_0058c410(&kBaseNIFName, pkSampleModel->GetFileName());
+                BSFaceGenManager_GetAsNIFFile(&kBaseNIFName, pkSampleModel->GetFileName());
                 switch (aiLOD)
                 {
                 case 0:
-                    FUN_0058cc20(&kNIFName, kBaseNIFName.String());
+                    BSFaceGenManager_GetAsNIFFileLowLOD(&kNIFName, kBaseNIFName.String());
                     break;
                 case 1:
                     FUN_0058c660(&kNIFName, kBaseNIFName.String());
                 }
                 if (!kNIFName.String() || !FileExists(kNIFName.String()))
                     return;
-                Ptr<FaceGenModel> spNewModel(FUN_0058ef70(
-                    FUN_0058c320(&kEGMName, kNIFName.String(), -1), kNIFName.String(),
-                    FUN_0058c4c0(&kTRIName, kNIFName.String(), -1),
-                    FUN_0058c5b0(&kEGTName, kNIFName.String()), true, -1, false));
-                if (!spNewModel->FUN_00596870(akCoord, &spNewTriShape) || !spNewTriShape)
+                Ptr<FaceGenModel> spNewModel(BSFaceGenManager_GetFaceGenModel(
+                    BSFaceGenManager_GetAsEGMFile(&kEGMName, kNIFName.String(), -1), kNIFName.String(),
+                    BSFaceGenManager_GetAsTRIFile(&kTRIName, kNIFName.String(), -1),
+                    BSFaceGenManager_GetAsEGTFile(&kEGTName, kNIFName.String()), true, -1, false));
+                if (!spNewModel->BSFaceGenModel_ApplyCoordinateToNewMesh(akCoord, &spNewTriShape) || !spNewTriShape)
                     return;
-                spNewTriShape->FUN_008245d0(NiFixedString("FaceGenFace"));
+                spNewTriShape->NiObjectNET_SetName(NiFixedString("FaceGenFace"));
                 pkNewShape = spNewTriShape;
                 pkNewShape->SetTranslate(pkChild->GetTranslate());
                 pkNewShape->SetRotate(pkChild->GetRotate());
                 pkNewShape->SetScale(pkChild->GetScale());
-                FUN_00ade300(pkNewShape, false, false);
+                BSShaderManager_PrepareObject(pkNewShape, false, false);
                 Property* pkNewProp = pkNewShape->FUN_00826590(3);
                 Property* pkOldProp = pkChild->FUN_00826590(3);
                 CloningProcess kCloning(0x101);
-                Property* pkClonedProp = pkOldProp->FUN_008257a0(kCloning);
+                Property* pkClonedProp = pkOldProp->NiObject_Clone(kCloning);
                 pkClonedProp->FUN_004ca500(pkNewProp->GetExtraDataPointers());
-                pkNewShape->FUN_0058d000(pkNewProp);
-                pkNewShape->FUN_004236f0(pkClonedProp);
+                pkNewShape->NiAVObject_DetachProperty(pkNewProp);
+                pkNewShape->NiAVObject_AttachProperty(pkClonedProp);
                 pkNewShape->SetSkinInstance(pkChild->GetSkinInstance());
                 unsigned short usVerts = pkNewShape->GetModelData()->GetActiveVertexCount();
-                if (pkNewShape->GetModelData()->FUN_00831680(1))
+                if (pkNewShape->GetModelData()->NiGeometryData_LockPackedVertexData(1))
                 {
                     VertexIter kIter;
-                    pkNewShape->GetModelData()->FUN_00831730(&kIter);
+                    pkNewShape->GetModelData()->NiGeometryData_GetVerticesIterator_2(&kIter);
                     if (kIter.Current())
                         FUN_0058af90(pkNewShape->GetModelData()->GetBound(), &kIter, usVerts);
                 }
@@ -22934,7 +22960,7 @@ struct DumpArray {
     void* vtable;
     char** m_pBase;
     unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-    void FUN_00555790(unsigned int uiNewSize);
+    void NiTArray_SetSize_4(unsigned int uiNewSize);
     inline void SetAt(unsigned int uiIndex, char* const& element) {
         if (uiIndex >= m_usSize) {
             m_usSize = (unsigned short)(uiIndex + 1);
@@ -22945,7 +22971,7 @@ struct DumpArray {
         m_pBase[uiIndex] = element;
     }
     inline unsigned int SetAtGrow(unsigned int uiIndex, char* const& element) {
-        if (uiIndex >= m_usMaxSize) FUN_00555790(uiIndex + m_usGrowBy);
+        if (uiIndex >= m_usMaxSize) NiTArray_SetSize_4(uiIndex + m_usGrowBy);
         SetAt(uiIndex, element);
         return uiIndex;
     }
@@ -23065,7 +23091,7 @@ extern const char* const DAT_00f65aa0[];
 inline const char* GetExpressionName(int index) { return DAT_00f65a1c[index]; }
 inline const char* GetModifierName(int index) { return DAT_00f65a58[index]; }
 inline const char* GetPhonemeName(int index) { return DAT_00f65aa0[index]; }
-char* FUN_00847b50(const char*);
+char* NiGetViewerString_3(const char*);
 char* FUN_00847dd0(const char*, float);
 struct DumpNode {
 
@@ -23128,16 +23154,16 @@ struct DumpNode {
     unsigned char usingLoResHead, playerCharacter, inDialogue, unkE3;
     int unkE4;
     DumpActor* actor;
-    void FUN_0082ee90(DumpArray*);
-    void FUN_0059a350(DumpArray*);
+    void NiNode_GetViewerStrings(DumpArray*);
+    void BSFaceGenNiNode_GetViewerStrings(DumpArray*);
 };
 // pdb: BSFaceGenNiNode::GetViewerStrings | BSFaceGenNiNode.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apStrings
-void DumpNode::FUN_0059a350(DumpArray* out)
+void DumpNode::BSFaceGenNiNode_GetViewerStrings(DumpArray* out)
 {
-    FUN_0082ee90(out);
+    NiNode_GetViewerStrings(out);
     int i, k, buffer;
-    char* j = FUN_00847b50(DAT_01073bd4.Get());
+    char* j = NiGetViewerString_3(DAT_01073bd4.Get());
     out->Add(j);
     char* title;
     title = new char[32];
@@ -23388,8 +23414,8 @@ struct Property
     void FUN_00ae9ec0(const char*, Object*);
 };
 
-Property* __cdecl FUN_0059c550();
-void* __cdecl FUN_00adb960(int);
+Property* __cdecl BSTreeModel_CreateAlphaProperty();
+void* __cdecl BSShaderManager_GetShader(int);
 void* __cdecl FUN_0089eb90(unsigned int);
 void __cdecl FUN_0089ec10(void*, unsigned int);
 
@@ -23453,7 +23479,7 @@ struct FUN_0083c0a0
         FUN_0089ec10(p, size);
     }
     FUN_0083c0a0(GeometryData*);
-    void FUN_004236f0(Property*);
+    void NiAVObject_AttachProperty(Property*);
     ShaderState* GetShaderState()
     {
         return shaderState;
@@ -23542,7 +23568,7 @@ inline Renderer* GetRenderer()
 {
     return DAT_0108f048;
 }
-void __cdecl FUN_00ade300(FUN_0083c0a0*, int, int);
+void __cdecl BSShaderManager_PrepareObject(FUN_0083c0a0*, int, int);
 
 struct FUN_005a0330
 {
@@ -23691,8 +23717,8 @@ struct FUN_005a0330
     }
     FUN_005a0330(Model*, Object*);
     void FUN_008268a0();
-    void FUN_008264f0(UpdateData*);
-    void FUN_005a11e0(void*, float);
+    void NiAVObject_UpdateSelected(UpdateData*);
+    void BSTreeNode_MakeHavokLeaves(void*, float);
 };
 
 Object* __cdecl FUN_008f2e60(float, float);
@@ -23736,12 +23762,12 @@ struct Model
     {
         return unk08 == 2;
     }
-    FUN_005a0330* FUN_0059e860(float scale);
+    FUN_005a0330* BSTreeModel_CreateArt(float scale);
 };
 
 // pdb: BSTreeModel::CreateArt | BSTreeModel.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afScale
-FUN_005a0330* Model::FUN_0059e860(float scale)
+FUN_005a0330* Model::BSTreeModel_CreateArt(float scale)
 {
     Scope scope(30);
     FUN_005a0330* tree5 = 0;
@@ -23765,23 +23791,23 @@ FUN_005a0330* Model::FUN_0059e860(float scale)
     if (branches && branchProperties)
     {
         count3 = GetBranchCount();
-        shader = FUN_00adb960(4);
+        shader = BSShaderManager_GetShader(4);
         unusedB = tree5->GetBranches();
         for (i = 0; i < count3; i++)
         {
             if (!branches[i].Get())
                 continue;
             geometryX = new FUN_0083c0a0(branches[i].Get());
-            alpha = FUN_0059c550();
+            alpha = BSTreeModel_CreateAlphaProperty();
             if (alpha)
             {
                 alpha->SetNoSorter(0);
-                geometryX->FUN_004236f0(alpha);
+                geometryX->NiAVObject_AttachProperty(alpha);
             }
             if (branchProperties[i].Get())
             {
                 branchProperties[i].Get()->FUN_00b2c1d0();
-                geometryX->FUN_004236f0(branchProperties[i].Get());
+                geometryX->NiAVObject_AttachProperty(branchProperties[i].Get());
                 if (!geometryX->GetShaderState()->GetVertexShader())
                 {
                     Shader* created = branchProperties[i].Get()->CreateShader(geometryX);
@@ -23800,7 +23826,7 @@ FUN_005a0330* Model::FUN_0059e860(float scale)
                 if (!geometryX)
                     continue;
                 branchProperties[i].Get()->FUN_00ae9ec0(DAT_00dfccf4, extra.Get());
-                FUN_00ade300(geometryX, 0, 0);
+                BSShaderManager_PrepareObject(geometryX, 0, 0);
                 geometryX->SetShader(branchProperties[i].Get()->CreateShader(geometryX));
                 if (!geometryX->GetShaderState()->GetPixelShader())
                     GetRenderer()->Prepare(geometryX, 0, 0, 0);
@@ -23810,19 +23836,19 @@ FUN_005a0330* Model::FUN_0059e860(float scale)
     if (leaves && leafProperties)
     {
         count3 = GetLeafCount();
-        shader = FUN_00adb960(6);
+        shader = BSShaderManager_GetShader(6);
         for (i = 0; i < count3; i++)
         {
             if (!leaves[i].Get())
                 continue;
             geometryX = new FUN_0083f500(leaves[i].Get());
-            alpha = FUN_0059c550();
+            alpha = BSTreeModel_CreateAlphaProperty();
             if (alpha)
-                geometryX->FUN_004236f0(alpha);
+                geometryX->NiAVObject_AttachProperty(alpha);
             if (leafProperties[i].Get())
             {
                 leafProperties[i].Get()->FUN_00b2c1d0();
-                geometryX->FUN_004236f0(leafProperties[i].Get());
+                geometryX->NiAVObject_AttachProperty(leafProperties[i].Get());
             }
             tree5->SetLeaf(i, geometryX);
             geometryX->SetEffect(shader);
@@ -23834,8 +23860,8 @@ FUN_005a0330* Model::FUN_0059e860(float scale)
         tree5->SetBillboardObject(billboard.Get());
     tree5->FUN_008268a0();
     UpdateData update(0.0f);
-    tree5->FUN_008264f0(&update);
-    tree5->FUN_005a11e0(model, scale);
+    tree5->NiAVObject_UpdateSelected(&update);
+    tree5->BSTreeNode_MakeHavokLeaves(model, scale);
     return tree5;
 }
 }
@@ -23848,7 +23874,7 @@ extern const char DAT_00db3438[];
 extern const char DAT_00dbdf44[];
 extern const char DAT_00dfbf88[];
 struct QueuedFile;
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct String {
     char* pString;
@@ -23858,7 +23884,7 @@ struct String {
     void SetMaxLength(unsigned n) { sMaxLen = n > 65535 ? 65535 : (unsigned short)n; }
     void Init() { pString = 0; SetLength(0); SetMaxLength(0); }
     String() { Init(); }
-    ~String() { if (pString) DAT_01090a78.FUN_0086ba60(pString); pString = 0; SetMaxLength(0); SetLength(0); }
+    ~String() { if (pString) DAT_01090a78.MemoryManager_Deallocate(pString); pString = 0; SetMaxLength(0); SetLength(0); }
     operator const char*() const { return pString; }
     const char* StringValue() const { return pString; }
     unsigned Length() const { return sLen == 65535 ? (unsigned)strlen(pString) : sLen; }
@@ -24048,7 +24074,7 @@ struct TESActorBase {
     Race* race;
     Race* GetRace() { return race; }
     int FUN_0054a930();
-    bool FUN_005551e0(int, char*, unsigned);
+    bool TESNPC_GetHeadPartModTextureFileName(int, char*, unsigned);
 };
 struct ModelLoader {
     void QueueModelFilePath(const char*, int, QueuedFile*);
@@ -24057,7 +24083,7 @@ struct ModelLoader {
     void LoadTaskFromPath(TESModel*, int, QueuedFile*, unsigned);
 };
 extern ModelLoader* DAT_0106ca70;
-struct Models { float FUN_00bdc9c0(int, int, int, void*); };
+struct Models { float FanGenCtlsGrpC_getAttribute(int, int, int, void*); };
 struct Manager {
     unsigned unk000;
     unsigned unk004;
@@ -24115,7 +24141,7 @@ extern Manager* DAT_01073a08;
 void FUN_0058ee80();
 inline Manager* GetManager() { if (!DAT_01073a08) FUN_0058ee80(); return DAT_01073a08; }
 inline float GetFaceGenAttribute(void* coord, int attribute, int type) {
-    return GetManager()->models.FUN_00bdc9c0(0, attribute, type, coord);
+    return GetManager()->models.FanGenCtlsGrpC_getAttribute(0, attribute, type, coord);
 }
 double __cdecl FUN_00c00d40(double);
 inline float RoundFloat(float value) { return (float)FUN_00c00d40(value); }
@@ -24125,7 +24151,7 @@ __declspec(noalias) char* __cdecl BuildDetailPath(String*, int, unsigned char, c
 
 // pdb: BSFaceGenManager::QueueHeadParts | BSFaceGenManager.obj | fnv360_0822_retail, caller, medium
 // pdb params: apNPC, aePriority, apParent
-void __cdecl FUN_00591e20(TESActorBase* apNPC, int aePriority, QueuedFile* apParent)
+void __cdecl BSFaceGenManager_QueueHeadParts(TESActorBase* apNPC, int aePriority, QueuedFile* apParent)
 {
     ScopedContext tempMemContext(0x37);
     FaceGenData faceGenData;
@@ -24156,7 +24182,7 @@ void __cdecl FUN_00591e20(TESActorBase* apNPC, int aePriority, QueuedFile* apPar
                                 apParent, 9);
     }
     char pheadModTexture[260];
-    if (apNPC->FUN_005551e0(0, pheadModTexture, 260))
+    if (apNPC->TESNPC_GetHeadPartModTextureFileName(0, pheadModTexture, 260))
         DAT_0106ca70->QueueModelFilePath(pheadModTexture, aePriority, apParent);
     unsigned int ipart = 0;
     for (ipart = 0; ipart < 8; ++ipart)
@@ -25087,10 +25113,10 @@ int unkce0;
 struct ItemArray { FUN_0058e740 elements[4]; };
 struct Ref {virtual void v0();virtual void Delete();long refs;void DecRef(){if(!InterlockedDecrement(&refs))Delete();}};
 struct RefPtr{Ref*p;~RefPtr(){if(p)p->DecRef();}};
-struct Child {virtual ~Child();void FUN_0058bb80();void FUN_0058bef0();};
+struct Child {virtual ~Child();void BSFaceGenModelMap_RemoveAllUnusedModels();void BSFaceGenModelMap_UnloadAllEGMAndEGTData();};
 struct FUN_0058e8d0:FUN_0058e800 {ItemArray items;FUN_0058d8f0 member;Child*child;RefPtr ref0,ref1,ref2;~FUN_0058e8d0();};extern FUN_0058e8d0*DAT_01073a08;
 // pdb: BSFaceGenManager::~BSFaceGenManager | BSFaceGenManager.obj | fnv360_0822_retail, call_seq, medium
-FUN_0058e8d0::~FUN_0058e8d0(){if(DAT_01073a08 && DAT_01073a08->child)DAT_01073a08->child->FUN_0058bb80();if(child)child->FUN_0058bef0();delete child;child=0;}
+FUN_0058e8d0::~FUN_0058e8d0(){if(DAT_01073a08 && DAT_01073a08->child)DAT_01073a08->child->BSFaceGenModelMap_RemoveAllUnusedModels();if(child)child->BSFaceGenModelMap_UnloadAllEGMAndEGTData();delete child;child=0;}
 }
 }   // namespace f3m_0058e8d0
 
@@ -25133,23 +25159,23 @@ namespace f3m_0059b620 {
 extern __declspec(thread) int tls_f3;
 
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap DAT_01090a78;
 
 
 // Heap-owned base: shared out-of-line operator delete (funclets call it directly).
 struct Managed {
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     static void operator delete(void* memory);
 };
-void Managed::operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+void Managed::operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
 
 struct QRef {virtual ~QRef();virtual void DeleteThis();long references;void DecRef(){if(!::InterlockedDecrement(&references))DeleteThis();}};
 struct QPtr {QRef* value;QPtr(){value=0;}~QPtr(){if(value)value->DecRef();}
-static void* operator new[](unsigned n){return DAT_01090a78.FUN_0086b930(n);}
-static void operator delete[](void* p){DAT_01090a78.FUN_0086ba60(p);}
+static void* operator new[](unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}
+static void operator delete[](void* p){DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 
 struct FUN_0059b140 : Managed {
@@ -25159,7 +25185,7 @@ struct FUN_0059b140 : Managed {
     int unk0C;
     FUN_0059b140(int tag);
     bool FUN_00bea7b0(int key, QPtr** out);
-    void FUN_00880f70(int key, QPtr* node);
+    void NiTMapBase_SetAt_4(int key, QPtr* node);
 };
 
 
@@ -25189,17 +25215,18 @@ QPtr* QCache::FUN_0059b620(int key)
     if (unk00->FUN_00bea7b0(key, &result))
         return result;
     QPtr* node = new QPtr[1];
-    unk00->FUN_00880f70(key, node);
+    unk00->NiTMapBase_SetAt_4(key, node);
     return node;
 }
 
 } // namespace
 
 // @f3 0x00588850
+// name: medium confidence, the symbol link and a separate reading agree
 #include <stddef.h>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
-extern void __cdecl FUN_00422ab0();
+extern void __cdecl NiTAbstractPoolAllocator_CreateFreeMem();
 
 class RecursiveSpinLock
 {
@@ -25250,8 +25277,8 @@ public:
     BSFaceGenKeyframeMultiple& operator=(const BSFaceGenKeyframeMultiple& source);
     float* quantities0c;
     unsigned int count10;
-    static void* operator new(size_t size) { return H58a6a0::DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* memory) { H58a6a0::DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new(size_t size) { return H58a6a0::DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* memory) { H58a6a0::DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
 
 struct FaceKeyframeList588850
@@ -25268,7 +25295,7 @@ struct FaceKeyframeList588850
         Pool::LinkedListEntry* entry = Pool::ms_pFreeList;
         if (!entry)
         {
-            FUN_00422ab0();
+            NiTAbstractPoolAllocator_CreateFreeMem();
             entry = Pool::ms_pFreeList;
         }
         Pool::ms_pFreeList = entry->m_pkNext;
@@ -25296,7 +25323,7 @@ public:
     BSFaceGenAnimationData();
     static void* operator new(size_t size);
     static void operator delete(void* memory);
-    BSFaceGenAnimationData* FUN_00588850();
+    BSFaceGenAnimationData* BSFaceGenAnimationData_CreateCopyBS();
     unsigned int unk000;
     unsigned int unk004;
     unsigned int unk008;
@@ -25365,7 +25392,7 @@ public:
 };
 
 // pdb: BSFaceGenAnimationData::CreateCopyBS | BSFaceGenAnimationData.obj | fnv360_0822_retail, call_gap_sim, low
-BSFaceGenAnimationData* BSFaceGenAnimationData::FUN_00588850()
+BSFaceGenAnimationData* BSFaceGenAnimationData::BSFaceGenAnimationData_CreateCopyBS()
 {
     BSFaceGenAnimationData* copy = new BSFaceGenAnimationData;
     copy->keyframe010 = keyframe010;
@@ -25412,6 +25439,7 @@ BSFaceGenAnimationData* BSFaceGenAnimationData::FUN_00588850()
 }
 
 // @f3 0x0058e510
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0058e510 {
 namespace w58e510 {
 void __cdecl FUN_00c01e8b();
@@ -25432,7 +25460,7 @@ struct Vec {
     Iter end() { return Iter(this, last); }
     Iter FUN_00ba2e10(Iter from, Iter to);
     void clear() { FUN_00ba2e10(begin(), end()); }
-    void FUN_0058da30(const float& value);
+    void std_vector_push_back(const float& value);
 };
 inline Iter::Iter(Vec* v, float* p) : owner(v), ptr(p)
 {
@@ -25443,15 +25471,15 @@ struct Matrix {
     Vec values;
     unsigned rows;
     unsigned columns;
-    void FUN_0055a0a0(unsigned count, float value);
-    void SetSize(unsigned r, unsigned c) { rows = r; columns = c; FUN_0055a0a0(r * c, 0.0f); }
-    Matrix* FUN_0058daa0(const Matrix* other);
+    void FR2MatrixVTC_resize(unsigned count, float value);
+    void SetSize(unsigned r, unsigned c) { rows = r; columns = c; FR2MatrixVTC_resize(r * c, 0.0f); }
+    Matrix* FR2MatrixVTC_OperatorAssign(const Matrix* other);
 };
 typedef Matrix Pair[2];
 
 // pdb: BSFaceGenManager::OffsetFaceGenCoord | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apCopyCoordOld, apCopyCoordNew, apCopyToCoord, abNoTextureOffset
-void __cdecl FUN_0058e510(Pair* a, Pair* b, Pair* out, bool copy)
+void __cdecl BSFaceGenManager_OffsetFaceGenCoord(Pair* a, Pair* b, Pair* out, bool copy)
 {
     if (!a || !b || !out)
         return;
@@ -25466,13 +25494,13 @@ void __cdecl FUN_0058e510(Pair* a, Pair* b, Pair* out, bool copy)
             out[i][j].SetSize(rows, cols);
             unsigned n = rows * cols;
             if (i == 1 && copy) {
-                out[1][j].FUN_0058daa0(&a[1][j]);
+                out[1][j].FR2MatrixVTC_OperatorAssign(&a[1][j]);
             } else {
                 out[i][j].values.clear();
                 for (unsigned k = 0; k < n; k++) {
                     float x = a[i][j].values[k];
                     float y = b[i][j].values[k];
-                    out[i][j].values.FUN_0058da30(y - x);
+                    out[i][j].values.std_vector_push_back(y - x);
                 }
             }
         }
@@ -25506,11 +25534,11 @@ inline float& At58dfa0(FUN_0058dc00& m, unsigned i, unsigned j)
 }
 
 struct FUN_0058dfa0_Matrix : FUN_0058dc00 {
-    FUN_0058dc00 FUN_0058dfa0();
+    FUN_0058dc00 FR2MatrixVTC_transpose();
 };
 
 // pdb: FR2MatrixVTC<float>::transpose | BSFaceGenManager.obj | fnv360_0822_retail, call_seq, medium
-FUN_0058dc00 FUN_0058dfa0_Matrix::FUN_0058dfa0()
+FUN_0058dc00 FUN_0058dfa0_Matrix::FR2MatrixVTC_transpose()
 {
     FUN_0058dc00 result(cols, rows);
     for (unsigned r = 0; r < (unsigned)rows; r++) {
@@ -25661,13 +25689,13 @@ public:
     unsigned int unk114;
     WeaponEffectLink_583a40* effectLink;
 
-    int FUN_0073b220();
+    int MiddleHighProcess_GetLastBoundWeapon();
 };
 
 class WeaponSetting_583a40
 {
 public:
-    const float* FUN_00401eb0();
+    const float* CombatController_SetActualMoveMode();
 };
 
 extern Weapon_583a40* DAT_01071694;
@@ -25683,14 +25711,14 @@ float __cdecl FUN_005838a0(WeaponEffect_583a40* effect, float condition);
 
 // pdb: CombatFormulas::CalcWeaponDamage | CombatFormulas.obj | fnv360_0822_retail, caller, medium
 // pdb params: apActor, apWeapon, afCondition, afDamageMultiplier, abIgnoreFatigue, abIgnoreExplosion, apItem, abUseCurrentAmmo
-float __cdecl FUN_00583a40(WeaponValueOwner_583a40* owner, Weapon_583a40* weapon,
+float __cdecl CombatFormulas_CalcWeaponDamage(WeaponValueOwner_583a40* owner, Weapon_583a40* weapon,
                           float condition, float multiplier, bool, bool skipEffect)
 {
     register int actorValue;
     float rating;
     if (weapon)
     {
-        actorValue = weapon->FUN_0073b220();
+        actorValue = weapon->MiddleHighProcess_GetLastBoundWeapon();
         rating = static_cast<float>(weapon->condition.GetRating());
     }
     else
@@ -25718,8 +25746,8 @@ float __cdecl FUN_00583a40(WeaponValueOwner_583a40* owner, Weapon_583a40* weapon
                 bonus = static_cast<float>(owner->GetActorValue(0x38) + DAT_00db38b0);
             if (weapon != DAT_01071694)
             {
-                double slope = *DAT_00f5fbf4.FUN_00401eb0() * static_cast<double>(condition);
-                conditionFactor = static_cast<float>(*DAT_00f5fbe8.FUN_00401eb0() + slope);
+                double slope = *DAT_00f5fbf4.CombatController_SetActualMoveMode() * static_cast<double>(condition);
+                conditionFactor = static_cast<float>(*DAT_00f5fbe8.CombatController_SetActualMoveMode() + slope);
                 break;
             }
             goto unitCondition;
@@ -25784,7 +25812,7 @@ namespace Rotation521
 struct Quaternion
 {
     float w, x, y, z;
-    void FUN_00837510(float, float, float);
+    void NiQuaternion_FromEulerAnglesXYZ(float, float, float);
 };
 struct Owner
 {
@@ -25855,7 +25883,7 @@ int Owner::FUN_00585e00(Quaternion* rotation) const
     Limit(a[1]);
     Limit(a[0]);
     Limit(a[2]);
-    rotation->FUN_00837510(a[1], a[0], a[2]);
+    rotation->NiQuaternion_FromEulerAnglesXYZ(a[1], a[0], a[2]);
     if (rotation->w != DAT_00f72f04[0] || rotation->x != DAT_00f72f04[1] ||
         rotation->y != DAT_00f72f04[2] || rotation->z != DAT_00f72f04[3])
         return 1;
@@ -25866,7 +25894,7 @@ int Owner::FUN_00585e00(Quaternion* rotation) const
 }   // namespace f3m_00585e00
 
 // @f3 0x005974a0
-// Proposed name (inferred, medium confidence): BSFaceGenMorphStatistical::ApplyMorph
+// name: inferred, medium confidence: BSFaceGenMorphStatistical::ApplyMorph
 namespace f3m_005974a0 {
 struct MorphPointC10 {
     float x,y,z;
@@ -25889,7 +25917,7 @@ struct MorphVertexViewC10 {
         return *reinterpret_cast<MorphPointC10*>(start+index*size);
     }
 };
-struct MorphStreamC10 {void FUN_00831730(MorphVertexViewC10*);};
+struct MorphStreamC10 {void NiGeometryData_GetVerticesIterator_2(MorphVertexViewC10*);};
 struct MorphGeometryC10 {
     int unk000;
     int unk004;
@@ -25942,14 +25970,14 @@ struct MorphGeometryC10 {
 struct MorphDataC10 {int unk00,unk04,unk08;MorphPointC10* vertices;};
 struct MorphOwnerC10 {
     int unk00;unsigned* indices;unsigned count,offset;
-    void FUN_005974a0(MorphGeometryC10*,MorphDataC10*,float);
+    void BSFaceGenMorphStatistical_ApplyMorph(MorphGeometryC10*,MorphDataC10*,float);
 };
-void MorphOwnerC10::FUN_005974a0(MorphGeometryC10* geometry,MorphDataC10* morph,float weight) {
+void MorphOwnerC10::BSFaceGenMorphStatistical_ApplyMorph(MorphGeometryC10* geometry,MorphDataC10* morph,float weight) {
     if(!geometry || weight<=0.0f || weight>1.0f) return;
     MorphPointC10* vertices=morph->vertices;
     if(!vertices) return;
     MorphVertexViewC10 view;
-    geometry->stream->FUN_00831730(&view);
+    geometry->stream->NiGeometryData_GetVerticesIterator_2(&view);
     for(unsigned i=0;i<count;++i) {
         unsigned index=indices[i];
         MorphPointC10& target=view.at(index);
@@ -25968,7 +25996,7 @@ namespace f3m_00589560 {
 void __cdecl FUN_00c01e8b();
 
 struct Heap589560 {
-    void FUN_0086ba60(void* ptr);
+    void MemoryManager_Deallocate(void* ptr);
 };
 
 struct Counter589560 {
@@ -26000,7 +26028,7 @@ struct Vector589560 {
     Iterator589560 FUN_00589500(Iterator589560, Iterator589560);
     ~Vector589560() {
         if (first)
-            reinterpret_cast<Heap589560*>(&DAT_01090a78)->FUN_0086ba60(first);
+            reinterpret_cast<Heap589560*>(&DAT_01090a78)->MemoryManager_Deallocate(first);
         first = 0;
         last = 0;
         end = 0;
@@ -26035,6 +26063,7 @@ FUN_00589560::~FUN_00589560() {
 }   // namespace f3m_00589560
 
 // @f3 0x0058ef70
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 namespace factory58 {
 extern "C" const unsigned long _tls_index;
@@ -26229,7 +26258,7 @@ FUN_00593340();
 static void* operator new(unsigned int size) { return FUN_0089eb90(size); }
 static void operator delete(void* p);
 static void* __cdecl FUN_0089eb90(unsigned int);
-void FUN_00593f80(void*);
+void BSFaceGenModel_LoadModelTexture(void*);
 void DecRefCount() { if(!InterlockedDecrement(&refs)) Destroy(); }
 bool FUN_00596e90(void*,int,int,void*,int,int);
 };
@@ -26248,18 +26277,18 @@ operator FUN_00593340*() const {return p;}
 FUN_00593340* operator->() const {return p;}
 void FUN_008e9650(FUN_00593340*);
 };
-struct Heap { void* FUN_0086b930(unsigned int); };
+struct Heap { void* MemoryManager_Allocate(unsigned int); };
 extern Heap DAT_01090a78;
 struct FUN_0058d890 {
 int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;
 FUN_0058d890();
-static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
+static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
 static void operator delete(void*);
-void FUN_0058c9d0(int);
-void setA(int a) {unk18=a; FUN_0058c9d0(0);}
-void setB(int a) {unk1c=a; FUN_0058c9d0(0);}
-bool FUN_0058d230(void*,ResultPtr*);
-void FUN_0058d0d0(void*,FUN_00593340*);
+void BSFaceGenModelMap_VerifyData(int);
+void setA(int a) {unk18=a; BSFaceGenModelMap_VerifyData(0);}
+void setB(int a) {unk1c=a; BSFaceGenModelMap_VerifyData(0);}
+bool BSFaceGenModelMap_GetAt_2(void*,ResultPtr*);
+void BSFaceGenModelMap_SetAt(void*,FUN_00593340*);
 };
 struct Manager {
 int unk000;
@@ -27151,16 +27180,16 @@ struct CacheMap { bool FUN_005c8b00(void*,CacheRecord**); };
 struct CriticalSection58;
 extern CriticalSection58 DAT_01073ab4;
 extern int DAT_010739fc;
-struct CacheObjectOps {void FUN_00596530(); void FUN_005957f0();};
-bool FUN_0058d890::FUN_0058d230(void* key,ResultPtr* out) {
+struct CacheObjectOps {void BSFaceGenModel_LoadEGMData(); void BSFaceGenModel_LoadEGTData();};
+bool FUN_0058d890::BSFaceGenModelMap_GetAt_2(void* key,ResultPtr* out) {
 factory58::EnterCriticalSection(&DAT_01073ab4); ++DAT_010739fc;
 CacheRecord* entry=0; bool found=false;
 if(((CacheMap*)&unk04)->FUN_005c8b00(key,&entry)) {
 entry->stamp=GetTickCount();
 FUN_00593340* obj=entry->object;
 if(out->p!=obj) { FUN_00593340* old=out->p; if(old && !InterlockedDecrement(&old->refs)) old->Destroy(); out->p=obj; if(obj) InterlockedIncrement(&obj->refs); }
-FUN_0058c9d0((int)entry);
-((CacheObjectOps*)out->p)->FUN_00596530(); ((CacheObjectOps*)out->p)->FUN_005957f0();
+BSFaceGenModelMap_VerifyData((int)entry);
+((CacheObjectOps*)out->p)->BSFaceGenModel_LoadEGMData(); ((CacheObjectOps*)out->p)->BSFaceGenModel_LoadEGTData();
 *(bool*)&unk20=true; found=true;
 }
 factory58::LeaveCriticalSection(&DAT_01073ab4); --DAT_010739fc;
@@ -27169,7 +27198,7 @@ return found;
 }
 // pdb: BSFaceGenManager::GetFaceGenModel | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apEGMFilename, apNIFFilename, apTRIFilename, apEGTFilename, abAllowCreate, aeHairPart, abIsAccessory
-FUN_00593340* __cdecl FUN_0058ef70(void* key,int a2,int a3,void* fallback,bool create,int a6,int a7) {
+FUN_00593340* __cdecl BSFaceGenManager_GetFaceGenModel(void* key,int a2,int a3,void* fallback,bool create,int a6,int a7) {
 MemContext context(0x37);
 ResultPtr result;
 if(!key && !fallback) return 0;
@@ -27181,18 +27210,18 @@ int setting=DAT_01073b10;
 GetManager()->cache->setB(setting);
 }
 if(key) {
-if(GetManager()->cache->FUN_0058d230(key,&result)) {
-if(fallback && (!result->unk0c || !*result->unk0c)) result->FUN_00593f80(fallback);
+if(GetManager()->cache->BSFaceGenModelMap_GetAt_2(key,&result)) {
+if(fallback && (!result->unk0c || !*result->unk0c)) result->BSFaceGenModel_LoadModelTexture(fallback);
 return result;
 }
 } else if(fallback) {
-if(GetManager()->cache->FUN_0058d230(fallback,&result)) return result;
+if(GetManager()->cache->BSFaceGenModelMap_GetAt_2(fallback,&result)) return result;
 }
 if(create) {
 result.FUN_008e9650(new FUN_00593340);
 if(result->FUN_00596e90(key,a2,a3,fallback,a6,a7)) {
 void* useKey=key ? key : fallback;
-GetManager()->cache->FUN_0058d0d0(useKey,result.p);
+GetManager()->cache->BSFaceGenModelMap_SetAt(useKey,result.p);
 } else {
 result.Clear();
 }
@@ -27210,7 +27239,8 @@ namespace f3m_00587660 {
 
 // pdb: BSFaceGenAnimationData::GetTrackEyeXYMinMax | BSFaceGenAnimationData.obj | fnv360_0822_retail, call_gap, low
 // pdb params: afMinOut, afMaxOut
-void __cdecl FUN_00585bc0(float* minValue, float* maxValue)
+// name: medium confidence, the symbol link and a separate reading agree
+void __cdecl BSFaceGenAnimationData_GetTrackEyeXYMinMax(float* minValue, float* maxValue)
 {
     float tmp = (float)(DAT_00f65814 * DAT_00dc2df0);
     *maxValue = tmp;
@@ -27254,16 +27284,16 @@ struct S00587660_Owner {
         if (index < count && values[index] != value)
             values[index] = value;
     }
-    void FUN_00587660(float newX, float newY);
+    void BSFaceGenAnimationData_SetEyePosition(float newX, float newY);
 };
 
 // pdb: BSFaceGenAnimationData::SetEyePosition | BSFaceGenAnimationData.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afHeading, afPitch
-void S00587660_Owner::FUN_00587660(float newX, float newY)
+void S00587660_Owner::BSFaceGenAnimationData_SetEyePosition(float newX, float newY)
 {
     if (DAT_01073a00) {
         float maxX, minX, maxY, minY;
-        FUN_00585bc0(&minX, &maxX);
+        BSFaceGenAnimationData_GetTrackEyeXYMinMax(&minX, &maxX);
         FUN_00585c20(&minY, &maxY);
         if (newX > maxX)
             newX = maxX;
@@ -27305,7 +27335,7 @@ void* __cdecl FUN_0089eb90(unsigned int size);
 void __cdecl FUN_0089ec10(void* p, unsigned int size);
 
 struct State {
- void FUN_00ba1c50(); void FUN_00ba1dd0(); State(){FUN_00ba1c50();} ~State(){FUN_00ba1dd0();}
+ void FUN_00ba1c50(); void CSpeedTreeRT_SGeometry_Destructor(); State(){FUN_00ba1c50();} ~State(){CSpeedTreeRT_SGeometry_Destructor();}
  int f00;
  int f04;
  int f08;
@@ -27389,11 +27419,11 @@ struct Vec3 {
  Vec3(float fx, float fy, float fz) : x(fx), y(fy), z(fz) {}
 };
 
-void __cdecl FUN_00ba60e0(Vec3* a, Vec3* b);
-void __cdecl FUN_00ba7d10(Vec3* a, Vec3* b);
+void __cdecl CSpeedTreeRT_GetCamera(Vec3* a, Vec3* b);
+void __cdecl CSpeedTreeRT_SetCamera(Vec3* a, Vec3* b);
 
 struct Controller {
- void FUN_00ba6b90(float);
+ void CSpeedTreeRT_SetLodLevel(float);
 };
 
 struct RefObj {
@@ -27565,7 +27595,7 @@ struct Src : RefObj {
  int unk34;
  char unk38;
  char unk39;
- void FUN_00831380(int);
+ void NiGeometryData_SetConsistency(int);
 };
 
 struct ShaderInfo {
@@ -27647,7 +27677,7 @@ struct Geom : RefObj {
  int unkb8;
  int unkbc;
  ShaderInfo* unkc0;
- void FUN_004236f0(Prop*);
+ void NiAVObject_AttachProperty(Prop*);
 };
 
 struct Geom83f500 : Geom {
@@ -27726,15 +27756,15 @@ struct Renderer {
  virtual void v0e4();
  virtual void v0e8();
  virtual void v0ec(Geom*, int, int, int);
- void FUN_008790c0();
+ void NiXenonRenderer_PerformPrecache();
 };
 
 extern Renderer* DAT_0108f048;
 extern int DAT_0116f300;
 extern const char DAT_00dcad64[];
 
-Prop* __cdecl FUN_0059c550();
-void __cdecl FUN_00ade300(Geom*, int, int);
+Prop* __cdecl BSTreeModel_CreateAlphaProperty();
+void __cdecl BSShaderManager_PrepareObject(Geom*, int, int);
 
 struct S0059e5a0_Owner {
  int unk00;
@@ -27751,12 +27781,12 @@ struct S0059e5a0_Owner {
  int unk2c;
  int unk30;
  void* unk34;
- void FUN_0059e5a0(Holder* holder);
+ void BSTreeModel_CreateBillboardGeometry(Holder* holder);
 };
 
 // pdb: BSTreeModel::CreateBillboardGeometry | BSTreeModel.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apTreeObj
-void S0059e5a0_Owner::FUN_0059e5a0(Holder* holder)
+void S0059e5a0_Owner::BSTreeModel_CreateBillboardGeometry(Holder* holder)
 {
  State st;
  Vec3 dir(0.0f, 0.0f, 0.0f);
@@ -27764,35 +27794,35 @@ void S0059e5a0_Owner::FUN_0059e5a0(Holder* holder)
  if (unk0c && unk08 != 2 && holder) {
   Vec3 savedA;
   Vec3 savedB;
-  FUN_00ba60e0(&savedA, &savedB);
-  FUN_00ba7d10(&dir, &up);
-  unk0c->FUN_00ba6b90(0.0f);
+  CSpeedTreeRT_GetCamera(&savedA, &savedB);
+  CSpeedTreeRT_SetCamera(&dir, &up);
+  unk0c->CSpeedTreeRT_SetLodLevel(0.0f);
   Ptr<Src> src;
   holder->FUN_004baa00(0, &src);
-  src->FUN_00831380(0x4000);
+  src->NiGeometryData_SetConsistency(0x4000);
   src->unk38 = 0x11;
   src->unk39 = 1;
   geom.FUN_008e9650(new Geom83f500(src));
-  Ptr<Prop> alpha = FUN_0059c550();
+  Ptr<Prop> alpha = BSTreeModel_CreateAlphaProperty();
   if (alpha)
-   geom.m_pObject->FUN_004236f0(alpha);
+   geom.m_pObject->NiAVObject_AttachProperty(alpha);
   Prop* prop = new Prop104();
-  geom.m_pObject->FUN_004236f0(prop);
+  geom.m_pObject->NiAVObject_AttachProperty(prop);
   void* ext = unk34;
   prop->FUN_00ae9ec0(DAT_00dcad64, ext);
   prop->v100(0, DAT_0116f300);
   prop->v0e4(0);
   prop->SetFlag(0x2000);
   prop->SetFlag(0x400000);
-  FUN_00ade300(geom.m_pObject, 0, 0);
+  BSShaderManager_PrepareObject(geom.m_pObject, 0, 0);
   Geom* g = geom.m_pObject;
   ShaderInfo* info = g->unkc0;
   if (info && info->unk68 >= 1 && info->unk68 <= 5) {
    int arg = info->unk6c;
    DAT_0108f048->v0ec(g, 0, 0, arg);
-   DAT_0108f048->FUN_008790c0();
+   DAT_0108f048->NiXenonRenderer_PerformPrecache();
   }
-  FUN_00ba7d10(&savedA, &savedB);
+  CSpeedTreeRT_SetCamera(&savedA, &savedB);
  }
 }
 
@@ -27804,7 +27834,7 @@ struct CriticalSection;
 extern "C" __declspec(dllimport) void __stdcall FUN_00d9b09c(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall FUN_00d9b0a0(CriticalSection*);
 extern "C" __declspec(dllimport) long __stdcall FUN_00d9b064(long*);
-struct Heap {void FUN_0086ba60(void*);};
+struct Heap {void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
 struct Ref {
  virtual void Slot00();virtual void Destroy();
@@ -27815,7 +27845,7 @@ struct FUN_00424aa0 {
  Ref* object;
  ~FUN_00424aa0();
  void Clear(){Ref* saved=object;if(saved){saved->Release();object=0;}}
- static void operator delete[](void* p){DAT_01090a78.FUN_0086ba60(p);}
+ static void operator delete[](void* p){DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 typedef FUN_00424aa0 Element;
 struct Node {Node* next;unsigned key;Element* values;};
@@ -27829,7 +27859,7 @@ struct Map {
   for(unsigned i=0;i<bucketCount;++i)if(buckets[i])return buckets[i];
   return 0;
  }
- void FUN_0089a5d0(Node*& position,unsigned& key,Element*& values) {
+ void NiTMapBase_GetNext_2(Node*& position,unsigned& key,Element*& values) {
   Node* entry=position;
   key=entry->key;
   values=entry->values;
@@ -27844,11 +27874,11 @@ struct Map {
 struct Controller {Map* map;};
 extern Controller* DAT_01073c1c;
 extern CriticalSection DAT_01073c68;
-void FUN_0059b8e0(int);
-inline Controller* GetController(){if(!DAT_01073c1c)FUN_0059b8e0(0);return DAT_01073c1c;}
+void BSTreeManager_Create(int);
+inline Controller* GetController(){if(!DAT_01073c1c)BSTreeManager_Create(0);return DAT_01073c1c;}
 // pdb: BSTreeManager::ClearModelCache | BSTreeManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: abClearManagerOnlyHeldOnly
-void __cdecl FUN_0059ace0(int selective) {
+void __cdecl BSTreeManager_ClearModelCache(int selective) {
  if(!GetController()->map)return;
  FUN_00d9b09c(&DAT_01073c68);
  if(static_cast<unsigned char>(selective)) {
@@ -27856,7 +27886,7 @@ void __cdecl FUN_0059ace0(int selective) {
   while(position) {
    unsigned key;
    Element* values;
-   GetController()->map->FUN_0089a5d0(position,key,values);
+   GetController()->map->NiTMapBase_GetNext_2(position,key,values);
    if(values) {
     Ref* first=values->object;
     if(!first || first->references<=1) {
@@ -27874,7 +27904,7 @@ void __cdecl FUN_0059ace0(int selective) {
   while(position) {
    unsigned key;
    Element* values;
-   GetController()->map->FUN_0089a5d0(position,key,values);
+   GetController()->map->NiTMapBase_GetNext_2(position,key,values);
    delete[] values;
   }
   GetController()->map->FUN_006bd950();
@@ -27885,15 +27915,16 @@ void __cdecl FUN_0059ace0(int selective) {
 }
 
 // @f3 0x0058f420
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0058f420 {
 namespace f3m_0058f420 {
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct Matrix {
  int unk00;float* first;float* last;float* end;unsigned rows,cols;
- ~Matrix(){if(first)DAT_01090a78.FUN_0086ba60(first);first=0;last=0;end=0;}
- Matrix FUN_0058dfa0();
- Matrix FUN_0058dd90(float);
- Matrix* FUN_0058cde0(Matrix*);
+ ~Matrix(){if(first)DAT_01090a78.MemoryManager_Deallocate(first);first=0;last=0;end=0;}
+ Matrix FR2MatrixVTC_transpose();
+ Matrix FR2MatrixVTC_OperatorMultiply(float);
+ Matrix* FR2MatrixVTC_OperatorAddAssign(Matrix*);
 };
 struct Record {Matrix m;int unk18;int unk1C;int unk20;int unk24;int unk28;int unk2C;int unk30;};
 struct Table {int unk00;Record* first;Record* last;Record* end;unsigned Size(){return first?last-first:0;}Matrix* FUN_0058ab30(unsigned);};
@@ -27907,15 +27938,15 @@ Table tables[1];
 };
 extern Manager* DAT_01073a08;void FUN_0058ee80();
 inline Manager* Get(){if(!DAT_01073a08)FUN_0058ee80();return DAT_01073a08;}
-float FUN_0058f320(Matrix* owner,unsigned a,unsigned b,unsigned index);
+float BSFaceGenManager_GetFaceCoordValue(Matrix* owner,unsigned a,unsigned b,unsigned index);
 // pdb: BSFaceGenManager::SetFaceCoordValue | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apCoord, aeFanType, aeFanSymm, aiCtrlID, afValue
-void FUN_0058f420(Matrix* owner,unsigned a,unsigned b,unsigned index,float value){
+void BSFaceGenManager_SetFaceCoordValue(Matrix* owner,unsigned a,unsigned b,unsigned index,float value){
  if(owner){Manager* manager=Get();unsigned slot=b+a*2;
  if(index<manager->tables[slot].Size()){
- float current=FUN_0058f320(owner,a,b,index);
+ float current=BSFaceGenManager_GetFaceCoordValue(owner,a,b,index);
  float delta=value-current;
- owner[slot].FUN_0058cde0(&Get()->tables[slot].FUN_0058ab30(index)->FUN_0058dfa0().FUN_0058dd90(delta));
+ owner[slot].FR2MatrixVTC_OperatorAddAssign(&Get()->tables[slot].FUN_0058ab30(index)->FR2MatrixVTC_transpose().FR2MatrixVTC_OperatorMultiply(delta));
  }
  }
 }
@@ -27951,13 +27982,13 @@ struct Request {
     const char** alt;
 };
 struct Model {
-    void FUN_00596530();
+    void BSFaceGenModel_LoadEGMData();
 };
 }
 
 // pdb: BSFaceGenModelMap::LoadEGMData | BSFaceGenManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apModel
-bool f3m_0058d5c0::ScopedService::FUN_0058d340(void* argument)
+bool f3m_0058d5c0::ScopedService::BSFaceGenModelMap_LoadEGMData(void* argument)
 {
     using namespace f3m_0058d0d0;
     S0058d340_::Ref<FaceEntry2009> entry;
@@ -27976,8 +28007,8 @@ bool f3m_0058d5c0::ScopedService::FUN_0058d340(void* argument)
     {
         FaceEntry2009* e = entry.value;
         e->tick = FUN_00d9b090();
-        ((FaceCache2009*)this)->FUN_0058c9d0(e);
-        ((S0058d340_::Model*)e->model.value)->FUN_00596530();
+        ((FaceCache2009*)this)->BSFaceGenModelMap_VerifyData(e);
+        ((S0058d340_::Model*)e->model.value)->BSFaceGenModel_LoadEGMData();
         self->dirty = true;
         result = true;
     }
@@ -27988,6 +28019,7 @@ unlock:
 }
 
 // @f3 0x0059bd60
+// name: medium confidence, the symbol link and a separate reading agree
 namespace S0059bd60_ {
 
 struct Point {
@@ -28059,7 +28091,7 @@ struct Coords {
 
 };
 struct Location {
-    Coords* FUN_00aa2d00();
+    Coords* NonActorMagicCaster_GetCurrentSpell();
 };
 struct Environment {
     int unk00;
@@ -28114,7 +28146,7 @@ struct Environment {
     int unkc4;
     int unkc8;
     float magnitude;
-    Coords* GetCoords() { return location ? location->FUN_00aa2d00() : 0; }
+    Coords* GetCoords() { return location ? location->NonActorMagicCaster_GetCurrentSpell() : 0; }
 };
 struct Scene {
     int unk00;
@@ -28172,7 +28204,7 @@ struct WaveState {
     int unk0c;
     int unk10;
     float magnitude;
-    void FUN_0059aa00();
+    void BSTreeManager_UpdateWindMatrices();
 };
 
 
@@ -28185,25 +28217,25 @@ extern float DAT_01173610;
 extern float DAT_01073ccc;
 extern float DAT_01068020;
 
-void __cdecl FUN_00ba7fd0(float time);
-void __cdecl FUN_00ba7d10(const Point* position, const Point* basis);
-void __cdecl FUN_0059b8e0(bool create);
+void __cdecl CSpeedTreeRT_SetTime(float time);
+void __cdecl CSpeedTreeRT_SetCamera(const Point* position, const Point* basis);
+void __cdecl BSTreeManager_Create(bool create);
 
 __forceinline WaveState* GetWaveState()
 {
     if (!DAT_01073c1c)
-        FUN_0059b8e0(false);
+        BSTreeManager_Create(false);
     return DAT_01073c1c;
 }
 
 
 // pdb: BSTreeManager::Update | BSTreeManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apCamera, abMenuMode
-void __cdecl FUN_0059bd60(const Transform* transform, bool skipSimulation)
+void __cdecl BSTreeManager_Update(const Transform* transform, bool skipSimulation)
 {
     if (!skipSimulation) {
         DAT_01073d34 = DAT_01090bac + DAT_01073d34;
-        FUN_00ba7fd0(DAT_01073d34);
+        CSpeedTreeRT_SetTime(DAT_01073d34);
     }
 
     if (transform) {
@@ -28221,7 +28253,7 @@ void __cdecl FUN_0059bd60(const Transform* transform, bool skipSimulation)
         scratch.diag.z = transform->axisZ;
         scratch.reversed.SetScaled(scratch.diag, -1.0);
         scratch.basis.CopyFrom(scratch.reversed);
-        FUN_00ba7d10(&scratch.position, &scratch.basis);
+        CSpeedTreeRT_SetCamera(&scratch.position, &scratch.basis);
     }
 
     if (!skipSimulation) {
@@ -28243,7 +28275,7 @@ void __cdecl FUN_0059bd60(const Transform* transform, bool skipSimulation)
                 params->pos = pos;
             }
         }
-        GetWaveState()->FUN_0059aa00();
+        GetWaveState()->BSTreeManager_UpdateWindMatrices();
     }
 
     DAT_01173610 = (float)DAT_01073cfc;
@@ -28256,8 +28288,8 @@ void __cdecl FUN_0059bd60(const Transform* transform, bool skipSimulation)
 namespace S58cc20 {
 struct Finder { int FUN_00bc7d50(const char*, unsigned int, unsigned int, unsigned int); };
 extern Finder* DAT_011785d0;
-struct Heap { void FUN_0086ba60(void* data); };
-struct Name { char* pString; unsigned short sLen; unsigned short sMaxLen; bool FUN_004019c0(const char*, unsigned); const char* String() { return pString; } };
+struct Heap { void MemoryManager_Deallocate(void* data); };
+struct Name { char* pString; unsigned short sLen; unsigned short sMaxLen; bool BSStringT_Set(const char*, unsigned); const char* String() { return pString; } };
 extern Heap DAT_01090a78;
 }
 extern const char DAT_00dfbee4[], DAT_00dba118[];
@@ -28268,7 +28300,7 @@ struct FUN_00401b10 {
     unsigned short sMaxLen;
     FUN_00401b10() : pString(0), sLen(0), sMaxLen(0) {}
     ~FUN_00401b10() {
-        if (pString) S58cc20::DAT_01090a78.FUN_0086ba60(pString);
+        if (pString) S58cc20::DAT_01090a78.MemoryManager_Deallocate(pString);
         pString = 0;
         sMaxLen = 0;
         sLen = 0;
@@ -28277,7 +28309,7 @@ struct FUN_00401b10 {
 __declspec(noalias) int __cdecl FUN_00403a00(FUN_00401b10* out, const char* format, ...);
 // pdb: BSFaceGenManager::GetAsNIFFileLowLOD | BSFaceGenManager.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aOutFilename, apModel
-const char* FUN_0058cc20(S58cc20::Name* name, const char* path) {
+const char* BSFaceGenManager_GetAsNIFFileLowLOD(S58cc20::Name* name, const char* path) {
     FUN_00401b10 fullPath;
     if (!path) return 0;
     char buf[0x104];
@@ -28285,14 +28317,14 @@ const char* FUN_0058cc20(S58cc20::Name* name, const char* path) {
     strcpy_s(buf, 0x104, path);
     char* underscore = strchr(buf, '_');
     if (underscore) {
-        name->FUN_004019c0(buf, 0);
+        name->BSStringT_Set(buf, 0);
         return path;
     }
     char* dot = strrchr(buf, '.');
     if (!dot) return path;
     *dot = 0;
     FUN_00403230(lod, 0x104, DAT_00dfbee4, buf);
-    name->FUN_004019c0(lod, 0);
+    name->BSStringT_Set(lod, 0);
     FUN_00403a00(&fullPath, DAT_00dba118, name->String());
     int location = S58cc20::DAT_011785d0 ? S58cc20::DAT_011785d0->FUN_00bc7d50(fullPath.pString, 0, 6, true) : 0;
     if (location == 0)
@@ -28319,10 +28351,10 @@ struct Texture59bfa0 {
 struct Owner59bfa0 { int unk00; NiPointer<Texture59bfa0> texture; };
 extern Owner59bfa0* DAT_01073c1c;
 extern NiPointer<Texture59bfa0> DAT_0116f3d4;
-void FUN_0059b8e0(int);
-inline Owner59bfa0* Get59bfa0() { if (!DAT_01073c1c) FUN_0059b8e0(0); return DAT_01073c1c; }
+void BSTreeManager_Create(int);
+inline Owner59bfa0* Get59bfa0() { if (!DAT_01073c1c) BSTreeManager_Create(0); return DAT_01073c1c; }
 inline Texture59bfa0* GetTexture59bfa0() { return Get59bfa0()->texture; }
-struct Manager59bfa0 { void FUN_004353f0(const char*, NiPointer<Texture59bfa0>*, int, int); };
+struct Manager59bfa0 { void TES_CreateTextureImage(const char*, NiPointer<Texture59bfa0>*, int, int); };
 extern Manager59bfa0* DAT_0107a0d8;
 extern const char DAT_00dfc9ec[];
 extern const char DAT_00dfc9d8[];
@@ -28345,21 +28377,21 @@ struct PixelData59bfa0 {
     static void operator delete(void* p) { FUN_0089ec10(p); }
 };
 extern char* DAT_00e207a8;
-char* __cdecl FUN_008242a0(const char*);
+char* __cdecl NiGlobalStringTable_AddString(const char*);
 struct Name59bfa0 {
     char* data;
-    Name59bfa0(const char* s) : data(FUN_008242a0(s)) {}
+    Name59bfa0(const char* s) : data(NiGlobalStringTable_AddString(s)) {}
     ~Name59bfa0() { if (data != DAT_00e207a8) InterlockedDecrement(reinterpret_cast<volatile long*>(data) - 2); }
 };
-Texture59bfa0* __cdecl FUN_0082f6d0(PixelData59bfa0*, char*, const Format59bfa0&);
+Texture59bfa0* __cdecl NiSourceTexture_Create(PixelData59bfa0*, char*, const Format59bfa0&);
 
 // pdb: BSTreeManager::GetCanopyShadow | BSTreeManager.obj | fnv360_0822_retail, ustr, medium
-Texture59bfa0* FUN_0059bfa0()
+Texture59bfa0* BSTreeManager_GetCanopyShadow()
 {
     Context59bfa0 context(30);
     if (!Get59bfa0()->texture) {
         if (DAT_0107a0d8)
-            DAT_0107a0d8->FUN_004353f0(DAT_00dfc9ec, &Get59bfa0()->texture, 1, 0);
+            DAT_0107a0d8->TES_CreateTextureImage(DAT_00dfc9ec, &Get59bfa0()->texture, 1, 0);
         else
             Get59bfa0()->texture = 0;
         DAT_0116f3d4 = (Texture59bfa0*)Get59bfa0()->texture;
@@ -28378,7 +28410,7 @@ Texture59bfa0* FUN_0059bfa0()
         pixels->m_uiRevID++;
         {
             Name59bfa0 name(DAT_00dfc9d8);
-            Get59bfa0()->texture = FUN_0082f6d0(pixels, name.data, DAT_00f72be0);
+            Get59bfa0()->texture = NiSourceTexture_Create(pixels, name.data, DAT_00f72be0);
         }
         DAT_0116f3d4 = (Texture59bfa0*)Get59bfa0()->texture;
     }
@@ -28483,12 +28515,12 @@ struct Vec {
         }
     }
 
-    Vec& FUN_0058a140(const Vec& other);
+    Vec& BSFaceGenKeyframeMultiple_OperatorAssign(const Vec& other);
 };
 
 // pdb: BSFaceGenKeyframeMultiple::operator= | BSFaceGenKeyframe.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aOther
-Vec& Vec::FUN_0058a140(const Vec& other)
+Vec& Vec::BSFaceGenKeyframeMultiple_OperatorAssign(const Vec& other)
 {
     if (v04() == other.v04()) {
         v10(other.v0c());
@@ -28518,7 +28550,7 @@ float __cdecl MagicFormulas_AdjustMagicSpellCost(float a, int b) {
 }
 
 // @f3 0x00595960
-// Proposed name (inferred, medium confidence): std::vector::erase
+// name: inferred, medium confidence: std::vector::erase
 namespace f3m_00595960 {
 namespace f3m_00595960 {
 void __cdecl FUN_00c01e8b();
@@ -28534,16 +28566,16 @@ struct Vector {
     Element* first;
     Element* last;
     Element* capacity;
-    void FUN_00594b00(Element* from, Element* to);
-    Iterator FUN_00595960(Iterator eraseFirst, Iterator eraseLast);
+    void std__Destroy_range_2(Element* from, Element* to);
+    Iterator std_vector_erase_3(Iterator eraseFirst, Iterator eraseLast);
 };
-Iterator Vector::FUN_00595960(Iterator eraseFirst, Iterator eraseLast)
+Iterator Vector::std_vector_erase_3(Iterator eraseFirst, Iterator eraseLast)
 {
     if (!eraseFirst.owner || eraseFirst.owner != eraseLast.owner)
         FUN_00c01e8b();
     if (eraseFirst.ptr != eraseLast.ptr) {
         Element* newLast = FUN_00594f40(eraseLast.ptr, last, eraseFirst.ptr);
-        FUN_00594b00(newLast, last);
+        std__Destroy_range_2(newLast, last);
         last = newLast;
     }
     return Iterator(eraseFirst.owner, eraseFirst.ptr);
@@ -28577,20 +28609,21 @@ namespace f3m_0059a2d0 {
 namespace Create59a2d0 {
 void* FUN_0089eb90(unsigned);
 struct FUN_00599780 {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; int unke8; int unkec; FUN_00599780();static void* operator new(unsigned n){return FUN_0089eb90(n);}static void operator delete(void*);};
-struct Object {virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60(); virtual void v64(); virtual void notify(int);void FUN_00599a30(FUN_00599780*,int);FUN_00599780* FUN_0059a2d0(int);};
+struct Object {virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60(); virtual void v64(); virtual void notify(int);void BSFaceGenNiNode_CopyMembers(FUN_00599780*,int);FUN_00599780* BSFaceGenNiNode_CreateClone(int);};
 // pdb: BSFaceGenNiNode::CreateClone | BSFaceGenNiNode.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arCloneData
-FUN_00599780* Object::FUN_0059a2d0(int value){FUN_00599780* p=new FUN_00599780;FUN_00599a30(p,value);notify(value);return p;}
+FUN_00599780* Object::BSFaceGenNiNode_CreateClone(int value){FUN_00599780* p=new FUN_00599780;BSFaceGenNiNode_CopyMembers(p,value);notify(value);return p;}
 }
 }   // namespace f3m_0059a2d0
 
 // @f3 0x00581ea0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00581ea0 {
 namespace Compute326 {
 struct Data {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; signed char bias;unsigned char unk7d;short unk7e;int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; float scale,offset,yes,no;};extern double DAT_00dba730;extern float DAT_00dbea4c,DAT_00f601d4;
 // pdb: CombatFormulas::ChooseBlock | CombatFormulas.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apCombatStyle, aiSkill, aiLuck, abHasShield, abTargetAttacking
-float FUN_00581ea0(Data* data,int amount,int unused,bool direct,bool option){float normalized=(float)(amount/DAT_00dba730);float value=normalized*data->scale+(data->offset+data->bias);float factor=option?data->yes:data->no;value=value*factor;return direct?value:DAT_00f601d4*value*(option?1.0f:DAT_00dbea4c);}
+float CombatFormulas_ChooseBlock(Data* data,int amount,int unused,bool direct,bool option){float normalized=(float)(amount/DAT_00dba730);float value=normalized*data->scale+(data->offset+data->bias);float factor=option?data->yes:data->no;value=value*factor;return direct?value:DAT_00f601d4*value*(option?1.0f:DAT_00dbea4c);}
 }
 
 }   // namespace f3m_00581ea0
@@ -28602,11 +28635,11 @@ namespace ns_0058c200 {
 struct Owner58c200 {
     int unk00;
     n58bef0::Map58bef0 map;
-    void FUN_0058c200();
+    void BSFaceGenModelMap_ClearEGTData();
 };
 
 // pdb: BSFaceGenModelMap::ClearEGTData | BSFaceGenManager.obj | fnv360_0822_retail, call_seq, medium
-void Owner58c200::FUN_0058c200()
+void Owner58c200::BSFaceGenModelMap_ClearEGTData()
 {
     n58bef0::EnterCriticalSection(&n58bef0::DAT_01073ab4);
     ++n58bef0::DAT_010739fc;
@@ -28615,9 +28648,9 @@ void Owner58c200::FUN_0058c200()
     {
         unsigned int key;
         NiPointer<n58bef0::Ref58bef0> val;
-        map.FUN_00ad3cc0(pos, key, val);
+        map.NiTMapBase_GetNext_3(pos, key, val);
         if (val.m_pObject && val->entry)
-            val->entry->FUN_00596650();
+            val->entry->BSFaceGenModel_UnloadEGTData();
     }
     n58bef0::LeaveCriticalSection(&n58bef0::DAT_01073ab4);
     --n58bef0::DAT_010739fc;
@@ -28630,9 +28663,9 @@ void Owner58c200::FUN_0058c200()
 // Proposed name (inferred, low confidence): std::vector::_Tidy
 namespace f3m_0058e750 {
 namespace Small474 {
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct Owner {int unk00;void* data;int size;int capacity;void FUN_0058dd60(void*,int);void FUN_0058e750();};
-void Owner::FUN_0058e750(){if(data){FUN_0058dd60(data,size);DAT_01090a78.FUN_0086ba60(data);}data=0;size=0;capacity=0;}
+void Owner::FUN_0058e750(){if(data){FUN_0058dd60(data,size);DAT_01090a78.MemoryManager_Deallocate(data);}data=0;size=0;capacity=0;}
 }
 }   // namespace f3m_0058e750
 
@@ -28642,13 +28675,13 @@ namespace Copy594f40 {
 struct Entry {
  int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;
  int unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c;
- void FUN_005949c0(const Entry*);
+ void FffModeTexS_Destructor(const Entry*);
 };
 // pdb: std::_Destroy_range<std::allocator<FffModeTexS> > | BSFaceGenModel.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: _First, _Last, _Al
 Entry* FUN_00594f40(Entry* first,Entry* last,unsigned outputAddress) {
  Entry* end=(Entry*)outputAddress+(last-first);
- if(first!=last){outputAddress-=(unsigned)first; do{((Entry*)((unsigned)first+outputAddress))->FUN_005949c0(first);++first;}while(first!=last);}
+ if(first!=last){outputAddress-=(unsigned)first; do{((Entry*)((unsigned)first+outputAddress))->FffModeTexS_Destructor(first);++first;}while(first!=last);}
  return end;
 }
 }
@@ -28680,7 +28713,7 @@ struct Data_58ae60 {
     unsigned short unk0a;
     int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20;
-    void FUN_008313b0(unsigned int flags);
+    void NiGeometryData_MarkAsChanged(unsigned int flags);
 };
 
 struct Extra_58ae60 {
@@ -28720,7 +28753,7 @@ void __cdecl FUN_0058ae60(Geom_58ae60* geom, Desc_58ae60* desc)
         src++;
     }
     if (geom->unkb8->unk20)
-        geom->unkb8->FUN_008313b0(1);
+        geom->unkb8->NiGeometryData_MarkAsChanged(1);
 }
 }
 }   // namespace f3m_0058ae60
@@ -28734,7 +28767,7 @@ namespace f3m_0058aa70 {
 
 // pdb: BSFaceGenManager::GetHairName | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apHairName, aeHairPart
-char* __cdecl FUN_0058aa70(char* name, unsigned int variant)
+char* __cdecl BSFaceGenManager_GetHairName(char* name, unsigned int variant)
 {
     strcpy(name, DAT_00de5070);
     switch (variant) {
@@ -28752,9 +28785,10 @@ char* __cdecl FUN_0058aa70(char* name, unsigned int variant)
 }   // namespace f3m_0058aa70
 
 // @f3 0x00582640
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00582640 {
 
-struct Setting_582640 { float* FUN_00401eb0(); };
+struct Setting_582640 { float* CombatController_SetActualMoveMode(); };
 extern Setting_582640 DAT_00f60db8;
 extern Setting_582640 DAT_00f60dac;
 extern float DAT_00f60dc8;
@@ -28788,7 +28822,7 @@ struct Weapon_582640 {
 
 // pdb: CombatFormulas::CalcDamageToWeapon | CombatFormulas.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apActor
-float __cdecl FUN_00582640(Weapon_582640* weapon)
+float __cdecl CombatFormulas_CalcDamageToWeapon(Weapon_582640* weapon)
 {
     float mult = 1.0f;
     if (weapon->TestFlag(7)) {
@@ -28799,11 +28833,11 @@ float __cdecl FUN_00582640(Weapon_582640* weapon)
         switch (weapon->type0f4) {
         case 8:
         case 9:
-            mult = *DAT_00f60db8.FUN_00401eb0();
+            mult = *DAT_00f60db8.CombatController_SetActualMoveMode();
             break;
         case 4:
         case 7:
-            mult = *DAT_00f60dac.FUN_00401eb0();
+            mult = *DAT_00f60dac.CombatController_SetActualMoveMode();
             break;
         default:
             mult = DAT_00f60da4;
@@ -28828,7 +28862,7 @@ struct FUN_00594e50
     Element* first;
     Element* last;
     Element* capacity;
-    void FUN_00594b00(Element* from, Element* to);
+    void std__Destroy_range_2(Element* from, Element* to);
     ~FUN_00594e50();
 
     __forceinline void Clear()
@@ -28842,7 +28876,7 @@ struct FUN_00594e50
         if (eraseFirst != eraseLast)
         {
             Element* newLast = FUN_00594f40(eraseLast, last, eraseFirst);
-            FUN_00594b00(newLast, last);
+            std__Destroy_range_2(newLast, last);
             last = newLast;
         }
     }
@@ -28866,13 +28900,14 @@ FUN_00595df0::~FUN_00595df0()
 }   // namespace f3m_00595df0
 
 // @f3 0x00592370
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00592370 {
 namespace Small537 {
-struct Part {float FUN_00bdc9c0(int,int,void*,void*);void FUN_00bdcab0(int,void*,float*,void*);};
+struct Part {float FanGenCtlsGrpC_getAttribute(int,int,void*,void*);void FanGenCtlsGrpC_setAttributes(int,void*,float*,void*);};
 struct Manager {unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4c;unsigned unk50;unsigned unk54;unsigned unk58;unsigned unk5c;unsigned unk60;unsigned unk64;unsigned unk68;unsigned unk6c;unsigned unk70;unsigned unk74;unsigned unk78;unsigned unk7c;unsigned unk80;unsigned unk84;unsigned unk88;unsigned unk8c;unsigned unk90;unsigned unk94;unsigned unk98;unsigned unk9c;unsigned unka0;unsigned unka4;unsigned unka8;unsigned unkac;unsigned unkb0;unsigned unkb4;unsigned unkb8;unsigned unkbc;unsigned unkc0;unsigned unkc4; Part part;};extern Manager* DAT_01073a08;void FUN_0058ee80();
 // pdb: BSFaceGenManager::SetFaceCoordAttribute | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apCoord, aeFanAttribute, aeFanType, afValue
-void __cdecl FUN_00592370(void* owner,int axis,void* key,float value){float values[2];for(int i=0;i<2;++i){if(i==axis)values[i]=value;else {if(!DAT_01073a08)FUN_0058ee80();values[i]=DAT_01073a08->part.FUN_00bdc9c0(0,i,key,owner);}}if(!DAT_01073a08)FUN_0058ee80();DAT_01073a08->part.FUN_00bdcab0(0,key,values,owner);}
+void __cdecl BSFaceGenManager_SetFaceCoordAttribute(void* owner,int axis,void* key,float value){float values[2];for(int i=0;i<2;++i){if(i==axis)values[i]=value;else {if(!DAT_01073a08)FUN_0058ee80();values[i]=DAT_01073a08->part.FanGenCtlsGrpC_getAttribute(0,i,key,owner);}}if(!DAT_01073a08)FUN_0058ee80();DAT_01073a08->part.FanGenCtlsGrpC_setAttributes(0,key,values,owner);}
 }
 }   // namespace f3m_00592370
 
@@ -28890,8 +28925,8 @@ struct Object {
     NameString* name;
     int ready;
     const char* GetName() { return name ? name->Get() : 0; }
-    void FUN_00593f80(const char*);
-    void FUN_005957f0();
+    void BSFaceGenModel_LoadModelTexture(const char*);
+    void BSFaceGenModel_LoadEGTData();
     void FUN_005959c0();
 };
 // pdb: BSFaceGenModel::ForceLoadModelTexture | BSFaceGenModel.obj | fnv360_0822_retail, call_gap, low
@@ -28906,8 +28941,8 @@ void Object::FUN_005959c0()
             if (dot) {
                 *dot = 0;
                 strcat_s(path, 260, DAT_00dfc288);
-                FUN_00593f80(path);
-                FUN_005957f0();
+                BSFaceGenModel_LoadModelTexture(path);
+                BSFaceGenModel_LoadEGTData();
             }
         }
     }
@@ -28922,7 +28957,7 @@ struct GeomData {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34;
     unsigned char unk38;
     unsigned char unk39;
-    void FUN_00831380(int consistency);
+    void NiGeometryData_SetConsistency(int consistency);
 };
 struct Shader {
     virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114();
@@ -28942,7 +28977,7 @@ struct Object {
 struct Renderer {
     virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8();
     virtual void v0ec(Geom* geom, int a, int b, int c);
-    void FUN_008790c0();
+    void NiXenonRenderer_PerformPrecache();
 };
 extern Renderer* DAT_0108f048;
 // pdb: BSFaceGenManager::PrecacheFaceGeometry | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: `anonymous namespace'::PrecacheFaceGeometry)
@@ -28955,7 +28990,7 @@ void __cdecl FUN_0058b640(Object* object, int unused, bool flag)
     if (!geom || !geom->unkb8)
         return;
     geom->unkb8->unk39 = flag;
-    geom->unkb8->FUN_00831380(0);
+    geom->unkb8->NiGeometryData_SetConsistency(0);
     if (geom->unkbc)
         return;
     Shader* shader = geom->unkc0;
@@ -28963,7 +28998,7 @@ void __cdecl FUN_0058b640(Object* object, int unused, bool flag)
         return;
     Renderer* renderer = DAT_0108f048;
     renderer->v0ec(geom, 0, 0, shader->v118(geom, geom->FUN_00826590(3)));
-    DAT_0108f048->FUN_008790c0();
+    DAT_0108f048->NiXenonRenderer_PerformPrecache();
 }
 }
 
@@ -28995,11 +29030,11 @@ struct FloatArray
                 slot = value;
         }
     }
-    void FUN_00589c90(FloatArray* other);
+    void BSFaceGenKeyframeMultiple_CopyFrom(FloatArray* other);
 };
 // pdb: BSFaceGenKeyframeMultiple::CopyFrom | BSFaceGenKeyframe.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFrom
-void FloatArray::FUN_00589c90(FloatArray* other)
+void FloatArray::BSFaceGenKeyframeMultiple_CopyFrom(FloatArray* other)
 {
     if (!other || !other->v44())
         return;
@@ -29228,12 +29263,12 @@ struct Node
     unsigned short unka6;
     unsigned int GetArrayCount() const { return unka6; }
     Child* GetAt(unsigned int index) const { return unka0[index]; }
-    void FUN_00599b10(BoneMap* map, bool warn);
+    void BSFaceGenNiNode_FixSkinInstances(BoneMap* map, bool warn);
 };
 
 // pdb: BSFaceGenNiNode::FixSkinInstances | BSFaceGenNiNode.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apRoot, abWarnOnFail
-void Node::FUN_00599b10(BoneMap* map, bool warn)
+void Node::BSFaceGenNiNode_FixSkinInstances(BoneMap* map, bool warn)
 {
     if (!map)
         return;
@@ -29304,7 +29339,7 @@ struct Row58d6e0 {
     int unk10;
     int unk14;
 
-    void __thiscall FUN_0058cd90(float value);
+    void __thiscall FR2MatrixVTC_OperatorMultiplyAssign(float value);
 };
 
 // pdb: BSFaceGenManager::ScaleFaceCoord | BSFaceGenManager.obj | fnv360_0822_retail, objrun_prop, low
@@ -29323,7 +29358,7 @@ void __cdecl FUN_0058d6e0(float value, Row58d6e0* rows, bool skip)
     for(int group=0;group<2;++group){
       for(int column=0;column<2;++column){
         if(((Row58d6e0*)((char*)rows+group*48+column*24))->unk10 && ((Row58d6e0*)((char*)rows+group*48+column*24))->unk14 && (group==0 || (group==1 && skip) || !skip))
-          ((Row58d6e0*)((char*)rows+group*48+column*24))->FUN_0058cd90(value);
+          ((Row58d6e0*)((char*)rows+group*48+column*24))->FR2MatrixVTC_OperatorMultiplyAssign(value);
       }
     }
 }
@@ -29370,6 +29405,7 @@ FUN_0058dc70::FUN_0058dc70() {
 }   // namespace f3m_0058dc70
 
 // @f3 0x00588ee0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 #include <vector>
 
@@ -29459,7 +29495,7 @@ __forceinline NiSourceTexture* Get()const{return object;}
 
     TextureRef& FUN_008e9650(NiSourceTexture*);
 
-    TextureRef& FUN_008e9600(const TextureRef&);
+    TextureRef& NiPointer_OperatorAssign_4(const TextureRef&);
 
 };
 
@@ -29470,7 +29506,7 @@ TextureRef& TextureRef::FUN_008e9650(NiSourceTexture* value){
   object=value;if(object)InterlockedIncrement(&object->references);
  }return *this;
 }
-TextureRef& TextureRef::FUN_008e9600(const TextureRef& value){
+TextureRef& TextureRef::NiPointer_OperatorAssign_4(const TextureRef& value){
  if(object!=value.object){NiSourceTexture* old=object;
   if(old&&InterlockedDecrement(&old->references)==0)old->DeleteThis();
   object=value.object;if(object)InterlockedIncrement(&object->references);
@@ -29966,9 +30002,9 @@ void* expanderSource;void* expanderProc;unsigned int expanderUnk08,expanderUnk0c
 unsigned char nibbleExpandTable[512];
  void* converterHead;void* converterTail;unsigned int converterCount;
  FUN_00a7b110();
- ~FUN_00a7b110(){FUN_00845700();}
- void FUN_00845700();
- NiPixelData* FUN_00842720(const NiPixelData*,NiPixelData*);
+ ~FUN_00a7b110(){NiDevImageConverter_Destructor();}
+ void NiDevImageConverter_Destructor();
+ NiPixelData* NiDevImageConverter_GenerateMipmapLevels(const NiPixelData*,NiPixelData*);
 };
 typedef char ConverterSizeProof[sizeof(FUN_00a7b110)==0xa00?1:-1];
 
@@ -29979,7 +30015,7 @@ extern const char DAT_00f72be0[];
 
 void __cdecl FUN_00aeecd0(NiPixelData*);
 
-NiSourceTexture* __cdecl FUN_0082f6d0(NiPixelData*,unsigned int,const char*);
+NiSourceTexture* __cdecl NiSourceTexture_Create(NiPixelData*,unsigned int,const char*);
 
 NiSourceTexture* __cdecl FUN_00aeef70(NiSourceTexture*,TextureRequest*);
 
@@ -29995,13 +30031,13 @@ struct GradientTextureBuilder {
 
     int width,height;
 
-    NiSourceTexture* FUN_00588ee0(float lower,float upper,float scale,TextureRequest* output);
+    NiSourceTexture* BSFaceGenImage_GetCompressedImage(float lower,float upper,float scale,TextureRequest* output);
 
 };
 
 // pdb: BSFaceGenImage::GetCompressedImage | BSFaceGenImage.obj | fnv360_0721_beta, objrun_prop, low
 // pdb params: afUncompressedMin, afUncompressedMax, afScale, aFormat
-NiSourceTexture* GradientTextureBuilder::FUN_00588ee0(float lower,float upper,float scale,TextureRequest* output){
+NiSourceTexture* GradientTextureBuilder::BSFaceGenImage_GetCompressedImage(float lower,float upper,float scale,TextureRequest* output){
  if(cached.Get()==0 && colors.size()!=0 && width!=0 && height!=0 && lower<upper){
   FUN_00a7b110 converter;TextureRef texture;NiPixelData* image=0;NiPixelData* converted=0;
   ColorIterator pixel;pixel=colors.begin();int count=width*height;unsigned char* cursor=0;float value;
@@ -30023,16 +30059,16 @@ NiSourceTexture* GradientTextureBuilder::FUN_00588ee0(float lower,float upper,fl
     cursor+=4;pixel++;
    }
   }
-  if(DAT_010739e4){converted=converter.FUN_00842720(image,0);delete image;
+  if(DAT_010739e4){converted=converter.NiDevImageConverter_GenerateMipmapLevels(image,0);delete image;
    if(DAT_0116f2a0)FUN_00aeecd0(converted);
-   texture.FUN_008e9650(FUN_0082f6d0(converted,0,DAT_00f72be0));
+   texture.FUN_008e9650(NiSourceTexture_Create(converted,0,DAT_00f72be0));
   }else{
    if(DAT_0116f2a0)FUN_00aeecd0(image);
-   texture.FUN_008e9650(FUN_0082f6d0(image,0,DAT_00f72be0));
+   texture.FUN_008e9650(NiSourceTexture_Create(image,0,DAT_00f72be0));
   }
-  if(output->mode==1||output->mode==0)cached.FUN_008e9600(texture);
+  if(output->mode==1||output->mode==0)cached.NiPointer_OperatorAssign_4(texture);
   else cached.FUN_008e9650(FUN_00aeef70(texture.Get(),output));
-  if(!cached.Get())cached.FUN_008e9600(texture);
+  if(!cached.Get())cached.NiPointer_OperatorAssign_4(texture);
  }
  return cached.Get();
 }
@@ -30053,6 +30089,7 @@ void CleanupStateB::FUN_0058c7b0()
 }   // namespace f3m_0058c7b0
 
 // @f3 0x00596070
+// name: medium confidence, the symbol link and a separate reading agree
 extern void* DAT_01073b7c;
 namespace f3m_00596070 {
 namespace F596070
@@ -30227,10 +30264,10 @@ struct GeometryData
     int unk1c;
     void* additionalData;
 
-    bool FUN_00831680(bool requirePosition);
-    void FUN_00831730(GeometryStream* stream);
-    void FUN_008313b0(int flags);
-    void FUN_008316f0();
+    bool NiGeometryData_LockPackedVertexData(bool requirePosition);
+    void NiGeometryData_GetVerticesIterator_2(GeometryStream* stream);
+    void NiGeometryData_MarkAsChanged(int flags);
+    void NiGeometryData_UnlockPackedVertexData_2();
 };
 
 struct ExtraData
@@ -30302,18 +30339,18 @@ struct Owner
     int unk04;
     GeometryModel* model;
 
-    bool FUN_00596070(CoordinateMode* coordinate, Geometry* geometry, bool includeZero);
+    bool BSFaceGenModel_ApplyCoordinateToExistingMesh(CoordinateMode* coordinate, Geometry* geometry, bool includeZero);
 };
 
 CoordinateMode* FUN_0058f300();
-void FUN_0058a850();
+void BSFaceGenManager_LockFaceGenAccess();
 bool __cdecl FUN_0058d5c0(Owner* owner);
-void FUN_0058a890();
+void BSFaceGenManager_UnlockFaceGenAccess();
 void FUN_00c01e8b();
 
 // pdb: BSFaceGenModel::ApplyCoordinateToExistingMesh | BSFaceGenModel.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apCoord, apMesh, abForceBaseMorph
-bool Owner::FUN_00596070(CoordinateMode* coordinate, Geometry* geometry, bool includeZero)
+bool Owner::BSFaceGenModel_ApplyCoordinateToExistingMesh(CoordinateMode* coordinate, Geometry* geometry, bool includeZero)
 {
     Point3* uPtr0 = 0;
     Point3* uPtr1 = 0;
@@ -30325,21 +30362,21 @@ bool Owner::FUN_00596070(CoordinateMode* coordinate, Geometry* geometry, bool in
     if (!coordinate)
         return false;
 
-    FUN_0058a850();
+    BSFaceGenManager_LockFaceGenAccess();
     if (!FUN_0058d5c0(this))
     {
         if (!model->data)
         {
             if (!model->filename.FUN_00402240())
             {
-                FUN_0058a890();
+                BSFaceGenManager_UnlockFaceGenAccess();
                 return false;
             }
             model->data = new FUN_00595c60(model->filename.c_str());
         }
         if (!model->data)
         {
-            FUN_0058a890();
+            BSFaceGenManager_UnlockFaceGenAccess();
             return false;
         }
     }
@@ -30349,19 +30386,19 @@ bool Owner::FUN_00596070(CoordinateMode* coordinate, Geometry* geometry, bool in
     GeometryStream stream;
     if (!geometry)
     {
-        FUN_0058a890();
+        BSFaceGenManager_UnlockFaceGenAccess();
         return false;
     }
     GeometryData* geometryData = geometry->data;
-    if (!geometryData || !geometryData->FUN_00831680(true))
+    if (!geometryData || !geometryData->NiGeometryData_LockPackedVertexData(true))
     {
-        FUN_0058a890();
+        BSFaceGenManager_UnlockFaceGenAccess();
         return false;
     }
-    geometryData->FUN_00831730(&stream);
+    geometryData->NiGeometryData_GetVerticesIterator_2(&stream);
     if (!stream.data)
     {
-        FUN_0058a890();
+        BSFaceGenManager_UnlockFaceGenAccess();
         return false;
     }
 
@@ -30416,9 +30453,9 @@ bool Owner::FUN_00596070(CoordinateMode* coordinate, Geometry* geometry, bool in
     }
 
     if (geometry->data->additionalData && (geometry->data->consistency & 0x7000) != 0x4000)
-        geometry->data->FUN_008313b0(1);
-    geometry->data->FUN_008316f0();
-    FUN_0058a890();
+        geometry->data->NiGeometryData_MarkAsChanged(1);
+    geometry->data->NiGeometryData_UnlockPackedVertexData_2();
+    BSFaceGenManager_UnlockFaceGenAccess();
     return true;
 }
 }
@@ -30449,7 +30486,7 @@ struct Map {
         for(unsigned i=0;i<tableSize;++i) if(table[i]) return table[i];
         return 0;
     }
-    void FUN_00ad3cc0(void*& pos,const char*& key,NiPointer<Entry>& value) {
+    void NiTMapBase_GetNext_3(void*& pos,const char*& key,NiPointer<Entry>& value) {
         Item* item=(Item*)pos;
         key=item->key;
         value=item->value;
@@ -30467,16 +30504,16 @@ struct Map {
     }
     void FUN_00899cf0(const char* key);
 };
-struct Cache { unsigned unk00; Map map; void FUN_0058bb80(); };
+struct Cache { unsigned unk00; Map map; void BSFaceGenModelMap_RemoveAllUnusedModels(); };
 // pdb: BSFaceGenModelMap::RemoveAllUnusedModels | BSFaceGenManager.obj | fnv360_0822_retail, call_seq, medium
-void Cache::FUN_0058bb80() {
+void Cache::BSFaceGenModelMap_RemoveAllUnusedModels() {
     FUN_00d9b09c(&DAT_01073ab4);
     ++DAT_010739fc;
     void* pos=map.GetFirstPos();
     NiPointer<Entry> entry;
     const char* key;
     while(pos) {
-        map.FUN_00ad3cc0(pos,key,entry);
+        map.NiTMapBase_GetNext_3(pos,key,entry);
         Model* model = entry->model;
         if(model->GetRefs()==1) map.FUN_00899cf0(key);
         entry=0;
@@ -30541,7 +30578,7 @@ struct S0059bac0_Actor {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18;
     S0059bac0_Input* input;
     int FUN_004e76e0();
-    float FUN_004e6d80();
+    float TESObjectREFR_GetScale();
 };
 
 struct NiFixedString {
@@ -30551,7 +30588,7 @@ struct NiFixedString {
 };
 
 struct S0059bac0_Result {
-    void FUN_008245d0(const NiFixedString& name);
+    void NiObjectNET_SetName(const NiFixedString& name);
 };
 
 struct S0059bac0_Target {
@@ -30563,7 +30600,7 @@ struct S0059bac0_Target {
     int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40;
     bool unk44;
     unsigned long GetRefCount() const { return refs; }
-    bool FUN_0059c9c0(S0059bac0_Input* input, unsigned int key);
+    bool BSTreeModel_InitFromBase(S0059bac0_Input* input, unsigned int key);
     void DecRef() { if (InterlockedDecrement((long*)&refs) == 0) DeleteThis(); }
 };
 
@@ -30586,9 +30623,9 @@ namespace q23c = f3m_0059b750::q23c;
 struct QCache {
     void FUN_0059b750(S0059bac0_Input* key, unsigned int key2, QPtr& out) { ((q23c::QCache*)this)->FUN_0059b750((int)key, (int)key2, (q23c::QPtr&)out); }
 };
-void FUN_0059b8e0(bool);
+void BSTreeManager_Create(bool);
 extern QCache* DAT_01073c1c;
-__forceinline QCache* S0059bac0_GetCache() { if (!DAT_01073c1c) FUN_0059b8e0(0); return DAT_01073c1c; }
+__forceinline QCache* S0059bac0_GetCache() { if (!DAT_01073c1c) BSTreeManager_Create(0); return DAT_01073c1c; }
 
 extern bool DAT_01073c88;
 
@@ -30602,12 +30639,12 @@ struct S0059bac0_Map {
 struct S0059bac0_Owner {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18;
     S0059bac0_Map* map;
-    S0059bac0_Result* FUN_0059bac0(S0059bac0_Actor* actor, S0059bac0_Input* input);
+    S0059bac0_Result* BSTreeManager_CreateTreeForReference(S0059bac0_Actor* actor, S0059bac0_Input* input);
 };
 
 // pdb: BSTreeManager::CreateTreeForReference | BSTreeManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apTreeRefr, apTreeObj
-S0059bac0_Result* S0059bac0_Owner::FUN_0059bac0(S0059bac0_Actor* actor, S0059bac0_Input* input)
+S0059bac0_Result* S0059bac0_Owner::BSTreeManager_CreateTreeForReference(S0059bac0_Actor* actor, S0059bac0_Input* input)
 {
     S0059bac0_TlsSaver guard;
     QPtr entry;
@@ -30632,16 +30669,16 @@ S0059bac0_Result* S0059bac0_Owner::FUN_0059bac0(S0059bac0_Actor* actor, S0059bac
             return 0;
         }
     } else {
-        if (!((S0059bac0_Target*)entry)->FUN_0059c9c0(input, key))
+        if (!((S0059bac0_Target*)entry)->BSTreeModel_InitFromBase(input, key))
             return 0;
         target = entry;
     }
     float weight = 1.0f;
     if (actor)
-        weight = actor->FUN_004e6d80();
+        weight = actor->TESObjectREFR_GetScale();
     S0059bac0_Result* result = target->Create(weight);
     if (result)
-        result->FUN_008245d0(NiFixedString(input->name.Name()));
+        result->NiObjectNET_SetName(NiFixedString(input->name.Name()));
     target->unk44 = true;
     return result;
 }
@@ -30652,7 +30689,7 @@ S0059bac0_Result* S0059bac0_Owner::FUN_0059bac0(S0059bac0_Actor* actor, S0059bac
 #include <intrin.h>
 #include <string.h>
 namespace f3m_005969d0 {
-struct Heap5969 { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
+struct Heap5969 { void* MemoryManager_Allocate(unsigned); void MemoryManager_Deallocate(void*); };
 extern Heap5969 DAT_01090a78;
 extern __declspec(thread) unsigned DAT_0117c298;
 struct MemScope5969 {
@@ -30660,8 +30697,8 @@ struct MemScope5969 {
     MemScope5969() { old=DAT_0117c298; DAT_0117c298=0x38; }
     ~MemScope5969() { DAT_0117c298=old; }
 };
-struct Vec5969 { float x,y,z; Vec5969() {} static void* operator new[](unsigned n) { return DAT_01090a78.FUN_0086b930(n); } };
-struct MeshData5969 { int unk00,unk04; unsigned short unk08; void FUN_00831380(int); };
+struct Vec5969 { float x,y,z; Vec5969() {} static void* operator new[](unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); } };
+struct MeshData5969 { int unk00,unk04; unsigned short unk08; void NiGeometryData_SetConsistency(int); };
 struct Node5969;
 struct FixedStr5969 { const char* s; operator const char*() const { return s; } };
 struct Skin5969 { int unk00,unk04,unk08,unk0C; Node5969* unk10; };
@@ -30669,7 +30706,7 @@ template<class T> struct NiPtr5969 { T* m; operator T*() const { return m; } T* 
 struct Node5969 {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10(); virtual void v14(); virtual void v18(); virtual Node5969* v1C();
     int unk04; FixedStr5969 unk08;
-    void FUN_00827ac0(int); void FUN_00824ce0(); void FUN_00824c30(); void FUN_008268a0(); void FUN_008264c0(void*);
+    void NiAVObject_RemoveProperty(int); void NiObjectNET_RemoveAllControllers(); void NiObjectNET_RemoveAllExtraData(); void FUN_008268a0(); void FUN_008264c0(void*);
 };
 struct Geom5969 : Node5969 {
     int unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28,unk2C; unsigned unk30;
@@ -30684,13 +30721,13 @@ struct FUN_00598f90 { int unk00,unk04,unk08; FUN_00598f90(void*); static void* o
 struct FUN_00597b90 { int unk00,unk04,unk08,unk0C,unk10,unk14; FUN_00597b90(void*); static void* operator new(unsigned n) {return FUN_0089eb90(n);} };
 struct State5969 {
     int unk00,unk04,unk08; Ptr5969 unk0C,unk10; Vec5969* unk14; unsigned unk18; Ptr5969 unk1C; int unk20;
-    State5969(); static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); }
-    void FUN_004019c0(void*,int);
+    State5969(); static void* operator new(unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    void BSStringT_Set(void*,int);
 };
 struct Delete5969 { virtual void destroy(int); };
 struct CloneBase5969 { Delete5969* unk00; Delete5969* unk04; int unk08,unk0C; CloneBase5969(unsigned); };
 struct Clone5969 : CloneBase5969 { float unk10,unk14,unk18; Clone5969(unsigned n) : CloneBase5969(n) { unk10=unk14=unk18=1.0f; } ~Clone5969() { if(unk00) unk00->destroy(1); if(unk04) unk04->destroy(1); } };
-struct Loader5969 { Node5969* FUN_00429eb0(const char*,int,int,int,int,int); };
+struct Loader5969 { Node5969* ModelLoader_LoadFile(const char*,int,int,int,int,int); };
 extern Loader5969* DAT_0106ca70;
 struct CloneManager5969 { void* FUN_00435e70(Node5969*,Clone5969*); };
 extern CloneManager5969* DAT_0107a0d8;
@@ -30698,26 +30735,26 @@ struct FUN_00430f30 { int unk00,unk04,unk08,unk0C,unk10,unk14,unk18; FUN_00430f3
 struct FileStream5969 : FUN_00430f30 { FileStream5969(const char* p) : FUN_00430f30(p) {} ~FileStream5969() { FUN_0042dba0(); } };
 struct FUN_00595bb0 {
     int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28,unk2C,unk30,unk34,unk38,unk3C,unk40,unk44,unk48,unk4C,unk50,unk54,unk58,unk5C,unk60,unk64,unk68,unk6C,unk70,unk74,unk78,unk7C,unk80,unk84,unk88,unk8C,unk90,unk94,unk98,unk9C;
-    FUN_00595bb0(); void FUN_00595ed0(); unsigned FUN_00593770(); unsigned FUN_00baa2c0(); bool Matches(unsigned short n) { return n==FUN_00593770(); } Vec5969* FUN_00bdfdd0(unsigned);
-    static void* operator new(unsigned n) {return DAT_01090a78.FUN_0086b930(n);}
-    static void operator delete(void* p) {DAT_01090a78.FUN_0086ba60(p);}
+    FUN_00595bb0(); void FUN_00595ed0(); unsigned FUN_00593770(); unsigned FUN_00baa2c0(); bool Matches(unsigned short n) { return n==FUN_00593770(); } Vec5969* std_vector_OperatorIndex_2(unsigned);
+    static void* operator new(unsigned n) {return DAT_01090a78.MemoryManager_Allocate(n);}
+    static void operator delete(void* p) {DAT_01090a78.MemoryManager_Deallocate(p);}
 };
-extern bool __cdecl FUN_00be34c0(const FUN_00430f30&,FUN_00595bb0*);
+extern bool __cdecl fffReadTriFile(const FUN_00430f30&,FUN_00595bb0*);
 extern void __cdecl FUN_00887da0(const char*,const char*);
 extern const char* DAT_00f65d3c[];
 inline int CompareName5969(const char* a, const char* b) { return _stricmp(a, b); }
 struct Update5969 { float time; bool a,b,c,d,e; };
-struct Owner5969 { int unk00,unk04; State5969* unk08; bool FUN_005969d0(void*,const char*,const char*,int,bool); };
+struct Owner5969 { int unk00,unk04; State5969* unk08; bool BSFaceGenModel_LoadModelMesh(void*,const char*,const char*,int,bool); };
 
 // pdb: BSFaceGenModel::LoadModelMesh | BSFaceGenModel.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apEGMFilename, apNIFFilename, apTRIFilename, aeHairPart, abIsAccessory
-bool Owner5969::FUN_005969d0(void* input,const char* path,const char* streamPath,int mode,bool skip) {
+bool Owner5969::BSFaceGenModel_LoadModelMesh(void* input,const char* path,const char* streamPath,int mode,bool skip) {
     if(unk08 || !input) return true;
     MemScope5969 mem;
     unk08=new State5969;
-    unk08->FUN_004019c0(input,0);
+    unk08->BSStringT_Set(input,0);
     if(path) {
-        Node5969* loaded=DAT_0106ca70->FUN_00429eb0(path+7,0,1,0,1,1);
+        Node5969* loaded=DAT_0106ca70->ModelLoader_LoadFile(path+7,0,1,0,1,1);
         if(loaded) {
         Clone5969 clone(0x101);
         unk08->unk0C.FUN_008e9650(DAT_0107a0d8->FUN_00435e70(loaded,&clone));
@@ -30742,9 +30779,9 @@ bool Owner5969::FUN_005969d0(void* input,const char* path,const char* streamPath
                 if(unk08->unk10) break;
             }
             if(unk08->unk10) {
-                if(!skip) unk08->unk10->FUN_00827ac0(5);
-                unk08->unk10->FUN_00824ce0();
-                unk08->unk10->FUN_00824c30();
+                if(!skip) unk08->unk10->NiAVObject_RemoveProperty(5);
+                unk08->unk10->NiObjectNET_RemoveAllControllers();
+                unk08->unk10->NiObjectNET_RemoveAllExtraData();
                 if(unk08->unk10->unkBC) unk08->unk10->unkBC->unk10=unk08->unk10;
                 unk08->unk10->unk30|=2;
             }
@@ -30757,7 +30794,7 @@ bool Owner5969::FUN_005969d0(void* input,const char* path,const char* streamPath
     }
     if(streamPath) {
         FUN_00595bb0* geometry=new FUN_00595bb0;
-        bool valid=FUN_00be34c0(FileStream5969(streamPath),geometry) && geometry->Matches(unk08->unk10->unkB8->unk08);
+        bool valid=fffReadTriFile(FileStream5969(streamPath),geometry) && geometry->Matches(unk08->unk10->unkB8->unk08);
         if(valid) {
             if(mode!=-1) unk08->unk1C.FUN_008e9650(new FUN_00598f90(geometry));
             else {
@@ -30769,9 +30806,9 @@ bool Owner5969::FUN_005969d0(void* input,const char* path,const char* streamPath
                     unk08->unk14=new Vec5969[unk08->unk18];
                     for(unsigned i=0;i<unk08->unk18;++i) {
                         Vec5969 v;
-                        v.x=geometry->FUN_00bdfdd0(geometry->FUN_00593770()+i)->x;
-                        v.y=geometry->FUN_00bdfdd0(geometry->FUN_00593770()+i)->y;
-                        v.z=geometry->FUN_00bdfdd0(geometry->FUN_00593770()+i)->z;
+                        v.x=geometry->std_vector_OperatorIndex_2(geometry->FUN_00593770()+i)->x;
+                        v.y=geometry->std_vector_OperatorIndex_2(geometry->FUN_00593770()+i)->y;
+                        v.z=geometry->std_vector_OperatorIndex_2(geometry->FUN_00593770()+i)->z;
                         unk08->unk14[i]=v;
                     }
                 }
@@ -30779,7 +30816,7 @@ bool Owner5969::FUN_005969d0(void* input,const char* path,const char* streamPath
         }
         if(geometry) { geometry->FUN_00595ed0(); FUN_00595bb0::operator delete(geometry); }
     }
-    if(unk08 && unk08->unk10) unk08->unk10->unkB8->FUN_00831380(0);
+    if(unk08 && unk08->unk10) unk08->unk10->unkB8->NiGeometryData_SetConsistency(0);
     return true;
 }
 }
@@ -30881,7 +30918,7 @@ struct Setting580ef0 { void* vtbl; float f; const char* name; float GetFloat() c
 extern Setting580ef0 DAT_00f5e1e4, DAT_00f5e1f0, DAT_00f5e1fc, DAT_00f5e208, DAT_00f5e214, DAT_00f5e220, DAT_00f5e22c, DAT_00f5e238, DAT_00f5e244, DAT_00f5e25c, DAT_00f5e268, DAT_00f5e274, DAT_00f5e280, DAT_00f5e28c, DAT_00f5e298, DAT_00f5e2a4, DAT_00f5e2b0, DAT_00f5e2bc, DAT_00f5e2c8, DAT_00f5e2d4, DAT_00f5e664, DAT_00f5e670, DAT_00f5e67c, DAT_00f5efa4;
 // pdb: AiFormulas::GetActorDetectedTarget | AiFormulas.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aiPercepA, aiSneakB, aiLineofSite, aiVisual, afDistance, aiLightLevelB, aiBlindess, abInvisibilityB, aiBootweightB, abMovingB, abSneakingB, abRunning, absleeping, abAlert, aiActionSound, aiTargetSize, bExterior, abInCombat, aiAmbushValue, afSoundSubtotal, afVisualSubtotal, afSkillSubtotal, iLevelA, iLevelB, iArmorB
-int FUN_00580ef0(int skill, int penalty, int limb, int damage, float distance, int spread, int resistance, bool automatic, int stat, bool flag10, bool flag11, bool flag12, bool flag13, bool flag14, int bonus, int count, bool flag17, bool flag18, int type, float* out1, float* out2, float* out3)
+int AiFormulas_GetActorDetectedTarget(int skill, int penalty, int limb, int damage, float distance, int spread, int resistance, bool automatic, int stat, bool flag10, bool flag11, bool flag12, bool flag13, bool flag14, int bonus, int count, bool flag17, bool flag18, int type, float* out1, float* out2, float* out3)
 {
  float result=DAT_00f5e1e4.f;
  int i13=0,i14=0,i18=0;
@@ -31033,7 +31070,7 @@ template <class T> struct NiPointer
 
 struct CSpeedTreeRT
 {
-    CSpeedTreeRT* FUN_00ba88b0();
+    CSpeedTreeRT* CSpeedTreeRT_MakeInstance();
     unsigned short FUN_00ba14a0();
 };
 
@@ -31076,7 +31113,7 @@ bool BSTreeModel::BSTreeModel_InitAsInstance(BSTreeModel* model)
         LeaveCriticalSection(&DAT_01073d3c);
         return false;
     }
-    runtime = model->runtime->FUN_00ba88b0();
+    runtime = model->runtime->CSpeedTreeRT_MakeInstance();
     if (!runtime)
     {
         LeaveCriticalSection(&DAT_01073d3c);
@@ -31598,23 +31635,23 @@ struct Weapon {
  bool Bit9() const { return (unsigned char)(flags2>>9)&1; }
 };
 
-struct DamageSetting { float* FUN_00401eb0(); };
+struct DamageSetting { float* CombatController_SetActualMoveMode(); };
 extern DamageSetting DAT_00f5fbf4, DAT_00f5fbe8, DAT_00f5fbac, DAT_00f5f5b8, DAT_00f5f5ac;
 extern float DAT_00f5fbb0, DAT_00f5fbe0, DAT_00f5fbd4, DAT_00f5fbc8, DAT_00f5fbbc;
 extern float DAT_00f60d80, DAT_00f60d8c, DAT_00f60d74;
 extern int DAT_00f60d68;
 extern CombatActor* DAT_0107a104;
 extern double DAT_00dc2d10;
-float __cdecl FUN_0047ca30(float,float);
+float __cdecl BSRoundToNearest(float,float);
 float __cdecl FUN_005837c0(unsigned);
 float __cdecl FUN_005836d0(unsigned);
-void __cdecl FUN_00543420(int,CombatActor*,Weapon*,CombatActor*,float*);
-struct WeaponSelector : Weapon { int FUN_0073b220(); };
+void __cdecl BGSEntryPoint_HandleEntryPoint(int,CombatActor*,Weapon*,CombatActor*,float*);
+struct WeaponSelector : Weapon { int MiddleHighProcess_GetLastBoundWeapon(); };
 
 // input is the weapon condition; once the condition factor is applied it holds the attack time.
 // pdb: CombatFormulas::CalcWeaponDamagePerSecond | CombatFormulas.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apActor, apWeapon, afCondition, abRunEntryPoint, apItem, bForceReloadCalc, bForceJamTime, weapSkillOverride, fCritChanceOverride, fCritDamageModifier, bForceSneakAttackCrit, bForceNinjaCrit, apAmmo
-float __cdecl FUN_00583cb0(SkillOwner* owner, WeaponSelector* weapon, float input, bool applyPerks)
+float __cdecl CombatFormulas_CalcWeaponDamagePerSecond(SkillOwner* owner, WeaponSelector* weapon, float input, bool applyPerks)
 {
  if(input <= 0.0f) return 0.0f;
  float result=0.0f;
@@ -31622,7 +31659,7 @@ float __cdecl FUN_00583cb0(SkillOwner* owner, WeaponSelector* weapon, float inpu
  float bonus=0.0f;
  int count=1;
  float multiplier=input;
- int index=(int)FUN_0047ca30((float)(input*DAT_00dc2d10),1.0f);
+ int index=(int)BSRoundToNearest((float)(input*DAT_00dc2d10),1.0f);
  CombatActor* actor=owner ? (CombatActor*)((char*)owner-0x9c) : 0;
  bool isCreature=actor->IsCreature();
  if(weapon) {
@@ -31631,12 +31668,12 @@ float __cdecl FUN_00583cb0(SkillOwner* owner, WeaponSelector* weapon, float inpu
   switch(weapon->kind) {
    case -1: case 0: break;
    case 1: case 2:
-    damage=(*DAT_00f5fbf4.FUN_00401eb0()*input+*DAT_00f5fbe8.FUN_00401eb0())*damage;
+    damage=(*DAT_00f5fbf4.CombatController_SetActualMoveMode()*input+*DAT_00f5fbe8.CombatController_SetActualMoveMode())*damage;
     break;
    case 10: case 11:
     if(weapon->data && weapon->data->extra) {
      input=weapon->data->extra->damage;
-     damage=*DAT_00f5fbac.FUN_00401eb0()*input;
+     damage=*DAT_00f5fbac.CombatController_SetActualMoveMode()*input;
     }
     multiplier=1.0f;
     index=10;
@@ -31646,8 +31683,8 @@ float __cdecl FUN_00583cb0(SkillOwner* owner, WeaponSelector* weapon, float inpu
     damage=(DAT_00f5fbe0*input+DAT_00f5fbd4)*damage;
     break;
   }
-  damage=((owner ? owner->FUN_005a28e0(weapon->FUN_0073b220())/100.0 : 1.0)*DAT_00f5fbc8+DAT_00f5fbbc)*damage;
-  if(applyPerks) FUN_00543420(0,actor,weapon,actor,&damage);
+  damage=((owner ? owner->FUN_005a28e0(weapon->MiddleHighProcess_GetLastBoundWeapon())/100.0 : 1.0)*DAT_00f5fbc8+DAT_00f5fbbc)*damage;
+  if(applyPerks) BGSEntryPoint_HandleEntryPoint(0,actor,weapon,actor,&damage);
   input=weapon->rate;
   input=FUN_005837c0(index)*input;
   if(weapon->kind!=10 && weapon->kind!=11) {
@@ -31669,8 +31706,8 @@ float __cdecl FUN_00583cb0(SkillOwner* owner, WeaponSelector* weapon, float inpu
     }
    }
    if(weapon->IsAutomatic() || weapon->Bit9()) {
-    double base=*DAT_00f5f5b8.FUN_00401eb0();
-    input=((base+*DAT_00f5f5ac.FUN_00401eb0())/ *DAT_00f5f5b8.FUN_00401eb0())*input;
+    double base=*DAT_00f5f5b8.CombatController_SetActualMoveMode();
+    input=((base+*DAT_00f5f5ac.CombatController_SetActualMoveMode())/ *DAT_00f5f5b8.CombatController_SetActualMoveMode())*input;
    }
   } break; }
   float chance=owner ? owner->GetActorValue(14) : 0.0f;
@@ -31720,7 +31757,7 @@ struct Iter597 {
  Point597& operator*() const { return *ptr; }
   void operator++() { ptr=(Point597*)((char*)ptr+stride); }
 };
-struct Data597 { int unk00,unk04; unsigned short count; unsigned short GetCount() const { return count; } void FUN_00831730(Iter597&); };
+struct Data597 { int unk00,unk04; unsigned short count; unsigned short GetCount() const { return count; } void NiGeometryData_GetVerticesIterator_2(Iter597&); };
 struct Mesh597 { int unk00;
  int unk04;
  int unk08;
@@ -31772,15 +31809,15 @@ struct Mesh597 { int unk00;
 inline unsigned min597(unsigned short a,unsigned b) { return a<b?a:b; }
 struct Morph597 {
  int unk00; Point597* values; unsigned count;
- void FUN_005970c0(Mesh597*,int,float);
+ void BSFaceGenMorphDifferential_ApplyMorph(Mesh597*,int,float);
 };
 // pdb: BSFaceGenMorphDifferential::ApplyMorph | BSFaceGenMorph.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apGeom, apExtraData, afModifierValue
-void Morph597::FUN_005970c0(Mesh597* mesh,int unused,float weight) {
+void Morph597::BSFaceGenMorphDifferential_ApplyMorph(Mesh597* mesh,int unused,float weight) {
  if (!mesh || weight <= 0.0f || weight > 1.0f) return;
  Data597* data=mesh->data;
  Iter597 iter;
- data->FUN_00831730(iter);
+ data->NiGeometryData_GetVerticesIterator_2(iter);
  unsigned n=min597(data->GetCount(),count);
  for (unsigned i=0;i<n;++i) {
   Point597 p=*iter;
@@ -31803,11 +31840,11 @@ struct Matrix58e230 {
     std::vector<float> values;
     unsigned rows;
     unsigned columns;
-    void FUN_0055a0a0(unsigned, float);
-    Matrix58e230* FUN_0058daa0(const Matrix58e230*);
+    void FR2MatrixVTC_resize(unsigned, float);
+    Matrix58e230* FR2MatrixVTC_OperatorAssign(const Matrix58e230*);
     float FUN_0058c730();
-    Matrix58e230& FUN_0058cd90(float);
-    void FUN_0058da30(const float&);
+    Matrix58e230& FR2MatrixVTC_OperatorMultiplyAssign(float);
+    void std_vector_push_back(const float&);
 };
 struct MatrixSet58e230 {
     Matrix58e230 matrices[2][2];
@@ -31815,7 +31852,7 @@ struct MatrixSet58e230 {
 void __cdecl BSFaceGenManager_CopyFaceGenCoord(MatrixSet58e230* source, MatrixSet58e230* out, bool first, bool second);
 // pdb: BSFaceGenManager::MergeFaceGenCoord | BSFaceGenManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apCopyFromCoord1, apCopyFromCoord2, apCopyToCoord, abNoTextureMerge, afClampVal
-void __cdecl FUN_0058e230(MatrixSet58e230* a, MatrixSet58e230* b, MatrixSet58e230* out, bool copyFirst, float maxRms)
+void __cdecl BSFaceGenManager_MergeFaceGenCoord(MatrixSet58e230* a, MatrixSet58e230* b, MatrixSet58e230* out, bool copyFirst, float maxRms)
 {
     if (!out)
         return;
@@ -31840,11 +31877,11 @@ void __cdecl FUN_0058e230(MatrixSet58e230* a, MatrixSet58e230* b, MatrixSet58e23
                 target->matrices[i][j].rows = rows;
                 target->matrices[i][j].values.resize(rows * columns, 0.0f);
                 if (i == 1 && copyFirst) {
-                    target->matrices[1][j].FUN_0058daa0(&a->matrices[1][j]);
+                    target->matrices[1][j].FR2MatrixVTC_OperatorAssign(&a->matrices[1][j]);
                     if (maxRms > 0.0f) {
                         float rms = sqrtf(target->matrices[1][j].FUN_0058c730() / rows);
                         if (rms > maxRms)
-                            target->matrices[1][j].FUN_0058cd90(maxRms / rms);
+                            target->matrices[1][j].FR2MatrixVTC_OperatorMultiplyAssign(maxRms / rms);
                     }
                 } else {
                     target->matrices[i][j].values.clear();
@@ -31855,7 +31892,7 @@ void __cdecl FUN_0058e230(MatrixSet58e230* a, MatrixSet58e230* b, MatrixSet58e23
                     if (maxRms > 0.0f) {
                         float rms = sqrtf(target->matrices[i][j].FUN_0058c730() / rows);
                         if (rms > maxRms)
-                            target->matrices[i][j].FUN_0058cd90(maxRms / rms);
+                            target->matrices[i][j].FR2MatrixVTC_OperatorMultiplyAssign(maxRms / rms);
                     }
                 }
             } else {
@@ -31899,8 +31936,8 @@ struct Owner {
     Node* freeList;
     int freeCount;
     bool CASPrev(const volatile MarkedPtr& expect, const volatile MarkedPtr& value) { long e = (long)expect.bits; long v = (long)value.bits; volatile MarkedPtr* d = prev; return InterlockedCompareExchange((long volatile*)d, v, e) == e; }
-    void FUN_004276f0();
-    bool FUN_0042ded0(int bucket, int* key);
+    void LockFreeMap_LockFreeMapInterface_ScanForDeletedNodes();
+    bool LockFreeMap_LockFreeMapInterface_FindValue(int bucket, int* key);
     bool FUN_0059b9a0(int bucket, int* key);
     bool CASNext(const volatile MarkedPtr& expect, const volatile MarkedPtr& value) { long e = (long)expect.bits; long v = (long)value.bits; return InterlockedCompareExchange((long volatile*)&cur->next, v, e) == e; }
 
@@ -31912,7 +31949,7 @@ struct Owner {
 bool Owner::FUN_0059b9a0(int bucket, int* key) {
     bool result;
     for (;;) {
-        if (!FUN_0042ded0(bucket, key)) { result = false; break; }
+        if (!LockFreeMap_LockFreeMapInterface_FindValue(bucket, key)) { result = false; break; }
         MarkedPtr unmarkedNext(next.GetPtr(), false);
         if (!CASNext(unmarkedNext, MarkedPtr(next.GetPtr(), true))) continue;
         if (CASPrev(MarkedPtr(cur.GetPtr(), false), unmarkedNext)) {
@@ -31921,9 +31958,9 @@ bool Owner::FUN_0059b9a0(int bucket, int* key) {
             n->key = (int)freeList;
             freeList = n;
             ++freeCount;
-            if (freeCount == table->threshold) FUN_004276f0();
+            if (freeCount == table->threshold) LockFreeMap_LockFreeMapInterface_ScanForDeletedNodes();
         } else {
-            FUN_0042ded0(bucket, key);
+            LockFreeMap_LockFreeMapInterface_FindValue(bucket, key);
         }
         result = true;
         break;
@@ -31945,12 +31982,12 @@ namespace f3m_0058ea10 {
 
 void __cdecl FUN_00c01e8b();
 void* __cdecl FUN_0089eb90(unsigned int size);
-const char* __cdecl FUN_008242a0(const char* text);
+const char* __cdecl NiGlobalStringTable_AddString(const char* text);
 extern char* DAT_00e207a8;
 extern __declspec(thread) unsigned int DAT_0117c298;
 extern bool DAT_01073a00;
 
-struct MemoryManager { void FUN_0086ba60(void* memory); };
+struct MemoryManager { void MemoryManager_Deallocate(void* memory); };
 extern MemoryManager DAT_01090a78;
 
 // BSFaceGenManager.cpp memory context: saves the thread's allocation tag and restores it on exit.
@@ -31965,7 +32002,7 @@ public:
  typedef T value_type;typedef T* pointer;typedef const T* const_pointer;typedef T& reference;typedef const T& const_reference;typedef size_t size_type;typedef ptrdiff_t difference_type;
  template<class U> struct rebind {typedef Alloc58ea10<U> other;};
  Alloc58ea10() {} template<class U> Alloc58ea10(const Alloc58ea10<U>&) {}
- void deallocate(T* p,size_t) {DAT_01090a78.FUN_0086ba60(p);}
+ void deallocate(T* p,size_t) {DAT_01090a78.MemoryManager_Deallocate(p);}
  T* allocate(size_t n);
  size_t max_size() const { return (size_t)-1 / sizeof(T); }
  void construct(T* p, const T& v) { new ((void*)p) T(v); }
@@ -31976,7 +32013,7 @@ typedef std::basic_string<char, std::char_traits<char>, Alloc58ea10<char> > Narr
 class NiFixedString {
 public:
     const char* m_kHandle;
-    NiFixedString(const char* text) { m_kHandle = FUN_008242a0(text); }
+    NiFixedString(const char* text) { m_kHandle = NiGlobalStringTable_AddString(text); }
     ~NiFixedString()
     {
         if (m_kHandle != DAT_00e207a8)
@@ -32080,14 +32117,14 @@ unsigned int formatUnknown44;
 
 struct TextureFormatPreferences { int ePixelLayout; int eAlphaFmt; int eMipMapped; };
 extern TextureFormatPreferences DAT_00f72be0;
-NiTexture* __cdecl FUN_0082f6d0(NiPixelData* pkPixelData, const char* pcName, const TextureFormatPreferences& kPrefs);
+NiTexture* __cdecl NiSourceTexture_Create(NiPixelData* pkPixelData, const char* pcName, const TextureFormatPreferences& kPrefs);
 
 struct FloatVector {
     unsigned int allocator;
     float* first;
     float* last;
     float* end;
-    void FUN_0055a0a0(unsigned int count, float value);
+    void FR2MatrixVTC_resize(unsigned int count, float value);
 };
 
 struct FaceGenMatrix {
@@ -32100,7 +32137,7 @@ struct FaceGenMatrix {
     {
         m_uiRowCount = uiRows;
         m_uiColumnCount = uiColumns;
-        values.FUN_0055a0a0(uiRows * uiColumns, 0.0f);
+        values.FR2MatrixVTC_resize(uiRows * uiColumns, 0.0f);
     }
     void resize(unsigned int uiSym, unsigned int uiAsym) { SetDimensions(uiAsym, uiSym); }
 };
@@ -32966,7 +33003,7 @@ unsigned int unknowncd0;
     ~FaceGenModels();
 };
 
-bool __cdecl FUN_00bdc530(const NarrowString& kFile, FUN_0058e790* pSam, unsigned int* pTileTexture, unsigned int* pInfo,
+bool __cdecl fanReadCtlFile(const NarrowString& kFile, FUN_0058e790* pSam, unsigned int* pTileTexture, unsigned int* pInfo,
                           FUN_0058e8c0* pCtls, FaceGenModels* pModels);
 
 class BSFaceGenModelMap;
@@ -32996,9 +33033,9 @@ FUN_0058ea10::FUN_0058ea10()
     unsigned char* pbasepixels;
     f3m_0058ea10::OpaqueDataBlock* pctl = 0;
 
-    if (!f3m_0058ea10::FUN_00bdc530("FACEGEN\\SI.CTL", &m_kSam, &m_kSam.uiTex, m_auiInfo, &m_kCtls, &m_kModels))
+    if (!f3m_0058ea10::fanReadCtlFile("FACEGEN\\SI.CTL", &m_kSam, &m_kSam.uiTex, m_auiInfo, &m_kCtls, &m_kModels))
     {
-        if (!f3m_0058ea10::FUN_00bdc530("FACEGEN\\SI.CTL", &m_kSam, &m_kSam.uiTex, m_auiInfo, &m_kCtls, &m_kModels))
+        if (!f3m_0058ea10::fanReadCtlFile("FACEGEN\\SI.CTL", &m_kSam, &m_kSam.uiTex, m_auiInfo, &m_kCtls, &m_kModels))
         {
         }
     }
@@ -33034,7 +33071,7 @@ FUN_0058ea10::FUN_0058ea10()
     memset(pbasepixels, 128, 4096);
     pbasepixeldata->AddString();
     pbasepixeldata->SetOwnsPixelData(true);
-    m_spBaseTexture = f3m_0058ea10::FUN_0082f6d0(pbasepixeldata, f3m_0058ea10::NiFixedString("DefaultBaseModFaceGenTexture"), f3m_0058ea10::DAT_00f72be0);
+    m_spBaseTexture = f3m_0058ea10::NiSourceTexture_Create(pbasepixeldata, f3m_0058ea10::NiFixedString("DefaultBaseModFaceGenTexture"), f3m_0058ea10::DAT_00f72be0);
 
     pdetailpixeldata = new f3m_0058ea10::NiPixelData(32, 32, f3m_0058ea10::DAT_00f734c0, 1, 1);
     pdecalpixels = pdetailpixeldata->GetPixels(0, 0);
@@ -33047,7 +33084,7 @@ FUN_0058ea10::FUN_0058ea10()
     }
     pdetailpixeldata->AddString();
     pdetailpixeldata->SetOwnsPixelData(true);
-    m_spDetailTexture = f3m_0058ea10::FUN_0082f6d0(pdetailpixeldata, f3m_0058ea10::NiFixedString("DefaultDetailModFaceGenTexture"), f3m_0058ea10::DAT_00f72be0);
+    m_spDetailTexture = f3m_0058ea10::NiSourceTexture_Create(pdetailpixeldata, f3m_0058ea10::NiFixedString("DefaultDetailModFaceGenTexture"), f3m_0058ea10::DAT_00f72be0);
 
     f3m_0058ea10::DAT_01073a00 = true;
 }
@@ -33099,7 +33136,7 @@ struct Matrix3 {
     float m[3][3];
     void NiMatrix3_MakeZRotation(float angle);
     void FUN_00423fd0(float angle);
-    Matrix3 FUN_00424020(const Matrix3& rhs) const;
+    Matrix3 NiMatrix3_OperatorMultiply(const Matrix3& rhs) const;
     __forceinline void MakeZ(float angle) {
         float sn, cs;
         fnv_SinCos(angle, sn, cs);
@@ -33180,7 +33217,7 @@ struct Sky {
     unsigned char unk118;
     float FUN_0057a490();
     float FUN_0057a450();
-    float FUN_0057a510();
+    float Sky_GetSunsetEnd();
     float FUN_0057a4d0();
 };
 
@@ -33201,13 +33238,13 @@ struct Setting {
     int unk00;
     float value;
     int unk08;
-    const float* FUN_00401eb0();
+    const float* CombatController_SetActualMoveMode();
 };
 
-// FUN_00401eb0: pointer to the setting's float value (a zeroed static when there is no setting). With its body
+// CombatController_SetActualMoveMode: pointer to the setting's float value (a zeroed static when there is no setting). With its body
 // visible the compiler knows the call in the third offset branch leaves the setting's value alone: it keeps that
 // value on the x87 stack from the first compare to the translate stores and reloads it only after that call.
-const float* Setting::FUN_00401eb0()
+const float* Setting::CombatController_SetActualMoveMode()
 {
     if (this) return &value;
     static float zero;
@@ -33263,7 +33300,7 @@ void Sun::Sun_Update(Sky* sky, float dt)
             rot.MakeZ((float)src->FUN_004d4de0() * 0.017453292f);
             Matrix3 tilt;
             tilt.MakeY((float)src->FUN_004d4e20() * 0.017453292f);
-            rot = rot.FUN_00424020(tilt);
+            rot = rot.NiMatrix3_OperatorMultiply(tilt);
         } else {
             rot.m[1][0] = DAT_00de8068; rot.m[2][0] = DAT_00de8068;
         }
@@ -33278,7 +33315,7 @@ void Sun::Sun_Update(Sky* sky, float dt)
             rot.NiMatrix3_MakeZRotation((float)src->FUN_004d4de0() * 0.017453292f);
             Matrix3 tilt;
             tilt.FUN_00423fd0((float)src->FUN_004d4e20() * 0.017453292f);
-            rot = rot.FUN_00424020(tilt);
+            rot = rot.NiMatrix3_OperatorMultiply(tilt);
         } else {
             rot.m[1][0] = DAT_00de8068; rot.m[2][0] = DAT_00de8068;
         }
@@ -33289,7 +33326,7 @@ void Sun::Sun_Update(Sky* sky, float dt)
     } else if (sky->unkF8 == 3 || sky->unkF8 == 2) {
         unk04->SetAppCulled(!unk04->GetBit5());
         float riseMid = (float)((sky->FUN_0057a490() + sky->FUN_0057a450()) * 0.5);
-        float setMid = (float)((sky->FUN_0057a510() + sky->FUN_0057a4d0()) * 0.5);
+        float setMid = (float)((sky->Sky_GetSunsetEnd() + sky->FUN_0057a4d0()) * 0.5);
         float half = (float)(DAT_00f5e0f0.value * 0.5);
         float riseStart = riseMid - half;
         float riseEnd = riseMid + half;
@@ -33330,7 +33367,7 @@ void Sun::Sun_Update(Sky* sky, float dt)
             offset = (float)((2.0 * r - 1.0) * DAT_00f5e0fc.value);
         } else if (dayTime <= riseStart) {
             r = (float)((24.0 - setEnd + dayTime) / (24.0 - (setEnd - riseStart)));
-            offset = (float)((r * 2.0 - 1.0) * *DAT_00f5e0fc.FUN_00401eb0());
+            offset = (float)((r * 2.0 - 1.0) * *DAT_00f5e0fc.CombatController_SetActualMoveMode());
         }
         pt.x = offset;
         pt.y = DAT_00f5e108.value;
@@ -33351,7 +33388,7 @@ void Sun::Sun_Update(Sky* sky, float dt)
             bool occluded = FUN_0057ff70() >= 1.0f || DAT_0106fd49;
             float glare = pow(1.0f - FUN_0057ff70(), 2.0f);
             unk24 = false;
-            if (!occluded && !(glare < *DAT_00f5e0d8.FUN_00401eb0())) {
+            if (!occluded && !(glare < *DAT_00f5e0d8.CombatController_SetActualMoveMode())) {
                 if (unk20 + step >= glare || unk20 >= glare) {
                     unk20 = glare;
                 } else {
@@ -33359,7 +33396,7 @@ void Sun::Sun_Update(Sky* sky, float dt)
                 }
                 unk0C->SetAppCulled(false);
                 unk0C->scale = Abs(unk20);
-            } else if (unk20 - step < *DAT_00f5e0d8.FUN_00401eb0()) {
+            } else if (unk20 - step < *DAT_00f5e0d8.CombatController_SetActualMoveMode()) {
                 unk0C->SetAppCulled(true);
                 unk20 = 0.0f;
             } else {
@@ -33378,7 +33415,7 @@ void Sun::Sun_Update(Sky* sky, float dt)
 }
 
 // @f3 0x0058ff50
-// FUN_0058ff50: builds the two variants (index 0 and 1) of a form's mesh for a data object: derives two
+// BSFaceGenManager_AttachHairToHead: builds the two variants (index 0 and 1) of a form's mesh for a data object: derives two
 // companion file names from "Meshes\<model path>", gets the shared model object from the manager's cache
 // (creating and loading it on a miss), lets it build the geometry, names it, applies the float at +0x68,
 // loads "Textures\<texture path>" into the geometry's property, and attaches the geometry to one of the two
@@ -33395,8 +33432,8 @@ struct S58ff_Context {
 };
 
 struct S58ff_Heap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* data);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* data);
 };
 extern S58ff_Heap DAT_01090a78;
 
@@ -33405,16 +33442,16 @@ struct S58ff_String {
     unsigned short sLen;
     unsigned short sMaxLen;
     S58ff_String() : pString(0), sLen(0), sMaxLen(0) {}
-    ~S58ff_String() { if (pString) DAT_01090a78.FUN_0086ba60(pString); }
+    ~S58ff_String() { if (pString) DAT_01090a78.MemoryManager_Deallocate(pString); }
     int FUN_00403a00(const char* format, ...);
-    int FUN_00403870(const char* format, va_list args);
-    bool FUN_004019c0(const char* text, unsigned short maxLength);
+    int BSStringT_VSPrintF(const char* format, va_list args);
+    bool BSStringT_Set(const char* text, unsigned short maxLength);
 };
 
-// The string's own members (FUN_00403a00 format, FUN_00403870 format from a va_list, FUN_004019c0 set) with
+// The string's own members (FUN_00403a00 format, BSStringT_VSPrintF format from a va_list, BSStringT_Set set) with
 // their bodies visible, as the string class's header gives them to the original file: none of them hands the
 // string's address on, so the compiler keeps name.pString in a register across the calls of each iteration.
-bool S58ff_String::FUN_004019c0(const char* text, unsigned short maxLength)
+bool S58ff_String::BSStringT_Set(const char* text, unsigned short maxLength)
 {
     unsigned int length = text ? strlen(text) : 0;
     unsigned int size = maxLength;
@@ -33423,7 +33460,7 @@ bool S58ff_String::FUN_004019c0(const char* text, unsigned short maxLength)
     if (size <= sMaxLen) {
         if (size == 0) {
             if (pString)
-                DAT_01090a78.FUN_0086ba60(pString);
+                DAT_01090a78.MemoryManager_Deallocate(pString);
             pString = 0;
             sMaxLen = 0;
         } else if (text) {
@@ -33433,24 +33470,24 @@ bool S58ff_String::FUN_004019c0(const char* text, unsigned short maxLength)
         }
     } else {
         char* old = pString;
-        pString = (char*)DAT_01090a78.FUN_0086b930(size + 1);
+        pString = (char*)DAT_01090a78.MemoryManager_Allocate(size + 1);
         if (text)
             memmove(pString, text, length + 1);
         else
             *pString = 0;
         if (old)
-            DAT_01090a78.FUN_0086ba60(old);
+            DAT_01090a78.MemoryManager_Deallocate(old);
         sMaxLen = size > 0xffff ? 0xffff : (unsigned short)size;
     }
     sLen = length > 0xffff ? 0xffff : (unsigned short)length;
     return length != 0;
 }
 
-int S58ff_String::FUN_00403870(const char* format, va_list args)
+int S58ff_String::BSStringT_VSPrintF(const char* format, va_list args)
 {
     char buffer[1024];
     int length = vsprintf(buffer, format, args);
-    FUN_004019c0(buffer, 0);
+    BSStringT_Set(buffer, 0);
     return length;
 }
 
@@ -33458,12 +33495,12 @@ int S58ff_String::FUN_00403a00(const char* format, ...)
 {
     va_list args;
     va_start(args, format);
-    return FUN_00403870(format, args);
+    return BSStringT_VSPrintF(format, args);
 }
 
 
 extern char* DAT_00e207a8;
-char* __cdecl FUN_008242a0(const char* text);
+char* __cdecl NiGlobalStringTable_AddString(const char* text);
 struct S58ff_FixedString {
     char* data;
     S58ff_FixedString(const char* text)
@@ -33471,7 +33508,7 @@ struct S58ff_FixedString {
         if (!text)
             data = DAT_00e207a8;
         else
-            data = FUN_008242a0(text);
+            data = NiGlobalStringTable_AddString(text);
     }
     ~S58ff_FixedString() { if (data != DAT_00e207a8) InterlockedDecrement((volatile long*)(data - 8)); }
 };
@@ -33543,9 +33580,9 @@ struct S58ff_Shape : S58ff_RefObject {
     int unk68, unk6c, unk70, unk74, unk78, unk7c, unk80, unk84, unk88, unk8c;
     int unk90, unk94, unk98, unk9c, unka0, unka4, unka8, unkac, unkb0, unkb4, unkb8;
     S58ff_Ptr<S58ff_RefObject> unkbc;
-    void FUN_008245d0(const S58ff_FixedString& name);
+    void NiObjectNET_SetName(const S58ff_FixedString& name);
     S58ff_Property* FUN_00826590(int kind);
-    void FUN_004236f0(void* value);
+    void NiAVObject_AttachProperty(void* value);
 };
 
 struct S58ff_Parent {
@@ -33582,10 +33619,10 @@ struct FUN_00593340 : S58ff_RefObject {
     static void* operator new(unsigned int size) { return FUN_0089eb90(size); }
     static void operator delete(void* p) { FUN_0089ec10(p); }
     FUN_00593340();
-    void FUN_00596530();
-    void FUN_005957f0();
+    void BSFaceGenModel_LoadEGMData();
+    void BSFaceGenModel_LoadEGTData();
     unsigned char FUN_00596e90(const char* path, const char* name, const char* p2, int a, int i, int b);
-    bool FUN_00596870(S58ff_Source* source, S58ff_Ptr<S58ff_Shape>* geometry);
+    bool BSFaceGenModel_ApplyCoordinateToNewMesh(S58ff_Source* source, S58ff_Ptr<S58ff_Shape>* geometry);
 };
 struct S58ff_LoaderPtr : S58ff_Ptr<FUN_00593340> {
     S58ff_LoaderPtr& FUN_008e9650(FUN_00593340* loader)
@@ -33620,14 +33657,14 @@ struct FUN_0058d890 {
     int unk18;
     int unk1c;
     bool unk20;
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     FUN_0058d890();
-    void FUN_0058c9d0(void* value);
-    void SetA(int value) { unk18 = value; FUN_0058c9d0(0); }
-    void SetB(int value) { unk1c = value; FUN_0058c9d0(0); }
-    bool FUN_0058d230(const char* path, S58ff_LoaderPtr* out);
-    void FUN_0058d0d0(const char* path, FUN_00593340* loader);
+    void BSFaceGenModelMap_VerifyData(void* value);
+    void SetA(int value) { unk18 = value; BSFaceGenModelMap_VerifyData(0); }
+    void SetB(int value) { unk1c = value; BSFaceGenModelMap_VerifyData(0); }
+    bool BSFaceGenModelMap_GetAt_2(const char* path, S58ff_LoaderPtr* out);
+    void BSFaceGenModelMap_SetAt(const char* path, FUN_00593340* loader);
 };
 struct S58ff_Manager {
     int unk000;
@@ -34513,7 +34550,7 @@ extern int DAT_01073b10;
 void __cdecl FUN_0058ee80();
 inline S58ff_Manager* GetManager() { if (!DAT_01073a08) FUN_0058ee80(); return DAT_01073a08; }
 
-bool FUN_0058d890::FUN_0058d230(const char* path, S58ff_LoaderPtr* out)
+bool FUN_0058d890::BSFaceGenModelMap_GetAt_2(const char* path, S58ff_LoaderPtr* out)
 {
     EnterCriticalSection(&DAT_01073ab4);
     ++DAT_010739fc;
@@ -34522,9 +34559,9 @@ bool FUN_0058d890::FUN_0058d230(const char* path, S58ff_LoaderPtr* out)
     if (map.FUN_005c8b00(path, &entry)) {
         entry->time = GetTickCount();
         *out = entry->loader;
-        FUN_0058c9d0(entry);
-        (*out)->FUN_00596530();
-        (*out)->FUN_005957f0();
+        BSFaceGenModelMap_VerifyData(entry);
+        (*out)->BSFaceGenModel_LoadEGMData();
+        (*out)->BSFaceGenModel_LoadEGTData();
         unk20 = true;
         found = true;
     }
@@ -34540,7 +34577,7 @@ inline void S58ff_SetCacheB(int value)
 
 struct S58ff_Finder { int FUN_00bc7d50(const char*, unsigned int, unsigned int, bool); };
 extern S58ff_Finder* DAT_011785d0;
-struct S58ff_ModelLoader { void FUN_004353f0(const char* path, S58ff_Ptr<S58ff_RefObject>* out, int a, int b); };
+struct S58ff_ModelLoader { void TES_CreateTextureImage(const char* path, S58ff_Ptr<S58ff_RefObject>* out, int a, int b); };
 extern S58ff_ModelLoader* DAT_0107a0d8;
 
 int __cdecl FUN_00403230(char* buffer, unsigned int size, const char* format, ...);
@@ -34548,7 +34585,7 @@ extern const char DAT_00dfbe5c[], DAT_00dfbe54[];
 extern const char str_00dfbe78[], str_00dfbe70[];
 extern const char* DAT_00f65d3c[];
 
-const char* __cdecl FUN_0058c320(S58ff_String* out, const char* path, int index)
+const char* __cdecl BSFaceGenManager_GetAsEGMFile(S58ff_String* out, const char* path, int index)
 {
     char base[260];
     char file[260];
@@ -34567,11 +34604,11 @@ const char* __cdecl FUN_0058c320(S58ff_String* out, const char* path, int index)
     default:
         FUN_00403230(file, 260, DAT_00dfbe54, base);
     }
-    out->FUN_004019c0(file, 0);
+    out->BSStringT_Set(file, 0);
     return out->pString;
 }
 
-const char* __cdecl FUN_0058c4c0(S58ff_String* out, const char* path, int index)
+const char* __cdecl BSFaceGenManager_GetAsTRIFile(S58ff_String* out, const char* path, int index)
 {
     char base[260];
     char file[260];
@@ -34591,12 +34628,12 @@ const char* __cdecl FUN_0058c4c0(S58ff_String* out, const char* path, int index)
         FUN_00403230(file, 260, str_00dfbe70, base);
         break;
     }
-    out->FUN_004019c0(file, 0);
+    out->BSStringT_Set(file, 0);
     return out->pString;
 }
-const char* __cdecl FUN_0058aa70(char* buffer, int index);
-void __cdecl FUN_0058aef0(S58ff_Shape* geometry, float value);
-void* __cdecl FUN_0058ad40();
+const char* __cdecl BSFaceGenManager_GetHairName(char* buffer, int index);
+void __cdecl BSFaceGenManager_ApplyHairMorph(S58ff_Shape* geometry, float value);
+void* __cdecl BSFaceGenManager_GetHairTeethAlphaProperty();
 
 inline S58ff_TypedProperty* S58ff_AsTyped(S58ff_Property* extra)
 {
@@ -34604,7 +34641,7 @@ inline S58ff_TypedProperty* S58ff_AsTyped(S58ff_Property* extra)
     return ok ? static_cast<S58ff_TypedProperty*>(extra) : 0;
 }
 
-// The cache getter FUN_0058ef70 as the compiler inlined it at both call sites here (no fallback name, create on
+// The cache getter BSFaceGenManager_GetFaceGenModel as the compiler inlined it at both call sites here (no fallback name, create on
 // a miss): memory context 0x37, cache created on first use, lookup, else a new model object that is loaded and
 // inserted, or released when the load fails.
 __forceinline FUN_00593340* S58ff_GetLoader(const char* path, const char* name, const char* p2, int index)
@@ -34618,11 +34655,11 @@ __forceinline FUN_00593340* S58ff_GetLoader(const char* path, const char* name, 
         DAT_01073a08->unkdac->SetA(DAT_01073a18);
         S58ff_SetCacheB(DAT_01073b10);
     }
-    if (GetManager()->unkdac->FUN_0058d230(path, &loader))
+    if (GetManager()->unkdac->BSFaceGenModelMap_GetAt_2(path, &loader))
         return loader;
     loader.FUN_008e9650(new FUN_00593340);
     if (loader->FUN_00596e90(path, name, p2, 0, index, 0))
-        GetManager()->unkdac->FUN_0058d0d0(path, loader);
+        GetManager()->unkdac->BSFaceGenModelMap_SetAt(path, loader);
     else
         loader.Clear();
     return loader;
@@ -34630,7 +34667,7 @@ __forceinline FUN_00593340* S58ff_GetLoader(const char* path, const char* name, 
 
 // pdb: BSFaceGenManager::AttachHairToHead | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apOutNodeBiped, apOutNodeSkinned, aNpcData, abForceNoSkinning
-void __cdecl FUN_0058ff50(S58ff_Parent** parent0, S58ff_Parent** parent1, S58ff_Source* source, bool reset)
+void __cdecl BSFaceGenManager_AttachHairToHead(S58ff_Parent** parent0, S58ff_Parent** parent1, S58ff_Source* source, bool reset)
 {
     S58ff_Context context(0x37);
     S58ff_String name;
@@ -34645,14 +34682,14 @@ void __cdecl FUN_0058ff50(S58ff_Parent** parent0, S58ff_Parent** parent1, S58ff_
     if (source->form) {
         for (int i = 0; i < 2; i++) {
             name.FUN_00403a00("Meshes\\%s", source->form->modelPart.GetPath());
-            const char* file = FUN_0058c320(&path, name.pString, i);
-            const char* extraFile = FUN_0058c4c0(&extra, name.pString, i);
+            const char* file = BSFaceGenManager_GetAsEGMFile(&path, name.pString, i);
+            const char* extraFile = BSFaceGenManager_GetAsTRIFile(&extra, name.pString, i);
             FUN_00593340* loader = 0;
             int location = DAT_011785d0 ? DAT_011785d0->FUN_00bc7d50(file, 0, 6, true) : 0;
             if (location == 0) {
                 if (i == 0) {
-                    file = FUN_0058c320(&path, name.pString, -1);
-                    extraFile = FUN_0058c4c0(&extra, name.pString, -1);
+                    file = BSFaceGenManager_GetAsEGMFile(&path, name.pString, -1);
+                    extraFile = BSFaceGenManager_GetAsTRIFile(&extra, name.pString, -1);
                     loader = S58ff_GetLoader(file, name.pString, extraFile, i);
                     i = 2;
                 }
@@ -34660,22 +34697,22 @@ void __cdecl FUN_0058ff50(S58ff_Parent** parent0, S58ff_Parent** parent1, S58ff_
                 loader = S58ff_GetLoader(file, name.pString, extraFile, i);
             }
             if (loader)
-                loader->FUN_00596870(source, &geometry);
+                loader->BSFaceGenModel_ApplyCoordinateToNewMesh(source, &geometry);
             if (geometry) {
                 if (i == 1)
                     geometry->flags |= 1;
                 char buffer[32];
-                geometry->FUN_008245d0(S58ff_FixedString(FUN_0058aa70(buffer, i)));
-                FUN_0058aef0(geometry, source->unk68);
+                geometry->NiObjectNET_SetName(S58ff_FixedString(BSFaceGenManager_GetHairName(buffer, i)));
+                BSFaceGenManager_ApplyHairMorph(geometry, source->unk68);
                 name.FUN_00403a00("Textures\\%s", source->form->texturePart.GetPath());
-                DAT_0107a0d8->FUN_004353f0(name.pString, &texture, 0, 0);
+                DAT_0107a0d8->TES_CreateTextureImage(name.pString, &texture, 0, 0);
                 if (texture) {
                     S58ff_TypedProperty* property = S58ff_AsTyped(geometry->FUN_00826590(3));
                     if (property)
                         property->SetTexture(0, 0, texture);
                 }
                 if (!geometry->FUN_00826590(0))
-                    geometry->FUN_004236f0(FUN_0058ad40());
+                    geometry->NiAVObject_AttachProperty(BSFaceGenManager_GetHairTeethAlphaProperty());
                 if (geometry->unkbc) {
                     if (reset) {
                         geometry->unkbc.Clear();
@@ -34699,6 +34736,7 @@ void __cdecl FUN_0058ff50(S58ff_Parent** parent0, S58ff_Parent** parent1, S58ff_
 }
 
 // @f3 0x00590860
+// name: medium confidence, the symbol link and a separate reading agree
 #include <stdio.h>
 #include <stdarg.h>
 #include <string.h>
@@ -34743,7 +34781,7 @@ struct MemContext {
     ~MemContext() { DAT_0117c000.context = previous; }
 };
 
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 
 struct BSString {
@@ -34755,7 +34793,7 @@ struct BSString {
     {
         if (m_data)
         {
-            DAT_01090a78.FUN_0086ba60(m_data);
+            DAT_01090a78.MemoryManager_Deallocate(m_data);
             m_data = 0;
         }
         m_max = 0;
@@ -34763,15 +34801,15 @@ struct BSString {
     }
     const char* String() const { return m_data; }
     const char* CStr() const { return m_data ? m_data : ""; }
-    bool FUN_004019c0(const char* text, unsigned int length);
+    bool BSStringT_Set(const char* text, unsigned int length);
     int FormatArgs(const char* format, va_list args);
 };
 
 // String template members, visible to every file that uses the string, so the compiler sees that a string
-// passed to them never escapes: set the text (FUN_004019c0), format from a va_list (FormatArgs, the member at
+// passed to them never escapes: set the text (BSStringT_Set), format from a va_list (FormatArgs, the member at
 // 0x00403870) and the varargs printf (FUN_00403a00). Stand-in bodies written from the image's code; only the
 // escape behaviour matters here (the string object itself is never passed to an opaque call).
-bool BSString::FUN_004019c0(const char* text, unsigned int length)
+bool BSString::BSStringT_Set(const char* text, unsigned int length)
 {
     unsigned int textLength = text ? (unsigned int)strlen(text) : 0;
     if (textLength > length)
@@ -34779,19 +34817,19 @@ bool BSString::FUN_004019c0(const char* text, unsigned int length)
     if (length > m_max)
     {
         char* old = m_data;
-        m_data = (char*)DAT_01090a78.FUN_0086b930(length + 1);
+        m_data = (char*)DAT_01090a78.MemoryManager_Allocate(length + 1);
         if (text)
             memmove(m_data, text, textLength + 1);
         else
             *m_data = 0;
         if (old)
-            DAT_01090a78.FUN_0086ba60(old);
+            DAT_01090a78.MemoryManager_Deallocate(old);
         m_max = (unsigned short)(length > 0xffff ? 0xffff : length);
     }
     else if (!length)
     {
         if (m_data)
-            DAT_01090a78.FUN_0086ba60(m_data);
+            DAT_01090a78.MemoryManager_Deallocate(m_data);
         m_data = 0;
         m_max = 0;
     }
@@ -34807,7 +34845,7 @@ int BSString::FormatArgs(const char* format, va_list args)
 {
     char buffer[1024];
     int length = vsprintf(buffer, format, args);
-    FUN_004019c0(buffer, 0);
+    BSStringT_Set(buffer, 0);
     return length;
 }
 
@@ -34818,11 +34856,11 @@ int __cdecl FUN_00403a00(BSString* out, const char* format, ...)
     return out->FormatArgs(format, args);
 }
 
-void* __cdecl FUN_008242a0(const char* text);
+void* __cdecl NiGlobalStringTable_AddString(const char* text);
 extern char* DAT_00e207a8;
 struct NiFixedString {
     char* m_handle;
-    NiFixedString(const char* text) : m_handle((char*)FUN_008242a0(text)) {}
+    NiFixedString(const char* text) : m_handle((char*)NiGlobalStringTable_AddString(text)) {}
     ~NiFixedString()
     {
         if (m_handle != DAT_00e207a8)
@@ -34902,7 +34940,7 @@ struct AVObj : RefObj {
     int unkB4; int unkB8;
     Ptr<RefObj> m_skin;
     ShaderProperty* FUN_00826590(int kind);
-    void FUN_008245d0(const NiFixedString& name);
+    void NiObjectNET_SetName(const NiFixedString& name);
 };
 
 struct Node {
@@ -34947,11 +34985,11 @@ struct FUN_00593340 : RefObj {
     static void* operator new(unsigned int size) { return FUN_0089eb90(size); }
     static void operator delete(void* p);
     FUN_00593340();
-    void FUN_00593f80(const char* name);
+    void BSFaceGenModel_LoadModelTexture(const char* name);
     bool FUN_00596e90(const char* egm, const char* nif, const char* tri, const char* egt, int index, bool flag);
-    bool FUN_00596870(FaceData* data, Ptr<AVObj>* out);
-    void FUN_00596530();
-    char FUN_005957f0();
+    bool BSFaceGenModel_ApplyCoordinateToNewMesh(FaceData* data, Ptr<AVObj>* out);
+    void BSFaceGenModel_LoadEGMData();
+    char BSFaceGenModel_LoadEGTData();
 };
 typedef FUN_00593340 FaceModel;
 
@@ -34963,14 +35001,14 @@ struct FUN_0058d890 {
     unsigned int unk18;
     unsigned int unk1C;
     bool unk20;
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     FUN_0058d890();
-    void FUN_0058c9d0(void* entry);
-    bool FUN_0058d230(const char* key, Ptr<FaceModel>* out);
-    void FUN_0058d0d0(const char* key, FaceModel* model);
-    void SetLimitA(unsigned int value) { unk18 = value; FUN_0058c9d0(0); }
-    void SetLimitB(unsigned int value) { unk1C = value; FUN_0058c9d0(0); }
+    void BSFaceGenModelMap_VerifyData(void* entry);
+    bool BSFaceGenModelMap_GetAt_2(const char* key, Ptr<FaceModel>* out);
+    void BSFaceGenModelMap_SetAt(const char* key, FaceModel* model);
+    void SetLimitA(unsigned int value) { unk18 = value; BSFaceGenModelMap_VerifyData(0); }
+    void SetLimitB(unsigned int value) { unk1C = value; BSFaceGenModelMap_VerifyData(0); }
 };
 typedef FUN_0058d890 ModelCache;
 
@@ -34996,8 +35034,8 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 
-// Cache lookup of this file, visible as in the matched loader FUN_0058ef70.
-bool ModelCache::FUN_0058d230(const char* key, Ptr<FaceModel>* out)
+// Cache lookup of this file, visible as in the matched loader BSFaceGenManager_GetFaceGenModel.
+bool ModelCache::BSFaceGenModelMap_GetAt_2(const char* key, Ptr<FaceModel>* out)
 {
     EnterCriticalSection(&DAT_01073ab4);
     ++DAT_010739fc;
@@ -35007,9 +35045,9 @@ bool ModelCache::FUN_0058d230(const char* key, Ptr<FaceModel>* out)
     {
         entry->stamp = GetTickCount();
         *out = entry->model;
-        FUN_0058c9d0(entry);
-        (*out)->FUN_00596530();
-        (*out)->FUN_005957f0();
+        BSFaceGenModelMap_VerifyData(entry);
+        (*out)->BSFaceGenModel_LoadEGMData();
+        (*out)->BSFaceGenModel_LoadEGTData();
         unk20 = true;
         found = true;
     }
@@ -35023,7 +35061,7 @@ bool ModelCache::FUN_0058d230(const char* key, Ptr<FaceModel>* out)
 int __cdecl FUN_00403230(char* buffer, unsigned int size, const char* format, ...);
 
 // File name builders of this file (bodies as matched in the unit): the .tri and .egm names next to a model.
-const char* __cdecl FUN_0058c4c0(BSString* out, const char* path, int index)
+const char* __cdecl BSFaceGenManager_GetAsTRIFile(BSString* out, const char* path, int index)
 {
     char base[260];
     char name[260];
@@ -35044,11 +35082,11 @@ const char* __cdecl FUN_0058c4c0(BSString* out, const char* path, int index)
         FUN_00403230(name, 260, str_00dfbe70, base);
         break;
     }
-    out->FUN_004019c0(name, 0);
+    out->BSStringT_Set(name, 0);
     return out->m_data;
 }
 
-const char* __cdecl FUN_0058c320(BSString* out, const char* path, int index)
+const char* __cdecl BSFaceGenManager_GetAsEGMFile(BSString* out, const char* path, int index)
 {
     char base[260];
     char name[260];
@@ -35069,14 +35107,14 @@ const char* __cdecl FUN_0058c320(BSString* out, const char* path, int index)
         FUN_00403230(name, 260, DAT_00dfbe54, base);
         break;
     }
-    out->FUN_004019c0(name, 0);
+    out->BSStringT_Set(name, 0);
     return out->m_data;
 }
 
-struct TextureLoader { void FUN_004353f0(const char* path, Ptr<SourceTexture>* out, bool a, bool b); };
+struct TextureLoader { void TES_CreateTextureImage(const char* path, Ptr<SourceTexture>* out, bool a, bool b); };
 extern TextureLoader* DAT_0107a0d8;
 
-// The cached FaceGen model loader (FUN_0058ef70, same file), inlined at both calls.
+// The cached FaceGen model loader (BSFaceGenManager_GetFaceGenModel, same file), inlined at both calls.
 __forceinline FaceModel* LoadModel(const char* egm, const BSString& nif, const char* tri, const char* egt,
                                    bool create, int index, bool flag)
 {
@@ -35094,16 +35132,16 @@ __forceinline FaceModel* LoadModel(const char* egm, const BSString& nif, const c
     }
     if (egm)
     {
-        if (GetManager()->cache->FUN_0058d230(egm, &result))
+        if (GetManager()->cache->BSFaceGenModelMap_GetAt_2(egm, &result))
         {
             if (egt && (!result->unk0C || !*result->unk0C))
-                result->FUN_00593f80(egt);
+                result->BSFaceGenModel_LoadModelTexture(egt);
             return result;
         }
     }
     else if (egt)
     {
-        if (GetManager()->cache->FUN_0058d230(egt, &result))
+        if (GetManager()->cache->BSFaceGenModelMap_GetAt_2(egt, &result))
             return result;
     }
     if (create)
@@ -35112,7 +35150,7 @@ __forceinline FaceModel* LoadModel(const char* egm, const BSString& nif, const c
         if (result->FUN_00596e90(egm, nif.String(), tri, egt, index, flag))
         {
             const char* key = egm ? egm : egt;
-            GetManager()->cache->FUN_0058d0d0(key, result);
+            GetManager()->cache->BSFaceGenModelMap_SetAt(key, result);
         }
         else
         {
@@ -35126,7 +35164,7 @@ __forceinline FaceModel* LoadModel(const char* egm, const BSString& nif, const c
 // eye texture, then parent it under *ppkNode (no skin instance, or bReset clears it) or under *ppkOtherNode.
 // pdb: BSFaceGenManager::AttachEyesToHead | BSFaceGenManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apOutNodeBiped, apOutNodeSkinned, aNpcData, abForceNoSkinning
-void __cdecl FUN_00590860(Node** ppkNode, Node** ppkOtherNode, FaceData* pkData, bool bReset)
+void __cdecl BSFaceGenManager_AttachEyesToHead(Node** ppkNode, Node** ppkOtherNode, FaceData* pkData, bool bReset)
 {
     MemContext context(0x37);
     BSString kNIFName;
@@ -35142,21 +35180,21 @@ void __cdecl FUN_00590860(Node** ppkNode, Node** ppkOtherNode, FaceData* pkData,
     if (pkData->m_leftEye)
     {
         FUN_00403a00(&kNIFName, "Meshes\\%s", pkData->m_leftEye->GetModelPath());
-        pkModel = LoadModel(FUN_0058c320(&kEGMName, kNIFName.String(), -1), kNIFName,
-                          FUN_0058c4c0(&kTRIName, kNIFName.String(), -1), 0, true, -1, false);
+        pkModel = LoadModel(BSFaceGenManager_GetAsEGMFile(&kEGMName, kNIFName.String(), -1), kNIFName,
+                          BSFaceGenManager_GetAsTRIFile(&kTRIName, kNIFName.String(), -1), 0, true, -1, false);
         if (pkModel)
-            pkModel->FUN_00596870(pkData, &spEye);
+            pkModel->BSFaceGenModel_ApplyCoordinateToNewMesh(pkData, &spEye);
         if (spEye)
         {
-            spEye->FUN_008245d0(NiFixedString("FaceGenEyeLeft"));
+            spEye->NiObjectNET_SetName(NiFixedString("FaceGenEyeLeft"));
             if (pkData->m_eyes)
             {
                 FUN_00403a00(&kNIFName, "Textures\\%s", pkData->m_eyes->m_texture.CStr());
-                DAT_0107a0d8->FUN_004353f0(kNIFName.String(), &spTexture, false, false);
+                DAT_0107a0d8->TES_CreateTextureImage(kNIFName.String(), &spTexture, false, false);
             }
             else
             {
-                DAT_0107a0d8->FUN_004353f0("Textures\\Characters\\Eyes\\EyeDefault.dds", &spTexture, false, false);
+                DAT_0107a0d8->TES_CreateTextureImage("Textures\\Characters\\Eyes\\EyeDefault.dds", &spTexture, false, false);
             }
             if (spTexture)
             {
@@ -35194,21 +35232,21 @@ void __cdecl FUN_00590860(Node** ppkNode, Node** ppkOtherNode, FaceData* pkData,
     if (pkData->m_rightEye)
     {
         FUN_00403a00(&kNIFName, "Meshes\\%s", pkData->m_rightEye->GetModelPath());
-        pkModel = LoadModel(FUN_0058c320(&kEGMName, kNIFName.String(), -1), kNIFName,
-                          FUN_0058c4c0(&kTRIName, kNIFName.String(), -1), 0, true, -1, false);
+        pkModel = LoadModel(BSFaceGenManager_GetAsEGMFile(&kEGMName, kNIFName.String(), -1), kNIFName,
+                          BSFaceGenManager_GetAsTRIFile(&kTRIName, kNIFName.String(), -1), 0, true, -1, false);
         if (pkModel)
-            pkModel->FUN_00596870(pkData, &spEye);
+            pkModel->BSFaceGenModel_ApplyCoordinateToNewMesh(pkData, &spEye);
         if (spEye)
         {
-            spEye->FUN_008245d0(NiFixedString("FaceGenEyeRight"));
+            spEye->NiObjectNET_SetName(NiFixedString("FaceGenEyeRight"));
             if (pkData->m_eyes)
             {
                 FUN_00403a00(&kNIFName, "Textures\\%s", pkData->m_eyes->m_texture.CStr());
-                DAT_0107a0d8->FUN_004353f0(kNIFName.String(), &spTexture, false, false);
+                DAT_0107a0d8->TES_CreateTextureImage(kNIFName.String(), &spTexture, false, false);
             }
             else
             {
-                DAT_0107a0d8->FUN_004353f0("Textures\\Characters\\Eyes\\EyeDefault.dds", &spTexture, false, false);
+                DAT_0107a0d8->TES_CreateTextureImage("Textures\\Characters\\Eyes\\EyeDefault.dds", &spTexture, false, false);
             }
             if (spTexture)
             {
@@ -35248,7 +35286,8 @@ void __cdecl FUN_00590860(Node** ppkNode, Node** ppkOtherNode, FaceData* pkData,
 }
 
 // @f3 0x00591330
-// FUN_00591330: applies the FaceGen textures of a data block to a head node: for each of the eight parts, finds
+// name: medium confidence, the symbol link and a separate reading agree
+// BSFaceGenManager_PrepareHeadForShaders: applies the FaceGen textures of a data block to a head node: for each of the eight parts, finds
 // the part's object by name, builds the detail and normal-map paths, loads the textures into the object's lighting
 // property and sets its flags; then colours the hair and accessory children with the packed colour at +0x64,
 // marks the eye children, updates the node, all under the FaceGen critical section and memory context 0x37.
@@ -35278,10 +35317,10 @@ extern int DAT_01073a6c;
 extern void* DAT_0116f300;
 extern float DAT_00dbe7bc;
 
-char* __cdecl FUN_008242a0(const char* name);
+char* __cdecl NiGlobalStringTable_AddString(const char* name);
 int __cdecl FUN_00c007fc(char*, unsigned, const char*);
 int __cdecl FUN_00403230(char*, unsigned, const char*, ...);
-void __cdecl FUN_00ad5a70(char*, const char*, const char*, int);
+void __cdecl BSShaderManager_GetModifiedTextureFilename(char*, const char*, const char*, int);
 
 struct S591_Context {
     unsigned previous;
@@ -35291,7 +35330,7 @@ struct S591_Context {
 
 struct S591_Name {
     char* handle;
-    S591_Name(const char* text) { handle = FUN_008242a0(text); }
+    S591_Name(const char* text) { handle = NiGlobalStringTable_AddString(text); }
     ~S591_Name() { if (handle != DAT_00e207a8) InterlockedDecrement(reinterpret_cast<volatile long*>(handle - 8)); }
 };
 
@@ -35303,7 +35342,7 @@ struct S591_TempName {
     ~S591_TempName() { if (handle != DAT_00e207a8) InterlockedDecrement(reinterpret_cast<volatile long*>(handle - 8)); }
 };
 
-struct S591_Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void*); };
+struct S591_Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void*); };
 extern S591_Heap DAT_01090a78;
 
 struct S591_String {
@@ -35311,11 +35350,11 @@ struct S591_String {
     unsigned short sLen;
     unsigned short sMaxLen;
     S591_String() { pString = 0; sLen = 0; sMaxLen = 0; }
-    ~S591_String() { if (pString) DAT_01090a78.FUN_0086ba60(pString); pString = 0; sMaxLen = 0; sLen = 0; }
-    bool FUN_004019c0(const char* text, unsigned int length);
-    S591_String& FUN_00402540(const char* text);
+    ~S591_String() { if (pString) DAT_01090a78.MemoryManager_Deallocate(pString); pString = 0; sMaxLen = 0; sLen = 0; }
+    bool BSStringT_Set(const char* text, unsigned int length);
+    S591_String& BSStringT_OperatorAddAssign(const char* text);
     int FUN_00403a00(const char* format, ...);
-    int FUN_00403870(const char* format, va_list args);
+    int BSStringT_VSPrintF(const char* format, va_list args);
 };
 
 // Stand-in: the string filled by the texture item's virtual at +0x14; its destructor (0x00401b10) is called out
@@ -35357,7 +35396,7 @@ struct S591_Ptr {
         }
         return *this;
     }
-    S591_Ptr& FUN_008e9600(const S591_Ptr& other);
+    S591_Ptr& NiPointer_OperatorAssign_4(const S591_Ptr& other);
 };
 
 struct S591_LoosePtr {
@@ -35437,7 +35476,7 @@ struct S591_Prop : S591_PropBase {
 
 
 struct S591_Data;
-struct S591_Model { void FUN_00595130(S591_Data* data, S591_Ptr* out, int mode); };
+struct S591_Model { void BSFaceGenModel_ApplyCoordinateTexturingToMesh(S591_Data* data, S591_Ptr* out, int mode); };
 
 struct S591_Node {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
@@ -35539,7 +35578,7 @@ struct S591_Data {
     bool unkb4;
 };
 
-struct S591_Part { float FUN_00bdc9c0(int, int, int, S591_Data*); };
+struct S591_Part { float FanGenCtlsGrpC_getAttribute(int, int, int, S591_Data*); };
 struct S591_Manager {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
@@ -35553,18 +35592,18 @@ struct S591_Manager {
 extern S591_Manager* DAT_01073a08;
 void __cdecl FUN_0058ee80();
 struct S591_Loader {
-    void FUN_004353f0(const char* path, S591_Ptr* out, int a, int b);
-    void FUN_004353f0(const char* path, S591_LoosePtr* out, int a, int b);
+    void TES_CreateTextureImage(const char* path, S591_Ptr* out, int a, int b);
+    void TES_CreateTextureImage(const char* path, S591_LoosePtr* out, int a, int b);
 };
 extern S591_Loader* DAT_0107a0d8;
 S591_Model* __cdecl FUN_0058a8b0(void* source);
-void __cdecl FUN_00ade300(S591_Node*, int, int);
+void __cdecl BSShaderManager_PrepareObject(S591_Node*, int, int);
 void __cdecl FUN_0058b640(S591_Node*, int, int);
-char* __cdecl FUN_0058caf0(S591_String* out, int mode, unsigned char percent, const char* path);
+char* __cdecl BSFaceGenManager_GetAsNearestDetailDDSFile(S591_String* out, int mode, unsigned char percent, const char* path);
 void __cdecl TESTexture_GetAsNormalFile(S591_String* out, const char* path);
 S591_Ref* __cdecl FUN_00470bc0();
 // Visible bodies, written from the image and marked as stand-ins: the string members (0x004019c0 set, 0x00402540
-// append, 0x00403a00 format, 0x00403870 its va_list worker), the path builder FUN_0058caf0 (a copy of the unit's
+// append, 0x00403a00 format, 0x00403870 its va_list worker), the path builder BSFaceGenManager_GetAsNearestDetailDDSFile (a copy of the unit's
 // matched body) and the out-of-line helpers 0x00422920, 0x00401b10, 0x00424aa0 and 0x008e9600. The original file
 // sees this header and same-file code; with the bodies hidden the detail path string escapes and its destructor
 // comes back on the early return.
@@ -35572,24 +35611,24 @@ void* __cdecl FUN_00bffa60(void* dst, const void* src, unsigned int size);
 inline unsigned short S591_Clamp16(unsigned int n) { return n > 0xffff ? 0xffff : (unsigned short)n; }
 
 // BSString::Set (0x004019c0): visible so that the string passed by address does not escape
-bool S591_String::FUN_004019c0(const char* text, unsigned int length)
+bool S591_String::BSStringT_Set(const char* text, unsigned int length)
 {
     unsigned int textLength = text ? strlen(text) : 0;
     if (length < textLength)
         length = textLength;
     if (length > sMaxLen) {
         char* old = pString;
-        pString = (char*)DAT_01090a78.FUN_0086b930(length + 1);
+        pString = (char*)DAT_01090a78.MemoryManager_Allocate(length + 1);
         if (text)
             FUN_00bffa60(pString, text, textLength + 1);
         else
             *pString = 0;
         if (old)
-            DAT_01090a78.FUN_0086ba60(old);
+            DAT_01090a78.MemoryManager_Deallocate(old);
         sMaxLen = S591_Clamp16(length);
     } else if (!length) {
         if (pString)
-            DAT_01090a78.FUN_0086ba60(pString);
+            DAT_01090a78.MemoryManager_Deallocate(pString);
         pString = 0;
         sMaxLen = 0;
     } else if (text) {
@@ -35602,19 +35641,19 @@ bool S591_String::FUN_004019c0(const char* text, unsigned int length)
 }
 
 // The string's append (0x00402540), visible as the string header gives it to the original file
-S591_String& S591_String::FUN_00402540(const char* text)
+S591_String& S591_String::BSStringT_OperatorAddAssign(const char* text)
 {
     if (!text)
         return *this;
     if (!pString) {
-        FUN_004019c0(text, 0);
+        BSStringT_Set(text, 0);
         return *this;
     }
     unsigned int textLength = strlen(text);
     unsigned int length = sLen == 0xffff ? strlen(pString) : sLen;
     unsigned int total = length + textLength;
     if (total > sMaxLen)
-        FUN_004019c0(pString, total);
+        BSStringT_Set(pString, total);
     unsigned int offset = sLen == 0xffff ? strlen(pString) : sLen;
     FUN_00bffa60(pString + offset, text, textLength + 1);
     sLen = S591_Clamp16(total);
@@ -35624,7 +35663,7 @@ S591_String& S591_String::FUN_00402540(const char* text)
 S591_OutString::~S591_OutString()
 {
     if (pString)
-        DAT_01090a78.FUN_0086ba60(pString);
+        DAT_01090a78.MemoryManager_Deallocate(pString);
     pString = 0;
     sMaxLen = 0;
     sLen = 0;
@@ -35633,7 +35672,7 @@ S591_OutString::~S591_OutString()
 S591_TempName::S591_TempName(const char* text)
 {
     if (text)
-        handle = FUN_008242a0(text);
+        handle = NiGlobalStringTable_AddString(text);
     else
         handle = DAT_00e207a8;
 }
@@ -35644,7 +35683,7 @@ S591_LoosePtr::~S591_LoosePtr()
         m_pObject->DecRefCount();
 }
 
-S591_Ptr& S591_Ptr::FUN_008e9600(const S591_Ptr& other)
+S591_Ptr& S591_Ptr::NiPointer_OperatorAssign_4(const S591_Ptr& other)
 {
     if (m_pObject != other.m_pObject) {
         S591_Ref* old = m_pObject;
@@ -35659,11 +35698,11 @@ S591_Ptr& S591_Ptr::FUN_008e9600(const S591_Ptr& other)
 
 int __cdecl FUN_00c010b9(char* buffer, const char* format, va_list args);
 
-int S591_String::FUN_00403870(const char* format, va_list args)
+int S591_String::BSStringT_VSPrintF(const char* format, va_list args)
 {
     char buffer[1024];
     int written = FUN_00c010b9(buffer, format, args);
-    FUN_004019c0(buffer, 0);
+    BSStringT_Set(buffer, 0);
     return written;
 }
 
@@ -35671,7 +35710,7 @@ int S591_String::FUN_00403a00(const char* format, ...)
 {
     va_list args;
     va_start(args, format);
-    return FUN_00403870(format, args);
+    return BSStringT_VSPrintF(format, args);
 }
 
 struct S591_Finder { int FUN_00bc7d50(const char*, unsigned int, unsigned int, unsigned int); };
@@ -35679,7 +35718,7 @@ extern S591_Finder* DAT_011785d0;
 extern const char DAT_00dfbed0[];
 char* __cdecl FUN_00c010d0(char*, int);
 
-char* __cdecl FUN_0058caf0(S591_String* out, int mode, unsigned char percent, const char* path)
+char* __cdecl BSFaceGenManager_GetAsNearestDetailDDSFile(S591_String* out, int mode, unsigned char percent, const char* path)
 {
     char base[260];
     char kind = 'M';
@@ -35705,14 +35744,14 @@ char* __cdecl FUN_0058caf0(S591_String* out, int mode, unsigned char percent, co
             return out->pString;
         value -= 10;
     } while (value >= 0);
-    out->FUN_004019c0(DAT_00db3438, 0);
+    out->BSStringT_Set(DAT_00db3438, 0);
     return 0;
 }
 }
 
 // pdb: BSFaceGenManager::PrepareHeadForShaders | BSFaceGenManager.obj | fnv360_0822_retail, strset, low
 // pdb params: apNode, arNpcData
-void __cdecl FUN_00591330(S591::S591_Root* ref, S591::S591_Data* data)
+void __cdecl BSFaceGenManager_PrepareHeadForShaders(S591::S591_Root* ref, S591::S591_Data* data)
 {
     using namespace S591;
     S591_Context context(0x37);
@@ -35738,12 +35777,12 @@ void __cdecl FUN_00591330(S591::S591_Root* ref, S591::S591_Data* data)
     }
     if (!S591::DAT_01073a08)
         S591::FUN_0058ee80();
-    float value = S591::DAT_01073a08->part.FUN_00bdc9c0(0, 0, 0, data);
+    float value = S591::DAT_01073a08->part.FanGenCtlsGrpC_getAttribute(0, 0, 0, data);
     char percent = (char)S591::floor(value);
     char buffer[260];
     S591::FUN_00c007fc(buffer, 260, S591::DAT_00dbdf44);
     for (unsigned int i = 0; i < 8; ++i) {
-        path.FUN_004019c0(S591::DAT_00db3438, 0);
+        path.BSStringT_Set(S591::DAT_00db3438, 0);
         if (i == 6 || i == 7)
             continue;
         if (i == 0 || i == 1)
@@ -35763,32 +35802,32 @@ void __cdecl FUN_00591330(S591::S591_Root* ref, S591::S591_Data* data)
         S591_Model* model = S591::FUN_0058a8b0(source);
         if (!model)
             continue;
-        S591::FUN_00ade300(node, 0, 0);
+        S591::BSShaderManager_PrepareObject(node, 0, 0);
         S591_PropBase* prop = node->FUN_00826590(3);
         int isShader = (prop && prop->GetType() >= 7 && prop->GetType() <= 11) ? 1 : 0;
         S591_Prop* material = isShader ? static_cast<S591_Prop*>(prop) : 0;
         if (!material)
             continue;
         if (data->unka4.size && data->unkb4)
-            baseTexture.FUN_008e9600(*data->unka4.GetAtPointer(i));
-        if (i == 0 && percent >= 0 && S591::FUN_0058caf0(&path, data->unk70, percent, (*data->unk84.GetAtPointer(i))->GetFullName())) {
+            baseTexture.NiPointer_OperatorAssign_4(*data->unka4.GetAtPointer(i));
+        if (i == 0 && percent >= 0 && S591::BSFaceGenManager_GetAsNearestDetailDDSFile(&path, data->unk70, percent, (*data->unk84.GetAtPointer(i))->GetFullName())) {
             if (!data->unka4.size || !*data->unka4.GetAtPointer(i))
-                model->FUN_00595130(data, &baseTexture, S591::DAT_01073a6c);
+                model->BSFaceGenModel_ApplyCoordinateTexturingToMesh(data, &baseTexture, S591::DAT_01073a6c);
             const char* fullPath = path.pString;
-            S591::DAT_0107a0d8->FUN_004353f0(fullPath, &loaded, 1, 1);
+            S591::DAT_0107a0d8->TES_CreateTextureImage(fullPath, &loaded, 1, 1);
             S591::TESTexture_GetAsNormalFile(&texturePath, fullPath);
         } else {
             if (!data->unka4.size || !*data->unka4.GetAtPointer(i))
-                model->FUN_00595130(data, &baseTexture, S591::DAT_01073a6c);
+                model->BSFaceGenModel_ApplyCoordinateTexturingToMesh(data, &baseTexture, S591::DAT_01073a6c);
             S591_OutString itemPath;
             (*data->unk84.GetAtPointer(i))->GetPath(&itemPath);
             if (itemPath.pString) {
-                texturePath.FUN_004019c0(S591::DAT_00dbdf44, 0);
-                texturePath.FUN_00402540(itemPath.pString);
+                texturePath.BSStringT_Set(S591::DAT_00dbdf44, 0);
+                texturePath.BSStringT_OperatorAddAssign(itemPath.pString);
             }
         }
         if (texturePath.pString)
-            S591::DAT_0107a0d8->FUN_004353f0(texturePath.pString, &texture, 1, 1);
+            S591::DAT_0107a0d8->TES_CreateTextureImage(texturePath.pString, &texture, 1, 1);
         if (texture) {
             material->SetMap(0, texture);
             S591_Sub* sub = texture->GetSub();
@@ -35810,16 +35849,16 @@ void __cdecl FUN_00591330(S591::S591_Root* ref, S591::S591_Data* data)
                 char name[260];
                 char found[260];
                 S591::FUN_00403230(name, 260, S591::DAT_00dbab78, texturePath.pString);
-                S591::FUN_00ad5a70(found, name, S591::DAT_00dfbfb0, 1);
+                S591::BSShaderManager_GetModifiedTextureFilename(found, name, S591::DAT_00dfbfb0, 1);
                 if (found[0]) {
                     S591_LoosePtr extra;
-                    S591::DAT_0107a0d8->FUN_004353f0(found, &extra, 1, 1);
+                    S591::DAT_0107a0d8->TES_CreateTextureImage(found, &extra, 1, 1);
                     material->SetTexture(2, 0, extra.m_pObject);
                 }
             }
         }
         loaded = 0;
-        baseTexture.FUN_008e9600(loaded);
+        baseTexture.NiPointer_OperatorAssign_4(loaded);
         texture = 0;
         S591::FUN_0058b640(node, kind, 1);
         material->Update();
@@ -35832,9 +35871,9 @@ void __cdecl FUN_00591330(S591::S591_Root* ref, S591::S591_Data* data)
         const char* childName = child->unk08;
         if (childName == name1.handle || childName == name2.handle) {
             flag = 0;
-            S591::FUN_00ade300(child, 0, 0);
+            S591::BSShaderManager_PrepareObject(child, 0, 0);
         } else if (!S591::_strnicmp(childName, name4.handle, S591::strlen(name4.handle)) || child->unk08 == name3.handle) {
-            S591::FUN_00ade300(child, 0, 0);
+            S591::BSShaderManager_PrepareObject(child, 0, 0);
             S591_PropBase* prop = child->FUN_00826590(3);
             S591_Prop* shader;
             if ((shader = (S591_Prop*)((prop == 0 ? 0 : prop->GetType() == 7) ? prop : 0)) != 0) {
@@ -35871,6 +35910,7 @@ void __cdecl FUN_00591330(S591::S591_Root* ref, S591::S591_Data* data)
 }
 
 // @f3 0x0059ce80
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0059ce80 {
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* addend);
@@ -35878,8 +35918,8 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 
 struct MemoryManager
 {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* p);
 };
 extern MemoryManager DAT_01090a78;
 
@@ -35930,16 +35970,16 @@ template <class T> struct NiPointer
     }
     operator T*() const { return m_pObject; }
     T* operator->() const { return m_pObject; }
-    static void* operator new[](unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new[](unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete[](void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct NiPoint3
 {
     float x, y, z;
     NiPoint3() {}
-    static void* operator new[](unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new[](unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete[](void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct NiPoint2
@@ -35947,8 +35987,8 @@ struct NiPoint2
     float x, y;
     NiPoint2() {}
     NiPoint2(float fX, float fY) : x(fX), y(fY) {}
-    static void* operator new[](unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new[](unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete[](void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct Float4
@@ -35956,8 +35996,8 @@ struct Float4
     float a, b, c, d;
     Float4() {}
     Float4(float fA, float fB, float fC, float fD) : a(fA), b(fB), c(fC), d(fD) {}
-    static void* operator new[](unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new[](unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete[](void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 // per-level leaf card record filled by the runtime (ctor 0x00ba1c50, dtor 0x00ba1dd0)
@@ -35986,9 +36026,9 @@ struct LeafCardData
     int unk100, unk104, unk108, unk10c, unk110, unk114, unk118, unk11c;
     int unk120, unk124, unk128;
     void FUN_00ba1c50();
-    void FUN_00ba1dd0();
+    void CSpeedTreeRT_SGeometry_Destructor();
     LeafCardData() { FUN_00ba1c50(); }
-    ~LeafCardData() { FUN_00ba1dd0(); }
+    ~LeafCardData() { CSpeedTreeRT_SGeometry_Destructor(); }
 };
 
 // texture name list (ctor 0x00ba1230, dtor 0x00ba1250)
@@ -36000,9 +36040,9 @@ struct MapList
     const char** names;
     int unk0c, unk10, unk14, unk18;
     void FUN_00ba1230();
-    void FUN_00ba1250();
+    void CSpeedTreeRT_STextures_Destructor();
     MapList() { FUN_00ba1230(); }
-    ~MapList() { FUN_00ba1250(); }
+    ~MapList() { CSpeedTreeRT_STextures_Destructor(); }
 };
 
 struct RuntimeOwner
@@ -36019,10 +36059,10 @@ struct CSpeedTreeRT
 {
     int unk00, unk04, unk08, unk0c;
     RuntimeOwner* owner;
-    float* FUN_00ba4f80();
+    float* CSpeedTreeRT_GetLeafLodSizeAdjustments();
     unsigned short FUN_00ba14a0();
-    void FUN_00ba50e0(MapList* list);
-    void FUN_00ba71d0(LeafCardData* record, unsigned int bits, short first, short second, short third);
+    void CSpeedTreeRT_GetTextures(MapList* list);
+    void CSpeedTreeRT_GetGeometry(LeafCardData* record, unsigned int bits, short first, short second, short third);
     void FUN_00ba14b0();
     RuntimeOwner* GetOwner() { return owner; }
 };
@@ -36139,7 +36179,7 @@ struct TriShapeData : NiRefObject
     TriShapeData(unsigned short vertices, NiPoint3* points, NiPoint3* directions, void* colorArray, NiPoint2* texture,
                  unsigned short textureSets, int binormalMethod, unsigned short triangles, unsigned short* triangleList);
     void FUN_00831580(ShaderProgram* program);
-    void FUN_00831380(int consistency);
+    void NiGeometryData_SetConsistency(int consistency);
 };
 
 struct TreeSource
@@ -36278,19 +36318,19 @@ struct BSTreeModel : NiRefObject
     int unk34, unk38;
     float unk3c;
     unsigned short GetLeafCount() { return runtime ? runtime->FUN_00ba14a0() : 0; }
-    void FUN_0059ce80(TreeSource* source);
+    void BSTreeModel_CreateLeafGeometry(TreeSource* source);
 };
 
 // pdb: BSTreeModel::CreateLeafGeometry | BSTreeModel.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apTreeObj
-void BSTreeModel::FUN_0059ce80(TreeSource* source)
+void BSTreeModel::BSTreeModel_CreateLeafGeometry(TreeSource* source)
 {
     LeafCardData leafData;
     MapList maps;
     NiPointer<CardExtraData> extraData = 0;
     bool mixedMaps = false;
 
-    if (!runtime || !runtime->FUN_00ba4f80() || initialized == 2)
+    if (!runtime || !runtime->CSpeedTreeRT_GetLeafLodSizeAdjustments() || initialized == 2)
         return;
 
     if (unk18)
@@ -36308,7 +36348,7 @@ void BSTreeModel::FUN_0059ce80(TreeSource* source)
     if (lodCount <= 0)
         return;
 
-    runtime->FUN_00ba50e0(&maps);
+    runtime->CSpeedTreeRT_GetTextures(&maps);
     unsigned short mapCount = maps.count;
     if (mapCount <= 0)
         return;
@@ -36345,7 +36385,7 @@ void BSTreeModel::FUN_0059ce80(TreeSource* source)
 
     for (unsigned short lod = 0; lod < lodCount; lod++)
     {
-        runtime->FUN_00ba71d0(&leafData, 4, -1, -1, lod);
+        runtime->CSpeedTreeRT_GetGeometry(&leafData, 4, -1, -1, lod);
         unsigned short cardCount = leafData.unk84;
         unsigned short pointCount = cardCount * 4;
         if (cardCount <= 0)
@@ -36388,7 +36428,7 @@ void BSTreeModel::FUN_0059ce80(TreeSource* source)
                 float slotValue = leafData.unk8c[cardIndex] * 4 + (k + 2) % 4;
                 slotValue += shade;
                 extraArray[firstPoint + k] = Float4(leafData.unkac[cardIndex], leafData.unkb0[cardIndex] * 4,
-                                                    slotValue, runtime->FUN_00ba4f80()[lod]);
+                                                    slotValue, runtime->CSpeedTreeRT_GetLeafLodSizeAdjustments()[lod]);
             }
 
             list[firstTri] = firstPoint + 3;
@@ -36405,7 +36445,7 @@ void BSTreeModel::FUN_0059ce80(TreeSource* source)
         unk28[lod] = new LevelShader(lod, extraData, unk20);
         unk28[lod]->v0dc(unk30);
         unk18[lod]->FUN_00831580(unk28[lod]->v0f4(0));
-        unk18[lod]->FUN_00831380(0x4000);
+        unk18[lod]->NiGeometryData_SetConsistency(0x4000);
         unk18[lod]->unk38 = 0x11;
         unk18[lod]->unk39 = 1;
     }
@@ -36431,7 +36471,7 @@ struct MemContext {
     ~MemContext() { DAT_0117c298 = previous; }
 };
 
-struct Heap { void* FUN_0086b930(unsigned size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 
 void* __cdecl FUN_0089eb90(unsigned size);
@@ -36444,14 +36484,14 @@ struct Text {
     unsigned short m_len;
     unsigned short m_max;
     Text() : m_data(0), m_len(0), m_max(0) {}
-    ~Text() { if (m_data) DAT_01090a78.FUN_0086ba60(m_data); }
+    ~Text() { if (m_data) DAT_01090a78.MemoryManager_Deallocate(m_data); }
     const char* c_str() const { return m_data; }
     int FUN_00403a00(const char* format, ...);
-    int FUN_00403870(const char* format, va_list args);
-    bool FUN_004019c0(const char* text, unsigned short maxLength);
+    int BSStringT_VSPrintF(const char* format, va_list args);
+    bool BSStringT_Set(const char* text, unsigned short maxLength);
 };
 
-bool Text::FUN_004019c0(const char* text, unsigned short maxLength)
+bool Text::BSStringT_Set(const char* text, unsigned short maxLength)
 {
     unsigned int length = text ? strlen(text) : 0;
     unsigned int size = maxLength;
@@ -36460,7 +36500,7 @@ bool Text::FUN_004019c0(const char* text, unsigned short maxLength)
     if (size <= m_max) {
         if (size == 0) {
             if (m_data)
-                DAT_01090a78.FUN_0086ba60(m_data);
+                DAT_01090a78.MemoryManager_Deallocate(m_data);
             m_data = 0;
             m_max = 0;
         } else if (text) {
@@ -36470,24 +36510,24 @@ bool Text::FUN_004019c0(const char* text, unsigned short maxLength)
         }
     } else {
         char* old = m_data;
-        m_data = (char*)DAT_01090a78.FUN_0086b930(size + 1);
+        m_data = (char*)DAT_01090a78.MemoryManager_Allocate(size + 1);
         if (text)
             memmove(m_data, text, length + 1);
         else
             *m_data = 0;
         if (old)
-            DAT_01090a78.FUN_0086ba60(old);
+            DAT_01090a78.MemoryManager_Deallocate(old);
         m_max = size > 0xffff ? 0xffff : (unsigned short)size;
     }
     m_len = length > 0xffff ? 0xffff : (unsigned short)length;
     return length != 0;
 }
 
-int Text::FUN_00403870(const char* format, va_list args)
+int Text::BSStringT_VSPrintF(const char* format, va_list args)
 {
     char buffer[1024];
     int length = vsprintf(buffer, format, args);
-    FUN_004019c0(buffer, 0);
+    BSStringT_Set(buffer, 0);
     return length;
 }
 
@@ -36495,7 +36535,7 @@ int Text::FUN_00403a00(const char* format, ...)
 {
     va_list args;
     va_start(args, format);
-    return FUN_00403870(format, args);
+    return BSStringT_VSPrintF(format, args);
 }
 
 extern const char DAT_00db3438[];
@@ -36555,12 +36595,12 @@ template <class T> struct Ref {
     }
 };
 
-const char* __cdecl FUN_008242a0(const char* text);
+const char* __cdecl NiGlobalStringTable_AddString(const char* text);
 extern char* DAT_00e207a8;
 struct FixedString {
     char* m_handle;
     FixedString(const char* text) {
-        if (text) m_handle = (char*)FUN_008242a0(text);
+        if (text) m_handle = (char*)NiGlobalStringTable_AddString(text);
         else m_handle = DAT_00e207a8;
     }
     ~FixedString() { if (m_handle != DAT_00e207a8) InterlockedDecrement((volatile long*)(m_handle - 8)); }
@@ -36587,7 +36627,7 @@ struct Property : RefObject {
     unsigned unk20;
     int unk24, unk28, unk2C, unk30, unk34;
     int unk38;
-    void FUN_008245d0(const FixedString& name);
+    void NiObjectNET_SetName(const FixedString& name);
     int GetType() const { return unk1C; }
 };
 
@@ -36623,10 +36663,10 @@ struct Geometry : RefObject {
     int unk64, unk68, unk6C, unk70, unk74, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90, unk94, unk98, unk9C;
     int unkA0, unkA4, unkA8, unkAC, unkB0, unkB4, unkB8;
     int unkBC;
-    void FUN_008245d0(const FixedString& name);
+    void NiObjectNET_SetName(const FixedString& name);
     Property* FUN_00826590(int type);
-    void FUN_00827ac0(int type);
-    void FUN_004236f0(Property* prop);
+    void NiAVObject_RemoveProperty(int type);
+    void NiAVObject_AttachProperty(Property* prop);
     void FUN_00470b70(void* skin);
     void SetTranslate(const Point3& p) { translate = p; }
     void SetRotate(const Matrix3& m) { rotate = m; }
@@ -36677,8 +36717,8 @@ struct FUN_00593340 : RefObject {
     static void* operator new(unsigned size) { return FUN_0089eb90(size); }
     static void operator delete(void* p);
     bool FUN_00596e90(const char* egm, const char* nif, const char* tri, const char* egt, int index, bool flag);
-    bool FUN_00596870(FaceData* info, Ref<Geometry>* out);
-    void FUN_00593f80(const char* egt);
+    bool BSFaceGenModel_ApplyCoordinateToNewMesh(FaceData* info, Ref<Geometry>* out);
+    void BSFaceGenModel_LoadModelTexture(const char* egt);
 };
 
 extern int DAT_00dfbeb0, DAT_00dfbde4, DAT_00dfbe90;
@@ -36708,13 +36748,13 @@ struct FUN_0058d890 {
         map.Init(&limits);
         unk20 = 0;
     }
-    static void* operator new(unsigned size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     static void operator delete(void* p);
-    void FUN_0058c9d0(int);
-    void SetA(unsigned v) { limits.unk18 = v; FUN_0058c9d0(0); }
-    void SetB(unsigned v) { limits.unk1C = v; FUN_0058c9d0(0); }
-    bool FUN_0058d230(const char* name, Ref<FUN_00593340>* out);
-    void FUN_0058d0d0(const char* name, FUN_00593340* model);
+    void BSFaceGenModelMap_VerifyData(int);
+    void SetA(unsigned v) { limits.unk18 = v; BSFaceGenModelMap_VerifyData(0); }
+    void SetB(unsigned v) { limits.unk1C = v; BSFaceGenModelMap_VerifyData(0); }
+    bool BSFaceGenModelMap_GetAt_2(const char* name, Ref<FUN_00593340>* out);
+    void BSFaceGenModelMap_SetAt(const char* name, FUN_00593340* model);
 };
 
 
@@ -36796,10 +36836,10 @@ extern int DAT_010739fc;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
-struct ModelOps { void FUN_00596530(); void FUN_005957f0(); };
+struct ModelOps { void BSFaceGenModel_LoadEGMData(); void BSFaceGenModel_LoadEGTData(); };
 
 // Cache lookup of this file (matched body in the unit), visible: the result smart pointer does not escape.
-bool FUN_0058d890::FUN_0058d230(const char* key, Ref<FUN_00593340>* out)
+bool FUN_0058d890::BSFaceGenModelMap_GetAt_2(const char* key, Ref<FUN_00593340>* out)
 {
     EnterCriticalSection(&DAT_01073ab4);
     ++DAT_010739fc;
@@ -36808,9 +36848,9 @@ bool FUN_0058d890::FUN_0058d230(const char* key, Ref<FUN_00593340>* out)
     if (((CacheMap*)&map)->FUN_005c8b00(key, &entry)) {
         entry->stamp = GetTickCount();
         *out = entry->model;
-        FUN_0058c9d0((int)entry);
-        ((ModelOps*)(FUN_00593340*)*out)->FUN_00596530();
-        ((ModelOps*)(FUN_00593340*)*out)->FUN_005957f0();
+        BSFaceGenModelMap_VerifyData((int)entry);
+        ((ModelOps*)(FUN_00593340*)*out)->BSFaceGenModel_LoadEGMData();
+        ((ModelOps*)(FUN_00593340*)*out)->BSFaceGenModel_LoadEGTData();
         unk20 = true;
         found = true;
     }
@@ -36821,7 +36861,7 @@ bool FUN_0058d890::FUN_0058d230(const char* key, Ref<FUN_00593340>* out)
     return found;
 }
 
-FUN_00593340* __cdecl FUN_0058ef70(const char* key, const char* nif, const char* tri, const char* fallback, bool create, int index, bool flag)
+FUN_00593340* __cdecl BSFaceGenManager_GetFaceGenModel(const char* key, const char* nif, const char* tri, const char* fallback, bool create, int index, bool flag)
 {
     MemContext context(0x37);
     Ref<FUN_00593340> result;
@@ -36834,18 +36874,18 @@ FUN_00593340* __cdecl FUN_0058ef70(const char* key, const char* nif, const char*
         GetManager()->cache->SetB(setting);
     }
     if (key) {
-        if (GetManager()->cache->FUN_0058d230(key, &result)) {
-            if (fallback && (!result->unk0C || !*result->unk0C)) result->FUN_00593f80(fallback);
+        if (GetManager()->cache->BSFaceGenModelMap_GetAt_2(key, &result)) {
+            if (fallback && (!result->unk0C || !*result->unk0C)) result->BSFaceGenModel_LoadModelTexture(fallback);
             return result;
         }
     } else if (fallback) {
-        if (GetManager()->cache->FUN_0058d230(fallback, &result)) return result;
+        if (GetManager()->cache->BSFaceGenModelMap_GetAt_2(fallback, &result)) return result;
     }
     if (create) {
         result = new FUN_00593340;
         if (result->FUN_00596e90(key, nif, tri, fallback, index, flag)) {
             const char* useKey = key ? key : fallback;
-            GetManager()->cache->FUN_0058d0d0(useKey, result);
+            GetManager()->cache->BSFaceGenModelMap_SetAt(useKey, result);
         } else {
             result = 0;
         }
@@ -36856,7 +36896,7 @@ FUN_00593340* __cdecl FUN_0058ef70(const char* key, const char* nif, const char*
 extern const char DAT_00dfbe5c[], DAT_00dfbe54[], DAT_00dfbe78[], DAT_00dfbe70[], DAT_00dfbe84[];
 extern const char* DAT_00f65d3c[];
 
-const char* __cdecl FUN_0058c320(Text* output, const char* path, int mode)
+const char* __cdecl BSFaceGenManager_GetAsEGMFile(Text* output, const char* path, int mode)
 {
     char base[260], name[260];
     if (!path) return 0;
@@ -36868,11 +36908,11 @@ const char* __cdecl FUN_0058c320(Text* output, const char* path, int mode)
     case 0: case 1: FUN_00403230(name, 260, DAT_00dfbe5c, base, DAT_00f65d3c[mode]); break;
     default: FUN_00403230(name, 260, DAT_00dfbe54, base);
     }
-    output->FUN_004019c0(name, 0);
+    output->BSStringT_Set(name, 0);
     return output->m_data;
 }
 
-const char* __cdecl FUN_0058c4c0(Text* output, const char* source, int variant)
+const char* __cdecl BSFaceGenManager_GetAsTRIFile(Text* output, const char* source, int variant)
 {
     char base[260];
     char result[260];
@@ -36885,11 +36925,11 @@ const char* __cdecl FUN_0058c4c0(Text* output, const char* source, int variant)
     case 0: case 1: FUN_00403230(result, 260, DAT_00dfbe78, base, DAT_00f65d3c[variant]); break;
     default: FUN_00403230(result, 260, DAT_00dfbe70, base); break;
     }
-    output->FUN_004019c0(result, 0);
+    output->BSStringT_Set(result, 0);
     return output->m_data;
 }
 
-const char* __cdecl FUN_0058c5b0(Text* output, const char* input)
+const char* __cdecl BSFaceGenManager_GetAsEGTFile(Text* output, const char* input)
 {
     char path[260];
     char formatted[260];
@@ -36899,7 +36939,7 @@ const char* __cdecl FUN_0058c5b0(Text* output, const char* input)
     if (!separator) return 0;
     *separator = 0;
     FUN_00403230(formatted, 260, DAT_00dfbe84, path);
-    output->FUN_004019c0(formatted, 0);
+    output->BSStringT_Set(formatted, 0);
     return output->m_data;
 }
 
@@ -36907,7 +36947,7 @@ struct Finder { int FUN_00bc7d50(const char* name, unsigned a, unsigned b, bool 
 extern Finder* DAT_011785d0;
 extern const char DAT_00dfbee4[], DAT_00dba118[];
 
-const char* __cdecl FUN_0058cc20(Text* name, const char* path)
+const char* __cdecl BSFaceGenManager_GetAsNIFFileLowLOD(Text* name, const char* path)
 {
     Text fullPath;
     if (!path) return 0;
@@ -36916,14 +36956,14 @@ const char* __cdecl FUN_0058cc20(Text* name, const char* path)
     strcpy_s(buf, 0x104, path);
     char* underscore = strchr(buf, '_');
     if (underscore) {
-        name->FUN_004019c0(buf, 0);
+        name->BSStringT_Set(buf, 0);
         return path;
     }
     char* dot = strrchr(buf, '.');
     if (!dot) return path;
     *dot = 0;
     FUN_00403230(lod, 0x104, DAT_00dfbee4, buf);
-    name->FUN_004019c0(lod, 0);
+    name->BSStringT_Set(lod, 0);
     fullPath.FUN_00403a00(DAT_00dba118, name->c_str());
     int location = DAT_011785d0 ? DAT_011785d0->FUN_00bc7d50(fullPath.m_data, 0, 6, true) : 0;
     if (location == 0)
@@ -36934,17 +36974,17 @@ int __cdecl FUN_00432ea0(const char* name, int a, int b, int c);
 
 struct Setting405 { bool* FUN_00405070(); };
 extern Setting405 DAT_01073af0;
-struct TextureManager { void FUN_004353f0(const char* path, Ref<Texture>* out, bool a, bool b); };
+struct TextureManager { void TES_CreateTextureImage(const char* path, Ref<Texture>* out, bool a, bool b); };
 extern TextureManager* DAT_0107a0d8;
-Property* __cdecl FUN_0058ad40();
+Property* __cdecl BSFaceGenManager_GetHairTeethAlphaProperty();
 extern FixedString* DAT_0106e830;
 extern const Point3 DAT_0108ec68;
 extern char DAT_011761e4;
-Property* __cdecl FUN_00424d50(void* type, Property* object);
+Property* __cdecl BSFaceGenMorphData_DynamicCast(void* type, Property* object);
 extern bool DAT_01073a50;
 void __cdecl FUN_0047a850(Geometry* a, Geometry* b, float f, int c, int d);
-void __cdecl FUN_0058ff50(Node** mainParent, Node** otherParent, FaceData* info, bool attachFirst);
-void __cdecl FUN_00590860(Node** mainParent, Node** otherParent, FaceData* info, bool attachFirst);
+void __cdecl BSFaceGenManager_AttachHairToHead(Node** mainParent, Node** otherParent, FaceData* info, bool attachFirst);
+void __cdecl BSFaceGenManager_AttachEyesToHead(Node** mainParent, Node** otherParent, FaceData* info, bool attachFirst);
 extern const char DAT_00dfbf7c[], DAT_00dfbfb4[];
 
 // pdb: BSFaceGenManager::CreateFaceGenHead | BSFaceGenManager.obj | fnv360_0822_debug, ustr_rel + bridge(ustr_rel|ustr_rel), high
@@ -36971,42 +37011,42 @@ bool __cdecl BSFaceGenManager_CreateFaceGenHead(Node** mainParent, Node** otherP
             continue;
         nifPath.FUN_00403a00(DAT_00dba118, info->meshFiles.GetAt(i)->GetFileName());
         if (info->unkC0 == 0 && i == 0) {
-            FUN_0058cc20(&lowLodPath, nifPath.c_str());
+            BSFaceGenManager_GetAsNIFFileLowLOD(&lowLodPath, nifPath.c_str());
             if (FUN_00432ea0(lowLodPath.c_str(), 0, 6, 1))
-                FUN_0058cc20(&nifPath, nifPath.c_str());
+                BSFaceGenManager_GetAsNIFFileLowLOD(&nifPath, nifPath.c_str());
         }
         const char* egt = 0;
         switch (i) {
         case 0:
             if (info->unkB5 || *DAT_01073af0.FUN_00405070())
-                egt = FUN_0058c5b0(&egtPath, nifPath.c_str());
-            faceModel = FUN_0058ef70(FUN_0058c320(&egmPath, nifPath.c_str(), -1), nifPath.c_str(),
-                                     FUN_0058c4c0(&triPath, nifPath.c_str(), -1), egt, true, -1, false);
+                egt = BSFaceGenManager_GetAsEGTFile(&egtPath, nifPath.c_str());
+            faceModel = BSFaceGenManager_GetFaceGenModel(BSFaceGenManager_GetAsEGMFile(&egmPath, nifPath.c_str(), -1), nifPath.c_str(),
+                                     BSFaceGenManager_GetAsTRIFile(&triPath, nifPath.c_str(), -1), egt, true, -1, false);
             break;
         case 1:
-            faceModel = FUN_0058ef70(FUN_0058c320(&egmPath, nifPath.c_str(), -1), nifPath.c_str(),
-                                     FUN_0058c4c0(&triPath, nifPath.c_str(), -1),
-                                     FUN_0058c5b0(&egtPath, nifPath.c_str()), true, -1, false);
+            faceModel = BSFaceGenManager_GetFaceGenModel(BSFaceGenManager_GetAsEGMFile(&egmPath, nifPath.c_str(), -1), nifPath.c_str(),
+                                     BSFaceGenManager_GetAsTRIFile(&triPath, nifPath.c_str(), -1),
+                                     BSFaceGenManager_GetAsEGTFile(&egtPath, nifPath.c_str()), true, -1, false);
             break;
         case 2:
         case 3:
         case 4:
         case 5:
-            faceModel = FUN_0058ef70(FUN_0058c320(&egmPath, nifPath.c_str(), -1), nifPath.c_str(),
-                                     FUN_0058c4c0(&triPath, nifPath.c_str(), -1), 0, true, -1, false);
+            faceModel = BSFaceGenManager_GetFaceGenModel(BSFaceGenManager_GetAsEGMFile(&egmPath, nifPath.c_str(), -1), nifPath.c_str(),
+                                     BSFaceGenManager_GetAsTRIFile(&triPath, nifPath.c_str(), -1), 0, true, -1, false);
             break;
         }
         if (!faceModel)
             continue;
-        if (!faceModel->FUN_00596870(info, &geom) || !geom)
+        if (!faceModel->BSFaceGenModel_ApplyCoordinateToNewMesh(info, &geom) || !geom)
             continue;
-        geom->FUN_008245d0(FixedString(info->partNames.GetAt(i)));
+        geom->NiObjectNET_SetName(FixedString(info->partNames.GetAt(i)));
         if (i == 0)
             firstGeom = geom;
         if (i == 1)
             secondGeom = geom;
         nifPath.FUN_00403a00(DAT_00dfbf7c, info->textureFiles.GetAt(i)->GetName());
-        DAT_0107a0d8->FUN_004353f0(nifPath.c_str(), &texRef, false, false);
+        DAT_0107a0d8->TES_CreateTextureImage(nifPath.c_str(), &texRef, false, false);
         if (texRef) {
             Property* prop = geom->FUN_00826590(3);
             TexturingProperty* texturing =
@@ -37016,17 +37056,17 @@ bool __cdecl BSFaceGenManager_CreateFaceGenHead(Node** mainParent, Node** otherP
         }
         if (i == 4 || i == 3) {
             if (geom->FUN_00826590(0))
-                geom->FUN_00827ac0(0);
-            geom->FUN_004236f0(FUN_0058ad40());
+                geom->NiAVObject_RemoveProperty(0);
+            geom->NiAVObject_AttachProperty(BSFaceGenManager_GetHairTeethAlphaProperty());
         }
         if (i == 0 || i == 1) {
             Property* material = geom->FUN_00826590(2);
             if (material) {
-                material->FUN_008245d0(*DAT_0106e830);
+                material->NiObjectNET_SetName(*DAT_0106e830);
             } else {
                 material = new FUN_0083fc40;
-                material->FUN_008245d0(*DAT_0106e830);
-                geom->FUN_004236f0(material);
+                material->NiObjectNET_SetName(*DAT_0106e830);
+                geom->NiAVObject_AttachProperty(material);
             }
         }
         if (geom->unkBC) {
@@ -37035,7 +37075,7 @@ bool __cdecl BSFaceGenManager_CreateFaceGenHead(Node** mainParent, Node** otherP
                 geom->SetTranslate(DAT_0108ec68);
                 geom->SetRotate(rot);
                 (*mainParent)->AttachChild(geom, true);
-                Property* flagged = FUN_00424d50(&DAT_011761e4, geom->FUN_00826590(3));
+                Property* flagged = BSFaceGenMorphData_DynamicCast(&DAT_011761e4, geom->FUN_00826590(3));
                 if (flagged) {
                     unsigned& flags = flagged->unk20;
                     if (flags & 2)
@@ -37062,19 +37102,19 @@ bool __cdecl BSFaceGenManager_CreateFaceGenHead(Node** mainParent, Node** otherP
     if (DAT_01073a50 && firstGeom && secondGeom)
         FUN_0047a850(firstGeom, secondGeom, 0.1f, 0, 0);
     if (info->unk60)
-        FUN_0058ff50(mainParent, otherParent, info, attachFirst);
+        BSFaceGenManager_AttachHairToHead(mainParent, otherParent, info, attachFirst);
     if (info->unkB8 && info->unkBC)
-        FUN_00590860(mainParent, otherParent, info, attachFirst);
+        BSFaceGenManager_AttachEyesToHead(mainParent, otherParent, info, attachFirst);
     ExtraPartLink* link = &info->extraParts;
     while (link && link->item) {
         nifPath.FUN_00403a00(DAT_00dba118, link->item->file.GetFileName());
-        faceModel = FUN_0058ef70(FUN_0058c320(&egmPath, nifPath.c_str(), -1), nifPath.c_str(),
-                                 FUN_0058c4c0(&triPath, nifPath.c_str(), -1), 0, true, -1, true);
-        if (faceModel && faceModel->FUN_00596870(info, &geom) && geom) {
+        faceModel = BSFaceGenManager_GetFaceGenModel(BSFaceGenManager_GetAsEGMFile(&egmPath, nifPath.c_str(), -1), nifPath.c_str(),
+                                 BSFaceGenManager_GetAsTRIFile(&triPath, nifPath.c_str(), -1), 0, true, -1, true);
+        if (faceModel && faceModel->BSFaceGenModel_ApplyCoordinateToNewMesh(info, &geom) && geom) {
             geom->SetRotate(rot);
             (*mainParent)->AttachChild(geom, true);
             link->item->file.TESModelTextureSwap_SwapTextures(geom);
-            geom->FUN_008245d0(FixedString(DAT_00dfbfb4));
+            geom->NiObjectNET_SetName(FixedString(DAT_00dfbfb4));
         }
         link = link->next;
     }
@@ -37139,7 +37179,7 @@ public:
     virtual ~BSFaceGenMorph();
     static void* operator new(unsigned int size) throw()
     {
-        return f3m_00598f90::FaceGenAllocation::DAT_01090a78.FUN_0086b930(size);
+        return f3m_00598f90::FaceGenAllocation::DAT_01090a78.MemoryManager_Allocate(size);
     }
     static void operator delete(void* memory)
     {
@@ -37171,7 +37211,7 @@ inline const char* GetCustomName(unsigned int index) { return DAT_00f65a9c[index
 
 inline void* AllocateMorphTable(unsigned int bytes)
 {
-    return f3m_00598f90::FaceGenAllocation::DAT_01090a78.FUN_0086b930(bytes);
+    return f3m_00598f90::FaceGenAllocation::DAT_01090a78.MemoryManager_Allocate(bytes);
 }
 
 class FUN_00597b90 : public BSFaceGenMorphData {
@@ -37388,7 +37428,7 @@ FUN_00597b90::FUN_00597b90(FaceGenTriFile* input)
 }   // namespace f3m_00597b90
 
 // @f3 0x00594c10
-// Proposed name (inferred, medium confidence): std::_Uninit_copy
+// name: inferred, medium confidence: std::_Uninit_copy
 namespace f3m_00594c10 {
 // 0x00594c10: uninitialized copy of 20-byte entries with rollback (the xmemory _Uninit_copy shape): each entry is
 // copy-constructed in place (a float and an array with its own copy constructor); on an exception the entries built
@@ -37413,7 +37453,7 @@ struct ArrayEntryAllocator
 };
 }
 
-f3m_00594c10::ArrayEntry* FUN_00594c10(f3m_00594c10::ArrayEntry* first, f3m_00594c10::ArrayEntry* last,
+f3m_00594c10::ArrayEntry* std__Uninit_copy(f3m_00594c10::ArrayEntry* first, f3m_00594c10::ArrayEntry* last,
                                        f3m_00594c10::ArrayEntry* dest, f3m_00594c10::ArrayEntryAllocator& al)
 {
     f3m_00594c10::ArrayEntry* next = dest;
@@ -37436,7 +37476,7 @@ f3m_00594c10::ArrayEntry* FUN_00594c10(f3m_00594c10::ArrayEntry* first, f3m_0059
 }   // namespace f3m_00594c10
 
 // @f3 0x00594cc0
-// Proposed name (inferred, medium confidence): std::_Uninit_copy
+// name: inferred, medium confidence: std::_Uninit_copy
 namespace f3m_00594cc0 {
 // 0x00594cc0: uninitialized copy of 64-byte entries with rollback (the xmemory _Uninit_copy shape):
 // on an exception the entries built so far are destroyed through the allocator and the exception goes on.
@@ -37453,7 +37493,7 @@ void FUN_00594a50(Entry* dest, const Entry& src);
 }
 using namespace f3m_00594cc0;
 
-Entry* FUN_00594cc0(Entry* first, Entry* last, Entry* dest, EntryAllocator& al)
+Entry* std__Uninit_copy_2(Entry* first, Entry* last, Entry* dest, EntryAllocator& al)
 {
     Entry* next = dest;
     try
@@ -37489,7 +37529,7 @@ struct Record593 {
 void* __cdecl FUN_00593710(unsigned int count, const void* hint);
 __declspec(noreturn) void __cdecl FUN_005943a0();
 void __cdecl FUN_00c01e8b();
-Record593* __cdecl FUN_00593e00(Record593* first, Record593* last, Record593* dest,
+Record593* __cdecl std_allocator_allocate_2(Record593* first, Record593* last, Record593* dest,
     std::allocator<Record593>& al, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
 
 struct Vec593 {
@@ -37526,7 +37566,7 @@ Vec593* Vec593::FUN_005945d0(const std::vector<Record593>& right) {
             Record593* last = (Record593*)std::_Checked_base(right.end(), BaseTag());
             Record593* first = (Record593*)std::_Checked_base(right.begin(), BaseTag());
             Record593* dest = myfirst;
-            mylast = FUN_00593e00(first, last, dest, al,
+            mylast = std_allocator_allocate_2(first, last, dest, al,
                 std::_Ptr_cat(dest, first), std::_Range_checked_iterator_tag());
         } catch (...) {
             FUN_0042f0d0();
@@ -37540,6 +37580,7 @@ Vec593* Vec593::FUN_005945d0(const std::vector<Record593>& right) {
 }   // namespace f3m_005945d0
 
 // @f3 0x00595130
+// name: medium confidence, the symbol link and a separate reading agree
 #include <vector>
 #include <new>
 #include <string.h>
@@ -37557,7 +37598,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile lo
 namespace fn_00595130 {
 
 struct HeapManager {
-    void FUN_0086ba60(void* ptr);
+    void MemoryManager_Deallocate(void* ptr);
 };
 
 struct BSStringT {
@@ -37625,12 +37666,12 @@ struct Context {
     Matrix matrices[2];
 };
 Context* __cdecl FUN_0058f300();
-void __cdecl FUN_0058a850();
-void __cdecl FUN_0058a890();
-struct Model { int field00, field04, field08; Resource* resource; bool FUN_00595130(Context*, TexturePtr*, unsigned); };
+void __cdecl BSFaceGenManager_LockFaceGenAccess();
+void __cdecl BSFaceGenManager_UnlockFaceGenAccess();
+struct Model { int field00, field04, field08; Resource* resource; bool BSFaceGenModel_ApplyCoordinateTexturingToMesh(Context*, TexturePtr*, unsigned); };
 bool __cdecl FUN_0058d650(Model*);
-Data* __cdecl FUN_005950c0(const char*);
-void __cdecl FUN_00bdc3d0(const char*, int);
+Data* __cdecl EGTData_Create(const char*);
+void __cdecl fr2Assert(const char*, int);
 
 inline int FixedCoefficient(const Record& record)
 {
@@ -37639,24 +37680,24 @@ inline int FixedCoefficient(const Record& record)
 
 // pdb: BSFaceGenModel::ApplyCoordinateTexturingToMesh | BSFaceGenModel.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: TESEffectShader::ResetEffectShaderData)
 // pdb params: apCoord, aspReturnBaseMod, aiForceBasisSize
-bool Model::FUN_00595130(Context* context, TexturePtr* output, unsigned limit)
+bool Model::BSFaceGenModel_ApplyCoordinateTexturingToMesh(Context* context, TexturePtr* output, unsigned limit)
 {
     ImagePtr image;
     *output = FUN_00555920();
     if (!resource) return false;
     if (!context) { context = FUN_0058f300(); if (!context) return false; }
-    FUN_0058a850();
+    BSFaceGenManager_LockFaceGenAccess();
     if (!FUN_0058d650(this)) {
         Resource* r = resource;
         if (!r->data) {
-            if (!r->filename.FUN_00402240()) { FUN_0058a890(); return false; }
-            resource->data = FUN_005950c0(r->filename.c_str());
+            if (!r->filename.FUN_00402240()) { BSFaceGenManager_UnlockFaceGenAccess(); return false; }
+            resource->data = EGTData_Create(r->filename.c_str());
         }
-        if (!resource->data) { FUN_0058a890(); return false; }
+        if (!resource->data) { BSFaceGenManager_UnlockFaceGenAccess(); return false; }
     }
-    if (!resource->data) { FUN_0058a890(); return false; }
+    if (!resource->data) { BSFaceGenManager_UnlockFaceGenAccess(); return false; }
     Records& records = resource->data->records[0];
-    if (records.empty()) { FUN_0058a890(); return false; }
+    if (records.empty()) { BSFaceGenManager_UnlockFaceGenAccess(); return false; }
     {
         unsigned width = records[0].width;
         unsigned height = resource->data->records[0][0].height;
@@ -37681,8 +37722,8 @@ bool Model::FUN_00595130(Context* context, TexturePtr* output, unsigned limit)
             if (limit > resource->data->records[0].size()) count = resource->data->records[0].size();
         } else count = resource->data->records[0].size();
         for (unsigned i = 0; i < count; ++i) {
-            if (resource->data->records[0][i].width != width) FUN_00bdc3d0(::g_assert_path_00595130, 0x427);
-            if (resource->data->records[0][i].height != height) FUN_00bdc3d0(::g_assert_path_00595130, 0x428);
+            if (resource->data->records[0][i].width != width) fr2Assert(::g_assert_path_00595130, 0x427);
+            if (resource->data->records[0][i].height != height) fr2Assert(::g_assert_path_00595130, 0x428);
             int weight = (int)(*context->matrices[0].get(i) * ::g_scale256_00595130);
             if (weight) {
                 unsigned idx = i;
@@ -37710,13 +37751,13 @@ bool Model::FUN_00595130(Context* context, TexturePtr* output, unsigned limit)
                 }
             }
         }
-        reinterpret_cast<HeapManager*>(::g_heap_00595130)->FUN_0086ba60(accum);
+        reinterpret_cast<HeapManager*>(::g_heap_00595130)->MemoryManager_Deallocate(accum);
         *output = image->transform(::g_zero_lo_00595130, 255.0f, 0.5f, ::g_pixfmt_00595130);
-        FUN_0058a890();
+        BSFaceGenManager_UnlockFaceGenAccess();
         return true;
     }
 fail_unlock:
-    FUN_0058a890();
+    BSFaceGenManager_UnlockFaceGenAccess();
     return false;
 }
 

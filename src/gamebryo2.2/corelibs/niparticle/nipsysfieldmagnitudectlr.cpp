@@ -46,15 +46,16 @@ struct Node : Base
 
 struct Owner
 {
-    void FUN_00c32de0(Node* node, int arg);
-    Node* FUN_00c2b160(int arg);
+    void NiPSysModifierBoolCtlr_CopyMembers(Node* node, int arg);
+    Node* NiPSysFieldMagnitudeCtlr_CreateClone(int arg);
 };
 
 // @fnv 0x00c2b160
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysFieldMagnitudeCtlr::CreateClone | NiPSysFieldMagnitudeCtlr.obj | tesv_win, caller_sim, low
-Node* Owner::FUN_00c2b160(int arg)
+Node* Owner::NiPSysFieldMagnitudeCtlr_CreateClone(int arg)
 {
     Node* node = new Node();
-    FUN_00c32de0(node, arg);
+    NiPSysModifierBoolCtlr_CopyMembers(node, arg);
     return node;
 }

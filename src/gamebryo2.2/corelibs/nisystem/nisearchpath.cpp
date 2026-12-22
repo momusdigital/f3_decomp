@@ -4,12 +4,12 @@
 struct NiSearchPath
 {
     unsigned int m_uiSearchPathValue;
-    void FUN_00aa2500();
+    void ActorPackage_NullInstanceData();
 };
 
 // @fnv 0x00aa2500
 // pdb: ActorPackage::NullInstanceData | ActorPackage.obj | fnv360_0822_retail, vtable, medium
-void NiSearchPath::FUN_00aa2500()
+void NiSearchPath::ActorPackage_NullInstanceData()
 {
     *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(this) + 4) = 0;
 }
@@ -53,7 +53,7 @@ struct FileNameComponents
     char m_acExtension[256];
     char m_acPlatformSubDir[256];
     FileNameComponents(const char* pcFullPath);
-    void FUN_00aa29d0(char* pcFullPath, unsigned int uiStringLen);
+    void NiFilename_GetFullPath(char* pcFullPath, unsigned int uiStringLen);
     void SetDrive(const char* pc)
     {
         _strcpy_s(m_acDriveLetter, 3, pc);
@@ -116,7 +116,7 @@ bool NiSearchPathS::NiSearchPath_GetNextSearchPath(char* pcOutPath, unsigned int
     default:
         return false;
     }
-    kFullPath.FUN_00aa29d0(pcOutPath, uiOutLen);
+    kFullPath.NiFilename_GetFullPath(pcOutPath, uiOutLen);
     _fnv_StandardizeFilePath(pcOutPath);
     m_uiSearchPathValue++;
     return true;

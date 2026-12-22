@@ -692,7 +692,7 @@ extern int DAT_011d9ff0;
 
 extern int DAT_011d9ff8;
 
-void FUN_00786240(Tile* tile, int idx);
+void LevelUpMenu_PerkUpdateFunc(Tile* tile, int idx);
 
 // Destructor: clear the model list, unregister from the global tracker, then the list member is destroyed.
 
@@ -979,10 +979,10 @@ struct F6AD50_Entry
 };
 struct Tile_00655570
 {
-    float __thiscall FUN_00becf40(int trait);
+    float __thiscall Tile_GetFloat(int trait);
     void __thiscall FUN_00bee190(int trait, float value, int doUpdate);
     void SetInt(int trait, int value) { FUN_00bee190(trait, (float)value, 1); }
-    void AddInt(const int& trait, const int& value) { FUN_00bee190(trait, FUN_00becf40(trait) + value, 1); }
+    void AddInt(const int& trait, const int& value) { FUN_00bee190(trait, Tile_GetFloat(trait) + value, 1); }
 };
 struct Array_00f6ad50
 {
@@ -1002,7 +1002,7 @@ extern "C" int __cdecl FUN_00bea9e0(const char*);
 
 // pdb: LevelUpMenu::PerkUpdateFunc | LevelUpMenu.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apTile, aeIndex
-void __cdecl FUN_00786240(LevelValue* apTile, int aiMatchValue)
+void __cdecl LevelUpMenu_PerkUpdateFunc(LevelValue* apTile, int aiMatchValue)
 {
     Tile_00655570* T = (Tile_00655570*)apTile;
     unsigned int i = 0;
@@ -1010,22 +1010,22 @@ void __cdecl FUN_00786240(LevelValue* apTile, int aiMatchValue)
     {
         if (DAT_00f6ad50.GetItem(i)->unk10 == aiMatchValue)
         {
-            int totalI = (int)(T->FUN_00becf40(DAT_010768f4) + T->FUN_00becf40(DAT_010768fc) + T->FUN_00becf40(DAT_01076900));
+            int totalI = (int)(T->Tile_GetFloat(DAT_010768f4) + T->Tile_GetFloat(DAT_010768fc) + T->Tile_GetFloat(DAT_01076900));
             int overflow = FUN_00bea9e0(str_00e06070);
-            if (T->FUN_00becf40(overflow) != 0.0f)
+            if (T->Tile_GetFloat(overflow) != 0.0f)
             {
-                DAT_00f6ad50.GetItem(i)->unk00 += (int)T->FUN_00becf40(overflow);
+                DAT_00f6ad50.GetItem(i)->unk00 += (int)T->Tile_GetFloat(overflow);
                 T->FUN_00bee190(overflow, 0.0f, 1);
             }
-            if ((double)(totalI + DAT_00f6ad50.GetItem(i)->unk00) > T->FUN_00becf40(FUN_00bea9e0(str_00e06064)))
+            if ((double)(totalI + DAT_00f6ad50.GetItem(i)->unk00) > T->Tile_GetFloat(FUN_00bea9e0(str_00e06064)))
             {
-                int diff = (int)((double)(totalI + DAT_00f6ad50.GetItem(i)->unk00) - T->FUN_00becf40(FUN_00bea9e0(str_00e06064)));
+                int diff = (int)((double)(totalI + DAT_00f6ad50.GetItem(i)->unk00) - T->Tile_GetFloat(FUN_00bea9e0(str_00e06064)));
                 T->SetInt(FUN_00bea9e0(str_00e06070), diff);
                 DAT_00f6ad50.GetItem(i)->unk00 -= diff;
             }
-            else if ((double)(totalI + DAT_00f6ad50.GetItem(i)->unk00) < T->FUN_00becf40(FUN_00bea9e0(str_00e06058)))
+            else if ((double)(totalI + DAT_00f6ad50.GetItem(i)->unk00) < T->Tile_GetFloat(FUN_00bea9e0(str_00e06058)))
             {
-                int diff = (int)((double)(totalI + DAT_00f6ad50.GetItem(i)->unk00) - T->FUN_00becf40(FUN_00bea9e0(str_00e06058)));
+                int diff = (int)((double)(totalI + DAT_00f6ad50.GetItem(i)->unk00) - T->Tile_GetFloat(FUN_00bea9e0(str_00e06058)));
                 T->SetInt(FUN_00bea9e0(str_00e06070), diff);
                 DAT_00f6ad50.GetItem(i)->unk00 -= diff;
             }

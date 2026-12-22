@@ -11,7 +11,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 namespace Sa87db0_ {
 
-void __cdecl FUN_00901f10(void* array, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(void* array, int elemSize);
 
 struct TlsHolder
 {
@@ -20,7 +20,7 @@ struct TlsHolder
 
 struct Heap
 {
-    void FUN_008f6d90(void* data, int size, int tag);
+    void hkThreadMemory_deallocateChunk(void* data, int size, int tag);
 };
 
 struct P154Array
@@ -37,7 +37,7 @@ struct P154Array
     __forceinline void append(const int& v)
     {
         if (count == int(capacity & 0x3fffffff))
-            FUN_00901f10(this, 4);
+            hkArrayUtil__reserveMore(this, 4);
         data[count] = v;
         ++count;
     }
@@ -51,7 +51,7 @@ struct P154Array
         {
             int cap = capacity & 0x3fffffff;
             Heap* heap = (Heap*)TlsGetValue(TlsHolder::DAT_010f3170);
-            heap->FUN_008f6d90(data, cap * 4, 23);
+            heap->hkThreadMemory_deallocateChunk(data, cap * 4, 23);
         }
     }
 };
@@ -71,7 +71,7 @@ struct P154PairArray
     __forceinline P154Pair& grow()
     {
         if (count == int(capacity & 0x3fffffff))
-            FUN_00901f10(this, 8);
+            hkArrayUtil__reserveMore(this, 8);
         return data[count++];
     }
 };
@@ -122,7 +122,7 @@ struct P154Region
     int unk38, unk3C, unk40, unk44;
 
     void FUN_00a85e30(P154Node* node);
-    void FUN_00a88a60(P154Node* node, float* scale);
+    void hkpMoppAssemblerNodeInfo_updateExtents(P154Node* node, float* scale);
     void FUN_00a88b00();
 };
 typedef char VerifyP154Region72[(sizeof(P154Region) == 72) ? 1 : -1];
@@ -144,10 +144,10 @@ struct P154Tree
     int unk18, unk1C, unk20, unk24, unk28, unk2C;
     float scale30;
 
-    int FUN_00a87710(P154Node* node, P154Region* parent, P154Region* region);
+    int hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(P154Node* node, P154Region* parent, P154Region* region);
     void FUN_00a86fc0(P154Node* node, P154Region* parent, P154Region* region, P154Result* info);
     int FUN_00a87770(P154Node* node, P154Region* parent, P154Region* region, P154Result* info);
-    int FUN_00a87db0(P154Node* node, P154Region* parent, P154Region* region, P154Array* output);
+    int hkpMoppDefaultAssembler_calcChunkPoints(P154Node* node, P154Region* parent, P154Region* region, P154Array* output);
 
     __forceinline int getCost(const P154Array& values, int size) const
     {
@@ -160,7 +160,7 @@ struct P154Tree
 
 // pdb: hkpMoppDefaultAssembler::calcChunkPoints | hkpMoppDefaultAssembler.obj | fnv360_0822_retail, callee_sim, medium
 // pdb params: currentNode, parentInfo, currentInfo, terminalsOut
-int P154Tree::FUN_00a87db0(P154Node* node, P154Region* parent, P154Region* region, P154Array* output)
+int P154Tree::hkpMoppDefaultAssembler_calcChunkPoints(P154Node* node, P154Region* parent, P154Region* region, P154Array* output)
 {
     int size;
     if (settings->metric)
@@ -170,7 +170,7 @@ int P154Tree::FUN_00a87db0(P154Node* node, P154Region* parent, P154Region* regio
         if (settings->metric)
             region->context = *node->values;
         int start = writer->count;
-        FUN_00a87710(node, parent, region);
+        hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(node, parent, region);
         int leafSize = writer->count - start;
         output->append(*node->values);
         int value = *node->values;
@@ -191,12 +191,12 @@ int P154Tree::FUN_00a87db0(P154Node* node, P154Region* parent, P154Region* regio
             P154Node* low = node->low;
             P154Region child = *region;
             child.FUN_00a85e30(low);
-            child.FUN_00a88a60(low, &scale30);
+            child.hkpMoppAssemblerNodeInfo_updateExtents(low, &scale30);
             child.depth = region->depth + 1;
             child.leaf = false;
             child.FUN_00a88b00();
             lowSize = writer->count;
-            FUN_00a87db0(low, region, &child, &lowValues);
+            hkpMoppDefaultAssembler_calcChunkPoints(low, region, &child, &lowValues);
             lowSize = writer->count - lowSize;
             lowCost = getCost(lowValues, lowSize);
         }
@@ -206,12 +206,12 @@ int P154Tree::FUN_00a87db0(P154Node* node, P154Region* parent, P154Region* regio
             P154Node* high = node->high;
             P154Region child = *region;
             child.FUN_00a85e30(high);
-            child.FUN_00a88a60(high, &scale30);
+            child.hkpMoppAssemblerNodeInfo_updateExtents(high, &scale30);
             child.depth = region->depth + 1;
             child.leaf = false;
             child.FUN_00a88b00();
             highSize = writer->count;
-            FUN_00a87db0(high, region, &child, &highValues);
+            hkpMoppDefaultAssembler_calcChunkPoints(high, region, &child, &highValues);
             highSize = writer->count - highSize;
             highCost = getCost(highValues, highSize);
         }

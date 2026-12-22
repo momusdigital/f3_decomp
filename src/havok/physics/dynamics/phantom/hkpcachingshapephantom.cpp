@@ -730,7 +730,7 @@ class FUN_00d4ce10 : public hkpWorldObjectD4D0
 
     FUN_00d4ce10(const hkpShapeD4D0* pkShape, const hkTransformD4D0& kTransform,
                  hkUint32 uiCollisionFilterInfo) throw();
-    hkpWorldObjectD4D0* FUN_00d4d0d0() const throw();
+    hkpWorldObjectD4D0* InitHkClass_hkBridgeAtoms_3() const throw();
 };
 
 typedef char fnv_check_d4d0d0[(sizeof(FUN_00d4ce10) == 0x170) ? 1 : -1];
@@ -917,7 +917,7 @@ struct World_d4cc
     hkArray_d4cc<Entry_d4cc> m_entries;
     unsigned char m_bValueAt0C;
     void NotifyAll(Owned_d4cc* obj, hkBool_d4cc found);
-    void FUN_00d4cca0(Owned_d4cc* obj);
+    void hkpCachingShapePhantom_removeOverlappingCollidable(Owned_d4cc* obj);
 };
 
 // Removes the first entry whose m_object matches obj, notifying listeners via NotifyAll and visit, and sets m_bValueAt0C on success.
@@ -1020,7 +1020,7 @@ struct WorldFn_d4cc
 };
 // pdb: hkpCachingShapePhantom::removeOverlappingCollidable | hkpCachingShapePhantom.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: collidable
-void World_d4cc::FUN_00d4cca0(Owned_d4cc* apOwned)
+void World_d4cc::hkpCachingShapePhantom_removeOverlappingCollidable(Owned_d4cc* apOwned)
 {
     Visitor_d4cc visitor;
     WorldFn_d4cc* self = reinterpret_cast<WorldFn_d4cc*>(this);

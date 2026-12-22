@@ -1563,7 +1563,7 @@ hkSimplexSolverSolve3dSolveSequentually:
 }
 }
 // pdb: hkSimplexSolverExamineActivePlanes | hkpSimplexSolver.obj | tesv_win, call_seq, medium
-static inline void FUN_00d23f50( SimplexInfo& simplexInfo )
+static inline void hkSimplexSolverExamineActivePlanes( SimplexInfo& simplexInfo )
 {
 	using namespace hk_009a5680;
 	typedef hk_009a5680::hkBool hkBool;
@@ -1700,12 +1700,12 @@ static inline void FUN_00d23f50( SimplexInfo& simplexInfo )
 }
 void runSimplexAnchor_009a5680()
 {
-	FUN_00d23f50(*reinterpret_cast<SimplexInfo*>(g_simplexAnchor_009a5680));
+	hkSimplexSolverExamineActivePlanes(*reinterpret_cast<SimplexInfo*>(g_simplexAnchor_009a5680));
 }
 
 
 SimplexInfo* volatile g_simplexInfo;
 void invokeExamineActivePlanes()
 {
-    FUN_00d23f50(*g_simplexInfo);
+    hkSimplexSolverExamineActivePlanes(*g_simplexInfo);
 }

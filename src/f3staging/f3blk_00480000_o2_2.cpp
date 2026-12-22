@@ -164,7 +164,7 @@ struct S0049add0_Box {
     void FUN_0049a1c0();
 };
 struct S0049add0_Heap {
-    void FUN_0086ba60(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern S0049add0_Heap DAT_01090a78;
 
@@ -185,15 +185,15 @@ struct S0049add0_Owner {
     int unk34;
     int unk38;
     S0049add0_List unk3C;
-    S0049add0_Form* FUN_004941a0(void* object);
-    void FUN_00495b90(int a, int b);
-    void FUN_00493d10();
-    bool FUN_0049add0(void* object, const S0049add0_Point* position, const S0049add0_Matrix* rotation);
+    S0049add0_Form* TESWaterSystem_GetWaterGeometry(void* object);
+    void TESWaterSystem_DisableWaterSystem(int a, int b);
+    void TESWaterSystem_ResetStencilBitRefs();
+    bool TESWaterSystem_RemovePlaceableWater(void* object, const S0049add0_Point* position, const S0049add0_Matrix* rotation);
 };
 
 // pdb: TESWaterSystem::RemovePlaceableWater | TESWater.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apWaterRef, arPosition, arRotation
-bool S0049add0_Owner::FUN_0049add0(void* object, const S0049add0_Point* position, const S0049add0_Matrix* rotation) {
+bool S0049add0_Owner::TESWaterSystem_RemovePlaceableWater(void* object, const S0049add0_Point* position, const S0049add0_Matrix* rotation) {
     if (DAT_00f4cf80 && DAT_0106fdcc) {
         S0049add0_Point dir(0.0f, 0.0f, 1.0f);
         S0049add0_Point pos = DAT_0108ec68;
@@ -218,7 +218,7 @@ bool S0049add0_Owner::FUN_0049add0(void* object, const S0049add0_Point* position
                             {
                             if (item == object) {
                                 box->unk24.FUN_00496910(sub);
-                                S0049add0_Form* form = FUN_004941a0(item);
+                                S0049add0_Form* form = TESWaterSystem_GetWaterGeometry(item);
                                 if (form) {
                                     S0049add0_State* state = form->FUN_00826590(3);
                                     state->unk13C.Clear();
@@ -229,11 +229,11 @@ bool S0049add0_Owner::FUN_0049add0(void* object, const S0049add0_Point* position
                                 if (box->unk24.count == 0) {
                                     unk3C.FUN_00496910(node);
                                     box->FUN_0049a1c0();
-                                    DAT_01090a78.FUN_0086ba60(box);
+                                    DAT_01090a78.MemoryManager_Deallocate(box);
                                 }
                                 if (unk3C.count == 0)
-                                    FUN_00495b90(1, 0);
-                                FUN_00493d10();
+                                    TESWaterSystem_DisableWaterSystem(1, 0);
+                                TESWaterSystem_ResetStencilBitRefs();
                                 return true;
                             }
                             }
@@ -263,8 +263,8 @@ namespace fn_00481490 {
 
 struct InvHeap
 {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* memory);
 };
 
 inline InvHeap* GetHeap() { return reinterpret_cast<InvHeap*>(&g_heap_00481490); }
@@ -278,12 +278,12 @@ struct ExtraDataList
     unsigned int presence[5];
     bool IsEmpty() { return !m_data; }
     bool ExtraDataList_GetCanNotWear();
-    TESObjectREFR* FUN_0040bd70();
+    TESObjectREFR* ExtraDataList_GetReferencePointer();
     bool ExtraDataList_GetWorn(bool abLeft);
-    void FUN_0040b5e0(bool abWorn, bool abWornLeft);
+    void ExtraDataList_SetWorn(bool abWorn, bool abWornLeft);
     unsigned int BaseExtraList_ItemsInList();
-    char FUN_0040e260();
-    void FUN_0040e1b0(unsigned char aucHotKey);
+    char ExtraDataList_GetHotKey();
+    void ExtraDataList_SetHotKey(unsigned char aucHotKey);
     short FUN_0040ac80();
     void ExtraDataList_SetCount(unsigned short ausCount);
     bool ExtraDataList_CompareListForContainer(ExtraDataList* apOther, bool abFlag);
@@ -298,12 +298,12 @@ template <class T> struct BSSimpleList
     BSSimpleList<T>* GetNext() { return next; }
     void FUN_006c8220();
     ~BSSimpleList() { FUN_006c8220(); }
-    void FUN_00421610(const T& apItem);
-    static void* operator new(unsigned int size) { return GetHeap()->FUN_0086b930(size); }
-    static void operator delete(void* memory) { GetHeap()->FUN_0086ba60(memory); }
+    void BSSimpleList_Remove(const T& apItem);
+    static void* operator new(unsigned int size) { return GetHeap()->MemoryManager_Allocate(size); }
+    static void operator delete(void* memory) { GetHeap()->MemoryManager_Deallocate(memory); }
 };
 
-template <class T> inline void BSSimpleList<T>::FUN_00421610(const T& apItem)
+template <class T> inline void BSSimpleList<T>::BSSimpleList_Remove(const T& apItem)
 {
     if (!apItem || IsEmpty())
         return;
@@ -397,7 +397,7 @@ struct ItemChange
     int GetCount() { return count; }
     ExtraNode* GetExtraList() { return list; }
     int FUN_0047ce40(bool abWornIgnore);
-    void FUN_00424690(unsigned int auiFlags);
+    void QueuedModel_ScalarDeletingDestructor(unsigned int auiFlags);
 };
 
 typedef BSSimpleList<ItemChange*> ItemChangeNode;
@@ -622,7 +622,7 @@ public:
     unsigned int GetFormID() { return uiFormID; }
     LoadedRefData* pLoadedData;
     BaseProcess* pBaseProcess;
-    TESContainer* FUN_004e66c0();
+    TESContainer* TESObjectREFR_HasContainer();
     void* Get3D();
 };
 
@@ -728,9 +728,9 @@ public:
     unsigned int m_f1b0;
     void* pField1b4;
     BaseProcess* GetCurrentProcess() { return pBaseProcess; }
-    void FUN_004ed800();
+    void TESObjectREFR_RemoveWeapon();
     void FUN_00c24b70();
-    void FUN_00701b40(void* apNode);
+    void Actor_InitLightingPropertyPtr(void* apNode);
 };
 
 struct TaskQueueInterface
@@ -738,8 +738,8 @@ struct TaskQueueInterface
     void FUN_006f2f20(Actor* apActor, TESForm* apWeapon);
 };
 
-TESBipedModelForm* FUN_00451da0(TESForm* apObject);
-bool FUN_00724400();
+TESBipedModelForm* TESBipedModelForm_GetFormAsBipedModel(TESForm* apObject);
+bool AILinearTaskThreadManager_ShouldQueue3DTask();
 
 struct InventoryChanges
 {
@@ -747,7 +747,7 @@ struct InventoryChanges
     TESObjectREFR* ref;
     float fcontainerweight;
     float fpreviousContainerWeight;
-    TESContainer* GetOriginalContainer() { return ref ? ref->FUN_004e66c0() : 0; }
+    TESContainer* GetOriginalContainer() { return ref ? ref->TESObjectREFR_HasContainer() : 0; }
     void ResetCachedWeights()
     {
         fpreviousContainerWeight = fcontainerweight;
@@ -780,7 +780,7 @@ struct InventoryChanges
                 while (node)
                 {
                     ExtraDataList* pextra = node->item;
-                    if (pextra && pextra->FUN_0040bd70() && pextra->FUN_0040bd70()->GetFormID() == aId)
+                    if (pextra && pextra->ExtraDataList_GetReferencePointer() && pextra->ExtraDataList_GetReferencePointer()->GetFormID() == aId)
                         return pchange;
                     node = node->next;
                 }
@@ -820,7 +820,7 @@ bool InventoryChanges::InventoryChanges_RemoveWorn(bool* abRemoved, TESForm* apO
         if (pExtra->ExtraDataList_GetWorn(ableft) && (!apExtra || apExtra == pExtra))
         {
             ItemChange* pitem = 0;
-            TESBipedModelForm* pmodel = FUN_00451da0(apObject);
+            TESBipedModelForm* pmodel = TESBipedModelForm_GetFormAsBipedModel(apObject);
             if (apActor && apActor->GetCurrentProcess())
             {
                 switch (apObject->GetFormType())
@@ -836,11 +836,11 @@ bool InventoryChanges::InventoryChanges_RemoveWorn(bool* abRemoved, TESForm* apO
                         {
                             if (apActor == (Actor*)g_player_00481490)
                                 ((Actor*)g_player_00481490)->pField1b4 = 0;
-                            if (FUN_00724400())
+                            if (AILinearTaskThreadManager_ShouldQueue3DTask())
                                 ((TaskQueueInterface*)g_taskQueue_00481490)->FUN_006f2f20(apActor, pitem->form);
                             else
                             {
-                                apActor->FUN_004ed800();
+                                apActor->TESObjectREFR_RemoveWeapon();
                                 apActor->GetCurrentProcess()->SetWeapon(0, 0);
                             }
                         }
@@ -865,17 +865,17 @@ bool InventoryChanges::InventoryChanges_RemoveWorn(bool* abRemoved, TESForm* apO
                     break;
                 }
             }
-            pExtra->FUN_0040b5e0(false, ableft);
+            pExtra->ExtraDataList_SetWorn(false, ableft);
             if (pExtra->BaseExtraList_ItemsInList() <= 1)
             {
-                if (pExtra->FUN_0040e260() >= 0)
+                if (pExtra->ExtraDataList_GetHotKey() >= 0)
                     pExtra->ExtraDataList_SetCount(pchangeItem->GetCount() - pchangeItem->FUN_0047ce40(false));
                 else
                     pExtra->ExtraDataList_SetCount(0);
             }
             if (pExtra->IsEmpty())
             {
-                pchangeItem->list->FUN_00421610(pExtra);
+                pchangeItem->list->BSSimpleList_Remove(pExtra);
                 delete pExtra;
                 pExtra = 0;
                 bExtraGood = false;
@@ -896,15 +896,15 @@ bool InventoryChanges::InventoryChanges_RemoveWorn(bool* abRemoved, TESForm* apO
                     else
                     {
                         pCurrent->ExtraDataList_SetCount(pCurrent->FUN_0040ac80() + aiNumber);
-                        if (pExtra->FUN_0040e260() >= 0)
-                            pCurrent->FUN_0040e1b0(pExtra->FUN_0040e260());
+                        if (pExtra->ExtraDataList_GetHotKey() >= 0)
+                            pCurrent->ExtraDataList_SetHotKey(pExtra->ExtraDataList_GetHotKey());
                         if (pCurrent->IsEmpty())
                         {
-                            pchangeItem->list->FUN_00421610(pCurrent);
+                            pchangeItem->list->BSSimpleList_Remove(pCurrent);
                             delete pCurrent;
                         }
                         else
-                            pchangeItem->list->FUN_00421610(pExtra);
+                            pchangeItem->list->BSSimpleList_Remove(pExtra);
                         delete pExtra;
                         pExtra = 0;
                         bExtraGood = false;
@@ -930,14 +930,14 @@ bool InventoryChanges::InventoryChanges_RemoveWorn(bool* abRemoved, TESForm* apO
     if (pchangeItem && pchangeItem->list && pchangeItem->list->IsEmpty() &&
         (!pchangeItem->GetCount() || iorgCount == pchangeItem->GetCount()))
     {
-        objList->FUN_00421610(pchangeItem);
-        pchangeItem->FUN_00424690(1);
+        objList->BSSimpleList_Remove(pchangeItem);
+        pchangeItem->QueuedModel_ScalarDeletingDestructor(1);
         return false;
     }
     else if (pchangeItem->GetCount() < 0 && pchangeItem->GetExtraList())
         pchangeItem->GetExtraList()->FUN_006c8220();
     if (apActor)
-        apActor->FUN_00701b40(apActor->Get3D());
+        apActor->Actor_InitLightingPropertyPtr(apActor->Get3D());
     return bExtraGood;
 }
 

@@ -7,13 +7,13 @@ struct Container
 };
 struct Owner
 {
-    int FUN_00d6a910(Container* container);
+    int hkpContactPointViewer_worldRemovedCallback(Container* container);
 };
 // Passes a pointer to this+8 (or null when this equals 0x20) to container->ClearValue and returns its result.
 // @fnv 0x00d6a910
 // pdb: hkpContactPointViewer::worldRemovedCallback | hkpContactPointViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: w
-int Owner::FUN_00d6a910(Container* container)
+int Owner::hkpContactPointViewer_worldRemovedCallback(Container* container)
 {
     void* value;
     if ((char*)this - 0x20)
@@ -24,7 +24,7 @@ int Owner::FUN_00d6a910(Container* container)
 }
 
 extern int DAT_01269028;
-void FUN_00d6ad00();
+void hkDebugDisplayProcess_create();
 
 extern int DAT_01269028;
 
@@ -290,7 +290,7 @@ struct SpawnedObject
 
 // Allocates a 0x38-byte object from the holder's allocator, sets its size, calls Init(arg), and returns the result plus 8 or 0.
 // @fnv 0x00d6ad00
-int FUN_00d6ad00(int arg)
+int hkDebugDisplayProcess_create(int arg)
 {
     AllocHolder* pAllocHolder = FUN_00c85750();
     AllocatorIface* pAllocator = pAllocHolder->m_pAllocator;

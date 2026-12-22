@@ -55,9 +55,9 @@ struct Geometry {
     Vec4* unk60; Vec4* unk64; Vec4* unk68;
     unsigned unk6c;
     void FUN_00a7e0c0(const Vec4*,Support*);
-    void FUN_00a7e220(const Support*);
-    void FUN_00a7e6e0(const Vec4*,const Vec4*,Support*,float*);
-    int FUN_00a7e7f0(Result*,int*);
+    void hkpConvexPenetrationUtil_addPointToSimplex(const Support*);
+    void hkpConvexPenetrationUtil_findBestProjection(const Vec4*,const Vec4*,Support*,float*);
+    int hkpConvexPenetrationUtil_builtTetrahedron(Result*,int*);
 };
 __forceinline void Perpendicular(const Vec4& edge, Vec4& perp) {
     int idx=0, other=1, sel=2;
@@ -70,7 +70,7 @@ __forceinline void Perpendicular(const Vec4& edge, Vec4& perp) {
 }
 // pdb: hkpConvexPenetrationUtil::builtTetrahedron | hkpConvexPenetrationUtil.obj | fnv360_0822_retail, objrun, medium
 // pdb params: output, gjkStatus
-int Geometry::FUN_00a7e7f0(Result* result,int* status) {
+int Geometry::hkpConvexPenetrationUtil_builtTetrahedron(Result* result,int* status) {
     Vec4* point;
     int best=-1;
     Vec4 normal, direction;
@@ -151,7 +151,7 @@ stage0: {
     if(lv<=unk50)
         direction=*reinterpret_cast<const Vec4*>(&DAT_010f3380);
     FUN_00a7e0c0(&direction,&support);
-    FUN_00a7e220(&support);
+    hkpConvexPenetrationUtil_addPointToSimplex(&support);
     float nextLen=unk68[0].Length2();
     if(nextLen<=unk50)
         goto outPoint;
@@ -171,10 +171,10 @@ pointSupport: {
     delta2.SetSub(support2.c,unk68[0]);
     float distance2=delta2.Length2Copy();
     if(distance>=distance2) {
-        FUN_00a7e220(&support);
+        hkpConvexPenetrationUtil_addPointToSimplex(&support);
         goto stage2;
     }
-    FUN_00a7e220(&support2);
+    hkpConvexPenetrationUtil_addPointToSimplex(&support2);
     goto stage2;
 }
 lineSupport: {
@@ -186,23 +186,23 @@ lineSupport: {
     perp.Normalize();
     second.NormalizeFloat();
     float d1,d2;
-    FUN_00a7e6e0(&perp,unk68,&support2,&d1);
-    FUN_00a7e6e0(&second,unk68,&support,&d2);
+    hkpConvexPenetrationUtil_findBestProjection(&perp,unk68,&support2,&d1);
+    hkpConvexPenetrationUtil_findBestProjection(&second,unk68,&support,&d2);
     if(d1>d2) {
-        FUN_00a7e220(&support2);
+        hkpConvexPenetrationUtil_addPointToSimplex(&support2);
         goto stage3;
     }
-    FUN_00a7e220(&support);
+    hkpConvexPenetrationUtil_addPointToSimplex(&support);
     goto stage3;
 }
 triangleSupport: {
     best=3;
     normal.NormalizeDirect();
     float distance;
-    FUN_00a7e6e0(&normal,unk68,&support2,&distance);
+    hkpConvexPenetrationUtil_findBestProjection(&normal,unk68,&support2,&distance);
     if(distance<unk40)
         goto outTriangle;
-    FUN_00a7e220(&support2);
+    hkpConvexPenetrationUtil_addPointToSimplex(&support2);
     goto stage4;
 }
 outPoint: {

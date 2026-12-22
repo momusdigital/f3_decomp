@@ -21,8 +21,8 @@ struct BSFadeNode
 extern void* DAT_010bd8b4;
 
 // @fnv 0x00c1fbf0
-// Proposed name (inferred, medium confidence): NiPSysCylinderEmitter::CreateObject
-void* __cdecl FUN_00c1fbf0()
+// name: inferred, medium confidence: NiPSysCylinderEmitter::CreateObject
+void* __cdecl NiPSysCylinderEmitter_CreateObject()
 {
     BSFadeNode* pFadeNode = (BSFadeNode*)BSFadeNode::operator new(0x60);
     if (pFadeNode)
@@ -60,7 +60,7 @@ struct CloningProcess
 struct FUN_00c1fba0_shell : BSFadeNode
 {
     BSFadeNode* CloneFadeNode(CloningProcess&);
-    void FUN_00c31b10(BSFadeNode*, CloningProcess*);
+    void NiPSysVolumeEmitter_CopyMembers(BSFadeNode*, CloningProcess*);
 };
 // @fnv 0x00c1fba0
 // pdb: NiPSysCylinderEmitter::CreateClone | NiPSysCylinderEmitter.obj | fnv360_0822_retail, objrun_prop, low
@@ -79,7 +79,7 @@ BSFadeNode* FUN_00c1fba0_shell::CloneFadeNode(CloningProcess& kCloning)
     {
         pkObject = 0;
     }
-    FUN_00c31b10(pkObject, &kCloning);
+    NiPSysVolumeEmitter_CopyMembers(pkObject, &kCloning);
     *(float*)((char*)pkObject + 0x58) = *(float*)((char*)this + 0x58);
     *(float*)((char*)pkObject + 0x5c) = *(float*)((char*)this + 0x5c);
     return pkObject;
@@ -99,9 +99,9 @@ struct StrArr
 
 extern void* g_01202508;
 
-void __stdcall FUN_00c31db0(StrArr*);
-char* __cdecl _FUN_00a7d330(void*);
-char* __cdecl FUN_00a7d550(char const*, float);
+void __stdcall NiPSysVolumeEmitter_GetViewerStrings(StrArr*);
+char* __cdecl NiGetViewerString_4(void*);
+char* __cdecl NiGetViewerString_8(char const*, float);
 
 struct FUN_00c1fd00_shell
 {
@@ -117,21 +117,21 @@ struct FUN_00c1fd00_shell
 // pdb params: pkStrings
 void FUN_00c1fd00_shell::AppendShapeParams(StrArr* pkStrings)
 {
-    FUN_00c31db0(pkStrings);
+    NiPSysVolumeEmitter_GetViewerStrings(pkStrings);
 
-    char* string = _FUN_00a7d330(g_01202508);
+    char* string = NiGetViewerString_4(g_01202508);
     unsigned int index = pkStrings->_size;
     if (!(index < pkStrings->_capacity))
         pkStrings->SetSize(index + pkStrings->_growth);
     pkStrings->SetAt(index, string);
 
-    string = FUN_00a7d550("Radius", m_fCylinderRadius);
+    string = NiGetViewerString_8("Radius", m_fCylinderRadius);
     index = pkStrings->_size;
     if (!(index < pkStrings->_capacity))
         pkStrings->SetSize(index + pkStrings->_growth);
     pkStrings->SetAt(index, string);
 
-    string = FUN_00a7d550("Height", m_fCylinderHeight);
+    string = NiGetViewerString_8("Height", m_fCylinderHeight);
     index = pkStrings->_size;
     if (!(index < pkStrings->_capacity))
         pkStrings->SetSize(index + pkStrings->_growth);
@@ -244,14 +244,15 @@ class NiPSysCylinderEmitterX
     float m_fCylinderRadius;
     float m_fCylinderHeight;
 
-    void FUN_00c1fa50(ThreeByThreeMatrix& kRotate, NiPoint3& kPosition, NiPoint3& kMotionVelocity);
+    void NiPSysCylinderEmitter_ComputeVolumeInitialPositionAndVelocity(ThreeByThreeMatrix& kRotate, NiPoint3& kPosition, NiPoint3& kMotionVelocity);
 };
 
 // Fills kPosition with a random point inside the cylinder and rotates both kPosition and kMotionVelocity by kRotate.
 // @fnv 0x00c1fa50
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysCylinderEmitter::ComputeVolumeInitialPositionAndVelocity | NiPSysCylinderEmitter.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: kEmitterToPSys, kPosition, kVelocity
-void NiPSysCylinderEmitterX::FUN_00c1fa50(ThreeByThreeMatrix& kRotate, NiPoint3& kPosition, NiPoint3& kMotionVelocity)
+void NiPSysCylinderEmitterX::NiPSysCylinderEmitter_ComputeVolumeInitialPositionAndVelocity(ThreeByThreeMatrix& kRotate, NiPoint3& kPosition, NiPoint3& kMotionVelocity)
 {
     float fRadius = m_fCylinderRadius * RandomFloat0To1();
     float fAngleDifference = NI_TWO_PI_F * RandomFloat0To1();

@@ -12,15 +12,16 @@ struct NiPSysData
 struct NiMeshPSysData : NiPSysData
 {
     void __thiscall FUN_00c309d0();
-    void* __thiscall FUN_00c30bd0(unsigned int);
+    void* __thiscall BSBatchRenderer_ScalarDeletingDestructor(unsigned int);
 };
 
 void __cdecl operator delete(void* p, unsigned int size);
 
 // Calls FUN_00c309d0, then deletes this with size 0x98 when bit 0 of flags is set, and returns this.
 // @fnv 0x00c30bd0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSBatchRenderer::`scalar deleting destructor' | BSBatchRenderer.obj | fnv360_0822_debug, caller_sim, low
-void* __thiscall NiMeshPSysData::FUN_00c30bd0(unsigned int flags)
+void* __thiscall NiMeshPSysData::BSBatchRenderer_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00c309d0();
     if (flags & 1)
@@ -150,13 +151,14 @@ struct NiNodeHelper
 };
 struct FUN_00c30940_shell
 {
-    bool __thiscall FUN_00c30940(NiStream&);
+    bool __thiscall NiMeshPSysData_RegisterStreamables(NiStream&);
 };
 // Registers the streamables of this object and of the NiNodeHelper stored at offset 0x7c, returning false if the first registration fails.
 // @fnv 0x00c30940
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMeshPSysData::RegisterStreamables | NiMeshPSysData.obj | fnv360_0721_retail, objrun_prop, low
 // pdb params: kStream
-bool FUN_00c30940_shell::FUN_00c30940(NiStream& kStream)
+bool FUN_00c30940_shell::NiMeshPSysData_RegisterStreamables(NiStream& kStream)
 {
     if (!((NiPSysData_Helper*)this)->RegisterStreamables(kStream))
         return false;
@@ -180,15 +182,16 @@ struct S_00c30a90
     unsigned short us78;
     unsigned short us7a;
     FakeNode00c30a90* sp;
-    void __thiscall FUN_00c30a90();
+    void __thiscall NiMeshPSysData_ResolveAddedParticles();
 };
 struct BaseCall00c30a90
 {
-    void __thiscall FUN_00c24d20();
+    void __thiscall NiPSysData_ResolveAddedParticles();
 };
 // @fnv 0x00c30a90
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMeshPSysData::ResolveAddedParticles | NiMeshPSysData.obj | fnv360_0822_retail, objrun_prop, low, conflict (skyrim: NiMeshPSysData::SetActiveVertexCount)
-void __thiscall S_00c30a90::FUN_00c30a90()
+void __thiscall S_00c30a90::NiMeshPSysData_ResolveAddedParticles()
 {
     unsigned short us;
     NiAVObject* pkMesh;
@@ -198,7 +201,7 @@ void __thiscall S_00c30a90::FUN_00c30a90()
         if (pkMesh)
             pkMesh->m_uiObjectFlags &= ~1;
     }
-    ((BaseCall00c30a90*)this)->FUN_00c24d20();
+    ((BaseCall00c30a90*)this)->NiPSysData_ResolveAddedParticles();
 }
 
 struct NiObject;
@@ -209,7 +212,7 @@ struct BSFadeNode
 };
 struct Hc00
 {
-    NiMeshPSysData* __thiscall FUN_00c30c00();
+    NiMeshPSysData* __thiscall NiMeshPSysData_Constructor();
 };
 struct Hae0
 {
@@ -217,16 +220,17 @@ struct Hae0
 };
 struct Holder_00c30c50
 {
-    NiObject* __thiscall FUN_00c30c50(CloningProcess&);
+    NiObject* __thiscall NiMeshPSysData_CreateClone(CloningProcess&);
 };
 // @fnv 0x00c30c50
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMeshPSysData::CreateClone | NiMeshPSysData.obj | tesv_win, caller_sim, low
-NiObject* __thiscall Holder_00c30c50::FUN_00c30c50(CloningProcess& kCloning)
+NiObject* __thiscall Holder_00c30c50::NiMeshPSysData_CreateClone(CloningProcess& kCloning)
 {
     NiMeshPSysData* pkObject;
     void* pMemory = BSFadeNode::operator new(0x98);
     if (pMemory)
-        pkObject = ((Hc00*)pMemory)->FUN_00c30c00();
+        pkObject = ((Hc00*)pMemory)->NiMeshPSysData_Constructor();
     else
         pkObject = 0;
     ((Hae0*)this)->CloneTo(pkObject, kCloning);
@@ -275,13 +279,14 @@ struct NiMeshPSysData_00c30920 : NiObject
 {
     char _pad[0x7c - 4];
     NiNode_00c30920* m_pMeshNode;
-    void __thiscall FUN_00c30920(CloningProcess& kCloning);
+    void __thiscall bhkExtraData_ProcessClone(CloningProcess& kCloning);
 };
 
 // @fnv 0x00c30920
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkExtraData::ProcessClone | bhkExtraData.obj | fnv360_0822_debug, caller_sim, low, conflict (skyrim: NiMeshPSysData::ProcessClone)
 // pdb params: arCloneData
-void NiMeshPSysData_00c30920::FUN_00c30920(CloningProcess& kCloning)
+void NiMeshPSysData_00c30920::bhkExtraData_ProcessClone(CloningProcess& kCloning)
 {
     NiObject::ProcessClone(kCloning);
     m_pMeshNode->ProcessClone(kCloning);
@@ -329,7 +334,7 @@ NiMeshPSysData* __cdecl CreateNiMeshPSysData()
 {
     void* object = A51BF0Base::operator new(0x98);
     if (object)
-        return static_cast<Hc00*>(object)->FUN_00c30c00();
+        return static_cast<Hc00*>(object)->NiMeshPSysData_Constructor();
     return 0;
 }
 
@@ -1149,13 +1154,14 @@ struct NiMeshPSysDataSI : NiPSysData_StandIn
     NiNodeSI* m_pMeshNode;
 
     void ReleaseSlotRef(unsigned int uiGeneration, NiAVObjectPtrSI spParticle);
-    void FUN_00c30e80(unsigned short usParticle);
+    void NiMeshPSysData_RemoveParticle(unsigned short usParticle);
 };
 
 // @fnv 0x00c30e80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMeshPSysData::RemoveParticle | NiMeshPSysData.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: usParticle
-void NiMeshPSysDataSI::FUN_00c30e80(unsigned short usParticleIndex)
+void NiMeshPSysDataSI::NiMeshPSysData_RemoveParticle(unsigned short usParticleIndex)
 {
     unsigned short usLastParticle = m_usActive - 1;
     unsigned short usParticleGeneration = m_pkParticleInfo[usParticleIndex].m_usFirstValue;
@@ -1211,7 +1217,7 @@ template <class T> struct NiTObjectArray : NiTArray436<T>
     {
         return reinterpret_cast<Heap436*>(&DAT_011f6238)->FUN_00aa3e40(size);
     }
-    void FUN_0060bef0(unsigned size);
+    void NiTArray_SetSize(unsigned size);
 };
 typedef NiTObjectArray<NiPointer<NiAVObject> > Array436;
 struct OuterArray436
@@ -1229,8 +1235,8 @@ struct OuterArray436
             --valid;
         return result;
     }
-    void FUN_00a90180(unsigned size);
-    void FUN_00ba3aa0(unsigned index, Array436*& value);
+    void NiTArray_SetSize_2(unsigned size);
+    void NiTArray_SetAt(unsigned index, Array436*& value);
 };
 struct Owner436
 {
@@ -1285,12 +1291,12 @@ void Owner436::ResizeChildren(unsigned count)
     }
     else if (count > previous)
     {
-        children.FUN_00a90180(count);
+        children.NiTArray_SetSize_2(count);
         for (unsigned i = previous; i < count; ++i)
         {
             Array436* result = new Array436;
-            result->FUN_0060bef0(arraySize);
-            children.FUN_00ba3aa0(i, result);
+            result->NiTArray_SetSize(arraySize);
+            children.NiTArray_SetAt(i, result);
         }
     }
 }

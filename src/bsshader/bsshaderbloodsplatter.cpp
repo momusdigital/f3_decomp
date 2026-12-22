@@ -64,7 +64,7 @@ bool BSShaderBloodSplatter::ConfigureShaderPass()
         NiPointer<BeamStage> stage;
         BeamStage::CreateNewStage(stage);
         ConfigureBeamStage(stage, i, 3, 2, true);
-        stage->FUN_00e7def0(1);
+        stage->NiD3DTextureStage_SetFilterMode(1);
         spRenderPass[0].m_pObject->FUN_00e802b0(spRenderPass[0].m_pObject->m_uiStageMask, stage);
     }
     spRenderPass[0].m_pObject->SetRenderState(27, 1, true);
@@ -83,7 +83,7 @@ bool BSShaderBloodSplatter::ConfigureShaderPass()
         NiPointer<BeamStage> stage;
         BeamStage::CreateNewStage(stage);
         ConfigureBeamStage(stage, i, 3, 2, true);
-        stage->FUN_00e7def0(1);
+        stage->NiD3DTextureStage_SetFilterMode(1);
         spRenderPass[1].m_pObject->FUN_00e802b0(spRenderPass[1].m_pObject->m_uiStageMask, stage);
     }
     spRenderPass[1].m_pObject->SetRenderState(27, 1, true);
@@ -486,12 +486,12 @@ struct PassRef
     unsigned int unk5c;
     unsigned int unk60;
     unsigned int refs;
-    void FUN_00e80190();
+    void NiPointer_OperatorAssign();
     void Release()
     {
         --refs;
         if (!refs)
-            FUN_00e80190();
+            NiPointer_OperatorAssign();
     }
 };
 struct RefView
@@ -660,7 +660,7 @@ struct FUN_00b80b30_arg
 
 struct FUN_00b80b30_mgr
 {
-    void* FUN_00ba3780();
+    void* ImageSpaceTexture_GetTexture();
 };
 
 extern FUN_00b80b30_mgr DAT_012005a4;
@@ -794,9 +794,9 @@ void FUN_00b80b30_cls::InitPassItems(FUN_00b80b30_arg* apArg)
         void* value0 = sub->v51();
         pFirstItem->ApplyPairToState(value0);
         FUN_00b80b30_item* pSecondItem = pass->m_ppItems[1];
-        if (DAT_012005a4.FUN_00ba3780())
+        if (DAT_012005a4.ImageSpaceTexture_GetTexture())
         {
-            pSecondItem->m_u08 = (unsigned int)DAT_012005a4.FUN_00ba3780();
+            pSecondItem->m_u08 = (unsigned int)DAT_012005a4.ImageSpaceTexture_GetTexture();
         }
         else
         {
@@ -879,7 +879,7 @@ struct GeomStub
 extern GeomStub** DAT_011f91e0;
 struct RendererStub
 {
-    void FUN_00e6fbb0(WorldTransform*, int);
+    void NiDX9Renderer_SetModelTransform(WorldTransform*, int);
 };
 struct EffectObject
 {
@@ -982,7 +982,7 @@ void BloodShader::ApplyBloodShader(RenderInput* input)
         bound = &DAT_011f4288;
     void* data = geom->mesh->data;
     void* properties = geom->properties;
-    renderer->FUN_00e6fbb0(transform, 0);
+    renderer->NiDX9Renderer_SetModelTransform(transform, 0);
     float value = *input->object->value * input->object->scale;
     *(float*)&DAT_011fedb4 = value * DAT_011ad878;
     if (DAT_011f91e4 == 0x2f0)

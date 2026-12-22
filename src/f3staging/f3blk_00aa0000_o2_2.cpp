@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00ab46c0
+// name: medium confidence, the symbol link and a separate reading agree
 extern CRITICAL_SECTION DAT_0116daf4;
 namespace f3m_00ab46c0 {
 
@@ -51,7 +52,7 @@ template <class T> class SmartPtr5b
             m_pObject->DecRefCount();
     }
 
-    SmartPtr5b& FUN_006e5cc0(const SmartPtr5b& rhs)
+    SmartPtr5b& NiPointer_OperatorAssign(const SmartPtr5b& rhs)
     {
         if (m_pObject != rhs.m_pObject)
         {
@@ -99,7 +100,7 @@ struct List5b
     void FUN_00827100(const SmartPtr5b<RefObj5b>& element)
     {
         ListItem5b* node = m_kItemCount.FUN_00423640();
-        node->m_element.FUN_006e5cc0(element);
+        node->m_element.NiPointer_OperatorAssign(element);
         node->m_pNext = 0;
         node->m_pListObject = m_pTail;
         if (m_pTail)
@@ -110,8 +111,8 @@ struct List5b
         ++m_kItemCount.count;
     }
 
-    SmartPtr5b<RefObj5b> FUN_00469c50();
-    SmartPtr5b<RefObj5b> FUN_0058b9a0();
+    SmartPtr5b<RefObj5b> NiTPointerListBase_RemoveHead();
+    SmartPtr5b<RefObj5b> NiTPointerListBase_RemoveTail();
     void FUN_00ad3d80(ListItem5b* node);
     SmartPtr5b<RefObj5b> FUN_00ab43e0(ListItem5b*& pos)
     {
@@ -119,12 +120,12 @@ struct List5b
         if (node == m_pHead)
         {
             pos = node->m_pNext;
-            return FUN_00469c50();
+            return NiTPointerListBase_RemoveHead();
         }
         if (node == m_pTail)
         {
             pos = 0;
-            return FUN_0058b9a0();
+            return NiTPointerListBase_RemoveTail();
         }
         ListItem5b* prev = node->m_pListObject;
         ListItem5b* next = node->m_pNext;
@@ -162,13 +163,13 @@ struct Owner5b
     int unk4c;
     List5b m_list50;
     List5b m_list5c;
-    void FUN_00ab46c0(RefObj5b* p);
+    void BSPortalGraph_AttachAlwaysRenderChild(RefObj5b* p);
 };
 
 // @fnv 0x00c5b1c0
 // pdb: BSPortalGraph::AttachAlwaysRenderChild | BSPortalGraph.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: pkChild
-void Owner5b::FUN_00ab46c0(RefObj5b* p)
+void Owner5b::BSPortalGraph_AttachAlwaysRenderChild(RefObj5b* p)
 {
     if (!p)
         return;
@@ -260,12 +261,12 @@ struct ArrayC5BB
     unsigned int field_00;
     PtrC5BB* field_04;
     unsigned short field_08, field_0a, field_0c, field_0e;
-    PtrC5BB FUN_00ab3dd0(unsigned int index);
+    PtrC5BB NiTArray_RemoveAtAndFill(unsigned int index);
 };
 // Adapted from FNV reference 138670: array swap-removal with owning pointers.
 // pdb: NiTArray<NiPointer<NiAVObject>,NiTNewInterface<NiPointer<NiAVObject> > >::RemoveAtAndFill | BSPortalGraph.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: uiIndex
-PtrC5BB ArrayC5BB::FUN_00ab3dd0(unsigned int index)
+PtrC5BB ArrayC5BB::NiTArray_RemoveAtAndFill(unsigned int index)
 {
     if (index >= field_0a)
         return PtrC5BB();
@@ -286,7 +287,7 @@ struct Setting56 {
     union {int integer;unsigned int unsignedValue;float real;const char* text;} value;
     const char* type;
 };
-int __cdecl FUN_00a9d930(const char*);
+int __cdecl Setting_GetType(const char*);
 void __cdecl INISettingCollection_MainKey(const Setting56*,char*);
 void __cdecl INISettingCollection_SubKey(const Setting56*,char*);
 void __cdecl FUN_0061dbe0(unsigned int,unsigned int*,unsigned int*,unsigned int*,unsigned int*);
@@ -299,17 +300,17 @@ public:
     virtual void Close();
     char filename[260];
     void* handle;
-    bool FUN_00aa7510(const Setting56* setting);
+    bool INISettingCollection_WriteSetting(const Setting56* setting);
 };
 // pdb: INISettingCollection::WriteSetting | XINISetting_Xenon.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arSetting
-bool ProfileWriter56::FUN_00aa7510(const Setting56* setting) {
+bool ProfileWriter56::INISettingCollection_WriteSetting(const Setting56* setting) {
     bool result=false;
     if(setting->type) {
         bool opened=(handle==0);
         if(opened)Open(true);
         if(handle) {
-            int type=FUN_00a9d930(setting->type);
+            int type=Setting_GetType(setting->type);
             char section[64],key[64],buffer[256];
             INISettingCollection_MainKey(setting,section);
             INISettingCollection_SubKey(setting,key);
@@ -382,7 +383,7 @@ struct RefCounted_00aae7a0 {
 
 // pdb: BSParticleSystemManager::SetAt | BSParticleSystemManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: i, pkChild, aspAVObject
-void __stdcall FUN_00aae7a0(unsigned int param1, unsigned int param2, int* param3) {
+void __stdcall BSParticleSystemManager_SetAt_2(unsigned int param1, unsigned int param2, int* param3) {
     RefCounted_00aae7a0* object = (RefCounted_00aae7a0*)*param3;
     if (object != 0) {
         LONG count = InterlockedDecrement((volatile LONG*)((char*)object + 4));
@@ -410,11 +411,11 @@ struct Primitive {
     int unk04, unk08;
     Vec3 center;
     Vec3 radii;
-    bool FUN_00aa1540(Vec3 point);
+    bool BSMultiBoundAABB_FastPointWithin(Vec3 point);
 };
 // pdb: BSMultiBoundAABB::FastPointWithin | BSMultiBoundAABB.obj | fnv360_0822_retail, objrun, medium
 // pdb params: kpoint
-bool Primitive::FUN_00aa1540(Vec3 point)
+bool Primitive::BSMultiBoundAABB_FastPointWithin(Vec3 point)
 {
     Vec3 delta = point-center;
     return !(Abs(delta.x)-radii.x > (double)0.01f) &&
@@ -449,11 +450,11 @@ struct Pool {
     Node* freeHead;
     int freeCount;
     void FUN_00aa3000();
-    void FUN_00aa3170(Node* node);
+    void LockFreeMap_LockFreeMapInterface_DeleteNode(Node* node);
 };
 // pdb: LockFreeMap<__int64,NiPointer<BSTask<__int64> > >::LockFreeMapInterface::DeleteNode | IOManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apNode
-void Pool::FUN_00aa3170(Node* node)
+void Pool::LockFreeMap_LockFreeMapInterface_DeleteNode(Node* node)
 {
     if (node->obj) {
         node->obj->DecRef();
@@ -474,10 +475,10 @@ extern char* DAT_00e207a8;
 extern char DAT_01091f04;
 namespace f3m_00aab350 {
 namespace f3m_00aab350 {
-char* __cdecl FUN_008242a0(const char* s);
+char* __cdecl NiGlobalStringTable_AddString(const char* s);
 struct FixedString {
     char* handle;
-    FixedString(const char* s) { handle = FUN_008242a0(s); }
+    FixedString(const char* s) { handle = NiGlobalStringTable_AddString(s); }
     ~FixedString() {
         if (handle == DAT_00e207a8)
             return;
@@ -601,7 +602,7 @@ struct Obj {
 };
 // pdb: BSUtilities::GetObjectByName | BSUtilities.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: apScene, apName, bTestScenegraph
-Result* __cdecl FUN_00aab350(Obj* obj, const char* name, bool create)
+Result* __cdecl BSUtilities_GetObjectByName(Obj* obj, const char* name, bool create)
 {
     if (!obj || !name)
         return 0;
@@ -728,7 +729,7 @@ struct SArray5b
         return size;
     }
 
-    SPtr5b FUN_00ab3dd0(unsigned int uiIndex);
+    SPtr5b NiTArray_RemoveAtAndFill(unsigned int uiIndex);
 };
 
 struct Owner5b
@@ -790,7 +791,7 @@ void Owner5b::FUN_00ab3f40(RefObj5b* pkObj)
         if (pSceneObject && pSceneObject == pkObj)
         {
 
-            m_kArray.FUN_00ab3dd0(i);
+            m_kArray.NiTArray_RemoveAtAndFill(i);
 
             pSceneObject->SetBit(false, 1);
 
@@ -833,13 +834,13 @@ class FUN_00a32940_cls
     unsigned short unk08;
     unsigned short m_0a;
     unsigned short m_0c;
-    void FUN_00ab87c0(unsigned int idx, NiRefStubB5652** a2);
+    void NiTArray_SetAt_3(unsigned int idx, NiRefStubB5652** a2);
 };
 
 // @fnv 0x00a32940
 // pdb: NiTArray<NiPointer<NiAVObject>,NiTMallocInterface<NiPointer<NiAVObject> > >::SetAt | BSPSysArrayEmitter.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: uiIndex, element
-void FUN_00a32940_cls::FUN_00ab87c0(unsigned int uiIndex, NiRefStubB5652** apNewStub)
+void FUN_00a32940_cls::NiTArray_SetAt_3(unsigned int uiIndex, NiRefStubB5652** apNewStub)
 {
     static StaticKeyB5652 key(0);
     if (uiIndex >= m_0a)
@@ -965,8 +966,8 @@ struct PtrArray
     {
         return m_pBase[uiIndex];
     }
-    void FUN_005574c0(unsigned int size);
-    void FUN_00470f10(unsigned int index, const RefPtr& value) {
+    void NiTArray_SetSize(unsigned int size);
+    void NiTArray_SetAt_4(unsigned int index, const RefPtr& value) {
         static RefPtr empty;
         if (index >= m_usSize) {
             m_usSize = (unsigned short)(index + 1);
@@ -976,7 +977,7 @@ struct PtrArray
         } else if (m_pBase[index].m_pObject != empty.m_pObject) --m_usESize;
         m_pBase[index] = value;
     }
-    unsigned int FUN_0082e8d0(const RefPtr& value) {
+    unsigned int NiTArray_AddFirstEmpty(const RefPtr& value) {
         if (!value.m_pObject) return (unsigned int)-1;
         unsigned short index;
         for (index=0;index<m_usSize;++index) {
@@ -987,8 +988,8 @@ struct PtrArray
             }
         }
         unsigned int result=m_usSize;
-        if (result>=m_usMaxSize) FUN_005574c0(result+m_usGrowBy);
-        FUN_00470f10(result,value);
+        if (result>=m_usMaxSize) NiTArray_SetSize(result+m_usGrowBy);
+        NiTArray_SetAt_4(result,value);
         return result;
     }
 };
@@ -1031,7 +1032,7 @@ void Owner_c5b5f0::FUN_00ab48d0(RefObj* pkObj)
     if (!bFound)
     {
         RefPtr spNew = pkObj;
-        m_kArray.FUN_0082e8d0(spNew);
+        m_kArray.NiTArray_AddFirstEmpty(spNew);
     }
 }
 }
@@ -1128,13 +1129,13 @@ class FUN_00a32940_cls
     unsigned short unk08;
     unsigned short m_0a;
     unsigned short m_0c;
-    void FUN_00aaabd0(unsigned int idx, NiRefStubB5652** a2);
+    void NiTArray_SetAt(unsigned int idx, NiRefStubB5652** a2);
 };
 
 // @fnv 0x00a32940
 // pdb: NiTArray<NiPointer<NiRefObject>,NiTNewInterface<NiPointer<NiRefObject> > >::SetAt | NiObjectGarbage.obj | fnv360_0822_retail, call_seq, high
 // pdb params: uiIndex, element
-void FUN_00a32940_cls::FUN_00aaabd0(unsigned int uiIndex, NiRefStubB5652** apNewStub)
+void FUN_00a32940_cls::NiTArray_SetAt(unsigned int uiIndex, NiRefStubB5652** apNewStub)
 {
     static StaticKeyB5652 key(0);
     if (uiIndex >= m_0a)
@@ -1208,7 +1209,7 @@ class FUN_00a32940_cls
     unsigned short unk08;
     unsigned short m_0a;
     unsigned short m_0c;
-    void FUN_00abd4e0(unsigned int idx, NiRefStubB5652** a2);
+    void NiTArray_SetAt_2(unsigned int idx, NiRefStubB5652** a2);
 };
 
 struct StaticKeyB5652 {
@@ -1219,7 +1220,7 @@ struct StaticKeyB5652 {
 // @fnv 0x00a32940
 // pdb: NiTArray<NiPointer<NiPSysMeshEmitter::NiSkinnedEmitterData>,NiTNewInterface<NiPointer<NiPSysMeshEmitter::NiSkinnedEmitterData> > >::SetAt | NiPSysMeshEmitter.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, high
 // pdb params: uiIndex, element
-void FUN_00a32940_cls::FUN_00abd4e0(unsigned int uiIndex, NiRefStubB5652** apNewStub)
+void FUN_00a32940_cls::NiTArray_SetAt_2(unsigned int uiIndex, NiRefStubB5652** apNewStub)
 {
     static StaticKeyB5652 key(0);
     if (uiIndex >= m_0a)
@@ -1318,14 +1319,14 @@ struct S00c3de80_Obj
     int unk3c;
     int unk40;
 
-    bool __thiscall FUN_00aa2a00(S00c3de80_Key* object);
-    bool __thiscall FUN_00aa2b10(S00c3de80_Key* object);
+    bool __thiscall BSTaskManager_AddTask(S00c3de80_Key* object);
+    bool __thiscall IOManager_AddTask(S00c3de80_Key* object);
 };
 
 // @fnv 0x00c3de80
 // pdb: IOManager::AddTask | IOManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apTask
-bool S00c3de80_Obj::FUN_00aa2b10(S00c3de80_Key* object)
+bool S00c3de80_Obj::IOManager_AddTask(S00c3de80_Key* object)
 {
     S00c3de80_Key* self = object;
     if (unk40 != 6)
@@ -1338,7 +1339,7 @@ bool S00c3de80_Obj::FUN_00aa2b10(S00c3de80_Key* object)
 
     self->v6();
 
-    while (!FUN_00aa2a00(self))
+    while (!BSTaskManager_AddTask(self))
     {
         __declspec(align(2)) unsigned short serial = (unsigned short)InterlockedIncrement(&DAT_0116d13c);
 
@@ -1392,7 +1393,7 @@ class FUN_00aa2860_cls
     virtual void v16();
 // @fnv 0x00c3e690
     virtual void v18(FUN_00aa2860_Req* apRequest);
-    void FUN_00424b70(FUN_00aa2860_Req* p);
+    void BSTaskManager_RemoveTask(FUN_00aa2860_Req* p);
     bool FUN_00aa2860(FUN_00aa2860_Req* p, RequestValue value);
 };
 
@@ -1411,7 +1412,7 @@ bool FUN_00aa2860_cls::FUN_00aa2860(FUN_00aa2860_Req* p, RequestValue value)
         bool ok = InterlockedCompareExchange(&p->m_0c, 2, v) == v;
         if (ok)
         {
-            FUN_00424b70(p);
+            BSTaskManager_RemoveTask(p);
             p->value = value;
             bool ok2 = InterlockedCompareExchange(&p->m_0c, 0, 2) == 2;
             if (ok2)
@@ -1506,11 +1507,11 @@ struct Dispatcher {
     virtual void Slot59();
     virtual void Slot60();
     virtual void Invoke(int,int,Pointer*);
-    void FUN_00aae4d0(int,int);
+    void BSParticleSystemManager_SetAt(int,int);
 };
 // pdb: BSParticleSystemManager::SetAt | BSParticleSystemManager.obj | fnv360_0721_beta, vtable, medium
 // pdb params: i, pkChild
-void Dispatcher::FUN_00aae4d0(int first,int second)
+void Dispatcher::BSParticleSystemManager_SetAt(int first,int second)
 {
     Pointer result;
     Invoke(first,second,&result);
@@ -1681,8 +1682,8 @@ struct ObjList {
     virtual void Destroy();
     ObjPtr* data;
     unsigned short capacity, size, effectiveSize, grow;
-    void FUN_00ab8130(unsigned int capacity);
-    void FUN_00ab87c0(unsigned int index, const ObjPtr& value) {
+    void NiTArray_SetSize_3(unsigned int capacity);
+    void NiTArray_SetAt_3(unsigned int index, const ObjPtr& value) {
         static ObjPtr empty;
         if (index >= size) {
             size = (unsigned short)(index + 1);
@@ -1699,8 +1700,8 @@ struct ObjList {
     }
     unsigned int FUN_00ab8ab0(const ObjPtr& value) {
         unsigned int index = size;
-        if (index >= capacity) FUN_00ab8130(index + grow);
-        FUN_00ab87c0(index, value);
+        if (index >= capacity) NiTArray_SetSize_3(index + grow);
+        NiTArray_SetAt_3(index, value);
         return index;
     }
 };
@@ -1711,11 +1712,11 @@ struct Collector {
     NiAVObject* exclude;
     int mode;
     ObjList list;
-    void FUN_00ab8cc0(NiAVObject* obj);
+    void BSPSysArrayEmitter_SetObjectPointers(NiAVObject* obj);
 };
 // pdb: BSPSysArrayEmitter::SetObjectPointers | BSPSysArrayEmitter.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: pObject
-void Collector::FUN_00ab8cc0(NiAVObject* obj)
+void Collector::BSPSysArrayEmitter_SetObjectPointers(NiAVObject* obj)
 {
     if (!obj)
         return;
@@ -1739,7 +1740,7 @@ void Collector::FUN_00ab8cc0(NiAVObject* obj)
     if (node) {
         for (unsigned int i = node->count; i; ) {
             --i;
-            FUN_00ab8cc0(node->children[i]);
+            BSPSysArrayEmitter_SetObjectPointers(node->children[i]);
         }
     }
 }
@@ -1838,7 +1839,7 @@ namespace f3m_00aa37d0 {
 
 namespace f3m_00aa37d0 {
 extern BOOL (__stdcall* DAT_00d9b07c)(DWORD);
-struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct Pool {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -1862,10 +1863,10 @@ void Registry::FUN_00aa37d0()
             Pool* p = v;
             while (p->pending)
                 p->FUN_00aa3000();
-            DAT_01090a78.FUN_0086ba60(p);
+            DAT_01090a78.MemoryManager_Deallocate(p);
         }
     }
-    DAT_01090a78.FUN_0086ba60(entries);
+    DAT_01090a78.MemoryManager_Deallocate(entries);
     DAT_00d9b07c(tlsIndex);
 }
 }
@@ -2005,7 +2006,7 @@ struct Scheduler;
 // Per-thread work queue: the first lookup starts a scan, the second continues it.
 struct ThreadQueue {
     bool FUN_00aa26f0(unsigned int slot, __int64* key, WorkItemRef* item);
-    bool FUN_00aa3850(unsigned int slot, __int64* key, WorkItemRef* item);
+    bool LockFreeMap_LockFreeMapInterface_GetNext(unsigned int slot, __int64* key, WorkItemRef* item);
 };
 
 // Thread-local slot holding one ThreadQueue per thread, created on demand.
@@ -2013,11 +2014,11 @@ struct ThreadQueue {
 struct ThreadQueueSlot {
     int unk00;
     unsigned tlsIndex;
-    ThreadQueue* FUN_0042ba10(Scheduler* owner);
+    ThreadQueue* ThreadSpecificInterfaceManager_AddInterface(Scheduler* owner);
     ThreadQueue* Get(Scheduler* owner) {
         unsigned index = tlsIndex;
         void* value = TlsGetValue(index);
-        return value ? (ThreadQueue*)value : FUN_0042ba10(owner);
+        return value ? (ThreadQueue*)value : ThreadSpecificInterfaceManager_AddInterface(owner);
     }
 };
 
@@ -2043,12 +2044,12 @@ struct Scheduler {
     ThreadQueueSlot* queues;
     unsigned Count() const { return slotCount; }
     ThreadQueue* GetQueue() { return queues->Get(this); }
-    bool FUN_00aa3df0(ScanState* state, __int64* keyOut, WorkItemRef* item, bool advance);
+    bool LockFreeMap_GetNext(ScanState* state, __int64* keyOut, WorkItemRef* item, bool advance);
 };
 
 // pdb: LockFreeMap<__int64,NiPointer<BSTask<__int64> > >::GetNext | IOManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arIterator, arKey, arData, abSwitchBuckets
-bool Scheduler::FUN_00aa3df0(ScanState* state, __int64* keyOut, WorkItemRef* item, bool advance)
+bool Scheduler::LockFreeMap_GetNext(ScanState* state, __int64* keyOut, WorkItemRef* item, bool advance)
 {
     bool result = false;
     if (state->Finished())
@@ -2059,7 +2060,7 @@ bool Scheduler::FUN_00aa3df0(ScanState* state, __int64* keyOut, WorkItemRef* ite
                 result = GetQueue()->FUN_00aa26f0(state->slot, &state->key, item);
                 state->SetStarted(true);
             } else
-                result = GetQueue()->FUN_00aa3850(state->slot, &state->key, item);
+                result = GetQueue()->LockFreeMap_LockFreeMapInterface_GetNext(state->slot, &state->key, item);
             if (!result) {
                 ++state->slot;
                 if (state->slot >= Count())
@@ -2182,7 +2183,7 @@ found:
 struct TriangulationPolygon {
     PointArray* vertices;
     ShortArray* concave;
-    bool FUN_00aac810(unsigned tip, unsigned previous, unsigned next);
+    bool BSPolygon2D_IsAnEar(unsigned tip, unsigned previous, unsigned next);
     bool PointInTriangle(Point2 point, unsigned a, unsigned b, unsigned c);
 };
 inline float SignedEdgeArea(const Point3& from, const Point3& to, double x, double y) {
@@ -2204,7 +2205,7 @@ bool TriangulationPolygon::PointInTriangle(Point2 point, unsigned a, unsigned b,
 }
 // pdb: BSPolygon2D::IsAnEar | BSPolygon.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aiIndex, aiPrev, aiNext
-bool TriangulationPolygon::FUN_00aac810(unsigned tip, unsigned previous, unsigned next) {
+bool TriangulationPolygon::BSPolygon2D_IsAnEar(unsigned tip, unsigned previous, unsigned next) {
     ShortArray* list = concave;
     if (list) {
         const unsigned count = list->size;

@@ -3,7 +3,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00a02bf0
-// Proposed name (inferred, medium confidence): calcComPoseUsingHierarchy
+// name: inferred, medium confidence: calcComPoseUsingHierarchy
 namespace f3m_00a02bf0 {
 // 0x00a02bf0: per body of a keyframed ragdoll hierarchy, the desired world transform from the parent's desired
 // transform and the local pose, blended toward the parent's actual rigid body by the control data's hierarchy gain,
@@ -65,7 +65,7 @@ public:
     __forceinline const hkVector4& getImag() const { return m_vec; }
     __forceinline hkReal getReal() const { return m_vec(3); }
     void FUN_008d3290(const hkQuaternion& q0, const hkQuaternion& q1);              // setMul
-    void FUN_009243a0(const hkQuaternion& q0, const hkQuaternion& q1, hkReal t);    // setSlerp
+    void hkQuaternion_setSlerp(const hkQuaternion& q0, const hkQuaternion& q1, hkReal t);    // setSlerp
 
     hkVector4 m_vec;
 };
@@ -191,7 +191,7 @@ extern hkVector4 DAT_01092a50;   // zero vector
 }
 using namespace f3m_00a02bf0;
 
-static void FUN_00a02bf0(const hkQsTransform* desiredPoseLocalSpace, const BodyData& body,
+static void calcComPoseUsingHierarchy(const hkQsTransform* desiredPoseLocalSpace, const BodyData& body,
                                               const ControlData* controlPalette, const hkQsTransform& worldFromModel,
                                               WorkElem* work)
 {
@@ -213,7 +213,7 @@ static void FUN_00a02bf0(const hkQsTransform* desiredPoseLocalSpace, const BodyD
             hkQsTransform desired;
             const hkQsTransform& local = desiredPoseLocalSpace[i];
             desired.setMul(parentActual, local);
-            rotation.FUN_009243a0(rotation, desired.m_rotation, gain);
+            rotation.hkQuaternion_setSlerp(rotation, desired.m_rotation, gain);
             // Guess: blending through a reference makes position.add4(com) below load position first in y/z/w.
             hkVector4& p = position;
             p.setInterpolate4(p, desired.m_translation, gain);
@@ -232,6 +232,6 @@ static void FUN_00a02bf0(const hkQsTransform* desiredPoseLocalSpace, const BodyD
 // Stand-in for the caller 0x00a033a0, which passes the desired local pose in ecx.
 void applyKeyFrameStandIn(const KeyFrameData& keyFrame, const BodyData& body, const ControlData* controlPalette, WorkElem* work)
 {
-    FUN_00a02bf0(keyFrame.m_desiredPoseLocalSpace, body, controlPalette, keyFrame.m_worldFromModel, work);
+    calcComPoseUsingHierarchy(keyFrame.m_desiredPoseLocalSpace, body, controlPalette, keyFrame.m_worldFromModel, work);
 }
 }   // namespace f3m_00a02bf0

@@ -106,12 +106,13 @@ struct FakeRenderer
 
 struct FUN_00e898c0_shell : NiD3DPixelShader
 {
-    void FUN_00e898c0();
+    void NiD3DVertexShader_DestroyRendererData();
 };
 
 // @fnv 0x00e898c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DVertexShader::DestroyRendererData | NiD3DVertexShader.obj | fnv360_0721_beta, objopen_prop, low
-void FUN_00e898c0_shell::FUN_00e898c0()
+void FUN_00e898c0_shell::NiD3DVertexShader_DestroyRendererData()
 {
     if (m_pD3DPixelShader)
     {

@@ -9,10 +9,10 @@
 // @f3 0x006315e0
 namespace f3m_006315e0 {
 // Menu factory: each menu has its own out-of-line constructor.
-struct MenuHeap { void* FUN_0086b930(unsigned size); void Free(void* p); };
+struct MenuHeap { void* MemoryManager_Allocate(unsigned size); void Free(void* p); };
 extern MenuHeap DAT_01090a78;
 struct MenuStorage {
-    static void* operator new(unsigned size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     static void operator delete(void* p) { DAT_01090a78.Free(p); }
 };
 struct Menu00 : MenuStorage {
@@ -1888,7 +1888,7 @@ struct Menu26 : MenuStorage {
 };
 // pdb: MenuManager::CreateMenuByClass | MenuManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiMenuClass
-void* __stdcall FUN_006315e0(unsigned type) {
+void* __stdcall MenuManager_CreateMenuByClass(unsigned type) {
     switch (type) {
     case 1047: return new Menu00; // FUN_0063bfb0
     case 1001: return new Menu01; // FUN_00668b10
@@ -1927,8 +1927,8 @@ extern unsigned int DAT_01075b74,DAT_01075b84;
 namespace f3m_00629180 {
 namespace Palette284{
 struct Base284{unsigned int first,second,count;Base284(){count=0;first=0;second=0;}~Base284();};
-struct Owner284:Base284{unsigned int mode;Owner284();void FUN_00627410(const char*,int,int,int,unsigned int*,int);void FUN_00627510(const char*,int,int,int,int);};
+struct Owner284:Base284{unsigned int mode;Owner284();void SystemColorManager_Add(const char*,int,int,int,unsigned int*,int);void SystemColorManager_Add_2(const char*,int,int,int,int);};
 // pdb: SystemColorManager::SystemColorManager | InterfaceManager.obj | fnv360_0822_retail, ustr, medium
-Owner284::Owner284(){mode=1;FUN_00627410("HUDMain",26,255,128,&DAT_01075b74,1);FUN_00627510("HUDAlt",255,67,42,2);FUN_00627510("Terminal",33,231,121,3);FUN_00627410("Pipboy",26,255,128,&DAT_01075b84,4);FUN_00627510("MainMenu",199,255,165,-1);FUN_00627510("System",26,255,128,-1);}
+Owner284::Owner284(){mode=1;SystemColorManager_Add("HUDMain",26,255,128,&DAT_01075b74,1);SystemColorManager_Add_2("HUDAlt",255,67,42,2);SystemColorManager_Add_2("Terminal",33,231,121,3);SystemColorManager_Add("Pipboy",26,255,128,&DAT_01075b84,4);SystemColorManager_Add_2("MainMenu",199,255,165,-1);SystemColorManager_Add_2("System",26,255,128,-1);}
 }
 }   // namespace f3m_00629180

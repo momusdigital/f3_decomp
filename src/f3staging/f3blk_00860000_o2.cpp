@@ -23,16 +23,16 @@ FUN_0086cb90_Obj* FUN_0086cb90_Obj::FUN_0086cb90(unsigned int value)
 }
 
 // @f3 0x00862c60
-class CleanupObject237 { public: void FUN_0082b560(); };
+class CleanupObject237 { public: void NiStream_ReadLinkID_2(); };
 class CleanupContext237 {
 public:
-    void FUN_0085ac70(CleanupObject237* object);
+    void NiParticlesData_LoadBinary(CleanupObject237* object);
     void NiParticleMeshesData_LoadBinary(CleanupObject237* object);
 };
 // pdb: NiParticleMeshesData::LoadBinary | NiParticleMeshesData.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
 void CleanupContext237::NiParticleMeshesData_LoadBinary(CleanupObject237* object) {
-    FUN_0085ac70(object);
-    object->FUN_0082b560();
+    NiParticlesData_LoadBinary(object);
+    object->NiStream_ReadLinkID_2();
 }
 
 // @f3 0x0086c000
@@ -51,7 +51,7 @@ extern unsigned int DAT_01179af4;
 class CloneHeap
 {
 public:
-    void* FUN_0086b930(unsigned int bytes);
+    void* MemoryManager_Allocate(unsigned int bytes);
 };
 extern CloneHeap DAT_01090a78;
 
@@ -87,7 +87,7 @@ template <class K, class V> BSMapBase<K, V>::BSMapBase(unsigned int hashSize)
 {
     m_uiHashSize = hashSize;
     m_kItemCount = 0;
-    m_ppkHashTable = (void**)DAT_01090a78.FUN_0086b930(hashSize * 4);
+    m_ppkHashTable = (void**)DAT_01090a78.MemoryManager_Allocate(hashSize * 4);
     FUN_00c00610(m_ppkHashTable, 0, m_uiHashSize * 4);
 }
 
@@ -123,8 +123,8 @@ public:
     FUN_0086c000();
 
     void FUN_006e21f0();
-    void FUN_006e1e10();
-    void FUN_006e1d50();
+    void MemoryManager_SpecifyPools();
+    void MemoryManager_RegisterMemoryManager();
 
     bool m_b00;
     unsigned short m_s02;
@@ -214,11 +214,11 @@ FUN_0086c000::FUN_0086c000()
     FUN_0086d670();
     FUN_006e21f0();
     m_b00 = true;
-    FUN_006e1e10();
+    MemoryManager_SpecifyPools();
     unsigned int tlsIndex = *(volatile unsigned int*)&DAT_01179af4;
     void** tlsArray = (void**)__readfsdword(0x2c);
     ((TLSThreadData*)tlsArray[tlsIndex])->m_unk298 = 0;
-    FUN_006e1d50();
+    MemoryManager_RegisterMemoryManager();
     FUN_0086c600();
 }
 
@@ -748,11 +748,11 @@ public:
     char pad[0x884];
     FUN_00878e30_AdapterList* m_pkAdapterList;
     bool FUN_00878700();
-    int FUN_00878e30(unsigned int uiWidth, unsigned int uiHeight);
+    int NiDX9Renderer_Recreate(unsigned int uiWidth, unsigned int uiHeight);
 };
 
 // pdb: NiDX9Renderer::Recreate | NiDX9Renderer.obj | tesv_win, ustr, medium
-int FUN_00878e30_Renderer::FUN_00878e30(unsigned int uiWidth, unsigned int uiHeight)
+int FUN_00878e30_Renderer::NiDX9Renderer_Recreate(unsigned int uiWidth, unsigned int uiHeight)
 {
     FUN_00878e30_Slot* pkSlot = m_pkAdapterList->GetSlot(0);
     FUN_00878e30_Adapter* pkAdapter = pkSlot->m_pkAdapter;
@@ -860,7 +860,7 @@ unsigned int __cdecl FUN_0087f0c0(StreamCopyInfo* stream)
 // @f3 0x0087b170
 extern unsigned int DAT_01091728;
 namespace f3m_0087b170 {
-// Stand-in reconstruction of FUN_0087b170 (NiDX9SourceTextureData-style CreateSurf).
+// Stand-in reconstruction of NiDX9SourceTextureData_CreateSurf (NiDX9SourceTextureData-style CreateSurf).
 // The pack's header declares none of these graphics types, so declare them here.
 
 struct TexInput
@@ -1157,7 +1157,7 @@ struct TexData
     int unk6c; int unk70; int unk74;
     unsigned int skip;      // 0x78
 
-    bool FUN_0087b170(TexInput* input);
+    bool NiDX9SourceTextureData_CreateSurf(TexInput* input);
 };
 
 extern "C" unsigned int FUN_00881ef0(int* sub);
@@ -1172,7 +1172,7 @@ static inline bool TexIsPowerOfTwo(unsigned int x)
 }
 
 // pdb: NiDX9SourceTextureData::CreateSurf | NiDX9SourceTextureData.obj | tesv_win, ustr, medium
-bool TexData::FUN_0087b170(TexInput* input)
+bool TexData::NiDX9SourceTextureData_CreateSurf(TexInput* input)
 {
     unsigned int format = FUN_00881ef0(&this->unk14);
     this->width  = *input->p54;
@@ -1277,6 +1277,7 @@ bool TexData::FUN_0087b3f0(TexInput* input, unsigned int format)
 }   // namespace f3m_0087b3f0
 
 // @f3 0x0087f5e0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
 namespace f3m_0087f5e0 {
 namespace f3m_0087f5e0 {
@@ -1298,7 +1299,7 @@ struct QStream {
 };
 // pdb: NiD3DShaderDeclaration::Pack_UnsignedShortToShort | NiXenonShaderDeclaration.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: kParams
-unsigned int __cdecl FUN_0087f5e0(QStream* stream)
+unsigned int __cdecl NiD3DShaderDeclaration_Pack_UnsignedShortToShort(QStream* stream)
 {
     unsigned int total = 0;
     unsigned char* dst = stream->destination;
@@ -1364,17 +1365,17 @@ int __stdcall FUN_0086d0f0(int* p, int unused) { return p[-1]; }
 
 // @f3 0x0086ba50
 namespace f3m_0086ba50 {
-struct H86ba50 { void* FUN_0086b930(unsigned int n); void* FUN_0086ba50(unsigned int a, int b, int c, int d); };
+struct H86ba50 { void* MemoryManager_Allocate(unsigned int n); void* FUN_0086ba50(unsigned int a, int b, int c, int d); };
 // pdb: MemoryManager::Allocate | MemoryManager.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: aSize, apFile, aiLine, apFunction
-void* H86ba50::FUN_0086ba50(unsigned int a, int b, int c, int d) { return FUN_0086b930(a); }
+void* H86ba50::FUN_0086ba50(unsigned int a, int b, int c, int d) { return MemoryManager_Allocate(a); }
 }   // namespace f3m_0086ba50
 
 // @f3 0x0086d3c0
-// Proposed name (inferred, medium confidence): MemoryHeap::Allocate
+// name: inferred, medium confidence: MemoryHeap::Allocate
 namespace f3m_0086d3c0 {
-struct H86d3c0 { void FUN_0086e220(void* p); void FUN_0086d3c0(void* a, int b); };
-void H86d3c0::FUN_0086d3c0(void* a, int b) { FUN_0086e220(a); }
+struct H86d3c0 { void AbstractHeap_BaseAllocate(void* p); void MemoryHeap_Allocate(void* a, int b); };
+void H86d3c0::MemoryHeap_Allocate(void* a, int b) { AbstractHeap_BaseAllocate(a); }
 }   // namespace f3m_0086d3c0
 
 // @f3 0x0086b8b0
@@ -1415,9 +1416,9 @@ void O86c5d0::FUN_0086c5d0(int a) { unk4 = unk0; unkc = 0; }
 }   // namespace f3m_0086c5d0
 
 // @f3 0x0086d5b0
-// Proposed name (inferred, medium confidence): MemoryHeap::Size
+// name: inferred, medium confidence: MemoryHeap::Size
 namespace f3m_0086d5b0 {
-int __stdcall FUN_0086d5b0(int* p, int unused) { return p[-1] & 0xfffffff; }
+int __stdcall MemoryHeap_Size(int* p, int unused) { return p[-1] & 0xfffffff; }
 }   // namespace f3m_0086d5b0
 
 // @f3 0x0086e590
@@ -1435,16 +1436,16 @@ O86cb70* O86cb70::FUN_0086cb70() { FUN_0086cb00(0x10000); return this; }
 }   // namespace f3m_0086cb70
 
 // @f3 0x0086d3d0
-// Proposed name (inferred, medium confidence): MemoryHeap::Deallocate
+// name: inferred, medium confidence: MemoryHeap::Deallocate
 namespace f3m_0086d3d0 {
 void __stdcall FUN_0086e540(void* p);
-void __stdcall FUN_0086d3d0(void* p, int unused) { if (p) FUN_0086e540(p); }
+void __stdcall MemoryHeap_Deallocate(void* p, int unused) { if (p) FUN_0086e540(p); }
 }   // namespace f3m_0086d3d0
 
 // @f3 0x0086d610
-// Proposed name (inferred, medium confidence): MemoryHeap::TotalSize
+// name: inferred, medium confidence: MemoryHeap::TotalSize
 namespace f3m_0086d610 {
-int __stdcall FUN_0086d610(int* p) { return (p[-1] & 0xfffffff) + 8; }
+int __stdcall MemoryHeap_TotalSize(int* p) { return (p[-1] & 0xfffffff) + 8; }
 }   // namespace f3m_0086d610
 
 // @f3 0x0086d100
@@ -1462,7 +1463,7 @@ namespace f3m_0086ce10 { extern unsigned long (__stdcall* DAT_00d9b070)(); struc
 
 // @f3 0x0086d9a0
 namespace n86d9a0 {
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* memory); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* memory); };
 extern Heap DAT_01090a78;
 struct Pool { void FUN_0086d770(); };
 extern Pool* DAT_01090fe0[129];
@@ -1473,7 +1474,7 @@ void FUN_0086d9a0()
         Pool* p = DAT_01090fe0[i];
         if (p) {
             p->FUN_0086d770();
-            DAT_01090a78.FUN_0086ba60(p);
+            DAT_01090a78.MemoryManager_Deallocate(p);
         }
     }
 }
@@ -1497,11 +1498,11 @@ namespace f3m_0086ce30 { extern int (__stdcall* DAT_00d9b164)(void* h, int a); s
 #include <string.h>
 namespace f3m_0086bb50 {
 namespace n86bb50 {
-extern "C" void* __cdecl FUN_00c06546(void* p, unsigned int size);
+extern "C" void* __cdecl crt_realloc(void* p, unsigned int size);
 struct MemoryManager {
     unsigned int FUN_0086b8c0(void* p);
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* p);
     void* FUN_0086bb50(void* p, unsigned int size, int a3, int a4, int a5);
 };
 void* MemoryManager::FUN_0086bb50(void* p, unsigned int size, int a3, int a4, int a5)
@@ -1509,13 +1510,13 @@ void* MemoryManager::FUN_0086bb50(void* p, unsigned int size, int a3, int a4, in
     void* result = 0;
     unsigned int old = FUN_0086b8c0(p);
     if (old) {
-        result = FUN_0086b930(size);
+        result = MemoryManager_Allocate(size);
         if (old > size)
             old = size;
         memcpy(result, p, old);
-        FUN_0086ba60(p);
+        MemoryManager_Deallocate(p);
     } else {
-        FUN_00c06546(p, size);
+        crt_realloc(p, size);
     }
     return result;
 }
@@ -1525,9 +1526,9 @@ void* MemoryManager::FUN_0086bb50(void* p, unsigned int size, int a3, int a4, in
 // @f3 0x0086bbc0
 // Proposed name (inferred, medium confidence): BSMapBase::~BSMapBase
 namespace f3m_0086bbc0 {
-namespace f3m_0086bbc0 { struct Heap { void FUN_0086ba60(void* p); }; extern Heap DAT_01090a78; }
+namespace f3m_0086bbc0 { struct Heap { void MemoryManager_Deallocate(void* p); }; extern Heap DAT_01090a78; }
 class FUN_0086bbc0 { public: virtual ~FUN_0086bbc0(); int unk4; void* buf; };
-FUN_0086bbc0::~FUN_0086bbc0() { if (buf) f3m_0086bbc0::DAT_01090a78.FUN_0086ba60(buf); }
+FUN_0086bbc0::~FUN_0086bbc0() { if (buf) f3m_0086bbc0::DAT_01090a78.MemoryManager_Deallocate(buf); }
 }   // namespace f3m_0086bbc0
 
 // @f3 0x0086c440
@@ -1541,17 +1542,18 @@ O86c440* O86c440::FUN_0086c440() { a0 = 1; a4 = 0; a9c8 = 0x271; return this; }
 namespace f3m_00873b50 {
 // pdb: NiXenonRenderer::SetMipmapSkipLevel | NiXenonRenderer.obj | fnv360_0822_debug, objrun_open, low, conflict (bridge: NiAdditionalGeometryData::NiAGDDataBlock::AllocateBuffer)
 // pdb params: uiSkip
-namespace f3m_00873b50 { struct Heap { void* FUN_0086b930(unsigned int n); }; extern Heap DAT_01090a78; void* __stdcall FUN_00873b50(unsigned int n) { if (n) return DAT_01090a78.FUN_0086b930(n); return 0; } }
+namespace f3m_00873b50 { struct Heap { void* MemoryManager_Allocate(unsigned int n); }; extern Heap DAT_01090a78; void* __stdcall FUN_00873b50(unsigned int n) { if (n) return DAT_01090a78.MemoryManager_Allocate(n); return 0; } }
 }   // namespace f3m_00873b50
 
 // @f3 0x0086c4b0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0086c4b0 {
 namespace batch14_01 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();extern unsigned DAT_00f754d4[2];
-struct Generator {unsigned unk00,unk04;unsigned state[624];unsigned index;void FUN_0086c460(unsigned);unsigned FUN_0086c4b0(unsigned);};
+struct Generator {unsigned unk00,unk04;unsigned state[624];unsigned index;void FUN_0086c460(unsigned);unsigned BSRandom_UnsignedInt(unsigned);};
 // pdb: BSRandom::UnsignedInt | BSRandom.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: TESIdleForm::RemoveChildAtIndex)
 // pdb params: aiMax
-unsigned Generator::FUN_0086c4b0(unsigned maximum){if(!maximum)return 0;if(index>=624){if(index==625)FUN_0086c460(GetTickCount());unsigned k;for(k=0;k<227;++k){unsigned value=(state[k]&0x80000000)|(state[k+1]&0x7fffffff);state[k]=state[k+397]^(value>>1)^DAT_00f754d4[value&1];}for(;k<623;++k){unsigned value=(state[k]&0x80000000)|(state[k+1]&0x7fffffff);state[k]=state[k-227]^(value>>1)^DAT_00f754d4[value&1];}unsigned value=(state[623]&0x80000000)|(state[0]&0x7fffffff);state[623]=state[396]^(value>>1)^DAT_00f754d4[value&1];index=0;}unsigned result=state[index++];if(maximum==-1u||maximum==0x7fff)return result&maximum;return result%maximum;}
+unsigned Generator::BSRandom_UnsignedInt(unsigned maximum){if(!maximum)return 0;if(index>=624){if(index==625)FUN_0086c460(GetTickCount());unsigned k;for(k=0;k<227;++k){unsigned value=(state[k]&0x80000000)|(state[k+1]&0x7fffffff);state[k]=state[k+397]^(value>>1)^DAT_00f754d4[value&1];}for(;k<623;++k){unsigned value=(state[k]&0x80000000)|(state[k+1]&0x7fffffff);state[k]=state[k-227]^(value>>1)^DAT_00f754d4[value&1];}unsigned value=(state[623]&0x80000000)|(state[0]&0x7fffffff);state[623]=state[396]^(value>>1)^DAT_00f754d4[value&1];index=0;}unsigned result=state[index++];if(maximum==-1u||maximum==0x7fff)return result&maximum;return result%maximum;}
 }
 }   // namespace f3m_0086c4b0
 
@@ -1570,7 +1572,7 @@ void __cdecl FUN_0086d670() { using namespace f3m_0086d670; for (int i = 0; i < 
 }   // namespace f3m_0086d670
 
 // @f3 0x0086df00
-// Proposed name (inferred, medium confidence): AbstractHeap::CheckHeapIntegrity
+// name: inferred, medium confidence: AbstractHeap::CheckHeapIntegrity
 namespace f3m_0086df00 {
 struct _RTL_CRITICAL_SECTION { char data[0x18]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
@@ -1590,9 +1592,9 @@ struct Mgr {
     char pad204c[0xc];
     Pool pools[16];
     _RTL_CRITICAL_SECTION cs;
-    void FUN_0086df00();
+    void AbstractHeap_CheckHeapIntegrity();
 };
-void Mgr::FUN_0086df00()
+void Mgr::AbstractHeap_CheckHeapIntegrity()
 {
     EnterCriticalSection(&cs);
     for (int i = 0; i < 16; i++) {
@@ -1622,10 +1624,10 @@ int O86b870::FUN_0086b870(unsigned int p) { if (p >= base && p < base + size) re
 }   // namespace f3m_0086b870
 
 // @f3 0x0086cff0
-// Proposed name (inferred, medium confidence): ZeroOverheadHeap::PointerInHeap
+// name: inferred, medium confidence: ZeroOverheadHeap::PointerInHeap
 namespace f3m_0086cff0 {
-struct O86cff0 { int unk0; unsigned int size; int unk8; unsigned int lo; int FUN_0086cff0(unsigned int p); };
-int O86cff0::FUN_0086cff0(unsigned int p) { if (p > lo && p < lo + size) return 1; return 0; }
+struct O86cff0 { int unk0; unsigned int size; int unk8; unsigned int lo; int ZeroOverheadHeap_PointerInHeap(unsigned int p); };
+int O86cff0::ZeroOverheadHeap_PointerInHeap(unsigned int p) { if (p > lo && p < lo + size) return 1; return 0; }
 }   // namespace f3m_0086cff0
 
 // @f3 0x0086c1f0
@@ -1639,25 +1641,25 @@ void O86c1f0::FUN_0086c1f0(int p) { a4 = 0.0f; a8 = 0.0f; a0 = 0; ac = 0.0f; a10
 // @f3 0x0086cde0
 namespace f3m_0086cde0 {
 namespace f3m_0086cde0 { extern long (__stdcall* DAT_00d9b06c)(long* p, long a, long b); }
-struct O86cde0 { volatile long count; int a4; void FUN_0086cde0(); };
+struct O86cde0 { volatile long count; int a4; void BSReadWriteLock_UnlockWrite(); };
 // pdb: BSReadWriteLock::UnlockWrite | BSReadWriteLock.obj | fnv360_0721_beta, call_seq, medium
-void O86cde0::FUN_0086cde0() { count -= 1; if (count == 0x80000000) { long v = count; f3m_0086cde0::DAT_00d9b06c((long*)&count, 0, v); a4 = 0; } }
+void O86cde0::BSReadWriteLock_UnlockWrite() { count -= 1; if (count == 0x80000000) { long v = count; f3m_0086cde0::DAT_00d9b06c((long*)&count, 0, v); a4 = 0; } }
 }   // namespace f3m_0086cde0
 
 // @f3 0x0086c370
 namespace f3m_0086c370 {
 namespace f3m_0086c370 { extern unsigned long (__stdcall* DAT_00d9b090)(); }
-struct O86c370 { unsigned char cnt; char pad[0xf]; unsigned long a10, a14; void FUN_0086c370(); };
+struct O86c370 { unsigned char cnt; char pad[0xf]; unsigned long a10, a14; void BSTimer_Enable(); };
 // pdb: BSTimer::Enable | BSTimer.obj | fnv360_0822_retail, caller, medium
-void O86c370::FUN_0086c370() { if (cnt) { cnt = cnt - 1; if (cnt == 0) { unsigned long t = f3m_0086c370::DAT_00d9b090(); a10 = t - a10; a14 = t - a14; } } }
+void O86c370::BSTimer_Enable() { if (cnt) { cnt = cnt - 1; if (cnt == 0) { unsigned long t = f3m_0086c370::DAT_00d9b090(); a10 = t - a10; a14 = t - a14; } } }
 }   // namespace f3m_0086c370
 
 // @f3 0x0086c3a0
 namespace f3m_0086c3a0 {
 namespace f3m_0086c3a0 { extern unsigned long (__stdcall* DAT_00d9b090)(); }
-struct O86c3a0 { unsigned char cnt; char pad[0xf]; unsigned long a10, a14; void FUN_0086c3a0(); };
+struct O86c3a0 { unsigned char cnt; char pad[0xf]; unsigned long a10, a14; void BSTimer_Disable(); };
 // pdb: BSTimer::Disable | BSTimer.obj | fnv360_0822_retail, call_gap, medium
-void O86c3a0::FUN_0086c3a0() { if (cnt++ == 0) { unsigned long t = f3m_0086c3a0::DAT_00d9b090(); a10 = t - a10; a14 = t - a14; } }
+void O86c3a0::BSTimer_Disable() { if (cnt++ == 0) { unsigned long t = f3m_0086c3a0::DAT_00d9b090(); a10 = t - a10; a14 = t - a14; } }
 }   // namespace f3m_0086c3a0
 
 // @f3 0x0086d090
@@ -1684,7 +1686,7 @@ FUN_0086ce60::FUN_0086ce60() { f3m_0086ce60::DAT_00d9b094(cs); a1c = 0; a20 = 0;
 
 // @f3 0x0086cbc0
 namespace f3m_0086cbc0 {
-namespace f3m_0086cbc0 { struct Heap { void FUN_0086ba60(void* p); }; extern Heap DAT_01090a78; struct O { ~O(); static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); } }; extern O* DAT_01090bdc; }
+namespace f3m_0086cbc0 { struct Heap { void MemoryManager_Deallocate(void* p); }; extern Heap DAT_01090a78; struct O { ~O(); static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); } }; extern O* DAT_01090bdc; }
 // pdb: ScrapHeapManager::Shutdown | ScrapHeap.obj | fnv360_0822_retail, caller_sim, low
 void __cdecl FUN_0086cbc0() { delete f3m_0086cbc0::DAT_01090bdc; f3m_0086cbc0::DAT_01090bdc = 0; }
 }   // namespace f3m_0086cbc0
@@ -1706,10 +1708,11 @@ struct B00864bb0 { virtual ~B00864bb0(); virtual void v4(); int pad[5]; B00864bb
 struct D00864bb0 : B00864bb0 { unsigned short value; virtual ~D00864bb0(); static void* operator new(unsigned int n) throw() { return FUN_0089eb90(n); } D00864bb0() throw(); };
 D00864bb0::D00864bb0() throw() { value = 0; }
 // pdb: NiDitherProperty::CreateObject | NiDitherProperty.obj | fnv360_0721_retail, objopen_prop, medium
-D00864bb0* __cdecl FUN_00864bb0() { return new D00864bb0(); }
+D00864bb0* __cdecl NiDitherProperty_CreateObject() { return new D00864bb0(); }
 }   // namespace f3m_00864bb0
 
 // @f3 0x0087f970
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0087f970 {
 namespace task0681 {
 void* __cdecl FUN_00c00610(void*, int, unsigned int);
@@ -1747,7 +1750,7 @@ struct ByteVertexConversion {
 // @fnv 0x00e77770
 // pdb: NiD3DShaderDeclaration::Pack_UnsignedByteToShort | NiXenonShaderDeclaration.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: kParams
-unsigned int __cdecl FUN_0087f970(ByteVertexConversion* info) {
+unsigned int __cdecl NiD3DShaderDeclaration_Pack_UnsignedByteToShort(ByteVertexConversion* info) {
 
     unsigned int written = 0;
 
@@ -1833,6 +1836,7 @@ unsigned int __cdecl FUN_0087f970(ByteVertexConversion* info) {
 }   // namespace f3m_0087f970
 
 // @f3 0x0087f7a0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0087f7a0 {
 struct FUN_0087f7a0_Info {
     int eType;
@@ -1854,7 +1858,7 @@ struct FUN_0087f7a0_Info {
 // @fnv 0x00e77590
 // pdb: NiD3DShaderDeclaration::Pack_ByteToShort | NiXenonShaderDeclaration.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: kParams
-unsigned int FUN_0087f7a0(FUN_0087f7a0_Info* pkInfo)
+unsigned int NiD3DShaderDeclaration_Pack_ByteToShort(FUN_0087f7a0_Info* pkInfo)
 {
     unsigned int uiTotal = 0;
     signed char* pcSrc = pkInfo->pcSrc;
@@ -1990,11 +1994,11 @@ struct Pool86c9a0 {
     unsigned int total;
     char pad208[0x18];
     Lock86c9a0 lock;
-    void FUN_0086c9a0(void* p, unsigned int size);
+    void ScrapHeapManager_ReleaseBuffer(void* p, unsigned int size);
 };
 // pdb: ScrapHeapManager::ReleaseBuffer | ScrapHeap.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apBuffer, aiCommittedSize
-void Pool86c9a0::FUN_0086c9a0(void* p, unsigned int size)
+void Pool86c9a0::ScrapHeapManager_ReleaseBuffer(void* p, unsigned int size)
 {
     if (count >= 0x40)
         VirtualFree(p, 0, 0x8000);
@@ -2030,13 +2034,14 @@ void __cdecl FUN_00866240() {
 }   // namespace f3m_00866240
 
 // @f3 0x00860800
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00860800 {
 void* __cdecl FUN_0089eb90(unsigned int n) throw();
 struct B860800 { virtual ~B860800(); virtual void v4(); int pad[5]; B860800() throw(); };
 struct D860800 : B860800 { unsigned short w18; char pad2[2]; int a1c; virtual ~D860800(); static void* operator new(unsigned int n) throw() { return FUN_0089eb90(n); } D860800() throw(); };
 D860800::D860800() throw() { a1c = -1; w18 = 1; }
 // pdb: NiShadeProperty::CreateObject | NiShadeProperty.obj | fnv360_0822_retail, objopen_prop, low
-D860800* __cdecl FUN_00860800() { return new D860800(); }
+D860800* __cdecl NiShadeProperty_CreateObject() { return new D860800(); }
 }   // namespace f3m_00860800
 
 // @f3 0x0086cf00
@@ -2076,7 +2081,7 @@ namespace f3m_00866530 {
 namespace format_1616 {
 // pdb: NiShaderConstantMap::LookUpObjectMappingType | NiShaderConstantMap.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: uiMappingID, uiRegCount, uiFloatCount
-unsigned int __cdecl FUN_00866530(unsigned int format,unsigned int* components,unsigned int* bytes) {
+unsigned int __cdecl NiShaderConstantMap_LookUpObjectMappingType(unsigned int format,unsigned int* components,unsigned int* bytes) {
     *components=1;
     *bytes=4;
     switch(format) {
@@ -2113,7 +2118,7 @@ struct MemoryPool {
     unsigned int unk2050,unk2054;
     BinGroup groups[16];
     void FUN_0086db90(FreeBin*,FreeBlock*);
-    void FUN_0086daf0(FreeBlock*);
+    void AbstractHeap_AddBlockToFreeList(FreeBlock*);
 };
 
 // pdb: VirtualAlloc | virtualallocate.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low, conflict (skyrim: AbstractHeap::RemoveBlockFromFreeList)
@@ -2140,7 +2145,7 @@ void MemoryPool::FUN_0086db90(FreeBin* bin,FreeBlock* block) {
 }   // namespace f3m_0086db90
 
 // @f3 0x0086daf0
-// Proposed name (inferred, medium confidence): AbstractHeap::AddBlockToFreeList
+// name: inferred, medium confidence: AbstractHeap::AddBlockToFreeList
 namespace f3m_0086daf0 {
 namespace pool_link_1619 {
 struct FreeBlock {
@@ -2162,10 +2167,10 @@ struct MemoryPool {
     unsigned int unk2050,unk2054;
     BinGroup groups[16];
     void FUN_0086db90(FreeBin*,FreeBlock*);
-    void FUN_0086daf0(FreeBlock*);
+    void AbstractHeap_AddBlockToFreeList(FreeBlock*);
 };
 
-void MemoryPool::FUN_0086daf0(FreeBlock* block) {
+void MemoryPool::AbstractHeap_AddBlockToFreeList(FreeBlock* block) {
     block->sizeFlags|=0x40000000u;
     unsigned int size=block->sizeFlags&0x0fffffffu;
     block->next=0;
@@ -2205,24 +2210,24 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void FUN_00555790(unsigned int);
-    void FUN_005b3880(unsigned int,void* const&);
+    void NiTArray_SetSize_4(unsigned int);
+    void NiTArray_SetAt_5(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) FUN_00555790(index+growBy);
-        FUN_005b3880(index,value);
+        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
+        NiTArray_SetAt_5(index,value);
     }
 };
-void* FUN_00847b50(const char*);
+void* NiGetViewerString_3(const char*);
 struct Object {
-    void FUN_0083c5c0(NameArray*);
+    void NiLight_GetViewerStrings(NameArray*);
     void FUN_00865cb0(NameArray*);
 };
 // pdb: NiAmbientLight::GetViewerStrings | NiAmbientLight.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: pStrings
 void Object::FUN_00865cb0(NameArray* names) {
-    FUN_0083c5c0(names);
-    void* value=FUN_00847b50(DAT_01090974);
+    NiLight_GetViewerStrings(names);
+    void* value=NiGetViewerString_3(DAT_01090974);
     names->Append(value);
 }
 }
@@ -2240,24 +2245,24 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void FUN_00555790(unsigned int);
-    void FUN_005b3880(unsigned int,void* const&);
+    void NiTArray_SetSize_4(unsigned int);
+    void NiTArray_SetAt_5(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) FUN_00555790(index+growBy);
-        FUN_005b3880(index,value);
+        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
+        NiTArray_SetAt_5(index,value);
     }
 };
-void* FUN_00847b50(const char*);
+void* NiGetViewerString_3(const char*);
 struct Object {
-    void FUN_0085b3a0(NameArray*);
+    void NiParticlesData_GetViewerStrings(NameArray*);
     void FUN_00863040(NameArray*);
 };
 // pdb: NiParticleMeshesData::GetViewerStrings | NiParticleMeshesData.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkStrings
 void Object::FUN_00863040(NameArray* names) {
-    FUN_0085b3a0(names);
-    void* value=FUN_00847b50(DAT_01090900);
+    NiParticlesData_GetViewerStrings(names);
+    void* value=NiGetViewerString_3(DAT_01090900);
     names->Append(value);
 }
 }
@@ -2276,38 +2281,38 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void FUN_00555790(unsigned int);
-    void FUN_005b3880(unsigned int,void* const&);
+    void NiTArray_SetSize_4(unsigned int);
+    void NiTArray_SetAt_5(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) FUN_00555790(index+growBy);
-        FUN_005b3880(index,value);
+        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
+        NiTArray_SetAt_5(index,value);
     }
 };
-void* FUN_00847b50(const char*);
-struct String { char* data; unsigned short length,capacity; void* FUN_0083f9c0(const char*); };
+void* NiGetViewerString_3(const char*);
+struct String { char* data; unsigned short length,capacity; void* NiColorA_GetViewerString(const char*); };
 struct Object {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     String value;
-    void FUN_00845ca0(NameArray*);
-    void FUN_00864ef0(NameArray*);
+    void NiExtraData_GetViewerStrings(NameArray*);
+    void NiColorExtraData_GetViewerStrings(NameArray*);
 };
 // pdb: NiColorExtraData::GetViewerStrings | NiColorExtraData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pStrings
-void Object::FUN_00864ef0(NameArray* names) {
-    FUN_00845ca0(names);
-    void* handle=FUN_00847b50(DAT_01090950);
+void Object::NiColorExtraData_GetViewerStrings(NameArray* names) {
+    NiExtraData_GetViewerStrings(names);
+    void* handle=NiGetViewerString_3(DAT_01090950);
     names->Append(handle);
-    handle=value.FUN_0083f9c0(DAT_00e26958);
+    handle=value.NiColorA_GetViewerString(DAT_00e26958);
     names->Append(handle);
 }
 }
 }   // namespace f3m_00864ef0
 
 // @f3 0x0086df90
-// Proposed name (inferred, medium confidence): AbstractHeap::GetHeapStats
+// name: inferred, medium confidence: AbstractHeap::GetHeapStats
 namespace f3m_0086df90 {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -2408,10 +2413,10 @@ struct AbstractHeapX {
  unsigned int blockCount;
  HeapBlockList subBuckets[16];
  struct CriticalSection { void* debugInfo; long lockCount, recursionCount; void* owningThread; void* semaphore; unsigned long spinCount; } cs;
- void FUN_0086df90(HeapStatsX*,bool);
+ void AbstractHeap_GetHeapStats(HeapStatsX*,bool);
 };
 // @fnv 0x00aaa0e0
-void AbstractHeapX::FUN_0086df90(HeapStatsX* stats, bool full)
+void AbstractHeapX::AbstractHeap_GetHeapStats(HeapStatsX* stats, bool full)
 {
     EnterCriticalSection(&this->cs);
     stats->pName = this->pName;
@@ -2467,7 +2472,7 @@ void AbstractHeapX::FUN_0086df90(HeapStatsX* stats, bool full)
 
 // @f3 0x0086c600
 namespace f3m_0086c600 {
-namespace f3m_0086c600 { struct Heap { void* FUN_0086b930(unsigned int n); }; extern Heap DAT_01090a78; struct O { char pad[0x200]; int a200, a204; char pad2[0x18]; int a220, a224; char pad3[0x18]; static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); } O() { a200 = 0; a204 = 0; a220 = 0; a224 = 0; } }; extern O* DAT_01090bdc; }
+namespace f3m_0086c600 { struct Heap { void* MemoryManager_Allocate(unsigned int n); }; extern Heap DAT_01090a78; struct O { char pad[0x200]; int a200, a204; char pad2[0x18]; int a220, a224; char pad3[0x18]; static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); } O() { a200 = 0; a204 = 0; a220 = 0; a224 = 0; } }; extern O* DAT_01090bdc; }
 // pdb: ScrapHeapManager::Init | ScrapHeap.obj | tesv_win, call_gap_sim, low
 void __cdecl FUN_0086c600() { f3m_0086c600::DAT_01090bdc = new f3m_0086c600::O(); }
 }   // namespace f3m_0086c600
@@ -2611,45 +2616,45 @@ struct StrArr
 {
     unsigned int m_usSize;
     unsigned int m_usMaxSize;
-    void FUN_00555790(unsigned int);
-    void FUN_005b3880(unsigned int, char*&);
+    void NiTArray_SetSize_4(unsigned int);
+    void NiTArray_SetAt_5(unsigned int, char*&);
 };
 struct FUN_00c51570_Class
 {
-    void* FUN_0082ee90(void*);
+    void* NiNode_GetViewerStrings(void*);
 };
 struct FUN_00833040_Owner
 {
-    char* FUN_00833040(const char*);
+    char* NiPlane_GetViewerString(const char*);
 };
-char* __cdecl FUN_00847b50(GlobalObjectO2_00a7b610*);
+char* __cdecl NiGetViewerString_3(GlobalObjectO2_00a7b610*);
 
 struct FUN_00a9acf0_shell
 {
-    void FUN_008656a0(StrArr* apViewerStrings);
+    void NiBSPNode_GetViewerStrings(StrArr* apViewerStrings);
 };
 
 // @fnv 0x00a9acf0
 // pdb: NiBSPNode::GetViewerStrings | NiBSPNode.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pStrings
-void FUN_00a9acf0_shell::FUN_008656a0(StrArr* apViewerStrings)
+void FUN_00a9acf0_shell::NiBSPNode_GetViewerStrings(StrArr* apViewerStrings)
 {
-    ((FUN_00c51570_Class*)this)->FUN_0082ee90(apViewerStrings);
-    char* pName = FUN_00847b50(DAT_01090958);
+    ((FUN_00c51570_Class*)this)->NiNode_GetViewerStrings(apViewerStrings);
+    char* pName = NiGetViewerString_3(DAT_01090958);
     unsigned int uiIndex = *(unsigned short*)((char*)apViewerStrings + 0xa);
     if (uiIndex >= *(unsigned short*)((char*)apViewerStrings + 0x8))
-        apViewerStrings->FUN_00555790(uiIndex + *(unsigned short*)((char*)apViewerStrings + 0xe));
-    apViewerStrings->FUN_005b3880(uiIndex, pName);
-    pName = ((FUN_00833040_Owner*)((char*)this + 0xac))->FUN_00833040("m_kModelPlane");
+        apViewerStrings->NiTArray_SetSize_4(uiIndex + *(unsigned short*)((char*)apViewerStrings + 0xe));
+    apViewerStrings->NiTArray_SetAt_5(uiIndex, pName);
+    pName = ((FUN_00833040_Owner*)((char*)this + 0xac))->NiPlane_GetViewerString("m_kModelPlane");
     uiIndex = *(unsigned short*)((char*)apViewerStrings + 0xa);
     if (uiIndex >= *(unsigned short*)((char*)apViewerStrings + 0x8))
-        apViewerStrings->FUN_00555790(uiIndex + *(unsigned short*)((char*)apViewerStrings + 0xe));
-    apViewerStrings->FUN_005b3880(uiIndex, pName);
-    pName = ((FUN_00833040_Owner*)((char*)this + 0xbc))->FUN_00833040("m_kWorldPlane");
+        apViewerStrings->NiTArray_SetSize_4(uiIndex + *(unsigned short*)((char*)apViewerStrings + 0xe));
+    apViewerStrings->NiTArray_SetAt_5(uiIndex, pName);
+    pName = ((FUN_00833040_Owner*)((char*)this + 0xbc))->NiPlane_GetViewerString("m_kWorldPlane");
     uiIndex = *(unsigned short*)((char*)apViewerStrings + 0xa);
     if (uiIndex >= *(unsigned short*)((char*)apViewerStrings + 0x8))
-        apViewerStrings->FUN_00555790(uiIndex + *(unsigned short*)((char*)apViewerStrings + 0xe));
-    apViewerStrings->FUN_005b3880(uiIndex, pName);
+        apViewerStrings->NiTArray_SetSize_4(uiIndex + *(unsigned short*)((char*)apViewerStrings + 0xe));
+    apViewerStrings->NiTArray_SetAt_5(uiIndex, pName);
 }
 
 }
@@ -2850,7 +2855,7 @@ void AbstractHeap::FUN_0086ddc0()
 }   // namespace f3m_0086ddc0
 
 // @f3 0x0086dcf0
-// Proposed name (inferred, medium confidence): AbstractHeap::MergeFreeBlocks
+// name: inferred, medium confidence: AbstractHeap::MergeFreeBlocks
 namespace f3m_0086dcf0 {
 namespace Task0723 {
 class MemoryHeapType;
@@ -2976,11 +2981,11 @@ struct AbstractHeap {
  __forceinline HeapFreeList* GetFreeList(unsigned int size) { int bucket = size / m_iBlockAlignment - 1; return bucket >= 1024 ? &m_kFreeListSentinel : &m_kFreeLists[bucket]; }
  __forceinline int GetSubBucket(int size) { if(size > 4096) return -1; return (size / m_iBlockAlignment - 1) / 64; }
  void RemoveBlockFromFreeList(HeapFreeBlock*);
- void FUN_0086daf0(HeapFreeBlock*);
+ void AbstractHeap_AddBlockToFreeList(HeapFreeBlock*);
  void FUN_0086db90(HeapFreeList*,HeapFreeBlock*);
  void IncrementSubBucket(int);
  void DecrementSubBucket(int);
- void FUN_0086dcf0(HeapFreeBlock*,HeapFreeBlock*);
+ void MergeFreeBlocks(HeapFreeBlock*,HeapFreeBlock*);
 };
 inline void AbstractHeap::RemoveBlockFromFreeList(HeapFreeBlock* block)
 {
@@ -2989,7 +2994,7 @@ inline void AbstractHeap::RemoveBlockFromFreeList(HeapFreeBlock* block)
 
 // Clears the block's fields, marks it free, adds it to the free list for its size, and updates the free-block and sub-bucket counters.
 // @fnv 0x00aa9d30
-void AbstractHeap::FUN_0086daf0(HeapFreeBlock* block)
+void AbstractHeap::AbstractHeap_AddBlockToFreeList(HeapFreeBlock* block)
 {
     block->m_pPrevFree = 0;
     block->m_pNextFree = 0;
@@ -3041,7 +3046,7 @@ void AbstractHeap::DecrementSubBucket(int size)
         --m_kSubBucketLists[bucket].iCount;
 }
 // @fnv 0x00aa9970
-void AbstractHeap::FUN_0086dcf0(HeapFreeBlock* pFirstBlock, HeapFreeBlock* pSecondBlock)
+void AbstractHeap::MergeFreeBlocks(HeapFreeBlock* pFirstBlock, HeapFreeBlock* pSecondBlock)
 {
     RemoveBlockFromFreeList(pFirstBlock);
     RemoveBlockFromFreeList(pSecondBlock);
@@ -3053,7 +3058,7 @@ void AbstractHeap::FUN_0086dcf0(HeapFreeBlock* pFirstBlock, HeapFreeBlock* pSeco
     else
         pSecondBlock->GetNext()->SetPrevious(pFirstBlock);
     --m_iFreeBlockCount;
-    FUN_0086daf0(pFirstBlock);
+    AbstractHeap_AddBlockToFreeList(pFirstBlock);
 }
 
 }
@@ -3071,29 +3076,29 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void FUN_00555790(unsigned int);
-    void FUN_005b3880(unsigned int,void* const&);
+    void NiTArray_SetSize_4(unsigned int);
+    void NiTArray_SetAt_5(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) FUN_00555790(index+growBy);
-        FUN_005b3880(index,value);
+        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
+        NiTArray_SetAt_5(index,value);
     }
 };
-void* FUN_00847b50(const char*);
+void* NiGetViewerString_3(const char*);
 void* FUN_00847dd0(const char*,float);
 struct Object {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     float value;
-    void FUN_00845ca0(NameArray*);
-    void FUN_00864ab0(NameArray*);
+    void NiExtraData_GetViewerStrings(NameArray*);
+    void NiFloatExtraData_GetViewerStrings(NameArray*);
 };
 // pdb: NiFloatExtraData::GetViewerStrings | NiFloatExtraData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pStrings
-void Object::FUN_00864ab0(NameArray* names) {
-    FUN_00845ca0(names);
-    void* handle=FUN_00847b50(DAT_0109093c);
+void Object::NiFloatExtraData_GetViewerStrings(NameArray* names) {
+    NiExtraData_GetViewerStrings(names);
+    void* handle=NiGetViewerString_3(DAT_0109093c);
     names->Append(handle);
     handle=FUN_00847dd0(DAT_00e26808,value);
     names->Append(handle);
@@ -3113,16 +3118,16 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void FUN_00555790(unsigned int);
-    void FUN_005b3880(unsigned int,void* const&);
+    void NiTArray_SetSize_4(unsigned int);
+    void NiTArray_SetAt_5(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) FUN_00555790(index+growBy);
-        FUN_005b3880(index,value);
+        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
+        NiTArray_SetAt_5(index,value);
     }
 };
-void* FUN_00847b50(const char*);
-void* FUN_00847b90(const char*,bool);
+void* NiGetViewerString_3(const char*);
+void* NiGetViewerString(const char*,bool);
 struct Object {
     unsigned int unk00;
     unsigned int unk04;
@@ -3132,16 +3137,16 @@ struct Object {
     unsigned int unk14;
     unsigned char enabled:1;
     unsigned char unknownFlags:7;
-    void FUN_00825cd0(NameArray*);
-    void FUN_00865b30(NameArray*);
+    void NiProperty_GetViewerStrings(NameArray*);
+    void NiCullingProperty_GetViewerStrings(NameArray*);
 };
 // pdb: NiCullingProperty::GetViewerStrings | NiCullingProperty.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void Object::FUN_00865b30(NameArray* names) {
-    FUN_00825cd0(names);
-    names->Append(FUN_00847b50(DAT_01090968));
+void Object::NiCullingProperty_GetViewerStrings(NameArray* names) {
+    NiProperty_GetViewerStrings(names);
+    names->Append(NiGetViewerString_3(DAT_01090968));
     bool value=enabled;
-    names->Append(FUN_00847b90(DAT_00e26bc0,value));
+    names->Append(NiGetViewerString(DAT_00e26bc0,value));
 }
 }
 }   // namespace f3m_00865b30
@@ -3226,11 +3231,11 @@ void AbstractHeap::FUN_0086dc60()
 }   // namespace f3m_0086dc60
 
 // @f3 0x0086ba60
-// Proposed name (inferred, medium confidence): MemoryManager::Deallocate
+// name: inferred, medium confidence: MemoryManager::Deallocate
 namespace task0800 {
 void __cdecl FUN_00c064b8(void*);
 struct Heap { virtual void v0(); virtual void v4(); virtual void v8(); virtual void Free(void*, int); };
-struct Pool { bool FUN_0086b870(void*); void FUN_0086d930(void*); };
+struct Pool { bool FUN_0086b870(void*); void MemoryPool_Free(void*); };
 extern Pool* DAT_01090be0[256];
 struct Manager {
  unsigned char active, unk01; unsigned short unk02;
@@ -3299,14 +3304,14 @@ struct Manager {
  int unk0fc;
  Heap* defaultHeap;
  Heap* MemoryManager_GetHeapForPointer(void*);
- void FUN_0086ba60(void* p);
+ void MemoryManager_Deallocate(void* p);
 };
-void Manager::FUN_0086ba60(void* p) {
+void Manager::MemoryManager_Deallocate(void* p) {
  if (!p) return;
  if (!active) { FUN_00c064b8(p); return; }
  if (!defaultHeap) { FUN_00c064b8(p); return; }
  Pool* pool = DAT_01090be0[(unsigned int)p >> 24];
- if (pool && pool->FUN_0086b870(p)) { pool->FUN_0086d930(p); return; }
+ if (pool && pool->FUN_0086b870(p)) { pool->MemoryPool_Free(p); return; }
  Heap* heap = MemoryManager_GetHeapForPointer(p);
  if (heap) heap->Free(p,0);
  else FUN_00c064b8(p);
@@ -3314,11 +3319,11 @@ void Manager::FUN_0086ba60(void* p) {
 }
 
 // @f3 0x0086c170
-// Proposed name (inferred, medium confidence): BSTimer::UpdateGlobalTimeMultiplier
+// name: inferred, medium confidence: BSTimer::UpdateGlobalTimeMultiplier
 extern float DAT_00f7544c, DAT_00f75450, DAT_00f75454;
 namespace f3m_0086c170 {
 // @fnv 0x00aa4e40
-void FUN_0086c170()
+void BSTimer_UpdateGlobalTimeMultiplier()
 {
     if (DAT_00f7544c < DAT_00f75450)
     {
@@ -3384,7 +3389,7 @@ FUN_0086d160::FUN_0086d160(unsigned int a, unsigned int b) : m_04(a), m_08(b), m
 }
 
 // @f3 0x0086d5c0
-// Proposed name (inferred, medium confidence): MemoryHeap::DecommitPages
+// name: inferred, medium confidence: MemoryHeap::DecommitPages
 namespace f3m_0086d5c0 {
 namespace n86d5c0 {
 extern int (__stdcall* const FUN_00d9b150)(void* addr, unsigned int size, unsigned int type);
@@ -3393,9 +3398,9 @@ struct Block { int prev; unsigned int sizeFlags; };
 struct Heap86d5c0 {
     char pad[0x10];
     unsigned int pageSize;
-    void FUN_0086d5c0(n86d5c0::Block* b);
+    void MemoryHeap_DecommitPages(n86d5c0::Block* b);
 };
-void Heap86d5c0::FUN_0086d5c0(n86d5c0::Block* b)
+void Heap86d5c0::MemoryHeap_DecommitPages(n86d5c0::Block* b)
 {
     unsigned int size = b->sizeFlags & 0xfffffff;
     if (size < pageSize) return;
@@ -3411,10 +3416,10 @@ void Heap86d5c0::FUN_0086d5c0(n86d5c0::Block* b)
 // @f3 0x0086bbe0
 // Proposed name (inferred, medium confidence): BSMap::~BSMap
 namespace task0833 {
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct MapBase {
-    virtual ~MapBase() { if(buckets) DAT_01090a78.FUN_0086ba60(buckets); }
+    virtual ~MapBase() { if(buckets) DAT_01090a78.MemoryManager_Deallocate(buckets); }
     unsigned int hashSize;
     void** buckets;
     unsigned int count;
@@ -3459,15 +3464,15 @@ virtual void v6();
 virtual void v7();
 virtual void v8();
 virtual unsigned int Query(unsigned int,int);
-};unsigned int __cdecl FUN_00c067da(unsigned int);struct Owner302{Region302* MemoryManager_GetHeapForPointer(unsigned int);Region302* MemoryManager_GetHeapForPhysicalPointer(unsigned int);unsigned int FUN_0086b8c0(unsigned int);};
+};unsigned int __cdecl crt_msize(unsigned int);struct Owner302{Region302* MemoryManager_GetHeapForPointer(unsigned int);Region302* MemoryManager_GetHeapForPhysicalPointer(unsigned int);unsigned int FUN_0086b8c0(unsigned int);};
 // pdb: MemoryManager::Size | MemoryManager.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: apPtr
-unsigned int Owner302::FUN_0086b8c0(unsigned int address){Cache302*cached=DAT_01090be0[address>>24];if(cached&&address>=cached->base&&address<cached->base+cached->length)return cached->value;Region302*region=MemoryManager_GetHeapForPointer(address);if(!region)region=MemoryManager_GetHeapForPhysicalPointer(address);if(region)return region->Query(address,0);return FUN_00c067da(address);}
+unsigned int Owner302::FUN_0086b8c0(unsigned int address){Cache302*cached=DAT_01090be0[address>>24];if(cached&&address>=cached->base&&address<cached->base+cached->length)return cached->value;Region302*region=MemoryManager_GetHeapForPointer(address);if(!region)region=MemoryManager_GetHeapForPhysicalPointer(address);if(region)return region->Query(address,0);return crt_msize(address);}
 }
 }   // namespace f3m_0086b8c0
 
 // @f3 0x0086d020
-// Proposed name (inferred, medium confidence): ZeroOverheadHeap::GetHeapStats
+// name: inferred, medium confidence: ZeroOverheadHeap::GetHeapStats
 namespace f3m_0086d020 {
 namespace task0850 {
 struct MemoryHeapStats
@@ -3496,10 +3501,10 @@ struct FUN_0086d020_t
     void* m_pPoolBase;
     void* m_pCurrent;
     int m_iAllocationCount;
-    void FUN_0086d020(MemoryHeapStats* apStats, bool abFullBlockInfo);
+    void ZeroOverheadHeap_GetHeapStats(MemoryHeapStats* apStats, bool abFullBlockInfo);
 };
 // @fnv 0x00aa7630
-void FUN_0086d020_t::FUN_0086d020(MemoryHeapStats* apStats, bool abFullBlockInfo)
+void FUN_0086d020_t::ZeroOverheadHeap_GetHeapStats(MemoryHeapStats* apStats, bool abFullBlockInfo)
 {
     if (!apStats)
         return;
@@ -3576,7 +3581,7 @@ struct NiPointerProperty
 extern NiPointerProperty DAT_01090970;
 // @fnv 0x00a8f5b0
 // pdb: NiCullingProperty::_SDMInit | NiCullingProperty.obj | fnv360_0822_retail, call_gap, medium
-void __cdecl FUN_00865a10()
+void __cdecl NiCullingProperty__SDMInit()
 {
     NiPropertyMem* allocated = static_cast<NiPropertyMem*>(FUN_0089eb90(sizeof(NiPropertyMem)));
     NiPropertyMem* fresh;
@@ -3599,7 +3604,7 @@ void __cdecl FUN_00865a10()
 // @f3 0x0086c6a0
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void*, unsigned int, unsigned long, unsigned long);
 namespace task0858 {
-struct MemoryManager { int FUN_006e2080(unsigned int,int,bool*); };
+struct MemoryManager { int MemoryManager_ProcessMemoryProblem(unsigned int,int,bool*); };
 extern MemoryManager DAT_01090a78;
 // pdb: ScrapHeapManager::AllocateBuffer | ScrapHeap.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
 char* __stdcall ScrapHeapManager_AllocateBuffer(unsigned int initialSize) {
@@ -3607,7 +3612,7 @@ char* __stdcall ScrapHeapManager_AllocateBuffer(unsigned int initialSize) {
  int memoryPass=0;
  while(!(bool)(int)(VirtualAlloc(buffer,initialSize,0x1000u,4)!=0)) {
   bool allowSystemAlloc=true;
-  memoryPass=DAT_01090a78.FUN_006e2080(0,memoryPass,&allowSystemAlloc);
+  memoryPass=DAT_01090a78.MemoryManager_ProcessMemoryProblem(0,memoryPass,&allowSystemAlloc);
  }
  return buffer;
 }
@@ -3761,9 +3766,9 @@ public:
     void RemoveBlockFromFreeList(HeapFreeBlock*);
     void IncrementSubBucket(int);
     void DecrementSubBucket(int);
-    void FUN_0086daf0(HeapFreeBlock*);
+    void AbstractHeap_AddBlockToFreeList(HeapFreeBlock*);
     void FUN_0086db90(HeapFreeList*, HeapFreeBlock*);
-    void FUN_0086dcf0(HeapFreeBlock*, HeapFreeBlock*);
+    void MergeFreeBlocks(HeapFreeBlock*, HeapFreeBlock*);
     void FUN_0086ddc0();
     void FUN_0086de90(HeapFreeBlock*);
 };
@@ -3791,7 +3796,7 @@ void AbstractHeap::DecrementSubBucket(int size)
         --m_kSubBucketLists[bucket].iCount;
 }
 
-void AbstractHeap::FUN_0086daf0(HeapFreeBlock* block)
+void AbstractHeap::AbstractHeap_AddBlockToFreeList(HeapFreeBlock* block)
 {
     block->m_pPrevFree = 0;
     block->m_pNextFree = 0;
@@ -3821,7 +3826,7 @@ inline void AbstractHeap::RemoveBlockFromFreeList(HeapFreeBlock* block)
     FUN_0086db90(GetFreeList(block->GetSize()), block);
 }
 
-void AbstractHeap::FUN_0086dcf0(HeapFreeBlock* pFirstBlock, HeapFreeBlock* pSecondBlock)
+void AbstractHeap::MergeFreeBlocks(HeapFreeBlock* pFirstBlock, HeapFreeBlock* pSecondBlock)
 {
     RemoveBlockFromFreeList(pFirstBlock);
     RemoveBlockFromFreeList(pSecondBlock);
@@ -3833,7 +3838,7 @@ void AbstractHeap::FUN_0086dcf0(HeapFreeBlock* pFirstBlock, HeapFreeBlock* pSeco
     else
         pSecondBlock->GetNext()->SetPrevious(pFirstBlock);
     --m_iFreeBlockCount;
-    FUN_0086daf0(pFirstBlock);
+    AbstractHeap_AddBlockToFreeList(pFirstBlock);
 }
 
 void AbstractHeap::FUN_0086de90(HeapFreeBlock* freeBlock)
@@ -3846,7 +3851,7 @@ void AbstractHeap::FUN_0086de90(HeapFreeBlock* freeBlock)
             HeapFreeBlock* previous = (HeapFreeBlock*)block->GetPrevious();
             if (previous && previous->IsFree())
             {
-                FUN_0086dcf0(previous, block);
+                MergeFreeBlocks(previous, block);
                 block = previous;
             }
             else
@@ -3859,7 +3864,7 @@ void AbstractHeap::FUN_0086de90(HeapFreeBlock* freeBlock)
     {
         while (block != m_pLastBlock && block->GetNext()->IsFree())
         {
-            FUN_0086dcf0(block, (HeapFreeBlock*)block->GetNext());
+            MergeFreeBlocks(block, (HeapFreeBlock*)block->GetNext());
         }
     }
     FUN_0086ddc0();
@@ -3934,7 +3939,7 @@ struct FUN_0086cbf0_Class
     unsigned int m_uiItemCount;
     unsigned int m_uiThreadId;
 
-    void __thiscall FUN_0086cbf0();
+    void __thiscall BSReadWriteLock_LockForRead();
 };
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -3944,7 +3949,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volat
 
 // @fnv 0x00aa5ff0
 // pdb: BSReadWriteLock::LockForRead | BSReadWriteLock.obj | fnv360_0721_beta, call_seq, medium
-void __thiscall FUN_0086cbf0_Class::FUN_0086cbf0()
+void __thiscall FUN_0086cbf0_Class::BSReadWriteLock_LockForRead()
 {
     unsigned long threadId = GetCurrentThreadId();
 
@@ -4713,6 +4718,7 @@ void* Reservation::FUN_0086d4c0(unsigned int reserveSize, unsigned int commitSiz
 }   // namespace f3m_0086d4c0
 
 // @f3 0x0086ccf0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0086ccf0 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* dst, long xchg, long cmp);
@@ -4720,10 +4726,10 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 struct FUN_0086ccf0_c {
     volatile long count;
     unsigned long owner;
-    bool FUN_0086ccf0();
+    bool BSReadWriteLock_TryLockForRead();
 };
 // pdb: BSReadWriteLock::TryLockForRead | BSReadWriteLock.obj | fnv360_0822_retail, call_gap, low
-bool FUN_0086ccf0_c::FUN_0086ccf0()
+bool FUN_0086ccf0_c::BSReadWriteLock_TryLockForRead()
 {
     if (owner == GetCurrentThreadId()) {
         count++;
@@ -4844,7 +4850,7 @@ namespace f3m_0086c140 {
 union PerformanceCounter {__int64 QuadPart;};
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(PerformanceCounter*);
 // pdb: BSPrecisionTimer::GetTimer | BSPrecisionTimer.obj | fnv360_0822_retail, call_gap, medium
-unsigned __int64 FUN_0086c140(){
+unsigned __int64 BSPrecisionTimer_GetTimer(){
  PerformanceCounter counter;counter.QuadPart=0;
  QueryPerformanceCounter(&counter);
  return counter.QuadPart;
@@ -4879,12 +4885,12 @@ struct Pool86d930 {
     unsigned short* usage;
     int unk4c, unk50;
     int freeCount;
-    void FUN_0086d930(Page86d930* page);
+    void MemoryPool_Free(Page86d930* page);
 };
 
 // pdb: MemoryPool::Free | MemoryPool.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apPointer
-void Pool86d930::FUN_0086d930(Page86d930* page) {
+void Pool86d930::MemoryPool_Free(Page86d930* page) {
     if (page) {
         lock.FUN_00409a80(str_00e28034);
         page->previous = 0;
@@ -4900,10 +4906,10 @@ void Pool86d930::FUN_0086d930(Page86d930* page) {
 
 // @f3 0x0086bc50
 namespace f3m_0086bc50 {
-namespace f3m_0086bc50 { struct Heap { void FUN_0086ba60(void* p); }; extern Heap DAT_01090a78; }
+namespace f3m_0086bc50 { struct Heap { void MemoryManager_Deallocate(void* p); }; extern Heap DAT_01090a78; }
 // pdb: MemoryManager::GetPoolStats | MemoryManager.obj | tesv_win, objrun_open, low
-class FUN_0086bc50 { public: virtual ~FUN_0086bc50(); int unk4; void* buf; static void operator delete(void* p) { f3m_0086bc50::DAT_01090a78.FUN_0086ba60(p); } };
-FUN_0086bc50::~FUN_0086bc50() { if (buf) f3m_0086bc50::DAT_01090a78.FUN_0086ba60(buf); }
+class FUN_0086bc50 { public: virtual ~FUN_0086bc50(); int unk4; void* buf; static void operator delete(void* p) { f3m_0086bc50::DAT_01090a78.MemoryManager_Deallocate(p); } };
+FUN_0086bc50::~FUN_0086bc50() { if (buf) f3m_0086bc50::DAT_01090a78.MemoryManager_Deallocate(buf); }
 }   // namespace f3m_0086bc50
 
 // @f3 0x0087e360
@@ -4946,14 +4952,14 @@ Obj87e360::Obj87e360()
 namespace f3m_0086c640 {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void*,unsigned long,unsigned long,unsigned long);
 namespace Task0874 {
-struct Manager {int FUN_006e2080(int,int,bool*);};
+struct Manager {int MemoryManager_ProcessMemoryProblem(int,int,bool*);};
 extern Manager DAT_01090a78;
 // pdb: ScrapHeapManager::ExpandBuffer | ScrapHeap.obj | fnv360_0822_retail, call_seq + bridge(caller|call_gap) + skyrim(callee_sim), high
 void __stdcall ScrapHeapManager_ExpandBuffer(char* buffer,unsigned int size,unsigned int additional) {
  int pass=0;
  while(!VirtualAlloc(buffer+size,additional,0x1000,4)) {
   bool allow=true;
-  pass=DAT_01090a78.FUN_006e2080(0,pass,&allow);
+  pass=DAT_01090a78.MemoryManager_ProcessMemoryProblem(0,pass,&allow);
  }
 }
 }
@@ -5136,7 +5142,7 @@ struct ContextScope {
     __forceinline ContextScope(int value) { previous=threadData.memoryContext;threadData.memoryContext=value; }
     __forceinline ~ContextScope() { threadData.memoryContext=previous; }
 };
-struct Heap { void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned int);void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct AllocationBlock {
     unsigned int unk00;
@@ -5165,8 +5171,8 @@ struct AllocationBlock {
     unsigned int unk5c;
     AllocationBlock(unsigned int,unsigned int,unsigned int);
     ~AllocationBlock();
-    static void* operator new(unsigned int bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
-    static void operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new(unsigned int bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
+    static void operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
 struct Owner {
     unsigned int unk000;
@@ -5252,7 +5258,7 @@ void Owner::FUN_0086bf10(unsigned int bytes,unsigned int second,unsigned int thi
     AllocationBlock* block=new AllocationBlock(bytes,second,third);
     if(!block->data) {
         block->~AllocationBlock();
-        DAT_01090a78.FUN_0086ba60(block);
+        DAT_01090a78.MemoryManager_Deallocate(block);
     }
     allocationComplete=true;
 }
@@ -5291,10 +5297,10 @@ struct MemoryHeap : AbstractHeap {
     bool option;
     bool initialized;
     MemoryHeap(unsigned int,unsigned int,unsigned int,bool);
-    void FUN_0086da70();
+    void AbstractHeap_InitHeap();
 };
 // pdb: MemoryHeap::MemoryHeap | MemoryHeap.obj | tesv_win, callee_sim, low
-MemoryHeap::MemoryHeap(unsigned int first,unsigned int second,unsigned int third,bool value) : AbstractHeap(first,second,third,0x10000),option(value) { initialized=false;FUN_0086da70(); }
+MemoryHeap::MemoryHeap(unsigned int first,unsigned int second,unsigned int third,bool value) : AbstractHeap(first,second,third,0x10000),option(value) { initialized=false;AbstractHeap_InitHeap(); }
 }
 }   // namespace f3m_0086d2d0
 
@@ -5309,8 +5315,8 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 class CloneHeap
 {
 public:
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* p);
 };
 extern CloneHeap DAT_01090a78;
 extern const int DAT_00e27f48;
@@ -5335,7 +5341,7 @@ Owner86cf90* Owner86cf90::FUN_0086cf90(unsigned int flags) {
         LeaveCriticalSection(&lock);
     }
     DeleteCriticalSection(&lock);
-    if (flags & 1) DAT_01090a78.FUN_0086ba60(this);
+    if (flags & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 }   // namespace f3m_0086cf90
@@ -5347,8 +5353,8 @@ extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, unsign
 class CloneHeap
 {
 public:
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* p);
 };
 extern CloneHeap DAT_01090a78;
 extern void* DAT_01090fe0[];
@@ -5377,7 +5383,7 @@ void Owner86d770::FUN_0086d770() {
         unsigned int region = (unsigned int)unk04 >> 24;
         for (unsigned int i = 0; i < count; i++) DAT_01090be0[region + i] = 0;
     }
-    DAT_01090a78.FUN_0086ba60(unk48);
+    DAT_01090a78.MemoryManager_Deallocate(unk48);
 }
 }   // namespace f3m_0086d770
 
@@ -5386,8 +5392,8 @@ namespace f3m_0086cb00 {
 class CloneHeap
 {
 public:
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* p);
 };
 extern CloneHeap DAT_01090a78;
 
@@ -5537,8 +5543,8 @@ struct Manager86cb00 {
     int unk238;
     int unk23c;
     Manager86cb00() { unk200 = 0; unk204 = 0; unk220 = 0; unk224 = 0; }
-    static void* operator new(unsigned int size) throw() { return DAT_01090a78.FUN_0086b930(size); }
-    char* FUN_0086c840(unsigned int* size);
+    static void* operator new(unsigned int size) throw() { return DAT_01090a78.MemoryManager_Allocate(size); }
+    char* ScrapHeapManager_RequestBuffer(unsigned int* size);
 };
 
 extern Manager86cb00* DAT_01090bdc;
@@ -5555,7 +5561,7 @@ struct FUN_0086cb00_Obj {
 // pdb params: aiInitialSize
 void FUN_0086cb00_Obj::FUN_0086cb00(unsigned int size) {
     if (!DAT_01090bdc) DAT_01090bdc = new Manager86cb00;
-    char* block = DAT_01090bdc->FUN_0086c840(&size);
+    char* block = DAT_01090bdc->ScrapHeapManager_RequestBuffer(&size);
     unk00 = block;
     unk04 = block;
     unk0c = 0;
@@ -5566,7 +5572,7 @@ void FUN_0086cb00_Obj::FUN_0086cb00(unsigned int size) {
 // @f3 0x0086dc20
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
 namespace task1298 {
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct Base { virtual ~Base() {} };
 struct FUN_0086dc20 : Base {
@@ -5835,7 +5841,7 @@ int unk20a4, unk20a8, unk20ac, unk20b0, unk20b4, unk20b8, unk20bc, unk20c0;
 int unk20c4, unk20c8, unk20cc, unk20d0, unk20d4;
 struct CriticalSection { void* debugInfo; long lockCount; long recursionCount; void* owningThread; void* lockSemaphore; unsigned long spinCount; } section;
 virtual ~FUN_0086dc20();
-static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 FUN_0086dc20::~FUN_0086dc20() { DeleteCriticalSection(&section); }
 }
@@ -5885,14 +5891,14 @@ namespace f3m_0086e5a0 {
 extern "C" __declspec(dllimport) void* __stdcall LoadLibraryA(const char*);
 extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void*,const char*);
 // pdb: NiDX9Renderer::CreateDirect3D9 | NiDX9Renderer.obj | tesv_win, call_seq, medium
-namespace Batch5Dll{typedef void*(__stdcall*Create)(unsigned);extern void* DAT_010912f0;extern void*DAT_010912f4;extern Create DAT_010912f8;extern const char DAT_00e280a8[],DAT_00e28098[],DAT_00e280d8[],DAT_00e280b4[];void __cdecl FUN_00c24b70(const char*,...);int __cdecl FUN_0086e5a0(){int result=0;if(DAT_010912f4==0){Create create=DAT_010912f8;if(!create){DAT_010912f0=LoadLibraryA(DAT_00e280a8);if(!DAT_010912f0)goto failed;create=DAT_010912f8=(Create)GetProcAddress(DAT_010912f0,DAT_00e28098);if(!create)goto failed;}DAT_010912f4=create(32);if(!DAT_010912f4){failed:FUN_00c24b70(DAT_00e280d8);result=-1;}else FUN_00c24b70(DAT_00e280b4);}return result;}}
+namespace Batch5Dll{typedef void*(__stdcall*Create)(unsigned);extern void* DAT_010912f0;extern void*DAT_010912f4;extern Create DAT_010912f8;extern const char DAT_00e280a8[],DAT_00e28098[],DAT_00e280d8[],DAT_00e280b4[];void __cdecl FUN_00c24b70(const char*,...);int __cdecl NiDX9Renderer_CreateDirect3D9(){int result=0;if(DAT_010912f4==0){Create create=DAT_010912f8;if(!create){DAT_010912f0=LoadLibraryA(DAT_00e280a8);if(!DAT_010912f0)goto failed;create=DAT_010912f8=(Create)GetProcAddress(DAT_010912f0,DAT_00e28098);if(!create)goto failed;}DAT_010912f4=create(32);if(!DAT_010912f4){failed:FUN_00c24b70(DAT_00e280d8);result=-1;}else FUN_00c24b70(DAT_00e280b4);}return result;}}
 }   // namespace f3m_0086e5a0
 
 // @f3 0x0086c7b0
 namespace f3m_0086c7b0 {
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, unsigned long size, unsigned long freeType);
 
-void __cdecl FUN_006e1cd0();
+void __cdecl ScrapHeapManager_Instance();
 
 struct ScrapBlock {
     unsigned int size;
@@ -5933,7 +5939,7 @@ void ScrapHeap::ScrapHeap_Deallocate(void* memory)
     unsigned base=(unsigned)m_base;
     unsigned available=end-(unsigned)m_top;
     if (available > half && total > 0x10000) {
-        FUN_006e1cd0();
+        ScrapHeapManager_Instance();
         base-=half;
         base+=total;
         VirtualFree((void*)base, half, 0x4000);
@@ -5963,12 +5969,12 @@ struct Thread86ce90 {
     unsigned long threadId;
     unsigned long parentThreadId;
     bool started;
-    void FUN_0086ce90(unsigned int stackSize, int unused);
+    void BSThread_Initialize(unsigned int stackSize, int unused);
 };
 
 // pdb: BSThread::Initialize | BSThread_Xenon.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aeStackSize, apName, bSuspend
-void Thread86ce90::FUN_0086ce90(unsigned int stackSize, int unused) {
+void Thread86ce90::BSThread_Initialize(unsigned int stackSize, int unused) {
     if (!thread) {
         parentThread = GetCurrentThread();
         parentThreadId = GetCurrentThreadId();
@@ -6012,10 +6018,11 @@ int unk24;
 int unk28;
 int unk2c;
 // pdb: AbstractHeap::InitHeap | AbstractHeap.obj | tesv_win, call_seq, medium
-void* allocation;int unk34;int unk38;int unk3c;int unk40;char buffer[0x2000];char* cursor;Counters counts;int unk2050;int unk2054;Slot slots[16];void FUN_0086da70();};void Owner::FUN_0086da70(){allocation=table->open(this,unk14,unk1c);if(!allocation)FUN_00c06b0d(0);cursor=buffer+0x1ff8;char** dataCursor=&slots[0].data;for(int i=0;i<16;++i,dataCursor=reinterpret_cast<char**>(reinterpret_cast<char*>(dataCursor)+sizeof(Slot))){*dataCursor=buffer+i*0x200;Slot* record=reinterpret_cast<Slot*>(reinterpret_cast<char*>(dataCursor)-offsetof(Slot,data));record->count=0;}FUN_00c00610(buffer,0,0x2000);memset(&counts,0,sizeof(counts));}}
+void* allocation;int unk34;int unk38;int unk3c;int unk40;char buffer[0x2000];char* cursor;Counters counts;int unk2050;int unk2054;Slot slots[16];void AbstractHeap_InitHeap();};void Owner::AbstractHeap_InitHeap(){allocation=table->open(this,unk14,unk1c);if(!allocation)FUN_00c06b0d(0);cursor=buffer+0x1ff8;char** dataCursor=&slots[0].data;for(int i=0;i<16;++i,dataCursor=reinterpret_cast<char**>(reinterpret_cast<char*>(dataCursor)+sizeof(Slot))){*dataCursor=buffer+i*0x200;Slot* record=reinterpret_cast<Slot*>(reinterpret_cast<char*>(dataCursor)-offsetof(Slot,data));record->count=0;}FUN_00c00610(buffer,0,0x2000);memset(&counts,0,sizeof(counts));}}
 }   // namespace f3m_0086da70
 
 // @f3 0x0086b930
+// name: inferred, medium confidence (two separate readings agree): MemoryManager::Allocate
 namespace f3m_0086b930 {
 
 
@@ -6023,7 +6030,7 @@ void* FUN_00c063f5(unsigned int size);
 
 struct SizeClassHeap
 {
-    void* FUN_0086d7d0();
+    void* MemoryPool_Allocate();
 };
 extern SizeClassHeap* DAT_01090fe0[];
 extern unsigned int DAT_01179af4;
@@ -6218,11 +6225,11 @@ public:
     int unk104, unk108, unk10c, unk110, unk114;
     char unk118;
     bool m_b119;
-    int FUN_006e2080(Heap* heap, int value, bool* flag);
-    void* FUN_0086b930(unsigned int bytes);
+    int MemoryManager_ProcessMemoryProblem(Heap* heap, int value, bool* flag);
+    void* MemoryManager_Allocate(unsigned int bytes);
 };
 
-void* CloneHeap::FUN_0086b930(unsigned int bytes)
+void* CloneHeap::MemoryManager_Allocate(unsigned int bytes)
 {
     if (!m_b00)
         return FUN_00c063f5(bytes);
@@ -6242,7 +6249,7 @@ void* CloneHeap::FUN_0086b930(unsigned int bytes)
             SizeClassHeap* sizeHeap = DAT_01090fe0[aligned >> 2];
             if (sizeHeap)
             {
-                void* result = sizeHeap->FUN_0086d7d0();
+                void* result = sizeHeap->MemoryPool_Allocate();
                 if (result)
                     return result;
             }
@@ -6263,7 +6270,7 @@ void* CloneHeap::FUN_0086b930(unsigned int bytes)
             if (result)
                 return result;
         }
-        value = FUN_006e2080(threadHeap ? threadHeap : defHeap, value, &flag);
+        value = MemoryManager_ProcessMemoryProblem(threadHeap ? threadHeap : defHeap, value, &flag);
         if (!flag)
             continue;
         result = FUN_00c063f5(aligned);
@@ -6308,13 +6315,13 @@ public:
     RecursiveLock lock;
     void* ScrapHeapManager_AllocateBuffer(unsigned int bytes) throw();
     void ScrapHeapManager_ExpandBuffer(void* memory,unsigned int oldBytes,unsigned int additionalBytes) throw();
-    void* FUN_0086c840(unsigned int* bytes);
+    void* ScrapHeapManager_RequestBuffer(unsigned int* bytes);
 };
 }
 
 // pdb: ScrapHeapManager::RequestBuffer | ScrapHeap.obj | fnv360_0822_retail, ustr, medium
 // pdb params: ariRequestedInitialSize
-void* CacheAllocateFast::Cache::FUN_0086c840(unsigned int* bytes)
+void* CacheAllocateFast::Cache::ScrapHeapManager_RequestBuffer(unsigned int* bytes)
 {
     if(count==0)
         return ScrapHeapManager_AllocateBuffer(*bytes);
@@ -6358,6 +6365,7 @@ void* CacheAllocateFast::Cache::FUN_0086c840(unsigned int* bytes)
 }   // namespace f3m_0086c840
 
 // @f3 0x0086b610
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0086b610 {
 struct PoolLock { volatile int owner; };
 extern PoolLock DAT_0106e5a0;
@@ -6366,14 +6374,14 @@ struct Link { Link* next; Link* prev; void* data; };
 extern Link* DAT_0106e588;
 extern unsigned int DAT_0106e5a4;
 extern int (__stdcall *DAT_00d9b06c)(volatile int*, int, int);
-void FUN_00422ab0();
+void NiTAbstractPoolAllocator_CreateFreeMem();
 inline Link* NewLink()
 {
     reinterpret_cast<QueueLockCalls*>(&DAT_0106e5a0)->FUN_00409a80(0);
     Link* n = DAT_0106e588;
     if (!n)
     {
-        FUN_00422ab0();
+        NiTAbstractPoolAllocator_CreateFreeMem();
         n = DAT_0106e588;
     }
     DAT_0106e588 = n->next;
@@ -6391,11 +6399,11 @@ struct Source { void** data; unsigned count; };
 struct Owner {
     int unk00; int unk04; int unk08;
     Link* head; Link* tail; unsigned size;
-    void FUN_0086b610(Source* source);
+    void NiBackToFrontAccumulator_RegisterObjectArray(Source* source);
 };
 // pdb: NiBackToFrontAccumulator::RegisterObjectArray | NiBackToFrontAccumulator.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kArray
-void Owner::FUN_0086b610(Source* source)
+void Owner::NiBackToFrontAccumulator_RegisterObjectArray(Source* source)
 {
     unsigned count = source->count;
     for (unsigned i = 0; i < count; ++i) {
@@ -6413,11 +6421,11 @@ void Owner::FUN_0086b610(Source* source)
 
 // @f3 0x0086d690
 namespace n86d690 {
-struct Heap { void* FUN_0086b930(unsigned int bytes); };
+struct Heap { void* MemoryManager_Allocate(unsigned int bytes); };
 extern Heap DAT_01090a78;
 struct Slot {
     unsigned short v;
-    static void* operator new[](unsigned int bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
+    static void* operator new[](unsigned int bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
 };
 }
 struct Pool86d690;
@@ -6475,28 +6483,28 @@ Pool86d690::Pool86d690(unsigned int a, unsigned int sz, int o)
 
 // @f3 0x0086bcb0
 namespace f3m_0086bcb0 {
-struct Heap { void* FUN_0086b930(unsigned int n); };
+struct Heap { void* MemoryManager_Allocate(unsigned int n); };
 extern Heap DAT_01090a78;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 struct FUN_0086cb70 {
     int unk00, unk04, unk08, unk0c;
     FUN_0086cb70();
-    static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
+    static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
     static void operator delete(void* p);
 };
 struct Map {
     __declspec(noalias) void FUN_00bea7b0(unsigned int key, FUN_0086cb70** out);
-    void FUN_004d4260(unsigned int key, FUN_0086cb70* value);
+    void BSMapBase_SetAt(unsigned int key, FUN_0086cb70* value);
     __forceinline FUN_0086cb70* Find(unsigned int key) { FUN_0086cb70* found = 0; FUN_00bea7b0(key, &found); return found; }
 };
 struct Owner {
     char unk000[0x104];
     Map map;
     __forceinline FUN_0086cb70* Create() { return new FUN_0086cb70; }
-    FUN_0086cb70* FUN_0086bcb0();
+    FUN_0086cb70* MemoryManager_GetThreadScrapHeap();
 };
 // pdb: MemoryManager::GetThreadScrapHeap | MemoryManager.obj | fnv360_0822_retail, call_seq, medium
-FUN_0086cb70* Owner::FUN_0086bcb0()
+FUN_0086cb70* Owner::MemoryManager_GetThreadScrapHeap()
 {
     unsigned int thread = GetCurrentThreadId();
     {
@@ -6507,13 +6515,14 @@ FUN_0086cb70* Owner::FUN_0086bcb0()
     }
     {
         FUN_0086cb70* made = new FUN_0086cb70;
-        map.FUN_004d4260(thread, made);
+        map.BSMapBase_SetAt(thread, made);
         return made;
     }
 }
 }
 
 // @f3 0x0086d240
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0086d240 {
 namespace workerB86d240 {
 extern long (__stdcall* DAT_00d9b06c)(volatile long*, long, long);
@@ -6542,11 +6551,11 @@ struct Owner {
     int count;
     int unk18, unk1c;
     Lock lock;
-    void* FUN_0086d240(unsigned, int);
+    void* ZeroOverheadHeap_Allocate(unsigned, int);
 };
 
 // pdb: ZeroOverheadHeap::Allocate | ZeroOverheadHeap.obj | tesv_win, objrun_open, low
-void* Owner::FUN_0086d240(unsigned size, int unused) {
+void* Owner::ZeroOverheadHeap_Allocate(unsigned size, int unused) {
     unsigned available = bytes;
     if (!available)
         return (void*)available;
@@ -6571,9 +6580,9 @@ namespace f3m_0086bd50 {
 void* __cdecl FUN_00c00610(void* dest, int value, unsigned int size);
 void __cdecl FUN_0086cbc0();
 void __cdecl FUN_0086d9a0();
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
-struct Elem86 { ~Elem86(); static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); } };
+struct Elem86 { ~Elem86(); static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); } };
 struct MapBase {
     virtual ~MapBase();
     unsigned int hashSize;
@@ -6581,12 +6590,12 @@ struct MapBase {
     unsigned int count;
     void FUN_006bd950();
 };
-MapBase::~MapBase() { if (buckets) DAT_01090a78.FUN_0086ba60(buckets); }
+MapBase::~MapBase() { if (buckets) DAT_01090a78.MemoryManager_Deallocate(buckets); }
 struct MapItem86 { MapItem86* next; unsigned int key; Elem86* val; };
 struct FUN_0086bbe0 : public MapBase {
     virtual ~FUN_0086bbe0();
     virtual unsigned int KeyToHashIndex(unsigned int key) const;
-    void FUN_0089a5d0(void** cur, unsigned int* key, Elem86** val)
+    void NiTMapBase_GetNext_2(void** cur, unsigned int* key, Elem86** val)
     {
         MapItem86* item = (MapItem86*)*cur;
         *key = item->key;
@@ -6631,7 +6640,7 @@ FUN_0086bd50::~FUN_0086bd50()
     if (cur) {
         do {
             unsigned int key;
-            pkMap->FUN_0089a5d0((void**)&cur, &key, &val);
+            pkMap->NiTMapBase_GetNext_2((void**)&cur, &key, &val);
             if (val) delete val;
         } while (cur);
     }
@@ -6647,7 +6656,7 @@ FUN_0086bd50::~FUN_0086bd50()
             m_ap1[i] = 0;
         }
         void** tmp1 = m_ap1;
-        DAT_01090a78.FUN_0086ba60(tmp1);
+        DAT_01090a78.MemoryManager_Deallocate(tmp1);
     }
     if (m_ap2) {
         for (unsigned short i = 0; i < m_s04; ++i) {
@@ -6656,7 +6665,7 @@ FUN_0086bd50::~FUN_0086bd50()
             m_ap2[i] = 0;
         }
         void** tmp2 = m_ap2;
-        DAT_01090a78.FUN_0086ba60(tmp2);
+        DAT_01090a78.MemoryManager_Deallocate(tmp2);
     }
 }
 }
@@ -6703,11 +6712,11 @@ struct Pool {
         if (node->f00 != 0) ((Node*)node->f00)->f04 = node->f04;
         if (node->f04 != 0) node->f04->f00 = node->f00;
     }
-    void* FUN_0086d7d0();
+    void* MemoryPool_Allocate();
 };
 // pdb: MemoryPool::Allocate | MemoryPool.obj | fnv360_0822_retail, ustr, medium
 // pdb params: requested
-void* Pool::FUN_0086d7d0()
+void* Pool::MemoryPool_Allocate()
 {
     Lock* lk = &m_lock;
     lk->FUN_00409a80(DAT_00e2801c);
@@ -6760,6 +6769,7 @@ void* Pool::FUN_0086d7d0()
 }   // namespace f3m_0086d7d0
 
 // @f3 0x0087a310
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 
 struct ZItem;
@@ -7001,8 +7011,8 @@ struct ZB {
 };
 struct ZV { virtual ~ZV(); };
 struct ZV2 { virtual ~ZV2(); virtual void v1(); virtual void v2(unsigned a); };
-struct ZPlain { void FUN_00883ac0(); };
-struct ZMgr { void FUN_0086ba60(unsigned v); };
+struct ZPlain { void NiDX9LightManager_Destructor(); };
+struct ZMgr { void MemoryManager_Deallocate(unsigned v); };
 struct ZLink { int unk0; int unk4; int unk8; ZLink* next; };
 struct ZChain { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; ZChain* next; };
 struct ZNode { ZNode* next; unsigned key; ZChain* val; };
@@ -7010,8 +7020,8 @@ struct ZNode { ZNode* next; unsigned key; ZChain* val; };
 void FUN_0089ec10(void* p, unsigned size);
 void FUN_0089e890(void* p);
 void FUN_0085b8c0();
-void FUN_0088bcc0();
-void FUN_00882980();
+void NiD3DShaderInterface_ShutdownShaderSystem();
+void NiDX9AdditionalDepthStencilBufferData_ShutdownAll();
 void FUN_00884eb0(void* p);
 void NiStream_UnregisterLoader(void (*f)());
 void FUN_00e24890();
@@ -7703,7 +7713,7 @@ FUN_0087a310::~FUN_0087a310() throw()
     }
     for (int j = 0; j < 4; j++) {
         for (int k = 0; k < 22; k++)
-            g_mgr.FUN_0086ba60(m700[j][k]);
+            g_mgr.MemoryManager_Deallocate(m700[j][k]);
         if (m870.p[j]) {
             m870.p[j]->DecRef();
             m870.p[j] = 0;
@@ -7740,8 +7750,8 @@ FUN_0087a310::~FUN_0087a310() throw()
     }
     FUN_0085b8c0();
     this->FUN_0087a230();
-    FUN_0088bcc0();
-    FUN_00882980();
+    NiD3DShaderInterface_ShutdownShaderSystem();
+    NiDX9AdditionalDepthStencilBufferData_ShutdownAll();
     m8cc.RemoveAll();
     m8dc.RemoveAll();
     m8ec.RemoveAll();
@@ -7775,7 +7785,7 @@ FUN_0087a310::~FUN_0087a310() throw()
         unsigned k2;
         ZChain* v;
         mb14.GetNextI(cur, k2, v);
-        g_mgr.FUN_0086ba60((unsigned)v);
+        g_mgr.MemoryManager_Deallocate((unsigned)v);
     }
     m8a8 = 0;
     delete m8bc;
@@ -7796,7 +7806,7 @@ FUN_0087a310::~FUN_0087a310() throw()
     m8c4 = 0;
     ZPlain* pl = m8c8;
     if (pl) {
-        pl->FUN_00883ac0();
+        pl->NiDX9LightManager_Destructor();
         FUN_0089ec10(pl, 0x23c);
     }
     m8c8 = 0;
@@ -7810,9 +7820,9 @@ FUN_0087a310::~FUN_0087a310() throw()
         m288->Release();
         m288 = 0;
     }
-    g_mgr.FUN_0086ba60(ma80);
-    g_mgr.FUN_0086ba60(ma84);
-    g_mgr.FUN_0086ba60(ma88);
+    g_mgr.MemoryManager_Deallocate(ma80);
+    g_mgr.MemoryManager_Deallocate(ma84);
+    g_mgr.MemoryManager_Deallocate(ma88);
     FUN_0089e890(ma90);
     this->FUN_00873bf0();
     this->FUN_00873c60();
@@ -7826,7 +7836,7 @@ namespace f3m_0086c710 {
 struct VmMgr86c710 {
     void __thiscall ScrapHeapManager_ExpandBuffer(void* base, unsigned int oldSize, unsigned int addSize);
 };
-VmMgr86c710* __cdecl FUN_006e1cd0();
+VmMgr86c710* __cdecl ScrapHeapManager_Instance();
 
 struct Hdr86c710 {
     unsigned int size;
@@ -7865,7 +7875,7 @@ void* Arena86c710::ScrapHeap_Allocate(unsigned int size, unsigned int align) {
                 totalCap *= 2;
                 addCap = totalCap - curCap;
             }
-            FUN_006e1cd0()->ScrapHeapManager_ExpandBuffer(base, curCap, addCap);
+            ScrapHeapManager_Instance()->ScrapHeapManager_ExpandBuffer(base, curCap, addCap);
             end += addCap;
         }
     }
@@ -8028,12 +8038,12 @@ int unk230;
 int unk234;
 int unk238;
 int unk23c;
-Recycler():unk200(0),unk204(0),unk220(0),unk224(0){} void* operator new(unsigned);void FUN_0086c9a0(void*,unsigned);};extern Recycler* DAT_01090bdc;
-struct Heap {void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;
-void* Recycler::operator new(unsigned size){return DAT_01090a78.FUN_0086b930(size);}
+Recycler():unk200(0),unk204(0),unk220(0),unk224(0){} void* operator new(unsigned);void ScrapHeapManager_ReleaseBuffer(void*,unsigned);};extern Recycler* DAT_01090bdc;
+struct Heap {void* MemoryManager_Allocate(unsigned);};extern Heap DAT_01090a78;
+void* Recycler::operator new(unsigned size){return DAT_01090a78.MemoryManager_Allocate(size);}
 struct Object {char* first;int count;char* last;void FUN_0086caa0();};
 // pdb: ScrapHeap::~ScrapHeap | ScrapHeap.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: TESObjectREFR::AddMasterParticleAddonNodes)
-void Object::FUN_0086caa0(){if(!DAT_01090bdc)DAT_01090bdc=new Recycler;DAT_01090bdc->FUN_0086c9a0(first,last-first);first=0;count=0;}
+void Object::FUN_0086caa0(){if(!DAT_01090bdc)DAT_01090bdc=new Recycler;DAT_01090bdc->ScrapHeapManager_ReleaseBuffer(first,last-first);first=0;count=0;}
 }
 }   // namespace f3m_0086caa0
 
@@ -8056,10 +8066,10 @@ struct ScrapHeapManager86ca30 {
     unsigned int total;
     char pad208[0x18];
     Lock86ca30 lock;
-    void FUN_0086ca30();
+    void ScrapHeapManager_FreeAllBuffers();
 };
 // pdb: ScrapHeapManager::FreeAllBuffers | ScrapHeap.obj | fnv360_0822_retail, ustr, medium
-void ScrapHeapManager86ca30::FUN_0086ca30()
+void ScrapHeapManager86ca30::ScrapHeapManager_FreeAllBuffers()
 {
     if (count == 0)
         return;
@@ -8074,6 +8084,7 @@ void ScrapHeapManager86ca30::FUN_0086ca30()
 }   // namespace f3m_0086ca30
 
 // @f3 0x0086c280
+// name: medium confidence, the symbol link and a separate reading agree
 extern float DAT_00f7544c;
 namespace f3m_0086c280 {
 namespace f3m_0086c280 {
@@ -8090,12 +8101,12 @@ struct Timer86c280 {
     bool useGlobal18;
     bool zeroDelta19;
 
-    void FUN_0086c280(unsigned int currentTime);
+    void BSTimer_Update(unsigned int currentTime);
 };
 
 // pdb: BSTimer::Update | BSTimer.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: aiTime
-void Timer86c280::FUN_0086c280(unsigned int currentTime)
+void Timer86c280::BSTimer_Update(unsigned int currentTime)
 {
     unsigned int adjustedTime = currentTime - pauseOffset14;
     if (paused00) {
@@ -8223,25 +8234,25 @@ unsigned int Owner::FUN_0086e080(Stream* stream) {
 namespace f3m_0086bae0 {
 struct Heap {
     unsigned FUN_0086b8c0(void* block);
-    void* FUN_0086b930(unsigned size);
-    void FUN_0086ba60(void* block);
-    void* FUN_0086bae0(void* oldBlock, unsigned newSize);
+    void* MemoryManager_Allocate(unsigned size);
+    void MemoryManager_Deallocate(void* block);
+    void* MemoryManager_Reallocate(void* oldBlock, unsigned newSize);
 };
-extern void FUN_00c06546(void* oldBlock, unsigned newSize);
+extern void crt_realloc(void* oldBlock, unsigned newSize);
 // pdb: MemoryManager::Reallocate | MemoryManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apMem, apMem, aSize, aSize, apFileName, aiLine, apFunction
-void* Heap::FUN_0086bae0(void* oldBlock, unsigned newSize)
+void* Heap::MemoryManager_Reallocate(void* oldBlock, unsigned newSize)
 {
     void* result = 0;
     unsigned oldSize = FUN_0086b8c0(oldBlock);
     if (oldSize) {
-        result = FUN_0086b930(newSize);
+        result = MemoryManager_Allocate(newSize);
         unsigned limit = *(unsigned*)&newSize;
         if(oldSize > limit) oldSize = limit;
         memcpy(result, oldBlock, oldSize);
-        FUN_0086ba60(oldBlock);
+        MemoryManager_Deallocate(oldBlock);
     } else {
-        FUN_00c06546(oldBlock, newSize);
+        crt_realloc(oldBlock, newSize);
     }
     return result;
 }
@@ -8258,10 +8269,10 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 struct FUN_0086cc50_c {
     volatile long count;
     unsigned long owner;
-    void FUN_0086cc50();
+    void BSReadWriteLock_LockForWrite();
 };
 // pdb: BSReadWriteLock::LockForWrite | BSReadWriteLock.obj | fnv360_0822_retail, call_gap, medium
-void FUN_0086cc50_c::FUN_0086cc50()
+void FUN_0086cc50_c::BSReadWriteLock_LockForWrite()
 {
     unsigned long tid = GetCurrentThreadId();
     if (owner == tid) {
@@ -8284,7 +8295,7 @@ void FUN_0086cc50_c::FUN_0086cc50()
 }   // namespace f3m_0086cc50
 
 // @f3 0x0086e220
-// Proposed name (inferred, medium confidence): AbstractHeap::BaseAllocate
+// name: inferred, medium confidence: AbstractHeap::BaseAllocate
 namespace f3m_0086e220 {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void*, unsigned int, unsigned long, unsigned long);
 extern void (__stdcall* DAT_00d9b09c)(void*);
@@ -8446,19 +8457,19 @@ class AbstractHeap
         }
         ++iNumBlocks;
     }
-    void* FUN_0086e220(unsigned int size);
+    void* AbstractHeap_BaseAllocate(unsigned int size);
     __forceinline void IncrementSubBucket(int size)
     {
         int bucket = GetSubBucket(size);
         if (bucket != -1)
             ++pSubBuckets[bucket].iCount;
     }
-    void FUN_0086daf0(HeapFreeBlock* block);
+    void AbstractHeap_AddBlockToFreeList(HeapFreeBlock* block);
     void FUN_0086db90(HeapFreeList* list, HeapFreeBlock* block);
     void FUN_0086de90(HeapFreeBlock* block);
 };
 
-void AbstractHeap::FUN_0086daf0(HeapFreeBlock* block)
+void AbstractHeap::AbstractHeap_AddBlockToFreeList(HeapFreeBlock* block)
 {
     block->m_pPrevFree = 0;
     block->m_pNextFree = 0;
@@ -8469,7 +8480,7 @@ void AbstractHeap::FUN_0086daf0(HeapFreeBlock* block)
     IncrementSubBucket(block->GetSize());
 }
 
-void* AbstractHeap::FUN_0086e220(unsigned int size)
+void* AbstractHeap::AbstractHeap_BaseAllocate(unsigned int size)
 {
     DAT_00d9b09c(&CriticalSectionO);
     if (size <= 8)
@@ -8524,7 +8535,7 @@ void* AbstractHeap::FUN_0086e220(unsigned int size)
                         bool bCommitted = VirtualAlloc(pBlock, iCommitSize, 4096, 4) != 0;
                         if (!bCommitted)
                         {
-                            FUN_0086daf0(pBlock);
+                            AbstractHeap_AddBlockToFreeList(pBlock);
                             DAT_00d9b0a0(&CriticalSectionO);
                             return 0;
                         }
@@ -8544,7 +8555,7 @@ void* AbstractHeap::FUN_0086e220(unsigned int size)
                         pNext->SetPrevious(pNewBlock);
                     }
                     ++iNumBlocks;
-                    FUN_0086daf0(pNewBlock);
+                    AbstractHeap_AddBlockToFreeList(pNewBlock);
                     FUN_0086de90(pNewBlock);
                 }
                 else
@@ -8554,7 +8565,7 @@ void* AbstractHeap::FUN_0086e220(unsigned int size)
                         bool bCommitted = VirtualAlloc(pBlock, size + sizeof(MemoryBlockHeader), 4096, 4) != 0;
                         if (!bCommitted)
                         {
-                            FUN_0086daf0(pBlock);
+                            AbstractHeap_AddBlockToFreeList(pBlock);
                             DAT_00d9b0a0(&CriticalSectionO);
                             return 0;
                         }
@@ -8603,16 +8614,16 @@ void* AbstractHeap::FUN_0086e220(unsigned int size)
 }   // namespace f3m_0086e220
 
 // @f3 0x00863ee0
-// Proposed name (inferred, medium confidence): NiIntegerExtraData::~NiIntegerExtraData
+// name: inferred, medium confidence: NiIntegerExtraData::~NiIntegerExtraData
 extern char DAT_00e2652c;
 namespace f3m_00863ee0 {
 namespace cleanup_863ee0 {
 struct Object {
     void* table;
     void FUN_00845a20();
-    void FUN_00863ee0();
+    void NiIntegerExtraData_Destructor();
 };
-void Object::FUN_00863ee0()
+void Object::NiIntegerExtraData_Destructor()
 {
     table = &DAT_00e2652c;
     FUN_00845a20();
@@ -8627,10 +8638,10 @@ namespace cleanup_86b120 {
 struct Object {
     void* table;
     void FUN_00825830();
-    void FUN_0086b120();
+    void NiLODData_Destructor();
 };
 // pdb: NiLODData::~NiLODData | NiLODData.obj | fnv360_0822_retail, objrun_prop, medium
-void Object::FUN_0086b120()
+void Object::NiLODData_Destructor()
 {
     table = &DAT_00e27b64;
     FUN_00825830();
@@ -8654,7 +8665,7 @@ namespace Dtor_00865d20
 
 struct Owner
 {
-    void FUN_0086b510();
+    void NiBackToFrontAccumulator_Destructor();
     void FUN_00865d20();
 };
 
@@ -8662,7 +8673,7 @@ struct Owner
 void Owner::FUN_00865d20()
 {
     *(int*)this = (int)&FUN_00e26cac;
-    FUN_0086b510();
+    NiBackToFrontAccumulator_Destructor();
 }
 }
 }   // namespace f3m_00865d20
@@ -8690,17 +8701,17 @@ int __stdcall FUN_0086c400(unsigned int, unsigned int, unsigned int, unsigned in
 }   // namespace f3m_0086c400
 
 // @f3 0x0086d3f0
-// Proposed name (inferred, medium confidence): MemoryHeap::GetHeapStats
+// name: inferred, medium confidence: MemoryHeap::GetHeapStats
 namespace f3m_0086d3f0 {
 namespace fn_0086d3f0 {
 struct MemoryHeap {
     int m_poolEntries[2108];
     bool m_statsDisabled;
-    void FUN_0086df90(void* stats, bool detailed);
-    void FUN_0086d3f0(void* stats, bool detailed);
+    void AbstractHeap_GetHeapStats(void* stats, bool detailed);
+    void GetHeapStats(void* stats, bool detailed);
 };
-void MemoryHeap::FUN_0086d3f0(void* stats, bool detailed) {
-    FUN_0086df90(stats, (!m_statsDisabled) & detailed);
+void MemoryHeap::GetHeapStats(void* stats, bool detailed) {
+    AbstractHeap_GetHeapStats(stats, (!m_statsDisabled) & detailed);
 }
 }
 }   // namespace f3m_0086d3f0

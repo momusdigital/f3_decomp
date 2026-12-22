@@ -51,7 +51,7 @@ void FUN_00a800c0_cls::FUN_00a800c0(void* value)
 // @f3 0x00a8f350
 extern float DAT_010660c0;
 namespace f3m_00a8f350 {
-void __cdecl FUN_00901e90(void* arr, int capacity, int stride);
+void __cdecl hkArrayUtil__reserve(void* arr, int capacity, int stride);
 namespace f3m_00a8f350 {
 struct ByteArray {
     char* m_data;
@@ -63,7 +63,7 @@ struct ByteArray {
         int cap = m_capacityAndFlags & 0x3fffffff;
         if (cap < n) {
             int c2 = cap * 2;
-            FUN_00901e90(this, n < c2 ? c2 : n, 1);
+            hkArrayUtil__reserve(this, n < c2 ? c2 : n, 1);
         }
     }
 };
@@ -76,7 +76,7 @@ struct FUN_00a8f350 {
     int unk1c;
     const char* m20;
     FUN_00a8f350(int capacity, int a, int b);
-    void FUN_00a8f110(int a, int b);
+    void hkMonitorStreamAnalyzer_resetNumThreads(int a, int b);
 };
 // pdb: hkMonitorStreamAnalyzer::hkMonitorStreamAnalyzer | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, uconst, low
 // pdb params: memorySize, numThreads, numSpus
@@ -85,7 +85,7 @@ FUN_00a8f350::FUN_00a8f350(int capacity, int a, int b)
     DAT_010660c0 = 16666.6f;
     m0c.reserve(capacity);
     m20 = "Simulate";
-    FUN_00a8f110(a, b);
+    hkMonitorStreamAnalyzer_resetNumThreads(a, b);
 }
 }   // namespace f3m_00a8f350
 
@@ -130,7 +130,7 @@ struct Q8MemMgr
 };
 
 extern "C" unsigned long (__stdcall* const DAT_00d9b080)(unsigned long);
-extern "C" void FUN_00901e90(Q8Str* s, int newCap, int elemSize);
+extern "C" void hkArrayUtil__reserve(Q8Str* s, int newCap, int elemSize);
 extern "C" void _ReadWriteBarrier();
 extern "C" void q8_memcpy(void* dst, const void* src, unsigned int n);
 
@@ -160,7 +160,7 @@ static Q8Str* FUN_00a833a0(Q8Obj* obj, Q8Str* out, int arg, char flag)
             int nc = cap * 2;
             if (need >= nc)
                 nc = need;
-            FUN_00901e90(out, nc, 1);
+            hkArrayUtil__reserve(out, nc, 1);
         }
         char* dst = out->m_data;
         out->m_len = need;
@@ -191,23 +191,23 @@ void q8_probe_caller()
 
 // @f3 0x00a90a10
 struct StrBuf { int unk00; int unk04; int unk08;
-  StrBuf(void** b, int n) throw(); void FUN_00943710(const char* s) throw(); void FUN_00943a60() throw(); };
+  StrBuf(void** b, int n) throw(); void hkOstream_OperatorShiftLeft_3(const char* s) throw(); void FUN_00943a60() throw(); };
 struct Logger { virtual void v0(); virtual void v1(); virtual void v2(); virtual void Log(int a, unsigned int h, const char* m, const char* f, int line) throw(); };
 extern Logger* DAT_010f3364;
 struct Obj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual int GetKind() throw();
-  int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkb0; int FUN_00959f80() throw(); int FUN_0095a000() throw(); int FUN_0095a020() throw(); };
+  int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkb0; int hkpRagdollConstraintData_getTwistMotor() throw(); int hkpRagdollConstraintData_getConeMotor() throw(); int hkpRagdollConstraintData_getPlaneMotor() throw(); };
 // pdb: hkpConstraintUtils::getConstraintMotors | hkpConstraintUtils.obj | fnv360_0822_retail, ustr + skyrim(ustr), high
 int hkpConstraintUtils_getConstraintMotors(Obj* o, int* a, int* b, int* c)
 {
     switch (o->GetKind()) {
     case 2: *a = o->unkb0; *b = 0; *c = 0; return 0;
-    case 7: *a = o->FUN_00959f80(); *b = o->FUN_0095a000(); *c = o->FUN_0095a020(); return 0;
+    case 7: *a = o->hkpRagdollConstraintData_getTwistMotor(); *b = o->hkpRagdollConstraintData_getConeMotor(); *c = o->hkpRagdollConstraintData_getPlaneMotor(); return 0;
     default: break;
     }
     *c = 0; *b = 0; *a = 0;
     void* buf[128];
     StrBuf s(buf, 0x200);
-    s.FUN_00943710("This type of constraint does not have motors");
+    s.hkOstream_OperatorShiftLeft_3("This type of constraint does not have motors");
     DAT_010f3364->Log(1, 0xabbae233, (const char*)buf, ".\\Constraint\\Bilateral\\hkpConstraintUtils.cpp", 0xec);
     s.FUN_00943a60();
     return 1;
@@ -237,8 +237,8 @@ struct Stream {
     void Put(int p);
 };
 int FUN_00a8c4d0(int a, int b, int c, int d);
-void FUN_00943960(void* o, const char* fmt, ...);
-void FUN_00a8c9e0(Stream* s, int a, int b, int c, int d, Info* i);
+void hkOstream_printf(void* o, const char* fmt, ...);
+void hkMonitorStreamAnalyzer_showCombinedThreadSummaryRec(Stream* s, int a, int b, int c, int d, Info* i);
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 struct Heap { void Free(int p, unsigned int n, int k); };
@@ -248,7 +248,7 @@ static inline void Indent(TextBuf& t, int n)
 }
 // pdb: hkMonitorStreamAnalyzer::showCombinedThreadSummaryForSingleFrame | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, ustr, medium
 // pdb params: node, numThreads, numSpus, os, options
-void FUN_00a8ccf0(int a0, int rows, int cols, Stream* s, Info* info)
+void hkMonitorStreamAnalyzer_showCombinedThreadSummaryForSingleFrame(int a0, int rows, int cols, Stream* s, Info* info)
 {
     TextBuf t;
     info->unk0 = FUN_00a8c4d0(a0, 0, info->unk8, info->unk10);
@@ -256,31 +256,31 @@ void FUN_00a8ccf0(int a0, int rows, int cols, Stream* s, Info* info)
     t.unk10 = 0;
     t.unk14 = 0x80000000;
     t.Init(&t.unkC);
-    FUN_00943960(&t, "Timer Name");
+    hkOstream_printf(&t, "Timer Name");
     int i;
     if (rows > 1 || cols > 0) {
         for (int i = 0; i < rows; i++) {
             Indent(t, info->unk4 * i - t.unk10 + info->unk0);
-            FUN_00943960(&t, "Thread %d", i);
+            hkOstream_printf(&t, "Thread %d", i);
         }
         for (int j = 0; j < cols; j++) {
             Indent(t, (j + rows) * info->unk4 - t.unk10 + info->unk0);
-            FUN_00943960(&t, "Spu %d", j);
+            hkOstream_printf(&t, "Spu %d", j);
         }
         i = cols + rows;
         if (rows > 1) {
             Indent(t, info->unk4 * i - t.unk10 + info->unk0);
             i++;
-            FUN_00943960(&t, "Average Cpu");
+            hkOstream_printf(&t, "Average Cpu");
         }
         if (cols > 1) {
             Indent(t, info->unk4 * i - t.unk10 + info->unk0);
-            FUN_00943960(&t, "Average Spu");
+            hkOstream_printf(&t, "Average Spu");
         }
     }
     s->Put(t.unkC);
-    FUN_00943960(s, "\n\n");
-    FUN_00a8c9e0(s, a0, 0, rows, cols, info);
+    hkOstream_printf(s, "\n\n");
+    hkMonitorStreamAnalyzer_showCombinedThreadSummaryRec(s, a0, 0, rows, cols, info);
     t.Done();
     if ((t.unk14 & 0x80000000u) == 0) {
         unsigned int n = t.unk14 & 0x3fffffff;
@@ -291,7 +291,7 @@ void FUN_00a8ccf0(int a0, int rows, int cols, Stream* s, Info* info)
 }   // namespace f3m_00a8ccf0
 
 // @f3 0x00a80eb0
-// Proposed name (inferred, medium confidence): hkXmlParser::StartElement::getAttribute
+// name: inferred, medium confidence: hkXmlParser::StartElement::getAttribute
 namespace f3m_00a80eb0 {
 
 struct FUN_00a80eb0_Entry {
@@ -315,12 +315,12 @@ struct FUN_00a80eb0_Object {
     FUN_00a80eb0_Entry* unk18;
     int unk1C;
 
-    int __thiscall FUN_00a80eb0(int value, int fallback);
+    int __thiscall hkXmlParser_StartElement_getAttribute(int value, int fallback);
 };
 
 int __cdecl hkString_strCmp(int object, int value);
 
-int __thiscall FUN_00a80eb0_Object::FUN_00a80eb0(int value, int fallback) {
+int __thiscall FUN_00a80eb0_Object::hkXmlParser_StartElement_getAttribute(int value, int fallback) {
     int index = 0;
     if (unk1C > 0) {
         do {
@@ -719,12 +719,12 @@ struct A9DDE0_Obj {
     unsigned char dirtyA;   // 0xE4
     unsigned char dirtyB;   // 0xE5
 
-    void FUN_00a9dde0(A9DDE0_Obj* dst, int unused);
+    void BSOcclusionPlane_CopyMembers(A9DDE0_Obj* dst, int unused);
 };
 
 // pdb: BSOcclusionPlane::CopyMembers | BSOcclusionPlane.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: pDest, arCloneData
-void A9DDE0_Obj::FUN_00a9dde0(A9DDE0_Obj* dst, int unused)
+void A9DDE0_Obj::BSOcclusionPlane_CopyMembers(A9DDE0_Obj* dst, int unused)
 {
     dst->pos = pos;
     dst->dirtyA = 1;
@@ -818,12 +818,12 @@ struct RectangleClip
         memcpy(cached, out, sizeof(cached));
         dirty = false;
     }
-    unsigned char FUN_00a9e3b0(ClipVolume* volume);
+    unsigned char BSOcclusionPlane_WithinFrustumFullTest(ClipVolume* volume);
 };
 // @fnv 0x00c34350
 // pdb: BSOcclusionPlane::WithinFrustumFullTest | BSOcclusionPlane.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aPlanes
-unsigned char RectangleClip::FUN_00a9e3b0(ClipVolume* volume)
+unsigned char RectangleClip::BSOcclusionPlane_WithinFrustumFullTest(ClipVolume* volume)
 {
     NiPoint3 corners[4];
     BSOcclusionPlane_GetVertices(corners);
@@ -915,13 +915,13 @@ struct OccShape
         m_pkDeltas[6] = kTargetCenter - vX - vY + vZ;
         m_pkDeltas[7] = kTargetCenter - vX - vY - vZ;
     }
-    bool FUN_00a9fe10(Frustum6* pkPlanes);
+    bool BSMultiBoundOBB_WithinFrustum(Frustum6* pkPlanes);
 };
 
 // @fnv 0x00c387f0
 // pdb: BSMultiBoundOBB::WithinFrustum | BSMultiBoundOBB.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aPlanes
-bool OccShape::FUN_00a9fe10(Frustum6* pkPlanes)
+bool OccShape::BSMultiBoundOBB_WithinFrustum(Frustum6* pkPlanes)
 {
     Pt3 kVerts[8];
     bool bFlat = (m_fGlyphWidthInPixels == 0.0);
@@ -1036,7 +1036,7 @@ struct __declspec(align(16)) Matrix6 {
 };
 // pdb: hkMatrix6Sub | hkMatrix6.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aOut, b
-void FUN_00a98230(Matrix6* destination,const Matrix6* source) { destination->Apply(*source); }
+void hkMatrix6Sub(Matrix6* destination,const Matrix6* source) { destination->Apply(*source); }
 }
 }   // namespace f3m_00a98230
 
@@ -1069,7 +1069,7 @@ struct hkArray
 }   // namespace f3m_00a80240
 
 // @f3 0x00a84ab0
-// Proposed name (inferred, low confidence): hkXmlObjectReader::readObject
+// name: inferred, medium confidence (two separate readings agree): hkXmlObjectReader::readObject
 namespace f3m_00a84ab0 {
 namespace f3m_00a84ab0 {
 
@@ -1078,7 +1078,7 @@ struct XmlNodeA84 {
     int unk04;
     int m_type;
     const char* m_name;
-    void FUN_00a81200(int a) throw();
+    void hkXmlParser_Characters_canonicalize(int a) throw();
 };
 
 struct XmlParserA84 {
@@ -1090,7 +1090,7 @@ struct XmlParserA84 {
 
 struct HkClassA84 {
     int FUN_009b0760() throw();
-    const char* FUN_009b0490() throw();
+    const char* hkClass_getName() throw();
 };
 
 struct RelocA84 {
@@ -1113,7 +1113,7 @@ struct ErrBufA84 {
     int unk04;
     int unk08;
     void FUN_00923070(void** b, int n) throw();
-    void FUN_00943710(const char* s) throw();
+    void hkOstream_OperatorShiftLeft_3(const char* s) throw();
     void FUN_00943a60() throw();
 };
 
@@ -1124,10 +1124,10 @@ struct XmlReaderA84 {
     int unk00;
     int unk04;
     XmlParserA84* m_parser;
-    int FUN_00a84ab0(void* stream, BufStateA84* buf, HkClassA84* cls, RelocA84* reloc) throw();
+    int hkXmlObjectReader_readObject(void* stream, BufStateA84* buf, HkClassA84* cls, RelocA84* reloc) throw();
 };
 
-int XmlReaderA84::FUN_00a84ab0(void* stream, BufStateA84* buf, HkClassA84* cls, RelocA84* reloc) throw()
+int XmlReaderA84::hkXmlObjectReader_readObject(void* stream, BufStateA84* buf, HkClassA84* cls, RelocA84* reloc) throw()
 {
     XmlNodeA84* elem;
     BufWrapA84 wrap(buf);
@@ -1139,18 +1139,18 @@ int XmlReaderA84::FUN_00a84ab0(void* stream, BufStateA84* buf, HkClassA84* cls, 
                 void* obj = wrap.FUN_00a84d20(cls->FUN_009b0760(), 16);
                 int sz = cls->FUN_009b0760();
                 wrap.m_state->m_size = (wrap.m_state->m_size + sz + 15) & ~15;
-                reloc->FUN_009b49d0(obj, cls->FUN_009b0490());
+                reloc->FUN_009b49d0(obj, cls->hkClass_getName());
                 res = FUN_00a83750(cls, obj, &wrap, startElem, m_parser, stream, reloc);
             }
         } else {
             XmlNodeA84* bodyElem = (elem->m_type == 3) ? elem : 0;
             if (bodyElem) {
-                bodyElem->FUN_00a81200(0);
+                bodyElem->hkXmlParser_Characters_canonicalize(0);
             } else if (!((elem->m_type == 2) ? elem : 0)) {
                 void* sbuf[128];
                 ErrBufA84 s;
                 s.FUN_00923070(sbuf, 0x200);
-                s.FUN_00943710("Unknown element type returned from XML parser.");
+                s.hkOstream_OperatorShiftLeft_3("Unknown element type returned from XML parser.");
                 DAT_010f3364->Log(3, 0x6a858ec3, (const char*)sbuf, ".\\Serialize\\Xml\\hkXmlObjectReader.cpp", 0x3cf);
                 s.FUN_00943a60();
             }
@@ -1166,31 +1166,32 @@ int XmlReaderA84::FUN_00a84ab0(void* stream, BufStateA84* buf, HkClassA84* cls, 
 }   // namespace f3m_00a84ab0
 
 // @f3 0x00a8df20
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 namespace task1586 {
 extern void* (__stdcall *DAT_00d9b080)(unsigned long);
 extern unsigned long DAT_010f3170;
-struct Heap{void FUN_008f6d90(void*,unsigned,int);};
+struct Heap{void hkThreadMemory_deallocateChunk(void*,unsigned,int);};
 struct Node{int unk0;int unk4;int unk8;int unkc;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int children;};
 struct NodeArray{Node** data;int size;int GetLogicalSize(){return size;}};
 struct Layout{int unk00,pages,width0,width1,extra,height;};
 struct Info;
 struct Entry{Info* info;int unk04,unk08;};struct EntryList{Entry* data;};
 struct FloatArray{float* data;int size,capacity;};
-void FUN_00a8d760(NodeArray&,Layout*,EntryList*,float*,FloatArray*);
-int FUN_00a8d480(Info*,int,int,int*,int,float,float);
+void hkMonitorStreamAnalyzer_getTimerLimits(NodeArray&,Layout*,EntryList*,float*,FloatArray*);
+int getNodeSampledAtTick(Info*,int,int,int*,int,float,float);
 // pdb: hkMonitorStreamAnalyzer::reverseLookupNodeAtTgaSample | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: x, y, nodeList, input, frameInfos
-int FUN_00a8df20(int x,int y,NodeArray& img,Layout* lay,EntryList* list){
+int hkMonitorStreamAnalyzer_reverseLookupNodeAtTgaSample(int x,int y,NodeArray& img,Layout* lay,EntryList* list){
  int levels=img.GetLogicalSize();int pages=lay->pages;if(levels<1)return 0;
  int border=pages>1?0x20:0;if(x<border||x>=lay->height)return 0;
  int w=lay->width1+lay->width0;int h=lay->height-border;int stride=w*levels+lay->extra;int total=stride*pages;if(y<0||y>=total)return 0;
  int idx=total-y-1;int row=idx/stride;int level=idx%stride/w;
  float range;FloatArray arr;arr.data=0;arr.size=0;arr.capacity=0x80000000;
- FUN_00a8d760(img,lay,list,&range,&arr);
+ hkMonitorStreamAnalyzer_getTimerLimits(img,lay,list,&range,&arr);
  Node** slot=&img.data[level];Info* info=list->data[level].info;
- int result=FUN_00a8d480(info,row,x-border,&(*slot)->children,h,range,arr.data[row]);
- if((arr.capacity&0x80000000u)==0){int cap=arr.capacity&0x3fffffff;Heap* heap=(Heap*)DAT_00d9b080(DAT_010f3170);heap->FUN_008f6d90(arr.data,cap*4,0x17);}return result;
+ int result=getNodeSampledAtTick(info,row,x-border,&(*slot)->children,h,range,arr.data[row]);
+ if((arr.capacity&0x80000000u)==0){int cap=arr.capacity&0x3fffffff;Heap* heap=(Heap*)DAT_00d9b080(DAT_010f3170);heap->hkThreadMemory_deallocateChunk(arr.data,cap*4,0x17);}return result;
 }
 }
 
@@ -1202,7 +1203,7 @@ namespace PackfileCleanup2032 {
 extern "C" __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long);
 struct Allocator {
     void FUN_008f6f90(void* memory);
-    void FUN_008f6d90(void* memory, int bytes, int category);
+    void hkThreadMemory_deallocateChunk(void* memory, int bytes, int category);
 };
 struct Map12 { void* data; int size; int capacity; void FUN_00922cf0(); };
 template<class T> struct Array {
@@ -1213,7 +1214,7 @@ template<class T> struct Array {
         if(!(capacity & 0x80000000u)) {
             int count=capacity & 0x3fffffff;
             Allocator* allocator=(Allocator*)FUN_00d9b080(DAT_010f3170);
-            allocator->FUN_008f6d90(data, count*sizeof(T), 0x17);
+            allocator->hkThreadMemory_deallocateChunk(data, count*sizeof(T), 0x17);
         }
     }
 };
@@ -1230,17 +1231,17 @@ struct Packfile {
     Array<Pair> exports;
     Array<Pair> imports;
     void FUN_00a80110();
-    void FUN_00a80290();
+    void hkPackfileData_Destructor();
 };
 // pdb: hkPackfileData::~hkPackfileData | hkPackfileData.obj | fnv360_0822_retail, call_seq, high
-void Packfile::FUN_00a80290() {
+void Packfile::hkPackfileData_Destructor() {
     vtable=&DAT_00e87e80;
     FUN_00a80110();
     Allocator* allocator=(Allocator*)FUN_00d9b080(DAT_010f3170);
     for(int i=0;i<allocations.size;++i)
         allocator->FUN_008f6f90(allocations.data[i]);
     for(int i=0;i<chunks.size;++i)
-        allocator->FUN_008f6d90(chunks.data[i].data,chunks.data[i].bytes,chunks.data[i].category);
+        allocator->hkThreadMemory_deallocateChunk(chunks.data[i].data,chunks.data[i].bytes,chunks.data[i].category);
     void* owned=owned08;
     Allocator* ownedAllocator=(Allocator*)FUN_00d9b080(DAT_010f3170);
     ownedAllocator->FUN_008f6f90(owned);
@@ -1285,18 +1286,18 @@ struct QRectClip
     int unkd8, unkdc, unke0;
     bool dirty, unkE5, edge0, edge1, edge2, edge3;
     bool unkEA;
-    void FUN_00a9e0b0(QPt point, QFrustum* frustum);
+    void BSOcclusionPlane_GetFrustumPlanes(QPt point, QFrustum* frustum);
     void BSOcclusionPlane_GetVertices(QPt* out);
-    bool FUN_00a9e7b0(QPt point);
+    bool BSOcclusionPlane_ViewerOnCorrectSide(QPt point);
 };
 // pdb: BSOcclusionPlane::ViewerOnCorrectSide | BSOcclusionPlane.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: akViewPoint
-bool QRectClip::FUN_00a9e7b0(QPt point)
+bool QRectClip::BSOcclusionPlane_ViewerOnCorrectSide(QPt point)
 {
     if (unkEA)
         return true;
     QFrustum frustum;
-    FUN_00a9e0b0(point, &frustum);
+    BSOcclusionPlane_GetFrustumPlanes(point, &frustum);
     QPt verts[4];
     BSOcclusionPlane_GetVertices(verts);
     QPlane plane(verts[0], verts[1], verts[2]);
@@ -1403,7 +1404,7 @@ Assembler::Assembler(const Settings& settings,CodeGenerator* code,Mediator* sour
 }
 
 // @f3 0x00a81010
-// Proposed name (inferred, medium confidence): hkXmlParser::ParseTree
+// name: inferred, medium confidence: hkXmlParser::ParseTree
 namespace f3m_00a81010 {
 namespace na81010 {
 struct Token { virtual ~Token(); int f4; int type; const char* name; };
@@ -1420,10 +1421,10 @@ struct Stream;
 struct Reader {
     int f0, f4, f8;
     Reader(Stream* s);
-    void FUN_00a49be0();
+    void hkIstream_Destructor();
 };
 int __cdecl hkString_strCmp(const char* a, const char* b);
-void __cdecl FUN_009236d0(void* buf, const char* fmt, ...);
+void __cdecl hkStringBuf_printf(void* buf, const char* fmt, ...);
 struct Parser {
     virtual void v0();
     virtual void v1();
@@ -1431,9 +1432,9 @@ struct Parser {
     virtual int Next(Token** out, Stream* s);
     char pad04[0x10];
     char err[4];
-    int FUN_00a81010(int a1, Doc* doc, Stream* s);
+    int hkXmlParser_ParseTree(int a1, Doc* doc, Stream* s);
 };
-int Parser::FUN_00a81010(int a1, Doc* doc, Stream* s)
+int Parser::hkXmlParser_ParseTree(int a1, Doc* doc, Stream* s)
 {
     Reader r(s);
     Tree* t = &doc->tree;
@@ -1450,7 +1451,7 @@ int Parser::FUN_00a81010(int a1, Doc* doc, Stream* s)
     {
         if (!tok)
         {
-            r.FUN_00a49be0();
+            r.hkIstream_Destructor();
             return 0;
         }
         switch (tok->type)
@@ -1467,22 +1468,22 @@ int Parser::FUN_00a81010(int a1, Doc* doc, Stream* s)
                 const char* en = end->name;
                 if (hkString_strCmp(open->name, en))
                 {
-                    FUN_009236d0(err, "Expected tag to end '%s' but got '%s'", open->name, end->name);
-                    r.FUN_00a49be0();
+                    hkStringBuf_printf(err, "Expected tag to end '%s' but got '%s'", open->name, end->name);
+                    r.hkIstream_Destructor();
                     return 1;
                 }
             }
             if (open->type != 1)
             {
-                FUN_009236d0(err, "Unexpected end tag '%s'", end->name);
-                r.FUN_00a49be0();
+                hkStringBuf_printf(err, "Unexpected end tag '%s'", end->name);
+                r.hkIstream_Destructor();
                 return 1;
             }
             cur = t->FUN_00a82750(cur);
             delete tok;
             if (!cur)
             {
-                r.FUN_00a49be0();
+                r.hkIstream_Destructor();
                 return 0;
             }
             break;
@@ -1495,9 +1496,9 @@ int Parser::FUN_00a81010(int a1, Doc* doc, Stream* s)
     if (cur)
     {
         Token* o = *t->FUN_00a826f0(cur);
-        FUN_009236d0(err, "Missing closing tag of '%s'", (o->type == 1 ? o : 0)->name);
+        hkStringBuf_printf(err, "Missing closing tag of '%s'", (o->type == 1 ? o : 0)->name);
     }
-    r.FUN_00a49be0();
+    r.hkIstream_Destructor();
     return 1;
 }
 }
@@ -1511,7 +1512,7 @@ namespace task2112 {
 struct NiPoint3 {float x,y,z;NiPoint3(){}NiPoint3(float a,float b,float c):x(a),y(b),z(c){}float Dot(const NiPoint3& p)const{return x*p.x+y*p.y+z*p.z;}NiPoint3 operator+(const NiPoint3& p)const{return NiPoint3(x+p.x,y+p.y,z+p.z);}};
 inline NiPoint3 operator*(float s,const NiPoint3& p){return NiPoint3(s*p.x,s*p.y,s*p.z);}
 const NiPoint3 NiPoint3_ZERO(0,0,0);
-struct ClipPlane {NiPoint3 normal;float constant;void FUN_00832fb0(const NiPoint3*,const NiPoint3*,const NiPoint3*);ClipPlane(const NiPoint3&a,const NiPoint3&b,const NiPoint3&c){FUN_00832fb0(&a,&b,&c);}float Distance(const NiPoint3&p)const{return normal.Dot(p)-constant;}};
+struct ClipPlane {NiPoint3 normal;float constant;void NiPlane_Constructor(const NiPoint3*,const NiPoint3*,const NiPoint3*);ClipPlane(const NiPoint3&a,const NiPoint3&b,const NiPoint3&c){NiPlane_Constructor(&a,&b,&c);}float Distance(const NiPoint3&p)const{return normal.Dot(p)-constant;}};
 struct ClipMatrix {float entries[3][3];void GetColumn(unsigned col,NiPoint3&out)const{out.x=entries[col][0];out.y=entries[col][1];out.z=entries[col][2];}};
 struct SSNode {virtual void v0();virtual void v1();virtual const void* GetType();int unk04;NiPoint3 center;float extentX,extentY;ClipMatrix orientation;void BSOcclusionPlane_GetVertices(NiPoint3*);bool BSOcclusionPlane_WithinFrustum(void*,int,NiPoint3);bool BSOcclusionPlane_WithinFrustumDistFirst(void*,const NiPoint3&);__forceinline bool IsExactType(){if(!this)return false;return GetType()==&DAT_0116d9a0;}};
 inline float ClipAbs(float f){return (double)(float)fabs((double)f);}
@@ -1549,7 +1550,7 @@ bool SSNode::BSOcclusionPlane_WithinFrustumDistFirst(void* planes, const NiPoint
 }   // namespace f3m_00a9eea0
 
 // @f3 0x00a9e5d0
-// Proposed name (inferred, medium confidence): BSOcclusionPlane::TestIntersection
+// name: inferred, medium confidence: BSOcclusionPlane::TestIntersection
 #include <math.h>
 namespace f3m_00a9e5d0 {
 namespace task2136 {
@@ -1629,7 +1630,7 @@ struct M_004b4500 : FUN_004b4600_Class
             inverse.FUN_004b4600();
         return inverse;
     }
-    NiPoint3 FUN_004b4500(const NiPoint3* p)
+    NiPoint3 NiMatrix3_OperatorMultiply_3(const NiPoint3* p)
     {
         NiPoint3 result;
         result.x = m00 * p->x + m01 * p->y + m02 * p->z;
@@ -1651,15 +1652,15 @@ struct BoxInput
     float halfWidth;
     float halfDepth;
     M_004b4500 rotation;
-    unsigned char FUN_00a9e5d0(const SphereInput* sphere);
+    unsigned char BSOcclusionPlane_TestIntersection(const SphereInput* sphere);
 };
 
 // @fnv 0x00c34890
-unsigned char BoxInput::FUN_00a9e5d0(const SphereInput* sphere)
+unsigned char BoxInput::BSOcclusionPlane_TestIntersection(const SphereInput* sphere)
 {
     float halfA;
     M_004b4500 rotationB = rotation.Inverse();
-    NiPoint3 point7 = rotationB.FUN_004b4500(&(*sphere - center));
+    NiPoint3 point7 = rotationB.NiMatrix3_OperatorMultiply_3(&(*sphere - center));
     NiPoint3 bound;
     float radius6;
     {
@@ -1679,7 +1680,7 @@ unsigned char BoxInput::FUN_00a9e5d0(const SphereInput* sphere)
 }   // namespace f3m_00a9e5d0
 
 // @f3 0x00a81200
-// Proposed name (inferred, low confidence): hkXmlParser::Characters::canonicalize
+// name: inferred, medium confidence (two separate readings agree): hkXmlParser::Characters::canonicalize
 namespace f3m_00a81200 {
 namespace na81200 {
 struct hkThreadMemory {
@@ -1695,7 +1696,7 @@ struct hkThreadMemory {
     int unk24;
     char* m_previous;
     char* m_end;
-    void FUN_008f6d90(void* p, int nbytes, int cls) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int cls) throw();
     void* AllocateStack(int nbytes)
     {
         int aligned = (nbytes + 16) & ~15;
@@ -1716,9 +1717,9 @@ struct hkThreadMemory {
     }
 };
 inline hkThreadMemory* GetThreadMemory() { return (hkThreadMemory*)TlsGetValue(DAT_010f3170); }
-extern "C" int __cdecl FUN_009233f0(const char* s);
+extern "C" int __cdecl hkString_strLen_2(const char* s);
 extern "C" void __cdecl FUN_009234e0(void* dst, const void* src, int n);
-extern "C" void __cdecl FUN_00901e90(void* arr, int capacity, int stride);
+extern "C" void __cdecl hkArrayUtil__reserve(void* arr, int capacity, int stride);
 struct CharArray {
     char* m_data;
     int m_size;
@@ -1726,7 +1727,7 @@ struct CharArray {
     void Free()
     {
         if ((m_capacityAndFlags & 0x80000000) == 0)
-            GetThreadMemory()->FUN_008f6d90(m_data, m_capacityAndFlags & 0x3fffffff, 0x17);
+            GetThreadMemory()->hkThreadMemory_deallocateChunk(m_data, m_capacityAndFlags & 0x3fffffff, 0x17);
     }
     __forceinline void SetSize(int n)
     {
@@ -1739,7 +1740,7 @@ struct CharArray {
         if (cap < n)
         {
             int c2 = cap * 2;
-            FUN_00901e90(this, n < c2 ? c2 : n, 1);
+            hkArrayUtil__reserve(this, n < c2 ? c2 : n, 1);
         }
     }
 };
@@ -1761,7 +1762,7 @@ struct String : CharArray {
     {
         if (s && *s)
         {
-            int len = FUN_009233f0(s);
+            int len = hkString_strLen_2(s);
             SetSize(len + 1);
             FUN_009234e0(m_data, s, len + 1);
         }
@@ -1779,7 +1780,7 @@ __forceinline void FreeLocal(char* data, int capacityAndFlags)
     if ((capacityAndFlags & (int)0x80000000) == 0)
     {
         hkThreadMemory* mem = GetThreadMemory();
-        mem->FUN_008f6d90(data, capacityAndFlags & 0x3fffffff, 0x17);
+        mem->hkThreadMemory_deallocateChunk(data, capacityAndFlags & 0x3fffffff, 0x17);
     }
 }
 struct Owner {
@@ -1787,10 +1788,10 @@ struct Owner {
     int unk04;
     int unk08;
     String m_string;
-    int FUN_00a81200(int arg);
+    int hkXmlParser_Characters_canonicalize(int arg);
 };
 }
-int na81200::Owner::FUN_00a81200(int arg)
+int na81200::Owner::hkXmlParser_Characters_canonicalize(int arg)
 {
     int capacity = m_string.m_size;
     char* buffer = (char*)GetThreadMemory()->AllocateStack(capacity);
@@ -1808,13 +1809,13 @@ int na81200::Owner::FUN_00a81200(int arg)
 }   // namespace f3m_00a81200
 
 // @f3 0x00a803e0
-// Proposed name (inferred, medium confidence): hkPackfileData::getContentsPointer
+// name: inferred, medium confidence: hkPackfileData::getContentsPointer
 namespace Arrays601
 {
 struct Pair { unsigned first, second; };
 struct Pool
 {
-    void FUN_008f6d90(void*, unsigned, int);
+    void hkThreadMemory_deallocateChunk(void*, unsigned, int);
     Pair* FUN_008f6d30(unsigned, int);
 };
 typedef Pool* (__stdcall* GetPool)(unsigned long);
@@ -1834,7 +1835,7 @@ struct Array
             if (!(flags & 0x80000000u))
             {
                 Pool* pool = getPool(DAT_010f3170);
-                pool->FUN_008f6d90(data, available * sizeof(Pair), 23);
+                pool->hkThreadMemory_deallocateChunk(data, available * sizeof(Pair), 23);
             }
             Pool* pool = getPool(DAT_010f3170);
             data = pool->FUN_008f6d30(source.count * sizeof(Pair), 23);
@@ -1857,9 +1858,9 @@ struct Owner
     int unk20, unk24, unk28, unk2c, unk30;
     Array second;
     Array first;
-    void FUN_00a803e0(Array&, Array&) const;
+    void hkPackfileData_getContentsPointer(Array&, Array&) const;
 };
-void Owner::FUN_00a803e0(Array& a, Array& b) const
+void Owner::hkPackfileData_getContentsPointer(Array& a, Array& b) const
 {
     GetPool getPool = (GetPool)TlsGetValue;
     a.Copy(first, getPool);
@@ -1868,6 +1869,7 @@ void Owner::FUN_00a803e0(Array& a, Array& b) const
 }
 
 // @f3 0x00a9c7f0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace Task1963 {
 extern char str_00e85ef0[], str_00e8918c[];
 struct MoppQueryState
@@ -1880,7 +1882,7 @@ struct MoppResults
     unsigned int* data;
     int count, capacity;
 };
-void __cdecl FUN_00901f10(MoppResults* array, int elementSize);
+void __cdecl hkArrayUtil__reserveMore(MoppResults* array, int elementSize);
 struct MoppErrorSink
 {
     virtual void unknown0();
@@ -1895,13 +1897,13 @@ struct MoppFormatter
     unsigned short memorySize, referenceCount;
     void* writer;
     void FUN_00923070(char* buffer, int length);
-    void FUN_00943710(const char* text);
+    void hkOstream_OperatorShiftLeft_3(const char* text);
     void FUN_00943a60();
 };
 struct MoppFindAllVM
 {
     MoppResults* results;
-    void FUN_00a9c7f0(const MoppQueryState* current, const unsigned char* program);
+    void hkpMoppFindAllVirtualMachine_queryOnTreeRight(const MoppQueryState* current, const unsigned char* program);
 };
 static __forceinline void decodeWord(const unsigned char* __restrict p, unsigned int* __restrict out,
                                      unsigned int index)
@@ -1928,7 +1930,7 @@ static unsigned int readBig32(const unsigned char* p)
 }
 // @fnv 0x00e66290
 // pdb: hkpMoppFindAllVirtualMachine::queryOnTreeRight | hkpMoppFindAllVirtualMachine.obj | tesv_win, objopen_prop, low
-void MoppFindAllVM::FUN_00a9c7f0(const MoppQueryState* current, const unsigned char* program)
+void MoppFindAllVM::hkpMoppFindAllVirtualMachine_queryOnTreeRight(const MoppQueryState* current, const unsigned char* program)
 {
     MoppQueryState local;
     unsigned int primitive;
@@ -2059,7 +2061,7 @@ void MoppFindAllVM::FUN_00a9c7f0(const MoppQueryState* current, const unsigned c
             unsigned __int64 buffer[64];
             char* text = reinterpret_cast<char*>(buffer);
             formatter.FUN_00923070(text, 512);
-            formatter.FUN_00943710(
+            formatter.hkOstream_OperatorShiftLeft_3(
                 str_00e85ef0);
             DAT_010f3364->Report(3, 0x1298fedd, text, str_00e8918c,
                                      211);
@@ -2124,7 +2126,7 @@ void MoppFindAllVM::FUN_00a9c7f0(const MoppQueryState* current, const unsigned c
             primitive += current->primitiveOffset;
             MoppResults* array = results;
             if (array->count == (array->capacity & 0x3fffffff))
-                FUN_00901f10(array, 4);
+                hkArrayUtil__reserveMore(array, 4);
             unsigned int* dest = &array->data[array->count++];
             *dest = primitive;
             return;
@@ -2142,7 +2144,7 @@ namespace f3m_00a8b1a0 {
 extern "C" void _ReadWriteBarrier();
 extern void* (__stdcall* const DAT_00d9b080)(unsigned int);
 extern int (__stdcall* const DAT_00d9b084)(unsigned int, void*);
-extern void FUN_00901e90(void* array, int capacity, int elementSize);
+extern void hkArrayUtil__reserve(void* array, int capacity, int elementSize);
 
 struct GeometryPool1561
 {
@@ -2168,7 +2170,7 @@ struct GeometryPool1561
     unsigned int unk4c;
     void* freeList50;
     int freeCount54;
-    void* FUN_008f6800(int units, int category);
+    void* hkThreadMemory_onRowEmpty(int units, int category);
 };
 
 template<class T> struct GeometryArray1561
@@ -2183,7 +2185,7 @@ template<class T> struct GeometryArray1561
         if (capacity < newSize)
         {
             int doubled = capacity + capacity;
-            FUN_00901e90(this, doubled > newSize ? doubled : newSize, sizeof(T));
+            hkArrayUtil__reserve(this, doubled > newSize ? doubled : newSize, sizeof(T));
         }
         size04 = newSize;
     }
@@ -2195,7 +2197,7 @@ template<class T> struct GeometryArray1561
         if (capacity < newSize)
         {
             int doubled = capacity + capacity;
-            FUN_00901e90(this, newSize < doubled ? doubled : newSize, sizeof(T));
+            hkArrayUtil__reserve(this, newSize < doubled ? doubled : newSize, sizeof(T));
         }
         size04 = newSize;
         return data00[oldSize];
@@ -2239,12 +2241,12 @@ struct DisplayGeometry1561
             pool->freeList50 = *static_cast<void**>(result);
             return result;
         }
-        return pool->FUN_008f6800(3, 0x27);
+        return pool->hkThreadMemory_onRowEmpty(3, 0x27);
     }
 };
 
 
-extern void FUN_00a8ad60(DisplayGeometry1561* geometry, int triangle, float radius, float detail);
+extern void _subdivideRecursive(DisplayGeometry1561* geometry, int triangle, float radius, float detail);
 
 class IcosphereShape1561
 {
@@ -2277,11 +2279,11 @@ public:
     unsigned int unk64;
     unsigned int unk68;
     float radius6c;
-    void FUN_00a8b1a0();
+    void hkDisplaySphere_buildGeometry();
 };
 
 // pdb: hkDisplaySphere::buildGeometry | hkDisplaySphere.obj | fnv360_0822_retail, vtable, medium
-void IcosphereShape1561::FUN_00a8b1a0()
+void IcosphereShape1561::hkDisplaySphere_buildGeometry()
 {
     DisplayGeometry1561* created = new DisplayGeometry1561;
     geometry08 = created;
@@ -2330,7 +2332,7 @@ void IcosphereShape1561::FUN_00a8b1a0()
         triangles.data00[19].Set(11, 2, 7);
     }
     for (int i = 0; i < 20; ++i)
-        FUN_00a8ad60(geometry08, i, radius, 2.0f);
+        _subdivideRecursive(geometry08, i, radius, 2.0f);
 }
 }   // namespace f3m_00a8b1a0
 
@@ -2349,7 +2351,7 @@ struct FUN_008f6d90_Obj {
     int unk04;
     int unk08;
 
-    void FUN_008f6d90(void* arg1, int arg2, int arg3);
+    void hkThreadMemory_deallocateChunk(void* arg1, int arg2, int arg3);
 };
 
 class FUN_00a88bf0_Class {
@@ -2357,11 +2359,11 @@ public:
     int unk00;
     int unk04;
 
-    int FUN_00a88bf0(unsigned char flag);
+    int hkpMoppDefaultAssembler_ScalarDeletingDestructor(unsigned char flag);
 };
 
 // pdb: hkpMoppDefaultAssembler::`scalar deleting destructor' | hkpMoppDefaultAssembler.obj | fnv360_0822_retail, vtable, high
-int FUN_00a88bf0_Class::FUN_00a88bf0(unsigned char flag)
+int FUN_00a88bf0_Class::hkpMoppDefaultAssembler_ScalarDeletingDestructor(unsigned char flag)
 {
     FUN_00a86200();
 
@@ -2371,7 +2373,7 @@ int FUN_00a88bf0_Class::FUN_00a88bf0(unsigned char flag)
 
         unsigned short sizeWord = *(unsigned short*)((char*)this + 4);
 
-        ((FUN_008f6d90_Obj*)tlsResult)->FUN_008f6d90(this, sizeWord, 0x28);
+        ((FUN_008f6d90_Obj*)tlsResult)->hkThreadMemory_deallocateChunk(this, sizeWord, 0x28);
     }
 
     return (int)this;
@@ -2389,7 +2391,7 @@ struct FUN_00a80190_TlsObject
     void __thiscall FUN_008f6f90(int value);
 };
 
-int __cdecl FUN_00923640(int value);
+int __cdecl hkString_strDup(int value);
 
 struct FUN_00a80190_Object
 {
@@ -2409,7 +2411,7 @@ void __thiscall FUN_00a80190_Object::FUN_00a80190(int value)
 
     tlsObject->FUN_008f6f90(oldValue);
 
-    unk08 = FUN_00923640(value);
+    unk08 = hkString_strDup(value);
 }
 }   // namespace f3m_00a80190
 
@@ -2433,7 +2435,7 @@ int __stdcall FUN_00a82710(FUN_00a82710_Object* object)
 // Proposed name (inferred, low confidence): consumeXmlLiteral
 namespace f3m_00a82c10 {
 struct A82C10_Stream {
-    int FUN_00922ff0();
+    int hkStreamReader_readChar();
 };
 
 int A82C10_dummy0;
@@ -2453,12 +2455,12 @@ static void FUN_00a82c10(
 {
     int ch;
     do {
-        ch = stream->FUN_00922ff0();
+        ch = stream->hkStreamReader_readChar();
     } while (ch == 0x20 || ch == 9 || ch == 0x0A || ch == 0x0D);
 
     char* text = (char*)param_1 + 1;
     while (*text != 0) {
-        stream->FUN_00922ff0();
+        stream->hkStreamReader_readChar();
         ++text;
     }
 }
@@ -2479,7 +2481,7 @@ void A82C10_probe()
 namespace f3m_00a9f480 {
 struct A9F480_SubObject
 {
-    void __thiscall FUN_00823d00(int value);
+    void __thiscall NiMatrix3_LoadBinary(int value);
 };
 
 struct A9F480_Object
@@ -2498,13 +2500,13 @@ struct A9F480_Object
     void __thiscall BSMultiBoundOBB_LoadBinary(int value);
 };
 
-void __stdcall FUN_00aa0a90(int value);
+void __stdcall BSMultiBoundAABB_LoadBinary(int value);
 
 // pdb: BSMultiBoundOBB::LoadBinary | BSMultiBoundOBB.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(caller_sim), high
 void __thiscall A9F480_Object::BSMultiBoundOBB_LoadBinary(int value)
 {
-    FUN_00aa0a90(value);
-    unk24.FUN_00823d00(value);
+    BSMultiBoundAABB_LoadBinary(value);
+    unk24.NiMatrix3_LoadBinary(value);
 }
 }   // namespace f3m_00a9f480
 
@@ -2588,13 +2590,13 @@ namespace f3m_00a9f190 {
 namespace f3m_00a9f190 {
 struct Owner {
     unsigned int unk00, unk04, first, second;
-    void FUN_008258d0(const Owner* other);
-    bool FUN_00a9f190(const Owner* other);
+    void NiObject_IsEqual(const Owner* other);
+    bool BSMultiBound_IsEqual(const Owner* other);
 };
 // pdb: BSMultiBound::IsEqual | BSMultiBound.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apObject
-bool Owner::FUN_00a9f190(const Owner* other) {
-    FUN_008258d0(other);
+bool Owner::BSMultiBound_IsEqual(const Owner* other) {
+    NiObject_IsEqual(other);
     if (second == other->second && first == other->first) return true;
     return false;
 }
@@ -2620,12 +2622,12 @@ struct Base {
 
 struct Obj : Base {
     void* link;
-    void FUN_00a9f170(Stream* stream);
+    void BSMultiBound_SaveBinary(Stream* stream);
 };
 
 // pdb: BSMultiBound::SaveBinary | BSMultiBound.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-void Obj::FUN_00a9f170(Stream* stream)
+void Obj::BSMultiBound_SaveBinary(Stream* stream)
 {
     FUN_0078c030(stream);
     stream->SaveLink(link);
@@ -2635,11 +2637,11 @@ void Obj::FUN_00a9f170(Stream* stream)
 }   // namespace f3m_00a9f170
 
 // @f3 0x00a80fe0
-// Proposed name (inferred, medium confidence): hkXmlParser::putBack
+// name: inferred, medium confidence: hkXmlParser::putBack
 namespace f3m_00a80fe0 {
 namespace f3m_00a80fe0 {
 
-extern void __cdecl FUN_00901f10(void*, int);
+extern void __cdecl hkArrayUtil__reserveMore(void*, int);
 
 template<class T> struct Array {
     T* data;
@@ -2648,7 +2650,7 @@ template<class T> struct Array {
     void append(const T& value)
     {
         if (size == (capacity & 0x3fffffff))
-            FUN_00901f10(this, sizeof(T));
+            hkArrayUtil__reserveMore(this, sizeof(T));
         data[size] = value;
         ++size;
     }
@@ -2658,10 +2660,10 @@ struct Owner {
     void* vtable;
     int unk04;
     Array<void*> items;
-    void FUN_00a80fe0(void* item);
+    void hkXmlParser_putBack(void* item);
 };
 
-void Owner::FUN_00a80fe0(void* item)
+void Owner::hkXmlParser_putBack(void* item)
 {
     items.append(item);
 }
@@ -2674,7 +2676,7 @@ void Owner::FUN_00a80fe0(void* item)
 extern void* const DAT_00e8839c[];
 namespace f3m_00a82290 {
 namespace f3m_00a82290 {
-void __cdecl FUN_00901e90(void* array, int numElements, int sizeOfElement);
+void __cdecl hkArrayUtil__reserve(void* array, int numElements, int sizeOfElement);
 void __cdecl FUN_009234e0(void* dst, const void* src, int n);
 struct Blob { const char* data; int size; };
 struct hkArray {
@@ -2688,7 +2690,7 @@ struct hkArray {
     {
         if (getCapacity() < n) {
             int cap2 = 2 * getCapacity();
-            FUN_00901e90(this, n < cap2 ? cap2 : n, sizeof(char));
+            hkArrayUtil__reserve(this, n < cap2 ? cap2 : n, sizeof(char));
         }
         size = n;
     }
@@ -2714,6 +2716,7 @@ Data::Data(const Blob& blob) : bytes(blob)
 }   // namespace f3m_00a82290
 
 // @f3 0x00a8d060
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00a8d060 {
 class A8D060;
 
@@ -2739,7 +2742,7 @@ struct A8D060_Owner {
     A8D060_Array unk30;
 };
 
-void __cdecl FUN_00901f10(void* array, int elementSize);
+void __cdecl hkArrayUtil__reserveMore(void* array, int elementSize);
 
 class A8D060 {
 public:
@@ -2770,7 +2773,7 @@ A8D060* __thiscall A8D060::FUN_00a8d060(A8D060_Owner* owner, int value3, int val
     if (owner) {
         A8D060_Array* array = &owner->unk30;
         if (array->m_size == (array->m_capacityAndFlags & 0x3FFFFFFF)) {
-            FUN_00901f10(array, 4);
+            hkArrayUtil__reserveMore(array, 4);
         }
         array->m_data[array->m_size] = this;
         array->m_size++;
@@ -2811,17 +2814,17 @@ struct FUN_00a867c0_cls
     int unk00, unk04, unk08, unk0C;
     FUN_00a867c0_Inner* unk10;
 
-    int FUN_00a86390(int value);
-    int FUN_00a867c0(FUN_00a867c0_Arg* arg);
+    int hkpMoppDefaultAssembler_addJumpChunk(int value);
+    int hkpMoppDefaultAssembler_assembleJumpChunkCommand(FUN_00a867c0_Arg* arg);
 };
 
 // pdb: hkpMoppDefaultAssembler::assembleJumpChunkCommand | hkpMoppDefaultAssembler.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: currentNode
-int FUN_00a867c0_cls::FUN_00a867c0(FUN_00a867c0_Arg* arg)
+int FUN_00a867c0_cls::hkpMoppDefaultAssembler_assembleJumpChunkCommand(FUN_00a867c0_Arg* arg)
 {
     int value = arg->unk40;
     int before = unk10->unk0C;
-    FUN_00a86390(value);
+    hkpMoppDefaultAssembler_addJumpChunk(value);
     int after = unk10->unk0C;
     arg->unk5C = after;
     arg->unk38 = 1;
@@ -2830,12 +2833,12 @@ int FUN_00a867c0_cls::FUN_00a867c0(FUN_00a867c0_Arg* arg)
 }   // namespace f3m_00a867c0
 
 // @f3 0x00a84c30
-// Proposed name (inferred, low confidence): hkXmlObjectReader::readObject
+// name: inferred, medium confidence (two separate readings agree): hkXmlObjectReader::readObject
 namespace f3m_00a84c30 {
-struct Heap { void FUN_008f6d90(void* p, unsigned int size, int tag) throw(); };
+struct Heap { void hkThreadMemory_deallocateChunk(void* p, unsigned int size, int tag) throw(); };
 extern "C" __declspec(dllimport) Heap* __stdcall FUN_00d9b080(unsigned long index);
 extern unsigned long DAT_010f3170;
-void __cdecl FUN_00901e90(void* array, int numElements, int sizeOfElement) throw();
+void __cdecl hkArrayUtil__reserve(void* array, int numElements, int sizeOfElement) throw();
 void __cdecl FUN_009234e0(void* dst, const void* src, int n) throw();
 struct hkArray {
     char* data;
@@ -2847,7 +2850,7 @@ struct hkArray {
         if (((unsigned)capacityAndFlags & 0x80000000u) == 0) {
             int capacity = capacityAndFlags & 0x3fffffff;
             Heap* heap = FUN_00d9b080(DAT_010f3170);
-            heap->FUN_008f6d90(data, capacity, 0x17);
+            heap->hkThreadMemory_deallocateChunk(data, capacity, 0x17);
         }
     }
     int getCapacity() const { return capacityAndFlags & 0x3fffffff; }
@@ -2855,19 +2858,19 @@ struct hkArray {
     {
         if (getCapacity() < n) {
             int cap2 = 2 * getCapacity();
-            FUN_00901e90(this, n < cap2 ? cap2 : n, sizeof(char));
+            hkArrayUtil__reserve(this, n < cap2 ? cap2 : n, sizeof(char));
         }
     }
 };
 struct Store {
-    int FUN_00a84ab0(int key, hkArray& out, int a, int b) throw();
-    int FUN_00a84c30(int key, void* out, int capacity, int a, int b);
+    int hkXmlObjectReader_readObject(int key, hkArray& out, int a, int b) throw();
+    int hkXmlObjectReader_readObject_2(int key, void* out, int capacity, int a, int b);
 };
-int Store::FUN_00a84c30(int key, void* out, int capacity, int a, int b)
+int Store::hkXmlObjectReader_readObject_2(int key, void* out, int capacity, int a, int b)
 {
     hkArray buffer;
     buffer.reserve(capacity);
-    if (FUN_00a84ab0(key, buffer, a, b) == 0 && buffer.size <= capacity) {
+    if (hkXmlObjectReader_readObject(key, buffer, a, b) == 0 && buffer.size <= capacity) {
         FUN_009234e0(out, buffer.data, buffer.size);
         return buffer.size;
     }
@@ -2880,25 +2883,25 @@ namespace f3m_00a9f500 {
 namespace f3m_00a9f500 {
 struct Point3 {
     float x, y, z;
-    bool FUN_0048eb70(const Point3& other) const;   // operator==
+    bool NiMatrix3_OperatorEquals(const Point3& other) const;   // operator==
 };
 struct BaseData {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20;
-    bool FUN_00aa0b70(const BaseData* other);   // base IsEqual
+    bool BSMultiBoundAABB_IsEqual(const BaseData* other);   // base IsEqual
 };
 struct Data : BaseData {
     Point3 point24;
-    bool FUN_00a9f500(const Data* other);
+    bool BSMultiBoundOBB_IsEqual(const Data* other);
 };
 }
 
 // pdb: BSMultiBoundOBB::IsEqual | BSMultiBoundOBB.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apObject
-bool f3m_00a9f500::Data::FUN_00a9f500(const Data* other)
+bool f3m_00a9f500::Data::BSMultiBoundOBB_IsEqual(const Data* other)
 {
-    bool equal = FUN_00aa0b70(other);
+    bool equal = BSMultiBoundAABB_IsEqual(other);
     if (equal)
-        equal = point24.FUN_0048eb70(other->point24);
+        equal = point24.NiMatrix3_OperatorEquals(other->point24);
     return equal;
 }
 }   // namespace f3m_00a9f500
@@ -2907,7 +2910,7 @@ bool f3m_00a9f500::Data::FUN_00a9f500(const Data* other)
 namespace f3m_00a9f140 {
 namespace f3m_00a9f140 {
 struct BaseData {
-    bool FUN_008257d0(const void* other);   // base-class compare/copy
+    bool NiObject_RegisterStreamables(const void* other);   // base-class compare/copy
 };
 struct Target {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -2919,15 +2922,15 @@ struct Target {
 struct Data : BaseData {
     int unk00; int unk04; int unk08;
     Target* target;
-    bool FUN_00a9f140(const void* other);
+    bool BSMultiBound_RegisterStreamables(const void* other);
 };
 }
 
 // pdb: BSMultiBound::RegisterStreamables | BSMultiBound.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-bool f3m_00a9f140::Data::FUN_00a9f140(const void* other)
+bool f3m_00a9f140::Data::BSMultiBound_RegisterStreamables(const void* other)
 {
-    if (!FUN_008257d0(other))
+    if (!NiObject_RegisterStreamables(other))
         return false;
     target->v54(other);
     return true;
@@ -2956,24 +2959,24 @@ f3m_00a9f370::FUN_00a9f1e0* __cdecl FUN_00a9f370()
 }   // namespace f3m_00a9f370
 
 // @f3 0x00a82ad0
-// Proposed name (inferred, medium confidence): hkLineNumberStreamReader::ScalarDeletingDestructor
+// name: inferred, medium confidence: hkLineNumberStreamReader::ScalarDeletingDestructor
 namespace f3m_00a82ad0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
-struct D00a82ad0Heap { void FUN_008f6d90(void* p, unsigned int size, unsigned int tag); };
+struct D00a82ad0Heap { void hkThreadMemory_deallocateChunk(void* p, unsigned int size, unsigned int tag); };
 struct D00a82ad0 {
     void* vtable;
     unsigned short memSizeAndFlags;
     unsigned short referenceCount;
-    void FUN_00a82a90();
-    D00a82ad0* FUN_00a82ad0(unsigned int flags);
+    void hkLineNumberStreamReader_Destructor();
+    D00a82ad0* hkLineNumberStreamReader_ScalarDeletingDestructor(unsigned int flags);
 };
-D00a82ad0* D00a82ad0::FUN_00a82ad0(unsigned int flags)
+D00a82ad0* D00a82ad0::hkLineNumberStreamReader_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00a82a90();
+    hkLineNumberStreamReader_Destructor();
     if (flags & 1) {
         D00a82ad0Heap* heap = (D00a82ad0Heap*)DAT_00d9b080(DAT_010f3170);
-        heap->FUN_008f6d90(this, memSizeAndFlags, 0x1a);
+        heap->hkThreadMemory_deallocateChunk(this, memSizeAndFlags, 0x1a);
     }
     return this;
 }
@@ -2983,21 +2986,21 @@ D00a82ad0* D00a82ad0::FUN_00a82ad0(unsigned int flags)
 namespace f3m_00a85020 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
-struct D00a85020Heap { void FUN_008f6d90(void* p, unsigned int size, unsigned int tag); };
+struct D00a85020Heap { void hkThreadMemory_deallocateChunk(void* p, unsigned int size, unsigned int tag); };
 struct D00a85020 {
     void* vtable;
     unsigned short memSizeAndFlags;
     unsigned short referenceCount;
-    void FUN_00a84fe0();
-    D00a85020* FUN_00a85020(unsigned int flags);
+    void hkMemoryStreamReader_Destructor();
+    D00a85020* hkMemoryStreamReader_ScalarDeletingDestructor(unsigned int flags);
 };
 // pdb: hkMemoryStreamReader::`scalar deleting destructor' | hkMemoryStreamReader.obj | fnv360_0822_retail, vtable, high
-D00a85020* D00a85020::FUN_00a85020(unsigned int flags)
+D00a85020* D00a85020::hkMemoryStreamReader_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00a84fe0();
+    hkMemoryStreamReader_Destructor();
     if (flags & 1) {
         D00a85020Heap* heap = (D00a85020Heap*)DAT_00d9b080(DAT_010f3170);
-        heap->FUN_008f6d90(this, memSizeAndFlags, 0x1a);
+        heap->hkThreadMemory_deallocateChunk(this, memSizeAndFlags, 0x1a);
     }
     return this;
 }
@@ -3007,21 +3010,21 @@ D00a85020* D00a85020::FUN_00a85020(unsigned int flags)
 namespace f3m_00a85e00 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
-struct D00a85e00Heap { void FUN_008f6d90(void* p, unsigned int size, unsigned int tag); };
+struct D00a85e00Heap { void hkThreadMemory_deallocateChunk(void* p, unsigned int size, unsigned int tag); };
 struct D00a85e00 {
     void* vtable;
     unsigned short memSizeAndFlags;
     unsigned short referenceCount;
-    void FUN_00a85c80();
-    D00a85e00* FUN_00a85e00(unsigned int flags);
+    void hkpMoppCodeGenerator_Destructor();
+    D00a85e00* hkpMoppCodeGenerator_ScalarDeletingDestructor(unsigned int flags);
 };
 // pdb: hkpMoppCodeGenerator::`scalar deleting destructor' | hkpMoppCodeGenerator.obj | fnv360_0822_retail, vtable, high
-D00a85e00* D00a85e00::FUN_00a85e00(unsigned int flags)
+D00a85e00* D00a85e00::hkpMoppCodeGenerator_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00a85c80();
+    hkpMoppCodeGenerator_Destructor();
     if (flags & 1) {
         D00a85e00Heap* heap = (D00a85e00Heap*)DAT_00d9b080(DAT_010f3170);
-        heap->FUN_008f6d90(this, memSizeAndFlags, 0x28);
+        heap->hkThreadMemory_deallocateChunk(this, memSizeAndFlags, 0x28);
     }
     return this;
 }
@@ -3031,76 +3034,76 @@ D00a85e00* D00a85e00::FUN_00a85e00(unsigned int flags)
 namespace f3m_00a8a290 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
-struct D00a8a290Heap { void FUN_008f6d90(void* p, unsigned int size, unsigned int tag); };
+struct D00a8a290Heap { void hkThreadMemory_deallocateChunk(void* p, unsigned int size, unsigned int tag); };
 struct D00a8a290 {
     void* vtable;
     unsigned short memSizeAndFlags;
     unsigned short referenceCount;
-    void FUN_00a89190();
-    D00a8a290* FUN_00a8a290(unsigned int flags);
+    void hkpMoppDefaultSplitter_Destructor();
+    D00a8a290* hkpMoppDefaultSplitter_ScalarDeletingDestructor(unsigned int flags);
 };
 // pdb: hkpMoppDefaultSplitter::`scalar deleting destructor' | hkpMoppDefaultSplitter.obj | fnv360_0721_beta, vtable, high
-D00a8a290* D00a8a290::FUN_00a8a290(unsigned int flags)
+D00a8a290* D00a8a290::hkpMoppDefaultSplitter_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00a89190();
+    hkpMoppDefaultSplitter_Destructor();
     if (flags & 1) {
         D00a8a290Heap* heap = (D00a8a290Heap*)DAT_00d9b080(DAT_010f3170);
-        heap->FUN_008f6d90(this, memSizeAndFlags, 0x1e);
+        heap->hkThreadMemory_deallocateChunk(this, memSizeAndFlags, 0x1e);
     }
     return this;
 }
 }
 
 // @f3 0x00a84da0
-// Proposed name (inferred, medium confidence): hkXmlObjectReader::ScalarDeletingDestructor
+// name: inferred, medium confidence: hkXmlObjectReader::ScalarDeletingDestructor
 namespace f3m_00a84da0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
-struct D00a84da0Heap { void FUN_008f6d90(void* p, unsigned int size, unsigned int tag); };
+struct D00a84da0Heap { void hkThreadMemory_deallocateChunk(void* p, unsigned int size, unsigned int tag); };
 struct D00a84da0 {
     void* vtable;
     unsigned short memSizeAndFlags;
     unsigned short referenceCount;
-    void FUN_00a82b10();
-    D00a84da0* FUN_00a84da0(unsigned int flags);
+    void hkXmlObjectReader_Destructor();
+    D00a84da0* hkXmlObjectReader_ScalarDeletingDestructor(unsigned int flags);
 };
-D00a84da0* D00a84da0::FUN_00a84da0(unsigned int flags)
+D00a84da0* D00a84da0::hkXmlObjectReader_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00a82b10();
+    hkXmlObjectReader_Destructor();
     if (flags & 1) {
         D00a84da0Heap* heap = (D00a84da0Heap*)DAT_00d9b080(DAT_010f3170);
-        heap->FUN_008f6d90(this, memSizeAndFlags, 6);
+        heap->hkThreadMemory_deallocateChunk(this, memSizeAndFlags, 6);
     }
     return this;
 }
 }
 
 // @f3 0x00a82650
-// Proposed name (inferred, medium confidence): StartElement@hkXmlParser::ScalarDeletingDestructor
+// name: inferred, medium confidence: StartElement@hkXmlParser::ScalarDeletingDestructor
 namespace f3m_00a82650 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
-struct D00a82650Heap { void FUN_008f6d90(void* p, unsigned int size, unsigned int tag); };
+struct D00a82650Heap { void hkThreadMemory_deallocateChunk(void* p, unsigned int size, unsigned int tag); };
 struct D00a82650 {
     void* vtable;
     unsigned short memSizeAndFlags;
     unsigned short referenceCount;
-    void FUN_00a82570();
-    D00a82650* FUN_00a82650(unsigned int flags);
+    void hkXmlParser_StartElement_Destructor();
+    D00a82650* hkXmlParser_StartElement_ScalarDeletingDestructor(unsigned int flags);
 };
-D00a82650* D00a82650::FUN_00a82650(unsigned int flags)
+D00a82650* D00a82650::hkXmlParser_StartElement_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00a82570();
+    hkXmlParser_StartElement_Destructor();
     if (flags & 1) {
         D00a82650Heap* heap = (D00a82650Heap*)DAT_00d9b080(DAT_010f3170);
-        heap->FUN_008f6d90(this, memSizeAndFlags, 1);
+        heap->hkThreadMemory_deallocateChunk(this, memSizeAndFlags, 1);
     }
     return this;
 }
 }
 
 // @f3 0x00a9da00
-// Proposed name (inferred, medium confidence): Setting::GetDataSize
+// name: inferred, medium confidence: Setting::GetDataSize
 #include <string.h>
 namespace f3m_00a9da00 {
 
@@ -3108,10 +3111,10 @@ struct FUN_00a9da00_cls {
     int unk00;
     const char* unk04;
     const char* unk08;
-    int FUN_00a9da00();
+    int Setting_GetDataSize();
 };
 
-int FUN_00a9da00_cls::FUN_00a9da00() {
+int FUN_00a9da00_cls::Setting_GetDataSize() {
     int result = 0;
     if (unk08 != 0) {
         switch (*unk08) {
@@ -3193,16 +3196,16 @@ void FUN_00a9d9e0(const char* fmt, ...)
 // @f3 0x00a86390
 namespace f3m_00a86390 {
 namespace f3m_00a86390 {
-struct A8639Sub { void FUN_00a85f60(int kind, int value); };
+struct A8639Sub { void hkpMoppCodeGenerator_addCommand16(int kind, int value); };
 struct A8639Owner {
     int unk00[4];
     A8639Sub* unk10;
-    int FUN_00a86390(int value);
+    int hkpMoppDefaultAssembler_addJumpChunk(int value);
 };
 // pdb: hkpMoppDefaultAssembler::addJumpChunk | hkpMoppDefaultAssembler.obj | tesv_win, objrun, medium
-int A8639Owner::FUN_00a86390(int value)
+int A8639Owner::hkpMoppDefaultAssembler_addJumpChunk(int value)
 {
-    unk10->FUN_00a85f60(0xc, value);
+    unk10->hkpMoppCodeGenerator_addCommand16(0xc, value);
     return 3;
 }
 }
@@ -3231,7 +3234,7 @@ A8268Obj* A8268Obj::FUN_00a82680(int value)
 // @f3 0x00a923a0
 namespace f3m_00a923a0 {
 namespace f3m_00a923a0 {
-struct A923Item { void FUN_009316e0(); };
+struct A923Item { void hkSweptTransformUtil_setTimeInformation(); };
 struct A923List { void FUN_009b2b40(int index, A923Item** item); };
 struct A923Owner {
     int unk00[11];
@@ -3243,7 +3246,7 @@ struct A923Owner {
 void A923Owner::FUN_00a923a0(A923Item* item)
 {
     unk2c.FUN_009b2b40(0, &item);
-    item->FUN_009316e0();
+    item->hkSweptTransformUtil_setTimeInformation();
 }
 }
 }   // namespace f3m_00a923a0
@@ -3302,11 +3305,11 @@ struct A9f1Target {
 struct A9f1Owner {
     int unk00[3];
     A9f1Target* unk0c;
-    char FUN_00a9f1c0(int a);
+    char BSMultiBound_QPointWithin(int a);
 };
 // pdb: BSMultiBound::QPointWithin | BSMultiBound.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aPoint
-char A9f1Owner::FUN_00a9f1c0(int a)
+char A9f1Owner::BSMultiBound_QPointWithin(int a)
 {
     A9f1Target* t = unk0c;
     if (t)
@@ -3317,7 +3320,7 @@ char A9f1Owner::FUN_00a9f1c0(int a)
 }   // namespace f3m_00a9f1c0
 
 // @f3 0x00a82a40
-// Proposed name (inferred, medium confidence): hkLineNumberStreamReader::rewindToMark
+// name: inferred, medium confidence: hkLineNumberStreamReader::rewindToMark
 namespace f3m_00a82a40 {
 namespace f3m_00a82a40 {
 struct A82aSrc {
@@ -3337,9 +3340,9 @@ struct A82aOwner {
     A82aSrc* unk08;
     int unk0c;
     int unk10;
-    int FUN_00a82a40();
+    int hkLineNumberStreamReader_rewindToMark();
 };
-int A82aOwner::FUN_00a82a40()
+int A82aOwner::hkLineNumberStreamReader_rewindToMark()
 {
     int r = unk08->V20();
     if (!r)
@@ -3352,18 +3355,18 @@ int A82aOwner::FUN_00a82a40()
 // @f3 0x00a9f4c0
 namespace f3m_00a9f4c0 {
 namespace f3m_00a9f4c0 {
-struct A9f4Sub { void FUN_00823d60(int value); };
+struct A9f4Sub { void NiMatrix3_SaveBinary(int value); };
 struct A9f4Obj {
     int unk00[9];
     A9f4Sub unk24;
-    void FUN_00aa0ae0(int value);
+    void BSMultiBoundAABB_SaveBinary(int value);
     void BSMultiBoundOBB_SaveBinary(int value);
 };
 // pdb: BSMultiBoundOBB::SaveBinary | BSMultiBoundOBB.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(caller_sim), high
 void A9f4Obj::BSMultiBoundOBB_SaveBinary(int value)
 {
-    FUN_00aa0ae0(value);
-    unk24.FUN_00823d60(value);
+    BSMultiBoundAABB_SaveBinary(value);
+    unk24.NiMatrix3_SaveBinary(value);
 }
 }
 }   // namespace f3m_00a9f4c0
@@ -3386,7 +3389,7 @@ int __stdcall FUN_00a826b0(A826bNode* node)
 }   // namespace f3m_00a826b0
 
 // @f3 0x00a82a20
-// Proposed name (inferred, medium confidence): hkLineNumberStreamReader::setMark
+// name: inferred, medium confidence: hkLineNumberStreamReader::setMark
 namespace f3m_00a82a20 {
 namespace f3m_00a82a20 {
 struct A82a2Src {
@@ -3405,9 +3408,9 @@ struct A82a2Owner {
     A82a2Src* unk08;
     int unk0c;
     int unk10;
-    int FUN_00a82a20(int value);
+    int hkLineNumberStreamReader_setMark(int value);
 };
-int A82a2Owner::FUN_00a82a20(int value)
+int A82a2Owner::hkLineNumberStreamReader_setMark(int value)
 {
     int r = unk08->V1c(value);
     if (!r)
@@ -3459,7 +3462,7 @@ int __stdcall FUN_00a826d0(A826dList* list)
 }   // namespace f3m_00a826d0
 
 // @f3 0x00a82a90
-// Proposed name (inferred, medium confidence): hkLineNumberStreamReader::~hkLineNumberStreamReader
+// name: inferred, medium confidence: hkLineNumberStreamReader::~hkLineNumberStreamReader
 namespace f3m_00a82a90 {
 extern void* DAT_00e88428[];
 extern void* DAT_00dcc494[];
@@ -3481,9 +3484,9 @@ struct A82a9Obj {
     unsigned short memSizeAndFlags;
     unsigned short referenceCount;
     A82a9Ref* unk08;
-    void FUN_00a82a90();
+    void hkLineNumberStreamReader_Destructor();
 };
-void A82a9Obj::FUN_00a82a90()
+void A82a9Obj::hkLineNumberStreamReader_Destructor()
 {
     vtable = DAT_00e88428;
     unk08->removeReference();
@@ -3492,7 +3495,7 @@ void A82a9Obj::FUN_00a82a90()
 }
 
 // @f3 0x00a82b10
-// Proposed name (inferred, medium confidence): hkXmlObjectReader::~hkXmlObjectReader
+// name: inferred, medium confidence: hkXmlObjectReader::~hkXmlObjectReader
 namespace f3m_00a82b10 {
 extern void* DAT_00e8845c[];
 extern void* DAT_00dcc494[];
@@ -3514,9 +3517,9 @@ struct A82b1Obj {
     unsigned short memSizeAndFlags;
     unsigned short referenceCount;
     A82b1Ref* unk08;
-    void FUN_00a82b10();
+    void hkXmlObjectReader_Destructor();
 };
-void A82b1Obj::FUN_00a82b10()
+void A82b1Obj::hkXmlObjectReader_Destructor()
 {
     vtable = DAT_00e8845c;
     unk08->removeReference();
@@ -3538,10 +3541,10 @@ struct A85c8Obj {
     int unk08;
     int unk0c;
     void* unk10;
-    void FUN_00a85c80();
+    void hkpMoppCodeGenerator_Destructor();
 };
 // pdb: hkpMoppCodeGenerator::~hkpMoppCodeGenerator | hkpMoppCodeGenerator.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-void A85c8Obj::FUN_00a85c80()
+void A85c8Obj::hkpMoppCodeGenerator_Destructor()
 {
     vtable = DAT_00e885ec;
     void* p = unk10;
@@ -3595,30 +3598,31 @@ int __stdcall FUN_00a82720(A8272Node* node)
 }   // namespace f3m_00a82720
 
 // @f3 0x00a9c320
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00a9c320 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
-struct A9c32Heap { void FUN_008f6d90(void* p, int size, int tag); };
+struct A9c32Heap { void hkThreadMemory_deallocateChunk(void* p, int size, int tag); };
 struct A9c32Obj {
     int unk00[13];
     int* data;
     int size;
     int capacityAndFlags;
-    void FUN_00a9c320();
+    void hkpMoppKDopGeometriesVirtualMachine_Destructor();
 };
 // pdb: hkpMoppKDopGeometriesVirtualMachine::~hkpMoppKDopGeometriesVirtualMachine | hkpMoppKDopGeometriesVirtualMachine.obj | fnv360_0822_retail, objrun_prop, low
-void A9c32Obj::FUN_00a9c320()
+void A9c32Obj::hkpMoppKDopGeometriesVirtualMachine_Destructor()
 {
     if (!(capacityAndFlags & 0x80000000)) {
         int capacity = capacityAndFlags & 0x3fffffff;
         A9c32Heap* heap = (A9c32Heap*)DAT_00d9b080(DAT_010f3170);
-        heap->FUN_008f6d90(data, capacity * sizeof(int), 0x17);
+        heap->hkThreadMemory_deallocateChunk(data, capacity * sizeof(int), 0x17);
     }
 }
 }
 
 // @f3 0x00a829a0
-// Proposed name (inferred, medium confidence): hkLineNumberStreamReader::read
+// name: inferred, medium confidence: hkLineNumberStreamReader::read
 namespace f3m_00a829a0 {
 namespace f3m_00a829a0 {
 struct A829Src {
@@ -3632,9 +3636,9 @@ struct A829Obj {
     int unk00, unk04;
     A829Src* unk08;
     int unk0c;
-    int FUN_00a829a0(char* buf, int size);
+    int hkLineNumberStreamReader_read(char* buf, int size);
 };
-int A829Obj::FUN_00a829a0(char* buf, int size)
+int A829Obj::hkLineNumberStreamReader_read(char* buf, int size)
 {
     int n = unk08->V10(buf, size);
     for (int i = 0; i < n; ++i)
@@ -3663,10 +3667,10 @@ struct A84feObj {
     void* unk08;
     int unk0c, unk10, unk14;
     int unk18;
-    void FUN_00a84fe0();
+    void hkMemoryStreamReader_Destructor();
 };
 // pdb: hkMemoryStreamReader::~hkMemoryStreamReader | hkMemoryStreamReader.obj | fnv360_0822_retail, call_seq, high
-void A84feObj::FUN_00a84fe0()
+void A84feObj::hkMemoryStreamReader_Destructor()
 {
     vtable = DAT_00e88590;
     if (unk18 == 0 || unk18 == 1) {
@@ -3680,7 +3684,7 @@ void A84feObj::FUN_00a84fe0()
 namespace f3m_00a801c0 {
 namespace f3m_00a801c0 {
 struct P00a801c0 { int a, b; };
-void FUN_00901f10(void* array, int elemSize);
+void hkArrayUtil__reserveMore(void* array, int elemSize);
 struct A00a801c0 {
     P00a801c0* data;
     int size;
@@ -3688,7 +3692,7 @@ struct A00a801c0 {
     void pushBack(const P00a801c0& p)
     {
         if (size == (capacityAndFlags & 0x3fffffff))
-            FUN_00901f10(this, sizeof(P00a801c0));
+            hkArrayUtil__reserveMore(this, sizeof(P00a801c0));
         P00a801c0& e = data[size];
         ++size;
         e = p;
@@ -3711,7 +3715,7 @@ void O00a801c0::FUN_00a801c0(P00a801c0 p)
 namespace f3m_00a80200 {
 namespace f3m_00a80200 {
 struct P00a80200 { int a, b; };
-void FUN_00901f10(void* array, int elemSize);
+void hkArrayUtil__reserveMore(void* array, int elemSize);
 struct A00a80200 {
     P00a80200* data;
     int size;
@@ -3719,7 +3723,7 @@ struct A00a80200 {
     void pushBack(const P00a80200& p)
     {
         if (size == (capacityAndFlags & 0x3fffffff))
-            FUN_00901f10(this, sizeof(P00a80200));
+            hkArrayUtil__reserveMore(this, sizeof(P00a80200));
         P00a80200& e = data[size];
         ++size;
         e = p;
@@ -3771,7 +3775,7 @@ void C00a867f0Obj::hkpMoppDefaultAssembler_updateParams(const C00a867f0Src* s)
 namespace f3m_00a82390 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long DAT_010f3170;
-struct A8239Heap { void FUN_008f6d90(void* p, int size, int tag); };
+struct A8239Heap { void hkThreadMemory_deallocateChunk(void* p, int size, int tag); };
 struct A8239Array {
     char* data;
     int size;
@@ -3781,7 +3785,7 @@ struct A8239Array {
         if (!(capacityAndFlags & 0x80000000)) {
             int capacity = capacityAndFlags & 0x3fffffff;
             A8239Heap* heap = (A8239Heap*)TlsGetValue(DAT_010f3170);
-            heap->FUN_008f6d90(data, capacity, 0x17);
+            heap->hkThreadMemory_deallocateChunk(data, capacity, 0x17);
         }
     }
 };
@@ -3832,14 +3836,14 @@ struct A9f31Target { int unk00[3]; A9f31Ref* unk0c; };
 struct A9f31Obj {
     int unk00[3];
     A9f31Src* unk0c;
-    void FUN_008258b0(A9f31Target* a, int b);
-    void FUN_00a9f310(A9f31Target* a, int b);
+    void NiObject_CopyMembers(A9f31Target* a, int b);
+    void BSMultiBound_CopyMembers(A9f31Target* a, int b);
 };
 // pdb: BSMultiBound::CopyMembers | BSMultiBound.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: pDest, arCloneData
-void A9f31Obj::FUN_00a9f310(A9f31Target* a, int b)
+void A9f31Obj::BSMultiBound_CopyMembers(A9f31Target* a, int b)
 {
-    FUN_008258b0(a, b);
+    NiObject_CopyMembers(a, b);
     A9f31Ref* r = unk0c->V48(b);
     A9f31Ref* old = a->unk0c;
     if (old != r) {
@@ -3854,7 +3858,7 @@ void A9f31Obj::FUN_00a9f310(A9f31Target* a, int b)
 }   // namespace f3m_00a9f310
 
 // @f3 0x00a82e30
-// Proposed name (inferred, medium confidence): hkXmlObjectReader::hkXmlObjectReader
+// name: inferred, medium confidence: hkXmlObjectReader::hkXmlObjectReader
 namespace f3m_00a82e30 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -3879,9 +3883,9 @@ struct A82e3Obj {
     unsigned short memSizeAndFlags;
     unsigned short referenceCount;
     FUN_00a81370* unk08;
-    A82e3Obj* FUN_00a82e30(FUN_00a81370* r);
+    A82e3Obj* hkXmlObjectReader_Constructor(FUN_00a81370* r);
 };
-A82e3Obj* A82e3Obj::FUN_00a82e30(FUN_00a81370* r)
+A82e3Obj* A82e3Obj::hkXmlObjectReader_Constructor(FUN_00a81370* r)
 {
     referenceCount = 1;
     vtable = DAT_00e8845c;
@@ -3902,7 +3906,7 @@ namespace f3m_00a82490 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long DAT_010f3170;
 extern void* DAT_00dcc494[];
-struct D00a82490Heap { void FUN_008f6d90(void* p, int size, int tag); };
+struct D00a82490Heap { void hkThreadMemory_deallocateChunk(void* p, int size, int tag); };
 struct D00a82490Array {
     char* data;
     int size;
@@ -3912,7 +3916,7 @@ struct D00a82490Array {
         if (!(capacityAndFlags & 0x80000000)) {
             int capacity = capacityAndFlags & 0x3fffffff;
             D00a82490Heap* heap = (D00a82490Heap*)TlsGetValue(DAT_010f3170);
-            heap->FUN_008f6d90(data, capacity, 0x17);
+            heap->hkThreadMemory_deallocateChunk(data, capacity, 0x17);
         }
     }
 };
@@ -3930,14 +3934,14 @@ D00a82490Obj* D00a82490Obj::FUN_00a82490(unsigned int flags)
     vtable = DAT_00dcc494;
     if (flags & 1) {
         D00a82490Heap* heap = (D00a82490Heap*)TlsGetValue(DAT_010f3170);
-        heap->FUN_008f6d90(this, memSizeAndFlags, 1);
+        heap->hkThreadMemory_deallocateChunk(this, memSizeAndFlags, 1);
     }
     return this;
 }
 }
 
 // @f3 0x00a9f530
-// Proposed name (inferred, medium confidence): BSMultiBoundOBB::CreateObject
+// name: inferred, medium confidence: BSMultiBoundOBB::CreateObject
 namespace f3m_00a9f530 {
 namespace f3m_00a9f530 {
 void* FUN_0089eb90(unsigned int size);
@@ -3953,7 +3957,7 @@ struct A9f53Obj : FUN_00aa0b10 {
     static void* operator new(unsigned int n) { return FUN_0089eb90(n); }
     static void operator delete(void* p) { FUN_0089ebd0(p); }
 };
-FUN_00aa0b10* FUN_00a9f530()
+FUN_00aa0b10* BSMultiBoundOBB_CreateObject()
 {
     return new A9f53Obj();
 }
@@ -3972,15 +3976,15 @@ struct FUN_00a9dcf0 {
     static void operator delete(void* p) { FUN_0089ebd0(p); }
 };
 struct A9ea2Obj {
-    void FUN_00a9dde0(FUN_00a9dcf0* item, int arg) throw();
-    FUN_00a9dcf0* FUN_00a9ea20(int arg);
+    void BSOcclusionPlane_CopyMembers(FUN_00a9dcf0* item, int arg) throw();
+    FUN_00a9dcf0* BSOcclusionPlane_CreateClone(int arg);
 };
 // pdb: BSOcclusionPlane::CreateClone | BSOcclusionPlane.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arCloneData
-FUN_00a9dcf0* A9ea2Obj::FUN_00a9ea20(int arg)
+FUN_00a9dcf0* A9ea2Obj::BSOcclusionPlane_CreateClone(int arg)
 {
     FUN_00a9dcf0* item = new FUN_00a9dcf0();
-    FUN_00a9dde0(item, arg);
+    BSOcclusionPlane_CopyMembers(item, arg);
     return item;
 }
 }
@@ -3998,15 +4002,15 @@ struct FUN_00a9f1e0 {
     static void operator delete(void* p) { FUN_0089ebd0(p); }
 };
 struct A9f40Obj {
-    void FUN_00a9f310(FUN_00a9f1e0* item, int arg);
-    FUN_00a9f1e0* FUN_00a9f400(int arg);
+    void BSMultiBound_CopyMembers(FUN_00a9f1e0* item, int arg);
+    FUN_00a9f1e0* BSMultiBound_CreateClone(int arg);
 };
 // pdb: BSMultiBound::CreateClone | BSMultiBound.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arCloneData
-FUN_00a9f1e0* A9f40Obj::FUN_00a9f400(int arg)
+FUN_00a9f1e0* A9f40Obj::BSMultiBound_CreateClone(int arg)
 {
     FUN_00a9f1e0* item = new FUN_00a9f1e0();
-    FUN_00a9f310(item, arg);
+    BSMultiBound_CopyMembers(item, arg);
     return item;
 }
 }
@@ -4021,7 +4025,7 @@ struct Record2380
     int offset;
 };
 struct RecordArray2380;
-void __cdecl FUN_00901f10(RecordArray2380* array, int elementSize);
+void __cdecl hkArrayUtil__reserveMore(RecordArray2380* array, int elementSize);
 
 struct RecordArray2380
 {
@@ -4032,7 +4036,7 @@ struct RecordArray2380
     __forceinline Record2380& Append()
     {
         if (count == Capacity())
-            FUN_00901f10(this, sizeof(Record2380));
+            hkArrayUtil__reserveMore(this, sizeof(Record2380));
         return data[count++];
     }
 };
@@ -4065,10 +4069,10 @@ void Parser2380::FUN_00a80ad0(int sectionOffset, RecordArray2380& records)
 }   // namespace f3m_00a80ad0
 
 // @f3 0x00a9d930
-// Proposed name (inferred, medium confidence): Setting::GetType
+// name: inferred, medium confidence: Setting::GetType
 namespace f3m_00a9d930 {
 // @fnv 0x00c33090
-int __cdecl FUN_00a9d930(const char* p)
+int __cdecl Setting_GetType(const char* p)
 {
     int result = 9;
     if (p)
@@ -4298,18 +4302,18 @@ struct Object {
     virtual void DeleteThis();
     long references;
 };
-struct Stream { Object* FUN_0082a280(); };
+struct Stream { Object* NiStream_GetObjectFromLinkID(); };
 struct Owner {
     unsigned int unk00,unk04,unk08;
     Object* object;
     void FUN_0078c030(Stream&);
-    void FUN_00a9f0e0(Stream&);
+    void BSMultiBound_LinkObject(Stream&);
 };
 // pdb: BSMultiBound::LinkObject | BSMultiBound.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-void Owner::FUN_00a9f0e0(Stream& stream) {
+void Owner::BSMultiBound_LinkObject(Stream& stream) {
     FUN_0078c030(stream);
-    Object* replacement=stream.FUN_0082a280();
+    Object* replacement=stream.NiStream_GetObjectFromLinkID();
     Object* previous=object;
     if(previous!=replacement) {
         if(previous) {
@@ -4369,7 +4373,7 @@ void __thiscall Vec8d010::FUN_00a8d010(int first, int second)
     pair.first = first;
     pair.second = second;
     if (size == (capFlags & 0x3fffffff))
-        Task1963::FUN_00901f10((Task1963::MoppResults*)this, 8);
+        Task1963::hkArrayUtil__reserveMore((Task1963::MoppResults*)this, 8);
     data[size] = pair;
     size++;
 }
@@ -4414,28 +4418,28 @@ extern const char DAT_00e88540[];
 extern const char DAT_00e8853c[];
 namespace f3m_00a83270 {
 struct Reader83270 {
-    int __thiscall FUN_00922ff0();
+    int __thiscall hkStreamReader_readChar();
 };
 static void FUN_00a82c10(Reader83270* reader, char* text)
 {
     for (;;) {
-        int c = reader->FUN_00922ff0();
+        int c = reader->hkStreamReader_readChar();
         if (c != ' ' && c != '\t' && c != '\n' && c != '\r')
             break;
     }
     char* p = text + 1;
     if (*p) {
         do {
-            reader->FUN_00922ff0();
+            reader->hkStreamReader_readChar();
             p++;
         } while (*p);
     }
 }
-int __cdecl FUN_00a82c50(void* stream, const char* data, int length);
+int __cdecl hkXmlObjectReader_ReadBase64(void* stream, const char* data, int length);
 int __stdcall FUN_00a83270(void* stream, const char* data, int length)
 {
     FUN_00a82c10((Reader83270*)stream, (char*)DAT_00e88540);
-    int result = FUN_00a82c50(stream, data, length);
+    int result = hkXmlObjectReader_ReadBase64(stream, data, length);
     if (result == 0)
         FUN_00a82c10((Reader83270*)stream, (char*)DAT_00e8853c);
     return result;
@@ -4483,7 +4487,7 @@ struct Array_a805a0
     int m_capacityAndFlags;
 };
 
-void __cdecl FUN_00901e90(void* array, int capacity, int elementSize);
+void __cdecl hkArrayUtil__reserve(void* array, int capacity, int elementSize);
 
 static void FUN_00a805a0(Array_a805a0* a, int count, const int* src, int value)
 {
@@ -4493,7 +4497,7 @@ static void FUN_00a805a0(Array_a805a0* a, int count, const int* src, int value)
     if (capacity < newSize)
     {
         int doubled = capacity * 2;
-        FUN_00901e90(a, newSize < doubled ? doubled : newSize, 8);
+        hkArrayUtil__reserve(a, newSize < doubled ? doubled : newSize, 8);
     }
     Entry_a805a0* dst = a->m_data + oldSize;
     a->m_size = newSize;
@@ -4563,7 +4567,7 @@ FUN_00a8ad20::FUN_00a8ad20(const Quaternion& source,unsigned int first,unsigned 
 // Proposed name (inferred, low confidence): hkXmlParser::parseDocument
 namespace f3m_00a80e50 {
 struct A80e5Str { int unk00; };
-void FUN_009236d0(A80e5Str* s, const char* msg);
+void hkStringBuf_printf(A80e5Str* s, const char* msg);
 struct A80e5Item { int unk00, unk04, unk08; };
 struct A80e5Obj {
     virtual void V00(); virtual void V04(); virtual void V08();
@@ -4582,7 +4586,7 @@ int A80e5Obj::FUN_00a80e50(int a, A80e5Item* b)
     if (!b)
         return 0;
     if (b->unk08 != 1) {
-        FUN_009236d0(&unk14, "Document does not start with an element.");
+        hkStringBuf_printf(&unk14, "Document does not start with an element.");
         return 1;
     }
     return V14(b, a, orig);
@@ -4607,14 +4611,14 @@ struct SettingS
     char* pValue;
     char* pKey;
 
-    SettingS* FUN_00a9da90(const char* apString);
+    SettingS* Setting_OperatorAssign(const char* apString);
 };
 
 extern "C" void FUN_00401e50(char* dst, const char* src);
 
 // pdb: Setting::operator= | Setting.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apString
-SettingS* SettingS::FUN_00a9da90(const char* apString)
+SettingS* SettingS::Setting_OperatorAssign(const char* apString)
 {
     if (this)
     {
@@ -4765,7 +4769,7 @@ struct Buffer83310 {
     int __thiscall FUN_00a84d20(int length, int alignment);
 };
 void __cdecl FUN_009234e0(void* dst, const void* src, unsigned int size);
-void __cdecl FUN_00901f10(Entries83310* entries, int stride);
+void __cdecl hkArrayUtil__reserveMore(Entries83310* entries, int stride);
 static int FUN_00a83310(Entries83310* entries, int key, Text83310* str, Buffer83310* buffer)
 {
     int length = str->length;
@@ -4776,7 +4780,7 @@ static int FUN_00a83310(Entries83310* entries, int key, Text83310* str, Buffer83
     char* source = str->data;
     FUN_009234e0(output->data + offset, source, length);
     if (entries->size == (entries->capacity & 0x3fffffff))
-        FUN_00901f10(entries, 8);
+        hkArrayUtil__reserveMore(entries, 8);
     Entry83310* data = entries->data;
     int index = entries->size;
     data[index].key = key;
@@ -4800,7 +4804,7 @@ namespace f3m_00a9e540 {
 
 struct RectangleClip {
     void BSOcclusionPlane_GetVertices(NiPoint3* out);
-    bool FUN_00a9e540(ClipVolume* volume);
+    bool BSOcclusionPlane_CompletelyWithinFrustum(ClipVolume* volume);
 };
 
 struct PlaneOrder32 {
@@ -4821,7 +4825,7 @@ struct PlaneOrder32 {
 
 // pdb: BSOcclusionPlane::CompletelyWithinFrustum | BSOcclusionPlane.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aPlanes
-bool RectangleClip::FUN_00a9e540(ClipVolume* volume) {
+bool RectangleClip::BSOcclusionPlane_CompletelyWithinFrustum(ClipVolume* volume) {
     NiPoint3 corners[4];
     BSOcclusionPlane_GetVertices(corners);
     for (int i = 0; i < 6; i++) {
@@ -4842,7 +4846,7 @@ namespace f3m_00a9ff80 {
 
 struct BoxClip33 {
     void BSMultiBoundOBB_GetVertices(NiPoint3* out);
-    bool FUN_00a9ff80(ClipVolume* volume);
+    bool BSMultiBoundOBB_CompletelyWithinFrustum(ClipVolume* volume);
 };
 
 struct PlaneOrder33 {
@@ -4863,7 +4867,7 @@ struct PlaneOrder33 {
 
 // pdb: BSMultiBoundOBB::CompletelyWithinFrustum | BSMultiBoundOBB.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aPlanes
-bool BoxClip33::FUN_00a9ff80(ClipVolume* volume) {
+bool BoxClip33::BSMultiBoundOBB_CompletelyWithinFrustum(ClipVolume* volume) {
     NiPoint3 corners[8];
     BSMultiBoundOBB_GetVertices(corners);
     for (int i = 0; i < 6; i++) {
@@ -4928,7 +4932,7 @@ void Parser34::Skip(void* stream) {
 }   // namespace f3m_00a82b80
 
 // @f3 0x00a813d0
-// Proposed name (inferred, medium confidence): hkXmlParser::~hkXmlParser
+// name: inferred, medium confidence: hkXmlParser::~hkXmlParser
 #include <windows.h>
 extern const char DAT_00e883bc;
 extern const char DAT_00dcc494;
@@ -4937,7 +4941,7 @@ struct Token36 {
     virtual void Destroy(int);
 };
 struct Pool36 {
-    void FUN_008f6d90(void* data, int bytes, int category);
+    void hkThreadMemory_deallocateChunk(void* data, int bytes, int category);
 };
 typedef Pool36* (__stdcall *GetPool36)(unsigned long);
 struct ParserStorage36 {
@@ -4949,9 +4953,9 @@ struct ParserStorage36 {
     char* bytes;
     int byteCount;
     int byteCapacity;
-    void FUN_00a813d0();
+    void hkXmlParser_Destructor();
 };
-void ParserStorage36::FUN_00a813d0() {
+void ParserStorage36::hkXmlParser_Destructor() {
     int i = 0;
     vtable = &DAT_00e883bc;
     for (; i < count; ++i) {
@@ -4963,25 +4967,25 @@ void ParserStorage36::FUN_00a813d0() {
     if (!(byteCapacity & 0x80000000u)) {
         int available = byteCapacity & 0x3fffffff;
         Pool36* pool = getPool(DAT_010f3170);
-        pool->FUN_008f6d90(bytes, available, 0x17);
+        pool->hkThreadMemory_deallocateChunk(bytes, available, 0x17);
     }
     if (!(capacity & 0x80000000u)) {
         int available = capacity & 0x3fffffff;
         Pool36* pool = getPool(DAT_010f3170);
-        pool->FUN_008f6d90(tokens, available * sizeof(Token36*), 0x17);
+        pool->hkThreadMemory_deallocateChunk(tokens, available * sizeof(Token36*), 0x17);
     }
     vtable = &DAT_00dcc494;
 }
 }   // namespace f3m_00a813d0
 
 // @f3 0x00a82570
-// Proposed name (inferred, medium confidence): hkXmlParser::StartElement::~StartElement
+// name: inferred, medium confidence: hkXmlParser::StartElement::~StartElement
 #include <windows.h>
 extern const char DAT_00dcc494;
 namespace f3m_00a82570 {
 extern "C" __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long);
 struct Pool37 {
-    void FUN_008f6d90(void* data, int bytes, int category);
+    void hkThreadMemory_deallocateChunk(void* data, int bytes, int category);
 };
 typedef Pool37* (__stdcall *GetPool37)(unsigned long);
 template<class T> struct Array37 {
@@ -4992,7 +4996,7 @@ template<class T> struct Array37 {
         if (!(capacity & 0x80000000u)) {
             int available = capacity & 0x3fffffff;
             Pool37* pool = getPool(DAT_010f3170);
-            pool->FUN_008f6d90(data, available * sizeof(T), 0x17);
+            pool->hkThreadMemory_deallocateChunk(data, available * sizeof(T), 0x17);
         }
     }
 };
@@ -5006,9 +5010,9 @@ struct Storage37 {
     int unk08;
     Array37<char> bytes;
     Array37<Entry37> entries;
-    void FUN_00a82570();
+    void hkXmlParser_StartElement_Destructor();
 };
-void Storage37::FUN_00a82570() {
+void Storage37::hkXmlParser_StartElement_Destructor() {
     GetPool37 getPool = (GetPool37)FUN_00d9b080;
     if (entries.count > 0) {
         int offset = 0;
@@ -5031,11 +5035,11 @@ void Storage37::FUN_00a82570() {
 namespace f3m_00a82830 {
 extern "C" __declspec(dllimport) __declspec(nothrow) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long DAT_010f3170;
-void __cdecl FUN_00901f10(void* array, int elementSize) throw();
+void __cdecl hkArrayUtil__reserveMore(void* array, int elementSize) throw();
 
 struct hkThreadMemory
 {
-    void FUN_008f6d90(void* p, int size, int memoryClass) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int size, int memoryClass) throw();
     static hkThreadMemory* get() { return (hkThreadMemory*)TlsGetValue(DAT_010f3170); }
 };
 
@@ -5052,14 +5056,14 @@ struct hkArray
         if ((m_capacityAndFlags & 0x80000000u) == 0) {
             int n = m_capacityAndFlags & 0x3FFFFFFF;
             hkThreadMemory* mem = hkThreadMemory::get();
-            mem->FUN_008f6d90(m_data, n * (int)sizeof(T), 0x17);
+            mem->hkThreadMemory_deallocateChunk(m_data, n * (int)sizeof(T), 0x17);
         }
     }
     int getCapacity() const { return m_capacityAndFlags & 0x3FFFFFFF; }
     void pushBack(const T& item)
     {
         if (m_size == getCapacity())
-            FUN_00901f10(this, sizeof(T));
+            hkArrayUtil__reserveMore(this, sizeof(T));
         m_data[m_size] = item;
         m_size++;
     }
@@ -5110,7 +5114,7 @@ TreeNode* Tree::FUN_00a82830(TreeNode* node, void (__cdecl* callback)(void*) thr
         callback(&current->payload);
         int bytes = payloadSize;
         hkThreadMemory* memory = hkThreadMemory::get();
-        memory->FUN_008f6d90(current, bytes + 0x14, 0x17);
+        memory->hkThreadMemory_deallocateChunk(current, bytes + 0x14, 0x17);
         for (; child; child = child->next)
             stack.pushBack(child);
     }
@@ -5203,13 +5207,13 @@ struct RcClip
     RcPt cachedPos;
     bool unkE4, dirty, edge0, edge1, edge2, edge3;
     bool unkEA;
-    void FUN_00a9e0b0(RcPt point, RcFrustum* frustum);
+    void BSOcclusionPlane_GetFrustumPlanes(RcPt point, RcFrustum* frustum);
     void GetCorners(RcPt* out);
 };
 
 // pdb: BSOcclusionPlane::GetFrustumPlanes | BSOcclusionPlane.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: akViewPoint, akPlanes
-void RcClip::FUN_00a9e0b0(RcPt point, RcFrustum* frustum)
+void RcClip::BSOcclusionPlane_GetFrustumPlanes(RcPt point, RcFrustum* frustum)
 {
     if (!dirty && point == cachedPos)
     {
@@ -5259,7 +5263,7 @@ extern void* FUN_00dcc494;
 namespace f3m_00a97f50 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-struct Heap_a97f50 { void FUN_008f6d90(void* p, unsigned int size, int kind); };
+struct Heap_a97f50 { void hkThreadMemory_deallocateChunk(void* p, unsigned int size, int kind); };
 
 struct FUN_00a97f50_cls {
     void* unk00;
@@ -5269,17 +5273,17 @@ struct FUN_00a97f50_cls {
     unsigned int unk0c;
     unsigned int unk10;
     void* unk14;
-    FUN_00a97f50_cls* FUN_00a97f50(int flags);
+    FUN_00a97f50_cls* hkpConvexPieceShape_ScalarDeletingDestructor(int flags);
 };
 
 // pdb: hkpConvexPieceShape::`scalar deleting destructor' | hkpConvexPieceShape.obj | fnv360_0822_retail, vtable_prefix, high
-FUN_00a97f50_cls* FUN_00a97f50_cls::FUN_00a97f50(int flags) {
+FUN_00a97f50_cls* FUN_00a97f50_cls::hkpConvexPieceShape_ScalarDeletingDestructor(int flags) {
     void** sub = this ? &unk14 : 0;
     *sub = &DAT_00e35eec;
     unk00 = &FUN_00dcc494;
     if (flags & 1) {
         Heap_a97f50* heap = (Heap_a97f50*)TlsGetValue(DAT_010f3170);
-        heap->FUN_008f6d90(this, unk04, 0x27);
+        heap->hkThreadMemory_deallocateChunk(this, unk04, 0x27);
     }
     return this;
 }
@@ -5289,7 +5293,7 @@ FUN_00a97f50_cls* FUN_00a97f50_cls::FUN_00a97f50(int flags) {
 // Proposed name (inferred, medium confidence): hkXmlParser::Characters::Characters
 namespace f3m_00a82310 {
 namespace f3m_00a82310 {
-void FUN_00901e90(void* array, int n, int elemSize);
+void hkArrayUtil__reserve(void* array, int n, int elemSize);
 void* FUN_009234e0(void* dst, const void* src, unsigned int n);
 struct A8231Array {
     char* data;
@@ -5300,12 +5304,12 @@ struct A8231Array {
     void setSizeEmpty(int n)
     {
         if (0 < n)
-            FUN_00901e90(this, n < 0 ? 0 : n, 1);
+            hkArrayUtil__reserve(this, n < 0 ? 0 : n, 1);
     }
     void fill(const char* s, int len)
     {
         if (0 < len + 1)
-            FUN_00901e90(this, len + 1 < 0 ? 0 : len + 1, 1);
+            hkArrayUtil__reserve(this, len + 1 < 0 ? 0 : len + 1, 1);
         FUN_009234e0(data, s, (size = len + 1, len));
         data[len] = 0;
     }
@@ -5315,7 +5319,7 @@ struct A8231Array {
         if (cap < n) {
             int cap2 = cap * 2;
             int newSize = n < cap2 ? cap2 : n;
-            FUN_00901e90(this, newSize, 1);
+            hkArrayUtil__reserve(this, newSize, 1);
         }
         size = n;
     }
@@ -5388,7 +5392,7 @@ extern "C" int __cdecl FUN_00a80d00(char* out, const char* in, int arg)
 // @f3 0x00a84d20
 // Proposed name (inferred, low confidence): hkXmlObjectReader::allocateAligned
 namespace f3m_00a84d20 {
-void __cdecl FUN_00901e90(void* array, int capacity, int elemSize);
+void __cdecl hkArrayUtil__reserve(void* array, int capacity, int elemSize);
 
 struct BufStateA84 {
     char* m_data;
@@ -5399,7 +5403,7 @@ struct BufStateA84 {
         int cap = m_capacityAndFlags & 0x3fffffff;
         if (cap < n) {
             int cap2 = cap * 2;
-            FUN_00901e90(this, n < cap2 ? cap2 : n, 1);
+            hkArrayUtil__reserve(this, n < cap2 ? cap2 : n, 1);
         }
     }
     __forceinline void setSize(int n)
@@ -5433,7 +5437,7 @@ void* BufWrapA84::FUN_00a84d20(int size, int align) throw()
 // Proposed name (inferred, medium confidence): hkXmlParser::StartElement::StartElement
 extern void* const DAT_00e883d8[];
 namespace f3m_00a824f0 {
-void __cdecl FUN_00901e90(void* array, int numElements, int sizeOfElement);
+void __cdecl hkArrayUtil__reserve(void* array, int numElements, int sizeOfElement);
 void __cdecl FUN_009234e0(void* dst, const void* src, int n);
 struct Blob00a824f0 { const char* data; int size; };
 struct hkArray00a824f0 {
@@ -5447,7 +5451,7 @@ struct hkArray00a824f0 {
     {
         if (getCapacity() < n) {
             int cap2 = 2 * getCapacity();
-            FUN_00901e90(this, n < cap2 ? cap2 : n, sizeof(char));
+            hkArrayUtil__reserve(this, n < cap2 ? cap2 : n, sizeof(char));
         }
         size = n;
     }
@@ -5473,7 +5477,7 @@ FUN_00a824f0::FUN_00a824f0(const Blob00a824f0& blob) : bytes(blob)
 }   // namespace f3m_00a824f0
 
 // @f3 0x00a82e90
-// Proposed name (inferred, medium confidence): readSinglePod
+// name: inferred, medium confidence: readSinglePod
 namespace f3m_00a82e90 {
 namespace b1821 {
 
@@ -5484,9 +5488,9 @@ struct XBool {
 };
 
 struct XIstream {
-    XBool FUN_00a49c20() const throw();          // isOk
-    XIstream& FUN_00a49f40(bool& v) throw();
-    XIstream& FUN_00a4a100(char* v, int n) throw();
+    XBool hkIstream_isOk() const throw();          // isOk
+    XIstream& hkIstream_OperatorShiftRight(bool& v) throw();
+    XIstream& hkIstream_read(char* v, int n) throw();
     XIstream& FUN_00a4a170(short& v) throw();
     XIstream& FUN_00a4a1c0(unsigned short& v) throw();
     XIstream& FUN_00a4a210(int& v) throw();
@@ -5494,7 +5498,7 @@ struct XIstream {
     XIstream& FUN_00a4a290(__int64& v) throw();
     XIstream& FUN_00a4a2d0(unsigned __int64& v) throw();
     XIstream& operator>>(float& v) throw();       // FUN_00a4a060
-    XIstream& operator>>(bool& v) throw() { return FUN_00a49f40(v); }
+    XIstream& operator>>(bool& v) throw() { return hkIstream_OperatorShiftRight(v); }
     XIstream& operator>>(short& v) throw() { return FUN_00a4a170(v); }
     XIstream& operator>>(unsigned short& v) throw() { return FUN_00a4a1c0(v); }
     XIstream& operator>>(int& v) throw() { return FUN_00a4a210(v); }
@@ -5508,7 +5512,7 @@ struct XOstream {
     int unk04;
     int unk08;
     void FUN_00923070(void** b, int n) throw();
-    XOstream& operator<<(const char* s) throw();  // FUN_00943710
+    XOstream& operator<<(const char* s) throw();  // hkOstream_OperatorShiftLeft_3
     XOstream& operator<<(int v) throw();          // FUN_009437d0
     void FUN_00943a60() throw();
 };
@@ -5521,12 +5525,12 @@ using namespace b1821;
 
 
 
-static int FUN_00a82e90(void* addr, XIstream* is, int type)
+static int readSinglePod_2(void* addr, XIstream* is, int type)
 {
     float* f = (float*)addr;
     switch (type) {
     case 1: *is >> *(bool*)addr; break;
-    case 2: is->FUN_00a4a100((char*)addr, 1); break;
+    case 2: is->hkIstream_read((char*)addr, 1); break;
     case 3: { int t; *is >> t; *(char*)addr = (char)t; break; }
     case 4: { int t; *is >> t; *(unsigned char*)addr = (unsigned char)t; break; }
     case 5: *is >> *(short*)addr; break;
@@ -5578,7 +5582,7 @@ static int FUN_00a82e90(void* addr, XIstream* is, int type)
         break;
     }
     }
-    return is->FUN_00a49c20() ? 0 : 1;
+    return is->hkIstream_isOk() ? 0 : 1;
 }
 
 int g_b1821_type;
@@ -5588,7 +5592,7 @@ int g_b1821_out;
 
 void b1821_caller()
 {
-    g_b1821_out = FUN_00a82e90(g_b1821_addr, g_b1821_is, g_b1821_type);
+    g_b1821_out = readSinglePod_2(g_b1821_addr, g_b1821_is, g_b1821_type);
 }
 }   // namespace f3m_00a82e90
 
@@ -5625,10 +5629,11 @@ void caller_of_FUN_00a80f00() {
 }   // namespace f3m_00a80f00
 
 // @f3 0x00a8d0f0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00a8d0f0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);   // TlsGetValue
-struct ThreadMemory { void FUN_008f6d90(void* p, int bytes, int tag) throw(); };
+struct ThreadMemory { void hkThreadMemory_deallocateChunk(void* p, int bytes, int tag) throw(); };
 template <class T> struct Array {
     T* data;
     int size;
@@ -5638,26 +5643,26 @@ template <class T> struct Array {
         if ((capacityAndFlags & 0x80000000) == 0) {
             int capacity = capacityAndFlags & 0x3fffffff;
             ThreadMemory* memory = (ThreadMemory*)DAT_00d9b080(DAT_010f3170);
-            memory->FUN_008f6d90(data, capacity * sizeof(T), 0x17);
+            memory->hkThreadMemory_deallocateChunk(data, capacity * sizeof(T), 0x17);
         }
     }
 };
-struct Child { Child* FUN_00a65510(unsigned int flags); };   // deleting destructor
+struct Child { Child* hkMonitorStreamAnalyzer_Node_ScalarDeletingDestructor(unsigned int flags); };   // deleting destructor
 struct Object {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
     Array<Child*> children;   // 0x30
-    void FUN_00a8d0f0();
+    void hkMonitorStreamAnalyzer_Node_Destructor();
 };
 }
 
 // destructor body (called by the deleting wrapper 0xa65510)
 // pdb: hkMonitorStreamAnalyzer::Node::~Node | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, call_gap_sim, low
-void f3m_00a8d0f0::Object::FUN_00a8d0f0()
+void f3m_00a8d0f0::Object::hkMonitorStreamAnalyzer_Node_Destructor()
 {
     for (int i = 0; i < children.size; i++) {
         Child* child = children.data[i];
         if (child)
-            child->FUN_00a65510(1);
+            child->hkMonitorStreamAnalyzer_Node_ScalarDeletingDestructor(1);
     }
     children.size = 0;
     children.Release();
@@ -5704,7 +5709,7 @@ namespace f3m_00a80600 {
 namespace f3m_00a80600 {
 struct Entry_a80600 { const void* key; int value; };
 struct Array_a80600 { Entry_a80600* m_data; int m_size; int m_capacityAndFlags; };
-void __cdecl FUN_00901e90(void* array, int capacity, int elementSize);
+void __cdecl hkArrayUtil__reserve(void* array, int capacity, int elementSize);
 
 static void FUN_00a80600(Array_a80600* a, int count, const Entry_a80600* src)
 {
@@ -5715,7 +5720,7 @@ static void FUN_00a80600(Array_a80600* a, int count, const Entry_a80600* src)
     if (capacity < newSize)
     {
         int doubled = capacity * 2;
-        FUN_00901e90(a, newSize < doubled ? doubled : newSize, 8);
+        hkArrayUtil__reserve(a, newSize < doubled ? doubled : newSize, 8);
     }
     a->m_size = newSize;
     Entry_a80600* dst = a->m_data + oldSize;
@@ -5736,7 +5741,7 @@ void keep_alive_00a80600()
 }   // namespace f3m_00a80600
 
 // @f3 0x00a832b0
-// Proposed name (inferred, medium confidence): consumeEndElement
+// name: inferred, medium confidence: consumeEndElement
 namespace f3m_00a832b0 {
 struct A832B0_Obj
 {
@@ -5758,7 +5763,7 @@ struct A832B0_Owner
 
 int __cdecl hkString_strCmp(int a, int b);
 
-static int FUN_00a832b0(A832B0_Owner* owner, A832B0_Obj* item, A832B0_Obj* other)
+static int consumeEndElement(A832B0_Owner* owner, A832B0_Obj* item, A832B0_Obj* other)
 {
     int result = 0;
     A832B0_Obj* found = 0;
@@ -5784,11 +5789,12 @@ static int FUN_00a832b0(A832B0_Owner* owner, A832B0_Obj* item, A832B0_Obj* other
 int g_o; int g_i; int g_x; int g_out;
 void caller_of_FUN_00a832b0()
 {
-    g_out = FUN_00a832b0((A832B0_Owner*)g_o, (A832B0_Obj*)g_i, (A832B0_Obj*)g_x);
+    g_out = consumeEndElement((A832B0_Owner*)g_o, (A832B0_Obj*)g_i, (A832B0_Obj*)g_x);
 }
 }   // namespace f3m_00a832b0
 
 // @f3 0x00a85d20
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_01268b9c;
 namespace f3m_00a85d20 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -5820,14 +5826,14 @@ struct FUN_00a85d20_Owner {
     int unk08;
     int unk0c;
     int unk10;
-    FUN_00a85d20_Obj* FUN_00a85d20();
+    FUN_00a85d20_Obj* hkpMoppCodeGenerator_compileCode();
 };
 
-void FUN_00cb1260(void* dst, const void* src, int bytes);
-void __cdecl FUN_00901e90(void* arr, int capacity, int stride);
+void hkString_memCpy(void* dst, const void* src, int bytes);
+void __cdecl hkArrayUtil__reserve(void* arr, int capacity, int stride);
 
 // pdb: hkpMoppCodeGenerator::compileCode | hkpMoppCodeGenerator.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-FUN_00a85d20_Obj* FUN_00a85d20_Owner::FUN_00a85d20()
+FUN_00a85d20_Obj* FUN_00a85d20_Owner::hkpMoppCodeGenerator_compileCode()
 {
     FUN_00a85d20_Heap* heap;
     long array = unk0c;
@@ -5842,16 +5848,16 @@ FUN_00a85d20_Obj* FUN_00a85d20_Owner::FUN_00a85d20()
     released.capacity = 0x80000000;
     obj->unk10 = obj->unk14 = obj->unk18 = obj->unk1c = 0.0f;
     if ((int)(released.capacity & 0x3fffffff) < array)
-        FUN_00901e90(&released, array, 1);
+        hkArrayUtil__reserve(&released, array, 1);
     int source = (0x3fffffff & released.capacity);
     if (source < array) {
         long heap2 = 2 * source;
         if ((int)(unsigned int)array >= heap2)
             heap2 = array;
-        FUN_00901e90(&released, heap2, 1);
+        hkArrayUtil__reserve(&released, heap2, 1);
     }
     released.size = array;
-    FUN_00cb1260(obj->arr.data, (const void*)(unk10 - unk0c + unk08), array);
+    hkString_memCpy(obj->arr.data, (const void*)(unk10 - unk0c + unk08), array);
     void* s;
     s = (void*)unk10;
     FUN_00a85d20_Heap* nc = (FUN_00a85d20_Heap*)TlsGetValue(DAT_010f3170);
@@ -5911,7 +5917,7 @@ extern unsigned int DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 }
 struct Heap {
-    void __thiscall FUN_008f6d90(void* data, int size, int type);
+    void __thiscall hkThreadMemory_deallocateChunk(void* data, int size, int type);
 };
 struct Array { void* data; int length; unsigned int capacity:30; unsigned int locked:1; unsigned int borrowed:1; };
 void __cdecl FUN_00a8bd50(Array* param)
@@ -5922,7 +5928,7 @@ void __cdecl FUN_00a8bd50(Array* param)
     unsigned long heap = (unsigned long)N::DAT_00d9b080(N::DAT_010f3170);
     void* data = param->data;
     size = size * 16;
-    ((Heap*)heap)->FUN_008f6d90(data, (int)size, 0x17);
+    ((Heap*)heap)->hkThreadMemory_deallocateChunk(data, (int)size, 0x17);
 }
 
 // @f3 0x00a9fb50
@@ -5952,7 +5958,7 @@ inline float S00a9fb50_Abs(float f)
 class S00a9fb50_OBB
 {
   public:
-    int FUN_00a9fb50(const S00a9fb50_Bound& kBound);
+    int BSMultiBoundOBB_CheckBound(const S00a9fb50_Bound& kBound);
     int unk00;
     int unk04;
     int unk08;
@@ -5963,7 +5969,7 @@ class S00a9fb50_OBB
 
 // pdb: BSMultiBoundOBB::CheckBound | BSMultiBoundOBB.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aTargetBound
-int S00a9fb50_OBB::FUN_00a9fb50(const S00a9fb50_Bound& kBound)
+int S00a9fb50_OBB::BSMultiBoundOBB_CheckBound(const S00a9fb50_Bound& kBound)
 {
     NiPoint3 kCenter = kBound.m_kCenter;
     float fRadius = kBound.m_fRadius;
@@ -6001,7 +6007,7 @@ int S00a9fb50_OBB::FUN_00a9fb50(const S00a9fb50_Bound& kBound)
 }   // namespace f3m_00a9fb50
 
 // @f3 0x00a91fc0
-// Proposed name (inferred, low confidence): hkArray::insertAt
+// name: inferred, medium confidence (two separate readings agree): hkArray::insertAt
 namespace f3m_00a91fc0 {
 namespace ArrayInsertA91fc0 {
 typedef f3m_00a8b1a0::GeometryVector1561 Vector4;
@@ -6033,14 +6039,14 @@ struct Array {
         int capacity = capacityAndFlags & 0x3fffffff;
         if (capacity < requested) {
             int doubled = capacity + capacity;
-            f3m_00a8b1a0::FUN_00901e90(this, requested < doubled ? doubled : requested, sizeof(Record));
+            f3m_00a8b1a0::hkArrayUtil__reserve(this, requested < doubled ? doubled : requested, sizeof(Record));
         }
     }
 
-    void FUN_00a91fc0(int index, const Record* records, int count);
+    void hkArray_insertAt(int index, const Record* records, int count);
 };
 
-void Array::FUN_00a91fc0(int index, const Record* records, int count) {
+void Array::hkArray_insertAt(int index, const Record* records, int count) {
     int newSize = size + count;
     int tailCount = size - index;
     Reserve(newSize);
@@ -6058,12 +6064,13 @@ void Array::FUN_00a91fc0(int index, const Record* records, int count) {
 }   // namespace f3m_00a91fc0
 
 // @f3 0x00a8ad60
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace f3m_00a8ad60 {
 
 namespace f3m_00a8ad60 {
 
-extern void FUN_00901e90(void* array, int capacity, int elementSize);
+extern void hkArrayUtil__reserve(void* array, int capacity, int elementSize);
 
 template<class T> struct GeometryArray1561
 {
@@ -6076,7 +6083,7 @@ template<class T> struct GeometryArray1561
         if (capacity < newSize)
         {
             int doubled = capacity + capacity;
-            FUN_00901e90(this, newSize < doubled ? doubled : newSize, sizeof(T));
+            hkArrayUtil__reserve(this, newSize < doubled ? doubled : newSize, sizeof(T));
         }
         size04 = newSize;
     }
@@ -6126,7 +6133,7 @@ struct DisplayGeometry1561
 };
 
 // pdb: _subdivideRecursive | hkDisplaySphere.obj | fnv360_0822_retail, call_dedup, low
-void FUN_00a8ad60(DisplayGeometry1561* geometry, int triangle, float radius, float detail)
+void _subdivideRecursive(DisplayGeometry1561* geometry, int triangle, float radius, float detail)
 {
     if (detail == 0.0f)
         return;
@@ -6169,10 +6176,10 @@ void FUN_00a8ad60(DisplayGeometry1561* geometry, int triangle, float radius, flo
     tri.b = firstVertex + 1;
     tri.c = firstVertex + 2;
 
-    FUN_00a8ad60(geometry, firstTriangle, radius, detail - 1.0);
-    FUN_00a8ad60(geometry, firstTriangle + 1, radius, detail - 1.0);
-    FUN_00a8ad60(geometry, firstTriangle + 2, radius, detail - 1.0);
-    FUN_00a8ad60(geometry, triangle, radius, detail - 1.0);
+    _subdivideRecursive(geometry, firstTriangle, radius, detail - 1.0);
+    _subdivideRecursive(geometry, firstTriangle + 1, radius, detail - 1.0);
+    _subdivideRecursive(geometry, firstTriangle + 2, radius, detail - 1.0);
+    _subdivideRecursive(geometry, triangle, radius, detail - 1.0);
 }
 
 }
@@ -6193,7 +6200,7 @@ struct S00a8d1f0_Pool {
     unsigned int unk60, unk64;
     void* freeList68;
     int freeCount6c;
-    void* FUN_008f6800(int units, int category);
+    void* hkThreadMemory_onRowEmpty(int units, int category);
 };
 
 struct S00a8d1f0_Node;
@@ -6226,12 +6233,12 @@ struct S00a8d1f0_Node {
             pool->freeList68 = *(void**)result;
             return result;
         }
-        return pool->FUN_008f6800(6, 0x1b);
+        return pool->hkThreadMemory_onRowEmpty(6, 0x1b);
     }
     static void operator delete(void*) {}
 };
 
-static bool FUN_00a8c2f0(const char* name, int* index, S00a8d1f0_Node* owner)
+static bool findChildWithHint(const char* name, int* index, S00a8d1f0_Node* owner)
 {
     if (*index < owner->children.m_size &&
         hkString_strCmp(owner->children.m_data[*index]->name, name) == 0)
@@ -6246,7 +6253,7 @@ static bool FUN_00a8c2f0(const char* name, int* index, S00a8d1f0_Node* owner)
 }
 
 // pdb: mergeSubTree | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-void __cdecl FUN_00a8d1f0(S00a8d1f0_Node* apDestNode, S00a8d1f0_Node* apSrcNode, int index, int aiSrcLevel, float afBlendAmount)
+void __cdecl mergeSubTree(S00a8d1f0_Node* apDestNode, S00a8d1f0_Node* apSrcNode, int index, int aiSrcLevel, float afBlendAmount)
 {
     int lvl = index;
     if (lvl > 6)
@@ -6259,7 +6266,7 @@ void __cdecl FUN_00a8d1f0(S00a8d1f0_Node* apDestNode, S00a8d1f0_Node* apSrcNode,
         do {
             S00a8d1f0_Node* src = apSrcNode->children[i];
             S00a8d1f0_Node* dst;
-            if (!FUN_00a8c2f0(apSrcNode->children[i]->name, &index, apDestNode)) {
+            if (!findChildWithHint(apSrcNode->children[i]->name, &index, apDestNode)) {
                 void* slot = S00a8d1f0_Node::operator new(sizeof(S00a8d1f0_Node));
                 if (slot) {
                     int f = src->unk54;
@@ -6271,7 +6278,7 @@ void __cdecl FUN_00a8d1f0(S00a8d1f0_Node* apDestNode, S00a8d1f0_Node* apSrcNode,
             }
             dst->values[lvl] = (float)(src->values[aiSrcLevel] * d + dst->values[lvl]);
             dst->counts[lvl] = src->counts[aiSrcLevel];
-            FUN_00a8d1f0(dst, src, lvl, aiSrcLevel, afBlendAmount);
+            mergeSubTree(dst, src, lvl, aiSrcLevel, afBlendAmount);
             n = apSrcNode->children.m_size;
             if (index < n - 1)
                 ++index;
@@ -6287,13 +6294,13 @@ void __cdecl FUN_00a8d1f0(S00a8d1f0_Node* apDestNode, S00a8d1f0_Node* apSrcNode,
 extern const char DAT_00e0f6e0[];
 namespace f3m_00a9db40 {
 namespace da9db40 {
-int __cdecl FUN_00a9d930(const char* name);
-char* __cdecl FUN_00847b90(const char* label, bool value);
-char* __cdecl FUN_00847bf0(const char* label, unsigned char value);
-char* __cdecl FUN_00847d30(const char* label, int value);
-char* __cdecl FUN_00847d80(const char* label, unsigned int value);
+int __cdecl Setting_GetType(const char* name);
+char* __cdecl NiGetViewerString(const char* label, bool value);
+char* __cdecl NiGetViewerString_2(const char* label, unsigned char value);
+char* __cdecl NiGetViewerString_5(const char* label, int value);
+char* __cdecl NiGetViewerString_9(const char* label, unsigned int value);
 char* __cdecl FUN_00847dd0(const char* label, float value);
-char* __cdecl FUN_00847e70(const char* label, const char* value);
+char* __cdecl NiGetViewerString_7(const char* label, const char* value);
 
 struct StringArray {
     void* vtable;
@@ -6302,13 +6309,13 @@ struct StringArray {
     unsigned short size;
     unsigned short used;
     unsigned short growBy;
-    void FUN_00555790(unsigned int newSize);
-    void FUN_005b3880(unsigned int index, char* const& item);
-    unsigned int FUN_00ab9e10(char* const& item);
+    void NiTArray_SetSize_4(unsigned int newSize);
+    void NiTArray_SetAt_5(unsigned int index, char* const& item);
+    unsigned int NiTArray_Add(char* const& item);
     __forceinline void Append(char* const& item) {
         unsigned int index = size;
-        if (index >= capacity) FUN_00555790(index + growBy);
-        FUN_005b3880(index, item);
+        if (index >= capacity) NiTArray_SetSize_4(index + growBy);
+        NiTArray_SetAt_5(index, item);
     }
 };
 
@@ -6323,38 +6330,38 @@ struct Setting {
         const char* s;
     } value;
     const char* name;
-    void FUN_00a9db40(StringArray* out);
+    void Setting_GetViewerStrings(StringArray* out);
 };
 
 // pdb: Setting::GetViewerStrings | Setting.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apStringsA
-void Setting::FUN_00a9db40(StringArray* out)
+void Setting::Setting_GetViewerStrings(StringArray* out)
 {
     char buffer[256];
     strcpy_s(buffer, 256, DAT_00e0f6e0);
     strcat_s(buffer, 256, name);
     char* text;
-    switch (FUN_00a9d930(name)) {
+    switch (Setting_GetType(name)) {
     case 0:
-        out->FUN_00ab9e10(text = FUN_00847b90(buffer, value.b));
+        out->NiTArray_Add(text = NiGetViewerString(buffer, value.b));
         return;
     case 1:
     case 2:
-        out->FUN_00ab9e10(text = FUN_00847bf0(buffer, value.c));
+        out->NiTArray_Add(text = NiGetViewerString_2(buffer, value.c));
     case 3:
-        text = FUN_00847d30(buffer, value.i);
+        text = NiGetViewerString_5(buffer, value.i);
         out->Append(text);
         return;
     case 5:
-        out->FUN_00ab9e10(text = FUN_00847dd0(buffer, value.f));
+        out->NiTArray_Add(text = FUN_00847dd0(buffer, value.f));
         return;
     case 6: {
         const char* str = value.s;
-        out->FUN_00ab9e10(text = FUN_00847e70(buffer, str));
+        out->NiTArray_Add(text = NiGetViewerString_7(buffer, str));
         }
         return;
     default:
-        text = FUN_00847d80(buffer, value.u);
+        text = NiGetViewerString_9(buffer, value.u);
         break;
     }
     out->Append(text);
@@ -6390,8 +6397,8 @@ void hkMatrix6Add(Matrix6* d, const Matrix6* s) { d->add(*s); }
 // Proposed name (inferred, low confidence): hkXmlParser::Attribute::Attribute
 namespace f3m_00a823f0 {
 namespace Copy329 {
-void FUN_00901e90(void*,int,int);void FUN_009234e0(void*,const void*,int);
-struct Array{char* data;int size;int capacity;__forceinline Array(const Array& a):data(0),size(0),capacity(0x80000000){setSize(a.size);FUN_009234e0(data,a.data,a.size);}int getCapacity()const{return capacity&0x3fffffff;}void setSize(int n){if(getCapacity()<n){int doubled=2*getCapacity();FUN_00901e90(this,n<doubled?doubled:n,1);}size=n;}};
+void hkArrayUtil__reserve(void*,int,int);void FUN_009234e0(void*,const void*,int);
+struct Array{char* data;int size;int capacity;__forceinline Array(const Array& a):data(0),size(0),capacity(0x80000000){setSize(a.size);FUN_009234e0(data,a.data,a.size);}int getCapacity()const{return capacity&0x3fffffff;}void setSize(int n){if(getCapacity()<n){int doubled=2*getCapacity();hkArrayUtil__reserve(this,n<doubled?doubled:n,1);}size=n;}};
 struct FUN_00a823f0{Array a,b;FUN_00a823f0(const FUN_00a823f0&);};FUN_00a823f0::FUN_00a823f0(const FUN_00a823f0& o):a(o.a),b(o.b){}
 
 }
@@ -6400,7 +6407,7 @@ struct FUN_00a823f0{Array a,b;FUN_00a823f0(const FUN_00a823f0&);};FUN_00a823f0::
 // @f3 0x00a821d0
 namespace f3m_00a821d0 {
 namespace f3m_00a821d0 {
-void __cdecl FUN_00901e90(void* arr, int capacity, int stride);
+void __cdecl hkArrayUtil__reserve(void* arr, int capacity, int stride);
 
 struct ByteArray
 {
@@ -6414,7 +6421,7 @@ struct ByteArray
         if (cap < n)
         {
             int c2 = cap * 2;
-            FUN_00901e90(this, n < c2 ? c2 : n, 1);
+            hkArrayUtil__reserve(this, n < c2 ? c2 : n, 1);
         }
     }
 
@@ -6460,7 +6467,7 @@ __forceinline void Mark(bool* unique, bool* flag)
 }
 
 // pdb: hkGeomConvexHullTester::findSameEdges | hkGeomConvexHullTester.obj | tesv_win, call_seq, medium
-void __cdecl FUN_00a8a550(bool* unique, Tri* a, Tri* b, bool* e0, bool* e1, bool* e2)
+void __cdecl hkGeomConvexHullTester_findSameEdges(bool* unique, Tri* a, Tri* b, bool* e0, bool* e1, bool* e2)
 {
     unsigned int a0 = *a->v0;
     unsigned int a1 = *a->v1;
@@ -6622,6 +6629,7 @@ FUN_00a97950::FUN_00a97950(float value):Base(value){Base::table=&DAT_00e88e0c;Se
 }   // namespace f3m_00a97950
 
 // @f3 0x00a8a740
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00a8a740 {
 namespace f3ns_00a8a740 {
 struct Bool {
@@ -6646,10 +6654,10 @@ struct Records {
     int capacity;
 };
 Bool __cdecl FUN_00a8a620(void* a, void* c, void* d, float time);
-Bool __cdecl FUN_00a8a550(Record* lhs, Record* rhs, Bool& first, Bool& second, Bool& third);
+Bool __cdecl hkGeomConvexHullTester_findSameEdges(Record* lhs, Record* rhs, Bool& first, Bool& second, Bool& third);
 
 // pdb: hkGeomConvexHullTester::isValidPlanarHull | hkGeomConvexHullTester.obj | tesv_win, call_gap, low
-Bool __cdecl FUN_00a8a740(void* a, void* b, void* c, void* d, Records* items, float time)
+Bool __cdecl hkGeomConvexHullTester_isValidPlanarHull(void* a, void* b, void* c, void* d, Records* items, float time)
 {
     Bool result(true);
     result = bool(result) && bool(FUN_00a8a620(a, c, d, time));
@@ -6658,7 +6666,7 @@ Bool __cdecl FUN_00a8a740(void* a, void* b, void* c, void* d, Records* items, fl
         Bool first(false), second(false), third(false);
         for (int j = 0; j < count; ++j) {
             if (j != i) {
-                FUN_00a8a550(&items->data[i], &items->data[j], first, second, third);
+                hkGeomConvexHullTester_findSameEdges(&items->data[i], &items->data[j], first, second, third);
             }
         }
         result = bool(result) && bool(first) && bool(second) && bool(third);
@@ -6758,14 +6766,14 @@ public:
     int unk0c;
     int unk10;
     Ec8Table* m14;        // +0x14
-    int FUN_00a87cd0(Ec8Src* s, int a2, int a3);
+    int hkpMoppDefaultAssembler_calcTerminalIdsForChunks(Ec8Src* s, int a2, int a3);
 };
 
-void __cdecl FUN_00901f10(Ec8Vec* values, int bytes);
+void __cdecl hkArrayUtil__reserveMore(Ec8Vec* values, int bytes);
 
 // pdb: hkpMoppDefaultAssembler::calcTerminalIdsForChunks | hkpMoppDefaultAssembler.obj | fnv360_0822_retail, callee_sim, medium
 // pdb params: currentNode, chunkId, currentId
-int Ec8Ctx::FUN_00a87cd0(Ec8Src* node, int group, int a3)
+int Ec8Ctx::hkpMoppDefaultAssembler_calcTerminalIdsForChunks(Ec8Src* node, int group, int a3)
 {
     int g = node->m40;
     int index = *(volatile int*)&a3;
@@ -6784,7 +6792,7 @@ int Ec8Ctx::FUN_00a87cd0(Ec8Src* node, int group, int a3)
             counter->unk10 = counter->next;
             Ec8Vec* output = &m14->v;
             if (output->size == static_cast<int>(output->cap & 0x3fffffffu))
-                FUN_00901f10(output, sizeof(Ec8Elem));
+                hkArrayUtil__reserveMore(output, sizeof(Ec8Elem));
             Ec8Elem* next = &output->data[output->size++];
             next->second = (group << 8) | index;
             next->first = node->m60->next;
@@ -6793,9 +6801,9 @@ int Ec8Ctx::FUN_00a87cd0(Ec8Src* node, int group, int a3)
         }
     } else {
         Ec8Src* right = node->m74;
-        index = FUN_00a87cd0(right, group, index);
+        index = hkpMoppDefaultAssembler_calcTerminalIdsForChunks(right, group, index);
         Ec8Src* left = node->m70;
-        index = FUN_00a87cd0(left, group, index);
+        index = hkpMoppDefaultAssembler_calcTerminalIdsForChunks(left, group, index);
     }
     if (m14->unk1c) {
         node->m24 = 0;
@@ -6810,7 +6818,7 @@ int Ec8Ctx::FUN_00a87cd0(Ec8Src* node, int group, int a3)
 }   // namespace f3m_00a87cd0
 
 // @f3 0x00a80660
-// Proposed name (inferred, medium confidence): hkObjectInspector::getPointers
+// name: inferred, medium confidence: hkObjectInspector::getPointers
 extern const char DAT_00e7e934[];
 extern const char DAT_00e87e98[];
 namespace f3m_00a80660 {
@@ -6836,7 +6844,7 @@ struct hkClassMember
 
 struct hkClass
 {
-    int FUN_009b0630() const throw();
+    int hkClass_getNumMembers_2() const throw();
     const hkClassMember& getMember(int i) const throw();
     int getObjectSize() const throw();
 };
@@ -6872,7 +6880,7 @@ static void addVariants(const hkVariant* v, int count, PointerArray* a)
     if (capacity < newSize)
     {
         int doubled = capacity * 2;
-        f3m_00a805a0::f3m_00a805a0::FUN_00901e90(a, newSize < doubled ? doubled : newSize, 8);
+        f3m_00a805a0::f3m_00a805a0::hkArrayUtil__reserve(a, newSize < doubled ? doubled : newSize, 8);
     }
     a->m_size = newSize;
     f3m_00a805a0::f3m_00a805a0::Entry_a805a0* dst = a->m_data + oldSize;
@@ -6898,7 +6906,7 @@ static int addStructs(const void* data, const hkClass& klass, PointerArray& poin
 
 }
 
-int __cdecl FUN_00a80660(const void* object, const f3m_00a80660::hkClass& klass, f3m_00a80660::PointerArray* pointers)
+int __cdecl hkObjectInspector_getPointers(const void* object, const f3m_00a80660::hkClass& klass, f3m_00a80660::PointerArray* pointers)
 {
     using namespace f3m_00a80660;
     // Fake match: the output array pointer is copied once through a volatile view of its
@@ -6907,7 +6915,7 @@ int __cdecl FUN_00a80660(const void* object, const f3m_00a80660::hkClass& klass,
     // instead. The parameter is declared as a pointer (same calling sequence as a reference)
     // only so that its slot can be read this way.
     PointerArray* outp = *(PointerArray* volatile*)&pointers;
-    for (int i = 0; i < klass.FUN_009b0630(); i++)
+    for (int i = 0; i < klass.hkClass_getNumMembers_2(); i++)
     {
         const hkClassMember& member = klass.getMember(i);
         void* addr = (char*)object + member.m_offset;
@@ -6976,7 +6984,7 @@ int __cdecl FUN_00a80660(const void* object, const f3m_00a80660::hkClass& klass,
         {
             void* buf[0x80];
             StrBuf os(buf, 0x200);
-            os.FUN_00943710(::DAT_00e7e934);
+            os.hkOstream_OperatorShiftLeft_3(::DAT_00e7e934);
             DAT_010f3364->Log(3, 0x641e3e03, (const char*)buf, ::DAT_00e87e98, 0xfe);
             os.FUN_00943a60();
             return 1;
@@ -7042,6 +7050,7 @@ bool* FUN_00a8a620(bool* result, PointArray* first, PointArray* second, PlaneArr
 }   // namespace f3m_00a8a620
 
 // @f3 0x00a8f110
+// name: medium confidence, the symbol link and a separate reading agree
 // 0x00a8f110: monitor stream analyzer, set the number of threads and SPUs.
 // Resizes the per-thread array of frame-info arrays (object array of arrays
 // of 36-byte records), stores both counts and resets.
@@ -7056,12 +7065,12 @@ inline void* __cdecl operator new(unsigned int, void* p) throw()
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
-extern "C" void __cdecl FUN_00901e90(void* arr, int capacity, int stride);
+extern "C" void __cdecl hkArrayUtil__reserve(void* arr, int capacity, int stride);
 
 struct ThreadMemory
 {
     void* FUN_008f6d30(int nbytes, int cls) throw();
-    void FUN_008f6d90(void* p, int nbytes, int cls) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int cls) throw();
     static ThreadMemory* getInstance()
     {
         return (ThreadMemory*)TlsGetValue(DAT_010f3170);
@@ -7101,7 +7110,7 @@ template <class T> struct Array
     ~Array()
     {
         if ((m_capacityAndFlags & 0x80000000) == 0)
-            ThreadMemory::getInstance()->FUN_008f6d90(m_data, getCapacity() * sizeof(T), 0x17);
+            ThreadMemory::getInstance()->hkThreadMemory_deallocateChunk(m_data, getCapacity() * sizeof(T), 0x17);
     }
     static void copy(T* dst, const T* src, int n)
     {
@@ -7118,10 +7127,10 @@ template <class T> struct Array
         if (getCapacity() < n)
         {
             int c2 = 2 * getCapacity();
-            FUN_00901e90(this, n < c2 ? c2 : n, sizeof(T));
+            hkArrayUtil__reserve(this, n < c2 ? c2 : n, sizeof(T));
         }
     }
-    __declspec(noinline) void FUN_00929ad0(Array& a)
+    __declspec(noinline) void hkArray_swap(Array& a)
     {
         T* d = m_data;
         m_data = a.m_data;
@@ -7152,7 +7161,7 @@ template <class T> struct ObjectArray
     ObjectArray() {}
     __declspec(noinline) void FUN_00a82280(ObjectArray& a)
     {
-        m_array.FUN_00929ad0(a.m_array);
+        m_array.hkArray_swap(a.m_array);
     }
     __forceinline ~ObjectArray()
     {
@@ -7197,13 +7206,13 @@ struct Analyzer
     int m_numThreads;
     int m_numSpus;
     const char* m_nodeIdForFrameOverview;
-    void FUN_00a8f110(int numThreads, int numSpus);
+    void hkMonitorStreamAnalyzer_resetNumThreads(int numThreads, int numSpus);
     void FUN_00a8c900() throw();
 };
 
 // pdb: hkMonitorStreamAnalyzer::resetNumThreads | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, call_gap, low
 // pdb params: numThreads, numSpus
-void Analyzer::FUN_00a8f110(int numThreads, int numSpus)
+void Analyzer::hkMonitorStreamAnalyzer_resetNumThreads(int numThreads, int numSpus)
 {
     m_frameInfos.setSize(numThreads + numSpus);
     m_numSpus = numSpus;
@@ -7233,7 +7242,7 @@ struct KThreadMemory {
     char* m_previous;
     char* m_end;
     void* FUN_008f6d30(unsigned int size, int tag);
-    void FUN_008f6d90(void* p, unsigned int size, int tag);
+    void hkThreadMemory_deallocateChunk(void* p, unsigned int size, int tag);
     void* AllocateStack(int nbytes)
     {
         int aligned = (nbytes + 16) & ~15;
@@ -7262,7 +7271,7 @@ struct KIntVec {
     int* begin() { return data; }
     int getSize() const { return size; }
 };
-void __cdecl FUN_00901f10(KIntVec* v, int n);
+void __cdecl hkArrayUtil__reserveMore(KIntVec* v, int n);
 
 struct KObj {
     int unk00;
@@ -7271,8 +7280,8 @@ struct KObj {
     char* unk08;
     int unk0c;
     int unk10;
-    KObj* FUN_00a85c40(int v);
-    void FUN_00a85c80();
+    KObj* hkpMoppCodeGenerator_Constructor(int v);
+    void hkpMoppCodeGenerator_Destructor();
     void FUN_00a861c0(int n);
 };
 struct KEntry { KObj* first; int second; };
@@ -7337,8 +7346,8 @@ struct KWalker {
     int unk30;
     void hkpMoppDefaultAssembler_assembleSubNodeIntoChunks(KNode* n, KCtx* c2, KCtx* c3, int idx, KIntVec* out);
     void FUN_00a863b0(int a, int b);
-    void FUN_00a867c0(KNode* n);
-    void FUN_00a87710(KNode* n, KCtx* c2, KCtx* c3);
+    void hkpMoppDefaultAssembler_assembleJumpChunkCommand(KNode* n);
+    void hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(KNode* n, KCtx* c2, KCtx* c3);
     void FUN_00a86fc0(KNode* n, KCtx* c2, KCtx* c3, KRes* r);
     void FUN_00a87770(KNode* n, KCtx* c2, KCtx* c3, KRes* r);
 };
@@ -7351,7 +7360,7 @@ void KWalker::hkpMoppDefaultAssembler_assembleSubNodeIntoChunks(KNode* n, KCtx* 
         KObj* saved = unk10;
         KEntry* e = &unk14->unk10[cnt];
         KObj cur;
-        cur.FUN_00a85c40(e->second);
+        cur.hkpMoppCodeGenerator_Constructor(e->second);
         unk10 = &cur;
         KIntVec vec;
         vec.data = 0;
@@ -7365,20 +7374,20 @@ void KWalker::hkpMoppDefaultAssembler_assembleSubNodeIntoChunks(KNode* n, KCtx* 
         }
         KObj* it = (KObj*)GetThreadMemory()->FUN_008f6d30(0x14, 0x28);
         it->unk04 = 0x14;
-        e->first = it->FUN_00a85c40(e->second);
+        e->first = it->hkpMoppCodeGenerator_Constructor(e->second);
         FUN_00a882d0(unk14, unk10, &vec, e->first);
         if ((vec.cap & 0x80000000u) == 0) {
             int cap = vec.cap & 0x3fffffff;
-            GetThreadMemory()->FUN_008f6d90(vec.data, cap * 4, 0x17);
+            GetThreadMemory()->hkThreadMemory_deallocateChunk(vec.data, cap * 4, 0x17);
         }
-        cur.FUN_00a85c80();
+        cur.hkpMoppCodeGenerator_Destructor();
         unk10 = saved;
-        FUN_00a867c0(n);
+        hkpMoppDefaultAssembler_assembleJumpChunkCommand(n);
     } else if (n->unk04) {
-        FUN_00a87710(n, c2, c3);
+        hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(n, c2, c3);
         int* pv = &n->unk60->unk10;
         if (out->size == (out->cap & 0x3fffffff))
-            FUN_00901f10(out, 4);
+            hkArrayUtil__reserveMore(out, 4);
         out->data[out->size] = *pv;
         out->size++;
     } else {
@@ -7413,22 +7422,22 @@ namespace f3m_00a81460 {
 namespace xml81460 {
 extern unsigned long DAT_010f3170; // thread-local slot of the per-thread memory manager
 extern "C" void __cdecl FUN_009234e0(void* dst, const void* src, int n);
-extern "C" void __cdecl FUN_00901e90(void* arr, int capacity, int stride);
+extern "C" void __cdecl hkArrayUtil__reserve(void* arr, int capacity, int stride);
 struct ThreadMemory {
     void* FUN_008f6d30(int nbytes, int cls) throw();
-    void FUN_008f6d90(void* p, int nbytes, int cls) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int cls) throw();
 };
 inline ThreadMemory* GetThreadMemory() { return (ThreadMemory*)TlsGetValue(DAT_010f3170); }
 enum Result { RESULT_SUCCESS = 0, RESULT_FAILURE = 1 };
 
-// Untyped view of an array header; FUN_00929ad0 exchanges two headers.
+// Untyped view of an array header; hkArray_swap exchanges two headers.
 struct ArrayBase {
     void* m_data;
     int m_size;
     int m_capacityAndFlags;
-    void FUN_00929ad0(ArrayBase& other);
+    void hkArray_swap(ArrayBase& other);
 };
-__declspec(noinline) void ArrayBase::FUN_00929ad0(ArrayBase& other)
+__declspec(noinline) void ArrayBase::hkArray_swap(ArrayBase& other)
 {
     void* data = m_data;
     m_data = other.m_data;
@@ -7458,20 +7467,20 @@ template <class T> struct Array {
         if ((m_capacityAndFlags & 0x80000000) == 0) {
             int capacity = getCapacity();
             ThreadMemory* memory = GetThreadMemory();
-            memory->FUN_008f6d90(m_data, capacity * sizeof(T), 0x17);
+            memory->hkThreadMemory_deallocateChunk(m_data, capacity * sizeof(T), 0x17);
         }
     }
     void reserve(int n)
     {
         if (getCapacity() < n) {
             int doubled = 2 * getCapacity();
-            FUN_00901e90(this, n < doubled ? doubled : n, sizeof(T));
+            hkArrayUtil__reserve(this, n < doubled ? doubled : n, sizeof(T));
         }
     }
     void setSize(int n) { reserve(n); m_size = n; }
     void setSizeUnchecked(int n) { m_size = n; }
     // Forwarding wrapper (a tail jump in the image) to the untyped exchange.
-    __declspec(noinline) void FUN_00a82280(Array& other) { ((ArrayBase*)this)->FUN_00929ad0(*(ArrayBase*)&other); }
+    __declspec(noinline) void FUN_00a82280(Array& other) { ((ArrayBase*)this)->hkArray_swap(*(ArrayBase*)&other); }
 };
 
 // String stored as a character array that includes the terminator.
@@ -7640,10 +7649,10 @@ struct HkThreadMemory {
         }
     }
 
-    void FUN_008f6d90(void* p, int nbytes, int cls) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int cls) throw();
 };
 
-void __cdecl FUN_00901e90(void* arr, int capacity, int stride) throw();
+void __cdecl hkArrayUtil__reserve(void* arr, int capacity, int stride) throw();
 void __cdecl FUN_009234e0(void* dst, const void* src, int n) throw();
 
 struct HkString {
@@ -7672,7 +7681,7 @@ struct LocalCharArray {
         int cap = m_capacityAndFlags & 0x3fffffff;
         if (cap < n) {
             int cap2 = cap * 2;
-            FUN_00901e90(this, n < cap2 ? cap2 : n, 1);
+            hkArrayUtil__reserve(this, n < cap2 ? cap2 : n, 1);
         }
         m_size = n;
     }
@@ -7683,7 +7692,7 @@ struct LocalCharArray {
         if ((m_capacityAndFlags & 0x80000000u) == 0) {
             int cap = m_capacityAndFlags & 0x3fffffff;
             HkThreadMemory* mem = (HkThreadMemory*)TlsGetValue(DAT_010f3170);
-            mem->FUN_008f6d90(m_data, cap, 0x17);
+            mem->hkThreadMemory_deallocateChunk(m_data, cap, 0x17);
         }
     }
 };
@@ -7709,15 +7718,15 @@ struct BufWrap {
 };
 
 struct Reloc {
-    void FUN_009b2f10(int offset, const char* name) throw();
+    void hkRelocationInfo_addImport(int offset, const char* name) throw();
 };
 
 struct MemStream {
     int unk00;
     int unk04;
     int unk08;
-    void FUN_00a4a310(const void* mem, int size) throw();
-    void FUN_00a49be0() throw();
+    void hkIstream_Constructor_2(const void* mem, int size) throw();
+    void hkIstream_Destructor() throw();
     void read1(void* dst) throw();
     void read2(void* dst, int a) throw();
 };
@@ -7728,7 +7737,7 @@ static __forceinline bool isSpace(int c) throw() {
 
 void* __cdecl ext_use(void* p) throw();
 
-static __declspec(noinline) int FUN_00a82e90(void* dst, MemStream* stream, int type) throw()
+static __declspec(noinline) int readSinglePod_2(void* dst, MemStream* stream, int type) throw()
 {
     void* s = ext_use(dst);
     if (type == 1) {
@@ -7769,12 +7778,12 @@ static __declspec(noinline) int FUN_00a83480(HkClassMember* member, HkString* st
     {
         int elemSize = member->FUN_0093dac0();
         MemStream is;
-        is.FUN_00a4a310(str->m_data, str->m_len - 1);
-        while (FUN_00a82e90(wrap->allocPtr(elemSize, 1), &is, subType) == 0) {
+        is.hkIstream_Constructor_2(str->m_data, str->m_len - 1);
+        while (readSinglePod_2(wrap->allocPtr(elemSize, 1), &is, subType) == 0) {
             count++;
             wrap->m_state->m_size += elemSize;
         }
-        is.FUN_00a49be0();
+        is.hkIstream_Destructor();
         break;
     }
     case 20:
@@ -7791,7 +7800,7 @@ static __declspec(noinline) int FUN_00a83480(HkClassMember* member, HkString* st
                     buf.setSize(len + 1);
                     buf.m_data[i - start] = 0;
                     int off = wrap->FUN_00a84d20(4, 1);
-                    reloc->FUN_009b2f10(off, buf.m_data);
+                    reloc->hkRelocationInfo_addImport(off, buf.m_data);
                     wrap->m_state->m_size += 4;
                     count++;
                 }
@@ -7800,7 +7809,7 @@ static __declspec(noinline) int FUN_00a83480(HkClassMember* member, HkString* st
         }
         if (start != str->m_len - 1) {
             int off = wrap->FUN_00a84d20(4, 1);
-            reloc->FUN_009b2f10(off, str->m_data + start);
+            reloc->hkRelocationInfo_addImport(off, str->m_data + start);
             wrap->m_state->m_size += 4;
             count++;
         }
@@ -7833,6 +7842,7 @@ void probe_caller_00a83480()
 }   // namespace f3m_00a83480
 
 // @f3 0x00a8d160
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00a8d160 {
 namespace na8d160 {
 struct FUN_00a8d060;
@@ -7849,7 +7859,7 @@ struct Pool {
     unsigned int unk60, unk64;
     void* freeList68;
     int freeCount6c;
-    void* FUN_008f6800(int units, int category);
+    void* hkThreadMemory_onRowEmpty(int units, int category);
 };
 struct FUN_00a8d060 {
     float values[8];
@@ -7870,12 +7880,12 @@ struct FUN_00a8d060 {
             pool->freeList68 = *(void**)result;
             return result;
         }
-        return pool->FUN_008f6800(6, 0x1b);
+        return pool->hkThreadMemory_onRowEmpty(6, 0x1b);
     }
     static void operator delete(void*) {}
 };
 // pdb: createNewNode | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: hkVersionPatchManager::findLastPatchIndexForUid)
-static FUN_00a8d060* FUN_00a8d160(FUN_00a8d060* parent, const char* name, int extra, bool findExisting)
+static FUN_00a8d060* createNewNode(FUN_00a8d060* parent, const char* name, int extra, bool findExisting)
 {
     if (findExisting)
     {
@@ -7891,13 +7901,13 @@ static FUN_00a8d060* FUN_00a8d160(FUN_00a8d060* parent, const char* name, int ex
 }
 FUN_00a8d060* Caller(FUN_00a8d060* parent, const char* name, int extra, bool findExisting)
 {
-    return FUN_00a8d160(parent, name, extra, findExisting);
+    return createNewNode(parent, name, extra, findExisting);
 }
 }
 }   // namespace f3m_00a8d160
 
 // @f3 0x00a80ba0
-// Proposed name (inferred, medium confidence): hkXmlParser::decodeString
+// name: inferred, medium confidence: hkXmlParser::decodeString
 namespace f3m_00a80ba0 {
 void CopyIfNonEmpty(char* dst, const char* src, int n);
 int hkString_strLen(const char* s);
@@ -7906,7 +7916,7 @@ int hkString_atoi(const char* s);
 
 // Decodes XML character entities (&lt; &gt; &amp; &quot; &apos; and &#n;) from src into dst.
 // Returns the decoded length, or -1 on a malformed entity.
-int FUN_00a80ba0(char* dst, const char* source)
+int hkXmlParser_decodeString(char* dst, const char* source)
 {
     char* out = dst;
     const char* src = source;
@@ -7958,13 +7968,14 @@ int FUN_00a80ba0(char* dst, const char* source)
 }   // namespace f3m_00a80ba0
 
 // @f3 0x00a8db20
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00a8db20 {
 extern void* (__stdcall *DAT_00d9b080)(unsigned long);
 extern unsigned long DAT_010f3170;
 extern const unsigned int* DAT_010661dc[];
 struct Heap {
     void* FUN_008f6f60(unsigned int bytes, int category);
-    void FUN_008f6d90(void* memory, int bytes, int category);
+    void hkThreadMemory_deallocateChunk(void* memory, int bytes, int category);
 };
 struct ChildArray { void* data; int size; };
 struct Node { int u00, u04, u08, u0c, u10, u14, u18, u1c, u20, u24, u28, u2c; ChildArray children; };
@@ -7996,14 +8007,14 @@ struct Map12 {
     bool IsValid(int i) const { return i <= hashMod; }
     int Next(int i) const { for (i++; i <= hashMod; i++) if (keys[i] != -1) break; return i; }
 };
-void FUN_00901e90(FloatArray* array, int capacity, int elementSize);
-// getTimerLimits lives in the same source file as FUN_00a8db20, so its body was visible there. This is a short
+void hkArrayUtil__reserve(FloatArray* array, int capacity, int elementSize);
+// getTimerLimits lives in the same source file as hkMonitorStreamAnalyzer_writeStatisticsDetailsToTexture, so its body was visible there. This is a short
 // stand-in (the real body is matched elsewhere): what matters to the caller is that it only writes through `range`
-// (so the caller keeps range on the x87 stack later) and hands `arr` on to the array reserve FUN_00901e90.
-void FUN_00a8d760(NodeArray& nodes, Layout* lay, EntryList* list, float* range, FloatArray* arr)
+// (so the caller keeps range on the x87 stack later) and hands `arr` on to the array reserve hkArrayUtil__reserve.
+void hkMonitorStreamAnalyzer_getTimerLimits(NodeArray& nodes, Layout* lay, EntryList* list, float* range, FloatArray* arr)
 {
     if (arr->size < lay->pages)
-        FUN_00901e90(arr, lay->pages, 4);
+        hkArrayUtil__reserve(arr, lay->pages, 4);
     arr->size = lay->pages;
     *range = 0.0f;
     for (int i = 0; i < arr->size; i++)
@@ -8053,7 +8064,7 @@ static void FUN_00a8d560(Info* info, int frame, ChildArray* children, int* row, 
 
 // pdb: hkMonitorStreamAnalyzer::writeStatisticsDetailsToTexture | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, uconst, low
 // pdb params: nodeList, input, frameInfos, texture, height, sampleInfo
-void FUN_00a8db20(NodeArray& nodes, Layout* lay, EntryList* list, int** texture, int* height, SampleInfo* sampleInfo)
+void hkMonitorStreamAnalyzer_writeStatisticsDetailsToTexture(NodeArray& nodes, Layout* lay, EntryList* list, int** texture, int* height, SampleInfo* sampleInfo)
 {
     int pages = lay->pages;
     int levels = nodes.GetLogicalSize();
@@ -8064,7 +8075,7 @@ void FUN_00a8db20(NodeArray& nodes, Layout* lay, EntryList* list, int** texture,
     arr.data = 0;
     arr.size = 0;
     arr.capacity = 0x80000000;
-    FUN_00a8d760(nodes, lay, list, &range, &arr);
+    hkMonitorStreamAnalyzer_getTimerLimits(nodes, lay, list, &range, &arr);
     int spacing = lay->width1 + lay->width0;
     int endFrame = lay->first + lay->pages;
     int total = (spacing * levels + lay->extra) * pages;
@@ -8127,17 +8138,18 @@ void FUN_00a8db20(NodeArray& nodes, Layout* lay, EntryList* list, int** texture,
     if ((arr.capacity & 0x80000000u) == 0) {
         int cap = arr.capacity & 0x3fffffff;
         Heap* h = (Heap*)DAT_00d9b080(DAT_010f3170);
-        h->FUN_008f6d90(arr.data, cap * 4, 0x17);
+        h->hkThreadMemory_deallocateChunk(arr.data, cap * 4, 0x17);
     }
 }
 }
 
 // @f3 0x00a8e070
+// name: medium confidence, the symbol link and a separate reading agree
 // 0x00a8e070: Havok 5.5.0 hkMonitorStreamAnalyzer::makeStatisticsTreeForSingleFrame (hkBase, hkMonitorStreamAnalyzer.cpp),
 // written from the SDK headers and the library's debug records. Callees carry the game's addresses:
-//   FUN_00a8d160 createNewNode (static helper of the same file), FUN_00a8d060 Node::Node, FUN_00a8c240 Node::setTimers,
-//   hkString_strCmp hkString::strCmp, FUN_00901f10 hkArrayUtil::_reserveMore, FUN_00901e90 hkArrayUtil::_reserve,
-//   FUN_008f6800 hkThreadMemory::onRowEmpty (the game's build passes the memory class too), FUN_008f6d90
+//   createNewNode createNewNode (static helper of the same file), FUN_00a8d060 Node::Node, FUN_00a8c240 Node::setTimers,
+//   hkString_strCmp hkString::strCmp, hkArrayUtil__reserveMore hkArrayUtil::_reserveMore, hkArrayUtil__reserve hkArrayUtil::_reserve,
+//   hkThreadMemory_onRowEmpty hkThreadMemory::onRowEmpty (the game's build passes the memory class too), hkThreadMemory_deallocateChunk
 //   hkThreadMemory::deallocateChunk, FUN_00d9b080 TlsGetValue, DAT_010f3170 hkThreadMemory__s_threadMemoryInstance.
 namespace hk550_a8e070 {
 
@@ -8181,7 +8193,7 @@ class hkMemory;
 class hkThreadMemory
 {
 	public:
-		void FUN_008f6d90( void*, int nbytes, HK_MEMORY_CLASS ) throw();
+		void hkThreadMemory_deallocateChunk( void*, int nbytes, HK_MEMORY_CLASS ) throw();
 
 		__forceinline void* allocateChunkConstSize( int nbytes, HK_MEMORY_CLASS cl );
 
@@ -8220,7 +8232,7 @@ class hkThreadMemory
 		static __forceinline int constSizeToRow( int size );
 
 	protected:
-		void* FUN_008f6800( int row, HK_MEMORY_CLASS cl ) throw();
+		void* hkThreadMemory_onRowEmpty( int row, HK_MEMORY_CLASS cl ) throw();
 
 	public:
 		hkMemory* m_memory;
@@ -8297,11 +8309,11 @@ void* hkThreadMemory::allocateChunkConstSize(int nbytes, HK_MEMORY_CLASS cl)
 	{
 		return p;
 	}
-	return FUN_008f6800(row, cl);
+	return hkThreadMemory_onRowEmpty(row, cl);
 }
 
-void FUN_00901e90( void*, int numElem, int sizeElem ) throw();
-void FUN_00901f10( void* array, int sizeElem ) throw();
+void hkArrayUtil__reserve( void*, int numElem, int sizeElem ) throw();
+void hkArrayUtil__reserveMore( void* array, int sizeElem ) throw();
 
 template <typename T>
 class hkArray
@@ -8368,7 +8380,7 @@ __forceinline void hkArray<T>::releaseMemory()
 {
 	if( (m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
 	{
-		hkThreadMemory::getInstance().FUN_008f6d90( m_data, getCapacity() * int(sizeof(T)), HK_MEMORY_CLASS_ARRAY);
+		hkThreadMemory::getInstance().hkThreadMemory_deallocateChunk( m_data, getCapacity() * int(sizeof(T)), HK_MEMORY_CLASS_ARRAY);
 	}
 }
 
@@ -8400,7 +8412,7 @@ __forceinline void hkArray<T>::reserve(int n)
 	{
 		int cap2 = 2 * capacity;
 		int newSize = (n < cap2) ? cap2 : n;
-		FUN_00901e90(this, newSize, sizeof(T));
+		hkArrayUtil__reserve(this, newSize, sizeof(T));
 	}
 }
 
@@ -8409,7 +8421,7 @@ __forceinline void hkArray<T>::pushBack(const T& t)
 {
 	if(m_size == getCapacity())
 	{
-		FUN_00901f10( this, sizeof(T) );
+		hkArrayUtil__reserveMore( this, sizeof(T) );
 	}
 	m_data[m_size++] = t;
 }
@@ -8494,11 +8506,11 @@ class hkMonitorStreamAnalyzer
 	public:
 		typedef FUN_00a8d060 Node;
 
-		static Node* FUN_00a8e070( const char* frameStart, const char* frameEnd, const hkMonitorStreamFrameInfo& info, const char* rootNodeName, hkBool reuseNodesIfPossible );
+		static Node* hkMonitorStreamAnalyzer_makeStatisticsTreeForSingleFrame( const char* frameStart, const char* frameEnd, const hkMonitorStreamFrameInfo& info, const char* rootNodeName, hkBool reuseNodesIfPossible );
 };
 
 // createNewNode
-static hkMonitorStreamAnalyzer::Node* FUN_00a8d160( hkMonitorStreamAnalyzer::Node* parent, const char* name, hkMonitorStreamAnalyzer::Node::NodeType type, bool wantNodeReuse )
+static hkMonitorStreamAnalyzer::Node* createNewNode( hkMonitorStreamAnalyzer::Node* parent, const char* name, hkMonitorStreamAnalyzer::Node::NodeType type, bool wantNodeReuse )
 {
 	if ( wantNodeReuse )
 	{
@@ -8515,7 +8527,7 @@ static hkMonitorStreamAnalyzer::Node* FUN_00a8d160( hkMonitorStreamAnalyzer::Nod
 
 // pdb: hkMonitorStreamAnalyzer::makeStatisticsTreeForSingleFrame | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: frameStart, frameEnd, frameInfo, rootNodeName, reuseNodesIfPossible
-hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::FUN_00a8e070( const char* frameStart, const char* frameEnd, const hkMonitorStreamFrameInfo& frameInfo, const char* rootNodeName, hkBool reuseNodesIfPossible )
+hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::hkMonitorStreamAnalyzer_makeStatisticsTreeForSingleFrame( const char* frameStart, const char* frameEnd, const hkMonitorStreamFrameInfo& frameInfo, const char* rootNodeName, hkBool reuseNodesIfPossible )
 {
 	const char* currentStreamPtr = frameStart;
 	Node* currentNode = new Node( 0, rootNodeName, Node::NODE_TYPE_DIRECTORY );
@@ -8541,7 +8553,7 @@ hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::FUN_00a8e070( const char
 		{
 		case 'T':
 			{
-				currentNode = FUN_00a8d160( currentNode, &string[2], Node::NODE_TYPE_TIMER, reuseNodesIfPossible );
+				currentNode = createNewNode( currentNode, &string[2], Node::NODE_TYPE_TIMER, reuseNodesIfPossible );
 				const hkMonitorStream::TimerCommand* com = reinterpret_cast<const hkMonitorStream::TimerCommand*>( currentStreamPtr );
 				timerStack.pushBack( *com );
 				debugMismatchCheckerTimerStack.pushBack( *com );
@@ -8575,14 +8587,14 @@ hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::FUN_00a8e070( const char
 
 				timerStack.pushBack( *com );
 				debugMismatchCheckerTimerStack.pushBack( *com );
-				currentNode = FUN_00a8d160( currentNode, &string[2], Node::NODE_TYPE_TIMER, reuseNodesIfPossible );
+				currentNode = createNewNode( currentNode, &string[2], Node::NODE_TYPE_TIMER, reuseNodesIfPossible );
 
 				{
 					hkMonitorStream::TimerCommand com2 = *com;
 					com2.m_commandAndMonitor = com->m_nameOfFirstSplit;
 					timerStack.pushBack( com2 );
 					debugMismatchCheckerTimerStack.pushBack( com2 );
-					currentNode = FUN_00a8d160( currentNode, &com2.m_commandAndMonitor[2], Node::NODE_TYPE_TIMER, reuseNodesIfPossible );
+					currentNode = createNewNode( currentNode, &com2.m_commandAndMonitor[2], Node::NODE_TYPE_TIMER, reuseNodesIfPossible );
 				}
 				currentStreamPtr = (const char*)(com + 1);
 				break;
@@ -8596,7 +8608,7 @@ hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::FUN_00a8e070( const char
 				hkMonitorStream::TimerCommand& start = timerStack[ timerStack.getSize() - 1 ];
 				const hkMonitorStream::TimerCommand* com = reinterpret_cast<const hkMonitorStream::TimerCommand*>( currentStreamPtr );
 				currentNode->FUN_00a8c240( frameInfo, start, *com );
-				currentNode = FUN_00a8d160( currentNode->m_parent, &string[2], Node::NODE_TYPE_TIMER, reuseNodesIfPossible );
+				currentNode = createNewNode( currentNode->m_parent, &string[2], Node::NODE_TYPE_TIMER, reuseNodesIfPossible );
 				start = *com;
 				currentStreamPtr = (const char*)(com + 1);
 				break;
@@ -8633,7 +8645,7 @@ hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::FUN_00a8e070( const char
 		case 'M':
 			{
 				const hkMonitorStream::AddValueCommand* com = reinterpret_cast<const hkMonitorStream::AddValueCommand*>( currentStreamPtr );
-				Node* node = FUN_00a8d160( currentNode, &string[2], Node::NODE_TYPE_SINGLE, reuseNodesIfPossible );
+				Node* node = createNewNode( currentNode, &string[2], Node::NODE_TYPE_SINGLE, reuseNodesIfPossible );
 				node->m_value[0] += com->m_value;
 				node->m_count[0] += 1;
 				currentStreamPtr = (const char*)(com + 1);
@@ -8642,7 +8654,7 @@ hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::FUN_00a8e070( const char
 		case 'P':
 			{
 				const hkMonitorStream::Command* com = reinterpret_cast<const hkMonitorStream::Command*>( currentStreamPtr );
-				currentNode = FUN_00a8d160( currentNode, &string[2], Node::NODE_TYPE_DIRECTORY, reuseNodesIfPossible );
+				currentNode = createNewNode( currentNode, &string[2], Node::NODE_TYPE_DIRECTORY, reuseNodesIfPossible );
 				currentStreamPtr = (const char*)(com + 1);
 				break;
 			}
@@ -8796,8 +8808,8 @@ struct Walker
     int unk5c;
     int unk60;
     char* FUN_00a86260(char* tmp, Node* n, State* st);
-    void FUN_00a86210(Node* n);
-    int FUN_00a87710(Node* n, void* b, State* st);
+    void hkpMoppDefaultAssembler_releaseNode(Node* n);
+    int hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(Node* n, void* b, State* st);
     int FUN_00a87770(Node* n, void* b, State* st, S1* s);
     int FUN_00a87ae0(Node* n, void* b, State* st);
 };
@@ -8838,7 +8850,7 @@ int Walker::FUN_00a87ae0(Node* n, void* b, State* st)
     {
         FUN_00a86290(n);
         if (*FUN_00a86260(&tmp, n, st))
-            return FUN_00a87710(n, b, st);
+            return hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(n, b, st);
     }
     else
     {
@@ -8852,7 +8864,7 @@ int Walker::FUN_00a87ae0(Node* n, void* b, State* st)
             cc.Init(st, c, &unk30);
             r1 = FUN_00a87ae0(c, (void*)st, &cc);
             if (r1 >= 0)
-                FUN_00a86210(c);
+                hkpMoppDefaultAssembler_releaseNode(c);
         }
         Node* c2 = n->unk70;
         if (c2)
@@ -8861,7 +8873,7 @@ int Walker::FUN_00a87ae0(Node* n, void* b, State* st)
             int r2 = FUN_00a87ae0(c2, (void*)st, &cc);
             if (r2 >= 0)
             {
-                FUN_00a86210(c2);
+                hkpMoppDefaultAssembler_releaseNode(c2);
                 if (r1 >= 0 && *FUN_00a86260(&tmp, n, st))
                 {
                     unk28 += 1;
@@ -8878,21 +8890,21 @@ int Walker::FUN_00a87ae0(Node* n, void* b, State* st)
 namespace f3m_00a80500 {
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
 namespace f3m_00a80500 {
-struct A80500Alloc { void FUN_008f6d90(void* p, unsigned int size, unsigned int tag); };
+struct A80500Alloc { void hkThreadMemory_deallocateChunk(void* p, unsigned int size, unsigned int tag); };
 struct A80500Obj {
     void* vtable;
     unsigned short memSizeAndFlags;
     unsigned short referenceCount;
-    void FUN_00a80290();
-    void* FUN_00a80500(int flags);
+    void hkPackfileData_Destructor();
+    void* hkPackfileData_ScalarDeletingDestructor(int flags);
 };
 // pdb: hkPackfileData::`scalar deleting destructor' | hkPackfileData.obj | fnv360_0822_retail, vtable_prefix, high
-void* A80500Obj::FUN_00a80500(int flags)
+void* A80500Obj::hkPackfileData_ScalarDeletingDestructor(int flags)
 {
-    FUN_00a80290();
+    hkPackfileData_Destructor();
     if (flags & 1) {
         A80500Alloc* alloc = (A80500Alloc*)DAT_00d9b080(DAT_010f3170);
-        alloc->FUN_008f6d90(this, memSizeAndFlags, 0x15);
+        alloc->hkThreadMemory_deallocateChunk(this, memSizeAndFlags, 0x15);
     }
     return this;
 }
@@ -8907,7 +8919,7 @@ namespace f3m_00a80530 {
 // private convention with the pointer in esi.  Structure: call m(); if 0 return 1;
 // else tail-call m().
 struct Obj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual int GetKind() throw();
-  int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkb0; int FUN_00959f80() throw(); int FUN_0095a000() throw(); int FUN_0095a020() throw(); int m(); };
+  int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkb0; int hkpRagdollConstraintData_getTwistMotor() throw(); int hkpRagdollConstraintData_getConeMotor() throw(); int hkpRagdollConstraintData_getPlaneMotor() throw(); int m(); };
 
 volatile void* g_00a80530_in;
 int g_00a80530_out;
@@ -8927,6 +8939,7 @@ void caller_00a80530()
 }   // namespace f3m_00a80530
 
 // @f3 0x00a8c7a0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00a8c7a0 {
 namespace f3m_00a8c7a0
 {
@@ -8944,7 +8957,7 @@ struct RecBox
 int __cdecl hkString_strCmp(const char* a, const char* b);
 
 // pdb: hkFindChildByName | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, call_gap_sim, low
-static RecEntry* FUN_00a8c7a0(RecBox* box, const char* name, bool abFallbackToFirst)
+static RecEntry* hkFindChildByName(RecBox* box, const char* name, bool abFallbackToFirst)
 {
     int i = 0;
     while (i < box->unk34)
@@ -8965,12 +8978,13 @@ bool g_fallback;
 RecEntry* volatile g_result;
 void Caller00a8c7a0()
 {
-    g_result = FUN_00a8c7a0(g_box, g_name, g_fallback);
+    g_result = hkFindChildByName(g_box, g_name, g_fallback);
 }
 }
 }   // namespace f3m_00a8c7a0
 
 // @f3 0x00a8eee0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00a8eee0 {
 
 struct ReportStream;
@@ -8980,7 +8994,7 @@ typedef ThreadMemory* (__stdcall *ThreadMemoryLookup)(unsigned int);
 extern ThreadMemoryLookup DAT_00d9b080;
 
 struct Node {
-    void FUN_00a8d0f0();
+    void hkMonitorStreamAnalyzer_Node_Destructor();
 };
 
 struct ReuseNodes {
@@ -9002,11 +9016,11 @@ struct NodeArray {
     void releaseStorage(ThreadMemoryLookup lookup);
 };
 
-void __cdecl FUN_00901f10(NodeArray*, int);
+void __cdecl hkArrayUtil__reserveMore(NodeArray*, int);
 
 void NodeArray::pushBack(Node* const& node) {
     if (size == capacity())
-        FUN_00901f10(this, sizeof(Node*));
+        hkArrayUtil__reserveMore(this, sizeof(Node*));
     data[size++] = node;
 }
 
@@ -9037,12 +9051,12 @@ struct ThreadMemory {
     int maxFreeCount;
     FreeList freeLists[17];
 
-    void FUN_008f6890(int row, void* block, int memoryClass);
-    void FUN_008f6d90(void* block, int bytes, int memoryClass);
+    void hkThreadMemory_onRowFull(int row, void* block, int memoryClass);
+    void hkThreadMemory_deallocateChunk(void* block, int bytes, int memoryClass);
 
     void releaseNode(void* node) {
         if (freeLists[6].count >= maxFreeCount)
-            FUN_008f6890(6, node, 0x1b);
+            hkThreadMemory_onRowFull(6, node, 0x1b);
         else
             freeLists[6].put(node);
     }
@@ -9052,11 +9066,11 @@ void NodeArray::releaseStorage(ThreadMemoryLookup lookup) {
     if (!(capacityAndFlags & 0x80000000u)) {
         int ownedCapacity = capacity();
         ThreadMemory* memory = lookup(DAT_010f3170);
-        memory->FUN_008f6d90(data, ownedCapacity * sizeof(Node*), 0x17);
+        memory->hkThreadMemory_deallocateChunk(data, ownedCapacity * sizeof(Node*), 0x17);
     }
 }
 
-void __cdecl FUN_00a8e7b0(ReportStream&, NodeArray&, int, int, int, const char*, bool);
+void __cdecl hkMonitorStreamAnalyzer_writeStatisticsDetails(ReportStream&, NodeArray&, int, int, int, const char*, bool);
 
 struct FrameInfoArrays {
     void* data;
@@ -9077,26 +9091,26 @@ struct MonitorAnalyzer {
     int numSpus;
     const char* overviewNodeName;
 
-    Node* __cdecl FUN_00a8e6b0(int frame, ReuseNodes reuseNodes);
-    void FUN_00a8eee0(ReportStream& stream, int reportLevel);
+    Node* __cdecl hkMonitorStreamAnalyzer_makeStatisticsTreeForMultipleFrames(int frame, ReuseNodes reuseNodes);
+    void hkMonitorStreamAnalyzer_writeStatistics(ReportStream& stream, int reportLevel);
 };
 
 // pdb: hkMonitorStreamAnalyzer::writeStatistics | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: outStream, reportLevel
-void MonitorAnalyzer::FUN_00a8eee0(ReportStream& stream, int reportLevel) {
+void MonitorAnalyzer::hkMonitorStreamAnalyzer_writeStatistics(ReportStream& stream, int reportLevel) {
     NodeArray nodes;
     for (int i = 0; i < frameInfos.size; ++i) {
-        Node* node = FUN_00a8e6b0(i, false);
+        Node* node = hkMonitorStreamAnalyzer_makeStatisticsTreeForMultipleFrames(i, false);
         nodes.pushBack(node);
     }
 
-    FUN_00a8e7b0(stream, nodes, numThreads, numSpus, reportLevel, overviewNodeName, true);
+    hkMonitorStreamAnalyzer_writeStatisticsDetails(stream, nodes, numThreads, numSpus, reportLevel, overviewNodeName, true);
 
     ThreadMemoryLookup lookup = DAT_00d9b080;
     for (int i = 0; i < nodes.getSize(); ++i) {
         Node* node = nodes[i];
         if (node) {
-            node->FUN_00a8d0f0();
+            node->hkMonitorStreamAnalyzer_Node_Destructor();
             lookup(DAT_010f3170)->releaseNode(node);
         }
     }

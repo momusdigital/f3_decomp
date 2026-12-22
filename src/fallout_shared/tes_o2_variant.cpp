@@ -704,7 +704,7 @@ bool __cdecl FUN_00b617b0(char const* a, char const* b)
 
 struct QueryStub
 {
-    unsigned char FUN_00c4edf0(unsigned int* state, int flags);
+    unsigned char BSOcclusionQuery_GetResult(unsigned int* state, int flags);
 };
 
 void __fastcall FUN_00c4ed40(void* p);
@@ -843,7 +843,7 @@ void FUN_00b631d0_cls::FUN_00b631d0()
     {
         if (m_ppData[i] != 0)
         {
-            ((QueryStub*)m_ppData[i])->FUN_00c4edf0(&state, 1);
+            ((QueryStub*)m_ppData[i])->BSOcclusionQuery_GetResult(&state, 1);
 
             void* item = m_ppData[i];
             if (item != 0)
@@ -863,7 +863,7 @@ void FUN_00b631d0_cls::FUN_00b631d0()
     {
         if (entry->item != 0)
         {
-            ((QueryStub*)entry->item)->FUN_00c4edf0(&state, 1);
+            ((QueryStub*)entry->item)->BSOcclusionQuery_GetResult(&state, 1);
             void* item = entry->item;
             if (item != 0)
             {
@@ -884,7 +884,7 @@ void FUN_00b631d0_cls::FUN_00b631d0()
         Holder* holder = (Holder*)NextHolder(node);
         if (holder != 0 && holder->item != 0)
         {
-            ((QueryStub*)holder->item)->FUN_00c4edf0(&state, 1);
+            ((QueryStub*)holder->item)->BSOcclusionQuery_GetResult(&state, 1);
             void* item = holder->item;
             if (item != 0)
             {
@@ -928,8 +928,8 @@ struct List
     int head;
     int tail;
     int count;
-    void FUN_00c1b4a0(const Ref&);
-    Ref FUN_00b9fcc0(const Ref&);
+    void NiTPointerListBase_AddHead(const Ref&);
+    Ref NiTPointerListBase_Remove(const Ref&);
 };
 struct Node
 {
@@ -939,7 +939,7 @@ struct Node
 };
 struct S00b6da10_Other
 {
-    __declspec(noalias) void* FUN_00b58570(Item** const&);
+    __declspec(noalias) void* NiTPointerListBase_AddTail_2(Item** const&);
 };
 struct Pending
 {
@@ -976,16 +976,16 @@ struct Manager
     int o4;
     int o8;
     Pending pending;
-    void FUN_00b6da10(Item* item);
+    void BSTextureManager_ReturnRenderedTexture(Item* item);
     template <int N> static __forceinline void ProcT(List& l, List& d, Item* p)
     {
         {
             Ref tmp(p);
-            l.FUN_00c1b4a0(tmp);
+            l.NiTPointerListBase_AddHead(tmp);
         }
         {
             Ref tmp(p);
-            d.FUN_00b9fcc0(tmp);
+            d.NiTPointerListBase_Remove(tmp);
         }
     }
     __forceinline void Purge(Item* item, Node* pos, Item** found)
@@ -993,7 +993,7 @@ struct Manager
         pending.Find(item, pos, found);
         if (found)
         {
-            other.FUN_00b58570(found);
+            other.NiTPointerListBase_AddTail_2(found);
             pending.FUN_00e7d7f0(pos);
         }
     }
@@ -1001,11 +1001,11 @@ struct Manager
     {
         {
             Ref tmp(p);
-            l.FUN_00c1b4a0(tmp);
+            l.NiTPointerListBase_AddHead(tmp);
         }
         {
             Ref tmp(p);
-            d.FUN_00b9fcc0(tmp);
+            d.NiTPointerListBase_Remove(tmp);
         }
     }
 };
@@ -1017,7 +1017,7 @@ struct NativeItemList {
 };
 struct NativePendingOther {
     int unknown00;
-    __declspec(noalias) void* FUN_006e9670(Item** const&);
+    __declspec(noalias) void* NiTPointerListBase_AddTail(Item** const&);
 };
 struct NativePendingList {
     Node* head;
@@ -1042,7 +1042,7 @@ struct NativeItemManager {
 };
 // pdb: BSTextureManager::ReturnRenderedTexture | BSTextureManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apTexToReturn
-void Manager::FUN_00b6da10(Item* item)
+void Manager::BSTextureManager_ReturnRenderedTexture(Item* item)
 {
     NativeItemManager& native = *reinterpret_cast<NativeItemManager*>(this);
     if (item) {
@@ -1070,7 +1070,7 @@ void Manager::FUN_00b6da10(Item* item)
             Node* position = native.pending.head;
             native.pending.Find(item, position, found);
             if (found) {
-                native.other.FUN_006e9670(found);
+                native.other.NiTPointerListBase_AddTail(found);
                 native.pending.FUN_00496910(position);
             }
         }

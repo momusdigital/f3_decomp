@@ -40,11 +40,12 @@ struct Fake00c2d0d0
 };
 struct FUN_00c2d0d0_Class : NiPSysColorModifier
 {
-    bool FUN_00c2d0d0(NiObject* pkObject);
+    bool NiPSysColorModifier_IsEqual(NiObject* pkObject);
 };
 // @fnv 0x00c2d0d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysColorModifier::IsEqual | NiPSysColorModifier.obj | tesv_win, caller_sim, low
-bool FUN_00c2d0d0_Class::FUN_00c2d0d0(NiObject* pkObject)
+bool FUN_00c2d0d0_Class::NiPSysColorModifier_IsEqual(NiObject* pkObject)
 {
     NiPSysColorModifier* pkDest;
     Fake00c2d0d0* pSrc;
@@ -59,7 +60,7 @@ bool FUN_00c2d0d0_Class::FUN_00c2d0d0(NiObject* pkObject)
 
 struct Holder31750
 {
-    void __thiscall FUN_00c31750();
+    void __thiscall NiPSysModifier_Destructor();
 };
 void __cdecl _delete(void*, unsigned int);
 struct Host
@@ -68,14 +69,14 @@ struct Host
     NiObject* m_at18;
     void* __thiscall Destroy(unsigned int);
 };
-// Releases m_at18, calls FUN_00c31750, and deletes this with size 0x24 when f has bit 0 set; returns this.
+// Releases m_at18, calls NiPSysModifier_Destructor, and deletes this with size 0x24 when f has bit 0 set; returns this.
 // @fnv 0x00c2d1f0
 // pdb: NiPSysColorModifier::`scalar deleting destructor' | NiPSysColorModifier.obj | fnv360_0822_retail, objopen_prop, low
 void* __thiscall Host::Destroy(unsigned int auiFlags)
 {
     if (m_at18)
         m_at18->DecRefCount();
-    ((Holder31750*)this)->FUN_00c31750();
+    ((Holder31750*)this)->NiPSysModifier_Destructor();
     if (auiFlags & 1)
         _delete(this, 0x24);
     return this;
@@ -93,13 +94,14 @@ struct C8C330Node
 struct FUN_00c2d1c0_Class : NiPSysColorModifier
 {
     void SetColorData(NiObject* pkObject);
-    void FUN_00c2d1c0(NiStream& kStream);
+    void NiPSysColorModifier_LinkObject(NiStream& kStream);
 };
 
 // @fnv 0x00c2d1c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysColorModifier::LinkObject | NiPSysColorModifier.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: kStream
-void FUN_00c2d1c0_Class::FUN_00c2d1c0(NiStream& kStream)
+void FUN_00c2d1c0_Class::NiPSysColorModifier_LinkObject(NiStream& kStream)
 {
     NiPSysModifier::LinkObject(kStream);
     SetColorData(reinterpret_cast<C8C330Node*>(&kStream)->FUN_00a63430());
@@ -111,27 +113,28 @@ struct StrArr
     void SetAt(unsigned int, char*&);
 };
 
-char* _FUN_00a7d330(void*);
+char* NiGetViewerString_4(void*);
 
 struct Base00c319e0
 {
-    void FUN_00c319e0(StrArr*);
+    void NiPSysModifier_GetViewerStrings(StrArr*);
 };
 
 extern void* _g_01202778;
 
 struct FUN_00c2d2a0_Class : NiPSysColorModifier
 {
-    void FUN_00c2d2a0(StrArr* pkStrings);
+    void NiPSysColorModifier_GetViewerStrings(StrArr* pkStrings);
 };
 
 // @fnv 0x00c2d2a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysColorModifier::GetViewerStrings | NiPSysColorModifier.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: pkStrings
-void FUN_00c2d2a0_Class::FUN_00c2d2a0(StrArr* pkStrings)
+void FUN_00c2d2a0_Class::NiPSysColorModifier_GetViewerStrings(StrArr* pkStrings)
 {
-    ((Base00c319e0*)this)->FUN_00c319e0(pkStrings);
-    char* str = _FUN_00a7d330(_g_01202778);
+    ((Base00c319e0*)this)->NiPSysModifier_GetViewerStrings(pkStrings);
+    char* str = NiGetViewerString_4(_g_01202778);
     unsigned int idx = *(unsigned short*)((char*)pkStrings + 0xa);
     unsigned int size = *(unsigned short*)((char*)pkStrings + 8);
     if (idx >= size)

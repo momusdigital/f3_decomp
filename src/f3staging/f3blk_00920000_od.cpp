@@ -51,22 +51,22 @@ public:
 extern bool DAT_010f3408;
 struct Singletons { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); };
 extern Singletons* DAT_010f3404;
-void __cdecl FUN_0092e830(void* memory) throw();
-void __cdecl FUN_0092e8f0(void* threadMemory) throw();
-void __cdecl FUN_0056b5b0(hkFileSystem* fs) throw();
+void __cdecl hkMemory_replaceInstance(void* memory) throw();
+void __cdecl hkBaseSystem_initThread(void* threadMemory) throw();
+void __cdecl hkReferencedObject_removeReferenceLockUnchecked(hkFileSystem* fs) throw();
 void __cdecl FUN_0056b560(hkReferencedObject* error) throw();
 void __cdecl hkBaseSystem_initSingletons() throw();
 
 // pdb: hkBaseSystem::init | hkBaseSystem.obj | fnv360_0822_retail, uvref, medium
 // pdb params: memoryRouter, errorReportFunction, errorReportObject
-int __cdecl FUN_0092eaa0(void* memoryManager, void* threadMemory, hkErrorReportFunction errorReportFunction, void* errorReportObject)
+int __cdecl hkBaseSystem_init(void* memoryManager, void* threadMemory, hkErrorReportFunction errorReportFunction, void* errorReportObject)
 {
     if (!DAT_010f3408) {
         if (memoryManager) {
-            FUN_0092e830(memoryManager);
+            hkMemory_replaceInstance(memoryManager);
             if (threadMemory) {
-                FUN_0092e8f0(threadMemory);
-                FUN_0056b5b0(new hkNativeFileSystem());
+                hkBaseSystem_initThread(threadMemory);
+                hkReferencedObject_removeReferenceLockUnchecked(new hkNativeFileSystem());
                 FUN_0056b560(new FUN_0092efd0(errorReportFunction, errorReportObject));
                 hkBaseSystem_initSingletons();
                 DAT_010f3404->v3();
@@ -193,14 +193,14 @@ public:
     hkVector4 m_offset;
 
     void FUN_008fe990(const hkVector4& p);
-    void FUN_00925b30(const hkVector4& pos);
+    void bhkRigidBodyT_SetPosition(const hkVector4& pos);
 };
 
 }
 
 // pdb: bhkRigidBodyT::SetPosition | bhkRigidBodyT.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arPos
-void f3m_00925b30::Body::FUN_00925b30(const hkVector4& pos)
+void f3m_00925b30::Body::bhkRigidBodyT_SetPosition(const hkVector4& pos)
 {
     if (this && unk08)
     {
@@ -252,8 +252,8 @@ struct MemberView {
     MemberView() {}
     MemberView& FUN_0093d600(const Variant& v, const char* name);
     Bool FUN_0093d640() const;
-    void*& FUN_0093d670(int index) const;
-    SimpleArray& FUN_0093d760(int index) const;
+    void*& hkClassMemberAccessor_asPointer(int index) const;
+    SimpleArray& hkClassMemberAccessor_asSimpleArray(int index) const;
     ClassView FUN_0093d810() const;
 };
 
@@ -263,18 +263,18 @@ static __declspec(noinline) void hkDataObjectNative_hasMember(Variant& obj, cons
     MemberView field;
     field.FUN_0093d600(obj, name);
     if (field.FUN_0093d640()) {
-        field.FUN_0093d670(0) = 0;
+        field.hkClassMemberAccessor_asPointer(0) = 0;
     }
 }
 
-__declspec(noinline) void __cdecl FUN_0093cb40(Variant& oldObj, Variant& newObj, Tracker& tracker)
+__declspec(noinline) void __cdecl hkDataObjectNative_hasMember_3(Variant& oldObj, Variant& newObj, Tracker& tracker)
 {
     hkDataObjectNative_hasMember(newObj, "contactBody");
 }
 
 }
 
-void __cdecl FUN_0093cb50(o55_0093cb50::Variant& oldObj, o55_0093cb50::Variant& newObj, o55_0093cb50::Tracker& tracker)
+void __cdecl hkDataObjectNative_hasMember_2(o55_0093cb50::Variant& oldObj, o55_0093cb50::Variant& newObj, o55_0093cb50::Tracker& tracker)
 {
     using namespace o55_0093cb50;
     MemberView oldWheels;
@@ -282,8 +282,8 @@ void __cdecl FUN_0093cb50(o55_0093cb50::Variant& oldObj, o55_0093cb50::Variant& 
     MemberView newWheels;
     newWheels.FUN_0093d600(newObj, "wheelsInfo");
 
-    MemberView::SimpleArray& oldArray = oldWheels.FUN_0093d760(0);
-    MemberView::SimpleArray& newArray = newWheels.FUN_0093d760(0);
+    MemberView::SimpleArray& oldArray = oldWheels.hkClassMemberAccessor_asSimpleArray(0);
+    MemberView::SimpleArray& newArray = newWheels.hkClassMemberAccessor_asSimpleArray(0);
 
     Variant oldVariant = { 0, &oldWheels.FUN_0093d810().getClass() };
     Variant newVariant = { 0, &newWheels.FUN_0093d810().getClass() };
@@ -292,13 +292,13 @@ void __cdecl FUN_0093cb50(o55_0093cb50::Variant& oldObj, o55_0093cb50::Variant& 
     for (int i = 0; i < oldArray.size; i++) {
         oldVariant.object = static_cast<char*>(oldArray.data) + i * oldSize;
         newVariant.object = static_cast<char*>(newArray.data) + i * newSize;
-        FUN_0093cb40(oldVariant, newVariant, tracker);
+        hkDataObjectNative_hasMember_3(oldVariant, newVariant, tracker);
     }
 }
 }   // namespace f3m_0093cb50
 
 // @f3 0x0093f1e0
-// Proposed name (inferred, medium confidence): CollectClassDefinitions::defineClassClass
+// name: inferred, medium confidence: CollectClassDefinitions::defineClassClass
 namespace f3m_0093f1e0 {
 // 0x0093f1e0 = CollectClassDefinitions::defineClassClass(const hkClass&)
 // Havok 5.5.0, hkSerialize.lib / hkVersionUtil.obj (Common/Serialize/Version/hkVersionUtil.cpp, lines 349-502).
@@ -437,7 +437,7 @@ class hkThreadMemory
 {
 	public:
 		void* FUN_008f6d30( int nbytes, HK_MEMORY_CLASS cl );          // allocateChunk
-		void FUN_008f6d90(void*, int nbytes, HK_MEMORY_CLASS );        // deallocateChunk
+		void hkThreadMemory_deallocateChunk(void*, int nbytes, HK_MEMORY_CLASS );        // deallocateChunk
 		virtual void* alignedAllocate(int alignment, int nbytes, HK_MEMORY_CLASS cl);
 		virtual void  alignedDeallocate(void* ptr);
 		virtual void setStackArea(void* buf, int nbytes);
@@ -500,8 +500,8 @@ hkThreadMemory& __cdecl hkThreadMemory::getInstance()
 // ---- hkArray.h / hkArray.inl
 namespace hkArrayUtil
 {
-	void __cdecl FUN_00901e90(void*, int numElem, int sizeElem);    // _reserve
-	void __cdecl FUN_00901f10(void* array, int sizeElem);           // _reserveMore
+	void __cdecl hkArrayUtil__reserve(void*, int numElem, int sizeElem);    // _reserve
+	void __cdecl hkArrayUtil__reserveMore(void* array, int sizeElem);           // _reserveMore
 }
 
 template <typename T>
@@ -591,7 +591,7 @@ __forceinline void hkArray<T>::releaseMemory()
 {
 	if( (m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
 	{
-		hkThreadMemory::getInstance().FUN_008f6d90( m_data, getCapacity() * int(sizeof(T)), HK_MEMORY_CLASS_ARRAY);
+		hkThreadMemory::getInstance().hkThreadMemory_deallocateChunk( m_data, getCapacity() * int(sizeof(T)), HK_MEMORY_CLASS_ARRAY);
 	}
 }
 
@@ -609,7 +609,7 @@ __forceinline void hkArray<T>::reserve(int n)
 	{
 		int cap2 = 2 * capacity;
 		int newSize = (n < cap2) ? cap2 : n;
-		hkArrayUtil::FUN_00901e90(this, newSize, sizeof(T));
+		hkArrayUtil::hkArrayUtil__reserve(this, newSize, sizeof(T));
 	}
 }
 
@@ -618,7 +618,7 @@ __forceinline void hkArray<T>::pushBack(const T& t)
 {
 	if(m_size == getCapacity())
 	{
-		hkArrayUtil::FUN_00901f10( this, sizeof(T) );
+		hkArrayUtil::hkArrayUtil__reserveMore( this, sizeof(T) );
 	}
 	m_data[m_size++] = t;
 }
@@ -652,14 +652,14 @@ class hkString
 		__forceinline	void setLength( int length );
 	public:
 		__forceinline ~hkString();
-		void FUN_009236d0(const char* format, ...);               // printf
+		void hkStringBuf_printf(const char* format, ...);               // printf
 		__forceinline const char* cString() const;
 		hkString& FUN_00923830 (const hkString& other);           // operator+=
 		hkString& FUN_00923890 (const char* other);               // operator+=
 	private:
 		hkArray<char> m_string;
 	public:
-		static int __cdecl FUN_009233f0(const char* src);                          // strLen
+		static int __cdecl hkString_strLen_2(const char* src);                          // strLen
 		static void __cdecl FUN_009234e0(void* dst, const void* src, int n);       // memCpy
 };
 
@@ -682,7 +682,7 @@ __forceinline hkString::hkString(const char* s)
 {
 	if( s != 0 )
 	{
-		setLength( FUN_009233f0(s) );
+		setLength( hkString_strLen_2(s) );
 		hkString::FUN_009234e0(m_string.begin(), s, m_string.getSize() );
 	}
 	else
@@ -701,7 +701,7 @@ template <typename T>
 class hkPointerMapBase
 {
 	public:
-		T FUN_009227d0( T key, T def ) const;                     // getWithDefault
+		T hkMapBase_getWithDefault( T key, T def ) const;                     // getWithDefault
 	protected:
 		T* m_elem;
 		int m_numElems;
@@ -714,7 +714,7 @@ class hkPointerMap
 	public:
 		__forceinline V getWithDefault( K key, V def ) const
 		{
-			return (V)m_map.FUN_009227d0( hkUlong(key), hkUlong(def) );
+			return (V)m_map.hkMapBase_getWithDefault( hkUlong(key), hkUlong(def) );
 		}
 	protected:
 		hkPointerMapBase<hkUlong> m_map;
@@ -803,7 +803,7 @@ class hkClassEnum
 		const char* getName() const;
 		int getNumItems() const;
 		const hkClassEnum::Item& getItem(int i) const;
-		hkResult FUN_009b2320( int val, const char** name ) const;   // getNameOfValue
+		hkResult hkClassEnum_getNameOfValue( int val, const char** name ) const;   // getNameOfValue
 		inline const Flags& getFlags() const;
 	private:
 		const char* m_name;
@@ -843,16 +843,16 @@ class hkClass
 			FLAGS_NOT_SERIALIZABLE = 1
 		};
 		typedef hkFlags<FlagValues, hkUint32> Flags;
-		const char* FUN_009b0490() const;                              // getName
-		const hkClass* FUN_009b04a0() const;                           // getParent
-		int FUN_009b0560() const;                                      // getNumDeclaredInterfaces
+		const char* hkClass_getName() const;                              // getName
+		const hkClass* hkClass_getParent() const;                           // getParent
+		int hkClass_getNumDeclaredInterfaces() const;                                      // getNumDeclaredInterfaces
 		const hkClassEnum& FUN_009b0900(int i) const;                  // getDeclaredEnum
-		int FUN_009b0620() const;                                      // getNumDeclaredEnums
+		int hkClass_getNumDeclaredEnums() const;                                      // getNumDeclaredEnums
 		const hkClassMember& FUN_009b06b0(int i) const;                // getDeclaredMember
 		int FUN_009b06a0() const;                                      // getNumDeclaredMembers
-		int FUN_009b0710(const char* name) const;                      // getMemberIndexByName
-		hkResult FUN_009b0910(int memberIndex, hkTypedUnion& value) const;   // getDefault
-		hkUint32 FUN_009b0bb0(int signatureFlags = 0) const;           // getSignature
+		int hkClass_getMemberIndexByName(const char* name) const;                      // getMemberIndexByName
+		hkResult hkClass_getDefault(int memberIndex, hkTypedUnion& value) const;   // getDefault
+		hkUint32 hkClass_getSignature(int signatureFlags = 0) const;           // getSignature
 	protected:
 		const char* m_name;
 		const hkClass* m_parent;
@@ -874,10 +874,10 @@ class hkCachedHashMap
 {
 	public:
 		typedef class Dummy* Iterator;
-		hkBool FUN_009b0e40( Iterator i ) const;                       // isValid
+		hkBool hkCachedHashMap_isValid( Iterator i ) const;                       // isValid
 		void FUN_009b0e60( hkUlong key, hkUlong val );                 // insert
-		Iterator FUN_009b0f20( hkUlong key ) const;                    // findKey
-		hkBool hasKey( hkUlong key ) const { return FUN_009b0e40(FUN_009b0f20(key)); }
+		Iterator hkCachedHashMap_findKey( hkUlong key ) const;                    // findKey
+		hkBool hasKey( hkUlong key ) const { return hkCachedHashMap_isValid(hkCachedHashMap_findKey(key)); }
 	protected:
 		hkUlong* m_elem;
 		int m_numElems;
@@ -921,7 +921,7 @@ public:
 
 	const hkString& getClassDefinitionList() const;
 
-	void FUN_0093f1e0(const hkClass& klass);                           // defineClassClass
+	void defineClassClass(const hkClass& klass);                           // defineClassClass
 
 private:
 	const hkClassEnum* m_classMemberEnumType;
@@ -1003,36 +1003,36 @@ static const char s_membersEnd[] = "\t};\r\n";
 static const char s_classDefinition[] = "\thkClass %sClass(\r\n\t\t\"%s\",\r\n\t\t%s,\r\n\t\t0,\r\n\t\t%s,\r\n\t\t%d,\r\n\t\t%s,\r\n\t\t%d,\r\n\t\t%s,\r\n\t\t%s,\r\n\t\t%s\r\n\t);\r\n";
 
 // generateDefaults: static helper of the same file, called with the ordinary cdecl convention.
-void FUN_0093ed10(const hkClass& klass, hkArray<int>& memIdxWithDefault, hkString& outputString);
+void writeClassDefaults(const hkClass& klass, hkArray<int>& memIdxWithDefault, hkString& outputString);
 
 // generateEnum: static helper of the same file. The optimizer gives it a private register convention
-// (classEnum in edi), so the call in FUN_0093f1e0 needs this body in the same file.
-static inline void FUN_0093ec30(const char* completeEnumName, const hkClassEnum& classEnum, hkString& outputString)
+// (classEnum in edi), so the call in defineClassClass needs this body in the same file.
+static inline void writeEnumItems(const char* completeEnumName, const hkClassEnum& classEnum, hkString& outputString)
 {
 	hkString buffer;
-	buffer.FUN_009236d0(s_enumItemsStart, completeEnumName);
+	buffer.hkStringBuf_printf(s_enumItemsStart, completeEnumName);
 	outputString.FUN_00923830(buffer);
 	for( int item = 0; item < classEnum.getNumItems(); ++item )
 	{
 		const hkClassEnum::Item& enumItem = classEnum.getItem(item);
-		buffer.FUN_009236d0(s_enumItemDefinition, enumItem.getValue(), enumItem.getName());
+		buffer.hkStringBuf_printf(s_enumItemDefinition, enumItem.getValue(), enumItem.getName());
 		outputString.FUN_00923830(buffer);
 	}
 	outputString.FUN_00923890(s_enumItemsEnd);
 }
 
-void CollectClassDefinitions::FUN_0093f1e0(const hkClass& klass)
+void CollectClassDefinitions::defineClassClass(const hkClass& klass)
 {
-	if( m_doneClasses.hasKey(klass.FUN_009b0490()) )
+	if( m_doneClasses.hasKey(klass.hkClass_getName()) )
 	{
 		return;
 	}
 
 	hkString buffer;
-	buffer.FUN_009236d0(s_externClass, klass.FUN_009b0490(), klass.FUN_009b0bb0());
+	buffer.hkStringBuf_printf(s_externClass, klass.hkClass_getName(), klass.hkClass_getSignature());
 	m_classExternList.FUN_00923830(buffer);
 
-	m_doneClasses.insert(klass.FUN_009b0490(), 1);
+	m_doneClasses.insert(klass.hkClass_getName(), 1);
 	bool defineClass = false;
 	for( int i = 0; i < m_originalClassList.getSize(); ++i )
 	{
@@ -1048,9 +1048,9 @@ void CollectClassDefinitions::FUN_0093f1e0(const hkClass& klass)
 		return;
 	}
 
-	if( klass.FUN_009b04a0() )
+	if( klass.hkClass_getParent() )
 	{
-		FUN_0093f1e0(*klass.FUN_009b04a0());
+		defineClassClass(*klass.hkClass_getParent());
 	}
 
 	hkString parent = "HK_NULL";
@@ -1065,20 +1065,20 @@ void CollectClassDefinitions::FUN_0093f1e0(const hkClass& klass)
 	hkString enumExtern;
 	hkString classDefinitionList;
 
-	if( klass.FUN_009b04a0() )
+	if( klass.hkClass_getParent() )
 	{
-		parent.FUN_009236d0("&%sClass", klass.FUN_009b04a0()->FUN_009b0490());
+		parent.hkStringBuf_printf("&%sClass", klass.hkClass_getParent()->hkClass_getName());
 	}
-	klass.FUN_009b0560();
+	klass.hkClass_getNumDeclaredInterfaces();
 
-	if( klass.FUN_009b0620() > 0 )
+	if( klass.hkClass_getNumDeclaredEnums() > 0 )
 	{
-		enums.FUN_009236d0("reinterpret_cast<const hkClassEnum*>(%sEnums)", klass.FUN_009b0490());
+		enums.hkStringBuf_printf("reinterpret_cast<const hkClassEnum*>(%sEnums)", klass.hkClass_getName());
 
-		buffer.FUN_009236d0(s_enumsStart, klass.FUN_009b0490());
+		buffer.hkStringBuf_printf(s_enumsStart, klass.hkClass_getName());
 		enumsDefinitionList.FUN_00923830(buffer);
 
-		for( int e = 0; e < klass.FUN_009b0620(); ++e )
+		for( int e = 0; e < klass.hkClass_getNumDeclaredEnums(); ++e )
 		{
 			const hkClassEnum& classEnum = klass.FUN_009b0900(e);
 			const char* completeEnumName = m_enumNameFromPointer.getWithDefault(&classEnum, 0);
@@ -1088,12 +1088,12 @@ void CollectClassDefinitions::FUN_0093f1e0(const hkClass& klass)
 			}
 
 			m_enumDoneFlagFromName.insert(completeEnumName, 1);
-			FUN_0093ec30(completeEnumName, classEnum, enumItemsDefinitionList);
+			writeEnumItems(completeEnumName, classEnum, enumItemsDefinitionList);
 
-			buffer.FUN_009236d0(s_enumDefinition, classEnum.getName(), completeEnumName, classEnum.getNumItems(), classEnum.getFlags());
+			buffer.hkStringBuf_printf(s_enumDefinition, classEnum.getName(), completeEnumName, classEnum.getNumItems(), classEnum.getFlags());
 			enumsDefinitionList.FUN_00923830(buffer);
 
-			buffer.FUN_009236d0(s_enumExtern, completeEnumName, klass.FUN_009b0490(), e);
+			buffer.hkStringBuf_printf(s_enumExtern, completeEnumName, klass.hkClass_getName(), e);
 			enumExtern.FUN_00923830(buffer);
 		}
 		enumsDefinitionList.FUN_00923890(s_enumsEnd);
@@ -1108,10 +1108,10 @@ void CollectClassDefinitions::FUN_0093f1e0(const hkClass& klass)
 		hkArray<int> memIdxWithDefault;
 		hkTypedUnion defaultValue;
 
-		members.FUN_009236d0("reinterpret_cast<const hkClassMember*>(%sClass_Members)", klass.FUN_009b0490());
-		numMembers.FUN_009236d0("int(sizeof(%sClass_Members)/sizeof(hkInternalClassMember))", klass.FUN_009b0490());
+		members.hkStringBuf_printf("reinterpret_cast<const hkClassMember*>(%sClass_Members)", klass.hkClass_getName());
+		numMembers.hkStringBuf_printf("int(sizeof(%sClass_Members)/sizeof(hkInternalClassMember))", klass.hkClass_getName());
 
-		buffer.FUN_009236d0(s_membersStart, klass.FUN_009b0490());
+		buffer.hkStringBuf_printf(s_membersStart, klass.hkClass_getName());
 		classDefinitionList.FUN_00923830(buffer);
 
 		for( int i = 0; i < klass.FUN_009b06a0(); ++i )
@@ -1119,25 +1119,25 @@ void CollectClassDefinitions::FUN_0093f1e0(const hkClass& klass)
 			hkString memClass = "HK_NULL";
 			hkString memEnum = "HK_NULL";
 			const hkInternalClassMember& mem = reinterpret_cast<const hkInternalClassMember&>(klass.FUN_009b06b0(i));
-			if( klass.FUN_009b0910(klass.FUN_009b0710(mem.m_name), defaultValue) == HK_SUCCESS )
+			if( klass.hkClass_getDefault(klass.hkClass_getMemberIndexByName(mem.m_name), defaultValue) == HK_SUCCESS )
 			{
 				memIdxWithDefault.pushBack(i);
 			}
 			if( mem.m_class )
 			{
-				memClass.FUN_009236d0("&%sClass", mem.m_class->FUN_009b0490());
-				FUN_0093f1e0(*mem.m_class);
+				memClass.hkStringBuf_printf("&%sClass", mem.m_class->hkClass_getName());
+				defineClassClass(*mem.m_class);
 			}
 			if( mem.m_enum )
 			{
 				char* enumName = m_enumNameFromPointer.getWithDefault(mem.m_enum, 0);
-				memEnum.FUN_009236d0("%sEnum", enumName);
+				memEnum.hkStringBuf_printf("%sEnum", enumName);
 			}
 			const char* memTypeName;
-			m_classMemberEnumType->FUN_009b2320(mem.m_type, &memTypeName);
+			m_classMemberEnumType->hkClassEnum_getNameOfValue(mem.m_type, &memTypeName);
 			const char* memSubTypeName;
-			m_classMemberEnumType->FUN_009b2320(mem.m_subtype, &memSubTypeName);
-			buffer.FUN_009236d0(s_memberDefinition,
+			m_classMemberEnumType->hkClassEnum_getNameOfValue(mem.m_subtype, &memSubTypeName);
+			buffer.hkStringBuf_printf(s_memberDefinition,
 				mem.m_name,
 				memClass.cString(),
 				memEnum.cString(),
@@ -1150,20 +1150,20 @@ void CollectClassDefinitions::FUN_0093f1e0(const hkClass& klass)
 		classDefinitionList.FUN_00923890(s_membersEnd);
 		if( memIdxWithDefault.getSize() > 0 )
 		{
-			defaults.FUN_009236d0("&%s_Default", klass.FUN_009b0490());
-			FUN_0093ed10(klass, memIdxWithDefault, buffer);
+			defaults.hkStringBuf_printf("&%s_Default", klass.hkClass_getName());
+			writeClassDefaults(klass, memIdxWithDefault, buffer);
 			classDefinitionList.FUN_00923830(buffer);
 		}
 	}
 
-	buffer.FUN_009236d0(s_classDefinition,
-		klass.FUN_009b0490(),
-		klass.FUN_009b0490(),
+	buffer.hkStringBuf_printf(s_classDefinition,
+		klass.hkClass_getName(),
+		klass.hkClass_getName(),
 		parent.cString(),
 		interfaces.cString(),
-		klass.FUN_009b0560(),
+		klass.hkClass_getNumDeclaredInterfaces(),
 		enums.cString(),
-		klass.FUN_009b0620(),
+		klass.hkClass_getNumDeclaredEnums(),
 		members.cString(),
 		numMembers.cString(),
 		defaults.cString());
@@ -1985,7 +1985,7 @@ void hkpAabbUtil::hkAabbUtil_initOffsetAabbInput(const hkMotionState* motionStat
 }  // namespace f3m_00931eb0
 
 // @f3 0x0093a410
-// Proposed name (inferred, medium confidence): updatePrismaticConstraintData
+// name: inferred, medium confidence: updatePrismaticConstraintData
 #include <math.h>
 namespace f3m_0093a410 {
 
@@ -2086,7 +2086,7 @@ class hkMatrix3
 	public:
 		__forceinline hkVector4& getColumn(int x) { return (&m_col0)[x]; }
 		__forceinline const hkVector4& getColumn(int x) const { return (&m_col0)[x]; }
-		void FUN_0096ce80( const hkMatrix3& a, const hkMatrix3& b );
+		void hkMatrix3_setMul( const hkMatrix3& a, const hkMatrix3& b );
 
 		hkVector4 m_col0;
 		hkVector4 m_col1;
@@ -2163,7 +2163,7 @@ class hkClass;
 class hkClassEnum
 {
 	public:
-		int FUN_009b2360(const char* name, int* value) const;
+		int hkClassEnum_getValueOfName(const char* name, int* value) const;
 };
 
 class hkClassMember
@@ -2172,7 +2172,7 @@ class hkClassMember
 		inline const char* getName() const { return m_name; }
 		inline int getOffset() const { return m_offset; }
 		const hkClass& FUN_0093d890() const;
-		const hkClassEnum& FUN_0093d8b0() const;
+		const hkClassEnum& hkClassMember_getEnumClass() const;
 
 		const char* m_name;
 		const hkClass* m_class;
@@ -2187,8 +2187,8 @@ class hkClassMember
 class hkClass
 {
 	public:
-		int FUN_009b0630() const;
-		const hkClassMember& FUN_009b0650(int i) const;
+		int hkClass_getNumMembers_2() const;
+		const hkClassMember& hkClass_getMember_2(int i) const;
 		int FUN_009b0760() const;
 };
 
@@ -2223,15 +2223,15 @@ class hkClassMemberAccessor
 
 		void FUN_0093d600(const hkVariant& v, const char* memberName);
 		const hkClassMember& FUN_0093d790() const;
-		void* FUN_0093d660() const;
-		void*& FUN_0093d670(int index = 0) const;
+		void* hkClassMemberAccessor_getAddress() const;
+		void*& hkClassMemberAccessor_asPointer(int index = 0) const;
 		hkBool& FUN_0093d690(int index = 0) const;
 		hkReal& FUN_0093d6a0(int index = 0) const;
 		hkInt16& FUN_0093d6e0(int index = 0) const;
-		hkUint8& FUN_0093d710(int index = 0) const;
-		Vector4& FUN_0093d720(int index = 0) const;
-		Rotation& FUN_0093d750(int index = 0) const;
-		hkClassMemberAccessor FUN_0093d7a0(const char* name) const;
+		hkUint8& hkClassMemberAccessor_asUint8(int index = 0) const;
+		Vector4& hkClassMemberAccessor_asVector4(int index = 0) const;
+		Rotation& hkClassMemberAccessor_asRotation(int index = 0) const;
+		hkClassMemberAccessor hkClassMemberAccessor_member(const char* name) const;
 		hkClassAccessor FUN_0093d810() const;
 
 	private:
@@ -2273,65 +2273,65 @@ static short DAT_0105f56c = -1;
 static short DAT_0105f570 = -1;
 static short DAT_0105f578 = -1;
 
-static int FUN_009366b0( const hkClassMemberAccessor& newAtoms )
+static int getAtomsSize_2( const hkClassMemberAccessor& newAtoms )
 {
 	const hkClass& atomClass = newAtoms.FUN_0093d810().getClass();
-	const hkClassMember& lastMember = atomClass.FUN_009b0650( atomClass.FUN_009b0630() - 1 );
-	return newAtoms.FUN_0093d7a0( lastMember.getName() ).FUN_0093d790().getOffset() + lastMember.FUN_0093d890().FUN_009b0760();
+	const hkClassMember& lastMember = atomClass.hkClass_getMember_2( atomClass.hkClass_getNumMembers_2() - 1 );
+	return newAtoms.hkClassMemberAccessor_member( lastMember.getName() ).FUN_0093d790().getOffset() + lastMember.FUN_0093d890().FUN_009b0760();
 }
 
-static hkInt16 FUN_00936710( const hkClassAccessor& memAcc, const char* typeName )
+static hkInt16 getAtomTypeValue( const hkClassAccessor& memAcc, const char* typeName )
 {
 	int ret;
-	memAcc.member("type").FUN_0093d790().FUN_0093d8b0().FUN_009b2360( typeName, &ret );
+	memAcc.member("type").FUN_0093d790().hkClassMember_getEnumClass().hkClassEnum_getValueOfName( typeName, &ret );
 	return static_cast<hkInt16>(ret);
 }
 
-void __cdecl FUN_009367e0( const hkClassAccessor& local, const hkClassMemberAccessor::Transform& transformA, const hkClassMemberAccessor::Transform& transformB );
+void __cdecl initSetLocalTransformsAtom_2( const hkClassAccessor& local, const hkClassMemberAccessor::Transform& transformA, const hkClassMemberAccessor::Transform& transformB );
 
-static void FUN_00936ab0( const hkClassAccessor& linear, hkUint8 axisIndex )
+static void initLinAtom( const hkClassAccessor& linear, hkUint8 axisIndex )
 {
-	if ( DAT_0105f560 == -1 ) DAT_0105f560 = FUN_00936710( linear, "TYPE_LIN" );
+	if ( DAT_0105f560 == -1 ) DAT_0105f560 = getAtomTypeValue( linear, "TYPE_LIN" );
 	linear.member("type").FUN_0093d6e0() = DAT_0105f560;
-	linear.member("axisIndex").FUN_0093d710() = axisIndex;
+	linear.member("axisIndex").hkClassMemberAccessor_asUint8() = axisIndex;
 }
 
-static void FUN_00936bd0( const hkClassAccessor& linearLimit, hkUint8 axisIndex, hkReal minLimit, hkReal maxLimit )
+static void initLinLimitAtom( const hkClassAccessor& linearLimit, hkUint8 axisIndex, hkReal minLimit, hkReal maxLimit )
 {
-	if ( DAT_0105f568 == -1 ) DAT_0105f568 = FUN_00936710( linearLimit, "TYPE_LIN_LIMIT" );
+	if ( DAT_0105f568 == -1 ) DAT_0105f568 = getAtomTypeValue( linearLimit, "TYPE_LIN_LIMIT" );
 	linearLimit.member("type").FUN_0093d6e0() = DAT_0105f568;
-	linearLimit.member("axisIndex").FUN_0093d710() = axisIndex;
+	linearLimit.member("axisIndex").hkClassMemberAccessor_asUint8() = axisIndex;
 	linearLimit.member("min").FUN_0093d6a0() = minLimit;
 	linearLimit.member("max").FUN_0093d6a0() = maxLimit;
 }
 
-static void FUN_00936c80( const hkClassAccessor& linearFriction, hkUint8 enabled, hkUint8 frictionAxis, hkReal maxFrictionForce )
+static void initLinFrictionAtom( const hkClassAccessor& linearFriction, hkUint8 enabled, hkUint8 frictionAxis, hkReal maxFrictionForce )
 {
-	if ( DAT_0105f56c == -1 ) DAT_0105f56c = FUN_00936710( linearFriction, "TYPE_LIN_FRICTION" );
+	if ( DAT_0105f56c == -1 ) DAT_0105f56c = getAtomTypeValue( linearFriction, "TYPE_LIN_FRICTION" );
 	linearFriction.member("type").FUN_0093d6e0() = DAT_0105f56c;
-	linearFriction.member("isEnabled").FUN_0093d710() = enabled;
-	linearFriction.member("frictionAxis").FUN_0093d710() = frictionAxis;
+	linearFriction.member("isEnabled").hkClassMemberAccessor_asUint8() = enabled;
+	linearFriction.member("frictionAxis").hkClassMemberAccessor_asUint8() = frictionAxis;
 	linearFriction.member("maxFrictionForce").FUN_0093d6a0() = maxFrictionForce;
 }
 
-static void FUN_00936d30( const hkClassAccessor& linearMotor, hkBool enabled, hkUint8 motorAxis, hkInt16 initializedOffset, hkInt16 previousTargetAngleOffset, hkReal targetPosition, hkConstraintMotor* motor )
+static void initLinMotorAtom( const hkClassAccessor& linearMotor, hkBool enabled, hkUint8 motorAxis, hkInt16 initializedOffset, hkInt16 previousTargetAngleOffset, hkReal targetPosition, hkConstraintMotor* motor )
 {
-	if ( DAT_0105f570 == -1 ) DAT_0105f570 = FUN_00936710( linearMotor, "TYPE_LIN_MOTOR" );
+	if ( DAT_0105f570 == -1 ) DAT_0105f570 = getAtomTypeValue( linearMotor, "TYPE_LIN_MOTOR" );
 	linearMotor.member("type").FUN_0093d6e0() = DAT_0105f570;
 	linearMotor.member("isEnabled").FUN_0093d690() = enabled;
-	linearMotor.member("motorAxis").FUN_0093d710() = motorAxis;
+	linearMotor.member("motorAxis").hkClassMemberAccessor_asUint8() = motorAxis;
 	linearMotor.member("initializedOffset").FUN_0093d6e0() = initializedOffset;
 	linearMotor.member("previousTargetPositionOffset").FUN_0093d6e0() = previousTargetAngleOffset;
 	linearMotor.member("targetPosition").FUN_0093d6a0() = targetPosition;
-	linearMotor.member("motor").FUN_0093d670() = motor;
+	linearMotor.member("motor").hkClassMemberAccessor_asPointer() = motor;
 }
 
-static void FUN_00936eb0( const hkClassAccessor& angular, hkUint8 firstConstrainedAxis, hkUint8 numConstrainedAxes )
+static void initAngAtom( const hkClassAccessor& angular, hkUint8 firstConstrainedAxis, hkUint8 numConstrainedAxes )
 {
-	if ( DAT_0105f578 == -1 ) DAT_0105f578 = FUN_00936710( angular, "TYPE_ANG" );
+	if ( DAT_0105f578 == -1 ) DAT_0105f578 = getAtomTypeValue( angular, "TYPE_ANG" );
 	angular.member("type").FUN_0093d6e0() = DAT_0105f578;
-	angular.member("firstConstrainedAxis").FUN_0093d710() = firstConstrainedAxis;
-	angular.member("numConstrainedAxes").FUN_0093d710() = numConstrainedAxes;
+	angular.member("firstConstrainedAxis").hkClassMemberAccessor_asUint8() = firstConstrainedAxis;
+	angular.member("numConstrainedAxes").hkClassMemberAccessor_asUint8() = numConstrainedAxes;
 }
 
 inline hkClassMemberAccessor::Vector4 getVector4( const hkClassMemberAccessor::Vector4& v )
@@ -2344,18 +2344,18 @@ inline hkClassMemberAccessor::Vector4 getVector4( const hkClassMemberAccessor::V
 
 using namespace hk93a410;
 
-void __cdecl FUN_0093a410( hkVariant& oldObj, hkVariant& newObj, hkObjectUpdateTracker& tracker )
+void __cdecl updatePrismaticConstraintData( hkVariant& oldObj, hkVariant& newObj, hkObjectUpdateTracker& tracker )
 {
 	hkClassMemberAccessor newAtoms(newObj, "atoms");
 	hkClassAccessor oldData(oldObj);
-	if ( DAT_0105f5d8 == -1 ) DAT_0105f5d8 = static_cast<short>( FUN_009366b0(newAtoms) );
+	if ( DAT_0105f5d8 == -1 ) DAT_0105f5d8 = static_cast<short>( getAtomsSize_2(newAtoms) );
 
 	hkTransform transformB;
 	{
 		hkClassAccessor basisB = oldData.member("basisB").FUN_0093d810();
-		hkClassMemberAccessor::Vector4 pivotB = getVector4( basisB.member("pivot").FUN_0093d720() );
-		hkClassMemberAccessor::Vector4 shaftB = getVector4( basisB.member("shaft").FUN_0093d720() );
-		hkClassMemberAccessor::Vector4 perpToShaftB = getVector4( basisB.member("perpToShaft").FUN_0093d720() );
+		hkClassMemberAccessor::Vector4 pivotB = getVector4( basisB.member("pivot").hkClassMemberAccessor_asVector4() );
+		hkClassMemberAccessor::Vector4 shaftB = getVector4( basisB.member("shaft").hkClassMemberAccessor_asVector4() );
+		hkClassMemberAccessor::Vector4 perpToShaftB = getVector4( basisB.member("perpToShaft").hkClassMemberAccessor_asVector4() );
 		hkVector4Util::buildOrthonormal( reinterpret_cast<const hkVector4&>(shaftB), reinterpret_cast<const hkVector4&>(perpToShaftB), transformB.getRotation() );
 		transformB.getTranslation() = reinterpret_cast<const hkVector4&>(pivotB);
 	}
@@ -2363,30 +2363,30 @@ void __cdecl FUN_0093a410( hkVariant& oldObj, hkVariant& newObj, hkObjectUpdateT
 	hkTransform transformA;
 	{
 		hkClassAccessor basisA = oldData.member("basisA").FUN_0093d810();
-		hkClassMemberAccessor::Vector4 pivotA = getVector4( basisA.member("pivot").FUN_0093d720() );
-		basisA.member("shaft").FUN_0093d720();
-		hkClassMemberAccessor::Matrix3 aTb = basisA.member("BtoAoffsetRotation").FUN_0093d750();
-		transformA.getRotation().FUN_0096ce80( reinterpret_cast<const hkMatrix3&>(aTb), transformB.getRotation() );
+		hkClassMemberAccessor::Vector4 pivotA = getVector4( basisA.member("pivot").hkClassMemberAccessor_asVector4() );
+		basisA.member("shaft").hkClassMemberAccessor_asVector4();
+		hkClassMemberAccessor::Matrix3 aTb = basisA.member("BtoAoffsetRotation").hkClassMemberAccessor_asRotation();
+		transformA.getRotation().hkMatrix3_setMul( reinterpret_cast<const hkMatrix3&>(aTb), transformB.getRotation() );
 		transformA.getTranslation() = reinterpret_cast<const hkVector4&>(pivotA);
 	}
 
-	FUN_009367e0( newAtoms.FUN_0093d7a0("transforms").FUN_0093d810(), reinterpret_cast<const hkClassMemberAccessor::Transform&>(transformA), reinterpret_cast<const hkClassMemberAccessor::Transform&>(transformB) );
+	initSetLocalTransformsAtom_2( newAtoms.hkClassMemberAccessor_member("transforms").FUN_0093d810(), reinterpret_cast<const hkClassMemberAccessor::Transform&>(transformA), reinterpret_cast<const hkClassMemberAccessor::Transform&>(transformB) );
 
-	hkBool isMotorActive = oldData.member("motor").FUN_0093d670() != 0;
+	hkBool isMotorActive = oldData.member("motor").hkClassMemberAccessor_asPointer() != 0;
 
-	FUN_00936d30( newAtoms.FUN_0093d7a0("motor").FUN_0093d810(), isMotorActive, 0, 0x40, 0x44, oldData.member("motorTargetPosition").FUN_0093d6a0(), static_cast<hkConstraintMotor*>( oldData.member("motor").FUN_0093d670() ) );
+	initLinMotorAtom( newAtoms.hkClassMemberAccessor_member("motor").FUN_0093d810(), isMotorActive, 0, 0x40, 0x44, oldData.member("motorTargetPosition").FUN_0093d6a0(), static_cast<hkConstraintMotor*>( oldData.member("motor").hkClassMemberAccessor_asPointer() ) );
 
-	if ( newAtoms.FUN_0093d7a0("motor").FUN_0093d810().member("motor").FUN_0093d670() )
+	if ( newAtoms.hkClassMemberAccessor_member("motor").FUN_0093d810().member("motor").hkClassMemberAccessor_asPointer() )
 	{
-		tracker.objectPointedBy( newAtoms.FUN_0093d7a0("motor").FUN_0093d810().member("motor").FUN_0093d670(), newAtoms.FUN_0093d7a0("motor").FUN_0093d810().member("motor").FUN_0093d660() );
+		tracker.objectPointedBy( newAtoms.hkClassMemberAccessor_member("motor").FUN_0093d810().member("motor").hkClassMemberAccessor_asPointer(), newAtoms.hkClassMemberAccessor_member("motor").FUN_0093d810().member("motor").hkClassMemberAccessor_getAddress() );
 	}
 
-	FUN_00936c80( newAtoms.FUN_0093d7a0("friction").FUN_0093d810(), !isMotorActive, 0, oldData.member("maxFrictionForce").FUN_0093d6a0() );
-	FUN_00936eb0( newAtoms.FUN_0093d7a0("ang").FUN_0093d810(), 0, 3 );
-	FUN_00936ab0( newAtoms.FUN_0093d7a0("lin0").FUN_0093d810(), 1 );
-	FUN_00936ab0( newAtoms.FUN_0093d7a0("lin1").FUN_0093d810(), 2 );
+	initLinFrictionAtom( newAtoms.hkClassMemberAccessor_member("friction").FUN_0093d810(), !isMotorActive, 0, oldData.member("maxFrictionForce").FUN_0093d6a0() );
+	initAngAtom( newAtoms.hkClassMemberAccessor_member("ang").FUN_0093d810(), 0, 3 );
+	initLinAtom( newAtoms.hkClassMemberAccessor_member("lin0").FUN_0093d810(), 1 );
+	initLinAtom( newAtoms.hkClassMemberAccessor_member("lin1").FUN_0093d810(), 2 );
 
-	FUN_00936bd0( newAtoms.FUN_0093d7a0("linLimit").FUN_0093d810(), 0, oldData.member("minLimit").FUN_0093d6a0(), oldData.member("maxLimit").FUN_0093d6a0() );
+	initLinLimitAtom( newAtoms.hkClassMemberAccessor_member("linLimit").FUN_0093d810(), 0, oldData.member("minLimit").FUN_0093d6a0(), oldData.member("maxLimit").FUN_0093d6a0() );
 }
 }   // namespace f3m_0093a410
 
@@ -3558,7 +3558,7 @@ void __cdecl FUN_0093acb0( hkVariant& oldObj, hkVariant& newObj, hkObjectUpdateT
 }
 
 // @f3 0x00939390
-// Proposed name (inferred, medium confidence): updatePointToPlaneConstraintData
+// name: inferred, medium confidence: updatePointToPlaneConstraintData
 namespace f3m_00939390 {
 
 namespace point_plane_compat {
@@ -3606,18 +3606,18 @@ static __forceinline void buildPointPlaneOrthonormal(const WheelMath::hkVector4&
     out.getColumn(2).setCross(dir,out.getColumn(1));
 }
 
-void __cdecl FUN_00939390(hkVariant& oldObject, hkVariant& newObject, hkObjectUpdateTracker&)
+void __cdecl updatePointToPlaneConstraintData(hkVariant& oldObject, hkVariant& newObject, hkObjectUpdateTracker&)
 {
     hkTransform xf;
     hkClassMemberAccessor atoms(newObject, "atoms");
     hkClassAccessor oldData(oldObject);
     static short DAT_0105f5d0 = -1;
     if (DAT_0105f5d0 == -1)
-        DAT_0105f5d0 = static_cast<short>(FUN_009366b0(atoms));
+        DAT_0105f5d0 = static_cast<short>(getAtomsSize_2(atoms));
 
-    hkClassMemberAccessor::Vector4 pa = getVector4(oldData.member("pivotInA").FUN_0093d720());
-    hkClassMemberAccessor::Vector4 pb = getVector4(oldData.member("pivotInB").FUN_0093d720());
-    const WheelMath::hkVector4 normal = pointPlaneNormal(reinterpret_cast<const WheelMath::hkClassMemberAccessor::Vector4&>(oldData.member("planeNormalA").FUN_0093d720()));
+    hkClassMemberAccessor::Vector4 pa = getVector4(oldData.member("pivotInA").hkClassMemberAccessor_asVector4());
+    hkClassMemberAccessor::Vector4 pb = getVector4(oldData.member("pivotInB").hkClassMemberAccessor_asVector4());
+    const WheelMath::hkVector4 normal = pointPlaneNormal(reinterpret_cast<const WheelMath::hkClassMemberAccessor::Vector4&>(oldData.member("planeNormalA").hkClassMemberAccessor_asVector4()));
     xf.getColumn(0).y = 0.0f; xf.getColumn(0).z = 0.0f; xf.getColumn(0).w = 0.0f;
     xf.getColumn(1).x = 0.0f; xf.getColumn(1).z = 0.0f; xf.getColumn(1).w = 0.0f;
     xf.getColumn(2).x = 0.0f; xf.getColumn(2).y = 0.0f; xf.getColumn(2).w = 0.0f;
@@ -3628,10 +3628,10 @@ void __cdecl FUN_00939390(hkVariant& oldObject, hkVariant& newObject, hkObjectUp
     buildPointPlaneOrthonormal(normal,frame.getRotation());
     frame.setTranslation(reinterpret_cast<const WheelMath::hkVector4&>(pa));
 
-    FUN_009367e0(atoms.FUN_0093d7a0("transforms").FUN_0093d810(),
+    initSetLocalTransformsAtom_2(atoms.hkClassMemberAccessor_member("transforms").FUN_0093d810(),
         reinterpret_cast<const hkClassMemberAccessor::Transform&>(xf),
         reinterpret_cast<const hkClassMemberAccessor::Transform&>(frame));
-    FUN_00936ab0(atoms.FUN_0093d7a0("lin").FUN_0093d810(), 0);
+    initLinAtom(atoms.hkClassMemberAccessor_member("lin").FUN_0093d810(), 0);
 }
 }
 }   // namespace f3m_00939390

@@ -7,13 +7,13 @@ struct FUN_00cb18f0_t
     int m_iPairCount;
     int FindSlot(int);
     int RemoveEntry(int);
-    int FUN_00cb1fb0(int key);
+    int hkMapBase_remove(int key);
 };
 
 // @fnv 0x00cb1fb0
 // pdb: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::remove | hkMap.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: key
-int __thiscall FUN_00cb18f0_t::FUN_00cb1fb0(int key)
+int __thiscall FUN_00cb18f0_t::hkMapBase_remove(int key)
 {
     int found = FindSlot(key);
     if (found <= m_iPairCount)
@@ -304,7 +304,7 @@ struct EdgeKeyMap
     void FUN_00922cb0();
     void FUN_00922cf0();
     int FindSlot(int key);
-    void FUN_00922710(int key, int value);
+    void hkMapBase_insert(int key, int value);
     int count() const
     {
         return m_hashMod;
@@ -371,7 +371,7 @@ bool* Target::hkpConvexVerticesConnectivity_isClosed(bool* apResult)
             }
             else
             {
-                edgeMap.FUN_00922710(keyPlus, iOrientation);
+                edgeMap.hkMapBase_insert(keyPlus, iOrientation);
             }
             iPrevVertex = iCurrVertex;
         }

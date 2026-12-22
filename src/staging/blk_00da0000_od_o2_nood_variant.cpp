@@ -38,7 +38,7 @@ class ScratchOwner
 // @fnv 0x00da7020
 // pdb: hkBvTreeAgent3::registerAgent3 | hkpBvTreeAgent3.obj | fnv360_0822_retail, objrun, medium
 // pdb params: dispatcher
-void __cdecl FUN_00da7020(ScratchOwner* owner)
+void __cdecl hkBvTreeAgent3_registerAgent3(ScratchOwner* owner)
 {
     __declspec(align(16)) ScratchBlock s;
     s.unk30 = 0;
@@ -76,6 +76,7 @@ class __declspec(align(16)) S00da0780_Object
 };
 
 // @f3 0x00a068c0
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_00e81ac0;
 
 struct Quad_00da0780
@@ -123,7 +124,7 @@ public:
 };
 
 // pdb: getVtablehkpSerializedAgentNnEntry | hkpUtilitiesReflections.obj | tesv_win, objrun_prop, low
-const void* __cdecl FUN_00da0780()
+const void* __cdecl getVtablehkpSerializedAgentNnEntry()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;

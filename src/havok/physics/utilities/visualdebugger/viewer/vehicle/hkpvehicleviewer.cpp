@@ -19,8 +19,9 @@ struct D625A0CharArray
 
 extern char d_010d17d0;
 // @fnv 0x00d634d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: getVtablehkpMultiRayShape | hkpMultiRayShapeClass.obj | fnv360_0721_beta, objrun_open, low
-char* FUN_00d634d0()
+char* getVtablehkpMultiRayShape()
 {
     return &d_010d17d0;
 }
@@ -137,31 +138,31 @@ struct ItemList
 
 struct Registry
 {
-    void FUN_00c937a0(NotifyTarget* apTarget);
+    void hkpWorld_addActionListener(NotifyTarget* apTarget);
     void FUN_00c93920(SecondTarget* apTarget);
     ItemList* FUN_00c929e0();
 };
 
 struct Factory
 {
-    void* FUN_00dd9380(const char*, void*);
+    void* hkProcessFactory_registerProcess(const char*, void*);
 };
 extern void* DAT_01268fcc;
 extern Factory* DAT_01269cd0;
 extern const char DAT_010d17c4;
 extern void AllocAndInitObject();
 // @fnv 0x00d63da0
-// Proposed name (inferred, medium confidence): hkpSimulationIslandViewer::registerViewer
-void __cdecl FUN_00d63da0()
+// name: inferred, medium confidence: hkpSimulationIslandViewer::registerViewer
+void __cdecl hkpSimulationIslandViewer_registerViewer()
 {
-    DAT_01268fcc = DAT_01269cd0->FUN_00dd9380(&DAT_010d17c4, (void*)AllocAndInitObject);
+    DAT_01268fcc = DAT_01269cd0->hkProcessFactory_registerProcess(&DAT_010d17c4, (void*)AllocAndInitObject);
 }
 
 extern int g_D63DC0Value;
 
 // @fnv 0x00d63dc0
 // pdb: BGSMoviePlayer::GetScreenWidth | BGSMoviePlayer.obj | fnv360_0822_retail, objrun, medium
-int __cdecl FUN_00d63dc0()
+int __cdecl BGSMoviePlayer_GetScreenWidth()
 {
     return g_D63DC0Value;
 }
@@ -173,7 +174,7 @@ int __cdecl FUN_00d63dc0()
 // two Target methods, which are called with the owner as their `this`.
 struct Target
 {
-    void FUN_00c91700(void* apArg);
+    void hkpWorld_removeActionListener(void* apArg);
     void ClearValue(void* apArg);
 };
 
@@ -193,12 +194,13 @@ struct FUN_00d63480_cls
 
 // Passes pointers to this object's members at offsets 8 and 0xc to the target's two callbacks, or null if the owner pointer is null.
 // @fnv 0x00d63480
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpVehicleViewer::worldRemovedCallback | hkpVehicleViewer.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BSTArray<class NiPointer<class bhkCharacterController>,class BSTSmallArrayHeapAllocator<120> >::DestructItems)
 // pdb params: w
 void FUN_00d63480_cls::PassMembersToTarget(Target* apTarget)
 {
     char* pOwner = (char*)this - 0x20;
-    apTarget->FUN_00c91700(pOwner ? (void*)((char*)this + 8) : (void*)0);
+    apTarget->hkpWorld_removeActionListener(pOwner ? (void*)((char*)this + 8) : (void*)0);
     apTarget->ClearValue(pOwner ? (void*)((char*)this + 0xc) : (void*)0);
 }
 
@@ -370,14 +372,14 @@ struct S_Arr
         m_cap = 0x80000000;
     }
 };
-struct FUN_00d63cb0 : FUN_00ddcc60, S_D, S_E
+struct InitHkClass_hkVehicleSuspension : FUN_00ddcc60, S_D, S_E
 {
     S_Arr m30;
-    virtual ~FUN_00d63cb0() throw();
+    virtual ~InitHkClass_hkVehicleSuspension() throw();
 };
 // Destroys the object: calls PassMembersToTarget on each of m24->m6c up to m24->m70, then clears m30.
 // @fnv 0x00d63cb0
-FUN_00d63cb0::~FUN_00d63cb0() throw()
+InitHkClass_hkVehicleSuspension::~InitHkClass_hkVehicleSuspension() throw()
 {
     if (m24)
     {
@@ -455,7 +457,7 @@ struct FUN_00d63e10_cls
     unsigned short m_uSize;
     unsigned short m_u06;
 
-    void FUN_00d63cb0();
+    void InitHkClass_hkVehicleSuspension();
 
     FUN_00d63e10_cls* Destroy(unsigned char acFlags);
     static void operator delete(void* apMemory) throw();
@@ -493,7 +495,7 @@ struct hkBoolD635
 class hkClassD635
 {
   public:
-    hkBoolD635 FUN_00d46d80(const hkClassD635& k) const throw();
+    hkBoolD635 hkClass_isSuperClass(const hkClassD635& k) const throw();
 };
 
 class hkReferencedObjectD635
@@ -570,7 +572,7 @@ class VehicleViewerD635
     hkArrayD635<hkReferencedObjectD635*> m_ppVehicles;
 };
 
-// Looks up a class by name and pkObj's class by vtable; if both exist and FUN_00d46d80 is true, calls FUN_00c90510 on pkObj and appends it to m_ppVehicles.
+// Looks up a class by name and pkObj's class by vtable; if both exist and hkClass_isSuperClass is true, calls FUN_00c90510 on pkObj and appends it to m_ppVehicles.
 // @f3 0x009efb60
 // The class name looked up in the built-in type registry is the string
 // "hkpVehicleInstance". The symbol file names that blob g_01268b24, so it is
@@ -599,7 +601,7 @@ struct HkReferencedObjectLayout
 };
 
 // hkArrayUtil::_reserve(array, sizeElem): grows the array in place.
-void __cdecl FUN_00901f10(void* apArray, int iSizeElem);
+void __cdecl hkArrayUtil__reserveMore(void* apArray, int iSizeElem);
 
 // pdb: hkpVehicleViewer::actionAddedCallback | hkpVehicleViewer.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: hkbUtils::getNodesByClass)
 // pdb params: action
@@ -608,12 +610,12 @@ void VehicleViewerD635::AddVehicle(hkReferencedObjectD635* pkObj)
     hkBuiltinTypeRegistryD635* pkReg = hkD635::DAT_01268b08;
     const hkClassD635* pkVehicleClass = pkReg->GetClassNameRegistry()->GetClassByName((const char*)&g_01268b24);
     const hkClassD635* pkObjClass = pkReg->GetVtableClassRegistry()->GetClassFromVirtualInstance(pkObj);
-    if (pkVehicleClass && pkObjClass && pkVehicleClass->FUN_00d46d80(*pkObjClass))
+    if (pkVehicleClass && pkObjClass && pkVehicleClass->hkClass_isSuperClass(*pkObjClass))
     {
         ((HkReferencedObjectLayout*)pkObj)->RetainReference();
         hkArrayD635<hkReferencedObjectD635*>& vehicles = m_ppVehicles;
         if (vehicles.m_iElementCount == (vehicles.m_iCapacityState & 0x3fffffff))
-            FUN_00901f10(&vehicles, sizeof(hkReferencedObjectD635*));
+            hkArrayUtil__reserveMore(&vehicles, sizeof(hkReferencedObjectD635*));
         vehicles.m_data[vehicles.m_iElementCount] = pkObj;
         vehicles.m_iElementCount++;
     }
@@ -621,10 +623,10 @@ void VehicleViewerD635::AddVehicle(hkReferencedObjectD635* pkObj)
 
 
 // VC9 adjustor thunk: dual-slot override + static global forces
-// [thunk]: TO::FUN_00d63dd0`adjustor{32}' = sub ecx,0x20; jmp TO::FUN_00d63dd0
+// [thunk]: TO::InitHkClass_hkTyremarksWheel`adjustor{32}' = sub ecx,0x20; jmp TO::InitHkClass_hkTyremarksWheel
 struct Prim
 {
-    virtual void FUN_00d63dd0();
+    virtual void InitHkClass_hkTyremarksWheel();
     int p04;
     int p08;
     int p0c;
@@ -636,13 +638,13 @@ struct Prim
 
 struct B1
 {
-    virtual void FUN_00d63dd0();
+    virtual void InitHkClass_hkTyremarksWheel();
 };
 
 struct TO : Prim, B1
 {
 // @fnv 0x00d63dd0
-    virtual void FUN_00d63dd0();
+    virtual void InitHkClass_hkTyremarksWheel();
 };
 
 static TO g_thunk;

@@ -50,13 +50,13 @@ void __cdecl _delete(void*, int);
 
 struct FUN_00a4a8c0_shell
 {
-    void* __thiscall FUN_00a4a8c0(unsigned int flags);
+    void* __thiscall BSTempEffectGeometryDecal_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Calls FUN_00a49d60, then deletes this with size 100 if flags has bit 1 set, and returns this.
 // @fnv 0x00a4a8c0
 // pdb: BSTempEffectGeometryDecal::`scalar deleting destructor' | BSTempEffectGeometryDecal.obj | fnv360_0822_retail, vtable, high
-void* __thiscall FUN_00a4a8c0_shell::FUN_00a4a8c0(unsigned int flags)
+void* __thiscall FUN_00a4a8c0_shell::BSTempEffectGeometryDecal_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00a49d60();
     if (flags & 1)
@@ -131,12 +131,13 @@ struct NiPathController : NiTimeController
 {
     NiPtr m_pPathObject;
     NiPtr m_pPathInterp;
-    void FUN_00a49c80(CloningProcess&);
+    void NiFloatController_ProcessClone(CloningProcess&);
 };
 // @fnv 0x00a49c80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiFloatController::ProcessClone | NiFloatController.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: NiPathController::ProcessClone)
 // pdb params: kCloning
-void NiPathController::FUN_00a49c80(CloningProcess& kCloning)
+void NiPathController::NiFloatController_ProcessClone(CloningProcess& kCloning)
 {
     NiTimeController::ProcessClone(kCloning);
     NiTimeController* pkPathData = m_pPathObject.m_pObject;
@@ -178,20 +179,21 @@ struct FakeObj
 struct Base40
 {
     char _pad[0x40];
-    bool FUN_00a6d0f0(NiStream&);
+    bool NiTimeController_RegisterStreamables(NiStream&);
 };
 struct NiPathController : public Base40
 {
     FakeObj* m_pPathObject;
     FakeObj* m_pPathInterp;
-    bool FUN_00a49cc0(NiStream&);
+    bool NiFloatController_RegisterStreamables(NiStream&);
 };
 // @fnv 0x00a49cc0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiFloatController::RegisterStreamables | NiFloatController.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: NiPathController::RegisterStreamables)
 // pdb params: stream
-bool NiPathController::FUN_00a49cc0(NiStream& kStream)
+bool NiPathController::NiFloatController_RegisterStreamables(NiStream& kStream)
 {
-    if (!FUN_00a6d0f0(kStream))
+    if (!NiTimeController_RegisterStreamables(kStream))
         return false;
     FakeObj* pkPath = m_pPathObject;
     if (pkPath)
@@ -209,14 +211,14 @@ extern float DAT_011a8b2c[5];
 struct FUN_00a4a6a0_cls
 {
     float GetKeyDerivativeLength(int a1, int a2, float a3);
-    float FUN_00a4a6a0(int a1, int a2, float a3);
+    float NiPathController_PathLength(int a1, int a2, float a3);
 };
 
 // Sums five weighted samples of GetKeyDerivativeLength at offsets scaled by a3, then multiplies the total by a3.
 // @fnv 0x00a4a6a0
 // pdb: NiPathController::PathLength | NiPathController.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: iI0, iI1, fTime
-float FUN_00a4a6a0_cls::FUN_00a4a6a0(int a1, int a2, float afScale)
+float FUN_00a4a6a0_cls::NiPathController_PathLength(int a1, int a2, float afScale)
 {
     float sum = 0.0f;
     for (int i = 0; i < 5; i++)
@@ -228,7 +230,7 @@ float FUN_00a4a6a0_cls::FUN_00a4a6a0(int a1, int a2, float afScale)
 }
 
 struct StrArr;
-void __stdcall FUN_00a6d730(StrArr*);
+void __stdcall NiTimeController_SaveBinary(StrArr*);
 struct S_00a4aeb0_Source
 {
     int unk00;
@@ -268,7 +270,7 @@ inline int S_00a4aeb0_Read(S_00a4aeb0_Source* s, void* p, int n)
 void S_00a4aeb0_Controller::LoadFromStream(S_00a4aeb0_Stream& kStream)
 {
     unsigned char* controller = reinterpret_cast<unsigned char*>(this);
-    FUN_00a6d730(reinterpret_cast<StrArr*>(&kStream));
+    NiTimeController_SaveBinary(reinterpret_cast<StrArr*>(&kStream));
     {
         S_00a4aeb0_Source* src =
             *reinterpret_cast<S_00a4aeb0_Source**>(reinterpret_cast<unsigned char*>(&kStream) + 0x250);
@@ -298,7 +300,7 @@ void S_00a4aeb0_Controller::LoadFromStream(S_00a4aeb0_Stream& kStream)
     kStream.FUN_00a4aeb0_v12(*reinterpret_cast<int*>(controller + 0x44));
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size) throw();
+void* __cdecl NiMemObject_OperatorNew(unsigned int size) throw();
 extern int DAT_0109893c;
 extern float DAT_01012054;
 
@@ -341,7 +343,7 @@ struct SpawnedObject
 // pdb: NiPathController::CreateObject | NiPathController.obj | fnv360_0822_retail, objopen_prop + bridge(caller_sim|objopen_prop) + skyrim(caller_sim), high
 SpawnedObject* __cdecl NiPathController_CreateObject() throw()
 {
-    SpawnedObject* p = (SpawnedObject*)FUN_00aa13e0(0x64);
+    SpawnedObject* p = (SpawnedObject*)NiMemObject_OperatorNew(0x64);
     if (p != 0)
     {
         p->InitBase();
@@ -397,7 +399,7 @@ struct FUN_00a4a8e0_cls
     int unk44;
     float* lengths;
     float totalLength;
-    double FUN_00a4a6a0(unsigned int a1, unsigned int a2, float a3);
+    double NiPathController_PathLength(unsigned int a1, unsigned int a2, float a3);
     float GetTotalLength();
 };
 
@@ -414,7 +416,7 @@ float FUN_00a4a8e0_cls::GetTotalLength()
         lengths[0] = 0.0f;
         for (unsigned int i = 0; i < count - 1; i++)
         {
-            float fSegment = FUN_00a4a6a0(i, i + 1, 1.0f);
+            float fSegment = NiPathController_PathLength(i, i + 1, 1.0f);
             float* p = lengths;
             p[i + 1] = p[i] + fSegment;
         }
@@ -547,7 +549,7 @@ void PathController::NiPathController_GetPercentLoc(float time, unsigned int* ap
     int iteration = 0;
     do
     {
-        float error = ((FUN_00a4a6a0_cls*)this)->FUN_00a4a6a0(i, uiSecondKey, t) - base;
+        float error = ((FUN_00a4a6a0_cls*)this)->NiPathController_PathLength(i, uiSecondKey, t) - base;
         if ((float)fabs(error) <= DAT_01032980)
             break;
         t = t - (double)error / ((FUN_00a4a6a0_cls*)this)->GetKeyDerivativeLength(i, uiSecondKey, t);
@@ -828,7 +830,7 @@ struct PathShell
 // pdb: NiPathController::CreateClone | NiPathController.obj | tesv_win, caller_sim, low
 PathObject* PathShell::CreatePathObject(int value)
 {
-    PathObject* object = (PathObject*)FUN_00aa13e0(0x64);
+    PathObject* object = (PathObject*)NiMemObject_OperatorNew(0x64);
     PathObject* result;
     if (object)
     {
@@ -1025,7 +1027,7 @@ struct FUN_00a4adc0_cls
     float m_5c;
 
     float GetTotalLength();
-    void FUN_00a6d500(SpawnedArg* a);
+    void NiTimeController_LinkObject(SpawnedArg* a);
     void NiPathController_LinkObject(SpawnedArg* a);
 };
 
@@ -1036,7 +1038,7 @@ struct FUN_00a4adc0_cls
 // pdb: NiPathController::LinkObject | NiPathController.obj | fnv360_0822_retail, objrun, high (was: SetSpawnedArgs)
 void FUN_00a4adc0_cls::NiPathController_LinkObject(SpawnedArg* apSpawnedArg)
 {
-    FUN_00a6d500(apSpawnedArg);
+    NiTimeController_LinkObject(apSpawnedArg);
 
     RefObj* p = apSpawnedArg->FUN_00a63430();
     RefObj* old = m_40;
@@ -1175,7 +1177,7 @@ struct CloneableObj
     int unk28;
     int unk2c;
     int unk30;
-    void FUN_00a6cfe0(CloneableObj* pDest, void* kCloning);
+    void NiTimeController_CopyMembers(CloneableObj* pDest, void* kCloning);
 };
 
 struct PathCtl : CloneableObj
@@ -1224,7 +1226,7 @@ struct PathCtl : CloneableObj
 // pdb: NiPathController::CopyMembers | NiPathController.obj | fnv360_0822_retail, caller_sim + bridge(call_seq|objopen_prop) + skyrim(caller_sim), high
 void PathCtl::NiPathController_CopyMembers(PathCtl* pDest, void* kCloning)
 {
-    CloneableObj::FUN_00a6cfe0(pDest, kCloning);
+    CloneableObj::NiTimeController_CopyMembers(pDest, kCloning);
     pDest->m_uiObjectFlags = m_uiObjectFlags;
 
     if (m_pPathObject)
@@ -1268,7 +1270,7 @@ class NiPoint3
     NiPoint3 operator+(const NiPoint3&) const;
     void FUN_004a0c10();
     NiPoint3 Cross(const NiPoint3&) const;
-    NiPoint3 FUN_0053d1a0(const NiPoint3& v) const
+    NiPoint3 NiPoint3_UnitCross(const NiPoint3& v) const
     {
         NiPoint3 r(y * v.z - z * v.y, z * v.x - x * v.z, x * v.y - y * v.x);
         float len = (float)sqrt(r.x * r.x + r.y * r.y + r.z * r.z);
@@ -1298,7 +1300,7 @@ struct PathMatrix
     PathMatrix()
     {}
     PathMatrix(float, float, float, float);
-    PathMatrix FUN_0043f8d0(const PathMatrix&) const;
+    PathMatrix NiMatrix3_OperatorMultiply_2(const PathMatrix&) const;
     void Set0(const NiPoint3& v)
     {
         m00 = v.x;
@@ -1483,7 +1485,7 @@ void PathController::NiPathController_CalcRefFrame(unsigned aiFirstKey, unsigned
                                (const AnimationKey*)((const char*)base + size * aiSecondKey), type, &position,
                                &vTangent, &normal, &curvature);
             result.Set0(position);
-            NiPoint3 vUp = DAT_011a9484.FUN_0053d1a0(position);
+            NiPoint3 vUp = DAT_011a9484.NiPoint3_UnitCross(position);
             result.Set1(vUp);
             result.Set2(position.InlineCross(vUp));
         }
@@ -1520,7 +1522,7 @@ void PathController::NiPathController_CalcRefFrame(unsigned aiFirstKey, unsigned
                 angle = ratio * factor * angle;
             }
             PathMatrix bank(angle, vAxis.x, vAxis.y, vAxis.z);
-            result = bank.FUN_0043f8d0(result);
+            result = bank.NiMatrix3_OperatorMultiply_2(result);
         }
     }
     output = result;

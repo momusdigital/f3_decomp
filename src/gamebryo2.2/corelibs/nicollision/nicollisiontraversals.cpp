@@ -119,7 +119,7 @@ struct ItemOwner
     int m_uiEdgeIndex;
 };
 
-bool __cdecl FUN_00e9c490(int a1, int a2, SpawnParam* p, int item);
+bool __cdecl NiCollisionTraversals_FindIntersections(int a1, int a2, SpawnParam* p, int item);
 
 // @fnv 0x00e9c680
 // pdb: NiCollisionTraversals::FindIntersectionsSwitchNode | NiCollisionTraversals.obj | fnv360_0721_beta, caller, medium
@@ -150,7 +150,7 @@ bool __cdecl FUN_00e9c680(int a1, int a2, SpawnParam* p, ItemOwner* owner)
         {
             goto done;
         }
-        if (FUN_00e9c490(a1, a2, p, item))
+        if (NiCollisionTraversals_FindIntersections(a1, a2, p, item))
         {
             result = true;
         }
@@ -237,7 +237,7 @@ struct SpawnParam
     int unk28;
 };
 
-bool __cdecl FUN_00e9c490(int a1, int a2, SpawnParam* p, int item);
+bool __cdecl NiCollisionTraversals_FindIntersections(int a1, int a2, SpawnParam* p, int item);
 bool __cdecl FUN_00e9c680(int a1, int a2, SpawnParam* p, ItemOwner* owner);
 
 // @fnv 0x00e9c6f0
@@ -277,7 +277,7 @@ bool __cdecl FUN_00e9c6f0(int a1, int a2, SpawnParam* pSpawnParam, ItemOwner* ow
         int item = owner->m_pItems[i];
         if (item != 0)
         {
-            if (FUN_00e9c490(a1, a2, pSpawnParam, item))
+            if (NiCollisionTraversals_FindIntersections(a1, a2, pSpawnParam, item))
             {
                 result = true;
             }
@@ -396,7 +396,7 @@ bool __cdecl FUN_0043b300(const void* rtti, S_00e9c490_Node* node);
 // @fnv 0x00e9c490
 // pdb: NiCollisionTraversals::FindIntersections | NiCollisionTraversals.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: kOrigin, kDir, kPick, pkRoot
-bool __cdecl FUN_00e9c490(S_00e9c490_Pt* pPoint1, S_00e9c490_Pt* pPoint2, S_00e9c490_Ctx* pContext,
+bool __cdecl NiCollisionTraversals_FindIntersections(S_00e9c490_Pt* pPoint1, S_00e9c490_Pt* pPoint2, S_00e9c490_Ctx* pContext,
                           S_00e9c490_Node* node)
 {
     if (!node)
@@ -566,7 +566,7 @@ struct Matrix
         r.z = (m02 * p.x + m12 * p.y + m22 * p.z);
         return r;
     }
-    __declspec(noalias) P3 FUN_004b4500(const P3*);
+    __declspec(noalias) P3 NiMatrix3_OperatorMultiply_3(const P3*);
 };
 struct Transform
 {
@@ -650,11 +650,11 @@ struct GeometryData
     P4* colors;
     NiPoint2* texcoords;
     struct Provider* provider;
-    bool FUN_00a67360(bool);
+    bool NiGeometryData_LockPackedVertexData(bool);
     void NiGeometryData_UnlockPackedVertexData();
     void NiGeometryData_GetVerticesIterator(Buffer*);
     void NiGeometryData_GetNormalsIterator(Buffer*);
-    void FUN_00a67660(Buffer*);
+    void NiGeometryData_GetColorsIterator(Buffer*);
     void GetKeyAndMode(unsigned, Buffer*);
     unsigned short* FUN_00a7b850();
 };
@@ -783,13 +783,13 @@ bool __cdecl FUN_00eadb90(const P3*, const P3*, const P3*, const P3*, const P3*,
 // Tests a ray against geometry triangles when available and fills hit data, including optional interpolated attributes.
 // @f3 0x007fcea0
 struct RayPointCalls : P3 { __declspec(noalias) void FUN_00468d00(); };
-struct RayMatrixCalls : Matrix { __declspec(noalias) P3 FUN_004752c0(const P3*); };
-struct RayStreamCalls : Buffer { void FUN_004ca450(unsigned, P4*); };
+struct RayMatrixCalls : Matrix { __declspec(noalias) P3 NiMatrix3_OperatorMultiply_2(const P3*); };
+struct RayStreamCalls : Buffer { void NiGeometryDataIteratorNiColorA_Get(unsigned, P4*); };
 struct RayDataCalls : GeometryData {
-    bool FUN_00831680(bool);
-    void FUN_008316f0();
-    void FUN_00831730(Buffer*);
-    void FUN_00831980(Buffer*);
+    bool NiGeometryData_LockPackedVertexData(bool);
+    void NiGeometryData_UnlockPackedVertexData_2();
+    void NiGeometryData_GetVerticesIterator_2(Buffer*);
+    void NiGeometryData_GetColorsIterator(Buffer*);
     unsigned short* FUN_006a05c0();
 };
 bool __cdecl FUN_008108d0(const P3*, const P3*, const P3*, const P3*, const P3*, bool, P3*, float*, float*, float*);
@@ -836,8 +836,8 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriShapeFastPath(const P3* o
         Provider* provider = data->provider;
         if (provider && provider->Available())
         {
-            locked = data->FUN_00831680(true);
-            data->FUN_00831730(&positionBuffer);
+            locked = data->NiGeometryData_LockPackedVertexData(true);
+            data->NiGeometryData_GetVerticesIterator_2(&positionBuffer);
         }
     }
     unsigned short* triangles = data->FUN_006a05c0();
@@ -938,7 +938,7 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriShapeFastPath(const P3* o
             }
             static_cast<RayPointCalls*>(&normal)->FUN_00468d00();
             if (pick->coordinates == 1)
-                normal = static_cast<RayMatrixCalls*>(&worldTransform.rotation)->FUN_004752c0(&normal);
+                normal = static_cast<RayMatrixCalls*>(&worldTransform.rotation)->NiMatrix3_OperatorMultiply_2(&normal);
             hit->normal = normal;
         }
         else
@@ -946,13 +946,13 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriShapeFastPath(const P3* o
         if (pick->GetColor())
         {
             Buffer colorBuffer;
-            data->FUN_00831980(&colorBuffer);
+            data->NiGeometryData_GetColorsIterator(&colorBuffer);
             if (colorBuffer.data)
             {
                 P4 c0, c1, c2;
-                static_cast<RayStreamCalls*>(&colorBuffer)->FUN_004ca450(i0, &c0);
-                static_cast<RayStreamCalls*>(&colorBuffer)->FUN_004ca450(i1, &c1);
-                static_cast<RayStreamCalls*>(&colorBuffer)->FUN_004ca450(i2, &c2);
+                static_cast<RayStreamCalls*>(&colorBuffer)->NiGeometryDataIteratorNiColorA_Get(i0, &c0);
+                static_cast<RayStreamCalls*>(&colorBuffer)->NiGeometryDataIteratorNiColorA_Get(i1, &c1);
+                static_cast<RayStreamCalls*>(&colorBuffer)->NiGeometryDataIteratorNiColorA_Get(i2, &c2);
                 hit->color = c0 * b0 + c1 * b1 + c2 * b2;
             }
             else
@@ -974,12 +974,12 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriShapeFastPath(const P3* o
         if (1 == pick->mode && pick->sort == 1)
         {
             if (locked)
-                data->FUN_008316f0();
+                data->NiGeometryData_UnlockPackedVertexData_2();
             return true;
         }
     }
     if (locked)
-        data->FUN_008316f0();
+        data->NiGeometryData_UnlockPackedVertexData_2();
     return found;
 }
 
@@ -1256,7 +1256,7 @@ struct Mat3
     float m10, m11, m12;
 
     float m20, m21, m22;
-    __declspec(noalias) Vec3 FUN_004b4500(const Vec3&) const;
+    __declspec(noalias) Vec3 NiMatrix3_OperatorMultiply_3(const Vec3&) const;
     Vec3 RotateCaptured(const Vec3& v, const float& cachedm01, const float& cachedm02, const float& cachedm10) const
     {
         Vec3 r;
@@ -1456,7 +1456,7 @@ struct Mesh
 
     Stream* stream;
 
-    bool FUN_00a67360(int);
+    bool NiGeometryData_LockPackedVertexData(int);
 
     void NiGeometryData_GetVerticesIterator(BufferView*);
 
@@ -1468,7 +1468,7 @@ struct Mesh
 
     void NiGeometryData_GetNormalsIterator(BufferView*);
 
-    void FUN_00a67660(BufferView*);
+    void NiGeometryData_GetColorsIterator(BufferView*);
 };
 
 struct Shape
@@ -1581,7 +1581,7 @@ struct Mat3
     float m00, m01, m02;
     float m10, m11, m12;
     float m20, m21, m22;
-    __declspec(noalias) NiPoint3 FUN_004b4500(const NiPoint3*) const;
+    __declspec(noalias) NiPoint3 NiMatrix3_OperatorMultiply_3(const NiPoint3*) const;
 };
 
 struct Transform
@@ -1732,12 +1732,12 @@ struct Mesh
     Stream* stream;
     int unk34, unk38, unk3C, unk40;
     unsigned short unk44;
-    bool FUN_00a67360(int);
+    bool NiGeometryData_LockPackedVertexData(int);
     void NiGeometryData_GetVerticesIterator(BufferView*);
     void NiGeometryData_UnlockPackedVertexData();
     void GetKeyAndMode(int, BufferView*);
     void NiGeometryData_GetNormalsIterator(BufferView*);
-    void FUN_00a67660(BufferView*);
+    void NiGeometryData_GetColorsIterator(BufferView*);
 };
 
 struct RTTI
@@ -1869,7 +1869,7 @@ struct Matrix
 
 
 
- __declspec(noalias) NiPoint3 FUN_004752c0(const NiPoint3* p) const;
+ __declspec(noalias) NiPoint3 NiMatrix3_OperatorMultiply_2(const NiPoint3* p) const;
 
 
 };
@@ -1891,7 +1891,7 @@ struct Buffer
 
 
 
-    void FUN_004ca450(unsigned, P4*);
+    void NiGeometryDataIteratorNiColorA_Get(unsigned, P4*);
 };
 struct GeometryData
 {
@@ -1953,12 +1953,12 @@ struct GeometryData
     struct Provider* provider;
     int unk34,unk38,unk3c,unk40;
     unsigned short unk44;
-    bool FUN_00831680(bool);
-    void FUN_008316f0();
-    void FUN_00831730(Buffer*);
-    void FUN_00831980(Buffer*);
-    void FUN_008318d0(Buffer*);
-    void FUN_00831a40(unsigned,Buffer*);
+    bool NiGeometryData_LockPackedVertexData(bool);
+    void NiGeometryData_UnlockPackedVertexData_2();
+    void NiGeometryData_GetVerticesIterator_2(Buffer*);
+    void NiGeometryData_GetColorsIterator(Buffer*);
+    void NiGeometryData_GetNormalsIterator_2(Buffer*);
+    void NiGeometryData_GetTextureSetIterator(unsigned,Buffer*);
 
 
 
@@ -2064,7 +2064,7 @@ struct HitList
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14;
 
-    Hit* FUN_007fbf40(Shape*);
+    Hit* NiPick_Results_AddNew(Shape*);
 };
 struct Options
 {
@@ -2126,7 +2126,7 @@ extern Bound DAT_0108edc8;
 inline NiPoint3 ZScalePoint(float f,const NiPoint3& p) {return p*f;}
 
 NiPoint2 __cdecl FUN_004c3880(float,const NiPoint2&);
-NiPoint3 __cdecl FUN_00468cd0(float,const NiPoint3&);
+NiPoint3 __cdecl OperatorMultiply(float,const NiPoint3&);
 
 
 
@@ -2171,12 +2171,12 @@ bool __cdecl ::fnv_00e9b4f0::RaycastShape(const ::fnv_00e9b4f0::NiPoint3* startA
             w324::Provider* stream = mesh->provider;
             if (stream && stream->Available())
             {
-                ownsPositions = mesh->FUN_00831680(1);
-                mesh->FUN_00831730(&positions);
+                ownsPositions = mesh->NiGeometryData_LockPackedVertexData(1);
+                mesh->NiGeometryData_GetVerticesIterator_2(&positions);
             }
             if (!positions.data)
             {
-                w324::Hit* result = options->hits.FUN_007fbf40(shape);
+                w324::Hit* result = options->hits.NiPick_Results_AddNew(shape);
                 w324::NiPoint3 offset = shape->world.translation.FUN_004229a0(*rayStart);
                 result->distance = offset.FUN_00432bd0();
                 return true;
@@ -2204,10 +2204,10 @@ bool __cdecl ::fnv_00e9b4f0::RaycastShape(const ::fnv_00e9b4f0::NiPoint3* startA
             if (w324::FUN_008108d0(&localStart, &localDirection, &va, &vb, &vc, frontOnly, &point, &distance, &u, &v))
             {
                 anyHit = true;
-                w324::Hit* result = options->hits.FUN_007fbf40(shape);
+                w324::Hit* result = options->hits.NiPick_Results_AddNew(shape);
                 if (options->coordinates == 1)
                 {
-                    point = xform.translation + w324::ZScalePoint(xform.scale, xform.rotation.FUN_004752c0(&point));
+                    point = xform.translation + w324::ZScalePoint(xform.scale, xform.rotation.NiMatrix3_OperatorMultiply_2(&point));
                 }
                 result->point = point;
                 result->distance = distance;
@@ -2217,7 +2217,7 @@ bool __cdecl ::fnv_00e9b4f0::RaycastShape(const ::fnv_00e9b4f0::NiPoint3* startA
                 if (options->wantUV)
                 {
                     w324::Buffer uv;
-                    mesh->FUN_00831a40(0, &uv);
+                    mesh->NiGeometryData_GetTextureSetIterator(0, &uv);
                     if (uv.data)
                     {
                         const w324::NiPoint2* pa = (w324::NiPoint2*)((unsigned char*)uv.data + a * uv.stride);
@@ -2254,7 +2254,7 @@ bool __cdecl ::fnv_00e9b4f0::RaycastShape(const ::fnv_00e9b4f0::NiPoint3* startA
                 if (options->wantNormal)
                 {
                     w324::Buffer normals;
-                    mesh->FUN_008318d0(&normals);
+                    mesh->NiGeometryData_GetNormalsIterator_2(&normals);
                     if (normals.data)
                     {
                         w324::NiPoint3 na = *(w324::NiPoint3*)((unsigned char*)normals.data + a * normals.stride);
@@ -2266,7 +2266,7 @@ bool __cdecl ::fnv_00e9b4f0::RaycastShape(const ::fnv_00e9b4f0::NiPoint3* startA
                     {
                         w324::NiPoint3* directNormals;
                         if (options->interpolateNormal && (directNormals = shape->data->normals) != 0)
-                            normal = w324::FUN_00468cd0(weight, directNormals[a]).FUN_00422970(w324::FUN_00468cd0(u, directNormals[b])).FUN_00422970(w324::FUN_00468cd0(v, directNormals[c]));
+                            normal = w324::OperatorMultiply(weight, directNormals[a]).FUN_00422970(w324::OperatorMultiply(u, directNormals[b])).FUN_00422970(w324::OperatorMultiply(v, directNormals[c]));
                         else
                         {
                             w324::NiPoint3 edge1, edge2;
@@ -2277,7 +2277,7 @@ bool __cdecl ::fnv_00e9b4f0::RaycastShape(const ::fnv_00e9b4f0::NiPoint3* startA
                     }
                     normal.FUN_00468d00();
                     if (options->coordinates == 1)
-                        normal = xform.rotation.FUN_004752c0(&normal);
+                        normal = xform.rotation.NiMatrix3_OperatorMultiply_2(&normal);
                     result->normal = normal;
                 }
                 else
@@ -2285,13 +2285,13 @@ bool __cdecl ::fnv_00e9b4f0::RaycastShape(const ::fnv_00e9b4f0::NiPoint3* startA
                 if (options->wantColor)
                 {
                     w324::Buffer colors;
-                    mesh->FUN_00831980(&colors);
+                    mesh->NiGeometryData_GetColorsIterator(&colors);
                     if (colors.data)
                     {
                         w324::P4 ca, cb, cc;
-                        colors.FUN_004ca450(a, &ca);
-                        colors.FUN_004ca450(b, &cb);
-                        colors.FUN_004ca450(c, &cc);
+                        colors.NiGeometryDataIteratorNiColorA_Get(a, &ca);
+                        colors.NiGeometryDataIteratorNiColorA_Get(b, &cb);
+                        colors.NiGeometryDataIteratorNiColorA_Get(c, &cc);
                         w324::P4 sum = w324::FUN_004c3830(weight, ca).FUN_004c3790(w324::FUN_004c3830(u, cb)).FUN_004c3790(w324::FUN_004c3830(v, cc));
                         result->color = sum;
                     }
@@ -2310,13 +2310,13 @@ bool __cdecl ::fnv_00e9b4f0::RaycastShape(const ::fnv_00e9b4f0::NiPoint3* startA
                 if (options->mode == 1 && options->sort == 1)
                 {
                     if (ownsPositions)
-                        mesh->FUN_008316f0();
+                        mesh->NiGeometryData_UnlockPackedVertexData_2();
                     return true;
                 }
             }
         }
         if (ownsPositions)
-            mesh->FUN_008316f0();
+            mesh->NiGeometryData_UnlockPackedVertexData_2();
         return anyHit;
     }
 
@@ -2325,7 +2325,7 @@ bool __cdecl ::fnv_00e9b4f0::RaycastShape(const ::fnv_00e9b4f0::NiPoint3* startA
     float along = (((((const w324::NiPoint3*)dirArg)->y * diff.y))) + ((const w324::NiPoint3*)dirArg)->x * diff.x + ((const w324::NiPoint3*)dirArg)->z * diff.z;
     if (along < 0.0f)
         return false;
-    w324::Hit* result = options->hits.FUN_007fbf40(shape);
+    w324::Hit* result = options->hits.NiPick_Results_AddNew(shape);
     float ny = diff.y;
     along = diff.x * diff.x + ny * ny + diff.z * diff.z;
     result->distance = (float)sqrt((double)along);
@@ -2396,7 +2396,7 @@ struct Helper
 // @fnv 0x00e9c850
 // pdb: NiCollisionConvert::ConvertToBoxBV | NiCollision.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: usQuantity, pkVertex
-NiBoundingVolume* __cdecl FUN_00e9c850(unsigned int code, int* point)
+NiBoundingVolume* __cdecl NiCollisionConvert_ConvertToBoxBV(unsigned int code, int* point)
 {
     if ((unsigned short)code == 0 || point == 0)
         return 0;

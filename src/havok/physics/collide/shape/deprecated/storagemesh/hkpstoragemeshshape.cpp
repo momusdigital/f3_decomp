@@ -149,7 +149,7 @@ class FUN_00dcd310 : public hkpShapeD4B, public hkpShapeContainerD4B
     int unk58;
     int unk5C;
 
-    void FUN_00d4b480(const hkpMeshShapeSubpartD4B& kSubpart) throw();
+    void hkpStorageMeshShape_addSubpart(const hkpMeshShapeSubpartD4B& kSubpart) throw();
 };
 
 class FUN_00d4bab0 : public FUN_00dcd310
@@ -165,7 +165,7 @@ class FUN_00d4bab0 : public FUN_00dcd310
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 namespace MeshMemory2109 {
 extern unsigned long DAT_010f3170;
-struct Heap {void FUN_008f6d90(void*,unsigned int,int) throw();void* FUN_008f6d30(unsigned int,int) throw();};
+struct Heap {void hkThreadMemory_deallocateChunk(void*,unsigned int,int) throw();void* FUN_008f6d30(unsigned int,int) throw();};
 }
 // pdb: hkpStorageMeshShape::hkpStorageMeshShape | hkpStorageMeshShape.obj | fnv360_0822_retail, call_dedup, high
 // pdb params: mesh
@@ -174,10 +174,10 @@ FUN_00d4bab0::FUN_00d4bab0(const FUN_00dcd310& src) throw()
  const volatile float* scale=src.m_kScaling.m_vComponents.m128_f32;
  m_kScaling.m_vComponents.m128_f32[0]=scale[0];m_kScaling.m_vComponents.m128_f32[1]=scale[1];m_kScaling.m_vComponents.m128_f32[2]=scale[2];m_kScaling.m_vComponents.m128_f32[3]=scale[3];
  m_ulUserData=src.m_ulUserData;m_bDisableWelding=src.m_bDisableWelding;
- for(int i=0;i<src.m_kSubparts.m_iElementCount;++i)FUN_00d4b480(src.m_kSubparts.m_data[i]);
+ for(int i=0;i<src.m_kSubparts.m_iElementCount;++i)hkpStorageMeshShape_addSubpart(src.m_kSubparts.m_data[i]);
  int capacity=m_kWeldingInfo.m_iCapacityState&0x3fffffff;
  if(capacity<src.m_kWeldingInfo.m_iElementCount){
-  if((m_kWeldingInfo.m_iCapacityState&0x80000000u)==0){MeshMemory2109::Heap* oldHeap=static_cast<MeshMemory2109::Heap*>(TlsGetValue(MeshMemory2109::DAT_010f3170));oldHeap->FUN_008f6d90(m_kWeldingInfo.m_data,capacity*2,23);}
+  if((m_kWeldingInfo.m_iCapacityState&0x80000000u)==0){MeshMemory2109::Heap* oldHeap=static_cast<MeshMemory2109::Heap*>(TlsGetValue(MeshMemory2109::DAT_010f3170));oldHeap->hkThreadMemory_deallocateChunk(m_kWeldingInfo.m_data,capacity*2,23);}
   MeshMemory2109::Heap* heap=static_cast<MeshMemory2109::Heap*>(TlsGetValue(MeshMemory2109::DAT_010f3170));
   m_kWeldingInfo.m_data=static_cast<unsigned short*>(heap->FUN_008f6d30(src.m_kWeldingInfo.m_iElementCount*2,23));
   m_kWeldingInfo.m_iCapacityState=(m_kWeldingInfo.m_iCapacityState&0x40000000)|src.m_kWeldingInfo.m_iElementCount;
@@ -243,7 +243,7 @@ class hkReferencedObjectD4BC
     hkInt16 m_sReferenceCount;
 };
 
-class FUN_00d4bc00 : public hkReferencedObjectD4BC
+class InitHkClass_hkContactPoint_3 : public hkReferencedObjectD4BC
 {
   public:
     hkArrayD4BC<hkReal> m_kVertices;
@@ -253,12 +253,12 @@ class FUN_00d4bc00 : public hkReferencedObjectD4BC
     hkArrayD4BC<hkUint32> m_kMaterials;
     hkArrayD4BC<hkUint16> m_kMaterialIndices16;
 
-    virtual ~FUN_00d4bc00() throw();
+    virtual ~InitHkClass_hkContactPoint_3() throw();
 };
 
 // Destructor that releases the six hkArray members of the object via their own destructors.
 // @fnv 0x00d4bc00
-FUN_00d4bc00::~FUN_00d4bc00() throw()
+InitHkClass_hkContactPoint_3::~InitHkClass_hkContactPoint_3() throw()
 {}
 }  // namespace fnv_00d4bc00
 
@@ -285,19 +285,19 @@ struct hkMemoryRouterD4BD
 };
 extern "C" hkMemoryRouterD4BD& __cdecl FUN_00c85750();
 
-class FUN_00d4bc00
+class InitHkClass_hkContactPoint_3
 {
   public:
-    virtual ~FUN_00d4bc00() throw();
+    virtual ~InitHkClass_hkContactPoint_3() throw();
     hkUint16 m_usMemSizeAndFlags;
     hkInt16 m_sReferenceCount;
 
     static void operator delete(void* p) throw()
     {
-        FUN_00c85750().heap().ReleaseBlock(p, static_cast<FUN_00d4bc00*>(p)->m_usMemSizeAndFlags);
+        FUN_00c85750().heap().ReleaseBlock(p, static_cast<InitHkClass_hkContactPoint_3*>(p)->m_usMemSizeAndFlags);
     }
 
-    FUN_00d4bc00* DestroyAndFree(unsigned int uiFlags) throw();
+    InitHkClass_hkContactPoint_3* DestroyAndFree(unsigned int uiFlags) throw();
 };
 
 }  // namespace fnv_00d4bd30
@@ -396,7 +396,7 @@ class FUN_00d4b400 : public FUN_00d4bd60
 namespace Native925 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
-struct Heap { void FUN_008f6d90(void*,unsigned int,int) throw(); };
+struct Heap { void hkThreadMemory_deallocateChunk(void*,unsigned int,int) throw(); };
 struct Ref {
     virtual ~Ref();
     unsigned short memory;
@@ -415,7 +415,7 @@ template <> hkArrayD4B4<hkRefD4B4*>::~hkArrayD4B4() throw()
     if((m_iCapacityState & 0x80000000)==0) {
         unsigned int capacity=m_iCapacityState & 0x3fffffff;
         Native925::Heap* heap=static_cast<Native925::Heap*>(Native925::DAT_00d9b080(Native925::DAT_010f3170));
-        heap->FUN_008f6d90(m_data,capacity*4,23);
+        heap->hkThreadMemory_deallocateChunk(m_data,capacity*4,23);
     }
 }
 // pdb: hkpStorageMeshShape::~hkpStorageMeshShape | hkpStorageMeshShape.obj | fnv360_0822_retail, call_seq, high
@@ -488,7 +488,7 @@ struct Alloc480
     virtual void ReturnMemory(void* p, int iNumBytes) throw();
 };
 void __cdecl ResizeAudioStream(void* heap, void* arr, int elemSize);
-void __cdecl FUN_00c908c0(void* heap, void* arr, int newCap, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* heap, void* arr, int newCap, int elemSize);
 struct SubpartFlags480
 {
     int vertices, stride, numVertices, indices;
@@ -582,7 +582,7 @@ template <class T> struct CoreArray480
         {
             int doubled = 2 * capacity;
             int result = needed < doubled ? doubled : needed;
-            FUN_00c908c0(&heap, this, result, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&heap, this, result, sizeof(T));
         }
     }
     __forceinline T* appendHeap480(Alloc480& heap, int count)
@@ -650,7 +650,7 @@ template <class Arr> __forceinline void ReserveCount480(Arr& arr, int count, int
         int newCap = cap + cap;
         if (newCap < need)
             newCap = need;
-        FUN_00c908c0(heap, &arr, newCap, elemSize);
+        InitSetting_iMaxArrowsInQuiver(heap, &arr, newCap, elemSize);
     }
 }
 
@@ -674,23 +674,24 @@ __forceinline hkpMeshShapeSubpartD4B* ExpandInit480(hkArrayD4B<hkpMeshShapeSubpa
 
 // Copies a mesh subpart's vertex, index, material, and extra data into owned storage arrays and updates the subpart's pointers and strides.
 // @f3 0x009d6410
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" void _ReadWriteBarrier(void);
 namespace storage_mesh_subpart {
 extern unsigned int DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned int);
-void FUN_00901f10(void*,int);
-void FUN_00901e90(void*,int,int);
+void hkArrayUtil__reserveMore(void*,int);
+void hkArrayUtil__reserve(void*,int,int);
 struct MemoryManager { void* FUN_008f6d30(int,int); };
 extern unsigned int DAT_01092a50;
 extern unsigned int DAT_00e7fd3c;
 template<class T> struct Array {
     T* data; int count; unsigned int capacityAndFlags;
     __forceinline Array() : data(0),count(0),capacityAndFlags(0x80000000u) {}
-    T& expandOne() { if(count==int(capacityAndFlags&0x3fffffffu)) FUN_00901f10(this,sizeof(T)); return data[count++]; }
-    void pushBack(const T& value) { if(count==int(capacityAndFlags&0x3fffffffu)) FUN_00901f10(this,sizeof(T)); data[count]=value; ++count; }
+    T& expandOne() { if(count==int(capacityAndFlags&0x3fffffffu)) hkArrayUtil__reserveMore(this,sizeof(T)); return data[count++]; }
+    void pushBack(const T& value) { if(count==int(capacityAndFlags&0x3fffffffu)) hkArrayUtil__reserveMore(this,sizeof(T)); data[count]=value; ++count; }
     T* expandBy(int added) {
         int old=count; int total=old+added; int capacity=capacityAndFlags&0x3fffffffu;
-        if(capacity<total) { int grown=capacity*2; if(total>=grown)grown=total; FUN_00901e90(this,grown,sizeof(T)); }
+        if(capacity<total) { int grown=capacity*2; if(total>=grown)grown=total; hkArrayUtil__reserve(this,grown,sizeof(T)); }
         count=total; return data+old;
     }
     T& back() { return data[count-1]; }
@@ -727,7 +728,7 @@ static __declspec(noinline) int FUN_009d6300(int triangles,int indicesPerTriangl
 using namespace storage_mesh_subpart;
 // pdb: hkpStorageMeshShape::addSubpart | hkpStorageMeshShape.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: partIn
-void FUN_00dcd310::FUN_00d4b480(const hkpMeshShapeSubpartD4B& sourceRaw) throw() {
+void FUN_00dcd310::hkpStorageMeshShape_addSubpart(const hkpMeshShapeSubpartD4B& sourceRaw) throw() {
     const TriangleSubpart& source=reinterpret_cast<const TriangleSubpart&>(sourceRaw);
     Array<TriangleSubpart>& parts=*reinterpret_cast<Array<TriangleSubpart>*>(&m_kSubparts);
     TriangleSubpart& part=parts.expandOne();

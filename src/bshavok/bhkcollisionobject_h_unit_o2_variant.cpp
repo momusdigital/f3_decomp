@@ -7,20 +7,20 @@ struct BSFadeNode
 {
     static void* __cdecl operator new(unsigned int);
 };
-void* __fastcall FUN_00c6b910(void*);
+void* __fastcall bhkNiCollisionObject_Constructor(void*);
 extern int DAT_0103046c;
 struct MyType : BSFadeNode
 {
     char d[0x14];
     MyType()
     {
-        FUN_00c6b910(this);
+        bhkNiCollisionObject_Constructor(this);
         *(void**)this = (void*)&DAT_0103046c;
     }
 };
 // @fnv 0x00c65830
 // pdb: bhkPCollisionObject::CreateObject | bhkPCollisionObject.obj | fnv360_0822_retail, caller_sim, medium
-void* FUN_00c65830()
+void* bhkPCollisionObject_CreateObject()
 {
     return new MyType;
 }
@@ -49,11 +49,12 @@ struct ScopedMemoryContext
 
 struct FUN_00c659d0_shell : bhkCollisionObject
 {
-    void FUN_00c6ba30(MyType*, void*);
-    MyType* FUN_00c659d0(void* param);
+    void bhkNiCollisionObject_CopyMembers(MyType*, void*);
+    MyType* bhkCollisionObject_CreateClone(void* param);
 };
 
 // @f3 0x008d1ff0
+// name: medium confidence, the symbol link and a separate reading agree
 extern char DAT_0109e984;
 
 struct MyNode : BSFadeNode
@@ -61,18 +62,18 @@ struct MyNode : BSFadeNode
     char d[0x14];
     MyNode()
     {
-        FUN_00c6b910(this);
+        bhkNiCollisionObject_Constructor(this);
         *(void**)this = (void*)&DAT_0109e984;
     }
 };
 
 // pdb: bhkCollisionObject::CreateClone | bhkCollisionObject.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: arCloneData
-MyType* FUN_00c659d0_shell::FUN_00c659d0(void* param)
+MyType* FUN_00c659d0_shell::bhkCollisionObject_CreateClone(void* param)
 {
     ScopedMemoryContext scope(0x10);
     MyNode* obj = new MyNode;
-    FUN_00c6ba30((MyType*)obj, param);
+    bhkNiCollisionObject_CopyMembers((MyType*)obj, param);
     return (MyType*)obj;
 }
 
@@ -90,11 +91,11 @@ struct CollisionState
     int unk08;
     int unk0C;
     CollisionNode* node;
-    bool FUN_00c659a0();
+    bool bhkCollisionObject_QKeyframe();
 };
 // @f3 0x008d1fc0
-// Proposed name (inferred, medium confidence): bhkCollisionObject::QKeyframe
-bool CollisionState::FUN_00c659a0()
+// name: inferred, medium confidence: bhkCollisionObject::QKeyframe
+bool CollisionState::bhkCollisionObject_QKeyframe()
 {
     if (node)
     {
@@ -119,11 +120,11 @@ struct SpinLock_c65f40
 };
 extern SpinLock_c65f40 g_lock_c65f40;
 
-char __cdecl FUN_00c8cce0(int* type);
+char __cdecl Init_Renderer_fIniBlurRadiusHDR(int* type);
 
 inline bool Check(int t)
 {
-    return FUN_00c8cce0(&t) != 0;
+    return Init_Renderer_fIniBlurRadiusHDR(&t) != 0;
 }
 
 struct WorldObj_c65f40
@@ -276,10 +277,11 @@ struct ColObj_c65f40
     unsigned short flags;
     short unk0E;
     RigidBody_c65f40* body;
-    void FUN_00c65f40(int type, NiObj_c65f40* obj, bool update);
+    void bhkCollisionObject_SetMotionType(int type, NiObj_c65f40* obj, bool update);
 };
 
 // @f3 0x008d2350
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long* dest, long exchange, long comparand);
 
 struct RTTIView_c65f40
@@ -373,7 +375,7 @@ static inline bool IsFixedMotion(int type)
 
 // pdb: bhkCollisionObject::SetMotionType | bhkCollisionObject.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: aeType, apObject, abAllowActivate
-void ColObj_c65f40::FUN_00c65f40(int type, NiObj_c65f40* obj, bool update)
+void ColObj_c65f40::bhkCollisionObject_SetMotionType(int type, NiObj_c65f40* obj, bool update)
 {
     RigidBody_c65f40* rb;
     int t;
@@ -663,13 +665,13 @@ class CollisionObj : public CollisionParent
     {
         return (m_usFlags & 0x20) && !(bool)((m_usFlags >> 6) & 1);
     }
-    void FUN_00c66060(ViewerStrings* apViewerStrings);
+    void bhkCollisionObject_AddViewerStrings(ViewerStrings* apViewerStrings);
 };
 
 // @f3 0x008d26a0
 // pdb: bhkCollisionObject::AddViewerStrings | bhkCollisionObject.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apStrings
-void CollisionObj::FUN_00c66060(ViewerStrings* apViewerStrings)
+void CollisionObj::bhkCollisionObject_AddViewerStrings(ViewerStrings* apViewerStrings)
 {
     ParentViewerStrings(apViewerStrings);
     apViewerStrings->Add(NiGetViewerStringA(g_collisionRtti.GetName()));
@@ -694,7 +696,7 @@ struct Xform
 struct Quat
 {
     float w, x, y, z;
-    void FUN_004f0180(Mat3& a1) const;
+    void NiQuaternion_ToRotation(Mat3& a1) const;
 };
 struct HkEntity
 {
@@ -769,7 +771,7 @@ struct BhkBody
     int unk00;
     int unk04;
     HkEntity* pNode08;
-    void FUN_00560c20(Quat& a1);
+    void bhkRigidBody_GetRotation(Quat& a1);
     void FUN_00560bc0(Pt3& a1);
 };
 
@@ -826,12 +828,12 @@ struct CollObj
     SceneObj* pObj08;
     int unk0C;
     BhkBody* pBody10;
-    void FUN_00c65a80();
+    void bhkCollisionObject_hktoNiTransform();
 };
 
 // @f3 0x008d20a0
-// Proposed name (inferred, medium confidence): bhkCollisionObject::hktoNiTransform
-void CollObj::FUN_00c65a80()
+// name: inferred, medium confidence: bhkCollisionObject::hktoNiTransform
+void CollObj::bhkCollisionObject_hktoNiTransform()
 {
     BhkBody* pBody = pBody10;
     if (pBody == 0)
@@ -847,8 +849,8 @@ void CollObj::FUN_00c65a80()
     }
     Quat q;
     Xform t;
-    pBody->FUN_00560c20(q);
-    q.FUN_004f0180(t.m_kOrientation);
+    pBody->bhkRigidBody_GetRotation(q);
+    q.NiQuaternion_ToRotation(t.m_kOrientation);
     pBody->FUN_00560bc0(t.m_kTranslation);
     s46(t);
 }

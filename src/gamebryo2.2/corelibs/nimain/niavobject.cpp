@@ -25,13 +25,13 @@ struct NiAVObject
 
 struct FUN_00a5a030_shell : NiAVObject
 {
-    void __thiscall FUN_00a5a030(NiUpdateData& data);
+    void __thiscall NiAVObject_UpdateControllers(NiUpdateData& data);
 };
 
 // @fnv 0x00a5a030
 // pdb: NiAVObject::UpdateControllers | NiAVObject.obj | fnv360_0822_retail, objrun, medium
 // pdb params: UpdateData
-void __thiscall FUN_00a5a030_shell::FUN_00a5a030(NiUpdateData& data)
+void __thiscall FUN_00a5a030_shell::NiAVObject_UpdateControllers(NiUpdateData& data)
 {
     NiAVObject::UpdateTimeControllers(data, true);
 }
@@ -49,7 +49,7 @@ extern const void* DAT_011f9140;
 
 // @fnv 0x00b4e1d0
 // pdb: NiDitherProperty::GetRTTI | NiDitherProperty.obj | fnv360_0822_retail, udata, medium, conflict (skyrim: NiColorExtraData::GetRTTI)
-const void* __cdecl FUN_00b4e1d0()
+const void* __cdecl NiDitherProperty_GetRTTI()
 {
     return &DAT_011f9140;
 }
@@ -89,13 +89,13 @@ void __thiscall FUN_00a59dc0_shell::SetBoundObject(void* apBound)
 
 struct FUN_00a59c90_shell
 {
-    void __thiscall FUN_00a59c90(NiUpdateData&);
+    void __thiscall NiAVObject_UpdateSelected(NiUpdateData&);
 };
 // Calls the object's vtable slot 42 with the update data, then, if the object at offset 0x18 exists, calls its vtable slot 63.
 // @fnv 0x00a59c90
 // pdb: NiAVObject::UpdateSelected | NiAVObject.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: UpdateData
-void __thiscall FUN_00a59c90_shell::FUN_00a59c90(NiUpdateData& aUpdateData)
+void __thiscall FUN_00a59c90_shell::NiAVObject_UpdateSelected(NiUpdateData& aUpdateData)
 {
     ((void(__thiscall*)(void*, void*, int))(*(int**)this)[42])(this, &aUpdateData, 0);
     if (*(int**)((char*)this + 0x18))
@@ -197,12 +197,12 @@ struct NiRenderer
 struct PropHelper
 {
     Prop* GetProperty(unsigned int);
-    void __thiscall FUN_00a59e50(NiRenderer*);
+    void __thiscall NiAVObject_PurgeRendererData(NiRenderer*);
 };
 // Retrieves property 2 and, if present, passes it to the renderer's v61 method.
 // @fnv 0x00a59e50
-// Proposed name (inferred, medium confidence): NiAVObject::PurgeRendererData
-void __thiscall PropHelper::FUN_00a59e50(NiRenderer* apkRenderer)
+// name: inferred, medium confidence: NiAVObject::PurgeRendererData
+void __thiscall PropHelper::NiAVObject_PurgeRendererData(NiRenderer* apkRenderer)
 {
     Prop* pkProperty = GetProperty(2);
     if (pkProperty)
@@ -264,12 +264,12 @@ struct S59ec0
     char _p1[0x4];
     int m_kNode[3];
     void __thiscall FUN_00a59e70(void* a, CloningProcess& b);
-    void __thiscall FUN_00a59ec0(CloningProcess& b);
+    void __thiscall NiAVObject_ProcessClone(CloningProcess& b);
 };
 // @fnv 0x00a59ec0
 // pdb: NiAVObject::ProcessClone | NiAVObject.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: kCloning
-void __thiscall S59ec0::FUN_00a59ec0(CloningProcess& kCloning)
+void __thiscall S59ec0::NiAVObject_ProcessClone(CloningProcess& kCloning)
 {
     ((NiObjectNET*)(void*)this)->NiObjectNET::ProcessClone(kCloning);
     if (m_kNode[2])
@@ -339,12 +339,13 @@ void __thiscall Owner::SetSlot(Param* pParam)
 
 struct FUN_00a59f90_holder
 {
-    void __thiscall FUN_00a59f90(NiUpdateData&, unsigned int);
+    void __thiscall NiAVObject_UpdateDownwardPass(NiUpdateData&, unsigned int);
 };
 // @fnv 0x00a59f90
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiAVObject::UpdateDownwardPass | NiAVObject.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: UpdateData, uFlags
-void __thiscall FUN_00a59f90_holder::FUN_00a59f90(NiUpdateData& kData, unsigned int uiFlags)
+void __thiscall FUN_00a59f90_holder::NiAVObject_UpdateDownwardPass(NiUpdateData& kData, unsigned int uiFlags)
 {
     if (kData.m_bUpdateEnabled)
         ((NiAVObject*)this)->UpdateTimeControllers(kData, true);
@@ -448,18 +449,18 @@ bool __thiscall S_00a5a110::HasNodeWithNonZeroValue()
     return false;
 }
 
-void __fastcall FUN_00a5a390(void*);
+void __fastcall NiAVObject_Destructor(void*);
 void __cdecl _delete(void*, unsigned int);
 struct FUN_00a5aa90_shell
 {
-    void* __thiscall FUN_00a5aa90(unsigned int);
+    void* __thiscall NiAVObject_ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_00a5a390 on this, frees this with _delete when bit 0 of a1 is set, and returns this.
+// Calls NiAVObject_Destructor on this, frees this with _delete when bit 0 of a1 is set, and returns this.
 // @fnv 0x00a5aa90
 // pdb: NiAVObject::`scalar deleting destructor' | NiAVObject.obj | tesv_win, vtable_prefix, medium
-void* __thiscall FUN_00a5aa90_shell::FUN_00a5aa90(unsigned int auiFlags)
+void* __thiscall FUN_00a5aa90_shell::NiAVObject_ScalarDeletingDestructor(unsigned int auiFlags)
 {
-    FUN_00a5a390(this);
+    NiAVObject_Destructor(this);
     if (auiFlags & 1)
         _delete(this, 0x9c);
     return this;
@@ -529,13 +530,13 @@ struct FUN_00a59db0_shell
 {
     char _pad_0[0x18];
     int _field_0x18;
-    void __thiscall FUN_00a59db0(int arg);
+    void __thiscall NiAVObject_PreAttachUpdateEffects(int arg);
 };
 
 // @fnv 0x00a59db0
 // pdb: NiAVObject::PreAttachUpdateEffects | NiAVObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pEventualParent
-void __thiscall FUN_00a59db0_shell::FUN_00a59db0(int arg)
+void __thiscall FUN_00a59db0_shell::NiAVObject_PreAttachUpdateEffects(int arg)
 {
     _field_0x18 = 0;
 }
@@ -546,13 +547,13 @@ extern int EmptyFS;
 struct NiAVObject
 {
     char _pad_0[1];
-    int FUN_00a59e20(int param);
+    int GetObjectByName(int param);
 };
 
 // @fnv 0x00a59e20
 // pdb: NiAVObject::GetObjectByName | NiAVObject.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: kName
-int NiAVObject::FUN_00a59e20(int param)
+int NiAVObject::GetObjectByName(int param)
 {
     int handle = *reinterpret_cast<int*>(param);
     if (handle == EmptyFS)
@@ -664,12 +665,12 @@ class A59CF0Holder
     int unk14;
     A59CF0Node* m_pkNode;
 
-    void FUN_00a59cf0();
+    void NiAVObject_PostAttachUpdate();
 };
 
 // @fnv 0x00a59cf0
 // pdb: NiAVObject::PostAttachUpdate | NiAVObject.obj | fnv360_0822_retail, vtable, medium
-void A59CF0Holder::FUN_00a59cf0()
+void A59CF0Holder::NiAVObject_PostAttachUpdate()
 {
     m_pkNode->UpdateSceneObject();
 }
@@ -736,14 +737,15 @@ struct FUN_00a59d80_cls
     int unk28;
     int unk2C;
     unsigned int m_flags;
-    void __thiscall FUN_00a59d80(void* pArg);
+    void __thiscall NiAVObject_UpdateTransformAndBounds(void* pArg);
 };
 
 // If bit 2 of m_flags is set, calls v46 with pArg and then v47.
 // @fnv 0x00a59d80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiAVObject::UpdateTransformAndBounds | NiAVObject.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: UpdateData
-void __thiscall FUN_00a59d80_cls::FUN_00a59d80(void* pArg)
+void __thiscall FUN_00a59d80_cls::NiAVObject_UpdateTransformAndBounds(void* pArg)
 {
     unsigned char flags = (unsigned char)(m_flags >> 2);
     if (flags & 1)
@@ -939,17 +941,17 @@ struct FUN_00a59f00_cls
     FUN_00a59f00_obj* m_1c;
     int m_20;
     FUN_00a59f00_node* m_24;
-    bool __thiscall FUN_00a5c180(void* p);
-    bool __thiscall FUN_00a59f00(void* p);
+    bool __thiscall NiObjectNET_RegisterStreamables(void* p);
+    bool __thiscall NiAVObject_RegisterStreamables(void* p);
 };
 
-// Calls FUN_00a5c180(p); if it succeeds, invokes v21(p) on each node's m_obj and on m_1c, then returns true.
+// Calls NiObjectNET_RegisterStreamables(p); if it succeeds, invokes v21(p) on each node's m_obj and on m_1c, then returns true.
 // @fnv 0x00a59f00
 // pdb: NiAVObject::RegisterStreamables | NiAVObject.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: kStream
-bool FUN_00a59f00_cls::FUN_00a59f00(void* apArg)
+bool FUN_00a59f00_cls::NiAVObject_RegisterStreamables(void* apArg)
 {
-    if (!FUN_00a5c180(apArg))
+    if (!NiObjectNET_RegisterStreamables(apArg))
     {
         return false;
     }
@@ -1247,14 +1249,14 @@ struct Obj00a5a900 : Base00a5c5b0
     Sub34 unk34;
     NiColor unk58;
     int unk64;
-    void FUN_00a5a900(NiStream& kStream);
+    void NiAVObject_SaveBinary(NiStream& kStream);
 };
 
 // Writes the base data, unk30, unk58, unk34, unk64, the object count and each linked object's link ID, then saves the link ID of unk1c.
 // @fnv 0x00a5a900
 // pdb: NiAVObject::SaveBinary | NiAVObject.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: kStream
-void Obj00a5a900::FUN_00a5a900(NiStream& kStream)
+void Obj00a5a900::NiAVObject_SaveBinary(NiStream& kStream)
 {
     SaveNiObjectLinks(kStream);
     SerializeValue(kStream, unk30);
@@ -1353,13 +1355,13 @@ struct FUN_00a71b70_cls
 {
     char _pad_00[0x18];
     unsigned char m_18;
-    FUN_00a71b70_cls* FUN_00a71b70(unsigned char v);
+    FUN_00a71b70_cls* NiD3DGeometryGroupManager_SetHWSkinning(unsigned char v);
 };
 
 // @fnv 0x00a71b70
 // pdb: NiD3DGeometryGroupManager::SetHWSkinning | NiD3DGeometryGroupManager.obj | fnv360_0822_retail, call_seq, high
 // pdb params: bHWSkinning
-FUN_00a71b70_cls* FUN_00a71b70_cls::FUN_00a71b70(unsigned char v)
+FUN_00a71b70_cls* FUN_00a71b70_cls::NiD3DGeometryGroupManager_SetHWSkinning(unsigned char v)
 {
     m_18 = v;
     return this;
@@ -1474,7 +1476,7 @@ struct FUN_0040fbf0_shell
 struct FUN_00a5e3a0_Helper
 {
     void NiNode_UpdatePropertiesUpward(NiPropertyState*& ps);
-    NiPropertyState* FUN_00a89ab0();
+    NiPropertyState* NiPropertyState_Constructor();
     void* FUN_00aa3e40(unsigned int size);
 };
 
@@ -1535,14 +1537,14 @@ struct FUN_00a5a040_Class
     int unk10;
     int unk14;
     FUN_00a5e3a0_Helper* m18;
-    void FUN_00a5a040();
+    void NiAVObject_UpdateProperties();
 };
 
 // @f3 0x008268a0
 __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 
 // pdb: NiAVObject::UpdateProperties | NiAVObject.obj | fnv360_0822_retail, call_seq, medium
-void FUN_00a5a040_Class::FUN_00a5a040()
+void FUN_00a5a040_Class::NiAVObject_UpdateProperties()
 {
     NiPropertyState* ps = 0;
     ((FUN_0040fbf0_shell*)&DAT_011f42a0)->FUN_0040fbf0(0);
@@ -1555,7 +1557,7 @@ void FUN_00a5a040_Class::FUN_00a5a040()
         void* pAlloc = ((FUN_00a5e3a0_Helper*)&DAT_011f6238)->FUN_00aa3e40(28);
         if (pAlloc != 0)
         {
-            ps = ((FUN_00a5e3a0_Helper*)pAlloc)->FUN_00a89ab0();
+            ps = ((FUN_00a5e3a0_Helper*)pAlloc)->NiPropertyState_Constructor();
         }
         else
         {
@@ -1637,7 +1639,7 @@ struct LoadedPtr
 struct LoadedArray
 {
     void FUN_00a5a310(const LoadedPtr&) throw();
-    void FUN_00439fd0(const LoadedPtr&) throw();
+    void NiTPointerListBase_AddHead(const LoadedPtr&) throw();
 };
 struct LoadedStream
 {
@@ -1711,7 +1713,7 @@ struct LoadedNode
     LoadedPtr controller;
     int unk20;
     LoadedArray children;
-    void FUN_00a5c0e0(LoadedStream*);
+    void NiObjectNET_LinkObject(LoadedStream*);
     void ReadFromStream(LoadedStream*);
 };
 // Reads a child count from the stream and loads each child into children, then loads the controller for newer versions.
@@ -1720,7 +1722,7 @@ struct LoadedNode
 // pdb params: kStream
 void LoadedNode::ReadFromStream(LoadedStream* stream)
 {
-    FUN_00a5c0e0(stream);
+    NiObjectNET_LinkObject(stream);
     unsigned int count = stream->NiStream_GetNumberOfLinkIDs();
     if (stream->version < 0x04010008)
     {
@@ -1741,7 +1743,7 @@ void LoadedNode::ReadFromStream(LoadedStream* stream)
             count--;
             LoadedRef* raw = stream->FUN_00a63430();
             LoadedPtr child = raw;
-            children.FUN_00439fd0(child);
+            children.NiTPointerListBase_AddHead(child);
             if (raw && !InterlockedDecrement(&raw->count))
                 raw->DeleteThis();
         }
@@ -1763,14 +1765,14 @@ struct Stream
     unsigned short length;
     unsigned short active;
     unsigned short growth;
-    void FUN_0096ad30(unsigned int required);
-    void FUN_0096ae90(unsigned int index, unsigned int* value);
+    void NiTArray_SetSize_3(unsigned int required);
+    void NiTArray_SetAt(unsigned int index, unsigned int* value);
     __forceinline void Add(unsigned int value)
     {
         unsigned int index = length;
         if (index >= capacity)
-            FUN_0096ad30(index + growth);
-        FUN_0096ae90(index, &value);
+            NiTArray_SetSize_3(index + growth);
+        NiTArray_SetAt(index, &value);
     }
 };
 struct SerializedField
@@ -1784,7 +1786,7 @@ struct SerializedField
     unsigned int state18;
     unsigned int state1C;
     unsigned int state20;
-    unsigned int FUN_00a59af0(const char* name);
+    unsigned int NiPoint3_GetViewerString(const char* name);
     unsigned int ToString(const char* name);
 };
 struct SmallField
@@ -1792,7 +1794,7 @@ struct SmallField
     unsigned int state0;
     unsigned int state4;
     unsigned int state8;
-    unsigned int FUN_00a59af0(const char* name);
+    unsigned int NiPoint3_GetViewerString(const char* name);
     unsigned int ToString(const char* name);
 };
 struct IndexedElement
@@ -1813,14 +1815,14 @@ inline IndexedElement* const& GetNextIndexed(IndexedNode*& pos)
     pos = pos->next;
     return element;
 }
-void __stdcall FUN_00a5ca80(Stream* stream);
-unsigned int __cdecl FUN_00a7d330(unsigned int source);
-unsigned int __cdecl FUN_00a7d370(const char* name, unsigned int value);
-unsigned int __cdecl FUN_00a7d550(const char* name, float value);
-unsigned int __cdecl FUN_00a7d5a0(unsigned int value, IndexedElement* element);
+void __stdcall NiObjectNET_GetViewerStrings(Stream* stream);
+unsigned int __cdecl NiGetViewerString_2(unsigned int source);
+unsigned int __cdecl NiGetViewerString(const char* name, unsigned int value);
+unsigned int __cdecl NiGetViewerString_8(const char* name, float value);
+unsigned int __cdecl NiGetViewerString_3(unsigned int value, IndexedElement* element);
 struct TextSource
 {
-    unsigned int FUN_00a7fb20(const char* name);
+    unsigned int NiBound_GetViewerString(const char* name);
 };
 extern unsigned int DAT_011f4280;
 extern char DAT_011f4288;
@@ -1842,22 +1844,22 @@ struct FUN_00a5ad00_shell
     SerializedField field68;
     SmallField field8C;
     float field98;
-    void FUN_00a5ad00(Stream* stream);
+    void NiAVObject_GetViewerStrings(Stream* stream);
 };
 // @fnv 0x00a5ad00
 // pdb: NiAVObject::GetViewerStrings | NiAVObject.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void FUN_00a5ad00_shell::FUN_00a5ad00(Stream* stream)
+void FUN_00a5ad00_shell::NiAVObject_GetViewerStrings(Stream* stream)
 {
-    FUN_00a5ca80(stream);
-    stream->Add(FUN_00a7d330(DAT_011f4280));
+    NiObjectNET_GetViewerStrings(stream);
+    stream->Add(NiGetViewerString_2(DAT_011f4280));
     union FlagWord
     {
         unsigned int word;
         unsigned char byte;
     } firstFlag;
     firstFlag.byte = static_cast<unsigned char>(flags) & 1;
-    stream->Add(FUN_00a7d370(&DAT_0109b204, firstFlag.word));
+    stream->Add(NiGetViewerString(&DAT_0109b204, firstFlag.word));
     unsigned char bFlag11 = static_cast<unsigned char>(flags >> 11) & 1;
     if (bFlag11)
     {
@@ -1867,43 +1869,43 @@ void FUN_00a5ad00_shell::FUN_00a5ad00(Stream* stream)
             unsigned char byte;
         } flag11;
         flag11.byte = bFlag11;
-        stream->Add(FUN_00a7d370(&DAT_0109b1f8, flag11.word));
+        stream->Add(NiGetViewerString(&DAT_0109b1f8, flag11.word));
     }
-    stream->Add(field58.FUN_00a59af0(&DAT_0109b1e4));
+    stream->Add(field58.NiPoint3_GetViewerString(&DAT_0109b1e4));
     stream->Add(field34.ToString(&DAT_0109b1d4));
-    stream->Add(FUN_00a7d550(&DAT_0109b1c4, field64));
-    stream->Add(field8C.FUN_00a59af0(&DAT_0109b1b0));
+    stream->Add(NiGetViewerString_8(&DAT_0109b1c4, field64));
+    stream->Add(field8C.NiPoint3_GetViewerString(&DAT_0109b1b0));
     stream->Add(field68.ToString(&DAT_0109b1a0));
-    stream->Add(FUN_00a7d550(&DAT_0109b190, field98));
-    stream->Add((textSource ? textSource : reinterpret_cast<TextSource*>(&DAT_011f4288))->FUN_00a7fb20(&DAT_0109b184));
+    stream->Add(NiGetViewerString_8(&DAT_0109b190, field98));
+    stream->Add((textSource ? textSource : reinterpret_cast<TextSource*>(&DAT_011f4288))->NiBound_GetViewerString(&DAT_0109b184));
     union FlagWord1
     {
         unsigned int word;
         unsigned char byte;
     } flag1;
     flag1.byte = static_cast<unsigned char>(flags >> 1) & 1;
-    stream->Add(FUN_00a7d370(&DAT_0109b178, flag1.word));
+    stream->Add(NiGetViewerString(&DAT_0109b178, flag1.word));
     union FlagWord2
     {
         unsigned int word;
         unsigned char byte;
     } flag2;
     flag2.byte = static_cast<unsigned char>(flags >> 2) & 1;
-    stream->Add(FUN_00a7d370(&DAT_0109b164, flag2.word));
+    stream->Add(NiGetViewerString(&DAT_0109b164, flag2.word));
     union FlagWord4
     {
         unsigned int word;
         unsigned char byte;
     } flag4;
     flag4.byte = static_cast<unsigned char>(flags >> 4) & 1;
-    stream->Add(FUN_00a7d370(&DAT_0109b154, flag4.word));
+    stream->Add(NiGetViewerString(&DAT_0109b154, flag4.word));
     union FlagWord3
     {
         unsigned int word;
         unsigned char byte;
     } flag3;
     flag3.byte = static_cast<unsigned char>(flags >> 3) & 1;
-    stream->Add(FUN_00a7d370(&DAT_0109b138, flag3.word));
+    stream->Add(NiGetViewerString(&DAT_0109b138, flag3.word));
     if (elementCount)
     {
         IndexedNode* node = elements;
@@ -1911,10 +1913,10 @@ void FUN_00a5ad00_shell::FUN_00a5ad00(Stream* stream)
         {
             IndexedElement* element = GetNextIndexed(node);
             unsigned int key = *element->GetValue();
-            unsigned int next = FUN_00a7d5a0(key, element);
+            unsigned int next = NiGetViewerString_3(key, element);
             unsigned int index = stream->length;
             if (index >= stream->capacity)
-                stream->FUN_0096ad30(index + stream->growth);
+                stream->NiTArray_SetSize_3(index + stream->growth);
             if (index >= stream->length)
             {
                 stream->length = index + 1;
@@ -1934,7 +1936,7 @@ void FUN_00a5ad00_shell::FUN_00a5ad00(Stream* stream)
         }
     }
     if (propertyObject)
-        stream->Add(FUN_00a7d5a0((unsigned int)&DAT_0109b124, reinterpret_cast<IndexedElement*>(propertyObject)));
+        stream->Add(NiGetViewerString_3((unsigned int)&DAT_0109b124, reinterpret_cast<IndexedElement*>(propertyObject)));
     unsigned char bFlag10 = static_cast<unsigned char>(flags >> 10) & 1;
     if (bFlag10)
     {
@@ -1944,7 +1946,7 @@ void FUN_00a5ad00_shell::FUN_00a5ad00(Stream* stream)
             unsigned char byte;
         } flag10;
         flag10.byte = bFlag10;
-        stream->Add(FUN_00a7d370(&DAT_0109b118, flag10.word));
+        stream->Add(NiGetViewerString(&DAT_0109b118, flag10.word));
     }
     unsigned char bit13 = static_cast<unsigned char>(flags >> 13) & 1;
     if (bit13)
@@ -1955,7 +1957,7 @@ void FUN_00a5ad00_shell::FUN_00a5ad00(Stream* stream)
             unsigned char byte;
         } flag13;
         flag13.byte = bit13;
-        stream->Add(FUN_00a7d370(&DAT_0109b10c, flag13.word));
+        stream->Add(NiGetViewerString(&DAT_0109b10c, flag13.word));
     }
 }
 
@@ -2046,7 +2048,7 @@ void AV59f::UpdateDownwardPassIfSelective(NiUpdateData& kData, unsigned int uiUn
 // @fnv 0x00c6c760
 // pdb: MagicHitEffect::FinishInitLoadGame | MagicHitEffect.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apEffect, apTarget, apData
-void __stdcall FUN_00c6c760(int, int, int)
+void __stdcall MagicHitEffect_FinishInitLoadGame(int, int, int)
 {}
 
 class ItemA59D
@@ -2124,14 +2126,14 @@ class FUN_00a59d30_C
     char unk00[0x20];
     NiTListA59D<ItemA59D*> m_kList;
 
-    ItemA59D* FUN_00a59d30(int iType);
+    ItemA59D* NiAVObject_GetProperty(int iType);
 };
 
 // Iterates m_kList and returns the first item whose GetType matches iType, or null if iType is 7 or greater or no match is found.
 // @fnv 0x00a59d30
 // pdb: NiAVObject::GetProperty | NiAVObject.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: iType
-ItemA59D* FUN_00a59d30_C::FUN_00a59d30(int iType)
+ItemA59D* FUN_00a59d30_C::NiAVObject_GetProperty(int iType)
 {
     if (iType >= 7)
         return 0;
@@ -2319,7 +2321,7 @@ struct A5a260CompareBase
 
 struct A5a260CompareField
 {
-    bool __thiscall FUN_00a86c30(A5a260CompareField*);
+    bool __thiscall NiTransform_OperatorNotEquals(A5a260CompareField*);
 };
 
 struct A5a260ListNode;
@@ -2357,7 +2359,7 @@ struct A5a260Object : A5a260CompareBase
     unsigned char unk33;
     A5a260CompareField unk34;
 
-    bool __thiscall FUN_00a5c820(A5a260CompareBase*);
+    bool __thiscall NiObjectNET_IsEqual(A5a260CompareBase*);
     bool __thiscall NiAVObject_IsEqual(A5a260CompareBase*);
 };
 
@@ -2368,13 +2370,13 @@ bool __thiscall A5a260Object::NiAVObject_IsEqual(A5a260CompareBase* pkObject)
 {
     A5a260Object* other = (A5a260Object*)pkObject;
 
-    if (!FUN_00a5c820(pkObject))
+    if (!NiObjectNET_IsEqual(pkObject))
         return false;
 
     if ((other->unk30 ^ unk30) & 1)
         return false;
 
-    if (unk34.FUN_00a86c30(&other->unk34))
+    if (unk34.NiTransform_OperatorNotEquals(&other->unk34))
         return false;
 
     unsigned int count = unk2C;
@@ -2759,13 +2761,14 @@ struct LoadObject : LoadBase
     Matrix3x3 rotation;
     LoadVector translation;
     float scale;
-    void FUN_00a5a510(LoadStream& stream);
+    void NiAVObject_LoadBinary(LoadStream& stream);
 };
 // Reads flags, translation, rotation, and scale, then handles legacy collision data and version-dependent flag updates.
 // @fnv 0x00a5a510
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiAVObject::LoadBinary | NiAVObject.obj | fnv360_0822_retail, uconst, low
 // pdb params: kStream
-void LoadObject::FUN_00a5a510(LoadStream& stream)
+void LoadObject::NiAVObject_LoadBinary(LoadStream& stream)
 {
     FUN_00a5c080(stream);
     if (stream.format < 28)

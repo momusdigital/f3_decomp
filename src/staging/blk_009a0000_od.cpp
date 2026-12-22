@@ -421,7 +421,7 @@ struct CombatOwnerPtr
 struct Point9a
 {
     float x, y, z;
-    float FUN_00457910();
+    float NiPoint3_UnitizeGetLength_2();
     Point9a operator*(float) const;
     Point9a operator+(const Point9a&) const;
     Point9a& operator+=(const Point9a&);
@@ -505,7 +505,7 @@ extern int DAT_0108e258;
 struct Pt_009a4710
 {
     float x, y, z;
-    float FUN_00457910();
+    float NiPoint3_UnitizeGetLength_2();
     float FUN_004a7290() const;
     float DotProduct(const Pt_009a4710& other) const;
     Pt_009a4710 operator*(float scale) const;
@@ -1106,7 +1106,7 @@ struct Obj082
     bool HasAnyFlags(int);
     void FUN_009b0d70(Obj082*, float);
     Obj082* FUN_00950bb0(int);
-    void FUN_00a59c60(Vector082*);
+    void NiAVObject_Update(Vector082*);
     void ProcessHits();
 };
 struct Setting082

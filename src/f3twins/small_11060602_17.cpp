@@ -4,14 +4,14 @@
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct RC_00b57d10 { virtual void V0(); virtual void Release(); long refs; };
-struct R_00b57d10 { char pad[0x64]; int refs; void FUN_00888c10(); };
-struct C_00b57d10 { char pad[0x8c]; RC_00b57d10* a1[30]; RC_00b57d10* a2[10]; void FUN_00b58540(); bool SpeedTreeBranchShader_Initialize(); };
+struct R_00b57d10 { char pad[0x64]; int refs; void NiPointer_OperatorAssign(); };
+struct C_00b57d10 { char pad[0x8c]; RC_00b57d10* a1[30]; RC_00b57d10* a2[10]; void BSShader_Initialize(); bool SpeedTreeBranchShader_Initialize(); };
 extern R_00b57d10* DAT_011780f0[30];
 
 // pdb: SpeedTreeBranchShader::Initialize | SpeedTreeBranchShader.obj | fnv360_0822_retail, objrun + bridge(hash|objrun), high
 bool C_00b57d10::SpeedTreeBranchShader_Initialize()
 {
-    FUN_00b58540();
+    BSShader_Initialize();
     for (int i = 0; i < 30; i++) {
         RC_00b57d10* p = a1[i];
         if (p) {
@@ -32,7 +32,7 @@ bool C_00b57d10::SpeedTreeBranchShader_Initialize()
         R_00b57d10* r = DAT_011780f0[j];
         if (r) {
             if (--r->refs == 0)
-                r->FUN_00888c10();
+                r->NiPointer_OperatorAssign();
             DAT_011780f0[j] = 0;
         }
     }

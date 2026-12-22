@@ -128,7 +128,7 @@ class NiAVObject
     virtual void Slot16();
     virtual void Slot17();
     virtual NiAVObject* MakeClone(CloningProcess& process);
-    void FUN_00a5ac90(NiAVObject*, CloningProcess&);
+    void NiAVObject_CopyMembers(NiAVObject*, CloningProcess&);
     virtual void LoadBinary(NiStream& stream);
     virtual void LinkObject(NiStream& stream);
     virtual bool RegisterStreamables(NiStream& kStream);

@@ -108,7 +108,7 @@ struct FUN_00e48580_Obj
 };
 // Appends a packed entry to the array, growing it via the allocator when full, then stores 0 in the low 8 bits and value in the high 24 bits.
 // @f3 0x00a76540
-void __cdecl FUN_00901f10(void* array, int elementSize);
+void __cdecl hkArrayUtil__reserveMore(void* array, int elementSize);
 
 // pdb: hkpRemoveTerminalsMoppModifier::addTerminalRemoveInfo | hkpRemoveTerminalsMoppModifier.obj | fnv360_0822_retail, vtable, high
 // pdb params: relativeMoppAddress
@@ -118,7 +118,7 @@ void FUN_00e48580_Obj::hkpRemoveTerminalsMoppModifier_addTerminalRemoveInfo(int 
     FUN_00e48580_Array* arr = &this->arr;
     if (arr->unk04 == (int)(arr->unk08 & 0x3fffffff))
     {
-        FUN_00901f10(arr, 4);
+        hkArrayUtil__reserveMore(arr, 4);
     }
     Packed* pEntry = &arr->unk00[arr->unk04++];
     pEntry->lo = 0;
@@ -283,7 +283,7 @@ struct __declspec(align(16)) FUN_00e67230_Obj
     int unk44;
     int unk48;
     int unk4c;
-    void FUN_00e67230(int a1, int a2, int a3);
+    void hkpMoppModifyVirtualMachine_queryAabb(int a1, int a2, int a3);
 };
 
 // Constructs a temporary object and forwards the three arguments to its constructor.
@@ -293,7 +293,7 @@ struct __declspec(align(16)) FUN_00e67230_Obj
 void __cdecl ConstructTemporaryObject(int a1, int a2, int a3)
 {
     FUN_00e67230_Obj tmp;
-    tmp.FUN_00e67230(a1, a2, a3);
+    tmp.hkpMoppModifyVirtualMachine_queryAabb(a1, a2, a3);
 }
 
 #include <xmmintrin.h>

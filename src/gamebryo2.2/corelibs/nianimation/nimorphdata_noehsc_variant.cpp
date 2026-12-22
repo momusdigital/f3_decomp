@@ -18,7 +18,7 @@ struct NiMorphData
 {
     char _pad[16];
     void* m_pMorphTargets;
-    void* FUN_00a41a00(unsigned int);
+    void* NiMorphData_ScalarDeletingDestructor(unsigned int);
 };
 struct NiStream
 {
@@ -34,7 +34,7 @@ struct NiStream
 };
 struct FUN_00a57850_shell
 {
-    void FUN_00a57850(NiStream& kStream);
+    void NiTextKey_RegisterStreamables(NiStream& kStream);
 };
 extern int DAT_0109b220;
 struct Object
@@ -50,7 +50,7 @@ extern int DAT_0109b220;
 extern void* DAT_00fdf1c4;
 struct GlobalMgr_b9415
 {
-    void FUN_00aa4060(int key);
+    void MemoryManager_Deallocate(int key);
 };
 struct RefItem_b9415
 {
@@ -384,8 +384,8 @@ struct MorphTarget
     int unk0c;
 };
 extern "C" void* g_011f3e74;
-char* FUN_00a7d330(const char* pcName);
-char* FUN_00a7d510(const char* pcPrefix, unsigned int uiValue);
+char* NiGetViewerString_2(const char* pcName);
+char* NiGetViewerString_7(const char* pcPrefix, unsigned int uiValue);
 char* FUN_00a7d5e0(const char* pcPrefix, const char* pcValue);
 struct NiObjectBase
 {
@@ -840,13 +840,14 @@ struct MorphData
     unsigned int m_uiNumVertsPerTarget;
     FUN_00a415f0* m_pMorphTargets;
     bool m_bTargetsAreRelative;
-    void FUN_00a41a40(NiStreamL& kStream);
+    void NiMorphData_LoadBinary(NiStreamL& kStream);
     void LoadBinaryBase(NiStreamL&);
 };
 // @fnv 0x00a41a40
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMorphData::LoadBinary | NiMorphData.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: stream
-void MorphData::FUN_00a41a40(NiStreamL& kStream)
+void MorphData::NiMorphData_LoadBinary(NiStreamL& kStream)
 {
     LoadBinaryBase(kStream);
     ReadBinaryValue(kStream, m_uiNumTargets);

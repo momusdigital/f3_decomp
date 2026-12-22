@@ -8,10 +8,11 @@
 extern "C" void __cdecl FUN_00cb0a60();
 
 struct FUN_00e4e400_class {
-    FUN_00e4e400_class* __thiscall FUN_00e4e400();
+    FUN_00e4e400_class* __thiscall BSStream_Constructor();
 };
 
 // @f3 0x00424f00
+// name: medium confidence, the symbol link and a separate reading agree
 struct A8AE50Stream
 {
     virtual void unk00();
@@ -23,7 +24,7 @@ public:
     virtual void unk00();
 };
 // pdb: BSStream::BSStream | ModelLoader.obj | fnv360_0822_retail, call_gap, low
-FUN_00e4e400_class* FUN_00e4e400_class::FUN_00e4e400()
+FUN_00e4e400_class* FUN_00e4e400_class::BSStream_Constructor()
 {
     reinterpret_cast<BSStream*>(this)->BSStream::BSStream();
     int zero = 0;
@@ -162,7 +163,7 @@ struct HolderStub {
     void* m_pAllocator;
 };
 
-HolderStub* __cdecl FUN_00c85750();
+HolderStub* __cdecl bhkPCollisionObject_LoadBinary();
 void __cdecl ResizeAudioStream(void* pAllocator, void* pArray, unsigned int auiNewSize);
 
 struct ValueArray {
@@ -309,7 +310,7 @@ struct S_e49fe0_Arr {
 
 struct E4AAA0Allocator;
 
-void __cdecl FUN_00c908c0(E4AAA0Allocator* alloc, void* array, int numElements, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(E4AAA0Allocator* alloc, void* array, int numElements, int sizeElem);
 
 struct E4AAA0Element {
     int m_kPointA;
@@ -331,7 +332,7 @@ struct E4AAA0Array {
         if (cap < n) {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(E4AAA0Element));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(E4AAA0Element));
         }
     }
 
@@ -457,7 +458,7 @@ struct AudioHolder {
     AudioAllocator* m_pAllocator;
 };
 
-AudioHolder* __cdecl FUN_00c85750() throw();
+AudioHolder* __cdecl bhkPCollisionObject_LoadBinary() throw();
 
 }  // namespace fnv_00e50ca0
 
@@ -465,7 +466,7 @@ extern const float g_x;
 
 // @fnv 0x00e52f40
 // pdb: MagicSystem::GetChameleonMaxRefraction | MagicSystem.obj | fnv360_0822_retail, call_seq, medium
-float __cdecl FUN_00e52f40()
+float __cdecl MagicSystem_GetChameleonMaxRefraction()
 {
     return g_x;
 }
@@ -502,8 +503,9 @@ float __cdecl FUN_00e52f70()
 extern const float DAT_010ec968;
 
 // @fnv 0x00e52f80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: Interface::GetRenderedMenuScreenWidth | Interface.obj | fnv360_0822_retail, call_gap_sim, low
-float __cdecl FUN_00e52f80()
+float __cdecl Interface_GetRenderedMenuScreenWidth()
 {
     return DAT_010ec968;
 }
@@ -778,7 +780,7 @@ struct Big7e02b0
     virtual float* vf1f4();
 };
 
-float __cdecl FUN_00477b20(const float*);
+float __cdecl GetZAngleFromVector(const float*);
 
 struct C7e02b0
 {
@@ -786,12 +788,12 @@ struct C7e02b0
     Big7e02b0* unk28;
 
     bool FUN_007df5a0(float ang, int d) const;
-    bool FUN_007e02b0(NP3_7e02b0 pt, int d) const;
+    bool ActorMover_RequestRotateActor(NP3_7e02b0 pt, int d) const;
 };
 
 // pdb: ActorMover::RequestRotateActor | ActorMover.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aTargetPoint, abForceTurn
-bool C7e02b0::FUN_007e02b0(NP3_7e02b0 pt, int d) const
+bool C7e02b0::ActorMover_RequestRotateActor(NP3_7e02b0 pt, int d) const
 {
     const float* v = unk28->vf1f4();
     V2_7e02b0 t;
@@ -801,7 +803,7 @@ bool C7e02b0::FUN_007e02b0(NP3_7e02b0 pt, int d) const
     arr.x = pt.x - v[0];
     arr.y = t.a;
     arr.z = t.b;
-    float ang = FUN_00477b20(&arr.x);
+    float ang = GetZAngleFromVector(&arr.x);
     return FUN_007df5a0(ang, d);
 }
 }   // namespace f3m_007e02b0
@@ -883,7 +885,7 @@ struct AudioHolder {
     AudioAllocator* m_pAllocator;
 };
 
-AudioHolder* __cdecl FUN_00c85750() throw();
+AudioHolder* __cdecl bhkPCollisionObject_LoadBinary() throw();
 
 }  // namespace fnv_00e58b90
 
@@ -897,7 +899,7 @@ struct AllocHolder {
     void* m_pAllocator;
 };
 
-AllocHolder* __cdecl FUN_00c85750() throw();
+AllocHolder* __cdecl bhkPCollisionObject_LoadBinary() throw();
 void __cdecl ResizeAudioStream(void* pAllocator, void* pArray, unsigned int auiNewSize) throw();
 
 struct ValueArray {
@@ -927,16 +929,16 @@ struct AllocHolder
     AllocatorIface* m_pAllocator;
 };
 
-AllocHolder* FUN_00c85750();
-void FUN_00c908c0(AllocatorIface* alloc, void* arr, unsigned int newCap, int elemSize);
+AllocHolder* bhkPCollisionObject_LoadBinary();
+void InitSetting_iMaxArrowsInQuiver(AllocatorIface* alloc, void* arr, unsigned int newCap, int elemSize);
 
 }  // namespace fnv_00e58cf0
 
 namespace fnv_00e58df0 {
 
 struct FUN_00e58df0_cls;
-void* __cdecl FUN_00c85750();
-void __cdecl FUN_00c908c0(void* allocator, FUN_00e58df0_cls* arr, int newCap, int elemSize);
+void* __cdecl bhkPCollisionObject_LoadBinary();
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* allocator, FUN_00e58df0_cls* arr, int newCap, int elemSize);
 
 struct FUN_00e58df0_cls {
     float* m_00;
@@ -957,7 +959,7 @@ struct CharBuffer {
     char* destination;
     unsigned capacity, length;
     void FUN_00cb1600(char*, unsigned);
-    CharBuffer* FUN_00cc01c0(const char*);
+    CharBuffer* hkOstream_OperatorShiftLeft_2(const char*);
     CharBuffer* WriteName(const void*);
     void FUN_00cc00e0();
 };
@@ -994,7 +996,7 @@ int ConfigTable::GetUnsignedValue(const char* name, bool reportMissing, unsigned
         CharBuffer buffer;
         unsigned text[128];
         buffer.FUN_00cb1600(reinterpret_cast<char*>(text), 512);
-        buffer.FUN_00cc01c0(str_010ecd20)->FUN_00cc01c0(name)->FUN_00cc01c0(str_010eccfc)->WriteName(this)->FUN_00cc01c0(str_010ecd0c);
+        buffer.hkOstream_OperatorShiftLeft_2(str_010ecd20)->hkOstream_OperatorShiftLeft_2(name)->hkOstream_OperatorShiftLeft_2(str_010eccfc)->WriteName(this)->hkOstream_OperatorShiftLeft_2(str_010ecd0c);
         DAT_01268360->report(1, 0xabbaab81u, reinterpret_cast<char*>(text), str_010eccc8, 90);
         buffer.FUN_00cc00e0();
     }
@@ -1022,14 +1024,14 @@ struct S_00e65ee0_Class {
     int unk08;
     int unk0c;
 
-    void __thiscall FUN_00e65ee0(int* buffer, int value);
+    void __thiscall hkpMoppFindAllVirtualMachine_queryOnTree(int* buffer, int value);
 };
 
-// Stores value in a local struct and calls FUN_00e65ee0 with a zeroed buffer and object->unk20.
+// Stores value in a local struct and calls hkpMoppFindAllVirtualMachine_queryOnTree with a zeroed buffer and object->unk20.
 // @fnv 0x00e5cfb0
 // pdb: hkMoppFindAllVirtualMachine_getAllKeys | hkpMoppMachine.obj | fnv360_0822_retail, objrun, medium
 // pdb params: code, primitives_out
-void __cdecl FUN_00e5cfb0(S_00e5cfb0_Object* object, int value)
+void __cdecl hkMoppFindAllVirtualMachine_getAllKeys(S_00e5cfb0_Object* object, int value)
 {
     S_00e65ee0_Class local;
     int buffer[2];
@@ -1038,7 +1040,7 @@ void __cdecl FUN_00e5cfb0(S_00e5cfb0_Object* object, int value)
     buffer[0] = 0;
     buffer[1] = 0;
 
-    local.FUN_00e65ee0(buffer, object->unk20);
+    local.hkpMoppFindAllVirtualMachine_queryOnTree(buffer, object->unk20);
 }
 
 namespace fnv_00e42960 {
@@ -1215,7 +1217,7 @@ struct ExtendedListeners {
     HkSmallArray<CListener*> second;
 
     static void* operator new(size_t sz) {
-        HolderStub* mgr = FUN_00c85750();
+        HolderStub* mgr = bhkPCollisionObject_LoadBinary();
         return ((AllocationHeap*)mgr->m_pAllocator)->Allocate(sz);
     }
 };
@@ -1247,7 +1249,7 @@ struct ActorEntry {
         return m_pExtendedListeners;
     }
 
-    void __thiscall FUN_00c9c670(CListener* el);
+    void __thiscall hkpEntity_removeEntityListener(CListener* el);
 };
 
 template <typename T>
@@ -1257,7 +1259,7 @@ struct HkArray {
     int m_iCapacityState;
 
     void ClearAndRelease() {
-        HolderStub* mgr = FUN_00c85750();
+        HolderStub* mgr = bhkPCollisionObject_LoadBinary();
         AllocationHeap* heap = (AllocationHeap*)mgr->m_pAllocator;
         int cap = m_iCapacityState;
         m_iElementCount = 0;
@@ -1301,13 +1303,13 @@ struct Entry { Ref* name; Ref* pClassInfo; unsigned char type; unsigned char fla
 struct Allocator {};
 struct Router { int a,b,c,d; Allocator* heap; Allocator& getHeap() {return *heap;} };
 int FUN_00e60cb0(unsigned char type,int count);
-extern "C" void FUN_00c908c0(Allocator*,void*,int,int);
+extern "C" void InitSetting_iMaxArrowsInQuiver(Allocator*,void*,int,int);
 struct String { void* value; void init() throw(); void assign(const char*) throw(); };
 struct ArrayBase {
  void* data; int size; int capacity;
  ArrayBase():data(0),size(0),capacity(0x80000000){}
  int getCapacity() const {return capacity & 0x3fffffff;}
- static void grow(Allocator& heap,ArrayBase* a,int n,int stride) { int cap=a->getCapacity(); if(cap<n) FUN_00c908c0(&heap,a,n<2*cap?2*cap:n,stride); }
+ static void grow(Allocator& heap,ArrayBase* a,int n,int stride) { int cap=a->getCapacity(); if(cap<n) InitSetting_iMaxArrowsInQuiver(&heap,a,n<2*cap?2*cap:n,stride); }
  void reserve(Allocator& heap,int n,int stride){grow(heap,this,n,stride);}
 };
 template<class T> struct Arr : ArrayBase {
@@ -1319,7 +1321,7 @@ struct Base { virtual void dummy(); unsigned short flags; short refs; Base(){ref
 
 struct ArrayAllocator;
 struct FloatArray;
-void FUN_00c908c0(ArrayAllocator* alloc, FloatArray* arr, int newCap, int elemSize);
+void InitSetting_iMaxArrowsInQuiver(ArrayAllocator* alloc, FloatArray* arr, int newCap, int elemSize);
 struct FloatArray {
     float* m_data;
     int m_iElementCount;
@@ -1330,7 +1332,7 @@ struct FloatArray {
         int cap = getCapacity();
         if (cap < n) {
             int c = 2 * cap;
-            FUN_00c908c0(&alloc, this, n < c ? c : n, 4);
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, n < c ? c : n, 4);
         }
     }
 };
@@ -1571,23 +1573,25 @@ struct GtrStand_ {
     int unk0c;
     int unk10;
     int unk14;
-    void* FUN_00e4af40();
+    void* hkpConvexTransformShape_getContainer();
 };
 // @fnv 0x00e4af40
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpConvexTransformShape::getContainer | hkpConvexTransformShape.obj | fnv360_0822_retail, objrun_open, low
-void* GtrStand_::FUN_00e4af40()
+void* GtrStand_::hkpConvexTransformShape_getContainer()
 {
     return &unk14;
 }
 
 struct HolderStub;
-HolderStub* __cdecl FUN_00c85750();
+HolderStub* __cdecl bhkPCollisionObject_LoadBinary();
 // @fnv 0x00e4e3f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkSPCollisionObject::LoadBinary | bhkSPCollisionObject.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-HolderStub* __cdecl FUN_00e4e3f0()
+HolderStub* __cdecl bhkSPCollisionObject_LoadBinary()
 {
-    return FUN_00c85750();
+    return bhkPCollisionObject_LoadBinary();
 }
 
 namespace fnv_00e53130 {
@@ -1604,9 +1608,10 @@ public:
 int GetUnsignedValue(const char*, bool, unsigned*);
 
 // @fnv 0x00e5c8a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkSPCollisionObject::LinkObject | bhkSPCollisionObject.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-int FUN_00e5c8a0(const char* p, bool b, unsigned* u)
+int bhkSPCollisionObject_LinkObject(const char* p, bool b, unsigned* u)
 {
     return GetUnsignedValue(p, b, u);
 }
@@ -1777,10 +1782,10 @@ struct MotorObject {
     __m128 vector30;
     float value40;
     float value44;
-    void FUN_00d2b260(void*, int);
-    MotorObject* FUN_00e444c0();
+    void hkpUnaryAction_Constructor(void*, int);
+    MotorObject* hkpReorientAction_Constructor();
 };
-// Zeroes value40, value44, vector20 and vector30, sets vtable to DAT_010e6834, calls FUN_00d2b260(0, 0) and returns this.
+// Zeroes value40, value44, vector20 and vector30, sets vtable to DAT_010e6834, calls hkpUnaryAction_Constructor(0, 0) and returns this.
 // @f3 0x00a73270
 static __forceinline void SetZero4(__m128* v)
 {
@@ -1793,9 +1798,9 @@ static __forceinline void SetZero4(__m128* v)
 
 // pdb: hkpReorientAction::hkpReorientAction | hkpReorientAction.obj | fnv360_0822_debug, caller_sim, high
 // pdb params: body, rotationAxis, upAxis, strength, damping
-MotorObject* MotorObject::FUN_00e444c0()
+MotorObject* MotorObject::hkpReorientAction_Constructor()
 {
-    FUN_00d2b260(0, 0);
+    hkpUnaryAction_Constructor(0, 0);
     value40 = 0.0f;
     value44 = 0.0f;
     vtable = &DAT_010e6834;
@@ -1855,7 +1860,7 @@ template<class T> struct EntityArray : HkArray<T> {
         return -1;
     }
     __forceinline void AddBack(const T& element) {
-        HolderStub* holder = FUN_00c85750();
+        HolderStub* holder = bhkPCollisionObject_LoadBinary();
         if (this->m_iElementCount == (this->m_iCapacityState & 0x3fffffff)) {
             ResizeAudioStream(holder->m_pAllocator, this, sizeof(T));
         }
@@ -1973,7 +1978,7 @@ struct IntegerHolder {
     IntegerHolder() {}
     IntegerHolder(const IntegerHolder& other) { FUN_00cb0bd0(&other); }
     void FUN_00cb0bd0(const IntegerHolder*);
-    void FUN_00cb0c00();
+    void ShadowLightShader_RecreateRendererData();
     void FUN_00cb0c30(const IntegerHolder*);
 };
 struct CopyEntry {
@@ -1981,12 +1986,12 @@ struct CopyEntry {
     IntegerHolder m_04;
     CopyEntry(const CopyEntry& other) { m_00 = other.m_00; m_04.FUN_00cb0bd0(&other.m_04); }
     CopyEntry& operator=(const CopyEntry& other) { m_00 = other.m_00; m_04.FUN_00cb0c30(&other.m_04); return *this; }
-    ~CopyEntry() { m_04.FUN_00cb0c00(); }
+    ~CopyEntry() { m_04.ShadowLightShader_RecreateRendererData(); }
 };
 inline void* operator new(unsigned int, void* p) { return p; }
 struct CopyAllocator { int m_00, m_04, m_08, m_0c; void* m_10; };
-CopyAllocator* __cdecl FUN_00c85750();
-void __cdecl FUN_00c908c0(void*, void*, int, int);
+CopyAllocator* __cdecl bhkPCollisionObject_LoadBinary();
+void __cdecl InitSetting_iMaxArrowsInQuiver(void*, void*, int, int);
 static __forceinline void destroyEntries(CopyEntry* p, int count) {
     for (int i = 0; i < count; ++i) p[i].~CopyEntry();
 }
@@ -2001,7 +2006,7 @@ struct CopyArray {
     int m_04;
     int m_08;
     __forceinline CopyArray(const CopyArray& src) : m_00(0), m_04(0), m_08(0x80000000) {
-        CopyAllocator* manager = FUN_00c85750();
+        CopyAllocator* manager = bhkPCollisionObject_LoadBinary();
         int oldSize = m_04;
         int newSize = src.m_04;
         void* allocator = manager->m_10;
@@ -2010,7 +2015,7 @@ struct CopyArray {
         if (capacity < newSize) {
             int grown = capacity * 2;
             if (newSize >= grown) grown = newSize;
-            FUN_00c908c0(allocator, this, grown, 8);
+            InitSetting_iMaxArrowsInQuiver(allocator, this, grown, 8);
         }
         destroyEntries(m_00 + newSize, oldSize - newSize);
         assignEntries(m_00, src.m_00, common);
@@ -2040,23 +2045,23 @@ struct ThresholdArray {
     int capacity;
     float* original;
     void SetSizeAndGrow(int count) {
-        HolderStub* mgr = FUN_00c85750();
+        HolderStub* mgr = bhkPCollisionObject_LoadBinary();
         E4AAA0Allocator* heap = (E4AAA0Allocator*)mgr->m_pAllocator;
         int current = capacity & 0x3fffffff;
         if (current < count) {
             int grown = 2 * current;
-            FUN_00c908c0(heap, this, count < grown ? grown : count, 4);
+            InitSetting_iMaxArrowsInQuiver(heap, this, count < grown ? grown : count, 4);
         }
         size = count;
     }
     void release() {
         float* saved = original;
         if (saved == data) size = 0;
-        FUN_00c85750()->unk00 = (int)saved;
+        bhkPCollisionObject_LoadBinary()->unk00 = (int)saved;
         ClearAndRelease();
     }
     void ClearAndRelease() {
-        HolderStub* mgr = FUN_00c85750();
+        HolderStub* mgr = bhkPCollisionObject_LoadBinary();
         ThresholdAllocator* heap = (ThresholdAllocator*)mgr->m_pAllocator;
         int cap = capacity;
         size = 0;
@@ -2098,7 +2103,7 @@ struct ChainArray {
     int m_capFlags;
 
     void Add(T const& value) {
-        HolderStub* mgr = FUN_00c85750();
+        HolderStub* mgr = bhkPCollisionObject_LoadBinary();
         if (m_iElementCount == (m_capFlags & 0x3fffffff))
             ResizeAudioStream(mgr->m_pAllocator, this, (int)sizeof(T));
         T* pSlot = &m_data[m_iElementCount];
@@ -2111,7 +2116,7 @@ struct ChainArray {
 void __cdecl ResizeAudioStream(void* pAllocator, void* pArray, int auiNewSize);
 
 // @f3 0x00a914e0
-void __cdecl FUN_00901f10(void* array, int sizeOfElement);
+void __cdecl hkArrayUtil__reserveMore(void* array, int sizeOfElement);
 // pdb: hkpConstraintChainUtil::getAdjointEntities | hkpConstraintChainUtil.obj | fnv360_0822_retail, call_gap, high
 // pdb params: allConstraints, entity, entitiesOut, constraintsOut
 // pdb: hkpConstraintChainUtil::getAdjointEntities | hkpConstraintChainUtil.obj | fnv360_0822_retail, call_gap, high (was: CollectConnectedNodesAndEdges)
@@ -2125,11 +2130,11 @@ void __cdecl hkpConstraintChainUtil_getAdjointEntities(ChainArray<void*>* src, v
         {
             void* other = (void*)((unsigned int)elem->m_link18 ^ (unsigned int)a ^ (unsigned int)node);
             if (outNodes->m_iElementCount == (outNodes->m_capFlags & 0x3fffffff))
-                FUN_00901f10(outNodes, 4);
+                hkArrayUtil__reserveMore(outNodes, 4);
             outNodes->m_data[outNodes->m_iElementCount] = other;
             ++outNodes->m_iElementCount;
             if (outEdges->m_iElementCount == (outEdges->m_capFlags & 0x3fffffff))
-                FUN_00901f10(outEdges, 4);
+                hkArrayUtil__reserveMore(outEdges, 4);
             outEdges->m_data[outEdges->m_iElementCount] = elem;
             ++outEdges->m_iElementCount;
         }
@@ -2247,7 +2252,7 @@ struct MarkHeap {
  template<class T> __forceinline void freeBuffer(T* p,int count) {Free(p,count*sizeof(T));}
 };
 struct MarkPolicy {
- __forceinline MarkHeap& get(void* owner) {HolderStub* h=FUN_00c85750();return *(MarkHeap*)h->m_pAllocator;}
+ __forceinline MarkHeap& get(void* owner) {HolderStub* h=bhkPCollisionObject_LoadBinary();return *(MarkHeap*)h->m_pAllocator;}
 };
 template<class T> struct MarkStorage {
  T* data; int size; int capacity;
@@ -2264,7 +2269,7 @@ template<class T> struct MarkArray:MarkStorage<T> {
   if(size>0) _fnv_zlib_memset(data,initial,size);
  }
  __forceinline void release() {
-  MarkHeap* heap=(MarkHeap*)FUN_00c85750()->m_pAllocator;
+  MarkHeap* heap=(MarkHeap*)bhkPCollisionObject_LoadBinary()->m_pAllocator;
   int cap=capacity;
   size=0;
   if((cap&0x80000000)==0) heap->Free(data,cap&0x3fffffff);
@@ -2297,22 +2302,22 @@ struct ElevationAllocator {
  virtual void ReportDiagnostic(); virtual void unused1(); virtual void unused2();
  virtual void* allocate(int* bytes); virtual void release(void* data,int bytes);
 };
-void __cdecl FUN_00c908c0(void* alloc, void* array,int count,int elementSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* alloc, void* array,int count,int elementSize);
 template<class T> struct ElevationArray {
  T* data; int count; int capacity;
  __forceinline T& operator[](int i) {return data[i];}
  __forceinline void allocate(int requested) {
-  ElevationAllocator* allocator=(ElevationAllocator*)FUN_00c85750()->m_pAllocator;
+  ElevationAllocator* allocator=(ElevationAllocator*)bhkPCollisionObject_LoadBinary()->m_pAllocator;
   T* ptr;
   if(requested) {int bytes=requested*sizeof(T);ptr=(T*)allocator->allocate(&bytes);requested=bytes/(int)sizeof(T);} else ptr=0;
   int flags=requested?requested:0x80000000;
   data=ptr;count=requested;capacity=flags;
  }
  __forceinline void reserve(int requested) {
-  HolderStub* h=FUN_00c85750();
+  HolderStub* h=bhkPCollisionObject_LoadBinary();
   void* allocator=h->m_pAllocator;
   int cap=capacity&0x3fffffff;
-  if(cap<requested) {int doubled=cap*2;FUN_00c908c0(allocator,this,requested<doubled?doubled:requested,sizeof(T));}
+  if(cap<requested) {int doubled=cap*2;InitSetting_iMaxArrowsInQuiver(allocator,this,requested<doubled?doubled:requested,sizeof(T));}
  }
  __forceinline void resize(int requested) {
   reserve(requested);
@@ -2322,7 +2327,7 @@ template<class T> struct ElevationArray {
   count=requested;
  }
  __forceinline void free() {
-  HolderStub* h=FUN_00c85750();
+  HolderStub* h=bhkPCollisionObject_LoadBinary();
   ElevationAllocator* allocator=(ElevationAllocator*)h->m_pAllocator;
   int cap=capacity;
   count=0;
@@ -2403,7 +2408,7 @@ __forceinline void FloatVector::reserve(MemoryAllocator& heap, int wanted) {
 
         const int newCapacity = wanted < doubled ? doubled : wanted;
 
-        FUN_00c908c0((E4AAA0Allocator*)alloc, vec, newCapacity, 4);
+        InitSetting_iMaxArrowsInQuiver((E4AAA0Allocator*)alloc, vec, newCapacity, 4);
 
     }
 
@@ -2420,7 +2425,7 @@ __forceinline void VertexVector::reserve(MemoryAllocator& heap, int wanted) {
 
         const int newCapacity = wanted < doubled ? doubled : wanted;
 
-        FUN_00c908c0((E4AAA0Allocator*)alloc, vec, newCapacity, 16);
+        InitSetting_iMaxArrowsInQuiver((E4AAA0Allocator*)alloc, vec, newCapacity, 16);
 
     }
 
@@ -2451,12 +2456,12 @@ struct Se5b160_Router {
     int unk00; int unk04; int unk08; int unk0c;
     Se5b160_Heap* m_pStreamAllocator;
     Se5b160_Heap& heap() { return *m_pStreamAllocator; }
-    static Se5b160_Router& GetMonitorStream() { return *reinterpret_cast<Se5b160_Router*>(FUN_00c85750()); }
+    static Se5b160_Router& GetMonitorStream() { return *reinterpret_cast<Se5b160_Router*>(bhkPCollisionObject_LoadBinary()); }
 };
 struct Se5b160_Motor { void FUN_00c90510(); };
 struct Se5b160_RefObj {
     virtual ~Se5b160_RefObj();
-    static Se5b160_Heap& heap() { return reinterpret_cast<Se5b160_Router*>(FUN_00c85750())->heap(); }
+    static Se5b160_Heap& heap() { return reinterpret_cast<Se5b160_Router*>(bhkPCollisionObject_LoadBinary())->heap(); }
     unsigned short m_usAllocationSize;
     unsigned short m_iObjectReferenceCount;
     static void* operator new(unsigned int nbytes) {
@@ -2487,7 +2492,7 @@ struct Se5b160_RagdollAtoms {
     Se5b160_Motor* motor0;
     Se5b160_Motor* motor1;
     Se5b160_Motor* motor2;
-    void FUN_00d85ba0(const Se5b160_RagdollAtoms* source);
+    void hkpRagdollConstraintData_Atoms_OperatorAssign(const Se5b160_RagdollAtoms* source);
 };
 static void FUN_00e5b110(const Se5b160_HingeAtoms* source, Se5b160_HingeAtoms* destination) {
     destination->CopyStateFrom(source);
@@ -2495,7 +2500,7 @@ static void FUN_00e5b110(const Se5b160_HingeAtoms* source, Se5b160_HingeAtoms* d
     if (m) m->FUN_00c90510();
 }
 static void FUN_00e5b130(const Se5b160_RagdollAtoms* source, Se5b160_RagdollAtoms* destination) {
-    destination->FUN_00d85ba0(source);
+    destination->hkpRagdollConstraintData_Atoms_OperatorAssign(source);
     Se5b160_Motor** motor = &destination->motor0;
     for (int i = 0; i < 3; ++i, ++motor) {
         if (*motor) (*motor)->FUN_00c90510();
@@ -2584,14 +2589,14 @@ struct Pc_HingeData : Pc_Data {
     int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc;
     Pc_HingeData() throw();
     void SetReferencedObject(Se5b160_Motor* motor);
-    void FUN_00cb8fe0(void* info, bool enabled);
+    void hkpLimitedHingeConstraintData_setMotorActive(void* info, bool enabled);
 };
 struct Pc_RagdollData : Pc_Data {
     Se5b160_RagdollAtoms m_kBridgeAtoms;
     int unkec; int unkf0; int unkf4; int unkf8; int unkfc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c;
     Pc_RagdollData() throw();
     void FUN_00cdea70(Se5b160_Motor* motor);
-    void FUN_00cdeab0(Se5b160_Motor* motor);
+    void hkpRagdollConstraintData_setPlaneMotor(Se5b160_Motor* motor);
     void FUN_00cdea90(Se5b160_Motor* motor);
     void SetFlagAndClearFloats(void* info, bool enabled);
 };
@@ -2637,7 +2642,7 @@ Se5b160_Instance* __cdecl hkpConstraintUtils_convertToPowered(const Se5b160_Inst
         Pc_HingeData* newData = new Pc_HingeData();
         newData->m_kBridgeAtoms.CopyStateFrom(&oldData->m_kBridgeAtoms);
         newData->SetReferencedObject(motor);
-        newData->FUN_00cb8fe0(0, enableMotors);
+        newData->hkpLimitedHingeConstraintData_setMotorActive(0, enableMotors);
         newConstraint = new Pc_Instance(entityA, entityB, newData, originalConstraint->getPriority());
         newData->removeReference();
         newConstraint->setName(originalConstraint->getName());
@@ -2646,9 +2651,9 @@ Se5b160_Instance* __cdecl hkpConstraintUtils_convertToPowered(const Se5b160_Inst
     case S5b160_RAGDOLL: {
         Pc_RagdollData* oldData = static_cast<Pc_RagdollData*>(constraintData);
         Pc_RagdollData* newData = new Pc_RagdollData();
-        newData->m_kBridgeAtoms.FUN_00d85ba0(&oldData->m_kBridgeAtoms);
+        newData->m_kBridgeAtoms.hkpRagdollConstraintData_Atoms_OperatorAssign(&oldData->m_kBridgeAtoms);
         newData->FUN_00cdea70(motor);
-        newData->FUN_00cdeab0(motor);
+        newData->hkpRagdollConstraintData_setPlaneMotor(motor);
         newData->FUN_00cdea90(motor);
         newData->SetFlagAndClearFloats(0, enableMotors);
         newConstraint = new Pc_Instance(entityA, entityB, newData, originalConstraint->getPriority());
@@ -2661,7 +2666,7 @@ Se5b160_Instance* __cdecl hkpConstraintUtils_convertToPowered(const Se5b160_Inst
             int buf[128];
             CharBuffer ostr;
             ostr.FUN_00cb1600(reinterpret_cast<char*>(buf), sizeof(buf));
-            ostr.FUN_00cc01c0("Cannot convert constraint \"")->FUN_00cc01c0(originalConstraint->getName())->FUN_00cc01c0("\" to a powered constraint.");
+            ostr.hkOstream_OperatorShiftLeft_2("Cannot convert constraint \"")->hkOstream_OperatorShiftLeft_2(originalConstraint->getName())->hkOstream_OperatorShiftLeft_2("\" to a powered constraint.");
             DAT_01268360->report(1, 0xabba1b34, reinterpret_cast<char*>(buf), ".\\Constraint\\Bilateral\\hkpConstraintUtils.cpp", 87);
             ostr.FUN_00cc00e0();
         }
@@ -2669,7 +2674,7 @@ Se5b160_Instance* __cdecl hkpConstraintUtils_convertToPowered(const Se5b160_Inst
             int buf[128];
             CharBuffer ostr;
             ostr.FUN_00cb1600(reinterpret_cast<char*>(buf), sizeof(buf));
-            ostr.FUN_00cc01c0("Only limited hinges and ragdoll constraints can be powered.");
+            ostr.hkOstream_OperatorShiftLeft_2("Only limited hinges and ragdoll constraints can be powered.");
             DAT_01268360->report(1, 0xabba1b34, reinterpret_cast<char*>(buf), ".\\Constraint\\Bilateral\\hkpConstraintUtils.cpp", 88);
             ostr.FUN_00cc00e0();
         }
@@ -2733,10 +2738,10 @@ struct E5B130Object {
     int unkc8;
     int unkcc;
     Ref* items[3];
-    void FUN_00d85ba0(int finishFlags);
+    void hkpRagdollConstraintData_Atoms_OperatorAssign(int finishFlags);
 };
 
-// Calls FUN_00d85ba0 with finishFlags, then iterates the three item pointers and calls FUN_00c90510 on each non-null item.
+// Calls hkpRagdollConstraintData_Atoms_OperatorAssign with finishFlags, then iterates the three item pointers and calls FUN_00c90510 on each non-null item.
 // @f3 0x00615e50
 // Candidate for 0x00615e50.
 // The matching body (member FUN_00615e50) is the byte-exact function.
@@ -2748,7 +2753,7 @@ namespace terrain_615e50 {
 
 struct Heap
 {
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 
 extern Heap DAT_01090a78;
@@ -2792,7 +2797,7 @@ void Node::FUN_00615e50()
     if (owned && ownsPayload)
     {
         owned->FUN_00614f90();
-        DAT_01090a78.FUN_0086ba60(owned);
+        DAT_01090a78.MemoryManager_Deallocate(owned);
         payload = 0;
     }
 
@@ -2873,7 +2878,7 @@ struct S00e58310_Router {
 
 __forceinline S00e58310_Router& S00e58310_Router::GetMonitorStream()
 {
-    return *(S00e58310_Router*)FUN_00c85750();
+    return *(S00e58310_Router*)bhkPCollisionObject_LoadBinary();
 }
 
 struct S00e58310_HeapAllocator {
@@ -2965,7 +2970,7 @@ struct CurveHeap {
  template<class T> __forceinline void freeItems(T* ptr,int n) {release(ptr,n*(int)sizeof(T));}
 };
 struct CurvePolicy {
- __forceinline CurveHeap& get(void*) {return *static_cast<CurveHeap*>(FUN_00c85750()->m_pAllocator);}
+ __forceinline CurveHeap& get(void*) {return *static_cast<CurveHeap*>(bhkPCollisionObject_LoadBinary()->m_pAllocator);}
 };
 __forceinline void initializeItems(float*,int) {}
 __forceinline void initializeItems(CurvePoint* ptr,int n) {for(int i=0;i<n;++i) new(ptr+i) CurvePoint;}
@@ -2985,13 +2990,13 @@ template<class T> struct FitOwnedArrayBase {
 template<class T> struct FitOwnedArray:FitOwnedArrayBase<T> {
  __forceinline FitOwnedArray() throw() {}
  __forceinline FitOwnedArray(int n) throw() {
-  HolderStub* holder=FUN_00c85750(); CurveHeap* heap=static_cast<CurveHeap*>(holder->m_pAllocator);
+  HolderStub* holder=bhkPCollisionObject_LoadBinary(); CurveHeap* heap=static_cast<CurveHeap*>(holder->m_pAllocator);
   T* p=n?heap->allocateItems<T>(n):0;
   int cap=n?n:0x80000000;
   set(p,n,cap);
   initializeItems(data,n);
  }
- __forceinline ~FitOwnedArray() throw() {HolderStub* holder=FUN_00c85750(); CurveHeap* heap=static_cast<CurveHeap*>(holder->m_pAllocator);
+ __forceinline ~FitOwnedArray() throw() {HolderStub* holder=bhkPCollisionObject_LoadBinary(); CurveHeap* heap=static_cast<CurveHeap*>(holder->m_pAllocator);
   int cap=capacity; size=0;
   if(!(cap&0x80000000)) heap->freeItems<T>(data,cap&0x3fffffff);
   data=0;capacity=0x80000000;}
@@ -3210,7 +3215,7 @@ struct AllocatorHolder {
     Allocator* m_pHeapAllocator;
 };
 
-AllocatorHolder* FUN_00c85750();
+AllocatorHolder* bhkPCollisionObject_LoadBinary();
 void ResizeAudioStream(Allocator* pkAllocator, void* apvArray, unsigned int uiStride);
 void __fastcall FUN_00c90510(void* pvObject);
 
@@ -3221,7 +3226,7 @@ template <class T> struct ObjectArray {
 
     void PushBack(const T& kElement)
     {
-        AllocatorHolder* pkHolder = FUN_00c85750();
+        AllocatorHolder* pkHolder = bhkPCollisionObject_LoadBinary();
         if (m_uiLogicalSize == (m_iCapacityAndFlags & 0x3fffffff))
             ResizeAudioStream(pkHolder->m_pHeapAllocator, this, sizeof(T));
         new (&m_pData[m_uiLogicalSize], S00e49e00_Slot()) T(kElement);

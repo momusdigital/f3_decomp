@@ -31,8 +31,9 @@ struct FUN_00cb0a70
 extern int DAT_010c9314;
 
 // @fnv 0x00e02780
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: finishLoadedObjecthkpPhysicsData | hkpPhysicsDataClass.obj | fnv360_0822_retail, objrun_open, low
-void FUN_00e02780(void* apObject)
+void finishLoadedObjecthkpPhysicsData(void* apObject)
 {
     if (apObject)
     {
@@ -158,7 +159,7 @@ struct Entry1080 {
     int unk20;
     unsigned char unk24, flag25;
 };
-struct Queue1080 { void FUN_006c83c0(bool enabled); Entry1080* FUN_006c7ea0(); void FUN_006c7e80(); };
+struct Queue1080 { void MenuTopicManager_FirstTopic(bool enabled); Entry1080* FUN_006c7ea0(); void FUN_006c7e80(); };
 struct Manager1080 {
     int unk00;
     int unk04;
@@ -192,10 +193,10 @@ struct Manager1080 {
 };
 extern Manager1080* DAT_01076138;
 // pdb: DialogMenu::DebugResetSaidOnceFlags | DialogMenu.obj | fnv360_0822_retail, call_seq, medium
-void __cdecl FUN_00e00c90(void* unused, int unused2) {
+void __cdecl DialogMenu_DebugResetSaidOnceFlags(void* unused, int unused2) {
     if (DAT_01076138) {
         Queue1080* queue = DAT_01076138->queue70;
-        queue->FUN_006c83c0(true);
+        queue->MenuTopicManager_FirstTopic(true);
         Entry1080* entry = queue->FUN_006c7ea0();
         while (entry) {
             entry->flag25 = 1;
@@ -293,7 +294,7 @@ class FUN_00e0bf30_full
     int unk024;
     struct Storage807
     {
-        void __thiscall FUN_0040ff30(int value);
+        void __thiscall ExtraDataList_SetOwnership(int value);
     } storage;
 };
 
@@ -302,7 +303,7 @@ class FUN_00e0bf30_full
 FUN_00e0bf30_s* __thiscall FUN_00e0bf30_s::FUN_00e0bf30(int v)
 {
     FUN_00e0bf30_full* f = (FUN_00e0bf30_full*)this;
-    f->storage.FUN_0040ff30(v);
+    f->storage.ExtraDataList_SetOwnership(v);
     return f->v48(8);
 }
 
@@ -518,10 +519,10 @@ struct S_00e00830_Router
 struct S_00e00830_Ref
 {
     void* m_ptr;
-    void FUN_00cb0c00() throw();
+    void ShadowLightShader_RecreateRendererData() throw();
     ~S_00e00830_Ref() throw()
     {
-        FUN_00cb0c00();
+        ShadowLightShader_RecreateRendererData();
     }
 };
 
@@ -709,10 +710,10 @@ namespace fnv_00e01750 {
 struct S_Handle
 {
     int unk0;
-    void FUN_00cb0c00();
+    void ShadowLightShader_RecreateRendererData();
     ~S_Handle() throw()
     {
-        FUN_00cb0c00();
+        ShadowLightShader_RecreateRendererData();
     }
 };
 struct S_Alloc
@@ -864,7 +865,7 @@ S_00e01b30_Router* __cdecl FUN_00c85750() throw();
 struct S_00e01b30_Elem4
 {
     int unk00;
-    void __thiscall FUN_00cb0c00() throw();
+    void __thiscall ShadowLightShader_RecreateRendererData() throw();
 };
 struct S_00e01b30_Elem64
 {
@@ -900,7 +901,7 @@ template <class T> struct S_00e01b30_Array
         T* p = m_data;
         for (int i = 0; i < n; i++)
         {
-            p->FUN_00cb0c00();
+            p->ShadowLightShader_RecreateRendererData();
             ++p;
         }
         m_iElementCount = 0;
@@ -1481,7 +1482,7 @@ class hkDerivedE00 : public hkMidE00
 };
 // If pvObject is non-null, placement-constructs an hkDerivedE00 at that address using iFinishing as the finish-loaded flag.
 // @f3 0x00a081d0
-// Proposed name (inferred, medium confidence): getVtablehkpPointToPathConstraintData
+// name: inferred, medium confidence: getVtablehkpPointToPathConstraintData
 namespace f3m_00a081d0 {
 struct FinishFlag_a081d0
 {
@@ -1516,7 +1517,7 @@ class Object_a081d0 : public RefObject_a081d0
     __declspec(align(16)) float m_vectors[9][4];
 };
 
-void* __cdecl FUN_00a081d0()
+void* __cdecl getVtablehkpPointToPathConstraintData()
 {
     union
     {
@@ -1579,13 +1580,13 @@ public:
     LocalHandlerMap();
     ~LocalHandlerMap() throw();
 };
-void FUN_009b2df0(BE04D90Object* object, LocalHandlerMap* map, int argument) throw();
+void hkClass_updateMetadataInplace(BE04D90Object* object, LocalHandlerMap* map, int argument) throw();
 // pdb: hkClass::updateMetadataInplace | hkClassUpdate.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: c, sourceVersion
 void ProcessObjectArray(BE04D90Object** objects, int argument) {
     LocalHandlerMap map;
     for (int i = 0; objects[i]; ++i)
-        FUN_009b2df0(objects[i], &map, argument);
+        hkClass_updateMetadataInplace(objects[i], &map, argument);
 }
 
 
@@ -3091,15 +3092,15 @@ void FUN_00e06010(void*);
 void ProcessListBlocks(Context**, void*);
 // Dispatches input handling by input->type and reverse, selects a payload, then applies the operation from the context entry key to that payload.
 // @f3 0x00a858e0
-extern int __cdecl FUN_00a4cba0(unsigned int);
+extern int __cdecl hkpSaveContactPointsUtil_getSerializedAgentType_2(unsigned int);
 extern void __cdecl FUN_00a85690(Input*);
-extern void __cdecl FUN_00a856c0(Input*);
+extern void __cdecl hkpSaveContactPointsEndianUtil_swapEndianType(Input*);
 extern void __cdecl FUN_00a85720(Input*);
-extern void __cdecl FUN_00a85760(Payload*);
-extern void __cdecl FUN_00a857d0(Payload*);
+extern void __cdecl hkpSaveContactPointsEndianUtil_swapEndianType_2(Payload*);
+extern void __cdecl hkpSaveContactPointsEndianUtil_swapEndianType_3(Payload*);
 extern void __cdecl FUN_00a85850(Payload*);
 extern void __cdecl FUN_00a85880(Payload*);
-extern void __cdecl FUN_00a85a30(Context**, void*);
+extern void __cdecl hkpSaveContactPointsEndianUtil_swapEndianTypeIn1nTrack(Context**, void*);
 // pdb: hkpSaveContactPointsEndianUtil::swapEndianTypeInEntry | hkpSaveContactPointsEndianUtil.obj | fnv360_0822_retail, call_seq, high
 // pdb params: input, entry, serializedTrack, isNnEntry, sizeOfThisEntryOut, trackUsedOut
 void ProcessInput(Context** context, Input* input, void* argument, bool reverse, int* type, bool* changed)
@@ -3109,7 +3110,7 @@ void ProcessInput(Context** context, Input* input, void* argument, bool reverse,
     switch (input->type) {
     case 4: case 5: case 6:
         if (reverse) { payload = &input->c; FUN_00a85690(input); }
-        else { payload = &input->b; FUN_00a856c0(input); }
+        else { payload = &input->b; hkpSaveContactPointsEndianUtil_swapEndianType(input); }
         break;
     case 2: case 3:
         if (reverse) payload = &input->b;
@@ -3121,15 +3122,15 @@ void ProcessInput(Context** context, Input* input, void* argument, bool reverse,
     default: return;
     }
     unsigned int key = (*context)->entries[input->selector].key;
-    int kind = FUN_00a4cba0(key);
+    int kind = hkpSaveContactPointsUtil_getSerializedAgentType_2(key);
     *type = input->component;
     switch (kind) {
-    case 1: FUN_00a85760(payload); break;
-    case 2: FUN_00a857d0(payload); break;
+    case 1: hkpSaveContactPointsEndianUtil_swapEndianType_2(payload); break;
+    case 2: hkpSaveContactPointsEndianUtil_swapEndianType_3(payload); break;
     case 3: case 4: FUN_00a85850(payload); FUN_00a85880((Payload*)((char*)payload + 12)); break;
-    case 5: if (payload->z3 & 0x20) { FUN_00a85850(payload); FUN_00a85880((Payload*)((char*)payload + 12)); } else { FUN_00a85a30(context, argument); *changed = true; } break;
+    case 5: if (payload->z3 & 0x20) { FUN_00a85850(payload); FUN_00a85880((Payload*)((char*)payload + 12)); } else { hkpSaveContactPointsEndianUtil_swapEndianTypeIn1nTrack(context, argument); *changed = true; } break;
     case 6: case 7: case 8:
-        FUN_00a85a30(context, argument);
+        hkpSaveContactPointsEndianUtil_swapEndianTypeIn1nTrack(context, argument);
         *changed = true;
         break;
     }
@@ -4326,7 +4327,7 @@ struct ExpListOrig
 };
 int __cdecl FUN_00a80b80(const char* stream, int* cursor);
 char* __cdecl FUN_00a809e0(const char* stream, int* cursor);
-void __cdecl FUN_00901f10(ExpListOrig* list, int count);
+void __cdecl hkArrayUtil__reserveMore(ExpListOrig* list, int count);
 
 void ExportSection::ReadRecords(const void* base, ExportList<ExportRecord, ExportAlloc>& out) const
 {
@@ -4339,7 +4340,7 @@ void ExportSection::ReadRecords(const void* base, ExportList<ExportRecord, Expor
             break;
         const char* label = reinterpret_cast<const char*>(FUN_00a809e0(stream, &cursor));
         if (list->size == (list->capacity & 0x3fffffff))
-            FUN_00901f10(list, 8);
+            hkArrayUtil__reserveMore(list, 8);
         ExportRecord& entry = list->data[list->size++];
         entry.name = label;
         entry.object = const_cast<char*>(static_cast<const char*>(base)) + iOffset;
@@ -4379,7 +4380,7 @@ struct PtrMap
     void EnsureCapacity(Allocator& allocator, int count);
     void FUN_00cb1870(Allocator& allocator, unsigned int key, unsigned int value);
     unsigned int LookupHashEntry(unsigned int key, unsigned int defaultValue);
-    void FUN_00cb1fb0(unsigned int key);
+    void hkMapBase_remove(unsigned int key);
     void ProcessArgument(Allocator& allocator);
     void FUN_00a29680();
     __forceinline void insert(unsigned int key, unsigned int value)
@@ -4392,7 +4393,7 @@ struct PtrMap
     }
     __forceinline void remove(unsigned int key)
     {
-        FUN_00cb1fb0(key);
+        hkMapBase_remove(key);
     }
 };
 

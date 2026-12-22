@@ -66,13 +66,13 @@ struct FUN_00d0b280_cls
     int unk04;
     int unk08;
     float unk0c;
-    void FUN_00d0b280(float* first, float* second);
+    void hkpDefaultWorldMaintenanceMgr_performMaintenance(float* first, float* second);
     void hkpDefaultWorldMaintenanceMgr_resetWorldTime(float* first, float* second);
 };
 // Writes trace entries, calls hkpWorldOperationUtil_splitSimulationIslands(first), and if *second >= unk0c calls hkpDefaultWorldMaintenanceMgr_resetWorldTime(first, second) between further trace entries.
 // @fnv 0x00d0b280
-// Proposed name (inferred, medium confidence): hkpDefaultWorldMaintenanceMgr::performMaintenance
-void FUN_00d0b280_cls::FUN_00d0b280(float* first, float* second)
+// name: inferred, medium confidence: hkpDefaultWorldMaintenanceMgr::performMaintenance
+void FUN_00d0b280_cls::hkpDefaultWorldMaintenanceMgr_performMaintenance(float* first, float* second)
 {
     HK_TIMER_BEGIN_LIST("Maintenance", "Split");
     hkpWorldOperationUtil_splitSimulationIslands(first);
@@ -590,7 +590,7 @@ struct F3Entity
     int unk128;
     float m_uiCommandId;
 };
-void __cdecl FUN_009445e0(hkpSimulationIsland* island, float oldTime, float newTime, CollisionAgentContext* input);
+void __cdecl hkpWorldAgentUtil_warpTime_2(hkpSimulationIsland* island, float oldTime, float newTime, CollisionAgentContext* input);
 // pdb: hkpDefaultWorldMaintenanceMgr::resetWorldTime | hkpDefaultWorldMaintenanceMgr.obj | fnv360_0822_retail, call_seq + bridge(call_seq|call_seq) + skyrim(call_seq), high
 void TimeRebaser::hkpDefaultWorldMaintenanceMgr_resetWorldTime(hkpWorld* world, hkStepInfo& stepInfo)
 {
@@ -619,7 +619,7 @@ void TimeRebaser::hkpDefaultWorldMaintenanceMgr_resetWorldTime(hkpWorld* world, 
         {
             ((F3Entity*)island->m_kActorEntries[iActor])->m_uiCommandId += shift;
         }
-        FUN_009445e0(island, stepInfo.m_fEndTime, fo3World->m_pStepInfo.m_fEndTime, fo3World->m_pCollisionInput);
+        hkpWorldAgentUtil_warpTime_2(island, stepInfo.m_fEndTime, fo3World->m_pStepInfo.m_fEndTime, fo3World->m_pCollisionInput);
     }
 
     fo3World->m_pSimulation->shiftTime(shift);

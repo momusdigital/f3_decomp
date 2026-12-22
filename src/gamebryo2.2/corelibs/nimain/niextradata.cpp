@@ -81,12 +81,12 @@ struct FakeStream
 struct MyOwner : public NiObject
 {
     int _08;
-    bool FUN_00a7b290(NiStream&);
+    bool NiExtraData_RegisterStreamables(NiStream&);
 };
 // @fnv 0x00a7b290
 // pdb: NiExtraData::RegisterStreamables | NiExtraData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kStream
-bool MyOwner::FUN_00a7b290(NiStream& kStream)
+bool MyOwner::NiExtraData_RegisterStreamables(NiStream& kStream)
 {
     if (!((NiObjectBase*)this)->NiObjectBase::RegisterStreamables(&kStream))
         return false;
@@ -106,7 +106,7 @@ struct CloningProcess
 typedef char _sizecheck_NiCloningProcess[sizeof(CloningProcess) == 16 ? 1 : -1];
 struct FUN_00a7b330_shell : public NiBinaryExtraData
 {
-    void FUN_00a7b330(NiBinaryExtraData*, CloningProcess*);
+    void NiExtraData_CopyMembers(NiBinaryExtraData*, CloningProcess*);
 };
 
 struct FUN_00a5d450_holder
@@ -114,8 +114,8 @@ struct FUN_00a5d450_holder
     void __thiscall CreateVertexBufferSet(NiBinaryExtraData*, CloningProcess*);
 };
 // @fnv 0x00a7b330
-// Proposed name (inferred, medium confidence): NiExtraData::CopyMembers
-void FUN_00a7b330_shell::FUN_00a7b330(NiBinaryExtraData* pkDest, CloningProcess* kCloning)
+// name: inferred, medium confidence: NiExtraData::CopyMembers
+void FUN_00a7b330_shell::NiExtraData_CopyMembers(NiBinaryExtraData* pkDest, CloningProcess* kCloning)
 {
     ((FUN_00a5d450_holder*)this)->CreateVertexBufferSet(pkDest, kCloning);
     char* src = *(char**)((char*)this + 8);
@@ -144,8 +144,8 @@ inline void* __cdecl operator new(unsigned int, void* p)
 }
 // Allocates a 12-byte NiExtraData, constructs it, sets its vtable and copies a stored int into offset 8, returning the object or null.
 // @fnv 0x00a7b380
-// Proposed name (inferred, medium confidence): NiExtraData::CreateObject
-NiExtraData* FUN_00a7b380()
+// name: inferred, medium confidence: NiExtraData::CreateObject
+NiExtraData* NiExtraData_CreateObject()
 {
     NiExtraData* p = (NiExtraData*)BSFadeNode::operator new(12);
     if (p)
@@ -193,13 +193,13 @@ struct NiRefObject
 
 struct FUN_00a7b300_shell : public NiRefObject
 {
-    void __thiscall FUN_00a7b300();
+    void __thiscall NiExtraData_Destructor();
 };
 
 // Restores the NiExtraData vtable, releases the reference-counted object at offset 8 if not the empty sentinel, then calls the NiRefObject destructor.
 // @fnv 0x00a7b300
 // pdb: NiExtraData::~NiExtraData | NiExtraData.obj | fnv360_0822_retail, call_seq, high
-void FUN_00a7b300_shell::FUN_00a7b300()
+void FUN_00a7b300_shell::NiExtraData_Destructor()
 {
     *reinterpret_cast<void* volatile*>(this) = kVtbl_NiExtraData;
 
@@ -242,14 +242,14 @@ class NiObject_00a7b3d0
     unsigned int _08;
 
     unsigned char __thiscall IsSameAs(NiObject_00a7b3d0* object);
-    unsigned char __thiscall FUN_00a7b3d0(NiObject_00a7b3d0* object);
+    unsigned char __thiscall NiExtraData_IsEqual(NiObject_00a7b3d0* object);
 };
 
 // Returns 0 if IsSameAs fails; otherwise returns whether _08 equals object->_08.
 // @fnv 0x00a7b3d0
 // pdb: NiExtraData::IsEqual | NiExtraData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pObject
-unsigned char __thiscall NiObject_00a7b3d0::FUN_00a7b3d0(NiObject_00a7b3d0* object)
+unsigned char __thiscall NiObject_00a7b3d0::NiExtraData_IsEqual(NiObject_00a7b3d0* object)
 {
     if (!IsSameAs(object))
         return 0;
@@ -260,7 +260,7 @@ unsigned char __thiscall NiObject_00a7b3d0::FUN_00a7b3d0(NiObject_00a7b3d0* obje
 extern void* _EmptyFS;
 extern void* kVtbl_NiExtraData[];
 extern "C" void _ReadWriteBarrier(void);
-void __cdecl FUN_00aa1460(void* ptr, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* ptr, unsigned int size);
 
 struct Cls
 {
@@ -286,7 +286,7 @@ Cls* Cls::DestroyExtraData(unsigned char acFlags)
     FUN_00a5d3d0();
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0xc);
+        NiMemObject_OperatorDelete(this, 0xc);
     }
     return this;
 }
@@ -308,7 +308,7 @@ struct StrArr
 };
 extern const char* const g_01270908_arg1;
 extern const char DAT_01097790[];
-extern "C" char* FUN_00a7d330(const char*);
+extern "C" char* NiGetViewerString_2(const char*);
 char* FUN_00a7d5e0(const char*, const char*);
 struct ExtraDataStrings
 {
@@ -319,13 +319,13 @@ struct ExtraDataStrings
     {
         return name;
     }
-    void FUN_00a7b580(StrArr* strings);
+    void NiExtraData_GetViewerStrings(StrArr* strings);
 };
 // @fnv 0x00a7b580
 // pdb: NiExtraData::GetViewerStrings | NiExtraData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkStrings
-void ExtraDataStrings::FUN_00a7b580(StrArr* strings)
+void ExtraDataStrings::NiExtraData_GetViewerStrings(StrArr* strings)
 {
-    strings->Add(FUN_00a7d330(g_01270908_arg1));
+    strings->Add(NiGetViewerString_2(g_01270908_arg1));
     strings->Add(FUN_00a7d5e0(DAT_01097790, GetName()));
 }

@@ -10,26 +10,26 @@ namespace f3m_006d1320 {
 struct Buffer446 {
     unsigned int unk00, unk04, unk08, unk0C;
     void FUN_006e05d0();
-    void FUN_006e05f0();
+    void BGSLoadGameBuffer_Destructor();
     Buffer446() { FUN_006e05d0(); }
-    ~Buffer446() { FUN_006e05f0(); }
+    ~Buffer446() { BGSLoadGameBuffer_Destructor(); }
 };
 
-extern "C" void __cdecl FUN_006cd570(const char* fmt, ...);
-void __cdecl FUN_0061a520(Buffer446* buffer);
-void __cdecl FUN_006c3130(Buffer446* buffer);
+extern "C" void __cdecl BGSSaveLoadGame_SaveGameWarning(const char* fmt, ...);
+void __cdecl Interface_FinishLoadGame(Buffer446* buffer);
+void __cdecl FalloutRadio_FinishLoadGame(Buffer446* buffer);
 struct Sub436500 {
-    void FUN_00436500(Buffer446* buffer);
+    void TES_FinishLoadGame(Buffer446* buffer);
 };
 extern Sub436500* DAT_0107a0d8;
 struct Sub7a7ba0 {
-    void FUN_007a7ba0(Buffer446* buffer);
+    void CombatManager_FinishLoadGame(Buffer446* buffer);
 };
 extern Sub7a7ba0* DAT_0108c988;
 
 // pdb: BGSSaveLoadGlobalData::FinishLoadGlobalDataRange | BGSSaveLoadGlobalData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aiStart, aiEnd
-bool __cdecl FUN_006d1320(unsigned int type, Buffer446* buffer)
+bool __cdecl BGSSaveLoadGlobalData_FinishLoadGlobalDataRange(unsigned int type, Buffer446* buffer)
 {
     switch (type) {
     case 0:
@@ -37,17 +37,17 @@ bool __cdecl FUN_006d1320(unsigned int type, Buffer446* buffer)
     case 1:
         return false;
     case 2:
-        DAT_0107a0d8->FUN_00436500(buffer);
+        DAT_0107a0d8->TES_FinishLoadGame(buffer);
         return true;
     case 3:
         return false;
     case 4:
         return false;
     case 5:
-        DAT_0108c988->FUN_007a7ba0(buffer);
+        DAT_0108c988->CombatManager_FinishLoadGame(buffer);
         return true;
     case 6:
-        FUN_0061a520(buffer);
+        Interface_FinishLoadGame(buffer);
         return true;
     case 7:
         return false;
@@ -56,14 +56,14 @@ bool __cdecl FUN_006d1320(unsigned int type, Buffer446* buffer)
     case 9:
         return false;
     case 10:
-        FUN_006c3130(buffer);
+        FalloutRadio_FinishLoadGame(buffer);
         return true;
     case 11:
         return false;
     case 1000:
         return false;
     default:
-        FUN_006cd570("DEFAULT: Unknown global data type %i in FinishLoadGlobalData()", type);
+        BGSSaveLoadGame_SaveGameWarning("DEFAULT: Unknown global data type %i in FinishLoadGlobalData()", type);
         return false;
     }
 }

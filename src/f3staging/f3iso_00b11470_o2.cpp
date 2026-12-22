@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00b11470
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b11470 {
 namespace Sb11470_ {
 
@@ -13,9 +14,9 @@ struct RenderedTex;
 
 struct TexSlot
 {
-    void* FUN_00b22310();
-    void FUN_00b223d0(int type);
-    RenderedTex* FUN_00b22300();
+    void* ImageSpaceTexture_GetTexture();
+    void ImageSpaceTexture_BorrowRenderedTexture(int type);
+    RenderedTex* ImageSpaceTexture_GetRenderedTexture();
 };
 
 struct SpaceMgr
@@ -39,15 +40,15 @@ struct SpaceMgr
     int unk200;
     TexSlot depthTex;
 
-    RenderedTex* FUN_00b11470();
+    RenderedTex* ImageSpaceManager_GetDepthRenderedTexture();
 };
 
 // pdb: ImageSpaceManager::GetDepthRenderedTexture | ImageSpaceManager.obj | fnv360_0822_retail, caller_sim, low
-RenderedTex* SpaceMgr::FUN_00b11470()
+RenderedTex* SpaceMgr::ImageSpaceManager_GetDepthRenderedTexture()
 {
-    if (!depthTex.FUN_00b22310())
-        depthTex.FUN_00b223d0(0x20);
-    return depthTex.FUN_00b22300();
+    if (!depthTex.ImageSpaceTexture_GetTexture())
+        depthTex.ImageSpaceTexture_BorrowRenderedTexture(0x20);
+    return depthTex.ImageSpaceTexture_GetRenderedTexture();
 }
 
 }

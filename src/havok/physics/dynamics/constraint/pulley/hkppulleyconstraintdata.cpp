@@ -1,24 +1,25 @@
 #include "f3_common.h"
 // src/havok/physics/dynamics/constraint/pulley/hkppulleyconstraintdata.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/pulley/hkppulleyconstraintdata.cpp)
 
-void __cdecl FUN_00d21a60(void* a, int b, int c);
+void __cdecl hkpConstraintData_getConstraintInfoUtil(void* a, int b, int c);
 
 struct hkpPulleyConstraintData
 {
-    void FUN_00deef40(int a);
+    void hkpRotationalConstraintData_getConstraintInfo(int a);
 };
 
 // @fnv 0x00deef40
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpRotationalConstraintData::getConstraintInfo | hkpRotationalConstraintData.obj | tesv_win, objrun_open, low
-void hkpPulleyConstraintData::FUN_00deef40(int a)
+void hkpPulleyConstraintData::hkpRotationalConstraintData_getConstraintInfo(int a)
 {
-    FUN_00d21a60((char*)this + 0x10, 0x70, a);
+    hkpConstraintData_getConstraintInfoUtil((char*)this + 0x10, 0x70, a);
 }
 
 // Writes 1 and 8 into b[1] and b[0] when a is nonzero, otherwise writes 0 into both.
 // @fnv 0x00deef60
-// Proposed name (inferred, medium confidence): hkpPointToPlaneConstraintData::getRuntimeInfo
-void __stdcall FUN_00deef60(char a, int* b)
+// name: inferred, medium confidence: hkpPointToPlaneConstraintData::getRuntimeInfo
+void __stdcall hkpPointToPlaneConstraintData_getRuntimeInfo(char a, int* b)
 {
     if (a)
     {
@@ -86,8 +87,9 @@ S_00deef90_hkBool S_00deef90::FUN_00deef90() const
 }
 
 // @fnv 0x00deefc0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpPoweredChainData::getType | hkpPoweredChainData.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: hkpPulleyConstraintData::getType)
-int FUN_00deefc0(void)
+int hkpPoweredChainData_getType(void)
 {
     return 15;
 }

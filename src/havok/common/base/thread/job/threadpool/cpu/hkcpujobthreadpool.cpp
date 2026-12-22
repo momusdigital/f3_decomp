@@ -12,7 +12,7 @@ struct FUN_00d2ce90_class
     void FUN_00d2ce90();
 };
 
-int __fastcall FUN_00d04380(void*);
+int __fastcall hkSemaphore_acquire(void*);
 
 // @f3 0x00942060
 namespace f3m_00942060 {
@@ -129,10 +129,10 @@ int FUN_00d2ce40_cls::FUN_00d2ce40()
     return m_numThreads;
 }
 
-class FUN_00d2cf00
+class InitHkClass_hkbVariableSetVariable_3
 {
   public:
-    ~FUN_00d2cf00() throw();
+    ~InitHkClass_hkbVariableSetVariable_3() throw();
 };
 
 class hkMemoryAllocatorXd2d3b0
@@ -159,7 +159,7 @@ struct hkMemoryRouterXd2d3b0
 
 extern "C" hkMemoryRouterXd2d3b0& __cdecl FUN_00c85750() throw();
 
-class hkObjd2d3b0 : public FUN_00d2cf00
+class hkObjd2d3b0 : public InitHkClass_hkbVariableSetVariable_3
 {
   public:
     hkObjd2d3b0* DestroyIfFlagged(unsigned int uiFlags) throw();
@@ -277,7 +277,7 @@ struct hkMemorySystemFlagsD2
     int m_kStorage;
 };
 
-int __fastcall FUN_00d04380(void*);
+int __fastcall hkSemaphore_acquire(void*);
 
 #include <windows.h>
 namespace fnv_00d2d240 {
@@ -285,7 +285,7 @@ void __cdecl CpuJobThreadMain(void* pArg);
 
 }  // namespace fnv_00d2d240
 
-// Decrements the shared counter, sets the selected worker state to true, calls its semaphore method, calls FUN_00d04380, and closes its thread handle.
+// Decrements the shared counter, sets the selected worker state to true, calls its semaphore method, calls hkSemaphore_acquire, and closes its thread handle.
 // @f3 0x00942210
 namespace f3m_00942210 {
 namespace f3m_00942210 {
@@ -296,7 +296,7 @@ namespace f3m_00942210 {
 
 struct SlotSub942
 {
-    void FUN_009b4a50(int flag);
+    void hkSemaphore_release(int flag);
 };
 
 struct Slot942
@@ -417,7 +417,7 @@ int Owner942::FUN_00942210()
         int slotIndex = --this->count148;
         struct Slot942* slot = &this->slots[slotIndex];
         slot->flag1C = 1;
-        slot->subAt20.FUN_009b4a50(1);
+        slot->subAt20.hkSemaphore_release(1);
         ((struct ContainingSub942*)((char*)this + 0x0C))->FUN_009b4a40();
         ((struct SelfView942*)this)->FUN_009421d0();
         return 0;

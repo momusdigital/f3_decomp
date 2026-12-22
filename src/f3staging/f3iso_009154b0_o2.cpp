@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x009154b0
+// name: medium confidence, the symbol link and a separate reading agree
 struct FUN_00914ad0
 {
     float time;
@@ -20,7 +21,7 @@ struct FUN_00914ad0Array
     unsigned int m_uiSize;
     unsigned int m_uiGrowBy;
     unsigned int m_uiESize;
-    void FUN_009147c0(unsigned int count);
+    void NiTLargeArray_SetSize_2(unsigned int count);
 };
 struct S9154_Controller
 {
@@ -42,8 +43,8 @@ struct S9154_Controller
     FUN_00914ad0Array keys;
     int unk4c[3];
     unsigned int mode;
-    void FUN_00914c00();
-    void FUN_00915470(FUN_00914ad0* key);
+    void bhkBlendController_ClearKeys();
+    void bhkBlendController_AddKey(FUN_00914ad0* key);
 };
 struct S9154_Shape { int unk00[7]; unsigned int flags; };
 struct S9154_BodyBase { int unk00[4]; };
@@ -92,7 +93,7 @@ void* __cdecl FUN_007235f0(void* object);
 
 // pdb: bhkBlendController::DoHit | bhkBlendController.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apObject, afTime, abQuad
-void __cdecl FUN_009154b0(S9154_Object* object, float middle, bool alternate)
+void __cdecl bhkBlendController_DoHit(S9154_Object* object, float middle, bool alternate)
 {
     if (!object)
         return;
@@ -120,7 +121,7 @@ void __cdecl FUN_009154b0(S9154_Object* object, float middle, bool alternate)
         float end = objectEnd < last ? objectEnd : last;
         S9154_Controller* blendController = object->FUN_00825200(&DAT_010f32f8);
         if (blendController && blendController->mode <= 1) {
-            blendController->FUN_00914c00();
+            blendController->bhkBlendController_ClearKeys();
             blendController->mode = 1;
             if (blendController->keys.m_uiESize == 0) {
                 FUN_00914ad0 keys[3];
@@ -133,9 +134,9 @@ void __cdecl FUN_009154b0(S9154_Object* object, float middle, bool alternate)
                 keys[2].value1 = 1.0f;
                 keys[2].value2 = 1.0f;
                 keys[2].time = 0.5f;
-                blendController->keys.FUN_009147c0(3);
+                blendController->keys.NiTLargeArray_SetSize_2(3);
                 for (unsigned i = 0; i < 3; ++i)
-                    blendController->FUN_00915470(&keys[i]);
+                    blendController->bhkBlendController_AddKey(&keys[i]);
                 blendController->start = 0.0f;
                 blendController->end = 1.0f;
                 blendController->frequency = 1.0f;
@@ -149,6 +150,6 @@ void __cdecl FUN_009154b0(S9154_Object* object, float middle, bool alternate)
     S9154_Node* node = object->AsNode();
     if (node) {
         for (unsigned i = 0; i < node->childCount; ++i)
-            FUN_009154b0(node->children[i], middle, alternate);
+            bhkBlendController_DoHit(node->children[i], middle, alternate);
     }
 }

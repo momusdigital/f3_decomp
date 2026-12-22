@@ -34,7 +34,7 @@ struct ListTagSub21880
     void** m_data;
     unsigned int m_size;
 
-    bool FUN_004216e0(const ListTagSub21880* o) const
+    bool BSSimpleArray_CompareBuffer(const ListTagSub21880* o) const
     {
         if (o->m_size != m_size) return false;
         for (unsigned int i = 0; i < m_size; ++i) {
@@ -50,7 +50,7 @@ struct ListEntryView
     ListTagSub21880 sub;
     bool operator==(const ListEntryView& other) const
     {
-        return m_tag[0] == other.m_tag[0] && m_tag[1] == other.m_tag[1] && m_tag[2] == other.m_tag[2] && m_tag[3] == other.m_tag[3] && sub.FUN_004216e0(&other.sub);
+        return m_tag[0] == other.m_tag[0] && m_tag[1] == other.m_tag[1] && m_tag[2] == other.m_tag[2] && m_tag[3] == other.m_tag[3] && sub.BSSimpleArray_CompareBuffer(&other.sub);
     }
 };
 
@@ -92,7 +92,7 @@ bool hkListE3DE::Equals(const hkListE3DE& other) const
             left->m_tag[2] != right->m_tag[2] ||
             left->m_tag[3] != right->m_tag[3])
             return false;
-        if (!left->sub.FUN_004216e0(&right->sub))
+        if (!left->sub.BSSimpleArray_CompareBuffer(&right->sub))
             return false;
     }
     return true;

@@ -355,7 +355,7 @@ float __cdecl FUN_00453850();
 bool __cdecl FUN_005c42d0();
 void __cdecl FUN_005ae270();
 void __cdecl TESAmbushPackageData_Copy();
-void __cdecl FUN_008c80d0();
+void __cdecl NiTransformData_SetPosAnim();
 void __cdecl ProcessPlayerCellActors();
 void __fastcall FUN_00991dc0(void*);
 
@@ -501,6 +501,6 @@ void __fastcall FUN_00991dc0(void*);
 void __cdecl TESAmbushPackageData_Copy();
 void __cdecl FUN_005ae270();
 bool __cdecl FUN_005c42d0();
-void __cdecl FUN_008c80d0();
+void __cdecl NiTransformData_SetPosAnim();
 
 }  // namespace fnv_008c7da0

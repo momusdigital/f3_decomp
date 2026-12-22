@@ -24,13 +24,13 @@ struct S8d8150_ThreadMemory
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30;
     int m_maxNumElemsOnFreeList;
     S8d8150_FreeList m_free_list[17];
-    void FUN_008f6890(int row, void* p, int memClass) throw();
-    void FUN_008f6d90(void* p, int nbytes, int memClass);
+    void hkThreadMemory_onRowFull(int row, void* p, int memClass) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int memClass);
     static S8d8150_ThreadMemory& getInstance() throw();
     __forceinline void deallocateChunk(void* p, int row) throw()
     {
         if (m_free_list[row].m_numElem >= m_maxNumElemsOnFreeList)
-            FUN_008f6890(row, p, 0xd);
+            hkThreadMemory_onRowFull(row, p, 0xd);
         else
             m_free_list[row].put(p);
     }
@@ -67,7 +67,7 @@ struct S8d8150_Cont
 };
 struct S8d8150_Mgr
 {
-    void FUN_0086ba60(int p);
+    void MemoryManager_Deallocate(int p);
 };
 struct S8d8150_Base
 {
@@ -158,7 +158,7 @@ template <class T> __forceinline S8d8150_Array<T>::~S8d8150_Array()
 {
     if ((m_capacityAndFlags & 0x80000000) == 0)
     {
-        S8d8150_ThreadMemory::getInstance().FUN_008f6d90(m_data, getCapacity() * sizeof(T), 0x17);
+        S8d8150_ThreadMemory::getInstance().hkThreadMemory_deallocateChunk(m_data, getCapacity() * sizeof(T), 0x17);
     }
 }
 
@@ -192,23 +192,23 @@ FUN_008d8150::~FUN_008d8150()
     base->vfn_98();
     {
         int id = unk34;
-        DAT_01090a78.FUN_0086ba60(id);
+        DAT_01090a78.MemoryManager_Deallocate(id);
     }
     {
         int id = unk3c;
-        DAT_01090a78.FUN_0086ba60(id);
+        DAT_01090a78.MemoryManager_Deallocate(id);
     }
     {
         int id = unk44;
-        DAT_01090a78.FUN_0086ba60(id);
+        DAT_01090a78.MemoryManager_Deallocate(id);
     }
     {
         int id = unk4c;
-        DAT_01090a78.FUN_0086ba60(id);
+        DAT_01090a78.MemoryManager_Deallocate(id);
     }
     {
         int id = unk54;
-        DAT_01090a78.FUN_0086ba60(id);
+        DAT_01090a78.MemoryManager_Deallocate(id);
     }
     for (int i = 0; i < unk70.m_size; i++)
     {

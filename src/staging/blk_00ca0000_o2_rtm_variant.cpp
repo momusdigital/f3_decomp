@@ -796,7 +796,7 @@ extern PoolFree_t DAT_011f6238;
 extern int DAT_012680f8;
 extern int DAT_012686d0;
 extern int DAT_012682e4;
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct OwnerBase
 {
     OwnerBase();
@@ -807,7 +807,7 @@ struct OwnerBase
 
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 struct ChainA_cls : public OwnerBase
@@ -1065,7 +1065,7 @@ struct S_00ca9940_Obj
 };
 void __cdecl FUN_00cc96b0(float f, S_00ca9940_Child* c);
 void __cdecl FUN_00cbd9e0(float f, S_00ca9940_Child* c);
-void __cdecl FUN_00ca9940(float afValue, S_00ca9940_Obj* pObj);
+void __cdecl hkMalleableConstraintCinfo_ApplyScale(float afValue, S_00ca9940_Obj* pObj);
 struct FUN_00ca9aa0;
 struct State
 {
@@ -1288,14 +1288,14 @@ template <class T> inline void BCA9D50SaveBinary(BCA9D50Stream& kStream, const T
 {
     BCA9D50BinaryStreamSave(*kStream.m_pBackingStream, &value);
 }
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct SpawnedObject20_b9537
 {
     char m00[0x14];
     SpawnedObject20_b9537();
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 unsigned int __cdecl PackBytesBigEndian(unsigned char a, unsigned char b, unsigned char c, unsigned char d);
@@ -1378,7 +1378,7 @@ struct S_00cb9770_Foo
     int unk4c;
     float unk50;
 
-    void __thiscall FUN_00cb9290();
+    void __thiscall bhkForceController_ApplyForce();
     bool GetActive()
     {
         return ((this->unk08 >> 3) & 1) != 0;
@@ -1439,7 +1439,7 @@ struct S_cb9a90_C : S_cb9a90_B
 };
 struct FUN_00cb9a90 : S_cb9a90_C
 {
-    void FUN_00cab0e0(int a, int b, float c);
+    void bhkCapsuleShape_Init(int a, int b, float c);
     FUN_00cb9a90(int a, int b, float c);
     virtual ~FUN_00cb9a90();
 };
@@ -2270,9 +2270,9 @@ struct StrArr
         m_pBase[index] = value;
     }
 };
-char* __cdecl FUN_00a7d330(char*);
-char* __cdecl FUN_00a7d510(const char*, unsigned int);
-char* __cdecl FUN_00a7d4d0(const char*, int);
+char* __cdecl NiGetViewerString_2(char*);
+char* __cdecl NiGetViewerString_7(const char*, unsigned int);
+char* __cdecl NiGetViewerString_6(const char*, int);
 struct DiagnosticShape : S_00ca6810_Class
 {
     void FUN_00cd2fd0(StrArr* output);
@@ -2453,7 +2453,7 @@ class BCBEA40StringArray
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 };
-char* __cdecl FUN_00a7d330(const char* pcString);
+char* __cdecl NiGetViewerString_2(const char* pcString);
 // Registers a batch of classes with the registry while it is temporarily locked.
 class CBFC10Bool
 {
@@ -2472,20 +2472,20 @@ struct SArr046
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int size);
-    void FUN_0096ae90(unsigned int index, char*& value);
+    void NiTArray_SetSize_3(unsigned int size);
+    void NiTArray_SetAt(unsigned int index, char*& value);
     void AppendReference(char* value)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            FUN_0096ad30(index + m_usGrowBy);
-        FUN_0096ae90(index, value);
+            NiTArray_SetSize_3(index + m_usGrowBy);
+        NiTArray_SetAt(index, value);
     }
     __forceinline void Append(char* value)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            FUN_0096ad30(index + m_usGrowBy);
+            NiTArray_SetSize_3(index + m_usGrowBy);
         if (index >= m_usSize)
         {
             m_usSize = (unsigned short)(index + 1);
@@ -2505,9 +2505,9 @@ struct SArr046
     }
 };
 extern int DAT_012682dc;
-char* __cdecl FUN_00a7d330(char* a);
-char* __cdecl FUN_00a7d510(const char* s, unsigned int n);
-char* __cdecl FUN_00a7d4d0(const char* s, int n);
+char* __cdecl NiGetViewerString_2(char* a);
+char* __cdecl NiGetViewerString_7(const char* s, unsigned int n);
+char* __cdecl NiGetViewerString_6(const char* s, int n);
 typedef int(__cdecl* FUN_00cb9d80_read_fn)(void* stream, void* data, unsigned int size, void* result, int flag);
 struct StandInBinaryStream
 {
@@ -2972,8 +2972,8 @@ struct RNG_cabbd0
 };
 unsigned int __cdecl FUN_00cabbd0(RNG_cabbd0* rng);
 struct CpuOpaque;
-extern "C" void __cdecl FUN_00aa1460(void* self, int size);
-struct FUN_00d2acf0
+extern "C" void __cdecl NiMemObject_OperatorDelete(void* self, int size);
+struct InitHkClass_hkLinkedCollidable_2
 {
     void* vtable;
     unsigned short memorySizeAndFlags;
@@ -2985,22 +2985,22 @@ struct FUN_00d2acf0
     unsigned int unk48, unk4C, unk50, unk54;
     unsigned int unk58, unk5C;
 
-    FUN_00d2acf0(void* source, void* start, void* end, float nearValue, float farValue, int flags);
+    InitHkClass_hkLinkedCollidable_2(void* source, void* start, void* end, float nearValue, float farValue, int flags);
     void FUN_00c905b0();
 
     static void* operator new(unsigned int bytes)
     {
         FNVTaskMemoryRouter* router = FUN_00c85750();
-        FUN_00d2acf0* object = (FUN_00d2acf0*)((CAC300Allocator*)router->allocator)->Alloc(bytes);
+        InitHkClass_hkLinkedCollidable_2* object = (InitHkClass_hkLinkedCollidable_2*)((CAC300Allocator*)router->allocator)->Alloc(bytes);
         object->memorySizeAndFlags = (unsigned short)bytes;
         return object;
     }
     static void operator delete(void* object);
 };
-char* __cdecl FUN_00a7d330(GlobalObjectO2_00a7b610* p);
+char* __cdecl NiGetViewerString_2(GlobalObjectO2_00a7b610* p);
 struct CpuOpaque;
 class GlobalObjectO2_00a7b610;
-void __cdecl FUN_00aa1460(void* p, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* p, unsigned int size);
 struct HeapAllocator
 {
     void* Allocate(unsigned int size);
@@ -3304,7 +3304,7 @@ extern int DAT_010c81ac;
 extern int DAT_01268188;
 extern int DAT_0126830c;
 extern __declspec(thread) int tls_memContext;
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 void __cdecl _delete(void* p, int size);
 struct ScopedMemContext_ca9e60
 {
@@ -3468,7 +3468,7 @@ struct S00cb84f0_Obj : FUN_00c87c30
     int unk0c;
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     S00cb84f0_Obj()
     {
@@ -3504,7 +3504,7 @@ struct ArrayCBAF90
     unsigned int m_uiSize;
     unsigned int m_uiAllocated;
 };
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct FUN_00cbaf20_class
 {
     int unk00;
@@ -3517,7 +3517,7 @@ struct FUN_00cbaf20_class
 
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     FUN_00cbaf20_class();
     void AssignFixedString(const NiFixedString& name);
@@ -3802,27 +3802,27 @@ struct OwnerGuard_cls
     }
 };
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
-// Adjustor thunk for FUN_00cabf40: sub ecx,0xc; jmp FUN_00cac120.
+// Adjustor thunk for InitSetting_fDamageGunWeapCondBase: sub ecx,0xc; jmp FUN_00cac120.
 // Primary base sized 12 (vptr + 8 pad) so the secondary->primary
 // this adjustment is exactly 0xc.
 struct Prim_00cabf40
 {
-    virtual void FUN_00cabf40();
+    virtual void InitSetting_fDamageGunWeapCondBase();
     int m04;
     int m08;
 };
 struct Sec_00cabf40
 {
-    virtual void FUN_00cabf40();
+    virtual void InitSetting_fDamageGunWeapCondBase();
 };
 struct TO_00cabf40 : Prim_00cabf40, Sec_00cabf40
 {
 // @fnv 0x00cabf40
-    virtual void FUN_00cabf40();
+    virtual void InitSetting_fDamageGunWeapCondBase();
 };
 // Forces vtable emission: the override lands in both the primary and the
-// secondary vftable, so VC9 emits [thunk]:TO_00cabf40::FUN_00cabf40
-// 'adjustor{12}' = sub ecx,0xc ; jmp TO_00cabf40::FUN_00cabf40.
+// secondary vftable, so VC9 emits [thunk]:TO_00cabf40::InitSetting_fDamageGunWeapCondBase
+// 'adjustor{12}' = sub ecx,0xc ; jmp TO_00cabf40::InitSetting_fDamageGunWeapCondBase.
 static TO_00cabf40 g_thunk_00cabf40;
 struct CAC410_TLSState
 {
@@ -4878,7 +4878,7 @@ struct ExtraArray
         unk08 = capacity;
         if (capacity)
         {
-            m_pBase = (S_00ca49a0_Elem*)FUN_00aa13e0(capacity * sizeof(S_00ca49a0_Elem));
+            m_pBase = (S_00ca49a0_Elem*)NiMemObject_OperatorNew(capacity * sizeof(S_00ca49a0_Elem));
             for (unsigned int i = 0; i < m_uiESize; ++i)
                 m_pBase[i] = old[i];
             for (unsigned int i = m_uiESize; i < unk08; ++i)
@@ -4889,7 +4889,7 @@ struct ExtraArray
         FUN_00aa10f0(old);
     }
     void ClearRecords();
-    void FUN_00ca49a0(unsigned int i, const S_00ca49a0_Elem& e)
+    void NiTLargeArray_SetAt_2(unsigned int i, const S_00ca49a0_Elem& e)
     {
         if (i >= m_uiESize)
         {
@@ -4921,7 +4921,7 @@ struct ExtraArray
     {
         if (i >= unk08)
             Resize(i + growBy);
-        FUN_00ca49a0(i, e);
+        NiTLargeArray_SetAt_2(i, e);
         return i;
     }
 };
@@ -4983,7 +4983,7 @@ struct cb86f0_obj : bhkRefObject
 
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 struct S_ca5870_Alloc
@@ -5472,7 +5472,7 @@ struct S00ca4120_Vec
     {
         *(::__m128*)&q = (_mm_mul_ps)(*(::__m128*)&q, *(::__m128*)&a.q);
     }
-    void FUN_00c7f640(const struct S00ca4120_Xf* t, const S00ca4120_Vec* v);
+    void hkVector4_setTransformedPos_3(const struct S00ca4120_Xf* t, const S00ca4120_Vec* v);
 };
 struct S00ca4120_Xf
 {
@@ -5541,7 +5541,7 @@ struct VelocityController
     int unk3c;
     __m128 velocity;
     float amount;
-    void FUN_00cb9290();
+    void bhkForceController_ApplyForce();
 };
 
 // @f3 0x0092b950
@@ -5557,11 +5557,11 @@ struct __declspec(align(16)) Vec4f
 
 struct VelocityBodyCaller
 {
-    void FUN_00571d10(float amount, const __m128* velocity);
+    void hkpRigidBody_applyForce(float amount, const __m128* velocity);
 };
 
 // pdb: bhkForceController::ApplyForce | bhkForceController.obj | fnv360_0822_retail, objrun, medium
-void VelocityController::FUN_00cb9290()
+void VelocityController::bhkForceController_ApplyForce()
 {
     if (node)
     {
@@ -5583,7 +5583,7 @@ void VelocityController::FUN_00cb9290()
                     scaled.y *= 100.0;
                     scaled.z *= 100.0;
                     scaled.w *= 100.0;
-                    ((VelocityBodyCaller*)body)->FUN_00571d10(amount, (const __m128*)&scaled);
+                    ((VelocityBodyCaller*)body)->hkpRigidBody_applyForce(amount, (const __m128*)&scaled);
                 }
             }
         }
@@ -5732,6 +5732,7 @@ NTCVt::NTCVt()
 }
 
 // @f3 0x0092b9f0
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_010f33dc;
 extern float flt_00f7b22c;
 extern double dbl_00dbe5e0;
@@ -5743,7 +5744,7 @@ struct NTCVtNew : NTCVt
     NTCVtNew();
 };
 
-NiObject* __cdecl FUN_00424fe0(NiAVObject* pObj);
+NiObject* __cdecl bhkCollisionObject_GetbhkCollisionObject(NiAVObject* pObj);
 
 // The physics wrapper of the object. The pointer to the physics body at +8 is read as a volatile member: that keeps
 // the body pointer in a register of its own (edi, after the wrapper pointer dies) instead of a scratch register.
@@ -5787,7 +5788,7 @@ struct Aux2Body
 
 // pdb: bhkForceController::TestForce | bhkForceController.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apObject, arForce, apSpot
-void __cdecl FUN_00cb9320(NiAVObject* a1, const void* a2, NiAVObject* a3)
+void __cdecl bhkForceController_TestForce(NiAVObject* a1, const void* a2, NiAVObject* a3)
 {
     NiAVObject* pObj = a3;
     if (!pObj)
@@ -5798,7 +5799,7 @@ void __cdecl FUN_00cb9320(NiAVObject* a1, const void* a2, NiAVObject* a3)
         pCtrl = (NTCVt*)new NTCVtNew();
         ((NTCVtable*)pCtrl)->vf38(pObj);
     }
-    NiObject* pUnk = FUN_00424fe0(pObj);
+    NiObject* pUnk = bhkCollisionObject_GetbhkCollisionObject(pObj);
     HVec v(*(const HVec*)a2);
     if (pUnk && pUnk->unk10)
     {
@@ -5938,7 +5939,7 @@ class StripsBoundsVector
         StripsBoundsIntrinsics::_mm_store_ss(&x, m_vComponents.simd);
         return x;
     }
-    void FUN_00c7f640(const StripsBoundsTransform& t, const StripsBoundsVector& v);
+    void hkVector4_setTransformedPos_3(const StripsBoundsTransform& t, const StripsBoundsVector& v);
 };
 extern float DAT_012682c8;
 
@@ -6063,7 +6064,7 @@ struct S00ca5da0_Arr
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    __declspec(noalias) void FUN_00a5b790(unsigned int size);
+    __declspec(noalias) void NiTArray_SetSize_2(unsigned int size);
     __forceinline S00ca5da0_Arr(unsigned int maxSize = 0, unsigned int growBy = 1)
     {
 
@@ -6104,7 +6105,7 @@ struct S00ca5da0_Arr
     __forceinline unsigned int SetAtGrow(unsigned int idx, const unsigned short& v)
     {
         if (idx >= m_usMaxSize)
-            FUN_00a5b790(idx + m_usGrowBy);
+            NiTArray_SetSize_2(idx + m_usGrowBy);
         SetAt(idx, v);
         return idx;
     }
@@ -6125,14 +6126,14 @@ struct S00ca5da0_Mesh
 {
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     static void operator delete(void* p)
     {
         FUN_00aa10f0(p);
     }
     S00ca5da0_Mesh();
-    void FUN_00a66b30(unsigned short count, S00ca5da0_Vec3* verts, int a, int b, int c, int d, int e);
+    void NiGeometryData_SetData(unsigned short count, S00ca5da0_Vec3* verts, int a, int b, int c, int d, int e);
     void FUN_00a7b700(unsigned short count, unsigned short* tris);
     int unk00;
     int unk04;
@@ -6162,7 +6163,7 @@ struct S00ca5da0_Prop
 {
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     static void operator delete(void* p)
     {
@@ -6196,7 +6197,7 @@ struct S00ca5da0_Shape
 {
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     static void operator delete(void* p)
     {
@@ -6543,7 +6544,7 @@ extern "C"
 extern const float DAT_0104da4c = 1.1920928955078125e-7f;
 extern const float DAT_01011d78 = 0.0f;
 extern const float DAT_01012068 = 1.0f;
-extern void __cdecl FUN_00c908c0(FNVTaskAllocator&, void*, int, int);
+extern void __cdecl InitSetting_iMaxArrowsInQuiver(FNVTaskAllocator&, void*, int, int);
 template <class T> struct ArrayBase
 {
     T* data;
@@ -6574,13 +6575,13 @@ template <class T> struct ArrayBase
         {
             int doubled = 2 * cap;
             int wanted = n < doubled ? doubled : n;
-            FUN_00c908c0(heap, this, wanted, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(heap, this, wanted, sizeof(T));
         }
     }
     __forceinline void reserveExact(FNVTaskAllocator& heap, int n)
     {
         if (getCapacity() < n)
-            FUN_00c908c0(heap, this, n, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(heap, this, n, sizeof(T));
     }
     __forceinline void SetSizeAndGrow(FNVTaskAllocator& heap, int n)
     {
@@ -6773,7 +6774,7 @@ struct FUN_00c7c030
         floats.resizeZero(skeleton->slots.GetLogicalSize());
     }
     ~FUN_00c7c030();
-    ArrayBase<Transform>& FUN_00cd9fe0();
+    ArrayBase<Transform>& BSShaderBloodSplatter_LoadStagesAndPasses();
 };
 struct BodyHeader
 {
@@ -7390,7 +7391,7 @@ struct FUN_00cb9a90 : S_cb9a90_C
     FUN_00cb9a90(int, int, float);
     static __forceinline void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 struct FUN_00cb9a10 : SpawnMidBase
@@ -7398,7 +7399,7 @@ struct FUN_00cb9a10 : SpawnMidBase
     FUN_00cb9a10(char*);
     static __forceinline void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 struct FUN_00cb9b80 : CB9B80WorldObject
@@ -7406,7 +7407,7 @@ struct FUN_00cb9b80 : CB9B80WorldObject
     FUN_00cb9b80(CB9B80Info*);
     static __forceinline void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 }
@@ -7532,7 +7533,7 @@ struct FUN_00cb9b30 : ShapeRef
     FUN_00cb9b30(IntegerBlock18*);
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     static void operator delete(void* p)
     {
@@ -7544,7 +7545,7 @@ struct FUN_009ba410 : ShapeRef
     FUN_009ba410(IntegerBlock18*);
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     static void operator delete(void* p)
     {
@@ -7556,7 +7557,7 @@ struct FUN_00c88380 : ShapeRef
     FUN_00c88380(IntegerBlock18*);
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     static void operator delete(void* p)
     {
@@ -7721,7 +7722,7 @@ struct CloneProcess : Init
         scaleX = scaleY = scaleZ = 1.0f;
     }
 };
-extern "C" void __cdecl FUN_00ca9940(float, ScaleShapeData*);
+extern "C" void __cdecl hkMalleableConstraintCinfo_ApplyScale(float, ScaleShapeData*);
 extern "C" void __cdecl FUN_00cc96b0(float, ScaleShapeData*);
 struct ShapeUpdater
 {
@@ -7742,7 +7743,7 @@ struct ShapeUpdater
     {
         return GetAtSV(kinds, i);
     }
-    void FUN_00cba6f0(SceneObject*, float);
+    void bhkRagdollTemplateData_ReplaceRagdollData(SceneObject*, float);
 };
 static __forceinline NiPointer<ShapeRef>& AssignSV(NiPointer<ShapeRef>& self, const NiPointer<ShapeRef>& other)
 {
@@ -7769,6 +7770,7 @@ struct ScriptProgram : ScaleShapeData
 };
 void __cdecl FUN_00cbd9e0(float, ScriptProgram*);
 // @f3 0x0092ce00
+// name: medium confidence, the symbol link and a separate reading agree
 extern const float g_zeroVec_0092ce00;
 
 namespace fn_0092ce00 {
@@ -7837,7 +7839,7 @@ struct ShapeBlock18
     int m_f08;
     int m_f0c;
     int m_f10;
-    void FUN_008fbbb0(ScaleShapeLocal*);
+    void hkConstraintCinfo_SetData(ScaleShapeLocal*);
 };
 
 struct ViewPrefixLocal
@@ -8208,12 +8210,12 @@ struct UpdaterLayout
 };
 
 extern "C" ClonedShapeLocal* __cdecl FUN_0097a980(ScaleShapeLocal*, CloneProcessLocal*);
-extern "C" CastBodyLocal* __cdecl FUN_00424fe0(void*);
+extern "C" CastBodyLocal* __cdecl bhkCollisionObject_GetbhkCollisionObject(void*);
 extern "C" void __cdecl FUN_0091b810(float, ScaleShapeLocal*);
-extern "C" void __cdecl FUN_0094cda0(float, ScaleShapeLocal*);
-void __cdecl FUN_00930d80(float, ScaledShapeLocal*);
-void __cdecl FUN_00930d80(float, CapsuleLocal*);
-void __cdecl FUN_00930d80(float, ScriptProgramLocal*);
+extern "C" void __cdecl hkBallAndSocketConstraintCinfo_ApplyScale(float, ScaleShapeLocal*);
+void __cdecl hkHingeConstraintCinfo_ApplyScale(float, ScaledShapeLocal*);
+void __cdecl hkHingeConstraintCinfo_ApplyScale(float, CapsuleLocal*);
+void __cdecl hkHingeConstraintCinfo_ApplyScale(float, ScriptProgramLocal*);
 
 struct FUN_0092c740 : ShapeRefLocal
 {
@@ -8244,11 +8246,11 @@ struct FUN_0092c6a0 : MaterialShapeLocal
 
 // pdb: bhkRagdollTemplateData::ReplaceRagdollData | bhkRagdollTemplate.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apObj, afScale
-void ShapeUpdater::FUN_00cba6f0(SceneObject* object, float scale)
+void ShapeUpdater::bhkRagdollTemplateData_ReplaceRagdollData(SceneObject* object, float scale)
 {
     using namespace fn_0092ce00;
     UpdaterLayout* self = reinterpret_cast<UpdaterLayout*>(this);
-    CastBodyLocal* cast = FUN_00424fe0(object);
+    CastBodyLocal* cast = bhkCollisionObject_GetbhkCollisionObject(object);
     if (!cast)
         return;
     BodyOwnerLocal* owner = cast->owner;
@@ -8310,67 +8312,67 @@ void ShapeUpdater::FUN_00cba6f0(SceneObject* object, float scale)
                     ClonedShapeLocal* copy = FUN_0097a980(GetAtLocal(self->shapes, i)->GetShape(), &clone);
                     if (copy)
                     {
-                        GetAtLocal(self->shapes, i)->FUN_008fbbb0((ScaleShapeLocal*)copy);
+                        GetAtLocal(self->shapes, i)->hkConstraintCinfo_SetData((ScaleShapeLocal*)copy);
                         copy->removeReference();
                     }
                 }
                 FUN_0091b810(1.0f / scale, GetAtLocal(self->shapes, i)->GetShape());
                 break;
             case 0:
-                FUN_0094cda0(scale, GetAtLocal(self->shapes, i)->GetShape());
+                hkBallAndSocketConstraintCinfo_ApplyScale(scale, GetAtLocal(self->shapes, i)->GetShape());
                 result = new FUN_0092c650(GetAtLocal(self->shapes, i));
                 if (scale != 0.0f)
                 {
                     ClonedShapeLocal* copy = FUN_0097a980(GetAtLocal(self->shapes, i)->GetShape(), &clone);
                     if (copy)
                     {
-                        GetAtLocal(self->shapes, i)->FUN_008fbbb0((ScaleShapeLocal*)copy);
+                        GetAtLocal(self->shapes, i)->hkConstraintCinfo_SetData((ScaleShapeLocal*)copy);
                         copy->removeReference();
                     }
                 }
-                FUN_0094cda0(1.0f / scale, GetAtLocal(self->shapes, i)->GetShape());
+                hkBallAndSocketConstraintCinfo_ApplyScale(1.0f / scale, GetAtLocal(self->shapes, i)->GetShape());
                 break;
             case 1:
-                FUN_00930d80(scale, (ScaledShapeLocal*)GetAtLocal(self->shapes, i)->GetShape());
+                hkHingeConstraintCinfo_ApplyScale(scale, (ScaledShapeLocal*)GetAtLocal(self->shapes, i)->GetShape());
                 result = new FUN_007c43d0(GetAtLocal(self->shapes, i));
                 if (scale != 0.0f)
                 {
                     ClonedShapeLocal* copy = FUN_0097a980(GetAtLocal(self->shapes, i)->GetShape(), &clone);
                     if (copy)
                     {
-                        GetAtLocal(self->shapes, i)->FUN_008fbbb0((ScaleShapeLocal*)copy);
+                        GetAtLocal(self->shapes, i)->hkConstraintCinfo_SetData((ScaleShapeLocal*)copy);
                         copy->removeReference();
                     }
                 }
-                FUN_00930d80(1.0f / scale, (ScaledShapeLocal*)GetAtLocal(self->shapes, i)->GetShape());
+                hkHingeConstraintCinfo_ApplyScale(1.0f / scale, (ScaledShapeLocal*)GetAtLocal(self->shapes, i)->GetShape());
                 break;
             case 2:
-                FUN_00930d80(scale, (CapsuleLocal*)GetAtLocal(self->shapes, i)->GetShape());
+                hkHingeConstraintCinfo_ApplyScale(scale, (CapsuleLocal*)GetAtLocal(self->shapes, i)->GetShape());
                 result = new FUN_008fa290(GetAtLocal(self->shapes, i));
                 if (scale != 0.0f)
                 {
                     ClonedShapeLocal* copy = FUN_0097a980(GetAtLocal(self->shapes, i)->GetShape(), &clone);
                     if (copy)
                     {
-                        GetAtLocal(self->shapes, i)->FUN_008fbbb0((ScaleShapeLocal*)copy);
+                        GetAtLocal(self->shapes, i)->hkConstraintCinfo_SetData((ScaleShapeLocal*)copy);
                         copy->removeReference();
                     }
                 }
-                FUN_00930d80(1.0f / scale, (CapsuleLocal*)GetAtLocal(self->shapes, i)->GetShape());
+                hkHingeConstraintCinfo_ApplyScale(1.0f / scale, (CapsuleLocal*)GetAtLocal(self->shapes, i)->GetShape());
                 break;
             case 7:
-                FUN_00930d80(scale, (ScriptProgramLocal*)GetAtLocal(self->shapes, i)->GetShape());
+                hkHingeConstraintCinfo_ApplyScale(scale, (ScriptProgramLocal*)GetAtLocal(self->shapes, i)->GetShape());
                 result = new FUN_0092c7c0(GetAtLocal(self->shapes, i));
                 if (scale != 0.0f)
                 {
                     ClonedShapeLocal* copy = FUN_0097a980(GetAtLocal(self->shapes, i)->GetShape(), &clone);
                     if (copy)
                     {
-                        GetAtLocal(self->shapes, i)->FUN_008fbbb0((ScaleShapeLocal*)copy);
+                        GetAtLocal(self->shapes, i)->hkConstraintCinfo_SetData((ScaleShapeLocal*)copy);
                         copy->removeReference();
                     }
                 }
-                FUN_00930d80(1.0f / scale, (ScriptProgramLocal*)GetAtLocal(self->shapes, i)->GetShape());
+                hkHingeConstraintCinfo_ApplyScale(1.0f / scale, (ScriptProgramLocal*)GetAtLocal(self->shapes, i)->GetShape());
                 break;
             }
             {
@@ -8464,7 +8466,7 @@ struct FNV_ALIGN(16) hkQuaternion
         m_vec.setQuad(other.m_vec.getQuad());
         return *this;
     }
-    void FUN_00cb2a50(const hkVector4& axis);
+    void removeAxisComponent(const hkVector4& axis);
     void FUN_00c66320(const hkQuaternion& q1, const hkQuaternion& q2);
     float GetAngle();
     void SetConjugate(const hkQuaternion& q)
@@ -8485,7 +8487,7 @@ struct FNV_ALIGN(16) hkQuaternion
     {
         return m_vec;
     }
-    void FUN_00cb2ca0(const hkVector4& axis, hkQuaternion& restOut, float& angleOut) const;
+    void decomposeRestAxis(const hkVector4& axis, hkQuaternion& restOut, float& angleOut) const;
 };
 
 __declspec(noinline) void copyQuaternionVector(hkVector4* out, const hkVector4* in)
@@ -8517,14 +8519,14 @@ void hkQuaternion::FUN_00c66320(const hkQuaternion& a, const hkQuaternion& b)
 }
 
 // @f3 0x00924a70
-// Proposed name (inferred, medium confidence): hkQuaternion::decomposeRestAxis
-void hkQuaternion::FUN_00cb2ca0(const hkVector4& axis, hkQuaternion& restOut, float& angleOut) const
+// name: inferred, medium confidence: hkQuaternion::decomposeRestAxis
+void hkQuaternion::decomposeRestAxis(const hkVector4& axis, hkQuaternion& restOut, float& angleOut) const
 {
     restOut.m_vec.x = m_vec.x;
     restOut.m_vec.y = m_vec.y;
     restOut.m_vec.z = m_vec.z;
     restOut.m_vec.w = m_vec.w;
-    restOut.FUN_00cb2a50(axis);
+    restOut.removeAxisComponent(axis);
     hkQuaternion conj;
     conj.m_vec.x = -restOut.m_vec.x;
     conj.m_vec.y = -restOut.m_vec.y;
@@ -8683,7 +8685,7 @@ struct MyHost
     int unk14;
     int unk18;
     DynCastHelper* unk1c;
-    bhkForceController* FUN_00a5c570(const MyRTTI* rtti) const;
+    bhkForceController* NiObjectNET_GetController(const MyRTTI* rtti) const;
 };
 class NiTimeController
 {
@@ -8768,15 +8770,16 @@ class bhkForceController : public NiTimeController
 }  // namespace fnv_00cb94a0
 
 // @f3 0x00931b40
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00931b40 {
 struct S00931b40_Owner;
 
 struct S00931b40_Target
 {
-    void FUN_008d5730(S00931b40_Owner* pkOwner, void* pkData);
+    void bhkWorld_SetDebugObjectColor(S00931b40_Owner* pkOwner, void* pkData);
 };
 
-void* FUN_00921850(int a, int b, int c, int d);
+void* hkColor_rgbFromChars(int a, int b, int c, int d);
 
 struct S00931b40_Owner
 {
@@ -8789,28 +8792,29 @@ struct S00931b40_Owner
     int unk18;
     bool m_bDisabled;
 
-    bool FUN_008f9b20(S00931b40_Target* pkTarget);
-    bool FUN_00931b40(S00931b40_Target* pkTarget);
+    bool bhkWorldObject_Add(S00931b40_Target* pkTarget);
+    bool bhkCollisionBox_Add(S00931b40_Target* pkTarget);
 };
 
 // pdb: bhkCollisionBox::Add | bhkCollisionBox.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: apWorld
-bool S00931b40_Owner::FUN_00931b40(S00931b40_Target* pkTarget)
+bool S00931b40_Owner::bhkCollisionBox_Add(S00931b40_Target* pkTarget)
 {
     bool bResult = false;
     if (!m_bDisabled)
     {
-        bResult = FUN_008f9b20(pkTarget);
+        bResult = bhkWorldObject_Add(pkTarget);
         if (bResult)
-            pkTarget->FUN_008d5730(this, FUN_00921850(0x1e, 0x82, 0, 0x14));
+            pkTarget->bhkWorld_SetDebugObjectColor(this, hkColor_rgbFromChars(0x1e, 0x82, 0, 0x14));
     }
     return bResult;
 }
 }   // namespace f3m_00931b40
 
 // @f3 0x00931b80
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
-// --- stand-ins for FUN_00931b80 (0x00931b80, 277 bytes) ---
+// --- stand-ins for bhkCollisionBox_Update (0x00931b80, 277 bytes) ---
 
 struct Col3
 {
@@ -8866,7 +8870,7 @@ struct Src20529
 
 struct Holder424529
 {
-    Src20529* FUN_008f9c90(int);
+    Src20529* bhkWorldObject_GetAVObject(int);
 };
 
 struct Fwd08529
@@ -9153,12 +9157,12 @@ struct This529
     int m_aui10;
     int m_aui14;
     Node18529* m_pNode18;
-    void FUN_00569b80(Col529* pColor);
-    void FUN_00931b80();
+    void bhkShapePhantom_SetPosition(Col529* pColor);
+    void bhkCollisionBox_Update();
 };
 
 // pdb: bhkCollisionBox::Update | bhkCollisionBox.obj | fnv360_0822_retail, caller_sim, low
-void This529::FUN_00931b80()
+void This529::bhkCollisionBox_Update()
 {
     extern unsigned char DAT_010f342c;
     extern ColA529 DAT_0108edc8;
@@ -9177,7 +9181,7 @@ void This529::FUN_00931b80()
     float fAlpha;
     Holder424529* pHolder = pNode->m_pHolder424;
     Src20529* pSrc = 0;
-    if (pHolder != 0 && (pSrc = pHolder->FUN_008f9c90(0)) != 0)
+    if (pHolder != 0 && (pSrc = pHolder->bhkWorldObject_GetAVObject(0)) != 0)
     {
         ColA529* __restrict pColA = pSrc->m_pColor20;
         if (pColA == 0)
@@ -9213,5 +9217,5 @@ void This529::FUN_00931b80()
 
     pDest->m_fAlpha10 = fAlpha * DAT_00dbe7c0;
 
-    FUN_00569b80(&kColor);
+    bhkShapePhantom_SetPosition(&kColor);
 }

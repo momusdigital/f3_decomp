@@ -20,7 +20,7 @@ inline AudioMgr* audio()
     return (AudioMgr*)FUN_00c85750();
 }
 
-__declspec(nothrow) void __cdecl FUN_00c908c0(hkMemoryAllocator& alloc, void* arr, int numElem, int sizeElem);
+__declspec(nothrow) void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocator& alloc, void* arr, int numElem, int sizeElem);
 
 inline void* operator new(unsigned int, void* p)
 {
@@ -49,7 +49,7 @@ struct hkIntArray
         if (getCapacity() < n)
         {
             int cap = 2 * getCapacity();
-            FUN_00c908c0(alloc, this, n < cap ? cap : n, sizeof(int));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, n < cap ? cap : n, sizeof(int));
         }
     }
     __forceinline void SetSizeAndGrow(int n, const int& fill)
@@ -94,7 +94,7 @@ struct FUN_00d1fa50 : RefObj
 
 // @f3 0x009a0f60
 extern "C" char DAT_00e7dea4[];
-void __cdecl FUN_00901e90(void* array, int count, int elementSize);
+void __cdecl hkArrayUtil__reserve(void* array, int count, int elementSize);
 namespace Native923 {
 struct Info {
     int unk00, unk04, unk08, unk0c;
@@ -107,7 +107,7 @@ static __forceinline void Resize(hkIntArray* a, int n) {
         if(cap<n) {
             int newCap=cap*2;
             if(n>=newCap) newCap=n;
-            FUN_00901e90(a,newCap,4);
+            hkArrayUtil__reserve(a,newCap,4);
         }
         for(int i=oldCount;i<n;++i) a->m_data[i]=1;
     }

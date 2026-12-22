@@ -43,7 +43,7 @@ bool BSFaceGenModel::ApplyTextureCoordinate(FaceGenCoordinates* coord, NiPointer
                 FUN_00652190();
                 return false;
             }
-            m_kTextureSlots->m_pTextureData = FUN_00659780(m_kTextureSlots->m_kEGTFileName.String());
+            m_kTextureSlots->m_pTextureData = LoadingMenu_Reset(m_kTextureSlots->m_kEGTFileName.String());
         }
         if (!m_kTextureSlots->m_pTextureData) {
             FUN_00652190();

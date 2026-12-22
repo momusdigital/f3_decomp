@@ -14,22 +14,22 @@ void FUN_00d7de00()
 
 // ---- family f545
 
-int __cdecl FUN_00921850(int, int, int, int);
+int __cdecl hkColor_rgbFromChars(int, int, int, int);
 extern int DAT_011697f4;
 
 // pdb: `dynamic initializer for 'HK_DEFAULT_SWEPT_TRANSFORM_COLOR_T0'' | hkpSweptTransformDisplayViewer.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-void FUN_00d7e450()
+void Init_HK_DEFAULT_SWEPT_TRANSFORM_COLOR_T0()
 {
-    DAT_011697f4 = FUN_00921850(200, 200, 255, 80);
+    DAT_011697f4 = hkColor_rgbFromChars(200, 200, 255, 80);
 }
 
 // ---- family f546
 
-int __cdecl FUN_00921850(int, int, int, int);
+int __cdecl hkColor_rgbFromChars(int, int, int, int);
 extern int DAT_011697f0;
 
 // pdb: `dynamic initializer for 'HK_DEFAULT_SWEPT_TRANSFORM_COLOR_T0'' | hkpSweptTransformDisplayViewer.obj | fnv360_0822_debug, objrun_prop, low, conflict (bridge: `dynamic initializer for 'HK_DEFAULT_SWEPT_TRANSFORM_COLOR_T1'')
 void FUN_00d7e470()
 {
-    DAT_011697f0 = FUN_00921850(200, 255, 200, 150);
+    DAT_011697f0 = hkColor_rgbFromChars(200, 255, 200, 150);
 }

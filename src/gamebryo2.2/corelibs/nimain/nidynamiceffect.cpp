@@ -36,8 +36,8 @@ NiDynamicEffect::NiDynamicEffect()
     m_iIndex = InterlockedIncrement(&DAT_011a9b58);
 }
 
-void __fastcall FUN_00a5a390(void*);
-void __fastcall FUN_00a68e30(void*);
+void __fastcall NiAVObject_Destructor(void*);
+void __fastcall NiDynamicEffect_DetachAllUnaffectedNodes(void*);
 struct BSShaderLightingProperty
 {
     void ClearLights();
@@ -56,10 +56,10 @@ struct FUN_00a69390_shell : public NiDynamicEffect
 void* __thiscall FUN_00a69390_shell::DestroyNiDynamicEffect(unsigned int flags)
 {
     *reinterpret_cast<void**>(this) = &vftable_NiDynamicEffect;
-    FUN_00a68e30(this);
+    NiDynamicEffect_DetachAllUnaffectedNodes(this);
     reinterpret_cast<BSShaderLightingProperty*>(reinterpret_cast<char*>(this) + 0xb8)->ClearLights();
     reinterpret_cast<BSShaderLightingProperty*>(reinterpret_cast<char*>(this) + 0xac)->ClearLights();
-    FUN_00a5a390(this);
+    NiAVObject_Destructor(this);
     if (flags & 1)
         _delete(this, 0xc4);
     return this;
@@ -117,11 +117,11 @@ struct StrArr
 };
 struct FUN_00a5ea70_t
 {
-    void FUN_00a5ad00(StrArr*);
+    void NiAVObject_GetViewerStrings(StrArr*);
 };
 int NiSprintf(char*, unsigned int, const char*, ...);
-char* FUN_00a7d330(const char*);
-char* __cdecl FUN_00a7d5a0(const char*, void*);
+char* NiGetViewerString_2(const char*);
+char* __cdecl NiGetViewerString(const char*, void*);
 extern const char* const g_011f4a28_arg1;
 struct NiNode;
 struct Zx3ListNode
@@ -147,16 +147,16 @@ struct Zx3Effect : public NiAVObject
     Zx3ListNode* m_pkAffectedTail;
     int m_uiAffectedCount;
     Zx3ListNode* m_pkUnaffectedHead;
-    void FUN_00a69140(StrArr* pkStrings);
+    void NiDynamicEffect_GetViewerStrings(StrArr* pkStrings);
 };
 
 // @fnv 0x00a69140
 // pdb: NiDynamicEffect::GetViewerStrings | NiDynamicEffect.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void Zx3Effect::FUN_00a69140(StrArr* pkStrings)
+void Zx3Effect::NiDynamicEffect_GetViewerStrings(StrArr* pkStrings)
 {
-    ((FUN_00a5ea70_t*)this)->FUN_00a5ad00(pkStrings);
-    pkStrings->Add(FUN_00a7d330(g_011f4a28_arg1));
+    ((FUN_00a5ea70_t*)this)->NiAVObject_GetViewerStrings(pkStrings);
+    pkStrings->Add(NiGetViewerString_2(g_011f4a28_arg1));
     if (m_uiAffectedCount)
     {
         Zx3ListNode* kPos = m_pkAffectedHead;
@@ -166,7 +166,7 @@ void Zx3Effect::FUN_00a69140(StrArr* pkStrings)
             NiNode* pkNode = Zx3GetNext(kPos);
             char acPrefix[64];
             NiSprintf(acPrefix, 64, "affected node[%d]", i);
-            pkStrings->AddInline(FUN_00a7d5a0(acPrefix, pkNode));
+            pkStrings->AddInline(NiGetViewerString(acPrefix, pkNode));
             i++;
         }
         kPos = m_pkUnaffectedHead;
@@ -175,7 +175,7 @@ void Zx3Effect::FUN_00a69140(StrArr* pkStrings)
             NiNode* pkNode = Zx3GetNext(kPos);
             char acPrefix[64];
             NiSprintf(acPrefix, 64, "unaffected node[%d]", i);
-            pkStrings->AddInline(FUN_00a7d5a0(acPrefix, pkNode));
+            pkStrings->AddInline(NiGetViewerString(acPrefix, pkNode));
             i++;
         }
     }
@@ -183,7 +183,7 @@ void Zx3Effect::FUN_00a69140(StrArr* pkStrings)
 
 struct EffectObject : NiDynamicEffect
 {
-    void __thiscall FUN_00a5a900(NiStream* stream);
+    void __thiscall NiAVObject_SaveBinary(NiStream* stream);
     void __thiscall SaveToStream(NiStream* stream);
 };
 static __forceinline unsigned int WriteBytes(NiBinaryStream* output, const void* bytes, unsigned int length)
@@ -203,7 +203,7 @@ static __forceinline void WriteLinkedObject(NiStream* stream, NiNode*& object)
 // pdb params: kStream
 void __thiscall EffectObject::SaveToStream(NiStream* stream)
 {
-    FUN_00a5a900(stream);
+    NiAVObject_SaveBinary(stream);
     unsigned char enabled = m_bEffectEnabled;
     NiBinaryStream* output = stream->m_pBackingStream;
     WriteBytes(output, &enabled, 1);
@@ -232,13 +232,14 @@ class FNVEffect : public NiDynamicEffect
 {
   public:
     bool __thiscall NiAVObject_IsEqual(FNVEffect* other);
-    bool __thiscall FUN_00a68d80(FNVEffect* other);
+    bool __thiscall NiDynamicEffect_IsEqual(FNVEffect* other);
 };
 // Returns false if counts differ or paired entries differ in nullness; otherwise returns true if NiAVObject_IsEqual succeeds.
 // @fnv 0x00a68d80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiDynamicEffect::IsEqual | NiDynamicEffect.obj | fnv360_0822_retail, objrun, low
 // pdb params: pkObject
-bool __thiscall FNVEffect::FUN_00a68d80(FNVEffect* other)
+bool __thiscall FNVEffect::NiDynamicEffect_IsEqual(FNVEffect* other)
 {
     if (!NiAVObject_IsEqual(other))
         return false;

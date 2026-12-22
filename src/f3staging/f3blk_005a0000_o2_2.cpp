@@ -37,7 +37,7 @@ struct A98 : Arr { ~A98() { vptr=&DAT_00dffe50; if(data) { DAT_00dffe50.release(
 struct Ae4 : Arr { ~Ae4() { vptr=&DAT_00dffe50; if(data) { DAT_00dffe50.release(this,data); data=0; capacity=0; count=0; } } };
 struct Af4 : Arr { ~Af4() { vptr=&DAT_00dffec0; if(data) { DAT_00dffec0.release(this,data); data=0; capacity=0; count=0; } } };
 struct A88 { int unk00,unk04,unk08,unk0c; void FUN_005b8f90(); ~A88(){ FUN_005b8f90(); } };
-struct Ad0 : Arr { void FUN_005e5240(void*,unsigned int); ~Ad0() { vptr=&DAT_00e008c4; if(data) { FUN_005e5240(data,count); vptr->release(this,data); data=0; capacity=0; count=0; } } };
+struct Ad0 : Arr { void BSSimpleArray__DestructItems_2(void*,unsigned int); ~Ad0() { vptr=&DAT_00e008c4; if(data) { BSSimpleArray__DestructItems_2(data,count); vptr->release(this,data); data=0; capacity=0; count=0; } } };
 struct Aux { int unka8,unkac,unkb0,unkb4,unkb8,unkbc,unkc0,unkc4,unkc8,unkcc; void FUN_005c3620(); };
 struct Obj { virtual void destroy(bool); void FUN_005d89b0(void*); };
 struct Owner : Base, Side, Ref {
@@ -61,8 +61,8 @@ namespace f3m_005a72a0 {
 namespace FormCapability {
 
 struct CapabilityData {
-    bool FUN_00403500() const;
-    bool FUN_00403550() const;
+    bool EffectItemList_HasTargetEffect() const;
+    bool EffectItemList_HasTouchEffect() const;
     bool FUN_004035a0() const;
 };
 
@@ -73,7 +73,7 @@ struct Form {
     unsigned int field08, field0c, field10, field14, field18, field1c, field20;
     CapabilityData capabilities;
 
-    bool FUN_0047cb20() const;
+    bool AlchemyItem_IsFood() const;
 
     unsigned char ByteAt(unsigned int offset) const
     {
@@ -134,7 +134,7 @@ bool __cdecl FUN_005a72a0(const Form* form, int kind)
                 allowed = true;
             break;
         case 47:
-            if (kind == 17 || (kind == 18 && form->FUN_0047cb20()))
+            if (kind == 17 || (kind == 18 && form->AlchemyItem_IsFood()))
                 allowed = true;
             break;
         case 29:
@@ -190,11 +190,11 @@ bool __cdecl FUN_005a72a0(const Form* form, int kind)
             case 27:
                 switch (kind) {
                 case 25:
-                    if (form->capabilities.FUN_00403500())
+                    if (form->capabilities.EffectItemList_HasTargetEffect())
                         allowed = true;
                     break;
                 case 26:
-                    if (form->capabilities.FUN_00403550())
+                    if (form->capabilities.EffectItemList_HasTouchEffect())
                         allowed = true;
                     break;
                 case 27:
@@ -251,7 +251,7 @@ void Owner5accf0::FUN_005accf0(int a2)
 namespace f3m_005b8620 {
 struct Array5b8620 {
  void** table; void* buffer; unsigned count; unsigned capacity;
- void FUN_005b8560(void*,void*,unsigned);
+ void BSSimpleArray__MoveItems_2(void*,void*,unsigned);
  void FUN_005b8620(unsigned,unsigned);
 };
 // pdb: BSSimpleArray<SandBoxChoiceListItem,1024>::_ReallocateBuffer | SandBoxPackage.obj | fnv360_0822_debug, caller, low
@@ -260,7 +260,7 @@ void Array5b8620::FUN_005b8620(unsigned amount,unsigned copyCount) {
  if(buffer) {
   if(copyCount==capacity) { buffer=((void* (__thiscall *)(Array5b8620*,void*,unsigned))table[3])(this,buffer,amount); return; }
   void* replacement=((void* (__thiscall *)(Array5b8620*,unsigned))table[1])(this,amount);
-  FUN_005b8560(replacement,buffer,copyCount);
+  BSSimpleArray__MoveItems_2(replacement,buffer,copyCount);
   ((void (__thiscall *)(Array5b8620*,void*))table[2])(this,buffer);
   buffer=replacement;
  } else { buffer=((void* (__thiscall *)(Array5b8620*,unsigned))table[1])(this,amount); capacity=amount; }
@@ -271,10 +271,10 @@ void Array5b8620::FUN_005b8620(unsigned amount,unsigned copyCount) {
 #include <windows.h>
 namespace f3m_005a22f0 {
 namespace Release160{
-struct Heap160{void FUN_0086ba60(void*);};extern Heap160 DAT_01090a78;
-struct Owner160{unsigned int unk00,unk04,unk08,unk0c,unk10,unk14;long references;void FUN_005a2110();void FUN_005a22f0();};
+struct Heap160{void MemoryManager_Deallocate(void*);};extern Heap160 DAT_01090a78;
+struct Owner160{unsigned int unk00,unk04,unk08,unk0c,unk10,unk14;long references;void ActorCause_Destructor();void FUN_005a22f0();};
 // pdb: ActorCause::DecRefCount | ActorCause.obj | fnv360_0721_beta, call_gap, low, conflict (bridge: NiPointer<ActorCause>::operator=)
-void Owner160::FUN_005a22f0(){if(!InterlockedDecrement(&references)&&this){FUN_005a2110();DAT_01090a78.FUN_0086ba60(this);}}
+void Owner160::FUN_005a22f0(){if(!InterlockedDecrement(&references)&&this){ActorCause_Destructor();DAT_01090a78.MemoryManager_Deallocate(this);}}
 }
 }   // namespace f3m_005a22f0
 
@@ -328,11 +328,12 @@ FUN_005aff50::FUN_005aff50(unsigned int a, float b, unsigned int c, unsigned int
 }   // namespace f3m_005aff50
 
 // @f3 0x005a6550
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005a6550 {
 namespace q162 {
 struct P3 { float x,y,z; };
 struct BaseRec { int unk00; unsigned char type; };
-struct Src { int FUN_004a0890(); };
+struct Src { int BaseProcess_GetInstanceDataThatIsRunning(); };
 struct Part { char pad[0x30]; Src* src; };
 struct PartList { Part* FUN_0040bdd0(); };
 struct Ref {
@@ -564,9 +565,9 @@ struct Ref {
     BaseRec* base;
     int unk20,unk24,unk28,unk2C,unk30,unk34,unk38,unk3C;
     PartList parts;
-    bool FUN_004e7210();
+    bool TESObjectREFR_IsFurniture();
     float FUN_004e7d40();
-    float FUN_006fa060();
+    float Actor_GetEyeLevel_2();
 };
 }
 namespace q162 {
@@ -581,25 +582,25 @@ struct Owner {
     char unk21,unk22,unk23;
     int unk24,unk28,unk2C;
     Src* src;
-    float FUN_005a6550(Ref* obj, int unused);
+    float TESPackage_GetPackageRadiusActorToRefTarget(Ref* obj, int unused);
 };
 // pdb: TESPackage::GetPackageRadiusActorToRefTarget | Package.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apMobileObject, abSecondLoc
-float Owner::FUN_005a6550(Ref* obj, int unused)
+float Owner::TESPackage_GetPackageRadiusActorToRefTarget(Ref* obj, int unused)
 {
     int result = 0;
     Ref* actor = 0;
     if (obj->IsActor()) actor = obj;
     Ref* target = obj->Resolve();
     if (target) {
-        if (target->FUN_004e7210()) result = 10;
+        if (target->TESObjectREFR_IsFurniture()) result = 10;
         else if (target->base == DAT_01071664 || target->base == DAT_01071660) result = 20;
         else {
             Part* part = actor->parts.FUN_0040bdd0();
             Src* s = 0;
             if (type == 0x1c && part) s = part->src;
             if (!s && !(src && mode != 0x1a)) s = 0; else if (!s) s = src;
-            if (s) result = s->FUN_004a0890();
+            if (s) result = s->BaseProcess_GetInstanceDataThatIsRunning();
             if (!result && !target->IsActor()) {
                 result = (int)target->FUN_004e7d40();
                 switch (target->base->type) {
@@ -610,7 +611,7 @@ float Owner::FUN_005a6550(Ref* obj, int unused)
                         float measured = actor->Measure();
                         result += (int)measured;
                         double z = actor->Position()->z;
-                        float adjusted = (float)(actor->FUN_006fa060() + z - measured);
+                        float adjusted = (float)(actor->Actor_GetEyeLevel_2() + z - measured);
                         float tz = target->Position()->z;
                         if (adjusted > tz) {
                             double delta = adjusted - tz;
@@ -639,7 +640,7 @@ extern DWORD DAT_010f3170;
 extern int DAT_01066b94;
 namespace f3m_005a11e0 {
 
-extern "C" void __cdecl FUN_00901f10(void*,int);
+extern "C" void __cdecl hkArrayUtil__reserveMore(void*,int);
 
 namespace CollisionPrimitiveBuild {
 struct Point3 {
@@ -673,7 +674,7 @@ struct HeapObject {
     static void* operator new(unsigned int bytes) {return FUN_0089eb90(bytes);}
     static void operator delete(void*,unsigned int);
 };
-struct Allocator {void FUN_008f6d90(void*,unsigned int,int);};
+struct Allocator {void hkThreadMemory_deallocateChunk(void*,unsigned int,int);};
 template<class T> struct Array {
     T* data;
     int size;
@@ -683,11 +684,11 @@ template<class T> struct Array {
         if((static_cast<unsigned int>(capacityFlags)&0x80000000u)==0) {
             unsigned int capacity=capacityFlags&0x3fffffff;
             Allocator* allocator=(Allocator*)TlsGetValue(DAT_010f3170);
-            allocator->FUN_008f6d90(data,capacity*sizeof(T),0x17);
+            allocator->hkThreadMemory_deallocateChunk(data,capacity*sizeof(T),0x17);
         }
     }
     __forceinline void Add(const T& item) {
-        if(size==(capacityFlags&0x3fffffff))FUN_00901f10(this,sizeof(T));
+        if(size==(capacityFlags&0x3fffffff))hkArrayUtil__reserveMore(this,sizeof(T));
         data[size++]=item;
     }
 };
@@ -708,7 +709,7 @@ struct __declspec(align(16)) BodyInfo : InfoHeader {
         if((static_cast<unsigned int>(capacityFlags)&0x80000000u)==0) {
             unsigned int capacity=capacityFlags&0x3fffffff;
             Allocator* allocator=(Allocator*)TlsGetValue(DAT_010f3170);
-            allocator->FUN_008f6d90(arrayData,capacity*8,0x17);
+            allocator->hkThreadMemory_deallocateChunk(arrayData,capacity*8,0x17);
         }
     }
 };
@@ -757,14 +758,14 @@ struct CollisionBase : HeapObject {
     unsigned int unk04,unk08,unk0c,unk10;
     CollisionBase(SceneNode* node){FUN_008d9fd0(node);}
     void FUN_008d9fd0(SceneNode* node);
-    void FUN_008da000(Body* body);
+    void bhkNiCollisionObject_SetWorldObject(Body* body);
 };
 struct CollisionObject : CollisionBase {
     CollisionObject(SceneNode* node):CollisionBase(node){table=&DAT_01066b94;}
 };
 struct PrimitiveSource {
     unsigned int FUN_00ba2040();
-    void FUN_00ba4560(unsigned int index,int* type,Point3* center,Point3* dimensions);
+    void CSpeedTreeRT_GetCollisionObject(unsigned int index,int* type,Point3* center,Point3* dimensions);
 };
 struct Owner {
     virtual void v000();
@@ -834,11 +835,11 @@ struct Owner {
     virtual void v100();
     virtual void v104();
     virtual SceneNode* CollisionNode();
-    void FUN_005a11e0(PrimitiveSource* source,float factor);
+    void BSTreeNode_MakeHavokLeaves(PrimitiveSource* source,float factor);
 };
 // pdb: BSTreeNode::MakeHavokLeaves | BSTreeNode.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: apST, afScale
-void Owner::FUN_005a11e0(PrimitiveSource* source,float factor) {
+void Owner::BSTreeNode_MakeHavokLeaves(PrimitiveSource* source,float factor) {
     if(DAT_01073d7c==1) {
         unsigned int count=source->FUN_00ba2040();
         if(count) {
@@ -848,7 +849,7 @@ void Owner::FUN_005a11e0(PrimitiveSource* source,float factor) {
             if(count==1) {
                 Point3 dimensions,center;
                 int type;
-                source->FUN_00ba4560(0,&type,&center,&dimensions);
+                source->CSpeedTreeRT_GetCollisionObject(0,&type,&center,&dimensions);
                 ScaleInPlace(center,DAT_00dbe7c0,scale);
                 ScaleInPlace(dimensions,DAT_00dbe7c0,scale);
                 switch(type) {
@@ -887,7 +888,7 @@ void Owner::FUN_005a11e0(PrimitiveSource* source,float factor) {
                 for(unsigned int i=0;i<count;++i) {
                     Point3 dimensions,center;
                     int type;
-                    source->FUN_00ba4560(i,&type,&center,&dimensions);
+                    source->CSpeedTreeRT_GetCollisionObject(i,&type,&center,&dimensions);
                     if(type==0) {
                         ScaleInPlace(center,DAT_00dbe7c0,scale);
                         dimensions[0]=float(float(dimensions[0]*DAT_00dbe7c0)*scale);
@@ -901,7 +902,7 @@ void Owner::FUN_005a11e0(PrimitiveSource* source,float factor) {
             bodyInfo.filterInfo=0x40009;
             Body* body=new FUN_004e64b0(bodyInfo);
             CollisionObject* collision=new CollisionObject(node);
-            collision->FUN_008da000(body);
+            collision->bhkNiCollisionObject_SetWorldObject(body);
         }
     }
 }
@@ -921,12 +922,12 @@ struct Obj5ae7e0 {
     int m_08;
     int m_0c;
     int m_10;
-    void FUN_005ae7e0(int a0);
+    void TESConditionItem_SetDefaultDataForFunction(int a0);
 };
 
 // pdb: TESConditionItem::SetDefaultDataForFunction | TESConditionItem.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiFunc
-void Obj5ae7e0::FUN_005ae7e0(int a0)
+void Obj5ae7e0::TESConditionItem_SetDefaultDataForFunction(int a0)
 {
     int idx = a0;
     if (a0 >= 0x1000 && a0 <= 0x1237)
@@ -980,7 +981,7 @@ namespace f3m_005a2490 {
 namespace f3m_005a2490 {
 // pdb: ActorValue::ToArrayIndex | ActorValue.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiSection, aiIndex
-char __cdecl FUN_005a2490(int type, int value)
+char __cdecl ActorValue_ToArrayIndex(int type, int value)
 {
     switch (type) {
     case 0: return value - 5;

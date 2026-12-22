@@ -3,7 +3,7 @@
 #include "f3_common.h"
 // src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp)
 struct hkp3AxisSweep {
-    int FUN_00d11630();
+    int hkp3AxisSweep_getAabbCacheSize();
 };
 unsigned short MaxUnsignedShort(unsigned short ausLeft, unsigned short ausRight);
 struct BSAudio { void* p; int a; int b; };
@@ -21,7 +21,7 @@ struct D1A0E0MemoryRouter {
 
     D1A0E0Allocator& heap() { return *m_pStreamAllocator; }
 };
-void __cdecl FUN_00c908c0(D1A0E0Allocator* alloc, void* array, int numElements, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(D1A0E0Allocator* alloc, void* array, int numElements, int sizeElem);
 struct D1A0E0Entry {
     unsigned short m_flags;
     unsigned short m_uiEdgeIndex;
@@ -41,7 +41,7 @@ struct D1A0E0EntryArray {
         if (cap < n) {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(D1A0E0Entry));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(D1A0E0Entry));
         }
     }
 
@@ -57,7 +57,7 @@ struct S_00d1a180_Allocator {
     int unk0;
 };
 struct S_00d1a180_ArrayUtil {
-    static int __cdecl FUN_00c908c0(S_00d1a180_Allocator& alloc, void* arr, int numElem, int elemSize);
+    static int __cdecl InitSetting_iMaxArrowsInQuiver(S_00d1a180_Allocator& alloc, void* arr, int numElem, int elemSize);
 };
 struct S_00d1a180_Router {
     int unk0; int unk4; int unk8; int unkC;
@@ -91,7 +91,7 @@ struct S_00d1a180_Axis {
         if (capacity < n) {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            S_00d1a180_ArrayUtil::FUN_00c908c0(a, this, newSize, sizeof(S_00d1a180_EndPoint));
+            S_00d1a180_ArrayUtil::InitSetting_iMaxArrowsInQuiver(a, this, newSize, sizeof(S_00d1a180_EndPoint));
         }
     }
 
@@ -150,13 +150,13 @@ struct FnvArr {
     int m_uiItemCount;
     unsigned int m_cap;
 };
-void __fastcall FUN_00d11c60(void* base, FnvNode* pNode, unsigned short ausValue, FnvNode* pOther, FnvArr* pPairArr);
+void __fastcall hkp3AxisSweep_beginOverlapCheckMarker(void* base, FnvNode* pNode, unsigned short ausValue, FnvNode* pOther, FnvArr* pPairArr);
 struct FUN_00d11da0_cls;
 struct FUN_00d11da0_entry {
     unsigned short key;
     unsigned short value;
 };
-void __cdecl FUN_00c908c0(void* allocator, FUN_00d11da0_cls* self, unsigned int newCap, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* allocator, FUN_00d11da0_cls* self, unsigned int newCap, int elemSize);
 struct FUN_00d11da0_cls {
     FUN_00d11da0_entry* m_data;
     int m_uiItemCount;
@@ -454,7 +454,7 @@ static __forceinline void HandlePair(ThisCls* idx, Record* rec, Record* other, P
     }
 }
 #include <xmmintrin.h>
-void __cdecl FUN_00c908c0(void* alloc, void* self, int newCap, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* alloc, void* self, int newCap, int elemSize);
 struct SweepEndpoint {
     unsigned short m_uiFilterValue;
     unsigned short m_usIndex;
@@ -780,7 +780,7 @@ struct SweepNodesX {
  void SetSizeAndGrow(int n) {
   D1A0E0Allocator& a=SweepRouterX::router()->getHeap();
   int cap=capacity&0x3fffffff;
-  if(cap<n) { int twice=cap*2; FUN_00c908c0(&a,this,n<twice?twice:n,16); }
+  if(cap<n) { int twice=cap*2; InitSetting_iMaxArrowsInQuiver(&a,this,n<twice?twice:n,16); }
   size=n;
  }
 };
@@ -823,7 +823,7 @@ struct Heap {
     template<class T> void ReleaseTemp(Arr<T>& arr);
 };
 static Heap* GetHeap() { return (Heap*)FUN_00c85750(); }
-void __cdecl FUN_00c908c0(IAlloc* a, void* arr, int cap, int esz);
+void __cdecl InitSetting_iMaxArrowsInQuiver(IAlloc* a, void* arr, int cap, int esz);
 template<class T> struct Arr {
     T* data;
     int size;
@@ -836,7 +836,7 @@ template<class T> struct Arr {
         if (c < n) {
             int nc = c * 2;
             if (n >= nc) nc = n;
-            FUN_00c908c0(&a, this, nc, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&a, this, nc, sizeof(T));
         }
         size = n;
     }
@@ -871,7 +871,7 @@ struct SweepHandle { unsigned index; };
 struct __declspec(align(16)) SweepBounds { unsigned v[4]; };
 struct SweepBoundsPair { SweepBounds low,high; };
 struct SweepBox { unsigned lo[4],hi[4]; };
-void __fastcall FUN_00d11c60(void*,CacheNode*,unsigned,CacheNode*,void*);
+void __fastcall hkp3AxisSweep_beginOverlapCheckMarker(void*,CacheNode*,unsigned,CacheNode*,void*);
 void __fastcall RemoveOrAppendTagEntry(void*,CacheNode*,unsigned,CacheNode*,void*);
 void __fastcall AppendPairEntry(CacheNode*,CacheNode*,void*);
 struct SweepTarget {
@@ -931,7 +931,7 @@ struct SweepTarget {
   return flags;
  }
  template<int Axis> __forceinline void added(CacheNode* a,CacheNode* b,unsigned index,void* out) {
-  if(Axis==0) FUN_00d11c60(pairs,a,index,b,out);
+  if(Axis==0) hkp3AxisSweep_beginOverlapCheckMarker(pairs,a,index,b,out);
   else AppendPairToBuffer((UnkRet*)a,(UnkRet*)b,out);
  }
  template<int Axis> __forceinline void removed(CacheNode* a,CacheNode* b,unsigned index,void* out) {
@@ -1009,10 +1009,10 @@ struct SweepTarget {
   }
   minimum<Axis>(*node)=(unsigned short)position;edge->index=(unsigned short)index;edge->value=(unsigned short)low;
  }
- void FUN_00d12b80(SweepHandle**,const SweepBox*,int,void*,void*);
+ void hkp3AxisSweep_updateAabbsUint32(SweepHandle**,const SweepBox*,int,void*,void*);
 };
 // @f3 0x00993a20
-// Proposed name (inferred, medium confidence): hkp3AxisSweep::updateAabbsUint32
+// name: inferred, medium confidence: hkp3AxisSweep::updateAabbsUint32
 template<int Axis> struct SweepField;
 template<> struct SweepField<0> { static __forceinline unsigned short& lo(CacheNode* n) { return n->minX; } static __forceinline unsigned short& hi(CacheNode* n) { return n->maxX; } };
 template<> struct SweepField<1> { static __forceinline unsigned short& lo(CacheNode* n) { return n->minY; } static __forceinline unsigned short& hi(CacheNode* n) { return n->maxY; } };
@@ -1032,7 +1032,7 @@ template<int Axis> __forceinline unsigned sweepSeparated(CacheNode* node,CacheNo
 }
 
 template<int Axis> __forceinline void sweepAdded(SweepTarget* target,CacheNode* node,CacheNode* other,unsigned index,void* out) {
- if(Axis==0) FUN_00d11c60(target->pairs,node,index,other,out);
+ if(Axis==0) hkp3AxisSweep_beginOverlapCheckMarker(target->pairs,node,index,other,out);
  else AppendPairToBuffer((UnkRet*)node,(UnkRet*)other,out);
 }
 
@@ -1119,7 +1119,7 @@ template<int Axis> __forceinline void sweepUpdateAxis(SweepTarget* target,CacheN
  edge->value=(unsigned short)low;
 }
 
-void SweepTarget::FUN_00d12b80(SweepHandle** handles,const SweepBox* boxes,int count,void* add,void* remove) {
+void SweepTarget::hkp3AxisSweep_updateAabbsUint32(SweepHandle** handles,const SweepBox* boxes,int count,void* add,void* remove) {
  SweepHandle** end=handles+count;
  for(SweepHandle** current=handles;current<end;++current,++boxes) {
   SweepBoundsPair bounds;

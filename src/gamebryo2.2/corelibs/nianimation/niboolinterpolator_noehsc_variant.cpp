@@ -1,7 +1,7 @@
 #include "f3_common.h"
 // src/gamebryo2.2/corelibs/nianimation/niboolinterpolator_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-int __stdcall FUN_00a53070(unsigned short usChannel);
+int __stdcall ActorPathHandler_NoPathUpdate(unsigned short usChannel);
 struct FUN_00a53080_shell
 {
     int __thiscall GetThirdValue(int arg);
@@ -53,7 +53,7 @@ struct NiBoolInterpolator : HC1Base
     NiPointer<NiBoolData> m_spBoolData;
     bool __thiscall FUN_00a3c5b0(NiStream*);
 };
-void __cdecl FUN_00a537a0(float m_fStartTime, float m_fMaximumDistance);
+void __cdecl NiBoolData_GuaranteeKeysAtStartAndEnd(float m_fStartTime, float m_fMaximumDistance);
 struct NiBoolData_shell
 {
     void AddBooleanKey(float m_fStartTime, float m_fMaximumDistance);
@@ -62,7 +62,7 @@ struct NiBoolInterpolator_shell
 {
     int _pad[4];
     NiBoolData_shell* m_spBoolData;
-    void FUN_00a531f0(float m_fStartTime, float m_fMaximumDistance);
+    void NiBoolInterpolator_GuaranteeTimeRange(float m_fStartTime, float m_fMaximumDistance);
 };
 struct FUN_00a530a0_shell
 {
@@ -72,7 +72,7 @@ struct FUN_00a530a0_shell
     unsigned char unk0c;
     int unk10;
 
-    unsigned char __thiscall FUN_00a530a0(int unused);
+    unsigned char __thiscall NiBoolInterpolator_GetChannelPosed(int unused);
 };
 extern unsigned char DAT_0109a914;
 struct S_00a53680_Stream;
@@ -276,8 +276,8 @@ struct FUN_00a536d0_arr
     unsigned short m_usElementCount;
     unsigned short unk0c;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int newSize);
-    void FUN_0096ae90(unsigned int index, void* item);
+    void NiTArray_SetSize_3(unsigned int newSize);
+    void NiTArray_SetAt(unsigned int index, void* item);
 };
 struct FUN_00a536d0_self
 {
@@ -287,8 +287,8 @@ struct FUN_00a536d0_self
     void* m_spBoolData;
     void FUN_00a3cbf0(FUN_00a536d0_arr* pArr);
 };
-void* FUN_00a7d330(int value);
-void* FUN_00a7d410(const char* fmt, unsigned int value);
+void* NiGetViewerString_2(int value);
+void* NiGetViewerString_3(const char* fmt, unsigned int value);
 void* FUN_00a7d5a0(const char* fmt, void* value);
 extern int DAT_011f404c;
 struct FUN_00a536d0_cls
@@ -382,7 +382,7 @@ struct S_00a533c0_Class
     bool __thiscall NiBoolInterpolator_Update(float fValue, int iValue, unsigned char* pOut);
 };
 void __cdecl FUN_00aa1000();
-void __cdecl FUN_00aa0ab0();
+void __cdecl NiKeyBasedInterpolator_CopyMembers();
 class CloningProcessA535;
 class TESObjectDoorController
 {
@@ -504,7 +504,7 @@ struct NiStreamData
     int unk240, unk244, unk248;
     NiBinaryStream* m_pUnderlyingStream;
 
-    NiBoolData* FUN_00a64620();
+    NiBoolData* NiStream_ResolveLinkID();
 };
 
 }

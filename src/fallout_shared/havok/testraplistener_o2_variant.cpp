@@ -36,7 +36,7 @@ struct FUN_0062dee0_shell
 extern int DAT_0104e3f4;
 struct FUN_0062e040_shell
 {
-    void FUN_0062e040();
+    void SurgeryMenu_Destructor();
 };
 struct FUN_0062c700_shell
 {
@@ -52,7 +52,7 @@ struct FUN_0062d710_shell : FUN_0062d740_shell
 };
 struct TESTrapListener
 {
-    void FUN_0062d8a0();
+    void ListBox_NumUnfiltered_2();
     void* FUN_0062d870(unsigned int flags);
 };
 struct FUN_0062e200_shell

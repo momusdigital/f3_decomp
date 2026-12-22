@@ -30,12 +30,12 @@ public:
     virtual void Slot1C();
     virtual void Release(ActionResource* resource);
 
-    void FUN_00bce370(ActionResource** resource);
+    void BSTaskletManager_DestroyTaskGroup(ActionResource** resource);
 };
 
 // pdb: BSTaskletManager::DestroyTaskGroup | BSTaskletManager.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: aGroup
-void ActionResourceOwner::FUN_00bce370(ActionResource** resource)
+void ActionResourceOwner::BSTaskletManager_DestroyTaskGroup(ActionResource** resource)
 {
     if (*resource)
     {
@@ -85,12 +85,12 @@ extern AFEventTriple DAT_0108ec68;
 
 struct AFEventQueue {
     void Post(int type, int arg, int value, int extra, AFRefHandle handle, AFEventTriple triple);
-    void FUN_00bd2ca0(int arg, unsigned short value);
+    void BSAudioManager_SetReverbAttenuation(int arg, unsigned short value);
 };
 
 // pdb: BSAudioManager::SetReverbAttenuation | BSAudioManager.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aiSoundID, aiReverbAtt
-void AFEventQueue::FUN_00bd2ca0(int arg, unsigned short value)
+void AFEventQueue::BSAudioManager_SetReverbAttenuation(int arg, unsigned short value)
 {
     Post(0x22, arg, value, 0, AFRefHandle(0), DAT_0108ec68);
 }
@@ -144,7 +144,7 @@ extern void __cdecl FUN_00c01e8b();
 struct Reader {
  unsigned position;
  std::vector<unsigned char> bytes;
- int FUN_00ba92d0();
+ int CTreeFileAccess_ParseInt();
  float FUN_00ba92a0();
  FUN_00bc2e20* CTreeFileAccess_ParseBranchParameter();
  bool readBool() {
@@ -153,11 +153,11 @@ struct Reader {
 };
 // pdb: SIdvBranchInfo::Parse | BranchInfo.obj | fnv360_0822_retail, ustr, medium
 // pdb params: cFile
-FUN_00bc4c70* __cdecl FUN_00bc4f60(Reader* reader) {
+FUN_00bc4c70* __cdecl SIdvBranchInfo_Parse(Reader* reader) {
  FUN_00bc4c70* result=new FUN_00bc4c70;
- if(reader->FUN_00ba92d0()!=1016)
+ if(reader->CTreeFileAccess_ParseInt()!=1016)
   throw IdvFileError(std::string("malformed branch data"),false);
- int token=reader->FUN_00ba92d0();
+ int token=reader->CTreeFileAccess_ParseInt();
  do {
   switch(token) {
    case 6000: result->unk50.set(reader->CTreeFileAccess_ParseBranchParameter());break;
@@ -169,8 +169,8 @@ FUN_00bc4c70* __cdecl FUN_00bc4f60(Reader* reader) {
    case 6005: result->unk64.set(reader->CTreeFileAccess_ParseBranchParameter());break;
    case 6006: result->unk68.set(reader->CTreeFileAccess_ParseBranchParameter());break;
    case 6007: result->unk6c.set(reader->CTreeFileAccess_ParseBranchParameter());break;
-   case 6008: result->unk00=reader->FUN_00ba92d0();break;
-   case 6009: result->unk04=reader->FUN_00ba92d0();break;
+   case 6008: result->unk00=reader->CTreeFileAccess_ParseInt();break;
+   case 6009: result->unk04=reader->CTreeFileAccess_ParseInt();break;
    case 6010: result->unk08=reader->FUN_00ba92a0();break;
    case 6011: result->unk0c=reader->FUN_00ba92a0();break;
    case 6012: result->unk10=reader->FUN_00ba92a0();break;
@@ -180,7 +180,7 @@ FUN_00bc4c70* __cdecl FUN_00bc4f60(Reader* reader) {
    case 6016: result->unk1d=reader->readBool();break;
    default: throw IdvFileError(std::string("malformed general branch information"),false);
   }
-  token=reader->FUN_00ba92d0();
+  token=reader->CTreeFileAccess_ParseInt();
  }while(token!=1017);
  return result;
 }
@@ -194,7 +194,7 @@ public:
 };
 
 // pdb: BSTaskletManager::QInstance | BSTaskletManager_Xenon.obj | fnv360_0822_retail, call_seq, medium
-BSTaskletManager* FUN_00bce1f0()
+BSTaskletManager* BSTaskletManager_QInstance()
 {
     static BSTaskletManager s_manager(6);
     return &s_manager;
@@ -315,7 +315,7 @@ bool Sortable_bd7c70::FUN_00bd7c70(const Sortable_bd7c70* other) const
 }
 
 // @f3 0x00bc2130
-// Proposed name (inferred, medium confidence): std::fill
+// name: inferred, medium confidence: std::fill
 struct Elem24AP
 {
     int unk00;
@@ -325,7 +325,7 @@ struct Elem24AP
     int unk10;
     int unk14;
 };
-void __cdecl FUN_00bc2130(Elem24AP* first, Elem24AP* last, const Elem24AP& value)
+void __cdecl std_fill_9(Elem24AP* first, Elem24AP* last, const Elem24AP& value)
 {
     for (; first != last; ++first)
         *first = value;
@@ -352,29 +352,30 @@ __declspec(noinline) void FNV_Bd2d40_Obj::SetCompletionCallback() {
     DAT_00bd2d40_effect = 1;
 }
 
-int __stdcall FUN_00bd6800(int, FNV_Callback, int);
+int __stdcall BSAudioManager_QInstance(int, FNV_Callback, int);
 
 struct FNV_Bd0510_Obj {
     int unk00;
 
-    void FUN_00bd0510(FNV_Callback callback, int value);
+    void BSSoundHandle_SetCompletionCallback(FNV_Callback callback, int value);
 };
 
 // pdb: BSSoundHandle::SetCompletionCallback | BSSoundHandle.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apfnCallback, apContext
-void FNV_Bd0510_Obj::FUN_00bd0510(FNV_Callback callback, int value) {
+void FNV_Bd0510_Obj::BSSoundHandle_SetCompletionCallback(FNV_Callback callback, int value) {
     if (DAT_011790c8->unk04 == 0 && callback != 0) {
         callback(value, 0);
     }
 
     int result = unk00;
     if (result != -1) {
-        result = FUN_00bd6800(result, callback, value);
+        result = BSAudioManager_QInstance(result, callback, value);
         ((FNV_Bd2d40_Obj*)result)->SetCompletionCallback();
     }
 }
 
 // @f3 0x00bd8d50
+// name: inferred, medium confidence (two separate readings agree): BSWin32GameSound::SetVolume
 #include <math.h>
 extern float DAT_01179418;
 namespace f3m_00bd8d50 {
@@ -407,7 +408,7 @@ struct CSub
     float FUN_00bd0570();
 };
 
-CSub* __stdcall FUN_00bd6800(float value, int ctx);
+CSub* __stdcall BSAudioManager_QInstance(float value, int ctx);
 
 
 class CObj
@@ -522,12 +523,12 @@ public:
     CVt* unk19c;
     CVt* unk1a0;
 
-    bool FUN_00bd8d50(float value);
-    bool FUN_00bd7880();
-    bool FUN_00bd7890();
+    bool BSWin32GameSound_SetVolume(float value);
+    bool BSGameSound_Is3DSound();
+    bool BSGameSound_Is2DRadiusSound();
 };
 
-bool CObj::FUN_00bd8d50(float value)
+bool CObj::BSWin32GameSound_SetVolume(float value)
 {
     unk24 = value;
     float ratio = unk1a / 100.0;
@@ -538,7 +539,7 @@ bool CObj::FUN_00bd8d50(float value)
     else if (value < 0.0f)
         value = 0.0f;
 
-    float v = FUN_00bd6800(value, unk08)->FUN_00bd0570();
+    float v = BSAudioManager_QInstance(value, unk08)->FUN_00bd0570();
     if (!((unsigned char)(unk10 >> 9) & 1) && ((unsigned char)(unk10 >> 16) & 1) &&
         !((unsigned char)(unk08 >> 12) & 1))
         v = 1e-5f;
@@ -552,7 +553,7 @@ bool CObj::FUN_00bd8d50(float value)
     damage -= amount;
     damage -= (int)unk1c;
     damage -= (int)unk18;
-    if (FUN_00bd7880() || FUN_00bd7890())
+    if (BSGameSound_Is3DSound() || BSGameSound_Is2DRadiusSound())
         damage -= (int)unk1e;
     if (unk08 & 0x80000)
         damage -= (unsigned short)(DAT_01179418 * 100.0);
@@ -742,12 +743,12 @@ public:
 
     bool enabled;
 
-    bool FUN_00bce2c0(unsigned int* out);
+    bool BSTaskletManager_CreateTaskGroup(unsigned int* out);
 };
 
 // pdb: BSTaskletManager::CreateTaskGroup | BSTaskletManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aResult
-bool Source::FUN_00bce2c0(unsigned int* out)
+bool Source::BSTaskletManager_CreateTaskGroup(unsigned int* out)
 {
     bool result;
     if (enabled) {
@@ -812,20 +813,20 @@ namespace f3m_00bd0410 {
 struct Obj {
     void FUN_00bd3020();
 };
-Obj* __stdcall FUN_00bd6800(int handle, int param, int kind);
+Obj* __stdcall BSAudioManager_QInstance(int handle, int param, int kind);
 }
 using namespace f3m_00bd0410;
 struct Handle_bd0410 {
     int m_handle;
-    bool FUN_00bd0410(int param);
+    bool BSSoundHandle_FadeOutAndRelease(int param);
 };
 // pdb: BSSoundHandle::FadeOutAndRelease | BSSoundHandle.obj | fnv360_0822_retail, call_seq, medium, conflict (skyrim: Actor::IsDeferredKill)
 // pdb params: aiMilliseconds
-bool Handle_bd0410::FUN_00bd0410(int param)
+bool Handle_bd0410::BSSoundHandle_FadeOutAndRelease(int param)
 {
     if (m_handle == -1)
         return false;
-    FUN_00bd6800(m_handle, param, 0x26)->FUN_00bd3020();
+    BSAudioManager_QInstance(m_handle, param, 0x26)->FUN_00bd3020();
     m_handle = -1;
     return true;
 }
@@ -891,13 +892,13 @@ struct Data1031 {
     int unk40;
     int value44;
 };
-Data1031* __cdecl FUN_00bcb240(void* first, int third);
+Data1031* __cdecl ArchiveManager_GetArchiveForFile(void* first, int third);
 void __cdecl FileFinder_PlatformGetFileTime(void* source, Output1031* output);
 // pdb: FileFinder::GetFileTime | FileFinder.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: apFileName, arFileTime, aiArchiveType
-void __cdecl FUN_00bc77c0(void* source, Output1031* output, int third) {
+void __cdecl FileFinder_GetFileTime(void* source, Output1031* output, int third) {
     memset(output, 0, sizeof(*output));
-    Data1031* data = FUN_00bcb240(source, third);
+    Data1031* data = ArchiveManager_GetArchiveForFile(source, third);
     if (data) source = &data->value44;
     FileFinder_PlatformGetFileTime(source, output);
 }
@@ -906,7 +907,7 @@ void __cdecl FUN_00bc77c0(void* source, Output1031* output, int third) {
 // @f3 0x00bd2cf0
 namespace f3m_00bd2cf0 {
 // BSAudioManager_Release -- posts event 0x26 with one value and always succeeds.
-// Same shape as AFEventQueue::FUN_00bd2ca0 in the pack unit (matched there);
+// Same shape as AFEventQueue::BSAudioManager_SetReverbAttenuation in the pack unit (matched there);
 // this one has a single dword parameter, zero value/extra, and returns true.
 
 struct AFEventQueueDerived : AFEventQueue
@@ -960,12 +961,12 @@ public:
     float unk44;
     int unk48;
 
-    F3Obj& FUN_00bc5430(const F3Obj& source);
+    F3Obj& CBillboardLeaf_OperatorAssign(const F3Obj& source);
 };
 
 // pdb: CBillboardLeaf::operator= | BillboardLeaf.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: cRight
-F3Obj& F3Obj::FUN_00bc5430(const F3Obj& source)
+F3Obj& F3Obj::CBillboardLeaf_OperatorAssign(const F3Obj& source)
 {
     if (&source != this)
     {
@@ -992,7 +993,7 @@ F3Obj& F3Obj::FUN_00bc5430(const F3Obj& source)
 class Heap_00bd1ed0
 {
 public:
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap_00bd1ed0 DAT_01090a78;
 
@@ -1024,7 +1025,7 @@ void Queue_00bd1ed0::FUN_00bd1ed0()
         head = next;
         node->next = 0;
         node->FUN_00bd1420();
-        DAT_01090a78.FUN_0086ba60(node);
+        DAT_01090a78.MemoryManager_Deallocate(node);
     }
 }
 
@@ -1053,7 +1054,7 @@ struct Clm2daInner
     int unk14;
     int unk18;
     int unk1c;
-    void FUN_0042eff0(Clm2daSrc* p, int n, int m);
+    void std_basic_string_assign(Clm2daSrc* p, int n, int m);
 };
 
 struct Clm2daOuter
@@ -1076,7 +1077,7 @@ Clm2daOuter* Clm2daOuter::FUN_00bc2da0(int a, int b, int c, Clm2daSrc* p4, unsig
     in->unk18 = 0xf;
     in->unk14 = 0;
     in->unk04 = 0;
-    in->FUN_0042eff0(p4, 0, -1);
+    in->std_basic_string_assign(p4, 0, -1);
     in->unk1c = p4->unk1c;
     unk2c = p5;
     unk2d = 0;
@@ -1085,7 +1086,7 @@ Clm2daOuter* Clm2daOuter::FUN_00bc2da0(int a, int b, int c, Clm2daSrc* p4, unsig
 }   // namespace f3m_00bc2da0
 
 // @f3 0x00bc20a0
-// Proposed name (inferred, medium confidence): std::_Tree::const_iterator::_Dec
+// name: inferred, medium confidence: std::_Tree::const_iterator::_Dec
 namespace f3m_00bc20a0 {
 namespace f3_tree_decrement {
 void __cdecl FUN_00c01e8b();
@@ -1223,11 +1224,11 @@ template <class _Ty> class _Tree_const_iteratorS : public _BiditS<_Ty>
 class FUN_00b3b440_Iterator : public _Tree_const_iteratorS<ValT>
 {
   public:
-    void FUN_00bc20a0();
+    void std__Tree_const_iterator__Dec();
 };
 
 // @fnv 0x00b3b440
-void FUN_00b3b440_Iterator::FUN_00bc20a0()
+void FUN_00b3b440_Iterator::std__Tree_const_iterator__Dec()
 {
     if (!(this->_Has_container()))
         FUN_00c01e8b();
@@ -1259,7 +1260,7 @@ void FUN_00b3b440_Iterator::FUN_00bc20a0()
 }   // namespace f3m_00bc20a0
 
 // @f3 0x00bc0dc0
-// Proposed name (inferred, medium confidence): std::_Copy_backward_opt
+// name: inferred, medium confidence: std::_Copy_backward_opt
 namespace f3m_00bc0dc0 {
 struct CopyEntryFO3 {
     int unk00;
@@ -1299,7 +1300,7 @@ inline CopyEntryFO3* backward_loop(CopyEntryFO3* first, CopyEntryFO3* last, Copy
         (--dest)->FUN_00bbe9c0(*--last);
     return dest;
 }
-CopyEntryFO3* __cdecl FUN_00bc0dc0(CopyEntryFO3* first, CopyEntryFO3* last, CopyEntryFO3* dest, IterTag, NonScalarTag, RangeTag)
+CopyEntryFO3* __cdecl std__Copy_backward_opt(CopyEntryFO3* first, CopyEntryFO3* last, CopyEntryFO3* dest, IterTag, NonScalarTag, RangeTag)
 {
     int count = last - first;
     CopyEntryFO3* result = dest - count;
@@ -1309,6 +1310,7 @@ CopyEntryFO3* __cdecl FUN_00bc0dc0(CopyEntryFO3* first, CopyEntryFO3* last, Copy
 }   // namespace f3m_00bc0dc0
 
 // @f3 0x00bd2f30
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bd2f30 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 struct NiPoint3_audio
@@ -1343,15 +1345,15 @@ typedef NiPointer_audio<NiRefObject_audio> NiRefObjectPtr_audio;
 extern NiPoint3_audio DAT_0108ec68;
 struct FUN_00bd2f30_cls
 {
-    bool FUN_00bd24f0(int m_uiSoundID, int a, int b, int c, NiRefObjectPtr_audio pSceneObject, NiPoint3_audio kPos);
-    void FUN_00bd2f30(int a, int b);
+    bool BSAudioManager_ComposeMessage(int m_uiSoundID, int a, int b, int c, NiRefObjectPtr_audio pSceneObject, NiPoint3_audio kPos);
+    void BSAudioManager_SetSynchStartTime(int a, int b);
 };
 // @fnv 0x00adc360
 // pdb: BSAudioManager::SetSynchStartTime | BSAudioManager.obj | fnv360_0822_retail, call_seq, low
 // pdb params: aiSoundID, aiStartTime
-void FUN_00bd2f30_cls::FUN_00bd2f30(int a, int b)
+void FUN_00bd2f30_cls::BSAudioManager_SetSynchStartTime(int a, int b)
 {
-    FUN_00bd24f0(0x3c, a, b, b, 0, DAT_0108ec68);
+    BSAudioManager_ComposeMessage(0x3c, a, b, b, 0, DAT_0108ec68);
 }
 }  // namespace f3m_00bd2f30
 
@@ -1580,9 +1582,9 @@ struct ThisAD
     unsigned int unk17c;
     unsigned int unk180;
     EntryAD* entries;
-    const char* FUN_00bc9260(int);
+    const char* Archive_GetDirectoryString(int);
     void FUN_00bce980(BSHashA*);
-    int FUN_00bce9e0(char*, const char*, BSHashA*);
+    int Archive_InvalidateOlderFilesByPath(char*, const char*, BSHashA*);
     int Archive_FindNewerAndInvalidate();
 };
 // Clear matching archive entries; FNV reference adapted to Fallout 3.
@@ -1627,7 +1629,7 @@ int ThisAD::Archive_FindNewerAndInvalidate()
                     }
                 }
                 strcpy_s(buf, 260, DAT_00db85c0);
-                strcat_s(buf, this->FUN_00bc9260(i));
+                strcat_s(buf, this->Archive_GetDirectoryString(i));
                 handle = FUN_00c05a0f(buf, 0);
                 if (handle != -1)
                 {
@@ -1665,7 +1667,7 @@ int ThisAD::Archive_FindNewerAndInvalidate()
         {
             BSHashA hash;
             this->FUN_00bce980(&hash);
-            count = this->FUN_00bce9e0(DAT_011785e0, DAT_00db3438, &hash);
+            count = this->Archive_InvalidateOlderFilesByPath(DAT_011785e0, DAT_00db3438, &hash);
         }
         return count;
     }
@@ -1673,13 +1675,14 @@ int ThisAD::Archive_FindNewerAndInvalidate()
 }
 
 // @f3 0x00bc0ab0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bc0ab0 {
 namespace fo3_00bc0ab0 {
 struct LeafRandom
 {
     LeafRandom();
     ~LeafRandom();
-    float FUN_00bc4b40(float lo, float hi);
+    float CIdvRandom_GetUniform(float lo, float hi);
 };
 
 static const float DAT_00dc27f8 = 10000.0f;
@@ -1706,19 +1709,19 @@ struct LeafInfo
     float** m_tables;   // 44
     float* m_verts;     // 48
     float* m_iSlotIds;  // 4C
-    void FUN_00bc0ab0(int size);
+    void SIdvLeafInfo_InitTables(int size);
 };
 
 // @fnv 0x00b3cf40
 // pdb: SIdvLeafInfo::InitTables | LeafInfo.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: nNumTextures
-void LeafInfo::FUN_00bc0ab0(int size)
+void LeafInfo::SIdvLeafInfo_InitTables(int size)
 {
     m_iElementCount = size;
     m_iSlotIds = new float[m_uiItemCount];
     LeafRandom rng;
     for (int iIndex = 0; iIndex < m_uiItemCount; iIndex++)
-        m_iSlotIds[iIndex] = rng.FUN_00bc4b40(0.0f, DAT_00dc27f8);
+        m_iSlotIds[iIndex] = rng.CIdvRandom_GetUniform(0.0f, DAT_00dc27f8);
 
     m_verts = new float[size * 16];
     float* pfVert = m_verts;
@@ -1756,7 +1759,7 @@ void LeafInfo::FUN_00bc0ab0(int size)
 }   // namespace f3m_00bc0ab0
 
 // @f3 0x00bca160
-// Proposed name (inferred, medium confidence): CompressedArchiveFile::Read
+// name: inferred, medium confidence: CompressedArchiveFile::Read
 #include <string.h>
 namespace f3m_00bca160 {
 struct ArcInflateReadState {
@@ -1767,7 +1770,7 @@ struct ArcInflateReadState {
     unsigned int m_uiAvailableOutputBytes;
 };
 int __cdecl inflate(ArcInflateReadState*,int);
-int __cdecl FUN_00b9d230(ArcInflateReadState*);
+int __cdecl inflateEnd(ArcInflateReadState*);
 struct DecompReadFile {
     unsigned int unk000;
     unsigned int unk004;
@@ -1863,11 +1866,11 @@ struct DecompReadFile {
     unsigned int m_uiUncompressedSize;
     unsigned int m_uiCompressedPosition;
     unsigned int m_uiUncompressedPosition;
-    void FUN_0089edd0();
+    void NiFile_Flush();
     unsigned int FUN_00bc9d80(void*,unsigned int,int);
-    unsigned int FUN_00bca160(char*,unsigned int);
+    unsigned int CompressedArchiveFile_Read(char*,unsigned int);
 };
-unsigned int DecompReadFile::FUN_00bca160(char* buffer, unsigned int size)
+unsigned int DecompReadFile::CompressedArchiveFile_Read(char* buffer, unsigned int size)
 {
     unsigned int bytesToRead = size;
     unsigned int nRead = 0;
@@ -1907,7 +1910,7 @@ unsigned int DecompReadFile::FUN_00bca160(char* buffer, unsigned int size)
                     status = inflate(state, 2);
                     if (status == -2 || status == 2 || status == -3 || status == -4)
                     {
-                        FUN_00b9d230(state);
+                        inflateEnd(state);
                         bytesToRead = 0;
                         break;
                     }
@@ -1918,7 +1921,7 @@ unsigned int DecompReadFile::FUN_00bca160(char* buffer, unsigned int size)
                 m_uiBufferSize += available - state->m_uiAvailableInputBytes;
                 if (state->m_uiAvailableInputBytes == 0)
                 {
-                    FUN_0089edd0();
+                    NiFile_Flush();
                     m_uiBufferReadSize = FUN_00bc9d80(m_pBuffer, m_uiBufferAllocSize, 0);
                 }
             }
@@ -1972,7 +1975,7 @@ unsigned int DecompReadFile::FUN_00bca160(char* buffer, unsigned int size)
 
 // @f3 0x00bdaa50
 namespace fo3_00bdaa50 {
-struct MemoryManager { void FUN_0086ba60(void*); };
+struct MemoryManager { void MemoryManager_Deallocate(void*); };
 extern MemoryManager DAT_01090a78;
 extern int DAT_011793d0;
 struct SndGuid;
@@ -2110,7 +2113,7 @@ struct FUN_00bdc0d0
     __forceinline ~FUN_00bdc0d0();
     __forceinline static void operator delete(void* p)
     {
-        DAT_01090a78.FUN_0086ba60(p);
+        DAT_01090a78.MemoryManager_Deallocate(p);
     }
 };
 struct AudioStreamStorage
@@ -2197,13 +2200,13 @@ FUN_00bdaa50::~FUN_00bdaa50()
     if (unk1A4.pBuf)
     {
         void* buffer = unk1A4.pBuf;
-        DAT_01090a78.FUN_0086ba60(buffer);
+        DAT_01090a78.MemoryManager_Deallocate(buffer);
         unk1A4.pBuf = 0;
     }
     if (unk1C8)
     {
         void* buffer = unk1C8;
-        DAT_01090a78.FUN_0086ba60(buffer);
+        DAT_01090a78.MemoryManager_Deallocate(buffer);
         unk1C8 = 0;
     }
     if (unk228)
@@ -2211,21 +2214,21 @@ FUN_00bdaa50::~FUN_00bdaa50()
         if (unk228->head)
         {
             void* buffer = unk228->head;
-            DAT_01090a78.FUN_0086ba60(buffer);
+            DAT_01090a78.MemoryManager_Deallocate(buffer);
         }
         if (unk228->tail)
         {
             void* buffer = unk228->tail;
-            DAT_01090a78.FUN_0086ba60(buffer);
+            DAT_01090a78.MemoryManager_Deallocate(buffer);
         }
         if (unk228->body)
         {
             void* buffer = unk228->body;
-            DAT_01090a78.FUN_0086ba60(buffer);
+            DAT_01090a78.MemoryManager_Deallocate(buffer);
         }
         {
             void* buffer = unk228;
-            DAT_01090a78.FUN_0086ba60(buffer);
+            DAT_01090a78.MemoryManager_Deallocate(buffer);
         }
     }
     if (unk22C)
@@ -2239,6 +2242,7 @@ FUN_00bdaa50::~FUN_00bdaa50()
 }
 
 // @f3 0x00bc7fc0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3_00bc7fc0 {
 // bssystem/filefinder_filefinder_decls.h: declares NiFile, FileFinder, MemoryManager, FUN_00bcd300, ArchiveManager
 
@@ -2274,7 +2278,7 @@ class FileFinder
         DVD = 5,
         DVDTOHD = 6
     };
-    static NiFile* FUN_00bc7fc0(const char*, NiFile::OpenMode, unsigned int, unsigned int);
+    static NiFile* FileFinder_GetFile(const char*, NiFile::OpenMode, unsigned int, unsigned int);
     static FILE_LOCATION __cdecl Exist(const char*, char*, unsigned int, unsigned int);
     FILE_LOCATION FUN_00bc7d50(char*, char*, unsigned int, unsigned int);
     unsigned int FUN_00afe220(char*, unsigned int, unsigned int);
@@ -2285,7 +2289,7 @@ extern "C" int __cdecl strcpy_s(char*, unsigned int, const char*);
 class MemoryManager
 {
   public:
-    void* FUN_0086b930(unsigned int);
+    void* MemoryManager_Allocate(unsigned int);
 };
 extern MemoryManager DAT_01090a78;
 class FUN_00bcd300 : public NiFile
@@ -2379,21 +2383,21 @@ class FUN_00bcd300 : public NiFile
     FUN_00bcd300(const char*, int, unsigned int, bool);
     static __forceinline void* operator new(unsigned int size)
     {
-        return DAT_01090a78.FUN_0086b930(size);
+        return DAT_01090a78.MemoryManager_Allocate(size);
     }
     static void operator delete(void*);
 };
 class ArchiveManager
 {
   public:
-    static NiFile* FUN_00bcc7a0(const char*, unsigned int, unsigned int);
+    static NiFile* ArchiveManager_GetFile(const char*, unsigned int, unsigned int);
 };
 
 
 // @fnv 0x00afdf20
 // pdb: FileFinder::GetFile | FileFinder.obj | fnv360_0822_retail, call_dedup, low, conflict (skyrim: `anonymous namespace'::GetEffectsDispel)
 // pdb params: apName, aeMode, aiSize, aiArchiveType
-NiFile* FileFinder::FUN_00bc7fc0(const char* name, NiFile::OpenMode mode, unsigned int bufferSize, unsigned int archiveType)
+NiFile* FileFinder::FileFinder_GetFile(const char* name, NiFile::OpenMode mode, unsigned int bufferSize, unsigned int archiveType)
 {
     // These local identifiers preserve MSVC9 stack-slot ordering.
     bool bFileFound;
@@ -2415,7 +2419,7 @@ NiFile* FileFinder::FUN_00bc7fc0(const char* name, NiFile::OpenMode mode, unsign
                 if (pFile == ARCHIVE)
                 {
                     if (!pInputFile)
-                        pInputFile = ArchiveManager::FUN_00bcc7a0(cFileName, bufferSize, archiveType);
+                        pInputFile = ArchiveManager::ArchiveManager_GetFile(cFileName, bufferSize, archiveType);
                     else
                         bFileFound = true;
                 }
@@ -2433,22 +2437,23 @@ NiFile* FileFinder::FUN_00bc7fc0(const char* name, NiFile::OpenMode mode, unsign
 }
 
 // @f3 0x00bc9260
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3_archive_string_0164 {
 extern int DAT_00e2c4d0;
 extern int DAT_00e2c4d4;
 struct ArcMemMgr
 {
-    void FUN_0086ba60(void* p);
-    void* FUN_0086b930(unsigned int uiSize);
+    void MemoryManager_Deallocate(void* p);
+    void* MemoryManager_Allocate(unsigned int uiSize);
 };
 extern ArcMemMgr DAT_01090a78;
 inline void ArcFree(void* p)
 {
-    DAT_01090a78.FUN_0086ba60(p);
+    DAT_01090a78.MemoryManager_Deallocate(p);
 }
 inline void* ArcAlloc(unsigned int uiSize)
 {
-    return DAT_01090a78.FUN_0086b930(uiSize);
+    return DAT_01090a78.MemoryManager_Allocate(uiSize);
 }
 struct ArcEntry
 {
@@ -2603,14 +2608,14 @@ class ArcStream
     {
         return m_pkEntryArray[i].uiIndex;
     }
-    char* FUN_00bc9260(unsigned int uiIndex);
+    char* Archive_GetDirectoryString(unsigned int uiIndex);
 };
 
 // Returns the string at uiIndex, either from the loaded data block or by seeking and reading it from the stream.
 // @fnv 0x00af94c0
 // pdb: Archive::GetDirectoryString | Archive.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: aiDirectoryIndex
-char* ArcStream::FUN_00bc9260(unsigned int uiIndex)
+char* ArcStream::Archive_GetDirectoryString(unsigned int uiIndex)
 {
     if (IsLoaded())
     {
@@ -2633,7 +2638,7 @@ char* ArcStream::FUN_00bc9260(unsigned int uiIndex)
         if (m_pcData)
         {
             pcOld2 = m_pcData;
-            DAT_01090a78.FUN_0086ba60(pcOld2);
+            DAT_01090a78.MemoryManager_Deallocate(pcOld2);
             m_pcData = 0;
         }
         pcNew2 = (char*)ArcAlloc(ucLen);
@@ -2723,7 +2728,7 @@ class BSGameSound
     bool HasSoundFlagTwo();
     bool LoadFromFilename(bool);
     bool CanStartPlayback();
-    bool FUN_00bd78e0(const char*, bool);
+    bool BSGameSound_SetFilename(const char*, bool);
     static unsigned int FUN_00bd78b0(const char* pName);
 };
 extern "C" unsigned int __cdecl strlen(const char*);
@@ -2777,7 +2782,7 @@ unsigned int BSGameSound::FUN_00bd78b0(const char* pName)
 // @fnv 0x00ae9460
 // pdb: BSGameSound::SetFilename | BSGameSound.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apFilename, abAllowDiskAccess
-bool BSGameSound::FUN_00bd78e0(const char* filename, bool resolve)
+bool BSGameSound::BSGameSound_SetFilename(const char* filename, bool resolve)
 {
     bool bResult = true;
     if (!filename)
@@ -2990,7 +2995,7 @@ struct SoundObj
     NiPoint3 position;
     bool is3D;
 
-    bool FUN_00bd7880();
+    bool BSGameSound_Is3DSound();
     void FUN_00bd8460(float maxDist, float minDist);
 };
 
@@ -3007,7 +3012,7 @@ void SoundObj::FUN_00bd8460(float maxDist, float minDist)
         if (is3D)
             SetPosition(position);
     }
-    if (FUN_00bd7880() && voice && unk198)
+    if (BSGameSound_Is3DSound() && voice && unk198)
     {
         if (maxDist > 0.0)
         {
@@ -3094,6 +3099,7 @@ void* NameHash::FUN_00bccda0(const char* path, int mode)
 }   // namespace f3m_00bccda0
 
 // @f3 0x00bc83e0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
 extern unsigned int DAT_011785d8;
 namespace f3m_00bc83e0 {
@@ -3105,7 +3111,7 @@ extern "C" int __cdecl _makepath_s(char* result, unsigned int resultSize, const 
 // @fnv 0x00af4070
 // pdb: WildCard::MakeString | WildCard.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: apDest, apSrc
-void __cdecl FUN_00bc83e0(char* result, const char* source)
+void __cdecl WildCard_MakeString(char* result, const char* source)
 {
     if (DAT_011785d8 & 8)
     {
@@ -3134,27 +3140,28 @@ void __cdecl FUN_00bc83e0(char* result, const char* source)
 }   // namespace f3m_00bc83e0
 
 // @f3 0x00bd7ab0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bd7ab0 {
 
 class ActionResourceCopyTarget
 {
 public:
-    void __thiscall FUN_00bd78e0(int* arg1, int arg2);
-    void __thiscall FUN_00bd7ab0(ActionResourceCopyTarget* src, int unused);
+    void __thiscall BSGameSound_SetFilename(int* arg1, int arg2);
+    void __thiscall BSGameSound_Copy(ActionResourceCopyTarget* src, int unused);
 };
 
-int* __cdecl FUN_00bd6800();
+int* __cdecl BSAudioManager_QInstance();
 
 // pdb: BSGameSound::Copy | BSGameSound.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apToCopy, abPlayable
-void __thiscall ActionResourceCopyTarget::FUN_00bd7ab0(ActionResourceCopyTarget* src, int unused)
+void __thiscall ActionResourceCopyTarget::BSGameSound_Copy(ActionResourceCopyTarget* src, int unused)
 {
     *(int*)((char*)this + 0x144) = *(int*)((char*)src + 0x144);
     *(int*)((char*)this + 0x148) = *(int*)((char*)src + 0x148);
 
-    FUN_00bd78e0((int*)((char*)src + 0x36), 0);
+    BSGameSound_SetFilename((int*)((char*)src + 0x36), 0);
 
-    int* globalPtr = FUN_00bd6800();
+    int* globalPtr = BSAudioManager_QInstance();
     int value = *(int*)((char*)globalPtr + 0x144);
     *(int*)((char*)globalPtr + 0x144) = value + 1;
     *(int*)((char*)this + 0x04) = value;
@@ -3272,6 +3279,7 @@ void __cdecl FUN_00bccb20(const unsigned char* name, const unsigned char* extens
 }   // namespace f3m_00bccb20
 
 // @f3 0x00bd6fd0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace task0581 {
 struct AudioPoint0581 { float x,y,z; };
 extern AudioPoint0581 DAT_0108ec68;
@@ -3345,7 +3353,7 @@ class BSGameSound7050
     {
         m_uiStateFlags = bSet ? (m_uiStateFlags | 0x10) : (m_uiStateFlags & ~0x10);
     }
-    void FUN_00bd7bf0(bool);
+    void BSGameSound_CalculateHashes(bool);
 
     int unk04;
     unsigned int m_uiAudioFlags;
@@ -3434,10 +3442,10 @@ class BSGameSound7050
 struct BSAudioManager7050
 {
     bool FUN_00bd1d80(unsigned int uiID, bool bCheckAlt);
-    void FUN_00bd24f0(int iMsg, int i1, int i2, BSGameSound7050* SoundAssetTmp, NiPointer<NiRefObject> spRetainedObject,
+    void BSAudioManager_ComposeMessage(int iMsg, int i1, int i2, BSGameSound7050* SoundAssetTmp, NiPointer<NiRefObject> spRetainedObject,
                       AudioPoint0581 kPos);
 };
-BSAudioManager7050* __cdecl FUN_00bd6800();
+BSAudioManager7050* __cdecl BSAudioManager_QInstance();
 
 inline unsigned int GetCurrentTime7050()
 {
@@ -3463,20 +3471,20 @@ struct AudioLoadTask7050
     unsigned int unk2C;
     BSGameSound7050* m_pGameSound;
 
-    void FUN_00bd6fd0();
+    void AudioLoadTask_Run();
 };
 
 // @fnv 0x00ae7050
 // pdb: AudioLoadTask::Run | BSAudioManager.obj | fnv360_0822_retail, caller_sim, low
-void AudioLoadTask7050::FUN_00bd6fd0()
+void AudioLoadTask7050::AudioLoadTask_Run()
 {
     bool bLoopSound = (m_pGameSound->GetAudioFlags() & 0x8000) != 0;
     bool bResult = false;
 
     if (m_pGameSound->GetID() == 0 && m_pGameSound->Get148() != 0)
     {
-        m_pGameSound->FUN_00bd7bf0(true);
-        if (FUN_00bd6800()->FUN_00bd1d80(m_pGameSound->GetID(), false))
+        m_pGameSound->BSGameSound_CalculateHashes(true);
+        if (BSAudioManager_QInstance()->FUN_00bd1d80(m_pGameSound->GetID(), false))
         {
             if (bLoopSound)
             {
@@ -3504,7 +3512,7 @@ void AudioLoadTask7050::FUN_00bd6fd0()
         {
             DAT_01179100 = m_pGameSound->GetID();
             DAT_01179104 = GetTickCount();
-            FUN_00bd6800()->FUN_00bd24f0(0x33, 0, 0, m_pGameSound, 0, DAT_0108ec68);
+            BSAudioManager_QInstance()->BSAudioManager_ComposeMessage(0x33, 0, 0, m_pGameSound, 0, DAT_0108ec68);
         }
         else
         {
@@ -3515,22 +3523,22 @@ void AudioLoadTask7050::FUN_00bd6fd0()
 }  // namespace task0581
 
 // @f3 0x00bcd7b0
-// Proposed name (inferred, low confidence): BSStringT<wchar_t>::Set
+// name: inferred, medium confidence (two separate readings agree): BSStringT<wchar_t>::Set
 namespace f3m_bcd7b0 {
-struct QHeapBcd { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct QHeapBcd { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern QHeapBcd DAT_01090a78;
 }
-inline void* operator new[](unsigned int size, f3m_bcd7b0::QHeapBcd& heap) { return heap.FUN_0086b930(size); }
+inline void* operator new[](unsigned int size, f3m_bcd7b0::QHeapBcd& heap) { return heap.MemoryManager_Allocate(size); }
 namespace f3m_bcd7b0 {
 
 struct QWString {
     wchar_t* pString;
     unsigned short sLen;
     unsigned short sMaxLen;
-    bool FUN_00bcd7b0(const wchar_t* text, unsigned int length);
+    bool BSStringT_Set_2(const wchar_t* text, unsigned int length);
 };
 
-bool QWString::FUN_00bcd7b0(const wchar_t* text, unsigned int length)
+bool QWString::BSStringT_Set_2(const wchar_t* text, unsigned int length)
 {
     unsigned int len = text ? (unsigned int)wcslen(text) : 0;
     unsigned int maxLen = len > length ? len : length;
@@ -3542,7 +3550,7 @@ bool QWString::FUN_00bcd7b0(const wchar_t* text, unsigned int length)
                 pString[0] = 0;
         } else {
             if (pString)
-                DAT_01090a78.FUN_0086ba60(pString);
+                DAT_01090a78.MemoryManager_Deallocate(pString);
             pString = 0;
             sMaxLen = 0;
         }
@@ -3554,7 +3562,7 @@ bool QWString::FUN_00bcd7b0(const wchar_t* text, unsigned int length)
         else
             pString[0] = 0;
         if (old)
-            DAT_01090a78.FUN_0086ba60(old);
+            DAT_01090a78.MemoryManager_Deallocate(old);
         sMaxLen = maxLen <= 0xffff ? (unsigned short)maxLen : 0xffff;
     }
     sLen = len <= 0xffff ? (unsigned short)len : 0xffff;
@@ -3563,6 +3571,7 @@ bool QWString::FUN_00bcd7b0(const wchar_t* text, unsigned int length)
 }
 
 // @f3 0x00bc7a40
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
 extern bool DAT_01069080;
 extern bool DAT_01069081;
@@ -3572,7 +3581,7 @@ namespace f3m_00bc7a40 {
 namespace f3m_00bc7a40 {
 
 extern "C" int __cdecl _access(const char*, int);
-bool __cdecl FUN_00bcb4a0(char*, unsigned int);
+bool __cdecl ArchiveManager_FindFile(char*, unsigned int);
 
 struct QFinder {
     int unk00;
@@ -3581,14 +3590,14 @@ struct QFinder {
 
     bool FUN_00bce7d0(unsigned int, unsigned int);
     bool FUN_00bce7e0(unsigned int, unsigned int);
-    int FUN_00bc7a40(char* path, unsigned int flags, unsigned int arg3);
+    int FileFinder_LookForFile(char* path, unsigned int flags, unsigned int arg3);
 };
 
 // pdb: FileFinder::LookForFile | FileFinder.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apFilePath, aiFlags, aiArchiveType
-int QFinder::FUN_00bc7a40(char* path, unsigned int flags, unsigned int arg3)
+int QFinder::FileFinder_LookForFile(char* path, unsigned int flags, unsigned int arg3)
 {
-    if (!(flags & 1) && FUN_00bcb4a0(path, arg3))
+    if (!(flags & 1) && ArchiveManager_FindFile(path, arg3))
         return 2;
     if (!DAT_01069080 || DAT_01069081)
         flags = 0;
@@ -3624,7 +3633,7 @@ class FUN_00bc4c50 {
 public:
     FUN_00bc4c50();
     ~FUN_00bc4c50();
-    float FUN_00bc4b40(float lo, float hi);
+    float CIdvRandom_GetUniform(float lo, float hi);
 };
 
 struct QCurveKey {
@@ -3655,19 +3664,19 @@ public:
     int unk38;
     std::vector<QCurveKey> keys;
 
-    float FUN_00bc22d0(float t);
+    float CIdvBezierSpline_ScaledVariance(float t);
 };
 
 // pdb: CIdvBezierSpline::ScaledVariance | IdvSpline.obj | fnv360_0721_beta, objrun, medium
 // pdb params: fPercent
-float QCurve::FUN_00bc22d0(float t)
+float QCurve::CIdvBezierSpline_ScaledVariance(float t)
 {
     float result = 0.0f;
     if (keys.size() == 500) {
         int index = (int)(t * FUN_00ea7ff8 + 0.5);
         result = keys[index].value;
         static FUN_00bc4c50 rnd;
-        result = rnd.FUN_00bc4b40(result * -scale, scale * result);
+        result = rnd.CIdvRandom_GetUniform(result * -scale, scale * result);
     }
     return result;
 }
@@ -3703,23 +3712,23 @@ struct QAudioMgr
 
 struct QAudioThread
 {
-    void FUN_00bd6870();
-    void FUN_00bd69e0();
+    void BSAudioManager_ProcessMessages();
+    void BSAudioManager_ProcessSoundUpdates();
 };
 
-QAudioThread* __cdecl FUN_00bd6800();
+QAudioThread* __cdecl BSAudioManager_QInstance();
 
 extern QAudioMgr* DAT_011790c8;
 
 struct QAudioMenu
 {
-    void FUN_00bd1690();
-    void FUN_00bd71f0(int unused);
+    void BSAudioManager_SynchVoiceStates();
+    void BSAudioManager_Update(int unused);
 };
 
 // pdb: BSAudioManager::Update | BSAudioManager.obj | fnv360_0822_retail, ustr, medium
 // pdb params: abPlayGameWorldSounds
-void QAudioMenu::FUN_00bd71f0(int unused)
+void QAudioMenu::BSAudioManager_Update(int unused)
 {
     if (!*((unsigned char*)this + 0x110))
     {
@@ -3735,16 +3744,16 @@ void QAudioMenu::FUN_00bd71f0(int unused)
         DAT_011790c8->BSAudio_Precache("UILoadScreenInitial", 0x101);
         *((unsigned char*)this + 0x110) = 1;
     }
-    FUN_00bd1690();
+    BSAudioManager_SynchVoiceStates();
     if (!DAT_011790c8->unk06)
     {
-        QAudioThread* t = FUN_00bd6800();
+        QAudioThread* t = BSAudioManager_QInstance();
         DAT_011790c8->unk14.FUN_00bd7740();
         void* cs = (char*)t + 0xf4;
         if (fnv_TryEnterCriticalSection(cs))
         {
-            FUN_00bd6800()->FUN_00bd6870();
-            FUN_00bd6800()->FUN_00bd69e0();
+            BSAudioManager_QInstance()->BSAudioManager_ProcessMessages();
+            BSAudioManager_QInstance()->BSAudioManager_ProcessSoundUpdates();
             LeaveCriticalSection(cs);
         }
     }
@@ -3761,11 +3770,11 @@ struct Curve {
  float low, high, noise;
  int unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38;
  Samples samples;
- float FUN_00bc2170(float t);
+ float CIdvBezierSpline_Evaluate(float t);
 };
 // pdb: CIdvBezierSpline::Evaluate | IdvSpline.obj | fnv360_0721_beta, call_gap, medium
 // pdb params: fPercent
-float Curve::FUN_00bc2170(float t) {
+float Curve::CIdvBezierSpline_Evaluate(float t) {
  float result = 0.0f;
  if (samples.size() == 500) {
   int index = (int)(499.0 * t);
@@ -3806,12 +3815,12 @@ public:
     unsigned int unk14;
     unsigned char unk18;
 
-    void FUN_00bc5570(const Vec3f* values, bool scaled);
+    void CBillboardLeaf_SetColor(const Vec3f* values, bool scaled);
 };
 
 // pdb: CBillboardLeaf::SetColor | BillboardLeaf.obj | fnv360_0822_retail, objrun, medium
 // pdb params: cColor, bApplyDimming
-void F3Obj5570::FUN_00bc5570(const Vec3f* values, bool scaled)
+void F3Obj5570::CBillboardLeaf_SetColor(const Vec3f* values, bool scaled)
 {
     Vec3f v = *values;
 
@@ -3848,10 +3857,10 @@ void F3Obj5570::FUN_00bc5570(const Vec3f* values, bool scaled)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 namespace task1186 {
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-struct Entry {static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);}};
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
+struct Entry {static void operator delete(void*p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 struct Array {Entry** data;unsigned size,capacity;virtual ~Array();unsigned GetSize()const{return size;} Entry* GetAt(unsigned i)const{return data[i];}};
-struct FUN_00bc9050 {~FUN_00bc9050(); void FUN_00bca340();static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);}};
+struct FUN_00bc9050 {~FUN_00bc9050(); void FUN_00bca340();static void operator delete(void*p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 struct Ref {virtual ~Ref();virtual void DeleteThis();long count;void DecRefCount(){if(!InterlockedDecrement(&count))DeleteThis();} void IncRefCount(){InterlockedIncrement(&count);}};
 struct Archive {
 unsigned unk000;
@@ -3945,7 +3954,7 @@ Ref ref;void DecRefCount(){ref.DecRefCount();}void IncRefCount(){ref.IncRefCount
 struct Ptr {Archive* object;Ptr& operator=(Archive* p){if(object!=p){if(object)object->DecRefCount();object=p;if(object)object->IncRefCount();}return *this;}};
 extern FUN_00bc9050* DAT_011786f0;extern Array* DAT_011786f8;extern Array* DAT_011786fc;extern Ptr DAT_01178708[2][9];
 // pdb: ArchiveManager::CloseAll | Archive.obj | fnv360_0822_retail, udata, medium
-void FUN_00bca4b0(){
+void ArchiveManager_CloseAll(){
 unsigned i,j,k;
 if(DAT_011786f0){DAT_011786f0->FUN_00bca340();delete DAT_011786f0;DAT_011786f0=0;}
 if(DAT_011786f8){for(i=0;i<DAT_011786f8->GetSize();i++)delete DAT_011786f8->GetAt(i);delete DAT_011786f8;}
@@ -3955,7 +3964,7 @@ for(k=0;k<9;k++){DAT_01178708[0][k]=0;DAT_01178708[1][k]=0;}
 }
 
 // @f3 0x00bd9640
-// Proposed name (inferred, medium confidence): BSWin32GameSound::SetPosition
+// name: inferred, medium confidence: BSWin32GameSound::SetPosition
 #include <math.h>
 namespace task1236 {
 struct P010Audio; extern P010Audio* DAT_011790c8;
@@ -3987,7 +3996,7 @@ struct P010Vec
         return P010Root(x * x + y * y + z * z);
     }
 };
-inline P010Vec __cdecl FUN_00468cd0(float s, const P010Vec& r)
+inline P010Vec __cdecl OperatorMultiply(float s, const P010Vec& r)
 {
     return P010Vec(s * r.x, s * r.y, s * r.z);
 }
@@ -4191,8 +4200,8 @@ struct P010Object
     unsigned short attenuation214, attenuation216;
     P010Vec position;
     bool dirty;
-    bool FUN_00bd7880();
-    bool FUN_00bd7890();
+    bool BSGameSound_Is3DSound();
+    bool BSGameSound_Is2DRadiusSound();
     inline bool IsProjected() const
     {
         return (unk8 & 0x10000000) != 0;
@@ -4210,17 +4219,17 @@ struct P010Object
         volume = a;
         vtable->update(this, unk24);
     }
-    void FUN_00bd9640(float x, float y, float z);
+    void BSWin32GameSound_SetPosition(float x, float y, float z);
 };
 // @fnv 0x00aef090
-void P010Object::FUN_00bd9640(float x, float y, float z)
+void P010Object::BSWin32GameSound_SetPosition(float x, float y, float z)
 {
     P010Vec tempVector;
     P010Vec output;
     output = *(const P010Vec*)&DAT_0108ec68;
     tempVector = *(const P010Vec*)&DAT_0108ec68;
     bool changed = false;
-    if ((FUN_00bd7880() || FUN_00bd7890()) && unk198)
+    if ((BSGameSound_Is3DSound() || BSGameSound_Is2DRadiusSound()) && unk198)
     {
         float distance;
         P010Listener* listener;
@@ -4277,7 +4286,7 @@ void P010Object::FUN_00bd9640(float x, float y, float z)
                             else
                             {
                                 ratio7 = local41 / local1;
-                                output = position.FUN_00422970(FUN_00468cd0(ratio7, delta8));
+                                output = position.FUN_00422970(OperatorMultiply(ratio7, delta8));
                             }
                         }
                         sound1d4->SetPosition(float(output.x * 0.014287755824625492), float(output.z * 0.014287755824625492),
@@ -4381,7 +4390,7 @@ struct R_00ae5a50
 
 struct MemPool_00ae5a50
 {
-    void* FUN_0086b930(unsigned int);
+    void* MemoryManager_Allocate(unsigned int);
 };
 
 struct Sub18_00ae5a50
@@ -4449,7 +4458,7 @@ struct Msg_00ae5a50
     }
     static inline void* operator new(unsigned int n)
     {
-        return ((MemPool_00ae5a50*)&DAT_01090a78)->FUN_0086b930(n);
+        return ((MemPool_00ae5a50*)&DAT_01090a78)->MemoryManager_Allocate(n);
     }
 };
 
@@ -4693,7 +4702,7 @@ struct MsgStack_00ae5a50
     unsigned int hashSize;
     AudioMapNode_00ae5a50** buckets;
     unsigned int count;
-    inline void FUN_00880f70(int key, Msg_00ae5a50* value)
+    inline void NiTMapBase_SetAt_4(int key, Msg_00ae5a50* value)
     {
         unsigned int hash = Hash(key);
         AudioMapNode_00ae5a50* node = buckets[hash];
@@ -4792,8 +4801,8 @@ struct Mgr_00ae5a50
     int unk140;
     int m_144;
 
-    R_00ae5a50 FUN_00bd3720(char* apName, int aiFlags, void* ap5);
-    void FUN_00bd24f0(int, int, int, void*, PtrArg_00ae5a50, Pos3_00ae5a50);
+    R_00ae5a50 BSAudioManager_GetSoundHandleByFilename(char* apName, int aiFlags, void* ap5);
+    void BSAudioManager_ComposeMessage(int, int, int, void*, PtrArg_00ae5a50, Pos3_00ae5a50);
 };
 
 typedef int(__cdecl* PFn1_00ae5a50)(R_00ae5a50*, void*, int*);
@@ -4802,7 +4811,7 @@ typedef bool(__cdecl* PFn2_00ae5a50)(void*, int*, int*);
 // @fnv 0x00ae5a50
 // pdb: BSAudioManager::GetSoundHandleByFilename | BSAudioManager.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apFilename, aiTypeFlags, apSettingsContext
-R_00ae5a50 Mgr_00ae5a50::FUN_00bd3720(char* apName, int aiFlags, void* ap5)
+R_00ae5a50 Mgr_00ae5a50::BSAudioManager_GetSoundHandleByFilename(char* apName, int aiFlags, void* ap5)
 {
     if (!AudioInstance_00ae5a50()->IsMT())
     {
@@ -4826,7 +4835,7 @@ R_00ae5a50 Mgr_00ae5a50::FUN_00bd3720(char* apName, int aiFlags, void* ap5)
     EnterCriticalSection(&this->m_cs);
     Msg_00ae5a50* local12 = 0;
     local12 = new Msg_00ae5a50(iID4);
-    this->stack.FUN_00880f70(iID4, local12);
+    this->stack.NiTMapBase_SetAt_4(iID4, local12);
     LeaveCriticalSection(&this->m_cs);
     int iResult3 = 0;
     int iOut5 = 0;
@@ -4851,7 +4860,7 @@ R_00ae5a50 Mgr_00ae5a50::FUN_00bd3720(char* apName, int aiFlags, void* ap5)
         }
         local1417->m_08 = aiFlags;
     }
-    FUN_00bd24f0(0x25, local1417->ID(), 0, local1417, PtrArg_00ae5a50((RefObj_00ae5a50*)0), DAT_0108ec68);
+    BSAudioManager_ComposeMessage(0x25, local1417->ID(), 0, local1417, PtrArg_00ae5a50((RefObj_00ae5a50*)0), DAT_0108ec68);
     if (ap5 && local141)
     {
         iResult3 = ((PFn1_00ae5a50)local141)(&result300, ap5, 0);
@@ -4886,12 +4895,12 @@ struct ArchiveDirScanner
 {
     bool FUN_00bc95f0(ArchiveNameKey* apDirKey, int* apIndex, int aiUnused);
     bool FUN_00bc9a30(int aiIndex, ArchiveNameKey* apFileKey, int aiUnused);
-    int FUN_00bce9e0(const char* apRoot, const char* apDirectory, const FILETIME* apSince);
+    int Archive_InvalidateOlderFilesByPath(const char* apRoot, const char* apDirectory, const FILETIME* apSince);
 };
 
 // pdb: Archive::InvalidateOlderFilesByPath | Archive_Xenon.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apBasePath, apPath, apArchiveTime
-int ArchiveDirScanner::FUN_00bce9e0(const char* apRoot, const char* apDirectory, const FILETIME* apSince)
+int ArchiveDirScanner::Archive_InvalidateOlderFilesByPath(const char* apRoot, const char* apDirectory, const FILETIME* apSince)
 {
     int iCount = 0;
     char acPath[260];
@@ -4921,7 +4930,7 @@ int ArchiveDirScanner::FUN_00bce9e0(const char* apRoot, const char* apDirectory,
             strcpy_s(acPath, 260, apDirectory);
             strcat_s(acPath, 260, kFindData.cFileName);
             strcat_s(acPath, 260, "\\");
-            iCount += FUN_00bce9e0(apRoot, acPath, apSince);
+            iCount += Archive_InvalidateOlderFilesByPath(apRoot, acPath, apSince);
         }
         else if (bInArchive)
         {
@@ -5106,16 +5115,16 @@ class DetectRefPtr
 class DetectOwner
 {
   public:
-    bool FUN_00bd24f0(int iType, int iParam, int iUnk0, int iUnk1, DetectRefPtr spRetainedObject, DetectPoint3 kPoint);
-    bool FUN_00bd2750(int iParam);
+    bool BSAudioManager_ComposeMessage(int iType, int iParam, int iUnk0, int iUnk1, DetectRefPtr spRetainedObject, DetectPoint3 kPoint);
+    bool BSAudioManager_Pause(int iParam);
 };
 
 // FNV member-call wrapper adapted to Fallout 3.
 // pdb: BSAudioManager::Pause | BSAudioManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiSoundID
-bool DetectOwner::FUN_00bd2750(int iParam)
+bool DetectOwner::BSAudioManager_Pause(int iParam)
 {
-    FUN_00bd24f0(3, iParam, 0, 0, DetectRefPtr(0), DAT_0108ec68);
+    BSAudioManager_ComposeMessage(3, iParam, 0, 0, DetectRefPtr(0), DAT_0108ec68);
     return false;
 }
 }   // namespace f3m_00bd2750
@@ -5269,6 +5278,7 @@ void JobThread::FUN_00bcf0d0()
 }   // namespace f3m_00bcf0d0
 
 // @f3 0x00bd1190
+// name: medium confidence, the symbol link and a separate reading agree
 #include <windows.h>
 namespace f3m_00bd1190 {
 namespace task0583 {
@@ -5304,13 +5314,13 @@ struct PointerMap
     unsigned int hashSize;
     PointerMapNode** buckets;
     unsigned int count;
-    void FUN_00bd1190(unsigned int, NiPointer<MapRefObject>);
+    void NiTMapBase_SetAt(unsigned int, NiPointer<MapRefObject>);
 };
 // Looks up key in the hash bucket; if found, replaces its value, otherwise allocates a new node, assigns key/value, links it into the bucket and increments count.
 // @fnv 0x00b582b0
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,int,NiPointer<NiAVObject> >::SetAt | BSAudioManager.obj | fnv360_0721_beta, objrun_prop, low
 // pdb params: key, val
-void PointerMap::FUN_00bd1190(unsigned int key, NiPointer<MapRefObject> value)
+void PointerMap::NiTMapBase_SetAt(unsigned int key, NiPointer<MapRefObject> value)
 {
     unsigned int hash = Hash(key);
     PointerMapNode* node = buckets[hash];
@@ -5376,7 +5386,7 @@ extern "C" int __cdecl _splitpath_s(const char* source, char* drive, unsigned in
 
 // pdb: FileFinder::CombineFileNames | FileFinder.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apBase, apAddition, apOutput
-void __cdecl FUN_00bc7800(const char* path, const char* rel, char* out)
+void __cdecl FileFinder_CombineFileNames(const char* path, const char* rel, char* out)
 {
     char dir[260];
     out[0] = '\0';
@@ -5635,27 +5645,28 @@ unsigned int Reader078::FUN_00bc9d80(char* output, unsigned int size, unsigned i
 }   // namespace f3m_00bc9d80
 
 // @f3 0x00bc81e0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <ctype.h>
 extern unsigned int DAT_011785d8;
 namespace f3m_00bc81e0 {
-unsigned char __cdecl FUN_00bc81c0(char);
+unsigned char __cdecl WildCard_DoCase(char);
 // @fnv 0x00af3c40
 // pdb: WildCard::RecMatch | WildCard.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: apString, apPattern
-int __cdecl FUN_00bc81e0(const char* pcString, const char* pcPattern)
+int __cdecl WildCard_RecMatch(const char* pcString, const char* pcPattern)
 {
     char c3 = *pcPattern++;
     if (c3 == 0)
         return *pcString == 0;
     if (c3 == '?')
-        return pcString ? FUN_00bc81e0(pcString + 1, pcPattern) : 0;
+        return pcString ? WildCard_RecMatch(pcString + 1, pcPattern) : 0;
     if (c3 == '*')
     {
         if (*pcPattern == 0)
             return 1;
         while (*pcString)
         {
-            int result3 = FUN_00bc81e0(pcString, pcPattern);
+            int result3 = WildCard_RecMatch(pcString, pcPattern);
             if (result3)
                 return result3;
             pcString++;
@@ -5702,7 +5713,7 @@ int __cdecl FUN_00bc81e0(const char* pcString, const char* pcPattern)
                     while (c3 <= *pcPattern)
                     {
                         if ((unsigned char)((DAT_011785d8 & 1) ? c3 : (unsigned char)toupper(c3)) == folded)
-                            return invertX ? 0 : FUN_00bc81e0(pcString + 1, end + 1);
+                            return invertX ? 0 : WildCard_RecMatch(pcString + 1, end + 1);
                         c3++;
                     }
                 }
@@ -5710,15 +5721,15 @@ int __cdecl FUN_00bc81e0(const char* pcString, const char* pcPattern)
             }
             pcPattern++;
         }
-        return invertX ? FUN_00bc81e0(pcString + 1, end + 1) : 0;
+        return invertX ? WildCard_RecMatch(pcString + 1, end + 1) : 0;
     }
     if (c3 == '\\')
     {
         if ((c3 = *pcPattern++) == 0)
             return 0;
     }
-    return (unsigned char)FUN_00bc81c0(c3) == (unsigned char)FUN_00bc81c0(*pcString)
-        ? FUN_00bc81e0(pcString+1,pcPattern) : 0;
+    return (unsigned char)WildCard_DoCase(c3) == (unsigned char)WildCard_DoCase(*pcString)
+        ? WildCard_RecMatch(pcString+1,pcPattern) : 0;
 }
 
 }   // namespace f3m_00bc81e0
@@ -5819,7 +5830,7 @@ void AudMgrE0::FUN_00bd32e0(const char* path, unsigned int a2, unsigned int a3)
     SndE0X* snd = g_audsvcE0->e0vfn14(path);
     snd->unk08 = a2;
     snd->unk04 = id;
-    ((task0581::BSGameSound7050*)snd)->FUN_00bd7bf0(false);
+    ((task0581::BSGameSound7050*)snd)->BSGameSound_CalculateHashes(false);
 
     unsigned int out3[3];
     int(__cdecl* cbFn)(unsigned int*, unsigned int, unsigned int*) = g_audsvcE0->cb2C;
@@ -5843,6 +5854,7 @@ void AudMgrE0::FUN_00bd32e0(const char* path, unsigned int a2, unsigned int a3)
 }
 
 // @f3 0x00bd66f0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace Native1531 {
 struct IdentifierState {
  unsigned int uiID; bool m_bLooping; unsigned int uiState;
@@ -5860,13 +5872,13 @@ struct AudioX {
 extern AudioX* DAT_011790c8;
 inline AudioX* GetAudioX(){return DAT_011790c8;}
 struct Owner {
- IdentifierState FUN_00bd3720(char*,unsigned int,unsigned int);
- IdentifierState FUN_00bd66f0(unsigned int,unsigned int);
+ IdentifierState BSAudioManager_GetSoundHandleByFilename(char*,unsigned int,unsigned int);
+ IdentifierState BSAudioManager_GetSoundHandleByNumericID(unsigned int,unsigned int);
 };
 // @fnv 0x00ae5870
 // pdb: BSAudioManager::GetSoundHandleByNumericID | BSAudioManager.obj | fnv360_0721_beta, call_seq, low
 // pdb params: aiBaseID, aiTypeFlags
-IdentifierState Owner::FUN_00bd66f0(unsigned int soundId, unsigned int uiFlags)
+IdentifierState Owner::BSAudioManager_GetSoundHandleByNumericID(unsigned int soundId, unsigned int uiFlags)
 {
     unsigned int uiFileFlags_hk = 0;
     if (!GetAudioX()->IsReady())
@@ -5897,7 +5909,7 @@ IdentifierState Owner::FUN_00bd66f0(unsigned int soundId, unsigned int uiFlags)
         uiFlags |= 0x4000000;
         uiFlags &= ~0x10;
     }
-    IdentifierState kHandle_nhzv = FUN_00bd3720(acPath_kmt, uiFlags, uiExtra_mh);
+    IdentifierState kHandle_nhzv = BSAudioManager_GetSoundHandleByFilename(acPath_kmt, uiFlags, uiExtra_mh);
     return kHandle_nhzv;
 }
 
@@ -5906,25 +5918,25 @@ IdentifierState Owner::FUN_00bd66f0(unsigned int soundId, unsigned int uiFlags)
 // @f3 0x00bcbda0
 namespace f3m_00bcbda0 {
 namespace archive_construct1983 {
-struct Heap{void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap{void* MemoryManager_Allocate(unsigned int);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct Archive;
 struct BaseArchive;
-unsigned int __cdecl FUN_00bca320(BaseArchive*,void*,unsigned int);unsigned int __cdecl FUN_00bcd5a0(BaseArchive*,void*,unsigned int);
+unsigned int __cdecl FUN_00bca320(BaseArchive*,void*,unsigned int);unsigned int __cdecl BSFile_WrNoSwap(BaseArchive*,void*,unsigned int);
 struct BaseArchive{virtual ~BaseArchive();unsigned int unk004;unsigned int(__cdecl* read)(BaseArchive*,void*,unsigned int);unsigned int(__cdecl* write)(BaseArchive*,void*,unsigned int);unsigned int unk010;unsigned int unk014;unsigned int unk018;unsigned int unk01C;unsigned int unk020;unsigned int unk024;unsigned int unk028;unsigned int unk02C;unsigned int unk030;unsigned int unk034;unsigned int unk038;unsigned int unk03C;unsigned int unk040;unsigned int unk044;unsigned int unk048;unsigned int unk04C;unsigned int unk050;unsigned int unk054;unsigned int unk058;unsigned int unk05C;unsigned int unk060;unsigned int unk064;unsigned int unk068;unsigned int unk06C;unsigned int unk070;unsigned int unk074;unsigned int unk078;unsigned int unk07C;unsigned int unk080;unsigned int unk084;unsigned int unk088;unsigned int unk08C;unsigned int unk090;unsigned int unk094;unsigned int unk098;unsigned int unk09C;unsigned int unk0A0;unsigned int unk0A4;unsigned int unk0A8;unsigned int unk0AC;unsigned int unk0B0;unsigned int unk0B4;unsigned int unk0B8;unsigned int unk0BC;unsigned int unk0C0;unsigned int unk0C4;unsigned int unk0C8;unsigned int unk0CC;unsigned int unk0D0;unsigned int unk0D4;unsigned int unk0D8;unsigned int unk0DC;unsigned int unk0E0;unsigned int unk0E4;unsigned int unk0E8;unsigned int unk0EC;unsigned int unk0F0;unsigned int unk0F4;unsigned int unk0F8;unsigned int unk0FC;unsigned int unk100;unsigned int unk104;unsigned int unk108;unsigned int unk10C;unsigned int unk110;unsigned int unk114;unsigned int unk118;unsigned int unk11C;unsigned int unk120;unsigned int unk124;unsigned int unk128;unsigned int unk12C;unsigned int unk130;unsigned int unk134;unsigned int unk138;unsigned int unk13C;unsigned int unk140;unsigned int unk144;unsigned int unk148;unsigned int unk14C; unsigned int position,limit,unk158,unk15C;BaseArchive(const char*,Archive*,unsigned int,unsigned int,int);unsigned int FUN_00bcebe0(void*,unsigned int);
  __forceinline void ReadHeader(void* destination,unsigned int count){if(position+count>limit)count=limit-position;position+=FUN_00bcebe0(destination,count);}
 };
 struct InflateStream{unsigned char* nextInput;unsigned int inputAvailable,totalInput;unsigned char* nextOutput;unsigned int outputAvailable,totalOutput;char* message;void* state;void* allocate;void* release;void* opaque;int dataType;unsigned int adler,reserved;};
-int __cdecl FUN_00b9bd50(InflateStream*,const char*,int);int __cdecl FUN_00b9d230(InflateStream*);extern unsigned int DAT_011786f4;
+int __cdecl FUN_00b9bd50(InflateStream*,const char*,int);int __cdecl inflateEnd(InflateStream*);extern unsigned int DAT_011786f4;
 struct CompressedArchive:BaseArchive{InflateStream* stream;void* buffer;unsigned int compressedSize,capacity,compressedPosition,uncompressedPosition;CompressedArchive(const char*,Archive*,unsigned int,unsigned int,int);virtual ~CompressedArchive();};
 typedef char BaseSize[(sizeof(BaseArchive)==0x160)?1:-1];typedef char HeaderSize[(sizeof(InflateStream)==0x38)?1:-1];
 // pdb: CompressedArchiveFile::CompressedArchiveFile | Archive.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apFileName, apArchive, aiOffset, aiSize, aiBufferSize
 CompressedArchive::CompressedArchive(const char* name,Archive* archive,unsigned int offset,unsigned int size,int mode):BaseArchive(name,archive,offset,size,mode){
- read=&FUN_00bca320;write=&FUN_00bcd5a0;ReadHeader(&compressedSize,4);
- InflateStream* allocation=(InflateStream*)DAT_01090a78.FUN_0086b930(0x1be0);stream=allocation;
+ read=&FUN_00bca320;write=&BSFile_WrNoSwap;ReadHeader(&compressedSize,4);
+ InflateStream* allocation=(InflateStream*)DAT_01090a78.MemoryManager_Allocate(0x1be0);stream=allocation;
  stream->allocate=0;stream->release=0;stream->opaque=0;stream->inputAvailable=0;stream->nextInput=0;stream->state=(char*)allocation+sizeof(InflateStream);
- if(FUN_00b9bd50(stream,"1.2.1",sizeof(InflateStream))!=0){FUN_00b9d230(stream);DAT_01090a78.FUN_0086ba60(stream);stream=0;}
- else{capacity=compressedSize<DAT_011786f4?compressedSize:DAT_011786f4;buffer=DAT_01090a78.FUN_0086b930(capacity);compressedPosition=0;uncompressedPosition=0;}
+ if(FUN_00b9bd50(stream,"1.2.1",sizeof(InflateStream))!=0){inflateEnd(stream);DAT_01090a78.MemoryManager_Deallocate(stream);stream=0;}
+ else{capacity=compressedSize<DAT_011786f4?compressedSize:DAT_011786f4;buffer=DAT_01090a78.MemoryManager_Allocate(capacity);compressedPosition=0;uncompressedPosition=0;}
 }
 }
 }   // namespace f3m_00bcbda0
@@ -6043,7 +6055,7 @@ FUN_00bc4c70::FUN_00bc4c70()
 }   // namespace f3m_00bc4c70
 
 // @f3 0x00bc32c0
-// Proposed name (inferred, low confidence): std::vector<>::resize
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::resize
 namespace f3m_00bc32c0 {
 struct ResizeElementC10 {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14;
@@ -6075,9 +6087,9 @@ struct ResizeVectorC10 {
         if (first>p) FUN_00c01e8b();
         return ResizeIteratorC10(this,p);
     }
-    void FUN_00bc2f10(ResizeIteratorC10 p,unsigned n,const ResizeElementC10* value);
+    void std_vector__Insert_n_2(ResizeIteratorC10 p,unsigned n,const ResizeElementC10* value);
     ResizeIteratorC10 FUN_00bb5520(ResizeIteratorC10 first,ResizeIteratorC10 last);
-    void FUN_00bc32c0(unsigned n,ResizeElementC10 value);
+    void std_vector_resize_2(unsigned n,ResizeElementC10 value);
 };
 __forceinline ResizeIteratorC10 ResizeIteratorC10::operator+(unsigned n) const {
     ResizeIteratorC10 result=*this;
@@ -6085,11 +6097,11 @@ __forceinline ResizeIteratorC10 ResizeIteratorC10::operator+(unsigned n) const {
     if(result.position>owner->last || result.position<owner->first) FUN_00c01e8b();
     return result;
 }
-void ResizeVectorC10::FUN_00bc32c0(unsigned n,ResizeElementC10 value) {
+void ResizeVectorC10::std_vector_resize_2(unsigned n,ResizeElementC10 value) {
     if(size()<n) {
         unsigned old=size();
         ResizeIteratorC10 ending=end();
-        FUN_00bc2f10(ending,n-old,&value);
+        std_vector__Insert_n_2(ending,n-old,&value);
     } else if(first && n<size()) {
         ResizeIteratorC10 ending=end();
         ResizeIteratorC10 starting=begin()+n;
@@ -6099,7 +6111,7 @@ void ResizeVectorC10::FUN_00bc32c0(unsigned n,ResizeElementC10 value) {
 }   // namespace f3m_00bc32c0
 
 // @f3 0x00bdc220
-// Proposed name (inferred, medium confidence): VorbisStream::Open
+// name: inferred, medium confidence: VorbisStream::Open
 #include <string.h>
 #include <ctype.h>
 namespace f3m_00bdc220 {
@@ -6109,11 +6121,11 @@ struct File {
     void** methods;
     int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;
     unsigned char opened;
-    void FUN_00bcd770();
+    void BSFile_Close();
 };
-File* __cdecl FUN_00bc7fc0(const char*,int,unsigned int,unsigned int);
-unsigned int __cdecl FUN_00bdc1e0(void*,unsigned int,unsigned int,void*);
-int __cdecl FUN_00bdc160(void*,__int64,int);
+File* __cdecl FileFinder_GetFile(const char*,int,unsigned int,unsigned int);
+unsigned int __cdecl VorbisReadCallback(void*,unsigned int,unsigned int,void*);
+int __cdecl VorbisSeekCallback(void*,__int64,int);
 long __cdecl FUN_00bdc180(void*);
 struct Callbacks {
     unsigned int (__cdecl* read)(void*,unsigned int,unsigned int,void*);
@@ -6312,9 +6324,9 @@ struct Owner {
     int sampleCount;
     VorbisInfo* info;
     unsigned char ready;
-    bool FUN_00bdc220(const char* fileName);
+    bool VorbisStream_Open(const char* fileName);
 };
-bool Owner::FUN_00bdc220(const char* fileName)
+bool Owner::VorbisStream_Open(const char* fileName)
 {
     char path[260];
     strcpy(path,fileName);
@@ -6330,14 +6342,14 @@ bool Owner::FUN_00bdc220(const char* fileName)
         }
         extension[1]='o';extension[2]='g';extension[3]='g';
     }
-    file=FUN_00bc7fc0(path,0,0x2800,0x10);
+    file=FileFinder_GetFile(path,0,0x2800,0x10);
     if (!file) return false;
     if (file->opened)
     {
-        Callbacks callbacks={FUN_00bdc1e0,FUN_00bdc160,0,FUN_00bdc180};
+        Callbacks callbacks={VorbisReadCallback,VorbisSeekCallback,0,FUN_00bdc180};
         if (FUN_00c21cda(file,this,0,0,callbacks))
         {
-            file->FUN_00bcd770();
+            file->BSFile_Close();
             File* old=file;
             if (old) ((void (__thiscall*)(File*,int))old->methods[0])(old,1);
             return false;
@@ -6361,7 +6373,7 @@ bool Owner::FUN_00bdc220(const char* fileName)
 
 // @f3 0x00bcc220
 namespace f3m_00bcc220 {
-struct Heap1825 { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
+struct Heap1825 { void* MemoryManager_Allocate(unsigned); void MemoryManager_Deallocate(void*); };
 
 struct Entry1825 {
 unsigned hash[2], size, offset;
@@ -6460,8 +6472,8 @@ unsigned unk150;
 unsigned unk154;
 unsigned unk158;
 unsigned unk15c;
-static void* operator new(unsigned n){return reinterpret_cast<Heap1825*>(&DAT_01090a78)->FUN_0086b930(n);}
-static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}
+static void* operator new(unsigned n){return reinterpret_cast<Heap1825*>(&DAT_01090a78)->MemoryManager_Allocate(n);}
+static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 struct FUN_00bcacb0 : File1825 { FUN_00bcacb0(unsigned,Archive1825*,unsigned,unsigned,unsigned); };
 struct FUN_00bcbda0 : File1825 {
@@ -6587,11 +6599,11 @@ unsigned char state;
 bool IsCompressed(){return (flags & 4)!=0;}
 bool IsArchiveFlag(){return (state & 8)!=0;}
 bool IsFileEntryValid(Entry1825* e,bool){return (e->IsOffsetFlag() == IsArchiveFlag()) && e->GetOffset()!=0;}
-File1825* FUN_00bcc220(Entry1825*,unsigned,unsigned);
+File1825* Archive_GetFileByFileEntry(Entry1825*,unsigned,unsigned);
 };
 // pdb: Archive::GetFileByFileEntry | Archive.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apFileEntry, aiBufferSize, apFileName
-File1825* Archive1825::FUN_00bcc220(Entry1825* entry,unsigned a,unsigned b){
+File1825* Archive1825::Archive_GetFileByFileEntry(Entry1825* entry,unsigned a,unsigned b){
 File1825* file=0;
 if(entry){if(IsFileEntryValid(entry,false)){
  if(IsCompressed()==entry->IsCompressionToggled())
@@ -6792,19 +6804,19 @@ extern ArchivePointer<Archive> DAT_01178708[2][9];
 extern unsigned int DAT_01069160[9];
 struct ArchiveMemory
 {
-    void* FUN_0086b930(unsigned int);
-    void FUN_0086ba60(void*);
+    void* MemoryManager_Allocate(unsigned int);
+    void MemoryManager_Deallocate(void*);
 };
 extern ArchiveMemory DAT_01090a78;
-void __cdecl FUN_00bcae90(const char*);
-void* __cdecl FUN_00bcbf10(const char*, int, int);
+void __cdecl ArchiveManager_LoadInvalidationFile(const char*);
+void* __cdecl ArchiveManager_OpenArchive(const char*, int, int);
 inline char* AllocationResult(char* const& result)
 {
     return result;
 }
 inline void ArchiveFree(void* const& data)
 {
-    DAT_01090a78.FUN_0086ba60(data);
+    DAT_01090a78.MemoryManager_Deallocate(data);
 }
 inline int CopyPath(char* dest, unsigned int size, const char* source)
 {
@@ -6840,7 +6852,7 @@ bool __cdecl ArchiveManager_OpenMasterArchives()
                         char* zz2;
                         if (!DAT_01069080)
                             return pForm;
-                        FUN_00bcae90(DAT_011786e8);
+                        ArchiveManager_LoadInvalidationFile(DAT_011786e8);
                         for (unsigned int i = 0; i < 25; i++)
                         {
                             unsigned int minimum = i;
@@ -6858,7 +6870,7 @@ bool __cdecl ArchiveManager_OpenMasterArchives()
                         }
                         zz = GetTickCount();
                         kSound = 32768;
-                        zz2 = AllocationResult((char*)DAT_01090a78.FUN_0086b930(kSound));
+                        zz2 = AllocationResult((char*)DAT_01090a78.MemoryManager_Allocate(kSound));
                         CopyPath(zz2, kSound, DAT_011786ec);
                         FUN_00403230(pResponse, 260, "%sPlugins.txt", DAT_00db3438);
                         flags = 0;
@@ -6896,7 +6908,7 @@ bool __cdecl ArchiveManager_OpenMasterArchives()
                         {
                             while (*time == ' ' || *time == '\t' || *time == '\n')
                                 time++;
-                            ArchivePointer<Archive> archive = (Archive*)FUN_00bcbf10(time, 0, 0);
+                            ArchivePointer<Archive> archive = (Archive*)ArchiveManager_OpenArchive(time, 0, 0);
                             if (archive)
                             {
                                 for (unsigned int kind = 0; kind < 9; kind++)
@@ -6957,7 +6969,7 @@ struct Vec3_bc5700
         z *= fMag;
     }
 
-    float FUN_00baa4e0(const Vec3_bc5700& cVec) const;
+    float CVec3_AngleBetween(const Vec3_bc5700& cVec) const;
 
     Vec3_bc5700 operator-(const Vec3_bc5700& cVec) const
     {
@@ -7004,13 +7016,13 @@ public:
         );
     }
 
-    void FUN_00bc5570(const Vec3_bc5700& cColor, bool bApplyScale);
-    void FUN_00bc5700(const Vec3_bc5700& cTreeCenter, const Vec3_bc5700& cLightPos, float fLightScalar);
+    void CBillboardLeaf_SetColor(const Vec3_bc5700& cColor, bool bApplyScale);
+    void CBillboardLeaf_AdjustStaticLighting(const Vec3_bc5700& cTreeCenter, const Vec3_bc5700& cLightPos, float fLightScalar);
 };
 
 // pdb: CBillboardLeaf::AdjustStaticLighting | BillboardLeaf.obj | fnv360_0822_retail, objrun, medium
 // pdb params: cTreeCenter, cLightPos, fLightScalar
-void Leaf_bc5700::FUN_00bc5700(const Vec3_bc5700& cTreeCenter, const Vec3_bc5700& cLightPos, float fLightScalar)
+void Leaf_bc5700::CBillboardLeaf_AdjustStaticLighting(const Vec3_bc5700& cTreeCenter, const Vec3_bc5700& cLightPos, float fLightScalar)
 {
     float fDot;
     {
@@ -7020,18 +7032,18 @@ void Leaf_bc5700::FUN_00bc5700(const Vec3_bc5700& cTreeCenter, const Vec3_bc5700
         Vec3_bc5700 cVec2 = cLightPos - cTreeCenter;
         cVec2.Normalize();
 
-        float fAngle = cosf(cVec1.FUN_00baa4e0(cVec2));
+        float fAngle = cosf(cVec1.CVec3_AngleBetween(cVec2));
         fDot = Interpolate_bc5700(fLightScalar, 1.0f, float((fAngle + 1.0f) * 0.5));
     }
-    FUN_00bc5570(GetColor() * fDot, true);
+    CBillboardLeaf_SetColor(GetColor() * fDot, true);
 }
 }   // namespace f3m_00bc5700
 
 // @f3 0x00bdb390
-// Proposed name (inferred, low confidence): BSWin32GameSound::Update
+// name: inferred, medium confidence (two separate readings agree): BSWin32GameSound::Update
 namespace Audio1910 {
 extern "C" void* __cdecl memset(void*,int,unsigned int);
-struct S_00af1c00_cls { bool FUN_00bda9b0(int,unsigned int,unsigned int,char*); };
+struct S_00af1c00_cls { bool BSWin32GameSound_FillBuffer(int,unsigned int,unsigned int,char*); };
 extern void* DAT_011790c8;
 struct FUN_00aee580_wfx
 {
@@ -7250,13 +7262,13 @@ struct FUN_00aee580_cls
     unsigned int unk220;
     unsigned int unk224;
     FUN_00aee580_stream* pStream;
-    bool FUN_00bdb390(int iArg);
+    bool BSWin32GameSound_Update(int iArg);
 };
 
 extern double DAT_00dc8088;
 
 // @fnv 0x00aee580
-bool FUN_00aee580_cls::FUN_00bdb390(int aiUnused)
+bool FUN_00aee580_cls::BSWin32GameSound_Update(int aiUnused)
 {
     unsigned int dwPlayStatus;
     if (pBuffer && p198)
@@ -7286,14 +7298,14 @@ bool FUN_00aee580_cls::FUN_00bdb390(int aiUnused)
                 if (uiBytes < pStream->GetEnd() - pStream->GetElapsed())
                 {
                     ((S_00af1c00_cls*)this)
-                        ->FUN_00bda9b0(pStream->GetElapsed(), pStream->uiLastPos, uiBytes, pStream->pData18);
+                        ->BSWin32GameSound_FillBuffer(pStream->GetElapsed(), pStream->uiLastPos, uiBytes, pStream->pData18);
                     pStream->uiElapsedMilliseconds += uiBytes;
                 }
                 else
                 {
                     uiBytes = pStream->GetEnd() - pStream->GetElapsed();
                     ((S_00af1c00_cls*)this)
-                        ->FUN_00bda9b0(pStream->GetElapsed(), pStream->uiLastPos, uiBytes, pStream->pData18);
+                        ->BSWin32GameSound_FillBuffer(pStream->GetElapsed(), pStream->uiLastPos, uiBytes, pStream->pData18);
                     pStream->uiElapsedMilliseconds = 0;
                     pStream->iState = 2;
                 }
@@ -7309,13 +7321,13 @@ bool FUN_00aee580_cls::FUN_00bdb390(int aiUnused)
                     bLoopAround = true;
                 }
                 ((S_00af1c00_cls*)this)
-                    ->FUN_00bda9b0(pStream->uiElapsedMilliseconds, pStream->uiLastPos, uiBytes, pStream->pData1C);
+                    ->BSWin32GameSound_FillBuffer(pStream->uiElapsedMilliseconds, pStream->uiLastPos, uiBytes, pStream->pData1C);
                 pStream->uiElapsedMilliseconds = (pStream->uiElapsedMilliseconds + uiBytes) % pStream->uiWrap;
                 if (bLoopAround)
                 {
                     pStream->uiLastPos += uiBytes;
                     ((S_00af1c00_cls*)this)
-                        ->FUN_00bda9b0(pStream->uiElapsedMilliseconds, pStream->uiLastPos, uiSpill, pStream->pData1C);
+                        ->BSWin32GameSound_FillBuffer(pStream->uiElapsedMilliseconds, pStream->uiLastPos, uiSpill, pStream->pData1C);
                     pStream->uiElapsedMilliseconds = uiSpill;
                 }
             }
@@ -7331,8 +7343,8 @@ bool FUN_00aee580_cls::FUN_00bdb390(int aiUnused)
                         pBuffer->Stop();
                         pBuffer->SetCurrentPosition(0);
                         uiBytes = pStream->uiLength;
-                        ((S_00af1c00_cls*)this)->FUN_00bda9b0(0, 0, uiBytes, pStream->pData20);
-                        ((S_00af1c00_cls*)this)->FUN_00bda9b0(0, uiBytes, uiBufferSize - uiBytes, 0);
+                        ((S_00af1c00_cls*)this)->BSWin32GameSound_FillBuffer(0, 0, uiBytes, pStream->pData20);
+                        ((S_00af1c00_cls*)this)->BSWin32GameSound_FillBuffer(0, uiBytes, uiBufferSize - uiBytes, 0);
                         pStream->iState = 6;
                         pBuffer->Play(0, 0, 0);
                     }
@@ -7341,7 +7353,7 @@ bool FUN_00aee580_cls::FUN_00bdb390(int aiUnused)
                         pBuffer->Stop();
                         pBuffer->SetCurrentPosition(0);
                         uiBytes = uiBufferSize;
-                        ((S_00af1c00_cls*)this)->FUN_00bda9b0(0, 0, uiBytes, pStream->pData20);
+                        ((S_00af1c00_cls*)this)->BSWin32GameSound_FillBuffer(0, 0, uiBytes, pStream->pData20);
                         pBuffer->Play(0, 0, 1);
                         pStream->iState = 5;
                         pStream->uiElapsedMilliseconds += uiBytes;
@@ -7361,7 +7373,7 @@ bool FUN_00aee580_cls::FUN_00bdb390(int aiUnused)
                 if (uiBytes < pStream->uiLength - pStream->uiElapsedMilliseconds)
                 {
                     ((S_00af1c00_cls*)this)
-                        ->FUN_00bda9b0(pStream->uiElapsedMilliseconds, pStream->uiLastPos, uiBytes, pStream->pData20);
+                        ->BSWin32GameSound_FillBuffer(pStream->uiElapsedMilliseconds, pStream->uiLastPos, uiBytes, pStream->pData20);
                     pStream->uiElapsedMilliseconds += uiBytes;
                 }
                 else
@@ -7369,7 +7381,7 @@ bool FUN_00aee580_cls::FUN_00bdb390(int aiUnused)
                     pBuffer->Stop();
                     uiBytes = pStream->uiLength - pStream->uiElapsedMilliseconds;
                     ((S_00af1c00_cls*)this)
-                        ->FUN_00bda9b0(pStream->uiElapsedMilliseconds, pStream->uiLastPos, uiBytes, pStream->pData20);
+                        ->BSWin32GameSound_FillBuffer(pStream->uiElapsedMilliseconds, pStream->uiLastPos, uiBytes, pStream->pData20);
                     pBuffer->Play(0, 0, 0);
                     pStream->iState = 6;
                     uiFlags10 &= ~0x20;
@@ -7625,8 +7637,8 @@ namespace audio1943 {
 extern void* DAT_011790c8;extern int DAT_011793d0;extern unsigned DAT_01090a78;void* __cdecl FUN_00c00610(void*,int,unsigned);
 struct MgrAF
 {
-    void* FUN_0086b930(unsigned int);
-    void FUN_0086ba60(void*);
+    void* MemoryManager_Allocate(unsigned int);
+    void MemoryManager_Deallocate(void*);
 };
 struct GuidAF
 {
@@ -7736,12 +7748,12 @@ inline bool& EnableAF(){return DAT_011793dc;}
 inline unsigned& LimitAF(){return *DAT_011793e4.FUN_004241e0();}
 inline void* AllocateAF(unsigned int size)
 {
-    void* p = ((MgrAF*)&DAT_01090a78)->FUN_0086b930(size);
+    void* p = ((MgrAF*)&DAT_01090a78)->MemoryManager_Allocate(size);
     return p;
 }
 inline void FreeAF(void* p)
 {
-    ((MgrAF*)&DAT_01090a78)->FUN_0086ba60(p);
+    ((MgrAF*)&DAT_01090a78)->MemoryManager_Deallocate(p);
 }
 __forceinline void ZeroAF(void* dest, unsigned int size)
 {
@@ -7925,13 +7937,13 @@ bool AF1430::FUN_00bda600()
                     desc.flags |= 0x2a0;
                     desc.bytes = unk1dc - (unsigned int)((float)unk1dc * -0.25);
                     desc.guid = *(GuidAF*)&DAT_00e1ffd4;
-                    allocatedB = ((MgrAF*)&DAT_01090a78)->FUN_0086b930(0x12);
+                    allocatedB = ((MgrAF*)&DAT_01090a78)->MemoryManager_Allocate(0x12);
                     desc.format = allocatedB;
                     source->Format(desc.format, 0x12, &n);
                     DAT_011793d0++;
                     if (device->Create(&desc, (void**)&created, 0) < 0)
                     {
-                        (free1_2 = desc.format, ((MgrAF*)&DAT_01090a78)->FUN_0086ba60(free1_2));
+                        (free1_2 = desc.format, ((MgrAF*)&DAT_01090a78)->MemoryManager_Deallocate(free1_2));
                         return false;
                     }
                     created->Query((void*)&DAT_00eb9b04, (void**)&buffer);
@@ -7939,7 +7951,7 @@ bool AF1430::FUN_00bda600()
                         buffer->Query((void*)&DAT_00eb9b24, &unkEffect);
                     else
                     {
-                        (CSA2 = desc.format, ((MgrAF*)&DAT_01090a78)->FUN_0086ba60(CSA2));
+                        (CSA2 = desc.format, ((MgrAF*)&DAT_01090a78)->MemoryManager_Deallocate(CSA2));
                         return false;
                     }
                     effect.size = 0x20;
@@ -7965,7 +7977,7 @@ bool AF1430::FUN_00bda600()
                     n = 0;
                     if (buffer->Lock(0, 0, &dst2BytesTmp, &n, &dst2Bytes3, &n222, 2) < 0)
                     {
-                        (CSA6 = desc.format, ((MgrAF*)&DAT_01090a78)->FUN_0086ba60(CSA6));
+                        (CSA6 = desc.format, ((MgrAF*)&DAT_01090a78)->MemoryManager_Deallocate(CSA6));
                         return false;
                     }
                     if (source->Lock(0, 0, &src1Bytes2, &CNA, &src2Bytes, &srcn8, 2) >= 0)
@@ -7975,7 +7987,7 @@ bool AF1430::FUN_00bda600()
                         source->Unlock(src1Bytes2, CNA, src2Bytes, srcn8);
                     }
                     buffer->Unlock(dst2BytesTmp, n, dst2Bytes3, n222);
-                    (CSAB = desc.format, ((MgrAF*)&DAT_01090a78)->FUN_0086ba60(CSAB));
+                    (CSAB = desc.format, ((MgrAF*)&DAT_01090a78)->MemoryManager_Deallocate(CSAB));
                     return true;
                 }
             }
@@ -7986,11 +7998,12 @@ bool AF1430::FUN_00bda600()
 }
 
 // @f3 0x00bcae90
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
 namespace Task2023 {
-struct Memory {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Memory DAT_01090a78;
-struct FUN_00bccda0 {unsigned low,high;FUN_00bccda0(const char*,int);static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
-struct Array {virtual ~Array();virtual FUN_00bccda0** Allocate(unsigned);FUN_00bccda0** entries;unsigned count,capacity;Array(){InitArray(0,0);}void InitArray(unsigned allocated,unsigned size){entries=0;count=0;capacity=0;if(size>allocated)allocated=size;if(allocated>0){entries=Allocate(allocated);capacity=allocated;}if(size>0){count=size;}}static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}unsigned FUN_005e5350();unsigned Append(FUN_00bccda0* const& value){unsigned index=FUN_005e5350();entries[index]=value;return index;}};
+struct Memory {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Memory DAT_01090a78;
+struct FUN_00bccda0 {unsigned low,high;FUN_00bccda0(const char*,int);static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
+struct Array {virtual ~Array();virtual FUN_00bccda0** Allocate(unsigned);FUN_00bccda0** entries;unsigned count,capacity;Array(){InitArray(0,0);}void InitArray(unsigned allocated,unsigned size){entries=0;count=0;capacity=0;if(size>allocated)allocated=size;if(allocated>0){entries=Allocate(allocated);capacity=allocated;}if(size>0){count=size;}}static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}unsigned FUN_005e5350();unsigned Append(FUN_00bccda0* const& value){unsigned index=FUN_005e5350();entries[index]=value;return index;}};
 extern Array* DAT_011786fc;extern Array* DAT_011786f8;
 struct Stream {
 virtual ~Stream();
@@ -8009,13 +8022,13 @@ virtual unsigned GetLine(char*,unsigned,unsigned);
 unsigned readCount;unsigned (__cdecl* read)(Stream*,void*,unsigned,unsigned*,unsigned);
 unsigned Read(void* buf,unsigned bytes){unsigned size=1;unsigned result=read(this,buf,bytes,&size,1);readCount+=result;return result;}
 };
-Stream* __cdecl FUN_00bc8120(const char*,int,unsigned);
+Stream* __cdecl FileFinder_GetFile_2(const char*,int,unsigned);
 // pdb: ArchiveManager::LoadInvalidationFile | Archive.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apFileName
-void __cdecl FUN_00bcae90(const char* path) {
+void __cdecl ArchiveManager_LoadInvalidationFile(const char* path) {
  Stream* file;
  if(path){
- file=FUN_00bc8120(path,0,0x2800);
+ file=FileFinder_GetFile_2(path,0,0x2800);
  if(!file || !file->Open(false,false)){delete file;return;}
  char lineBuffer[260];char separator;char* entryPath;
  while(file->GetLine(lineBuffer,260,13)) {
@@ -8035,7 +8048,7 @@ void __cdecl FUN_00bcae90(const char* path) {
 }
 
 // @f3 0x00bc3b80
-// Proposed name (inferred, low confidence): CIdvBezierSpline::AddControlPoint
+// name: inferred, medium confidence (two separate readings agree): CIdvBezierSpline::AddControlPoint
 namespace f3m_00bc3b80 {
 extern "C" void _ReadWriteBarrier();
 
@@ -8052,9 +8065,9 @@ struct WindCurve {
     float c4;
     int count;
     void FUN_00bbd3c0();
-    WindCurve FUN_00bbd5c0(float scale) const;
-    WindCurve FUN_00bbd400(const WindCurve& other) const;
-    WindCurve FUN_00bbd4e0(const WindCurve& other) const;
+    WindCurve CVec_OperatorMultiply(float scale) const;
+    WindCurve CVec_OperatorAdd(const WindCurve& other) const;
+    WindCurve CVec_OperatorSubtract(const WindCurve& other) const;
     WindCurve(float x, float y);
     ~WindCurve() { ((f3m_00bc32c0::ResizeElementC10*)this)->~ResizeElementC10(); }
 };
@@ -8084,7 +8097,7 @@ struct WindFloatList {
             FUN_00c01e8b();
         return first[index];
     }
-    void FUN_0058da30(const float& value);
+    void std_vector_push_back(const float& value);
 };
 
 struct WindOwner {
@@ -8099,10 +8112,10 @@ struct WindOwner {
     int unk44;
     int unk48;
     WindCurveList combined;
-    void FUN_00bc3b80(const Pair* a, const Pair* b, float w);
+    void CIdvBezierSpline_AddControlPoint(const Pair* a, const Pair* b, float w);
 };
 
-void WindOwner::FUN_00bc3b80(const Pair* a, const Pair* b, float w)
+void WindOwner::CIdvBezierSpline_AddControlPoint(const Pair* a, const Pair* b, float w)
 {
     WindCurve p0(a->x, a->y);
     WindCurve p1(b->x, b->y);
@@ -8110,17 +8123,18 @@ void WindOwner::FUN_00bc3b80(const Pair* a, const Pair* b, float w)
     if (curves.size() != 0) {
         unsigned idx = curves.size() - 1;
         float& scale = weights[idx];
-        combined.FUN_00bc39b0(curves[idx].FUN_00bbd400(norms[idx].FUN_00bbd5c0(scale)));
-        combined.FUN_00bc39b0(p0.FUN_00bbd4e0(p1.FUN_00bbd5c0(w)));
+        combined.FUN_00bc39b0(curves[idx].CVec_OperatorAdd(norms[idx].CVec_OperatorMultiply(scale)));
+        combined.FUN_00bc39b0(p0.CVec_OperatorSubtract(p1.CVec_OperatorMultiply(w)));
     }
     curves.FUN_00bc39b0(p0);
     combined.FUN_00bc39b0(p0);
     norms.FUN_00bc39b0(p1);
-    weights.FUN_0058da30(w);
+    weights.std_vector_push_back(w);
 }
 }   // namespace f3m_00bc3b80
 
 // @f3 0x00bcbf10
+// name: medium confidence, the symbol link and a separate reading agree
 namespace nbcbf10 {
 extern bool DAT_01069080;
 struct Finder { int FUN_00bc7d50(const char* a, char* b, unsigned int c, unsigned int d); };
@@ -8132,7 +8146,7 @@ struct Mapper {
 };
 Mapper* __cdecl FUN_00bccee0();
 void* __cdecl FUN_0089eb90(unsigned int size);
-struct Heap { void* FUN_0086b930(unsigned int size); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); };
 extern Heap DAT_01090a78;
 struct File {
     virtual ~File();
@@ -8150,14 +8164,14 @@ struct File {
 struct Ref {
     File* p;
     void FUN_00bc8fb0(File* f);
-    void FUN_00bc8fd0();
+    void NiPointer_Destructor();
     __forceinline Ref(File* f) { FUN_00bc8fb0(f); }
-    __forceinline ~Ref() { FUN_00bc8fd0(); }
+    __forceinline ~Ref() { NiPointer_Destructor(); }
 };
 struct List {
     int a, b;
     List() { a = 0; b = 0; }
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     static void operator delete(void* p);
     void FUN_00bca3e0(Ref& r);
 };
@@ -8165,7 +8179,7 @@ extern List* DAT_011786f0;
 }
 // pdb: ArchiveManager::OpenArchive | Archive.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apArchiveName, aiForceArchiveType, abInvalidateOtherArchives
-void* __cdecl FUN_00bcbf10(const char* path, unsigned short a2, int a3)
+void* __cdecl ArchiveManager_OpenArchive(const char* path, unsigned short a2, int a3)
 {
     using namespace nbcbf10;
     char buf[0x104];
@@ -8199,6 +8213,7 @@ void* __cdecl FUN_00bcbf10(const char* path, unsigned short a2, int a3)
 }
 
 // @f3 0x00bd24f0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace nbd24f0 {
 struct RefObj {
     virtual void v0();
@@ -8214,7 +8229,7 @@ struct Ptr {
 };
 struct Vec3 { float x, y, z; };
 struct Job {
-    void FUN_00bd1590(int a1, int a2, int a3, int a4, Ptr p, Vec3 v);
+    void BSSoundMessage_Set(int a1, int a2, int a3, int a4, Ptr p, Vec3 v);
 };
 struct Node { Node* next; Node* prev; Job* item; };
 struct List {
@@ -8253,11 +8268,11 @@ struct Queue {
     Pool pool;
     char pad28[0x84];
     CRITICAL_SECTION cs;
-    void FUN_00bd24f0(int a1, int a2, int a3, int a4, Ptr p, Vec3 v);
+    void BSAudioManager_ComposeMessage(int a1, int a2, int a3, int a4, Ptr p, Vec3 v);
 };
 // pdb: BSAudioManager::ComposeMessage | BSAudioManager.obj | fnv360_0822_debug, call_seq, low, conflict (skyrim: BSPointerHandleManagerInterface<class TESObjectREFR,class HandleManager>::GetSmartPointer)
 // pdb params: aMsg, aiID, aiData, apPointerData, aspSmartPointerData, aVector
-void Queue::FUN_00bd24f0(int a1, int a2, int a3, int a4, Ptr p, Vec3 v)
+void Queue::BSAudioManager_ComposeMessage(int a1, int a2, int a3, int a4, Ptr p, Vec3 v)
 {
     if (DAT_011790c8->f5)
     {
@@ -8266,7 +8281,7 @@ void Queue::FUN_00bd24f0(int a1, int a2, int a3, int a4, Ptr p, Vec3 v)
         {
             Lock lock; lock.cs = &cs; EnterCriticalSection(lock.cs);
             Job* j = pool.FUN_00bd1f70();
-            j->FUN_00bd1590(a1, a2, a3, a4, p, v);
+            j->BSSoundMessage_Set(a1, a2, a3, a4, p, v);
             lists[f4].Append(j);
         }
         g_tls[0x298 / 4] = saved;
@@ -8275,7 +8290,7 @@ void Queue::FUN_00bd24f0(int a1, int a2, int a3, int a4, Ptr p, Vec3 v)
 }
 
 // @f3 0x00bd6870
-// Proposed name (inferred, medium confidence): BSAudioManager::ProcessMessages
+// name: inferred, medium confidence: BSAudioManager::ProcessMessages
 #include <windows.h>
 namespace Queue547
 {
@@ -8311,7 +8326,7 @@ struct Lock
 };
 extern Lock DAT_0106e5a0;
 extern Node* DAT_0106e588;
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct List
 {
@@ -8334,7 +8349,7 @@ struct Recycle
             if (trim && count > 512 && DAT_00d9b090() - last > 1000)
             {
                 item->FUN_00bd1420();
-                DAT_01090a78.FUN_0086ba60(item);
+                DAT_01090a78.MemoryManager_Deallocate(item);
             }
             else
             {
@@ -8353,11 +8368,11 @@ struct Owner
     Recycle recycle;
     char pad54[0x58];
     CRITICAL_SECTION critical;
-    bool FUN_00bd4200(Item*);
-    void FUN_00bd2330(Item*);
-    void FUN_00bd6870();
+    bool BSAudioManager_ProcessMessage(Item*);
+    void BSAudioManager_FreeMessage(Item*);
+    void BSAudioManager_ProcessMessages();
 };
-void Owner::FUN_00bd6870()
+void Owner::BSAudioManager_ProcessMessages()
 {
     List* list = &queues[pending];
     if (!list)
@@ -8383,7 +8398,7 @@ void Owner::FUN_00bd6870()
             const unsigned int one = 1;
             DAT_0106e5a0.Release(one);
             --list->count;
-            if (FUN_00bd4200(item))
+            if (BSAudioManager_ProcessMessage(item))
                 return;
             recycle.Put(item, one);
         } while (list->count);
@@ -8395,7 +8410,7 @@ void Owner::FUN_00bd6870()
     pending = (current + 1) % 2;
     Item* item;
     while ((item = recycle.FUN_00bd1f70()) != 0)
-        FUN_00bd2330(item);
+        BSAudioManager_FreeMessage(item);
     DAT_00d9b0a0(&critical);
 }
 }
@@ -8419,7 +8434,7 @@ Node*& Root(){return Parent(head);}
 Node*& Lmost(){return Left(head);}
 Node*& Rmost(){return Right(head);}
 Node* FUN_00bc3220(Node*,Node*,Node*,const Value&,char);
-void FUN_00bc2700(Node*);
+void std__Tree__Rrotate(Node*);
 void FUN_00bc26b0(Node* x){
 Node* y=Right(x);
 Right(x)=Left(y);
@@ -8430,11 +8445,11 @@ else if(x==Left(Parent(x)))Left(Parent(x))=y;
 else Right(Parent(x))=y;
 Left(y)=x;Parent(x)=y;
 }
-Iterator FUN_00bc3560(bool,Node*,const Value&);
+Iterator std__Tree__Insert(bool,Node*,const Value&);
 };
 // pdb: std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CIdvBezierSpline *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CIdvBezierSpline *> >,0> >::_Insert | IdvSpline.obj | fnv360_0822_retail, ustr, medium
 // pdb params: _Addleft, _Wherenode, _Newnode
-Iterator Tree::FUN_00bc3560(bool addLeft, Node* parent, const Value& value)
+Iterator Tree::std__Tree__Insert(bool addLeft, Node* parent, const Value& value)
 {
     if (0x7fffffe <= count)
         throw std::length_error("map/set<T> too long");
@@ -8479,7 +8494,7 @@ Iterator Tree::FUN_00bc3560(bool addLeft, Node* parent, const Value& value)
                 }
                 Color(Parent(node)) = 1;
                 Color(Parent(Parent(node))) = 0;
-                FUN_00bc2700(Parent(Parent(node)));
+                std__Tree__Rrotate(Parent(Parent(node)));
             }
         }
         else
@@ -8497,7 +8512,7 @@ Iterator Tree::FUN_00bc3560(bool addLeft, Node* parent, const Value& value)
                 if (node == Left(Parent(node)))
                 {
                     node = Parent(node);
-                    FUN_00bc2700(node);
+                    std__Tree__Rrotate(node);
                 }
                 Color(Parent(node)) = 1;
                 Color(Parent(Parent(node))) = 0;
@@ -8613,7 +8628,7 @@ int unk160;
 int unk164;
 int unk168;
 unsigned flags16c;unsigned count;int unk174,unk178,unk17c,unk180;Entry* entries;int unk188,unk18c,unk190;unsigned cached;int status;int unk19c,unk1a0,unk1a4,unk1a8,unk1ac,unk1b0;unsigned flags1b4;
-Key* GetHash(unsigned i){return &entries[i].key;}const char* FUN_00bc9260(unsigned);bool FUN_00bc95f0(Key*,unsigned*,const char*);};
+Key* GetHash(unsigned i){return &entries[i].key;}const char* Archive_GetDirectoryString(unsigned);bool FUN_00bc95f0(Key*,unsigned*,const char*);};
 // pdb: Archive::InvalidateFile | Archive.obj | fnv360_1110_retail, call_seq, low, conflict (bridge: Archive::FindDirectory)
 // pdb params: arDirectoryHash, arFileNameHash, apFileName
 bool Archive::FUN_00bc95f0(Key* key,unsigned* out,const char* path){
@@ -8623,7 +8638,7 @@ bool Archive::FUN_00bc95f0(Key* key,unsigned* out,const char* path){
  if(index<count){if(key->FUN_00bc8650(GetHash(index))==0){*out=index;result=true;}}
  if(!result){status=-1;if(count){unsigned lower=0;unsigned upper=count;unsigned middle=0;unsigned step=1;int comparison=0;
  while(step){step=(upper-lower)>>1;middle=lower+step;comparison=key->FUN_00bc8650(GetHash(middle));if(comparison>0)lower=middle;else if(comparison<0)upper=middle;else break;}
- if(comparison==0){*out=middle;cached=middle;result=true;if(path&&DAT_011786e4&&(flags16c&1)){char buffer[260];FUN_00c024fd(path,0,0,buffer,260,0,0,0,0);const char* name=FUN_00bc9260(middle);if(FUN_00c009eb(name,buffer))result=false;}}
+ if(comparison==0){*out=middle;cached=middle;result=true;if(path&&DAT_011786e4&&(flags16c&1)){char buffer[260];FUN_00c024fd(path,0,0,buffer,260,0,0,0,0);const char* name=Archive_GetDirectoryString(middle);if(FUN_00c009eb(name,buffer))result=false;}}
  }}return result;
 }
 }
@@ -8659,7 +8674,7 @@ struct Vec3Ret
 struct NarrowString : std::string
 {
     NarrowString(std::string s);
-    std::string FUN_00b09f90();
+    std::string CIdvFilename_NoPath();
 };
 
 static std::string IdvFormatString(const char* fmt, ...)
@@ -8676,19 +8691,19 @@ struct ChunkReader
 {
     int GetNextElement();
     Vec3Ret GetVector3();
-    std::string FUN_00b3ee40();
+    std::string CTreeFileAccess_ParseString();
 };
 
 struct FrondInfo
 {
     Point3 p0, p1, p2;
     std::string name;
-    void FUN_00bc08b0(ChunkReader* reader);
+    void CProjectedShadow_Parse(ChunkReader* reader);
 };
 
 // pdb: CProjectedShadow::Parse | ProjectedShadow.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: cFile
-void FrondInfo::FUN_00bc08b0(ChunkReader* reader)
+void FrondInfo::CProjectedShadow_Parse(ChunkReader* reader)
 {
     int token = reader->GetNextElement();
     do
@@ -8705,8 +8720,8 @@ void FrondInfo::FUN_00bc08b0(ChunkReader* reader)
             p2 = reader->GetVector3();
             break;
         case 0x4655: {
-            NarrowString text(reader->FUN_00b3ee40());
-            name = text.FUN_00b09f90();
+            NarrowString text(reader->CTreeFileAccess_ParseString());
+            name = text.CIdvFilename_NoPath();
             break;
         }
         default:
@@ -8728,10 +8743,10 @@ struct V3 {
 struct Reader {
  unsigned position;
  std::vector<unsigned char> bytes;
- int FUN_00ba92d0();
+ int CTreeFileAccess_ParseInt();
  float FUN_00ba92a0();
  int FUN_00ba9300();
- V3 FUN_00ba9330();
+ V3 CTreeFileAccess_ParseVector3();
  unsigned char readByte() {
   return bytes[position++];
  }
@@ -8754,23 +8769,23 @@ struct FUN_00bc53e0 {
 
 // pdb: CBillboardLeaf::Parse | BillboardLeaf.obj | fnv360_0822_retail, ustr, medium
 // pdb params: cFile
-nbc58c0::FUN_00bc53e0* __cdecl FUN_00bc58c0(nbc58c0::Reader* reader) {
+nbc58c0::FUN_00bc53e0* __cdecl CBillboardLeaf_Parse(nbc58c0::Reader* reader) {
  nbc58c0::FUN_00bc53e0* result=new nbc58c0::FUN_00bc53e0;
- int token=reader->FUN_00ba92d0();
+ int token=reader->CTreeFileAccess_ParseInt();
  do {
   switch(token) {
    case 0x1b5e: result->unk14=reader->FUN_00ba9300();break;
    case 0x1b5f: result->unk10=reader->readByte();break;
    case 0x1b60: result->unk18=reader->readByte();break;
-   case 0x1b62: result->unk1c=reader->FUN_00ba9330();break;
+   case 0x1b62: result->unk1c=reader->CTreeFileAccess_ParseVector3();break;
    case 0x1b63: result->unk40=reader->readByte();break;
    case 0x1b64: result->unk44=reader->readByte()/255.0;break;
-   case 0x1b65: result->unk48=reader->FUN_00ba92d0();break;
-   case 0x1b67: result->unk04=reader->FUN_00ba9330();break;
+   case 0x1b65: result->unk48=reader->CTreeFileAccess_ParseInt();break;
+   case 0x1b67: result->unk04=reader->CTreeFileAccess_ParseVector3();break;
    case 0x1b68: reader->FUN_00ba92a0();break;
    default: throw IdvFileError(std::string("malformed billboard leaf"),false);
   }
-  token=reader->FUN_00ba92d0();
+  token=reader->CTreeFileAccess_ParseInt();
  }while(token!=0x1b5d);
  return result;
 }
@@ -8785,9 +8800,9 @@ struct Vec3 {
 struct WindReader {
  unsigned position;
  std::vector<unsigned char> bytes;
- int FUN_00ba92d0();
+ int CTreeFileAccess_ParseInt();
  float FUN_00ba92a0();
- Vec3* FUN_00ba9330(Vec3* out);
+ Vec3* CTreeFileAccess_ParseVector3(Vec3* out);
  bool readBool() {
   return bytes[position++]!=0;
  }
@@ -8797,25 +8812,25 @@ struct CSpeedTreeWindInfo {
  Nbc5b10::Vec3 pos;
  Nbc5b10::Vec3 rot;
  float scale;
- void FUN_00bc5b10(Nbc5b10::WindReader* reader);
+ void SIdvWindInfo_Parse(Nbc5b10::WindReader* reader);
 };
 // pdb: SIdvWindInfo::Parse | WindInfo.obj | fnv360_0822_retail, ustr, medium
 // pdb params: cFile
-void CSpeedTreeWindInfo::FUN_00bc5b10(Nbc5b10::WindReader* reader) {
+void CSpeedTreeWindInfo::SIdvWindInfo_Parse(Nbc5b10::WindReader* reader) {
  Nbc5b10::Vec3 a, b, c, d, e;
- int token=reader->FUN_00ba92d0();
+ int token=reader->CTreeFileAccess_ParseInt();
  do {
   switch(token) {
-   case 5000: reader->FUN_00ba9330(&a);break;
-   case 5001: reader->FUN_00ba9330(&b);break;
-   case 5002: rot=*reader->FUN_00ba9330(&c);break;
-   case 5003: reader->FUN_00ba9330(&d);break;
-   case 5004: pos=*reader->FUN_00ba9330(&e);break;
+   case 5000: reader->CTreeFileAccess_ParseVector3(&a);break;
+   case 5001: reader->CTreeFileAccess_ParseVector3(&b);break;
+   case 5002: rot=*reader->CTreeFileAccess_ParseVector3(&c);break;
+   case 5003: reader->CTreeFileAccess_ParseVector3(&d);break;
+   case 5004: pos=*reader->CTreeFileAccess_ParseVector3(&e);break;
    case 5005: scale=reader->FUN_00ba92a0();break;
    case 5006: reader->readBool();break;
    default: throw IdvFileError(std::string("malformed general wind information"),false);
   }
-  token=reader->FUN_00ba92d0();
+  token=reader->CTreeFileAccess_ParseInt();
  }while(token!=1012);
 }
 }   // namespace f3m_00bc5b10
@@ -8824,11 +8839,11 @@ void CSpeedTreeWindInfo::FUN_00bc5b10(Nbc5b10::WindReader* reader) {
 #include <stdexcept>
 namespace f3m_00bc7380 {
 namespace task1119 {
-struct PosGen { virtual ~PosGen(); virtual float Next(); virtual char* Name(); virtual float Density(float) const; float xi; float* sx; float* m_pYValues; bool NotReady; void FUN_00bc7380(bool); };
+struct PosGen { virtual ~PosGen(); virtual float Next(); virtual char* Name(); virtual float Density(float) const; float xi; float* sx; float* m_pYValues; bool NotReady; void PosGen_Build(bool); };
 // @fnv 0x00b43710
 // pdb: PosGen::Build | RobertDavies_Random.obj | fnv360_0822_retail, ustr, medium
 // pdb params: sym
-void PosGen::FUN_00bc7380(bool symmetric)
+void PosGen::PosGen_Build(bool symmetric)
 {
     int count;
     float a, x, f;  // x is the sampling area increment; a is the coordinate.
@@ -8958,7 +8973,7 @@ int Win32File::BSSystemFile_DoOpen(const char* name)
 }   // namespace f3m_00bcd160
 
 // @f3 0x00bc1270
-// Proposed name (inferred, low confidence): std::vector<>::resize
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::resize
 namespace f3m_00bc1270 {
 namespace wbc1270 {
 
@@ -8981,16 +8996,16 @@ struct Elem {
 };
 
 struct Vec : std::vector<Elem> {
-    void FUN_00bc0f70(iterator where, size_type count, const Elem& val);
+    void std_vector__Insert_n(iterator where, size_type count, const Elem& val);
     iterator FUN_00bbffa0(iterator from, iterator to);
-    void FUN_00bc1270(size_type newSize, Elem val);
+    void std_vector_resize(size_type newSize, Elem val);
     void Erase(iterator a, iterator b) { FUN_00bbffa0(a, b); }
 };
 
-void Vec::FUN_00bc1270(size_type newSize, Elem val)
+void Vec::std_vector_resize(size_type newSize, Elem val)
 {
     if (size() < newSize)
-        FUN_00bc0f70(end(), newSize - size(), val);
+        std_vector__Insert_n(end(), newSize - size(), val);
     else if (newSize < size())
         Erase(begin() + newSize, end());
 }
@@ -9005,10 +9020,10 @@ namespace nbde000 {
 class Heap
 {
 public:
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap DAT_01090a78;
-char* __cdecl FUN_0058ac10(unsigned int count, char* hint);
+char* __cdecl std__Allocate_3(unsigned int count, char* hint);
 __declspec(noreturn) void __cdecl FUN_005943a0();
 void __cdecl FUN_00ba2d60(char* first, char* last, const char& val);
 void __cdecl FUN_00bddfa0(char* first, char* last, char* dest);
@@ -9047,7 +9062,7 @@ void CharVector::FUN_00bde000(Iter where, unsigned int count, const char& val)
         cap = max_size() - cap / 2 < cap ? 0 : cap + cap / 2;
         if (cap < size() + count)
             cap = size() + count;
-        char* newvec = FUN_0058ac10(cap, 0);
+        char* newvec = std__Allocate_3(cap, 0);
         char* ptr = newvec;
         try
         {
@@ -9057,12 +9072,12 @@ void CharVector::FUN_00bde000(Iter where, unsigned int count, const char& val)
         }
         catch (...)
         {
-            DAT_01090a78.FUN_0086ba60(newvec);
+            DAT_01090a78.MemoryManager_Deallocate(newvec);
             throw;
         }
         count += size();
         if (first != 0)
-            DAT_01090a78.FUN_0086ba60(first);
+            DAT_01090a78.MemoryManager_Deallocate(first);
         end = newvec + cap;
         last = newvec + count;
         first = newvec;
@@ -9216,7 +9231,7 @@ struct SplinePath
     SplinePointVector scratch;
     SplinePointVector samples;
 
-    SplinePoint FUN_00bc2400(float position);
+    SplinePoint CIdvBezierSpline_EvaluateRawPoint(float position);
     void FUN_00bc3e00(unsigned int count);
 };
 
@@ -9227,7 +9242,7 @@ void SplinePath::FUN_00bc3e00(unsigned int count)
     SplinePointVector c;
     c.resize(count);
     for (unsigned int i = 0; i < count; ++i)
-        c[i] = FUN_00bc2400(float(i) / count);
+        c[i] = CIdvBezierSpline_EvaluateRawPoint(float(i) / count);
 
     samples.clear();
     samples.resize(count);
@@ -9343,6 +9358,7 @@ void Matcher::FUN_00bc68c0(std::vector<MatchNode*> nodes)
 }   // namespace f3m_00bc68c0
 
 // @f3 0x00bc45a0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string>
 #include <string.h>
 #include <stdlib.h>
@@ -9351,7 +9367,8 @@ void Matcher::FUN_00bc68c0(std::vector<MatchNode*> nodes)
 namespace f3m_00bc45a0 {
 
 // pdb: NextToken | IdvSpline.obj | fnv360_0822_retail, call_gap, low
-static const char* FUN_00bc1e30(const char* p, char* buf)
+// name: medium confidence, the symbol link and a separate reading agree
+static const char* NextToken(const char* p, char* buf)
 {
     while (isspace(*p))
         p++;
@@ -9366,40 +9383,40 @@ public:
     float x;
     float y;
     float z;
-    void FUN_00bc3b80(QPair* p, QPair* q, float t);
-    void FUN_00bc45a0(const std::string& s);
+    void CIdvBezierSpline_AddControlPoint(QPair* p, QPair* q, float t);
+    void CIdvBezierSpline_Parse(const std::string& s);
 };
 
 // pdb: CIdvBezierSpline::Parse | IdvSpline.obj | fnv360_0822_retail, ustr, low, conflict (skyrim: `anonymous namespace'::SetAnimationGraphVarFunctor::operator())
 // pdb params: strInput
-void QSpline::FUN_00bc45a0(const std::string& s)
+void QSpline::CIdvBezierSpline_Parse(const std::string& s)
 {
     char buf[256];
-    const char* p = FUN_00bc1e30(s.c_str(), buf);
+    const char* p = NextToken(s.c_str(), buf);
     if (strcmp(buf, "BezierSpline") == 0) {
-        p = FUN_00bc1e30(p, buf);
+        p = NextToken(p, buf);
         x = (float)atof(buf);
-        p = FUN_00bc1e30(p, buf);
+        p = NextToken(p, buf);
         y = (float)atof(buf);
-        p = FUN_00bc1e30(p, buf);
+        p = NextToken(p, buf);
         z = (float)atof(buf);
-        p = FUN_00bc1e30(p, buf);
+        p = NextToken(p, buf);
         if (buf[0] == '{') {
-            p = FUN_00bc1e30(p, buf);
+            p = NextToken(p, buf);
             int n = atoi(buf);
             for (int i = 0; i < n; i++) {
                 QPair a, b;
-                p = FUN_00bc1e30(p, buf);
+                p = NextToken(p, buf);
                 a.a = (float)atof(buf);
-                p = FUN_00bc1e30(p, buf);
+                p = NextToken(p, buf);
                 a.b = (float)atof(buf);
-                p = FUN_00bc1e30(p, buf);
+                p = NextToken(p, buf);
                 b.a = (float)atof(buf);
-                p = FUN_00bc1e30(p, buf);
+                p = NextToken(p, buf);
                 b.b = (float)atof(buf);
-                p = FUN_00bc1e30(p, buf);
+                p = NextToken(p, buf);
                 float t = (float)atof(buf);
-                FUN_00bc3b80(&a, &b, t);
+                CIdvBezierSpline_AddControlPoint(&a, &b, t);
             }
         }
     }
@@ -9443,6 +9460,7 @@ Vec2 __stdcall FUN_00bc1e80(const Vec2& p0, const Vec2& p1, const Vec2& p2, cons
 }   // namespace f3m_00bc1e80
 
 // @f3 0x00bcc7a0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
 
 namespace ArchiveLookup
@@ -9496,9 +9514,9 @@ struct Archive : public BSFileStub, public ArchiveRefCount
         return usTypes & auiFlags;
     }
     bool FUN_00bc95f0(FileNameHash& arDirHash, unsigned int& auiFolderIndex, const char* apFileName);
-    bool FUN_00bc97a0(unsigned int auiFolderIndex, FileNameHash& arFileHash, unsigned int& auiFileIndex,
+    bool Archive_FindFileInDirectory(unsigned int auiFolderIndex, FileNameHash& arFileHash, unsigned int& auiFileIndex,
                       const char* apFileName, int aiUnk);
-    void* FUN_00bcc100(unsigned int auiFolderIndex, unsigned int auiFileIndex, unsigned int auiBufferSize,
+    void* GetFile(unsigned int auiFolderIndex, unsigned int auiFileIndex, unsigned int auiBufferSize,
                        const char* apFileName);
 };
 
@@ -9546,8 +9564,8 @@ struct ArchiveNode
 };
 
 const char* __cdecl ArchiveManager_TrimFileName(const char* apFileName);
-unsigned int __cdecl FUN_00bc8b30(const char* apExtension);
-void __cdecl FUN_00bccca0(const char* apPath, FileNameHash& arDirHash, FileNameHash& arFileHash);
+unsigned int __cdecl ArchiveManager_GetArchiveTypeFromFileExtension(const char* apExtension);
+void __cdecl BSHash_MakeDirAndFile(const char* apPath, FileNameHash& arDirHash, FileNameHash& arFileHash);
 
 extern ArchivePtr<Archive> DAT_01178700;
 extern ArchiveNode* DAT_011786f0;
@@ -9568,7 +9586,7 @@ __declspec(noinline) bool Archive::FUN_00bc95f0(FileNameHash& arDirHash, unsigne
 
 // pdb: ArchiveManager::GetFile | Archive.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apFileName, aiBufferSize, aeArchiveType
-void* __cdecl FUN_00bcc7a0(const char* apFileName, unsigned int auiBufferSize, unsigned int aeArchiveTypeFlags)
+void* __cdecl ArchiveManager_GetFile(const char* apFileName, unsigned int auiBufferSize, unsigned int aeArchiveTypeFlags)
 {
     unsigned int uiFolderIndex = 0;
     unsigned int uiFileIndex = 0;
@@ -9577,16 +9595,16 @@ void* __cdecl FUN_00bcc7a0(const char* apFileName, unsigned int auiBufferSize, u
 
     apFileName = ArchiveManager_TrimFileName(apFileName);
     if (aeArchiveTypeFlags == 0xffff)
-        aeArchiveTypeFlags = FUN_00bc8b30(apFileName + strlen(apFileName) - 3);
-    FUN_00bccca0(apFileName, kDirectoryNameHash, kFileNameHash);
+        aeArchiveTypeFlags = ArchiveManager_GetArchiveTypeFromFileExtension(apFileName + strlen(apFileName) - 3);
+    BSHash_MakeDirAndFile(apFileName, kDirectoryNameHash, kFileNameHash);
 
     // Try the archive that served the previous request first.
     ArchivePtr<Archive> spLastArchive(DAT_01178700);
     if (spLastArchive && spLastArchive->HasArchiveTypeFlags(aeArchiveTypeFlags) &&
         spLastArchive->FUN_00bc95f0(kDirectoryNameHash, uiFolderIndex, apFileName))
     {
-        if (spLastArchive->FUN_00bc97a0(uiFolderIndex, kFileNameHash, uiFileIndex, apFileName, 0))
-            return spLastArchive->FUN_00bcc100(uiFolderIndex, uiFileIndex, auiBufferSize, apFileName);
+        if (spLastArchive->Archive_FindFileInDirectory(uiFolderIndex, kFileNameHash, uiFileIndex, apFileName, 0))
+            return spLastArchive->GetFile(uiFolderIndex, uiFileIndex, auiBufferSize, apFileName);
     }
 
     // Otherwise walk every registered archive.
@@ -9597,10 +9615,10 @@ void* __cdecl FUN_00bcc7a0(const char* apFileName, unsigned int auiBufferSize, u
         if (sparchive && sparchive != spLastArchive && sparchive->HasArchiveTypeFlags(aeArchiveTypeFlags) &&
             sparchive->FUN_00bc95f0(kDirectoryNameHash, uiFolderIndex, apFileName))
         {
-            if (sparchive->FUN_00bc97a0(uiFolderIndex, kFileNameHash, uiFileIndex, apFileName, 0))
+            if (sparchive->Archive_FindFileInDirectory(uiFolderIndex, kFileNameHash, uiFileIndex, apFileName, 0))
             {
                 DAT_01178700 = sparchive;
-                return sparchive->FUN_00bcc100(uiFolderIndex, uiFileIndex, auiBufferSize, apFileName);
+                return sparchive->GetFile(uiFolderIndex, uiFileIndex, auiBufferSize, apFileName);
             }
         }
         pCurrentElementNext = pCurrentElementNext->m_pkNext;
@@ -9635,11 +9653,11 @@ template<class T> struct NiPtr {
     }
     T* operator->() const { return m_p; }
 };
-struct Heap { void* FUN_0086b930(unsigned); };
+struct Heap { void* MemoryManager_Allocate(unsigned); };
 extern Heap DAT_01090a78;
 extern unsigned DAT_011786f4;
 void __cdecl FUN_00bc8ef0();
-void __cdecl FUN_00bcd5a0();
+void __cdecl BSFile_WrNoSwap();
 void __cdecl FUN_00c007fc(char*, unsigned, const char*);
 void __cdecl FUN_00bffa60(void*, const void*, unsigned);
 typedef void (__cdecl *Fn)();
@@ -9680,7 +9698,7 @@ FUN_00bcacb0::FUN_00bcacb0(const char* nm, Archive* arch, unsigned offs, unsigne
     unk15c = offs;
     unk154 = size;
     unk08 = FUN_00bc8ef0;
-    unk0c = FUN_00bcd5a0;
+    unk0c = BSFile_WrNoSwap;
     if (size > DAT_011786f4 && mode != -1)
         size = DAT_011786f4;
     unk10 = size;
@@ -9689,7 +9707,7 @@ FUN_00bcacb0::FUN_00bcacb0(const char* nm, Archive* arch, unsigned offs, unsigne
         unk14 = 0;
         unk20 = 0;
         if (size > 0)
-            unk20 = (unsigned char*)DAT_01090a78.FUN_0086b930(size);
+            unk20 = (unsigned char*)DAT_01090a78.MemoryManager_Allocate(size);
         unk2c = true;
     }
     if (mode != -1 && !((unsigned char)(unk158->flags16c >> 8) & 1))
@@ -9706,7 +9724,7 @@ FUN_00bcacb0::FUN_00bcacb0(const char* nm, Archive* arch, unsigned offs, unsigne
 }
 
 // @f3 0x00bc0080
-// Proposed name (inferred, low confidence): std::vector<>::operator=
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::operator=
 namespace f3m_00bc0080 {
 
 namespace f3m_00bc0080 {
@@ -9728,15 +9746,15 @@ struct Vec {
     unsigned capacity() const { return first == 0 ? 0 : end - first; }
     unsigned FUN_00ba1940() const;
     void FUN_00bc0040();
-    Elem* FUN_00bc0010(Elem*, Elem*, Elem*);
+    Elem* std_vector__Ucopy(Elem*, Elem*, Elem*);
     bool FUN_00bbe940(unsigned);
-    void FUN_00bbf9c0(Elem*, Elem*);
-    Vec& FUN_00bc0080(const Vec& r);
+    void std_vector__Destroy_5(Elem*, Elem*);
+    Vec& std_vector_OperatorAssign_2(const Vec& r);
 };
 
 unsigned Vec::FUN_00ba1940() const { return first == 0 ? 0 : last - first; }
 
-Vec& Vec::FUN_00bc0080(const Vec& r)
+Vec& Vec::std_vector_OperatorAssign_2(const Vec& r)
 {
     if (this != &r) {
         if (r.size() == 0)
@@ -9749,14 +9767,14 @@ Vec& Vec::FUN_00bc0080(const Vec& r)
         } else if (r.size() <= capacity()) {
             Elem* p = r.first + FUN_00ba1940();
             FUN_00bbf9e0(r.first, p, first);
-            last = FUN_00bc0010(p, r.last, last);
+            last = std_vector__Ucopy(p, r.last, last);
         } else {
             if (first != 0) {
-                FUN_00bbf9c0(first, last);
+                std_vector__Destroy_5(first, last);
                 FUN_00401010(first);
             }
             if (FUN_00bbe940(r.FUN_00ba1940()))
-                last = FUN_00bc0010(r.first, r.last, first);
+                last = std_vector__Ucopy(r.first, r.last, first);
         }
     }
     return *this;
@@ -9772,7 +9790,7 @@ struct IdvReader
 {
     void FUN_00be49e0(std::string name);
     void FUN_00bdc4b0();
-    bool FUN_00be5010(std::string path, bool binary);
+    bool BSFaceGenBinaryFile_openForRead(std::string path, bool binary);
     bool FUN_00be4720(void* buffer, int count, int size);
     char data[0x48];
 };
@@ -9781,15 +9799,15 @@ struct IdvReaderScope : IdvReader
     IdvReaderScope(const char* name) { FUN_00be49e0(std::string(name)); }
     ~IdvReaderScope() { FUN_00bdc4b0(); }
 };
-struct IdvParserA { bool FUN_00bddd20(IdvReader* reader, int* out); };
-struct IdvParserB { bool FUN_00bdcf90(IdvReader* reader, int* out); };
+struct IdvParserA { bool fanReadLinearControls(IdvReader* reader, int* out); };
+struct IdvParserB { bool FanGenCtlsGrpC_readFromFile(IdvReader* reader, int* out); };
 }
 // pdb: fanReadCtlFile | FanCtlFile.obj | fnv360_0822_retail, ustr, medium
 // pdb params: fname, basisKeyGeo, basisKeyTex, basisSize, linCtl, genCtl
-bool FUN_00bdc530(const std::string& path, int* a, int* b, int* box, f3m_00bdc530::IdvParserA* first, f3m_00bdc530::IdvParserB* second)
+bool fanReadCtlFile(const std::string& path, int* a, int* b, int* box, f3m_00bdc530::IdvParserA* first, f3m_00bdc530::IdvParserB* second)
 {
     f3m_00bdc530::IdvReaderScope reader("FRCTL001");
-    if (!reader.FUN_00be5010(path, true))
+    if (!reader.BSFaceGenBinaryFile_openForRead(path, true))
         return false;
     int header[6];
     if (!reader.FUN_00be4720(header, 1, sizeof(header)))
@@ -9797,16 +9815,16 @@ bool FUN_00bdc530(const std::string& path, int* a, int* b, int* box, f3m_00bdc53
     *a = header[0];
     *b = header[1];
     for (int i = 0; i < 4; i++) box[i] = header[2 + i];
-    if (!first->FUN_00bddd20(&reader, box))
+    if (!first->fanReadLinearControls(&reader, box))
         return false;
-    if (!second->FUN_00bdcf90(&reader, box))
+    if (!second->FanGenCtlsGrpC_readFromFile(&reader, box))
         return false;
     return true;
 }
 }   // namespace f3m_00bdc530
 
 // @f3 0x00bd7dd0
-// Proposed name (inferred, medium confidence): BSWin32Audio::Init
+// name: inferred, medium confidence: BSWin32Audio::Init
 #include <string.h>
 extern "C" __declspec(dllimport) long __stdcall CoInitialize(void* reserved);
 namespace w3_bd7dd0 {
@@ -9827,7 +9845,7 @@ struct IDS : IUnk {
     virtual long __stdcall SetCooperativeLevel(void* hwnd, unsigned long level);
 };
 extern "C" long __stdcall FUN_00c21cb6(const GUID_* dev, IDS** out, void* outer);
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 extern bool DAT_011790d0;
 extern const float DAT_00db9568;
@@ -9848,11 +9866,11 @@ struct Listener {
     virtual void vf02c();
     virtual void SetScale(float f);
     char pad[0x60];
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
-struct Mgr { void FUN_00bd20f0(); };
-Mgr* __cdecl FUN_00bd6800();
+struct Mgr { void BSAudioManager_Initialize(); };
+Mgr* __cdecl BSAudioManager_QInstance();
 struct Audio {
     int unk00;
     bool b4;
@@ -9865,9 +9883,9 @@ struct Audio {
     DSCaps caps;
     void* hwnd;
     void FUN_00bcf9b0(int);
-    void FUN_00bd7dd0(void* wnd);
+    void BSWin32Audio_Init(void* wnd);
 };
-void Audio::FUN_00bd7dd0(void* wnd)
+void Audio::BSWin32Audio_Init(void* wnd)
 {
     hwnd = wnd;
     if (b5) return;
@@ -9894,7 +9912,7 @@ void Audio::FUN_00bd7dd0(void* wnd)
     }
     b5 = true;
     b4 = true;
-    FUN_00bd6800()->FUN_00bd20f0();
+    BSAudioManager_QInstance()->BSAudioManager_Initialize();
     FUN_00bcf9b0(0);
 }
 }
@@ -9915,7 +9933,7 @@ struct Point24 {
 };
 
 struct ControlPoints {
-    const Point24& FUN_00bc1ff0(int index);
+    const Point24& std_vector_OperatorIndex(int index);
 };
 
 struct Spline {
@@ -9925,12 +9943,12 @@ struct Spline {
     ControlPoints controls;
 
     Point24 FUN_00bc1e80(const Point24& p0, const Point24& p1, const Point24& p2, const Point24& p3, float t);
-    Point24 FUN_00bc2400(float t);
+    Point24 CIdvBezierSpline_EvaluateRawPoint(float t);
 };
 
 // pdb: CIdvBezierSpline::EvaluateRawPoint | IdvSpline.obj | fnv360_0721_beta, objrun, medium
 // pdb params: fPercent
-Point24 Spline::FUN_00bc2400(float t)
+Point24 Spline::CIdvBezierSpline_EvaluateRawPoint(float t)
 {
     Point24 result(2);
     int count = points.size();
@@ -9944,8 +9962,8 @@ Point24 Spline::FUN_00bc2400(float t)
                 result = points[k];
                 done = true;
             } else if (k <= t && t < k + 1) {
-                result = FUN_00bc1e80(controls.FUN_00bc1ff0(3 * k), controls.FUN_00bc1ff0(3 * k + 1),
-                                      controls.FUN_00bc1ff0(3 * k + 2), controls.FUN_00bc1ff0(3 * k + 3), frac);
+                result = FUN_00bc1e80(controls.std_vector_OperatorIndex(3 * k), controls.std_vector_OperatorIndex(3 * k + 1),
+                                      controls.std_vector_OperatorIndex(3 * k + 2), controls.std_vector_OperatorIndex(3 * k + 3), frac);
                 done = true;
             }
         }
@@ -9957,18 +9975,19 @@ Point24 Spline::FUN_00bc2400(float t)
 }   // namespace f3m_00bc2400
 
 // @f3 0x00bce7f0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <windows.h>
 #include <string.h>
 namespace dbce7f0 {
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 
 struct Node {
     char* item;
     Node* next;
     Node(char* value) : item(value), next(0) {}
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct List {
@@ -9986,7 +10005,7 @@ struct List {
 
 // pdb: FileFinder::PlatformBuildFileList | FileFinder_Xenon.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apSearchName, apBaseFilename, apFileList
-void __cdecl FUN_00bce7f0(const char* pattern, const char* path, List* list)
+void __cdecl FileFinder_PlatformBuildFileList(const char* pattern, const char* path, List* list)
 {
     WIN32_FIND_DATAA data;
     HANDLE find = FindFirstFileA(pattern, &data);
@@ -9996,7 +10015,7 @@ void __cdecl FUN_00bce7f0(const char* pattern, const char* path, List* list)
     if (slash) dirLength -= strlen(slash + 1);
     do {
         unsigned int size = strlen(data.cFileName) + dirLength + 1;
-        char* text = (char*)DAT_01090a78.FUN_0086b930(size);
+        char* text = (char*)DAT_01090a78.MemoryManager_Allocate(size);
         memcpy(text, path, dirLength);
         text[dirLength] = 0;
         char* name = strrchr(text, '\\');
@@ -10025,65 +10044,65 @@ struct LeafRecord {
 };
 struct LeafArray : std::vector<LeafRecord> {
  iterator FUN_00bbffa0(iterator first,iterator last);
- void FUN_00bc1270(unsigned count,LeafRecord value);
+ void std_vector_resize(unsigned count,LeafRecord value);
 };
 struct LeafReader {
  unsigned position; std::vector<unsigned char> bytes;
- int FUN_00ba92d0(); float FUN_00ba92a0();
- LeafPoint FUN_00ba9330();
- std::string FUN_00ba9460();
+ int CTreeFileAccess_ParseInt(); float FUN_00ba92a0();
+ LeafPoint CTreeFileAccess_ParseVector3();
+ std::string CTreeFileAccess_ParseString();
  bool readBool() {return bytes[position++]!=0;}
 };
 struct LeafString : std::string {
  LeafString(std::string text):std::string(text){}
- std::string FUN_00ba3c00();
+ std::string CIdvFilename_NoPath();
 };
 struct LeafInfo {
  bool enabled;float scale;int unk08;int method;
  LeafArray leaves;
  float angle,dimming,spacing;int type;
- void FUN_00bc1390(LeafReader* reader);
+ void SIdvLeafInfo_Parse(LeafReader* reader);
 };
 // pdb: SIdvLeafInfo::Parse | LeafInfo.obj | fnv360_0822_retail, ustr, medium
 // pdb params: cFile
-void LeafInfo::FUN_00bc1390(LeafReader* reader) {
- int token=reader->FUN_00ba92d0();
+void LeafInfo::SIdvLeafInfo_Parse(LeafReader* reader) {
+ int token=reader->CTreeFileAccess_ParseInt();
  do {
   switch(token) {
    case 1009: {
-    reader->FUN_00ba92d0();
-    int count=reader->FUN_00ba92d0();
+    reader->CTreeFileAccess_ParseInt();
+    int count=reader->CTreeFileAccess_ParseInt();
     leaves.FUN_00bbffa0(leaves.begin(),leaves.end());
-    leaves.FUN_00bc1270(count,LeafRecord());
+    leaves.std_vector_resize(count,LeafRecord());
     for(int i=0;i<count;++i) {
      LeafRecord record;
-     reader->FUN_00ba92d0();
-     int sub=reader->FUN_00ba92d0();
+     reader->CTreeFileAccess_ParseInt();
+     int sub=reader->CTreeFileAccess_ParseInt();
      do {
       switch(sub) {
        case 4000: record.enabled=reader->readBool();break;
-       case 4001: record.color=reader->FUN_00ba9330();break;
+       case 4001: record.color=reader->CTreeFileAccess_ParseVector3();break;
        case 4002: record.dimming=reader->FUN_00ba92a0();break;
        case 4003: {
-        record.name=LeafString(reader->FUN_00ba9460());
-        record.name=static_cast<LeafString&>(record.name).FUN_00ba3c00();
+        record.name=LeafString(reader->CTreeFileAccess_ParseString());
+        record.name=static_cast<LeafString&>(record.name).CIdvFilename_NoPath();
         break;
        }
-       case 4004: record.origin=reader->FUN_00ba9330();break;
-       case 4005: record.direction=reader->FUN_00ba9330();break;
-       case 4006: record.extent=reader->FUN_00ba9330();break;
+       case 4004: record.origin=reader->CTreeFileAccess_ParseVector3();break;
+       case 4005: record.direction=reader->CTreeFileAccess_ParseVector3();break;
+       case 4006: record.extent=reader->CTreeFileAccess_ParseVector3();break;
        case 4007: reader->FUN_00ba92a0();break;
        default: throw IdvFileError(std::string("malformed single leaf information"),false);
       }
-      sub=reader->FUN_00ba92d0();
+      sub=reader->CTreeFileAccess_ParseInt();
      }while(sub!=1008);
      leaves[i].FUN_00bbe9c0(record);
     }
-    reader->FUN_00ba92d0();
+    reader->CTreeFileAccess_ParseInt();
     break;
    }
    case 3000: dimming=reader->FUN_00ba92a0();break;
-   case 3001: type=reader->FUN_00ba92d0();break;
+   case 3001: type=reader->CTreeFileAccess_ParseInt();break;
    case 3002: spacing=reader->FUN_00ba92a0();break;
    case 3003: reader->readBool();break;
    case 3004: case 3005: reader->FUN_00ba92a0();break;
@@ -10091,16 +10110,16 @@ void LeafInfo::FUN_00bc1390(LeafReader* reader) {
    case 3010: scale=reader->FUN_00ba92a0();break;
    case 3006: reader->readBool();break;
    case 3007: angle=reader->FUN_00ba92a0();break;
-   case 3008: method=reader->FUN_00ba92d0();break;
+   case 3008: method=reader->CTreeFileAccess_ParseInt();break;
    default: throw IdvFileError(std::string("malformed general leaf information"),false);
   }
-  token=reader->FUN_00ba92d0();
+  token=reader->CTreeFileAccess_ParseInt();
  }while(token!=1005);
 }
 }   // namespace f3m_00bc1390
 
 // @f3 0x00bddc00
-// Proposed name (inferred, low confidence): std::vector<>::resize
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::resize
 namespace f3m_00bddc00 {
 namespace f3m_00bddc00 {
 void __cdecl FUN_00c01e8b();
@@ -10126,18 +10145,18 @@ struct Vec {
     }
     Iter begin() { return mk(first); }
     Iter end() { return mk(last); }
-    void FUN_00bdd8f0(Iter where, unsigned int count, const Elem& val);
+    void std_vector__Insert_n_4(Iter where, unsigned int count, const Elem& val);
     Iter FUN_00bdd740(Iter a, Iter b);
-    void FUN_00bddc00(unsigned int n, Elem val);
+    void std_vector_resize_3(unsigned int n, Elem val);
 };
 inline Iter add(Iter it, int n) {
     if (it.ptr + n > it.cont->last || it.ptr + n < it.cont->first) FUN_00c01e8b();
     it.ptr += n; return it;
 }
-void Vec::FUN_00bddc00(unsigned int n, Elem val)
+void Vec::std_vector_resize_3(unsigned int n, Elem val)
 {
     if (size() < n)
-        FUN_00bdd8f0(end(), n - size(), val);
+        std_vector__Insert_n_4(end(), n - size(), val);
     else if (n < size()) {
         Iter e = end();
         Iter b = add(begin(), n);
@@ -10204,11 +10223,11 @@ void Queue_bd2e80::FUN_00bd2e80(int arg, AFRefCounted* handle)
 // @f3 0x00bcf740
 namespace f3m_00bcf740 {
 struct Holder_bcf740 { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; float unk124; };
-Holder_bcf740* __cdecl FUN_00bd6800();
+Holder_bcf740* __cdecl BSAudioManager_QInstance();
 // pdb: BSAudio::GetVoiceVolume | BSAudio.obj | fnv360_0822_retail, objrun, medium
-float FUN_00bcf740()
+float BSAudio_GetVoiceVolume()
 {
-    return FUN_00bd6800()->unk124;
+    return BSAudioManager_QInstance()->unk124;
 }
 }   // namespace f3m_00bcf740
 
@@ -10216,7 +10235,7 @@ float FUN_00bcf740()
 namespace f3m_00bcd560 {
 class ProcessingState {
 public:
-    unsigned int FUN_00aa1810(void* data, unsigned int count);
+    unsigned int NiFile_FileWrite(void* data, unsigned int count);
     void FUN_00bcd560(void* data, unsigned int count);
     int unk00;
     int unk04;
@@ -10308,7 +10327,7 @@ public:
 // pdb params: apBuffer, aiBytes
 void ProcessingState::FUN_00bcd560(void* data, unsigned int count)
 {
-    unk150 += FUN_00aa1810(data, count);
+    unk150 += NiFile_FileWrite(data, count);
 }
 }   // namespace f3m_00bcd560
 
@@ -10316,7 +10335,7 @@ void ProcessingState::FUN_00bcd560(void* data, unsigned int count)
 namespace f3m_00bca5c0 {
 struct FUN_00bc99d0_Obj
 {
-    int FUN_00bc99d0(unsigned int a, unsigned int b, unsigned int c);
+    int Archive_GetFileEntryForFile(unsigned int a, unsigned int b, unsigned int c);
 };
 
 // pdb: ArchiveManager::GetFileEntryForFileFromAllArchives | Archive.obj | fnv360_0822_debug, caller, low
@@ -10328,7 +10347,7 @@ int __cdecl FUN_00bca5c0(unsigned int idx, unsigned int a, unsigned int b, unsig
         ? &Archive1874::DAT_01178708[0][idx] : &Archive1874::DAT_01178708[1][idx];
     Archive1874::ArchivePointer<Archive1874::Archive> held(slot->ptr);
     if (held.ptr)
-        result = reinterpret_cast<FUN_00bc99d0_Obj*>(held.ptr)->FUN_00bc99d0(a, b, c);
+        result = reinterpret_cast<FUN_00bc99d0_Obj*>(held.ptr)->Archive_GetFileEntryForFile(a, b, c);
     return result;
 }
 }   // namespace f3m_00bca5c0
@@ -10382,10 +10401,10 @@ struct Archive
     {
         m_kRefObject.DecRefCount();
     }
-    bool FUN_00bcac60(const FileNameHash* apDirHash, const FileNameHash* apFileHash, unsigned int* apFolderIndex,
+    bool Archive_FindFile(const FileNameHash* apDirHash, const FileNameHash* apFileHash, unsigned int* apFolderIndex,
                       unsigned int* apFileIndex, const char* apPath);
     bool FUN_00bc95f0(const FileNameHash* apDirHash, unsigned int* apFolderIndex, const char* apPath);
-    bool FUN_00bc97a0(unsigned int auiFolderIndex, const FileNameHash* apFileHash, unsigned int* apFileIndex,
+    bool Archive_FindFileInDirectory(unsigned int auiFolderIndex, const FileNameHash* apFileHash, unsigned int* apFileIndex,
                       const char* apPath, bool abFlag);
     unsigned short HasArchiveTypeFlags(unsigned int auiFlags)
     {
@@ -10397,11 +10416,11 @@ extern BSSimpleList<NiPointer<Archive> >* DAT_011786f0;
 extern NiPointer<Archive> DAT_01178700;
 
 const char* __cdecl ArchiveManager_TrimFileName(const char* apPath);
-unsigned int __cdecl FUN_00bc8b30(const char* apExtension);
+unsigned int __cdecl ArchiveManager_GetArchiveTypeFromFileExtension(const char* apExtension);
 
 // pdb: ArchiveManager::GetArchiveForFile | Archive.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apFileName, aeArchiveType
-Archive* __cdecl FUN_00bcb240(const char* apPath, unsigned int aeArchiveTypeFlags)
+Archive* __cdecl ArchiveManager_GetArchiveForFile(const char* apPath, unsigned int aeArchiveTypeFlags)
 {
     if (!DAT_011786f0)
         return 0;
@@ -10411,11 +10430,11 @@ Archive* __cdecl FUN_00bcb240(const char* apPath, unsigned int aeArchiveTypeFlag
     FileNameHash kDirectoryNameHash;
     apPath = ArchiveManager_TrimFileName(apPath);
     if (aeArchiveTypeFlags == 0xffff)
-        aeArchiveTypeFlags = FUN_00bc8b30(apPath + strlen(apPath) - 3);
+        aeArchiveTypeFlags = ArchiveManager_GetArchiveTypeFromFileExtension(apPath + strlen(apPath) - 3);
     FileNameHash::CreateDirectoryAndFileHashes(apPath, kDirectoryNameHash, kFileNameHash);
     NiPointer<Archive> spCached(DAT_01178700);
     if (spCached && spCached->HasArchiveTypeFlags(aeArchiveTypeFlags) &&
-        spCached->FUN_00bcac60(&kDirectoryNameHash, &kFileNameHash, &uiFolderIndex, &uiFileIndex, apPath))
+        spCached->Archive_FindFile(&kDirectoryNameHash, &kFileNameHash, &uiFolderIndex, &uiFileIndex, apPath))
         return spCached;
     BSSimpleList<NiPointer<Archive> >* pCurrent = DAT_011786f0;
     while (pCurrent)
@@ -10423,7 +10442,7 @@ Archive* __cdecl FUN_00bcb240(const char* apPath, unsigned int aeArchiveTypeFlag
         NiPointer<Archive> sparchive(pCurrent->m_item);
         if (sparchive && sparchive != spCached && sparchive->HasArchiveTypeFlags(aeArchiveTypeFlags) &&
             sparchive->FUN_00bc95f0(&kDirectoryNameHash, &uiFolderIndex, apPath) &&
-            sparchive->FUN_00bc97a0(uiFolderIndex, &kFileNameHash, &uiFileIndex, apPath, false))
+            sparchive->Archive_FindFileInDirectory(uiFolderIndex, &kFileNameHash, &uiFileIndex, apPath, false))
         {
             DAT_01178700 = sparchive;
             return DAT_01178700;
@@ -10454,7 +10473,7 @@ void FUN_00bd04f0_Obj::FUN_00bd04f0(int param)
 {
     if (value != -1)
     {
-        int result = ((int (__stdcall *)(int, int))FUN_00bd6800)(value, param);
+        int result = ((int (__stdcall *)(int, int))BSAudioManager_QInstance)(value, param);
         ((FUN_00bd2f80_Obj*)result)->FUN_00bd2f80();
     }
 }
@@ -10464,7 +10483,7 @@ void FUN_00bd04f0_Obj::FUN_00bd04f0(int param)
 extern unsigned char DAT_01178398;
 namespace f3m_00bc4c50 {
 
-void __stdcall FUN_00bc4b70(int value);
+void __stdcall CIdvRandom_Reseed(int value);
 
 class Randomizer4c50
 {
@@ -10476,7 +10495,7 @@ public:
 void* __thiscall Randomizer4c50::FUN_00bc4c50()
 {
     if (DAT_01178398 == 0)
-        FUN_00bc4b70(-1);
+        CIdvRandom_Reseed(-1);
 
     return this;
 }
@@ -10485,7 +10504,7 @@ void* __thiscall Randomizer4c50::FUN_00bc4c50()
 // @f3 0x00bc8f60
 namespace f3m_00bc8f60 {
 struct F3_Heap_0086b930 {
-    int FUN_0086b930(unsigned int value);
+    int MemoryManager_Allocate(unsigned int value);
 };
 
 struct F3_BC8F60 {
@@ -10518,7 +10537,7 @@ unsigned char F3_BC8F60::FUN_00bc8f60(int value1, int value2)
         unk20 = 0;
 
         if (value > 0)
-            unk20 = reinterpret_cast<F3_Heap_0086b930*>(&DAT_01090a78)->FUN_0086b930(value);
+            unk20 = reinterpret_cast<F3_Heap_0086b930*>(&DAT_01090a78)->MemoryManager_Allocate(value);
 
         unk2C = 1;
         return 1;
@@ -10544,11 +10563,11 @@ public:
     void* unk0C;
     unsigned char unk10;
 
-    void FUN_00bc6fb0();
+    void Normal_Destructor();
 };
 
 // pdb: Normal::~Normal | RobertDavies_Random.obj | fnv360_0822_retail, call_seq, medium
-void __thiscall FUN_00bc6fb0_This::FUN_00bc6fb0() {
+void __thiscall FUN_00bc6fb0_This::Normal_Destructor() {
     int temp = 1;
     this->unk00 = 0xea8154;
     DAT_011785cc -= temp;
@@ -10577,16 +10596,16 @@ namespace f3m_00bc8a10 {
 extern "C" int __cdecl strcpy_s(char*, unsigned int, const char*);
 
 struct FUN_00bc8a10_Heap {
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 
 // pdb: ArchiveManager::SetInvalidation | Archive.obj | fnv360_0822_retail, objrun, medium
 // pdb params: abInvalidate, apInvalidationFile
-void __cdecl FUN_00bc8a10(bool flag, const char* name) {
+void __cdecl ArchiveManager_SetInvalidation(bool flag, const char* name) {
     DAT_01069081 = flag;
     if (name) {
         unsigned int len = strlen(name) + 1;
-        DAT_011786e8 = (char*)reinterpret_cast<FUN_00bc8a10_Heap*>(&DAT_01090a78)->FUN_0086b930(len);
+        DAT_011786e8 = (char*)reinterpret_cast<FUN_00bc8a10_Heap*>(&DAT_01090a78)->MemoryManager_Allocate(len);
         strcpy_s(DAT_011786e8, len, name);
     }
 }
@@ -10596,7 +10615,7 @@ void __cdecl FUN_00bc8a10(bool flag, const char* name) {
 namespace f3m_00bcee30 {
 class Pool_bcee30 {
 public:
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 
 struct Node_bcee30 {
@@ -10615,7 +10634,7 @@ struct Node_bcee30 {
     int unk30;
     int unk34;
     int unk38;
-    static void* operator new(unsigned int size) { return ((Pool_bcee30&)DAT_01090a78).FUN_0086b930(size); }
+    static void* operator new(unsigned int size) { return ((Pool_bcee30&)DAT_01090a78).MemoryManager_Allocate(size); }
     Node_bcee30();
 };
 
@@ -10632,9 +10651,9 @@ bool __stdcall FUN_00bcee30(Node_bcee30** out)
 namespace f3m_00bd00f0 {
 namespace f3m_00bd00f0 {
 struct Obj_bd00f0 {
-    void FUN_00bd26e0();
+    void BSAudioManager_PlayAfter();
 };
-Obj_bd00f0* __stdcall FUN_00bd6800(int handle, int param, int kind);
+Obj_bd00f0* __stdcall BSAudioManager_QInstance(int handle, int param, int kind);
 struct Handle_bd00f0 {
     int m_handle;
     int unk04;
@@ -10648,7 +10667,7 @@ bool Handle_bd00f0::FUN_00bd00f0(int a, int b)
     if (m_handle == -1)
         return false;
     flag08 = 1;
-    FUN_00bd6800(m_handle, a, b)->FUN_00bd26e0();
+    BSAudioManager_QInstance(m_handle, a, b)->BSAudioManager_PlayAfter();
 }
 }
 }   // namespace f3m_00bd00f0
@@ -10699,7 +10718,7 @@ struct FUN_00bc7020_Out {
     int extra;
 };
 // pdb: Normal::Variance | RobertDavies_Random.obj | fnv360_0822_retail, vtable, medium
-void __stdcall FUN_00bc7020(FUN_00bc7020_Out* out) {
+void __stdcall Normal_Variance(FUN_00bc7020_Out* out) {
     out->extra = 0;
     out->value = 1.0f;
 }
@@ -10728,15 +10747,15 @@ bool FUN_00bc2030_Obj::FUN_00bc2030(int* other)
 // @f3 0x00bcf570
 namespace f3m_00bcf570 {
 struct FNV_Bd36_Obj {
-    void FUN_00bd36d0();
+    void BSAudioManager_SetListenerUnderwater();
 };
-FNV_Bd36_Obj* __stdcall FUN_00bd6800(int value);
+FNV_Bd36_Obj* __stdcall BSAudioManager_QInstance(int value);
 
 // pdb: BSAudio::SetListenerUnderwater | BSAudio.obj | fnv360_0822_retail, objrun, medium
 // pdb params: abIsUnderwater
-void __stdcall FUN_00bcf570(int arg)
+void __stdcall BSAudio_SetListenerUnderwater(int arg)
 {
-    FUN_00bd6800(arg)->FUN_00bd36d0();
+    BSAudioManager_QInstance(arg)->BSAudioManager_SetListenerUnderwater();
 }
 }   // namespace f3m_00bcf570
 
@@ -10760,9 +10779,9 @@ StubBC87* StubBC87::FUN_00bc8760()
 // @f3 0x00bd03e0
 namespace f3m_00bd03e0 {
 struct FNV_Bd03e0_Sub {
-    void FUN_00bd3090();
+    void BSAudioManager_FadeInPlay();
 };
-FNV_Bd03e0_Sub* __stdcall FUN_00bd6800(int handle, int param);
+FNV_Bd03e0_Sub* __stdcall BSAudioManager_QInstance(int handle, int param);
 
 class FNV_Bd03e0_Obj {
 public:
@@ -10781,7 +10800,7 @@ bool FNV_Bd03e0_Obj::FUN_00bd03e0(int arg)
         return false;
     }
     unk08 = 1;
-    FUN_00bd6800(unk00, arg)->FUN_00bd3090();
+    BSAudioManager_QInstance(unk00, arg)->BSAudioManager_FadeInPlay();
     return true;
 }
 }   // namespace f3m_00bd03e0
@@ -10906,23 +10925,23 @@ struct P010Object {
  int unk1BC;
  void* unk1C0;
  void** unk1C4;
-    void FUN_00bc8c10(bool flag);
+    void Archive_DeleteFilenameStringArray(bool flag);
 };
 
 // pdb: Archive::DeleteFilenameStringArray | Archive.obj | fnv360_0721_beta, objrun, medium
 // pdb params: abPreserveOffsets
-void P010Object::FUN_00bc8c10(bool flag) {
+void P010Object::Archive_DeleteFilenameStringArray(bool flag) {
     if (!(unk1B4 & 4)) {
         if (unk1C0) {
-            DAT_01090a78.FUN_0086ba60(unk1C0);
+            DAT_01090a78.MemoryManager_Deallocate(unk1C0);
         }
         unk1C0 = 0;
         if (unk1C4) {
             if (!flag) {
                 for (unsigned int i = 0; i < unk170; i++) {
-                    DAT_01090a78.FUN_0086ba60(unk1C4[i]);
+                    DAT_01090a78.MemoryManager_Deallocate(unk1C4[i]);
                 }
-                DAT_01090a78.FUN_0086ba60(unk1C4);
+                DAT_01090a78.MemoryManager_Deallocate(unk1C4);
                 unk1C4 = 0;
             }
         }
@@ -10991,13 +11010,13 @@ struct Elem280 {
     unsigned int unk34;
     unsigned int unk38;
     unsigned int unk3C;
-    void FUN_005949c0(int value);
+    void FffModeTexS_Destructor(int value);
 };
 
 void FUN_00bde280(Elem280* first, Elem280* last, int value) {
     if (first != last) {
         do {
-            first->FUN_005949c0(value);
+            first->FffModeTexS_Destructor(value);
             ++first;
         } while (first != last);
     }
@@ -11085,13 +11104,13 @@ struct FNV_Bd2e40_Obj
     void FUN_00bd2e40();
 };
 
-FNV_Bd2e40_Obj* __stdcall FUN_00bd6800();
+FNV_Bd2e40_Obj* __stdcall BSAudioManager_QInstance();
 
 // pdb: BSAudio::SetMasterVolume | BSAudio.obj | fnv360_0822_retail, objrun, medium
 // pdb params: afNewVol
-void __stdcall FUN_00bcf780(float value)
+void __stdcall BSAudio_SetMasterVolume(float value)
 {
-    FNV_Bd2e40_Obj* object = FUN_00bd6800();
+    FNV_Bd2e40_Obj* object = BSAudioManager_QInstance();
     object->unk11C = value;
     object->FUN_00bd2e40();
 }
@@ -11106,7 +11125,7 @@ struct ReturnObj {
     void FUN_00bd2e80();
 };
 
-int __stdcall FUN_00bd6800(int arg1, int arg2);
+int __stdcall BSAudioManager_QInstance(int arg1, int arg2);
 
 typedef void (__cdecl *DAT_011790fc_t)(int);
 extern DAT_011790fc_t DAT_011790fc;
@@ -11124,7 +11143,7 @@ void FNV_Bd0510_Obj_L::FUN_00bd0470(int param_2) {
             DAT_011790fc(param_2);
         }
 
-        int result = FUN_00bd6800(unk00, param_2);
+        int result = BSAudioManager_QInstance(unk00, param_2);
 
         ReturnObj* obj = reinterpret_cast<ReturnObj*>(result);
         obj->FUN_00bd2e80();
@@ -11142,11 +11161,11 @@ public:
     unsigned int unk0C;
     unsigned int unk10;
 
-    int FUN_00bd7c60();
+    int BSGameSound_IsPaused();
 };
 
 // pdb: BSGameSound::IsPaused | BSGameSound.obj | fnv360_0822_retail, objrun, medium
-int FUN_00bd7c60_Obj::FUN_00bd7c60()
+int FUN_00bd7c60_Obj::BSGameSound_IsPaused()
 {
     return (unk10 >> 6) & 1;
 }
@@ -11214,12 +11233,12 @@ struct FNV_Bd1cd0_Obj
     int unkC0;
     CRITICAL_SECTION unkC4;
 
-    float __thiscall FUN_00bd1cd0(int value);
+    float __thiscall BSAudioManager_GetVolume(int value);
 };
 
 // pdb: BSAudioManager::GetVolume | BSAudioManager.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiSoundID
-float __thiscall FNV_Bd1cd0_Obj::FUN_00bd1cd0(int value)
+float __thiscall FNV_Bd1cd0_Obj::BSAudioManager_GetVolume(int value)
 {
     float result = 0.0f;
     int* item = 0;
@@ -11238,7 +11257,7 @@ float __thiscall FNV_Bd1cd0_Obj::FUN_00bd1cd0(int value)
 // @f3 0x00bd7890
 namespace f3m_00bd7890 {
 // pdb: BSGameSound::Is2DRadiusSound | BSGameSound.obj | fnv360_0822_retail, call_gap_sim, medium
-bool __fastcall FUN_00bd7890(void* self, int)
+bool __fastcall BSGameSound_Is2DRadiusSound(void* self, int)
 {
     unsigned int flags = *(unsigned int*)((char*)self + 8);
     return (flags & 1) != 0 && (flags & 0x8000000) != 0;
@@ -11246,7 +11265,7 @@ bool __fastcall FUN_00bd7890(void* self, int)
 }   // namespace f3m_00bd7890
 
 // @f3 0x00bd8190
-// Proposed name (inferred, medium confidence): BSWin32AudioListener::SetPosition
+// name: inferred, medium confidence: BSWin32AudioListener::SetPosition
 namespace f3m_00bd8190 {
 namespace f3m_00bd8190 {
 struct Vec3 { float x, y, z; };
@@ -11283,9 +11302,9 @@ struct Owner {
     Vec3 position;
     unsigned int unk34, unk38, unk3C, unk40, unk44;
     Child* child;
-    void FUN_00bd8190(const Vec3& value);
+    void BSWin32AudioListener_SetPosition(const Vec3& value);
 };
-void Owner::FUN_00bd8190(const Vec3& value) {
+void Owner::BSWin32AudioListener_SetPosition(const Vec3& value) {
     position = value;
     if (child) child->SetPosition(value.x, value.y, value.z, 1);
 }
@@ -11354,7 +11373,7 @@ struct Stream {
     int mode;
     int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; int unke8; int unkec; int unkf0; int unkf4; int unkf8; int unkfc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150;
     long size;
-    void FUN_0089edd0();
+    void NiFile_Flush();
     long FUN_00bcd4a0();
 };
 
@@ -11364,7 +11383,7 @@ long Stream::FUN_00bcd4a0()
 {
     size = 0;
     if (mode == 1)
-        FUN_0089edd0();
+        NiFile_Flush();
     Seek(0, 0);
     if (file) {
         long pos = ftell(file);
@@ -11447,7 +11466,7 @@ struct VecBC6410 {
 
     unsigned int size() const { return first == 0 ? 0 : last - first; }
     Iter8 begin() { return Iter8(first, this); }
-    void FUN_00bc60c0(Iter8 where, unsigned int count, const Elem8& value);
+    void std_vector__Insert_n_3(Iter8 where, unsigned int count, const Elem8& value);
     Iter8 FUN_00bc6410(Iter8 where, const Elem8& value);
 };
 
@@ -11472,7 +11491,7 @@ Iter8& Iter8::operator+=(int off)
 Iter8 VecBC6410::FUN_00bc6410(Iter8 where, const Elem8& value)
 {
     unsigned int off = size() == 0 ? 0 : where - begin();
-    FUN_00bc60c0(where, 1, value);
+    std_vector__Insert_n_3(where, 1, value);
     return begin() + off;
 }
 }   // namespace f3m_00bc6410
@@ -11481,13 +11500,13 @@ Iter8 VecBC6410::FUN_00bc6410(Iter8 where, const Elem8& value)
 namespace f3m_00bcb4a0 {
 namespace f3m_00bcb4a0 {
 struct ArchiveRef;
-ArchiveRef* __cdecl FUN_00bcb240(const char* path, int mode);
+ArchiveRef* __cdecl ArchiveManager_GetArchiveForFile(const char* path, int mode);
 
 // pdb: ArchiveManager::FindFile | Archive.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apFileName, aeArchiveType
-bool __cdecl FUN_00bcb4a0(char* path, unsigned int mode)
+bool __cdecl ArchiveManager_FindFile(char* path, unsigned int mode)
 {
-    return FUN_00bcb240(path, mode) ? true : false;
+    return ArchiveManager_GetArchiveForFile(path, mode) ? true : false;
 }
 }
 }   // namespace f3m_00bcb4a0
@@ -11496,8 +11515,8 @@ bool __cdecl FUN_00bcb4a0(char* path, unsigned int mode)
 namespace f3m_00bd04d0 {
 namespace f3m_00bd04d0 {
 
-struct Target { void FUN_00bd2f30(); };
-Target* __stdcall FUN_00bd6800(int handle, int context);
+struct Target { void BSAudioManager_SetSynchStartTime(); };
+Target* __stdcall BSAudioManager_QInstance(int handle, int context);
 
 struct Handle {
     int id;
@@ -11509,7 +11528,7 @@ struct Handle {
 void Handle::FUN_00bd04d0(int context)
 {
     if (id != -1)
-        FUN_00bd6800(id, context)->FUN_00bd2f30();
+        BSAudioManager_QInstance(id, context)->BSAudioManager_SetSynchStartTime();
 }
 
 }
@@ -11520,7 +11539,7 @@ namespace f3m_00bc4b00 {
 namespace f3m_00bc4b00 {
 // pdb: Uniform::Density | IdvRandom.obj | fnv360_0822_retail, vtable, medium
 // pdb params: x
-float __stdcall FUN_00bc4b00(float value){
+float __stdcall Uniform_Density(float value){
     if(value<0.0f || value>1.0f) value=0.0f;
     else value=1.0f;
     return value;
@@ -11556,6 +11575,7 @@ void Obj::FUN_00bd0a60(short newMode)
 }   // namespace f3m_00bd0a60
 
 // @f3 0x00bd1590
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bd1590 {
 namespace f3m_00bd1590 {
 struct RefObj {
@@ -11585,12 +11605,12 @@ struct Job {
     int a1, a2, a3, a4;
     Ptr ptr;
     float x, y, z;
-    void FUN_00bd1590(int a1, int a2, int a3, int a4, Ptr p, Vec3 v);
+    void BSSoundMessage_Set(int a1, int a2, int a3, int a4, Ptr p, Vec3 v);
 };
 
 // pdb: BSSoundMessage::Set | BSAudioManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: m, m, i, i, d, d, p, p, sp, sp, vec, vec
-void Job::FUN_00bd1590(int na1, int na2, int na3, int na4, Ptr p, Vec3 v)
+void Job::BSSoundMessage_Set(int na1, int na2, int na3, int na4, Ptr p, Vec3 v)
 {
     a1 = na1;
     a2 = na2;
@@ -11605,13 +11625,14 @@ void Job::FUN_00bd1590(int na1, int na2, int na3, int na4, Ptr p, Vec3 v)
 }   // namespace f3m_00bd1590
 
 // @f3 0x00bc8820
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
 extern const char DAT_00ea822c[];
 namespace f3m_00bc8820 {
 
 // pdb: StandardizeTexturePath | Archive.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apInPath, apOutPath, aiOutSize
-bool __cdecl FUN_00bc8820(const char* path, char* out, unsigned int size)
+bool __cdecl StandardizeTexturePath(const char* path, char* out, unsigned int size)
 {
     *out = 0;
     if (path[1] == ':')
@@ -11627,16 +11648,17 @@ bool __cdecl FUN_00bc8820(const char* path, char* out, unsigned int size)
 }   // namespace f3m_00bc8820
 
 // @f3 0x00bdf110
+// name: medium confidence, the symbol link and a separate reading agree
 #include <vector>
 namespace f3m_00bdf110 {
 namespace f3m_00bdf110 {
 struct Elem6 { unsigned short a, b, c; };
 struct V : std::vector<Elem6> {
-    void FUN_00bdf110(size_type n, Elem6 v);
+    void std_vector_resize_6(size_type n, Elem6 v);
 };
 // pdb: std::vector<FR2Vect3TC<short>,std::allocator<FR2Vect3TC<short> > >::resize | EgmFileIO.obj | fnv360_1110_retail, call_gap, low
 // pdb params: _Newsize
-void V::FUN_00bdf110(size_type n, Elem6 v)
+void V::std_vector_resize_6(size_type n, Elem6 v)
 {
     if (size() < n)
         _Insert_n(end(), n - size(), v);
@@ -11715,22 +11737,22 @@ namespace f3m_00bd01c0 {
 
 struct CSub {
     float FUN_00bd0570();
-    bool FUN_00bd2de0();
+    bool BSAudioManager_SetVolume();
 };
 
-CSub* __stdcall FUN_00bd6800(int ctx, float value);
+CSub* __stdcall BSAudioManager_QInstance(int ctx, float value);
 
 struct MyObj {
     int unk00;
-    bool FUN_00bd01c0(float value);
+    bool BSSoundHandle_SetVolume(float value);
 };
 
 // pdb: BSSoundHandle::SetVolume | BSSoundHandle.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aiNewVolume
-bool MyObj::FUN_00bd01c0(float value) {
+bool MyObj::BSSoundHandle_SetVolume(float value) {
     if (unk00 == -1)
         return false;
-    return FUN_00bd6800(unk00, value)->FUN_00bd2de0();
+    return BSAudioManager_QInstance(unk00, value)->BSAudioManager_SetVolume();
 }
 }   // namespace f3m_00bd01c0
 
@@ -11755,15 +11777,16 @@ Vec3 Obj::FUN_00bcf540()
 }
 
 // @f3 0x00bcf5f0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bcf5f0 {
 namespace f3m_00bcf5f0 {
-struct Target { void FUN_00bd31f0(); };
-Target* __stdcall FUN_00bd6800(int handle, int context);
+struct Target { void BSAudioManager_PauseAllOfType(); };
+Target* __stdcall BSAudioManager_QInstance(int handle, int context);
 // pdb: BSAudio::PauseAllOfType | BSAudio.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: BSSoundCategoryHandle::BSSoundCategoryHandle)
 // pdb params: aiType, abExactMatch
-void __stdcall FUN_00bcf5f0(int handle, int context)
+void __stdcall BSAudio_PauseAllOfType(int handle, int context)
 {
-    FUN_00bd6800(handle, context)->FUN_00bd31f0();
+    BSAudioManager_QInstance(handle, context)->BSAudioManager_PauseAllOfType();
 }
 }
 }   // namespace f3m_00bcf5f0
@@ -11792,7 +11815,7 @@ void Obj::FUN_00bcf6e0(Vec3 a, Vec3 b)
 }   // namespace f3m_00bcf6e0
 
 // @f3 0x00bc2930
-// Proposed name (inferred, medium confidence): std::_Uninit_fill_n
+// name: inferred, medium confidence: std::_Uninit_fill_n
 #include <new>
 namespace f3m_00bc2930 {
 
@@ -11812,7 +11835,7 @@ struct Alloc {
     void construct(Elem24* ptr, const Elem24& value) { Construct(ptr, value); }
 };
 
-void __cdecl FUN_00bc2930(Elem24* first, unsigned int count, const Elem24& value, Alloc& al)
+void __cdecl std__Uninit_fill_n(Elem24* first, unsigned int count, const Elem24& value, Alloc& al)
 {
     for (; 0 < count; --count, ++first)
         al.construct(first, value);
@@ -11881,11 +11904,11 @@ struct Handler {
     virtual void v10(); virtual void v14(); virtual void v18();
     virtual bool Handle(Item* item);
     bool enabled;
-    bool FUN_00bce350(Item* const& item);
+    bool BSTaskletManager_CloseTaskGroup(Item* const& item);
 };
 // pdb: BSTaskletManager::CloseTaskGroup | BSTaskletManager.obj | fnv360_1110_retail, call_seq, medium
 // pdb params: aGroup
-bool Handler::FUN_00bce350(Item* const& item)
+bool Handler::BSTaskletManager_CloseTaskGroup(Item* const& item)
 {
     if (enabled && item)
         return Handle(item);
@@ -11926,10 +11949,10 @@ void __cdecl FUN_0089ec10(void* memory, unsigned int size);
 struct Obj {
     int unk00;
     void FUN_00bc91b0() throw();
-    Obj* FUN_00bcac30(unsigned int flags);
+    Obj* Archive_ScalarDeletingDestructor(unsigned int flags);
 };
 // pdb: Archive::`scalar deleting destructor' | Archive.obj | fnv360_0822_retail, objrun, medium
-Obj* Obj::FUN_00bcac30(unsigned int flags)
+Obj* Obj::Archive_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00bc91b0();
     if (flags & 1)
@@ -11946,7 +11969,7 @@ extern const char DAT_00ea8220[];
 namespace f3m_00bc8570 {
 // pdb: FindTexturePathOffset | Archive.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apPath, abStripTexture
-int __cdecl FUN_00bc8570(const char* path, bool skipMeshes)
+int __cdecl FindTexturePathOffset(const char* path, bool skipMeshes)
 {
     const char* p = path;
     if (path[1] == ':')
@@ -12130,39 +12153,39 @@ void FUN_00bd07f0_Obj::FUN_00bd07f0() {
 namespace f3m_00bc8120 {
 namespace f3m_00bc8120 {
 struct Stream;
-Stream* __cdecl FUN_00bc7fc0(const char* path, int mode, unsigned int bufferSize, unsigned int flags);
+Stream* __cdecl FileFinder_GetFile(const char* path, int mode, unsigned int bufferSize, unsigned int flags);
 // pdb: FileFinder::GetFile | FileFinder.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: apName, aeMode, aiSize
-Stream* __cdecl FUN_00bc8120(const char* path, int mode, unsigned int bufferSize)
+Stream* __cdecl FileFinder_GetFile_2(const char* path, int mode, unsigned int bufferSize)
 {
-    return FUN_00bc7fc0(path, mode, bufferSize, 0xffff);
+    return FileFinder_GetFile(path, mode, bufferSize, 0xffff);
 }
 }
 }   // namespace f3m_00bc8120
 
 // @f3 0x00bd7da0
-// Proposed name (inferred, medium confidence): BSWin32Audio::ScalarDeletingDestructor
+// name: inferred, medium confidence: BSWin32Audio::ScalarDeletingDestructor
 namespace f3m_00bd7da0 {
-struct MemoryManager { void FUN_0086ba60(void* memory); };
+struct MemoryManager { void MemoryManager_Deallocate(void* memory); };
 extern MemoryManager DAT_01090a78;
 extern void* const DAT_00ea8998[];
 struct Obj {
     void* const* vptr;
-    void FUN_00bcf500() throw();
-    Obj* FUN_00bd7da0(unsigned int flags);
+    void BSAudio_Destructor() throw();
+    Obj* BSWin32Audio_ScalarDeletingDestructor(unsigned int flags);
 };
-Obj* Obj::FUN_00bd7da0(unsigned int flags)
+Obj* Obj::BSWin32Audio_ScalarDeletingDestructor(unsigned int flags)
 {
     vptr = DAT_00ea8998;
-    FUN_00bcf500();
+    BSAudio_Destructor();
     if (flags & 1)
-        DAT_01090a78.FUN_0086ba60(this);
+        DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 }
 
 // @f3 0x00bda9b0
-// Proposed name (inferred, medium confidence): BSWin32GameSound::FillBuffer
+// name: inferred, medium confidence: BSWin32GameSound::FillBuffer
 #include <string.h>
 namespace f3m_00bda9b0 {
 namespace f3m_00bda9b0 {
@@ -12191,9 +12214,9 @@ struct IDirectSoundBuffer {
 struct Sound {
     int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198;
     IDirectSoundBuffer* buffer;
-    bool FUN_00bda9b0(int sourceOffset, unsigned int offset, unsigned int bytes, char* source);
+    bool BSWin32GameSound_FillBuffer(int sourceOffset, unsigned int offset, unsigned int bytes, char* source);
 };
-bool Sound::FUN_00bda9b0(int sourceOffset, unsigned int offset, unsigned int bytes, char* source)
+bool Sound::BSWin32GameSound_FillBuffer(int sourceOffset, unsigned int offset, unsigned int bytes, char* source)
 {
     void* ptr = 0;
     unsigned long size = 0;
@@ -12210,12 +12233,12 @@ bool Sound::FUN_00bda9b0(int sourceOffset, unsigned int offset, unsigned int byt
 }   // namespace f3m_00bda9b0
 
 // @f3 0x00bd7d20
-// Proposed name (inferred, medium confidence): BSWin32Audio::Shutdown
+// name: inferred, medium confidence: BSWin32Audio::Shutdown
 #include <windows.h>
 namespace f3m_00bd7d20 {
 
 extern "C" __declspec(dllimport) void __stdcall CoUninitialize();
-extern "C" void __cdecl FUN_00bcfa50();
+extern "C" void __cdecl BSAudio_Shutdown();
 
 struct CallbackObj {
     virtual void Call(int value);
@@ -12249,13 +12272,13 @@ struct ThisType {
     ReleaseObj* unk38;
     ReleaseObj* unk3C;
 
-    void FUN_00bd7d20();
+    void BSWin32Audio_Shutdown();
 };
 
-void ThisType::FUN_00bd7d20() {
+void ThisType::BSWin32Audio_Shutdown() {
     this->unk05 = 0;
 
-    FUN_00bcfa50();
+    BSAudio_Shutdown();
     CoUninitialize();
 
     CallbackObj* cb = this->unk10;
@@ -12336,13 +12359,13 @@ struct AudioManager {
     char pad[284];   // fields before 0x11c
     float value;
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 }
 
 // pdb: BSAudio::GetMasterVolume | BSAudio.obj | fnv360_0822_retail, objrun, medium
-float __cdecl FUN_00bcf720()
+float __cdecl BSAudio_GetMasterVolume()
 {
-    return f3m_00bcf720::FUN_00bd6800()->value;
+    return f3m_00bcf720::BSAudioManager_QInstance()->value;
 }
 }   // namespace f3m_00bcf720
 
@@ -12353,13 +12376,13 @@ struct AudioManager {
     char pad[288];   // fields before 0x120
     float value;
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 }
 
 // pdb: BSAudio::GetFootVolume | BSAudio.obj | fnv360_0822_retail, objrun, medium
-float __cdecl FUN_00bcf730()
+float __cdecl BSAudio_GetFootVolume()
 {
-    return f3m_00bcf730::FUN_00bd6800()->value;
+    return f3m_00bcf730::BSAudioManager_QInstance()->value;
 }
 }   // namespace f3m_00bcf730
 
@@ -12370,13 +12393,13 @@ struct AudioManager {
     char pad[296];   // fields before 0x128
     float value;
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 }
 
 // pdb: BSAudio::GetEffectVolume | BSAudio.obj | fnv360_0822_retail, objrun, medium
-float __cdecl FUN_00bcf750()
+float __cdecl BSAudio_GetEffectVolume()
 {
-    return f3m_00bcf750::FUN_00bd6800()->value;
+    return f3m_00bcf750::BSAudioManager_QInstance()->value;
 }
 }   // namespace f3m_00bcf750
 
@@ -12387,13 +12410,13 @@ struct AudioManager {
     char pad[300];   // fields before 0x12c
     float value;
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 }
 
 // pdb: BSAudio::GetMusicVolume | BSAudio.obj | fnv360_0822_retail, objrun, medium
-float __cdecl FUN_00bcf760()
+float __cdecl BSAudio_GetMusicVolume()
 {
-    return f3m_00bcf760::FUN_00bd6800()->value;
+    return f3m_00bcf760::BSAudioManager_QInstance()->value;
 }
 }   // namespace f3m_00bcf760
 
@@ -12404,13 +12427,13 @@ struct AudioManager {
     char pad[304];   // fields before 0x130
     float value;
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 }
 
 // pdb: BSAudio::GetRadioVolume | BSAudio.obj | fnv360_0822_retail, call_gap, low
 float __cdecl FUN_00bcf770()
 {
-    return f3m_00bcf770::FUN_00bd6800()->value;
+    return f3m_00bcf770::BSAudioManager_QInstance()->value;
 }
 }   // namespace f3m_00bcf770
 
@@ -12422,14 +12445,14 @@ struct AudioManager {
     float value;
     void FUN_00bd2e40();   // applies the changed volume
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 }
 
 // pdb: BSAudio::SetFootVolume | BSAudio.obj | fnv360_0822_retail, objrun, medium
 // pdb params: afNewVol
-void __stdcall FUN_00bcf7a0(float value)
+void __stdcall BSAudio_SetFootVolume(float value)
 {
-    f3m_00bcf7a0::AudioManager* mgr = f3m_00bcf7a0::FUN_00bd6800();
+    f3m_00bcf7a0::AudioManager* mgr = f3m_00bcf7a0::BSAudioManager_QInstance();
     mgr->value = value;
     mgr->FUN_00bd2e40();
 }
@@ -12443,14 +12466,14 @@ struct AudioManager {
     float value;
     void FUN_00bd2e40();   // applies the changed volume
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 }
 
 // pdb: BSAudio::SetVoiceVolume | BSAudio.obj | fnv360_0822_retail, objrun, medium
 // pdb params: afNewVol
-void __stdcall FUN_00bcf7c0(float value)
+void __stdcall BSAudio_SetVoiceVolume(float value)
 {
-    f3m_00bcf7c0::AudioManager* mgr = f3m_00bcf7c0::FUN_00bd6800();
+    f3m_00bcf7c0::AudioManager* mgr = f3m_00bcf7c0::BSAudioManager_QInstance();
     mgr->value = value;
     mgr->FUN_00bd2e40();
 }
@@ -12464,14 +12487,14 @@ struct AudioManager {
     float value;
     void FUN_00bd2e40();   // applies the changed volume
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 }
 
 // pdb: BSAudio::SetEffectVolume | BSAudio.obj | fnv360_0822_retail, objrun, medium
 // pdb params: afNewVol
-void __stdcall FUN_00bcf7e0(float value)
+void __stdcall BSAudio_SetEffectVolume(float value)
 {
-    f3m_00bcf7e0::AudioManager* mgr = f3m_00bcf7e0::FUN_00bd6800();
+    f3m_00bcf7e0::AudioManager* mgr = f3m_00bcf7e0::BSAudioManager_QInstance();
     mgr->value = value;
     mgr->FUN_00bd2e40();
 }
@@ -12485,14 +12508,14 @@ struct AudioManager {
     float value;
     void FUN_00bd2e40();   // applies the changed volume
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 }
 
 // pdb: BSAudio::SetMusicVolume | BSAudio.obj | fnv360_0822_retail, objrun, medium
 // pdb params: afNewVol
-void __stdcall FUN_00bcf800(float value)
+void __stdcall BSAudio_SetMusicVolume(float value)
 {
-    f3m_00bcf800::AudioManager* mgr = f3m_00bcf800::FUN_00bd6800();
+    f3m_00bcf800::AudioManager* mgr = f3m_00bcf800::BSAudioManager_QInstance();
     mgr->value = value;
     mgr->FUN_00bd2e40();
 }
@@ -12506,14 +12529,14 @@ struct AudioManager {
     float value;
     void FUN_00bd2e40();   // applies the changed volume
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 }
 
 // pdb: BSAudio::SetRadioVolume | BSAudio.obj | fnv360_0822_retail, call_gap, low
 // pdb params: afNewVol
 void __stdcall FUN_00bcf820(float value)
 {
-    f3m_00bcf820::AudioManager* mgr = f3m_00bcf820::FUN_00bd6800();
+    f3m_00bcf820::AudioManager* mgr = f3m_00bcf820::BSAudioManager_QInstance();
     mgr->value = value;
     mgr->FUN_00bd2e40();
 }
@@ -12526,7 +12549,7 @@ struct AudioManager {
     char pad[0x139];
     bool flag;
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     int unk04;
@@ -12538,7 +12561,7 @@ struct SoundHandle {
 // pdb: BSAudio::IsListenerUnderwater | BSAudio.obj | fnv360_0822_retail, call_gap, low
 bool __cdecl FUN_00bcf840()
 {
-    return f3m_00bcf840::FUN_00bd6800()->flag;
+    return f3m_00bcf840::BSAudioManager_QInstance()->flag;
 }
 }   // namespace f3m_00bcf840
 
@@ -12546,9 +12569,9 @@ bool __cdecl FUN_00bcf840()
 namespace f3m_00bd0390 {
 namespace f3m_00bd0390 {
 struct AudioManager {
-    bool FUN_00bd1020(int id);
+    bool BSAudioManager_IsValid(int id);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     int unk04;
@@ -12562,7 +12585,7 @@ bool f3m_00bd0390::SoundHandle::BSSoundHandle_IsValid()
 {
     if (id == -1)
         return false;
-    return FUN_00bd6800()->FUN_00bd1020(id);
+    return BSAudioManager_QInstance()->BSAudioManager_IsValid(id);
 }
 }   // namespace f3m_00bd0390
 
@@ -12570,24 +12593,24 @@ bool f3m_00bd0390::SoundHandle::BSSoundHandle_IsValid()
 namespace f3m_00bd0120 {
 namespace f3m_00bd0120 {
 struct AudioManager {
-    bool FUN_00bd2750(int id);
+    bool BSAudioManager_Pause(int id);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     int unk04;
     int state;
-    bool FUN_00bd0120();
+    bool BSSoundHandle_Pause();
 };
 }
 
 // pdb: BSSoundHandle::Pause | BSSoundHandle.obj | fnv360_0822_retail, call_gap, medium
-bool f3m_00bd0120::SoundHandle::FUN_00bd0120()
+bool f3m_00bd0120::SoundHandle::BSSoundHandle_Pause()
 {
     if (id == -1)
         return false;
     state = 3;
-    return FUN_00bd6800()->FUN_00bd2750(id);
+    return BSAudioManager_QInstance()->BSAudioManager_Pause(id);
 }
 }   // namespace f3m_00bd0120
 
@@ -12595,9 +12618,9 @@ bool f3m_00bd0120::SoundHandle::FUN_00bd0120()
 namespace f3m_00bd0140 {
 namespace f3m_00bd0140 {
 struct AudioManager {
-    bool FUN_00bd27a0(int id);
+    bool BSAudioManager_Stop(int id);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     int unk04;
@@ -12612,7 +12635,7 @@ bool f3m_00bd0140::SoundHandle::BSSoundHandle_Stop()
     if (id == -1)
         return false;
     state = 2;
-    return FUN_00bd6800()->FUN_00bd27a0(id);
+    return BSAudioManager_QInstance()->BSAudioManager_Stop(id);
 }
 }   // namespace f3m_00bd0140
 
@@ -12622,7 +12645,7 @@ namespace f3m_00bd0190 {
 struct AudioManager {
     bool FUN_00bd2860(int id, int value);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     int unk04;
@@ -12637,7 +12660,7 @@ bool f3m_00bd0190::SoundHandle::FUN_00bd0190(int value)
 {
     if (id == -1)
         return false;
-    return FUN_00bd6800()->FUN_00bd2860(id, value);
+    return BSAudioManager_QInstance()->FUN_00bd2860(id, value);
 }
 }   // namespace f3m_00bd0190
 
@@ -12645,24 +12668,24 @@ bool f3m_00bd0190::SoundHandle::FUN_00bd0190(int value)
 namespace f3m_00bd0240 {
 namespace f3m_00bd0240 {
 struct AudioManager {
-    bool FUN_00bd2920(int id, int value);
+    bool BSAudioManager_SetFrequencyVariance(int id, int value);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     int unk04;
     int state;
-    bool FUN_00bd0240(int value);
+    bool BSSoundHandle_SetFrequencyVariance(int value);
 };
 }
 
 // pdb: BSSoundHandle::SetFrequencyVariance | BSSoundHandle.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiFreqVariance
-bool f3m_00bd0240::SoundHandle::FUN_00bd0240(int value)
+bool f3m_00bd0240::SoundHandle::BSSoundHandle_SetFrequencyVariance(int value)
 {
     if (id == -1)
         return false;
-    return FUN_00bd6800()->FUN_00bd2920(id, value);
+    return BSAudioManager_QInstance()->BSAudioManager_SetFrequencyVariance(id, value);
 }
 }   // namespace f3m_00bd0240
 
@@ -12670,23 +12693,23 @@ bool f3m_00bd0240::SoundHandle::FUN_00bd0240(int value)
 namespace f3m_00bd0370 {
 namespace f3m_00bd0370 {
 struct AudioManager {
-    void FUN_00bd2ca0(int id, int value);
+    void BSAudioManager_SetReverbAttenuation(int id, int value);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     int unk04;
     int state;
-    void FUN_00bd0370(int value);
+    void BSSoundHandle_SetReverbAttenuation(int value);
 };
 }
 
 // pdb: BSSoundHandle::SetReverbAttenuation | BSSoundHandle.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiReverbAtt
-void f3m_00bd0370::SoundHandle::FUN_00bd0370(int value)
+void f3m_00bd0370::SoundHandle::BSSoundHandle_SetReverbAttenuation(int value)
 {
     if (id != -1)
-        FUN_00bd6800()->FUN_00bd2ca0(id, value);
+        BSAudioManager_QInstance()->BSAudioManager_SetReverbAttenuation(id, value);
 }
 }   // namespace f3m_00bd0370
 
@@ -12696,7 +12719,7 @@ namespace f3m_00bd04b0 {
 struct AudioManager {
     void FUN_00bd2ee0(int id, int value);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     int unk04;
@@ -12710,7 +12733,7 @@ struct SoundHandle {
 void f3m_00bd04b0::SoundHandle::FUN_00bd04b0(int value)
 {
     if (id != -1)
-        FUN_00bd6800()->FUN_00bd2ee0(id, value);
+        BSAudioManager_QInstance()->FUN_00bd2ee0(id, value);
 }
 }   // namespace f3m_00bd04b0
 
@@ -12720,7 +12743,7 @@ namespace f3m_00bd0440 {
 struct AudioManager {
     void FUN_00bd2fd0(int id, int a, int b);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     int unk04;
@@ -12734,7 +12757,7 @@ struct SoundHandle {
 void f3m_00bd0440::SoundHandle::FUN_00bd0440(int a, int b)
 {
     if (id != -1)
-        FUN_00bd6800()->FUN_00bd2fd0(id, a, b);
+        BSAudioManager_QInstance()->FUN_00bd2fd0(id, a, b);
 }
 }   // namespace f3m_00bd0440
 
@@ -12742,9 +12765,9 @@ void f3m_00bd0440::SoundHandle::FUN_00bd0440(int a, int b)
 namespace f3m_00bcf5d0 {
 namespace f3m_00bcf5d0 {
 struct AudioManager {
-    void FUN_00bd3290(int a, int b);
+    void BSAudioManager_KillAllOfType(int a, int b);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     int unk04;
@@ -12755,9 +12778,9 @@ struct SoundHandle {
 
 // pdb: BSAudio::KillAllOfType | BSAudio.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aiType, aiFadeTimeMS
-void __stdcall FUN_00bcf5d0(int a, int b)
+void __stdcall BSAudio_KillAllOfType(int a, int b)
 {
-    f3m_00bcf5d0::FUN_00bd6800()->FUN_00bd3290(a, b);
+    f3m_00bcf5d0::BSAudioManager_QInstance()->BSAudioManager_KillAllOfType(a, b);
 }
 }   // namespace f3m_00bcf5d0
 
@@ -12765,9 +12788,9 @@ void __stdcall FUN_00bcf5d0(int a, int b)
 namespace f3m_00bcf610 {
 namespace f3m_00bcf610 {
 struct AudioManager {
-    void FUN_00bd3240(int a, int b);
+    void BSAudioManager_UnPauseAllOfType(int a, int b);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     int unk04;
@@ -12778,9 +12801,9 @@ struct SoundHandle {
 
 // pdb: BSAudio::UnPauseAllOfType | BSAudio.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aiType, abExactMatch
-void __stdcall FUN_00bcf610(int a, int b)
+void __stdcall BSAudio_UnPauseAllOfType(int a, int b)
 {
-    f3m_00bcf610::FUN_00bd6800()->FUN_00bd3240(a, b);
+    f3m_00bcf610::BSAudioManager_QInstance()->BSAudioManager_UnPauseAllOfType(a, b);
 }
 }   // namespace f3m_00bcf610
 
@@ -12788,9 +12811,9 @@ void __stdcall FUN_00bcf610(int a, int b)
 namespace f3m_00bcf590 {
 namespace f3m_00bcf590 {
 struct AudioManager {
-    void FUN_00bd3150(int a, int b, int c);
+    void BSAudioManager_MuteAllOfType(int a, int b, int c);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     int unk04;
@@ -12802,7 +12825,7 @@ struct SoundHandle {
 // pdb: BSAudio::MuteType | BSAudio.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap_sim), high
 void __stdcall BSAudio_MuteType(int a, int b, int c)
 {
-    f3m_00bcf590::FUN_00bd6800()->FUN_00bd3150(a, b, c);
+    f3m_00bcf590::BSAudioManager_QInstance()->BSAudioManager_MuteAllOfType(a, b, c);
 }
 }   // namespace f3m_00bcf590
 
@@ -12810,9 +12833,9 @@ void __stdcall BSAudio_MuteType(int a, int b, int c)
 namespace f3m_00bcf630 {
 namespace f3m_00bcf630 {
 struct AudioManager {
-    void FUN_00bd27f0(int a, float b, int c);
+    void BSAudioManager_StopMovingSounds(int a, float b, int c);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     int unk04;
@@ -12823,9 +12846,9 @@ struct SoundHandle {
 
 // pdb: BSAudio::StopMovingSounds | BSAudio.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apObj, afFadeSeconds, aiFlags
-void __stdcall FUN_00bcf630(int a, float b, int c)
+void __stdcall BSAudio_StopMovingSounds(int a, float b, int c)
 {
-    f3m_00bcf630::FUN_00bd6800()->FUN_00bd27f0(a, b, c);
+    f3m_00bcf630::BSAudioManager_QInstance()->BSAudioManager_StopMovingSounds(a, b, c);
 }
 }   // namespace f3m_00bcf630
 
@@ -12834,9 +12857,9 @@ namespace f3m_00bd0210 {
 namespace f3m_00bd0210 {
 struct Point3 { float x; float y; float z; };
 struct AudioManager {
-    bool FUN_00bd28c0(int id, float value);
+    bool BSAudioManager_SetModFrequency(int id, float value);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     bool flag04;
@@ -12851,7 +12874,7 @@ bool f3m_00bd0210::SoundHandle::FUN_00bd0210(float value)
 {
     if (id == -1)
         return false;
-    return FUN_00bd6800()->FUN_00bd28c0(id, value);
+    return BSAudioManager_QInstance()->BSAudioManager_SetModFrequency(id, value);
 }
 }   // namespace f3m_00bd0210
 
@@ -12862,7 +12885,7 @@ struct Point3 { float x; float y; float z; };
 struct AudioManager {
     bool BSAudioManager_Release(int id);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     bool flag04;
@@ -12876,7 +12899,7 @@ bool f3m_00bd03b0::SoundHandle::BSSoundHandle_Release()
 {
     if (id == -1)
         return false;
-    bool done = FUN_00bd6800()->BSAudioManager_Release(id);
+    bool done = BSAudioManager_QInstance()->BSAudioManager_Release(id);
     if (done)
         id = -1;
     return done;
@@ -12884,13 +12907,14 @@ bool f3m_00bd03b0::SoundHandle::BSSoundHandle_Release()
 }   // namespace f3m_00bd03b0
 
 // @f3 0x00bcf510
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bcf510 {
 namespace f3m_00bcf510 {
 struct Point3 { float x; float y; float z; };
 struct AudioManager {
-    void FUN_00bd3690(Point3 pos);
+    void BSAudioManager_PositionListener(Point3 pos);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     bool flag04;
@@ -12901,36 +12925,37 @@ struct SoundHandle {
 
 // pdb: BSAudio::PositionListener | BSAudio.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aNewPosition
-void __stdcall FUN_00bcf510(f3m_00bcf510::Point3 pos)
+void __stdcall BSAudio_PositionListener(f3m_00bcf510::Point3 pos)
 {
-    f3m_00bcf510::FUN_00bd6800()->FUN_00bd3690(pos);
+    f3m_00bcf510::BSAudioManager_QInstance()->BSAudioManager_PositionListener(pos);
 }
 }   // namespace f3m_00bcf510
 
 // @f3 0x00bd00c0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bd00c0 {
 namespace f3m_00bd00c0 {
 struct Point3 { float x; float y; float z; };
 struct AudioManager {
-    bool FUN_00bd2650(int id, int value);
+    bool BSAudioManager_Play(int id, int value);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     bool flag04;
     int state;
-    bool FUN_00bd00c0(int value);
+    bool BSSoundHandle_Play(int value);
 };
 }
 
 // pdb: BSSoundHandle::Play | BSSoundHandle.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: BSSoundHandle::SetPosition)
 // pdb params: abLoopPlayback
-bool f3m_00bd00c0::SoundHandle::FUN_00bd00c0(int value)
+bool f3m_00bd00c0::SoundHandle::BSSoundHandle_Play(int value)
 {
     if (id == -1)
         return false;
     state = 1;
-    return FUN_00bd6800()->FUN_00bd2650(id, value);
+    return BSAudioManager_QInstance()->BSAudioManager_Play(id, value);
 }
 }   // namespace f3m_00bd00c0
 
@@ -12939,9 +12964,9 @@ namespace f3m_00bd0160 {
 namespace f3m_00bd0160 {
 struct Point3 { float x; float y; float z; };
 struct AudioManager {
-    bool FUN_00bd1d30(int id);
+    bool BSAudioManager_IsPlaying(int id);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     bool flag04;
@@ -12958,7 +12983,7 @@ bool f3m_00bd0160::SoundHandle::FUN_00bd0160()
         return false;
     if (flag04)
         return state == 1;
-    return FUN_00bd6800()->FUN_00bd1d30(id);
+    return BSAudioManager_QInstance()->BSAudioManager_IsPlaying(id);
 }
 }   // namespace f3m_00bd0160
 
@@ -12967,23 +12992,23 @@ namespace f3m_00bd0310 {
 namespace f3m_00bd0310 {
 struct Point3 { float x; float y; float z; };
 struct AudioManager {
-    void FUN_00bd2a30(int id, float a, float b);
+    void BSAudioManager_SetMinMax(int id, float a, float b);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     bool flag04;
     int state;
-    void FUN_00bd0310(float a, float b);
+    void BSSoundHandle_SetMinMax(float a, float b);
 };
 }
 
 // pdb: BSSoundHandle::SetMinMax | BSSoundHandle.obj | fnv360_0721_beta, objrun, medium
 // pdb params: afMin, afMax
-void f3m_00bd0310::SoundHandle::FUN_00bd0310(float a, float b)
+void f3m_00bd0310::SoundHandle::BSSoundHandle_SetMinMax(float a, float b)
 {
     if (id != -1)
-        FUN_00bd6800()->FUN_00bd2a30(id, a, b);
+        BSAudioManager_QInstance()->BSAudioManager_SetMinMax(id, a, b);
 }
 }   // namespace f3m_00bd0310
 
@@ -12992,9 +13017,9 @@ namespace f3m_00bd0340 {
 namespace f3m_00bd0340 {
 struct Point3 { float x; float y; float z; };
 struct AudioManager {
-    void FUN_00bd2ad0(int id, int a, int b, int c, int d, int e);
+    void BSAudioManager_SetAttenuationCurve(int id, int a, int b, int c, int d, int e);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     bool flag04;
@@ -13008,7 +13033,7 @@ struct SoundHandle {
 void f3m_00bd0340::SoundHandle::FUN_00bd0340(int a, int b, int c, int d, int e)
 {
     if (id != -1)
-        FUN_00bd6800()->FUN_00bd2ad0(id, a, b, c, d, e);
+        BSAudioManager_QInstance()->BSAudioManager_SetAttenuationCurve(id, a, b, c, d, e);
 }
 }   // namespace f3m_00bd0340
 
@@ -13019,7 +13044,7 @@ struct Point3 { float x; float y; float z; };
 struct AudioManager {
     bool FUN_00bd2970(int id, float x, float y, float z);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     bool flag04;
@@ -13034,7 +13059,7 @@ bool f3m_00bd0290::SoundHandle::FUN_00bd0290(float x, float y, float z)
 {
     if (id == -1)
         return false;
-    return FUN_00bd6800()->FUN_00bd2970(id, x, y, z);
+    return BSAudioManager_QInstance()->FUN_00bd2970(id, x, y, z);
 }
 }   // namespace f3m_00bd0290
 
@@ -13043,9 +13068,9 @@ namespace f3m_00bd02d0 {
 namespace f3m_00bd02d0 {
 struct Point3 { float x; float y; float z; };
 struct AudioManager {
-    bool FUN_00bd29d0(int id, float x, float y, float z);
+    bool BSAudioManager_SetBeamEnd(int id, float x, float y, float z);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     bool flag04;
@@ -13060,7 +13085,7 @@ bool f3m_00bd02d0::SoundHandle::FUN_00bd02d0(float x, float y, float z)
 {
     if (id == -1)
         return false;
-    return FUN_00bd6800()->FUN_00bd29d0(id, x, y, z);
+    return BSAudioManager_QInstance()->BSAudioManager_SetBeamEnd(id, x, y, z);
 }
 }   // namespace f3m_00bd02d0
 
@@ -13076,23 +13101,23 @@ struct FUN_00bc7550_Owner
     float* m_08;
     float* m_0c;
     unsigned char m_10;
-    float FUN_00bc7180();
-    void FUN_00bc7380(int flag);
-    float FUN_00bc7550();
+    float Random_Next();
+    void PosGen_Build(int flag);
+    float PosGen_Next();
 };
 
 // pdb: PosGen::Next | RobertDavies_Random.obj | fnv360_0822_retail, vtable, medium
-float FUN_00bc7550_Owner::FUN_00bc7550()
+float FUN_00bc7550_Owner::PosGen_Next()
 {
     if (m_10 != 0)
-        FUN_00bc7380(0);
+        PosGen_Build(0);
     for (;;)
     {
-        float tmp = FUN_00bc7180();
+        float tmp = Random_Next();
         int idx = (int)(tmp * m_04);
         tmp = m_08[idx];
-        tmp = tmp + (m_08[idx + 1] - tmp) * FUN_00bc7180();
-        float v = FUN_00bc7180() * m_0c[idx];
+        tmp = tmp + (m_08[idx + 1] - tmp) * Random_Next();
+        float v = Random_Next() * m_0c[idx];
         if (!(v >= m_0c[idx + 1]))
             return tmp;
         double dv = v;
@@ -13113,7 +13138,7 @@ extern void* DAT_0106908c;
 
 // pdb: ArchiveManager::SetRetainTables | Archive.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiDirString, aiFileString, aiFileOffset
-void __cdecl FUN_00bc85e0(void* a, void* b, void* c)
+void __cdecl ArchiveManager_SetRetainTables(void* a, void* b, void* c)
 {
     f3m_00bc85e0::DAT_01069084 = a;
     f3m_00bc85e0::DAT_01069088 = b;
@@ -13131,7 +13156,7 @@ extern ArchiveName DAT_01069090[26];
 
 // pdb: ArchiveManager::GetArchiveTypeFromFileExtension | Archive.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apExtension
-int __cdecl FUN_00bc8b30(const char* name)
+int __cdecl ArchiveManager_GetArchiveTypeFromFileExtension(const char* name)
 {
     unsigned int lo = 0;
     unsigned int hi = 26;
@@ -13175,9 +13200,9 @@ class FUN_00bcd300 : public f3m_00bcd300::BinaryStream {
 public:
     FUN_00bcd300(const char* name, int mode, unsigned int bufferSize, bool flag);
     virtual ~FUN_00bcd300();
-    void FUN_00bcdc30(bool swap);
+    void BSFile_SetEndianSwap(bool swap);
     bool FUN_00bcd750();                    // opens the file
-    void FUN_00bcde70(int unused, bool flag);
+    void BSFile_Open(int unused, bool flag);
     unsigned int bufferSize;                // 0x10
     unsigned int unk14;
     unsigned int unk18;
@@ -13203,7 +13228,7 @@ public:
 // pdb params: apName, aeMode, aiBufferSize, abTextMode, apDevice
 FUN_00bcd300::FUN_00bcd300(const char* name, int mode, unsigned int bufferSize, bool flag)
 {
-    FUN_00bcdc30(false);
+    BSFile_SetEndianSwap(false);
     this->bufferSize = bufferSize;
     this->mode = mode;
     unk14 = 0;
@@ -13224,7 +13249,7 @@ FUN_00bcd300::FUN_00bcd300(const char* name, int mode, unsigned int bufferSize, 
     } else {
         strcpy_s(fileName, 0x104, name);
         if (mode == 1) {
-            FUN_00bcde70(0, flag);
+            BSFile_Open(0, flag);
             return;
         }
     }
@@ -13316,16 +13341,16 @@ public:
 class GameSound;
 class AudioManager {
 public:
-    void FUN_00bd24f0(int message, int value1, int value2, GameSound* sound, Pointer<RefObject> retained, AudioPoint position);
-    void FUN_00bd3690(AudioPoint position);
+    void BSAudioManager_ComposeMessage(int message, int value1, int value2, GameSound* sound, Pointer<RefObject> retained, AudioPoint position);
+    void BSAudioManager_PositionListener(AudioPoint position);
 };
 }
 
 // pdb: BSAudioManager::PositionListener | BSAudioManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aNewPosition
-void f3m_00bd3690::AudioManager::FUN_00bd3690(AudioPoint position)
+void f3m_00bd3690::AudioManager::BSAudioManager_PositionListener(AudioPoint position)
 {
-    FUN_00bd24f0(0x38, 0, 0, 0, Pointer<RefObject>(0), position);
+    BSAudioManager_ComposeMessage(0x38, 0, 0, 0, Pointer<RefObject>(0), position);
 }
 }   // namespace f3m_00bd3690
 
@@ -13334,9 +13359,9 @@ namespace f3m_00bcf5b0 {
 namespace f3m_00bcf5b0 {
 struct Point3 { float x; float y; float z; };
 struct AudioManager {
-    void FUN_00bd31a0(int a, int b);
+    void BSAudioManager_UnMuteAllOfType(int a, int b);
 };
-AudioManager* __cdecl FUN_00bd6800();   // audio manager singleton
+AudioManager* __cdecl BSAudioManager_QInstance();   // audio manager singleton
 struct SoundHandle {
     int id;
     bool flag04;
@@ -13349,7 +13374,7 @@ struct SoundHandle {
 // pdb params: aiType, aiFadeTimeMS
 void __stdcall FUN_00bcf5b0(int a, int b)
 {
-    f3m_00bcf5b0::FUN_00bd6800()->FUN_00bd31a0(a, b);
+    f3m_00bcf5b0::BSAudioManager_QInstance()->BSAudioManager_UnMuteAllOfType(a, b);
 }
 }   // namespace f3m_00bcf5b0
 
@@ -13477,9 +13502,9 @@ void f3m_00bd8430::Listener::FUN_00bd8430(float x, float y, float z)
 
 // @f3 0x00bca0b0
 namespace f3m_00bca0b0 {
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
-int __cdecl FUN_00b9d230(void* stream);   // inflateEnd
+int __cdecl inflateEnd(void* stream);   // inflateEnd
 class FUN_00bc9ce0 {   // base file class, destructor 0x00bc9ce0
 public:
     virtual ~FUN_00bc9ce0();
@@ -13500,22 +13525,22 @@ public:
     {
         void* state = inflateState;
         if (state) {
-            FUN_00b9d230(state);
-            DAT_01090a78.FUN_0086ba60(state);
+            inflateEnd(state);
+            DAT_01090a78.MemoryManager_Deallocate(state);
         }
         if (buffer)
-            DAT_01090a78.FUN_0086ba60(buffer);
+            DAT_01090a78.MemoryManager_Deallocate(buffer);
     }
-    InflateFile* FUN_00bca0b0(unsigned int flags);
+    InflateFile* CompressedArchiveFile_ScalarDeletingDestructor(unsigned int flags);
 };
 }
 
 // pdb: CompressedArchiveFile::`scalar deleting destructor' | Archive.obj | fnv360_0822_retail, caller_sim, medium
-f3m_00bca0b0::InflateFile* f3m_00bca0b0::InflateFile::FUN_00bca0b0(unsigned int flags)
+f3m_00bca0b0::InflateFile* f3m_00bca0b0::InflateFile::CompressedArchiveFile_ScalarDeletingDestructor(unsigned int flags)
 {
     this->InflateFile::~InflateFile();
     if (flags & 1)
-        DAT_01090a78.FUN_0086ba60(this);
+        DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
@@ -13623,10 +13648,10 @@ namespace f3m_00bd7c50 {
 struct FlagsBD7C50 {
     unsigned unk00, unk04, unk08, unk0C;
     unsigned flags;
-    unsigned FUN_00bd7c50() const;
+    unsigned BSGameSound_IsInDecay() const;
 };
 // pdb: BSGameSound::IsInDecay | BSGameSound.obj | fnv360_0822_retail, objrun, medium
-unsigned FlagsBD7C50::FUN_00bd7c50() const {
+unsigned FlagsBD7C50::BSGameSound_IsInDecay() const {
     return (flags >> 19) & 1u;
 }
 }   // namespace f3m_00bd7c50
@@ -13701,19 +13726,20 @@ void __cdecl FUN_00bc8600() {
 }   // namespace f3m_00bc8600
 
 // @f3 0x00bcd770
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bcd770 {
-void __cdecl FUN_0089edd0();
-void __cdecl FUN_00c03d8b(void*);
+void __cdecl NiFile_Flush();
+void __cdecl crt_fclose(void*);
 
 // pdb: BSFile::Close | BSFile.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-void __fastcall FUN_00bcd770(void* self, int) {
+void __fastcall BSFile_Close(void* self, int) {
     char* p = (char*)self;
     if (*(unsigned char*)(p + 0x2c) != 0 && *(int*)(p + 0x24) != 0) {
-        FUN_0089edd0();
-        FUN_00c03d8b((void*)*(int*)(p + 0x24));
+        NiFile_Flush();
+        crt_fclose((void*)*(int*)(p + 0x24));
     }
 
-    DAT_01090a78.FUN_0086ba60((void*)*(int*)(p + 0x20));
+    DAT_01090a78.MemoryManager_Deallocate((void*)*(int*)(p + 0x20));
     *(int*)(p + 0x20) = 0;
     *(int*)(p + 0x24) = 0;
 }
@@ -13855,24 +13881,25 @@ int State00bc8fa0::FUN_00bc8fa0() const {
 }   // namespace f3m_00bc8fa0
 
 // @f3 0x00bcf500
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bcf500 {
 extern char DAT_00ea84dc;
-struct Member00bcf500 { void FUN_00bd7760(); };
+struct Member00bcf500 { void BSAudioSynchTimer_Destructor(); };
 struct State00bcf500 {
     void* table;
     unsigned int unk04, unk08, unk0c, unk10;
     Member00bcf500 member;
-    void FUN_00bcf500();
+    void BSAudio_Destructor();
 };
 // pdb: BSAudio::~BSAudio | BSAudio.obj | fnv360_0822_retail, caller_sim, low
-void State00bcf500::FUN_00bcf500() {
+void State00bcf500::BSAudio_Destructor() {
     table = &DAT_00ea84dc;
-    member.FUN_00bd7760();
+    member.BSAudioSynchTimer_Destructor();
 }
 }   // namespace f3m_00bcf500
 
 // @f3 0x00bd81d0
-// Proposed name (inferred, medium confidence): BSAudioListener::~BSAudioListener
+// name: inferred, medium confidence: BSAudioListener::~BSAudioListener
 extern const void* const DAT_00ea89c4[];
 namespace f3m_00bd81d0 {
 struct SoundBD81D0 {
@@ -13882,9 +13909,9 @@ struct SoundBD81D0 {
     unsigned unk24, unk28, unk2c, unk30;
     unsigned unk34, unk38, unk3c, unk40;
     unsigned state;
-    void FUN_00bd81d0();
+    void BSAudioListener_Destructor();
 };
-void SoundBD81D0::FUN_00bd81d0() {
+void SoundBD81D0::BSAudioListener_Destructor() {
     table = DAT_00ea89c4;
     state = 0;
 }
@@ -14058,7 +14085,7 @@ struct ValueBC6F60 {
     unsigned kind;
 };
 // pdb: PosGen::Mean | RobertDavies_Random.obj | fnv360_0822_retail, vtable, medium
-ValueBC6F60* __stdcall FUN_00bc6f60(ValueBC6F60* output) {
+ValueBC6F60* __stdcall PosGen_Mean(ValueBC6F60* output) {
     ValueBC6F60* result = *static_cast<ValueBC6F60* volatile*>(&output);
     result->value = 0.0f;
     result->kind = 4;
@@ -14067,7 +14094,7 @@ ValueBC6F60* __stdcall FUN_00bc6f60(ValueBC6F60* output) {
 }   // namespace f3m_00bc6f60
 
 // @f3 0x00bd8820
-// Proposed name (inferred, medium confidence): BSWin32GameSound::GetFrequencyRatio
+// name: inferred, medium confidence: BSWin32GameSound::GetFrequencyRatio
 namespace f3m_00bd8820 {
 class CAF0290SoundBuffer
 {
@@ -14192,12 +14219,12 @@ class CAF0290Sound
     void* m_pvPlaying;
     CAF0290SoundBuffer* m_pCacheEntry;
 
-    float FUN_00bd8820();
+    float BSWin32GameSound_GetFrequencyRatio();
 };
 
 // Queries the sound buffer's frequency and returns it divided by m_usBaseFrequency, or 1.0 if unavailable.
 // @fnv 0x00af0290
-float CAF0290Sound::FUN_00bd8820()
+float CAF0290Sound::BSWin32GameSound_GetFrequencyRatio()
 {
     long hr = 0x80004005;
     unsigned long ulFrequency = 0;
@@ -14217,7 +14244,7 @@ float CAF0290Sound::FUN_00bd8820()
 namespace f3m_00bc7240 {
 // pdb: Random::load | RobertDavies_Random.obj | fnv360_0822_retail, vtable, medium
 // pdb params: __formal, __formal, __formal
-void __cdecl FUN_00bc7240() {
+void __cdecl Random_load() {
     throw std::logic_error("Newran: illegal combination");
 }
 }   // namespace f3m_00bc7240
@@ -14232,7 +14259,7 @@ float __cdecl Random_Raw();
 
 // pdb: Random::Set | RobertDavies_Random.obj | fnv360_0822_retail, ustr, medium
 // pdb params: s
-void __cdecl FUN_00bc72b0(double seed)
+void __cdecl Random_Set(double seed)
 {
     if (seed >= 1.0 || seed <= 0.0)
         throw std::logic_error("Newran: seed out of range");
@@ -14278,7 +14305,7 @@ extern float DAT_011783c0[128];
 namespace f3m_00bc7180 {
 double __cdecl Random_Raw();
 // pdb: Random::Next | RobertDavies_Random.obj | fnv360_0822_retail, vtable, medium
-float __cdecl FUN_00bc7180() {
+float __cdecl Random_Next() {
     if (DAT_011785c0 == 0.0)
         throw std::logic_error("Random number generator not initialised");
     int i = (int)(Random_Raw() * 128.0);
@@ -14289,11 +14316,11 @@ float __cdecl FUN_00bc7180() {
 }   // namespace f3m_00bc7180
 
 // @f3 0x00bc5cd0
-// Proposed name (inferred, medium confidence): std::allocator::allocate
+// name: inferred, medium confidence: std::allocator::allocate
 #include <new>
 namespace f3m_00bc5cd0 {
 namespace Task2453 {
-void* FUN_00bc5cd0(unsigned count, void* elementType) {
+void* std_allocator_allocate(unsigned count, void* elementType) {
     if(count<=0) count=0;
     else if((unsigned)-1/count<8) {const char* message=0; throw std::bad_alloc(message);}
     return ::operator new(count*8);
@@ -14302,6 +14329,7 @@ void* FUN_00bc5cd0(unsigned count, void* elementType) {
 }   // namespace f3m_00bc5cd0
 
 // @f3 0x00bcda40
+// name: medium confidence, the symbol link and a separate reading agree
 namespace task2431 {
 extern "C" __declspec(thread) int tls_memContext;
 
@@ -14330,12 +14358,12 @@ struct MemContextGuard
 
 struct GlobalAllocator
 {
-    void* __thiscall FUN_0086b930(unsigned int uiSize);
+    void* __thiscall MemoryManager_Allocate(unsigned int uiSize);
 };
 extern GlobalAllocator DAT_01090a78;
 inline void* FileAlloc(unsigned int uiSize)
 {
-    return DAT_01090a78.FUN_0086b930(uiSize);
+    return DAT_01090a78.MemoryManager_Allocate(uiSize);
 }
 
 class FileObject
@@ -14366,12 +14394,12 @@ class FileObject
         return m_pFile != 0;
     }
     unsigned int FUN_0089eda0(void* pBuffer, unsigned int uiBytes);
-    void FUN_00bcda40();
+    void BSFile_CheckIsGood();
 };
 
 // @fnv 0x00aff490
 // pdb: BSFile::CheckIsGood | BSFile.obj | fnv360_0822_retail, callee_sim, low
-void FileObject::FUN_00bcda40()
+void FileObject::BSFile_CheckIsGood()
 {
     if (IsOpen())
     {
@@ -14411,7 +14439,7 @@ struct Allocator {};
 struct NonScalarTag {};
 struct CheckedTag {};
 inline NonScalarTag PtrCat(Element*&,Element*&) { NonScalarTag tag; return tag; }
-void __cdecl FUN_00bc2930(Element*,unsigned,const Element&,Allocator&,NonScalarTag,CheckedTag);
+void __cdecl std__Uninit_fill_n(Element*,unsigned,const Element&,Allocator&,NonScalarTag,CheckedTag);
 struct Vector {
     Allocator allocator;
     Element* FUN_00bc29d0(Element* first,unsigned count,const Element& value);
@@ -14419,14 +14447,14 @@ struct Vector {
 // pdb: std::_Dest_val<std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CIdvBezierSpline *> >,std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CIdvBezierSpline *> > | IdvSpline.obj | fnv360_0721_beta, objrun_open, low
 // pdb params: _Alval, _Pdest
 Element* Vector::FUN_00bc29d0(Element* first,unsigned count,const Element& value) {
-    FUN_00bc2930(first,count,value,allocator,PtrCat(first,first),CheckedTag());
+    std__Uninit_fill_n(first,count,value,allocator,PtrCat(first,first),CheckedTag());
     return first+count;
 }
 }
 }   // namespace f3m_00bc29d0
 
 // @f3 0x00bc27c0
-// Proposed name (inferred, medium confidence): std::_Tree::_Buynode
+// name: inferred, medium confidence: std::_Tree::_Buynode
 #include <new>
 namespace f3m_00bc27c0 {
 namespace Task2473 {
@@ -14435,7 +14463,7 @@ struct Node {
     int unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28;
     char color,isnil;
 };
-Node* FUN_00bc27c0() {
+Node* std__Tree__Buynode() {
     Node* node = static_cast<Node*>(::operator new(sizeof(Node)));
     typedef Node* Link;
     ::new (static_cast<void*>(&node->left)) Link(0);
@@ -14587,16 +14615,16 @@ struct RefPtr {
  ~RefPtr(){if(p)p->Release();}
 };
 struct Owner {
- bool FUN_00bd24f0(int,int,int,int,RefPtr,Vec3);
+ bool BSAudioManager_ComposeMessage(int,int,int,int,RefPtr,Vec3);
  bool FUN_00bd2ee0(int a,bool b);
 };
 // pdb: BSAudioManager::SetAtListener | BSAudioManager.obj | fnv360_0822_retail, call_seq, low
 // pdb params: aiSoundID, abSetAtListener
-bool Owner::FUN_00bd2ee0(int a,bool b){return FUN_00bd24f0(0x40,a,b,0,RefPtr(0),DAT_0108ec68);}
+bool Owner::FUN_00bd2ee0(int a,bool b){return BSAudioManager_ComposeMessage(0x40,a,b,0,RefPtr(0),DAT_0108ec68);}
 }
 
 // @f3 0x00bdf290
-// Proposed name (inferred, medium confidence): std::vector::_Ufill
+// name: inferred, medium confidence: std::vector::_Ufill
 namespace f3m_00bdf290 {
 namespace worker2469 {
 struct Element { int a,b,c,d,e; };
@@ -14604,16 +14632,16 @@ struct Allocator {};
 struct NonscalarTag {};
 struct RangeCheckedTag {};
 inline NonscalarTag PtrCat(Element*&,Element*&) { NonscalarTag c; return c; }
-void __cdecl FUN_00bdf1e0(Element*,unsigned,const Element&,Allocator&,NonscalarTag,RangeCheckedTag);
+void __cdecl std__Uninit_def_fill_n(Element*,unsigned,const Element&,Allocator&,NonscalarTag,RangeCheckedTag);
 inline void UncheckedFill(Element* p,unsigned n,const Element& val,Allocator& alloc) {
- FUN_00bdf1e0(p,n,val,alloc,PtrCat(p,p),RangeCheckedTag());
+ std__Uninit_def_fill_n(p,n,val,alloc,PtrCat(p,p),RangeCheckedTag());
 }
 struct Vector {
  Allocator alloc;
  Element* first; Element* last; Element* end;
- Element* FUN_00bdf290(Element* p,unsigned n,const Element& val);
+ Element* std_vector__Ufill_5(Element* p,unsigned n,const Element& val);
 };
-Element* Vector::FUN_00bdf290(Element* p,unsigned n,const Element& val) {
+Element* Vector::std_vector__Ufill_5(Element* p,unsigned n,const Element& val) {
  UncheckedFill(p,n,val,alloc);
  return p+n;
 }
@@ -14621,7 +14649,7 @@ Element* Vector::FUN_00bdf290(Element* p,unsigned n,const Element& val) {
 }   // namespace f3m_00bdf290
 
 // @f3 0x00bde340
-// Proposed name (inferred, medium confidence): std::vector::_Ufill
+// name: inferred, medium confidence: std::vector::_Ufill
 namespace f3m_00bde340 {
 namespace task2465 {
 struct Element {
@@ -14649,9 +14677,9 @@ inline NonscalarTag PointerCategory(Element*&,Element*&) {NonscalarTag tag;retur
 void FUN_00bde2b0(Element*,unsigned int,const Element&,Allocator&,NonscalarTag,RangeCheckedTag);
 struct Vector {
  Allocator allocator;
- Element* FUN_00bde340(Element*,unsigned int,const Element&);
+ Element* std_vector__Ufill_3(Element*,unsigned int,const Element&);
 };
-Element* Vector::FUN_00bde340(Element* first,unsigned int count,const Element& value) {
+Element* Vector::std_vector__Ufill_3(Element* first,unsigned int count,const Element& value) {
  FUN_00bde2b0(first,count,value,allocator,PointerCategory(first,first),RangeCheckedTag());
  return first+count;
 }
@@ -14659,7 +14687,7 @@ Element* Vector::FUN_00bde340(Element* first,unsigned int count,const Element& v
 }   // namespace f3m_00bde340
 
 // @f3 0x00bdee20
-// Proposed name (inferred, medium confidence): std::vector::_Ufill
+// name: inferred, medium confidence: std::vector::_Ufill
 namespace f3m_00bdee20 {
 namespace task2468 {
 struct Element { unsigned short x,y,z; };
@@ -14670,9 +14698,9 @@ inline NonscalarTag PointerCategory(Element*&,Element*&) {NonscalarTag tag;retur
 void FUN_00bdedc0(Element*,unsigned int,const Element&,Allocator&,NonscalarTag,RangeCheckedTag);
 struct Vector {
  Allocator allocator;
- Element* FUN_00bdee20(Element*,unsigned int,const Element&);
+ Element* std_vector__Ufill_4(Element*,unsigned int,const Element&);
 };
-Element* Vector::FUN_00bdee20(Element* first,unsigned int count,const Element& value) {
+Element* Vector::std_vector__Ufill_4(Element* first,unsigned int count,const Element& value) {
  FUN_00bdedc0(first,count,value,allocator,PointerCategory(first,first),RangeCheckedTag());
  return first+count;
 }
@@ -14680,20 +14708,20 @@ Element* Vector::FUN_00bdee20(Element* first,unsigned int count,const Element& v
 }   // namespace f3m_00bdee20
 
 // @f3 0x00bdc920
-// Proposed name (inferred, medium confidence): std::fill
+// name: inferred, medium confidence: std::fill
 namespace f3m_00bdc920 {
 namespace task2485 {
-struct Base {unsigned unk00,unk04,unk08,unk0c,unk10,unk14;Base& FUN_0058daa0(const Base&);Base& operator=(const Base& v){return FUN_0058daa0(v);}};
-struct String {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18;String& FUN_0042eff0(const String&,unsigned,unsigned);String& operator=(const String& v){return FUN_0042eff0(v,0,unsigned(-1));}};
+struct Base {unsigned unk00,unk04,unk08,unk0c,unk10,unk14;Base& FR2MatrixVTC_OperatorAssign(const Base&);Base& operator=(const Base& v){return FR2MatrixVTC_OperatorAssign(v);}};
+struct String {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18;String& std_basic_string_assign(const String&,unsigned,unsigned);String& operator=(const String& v){return std_basic_string_assign(v,0,unsigned(-1));}};
 struct Entry {Base data;String text;};
-void __cdecl FUN_00bdc920(Entry* first,Entry* last,const Entry& value){for(;first!=last;++first)*first=value;}
+void __cdecl std_fill_3(Entry* first,Entry* last,const Entry& value){for(;first!=last;++first)*first=value;}
 }
 }   // namespace f3m_00bdc920
 
 // @f3 0x00bc9ce0
 #include <windows.h>
 namespace f3m_00bc9ce0 {
-struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*) throw(); };
+struct Heap { void* MemoryManager_Allocate(unsigned); void MemoryManager_Deallocate(void*) throw(); };
 extern Heap DAT_01090a78;
 struct Front {
     virtual void f0();
@@ -14894,7 +14922,7 @@ struct FUN_00bc9ce0 : FUN_00bcd9b0 {
 FUN_00bc9ce0::~FUN_00bc9ce0()
 {
     if (buffer)
-        f3m_00bc9ce0::DAT_01090a78.FUN_0086ba60(buffer);
+        f3m_00bc9ce0::DAT_01090a78.MemoryManager_Deallocate(buffer);
     buffer = 0;
     loaded = false;
 
@@ -14906,7 +14934,7 @@ namespace f3m_00bd0910 {
 struct Sub {
     int unk00;
     void FUN_00bd0770();
-    void FUN_00bd0830(const Sub* other);
+    void BSSoundInfo_OperatorAssign(const Sub* other);
 };
 struct Obj {
     int unk00;
@@ -14928,14 +14956,14 @@ Obj& Obj::FUN_00bd0910(const Obj& src)
     unk0c = src.unk0c;
     unk10 = src.unk10;
     unk14 = src.unk14;
-    sub.FUN_00bd0830(&src.sub);
+    sub.BSSoundInfo_OperatorAssign(&src.sub);
     return *this;
 }
 }
 }   // namespace f3m_00bd0910
 
 // @f3 0x00bdfdd0
-// Proposed name (inferred, medium confidence): std::vector<FR2Vect3TC<float> >::operator[]
+// name: inferred, medium confidence: std::vector<FR2Vect3TC<float> >::operator[]
 namespace f3m_00bdfdd0 {
 namespace f3m_00bdfdd0 {
 void __cdecl FUN_00c01e8b();
@@ -14946,9 +14974,9 @@ struct Vec {
     Elem12* last;
     Elem12* end;
     unsigned int size() const { return first == 0 ? 0 : (unsigned int)(last - first); }
-    Elem12& FUN_00bdfdd0(unsigned int n);
+    Elem12& std_vector_OperatorIndex_2(unsigned int n);
 };
-Elem12& Vec::FUN_00bdfdd0(unsigned int n)
+Elem12& Vec::std_vector_OperatorIndex_2(unsigned int n)
 {
     if (!(n < size()))
         FUN_00c01e8b();
@@ -15126,17 +15154,18 @@ struct Iter {
         cont = o.cont;
     }
 };
-int __cdecl FUN_00bc6320(Iter a, Iter b, int c);
+int __cdecl std_fill_2(Iter a, Iter b, int c);
 // pdb: std::_Vb_iter_base<std::allocator<bool> >::_Valid | LeafLod.obj | fnv360_0822_debug, objrun_open, low
 // pdb params: _Inc
 int __cdecl FUN_00bc6510(Iter a, Iter b, int c)
 {
-    return FUN_00bc6320(a, b, c);
+    return std_fill_2(a, b, c);
 }
 }
 }   // namespace f3m_00bc6510
 
 // @f3 0x00bc6dc0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bc6dc0 {
 namespace f3m_00bc6dc0 {
 void __cdecl FUN_00401010(void* p) throw();
@@ -15154,11 +15183,11 @@ struct FUN_00be0df0 {
 struct Owner {
     void FUN_00bc68c0(FUN_00be0df0 v);
     FUN_00be0df0 FUN_00bc6640();
-    FUN_00be0df0 FUN_00bc6dc0(FUN_00be0df0 v);
+    FUN_00be0df0 CLeafLodEngine_ComputeNextLevel(FUN_00be0df0 v);
 };
 // pdb: CLeafLodEngine::ComputeNextLevel | LeafLod.obj | fnv360_0822_retail, call_gap, low
 // pdb params: vOrigLeafSet
-FUN_00be0df0 Owner::FUN_00bc6dc0(FUN_00be0df0 v)
+FUN_00be0df0 Owner::CLeafLodEngine_ComputeNextLevel(FUN_00be0df0 v)
 {
     FUN_00be0df0 r;
     FUN_00bc68c0(v);
@@ -15169,6 +15198,7 @@ FUN_00be0df0 Owner::FUN_00bc6dc0(FUN_00be0df0 v)
 }   // namespace f3m_00bc6dc0
 
 // @f3 0x00bcfaf0
+// name: medium confidence, the symbol link and a separate reading agree
 extern __declspec(thread) int g_tls[];
 namespace f3m_00bcfaf0 {
 
@@ -15176,7 +15206,7 @@ struct Mgr {
     void BSAudioManager_StartAudioThread();
     void FUN_00bd3c30();
 };
-Mgr* __cdecl FUN_00bd6800();
+Mgr* __cdecl BSAudioManager_QInstance();
 
 struct TlsGuard {
     int saved;
@@ -15189,12 +15219,12 @@ struct Thing {
     bool f04;
     char pad05;
     bool f06;
-    void FUN_00bcfaf0(bool value);
+    void BSAudio_SetMultiThreaded(bool value);
 };
 
 // pdb: BSAudio::SetMultiThreaded | BSAudio.obj | fnv360_0822_retail, call_gap, low
 // pdb params: abUseMultipleThreads
-void Thing::FUN_00bcfaf0(bool value)
+void Thing::BSAudio_SetMultiThreaded(bool value)
 {
     TlsGuard guard;
     if (f04)
@@ -15204,12 +15234,12 @@ void Thing::FUN_00bcfaf0(bool value)
             if (value)
             {
                 if (!f06)
-                    FUN_00bd6800()->BSAudioManager_StartAudioThread();
+                    BSAudioManager_QInstance()->BSAudioManager_StartAudioThread();
             }
             else
             {
                 if (f06)
-                    FUN_00bd6800()->FUN_00bd3c30();
+                    BSAudioManager_QInstance()->FUN_00bd3c30();
             }
             f06 = value;
         }
@@ -15220,7 +15250,7 @@ void Thing::FUN_00bcfaf0(bool value)
 // @f3 0x00bc54b0
 namespace f3m_00bc54b0 {
 namespace f3m_00bc54b0 {
-void* __cdecl FUN_00401000(unsigned int n);
+void* __cdecl OperatorNew(unsigned int n);
 void __cdecl FUN_00401010(void* p);
 struct FUN_00bc53e0 {
     int unk00;
@@ -15243,16 +15273,16 @@ struct FUN_00bc53e0 {
     int unk44;
     int unk48;
     FUN_00bc53e0();
-    void FUN_00bc5430(const FUN_00bc53e0* src);
-    FUN_00bc53e0* FUN_00bc54b0() const;
-    static void* operator new(unsigned int n) { return FUN_00401000(n); }
+    void CBillboardLeaf_OperatorAssign(const FUN_00bc53e0* src);
+    FUN_00bc53e0* CBillboardLeaf_Clone() const;
+    static void* operator new(unsigned int n) { return OperatorNew(n); }
     static void operator delete(void* p) { FUN_00401010(p); }
 };
 // pdb: CBillboardLeaf::Clone | BillboardLeaf.obj | fnv360_0822_retail, objrun, medium
-FUN_00bc53e0* FUN_00bc53e0::FUN_00bc54b0() const
+FUN_00bc53e0* FUN_00bc53e0::CBillboardLeaf_Clone() const
 {
     FUN_00bc53e0* p = new FUN_00bc53e0;
-    p->FUN_00bc5430(this);
+    p->CBillboardLeaf_OperatorAssign(this);
     return p;
 }
 }
@@ -15345,10 +15375,10 @@ bool Queue::FUN_00bcef10(Item* item)
 // @f3 0x00bd2650
 namespace f3m_00bd2650 {
 namespace f3m_00bd2650 {
-struct Queue : AFEventQueue { bool FUN_00bd2650(int arg, bool extra); };
+struct Queue : AFEventQueue { bool BSAudioManager_Play(int arg, bool extra); };
 // pdb: BSAudioManager::Play | BSAudioManager.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aiSoundID, abLoopPlayback
-bool Queue::FUN_00bd2650(int arg, bool extra)
+bool Queue::BSAudioManager_Play(int arg, bool extra)
 {
     if (extra) Post(0x2d, arg, 0, 0, AFRefHandle(0), ::DAT_0108ec68);
     Post(1, arg, 0, 0, AFRefHandle(0), ::DAT_0108ec68);
@@ -15405,30 +15435,30 @@ Element* Vector::FUN_00bc5d90(Element* first,unsigned count,const Element& value
 }   // namespace f3m_00bc5d90
 
 // @f3 0x00bdc760
-// Proposed name (inferred, medium confidence): std::_Copy_backward_opt
+// name: inferred, medium confidence: std::_Copy_backward_opt
 namespace f3m_00bdc760 {
 namespace worker2478 {
 struct FirstMember {
  int unk00,unk04,unk08,unk0c,unk10,unk14;
- FirstMember& FUN_0058daa0(const FirstMember&);
+ FirstMember& FR2MatrixVTC_OperatorAssign(const FirstMember&);
 };
 struct StringMember {
  int unk00,unk04,unk08,unk0c,unk10,unk14,unk18;
- StringMember& FUN_0042eff0(const StringMember&,unsigned,unsigned);
+ StringMember& std_basic_string_assign(const StringMember&,unsigned,unsigned);
 };
 struct Element {
  FirstMember first;
  StringMember second;
  Element& operator=(const Element& rhs) {
-  first.FUN_0058daa0(rhs.first);
-  second.FUN_0042eff0(rhs.second,0,unsigned(-1));
+  first.FR2MatrixVTC_OperatorAssign(rhs.first);
+  second.std_basic_string_assign(rhs.second,0,unsigned(-1));
   return *this;
  }
 };
 struct ForwardTag {};
 struct NonscalarTag {};
 struct RangeCheckedTag {};
-Element* __cdecl FUN_00bdc760(Element* first,Element* last,Element* dest,ForwardTag,NonscalarTag,RangeCheckedTag) {
+Element* __cdecl std__Copy_backward_opt_2(Element* first,Element* last,Element* dest,ForwardTag,NonscalarTag,RangeCheckedTag) {
  while(first!=last) *--dest=*--last;
  return dest;
 }
@@ -15439,12 +15469,12 @@ Element* __cdecl FUN_00bdc760(Element* first,Element* last,Element* dest,Forward
 #include <windows.h>
 namespace f3m_00bd0eb0 {
 namespace task2477 {
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;extern void* DAT_00ea8668;
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;extern void* DAT_00ea8668;
 struct Thread {void* vtable;unsigned unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c;void FUN_0086cf40();};
 struct Semaphore {int count;HANDLE handle;int maximum;void Release(){CloseHandle(handle);}};
 struct Worker:Thread {Semaphore start,finished;bool kill;void* FUN_00bd0eb0(unsigned flags);};
 // pdb: InitThread::`scalar deleting destructor' | Main.obj | fnv360_0822_retail, caller_sim, low
-void* Worker::FUN_00bd0eb0(unsigned flags){vtable=&DAT_00ea8668;finished.Release();start.Release();FUN_0086cf40();if(flags&1)DAT_01090a78.FUN_0086ba60(this);return this;}
+void* Worker::FUN_00bd0eb0(unsigned flags){vtable=&DAT_00ea8668;finished.Release();start.Release();FUN_0086cf40();if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }
 }   // namespace f3m_00bd0eb0
 
@@ -15452,7 +15482,7 @@ void* Worker::FUN_00bd0eb0(unsigned flags){vtable=&DAT_00ea8668;finished.Release
 namespace task2492 {
 struct SndInfo {int f0,f4,f8;};
 struct Wave {unsigned short wFormatTag,wChannels;unsigned int dwSamplesPerSec,dwAvgBytesPerSec;unsigned short wBlockAlign,wBitsPerSample,wCbSize;};
-struct Mgr {void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};
+struct Mgr {void* MemoryManager_Allocate(unsigned int);void MemoryManager_Deallocate(void*);};
 extern Mgr DAT_01090a78;
 extern "C" void* __cdecl memset(void*,int,unsigned int);
 struct FUN_00bdc1a0
@@ -15645,7 +15675,7 @@ struct FUN_00bdc1a0
     unsigned char unk2de;
     unsigned char unk2df;
     FUN_00bdc1a0();
-    bool FUN_00bdc220(void* p);
+    bool VorbisStream_Open(void* p);
     unsigned int FUN_00bdc110(void* p, unsigned int n);
     void FUN_00bdc0d0();
     ~FUN_00bdc1a0()
@@ -15654,11 +15684,11 @@ struct FUN_00bdc1a0
     }
     static void* operator new(unsigned int n)
     {
-        return (&DAT_01090a78)->FUN_0086b930(n);
+        return (&DAT_01090a78)->MemoryManager_Allocate(n);
     }
     static void operator delete(void* p)
     {
-        (&DAT_01090a78)->FUN_0086ba60(p);
+        (&DAT_01090a78)->MemoryManager_Deallocate(p);
     }
 
     __forceinline int SamplesPerSec()
@@ -15837,7 +15867,7 @@ struct AudioBuffer
     }
     __forceinline void* AllocSnd(unsigned int n)
     {
-        void* p = (&DAT_01090a78)->FUN_0086b930(n);
+        void* p = (&DAT_01090a78)->MemoryManager_Allocate(n);
         return p;
     }
 
@@ -15860,7 +15890,7 @@ struct AudioBuffer
             nSize = this->m1ac + (this->m1b4->dwAvgBytesPerSec >> 1);
         else
             nSize = this->m1ac;
-        p = (&DAT_01090a78)->FUN_0086b930(nSize);
+        p = (&DAT_01090a78)->MemoryManager_Allocate(nSize);
         this->m1c8 = p;
         memset(this->GetBuffer(), 0, nSize);
         this->m34 = this->m1b4->dwSamplesPerSec;
@@ -15891,7 +15921,7 @@ struct AudioBuffer
 bool AudioBuffer::FUN_00bd8a50()
 {
     this->m22c = new FUN_00bdc1a0();
-    if (!this->m22c->FUN_00bdc220(&this->m36))
+    if (!this->m22c->VorbisStream_Open(&this->m36))
     {
         delete this->m22c;
         this->m22c = 0;
@@ -15905,7 +15935,7 @@ bool AudioBuffer::FUN_00bd8a50()
 }
 
 // @f3 0x00bd8140
-// Proposed name (inferred, medium confidence): BSWin32AudioListener::SetOrientation
+// name: inferred, medium confidence: BSWin32AudioListener::SetOrientation
 namespace f3m_00bd8140 {
 class FUN_00bd8140_Obj
 {
@@ -15936,10 +15966,10 @@ public:
     int unk5C;
     int unk60;
 
-    void FUN_00bd8140(int* param_2, int* param_3);
+    void BSWin32AudioListener_SetOrientation(int* param_2, int* param_3);
 };
 
-void FUN_00bd8140_Obj::FUN_00bd8140(int* param_2, int* param_3)
+void FUN_00bd8140_Obj::BSWin32AudioListener_SetOrientation(int* param_2, int* param_3)
 {
     unk4C = param_3[0];
     unk50 = param_3[1];
@@ -15951,19 +15981,20 @@ void FUN_00bd8140_Obj::FUN_00bd8140(int* param_2, int* param_3)
 }   // namespace f3m_00bd8140
 
 // @f3 0x00bdcab0
+// name: medium confidence, the symbol link and a separate reading agree
 extern const float DAT_00dbe7b8,DAT_00e08970,DAT_00dc2340,DAT_00dbe7bc;
 extern const char DAT_00ea911c[];
 namespace f3m_00bdcab0 {
 namespace task2495 {
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-struct Storage {int allocator;float* first;float* last;float* end;~Storage(){if(first)DAT_01090a78.FUN_0086ba60(first);first=0;last=0;end=0;}};
-struct LocalMatrix {Storage storage;unsigned int rows,cols;LocalMatrix FUN_0058dd90(float);};
-struct SourceMatrix:LocalMatrix {unsigned int unk18,unk1c;LocalMatrix FUN_0058dfa0();};
-struct OutputMatrix {unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c;void FUN_0058cde0(const LocalMatrix&);};
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
+struct Storage {int allocator;float* first;float* last;float* end;~Storage(){if(first)DAT_01090a78.MemoryManager_Deallocate(first);first=0;last=0;end=0;}};
+struct LocalMatrix {Storage storage;unsigned int rows,cols;LocalMatrix FR2MatrixVTC_OperatorMultiply(float);};
+struct SourceMatrix:LocalMatrix {unsigned int unk18,unk1c;LocalMatrix FR2MatrixVTC_transpose();};
+struct OutputMatrix {unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c;void FR2MatrixVTC_OperatorAddAssign(const LocalMatrix&);};
 struct TransformMatrix {float elements[2][2];};
 struct Pair {float elements[2];Pair(){}};
 inline Pair Transform(const TransformMatrix& m,const Pair& v){Pair r;for(unsigned int row=0;row<2;++row)r.elements[row]=m.elements[row][0]*v.elements[0]+m.elements[row][1]*v.elements[1];return r;}
-void FUN_00bdc3d0(const char*,int);
+void fr2Assert(const char*,int);
 struct Controls {bool active;unsigned char unk01;unsigned short unk02;
  unsigned int unk004;
  unsigned int unk008;
@@ -16587,13 +16618,13 @@ struct Controls {bool active;unsigned char unk01;unsigned short unk02;
  unsigned int unkc2c;
  unsigned int unkc30;
  TransformMatrix transforms[5][2];
- double FUN_00bdc9c0(int,int,int,int);
- void FUN_00bdcab0(int group,int kind,const float* input,OutputMatrix* output);
+ double FanGenCtlsGrpC_getAttribute(int,int,int,int);
+ void FanGenCtlsGrpC_setAttributes(int group,int kind,const float* input,OutputMatrix* output);
 };
 // pdb: FanGenCtlsGrpC::setAttributes | FanControls.obj | fnv360_0822_retail, call_gap, low
 // pdb params: race, type, val, coord
-void Controls::FUN_00bdcab0(int group,int kind,const float* input,OutputMatrix* output){
- if(group<5){}else FUN_00bdc3d0(DAT_00ea911c,266);
+void Controls::FanGenCtlsGrpC_setAttributes(int group,int kind,const float* input,OutputMatrix* output){
+ if(group<5){}else fr2Assert(DAT_00ea911c,266);
  if(!active)return;
  float lower[2]={DAT_00dbe7b8,DAT_00e08970};
  float upper[2]={DAT_00dc2340,DAT_00dbe7bc};
@@ -16601,10 +16632,10 @@ void Controls::FUN_00bdcab0(int group,int kind,const float* input,OutputMatrix* 
  unsigned int i;
  for(i=0;i<2;i++){
   float v=input[i];if(v<lower[i])v=lower[i];if(v>upper[i])v=upper[i];
-  value.elements[i]=v-FUN_00bdc9c0(group,i,kind,(int)output);
+  value.elements[i]=v-FanGenCtlsGrpC_getAttribute(group,i,kind,(int)output);
  }
  Pair delta=Transform(transforms[group][kind],value);
- for(i=0;i<2;i++)output[kind].FUN_0058cde0(components[group][i][kind].FUN_0058dfa0().FUN_0058dd90(delta.elements[i]));
+ for(i=0;i<2;i++)output[kind].FR2MatrixVTC_OperatorAddAssign(components[group][i][kind].FR2MatrixVTC_transpose().FR2MatrixVTC_OperatorMultiply(delta.elements[i]));
 }
 }
 }   // namespace f3m_00bdcab0
@@ -16635,7 +16666,7 @@ namespace f3m_00bc7d50 {
 namespace Worker2506 {
 struct FileFinder {
     enum FILE_LOCATION { NOTFOUND=0, HARDDRIVE=1, ARCHIVE=2, CACHE=3, PC=4, DVD=5, DVDTOHD=6 };
-    FILE_LOCATION FUN_00bc7a40(char*,unsigned int,unsigned int);
+    FILE_LOCATION FileFinder_LookForFile(char*,unsigned int,unsigned int);
     FILE_LOCATION FUN_00bc7d50(char* fileName,char* filePath,unsigned int flags,unsigned int archiveType);
 };
 // pdb: FileFinder::Locate | TES.obj | fnv360_0822_debug, call_seq, low, conflict (bridge: FileFinder::Exist)
@@ -16653,7 +16684,7 @@ FileFinder::FILE_LOCATION FileFinder::FUN_00bc7d50(char* fileName,char* filePath
     }
     if (fileName[0]=='\\') strcpy_s(path,260,fileName+1);
     else strcpy_s(path,260,fileName);
-    result=FUN_00bc7a40(path,flags,archiveType);
+    result=FileFinder_LookForFile(path,flags,archiveType);
     if (result==NOTFOUND) {
         if(filePath) filePath[0]=0;
     } else if (filePath) {
@@ -16665,14 +16696,14 @@ FileFinder::FILE_LOCATION FileFinder::FUN_00bc7d50(char* fileName,char* filePath
 }   // namespace f3m_00bc7d50
 
 // @f3 0x00bcd8d0
-// Proposed name (inferred, medium confidence): BSStringT<wchar_t>::operator+=
+// name: inferred, medium confidence: BSStringT<wchar_t>::operator+=
 #include <wchar.h>
 #include <string.h>
 namespace f3m_00bcd8d0 {
 namespace Task2505 {
-struct WStr { wchar_t* pString; unsigned short sLen,sMaxLen; bool FUN_00bcd7b0(const wchar_t*,unsigned); WStr& FUN_00bcd8d0(const wchar_t*); };
+struct WStr { wchar_t* pString; unsigned short sLen,sMaxLen; bool BSStringT_Set_2(const wchar_t*,unsigned); WStr& BSStringT_OperatorAddAssign_2(const wchar_t*); };
 // @fnv 0x00b00120
-WStr& WStr::FUN_00bcd8d0(const wchar_t* awcText)
+WStr& WStr::BSStringT_OperatorAddAssign_2(const wchar_t* awcText)
 {
     unsigned int addLen, newLen;
     if (awcText)
@@ -16686,7 +16717,7 @@ WStr& WStr::FUN_00bcd8d0(const wchar_t* awcText)
             if (newLen > sMaxLen)
             {
                 wchar_t* s2 = pString;
-                FUN_00bcd7b0(s2, newLen);
+                BSStringT_Set_2(s2, newLen);
             }
             {
                 wchar_t* dst;
@@ -16698,7 +16729,7 @@ WStr& WStr::FUN_00bcd8d0(const wchar_t* awcText)
         }
         else
         {
-            FUN_00bcd7b0(awcText, 0);
+            BSStringT_Set_2(awcText, 0);
         }
     }
     return *this;
@@ -16707,6 +16738,7 @@ WStr& WStr::FUN_00bcd8d0(const wchar_t* awcText)
 }   // namespace f3m_00bcd8d0
 
 // @f3 0x00bccca0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <stdlib.h>
 #include <string.h>
 namespace f3m_00bccca0 {
@@ -16715,7 +16747,7 @@ void __cdecl FUN_00bccb20(const char*, const char*, Task2498NameHash*);
 // @fnv 0x00afd270
 // pdb: BSHash::MakeDirAndFile | BSArchive.obj | fnv360_0822_retail, call_seq, low, conflict (bridge: ArchiveManager::GetArchiveTypeFromFileExtension)
 // pdb params: apString, arDirHash, arFileHash
-void __cdecl FUN_00bccca0(const char* apString, Task2498NameHash* arDirHash, Task2498NameHash* arFileHash)
+void __cdecl BSHash_MakeDirAndFile(const char* apString, Task2498NameHash* arDirHash, Task2498NameHash* arFileHash)
 {
     char pfile[260];
     char pdrive[16];
@@ -16753,7 +16785,7 @@ void __cdecl FUN_00bccca0(const char* apString, Task2498NameHash* arDirHash, Tas
 // @f3 0x00bc7e30
 #include <string.h>
 namespace Task2511 {
-struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned); void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 extern bool DAT_01069080,DAT_01069081;
 struct FileMatchList {
@@ -16762,16 +16794,16 @@ struct FileMatchList {
     void FUN_006c8220();
     ~FileMatchList() { FUN_006c8220(); }
     bool IsEmpty() const { return next==0 && data==0; }
-    static void* operator new(unsigned size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* ptr) { DAT_01090a78.FUN_0086ba60(ptr); }
+    static void* operator new(unsigned size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* ptr) { DAT_01090a78.MemoryManager_Deallocate(ptr); }
 };
 FileMatchList* FUN_00bc7b80(const char*,const char*,unsigned,FileMatchList*);
-void FUN_00bce7f0(const char*,const char*,FileMatchList*);
-void FUN_00bcb4c0(FileMatchList*,const char*,const char*,unsigned);
+void FileFinder_PlatformBuildFileList(const char*,const char*,FileMatchList*);
+void ArchiveManager_AddToFileList(FileMatchList*,const char*,const char*,unsigned);
 // @fnv 0x00afe420
 // pdb: FileFinder::BuildFileList | FileFinder.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: apSearchName, apBaseFilename, aiArchiveType, apFileList
-FileMatchList* FUN_00bc7e30(const char* pattern, const char* directory, unsigned int flags, FileMatchList* existing)
+FileMatchList* FileFinder_BuildFileList(const char* pattern, const char* directory, unsigned int flags, FileMatchList* existing)
 {
     if (!pattern || !directory)
         return 0;
@@ -16781,8 +16813,8 @@ FileMatchList* FUN_00bc7e30(const char* pattern, const char* directory, unsigned
     if (!matches)
         matches = new FileMatchList;
     if (!DAT_01069080 || DAT_01069081)
-        FUN_00bce7f0(pattern, directory, matches);
-    FUN_00bcb4c0(matches, pattern, directory, flags);
+        FileFinder_PlatformBuildFileList(pattern, directory, matches);
+    ArchiveManager_AddToFileList(matches, pattern, directory, flags);
     if (matches->IsEmpty())
     {
         delete matches;
@@ -16797,8 +16829,8 @@ namespace f3m_00bcdb40 {
 struct S_00aff7c0_Out
 {
     int unk00;
-    void FUN_00402540(const char* s);
-    void FUN_004019c0(const char* s, int n);
+    void BSStringT_OperatorAddAssign(const char* s);
+    void BSStringT_Set(const char* s, int n);
 };
 
 struct S_00aff7c0_File
@@ -16854,9 +16886,9 @@ unsigned int S_00aff7c0_File::FUN_00bcdb40(S_00aff7c0_Out* out, unsigned int max
         {
             buf2[idx3] = 0;
             if (outLen7)
-                out->FUN_00402540(buf2);
+                out->BSStringT_OperatorAddAssign(buf2);
             else
-                out->FUN_004019c0(buf2, 0);
+                out->BSStringT_Set(buf2, 0);
             outLen7 += idx3;
             if (!ch_)
                 break;
@@ -16901,7 +16933,7 @@ class FileStream
 // @fnv 0x00afde50
 // pdb: FileFinder::AccessFile | FileFinder.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apName, aeMode
-bool FUN_00bc7f00(const char* name, int mode)
+bool FileFinder_AccessFile(const char* name, int mode)
 {
     if (mode == 0)
     {
@@ -16913,7 +16945,7 @@ bool FUN_00bc7f00(const char* name, int mode)
 }
 
 // @f3 0x00bd8c80
-// Proposed name (inferred, medium confidence): BSWin32GameSound::Stop
+// name: inferred, medium confidence: BSWin32GameSound::Stop
 namespace f3m_00bd8c80 {
 namespace task2514 {
 struct IDSBufStub
@@ -17082,11 +17114,11 @@ struct AudioSoundStub
     int unk224;
     int* pStatus;
 
-    bool FUN_00bd8c80();
+    bool BSWin32GameSound_Stop();
 };
 
 // @fnv 0x00aed4c0
-bool AudioSoundStub::FUN_00bd8c80()
+bool AudioSoundStub::BSWin32GameSound_Stop()
 {
     long hr = 0x80004005;
     if (pBuffer && pAudio198)
@@ -17374,15 +17406,15 @@ typedef NiPointer_audio<NiRefObject_audio> NiRefObjectPtr_audio;
 extern NiPoint3_audio DAT_0108ec68;
 struct FUN_00bd2a30_cls
 {
-    bool FUN_00bd24f0(int m_uiSoundID, int a, int b, int c, NiRefObjectPtr_audio pSceneObject, NiPoint3_audio kPos);
-    void FUN_00bd2a30(int a, float fB, float fC);
+    bool BSAudioManager_ComposeMessage(int m_uiSoundID, int a, int b, int c, NiRefObjectPtr_audio pSceneObject, NiPoint3_audio kPos);
+    void BSAudioManager_SetMinMax(int a, float fB, float fC);
 };
 // @fnv 0x00adba70
 // pdb: BSAudioManager::SetMinMax | BSAudioManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiSoundID, afMin, afMax
-void FUN_00bd2a30_cls::FUN_00bd2a30(int a, float fB, float fC)
+void FUN_00bd2a30_cls::BSAudioManager_SetMinMax(int a, float fB, float fC)
 {
-    FUN_00bd24f0(0x23, a, (unsigned int)(fB * 1000.0), (unsigned int)(fC * 1000.0), 0, DAT_0108ec68);
+    BSAudioManager_ComposeMessage(0x23, a, (unsigned int)(fB * 1000.0), (unsigned int)(fC * 1000.0), 0, DAT_0108ec68);
 }
 }
 
@@ -17505,15 +17537,15 @@ struct FUN_00bc91b0 : FUN_00bcd9b0, ArchiveRef {
     unsigned int unk198;
     ArchiveLock lock;
     virtual ~FUN_00bc91b0();
-    void FUN_00bc8bb0();
-    void FUN_00bc8c10(int);
+    void Archive_DeleteDirectoryStringArray();
+    void Archive_DeleteFilenameStringArray(int);
     void FUN_00bc8ca0();
 };
 // pdb: Archive::~Archive | Archive.obj | fnv360_0822_retail, objrun_prop, medium
 FUN_00bc91b0::~FUN_00bc91b0()
 {
-    FUN_00bc8bb0();
-    FUN_00bc8c10(0);
+    Archive_DeleteDirectoryStringArray();
+    Archive_DeleteFilenameStringArray(0);
     FUN_00bc8ca0();
 }
 }
@@ -17524,7 +17556,7 @@ namespace f3m_00bca340 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 namespace task2550 {
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct Ref {virtual ~Ref();virtual void DeleteThis();long count;void DecRefCount(){if(!InterlockedDecrement(&count))DeleteThis();} void IncRefCount(){InterlockedIncrement(&count);}};
 struct Archive {
 unsigned unk000;
@@ -17616,7 +17648,7 @@ unsigned unk154;
 Ref ref;void DecRefCount(){ref.DecRefCount();}void IncRefCount(){ref.IncRefCount();}
 };
 struct ArcPtr {Archive* object; ArcPtr(Archive*p):object(p){if(object)object->IncRefCount();} ~ArcPtr(){if(object)object->DecRefCount();} ArcPtr& operator=(const ArcPtr&p){if(object!=p.object){if(object)object->DecRefCount();object=p.object;if(object)object->IncRefCount();}return *this;} };
-struct FUN_00bc9050 {ArcPtr item; FUN_00bc9050* next; ~FUN_00bc9050(); static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);} void FUN_00bca340();};
+struct FUN_00bc9050 {ArcPtr item; FUN_00bc9050* next; ~FUN_00bc9050(); static void operator delete(void*p){DAT_01090a78.MemoryManager_Deallocate(p);} void FUN_00bca340();};
 // pdb: BSSimpleList<NiPointer<Archive> >::RemoveAll | Archive.obj | fnv360_0822_retail, call_seq, low
 void FUN_00bc9050::FUN_00bca340(){while(next){FUN_00bc9050* p=next->next;next->next=0;delete next;next=p;}item=ArcPtr(0);}
 }
@@ -17702,7 +17734,7 @@ struct PosGen : Random {
  float xi; float* sx; float* values; bool notReady;
  PosGen() { notReady=true; xi=0.0f; sx=0; values=0; }
  virtual ~PosGen();
- void FUN_00bc7380(bool);
+ void PosGen_Build(bool);
 };
 struct SymGen : PosGen { virtual ~SymGen(); };
 struct FUN_00bc7710 : SymGen {
@@ -17713,7 +17745,7 @@ struct FUN_00bc7710 : SymGen {
 // pdb: Normal::Normal | RobertDavies_Random.obj | fnv360_0822_retail, caller_sim, medium
 FUN_00bc7710::FUN_00bc7710() {
   if(DAT_011785cc) { notReady=false; xi=DAT_011785c8; sx=DAT_011783b8; values=DAT_011783bc; }
-  else { FUN_00bc7380(true); DAT_011785c8=xi; DAT_011783b8=sx; DAT_011783bc=values; }
+  else { PosGen_Build(true); DAT_011785c8=xi; DAT_011783b8=sx; DAT_011783bc=values; }
   ++DAT_011785cc;
  }
 
@@ -17731,12 +17763,12 @@ struct FUN_00bbd270 {
     ~FUN_00bbd270() { FUN_00c24b70(); }
 };
 struct SplinePointVector {
-    void FUN_00bc32c0(unsigned int,FUN_00bbd270);
+    void std_vector_resize_2(unsigned int,FUN_00bbd270);
     void FUN_00bc3920(unsigned int n);
 };
 // pdb: std::vector<CVec,std::allocator<CVec> >::resize | IdvSpline.obj | fnv360_0721_beta, objrun_prop, low
 // pdb params: _Newsize
-void SplinePointVector::FUN_00bc3920(unsigned int n) { FUN_00bc32c0(n,FUN_00bbd270()); }
+void SplinePointVector::FUN_00bc3920(unsigned int n) { std_vector_resize_2(n,FUN_00bbd270()); }
 }
 }   // namespace f3m_00bc3920
 
@@ -17744,7 +17776,7 @@ void SplinePointVector::FUN_00bc3920(unsigned int n) { FUN_00bc32c0(n,FUN_00bbd2
 #include <stdio.h>
 extern "C" int __cdecl _fclose_nolock(FILE*);
 namespace Worker2563 {
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct FUN_0089eec0 {
     virtual ~FUN_0089eec0();
@@ -17773,7 +17805,7 @@ struct FUN_0089eec0 {
     unsigned int unk68;
     unsigned int unk6c;
     unsigned int unk70;
-    bool FUN_0089edd0();
+    bool NiFile_Flush();
 };
 struct FUN_00bcd9b0 : FUN_0089eec0 {
     unsigned int unk074;
@@ -17836,11 +17868,11 @@ struct FUN_00bcd9b0 : FUN_0089eec0 {
     virtual ~FUN_00bcd9b0();
     void Close() {
         if(good && file) {
-            FUN_0089edd0();
+            NiFile_Flush();
             _fclose_nolock(file);
         }
         void* memory=buffer;
-        DAT_01090a78.FUN_0086ba60(memory);
+        DAT_01090a78.MemoryManager_Deallocate(memory);
         buffer=0;
         file=0;
     }
@@ -17871,11 +17903,11 @@ void AudioPathFixer::FUN_00bd8000(char* name)
 
 // @f3 0x00bcf850
 namespace f3m_00bcf850 {
-struct Audio2586 { void FUN_00bd24f0(int,int,int,int,AFRefHandle,AFEventTriple); };
-Audio2586* __cdecl FUN_00bd6800();
+struct Audio2586 { void BSAudioManager_ComposeMessage(int,int,int,int,AFRefHandle,AFEventTriple); };
+Audio2586* __cdecl BSAudioManager_QInstance();
 // pdb: BSAudio::EnterDialogue | BSAudio.obj | fnv360_0822_retail, call_gap, low
 void FUN_00bcf850() {
- FUN_00bd6800()->FUN_00bd24f0(13,1,0,0,AFRefHandle(0),DAT_0108ec68);
+ BSAudioManager_QInstance()->BSAudioManager_ComposeMessage(13,1,0,0,AFRefHandle(0),DAT_0108ec68);
 }
 }   // namespace f3m_00bcf850
 
@@ -17944,13 +17976,13 @@ void AudioManagerD570::FUN_00bd40e0(const char* pcName, unsigned int uiFlags)
 }
 
 // @f3 0x00bc2870
-// Proposed name (inferred, medium confidence): std::_Tree::_Lbound
+// name: inferred, medium confidence: std::_Tree::_Lbound
 #include <map>
 #include <string>
 namespace f3m_00bc2870 {
 namespace task2570 {
-struct StringMap:std::map<std::string,void*>{_Nodeptr FUN_00bc2870(const key_type&) const;};
-StringMap::_Nodeptr StringMap::FUN_00bc2870(const key_type& key)const{_Nodeptr p=_Root();_Nodeptr where=_Myhead;while(!_Isnil(p)){if(this->comp(_Key(p),key))p=_Right(p);else{where=p;p=_Left(p);}}return where;}
+struct StringMap:std::map<std::string,void*>{_Nodeptr std__Tree__Lbound(const key_type&) const;};
+StringMap::_Nodeptr StringMap::std__Tree__Lbound(const key_type& key)const{_Nodeptr p=_Root();_Nodeptr where=_Myhead;while(!_Isnil(p)){if(this->comp(_Key(p),key))p=_Right(p);else{where=p;p=_Left(p);}}return where;}
 }
 
 }   // namespace f3m_00bc2870
@@ -18192,18 +18224,18 @@ typedef NiPointer_audio<NiRefObject_audio> NiRefObjectPtr_audio;
 extern NiPoint3_audio DAT_0108ec68;
 struct AudioMgr_ad8650
 {
-    bool FUN_00bd24f0(int m_uiSoundID, int a, int b, int c, NiRefObjectPtr_audio pSceneObject, NiPoint3_audio kPos);
+    bool BSAudioManager_ComposeMessage(int m_uiSoundID, int a, int b, int c, NiRefObjectPtr_audio pSceneObject, NiPoint3_audio kPos);
 };
-AudioMgr_ad8650* __cdecl FUN_00bd6800();
+AudioMgr_ad8650* __cdecl BSAudioManager_QInstance();
 struct FUN_00bcf8e0_cls
 {
-    void FUN_00bcf8e0();
+    void BSAudio_ExitDialogue();
 };
 // @fnv 0x00ad8650
 // pdb: BSAudio::ExitDialogue | BSAudio.obj | fnv360_0822_retail, call_seq, medium
-void FUN_00bcf8e0_cls::FUN_00bcf8e0()
+void FUN_00bcf8e0_cls::BSAudio_ExitDialogue()
 {
-    FUN_00bd6800()->FUN_00bd24f0(0xd, 0, 0, 0, 0, DAT_0108ec68);
+    BSAudioManager_QInstance()->BSAudioManager_ComposeMessage(0xd, 0, 0, 0, 0, DAT_0108ec68);
 }
 
 }
@@ -18361,18 +18393,18 @@ void Manager::FUN_00bcedb0(){ unsigned i;stopping=1;if(ready){for(i=0;i<count;++
 extern __declspec(thread) int DAT_0117c298;
 namespace f3m_00bd0030 {
 struct AudioManager2582 { void FUN_00bd32e0(char*, unsigned, void*); };
-AudioManager2582& __cdecl FUN_00bd6800();
+AudioManager2582& __cdecl BSAudioManager_QInstance();
 struct AudioScope2582 {
  int old;
  AudioScope2582(int value) { old=DAT_0117c298; DAT_0117c298=value; }
  ~AudioScope2582() { DAT_0117c298=old; }
 };
-struct Audio2582 { void FUN_00bd0030(char*,unsigned,void*); };
+struct Audio2582 { void BSAudio_Precache_3(char*,unsigned,void*); };
 // pdb: BSAudio::Precache | BSAudio.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apFilenameToCache, aiFlags, apSettingsContext
-void Audio2582::FUN_00bd0030(char* name,unsigned flags,void* param) {
+void Audio2582::BSAudio_Precache_3(char* name,unsigned flags,void* param) {
  AudioScope2582 scope(11);
- FUN_00bd6800().FUN_00bd32e0(name,flags,param);
+ BSAudioManager_QInstance().FUN_00bd32e0(name,flags,param);
 }
 }   // namespace f3m_00bd0030
 
@@ -18583,9 +18615,9 @@ unsigned unk294;
 unsigned context;};
 __declspec(thread) ThreadData threadData;
 struct ScopedContext {unsigned previous;ScopedContext(unsigned v){previous=threadData.context;threadData.context=v;}~ScopedContext(){threadData.context=previous;}};
-struct AudioManager {void FUN_00bd40e0(char*,unsigned);};AudioManager* __cdecl FUN_00bd6800();
+struct AudioManager {void FUN_00bd40e0(char*,unsigned);};AudioManager* __cdecl BSAudioManager_QInstance();
 // pdb: BSAudio::Precache | BSAudio.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_seq), high
-struct Audio {void BSAudio_Precache(char*,unsigned);};void Audio::BSAudio_Precache(char* file,unsigned size){ScopedContext ctx(11);FUN_00bd6800()->FUN_00bd40e0(file,size);}
+struct Audio {void BSAudio_Precache(char*,unsigned);};void Audio::BSAudio_Precache(char* file,unsigned size){ScopedContext ctx(11);BSAudioManager_QInstance()->FUN_00bd40e0(file,size);}
 }
 }   // namespace f3m_00bcff30
 
@@ -18606,7 +18638,7 @@ inline float Raw() {
 }
 // pdb: Random::SetLong | RobertDavies_Random.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: s
-void FUN_00bc6ee0(long seed) {
+void Random_SetLong(long seed) {
     int i;
     DAT_011785c0=(double)seed;
     for(i=0;i<128;++i) DAT_011783c0[i]=Raw();
@@ -18619,19 +18651,19 @@ extern "C" __declspec(thread) int tls_memContext;
 namespace f3m_00bcfe20 {
 namespace task2606 {
 struct Guard {int saved; __forceinline Guard(int n){saved=tls_memContext;tls_memContext=n;} __forceinline ~Guard(){tls_memContext=saved;}};
-struct Manager {void FUN_00bd71f0(bool);};
-Manager& __cdecl FUN_00bd6800();
+struct Manager {void BSAudioManager_Update(bool);};
+Manager& __cdecl BSAudioManager_QInstance();
 struct Audio {void FUN_00bcfe20(bool);};
 // pdb: BSAudio::Update | BSAudio.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: BSSoundCategoryHandle::Pause)
 // pdb params: abPlayGameWorldSounds
-void Audio::FUN_00bcfe20(bool flag){Guard guard(11); FUN_00bd6800().FUN_00bd71f0(flag);}
+void Audio::FUN_00bcfe20(bool flag){Guard guard(11); BSAudioManager_QInstance().BSAudioManager_Update(flag);}
 }
 }   // namespace f3m_00bcfe20
 
 // @f3 0x00bd7f80
-// Proposed name (inferred, medium confidence): BSWin32Audio::CreateGameSound
+// name: inferred, medium confidence: BSWin32Audio::CreateGameSound
 namespace task2621 {
-struct Heap {void* FUN_0086b930(unsigned int);};
+struct Heap {void* MemoryManager_Allocate(unsigned int);};
 extern Heap DAT_01090a78;
 struct FUN_00bd88d0 {
 unsigned int unk000;
@@ -18775,13 +18807,13 @@ unsigned int unk224;
 unsigned int unk228;
 unsigned int unk22c;
 FUN_00bd88d0(unsigned int);
-static void* operator new(unsigned int size) {return DAT_01090a78.FUN_0086b930(size);}
+static void* operator new(unsigned int size) {return DAT_01090a78.MemoryManager_Allocate(size);}
 };
-FUN_00bd88d0* __stdcall FUN_00bd7f80(unsigned int value) {return new FUN_00bd88d0(value);}
+FUN_00bd88d0* __stdcall BSWin32Audio_CreateGameSound(unsigned int value) {return new FUN_00bd88d0(value);}
 }
 
 // @f3 0x00bdc160
-// Proposed name (inferred, medium confidence): VorbisSeekCallback
+// name: inferred, medium confidence: VorbisSeekCallback
 namespace f3m_00bdc160 {
 namespace f3m_00bdc220 {
 namespace MatchBdc220 {
@@ -18802,7 +18834,7 @@ inline void SeekTargetBdc160::vf0C() {}
 inline void SeekTargetBdc160::vf10() {}
 inline int SeekTargetBdc160::vf14(int position, int mode) { return 0; }
 
-int __cdecl FUN_00bdc160(void* object, __int64 offset, int mode) {
+int __cdecl VorbisSeekCallback(void* object, __int64 offset, int mode) {
     if (!object)
         return -1;
 
@@ -18819,7 +18851,7 @@ int __cdecl FUN_00bdc160(void* object, __int64 offset, int mode) {
 extern __declspec(thread) int DAT_0117c298;
 namespace f3m_00bcfea0 {
 struct AudioManager2588 { void FUN_00bd0550(float, unsigned); };
-AudioManager2588& __cdecl FUN_00bd6800();
+AudioManager2588& __cdecl BSAudioManager_QInstance();
 struct AudioScope2588 {
  int old;
  AudioScope2588(int value) { old=DAT_0117c298; DAT_0117c298=value; }
@@ -18828,11 +18860,12 @@ struct AudioScope2588 {
 struct Audio2588 { void FUN_00bcfea0(float,unsigned); };
 void Audio2588::FUN_00bcfea0(float value,unsigned flags) {
  AudioScope2588 scope(11);
- FUN_00bd6800().FUN_00bd0550(value,flags);
+ BSAudioManager_QInstance().FUN_00bd0550(value,flags);
 }
 }   // namespace f3m_00bcfea0
 
 // @f3 0x00bcd600
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bcd600 {
 namespace task2612 {
 struct Reader {
@@ -18853,12 +18886,12 @@ virtual void vf34();
 virtual void vf38();
 virtual void vf3c();
 virtual unsigned Read(void*,unsigned);
-unsigned FUN_00bcd600(char*,unsigned,unsigned short);
+unsigned BSFile_GetLine(char*,unsigned,unsigned short);
 };
 // @fnv 0x00affc90
 // pdb: BSFile::GetLine | BSFile.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: pBuffer, uiMaxBytes, cMark
-unsigned int Reader::FUN_00bcd600(char* pBuffer, unsigned int maxLen, unsigned short usTerminator)
+unsigned int Reader::BSFile_GetLine(char* pBuffer, unsigned int maxLen, unsigned short usTerminator)
 {
     unsigned int ibytesRead;
     unsigned int itotal;
@@ -19081,19 +19114,19 @@ void __cdecl BSAudio_QCreate() {static FUN_00bd7d70 obj; DAT_011790c8=&obj;}
 // @f3 0x00bcffb0
 extern __declspec(thread) int DAT_0117c298;
 namespace f3m_00bcffb0 {
-struct AudioManager2594 { void FUN_00bd4170(char*, unsigned); };
-AudioManager2594& __cdecl FUN_00bd6800();
+struct AudioManager2594 { void BSAudioManager_Precache(char*, unsigned); };
+AudioManager2594& __cdecl BSAudioManager_QInstance();
 struct AudioScope2594 {
  int old;
  AudioScope2594(int value) { old=DAT_0117c298; DAT_0117c298=value; }
  ~AudioScope2594() { DAT_0117c298=old; }
 };
-struct Audio2594 { void FUN_00bcffb0(char*,unsigned); };
+struct Audio2594 { void BSAudio_Precache_2(char*,unsigned); };
 // pdb: BSAudio::Precache | BSAudio.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiFormID, aiFlags
-void Audio2594::FUN_00bcffb0(char* value,unsigned flags) {
+void Audio2594::BSAudio_Precache_2(char* value,unsigned flags) {
  AudioScope2594 scope(11);
- FUN_00bd6800().FUN_00bd4170(value,flags);
+ BSAudioManager_QInstance().BSAudioManager_Precache(value,flags);
 }
 }   // namespace f3m_00bcffb0
 
@@ -19208,14 +19241,14 @@ template <class T> struct NiPtr_af5480
 
 struct MemoryManager_af5480
 {
-    void* FUN_0086b930(unsigned int uiSize);
+    void* MemoryManager_Allocate(unsigned int uiSize);
 };
 
 extern MemoryManager_af5480 DAT_01090a78;
 
 struct NP_af5480
 {
-    NP_af5480* FUN_00bc9000(NP_af5480* pkOther);
+    NP_af5480* NiPointer_OperatorAssign(NP_af5480* pkOther);
 };
 
 struct LNode_af5480
@@ -19237,7 +19270,7 @@ void LNode_af5480::FUN_00bca3e0(NiPtr_af5480<Archive>& sp)
             pNode = pNode->m_pNext;
         if (pNode->m_pObject)
         {
-            LNode_af5480* pNew = (LNode_af5480*)DAT_01090a78.FUN_0086b930(8);
+            LNode_af5480* pNew = (LNode_af5480*)DAT_01090a78.MemoryManager_Allocate(8);
             LNode_af5480* pInsert;
             if (pNew)
             {
@@ -19258,7 +19291,7 @@ void LNode_af5480::FUN_00bca3e0(NiPtr_af5480<Archive>& sp)
         {
             NP_af5480* pOther = (NP_af5480*)pNode;
             NP_af5480* pSp = (NP_af5480*)&sp;
-            pOther->FUN_00bc9000(pSp);
+            pOther->NiPointer_OperatorAssign(pSp);
         }
     }
 }
@@ -19353,7 +19386,7 @@ FUN_00bd39d0(); void FUN_00bd1ff0();
 ~FUN_00bd39d0() {FUN_00bd1ff0();}
 };
 // pdb: BSAudioManager::QInstance | BSAudioManager.obj | fnv360_0822_retail, call_seq, medium
-FUN_00bd39d0* FUN_00bd6800() { static FUN_00bd39d0 instance; return &instance; }
+FUN_00bd39d0* BSAudioManager_QInstance() { static FUN_00bd39d0 instance; return &instance; }
 }
 }   // namespace f3m_00bd6800
 
@@ -19478,7 +19511,7 @@ return found;
 }   // namespace f3m_00bce6e0
 
 // @f3 0x00bcf440
-// Proposed name (inferred, medium confidence): BSWin32TaskletGroupData::~BSWin32TaskletGroupData
+// name: inferred, medium confidence: BSWin32TaskletGroupData::~BSWin32TaskletGroupData
 #include <windows.h>
 namespace f3m_00bcf440 {
 struct ThreadBaseE8
@@ -19643,14 +19676,14 @@ struct SoundRef2613 {
  operator SoundObject2613*() const { return object; }
  ~SoundRef2613() { if(object) object->DecRefCount(); }
 };
-void __cdecl FUN_00aaace0(SoundObject2613*);
+void __cdecl NiObjectGarbage_Add(SoundObject2613*);
 struct FUN_00bd1420 {
  unsigned field00,field04,field08,field0c;
  SoundRef2613 object;
  ~FUN_00bd1420();
 };
 // pdb: BSSoundMessage::~BSSoundMessage | BSAudioManager.obj | fnv360_0822_retail, call_gap, low
-FUN_00bd1420::~FUN_00bd1420() { if(object) FUN_00aaace0(object); }
+FUN_00bd1420::~FUN_00bd1420() { if(object) NiObjectGarbage_Add(object); }
 }   // namespace f3m_00bd1420
 
 // @f3 0x00bceea0
@@ -19667,7 +19700,7 @@ char Owner::FUN_00bceea0(Object* obj){unsigned char flag;EnterCriticalSection(&o
 // @f3 0x00bc8ca0
 namespace f3m_00bc8ca0 {
 namespace f3_2646 {
-struct MemoryManager { void FUN_0086ba60(void*); }; extern MemoryManager DAT_01090a78;
+struct MemoryManager { void MemoryManager_Deallocate(void*); }; extern MemoryManager DAT_01090a78;
 struct Entry { unsigned int a,b,c; void* mem; };
 struct Archive {
 unsigned int unk000;
@@ -19798,10 +19831,10 @@ void Archive::FUN_00bc8ca0()
             for (p = 0; p < GetCount(); p++)
             {
                 i = entries[p].mem;
-                DAT_01090a78.FUN_0086ba60(i);
+                DAT_01090a78.MemoryManager_Deallocate(i);
             }
             pEntries = entries;
-            DAT_01090a78.FUN_0086ba60(pEntries);
+            DAT_01090a78.MemoryManager_Deallocate(pEntries);
         }
         entries = 0;
     }
@@ -19874,7 +19907,7 @@ void FUN_00bc2640();
 namespace task2661 {
 struct MemMgrSP
 {
-    void* __thiscall FUN_0086b930(unsigned int uiSize);
+    void* __thiscall MemoryManager_Allocate(unsigned int uiSize);
 };
 extern MemMgrSP DAT_01090a78;
 
@@ -19906,7 +19939,7 @@ struct BSSearchPathSP : FUN_0089fc80
     int m_1f0, m_1f4, m_1f8, m_1fc, m_200, m_204, m_208, m_20c;
     static void* operator new(unsigned int uiSize)
     {
-        return DAT_01090a78.FUN_0086b930(uiSize);
+        return DAT_01090a78.MemoryManager_Allocate(uiSize);
     }
 };
 
@@ -19961,7 +19994,7 @@ template <class T> struct NiPointer_audio
 typedef NiPointer_audio<NiRefObject_audio> NiRefObjectPtr_audio;
 struct FUN_00bd3020_cls
 {
-    bool FUN_00bd24f0(int m_uiSoundID, int a, int b, int c, NiRefObjectPtr_audio pSceneObject, NiPoint3_audio kPos);
+    bool BSAudioManager_ComposeMessage(int m_uiSoundID, int a, int b, int c, NiRefObjectPtr_audio pSceneObject, NiPoint3_audio kPos);
     void FUN_00bd3020(int a, int b, unsigned int c);
 };
 // @fnv 0x00adc560
@@ -19969,7 +20002,7 @@ struct FUN_00bd3020_cls
 // pdb params: aiID, aiMilliseconds, aiFollowUpAction
 void FUN_00bd3020_cls::FUN_00bd3020(int a, int b, unsigned int c)
 {
-    FUN_00bd24f0(9, a, 0, b, 0, NiPoint3_audio((float)c, 0.0f, 0.0f));
+    BSAudioManager_ComposeMessage(9, a, 0, b, 0, NiPoint3_audio((float)c, 0.0f, 0.0f));
 }
 
 
@@ -20102,7 +20135,7 @@ FUN_00bce590::FUN_00bce590()
 
 // @f3 0x00bcd6e0
 namespace task2660 {
-struct Heap {void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*);};
+struct Heap {void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
 struct VTableV18_b7074
 {
@@ -20127,12 +20160,12 @@ struct VTableV18_b7074
 };
 
 void __cdecl FUN_00bffa60(void* p, unsigned int a, unsigned int b);
-int __cdecl FUN_0089f580(void*, unsigned int, void*, void*);
+int __cdecl NiBinaryStream_DoByteSwap(void*, unsigned int, void*, void*);
 
 // @fnv 0x00affa60
 // pdb: BSFile::WrSwap | BSFile.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apThis, apBuffer, aiBytes, apComponentSizes, aiNumComponents
-int __cdecl FUN_00bcd6e0(VTableV18_b7074* self, unsigned int a1, unsigned int auiSize, void* apExtra, void* a4)
+int __cdecl BSFile_WrSwap(VTableV18_b7074* self, unsigned int a1, unsigned int auiSize, void* apExtra, void* a4)
 {
     if (auiSize <= 0)
     {
@@ -20141,18 +20174,18 @@ int __cdecl FUN_00bcd6e0(VTableV18_b7074* self, unsigned int a1, unsigned int au
     void* p;
     int kRet;
     {
-        void* tmp = DAT_01090a78.FUN_0086b930(auiSize);
+        void* tmp = DAT_01090a78.MemoryManager_Allocate(auiSize);
         p = tmp;
     }
     FUN_00bffa60(p, a1, auiSize);
     if (apExtra != 0)
     {
-        FUN_0089f580(p, auiSize, apExtra, a4);
+        NiBinaryStream_DoByteSwap(p, auiSize, apExtra, a4);
     }
     kRet = self->v18(p, auiSize);
     {
         void* tmp2 = p;
-        DAT_01090a78.FUN_0086ba60(tmp2);
+        DAT_01090a78.MemoryManager_Deallocate(tmp2);
     }
     return kRet;
 }
@@ -20204,10 +20237,10 @@ template <class T> struct NiPointer_audio
     T* m_pObject;
 };
 typedef NiPointer_audio<NiRefObject_audio> NiRefObjectPtr_audio;
-struct Audio{bool FUN_00bd24f0(int,int,int,int,NiRefObjectPtr_audio,NiPoint3_audio);bool FUN_00bd2970(int,float,float,float);};
+struct Audio{bool BSAudioManager_ComposeMessage(int,int,int,int,NiRefObjectPtr_audio,NiPoint3_audio);bool FUN_00bd2970(int,float,float,float);};
 // pdb: BSAudioManager::SetPosition | BSAudioManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiSoundID, afX, afY, afZ
-bool Audio::FUN_00bd2970(int id,float x,float y,float z){NiPoint3_audio p;p.x=x;p.y=y;p.z=z;FUN_00bd24f0(0x1e,id,0,0,NiRefObjectPtr_audio(0),p);return false;}
+bool Audio::FUN_00bd2970(int id,float x,float y,float z){NiPoint3_audio p;p.x=x;p.y=y;p.z=z;BSAudioManager_ComposeMessage(0x1e,id,0,0,NiRefObjectPtr_audio(0),p);return false;}
 }
 }   // namespace f3m_00bd2970
 
@@ -20269,16 +20302,16 @@ template <class T> class NiPointer2684
 };
 struct AudioManagerTarget
 {
-    void FUN_00bd24f0(int, unsigned int, int, unsigned int, NiPointer2684<NiAVObject2684>, NiPoint32684);
-    bool FUN_00bd29d0(unsigned int id, float x, float y, float z);
+    void BSAudioManager_ComposeMessage(int, unsigned int, int, unsigned int, NiPointer2684<NiAVObject2684>, NiPoint32684);
+    bool BSAudioManager_SetBeamEnd(unsigned int id, float x, float y, float z);
 };
 // @fnv 0x00adb9f0
 // pdb: BSAudioManager::SetBeamEnd | BSAudioManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiSoundID, afX, afY, afZ
-bool AudioManagerTarget::FUN_00bd29d0(unsigned int id, float x, float y, float z)
+bool AudioManagerTarget::BSAudioManager_SetBeamEnd(unsigned int id, float x, float y, float z)
 {
     NiPoint32684 position(x, y, z);
-    FUN_00bd24f0(31, id, 0, 0, NiPointer2684<NiAVObject2684>(), position);
+    BSAudioManager_ComposeMessage(31, id, 0, 0, NiPointer2684<NiAVObject2684>(), position);
     return false;
 }
 }   // namespace f3m_00bd29d0
@@ -20318,15 +20351,15 @@ typedef NiPointer_audio<NiRefObject_audio> NiRefObjectPtr_audio;
 extern NiPoint3_audio DAT_0108ec68;
 struct FUN_00bd2de0_cls
 {
-    bool FUN_00bd24f0(int m_uiSoundID, int a, int b, int c, NiRefObjectPtr_audio pSceneObject, NiPoint3_audio kPos);
-    bool FUN_00bd2de0(int a, float fSeconds);
+    bool BSAudioManager_ComposeMessage(int m_uiSoundID, int a, int b, int c, NiRefObjectPtr_audio pSceneObject, NiPoint3_audio kPos);
+    bool BSAudioManager_SetVolume(int a, float fSeconds);
 };
 // @fnv 0x00adc0d0
 // pdb: BSAudioManager::SetVolume | BSAudioManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiSoundID, afNewVolume
-bool FUN_00bd2de0_cls::FUN_00bd2de0(int a, float fSeconds)
+bool FUN_00bd2de0_cls::BSAudioManager_SetVolume(int a, float fSeconds)
 {
-    FUN_00bd24f0(0x10, a, (int)(fSeconds * 1000.0), 0, 0, DAT_0108ec68);
+    BSAudioManager_ComposeMessage(0x10, a, (int)(fSeconds * 1000.0), 0, 0, DAT_0108ec68);
     return true;
 }
 }  // namespace f3_2696
@@ -20340,10 +20373,10 @@ struct Element {
  int unk00,unk04,unk08,unk0c,unk10,unk14,unk18;
  int unk1c,unk20,unk24,unk28,unk2c,unk30;
 };
-Element* __cdecl FUN_00bdc760(Element*,Element*,Element*,ForwardTag,NonscalarTag,RangeTag);
+Element* __cdecl std__Copy_backward_opt_2(Element*,Element*,Element*,ForwardTag,NonscalarTag,RangeTag);
 Element* __cdecl FUN_00bdc960(Element* first,Element* last,Element* dest,RandomTag,NonscalarTag,RangeTag) {
  Element* result=dest-(last-first);
- FUN_00bdc760(first,last,dest,ForwardTag(),NonscalarTag(),RangeTag());
+ std__Copy_backward_opt_2(first,last,dest,ForwardTag(),NonscalarTag(),RangeTag());
  return result;
 }
 }
@@ -20513,37 +20546,38 @@ template <class T> class NiPointer2695
 };
 extern NiPoint32695 DAT_0108ec68;
 struct AudioManagerTarget {
- void FUN_00bd24f0(int, unsigned int, int, unsigned int, NiPointer2695<NiAVObject2695>, NiPoint32695);
- bool FUN_00bd28c0(unsigned int id, float seconds);
+ void BSAudioManager_ComposeMessage(int, unsigned int, int, unsigned int, NiPointer2695<NiAVObject2695>, NiPoint32695);
+ bool BSAudioManager_SetModFrequency(unsigned int id, float seconds);
 };
 // pdb: BSAudioManager::SetModFrequency | BSAudioManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiSoundID, afNewFrequency
-bool AudioManagerTarget::FUN_00bd28c0(unsigned int id, float seconds) {
- FUN_00bd24f0(19,id,static_cast<int>(seconds * 1000.0),0,NiPointer2695<NiAVObject2695>(),DAT_0108ec68);
+bool AudioManagerTarget::BSAudioManager_SetModFrequency(unsigned int id, float seconds) {
+ BSAudioManager_ComposeMessage(19,id,static_cast<int>(seconds * 1000.0),0,NiPointer2695<NiAVObject2695>(),DAT_0108ec68);
  return false;
 }
 
 }
 
 // @f3 0x00bd1f10
+// name: medium confidence, the symbol link and a separate reading agree
 #include <windows.h>
 namespace f3m_00bd1f10 {
 namespace f3_2716 {
-struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
+struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78;
 struct SoundMessageRecord {
 unsigned int unk00,unk04,unk08; SoundMessageRecord* pNext;
 void FUN_00bd1420();
 ~SoundMessageRecord() { FUN_00bd1420(); }
-static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct Stack {
 unsigned int iCount; bool m_bBottomless; SoundMessageRecord* pTop; unsigned int m_uiStackLimit;
 void PushOne(SoundMessageRecord* p) { SoundMessageRecord* top=pTop; p->pNext=top; pTop=p; iCount=iCount+1; }
-void FUN_00bd1f10(SoundMessageRecord*);
+void AudioMessageStack_Push(SoundMessageRecord*);
 };
 // pdb: AudioMessageStack::Push | BSAudioManager.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apMsg
-void Stack::FUN_00bd1f10(SoundMessageRecord* record) {
+void Stack::AudioMessageStack_Push(SoundMessageRecord* record) {
 if(record) {
 if(m_bBottomless && iCount>0x200) {
 if((unsigned int)(GetTickCount()-m_uiStackLimit)>1000) { delete record; return; }
@@ -20583,6 +20617,7 @@ void Tree::FUN_00bc2eb0(Node* root) {
 }   // namespace f3m_00bc2eb0
 
 // @f3 0x00bd3240
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3_2722 {
 extern long(__stdcall* DAT_00fdf1c0)(long*);
 
@@ -20626,19 +20661,19 @@ extern S_adcb20_Point3 DAT_0108ec68;
 
 struct S_adcb20
 {
-    void FUN_00bd24f0(int a1, int a2, int a3, int a4, S_adcb20_Ptr a5, S_adcb20_Point3 a6);
-    void FUN_00bd3240(int a1, bool a2);
+    void BSAudioManager_ComposeMessage(int a1, int a2, int a3, int a4, S_adcb20_Ptr a5, S_adcb20_Point3 a6);
+    void BSAudioManager_UnPauseAllOfType(int a1, bool a2);
 };
 
 // @fnv 0x00adcb20
 // pdb: BSAudioManager::UnPauseAllOfType | BSAudioManager.obj | fnv360_0822_retail, call_seq, low
 // pdb params: aiType, abExactMatch
-void S_adcb20::FUN_00bd3240(int a1, bool a2)
+void S_adcb20::BSAudioManager_UnPauseAllOfType(int a1, bool a2)
 {
     if (a2)
-        FUN_00bd24f0(0x1d, 0, a1, 0, S_adcb20_Ptr(0), DAT_0108ec68);
+        BSAudioManager_ComposeMessage(0x1d, 0, a1, 0, S_adcb20_Ptr(0), DAT_0108ec68);
     else
-        FUN_00bd24f0(0x1b, 0, a1, 0, S_adcb20_Ptr(0), DAT_0108ec68);
+        BSAudioManager_ComposeMessage(0x1b, 0, a1, 0, S_adcb20_Ptr(0), DAT_0108ec68);
 }
 }  // namespace f3_2722
 
@@ -20817,22 +20852,22 @@ unsigned int unk12c;
 unsigned int unk130;
 unsigned int unk134;
 unsigned char unk138, state;
-void FUN_00bd24f0(int,int,int,int,S_adcb20_Ptr,S_adcb20_Point3);
-void FUN_00bd36d0(unsigned char);
+void BSAudioManager_ComposeMessage(int,int,int,int,S_adcb20_Ptr,S_adcb20_Point3);
+void BSAudioManager_SetListenerUnderwater(unsigned char);
 };
 // pdb: BSAudioManager::SetListenerUnderwater | BSAudioManager.obj | fnv360_0721_beta, objrun, medium
 // pdb params: abIsUnderwater
-void Owner::FUN_00bd36d0(unsigned char value) {
+void Owner::BSAudioManager_SetListenerUnderwater(unsigned char value) {
 if(value != state) {
 state=value;
-FUN_00bd24f0(0x37,0,0,0,S_adcb20_Ptr(0),DAT_0108ec68);
+BSAudioManager_ComposeMessage(0x37,0,0,0,S_adcb20_Ptr(0),DAT_0108ec68);
 }
 }
 }
 
 // @f3 0x00bc8bb0
 namespace owned2713 {
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct Owned {
  int unk000;
@@ -20946,13 +20981,13 @@ struct Owned {
  int unk1B0;
  unsigned char flags;
  void *names,*extra;
- void FUN_00bc8bb0();
+ void Archive_DeleteDirectoryStringArray();
 };
 // pdb: Archive::DeleteDirectoryStringArray | Archive.obj | fnv360_0721_beta, objrun, medium
-void Owned::FUN_00bc8bb0() {
+void Owned::Archive_DeleteDirectoryStringArray() {
  if(!(flags&4)) {
-  if(names) DAT_01090a78.FUN_0086ba60(names);
-  if(extra) DAT_01090a78.FUN_0086ba60(extra);
+  if(names) DAT_01090a78.MemoryManager_Deallocate(names);
+  if(extra) DAT_01090a78.MemoryManager_Deallocate(extra);
   names=0; extra=0;
  }
  flags &= ~0x10;
@@ -20960,15 +20995,16 @@ void Owned::FUN_00bc8bb0() {
 }
 
 // @f3 0x00bc2700
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string>
 namespace f3m_00bc2700 {
 namespace task2715 {
 struct NodeB {NodeB* f0; NodeB* f4; NodeB* f8; std::string key; float value; char color; char isnil;};
-struct Owner {void* container; NodeB* head; unsigned int count; void FUN_00bc2700(NodeB*);};
+struct Owner {void* container; NodeB* head; unsigned int count; void std__Tree__Rrotate(NodeB*);};
 // @fnv 0x00b3b280
 // pdb: std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CIdvBezierSpline *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CIdvBezierSpline *> >,0> >::_Rrotate | IdvSpline.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: _Wherenode
-void Owner::FUN_00bc2700(NodeB* pNode)
+void Owner::std__Tree__Rrotate(NodeB* pNode)
 {
     NodeB* pOld = pNode->f0;
     NodeB* pPrev;
@@ -20996,13 +21032,14 @@ void Owner::FUN_00bc2700(NodeB* pNode)
 }   // namespace f3m_00bc2700
 
 // @f3 0x00bd31f0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bd31f0 {
-struct Audio2721 {void FUN_00bd24f0(int,int,int,int,AFRefHandle,AFEventTriple); void FUN_00bd31f0(int,bool);};
+struct Audio2721 {void BSAudioManager_ComposeMessage(int,int,int,int,AFRefHandle,AFEventTriple); void BSAudioManager_PauseAllOfType(int,bool);};
 // pdb: BSAudioManager::PauseAllOfType | BSAudioManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiType, abExactMatch
-void Audio2721::FUN_00bd31f0(int id,bool enabled) {
-if(enabled) FUN_00bd24f0(0x1c,0,id,0,AFRefHandle(0),DAT_0108ec68);
-else FUN_00bd24f0(0x1a,0,id,0,AFRefHandle(0),DAT_0108ec68);
+void Audio2721::BSAudioManager_PauseAllOfType(int id,bool enabled) {
+if(enabled) BSAudioManager_ComposeMessage(0x1c,0,id,0,AFRefHandle(0),DAT_0108ec68);
+else BSAudioManager_ComposeMessage(0x1a,0,id,0,AFRefHandle(0),DAT_0108ec68);
 }
 }   // namespace f3m_00bd31f0
 
@@ -21060,12 +21097,12 @@ struct Cache {
  int fieldb8;
  int fieldbc;
  int fieldc0;
- CRITICAL_SECTION lock; bool FUN_00bd1d30(unsigned int);
+ CRITICAL_SECTION lock; bool BSAudioManager_IsPlaying(unsigned int);
 };
 // @fnv 0x00adc910
 // pdb: BSAudioManager::IsPlaying | BSAudioManager.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiSoundID
-bool Cache::FUN_00bd1d30(unsigned int uiKey)
+bool Cache::BSAudioManager_IsPlaying(unsigned int uiKey)
 {
     Item* pkItem = 0;
     EnterCriticalSection(&lock);
@@ -21147,6 +21184,7 @@ ShortPoint* __cdecl FUN_00bded40(ShortPoint* first,ShortPoint* last,ShortPoint* 
 }   // namespace f3m_00bded40
 
 // @f3 0x00bc9000
+// name: medium confidence, the symbol link and a separate reading agree
 #include <windows.h>
 namespace f3m_00bc9000 {
 namespace task2732 {
@@ -21239,11 +21277,11 @@ int unk14c;
 int unk150;
 int unk154;
 RefObj ro; };
-struct NP_afc { Archive* p; NP_afc* FUN_00bc9000(NP_afc*); };
+struct NP_afc { Archive* p; NP_afc* NiPointer_OperatorAssign(NP_afc*); };
 // @fnv 0x00afc770
 // pdb: NiPointer<Archive>::operator= | Archive.obj | fnv360_0822_retail, call_seq, low, conflict (bridge: Archive::FindFile)
 // pdb params: ptr
-NP_afc* NP_afc::FUN_00bc9000(NP_afc* apOther)
+NP_afc* NP_afc::NiPointer_OperatorAssign(NP_afc* apOther)
 {
     if (p != apOther->p)
     {
@@ -21266,19 +21304,20 @@ NP_afc* NP_afc::FUN_00bc9000(NP_afc* apOther)
 }   // namespace f3m_00bc9000
 
 // @f3 0x00bcac60
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bcac60 {
 namespace Task2747 {
 struct S_af9 {
  bool FUN_00bc95f0(int,int*,int);
- bool FUN_00bc97a0(int,int,int,int,int);
- bool FUN_00bcac60(int,int,int*,int,int);
+ bool Archive_FindFileInDirectory(int,int,int,int,int);
+ bool Archive_FindFile(int,int,int*,int,int);
 };
 // @fnv 0x00af9bf0
 // pdb: Archive::FindFile | Archive.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: arDirectoryHash, arFileNameHash, ariDirectoryIndex, ariFileIndex, apFileName
-bool S_af9::FUN_00bcac60(int a, int b, int* c, int d, int e)
+bool S_af9::Archive_FindFile(int a, int b, int* c, int d, int e)
 {
-    if (FUN_00bc95f0(a, c, e) && FUN_00bc97a0(*c, b, d, e, 0))
+    if (FUN_00bc95f0(a, c, e) && Archive_FindFileInDirectory(*c, b, d, e, 0))
         return true;
     return false;
 }
@@ -21339,11 +21378,11 @@ int unkb4;
 int unkb8;
 int unkbc;
 int unkc0;
-CRITICAL_SECTION m_kCS; int FUN_00bd1c80(unsigned int); };
+CRITICAL_SECTION m_kCS; int BSAudioManager_GetDuration(unsigned int); };
 // @fnv 0x00adc830
 // pdb: BSAudioManager::GetDuration | BSAudioManager.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiSoundID
-int C_00adc830::FUN_00bd1c80(unsigned int uiKey)
+int C_00adc830::BSAudioManager_GetDuration(unsigned int uiKey)
 {
     int iValue = 0;
     S_00adc830_Entry* pkEntry = 0;
@@ -21420,15 +21459,15 @@ typedef NiPointer_audio<NiRefObject_audio> NiRefObjectPtr_audio;
 extern NiPoint3_audio DAT_0108ec68;
 struct FUN_00bd3150_cls
 {
-    bool FUN_00bd24f0(int m_uiSoundID, int a, int b, int c, NiRefObjectPtr_audio pSceneObject, NiPoint3_audio kPos);
-    void FUN_00bd3150(int a, int b, int c);
+    bool BSAudioManager_ComposeMessage(int m_uiSoundID, int a, int b, int c, NiRefObjectPtr_audio pSceneObject, NiPoint3_audio kPos);
+    void BSAudioManager_MuteAllOfType(int a, int b, int c);
 };
 // @fnv 0x00adba70
 // pdb: BSAudioManager::MuteAllOfType | BSAudioManager.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: aiTargetType, aiFadeTimeMS, aiMillibels
-void FUN_00bd3150_cls::FUN_00bd3150(int a, int b, int c)
+void FUN_00bd3150_cls::BSAudioManager_MuteAllOfType(int a, int b, int c)
 {
-    FUN_00bd24f0(0x18, c, a, b, 0, DAT_0108ec68);
+    BSAudioManager_ComposeMessage(0x18, c, a, b, 0, DAT_0108ec68);
 }
 }
 
@@ -21626,10 +21665,10 @@ template <class T> struct NiPointer_audio
 };
 typedef NiPointer_audio<NiRefObject_audio> NiRefObjectPtr_audio;
 extern NiPoint3_audio DAT_0108ec68;
-struct Audio { bool FUN_00bd24f0(int,int,int,int,NiRefObjectPtr_audio,NiPoint3_audio); void FUN_00bd2fd0(int,bool,bool); };
+struct Audio { bool BSAudioManager_ComposeMessage(int,int,int,int,NiRefObjectPtr_audio,NiPoint3_audio); void FUN_00bd2fd0(int,bool,bool); };
 // pdb: BSAudioManager::SetTimeConstraints | BSAudioManager.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: CombatController::CacheActorHandles)
 // pdb params: aiSoundID, aiStart, aiStop
-void Audio::FUN_00bd2fd0(int id,bool a,bool b){FUN_00bd24f0(0x3e,id,a,b,0,DAT_0108ec68);}
+void Audio::FUN_00bd2fd0(int id,bool a,bool b){BSAudioManager_ComposeMessage(0x3e,id,a,b,0,DAT_0108ec68);}
 }
 
 // @f3 0x00bdc110
@@ -21666,7 +21705,7 @@ unsigned int Reader::FUN_00bdc110(unsigned char* pucData, unsigned int uiLength)
 namespace f3m_00bca460 {
 extern void (__stdcall *DAT_00ea824c)(void*);
 namespace task2760 {
-struct MemoryManager { void FUN_0086ba60(void*); };
+struct MemoryManager { void MemoryManager_Deallocate(void*); };
 }
 namespace task2760 { extern MemoryManager DAT_01090a78; }
 struct SsArr2760 {
@@ -21685,7 +21724,7 @@ struct SsArr2760 {
 // pdb: BSSimpleArray<BSHash *,1024>::`scalar deleting destructor' | Archive.obj | fnv360_0721_beta, objrun_sim, low
 SsArr2760* __fastcall FUN_00bca460(SsArr2760* object, int, unsigned int flags) {
  object->SsArr2760::~SsArr2760();
- if (flags & 1) task2760::DAT_01090a78.FUN_0086ba60(object);
+ if (flags & 1) task2760::DAT_01090a78.MemoryManager_Deallocate(object);
  return object;
 }
 
@@ -21695,10 +21734,10 @@ SsArr2760* __fastcall FUN_00bca460(SsArr2760* object, int, unsigned int flags) {
 
 // @f3 0x00bd3290
 namespace f3m_00bd3290 {
-struct Audio2762 {void FUN_00bd24f0(int,int,int,int,AFRefHandle,AFEventTriple); void FUN_00bd3290(int,int);};
+struct Audio2762 {void BSAudioManager_ComposeMessage(int,int,int,int,AFRefHandle,AFEventTriple); void BSAudioManager_KillAllOfType(int,int);};
 // pdb: BSAudioManager::KillAllOfType | BSAudioManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiTargetType, aiFadeTimeMS
-void Audio2762::FUN_00bd3290(int a,int b) {FUN_00bd24f0(0x2a,0,a,b,AFRefHandle(0),DAT_0108ec68);}
+void Audio2762::BSAudioManager_KillAllOfType(int a,int b) {BSAudioManager_ComposeMessage(0x2a,0,a,b,AFRefHandle(0),DAT_0108ec68);}
 }   // namespace f3m_00bd3290
 
 // @f3 0x00bdfed0
@@ -21891,7 +21930,7 @@ FUN_00bd0960::~FUN_00bd0960() {
 }   // namespace f3m_00bd0960
 
 // @f3 0x00bc2800
-// Proposed name (inferred, medium confidence): std::basic_string::_Tidy
+// name: inferred, medium confidence: std::basic_string::_Tidy
 namespace f3m_00bc2800 {
 extern void __cdecl FUN_00401010(void* memory);
 
@@ -21905,10 +21944,10 @@ struct FUN_00bc2800_Obj
     int unk14;
     unsigned int unk18;
 
-    void FUN_00bc2800();
+    void std_basic_string__Tidy();
 };
 
-void FUN_00bc2800_Obj::FUN_00bc2800()
+void FUN_00bc2800_Obj::std_basic_string__Tidy()
 {
     if (unk18 >= 0x10)
         FUN_00401010((void*)unk04);
@@ -21954,10 +21993,10 @@ template <class T> struct NiPointer_audio
 };
 typedef NiPointer_audio<NiRefObject_audio> NiRefObjectPtr_audio;
 extern NiPoint3_audio DAT_0108ec68;
-struct Audio { bool FUN_00bd24f0(int,int,int,int,NiRefObjectPtr_audio,NiPoint3_audio); void FUN_00bd31a0(int,int); };
+struct Audio { bool BSAudioManager_ComposeMessage(int,int,int,int,NiRefObjectPtr_audio,NiPoint3_audio); void BSAudioManager_UnMuteAllOfType(int,int); };
 // pdb: BSAudioManager::UnMuteAllOfType | BSAudioManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiTargetType, aiFadeTimeMS
-void Audio::FUN_00bd31a0(int a,int b){FUN_00bd24f0(0x19,0,a,b,0,DAT_0108ec68);}
+void Audio::BSAudioManager_UnMuteAllOfType(int a,int b){BSAudioManager_ComposeMessage(0x19,0,a,b,0,DAT_0108ec68);}
 }
 
 // @f3 0x00bcd5c0
@@ -21982,17 +22021,17 @@ struct Reader {
  virtual void v15();
  virtual int Read(void*,unsigned int);
 };
-void __cdecl FUN_0089f580(void*,unsigned int,void*,void*);
+void __cdecl NiBinaryStream_DoByteSwap(void*,unsigned int,void*,void*);
 // @fnv 0x00affa10
 // pdb: BSFile::RdSwap | BSFile.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apThis, apBuffer, aiBytes, apComponentSizes, aiNumComponents
-int __cdecl FUN_00bcd5c0(Reader* p1, void* apData, unsigned int auiSize, void* apExtra, void* apExtraArg)
+int __cdecl BSFile_RdSwap(Reader* p1, void* apData, unsigned int auiSize, void* apExtra, void* apExtraArg)
 {
     if (auiSize <= 0)
         return 0;
     int result = p1->Read(apData, auiSize);
     if (apExtra)
-        FUN_0089f580(apData, auiSize, apExtra, apExtraArg);
+        NiBinaryStream_DoByteSwap(apData, auiSize, apExtra, apExtraArg);
     return result;
 }
 
@@ -22047,16 +22086,16 @@ class DetectRefPtr
 class DetectOwner
 {
   public:
-    bool FUN_00bd24f0(int iType, int iParam, int iUnk0, int iUnk1, DetectRefPtr spRetainedObject, DetectPoint3 kPoint);
-    bool FUN_00bd27a0(int iParam);
+    bool BSAudioManager_ComposeMessage(int iType, int iParam, int iUnk0, int iUnk1, DetectRefPtr spRetainedObject, DetectPoint3 kPoint);
+    bool BSAudioManager_Stop(int iParam);
 };
 
 // FNV member-call wrapper adapted to Fallout 3.
 // pdb: BSAudioManager::Stop | BSAudioManager.obj | fnv360_0822_debug, objrun, medium
 // pdb params: aiSoundID
-bool DetectOwner::FUN_00bd27a0(int iParam)
+bool DetectOwner::BSAudioManager_Stop(int iParam)
 {
-    FUN_00bd24f0(4, iParam, 0, 0, DetectRefPtr(0), DAT_0108ec68);
+    BSAudioManager_ComposeMessage(4, iParam, 0, 0, DetectRefPtr(0), DAT_0108ec68);
     return false;
 }
 
@@ -22096,22 +22135,22 @@ template <class T> struct NiPointer_adbfd0
 };
 struct FUN_00bd2d90_cls
 {
-    bool FUN_00bd24f0(int m_uiSoundID, int a, int c, int b, NiPointer_adbfd0<NiRefObject_adbfd0> pSceneObject,
+    bool BSAudioManager_ComposeMessage(int m_uiSoundID, int a, int c, int b, NiPointer_adbfd0<NiRefObject_adbfd0> pSceneObject,
                       NiPoint3_adbfd0 kPos);
-    bool FUN_00bd2d90(int a, int b, int c);
+    bool BSAudioManager_SetPlayCallback(int a, int b, int c);
 };
 // @fnv 0x00bd2d90
 // pdb: BSAudioManager::SetPlayCallback | BSAudioManager.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aiSoundID, apfnCallback, apSoundContext
-bool FUN_00bd2d90_cls::FUN_00bd2d90(int a, int b, int c)
+bool FUN_00bd2d90_cls::BSAudioManager_SetPlayCallback(int a, int b, int c)
 {
-    FUN_00bd24f0(0x3b, a, c, b, 0, DAT_0108ec68);
+    BSAudioManager_ComposeMessage(0x3b, a, c, b, 0, DAT_0108ec68);
     return true;
 }
 }
 
 // @f3 0x00bc2a50
-// Proposed name (inferred, medium confidence): out_of_range::ScalarDeletingDestructor
+// name: inferred, medium confidence: out_of_range::ScalarDeletingDestructor
 #include <exception>
 #include <string>
 #include <new>
@@ -22122,9 +22161,9 @@ std::string message;
 public:
 virtual ~Error() {}
 virtual const char* what() const { return message.c_str(); }
-void* FUN_00bc2a50(unsigned int flags);
+void* out_of_range_ScalarDeletingDestructor(unsigned int flags);
 };
-void* Error::FUN_00bc2a50(unsigned int flags) {
+void* Error::out_of_range_ScalarDeletingDestructor(unsigned int flags) {
 this->Error::~Error();
 if(flags&1) ::operator delete(this);
 return this;
@@ -22213,7 +22252,7 @@ Element& Vector::FUN_00bdfe60(unsigned index){ return (*this)[index]; }
 }   // namespace f3m_00bdfe60
 
 // @f3 0x00bdc1e0
-// Proposed name (inferred, medium confidence): VorbisReadCallback
+// name: inferred, medium confidence: VorbisReadCallback
 namespace f3m_00bdc1e0 {
 namespace task2798 {
 struct FUN_00af2180_cls; typedef int (__cdecl *FUN_00af2180_ProcFn)(FUN_00af2180_cls*,void*,int,int*,int);
@@ -22233,7 +22272,7 @@ struct FUN_00af2180_cls
     unsigned char m_2c;
 };
 // @fnv 0x00af2180
-int __cdecl FUN_00bdc1e0(void* arg0, int iLeft, int iRight, FUN_00af2180_cls* p)
+int __cdecl VorbisReadCallback(void* arg0, int iLeft, int iRight, FUN_00af2180_cls* p)
 {
     if (p == 0)
     {
@@ -22286,7 +22325,7 @@ void Vector::FUN_00bc0040() { FUN_00bbffa0(begin(),end()); }
 }   // namespace f3m_00bc0040
 
 // @f3 0x00bdd880
-// Proposed name (inferred, medium confidence): std::vector::_Ufill
+// name: inferred, medium confidence: std::vector::_Ufill
 #include <memory>
 #include <iterator>
 namespace f3m_00bdd880 {
@@ -22295,9 +22334,9 @@ struct Row { unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,
 void FUN_00bdd7e0(Row*,unsigned int,const Row&,std::allocator<Row>&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
 struct Vector {
 std::allocator<Row> allocator;
-Row* FUN_00bdd880(Row*,unsigned int,const Row&);
+Row* std_vector__Ufill_2(Row*,unsigned int,const Row&);
 };
-Row* Vector::FUN_00bdd880(Row* destination,unsigned int count,const Row& value) {
+Row* Vector::std_vector__Ufill_2(Row* destination,unsigned int count,const Row& value) {
 FUN_00bdd7e0(destination,count,value,allocator,std::_Ptr_cat(destination,destination),std::_Range_checked_iterator_tag());
 return destination+count;
 }
@@ -22306,7 +22345,7 @@ return destination+count;
 }   // namespace f3m_00bdd880
 
 // @f3 0x00bc0e10
-// Proposed name (inferred, medium confidence): std::vector<SIdvLeafTexture>::_Ufill
+// name: inferred, medium confidence: std::vector<SIdvLeafTexture>::_Ufill
 #include <string>
 namespace f3m_00bc0e10 {
 namespace task2806 {
@@ -22315,8 +22354,8 @@ struct Leaf {char flag; Vec3 point; float value; std::string name; Vec3 a,b,c;};
 struct Allocator {};
 struct PointerTag {}; struct RangeTag {};
 void __cdecl FUN_00bc0d10(Leaf*,unsigned int,const Leaf&,Allocator&,PointerTag,RangeTag);
-struct Vector {Allocator allocator; Leaf* first; Leaf* last; Leaf* end; Leaf* FUN_00bc0e10(Leaf*,unsigned int,const Leaf&);};
-Leaf* Vector::FUN_00bc0e10(Leaf* ptr,unsigned int count,const Leaf& value) {
+struct Vector {Allocator allocator; Leaf* first; Leaf* last; Leaf* end; Leaf* std_vector__Ufill(Leaf*,unsigned int,const Leaf&);};
+Leaf* Vector::std_vector__Ufill(Leaf* ptr,unsigned int count,const Leaf& value) {
  PointerTag category;
  FUN_00bc0d10(ptr,count,value,allocator,category,RangeTag());
  return ptr+count;
@@ -22464,7 +22503,7 @@ int S_afbb::FUN_00bc8eb0(void* pBuffer, unsigned int count)
 // @f3 0x00bc8df0
 namespace f3m_00bc8df0 {
 namespace Task2807 {
-struct Heap { void* FUN_0086b930(unsigned); }; extern Heap DAT_01090a78;
+struct Heap { void* MemoryManager_Allocate(unsigned); }; extern Heap DAT_01090a78;
 struct File {
  unsigned unk00,unk04,unk08,unk0c;
  unsigned bufferSize,bufferPosition,bufferEnd,unk1c;
@@ -22479,7 +22518,7 @@ bool File::FUN_00bc8df0(bool,bool) {
  void* memory;
  if(buffer) return true;
  bufferEnd=0;bufferPosition=0;buffer=0;
- if(bufferSize>0 && !buffer) { unsigned size=bufferSize;memory=DAT_01090a78.FUN_0086b930(size);buffer=memory; }
+ if(bufferSize>0 && !buffer) { unsigned size=bufferSize;memory=DAT_01090a78.MemoryManager_Allocate(size);buffer=memory; }
  good=true;return good;
 }
 }
@@ -22893,27 +22932,27 @@ void C00bd0a20::FUN_00bd0a20(unsigned short val)
 // @f3 0x00bc4b70
 namespace f3m_00bc4b70 {
 extern "C" __int64 __cdecl _time64(__int64*);
-struct RandomState { double FUN_00bc7180(); };
+struct RandomState { double Random_Next(); };
 extern RandomState DAT_01068f90;
 extern bool DAT_01178398;
-void __cdecl FUN_00bc72b0(double);
-void __cdecl FUN_00bc6ee0(long);
-struct RandomNumberGenerator { void FUN_00bc4b70(long seed); };
+void __cdecl Random_Set(double);
+void __cdecl Random_SetLong(long);
+struct RandomNumberGenerator { void CIdvRandom_Reseed(long seed); };
 static __forceinline float GenerateRandomFloat(float low,float high) {
- return (float)((high-low)*DAT_01068f90.FUN_00bc7180()+low);
+ return (float)((high-low)*DAT_01068f90.Random_Next()+low);
 }
 // pdb: CIdvRandom::Reseed | IdvRandom.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: lSeed
-void RandomNumberGenerator::FUN_00bc4b70(long seed) {
+void RandomNumberGenerator::CIdvRandom_Reseed(long seed) {
  if(seed == -1) {
   long randomSeed=12345;
   if(DAT_01178398) randomSeed=(long)GenerateRandomFloat(0.0f,2147483648.0f);
   long currentTime=(long)_time64(0);
-  if(randomSeed>currentTime) FUN_00bc72b0((double)currentTime/randomSeed);
-  else FUN_00bc72b0((double)randomSeed/currentTime);
+  if(randomSeed>currentTime) Random_Set((double)currentTime/randomSeed);
+  else Random_Set((double)randomSeed/currentTime);
  } else {
   if(seed<=1) seed=1;
-  FUN_00bc6ee0(seed);
+  Random_SetLong(seed);
  }
  DAT_01178398=true;
 }
@@ -23018,7 +23057,7 @@ unsigned int unk14c;
 unsigned int unk150;
 unsigned int unk154;
 RefCount rc;
-File* FUN_00bcc220(Entry*,unsigned int,unsigned int);
+File* Archive_GetFileByFileEntry(Entry*,unsigned int,unsigned int);
 };
 extern Archive* DAT_01178708[2][9];
 struct Pointer {
@@ -23033,7 +23072,7 @@ File* FUN_00bcca60(int type,Entry* entry,unsigned int bufferSize,unsigned int na
 File* result=0;
 bool secondary=entry->IsSecondary();
 Pointer archive(DAT_01178708[secondary ? 1 : 0][type]);
-if(archive.p) result=archive->FUN_00bcc220(entry,bufferSize,name);
+if(archive.p) result=archive->Archive_GetFileByFileEntry(entry,bufferSize,name);
 return result;
 }
 }
@@ -23041,7 +23080,7 @@ return result;
 // @f3 0x00bc8960
 #include <string.h>
 namespace task2860 {
-struct MM { void* FUN_0086b930(unsigned); };
+struct MM { void* MemoryManager_Allocate(unsigned); };
 extern MM DAT_01090a78;
 extern bool DAT_01069080;
 extern char* DAT_011786ec;
@@ -23062,7 +23101,7 @@ void __cdecl ArchiveManager_Init(bool abUseArchives, char* apMasterFilePath, cha
     if (apArchiveList)
     {
         ilistSize = strlen(apArchiveList) + 1;
-        pEmpty = (char*)DAT_01090a78.FUN_0086b930(ilistSize);
+        pEmpty = (char*)DAT_01090a78.MemoryManager_Allocate(ilistSize);
         DAT_011786ec = pEmpty;
         {
             {
@@ -23073,7 +23112,7 @@ void __cdecl ArchiveManager_Init(bool abUseArchives, char* apMasterFilePath, cha
     }
     else
     {
-        pNew = (char*)DAT_01090a78.FUN_0086b930(0);
+        pNew = (char*)DAT_01090a78.MemoryManager_Allocate(0);
         DAT_011786ec = pNew;
         *DAT_011786ec = 0;
     }
@@ -23271,10 +23310,10 @@ struct Handle {
     Handle(const Handle& rhs):id(rhs.id),looping(rhs.looping),state(rhs.state) {}
     ~Handle() {}
     bool FUN_00bd0290(float,float,float);
-    bool FUN_00bd00c0(bool);
+    bool BSSoundHandle_Play(bool);
 };
-struct Manager { Handle FUN_00bd66f0(unsigned int,unsigned int); };
-Manager* __cdecl FUN_00bd6800();
+struct Manager { Handle BSAudioManager_GetSoundHandleByNumericID(unsigned int,unsigned int); };
+Manager* __cdecl BSAudioManager_QInstance();
 struct Audio {
     Handle FUN_00bcfd60(unsigned int,unsigned int,Vec3,unsigned int);
 };
@@ -23282,9 +23321,9 @@ struct Audio {
 // pdb params: aiFormID, aiTypeFlags, aLoc, aiID
 Handle Audio::FUN_00bcfd60(unsigned int form, unsigned int flags, Vec3 pos, unsigned int id) {
     MemContextScope context(11);
-    Handle h = FUN_00bd6800()->FUN_00bd66f0(form,flags);
+    Handle h = BSAudioManager_QInstance()->BSAudioManager_GetSoundHandleByNumericID(form,flags);
     h.FUN_00bd0290(pos.x,pos.y,pos.z);
-    h.FUN_00bd00c0(true);
+    h.BSSoundHandle_Play(true);
     return h;
 }
 }
@@ -23390,6 +23429,7 @@ int FUN_00bd0aa0_Obj::FUN_00bd0aa0(int value)
 }   // namespace f3m_00bd0aa0
 
 // @f3 0x00bcfa50
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bcfa50 {
 namespace task2866 {
 struct TLS {
@@ -23568,22 +23608,22 @@ struct ModeScope {
  ~ModeScope() { threadData.mode=saved; }
 };
 struct Audio {
- void FUN_00bd3cc0();
- void FUN_00bd7330();
+ void BSAudioManager_StopAudioThread();
+ void BSAudioManager_Shutdown();
 };
-Audio* __cdecl FUN_00bd6800();
+Audio* __cdecl BSAudioManager_QInstance();
 struct Owner {
  unsigned unk00;
  bool active, flag5, flag6;
- void FUN_00bcfa50();
+ void BSAudio_Shutdown();
 };
 // pdb: BSAudio::Shutdown | BSAudio.obj | fnv360_0822_retail, objrun, low, conflict (bridge: BSGameSound::Copy)
-void Owner::FUN_00bcfa50() {
+void Owner::BSAudio_Shutdown() {
  ModeScope scope;
  if(active) {
-  if(flag6) FUN_00bd6800()->FUN_00bd3cc0();
+  if(flag6) BSAudioManager_QInstance()->BSAudioManager_StopAudioThread();
   flag5=false;
-  FUN_00bd6800()->FUN_00bd7330();
+  BSAudioManager_QInstance()->BSAudioManager_Shutdown();
  }
 }
 }
@@ -23973,13 +24013,13 @@ struct Result {
  Result(const Result& r) : id(r.id),flag(r.flag),value(r.value) {}
  ~Result() {}
 };
-struct Audio { Result FUN_00bd3720(char*,unsigned,void*); };
-Audio* __cdecl FUN_00bd6800();
+struct Audio { Result BSAudioManager_GetSoundHandleByFilename(char*,unsigned,void*); };
+Audio* __cdecl BSAudioManager_QInstance();
 // pdb: BSAudio::GetSoundHandleByFilename | BSAudio.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: BSAudioManager::GetSoundHandle)
 // pdb params: apFilename, aiTypeFlags, apSettingsContext
 Result __stdcall FUN_00bcfc40(char* name,unsigned flags,void* param) {
  ModeScope scope;
- return FUN_00bd6800()->FUN_00bd3720(name,flags,param);
+ return BSAudioManager_QInstance()->BSAudioManager_GetSoundHandleByFilename(name,flags,param);
 }
 }
 }   // namespace f3m_00bcfc40
@@ -23987,7 +24027,7 @@ Result __stdcall FUN_00bcfc40(char* name,unsigned flags,void* param) {
 // @f3 0x00bdc3f0
 namespace f3m_00bdc3f0 {
 struct StringAlloc {
-    void deallocate(char* p, unsigned int) { DAT_01090a78.FUN_0086ba60(p); }
+    void deallocate(char* p, unsigned int) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct SmallString {
     StringAlloc allocator;
@@ -24015,6 +24055,7 @@ FUN_00bdc3f0::~FUN_00bdc3f0() { FUN_00be4870(); }
 }   // namespace f3m_00bdc3f0
 
 // @f3 0x00bcfcd0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bcfcd0 {
 namespace Task2874 {
 struct TLSData {char pad[0x298];int context;};
@@ -24022,13 +24063,13 @@ __declspec(thread) TLSData tls;
 struct Scope {int old;Scope(int n){old=tls.context;tls.context=n;}~Scope(){tls.context=old;}};
 struct Sound {int id,state,flags;};
 struct Manager {Sound BSAudioManager_GetSoundHandleByName(const char*,unsigned int);};
-Manager* __cdecl FUN_00bd6800();
-struct Audio {Sound FUN_00bcfcd0(const char*,unsigned int);};
+Manager* __cdecl BSAudioManager_QInstance();
+struct Audio {Sound BSAudio_GetSoundHandleByName(const char*,unsigned int);};
 // pdb: BSAudio::GetSoundHandleByName | BSAudio.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: FxResponseArgs<1>::Add)
 // pdb params: apSoundName, aiTypeFlags
-Sound Audio::FUN_00bcfcd0(const char* name,unsigned int flags) {
+Sound Audio::BSAudio_GetSoundHandleByName(const char* name,unsigned int flags) {
  Scope scope(11);
- return FUN_00bd6800()->BSAudioManager_GetSoundHandleByName(name,flags);
+ return BSAudioManager_QInstance()->BSAudioManager_GetSoundHandleByName(name,flags);
 }
 }
 }   // namespace f3m_00bcfcd0
@@ -24060,13 +24101,13 @@ class ADD630Manager
 {
   public:
     void FUN_00bd32e0(char* pcPath, unsigned int uiFlags, unsigned int uiExtra);
-    void FUN_00bd4170(unsigned int soundId, unsigned int uiFlags);
+    void BSAudioManager_Precache(unsigned int soundId, unsigned int uiFlags);
 };
 
 // @fnv 0x00add630
 // pdb: BSAudioManager::Precache | BSAudioManager.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apToCache, aiFlags
-void ADD630Manager::FUN_00bd4170(unsigned int soundId, unsigned int uiFlags)
+void ADD630Manager::BSAudioManager_Precache(unsigned int soundId, unsigned int uiFlags)
 {
     unsigned int uiResolvedFlags3 = uiFlags;
     ADD630Audio* pkAudio5 = DAT_011790c8;
@@ -24261,14 +24302,14 @@ __forceinline ContextGuard(int v):saved(threadData.context) { threadData.context
 __forceinline ~ContextGuard() { threadData.context=saved; }
 };
 struct Sound { unsigned int id; bool looping; unsigned int state; };
-struct Manager { Sound FUN_00bd66f0(const char*,unsigned int); };
-Manager* FUN_00bd6800();
+struct Manager { Sound BSAudioManager_GetSoundHandleByNumericID(const char*,unsigned int); };
+Manager* BSAudioManager_QInstance();
 struct Audio { Sound FUN_00bcfbb0(const char*,unsigned int); };
 // pdb: BSAudio::GetSoundHandleByNumericID | BSAudio.obj | fnv360_0822_retail, call_seq, low
 // pdb params: aiFormID, aiTypeFlags
 Sound Audio::FUN_00bcfbb0(const char* name,unsigned int flags) {
 ContextGuard context(0xb);
-return FUN_00bd6800()->FUN_00bd66f0(name,flags);
+return BSAudioManager_QInstance()->BSAudioManager_GetSoundHandleByNumericID(name,flags);
 }
 }
 }   // namespace f3m_00bcfbb0
@@ -24398,11 +24439,11 @@ unsigned int componentSize=1; return BinaryWrite(data,bytes,&componentSize,1);
 __forceinline unsigned int WriteString(const String& string,bool terminator) {
 return Write(string.Buffer(),(string.Length()+(terminator!=0))*sizeof(wchar_t));
 }
-unsigned int FUN_00bcdc60(const String*,bool);
+unsigned int BSFile_Write(const String*,bool);
 };
 // pdb: BSFile::Write | BSFile.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arString, abBinary
-unsigned int Writer::FUN_00bcdc60(const String* string,bool terminator) {
+unsigned int Writer::BSFile_Write(const String* string,bool terminator) {
 unsigned int result=WriteString(*string,terminator);
 filePosition+=result;
 return result/sizeof(wchar_t);
@@ -24414,10 +24455,10 @@ return result/sizeof(wchar_t);
 // Proposed name (inferred, low confidence): std::vector<>::vector
 namespace f3m_00bc64a0 {
 namespace Task2894 {
-void __cdecl FUN_00bc5f00();
+void __cdecl std_vector__Xlen();
 unsigned* __cdecl FUN_00bbdbe0(unsigned,const void*);
 struct Vector {unsigned allocator;unsigned* first;unsigned* last;unsigned* end;
- __forceinline bool buy(unsigned count){first=0;last=0;end=0;if(count==0)return false;if(count>0x3fffffff)FUN_00bc5f00();first=FUN_00bbdbe0(count,0);last=first;end=first+count;return true;}
+ __forceinline bool buy(unsigned count){first=0;last=0;end=0;if(count==0)return false;if(count>0x3fffffff)std_vector__Xlen();first=FUN_00bbdbe0(count,0);last=first;end=first+count;return true;}
  static void fill_loop(unsigned* out,unsigned count,const unsigned& value){for(;0<count;--count,++out)*out=value;}
  unsigned* fill(unsigned* dest,unsigned count,const unsigned& value){fill_loop(dest,count,value);return dest+count;}
  void FUN_00bc64a0(unsigned,const unsigned&);
@@ -24434,14 +24475,14 @@ namespace task2901 {
 void __cdecl FUN_00401010(void*) throw();
 struct Base {virtual __forceinline ~Base(){}};
 struct Mid:Base {float xi;float* a;float* b;bool notReady;virtual __forceinline ~Mid(){if(!notReady){FUN_00401010(a);FUN_00401010(b);}}};
-struct Derived:Mid {virtual __forceinline ~Derived(){if(--DAT_011785cc)notReady=true;}void* FUN_00bc7120(unsigned);};
+struct Derived:Mid {virtual __forceinline ~Derived(){if(--DAT_011785cc)notReady=true;}void* Normal_ScalarDeletingDestructor(unsigned);};
 // pdb: Normal::`scalar deleting destructor' | RobertDavies_Random.obj | fnv360_0822_retail, vtable, medium
-void* Derived::FUN_00bc7120(unsigned flags){this->Derived::~Derived();if(flags&1)FUN_00401010(this);return this;}
+void* Derived::Normal_ScalarDeletingDestructor(unsigned flags){this->Derived::~Derived();if(flags&1)FUN_00401010(this);return this;}
 }
 }   // namespace f3m_00bc7120
 
 // @f3 0x00bc1ff0
-// Proposed name (inferred, medium confidence): std::vector::operator[]
+// name: inferred, medium confidence: std::vector::operator[]
 namespace f3m_00bc1ff0 {
 struct ElementBc1ff0 { float x, y, z, w, u, v; };
 void __cdecl FUN_00c01e8b();
@@ -24451,9 +24492,9 @@ struct VectorBc1ff0 {
     ElementBc1ff0* last;
     ElementBc1ff0* end;
     unsigned size() const { return first ? unsigned(last-first) : 0; }
-    ElementBc1ff0& FUN_00bc1ff0(unsigned index);
+    ElementBc1ff0& std_vector_OperatorIndex(unsigned index);
 };
-ElementBc1ff0& VectorBc1ff0::FUN_00bc1ff0(unsigned index) {
+ElementBc1ff0& VectorBc1ff0::std_vector_OperatorIndex(unsigned index) {
     if (index >= size()) FUN_00c01e8b();
     return first[index];
 }
@@ -24461,10 +24502,11 @@ ElementBc1ff0& VectorBc1ff0::FUN_00bc1ff0(unsigned index) {
 }   // namespace f3m_00bc1ff0
 
 // @f3 0x00bcae60
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bcae60 {
 extern "C" void FUN_00bca320();
-extern "C" void FUN_00bcd5a0();
-extern "C" void __stdcall FUN_00bcdc30(int value);
+extern "C" void BSFile_WrNoSwap();
+extern "C" void __stdcall BSFile_SetEndianSwap(int value);
 
 struct FUN_00bcae60_Obj
 {
@@ -24473,27 +24515,27 @@ struct FUN_00bcae60_Obj
     void (*unk08)();
     void (*unk0C)();
 
-    void FUN_00bcae60(int value);
+    void CompressedArchiveFile_SetEndianSwap(int value);
 };
 
 // pdb: CompressedArchiveFile::SetEndianSwap | Archive.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: bDoSwap
-void FUN_00bcae60_Obj::FUN_00bcae60(int value)
+void FUN_00bcae60_Obj::CompressedArchiveFile_SetEndianSwap(int value)
 {
     if ((unsigned char)value)
     {
-        FUN_00bcdc30(value);
+        BSFile_SetEndianSwap(value);
     }
     else
     {
         unk08 = FUN_00bca320;
-        unk0C = FUN_00bcd5a0;
+        unk0C = BSFile_WrNoSwap;
     }
 }
 }   // namespace f3m_00bcae60
 
 // @f3 0x00bd8250
-// Proposed name (inferred, medium confidence): BSWin32AudioListener::BSWin32AudioListener
+// name: inferred, medium confidence: BSWin32AudioListener::BSWin32AudioListener
 extern char DAT_00ea89fc;
 namespace f3m_00bd8250 {
 struct State00bd8250 {
@@ -24515,9 +24557,9 @@ struct State00bd8250 {
     float value;
     unsigned int unk40, unk44;
     void* pointer;
-    State00bd8250* FUN_00bd8250(void* input);
+    State00bd8250* BSWin32AudioListener_Constructor(void* input);
 };
-State00bd8250* State00bd8250::FUN_00bd8250(void* input) {
+State00bd8250* State00bd8250::BSWin32AudioListener_Constructor(void* input) {
     value = 0.0f;
     table = &DAT_00ea89fc;
     pointer = input;
@@ -24580,7 +24622,7 @@ struct Target00bcd5a0 {
 };
 // pdb: BSFile::WrNoSwap | BSFile.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apThis, apBuffer, aiBytes, apNothing1, aiNothing2
-void __cdecl FUN_00bcd5a0(Target00bcd5a0* target, void* first, void* second) {
+void __cdecl BSFile_WrNoSwap(Target00bcd5a0* target, void* first, void* second) {
     target->Dispatch(first, second);
 }
 }   // namespace f3m_00bcd5a0
@@ -24609,7 +24651,7 @@ struct DispatchView_bcd580 {
 
 // pdb: BSFile::RdNoSwap | BSFile.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apThis, apBuffer, aiBytes, apNothing1, aiNothing2
-int __cdecl FUN_00bcd580(DispatchView_bcd580* object, unsigned int first, unsigned int second)
+int __cdecl BSFile_RdNoSwap(DispatchView_bcd580* object, unsigned int first, unsigned int second)
 {
     return object->slot40(first, second);
 }
@@ -24797,11 +24839,11 @@ struct ReleaseView_bce0c0 {
     unsigned int unk240;
     unsigned int unk244;
     unsigned int unk248;
-    unsigned int FUN_00bce0c0();
+    unsigned int BSSystemDir_DoClose();
 };
 
 // pdb: BSSystemDir::DoClose | BSSystemDir_Xenon.obj | fnv360_0822_retail, call_seq, medium
-unsigned int ReleaseView_bce0c0::FUN_00bce0c0()
+unsigned int ReleaseView_bce0c0::BSSystemDir_DoClose()
 {
     if (unk000 != -1)
         DAT_00d9b0b4(unk000);
@@ -24912,7 +24954,7 @@ int __cdecl FUN_00bdc180(State00bdc180* state) {
 namespace f3m_00bc7000 {
 struct State00bc7000 { float value; unsigned int flags; };
 // pdb: Normal::Mean | RobertDavies_Random.obj | fnv360_0822_retail, vtable, medium
-void __stdcall FUN_00bc7000(State00bc7000* state) {
+void __stdcall Normal_Mean(State00bc7000* state) {
     State00bc7000* current = *reinterpret_cast<State00bc7000* volatile*>(&state);
     current->value = 0.0f;
     current->flags = 0;
@@ -24954,10 +24996,10 @@ struct State00bd7760 {
     unsigned int interval;
     unsigned long timestamp;
     unsigned int value;
-    void FUN_00bd7760();
+    void BSAudioSynchTimer_Destructor();
 };
 // pdb: BSAudioSynchTimer::~BSAudioSynchTimer | BSAudioSynchTimer.obj | fnv360_0822_retail, call_seq, medium
-void State00bd7760::FUN_00bd7760() {
+void State00bd7760::BSAudioSynchTimer_Destructor() {
     value = 0;
     interval = 600000;
     timestamp = DAT_00d9b090();
@@ -24970,7 +25012,7 @@ extern int __cdecl FUN_00c048fb(int);
 
 // pdb: WildCard::DoCase | WildCard.obj | fnv360_0822_retail, caller, medium
 // pdb params: acChar
-int FUN_00bc81c0(char value)
+int WildCard_DoCase(char value)
 {
     int result = value;
     if ((DAT_011785d8 & 1) == 0)
@@ -25013,20 +25055,20 @@ void State00bd0a80::FUN_00bd0a80(unsigned short input) {
 // @f3 0x00bd7bf0
 namespace f3m_00bd7bf0 {
 struct HelperReturnView_bd78e0 {
-    bool FUN_00bd78e0(int* value, int mode);
+    bool BSGameSound_SetFilename(int* value, int mode);
 };
 
 struct ActionResourceView_bd7bf0 {
-    bool FUN_00bd7bf0(int mode);
+    bool BSGameSound_CalculateHashes(int mode);
 };
 
 // pdb: BSGameSound::CalculateHashes | BSGameSound.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: abAllowDiskAccess
-bool ActionResourceView_bd7bf0::FUN_00bd7bf0(int mode)
+bool ActionResourceView_bd7bf0::BSGameSound_CalculateHashes(int mode)
 {
     int* value = (int*)((char*)this + 0x36);
     if (value)
-        return ((HelperReturnView_bd78e0*)this)->FUN_00bd78e0(value, mode);
+        return ((HelperReturnView_bd78e0*)this)->BSGameSound_SetFilename(value, mode);
     return false;
 }
 }   // namespace f3m_00bd7bf0
@@ -25037,7 +25079,7 @@ namespace f3m_00bc7040 {
 namespace f3m_00bc7040 {
 // pdb: Normal::Density | RobertDavies_Random.obj | fnv360_0822_retail, vtable, medium
 // pdb params: x
-float __stdcall FUN_00bc7040(float value)
+float __stdcall Normal_Density(float value)
 {
     float absolute = (float)fabs(value);
     if (absolute > 8.0f) value = 0.0f;
@@ -25054,7 +25096,7 @@ float __stdcall FUN_00bc7040(float value)
 // @f3 0x00bd1f70
 namespace f3m_00bd1f70 {
 extern "C" __declspec(dllimport) unsigned long __stdcall FUN_00d9b090();
-struct Heap { void* FUN_0086b930(unsigned size); };
+struct Heap { void* MemoryManager_Allocate(unsigned size); };
 extern Heap DAT_01090a78;
 struct Point { float x,y,z; Point() {}
     void Set(float a,float b,float c) { x=a; y=b; z=c; } };
@@ -25065,7 +25107,7 @@ struct Item {
     Ref ref;
     Point position;
     Item() throw() { position.x=0.0f; position.y=0.0f; type=0; position.z=0.0f; arg=0; value=0; next=0; }
-    static void* operator new(unsigned size) throw() { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned size) throw() { return DAT_01090a78.MemoryManager_Allocate(size); }
 };
 struct Pool {
     unsigned count;
@@ -25123,7 +25165,7 @@ extern float DAT_00ea8078;
 namespace f3m_00bc4ae0 {
 struct PairView_bc4ae0 { float value; unsigned int extra; };
 // pdb: Random::Variance | IdvRandom.obj | fnv360_0822_retail, vtable, medium
-PairView_bc4ae0* __stdcall FUN_00bc4ae0(PairView_bc4ae0* volatile output)
+PairView_bc4ae0* __stdcall Random_Variance(PairView_bc4ae0* volatile output)
 {
     PairView_bc4ae0* destination = output;
     destination->value = DAT_00ea8078;
@@ -25145,7 +25187,7 @@ void __stdcall FUN_00bce5f0(unsigned int first, unsigned int second) {
 }   // namespace f3m_00bce5f0
 
 // @f3 0x00bc8620
-// Proposed name (inferred, medium confidence): CompressedArchiveFile::Seek
+// name: inferred, medium confidence: CompressedArchiveFile::Seek
 namespace f3m_00bc8620 {
 struct Dispatch_bc8620 {
     virtual void slot00();
@@ -25165,9 +25207,9 @@ struct Dispatch_bc8620 {
     virtual void slot38();
     virtual void slot3c();
     virtual void slot40(unsigned int, unsigned int);
-    void FUN_00bc8620(unsigned int value, unsigned int unused);
+    void CompressedArchiveFile_Seek(unsigned int value, unsigned int unused);
 };
-void Dispatch_bc8620::FUN_00bc8620(unsigned int value, unsigned int unused)
+void Dispatch_bc8620::CompressedArchiveFile_Seek(unsigned int value, unsigned int unused)
 {
     slot40(0, value);
 }
@@ -25192,7 +25234,7 @@ void State00bd0550::FUN_00bd0550(float first, volatile unsigned int second) {
 namespace f3m_00bce0e0 {
 // pdb: BSSystemDir::MakeDir | BSSystemDir_Xenon.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apcPath
-int __cdecl FUN_00bce0e0(const char* path) {
+int __cdecl BSSystemDir_MakeDir(const char* path) {
     return CreateDirectoryA(path, 0) ? 0 : 4;
 }
 }   // namespace f3m_00bce0e0
@@ -25203,7 +25245,7 @@ namespace f3m_00bdc3d0 {
 extern int __cdecl FUN_00887da0(const char* format, ...);
 // pdb: fr2Assert | assert.obj | fnv360_0822_retail, ustr, medium
 // pdb params: fname, line
-int __cdecl FUN_00bdc3d0(const char* file, int line) {
+int __cdecl fr2Assert(const char* file, int line) {
     return FUN_00887da0(DAT_00ea9084, file, line);
 }
 }   // namespace f3m_00bdc3d0
@@ -25333,10 +25375,10 @@ struct State00bd7720 {
     unsigned int interval;
     unsigned long timestamp;
     unsigned int value;
-    State00bd7720* FUN_00bd7720();
+    State00bd7720* BSAudioSynchTimer_Constructor();
 };
 // pdb: BSAudioSynchTimer::BSAudioSynchTimer | BSAudioSynchTimer.obj | fnv360_0822_retail, call_seq, medium
-State00bd7720* State00bd7720::FUN_00bd7720() {
+State00bd7720* State00bd7720::BSAudioSynchTimer_Constructor() {
     value = 0;
     interval = 600000;
     timestamp = GetTickCount();
@@ -25347,9 +25389,9 @@ State00bd7720* State00bd7720::FUN_00bd7720() {
 
 // @f3 0x00bc5af0
 namespace f3m_00bc5af0 {
-struct Values_bc5af0 { float a00, b04, c08, d0c, e10, f14, g18; Values_bc5af0* FUN_00bc5af0(); };
+struct Values_bc5af0 { float a00, b04, c08, d0c, e10, f14, g18; Values_bc5af0* SIdvWindInfo_Constructor(); };
 // pdb: SIdvWindInfo::SIdvWindInfo | WindInfo.obj | fnv360_0822_retail, call_seq, medium
-Values_bc5af0* Values_bc5af0::FUN_00bc5af0()
+Values_bc5af0* Values_bc5af0::SIdvWindInfo_Constructor()
 {
     a00 = 0.5f;
     b04 = 0.5f;
@@ -25487,11 +25529,11 @@ struct Target00bce2f0 {
     virtual void Slot00(); virtual void Slot04(); virtual void Slot08(); virtual void Slot0c(); virtual void Slot10();
     virtual bool Dispatch(void*);
     unsigned char enabled;
-    bool FUN_00bce2f0(void** input);
+    bool BSTaskletManager_OpenTaskGroup(void** input);
 };
 // pdb: BSTaskletManager::OpenTaskGroup | BSTaskletManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aGroup
-bool Target00bce2f0::FUN_00bce2f0(void** input) {
+bool Target00bce2f0::BSTaskletManager_OpenTaskGroup(void** input) {
     if (enabled && *input)
         return Dispatch(*input);
     return false;
@@ -25511,19 +25553,19 @@ int __cdecl FUN_00bd83b0(FILE* stream, __int64 offset, int origin)
 }   // namespace f3m_00bd83b0
 
 // @f3 0x00bdba20
-// Proposed name (inferred, medium confidence): BSWin32GameSound::ScalarDeletingDestructor
+// name: inferred, medium confidence: BSWin32GameSound::ScalarDeletingDestructor
 namespace HeapNamespace00bdba20 {
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 }
 struct State00bdba20 {
     void FUN_00bdaa50();
-    State00bdba20* FUN_00bdba20(unsigned int flags);
+    State00bdba20* BSWin32GameSound_ScalarDeletingDestructor(unsigned int flags);
 };
-State00bdba20* State00bdba20::FUN_00bdba20(unsigned int flags) {
+State00bdba20* State00bdba20::BSWin32GameSound_ScalarDeletingDestructor(unsigned int flags) {
     FUN_00bdaa50();
     if (flags & 1)
-        HeapNamespace00bdba20::DAT_01090a78.FUN_0086ba60(this);
+        HeapNamespace00bdba20::DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
@@ -25533,7 +25575,7 @@ struct State00bdc6e0 {
     unsigned int unk00, unk04, unk08, unk0c, unk10;
     unsigned int size;
     void FUN_0042a670(unsigned int count, int value);
-    void FUN_00ba93b0(unsigned int count, int value);
+    void std_basic_string_append_3(unsigned int count, int value);
     void FUN_00bdc6e0(unsigned int target);
 };
 // pdb: std::basic_string<char,std::char_traits<char>,std::allocator<char> >::assign | Tile.obj | fnv360_0822_debug, caller_sim, low, conflict (skyrim: `anonymous namespace'::EndianWFX)
@@ -25542,14 +25584,14 @@ void State00bdc6e0::FUN_00bdc6e0(unsigned int target) {
     if (target <= size)
         FUN_0042a670(target, -1);
     else
-        FUN_00ba93b0(target - size, 0);
+        std_basic_string_append_3(target - size, 0);
 }
 }   // namespace f3m_00bdc6e0
 
 // @f3 0x00bc0ce0
-// Proposed name (inferred, medium confidence): std::fill
+// name: inferred, medium confidence: std::fill
 namespace f3m_00bc0ce0 {
-void __cdecl FUN_00bc0ce0(f3m_00bc0dc0::CopyEntryFO3* first,
+void __cdecl std_fill(f3m_00bc0dc0::CopyEntryFO3* first,
                           f3m_00bc0dc0::CopyEntryFO3* last,
                           const f3m_00bc0dc0::CopyEntryFO3& value) {
     for (; first != last; ++first)
@@ -25655,10 +25697,10 @@ struct Archive00bc8fd0 {
 };
 struct Holder00bc8fd0 {
     Archive00bc8fd0* archive;
-    void FUN_00bc8fd0();
+    void NiPointer_Destructor();
 };
 // pdb: NiPointer<Archive>::~NiPointer<Archive> | Archive.obj | fnv360_0721_beta, objrun, medium
-void Holder00bc8fd0::FUN_00bc8fd0() {
+void Holder00bc8fd0::NiPointer_Destructor() {
     if (archive) {
         Counter00bc8fd0* counter = &archive->counter;
         if (InterlockedDecrement(&counter->references) == 0)
@@ -25945,13 +25987,13 @@ struct Audio {
  unsigned int unk110;
  unsigned int unk114;
  AudioThread* thread;
- void FUN_00bd24f0(int,unsigned int,int,int,ObjectPtr,Point);
- void FUN_00bd3cc0();
+ void BSAudioManager_ComposeMessage(int,unsigned int,int,int,ObjectPtr,Point);
+ void BSAudioManager_StopAudioThread();
 };
 // pdb: BSAudioManager::StopAudioThread | BSAudioManager.obj | fnv360_0822_retail, objrun, medium
-void Audio::FUN_00bd3cc0(){
+void Audio::BSAudioManager_StopAudioThread(){
  if(thread)thread->Signal();
- FUN_00bd24f0(0x34,0,0,0,0,DAT_0108ec68);
+ BSAudioManager_ComposeMessage(0x34,0,0,0,0,DAT_0108ec68);
  if(thread){thread->done.Wait();thread->BSThread_Close();}
 }
 }
@@ -25985,10 +26027,10 @@ struct State {unsigned int a,b,c;State():a(0),b(0),c(0){}~State();};
 struct File;
 typedef File* (__cdecl *OpenCallback)(const char*,int,unsigned int);
 typedef bool (__cdecl *ExistsCallback)(const char*);
-File* __cdecl FUN_00bc8120(const char*,int,unsigned int);
-bool __cdecl FUN_00bc7f00(const char*);
-void __cdecl FUN_0089f340(OpenCallback);
-void __cdecl FUN_0089f220(ExistsCallback);
+File* __cdecl FileFinder_GetFile_2(const char*,int,unsigned int);
+bool __cdecl FileFinder_AccessFile(const char*);
+void __cdecl NiFile_SetFileCreateFunc(OpenCallback);
+void __cdecl NiFile_SetFileAccessFunc(ExistsCallback);
 struct FUN_00bc8140 {
  virtual ~FUN_00bc8140();
  State state;
@@ -26000,14 +26042,14 @@ extern bool DAT_011785d4;
 // pdb params: apFileName
 FUN_00bc8140::FUN_00bc8140(int,int,bool flag) {
  if(!DAT_011785d0) DAT_011785d0=this;
- FUN_0089f340(FUN_00bc8120);
- FUN_0089f220(FUN_00bc7f00);
+ NiFile_SetFileCreateFunc(FileFinder_GetFile_2);
+ NiFile_SetFileAccessFunc(FileFinder_AccessFile);
  DAT_011785d4=flag;
 }
 }
 
 // @f3 0x00bd8220
-// Proposed name (inferred, medium confidence): BSAudioListener::ScalarDeletingDestructor
+// name: inferred, medium confidence: BSAudioListener::ScalarDeletingDestructor
 namespace f3m_00bd8220 {
 extern unsigned char DAT_00ea89c4;
 struct Object_bd8220 {
@@ -26029,27 +26071,27 @@ struct Object_bd8220 {
     unsigned int unk3c;
     unsigned int unk40;
     unsigned int unk44;
-    Object_bd8220* FUN_00bd8220(unsigned int flags);
+    Object_bd8220* BSAudioListener_ScalarDeletingDestructor(unsigned int flags);
 };
-Object_bd8220* Object_bd8220::FUN_00bd8220(unsigned int flags)
+Object_bd8220* Object_bd8220::BSAudioListener_ScalarDeletingDestructor(unsigned int flags)
 {
     table = &DAT_00ea89c4;
     unk44 = 0;
     if (flags & 1)
-        fo3_00bdaa50::DAT_01090a78.FUN_0086ba60(this);
+        fo3_00bdaa50::DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
 }   // namespace f3m_00bd8220
 
 // @f3 0x00bc0010
-// Proposed name (inferred, medium confidence): std::vector<SIdvLeafTexture>::_Ucopy
+// name: inferred, medium confidence: std::vector<SIdvLeafTexture>::_Ucopy
 #include <memory>
 namespace f3m_00bc0080 { namespace f3m_00bc0080 {
-Elem* __cdecl FUN_00bbefe0(Elem*, Elem*, Elem*, Alloc&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
-Elem* Vec::FUN_00bc0010(Elem* first, Elem* last, Elem* dest)
+Elem* __cdecl std__Uninit_copy_7(Elem*, Elem*, Elem*, Alloc&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+Elem* Vec::std_vector__Ucopy(Elem* first, Elem* last, Elem* dest)
 {
-    return FUN_00bbefe0(first, last, dest, al, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
+    return std__Uninit_copy_7(first, last, dest, al, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
 }
 } }
 
@@ -26085,27 +26127,27 @@ bool State00bced10::FUN_00bced10(unsigned int value) {
 // @f3 0x00bcf6b0
 namespace f3m_00bcf6b0 {
 extern unsigned char DAT_00ea84dc;
-struct Member_bcf6b0 { void FUN_00bd7760(); };
+struct Member_bcf6b0 { void BSAudioSynchTimer_Destructor(); };
 struct Object_bcf6b0 {
     void* table;
     unsigned int unk04, unk08, unk0c, unk10;
     Member_bcf6b0 member14;
-    Object_bcf6b0* FUN_00bcf6b0(unsigned int flags);
+    Object_bcf6b0* BSAudio_ScalarDeletingDestructor(unsigned int flags);
 };
 // pdb: BSAudio::`scalar deleting destructor' | BSAudio.obj | fnv360_0822_retail, objrun, medium
-Object_bcf6b0* Object_bcf6b0::FUN_00bcf6b0(unsigned int flags)
+Object_bcf6b0* Object_bcf6b0::BSAudio_ScalarDeletingDestructor(unsigned int flags)
 {
     table = &DAT_00ea84dc;
-    member14.FUN_00bd7760();
+    member14.BSAudioSynchTimer_Destructor();
     if (flags & 1)
-        fo3_00bdaa50::DAT_01090a78.FUN_0086ba60(this);
+        fo3_00bdaa50::DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
 }   // namespace f3m_00bcf6b0
 
 // @f3 0x00bdd8c0
-// Proposed name (inferred, medium confidence): std::vector::_Ucopy
+// name: inferred, medium confidence: std::vector::_Ucopy
 #include <memory>
 namespace f3m_00bdd8c0 {
 struct Elem00bdd8c0 {
@@ -26124,20 +26166,20 @@ struct Elem00bdd8c0 {
     unsigned int unk30;
 };
 struct Alloc00bdd8c0 {
-    Elem00bdd8c0* FUN_00bdd8c0(Elem00bdd8c0* first, Elem00bdd8c0* last, Elem00bdd8c0* dest);
+    Elem00bdd8c0* std_vector__Ucopy_2(Elem00bdd8c0* first, Elem00bdd8c0* last, Elem00bdd8c0* dest);
 };
-Elem00bdd8c0* __cdecl FUN_00bdcef0(Elem00bdd8c0*, Elem00bdd8c0*, Elem00bdd8c0*, Alloc00bdd8c0&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
-Elem00bdd8c0* Alloc00bdd8c0::FUN_00bdd8c0(Elem00bdd8c0* first, Elem00bdd8c0* last, Elem00bdd8c0* dest) {
-    return FUN_00bdcef0(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
+Elem00bdd8c0* __cdecl std__Uninit_copy_2(Elem00bdd8c0*, Elem00bdd8c0*, Elem00bdd8c0*, Alloc00bdd8c0&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+Elem00bdd8c0* Alloc00bdd8c0::std_vector__Ucopy_2(Elem00bdd8c0* first, Elem00bdd8c0* last, Elem00bdd8c0* dest) {
+    return std__Uninit_copy_2(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
 }
 
 }   // namespace f3m_00bdd8c0
 
 // @f3 0x00bdffb0
-// Proposed name (inferred, medium confidence): std::_Uninit_copy
+// name: inferred, medium confidence: std::_Uninit_copy
 namespace f3m_00bdffb0 {
 struct Pair_bdffb0 { float first; float second; };
-Pair_bdffb0* __cdecl FUN_00bdffb0(Pair_bdffb0* first, Pair_bdffb0* last, Pair_bdffb0* dest) {
+Pair_bdffb0* __cdecl std__Uninit_copy_3(Pair_bdffb0* first, Pair_bdffb0* last, Pair_bdffb0* dest) {
     unsigned int address = reinterpret_cast<unsigned int>(dest);
     for (; first != last; ++first, address += sizeof(Pair_bdffb0)) {
         if (address) {
@@ -26175,20 +26217,20 @@ void WindCurveList::FUN_00bc39b0(const f3m_00bc3b80::WindCurve& value)
 // @f3 0x00bcecc0
 namespace f3m_00bcecc0 {
 extern int DAT_00ea8424;
-struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct Obj {
     void* table;
-    void FUN_00bce610();
+    void BSFileCache_Destructor();
     Obj* FUN_00bcecc0(unsigned int flags);
 };
 // pdb: BSFileCache::`scalar deleting destructor' | BSFileCache.obj | fnv360_0822_debug, objrun_open, low
 Obj* Obj::FUN_00bcecc0(unsigned int flags)
 {
     table = &DAT_00ea8424;
-    FUN_00bce610();
+    BSFileCache_Destructor();
     if (flags & 1)
-        DAT_01090a78.FUN_0086ba60(this);
+        DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 }
@@ -26320,7 +26362,7 @@ struct Worker {
     } signal;
     int unk38, unk3c, unk40, unk44;
     bool enabled;
-    void FUN_0086ce90(int flags, void* name);
+    void BSThread_Initialize(int flags, void* name);
     void FUN_0078c030(void* p);
 };
 struct Owner {
@@ -26403,7 +26445,7 @@ void Owner::BSAudioManager_StartAudioThread()
     if (!worker)
         return;
     if (worker->handle == 0) {
-        worker->FUN_0086ce90(0x8000, &DAT_00ea8670);
+        worker->BSThread_Initialize(0x8000, &DAT_00ea8670);
         handle = worker->handle;
         worker->FUN_0078c030(DAT_011791cc);
         worker->FUN_0078c030(&DAT_00ea8670);
@@ -26417,11 +26459,11 @@ void Owner::BSAudioManager_StartAudioThread()
 }   // namespace f3m_00bd0ef0
 
 // @f3 0x00bded90
-// Proposed name (inferred, medium confidence): std::fill
+// name: inferred, medium confidence: std::fill
 namespace f3m_00bded90 {
 namespace f3m_00bded90 {
 struct Elem6 { short a0, a1; short b; };
-void __cdecl FUN_00bded90(Elem6* first, Elem6* last, const Elem6& v)
+void __cdecl std_fill_4(Elem6* first, Elem6* last, const Elem6& v)
 {
     for (; first != last; ++first)
         *first = v;
@@ -26433,7 +26475,7 @@ void __cdecl FUN_00bded90(Elem6* first, Elem6* last, const Elem6& v)
 namespace f3m_00bced40 {
 extern int DAT_00ea8464;
 extern int (__stdcall* DAT_00d9b0a4)(void* handle);
-struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct Obj {
     void* table;
@@ -26447,18 +26489,18 @@ Obj* Obj::FUN_00bced40(unsigned int flags)
     table = &DAT_00ea8464;
     DAT_00d9b0a4(handle);
     if (flags & 1)
-        DAT_01090a78.FUN_0086ba60(this);
+        DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 }
 
 // @f3 0x00bdff70
-// Proposed name (inferred, medium confidence): std::_Uninit_copy
+// name: inferred, medium confidence: std::_Uninit_copy
 #include <new>
 namespace f3m_00bdff70 {
 namespace f3m_00bdff70 {
 struct Elem12 { int a, b, c; };
-Elem12* __cdecl FUN_00bdff70(const Elem12* first, const Elem12* last, Elem12* dest)
+Elem12* __cdecl std__Uninit_copy_8(const Elem12* first, const Elem12* last, Elem12* dest)
 {
     for (; first != last; ++first, ++dest)
         new (dest) Elem12(*first);
@@ -26483,16 +26525,16 @@ struct Handle {
     ~Handle() { if (p && !InterlockedDecrement(&p->refs)) p->DeleteThis(); }
 };
 struct Owner {
-    int FUN_00bd24f0(int kind, int a, int b, int c, Handle h, Vec3 v);
-    bool FUN_00bd26e0(int a, unsigned int delay, int unused);
+    int BSAudioManager_ComposeMessage(int kind, int a, int b, int c, Handle h, Vec3 v);
+    bool BSAudioManager_PlayAfter(int a, unsigned int delay, int unused);
 };
 // pdb: BSAudioManager::PlayAfter | BSAudioManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiSoundID, aiDelay, aiPlayFlags
-bool Owner::FUN_00bd26e0(int a, unsigned int delay, int unused)
+bool Owner::BSAudioManager_PlayAfter(int a, unsigned int delay, int unused)
 {
     if (delay > 10000)
         delay = 10000;
-    FUN_00bd24f0(5, a, Now() + delay, 0, Handle(), DAT_0108ec68);
+    BSAudioManager_ComposeMessage(5, a, Now() + delay, 0, Handle(), DAT_0108ec68);
     return true;
 }
 }
@@ -26521,7 +26563,7 @@ State00bc6580* State00bc6580::FUN_00bc6580(void* input, float a, float b, float 
 }   // namespace f3m_00bc6580
 
 // @f3 0x00bd7ce0
-// Proposed name (inferred, medium confidence): BSGameSound::ScalarDeletingDestructor
+// name: inferred, medium confidence: BSGameSound::ScalarDeletingDestructor
 namespace f3m_00bd7ce0 {
 struct Member_bd7ce0 { void FUN_00bd12d0(); };
 struct Object_bd7ce0 {
@@ -26625,21 +26667,21 @@ struct Object_bd7ce0 {
     unsigned int unk184;
     unsigned int unk188;
     Member_bd7ce0 member18c;
-    Object_bd7ce0* FUN_00bd7ce0(unsigned int flags);
+    Object_bd7ce0* BSGameSound_ScalarDeletingDestructor(unsigned int flags);
 };
-Object_bd7ce0* Object_bd7ce0::FUN_00bd7ce0(unsigned int flags)
+Object_bd7ce0* Object_bd7ce0::BSGameSound_ScalarDeletingDestructor(unsigned int flags)
 {
     table = &DAT_00ea8924;
     member18c.FUN_00bd12d0();
     if (flags & 1)
-        fo3_00bdaa50::DAT_01090a78.FUN_0086ba60(this);
+        fo3_00bdaa50::DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
 }   // namespace f3m_00bd7ce0
 
 // @f3 0x00bcd510
-// Proposed name (inferred, medium confidence): BSFile::Read
+// name: inferred, medium confidence: BSFile::Read
 namespace f3m_00bcd510 {
 struct Object_bcd510 {
     virtual void slot00();
@@ -26735,9 +26777,9 @@ struct Object_bcd510 {
     unsigned int unk14c;
     unsigned int total150;
     unsigned int FUN_0089ef80(void*, unsigned int);
-    void FUN_00bcd510(void*, unsigned int);
+    void BSFile_Read(void*, unsigned int);
 };
-void Object_bcd510::FUN_00bcd510(void* input, unsigned int size)
+void Object_bcd510::BSFile_Read(void* input, unsigned int size)
 {
     if (!unk024)
         slot1c(0, 0);
@@ -26763,19 +26805,19 @@ void State00bce290::FUN_00bce290() {
 }
 
 // @f3 0x00bdce60
-// Proposed name (inferred, medium confidence): FR2MatrixVTC<float>::operator/
+// name: inferred, medium confidence: FR2MatrixVTC<float>::operator/
 #include <vector>
 namespace f3m_00bdce60 {
 struct Matrix_bdce60 {
     std::vector<float> elements;
     unsigned int firstDimension;
     unsigned int secondDimension;
-    Matrix_bdce60 FUN_0058dd90(float factor);
-    Matrix_bdce60 FUN_00bdce60(float divisor);
+    Matrix_bdce60 FR2MatrixVTC_OperatorMultiply(float factor);
+    Matrix_bdce60 FR2MatrixVTC_OperatorDivide(float divisor);
 };
 typedef char Matrix_bdce60_size_check[sizeof(Matrix_bdce60) == 0x18 ? 1 : -1];
-Matrix_bdce60 Matrix_bdce60::FUN_00bdce60(float divisor) {
-    return FUN_0058dd90(1.0f / divisor);
+Matrix_bdce60 Matrix_bdce60::FR2MatrixVTC_OperatorDivide(float divisor) {
+    return FR2MatrixVTC_OperatorMultiply(1.0f / divisor);
 }
 }   // namespace f3m_00bdce60
 
@@ -26810,11 +26852,11 @@ struct State00bd1020 {
     unsigned int unk5c;
     unsigned int unk60;
     Lookup00bd1020 lookup;
-    bool FUN_00bd1020(unsigned int key);
+    bool BSAudioManager_IsValid(unsigned int key);
 };
 // pdb: BSAudioManager::IsValid | BSAudioManager.obj | fnv360_0721_retail, objrun, medium
 // pdb params: aiSoundID
-bool State00bd1020::FUN_00bd1020(unsigned int key) {
+bool State00bd1020::BSAudioManager_IsValid(unsigned int key) {
     bool found = false;
     Node00bd1020* node = 0;
     lookup.FUN_00bea7b0(key, &node);
@@ -26827,7 +26869,7 @@ bool State00bd1020::FUN_00bd1020(unsigned int key) {
 }   // namespace f3m_00bd1020
 
 // @f3 0x00bc2830
-// Proposed name (inferred, medium confidence): std::less<std::string>::operator()
+// name: inferred, medium confidence: std::less<std::string>::operator()
 namespace f3m_00bc2830 {
 struct String_bc2830 {
     unsigned int allocator;
@@ -26837,9 +26879,9 @@ struct String_bc2830 {
     int FUN_00bbdc40(unsigned int, unsigned int, const char*, unsigned int) const;
 };
 struct Compare_bc2830 {
-    bool FUN_00bc2830(const String_bc2830& left, const String_bc2830& right);
+    bool std_less_OperatorCall(const String_bc2830& left, const String_bc2830& right);
 };
-bool Compare_bc2830::FUN_00bc2830(const String_bc2830& left, const String_bc2830& right)
+bool Compare_bc2830::std_less_OperatorCall(const String_bc2830& left, const String_bc2830& right)
 {
     unsigned int rightLength = right.length;
     const char* rightData = right.capacity >= 16 ? right.storage.heap : right.storage.buffer;
@@ -26848,7 +26890,7 @@ bool Compare_bc2830::FUN_00bc2830(const String_bc2830& left, const String_bc2830
 }   // namespace f3m_00bc2830
 
 // @f3 0x00bced70
-// Proposed name (inferred, medium confidence): BSWin32TaskletManager::~BSWin32TaskletManager
+// name: inferred, medium confidence: BSWin32TaskletManager::~BSWin32TaskletManager
 namespace f3m_00bced70 {
 
 
@@ -27004,9 +27046,9 @@ struct State00bced70 {
     unsigned int unk268;
     unsigned int unk26c;
     void* handle270;
-    void FUN_00bced70();
+    void BSWin32TaskletManager_Destructor();
 };
-void State00bced70::FUN_00bced70() {
+void State00bced70::BSWin32TaskletManager_Destructor() {
     void* handle = handle270;
     table = &DAT_00ea8490;
     CloseHandle(handle);
@@ -27064,7 +27106,7 @@ bool Mapper_bce6a0::FUN_00bce6a0(const char* path)
 }   // namespace f3m_00bce6a0
 
 // @f3 0x00bc33e0
-// Proposed name (inferred, medium confidence): std::vector::insert
+// name: inferred, medium confidence: std::vector::insert
 namespace f3m_00bc33e0 {
 namespace f3_2939 {
 void __cdecl FUN_00c01e8b();
@@ -27083,17 +27125,17 @@ public:
  Element* first;Element* last;Element* endStorage;
  unsigned int size()const{return first==0?0:last-first;}
  Iterator begin(){Element* p=first;if(p>last)FUN_00c01e8b();return Iterator(p,this);}
- void FUN_00bc2f10(Iterator,unsigned int,const Element&);
- Iterator FUN_00bc33e0(Iterator where,const Element& value);
+ void std_vector__Insert_n_2(Iterator,unsigned int,const Element&);
+ Iterator std_vector_insert(Iterator where,const Element& value);
 };
 Iterator& Iterator::operator+=(int n){
  Element* p=current+n;
  if(p>owner->last || p<owner->first)FUN_00c01e8b();
  current=p;return *this;
 }
-Iterator Vector::FUN_00bc33e0(Iterator where,const Element& value){
+Iterator Vector::std_vector_insert(Iterator where,const Element& value){
  unsigned int offset=size()==0?0:where-begin();
- FUN_00bc2f10(where,1,value);
+ std_vector__Insert_n_2(where,1,value);
  return begin()+offset;
 }
 }
@@ -27157,27 +27199,27 @@ Archive* __cdecl FUN_00bc90d0(const char* name){
 // @f3 0x00bc7960
 namespace Task2958 {
 void* __cdecl FUN_00c01530(void*,const void*,unsigned);
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct Array {
  virtual ~Array(){clear();} void clear(){if(data){Free(data);data=0;capacity=0;count=0;}}
  virtual void Allocate();
  virtual void Free(void*);
  const char** data;unsigned count,capacity;
- void FUN_005e30b0(const char** dst,const char** src,unsigned n){if(n<=0)return;if(dst<src){for(unsigned i=0;i<n;++i)FUN_00c01530(&dst[i],&src[i],4);}else if(dst>src){for(int i=n-1;i>=0;--i)FUN_00c01530(&dst[i],&src[i],4);}}
- void remove(unsigned index,unsigned amount){unsigned tail=count-index-amount;unsigned move=tail<amount?tail:amount;typedef const char* Element;for(unsigned j=0;j<amount;++j)(data+index+j)->~Element();FUN_005e30b0(data+index,data+count-move,move);count-=amount;}
+ void BSSimpleArray__MoveItems_7(const char** dst,const char** src,unsigned n){if(n<=0)return;if(dst<src){for(unsigned i=0;i<n;++i)FUN_00c01530(&dst[i],&src[i],4);}else if(dst>src){for(int i=n-1;i>=0;--i)FUN_00c01530(&dst[i],&src[i],4);}}
+ void remove(unsigned index,unsigned amount){unsigned tail=count-index-amount;unsigned move=tail<amount?tail:amount;typedef const char* Element;for(unsigned j=0;j<amount;++j)(data+index+j)->~Element();BSSimpleArray__MoveItems_7(data+index,data+count-move,move);count-=amount;}
 };
 struct FUN_00bc7960 {Array array;~FUN_00bc7960();};
 extern FUN_00bc7960* DAT_011785d0;
 // pdb: FileFinder::~FileFinder | FileFinder.obj | fnv360_0822_retail, call_gap_sim, low
-FUN_00bc7960::~FUN_00bc7960(){unsigned i=array.count;while(i--){const char* item=array.data[i];DAT_01090a78.FUN_0086ba60((void*)item);array.remove(i,1);}if(DAT_011785d0==this)DAT_011785d0=0;}
+FUN_00bc7960::~FUN_00bc7960(){unsigned i=array.count;while(i--){const char* item=array.data[i];DAT_01090a78.MemoryManager_Deallocate((void*)item);array.remove(i,1);}if(DAT_011785d0==this)DAT_011785d0=0;}
 }
 
 // @f3 0x00bc6320
-// Proposed name (inferred, medium confidence): std::fill
+// name: inferred, medium confidence: std::fill
 namespace f3m_00bc6320 {
 extern void __cdecl FUN_00c01e8b();
 
-void __cdecl FUN_00bc6320(unsigned int* param1, unsigned int* param2,
+void __cdecl std_fill_2(unsigned int* param1, unsigned int* param2,
                           unsigned int param3, unsigned int param4,
                           unsigned int* param5, unsigned int param6,
                           char* param7)
@@ -27344,7 +27386,7 @@ unsigned int GetID() const {return id;}
 unsigned int GetFlags() const {return flags;}
 void SetFlags(unsigned int value) {flags=value;}
 };
-struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
+struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78;
 struct FUN_00bd1060 {
 int unk00;
 int unk04;
@@ -27361,8 +27403,8 @@ int unk2c;
 int unk30;
 int unk34;
  FUN_00bd1060(Sound*);
- static void* operator new(size_t n) throw() {return DAT_01090a78.FUN_0086b930(n);}
- static void operator delete(void* p) {DAT_01090a78.FUN_0086ba60(p);}
+ static void* operator new(size_t n) throw() {return DAT_01090a78.MemoryManager_Allocate(n);}
+ static void operator delete(void* p) {DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 struct Queue {
 virtual void v00();
@@ -27404,10 +27446,10 @@ struct RGB_bc5520 { float r,g,b; };
 struct Color_bc5520 {
     char unk00[0x14];
     unsigned char red,green,blue;
-    RGB_bc5520 FUN_00bc5520();
+    RGB_bc5520 CBillboardLeaf_GetColor();
 };
 // pdb: CBillboardLeaf::GetColor | BillboardLeaf.obj | fnv360_0822_retail, objrun, medium
-RGB_bc5520 Color_bc5520::FUN_00bc5520() {
+RGB_bc5520 Color_bc5520::CBillboardLeaf_GetColor() {
     RGB_bc5520 result = { (float)(red / 255.0), (float)(green / 255.0), (float)(blue / 255.0) };
     return result;
 }
@@ -27433,7 +27475,7 @@ __forceinline ThreadBCF::~ThreadBCF() { CloseHandle(semaphore); DeleteCriticalSe
 // pdb params: apResult
 ThreadBCF* ThreadBCF::FUN_00bcf210(unsigned int flags) {
  this->ThreadBCF::~ThreadBCF();
- if (flags & 1) fo3_00bdaa50::DAT_01090a78.FUN_0086ba60(this);
+ if (flags & 1) fo3_00bdaa50::DAT_01090a78.MemoryManager_Deallocate(this);
  return this;
 }
 
@@ -27443,7 +27485,7 @@ ThreadBCF* ThreadBCF::FUN_00bcf210(unsigned int flags) {
 namespace f3m_00bc8900 {
 // pdb: StandardizeDataPath | Archive.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apFileName, apStandardizedFileName, aiOutSize
-int __cdecl FUN_00bc8900(const char* path, char* destination, unsigned int size) {
+int __cdecl StandardizeDataPath(const char* path, char* destination, unsigned int size) {
  if (strlen(path) > 3 && path[1] == ':') path += 3;
  if (_strnicmp(path, "data\\", 5) == 0) path += 5;
  return strcpy_s(destination, size, path);
@@ -27469,7 +27511,7 @@ struct Owner_bcde40
     int unk28;
     unsigned char unk2C;
 
-    void FUN_00bcda40();
+    void BSFile_CheckIsGood();
     unsigned char FUN_00bcde40(int value);
 };
 
@@ -27481,32 +27523,33 @@ unsigned char Owner_bcde40::FUN_00bcde40(int value)
     unk14 = 0;
     unk20 = 0;
     unk24 = value;
-    FUN_00bcda40();
+    BSFile_CheckIsGood();
     return unk2C;
 }
 }   // namespace f3m_00bcde40
 
 // @f3 0x00bdf610
+// name: medium confidence, the symbol link and a separate reading agree
 #include <vector>
 namespace Task3013 {
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct Element {
     unsigned int unk00, unk04;
     void* owned08;
     unsigned int unk0c, unk10;
-    ~Element() { if (owned08) DAT_01090a78.FUN_0086ba60(owned08); }
+    ~Element() { if (owned08) DAT_01090a78.MemoryManager_Deallocate(owned08); }
 };
 struct Vec : std::vector<Element> {
-    void FUN_00bdf2d0(iterator, size_type, const Element&);
+    void std_vector__Insert_n_7(iterator, size_type, const Element&);
     __declspec(noinline) iterator FUN_00595900(iterator first, iterator last);
-    void FUN_00bdf610(unsigned int count, Element value);
+    void std_vector_resize_7(unsigned int count, Element value);
 };
 Vec::iterator Vec::FUN_00595900(iterator first, iterator last) { return std::vector<Element>::erase(first, last); }
 // pdb: std::vector<FffModeGS,std::allocator<FffModeGS> >::resize | EgmFileIO.obj | fnv360_1110_retail, call_gap, low
 // pdb params: _Newsize
-void Vec::FUN_00bdf610(unsigned int count, Element value) {
-    if (size() < count) FUN_00bdf2d0(end(), count - size(), value);
+void Vec::std_vector_resize_7(unsigned int count, Element value) {
+    if (size() < count) std_vector__Insert_n_7(end(), count - size(), value);
     else if (count < size()) FUN_00595900(begin() + count, end());
 }
 
@@ -27522,26 +27565,26 @@ struct FUN_00bc37d0 {
  std::vector<float> a,b,c,d,e;
  FUN_00bc37d0(FUN_00bc4810*);
 };
-struct Cache {FUN_00bc37d0*& FUN_00bc4710(Input*);};
+struct Cache {FUN_00bc37d0*& std_map_OperatorIndex(Input*);};
 extern Cache DAT_0117838c;
 struct FUN_00bc4810 {
  float x,y,z;
  std::vector<float> a,b,c,d,e;
  FUN_00bc4810(Input*);
- void FUN_00bc45a0(Input*);
+ void CIdvBezierSpline_Parse(Input*);
  void FUN_00bc3e00(int);
- void FUN_00bb6a50(FUN_00bc37d0*);
+ void CIdvBezierSpline_OperatorAssign(FUN_00bc37d0*);
 };
 // pdb: CIdvBezierSpline::CIdvBezierSpline | IdvSpline.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: strInput
 FUN_00bc4810::FUN_00bc4810(Input* name){
- FUN_00bc37d0* cached=DAT_0117838c.FUN_00bc4710(name);
+ FUN_00bc37d0* cached=DAT_0117838c.std_map_OperatorIndex(name);
  if(!cached){
-  FUN_00bc45a0(name);
+  CIdvBezierSpline_Parse(name);
   FUN_00bc3e00(500);
   FUN_00bc37d0* created=new FUN_00bc37d0(this);
-  DAT_0117838c.FUN_00bc4710(name)=created;
- }else FUN_00bb6a50(cached);
+  DAT_0117838c.std_map_OperatorIndex(name)=created;
+ }else CIdvBezierSpline_OperatorAssign(cached);
 }
 }
 
@@ -27729,12 +27772,12 @@ struct OtherBC37 {
 struct FUN_00bc37d0 {
  int unk00,unk04,unk08;
  VecBC37 a,b; OtherBC37 c; VecBC37 d,e;
- void FUN_00bb6a50(void*);
+ void CIdvBezierSpline_OperatorAssign(void*);
  FUN_00bc37d0(void*);
 };
 // pdb: CIdvBezierSpline::CIdvBezierSpline | IdvSpline.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: cRight
-FUN_00bc37d0::FUN_00bc37d0(void* source) { FUN_00bb6a50(source); }
+FUN_00bc37d0::FUN_00bc37d0(void* source) { CIdvBezierSpline_OperatorAssign(source); }
 
 }   // namespace f3m_00bc37d0
 
@@ -27880,7 +27923,7 @@ void BSAudioManagerBd3c30::FUN_00bd3c30()
         m_pAudioThread->ReleaseSemaphoreAndIncrement();
 
     BSAudioManager7050* pManager = reinterpret_cast<BSAudioManager7050*>(this);
-    pManager->FUN_00bd24f0(0x35, 0, 0, 0, 0, DAT_0108ec68);
+    pManager->BSAudioManager_ComposeMessage(0x35, 0, 0, 0, 0, DAT_0108ec68);
 
     if (m_pAudioThread)
         m_pAudioThread->WaitForSound();
@@ -27892,32 +27935,33 @@ void BSAudioManagerBd3c30::FUN_00bd3c30()
 namespace f3m_00bc8f30 {
 struct Archive_bc8; typedef unsigned int (__cdecl *ArchiveCallback_bc8)(Archive_bc8*, void*, unsigned int, unsigned int*, unsigned int);
 unsigned int __cdecl FUN_00bc8ef0(Archive_bc8*, void*, unsigned int, unsigned int*, unsigned int);
-unsigned int __cdecl FUN_00bcd5a0(Archive_bc8*, void*, unsigned int, unsigned int*, unsigned int);
+unsigned int __cdecl BSFile_WrNoSwap(Archive_bc8*, void*, unsigned int, unsigned int*, unsigned int);
 struct OwnerBC8 {
  int unk00,unk04; ArchiveCallback_bc8 first; ArchiveCallback_bc8 second;
- void FUN_00bcdc30(int value);
+ void BSFile_SetEndianSwap(int value);
  void FUN_00bc8f30(int value);
 };
 // pdb: ArchiveFile::SetEndianSwap | Archive.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: bDoSwap
 void OwnerBC8::FUN_00bc8f30(int value) {
- if ((unsigned char)value != 0) FUN_00bcdc30(value);
- else { first=&FUN_00bc8ef0; second=&FUN_00bcd5a0; }
+ if ((unsigned char)value != 0) BSFile_SetEndianSwap(value);
+ else { first=&FUN_00bc8ef0; second=&BSFile_WrNoSwap; }
 }
 
 
 }   // namespace f3m_00bc8f30
 
 // @f3 0x00bd1120
+// name: medium confidence, the symbol link and a separate reading agree
 extern char DAT_00ea8564;
 namespace f3m_00bd1120 {
-struct Obj_bd1120 { void* table; void FUN_00aa53c0(); Obj_bd1120* FUN_00bd1120(unsigned int flags); };
+struct Obj_bd1120 { void* table; void FUN_00aa53c0(); Obj_bd1120* AudioLoadTask_ScalarDeletingDestructor(unsigned int flags); };
 // pdb: AudioLoadTask::`scalar deleting destructor' | BSAudioManager.obj | fnv360_0721_beta, objrun, low, conflict (skyrim: BSAudioManager::GetAudioThreadSleepTime)
-Obj_bd1120* Obj_bd1120::FUN_00bd1120(unsigned int flags) {
+Obj_bd1120* Obj_bd1120::AudioLoadTask_ScalarDeletingDestructor(unsigned int flags) {
     table = &DAT_00ea8564;
     FUN_00aa53c0();
     if (flags & 1)
-        fo3_00bdaa50::DAT_01090a78.FUN_0086ba60(this);
+        fo3_00bdaa50::DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 }   // namespace f3m_00bd1120
@@ -27982,7 +28026,7 @@ extern float FUN_00dbe1e0;
 namespace f3m_00bc4ac0 {
 struct PV { float v; int z; };
 // pdb: Random::Mean | IdvRandom.obj | fnv360_0822_retail, vtable, medium
-void __stdcall FUN_00bc4ac0(PV *__restrict p)
+void __stdcall Random_Mean(PV *__restrict p)
 {
     p->v = FUN_00dbe1e0;
     p->z = 0;
@@ -27997,8 +28041,8 @@ class C
 {
 public:
     int unk00;
-    C* FUN_00bd6800(int);
-    int FUN_00bd1c80();
+    C* BSAudioManager_QInstance(int);
+    int BSAudioManager_GetDuration();
     int FUN_00bd0270();
 };
 
@@ -28009,8 +28053,8 @@ int C::FUN_00bd0270()
     if (v == -1)
         return 0;
 
-    C* p = (C*)FUN_00bd6800(v);
-    int r = p->FUN_00bd1c80();
+    C* p = (C*)BSAudioManager_QInstance(v);
+    int r = p->BSAudioManager_GetDuration();
     _ReadWriteBarrier();
     return r;
 }
@@ -28089,15 +28133,15 @@ template <class T> class NiPointer
 
 struct f3m_00bd27f0_Obj
 {
-    void FUN_00bd24f0(int type, int flag, int value, int extra, f3m_00bd27f0::NiPointer<f3m_00bd27f0::RefObject> obj, NiPoint3 pos);
-    void FUN_00bd27f0(f3m_00bd27f0::RefObject* obj, float seconds, int extra);
+    void BSAudioManager_ComposeMessage(int type, int flag, int value, int extra, f3m_00bd27f0::NiPointer<f3m_00bd27f0::RefObject> obj, NiPoint3 pos);
+    void BSAudioManager_StopMovingSounds(f3m_00bd27f0::RefObject* obj, float seconds, int extra);
 };
 
 // pdb: BSAudioManager::StopMovingSounds | BSAudioManager.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apObj, afFadeSeconds, aiFlags
-void f3m_00bd27f0_Obj::FUN_00bd27f0(f3m_00bd27f0::RefObject* obj, float seconds, int extra)
+void f3m_00bd27f0_Obj::BSAudioManager_StopMovingSounds(f3m_00bd27f0::RefObject* obj, float seconds, int extra)
 {
-    FUN_00bd24f0(0x29, 0, (int)(seconds * 1000.0), extra, obj, NiPoint3::ZERO);
+    BSAudioManager_ComposeMessage(0x29, 0, (int)(seconds * 1000.0), extra, obj, NiPoint3::ZERO);
 }
 }   // namespace f3m_00bd27f0
 
@@ -28181,6 +28225,7 @@ bool f3m_00bce4c0_Obj::FUN_00bce4c0(char* dest, int unused)
 }   // namespace f3m_00bce4c0
 
 // @f3 0x00bcde70
+// name: medium confidence, the symbol link and a separate reading agree
 #include <stdio.h>
 namespace f3m_00bcde70 {
 
@@ -28198,13 +28243,13 @@ struct f3m_00bcde70_File
     int unk30; int unk34; int unk38; int unk3c; int unk40;
     char m_acPath[0x104];
 
-    void FUN_00bcda40();
-    bool FUN_00bcde70(int unused, bool text);
+    void BSFile_CheckIsGood();
+    bool BSFile_Open(int unused, bool text);
 };
 
 // pdb: BSFile::Open | BSFile.obj | fnv360_0822_retail, call_gap, low
 // pdb params: abWaitForOpen, abTextMode
-bool f3m_00bcde70_File::FUN_00bcde70(int unused, bool text)
+bool f3m_00bcde70_File::BSFile_Open(int unused, bool text)
 {
     if (m_pFile != 0)
         return true;
@@ -28235,7 +28280,7 @@ bool f3m_00bcde70_File::FUN_00bcde70(int unused, bool text)
         m_pFile = 0;
         fopen_s(&m_pFile, m_acPath, mode);
     }
-    FUN_00bcda40();
+    BSFile_CheckIsGood();
     return m_bGood;
 }
 }   // namespace f3m_00bcde70
@@ -28295,7 +28340,7 @@ struct Alloc { char unk00; };
 struct CatTag {};
 struct CheckedTag {};
 inline CatTag PtrCat(Elem*, Elem*) { CatTag cat; return cat; }
-Elem* __cdecl FUN_00bc5d30(Elem* first, Elem* last, Elem* dest, Alloc& al, CatTag cat, CheckedTag checked);
+Elem* __cdecl std__Uninit_copy(Elem* first, Elem* last, Elem* dest, Alloc& al, CatTag cat, CheckedTag checked);
 }
 struct f3m_00bc5ed0_Vector
 {
@@ -28306,12 +28351,12 @@ struct f3m_00bc5ed0_Vector
 // pdb params: _Right
 f3m_00bc5ed0::Elem* f3m_00bc5ed0_Vector::FUN_00bc5ed0(f3m_00bc5ed0::Elem* first, f3m_00bc5ed0::Elem* last, f3m_00bc5ed0::Elem* dest)
 {
-    return f3m_00bc5ed0::FUN_00bc5d30(first, last, dest, m_kAlval, f3m_00bc5ed0::PtrCat(first, dest), f3m_00bc5ed0::CheckedTag());
+    return f3m_00bc5ed0::std__Uninit_copy(first, last, dest, m_kAlval, f3m_00bc5ed0::PtrCat(first, dest), f3m_00bc5ed0::CheckedTag());
 }
 }   // namespace f3m_00bc5ed0
 
 // @f3 0x00bc2080
-// Proposed name (inferred, medium confidence): std::_Tree::_Max
+// name: inferred, medium confidence: std::_Tree::_Max
 namespace f3m_00bc2080 {
 struct Node2080 {
     int unk00;
@@ -28329,7 +28374,7 @@ struct Node2080 {
     unsigned char unk2D;
 };
 
-Node2080* __cdecl FUN_00bc2080(Node2080* first)
+Node2080* __cdecl std__Tree__Max(Node2080* first)
 {
     Node2080* cur = first;
     while (!cur->next08->unk2D) {
@@ -28359,10 +28404,10 @@ namespace f3m_00bc8610 {
 struct S {
     char buf[0x154];
     int fld;
-    int FUN_00bc8610();
+    int PlayerCharacter_GetDesiredTarget();
 };
 // pdb: PlayerCharacter::GetDesiredTarget | PlayerCharacter.obj | fnv360_0822_retail, vtable, medium
-int S::FUN_00bc8610()
+int S::PlayerCharacter_GetDesiredTarget()
 {
     return fld;
 }
@@ -28507,7 +28552,7 @@ FUN_00bcd680::FUN_00bcd680() {
 }   // namespace f3m_00bcd680
 
 // @f3 0x00bc5d30
-// Proposed name (inferred, medium confidence): std::_Uninit_copy
+// name: inferred, medium confidence: std::_Uninit_copy
 namespace f3m_00bc5d30 {
 namespace f3m_00bc5d30 {
 struct Pair5d30 {
@@ -28517,7 +28562,7 @@ struct Pair5d30 {
     int iSecond;
 };
 
-Pair5d30* __cdecl FUN_00bc5d30(const Pair5d30* a_pFirst, const Pair5d30* a_pLast, Pair5d30* a_pDest) {
+Pair5d30* __cdecl std__Uninit_copy(const Pair5d30* a_pFirst, const Pair5d30* a_pLast, Pair5d30* a_pDest) {
     for (; a_pFirst != a_pLast; ++a_pFirst, ++a_pDest)
         new (a_pDest) Pair5d30(*a_pFirst);
     return a_pDest;
@@ -28526,10 +28571,11 @@ Pair5d30* __cdecl FUN_00bc5d30(const Pair5d30* a_pFirst, const Pair5d30* a_pLast
 }   // namespace f3m_00bc5d30
 
 // @f3 0x00bd7330
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 namespace f3m_00bd7330 {
 
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 
 struct SpinLock { volatile long owner; long count; void FUN_00409a80(int);
@@ -28546,7 +28592,7 @@ extern char DAT_011791a8;
 struct SoundMsg {
     void FUN_00bd1420();
     ~SoundMsg() { FUN_00bd1420(); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct NiPoint3 { float x, y, z; };
@@ -28597,7 +28643,7 @@ struct BSSoundInfo {
         m_uiPlaybackFlags = 0;
         m_bValueAt14 = false;
     }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct SoundMsgV {
@@ -28641,7 +28687,7 @@ struct Map {
     unsigned int m_uiHashSize;
     MapItem** m_ppkHashTable;
     unsigned int m_uiCount;
-    void FUN_0089a5d0(void*& pos, unsigned int& key, void*& val) {
+    void NiTMapBase_GetNext_2(void*& pos, unsigned int& key, void*& val) {
         MapItem* node=(MapItem*)pos; key=node->key;val=node->val;
         if(node->next) pos=node->next;
         else {unsigned index=KeyToHashIndex(node->key);for(++index;index<m_uiHashSize;++index){node=m_ppkHashTable[index];if(node){pos=node;return;}}pos=0;}
@@ -28687,20 +28733,20 @@ struct AudioMgr {
     int unk11c, unk120, unk124, unk128, unk12c, unk130, unk134, unk138;
     char* m_13c;
 
-    void FUN_00bd71f0(int unused);
-    void FUN_00bd1850(unsigned int id, int a);
-    void FUN_00bd3d60(int a);
-    void FUN_00bd7330();
+    void BSAudioManager_Update(int unused);
+    void BSAudioManager_SetVoiceState(unsigned int id, int a);
+    void BSAudioManager_AddToCache(int a);
+    void BSAudioManager_Shutdown();
 };
 
 // pdb: BSAudioManager::Shutdown | BSAudioManager.obj | fnv360_0822_retail, objrun_prop, low
-void AudioMgr::FUN_00bd7330()
+void AudioMgr::BSAudioManager_Shutdown()
 {
     if (!DAT_011790c8->bIsMultiThreaded)
     {
-        FUN_00bd71f0(0);
-        FUN_00bd71f0(0);
-        FUN_00bd71f0(0);
+        BSAudioManager_Update(0);
+        BSAudioManager_Update(0);
+        BSAudioManager_Update(0);
     }
 
     SoundMsg* pInfo;
@@ -28726,10 +28772,10 @@ void AudioMgr::FUN_00bd7330()
     void* pos = pMap->GetFirstPos();
     while (pos)
     {
-        pMap->FUN_0089a5d0(pos, key, (void*&)pMsg);
+        pMap->NiTMapBase_GetNext_2(pos, key, (void*&)pMsg);
         SoundMsgV* pDelete = pMsg;
         pMap->FUN_00899cf0(pDelete->GetID());
-        FUN_00bd1850(pDelete->GetID(), 0);
+        BSAudioManager_SetVoiceState(pDelete->GetID(), 0);
         delete pDelete;
     }
 
@@ -28740,7 +28786,7 @@ void AudioMgr::FUN_00bd7330()
     key = 0;
     while (pos2)
     {
-        m_74.FUN_0089a5d0(pos2, key, (void*&)pDel);
+        m_74.NiTMapBase_GetNext_2(pos2, key, (void*&)pDel);
         unsigned int k = key;
         while (m_64.GetAt(k, pOut))
         {
@@ -28755,10 +28801,10 @@ void AudioMgr::FUN_00bd7330()
 
     char cSave = DAT_011791a8;
     DAT_011791a8 = 0;
-    FUN_00bd3d60(0);
+    BSAudioManager_AddToCache(0);
     DAT_011791a8 = cSave;
 
-    DAT_01090a78.FUN_0086ba60(m_13c);
+    DAT_01090a78.MemoryManager_Deallocate(m_13c);
 }
 
 }
@@ -28865,7 +28911,7 @@ struct Item_b6 {
     short unk182;
     Group_b6* groups;
     bool FUN_00bc95f0(int a, int* outIdx, int c);
-    bool FUN_00bc97a0(int idx, int b, int* outSub, int d, int e);
+    bool Archive_FindFileInDirectory(int idx, int b, int* outSub, int d, int e);
 };
 struct ItemPtr_b6 {
     Item_b6* p;
@@ -28878,7 +28924,7 @@ extern Node_b6* g_itemList_b6;
 
 // pdb: ArchiveManager::InvalidateFileInArchives | Archive.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arDirectoryHash, arFileHash, aiArchiveTypes
-void __cdecl FUN_00bcb6b0(int a1, int a2, unsigned short mask)
+void __cdecl ArchiveManager_InvalidateFileInArchives(int a1, int a2, unsigned short mask)
 {
     Node_b6* node = g_itemList_b6;
     while (node && (node->next || node->item))
@@ -28889,7 +28935,7 @@ void __cdecl FUN_00bcb6b0(int a1, int a2, unsigned short mask)
         if ((item->flags180 & mask) && item->FUN_00bc95f0(a1, &idx, 0))
         {
             int fi = idx;
-            if (item->FUN_00bc97a0(fi, a2, &sub, 0, 0))
+            if (item->Archive_FindFileInDirectory(fi, a2, &sub, 0, 0))
                 { Entry_b6* e = item->groups[fi].entries + sub; e->flags &= 0x80000000; }
         }
         node = node->next;
@@ -29024,13 +29070,13 @@ struct Archive {
     unsigned char flags1b4;
     bool FUN_00bc8d10(FileEntry* apEntry, const char* apPath);
     bool FUN_00bc8db0(FileEntry* apEntry, bool abFlag);
-    const char* FUN_00bc9390(unsigned int auiFolder, unsigned int auiFile);
-    bool FUN_00bc97a0(unsigned int auiFolderIndex, KeyRef apFileHash, unsigned int* apFileIndex, const char* apPath, bool abFlag);
+    const char* Archive_GetFileString(unsigned int auiFolder, unsigned int auiFile);
+    bool Archive_FindFileInDirectory(unsigned int auiFolderIndex, KeyRef apFileHash, unsigned int* apFileIndex, const char* apPath, bool abFlag);
 };
 
 // pdb: Archive::FindFileInDirectory | Archive.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: aiDirectoryIndex, arFileNameHash, ariFileIndex, apFileName, abSkipSecondaryArchiveCheck
-bool Archive::FUN_00bc97a0(unsigned int auiFolderIndex, KeyRef apFileHash, unsigned int* apFileIndex, const char* apPath, bool abFlag)
+bool Archive::Archive_FindFileInDirectory(unsigned int auiFolderIndex, KeyRef apFileHash, unsigned int* apFileIndex, const char* apPath, bool abFlag)
 {
     if (flags1b4 & 1)
         return false;
@@ -29074,7 +29120,7 @@ bool Archive::FUN_00bc97a0(unsigned int auiFolderIndex, KeyRef apFileHash, unsig
                 if (apPath && DAT_011786e4 && (bool)((flags16c >> 1) & 1)) {
                     char buffer[260];
                     FUN_00c024fd(apPath, 0, 0, 0, 0, buffer, 260, 0, 0);
-                    const char* name = FUN_00bc9390(auiFolderIndex, middle);
+                    const char* name = Archive_GetFileString(auiFolderIndex, middle);
                     if (FUN_00c009eb(name, buffer))
                         result = false;
                 }
@@ -29092,11 +29138,11 @@ struct FUN_00bd7880_cls
 {
     char pad_00[8];
     unsigned int m_08;
-    int FUN_00bd7880();
+    int BSGameSound_Is3DSound();
 };
 
 // pdb: BSGameSound::Is3DSound | BSGameSound.obj | fnv360_0822_retail, call_gap_sim, medium
-int FUN_00bd7880_cls::FUN_00bd7880()
+int FUN_00bd7880_cls::BSGameSound_Is3DSound()
 {
     return (m_08 >> 1) & 1;
 }
@@ -29435,7 +29481,7 @@ bool ScaleOwner::FUN_00bd87a0(float scale)
 }   // namespace f3m_00bd87a0
 
 // @f3 0x00bd2410
-// Proposed name (inferred, medium confidence): BSAudioManager::FreeQueueMessage
+// name: inferred, medium confidence: BSAudioManager::FreeQueueMessage
 namespace f3m_00bd2410 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
@@ -29489,16 +29535,16 @@ extern AFEventTriple DAT_0108ec68;
 struct SoundRec;
 struct SoundStack {
     int unk00, unk04, unk08, unk0c;
-    void FUN_00bd1f10(SoundRec* rec);
+    void AudioMessageStack_Push(SoundRec* rec);
 };
 
 struct Msg {
     int unk00, unk04, unk08, unk0c;
     RcObj* unk10;
     void FUN_00bd14f0(RcRef value);
-    void FUN_00bd1590(int a1, int a2, int a3, int a4, RcRef p, AFEventTriple v);
+    void BSSoundMessage_Set(int a1, int a2, int a3, int a4, RcRef p, AFEventTriple v);
 };
-void __cdecl FUN_00aaace0(RcObj* obj);
+void __cdecl NiObjectGarbage_Add(RcObj* obj);
 
 struct SndOwner {
     void* unk00;
@@ -29515,21 +29561,21 @@ struct SndOwner {
     void* unk2C;
     void* unk30;
     SoundStack unk34;
-    void FUN_00bd2410(Msg* msg);
+    void BSAudioManager_FreeQueueMessage(Msg* msg);
 };
 
-void SndOwner::FUN_00bd2410(Msg* msg)
+void SndOwner::BSAudioManager_FreeQueueMessage(Msg* msg)
 {
     RcRef h(0);
     RcObj* p = msg->unk10;
     if (p) {
         h = p;
         msg->FUN_00bd14f0(RcRef(0));
-        FUN_00aaace0(p);
+        NiObjectGarbage_Add(p);
         h.Release();
     }
-    msg->FUN_00bd1590(0, 0, 0, 0, RcRef(0), DAT_0108ec68);
-    unk34.FUN_00bd1f10((SoundRec*)msg);
+    msg->BSSoundMessage_Set(0, 0, 0, 0, RcRef(0), DAT_0108ec68);
+    unk34.AudioMessageStack_Push((SoundRec*)msg);
 }
 }   // namespace f3m_00bd2410
 
@@ -29733,7 +29779,7 @@ struct SoundEntry
 
 struct Heap
 {
-    void FUN_0086ba60(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 
@@ -29778,8 +29824,8 @@ struct SoundMap
         }
         return 0;
     }
-    void FUN_0089a5d0(MapItem*& pos, unsigned int& key, SoundEntry*& val);
-    void FUN_00880f70(unsigned int key, SoundEntry* val);
+    void NiTMapBase_GetNext_2(MapItem*& pos, unsigned int& key, SoundEntry*& val);
+    void NiTMapBase_SetAt_4(unsigned int key, SoundEntry* val);
     bool FUN_00899cf0(unsigned int key);
     void FUN_006bd950();
 };
@@ -29831,11 +29877,11 @@ struct SoundSystem
     int unkC0;
     CRITICAL_SECTION lock;
 
-    void FUN_00bd1690();
+    void BSAudioManager_SynchVoiceStates();
 };
 
 // pdb: BSAudioManager::SynchVoiceStates | BSAudioManager.obj | fnv360_0822_retail, call_gap, medium
-void SoundSystem::FUN_00bd1690()
+void SoundSystem::BSAudioManager_SynchVoiceStates()
 {
     EnterCriticalSection(&lock);
     if (pending.m_uiCount)
@@ -29845,7 +29891,7 @@ void SoundSystem::FUN_00bd1690()
         {
             unsigned int key;
             SoundEntry* val;
-            pending.FUN_0089a5d0(pos, key, val);
+            pending.NiTMapBase_GetNext_2(pos, key, val);
             unsigned int k = key;
             SoundEntry* old;
             while (active.GetAt(k, old))
@@ -29856,18 +29902,18 @@ void SoundSystem::FUN_00bd1690()
                 if (old)
                 {
                     old->Reset();
-                    DAT_01090a78.FUN_0086ba60(old);
+                    DAT_01090a78.MemoryManager_Deallocate(old);
                 }
             }
             SoundEntry* v = val;
             if (v->unk000 != 0)
             {
-                active.FUN_00880f70(k, v);
+                active.NiTMapBase_SetAt_4(k, v);
             }
             else
             {
                 v->Reset2();
-                DAT_01090a78.FUN_0086ba60(v);
+                DAT_01090a78.MemoryManager_Deallocate(v);
             }
         }
         pending.FUN_006bd950();
@@ -29878,7 +29924,7 @@ void SoundSystem::FUN_00bd1690()
 }
 
 // @f3 0x00bc43a0
-// Proposed name (inferred, medium confidence): std::_Tree::insert
+// name: inferred, medium confidence: std::_Tree::insert
 namespace f3m_00bc43a0 {
 namespace hint_insert {
 struct Value { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c; };
@@ -29903,10 +29949,10 @@ struct Tree {
  static char& isnil(Node* n) { return n->nil; }
  Node*& Rmost() const { return head->right; }
  Iter end() { return Iter(head, this); }
- bool FUN_00bc2830(const Value&,const Value&);
- Iter FUN_00bc3560(bool,Node*,const Value&);
- InsertResult FUN_00bc3a50(const Value&);
- Iter FUN_00bc43a0(Iter hint,const Value& value);
+ bool std_less_OperatorCall(const Value&,const Value&);
+ Iter std__Tree__Insert(bool,Node*,const Value&);
+ InsertResult std__Tree_insert(const Value&);
+ Iter std__Tree_insert_2(Iter hint,const Value& value);
 };
 
 void Iter::Dec() {
@@ -29923,31 +29969,31 @@ bool Iter::Equals(const Iter& r) const {
  if (owner == 0 || owner != r.owner) FUN_00c01e8b();
  return node == r.node;
 }
-Iter Tree::FUN_00bc43a0(Iter hint,const Value& value) {
+Iter Tree::std__Tree_insert_2(Iter hint,const Value& value) {
  Iter next;
- if(count==0) return FUN_00bc3560(true,head,value);
+ if(count==0) return std__Tree__Insert(true,head,value);
  Node* first=head->left;
  Tree* owner=hint.owner;
  if(!owner || owner!=this) FUN_00c01e8b();
  Node* node=hint.node;
  if(node==first) {
-  if(FUN_00bc2830(value,val(node))) return FUN_00bc3560(true,node,value);
+  if(std_less_OperatorCall(value,val(node))) return std__Tree__Insert(true,node,value);
  } else {
   Node* endn=head;
   if(!owner || owner!=this) FUN_00c01e8b();
   if(node==endn) {
-   if(FUN_00bc2830(val(Rmost()),value)) return FUN_00bc3560(false,Rmost(),value);
-  } else if(FUN_00bc2830(value,val(node))
-     && FUN_00bc2830(val((--(next=hint)).Mynode()),value)) {
-   if(isnil(right(next.Mynode()))) return FUN_00bc3560(false,next.Mynode(),value);
-   return FUN_00bc3560(true,node,value);
-  } else if(FUN_00bc2830(val(node),value)
-     && ((++(next=hint)).Equals(end()) || FUN_00bc2830(value,val(next.Mynode())))) {
-   if(isnil(right(node))) return FUN_00bc3560(false,node,value);
-   return FUN_00bc3560(true,next.Mynode(),value);
+   if(std_less_OperatorCall(val(Rmost()),value)) return std__Tree__Insert(false,Rmost(),value);
+  } else if(std_less_OperatorCall(value,val(node))
+     && std_less_OperatorCall(val((--(next=hint)).Mynode()),value)) {
+   if(isnil(right(next.Mynode()))) return std__Tree__Insert(false,next.Mynode(),value);
+   return std__Tree__Insert(true,node,value);
+  } else if(std_less_OperatorCall(val(node),value)
+     && ((++(next=hint)).Equals(end()) || std_less_OperatorCall(value,val(next.Mynode())))) {
+   if(isnil(right(node))) return std__Tree__Insert(false,node,value);
+   return std__Tree__Insert(true,next.Mynode(),value);
   }
  }
- return FUN_00bc3a50(value).first;
+ return std__Tree_insert(value).first;
 }
 }
 }   // namespace f3m_00bc43a0
@@ -30224,7 +30270,7 @@ public:
     Obj* FUN_00bd7c10();
 };
 
-extern "C" void __declspec(noinline) __cdecl FUN_00bd7a00(void);
+extern "C" void __declspec(noinline) __cdecl BSGameSound_Init(void);
 
 // pdb: BSGameSound::BSGameSound | BSGameSound.obj | fnv360_0822_retail, objrun_prop, low
 Obj* Obj::FUN_00bd7c10() {
@@ -30232,18 +30278,18 @@ Obj* Obj::FUN_00bd7c10() {
     unk194 = 0;
     unk18c = 0;
     unk190 = 0;
-    FUN_00bd7a00();
+    BSGameSound_Init();
     return this;
 }
 
-extern "C" void __cdecl FUN_00bd7a00(void) { DAT_00ea8924 = (char)DAT_00ea8924_h; }
+extern "C" void __cdecl BSGameSound_Init(void) { DAT_00ea8924 = (char)DAT_00ea8924_h; }
 }
 }   // namespace f3m_00bd7c10
 
 // @f3 0x00bdc820
-// Proposed name (inferred, medium confidence): FR2MatrixVTC<float>::operator-
+// name: inferred, medium confidence: FR2MatrixVTC<float>::operator-
 namespace f3m_00bdc820 {
-extern "C" void __cdecl FUN_00bdc3d0(const char* file, int line);
+extern "C" void __cdecl fr2Assert(const char* file, int line);
 void __cdecl FUN_00c01e8b();
 
 struct FMat;
@@ -30276,7 +30322,7 @@ struct FMat {
         return FIter(this, q);
     }
     void FUN_0058dc00(int rows, int cols);
-    FMat* FUN_00bdc820(FMat* dst, const FMat* rhs) const;
+    FMat* FR2MatrixVTC_OperatorSubtract(FMat* dst, const FMat* rhs) const;
 };
 
 inline float& FIter::operator*() const {
@@ -30289,11 +30335,11 @@ inline FIter& FIter::operator++() {
     return *this;
 }
 
-FMat* FMat::FUN_00bdc820(FMat* dst, const FMat* rhs) const
+FMat* FMat::FR2MatrixVTC_OperatorSubtract(FMat* dst, const FMat* rhs) const
 {
     float* volatile vz = 0;
     if (m_rows != rhs->m_rows || m_cols != rhs->m_cols) {
-        FUN_00bdc3d0("c:\\_fallout3\\platforms\\common\\code\\sdk\\facegen\\matrixVT.hpp", 0x1ca);
+        fr2Assert("c:\\_fallout3\\platforms\\common\\code\\sdk\\facegen\\matrixVT.hpp", 0x1ca);
     }
     dst->FUN_0058dc00(m_rows, m_cols);
 
@@ -30451,20 +30497,21 @@ struct D97 {
     void* unk214;
     Vec3R unk218;
 
-    bool FUN_00bd7880();
-    bool FUN_00bd7890();
+    bool BSGameSound_Is3DSound();
+    bool BSGameSound_Is2DRadiusSound();
     Vec3R FUN_00bd9d70();
 };
 
 // pdb: BSFile::OpenByFilePointer | BSFile.obj | tesv_win, objrun_open, low
 Vec3R D97::FUN_00bd9d70() {
-    if (!FUN_00bd7880() && !FUN_00bd7890())
+    if (!BSGameSound_Is3DSound() && !BSGameSound_Is2DRadiusSound())
         return Vec3R(0.0f, 0.0f, 0.0f);
     return unk218;
 }
 }   // namespace f3m_00bd9d70
 
 // @f3 0x00bde650
+// name: medium confidence, the symbol link and a separate reading agree
 #include <vector>
 namespace f3m_00bde650 {
 
@@ -30480,14 +30527,14 @@ struct Elem {
     FUN_0042f0d0 parts[3];
 };
 struct List : std::vector<Elem> {
-    void FUN_00bde650(size_type newSize, Elem value);
+    void std_vector_resize_5(size_type newSize, Elem value);
 };
 }
 
 // std::vector<Elem>::resize(n, value) (VC8 release body)
 // pdb: std::vector<FffModeTexS,std::allocator<FffModeTexS> >::resize | EgtFileIO_Sdk.obj | fnv360_0822_debug, call_gap, low
 // pdb params: _Newsize
-void f3m_00bde650::List::FUN_00bde650(size_type newSize, Elem value)
+void f3m_00bde650::List::std_vector_resize_5(size_type newSize, Elem value)
 {
     if (size() < newSize)
         _Insert_n(end(), newSize - size(), value);
@@ -30497,13 +30544,14 @@ void f3m_00bde650::List::FUN_00bde650(size_type newSize, Elem value)
 }   // namespace f3m_00bde650
 
 // @f3 0x00bc9390
+// name: medium confidence, the symbol link and a separate reading agree
 namespace a34 {
 extern int FUN_00e2c4d0;
 extern int DAT_0106908c;
 struct QMem
 {
-    void FUN_0086ba60(void* p);
-    void* FUN_0086b930(unsigned int uiSize);
+    void MemoryManager_Deallocate(void* p);
+    void* MemoryManager_Allocate(unsigned int uiSize);
 };
 extern QMem DAT_01090a78;
 struct QEntry
@@ -30663,12 +30711,12 @@ class QArc
         }
         return m_pcName;
     }
-    char* FUN_00bc9390(unsigned int uiFolder, unsigned int uiFile);
+    char* Archive_GetFileString(unsigned int uiFolder, unsigned int uiFile);
 };
 
 // pdb: Archive::GetFileString | Archive.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: aiDirectoryIndex, aiFileIndex
-char* QArc::FUN_00bc9390(unsigned int uiFolder, unsigned int uiFile)
+char* QArc::Archive_GetFileString(unsigned int uiFolder, unsigned int uiFile)
 {
     if (m_ucFlags & 0x20)
         return m_pcName + m_ppuiOffsets[uiFolder][uiFile];
@@ -30676,10 +30724,10 @@ char* QArc::FUN_00bc9390(unsigned int uiFolder, unsigned int uiFile)
     {
         if (m_pcName)
         {
-            DAT_01090a78.FUN_0086ba60(m_pcName);
+            DAT_01090a78.MemoryManager_Deallocate(m_pcName);
             m_pcName = 0;
         }
-        m_pcName = (char*)DAT_01090a78.FUN_0086b930(0x100);
+        m_pcName = (char*)DAT_01090a78.MemoryManager_Allocate(0x100);
         unsigned int uiLen = 0;
         bool bDirect;
         if (DAT_0106908c == 1)
@@ -30749,20 +30797,21 @@ void __cdecl FUN_00bcf080(f3m_00bcf080::Worker* worker)
 }   // namespace f3m_00bcf080
 
 // @f3 0x00bde1d0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <vector>
 namespace f3m_00bde1d0 {
 
 namespace f3m_00bde1d0 {
 typedef char Elem;
 struct List : std::vector<Elem> {
-    void FUN_00bde1d0(size_type newSize, Elem value);
+    void std_vector_resize_4(size_type newSize, Elem value);
 };
 }
 
 // std::vector::resize(n, value) (VC8 release body)
 // pdb: std::vector<signed char,std::allocator<signed char> >::resize | EgtFileIO_Sdk.obj | fnv360_0822_debug, call_gap, low
 // pdb params: _Newsize
-void f3m_00bde1d0::List::FUN_00bde1d0(size_type newSize, Elem value)
+void f3m_00bde1d0::List::std_vector_resize_4(size_type newSize, Elem value)
 {
     if (size() < newSize)
         _Insert_n(end(), newSize - size(), value);
@@ -30772,7 +30821,7 @@ void f3m_00bde1d0::List::FUN_00bde1d0(size_type newSize, Elem value)
 }   // namespace f3m_00bde1d0
 
 // @f3 0x00bc2060
-// Proposed name (inferred, medium confidence): std::_Tree::_Min
+// name: inferred, medium confidence: std::_Tree::_Min
 namespace f3m_00bc2060 {
 namespace f3m_00bc2060 {
 struct Node {
@@ -30786,7 +30835,7 @@ struct Node {
 }
 
 // std::_Tree::_Min (VC8 xtree body)
-f3m_00bc2060::Node* __cdecl FUN_00bc2060(f3m_00bc2060::Node* node)
+f3m_00bc2060::Node* __cdecl std__Tree__Min(f3m_00bc2060::Node* node)
 {
     while (!node->left->isNil)
         node = node->left;
@@ -30816,6 +30865,7 @@ void __cdecl FUN_00bc3850()
 }   // namespace f3m_00bc3850
 
 // @f3 0x00bc4710
+// name: medium confidence, the symbol link and a separate reading agree
 #include <map>
 #include <string>
 namespace f3m_00bc4710 {
@@ -30823,13 +30873,13 @@ namespace f3m_00bc4710 {
 namespace f3m_00bc4710 {
 // std::map<std::string, T*>::operator[] (VC8 release body) on a derived map
 struct Registry : std::map<std::string, FUN_00bc2e20*> {
-    mapped_type& FUN_00bc4710(const key_type& key);
+    mapped_type& std_map_OperatorIndex(const key_type& key);
 };
 }
 
 // pdb: std::map<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CIdvBezierSpline *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CIdvBezierSpline *> > >::operator[] | IdvSpline.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: _Keyval
-f3m_00bc4710::Registry::mapped_type& f3m_00bc4710::Registry::FUN_00bc4710(const key_type& key)
+f3m_00bc4710::Registry::mapped_type& f3m_00bc4710::Registry::std_map_OperatorIndex(const key_type& key)
 {
     iterator where = lower_bound(key);
     if (where == end() || comp(key, _Key(where._Mynode())))
@@ -30847,13 +30897,13 @@ namespace f3m_00bc2ab0 {
 namespace f3m_00bc2ab0 {
 // std::_Tree::erase(iterator) (VC8 release body) on a derived map
 struct Registry : std::map<std::string, FUN_00bc2e20*> {
-    iterator FUN_00bc2ab0(iterator _Where);
+    iterator std__Tree_erase(iterator _Where);
 };
 }
 
 // pdb: std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CIdvBezierSpline *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CIdvBezierSpline *> >,0> >::erase | IdvSpline.obj | fnv360_0822_retail, ustr, medium
 // pdb params: _Where
-f3m_00bc2ab0::Registry::iterator f3m_00bc2ab0::Registry::FUN_00bc2ab0(iterator _Where)
+f3m_00bc2ab0::Registry::iterator f3m_00bc2ab0::Registry::std__Tree_erase(iterator _Where)
 		{	// erase element at _Where
 
 
@@ -31101,6 +31151,7 @@ BoundsData::BoundsData()
 }   // namespace f3m_00bc0880
 
 // @f3 0x00bd1150
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bd1150 {
 namespace f3m_00bd1150 {
 struct Child {
@@ -31114,11 +31165,11 @@ struct Obj {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     int unk20, unk24, unk28, unk2c;
     Child* child;
-    void FUN_00bd1150(int a, int b);
+    void AudioLoadTask_Cancel(int a, int b);
 };
 // pdb: AudioLoadTask::Cancel | BSAudioManager.obj | fnv360_0721_retail, objrun_open, low
 // pdb params: aePreviousState, apTaskOwner
-void Obj::FUN_00bd1150(int a, int b)
+void Obj::AudioLoadTask_Cancel(int a, int b)
 {
     Child* c = child;
     if (c && (c->flags8 & 0x8000)) {
@@ -31135,7 +31186,7 @@ void Obj::FUN_00bd1150(int a, int b)
 }   // namespace f3m_00bd1150
 
 // @f3 0x00bc3a50
-// Proposed name (inferred, low confidence): std::_Tree<>::insert
+// name: inferred, medium confidence (two separate readings agree): std::_Tree<>::insert
 #include <map>
 #include <string>
 #include <stdexcept>
@@ -31144,11 +31195,11 @@ namespace f3m_00bc3a50 {
 namespace f3m_00bc3a50 {
 // std::_Tree::insert(const value_type&) (VC8 release body) on a derived map
 struct Registry : std::map<std::string, FUN_00bc2e20*> {
-    _Pairib FUN_00bc3a50(const value_type& _Val);
+    _Pairib std__Tree_insert(const value_type& _Val);
 };
 }
 
-f3m_00bc3a50::Registry::_Pairib f3m_00bc3a50::Registry::FUN_00bc3a50(const value_type& _Val)
+f3m_00bc3a50::Registry::_Pairib f3m_00bc3a50::Registry::std__Tree_insert(const value_type& _Val)
 		{	// try to insert node with value _Val
 		_Nodeptr _Trynode = _Root();
 		_Nodeptr _Wherenode = _Myhead;
@@ -31185,12 +31236,12 @@ f3m_00bc3a50::Registry::_Pairib f3m_00bc3a50::Registry::FUN_00bc3a50(const value
 // @f3 0x00bc4b40
 namespace f3m_00bc4b40 {
 namespace f3m_00bc4b40 {
-struct F3M_RngStandin { float FUN_00bc7180(); };
+struct F3M_RngStandin { float Random_Next(); };
 // pdb: CIdvRandom::GetUniform | IdvRandom.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: fMin, fMax
-float __stdcall FUN_00bc4b40(float lo, float hi)
+float __stdcall CIdvRandom_GetUniform(float lo, float hi)
 {
-    float fraction = ((F3M_RngStandin*)0x01068f90)->FUN_00bc7180();
+    float fraction = ((F3M_RngStandin*)0x01068f90)->Random_Next();
     hi = lo + (hi - lo) * fraction;
     return hi;
 }
@@ -31238,7 +31289,7 @@ void f3m_00bd8170::Owner::FUN_00bd8170(float amount)
 }   // namespace f3m_00bd8170
 
 // @f3 0x00bc05e0
-// Proposed name (inferred, medium confidence): CProjectedShadow::ComputeTexCoords
+// name: inferred, medium confidence: CProjectedShadow::ComputeTexCoords
 namespace f3m_00bc05e0 {
 struct NiPoint3 {
     float x, y, z;
@@ -31280,7 +31331,7 @@ struct UVMesh {
     unsigned short unk22;
     unsigned short FUN_00ba1a50();
     NiPoint3* FUN_00baee70(unsigned int index);
-    void FUN_00bb0c40(UVCoord* uv);
+    void CIndexedGeometry_AddVertexTexCoord1(UVCoord* uv);
 };
 
 __forceinline float FastSqrt(float f)
@@ -31292,11 +31343,11 @@ __forceinline float FastSqrt(float f)
 struct UVProjector {
     NiPoint3 unk00;
     NiPoint3 unk0c;
-    void FUN_00bc04d0(NiPoint3* out, const NiPoint3* lo, const NiPoint3* hi, const NiPoint3* point);
-    void FUN_00bc05e0(UVMesh* mesh, NiPoint3 center, float scale, UVRange* range);
+    void CProjectedShadow_ClosestPointOnLine(NiPoint3* out, const NiPoint3* lo, const NiPoint3* hi, const NiPoint3* point);
+    void CProjectedShadow_ComputeTexCoords(UVMesh* mesh, NiPoint3 center, float scale, UVRange* range);
 };
 
-void UVProjector::FUN_00bc05e0(UVMesh* mesh, NiPoint3 center, float scale, UVRange* range)
+void UVProjector::CProjectedShadow_ComputeTexCoords(UVMesh* mesh, NiPoint3 center, float scale, UVRange* range)
 {
     NiPoint3 lo0 = center - unk00 * scale;
     NiPoint3 hi0 = center + unk00 * scale;
@@ -31311,20 +31362,20 @@ void UVProjector::FUN_00bc05e0(UVMesh* mesh, NiPoint3 center, float scale, UVRan
         point.z = vertex->z;
         UVCoord uv;
         NiPoint3 out0;
-        FUN_00bc04d0(&out0, &lo0, &hi0, &point);
+        CProjectedShadow_ClosestPointOnLine(&out0, &lo0, &hi0, &point);
         uv.u = (float)(FastSqrt(out0.SqrDistance(lo0)) / (2.0 * scale));
         if (range) {
             float base = range->unk08;
             uv.u = base + (range->unk00 - base) * uv.u;
         }
         NiPoint3 out1;
-        FUN_00bc04d0(&out1, &lo1, &hi1, &point);
+        CProjectedShadow_ClosestPointOnLine(&out1, &lo1, &hi1, &point);
         uv.v = (float)(FastSqrt(out1.SqrDistance(lo1)) / (2.0 * scale));
         if (range) {
             float base = range->unk14;
             uv.v = base + (range->unk04 - base) * uv.v;
         }
-        mesh->FUN_00bb0c40(&uv);
+        mesh->CIndexedGeometry_AddVertexTexCoord1(&uv);
     }
 }
 }   // namespace f3m_00bc05e0
@@ -31414,14 +31465,14 @@ struct Table {
     unsigned unk160, unk164, unk168, unk16c, unk170, unk174, unk178, unk17c;
     unsigned unk180;
     Slot* slots;
-    bool FUN_00bc97a0(int, int, unsigned*, int, int);
+    bool Archive_FindFileInDirectory(int, int, unsigned*, int, int);
     bool FUN_00bc9a30(int slot, int index, int unused);
 };
 // pdb: Archive::InvalidateFile | Archive.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: aiDirectoryIndex, arFileNameHash, apFileName
 bool Table::FUN_00bc9a30(int slot, int index, int unused) {
     unsigned found;
-    if (FUN_00bc97a0(slot, index, &found, 0, 0)) {
+    if (Archive_FindFileInDirectory(slot, index, &found, 0, 0)) {
         Item* s = found + (*(slot + (*(Slot* volatile*)&slots))).items;
         s->SetSize(0);
         __assume(0 != this);
@@ -31438,8 +31489,8 @@ extern unsigned int DAT_01069280;
 namespace f3m_00bcdd30 {
 struct Heap_bcdd30
 {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* p);
 };
 
 
@@ -31470,7 +31521,7 @@ struct FUN_00bcdd30_cls
     unsigned int m_uiBufferSize;
 
     void FUN_0089ef00(int a, int b);
-    void FUN_0089edd0();
+    void NiFile_Flush();
     bool FUN_00bcdd30(unsigned int a1);
 };
 
@@ -31489,15 +31540,15 @@ bool FUN_00bcdd30_cls::FUN_00bcdd30(unsigned int a1)
         return result;
     TlsGuard_bcdd30 guard;
     FUN_0089ef00(0, DAT_00e2c4d0);
-    FUN_0089edd0();
-    ((Heap_bcdd30*)&DAT_01090a78)->FUN_0086ba60(m_pBuffer);
+    NiFile_Flush();
+    ((Heap_bcdd30*)&DAT_01090a78)->MemoryManager_Deallocate(m_pBuffer);
     m_uiBufferAllocSize = size;
-    m_pBuffer = (char*)((Heap_bcdd30*)&DAT_01090a78)->FUN_0086b930(size);
+    m_pBuffer = (char*)((Heap_bcdd30*)&DAT_01090a78)->MemoryManager_Allocate(size);
     if (m_pBuffer == 0)
     {
         m_uiBufferAllocSize = DAT_01069280;
         unsigned int fb2 = m_uiBufferAllocSize;
-        m_pBuffer = (char*)((Heap_bcdd30*)&DAT_01090a78)->FUN_0086b930(fb2);
+        m_pBuffer = (char*)((Heap_bcdd30*)&DAT_01090a78)->MemoryManager_Allocate(fb2);
         result = false;
     }
     m_uiBufferSize = 0;
@@ -31506,7 +31557,7 @@ bool FUN_00bcdd30_cls::FUN_00bcdd30(unsigned int a1)
 }   // namespace f3m_00bcdd30
 
 // @f3 0x00bc2a10
-// Proposed name (inferred, medium confidence): std::logic_error::~logic_error
+// name: inferred, medium confidence: std::logic_error::~logic_error
 namespace f3m_00bc2a10 {
 extern char off_00db8518;                 // value ORIG stores at +0x00
 
@@ -31518,13 +31569,13 @@ struct C2A {                              // +00 slot, +10 ptr/flag (union), +20
     unsigned int field20;                 // 0x20
     unsigned int capacity;                // 0x24
 
-    void FUN_00bc2a10();
+    void std_logic_error_Destructor();
     void FUN_00c01af5();                  // member: ecx = this (ORIG tail-jumps into it)
 };
 
 void FUN_00401010(void* p);               // cdecl free-style call (push / call / add esp, 4)
 
-void C2A::FUN_00bc2a10() {
+void C2A::std_logic_error_Destructor() {
     unsigned int* cap = &capacity;      // address escapes: defeats the optimizer's reordering
     slot0 = (unsigned int)&off_00db8518;
 
@@ -31548,7 +31599,7 @@ namespace f3m_00bce3e0 {
 struct CE3 {
     void** slot0;                         // 0x00
 
-    void* FUN_00bce1f0();                 // thiscall member, no args, returns a base pointer
+    void* BSTaskletManager_QInstance();                 // thiscall member, no args, returns a base pointer
     CE3* FUN_00bce3e0(int flag);          // thiscall, one stack param (ret 4), returns the object
 };
 
@@ -31556,7 +31607,7 @@ struct CE3 {
 // pdb params: apCallback
 CE3* CE3::FUN_00bce3e0(int flag) {
     slot0 = (void**)&off_00e31ff4;
-    int* holder = (int*)((char*)FUN_00bce1f0() + 8);      // ORIG: call ; add eax, 8
+    int* holder = (int*)((char*)BSTaskletManager_QInstance() + 8);      // ORIG: call ; add eax, 8
 
     if (flag != 0) {
         if (*(volatile int*)holder == 0) {
@@ -31583,7 +31634,7 @@ CE3* CE3::FUN_00bce3e0(int flag) {
 // @f3 0x00bc7cc0
 #include <string.h>
 namespace f3m_00bc7cc0 {
-struct MemW25 {void* FUN_0086b930(unsigned);};
+struct MemW25 {void* MemoryManager_Allocate(unsigned);};
 struct Array {
     virtual ~Array(); char** entries; unsigned count, capacity;
     unsigned FUN_005e5350();
@@ -31596,7 +31647,7 @@ void Array::FUN_00bc7cc0(const char* path){
         unsigned len=strlen(path);
         bool slash=path[len-1]!=0x5c;
         unsigned size=strlen(path)+slash+1;
-        char* copy=(char*)((MemW25*)&DAT_01090a78)->FUN_0086b930(size);
+        char* copy=(char*)((MemW25*)&DAT_01090a78)->MemoryManager_Allocate(size);
         strcpy_s(copy,size,path);
         if(slash){copy[len]=0x5c;copy[len+1]=0;}
         Append(copy);
@@ -31605,7 +31656,7 @@ void Array::FUN_00bc7cc0(const char* path){
 }   // namespace f3m_00bc7cc0
 
 // @f3 0x00bc6000
-// Proposed name (inferred, medium confidence): std::vector<bool>::_Trim
+// name: inferred, medium confidence: std::vector<bool>::_Trim
 #include <vector>
 namespace f3m_00bc6000 {
 void __cdecl FUN_00c01e8b();
@@ -31617,10 +31668,10 @@ public:
     std::vector<unsigned> _Myvec;
 
     __declspec(noreturn) void FUN_00bc5f80() const;
-    void FUN_00bc6000(unsigned _Size);
+    void std_vector__Trim(unsigned _Size);
 };
 
-void FUN_00bc6000_Obj::FUN_00bc6000(unsigned _Size)
+void FUN_00bc6000_Obj::std_vector__Trim(unsigned _Size)
 {
     if (0xFFFFFFFFu < _Size)
         FUN_00bc5f80();
@@ -31642,7 +31693,7 @@ void __cdecl FUN_00c01e8b() throw();
 
 namespace f3m_00bdc9c0 {
 using f3m_00bdcab0::task2495::DAT_01090a78;
-using f3m_00bdcab0::task2495::FUN_00bdc3d0;
+using f3m_00bdcab0::task2495::fr2Assert;
 using f3m_00bdcab0::task2495::OutputMatrix;
 
 struct Storage {
@@ -31652,7 +31703,7 @@ struct Storage {
     float* end;
     ~Storage() {
         if (first)
-            DAT_01090a78.FUN_0086ba60(first);
+            DAT_01090a78.MemoryManager_Deallocate(first);
         first = 0;
         last = 0;
         end = 0;
@@ -31672,7 +31723,7 @@ struct LocalMatrix {
 struct SourceMatrix : LocalMatrix {
     unsigned int unk18;
     float unk1c;
-    LocalMatrix FUN_0058de30(const OutputMatrix&);
+    LocalMatrix FR2MatrixVTC_OperatorMultiply_2(const OutputMatrix&);
 };
 
 struct Controls {
@@ -31700,18 +31751,18 @@ struct Controls {
     unsigned int unk244, unk248, unk24c, unk250, unk254, unk258;
     SourceMatrix components[5][2][2];
 
-    float FUN_00bdc9c0(int group, int index, int kind, const OutputMatrix* output);
+    float FanGenCtlsGrpC_getAttribute(int group, int index, int kind, const OutputMatrix* output);
 };
 
 // pdb: FanGenCtlsGrpC::getAttribute | FanControls.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: race, att, type, coord
-float Controls::FUN_00bdc9c0(int group, int index, int kind, const OutputMatrix* output) {
-    if (group < 5) {} else FUN_00bdc3d0(DAT_00ea911c, 0xc6);
-    if (index < 2) {} else FUN_00bdc3d0(DAT_00ea911c, 0xc7);
-    if (kind < 2) {} else FUN_00bdc3d0(DAT_00ea911c, 0xc8);
+float Controls::FanGenCtlsGrpC_getAttribute(int group, int index, int kind, const OutputMatrix* output) {
+    if (group < 5) {} else fr2Assert(DAT_00ea911c, 0xc6);
+    if (index < 2) {} else fr2Assert(DAT_00ea911c, 0xc7);
+    if (kind < 2) {} else fr2Assert(DAT_00ea911c, 0xc8);
     if (!active)
         return 0.0f;
-    float v = components[group][index][kind].FUN_0058de30(output[kind]).storage[0];
+    float v = components[group][index][kind].FR2MatrixVTC_OperatorMultiply_2(output[kind]).storage[0];
     return v + components[group][index][kind].unk1c;
 }
 }
@@ -31725,14 +31776,14 @@ namespace f3m_00bcf9b0 {
 namespace f3m_00bcf9b0 {
 
 struct Sub14 {
-    void FUN_00bd7760();
+    void BSAudioSynchTimer_Destructor();
 };
 
 struct Mgr {
     void BSAudioManager_StartAudioThread();
 };
 
-Mgr* __cdecl FUN_00bd6800();
+Mgr* __cdecl BSAudioManager_QInstance();
 
 struct TlsGuard {
     int saved;
@@ -31761,9 +31812,9 @@ void Thing::FUN_00bcf9b0(int unused)
         f04 = false;
         f05 = false;
     } else {
-        sub14.FUN_00bd7760();
+        sub14.BSAudioSynchTimer_Destructor();
         if (f06)
-            FUN_00bd6800()->BSAudioManager_StartAudioThread();
+            BSAudioManager_QInstance()->BSAudioManager_StartAudioThread();
         f05 = true;
     }
 }
@@ -31773,7 +31824,7 @@ void Thing::FUN_00bcf9b0(int unused)
 
 // @f3 0x00bcc100
 namespace f3m_00bcc100 {
-struct Heap { void* FUN_0086b930(unsigned n); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned n); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct Archive;
 struct Entry {
@@ -31789,8 +31840,8 @@ struct Entry {
 struct Folder { unsigned unk00; unsigned unk04; unsigned unk08; Entry* entries; };
 struct File {
     unsigned unk[0x160 / 4];
-    static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct FUN_00bcacb0 : File { FUN_00bcacb0(unsigned, Archive*, unsigned, unsigned, unsigned); };
 struct FUN_00bcbda0 : File {
@@ -31808,12 +31859,12 @@ struct Archive {
     bool IsCompressed() { return (flags & 4) != 0; }
     bool IsArchiveFlag() { return (state & 8) != 0; }
     bool IsFileEntryValid(Entry* e, bool) { return (e->IsOffsetFlag() == IsArchiveFlag()) && e->GetOffset() != 0; }
-    File* FUN_00bcc100(unsigned folder, unsigned index, unsigned a, unsigned b);
+    File* GetFile(unsigned folder, unsigned index, unsigned a, unsigned b);
 };
 
 // pdb: Archive::GetFile | Archive.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiDirectoryIndex, aiFileIndex, aiBufferSize, apFileName
-File* Archive::FUN_00bcc100(unsigned folder, unsigned index, unsigned a, unsigned b)
+File* Archive::GetFile(unsigned folder, unsigned index, unsigned a, unsigned b)
 {
     File* file = 0;
     Entry* entry = &folders[folder].entries[index];
@@ -31841,7 +31892,7 @@ class NiBinaryStream
     virtual operator bool();                   // v04
     virtual void Seek(int iNumBytes);          // v08
     virtual unsigned int GetPosition();        // v0C
-    virtual void FUN_00bcdc30(bool bDoSwap);  // v10
+    virtual void BSFile_SetEndianSwap(bool bDoSwap);  // v10
     unsigned int m_uiStreamFlags;              // +0x04
     void* m_pfnRead;                           // +0x08
     void* m_pfnWrite;                          // +0x0C
@@ -31869,7 +31920,7 @@ class BSFile : public NiFile
 {
   public:
     unsigned int NiBinaryStream_Read(void*,unsigned int);
-    virtual bool FUN_00bcde70(bool, bool);           // v20
+    virtual bool BSFile_Open(bool, bool);           // v20
     virtual unsigned int GetSize();          // v28
     // MSVC places overloads in reverse declaration order: Read(char) is v2C, Read(wchar_t) v30
     virtual unsigned int Read(BSStringT<wchar_t>&, unsigned int);
@@ -31881,7 +31932,7 @@ class BSFile : public NiFile
     virtual bool Exist();                                          // v40
     virtual unsigned int ReadRawData(void*, unsigned int);         // v44
     virtual unsigned int WriteRawData(const void*, unsigned int);  // v48
-    virtual void FUN_00bcdc30(bool doSwap);                       // v10 override
+    virtual void BSFile_SetEndianSwap(bool doSwap);                       // v10 override
     bool m_bIsOpen;                                                // +0x30
     bool m_bEndianSwap;                                            // +0x31
     char* m_pFileBuffer;                                           // +0x34
@@ -31898,8 +31949,8 @@ class BSFile : public NiFile
 
 struct MemoryManager
 {
-    void* __thiscall FUN_0086b930(unsigned int);
-    void __thiscall FUN_0086ba60(void*);
+    void* __thiscall MemoryManager_Allocate(unsigned int);
+    void __thiscall MemoryManager_Deallocate(void*);
 };
 // The unit declares the global heap object DAT_01090a78 with a narrower stand-in type.
 inline MemoryManager* ArcHeap()
@@ -31912,11 +31963,11 @@ struct NameOffset077
     unsigned int offset;
     static void* operator new[](unsigned int n)
     {
-        return ArcHeap()->FUN_0086b930(n);
+        return ArcHeap()->MemoryManager_Allocate(n);
     }
     static void operator delete[](void* p)
     {
-        ArcHeap()->FUN_0086ba60(p);
+        ArcHeap()->MemoryManager_Deallocate(p);
     }
 };
 struct NameOffsetList077
@@ -31924,11 +31975,11 @@ struct NameOffsetList077
     NameOffset077* offsets;
     static void* operator new[](unsigned int n)
     {
-        return ArcHeap()->FUN_0086b930(n);
+        return ArcHeap()->MemoryManager_Allocate(n);
     }
     static void operator delete[](void* p)
     {
-        ArcHeap()->FUN_0086ba60(p);
+        ArcHeap()->MemoryManager_Deallocate(p);
     }
 };
 extern volatile long DAT_0108ed80;
@@ -31945,11 +31996,11 @@ struct FUN_00bc8760
     FUN_00bc8760();
     static void* operator new[](unsigned int n)
     {
-        return ArcHeap()->FUN_0086b930(n);
+        return ArcHeap()->MemoryManager_Allocate(n);
     }
     static void operator delete[](void* p)
     {
-        ArcHeap()->FUN_0086ba60(p);
+        ArcHeap()->MemoryManager_Deallocate(p);
     }
     void SetFiles(FUN_00bc8760* p)
     {
@@ -32060,7 +32111,7 @@ struct FileStat077
     unsigned __int64 atime, mtime, ctime;
 };
 int __cdecl FUN_00c03558(const char*, FileStat077*);
-void __cdecl FUN_00bcb6b0(FUN_00bc8760*, FUN_00bc8760*, unsigned int);
+void __cdecl ArchiveManager_InvalidateFileInArchives(FUN_00bc8760*, FUN_00bc8760*, unsigned int);
 struct ArcStream077;
 typedef unsigned int(__cdecl* ArcReadFn077)(ArcStream077*, void*, unsigned int, unsigned int*, unsigned int);
 struct ArcStream077
@@ -32145,12 +32196,12 @@ FUN_00bcb7c0::FUN_00bcb7c0(const char* path, int mode, bool headerOnly, bool pre
     fileOffsets = 0;
     status = 0;
     namesOffset = 0;
-    BSFile::FUN_00bcde70(false, false);
+    BSFile::BSFile_Open(false, false);
     if (!Good())
         return;
     if (headerOnly)
         SetStatus<8>(true);
-    BSFile::FUN_00bcdc30(false);
+    BSFile::BSFile_SetEndianSwap(false);
     Header077* header = this;
     ArcLoadChars(*this, header, 0x24);
     if (!Valid() || !VersionValid())
@@ -32168,13 +32219,13 @@ FUN_00bcb7c0::FUN_00bcb7c0(const char* path, int mode, bool headerOnly, bool pre
         if (Has(1) && FUN_00bc87b0())
         {
             SetStatus<0x10>(true);
-            directoryNames = static_cast<char*>(ArcHeap()->FUN_0086b930(DirNamesSize()));
+            directoryNames = static_cast<char*>(ArcHeap()->MemoryManager_Allocate(DirNamesSize()));
             directoryOffsets = new NameOffset077[Count()];
         }
         if (Has(2) && FUN_00bc87b0())
         {
             SetStatus<0x20>(true);
-            fileNames = static_cast<char*>(ArcHeap()->FUN_0086b930(FileNamesSize()));
+            fileNames = static_cast<char*>(ArcHeap()->MemoryManager_Allocate(FileNamesSize()));
             fileOffsets = new NameOffsetList077[Count()];
         }
         unsigned int dirOffset = 0;
@@ -32236,7 +32287,7 @@ FUN_00bcb7c0::FUN_00bcb7c0(const char* path, int mode, bool headerOnly, bool pre
             for (unsigned int i = 0; i < Count(); ++i)
             {
                 for (unsigned int j = 0; j < FileCount(i); ++j)
-                    FUN_00bcb6b0(GetEntry(i), GetEntry(i)->files + j, types);
+                    ArchiveManager_InvalidateFileInArchives(GetEntry(i), GetEntry(i)->files + j, types);
             }
         }
     }
@@ -32248,8 +32299,8 @@ FUN_00bcb7c0::FUN_00bcb7c0(const char* path, int mode, bool headerOnly, bool pre
 // @f3 0x00bc0210
 namespace f3m_00bc0210 {
 // 0x00bc0210 -- SpeedTree SPT chunk parser (__thiscall, one Reader* argument).
-// Shape copied from the matched siblings in this unit (FUN_00bc4f60 / FUN_00bc58c0 /
-// CSpeedTreeWindInfo::FUN_00bc5b10): header token check, version string check, token
+// Shape copied from the matched siblings in this unit (SIdvBranchInfo_Parse / CBillboardLeaf_Parse /
+// CSpeedTreeWindInfo::SIdvWindInfo_Parse): header token check, version string check, token
 // loop terminated by 1001, optional trailing chunk, then two member fix-ups.
 
 extern const char* DAT_01068eb0;    // expected file-format string
@@ -32259,16 +32310,16 @@ namespace fnv_bc0210 {
 struct ChunkReader {
     unsigned position;                  // 0x00
     std::vector<unsigned char> bytes;   // 0x04
-    int FUN_00ba92d0();                 // read int, advance position
-    int FUN_00ba9380();                 // peek int
-    std::string FUN_00ba9460();         // read a length-prefixed string
+    int CTreeFileAccess_ParseInt();                 // read int, advance position
+    int CTreeFileAccess_PeekToken();                 // peek int
+    std::string CTreeFileAccess_ParseString();         // read a length-prefixed string
 };
 
 struct WindInfo {
     float px, py, pz;
     float rx, ry, rz;
     float scale;
-    void FUN_00bc5b10(ChunkReader* reader);
+    void SIdvWindInfo_Parse(ChunkReader* reader);
 };
 
 struct Sub84 {
@@ -32276,7 +32327,7 @@ struct Sub84 {
     int unk04;
     int unk08;
     int unk0c;
-    void FUN_00bc1390(ChunkReader* reader);
+    void SIdvLeafInfo_Parse(ChunkReader* reader);
 };
 
 struct List94 {
@@ -32284,7 +32335,7 @@ struct List94 {
     int unk04;
     int unk08;
     int unk0c;
-    void FUN_00bc0080(List94* other);
+    void std_vector_OperatorAssign_2(List94* other);
 };
 
 struct SpeedTreeInfo {
@@ -32339,51 +32390,51 @@ struct SpeedTreeInfo {
     int unkF0;
     WindInfo unkF4;
 
-    bool FUN_00bc0210(ChunkReader* reader);
+    bool CTreeEngine_Parse(ChunkReader* reader);
     void FUN_00bbea40(std::string* text);
-    void FUN_00bbf6f0(ChunkReader* reader);
-    void FUN_00bbfd70(ChunkReader* reader);
+    void CTreeEngine_ParseLeafCluster(ChunkReader* reader);
+    void CTreeEngine_ParseTreeInfo(ChunkReader* reader);
 };
 
 // pdb: CTreeEngine::Parse | TreeEngine.obj | fnv360_0822_retail, ustr, medium
 // pdb params: cFile
-bool SpeedTreeInfo::FUN_00bc0210(ChunkReader* reader)
+bool SpeedTreeInfo::CTreeEngine_Parse(ChunkReader* reader)
 {
-    if (reader->FUN_00ba92d0() != 1000)
+    if (reader->CTreeFileAccess_ParseInt() != 1000)
         throw IdvFileError(std::string("missing begin_file token"), false);
 
-    std::string text = reader->FUN_00ba9460();
+    std::string text = reader->CTreeFileAccess_ParseString();
 
     if (text != std::string(DAT_01068eb0))
         throw IdvFileError(std::string("not a valid SpeedTree SPT file"), false);
 
-    int token = reader->FUN_00ba92d0();
+    int token = reader->CTreeFileAccess_ParseInt();
     do {
         switch (token) {
         case 1002:
-            FUN_00bbfd70(reader);
+            CTreeEngine_ParseTreeInfo(reader);
             break;
         case 1004:
-            unk84.FUN_00bc1390(reader);
+            unk84.SIdvLeafInfo_Parse(reader);
             break;
         case 1011:
-            unkF4.FUN_00bc5b10(reader);
+            unkF4.SIdvWindInfo_Parse(reader);
             break;
         default:
             throw IdvFileError("malformed SpeedTree SPT file", false);
         }
-        token = reader->FUN_00ba92d0();
+        token = reader->CTreeFileAccess_ParseInt();
     } while (token != 1001);
 
     if (reader->position < reader->bytes.size()) {
-        if (reader->FUN_00ba9380() == 7000) {
-            reader->FUN_00ba92d0();
-            FUN_00bbf6f0(reader);
+        if (reader->CTreeFileAccess_PeekToken() == 7000) {
+            reader->CTreeFileAccess_ParseInt();
+            CTreeEngine_ParseLeafCluster(reader);
         }
     }
 
     FUN_00bbea40(&unk24);
-    unk94.FUN_00bc0080(&unk94);
+    unk94.std_vector_OperatorAssign_2(&unk94);
 
     if (unk18 > -1.0f) {
         unk4c = unk18;
@@ -32401,8 +32452,8 @@ namespace f3m_00bcdf50 {
 namespace f3m_00bcdf50 {
 
 struct BSStringW {
-    void FUN_00bcd7b0(const wchar_t* s, int cap);
-    void FUN_00bcd8d0(const wchar_t* s);
+    void BSStringT_Set_2(const wchar_t* s, int cap);
+    void BSStringT_OperatorAddAssign_2(const wchar_t* s);
 };
 
 class BSFile {
@@ -32457,9 +32508,9 @@ unsigned int BSFile::FUN_00bcdf50(BSStringW* str, unsigned int maxBytes)
         buf[idx++] = (wchar_t)ch;
         if (idx == 0x104 || (wchar_t)ch == 0) {
             if (totalChars != 0)
-                str->FUN_00bcd8d0(buf);
+                str->BSStringT_OperatorAddAssign_2(buf);
             else
-                str->FUN_00bcd7b0(buf, 0);
+                str->BSStringT_Set_2(buf, 0);
 
             totalChars += idx;
             if ((wchar_t)ch == 0)
@@ -32475,13 +32526,13 @@ unsigned int BSFile::FUN_00bcdf50(BSStringW* str, unsigned int maxBytes)
 }   // namespace f3m_00bcdf50
 
 // @f3 0x00bc6f80
-// Proposed name (inferred, medium confidence): PosGen::~PosGen
+// name: inferred, medium confidence: PosGen::~PosGen
 extern const char DAT_00ea812c[],DAT_00ea8054[];
 namespace f3m_00bc6f80 {
 namespace DestroyBc6f80 {
 void FUN_00401010(void*);
-struct Object {const void* table;int unk04;void* first;void* second;bool borrowed;void FUN_00bc6f80();};
-void Object::FUN_00bc6f80(){
+struct Object {const void* table;int unk04;void* first;void* second;bool borrowed;void PosGen_Destructor();};
+void Object::PosGen_Destructor(){
  table=DAT_00ea812c;
  if(!borrowed){FUN_00401010(first);FUN_00401010(second);}
  table=DAT_00ea8054;
@@ -32493,13 +32544,13 @@ void Object::FUN_00bc6f80(){
 namespace f3m_00bd2f80 {
 namespace Postbd2f80 {
 struct Queue {
- void FUN_00bd24f0(int,int,int,int,AFRefHandle,AFEventTriple);
+ void BSAudioManager_ComposeMessage(int,int,int,int,AFRefHandle,AFEventTriple);
  void FUN_00bd2f80(int,int);
 };
 // pdb: BSAudioManager::SetPriority | BSAudioManager.obj | fnv360_0822_retail, call_seq, low
 // pdb params: aiSoundID, aiPriority
 void Queue::FUN_00bd2f80(int first,int second) {
- FUN_00bd24f0(0x41,first,second,0,AFRefHandle(0),DAT_0108ec68);
+ BSAudioManager_ComposeMessage(0x41,first,second,0,AFRefHandle(0),DAT_0108ec68);
 }
 }
 }   // namespace f3m_00bd2f80
@@ -32508,13 +32559,13 @@ void Queue::FUN_00bd2f80(int first,int second) {
 namespace f3m_00bd2920 {
 namespace Postbd2920 {
 struct Queue {
- void FUN_00bd24f0(int,int,int,int,AFRefHandle,AFEventTriple);
- bool FUN_00bd2920(int,unsigned char);
+ void BSAudioManager_ComposeMessage(int,int,int,int,AFRefHandle,AFEventTriple);
+ bool BSAudioManager_SetFrequencyVariance(int,unsigned char);
 };
 // pdb: BSAudioManager::SetFrequencyVariance | BSAudioManager.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aiSoundID, aiFreqVariance
-bool Queue::FUN_00bd2920(int first,unsigned char second) {
- FUN_00bd24f0(0x14,first,second,0,AFRefHandle(0),DAT_0108ec68); return false;
+bool Queue::BSAudioManager_SetFrequencyVariance(int first,unsigned char second) {
+ BSAudioManager_ComposeMessage(0x14,first,second,0,AFRefHandle(0),DAT_0108ec68); return false;
 }
 }
 
@@ -32552,12 +32603,13 @@ if(worker){if(state==1||state==2)state=3;if(state==2||state==3)while(!completed)
 }   // namespace f3m_00bce620
 
 // @f3 0x00bc8e30
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bc8e30 {
 namespace Seekbc8e30 {
-struct Object {int unk00,unk04,unk08,unk0c,unk10;unsigned size,absolute;int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; unsigned position,limit;void FUN_0089edd0();void FUN_00bc8e30(int,int);};
+struct Object {int unk00,unk04,unk08,unk0c,unk10;unsigned size,absolute;int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; unsigned position,limit;void NiFile_Flush();void ArchiveFile_Seek(int,int);};
 // pdb: ArchiveFile::Seek | Archive.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aiByteCount, aiSeekFlags
-void Object::FUN_00bc8e30(int offset,int mode){unsigned old=position;switch(mode){case 1:position+=offset;if(position>limit)position=limit;break;case 2:{unsigned n=offset<0?-offset:offset;if(n>limit)n=limit;position=limit-n;break;}default:{unsigned n=offset;if(n>limit)n=limit;position=n;break;}}absolute+=position-old;if(absolute>size)FUN_0089edd0();}
+void Object::ArchiveFile_Seek(int offset,int mode){unsigned old=position;switch(mode){case 1:position+=offset;if(position>limit)position=limit;break;case 2:{unsigned n=offset<0?-offset:offset;if(n>limit)n=limit;position=limit-n;break;}default:{unsigned n=offset;if(n>limit)n=limit;position=n;break;}}absolute+=position-old;if(absolute>size)NiFile_Flush();}
 }
 }   // namespace f3m_00bc8e30
 
@@ -32583,15 +32635,16 @@ void Object::BSFile_Seek(int offset,int mode){int target;if(mode==DAT_00e2c4d0){
 }   // namespace f3m_00bcd270
 
 // @f3 0x00bd0f80
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bd0f80 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 namespace Copy325 {
 struct Ref {virtual void v0();virtual void destroy();long refs;};struct Vec3 {float x,y,z;void copy(const Vec3&v){x=v.x;y=v.y;z=v.z;}};struct Shorts{unsigned short a,b,c,d,e;};
-struct Object {volatile int a,b,c,d;Ref* ref;Vec3 values;Object* FUN_00bd0f80(const Object*);};
+struct Object {volatile int a,b,c,d;Ref* ref;Vec3 values;Object* BSSoundMessage_OperatorAssign(const Object*);};
 // pdb: BSSoundMessage::operator= | BSAudioManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: __that
-Object* Object::FUN_00bd0f80(const Object* src){a=src->a;b=src->b;c=src->c;d=src->d;Ref* old=*(Ref* volatile*)&ref;if(old!=src->ref){if(old&&!InterlockedDecrement(&old->refs))old->destroy();ref=src->ref;if(ref)InterlockedIncrement(&ref->refs);}values.copy(src->values);Shorts* dst=(Shorts*)&values;const Shorts* s=(const Shorts*)&src->values;dst->a=s->a;dst->b=s->b;dst->c=s->c;dst->d=s->d;dst->e=s->e;return this;}
+Object* Object::BSSoundMessage_OperatorAssign(const Object* src){a=src->a;b=src->b;c=src->c;d=src->d;Ref* old=*(Ref* volatile*)&ref;if(old!=src->ref){if(old&&!InterlockedDecrement(&old->refs))old->destroy();ref=src->ref;if(ref)InterlockedIncrement(&ref->refs);}values.copy(src->values);Shorts* dst=(Shorts*)&values;const Shorts* s=(const Shorts*)&src->values;dst->a=s->a;dst->b=s->b;dst->c=s->c;dst->d=s->d;dst->e=s->e;return this;}
 }
 
 
@@ -32601,23 +32654,23 @@ Object* Object::FUN_00bd0f80(const Object* src){a=src->a;b=src->b;c=src->c;d=src
 namespace f3m_00bd3090 {
 namespace NSbd3090 {
 struct Queue {
-    void FUN_00bd24f0(int, int, int, int, AFRefHandle, AFEventTriple);
-    void FUN_00bd3090(int first, int second);
+    void BSAudioManager_ComposeMessage(int, int, int, int, AFRefHandle, AFEventTriple);
+    void BSAudioManager_FadeInPlay(int first, int second);
 };
 // pdb: BSAudioManager::FadeInPlay | BSAudioManager.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiID, aiMilliseconds
-void Queue::FUN_00bd3090(int first, int second)
+void Queue::BSAudioManager_FadeInPlay(int first, int second)
 {
-    FUN_00bd24f0(7, first, 0, 0, AFRefHandle(0), DAT_0108ec68);
-    FUN_00bd24f0(1, first, 0, 0, AFRefHandle(0), DAT_0108ec68);
-    FUN_00bd24f0(0xb, first, 0, second, AFRefHandle(0), DAT_0108ec68);
+    BSAudioManager_ComposeMessage(7, first, 0, 0, AFRefHandle(0), DAT_0108ec68);
+    BSAudioManager_ComposeMessage(1, first, 0, 0, AFRefHandle(0), DAT_0108ec68);
+    BSAudioManager_ComposeMessage(0xb, first, 0, second, AFRefHandle(0), DAT_0108ec68);
 }
 }
 using namespace NSbd3090;
 }   // namespace f3m_00bd3090
 
 // @f3 0x00bd2330
-// Proposed name (inferred, low confidence): BSAudioManager::FreeMessage
+// name: inferred, medium confidence (two separate readings agree): BSAudioManager::FreeMessage
 namespace ns_bd2330 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
@@ -32671,16 +32724,16 @@ extern AFEventTriple DAT_0108ec68;
 struct SoundRec;
 struct SoundStack {
     int unk00, unk04, unk08, unk0c;
-    void FUN_00bd1f10(SoundRec* rec);
+    void AudioMessageStack_Push(SoundRec* rec);
 };
 
 struct Msg {
     int unk00, unk04, unk08, unk0c;
     RcObj* unk10;
     void FUN_00bd14f0(RcRef value);
-    void FUN_00bd1590(int a1, int a2, int a3, int a4, RcRef p, AFEventTriple v);
+    void BSSoundMessage_Set(int a1, int a2, int a3, int a4, RcRef p, AFEventTriple v);
 };
-void __cdecl FUN_00aaace0(RcObj* obj);
+void __cdecl NiObjectGarbage_Add(RcObj* obj);
 
 struct SndOwner {
     void* unk00;
@@ -32693,21 +32746,21 @@ struct SndOwner {
     void* unk1C;
     void* unk20;
     SoundStack unk24;
-    void FUN_00bd2330(Msg* msg);
+    void BSAudioManager_FreeMessage(Msg* msg);
 };
 
-void SndOwner::FUN_00bd2330(Msg* msg)
+void SndOwner::BSAudioManager_FreeMessage(Msg* msg)
 {
     RcRef h(0);
     RcObj* p = msg->unk10;
     if (p) {
         h = p;
         msg->FUN_00bd14f0(RcRef(0));
-        FUN_00aaace0(p);
+        NiObjectGarbage_Add(p);
         h.Release();
     }
-    msg->FUN_00bd1590(0, 0, 0, 0, RcRef(0), DAT_0108ec68);
-    unk24.FUN_00bd1f10((SoundRec*)msg);
+    msg->BSSoundMessage_Set(0, 0, 0, 0, RcRef(0), DAT_0108ec68);
+    unk24.AudioMessageStack_Push((SoundRec*)msg);
 }
 }
 
@@ -32795,7 +32848,7 @@ VbIter& VbIter::FUN_00bc5e00(int _Off)
 }   // namespace f3m_00bc5e00
 
 // @f3 0x00bc3490
-// Proposed name (inferred, medium confidence): std::_Tree::erase
+// name: inferred, medium confidence: std::_Tree::erase
 #include <map>
 #include <string>
 namespace f3m_00bc3490 {
@@ -32805,10 +32858,10 @@ namespace ns_00bc3490 {
 struct DummyVal;
 
 struct Registry : std::map<std::string, DummyVal*> {
-    iterator FUN_00bc3490(iterator _First, iterator _Last);
+    iterator std__Tree_erase_2(iterator _First, iterator _Last);
 };
 
-Registry::iterator Registry::FUN_00bc3490(iterator _First, iterator _Last)
+Registry::iterator Registry::std__Tree_erase_2(iterator _First, iterator _Last)
 {
     if (_First == begin() && _Last == end()) {
         clear();
@@ -32824,13 +32877,14 @@ Registry::iterator Registry::FUN_00bc3490(iterator _First, iterator _Last)
 }   // namespace f3m_00bc3490
 
 // @f3 0x00bc84f0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bc84f0 {
 namespace Small525 {
-void __cdecl FUN_00bc83e0(char*,const char*);
-int __cdecl FUN_00bc81e0(const char*,const char*);
+void __cdecl WildCard_MakeString(char*,const char*);
+int __cdecl WildCard_RecMatch(const char*,const char*);
 // pdb: WildCard::Match | WildCard.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apString, apPattern
-int __cdecl FUN_00bc84f0(const char* a,const char* b){char first[260],second[260];FUN_00bc83e0(first,a);FUN_00bc83e0(second,b);return FUN_00bc81e0(first,second)==1;}
+int __cdecl WildCard_Match(const char* a,const char* b){char first[260],second[260];WildCard_MakeString(first,a);WildCard_MakeString(second,b);return WildCard_RecMatch(first,second)==1;}
 }
 }   // namespace f3m_00bc84f0
 
@@ -32846,7 +32900,7 @@ struct RefHandle {
 struct Triple { int unk00; int unk04; int unk08; };
 extern Triple DAT_0108ec68;
 struct Queue {
-    bool FUN_00bd24f0(int type, int arg, int value, int extra, RefHandle handle, Triple triple);
+    bool BSAudioManager_ComposeMessage(int type, int arg, int value, int extra, RefHandle handle, Triple triple);
     bool FUN_00bd2860(int arg, unsigned int value);
 };
 // pdb: BSAudioManager::SetStaticAttenuation | BSAudioManager.obj | fnv360_0822_retail, call_seq, low
@@ -32854,17 +32908,17 @@ struct Queue {
 bool Queue::FUN_00bd2860(int arg, unsigned int value)
 {
     unsigned short v = (unsigned short)value > 10000 ? 10000 : (unsigned short)value;
-    FUN_00bd24f0(0x21, arg, v, 0, RefHandle(0), DAT_0108ec68);
+    BSAudioManager_ComposeMessage(0x21, arg, v, 0, RefHandle(0), DAT_0108ec68);
     return false;
 }
 }
 
 // @f3 0x00bc5f00
-// Proposed name (inferred, medium confidence): std::vector<>::_Xlen
+// name: inferred, medium confidence: std::vector<>::_Xlen
 #include <stdexcept>
 namespace f3m_00bc5f00 {
 namespace ns_bc5f00 {
-void __cdecl FUN_00bc5f00()
+void __cdecl std_vector__Xlen()
 {
     throw std::length_error("vector<T> too long");
 }
@@ -32889,7 +32943,7 @@ struct SoundHandle {
     SoundHandle(const SoundHandle& other) : id(other.id), flag(other.flag), state(other.state) {}
 };
 struct AudioManager {
-    SoundHandle FUN_00bd3720(const char* path, unsigned int flags, int value);
+    SoundHandle BSAudioManager_GetSoundHandleByFilename(const char* path, unsigned int flags, int value);
     SoundHandle BSAudioManager_GetSoundHandleByName(const char* name, unsigned int flags);
 };
 // pdb: BSAudioManager::GetSoundHandleByName | BSAudioManager.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_seq), high
@@ -32908,7 +32962,7 @@ SoundHandle AudioManager::BSAudioManager_GetSoundHandleByName(const char* name, 
                     flags = (flags & ~0x10) | 0x2000000;
                 else if (outFlags & 0x4000000)
                     flags = (flags & ~0x10) | 0x4000000;
-                SoundHandle handle = FUN_00bd3720(path, flags, value);
+                SoundHandle handle = BSAudioManager_GetSoundHandleByFilename(path, flags, value);
                 return handle;
             }
         }
@@ -32918,6 +32972,7 @@ SoundHandle AudioManager::BSAudioManager_GetSoundHandleByName(const char* name, 
 }
 
 // @f3 0x00bd7170
+// name: medium confidence, the symbol link and a separate reading agree
 #include <windows.h>
 namespace match647 {
 struct Audio {
@@ -32983,9 +33038,9 @@ struct Audio {
  unsigned unkec;
  unsigned unkf0;
  CRITICAL_SECTION lock;
- void FUN_00bd6870();void FUN_00bd69e0();
+ void BSAudioManager_ProcessMessages();void BSAudioManager_ProcessSoundUpdates();
 };
-Audio* FUN_00bd6800();
+Audio* BSAudioManager_QInstance();
 struct Queue {void FUN_00bd7740();};
 struct Manager {unsigned u00,u04,u08,u0c,u10;Queue queue;};
 extern Manager* DAT_011790c8;
@@ -32998,19 +33053,19 @@ struct Sync {long count;HANDLE event;void Wait(){WaitForSingleObject(event,INFIN
 struct Worker {
  unsigned u00,u04,u08,u0c,u10,u14,u18,u1c,u20,u24,u28,u2c;
  Sync sync;unsigned u38,u3c,u40,u44;bool active;
- void FUN_00bd7170();
+ void BSAudioManagerThread_ThreadProc();
 };
 // pdb: BSAudioManagerThread::ThreadProc | BSAudioManager.obj | fnv360_0721_retail, objrun, low
-void Worker::FUN_00bd7170(){
+void Worker::BSAudioManagerThread_ThreadProc(){
  sync.Wait();
  active=false;
  for(;;){
   if(DAT_0116d138){
-   Audio* audio=FUN_00bd6800();
+   Audio* audio=BSAudioManager_QInstance();
    DAT_011790c8->queue.FUN_00bd7740();
    CRITICAL_SECTION* lock=&audio->lock;
    if(FUN_00d9b108(lock)){
-    FUN_00bd6800()->FUN_00bd6870();FUN_00bd6800()->FUN_00bd69e0();LeaveCriticalSection(lock);
+    BSAudioManager_QInstance()->BSAudioManager_ProcessMessages();BSAudioManager_QInstance()->BSAudioManager_ProcessSoundUpdates();LeaveCriticalSection(lock);
    }
   }
   FUN_00d9b074(1);
@@ -33021,11 +33076,11 @@ void Worker::FUN_00bd7170(){
 // @f3 0x00bc4e60
 namespace f3m_00bc4e60 {
 struct FUN_00bc4e60_cls : FUN_00bc4c70 {
-    void FUN_00bc4e60();
+    void SIdvBranchInfo_Destructor();
 };
 
 // pdb: SIdvBranchInfo::~SIdvBranchInfo | BranchInfo.obj | fnv360_0721_beta, objrun, high
-void FUN_00bc4e60_cls::FUN_00bc4e60()
+void FUN_00bc4e60_cls::SIdvBranchInfo_Destructor()
 {
     if (unk58.ptr) delete unk58.ptr;
     if (unk5c.ptr) delete unk5c.ptr;
@@ -33049,7 +33104,7 @@ void FUN_00bc4e60_cls::FUN_00bc4e60()
 }   // namespace f3m_00bc4e60
 
 // @f3 0x00bc04d0
-// Proposed name (inferred, low confidence): CProjectedShadow::ClosestPointOnLine
+// name: inferred, medium confidence (two separate readings agree): CProjectedShadow::ClosestPointOnLine
 namespace f3m_00bc04d0 {
 namespace Projection2235 {
 struct Point {
@@ -33077,7 +33132,7 @@ struct Point {
         z*=factor;
     }
 };
-Point __stdcall FUN_00bc04d0(const Point& start,const Point& end,const Point& point) {
+Point __stdcall CProjectedShadow_ClosestPointOnLine(const Point& start,const Point& end,const Point& point) {
     if(start==end) return start;
     Point delta;
     Point direction=end-start;
@@ -33093,28 +33148,28 @@ Point __stdcall FUN_00bc04d0(const Point& start,const Point& end,const Point& po
 }   // namespace f3m_00bc04d0
 
 // @f3 0x00bd01f0
-// Proposed name (inferred, medium confidence): BSSoundHandle::GetVolume
+// name: inferred, medium confidence: BSSoundHandle::GetVolume
 namespace f3m_00bd01f0 {
 class Q00bd1cd0 {
 public:
-    float FUN_00bd1cd0(int value);
+    float BSAudioManager_GetVolume(int value);
 };
 
 class C00bd01f0 {
 public:
     int unk00;
-    float FUN_00bd01f0();
+    float BSSoundHandle_GetVolume();
 };
 
-Q00bd1cd0* __cdecl FUN_00bd6800();
+Q00bd1cd0* __cdecl BSAudioManager_QInstance();
 
-float C00bd01f0::FUN_00bd01f0()
+float C00bd01f0::BSSoundHandle_GetVolume()
 {
     float r = 0.0f;
     int value = this->unk00;
     if (value == -1)
         return r;
-    r = FUN_00bd6800()->FUN_00bd1cd0(value);
+    r = BSAudioManager_QInstance()->BSAudioManager_GetVolume(value);
     return r;
 }
 
@@ -33122,7 +33177,7 @@ float C00bd01f0::FUN_00bd01f0()
 
 // @f3 0x00bc7b80
 namespace nbc7b80 {
-struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned); void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 
 struct PathList
@@ -33131,15 +33186,15 @@ struct PathList
     PathList* next;
     PathList() { item = 0; next = 0; }
     ~PathList() { FUN_006c8220(); }
-    static void* operator new(unsigned size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     void FUN_006c8220();
     void FUN_0049fac0(char* const& item);
     bool IsEmpty() const { return !next && !item; }
 };
 
 bool __cdecl FUN_00bce6e0(const char* path);
-bool __cdecl FUN_00bcb4a0(const char* path, unsigned mode);
+bool __cdecl ArchiveManager_FindFile(const char* path, unsigned mode);
 }
 using namespace nbc7b80;
 
@@ -33150,7 +33205,7 @@ PathList* FUN_00bc7b80(const char* path, const char* base, unsigned mode, PathLi
     PathList* list = listArg;
     if (!list)
         list = new PathList;
-    if (((!DAT_01069080 || DAT_01069081) && FUN_00bce6e0(path)) || FUN_00bcb4a0(path, mode))
+    if (((!DAT_01069080 || DAT_01069081) && FUN_00bce6e0(path)) || ArchiveManager_FindFile(path, mode))
     {
         int baseLen = strlen(base);
         const char* baseName = strrchr(base, 92);
@@ -33160,7 +33215,7 @@ PathList* FUN_00bc7b80(const char* path, const char* base, unsigned mode, PathLi
             int dirLen = baseLen - strlen(baseName + 1);
             const char* rest = name + 1;
             int size = strlen(rest) + dirLen + 1;
-            char* buf = (char*)nbc7b80::DAT_01090a78.FUN_0086b930(size);
+            char* buf = (char*)nbc7b80::DAT_01090a78.MemoryManager_Allocate(size);
             char* entry = buf;
             memcpy(buf, base, dirLen);
             buf[dirLen] = 0;
@@ -33285,7 +33340,7 @@ struct FloatVector {
             FUN_00c01e8b();
         return *(first + index);
     }
-    void FUN_0055a0a0(unsigned count, float value);
+    void FR2MatrixVTC_resize(unsigned count, float value);
 };
 struct Matrix {
     FloatVector data;
@@ -33295,15 +33350,15 @@ struct Matrix {
     {
         rows = r;
         cols = c;
-        data.FUN_0055a0a0(r * c, 0.0f);
+        data.FR2MatrixVTC_resize(r * c, 0.0f);
     }
     float& At(unsigned r, unsigned c) { return (&data[0])[r * cols + c]; }
 };
-float FUN_00be54b0();
+float RandomNormal();
 }
 // pdb: FanGenCtlsGrpC::geneticRandomSymmetrical | FanControls.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: randomness, currCoord, outCoord
-void __stdcall FUN_00bdccc0(float scale, f3m_00bdccc0::Matrix* src, f3m_00bdccc0::Matrix* dst)
+void __stdcall FanGenCtlsGrpC_geneticRandomSymmetrical(float scale, f3m_00bdccc0::Matrix* src, f3m_00bdccc0::Matrix* dst)
 {
     using namespace f3m_00bdccc0;
     for (int i = 0; i < 2; ++i) {
@@ -33312,7 +33367,7 @@ void __stdcall FUN_00bdccc0(float scale, f3m_00bdccc0::Matrix* src, f3m_00bdccc0
             for (unsigned r = 0; r < src[i * 2 + j].rows; ++r) {
                 for (unsigned c = 0; c < src[i * 2 + j].cols; ++c) {
                     if (j == 0) {
-                        double noise = FUN_00be54b0() * scale * DAT_00de73d0;
+                        double noise = RandomNormal() * scale * DAT_00de73d0;
                         dst[i * 2 + j].At(r, c) = src[i * 2 + j].At(r, c) + noise;
                     }
                     else
@@ -33325,6 +33380,7 @@ void __stdcall FUN_00bdccc0(float scale, f3m_00bdccc0::Matrix* src, f3m_00bdccc0
 }   // namespace f3m_00bdccc0
 
 // @f3 0x00bd0830
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bd0830 {
 namespace f00bd0830 {
 struct Pos3 { float x, y, z; };
@@ -33342,11 +33398,11 @@ struct Sub {
     int unk230;
     int unk234;
     int unk238;
-    Sub* FUN_00bd0830(const Sub& other);
+    Sub* BSSoundInfo_OperatorAssign(const Sub& other);
 };
 // pdb: BSSoundInfo::operator= | BSAudioManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: __that
-Sub* Sub::FUN_00bd0830(const Sub& other) {
+Sub* Sub::BSSoundInfo_OperatorAssign(const Sub& other) {
 
     const char* src;
     char* dst;
@@ -33571,7 +33627,7 @@ struct FaceRegionPointArray
     FaceRegionPoint* end;
     FaceRegionPoint* capacity;
 
-    void FUN_00bdf110(unsigned int count, FaceRegionPoint value);
+    void std_vector_resize_6(unsigned int count, FaceRegionPoint value);
 
     unsigned int size() const
     {
@@ -33595,7 +33651,7 @@ struct FaceRegionPointArray
 
     __forceinline void resize(unsigned int count)
     {
-        FUN_00bdf110(count, FaceRegionPoint());
+        std_vector_resize_6(count, FaceRegionPoint());
     }
 };
 
@@ -33626,7 +33682,7 @@ struct FaceRegionEntryArray
     FaceRegionEntry* capacity;
 
     void FUN_00595ac0();
-    void FUN_00bdf610(unsigned int count, FaceRegionEntry value);
+    void std_vector_resize_7(unsigned int count, FaceRegionEntry value);
 
     unsigned int size() const
     {
@@ -33655,7 +33711,7 @@ struct FaceRegionEntryArray
 
     __forceinline void resize(unsigned int count)
     {
-        FUN_00bdf610(count, DefaultFaceRegionEntry());
+        std_vector_resize_7(count, DefaultFaceRegionEntry());
     }
 };
 
@@ -33710,23 +33766,23 @@ struct DAT_00ea90ec : FUN_00bdc3f0
     }
 
     void FUN_00be4650();
-    unsigned char FUN_00be5010(std::string filename, int mode);
+    unsigned char BSFaceGenBinaryFile_openForRead(std::string filename, int mode);
     unsigned char FUN_00be4720(void* buffer, int count, int size);
-    unsigned char FUN_00be46a0(void* buffer, int size, int count);
+    unsigned char BSFaceGenBinaryFile_read(void* buffer, int size, int count);
 };
 
 static __forceinline FaceRegionPoint& clm_0f1b14eb_first_z_6(FaceRegionPointArray* a,unsigned i) { if(i>=a->size()) FUN_00c01e8b(); FaceRegionPoint*& data=a->begin; FaceRegionPoint*& q0=data; FaceRegionPoint*& q1=q0; return q1[i]; }
 
 // pdb: fffReadEgmFile | EgmFileIO.obj | fnv360_0822_retail, ustr, medium
 // pdb params: fname, basisKey, symm, asym
-unsigned char __cdecl FUN_00bdf740(const std::string& filename, int* metadata,
+unsigned char __cdecl fffReadEgmFile(const std::string& filename, int* metadata,
                                     FaceRegionEntryArray* first, FaceRegionEntryArray* second)
 {
     float scalar;
     long outerIndex;
     {
         DAT_00ea90ec file((std::string(DAT_00ea9180)));
-        if (!file.FUN_00be5010(filename, 0))
+        if (!file.BSFaceGenBinaryFile_openForRead(filename, 0))
             return 0;
 
         FaceRegionHeader header;
@@ -33743,13 +33799,13 @@ unsigned char __cdecl FUN_00bdf740(const std::string& filename, int* metadata,
         for (outerIndex = 0; outerIndex < header.firstCount; ++outerIndex)
         {
             (*first)[outerIndex].points.resize(header.pointCount);
-            if (!file.FUN_00be46a0(&scalar, 4, 1))
+            if (!file.BSFaceGenBinaryFile_read(&scalar, 4, 1))
                 return 0;
             (*first)[outerIndex].value = scalar;
 
             for (unsigned int pointIndex = 0; pointIndex < header.pointCount; ++pointIndex)
             {
-                if (!file.FUN_00be46a0(&packed, 2, 3))
+                if (!file.BSFaceGenBinaryFile_read(&packed, 2, 3))
                     return 0;
                 (*first)[outerIndex].points[pointIndex].x = packed[0];
                 (*first)[outerIndex].points[pointIndex].y = packed[1];
@@ -33760,13 +33816,13 @@ unsigned char __cdecl FUN_00bdf740(const std::string& filename, int* metadata,
         for (outerIndex = 0; outerIndex < header.secondCount; ++outerIndex)
         {
             (*second)[outerIndex].points.resize(header.pointCount);
-            if (!file.FUN_00be46a0(&scalar, 4, 1))
+            if (!file.BSFaceGenBinaryFile_read(&scalar, 4, 1))
                 return 0;
             (*second)[outerIndex].value = scalar;
 
             for (unsigned int pointIndex = 0; pointIndex < header.pointCount; ++pointIndex)
             {
-                if (!file.FUN_00be46a0(&packed, 2, 3))
+                if (!file.BSFaceGenBinaryFile_read(&packed, 2, 3))
                     return 0;
                 (*second)[outerIndex].points[pointIndex].x = packed[0];
                 (*second)[outerIndex].points[pointIndex].y = packed[1];
@@ -33785,13 +33841,13 @@ namespace f3m_00bceca0 {
 namespace f3m_00bceca0 {
 struct Obj_bceca0 {
     const void* vtbl;
-    void FUN_00bce610();
+    void BSFileCache_Destructor();
     void FUN_00bceca0();
 };
 // pdb: BSXenonFileCache::~BSXenonFileCache | BSXenonFileCache.obj | fnv360_0721_beta, objrun_prop, low
 void Obj_bceca0::FUN_00bceca0() {
     vtbl = &DAT_00ea8424;
-    FUN_00bce610();
+    BSFileCache_Destructor();
 }
 }
 }   // namespace f3m_00bceca0
@@ -33804,7 +33860,7 @@ extern void* const DAT_00ea8998[];
 struct Obj
 {
     void* const* vptr;
-    void FUN_00bcf500() throw();
+    void BSAudio_Destructor() throw();
     void FUN_00bd7d10();
 };
 
@@ -33812,12 +33868,12 @@ struct Obj
 void Obj::FUN_00bd7d10()
 {
     vptr = DAT_00ea8998;
-    FUN_00bcf500();
+    BSAudio_Destructor();
 }
 }
 
 // @f3 0x00bcd010
-// Proposed name (inferred, medium confidence): SaveStats::WriteFile
+// name: inferred, medium confidence: SaveStats::WriteFile
 namespace f3m_00bcd010 {
 namespace f3m_00bcd160 {
 namespace f3m_00bcd160 {
@@ -33833,10 +33889,10 @@ struct Win32FileWrite
     unsigned char unk0f;
     HANDLE m_handle;
 
-    int FUN_00bcd010(void* buf, DWORD len, int unused, unsigned __int64* outRead);
+    int SaveStats_WriteFile(void* buf, DWORD len, int unused, unsigned __int64* outRead);
 };
 
-int Win32FileWrite::FUN_00bcd010(void* buf, DWORD len, int unused, unsigned __int64* outRead)
+int Win32FileWrite::SaveStats_WriteFile(void* buf, DWORD len, int unused, unsigned __int64* outRead)
 {
     DWORD nRead = 0;
     int rc;
@@ -33856,7 +33912,7 @@ int Win32FileWrite::FUN_00bcd010(void* buf, DWORD len, int unused, unsigned __in
 }   // namespace f3m_00bcd010
 
 // @f3 0x00bd9e60
-// Proposed name (inferred, medium confidence): BSWin32GameSound::Copy
+// name: inferred, medium confidence: BSWin32GameSound::Copy
 #include <windows.h>
 
 #include <stdio.h>
@@ -33922,7 +33978,7 @@ struct AudioExtra {
  int unk14;
  void* unk18; void* unk1c; void* unk20;
 };
-struct AudioAllocator { void* FUN_0086b930(unsigned int); };
+struct AudioAllocator { void* MemoryManager_Allocate(unsigned int); };
 extern AudioAllocator DAT_01090a78;
 struct AudioManager {
  int unk00;
@@ -34090,11 +34146,11 @@ struct AudioBuffer {
  int unk220;
  int unk224;
  AudioExtra* unk228;
- void FUN_00bd7ab0(AudioBuffer*,int);
+ void BSGameSound_Copy(AudioBuffer*,int);
  void FUN_00bd7840(int);
- void FUN_00bd9e60(AudioBuffer* source, bool prepare);
+ void BSWin32GameSound_Copy(AudioBuffer* source, bool prepare);
 };
-void __thiscall AudioBuffer::FUN_00bd9e60(AudioBuffer* apSource, bool notify)
+void __thiscall AudioBuffer::BSWin32GameSound_Copy(AudioBuffer* apSource, bool notify)
 {
     AudioBuffer* source0;
     DWORD dst2Bytes3;
@@ -34145,7 +34201,7 @@ void __thiscall AudioBuffer::FUN_00bd9e60(AudioBuffer* apSource, bool notify)
                 source0 = apSource;
                 if (source0->unk1c8 != 0)
                     source0->slot28();
-                FUN_00bd7ab0(apSource, true);
+                BSGameSound_Copy(apSource, true);
                 unk1a0 = 0;
                 unk1d0 = 0;
                 unk1d8 = 0;
@@ -34289,7 +34345,7 @@ void __thiscall AudioBuffer::FUN_00bd9e60(AudioBuffer* apSource, bool notify)
                 if (((unsigned char)(((source0->unk08 & 0x4000000) || (source0->unk08 & 0x2000000)) ? 1 : 0)) &&
                     source0->unk228 != 0)
                 {
-                    allocatedCopy4 = DAT_01090a78.FUN_0086b930(36);
+                    allocatedCopy4 = DAT_01090a78.MemoryManager_Allocate(36);
                     unk228 = (AudioExtra*)allocatedCopy4;
                     unk228->unk08 = source0->unk228->unk08;
                     unk228->unk10 = source0->unk228->unk10;
@@ -34298,13 +34354,13 @@ void __thiscall AudioBuffer::FUN_00bd9e60(AudioBuffer* apSource, bool notify)
                     unk228->unk00 = 0;
                     unk228->unk04 = 0;
                     allocSize7 = unk228->unk08;
-                    temp3c = DAT_01090a78.FUN_0086b930(allocSize7);
+                    temp3c = DAT_01090a78.MemoryManager_Allocate(allocSize7);
                     unk228->unk18 = temp3c;
                     valueX = unk228->unk0c;
-                    allocatedSegments5 = DAT_01090a78.FUN_0086b930(valueX);
+                    allocatedSegments5 = DAT_01090a78.MemoryManager_Allocate(valueX);
                     unk228->unk1c = allocatedSegments5;
                     local14 = unk228->unk10;
-                    allocatedThird6 = DAT_01090a78.FUN_0086b930(local14);
+                    allocatedThird6 = DAT_01090a78.MemoryManager_Allocate(local14);
                     unk228->unk20 = allocatedThird6;
                     {
                         local35 = unk228->unk08;
@@ -34337,14 +34393,14 @@ void __thiscall AudioBuffer::FUN_00bd9e60(AudioBuffer* apSource, bool notify)
 }
 
 // @f3 0x00bddd20
-// Proposed name (inferred, low confidence): fanReadLinearControls
+// name: inferred, medium confidence (two separate readings agree): fanReadLinearControls
 namespace ns_00bddd20 {
 
 void __cdecl FUN_00c01e8b();
 
 class Heap {
 public:
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap DAT_01090a78;
 
@@ -34366,7 +34422,7 @@ struct FloatVec {
     FloatVec(const FloatVec& o);
     ~FloatVec() {
         if (first)
-            DAT_01090a78.FUN_0086ba60(first);
+            DAT_01090a78.MemoryManager_Deallocate(first);
     }
 
     unsigned int size() const { return first == 0 ? 0 : (unsigned int)(last - first); }
@@ -34377,7 +34433,7 @@ struct FloatVec {
         return *(first + index);
     }
 
-    void FUN_0055a0a0(unsigned int count, float val);
+    void FR2MatrixVTC_resize(unsigned int count, float val);
 };
 
 struct Matrix {
@@ -34390,7 +34446,7 @@ struct Matrix {
     void Resize(unsigned int r, unsigned int c) {
         rows = r;
         cols = c;
-        data.FUN_0055a0a0(r * c, 0.0f);
+        data.FR2MatrixVTC_resize(r * c, 0.0f);
     }
 };
 
@@ -34418,7 +34474,7 @@ struct Str {
         if (!built)
             ;
         else if (16 <= myres)
-            DAT_01090a78.FUN_0086ba60(bx.ptr);
+            DAT_01090a78.MemoryManager_Deallocate(bx.ptr);
         myres = 15;
         Eos(n);
     }
@@ -34428,13 +34484,13 @@ struct Str {
     ~Str() { Tidy(true); }
 
     void FUN_0042a670(unsigned int count, unsigned int val);
-    void FUN_00ba93b0(unsigned int count, char ch);
+    void std_basic_string_append_3(unsigned int count, char ch);
 
     void resize(unsigned int n) {
         if (n <= mysize)
             FUN_0042a670(n, (unsigned int)-1);
         else
-            FUN_00ba93b0(n - mysize, 0);
+            std_basic_string_append_3(n - mysize, 0);
     }
 
     const char* c_str() const {
@@ -34464,16 +34520,16 @@ struct ElemVec {
         return *(first + index);
     }
 
-    void FUN_00bddc00(unsigned int n, Elem val);
-    void resize(unsigned int n) { FUN_00bddc00(n, Elem()); }
+    void std_vector_resize_3(unsigned int n, Elem val);
+    void resize(unsigned int n) { std_vector_resize_3(n, Elem()); }
 };
 
 struct Parser {
     ElemVec vecs[2][2];
-    bool FUN_00bddd20(Reader* reader, int* box);
+    bool fanReadLinearControls(Reader* reader, int* box);
 };
 
-bool Parser::FUN_00bddd20(Reader* reader, int* box)
+bool Parser::fanReadLinearControls(Reader* reader, int* box)
 {
     for (unsigned int i = 0; i < 2; ++i) {
         for (unsigned int j = 0; j < 2; ++j) {
@@ -34593,24 +34649,25 @@ FUN_00bd1ff0::~FUN_00bd1ff0()
 }   // namespace f3m_00bd1ff0
 
 // @f3 0x00bcb4c0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
 
 namespace f3m_00bcb240
 {
 struct Heap
 {
-    void* FUN_0086b930(unsigned int auiSize);
-    void FUN_0086ba60(void* apMemory);
+    void* MemoryManager_Allocate(unsigned int auiSize);
+    void MemoryManager_Deallocate(void* apMemory);
 };
 extern Heap DAT_01090a78;
 
-void** __cdecl FUN_00bca680(Archive* apArchive, unsigned int auiCount, void** apResults,
+void** __cdecl ArchiveManager_AddArchiveToFileList(Archive* apArchive, unsigned int auiCount, void** apResults,
                             FileNameHash* apDirectoryHash, FileNameHash* apFileHash,
                             Task2511::FileMatchList* apList, const char* apPath);
 
 // pdb: ArchiveManager::AddToFileList | Archive.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apFileNameList, apSearchName, apBaseFilename, aeArchiveType
-void FUN_00bcb4c0(Task2511::FileMatchList* apList, const char* apPath, const char* apDirectory,
+void ArchiveManager_AddToFileList(Task2511::FileMatchList* apList, const char* apPath, const char* apDirectory,
                   unsigned int aeArchiveTypeFlags)
 {
     if (!DAT_011786f0)
@@ -34627,7 +34684,7 @@ void FUN_00bcb4c0(Task2511::FileMatchList* apList, const char* apPath, const cha
     if (aeArchiveTypeFlags == 0xffff)
     {
         unsigned int uiNameLength = strlen(apPath);
-        aeArchiveTypeFlags = FUN_00bc8b30(apPath + uiNameLength - 3);
+        aeArchiveTypeFlags = ArchiveManager_GetArchiveTypeFromFileExtension(apPath + uiNameLength - 3);
     }
 
     void** apResults = 0;
@@ -34647,7 +34704,7 @@ void FUN_00bcb4c0(Task2511::FileMatchList* apList, const char* apPath, const cha
     {
         NiPointer<Archive> spArchive(pCurrent->m_item);
         if (spArchive && spArchive->HasArchiveTypeFlags(aeArchiveTypeFlags))
-            apResults = FUN_00bca680(spArchive, uiCount, apResults, &kDirectoryHash, &kFileHash, apList,
+            apResults = ArchiveManager_AddArchiveToFileList(spArchive, uiCount, apResults, &kDirectoryHash, &kFileHash, apList,
                                      acDirectory);
         pCurrent = pCurrent->m_pkNext;
     }
@@ -34655,8 +34712,8 @@ void FUN_00bcb4c0(Task2511::FileMatchList* apList, const char* apPath, const cha
     if (apResults)
     {
         for (unsigned int i = 0; i < uiCount; ++i)
-            DAT_01090a78.FUN_0086ba60(apResults[i]);
-        DAT_01090a78.FUN_0086ba60(apResults);
+            DAT_01090a78.MemoryManager_Deallocate(apResults[i]);
+        DAT_01090a78.MemoryManager_Deallocate(apResults);
     }
 }
 }
@@ -34853,7 +34910,7 @@ struct VorbisFile_bdc0d0 {
     unsigned int unk2c8;
     unsigned int unk2cc;
 };
-void __cdecl FUN_00c21cbc(VorbisFile_bdc0d0* vorbisFile);
+void __cdecl XShowAchievementsUI(VorbisFile_bdc0d0* vorbisFile);
 
 struct Releasable_bdc0d0 {
     virtual void Release(int freeMemory);
@@ -34872,7 +34929,7 @@ struct VorbisStream_bdc0d0 {
 // pdb: XUserInterface::BringUpAchievementsUI | XUserInterface.obj | fnv360_0822_retail, objopen_prop, low
 void VorbisStream_bdc0d0::FUN_00bdc0d0() {
     if (isOpen) {
-        FUN_00c21cbc(&vorbisFile);
+        XShowAchievementsUI(&vorbisFile);
     }
     if (source) {
         source->Release(1);
@@ -34882,7 +34939,7 @@ void VorbisStream_bdc0d0::FUN_00bdc0d0() {
 }   // namespace f3m_00bdc0d0
 
 // @f3 0x00bd8580
-// Proposed name (inferred, medium confidence): BSWin32GameSound::SetAttenuationCurve
+// name: inferred, medium confidence: BSWin32GameSound::SetAttenuationCurve
 #include <math.h>
 namespace f3m_00bd8580 {
 
@@ -34913,13 +34970,13 @@ class AudioAttenuation
     unsigned short third;
     unsigned short fourth;
     unsigned short fifth;
-    void FUN_00bd8580(unsigned short ausFirst, unsigned short ausSecond, unsigned short ausThird,
+    void BSWin32GameSound_SetAttenuationCurve(unsigned short ausFirst, unsigned short ausSecond, unsigned short ausThird,
                       unsigned short ausFourth, unsigned short ausFifth);
 };
 
 }
 
-void f3m_00bd8580::AudioAttenuation::FUN_00bd8580(unsigned short ausFirst, unsigned short ausSecond,
+void f3m_00bd8580::AudioAttenuation::BSWin32GameSound_SetAttenuationCurve(unsigned short ausFirst, unsigned short ausSecond,
                                                   unsigned short ausThird, unsigned short ausFourth,
                                                   unsigned short ausFifth)
 {
@@ -34932,10 +34989,10 @@ void f3m_00bd8580::AudioAttenuation::FUN_00bd8580(unsigned short ausFirst, unsig
 }   // namespace f3m_00bd8580
 
 // @f3 0x00bd20f0
-// Proposed name (inferred, medium confidence): BSAudioManager::Initialize
+// name: inferred, medium confidence: BSAudioManager::Initialize
 namespace wbd20f0 {
 
-struct Heap { void* FUN_0086b930(unsigned size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 void __cdecl FUN_00401010(void* p);
 void* __cdecl FUN_00c00610(void* dst, int value, unsigned size);
@@ -34951,7 +35008,7 @@ struct Message {
     float f14, f18, f1c;
     void FUN_00bd1420();
     Message() { unk10 = 0; f14 = 0.0f; unk00 = 0; f18 = 0.0f; unk04 = 0; f1c = 0.0f; unk08 = 0; next = 0; }
-    static void* operator new(unsigned size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned size) { return DAT_01090a78.MemoryManager_Allocate(size); }
 };
 
 struct Recycle {
@@ -34963,7 +35020,7 @@ struct Recycle {
         if (item) {
             if (trim && count > 512 && DAT_00d9b090() - last > 1000) {
                 item->FUN_00bd1420();
-                DAT_01090a78.FUN_0086ba60(item);
+                DAT_01090a78.MemoryManager_Deallocate(item);
             } else {
                 Message* old = head;
                 item->next = old;
@@ -34976,7 +35033,7 @@ struct Recycle {
 
 struct Pair {
     int a, b;
-    static void* operator new[](unsigned size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new[](unsigned size) { return DAT_01090a78.MemoryManager_Allocate(size); }
 };
 
 struct Semaphore {
@@ -35002,7 +35059,7 @@ struct BSAudioManagerThread : FUN_0086ce60 {
         done.Initialize(0, 1);
         ready = true;
     }
-    static void* operator new(unsigned size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     static void operator delete(void* p) { FUN_00401010(p); }
 };
 
@@ -35021,10 +35078,10 @@ struct Manager {
     unsigned unknown138;
     Pair* buffer;
     unsigned bufferCount;
-    void FUN_00bd20f0();
+    void BSAudioManager_Initialize();
 };
 
-void Manager::FUN_00bd20f0()
+void Manager::BSAudioManager_Initialize()
 {
     if (DAT_011790d0) {
         bufferCount = 8;
@@ -35178,7 +35235,7 @@ struct SoundList {
     CachedSound* FUN_00469b60();
     void FUN_00ade560(SoundListNode* node);
     CachedSound* FUN_00496910(ListPos& pos);
-    void FUN_00883a70(CachedSound* const& element);
+    void NiTPointerListBase_AddHead_2(CachedSound* const& element);
 };
 // Faithful body of the list template's remove-at-position (the template was visible to the original compiler).
 CachedSound* SoundList::FUN_00496910(ListPos& pos)
@@ -35205,7 +35262,7 @@ CachedSound* SoundList::FUN_00496910(ListPos& pos)
     return element;
 }
 // Faithful body of the list template's add-at-head.
-void SoundList::FUN_00883a70(CachedSound* const& element)
+void SoundList::NiTPointerListBase_AddHead_2(CachedSound* const& element)
 {
     SoundListNode* node = NewItem();
     node->element = element;
@@ -35272,11 +35329,11 @@ struct AudioCache {
     int unkD4;
     int unkD8;
     CRITICAL_SECTION cacheLock;
-    CachedSound* FUN_00bd3f00(unsigned int soundHash, unsigned int directoryHash, unsigned int flagsToApply);
+    CachedSound* BSAudioManager_GetFromCache(unsigned int soundHash, unsigned int directoryHash, unsigned int flagsToApply);
 };
 // pdb: BSAudioManager::GetFromCache | BSAudioManager.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aiSoundHash, aiDirectoryHash, aiFlagsToApply
-CachedSound* AudioCache::FUN_00bd3f00(unsigned int soundHash, unsigned int directoryHash, unsigned int flagsToApply)
+CachedSound* AudioCache::BSAudioManager_GetFromCache(unsigned int soundHash, unsigned int directoryHash, unsigned int flagsToApply)
 {
     bool randomize = false;
     if (directoryHash && !soundHash)
@@ -35297,7 +35354,7 @@ CachedSound* AudioCache::FUN_00bd3f00(unsigned int soundHash, unsigned int direc
             result->flags = flagsToApply;
             cache.FUN_00496910(iter);
             if (!(sound->GetFlags() & 0x20000000))
-                cache.FUN_00883a70(sound);
+                cache.NiTPointerListBase_AddHead_2(sound);
             else
                 delete sound;
             LeaveCriticalSection(&cacheLock);
@@ -35318,7 +35375,7 @@ CachedSound* AudioCache::FUN_00bd3f00(unsigned int soundHash, unsigned int direc
     }
     if (closeMatch) {
         cache.FUN_00496910(lastMatch);
-        cache.FUN_00883a70(closeMatch);
+        cache.NiTPointerListBase_AddHead_2(closeMatch);
         result = NewSound();
         result->flags = flagsToApply;
         result->CopyFrom(closeMatch, 1);
@@ -35391,6 +35448,7 @@ std::vector<Spawn*> Spawner::FUN_00bc6640()
 }   // namespace f3m_00bc6640
 
 // @f3 0x00bd3440
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 namespace audioBD3440 {
@@ -35507,7 +35565,7 @@ template<class T> struct Map {
     void FUN_00899cf0(unsigned key);
 };
 struct RefMap:Map<RefValue> {
-    void FUN_00ad3cc0(MapNode<RefValue>** cursor,unsigned* key,RefValue** value) {
+    void NiTMapBase_GetNext_3(MapNode<RefValue>** cursor,unsigned* key,RefValue** value) {
         MapNode<RefValue>* item=*cursor;
         *key=item->key;
         RefValue* old=*value;
@@ -35529,7 +35587,7 @@ struct Manager {int unk00,unk04,unk08,unk0c;Interface* iface;};
 extern Manager* DAT_011790c8;
 extern const double DAT_00db8b00;
 extern float DAT_00ea869c;
-void __cdecl FUN_00aaace0(RefValue*);
+void __cdecl NiObjectGarbage_Add(RefValue*);
 struct Owner {
     int unk000;
     int unk004;
@@ -35559,11 +35617,11 @@ struct Owner {
     int unk07c;
     int unk080;
     RefMap values;
-    void FUN_00bd24f0(unsigned state,unsigned id,int,unsigned time,RetainedValue retained,Point3 point);
-    void FUN_00bd3440();
+    void BSAudioManager_ComposeMessage(unsigned state,unsigned id,int,unsigned time,RetainedValue retained,Point3 point);
+    void BSAudioManager_UpdateMovingSounds();
 };
 // pdb: BSAudioManager::UpdateMovingSounds | BSAudioManager.obj | fnv360_0822_retail, uconst, low
-void Owner::FUN_00bd3440() {
+void Owner::BSAudioManager_UpdateMovingSounds() {
     Sound* sound=0;
     ScopedValue current;
     Interface* iface=DAT_011790c8->iface;
@@ -35574,7 +35632,7 @@ void Owner::FUN_00bd3440() {
         MapNode<RefValue>* cursor=map.First();
         unsigned key=0;
         while(cursor) {
-            map.FUN_00ad3cc0(&cursor,&key,&current.p);
+            map.NiTMapBase_GetNext_3(&cursor,&key,&current.p);
             sounds.FUN_00bea7b0(key,&sound);
             unsigned refs=current?static_cast<unsigned>(current->refCount):0;
             if(sound && (sound->Active() || (sound->Flag17()&1))) {
@@ -35586,15 +35644,15 @@ void Owner::FUN_00bd3440() {
                 }
             } else if(!sound) {
                 map.FUN_00899cf0(key);
-                if(current) FUN_00aaace0(current);
+                if(current) NiObjectGarbage_Add(current);
                 continue;
             }
             if(current && refs>2) continue;
             Point3 sentinel(DAT_00ea869c,0.0f,0.0f);
-            FUN_00bd24f0(9,sound->GetID(),0,1000,RetainedValue(),sentinel);
+            BSAudioManager_ComposeMessage(9,sound->GetID(),0,1000,RetainedValue(),sentinel);
             map.FUN_00899cf0(key);
             if(current) {
-                FUN_00aaace0(current);
+                NiObjectGarbage_Add(current);
                 current=0;
             }
         }
@@ -35616,8 +35674,8 @@ extern "C" int __cdecl strcpy_s(char*, unsigned int, const char*);
 extern "C" char* __cdecl strrchr(const char*, int);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-int __cdecl FUN_00bc8b30(const char*);
-inline unsigned ExtensionType(const char* p) { return FUN_00bc8b30(p + strlen(p) - 3); }
+int __cdecl ArchiveManager_GetArchiveTypeFromFileExtension(const char*);
+inline unsigned ExtensionType(const char* p) { return ArchiveManager_GetArchiveTypeFromFileExtension(p + strlen(p) - 3); }
 
 struct ArchiveDirectoryKey {
     unsigned low, high;
@@ -35757,7 +35815,7 @@ struct PathArchive : FileBase, ArchiveRefBlock {
     ArchiveDirectory* Directory(unsigned i) { return directories + i; }
     bool IsConcurrent() { return (flags & 32) ? true : false; }
     RecursiveMutex* Lock() { return &lock; }
-    const char* FUN_00bc9390(unsigned, unsigned);
+    const char* Archive_GetFileString(unsigned, unsigned);
 };
 struct PathArchivePointer {
     PathArchive* pointer;
@@ -35773,7 +35831,7 @@ struct PathArchivePointer {
     ~PathArchivePointer() { if (this && pointer) pointer->Release(); }
     PathArchive* operator->() const { return pointer; }
     operator PathArchive*() const { return pointer; }
-    PathArchivePointer& FUN_00bc9000(const PathArchivePointer& other) {
+    PathArchivePointer& NiPointer_OperatorAssign(const PathArchivePointer& other) {
         if (pointer != other.pointer) {
             if (pointer) pointer->Release();
             pointer = other.pointer;
@@ -35789,12 +35847,12 @@ struct PathArchiveNode {
 const char* ArchiveManager_TrimFileName(const char*);
 extern PathArchiveNode* DAT_011786f0;
 extern PathArchivePointer DAT_01178700;
-struct Random { unsigned FUN_0086c4b0(unsigned); };
+struct Random { unsigned BSRandom_UnsignedInt(unsigned); };
 Random* FUN_0044a2d0();
 
 inline const char* ResolveName(ArchiveDirectory& dir, PathArchivePointer& archive, unsigned& index) {
     unsigned count = dir.Count();
-    return archive->FUN_00bc9390(index, FUN_0044a2d0()->FUN_0086c4b0(count));
+    return archive->Archive_GetFileString(index, FUN_0044a2d0()->BSRandom_UnsignedInt(count));
 }
 // pdb: ArchiveManager::GetRandomFileNameForDirectory | Archive.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apDirectory, apFileName, aeArchiveType
@@ -35809,15 +35867,15 @@ bool FUN_00bca900(const char* path, char* output, unsigned mask) {
     PathArchivePointer found(0);
     PathArchivePointer cached(DAT_01178700);
     if (cached && (unsigned short)(cached->Types() & mask) && cached->FUN_00bc95f0(&key, &directoryIndex, false)) {
-        found.FUN_00bc9000(cached);
+        found.NiPointer_OperatorAssign(cached);
         index = directoryIndex;
         directory = found->Directory(index);
     } else {
         for (PathArchiveNode* node = DAT_011786f0; node;) {
             PathArchivePointer entry(node->value);
             if (entry && entry != cached && (unsigned short)(entry->Types() & mask) && entry->FUN_00bc95f0(&key, &directoryIndex, false)) {
-                DAT_01178700.FUN_00bc9000(entry);
-                found.FUN_00bc9000(entry);
+                DAT_01178700.NiPointer_OperatorAssign(entry);
+                found.NiPointer_OperatorAssign(entry);
                 index = directoryIndex;
                 directory = found->Directory(index);
                 break;
@@ -35862,7 +35920,7 @@ struct Point {
  __declspec(noalias) Point FUN_00422970(const Point&) const;
 };
 // Fake match: annotate alias effects to probe temporary stack reuse.
- __declspec(noalias) Point __cdecl FUN_00468cd0(float,const Point&);
+ __declspec(noalias) Point __cdecl OperatorMultiply(float,const Point&);
 struct View {
  virtual void slot00();virtual void slot04();virtual void slot08();
  virtual const Point* GetPosition();
@@ -36040,13 +36098,13 @@ public:
  unsigned int unk208;
  unsigned short unk20c,unk20e,unk210,unk212,unk214,unk216;
  Point unk218;
- bool FUN_00bd7880();bool FUN_00bd7890();
+ bool BSGameSound_Is3DSound();bool BSGameSound_Is2DRadiusSound();
  void FUN_00bd88b0(unsigned short);
  void FUN_00bd8f90();
 };
 void UpdateTarget::FUN_00bd8f90() {
  Point selected=Zero8f90();
- if(FUN_00bd7880() || FUN_00bd7890()) {
+ if(BSGameSound_Is3DSound() || BSGameSound_Is2DRadiusSound()) {
   View* camera=ViewMgr8f90()->unk10;
   if(!camera)return;
   if(unk8 & 0x40000) {
@@ -36070,7 +36128,7 @@ void UpdateTarget::FUN_00bd8f90() {
    else {
     float square=snapshot.FUN_00475250(snapshot);
     if(square<=dot)selected=unk17c;
-    else {selected=unk218.FUN_00422970(FUN_00468cd0(dot/square,snapshot));}
+    else {selected=unk218.FUN_00422970(OperatorMultiply(dot/square,snapshot));}
    }
    if(unk1d4) {
     float y=(float)(selected.y*DAT_00ea89b8);
@@ -36131,8 +36189,8 @@ struct Archive {
     FolderEntry* unk184;
     unsigned int unk188;
     bool FUN_00bc95f0(const FileNameHash* apDirHash, unsigned int* apFolderIndex, const char* apPath);
-    bool FUN_00bc97a0(unsigned int auiFolderIndex, const FileNameHash* apFileHash, unsigned int* apFileIndex, const char* apPath, bool abFlag);
-    FileEntry* FUN_00bc99d0(const FileNameHash* apDirHash, const FileNameHash* apFileHash, const char* apPath);
+    bool Archive_FindFileInDirectory(unsigned int auiFolderIndex, const FileNameHash* apFileHash, unsigned int* apFileIndex, const char* apPath, bool abFlag);
+    FileEntry* Archive_GetFileEntryForFile(const FileNameHash* apDirHash, const FileNameHash* apFileHash, const char* apPath);
 };
 __declspec(noinline) bool Archive::FUN_00bc95f0(const FileNameHash* apDirHash, unsigned int* apFolderIndex, const char* apPath)
 {
@@ -36146,7 +36204,7 @@ __declspec(noinline) bool Archive::FUN_00bc95f0(const FileNameHash* apDirHash, u
     }
     return false;
 }
-__declspec(noinline) bool Archive::FUN_00bc97a0(unsigned int auiFolderIndex, const FileNameHash* apFileHash, unsigned int* apFileIndex, const char* apPath, bool abFlag)
+__declspec(noinline) bool Archive::Archive_FindFileInDirectory(unsigned int auiFolderIndex, const FileNameHash* apFileHash, unsigned int* apFileIndex, const char* apPath, bool abFlag)
 {
     FolderEntry* pFolder = &unk184[auiFolderIndex];
     for (int i = 0; i < pFolder->unk04; ++i)
@@ -36161,12 +36219,12 @@ __declspec(noinline) bool Archive::FUN_00bc97a0(unsigned int auiFolderIndex, con
 }
 // pdb: Archive::GetFileEntryForFile | Archive.obj | fnv360_0721_retail, call_seq, medium
 // pdb params: arDirectoryHash, arFileNameHash, apFileName
-FileEntry* Archive::FUN_00bc99d0(const FileNameHash* apDirHash, const FileNameHash* apFileHash, const char* apPath)
+FileEntry* Archive::Archive_GetFileEntryForFile(const FileNameHash* apDirHash, const FileNameHash* apFileHash, const char* apPath)
 {
     unsigned int uiFolderIndex;
     unsigned int uiFileIndex;
     if (FUN_00bc95f0(apDirHash, &uiFolderIndex, apPath) &&
-        FUN_00bc97a0(uiFolderIndex, apFileHash, &uiFileIndex, apPath, true))
+        Archive_FindFileInDirectory(uiFolderIndex, apFileHash, &uiFileIndex, apPath, true))
         return &unk184[uiFolderIndex].unk0C[uiFileIndex];
     return 0;
 }
@@ -36203,7 +36261,7 @@ struct JobA {
     int unk10;
     unsigned short values[5];
     unsigned short unk1e;
-    void FUN_00bd0f80(const FUN_00bd1340& src);
+    void BSSoundMessage_OperatorAssign(const FUN_00bd1340& src);
     __forceinline void SetValue(int index, unsigned short value) { *(volatile unsigned short*)&values[index] = value; }
 };
 
@@ -36215,12 +36273,12 @@ struct Qbd2ad0 {
     Pool pool;
     char pad28[0x84];
     CRITICAL_SECTION cs;
-    void FUN_00bd2ad0(int id, unsigned short a, unsigned short b, unsigned short c, unsigned short d, unsigned short e);
+    void BSAudioManager_SetAttenuationCurve(int id, unsigned short a, unsigned short b, unsigned short c, unsigned short d, unsigned short e);
 };
 
 // pdb: BSAudioManager::SetAttenuationCurve | BSAudioManager.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aiSoundID, aiPt1, aiPt2, aiPt3, aiPt4, aiPt5
-void Qbd2ad0::FUN_00bd2ad0(int id, unsigned short a, unsigned short b,
+void Qbd2ad0::BSAudioManager_SetAttenuationCurve(int id, unsigned short a, unsigned short b,
                            unsigned short c, unsigned short d, unsigned short e)
 {
     unsigned short contour[5];
@@ -36239,7 +36297,7 @@ void Qbd2ad0::FUN_00bd2ad0(int id, unsigned short a, unsigned short b,
         {
             Lock lock; lock.cs = &cs; Queue547::DAT_00d9b09c(lock.cs);
             JobA* j = (JobA*)pool.FUN_00bd1f70();
-            j->FUN_00bd0f80(FUN_00bd1340(0x24, id, 0, 0, AFRefHandle(0), DAT_0108ec68));
+            j->BSSoundMessage_OperatorAssign(FUN_00bd1340(0x24, id, 0, 0, AFRefHandle(0), DAT_0108ec68));
             j->SetValue(0, contour[0]);
             j->SetValue(1, contour[1]);
             j->SetValue(2, contour[2]);
@@ -36258,12 +36316,12 @@ void Qbd2ad0::FUN_00bd2ad0(int id, unsigned short a, unsigned short b,
 #include <string.h>
 
 namespace nbca680 {
-struct Heap { void* FUN_0086b930(unsigned int size); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); };
 extern Heap DAT_01090a78;
 void __cdecl FUN_00401010(void* memory);
 }
 
-inline void* operator new[](unsigned int size, nbca680::Heap& heap) { return heap.FUN_0086b930(size); }
+inline void* operator new[](unsigned int size, nbca680::Heap& heap) { return heap.MemoryManager_Allocate(size); }
 
 namespace nbca680 {
 struct Hash {
@@ -36280,7 +36338,7 @@ struct Hash {
         return 0;
     }
     int FUN_00bc8690(Hash* rhs);
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     static void operator delete(void* memory) { FUN_00401010(memory); }
 };
 
@@ -36311,7 +36369,7 @@ struct Archive {
     unsigned char flags;
 
     bool FUN_00bc95f0(Hash* hash, unsigned int* index, const char* path);
-    const char* FUN_00bc9390(unsigned int directory, unsigned int file);
+    const char* Archive_GetFileString(unsigned int directory, unsigned int file);
 };
 
 void __cdecl FUN_00bc8a60(Hash** entries, int left, int right);
@@ -36320,7 +36378,7 @@ void __cdecl FUN_00bc8a60(Hash** entries, int left, int right);
 // results is the sorted array of the hashes of the list's items; it is built on the first call and handed back.
 // pdb: ArchiveManager::AddArchiveToFileList | Archive.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apArchive, aiNumFiles, apHashArray, arDirectoryHash, arSearchHash, apFileNameList, apBaseFilename
-Hash** __cdecl FUN_00bca680(Archive* archive, unsigned int count, Hash** results, Hash* directoryHash, Hash* fileHash,
+Hash** __cdecl ArchiveManager_AddArchiveToFileList(Archive* archive, unsigned int count, Hash** results, Hash* directoryHash, Hash* fileHash,
                             PathList* list, const char* path)
 {
     CRITICAL_SECTION* lock = &archive->lock;
@@ -36370,10 +36428,10 @@ Hash** __cdecl FUN_00bca680(Archive* archive, unsigned int count, Hash** results
                     }
                 }
                 if (!found) {
-                    const char* name = archive->FUN_00bc9390(directoryIndex, i);
+                    const char* name = archive->Archive_GetFileString(directoryIndex, i);
                     unsigned int size = strlen(path);
                     size += strlen(name) + 1;
-                    char* buffer = (char*)DAT_01090a78.FUN_0086b930(size);
+                    char* buffer = (char*)DAT_01090a78.MemoryManager_Allocate(size);
                     char* entry = buffer;
                     strcpy_s(buffer, size, path);
                     strcat_s(buffer, size, name);
@@ -36517,10 +36575,10 @@ struct SoundList {
     }
     CachedSound* FUN_005878f0();
     CachedSound* FUN_00469b60();
-    void FUN_00883a70(CachedSound* const& element);
+    void NiTPointerListBase_AddHead_2(CachedSound* const& element);
 };
 
-void SoundList::FUN_00883a70(CachedSound* const& element)
+void SoundList::NiTPointerListBase_AddHead_2(CachedSound* const& element)
 {
     SoundListNode* node = NewItem();
     node->element = element;
@@ -36591,11 +36649,11 @@ struct AudioCache {
     int unkD8;
     CRITICAL_SECTION cacheLock;
     __forceinline bool OverBudget() const { return totalSize > (unsigned)(DAT_011791b4 << 10) && cache.allocator.count; }
-    void FUN_00bd3d60(CachedSound* sound);
+    void BSAudioManager_AddToCache(CachedSound* sound);
 };
 // pdb: BSAudioManager::AddToCache | BSAudioManager.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apToCache
-void AudioCache::FUN_00bd3d60(CachedSound* sound)
+void AudioCache::BSAudioManager_AddToCache(CachedSound* sound)
 {
     fnv_EnterCriticalSection(&cacheLock);
     if (!DAT_011791a8) {
@@ -36626,7 +36684,7 @@ void AudioCache::FUN_00bd3d60(CachedSound* sound)
         copy->flags = sound->flags;
         copy->CopyFrom(sound, 0);
         copy->flags = sound->flags | 0x8000;
-        cache.FUN_00883a70(copy);
+        cache.NiTPointerListBase_AddHead_2(copy);
         if (!(sound->flags & 0x20000000))
             totalSize += copy->size;
         for (int i = 0; OverBudget(); i++) {
@@ -36639,7 +36697,7 @@ void AudioCache::FUN_00bd3d60(CachedSound* sound)
                     totalSize -= item->size;
                     delete item;
                 } else
-                    cache.FUN_00883a70(item);
+                    cache.NiTPointerListBase_AddHead_2(item);
             }
         }
         fnv_LeaveCriticalSection(&cacheLock);
@@ -36671,9 +36729,9 @@ struct EGTReader : FileReaderBase
 
     EGTReader(std::string signature);
     ~EGTReader() { FUN_00be4650(); }
-    bool FUN_00be5010(std::string name, bool shared);
+    bool BSFaceGenBinaryFile_openForRead(std::string name, bool shared);
     bool FUN_00be4720(void* data, unsigned int count, unsigned int size);
-    bool FUN_00be46a0(void* data, unsigned int count, unsigned int size);
+    bool BSFaceGenBinaryFile_read(void* data, unsigned int count, unsigned int size);
     void FUN_00be4650();
 };
 
@@ -36696,11 +36754,11 @@ struct EGTRecord
 
 // pdb: fffReadEgtFile | EgtFileIO_Sdk.obj | fnv360_0822_retail, ustr, medium
 // pdb params: fname, basisKey, symm, asym
-bool __cdecl FUN_00bde750(const std::string& fileName, unsigned int* outputValue, std::vector<EGTRecord>* primary,
+bool __cdecl fffReadEgtFile(const std::string& fileName, unsigned int* outputValue, std::vector<EGTRecord>* primary,
                           std::vector<EGTRecord>* secondary)
 {
     EGTReader reader(std::string("FREGT003"));
-    if (!reader.FUN_00be5010(std::string(fileName), false))
+    if (!reader.BSFaceGenBinaryFile_openForRead(std::string(fileName), false))
         return false;
 
     EGTHeader header;
@@ -36722,7 +36780,7 @@ bool __cdecl FUN_00bde750(const std::string& fileName, unsigned int* outputValue
     std::vector<EGTRecord>& pri = *primary;
     for (recordIndex = 0; recordIndex < header.primaryCount; ++recordIndex)
     {
-        if (!reader.FUN_00be46a0(&pri[recordIndex].identifier, 4, 1))
+        if (!reader.BSFaceGenBinaryFile_read(&pri[recordIndex].identifier, 4, 1))
             return false;
         pri[recordIndex].rowBytes = header.rowBytes;
         pri[recordIndex].rows = header.rows;
@@ -36735,7 +36793,7 @@ bool __cdecl FUN_00bde750(const std::string& fileName, unsigned int* outputValue
             char* destination = &record.channels[channelIndex][dataBytes - alignedRowBytes];
             for (unsigned int rowIndex = 0; rowIndex < header.rows; ++rowIndex)
             {
-                if (!reader.FUN_00be46a0(destination, 1, header.rowBytes))
+                if (!reader.BSFaceGenBinaryFile_read(destination, 1, header.rowBytes))
                     return false;
                 destination -= header.rowBytes + rowStep;
             }
@@ -36751,7 +36809,7 @@ bool __cdecl FUN_00bde750(const std::string& fileName, unsigned int* outputValue
     std::vector<EGTRecord>& sec = *secondary;
     for (recordIndex = 0; recordIndex < header.secondaryCount; ++recordIndex)
     {
-        if (!reader.FUN_00be46a0(&sec[recordIndex].identifier, 4, 1))
+        if (!reader.BSFaceGenBinaryFile_read(&sec[recordIndex].identifier, 4, 1))
             return false;
         sec[recordIndex].rowBytes = header.rowBytes;
         sec[recordIndex].rows = header.rows;
@@ -36764,7 +36822,7 @@ bool __cdecl FUN_00bde750(const std::string& fileName, unsigned int* outputValue
                 &sec[recordIndex].channels[channelIndex][dataBytes - alignedRowBytes];
             for (unsigned int rowIndex = 0; rowIndex < header.rows; ++rowIndex)
             {
-                if (!reader.FUN_00be46a0(destination, 1, header.rowBytes))
+                if (!reader.BSFaceGenBinaryFile_read(destination, 1, header.rowBytes))
                     return false;
                 destination -= header.rowBytes + rowStep;
             }
@@ -36778,7 +36836,7 @@ bool __cdecl FUN_00bde750(const std::string& fileName, unsigned int* outputValue
 }   // namespace f3m_00bde750
 
 // @f3 0x00bdcf90
-// Proposed name (inferred, medium confidence): FanGenCtlsGrpC::readFromFile
+// name: inferred, medium confidence: FanGenCtlsGrpC::readFromFile
 #include <math.h>
 #include <string.h>
 
@@ -36786,7 +36844,7 @@ namespace f3m_00bdcf90 {
 
 struct Heap
 {
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 
 extern Heap DAT_01090a78;
@@ -36794,7 +36852,7 @@ extern const char DAT_00ea911c[];
 extern const double DAT_00dbf098;
 
 void __cdecl FUN_00c01e8b() throw();
-void __cdecl FUN_00bdc3d0(const char* file, int line);
+void __cdecl fr2Assert(const char* file, int line);
 
 // std::vector<float> with the game's allocator (allocator, first, last, end)
 struct Storage
@@ -36807,7 +36865,7 @@ struct Storage
     ~Storage()
     {
         if (first)
-            DAT_01090a78.FUN_0086ba60(first);
+            DAT_01090a78.MemoryManager_Deallocate(first);
         first = 0;
         last = 0;
         end = 0;
@@ -36826,7 +36884,7 @@ struct Storage
         return *(begin() + idx);
     }
 
-    void FUN_0055a0a0(unsigned int count, float value);
+    void FR2MatrixVTC_resize(unsigned int count, float value);
 };
 
 struct Matrix
@@ -36838,17 +36896,17 @@ struct Matrix
     {
         rows = rowCount;
         cols = colCount;
-        storage.FUN_0055a0a0(rowCount * colCount, 0.0f);
+        storage.FR2MatrixVTC_resize(rowCount * colCount, 0.0f);
     }
 
     float FUN_0058c730();
-    Matrix FUN_0058dfa0();
-    Matrix FUN_0058de30(const Matrix& rhs);
-    Matrix FUN_0058dd90(float scale);
-    Matrix FUN_00bdc820(const Matrix& rhs);
-    Matrix FUN_00bdce60(float divisor);
-    Matrix& FUN_0058daa0(const Matrix& rhs);
-    Matrix& FUN_0058cd90(float scale);
+    Matrix FR2MatrixVTC_transpose();
+    Matrix FR2MatrixVTC_OperatorMultiply_2(const Matrix& rhs);
+    Matrix FR2MatrixVTC_OperatorMultiply(float scale);
+    Matrix FR2MatrixVTC_OperatorSubtract(const Matrix& rhs);
+    Matrix FR2MatrixVTC_OperatorDivide(float divisor);
+    Matrix& FR2MatrixVTC_OperatorAssign(const Matrix& rhs);
+    Matrix& FR2MatrixVTC_OperatorMultiplyAssign(float scale);
 };
 
 struct Basis : Matrix
@@ -36925,7 +36983,7 @@ __forceinline void BuildGram(Small& g, Basis* b)
     for (unsigned int k = 0; k < 2; ++k)
     {
         for (unsigned int l = 0; l < 2; ++l)
-            g.m[k][l] += b[2 * k].FUN_0058de30(b[2 * l].FUN_0058dfa0()).storage[0];
+            g.m[k][l] += b[2 * k].FR2MatrixVTC_OperatorMultiply_2(b[2 * l].FR2MatrixVTC_transpose()).storage[0];
     }
 }
 
@@ -36938,10 +36996,10 @@ struct Controls
     Normalized normalized[5][2];
     Small gram[5][2];
 
-    bool FUN_00bdcf90(Reader* file, Size* sizes);
+    bool FanGenCtlsGrpC_readFromFile(Reader* file, Size* sizes);
 };
 
-bool Controls::FUN_00bdcf90(Reader* file, Size* sizes)
+bool Controls::FanGenCtlsGrpC_readFromFile(Reader* file, Size* sizes)
 {
     unsigned int total;
     unsigned int i;
@@ -37013,15 +37071,15 @@ bool Controls::FUN_00bdcf90(Reader* file, Size* sizes)
         {
             float norm = Sqrt(bases[i][0][j].FUN_0058c730());
             if (!(norm > DAT_00dbf098))
-                FUN_00bdc3d0(DAT_00ea911c, 0x90);
-            normalized[i][j].first.FUN_0058daa0(bases[i][0][j].FUN_00bdce60(norm));
-            float dot = bases[i][1][j].FUN_0058de30(normalized[i][j].first.FUN_0058dfa0()).storage[0];
-            normalized[i][j].second.FUN_0058daa0(
-                bases[i][1][j].FUN_00bdc820(normalized[i][j].first.FUN_0058dd90(dot)));
+                fr2Assert(DAT_00ea911c, 0x90);
+            normalized[i][j].first.FR2MatrixVTC_OperatorAssign(bases[i][0][j].FR2MatrixVTC_OperatorDivide(norm));
+            float dot = bases[i][1][j].FR2MatrixVTC_OperatorMultiply_2(normalized[i][j].first.FR2MatrixVTC_transpose()).storage[0];
+            normalized[i][j].second.FR2MatrixVTC_OperatorAssign(
+                bases[i][1][j].FR2MatrixVTC_OperatorSubtract(normalized[i][j].first.FR2MatrixVTC_OperatorMultiply(dot)));
             norm = Sqrt(normalized[i][j].second.FUN_0058c730());
             if (!(norm > DAT_00dbf098))
-                FUN_00bdc3d0(DAT_00ea911c, 0x98);
-            normalized[i][j].second.FUN_0058cd90(1.0f / norm);
+                fr2Assert(DAT_00ea911c, 0x98);
+            normalized[i][j].second.FR2MatrixVTC_OperatorMultiplyAssign(1.0f / norm);
         }
     }
 
@@ -37071,7 +37129,7 @@ struct Matrix3 {
     // Stand-in body for the rotation about z at 0x00bae210. It stays a real call. The body has to be visible
     // here: the compiler then knows the call writes only the matrix, not the static points below, and counts
     // the copy into pts as a use of each point field, which decides what it keeps on the x87 stack afterwards.
-    void FUN_00bae210(float angle) {
+    void CRotTransform_RotateY(float angle) {
         float s = (float)sin(angle);
         float c = (float)cos(angle);
         m[0][0] = c; m[0][1] = s; m[0][2] = 0.0f;
@@ -37100,7 +37158,7 @@ void FUN_00bc1a70(const ns_00bc1a70::Point2& dirIn) {
     static Vertex pts[4];
     pts[0] = a; pts[1] = b; pts[2] = c; pts[3] = d;
     Matrix3 rot(1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-    rot.FUN_00bae210(angle);
+    rot.CRotTransform_RotateY(angle);
     DAT_01068f1c[0] = DoRot(rot, a);
     DAT_01068f1c[1] = DoRot(rot, b);
     DAT_01068f1c[2] = DoRot(rot, c);
@@ -37108,7 +37166,7 @@ void FUN_00bc1a70(const ns_00bc1a70::Point2& dirIn) {
 }
 
 // @f3 0x00bdee60
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
 #include <vector>
 namespace f3m_00bdee60 {
 namespace f3m_00bdee60 {
@@ -37120,7 +37178,7 @@ public:
     HeapAllocator() {}
     HeapAllocator(const HeapAllocator&) {}
     template <class U> HeapAllocator(const HeapAllocator<U>&) {}
-    void deallocate(T* p, size_t) { ::DAT_01090a78.FUN_0086ba60(p); }
+    void deallocate(T* p, size_t) { ::DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 // A 6-byte record: three 16-bit values.
@@ -37132,10 +37190,10 @@ struct Record {
 
 class RecordVector : public std::vector<Record, HeapAllocator<Record> > {
 public:
-    void FUN_00bdee60(iterator where, size_type count, const Record& val);
+    void std_vector__Insert_n_6(iterator where, size_type count, const Record& val);
 };
 
-void RecordVector::FUN_00bdee60(iterator where, size_type count, const Record& val)
+void RecordVector::std_vector__Insert_n_6(iterator where, size_type count, const Record& val)
 {
     Record tmp = val;
     size_type cap = capacity();
@@ -37206,7 +37264,7 @@ void RecordVector::FUN_00bdee60(iterator where, size_type count, const Record& v
 }   // namespace f3m_00bdee60
 
 // @f3 0x00bdd8f0
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
 #include <vector>
 #include <string>
 namespace f3m_00bdd8f0 {
@@ -37219,7 +37277,7 @@ public:
     HeapAllocator() {}
     HeapAllocator(const HeapAllocator&) {}
     template <class U> HeapAllocator(const HeapAllocator<U>&) {}
-    void deallocate(T* p, size_t) { ::DAT_01090a78.FUN_0086ba60(p); }
+    void deallocate(T* p, size_t) { ::DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 // A 52-byte record: a six-word header with its own copy and destruction, and a name.
@@ -37242,10 +37300,10 @@ struct Record : Header {
 
 class RecordVector : public std::vector<Record, HeapAllocator<Record> > {
 public:
-    void FUN_00bdd8f0(iterator where, size_type count, const Record& val);
+    void std_vector__Insert_n_4(iterator where, size_type count, const Record& val);
 };
 
-void RecordVector::FUN_00bdd8f0(iterator where, size_type count, const Record& val)
+void RecordVector::std_vector__Insert_n_4(iterator where, size_type count, const Record& val)
 {
     Record tmp = val;
     size_type cap = capacity();
@@ -37316,8 +37374,8 @@ void RecordVector::FUN_00bdd8f0(iterator where, size_type count, const Record& v
 }   // namespace f3m_00bdd8f0
 
 // @f3 0x00bc0f70
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
-void f3m_00bc1270::wbc1270::Vec::FUN_00bc0f70(iterator _Where, size_type _Count, const Elem& _Val)
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
+void f3m_00bc1270::wbc1270::Vec::std_vector__Insert_n(iterator _Where, size_type _Count, const Elem& _Val)
 {
     Elem _Tmp = _Val;
     size_type _Capacity = capacity();
@@ -37388,7 +37446,7 @@ void f3m_00bc1270::wbc1270::Vec::FUN_00bc0f70(iterator _Where, size_type _Count,
 }
 
 // @f3 0x00bc60c0
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
 #include <memory>
 #include <algorithm>
 namespace f3m_00bc60c0 {
@@ -37407,16 +37465,16 @@ struct Vector {
     Record* FUN_00bc5ed0(Record*,Record*,Record*);
     Record* FUN_00bc5d90(Record*,unsigned,const Record&);
     void destroy(Record* begin,Record* finish) { for(;begin!=finish;++begin) allocator.destroy(begin); }
-    void FUN_00bc60c0(Iterator where,unsigned count,const Record& value);
+    void std_vector__Insert_n_3(Iterator where,unsigned count,const Record& value);
 };
-__declspec(noreturn) void __cdecl FUN_00bc5f00();
-void Vector::FUN_00bc60c0(Iterator where,unsigned count,const Record& value)
+__declspec(noreturn) void __cdecl std_vector__Xlen();
+void Vector::std_vector__Insert_n_3(Iterator where,unsigned count,const Record& value)
 {
     Record saved(value);
     unsigned capacity=this->capacity();
     if(count==0) {
     } else if(max_size()-size()<count) {
-        FUN_00bc5f00();
+        std_vector__Xlen();
     } else if(capacity<size()+count) {
         capacity=max_size()-capacity/2<capacity ? 0 : capacity+capacity/2;
         if(capacity<size()+count)
@@ -37463,16 +37521,16 @@ void Vector::FUN_00bc60c0(Iterator where,unsigned count,const Record& value)
 }   // namespace f3m_00bc60c0
 
 // @f3 0x00bc2f10
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
 #include <vector>
 namespace f3m_00bc2f10 {
 namespace spline_vector_insert {
 typedef ::f3m_00bc3920::Task2567::FUN_00bbd270 SplinePoint;
 class VectorRecords : public std::vector<SplinePoint> {
 public:
-    void FUN_00bc2f10(iterator where, size_type count, const SplinePoint& value);
+    void std_vector__Insert_n_2(iterator where, size_type count, const SplinePoint& value);
 };
-void VectorRecords::FUN_00bc2f10(iterator where, size_type count, const SplinePoint& value)
+void VectorRecords::std_vector__Insert_n_2(iterator where, size_type count, const SplinePoint& value)
 {
     SplinePoint copy = value;
     size_type reserved = capacity();
@@ -37523,7 +37581,7 @@ typedef char IteratorSize[(sizeof(VectorRecords::iterator)==8)?1:-1];
 }   // namespace f3m_00bc2f10
 
 // @f3 0x00bdf2d0
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
 #include <vector>
 namespace f3m_00bdf2d0 {
 namespace NativeInsert825Stock {
@@ -37532,16 +37590,16 @@ struct FUN_005945d0 {
     void* first;
     unsigned last,end;
     FUN_005945d0(const FUN_005945d0&);
-    void FUN_005946e0(const FUN_005945d0&);
-    ~FUN_005945d0() { if(first) Task3013::DAT_01090a78.FUN_0086ba60(first); }
+    void std_vector_OperatorAssign(const FUN_005945d0&);
+    ~FUN_005945d0() { if(first) Task3013::DAT_01090a78.MemoryManager_Deallocate(first); }
 };
 struct Record {
     float time;
     FUN_005945d0 values;
     Record(const Record& other):time(other.time),values(other.values) {}
-    Record& operator=(const Record& other) { time=other.time;values.FUN_005946e0(other.values);return *this; }
+    Record& operator=(const Record& other) { time=other.time;values.std_vector_OperatorAssign(other.values);return *this; }
 };
-Record* __cdecl FUN_00593650(unsigned,Record*);
+Record* __cdecl std__Allocate_9(unsigned,Record*);
 template<class T> class GameAllocator;
 template<> class GameAllocator<Record> : public std::allocator<Record> {
 public:
@@ -37549,14 +37607,14 @@ public:
     GameAllocator() {}
     GameAllocator(const GameAllocator&) {}
     template<class U> GameAllocator(const GameAllocator<U>&) {}
-    Record* allocate(size_type count,const void* hint=0) { return FUN_00593650(count,static_cast<Record*>(const_cast<void*>(hint))); }
-    void deallocate(Record* p,size_type) { Task3013::DAT_01090a78.FUN_0086ba60(p); }
+    Record* allocate(size_type count,const void* hint=0) { return std__Allocate_9(count,static_cast<Record*>(const_cast<void*>(hint))); }
+    void deallocate(Record* p,size_type) { Task3013::DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 class VectorRecords : public std::vector<Record,GameAllocator<Record> > {
 public:
-    void FUN_00bdf2d0(iterator where,size_type count,const Record& value);
+    void std_vector__Insert_n_7(iterator where,size_type count,const Record& value);
 };
-void VectorRecords::FUN_00bdf2d0(iterator where,size_type count,const Record& value)
+void VectorRecords::std_vector__Insert_n_7(iterator where,size_type count,const Record& value)
 {
     Record copy(value);
     size_type reserved=capacity();
@@ -37721,9 +37779,9 @@ void __cdecl FUN_00bde2b0(Elem* first, unsigned n, const Elem& value, Alloc& al)
 
 // @f3 0x00bd4200
 namespace task2313 {
-struct MemoryManager { void FUN_0086ba60(void*); void Deallocate(void* p){FUN_0086ba60(p);} };
+struct MemoryManager { void MemoryManager_Deallocate(void*); void Deallocate(void* p){MemoryManager_Deallocate(p);} };
 struct BaseObj_b5112 { virtual void vfn_0000(); unsigned int m_04,m_08,m_0c,m_10,m_14,m_18,m_1c,m_20,m_24,m_28,m_2c; };
-struct Setting_00ad9da0 { void* vtbl; float fValue; const char* pKey; float& FUN_00401eb0(); };
+struct Setting_00ad9da0 { void* vtbl; float fValue; const char* pKey; float& CombatController_SetActualMoveMode(); };
 struct BSAudio { unsigned int unk00; unsigned short unk04; bool bIsMultiThreaded; unsigned char unk07; };
 extern BSAudio* DAT_011790c8;
 struct CritSecA { unsigned int unk00,unk04,unk08,unk0c,unk10,unk14; };
@@ -37745,7 +37803,7 @@ extern "C" __declspec(dllimport) void __stdcall DebugBreak();
 
 struct MemoryManagerAllocHelper
 {
-    void* __thiscall FUN_0086b930(unsigned int);
+    void* __thiscall MemoryManager_Allocate(unsigned int);
 };
 extern MemoryManager DAT_01090a78;
 
@@ -37759,7 +37817,7 @@ class FUN_00bd1060 : public BaseObj_b5112
     FUN_00bd1060(int value);
     static __forceinline void* operator new(unsigned int size)
     {
-        return ((MemoryManagerAllocHelper*)&DAT_01090a78)->FUN_0086b930(size);
+        return ((MemoryManagerAllocHelper*)&DAT_01090a78)->MemoryManager_Allocate(size);
     }
     static __forceinline void operator delete(void* memory)
     {
@@ -37801,7 +37859,7 @@ extern const AudioVector_adf080 DAT_0108ec68;
 extern Setting_00ad9da0 DAT_01179168;
 extern Setting_00ad9da0 DAT_01179174;
 extern Setting_00ad9da0 DAT_01179180;
-static __forceinline float& AudioSettingValue_adf080(Setting_00ad9da0* setting){return setting->FUN_00401eb0();}
+static __forceinline float& AudioSettingValue_adf080(Setting_00ad9da0* setting){return setting->CombatController_SetActualMoveMode();}
 
 extern __declspec(thread) unsigned int DAT_0117c298;
 static __forceinline UInt32 AudioGetContext_adf080(){return DAT_0117c298;}
@@ -37903,7 +37961,7 @@ template <class T> class NiPointer
     }
 };
 typedef NiPointer<NiAVObject> AudioRef_adf080;
-void __cdecl FUN_00aaace0(NiAVObject*);
+void __cdecl NiObjectGarbage_Add(NiAVObject*);
 
 enum AudioMessageType_adf080
 {
@@ -37924,7 +37982,7 @@ struct SoundMessageRecord
     };
     void FUN_00bd14f0(AudioRef_adf080);
     void FUN_00bd14a0(AudioRef_adf080&);
-    SoundMessageRecord& FUN_00bd0f80(const SoundMessageRecord&);
+    SoundMessageRecord& BSSoundMessage_OperatorAssign(const SoundMessageRecord&);
     __forceinline AudioMessageType_adf080 GetType() const
     {
         return type;
@@ -38064,7 +38122,7 @@ struct BSGameSound
     AudioVector_adf080 vector17c;
     int value188;
     AudioMessageList_adf080 messages;
-    bool __thiscall FUN_00bd7bf0(int);
+    bool __thiscall BSGameSound_CalculateHashes(int);
     bool __thiscall FUN_00bd7780(int, float);
     void FUN_00bd09c0(bool);
     void SetFlagAndApplyValue(bool value) { state=value?(state|0x400):(state&~0x400); v3c(volume); }
@@ -38360,7 +38418,7 @@ struct AudioMessageStack_adf080
     UInt16 unk006;
     SoundMessageRecord* top;
     UInt32 lastAllocation;
-    void __thiscall FUN_00bd1f10(SoundMessageRecord*);
+    void __thiscall AudioMessageStack_Push(SoundMessageRecord*);
     SoundMessageRecord* FUN_00bd1f70();
 };
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore, long count, long* previous);
@@ -38388,12 +38446,12 @@ struct BSAudioManagerThread
     BSSemaphore_adf080 workSemaphore3c;
     UInt32 unk44;
     bool waiting48;
-    void __thiscall FUN_00aa6590(int, int);
+    void __thiscall BSTaskThread_ScalarDeletingDestructor(int, int);
     void FUN_00bd0e80()
     {
         waiting48 = true;
         workSemaphore3c.Signal();
-        FUN_00aa6590(0, 0);
+        BSTaskThread_ScalarDeletingDestructor(0, 0);
     }
     void FUN_00bd0e40()
     {
@@ -38511,16 +38569,16 @@ struct BSAudioManager_adf080
     unsigned short unk13a;
     AE6DE0Slot* slots178;
     unsigned int slotCount17c;
-    bool __thiscall FUN_00bd4200(SoundMessageRecord*);
-    void __thiscall FUN_00bd24f0(int, UInt32, int, UInt32, AudioRef_adf080, AudioVector_adf080);
-    BSGameSound* __thiscall FUN_00bd3f00(void*, void*, UInt32);
+    bool __thiscall BSAudioManager_ProcessMessage(SoundMessageRecord*);
+    void __thiscall BSAudioManager_ComposeMessage(int, UInt32, int, UInt32, AudioRef_adf080, AudioVector_adf080);
+    BSGameSound* __thiscall BSAudioManager_GetFromCache(void*, void*, UInt32);
     void __thiscall FUN_00bd1e00(BSGameSound*);
-    void __thiscall FUN_00bd1850(UInt32, BSGameSound*);
+    void __thiscall BSAudioManager_SetVoiceState(UInt32, BSGameSound*);
     SoundMessageRecord* __thiscall FUN_00bd1f70();
     bool __thiscall FUN_00bd0610(UInt32);
     bool __thiscall FUN_00bd0680(void*, bool);
     bool __thiscall FUN_00bd06e0(int, unsigned char);
-    void __thiscall FUN_00bd2ad0(UInt32, UInt16, UInt16, UInt16, UInt16, UInt16);
+    void __thiscall BSAudioManager_SetAttenuationCurve(UInt32, UInt16, UInt16, UInt16, UInt16, UInt16);
     void __thiscall AddSound(BSGameSound*);
 };
 
@@ -38536,7 +38594,7 @@ void SoundMessageRecord::FUN_00bd14f0(AudioRef_adf080 value)
 // @fnv 0x00adf080
 // pdb: BSAudioManager::ProcessMessage | BSAudioManager.obj | fnv360_0721_retail, objrun, medium
 // pdb params: apMsg
-bool BSAudioManager_adf080::FUN_00bd4200(SoundMessageRecord* message)
+bool BSAudioManager_adf080::BSAudioManager_ProcessMessage(SoundMessageRecord* message)
 {
     AudioMemoryContext_adf080 m_uiMemoryContext(11);
     BSGameSound* pkSound = 0;
@@ -38551,15 +38609,15 @@ bool BSAudioManager_adf080::FUN_00bd4200(SoundMessageRecord* message)
             pkSound = (BSGameSound*)message->GetArgument2();
             if (!DAT_0116d138)
             {
-                FUN_00bd24f0(37, message->GetID(), message->GetArgument1(), message->GetArgument2(), AudioRef_adf080(),
+                BSAudioManager_ComposeMessage(37, message->GetID(), message->GetArgument1(), message->GetArgument2(), AudioRef_adf080(),
                              DAT_0108ec68);
             }
             else if (pkSound)
             {
-                bool alternate = !pkSound->FUN_00bd7bf0(0);
+                bool alternate = !pkSound->BSGameSound_CalculateHashes(0);
                 BSGameSound* prior = 0;
                 if (!(pkSound->GetFlags() & 0x10000))
-                    prior = FUN_00bd3f00(pkSound->GetResource144(), pkSound->GetResource148(), pkSound->GetFlags());
+                    prior = BSAudioManager_GetFromCache(pkSound->GetResource144(), pkSound->GetResource148(), pkSound->GetFlags());
                 if (!prior)
                 {
                     AudioTask_adf080::FUN_00bd1060* task = new AudioTask_adf080::FUN_00bd1060((int)pkSound);
@@ -38581,7 +38639,7 @@ bool BSAudioManager_adf080::FUN_00bd4200(SoundMessageRecord* message)
                     pkSound = prior;
                     pkSound->SetID(message->GetID());
                     sounds54.SetAt(message->GetID(), pkSound);
-                    FUN_00bd1850(pkSound->GetID(), pkSound);
+                    BSAudioManager_SetVoiceState(pkSound->GetID(), pkSound);
                 }
             }
             break;
@@ -38621,7 +38679,7 @@ bool BSAudioManager_adf080::FUN_00bd4200(SoundMessageRecord* message)
                 objects84.RemoveAt(message->GetID());
                 NiAVObject* oldObject=previous.p;
                 if (oldObject->GetRefCount() == 1)
-                    FUN_00aaace0(oldObject);
+                    NiObjectGarbage_Add(oldObject);
                 oldObject->DecRefCount();
                 previous.p=0;
             }
@@ -38699,7 +38757,7 @@ bool BSAudioManager_adf080::FUN_00bd4200(SoundMessageRecord* message)
                         pkSound->Set10(true);
                     }
                     pkSound->Set2000(true);
-                    FUN_00bd1850(pkSound->GetID(), pkSound);
+                    BSAudioManager_SetVoiceState(pkSound->GetID(), pkSound);
                 }
                 else
                 {
@@ -38715,7 +38773,7 @@ bool BSAudioManager_adf080::FUN_00bd4200(SoundMessageRecord* message)
                 if (pkSound->Ready800() && pkSound->Ready100())
                 {
                     pkSound->v30(true);
-                    FUN_00bd1850(pkSound->GetID(), pkSound);
+                    BSAudioManager_SetVoiceState(pkSound->GetID(), pkSound);
                 }
                 else
                 {
@@ -38730,7 +38788,7 @@ bool BSAudioManager_adf080::FUN_00bd4200(SoundMessageRecord* message)
                 if (pkSound->Ready800() && pkSound->Ready100())
                 {
                     pkSound->v34();
-                    FUN_00bd1850(pkSound->GetID(), pkSound);
+                    BSAudioManager_SetVoiceState(pkSound->GetID(), pkSound);
                 }
                 else
                 {
@@ -38745,7 +38803,7 @@ bool BSAudioManager_adf080::FUN_00bd4200(SoundMessageRecord* message)
                 if (pkSound->Ready800() && pkSound->Ready100())
                 {
                     pkSound->v38();
-                    FUN_00bd1850(pkSound->GetID(), pkSound);
+                    BSAudioManager_SetVoiceState(pkSound->GetID(), pkSound);
                 }
                 else
                 {
@@ -38802,18 +38860,18 @@ bool BSAudioManager_adf080::FUN_00bd4200(SoundMessageRecord* message)
                             pkSound->Set10(true);
                         }
                         pkSound->Set2000(true);
-                        FUN_00bd1850(pkSound->GetID(), pkSound);
+                        BSAudioManager_SetVoiceState(pkSound->GetID(), pkSound);
                     }
                     else
                     {
-                        FUN_00bd24f0(1, message->GetID(), message->GetArgument1(), message->GetArgument2(),
+                        BSAudioManager_ComposeMessage(1, message->GetID(), message->GetArgument1(), message->GetArgument2(),
                                      AudioRef_adf080(), DAT_0108ec68);
                     }
                 }
             }
             else
             {
-                FUN_00bd24f0(5, message->GetID(), message->GetArgument1(), message->GetArgument2(), AudioRef_adf080(),
+                BSAudioManager_ComposeMessage(5, message->GetID(), message->GetArgument1(), message->GetArgument2(), AudioRef_adf080(),
                              DAT_0108ec68);
             }
             break;
@@ -38839,17 +38897,17 @@ bool BSAudioManager_adf080::FUN_00bd4200(SoundMessageRecord* message)
                         pkSound->Set200(false);
                         int followup = (UInt32)message->GetAudioPosition().x;
                         if (followup > 0)
-                            FUN_00bd24f0(followup, pkSound->GetID(), 0, 0, AudioRef_adf080(), DAT_0108ec68);
+                            BSAudioManager_ComposeMessage(followup, pkSound->GetID(), 0, 0, AudioRef_adf080(), DAT_0108ec68);
                     }
                     else if (now < uiEndTime)
                     {
                         pkSound->Set200(true);
                         pkSound->SetFade1c(1.0 - (float)(uiEndTime - now) / (uiEndTime - start));
-                        FUN_00bd24f0(9, pkSound->GetID(), message->GetArgument1(), message->GetArgument2(),
+                        BSAudioManager_ComposeMessage(9, pkSound->GetID(), message->GetArgument1(), message->GetArgument2(),
                                      AudioRef_adf080(), message->GetAudioPosition());
                     }
                     pkSound->RefreshVolume();
-                    FUN_00bd1850(pkSound->GetID(), pkSound);
+                    BSAudioManager_SetVoiceState(pkSound->GetID(), pkSound);
                 }
                 else
                 {
@@ -38859,11 +38917,11 @@ bool BSAudioManager_adf080::FUN_00bd4200(SoundMessageRecord* message)
                         pkSound->Set200(false);
                         int followup = (UInt32)message->GetAudioPosition().x;
                         if (followup > 0)
-                            FUN_00bd24f0(followup, pkSound->GetID(), 0, 0, AudioRef_adf080(), DAT_0108ec68);
+                            BSAudioManager_ComposeMessage(followup, pkSound->GetID(), 0, 0, AudioRef_adf080(), DAT_0108ec68);
                     }
                     else
                     {
-                        FUN_00bd24f0(9, pkSound->GetID(), message->GetArgument1(), message->GetArgument2(),
+                        BSAudioManager_ComposeMessage(9, pkSound->GetID(), message->GetArgument1(), message->GetArgument2(),
                                      AudioRef_adf080(), message->GetAudioPosition());
                     }
                 }
@@ -38891,22 +38949,22 @@ bool BSAudioManager_adf080::FUN_00bd4200(SoundMessageRecord* message)
                     {
                         pkSound->Set200(true);
                         pkSound->SetFade1c((float)(uiEndTime - now) / (uiEndTime - start));
-                        FUN_00bd24f0(11, message->GetID(), message->GetArgument1(), message->GetArgument2(),
+                        BSAudioManager_ComposeMessage(11, message->GetID(), message->GetArgument1(), message->GetArgument2(),
                                      AudioRef_adf080(), DAT_0108ec68);
                     }
                     pkSound->RefreshVolume();
-                    FUN_00bd1850(pkSound->GetID(), pkSound);
+                    BSAudioManager_SetVoiceState(pkSound->GetID(), pkSound);
                 }
                 else if (now >= message->GetArgument2())
                 {
                     pkSound->SetAttenuation1c(0);
                     pkSound->Set200(false);
-                    FUN_00bd24f0(8, message->GetID(), message->GetArgument1(), message->GetArgument2(),
+                    BSAudioManager_ComposeMessage(8, message->GetID(), message->GetArgument1(), message->GetArgument2(),
                                  AudioRef_adf080(), DAT_0108ec68);
                 }
                 else
                 {
-                    FUN_00bd24f0(11, message->GetID(), message->GetArgument1(), message->GetArgument2(),
+                    BSAudioManager_ComposeMessage(11, message->GetID(), message->GetArgument1(), message->GetArgument2(),
                                  AudioRef_adf080(), DAT_0108ec68);
                 }
             }
@@ -38926,12 +38984,12 @@ bool BSAudioManager_adf080::FUN_00bd4200(SoundMessageRecord* message)
                 {
                     if (focus174)
                     {
-                        FUN_00bd24f0(10, pkSound->GetID(), now, now + duration, AudioRef_adf080(),
+                        BSAudioManager_ComposeMessage(10, pkSound->GetID(), now, now + duration, AudioRef_adf080(),
                                      AudioVector_adf080(AudioSettingValue_adf080(&DAT_01179168), 0.0f, 0.0f));
                     }
                     else
                     {
-                        FUN_00bd24f0(12, pkSound->GetID(), now, now + duration, AudioRef_adf080(),
+                        BSAudioManager_ComposeMessage(12, pkSound->GetID(), now, now + duration, AudioRef_adf080(),
                                      AudioVector_adf080(AudioSettingValue_adf080(&DAT_01179168), 0.0f, 0.0f));
                     }
                 }
@@ -38953,15 +39011,15 @@ bool BSAudioManager_adf080::FUN_00bd4200(SoundMessageRecord* message)
                     else if (now < uiEndTime)
                     {
                         pkSound->SetFade20((1.0 - (float)(uiEndTime - now) / (uiEndTime - start)) * (float)attenuation);
-                        FUN_00bd24f0(10, pkSound->GetID(), message->GetArgument1(), message->GetArgument2(),
+                        BSAudioManager_ComposeMessage(10, pkSound->GetID(), message->GetArgument1(), message->GetArgument2(),
                                      AudioRef_adf080(), message->GetAudioPosition());
                     }
                     pkSound->RefreshVolume();
-                    FUN_00bd1850(pkSound->GetID(), pkSound);
+                    BSAudioManager_SetVoiceState(pkSound->GetID(), pkSound);
                 }
                 else if (!pkSound->Stopped10())
                 {
-                    FUN_00bd24f0(10, pkSound->GetID(), message->GetArgument1(), message->GetArgument2(),
+                    BSAudioManager_ComposeMessage(10, pkSound->GetID(), message->GetArgument1(), message->GetArgument2(),
                                  AudioRef_adf080(), message->GetAudioPosition());
                 }
             }
@@ -38982,14 +39040,14 @@ bool BSAudioManager_adf080::FUN_00bd4200(SoundMessageRecord* message)
                     else if (now < uiEndTime)
                     {
                         pkSound->SetFade20((float)(uiEndTime - now) / (uiEndTime - start) * attenuation);
-                        FUN_00bd24f0(12, message->GetID(), message->GetArgument1(), message->GetArgument2(),
+                        BSAudioManager_ComposeMessage(12, message->GetID(), message->GetArgument1(), message->GetArgument2(),
                                      AudioRef_adf080(), message->GetAudioPosition());
                     }
-                    FUN_00bd1850(pkSound->GetID(), pkSound);
+                    BSAudioManager_SetVoiceState(pkSound->GetID(), pkSound);
                 }
                 else if (!pkSound->Stopped10())
                 {
-                    FUN_00bd24f0(12, message->GetID(), message->GetArgument1(), message->GetArgument2(),
+                    BSAudioManager_ComposeMessage(12, message->GetID(), message->GetArgument1(), message->GetArgument2(),
                                  AudioRef_adf080(), message->GetAudioPosition());
                 }
             }
@@ -39014,11 +39072,11 @@ bool BSAudioManager_adf080::FUN_00bd4200(SoundMessageRecord* message)
                 if (pkSound->Ready800() && pkSound->Ready100())
                 {
                     pkSound->v3c((float)message->GetArgument1() / 1000.0);
-                    FUN_00bd1850(pkSound->GetID(), pkSound);
+                    BSAudioManager_SetVoiceState(pkSound->GetID(), pkSound);
                 }
                 else if (!pkSound->Stopped10())
                 {
-                    FUN_00bd24f0(16, message->GetID(), message->GetArgument1(), 0, AudioRef_adf080(), DAT_0108ec68);
+                    BSAudioManager_ComposeMessage(16, message->GetID(), message->GetArgument1(), 0, AudioRef_adf080(), DAT_0108ec68);
                 }
             }
             break;
@@ -39069,7 +39127,7 @@ bool BSAudioManager_adf080::FUN_00bd4200(SoundMessageRecord* message)
                 {
 queueSound:
                     SoundMessageRecord* queued = messageStack34.FUN_00bd1f70();
-                    queued->FUN_00bd0f80(*message);
+                    queued->BSSoundMessage_OperatorAssign(*message);
                     pkSound->FUN_00bd3970(queued);
                 }
             }
@@ -39092,7 +39150,7 @@ queueSound:
                 {
                     if (duration && uiThreshold > 5000)
                     {
-                        FUN_00bd24f0(9, pkSound->GetID(), now, now + duration, AudioRef_adf080(), DAT_0108ec68);
+                        BSAudioManager_ComposeMessage(9, pkSound->GetID(), now, now + duration, AudioRef_adf080(), DAT_0108ec68);
                     }
                     else if (duration)
                     {
@@ -39121,7 +39179,7 @@ queueSound:
                 {
                     if (duration)
                     {
-                        FUN_00bd24f0(11, pkSound->GetID(), now, now + duration, AudioRef_adf080(), DAT_0108ec68);
+                        BSAudioManager_ComposeMessage(11, pkSound->GetID(), now, now + duration, AudioRef_adf080(), DAT_0108ec68);
                     }
                     else
                     {
@@ -39241,14 +39299,14 @@ queueSound:
                         queued4 = kQueued->GetNext(iterator);
                         if (queued4 && queued4->GetType() == 30)
                         {
-                            queued4->FUN_00bd0f80(*message);
+                            queued4->BSSoundMessage_OperatorAssign(*message);
                             foundTmp = true;
                         }
                     }
                     if (!foundTmp)
                     {
                         queued4 = messageStack34.FUN_00bd1f70();
-                        queued4->FUN_00bd0f80(*message);
+                        queued4->BSSoundMessage_OperatorAssign(*message);
                         pkSound->FUN_00bd3970(queued4);
                     }
                 }
@@ -39267,7 +39325,7 @@ queueSound:
                 {
                     AudioRef_adf080 object;
                     message->FUN_00bd14a0(object);
-                    FUN_00bd24f0(31, message->GetID(), message->GetArgument1(), message->GetArgument2(), object,
+                    BSAudioManager_ComposeMessage(31, message->GetID(), message->GetArgument1(), message->GetArgument2(), object,
                                  message->GetAudioPosition());
                     message->FUN_00bd14f0(0);
                 }
@@ -39303,7 +39361,7 @@ queueSound:
                 }
                 else if (!pkSound->Stopped10())
                 {
-                    FUN_00bd24f0(35, message->GetID(), message->GetArgument1(), message->GetArgument2(),
+                    BSAudioManager_ComposeMessage(35, message->GetID(), message->GetArgument1(), message->GetArgument2(),
                                  AudioRef_adf080(), DAT_0108ec68);
                 }
             }
@@ -39319,7 +39377,7 @@ queueSound:
                 }
                 else
                 {
-                    FUN_00bd2ad0(message->GetID(), message->GetShort(0), message->GetShort(1), message->GetShort(2),
+                    BSAudioManager_SetAttenuationCurve(message->GetID(), message->GetShort(0), message->GetShort(1), message->GetShort(2),
                                  message->GetShort(3), message->GetShort(4));
                 }
             }
@@ -39335,7 +39393,7 @@ queueSound:
                 objects84.RemoveAt(uiID);
                 NiAVObject* oldObject = object.p;
                 if (oldObject->GetRefCount() == 1)
-                    FUN_00aaace0(oldObject);
+                    NiObjectGarbage_Add(oldObject);
                 oldObject->DecRefCount();
                 object.p = 0;
                 sounds54.GetAt(uiID, pkSound);
@@ -39423,7 +39481,7 @@ queueSound:
             break;
         }
         case 52: {
-            messageStack44.FUN_00bd1f10(message);
+            messageStack44.AudioMessageStack_Push(message);
             if (IsMultiThreaded_adf080(GetAudio_adf080()) && GetThreadID_adf080() == threadId138 && thread13c)
             {
                 DAT_011790c8->bIsMultiThreaded = false;
@@ -39432,7 +39490,7 @@ queueSound:
             break;
         }
         case 53: {
-            messageStack44.FUN_00bd1f10(message);
+            messageStack44.AudioMessageStack_Push(message);
             if (IsMultiThreaded_adf080(GetAudio_adf080()) && GetThreadID_adf080() == threadId138 && thread13c)
             {
                 DAT_011790c8->bIsMultiThreaded = false;
@@ -39481,7 +39539,7 @@ queueSound:
                 }
                 else if (!pkSound->Stopped10())
                 {
-                    FUN_00bd24f0(57, message->GetID(), message->GetArgument1(), 0, AudioRef_adf080(), DAT_0108ec68);
+                    BSAudioManager_ComposeMessage(57, message->GetID(), message->GetArgument1(), 0, AudioRef_adf080(), DAT_0108ec68);
                 }
             }
             break;
@@ -39500,7 +39558,7 @@ queueSound:
                 }
                 else if (!pkSound->Stopped10())
                 {
-                    FUN_00bd24f0(60, message->GetID(), message->GetArgument1(), message->GetArgument2(),
+                    BSAudioManager_ComposeMessage(60, message->GetID(), message->GetArgument1(), message->GetArgument2(),
                                  AudioRef_adf080(), DAT_0108ec68);
                 }
             }
@@ -39515,7 +39573,7 @@ queueSound:
                 }
                 else if (!pkSound->Stopped10())
                 {
-                    FUN_00bd24f0(61, message->GetID(), message->GetArgument1(), message->GetArgument2(),
+                    BSAudioManager_ComposeMessage(61, message->GetID(), message->GetArgument1(), message->GetArgument2(),
                                  AudioRef_adf080(), DAT_0108ec68);
                 }
             }
@@ -39571,7 +39629,7 @@ struct Alloc {
 
 // pdb: std::_Uninit_def_fill_n<FffModeGS *,unsigned int,FffModeGS,std::allocator<FffModeGS>,FffModeGS> | EgmFileIO.obj | fnv360_1110_retail, objrun, medium
 // pdb params: _First, _Count, __formal, _Al, __formal, __formal
-void __cdecl FUN_00bdf1e0(Elem* _First, unsigned _Count, const Elem& _Val, Alloc& _Al,
+void __cdecl std__Uninit_def_fill_n(Elem* _First, unsigned _Count, const Elem& _Val, Alloc& _Al,
                           std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag)
 {
     Elem* _Next = _First;
@@ -39590,7 +39648,7 @@ void __cdecl FUN_00bdf1e0(Elem* _First, unsigned _Count, const Elem& _Val, Alloc
 }   // namespace f3m_00bdf1e0
 
 // @f3 0x00bdcef0
-// Proposed name (inferred, medium confidence): std::_Uninit_copy
+// name: inferred, medium confidence: std::_Uninit_copy
 #include <memory>
 namespace f3m_00bdcef0 {
 
@@ -39606,7 +39664,7 @@ struct Row
     void FUN_00bdc7b0(const Row& other);
 };
 
-Row* FUN_00bdcef0(const Row* first, const Row* last, Row* destination,
+Row* std__Uninit_copy_2(const Row* first, const Row* last, Row* destination,
                  std::allocator<Row>& allocator, std::_Nonscalar_ptr_iterator_tag,
                  std::_Range_checked_iterator_tag)
 {
@@ -39630,7 +39688,7 @@ Row* FUN_00bdcef0(const Row* first, const Row* last, Row* destination,
 }   // namespace f3m_00bdcef0
 
 // @f3 0x00bde380
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
 namespace f3m_00bde380 {
 
 
@@ -39647,24 +39705,24 @@ struct Elem {
     int b, c, d;
     FUN_0042f0d0 parts[3];
 };
-struct Heap380 { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap380 { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap380 DAT_01090a78;
 }
-inline void* __cdecl operator new(size_t size) { return f3m_00bde380::DAT_01090a78.FUN_0086b930(size); }
-inline void __cdecl operator delete(void* memory) { f3m_00bde380::DAT_01090a78.FUN_0086ba60(memory); }
+inline void* __cdecl operator new(size_t size) { return f3m_00bde380::DAT_01090a78.MemoryManager_Allocate(size); }
+inline void __cdecl operator delete(void* memory) { f3m_00bde380::DAT_01090a78.MemoryManager_Deallocate(memory); }
 namespace f3m_00bde380 {
 template<class T> struct Alloc380 : std::allocator<T> {
     template<class U> struct rebind { typedef Alloc380<U> other; };
     Alloc380() {}
     Alloc380(const Alloc380<T>&) {}
     template<class U> Alloc380(const Alloc380<U>&) {}
-    void deallocate(T* p, unsigned int) { DAT_01090a78.FUN_0086ba60(p); }
+    void deallocate(T* p, unsigned int) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct List : std::vector<Elem, Alloc380<Elem> > {
-    void FUN_00bde380(iterator _Where, size_type _Count, const Elem& _Val);
+    void std_vector__Insert_n_5(iterator _Where, size_type _Count, const Elem& _Val);
 };
 
-void List::FUN_00bde380(iterator _Where, size_type _Count, const Elem& _Val)
+void List::std_vector__Insert_n_5(iterator _Where, size_type _Count, const Elem& _Val)
 {
     Elem _Tmp = _Val;
     size_type _Capacity = capacity();
@@ -39750,7 +39808,7 @@ struct FUN_00bc2da0 {
 // pdb params: _Message
 Node* Tree::FUN_00bc3220(Node* left,Node* parent,Node* right,const Value& value,char color)
 {
-    Node* result = (Node*)f3m_00bc54b0::f3m_00bc54b0::FUN_00401000(sizeof(native_00bc3220::FUN_00bc2da0));
+    Node* result = (Node*)f3m_00bc54b0::f3m_00bc54b0::OperatorNew(sizeof(native_00bc3220::FUN_00bc2da0));
     Node* saved = result;
     try {
         new (result) native_00bc3220::FUN_00bc2da0(left,parent,right,value,color);
@@ -39855,13 +39913,13 @@ bool Win32GameSound::FUN_00bdba40()
         unsigned int fileFlags = GetFlags();
         if ((fileFlags & 0x400000) || (fileFlags & 0x100000)) {
             strcpy_s(fileName, 0x40, "Data\\Sound\\FX\\UI\\RADIO\\TEMP_radioassetmissing.wav");
-            FUN_00bd7bf0(true);
+            BSGameSound_CalculateHashes(true);
             file = mmioOpenA(fileName, &openInfo, MMIO_ALLOCBUF);
             if (!file)
                 return FUN_00bd7840(false);
         } else if (fileFlags & 4) {
             strcpy_s(fileName, 0x40, "Data\\Sound\\FX\\TEMP_Missing_Voice_Asset.wav");
-            FUN_00bd7bf0(true);
+            BSGameSound_CalculateHashes(true);
             file = mmioOpenA(fileName, &openInfo, MMIO_ALLOCBUF);
             if (!file)
                 return FUN_00bd7840(false);
@@ -39869,7 +39927,7 @@ bool Win32GameSound::FUN_00bdba40()
             flags = fileFlags & ~0x2000000;
             flags &= ~0x4000000;
             strcpy_s(fileName, 0x40, "Data\\Sound\\FX\\silent_lp.wav");
-            FUN_00bd7bf0(true);
+            BSGameSound_CalculateHashes(true);
             file = mmioOpenA(fileName, &openInfo, MMIO_ALLOCBUF);
             if (!file)
                 return FUN_00bd7840(false);
@@ -39941,7 +39999,7 @@ bool Win32GameSound::FUN_00bdba40()
                                                  bytesPerSample * 1000 * samplesPerMs));
     }
     unsigned int allocationBytes = chunk.cksize + padding;
-    data = static_cast<char*>(task2492::DAT_01090a78.FUN_0086b930(allocationBytes));
+    data = static_cast<char*>(task2492::DAT_01090a78.MemoryManager_Allocate(allocationBytes));
     if (!data) {
         mmioClose(file, 0);
         return FUN_00bd7840(false);
@@ -39986,7 +40044,7 @@ bool Win32GameSound::FUN_00bdba40()
 }   // namespace f3m_00bdba40
 
 // @f3 0x00bd69e0
-// Proposed name (inferred, medium confidence): BSAudioManager::ProcessSoundUpdates
+// name: inferred, medium confidence: BSAudioManager::ProcessSoundUpdates
 #include <math.h>
 
 extern float DAT_00f7544c;  // Game time scale
@@ -40075,7 +40133,7 @@ struct PoolLock
 extern sound_update::PoolLock DAT_0106e5a0;
 extern sound_update::MsgNode* DAT_0106e588;
 namespace sound_update {
-void FUN_00422ab0();
+void NiTAbstractPoolAllocator_CreateFreeMem();
 struct NodePoolView
 {
     unsigned int count;
@@ -40085,7 +40143,7 @@ struct NodePoolView
         MsgNode* node = DAT_0106e588;
         if (!node)
         {
-            FUN_00422ab0();
+            NiTAbstractPoolAllocator_CreateFreeMem();
             node = DAT_0106e588;
         }
         DAT_0106e588 = node->next;
@@ -40251,8 +40309,8 @@ struct GameSound
     {
         return (flags & 0x10) || (flags & 0x4000000) || (flags & 0x2000000);
     }
-    bool FUN_00bd7880();
-    bool FUN_00bd7890();
+    bool BSGameSound_Is3DSound();
+    bool BSGameSound_Is2DRadiusSound();
     unsigned int ID()
     {
         return id;
@@ -40317,7 +40375,7 @@ template <class Value> struct AudioMap
                 return entries[index];
         return 0;
     }
-    void FUN_0089a5d0(Entry*& pos, unsigned int& key, Value& value)
+    void NiTMapBase_GetNext_2(Entry*& pos, unsigned int& key, Value& value)
     {
         Entry* item = pos;
         key = item->key;
@@ -40379,7 +40437,7 @@ inline BSAudio* Instance()
     return reinterpret_cast<BSAudio*>(::DAT_011790c8);
 }
 
-void __cdecl FUN_00aaace0(NiRefObject*);
+void __cdecl NiObjectGarbage_Add(NiRefObject*);
 struct AudioUpdate
 {
     unsigned int unk000;
@@ -40448,15 +40506,15 @@ struct AudioUpdate
     unsigned int lastTick;
     unsigned char unk110;
     bool dirty;
-    void FUN_00bd3d60(GameSound*);
-    bool FUN_00bd4200(Message*);
-    void FUN_00bd2410(Message*);
-    void FUN_00bd1850(unsigned int, GameSound*);
-    void FUN_00bd3440();  // UpdateMovingSounds
-    void FUN_00bd69e0();
+    void BSAudioManager_AddToCache(GameSound*);
+    bool BSAudioManager_ProcessMessage(Message*);
+    void BSAudioManager_FreeQueueMessage(Message*);
+    void BSAudioManager_SetVoiceState(unsigned int, GameSound*);
+    void BSAudioManager_UpdateMovingSounds();  // UpdateMovingSounds
+    void BSAudioManager_ProcessSoundUpdates();
 };
 // BSAudioManager::ProcessSoundUpdates
-void AudioUpdate::FUN_00bd69e0()
+void AudioUpdate::BSAudioManager_ProcessSoundUpdates()
 {
     GameSound* sound;
     MapEntry<GameSound*>* entry;
@@ -40477,11 +40535,11 @@ void AudioUpdate::FUN_00bd69e0()
         entry = sounds.First();
         while (entry)
         {
-            sounds.FUN_0089a5d0(entry, key, sound);
+            sounds.NiTMapBase_GetNext_2(entry, key, sound);
             if (sound->Has(1) && !sound->Has(0x800) && sound->Has(0x100))
             {
                 sound->Prepare();
-                FUN_00bd3d60(sound);
+                BSAudioManager_AddToCache(sound);
                 if (sound->Has(0x800) && sound->Has(0x100) && sound->HasMessages())
                 {
                     Message* message = 0;
@@ -40500,14 +40558,14 @@ void AudioUpdate::FUN_00bd69e0()
                         if (message)
                         {
                             if (message->Type() == 30)
-                                FUN_00bd4200(message);
+                                BSAudioManager_ProcessMessage(message);
                         }
                     }
                     while (!temporary.Empty())
                     {
                         message = temporary.FUN_005878f0();
-                        FUN_00bd4200(message);
-                        FUN_00bd2410(message);
+                        BSAudioManager_ProcessMessage(message);
+                        BSAudioManager_FreeQueueMessage(message);
                     }
                 }
             }
@@ -40551,7 +40609,7 @@ void AudioUpdate::FUN_00bd69e0()
                 nodes.FUN_00899cf0(sound->ID());
                 if (object.ptr)
                 {
-                    FUN_00aaace0(object.ptr);
+                    NiObjectGarbage_Add(object.ptr);
                     object.Assign(0);
                 }
                 if (sound->HasMessages())
@@ -40561,17 +40619,17 @@ void AudioUpdate::FUN_00bd69e0()
                     while (queue && !queue->Empty())
                     {
                         message = queue->FUN_005878f0();
-                        FUN_00bd2410(message);
+                        BSAudioManager_FreeQueueMessage(message);
                     }
                 }
-                FUN_00bd1850(sound->ID(), 0);
+                BSAudioManager_SetVoiceState(sound->ID(), 0);
                 delete sound;
                 sound = 0;
                 continue;
             }
             else if (sound->Has(0x800))
-                FUN_00bd1850(sound->ID(), sound);
-            if ((sound->FUN_00bd7880() || sound->FUN_00bd7890()) && !sound->Flag(0x100) && !sound->Has(0x20000) &&
+                BSAudioManager_SetVoiceState(sound->ID(), sound);
+            if ((sound->BSGameSound_Is3DSound() || sound->BSGameSound_Is2DRadiusSound()) && !sound->Flag(0x100) && !sound->Has(0x20000) &&
                 sound->Playing() && sound->Looping() && !sound->Flag(0x2000000) &&
                 sound->Distance() > sound->MaxDistance() * 1.05)
             {
@@ -40607,14 +40665,14 @@ void AudioUpdate::FUN_00bd69e0()
         }
     }
     dirty = false;
-    FUN_00bd3440();
+    BSAudioManager_UpdateMovingSounds();
     GetAudioDevice(Instance())->Update();
     lastTick = GetTickCount();
 }
 }
 
 // @f3 0x00bdabf0
-// Proposed name (inferred, medium confidence): BSWin32GameSound::Prepare
+// name: inferred, medium confidence: BSWin32GameSound::Prepare
 #include <string.h>
 namespace w32snd_00bdabf0 {
 
@@ -40697,9 +40755,9 @@ struct AudioExtra {
     void* tail;
 };
 
-struct MemoryManager { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
+struct MemoryManager { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); };
 extern MemoryManager DAT_01090a78;
-inline void* MemAlloc(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
+inline void* MemAlloc(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
 
 extern "C" void* __cdecl FUN_00c00610(void*, int, unsigned int);
 void __cdecl FUN_00887da0(const char*, ...);
@@ -40813,19 +40871,19 @@ public:
     AudioExtra* unk228;
 
     bool FUN_00bd7840(bool);
-    bool FUN_00bd7880();
-    bool FUN_00bd7890();
+    bool BSGameSound_Is3DSound();
+    bool BSGameSound_Is2DRadiusSound();
     bool FUN_00bda600();
-    bool FUN_00bdabf0();
+    bool BSWin32GameSound_Prepare();
 };
 
-bool Win32Sound::FUN_00bdabf0()
+bool Win32Sound::BSWin32GameSound_Prepare()
 {
     if (unk198 == 0)
         return FUN_00bd7840(false);
 
     unsigned int bytesPerSample = desc.lpwfxFormat->wBitsPerSample >> 3;
-    if (FUN_00bd7880() || FUN_00bd7890())
+    if (BSGameSound_Is3DSound() || BSGameSound_Is2DRadiusSound())
         unk01e = 10000;
 
     if (unk1c8 != 0)
@@ -40866,7 +40924,7 @@ bool Win32Sound::FUN_00bdabf0()
                 FUN_00887da0(DAT_00ea8d98, name);
             if (unk1c8 != 0)
             {
-                DAT_01090a78.FUN_0086ba60(unk1c8);
+                DAT_01090a78.MemoryManager_Deallocate(unk1c8);
                 unk1c8 = 0;
             }
             return FUN_00bd7840(false);
@@ -40909,7 +40967,7 @@ bool Win32Sound::FUN_00bdabf0()
         unk19c->Unlock(audio, audioBytes, 0, 0);
         if (unk1c8 != 0)
         {
-            DAT_01090a78.FUN_0086ba60(unk1c8);
+            DAT_01090a78.MemoryManager_Deallocate(unk1c8);
             unk1c8 = 0;
         }
         SetVolume(unk024);
@@ -40955,6 +41013,7 @@ bool Win32Sound::FUN_00bdabf0()
 }
 
 // @f3 0x00bdb1a0
+// name: inferred, medium confidence (two separate readings agree): BSWin32GameSound::Play
 namespace f3m_00bdb1a0 {
 namespace nbdb1a0 {
 struct DSBuffer
@@ -41125,11 +41184,11 @@ struct Sound
     unsigned int unk224;
     AudioStreamStorage* storage;
     bool IsRandomStart() { return (flags08 >> 4) & 1; }
-    void FUN_00bda9b0(int a, unsigned int offset, unsigned int size, void* data);
+    void BSWin32GameSound_FillBuffer(int a, unsigned int offset, unsigned int size, void* data);
     void FUN_00bd7bb0();
-    bool FUN_00bdb1a0(bool loop);
+    bool BSWin32GameSound_Play(bool loop);
 };
-bool Sound::FUN_00bdb1a0(bool loop)
+bool Sound::BSWin32GameSound_Play(bool loop)
 {
     long hr = 0x80004005;
     if (pBuffer && unk198)
@@ -41150,15 +41209,15 @@ bool Sound::FUN_00bdb1a0(bool loop)
                     pBuffer->SetCurrentPosition(0);
                     if (storage->headSize > uiBufferSize)
                     {
-                        FUN_00bda9b0(0, 0, uiBufferSize, storage->head);
+                        BSWin32GameSound_FillBuffer(0, 0, uiBufferSize, storage->head);
                         storage->position = uiBufferSize;
                         storage->state = 1;
                     }
                     else
                     {
                         unsigned int rest = uiBufferSize - storage->headSize;
-                        FUN_00bda9b0(0, 0, storage->headSize, storage->head);
-                        FUN_00bda9b0(0, storage->headSize, rest, storage->body);
+                        BSWin32GameSound_FillBuffer(0, 0, storage->headSize, storage->head);
+                        BSWin32GameSound_FillBuffer(0, storage->headSize, rest, storage->body);
                         storage->position = storage->headSize + rest;
                         storage->state = 2;
                     }

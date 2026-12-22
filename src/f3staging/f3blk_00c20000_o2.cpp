@@ -9,39 +9,40 @@ namespace f3m_00c22390 {
 
 class T {
 public:
-    void FUN_00555790(int);
-    void FUN_005b3880(int, char**);
+    void NiTArray_SetSize_4(int);
+    void NiTArray_SetAt_5(int, char**);
 };
 
-extern "C" void __stdcall FUN_00825b40(void*);
-extern "C" char* __cdecl FUN_00847b50(char*);
+extern "C" void __stdcall NiObject_GetViewerStrings(void*);
+extern "C" char* __cdecl NiGetViewerString_3(char*);
 
 // pdb: NiRenderTargetGroup::GetViewerStrings | NiRenderTargetGroup.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkStrings
 void __stdcall FUN_00c22390(void* p)
 {
-    FUN_00825b40(p);
-    char* s = FUN_00847b50(g_dat_0117a5e8);
+    NiObject_GetViewerStrings(p);
+    char* s = NiGetViewerString_3(g_dat_0117a5e8);
     unsigned int edi = *((unsigned short*)((char*)p + 0xa));
     unsigned int ecxv = *((unsigned short*)((char*)p + 0x8));
     if (edi >= ecxv) {
         unsigned int edx = *((unsigned short*)((char*)p + 0xe));
-        ((T*)p)->FUN_00555790(edx + edi);
+        ((T*)p)->NiTArray_SetSize_4(edx + edi);
     }
-    ((T*)p)->FUN_005b3880(edi, &s);
+    ((T*)p)->NiTArray_SetAt_5(edi, &s);
 }
 }   // namespace f3m_00c22390
 
 // @f3 0x00c22400
+// name: medium confidence, the symbol link and a separate reading agree
 extern void* DAT_00eb9d64;
 namespace f3m_00c22400 {
 struct DispatchTransitionA233 {
     void** dispatch;
     void FUN_00825830();
-    void FUN_00c22400();
+    void NiShaderDeclaration_Destructor();
 };
 // pdb: NiShaderDeclaration::~NiShaderDeclaration | NiShaderDeclaration.obj | fnv360_0822_retail, objopen_prop, low
-void DispatchTransitionA233::FUN_00c22400() {
+void DispatchTransitionA233::NiShaderDeclaration_Destructor() {
     dispatch=&DAT_00eb9d64;
     FUN_00825830();
 }

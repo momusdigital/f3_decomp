@@ -64,9 +64,10 @@ struct FUN_00bc3050_Obj
 };
 // Checks whether pkTarget's RTTI chain contains g_011f4a5c, returning false for a null target or null RTTI.
 // @fnv 0x00bc3050
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSMaterialEmittanceMultController::InterpTargetIsCorrectType | BSMaterialEmittanceMultController.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: pkTarget
-bool __stdcall FUN_00bc3050(FUN_00bc3050_Obj* pkTarget)
+bool __stdcall BSMaterialEmittanceMultController_InterpTargetIsCorrectType(FUN_00bc3050_Obj* pkTarget)
 {
     if (!pkTarget)
         return false;
@@ -174,11 +175,11 @@ struct FloatCtlr
         return ((m_uiObjectFlags >> 5) & 1) ? true : false;
     }
     bool NiTimeController_DontDoUpdate(float fTime);
-    void FUN_00a56a00(UpdateData& kData);
+    void NiAlphaController_Update(UpdateData& kData);
 };
 // @fnv 0x00a56a00
-// Proposed name (inferred, medium confidence): NiAlphaController::Update
-void FloatCtlr::FUN_00a56a00(UpdateData& kData)
+// name: inferred, medium confidence: NiAlphaController::Update
+void FloatCtlr::NiAlphaController_Update(UpdateData& kData)
 {
     if (GetManagerControlled())
     {
@@ -215,12 +216,12 @@ struct FUN_00a56a90_shell
 {
     char _pad[0x34];
     Obj_00a56a90* m_pEntryObject;
-    void* __thiscall FUN_00a56a90(unsigned int);
+    void* __thiscall NiTransformController_ScalarDeletingDestructor(unsigned int);
 };
 // Decrements m_pEntryObject's count, calls F1 at zero, invokes FUN_00a6d290, optionally deletes this, and returns this.
 // @fnv 0x00a56a90
 // pdb: NiTransformController::`scalar deleting destructor' | NiTransformController.obj | tesv_win, vtable_prefix, medium
-void* __thiscall FUN_00a56a90_shell::FUN_00a56a90(unsigned int uiFlags)
+void* __thiscall FUN_00a56a90_shell::NiTransformController_ScalarDeletingDestructor(unsigned int uiFlags)
 {
     Obj_00a56a90* p = m_pEntryObject;
     if (p)

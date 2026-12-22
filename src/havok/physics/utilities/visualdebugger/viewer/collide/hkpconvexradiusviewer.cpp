@@ -87,7 +87,7 @@ struct D68FC0Primary
 
 struct D68FC0Listener
 {
-    virtual void FUN_00d68fc0();
+    virtual void hkpConvexRadiusViewer_init();
 
     int unk04;
     int unk08;
@@ -102,12 +102,12 @@ struct D68FC0Object : D68FC0Primary, D68FC0Listener
 {
     void RegisterEntity(void* entity);
 
-    virtual void FUN_00d68fc0();
+    virtual void hkpConvexRadiusViewer_init();
 };
 
 // @fnv 0x00d68fc0
 // pdb: hkpConvexRadiusViewer::init | hkpConvexRadiusViewer.obj | fnv360_0822_retail, vtable, medium
-void D68FC0Object::FUN_00d68fc0()
+void D68FC0Object::hkpConvexRadiusViewer_init()
 {
     if (m_pOwningWorld)
     {
@@ -118,39 +118,39 @@ void D68FC0Object::FUN_00d68fc0()
 
 struct Target
 {
-    void FUN_00d68e60();
+    void hkpRigidBodyInertiaViewer_removeWorld();
 };
 struct Outer
 {
-    void FUN_00d69000();
+    void hkpRigidBodyInertiaViewer_worldRemovedCallback();
 };
 // @fnv 0x00d69000
 // pdb: hkpRigidBodyInertiaViewer::worldRemovedCallback | hkpRigidBodyInertiaViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void Outer::FUN_00d69000()
+void Outer::hkpRigidBodyInertiaViewer_worldRemovedCallback()
 {
-    ((Target*)((char*)this - 0x20))->FUN_00d68e60();
+    ((Target*)((char*)this - 0x20))->hkpRigidBodyInertiaViewer_removeWorld();
 }
 
 struct Base
 {
     int FindKeyIndex(int);
-    void FUN_00d69010(int);
+    void hkpConvexRadiusViewer_removeWorld(int);
 };
 struct Sub
 {
-    void FUN_00d69160(int);
+    void hkpConvexRadiusViewer_worldRemovedCallback(int);
 };
-// Calls FindKeyIndex on the Base at this-0x20 with value, and if the result is non-negative passes it to FUN_00d69010.
+// Calls FindKeyIndex on the Base at this-0x20 with value, and if the result is non-negative passes it to hkpConvexRadiusViewer_removeWorld.
 // @fnv 0x00d69160
 // pdb: hkpConvexRadiusViewer::worldRemovedCallback | hkpConvexRadiusViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void Sub::FUN_00d69160(int value)
+void Sub::hkpConvexRadiusViewer_worldRemovedCallback(int value)
 {
     Base* base = reinterpret_cast<Base*>(reinterpret_cast<char*>(this) - 0x20);
     int result = base->FindKeyIndex(value);
     if (result >= 0)
-        base->FUN_00d69010(result);
+        base->hkpConvexRadiusViewer_removeWorld(result);
 }
 
 struct Heap
@@ -412,11 +412,11 @@ struct FUN_00d68e60_cls
     SubObj m_2C;
     PairList m_30;
 
-    void FUN_00d68e60(Owner* owner);
+    void hkpRigidBodyInertiaViewer_removeWorld(Owner* owner);
 };
 
 // @fnv 0x00d68e60
-void FUN_00d68e60_cls::FUN_00d68e60(Owner* owner)
+void FUN_00d68e60_cls::hkpRigidBodyInertiaViewer_removeWorld(Owner* owner)
 {
     owner->FUN_00c93820(this != 0 ? &m_28 : 0);
     owner->FUN_00c93920(this != 0 ? &m_2C : 0);
@@ -567,7 +567,7 @@ struct Watch2_d65f
 
 struct Agent_d65f
 {
-    void FUN_00c917a0(Listener_d65f* listener);
+    void hkpWorld_removeEntityListener(Listener_d65f* listener);
     void ClearValue(Watch2_d65f* watch);
 };
 
@@ -595,17 +595,17 @@ struct Listener_d65f
 struct Phantom_d65f : Base_d65f, Listener_d65f, Watch2_d65f
 {
     hkArray_d65f<Node_d65f*> m_kNodeCollection;
-    void FUN_00d68b20(int index);
-    void FUN_00d69010(int index);
+    void InitHkClass_hkCdBody_3(int index);
+    void hkpConvexRadiusViewer_removeWorld(int index);
 };
 
-// Calls FUN_00c917a0 and ClearValue on the node's collision agent, calls FUN_00d68b20, then deletes the node at index and removes it from m_kNodeCollection.
+// Calls hkpWorld_removeEntityListener and ClearValue on the node's collision agent, calls InitHkClass_hkCdBody_3, then deletes the node at index and removes it from m_kNodeCollection.
 // @fnv 0x00d69010
-void Phantom_d65f::FUN_00d69010(int index)
+void Phantom_d65f::hkpConvexRadiusViewer_removeWorld(int index)
 {
-    m_kNodeCollection[index]->m_pCollisionAgent->FUN_00c917a0(this);
+    m_kNodeCollection[index]->m_pCollisionAgent->hkpWorld_removeEntityListener(this);
     m_kNodeCollection[index]->m_pCollisionAgent->ClearValue(this);
-    FUN_00d68b20(index);
+    InitHkClass_hkCdBody_3(index);
     delete m_kNodeCollection[index];
     m_kNodeCollection.removeAt(index);
 }
@@ -747,7 +747,7 @@ struct D68970_Owner
     D68970_Entity** entities;
     int entityCount;
 
-    float FUN_00c91020();
+    float hkpWorld_getCurrentTime();
 };
 
 struct D68970_DisplayBase
@@ -767,7 +767,7 @@ struct D68970_Primary
 struct D68970_Listener
 {
     int unk00;
-    void FUN_00d68970(D68970_Owner* owner);
+    void hkpConvexRadiusViewer_postSimulationCallback(D68970_Owner* owner);
 };
 struct D68970_Viewer : D68970_Primary, D68970_Listener
 {
@@ -778,12 +778,12 @@ struct D68970_Viewer : D68970_Primary, D68970_Listener
 extern int g_stateResult;
 struct CpuObject
 {
-    float FUN_00c91020();
+    float hkpWorld_getCurrentTime();
 };
 
 // pdb: hkpConvexRadiusViewer::postSimulationCallback | hkpConvexRadiusViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void D68970_Listener::FUN_00d68970(D68970_Owner* owner)
+void D68970_Listener::hkpConvexRadiusViewer_postSimulationCallback(D68970_Owner* owner)
 {
     __assume(this != 0);
     HK_TIMER_BEGIN("hkpConvexRadiusViewer", HK_NULL);
@@ -796,7 +796,7 @@ void D68970_Listener::FUN_00d68970(D68970_Owner* owner)
         for (int bodyIndex = 0; bodyIndex < island->bodyCount; ++bodyIndex)
         {
             D68970_Body* body = island->bodies[bodyIndex];
-            float time = ((CpuObject*)owner)->FUN_00c91020();
+            float time = ((CpuObject*)owner)->hkpWorld_getCurrentTime();
 
             D68970_TransformObject* transformObject = (D68970_TransformObject*)((char*)body + 0xd0);
             D68970_Output output;
@@ -924,7 +924,7 @@ struct Holder_d68b20
     void* volatile m_pAllocator;
 };
 
-void __cdecl FUN_00c908c0(void* alloc, void* arr, int n, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* alloc, void* arr, int n, int elemSize);
 
 struct FUN_00d68b20_cls
 {
@@ -942,12 +942,12 @@ struct FUN_00d68b20_cls
     int unk2c;
     SpawnItem** m_30;
 
-    void FUN_00d68b20(int idx);
+    void InitHkClass_hkCdBody_3(int idx);
 };
 
-// Calls v05 on each element of the item at idx, then conditionally calls FUN_00c908c0 on its array and sets the array size to 0.
+// Calls v05 on each element of the item at idx, then conditionally calls InitSetting_iMaxArrowsInQuiver on its array and sets the array size to 0.
 // @fnv 0x00d68b20
-void FUN_00d68b20_cls::FUN_00d68b20(int idx)
+void FUN_00d68b20_cls::InitHkClass_hkCdBody_3(int idx)
 {
     SpawnItem* item = m_30[idx];
     for (int i = 0; i < item->arr.size; ++i)
@@ -960,7 +960,7 @@ void FUN_00d68b20_cls::FUN_00d68b20(int idx)
     int cap = (int)(a->m_iCapacity & 0x3fffffff);
     if (cap < 0)
     {
-        FUN_00c908c0(alloc, a, (cap + cap > 0) ? cap + cap : 0, 4);
+        InitSetting_iMaxArrowsInQuiver(alloc, a, (cap + cap > 0) ? cap + cap : 0, 4);
     }
     a->size = 0;
 }

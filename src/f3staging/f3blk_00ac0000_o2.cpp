@@ -17,7 +17,7 @@ extern const char DAT_00e8cbd8[];
 extern const char DAT_00e8cbcc[];
 extern const char DAT_00e8cbb8[];
 namespace f3m_00ac21e0 {
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 char* __cdecl FUN_00847dd0(const char* label, float value);
 
 __forceinline char* FormatViewerFloat(const char* label, const float& value)
@@ -28,15 +28,15 @@ __forceinline char* FormatViewerFloat(const char* label, const float& value)
 class ViewerStrings
 {
 public:
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            FUN_00555790(index + growBy);
-        FUN_005b3880(index, value);
+            NiTArray_SetSize_4(index + growBy);
+        NiTArray_SetAt_5(index, value);
     }
 
     void** table;
@@ -46,7 +46,7 @@ public:
 
 struct ViewerColor
 {
-    char* FUN_0083f9c0(const char* label);
+    char* NiColorA_GetViewerString(const char* label);
     float r, g, b, a;
 };
 
@@ -54,8 +54,8 @@ struct ViewerColor
 class NiPSysEmitter
 {
 public:
-    void FUN_00ac60d0(ViewerStrings* strings);
-    void FUN_00ac21e0(ViewerStrings* strings);
+    void NiPSysModifier_GetViewerStrings(ViewerStrings* strings);
+    void NiPSysEmitter_GetViewerStrings(ViewerStrings* strings);
 
     unsigned int fields00[6];
     float speed, speedVariation;
@@ -67,17 +67,17 @@ public:
 
 // pdb: NiPSysEmitter::GetViewerStrings | NiPSysEmitter.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void NiPSysEmitter::FUN_00ac21e0(ViewerStrings* strings)
+void NiPSysEmitter::NiPSysEmitter_GetViewerStrings(ViewerStrings* strings)
 {
-    FUN_00ac60d0(strings);
-    strings->Add(FUN_00847b50(DAT_0116ec38));
+    NiPSysModifier_GetViewerStrings(strings);
+    strings->Add(NiGetViewerString_3(DAT_0116ec38));
     strings->Add(FormatViewerFloat(DAT_00de0370, speed));
     strings->Add(FormatViewerFloat(DAT_00e8cc58, speedVariation));
     strings->Add(FormatViewerFloat(DAT_00e8cc4c, declination));
     strings->Add(FormatViewerFloat(DAT_00e8cc34, declinationVariation));
     strings->Add(FormatViewerFloat(DAT_00e8cc24, planarAngle));
     strings->Add(FormatViewerFloat(DAT_00e8cc0c, planarAngleVariation));
-    strings->Add(initialColor.FUN_0083f9c0(DAT_00e8cbfc));
+    strings->Add(initialColor.NiColorA_GetViewerString(DAT_00e8cbfc));
     strings->Add(FormatViewerFloat(DAT_00e8cbec, initialRadius));
     strings->Add(FormatViewerFloat(DAT_00e8cbd8, radiusVariation));
     strings->Add(FormatViewerFloat(DAT_00e8cbcc, lifespan));
@@ -96,7 +96,7 @@ extern const char DAT_00e8f4a8[];
 extern const char DAT_00e8f498[];
 extern const char DAT_00e8f490[];
 namespace f3m_00ad0800 {
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 char* __cdecl FUN_00847dd0(const char* label, float value);
 
 __forceinline char* FormatViewerFloat(const char* label, const float& value)
@@ -107,15 +107,15 @@ __forceinline char* FormatViewerFloat(const char* label, const float& value)
 class ViewerStrings
 {
 public:
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            FUN_00555790(index + growBy);
-        FUN_005b3880(index, value);
+            NiTArray_SetSize_4(index + growBy);
+        NiTArray_SetAt_5(index, value);
     }
 
     void** table;
@@ -123,7 +123,7 @@ public:
     unsigned short capacity, firstFree, count, growBy;
 };
 
-char* __cdecl FUN_00847b90(const char* label, bool value);
+char* __cdecl NiGetViewerString(const char* label, bool value);
 
 
 struct ViewerVector
@@ -135,8 +135,8 @@ struct ViewerVector
 class NiPSysAirFieldModifier
 {
 public:
-    void FUN_00ad1b10(ViewerStrings* strings);
-    void FUN_00ad0800(ViewerStrings* strings);
+    void NiPSysFieldModifier_GetViewerStrings(ViewerStrings* strings);
+    void GetViewerStrings(ViewerStrings* strings);
 
     unsigned int fields00[16];
     ViewerVector direction, unitDirection;
@@ -147,23 +147,23 @@ public:
 
 // pdb: NiPSysAirFieldModifier::GetViewerStrings | NiPSysAirFieldModifier.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void NiPSysAirFieldModifier::FUN_00ad0800(ViewerStrings* strings)
+void NiPSysAirFieldModifier::GetViewerStrings(ViewerStrings* strings)
 {
-    FUN_00ad1b10(strings);
-    strings->Add(FUN_00847b50(DAT_0116eea0));
+    NiPSysFieldModifier_GetViewerStrings(strings);
+    strings->Add(NiGetViewerString_3(DAT_0116eea0));
     strings->Add(direction.FUN_00823dc0(DAT_00de039c));
     strings->Add(unitDirection.FUN_00823dc0(DAT_00e8f4ec));
     strings->Add(FormatViewerFloat(DAT_00e8f4e0, airFriction));
     strings->Add(FormatViewerFloat(DAT_00e8f4cc, inheritVelocity));
-    strings->Add(FUN_00847b90(DAT_00e8f4b8, inheritRotation));
-    strings->Add(FUN_00847b90(DAT_00e8f4a8, componentOnly));
-    strings->Add(FUN_00847b90(DAT_00e8f498, enableSpread));
+    strings->Add(NiGetViewerString(DAT_00e8f4b8, inheritRotation));
+    strings->Add(NiGetViewerString(DAT_00e8f4a8, componentOnly));
+    strings->Add(NiGetViewerString(DAT_00e8f498, enableSpread));
     strings->Add(FormatViewerFloat(DAT_00e8f490, spread));
 }
 }   // namespace f3m_00ad0800
 
 // @f3 0x00adec60
-// Proposed name (inferred, low confidence): TallGrassShaderProperty::GetRenderPasses
+// name: inferred, medium confidence (two separate readings agree): TallGrassShaderProperty::GetRenderPasses
 #include <intrin.h>
 extern volatile unsigned int DAT_01179af4;
 extern unsigned char DAT_0116f43c, DAT_0116f217, DAT_0116f20e;
@@ -365,7 +365,7 @@ struct PassArray
     void** passes;
     int unk08, unk0c;
     unsigned int count;
-    void FUN_00b2c0b0(void* geometry, unsigned short pass, bool enabled, unsigned char lights, void* l0, void* l1,
+    void BSShaderProperty_RenderPassArray_Add(void* geometry, unsigned short pass, bool enabled, unsigned char lights, void* l0, void* l1,
                       void* l2, void* l3);
 };
 struct PassPointer
@@ -443,7 +443,7 @@ struct Light
     int unke8;
     unsigned char active;
 };
-void __cdecl FUN_00b2ae40(void*, int, void*);
+void __cdecl BSShaderProperty_RenderPass_SetLights(void*, int, void*);
 inline int ShadowFeatureEnabled()
 {
     return (DAT_0116efc8 & 16) > 0;
@@ -457,13 +457,13 @@ struct ShaderPassBuilder
     PassPointer array;
     void FUN_00b2b740(int);
     unsigned short FUN_00af3490();
-    void* FUN_00af32e0(void**);
-    Light* FUN_00af3280(void**);
+    void* BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(void**);
+    Light* BSShaderLightingProperty_GetFirstActiveLight(void**);
     Light* FUN_00af3360(void**);
-    PassArray* FUN_00adec60(void*, unsigned int, int, unsigned int, int, int);
+    PassArray* TallGrassShaderProperty_GetRenderPasses(void*, unsigned int, int, unsigned int, int, int);
 };
 // Fallout 3 shader pass construction; adapted from FNV 0x00b60790.
-PassArray* ShaderPassBuilder::FUN_00adec60(void* geometry, unsigned int mode, int unused, unsigned int variant,
+PassArray* ShaderPassBuilder::TallGrassShaderProperty_GetRenderPasses(void* geometry, unsigned int mode, int unused, unsigned int variant,
                                            int unused2, int FlushUsageData)
 {
     MemScope scope;
@@ -486,46 +486,46 @@ PassArray* ShaderPassBuilder::FUN_00adec60(void* geometry, unsigned int mode, in
             if (textured)
             {
                 if (!extra)
-                    array->FUN_00b2c0b0(geometry, pass + 0x19, true, 0, 0, 0, 0, 0);
+                    array->BSShaderProperty_RenderPassArray_Add(geometry, pass + 0x19, true, 0, 0, 0, 0, 0);
                 else
-                    array->FUN_00b2c0b0(geometry, pass + 0x21, true, 0, 0, 0, 0, 0);
+                    array->BSShaderProperty_RenderPassArray_Add(geometry, pass + 0x21, true, 0, 0, 0, 0, 0);
             }
             else
             {
                 if (!extra)
-                    array->FUN_00b2c0b0(geometry, pass + 0x17, true, 0, 0, 0, 0, 0);
+                    array->BSShaderProperty_RenderPassArray_Add(geometry, pass + 0x17, true, 0, 0, 0, 0, 0);
                 else
-                    array->FUN_00b2c0b0(geometry, pass + 0x1f, true, 0, 0, 0, 0, 0);
+                    array->BSShaderProperty_RenderPassArray_Add(geometry, pass + 0x1f, true, 0, 0, 0, 0, 0);
             }
         }
         else if (textured)
         {
             if (alternate)
-                array->FUN_00b2c0b0(geometry, pass + 0x27, true, 0, 0, 0, 0, 0);
+                array->BSShaderProperty_RenderPassArray_Add(geometry, pass + 0x27, true, 0, 0, 0, 0, 0);
             else
             {
                 if (!extra)
-                    array->FUN_00b2c0b0(geometry, pass + 0x18, true, 0, 0, 0, 0, 0);
+                    array->BSShaderProperty_RenderPassArray_Add(geometry, pass + 0x18, true, 0, 0, 0, 0, 0);
                 else
-                    array->FUN_00b2c0b0(geometry, pass + 0x20, true, 0, 0, 0, 0, 0);
+                    array->BSShaderProperty_RenderPassArray_Add(geometry, pass + 0x20, true, 0, 0, 0, 0, 0);
             }
         }
         else
         {
             if (alternate)
-                array->FUN_00b2c0b0(geometry, pass + 0x26, true, 0, 0, 0, 0, 0);
+                array->BSShaderProperty_RenderPassArray_Add(geometry, pass + 0x26, true, 0, 0, 0, 0, 0);
             else
             {
                 if (!extra)
-                    array->FUN_00b2c0b0(geometry, pass + 0x16, true, 0, 0, 0, 0, 0);
+                    array->BSShaderProperty_RenderPassArray_Add(geometry, pass + 0x16, true, 0, 0, 0, 0, 0);
                 else
-                    array->FUN_00b2c0b0(geometry, pass + 0x1e, true, 0, 0, 0, 0, 0);
+                    array->BSShaderProperty_RenderPassArray_Add(geometry, pass + 0x1e, true, 0, 0, 0, 0, 0);
             }
         }
         if (lightCount > 0)
         {
-            void* light = FUN_00af32e0(&position);
-            FUN_00b2ae40(array->passes[array->count - 1], 1, light);
+            void* light = BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(&position);
+            BSShaderProperty_RenderPass_SetLights(array->passes[array->count - 1], 1, light);
         }
         if (DAT_0116efb0 >= 3)
         {
@@ -533,7 +533,7 @@ PassArray* ShaderPassBuilder::FUN_00adec60(void* geometry, unsigned int mode, in
             const bool& bShadow = *(bool*)&enabled;
             if (bShadow)
             {
-                Light* light = FUN_00af3280(&position);
+                Light* light = BSShaderLightingProperty_GetFirstActiveLight(&position);
                 while (light)
                 {
                     if (light->active)
@@ -541,16 +541,16 @@ PassArray* ShaderPassBuilder::FUN_00adec60(void* geometry, unsigned int mode, in
                         if (textured)
                         {
                             if (alternate)
-                                array->FUN_00b2c0b0(geometry, 0x287, false, 1, light, 0, 0, 0);
+                                array->BSShaderProperty_RenderPassArray_Add(geometry, 0x287, false, 1, light, 0, 0, 0);
                             else
-                                array->FUN_00b2c0b0(geometry, 0x285, false, 1, light, 0, 0, 0);
+                                array->BSShaderProperty_RenderPassArray_Add(geometry, 0x285, false, 1, light, 0, 0, 0);
                         }
                         else
                         {
                             if (alternate)
-                                array->FUN_00b2c0b0(geometry, 0x286, false, 1, light, 0, 0, 0);
+                                array->BSShaderProperty_RenderPassArray_Add(geometry, 0x286, false, 1, light, 0, 0, 0);
                             else
-                                array->FUN_00b2c0b0(geometry, 0x284, false, 1, light, 0, 0, 0);
+                                array->BSShaderProperty_RenderPassArray_Add(geometry, 0x284, false, 1, light, 0, 0, 0);
                         }
                     }
                     light = FUN_00af3360(&position);
@@ -571,23 +571,23 @@ extern const char DAT_00e220d8[];
 namespace f3m_00ac60d0 {
 
 
-char* __cdecl FUN_00847b50(const char* label);
-char* __cdecl FUN_00847e70(const char* label, void* value);
-char* __cdecl FUN_00847d80(const char* label, unsigned int value);
-char* __cdecl FUN_00847b90(const char* label, int value);
+char* __cdecl NiGetViewerString_3(const char* label);
+char* __cdecl NiGetViewerString_7(const char* label, void* value);
+char* __cdecl NiGetViewerString_9(const char* label, unsigned int value);
+char* __cdecl NiGetViewerString(const char* label, int value);
 
 class ViewerStrings
 {
 public:
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            FUN_00555790(index + growBy);
-        FUN_005b3880(index, value);
+            NiTArray_SetSize_4(index + growBy);
+        NiTArray_SetAt_5(index, value);
     }
 
     void** table;
@@ -598,7 +598,7 @@ public:
 class NiPSysModifier
 {
 public:
-    void FUN_00825b40(ViewerStrings* strings);
+    void NiObject_GetViewerStrings(ViewerStrings* strings);
 
     unsigned int unk00;
     unsigned int unk04;
@@ -611,24 +611,24 @@ public:
 class NiPSysModifierShell : public NiPSysModifier
 {
 public:
-    void FUN_00ac60d0(ViewerStrings* strings);
+    void NiPSysModifier_GetViewerStrings(ViewerStrings* strings);
 };
 
 // pdb: NiPSysModifier::GetViewerStrings | NiPSysModifier.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkStrings
-void NiPSysModifierShell::FUN_00ac60d0(ViewerStrings* strings)
+void NiPSysModifierShell::NiPSysModifier_GetViewerStrings(ViewerStrings* strings)
 {
-    FUN_00825b40(strings);
-    strings->Add(FUN_00847b50(DAT_0116ec68));
+    NiObject_GetViewerStrings(strings);
+    strings->Add(NiGetViewerString_3(DAT_0116ec68));
     void* nv = (void*)name;
-    strings->Add(FUN_00847e70(DAT_00df2d3c, nv));
-    strings->Add(FUN_00847d80(DAT_00e8d278, order));
-    strings->Add(FUN_00847b90(DAT_00e220d8, active));
+    strings->Add(NiGetViewerString_7(DAT_00df2d3c, nv));
+    strings->Add(NiGetViewerString_9(DAT_00e8d278, order));
+    strings->Add(NiGetViewerString(DAT_00e220d8, active));
 }
 }   // namespace f3m_00ac60d0
 
 // @f3 0x00adbe10
-// Proposed name (inferred, medium confidence): BSShaderManager::RenderDebugTexture
+// name: inferred, medium confidence: BSShaderManager::RenderDebugTexture
 #include <intrin.h>
 extern "C" const unsigned int _tls_index;
 struct State23 {
@@ -808,15 +808,15 @@ struct Guard23 {
     ~Guard23() { GetState23()->mode=previous; }
 };
 struct Shader23 { void FUN_00b55360(int); };
-Shader23* FUN_00b55a60();
+Shader23* DebugShader_CreateShader();
 struct Ref23 { Shader23* value; void FUN_008e9650(Shader23*); };
 extern Ref23 DAT_0116f35c;
 extern int DAT_0116f2f8;
-void __cdecl FUN_00adbe10() {
+void __cdecl BSShaderManager_RenderDebugTexture() {
     if(DAT_0116f2f8) {
         if(!DAT_0116f35c.value) {
             Guard23 guard(5);
-            DAT_0116f35c.FUN_008e9650(FUN_00b55a60());
+            DAT_0116f35c.FUN_008e9650(DebugShader_CreateShader());
         }
         if(DAT_0116f35c.value) DAT_0116f35c.value->FUN_00b55360(0);
     }
@@ -923,7 +923,7 @@ struct FadeCuller
 
 struct FadeQueue
 {
-    void FUN_00ae6dc0(const char* name, int b);
+    void BSShaderAccumulator_StartGroupingAlphas(const char* name, int b);
     void FUN_00ae68b0();
 };
 
@@ -953,7 +953,7 @@ float FUN_00401e20(float a, float b);
 bool FUN_00424d20(void* list, FadeQueue* q);
 
 struct FadeNodeObj;
-void FUN_00aeeec0(FadeNodeObj* node, float fade);
+void BSShaderUtil_RecursiveSetPropertyFadeAlpha(FadeNodeObj* node, float fade);
 
 struct FadeNodeObj
 {
@@ -1019,7 +1019,7 @@ struct FadeNodeObj
     {
         return (m_uiValue1 >> 28) & 1;
     }
-    void FUN_0082d9f0(FadeCuller& culler);
+    void NiNode_OnVisible(FadeCuller& culler);
     float FUN_00ad28b0();
     void BSFadeNode_OnVisible(FadeCuller& culler);
 };
@@ -1031,7 +1031,7 @@ void FadeNodeObj::BSFadeNode_OnVisible(FadeCuller& culler)
 {
     if (!DAT_01067af0 || IsCulledFlag())
     {
-        FUN_0082d9f0(culler);
+        NiNode_OnVisible(culler);
         return;
     }
     float fFadeAmount;
@@ -1041,12 +1041,12 @@ void FadeNodeObj::BSFadeNode_OnVisible(FadeCuller& culler)
         {
             fFadeAmount = FUN_0090d870(1.0f, FUN_0090d870(DAT_01090bac / DAT_01067b1c, DAT_01067b30) + fCurrentFade);
             fCurrentFade = fFadeAmount;
-            FUN_00aeeec0(this, fFadeAmount);
+            BSShaderUtil_RecursiveSetPropertyFadeAlpha(this, fFadeAmount);
             fLastFade = fCurrentFade;
             if (fCurrentFade >= 1.0f)
                 m_uiValue1 |= 0x4000;
         }
-        FUN_0082d9f0(culler);
+        NiNode_OnVisible(culler);
         return;
     }
 
@@ -1063,7 +1063,7 @@ void FadeNodeObj::BSFadeNode_OnVisible(FadeCuller& culler)
         fDist = 0.2f;
         m_uiValue1 |= 0x4000;
         fLastFade = fCurrentFade = 1.0f;
-        FUN_00aeeec0(this, *(volatile float*)&fCurrentFade);
+        BSShaderUtil_RecursiveSetPropertyFadeAlpha(this, *(volatile float*)&fCurrentFade);
     }
 
     kDiff = m_kWorldTranslate - pCamera->m_kWorldTranslate;
@@ -1079,13 +1079,13 @@ void FadeNodeObj::BSFadeNode_OnVisible(FadeCuller& culler)
     {
         if (fFadeAmount > DAT_01067b24 || (IsFadedIn() && fFadeAmount > DAT_01067b28))
         {
-            FUN_00aeeec0(this, 1.0f);
+            BSShaderUtil_RecursiveSetPropertyFadeAlpha(this, 1.0f);
             fLastFade = fCurrentFade = 1.0f;
             m_uiValue1 |= 0x4000;
         }
         else
         {
-            FUN_00aeeec0(this, 0.0f);
+            BSShaderUtil_RecursiveSetPropertyFadeAlpha(this, 0.0f);
             fLastFade = fCurrentFade = 0.0f;
             m_uiValue1 &= ~0x4000;
         }
@@ -1099,9 +1099,9 @@ void FadeNodeObj::BSFadeNode_OnVisible(FadeCuller& culler)
         FadeQueue* m_pPrimaryTaskProcessor = DAT_0108f048->m_pQueue;
         if (FUN_00424d20(&DAT_0116fd88, m_pPrimaryTaskProcessor))
         {
-            m_pPrimaryTaskProcessor->FUN_00ae6dc0(m_pcName ? m_pcName : DAT_0108edc8, 1);
+            m_pPrimaryTaskProcessor->BSShaderAccumulator_StartGroupingAlphas(m_pcName ? m_pcName : DAT_0108edc8, 1);
             bFadeQueuedCur = true;
-            FUN_00aeeec0(this, fTarget);
+            BSShaderUtil_RecursiveSetPropertyFadeAlpha(this, fTarget);
             fLastFade = fCurrentFade = fTarget;
         }
     }
@@ -1110,7 +1110,7 @@ void FadeNodeObj::BSFadeNode_OnVisible(FadeCuller& culler)
     {
         fFadeAmount = FUN_0090d870(1.0f, FUN_0090d870(DAT_01090bac / DAT_01067b1c, DAT_01067b30) + fCurrentFade);
         fCurrentFade = fFadeAmount;
-        FUN_00aeeec0(this, fFadeAmount);
+        BSShaderUtil_RecursiveSetPropertyFadeAlpha(this, fFadeAmount);
         fLastFade = fCurrentFade;
         if (fCurrentFade >= 1.0f)
             m_uiValue1 |= 0x4000;
@@ -1119,14 +1119,14 @@ void FadeNodeObj::BSFadeNode_OnVisible(FadeCuller& culler)
              (fCurrentFade < 1.0f && fCurrentFade > 0.0f && fFadeAmount < DAT_01067b28))
     {
         fCurrentFade = FUN_00401e20(0.0f, fCurrentFade - FUN_0090d870(DAT_01090bac / DAT_01067b20, DAT_01067b30));
-        FUN_00aeeec0(this, fCurrentFade);
+        BSShaderUtil_RecursiveSetPropertyFadeAlpha(this, fCurrentFade);
         fLastFade = fCurrentFade;
         if (fCurrentFade <= 0.0f)
             m_uiValue1 &= ~0x4000;
     }
 
     if (fCurrentFade > 0.0f && fTarget != 0.0f)
-        FUN_0082d9f0(culler);
+        NiNode_OnVisible(culler);
     if (bFadeQueuedCur)
         DAT_0108f048->m_pQueue->FUN_00ae68b0();
 }
@@ -1171,8 +1171,8 @@ struct Emit_acdad0 {
 // pdb params: pkStrings
 void Emit_acdad0::FUN_00acdad0(f3m_00ac21e0::ViewerStrings* strings)
 {
-    ((f3m_00ac21e0::NiPSysEmitter*)this)->FUN_00ac60d0(strings);
-    strings->Add(f3m_00ac21e0::FUN_00847b50(DAT_0116ee78));
+    ((f3m_00ac21e0::NiPSysEmitter*)this)->NiPSysModifier_GetViewerStrings(strings);
+    strings->Add(f3m_00ac21e0::NiGetViewerString_3(DAT_0116ee78));
     unk18->slot60(strings);
 }
 }   // namespace f3m_00acdad0
@@ -1188,7 +1188,7 @@ unsigned short __stdcall FUN_00ad3ab0(int a)
 }   // namespace f3m_00ad3ab0
 
 // @f3 0x00aca720
-// Proposed name (inferred, medium confidence): NiPSysGrowFadeModifier::CreateObject
+// name: inferred, medium confidence: NiPSysGrowFadeModifier::CreateObject
 extern char FUN_00e8dfe4;
 namespace f3m_00aca720 {
 extern void* __cdecl FUN_0089eb90(unsigned int size);
@@ -1207,7 +1207,7 @@ struct Obj
 };
 
 
-void* __cdecl FUN_00aca720()
+void* __cdecl NiPSysGrowFadeModifier_CreateObject()
 {
     Obj* esi = (Obj*)FUN_0089eb90(0x2c);
     if (esi)
@@ -1254,39 +1254,39 @@ void __cdecl FUN_00adaec0(Obj* arg)
 }
 
 // @f3 0x00acbea0
-// Proposed name (inferred, medium confidence): NiPSysEmitterDeclinationCtlr::GetViewerStrings
+// name: inferred, medium confidence: NiPSysEmitterDeclinationCtlr::GetViewerStrings
 extern const char* DAT_0116ee50;
 namespace f3m_00acbea0 {
 struct StrArr;
 void __stdcall AppendCameraPathEntries(StrArr* strings);
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 
 class ViewerStrings
 {
 public:
-    void FUN_0096ad30(unsigned int capacity);
-    void FUN_0096ae90(unsigned int index, char*& value);
+    void NiTArray_SetSize_3(unsigned int capacity);
+    void NiTArray_SetAt(unsigned int index, char*& value);
 
     void** table;
     char** buffer;
     unsigned short capacity, firstFree, count, growBy;
 };
 
-void __stdcall FUN_00acbea0(ViewerStrings* strings)
+void __stdcall NiPSysEmitterDeclinationCtlr_GetViewerStrings(ViewerStrings* strings)
 {
     AppendCameraPathEntries((StrArr*)strings);
-    char* value = FUN_00847b50(DAT_0116ee50);
+    char* value = NiGetViewerString_3(DAT_0116ee50);
     unsigned int index = strings->firstFree;
     if (index >= strings->capacity)
-        strings->FUN_0096ad30(index + strings->growBy);
-    strings->FUN_0096ae90(index, value);
+        strings->NiTArray_SetSize_3(index + strings->growBy);
+    strings->NiTArray_SetAt(index, value);
 }
 }   // namespace f3m_00acbea0
 
 // @f3 0x00ad0b80
 extern const char* DAT_0116eea8;
 namespace f3m_00ad0b80 {
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 void __stdcall FUN_00ad27f0(f3m_00ad0800::ViewerStrings* strings);
 
 // pdb: NiPSysAirFieldAirFrictionCtlr::GetViewerStrings | NiPSysAirFieldAirFrictionCtlr.obj | fnv360_0721_retail, objrun_open, low
@@ -1294,51 +1294,51 @@ void __stdcall FUN_00ad27f0(f3m_00ad0800::ViewerStrings* strings);
 void __stdcall FUN_00ad0b80(f3m_00ad0800::ViewerStrings* strings)
 {
     FUN_00ad27f0(strings);
-    strings->Add(FUN_00847b50(DAT_0116eea8));
+    strings->Add(NiGetViewerString_3(DAT_0116eea8));
 }
 }   // namespace f3m_00ad0b80
 
 // @f3 0x00ad0ce0
-// Proposed name (inferred, medium confidence): NiPSysAirFieldAirFrictionCtlr::GetViewerStrings
+// name: inferred, medium confidence: NiPSysAirFieldAirFrictionCtlr::GetViewerStrings
 extern const char* DAT_0116eeb0;
 namespace f3m_00ad0ce0 {
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 void __stdcall FUN_00ad27f0(f3m_00ad0800::ViewerStrings* strings);
 
-void __stdcall FUN_00ad0ce0(f3m_00ad0800::ViewerStrings* strings)
+void __stdcall NiPSysAirFieldAirFrictionCtlr_GetViewerStrings(f3m_00ad0800::ViewerStrings* strings)
 {
     FUN_00ad27f0(strings);
-    strings->Add(FUN_00847b50(DAT_0116eeb0));
+    strings->Add(NiGetViewerString_3(DAT_0116eeb0));
 }
 }   // namespace f3m_00ad0ce0
 
 // @f3 0x00ad1660
 extern const char* DAT_0116eeb8;
 namespace f3m_00ad1660 {
-char* __cdecl FUN_00847b50(const char* label);
-void __stdcall FUN_00ac5000(f3m_00ad0800::ViewerStrings* strings);
+char* __cdecl NiGetViewerString_3(const char* label);
+void __stdcall NiPSysData_GetViewerStrings(f3m_00ad0800::ViewerStrings* strings);
 
 // pdb: NiMeshPSysData::GetViewerStrings | NiMeshPSysData.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkStrings
 void __stdcall FUN_00ad1660(f3m_00ad0800::ViewerStrings* strings)
 {
-    FUN_00ac5000(strings);
-    strings->Add(FUN_00847b50(DAT_0116eeb8));
+    NiPSysData_GetViewerStrings(strings);
+    strings->Add(NiGetViewerString_3(DAT_0116eeb8));
 }
 }   // namespace f3m_00ad1660
 
 // @f3 0x00ad27f0
 extern const char* DAT_0116eed8;
 namespace f3m_00ad27f0 {
-char* __cdecl FUN_00847b50(const char* label);
-void __stdcall FUN_00ac67c0(f3m_00ad0800::ViewerStrings* strings);
+char* __cdecl NiGetViewerString_3(const char* label);
+void __stdcall NiPSysModifierCtlr_GetViewerStrings(f3m_00ad0800::ViewerStrings* strings);
 
 // pdb: NiPSysModifierFloatCtlr::GetViewerStrings | NiPSysModifierFloatCtlr.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkStrings
 void __stdcall FUN_00ad27f0(f3m_00ad0800::ViewerStrings* strings)
 {
-    FUN_00ac67c0(strings);
-    strings->Add(FUN_00847b50(DAT_0116eed8));
+    NiPSysModifierCtlr_GetViewerStrings(strings);
+    strings->Add(NiGetViewerString_3(DAT_0116eed8));
 }
 }   // namespace f3m_00ad27f0
 
@@ -1380,8 +1380,8 @@ struct NiStreamLocal
     unsigned short m_usSize;     // 0x0a
     unsigned short m_usUnk0c;    // 0x0c
     unsigned short m_usGrowBy;   // 0x0e
-    void FUN_00555790(unsigned int auiCount);
-    void FUN_005b3880(int aiIndex, unsigned int* apuiValue);
+    void NiTArray_SetSize_4(unsigned int auiCount);
+    void NiTArray_SetAt_5(int aiIndex, unsigned int* apuiValue);
 };
 
 struct NiPSysModifierLocal
@@ -1394,18 +1394,18 @@ struct ModifierSubLocal : NiPSysModifierLocal
     void FUN_00ac0a10(NiStreamLocal* apStream);
 };
 
-unsigned int __cdecl FUN_00847b50(unsigned int auiValue);
+unsigned int __cdecl NiGetViewerString_3(unsigned int auiValue);
 
 // pdb: NiPSysMeshUpdateModifier::GetViewerStrings | NiPSysMeshUpdateModifier.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkStrings
 void ModifierSubLocal::FUN_00ac0a10(NiStreamLocal* apStream)
 {
     NiPSysModifierLocal::SaveBinary(*apStream);
-    unsigned int uiValue = FUN_00847b50(DAT_01202530);
+    unsigned int uiValue = NiGetViewerString_3(DAT_01202530);
     unsigned int uiIndex = apStream->m_usSize;
     if (uiIndex >= apStream->m_usCapacity)
-        apStream->FUN_00555790(uiIndex + apStream->m_usGrowBy);
-    apStream->FUN_005b3880(uiIndex, &uiValue);
+        apStream->NiTArray_SetSize_4(uiIndex + apStream->m_usGrowBy);
+    apStream->NiTArray_SetAt_5(uiIndex, &uiValue);
 }
 }   // namespace f3m_00ac0a10
 
@@ -1419,8 +1419,8 @@ struct NiStreamLocal
     unsigned short m_usSize;     // 0x0a
     unsigned short m_usUnk0c;    // 0x0c
     unsigned short m_usGrowBy;   // 0x0e
-    void FUN_00555790(unsigned int auiCount);
-    void FUN_005b3880(int aiIndex, unsigned int* apuiValue);
+    void NiTArray_SetSize_4(unsigned int auiCount);
+    void NiTArray_SetAt_5(int aiIndex, unsigned int* apuiValue);
 };
 
 struct FUN_00c1b850_clsLocal
@@ -1433,18 +1433,18 @@ struct ModifierSubLocal : FUN_00c1b850_clsLocal
     void FUN_00ac18d0(NiStreamLocal* apStream);
 };
 
-unsigned int __cdecl FUN_00847b50(unsigned int auiValue);
+unsigned int __cdecl NiGetViewerString_3(unsigned int auiValue);
 
 // pdb: NiMeshParticleSystem::GetViewerStrings | NiMeshParticleSystem.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkStrings
 void ModifierSubLocal::FUN_00ac18d0(NiStreamLocal* apStream)
 {
     FUN_00c1b850_clsLocal::WriteParticleSystemInfo(apStream);
-    unsigned int uiValue = FUN_00847b50(g_012685a4);
+    unsigned int uiValue = NiGetViewerString_3(g_012685a4);
     unsigned int uiIndex = apStream->m_usSize;
     if (uiIndex >= apStream->m_usCapacity)
-        apStream->FUN_00555790(uiIndex + apStream->m_usGrowBy);
-    apStream->FUN_005b3880(uiIndex, &uiValue);
+        apStream->NiTArray_SetSize_4(uiIndex + apStream->m_usGrowBy);
+    apStream->NiTArray_SetAt_5(uiIndex, &uiValue);
 }
 }   // namespace f3m_00ac18d0
 
@@ -1458,8 +1458,8 @@ struct NiStreamLocal
     unsigned short m_usSize;     // 0x0a
     unsigned short m_usUnk0c;    // 0x0c
     unsigned short m_usGrowBy;   // 0x0e
-    void FUN_00555790(unsigned int auiCount);
-    void FUN_005b3880(int aiIndex, unsigned int* apuiValue);
+    void NiTArray_SetSize_4(unsigned int auiCount);
+    void NiTArray_SetAt_5(int aiIndex, unsigned int* apuiValue);
 };
 
 struct FUN_00c1b850_clsLocal
@@ -1472,18 +1472,18 @@ struct ModifierSubLocal : FUN_00c1b850_clsLocal
     void FUN_00ac51c0(NiStreamLocal* apStream);
 };
 
-unsigned int __cdecl FUN_00847b50(unsigned int auiValue);
+unsigned int __cdecl NiGetViewerString_3(unsigned int auiValue);
 
 // pdb: BSStripParticleSystem::GetViewerStrings | BSStripParticleSystem.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkStrings
 void ModifierSubLocal::FUN_00ac51c0(NiStreamLocal* apStream)
 {
     FUN_00c1b850_clsLocal::WriteParticleSystemInfo(apStream);
-    unsigned int uiValue = FUN_00847b50(g_unk0126afb8);
+    unsigned int uiValue = NiGetViewerString_3(g_unk0126afb8);
     unsigned int uiIndex = apStream->m_usSize;
     if (uiIndex >= apStream->m_usCapacity)
-        apStream->FUN_00555790(uiIndex + apStream->m_usGrowBy);
-    apStream->FUN_005b3880(uiIndex, &uiValue);
+        apStream->NiTArray_SetSize_4(uiIndex + apStream->m_usGrowBy);
+    apStream->NiTArray_SetAt_5(uiIndex, &uiValue);
 }
 }   // namespace f3m_00ac51c0
 
@@ -1492,20 +1492,20 @@ extern const char* DAT_0116edc8;
 namespace f3m_00aca270 {
 namespace ns_aca270 {
 
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 
 class ViewerStrings
 {
 public:
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            FUN_00555790(index + growBy);
-        FUN_005b3880(index, value);
+            NiTArray_SetSize_4(index + growBy);
+        NiTArray_SetAt_5(index, value);
     }
 
     void** table;
@@ -1525,7 +1525,7 @@ public:
 void NiPSysModifierViewer::FUN_00aca270(ViewerStrings* strings)
 {
     FUN_00ad25c0(strings);
-    strings->Add(FUN_00847b50(DAT_0116edc8));
+    strings->Add(NiGetViewerString_3(DAT_0116edc8));
 }
 
 }
@@ -1537,20 +1537,20 @@ extern const char DAT_00de039c[];
 namespace f3m_00acb440 {
 namespace ns_acb440 {
 
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 
 class ViewerStrings
 {
 public:
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            FUN_00555790(index + growBy);
-        FUN_005b3880(index, value);
+            NiTArray_SetSize_4(index + growBy);
+        NiTArray_SetAt_5(index, value);
     }
 
     void** table;
@@ -1568,7 +1568,7 @@ public:
 class NiPSysFieldViewer
 {
 public:
-    void FUN_00ad1b10(ViewerStrings* strings);
+    void NiPSysFieldModifier_GetViewerStrings(ViewerStrings* strings);
     void FUN_00acb440(ViewerStrings* strings);
 
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
@@ -1579,8 +1579,8 @@ public:
 // pdb params: pkStrings
 void NiPSysFieldViewer::FUN_00acb440(ViewerStrings* strings)
 {
-    FUN_00ad1b10(strings);
-    strings->Add(FUN_00847b50(DAT_0116ee00));
+    NiPSysFieldModifier_GetViewerStrings(strings);
+    strings->Add(NiGetViewerString_3(DAT_0116ee00));
     strings->Add(direction.FUN_00823dc0(DAT_00de039c));
 }
 
@@ -1592,20 +1592,20 @@ extern const char* DAT_0116eed0;
 namespace f3m_00ad25c0 {
 namespace ns_ad25c0 {
 
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 
 class ViewerStrings
 {
 public:
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            FUN_00555790(index + growBy);
-        FUN_005b3880(index, value);
+            NiTArray_SetSize_4(index + growBy);
+        NiTArray_SetAt_5(index, value);
     }
 
     void** table;
@@ -1616,7 +1616,7 @@ public:
 class BaseViewer
 {
 public:
-    void FUN_00ac67c0(ViewerStrings* strings);
+    void NiPSysModifierCtlr_GetViewerStrings(ViewerStrings* strings);
     void FUN_00ad25c0(ViewerStrings* strings);
 };
 
@@ -1624,8 +1624,8 @@ public:
 // pdb params: pkStrings
 void BaseViewer::FUN_00ad25c0(ViewerStrings* strings)
 {
-    FUN_00ac67c0(strings);
-    strings->Add(FUN_00847b50(DAT_0116eed0));
+    NiPSysModifierCtlr_GetViewerStrings(strings);
+    strings->Add(NiGetViewerString_3(DAT_0116eed0));
 }
 
 }
@@ -1654,7 +1654,7 @@ public:
         }
         return false;
     }
-    void FUN_008cd050(bool v);
+    void NiBoolInterpolator_SetPoseValue(bool v);
 };
 
 class OwnerAD24
@@ -1721,12 +1721,12 @@ public:
     virtual void slotE8();
     virtual void slotEC();
     virtual void slotF0(bool* out);
-    void FUN_00ad24e0(PObjAD24* pkInterp, unsigned short usIndex);
+    void NiPSysModifierBoolCtlr_SynchronizePoseInterpolator(PObjAD24* pkInterp, unsigned short usIndex);
 };
 
 // pdb: NiPSysModifierBoolCtlr::SynchronizePoseInterpolator | NiPSysModifierBoolCtlr.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkInterp, usIndex
-void OwnerAD24::FUN_00ad24e0(PObjAD24* pkInterp, unsigned short usIndex)
+void OwnerAD24::NiPSysModifierBoolCtlr_SynchronizePoseInterpolator(PObjAD24* pkInterp, unsigned short usIndex)
 {
     bool bValue;
     PObjAD24* pkBoolInterp;
@@ -1735,7 +1735,7 @@ void OwnerAD24::FUN_00ad24e0(PObjAD24* pkInterp, unsigned short usIndex)
     else
         pkBoolInterp = pkInterp->IsKindOfType((const void*)&g_012007a0) ? pkInterp : 0;
     this->slotF0(&bValue);
-    pkBoolInterp->FUN_008cd050(bValue);
+    pkBoolInterp->NiBoolInterpolator_SetPoseValue(bValue);
 }
 
 // @f3 0x00ade640
@@ -1789,6 +1789,7 @@ void FUN_00ade640_Obj::FUN_00ade640()
 }   // namespace f3m_00ade640
 
 // @f3 0x00ad2700
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00ad2700 {
 struct NiRTTI
 {
@@ -1830,7 +1831,7 @@ inline NiObject* DynamicCast2(const NiRTTI* rtti, NiObject* o)
 }
 struct Target : NiObject
 {
-    void FUN_008b6690(float value);
+    void NiFloatInterpolator_SetPoseValue(float value);
 };
 }
 
@@ -1897,12 +1898,12 @@ struct f3m_00ad2700_Obj
     virtual void ve8();
     virtual void vec();
     virtual void GetValue(float& value);
-    void FUN_00ad2700(f3m_00ad2700::NiObject* obj, int unused);
+    void NiPSysModifierFloatCtlr_SynchronizePoseInterpolator(f3m_00ad2700::NiObject* obj, int unused);
 };
 
 // pdb: NiPSysModifierFloatCtlr::SynchronizePoseInterpolator | NiPSysModifierFloatCtlr.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: pkInterp, usIndex
-void f3m_00ad2700_Obj::FUN_00ad2700(f3m_00ad2700::NiObject* obj, int unused)
+void f3m_00ad2700_Obj::NiPSysModifierFloatCtlr_SynchronizePoseInterpolator(f3m_00ad2700::NiObject* obj, int unused)
 {
     if (obj)
     {
@@ -1912,7 +1913,7 @@ void f3m_00ad2700_Obj::FUN_00ad2700(f3m_00ad2700::NiObject* obj, int unused)
     f3m_00ad2700::Target* target = (f3m_00ad2700::Target*)obj;
     float value;
     GetValue(value);
-    target->FUN_008b6690(value);
+    target->NiFloatInterpolator_SetPoseValue(value);
 }
 
 // @f3 0x00ac9190
@@ -1920,55 +1921,55 @@ extern const char* DAT_0116edb0;
 namespace f3m_00ac9190 {
 
 
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 
 struct ViewerStrings
 {
     void** table;
     char** buffer;
     unsigned short capacity, firstFree, count, growBy;
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
 };
 
-void __stdcall FUN_00ac60d0(ViewerStrings* strings);
+void __stdcall NiPSysModifier_GetViewerStrings(ViewerStrings* strings);
 
 // pdb: NiPSysPositionModifier::GetViewerStrings | NiPSysPositionModifier.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: NiPSysPositionModifier::CreateObject)
 // pdb params: pkStrings
 void __stdcall FUN_00ac9190(ViewerStrings* strings)
 {
-    FUN_00ac60d0(strings);
-    char* value = FUN_00847b50(DAT_0116edb0);
+    NiPSysModifier_GetViewerStrings(strings);
+    char* value = NiGetViewerString_3(DAT_0116edb0);
     unsigned int index = strings->firstFree;
     unsigned int capacity = strings->capacity;
     if (index >= capacity)
     {
         unsigned int growBy = strings->growBy;
-        strings->FUN_00555790(index + growBy);
+        strings->NiTArray_SetSize_4(index + growBy);
     }
-    strings->FUN_005b3880(index, value);
+    strings->NiTArray_SetAt_5(index, value);
 }
 }   // namespace f3m_00ac9190
 
 // @f3 0x00aca370
-// Proposed name (inferred, medium confidence): NiPSysInitialRotSpeedVarCtlr::GetViewerStrings
+// name: inferred, medium confidence: NiPSysInitialRotSpeedVarCtlr::GetViewerStrings
 extern const char* DAT_0116edd0;
 namespace f3m_00aca370 {
 
-extern char* __cdecl FUN_00847b50(const char* label);
+extern char* __cdecl NiGetViewerString_3(const char* label);
 extern void __stdcall FUN_00ad27f0(void* strings);
 
 struct ViewerStrings
 {
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            FUN_00555790(index + growBy);
-        FUN_005b3880(index, value);
+            NiTArray_SetSize_4(index + growBy);
+        NiTArray_SetAt_5(index, value);
     }
 
     void** table;
@@ -1976,18 +1977,18 @@ struct ViewerStrings
     unsigned short capacity, firstFree, count, growBy;
 };
 
-void __stdcall FUN_00aca370(ViewerStrings* strings)
+void __stdcall NiPSysInitialRotSpeedVarCtlr_GetViewerStrings(ViewerStrings* strings)
 {
     FUN_00ad27f0(strings);
-    strings->Add(FUN_00847b50(DAT_0116edd0));
+    strings->Add(NiGetViewerString_3(DAT_0116edd0));
 }
 }   // namespace f3m_00aca370
 
 // @f3 0x00acb580
-// Proposed name (inferred, medium confidence): NiPSysFieldMaxDistanceCtlr::GetViewerStrings
+// name: inferred, medium confidence: NiPSysFieldMaxDistanceCtlr::GetViewerStrings
 extern const char* DAT_0116ee08;
 namespace f3m_00acb580 {
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 
 struct ViewerStrings {
     void** table;
@@ -1996,31 +1997,31 @@ struct ViewerStrings {
     unsigned short firstFree;
     unsigned short count;
     unsigned short growBy;
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
     void Add(char* value) {
         unsigned int index = firstFree;
         if (index >= capacity)
-            FUN_00555790(index + growBy);
-        FUN_005b3880(index, value);
+            NiTArray_SetSize_4(index + growBy);
+        NiTArray_SetAt_5(index, value);
     }
 };
 
 struct ParticleModifier {
     void FUN_00ad27f0(ViewerStrings* strings);
-    void FUN_00acb580(ViewerStrings* strings);
+    void NiPSysFieldMaxDistanceCtlr_GetViewerStrings(ViewerStrings* strings);
 };
 
-void ParticleModifier::FUN_00acb580(ViewerStrings* strings) {
+void ParticleModifier::NiPSysFieldMaxDistanceCtlr_GetViewerStrings(ViewerStrings* strings) {
     FUN_00ad27f0(strings);
-    strings->Add(FUN_00847b50(DAT_0116ee08));
+    strings->Add(NiGetViewerString_3(DAT_0116ee08));
 }
 }   // namespace f3m_00acb580
 
 // @f3 0x00acb7a0
 extern const char* DAT_0116ee18;
 namespace f3m_00acb7a0 {
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 void __stdcall FUN_00ad27f0(void* strings);
 
 struct ViewerStrings
@@ -2028,8 +2029,8 @@ struct ViewerStrings
     void** table;
     char** buffer;
     unsigned short capacity, firstFree, count, growBy;
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
 };
 
 // pdb: NiPSysFieldAttenuationCtlr::GetViewerStrings | NiPSysFieldAttenuationCtlr.obj | fnv360_0721_retail, objrun_open, low
@@ -2037,84 +2038,84 @@ struct ViewerStrings
 void __stdcall FUN_00acb7a0(ViewerStrings* strings)
 {
     FUN_00ad27f0(strings);
-    char* label = FUN_00847b50(DAT_0116ee18);
+    char* label = NiGetViewerString_3(DAT_0116ee18);
     unsigned int index = strings->firstFree;
     if (index >= strings->capacity)
-        strings->FUN_00555790(index + strings->growBy);
-    strings->FUN_005b3880(index, label);
+        strings->NiTArray_SetSize_4(index + strings->growBy);
+    strings->NiTArray_SetAt_5(index, label);
 }
 }   // namespace f3m_00acb7a0
 
 // @f3 0x00acb970
-// Proposed name (inferred, medium confidence): NiPSysEmitterPlanarAngleVarCtlr::GetViewerStrings
+// name: inferred, medium confidence: NiPSysEmitterPlanarAngleVarCtlr::GetViewerStrings
 extern const char* DAT_0116ee28;
 namespace f3m_00acb970 {
 class ViewerStrings
 {
 public:
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
 
     void** table;
     char** buffer;
     unsigned short capacity, firstFree, count, growBy;
 };
 
-extern "C" char* __cdecl FUN_00847b50(const char* label);
+extern "C" char* __cdecl NiGetViewerString_3(const char* label);
 extern "C" void __stdcall FUN_00ad27f0(void* p);
 
-void __stdcall FUN_00acb970(ViewerStrings* strings)
+void __stdcall NiPSysEmitterPlanarAngleVarCtlr_GetViewerStrings(ViewerStrings* strings)
 {
     FUN_00ad27f0(strings);
-    char* label = FUN_00847b50(DAT_0116ee28);
+    char* label = NiGetViewerString_3(DAT_0116ee28);
 
     unsigned int index = strings->firstFree;
     if (index >= strings->capacity)
-        strings->FUN_00555790(index + strings->growBy);
-    strings->FUN_005b3880(index, label);
+        strings->NiTArray_SetSize_4(index + strings->growBy);
+    strings->NiTArray_SetAt_5(index, label);
 }
 }   // namespace f3m_00acb970
 
 // @f3 0x00acbac0
-// Proposed name (inferred, medium confidence): NiPSysEmitterPlanarAngleCtlr::GetViewerStrings
+// name: inferred, medium confidence: NiPSysEmitterPlanarAngleCtlr::GetViewerStrings
 extern const char* DAT_0116ee30;
 namespace f3m_00acbac0 {
 void __stdcall FUN_00ad27f0(f3m_00ac21e0::ViewerStrings* strings);
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 
-void __stdcall FUN_00acbac0(f3m_00ac21e0::ViewerStrings* strings)
+void __stdcall NiPSysEmitterPlanarAngleCtlr_GetViewerStrings(f3m_00ac21e0::ViewerStrings* strings)
 {
     FUN_00ad27f0(strings);
-    strings->Add(FUN_00847b50(DAT_0116ee30));
+    strings->Add(NiGetViewerString_3(DAT_0116ee30));
 }
 }   // namespace f3m_00acbac0
 
 // @f3 0x00acbbc0
-// Proposed name (inferred, medium confidence): NiPSysEmitterLifeSpanCtlr::GetViewerStrings
+// name: inferred, medium confidence: NiPSysEmitterLifeSpanCtlr::GetViewerStrings
 extern const char* DAT_0116ee38;
 namespace f3m_00acbbc0 {
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 void __stdcall FUN_00ad27f0(void* strings);
 
-void __stdcall FUN_00acbbc0(f3m_00ac21e0::ViewerStrings* strings)
+void __stdcall NiPSysEmitterLifeSpanCtlr_GetViewerStrings(f3m_00ac21e0::ViewerStrings* strings)
 {
     FUN_00ad27f0(strings);
-    char* value = FUN_00847b50(DAT_0116ee38);
+    char* value = NiGetViewerString_3(DAT_0116ee38);
     unsigned int index = strings->firstFree;
     unsigned int capacity = strings->capacity;
     if (index >= capacity) {
         unsigned int growBy = strings->growBy;
-        strings->FUN_00555790(index + growBy);
+        strings->NiTArray_SetSize_4(index + growBy);
     }
-    strings->FUN_005b3880(index, value);
+    strings->NiTArray_SetAt_5(index, value);
 }
 }   // namespace f3m_00acbbc0
 
 // @f3 0x00acbce0
-// Proposed name (inferred, medium confidence): NiPSysEmitterInitialRadiusCtlr::GetViewerStrings
+// name: inferred, medium confidence: NiPSysEmitterInitialRadiusCtlr::GetViewerStrings
 extern const char* DAT_0116ee40;
 namespace f3m_00acbce0 {
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 
 struct ViewerStrings {
     void** table;
@@ -2123,99 +2124,99 @@ struct ViewerStrings {
     unsigned short firstFree;
     unsigned short count;
     unsigned short growBy;
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
     void Add(char* value) {
         unsigned int index = firstFree;
         if (index >= capacity)
-            FUN_00555790(index + growBy);
-        FUN_005b3880(index, value);
+            NiTArray_SetSize_4(index + growBy);
+        NiTArray_SetAt_5(index, value);
     }
 };
 
 struct ParticleModifier {
     void FUN_00ad27f0(ViewerStrings* strings);
-    void FUN_00acbce0(ViewerStrings* strings);
+    void NiPSysEmitterInitialRadiusCtlr_GetViewerStrings(ViewerStrings* strings);
 };
 
-void ParticleModifier::FUN_00acbce0(ViewerStrings* strings) {
+void ParticleModifier::NiPSysEmitterInitialRadiusCtlr_GetViewerStrings(ViewerStrings* strings) {
     FUN_00ad27f0(strings);
-    strings->Add(FUN_00847b50(DAT_0116ee40));
+    strings->Add(NiGetViewerString_3(DAT_0116ee40));
 }
 }   // namespace f3m_00acbce0
 
 // @f3 0x00acbdc0
-// Proposed name (inferred, medium confidence): NiPSysEmitterDeclinationVarCtlr::GetViewerStrings
+// name: inferred, medium confidence: NiPSysEmitterDeclinationVarCtlr::GetViewerStrings
 extern const char* DAT_0116ee48;
 namespace f3m_00acbdc0 {
 extern void __stdcall FUN_00ad27f0(void* strings);
 
-extern char* __cdecl FUN_00847b50(const char* label);
+extern char* __cdecl NiGetViewerString_3(const char* label);
 
 
 class ViewerStrings
 {
 public:
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
 
     void** table;
     char** buffer;
     unsigned short capacity, firstFree, count, growBy;
 };
 
-void __stdcall FUN_00acbdc0(ViewerStrings* strings)
+void __stdcall NiPSysEmitterDeclinationVarCtlr_GetViewerStrings(ViewerStrings* strings)
 {
     FUN_00ad27f0(strings);
-    char* value = FUN_00847b50(DAT_0116ee48);
+    char* value = NiGetViewerString_3(DAT_0116ee48);
 
     unsigned int index = strings->firstFree;
     if (index >= strings->capacity)
-        strings->FUN_00555790(index + strings->growBy);
-    strings->FUN_005b3880(index, value);
+        strings->NiTArray_SetSize_4(index + strings->growBy);
+    strings->NiTArray_SetAt_5(index, value);
 }
 }   // namespace f3m_00acbdc0
 
 // @f3 0x00acf900
-// Proposed name (inferred, medium confidence): NiPSysAirFieldSpreadCtlr::GetViewerStrings
+// name: inferred, medium confidence: NiPSysAirFieldSpreadCtlr::GetViewerStrings
 extern const char* DAT_0116ee98;
 namespace f3m_00acf900 {
-char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_3(const char* label);
 void __stdcall FUN_00ad27f0(f3m_00ac21e0::ViewerStrings* strings);
 
-void __stdcall FUN_00acf900(f3m_00ac21e0::ViewerStrings* strings)
+void __stdcall NiPSysAirFieldSpreadCtlr_GetViewerStrings(f3m_00ac21e0::ViewerStrings* strings)
 {
     FUN_00ad27f0(strings);
-    char* value = FUN_00847b50(DAT_0116ee98);
+    char* value = NiGetViewerString_3(DAT_0116ee98);
     unsigned int index = strings->firstFree;
     unsigned int capacity = strings->capacity;
     if (index >= capacity) {
         unsigned int growBy = strings->growBy;
-        strings->FUN_00555790(index + growBy);
+        strings->NiTArray_SetSize_4(index + growBy);
     }
-    strings->FUN_005b3880(index, value);
+    strings->NiTArray_SetAt_5(index, value);
 }
 }   // namespace f3m_00acf900
 
 // @f3 0x00acb660
-// Proposed name (inferred, medium confidence): NiPSysFieldMagnitudeCtlr::GetViewerStrings
+// name: inferred, medium confidence: NiPSysFieldMagnitudeCtlr::GetViewerStrings
 extern const char* DAT_0116ee10;
 namespace f3m_00acb660 {
 
-extern char* __cdecl FUN_00847b50(const char* label);
+extern char* __cdecl NiGetViewerString_3(const char* label);
 extern void __stdcall FUN_00ad27f0(void* strings);
 
 struct ViewerStrings
 {
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            FUN_00555790(index + growBy);
-        FUN_005b3880(index, value);
+            NiTArray_SetSize_4(index + growBy);
+        NiTArray_SetAt_5(index, value);
     }
 
     void** table;
@@ -2223,29 +2224,29 @@ struct ViewerStrings
     unsigned short capacity, firstFree, count, growBy;
 };
 
-void __stdcall FUN_00acb660(ViewerStrings* strings)
+void __stdcall NiPSysFieldMagnitudeCtlr_GetViewerStrings(ViewerStrings* strings)
 {
     FUN_00ad27f0(strings);
-    strings->Add(FUN_00847b50(DAT_0116ee10));
+    strings->Add(NiGetViewerString_3(DAT_0116ee10));
 }
 }   // namespace f3m_00acb660
 
 // @f3 0x00acb880
-// Proposed name (inferred, medium confidence): NiPSysEmitterSpeedCtlr::GetViewerStrings
+// name: inferred, medium confidence: NiPSysEmitterSpeedCtlr::GetViewerStrings
 extern const char* DAT_0116ee20;
 namespace f3m_00acb880 {
 class ViewerStrings
 {
 public:
-    void FUN_00555790(unsigned int capacity);
-    void FUN_005b3880(unsigned int index, char* const& value);
+    void NiTArray_SetSize_4(unsigned int capacity);
+    void NiTArray_SetAt_5(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            FUN_00555790(index + growBy);
-        FUN_005b3880(index, value);
+            NiTArray_SetSize_4(index + growBy);
+        NiTArray_SetAt_5(index, value);
     }
 
     void** table;
@@ -2253,21 +2254,21 @@ public:
     unsigned short capacity, firstFree, count, growBy;
 };
 
-extern char* __cdecl FUN_00847b50(const char* label);
+extern char* __cdecl NiGetViewerString_3(const char* label);
 extern void __stdcall FUN_00ad27f0(ViewerStrings* strings);
 
 
-void __stdcall FUN_00acb880(ViewerStrings* strings)
+void __stdcall NiPSysEmitterSpeedCtlr_GetViewerStrings(ViewerStrings* strings)
 {
     FUN_00ad27f0(strings);
-    strings->Add(FUN_00847b50(DAT_0116ee20));
+    strings->Add(NiGetViewerString_3(DAT_0116ee20));
 }
 }   // namespace f3m_00acb880
 
 // @f3 0x00ac77a0
 namespace f3m_00ac21e0 {
 
-extern void* __stdcall FUN_00838420(ViewerStrings* strings);
+extern void* __stdcall NiTimeController_GetViewerStrings(ViewerStrings* strings);
 extern const char* DAT_0116ec38;
 extern const char* DAT_0116ed88;
 
@@ -2275,8 +2276,8 @@ extern const char* DAT_0116ed88;
 // pdb params: pkStrings
 void __stdcall FUN_00ac77a0(ViewerStrings* strings)
 {
-    FUN_00838420(strings);
-    strings->Add(FUN_00847b50(DAT_0116ed88));
+    NiTimeController_GetViewerStrings(strings);
+    strings->Add(NiGetViewerString_3(DAT_0116ed88));
 }
 
 }
@@ -2494,14 +2495,14 @@ struct CollisionPlane : NiPlane
 struct RotationHelper
 {
     float m00,m01,m02,m10,m11,m12,m20,m21,m22;
-    PlaneVector FUN_004752c0(const NiPoint3& direction) const;
+    PlaneVector NiMatrix3_OperatorMultiply_2(const NiPoint3& direction) const;
 };
 struct NiPSysCollider {int unk00,unk04,unk08,unk0c,unk10;NiPoint3 m_kCollisionPosition;float m_fSpawnRate;int unk24,unk28;};
 struct NiPSysPlanarCollider:NiPSysCollider {int unk2c,unk30,unk34;NiPoint3 m_kFirstVector,m_kSecondPlaneVector;float m_fWidthSquared,m_fHeightSquared;NiPlane m_kHalfSpacePlane;NiPoint3 m_kPathOffset;RotationHelper rotation;};
 struct PlanarColliderExt : NiPSysPlanarCollider
 {
     NiPSysCollider* NiPSysPlanarCollider_Resolve(float time, float* collisionTime, BoundDataBlock* data, unsigned short particleId);
-    NiPSysCollider* FUN_00ad1cb0(float time, float* collisionTime, BoundDataBlock* data, unsigned short particleId);
+    NiPSysCollider* NiPSysCollider_Resolve(float time, float* collisionTime, BoundDataBlock* data, unsigned short particleId);
 };
 
 
@@ -2527,8 +2528,8 @@ NiPSysCollider* PlanarColliderExt::NiPSysPlanarCollider_Resolve(float time, floa
     if (DAT_00e8da20 > distance && DAT_00e8da20 > -distance)
     {
         PlaneVector relative = particle - reinterpret_cast<const PlaneVector&>(m_kPathOffset);
-        PlaneVector xAxis=rotation.FUN_004752c0(m_kFirstVector);
-        PlaneVector yAxis=rotation.FUN_004752c0(m_kSecondPlaneVector);
+        PlaneVector xAxis=rotation.NiMatrix3_OperatorMultiply_2(m_kFirstVector);
+        PlaneVector yAxis=rotation.NiMatrix3_OperatorMultiply_2(m_kSecondPlaneVector);
         NiPoint3 kAlongX = (NiPoint3)xAxis * (double)(relative * xAxis);
         NiPoint3 kAlongY = (NiPoint3)yAxis * (double)(yAxis * relative);
         if (kAlongX.Dot(kAlongX) < m_fWidthSquared && kAlongY.Dot(kAlongY) < m_fHeightSquared)
@@ -2592,8 +2593,8 @@ NiPSysCollider* PlanarColliderExt::NiPSysPlanarCollider_Resolve(float time, floa
                 }
             }
             PlaneVector relative = hit - reinterpret_cast<const PlaneVector&>(m_kPathOffset);
-            PlaneVector xAxis=rotation.FUN_004752c0(m_kFirstVector);
-            PlaneVector yAxis=rotation.FUN_004752c0(m_kSecondPlaneVector);
+            PlaneVector xAxis=rotation.NiMatrix3_OperatorMultiply_2(m_kFirstVector);
+            PlaneVector yAxis=rotation.NiMatrix3_OperatorMultiply_2(m_kSecondPlaneVector);
             PlaneVector kAlongX = (relative * xAxis) * xAxis;
             PlaneVector kAlongY = (yAxis * relative) * yAxis;
             if (SpecialLength(kAlongX) < m_fWidthSquared && SpecialLength(kAlongY) < m_fHeightSquared)
@@ -2606,7 +2607,7 @@ NiPSysCollider* PlanarColliderExt::NiPSysPlanarCollider_Resolve(float time, floa
         }
     }
     NiPSysCollider* result;
-    result = FUN_00ad1cb0(time, collisionTime, data, particleId);
+    result = NiPSysCollider_Resolve(time, collisionTime, data, particleId);
     return result ? result : (bCollided ? this : 0);
 }
 

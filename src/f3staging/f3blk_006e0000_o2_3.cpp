@@ -6,7 +6,7 @@
 
 // @f3 0x006fafc0
 namespace f3m_006fafc0 {
-namespace Predicate{struct State{bool FUN_0054bdd0();unsigned FUN_0054bef0();};struct Link{
+namespace Predicate{struct State{bool TESAnimGroup_IsJumpingLoopAnim();unsigned TESAnimGroup_GetType_2();};struct Link{
 unsigned unk00;
 unsigned unk04;
 unsigned unk08;
@@ -94,7 +94,7 @@ unsigned unkd4;
 unsigned unkd8;
 unsigned unkdc;
 unsigned unke0;
-Link*link;};struct Value{int FUN_00919ef0();};struct Secondary{
+Link*link;};struct Value{int hkpCharacterContext_getState();};struct Secondary{
 unsigned unk000;
 unsigned unk004;
 unsigned unk008;
@@ -370,5 +370,5 @@ void*unk1d8;
 void*unk1dc;
 void*unk1e0;
 // pdb: Actor::IsJumping | Actor.obj | fnv360_0822_retail, call_gap, medium
-Object*(__thiscall*ObjectValue)(Owner*);};struct Owner{Table*table;Secondary*FUN_00764ea0();bool FUN_006fafc0();};bool Owner::FUN_006fafc0(){Object*object=table->ObjectValue(this);if(object&&object->link){if(object->link->state->FUN_0054bdd0())return true;switch(object->link->state->FUN_0054bef0()){case 0xa8:case 0xaa:case 0xb3:case 0xb4:case 0xb5:case 0xb6:return true;}}Secondary*secondary=FUN_00764ea0();if(secondary&&secondary->value.FUN_00919ef0()==2)return true;return false;}}
+Object*(__thiscall*ObjectValue)(Owner*);};struct Owner{Table*table;Secondary*MobileObject_GetCharController();bool Actor_IsJumping();};bool Owner::Actor_IsJumping(){Object*object=table->ObjectValue(this);if(object&&object->link){if(object->link->state->TESAnimGroup_IsJumpingLoopAnim())return true;switch(object->link->state->TESAnimGroup_GetType_2()){case 0xa8:case 0xaa:case 0xb3:case 0xb4:case 0xb5:case 0xb6:return true;}}Secondary*secondary=MobileObject_GetCharController();if(secondary&&secondary->value.hkpCharacterContext_getState()==2)return true;return false;}}
 }   // namespace f3m_006fafc0

@@ -1,29 +1,29 @@
 #include "f3_common.h"
 // src/havok/physics/collide/agent/util/symmetric/hkpsymmetricagentlinearcast.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/util/symmetric/hkpsymmetricagentlinearcast.cpp)
 
-struct FUN_00d2dbe0;
+struct InitHkClass_hkFxBaseBehavior_3;
 struct Callback
 {
     virtual void Reserved0();
     virtual void Reserved1();
-    virtual void Run(FUN_00d2dbe0*, int);
+    virtual void Run(InitHkClass_hkFxBaseBehavior_3*, int);
 };
 struct Result
 {
     int unk00[4];
     Callback* callback;
 };
-struct FUN_00d2dbe0
+struct InitHkClass_hkFxBaseBehavior_3
 {
     int unk00[3];
     Result* result;
     Result* FUN_00c85750();
     virtual void Virtual0();
-    FUN_00d2dbe0(unsigned int flags);
+    InitHkClass_hkFxBaseBehavior_3(unsigned int flags);
 };
 // If bit 0 of flags is set, obtains a Result via FUN_00c85750 and invokes its callback's Run with this and 8.
 // @fnv 0x00d2dbe0
-FUN_00d2dbe0::FUN_00d2dbe0(unsigned int flags)
+InitHkClass_hkFxBaseBehavior_3::InitHkClass_hkFxBaseBehavior_3(unsigned int flags)
 {
     if (flags & 1)
     {
@@ -96,13 +96,13 @@ struct S_00da7070 : S_00da7070_Collector
 struct FlipMath396 {
     S_00da7070_Vec4 position;
     S_00da7070_Vec4 normal;
-    void FUN_009b7210(const S_00da7070_CdPoint& point);
+    void hkContactPoint_setFlipped(const S_00da7070_CdPoint& point);
 };
 void S_00da7070::AddFlippedCdPoint(const S_00da7070_CdPoint& point) {
     __declspec(align(16)) S_00da7070_CdPoint flipped;
     flipped.m_pBodyA = point.m_pBodyB;
     flipped.m_pBodyB = point.m_pBodyA;
-    reinterpret_cast<FlipMath396*>(&flipped)->FUN_009b7210(point);
+    reinterpret_cast<FlipMath396*>(&flipped)->hkContactPoint_setFlipped(point);
     m_childCollector->AddCdPoint(flipped);
     m_fEarlyOutDistance = m_childCollector->m_fEarlyOutDistance;
 }

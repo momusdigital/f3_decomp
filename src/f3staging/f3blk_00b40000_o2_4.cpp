@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00b533b0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b533b0 {
 
 struct PassProgram1535 {
@@ -24,7 +25,7 @@ struct PassPointer1535 {
         }
     }
     void FUN_008e9650(PassProgram1535*);
-    void FUN_008e9600(const PassPointer1535&);
+    void NiPointer_OperatorAssign_4(const PassPointer1535&);
 };
 struct PassRenderer1535 {
     virtual void Unknown00();
@@ -89,7 +90,7 @@ struct PassRenderer1535 {
     virtual void UnknownEC();
     virtual void SetPassF0(unsigned int);
 };
-PassRenderer1535* FUN_00adb960(unsigned int);
+PassRenderer1535* BSShaderManager_GetShader(unsigned int);
 struct DispatchRegistry;
 extern DispatchRegistry* DAT_01091980;
 extern DispatchRegistry* DAT_01178060;
@@ -155,12 +156,12 @@ struct PassProperty1535 {
     PassPointer1535 program84;
     PassPointer1535 program88;
     void FUN_00afd8f0(unsigned int);
-    void FUN_00b533b0(unsigned int pass);
+    void SkinShader_InitPass(unsigned int pass);
 };
 
 // pdb: SkinShader::InitPass | SkinShader.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: NiControllerSequence::ProcessClone)
 // pdb params: auiCurrentPass
-void PassProperty1535::FUN_00b533b0(unsigned int pass)
+void PassProperty1535::SkinShader_InitPass(unsigned int pass)
 {
     switch (pass) {
     case 219:
@@ -221,12 +222,12 @@ void PassProperty1535::FUN_00b533b0(unsigned int pass)
         break;
     case 1: case 2:
         FUN_00afd8f0(pass);
-        FUN_00adb960(1)->SetPassF0(pass);
+        BSShaderManager_GetShader(1)->SetPassF0(pass);
         program28.FUN_008e9650(program6C.pointer);
         break;
     case 3:
         FUN_00afd8f0(pass);
-        FUN_00adb960(1)->SetPassF0(pass);
+        BSShaderManager_GetShader(1)->SetPassF0(pass);
         program28.FUN_008e9650(program70.pointer);
         break;
     case 256:
@@ -279,15 +280,15 @@ void PassProperty1535::FUN_00b533b0(unsigned int pass)
         break;
     default:
         FUN_00afd8f0(pass);
-        FUN_00adb960(1)->SetPassF0(pass);
+        BSShaderManager_GetShader(1)->SetPassF0(pass);
         break;
     }
     if (pass==0x250 || pass==0x251) {
         program30=program7C;
         program34=program80;
     } else {
-        program30.FUN_008e9600(program84);
-        program34.FUN_008e9600(program88);
+        program30.NiPointer_OperatorAssign_4(program84);
+        program34.NiPointer_OperatorAssign_4(program88);
     }
 }
 }   // namespace f3m_00b533b0

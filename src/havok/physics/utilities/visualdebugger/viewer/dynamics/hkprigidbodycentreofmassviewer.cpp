@@ -35,7 +35,7 @@ struct Entries
 };
 struct Owner
 {
-    void FUN_00d69c10(void* item);
+    void hkpRigidBodyCentreOfMassViewer_addWorld(void* item);
 };
 struct View
 {
@@ -47,35 +47,35 @@ struct View
     int unk14;
     int unk18;
     Entries* entries;
-    void FUN_00d69f60();
+    void hkpRigidBodyCentreOfMassViewer_init();
 };
-// Iterates entries and calls FUN_00d69c10 on each item via the owner at this-8.
+// Iterates entries and calls hkpRigidBodyCentreOfMassViewer_addWorld on each item via the owner at this-8.
 // @fnv 0x00d69f60
 // pdb: hkpRigidBodyCentreOfMassViewer::init | hkpRigidBodyCentreOfMassViewer.obj | fnv360_0822_retail, vtable, medium
-void View::FUN_00d69f60()
+void View::hkpRigidBodyCentreOfMassViewer_init()
 {
     if (entries)
     {
         for (int i = 0; i < entries->count; ++i)
-            reinterpret_cast<Owner*>(reinterpret_cast<char*>(this) - 8)->FUN_00d69c10(entries->items[i]);
+            reinterpret_cast<Owner*>(reinterpret_cast<char*>(this) - 8)->hkpRigidBodyCentreOfMassViewer_addWorld(entries->items[i]);
     }
 }
 
 struct Target
 {
-    void FUN_00d69c10();
+    void hkpRigidBodyCentreOfMassViewer_addWorld();
 };
 struct FUN_00d69fb0_cls
 {
     void CallTargetMethod();
 };
-// Calls FUN_00d69c10 on the Target object located 0x20 bytes before this.
+// Calls hkpRigidBodyCentreOfMassViewer_addWorld on the Target object located 0x20 bytes before this.
 // @fnv 0x00d69fb0
 // pdb: hkpRigidBodyCentreOfMassViewer::worldAddedCallback | hkpRigidBodyCentreOfMassViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
 void FUN_00d69fb0_cls::CallTargetMethod()
 {
-    ((Target*)((char*)this - 0x20))->FUN_00d69c10();
+    ((Target*)((char*)this - 0x20))->hkpRigidBodyCentreOfMassViewer_addWorld();
 }
 
 template <class T> struct S_00d69fc0_Array
@@ -295,13 +295,13 @@ class FUN_00d69b20_cls
 class FUN_00d69fa0_cls
 {
   public:
-    void FUN_00d69fa0();
+    void hkpRigidBodyInertiaViewer_worldAddedCallback();
 };
 
 // @fnv 0x00d69fa0
 // pdb: hkpRigidBodyInertiaViewer::worldAddedCallback | hkpRigidBodyInertiaViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void FUN_00d69fa0_cls::FUN_00d69fa0()
+void FUN_00d69fa0_cls::hkpRigidBodyInertiaViewer_worldAddedCallback()
 {
     ((FUN_00d69b20_cls*)((char*)this - 0x20))->FUN_00d69b20_target();
 }
@@ -544,7 +544,7 @@ struct COMViewerPart
     int unk00;
     Body** items;
     int count;
-    void FUN_00d69d00(void* unused);
+    void hkpRigidBodyCentreOfMassViewer_postSimulationCallback(void* unused);
 };
 
 struct COMViewer : HandlerOwner, COMViewerPart
@@ -571,7 +571,7 @@ struct BodyMotion {
     AxisPoint up;
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
     AxisPoint center;
-    float FUN_008f8410();
+    float hkpMotion_getMass_2();
 };
 struct NativeRigidBody {
     int unk000, unk004, unk008, unk00c, unk010, unk014, unk018, unk01c;
@@ -621,7 +621,7 @@ static __forceinline void Mark(const char* name) {
 
 // pdb: hkpRigidBodyCentreOfMassViewer::postSimulationCallback | hkpRigidBodyCentreOfMassViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void COMViewerPart::FUN_00d69d00(void*)
+void COMViewerPart::hkpRigidBodyCentreOfMassViewer_postSimulationCallback(void*)
 {
     using namespace f3_center_axes;
     {
@@ -631,7 +631,7 @@ void COMViewerPart::FUN_00d69d00(void*)
 
     for (int index = 0; index < count; ++index) {
         NativeRigidBody* body = reinterpret_cast<NativeRigidBody*>(items[index]);
-        if (body->motion.FUN_008f8410() == 0.0f)
+        if (body->motion.hkpMotion_getMass_2() == 0.0f)
             continue;
 
         Mark("TtgetMassAndLines");
@@ -664,20 +664,20 @@ void COMViewerPart::FUN_00d69d00(void*)
 // the derived class defines only its constructor, so the compiler emits the this-adjusting thunk.
 struct PrimaryBase
 {
-    virtual void FUN_00d6a1b0();
+    virtual void InitHkClass_hkThinBoxMotion_3();
     int unk04;
 };
 
 struct SecondaryBase
 {
-    virtual void FUN_00d6a1b0();
+    virtual void InitHkClass_hkThinBoxMotion_3();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d6a1b0
-    virtual void FUN_00d6a1b0();
+    virtual void InitHkClass_hkThinBoxMotion_3();
 };
 
 Derived::Derived()
@@ -720,18 +720,18 @@ AdjDerived::AdjDerived()
 struct Parent;
 struct FirstBase
 {
-    virtual Parent* FUN_00d6a1e0(unsigned int flags) = 0;
+    virtual Parent* InitHkClass_hkAabbPhantom_3(unsigned int flags) = 0;
     unsigned int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
 };
 struct Receiver
 {
-    virtual Parent* FUN_00d6a1e0(unsigned int flags) = 0;
+    virtual Parent* InitHkClass_hkAabbPhantom_3(unsigned int flags) = 0;
 };
 struct Parent : FirstBase, Receiver
 {
     Parent();
 // @fnv 0x00d6a1e0
-    virtual Parent* FUN_00d6a1e0(unsigned int flags);
+    virtual Parent* InitHkClass_hkAabbPhantom_3(unsigned int flags);
 };
 Parent::Parent()
 {}
@@ -820,7 +820,7 @@ struct Context
     int unk30;
     Record** list34;
     int count38;
-    void FUN_00c93820(Callback* ptr);
+    void hkpWorld_addEntityListener(Callback* ptr);
     void FUN_00c93920(int* ptr);
 };
 struct CenterOfMassRemovalDispatcher
@@ -837,15 +837,15 @@ struct CenterOfMassRemovalDispatcher
     int unk24;
     Callback callback28;
     int data2c;
-    void FUN_00d69c10(Context* context);
+    void hkpRigidBodyCentreOfMassViewer_addWorld(Context* context);
 };
 // Passes callback28 and data2c to context, then calls callback28.deliver for each entry in the data48 lists of list28, list34 and special20.
 // @fnv 0x00d69c10
 // pdb: hkpRigidBodyCentreOfMassViewer::addWorld | hkpRigidBodyCentreOfMassViewer.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: world
-void CenterOfMassRemovalDispatcher::FUN_00d69c10(Context* context)
+void CenterOfMassRemovalDispatcher::hkpRigidBodyCentreOfMassViewer_addWorld(Context* context)
 {
-    context->FUN_00c93820(this ? &callback28 : 0);
+    context->hkpWorld_addEntityListener(this ? &callback28 : 0);
     context->FUN_00c93920(this ? &data2c : 0);
     for (int i = 0; i < context->count2c; ++i)
     {

@@ -81,7 +81,7 @@ typedef P03MM MemoryManager;
 extern MemoryManager g_memoryManager;
 struct S
 {
-    S* FUN_00e9ee60(void*);
+    S* NiUnionBV_Constructor(void*);
 };
 S* __fastcall FUN_00e9efb0(void* self);
 // FUN_00e9ecc0 - 6-byte leaf stub of the retail binary.
@@ -140,12 +140,13 @@ struct TexArray
 };
 struct TexCache
 {
-    void FUN_00e9e860();
-    void FUN_00e9ecd0(Source* src);
+    void NiUnionBV_RemoveAllBoundingVolumes();
+    void NiUnionBV_Copy(Source* src);
     unsigned int unk00;
     TexArray m_textures;
 };
 // @f3 0x00801ac0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace Texture1712 {
 class View
 {
@@ -163,7 +164,7 @@ public:
 
 struct Array {
  virtual void slot0(); View** data; unsigned short capacity,size,count,grow;
- void FUN_005b3880(unsigned i,View*& value) {
+ void NiTArray_SetAt_5(unsigned i,View*& value) {
  if(i>=size) {size=(unsigned short)(i+1);if(value)++count;}
  else {if(value){if(!data[i])++count;}else if(data[i])--count;}
  data[i]=value;
@@ -172,23 +173,23 @@ struct Array {
 }
 struct TexCacheCall
 {
-    void FUN_00801510();
+    void NiUnionBV_RemoveAllBoundingVolumes();
 };
 
 // pdb: NiUnionBV::Copy | NiUnionBV.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: kABV
-void TexCache::FUN_00e9ecd0(Source* src)
+void TexCache::NiUnionBV_Copy(Source* src)
 {
     if (src->GetType() == 4)
     {
-        ((TexCacheCall*)this)->FUN_00801510();
+        ((TexCacheCall*)this)->NiUnionBV_RemoveAllBoundingVolumes();
         m_textures.SetSize(src->m_uiItemCount);
         for (unsigned int i = 0; i < src->m_uiItemCount; i++)
         {
             Item* item = src->m_items[i];
             Texture1712::View* tex = reinterpret_cast<Texture1712::View*>(item->GetTexture());
             tex->Attach(item);
-            reinterpret_cast<Texture1712::Array*>(&m_textures)->FUN_005b3880(i, tex);
+            reinterpret_cast<Texture1712::Array*>(&m_textures)->NiTArray_SetAt_5(i, tex);
         }
     }
 }
@@ -214,7 +215,7 @@ struct Array365
     unsigned short unk0c;
     unsigned short unk0e;
 
-    void __thiscall FUN_00a90180(unsigned int n);
+    void __thiscall NiTArray_SetSize_2(unsigned int n);
 
     __forceinline void SetAt(unsigned int idx, int e)
     {
@@ -244,7 +245,7 @@ struct State365
     Array365 arr;
 
     unsigned int unk14;
-    State365* __thiscall FUN_00e9edd0();
+    State365* __thiscall NiUnionBV_Constructor_2();
 };
 
 struct Source365
@@ -271,11 +272,11 @@ State365* __thiscall Source365::FUN_00e9eef0()
 
     unsigned int i = 0;
     if (state)
-        state = state->FUN_00e9edd0();
+        state = state->NiUnionBV_Constructor_2();
 
     else
         state = 0;
-    state->arr.FUN_00a90180(GetSize());
+    state->arr.NiTArray_SetSize_2(GetSize());
     for (; i < GetSize(); i++)
         state->arr.SetAt(i, unk08[i]->vf06());
     return state;

@@ -29,11 +29,11 @@ extern "C" hkBool* __cdecl IsDegenerateTriangle(hkBool* result, const hkVector4*
                                                 const hkVector4* v2, float tolerance);
 struct MeshShapeDCCBC0 : public hkpMeshShape
 {
-    int FUN_00dccbc0();
+    int hkpMeshShape_getFirstKey();
 };
 // @fnv 0x00dccbc0
 // pdb: hkpMeshShape::getFirstKey | hkpMeshShape.obj | fnv360_0822_retail, objrun_open, medium
-int MeshShapeDCCBC0::FUN_00dccbc0()
+int MeshShapeDCCBC0::hkpMeshShape_getFirstKey()
 {
     if (*reinterpret_cast<unsigned int*>(&m_kScaling.z) == 0)
         return -1;
@@ -557,7 +557,7 @@ struct MeshVec
     {
         m_vComponents = _mm_setr_ps(a, b, c, d);
     }
-    void FUN_00c7f640(const hkTransform& t, const MeshVec& v);
+    void hkVector4_setTransformedPos_3(const hkTransform& t, const MeshVec& v);
 };
 struct MeshAabb
 {
@@ -574,7 +574,7 @@ static void ExpandAabbWithVertex(const MeshVec& vertex, const hkTransform& local
                vertex.m_vComponents.m128_f32[1] * scaling.m_vComponents.m128_f32[1],
                vertex.m_vComponents.m128_f32[2] * scaling.m_vComponents.m128_f32[2]);
     MeshVec v;
-    v.FUN_00c7f640(localToWorld, scaled);
+    v.hkVector4_setTransformedPos_3(localToWorld, scaled);
     aabb.m_kMinimumCorner.m_vComponents = _mm_min_ps(aabb.m_kMinimumCorner.m_vComponents, v.m_vComponents);
     aabb.m_kMaximumCorner.m_vComponents = _mm_max_ps(aabb.m_kMaximumCorner.m_vComponents, v.m_vComponents);
 }
@@ -720,7 +720,7 @@ __forceinline void add(const MeshVec& b, MeshVec& a)
 class MeshShapeHelper : public hkpMeshShape
 {
   public:
-    void FUN_00dccdd0(const hkTransform& transform, hkReal tolerance, MeshAabb& out) const;
+    void hkpMeshShape_getAabbImpl(const hkTransform& transform, hkReal tolerance, MeshAabb& out) const;
 };
 template <class T> __forceinline const T* hkAddByteOffsetConst(const T* p, long n)
 {
@@ -732,14 +732,15 @@ static __declspec(noinline) void ExpandAabbWithVertex(MeshAabb& b, const hkTrans
     MeshVec local;
     local.set(p[0] * s.x, p[1] * s.y, p[2] * s.z);
     MeshVec world;
-    world.FUN_00c7f640(t, local);
+    world.hkVector4_setTransformedPos_3(t, local);
     b.m_kMinimumCorner.m_vComponents = _mm_min_ps(b.m_kMinimumCorner.m_vComponents, world.m_vComponents);
     b.m_kMaximumCorner.m_vComponents = _mm_max_ps(b.m_kMaximumCorner.m_vComponents, world.m_vComponents);
 }
 // Computes the world-space AABB of all subpart triangles, then expands it by margin plus m_fSphereRadius.
 // @f3 0x00a457b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpMeshShape::getAabbImpl | hkpMeshShape.obj | tesv_win, objrun_sim, low
-void MeshShapeHelper::FUN_00dccdd0(const hkTransform& transform, hkReal tolerance, MeshAabb& out) const
+void MeshShapeHelper::hkpMeshShape_getAabbImpl(const hkTransform& transform, hkReal tolerance, MeshAabb& out) const
 {
     out.m_kMinimumCorner.m_vComponents.m128_f32[0] = kRealMax;
     out.m_kMinimumCorner.m_vComponents.m128_f32[1] = kRealMax;

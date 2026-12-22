@@ -27,15 +27,15 @@ struct Saver {
     virtual void stats();
     virtual void typeInfo();
     virtual void save(Stream&);
-    void FUN_008fbbb0(Object*);
+    void hkConstraintCinfo_SetData(Object*);
 };
 Saver* FUN_0097a820(unsigned);
 // pdb: bhkConstraintManager::SaveBinary | bhkConstraintManager.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: arStream, apData
-void FUN_0097aa70(Stream& stream,Object* object) {
+void bhkConstraintManager_SaveBinary(Stream& stream,Object* object) {
     unsigned type=object->saveType();
     Saver* saver=FUN_0097a820(type);
-    saver->FUN_008fbbb0(object);
+    saver->hkConstraintCinfo_SetData(object);
     saveValue(*stream.backing,&type);
     saver->save(stream);
     saver->destroy(true);

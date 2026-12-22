@@ -83,7 +83,7 @@ struct NiD3DPixelShader;
 void __cdecl NiD3DShaderProgramFactory_RecreatePixelShader(NiD3DPixelShader*);
 struct FUN_00e898d0_shell : NiD3DPixelShader
 {
-    void FUN_00e898d0();
+    void hkConstraintCinfo_GetViewerStrings();
 };
 // ---- stand-ins for identities not defined in this unit ----
 struct FakeShader;
@@ -93,7 +93,7 @@ struct FakeRenderer
 };
 struct FUN_00e898c0_shell : NiD3DPixelShader
 {
-    void FUN_00e898c0();
+    void NiD3DVertexShader_DestroyRendererData();
 };
 
 extern "C" unsigned int DAT_011f5fc4[];

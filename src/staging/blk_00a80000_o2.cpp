@@ -59,8 +59,8 @@ struct BSFadeNode {
 extern const void* DAT_0109e984;
 // Allocates a 0xc4-byte BSFadeNode, runs Init on it, sets its vtbl to DAT_0109e984 and returns it, or returns 0 on allocation failure.
 // @fnv 0x00a877a0
-// Proposed name (inferred, medium confidence): NiScreenElements::CreateObject
-BSFadeNode* FUN_00a877a0()
+// name: inferred, medium confidence: NiScreenElements::CreateObject
+BSFadeNode* NiScreenElements_CreateObject()
 {
     BSFadeNode* node = static_cast<BSFadeNode*>(BSFadeNode::operator new(0xc4));
     if (node) {
@@ -90,14 +90,14 @@ void FUN_00a87900_class::FUN_00a87900()
 }
 
 struct FUN_00a8f060_class {
-    void FUN_00a8f060();
+    void NiPixelData_FreeData();
 };
 
 extern "C" void NiFreeAlias(void*);
 
 // @fnv 0x00a8f060
 // pdb: NiPixelData::FreeData | NiPixelData_Xenon.obj | fnv360_0822_retail, objrun_prop, medium
-void FUN_00a8f060_class::FUN_00a8f060()
+void FUN_00a8f060_class::NiPixelData_FreeData()
 {
     NiFreeAlias(*(void**)((char*)this + 0x50));
     *(int*)((char*)this + 0x5C) = 0;
@@ -174,7 +174,7 @@ struct FUN_00a8ff50 {
 };
 
 // @fnv 0x00a8ff50
-// Proposed name (inferred, medium confidence): NiScreenGeometryData::ScreenElement::ScreenElement
+// name: inferred, medium confidence: NiScreenGeometryData::ScreenElement::ScreenElement
 FUN_00a8ff50::FUN_00a8ff50()
 {
     m_p = (int)&DAT_0109f814;
@@ -206,12 +206,12 @@ void NiFree(void*);
 struct FUN_00a96460_class {
     char pad[0x54];
     void* m_0x54;
-    void FUN_00a96460(void* p);
+    void NiParticlesData_ReplaceSizes(void* p);
 };
 // @fnv 0x00a96460
 // pdb: NiParticlesData::ReplaceSizes | NiParticlesData.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: pfSizes
-void FUN_00a96460_class::FUN_00a96460(void* apPointer)
+void FUN_00a96460_class::NiParticlesData_ReplaceSizes(void* apPointer)
 {
     NiFree(m_0x54);
     m_0x54 = apPointer;
@@ -221,13 +221,13 @@ void NiFreeAlias(void*);
 
 struct FUN_00a96480_Class {
     void* m_5c;
-    void FUN_00a96480(void* p);
+    void NiParticlesData_ReplaceRotationAngles(void* p);
 };
 
 // @fnv 0x00a96480
 // pdb: NiParticlesData::ReplaceRotationAngles | NiParticlesData.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: pfRotationAngles
-void FUN_00a96480_Class::FUN_00a96480(void* p)
+void FUN_00a96480_Class::NiParticlesData_ReplaceRotationAngles(void* p)
 {
     NiFreeAlias(*(void**)((char*)this + 0x5c));
     *(void**)((char*)this + 0x5c) = p;
@@ -237,13 +237,13 @@ extern "C" void __cdecl NiFreeAlias(void*);
 
 struct FUN_00a964a0_Class {
     void* m_p;
-    void FUN_00a964a0(void* p);
+    void NiParticlesData_ReplaceTextureIndices(void* p);
 };
 
 // @fnv 0x00a964a0
 // pdb: NiParticlesData::ReplaceTextureIndices | NiParticlesData.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: pucTextureIndices
-void FUN_00a964a0_Class::FUN_00a964a0(void* apValue) {
+void FUN_00a964a0_Class::NiParticlesData_ReplaceTextureIndices(void* apValue) {
     NiFreeAlias(*(void**)((char*)this + 0x64));
     *(void**)((char*)this + 0x64) = apValue;
 }
@@ -256,7 +256,7 @@ struct BSFadeNode {
 
 // @fnv 0x00a982d0
 // pdb: NiPersistentSrcTextureRendererData::CreateObject | NiPersistentSrcTextureRendererData.obj | tesv_win, objrun, medium
-void* FUN_00a982d0()
+void* NiPersistentSrcTextureRendererData_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x94);
     if (p)
@@ -269,17 +269,17 @@ struct CloningProcess;
 struct NiBinaryExtraData;
 struct NiExtraData {
     void* p;
-    void FUN_00a7b330(void* dst, CloningProcess* cp);
+    void NiExtraData_CopyMembers(void* dst, CloningProcess* cp);
 };
 struct FUN_00a99c40_shell : public NiExtraData {
-    void FUN_00a99c40(NiBinaryExtraData* dst, CloningProcess* cp);
+    void NiIntegerExtraData_CopyMembers(NiBinaryExtraData* dst, CloningProcess* cp);
 };
 // @fnv 0x00a99c40
 // pdb: NiIntegerExtraData::CopyMembers | NiIntegerExtraData.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: pDest, kCloning
-void FUN_00a99c40_shell::FUN_00a99c40(NiBinaryExtraData* dst, CloningProcess* cp)
+void FUN_00a99c40_shell::NiIntegerExtraData_CopyMembers(NiBinaryExtraData* dst, CloningProcess* cp)
 {
-    FUN_00a7b330(dst, cp);
+    NiExtraData_CopyMembers(dst, cp);
     *(void**)((char*)dst + 0xc) = *(void**)((char*)this + 0xc);
 }
 
@@ -289,8 +289,8 @@ struct NiLODData {
     void* operator new(size_t, void* p) { return p; }
 };
 // @fnv 0x00a81fb0
-// Proposed name (inferred, medium confidence): NiSkinPartition::CreateObject
-BSFadeNode* FUN_00a81fb0()
+// name: inferred, medium confidence: NiSkinPartition::CreateObject
+BSFadeNode* NiSkinPartition_CreateObject()
 {
     BSFadeNode* p = static_cast<BSFadeNode*>(BSFadeNode::operator new(0x10));
     if (p) {
@@ -327,8 +327,8 @@ struct NiExtraDataHelper {
 };
 extern int DAT_0109fb94;
 // @fnv 0x00a91fe0
-// Proposed name (inferred, medium confidence): NiVectorExtraData::CreateObject
-void* __cdecl FUN_00a91fe0()
+// name: inferred, medium confidence: NiVectorExtraData::CreateObject
+void* __cdecl NiVectorExtraData_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x1c);
     if (p) {
@@ -369,7 +369,7 @@ extern const void* DAT_010a0a6c;
 // Allocates a 0xcc-byte NiParticleMeshes, calls Init, sets its vtable and m_flag to 1, and returns it (or null on allocation failure).
 // @fnv 0x00a98e70
 // pdb: NiParticleMeshes::CreateObject | NiParticleMeshes.obj | fnv360_0822_retail, objrun, medium
-NiParticleMeshes* __cdecl FUN_00a98e70() {
+NiParticleMeshes* __cdecl NiParticleMeshes_CreateObject() {
     NiParticleMeshes* p = (NiParticleMeshes*)BSFadeNode::operator new(0xcc);
     if (p) {
         p->Init();
@@ -388,8 +388,8 @@ extern const void* DAT_010a12cc;
 void __fastcall FUN_00a71f60(void*);
 
 // @fnv 0x00a9b330
-// Proposed name (inferred, medium confidence): NiAmbientLight::CreateObject
-void* __cdecl FUN_00a9b330()
+// name: inferred, medium confidence: NiAmbientLight::CreateObject
+void* __cdecl NiAmbientLight_CreateObject()
 {
     void* p = BSFadeNode::operator new(0xf0);
     if (p) {
@@ -527,13 +527,14 @@ void __cdecl FUN_00a9b8b0()
 }
 
 struct FUN_00a85520_class {
-    void FUN_00a85520(float* dst, float scale);
+    void NiMatrix3_OperatorMultiply(float* dst, float scale);
 };
 
 // Multiplies the nine floats starting at this by scale and writes the results to dst.
 // @fnv 0x00a85520
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMatrix3::operator* | NiSkinInstance_Win32.obj | tesv_win, hash, low
-void FUN_00a85520_class::FUN_00a85520(float* afOut, float scale)
+void FUN_00a85520_class::NiMatrix3_OperatorMultiply(float* afOut, float scale)
 {
     *afOut = *(float*)this * scale;
     afOut[1] = ((float*)this)[1] * scale;
@@ -603,8 +604,9 @@ struct FUN_00a87140_class {
     void FUN_00a87140_ctor();
 };
 // @fnv 0x00a87140
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSSegmentedTriShape::CreateObject | BSSegmentedTriShape.obj | fnv360_0822_debug, objrun_open, low
-FUN_00a87140_class* FUN_00a87140() {
+FUN_00a87140_class* BSSegmentedTriShape_CreateObject() {
     FUN_00a87140_class* p = (FUN_00a87140_class*)BSFadeNode::operator new(0xd0);
     if (p) {
         p->FUN_00a87140_ctor();
@@ -629,11 +631,12 @@ struct FUN_00a94c00_shell {
     float m_108;
     float m_10c;
     float m_110;
-    void FUN_00a94c00(NiDirectionalLight* dst, CloningProcess& cp);
+    void NiSpotLight_CopyMembers(NiDirectionalLight* dst, CloningProcess& cp);
 };
 // @fnv 0x00a94c00
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSpotLight::CopyMembers | NiSpotLight.obj | tesv_win, objrun_prop, low
-void FUN_00a94c00_shell::FUN_00a94c00(NiDirectionalLight* dst, CloningProcess& cp)
+void FUN_00a94c00_shell::NiSpotLight_CopyMembers(NiDirectionalLight* dst, CloningProcess& cp)
 {
     ((NiDirectionalLight*)this)->FUN_00a7d6a0(dst, cp);
     FUN_00a94c00_shell* d = (FUN_00a94c00_shell*)dst;
@@ -660,12 +663,12 @@ struct FUN_00a96800_shell {
     void* m_60;
     void* m_64;
     void* m_68;
-    void FUN_00a96800();
+    void NiParticlesData_Destructor();
     void DestroyGeometryData();
 };
 // @fnv 0x00a96800
 // pdb: NiParticlesData::~NiParticlesData | NiParticlesData.obj | fnv360_0822_retail, caller_sim, medium
-void FUN_00a96800_shell::FUN_00a96800()
+void FUN_00a96800_shell::NiParticlesData_Destructor()
 {
     void* pOld = m_4c;
     *(void**)this = &DAT_010a05e4;
@@ -692,12 +695,12 @@ struct FUN_00a81bd0_class {
     void* m_10;
     void* m_14;
     void* m_18;
-    void FUN_00a81bd0();
+    void NiSkinPartition_Partition_Destructor();
 };
 
 // @fnv 0x00a81bd0
 // pdb: NiSkinPartition::Partition::~Partition | NiSkinPartition.obj | fnv360_0822_retail, objrun_prop, medium
-void FUN_00a81bd0_class::FUN_00a81bd0()
+void FUN_00a81bd0_class::NiSkinPartition_Partition_Destructor()
 {
     m_iWordAt00 = &DAT_0109e470;
     NiFree(m_iWordAt04);
@@ -717,12 +720,12 @@ extern int (__stdcall* DAT_00fdf1c4)(void*);
 extern const void* vftable_NiRefObject;
 
 struct FUN_00a8f810_class {
-    void FUN_00a8f810();
+    void NiMaterial_Destructor();
 };
 
 // @f3 0x0085b870
-// Proposed name (inferred, medium confidence): NiMaterial::~NiMaterial
-void FUN_00a8f810_class::FUN_00a8f810()
+// name: inferred, medium confidence: NiMaterial::~NiMaterial
+void FUN_00a8f810_class::NiMaterial_Destructor()
 {
     *(const void**)this = &DAT_0109f73c;
     Stub* s = (Stub*)DAT_011f5e34;
@@ -738,15 +741,15 @@ void FUN_00a8f810_class::FUN_00a8f810()
 
 struct CloningProcess;
 struct NiCullingProperty {
-    void FUN_00a5d7a0(void* dst, CloningProcess& proc);
-    void FUN_00a81430(void* dst, CloningProcess& proc);
+    void NiProperty_CopyMembers(void* dst, CloningProcess& proc);
+    void NiShadeProperty_CopyMembers(void* dst, CloningProcess& proc);
 };
 // @fnv 0x00a81430
 // pdb: NiShadeProperty::CopyMembers | NiShadeProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pDest, kCloning
-void NiCullingProperty::FUN_00a81430(void* dst, CloningProcess& proc)
+void NiCullingProperty::NiShadeProperty_CopyMembers(void* dst, CloningProcess& proc)
 {
-    FUN_00a5d7a0(dst, proc);
+    NiProperty_CopyMembers(dst, proc);
     *(unsigned short*)((char*)dst + 0x18) = *(unsigned short*)((char*)this + 0x18);
 }
 
@@ -754,11 +757,11 @@ void __cdecl NiFree(void*);
 struct FUN_00a8a670_shell {
     void* m_iWordAt00;
     void* m_iWordAt04;
-    void FUN_00a8a670();
+    void NiObjectGroup_Destructor();
 };
 // @fnv 0x00a8a670
 // pdb: NiObjectGroup::~NiObjectGroup | NiObjectGroup.obj | fnv360_0822_retail, call_gap, high
-void FUN_00a8a670_shell::FUN_00a8a670()
+void FUN_00a8a670_shell::NiObjectGroup_Destructor()
 {
     NiFree(m_iWordAt04);
 }
@@ -775,12 +778,12 @@ struct SdmDerived {
     void* m_vt;
     void* m_iWordAt04;
     void* m_8;
-    void* FUN_00a8fa10(char flag);
+    void* NiTPointerMap_ScalarDeletingDestructor(char flag);
 };
 
 // @fnv 0x00a8fa10
-// Proposed name (inferred, medium confidence): NiTPointerMap::ScalarDeletingDestructor
-void* SdmDerived::FUN_00a8fa10(char flag)
+// name: inferred, medium confidence: NiTPointerMap::ScalarDeletingDestructor
+void* SdmDerived::NiTPointerMap_ScalarDeletingDestructor(char flag)
 {
     m_vt = (void*)&vftable_SdmDerived;
     ((NiTFixedStringMap_NiAVObject___*)this)->RemoveAll();
@@ -802,12 +805,12 @@ struct FUN_00a90260_class
     void* m_vft;
     void* m_iWordAt04;
 
-    void* __thiscall FUN_00a90260(int flags);
+    void* __thiscall NiTArray_ScalarDeletingDestructor(int flags);
 };
 
 // @fnv 0x00a90260
 // pdb: NiTArray<char const *,NiTMallocInterface<char const *> >::`scalar deleting destructor' | TESScriptFunctions.obj | fnv360_0822_retail, vtable, medium
-void* __thiscall FUN_00a90260_class::FUN_00a90260(int flags)
+void* __thiscall FUN_00a90260_class::NiTArray_ScalarDeletingDestructor(int flags)
 {
     void* p = m_iWordAt04;
     m_vft = DAT_0109f9a4;
@@ -821,13 +824,13 @@ void* __thiscall FUN_00a90260_class::FUN_00a90260(int flags)
 
 struct FUN_00a5a390_shell {
     void DestroyFogProperty();
-    FUN_00a5a390_shell* FUN_00a950f0(bool bDel);
+    FUN_00a5a390_shell* bhkRigidBody_ScalarDeletingDestructor(bool bDel);
 };
 void __cdecl operator delete(void* p, unsigned int);
 // Calls DestroyFogProperty, then deletes this with size 0x1c if bDel is set, and returns this.
 // @fnv 0x00a950f0
 // pdb: bhkRigidBody::`scalar deleting destructor' | TESObjectREFR.obj | fnv360_0822_retail, vtable_prefix, high
-FUN_00a5a390_shell* FUN_00a5a390_shell::FUN_00a950f0(bool bDel)
+FUN_00a5a390_shell* FUN_00a5a390_shell::bhkRigidBody_ScalarDeletingDestructor(bool bDel)
 {
     DestroyFogProperty();
     if (bDel & 1)
@@ -848,20 +851,20 @@ struct NiCullingProperty {
     float m_1c;
     NiCullingData m_20;
 
-    void FUN_00a5d7a0(void*, CloningProcess&);
-    void FUN_00a99e00(void*, CloningProcess&);
+    void NiProperty_CopyMembers(void*, CloningProcess&);
+    void NiFogProperty_CopyMembers(void*, CloningProcess&);
 };
 
-// Copies this NiCullingProperty's m_18, m_1c and m_20 into the destination after calling FUN_00a5d7a0.
+// Copies this NiCullingProperty's m_18, m_1c and m_20 into the destination after calling NiProperty_CopyMembers.
 // @fnv 0x00a99e00
 // pdb: NiFogProperty::CopyMembers | NiFogProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: pkDest, kCloning
-void NiCullingProperty::FUN_00a99e00(
+void NiCullingProperty::NiFogProperty_CopyMembers(
     void* destination, CloningProcess& cloningProcess)
 {
     NiCullingProperty* dest = static_cast<NiCullingProperty*>(destination);
 
-    FUN_00a5d7a0(destination, cloningProcess);
+    NiProperty_CopyMembers(destination, cloningProcess);
     dest->m_18 = m_18;
     dest->m_1c = m_1c;
     dest->m_20 = m_20;
@@ -901,13 +904,13 @@ struct FUN_00a80580_cls {
     SpawnedRef* m_bc;
 
     void BaseTeardown();
-    void FUN_00a80580();
+    void NiGeometry_Destructor();
 };
 
 // Releases the two SpawnedRef members via reference counting, cleans up m_sub9c, then calls BaseTeardown.
 // @fnv 0x00a80580
 // pdb: NiGeometry::~NiGeometry | NiGeometry.obj | fnv360_0822_retail, call_seq, high
-void FUN_00a80580_cls::FUN_00a80580()
+void FUN_00a80580_cls::NiGeometry_Destructor()
 {
     *(void* volatile*)&m_vptr = (void*)&DAT_0109e04c;
     SpawnedRef* first = *(SpawnedRef* volatile*)&m_b8;
@@ -983,7 +986,7 @@ float __cdecl NiFastATan2(float y, float x)
     return r;
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct S_a819e0_O {
 virtual ~S_a819e0_O() {}
@@ -1205,7 +1208,7 @@ void CloneObject::NiSkinInstance_CopyMembers(CloneObject* destination, void* pro
     }
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size) throw();
+void* __cdecl NiMemObject_OperatorNew(unsigned int size) throw();
 extern int DAT_01069b14;
 
 struct SpawnedObject
@@ -1232,7 +1235,7 @@ struct SpawnedObject
 // pdb: NiSkinInstance::CreateObject | NiSkinInstance.obj | fnv360_0822_retail, objrun + bridge(hash|objrun), high
 SpawnedObject* __cdecl NiSkinInstance_CreateObject() throw()
 {
-    SpawnedObject* p = (SpawnedObject*)FUN_00aa13e0(0x34);
+    SpawnedObject* p = (SpawnedObject*)NiMemObject_OperatorNew(0x34);
     if (p != 0)
     {
         p->InitBase();
@@ -1252,7 +1255,7 @@ SpawnedObject* __cdecl NiSkinInstance_CreateObject() throw()
     return 0;
 }
 
-// FUN_00a87790: thiscall, 10 bytes.
+// NiScreenElements_Draw: thiscall, 10 bytes.
 // Loads the vtable pointer of this, reads the function pointer stored in
 // vtable slot 0xdc and tail-jumps to it, forwarding the single stack
 // argument of this method.
@@ -1314,13 +1317,13 @@ struct FUN_00a87790_cls
     virtual void vd4();
     virtual void vd8();
     virtual void Tail(int a);
-    void FUN_00a87790(int a);
+    void NiScreenElements_Draw(int a);
 };
 
 // @fnv 0x00a87790
 // pdb: NiScreenElements::Draw | NiScreenElements.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: pkRenderer
-void FUN_00a87790_cls::FUN_00a87790(int a)
+void FUN_00a87790_cls::NiScreenElements_Draw(int a)
 {
     this->Tail(a);
 }
@@ -1350,13 +1353,13 @@ struct FUN_00a88c60_Class {
     int unk40;
     int unk44;
 
-    int __thiscall FUN_00a88c60(FUN_00a88c60_Class* other);
+    int __thiscall NiTextureTransform_OperatorNotEquals(FUN_00a88c60_Class* other);
 };
 
 // @fnv 0x00a88c60
 // pdb: NiTextureTransform::operator!= | NiTextureTransform.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: kXform
-int __thiscall FUN_00a88c60_Class::FUN_00a88c60(FUN_00a88c60_Class* other) {
+int __thiscall FUN_00a88c60_Class::NiTextureTransform_OperatorNotEquals(FUN_00a88c60_Class* other) {
     if (unk08 == other->unk08 && unk00 == other->unk00 && unk04 == other->unk04) {
         if (!unk0C.FUN_0051c330(&other->unk0C) && unk44 == other->unk44) {
             if (!unk14.FUN_0051c330(&other->unk14)) {
@@ -1620,13 +1623,13 @@ struct FUN_00a8f1c0_cls {
     SpawnedRef* m_10;
 
     void BaseTeardown();
-    void FUN_00a8f1c0();
+    void Ni2DBuffer_Destructor();
 };
 
 // Sets the vtable, releases the reference at m_10 via an interlocked decrement and deletes it at zero, then calls BaseTeardown.
 // @fnv 0x00a8f1c0
 // pdb: Ni2DBuffer::~Ni2DBuffer | Ni2DBuffer.obj | fnv360_0822_retail, objrun, high
-void FUN_00a8f1c0_cls::FUN_00a8f1c0() {
+void FUN_00a8f1c0_cls::Ni2DBuffer_Destructor() {
     *(void* volatile*)&m_vptr00 = (void*)&DAT_0109f4dc;
     SpawnedRef* p = *(SpawnedRef* volatile*)&m_10;
     if (p != 0) {
@@ -1683,25 +1686,25 @@ void __cdecl ReleaseObjectArray(void*);
 struct FUN_00a910f0_class {
     void* vft;
     void* buffer;
-    FUN_00a910f0_class* FUN_00a910f0(unsigned char flags);
+    FUN_00a910f0_class* NiTArray_ScalarDeletingDestructor_2(unsigned char flags);
 };
 struct FUN_00aa4060_class {
-    void FUN_00aa4060(void* object);
+    void MemoryManager_Deallocate(void* object);
 };
 extern FUN_00aa4060_class DAT_011f6238;
 // @fnv 0x00a910f0
 // pdb: NiTArray<TESIdleForm *,NiTMallocInterface<TESIdleForm *> >::`scalar deleting destructor' | TESIdleManager.obj | fnv360_0822_retail, vtable, medium
-FUN_00a910f0_class* FUN_00a910f0_class::FUN_00a910f0(unsigned char flags) {
+FUN_00a910f0_class* FUN_00a910f0_class::NiTArray_ScalarDeletingDestructor_2(unsigned char flags) {
     vft = &DAT_0109f9bc;
     ReleaseObjectArray(buffer);
-    if (flags & 1) DAT_011f6238.FUN_00aa4060(this);
+    if (flags & 1) DAT_011f6238.MemoryManager_Deallocate(this);
     return this;
 }
 
 namespace fnv_00a91120 {
 struct S_a91120_Alloc { void* FUN_00aa3e40(unsigned int size); };
 extern S_a91120_Alloc DAT_011f6238;
-void* __cdecl FUN_00a90290(unsigned int count);
+void* __cdecl NiTNewInterface_Allocate(unsigned int count);
 struct S_a91120_Blk {
     unsigned char* unk00;
     unsigned int unk04;
@@ -1710,7 +1713,7 @@ struct S_a91120_Blk {
     S_a91120_Blk(unsigned int n) throw() {
         unk04 = n;
         unk08 = 0;
-        if (n > 0) unk00 = (unsigned char*)FUN_00a90290(n);
+        if (n > 0) unk00 = (unsigned char*)NiTNewInterface_Allocate(n);
         else unk00 = 0;
     }
     unsigned char* GetAt(unsigned int i) {
@@ -1793,11 +1796,12 @@ struct NiObjectShell {
     unsigned int unk8c;
     NiRefObject* volatile reference;
     void FUN_00a5d3d0();
-    void FUN_00a98240();
+    void NiPersistentSrcTextureRendererData_Destructor();
 };
 // @fnv 0x00a98240
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPersistentSrcTextureRendererData::~NiPersistentSrcTextureRendererData | NiPersistentSrcTextureRendererData.obj | fnv360_0822_retail, objrun_open, low
-void NiObjectShell::FUN_00a98240() {
+void NiObjectShell::NiPersistentSrcTextureRendererData_Destructor() {
     vtable = (void*)&DAT_010a08ac;
     NiRefObject* oldReference = reference;
     if (oldReference) {
@@ -1871,7 +1875,7 @@ struct NiParticleBuffer {
     unsigned short used;
     unsigned short growth;
     unsigned short flags;
-    void __thiscall FUN_0060bef0(int);
+    void __thiscall NiTArray_SetSize(int);
 };
 struct NiParticleSubobject {
     void* first;
@@ -1885,19 +1889,19 @@ struct NiParticleObject : NiParticleBase {
     NiParticleSubobject firstMember;
     NiParticleSubobject secondMember;
 };
-extern void* __cdecl FUN_00aa13e0(unsigned int);
+extern void* __cdecl NiMemObject_OperatorNew(unsigned int);
 extern const char DAT_010a1024;
 // @fnv 0x00a9aea0
 // pdb: NiBSPNode::NiBSPNode | NiBSPNode.obj | fnv360_0822_retail, caller_sim, medium
 NiParticleObject* __cdecl CreateNiParticleObject() {
     NiParticleObject* object =
-        (NiParticleObject*)FUN_00aa13e0(0xcc);
+        (NiParticleObject*)NiMemObject_OperatorNew(0xcc);
     if (object) {
         object->FUN_00a5ecb0(0);
         object->vtable = (void*)&DAT_010a1024;
         object->firstMember.FUN_00a69940();
         object->secondMember.FUN_00a69940();
-        object->buffer.FUN_0060bef0(2);
+        object->buffer.NiTArray_SetSize(2);
         object->buffer.flags = 0;
         return object;
     }
@@ -1942,7 +1946,7 @@ RefCountedPair* RefCountedPair::Assign(const RefCountedPair* other)
 
 namespace fnv_00a9fda0 {
 struct FUN_00a9fda0_holder {
-    void FUN_00aa4060(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 
 struct FUN_00a9fda0_pair {
@@ -1973,7 +1977,7 @@ void DestroyPairArrays()
                 }
             } while (--i >= 0);
         }
-        DAT_011f6238.FUN_00aa4060((void*)((char*)arr - 4));
+        DAT_011f6238.MemoryManager_Deallocate((void*)((char*)arr - 4));
     }
     FUN_00a9fda0_pair* arr2 = DAT_011f6024;
     DAT_011f602c = 0;
@@ -1989,7 +1993,7 @@ void DestroyPairArrays()
                 }
             } while (--i >= 0);
         }
-        DAT_011f6238.FUN_00aa4060((void*)((char*)arr2 - 4));
+        DAT_011f6238.MemoryManager_Deallocate((void*)((char*)arr2 - 4));
     }
     DAT_011f6024 = 0;
 }
@@ -2485,13 +2489,13 @@ struct FNVObj {
     const void* vft;
     unsigned int references;
     ReferenceHandle handle;
-    FNVObj* FUN_00a8fe70(const ReferenceHandle& src);
+    FNVObj* NiMaterialLibrary_Constructor(const ReferenceHandle& src);
 };
 // Initializes the object's vtable and reference count, copies src into handle, and appends this to the global object array, growing it if full.
 // @fnv 0x00a8fe70
 // pdb: NiMaterialLibrary::NiMaterialLibrary | NiMaterialLibrary.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: kName
-FNVObj* FNVObj::FUN_00a8fe70(const ReferenceHandle& src) {
+FNVObj* FNVObj::NiMaterialLibrary_Constructor(const ReferenceHandle& src) {
     vft = &vftable_NiRefObject;
     references = 0;
     InterlockedIncrement(&DAT_011f4400);
@@ -2629,15 +2633,16 @@ public:
     __forceinline NiDepthStencilBufferA9F() throw() {}
     virtual ~NiDepthStencilBufferA9F() throw();
 
-    static NiDepthStencilBufferA9F* FUN_00a9ff60(unsigned int uiWidth, unsigned int uiHeight,
+    static NiDepthStencilBufferA9F* Ni2DBuffer_Create(unsigned int uiWidth, unsigned int uiHeight,
         RendererDataA9F* pkRendererData);
 };
 
 // Allocates a NiDepthStencilBufferA9F, stores the width, height and renderer data, and returns it.
 // @fnv 0x00a9ff60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: Ni2DBuffer::Create | Ni2DBuffer.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: NiDepthStencilBuffer::Create)
 // pdb params: uiWidth, uiHeight, pkData
-NiDepthStencilBufferA9F* NiDepthStencilBufferA9F::FUN_00a9ff60(unsigned int uiWidth, unsigned int uiHeight,
+NiDepthStencilBufferA9F* NiDepthStencilBufferA9F::Ni2DBuffer_Create(unsigned int uiWidth, unsigned int uiHeight,
     RendererDataA9F* pkRendererData)
 {
     NiDepthStencilBufferA9F* pkBuffer = new NiDepthStencilBufferA9F;
@@ -2880,20 +2885,20 @@ void RleDecoder::Decode(NiBinaryStream& stream,unsigned char* dest,unsigned int 
 void __stdcall FUN_00a85510(int, int, int, int, int, int, int, int) {
 }
 
-extern "C" void __cdecl FUN_00a71d10();
+extern "C" void __cdecl Actor_GetSaveSize();
 
 // @fnv 0x00a877e0
 // pdb: Character::GetSaveSize | Character.obj | fnv360_0822_retail, vtable_prefix, medium
 // pdb params: aiFlags
-void __cdecl FUN_00a877e0()
+void __cdecl Character_GetSaveSize()
 {
-    FUN_00a71d10();
+    Actor_GetSaveSize();
 }
 
 extern "C" void __cdecl ReadGroup();
 // @fnv 0x00a88a40
 // pdb: QueuedModel::GenerateKey | ModelLoader.obj | fnv360_0822_retail, vtable, medium
-void __cdecl FUN_00a88a40()
+void __cdecl QueuedModel_GenerateKey()
 {
     ReadGroup();
 }
@@ -3123,7 +3128,7 @@ struct FUN_00a88970_v { void* m_pvVtbl; float x, y, z; };
 // @fnv 0x00a88970
 // pdb: NiQuaternion::Exp | NiQuaternion_Xenon.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: q
-FUN_00a88970_q FUN_00a88970(const FUN_00a88970_v& v)
+FUN_00a88970_q NiQuaternion_Exp(const FUN_00a88970_v& v)
 {
     float fScaleMultiplier = v.x * v.x + v.y * v.y + v.z * v.z;
     fScaleMultiplier = sqrt(fScaleMultiplier);
@@ -3303,14 +3308,14 @@ public:
     unsigned short unk08;
     unsigned short m_0a;
     unsigned short m_0c;
-    void FUN_00a9ba90(unsigned int idx, NiRefStubB5542** a2);
+    void NiTArray_SetAt(unsigned int idx, NiRefStubB5542** a2);
 };
 
 // Sets the NiRefStub at idx, updating m_0a/m_0c and swapping the reference with ref-counted destroy/increment.
 // @fnv 0x00a9ba90
 // pdb: NiTArray<NiPointer<NiScreenTexture>,NiTNewInterface<NiPointer<NiScreenTexture> > >::SetAt | NiOldScreenSpace.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: uiIndex, element
-void FUN_00a9ba90_cls::FUN_00a9ba90(unsigned int idx, NiRefStubB5542** apRefStub) {
+void FUN_00a9ba90_cls::NiTArray_SetAt(unsigned int idx, NiRefStubB5542** apRefStub) {
     static StaticKeyB5542 key(0);
     if (idx >= m_0a) {
         m_0a = (unsigned short)(idx + 1);
@@ -3643,7 +3648,7 @@ struct SkinInstance {
     void* partition;
     SkinObject* root;
     SkinObject** bones;
-    void FUN_00a855f0(const NiPoint3* positions, const NiPoint3* normals,
+    void NiSkinInstance_Deform(const NiPoint3* positions, const NiPoint3* normals,
         unsigned int count, NiPoint3* dstPos, NiPoint3* dstNorm,
         NiPoint3* dstTan, NiPoint3* dstBin, unsigned int stride) const;
 };
@@ -3652,8 +3657,9 @@ void* __cdecl _fnv_zlib_memset(void*, int, unsigned int);
 void __cdecl NormalizePoints(NiPoint3*, unsigned int, unsigned int);
 // Applies per-bone weighted transforms to positions, normals, tangents and binormals, accumulating results into the destination arrays.
 // @fnv 0x00a855f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSkinInstance::Deform | NiSkinInstance_Win32.obj | tesv_win, caller_sim, low
-void SkinInstance::FUN_00a855f0(const NiPoint3* positions, const NiPoint3* normals,
+void SkinInstance::NiSkinInstance_Deform(const NiPoint3* positions, const NiPoint3* normals,
     unsigned int count, NiPoint3* dstPos, NiPoint3* dstNorm,
     NiPoint3* dstTan, NiPoint3* dstBin, unsigned int stride) const
 {

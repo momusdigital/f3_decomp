@@ -44,13 +44,13 @@ struct TCBKeyS
 };
 bool FindKeyIndex(float t, TCBKeyS* keys, unsigned int count, unsigned int* idx, unsigned int stride);
 Vec3R GetKeyPosAtTime(float t, TCBKeyS* keys, int type, unsigned int count, unsigned int stride);
-void FUN_00a420e0(float p0, float t0, float* tan0, float p1, float t1, float* tan1, float t, float p, float* a,
+void NiInterpScalar_AdjustBezier(float p0, float t0, float* tan0, float p1, float t1, float* tan1, float t, float p, float* a,
                   float* b);
 void ComputeTCBKeyTangents(TCBKeyS* keys, unsigned int count, unsigned int stride);
 void __cdecl IsLightEqual();
-void __cdecl FUN_00a2af70();
+void __cdecl NiTCBPosKey_Interpolate();
 void __cdecl ComputeInterpolatedPosition();
-void __cdecl FUN_00a2b130();
+void __cdecl NiTCBPosKey_InterpolateD2();
 void __cdecl NiTCBPosKey_Insert();
 typedef int(__stdcall* FnInterlockedDecrement)(void*);
 struct NiStream
@@ -59,7 +59,7 @@ struct NiStream
 };
 void BezKeyEqual();
 void EvaluateCubicKey();
-void FUN_00a27d60();
+void NiBezPosKey_InterpolateD1();
 struct Helper
 {
     unsigned int a;
@@ -115,7 +115,7 @@ struct BezFloatKey
         g_memoryManager.Deallocate(p);
     }
 };
-void FUN_00a420e0(float p0, float t0, float* tan0, float p1, float t1, float* tan1, float t, float p, float* a,
+void NiInterpScalar_AdjustBezier(float p0, float t0, float* tan0, float p1, float t1, float* tan1, float t, float p, float* a,
                   float* b);
 class A27250Heap
 {
@@ -417,7 +417,7 @@ struct A27C80CubicKey
 void EvaluateCubicKey(float fTime, const A27C80CubicKey& kKey, unsigned int uiUnused, A27C80Point3& kResult);
 extern double DAT_01021928;
 extern double DAT_01011590;
-void __cdecl FUN_00a27d60(float t, TCBKeyS* key, unsigned int type, Vec3S* result);
+void __cdecl NiBezPosKey_InterpolateD1(float t, TCBKeyS* key, unsigned int type, Vec3S* result);
 class A281E0Heap
 {
   public:
@@ -482,7 +482,7 @@ struct A28260Key
 };
 void __cdecl ApplyAnimToTarget(NiStream& kStream, A28260Key* pkKey);
 void __cdecl NiAnimationKey_SaveBinary(void* a, void* b);
-void __cdecl FUN_00a28720(void* a, void* b);
+void __cdecl NiRotKey_SaveBinary(void* a, void* b);
 struct FUN_00a289b0_Vec4
 {
     unsigned int a, b, c, d;
@@ -492,7 +492,7 @@ FUN_00a289b0_Vec4* __cdecl SampleKeyedVec4(FUN_00a289b0_Vec4* out, float t, char
 struct Sub_a28
 {
     int unk00;
-    bool FUN_00a92660(Sub_a28* other);
+    bool NiColorA_OperatorEquals(Sub_a28* other);
 };
 struct Obj_a28
 {
@@ -526,14 +526,14 @@ struct FNVAnim
     float f00;
     FNVKey keys[64];
 };
-extern void __cdecl FUN_00a28ab0(FNVAnim* obj, unsigned int count, unsigned int flag);
+extern void __cdecl NiRotKey_FillDerivedVals(FNVAnim* obj, unsigned int count, unsigned int flag);
 void __cdecl NiBezRotKey_FillDerivedVals(FNVAnim* obj, unsigned int count, unsigned int flag);
 // The game class NiBound - a 16-byte bound (three position floats and a radius).
 class NiBound
 {
   public:
     float x, y, z, r;
-    bool FUN_00a92660(const NiBound& other);
+    bool NiColorA_OperatorEquals(const NiBound& other);
 };
 // UHelper layout as read off the image: a float at +0, then two 16-byte
 // NiBound sub-objects at +4 and at +0x14.
@@ -1117,7 +1117,7 @@ static __forceinline S_00a2af70_V Add(const S_00a2af70_V& a, const S_00a2af70_V&
     r.z = a.z + b.z;
     return r;
 }
-void __cdecl FUN_00a2af70(float t, S_00a2af70_P* p, int unused, S_00a2af70_V* out);
+void __cdecl NiTCBPosKey_Interpolate(float t, S_00a2af70_P* p, int unused, S_00a2af70_V* out);
 struct S_00a2b050_V3
 {
     float x, y, z;
@@ -1184,7 +1184,7 @@ struct Vector3
         return sum;
     }
 };
-void __cdecl FUN_00a2b130(float amount, const float* transform, unsigned int unused, Vector3* result);
+void __cdecl NiTCBPosKey_InterpolateD2(float amount, const float* transform, unsigned int unused, Vector3* result);
 struct NiBinaryStreamStandIn
 {
     virtual void v00();
@@ -1450,8 +1450,8 @@ struct Quad64
     int unk3C;
     void ComputeTangents(void* a, void* b);
 };
-void __cdecl FUN_00a28ab0(void* a, unsigned int count, void* c);
-void __cdecl FUN_00a2c130(Quad64* base, unsigned int count, void* c);
+void __cdecl NiRotKey_FillDerivedVals(void* a, unsigned int count, void* c);
+void __cdecl NiTCBRotKey_FillDerivedVals(Quad64* base, unsigned int count, void* c);
 struct S_a2c300_Istr
 {
     int unk0;
@@ -1777,7 +1777,7 @@ struct S_a2c390_Stream
     int unk24c;
     S_a2c390_Istr* unk250;
 };
-void __cdecl FUN_00a28720(S_a2c390_Stream* s, void* obj);
+void __cdecl NiRotKey_SaveBinary(S_a2c390_Stream* s, void* obj);
 inline void S_a2c390_BinLoad(S_a2c390_Istr* i, void* dst, unsigned bytes)
 {
     unsigned comp = bytes;
@@ -1817,7 +1817,7 @@ void __cdecl FUN_00a2c6a0(Key* k, float a, float b, float c, float d)
     k->a = a * c;
     k->b = b * d;
 }
-void __cdecl FUN_00a2c7a0(Key* keys, unsigned int count);
+void __cdecl NiTCBFloatKey_FillDerivedVals(Key* keys, unsigned int count);
 typedef int(__cdecl* S_00a2c9d0_ReadFn)(void* stream, void* buffer, unsigned int size, unsigned int* pCount,
                                         unsigned int count);
 struct S_00a2c9d0_Stream
@@ -2279,7 +2279,7 @@ struct A2ABC0Key
     A2ABC0Key();
     ~A2ABC0Key()
     {}
-    void FUN_00a29640(A2ABC0Stream* s);
+    void NiColorKey_LoadBinary(A2ABC0Stream* s);
     static void* operator new[](unsigned int aSize)
     {
         return DAT_011f6238.Allocate(aSize);
@@ -2295,7 +2295,7 @@ void* FUN_00a2abc0(A2ABC0Stream* s, unsigned int count)
 {
     A2ABC0Key* p = new A2ABC0Key[count];
     for (unsigned int i = 0; i < count; i++)
-        p[i].FUN_00a29640(s);
+        p[i].NiColorKey_LoadBinary(s);
     return p;
 }
 
@@ -2317,9 +2317,10 @@ struct BoolKeyS
 bool GenInterpBool(float t, BoolKeyS* keys, int type, unsigned int count, unsigned int stride);
 
 // @fnv 0x00a2ccd0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiStepBoolKey::Insert | NiStepBoolKey.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: fTime, pkKeys, uiNumKeys
-bool FUN_00a2ccd0(float fTime, BoolKeyS*& pkKeys, unsigned int& uiNumKeys)
+bool NiStepBoolKey_Insert(float fTime, BoolKeyS*& pkKeys, unsigned int& uiNumKeys)
 {
     unsigned int uiIndex;
     BoolKeyS* pkOldKeys = pkKeys;
@@ -2367,8 +2368,9 @@ struct A28F00Elem
 };
 
 // @fnv 0x00a28f00
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBezRotKey::CreateArray | NiBezRotKey.obj | tesv_win, objrun_open, low
-A28F00Elem* __cdecl FUN_00a28f00(unsigned int ItemUpdateArray)
+A28F00Elem* __cdecl NiBezRotKey_CreateArray(unsigned int ItemUpdateArray)
 {
     return new A28F00Elem[ItemUpdateArray];
 }
@@ -2415,8 +2417,9 @@ struct TCBRotKeyS
 };
 typedef TCBRotKeyS RotKeyS;
 // @fnv 0x00a28f50
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBezRotKey::Insert | NiBezRotKey.obj | tesv_win, caller_sim, low
-bool FUN_00a28f50(float t, RotKeyS*& pkKeys, unsigned int& uiNumKeys)
+bool NiBezRotKey_Insert(float t, RotKeyS*& pkKeys, unsigned int& uiNumKeys)
 {
     TCBRotKeyS* pkOld = (TCBRotKeyS*)pkKeys;
     unsigned int uiInsertAt;
@@ -2455,7 +2458,7 @@ struct A290A0Key
     int unk20;
     A290A0Key();
     ~A290A0Key();
-    void __thiscall FUN_00a29640(A290A0Stream* pkStream);
+    void __thiscall NiColorKey_LoadBinary(A290A0Stream* pkStream);
     static void* operator new[](unsigned int uiSize)
     {
         return DAT_011f6238.Allocate(uiSize);
@@ -2463,13 +2466,14 @@ struct A290A0Key
 };
 
 // @fnv 0x00a290a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBezRotKey::CreateFromStream | NiBezRotKey.obj | tesv_win, objrun_open, low
-A290A0Key* __cdecl FUN_00a290a0(A290A0Stream* pkStream, unsigned int ItemUpdateArray)
+A290A0Key* __cdecl NiBezRotKey_CreateFromStream(A290A0Stream* pkStream, unsigned int ItemUpdateArray)
 {
     A290A0Key* pkKeys = new A290A0Key[ItemUpdateArray];
     for (unsigned int i = 0; i < ItemUpdateArray; i++)
     {
-        pkKeys[i].FUN_00a29640(pkStream);
+        pkKeys[i].NiColorKey_LoadBinary(pkStream);
     }
     return pkKeys;
 }
@@ -2500,8 +2504,8 @@ void NiColorKey_GenInterpDefault(RotKeyQuat* pkResult, float fTime, TimedRotatio
                   unsigned int uiKeySize);
 
 // @fnv 0x00a2a390
-// Proposed name (inferred, low confidence): NiLinColorKey::Insert
-bool FUN_00a2a390(float fTime, TimedRotationKey*& pkKeys, unsigned int& uiNumKeys)
+// name: inferred, medium confidence (two separate readings agree): NiLinColorKey::Insert
+bool NiLinColorKey_Insert(float fTime, TimedRotationKey*& pkKeys, unsigned int& uiNumKeys)
 {
     TimedRotationKey* pkOld = pkKeys;
     unsigned int uiIndex;
@@ -2551,11 +2555,11 @@ struct ColorKey
 };
 ColorKeyValue* __cdecl SampleKeyedVec4(ColorKeyValue* pkOut, float fTime, ColorKey* pkKeys, int iType,
                                        unsigned int ItemUpdateArray, unsigned char ucStride);
-void __cdecl FUN_00a28ab0(ColorKey* pkKeys, unsigned int ItemUpdateArray, unsigned int uiStride);
+void __cdecl NiRotKey_FillDerivedVals(ColorKey* pkKeys, unsigned int ItemUpdateArray, unsigned int uiStride);
 
 // @fnv 0x00a2ac30
-// Proposed name (inferred, medium confidence): NiLinRotKey::Insert
-bool FUN_00a2ac30(float fTime, ColorKey** ppkKeys, unsigned int* puiNumKeys)
+// name: inferred, medium confidence: NiLinRotKey::Insert
+bool NiLinRotKey_Insert(float fTime, ColorKey** ppkKeys, unsigned int* puiNumKeys)
 {
     ColorKey* pkKeys = *ppkKeys;
     unsigned int uiIndex;
@@ -2573,7 +2577,7 @@ bool FUN_00a2ac30(float fTime, ColorKey** ppkKeys, unsigned int* puiNumKeys)
         ++*puiNumKeys;
         delete[] pkKeys;
         *ppkKeys = pkNew;
-        FUN_00a28ab0(pkNew, *puiNumKeys, sizeof(ColorKey));
+        NiRotKey_FillDerivedVals(pkNew, *puiNumKeys, sizeof(ColorKey));
         return true;
     }
     return false;
@@ -2609,11 +2613,11 @@ struct FUN_00a2bdb0
     }
 };
 QuatA __cdecl SampleKeyedVec4(float, FUN_00a2bdb0*, int, unsigned, unsigned);
-void __cdecl FUN_00a2c130(FUN_00a2bdb0*, unsigned, unsigned);
+void __cdecl NiTCBRotKey_FillDerivedVals(FUN_00a2bdb0*, unsigned, unsigned);
 // @fnv 0x00a2c1b0
 // pdb: NiTCBRotKey::Insert | NiTCBRotKey.obj | fnv360_0822_retail, objrun, medium
 // pdb params: fTime, pkKeys, uiNumKeys
-bool __cdecl FUN_00a2c1b0(float time, FUN_00a2bdb0** keys, unsigned* count)
+bool __cdecl NiTCBRotKey_Insert(float time, FUN_00a2bdb0** keys, unsigned* count)
 {
     FUN_00a2bdb0* oldKeys = *keys;
     unsigned index;
@@ -2631,7 +2635,7 @@ bool __cdecl FUN_00a2c1b0(float time, FUN_00a2bdb0** keys, unsigned* count)
         ++*count;
         delete[] oldKeys;
         *keys = newKeys;
-        FUN_00a2c130(newKeys, *count, 64);
+        NiTCBRotKey_FillDerivedVals(newKeys, *count, 64);
         return true;
     }
     return false;
@@ -2662,8 +2666,9 @@ struct FUN_00a2bdb0
 };
 
 // @fnv 0x00a2c420
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTCBRotKey::CreateFromStream | NiTCBRotKey.obj | tesv_win, caller_sim, low
-FUN_00a2bdb0* __cdecl FUN_00a2c420(S_a2c300_Stream* s, unsigned int count)
+FUN_00a2bdb0* __cdecl NiTCBRotKey_CreateFromStream(S_a2c300_Stream* s, unsigned int count)
 {
     FUN_00a2bdb0* arr = new FUN_00a2bdb0[count];
     for (unsigned int i = 0; i < count; i++)
@@ -2688,7 +2693,7 @@ struct ScalarKeyA2
 };
 bool FindKeyIndex(float, ScalarKeyA2*, unsigned int, unsigned int*, unsigned int);
 float GetValueAtTime(float, ScalarKeyA2*, int, unsigned int, unsigned int);
-void FUN_00a2c7a0(ScalarKeyA2*, unsigned int, unsigned int);
+void NiTCBFloatKey_FillDerivedVals(ScalarKeyA2*, unsigned int, unsigned int);
 // @fnv 0x00a2c890
 // pdb: NiTCBFloatKey::Insert | NiTCBFloatKey.obj | fnv360_0721_beta, objopen_prop + bridge(caller_sim|objopen_prop) + skyrim(caller_sim), high
 bool NiTCBFloatKey_Insert(float time, ScalarKeyA2** keys, unsigned int* count)
@@ -2709,7 +2714,7 @@ bool NiTCBFloatKey_Insert(float time, ScalarKeyA2** keys, unsigned int* count)
         ++*count;
         delete[] old;
         *keys = result;
-        FUN_00a2c7a0(result, *count, 28);
+        NiTCBFloatKey_FillDerivedVals(result, *count, 28);
         return true;
     }
     return false;
@@ -2726,7 +2731,7 @@ struct A2CF60Elem
     A2CF60Elem();
     ~A2CF60Elem()
     {}
-    void FUN_00a29640(void* apStream);
+    void NiColorKey_LoadBinary(void* apStream);
 
     static void* operator new[](unsigned int auiSize)
     {
@@ -2775,8 +2780,8 @@ struct QuatKey
 QuatR NiColorKey_GenInterpDefault(float t, QuatKey* keys, int type, unsigned int count, unsigned int stride);
 
 // @fnv 0x00a2d000
-// Proposed name (inferred, low confidence): NiStepColorKey::Insert
-bool FUN_00a2d000(float t, QuatKey** pKeys, unsigned int* pCount)
+// name: inferred, medium confidence (two separate readings agree): NiStepColorKey::Insert
+bool NiStepColorKey_Insert(float t, QuatKey** pKeys, unsigned int* pCount)
 {
     QuatKey* keys = *pKeys;
     unsigned int idx;
@@ -2831,11 +2836,11 @@ struct A2D6C0RotKey
 
 A2D6C0Quaternion __cdecl SampleKeyedVec4(float fTime, A2D6C0RotKey* pkKeys, int eType, unsigned int uiNumKeys,
                                          unsigned int uiKeySize);
-void __cdecl FUN_00a28ab0(A2D6C0RotKey* pkKeys, unsigned int uiNumKeys, unsigned int uiKeySize);
+void __cdecl NiRotKey_FillDerivedVals(A2D6C0RotKey* pkKeys, unsigned int uiNumKeys, unsigned int uiKeySize);
 
 // @fnv 0x00a2d6c0
-// Proposed name (inferred, medium confidence): NiStepRotKey::Insert
-bool __cdecl FUN_00a2d6c0(float fTime, A2D6C0RotKey*& pkKeys, unsigned int& uiNumKeys)
+// name: inferred, medium confidence: NiStepRotKey::Insert
+bool __cdecl NiStepRotKey_Insert(float fTime, A2D6C0RotKey*& pkKeys, unsigned int& uiNumKeys)
 {
     A2D6C0RotKey* pkOld = pkKeys;
     unsigned int uiInsert;
@@ -2853,7 +2858,7 @@ bool __cdecl FUN_00a2d6c0(float fTime, A2D6C0RotKey*& pkKeys, unsigned int& uiNu
         uiNumKeys++;
         delete[] pkOld;
         pkKeys = pkNew;
-        FUN_00a28ab0(pkNew, uiNumKeys, sizeof(A2D6C0RotKey));
+        NiRotKey_FillDerivedVals(pkNew, uiNumKeys, sizeof(A2D6C0RotKey));
         return true;
     }
     return false;
@@ -2911,7 +2916,7 @@ template <class T> class NiTObjectArrayE2E7
     {
         return m_pBase[uiIndex];
     }
-    __declspec(noalias) T FUN_00a47540(unsigned int uiIndex);  // RemoveAtAndFill
+    __declspec(noalias) T NiTMapBase_RemoveAt(unsigned int uiIndex);  // RemoveAtAndFill
 };
 
 template <class T> class NiTPrimitiveSetE2E7
@@ -3003,20 +3008,20 @@ class SeqMgrE2E7
     NiTPrimitiveSetE2E7<SeqE2E7*> m_kPlayingSequences;
     NiTMapE2E7<const char*, SeqE2E7*> m_kPointerMap;
 
-    void FUN_00a2e7d0(SeqE2E7* pkSequence, NiPointer<SeqE2E7>& spOut);
+    void NiControllerManager_RemoveSequence(SeqE2E7* pkSequence, NiPointer<SeqE2E7>& spOut);
 };
 
 // @fnv 0x00a2e7d0
 // pdb: NiControllerManager::RemoveSequence | NiControllerManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pkSequence, aspControllerSequence
-void SeqMgrE2E7::FUN_00a2e7d0(SeqE2E7* pkSequence, NiPointer<SeqE2E7>& spOut)
+void SeqMgrE2E7::NiControllerManager_RemoveSequence(SeqE2E7* pkSequence, NiPointer<SeqE2E7>& spOut)
 {
     for (unsigned int ui = 0; ui < m_kSequences.GetSize(); ui++)
     {
         NiPointer<SeqE2E7> pListSequence = m_kSequences.GetAt(ui);
         if (pListSequence == pkSequence)
         {
-            m_kSequences.FUN_00a47540(ui);
+            m_kSequences.NiTMapBase_RemoveAt(ui);
 
             NiTMapIteratorE2E7 kIter = m_kPointerMap.GetFirstPos();
             while (kIter)

@@ -4,6 +4,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x007c9760
+// name: medium confidence, the symbol link and a separate reading agree
 template <class T, class Allocator>
 inline unsigned int NiTArray<T, Allocator>::GetSize()
 {
@@ -157,7 +158,7 @@ FNV_ALIGN(16) class hkVector4
         w = v.w;
     }
 
-    void FUN_008d2970(const class hkTransform& aTransform, const hkVector4& aVec);
+    void hkVector4_setTransformedInversePos(const class hkTransform& aTransform, const hkVector4& aVec);
 };
 
 FNV_ALIGN(16) class hkQuaternion
@@ -212,7 +213,7 @@ class hkTransform
     void hkTransform_setMul(const hkTransform& a, const hkTransform& b);
 };
 
-void __cdecl FUN_004e5e40(hkTransform& aOut, const NiTransform& aIn);
+void __cdecl NI2HK_3(hkTransform& aOut, const NiTransform& aIn);
 
 struct hkpShapeRayCastInput
 {
@@ -545,7 +546,7 @@ class bhkCollisionObject : public NiObject
     }
 };
 
-bhkCollisionObject* __cdecl FUN_00424fe0(NiAVObject* apObject);
+bhkCollisionObject* __cdecl bhkCollisionObject_GetbhkCollisionObject(NiAVObject* apObject);
 
 class bhkBlendCollisionObject : public bhkCollisionObject
 {
@@ -563,7 +564,7 @@ class hkpAllRayHitCollector
 {
   public:
     virtual void addRayHit(const hkpCdBody& aBody, const hkpShapeRayCastCollectorOutput& aHitInfo);
-    void FUN_008f7110();
+    void hkpAllRayHitCollector_sortHits();
 };
 
 class bhkPickData : public hkpShapeRayCastInput
@@ -595,12 +596,12 @@ class bhkPickData : public hkpShapeRayCastInput
 
 // pdb: Projectile::PickSceneGraph | Projectile.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apPickData, apObject, abIgnoreHead, abSort
-bool __cdecl FUN_007c9760(bhkPickData* apPickData, NiAVObject* apObject, bool abIgnoreWeapon, bool abSortHits)
+bool __cdecl Projectile_PickSceneGraph(bhkPickData* apPickData, NiAVObject* apObject, bool abIgnoreWeapon, bool abSortHits)
 {
     bool bHit = false;
     if (apObject)
     {
-        bhkCollisionObject* pColObj = FUN_00424fe0(apObject);
+        bhkCollisionObject* pColObj = bhkCollisionObject_GetbhkCollisionObject(apObject);
         if (pColObj)
         {
             bhkRigidBody* pRigidBody = pColObj->GetRigidBody();
@@ -627,7 +628,7 @@ bool __cdecl FUN_007c9760(bhkPickData* apPickData, NiAVObject* apObject, bool ab
                     bhkBlendCollisionObject* pBlendObj = (bhkBlendCollisionObject*)pColObj;
                     if (!pRigidBody->FUN_00726810() || pBlendObj->QHeirGain() == 1.0f)
                     {
-                        FUN_004e5e40(kTransform, apObject->GetWorldTransform());
+                        NI2HK_3(kTransform, apObject->GetWorldTransform());
                         if (FUN_00424d20(&DAT_010f33b4, pRigidBody))
                         {
                             bhkRigidBodyT* pRigidBodyT = (bhkRigidBodyT*)pRigidBody;
@@ -649,8 +650,8 @@ bool __cdecl FUN_007c9760(bhkPickData* apPickData, NiAVObject* apObject, bool ab
 
                 hkpShapeRayCastInput kRayInput;
                 hkpShapeRayCastOutput kRayOutput;
-                kRayInput.m_from.FUN_008d2970(kTransform, apPickData->GethkFrom());
-                kRayInput.m_to.FUN_008d2970(kTransform, apPickData->FUN_00434430());
+                kRayInput.m_from.hkVector4_setTransformedInversePos(kTransform, apPickData->GethkFrom());
+                kRayInput.m_to.hkVector4_setTransformedInversePos(kTransform, apPickData->FUN_00434430());
                 (**pShape)->castRay(kRayInput, kRayOutput);
                 if (kRayOutput.FUN_005740c0())
                 {
@@ -666,14 +667,14 @@ bool __cdecl FUN_007c9760(bhkPickData* apPickData, NiAVObject* apObject, bool ab
             for (unsigned int i = 0; i < pNode->GetArrayCount(); i++)
             {
                 NiAVObject* pChild = pNode->GetAt(i);
-                bHit |= FUN_007c9760(apPickData, pChild, abIgnoreWeapon, false);
+                bHit |= Projectile_PickSceneGraph(apPickData, pChild, abIgnoreWeapon, false);
             }
         }
     }
 
     if (abSortHits)
     {
-        apPickData->GetAllCollector()->FUN_008f7110();
+        apPickData->GetAllCollector()->hkpAllRayHitCollector_sortHits();
     }
 
     return bHit;
@@ -773,7 +774,7 @@ extern World* DAT_01071564;
 
 struct WorldReference
 {
-    World* FUN_00410f00();
+    World* ExtraDataList_GetbhkWorld();
 };
 
 struct Middle
@@ -785,11 +786,11 @@ struct Middle
     __forceinline World* GetWorld()
     {
         if (flags24 & 1)
-            return world28.FUN_00410f00();
+            return world28.ExtraDataList_GetbhkWorld();
         return DAT_01071564;
     }
 
-    float FUN_004d5350();
+    float TESObjectCELL_GetWaterHeight();
 };
 
 struct ProcessTable
@@ -1132,7 +1133,7 @@ struct Process
 
 struct BaseObject
 {
-    float FUN_0076e160();
+    float BGSProjectile_GetGravity();
 };
 
 struct Target
@@ -1257,7 +1258,7 @@ struct Target
 
 
 
-    Filter* FUN_00766b00(Filter* output);
+    Filter* MobileObject_GetCollisionFilter(Filter* output);
 };
 
 struct CollisionObject
@@ -1273,7 +1274,7 @@ struct WorldObject
 
 struct Setting
 {
-    float* FUN_00401eb0();
+    float* CombatController_SetActualMoveMode();
 };
 
 void* __cdecl FUN_0089eb90(unsigned int size);
@@ -1307,8 +1308,8 @@ struct __declspec(align(16)) ControllerInfo
 
     ControllerInfo(int type);
     ~ControllerInfo();
-    void FUN_006a8d30(const Point* position);
-    void FUN_006a8f30(Shape* shape);
+    void bhkCharacterControllerCinfo_SetPosition(const Point* position);
+    void MobileObject_DeleteCurrentProcess(Shape* shape);
 };
 
 struct UpVector
@@ -1710,14 +1711,14 @@ struct Controller
     static void operator delete(void* memory) throw();
     Controller(ControllerInfo& info, Actor* actor);
 
-    void FUN_006a8f80(unsigned int enabled);
+    void bhkCharacterController_SetQuickSimulate(unsigned int enabled);
     void FUN_008e9e90(int duration, Actor* actor);
     World* FUN_00568690();
     void bhkCharacterController_SetWorld(World* world);
     Node* FUN_006a8fb0();
-    void FUN_004e94e0(Node* node);
+    void bhkCharacterController_SetNiObject(Node* node);
     void bhkCharacterController_SetPosition(const hkVector4& position);
-    void FUN_004e6580(const Point& position)
+    void bhkCharacterController_SetPosition_2(const Point& position)
     {
         hkVector4 v;
         v.x = position.x * DAT_00dbe7c0;
@@ -1725,7 +1726,7 @@ struct Controller
         v.z = position.z * DAT_00dbe7c0;
         bhkCharacterController_SetPosition(v);
     }
-    CFilter FUN_0061f4f0()
+    CFilter bhkCharacterController_GetCollisionFilter()
     {
         return object424 ? object424->GetCollisionFilterInline() : CFilter(0);
     }
@@ -1889,8 +1890,8 @@ struct Actor
 
 
 
-    Controller* FUN_00764ea0();
-    void FUN_007ca320();
+    Controller* MobileObject_GetCharController();
+    void Projectile_InitHavok();
 };
 
 extern unsigned char DAT_0107a0f2;
@@ -1900,18 +1901,18 @@ extern const float DAT_00db7260;
 extern const double DAT_00dbe7c0;
 extern const double DAT_00dd2798;
 
-void __cdecl FUN_008d78f0(Node* node, int first, int second, int third);
-void __cdecl FUN_008d7b90(Node* node, int type, int first, int second, int third);
-void __cdecl FUN_008d7960(Node* node, float value, int first, int second);
-void __cdecl FUN_008d79d0(Node* node, float value, int first, int second);
+void __cdecl bhkWorld_EnableCollision(Node* node, int first, int second, int third);
+void __cdecl bhkWorld_SetMotion_2(Node* node, int type, int first, int second, int third);
+void __cdecl bhkWorld_SetRestitution(Node* node, float value, int first, int second);
+void __cdecl bhkWorld_SetFriction(Node* node, float value, int first, int second);
 void __cdecl FUN_008d7d00(Node* node, int type, int first, int second, int third);
-void __cdecl FUN_008d7c10(Node* node, unsigned int filter, int first, int second);
-CollisionObject* __cdecl FUN_00477d90(Node* node);
+void __cdecl bhkWorld_SetGroup(Node* node, unsigned int filter, int first, int second);
+CollisionObject* __cdecl FindFirstCollisionObject(Node* node);
 void __cdecl FUN_008d7720(Node* node, int first, int second);
-void __cdecl FUN_00aeeca0(Node* node, int enabled);
+void __cdecl BSShaderUtil_RecursiveSetPropertyWireframe(Node* node, int enabled);
 
 // pdb: Projectile::InitHavok | Projectile.obj | fnv360_0822_retail, vtable, medium
-void Actor::FUN_007ca320()
+void Actor::Projectile_InitHavok()
 {
     Node* node = Get3D();
     if (!node || !process60 || process60->dead28)
@@ -1929,18 +1930,18 @@ void Actor::FUN_007ca320()
     unsigned int actorFlags = flagsc0;
     if (((unsigned char)(actorFlags >> 3)) & 1)
     {
-        FUN_008d78f0(node, 0, 1, 0);
-        FUN_008d7b90(node, 6, 1, 0, 1);
+        bhkWorld_EnableCollision(node, 0, 1, 0);
+        bhkWorld_SetMotion_2(node, 6, 1, 0, 1);
         return;
     }
 
     if (((unsigned char)(actorFlags >> 2)) & 1)
     {
-        FUN_008d7b90(Get3D(), 1, 1, 0, 1);
-        if (*DAT_00f6077c.FUN_00401eb0() != 0.0f)
-            FUN_008d7960(node, *DAT_00f6077c.FUN_00401eb0(), 1, 0);
-        if (*DAT_00f60788.FUN_00401eb0() != 0.0f)
-            FUN_008d79d0(node, *DAT_00f60788.FUN_00401eb0(), 1, 0);
+        bhkWorld_SetMotion_2(Get3D(), 1, 1, 0, 1);
+        if (*DAT_00f6077c.CombatController_SetActualMoveMode() != 0.0f)
+            bhkWorld_SetRestitution(node, *DAT_00f6077c.CombatController_SetActualMoveMode(), 1, 0);
+        if (*DAT_00f60788.CombatController_SetActualMoveMode() != 0.0f)
+            bhkWorld_SetFriction(node, *DAT_00f60788.CombatController_SetActualMoveMode(), 1, 0);
         FUN_008d7d00(node, 6, 0, 1, 0);
 
         Target* target = targetf4;
@@ -1951,16 +1952,16 @@ void Actor::FUN_007ca320()
             if (ownerIsActor)
             {
                 Filter ownerFilter;
-                FUN_008d7c10(node, owner->FUN_00766b00(&ownerFilter)->Group(), 1, 0);
+                bhkWorld_SetGroup(node, owner->MobileObject_GetCollisionFilter(&ownerFilter)->Group(), 1, 0);
             }
             else
             {
-                CollisionObject* collision = FUN_00477d90(owner->Get3D());
+                CollisionObject* collision = FindFirstCollisionObject(owner->Get3D());
                 WorldObject* object = collision ? collision->worldObject10 : 0;
                 if (object)
                 {
                     Filter ownerFilter;
-                    FUN_008d7c10(node, object->FUN_00424270(&ownerFilter)->Group(), 1, 0);
+                    bhkWorld_SetGroup(node, object->FUN_00424270(&ownerFilter)->Group(), 1, 0);
                 }
             }
         }
@@ -1968,52 +1969,52 @@ void Actor::FUN_007ca320()
         return;
     }
 
-    Controller* controller = FUN_00764ea0();
+    Controller* controller = MobileObject_GetCharController();
     if (!controller)
     {
         ControllerInfo info(1);
         info.scale8c = 1.0f;
         info.world88 = world;
         info.node80 = node;
-        info.FUN_006a8d30(GetPosition());
-        info.FUN_006a8f30(new Shape(0.1f, 1));
+        info.bhkCharacterControllerCinfo_SetPosition(GetPosition());
+        info.MobileObject_DeleteCurrentProcess(new Shape(0.1f, 1));
         info.flag95 = false;
         info.flag94 = false;
-        info.height90 = base1c->FUN_0076e160();
+        info.height90 = base1c->BGSProjectile_GetGravity();
         if (targetf4 && targetf4->IsActor())
         {
             Target* target = targetf4;
             Filter filter;
-            info.filter84 = (target->FUN_00766b00(&filter)->Group() << 16) | 6;
+            info.filter84 = (target->MobileObject_GetCollisionFilter(&filter)->Group() << 16) | 6;
         }
         info.layer9c = 6;
 
         controller = new Controller(info, this);
-        controller->FUN_006a8f80(DAT_0107a0f2);
+        controller->bhkCharacterController_SetQuickSimulate(DAT_0107a0f2);
         controller->flags294.Set(0x80000, true);
         UpVector up(DAT_00db7260, 0.0f, 0.0f, 0.0f);
         if (controller && controller->up08)
             controller->up08->hkpCharacterProxy_setLinearVelocity(up);
         process60->SetController(controller);
         controller->FUN_008e9e90(1000, this);
-        FUN_008d78f0(node, 0, 1, 0);
+        bhkWorld_EnableCollision(node, 0, 1, 0);
     }
 
     if (controller)
     {
-        controller->SetFallDistance((float)(middle->FUN_004d5350() * DAT_00dbe7c0));
+        controller->SetFallDistance((float)(middle->TESObjectCELL_GetWaterHeight() * DAT_00dbe7c0));
         World* oldWorld = controller->FUN_00568690();
         controller->bhkCharacterController_SetWorld(world);
         Node* oldNode = controller->FUN_006a8fb0();
         if (oldNode != node)
         {
-            controller->FUN_004e94e0(node);
+            controller->bhkCharacterController_SetNiObject(node);
             if (world && world->active1e)
             {
                 controller->SetState(0);
-                FUN_00aeeca0(controller->FUN_006a8fb0(), 1);
+                BSShaderUtil_RecursiveSetPropertyWireframe(controller->FUN_006a8fb0(), 1);
             }
-            FUN_008d7b90(node, 6, 1, 0, 1);
+            bhkWorld_SetMotion_2(node, 6, 1, 0, 1);
         }
 
         Point position = *GetPosition();
@@ -2026,8 +2027,8 @@ void Actor::FUN_007ca320()
 
         if (world)
         {
-            controller->FUN_004e6580(position);
-            CFilter filter = controller->FUN_0061f4f0();
+            controller->bhkCharacterController_SetPosition_2(position);
+            CFilter filter = controller->bhkCharacterController_GetCollisionFilter();
             world->HandleNode(node, 1, 0, filter.iFilter >> 16, 0);
         }
     }
@@ -2056,8 +2057,8 @@ struct S7cd730_PickData
     bool bPickFailed;              // 0xac
 
     S7cd730_PickData();            // FUN_00468f40
-    void FUN_0068daa0(const NiPoint3& arDirection);
-    NiPoint3 FUN_00437150();
+    void bhkPickData_SetFrom(const NiPoint3& arDirection);
+    NiPoint3 bhkPickData_GetTo();
 };
 
 struct S7cd730_RayHit
@@ -2139,7 +2140,7 @@ struct S7cd730_World
 
 struct S7cd730_WorldHolder
 {
-    S7cd730_World* FUN_00410f00();
+    S7cd730_World* ExtraDataList_GetbhkWorld();
 };
 
 struct S7cd730_Ref
@@ -2294,7 +2295,7 @@ struct S7cd730_ParentCell
     unsigned int uiCellFlags;      // 0x24
     S7cd730_WorldHolder kHolder;   // 0x28
 
-    float FUN_004d5350();
+    float TESObjectCELL_GetWaterHeight();
 };
 
 struct S7cd730_Player : public S7cd730_Ref
@@ -2681,8 +2682,8 @@ struct S7cd730_Player : public S7cd730_Ref
     int unk5f0;
     float fEyeHeight; // 0x5f4
 
-    float FUN_004e6d80();
-    CFilter FUN_00766b00(); // collision filter
+    float TESObjectREFR_GetScale();
+    CFilter MobileObject_GetCollisionFilter(); // collision filter
 };
 
 struct S7cd730_Self : public S7cd730_Ref
@@ -2749,8 +2750,8 @@ struct S7cd730_Self : public S7cd730_Ref
     int unk0f0;
     S7cd730_Player* pTarget; // 0xf4
 
-    n7ca320::Controller* FUN_00764ea0();
-    bool FUN_007cbc10(S7cd730_PickData* apPickData, float* apHitFraction);
+    n7ca320::Controller* MobileObject_GetCharController();
+    bool Projectile_PickAutoWater(S7cd730_PickData* apPickData, float* apHitFraction);
     bool FUN_007cd730();
 
     S7cd730_BaseForm* GetBaseForm() const
@@ -2778,14 +2779,14 @@ static inline NiPoint3 S7cd730_Sub(const NiPoint3& a, const NiPoint3& b)
 
 // Same source file as FUN_007cd730: its body is visible there, so the hit fraction passed by address does not escape
 // (that is what lets it share its slot with the earlier float temporaries).
-bool S7cd730_Self::FUN_007cbc10(S7cd730_PickData* apPickData, float* apHitFraction)
+bool S7cd730_Self::Projectile_PickAutoWater(S7cd730_PickData* apPickData, float* apHitFraction)
 {
     S7cd730_ParentCell* pCell = pParentCell;
     if (!pCell || !(pCell->uiCellFlags & 2))
         return false;
-    float fWaterHeight = pCell->FUN_004d5350();
+    float fWaterHeight = pCell->TESObjectCELL_GetWaterHeight();
     float fFromZ = (float)(apPickData->m_from.z * DAT_00db88e8);
-    NiPoint3 kHit = apPickData->FUN_00437150();
+    NiPoint3 kHit = apPickData->bhkPickData_GetTo();
     if (!(fWaterHeight < fFromZ))
         return false;
     if (!(kHit.z <= fWaterHeight))
@@ -2807,15 +2808,15 @@ bool S7cd730_Self::FUN_007cd730()
     NiPoint3 kPos = *GetPos();
     NiPoint3 kPlayerPos = *DAT_0107a104->GetPos();
     float fEyeHeight = DAT_0107a104->fEyeHeight;
-    kPlayerPos.z += DAT_0107a104->FUN_004e6d80() * fEyeHeight;
+    kPlayerPos.z += DAT_0107a104->TESObjectREFR_GetScale() * fEyeHeight;
     NiPoint3 kDirection = S7cd730_Sub(kPos, kPlayerPos);
 
-    n7ca320::Controller* pController = FUN_00764ea0();
+    n7ca320::Controller* pController = MobileObject_GetCharController();
     CFilter kFilter;
     if (pController)
-        kFilter = pController->FUN_0061f4f0();
+        kFilter = pController->bhkCharacterController_GetCollisionFilter();
     else
-        kFilter = DAT_0107a104->FUN_00766b00();
+        kFilter = DAT_0107a104->MobileObject_GetCollisionFilter();
     hkVector4 kFrom;
     kFrom.x = kPlayerPos.x * DAT_00dbe7c0;
     kFrom.y = kPlayerPos.y * DAT_00dbe7c0;
@@ -2824,7 +2825,7 @@ bool S7cd730_Self::FUN_007cd730()
     kFilter.iFilter |= 6;
     kPick.m_filterInfo = kFilter.iFilter;
     kPick.m_from = kFrom;
-    kPick.FUN_0068daa0(kDirection);
+    kPick.bhkPickData_SetFrom(kDirection);
 
     // The collector lives in a block of its own: with it at function scope the two filter temporaries above are
     // kept apart (the frame grows by 16 bytes).
@@ -2835,10 +2836,10 @@ bool S7cd730_Self::FUN_007cd730()
         kPick.pCloseCollector = 0;
 
         S7cd730_ParentCell* pCell = DAT_0107a104->pParentCell;
-        S7cd730_World* pWorld = (pCell->uiCellFlags & 1) ? pCell->kHolder.FUN_00410f00() : DAT_01071564;
+        S7cd730_World* pWorld = (pCell->uiCellFlags & 1) ? pCell->kHolder.ExtraDataList_GetbhkWorld() : DAT_01071564;
         bHit = pWorld->Pick(&kPick);
         float fHitFraction = DAT_00db9568;
-        bHit |= FUN_007cbc10(&kPick, &fHitFraction);
+        bHit |= Projectile_PickAutoWater(&kPick, &fHitFraction);
         if (bHit)
         {
             bHit = FUN_007cc540(&kPick, this, GetBaseForm(), 0, 1, fHitFraction) != 0;
@@ -3060,7 +3061,7 @@ struct S7cc540_PickData // bhkPickData
     }
 
     // to, in game units
-    void FUN_00437150(S7cc540_Point& to)
+    void bhkPickData_GetTo(S7cc540_Point& to)
     {
         if (FUN_00432d10())
         {
@@ -3074,7 +3075,7 @@ struct S7cc540_PickData // bhkPickData
         to.z = m_to.z * DAT_00db88e8;
     }
     void FUN_00469050(const S7cc540_Point& from);
-    void FUN_0068daa0(const S7cc540_Point& length);
+    void bhkPickData_SetFrom(const S7cc540_Point& length);
 };
 
 struct S7cc540_WorldObject : public bhkWorldObject
@@ -3290,7 +3291,7 @@ struct S7cc540_SoundHandle // BSSoundHandle
     int state;
 
     bool FUN_00bd0290(float x, float y, float z); // set position
-    bool FUN_00bd00c0(int flags);                 // play
+    bool BSSoundHandle_Play(int flags);                 // play
 };
 
 struct S7cc540_Listener
@@ -3317,10 +3318,10 @@ extern const S7cc540_Point DAT_00f725b0;
 extern NiRTTI DAT_010f3430;
 
 NiAVObject* __cdecl FUN_004780d0(const S7cc540_Collidable* collidable);
-S7cc540_Ref* __cdecl FUN_004e7b90(NiAVObject* node);
+S7cc540_Ref* __cdecl TESObjectREFR_FindReferenceFor3D(NiAVObject* node);
 void __cdecl Script_SetActionFlag(S7cc540_Ref* source, int* extra, unsigned int flags);
-S7cc540_ColObj* __cdecl FUN_00477d90(NiAVObject* node);
-bool __cdecl FUN_007c8ac0(S7cc540_Ref* ref, const S7cc540_Collidable* collidable, S7cc540_Projectile* projectile,
+S7cc540_ColObj* __cdecl FindFirstCollisionObject(NiAVObject* node);
+bool __cdecl Projectile_IsValidImpact(S7cc540_Ref* ref, const S7cc540_Collidable* collidable, S7cc540_Projectile* projectile,
                           S7cc540_ProjBase* base);
 
 // pdb: Projectile::ProcessTargetPick | Projectile.obj | fnv360_0822_retail, call_gap, low
@@ -3346,7 +3347,7 @@ NiAVObject* __cdecl FUN_007cc540(S7cc540_PickData* pick, S7cc540_Projectile* pro
             if (hit.m_hitFraction > maxTime)
                 continue;
             NiAVObject* node = FUN_004780d0(hit.m_rootCollidable);
-            S7cc540_Ref* ref = FUN_004e7b90(node);
+            S7cc540_Ref* ref = TESObjectREFR_FindReferenceFor3D(node);
             if (node)
             {
                 bool accept = true;
@@ -3369,7 +3370,7 @@ NiAVObject* __cdecl FUN_007cc540(S7cc540_PickData* pick, S7cc540_Projectile* pro
                     {
                         bodyPhantom = true;
                         phantomRef = ref;
-                        S7cc540_ColObj* colObj = FUN_00477d90(node);
+                        S7cc540_ColObj* colObj = FindFirstCollisionObject(node);
                         S7cc540_WorldObject* body = colObj ? colObj->worldObject : 0;
                         if (body)
                         {
@@ -3386,11 +3387,11 @@ NiAVObject* __cdecl FUN_007cc540(S7cc540_PickData* pick, S7cc540_Projectile* pro
                                 subDelta.z = 2.0 * subDelta.z;
                                 subPick.m_filterInfo = pick->m_filterInfo;
                                 subPick.FUN_00469050(subFrom);
-                                subPick.FUN_0068daa0(subDelta);
+                                subPick.bhkPickData_SetFrom(subDelta);
                                 S7cc540_Collector subHits;
                                 subPick.pAllCollector = &subHits;
                                 subPick.pCloseCollector = 0;
-                                if (FUN_007c9760((bhkPickData*)&subPick, node, false, true))
+                                if (Projectile_PickSceneGraph((bhkPickData*)&subPick, node, false, true))
                                 {
                                     if (subPick.pAllCollector->m_hits.m_size > 0)
                                     {
@@ -3402,7 +3403,7 @@ NiAVObject* __cdecl FUN_007cc540(S7cc540_PickData* pick, S7cc540_Projectile* pro
                         }
                     }
                 }
-                if (!FUN_007c8ac0(ref, hit.m_rootCollidable, projectile, base))
+                if (!Projectile_IsValidImpact(ref, hit.m_rootCollidable, projectile, base))
                     accept = false;
                 if (accept)
                 {
@@ -3460,7 +3461,7 @@ NiAVObject* __cdecl FUN_007cc540(S7cc540_PickData* pick, S7cc540_Projectile* pro
                         S7cc540_SoundHandle impactSound = DAT_011790c8->FUN_00bcfc40(
                             projectile->baseForm->sound->FileName(), soundFlags, projectile->baseForm->sound);
                         impactSound.FUN_00bd0290(hitPos.x, hitPos.y, hitPos.z);
-                        impactSound.FUN_00bd00c0(0);
+                        impactSound.BSSoundHandle_Play(0);
                     }
                 }
             }
@@ -3475,7 +3476,7 @@ NiAVObject* __cdecl FUN_007cc540(S7cc540_PickData* pick, S7cc540_Projectile* pro
                     if (phantomRef)
                         rayEnd = *phantomRef->GetPos();
                     else
-                        pick->FUN_00437150(rayEnd);
+                        pick->bhkPickData_GetTo(rayEnd);
                     S7cc540_Point from = pick->FromInGameUnits();
                     S7cc540_Point line = rayEnd - from;
                     S7cc540_Point toEar = ear - from;
@@ -3493,9 +3494,9 @@ NiAVObject* __cdecl FUN_007cc540(S7cc540_PickData* pick, S7cc540_Projectile* pro
                         // this handle that the original has and that leave no code: with only its three calls the
                         // handle is counted after the hit points and the normal, and takes the hit offset's frame slot.
                         if (passSound.FUN_00bd0290(closest.x, closest.y, closest.z) || passSound.soundID)
-                            passSound.FUN_00bd00c0(0);
+                            passSound.BSSoundHandle_Play(0);
                         else
-                            passSound.FUN_00bd00c0(0);
+                            passSound.BSSoundHandle_Play(0);
                     }
                     // Stand-in for code the original compiles away after the sound: a point whose address is taken,
                     // declared after the handle's block. Without it the handle is the last address-taken local of
@@ -3503,7 +3504,7 @@ NiAVObject* __cdecl FUN_007cc540(S7cc540_PickData* pick, S7cc540_Projectile* pro
                     if (0)
                     {
                         S7cc540_Point unusedPoint;
-                        pick->FUN_00437150(unusedPoint);
+                        pick->bhkPickData_GetTo(unusedPoint);
                     }
                 }
             }
@@ -3517,10 +3518,10 @@ struct Point {float x,y,z; Point(){} Point(const float& a,const float& b,const f
  Point operator+(const Point& b)const{float a=x+b.x;float c=y+b.y;float d=z+b.z;return Point(a,c,d);}
  Point operator-(const Point& b)const{float a=x-b.x;float c=y-b.y;float d=z-b.z;return Point(a,c,d);}
  Point operator-()const{float a=-x;float c=-y;float d=-z;return Point(a,c,d);}
- void FUN_00468d00(); void FUN_00432b70(const Point&); Point FUN_004c8dc0(float f)const{float inv=1.0f/f;return Point(x*inv,y*inv,z*inv);}
+ void FUN_00468d00(); void FUN_00432b70(const Point&); Point NiPoint3_OperatorDivide(float f)const{float inv=1.0f/f;return Point(x*inv,y*inv,z*inv);}
 };
 struct __declspec(align(16)) Vector {float x,y,z,w;};
-struct World {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;unsigned flags;int group;void* FUN_00410f00();};
+struct World {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;unsigned flags;int group;void* ExtraDataList_GetbhkWorld();};
 struct Material {
  int unk00;
  int unk04;
@@ -3547,7 +3548,7 @@ struct Material {
  int unk58;
  float factor;unsigned char unk60,id,unk62,unk63,weight;
 };
-struct MaterialMap {Material* FUN_00542a20(int);Material* FUN_00542a00(int);};
+struct MaterialMap {Material* BGSBodyPartData_GetBodyPart_2(int);Material* BGSBodyPartData_GetBodyPart(int);};
 struct Node {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;Point* position;};
 struct Shape {};
 struct ShapeRef {virtual void slot00();virtual void slot04();virtual void slot08();virtual ShapeRef* parent();int unk04,unk08,unk0c,unk10,unk14;ShapeRef* fallback;};
@@ -3776,19 +3777,19 @@ struct RefActor {
  int unk14;
  int unk18;
  RefActor* base;int unk20,unk24,unk28,unk2c,unk30,unk34,unk38;World* world;
- // Stand-in body for FUN_006fe650 (matched in another unit; its source is not in this pack). It is faithful about
+ // Stand-in body for Actor_GetWeaponPosition (matched in another unit; its source is not in this pack). It is faithful about
  // escapes only: like the real code it returns early when node() is null and otherwise copies its result out of a
  // local, so the caller's return slot is written and never passed on.
- Point FUN_006fe650(bool b){Point r,d;if(!node()){r.x=r.y=r.z=0.0f;return r;}FUN_00701790(&d,&r,b);return d;}
- void FUN_00701790(Point*,Point*,bool);int FUN_006f8e30(ShapeRef*);
+ Point Actor_GetWeaponPosition(bool b){Point r,d;if(!node()){r.x=r.y=r.z=0.0f;return r;}Actor_GetEyeVector(&d,&r,b);return d;}
+ void Actor_GetEyeVector(Point*,Point*,bool);int FUN_006f8e30(ShapeRef*);
 };
 struct Contact {void* thing;int unk04,unk08,unk0c;int material;};
 struct BodyInfo {int unk00;Point position;Point offset;int unk1c,unk20;int material;};
 struct Other {BodyInfo* FUN_007c9260(RefActor*);Point FUN_007c2840();};
-struct __declspec(align(16)) Hit {Vector position,normal;int unk20,unk24;void* body;int unk2c,unk30,unk34,unk38;void FUN_005742d0(const Hit* h){position=h->position;normal=h->normal;unk20=h->unk20;unk24=h->unk24;body=h->body;unk2c=h->unk2c;unk30=h->unk30;unk34=h->unk34;unk38=h->unk38;}};
+struct __declspec(align(16)) Hit {Vector position,normal;int unk20,unk24;void* body;int unk2c,unk30,unk34,unk38;void hkpRootCdPoint_Constructor(const Hit* h){position=h->position;normal=h->normal;unk20=h->unk20;unk24=h->unk24;body=h->body;unk2c=h->unk2c;unk30=h->unk30;unk34=h->unk34;unk38=h->unk38;}};
 struct Flag {unsigned char value;Flag(bool b):value(b){} operator bool()const{return value!=0;}};
-struct Manager {int unk00,unk04,unk08,unk0c;Hit* hits;int count;void FUN_0056c5e0(void*);void FUN_0056c470(const Point*,const Point*,float);Flag HasHits(){return count>0;}};
-extern Manager* __cdecl FUN_0056c910(int,int);
+struct Manager {int unk00,unk04,unk08,unk0c;Hit* hits;int count;void FUN_0056c5e0(void*);void HitCaster_CastShape(const Point*,const Point*,float);Flag HasHits(){return count>0;}};
+extern Manager* __cdecl HitCaster_GetInstance(int,int);
 struct Selection {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;
  Selection(){FUN_007c3640();}~Selection(){FUN_007c36a0();}void FUN_007c3640();void FUN_007c36a0();
  bool FUN_007c35b0(Material*);void FUN_007c3730(Material*,unsigned int);Material* FUN_007c3540();
@@ -3796,16 +3797,16 @@ struct Selection {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;
 struct Rigid {void* FUN_00424250();};
 extern Point DAT_0108edc8;
 extern float DAT_00dc216c,DAT_00e070e0,DAT_00f60d98,DAT_00f60d14;extern const double DAT_00db88e8;
-extern bool __cdecl FUN_005a19d0(void*);
+extern bool __cdecl ActionPoints_IsMeleeAttackAction(void*);
 extern ShapeRef* __cdecl FUN_004780d0(void*);
-extern RefActor* __cdecl FUN_004e7b90(ShapeRef*);
+extern RefActor* __cdecl TESObjectREFR_FindReferenceFor3D(ShapeRef*);
 extern int __cdecl FUN_004756f0(void*);
 inline void __cdecl FUN_00432ce0(Point* out,const Vector* v){out->x=v->x*DAT_00db88e8;out->y=v->y*DAT_00db88e8;out->z=v->z*DAT_00db88e8;}
 // FUN_00468f10 (Gamebryo point to Havok vector, scale 1/6.99904): its real body, called out of line here;
 // it reproduces 0x00468f10 byte for byte (tools/f3diff 0x00468f10:37 gives 0).
 inline Vector* __cdecl FUN_00468f10(Vector* out,const Point* in){out->x=in->x*0.1428767293691635;out->y=in->y*0.1428767293691635;out->z=in->z*0.1428767293691635;return out;}
 extern Rigid* __cdecl FUN_008f2480(Node*,const Vector*,bool);
-extern float __cdecl FUN_00583920(void*,Material*,float);
+extern float __cdecl CombatFormulas_CalcTargetedLimbDamage(void*,Material*,float);
 struct Tuning {
  int unk00;
  int unk04;
@@ -3911,9 +3912,9 @@ void Response::FUN_007c3770(Other* other){
  bool search=false;
  if(contact){
   if(contact->material!=-1){
-   if(map){selected=map->FUN_00542a20(contact->material);material=selected?selected->id:14;}
+   if(map){selected=map->BGSBodyPartData_GetBodyPart_2(contact->material);material=selected?selected->id:14;}
   }
-  else if(FUN_005a19d0(contact->thing)){
+  else if(ActionPoints_IsMeleeAttackAction(contact->thing)){
    if(FlagByte()&1)material=0;
    else search=true;
   }
@@ -3926,7 +3927,7 @@ void Response::FUN_007c3770(Other* other){
   BodyInfo* body=other->FUN_007c9260(target);
   if(body){
    material=body->material;
-   selected=map->FUN_00542a00(material);
+   selected=map->BGSBodyPartData_GetBodyPart(material);
    position=body->position;
    normal=other->FUN_007c2840();
    normal.FUN_00468d00();
@@ -3938,28 +3939,28 @@ void Response::FUN_007c3770(Other* other){
   search=true;
  }
  if(search){
-  Point origin=source->FUN_006fe650(true);
+  Point origin=source->Actor_GetWeaponPosition(true);
   Point rayEnd,rayDirection;
-  source->FUN_00701790(&rayEnd,&rayDirection,false);
+  source->Actor_GetEyeVector(&rayEnd,&rayDirection,false);
   Point copiedEnd=rayEnd;
   bool found=false;
   Selection selection;
   World* world=source->world;
   if(world){
-   Manager* manager=FUN_0056c910((void*)source!=(void*)DAT_0107a104,true);
-   manager->FUN_0056c5e0(world->flags&1?((World*)&world->group)->FUN_00410f00():DAT_01071564);
-   manager->FUN_0056c470(&copiedEnd,&rayDirection,DAT_00dc216c);
+   Manager* manager=HitCaster_GetInstance((void*)source!=(void*)DAT_0107a104,true);
+   manager->FUN_0056c5e0(world->flags&1?((World*)&world->group)->ExtraDataList_GetbhkWorld():DAT_01071564);
+   manager->HitCaster_CastShape(&copiedEnd,&rayDirection,DAT_00dc216c);
    if(manager->HasHits()){
     for(int i=0;i<manager->count;++i){
-     Hit hit;hit.FUN_005742d0(manager->hits+i);
-     ShapeRef* body=FUN_004780d0(hit.body);RefActor* actor=FUN_004e7b90(body);
+     Hit hit;hit.hkpRootCdPoint_Constructor(manager->hits+i);
+     ShapeRef* body=FUN_004780d0(hit.body);RefActor* actor=TESObjectREFR_FindReferenceFor3D(body);
      if(actor && actor==target){
       origin.x=hit.position.x*DAT_00db88e8;origin.y=hit.position.y*DAT_00db88e8;origin.z=hit.position.z*DAT_00db88e8;
       if(FUN_004756f0(hit.body)){
        if(!found){found=true;FUN_00432ce0(&position,&hit.position);normal=rayDirection;}
        //PART1
        int id; if(body->parent()) { id=target->FUN_006f8e30(body->parent()); } else { body=body->fallback; id=target->FUN_006f8e30(body); }
-       if(id!=-1 && id!=14){Material* m=map->FUN_00542a00(id);if(m && !selection.FUN_007c35b0(m))selection.FUN_007c3730(m,m->weight);}
+       if(id!=-1 && id!=14){Material* m=map->BGSBodyPartData_GetBodyPart(id);if(m && !selection.FUN_007c35b0(m))selection.FUN_007c3730(m,m->weight);}
       }
      }
     }
@@ -3968,7 +3969,7 @@ void Response::FUN_007c3770(Other* other){
   if(!found && target->node() && source->node()){
    Point* p=target->node()->position;Point targetPosition=p?*p:DAT_0108edc8;
    p=source->node()->position;Point sourcePosition=p?*p:DAT_0108edc8;
-   position=targetPosition+(source->FUN_006fe650(true)-targetPosition).FUN_004c8dc0(DAT_00e070e0);
+   position=targetPosition+(source->Actor_GetWeaponPosition(true)-targetPosition).NiPoint3_OperatorDivide(DAT_00e070e0);
    normal=targetPosition-sourcePosition;
    Vector center;FUN_00468f10(&center,&origin);Vector queryPoint;queryPoint.x=center.x;queryPoint.y=center.y;queryPoint.z=center.z;queryPoint.w=DAT_00dc216c;
    Rigid* rigid=FUN_008f2480(target->node(),&queryPoint,false);
@@ -3978,7 +3979,7 @@ void Response::FUN_007c3770(Other* other){
     if(body){
      //PART2
      int id; if(body->parent()) { id=target->FUN_006f8e30(body->parent()); } else { body=body->fallback; id=target->FUN_006f8e30(body); }
-     if(id!=-1){Material* m=map->FUN_00542a00(id);if(m&&!selection.FUN_007c35b0(m))selection.FUN_007c3730(m,m->weight);}
+     if(id!=-1){Material* m=map->BGSBodyPartData_GetBodyPart(id);if(m&&!selection.FUN_007c35b0(m))selection.FUN_007c3730(m,m->weight);}
     }
    }
   }
@@ -3987,7 +3988,7 @@ void Response::FUN_007c3770(Other* other){
   }
  }
  if(material==14){float value=impulse;amount=value;if(contact)amount=value*DAT_00f60d98;impulse=0.0f;return;}
- if(selected){material=selected->id;void* receiver=target?(char*)target+0x9c:0;amount=FUN_00583920(receiver,selected,impulse);if(target->responseFlag())amount=DAT_00f60d14*amount;
+ if(selected){material=selected->id;void* receiver=target?(char*)target+0x9c:0;amount=CombatFormulas_CalcTargetedLimbDamage(receiver,selected,impulse);if(target->responseFlag())amount=DAT_00f60d14*amount;
  float value=selected->factor;if(!tuning || tuning->mode<=2)value=1.0f;if(tuning)amount=tuning->multiplier*amount;if(value>friction)friction=value;}
 }
 
@@ -4048,7 +4049,7 @@ struct S007ceb30_Matrix3
     float m22;
 
     void NiMatrix3_MakeZRotation(float fAngle);
-    void FUN_004bbca0(float fAngle);
+    void NiMatrix3_MakeXRotation(float fAngle);
     S007ceb30_Matrix3 operator*(const S007ceb30_Matrix3& kMat) const;
 
     S007ceb30_Point3 GetCol1() const
@@ -4108,7 +4109,7 @@ struct S007ceb30_PickData : public bhkPickData
     S007ceb30_PickData();
     // Guess: visible body of bhkPickData::SetFrom (from unit_956ed41b78b7.cpp) so escape analysis sees kPos is only read and does not mark kPos address-taken
     void FUN_00469050(const S007ceb30_Point3& kFrom) { m_from.x = kFrom.x * 0.1428767293691635; m_from.y = kFrom.y * 0.1428767293691635; m_from.z = kFrom.z * 0.1428767293691635; }
-    void FUN_0068daa0(const S007ceb30_Point3& kTo);
+    void bhkPickData_SetFrom(const S007ceb30_Point3& kTo);
 };
 
 struct S007ceb30_NiObj
@@ -4584,8 +4585,8 @@ struct S007ceb30_Contact
     int unk2C;
 };
 
-void* FUN_008f1bf0(S007ceb30_Collidable* apColl);
-S007ceb30_Ref* FUN_004e7b90(void* apObj);
+void* bhkUtilFunctions_GetNiAVObject(S007ceb30_Collidable* apColl);
+S007ceb30_Ref* TESObjectREFR_FindReferenceFor3D(void* apObj);
 void Script_SetActionFlag(S007ceb30_Actor* apActor, int* apData, int aiSize);
 
 struct S007ceb30_Owner
@@ -4740,12 +4741,12 @@ struct S007ceb30_Owner
     int unk24C;
     S007ceb30_Actor* unk250;
 
-    void FUN_007ceb30(S007ceb30_Contact* apContact);
+    void ProjectileListener_contactPointAddedCallback(S007ceb30_Contact* apContact);
 };
 
 // pdb: ProjectileListener::contactPointAddedCallback | ProjectileListener.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apProxy, point
-void S007ceb30_Owner::FUN_007ceb30(S007ceb30_Contact* apContact)
+void S007ceb30_Owner::ProjectileListener_contactPointAddedCallback(S007ceb30_Contact* apContact)
 {
     bool bMiss = true;
     S007ceb30_Actor* pActor = unk250;
@@ -4754,9 +4755,9 @@ void S007ceb30_Owner::FUN_007ceb30(S007ceb30_Contact* apContact)
 
     S007ceb30_Ref* pRef = 0;
     S007ceb30_Collidable* pRoot = apContact->m_rootCollidable;
-    void* pObj = FUN_008f1bf0(pRoot);
+    void* pObj = bhkUtilFunctions_GetNiAVObject(pRoot);
     if (pObj)
-        pRef = FUN_004e7b90(pObj);
+        pRef = TESObjectREFR_FindReferenceFor3D(pObj);
 
     S007ceb30_Point3 kFrom;
     kFrom.x = S007ceb30_GetComponent(apContact->m_position, 0) * DAT_00db88e8;
@@ -4788,7 +4789,7 @@ void S007ceb30_Owner::FUN_007ceb30(S007ceb30_Contact* apContact)
     {
         bMiss = true;
         NiAVObject* p3D = pRef ? pRef->GetCurrent3D() : 0;
-        bhkCollisionObject* pColObj = (bhkCollisionObject*)FUN_00477d90(p3D);
+        bhkCollisionObject* pColObj = (bhkCollisionObject*)FindFirstCollisionObject(p3D);
         if (pColObj)
         {
             S007ceb30_RigidBody* pRigidBody = (S007ceb30_RigidBody*)(bhkWorldObject*)pColObj->spWorldObj;
@@ -4800,17 +4801,17 @@ void S007ceb30_Owner::FUN_007ceb30(S007ceb30_Contact* apContact)
                 S007ceb30_Matrix3 kRot;
                 kRot.NiMatrix3_MakeZRotation(pActor->GetAngleX(0));
                 S007ceb30_Matrix3 kRotZ;
-                kRotZ.FUN_004bbca0(pActor->FUN_00765430());
+                kRotZ.NiMatrix3_MakeXRotation(pActor->FUN_00765430());
                 kRot = kRot * kRotZ;
                 S007ceb30_Point3 kRay = S007ceb30_GetRay(kRot);
                 S007ceb30_Point3 kTo = kRay;
                 kPick.FUN_00469050(kPos);
-                kPick.FUN_0068daa0(kTo);
+                kPick.bhkPickData_SetFrom(kTo);
 
                 S007ceb30_Collector kCollector;
                 kPick.pAllCollector = &kCollector;
                 kPick.pCloseCollector = 0;
-                if (FUN_007c9760(&kPick, p3D, false, true) && ((S007ceb30_Collector*)kPick.GetAllCollector())->m_size > 0)
+                if (Projectile_PickSceneGraph(&kPick, p3D, false, true) && ((S007ceb30_Collector*)kPick.GetAllCollector())->m_size > 0)
                 {
                     bMiss = false;
                     S007ceb30_Hit kHit(((S007ceb30_Collector*)kPick.GetAllCollector())->m_hits[0]);
@@ -4935,7 +4936,7 @@ class S7cdd90_Matrix3
         kCol.y = m_pEntry[1][uiCol];
         kCol.z = m_pEntry[2][uiCol];
     }
-    S7cdd90_Matrix3 FUN_00424020(const S7cdd90_Matrix3& kMat) const;
+    S7cdd90_Matrix3 NiMatrix3_OperatorMultiply(const S7cdd90_Matrix3& kMat) const;
 };
 
 inline float S7cdd90_GetComponent(const hkVector4& kVec, int i)
@@ -5015,7 +5016,7 @@ struct S7cdd90_World
 
 struct S7cdd90_WorldHolder
 {
-    S7cdd90_World* FUN_00410f00();
+    S7cdd90_World* ExtraDataList_GetbhkWorld();
 };
 
 struct S7cdd90_Cell
@@ -5032,9 +5033,9 @@ struct S7cdd90_Cell
     unsigned int uiCellFlags;
     S7cdd90_WorldHolder kHolder;
 
-    float FUN_004d5350();
+    float TESObjectCELL_GetWaterHeight();
 
-    S7cdd90_World* GetWorld() { return (uiCellFlags & 1) ? kHolder.FUN_00410f00() : (S7cdd90_World*)DAT_01071564; }
+    S7cdd90_World* GetWorld() { return (uiCellFlags & 1) ? kHolder.ExtraDataList_GetbhkWorld() : (S7cdd90_World*)DAT_01071564; }
 };
 
 struct S7cdd90_String
@@ -5153,7 +5154,7 @@ struct S7cdd90_CollHolder
 
 struct S7cdd90_PickData : public S7cd730_PickData
 {
-    NiPoint3& FUN_00437150(NiPoint3& endPoint);
+    NiPoint3& bhkPickData_GetTo(NiPoint3& endPoint);
     NiPoint3& NiGetFrom(NiPoint3& startPoint) const
     {
         startPoint.x = m_from.x * DAT_00db88e8;
@@ -5165,12 +5166,12 @@ struct S7cdd90_PickData : public S7cd730_PickData
 };
 
 struct S7cdd90_Line;
-S7cdd90_Line* __cdecl FUN_0047a4e0(const NiPoint3& kStart, const S7cdd90_ColorA& kStartColor, const NiPoint3& kEnd,
+S7cdd90_Line* __cdecl MakeLine(const NiPoint3& kStart, const S7cdd90_ColorA& kStartColor, const NiPoint3& kEnd,
                                    const S7cdd90_ColorA& kEndColor, bool abArg);
 
 struct S7cdd90_LineManager
 {
-    void FUN_00433df0(S7cdd90_Line* apLine, float afTime);
+    void TES_AddTempDebugObject(S7cdd90_Line* apLine, float afTime);
 };
 extern S7cdd90_LineManager* DAT_0107a0d8;
 
@@ -5257,10 +5258,10 @@ struct S7cdd90_Projectile : public S7cd730_Ref
     float GetGravity() const { return fGravity; }
     S7cdd90_CollHolder* GetHolder() const { return pCollHolder; }
     float FUN_00765430();
-    n7ca320::Controller* FUN_00764ea0();
-    bool FUN_007cbc10(S7cdd90_PickData* apPickData, float* afWaterHitRatio);
-    void FUN_007c8650();
-    bool FUN_007cdd90();
+    n7ca320::Controller* MobileObject_GetCharController();
+    bool Projectile_PickAutoWater(S7cdd90_PickData* apPickData, float* afWaterHitRatio);
+    void Projectile_Kill();
+    bool Projectile_RunTargetPick();
 };
 int __cdecl FUN_007cc540(S7cd730_PickData* apPickData, S7cdd90_Projectile* apProjectile, S7cdd90_BaseForm* apBaseForm,
                          int aiArg4, int aiArg5, float afHitFraction);
@@ -5273,16 +5274,16 @@ inline unsigned int S7cdd90_GetNewSystemGroup()
     return DAT_00f79e58;
 }
 
-bool S7cdd90_Projectile::FUN_007cbc10(S7cdd90_PickData* apPickData, float* afWaterHitRatio)
+bool S7cdd90_Projectile::Projectile_PickAutoWater(S7cdd90_PickData* apPickData, float* afWaterHitRatio)
 {
     S7cdd90_Cell* pcell = GetParentCell();
     if (pcell && (pcell->uiCellFlags & 2))
     {
-        float fwaterHeight = pcell->FUN_004d5350();
+        float fwaterHeight = pcell->TESObjectCELL_GetWaterHeight();
         S7cdd90_Point3 startPoint;
         apPickData->NiGetFrom(startPoint);
         S7cdd90_Point3 endPoint;
-        apPickData->FUN_00437150(endPoint);
+        apPickData->bhkPickData_GetTo(endPoint);
         if (startPoint.z > fwaterHeight && endPoint.z <= fwaterHeight)
         {
             S7cdd90_Point3 length = endPoint - startPoint;
@@ -5295,7 +5296,7 @@ bool S7cdd90_Projectile::FUN_007cbc10(S7cdd90_PickData* apPickData, float* afWat
 }
 
 // pdb: Projectile::RunTargetPick | Projectile.obj | fnv360_0822_retail, vtable, medium
-bool S7cdd90_Projectile::FUN_007cdd90()
+bool S7cdd90_Projectile::Projectile_RunTargetPick()
 {
     if (!GetParentCell() || !GetParentCell()->GetWorld())
         return false;
@@ -5306,7 +5307,7 @@ bool S7cdd90_Projectile::FUN_007cdd90()
     rot.MakeZRotation(GetAngle(0));
     S7cdd90_Matrix3 rot2;
     rot2.MakeXRotation(FUN_00765430());
-    rot = rot.FUN_00424020(rot2);
+    rot = rot.NiMatrix3_OperatorMultiply(rot2);
     bool bhit;
     {
     S7cdd90_Point3 direction;
@@ -5314,9 +5315,9 @@ bool S7cdd90_Projectile::FUN_007cdd90()
     direction.FUN_00468d00();
 
     CFilter filter;
-    if (FUN_00764ea0())
+    if (MobileObject_GetCharController())
     {
-        filter = FUN_00764ea0()->FUN_0061f4f0();
+        filter = MobileObject_GetCharController()->bhkCharacterController_GetCollisionFilter();
     }
     else
     {
@@ -5324,7 +5325,7 @@ bool S7cdd90_Projectile::FUN_007cdd90()
         if (GetShooter() && GetShooter()->IsActor())
         {
             n7ca320::Filter kShooterFilter;
-            uiGroup = GetShooter()->FUN_00766b00(&kShooterFilter)->Group();
+            uiGroup = GetShooter()->MobileObject_GetCollisionFilter(&kShooterFilter)->Group();
         }
         else
         {
@@ -5380,25 +5381,25 @@ bool S7cdd90_Projectile::FUN_007cdd90()
     }
     pd.m_filterInfo = filter.iFilter;
     pd.FUN_00469050(origin);
-    pd.FUN_0068daa0(klength);
+    pd.bhkPickData_SetFrom(klength);
     S7cd730_AllRayHitCollector collector;
     pd.pAllCollector = &collector;
     pd.pCloseCollector = 0;
     S7cd730_ParentCell* pCell = DAT_0107a104->pParentCell;
-    S7cd730_World* pPlayerWorld = (pCell->uiCellFlags & 1) ? pCell->kHolder.FUN_00410f00() : DAT_01071564;
+    S7cd730_World* pPlayerWorld = (pCell->uiCellFlags & 1) ? pCell->kHolder.ExtraDataList_GetbhkWorld() : DAT_01071564;
     bhit = pPlayerWorld->Pick(&pd);
     float fwaterHitRatio = DAT_00db9568;
-    bhit |= FUN_007cbc10(&pd, &fwaterHitRatio);
+    bhit |= Projectile_PickAutoWater(&pd, &fwaterHitRatio);
     if (bhit)
         bhit = FUN_007cc540(&pd, this, GetBaseForm(), 0, 1, fwaterHitRatio) != 0;
     if (DAT_0108cf54)
     {
         S7cdd90_ColorA color = pd.bPickFailed ? S7cdd90_ColorA(1.0f, 0.0f, 0.0f, 1.0f) : S7cdd90_ColorA(1.0f, 1.0f, 0.0f, 1.0f);
-        S7cdd90_Line* pdebug = FUN_0047a4e0(origin, color, origin + klength, color, true);
-        DAT_0107a0d8->FUN_00433df0(pdebug, DAT_0108cf70);
+        S7cdd90_Line* pdebug = MakeLine(origin, color, origin + klength, color, true);
+        DAT_0107a0d8->TES_AddTempDebugObject(pdebug, DAT_0108cf70);
     }
     if (pd.bPickFailed)
-        FUN_007c8650();
+        Projectile_Kill();
     }
     return bhit;
 }
@@ -5635,7 +5636,7 @@ struct bhkWorld
 
 struct TESObjectCELL_Holder
 {
-    bhkWorld* FUN_00410f00();
+    bhkWorld* ExtraDataList_GetbhkWorld();
 };
 
 extern bhkWorld* DAT_01071564;
@@ -5648,13 +5649,13 @@ struct TESObjectCELL
 
     bhkWorld* GetbhkWorld()
     {
-        return (uiCellFlags & 1) ? kHolder.FUN_00410f00() : DAT_01071564;
+        return (uiCellFlags & 1) ? kHolder.ExtraDataList_GetbhkWorld() : DAT_01071564;
     }
 };
 
 struct bhkCharacterController
 {
-    CFilter FUN_0061f4f0();
+    CFilter bhkCharacterController_GetCollisionFilter();
 };
 
 struct Shooter
@@ -5724,7 +5725,7 @@ struct Shooter
     virtual void s0f8();
     virtual void s0fc();
     virtual bool IsEnabled();
-    CFilter FUN_00766b00();
+    CFilter MobileObject_GetCollisionFilter();
 };
 
 struct PickCache
@@ -5973,9 +5974,9 @@ struct FlameProjectile
     {
         return fScale;
     }
-    bhkCharacterController* FUN_00764ea0();
+    bhkCharacterController* MobileObject_GetCharController();
     float FUN_00765430();
-    bool FUN_007c16d0();
+    bool RunTargetPick();
 };
 
 struct PlayerCharacter
@@ -5991,7 +5992,7 @@ struct PlayerCharacter
 
 struct BSRandom
 {
-    unsigned int FUN_0086c4b0(int iMax);
+    unsigned int BSRandom_UnsignedInt(int iMax);
 };
 BSRandom* __cdecl FUN_0044a2d0();
 extern const double DAT_00dbe7d8;
@@ -5999,7 +6000,7 @@ extern const double DAT_00dbe7d8;
 struct BSDebugLine;
 struct DebugLineManager
 {
-    void FUN_00433df0(BSDebugLine* apLine, float afLifetime);
+    void TES_AddTempDebugObject(BSDebugLine* apLine, float afLifetime);
 };
 
 extern PlayerCharacter* DAT_0107a104;
@@ -6012,11 +6013,11 @@ void __cdecl FUN_007c7990(NiPoint3* apPoints, int aiCount, NiPoint3 akOrigin, fl
                           float afScale, float afSpread, float afRandom);
 int __cdecl FUN_007cc540(bhkPickData* apPickData, FlameProjectile* apProjectile, void* apArg3, int aiArg4, int aiArg5,
                          float afHitFraction);
-BSDebugLine* __cdecl FUN_0047a4e0(const NiPoint3* apFrom, const NiColorA* apFromColor, const NiPoint3* apTo,
+BSDebugLine* __cdecl MakeLine(const NiPoint3* apFrom, const NiColorA* apFromColor, const NiPoint3* apTo,
                                   const NiColorA* apToColor, bool abArg5);
 
 // pdb: FlameProjectile::RunTargetPick | FlameProjectile.obj | fnv360_0822_retail, vtable, medium
-bool FlameProjectile::FUN_007c16d0()
+bool FlameProjectile::RunTargetPick()
 {
     if (!GetParentCell() || !GetParentCell()->GetbhkWorld())
         return false;
@@ -6040,16 +6041,16 @@ bool FlameProjectile::FUN_007c16d0()
         }
         rot.GetCol(1, direction);
         direction.FUN_00468d00();
-        if (FUN_00764ea0())
+        if (MobileObject_GetCharController())
         {
-            filter = FUN_00764ea0()->FUN_0061f4f0();
+            filter = MobileObject_GetCharController()->bhkCharacterController_GetCollisionFilter();
         }
         else
         {
             filter.SetLayer(6);
             if (GetShooter() && GetShooter()->IsEnabled())
             {
-                filter.SetGroup(GetShooter()->FUN_00766b00().GetGroup());
+                filter.SetGroup(GetShooter()->MobileObject_GetCollisionFilter().GetGroup());
             }
             else
             {
@@ -6059,7 +6060,7 @@ bool FlameProjectile::FUN_007c16d0()
         if (GetPickCache() && GetPickCache()->Get())
             pd.SetPickCache(GetPickCache()->Get());
         BSRandom* prng = FUN_0044a2d0();
-        unsigned int value = prng->FUN_0086c4b0(-1);
+        unsigned int value = prng->BSRandom_UnsignedInt(-1);
         FUN_007c7990(pickPoints, 3, origin, GetAngleZ(0), FUN_00765430(), GetScale(), GetBaseObject()->GetSpread(),
                      (float)((float)value * DAT_00dbe7d8));
         pickPoints[3] = origin + direction * (GetRange() - GetDistanceMoved());
@@ -6079,8 +6080,8 @@ bool FlameProjectile::FUN_007c16d0()
         if (DAT_0108cf54)
         {
             NiColorA color = pd.GetPickFailed() ? NiColorA(1.0f, 0.0f, 0.0f, 1.0f) : NiColorA(1.0f, 1.0f, 0.0f, 1.0f);
-            BSDebugLine* pdebug = FUN_0047a4e0(&origin, &color, &pickPoints[i], &color, true);
-            DAT_0107a0d8->FUN_00433df0(pdebug, DAT_0108cf70);
+            BSDebugLine* pdebug = MakeLine(&origin, &color, &pickPoints[i], &color, true);
+            DAT_0107a0d8->TES_AddTempDebugObject(pdebug, DAT_0108cf70);
         }
     }
     return bresult;

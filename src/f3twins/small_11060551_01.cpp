@@ -3,70 +3,70 @@
 // ---- family f049
 // Compiler-made start-up code in this file: 12 functions that set static variables, 4 clean-ups of static objects.
 
-struct S_00a61250 { void* __thiscall FUN_00a61250(const char*, void*); };
+struct S_00a61250 { void* __thiscall hkProcessFactory_registerProcess(const char*, void*); };
 extern S_00a61250* DAT_0116c490;
 extern const char DAT_00e80a00;
-void __cdecl FUN_009ef7e0(void);
+void __cdecl hkpWorldMemoryViewer_create(void);
 extern void* DAT_011697e4;
 extern const char DAT_00e80eb0;
-void __cdecl FUN_009f4210(void);
+void __cdecl hkpRigidBodyInertiaViewer_create(void);
 extern void* DAT_01169818;
 extern const char DAT_00e80f74;
-void __cdecl FUN_009f5010(void);
+void __cdecl hkpToiContactPointViewer_create(void);
 extern void* DAT_0116981c;
 extern const char DAT_00e80ff8;
-void __cdecl FUN_009f5160(void);
+void __cdecl hkpInactiveContactPointViewer_create(void);
 extern void* DAT_01169820;
 extern const char DAT_00e812d0;
-void __cdecl FUN_009f6c90(void);
+void __cdecl hkpMidphaseViewer_create(void);
 extern void* DAT_0116983c;
 extern const char DAT_00e86d74;
-void __cdecl FUN_00a63780(void);
+void __cdecl hkInspectProcess_create(void);
 extern void* DAT_0116c494;
 extern const char DAT_00e7bb64;
-void __cdecl FUN_00a64790(void);
+void __cdecl hkDebugDisplayProcess_create(void);
 extern void* DAT_0116c49c;
 
 // pdb: hkpWorldMemoryViewer::registerViewer | hkpWorldMemoryViewer.obj | fnv360_0822_debug, udata + bridge(ustr|ustr), high
 void hkpWorldMemoryViewer_registerViewer()
 {
-    DAT_011697e4 = DAT_0116c490->FUN_00a61250(&DAT_00e80a00, (void*)FUN_009ef7e0);
+    DAT_011697e4 = DAT_0116c490->hkProcessFactory_registerProcess(&DAT_00e80a00, (void*)hkpWorldMemoryViewer_create);
 }
 
 // pdb: hkpRigidBodyInertiaViewer::registerViewer | hkpRigidBodyInertiaViewer.obj | fnv360_0822_retail, ustr, medium
-void FUN_009f4250()
+void hkpRigidBodyInertiaViewer_registerViewer()
 {
-    DAT_01169818 = DAT_0116c490->FUN_00a61250(&DAT_00e80eb0, (void*)FUN_009f4210);
+    DAT_01169818 = DAT_0116c490->hkProcessFactory_registerProcess(&DAT_00e80eb0, (void*)hkpRigidBodyInertiaViewer_create);
 }
 
 // pdb: hkpToiContactPointViewer::registerViewer | hkpToiContactPointViewer.obj | fnv360_0822_retail, ustr, medium
-void FUN_009f5090()
+void hkpToiContactPointViewer_registerViewer()
 {
-    DAT_0116981c = DAT_0116c490->FUN_00a61250(&DAT_00e80f74, (void*)FUN_009f5010);
+    DAT_0116981c = DAT_0116c490->hkProcessFactory_registerProcess(&DAT_00e80f74, (void*)hkpToiContactPointViewer_create);
 }
 
 // pdb: hkpInactiveContactPointViewer::registerViewer | hkpInactiveContactPointViewer.obj | fnv360_0822_debug, udata + bridge(ustr|ustr), high
 void hkpInactiveContactPointViewer_registerViewer()
 {
-    DAT_01169820 = DAT_0116c490->FUN_00a61250(&DAT_00e80ff8, (void*)FUN_009f5160);
+    DAT_01169820 = DAT_0116c490->hkProcessFactory_registerProcess(&DAT_00e80ff8, (void*)hkpInactiveContactPointViewer_create);
 }
 
 // pdb: hkpMidphaseViewer::registerViewer | hkpMidphaseViewer.obj | fnv360_0822_debug, udata, medium, conflict (skyrim: getVtablehkpWorld)
-void FUN_009f7490()
+void hkpMidphaseViewer_registerViewer()
 {
-    DAT_0116983c = DAT_0116c490->FUN_00a61250(&DAT_00e812d0, (void*)FUN_009f6c90);
+    DAT_0116983c = DAT_0116c490->hkProcessFactory_registerProcess(&DAT_00e812d0, (void*)hkpMidphaseViewer_create);
 }
 
 // pdb: hkInspectProcess::registerProcess | hkInspectProcess.obj | fnv360_0822_debug, udata, high
 void hkInspectProcess_registerProcess()
 {
-    DAT_0116c494 = DAT_0116c490->FUN_00a61250(&DAT_00e86d74, (void*)FUN_00a63780);
+    DAT_0116c494 = DAT_0116c490->hkProcessFactory_registerProcess(&DAT_00e86d74, (void*)hkInspectProcess_create);
 }
 
 // pdb: hkDebugDisplayProcess::registerProcess | hkDebugDisplayProcess.obj | fnv360_0822_retail, call_seq, medium
-void FUN_00a647c0()
+void hkDebugDisplayProcess_registerProcess()
 {
-    DAT_0116c49c = DAT_0116c490->FUN_00a61250(&DAT_00e7bb64, (void*)FUN_00a64790);
+    DAT_0116c49c = DAT_0116c490->hkProcessFactory_registerProcess(&DAT_00e7bb64, (void*)hkDebugDisplayProcess_create);
 }
 
 // ---- family f050
@@ -172,13 +172,13 @@ float FUN_00727da0()
 }
 
 // pdb: Character::GetTurningSpeed | Character.obj | fnv360_0822_retail, objrun, medium
-float FUN_007289b0()
+float Character_GetTurningSpeed()
 {
     return DAT_00f5eaa0;
 }
 
 // pdb: ProcessLists::GetSystemTimeClock | ProcessLists.obj | fnv360_0822_retail, call_seq, medium
-float FUN_0078bd10()
+float ProcessLists_GetSystemTimeClock()
 {
     return DAT_0107c04c;
 }
@@ -196,13 +196,13 @@ extern V16 DAT_0117566c;
 extern V16 DAT_0117567c;
 
 // pdb: `dynamic initializer for 'NiRotKey::ms_kDefault'' | NiRotKey.obj | tesv_win, udata, high
-void FUN_00d01240()
+void Init_NiRotKey_ms_kDefault()
 {
     DAT_01091ebc = DAT_00f72f04;
 }
 
 // pdb: `dynamic initializer for 'NiColorKey::ms_kDefault'' | NiColorKey.obj | tesv_win, udata, high
-void FUN_00d01270()
+void Init_NiColorKey_ms_kDefault()
 {
     DAT_01091ed0 = DAT_00f73210;
 }
@@ -353,26 +353,27 @@ void FUN_00d98850()
 
 // ---- family f056
 
-void __fastcall FUN_004590a0(void*);
-void __fastcall FUN_00457d60(void*);
+void __fastcall TESModelTextureSwap_ClearTexSwapList(void*);
+void __fastcall TESModel_ClearDataComponent(void*);
 void __fastcall hkaPose_syncLocalSpace(void*);
 void __fastcall FUN_00954f90(void*);
-void __fastcall FUN_00b24110(void*);
-void __fastcall FUN_00b253e0(void*);
-void __fastcall FUN_00b38070(void*);
-void __fastcall FUN_00b384b0(void*);
-void __fastcall FUN_00b492e0(void*);
-void __fastcall FUN_00b4ae50(void*);
+void __fastcall SkyShader_LoadShaders(void*);
+void __fastcall SkyShader_LoadStagesAndPasses(void*);
+void __fastcall BSDistantTreeShader_LoadShaders(void*);
+void __fastcall BSDistantTreeShader_LoadStagesAndPasses(void*);
+void __fastcall BSShaderNoLighting_LoadShaders(void*);
+void __fastcall BSShaderNoLighting_LoadStagesAndPasses(void*);
 
 // pdb: TESModelTextureSwap::ClearDataComponent | TESModelTextureSwap.obj | fnv360_0822_debug, vtable, medium
-void __fastcall FUN_00459330(void* p)
+void __fastcall TESModelTextureSwap_ClearDataComponent(void* p)
 {
-    FUN_004590a0(p);
-    FUN_00457d60(p);
+    TESModelTextureSwap_ClearTexSwapList(p);
+    TESModel_ClearDataComponent(p);
 }
 
 // pdb: hkaPose::accessSyncedPoseLocalSpace | hkaPose.obj | tesv_win, objopen_prop, low
-void __fastcall FUN_00955aa0(void* p)
+// name: medium confidence, the symbol link and a separate reading agree
+void __fastcall hkaPose_accessSyncedPoseLocalSpace(void* p)
 {
     hkaPose_syncLocalSpace(p);
     FUN_00954f90(p);
@@ -381,58 +382,59 @@ void __fastcall FUN_00955aa0(void* p)
 // pdb: SkyShader::ReloadShaders | SkyShader.obj | fnv360_0822_debug, caller_sim, low
 void __fastcall FUN_00b26580(void* p)
 {
-    FUN_00b24110(p);
-    FUN_00b253e0(p);
+    SkyShader_LoadShaders(p);
+    SkyShader_LoadStagesAndPasses(p);
 }
 
 // pdb: BSDistantTreeShader::ReloadShaders | BSDistantTreeShader.obj | fnv360_0822_debug, caller_sim, low
 void __fastcall FUN_00b386c0(void* p)
 {
-    FUN_00b38070(p);
-    FUN_00b384b0(p);
+    BSDistantTreeShader_LoadShaders(p);
+    BSDistantTreeShader_LoadStagesAndPasses(p);
 }
 
 // pdb: BSShaderNoLighting::ReloadShaders | BSShaderNoLighting.obj | fnv360_0822_debug, caller_sim, low
 void __fastcall FUN_00b4c3a0(void* p)
 {
-    FUN_00b492e0(p);
-    FUN_00b4ae50(p);
+    BSShaderNoLighting_LoadShaders(p);
+    BSShaderNoLighting_LoadStagesAndPasses(p);
 }
 
 // ---- family f057
 
-struct P_0086ba60 { void FUN_0086ba60(void*); };
+struct P_0086ba60 { void MemoryManager_Deallocate(void*); };
 extern P_0086ba60 DAT_01090a78;
-void __fastcall FUN_00931b30(void*);
+void __fastcall bhkCollisionBox_Destructor(void*);
 void __fastcall FUN_009103b0(void*);
 void __fastcall FUN_00919300(void*);
 void __fastcall FUN_009255d0(void*);
-void __fastcall FUN_00837e80(void*);
+void __fastcall NiTimeController_Destructor(void*);
 
-struct C_008e8f10 { void* FUN_008e8f10(unsigned char f); };
+struct C_008e8f10 { void* bhkCollisionBox_ScalarDeletingDestructor(unsigned char f); };
 // pdb: bhkCollisionBox::`scalar deleting destructor' | bhkCharacterController.obj | fnv360_0822_retail, objopen_prop, low
-void* C_008e8f10::FUN_008e8f10(unsigned char f)
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_008e8f10::bhkCollisionBox_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00931b30(this);
-    if ((f & 1) && this) DAT_01090a78.FUN_0086ba60((char*)this - ((unsigned char*)this)[-1]);
+    bhkCollisionBox_Destructor(this);
+    if ((f & 1) && this) DAT_01090a78.MemoryManager_Deallocate((char*)this - ((unsigned char*)this)[-1]);
     return this;
 }
 
-struct C_00910730 { void* FUN_00910730(unsigned char f); };
-// Proposed name (inferred, medium confidence): hkNiTriStripsShape::ScalarDeletingDestructor
-void* C_00910730::FUN_00910730(unsigned char f)
+struct C_00910730 { void* hkNiTriStripsShape_ScalarDeletingDestructor(unsigned char f); };
+// name: inferred, medium confidence: hkNiTriStripsShape::ScalarDeletingDestructor
+void* C_00910730::hkNiTriStripsShape_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_009103b0(this);
-    if ((f & 1) && this) DAT_01090a78.FUN_0086ba60((char*)this - ((unsigned char*)this)[-1]);
+    if ((f & 1) && this) DAT_01090a78.MemoryManager_Deallocate((char*)this - ((unsigned char*)this)[-1]);
     return this;
 }
 
-struct C_00919e20 { void* FUN_00919e20(unsigned char f); };
-// Proposed name (inferred, medium confidence): bhkRagdollPenetrationUtil::ScalarDeletingDestructor
-void* C_00919e20::FUN_00919e20(unsigned char f)
+struct C_00919e20 { void* bhkRagdollPenetrationUtil_ScalarDeletingDestructor(unsigned char f); };
+// name: inferred, medium confidence: bhkRagdollPenetrationUtil::ScalarDeletingDestructor
+void* C_00919e20::bhkRagdollPenetrationUtil_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00919300(this);
-    if ((f & 1) && this) DAT_01090a78.FUN_0086ba60((char*)this - ((unsigned char*)this)[-1]);
+    if ((f & 1) && this) DAT_01090a78.MemoryManager_Deallocate((char*)this - ((unsigned char*)this)[-1]);
     return this;
 }
 
@@ -442,16 +444,16 @@ struct C_00925660 { void* FUN_00925660(unsigned char f); };
 void* C_00925660::FUN_00925660(unsigned char f)
 {
     FUN_009255d0(this);
-    if ((f & 1) && this) DAT_01090a78.FUN_0086ba60((char*)this - ((unsigned char*)this)[-1]);
+    if ((f & 1) && this) DAT_01090a78.MemoryManager_Deallocate((char*)this - ((unsigned char*)this)[-1]);
     return this;
 }
 
-struct C_0092b920 { void* FUN_0092b920(unsigned char f); };
+struct C_0092b920 { void* bhkForceController_ScalarDeletingDestructor(unsigned char f); };
 // pdb: bhkForceController::`scalar deleting destructor' | bhkForceController.obj | fnv360_0822_retail, objrun, medium
-void* C_0092b920::FUN_0092b920(unsigned char f)
+void* C_0092b920::bhkForceController_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00837e80(this);
-    if ((f & 1) && this) DAT_01090a78.FUN_0086ba60((char*)this - ((unsigned char*)this)[-1]);
+    NiTimeController_Destructor(this);
+    if ((f & 1) && this) DAT_01090a78.MemoryManager_Deallocate((char*)this - ((unsigned char*)this)[-1]);
     return this;
 }
 
@@ -494,9 +496,9 @@ void S_00b504a0::FUN_00b504a0()
     } while ((int)p < (int)&DAT_01178054);
 }
 
-struct S_00b52e50 { void FUN_00b52e50(); };
+struct S_00b52e50 { void SkinShader_ClearPassStages(); };
 // pdb: SkinShader::ClearPassStages | SkinShader.obj | fnv360_0822_retail, objrun, medium
-void S_00b52e50::FUN_00b52e50()
+void S_00b52e50::SkinShader_ClearPassStages()
 {
     int* p = &DAT_01178060;
     do
@@ -507,9 +509,9 @@ void S_00b52e50::FUN_00b52e50()
     } while ((int)p < (int)&DAT_011780c8);
 }
 
-struct S_00b54330 { void FUN_00b54330(); };
+struct S_00b54330 { void HairShader_ClearPassStages(); };
 // pdb: HairShader::ClearPassStages | HairShader.obj | fnv360_0822_retail, objrun, medium
-void S_00b54330::FUN_00b54330()
+void S_00b54330::HairShader_ClearPassStages()
 {
     int* p = &DAT_01173d78;
     do

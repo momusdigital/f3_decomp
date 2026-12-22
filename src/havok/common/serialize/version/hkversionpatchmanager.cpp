@@ -1,7 +1,7 @@
 #include "f3_common.h"
 // src/havok/common/serialize/version/hkversionpatchmanager.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/version/hkversionpatchmanager.cpp)
 
-extern "C" void* __cdecl FUN_00cb1410(unsigned int);
+extern "C" void* __cdecl hkString_strDup(unsigned int);
 
 struct AudioHolder
 {
@@ -66,19 +66,19 @@ struct FUN_00db7e70_Obj
     virtual void setContentsVersion(int version);
 };
 
-int __cdecl FUN_0093e470();
+int __cdecl hkVersionUtil_getCurrentVersion();
 int __cdecl hkString_strCmp(int aiA, int aiB);
-int __cdecl FUN_009406e0(FUN_00db7e70_Node* apNode, int aiResult, void* apItem, int aiA, int aiB);
+int __cdecl hkVersionUtil_updateBetweenVersions(FUN_00db7e70_Node* apNode, int aiResult, void* apItem, int aiA, int aiB);
 
 int __cdecl FUN_00db7e70(void* apTarget, void* apItem, GraphTable* apTable, DepthLimit* apDepth)
 {
     FUN_00db7e70_Obj* pObj = reinterpret_cast<FUN_00db7e70_Obj*>(apTarget);
     int iA = pObj->getContentsVersion();
-    int iB = FUN_0093e470();
+    int iB = hkVersionUtil_getCurrentVersion();
     if (hkString_strCmp(iA, iB) != 0)
     {
         FUN_00db7e70_Node* pNode = pObj->getLoadedObjects();
-        if (pNode->unk04 != 0 && FUN_009406e0(pNode, pObj->getUpdateTracker(), apItem, iA, iB) == 0)
+        if (pNode->unk04 != 0 && hkVersionUtil_updateBetweenVersions(pNode, pObj->getUpdateTracker(), apItem, iA, iB) == 0)
         {
             pObj->setContentsVersion(iB);
             return 0;
@@ -176,7 +176,7 @@ void ResizeAudioStream(S_00dbe710_Allocator* alloc, void* arr, int elemSize);
 
 class BDBA270Allocator;
 
-void __cdecl FUN_00c908c0(BDBA270Allocator& kAlloc, void* apvArray, int iReqCapacity, int iElementSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(BDBA270Allocator& kAlloc, void* apvArray, int iReqCapacity, int iElementSize);
 
 inline void* __cdecl operator new(unsigned int, void* pvWhere)
 {
@@ -457,7 +457,7 @@ class DBA1E0ReferencedObject
 
 namespace fnv_00db95c0 {
 // Reordered source-vector loop and allocator acquisition; official check pending.
-extern "C" void* __cdecl FUN_00cb1410(unsigned int);
+extern "C" void* __cdecl hkString_strDup(unsigned int);
 struct AllocObj
 {
     virtual void v0() throw();
@@ -466,7 +466,7 @@ struct AllocObj
     virtual void v3() throw();
     virtual void Free(void* p, int sz) throw();
 };
-void __cdecl FUN_00c908c0(AllocObj* a, void* arr, int sz, int elem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(AllocObj* a, void* arr, int sz, int elem) throw();
 void __cdecl ResizeAudioStream(AllocObj* a, void* arr, int elem) throw();
 struct VecP
 {
@@ -628,7 +628,7 @@ struct PointerMap : ObjCB
 };
 }  // namespace fnv_00db95c0
 
-extern "C" void* __cdecl FUN_00cb1410(unsigned int);
+extern "C" void* __cdecl hkString_strDup(unsigned int);
 
 namespace fnv_00dba4d0 {
 struct AllocHolder

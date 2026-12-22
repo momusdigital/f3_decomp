@@ -6,7 +6,7 @@ extern "C" void* g_011f3f68;
 void* __cdecl bhkSerializable_GetRTTI();
 struct FUN_00a3dae0_shell
 {
-    void* __thiscall FUN_00a3dae0(short idx);
+    void* __thiscall NiPathInterpolator_GetKeyCount(short idx);
 };
 struct FUN_00a3db10_shell
 {
@@ -14,14 +14,14 @@ struct FUN_00a3db10_shell
 };
 struct FUN_00a3db40_shell
 {
-    int __thiscall FUN_00a3db40(short arg);
+    int __thiscall NiPathInterpolator_GetKeyArray(short arg);
 };
 struct FUN_00a3db70_shell
 {
     char __thiscall FUN_00a3db70(unsigned short arg);
 };
 extern "C" void* g_011f3e48;
-void* __cdecl FUN_00a3dde0();
+void* __cdecl bhkAction_GetRTTI();
 struct FloatDataHelper
 {
     void __thiscall FUN_00a3cc40(float m_fStartTime, float m_fMaximumDistance);
@@ -29,7 +29,7 @@ struct FloatDataHelper
 struct NiPathInterpolator
 {
     void* m_pPathInterp;
-    void __thiscall FUN_00a3dc50(float m_fStartTime, float m_fMaximumDistance);
+    void __thiscall NiPathInterpolator_GuaranteeTimeRange(float m_fStartTime, float m_fMaximumDistance);
 };
 int __stdcall GetChannelIndex(unsigned short usChannel);
 extern "C" void __cdecl FUN_00a48fb0();
@@ -64,7 +64,7 @@ struct FUN_00a3cbf0_shell
 {
     void __thiscall FUN_00a3cbf0(StrArr*);
 };
-char* __cdecl _FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_4(const char*);
 extern const char* _g_011f3e48;
 struct TargetHolder : FUN_00a3cbf0_shell
 {
@@ -118,7 +118,7 @@ struct FUN_00a3dc80_shell
     char _pad[0x18];
     PathPtr m_pPathObject;
     PctPtr m_pPathInterp;
-    void __thiscall FUN_00a3dc80(CloningProcess&);
+    void __thiscall NiMeshPSysData_ProcessClone(CloningProcess&);
 };
 struct HC1Base
 {
@@ -154,7 +154,7 @@ struct FUN_00a3dcc0_cls
     char _pad[0x18];
     FUN_00a3dcc0_Reg* m_path;
     FUN_00a3dcc0_Reg* m_pct;
-    bool __thiscall FUN_00a3dcc0(void*);
+    bool __thiscall bhkPackedNiTriStripsShape_RegisterStreamables(void*);
 };
 struct A51BF0Base
 {
@@ -645,7 +645,7 @@ class NiPathInterp : public NiInterpolatorBase
             SetBit(false, 1);
         }
     }
-    void FUN_00a3f2f0(NiPathInterp* pDest, CloningProcess& kCloning);
+    void NiPathInterpolator_CopyMembers(NiPathInterp* pDest, CloningProcess& kCloning);
 };
 class NiObjectA3F
 {

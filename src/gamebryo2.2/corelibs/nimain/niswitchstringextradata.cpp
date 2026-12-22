@@ -36,7 +36,7 @@ void* __cdecl NiSwitchStringExtraData_CreateObject()
 }
 
 void __cdecl NiFreeAlias(void*);
-void __cdecl FUN_00a7b300();
+void __cdecl NiExtraData_Destructor();
 struct NiRTTI;
 extern NiRTTI g_011f5eac;
 struct NiFile;
@@ -58,14 +58,14 @@ void FUN_00a93750_shell::FUN_00a93750()
         NiFreeAlias(m_pEntryData[i]);
     NiFreeAlias(m_pEntryData);
     m_pEntryData = 0;
-    ((void(__thiscall*)(void*))FUN_00a7b300)(this);
+    ((void(__thiscall*)(void*))NiExtraData_Destructor)(this);
 }
 
 void __cdecl _delete(void* p, unsigned int);
 
 struct NiSwitchStringExtraData
 {
-    void* __thiscall FUN_00a938b0(unsigned int flags);
+    void* __thiscall bhkPhantom_ScalarDeletingDestructor(unsigned int flags);
 };
 
 void __cdecl FUN_00a93750();
@@ -73,7 +73,7 @@ void __cdecl FUN_00a93750();
 // Calls FUN_00a93750, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00a938b0
 // pdb: bhkPhantom::`scalar deleting destructor' | TESObjectREFR.obj | fnv360_0822_retail, vtable_prefix, high
-void* __thiscall NiSwitchStringExtraData::FUN_00a938b0(unsigned int flags)
+void* __thiscall NiSwitchStringExtraData::bhkPhantom_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00a93750();
     if (flags & 1)
@@ -92,11 +92,11 @@ struct S_00a918e0
 {
     void* f0;
     void* f4;
-    void* __thiscall FUN_00a918e0(unsigned int);
+    void* __thiscall NiTArray_ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x00a918e0
 // pdb: NiTArray<FaceGenUndo *,NiTMallocInterface<FaceGenUndo *> >::`scalar deleting destructor' | TESNPC.obj | fnv360_0822_retail, vtable, medium
-void* __thiscall S_00a918e0::FUN_00a918e0(unsigned int auiFlags)
+void* __thiscall S_00a918e0::NiTArray_ScalarDeletingDestructor(unsigned int auiFlags)
 {
     void* v = f4;
     f0 = (void*)&DAT_0109f9b4;
@@ -126,10 +126,10 @@ struct A89C70Base
     void __thiscall GetViewerStrings(A89C70StringArray* strings);
 };
 
-char* __cdecl _FUN_00a7d330(void* object);
-char* __cdecl FUN_00a7d510(char const* name, char const* value);
+char* __cdecl NiGetViewerString_4(void* object);
+char* __cdecl NiGetViewerString_7(char const* name, char const* value);
 char* __cdecl FUN_00a7d5e0(char const* name, char const* value);
-char* __cdecl FUN_00a7d4d0(char const* name, int value);
+char* __cdecl NiGetViewerString_6(char const* name, int value);
 
 struct FUN_00a93a60_shell
 {
@@ -140,19 +140,20 @@ struct FUN_00a93a60_shell
     char** m_ppcValue;
     int m_iIndex;
 
-    void FUN_00a93a60(StrArr* apViewerStrings);
+    void NiSwitchStringExtraData_GetViewerStrings(StrArr* apViewerStrings);
 };
 
 // Appends viewer strings for the base object, m_uiSize, each m_ppcValue[i] and m_iIndex to the given string array.
 // @f3 0x0085f840
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSwitchStringExtraData::GetViewerStrings | NiSwitchStringExtraData.obj | fnv360_0822_retail, strset, low
 // pdb params: pStrings
-void FUN_00a93a60_shell::FUN_00a93a60(StrArr* apViewerStrings)
+void FUN_00a93a60_shell::NiSwitchStringExtraData_GetViewerStrings(StrArr* apViewerStrings)
 {
     reinterpret_cast<A89C70Base*>(this)->GetViewerStrings(apViewerStrings);
 
     {
-        char* value = _FUN_00a7d330(*(void**)&g_011f5eac);
+        char* value = NiGetViewerString_4(*(void**)&g_011f5eac);
         unsigned int index = apViewerStrings->m_uiSize;
         if (index >= apViewerStrings->m_uiCapacity)
         {
@@ -160,7 +161,7 @@ void FUN_00a93a60_shell::FUN_00a93a60(StrArr* apViewerStrings)
         }
         apViewerStrings->SetAt(index, value);
 
-        value = FUN_00a7d510("m_uiSize", reinterpret_cast<char const*>(m_uiSize));
+        value = NiGetViewerString_7("m_uiSize", reinterpret_cast<char const*>(m_uiSize));
         index = apViewerStrings->m_uiSize;
         if (index >= apViewerStrings->m_uiCapacity)
         {
@@ -207,7 +208,7 @@ void FUN_00a93a60_shell::FUN_00a93a60(StrArr* apViewerStrings)
     }
 
     {
-        char* value = FUN_00a7d4d0("m_iIndex", m_iIndex);
+        char* value = NiGetViewerString_6("m_iIndex", m_iIndex);
         unsigned int index = apViewerStrings->m_uiSize;
         if (index >= apViewerStrings->m_uiCapacity)
         {
@@ -294,7 +295,7 @@ struct StrListObj
     char** m_ppStrings;
     int m_iIndex;
 
-    void FUN_00a7b330(StrListObj* dst, void* arg2);
+    void NiExtraData_CopyMembers(StrListObj* dst, void* arg2);
     void NiSwitchStringExtraData_CopyMembers(StrListObj* dst, void* arg2);
 };
 
@@ -307,7 +308,7 @@ void __cdecl FUN_00ec65a6(void* dst, unsigned int size, void* src);
 // pdb: NiSwitchStringExtraData::CopyMembers | NiSwitchStringExtraData.obj | fnv360_0822_retail, caller_sim, high (was: CopyStringList)
 void StrListObj::NiSwitchStringExtraData_CopyMembers(StrListObj* dst, void* arg2)
 {
-    FUN_00a7b330(dst, arg2);
+    NiExtraData_CopyMembers(dst, arg2);
     if (m_ppStrings == 0 || m_uiCount <= 0)
     {
         dst->m_ppStrings = 0;
@@ -483,7 +484,7 @@ class NiExtraDataA939
 {
   public:
     virtual void vfn_00();
-    void FUN_00a7b4a0(NiStreamA939& kStream);
+    void NiExtraData_LoadBinary(NiStreamA939& kStream);
     unsigned int m_uiRefCount;
     char* m_pcName;
 };
@@ -495,16 +496,16 @@ class LinkArrayExtraA939 : public NiExtraDataA939
     NiObjectA939** m_ppkObjects;
     unsigned int m_uiValue1;
 
-    void FUN_00a93930(NiStreamA939& kStream);
+    void NiSwitchStringExtraData_LoadBinary(NiStreamA939& kStream);
 };
 
 // Reads m_uiCount, allocates m_ppkObjects and loads each object via kStream, then reads m_uiValue1 from the underlying stream.
 // @fnv 0x00a93930
 // pdb: NiSwitchStringExtraData::LoadBinary | NiSwitchStringExtraData.obj | fnv360_0822_retail, caller_sim, medium, conflict (bridge: NiStringsExtraData::LoadBinary)
 // pdb params: kStream
-void LinkArrayExtraA939::FUN_00a93930(NiStreamA939& kStream)
+void LinkArrayExtraA939::NiSwitchStringExtraData_LoadBinary(NiStreamA939& kStream)
 {
-    FUN_00a7b4a0(kStream);
+    NiExtraData_LoadBinary(kStream);
     NiBinaryStreamLoad(kStream.m_pUnderlyingStream, &m_uiCount, 1);
     if (m_uiCount > 0)
     {

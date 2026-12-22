@@ -32,7 +32,7 @@ struct DDCC60Listener
     {}
 };
 
-int __cdecl FUN_00cb0fa0(const char* pcA, const char* pcB);
+int __cdecl hkString_strCmp(const char* pcA, const char* pcB);
 
 class __declspec(novtable) BDDCCB0ReferencedObject
 {
@@ -116,7 +116,7 @@ FUN_00ddccb0_cls::FUN_00ddccb0_cls(const BDDCCB0Array<BDDCCB0ProcessContext*>& k
     int iSize = kContexts.GetLogicalSize();
     for (int i = 0; i < iSize; i++)
     {
-        if (FUN_00cb0fa0("Physics", kContexts[i]->getType()) == 0)
+        if (hkString_strCmp("Physics", kContexts[i]->getType()) == 0)
         {
             m_pkContext = static_cast<BDDCCB0PhysicsContext*>(kContexts[i]);
             break;

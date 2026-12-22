@@ -173,11 +173,11 @@ void* __cdecl FUN_00d1f130()
     return &g_unk01268868;
 }
 
-// FUN_00d1f140 : a one-line function - getter
+// hkpNullAgent_getNullAgent : a one-line function - getter
 extern int g_target_00d1f140;
 // @fnv 0x00d1f140
 // pdb: hkpNullAgent::getNullAgent | hkpNullAgent.obj | fnv360_0822_retail, call_seq, medium
-void* FUN_00d1f140()
+void* hkpNullAgent_getNullAgent()
 {
     return &g_target_00d1f140;
 }
@@ -346,12 +346,12 @@ FUN_00d1f730::FUN_00d1f730(int aiArg1, int aiArg2, int aiValue) : S_00d1f730_Bas
 }
 
 
-int __fastcall FUN_00d04380(void*);
+int __fastcall hkSemaphore_acquire(void*);
 // @fnv 0x00d043b0
 // pdb: hkSemaphore::acquire | hkWin32Semaphore.obj | tesv_win, objrun_open, low
 int __cdecl FUN_00d043b0(void* ap)
 {
-    return FUN_00d04380(ap);
+    return hkSemaphore_acquire(ap);
 }
 
 // @fnv 0x00d043d0
@@ -421,7 +421,7 @@ struct Holder
     ArrayAllocator* allocator;
 };
 Holder* __cdecl _FUN_00c85750();
-void __cdecl FUN_00c908c0(ArrayAllocator* allocator, void* array, int capacity, int elementSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(ArrayAllocator* allocator, void* array, int capacity, int elementSize);
 
 struct IntArray
 {
@@ -507,7 +507,7 @@ struct ArrayOfArrays
             int grown = reserved * 2;
             if (newSize >= grown)
                 grown = newSize;
-            FUN_00c908c0(allocator, this, grown, sizeof(IntArray));
+            InitSetting_iMaxArrowsInQuiver(allocator, this, grown, sizeof(IntArray));
         }
         IntArray* end = data + newSize;
         for (int i = 0; i < oldSize - newSize; ++i)
@@ -581,14 +581,14 @@ struct FUN_00d107d0_t
         void* p8b;
     };
     int c;
-    FUN_00d107d0_t* FUN_00d107d0(int v);
+    FUN_00d107d0_t* hkpEntityEntityBroadPhaseListener_Constructor(int v);
 };
 
 // Sets b to 1, points p8a/p0/p8b at DAT_010c63bc/DAT_010cd598/DAT_010cd588, stores v in c, and returns this.
 // @fnv 0x00d107d0
 // pdb: hkpEntityEntityBroadPhaseListener::hkpEntityEntityBroadPhaseListener | hkpEntityEntityBroadPhaseListener.obj | fnv360_0822_retail, uvref, high
 // pdb params: world
-FUN_00d107d0_t* FUN_00d107d0_t::FUN_00d107d0(int v)
+FUN_00d107d0_t* FUN_00d107d0_t::hkpEntityEntityBroadPhaseListener_Constructor(int v)
 {
     b = 1;
     p8a = &DAT_010c63bc;
@@ -744,9 +744,9 @@ struct __declspec(align(16)) Vec4
     float q[4];
 };
 
-void __cdecl FUN_00d1b4d0(const void* a, int b, const Vec4* c, const Vec4* d, int e, int f, int g, int h, int i, int j);
+void __cdecl InitHkClass_hkbBehaviorStringData(const void* a, int b, const Vec4* c, const Vec4* d, int e, int f, int g, int h, int i, int j);
 
-extern "C" void __cdecl FUN_00d1b4d0(int, int, const __m128*, const int*, int, int, int, int, int, int);
+extern "C" void __cdecl InitHkClass_hkbBehaviorStringData(int, int, const __m128*, const int*, int, int, int, int, int, int);
 
 struct FUN_00d1ba90
 {

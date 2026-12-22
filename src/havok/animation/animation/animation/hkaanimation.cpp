@@ -6,7 +6,7 @@
 // @fnv 0x00e2f270
 // pdb: hkDisplaySphere::getWireframeGeometry | hkDisplaySphere.obj | fnv360_0822_retail, vtable, medium
 // pdb params: lines, a
-void __stdcall FUN_00e2f270(int)
+void __stdcall hkDisplaySphere_getWireframeGeometry(int)
 {}
 
 struct FUN_00cb0c30_s
@@ -52,7 +52,7 @@ namespace hkRouterE2F {
 extern "C" hkMemoryRouterE2F& __cdecl FUN_00c85750() throw();
 }
 
-void __cdecl FUN_00c908c0(hkMemoryAllocatorE2F& kAlloc, void* pArray, int iNumElements, int iSizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocatorE2F& kAlloc, void* pArray, int iNumElements, int iSizeElem);
 
 inline void* operator new(unsigned int, void* pvWhere)
 {
@@ -112,7 +112,7 @@ template <class T> class hkArrayE2F
         {
             int iCap2 = 2 * getCapacity();
             int iNewSize = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewSize, sizeof(T));
         }
     }
 

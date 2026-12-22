@@ -8,7 +8,7 @@ struct BaseStandIn
 };
 struct B00c1bff0
 {
-    void* FUN_00c1b0f0(void*);
+    void* NiParticleSystem_GetModifierByName(void*);
 };
 struct NiObjectNET : B00c1bff0
 {
@@ -22,17 +22,18 @@ struct NiPSysModifier
 };
 struct NiPSysFieldAttenuationCtlr : BaseStandIn
 {
-    bool FUN_00c2b290(NiObjectNET*);
+    bool InterpTargetIsCorrectType(NiObjectNET*);
 };
 // Calls the base check on pkTarget, resolves a NiPSysModifier from this+0x38, and returns true if its RTTI chain contains g_01202688_arg1.
 // @fnv 0x00c2b290
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysFieldAttenuationCtlr::InterpTargetIsCorrectType | NiPSysFieldAttenuationCtlr.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: pkTarget
-bool NiPSysFieldAttenuationCtlr::FUN_00c2b290(NiObjectNET* pkTarget)
+bool NiPSysFieldAttenuationCtlr::InterpTargetIsCorrectType(NiObjectNET* pkTarget)
 {
     if (!BaseStandIn::NiPSysModifierCtlr_InterpTargetIsCorrectType(pkTarget))
         return false;
-    NiPSysModifier* pkModifier = (NiPSysModifier*)pkTarget->FUN_00c1b0f0((void*)((char*)this + 0x38));
+    NiPSysModifier* pkModifier = (NiPSysModifier*)pkTarget->NiParticleSystem_GetModifierByName((void*)((char*)this + 0x38));
     if (!pkModifier)
         return false;
     for (void* p = pkModifier->GetRTTI(); p; p = *(void**)((char*)p + 4))
@@ -46,7 +47,7 @@ bool NiPSysFieldAttenuationCtlr::FUN_00c2b290(NiObjectNET* pkTarget)
 // Candidate for CreateFieldAttenuationController (0x00c2b240, 75 bytes, /MT /O2 /GS /EHsc /Gy)
 // __thiscall factory: allocates 0x40 bytes, runs the base ctor (0xc32d80),
 // installs the NiPSysFieldAttenuationCtlr vtable, then hands the object to
-// this->FUN_00c32de0 along with the caller's NiObjectNET*. Returns the new
+// this->NiPSysModifierBoolCtlr_CopyMembers along with the caller's NiObjectNET*. Returns the new
 // object, or null (passing null through) when allocation fails.
 
 // The game's operator new (0xaa13e0), declared under a stand-in name: the
@@ -84,11 +85,11 @@ struct AttenCtlr
 
 struct Owner
 {
-    void FUN_00c32de0(AttenCtlr* pCtlr, NiObjectNET* pArg);
+    void NiPSysModifierBoolCtlr_CopyMembers(AttenCtlr* pCtlr, NiObjectNET* pArg);
     NiPSysFieldAttenuationCtlr* CreateFieldAttenuationController(NiObjectNET* pArg);
 };
 
-// Allocates and constructs an AttenCtlr, passes it with pArg to FUN_00c32de0, and returns it as a NiPSysFieldAttenuationCtlr.
+// Allocates and constructs an AttenCtlr, passes it with pArg to NiPSysModifierBoolCtlr_CopyMembers, and returns it as a NiPSysFieldAttenuationCtlr.
 // @fnv 0x00c2b240
 // pdb: NiPSysFieldAttenuationCtlr::CreateClone | NiPSysFieldAttenuationCtlr.obj | fnv360_0721_retail, objopen_prop, low
 // pdb params: kCloning
@@ -104,6 +105,6 @@ NiPSysFieldAttenuationCtlr* Owner::CreateFieldAttenuationController(NiObjectNET*
     {
         pCtlr = 0;
     }
-    this->FUN_00c32de0(pCtlr, pArg);
+    this->NiPSysModifierBoolCtlr_CopyMembers(pCtlr, pArg);
     return (NiPSysFieldAttenuationCtlr*)pCtlr;
 }

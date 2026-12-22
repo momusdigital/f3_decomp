@@ -148,7 +148,7 @@ FUN_00a8f950::FUN_00a8f950(const String& name) : m_name(name)
     g_pObjectRegistry->Register(&m_name, this);
 }
 
-void __cdecl FUN_00aa1460(void* pvMem, unsigned int uiSize);
+void __cdecl NiMemObject_OperatorDelete(void* pvMem, unsigned int uiSize);
 
 extern long DAT_011f4400;
 
@@ -193,18 +193,18 @@ class NamedA8F9 : public NiRefObjectA8F9
 
     static void operator delete(void* pvMem, unsigned int uiSize)
     {
-        FUN_00aa1460(pvMem, uiSize);
+        NiMemObject_OperatorDelete(pvMem, uiSize);
     }
 
     NiFixedStringA8F9 m_kName;
 
-    NamedA8F9* FUN_00a8f9b0(unsigned int uiFlags);
+    NamedA8F9* NiMaterial_ScalarDeletingDestructor(unsigned int uiFlags);
 };
 
 // Calls the destructor and, when uiFlags has bit 0 set, frees the object via operator delete, then returns this.
 // @fnv 0x00a8f9b0
-// Proposed name (inferred, medium confidence): NiMaterial::ScalarDeletingDestructor
-NamedA8F9* NamedA8F9::FUN_00a8f9b0(unsigned int uiFlags)
+// name: inferred, medium confidence: NiMaterial::ScalarDeletingDestructor
+NamedA8F9* NamedA8F9::NiMaterial_ScalarDeletingDestructor(unsigned int uiFlags)
 {
     this->NamedA8F9::~NamedA8F9();
     if (uiFlags & 1)

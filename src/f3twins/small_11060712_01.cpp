@@ -15,7 +15,7 @@ extern char* DAT_00e207a8;
 
 // pdb: NiShaderFactory::ReleaseGlobalShaderConstant | NiShaderFactory.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: kKey
-bool FUN_0086ac40(const NiFixedString* pkName)
+bool NiShaderFactory_ReleaseGlobalShaderConstant(const NiFixedString* pkName)
 {
     SF_0086ac40* pkFactory = SF_0086ac40::ms_pkShaderFactory;
     if (pkFactory == 0)
@@ -64,7 +64,7 @@ typedef void (*CollisionObjectCountCallback)(NiCollisionObject*, CollisionObject
 struct C6A2E0Properties { int unk00; int unk04; int unk08; unsigned int m_uiFlags; };
 
 C6A2E0Properties* FUN_00aa60f0(C6A2E0AVObject* pkObject);
-void FUN_008d5790(NiAVObject* pkObject, CollisionObjectCountContext* pkContext, CollisionObjectCountCallback pfnCallback);
+void bhkWorld_DoObjectRec(NiAVObject* pkObject, CollisionObjectCountContext* pkContext, CollisionObjectCountCallback pfnCallback);
 
 static inline unsigned int C6A2E0IsEnabled_008d6200(C6A2E0AVObject* pkObject) {
     C6A2E0Properties* pkProps = FUN_00aa60f0(pkObject);
@@ -78,7 +78,7 @@ bool FUN_008d6200(C6A2E0AVObject* pkObject, CollisionObjectCountContext* pkConte
     if (pkObject) {
         if (C6A2E0IsEnabled_008d6200(pkObject)) {
             bHandled = true;
-            FUN_008d5790((NiAVObject*)pkObject, pkContext, pfnCallback);
+            bhkWorld_DoObjectRec((NiAVObject*)pkObject, pkContext, pfnCallback);
         }
     }
     return bHandled;

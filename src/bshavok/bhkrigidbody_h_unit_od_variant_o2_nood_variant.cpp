@@ -282,7 +282,7 @@ struct MaterialInspector
     InspectionNode firstField;
     void BaseInspect(InspectorList*);
     void ReadInfo(void*);
-    void FUN_00c8f870(InspectorList*);
+    void bhkRigidBody_GetViewerStrings(InspectorList*);
 };
 struct PointFormat
 {
@@ -392,20 +392,20 @@ struct ViewerList
     unsigned int state00;
     void** items;
     unsigned short capacity, length, occupied, growth;
-    void FUN_00555790(unsigned int count);
-    void FUN_005b3880(unsigned int index, void** entry);
+    void NiTArray_SetSize_4(unsigned int count);
+    void NiTArray_SetAt_5(unsigned int index, void** entry);
     __forceinline void append(void*& entry)
     {
         unsigned int location = length;
         if (location >= capacity)
-            FUN_00555790(location + growth);
-        FUN_005b3880(location, &entry);
+            NiTArray_SetSize_4(location + growth);
+        NiTArray_SetAt_5(location, &entry);
     }
     __forceinline void appendInline(void* const& entry)
     {
         unsigned int location = length;
         if (location >= capacity)
-            FUN_00555790(location + growth);
+            NiTArray_SetSize_4(location + growth);
         if (location >= length)
         {
             length = (unsigned short)(location + 1);
@@ -427,27 +427,27 @@ struct ViewerList
 };
 extern unsigned long DAT_010f3170;
 extern "C" void* (__stdcall* DAT_00fdf044)(unsigned long);
-struct OldAllocator { void FUN_008f6d90(void*,unsigned int,int); };
+struct OldAllocator { void hkThreadMemory_deallocateChunk(void*,unsigned int,int); };
 struct InfoInit { void FUN_00900d70(); };
 struct InspectorOps {
-    void FUN_0090adf0(ViewerList*);
-    void FUN_008fe7a0(void*);
+    void bhkEntity_GetViewerStrings(ViewerList*);
+    void bhkRigidBody_CopyCinfo(void*);
 };
 struct PointOps { void* FUN_00823dc0(const char*) const; };
-struct QuaternionOps { void* FUN_008374b0(const char*) const; };
-struct InfoOps { const char* FUN_008fec70(); };
+struct QuaternionOps { void* NiQuaternion_GetViewerString(const char*) const; };
+struct InfoOps { const char* bhkRigidBodyCinfo_GetQualityTypeString(); };
 extern const char* DAT_010f3220;
 extern double DAT_00db88e8;
-extern "C" void* __cdecl FUN_00847b50(const char*);
+extern "C" void* __cdecl NiGetViewerString_3(const char*);
 extern "C" void* __cdecl FUN_00847dd0(const char*,float);
-extern "C" void* __cdecl FUN_00847e70(const char*,const char*);
-extern "C" void* __cdecl FUN_00847d80(const char*,unsigned int);
-extern "C" void __cdecl FUN_00900970(ViewerList*,int);
+extern "C" void* __cdecl NiGetViewerString_7(const char*,const char*);
+extern "C" void* __cdecl NiGetViewerString_9(const char*,unsigned int);
+extern "C" void __cdecl bhkRigidBody_AddMotionType(ViewerList*,int);
 extern "C" int __cdecl FUN_00403230(char*,unsigned int,const char*,...);
 __forceinline void FreeInfoRecords(void* const& data,int count)
 {
     OldAllocator* memory=(OldAllocator*)DAT_00fdf044(DAT_010f3170);
-    memory->FUN_008f6d90(data,count*8,23);
+    memory->hkThreadMemory_deallocateChunk(data,count*8,23);
 }
 struct __declspec(align(16)) InspectorInfo
 {
@@ -493,21 +493,21 @@ __forceinline InspectorInfo::InspectorInfo()
 }
 // pdb: bhkRigidBody::GetViewerStrings | bhkRigidBody.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apStrings
-void MaterialInspector::FUN_00c8f870(InspectorList* outputArg)
+void MaterialInspector::bhkRigidBody_GetViewerStrings(InspectorList* outputArg)
 {
     ViewerList* output=(ViewerList*)outputArg;
-    ((InspectorOps*)this)->FUN_0090adf0(output);
+    ((InspectorOps*)this)->bhkEntity_GetViewerStrings(output);
     {
-        void* entry = FUN_00847b50(DAT_010f3220);
+        void* entry = NiGetViewerString_3(DAT_010f3220);
         {
             unsigned int index = output->length;
             if (index >= output->capacity)
-                output->FUN_00555790(index + output->growth);
-            output->FUN_005b3880(index, &entry);
+                output->NiTArray_SetSize_4(index + output->growth);
+            output->NiTArray_SetAt_5(index, &entry);
         }
     }
     InspectorInfo info;
-    ((InspectorOps*)this)->FUN_008fe7a0(&info);
+    ((InspectorOps*)this)->bhkRigidBody_CopyCinfo(&info);
     {
         void* entry;
         PointFormat point;
@@ -521,50 +521,50 @@ void MaterialInspector::FUN_00c8f870(InspectorList* outputArg)
         {
             unsigned int index = output->length;
             if (index >= output->capacity)
-                output->FUN_00555790(index + output->growth);
-            output->FUN_005b3880(index, &entry);
+                output->NiTArray_SetSize_4(index + output->growth);
+            output->NiTArray_SetAt_5(index, &entry);
         }
-        entry = ((QuaternionOps*)&rotation)->FUN_008374b0(str_00de0224);
+        entry = ((QuaternionOps*)&rotation)->NiQuaternion_GetViewerString(str_00de0224);
         {
             unsigned int index = output->length;
             if (index >= output->capacity)
-                output->FUN_00555790(index + output->growth);
-            output->FUN_005b3880(index, &entry);
+                output->NiTArray_SetSize_4(index + output->growth);
+            output->NiTArray_SetAt_5(index, &entry);
         }
         ExtractPoint(&point, &info.centerOfMass);
         entry = ((PointOps*)&point)->FUN_00823dc0(str_00e348f4);
         {
             unsigned int index = output->length;
             if (index >= output->capacity)
-                output->FUN_00555790(index + output->growth);
-            output->FUN_005b3880(index, &entry);
+                output->NiTArray_SetSize_4(index + output->growth);
+            output->NiTArray_SetAt_5(index, &entry);
         }
         entry = FUN_00847dd0(str_00e348ec, info.mass);
         {
             unsigned int index = output->length;
             if (index >= output->capacity)
-                output->FUN_00555790(index + output->growth);
-            output->FUN_005b3880(index, &entry);
+                output->NiTArray_SetSize_4(index + output->growth);
+            output->NiTArray_SetAt_5(index, &entry);
         }
         entry = FUN_00847dd0(str_00e348e4, info.linDamp);
         {
             unsigned int index = output->length;
             if (index >= output->capacity)
-                output->FUN_00555790(index + output->growth);
-            output->FUN_005b3880(index, &entry);
+                output->NiTArray_SetSize_4(index + output->growth);
+            output->NiTArray_SetAt_5(index, &entry);
         }
         entry = FUN_00847dd0(str_00e348dc, info.angDamp);
         {
             unsigned int index = output->length;
             if (index >= output->capacity)
-                output->FUN_00555790(index + output->growth);
-            output->FUN_005b3880(index, &entry);
+                output->NiTArray_SetSize_4(index + output->growth);
+            output->NiTArray_SetAt_5(index, &entry);
         }
         entry = FUN_00847dd0(str_00e348d0, info.friction);
         output->append(entry);
         entry = FUN_00847dd0(str_00e348c8, info.restitution);
         output->append(entry);
-        FUN_00900970(output, info.motionType);
+        bhkRigidBody_AddMotionType(output, info.motionType);
         entry = FUN_00847dd0(str_00e348bc, info.maxLinVel);
         output->append(entry);
         entry = FUN_00847dd0(str_00e348b0, info.maxAngVel);
@@ -583,7 +583,7 @@ void MaterialInspector::FUN_00c8f870(InspectorList* outputArg)
         output->append(entry);
         entry = FUN_00847dd0(str_00e34884, info.penetration);
         output->append(entry);
-        entry = FUN_00847e70(str_00e34878, ((InfoOps*)&info)->FUN_008fec70());
+        entry = NiGetViewerString_7(str_00e34878, ((InfoOps*)&info)->bhkRigidBodyCinfo_GetQualityTypeString());
         output->append(entry);
         unsigned int count = 0;
         InspectionNode* node = &firstField;
@@ -592,7 +592,7 @@ void MaterialInspector::FUN_00c8f870(InspectorList* outputArg)
             ++count;
             node = node->next;
         }
-        entry = FUN_00847d80(str_00e3486c, count);
+        entry = NiGetViewerString_9(str_00e3486c, count);
         output->append(entry);
     }
     for (InspectionNode* current = &firstField; current && current->item; current = current->next)
@@ -601,7 +601,7 @@ void MaterialInspector::FUN_00c8f870(InspectorList* outputArg)
         const char* name = field->description()->m_pcName;
         char message[128];
         FUN_00403230(message, 128, str_00e34360, name, field);
-        output->appendInline(FUN_00847e70(str_00e34864, message));
+        output->appendInline(NiGetViewerString_7(str_00e34864, message));
     }
 }
 
@@ -861,16 +861,16 @@ struct Q8f6e0_Obj
     virtual void vac();
     virtual void vb0();
     virtual Q8f6e0_Dummy* vB4(unsigned char* p);
-    int FUN_00c8f6e0(Q8f6e0_Arg* a);
-    int FUN_00c87710(Q8f6e0_Arg* a);
+    int bhkRigidBody_LoadCInfo(Q8f6e0_Arg* a);
+    int bhkSerializable_LoadCInfo(Q8f6e0_Arg* a);
 };
 // @f3 0x009018d0
-// Proposed name (inferred, medium confidence): bhkRigidBody::LoadCInfo
+// name: inferred, medium confidence: bhkRigidBody::LoadCInfo
 extern "C" __declspec(dllimport) void* __stdcall fnv_TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 extern Q8f6e0_Report* DAT_010f3364;
 extern const char DAT_00e34904[];
-struct OldCinfoHeap { void FUN_008f6d90(void*,int,int); };
+struct OldCinfoHeap { void hkThreadMemory_deallocateChunk(void*,int,int); };
 struct OldRigidCinfo {
     __declspec(align(16)) int unk00; int unk04;
     unsigned char flag08;unsigned char unk09;unsigned short unk0a;
@@ -922,7 +922,7 @@ struct OldRigidCinfo {
         if((capFlags&0x80000000)==0) {
             unsigned int count=capFlags&0x3fffffff;
             OldCinfoHeap* heap=(OldCinfoHeap*)fnv_TlsGetValue(DAT_010f3170);
-            heap->FUN_008f6d90(data,count*8,0x17);
+            heap->hkThreadMemory_deallocateChunk(data,count*8,0x17);
         }
     }
 };
@@ -935,9 +935,9 @@ struct OldCinfoDestination {
     int unk18;
     int unk1c;
     int convertedStart,convertedEnd;
-    void FUN_008fece0(OldRigidCinfo*);
+    void bhkRigidBodyCinfo_OperatorAssign(OldRigidCinfo*);
 };
-struct RigidReadView { void FUN_008f7f40(Q8f6e0_Arg*); };
+struct RigidReadView { void bhkSerializable_LoadCInfo(Q8f6e0_Arg*); };
 struct hkBool { unsigned char value; hkBool(bool b):value(b){} };
 class hkOstream {
 public:
@@ -946,7 +946,7 @@ public:
     ~hkOstream();
     hkOstream& operator<<(const char*);
 };
-int Q8f6e0_Obj::FUN_00c8f6e0(Q8f6e0_Arg* a)
+int Q8f6e0_Obj::bhkRigidBody_LoadCInfo(Q8f6e0_Arg* a)
 {
     int r=vA8();
     unsigned char flag;
@@ -957,7 +957,7 @@ int Q8f6e0_Obj::FUN_00c8f6e0(Q8f6e0_Arg* a)
         int done=memory->alloc(memory,&pre,0xc0,0,0);
         memory->total+=done;
         if(destination) {
-            destination->FUN_008fece0(&pre);
+            destination->bhkRigidBodyCinfo_OperatorAssign(&pre);
             destination->start=destination->convertedStart;
             destination->end=destination->convertedEnd;
             destination->flag08=1;
@@ -969,7 +969,7 @@ int Q8f6e0_Obj::FUN_00c8f6e0(Q8f6e0_Arg* a)
         hkOstream stream(buffer,0x200,true);
         stream << "File " << file << " contains an old bhkRigidBody! " << name << " re-export\n";
         DAT_010f3364->log(1,0x234f2250,buffer,DAT_00e34904,0x22a);
-    } else ((RigidReadView*)this)->FUN_008f7f40(a);
+    } else ((RigidReadView*)this)->bhkSerializable_LoadCInfo(a);
     return r;
 }
 

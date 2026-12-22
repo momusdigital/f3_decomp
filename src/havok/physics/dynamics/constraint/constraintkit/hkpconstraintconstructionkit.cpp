@@ -18,7 +18,7 @@ struct __declspec(align(16)) FUN_00c7f690_cls
     int unk04;
     int unk08;
     int unk0c;
-    void FUN_00c7f690(const __m128* m, const __m128* v);
+    void hkVector4_setTransformedInversePos(const __m128* m, const __m128* v);
 };
 
 struct FUN_00d52140_cls
@@ -31,21 +31,22 @@ struct FUN_00d52140_cls
     int unk14;
     unsigned char m_18;
     unsigned char m_19;
-    int FUN_00d52000(FUN_00c7f690_cls* t);
-    void FUN_00d520a0(FUN_00c7f690_cls* t);
-    int FUN_00d52140(char* a1, char* a2, const __m128* a3);
+    int hkpConstraintConstructionKit_setPivotA(FUN_00c7f690_cls* t);
+    void hkpConstraintConstructionKit_setPivotB(FUN_00c7f690_cls* t);
+    int hkpConstraintConstructionKit_setPivotsHelper(char* a1, char* a2, const __m128* a3);
 };
 
 // @f3 0x009dfce0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpConstraintConstructionKit::setPivotsHelper | hkpConstraintConstructionKit.obj | tesv_win, caller_sim, low
-int FUN_00d52140_cls::FUN_00d52140(char* a1, char* a2, const __m128* a3)
+int FUN_00d52140_cls::hkpConstraintConstructionKit_setPivotsHelper(char* a1, char* a2, const __m128* a3)
 {
     FUN_00c7f690_cls t1;
     FUN_00c7f690_cls t2;
-    t1.FUN_00c7f690((const __m128*)(a1 + 0xe0), a3);
-    t2.FUN_00c7f690((const __m128*)(a2 + 0xe0), a3);
-    int iResult = this->FUN_00d52000(&t1);
-    this->FUN_00d520a0(&t2);
+    t1.hkVector4_setTransformedInversePos((const __m128*)(a1 + 0xe0), a3);
+    t2.hkVector4_setTransformedInversePos((const __m128*)(a2 + 0xe0), a3);
+    int iResult = this->hkpConstraintConstructionKit_setPivotA(&t1);
+    this->hkpConstraintConstructionKit_setPivotB(&t2);
     this->m_18 = 1;
     this->m_19 = 1;
     return iResult;
@@ -157,7 +158,7 @@ struct Draw328_cls
 // Appends 0x12 and a1 to m_auiHeaderValues, appends a cosf(a2) vector to m_vec, and returns the previous m_vec count.
 // @f3 0x009dff00
 #include <math.h>
-void __cdecl FUN_00901f10(void* arr, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize);
 extern float FUN_00dc0bc8;
 struct __declspec(align(16)) Draw328_Vec4
 {
@@ -172,7 +173,7 @@ unsigned int Draw328_cls::AppendHeaderAndVector(unsigned char a1, float a2)
     Draw328_intarr* ints = &m_pMgr->m_auiHeaderValues;
     if (ints->count == (int)(ints->capFlags & 0x3fffffffu))
     {
-        FUN_00901f10(ints, 4);
+        hkArrayUtil__reserveMore(ints, 4);
     }
     ints->data[ints->count] = 0x12;
     ++ints->count;
@@ -181,7 +182,7 @@ unsigned int Draw328_cls::AppendHeaderAndVector(unsigned char a1, float a2)
     ints = &m_pMgr->m_auiHeaderValues;
     if (ints->count == (int)(ints->capFlags & 0x3fffffffu))
     {
-        FUN_00901f10(ints, 4);
+        hkArrayUtil__reserveMore(ints, 4);
     }
     ints->data[ints->count] = tag;
     ++ints->count;
@@ -196,7 +197,7 @@ unsigned int Draw328_cls::AppendHeaderAndVector(unsigned char a1, float a2)
     Draw328_vecarr* vec = &mgr->m_vec;
     if (vec->count == (int)(vec->capFlags & 0x3fffffffu))
     {
-        FUN_00901f10(vec, 0x10);
+        hkArrayUtil__reserveMore(vec, 0x10);
     }
     float* e = (float*)(vec->data + vec->count);
     vec->count++;
@@ -299,23 +300,24 @@ struct GeomWriter
 {
     int m_00;
     GeomBuffer* m_buffer;
-    int FUN_00d524d0(unsigned char a1, unsigned char a2, float a3, float a4);
+    int hkpConstraintConstructionKit_setTwistLimit(unsigned char a1, unsigned char a2, float a3, float a4);
 };
 
 // Appends command 0x13 with a1 and a2, then a vector (sin(a3), sin(a4), 0, 0) to the buffer, updates its counters, and returns the vector's index.
 // @f3 0x009dfff0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
-extern void __cdecl FUN_00901f10(void*, int);
+extern void __cdecl hkArrayUtil__reserveMore(void*, int);
 static __forceinline void AppendGeomCommand(hkArr<int>* commands, const int& value)
 {
     if (commands->m_iElementCount == commands->getCapacity())
-        FUN_00901f10(commands, sizeof(int));
+        hkArrayUtil__reserveMore(commands, sizeof(int));
     commands->m_data[commands->m_iElementCount] = value;
     ++commands->m_iElementCount;
 }
 
 // pdb: hkpConstraintConstructionKit::setTwistLimit | hkpConstraintConstructionKit.obj | tesv_win, objrun_open, low
-int GeomWriter::FUN_00d524d0(unsigned char a1, unsigned char a2, float a3, float a4)
+int GeomWriter::hkpConstraintConstructionKit_setTwistLimit(unsigned char a1, unsigned char a2, float a3, float a4)
 {
     AppendGeomCommand(&m_buffer->m_cmds, 0x13);
     AppendGeomCommand(&m_buffer->m_cmds, static_cast<int>(a1));
@@ -328,7 +330,7 @@ int GeomWriter::FUN_00d524d0(unsigned char a1, unsigned char a2, float a3, float
     int oldCount = buffer->m_verts.m_iElementCount;
     hkArr<hkVec4>* verts = &buffer->m_verts;
     if (verts->m_iElementCount == vertexCapacity)
-        FUN_00901f10(verts,16);
+        hkArrayUtil__reserveMore(verts,16);
     float* dest=(float*)(verts->m_data + verts->m_iElementCount);
     ++verts->m_iElementCount;
     dest[0]=vertex.x;

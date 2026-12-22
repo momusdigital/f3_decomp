@@ -41,7 +41,7 @@ struct hkOstream
     int unk08;
     hkOstream* FUN_00cb1600(void* buf, int size);
     void FUN_00cc00e0();
-    hkOstream& FUN_00cc01c0(const char*);
+    hkOstream& hkOstream_OperatorShiftLeft_2(const char*);
     hkOstream& WriteName(const hkStringPtr&);
     hkOstream& WriteFloat(hkReal);
 };

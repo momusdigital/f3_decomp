@@ -84,7 +84,7 @@ struct SpawnedObject {
     void __thiscall ReleaseResources();
 };
 struct GlobalHolder {
-    void __thiscall FUN_00aa4060(SpawnedObject* p);
+    void __thiscall MemoryManager_Deallocate(SpawnedObject* p);
 };
 extern GlobalHolder DAT_011f6238;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* plAddend);
@@ -167,7 +167,7 @@ public:
     virtual void v19();
     virtual void v1a(int a, unsigned int b, int c, int d);
 
-    void FUN_00e87c30(FUN_00e87c30_arg* a1);
+    void NiD3DRenderState_ApplyDitherProperty(FUN_00e87c30_arg* a1);
 };
 extern unsigned int DAT_011bf558;
 extern unsigned short DAT_0126f958[];
@@ -314,8 +314,8 @@ struct Target {
  unsigned int unk20,unk24,unk28,unk2c,unk30,unk34,unk38;
  unsigned int bits[8];
  void ClearBit(unsigned int index) { unsigned int word=index>>5; unsigned int mask=1<<(index&31); bits[word]&=~mask; }
- Item* FUN_00ee8ac0();
- void FUN_00e8b630();
+ Item* NiTMapBase_GetFirstPos();
+ void NiDX9LightManager_Destructor();
 };
 extern int DAT_010efdd8;
 extern int DAT_010efdf8;
@@ -402,7 +402,7 @@ struct FUN_00e9e840_Class
     virtual bool m_virtual08(int value);
     virtual bool m_virtual09(int value);
 
-    bool __thiscall FUN_00e9e840(int value);
+    bool __thiscall NiCapsuleBV_OperatorNotEquals(int value);
 };
 inline int FUN_00e9e840_Class::m_virtual01(int value)
 {
@@ -799,7 +799,7 @@ struct ArrayElementE80390 {
 // @fnv 0x00e80390
 // pdb: NiTNewInterface<NiD3DPass>::Allocate | NiD3DPass.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: uiNumElements
-ArrayElementE80390* __cdecl FUN_00e80390(unsigned int count)
+ArrayElementE80390* __cdecl NiTNewInterface_Allocate(unsigned int count)
 {
     return new(count) ArrayElementE80390[count];
 }

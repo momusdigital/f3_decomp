@@ -8,7 +8,7 @@
 // @f3 0x0052b2e0
 namespace f3m_0052b2e0 {
 struct ParamInfo;class ScriptEventList;
-bool __cdecl FUN_00517950(ParamInfo*,void*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptEventList*,...);
+bool __cdecl Script_ParseParameters(ParamInfo*,void*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptEventList*,...);
 struct Form52b2e0 {};
 struct Obj52b2e0 {void FUN_004d35a0(Form52b2e0*);};
 namespace player52b2e0 {struct Player {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;Form52b2e0* base;};extern Player* DAT_0107a104;}
@@ -16,7 +16,7 @@ namespace player52b2e0 {struct Player {int unk00;int unk04;int unk08;int unk0C;i
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_0052b2e0(ParamInfo* a1,void* a2,TESObjectREFR* a3,TESObjectREFR* a4,Script* a5,ScriptEventList* a6,double*,unsigned int* a8) {
  Obj52b2e0* first;Form52b2e0* second;second=0;first=0;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&first,&second)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&first,&second)) return false;
  if(!second) second=player52b2e0::DAT_0107a104->base;
  if(first) first->FUN_004d35a0(second);
  return true;
@@ -27,13 +27,13 @@ bool __cdecl FUN_0052b2e0(ParamInfo* a1,void* a2,TESObjectREFR* a3,TESObjectREFR
 // @f3 0x00525d00
 namespace f3m_00525d00 {
 struct ParamInfo;class ScriptEventList;
-bool __cdecl FUN_00517950(ParamInfo*,void*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptEventList*,...);
+bool __cdecl Script_ParseParameters(ParamInfo*,void*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptEventList*,...);
 struct Obj525d00 {void FUN_00551360(void*,unsigned int);};
 // pdb: Script::SetFactionReaction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(objrun_open), high
 bool __cdecl Script_SetFactionReaction(ParamInfo* a1,void* a2,TESObjectREFR* a3,TESObjectREFR* a4,Script* a5,ScriptEventList* a6,double* out,unsigned int* a8) {
  unsigned int option;Obj525d00* receiver;void* target;
  receiver=0;target=0;option=0;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&receiver,&target,&option)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&receiver,&target,&option)) return false;
  *out=0.0;
  if(target && receiver) receiver->FUN_00551360(target,option);
  return true;
@@ -63,7 +63,7 @@ bool __cdecl Script_IsRunningFunction(ParamInfo* paramInfo, void* scriptData, TE
 namespace f3m_00525d90 {
 namespace f3_0291 {
 struct TESFaction { void FUN_005513c0(TESFaction*, int); };
-bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
 // @fnv 0x005c8120
 // pdb: Script::SetAllyFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun_open), high
 bool __cdecl Script_SetAllyFunction(const ScriptParameter* parameters, const char* scriptData,
@@ -80,7 +80,7 @@ bool __cdecl Script_SetAllyFunction(const ScriptParameter* parameters, const cha
     relationship.secondFaction = 0;
     relationship.firstIsFriend = 0;
     relationship.secondIsFriend = 0;
-    if (!FUN_00517950(parameters, scriptData, &opcodeOffset, thisObject, container,
+    if (!Script_ParseParameters(parameters, scriptData, &opcodeOffset, thisObject, container,
                      script, locals, &relationship.firstFaction, &relationship.secondFaction,
                      &relationship.firstIsFriend, &relationship.secondIsFriend))
         return false;
@@ -104,23 +104,23 @@ bool __cdecl Script_SetAllyFunction(const ScriptParameter* parameters, const cha
 // @f3 0x005306c0
 namespace f3m_005306c0 {
 namespace f3_0310 {
-struct ScriptAddedFormHelper { void FUN_0050ab40(TESForm*); };
-bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
+struct ScriptAddedFormHelper { void BGSListForm_AddScriptAddedForm(TESForm*); };
+bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
 // @fnv 0x005de600
 // pdb: Script::AddFormToFormListFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_005306c0(const ScriptParameter* parameters, const char* scriptData, TESObjectREFR* thisObject,
+bool Script_AddFormToFormListFunction(const ScriptParameter* parameters, const char* scriptData, TESObjectREFR* thisObject,
                   TESObjectREFR* container, Script* script, ScriptLocals* locals, double& result,
                   unsigned int& opcodeOffset)
 {
     TESForm* formB = 0;
     TESForm* formA = 0;
     result = 0.0;
-    if (!FUN_00517950(parameters, scriptData, &opcodeOffset, thisObject, container, script,
+    if (!Script_ParseParameters(parameters, scriptData, &opcodeOffset, thisObject, container, script,
                      locals, &formB, &formA))
         return false;
     if (formA && formB)
-        ((ScriptAddedFormHelper*)formB)->FUN_0050ab40(formA);
+        ((ScriptAddedFormHelper*)formB)->BGSListForm_AddScriptAddedForm(formA);
     return true;
 }
 
@@ -130,7 +130,7 @@ bool FUN_005306c0(const ScriptParameter* parameters, const char* scriptData, TES
 // @f3 0x0052fb80
 namespace f3m_0052fb80 {
 namespace f3_0328 {
-bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
 bool __cdecl Script_GetVATSRightAreaFreeConditionFunction(TESObjectREFR*, void*, void*, double&);
 // @fnv 0x005c7010
 // pdb: Script::GetVATSRightAreaFreeFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -140,7 +140,7 @@ bool __cdecl Script_GetVATSRightAreaFreeFunction(const ScriptParameter* paramete
                                unsigned int& opcodeOffset)
 {
     unsigned int formID = 0;
-    if (!FUN_00517950(parameters, scriptData, &opcodeOffset, thisObject, container,
+    if (!Script_ParseParameters(parameters, scriptData, &opcodeOffset, thisObject, container,
                      script, locals, &formID))
         return false;
     return Script_GetVATSRightAreaFreeConditionFunction(thisObject,
@@ -164,11 +164,11 @@ struct Mgr {
 extern Mgr* DAT_0107a0d8;
 extern unsigned int DAT_0107152c;
 void __cdecl FUN_006195d0(const char* fmt, ...);
-bool __cdecl FUN_00517950(unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, int*);
+bool __cdecl Script_ParseParameters(unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, int*);
 // pdb: Script::ToggleCellNode | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool __cdecl Script_ToggleCellNode(unsigned a, unsigned b, unsigned c, unsigned d, unsigned e, unsigned f, unsigned g, unsigned h) {
     int value = -1;
-    if (!FUN_00517950(a, b, h, c, d, e, f, &value)) return false;
+    if (!Script_ParseParameters(a, b, h, c, d, e, f, &value)) return false;
     if (value == -1) return true;
     {
         const char* name;
@@ -293,7 +293,7 @@ struct WaterGeom {
 };
 
 struct WaterManager {
-    WaterGeom* FUN_004941a0(TESObjectREFR* ref);
+    WaterGeom* TESWaterSystem_GetWaterGeometry(TESObjectREFR* ref);
     void FUN_00493f80(int a, int b, int c);
     void TESWaterSystem_EnableWaterSystem();
 };
@@ -363,9 +363,9 @@ extern unsigned char DAT_00f4cf80;
 
 inline bool IsWaterLocked() { return DAT_00f4cf80 != 0; }
 
-bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, char*, float*);
+bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, char*, float*);
 void __cdecl FUN_006195d0(const char*, ...);
-void __cdecl FUN_00468bd0(Cell*);
+void __cdecl BGSAutoWater_GeneratePlaceableWaterForCell(Cell*);
 int __cdecl FUN_00403230(char*, unsigned int, const char*, ...);
 }
 
@@ -380,13 +380,13 @@ bool __cdecl Script_ModifyWaterShader(const ScriptParameter* parameters, const c
     WaterNode* p;
     float value = 0.0f;
     char buf[512];
-    if (!FUN_00517950(parameters, scriptData, &opcodeOffset, thisObject, container, script, locals, buf, &value)) {
+    if (!Script_ParseParameters(parameters, scriptData, &opcodeOffset, thisObject, container, script, locals, buf, &value)) {
         FUN_006195d0("reflectamt, fresnel, opacity, speed, noise, reflect, refract, lod");
         return false;
     }
     p = 0;
     if (thisObject) {
-        WaterGeom* water = DAT_0107a0d8->GetWaterManager()->FUN_004941a0(thisObject);
+        WaterGeom* water = DAT_0107a0d8->GetWaterManager()->TESWaterSystem_GetWaterGeometry(thisObject);
         WaterNode* waterNode = water->FUN_00826590(3);
         p = waterNode;
     }
@@ -589,7 +589,7 @@ bool __cdecl Script_ModifyWaterShader(const ScriptParameter* parameters, const c
         QueryPerformanceFrequency(&start);
         secondsPerTick = (double)start * 0.000001;
         QueryPerformanceCounter(&freq);
-        FUN_00468bd0(DAT_0107a0d8->FUN_00435750());
+        BGSAutoWater_GeneratePlaceableWaterForCell(DAT_0107a0d8->FUN_00435750());
         QueryPerformanceCounter(&end);
         dt = end - freq;
         FUN_00403230(msg, 0xff, "GeneratePlaceableWaterForCell() for cell %s: Ticks: %I64d, Microseconds: %f",
@@ -603,6 +603,7 @@ bool __cdecl Script_ModifyWaterShader(const ScriptParameter* parameters, const c
 }   // namespace f3m_005357e0
 
 // @f3 0x0053d570
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0053d570 {
 
 // 0x0053d570: script command; places one of two marker forms at the calling reference, turned to the ground
@@ -618,15 +619,15 @@ struct NiMatrix3 {
     float m[3][3];
     NiMatrix3() {}
     NiMatrix3(const NiMatrix3& other);
-    void FUN_00823590(float* x, float* y, float* z);
+    void NiMatrix3_ToEulerAnglesXYZ(float* x, float* y, float* z);
 };
-NiMatrix3 __cdecl FUN_00aab6b0(NiPoint3 normal);
+NiMatrix3 __cdecl BSUtilities_GetRotationZToVectorTranspose(NiPoint3 normal);
 
 struct CollisionObject {
     unsigned int unk00, unk04, unk08, unk0C;
     unsigned int flags;
     bool IsHavokFlag(unsigned int bit) { return ((flags >> bit) & 1) != 0; }
-    bool FUN_008f76e0(int key, unsigned int flag);
+    bool bhkShape_GetSubMaterialVarType(int key, unsigned int flag);
 };
 struct ShapeContainer;
 struct Shape {
@@ -709,9 +710,9 @@ struct PathingLocation {
     virtual ~PathingLocation() {}
     unsigned int unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24;
 };
-void __cdecl FUN_005f2190(PathingLocation* location, NiPoint3* normal);
+void __cdecl Pathing_GetNavmeshNormalForLocation(PathingLocation* location, NiPoint3* normal);
 
-struct LinkList { void FUN_00411bd0(Ref* ref); };
+struct LinkList { void ExtraDataList_SetAshPileRef(Ref* ref); };
 struct Ref {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
@@ -747,14 +748,14 @@ struct Ref {
     void* parentCell;
     LinkList linked;
     void* FUN_004e8880();
-    void FUN_004e69f0(bool disabled);
+    void TESObjectREFR_SetDroppedRef(bool disabled);
     void TESObjectREFR_SetRefPersists(bool value);
     void* GetParentCell() { return parentCell; }
     LinkList* GetLinkNode() { return &linked; }
 };
 
 struct DataHandler {
-    Ref* FUN_0043def0(void* form, NiPoint3* pos, NiPoint3* angle, void* cell, void* world, int a6, int a7, int a8);
+    Ref* TESDataHandler_CreateReferenceAtLocation(void* form, NiPoint3* pos, NiPoint3* angle, void* cell, void* world, int a6, int a7, int a8);
 };
 extern DataHandler* DAT_0106cdcc;
 struct PickWorld { void FUN_0043b770(RayQuery* query); };
@@ -763,9 +764,9 @@ extern void* DAT_01071698;
 extern void* DAT_0107169c;
 extern unsigned int DAT_00f79e58;
 
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr, Ref* thisObj,
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr, Ref* thisObj,
                           Ref* containingObj, void* scriptObj, void* eventList, ...);
-void __cdecl FUN_008f4480(unsigned int layer, unsigned __int64 mask);
+void __cdecl bhkCollisionFilter_SetMultiLayerCollision(unsigned int layer, unsigned __int64 mask);
 
 inline unsigned int NextPickId()
 {
@@ -777,18 +778,18 @@ inline unsigned int NextPickId()
 
 // pdb: Script::AttachAshPileFunction | TESScriptFunctions.obj | fnv360_0822_retail, uconst, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0053d570(void* paramInfo, void* scriptData, Ref* thisObj, Ref* containingObj, void* scriptObj,
+bool __cdecl Script_AttachAshPileFunction(void* paramInfo, void* scriptData, Ref* thisObj, Ref* containingObj, void* scriptObj,
                           void* eventList, double* result, unsigned int* opcodeOffsetPtr)
 {
     int iType = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &iType))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &iType))
         return false;
     if (thisObj && thisObj->Is3DLoaded()) {
         thisObj->Get3D();
         NiPoint3 kPos = *thisObj->GetPos();
         NiPoint3 kAngle(0.0f, 0.0f, thisObj->angle.z);
         bool bAligned = false;
-        FUN_008f4480(0x27, 0x8022802);
+        bhkCollisionFilter_SetMultiLayerCollision(0x27, 0x8022802);
         RayQuery kQuery;
         kQuery.filter = 0x27 | (NextPickId() << 16);
         {   // the two ray points end here: the key buffer below takes the start point's slot
@@ -821,29 +822,29 @@ bool __cdecl FUN_0053d570(void* paramInfo, void* scriptData, Ref* thisObj, Ref* 
                 }
                 CollisionObject* pkLastObj = GetCollisionObject(pkLast);
                 if (pkLastObj)
-                    bSurface = pkLastObj->FUN_008f76e0(iKey, 0x40);
+                    bSurface = pkLastObj->bhkShape_GetSubMaterialVarType(iKey, 0x40);
             }
             NiPoint3 kNormal;
             if (bSurface) {
                 PathingLocation kSurface(thisObj);
-                FUN_005f2190(&kSurface, &kNormal);
+                Pathing_GetNavmeshNormalForLocation(&kSurface, &kNormal);
             } else {
                 kNormal.x = (float)(kQuery.hitNormal.x * 6.999040126800537);
                 kNormal.y = (float)(kQuery.hitNormal.y * 6.999040126800537);
                 kNormal.z = (float)(kQuery.hitNormal.z * 6.999040126800537);
             }
-            NiMatrix3 kRotate = FUN_00aab6b0(kNormal);
-            kRotate.FUN_00823590(&kAngle.x, &kAngle.y, &kAngle.z);
+            NiMatrix3 kRotate = BSUtilities_GetRotationZToVectorTranspose(kNormal);
+            kRotate.NiMatrix3_ToEulerAnglesXYZ(&kAngle.x, &kAngle.y, &kAngle.z);
             bAligned = true;
             kQuery.FUN_00530b30(&kPos);
         }
         void* pvForm = iType == 2 ? DAT_0107169c : DAT_01071698;
-        Ref* pkNew = DAT_0106cdcc->FUN_0043def0(pvForm, &kPos, &kAngle, thisObj->GetParentCell(), thisObj->FUN_004e8880(), 0, 0, 0);
-        pkNew->FUN_004e69f0(!bAligned);
+        Ref* pkNew = DAT_0106cdcc->TESDataHandler_CreateReferenceAtLocation(pvForm, &kPos, &kAngle, thisObj->GetParentCell(), thisObj->FUN_004e8880(), 0, 0, 0);
+        pkNew->TESObjectREFR_SetDroppedRef(!bAligned);
         pkNew->flags |= 0x8000000;
         pkNew->TESObjectREFR_SetRefPersists(true);
-        pkNew->GetLinkNode()->FUN_00411bd0(thisObj);
-        thisObj->GetLinkNode()->FUN_00411bd0(pkNew);
+        pkNew->GetLinkNode()->ExtraDataList_SetAshPileRef(thisObj);
+        thisObj->GetLinkNode()->ExtraDataList_SetAshPileRef(pkNew);
         pkNew->MarkAsModified(0x80000000);
         thisObj->MarkAsModified(0x80000000);
     }

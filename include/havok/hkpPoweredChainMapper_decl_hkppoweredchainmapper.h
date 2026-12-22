@@ -12,7 +12,7 @@ class hkpPoweredChainMapperTarget;
 class hkpPoweredChainMapper : public hkReferencedObject
 {
   public:
-    void FUN_00e3a440(int linkIndex, int motorIndex,
+    void setMotors(int linkIndex, int motorIndex,
                       class hkpConstraintMotor* motor);  // declared for the original code (decl_variants.py)
 
   public:

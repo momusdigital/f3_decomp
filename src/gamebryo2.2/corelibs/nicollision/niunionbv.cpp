@@ -93,7 +93,7 @@ typedef P03MM MemoryManager;
 extern MemoryManager g_memoryManager;
 struct S
 {
-    S* FUN_00e9ee60(void*);
+    S* NiUnionBV_Constructor(void*);
 };
 // @fnv 0x00e9efb0
 // pdb: NiHalfSpaceBV::`scalar deleting destructor' | NiHalfSpaceBV.obj | fnv360_0822_debug, objrun_open, low
@@ -101,7 +101,7 @@ S* __fastcall FUN_00e9efb0(void* self)
 {
     S* p = (S*)g_memoryManager.Allocate(0x18);
     if (p)
-        return p->FUN_00e9ee60(self);
+        return p->NiUnionBV_Constructor(self);
     return 0;
 }
 
@@ -123,13 +123,13 @@ class S00e9e860_Obj
     unsigned short unk0c;
     unsigned short m_uCount;
     unsigned short m_u10;
-    void FUN_00e9e860();
+    void NiUnionBV_RemoveAllBoundingVolumes();
 };
 
 // Deletes each item in m_ppItems, nulls the pointers, and resets m_uCount and m_u10 to zero.
 // @fnv 0x00e9e860
 // pdb: NiUnionBV::RemoveAllBoundingVolumes | NiUnionBV.obj | fnv360_0822_retail, objopen_prop, medium
-void S00e9e860_Obj::FUN_00e9e860()
+void S00e9e860_Obj::NiUnionBV_RemoveAllBoundingVolumes()
 {
     {
         unsigned int iIndex = 0;

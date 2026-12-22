@@ -41,7 +41,7 @@ struct S_00b81420_Node : S_00b81420_AVObject
 // @f3 0x00b03bb0
 // pdb: BSShaderBloodSplatterProperty::SetFadeSourceRecurse | BSShaderBloodSplatterProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apObject, apfAlphaSource
-void FUN_00b81420(S_00b81420_AVObject* obj, int value)
+void BSShaderBloodSplatterProperty_SetFadeSourceRecurse(S_00b81420_AVObject* obj, int value)
 {
     if (!obj)
         return;
@@ -61,14 +61,14 @@ void FUN_00b81420(S_00b81420_AVObject* obj, int value)
             {
                 S_00b81420_AVObject* child = node->m_ppObjects[i];
                 if (child)
-                    FUN_00b81420(child, value);
+                    BSShaderBloodSplatterProperty_SetFadeSourceRecurse(child, value);
             }
         }
     }
 }
 
 
-// FUN_00b81330: thiscall, 6 stack params, callee pops 0x18.
+// BSShaderBloodSplatterProperty_GetRenderPasses: thiscall, 6 stack params, callee pops 0x18.
 struct SpawnedQ
 {
     unsigned int m_00;
@@ -82,7 +82,7 @@ struct SpawnedP
     unsigned int unk0c;
     unsigned int m_10;
 
-    void FUN_00ba9ee0(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5,
+    void BSShaderProperty_RenderPassArray_Add(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5,
                       unsigned int a6, unsigned int a7, unsigned int a8);
 };
 
@@ -107,14 +107,14 @@ class FUN_00b81330_cls
     unsigned int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60;
     int m_64;
 
-    SpawnedP* FUN_00b81330(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5,
+    SpawnedP* BSShaderBloodSplatterProperty_GetRenderPasses(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5,
                            unsigned int a6);
 };
 
 // @fnv 0x00b81330
 // pdb: BSShaderBloodSplatterProperty::GetRenderPasses | BSShaderBloodSplatterProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apGeom, aiEnabledPasses, asCount, auiRenderMode, apAccumulator, abUpdateList
-SpawnedP* FUN_00b81330_cls::FUN_00b81330(unsigned int a1, unsigned int a2, unsigned int auiUnused3, unsigned int a4,
+SpawnedP* FUN_00b81330_cls::BSShaderBloodSplatterProperty_GetRenderPasses(unsigned int a1, unsigned int a2, unsigned int auiUnused3, unsigned int a4,
                                          unsigned int auiUnused5, unsigned int auiUnused6)
 {
     unsigned int uiCacheKey = (a4 << 8) | a2;
@@ -126,7 +126,7 @@ SpawnedP* FUN_00b81330_cls::FUN_00b81330(unsigned int a1, unsigned int a2, unsig
         SpawnedP* p = this->m_3c;
 
         int flag = (this->m_64 != 0);
-        p->FUN_00ba9ee0(a1, flag + 0x2f0, 1, 0, 0, 0, 0, 0);
+        p->BSShaderProperty_RenderPassArray_Add(a1, flag + 0x2f0, 1, 0, 0, 0, 0, 0);
         this->m_38 = uiCacheKey;
     }
     int count = DAT_011ff0f0;
@@ -257,7 +257,7 @@ struct Item
 
 struct Owner
 {
-    void FUN_00b812b0(Item* item, int arg);
+    void BSShaderBloodSplatterProperty_CopyMembers(Item* item, int arg);
     Item* CreateItem(int arg);
 };
 
@@ -267,7 +267,7 @@ struct Owner
 Item* Owner::CreateItem(int arg)
 {
     Item* item = new Item;
-    FUN_00b812b0(item, arg);
+    BSShaderBloodSplatterProperty_CopyMembers(item, arg);
     return item;
 }
 
@@ -286,21 +286,21 @@ struct StringArray
         if (index >= m_08)
         {
             home = value;
-            FUN_0096ad30(index + m_0e);
+            NiTArray_SetSize_3(index + m_0e);
         }
         else
         {
             home = value;
         }
-        FUN_0096ae90(index, &home);
+        NiTArray_SetAt(index, &home);
     }
     void append(unsigned int& home, unsigned int value)
     {
         appendInner(home, value);
     }
 
-    void FUN_0096ad30(unsigned int v);
-    void FUN_0096ae90(unsigned int v, unsigned int* out);
+    void NiTArray_SetSize_3(unsigned int v);
+    void NiTArray_SetAt(unsigned int v, unsigned int* out);
 };
 
 struct StringOwner
@@ -336,10 +336,10 @@ struct StringOwner
 };
 
 extern unsigned int DAT_011ff0f4;
-unsigned int __cdecl FUN_00a7d330(unsigned int v);
+unsigned int __cdecl NiGetViewerString_2(unsigned int v);
 unsigned int __cdecl FUN_00c4bb40(unsigned int v);
 unsigned int __cdecl FUN_00a7d5e0(const char* s, unsigned int v);
-unsigned int __cdecl FUN_00a7d5a0(const char* s, unsigned int v);
+unsigned int __cdecl NiGetViewerString(const char* s, unsigned int v);
 extern const char str_010ae79c[];
 
 // Appends a value and formatted child labels to a StringArray via append.
@@ -351,7 +351,7 @@ void StringOwner::BSShaderBloodSplatterProperty_GetViewerStrings(unsigned int ap
 {
     StringArray* pArray = (StringArray*)apArray;
     WriteToSettingArray(pArray);
-    pArray->append(apArray, FUN_00a7d330(DAT_011ff0f4));
+    pArray->append(apArray, NiGetViewerString_2(DAT_011ff0f4));
     for (unsigned int index = 0; index < 2; ++index)
     {
         unsigned int label = children[index];
@@ -364,7 +364,7 @@ void StringOwner::BSShaderBloodSplatterProperty_GetViewerStrings(unsigned int ap
         else
         {
             unsigned int child = children[index];
-            unsigned int text = FUN_00a7d5a0(str_010ae79c, child);
+            unsigned int text = NiGetViewerString(str_010ae79c, child);
             pArray->append(apArray, text);
         }
     }

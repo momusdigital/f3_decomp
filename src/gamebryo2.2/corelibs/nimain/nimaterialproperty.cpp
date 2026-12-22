@@ -31,14 +31,15 @@ void* __fastcall NiMaterialProperty_Destructor(NiMaterialProperty* pThis, int, u
 
 struct FUN_00a75790_shell : public NiMaterialProperty
 {
-    void FUN_00a75790(NiStream*);
+    void NiMaterialProperty_LoadBinary(NiStream*);
 };
 
 // Loads a NiMaterialProperty from a stream, reading two colors and two or three floats depending on the stream version.
 // @fnv 0x00a75790
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMaterialProperty::LoadBinary | NiMaterialProperty.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: stream
-void FUN_00a75790_shell::FUN_00a75790(NiStream* pkStream)
+void FUN_00a75790_shell::NiMaterialProperty_LoadBinary(NiStream* pkStream)
 {
     NiStream& stream = *pkStream;
     NiProperty::LoadBinary(stream);
@@ -68,15 +69,16 @@ class BSFadeNode
     static void* __cdecl operator new(unsigned int);
 };
 
-void* __fastcall FUN_00a75650(void* pThis);
+void* __fastcall NiMaterialProperty_Constructor(void* pThis);
 extern void* DAT_011f4a64;
 
 // @fnv 0x00a759e0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMaterialProperty::_SDMInit | NiMaterialProperty.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: NiFogProperty::_SDMInit)
-void __cdecl FUN_00a759e0()
+void __cdecl NiMaterialProperty__SDMInit()
 {
     void* pMemory = BSFadeNode::operator new(0x4c);
-    NiRefObject* pFadeNode = (NiRefObject*)(pMemory ? FUN_00a75650(pMemory) : 0);
+    NiRefObject* pFadeNode = (NiRefObject*)(pMemory ? NiMaterialProperty_Constructor(pMemory) : 0);
     if ((NiRefObject*)DAT_011f4a64 != pFadeNode)
     {
         if (DAT_011f4a64)
@@ -93,18 +95,19 @@ struct NiPlane
 };
 struct EqBase
 {
-    bool FUN_00a62140(NiObject*);
+    bool NiSequenceStreamHelper_IsEqual(NiObject*);
 };
 struct FUN_00a75960_shell : public EqBase
 {
-    bool FUN_00a75960(NiObject* o);
+    bool NiMaterialProperty_IsEqual(NiObject* o);
 };
 // @fnv 0x00a75960
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMaterialProperty::IsEqual | NiMaterialProperty.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: NiFogProperty::IsEqual)
 // pdb params: pObject
-bool FUN_00a75960_shell::FUN_00a75960(NiObject* apObject)
+bool FUN_00a75960_shell::NiMaterialProperty_IsEqual(NiObject* apObject)
 {
-    if (FUN_00a62140(apObject))
+    if (NiSequenceStreamHelper_IsEqual(apObject))
     {
         NiPlane* pPlaneA = (NiPlane*)((char*)this + 0x1c);
         NiPlane* b = (NiPlane*)((char*)apObject + 0x1c);
@@ -166,7 +169,7 @@ class FUN_00a75730_cls : public BA75730Object
 {
   public:
     FUN_00a75730_cls() throw();
-    BA75730Object* FUN_00a75730(BA75730Cloning& kCloning);
+    BA75730Object* NiMaterialProperty_CreateClone(BA75730Cloning& kCloning);
     void CopyMemberData(FUN_00a75730_cls* pkDest, BA75730Cloning& kCloning);
 
     int unk00;
@@ -191,9 +194,10 @@ class FUN_00a75730_cls : public BA75730Object
 };
 
 // @fnv 0x00a75730
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMaterialProperty::CreateClone | NiMaterialProperty.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: NiFogProperty::CreateClone)
 // pdb params: kCloning
-BA75730Object* FUN_00a75730_cls::FUN_00a75730(BA75730Cloning& kCloning)
+BA75730Object* FUN_00a75730_cls::NiMaterialProperty_CreateClone(BA75730Cloning& kCloning)
 {
     if (m_iArrayLength)
     {
@@ -415,7 +419,7 @@ class BA758C0Property
 class FUN_00a758c0_cls : public BA758C0Property
 {
   public:
-    void FUN_00a758c0(BA758C0Stream& kStream);
+    void NiMaterialProperty_SaveBinary(BA758C0Stream& kStream);
 
     int unk00;
     int unk04;
@@ -434,9 +438,10 @@ class FUN_00a758c0_cls : public BA758C0Property
 
 // Saves the base property, ambient and diffuse colors, shine, alpha and emit multiplier to the stream.
 // @fnv 0x00a758c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMaterialProperty::SaveBinary | NiMaterialProperty.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: stream
-void FUN_00a758c0_cls::FUN_00a758c0(BA758C0Stream& kStream)
+void FUN_00a758c0_cls::NiMaterialProperty_SaveBinary(BA758C0Stream& kStream)
 {
     BA758C0Property::SaveBinary(kStream);
     m_kAmbient.SaveBinary(kStream);
@@ -478,8 +483,8 @@ struct ViewerPropertyBase
 };
 
 extern NiRTTI g_011f4a5c;
-char* __cdecl FUN_00a7d330(const char* pcText);
-char* __cdecl FUN_00a7d550(const char* pcPrefix, float fValue);
+char* __cdecl NiGetViewerString_2(const char* pcText);
+char* __cdecl NiGetViewerString_8(const char* pcPrefix, float fValue);
 
 struct FUN_00a75a70_shell : public ViewerPropertyBase
 {
@@ -496,23 +501,23 @@ struct FUN_00a75a70_shell : public ViewerPropertyBase
     float m_fShine;
     float m_fAlpha;
     float m_fEmitMult;
-    void FUN_00a75a70(NiViewerStringsArray* pkStrings);
+    void NiMaterialProperty_GetViewerStrings(NiViewerStringsArray* pkStrings);
 };
 
 // Appends the RTTI name, spec, emit (external or local), shine, alpha and emit multiplier strings to the viewer strings array.
 // @fnv 0x00a75a70
 // pdb: NiMaterialProperty::GetViewerStrings | NiMaterialProperty.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pStrings
-void FUN_00a75a70_shell::FUN_00a75a70(NiViewerStringsArray* pkStrings)
+void FUN_00a75a70_shell::NiMaterialProperty_GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     ViewerPropertyBase::GetViewerStrings(pkStrings);
-    pkStrings->Add(FUN_00a7d330(g_011f4a5c.GetName()));
+    pkStrings->Add(NiGetViewerString_2(g_011f4a5c.GetName()));
     pkStrings->Add(m_spec.FormatToBuffer("m_spec"));
     if (m_external_emit)
         pkStrings->Add(m_external_emit->FormatToBuffer("m_external_emit"));
     else
         pkStrings->Add(m_emit.FormatToBuffer("m_emit"));
-    pkStrings->Add(FUN_00a7d550("m_fShine", m_fShine));
-    pkStrings->Add(FUN_00a7d550("m_fAlpha", m_fAlpha));
-    pkStrings->Add(FUN_00a7d550("m_fEmitMult", m_fEmitMult));
+    pkStrings->Add(NiGetViewerString_8("m_fShine", m_fShine));
+    pkStrings->Add(NiGetViewerString_8("m_fAlpha", m_fAlpha));
+    pkStrings->Add(NiGetViewerString_8("m_fEmitMult", m_fEmitMult));
 }

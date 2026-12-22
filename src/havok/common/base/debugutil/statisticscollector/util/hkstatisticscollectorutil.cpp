@@ -58,7 +58,7 @@ extern "C" FUN_00cf5fe0_Manager* __cdecl FUN_0046b690();
 
 // pdb: BGSDecalManager::AddDecalEmitter | BGSDecalManager.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apEmitter
-extern "C" void __cdecl FUN_00cf5fe0(void* value)
+extern "C" void __cdecl BGSDecalManager_AddDecalEmitter(void* value)
 {
     if (!value)
         return;
@@ -116,7 +116,7 @@ S_00cf6080_Router* FUN_00c85750();
 
 struct Target
 {
-    int FUN_00d470d0();
+    int hkClass_getObjectSize();
 };
 
 struct TypeInfo
@@ -139,10 +139,10 @@ struct Thing
     unsigned char unk0c;
     unsigned char m_ucType;
 
-    Target* FUN_00d86910();
+    Target* hkClassMember_getStructClass();
 };
 
-// Reads the type from apThing, looks up its TypeInfo, and returns m_sValue if positive, else the result of FUN_00d470d0 for kind 0x19, otherwise -1.
+// Reads the type from apThing, looks up its TypeInfo, and returns m_sValue if positive, else the result of hkClass_getObjectSize for kind 0x19, otherwise -1.
 // @f3 0x0097e9c0
 // pdb: hkStatisticsCollectorUtil::_getArrayElementSize | hkStatisticsCollectorUtil.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: mem
@@ -151,7 +151,7 @@ int __cdecl hkStatisticsCollectorUtil__getArrayElementSize(Thing* thing) {
  TypeInfo* info=FUN_00d868a0(thing->m_ucType);
  short value=info->m_sValue;
  if(value>0)return value;
- if(info->m_ucKind==25)return thing->FUN_00d86910()->FUN_00d470d0();
+ if(info->m_ucKind==25)return thing->hkClassMember_getStructClass()->hkClass_getObjectSize();
  return -1;
 }
 
@@ -173,14 +173,14 @@ struct Shape;
 
 __declspec(nothrow) hkBool __cdecl GetFlagByState(const Shape* s);
 
-// FUN_00cf60d0 - 69 bytes at 0x00cf60d0
+// InitSetting_bPlayHitLocationIdles_Combat - 69 bytes at 0x00cf60d0
 //
 // The function forwards to one of two virtual slots of its last argument,
 // choosing between them on the flag byte that the walker writes through the
 // pointer it is handed.  The walker returns the very pointer it was given, so
 // the test reads the byte through the returned pointer.
 
-void* __cdecl FUN_00cf60d0(void* context, const void* a, const void* b, const void* c);
+void* __cdecl InitSetting_bPlayHitLocationIdles_Combat(void* context, const void* a, const void* b, const void* c);
 
 struct SpawnedObject
 {
@@ -250,13 +250,13 @@ struct Member64
     unsigned short offset;
     void* attributes;
     int FUN_00d86940();
-    Meta64* FUN_00d86910();
+    Meta64* hkClassMember_getStructClass();
 };
 struct Meta64
 {
     int FUN_00d46f70();
     Member64* FUN_00d46f80(int);
-    int FUN_00d470d0();
+    int hkClass_getObjectSize();
 };
 struct Writer64
 {
@@ -272,7 +272,7 @@ struct Writer64
     unsigned char includeStorage;
     void EmitString(const char*, const char*);
 };
-void __cdecl FUN_00cf60d0(const char*, void*, Meta64*, Writer64*);
+void __cdecl InitSetting_bPlayHitLocationIdles_Combat(const char*, void*, Meta64*, Writer64*);
 int __cdecl hkStatisticsCollectorUtil__getArrayElementSize(Member64*);
 
 struct hkClassMember

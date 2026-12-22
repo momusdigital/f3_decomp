@@ -65,12 +65,12 @@ extern NiGPUProgram* DAT_012021e4;
 struct FUN_00bcbc70_shell : public GeometryDecalShader
 {
     void __thiscall CreateDecalShaders();
-    void __thiscall FUN_00bcbc70();
+    void __thiscall GeometryDecalShader_ReloadShaders();
 };
 
 // @fnv 0x00bcbc70
 // pdb: GeometryDecalShader::ReloadShaders | GeometryDecalShader.obj | fnv360_0822_retail, objrun, medium
-void __thiscall FUN_00bcbc70_shell::FUN_00bcbc70()
+void __thiscall FUN_00bcbc70_shell::GeometryDecalShader_ReloadShaders()
 {
     CreateDecalShaders();
     void(__thiscall * fn)(FUN_00bcbc70_shell*) = *(void(__thiscall**)(FUN_00bcbc70_shell*))(*(char**)this + 0x13c);
@@ -80,18 +80,18 @@ void __thiscall FUN_00bcbc70_shell::FUN_00bcbc70()
 void __cdecl _delete(void*, unsigned int);
 struct FUN_00bcb210_shell
 {
-    void FUN_00bcb210();
+    void TileShader_Destructor();
 };
 struct FUN_00bcc070_shell
 {
     void* DestroyIfFlagged(unsigned int);
 };
-// Calls FUN_00bcb210 on this, frees this with _delete when bit 0 of a is set, and returns this.
+// Calls TileShader_Destructor on this, frees this with _delete when bit 0 of a is set, and returns this.
 // @fnv 0x00bcc070
 // pdb: TileShader::`scalar deleting destructor' | TileShader.obj | fnv360_0721_beta, objopen_prop, low
 void* FUN_00bcc070_shell::DestroyIfFlagged(unsigned int a)
 {
-    ((FUN_00bcb210_shell*)this)->FUN_00bcb210();
+    ((FUN_00bcb210_shell*)this)->TileShader_Destructor();
     if (a & 1)
         _delete(this, 0x90);
     return this;
@@ -272,9 +272,9 @@ struct PassCls
     {
         --m_uiRefCount;
         if (!m_uiRefCount)
-            FUN_00e80190();
+            NiPointer_OperatorAssign();
     }
-    void FUN_00e80190();
+    void NiPointer_OperatorAssign();
     void FUN_00e802b0(int a, StageReturn* pStage);
     MapCls* GetMap()
     {
@@ -481,7 +481,7 @@ void __stdcall GeometryDecalShader_SetupGeometryTextures(ShaderInput* apInput)
 struct NiRenderer;
 extern NiRenderer* DAT_011f9508;
 NiGPUProgram* __cdecl FUN_00e76700(NiRenderer*, unsigned int, unsigned int);
-void __cdecl FUN_00e804d0(NiPointer<NiD3DPass>*);
+void __cdecl NiD3DPass_CreateNewPass(NiPointer<NiD3DPass>*);
 struct ProgramView : NiGPUProgram
 {
     virtual void Slot2();
@@ -640,7 +640,7 @@ GeometryDecalShader* __cdecl CreateGeometryDecalShader()
     static_cast<ShaderView*>(shader)->Slot19();
     static_cast<FUN_00bcb4d0_shell*>(shader)->CreateDecalShaders();
     for (unsigned int i = 0; i < 2; ++i)
-        FUN_00e804d0(&shader->m_spPasses[i]);
+        NiD3DPass_CreateNewPass(&shader->m_spPasses[i]);
     static_cast<ShaderView*>(shader)->Slot79();
     static_cast<ShaderView*>(shader)->Slot71();
     static_cast<ShaderView*>(shader)->Bind(DAT_012021e0);

@@ -62,9 +62,9 @@ extern char DAT_00ea7dec;
 extern char DAT_00ea83e4;
 extern char DAT_00ea84bc;
 
-struct C_00409e90 { void FUN_00409e90(); };
-// Proposed name (inferred, medium confidence): BSExtraData::~BSExtraData
-void C_00409e90::FUN_00409e90() { *(void**)this = (void*)&DAT_00db5760; }
+struct C_00409e90 { void BSExtraData_Destructor(); };
+// name: inferred, medium confidence: BSExtraData::~BSExtraData
+void C_00409e90::BSExtraData_Destructor() { *(void**)this = (void*)&DAT_00db5760; }
 
 struct C_00449f20 { void FUN_00449f20(); };
 // pdb: BGSBipedModelList::~BGSBipedModelList | BGSBipedModelList.obj | fnv360_0822_retail, call_gap, low
@@ -82,68 +82,69 @@ struct C_0045c0b0 { void FUN_0045c0b0(); };
 // pdb: TESWeightForm::~TESWeightForm | TESWeightForm.obj | fnv360_0721_beta, call_seq, medium
 void C_0045c0b0::FUN_0045c0b0() { *(void**)this = (void*)&DAT_00dbdfbc; }
 
-struct C_0045c180 { void FUN_0045c180(); };
-// Proposed name (inferred, medium confidence): AnimSequenceBase::~AnimSequenceBase
-void C_0045c180::FUN_0045c180() { *(void**)this = (void*)&DAT_00dbdfe0; }
+struct C_0045c180 { void AnimSequenceBase_Destructor(); };
+// name: inferred, medium confidence: AnimSequenceBase::~AnimSequenceBase
+void C_0045c180::AnimSequenceBase_Destructor() { *(void**)this = (void*)&DAT_00dbdfe0; }
 
-struct C_004748b0 { void FUN_004748b0(); };
-// Proposed name (inferred, medium confidence): IBSAnimNoteReceiver::~IBSAnimNoteReceiver
-void C_004748b0::FUN_004748b0() { *(void**)this = (void*)&DAT_00dc02a4; }
+struct C_004748b0 { void IBSAnimNoteReceiver_Destructor(); };
+// name: inferred, medium confidence: IBSAnimNoteReceiver::~IBSAnimNoteReceiver
+void C_004748b0::IBSAnimNoteReceiver_Destructor() { *(void**)this = (void*)&DAT_00dc02a4; }
 
-struct C_0047aef0 { void FUN_0047aef0(); };
+struct C_0047aef0 { void GridArray_Constructor(); };
 // pdb: GridArray::GridArray | GridArray.obj | fnv360_0822_retail, call_gap, low
-void C_0047aef0::FUN_0047aef0() { *(void**)this = (void*)&DAT_00dc0b1c; }
+// name: medium confidence, the symbol link and a separate reading agree
+void C_0047aef0::GridArray_Constructor() { *(void**)this = (void*)&DAT_00dc0b1c; }
 
 struct C_0049e900 { void FUN_0049e900(); };
 // pdb: TESRegionData::~TESRegionData | TESRegionData.obj | fnv360_0822_retail, call_dedup, low
 void C_0049e900::FUN_0049e900() { *(void**)this = (void*)&DAT_00dc36f4; }
 
-struct C_004c10e0 { void FUN_004c10e0(); };
-// Proposed name (inferred, medium confidence): LockFreeMap<unsigned int,NiPointer<ExteriorCellLoaderTask> >::LockFreeMapIterator::~LockFreeMapIterator
-void C_004c10e0::FUN_004c10e0() { *(void**)this = (void*)&DAT_00dcb9fc; }
+struct C_004c10e0 { void LockFreeMap_LockFreeMapIterator_Destructor(); };
+// name: inferred, medium confidence: LockFreeMap<unsigned int,NiPointer<ExteriorCellLoaderTask> >::LockFreeMapIterator::~LockFreeMapIterator
+void C_004c10e0::LockFreeMap_LockFreeMapIterator_Destructor() { *(void**)this = (void*)&DAT_00dcb9fc; }
 
-struct C_004d31b0 { void FUN_004d31b0(); };
-// Proposed name (inferred, medium confidence): hkpEntityListener::~hkpEntityListener
-void C_004d31b0::FUN_004d31b0() { *(void**)this = (void*)&DAT_00dcd094; }
+struct C_004d31b0 { void hkpEntityListener_Destructor(); };
+// name: inferred, medium confidence: hkpEntityListener::~hkpEntityListener
+void C_004d31b0::hkpEntityListener_Destructor() { *(void**)this = (void*)&DAT_00dcd094; }
 
-struct C_0050ea10 { void FUN_0050ea10(); };
-// Proposed name (inferred, medium confidence): hkpRayHitCollector::~hkpRayHitCollector
-void C_0050ea10::FUN_0050ea10() { *(void**)this = (void*)&DAT_00dbe7cc; }
+struct C_0050ea10 { void hkpRayHitCollector_Destructor(); };
+// name: inferred, medium confidence: hkpRayHitCollector::~hkpRayHitCollector
+void C_0050ea10::hkpRayHitCollector_Destructor() { *(void**)this = (void*)&DAT_00dbe7cc; }
 
 struct C_00543590 { void FUN_00543590(); };
 void C_00543590::FUN_00543590() { *(void**)this = (void*)&DAT_00de1380; }
 
-struct C_005685d0 { void FUN_005685d0(); };
-// Proposed name (inferred, medium confidence): hkpCdPointCollector::~hkpCdPointCollector
-void C_005685d0::FUN_005685d0() { *(void**)this = (void*)&DAT_00de6e68; }
+struct C_005685d0 { void hkpCdPointCollector_Destructor(); };
+// name: inferred, medium confidence: hkpCdPointCollector::~hkpCdPointCollector
+void C_005685d0::hkpCdPointCollector_Destructor() { *(void**)this = (void*)&DAT_00de6e68; }
 
-struct C_0056a320 { void FUN_0056a320(); };
-// Proposed name (inferred, medium confidence): hkpCollisionListener::~hkpCollisionListener
-void C_0056a320::FUN_0056a320() { *(void**)this = (void*)&DAT_00de70e8; }
+struct C_0056a320 { void hkpCollisionListener_Destructor(); };
+// name: inferred, medium confidence: hkpCollisionListener::~hkpCollisionListener
+void C_0056a320::hkpCollisionListener_Destructor() { *(void**)this = (void*)&DAT_00de70e8; }
 
 struct C_0056b330 { void FUN_0056b330(); };
 // Proposed name (inferred, low confidence): hkBaseObject::~hkBaseObject
 void C_0056b330::FUN_0056b330() { *(void**)this = (void*)&DAT_00dcc494; }
 
-struct C_00570c20 { void FUN_00570c20(); };
-// Proposed name (inferred, medium confidence): hkpCdBodyPairCollector::~hkpCdBodyPairCollector
-void C_00570c20::FUN_00570c20() { *(void**)this = (void*)&DAT_00de744c; }
+struct C_00570c20 { void hkpCdBodyPairCollector_Destructor(); };
+// name: inferred, medium confidence: hkpCdBodyPairCollector::~hkpCdBodyPairCollector
+void C_00570c20::hkpCdBodyPairCollector_Destructor() { *(void**)this = (void*)&DAT_00de744c; }
 
 struct C_00570db0 { void FUN_00570db0(); };
 // Proposed name (inferred, low confidence): BSListBase::~BSListBase
 void C_00570db0::FUN_00570db0() { *(void**)this = (void*)&DAT_00de7458; }
 
-struct C_00589a10 { void FUN_00589a10(); };
-// Proposed name (inferred, medium confidence): BSFaceGenKeyframe::~BSFaceGenKeyframe
-void C_00589a10::FUN_00589a10() { *(void**)this = (void*)&DAT_00dfbb8c; }
+struct C_00589a10 { void BSFaceGenKeyframe_Destructor(); };
+// name: inferred, medium confidence: BSFaceGenKeyframe::~BSFaceGenKeyframe
+void C_00589a10::BSFaceGenKeyframe_Destructor() { *(void**)this = (void*)&DAT_00dfbb8c; }
 
-struct C_00596ee0 { void FUN_00596ee0(); };
-// Proposed name (inferred, medium confidence): BSFaceGenMorph::~BSFaceGenMorph
-void C_00596ee0::FUN_00596ee0() { *(void**)this = (void*)&DAT_00dfc2f8; }
+struct C_00596ee0 { void BSFaceGenMorph_Destructor(); };
+// name: inferred, medium confidence: BSFaceGenMorph::~BSFaceGenMorph
+void C_00596ee0::BSFaceGenMorph_Destructor() { *(void**)this = (void*)&DAT_00dfc2f8; }
 
-struct C_005a9d40 { void FUN_005a9d40(); };
-// Proposed name (inferred, medium confidence): TESPackageData::~TESPackageData
-void C_005a9d40::FUN_005a9d40() { *(void**)this = (void*)&DAT_00dfe930; }
+struct C_005a9d40 { void TESPackageData_Destructor(); };
+// name: inferred, medium confidence: TESPackageData::~TESPackageData
+void C_005a9d40::TESPackageData_Destructor() { *(void**)this = (void*)&DAT_00dfe930; }
 
 struct C_005af640 { void FUN_005af640(); };
 // Proposed name (inferred, low confidence): BSListBase::~BSListBase
@@ -152,9 +153,9 @@ void C_005af640::FUN_005af640() { *(void**)this = (void*)&DAT_00dff7a0; }
 struct C_005e2f80 { void FUN_005e2f80(); };
 void C_005e2f80::FUN_005e2f80() { *(void**)this = (void*)&DAT_00e01b54; }
 
-struct C_005e2fc0 { void FUN_005e2fc0(); };
-// Proposed name (inferred, medium confidence): hkpEntityActivationListener::~hkpEntityActivationListener
-void C_005e2fc0::FUN_005e2fc0() { *(void**)this = (void*)&DAT_00e01b5c; }
+struct C_005e2fc0 { void hkpEntityActivationListener_Destructor(); };
+// name: inferred, medium confidence: hkpEntityActivationListener::~hkpEntityActivationListener
+void C_005e2fc0::hkpEntityActivationListener_Destructor() { *(void**)this = (void*)&DAT_00e01b5c; }
 
 struct C_005f1130 { void FUN_005f1130(); };
 void C_005f1130::FUN_005f1130() { *(void**)this = (void*)&DAT_00dc4dc0; }
@@ -163,9 +164,9 @@ struct C_00606e70 { void FUN_00606e70(); };
 // Proposed name (inferred, low confidence): BSTFreeList::~BSTFreeList
 void C_00606e70::FUN_00606e70() { *(void**)this = (void*)&DAT_00e0276c; }
 
-struct C_00606e80 { void FUN_00606e80(); };
-// Proposed name (inferred, medium confidence): LockFreeMap<PathingRequest *,PathingTaskData *>::LockFreeMapIterator::~LockFreeMapIterator
-void C_00606e80::FUN_00606e80() { *(void**)this = (void*)&DAT_00e027a4; }
+struct C_00606e80 { void LockFreeMap_LockFreeMapIterator_Destructor_2(); };
+// name: inferred, medium confidence: LockFreeMap<PathingRequest *,PathingTaskData *>::LockFreeMapIterator::~LockFreeMapIterator
+void C_00606e80::LockFreeMap_LockFreeMapIterator_Destructor_2() { *(void**)this = (void*)&DAT_00e027a4; }
 
 struct C_00607650 { void FUN_00607650(); };
 // Proposed name (inferred, low confidence): BSTMessageQueue::~BSTMessageQueue
@@ -175,21 +176,21 @@ struct C_00607830 { void FUN_00607830(); };
 // Proposed name (inferred, low confidence): BSTMessageQueue::~BSTMessageQueue
 void C_00607830::FUN_00607830() { *(void**)this = (void*)&DAT_00e0278c; }
 
-struct C_00679680 { void FUN_00679680(); };
-// Proposed name (inferred, medium confidence): StartMenu::Option::~Option
-void C_00679680::FUN_00679680() { *(void**)this = (void*)&DAT_00e07ffc; }
+struct C_00679680 { void StartMenu_Option_Destructor(); };
+// name: inferred, medium confidence: StartMenu::Option::~Option
+void C_00679680::StartMenu_Option_Destructor() { *(void**)this = (void*)&DAT_00e07ffc; }
 
 struct C_006c0980 { void FUN_006c0980(); };
 // pdb: RiffChunk::GetDataSize | FalloutAudioMedia.obj | fnv360_0822_debug, objrun_open, low
 void C_006c0980::FUN_006c0980() { *(void**)this = (void*)&DAT_00e0c8c4; }
 
-struct C_006ef220 { void FUN_006ef220(); };
-// Proposed name (inferred, medium confidence): IMemoryManagerFile::~IMemoryManagerFile
-void C_006ef220::FUN_006ef220() { *(void**)this = (void*)&DAT_00e12120; }
+struct C_006ef220 { void IMemoryManagerFile_Destructor(); };
+// name: inferred, medium confidence: IMemoryManagerFile::~IMemoryManagerFile
+void C_006ef220::IMemoryManagerFile_Destructor() { *(void**)this = (void*)&DAT_00e12120; }
 
-struct C_006f0180 { void FUN_006f0180(); };
-// Proposed name (inferred, medium confidence): SeenData::~SeenData
-void C_006f0180::FUN_006f0180() { *(void**)this = (void*)&DAT_00e12534; }
+struct C_006f0180 { void SeenData_Destructor(); };
+// name: inferred, medium confidence: SeenData::~SeenData
+void C_006f0180::SeenData_Destructor() { *(void**)this = (void*)&DAT_00e12534; }
 
 struct C_00724ff0 { void FUN_00724ff0(); };
 // Proposed name (inferred, low confidence): BSTFreeList::~BSTFreeList
@@ -203,73 +204,78 @@ struct C_0073a4c0 { void FUN_0073a4c0(); };
 // Proposed name (inferred, low confidence): BSTMessageQueue::~BSTMessageQueue
 void C_0073a4c0::FUN_0073a4c0() { *(void**)this = (void*)&DAT_00e150f0; }
 
-struct C_00748e20 { void FUN_00748e20(); };
-// Proposed name (inferred, medium confidence): LockFreeMap<MobileObject *,NiPointer<LipTask> >::LockFreeMapIterator::~LockFreeMapIterator
-void C_00748e20::FUN_00748e20() { *(void**)this = (void*)&DAT_00e15ca8; }
+struct C_00748e20 { void LockFreeMap_LockFreeMapIterator_Destructor_3(); };
+// name: inferred, medium confidence: LockFreeMap<MobileObject *,NiPointer<LipTask> >::LockFreeMapIterator::~LockFreeMapIterator
+void C_00748e20::LockFreeMap_LockFreeMapIterator_Destructor_3() { *(void**)this = (void*)&DAT_00e15ca8; }
 
-struct C_007d17f0 { void FUN_007d17f0(); };
-// Proposed name (inferred, medium confidence): CombatProcedure::~CombatProcedure
-void C_007d17f0::FUN_007d17f0() { *(void**)this = (void*)&DAT_00e1cf84; }
+struct C_007d17f0 { void CombatProcedure_Destructor(); };
+// name: inferred, medium confidence: CombatProcedure::~CombatProcedure
+void C_007d17f0::CombatProcedure_Destructor() { *(void**)this = (void*)&DAT_00e1cf84; }
 
-struct C_007f9220 { void FUN_007f9220(); };
-// Proposed name (inferred, medium confidence): BSSaveDataSystemUtility::~BSSaveDataSystemUtility
-void C_007f9220::FUN_007f9220() { *(void**)this = (void*)&DAT_00e20008; }
+struct C_007f9220 { void BSSaveDataSystemUtility_Destructor(); };
+// name: inferred, medium confidence: BSSaveDataSystemUtility::~BSSaveDataSystemUtility
+void C_007f9220::BSSaveDataSystemUtility_Destructor() { *(void**)this = (void*)&DAT_00e20008; }
 
-struct C_007f9360 { void FUN_007f9360(); };
-// Proposed name (inferred, medium confidence): BSSystemUtility::~BSSystemUtility
-void C_007f9360::FUN_007f9360() { *(void**)this = (void*)&DAT_00e20044; }
+struct C_007f9360 { void BSSystemUtility_Destructor(); };
+// name: inferred, medium confidence: BSSystemUtility::~BSSystemUtility
+void C_007f9360::BSSystemUtility_Destructor() { *(void**)this = (void*)&DAT_00e20044; }
 
-struct C_007f97e0 { void FUN_007f97e0(); };
+struct C_007f97e0 { void BSCacheDriveSystemUtility_Destructor(); };
 // pdb: BSCacheDriveSystemUtility::~BSCacheDriveSystemUtility | BSCacheDriveSystemUtility.obj | fnv360_0822_retail, objrun_open, low
-void C_007f97e0::FUN_007f97e0() { *(void**)this = (void*)&DAT_00e2006c; }
+// name: medium confidence, the symbol link and a separate reading agree
+void C_007f97e0::BSCacheDriveSystemUtility_Destructor() { *(void**)this = (void*)&DAT_00e2006c; }
 
-struct C_007f9850 { void FUN_007f9850(); };
+struct C_007f9850 { void BSGameDataSystemUtility_Destructor(); };
 // pdb: BSGameDataSystemUtility::~BSGameDataSystemUtility | BSGameDataSystemUtility.obj | fnv360_0822_retail, objrun_open, low
-void C_007f9850::FUN_007f9850() { *(void**)this = (void*)&DAT_00e2007c; }
+// name: medium confidence, the symbol link and a separate reading agree
+void C_007f9850::BSGameDataSystemUtility_Destructor() { *(void**)this = (void*)&DAT_00e2007c; }
 
-struct C_007f98b0 { void FUN_007f98b0(); };
+struct C_007f98b0 { void BSDiscBootSystemUtility_Destructor(); };
 // pdb: BSDiscBootSystemUtility::~BSDiscBootSystemUtility | BSDiscBootSystemUtility.obj | fnv360_0822_retail, objrun_open, low
-void C_007f98b0::FUN_007f98b0() { *(void**)this = (void*)&DAT_00e20098; }
+// name: medium confidence, the symbol link and a separate reading agree
+void C_007f98b0::BSDiscBootSystemUtility_Destructor() { *(void**)this = (void*)&DAT_00e20098; }
 
-struct C_00811450 { void FUN_00811450(); };
+struct C_00811450 { void NiIntersector_Destructor(); };
 // pdb: NiIntersector::~NiIntersector | NiIntersector.obj | fnv360_0822_retail, objrun_prop, medium
-void C_00811450::FUN_00811450() { *(void**)this = (void*)&DAT_00e20660; }
+void C_00811450::NiIntersector_Destructor() { *(void**)this = (void*)&DAT_00e20660; }
 
-struct C_008337f0 { void FUN_008337f0(); };
+struct C_008337f0 { void NiCullingProcess_Destructor(); };
 // pdb: NiCullingProcess::~NiCullingProcess | NiCullingProcess.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: BSTSingletonSDMBase<struct BSTSDMTraits<struct MovementControllerSetDescriptions,struct BSTSingletonSDMOpStaticBuffer<struct MovementControllerSetDescriptions> > >::QInstancePtr)
-void C_008337f0::FUN_008337f0() { *(void**)this = (void*)&DAT_00e21a24; }
+// name: medium confidence, the symbol link and a separate reading agree
+void C_008337f0::NiCullingProcess_Destructor() { *(void**)this = (void*)&DAT_00e21a24; }
 
 struct C_0086c3f0 { void FUN_0086c3f0(); };
 // pdb: BSCoreMessage::BSCoreMessage | BSCoreMessage.obj | fnv360_0822_retail, call_seq, high
 void C_0086c3f0::FUN_0086c3f0() { *(void**)this = (void*)&DAT_00e27ebc; }
 
-struct C_0086d120 { void FUN_0086d120(); };
-// Proposed name (inferred, medium confidence): IMemoryHeap::~IMemoryHeap
-void C_0086d120::FUN_0086d120() { *(void**)this = (void*)&DAT_00e27f54; }
+struct C_0086d120 { void IMemoryHeap_Destructor(); };
+// name: inferred, medium confidence: IMemoryHeap::~IMemoryHeap
+void C_0086d120::IMemoryHeap_Destructor() { *(void**)this = (void*)&DAT_00e27f54; }
 
-struct C_0089f4e0 { void FUN_0089f4e0(); };
+struct C_0089f4e0 { void NiBinaryStream_Destructor(); };
 // pdb: NiBinaryStream::~NiBinaryStream | NiBinaryStream.obj | fnv360_0822_retail, call_seq, high
-void C_0089f4e0::FUN_0089f4e0() { *(void**)this = (void*)&DAT_00e2c508; }
+void C_0089f4e0::NiBinaryStream_Destructor() { *(void**)this = (void*)&DAT_00e2c508; }
 
-struct C_0089fca0 { void FUN_0089fca0(); };
+struct C_0089fca0 { void NiSearchPath_Destructor(); };
 // pdb: NiSearchPath::~NiSearchPath | NiSearchPath.obj | fnv360_0822_retail, call_gap_sim, high
-void C_0089fca0::FUN_0089fca0() { *(void**)this = (void*)&DAT_00e2c5a4; }
+void C_0089fca0::NiSearchPath_Destructor() { *(void**)this = (void*)&DAT_00e2c5a4; }
 
-struct C_008d36c0 { void FUN_008d36c0(); };
-// Proposed name (inferred, medium confidence): hkpBroadPhaseCastCollector::~hkpBroadPhaseCastCollector
-void C_008d36c0::FUN_008d36c0() { *(void**)this = (void*)&DAT_00e32050; }
+struct C_008d36c0 { void hkpBroadPhaseCastCollector_Destructor(); };
+// name: inferred, medium confidence: hkpBroadPhaseCastCollector::~hkpBroadPhaseCastCollector
+void C_008d36c0::hkpBroadPhaseCastCollector_Destructor() { *(void**)this = (void*)&DAT_00e32050; }
 
-struct C_008dafa0 { void FUN_008dafa0(); };
-// Proposed name (inferred, medium confidence): hkpCharacterProxyListener::~hkpCharacterProxyListener
-void C_008dafa0::FUN_008dafa0() { *(void**)this = (void*)&DAT_00e329f4; }
+struct C_008dafa0 { void hkpCharacterProxyListener_Destructor(); };
+// name: inferred, medium confidence: hkpCharacterProxyListener::~hkpCharacterProxyListener
+void C_008dafa0::hkpCharacterProxyListener_Destructor() { *(void**)this = (void*)&DAT_00e329f4; }
 
-struct C_008dba10 { void FUN_008dba10(); };
-// Proposed name (inferred, medium confidence): hkaRaycastInterface::~hkaRaycastInterface
-void C_008dba10::FUN_008dba10() { *(void**)this = (void*)&DAT_00e32abc; }
+struct C_008dba10 { void hkaRaycastInterface_Destructor(); };
+// name: inferred, medium confidence: hkaRaycastInterface::~hkaRaycastInterface
+void C_008dba10::hkaRaycastInterface_Destructor() { *(void**)this = (void*)&DAT_00e32abc; }
 
-struct C_009161d0 { void FUN_009161d0(); };
+struct C_009161d0 { void hkpBoxShape_Destructor(); };
 // pdb: hkpBoxShape::~hkpBoxShape | hkpBoxShape.obj | tesv_win, callee_sim, low
-void C_009161d0::FUN_009161d0() { *(void**)this = (void*)&DAT_00dcc494; }
+// name: medium confidence, the symbol link and a separate reading agree
+void C_009161d0::hkpBoxShape_Destructor() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_00917200 { void FUN_00917200(); };
 // pdb: hkArrayUtil::destruct<int> | bhkRagdollPenetrationUtil.obj | fnv360_0822_debug, objrun_open, low
@@ -280,9 +286,9 @@ struct C_0092e800 { void FUN_0092e800(); };
 // Proposed name (inferred, medium confidence): hkMemory::~hkMemory
 void C_0092e800::FUN_0092e800() { *(void**)this = (void*)&DAT_00e3726c; }
 
-struct C_0097f0f0 { void FUN_0097f0f0(); };
+struct C_0097f0f0 { void hkpSimulation_Destructor(); };
 // pdb: hkpSimulation::~hkpSimulation | hkpSimulation.obj | fnv360_0822_retail, callee_sim, high
-void C_0097f0f0::FUN_0097f0f0() { *(void**)this = (void*)&DAT_00dcc494; }
+void C_0097f0f0::hkpSimulation_Destructor() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_00986640 { void FUN_00986640(); };
 // pdb: hkpReportContactMgr::~hkpReportContactMgr | hkpReportContactMgr.obj | tesv_win, callee_sim, low
@@ -292,9 +298,9 @@ struct C_009a5e50 { void FUN_009a5e50(); };
 // pdb: hkpSampledHeightFieldShape::~hkpSampledHeightFieldShape | hkpSampledHeightFieldShape.obj | tesv_win, callee_sim, low
 void C_009a5e50::FUN_009a5e50() { *(void**)this = (void*)&DAT_00dcc494; }
 
-struct C_009b31d0 { void FUN_009b31d0(); };
+struct C_009b31d0 { void hkObjectCopier_Destructor(); };
 // pdb: hkObjectCopier::~hkObjectCopier | hkObjectCopier.obj | fnv360_0822_retail, call_gap_sim, high
-void C_009b31d0::FUN_009b31d0() { *(void**)this = (void*)&DAT_00dcc494; }
+void C_009b31d0::hkObjectCopier_Destructor() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_00a28300 { void FUN_00a28300(); };
 // pdb: hkpDefaultToiResourceMgr::~hkpDefaultToiResourceMgr | hkpDefaultToiResourceMgr.obj | tesv_win, callee_sim, low
@@ -304,26 +310,27 @@ struct C_00a86200 { void FUN_00a86200(); };
 // Proposed name (inferred, low confidence): hkpMoppDefaultAssembler::~hkpMoppDefaultAssembler
 void C_00a86200::FUN_00a86200() { *(void**)this = (void*)&DAT_00dcc494; }
 
-struct C_00a89190 { void FUN_00a89190(); };
+struct C_00a89190 { void hkpMoppDefaultSplitter_Destructor(); };
 // pdb: hkpMoppDefaultSplitter::~hkpMoppDefaultSplitter | hkpMoppDefaultSplitter.obj | fnv360_0822_retail, objrun, high
-void C_00a89190::FUN_00a89190() { *(void**)this = (void*)&DAT_00dcc494; }
+void C_00a89190::hkpMoppDefaultSplitter_Destructor() { *(void**)this = (void*)&DAT_00dcc494; }
 
-struct C_00aa2570 { void FUN_00aa2570(); };
-// Proposed name (inferred, medium confidence): LockFreeMap<__int64,NiPointer<BSTask<__int64> > >::LockFreeMapIterator::~LockFreeMapIterator
-void C_00aa2570::FUN_00aa2570() { *(void**)this = (void*)&DAT_00e895e0; }
+struct C_00aa2570 { void LockFreeMap_LockFreeMapIterator_Destructor_4(); };
+// name: inferred, medium confidence: LockFreeMap<__int64,NiPointer<BSTask<__int64> > >::LockFreeMapIterator::~LockFreeMapIterator
+void C_00aa2570::LockFreeMap_LockFreeMapIterator_Destructor_4() { *(void**)this = (void*)&DAT_00e895e0; }
 
 struct C_00ba9550 { void FUN_00ba9550(); };
 // pdb: CIdvCamera::~CIdvCamera | Camera.obj | fnv360_0822_retail, call_seq, medium
 void C_00ba9550::FUN_00ba9550() { *(void**)this = (void*)&DAT_00ea7c04; }
 
-struct C_00bbd1d0 { void FUN_00bbd1d0(); };
-// Proposed name (inferred, medium confidence): std::locale::facet::~facet
-void C_00bbd1d0::FUN_00bbd1d0() { *(void**)this = (void*)&DAT_00ea7dec; }
+struct C_00bbd1d0 { void std_locale_facet_Destructor(); };
+// name: inferred, medium confidence: std::locale::facet::~facet
+void C_00bbd1d0::std_locale_facet_Destructor() { *(void**)this = (void*)&DAT_00ea7dec; }
 
-struct C_00bce610 { void FUN_00bce610(); };
+struct C_00bce610 { void BSFileCache_Destructor(); };
 // pdb: BSFileCache::~BSFileCache | BSFileCache.obj | fnv360_0721_beta, objrun_sim, low
-void C_00bce610::FUN_00bce610() { *(void**)this = (void*)&DAT_00ea83e4; }
+// name: medium confidence, the symbol link and a separate reading agree
+void C_00bce610::BSFileCache_Destructor() { *(void**)this = (void*)&DAT_00ea83e4; }
 
-struct C_00bcf3b0 { void FUN_00bcf3b0(); };
-// Proposed name (inferred, medium confidence): BSTaskletGroupData::~BSTaskletGroupData
-void C_00bcf3b0::FUN_00bcf3b0() { *(void**)this = (void*)&DAT_00ea84bc; }
+struct C_00bcf3b0 { void BSTaskletGroupData_Destructor(); };
+// name: inferred, medium confidence: BSTaskletGroupData::~BSTaskletGroupData
+void C_00bcf3b0::BSTaskletGroupData_Destructor() { *(void**)this = (void*)&DAT_00ea84bc; }

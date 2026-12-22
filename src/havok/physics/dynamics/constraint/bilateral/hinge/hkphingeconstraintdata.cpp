@@ -125,12 +125,13 @@ class FUN_00cbe750_C
     hkTransformCBE7 m_kPointA;
     hkTransformCBE7 m_kPointB;
 
-    hkBoolCBE7 FUN_00cbe750() const;
+    hkBoolCBE7 hkpHingeConstraintData_isValid() const;
 };
 
 // @fnv 0x00cbe750
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpHingeConstraintData::isValid | hkpHingeConstraintData.obj | fnv360_0822_retail, objrun_open, low
-hkBoolCBE7 FUN_00cbe750_C::FUN_00cbe750() const
+hkBoolCBE7 FUN_00cbe750_C::hkpHingeConstraintData_isValid() const
 {
     return m_kPointA.IsOrthonormal(0.001f) && m_kPointB.IsOrthonormal(0.001f);
 }
@@ -173,7 +174,7 @@ union hkVector4q
     }
 
     void FUN_004b4ab0(const hkRotation& r, const hkVector4q& v);
-    void FUN_00c7f690(const hkTransform& t, const hkVector4& v);
+    void hkVector4_setTransformedInversePos(const hkTransform& t, const hkVector4& v);
 };
 
 struct hkpHingeConstraintDataEx : public hkpHingeConstraintData

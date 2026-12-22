@@ -12,7 +12,7 @@ struct __declspec(align(16)) Matrix43
     float m10, m11, m12, m13;
     float m20, m21, m22, m23;
     float m30, m31, m32, m33;
-    void FUN_00cb2240(Matrix43* a, Matrix43* b);
+    void hkTransform_setMul(Matrix43* a, Matrix43* b);
     void FUN_00cb22c0(Transform* a, Matrix43* b);
 };
 // @fnv 0x00cb22c0
@@ -22,7 +22,7 @@ void Matrix43::FUN_00cb22c0(Transform* apTransform, Matrix43* apMatrix)
 {
     Matrix43 temp;
     apTransform->FUN_00ce5300(&temp);
-    this->FUN_00cb2240(&temp, apMatrix);
+    this->hkTransform_setMul(&temp, apMatrix);
 }
 
 struct FourFloatVector
@@ -35,11 +35,11 @@ struct FourFloatVector
 struct Matrix44;
 struct FUN_00cb21e0_shell
 {
-    void __thiscall FUN_00cb21e0(const Matrix44* source);
+    void __thiscall hkTransform_setInverse(const Matrix44* source);
 };
 struct FUN_00cb2240_shell
 {
-    void __thiscall FUN_00cb2240(const Matrix44* left, const Matrix44* right);
+    void __thiscall hkTransform_setMul(const Matrix44* left, const Matrix44* right);
 };
 __declspec(align(16)) struct Matrix44
 {
@@ -55,8 +55,8 @@ __declspec(align(16)) struct Matrix44
 void Matrix44::FUN_00cb2420(const Matrix44* left, const Matrix44* right)
 {
     Matrix44 tempMatrix;
-    ((FUN_00cb21e0_shell*)&tempMatrix)->FUN_00cb21e0(right);
-    ((FUN_00cb2240_shell*)this)->FUN_00cb2240(left, &tempMatrix);
+    ((FUN_00cb21e0_shell*)&tempMatrix)->hkTransform_setInverse(right);
+    ((FUN_00cb2240_shell*)this)->hkTransform_setMul(left, &tempMatrix);
 }
 
 union __declspec(intrin_type) __declspec(align(16)) __m128
@@ -193,7 +193,7 @@ __forceinline void S_00cb21e0_Transform::Body(const S_00cb21e0_Transform& t)
 }
 
 // @fnv 0x00cb21e0
-void FUN_00cb21e0_shell::FUN_00cb21e0(const Matrix44* source)
+void FUN_00cb21e0_shell::hkTransform_setInverse(const Matrix44* source)
 {
     ((S_00cb21e0_Transform*)this)->Body(*(const S_00cb21e0_Transform*)source);
 }

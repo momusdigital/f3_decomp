@@ -7,7 +7,7 @@ void* __cdecl InitAndReturnTail(void* a, void* b, void* c);
 extern int DAT_010c6bec;
 extern int DAT_010c6fd0;
 void* __cdecl InitAndReturnTail(void* a, void* b, void* c);
-void* __cdecl FUN_00da6e10(void* a, void* b, void* c);
+void* __cdecl hkListAgent3_invalidateTim(void* a, void* b, void* c);
 struct CpuOpaque;
 // FUN_00da08a0 : cdecl, 13 bytes
 //   mov ecx, [esp+4]
@@ -397,7 +397,7 @@ __forceinline void addEdge(int& mask, int value)
 }
 extern void*(__stdcall* DAT_00fdf110)();
 extern BSAudio* __cdecl FUN_00c85750();
-void* __cdecl FUN_00da6e10(void* a, void* b, void* c);
+void* __cdecl hkListAgent3_invalidateTim(void* a, void* b, void* c);
 extern int DAT_010cf7d4;
 extern int DAT_010cf804;
 extern char str_010cf830[];
@@ -483,9 +483,10 @@ struct StackTracer
 {
     int unk00, unk04;
     DebugFunctions* functions;
-    void FUN_00da2990(unsigned int* addresses, int count, void(__cdecl* output)(const char*, void*), void* context);
+    void hkStackTracer_dumpStackTrace(unsigned int* addresses, int count, void(__cdecl* output)(const char*, void*), void* context);
 };
 // @f3 0x009af7a0
+// name: medium confidence, the symbol link and a separate reading agree
 extern char DAT_00e7e230[];
 
 extern char DAT_00e7e208[];
@@ -502,7 +503,7 @@ extern void* (__stdcall* DAT_00d9b258)();
 extern int __cdecl FUN_00c04534(char*,unsigned int,const char*,...);
 
 // pdb: hkStackTracer::dumpStackTrace | hkStackTracer.obj | tesv_win, callee_sim, low
-void StackTracer::FUN_00da2990(unsigned int* addresses,int count,void(__cdecl* output)(const char*,void*),void* context)
+void StackTracer::hkStackTracer_dumpStackTrace(unsigned int* addresses,int count,void(__cdecl* output)(const char*,void*),void* context)
 
 {
 

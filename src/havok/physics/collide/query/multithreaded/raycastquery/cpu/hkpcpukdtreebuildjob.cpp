@@ -281,6 +281,7 @@ static __forceinline void S00d947e0_memClear16(int* p, int n)
 
 // Writes profiler records, clears a buffer, calls FUN_00d8d030, queues an S00d947e0_Cmd via a2->FUN_00d04b50, calls FUN_00df0680, then calls a2->ProcessCallback.
 // @f3 0x00a23820
+// name: medium confidence, the symbol link and a separate reading agree
 // 0x00a23820 - hkCpuSolveConstraintsJob (Havok thread pool): monitor-stream timer begin, solver
 // temporaries cleared, constraints solved, integrate-motion job queued, solver results exported, job finished.
 #include <new>
@@ -419,7 +420,7 @@ struct P2PQueueApi
 
 // pdb: hkCpuSolveConstraintsJob | hkpCpuSolveConstraintsJobs.obj | fnv360_0822_retail, strset, low
 // pdb params: tl, jobQueue, jobInOut
-void __cdecl FUN_00d947e0( S00d947e0_Obj** a1, S00d947e0_Queue* apQueue, S00d947e0_Data* apData )
+void __cdecl hkCpuSolveConstraintsJob( S00d947e0_Obj** a1, S00d947e0_Queue* apQueue, S00d947e0_Data* apData )
 {
     extern void* (__stdcall* DAT_00d9b080)( unsigned long );
     void __cdecl FUN_00a14ee0( void* info, void* schemas, void* accumulators, void* temp );

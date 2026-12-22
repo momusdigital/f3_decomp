@@ -10,7 +10,7 @@
 // @f3 0x0052ce20
 class FUN_0052ce20_Other {
 public:
-    void FUN_00799d30();
+    void CombatController_DebugCombatPlan();
 };
 
 class FUN_0052ce20_Obj {
@@ -283,11 +283,11 @@ public:
 
 // pdb: Script::DebugCombatPlanFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052ce20(int unk04, int unk08, FUN_0052ce20_Obj* p) {
+bool Script_DebugCombatPlanFunction(int unk04, int unk08, FUN_0052ce20_Obj* p) {
     if (p->slot_064()) {
         FUN_0052ce20_Other* o = p->slot_263();
         if (o) {
-            o->FUN_00799d30();
+            o->CombatController_DebugCombatPlan();
         }
     }
     return true;
@@ -298,7 +298,7 @@ class FUN_0052f920_Obj;
 
 class FUN_0052f920_Mgr {
 public:
-    FUN_0052f920_Obj* FUN_00b35640();
+    FUN_0052f920_Obj* TES_GetWorldSpace();
 };
 
 class FUN_0052f920_Obj {
@@ -315,10 +315,10 @@ extern FUN_0052f920_Mgr* DAT_0107a0d8;
 bool FUN_0052f920()
 {
     *((unsigned char*)DAT_0107a104 + 0x9a6) = 1;
-    if (DAT_0107a0d8->FUN_00b35640()) {
-        FUN_0052f920_Obj* o = DAT_0107a0d8->FUN_00b35640()->FUN_00501cc0();
+    if (DAT_0107a0d8->TES_GetWorldSpace()) {
+        FUN_0052f920_Obj* o = DAT_0107a0d8->TES_GetWorldSpace()->FUN_00501cc0();
         if (o) {
-            FUN_0052f920_Obj* p = DAT_0107a0d8->FUN_00b35640()->FUN_00501cc0();
+            FUN_0052f920_Obj* p = DAT_0107a0d8->TES_GetWorldSpace()->FUN_00501cc0();
             p->BGSTerrainManager_TriggerApocalypse();
         }
     }
@@ -327,8 +327,8 @@ bool FUN_0052f920()
 
 // @f3 0x0052bb30
 struct RunResult;
-class ResultOperation { public: void FUN_00be76f0(); };
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
+class ResultOperation { public: void XGamerProfile_RevokeCode(); };
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8,
     unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, RunResult** result);
 ResultOperation* __stdcall FUN_00be78d0(RunResult* result);
 
@@ -338,9 +338,9 @@ bool FUN_0052bb30(unsigned int a1, unsigned int a2, unsigned int a3,
     unsigned int a4, unsigned int a5, unsigned int a6, unsigned int unused, unsigned int a8)
 {
     RunResult* result = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &result))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result))
         return false;
-    FUN_00be78d0(result)->FUN_00be76f0();
+    FUN_00be78d0(result)->XGamerProfile_RevokeCode();
     return true;
 }
 
@@ -421,10 +421,10 @@ public:
     unsigned int unk11C;
     unsigned int unk120;
     unsigned char unk124, flag125;
-    void FUN_00799d30();
+    void CombatController_DebugCombatPlan();
 };
 class CallbackActor;
-class CallbackExtras { public: unsigned int unk00; void FUN_00413bf0(CallbackActor* actor); };
+class CallbackExtras { public: unsigned int unk00; void ExtraDataList_RemovePlayerCrimeListExtra(CallbackActor* actor); };
 class CallbackActor : public FUN_0052ce20_Obj {
 public:
     unsigned int unk04;
@@ -496,14 +496,14 @@ bool FUN_005231d0(unsigned int unusedFirst, unsigned int unusedSecond, CallbackA
     if (actor && actor->slot_064()) {
         if (actor->flagF8)
             reinterpret_cast<CallbackProcessState*>(actor->slot_263())->flag125 = 1;
-        actor->extras.FUN_00413bf0(actor);
+        actor->extras.ExtraDataList_RemovePlayerCrimeListExtra(actor);
     }
     return true;
 }
 
 // @f3 0x0052bb00
 namespace f3m_0052bb00 {
-struct List871 { void FUN_0040df20(); void FUN_0040e060(); };
+struct List871 { void ExtraDataList_RemoveSavedAnimation(); void FUN_0040e060(); };
 struct Ref871 {
     int unk00;
     int unk04;
@@ -522,15 +522,15 @@ struct Ref871 {
     int unk38;
     int unk3C;
     List871 list40;
-    void FUN_004e9c50();
+    void TESObjectREFR_ResetAttachedAnimation();
 };
 // pdb: Script::Reset3DStateFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_0052bb00(int unused1, int unused2, Ref871* object) {
     if (object) {
-        object->FUN_004e9c50();
+        object->TESObjectREFR_ResetAttachedAnimation();
         List871* list = &object->list40;
-        list->FUN_0040df20();
+        list->ExtraDataList_RemoveSavedAnimation();
         list->FUN_0040e060();
     }
     return true;
@@ -542,7 +542,7 @@ namespace f3m_00523b20 {
 struct Data895 { int unk00, unk04, unk08, unk0C; const char* text10; };
 // pdb: Script::ScriptEffectStartFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00523b20(int a, int b, int c, int d, int e, Data895* data, double* output) {
+bool __cdecl Script_ScriptEffectStartFunction(int a, int b, int c, int d, int e, Data895* data, double* output) {
     *output = 0.0;
     if (data && data->text10 && data->text10[0]) *output = 1.0;
     return true;
@@ -623,23 +623,23 @@ public:
     virtual void Unk3E();
     virtual void Unk3F();
     virtual bool FUN_slot40();
-    void FUN_006fdb60(unsigned int value);
+    void Actor_SetCriticalStage(unsigned int value);
 };
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptEventList* eventList, ...);
 
 // pdb: Script::SetCritStageFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052fe90(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj,
+bool __cdecl Script_SetCritStageFunction(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj,
     TESObjectREFR* containingObj, Script* scriptObj, ScriptEventList* eventList, double* result,
     unsigned int* opcodeOffsetPtr)
 {
     unsigned int value = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
         return false;
     if (thisObj && thisObj->FUN_slot40())
-        thisObj->FUN_006fdb60(value);
+        thisObj->Actor_SetCriticalStage(value);
     return true;
 }
 }
@@ -651,7 +651,7 @@ struct Mat9 { float m[9]; };
 struct ZeroArg { float f; bool b0, b1, b2, b3, b4; ZeroArg() : f(0.0f), b0(false), b1(false), b2(false), b3(false), b4(false) {} };
 struct Form { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; };
 struct Actor;
-struct Pool { void* FUN_0086b930(unsigned int n); };
+struct Pool { void* MemoryManager_Allocate(unsigned int n); };
 extern Pool DAT_01090a78;
 struct Link;
 struct Ref {
@@ -1092,7 +1092,7 @@ struct Ctrl {
 };
 struct Node {
   Link* unk00; Form* unk04; Vec3 unk08; float unk14; int unk18; float unk1c; bool unk20; int unk24; int unk28; Ref* unk2c; int unk30;
-  static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
+  static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
   Node() throw();
 };
 struct Hit {
@@ -1100,7 +1100,7 @@ struct Hit {
   Mat9 unk34; Vec3 unk58;
   void FUN_008264c0(ZeroArg* z);
 };
-struct Obj2 { void FUN_004e6580(Vec3* p); };
+struct Obj2 { void bhkCharacterController_SetPosition_2(Vec3* p); };
 struct Actor {
   virtual void s000();
   virtual void s001();
@@ -1245,18 +1245,18 @@ struct Actor {
   int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38;
   Form* unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c;
   Ctrl* unk60;
-  void FUN_004eeae0(Vec3* p);
+  void TESObjectREFR_SetLocationOnReference(Vec3* p);
   void FUN_004e8750(float f);
-  void FUN_004e8710(float f);
+  void TESObjectREFR_SetAngleOnReferenceX(float f);
   Mat9* FUN_004e7c10(Mat9* m);
-  void FUN_00706310();
-  Obj2* FUN_00764ea0();
-  void FUN_006f8ce0();
-  void FUN_007882f0(Node* n);
+  void Actor_GetOutofFurnitureQuick();
+  Obj2* MobileObject_GetCharController();
+  void Actor_StopMoving();
+  void PlayerCharacter_RequestPositionPlayer(Node* n);
   void PlayerCharacter_CheckForQuestTargetUpdate(Actor* a);
 };
 struct Mgr { bool TES_IsCellLoaded(Form* f, int a); };
-struct Misc { void FUN_0078d2a0(Actor* a, int b); };
+struct Misc { void ProcessLists_StopCombatandAlarmonActor(Actor* a, int b); };
 
 
 extern Misc DAT_0107c0a0;
@@ -1265,15 +1265,15 @@ extern FUN_0052f920_Mgr* DAT_0107a0d8;
 static inline Actor* Player() { return (Actor*)DAT_0107a104; }
 static inline Mgr* Manager() { return (Mgr*)DAT_0107a0d8; }
 void FUN_00619660();
-void FUN_008da3b0(Hit* h, int f);
-void FUN_004ee3e0(Actor* a, Form* f, Link* l);
+void bhkNiCollisionObject_ResetSim(Hit* h, int f);
+void TESObjectREFR_MoveRefToNewSpace(Actor* a, Form* f, Link* l);
 
 void FUN_00887da0(int s);
 extern const float DAT_FLTMAX;
 
 // pdb: Script::MoveToFunctionBase | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apMoveRef, apTargetRef, afX, afY, afZ
-void FUN_00528730(Actor* a, Ref* b, float dx, float dy, float dz)
+void Script_MoveToFunctionBase(Actor* a, Ref* b, float dx, float dy, float dz)
 {
     if (a == Player() && Player()->v22c(0))
         return;
@@ -1283,10 +1283,10 @@ void FUN_00528730(Actor* a, Ref* b, float dx, float dy, float dz)
         return;
     bool wasHigh = a->v100();
     if (wasHigh) {
-        DAT_0107c0a0.FUN_0078d2a0(a, 0);
+        DAT_0107c0a0.ProcessLists_StopCombatandAlarmonActor(a, 0);
         Ctrl* c = a->unk60;
         if (c && c->v4b8())
-            a->FUN_00706310();
+            a->Actor_GetOutofFurnitureQuick();
     }
     Form* form = b->unk3c;
     Link* link = b->FUN_004e8880();
@@ -1307,41 +1307,41 @@ void FUN_00528730(Actor* a, Ref* b, float dx, float dy, float dz)
             n->unk04 = form;
         }
         n->unk2c = b;
-        Player()->FUN_007882f0(n);
+        Player()->PlayerCharacter_RequestPositionPlayer(n);
         FUN_00619660();
         Player()->PlayerCharacter_CheckForQuestTargetUpdate(a);
         return;
     }
     bool flag = a->v0fc();
-    a->FUN_004eeae0(&pos);
+    a->TESObjectREFR_SetLocationOnReference(&pos);
     if (form && Manager()->TES_IsCellLoaded(form, 0)) {
         a->FUN_004e8750(rot.z);
-        a->FUN_004e8710(0.0f);
+        a->TESObjectREFR_SetAngleOnReferenceX(0.0f);
         Hit* h = a->v1d0();
         if (h) {
             h->unk58 = *a->v1f4();
             Mat9 tmp;
             h->unk34 = *a->FUN_004e7c10(&tmp);
-            FUN_008da3b0(h, 1);
+            bhkNiCollisionObject_ResetSim(h, 1);
             ZeroArg z;
             h->FUN_008264c0(&z);
         }
     } else if (a != Player() && flag) {
-        a->FUN_004e8710(DAT_FLTMAX);
+        a->TESObjectREFR_SetAngleOnReferenceX(DAT_FLTMAX);
     }
-    FUN_004ee3e0(a, form, link);
+    TESObjectREFR_MoveRefToNewSpace(a, form, link);
     if (a->unk3c && Manager()->TES_IsCellLoaded(a->unk3c, 0))
         a->v1c4();
     if (flag) {
-        Obj2* o = a->FUN_00764ea0();
+        Obj2* o = a->MobileObject_GetCharController();
         if (o)
-            o->FUN_004e6580(&pos);
+            o->bhkCharacterController_SetPosition_2(&pos);
     }
     if (wasHigh) {
         Ctrl* c2 = a->unk60;
         if (c2) {
             c2->v28();
-            a->FUN_006f8ce0();
+            a->Actor_StopMoving();
             a->unk60->v24(a, 1);
         } else {
             FUN_00887da0(0xdd6b0c);
@@ -1461,7 +1461,7 @@ bool Script_RemoveFromAllFactionsFunction(int unk04, int unk08, Obj* p)
 
 // @f3 0x00522f80
 namespace f3m_00522f80 {
-struct Child1023 { void FUN_0045c3e0(int value); };
+struct Child1023 { void Animation_SkipUpdate(int value); };
 struct Actor1023 {
     virtual void Slot000();
     virtual void Slot004();
@@ -1588,8 +1588,8 @@ struct Actor1023 {
 };
 // pdb: Script::SkipAnimFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00522f80(unsigned int unusedFirst, unsigned int unusedSecond, Actor1023* actor) {
-    if (actor && actor->GetScene()) actor->GetScene()->FUN_0045c3e0(0x14);
+bool __cdecl Script_SkipAnimFunction(unsigned int unusedFirst, unsigned int unusedSecond, Actor1023* actor) {
+    if (actor && actor->GetScene()) actor->GetScene()->Animation_SkipUpdate(0x14);
     return true;
 }
 }   // namespace f3m_00522f80
@@ -1644,7 +1644,7 @@ void FUN_00619660();
 }
 // pdb: Script::GetPlayerName | TESScriptFunctions.obj | fnv360_0721_retail, ustr_rel, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0053e240()
+bool Script_GetPlayerName()
 {
     f3m_0053e240::TileMenu* tile = new f3m_0053e240::TileMenu();
     f3m_0053e240::Menu* menu = new f3m_0053e240::Menu();
@@ -1670,7 +1670,7 @@ public:
 };
 namespace f3m_0052afb0 {
 struct Weapon52afb0 {
-    float FUN_0047cf30(int unused);
+    float ItemChange_GetItemHealth(int unused);
 };
 struct Process52afb0 {
     virtual void V000(); virtual void V004(); virtual void V008(); virtual void V00C();
@@ -1699,7 +1699,7 @@ struct Process52afb0 {
 struct ActorView52afb0 {
     char unk00[0x60];
     Process52afb0* process;
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
 };
 void __cdecl FUN_006195d0(const char* fmt, ...);
 }
@@ -1707,7 +1707,7 @@ using namespace f3m_0052afb0;
 
 // pdb: Script::GetWeaponHealthFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052afb0(void* paramInfo, void* scriptData, TESObjectREFR* thisObj)
+bool __cdecl Script_GetWeaponHealthFunction(void* paramInfo, void* scriptData, TESObjectREFR* thisObj)
 {
     bool result = true;
     Actor* actor = dynamic_cast<Actor*>(thisObj);
@@ -1716,9 +1716,9 @@ bool __cdecl FUN_0052afb0(void* paramInfo, void* scriptData, TESObjectREFR* this
         ActorView52afb0* view = (ActorView52afb0*)actor;
         Weapon52afb0* weapon = view->process->GetWeapon();
         if (weapon)
-            FUN_006195d0("%.2f/100.0", weapon->FUN_0047cf30(0));
+            FUN_006195d0("%.2f/100.0", weapon->ItemChange_GetItemHealth(0));
         else
-            FUN_006195d0("%s has no weapon equipped.", view->FUN_004e9a10());
+            FUN_006195d0("%s has no weapon equipped.", view->TESObjectREFR_GetFullName());
     }
     else
         result = false;
@@ -1741,13 +1741,13 @@ void __cdecl Script_IsPS3Function(int unused1, int unused2, int param3,
 
 // @f3 0x00526000
 namespace f3m_00526000 {
-extern void __cdecl FUN_00514260(unsigned int a, unsigned int b, unsigned int c, unsigned int d);
+extern void __cdecl Script_GetXPForNextLevelConditionFunction(unsigned int a, unsigned int b, unsigned int c, unsigned int d);
 
 // pdb: Script::GetXPForNextLevelFunction | TESScriptFunctions.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc + skyrim(objrun_open), high
 void __cdecl Script_GetXPForNextLevelFunction(unsigned int p1, unsigned int p2, unsigned int p3,
                           unsigned int p4, unsigned int p5, unsigned int p6,
                           unsigned int p7) {
-    FUN_00514260(p3, 0, 0, p7);
+    Script_GetXPForNextLevelConditionFunction(p3, 0, 0, p7);
 }
 }   // namespace f3m_00526000
 
@@ -1767,7 +1767,7 @@ void __cdecl FUN_006195d0(const char* fmt, ...);
 
 // pdb: Script::SetTargetDOF | TESScriptFunctions.obj | fnv360_0822_retail, ustr, high
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052c240() {
+bool __cdecl Script_SetTargetDOF() {
     unsigned int tlsIdx = *(volatile unsigned int*)&DAT_01179af4;
     void* tlsBlock = ((void**)__readfsdword(0x2c))[tlsIdx];
     if (*(unsigned char*)((char*)tlsBlock + 0x250) != 0) {
@@ -1783,7 +1783,7 @@ namespace f3m_00525860 {
 struct FUN_0052f920_Obj { };
 
 
-bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, ...);
+bool __cdecl Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, ...);
 
 bool __cdecl Script_GetIsSexConditionFunction(void*, unsigned int, unsigned int, void*);
 
@@ -1791,7 +1791,7 @@ bool __cdecl Script_GetIsSexConditionFunction(void*, unsigned int, unsigned int,
 bool __cdecl Script_GetPCIsSex(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* scriptObj, void* eventList, void* result, unsigned int* opcodeOffsetPtr)
 {
     unsigned int value;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
         return false;
     return Script_GetIsSexConditionFunction(DAT_0107a104, value, 0, result);
 }
@@ -1803,7 +1803,7 @@ struct RunResult { void TESObjectCELL_SetDetachTime(int, int); };
 bool Script_ResetCellFunction(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int unused, unsigned int a8)
 {
     RunResult* result = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &result))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result))
         return false;
     if (result)
         result->TESObjectCELL_SetDetachTime(-1, 0);
@@ -1831,11 +1831,11 @@ public:
 
 // pdb: Script::OnPackageChangeFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00527570(unsigned int a1, unsigned int a2, unsigned int a3,
+bool Script_OnPackageChangeFunction(unsigned int a1, unsigned int a2, unsigned int a3,
     unsigned int a4, unsigned int a5, EventList* a6, double* result, unsigned int a8)
 {
     RunResult* value = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, (unsigned int)a6, &value))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, (unsigned int)a6, &value))
         return false;
     *result = 0.0;
     if (a3 != 0 && a6 != 0 && a6->FUN_00518430((int)value, 2048))
@@ -2090,7 +2090,7 @@ namespace m524f80 {
 
 class Target {
 public:
-    bool FUN_0055c9c0(unsigned int value);
+    bool TESQuest_SetStageDone(unsigned int value);
 };
 
 }
@@ -2110,10 +2110,10 @@ bool __cdecl FUN_00524f80(
     *result = 0.0;
     m524f80::Target* target = 0;
     unsigned int value = 0;
-    if (!f3m_0052fe90::f3m_0052fe90::FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr,
+    if (!f3m_0052fe90::f3m_0052fe90::Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr,
             thisObj, containingObj, scriptObj, eventList, &target, &value))
         return false;
-    if (target && target->FUN_0055c9c0(value))
+    if (target && target->TESQuest_SetStageDone(value))
         *result = 1.0;
     return true;
 }
@@ -2126,7 +2126,7 @@ struct RefMap0040
 public:
     int unk00;
     int unk04;
-    void FUN_0040a3f0(unsigned char key);
+    void BaseExtraList_RemoveExtra_2(unsigned char key);
 };
 
 class Proc0052e4f0
@@ -2418,7 +2418,7 @@ void __stdcall FUN_0052e4f0(Ref0052e4f0* obj)
         if (proc)
             proc->V30C(0);
     }
-    obj->map40.FUN_0040a3f0(0x73);
+    obj->map40.BaseExtraList_RemoveExtra_2(0x73);
 }
 }   // namespace f3m_0052e4f0
 
@@ -2455,11 +2455,11 @@ struct Mgr {
     int FUN_006a0250(Entry* e, void* ref);
 };
 
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
                           void* thisObj, void* containingObj, void* scriptObj,
                           void* eventList, void* result);
 void FUN_006a0440();
-bool FUN_00619310();
+bool Interface_IsDebugTextVisible();
 void __cdecl FUN_006195d0(const char* fmt, ...);
 
 extern Mgr* DAT_01077ae0;
@@ -2470,19 +2470,19 @@ using namespace f3m_0052c840;
 
 // pdb: Script::SendSherlockDebugPage | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052c840(void* paramInfo, void* scriptData, void* thisObj, void* containingObj,
+bool Script_SendSherlockDebugPage(void* paramInfo, void* scriptData, void* thisObj, void* containingObj,
                   void* scriptObj, void* eventList, void* unused, unsigned int* opcodeOffsetPtr)
 {
     Out out = {0};
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj,
                       eventList, &out))
         return true;
-    if (!FUN_00619310() && out.first == 0) {
+    if (!Interface_IsDebugTextVisible() && out.first == 0) {
         FUN_006195d0("You must supply a debug page name if debug text is not showing");
         return true;
     }
     Entry* entry;
-    if (FUN_00619310() && out.first == 0) {
+    if (Interface_IsDebugTextVisible() && out.first == 0) {
         if (!DAT_01077ae0)
             FUN_006a0440();
         entry = &DAT_01077ae0->entries[DAT_01077ae0->index18];
@@ -2506,7 +2506,7 @@ bool Script_GetIsID(unsigned int a1, unsigned int a2, unsigned int a3,
     unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7, unsigned int a8)
 {
     RunResult* result = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &result))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result))
         return false;
     return Script_GetIsIDConditionFunction(a3, result, 0, a7);
 }
@@ -2514,19 +2514,19 @@ bool Script_GetIsID(unsigned int a1, unsigned int a2, unsigned int a3,
 
 // @f3 0x0052efd0
 namespace f3m_0052efd0 {
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8,
     unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6,
     unsigned int* result);
-bool __cdecl FUN_005139c0(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4);
+bool __cdecl Script_GetIsAlignmentConditionFunction(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4);
 
 // pdb: Script::GetIsAlignmentFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(objrun), high
 bool __cdecl Script_GetIsAlignmentFunction(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4,
     unsigned int a5, unsigned int a6, unsigned int unused, unsigned int a8)
 {
     unsigned int value = 1;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &value))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &value))
         return false;
-    return FUN_005139c0(a3, value, 0, unused);
+    return Script_GetIsAlignmentConditionFunction(a3, value, 0, unused);
 }
 }   // namespace f3m_0052efd0
 
@@ -2537,15 +2537,15 @@ struct Script;
 struct ScriptEventList;
 class TESObjectREFR;
 
-extern "C" bool __cdecl FUN_00513740(TESObjectREFR* thisObj, int unkarg1, int unkarg2, double* result);
+extern "C" bool __cdecl Script_GetMinorCrimeCountConditionFunction(TESObjectREFR* thisObj, int unkarg1, int unkarg2, double* result);
 
 // pdb: Script::GetMinorCrimeCountFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052e990(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj,
+bool __cdecl Script_GetMinorCrimeCountFunction(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj,
     TESObjectREFR* containingObj, Script* scriptObj, ScriptEventList* eventList,
     double* result, unsigned int* opcodeOffsetPtr)
 {
-    return FUN_00513740(thisObj, 0, 0, result);
+    return Script_GetMinorCrimeCountConditionFunction(thisObj, 0, 0, result);
 }
 }   // namespace f3m_0052e990
 
@@ -2590,14 +2590,14 @@ bool __cdecl Script_GetOpenStateFunction(ParamInfo* paramInfo, void* scriptData,
 namespace f3m_00524710 {
 struct Obj;
 
-bool __cdecl FUN_0050f570(Obj* object, int a, int b, double* output);
+bool __cdecl Script_GetVampireConditionFunction(Obj* object, int a, int b, double* output);
 
 // pdb: Script::GetVampire | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: `anonymous namespace'::OutputInfoStream::operator bool)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_00524710(int unused1, int unused2, Obj* object, int unused3,
                           int unused4, int unused5, double* output)
 {
-    return FUN_0050f570(object, 0, 0, output);
+    return Script_GetVampireConditionFunction(object, 0, 0, output);
 }
 }   // namespace f3m_00524710
 
@@ -2612,7 +2612,7 @@ public:
 
 class TexMap {
 public:
-    void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
+    void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
     TexMap();
     virtual void v00();
     virtual void v04();
@@ -2642,12 +2642,12 @@ class TexProperty {
 public:
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18;
     MapArray m_kMaps;
-    void FUN_00530a70(TexTexture* pkTexture);
+    void NiTexturingProperty_SetBaseTexture(TexTexture* pkTexture);
 };
 
 // pdb: NiTexturingProperty::SetBaseTexture | TESScriptFunctions.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: pkTexture
-void TexProperty::FUN_00530a70(TexTexture* pkTexture)
+void TexProperty::NiTexturingProperty_SetBaseTexture(TexTexture* pkTexture)
 {
     TexMap* pkMap = m_kMaps.m_pBase[0];
     if (!pkMap)
@@ -2673,7 +2673,7 @@ void TexProperty::FUN_00530a70(TexTexture* pkTexture)
 // @f3 0x00524250
 class FlagObj_524250 {
 public:
-    bool FUN_00727170(int a);
+    bool ActiveEffect_CheckCast(int a);
     void FUN_006d45d0();
 };
 
@@ -2685,7 +2685,7 @@ extern FlagObj_524250* DAT_010799fc;
 bool FUN_00524250()
 {
     if (DAT_01079b64) {
-        if (DAT_010799fc->FUN_00727170(-1)) {
+        if (DAT_010799fc->ActiveEffect_CheckCast(-1)) {
             DAT_010799fc->FUN_006d45d0();
         }
     }
@@ -2754,19 +2754,19 @@ struct ParamResult {
     const char* text1C;
 };
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj,
     ScriptEventList* eventList, ParamResult** result);
 
 // pdb: Script::SetActorFullNameFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00539d20(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj,
+bool __cdecl Script_SetActorFullNameFunction(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj,
     TESObjectREFR* containingObj, Script* scriptObj, ScriptEventList* eventList,
     double* unusedResult, unsigned int* opcodeOffsetPtr)
 {
     ParamResult* result = 0;
     if (thisObj) {
-        if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &result))
+        if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &result))
             return false;
         if (result) {
             if (thisObj->FUN_slot40()) {
@@ -3085,11 +3085,11 @@ public:
     virtual void slot_264();
     virtual void slot_265();
     virtual void slot_266(int value);
-    void FUN_006f9700(int a1, int a2, int a3, int a4, int a5,
+    void Actor_InitiateUseWeaponPackage(int a1, int a2, int a3, int a4, int a5,
                       bool b1, bool b2, bool b3, bool b4);
 };
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj,
     ScriptEventList* eventList, ...);
 
@@ -3107,12 +3107,12 @@ bool __cdecl Script_UseWeaponFunction(ParamInfo* paramInfo, void* scriptData, TE
     int a7 = 0;
     int a8 = 0;
     int a9 = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList,
                       &a1, &a2, &a3, &a4, &a5, &a6, &a7, &a8, &a9))
         return false;
     if (thisObj->slot_064()) {
         thisObj->slot_266(0);
-        thisObj->FUN_006f9700(a1, a2, a3, a4, a9, a5 != 0, a6 != 0, a7 != 0, a8 != 0);
+        thisObj->Actor_InitiateUseWeaponPackage(a1, a2, a3, a4, a9, a5 != 0, a6 != 0, a7 != 0, a8 != 0);
     }
     return true;
 }
@@ -3126,7 +3126,7 @@ namespace f3m_0053dbc0 {
 // counted MSVC new[] block, so delete[] tears the elements down through the
 // compiler helper and returns the block (pointer - 4) to the memory manager.
 struct DeallocPool {
-    void* FUN_0086b930(unsigned int n);
+    void* MemoryManager_Allocate(unsigned int n);
     void _DeallocateAlias(void* p);
 };
 
@@ -3143,11 +3143,11 @@ class Sub58_b9960 {
 public:
     void** m_vtbl;
     PixelDataRef* m_refs;
-    void* FUN_0053dbc0(int flags);
+    void* NiTArray_ScalarDeletingDestructor(int flags);
 };
 
 // pdb: NiTArray<NiPointer<NiTexture>,NiTNewInterface<NiPointer<NiTexture> > >::`scalar deleting destructor' | TESScriptFunctions.obj | fnv360_0822_retail, vtable, medium
-void* Sub58_b9960::FUN_0053dbc0(int flags)
+void* Sub58_b9960::NiTArray_ScalarDeletingDestructor(int flags)
 {
     m_vtbl = DAT_00dd8fb0;
     delete[] m_refs;
@@ -3170,26 +3170,26 @@ int __cdecl Script_GetClothingValue(unsigned int a1, unsigned int a2, unsigned i
 
 // @f3 0x0052e0e0
 namespace f3m_0052e0e0 {
-bool __cdecl FUN_006c41f0(int a1);
+bool __cdecl FalloutRadio_Update(int a1);
 
 // pdb: Script::ForceRadioStationUpdateFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052e0e0()
+bool Script_ForceRadioStationUpdateFunction()
 {
-    FUN_006c41f0(1);
+    FalloutRadio_Update(1);
     return true;
 }
 }   // namespace f3m_0052e0e0
 
 // @f3 0x0052e850
 namespace f3m_0052e850 {
-int __cdecl FUN_00619df0(int a1);
+int __cdecl Interface_CreateRaceSexMenu(int a1);
 
 // pdb: Script::TestRaceSexTerminalFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052e850()
+bool __cdecl Script_TestRaceSexTerminalFunction()
 {
-    FUN_00619df0(0);
+    Interface_CreateRaceSexMenu(0);
     return true;
 }
 }   // namespace f3m_0052e850
@@ -3197,8 +3197,8 @@ bool __cdecl FUN_0052e850()
 // @f3 0x005253a0
 #include <string.h>
 namespace f3m_005253a0 {
-char __cdecl FUN_00517950(int a1, int a2, int* a3, int* a4, int a5, int a6, int a7, int* out1, int* out2);
-char __cdecl FUN_005100C0(int* a1, int a2, int a3, double* a4);
+char __cdecl Script_ParseParameters(int a1, int a2, int* a3, int* a4, int a5, int a6, int a7, int* out1, int* out2);
+char __cdecl Script_GetInCellConditionFunction_2(int* a1, int a2, int a3, double* a4);
 
 struct TwoInts {
     int v9;
@@ -3210,10 +3210,10 @@ char __cdecl Script_GetInCellParam(int a1, int a2, int* a3, int a4, int a5, int 
 {
     TwoInts s;
     memset(&s, 0, sizeof(s));
-    char result = FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &s.v10, &s.v9);
+    char result = Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &s.v10, &s.v9);
     if (!result)
         return result;
-    return FUN_005100C0(a3, s.v10, s.v9, a7);
+    return Script_GetInCellConditionFunction_2(a3, s.v10, s.v9, a7);
 }
 }   // namespace f3m_005253a0
 
@@ -3237,7 +3237,7 @@ public:
     virtual void Unk00();
 };
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptEventList* eventList, ...);
 bool __cdecl Script_GetDetectedConditionFunction(TESObjectREFR* a1, TESObjectREFR* a2, unsigned int a3, double* a4);
 
@@ -3247,7 +3247,7 @@ bool __cdecl Script_GetDetected(ParamInfo* paramInfo, void* scriptData, TESObjec
     unsigned int* opcodeOffsetPtr)
 {
     TESObjectREFR* value = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
         return false;
     return Script_GetDetectedConditionFunction(thisObj, value, 0, result);
 }
@@ -3274,27 +3274,27 @@ struct ParamInfo {};
 struct TESObjectREFR {};
 struct Script {};
 struct ScriptEventList {};
-bool __cdecl FUN_00517950(ParamInfo* a1, void* a2, unsigned int* a3, TESObjectREFR* a4, TESObjectREFR* a5, Script* a6, ScriptEventList* a7, ...);
-bool __cdecl FUN_005103F0(TESObjectREFR* a1, unsigned int a2, int a3, double* a4);
+bool __cdecl Script_ParseParameters(ParamInfo* a1, void* a2, unsigned int* a3, TESObjectREFR* a4, TESObjectREFR* a5, Script* a6, ScriptEventList* a7, ...);
+bool __cdecl Script_GetIsVoiceTypeConditionFunction(TESObjectREFR* a1, unsigned int a2, int a3, double* a4);
 // pdb: Script::GetIsVoiceTypeFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetIsVoiceTypeFunction(ParamInfo* a1, void* a2, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptEventList* a6, double* a7, unsigned int* a8)
 {
     unsigned int value = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &value))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &value))
         return false;
-    return FUN_005103F0(a3, value, 0, a7);
+    return Script_GetIsVoiceTypeConditionFunction(a3, value, 0, a7);
 }
 }   // namespace f3m_00524040
 
 // @f3 0x00529540
 namespace f3m_00529540 {
 namespace match529540 {
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
 void __cdecl Script_GetPCFactionMurderConditionFunction(void*,void*,int,void*);
 // pdb: Script::GetPCFactionMurderFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetPCFactionMurderFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h) {
  void* result=0;
- if(!FUN_00517950(a,b,h,c,d,e,f,&result)) return false;
+ if(!Script_ParseParameters(a,b,h,c,d,e,f,&result)) return false;
  Script_GetPCFactionMurderConditionFunction(c,result,0,g);
  return true;
 }
@@ -3396,7 +3396,7 @@ namespace f3m_005238c0 {
 
 struct RunResult;
 
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8,
     unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, RunResult** result);
 
 // pdb: Script::SetLocationSpecificLoadScreensOnlyFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::AddMusicFunction)
@@ -3405,7 +3405,7 @@ bool __cdecl FUN_005238c0(unsigned int a1, unsigned int a2, unsigned int a3,
     unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7, unsigned int a8)
 {
     RunResult* result = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &result))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result))
         return false;
     unsigned char dl = (result != 0) ? 1 : 0;
     DAT_01071b70 = dl;
@@ -3422,23 +3422,23 @@ void __cdecl FUN_00619ed0();bool __cdecl FUN_005224d0(){FUN_00619ed0();return tr
 // @f3 0x0052e4e0
 // Proposed name (inferred, low confidence): Script::ClearScreenBloodFunction
 namespace f3m_0052e4e0 {
-void __cdecl FUN_00491eb0();bool __cdecl FUN_0052e4e0(){FUN_00491eb0();return true;}
+void __cdecl ScreenSplatter_Clear();bool __cdecl FUN_0052e4e0(){ScreenSplatter_Clear();return true;}
 }   // namespace f3m_0052e4e0
 
 // @f3 0x0052e620
 // Proposed name (inferred, low confidence): Script::CloseAllMenusFunction
 namespace f3m_0052e620 {
-void __cdecl FUN_006194f0();bool __cdecl FUN_0052e620(){FUN_006194f0();return true;}
+void __cdecl Interface_EmergencyCloseAllMenusAndBreakStuff();bool __cdecl FUN_0052e620(){Interface_EmergencyCloseAllMenusAndBreakStuff();return true;}
 }   // namespace f3m_0052e620
 
 // @f3 0x00527d00
 namespace f3m_00527d00 {
 namespace match527d00 {
-bool FUN_00512350(void*,int,int,void*);
+bool Script_IsTorchOutConditionFunction(void*,int,int,void*);
 // pdb: Script::IsHorseStolenFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: Script::IsTorchOutFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool FUN_00527d00(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {
- if(c) return FUN_00512350(c,0,0,g);
+ if(c) return Script_IsTorchOutConditionFunction(c,0,0,g);
  return true;
 }
 }
@@ -3481,7 +3481,7 @@ void __cdecl FUN_006195d0(unsigned int);void __cdecl FUN_00524510(unsigned int v
 namespace f3m_00530350 {
 // pdb: Script::RadioShutOffFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-void __cdecl FUN_006c0d10(unsigned int);bool __cdecl FUN_00530350(){FUN_006c0d10(0);return true;}
+void __cdecl FUN_006c0d10(unsigned int);bool __cdecl Script_RadioShutOffFunction(){FUN_006c0d10(0);return true;}
 }   // namespace f3m_00530350
 
 // @f3 0x00523b80
@@ -3492,7 +3492,7 @@ struct State523b80 {
 };
 // pdb: Script::ScriptEffectUpdateFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00523b80(int a,int b,int c,int d,State523b80* state,int f,double* out) {
+bool __cdecl Script_ScriptEffectUpdateFunction(int a,int b,int c,int d,State523b80* state,int f,double* out) {
  *out=0.0;
  if(state && &state->unk18 && state->unk29) *out=1.0;
  return true;
@@ -3501,10 +3501,10 @@ bool __cdecl FUN_00523b80(int a,int b,int c,int d,State523b80* state,int f,doubl
 
 // @f3 0x00522a90
 namespace f3m_00522a90 {
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int, signed char*);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int, signed char*);
 extern bool __cdecl Script_GetAngleConditionFunction(int,int,int,int);
 // pdb: Script::GetAngleFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
-bool Script_GetAngleFunction(int a,int b,int c,int d,int e,int f,int g,int h){ signed char value; if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false; return Script_GetAngleConditionFunction(c,value,0,g); }
+bool Script_GetAngleFunction(int a,int b,int c,int d,int e,int f,int g,int h){ signed char value; if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false; return Script_GetAngleConditionFunction(c,value,0,g); }
 }   // namespace f3m_00522a90
 
 // @f3 0x00523bb0
@@ -3513,7 +3513,7 @@ struct Value523bb0 { int unk00; float unk04; };
 struct Context523bb0 { int unk00; int unk04; int unk08; int unk0C; Value523bb0* unk10; };
 // pdb: Script::ScriptEffectElapsedTimeFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00523bb0(int a,int b,int c,int d,int e,Context523bb0* context,double* out) {
+bool __cdecl Script_ScriptEffectElapsedTimeFunction(int a,int b,int c,int d,int e,Context523bb0* context,double* out) {
  *out=0.0;
  if(context && context->unk10) *out=context->unk10->unk04;
  return true;
@@ -3522,10 +3522,10 @@ bool __cdecl FUN_00523bb0(int a,int b,int c,int d,int e,Context523bb0* context,d
 
 // @f3 0x00529450
 namespace f3m_00529450 {
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 extern void __cdecl Script_GetPCExpelledConditionFunction(int,int,int,int);
 // pdb: Script::GetPCExpelledFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
-bool Script_GetPCExpelledFunction(int a,int b,int c,int d,int e,int f,int g,int h){ int value=0; if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false; Script_GetPCExpelledConditionFunction(c,value,0,g); return true; }
+bool Script_GetPCExpelledFunction(int a,int b,int c,int d,int e,int f,int g,int h){ int value=0; if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false; Script_GetPCExpelledConditionFunction(c,value,0,g); return true; }
 }   // namespace f3m_00529450
 
 // @f3 0x00528d00
@@ -3540,10 +3540,10 @@ bool Script_GetDayOfWeekFunction(void* a,void* b,void* c,void* d,void* e,void* f
 // @f3 0x00524950
 namespace f3m_00524950 {
 namespace Script4950 {
-extern bool __cdecl FUN_00517950(unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned*);
+extern bool __cdecl Script_ParseParameters(unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned*);
 extern bool __cdecl Script_GetItemCountConditionFunction(unsigned, unsigned, int, unsigned);
 // pdb: Script::GetItemCount | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
-bool Script_GetItemCount(unsigned a, unsigned b, unsigned c, unsigned d, unsigned e, unsigned f, unsigned g, unsigned h) { unsigned value=0; if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false; return Script_GetItemCountConditionFunction(c,value,0,g); }
+bool Script_GetItemCount(unsigned a, unsigned b, unsigned c, unsigned d, unsigned e, unsigned f, unsigned g, unsigned h) { unsigned value=0; if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false; return Script_GetItemCountConditionFunction(c,value,0,g); }
 }
 }   // namespace f3m_00524950
 
@@ -3553,33 +3553,33 @@ struct Setting52e540 {
 };
 extern Setting52e540* DAT_0106cddc;
 extern void __cdecl FUN_00619660();
-extern void __cdecl FUN_00679960();
+extern void __cdecl StartMenu_ChooseMainMenu();
 // pdb: Script::ExitGame | TESScriptFunctions.obj | fnv360_0721_retail, udata, high
 bool __cdecl Script_ExitGame() {
  DAT_0106cddc->unk24=1.0f;
- FUN_00619660(); FUN_00679960(); return true;
+ FUN_00619660(); StartMenu_ChooseMainMenu(); return true;
 }
 
 // @f3 0x0052a2f0
 namespace f3m_0052a2f0 {
 
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
-extern void __cdecl FUN_00679590();
-extern void __cdecl FUN_006794c0(int);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
+extern void __cdecl SPECIALBookMenu_Create_2();
+extern void __cdecl SPECIALBookMenu_Create(int);
 // pdb: Script::ShowSPECIALBookMenu | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052a2f0(int a,int b,int c,int d,int e,int f,int g,int h){if(DAT_0107a104){int value=0; if(!FUN_00517950(a,b,h,c,d,e,f,&value)){FUN_00679590(); return true;} FUN_006794c0(value);} return true;}
+bool Script_ShowSPECIALBookMenu(int a,int b,int c,int d,int e,int f,int g,int h){if(DAT_0107a104){int value=0; if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)){SPECIALBookMenu_Create_2(); return true;} SPECIALBookMenu_Create(value);} return true;}
 
 }   // namespace f3m_0052a2f0
 
 // @f3 0x0052e1e0
 namespace f3m_0052e1e0 {
-struct Reference1447 { void FUN_004ed1e0(unsigned int); };
+struct Reference1447 { void TESObjectREFR_SetMerchantContainer(unsigned int); };
 // pdb: Script::RemoveMerchantContainer | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052e1e0(unsigned int unused1,unsigned int unused2,Reference1447* reference)
+bool __cdecl Script_RemoveMerchantContainer(unsigned int unused1,unsigned int unused2,Reference1447* reference)
 {
-    reference->FUN_004ed1e0(0);
+    reference->TESObjectREFR_SetMerchantContainer(0);
     return true;
 }
 }   // namespace f3m_0052e1e0
@@ -3591,7 +3591,7 @@ namespace Command1448 {
 }
 // pdb: Script::ResetAllTerminals | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052e530()
+bool __cdecl Script_ResetAllTerminals()
 {
     Command1448::DAT_0107a104->PlayerCharacter_DebugResetAllTerminals();
     return true;
@@ -3664,7 +3664,7 @@ public:
     int unk64;
     Mid522380* mid68;
 };
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8,
     unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, int* out1, int* out2);
 // pdb: Script::SetFogDepthFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
@@ -3674,7 +3674,7 @@ bool __cdecl FUN_00522380(unsigned int a1, unsigned int a2, unsigned int a3,
     float second;
     int v12 = 0;
     int v11 = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &v12, &v11))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &v12, &v11))
         return false;
     const char* name = ((Mgr522380*)DAT_0107a0d8)->mid68->shader20->GetName();
     if (name) {
@@ -3697,7 +3697,7 @@ struct Target1453
 Target1453* __cdecl Sky_GetInstance();
 // pdb: Script::ReleaseWeatherOverride | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00531170()
+bool __cdecl Script_ReleaseWeatherOverride()
 {
     Sky_GetInstance()->value1C=0;
     return true;
@@ -3723,14 +3723,14 @@ unsigned char __cdecl Script_IsWaitingFunction(int a1, int a2, int a3, int a4, i
 
 // @f3 0x00526640
 namespace f3m_00526640 {
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 struct Manager526640 { void FUN_00775c00(int,int,int); };
 
 // pdb: Script::AddTopicFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_00526640(int a,int b,int c,int d,int e,int f,int g,int h) {
  int value=0;
- if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false;
+ if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false;
  ((Manager526640*)DAT_0107a104)->FUN_00775c00(value,1,0);
  return true;
 }
@@ -3756,7 +3756,7 @@ namespace f3m_0052c2b0 {
 void __cdecl FUN_00b2f5e0();
 // pdb: Script::ClearAdaptedLight | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052c2b0()
+bool __cdecl Script_ClearAdaptedLight()
 {
     if(DAT_0116f20e) FUN_00b2f5e0();
     return true;
@@ -3768,7 +3768,7 @@ namespace f3m_00523eb0 {
 int __cdecl Script_GetDisabledConditionFunction(void*,int,int,double*);
 // pdb: Script::GetDisabledFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-int __cdecl FUN_00523eb0(int a,int b,void* object,int d,int e,int argument,double* result) {
+int __cdecl Script_GetDisabledFunction(int a,int b,void* object,int d,int e,int argument,double* result) {
     return Script_GetDisabledConditionFunction(object,argument,0,result);
 }
 }   // namespace f3m_00523eb0
@@ -3777,26 +3777,27 @@ int __cdecl FUN_00523eb0(int a,int b,void* object,int d,int e,int argument,doubl
 namespace f3m_005295a0 {
 namespace Script95A0 {
 struct Target { void FUN_005512f0(int mask,int value); };
-extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,Target**,unsigned*);
+extern bool __cdecl Script_ParseParameters(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,Target**,unsigned*);
 // pdb: Script::SetPCFactionMurderFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
-bool Script_SetPCFactionMurderFunction(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { Target* target=0; unsigned enabled=0; if(!FUN_00517950(a,b,h,c,d,e,f,&target,&enabled)) return false; if(enabled) { target->FUN_005512f0(64,1); return true; } else { target->FUN_005512f0(64,0); return true; } }
+bool Script_SetPCFactionMurderFunction(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { Target* target=0; unsigned enabled=0; if(!Script_ParseParameters(a,b,h,c,d,e,f,&target,&enabled)) return false; if(enabled) { target->FUN_005512f0(64,1); return true; } else { target->FUN_005512f0(64,0); return true; } }
 }
 }   // namespace f3m_005295a0
 
 // @f3 0x0053e320
 namespace f3m_0053e320 {
 namespace Command1462 { extern void* DAT_0107a104; }
-bool __cdecl FUN_0053e240();
+bool __cdecl Script_GetPlayerName();
 // pdb: Script::ShowNameMenu | TESScriptFunctions.obj | fnv360_0721_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_0053e320()
 {
-    if(Command1462::DAT_0107a104) return FUN_0053e240();
+    if(Command1462::DAT_0107a104) return Script_GetPlayerName();
     return true;
 }
 }   // namespace f3m_0053e320
 
 // @f3 0x0052f3b0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0052f3b0 {
 struct Node52f3b0 {
  int unk00;
@@ -4319,14 +4320,14 @@ struct Vt52f3b0 {
 };
 struct Obj52f3b0 {
  Vt52f3b0* vtable; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; Base52f3b0* base;
- void FUN_00729880();
+ void Character_Reset3D();
 };
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 // pdb: Script::AgeRaceFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052f3b0(int a1,int a2,Obj52f3b0* actor,int a4,int a5,int a6,int a7,int a8) {
+bool __cdecl Script_AgeRaceFunction(int a1,int a2,Obj52f3b0* actor,int a4,int a5,int a6,int a7,int a8) {
  int count=0;
- if(!FUN_00517950(a1,a2,a8,(int)actor,a4,a5,a6,&count)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,(int)actor,a4,a5,a6,&count)) return false;
  if(count && actor && actor->vtable->pred218(actor)) {
  Base52f3b0* base=actor->base;
  Node52f3b0* initial=base->node;
@@ -4344,7 +4345,7 @@ bool __cdecl FUN_0052f3b0(int a1,int a2,Obj52f3b0* actor,int a4,int a5,int a6,in
  }
  if(node!=initial) {
  base->FUN_005556c0(node,actor->vtable->pred100(actor)?actor:0);
- actor->FUN_00729880();
+ actor->Character_Reset3D();
  }
  }
  return true;
@@ -4365,12 +4366,12 @@ bool __cdecl Script_ToggleEOFImageSpace()
 
 // @f3 0x00522a30
 namespace f3m_00522a30 {
-bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,signed char*);
+bool __cdecl Script_ParseParameters(int,int,int,void*,int,int,int,signed char*);
 bool __cdecl Script_GetStartingPosConditionFunction(void*,int,int,double*);
 // pdb: Script::GetStartingPosFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetStartingPosFunction(int a,int b,void* object,int d,int e,int f,double* result,int h) {
     signed char value;
-    if (!FUN_00517950(a,b,h,object,d,e,f,&value)) return false;
+    if (!Script_ParseParameters(a,b,h,object,d,e,f,&value)) return false;
     return Script_GetStartingPosConditionFunction(object,value,0,result);
 }
 }   // namespace f3m_00522a30
@@ -4395,7 +4396,7 @@ extern bool DAT_00f504b0;
 namespace f3m_00522340 {
 // pdb: Script::ToggleGrassUpdateFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00522340()
+bool __cdecl Script_ToggleGrassUpdateFunction()
 {
     DAT_00f504b0=!DAT_00f504b0;
     return true;
@@ -4575,10 +4576,10 @@ bool __cdecl FUN_005305e0()
 
 // @f3 0x0052a1f0
 namespace f3m_0052a1f0 {
-extern void __cdecl FUN_00619df0(int);
+extern void __cdecl Interface_CreateRaceSexMenu(int);
 // pdb: Script::ShowBarberMenu | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052a1f0() { if(DAT_0107a104) FUN_00619df0(2); return true; }
+bool FUN_0052a1f0() { if(DAT_0107a104) Interface_CreateRaceSexMenu(2); return true; }
 }   // namespace f3m_0052a1f0
 
 // @f3 0x0052fb00
@@ -4680,7 +4681,7 @@ struct Object52fb00 {
 Object52fb00* __cdecl Interface_GetPipboy();
 // pdb: Script::ResetPipboyManagerFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052fb00() {
+bool __cdecl Script_ResetPipboyManagerFunction() {
  Object52fb00* object=Interface_GetPipboy();
  if(object) object->unk16C=1;
  return true;
@@ -5130,7 +5131,7 @@ extern Player* DAT_0107a104;
 }
 // pdb: Script::ClearLocationMarkersFunction | TESScriptFunctions.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052e3a0()
+bool __cdecl Script_ClearLocationMarkersFunction()
 {
     Command1482::Target* target=Command1482::DAT_0107a104->target3C;
     if(target) target->TESObjectCELL_ClearLocationMarkers();
@@ -5141,21 +5142,21 @@ bool __cdecl FUN_0052e3a0()
 namespace f3m_00531a10 {
 struct Obj531a;typedef bool (__thiscall *Active531a)(Obj531a*);
 struct Table531a {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; Active531a unk100;};
-struct Obj531a {Table531a* unk00; void FUN_0071ac50(int,float);};
-extern Obj531a** DAT_0107c0a8;extern unsigned DAT_0107c0c4;extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+struct Obj531a {Table531a* unk00; void Actor_Kill(int,float);};
+extern Obj531a** DAT_0107c0a8;extern unsigned DAT_0107c0c4;extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 // pdb: Script::KillAllActorsFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00531a10(int a,int b,int c,int d,int e,int f,int g,int h){int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;for(unsigned i=0;i<DAT_0107c0c4;++i){Obj531a* obj=DAT_0107c0a8[i];if(obj&&obj->unk00->unk100(obj))obj->FUN_0071ac50(value,0.0f);}return true;}
+bool FUN_00531a10(int a,int b,int c,int d,int e,int f,int g,int h){int value=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,&value))return false;for(unsigned i=0;i<DAT_0107c0c4;++i){Obj531a* obj=DAT_0107c0a8[i];if(obj&&obj->unk00->unk100(obj))obj->Actor_Kill(value,0.0f);}return true;}
 }   // namespace f3m_00531a10
 
 // @f3 0x00525740
 namespace f3m_00525740 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_GetInFactionConditionFunction(void*,int,int,double*);
 // pdb: Script::GetInFaction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
 bool __cdecl Script_GetInFaction(int a1,int a2,void* object,int a4,int a5,int a6,double* result,int a8) {
  int value=0;
- if(!FUN_00517950(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
  return Script_GetInFactionConditionFunction(object,value,0,result);
 }
 }   // namespace f3m_00525740
@@ -5169,7 +5170,7 @@ bool Script_GetStage(unsigned int a1, unsigned int a2, unsigned int a3,
     unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7, unsigned int a8)
 {
     RunResult* result = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &result))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result))
         return false;
     return Script_GetStageConditionFunction(a3, result, 0, a7);
 }
@@ -5177,12 +5178,12 @@ bool Script_GetStage(unsigned int a1, unsigned int a2, unsigned int a3,
 
 // @f3 0x00527ca0
 namespace f3m_00527ca0 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_IsWeaponInListConditionFunction(void*,int,int,double*);
 // pdb: Script::IsWeaponInListFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_IsWeaponInListFunction(int a1,int a2,void* object,int a4,int a5,int a6,double* result,int a8) {
  int value=0;
- if(!FUN_00517950(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
  return Script_IsWeaponInListConditionFunction(object,value,0,result);
 }
 
@@ -5192,15 +5193,15 @@ bool __cdecl Script_IsWeaponInListFunction(int a1,int a2,void* object,int a4,int
 namespace f3m_0052a3b0 {
 struct Form52A { int unk00; unsigned char type; };
 struct Reference52A { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; Form52A* base; };
-extern void __cdecl FUN_0061d5a0(int,Reference52A*,int,int,int);
+extern void __cdecl Interface_QueueMenuCreate(int,Reference52A*,int,int,int);
 // pdb: Script::ShowHackingMiniGame | TESScriptFunctions.obj | fnv360_0822_retail, objrun_sim, low, conflict (skyrim: Script::ShowNameMenu)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_0052a3b0(void* first,void* second,Reference52A* reference) {
  if(reference && reference->base->type==0x17) {
-  FUN_0061d5a0(2,reference,0,0,1);
+  Interface_QueueMenuCreate(2,reference,0,0,1);
   return true;
  }
- FUN_0061d5a0(2,0,0,0,1);
+ Interface_QueueMenuCreate(2,0,0,0,1);
  return true;
 }
 }   // namespace f3m_0052a3b0
@@ -5209,7 +5210,7 @@ bool __cdecl FUN_0052a3b0(void* first,void* second,Reference52A* reference) {
 namespace f3m_005270b0 {
 struct Subject5270b0 { bool FUN_00518430(int,int); };
 // pdb: Script::OnGrabFunction | TESScriptFunctions.obj | tesv_win, objrun, medium
-bool __cdecl FUN_005270b0(int a,int b,int c,int d,int e,Subject5270b0* subject,double* out) {
+bool __cdecl Script_OnGrabFunction(int a,int b,int c,int d,int e,Subject5270b0* subject,double* out) {
  *out=0.0;
  if(c && subject && subject->FUN_00518430(0,0x80000)) *out=1.0;
  return true;
@@ -5219,13 +5220,13 @@ bool __cdecl FUN_005270b0(int a,int b,int c,int d,int e,Subject5270b0* subject,d
 // @f3 0x00527a30
 namespace f3m_00527a30 {
 namespace match527a30 {
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*,int*,int*,int*,int*,int*,int*);
-void FUN_00510c60(int,unsigned,int,void*);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,int*,int*,int*,int*,int*,int*,int*);
+void Script_GetPlayerControlsDisabledConditionFunction(int,unsigned,int,void*);
 // pdb: Script::GetPlayerControlsDisabledFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(objrun_sim), high
 bool Script_GetPlayerControlsDisabledFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h) {
  unsigned flags=0;
  int one=1,two=1,three=1,four=1,five=1,six=1,seven=1;
- if(!FUN_00517950(a,b,h,c,d,e,f,&one,&two,&three,&four,&five,&six,&seven)) return false;
+ if(!Script_ParseParameters(a,b,h,c,d,e,f,&one,&two,&three,&four,&five,&six,&seven)) return false;
  if(one) flags=1;
  if(two) flags|=4;
  if(three) flags|=8;
@@ -5233,7 +5234,7 @@ bool Script_GetPlayerControlsDisabledFunction(void* a,void* b,void* c,void* d,vo
  if(five) flags|=2;
  if(six) flags|=32;
  if(seven) flags|=64;
- FUN_00510c60(0,flags,0,g);
+ Script_GetPlayerControlsDisabledConditionFunction(0,flags,0,g);
  return true;
 }
 }
@@ -5244,7 +5245,7 @@ namespace f3m_00523ef0 {
 extern bool __cdecl Script_GetLockLevelConditionFunction(void*,void*,unsigned,void*);
 // pdb: Script::GetLockLevelFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00523ef0(void*,void*,void* third,void*,void*,void* sixth,void* seventh) {
+bool __cdecl Script_GetLockLevelFunction(void*,void*,void* third,void*,void*,void* sixth,void* seventh) {
     return Script_GetLockLevelConditionFunction(third,sixth,0,seventh);
 }
 }   // namespace f3m_00523ef0
@@ -5252,33 +5253,33 @@ bool __cdecl FUN_00523ef0(void*,void*,void* third,void*,void*,void* sixth,void* 
 // @f3 0x0052a210
 namespace f3m_0052a210 {
 namespace Command1497 { extern void* DAT_0107a104; }
-void __cdecl FUN_00619df0(unsigned int);
+void __cdecl Interface_CreateRaceSexMenu(unsigned int);
 // pdb: Script::ShowPlasticSurgeonMenu | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052a210()
+bool __cdecl Script_ShowPlasticSurgeonMenu()
 {
-    if(Command1497::DAT_0107a104) FUN_00619df0(3);
+    if(Command1497::DAT_0107a104) Interface_CreateRaceSexMenu(3);
     return true;
 }
 }   // namespace f3m_0052a210
 
 // @f3 0x00524d90
 namespace f3m_00524d90 {
-extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*);
+extern bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,unsigned*);
 extern bool __cdecl Script_GetTalkedToPCConditionFunction(unsigned,unsigned,unsigned,void*);
 // pdb: Script::GetTalkedToPCParam | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetTalkedToPCParam(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* result,void* a8) {
     unsigned value=0;
-    if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value)) return false;
+    if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&value)) return false;
     return Script_GetTalkedToPCConditionFunction(0,value,0,result);
 }
 }   // namespace f3m_00524d90
 
 // @f3 0x00523370
 namespace f3m_00523370 {
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);extern bool __cdecl Script_GetLOSConditionFunction(int,int,int,int);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);extern bool __cdecl Script_GetLOSConditionFunction(int,int,int,int);
 // pdb: Script::GetLOSFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
-bool Script_GetLOSFunction(int a,int b,int c,int d,int e,int f,int g,int h){int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;return Script_GetLOSConditionFunction(c,value,0,g);}
+bool Script_GetLOSFunction(int a,int b,int c,int d,int e,int f,int g,int h){int value=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,&value))return false;return Script_GetLOSConditionFunction(c,value,0,g);}
 }   // namespace f3m_00523370
 
 // @f3 0x00521740
@@ -5294,13 +5295,13 @@ bool __cdecl Script_HasLoaded3DFunction(unsigned int unused1,unsigned int unused
 
 // @f3 0x00522180
 namespace f3m_00522180 {
-bool __cdecl FUN_0050f130(void*,void*,void*,double*);
+bool __cdecl Script_GetFatiguePercentageConditionFunction(void*,void*,void*,double*);
 // pdb: Script::GetFatiguePercentageFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::GetStaminaPercentageFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_00522180(unsigned int unused1,unsigned int unused2,void* reference,
     unsigned int unused4,unsigned int unused5,unsigned int unused6,double* result,unsigned int unused8)
 {
-    return FUN_0050f130(reference,0,0,result);
+    return Script_GetFatiguePercentageConditionFunction(reference,0,0,result);
 }
 }   // namespace f3m_00522180
 
@@ -5386,17 +5387,17 @@ struct CodexModeVtable {
     bool (__thiscall* valid)(CodexModeActor*);
 };
 struct CodexModeActor { CodexModeVtable* table; };
-bool __cdecl FUN_00517950(int,int,int,CodexModeActor*,int,int,int,int*,void**);
-void __cdecl FUN_006c3380(CodexModeActor*,void*);
-void __cdecl FUN_006c1090(CodexModeActor*);
+bool __cdecl Script_ParseParameters(int,int,int,CodexModeActor*,int,int,int,int*,void**);
+void __cdecl FalloutRadio_EnableNPCRadio(CodexModeActor*,void*);
+void __cdecl FalloutRadio_DisableNPCRadio(CodexModeActor*);
 // pdb: Script::SetNPCRadio | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052df90(int a,int b,CodexModeActor* actor,int d,int e,int f,int unused,int h) {
+bool __cdecl Script_SetNPCRadio(int a,int b,CodexModeActor* actor,int d,int e,int f,int unused,int h) {
     void* object=0;
     int mode=0;
-    if (FUN_00517950(a,b,h,actor,d,e,f,&mode,&object) && actor && actor->table->valid(actor) && object) {
-        if (mode==1) FUN_006c3380(actor,object);
-        else if (mode==0) FUN_006c1090(actor);
+    if (Script_ParseParameters(a,b,h,actor,d,e,f,&mode,&object) && actor && actor->table->valid(actor) && object) {
+        if (mode==1) FalloutRadio_EnableNPCRadio(actor,object);
+        else if (mode==0) FalloutRadio_DisableNPCRadio(actor);
         return true;
     }
     return false;
@@ -5425,12 +5426,12 @@ bool __cdecl Script_GetKillingBlowLimbFunction(unsigned int unused1,unsigned int
 
 // @f3 0x005222c0
 namespace f3m_005222c0 {
-bool __cdecl FUN_00513000(void*,void*,void*,double*);
+bool __cdecl Script_HasFriendDispositionConditionFunction(void*,void*,void*,double*);
 // pdb: Script::HasFriendDispositionFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005222c0(unsigned int unused1,unsigned int unused2,void* reference,unsigned int unused4,unsigned int unused5,unsigned int unused6,double* result,unsigned int unused8)
+bool __cdecl Script_HasFriendDispositionFunction(unsigned int unused1,unsigned int unused2,void* reference,unsigned int unused4,unsigned int unused5,unsigned int unused6,double* result,unsigned int unused8)
 {
-    return FUN_00513000(reference,0,0,result);
+    return Script_HasFriendDispositionConditionFunction(reference,0,0,result);
 }
 }   // namespace f3m_005222c0
 
@@ -5455,7 +5456,7 @@ bool __cdecl Script_GetScaleFunction(unsigned int unused1,unsigned int unused2,v
 }   // namespace f3m_00523270
 
 // @f3 0x00525340
-// Proposed name (inferred, medium confidence): Script::GetInCell
+// name: inferred, medium confidence: Script::GetInCell
 namespace f3m_00525340 {
 struct ParamInfo;
 struct Script;
@@ -5465,15 +5466,15 @@ public:
     virtual void Unk00();
 };
 
-bool __cdecl FUN_00517950(ParamInfo* a1, void* a2, unsigned int* a3, TESObjectREFR* a4, TESObjectREFR* a5, Script* a6, ScriptEventList* a7, ...);
+bool __cdecl Script_ParseParameters(ParamInfo* a1, void* a2, unsigned int* a3, TESObjectREFR* a4, TESObjectREFR* a5, Script* a6, ScriptEventList* a7, ...);
 bool __cdecl Script_GetInCellConditionFunction(TESObjectREFR* a1, TESObjectREFR* a2, unsigned int a3, double* a4);
 
-bool __cdecl FUN_00525340(ParamInfo* a1, void* a2, TESObjectREFR* a3,
+bool __cdecl Script_GetInCell(ParamInfo* a1, void* a2, TESObjectREFR* a3,
     TESObjectREFR* a4, Script* a5, ScriptEventList* a6, double* a7,
     unsigned int* a8)
 {
     TESObjectREFR* value = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &value))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &value))
         return false;
     return Script_GetInCellConditionFunction(a3, value, 0, a7);
 }
@@ -5489,21 +5490,22 @@ bool Script_GetActorsInHighFunction(void* a,void* b,void* c,void* d,void* e,void
 }   // namespace f3m_00530380
 
 // @f3 0x00529020
+// name: medium confidence, the symbol link and a separate reading agree
 #include <intrin.h>
 extern char DAT_00f47aa8[];
 extern char DAT_00f47ac4[];
 extern char DAT_00dd6bc8[];
 extern char DAT_00dd6bb4[];
 namespace f3m_00529020 {
-extern "C" int __cdecl FUN_00c0050a(int, int, int, int, int);
-struct MiscCall { int FUN_0078d490(void*); };
+extern "C" int __cdecl __RTDynamicCast_2(int, int, int, int, int);
+struct MiscCall { int ProcessLists_IsActorDetected(void*); };
 extern "C" void _ReadWriteBarrier(void);
 // pdb: Script::IsActorDetected | TESScriptFunctions.obj | fnv360_0822_retail, ustr, low, conflict (skyrim: Script::WaitFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-unsigned char __cdecl FUN_00529020(int a1,int a2,int a3,int a4,int a5,int a6,double* out) {
-    void* value = (void*)FUN_00c0050a(a3,0,(int)DAT_00f47aa8,(int)DAT_00f47ac4,0);
+unsigned char __cdecl Script_IsActorDetected(int a1,int a2,int a3,int a4,int a5,int a6,double* out) {
+    void* value = (void*)__RTDynamicCast_2(a3,0,(int)DAT_00f47aa8,(int)DAT_00f47ac4,0);
     if (!value) return 1;
-    int result = ((MiscCall*)&DAT_0107c0a0)->FUN_0078d490(value);
+    int result = ((MiscCall*)&DAT_0107c0a0)->ProcessLists_IsActorDetected(value);
     double d = (unsigned char)result;
     unsigned int index = DAT_01179af4;
     *out = d;
@@ -5511,9 +5513,9 @@ unsigned char __cdecl FUN_00529020(int a1,int a2,int a3,int a4,int a5,int a6,dou
     unsigned char* tlsEntry = ((unsigned char**)tls)[index];
     if (tlsEntry[0x250]) {
         if (d != 0.0)
-            f3m_0052afb0::FUN_006195d0(DAT_00dd6bc8, ((f3m_0052afb0::ActorView52afb0*)value)->FUN_004e9a10());
+            f3m_0052afb0::FUN_006195d0(DAT_00dd6bc8, ((f3m_0052afb0::ActorView52afb0*)value)->TESObjectREFR_GetFullName());
         else
-            f3m_0052afb0::FUN_006195d0(DAT_00dd6bb4, ((f3m_0052afb0::ActorView52afb0*)value)->FUN_004e9a10());
+            f3m_0052afb0::FUN_006195d0(DAT_00dd6bb4, ((f3m_0052afb0::ActorView52afb0*)value)->TESObjectREFR_GetFullName());
     }
     return 1;
 }
@@ -5522,12 +5524,12 @@ unsigned char __cdecl FUN_00529020(int a1,int a2,int a3,int a4,int a5,int a6,dou
 // @f3 0x0052fca0
 namespace f3m_0052fca0 {
 namespace match52fca0 {
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,unsigned*);
 bool Script_GetVATSFrontAreaFreeConditionFunction(void*,unsigned,int,void*);
 // pdb: Script::GetVATSFrontAreaFreeFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool Script_GetVATSFrontAreaFreeFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h) {
  unsigned value=0;
- if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false;
+ if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false;
  return Script_GetVATSFrontAreaFreeConditionFunction(c,value,0,g);
 }
 }
@@ -5537,32 +5539,32 @@ bool Script_GetVATSFrontAreaFreeFunction(void* a,void* b,void* c,void* d,void* e
 namespace match5266a0 {
 extern void* DAT_00f47ac4;extern void* DAT_00f47aa8;
 struct Object5266a0 {void FUN_006f6f90(bool);};
-Object5266a0* FUN_00c0050a(void*,int,void*,void*,int);
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
+Object5266a0* __RTDynamicCast_2(void*,int,void*,void*,int);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,int*);
 // pdb: Script::SetAlertFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(objrun_open), high
 bool Script_SetAlertFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h) {
  int value=0;
- if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false;
- if(c) {Object5266a0* object=FUN_00c0050a(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(object) object->FUN_006f6f90(value>0);}
+ if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false;
+ if(c) {Object5266a0* object=__RTDynamicCast_2(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(object) object->FUN_006f6f90(value>0);}
  return true;
 }
 }
 
 // @f3 0x00520880
 namespace f3m_00520880 {
-struct Result5208 {void FUN_00697360();};extern Result5208* __stdcall Interface_GetPipboy(int,float,float,int);extern const float DAT_00e08dc8;extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*,float*);
+struct Result5208 {void FOPipboyManager_MoveKnob();};extern Result5208* __stdcall Interface_GetPipboy(int,float,float,int);extern const float DAT_00e08dc8;extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*,float*);
 // pdb: Script::MovePipboyKnobFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00520880(int a,int b,int c,int d,int e,int f,int g,int h){int index;float value;if(!FUN_00517950(a,b,h,c,d,e,f,&index,&value))return false;Interface_GetPipboy(index,value,DAT_00e08dc8,1)->FUN_00697360();return true;}
+bool Script_MovePipboyKnobFunction(int a,int b,int c,int d,int e,int f,int g,int h){int index;float value;if(!Script_ParseParameters(a,b,h,c,d,e,f,&index,&value))return false;Interface_GetPipboy(index,value,DAT_00e08dc8,1)->FOPipboyManager_MoveKnob();return true;}
 }   // namespace f3m_00520880
 
 // @f3 0x0052c650
 namespace f3m_0052c650 {
 namespace ScriptC650 {
-extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned*);
+extern bool __cdecl Script_ParseParameters(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned*);
 extern bool __cdecl Script_IsPlayerActionActiveConditionFunction(unsigned,unsigned,int,unsigned);
 // pdb: Script::IsPlayerActionActiveFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
-bool Script_IsPlayerActionActiveFunction(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { unsigned value=0; if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false; return Script_IsPlayerActionActiveConditionFunction(c,value,0,g); }
+bool Script_IsPlayerActionActiveFunction(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { unsigned value=0; if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false; return Script_IsPlayerActionActiveConditionFunction(c,value,0,g); }
 }
 }   // namespace f3m_0052c650
 
@@ -5570,10 +5572,10 @@ bool Script_IsPlayerActionActiveFunction(unsigned a,unsigned b,unsigned c,unsign
 namespace f3m_005249b0 {
 namespace Script49B0 {
 struct State { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; bool enabled; }; extern State* DAT_0107a104;
-extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,int*);
+extern bool __cdecl Script_ParseParameters(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,int*);
 // pdb: Script::SetShowQuestItemsFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::GetKeywordItemCount)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_005249b0(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { int value=0; if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false; DAT_0107a104->enabled=value>0; return true; }
+bool FUN_005249b0(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { int value=0; if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false; DAT_0107a104->enabled=value>0; return true; }
 }
 }   // namespace f3m_005249b0
 
@@ -5667,15 +5669,15 @@ struct Vt536aa0 {
  void (__thiscall* set)(Obj536aa0*,float,int);
 };
 struct Obj536aa0 {Vt536aa0* vtable;};
-void __cdecl FUN_006f2050(void*,unsigned int,Obj536aa0*,double);
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,float*);
+void __cdecl TaskQueueInterface_QueueScriptFunctionCall(void*,unsigned int,Obj536aa0*,double);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,float*);
 // pdb: Script::DamageObjectFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00536aa0(int a1,int a2,Obj536aa0* object,int a4,int a5,int a6,int a7,int a8) {
+bool __cdecl Script_DamageObjectFunction(int a1,int a2,Obj536aa0* object,int a4,int a5,int a6,int a7,int a8) {
  float value=0.0f;
- if(!FUN_00517950(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
  if(!object) return false;
- if(DAT_0106cd30>1) {FUN_006f2050(DAT_0107a79c,0x116c,object,value);return true;}
+ if(DAT_0106cd30>1) {TaskQueueInterface_QueueScriptFunctionCall(DAT_0107a79c,0x116c,object,value);return true;}
  object->vtable->set(object,value,1);
  return true;
 }
@@ -5683,10 +5685,10 @@ bool __cdecl FUN_00536aa0(int a1,int a2,Obj536aa0* object,int a4,int a5,int a6,i
 
 // @f3 0x0052d490
 namespace f3m_0052d490 {
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);extern void __cdecl FUN_00619dd0(int,int,int);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);extern void __cdecl Interface_CreateLockPickMenu(int,int,int);
 // pdb: Script::ShowLockpickMenuDebug | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052d490(int a,int b,int c,int d,int e,int f,int g,int h){int value=3;FUN_00517950(a,b,h,c,d,e,f,&value);FUN_00619dd0(0,value-1,1);return true;}
+bool Script_ShowLockpickMenuDebug(int a,int b,int c,int d,int e,int f,int g,int h){int value=3;Script_ParseParameters(a,b,h,c,d,e,f,&value);Interface_CreateLockPickMenu(0,value-1,1);return true;}
 }   // namespace f3m_0052d490
 
 // @f3 0x00529960
@@ -5962,20 +5964,20 @@ struct QueryObject {
     virtual void* v263();
     virtual void* query();
 };
-extern "C" void* __cdecl FUN_00c0050a(int,int,int,int,int);
-extern "C" void __cdecl FUN_00516790(int*,double*);
+extern "C" void* __cdecl __RTDynamicCast_2(int,int,int,int,int);
+extern "C" void __cdecl Script_PutNumericIDInDouble(int*,double*);
 extern "C" void _ReadWriteBarrier(void);
 // pdb: Script::GetCombatTargetFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 unsigned char __cdecl Script_GetCombatTargetFunction(int a1,int a2,int a3,int a4,int a5,int a6,double* out) {
     *out = 0.0;
-    void* object = FUN_00c0050a(a3,0,(int)DAT_00f47aa8,(int)DAT_00f47ac4,0);
+    void* object = __RTDynamicCast_2(a3,0,(int)DAT_00f47aa8,(int)DAT_00f47ac4,0);
     int local;
     local = 0;
     if (object) {
         void* result = ((QueryObject*)object)->query();
         if (result) {
             local = *(int*)((char*)result + 0x0c);
-            FUN_00516790(&local,out);
+            Script_PutNumericIDInDouble(&local,out);
         }
     }
     unsigned int index = DAT_01179af4;
@@ -6285,12 +6287,12 @@ struct CodexTargetVtable {
     void (__thiscall* setTarget)(CodexTargetActor*,void*);
 };
 struct CodexTargetActor { CodexTargetVtable* table; };
-bool __cdecl FUN_00517950(int,int,int,CodexTargetActor*,int,int,int,void**);
+bool __cdecl Script_ParseParameters(int,int,int,CodexTargetActor*,int,int,int,void**);
 // pdb: Script::RemovePerkFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052c770(int a,int b,CodexTargetActor* actor,int d,int e,int f,int unused,int h) {
+bool __cdecl Script_RemovePerkFunction(int a,int b,CodexTargetActor* actor,int d,int e,int f,int unused,int h) {
     void* target=0;
-    if (!FUN_00517950(a,b,h,actor,d,e,f,&target)) return false;
+    if (!Script_ParseParameters(a,b,h,actor,d,e,f,&target)) return false;
     if (target && actor->table->valid(actor)) actor->table->setTarget(actor,target);
     return true;
 }
@@ -6313,11 +6315,11 @@ bool Script_GetPlayerTeammateCountFunction(int a,int b,int c,int d,int e,int f,i
 // @f3 0x00526f30
 namespace f3m_00526f30 {
 struct CodexCommandOwner { bool FUN_00518430(unsigned,int); };
-bool __cdecl FUN_00517950(int,int,int,void*,int,int,CodexCommandOwner*,unsigned*);
+bool __cdecl Script_ParseParameters(int,int,int,void*,int,int,CodexCommandOwner*,unsigned*);
 // pdb: Script::OnDropFunction | TESScriptFunctions.obj | tesv_win, objrun, medium
-bool __cdecl FUN_00526f30(int a,int b,void* actor,int d,int e,CodexCommandOwner* owner,double* result,int h) {
+bool __cdecl Script_OnDropFunction(int a,int b,void* actor,int d,int e,CodexCommandOwner* owner,double* result,int h) {
     unsigned value=0;
-    if (!FUN_00517950(a,b,h,actor,d,e,owner,&value)) return false;
+    if (!Script_ParseParameters(a,b,h,actor,d,e,owner,&value)) return false;
     *result=0.0;
     if (actor && owner && owner->FUN_00518430(value,4)) *result=1.0;
     return true;
@@ -6334,7 +6336,7 @@ bool __cdecl Script_GetPCInFaction(unsigned int paramInfo, unsigned int scriptDa
     double* result, unsigned int opcodeOffsetPtr)
 {
     RunResult* form = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj,
             eventList, &form))
         return false;
     return Script_GetInFactionConditionFunction(DAT_0107a104, form, 0, result);
@@ -6352,12 +6354,12 @@ bool Script_IsTimePassingFunction(void* a,void* b,void* c,void* d,void* e,void* 
 
 // @f3 0x005261f0
 namespace f3m_005261f0 {
-extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*);
+extern bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,unsigned*);
 extern bool __cdecl Script_GetDeadCountConditionFunction(void*,unsigned,unsigned,void*);
 // pdb: Script::GetDeadCount | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetDeadCount(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* result,void* a8) {
     unsigned value=0;
-    if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value)) return false;
+    if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&value)) return false;
     return Script_GetDeadCountConditionFunction(a3,value,0,result);
 }
 }   // namespace f3m_005261f0
@@ -6375,14 +6377,14 @@ bool FUN_0052dad0(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {retu
 // @f3 0x00528f20
 namespace f3m_00528f20 {
 struct Reference528F { void** table; };
-extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Reference528F**,int*);
+extern bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,Reference528F**,int*);
 // pdb: Script::SetQuestObjectFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::SetEssentialFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_00528f20(void* a,void* b,void* c,void* d,void* e,void* f,double* result,void* offset) {
  *result=0.0;
  Reference528F* reference=0;
  int value=0;
- if(!FUN_00517950(a,b,offset,c,d,e,f,&reference,&value)) return false;
+ if(!Script_ParseParameters(a,b,offset,c,d,e,f,&reference,&value)) return false;
  if(reference) ((void(__thiscall*)(Reference528F*,bool))reference->table[51])(reference,value>0);
  return true;
 }
@@ -6391,10 +6393,10 @@ bool __cdecl FUN_00528f20(void* a,void* b,void* c,void* d,void* e,void* f,double
 // @f3 0x0052adf0
 namespace f3m_0052adf0 {
 namespace match52adf0 {
-bool FUN_00512aa0(void*,int,int,void*);
+bool Script_IsXboxConditionFunction(void*,int,int,void*);
 // pdb: Script::IsXBoxFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052adf0(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {return FUN_00512aa0(c,0,0,g);}
+bool Script_IsXBoxFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {return Script_IsXboxConditionFunction(c,0,0,g);}
 }
 }   // namespace f3m_0052adf0
 
@@ -6431,11 +6433,11 @@ void __cdecl Script_GetIsSnowing(void* a0, void* a1, void* a2, void* a3, void* a
 #include <math.h>
 namespace f3m_005302a0 {
 namespace match5302a0 {
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,float*);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,float*);
 // pdb: Script::AbsFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun_open), high
 bool Script_AbsFunction(void* a,void* b,void* c,void* d,void* e,void* f,double* result,void* h) {
  float value=0.0f;
- if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false;
+ if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false;
  *result=(float)fabs(value);
  return true;
 }
@@ -6448,7 +6450,7 @@ struct Data5349 {float unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C;};struct 
 extern char DAT_00dd81b4[],DAT_00dd81ac[],DAT_00dd8184[],DAT_00dd815c[],DAT_00dd8154[],DAT_00dd812c[],DAT_00dd8124[],DAT_00dd80f8[],DAT_00dd80d0[],DAT_00dd80a8[];extern void __cdecl FUN_006195d0(const char*,...);
 // pdb: Script::PrintHDRParamFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00534920(){Root5349* root=DAT_0116ef9c;FUN_006195d0(DAT_00dd81b4);FUN_006195d0(DAT_00dd81ac);FUN_006195d0(DAT_00dd8184,root->Data()->unk04);FUN_006195d0(DAT_00dd815c,root->Data()->unk1C,root->Data()->unk18);FUN_006195d0(DAT_00dd8154);FUN_006195d0(DAT_00dd812c,DAT_0116ef80,DAT_01068000);FUN_006195d0(DAT_00dd8124);FUN_006195d0(DAT_00dd80f8,root->Data()->unk00,root->Data()->unk0C);FUN_006195d0(DAT_00dd80d0,DAT_0116ef7c,DAT_0116ef78);FUN_006195d0(DAT_00dd80a8,root->Data()->unk14,root->Data()->unk10);return true;}
+bool Script_PrintHDRParamFunction(){Root5349* root=DAT_0116ef9c;FUN_006195d0(DAT_00dd81b4);FUN_006195d0(DAT_00dd81ac);FUN_006195d0(DAT_00dd8184,root->Data()->unk04);FUN_006195d0(DAT_00dd815c,root->Data()->unk1C,root->Data()->unk18);FUN_006195d0(DAT_00dd8154);FUN_006195d0(DAT_00dd812c,DAT_0116ef80,DAT_01068000);FUN_006195d0(DAT_00dd8124);FUN_006195d0(DAT_00dd80f8,root->Data()->unk00,root->Data()->unk0C);FUN_006195d0(DAT_00dd80d0,DAT_0116ef7c,DAT_0116ef78);FUN_006195d0(DAT_00dd80a8,root->Data()->unk14,root->Data()->unk10);return true;}
 }   // namespace f3m_00534920
 
 // @f3 0x0052a560
@@ -6679,12 +6681,12 @@ struct CodexPairVtable {
     void (__thiscall* apply)(CodexPairActor*,CodexPairActor*);
 };
 struct CodexPairActor { CodexPairVtable* table; };
-bool __cdecl FUN_00517950(int,int,int,CodexPairActor*,int,int,int,CodexPairActor**);
+bool __cdecl Script_ParseParameters(int,int,int,CodexPairActor*,int,int,int,CodexPairActor**);
 // pdb: Script::StartCannibalFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_0052a560(int a,int b,CodexPairActor* actor,int d,int e,int f,int unused,int h) {
     CodexPairActor* target=0;
-    if (!FUN_00517950(a,b,h,actor,d,e,f,&target)) return false;
+    if (!Script_ParseParameters(a,b,h,actor,d,e,f,&target)) return false;
     if (actor->table->valid(actor) && target && target->table->valid(target)) target->table->apply(target,actor);
     return true;
 }
@@ -6761,12 +6763,12 @@ void __cdecl FUN_00523290(Obj523290* obj, float value) {
 // @f3 0x0052ef10
 namespace f3m_0052ef10 {
 namespace match52ef10 {
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,int*);
 bool Script_GetIsUsedItemEquipTypeConditionFunction(void*,int,int,void*);
 // pdb: Script::GetIsUsedItemEquipTypeFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool Script_GetIsUsedItemEquipTypeFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h) {
  int value=-1;
- if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false;
+ if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false;
  return Script_GetIsUsedItemEquipTypeConditionFunction(c,value,0,g);
 }
 }
@@ -6798,7 +6800,7 @@ struct ParamInfo;
 struct Script;
 struct ScriptEventList;
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptEventList* eventList, ...);
 
 bool __cdecl Script_HasPerkConditionFunction(TESObjectREFR* thisObj, unsigned int value, void* unused, double* result);
@@ -6809,7 +6811,7 @@ bool __cdecl Script_HasPerkFunction(ParamInfo* paramInfo, void* scriptData, TESO
     unsigned int* opcodeOffsetPtr)
 {
     unsigned int value = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
         return false;
     return Script_HasPerkConditionFunction(thisObj, value, 0, result);
 }
@@ -6817,20 +6819,22 @@ bool __cdecl Script_HasPerkFunction(ParamInfo* paramInfo, void* scriptData, TESO
 }   // namespace f3m_0052c7e0
 
 // @f3 0x00525000
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00525000 {
-struct Ref5250 { void FUN_0055c690(int); };
-extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Ref5250**);
+struct Ref5250 { void TESQuest_SetEnabled(int); };
+extern bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,Ref5250**);
 // pdb: Script::StartQuestFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::CompleteQuestFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00525000(void* a,void* b,void* c,void* d,void* e,void* f,void* result,void* offset) {
+bool __cdecl Script_StartQuestFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* result,void* offset) {
  Ref5250* reference=0;
- if(!FUN_00517950(a,b,offset,c,d,e,f,&reference)) return false;
- if(reference) reference->FUN_0055c690(1);
+ if(!Script_ParseParameters(a,b,offset,c,d,e,f,&reference)) return false;
+ if(reference) reference->TESQuest_SetEnabled(1);
  return true;
 }
 }   // namespace f3m_00525000
 
 // @f3 0x0053e5d0
+// name: inferred, medium confidence (two separate readings agree): Script::RefreshINIFunction
 extern const char DAT_0116d880[];
 extern const char DAT_00dd95e0[];
 extern const char* DAT_00f6dd8c;
@@ -6840,29 +6844,29 @@ namespace f3m_0053e5d0 {
 extern void __cdecl FUN_00c007fc(char*, unsigned int, const char*);
 extern void __cdecl FUN_00c00fcc(char*, unsigned int, const char*);
 extern void __cdecl FUN_006195d0(const char*);
-struct StringResult53 {void FUN_00539ff0(const char* path);};
+struct StringResult53 {void SettingCollection_ReadSettingsFromFile(const char* path);};
 extern StringResult53* __cdecl FUN_004302c0();
-extern StringResult53* __cdecl FUN_00491390();
-bool __cdecl FUN_0053e5d0()
+extern StringResult53* __cdecl INIPrefSettingCollection_QInstance();
+bool __cdecl Script_RefreshINIFunction()
 {
     char buffer[260];
     if(DAT_00f6dd8c)
     {
         FUN_00c007fc(buffer,260,DAT_0116d880);
         FUN_00c00fcc(buffer,260,DAT_00f6dd8c);
-        FUN_004302c0()->FUN_00539ff0(buffer);
+        FUN_004302c0()->SettingCollection_ReadSettingsFromFile(buffer);
     }
     if(DAT_00f6dd90)
     {
         FUN_00c007fc(buffer,260,DAT_0116d880);
         FUN_00c00fcc(buffer,260,DAT_00f6dd90);
-        FUN_004302c0()->FUN_00539ff0(buffer);
+        FUN_004302c0()->SettingCollection_ReadSettingsFromFile(buffer);
     }
     if(DAT_00f6dd94)
     {
         FUN_00c007fc(buffer,260,DAT_0116d880);
         FUN_00c00fcc(buffer,260,DAT_00f6dd94);
-        FUN_00491390()->FUN_00539ff0(buffer);
+        INIPrefSettingCollection_QInstance()->SettingCollection_ReadSettingsFromFile(buffer);
     }
     FUN_006195d0(DAT_00dd95e0);
     return true;
@@ -6878,13 +6882,13 @@ bool __cdecl Script_CanHaveFlamesFunction(int a,int b,int c,int d,int e,int f,vo
 
 // @f3 0x0052c940
 namespace f3m_0052c940 {
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,void**);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,void**);
 struct Player52c940 { void** table; };
 // pdb: Script::RewardExperiencePointsFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052c940(int a,int b,int c,int d,int e,int f,int g,int h) {
+bool __cdecl Script_RewardExperiencePointsFunction(int a,int b,int c,int d,int e,int f,int g,int h) {
  void* value=0;
- if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false;
+ if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false;
  Player52c940* player=(Player52c940*)DAT_0107a104;
  ((void (__thiscall *)(Player52c940*,void*))player->table[286])(player,value);
  return true;
@@ -6893,9 +6897,9 @@ bool __cdecl FUN_0052c940(int a,int b,int c,int d,int e,int f,int g,int h) {
 
 // @f3 0x005207e0
 namespace f3m_005207e0 {
-struct CodexFloatSettings { void FUN_00696f90(float,float,float); };
+struct CodexFloatSettings { void FOHUDEffectManager_TriggerShudder(float,float,float); };
 CodexFloatSettings* __cdecl FUN_00619e70();
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,float*,float*,float*,float*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,float*,float*,float*,float*);
 // pdb: Script::TriggerHUDShudderFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_005207e0(int a,int b,int c,int d,int e,int f,int unused,int h) {
@@ -6903,8 +6907,8 @@ bool __cdecl FUN_005207e0(int a,int b,int c,int d,int e,int f,int unused,int h) 
     float second=0.1f;
     float third=0.05f;
     float unusedValue;
-    if (!FUN_00517950(a,b,h,c,d,e,f,&first,&second,&third,&unusedValue)) return false;
-    FUN_00619e70()->FUN_00696f90(first,second,third);
+    if (!Script_ParseParameters(a,b,h,c,d,e,f,&first,&second,&third,&unusedValue)) return false;
+    FUN_00619e70()->FOHUDEffectManager_TriggerShudder(first,second,third);
     return true;
 }
 }   // namespace f3m_005207e0
@@ -6928,24 +6932,24 @@ bool __cdecl Script_IsInMyOwnedCellFunction(ParamInfo* paramInfo, void* scriptDa
 
 // @f3 0x0052f660
 namespace f3m_0052f660 {
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,void**);
-extern bool __cdecl FUN_00513b90(int,void*,int,void*);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,void**);
+extern bool __cdecl Script_GetConcussedConditionFunction(int,void*,int,void*);
 // pdb: Script::GetConcussedFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(objrun_sim), high
 bool __cdecl Script_GetConcussedFunction(int a,int b,int c,int d,int e,int f,void* out,int h) {
  void* value=0;
- if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false;
- return FUN_00513b90(c,value,0,out);
+ if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false;
+ return Script_GetConcussedConditionFunction(c,value,0,out);
 }
 }   // namespace f3m_0052f660
 
 // @f3 0x00524d10
 namespace f3m_00524d10 {
-extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
+extern bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
 extern bool __cdecl Script_IsCurrentFurnitureObjConditionFunction(void*,void*,int,double*);
 // pdb: Script::IsCurrentFurnitureObj | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_IsCurrentFurnitureObj(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset) {
  void* target=0;
- if(!FUN_00517950(a,b,offset,reference,d,e,f,&target)) return false;
+ if(!Script_ParseParameters(a,b,offset,reference,d,e,f,&target)) return false;
  return Script_IsCurrentFurnitureObjConditionFunction(reference,target,0,result);
 }
 }   // namespace f3m_00524d10
@@ -6954,22 +6958,23 @@ bool __cdecl Script_IsCurrentFurnitureObj(void* a,void* b,void* reference,void* 
 #include <math.h>
 namespace f3m_005301a0 {
 namespace Script01A0 {
-extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,float*);
+extern bool __cdecl Script_ParseParameters(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,float*);
 // pdb: Script::SqrtFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objopen_prop), high
-bool Script_SqrtFunction(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,double* result,unsigned h) { float value=0; if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false; *result=sqrtf(value); return true; }
+bool Script_SqrtFunction(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,double* result,unsigned h) { float value=0; if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false; *result=sqrtf(value); return true; }
 }
 }   // namespace f3m_005301a0
 
 // @f3 0x005250a0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005250a0 {
-struct Target5250 {void FUN_0055c6b0(bool);};extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,Target5250**);
+struct Target5250 {void TESQuest_SetCompleted(bool);};extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,Target5250**);
 // pdb: Script::CompleteQuestFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_005250a0(int a,int b,int c,int d,int e,int f,int g,int h){Target5250* target=0;if(!FUN_00517950(a,b,h,c,d,e,f,&target))return false;if(target)target->FUN_0055c6b0(true);return true;}
+bool Script_CompleteQuestFunction(int a,int b,int c,int d,int e,int f,int g,int h){Target5250* target=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,&target))return false;if(target)target->TESQuest_SetCompleted(true);return true;}
 }   // namespace f3m_005250a0
 
 // @f3 0x0053a140
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 extern void* DAT_00dd900c[];
 namespace f3m_0053a140 {
 extern void (__stdcall* DAT_00dd9014)(void*);
@@ -6978,9 +6983,9 @@ struct CodexBufferClearC {
     void* data;
     unsigned size;
     unsigned capacity;
-    void FUN_0053a140();
+    void BSSimpleArray_Destructor();
 };
-void CodexBufferClearC::FUN_0053a140() {
+void CodexBufferClearC::BSSimpleArray_Destructor() {
     vtable = DAT_00dd900c;
     if (data) {
         DAT_00dd9014(data);
@@ -6994,21 +6999,21 @@ void CodexBufferClearC::FUN_0053a140() {
 // @f3 0x0052fc40
 namespace f3m_0052fc40 {
 namespace ScriptFC40 {
-extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned*);
+extern bool __cdecl Script_ParseParameters(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned*);
 extern bool __cdecl Script_GetVATSBackAreaFreeConditionFunction(unsigned,unsigned,int,unsigned);
 // pdb: Script::GetVATSBackAreaFreeFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
-bool Script_GetVATSBackAreaFreeFunction(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { unsigned value=0; if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false; return Script_GetVATSBackAreaFreeConditionFunction(c,value,0,g); }
+bool Script_GetVATSBackAreaFreeFunction(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { unsigned value=0; if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false; return Script_GetVATSBackAreaFreeConditionFunction(c,value,0,g); }
 }
 }   // namespace f3m_0052fc40
 
 // @f3 0x005221c0
 namespace f3m_005221c0 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_GetBaseActorValueConditionFunction(void*,int,int,double*);
 // pdb: Script::GetBaseActorValueFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetBaseActorValueFunction(int a1,int a2,void* object,int a4,int a5,int a6,double* result,int a8) {
  int value=0;
- if(!FUN_00517950(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
  return Script_GetBaseActorValueConditionFunction(object,value,0,result);
 }
 
@@ -7018,13 +7023,13 @@ bool __cdecl Script_GetBaseActorValueFunction(int a1,int a2,void* object,int a4,
 extern int DAT_00dd8fd0;
 namespace f3m_0053a200 {
 extern void (__stdcall *DAT_00dd8fd8)(void*);
-struct Heap53a200 { void FUN_0086ba60(void*); };
-struct Owner53a200 { void* unk00; void* unk04; int unk08; int unk0C; Owner53a200* FUN_0053a200(unsigned); };
+struct Heap53a200 { void MemoryManager_Deallocate(void*); };
+struct Owner53a200 { void* unk00; void* unk04; int unk08; int unk0C; Owner53a200* BSSimpleArray_ScalarDeletingDestructor(unsigned); };
 // pdb: BSSimpleArray<TESObjectREFR *,1024>::`scalar deleting destructor' | TESScriptFunctions.obj | fnv360_0822_retail, vtable, medium
-Owner53a200* Owner53a200::FUN_0053a200(unsigned flags) {
+Owner53a200* Owner53a200::BSSimpleArray_ScalarDeletingDestructor(unsigned flags) {
  unk00=&DAT_00dd8fd0;
  if(unk04) { DAT_00dd8fd8(unk04); unk04=0; unk0C=0; unk08=0; }
- if(flags&1) ((Heap53a200*)&DAT_01090a78)->FUN_0086ba60(this);
+ if(flags&1) ((Heap53a200*)&DAT_01090a78)->MemoryManager_Deallocate(this);
  return this;
 }
 }   // namespace f3m_0053a200
@@ -7045,17 +7050,17 @@ public:
     bool FUN_00518430(unsigned int value, unsigned int flags);
 };
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptEventList* eventList, ...);
 
 // pdb: Script::OnTriggerEnterFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00527770(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj,
+bool __cdecl Script_OnTriggerEnterFunction(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj,
     TESObjectREFR* containingObj, Script* scriptObj, ScriptEventList* eventList, double* result,
     unsigned int* opcodeOffsetPtr)
 {
     unsigned int value = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
         return false;
     *result = 0.0;
     if (thisObj && eventList) {
@@ -7069,13 +7074,13 @@ bool __cdecl FUN_00527770(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 
 // @f3 0x0052d440
 namespace f3m_0052d440 {
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
-extern void __cdecl FUN_00619dd0(int,int,int);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
+extern void __cdecl Interface_CreateLockPickMenu(int,int,int);
 // pdb: Script::ShowLockpickMenu | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun_open), high
 bool __cdecl Script_ShowLockpickMenu(int a,int b,int c,int d,int e,int f,int g,int h) {
  int value=3;
- FUN_00517950(a,b,h,c,d,e,f,&value);
- FUN_00619dd0(0,value-1,0);
+ Script_ParseParameters(a,b,h,c,d,e,f,&value);
+ Interface_CreateLockPickMenu(0,value-1,0);
  return true;
 }
 }   // namespace f3m_0052d440
@@ -7101,14 +7106,14 @@ void Buffer53a0::FUN_0053a0b0(){unk00=&DAT_00dd8fd0;if(unk04){DAT_00dd8fd8(unk04
 
 // @f3 0x00520600
 namespace f3m_00520600 {
-// FUN_00520600 - script command handler (0x00520600, 149 bytes)
+// Script_HighlightBodyPartFunction - script command handler (0x00520600, 149 bytes)
 
 class ScriptTarget;
 
 class IfaceSub {
 public:
     int unk00;
-    void FUN_0069e4e0(ScriptTarget* target, int amount, int unused);
+    void FOVATSEffectManager_SetTarget(ScriptTarget* target, int amount, int unused);
 };
 
 class ScriptTarget {
@@ -7147,7 +7152,7 @@ public:
 
 class ParamInfo;
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     ScriptTarget* thisObj, void* containingObj, void* scriptObj, void* eventList,
     float* value, float* o3, float* o2, float* o1);
 
@@ -7155,18 +7160,18 @@ IfaceSub* __cdecl FUN_00619e50();
 
 // pdb: Script::HighlightBodyPartFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00520600(ParamInfo* paramInfo, void* scriptData, ScriptTarget* thisObj,
+bool __cdecl Script_HighlightBodyPartFunction(ParamInfo* paramInfo, void* scriptData, ScriptTarget* thisObj,
     void* containingObj, void* scriptObj, void* eventList, unsigned int unused, unsigned int* opcodeOffsetPtr)
 {
     float a;
     float b;
     float c;
     float value = 15.0f;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList,
             &value, &a, &b, &c))
         return false;
     if (thisObj && thisObj->FUN_vt1d0()) {
-        FUN_00619e50()->FUN_0069e4e0(thisObj, (int)value, 0);
+        FUN_00619e50()->FOVATSEffectManager_SetTarget(thisObj, (int)value, 0);
         FUN_00619e50()->unk00 = 0;
     }
     return true;
@@ -7184,18 +7189,18 @@ bool __cdecl Script_IsLeftUpFunction(int a,int b,int c,int d,int e,int f,void* o
 extern float DAT_00db38b8;
 extern char DAT_00dd6e44[]; extern char DAT_00dd6e14[];
 namespace f3m_0052b4b0 {
-struct Reference52B4 { const char* FUN_004e9a10(); };
-struct Manager52B4 { void FUN_00791090(Reference52B4*,void*); };
+struct Reference52B4 { const char* TESObjectREFR_GetFullName(); };
+struct Manager52B4 { void ProcessLists_FinishMagicShaderHitEffect(Reference52B4*,void*); };
 
 extern void __cdecl FUN_006195d0(const char*,...);
-extern bool __cdecl FUN_00517950(void*,void*,void*,Reference52B4*,void*,void*,void*,void**,float*);
+extern bool __cdecl Script_ParseParameters(void*,void*,void*,Reference52B4*,void*,void*,void*,void**,float*);
 // pdb: Script::StopMagicShader | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool __cdecl Script_StopMagicShader(void* a,void* b,Reference52B4* reference,void* d,void* e,void* f,double* result,void* offset) {
  void* target=0; float duration=DAT_00db38b8;
- if(!FUN_00517950(a,b,offset,reference,d,e,f,&target,&duration)) return false;
+ if(!Script_ParseParameters(a,b,offset,reference,d,e,f,&target,&duration)) return false;
  if(!reference) reference=(Reference52B4*)DAT_0107a104;
- reinterpret_cast<Manager52B4*>(&DAT_0107c0a0)->FUN_00791090(reference,target);
- if(reference->FUN_004e9a10()) FUN_006195d0(DAT_00dd6e44,reference->FUN_004e9a10());
+ reinterpret_cast<Manager52B4*>(&DAT_0107c0a0)->ProcessLists_FinishMagicShaderHitEffect(reference,target);
+ if(reference->TESObjectREFR_GetFullName()) FUN_006195d0(DAT_00dd6e44,reference->TESObjectREFR_GetFullName());
  else FUN_006195d0(DAT_00dd6e14);
  return true;
 }
@@ -7287,15 +7292,15 @@ struct Vt5232c0 {
  void* unkC4;
  void (__thiscall* notify)(Obj5232c0*,int);
 };
-struct Obj5232c0 {Vt5232c0* vtable;float FUN_004e6d80();void TESObjectREFR_SetScale(float);};
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,float*);
+struct Obj5232c0 {Vt5232c0* vtable;float TESObjectREFR_GetScale();void TESObjectREFR_SetScale(float);};
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,float*);
 // pdb: Script::ModScaleFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005232c0(int a1,int a2,Obj5232c0* object,int a4,int a5,int a6,int a7,int a8) {
+bool __cdecl Script_ModScaleFunction(int a1,int a2,Obj5232c0* object,int a4,int a5,int a6,int a7,int a8) {
  float value=0.0f;
- if(!FUN_00517950(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
  if(object) {
- value+=object->FUN_004e6d80();
+ value+=object->TESObjectREFR_GetScale();
  if(DAT_00dbcbd0<value) value=DAT_00dbcbd0;
  else if(value<DAT_00dbe1e0) value=DAT_00dbe1e0;
  object->TESObjectREFR_SetScale(value);
@@ -7334,29 +7339,29 @@ bool Owner539fa0::FUN_00539fa0(const char* source) {
 // @f3 0x0052e150
 namespace f3m_0052e150 {
 namespace ScriptE150 {
-extern bool __cdecl FUN_00513280(void*,int,int,double*);
+extern bool __cdecl Script_IsActorTalkingThroughActivatorConditionFunction(void*,int,int,double*);
 // pdb: Script::IsActorTalkingThroughActivatorFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052e150(unsigned a,unsigned b,void* actor,unsigned d,unsigned e,unsigned f,double* result,unsigned h) { return FUN_00513280(actor,0,0,result); }
+bool Script_IsActorTalkingThroughActivatorFunction(unsigned a,unsigned b,void* actor,unsigned d,unsigned e,unsigned f,double* result,unsigned h) { return Script_IsActorTalkingThroughActivatorConditionFunction(actor,0,0,result); }
 }
 }   // namespace f3m_0052e150
 
 // @f3 0x0052f990
 namespace f3m_0052f990 {
-struct Child52f9 {void FUN_00be9c50(float,float,int,int,int,int,bool);};struct Manager52f9 {Child52f9* FUN_006e4eb0();};extern Manager52f9* DAT_0107a0d4;extern const double DAT_00db8c48;extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,float*,float*,float*);
+struct Child52f9 {void FUN_00be9c50(float,float,int,int,int,int,bool);};struct Manager52f9 {Child52f9* FUN_006e4eb0();};extern Manager52f9* DAT_0107a0d4;extern const double DAT_00db8c48;extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,float*,float*,float*);
 // pdb: Script::SetRumbleFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::SetNoActivationSound)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052f990(int a,int b,int c,int d,int e,int f,int g,int h){float first=0.0f,second=0.0f,third=0.0f;if(!FUN_00517950(a,b,h,c,d,e,f,&first,&second,&third))return false;Child52f9* child=DAT_0107a0d4->FUN_006e4eb0();if(child)child->FUN_00be9c50(first,second,(int)(third*DAT_00db8c48),0,0,0,true);return true;}
+bool FUN_0052f990(int a,int b,int c,int d,int e,int f,int g,int h){float first=0.0f,second=0.0f,third=0.0f;if(!Script_ParseParameters(a,b,h,c,d,e,f,&first,&second,&third))return false;Child52f9* child=DAT_0107a0d4->FUN_006e4eb0();if(child)child->FUN_00be9c50(first,second,(int)(third*DAT_00db8c48),0,0,0,true);return true;}
 }   // namespace f3m_0052f990
 
 // @f3 0x0052c0b0
 namespace f3m_0052c0b0 {
 namespace UpdateC0B0 {
 struct State { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int pending; }; extern State* DAT_01076bb8; extern bool DAT_0117627c;
-extern void __cdecl FUN_00665b00(int);
+extern void __cdecl MapMenu_RenderLocalMapGrid(int);
 // pdb: Script::OutputLocalMapPictures | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052c0b0() { DAT_0117627c=true; if(DAT_01076bb8) DAT_01076bb8->pending=0; for(int i=0;i<25;++i) if(DAT_01076bb8) FUN_00665b00(1); DAT_0117627c=false; return true; }
+bool FUN_0052c0b0() { DAT_0117627c=true; if(DAT_01076bb8) DAT_01076bb8->pending=0; for(int i=0;i<25;++i) if(DAT_01076bb8) MapMenu_RenderLocalMapGrid(1); DAT_0117627c=false; return true; }
 }
 }   // namespace f3m_0052c0b0
 
@@ -7374,10 +7379,10 @@ bool __cdecl Script_IsWaterObjectFunction(void* a1, void* a2, void* a3, void* a4
 // @f3 0x0052a430
 namespace f3m_0052a430 {
 namespace match52a430 {
-bool FUN_00512350(void*,int,int,void*);
+bool Script_IsTorchOutConditionFunction(void*,int,int,void*);
 // pdb: Script::GetPersuasionNumberFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::ShowSpellmakingMenu)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052a430(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {return FUN_00512350(c,0,0,g);}
+bool FUN_0052a430(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {return Script_IsTorchOutConditionFunction(c,0,0,g);}
 }
 }   // namespace f3m_0052a430
 
@@ -7397,11 +7402,11 @@ bool __cdecl FUN_00523b50(void* a,void* b,void* c,void* d,void* e,Event523B* eve
 // @f3 0x00525050
 namespace f3m_00525050 {
 namespace Script5050 {
-struct Target { void FUN_0055c690(bool); };
-extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,Target**);
+struct Target { void TESQuest_SetEnabled(bool); };
+extern bool __cdecl Script_ParseParameters(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,Target**);
 // pdb: Script::StopQuestFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00525050(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { Target* target=0; if(!FUN_00517950(a,b,h,c,d,e,f,&target)) return false; if(target) target->FUN_0055c690(false); return true; }
+bool Script_StopQuestFunction(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { Target* target=0; if(!Script_ParseParameters(a,b,h,c,d,e,f,&target)) return false; if(target) target->TESQuest_SetEnabled(false); return true; }
 }
 }   // namespace f3m_00525050
 
@@ -7425,40 +7430,40 @@ int __cdecl Script_SameFactionAsPC(void* a1, void* a2, void* a3, void* a4,
 // @f3 0x0052d4e0
 namespace f3m_0052d4e0 {
 namespace match52d4e0 {
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,int*);
 bool Script_GetKillerConditionFunction(void*,int,int,void*);
 // pdb: Script::GetKillerFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
-bool Script_GetKillerFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h) {int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;return Script_GetKillerConditionFunction(c,value,0,g);}
+bool Script_GetKillerFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h) {int value=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,&value))return false;return Script_GetKillerConditionFunction(c,value,0,g);}
 }
 }   // namespace f3m_0052d4e0
 
 // @f3 0x00525660
 namespace f3m_00525660 {
-bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,void*,int,int,int,int*);
 bool __cdecl Script_GetIsCreatureTypeConditionFunction(void*,int,int,double*);
 // pdb: Script::GetIsCreatureType | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetIsCreatureType(int a,int b,void* object,int d,int e,int f,double* result,int h) {
     int value=0;
-    if (!FUN_00517950(a,b,h,object,d,e,f,&value)) return false;
+    if (!Script_ParseParameters(a,b,h,object,d,e,f,&value)) return false;
     return Script_GetIsCreatureTypeConditionFunction(object,value,0,result);
 }
 }   // namespace f3m_00525660
 
 // @f3 0x00524df0
 namespace f3m_00524df0 {
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);extern bool __cdecl Script_GetQuestRunningConditionFunction(int,int,int,int);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);extern bool __cdecl Script_GetQuestRunningConditionFunction(int,int,int,int);
 // pdb: Script::GetQuestRunning | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
-bool Script_GetQuestRunning(int a,int b,int c,int d,int e,int f,int g,int h){int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;return Script_GetQuestRunningConditionFunction(c,value,0,g);}
+bool Script_GetQuestRunning(int a,int b,int c,int d,int e,int f,int g,int h){int value=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,&value))return false;return Script_GetQuestRunningConditionFunction(c,value,0,g);}
 }   // namespace f3m_00524df0
 
 // @f3 0x00527230
 namespace f3m_00527230 {
 struct Subject527230 { bool FUN_00518430(int,int); };
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,Subject527230*,int*);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,Subject527230*,int*);
 // pdb: Script::OnDeathFunction | TESScriptFunctions.obj | tesv_win, objrun_sim, low
 bool __cdecl FUN_00527230(int a,int b,int c,int d,int e,Subject527230* subject,double* out,int h) {
  int value=0;
- if(!FUN_00517950(a,b,h,c,d,e,subject,&value)) return false;
+ if(!Script_ParseParameters(a,b,h,c,d,e,subject,&value)) return false;
  *out=0.0;
  if(c && subject && subject->FUN_00518430(value,16)) *out=1.0;
  return true;
@@ -7478,15 +7483,16 @@ bool Script_IsInInteriorFunction(int a, int b, int c, int d, int e, int f, int g
 }   // namespace f3m_0052b680
 
 // @f3 0x0052ff60
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace f3m_0052ff60 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,float*,int*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,float*,int*);
 // pdb: Script::SinFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052ff60(int a,int b,int c,int d,int e,int f,double* result,int h) {
+bool __cdecl Script_SinFunction(int a,int b,int c,int d,int e,int f,double* result,int h) {
     float value=0.0f;
     int inverse=0;
-    if (!FUN_00517950(a,b,h,c,d,e,f,&value,&inverse)) return false;
+    if (!Script_ParseParameters(a,b,h,c,d,e,f,&value,&inverse)) return false;
     if (inverse) {
         if (value < -1.0f) value=-1.0f;
         else if (value > 1.0f) value=1.0f;
@@ -7504,10 +7510,10 @@ bool __cdecl FUN_0052ff60(int a,int b,int c,int d,int e,int f,double* result,int
 // @f3 0x005250f0
 namespace f3m_005250f0 {
 // 0x005250f0: script-command handler with two reference outputs.
-// Calls the shared varargs command evaluator FUN_00517950, then the
+// Calls the shared varargs command evaluator Script_ParseParameters, then the
 // reference-based apply step Script_GetFactionRankDifferenceConditionFunction with both outputs.
 
-bool __cdecl FUN_00517950(unsigned int paramInfo, unsigned int scriptData,
+bool __cdecl Script_ParseParameters(unsigned int paramInfo, unsigned int scriptData,
     unsigned int opcodeOffsetPtr, unsigned int thisObj, unsigned int containingObj,
     unsigned int scriptObj, unsigned int eventList, ...);
 bool __cdecl Script_GetFactionRankDifferenceConditionFunction(unsigned int thisObj, unsigned int ref1, unsigned int ref2,
@@ -7520,7 +7526,7 @@ bool Script_GetFactionRankDifference(unsigned int paramInfo, unsigned int script
 {
     unsigned int ref1 = 0;
     unsigned int ref2 = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj,
             eventList, &ref1, &ref2))
         return false;
     return Script_GetFactionRankDifferenceConditionFunction(thisObj, ref1, ref2, result);
@@ -7540,10 +7546,10 @@ bool __cdecl Script_GetIsCloudy(void*,void*,void* context,void*,void*,void*,void
 namespace f3m_00522670 {
 namespace Color2670 {
 struct Color { float r,g,b,a; }; extern Color DAT_0116fe10; extern const double DAT_00dd6570;
-extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,int*,int*,int*);
+extern bool __cdecl Script_ParseParameters(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,int*,int*,int*);
 // pdb: Script::HairTint | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00522670(unsigned p,unsigned q,unsigned r,unsigned s,unsigned t,unsigned u,unsigned v,unsigned w) { int red=0,green=0,blue=0; if(!FUN_00517950(p,q,w,r,s,t,u,&red,&green,&blue)) return false; Color color; color.r=red*DAT_00dd6570; color.g=green*DAT_00dd6570; color.b=blue*DAT_00dd6570; color.a=1; DAT_0116fe10=color; return true; }
+bool Script_HairTint(unsigned p,unsigned q,unsigned r,unsigned s,unsigned t,unsigned u,unsigned v,unsigned w) { int red=0,green=0,blue=0; if(!Script_ParseParameters(p,q,w,r,s,t,u,&red,&green,&blue)) return false; Color color; color.r=red*DAT_00dd6570; color.g=green*DAT_00dd6570; color.b=blue*DAT_00dd6570; color.a=1; DAT_0116fe10=color; return true; }
 }
 }   // namespace f3m_00522670
 
@@ -7551,29 +7557,29 @@ bool FUN_00522670(unsigned p,unsigned q,unsigned r,unsigned s,unsigned t,unsigne
 extern unsigned short DAT_01066f5c;
 namespace f3m_005304a0 {
 namespace Script04A0 {
-extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned*);
+extern bool __cdecl Script_ParseParameters(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned*);
 // pdb: Script::SetEmitterParticleMax | TESScriptFunctions.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_005304a0(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { unsigned value=0; if(FUN_00517950(a,b,h,c,d,e,f,&value) && value<=65535) { DAT_01066f5c=(unsigned short)value; return true; } return false; }
+bool FUN_005304a0(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { unsigned value=0; if(Script_ParseParameters(a,b,h,c,d,e,f,&value) && value<=65535) { DAT_01066f5c=(unsigned short)value; return true; } return false; }
 }
 }   // namespace f3m_005304a0
 
 // @f3 0x00525ae0
 namespace f3m_00525ae0 {
-extern bool __cdecl FUN_005107c0(void*,int,int,double*);
+extern bool __cdecl Script_GetUsedItemActivateConditionFunction(void*,int,int,double*);
 // pdb: Script::GetUsedItemActivateFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00525ae0(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset){ return FUN_005107c0(reference,0,0,result); }
+bool __cdecl Script_GetUsedItemActivateFunction(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset){ return Script_GetUsedItemActivateConditionFunction(reference,0,0,result); }
 }   // namespace f3m_00525ae0
 
 // @f3 0x0052d540
 namespace f3m_0052d540 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_GetKillerObjectConditionFunction(void*,int,int,double*);
 // pdb: Script::GetKillerObjectFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetKillerObjectFunction(int a1,int a2,void* object,int a4,int a5,int a6,double* result,int a8) {
  int value=0;
- if(!FUN_00517950(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
  return Script_GetKillerObjectConditionFunction(object,value,0,result);
 }
 
@@ -7581,13 +7587,13 @@ bool __cdecl Script_GetKillerObjectFunction(int a1,int a2,void* object,int a4,in
 
 // @f3 0x005246f0
 namespace f3m_005246f0 {
-void __cdecl FUN_0050f530(unsigned int, unsigned int, unsigned int, unsigned int);
+void __cdecl Script_GetDiseaseConditionFunction(unsigned int, unsigned int, unsigned int, unsigned int);
 // pdb: Script::GetDisease | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: `anonymous namespace'::OutputInfoStream::WriteNoSwap)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 void FUN_005246f0(unsigned int a1, unsigned int a2, unsigned int a3,
     unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7)
 {
-    FUN_0050f530(a3, 0, 0, a7);
+    Script_GetDiseaseConditionFunction(a3, 0, 0, a7);
 }
 }   // namespace f3m_005246f0
 
@@ -7595,21 +7601,21 @@ void FUN_005246f0(unsigned int a1, unsigned int a2, unsigned int a3,
 namespace f3m_00527070 {
 struct Manager5270 {bool FUN_00518430(unsigned,unsigned);};
 // pdb: Script::OnCloseFunction | TESScriptFunctions.obj | tesv_win, objrun, medium
-bool FUN_00527070(int a,int b,void* c,int d,int e,Manager5270* manager,double* result){*result=0.0;if(c&&manager&&manager->FUN_00518430(0,0x20000))*result=1.0;return true;}
+bool Script_OnCloseFunction(int a,int b,void* c,int d,int e,Manager5270* manager,double* result){*result=0.0;if(c&&manager&&manager->FUN_00518430(0,0x20000))*result=1.0;return true;}
 }   // namespace f3m_00527070
 
 // @f3 0x00528fa0
 namespace f3m_00528fa0 {
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);extern bool __cdecl FUN_00511e00(int,int,int,int);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);extern bool __cdecl Script_GetDetectionLevelConditionFunction(int,int,int,int);
 // pdb: Script::GetDetectionLevelFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: TESActorBaseData::SetEssential)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00528fa0(int a,int b,int c,int d,int e,int f,int g,int h){int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;return FUN_00511e00(c,value,0,g);}
+bool FUN_00528fa0(int a,int b,int c,int d,int e,int f,int g,int h){int value=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,&value))return false;return Script_GetDetectionLevelConditionFunction(c,value,0,g);}
 }   // namespace f3m_00528fa0
 
 // @f3 0x00529700
 namespace f3m_00529700 {
 // 0x00529700 - script function: runs the shared parameter fetch, then hands the
-// found reference to the flag-to-double helper. Same shape as FUN_0052fe90.
+// found reference to the flag-to-double helper. Same shape as Script_SetCritStageFunction.
 
 struct ParamInfo;
 struct Script;
@@ -7617,7 +7623,7 @@ struct ScriptEventList;
 struct RunResult;
 class TESObjectREFR;
 
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj,
     ScriptEventList* eventList, RunResult** result);
 
@@ -7630,7 +7636,7 @@ bool __cdecl Script_GetPCFactionAttackFunction(void* paramInfo, void* scriptData
     double* result, unsigned int* opcodeOffsetPtr)
 {
     unsigned int value = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj,
             scriptObj, eventList, (RunResult**)&value))
         return false;
     Script_GetPCFactionAttackConditionFunction(thisObj, (TESObjectREFR*)value, 0, result);
@@ -7647,13 +7653,13 @@ bool __cdecl Script_IsGoreDisabledFunction(void* a,void* b,void* reference,void*
 
 // @f3 0x0052ec30
 namespace f3m_0052ec30 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
-bool __cdecl FUN_00513840(void*,int,int,double*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
+bool __cdecl Script_IsPlayerGrabbedRefConditionFunction(void*,int,int,double*);
 // pdb: Script::IsPlayerGrabbedRefFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
 bool __cdecl Script_IsPlayerGrabbedRefFunction(int a1,int a2,void* object,int a4,int a5,int a6,double* result,int a8) {
  int value=0;
- if(!FUN_00517950(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
- return FUN_00513840(object,value,0,result);
+ if(!Script_ParseParameters(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
+ return Script_IsPlayerGrabbedRefConditionFunction(object,value,0,result);
 }
 
 }   // namespace f3m_0052ec30
@@ -7669,10 +7675,10 @@ bool __cdecl Script_GetIsPlayableRace(void*,void*,void* context,void*,void*,void
 
 // @f3 0x00525b60
 namespace f3m_00525b60 {
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,void**);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,void**);
 extern bool __cdecl Script_GetFactionRankConditionFunction(int,void*,int,void*);
 // pdb: Script::GetFactionRank | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
-bool __cdecl Script_GetFactionRank(int a,int b,int c,int d,int e,int f,void* out,int h) { void* value=0; if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false; return Script_GetFactionRankConditionFunction(c,value,0,out); }
+bool __cdecl Script_GetFactionRank(int a,int b,int c,int d,int e,int f,void* out,int h) { void* value=0; if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false; return Script_GetFactionRankConditionFunction(c,value,0,out); }
 }   // namespace f3m_00525b60
 
 // @f3 0x00529f70
@@ -7696,23 +7702,23 @@ bool __cdecl Script_IsGreetingPlayerFunction(void* a,void* b,void* reference,voi
 // @f3 0x00522af0
 namespace f3m_00522af0 {
 namespace Script2AF0 {
-extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,signed char*);
-extern bool __cdecl FUN_0050ee00(unsigned,int,int,unsigned);
+extern bool __cdecl Script_ParseParameters(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,signed char*);
+extern bool __cdecl Script_GetStartingAngleConditionFunction(unsigned,int,int,unsigned);
 // pdb: Script::GetStartingAngleFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(objrun_sim), high
-bool Script_GetStartingAngleFunction(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { signed char value; if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false; return FUN_0050ee00(c,value,0,g); }
+bool Script_GetStartingAngleFunction(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { signed char value; if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false; return Script_GetStartingAngleConditionFunction(c,value,0,g); }
 }
 }   // namespace f3m_00522af0
 
 // @f3 0x00531850
 namespace G531850 {
 struct Obj {
-    void FUN_00615b90(void* node);
+    void BGSTerrainManager_Update(void* node);
 };
 struct Holder {
     Obj* FUN_00501cc0();
 };
 struct Manager {
-    Holder* FUN_00b35640();
+    Holder* TES_GetWorldSpace();
 };
 struct Flags {
     char pad[6];
@@ -7981,7 +7987,7 @@ extern float DAT_010758e4;
 extern float DAT_01075930;
 }
 
-bool FUN_00517950(void* paramInfo, void* scriptData, void* opcodeOffset, void* thisObj,
+bool Script_ParseParameters(void* paramInfo, void* scriptData, void* opcodeOffset, void* thisObj,
                   void* containingObj, void* script, void* eventList, ...);
 
 // pdb: Script::SetLODObjectDistanceFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: Script::SetFogDepthFunction)
@@ -7990,18 +7996,18 @@ bool FUN_00531850(void* paramInfo, void* scriptData, void* thisObj, void* contai
                   void* script, void* eventList, double* result, void* opcodeOffset) {
     float a = 0.0f;
     float b = 0.0f;
-    if (paramInfo && !FUN_00517950(paramInfo, scriptData, opcodeOffset, thisObj, containingObj,
+    if (paramInfo && !Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj,
                                    script, eventList, &a, &b)) {
         return false;
     }
-    G531850::Obj* obj = G531850::DAT_0107a0d8->FUN_00b35640()->FUN_00501cc0();
+    G531850::Obj* obj = G531850::DAT_0107a0d8->TES_GetWorldSpace()->FUN_00501cc0();
     if (obj) {
         G531850::DAT_010758e4 = a;
         G531850::DAT_01075930 = b;
         if (!G531850::DAT_0107a0d4->flag6) {
             ((G531850::PlayerA*)G531850::DAT_0107a104)->Refresh();
         }
-        obj->FUN_00615b90(((G531850::PlayerB*)G531850::DAT_0107a104)->GetNode(1));
+        obj->BGSTerrainManager_Update(((G531850::PlayerB*)G531850::DAT_0107a104)->GetNode(1));
     }
     return true;
 }
@@ -8010,31 +8016,31 @@ bool FUN_00531850(void* paramInfo, void* scriptData, void* thisObj, void* contai
 extern int DAT_0106cd30; extern void* DAT_0107a79c;
 namespace f3m_00539df0 {
 namespace Script9DF0 {
-extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,void*,unsigned,unsigned,unsigned,float*);
-extern void __cdecl FUN_006f2050(void*,unsigned,void*,double);
+extern bool __cdecl Script_ParseParameters(unsigned,unsigned,unsigned,void*,unsigned,unsigned,unsigned,float*);
+extern void __cdecl TaskQueueInterface_QueueScriptFunctionCall(void*,unsigned,void*,double);
 extern void __cdecl FUN_00536910(void*,float);
 // pdb: Script::SetRigidBodyMass | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: Script::SetPlayerAIDrivenFuncton)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00539df0(unsigned a,unsigned b,void* actor,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { float value; if(!FUN_00517950(a,b,h,actor,d,e,f,&value)) return false; if(!actor) return false; if(DAT_0106cd30>1) { FUN_006f2050(DAT_0107a79c,0x1156,actor,value); return true; } FUN_00536910(actor,value); return true; }
+bool FUN_00539df0(unsigned a,unsigned b,void* actor,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { float value; if(!Script_ParseParameters(a,b,h,actor,d,e,f,&value)) return false; if(!actor) return false; if(DAT_0106cd30>1) { TaskQueueInterface_QueueScriptFunctionCall(DAT_0107a79c,0x1156,actor,value); return true; } FUN_00536910(actor,value); return true; }
 }
 }   // namespace f3m_00539df0
 
 // @f3 0x005228b0
 namespace f3m_005228b0 {
 namespace Script28B0 {
-extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,signed char*);
+extern bool __cdecl Script_ParseParameters(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,signed char*);
 extern bool __cdecl Script_GetPosConditionFunction(unsigned,int,int,unsigned);
 // pdb: Script::GetPosFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
-bool Script_GetPosFunction(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { signed char value; if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false; return Script_GetPosConditionFunction(c,value,0,g); }
+bool Script_GetPosFunction(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { signed char value; if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false; return Script_GetPosConditionFunction(c,value,0,g); }
 }
 }   // namespace f3m_005228b0
 
 // @f3 0x00523220
 namespace f3m_00523220 {
-struct Actor5232;typedef void (__thiscall *Set5232)(Actor5232*,int);struct Table5232 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; Set5232 unk428;};struct Actor5232 {Table5232* unk00;};struct Queue5232 {void FUN_0078d2a0(Actor5232*,int);};namespace OwnQueue5232 {extern Queue5232 DAT_0107c0a0;}extern int DAT_00f47aa8,DAT_00f47ac4;extern Actor5232* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+struct Actor5232;typedef void (__thiscall *Set5232)(Actor5232*,int);struct Table5232 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; Set5232 unk428;};struct Actor5232 {Table5232* unk00;};struct Queue5232 {void ProcessLists_StopCombatandAlarmonActor(Actor5232*,int);};namespace OwnQueue5232 {extern Queue5232 DAT_0107c0a0;}extern int DAT_00f47aa8,DAT_00f47ac4;extern Actor5232* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 // pdb: Script::StopCombatAlarmOnActorFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00523220(int a,int b,void* input){if(input){Actor5232* actor=FUN_00c0050a(input,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor){OwnQueue5232::DAT_0107c0a0.FUN_0078d2a0(actor,0);actor->unk00->unk428(actor,0);}}return true;}
+bool FUN_00523220(int a,int b,void* input){if(input){Actor5232* actor=__RTDynamicCast_2(input,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor){OwnQueue5232::DAT_0107c0a0.ProcessLists_StopCombatandAlarmonActor(actor,0);actor->unk00->unk428(actor,0);}}return true;}
 }   // namespace f3m_00523220
 
 // @f3 0x0052e910
@@ -8206,15 +8212,15 @@ struct Obj52e910 {
  int unk17C;
  unsigned char unk180;bool flag;unsigned short unk182;
 };
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
-void __cdecl FUN_0061d5a0(int,Obj52e910*,int,int,int);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
+void __cdecl Interface_QueueMenuCreate(int,Obj52e910*,int,int,int);
 // pdb: Script::OpenTeammateContainerFunction | TESScriptFunctions.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052e910(int a1,int a2,Obj52e910* object,int a4,int a5,int a6,int a7,int a8) {
+bool __cdecl Script_OpenTeammateContainerFunction(int a1,int a2,Obj52e910* object,int a4,int a5,int a6,int a7,int a8) {
  if(object && object->vtable->valid(object)) {
  int notify=0;
- FUN_00517950(a1,a2,a8,(int)object,a4,a5,a6,&notify);
- if(object->flag || notify) FUN_0061d5a0(1,object,0,0,3);
+ Script_ParseParameters(a1,a2,a8,(int)object,a4,a5,a6,&notify);
+ if(object->flag || notify) Interface_QueueMenuCreate(1,object,0,0,3);
  }
  return true;
 }
@@ -8223,11 +8229,11 @@ bool __cdecl FUN_0052e910(int a1,int a2,Obj52e910* object,int a4,int a5,int a6,i
 // @f3 0x00525540
 namespace f3m_00525540 {
 namespace match525540 {
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
-bool FUN_00510230(void*,void*,int,void*);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
+bool Script_GetIsClassConditionFunction(void*,void*,int,void*);
 // pdb: Script::GetIsClass | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00525540(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h) {void* value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;return FUN_00510230(c,value,0,g);}
+bool Script_GetIsClass(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h) {void* value=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,&value))return false;return Script_GetIsClassConditionFunction(c,value,0,g);}
 }
 }   // namespace f3m_00525540
 
@@ -8235,7 +8241,7 @@ bool FUN_00525540(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* 
 namespace f3m_00527030 {
 struct Event5270 {bool FUN_00518430(int,unsigned);};
 // pdb: Script::OnOpenFunction | TESScriptFunctions.obj | tesv_win, objrun, medium
-bool __cdecl FUN_00527030(void* a,void* b,void* reference,void* d,void* e,Event5270* event,double* result,void* offset){
+bool __cdecl Script_OnOpenFunction(void* a,void* b,void* reference,void* d,void* e,Event5270* event,double* result,void* offset){
  *result=0.0;
  if(reference && event && event->FUN_00518430(0,0x10000)) *result=1.0;
  return true;
@@ -8253,24 +8259,24 @@ bool Script_GetIsChild(void* a,void* b,void* c,void* d,void* e,void* f,void* g) 
 
 // @f3 0x00523a90
 namespace f3m_00523a90 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
-bool __cdecl FUN_0050ee80(void*,int,int,double*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
+bool __cdecl Script_GetMenuModeConditionFunction(void*,int,int,double*);
 // pdb: Script::MenuModeFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(objrun_open), high
 bool __cdecl Script_MenuModeFunction(int a1,int a2,int a3,int a4,int a5,int a6,double* out,int a8) {
  int value=0;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value)) return false;
- return FUN_0050ee80(0,value,0,out);
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&value)) return false;
+ return Script_GetMenuModeConditionFunction(0,value,0,out);
 }
 }   // namespace f3m_00523a90
 
 // @f3 0x0052f030
 namespace f3m_0052f030 {
 struct CodexParsedCommand { void FUN_0055cac0(); };
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,CodexParsedCommand**);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,CodexParsedCommand**);
 // pdb: Script::ResetQuestFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + skyrim(objrun), high
 bool __cdecl Script_ResetQuestFunction(int a,int b,int c,int d,int e,int f,int unused,int h) {
     CodexParsedCommand* object=0;
-    if (!FUN_00517950(a,b,h,c,d,e,f,&object)) return false;
+    if (!Script_ParseParameters(a,b,h,c,d,e,f,&object)) return false;
     if (object) object->FUN_0055cac0();
     return true;
 }
@@ -8283,16 +8289,16 @@ extern unsigned char DAT_0106f4f0;
 namespace f3m_0052c100 {
 
 struct RunResult;
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8,
     unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, RunResult** result);
 
 // pdb: Script::SetGamma | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052c100(unsigned int a1, unsigned int a2, unsigned int a3,
+bool __cdecl Script_SetGamma(unsigned int a1, unsigned int a2, unsigned int a3,
     unsigned int a4, unsigned int a5, unsigned int a6, unsigned int unused, unsigned int a8)
 {
     float result = 0.0f;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, (RunResult**)&result))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, (RunResult**)&result))
         return false;
     if (flt_00f4cc2c != result && result > 0.0f) {
         flt_00f4cc2c = result;
@@ -8305,11 +8311,11 @@ bool __cdecl FUN_0052c100(unsigned int a1, unsigned int a2, unsigned int a3,
 
 // @f3 0x00527c80
 namespace f3m_00527c80 {
-bool __cdecl FUN_00510e50(void*,int,int,double*);
+bool __cdecl Script_IsWeaponOutConditionFunction(void*,int,int,double*);
 // pdb: Script::IsWeaponOutFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: Script::GetIsWeaponOutFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_00527c80(int,int,void* object,int,int,int,double* out,int) {
- if(object) return FUN_00510e50(object,0,0,out);
+ if(object) return Script_IsWeaponOutConditionFunction(object,0,0,out);
  return true;
 }
 }   // namespace f3m_00527c80
@@ -8318,13 +8324,13 @@ bool __cdecl FUN_00527c80(int,int,void* object,int,int,int,double* out,int) {
 namespace f3m_00531100 {
 struct CodexParsedSettings { void FUN_0057dd70(int,bool); };
 CodexParsedSettings* __cdecl Sky_GetInstance();
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*,int*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*,int*);
 // pdb: Script::ForceWeather | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00531100(int a,int b,int c,int d,int e,int f,int unused,int h) {
+bool __cdecl Script_ForceWeather(int a,int b,int c,int d,int e,int f,int unused,int h) {
     int value=0;
     int enabled=0;
-    if (!FUN_00517950(a,b,h,c,d,e,f,&value,&enabled)) return false;
+    if (!Script_ParseParameters(a,b,h,c,d,e,f,&value,&enabled)) return false;
     Sky_GetInstance()->FUN_0057dd70(value,enabled!=0);
     return true;
 }
@@ -8332,30 +8338,30 @@ bool __cdecl FUN_00531100(int a,int b,int c,int d,int e,int f,int unused,int h) 
 
 // @f3 0x00524750
 namespace f3m_00524750 {
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,void**);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,void**);
 extern bool __cdecl Script_SameFactionConditionFunction(int,void*,int,void*);
 // pdb: Script::SameFaction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
-bool __cdecl Script_SameFaction(int a,int b,int c,int d,int e,int f,void* out,int h) { void* value=0; if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false; return Script_SameFactionConditionFunction(c,value,0,out); }
+bool __cdecl Script_SameFaction(int a,int b,int c,int d,int e,int f,void* out,int h) { void* value=0; if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false; return Script_SameFactionConditionFunction(c,value,0,out); }
 }   // namespace f3m_00524750
 
 // @f3 0x0052b7a0
 namespace f3m_0052b7a0 {
 namespace match52b7a0 {
-bool FUN_00512950(void*,int,int,void*);
+bool Script_GetIdleDoneOnceConditionFunction(void*,int,int,void*);
 // pdb: Script::GetIdleDoneOnceFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
-bool Script_GetIdleDoneOnceFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {return FUN_00512950(c,0,0,g);}
+bool Script_GetIdleDoneOnceFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {return Script_GetIdleDoneOnceConditionFunction(c,0,0,g);}
 }
 }   // namespace f3m_0052b7a0
 
 // @f3 0x0052e480
 namespace f3m_0052e480 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
-void __cdecl FUN_00492e70(int,float,int);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
+void __cdecl ScreenSplatter_Activate(int,float,int);
 // pdb: Script::TriggerScreenBlood | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
 bool __cdecl Script_TriggerScreenBlood(int a,int b,int c,int d,int e,int f,int unused,int h) {
     int value=0;
-    if (!FUN_00517950(a,b,h,c,d,e,f,&value)) return false;
-    FUN_00492e70(value,0.0f,0);
+    if (!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false;
+    ScreenSplatter_Activate(value,0.0f,0);
     return true;
 }
 }   // namespace f3m_0052e480
@@ -8375,17 +8381,17 @@ void Script_GetAttacked(int a1, int a2, void* obj, int a4, int a5, int a6, doubl
 // @f3 0x0052b700
 namespace f3m_0052b700 {
 struct RunResult;
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8,
     unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, RunResult** result);
-void __cdecl FUN_005127a0(unsigned int, RunResult*, unsigned int, unsigned int);
+void __cdecl Script_GetPCMiscStatConditionFunction(unsigned int, RunResult*, unsigned int, unsigned int);
 // pdb: Script::GetPCMiscStat | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(objrun), high
 bool Script_GetPCMiscStat(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4,
     unsigned int a5, unsigned int a6, unsigned int a7, unsigned int a8)
 {
     RunResult* result = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &result))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result))
         return false;
-    FUN_005127a0(a3, result, 0, a7);
+    Script_GetPCMiscStatConditionFunction(a3, result, 0, a7);
     return true;
 }
 }   // namespace f3m_0052b700
@@ -8394,12 +8400,12 @@ bool Script_GetPCMiscStat(unsigned int a1, unsigned int a2, unsigned int a3, uns
 extern int DAT_0106cd30; extern void* DAT_0107a79c;
 namespace f3m_0053ff90 {
 namespace ScriptFF90 {
-extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,void*,unsigned,unsigned,unsigned,unsigned*,unsigned*);
-extern void __cdecl FUN_006f2050(void*,unsigned,void*,unsigned,unsigned);
-extern void __cdecl FUN_0053f550(void*,unsigned,unsigned);
+extern bool __cdecl Script_ParseParameters(unsigned,unsigned,unsigned,void*,unsigned,unsigned,unsigned,unsigned*,unsigned*);
+extern void __cdecl TaskQueueInterface_QueueScriptFunctionCall(void*,unsigned,void*,unsigned,unsigned);
+extern void __cdecl Script_MatchFaceGeometryBase(void*,unsigned,unsigned);
 // pdb: Script::MatchFaceGeometryFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0053ff90(unsigned a,unsigned b,void* actor,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { unsigned first=0,second=0; if(!FUN_00517950(a,b,h,actor,d,e,f,&first,&second)) return false; if(DAT_0106cd30>1) { FUN_006f2050(DAT_0107a79c,0x11df,actor,first,second); return true; } FUN_0053f550(actor,first,second); return true; }
+bool FUN_0053ff90(unsigned a,unsigned b,void* actor,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { unsigned first=0,second=0; if(!Script_ParseParameters(a,b,h,actor,d,e,f,&first,&second)) return false; if(DAT_0106cd30>1) { TaskQueueInterface_QueueScriptFunctionCall(DAT_0107a79c,0x11df,actor,first,second); return true; } Script_MatchFaceGeometryBase(actor,first,second); return true; }
 }
 }   // namespace f3m_0053ff90
 
@@ -8469,20 +8475,20 @@ bool Script_GetGold(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {re
 // @f3 0x00530500
 extern unsigned short DAT_01066b84;
 namespace f3m_00530500 {
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,unsigned*);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,unsigned*);
 // pdb: Script::SetMPSParticleMax | TESScriptFunctions.obj | fnv360_0822_retail, udata, high
-bool __cdecl Script_SetMPSParticleMax(int a,int b,int c,int d,int e,int f,int g,int h) { unsigned value=0; if(FUN_00517950(a,b,h,c,d,e,f,&value) && value<=65535) { DAT_01066b84=(unsigned short)value; return true; } return false; }
+bool __cdecl Script_SetMPSParticleMax(int a,int b,int c,int d,int e,int f,int g,int h) { unsigned value=0; if(Script_ParseParameters(a,b,h,c,d,e,f,&value) && value<=65535) { DAT_01066b84=(unsigned short)value; return true; } return false; }
 }   // namespace f3m_00530500
 
 // @f3 0x00525600
 namespace f3m_00525600 {
-extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*);
+extern bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,unsigned*);
 extern bool __cdecl Script_GetIsRaceConditionFunction(void*,unsigned,unsigned,void*);
 // pdb: Script::GetIsRace | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00525600(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* result,void* a8) {
+bool __cdecl Script_GetIsRace(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* result,void* a8) {
     unsigned value=0;
-    if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value)) return false;
+    if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&value)) return false;
     return Script_GetIsRaceConditionFunction(a3,value,0,result);
 }
 }   // namespace f3m_00525600
@@ -8490,22 +8496,22 @@ bool __cdecl FUN_00525600(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
 // @f3 0x00526760
 namespace f3m_00526760 {
 struct Ref5267 {void TESQuest_SetAllObjectivesComplete(int);};
-extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Ref5267**);
+extern bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,Ref5267**);
 // pdb: Script::CompleteAllObjectivesFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + skyrim(objrun), high
-bool __cdecl Script_CompleteAllObjectivesFunction(void* a,void* b,void* c,void* d,void* e,void* f,double* result,void* offset){Ref5267* reference=0;if(!FUN_00517950(a,b,offset,c,d,e,f,&reference))return false;reference->TESQuest_SetAllObjectivesComplete(1);return true;}
+bool __cdecl Script_CompleteAllObjectivesFunction(void* a,void* b,void* c,void* d,void* e,void* f,double* result,void* offset){Ref5267* reference=0;if(!Script_ParseParameters(a,b,offset,c,d,e,f,&reference))return false;reference->TESQuest_SetAllObjectivesComplete(1);return true;}
 }   // namespace f3m_00526760
 
 // @f3 0x00526fb0
 namespace f3m_00526fb0 {
-struct Obj526fb0 {bool FUN_004e8040(int);void TESObjectREFR_ClearAction(int);};
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+struct Obj526fb0 {bool TESObjectREFR_GetAction(int);void TESObjectREFR_ClearAction(int);};
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 // pdb: Script::OnActivateFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_OnActivateFunction(int a1,int a2,Obj526fb0* object,int a4,int a5,int a6,double* out,int a8) {
  *out=0.0;
  int value=0;
- if(!FUN_00517950(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
  if(object) {
- if(object->FUN_004e8040(2)) *out=1.0;
+ if(object->TESObjectREFR_GetAction(2)) *out=1.0;
  object->TESObjectREFR_ClearAction(1);
  object->TESObjectREFR_ClearAction(2);
  }
@@ -8514,16 +8520,17 @@ bool __cdecl Script_OnActivateFunction(int a1,int a2,Obj526fb0* object,int a4,in
 }   // namespace f3m_00526fb0
 
 // @f3 0x00530660
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_01066434;
 extern char DAT_00dd763c[];
 namespace f3m_00530660 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 void __cdecl FUN_006195d0(const char*,...);
 // pdb: Script::SetTaskThreadUpdateSleepFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, low, conflict (F3 string "BSTaskThread::sUpdateSleepValue set to %d ms")
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00530660(int a,int b,int c,int d,int e,int f,int unused,int h) {
+bool __cdecl Script_SetTaskThreadUpdateSleepFunction(int a,int b,int c,int d,int e,int f,int unused,int h) {
     int value=0;
-    if (!FUN_00517950(a,b,h,c,d,e,f,&value)) return false;
+    if (!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false;
     DAT_01066434=value;
     FUN_006195d0(DAT_00dd763c,value);
     return true;
@@ -8532,22 +8539,22 @@ bool __cdecl FUN_00530660(int a,int b,int c,int d,int e,int f,int unused,int h) 
 
 // @f3 0x00529ef0
 namespace f3m_00529ef0 {
-bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,void*,int,int,int,int*);
 bool __cdecl Script_GetSpellUsageNumberConditionFunction(void*,int,int,double*);
 // pdb: Script::GetSpellUsageNumberFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetSpellUsageNumberFunction(int a,int b,void* object,int d,int e,int f,double* result,int h) {
     int value=0;
-    if (!FUN_00517950(a,b,h,object,d,e,f,&value)) return false;
+    if (!Script_ParseParameters(a,b,h,object,d,e,f,&value)) return false;
     return Script_GetSpellUsageNumberConditionFunction(object,value,0,result);
 }
 }   // namespace f3m_00529ef0
 
 // @f3 0x0052fdd0
 namespace f3m_0052fdd0 {
-extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
+extern bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
 extern bool __cdecl Script_GetVATSBackTargetVisibleConditionFunction(void*,void*,int,double*);
 // pdb: Script::GetVATSBackTargetVisibleFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
-bool __cdecl Script_GetVATSBackTargetVisibleFunction(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset){void* target=0;if(!FUN_00517950(a,b,offset,reference,d,e,f,&target))return false;return Script_GetVATSBackTargetVisibleConditionFunction(reference,target,0,result);}
+bool __cdecl Script_GetVATSBackTargetVisibleFunction(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset){void* target=0;if(!Script_ParseParameters(a,b,offset,reference,d,e,f,&target))return false;return Script_GetVATSBackTargetVisibleConditionFunction(reference,target,0,result);}
 }   // namespace f3m_0052fdd0
 
 // @f3 0x00525c60
@@ -8697,51 +8704,51 @@ struct Actor {
   int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38;
   Form* unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c;
   Ctrl* unk60;
-  void FUN_004eeae0(Vec3* p);
+  void TESObjectREFR_SetLocationOnReference(Vec3* p);
   void FUN_004e8750(float f);
-  void FUN_004e8710(float f);
+  void TESObjectREFR_SetAngleOnReferenceX(float f);
   Mat9* FUN_004e7c10(Mat9* m);
-  void FUN_00706310();
-  Obj2* FUN_00764ea0();
-  void FUN_006f8ce0();
-  void FUN_007882f0(Node* n);
+  void Actor_GetOutofFurnitureQuick();
+  Obj2* MobileObject_GetCharController();
+  void Actor_StopMoving();
+  void PlayerCharacter_RequestPositionPlayer(Node* n);
   void PlayerCharacter_CheckForQuestTargetUpdate(Actor* a);
-    void FUN_0070b740(void*,int,bool);
+    void Actor_ModFactionRank(void*,int,bool);
 };
-bool __cdecl FUN_00517950(int,int,int,TESObjectREFR*,int,int,int,void**,int*);
+bool __cdecl Script_ParseParameters(int,int,int,TESObjectREFR*,int,int,int,void**,int*);
 // pdb: Script::ModFactionRank | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: Script::SetFactionRank)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_00525c60(int a,int b,TESObjectREFR* reference,int d,int e,int f,double* result,int h) {
     void* object=0;
     int value=0;
-    if (!FUN_00517950(a,b,h,reference,d,e,f,&object,&value)) return false;
+    if (!Script_ParseParameters(a,b,h,reference,d,e,f,&object,&value)) return false;
     *result=0.0;
     Actor* actor=dynamic_cast<Actor*>(reference);
-    if (actor && object) actor->FUN_0070b740(object,value,actor==(void*)DAT_0107a104);
+    if (actor && object) actor->Actor_ModFactionRank(object,value,actor==(void*)DAT_0107a104);
     return true;
 }
 }   // namespace f3m_00525c60
 
 // @f3 0x00526020
 namespace f3m_00526020 {
-bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,void*,int,int,int,int*);
 bool __cdecl Script_GetGlobalValueConditionFunction(void*,int,int,double*);
 // pdb: Script::GetGlobalValue | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetGlobalValue(int a,int b,void* object,int d,int e,int f,double* result,int h) {
     int value=0;
-    if (!FUN_00517950(a,b,h,object,d,e,f,&value)) return false;
+    if (!Script_ParseParameters(a,b,h,object,d,e,f,&value)) return false;
     return Script_GetGlobalValueConditionFunction(object,value,0,result);
 }
 }   // namespace f3m_00526020
 
 // @f3 0x0052fe30
 namespace f3m_0052fe30 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_GetVATSFrontTargetVisibleConditionFunction(void*,int,int,double*);
 // pdb: Script::GetVATSFrontTargetVisibleFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetVATSFrontTargetVisibleFunction(int a1,int a2,void* object,int a4,int a5,int a6,double* result,int a8) {
  int value=0;
- if(!FUN_00517950(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
  return Script_GetVATSFrontTargetVisibleConditionFunction(object,value,0,result);
 }
 
@@ -8749,12 +8756,12 @@ bool __cdecl Script_GetVATSFrontTargetVisibleFunction(int a1,int a2,void* object
 
 // @f3 0x0052e770
 namespace f3m_0052e770 {
-bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,void**);
+bool __cdecl Script_ParseParameters(int,int,int,void*,int,int,int,void**);
 bool __cdecl Script_GetFactionRelationConditionFunction(void*,void*,int,double*);
 // pdb: Script::GetFactionRelationFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetFactionRelationFunction(int a,int b,void* object,int d,int e,int f,double* result,int h) {
     void* target=0;
-    if (!FUN_00517950(a,b,h,object,d,e,f,&target)) return false;
+    if (!Script_ParseParameters(a,b,h,object,d,e,f,&target)) return false;
     if (object && target) return Script_GetFactionRelationConditionFunction(object,target,0,result);
     return true;
 }
@@ -8851,7 +8858,7 @@ struct VTable52c610 {
 struct Object52c610 {VTable52c610* vtable;};
 // pdb: Script::DamageObjectBase | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apRef, afValue
-unsigned FUN_0052c610(Object52c610* object,float value) {return object->vtable->set(object,value,true);}
+unsigned Script_DamageObjectBase(Object52c610* object,float value) {return object->vtable->set(object,value,true);}
 }
 }   // namespace f3m_0052c610
 
@@ -8864,13 +8871,13 @@ bool Script_IsPCFunction(int a,int b,int c,int d,int e,int f,int g){return Scrip
 
 // @f3 0x005257a0
 namespace f3m_005257a0 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
-bool __cdecl FUN_00510230(void*,int,int,double*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
+bool __cdecl Script_GetIsClassConditionFunction(void*,int,int,double*);
 // pdb: Script::GetPCIsClass | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
 bool __cdecl Script_GetPCIsClass(int a,int b,int c,int d,int e,int f,double* result,int h) {
     int value=0;
-    if (!FUN_00517950(a,b,h,c,d,e,f,&value)) return false;
-    return FUN_00510230(DAT_0107a104,value,0,result);
+    if (!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false;
+    return Script_GetIsClassConditionFunction(DAT_0107a104,value,0,result);
 }
 }   // namespace f3m_005257a0
 
@@ -8879,17 +8886,17 @@ namespace f3m_0052b3e0 {
 extern void __cdecl Script_IsInCombatConditionFunction(void*,int,int,double*);
 // pdb: Script::IsInCombatFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052b3e0(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset){Script_IsInCombatConditionFunction(reference,0,0,result);return true;}
+bool __cdecl Script_IsInCombatFunction(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset){Script_IsInCombatConditionFunction(reference,0,0,result);return true;}
 }   // namespace f3m_0052b3e0
 
 // @f3 0x0052b3c0
 namespace f3m_0052b3c0 {
-extern "C" void __cdecl FUN_00515410(int, int, int, int);
+extern "C" void __cdecl Script_GetFriendHitConditionFunction(int, int, int, int);
 
 // pdb: Script::GetFriendHitFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetFriendHitFunction(int a0, int a1, int a2, int a3, int a4, int a5, int a6)
 {
-    FUN_00515410(a2, 0, 0, a6);
+    Script_GetFriendHitConditionFunction(a2, 0, 0, a6);
     return true;
 }
 }   // namespace f3m_0052b3c0
@@ -8903,22 +8910,22 @@ struct ScriptEventList;
 
 class TESObjectREFR {
 public:
-    void FUN_004ed1e0(unsigned int value);
+    void TESObjectREFR_SetMerchantContainer(unsigned int value);
 };
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptEventList* eventList, ...);
 
 // pdb: Script::SetMerchantContainer | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052e1f0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj,
+bool __cdecl Script_SetMerchantContainer(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj,
     TESObjectREFR* containingObj, Script* scriptObj, ScriptEventList* eventList, double* result,
     unsigned int* opcodeOffsetPtr)
 {
     unsigned int value;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
         return false;
-    thisObj->FUN_004ed1e0(value);
+    thisObj->TESObjectREFR_SetMerchantContainer(value);
     return true;
 }
 }
@@ -8927,13 +8934,13 @@ bool __cdecl FUN_0052e1f0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 // @f3 0x0052fd10
 namespace f3m_0052fd10 {
 struct RunResult;
-bool __cdecl FUN_00517950(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, RunResult**);
+bool __cdecl Script_ParseParameters(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, RunResult**);
 bool __cdecl Script_GetVATSRightTargetVisibleConditionFunction(unsigned int, RunResult*, unsigned int, double*);
 // pdb: Script::GetVATSRightTargetVisibleFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetVATSRightTargetVisibleFunction(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, double* result, unsigned int a8)
 {
     RunResult* value = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &value))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &value))
         return false;
     return Script_GetVATSRightTargetVisibleConditionFunction(a3, value, 0, result);
 }
@@ -8955,10 +8962,10 @@ namespace Script2420 {
 struct State { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; float x,y,z; };
 extern State* __cdecl FUN_00619e70();
 inline void SetX(float value) { FUN_00619e70()->x=value; } inline void SetY(float value) { FUN_00619e70()->y=value; } inline void SetZ(float value) { FUN_00619e70()->z=value; }
-extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,float*,float*,float*,unsigned*);
+extern bool __cdecl Script_ParseParameters(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,float*,float*,float*,unsigned*);
 // pdb: Script::SetHUDGlowConstants | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00522420(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { float first=DAT_01077550,second=DAT_01077584,third=DAT_010775a8; unsigned unused; if(!FUN_00517950(a,b,h,c,d,e,f,&first,&second,&third,&unused)) return false; SetX(first); SetZ(second); SetY(third); return true; }
+bool FUN_00522420(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f,unsigned g,unsigned h) { float first=DAT_01077550,second=DAT_01077584,third=DAT_010775a8; unsigned unused; if(!Script_ParseParameters(a,b,h,c,d,e,f,&first,&second,&third,&unused)) return false; SetX(first); SetZ(second); SetY(third); return true; }
 }
 }   // namespace f3m_00522420
 
@@ -8982,19 +8989,19 @@ void __cdecl Script_GetSitting(ParamInfo* paramInfo, void* scriptData, TESObject
 
 // @f3 0x0052b6a0
 namespace f3m_0052b6a0 {
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,void**,void**);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,void**,void**);
 extern void __cdecl FUN_0048c3a0(void*,void*);
 // pdb: Script::ModPCMiscStat | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
-bool __cdecl Script_ModPCMiscStat(int a,int b,int c,int d,int e,int f,int g,int h) { void* first=0; void* second=0; if(!FUN_00517950(a,b,h,c,d,e,f,&first,&second)) return false; FUN_0048c3a0(first,second); return true; }
+bool __cdecl Script_ModPCMiscStat(int a,int b,int c,int d,int e,int f,int g,int h) { void* first=0; void* second=0; if(!Script_ParseParameters(a,b,h,c,d,e,f,&first,&second)) return false; FUN_0048c3a0(first,second); return true; }
 }   // namespace f3m_0052b6a0
 
 // @f3 0x0052e0f0
 namespace f3m_0052e0f0 {
 
 struct RunResult;
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8,
     unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, RunResult** result);
-void __cdecl FUN_006c3450(unsigned int key, RunResult* result);
+void __cdecl FalloutRadio_StartRadioConversation(unsigned int key, RunResult* result);
 
 // pdb: Script::StartRadioConversation | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::PipboyRadio)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
@@ -9002,22 +9009,22 @@ bool FUN_0052e0f0(unsigned int a1, unsigned int a2, unsigned int a3,
     unsigned int a4, unsigned int a5, unsigned int a6, unsigned int unused, unsigned int a8)
 {
     RunResult* result = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &result))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result))
         return false;
-    FUN_006c3450(a3, result);
+    FalloutRadio_StartRadioConversation(a3, result);
     return true;
 }
 }   // namespace f3m_0052e0f0
 
 // @f3 0x0052b090
 namespace f3m_0052b090 {
-void __cdecl FUN_005126f0(void* target, int unused1, int unused2, int value);
+void __cdecl Script_GetArmorRatingUpperConditionFunction(void* target, int unused1, int unused2, int value);
 
 // pdb: Script::GetArmorRatingUpperFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-void FUN_0052b090(int a1, int a2, void* target, int a4, int a5, int a6, int value)
+void Script_GetArmorRatingUpperFunction(int a1, int a2, void* target, int a4, int a5, int a6, int value)
 {
-    FUN_005126f0(target, 0, 0, value);
+    Script_GetArmorRatingUpperConditionFunction(target, 0, 0, value);
 }
 }   // namespace f3m_0052b090
 
@@ -9032,7 +9039,7 @@ bool FUN_0052a350(unsigned int a1, unsigned int a2, unsigned int a3,
     if (DAT_0107a104) {
         RunResult* result;
         result = 0;
-        if (FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &result)) {
+        if (Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result)) {
             unsigned char* target = DAT_010762b4;
             if (target)
                 target[0x1d5] = (int)result > 0;
@@ -9059,19 +9066,20 @@ bool __cdecl Script_GetRestrainedFunction(void*,void*,void* reference,void*,void
 }   // namespace f3m_0052a810
 
 // @f3 0x00527950
+// name: medium confidence, the symbol link and a separate reading agree
 namespace P527950 {
 struct Player {
-    void FUN_00784160(int enable, unsigned int flags);
+    void PlayerCharacter_SetControlsDisabled_2(int enable, unsigned int flags);
 };
 extern Player* DAT_0107a104;
 }
 
-bool FUN_00517950(void* paramInfo, void* scriptData, void* opcodeOffset, void* thisObj,
+bool Script_ParseParameters(void* paramInfo, void* scriptData, void* opcodeOffset, void* thisObj,
                   void* containingObj, void* script, void* eventList, ...);
 
 // pdb: Script::DisablePlayerControlsFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00527950(void* paramInfo, void* scriptData, void* thisObj, void* containingObj,
+bool Script_DisablePlayerControlsFunction(void* paramInfo, void* scriptData, void* thisObj, void* containingObj,
                   void* script, void* eventList, double* result, void* opcodeOffset) {
     unsigned int flags = 0;
     int movement = 1;
@@ -9081,7 +9089,7 @@ bool FUN_00527950(void* paramInfo, void* scriptData, void* thisObj, void* contai
     int looking = 0;
     int sneaking = 0;
     int menu = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script,
                       eventList, &movement, &pipboy, &fighting, &pov, &looking, &sneaking, &menu)) {
         return false;
     }
@@ -9106,7 +9114,7 @@ bool FUN_00527950(void* paramInfo, void* scriptData, void* thisObj, void* contai
     if (menu) {
         flags |= 0x40;
     }
-    P527950::DAT_0107a104->FUN_00784160(1, flags);
+    P527950::DAT_0107a104->PlayerCharacter_SetControlsDisabled_2(1, flags);
     return true;
 }
 
@@ -9114,16 +9122,16 @@ bool FUN_00527950(void* paramInfo, void* scriptData, void* thisObj, void* contai
 namespace f3m_00524520 {
 namespace Callback4520 {
 typedef void (__cdecl *Callback)(); extern Callback DAT_0116efe4;
-extern void __cdecl FUN_00524510(); extern void __cdecl FUN_00adbbd0();
+extern void __cdecl FUN_00524510(); extern void __cdecl BSShaderManager_ReloadShaders();
 // pdb: Script::ReloadShaders | TESScriptFunctions.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00524520() { Callback previous=DAT_0116efe4; DAT_0116efe4=FUN_00524510; FUN_00adbbd0(); DAT_0116efe4=previous; return true; }
+bool FUN_00524520() { Callback previous=DAT_0116efe4; DAT_0116efe4=FUN_00524510; BSShaderManager_ReloadShaders(); DAT_0116efe4=previous; return true; }
 }
 }   // namespace f3m_00524520
 
 // @f3 0x0052fbe0
 namespace f3m_0052fbe0 {
-bool FUN_00517950(void* paramInfo, void* scriptData, void* opcodeOffset, void* thisObj,
+bool Script_ParseParameters(void* paramInfo, void* scriptData, void* opcodeOffset, void* thisObj,
                   void* containingObj, void* script, void* eventList, ...);
 bool __cdecl Script_GetVATSLeftAreaFreeConditionFunction(void* thisObj, void* form, int flag, double* result);
 
@@ -9131,7 +9139,7 @@ bool __cdecl Script_GetVATSLeftAreaFreeConditionFunction(void* thisObj, void* fo
 bool Script_GetVATSLeftAreaFreeFunction(void* paramInfo, void* scriptData, void* thisObj, void* containingObj,
                   void* script, void* eventList, double* result, void* opcodeOffset) {
     void* form = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script,
                       eventList, &form)) {
         return false;
     }
@@ -9153,33 +9161,33 @@ int unk14;
 int unk18;
 Form* base;
 };
-void FUN_0061d5a0(int,Reference*,void*,void*,int);
+void Interface_QueueMenuCreate(int,Reference*,void*,void*,int);
 // pdb: Script::ShowComputersInterface | TESScriptFunctions.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool FUN_0052a3f0(void* a,void* b,Reference* target){
- if(target && target->base->type==0x17){FUN_0061d5a0(3,target,0,0,1);return true;}
- FUN_0061d5a0(3,0,0,0,1);return true;
+ if(target && target->base->type==0x17){Interface_QueueMenuCreate(3,target,0,0,1);return true;}
+ Interface_QueueMenuCreate(3,0,0,0,1);return true;
 }
 }
 }   // namespace f3m_0052a3f0
 
 // @f3 0x0052c630
 namespace f3m_0052c630 {
-void __cdecl FUN_00512d10(unsigned int, unsigned int, unsigned int, unsigned int);
+void __cdecl Script_GetLastPlayerActionConditionFunction(unsigned int, unsigned int, unsigned int, unsigned int);
 // pdb: Script::GetLastPlayerActionFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-void FUN_0052c630(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7)
+void Script_GetLastPlayerActionFunction(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7)
 {
-    FUN_00512d10(a3, 0, 0, a7);
+    Script_GetLastPlayerActionConditionFunction(a3, 0, 0, a7);
 }
 }   // namespace f3m_0052c630
 
 // @f3 0x00522ed0
 namespace f3m_00522ed0 {
-struct Child522e {void Animation_PlayGroup(unsigned,unsigned,unsigned,int);};struct Actor522e;typedef void (__thiscall *Notify522e)(Actor522e*,bool);typedef Child522e* (__thiscall *Get522e)(Actor522e*);struct Table522e {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; Notify522e unkC8;int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; Get522e unk1E4;};struct Actor522e {Table522e* unk00;};extern bool __cdecl FUN_00517950(int,int,int,Actor522e*,int,int,int,unsigned*,unsigned*,unsigned*);
+struct Child522e {void Animation_PlayGroup(unsigned,unsigned,unsigned,int);};struct Actor522e;typedef void (__thiscall *Notify522e)(Actor522e*,bool);typedef Child522e* (__thiscall *Get522e)(Actor522e*);struct Table522e {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; Notify522e unkC8;int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; Get522e unk1E4;};struct Actor522e {Table522e* unk00;};extern bool __cdecl Script_ParseParameters(int,int,int,Actor522e*,int,int,int,unsigned*,unsigned*,unsigned*);
 // pdb: Script::LoopGroupFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00522ed0(int a,int b,Actor522e* actor,int d,int e,int f,int g,int h){unsigned first;unsigned third;unsigned second;second=0;third=0;if(!FUN_00517950(a,b,h,actor,d,e,f,&first,&second,&third))return false;if(actor&&actor->unk00->unk1E4(actor)){actor->unk00->unk1E4(actor)->Animation_PlayGroup(first,third,second,-1);actor->unk00->unkC8(actor,true);}return true;}
+bool Script_LoopGroupFunction(int a,int b,Actor522e* actor,int d,int e,int f,int g,int h){unsigned first;unsigned third;unsigned second;second=0;third=0;if(!Script_ParseParameters(a,b,h,actor,d,e,f,&first,&second,&third))return false;if(actor&&actor->unk00->unk1E4(actor)){actor->unk00->unk1E4(actor)->Animation_PlayGroup(first,third,second,-1);actor->unk00->unkC8(actor,true);}return true;}
 }   // namespace f3m_00522ed0
 
 // @f3 0x00527d20
@@ -9204,47 +9212,47 @@ bool __cdecl Script_IsGuard(int a,int b,int c,int d,int e,int f,void* out) { if(
 
 // @f3 0x00529e90
 namespace f3m_00529e90 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_IsSpellTargetConditionFunction(void*,int,int,double*);
 // pdb: Script::IsSpellTargetFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_IsSpellTargetFunction(int a1,int a2,void* object,int a4,int a5,int a6,double* result,int a8) {
  int value=0;
- if(!FUN_00517950(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
  return Script_IsSpellTargetConditionFunction(object,value,0,result);
 }
 }   // namespace f3m_00529e90
 
 // @f3 0x00525980
 namespace f3m_00525980 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_IsInListConditionFunction(void*,int,int,double*);
 // pdb: Script::IsInListFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_IsInListFunction(int a1,int a2,void* object,int a4,int a5,int a6,double* result,int a8) {
  int value=0;
- if(!FUN_00517950(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
  return Script_IsInListConditionFunction(object,value,0,result);
 }
 }   // namespace f3m_00525980
 
 // @f3 0x0052f6c0
 namespace f3m_0052f6c0 {
-void __cdecl FUN_00513c30(unsigned int, unsigned int, unsigned int, unsigned int);
+void __cdecl Script_GetRadiationLevelConditionFunction(unsigned int, unsigned int, unsigned int, unsigned int);
 // pdb: Script::GetRadiationLevelFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::IsCarryableFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 void FUN_0052f6c0(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7)
 {
-    FUN_00513c30(a3, 0, 0, a7);
+    Script_GetRadiationLevelConditionFunction(a3, 0, 0, a7);
 }
 }   // namespace f3m_0052f6c0
 
 // @f3 0x00523af0
 extern bool DAT_0107a0f5;
 namespace f3m_00523af0 {
-bool __cdecl FUN_00619160();
+bool __cdecl Interface_IsInMenuMode();
 // pdb: Script::GameModeFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::ToggleShadowVolumesFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_00523af0(void*,void*,void*,void*,void*,void*,double* result) {
- if(!FUN_00619160() && !DAT_0107a0f5) *result=1.0;
+ if(!Interface_IsInMenuMode() && !DAT_0107a0f5) *result=1.0;
  else *result=0.0;
  return true;
 }
@@ -9252,10 +9260,10 @@ bool __cdecl FUN_00523af0(void*,void*,void*,void*,void*,void*,double* result) {
 
 // @f3 0x00529e30
 namespace f3m_00529e30 {
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,void**);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,void**);
 extern bool __cdecl Script_HasMagicEffectConditionFunction(int,void*,int,void*);
 // pdb: Script::HasMagicEffectFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
-bool __cdecl Script_HasMagicEffectFunction(int a,int b,int c,int d,int e,int f,void* out,int h) { void* value=0; if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false; return Script_HasMagicEffectConditionFunction(c,value,0,out); }
+bool __cdecl Script_HasMagicEffectFunction(int a,int b,int c,int d,int e,int f,void* out,int h) { void* value=0; if(!Script_ParseParameters(a,b,h,c,d,e,f,&value)) return false; return Script_HasMagicEffectConditionFunction(c,value,0,out); }
 }   // namespace f3m_00529e30
 
 // @f3 0x0052c710
@@ -9263,18 +9271,18 @@ namespace f3m_0052c710 {
 
 struct RunResult;
 
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8,
     unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, RunResult** result);
 
 bool __cdecl Script_GetTalkingActivatorActorConditionFunction(void* target, RunResult* result, int form, double* out);
 
 // pdb: Script::GetTalkingActivatorActorFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052c710(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4,
+bool Script_GetTalkingActivatorActorFunction(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4,
                   unsigned int a5, unsigned int a6, unsigned int a7, unsigned int a8)
 {
     RunResult* result = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &result))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result))
         return false;
     return Script_GetTalkingActivatorActorConditionFunction((void*)a3, result, 0, (double*)a7);
 }
@@ -9290,14 +9298,14 @@ struct Provider52d040 { void** table; int unk004; int unk008; int unk00C; int un
 struct Actor52d040 { void** table; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; Provider52d040* provider; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; Point52d040 point; bool Valid() { return ((bool (__thiscall *)(Actor52d040*))table[64])(this); } };
 struct Source52d040 { void** table; const Vec52d040* Position() { return ((const Vec52d040* (__thiscall *)(Source52d040*))table[125])(this); } };
 struct Context52d040 { void** table; const char* Name() { return ((const char* (__thiscall *)(Context52d040*))table[76])(this); } };
-extern bool __cdecl FUN_00517950(int,int,int,Source52d040*,int,Context52d040*,int,Actor52d040**,void**);
+extern bool __cdecl Script_ParseParameters(int,int,int,Source52d040*,int,Context52d040*,int,Actor52d040**,void**);
 extern float __cdecl FUN_00582980(Point52d040*,void*);
 extern void __cdecl FUN_00887da0(const char*,...);
 // pdb: Script::PushActorAwayFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052d040(int a,int b,Source52d040* source,int d,Context52d040* context,int f,int g,int h) {
+bool __cdecl Script_PushActorAwayFunction(int a,int b,Source52d040* source,int d,Context52d040* context,int f,int g,int h) {
  void* value; Actor52d040* actor; actor=0; value=0;
- if(!FUN_00517950(a,b,h,source,d,context,f,&actor,&value)) return false;
+ if(!Script_ParseParameters(a,b,h,source,d,context,f,&actor,&value)) return false;
  if(actor->Valid()) {
   Actor52d040* selected=actor; float amount=FUN_00582980(selected ? &selected->point : 0,value);
   Provider52d040* provider=selected->provider;
@@ -9314,12 +9322,12 @@ struct Manager { bool FUN_0076d870(bool enable); };
 extern Manager* DAT_0107a104;
 }
 void FUN_00b2adb0(bool enable);
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned int* opcodeOffset, void* thisObj, void* containingObj, void* script, void* eventList, ...);
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned int* opcodeOffset, void* thisObj, void* containingObj, void* script, void* eventList, ...);
 // pdb: Script::ToggleFlyCam | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00520e90(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* script, void* eventList, double* result, unsigned int* opcodeOffset) {
+bool Script_ToggleFlyCam(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* script, void* eventList, double* result, unsigned int* opcodeOffset) {
     int mode = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &mode)) {
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &mode)) {
         return false;
     }
     FUN_00b2adb0((mode != 4 && N520e90::DAT_0107a104->FUN_0076d870((mode >= 1 && mode <= 2) || mode == 5) && mode >= 1) ? true : false);
@@ -9701,10 +9709,10 @@ int unk5C0;
 int unk5C4;
 int unk5C8;
 char unk5CC;bool enabled;};extern Player* DAT_0107a104;}
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 // pdb: Script::SetCanPCFastTravelFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052b030(int a1,int a2,int a3,int a4,int a5,int a6,int a7,int a8){int value=0;if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value))return false;Local52b::DAT_0107a104->enabled=value!=0;return true;}
+bool __cdecl Script_SetCanPCFastTravelFunction(int a1,int a2,int a3,int a4,int a5,int a6,int a7,int a8){int value=0;if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&value))return false;Local52b::DAT_0107a104->enabled=value!=0;return true;}
 }   // namespace f3m_0052b030
 
 // @f3 0x00528220
@@ -9719,28 +9727,28 @@ bool __cdecl Script_GetCurrentAIProcedureFunction(void*,void*,void* reference,vo
 
 // @f3 0x00525240
 namespace f3m_00525240 {
-extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
+extern bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
 extern bool __cdecl Script_GetIsCurrentWeatherConditionFunction(void*,void*,int,double*);
 // pdb: Script::GetIsCurrentWeatherFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
-bool __cdecl Script_GetIsCurrentWeatherFunction(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset){void* target=0;if(!FUN_00517950(a,b,offset,reference,d,e,f,&target))return false;return Script_GetIsCurrentWeatherConditionFunction(reference,target,0,result);}
+bool __cdecl Script_GetIsCurrentWeatherFunction(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset){void* target=0;if(!Script_ParseParameters(a,b,offset,reference,d,e,f,&target))return false;return Script_GetIsCurrentWeatherConditionFunction(reference,target,0,result);}
 }   // namespace f3m_00525240
 
 // @f3 0x005256c0
 namespace f3m_005256c0 {
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);extern bool __cdecl Script_GetIsSexConditionFunction(int,int,int,int);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);extern bool __cdecl Script_GetIsSexConditionFunction(int,int,int,int);
 // pdb: Script::GetIsSex | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
-bool Script_GetIsSex(int a,int b,int c,int d,int e,int f,int g,int h){int value;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;return Script_GetIsSexConditionFunction(c,value,0,g);}
+bool Script_GetIsSex(int a,int b,int c,int d,int e,int f,int g,int h){int value;if(!Script_ParseParameters(a,b,h,c,d,e,f,&value))return false;return Script_GetIsSexConditionFunction(c,value,0,g);}
 }   // namespace f3m_005256c0
 
 // @f3 0x0053a340
 namespace H53a340 {
-struct Heap { void FUN_0086ba60(void* memory); };
+struct Heap { void MemoryManager_Deallocate(void* memory); };
 extern Heap DAT_01090a78;
 }
 class FUN_00424aa0 {
 public:
     ~FUN_00424aa0();
-    static void operator delete[](void* memory) { H53a340::DAT_01090a78.FUN_0086ba60(memory); }
+    static void operator delete[](void* memory) { H53a340::DAT_01090a78.MemoryManager_Deallocate(memory); }
     void* value;
 };
 class FUN_0053a340 {
@@ -9757,19 +9765,19 @@ FUN_0053a340::~FUN_0053a340() {
 }
 
 // @f3 0x0052e170
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,int*);
 struct ToggleState {
  unsigned unk00; unsigned short unk04;bool enabled;
- void FUN_00bcfaf0(bool);
+ void BSAudio_SetMultiThreaded(bool);
 };
 extern ToggleState* DAT_011790c8;
 // pdb: Script::SetAudioMultiThreading | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_0052e170(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void*,void* a8) {
  int requested;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&requested)) return false;
- if(requested) {if(!DAT_011790c8->enabled) DAT_011790c8->FUN_00bcfaf0(true);}
- else {if(DAT_011790c8->enabled) DAT_011790c8->FUN_00bcfaf0(false);}
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&requested)) return false;
+ if(requested) {if(!DAT_011790c8->enabled) DAT_011790c8->BSAudio_SetMultiThreaded(true);}
+ else {if(DAT_011790c8->enabled) DAT_011790c8->BSAudio_SetMultiThreaded(false);}
  return true;
 }
 
@@ -9779,19 +9787,19 @@ namespace match523ed0 {
 bool Script_GetLockedConditionFunction(void*,void*,void*,void*);
 // pdb: Script::GetLockedFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00523ed0(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7){return Script_GetLockedConditionFunction(a3,a6,0,a7);}
+bool Script_GetLockedFunction(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7){return Script_GetLockedConditionFunction(a3,a6,0,a7);}
 }
 }   // namespace f3m_00523ed0
 
 // @f3 0x005254e0
 namespace f3m_005254e0 {
 namespace match5254e0 {
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
 bool Script_GetInSameCellConditionFunction(void*,void*,void*,void*);
 // pdb: Script::GetInSameCell | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool Script_GetInSameCell(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7,void* a8){
  void* value=0;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value))return false;
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&value))return false;
  return Script_GetInSameCellConditionFunction(a3,value,0,a7);
 }
 }
@@ -9799,12 +9807,12 @@ bool Script_GetInSameCell(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
 
 // @f3 0x00525b00
 namespace f3m_00525b00 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_GetIsRefConditionFunction(void*,int,int,double*);
 // pdb: Script::GetIsRef | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetIsRef(int a1,int a2,void* object,int a4,int a5,int a6,double* result,int a8) {
  int value=0;
- if(!FUN_00517950(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
  return Script_GetIsRefConditionFunction(object,value,0,result);
 }
 }   // namespace f3m_00525b00
@@ -9825,7 +9833,7 @@ public:
     int unk00;
     int unk04;
     RefObj530a20* m_pObject;
-    void FUN_00530a20(RefObj530a20* pObject);
+    void BSSimpleList_RemoveAll(RefObj530a20* pObject);
 };
 
 class RefObj530a20
@@ -9839,7 +9847,7 @@ public:
 };
 
 // pdb: BSSimpleList<TESQuestStageItem *>::RemoveAll | TESScriptFunctions.obj | fnv360_0721_beta, objrun, medium
-void Holder530a20::FUN_00530a20(RefObj530a20* pObject)
+void Holder530a20::BSSimpleList_RemoveAll(RefObj530a20* pObject)
 {
     if (m_pObject != pObject)
     {
@@ -9854,21 +9862,22 @@ void Holder530a20::FUN_00530a20(RefObj530a20* pObject)
 
 // @f3 0x00526120
 namespace f3m_00526120 {
-extern bool __cdecl FUN_00510b20(void*,unsigned,unsigned,void*);
+extern bool __cdecl Script_GetArmorRatingConditionFunction(void*,unsigned,unsigned,void*);
 // pdb: Script::GetArmorRating | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00526120(void*,void*,void* context,void*,void*,void*,void* result){return FUN_00510b20(context,0,0,result);}
+bool __cdecl Script_GetArmorRating(void*,void*,void* context,void*,void*,void*,void* result){return Script_GetArmorRatingConditionFunction(context,0,0,result);}
 }   // namespace f3m_00526120
 
 // @f3 0x0052b760
 namespace f3m_0052b760 {
-extern bool __cdecl FUN_005127f0(int,int,int,int);
+extern bool __cdecl Script_IsActorEvilConditionFunction(int,int,int,int);
 // pdb: Script::IsActorEvilFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::GetPairedAnimationFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052b760(int a,int b,int c,int d,int e,int f,int g){return FUN_005127f0(c,0,0,g);}
+bool FUN_0052b760(int a,int b,int c,int d,int e,int f,int g){return Script_IsActorEvilConditionFunction(c,0,0,g);}
 }   // namespace f3m_0052b760
 
 // @f3 0x00522b50
+// name: medium confidence, the symbol link and a separate reading agree
 extern double DAT_00dc2df0;
 namespace f3m_00522b50 {
 struct RotationMatrix {float values[9];};
@@ -9890,7 +9899,7 @@ struct RotationObject {
  RotationMatrix rotation;
  void FUN_008264c0(UpdateContext*);
 };
-void __cdecl FUN_008da3b0(RotationObject*,int);
+void __cdecl bhkNiCollisionObject_ResetSim(RotationObject*,int);
 struct RotatableRef;
 struct RotationOperations {
  void* unk000;
@@ -10015,19 +10024,19 @@ struct RotationOperations {
 };
 struct RotatableRef {
  RotationOperations* operations;
- void FUN_004e8710(float);void FUN_004e8730(float);void FUN_004e8750(float);
+ void TESObjectREFR_SetAngleOnReferenceX(float);void FUN_004e8730(float);void FUN_004e8750(float);
  RotationMatrix FUN_004e7c10();
 };
 // pdb: Script::SetAngleBase | TESScriptFunctions.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: apRefObject, acAxis, afValue
-void __cdecl FUN_00522b50(RotatableRef* reference,char axis,float angle) {
+void __cdecl Script_SetAngleBase(RotatableRef* reference,char axis,float angle) {
  if(reference) {
   float radians=(float)(angle*DAT_00dc2df0);
-  switch(axis) {case 'X':reference->FUN_004e8710(radians);break;case 'Y':reference->FUN_004e8730(radians);break;case 'Z':reference->FUN_004e8750(radians);break;}
+  switch(axis) {case 'X':reference->TESObjectREFR_SetAngleOnReferenceX(radians);break;case 'Y':reference->FUN_004e8730(radians);break;case 'Z':reference->FUN_004e8750(radians);break;}
   RotationObject* object=reference->operations->object(reference);
   if(object) {
    object->rotation=reference->FUN_004e7c10();
-   FUN_008da3b0(object,1);
+   bhkNiCollisionObject_ResetSim(object,1);
    if(!reference->operations->physics(reference)) {UpdateContext context;object->FUN_008264c0(&context);}
   }
  }
@@ -10044,12 +10053,12 @@ bool __cdecl Script_GetGhostFunction(int,int,void*object,int,int,int,double*out,
 
 // @f3 0x0052e3c0
 namespace f3m_0052e3c0 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,unsigned char*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,unsigned char*);
 bool __cdecl Script_GetIsObjectTypeConditionFunction(void*,int,int,double*);
 // pdb: Script::GetIsObjectTypeFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetIsObjectTypeFunction(int a1,int a2,void* object,int a4,int a5,int a6,double* result,int a8) {
  unsigned char value=0;
- if(!FUN_00517950(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
  return Script_GetIsObjectTypeConditionFunction(object,value,0,result);
 }
 }   // namespace f3m_0052e3c0
@@ -10154,12 +10163,12 @@ virtual void slot63();
 virtual bool Eligible();
 void FUN_006f9c20(bool);
 };
-bool __cdecl FUN_00517950(void*,void*,void*,Actor83*,void*,void*,void*,...);
+bool __cdecl Script_ParseParameters(void*,void*,void*,Actor83*,void*,void*,void*,...);
 // pdb: Script::SetPlayerTeammateFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052e860(void* param,void* data,Actor83* actor,void* container,void* script,void* events,double* result,void* offset){
+bool __cdecl Script_SetPlayerTeammateFunction(void* param,void* data,Actor83* actor,void* container,void* script,void* events,double* result,void* offset){
  unsigned int value=0;
- if(!FUN_00517950(param,data,offset,actor,container,script,events,&value))return false;
+ if(!Script_ParseParameters(param,data,offset,actor,container,script,events,&value))return false;
  if(actor && actor->Eligible())actor->FUN_006f9c20(value!=0);
  return true;
 }
@@ -10170,12 +10179,12 @@ bool __cdecl FUN_0052e860(void* param,void* data,Actor83* actor,void* container,
 namespace Command93{
 struct Manager93{void FUN_0076e040(bool);};
 extern Manager93* DAT_0107a104;
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,...);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,...);
 // pdb: Script::SetPCToddlerFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052f600(void* param,void* data,void* actor,void* container,void* script,void* events,double* result,void* offset){
+bool __cdecl Script_SetPCToddlerFunction(void* param,void* data,void* actor,void* container,void* script,void* events,double* result,void* offset){
  unsigned int value=0;
- if(!FUN_00517950(param,data,offset,actor,container,script,events,&value))return false;
+ if(!Script_ParseParameters(param,data,offset,actor,container,script,events,&value))return false;
  DAT_0107a104->FUN_0076e040(value!=0);
  return true;
 }
@@ -10190,10 +10199,10 @@ bool __cdecl Script_IsActorUsingATorchFunction(int,int,void* object,int,int,int,
 
 // @f3 0x0052aba0
 namespace f3m_0052aba0 {
-bool __cdecl FUN_00512600(void*,int,int,unsigned int);
+bool __cdecl Script_GetBarterGoldConditionFunction(void*,int,int,unsigned int);
 // pdb: Script::GetBarterGoldFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::IsXBoxFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052aba0(int,int,void* object,int,int,int,unsigned int value){return FUN_00512600(object,0,0,value);}
+bool __cdecl FUN_0052aba0(int,int,void* object,int,int,int,unsigned int value){return Script_GetBarterGoldConditionFunction(object,0,0,value);}
 
 }   // namespace f3m_0052aba0
 
@@ -10201,7 +10210,7 @@ bool __cdecl FUN_0052aba0(int,int,void* object,int,int,int,unsigned int value){r
 namespace f3m_00530ff0 {
 namespace Command111{
 struct Object111;
-struct Created111{void FUN_00449ac0(int,int);void TESFile_FindForm(Object111*);};
+struct Created111{void TESFile_OpenTES_2(int,int);void TESFile_FindForm(Object111*);};
 struct Factory111{Created111* TESFile_GetThreadSafeFile();};
 struct Object111{
  virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void slot4();virtual void slot5();virtual void Refresh();virtual void slot7();virtual void Attach(Created111*);
@@ -10213,7 +10222,7 @@ extern Global111* __cdecl Sky_GetInstance();
 bool __cdecl Script_ReloadCurrentWeather(){
  Object111* object=Sky_GetInstance()->object;
  Factory111* factory=object->TESForm_GetFile(-1);
- if(factory){Created111* created=factory->TESFile_GetThreadSafeFile();created->FUN_00449ac0(0,0);created->TESFile_FindForm(object);object->Refresh();object->Attach(created);}
+ if(factory){Created111* created=factory->TESFile_GetThreadSafeFile();created->TESFile_OpenTES_2(0,0);created->TESFile_FindForm(object);object->Refresh();object->Attach(created);}
  return true;
 }
 }
@@ -10233,12 +10242,12 @@ bool __cdecl Script_OnResetFunction(int,int,void* object,int,int,Context112* con
 // @f3 0x0052c270
 namespace f3m_0052c270 {
 namespace Command113{
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,...);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,...);
 // pdb: Script::WasteMemory | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052c270(void* param,void* data,void* actor,void* container,void* script,void* events,double*,void* offset){
+bool __cdecl Script_WasteMemory(void* param,void* data,void* actor,void* container,void* script,void* events,double*,void* offset){
  float value=0.0f;
- return FUN_00517950(param,data,offset,actor,container,script,events,&value)?true:false;
+ return Script_ParseParameters(param,data,offset,actor,container,script,events,&value)?true:false;
 }
 }
 }   // namespace f3m_0052c270
@@ -10380,24 +10389,24 @@ virtual void Apply(int);
 };
 // pdb: Script::ResetInventoryFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052f830(int,int,Owner120* owner){if(owner)owner->Apply(0);return true;}
+bool __cdecl Script_ResetInventoryFunction(int,int,Owner120* owner){if(owner)owner->Apply(0);return true;}
 }   // namespace f3m_0052f830
 
 // @f3 0x00525ac0
 namespace f3m_00525ac0 {
-bool __cdecl FUN_00510770(void*,int,int,unsigned int);
+bool __cdecl Script_GetUsedItemLevelConditionFunction(void*,int,int,unsigned int);
 // pdb: Script::GetUsedItemLevelFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00525ac0(int,int,void* object,int,int,int,unsigned int value){return FUN_00510770(object,0,0,value);}
+bool __cdecl Script_GetUsedItemLevelFunction(int,int,void* object,int,int,int,unsigned int value){return Script_GetUsedItemLevelConditionFunction(object,0,0,value);}
 
 }   // namespace f3m_00525ac0
 
 // @f3 0x0052f970
 namespace f3m_0052f970 {
-bool __cdecl FUN_00513d60(void*,int,int,unsigned int);
+bool __cdecl Script_GetWeaponHealthPercConditionFunction(void*,int,int,unsigned int);
 // pdb: Script::GetWeaponHealthPercFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052f970(int,int,void* object,int,int,int,unsigned int value){return FUN_00513d60(object,0,0,value);}
+bool __cdecl Script_GetWeaponHealthPercFunction(int,int,void* object,int,int,int,unsigned int value){return Script_GetWeaponHealthPercConditionFunction(object,0,0,value);}
 
 }   // namespace f3m_0052f970
 
@@ -10413,7 +10422,7 @@ namespace Command148{
 extern bool DAT_00f4cf80;
 extern const char DAT_00dd6f18[],DAT_00dd6f08[];
 void __cdecl FUN_006195d0(const char*,...);
-struct Target148{bool FUN_00495b90(int,int);bool TESWaterSystem_EnableWaterSystem();};
+struct Target148{bool TESWaterSystem_DisableWaterSystem(int,int);bool TESWaterSystem_EnableWaterSystem();};
 struct Global148{unsigned int unk00;
 unsigned int unk04;
 unsigned int unk08;
@@ -10444,7 +10453,7 @@ Target148* target;
 extern Global148* DAT_0107a0d8;
 // pdb: Script::ToggleWaterSystem | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool __cdecl Script_ToggleWaterSystem(){
- if(DAT_00f4cf80){FUN_006195d0(DAT_00dd6f18);return DAT_0107a0d8->target->FUN_00495b90(1,0);}
+ if(DAT_00f4cf80){FUN_006195d0(DAT_00dd6f18);return DAT_0107a0d8->target->TESWaterSystem_DisableWaterSystem(1,0);}
  FUN_006195d0(DAT_00dd6f08);return DAT_0107a0d8->target->TESWaterSystem_EnableWaterSystem();
 }
 }
@@ -10452,11 +10461,11 @@ bool __cdecl Script_ToggleWaterSystem(){
 // @f3 0x00529620
 namespace f3m_00529620 {
 namespace Command149{
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,...);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,...);
 void __cdecl Script_GetPlayerEnemyofFactionConditionFunction(void*,unsigned int,int,double*);
 // pdb: Script::GetPlayerEnemyofFactionFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetPlayerEnemyofFactionFunction(void* param,void* data,void* actor,void* container,void* script,void* events,double* result,void* offset){
- unsigned int value=0;if(!FUN_00517950(param,data,offset,actor,container,script,events,&value))return false;
+ unsigned int value=0;if(!Script_ParseParameters(param,data,offset,actor,container,script,events,&value))return false;
  Script_GetPlayerEnemyofFactionConditionFunction(actor,value,0,result);return true;
 }
 }
@@ -10464,8 +10473,8 @@ bool __cdecl Script_GetPlayerEnemyofFactionFunction(void* param,void* data,void*
 
 // @f3 0x00528d40
 namespace Command156{
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,...);
-void __cdecl FUN_00619c60();
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,...);
+void __cdecl Interface_CloseSleepMenu();
 struct Player156{unsigned int unk000;
 unsigned int unk004;
 unsigned int unk008;
@@ -10836,8 +10845,8 @@ int count;unsigned char active;
 extern Player156* DAT_0107a104;
 // pdb: Script::WakeUpPCFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(objrun), high
 bool __cdecl Script_WakeUpPCFunction(void* param,void* data,void* actor,void* container,void* script,void* events,double*,void* offset){
- int value=0;if(!FUN_00517950(param,data,offset,actor,container,script,events,&value))return false;
- Player156* player=DAT_0107a104;if(player->active){if(value<0)value=0;player->count=value;player->active=1;if(!value)FUN_00619c60();}
+ int value=0;if(!Script_ParseParameters(param,data,offset,actor,container,script,events,&value))return false;
+ Player156* player=DAT_0107a104;if(player->active){if(value<0)value=0;player->count=value;player->active=1;if(!value)Interface_CloseSleepMenu();}
  return true;
 }
 }
@@ -10853,13 +10862,13 @@ bool __cdecl Script_GetDead(int,int,void* object,int,int,int,unsigned int value)
 // @f3 0x005265a0
 namespace Command165{
 extern int DAT_00f47ac4,DAT_00f47aa8;
-void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
-struct Actor165{unsigned int unk00,unk04,flags;void FUN_00709630(int,int);};
+void* __cdecl __RTDynamicCast_2(void*,int,const void*,const void*,int);
+struct Actor165{unsigned int unk00,unk04,flags;void Actor_EvaluatePackage(int,int);};
 // pdb: Script::ResetAIFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005265a0(int,int,void* object){
- Actor165* actor=static_cast<Actor165*>(FUN_00c0050a(object,0,&DAT_00f47aa8,&DAT_00f47ac4,0));
- if(actor&&!(static_cast<unsigned char>(actor->flags>>11)&1)&&!(static_cast<unsigned char>(actor->flags>>5)&1))actor->FUN_00709630(0,1);
+bool __cdecl Script_ResetAIFunction(int,int,void* object){
+ Actor165* actor=static_cast<Actor165*>(__RTDynamicCast_2(object,0,&DAT_00f47aa8,&DAT_00f47ac4,0));
+ if(actor&&!(static_cast<unsigned char>(actor->flags>>11)&1)&&!(static_cast<unsigned char>(actor->flags>>5)&1))actor->Actor_EvaluatePackage(0,1);
  return true;
 }
 }
@@ -10885,16 +10894,16 @@ bool __cdecl Script_ToggleDepthBiasFunction(){DAT_01067b4f=!DAT_01067b4f;FUN_006
 
 // @f3 0x00525a00
 namespace f3m_00525a00 {
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl Script_GetIsUsedItemConditionFunction(void*,void*,int,void*);
 // pdb: Script::GetIsUsedItem | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
-bool __cdecl Script_GetIsUsedItem(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){void* result=0;if(!FUN_00517950(a,b,h,c,d,e,f,&result))return false;return Script_GetIsUsedItemConditionFunction(c,result,0,g);}
+bool __cdecl Script_GetIsUsedItem(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){void* result=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,&result))return false;return Script_GetIsUsedItemConditionFunction(c,result,0,g);}
 }   // namespace f3m_00525a00
 
 // @f3 0x00523550
 namespace f3m_00523550 {
-extern char DAT_00f47ac4[],DAT_00f47aa8[];void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
-struct Component5235 {void FUN_006b7270(int);};struct Object5235 {
+extern char DAT_00f47ac4[],DAT_00f47aa8[];void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
+struct Component5235 {void MagicTarget_DispelAllSpells(int);};struct Object5235 {
 int unk00;
 int unk04;
 int unk08;
@@ -10932,13 +10941,13 @@ int unk84;
 int unk88;
 Component5235 component;};
 // pdb: Script::DispelAllSpellsFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|objrun) + skyrim(objrun_open), high
-bool __cdecl Script_DispelAllSpellsFunction(int,int,void*object,int,int,int,int,int){if(object){Object5235*value=(Object5235*)FUN_00c0050a(object,0,DAT_00f47aa8,DAT_00f47ac4,0);if(value)value->component.FUN_006b7270(0);}return true;}
+bool __cdecl Script_DispelAllSpellsFunction(int,int,void*object,int,int,int,int,int){if(object){Object5235*value=(Object5235*)__RTDynamicCast_2(object,0,DAT_00f47aa8,DAT_00f47ac4,0);if(value)value->component.MagicTarget_DispelAllSpells(0);}return true;}
 }   // namespace f3m_00523550
 
 // @f3 0x0052b560
 namespace match52b560 {
 extern const double DAT_00db38b0,DAT_00db38a8;
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,float*);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,float*);
 struct Actor;struct Process;
 struct ProcessTable {
 void* unk000;
@@ -11406,7 +11415,7 @@ inline double ClampHigh(float v){return v>DAT_00db38a8?1.0:v;}
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool FUN_0052b560(void* a1,void* a2,Actor* actor,void* a4,void* a5,void* a6,void* a7,void* a8){
  float value=0;
- if(!FUN_00517950(a1,a2,a8,actor,a4,a5,a6,&value))return false;
+ if(!Script_ParseParameters(a1,a2,a8,actor,a4,a5,a6,&value))return false;
  if(!actor)actor=DAT_0107a104;
  if(actor->vtable->valid(actor)&&actor->process){
  value=ClampLow(value);
@@ -11422,47 +11431,47 @@ extern bool DAT_0116ef70;extern int DAT_0116efb0;extern bool DAT_0116fd4a;
 namespace f3m_00520310 {
 // pdb: Script::ToggleRefractionDebug | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00520310(){if(DAT_0116ef70 && DAT_0116efb0>=2)DAT_0116fd4a=!DAT_0116fd4a;return true;}
+bool __cdecl Script_ToggleRefractionDebug(){if(DAT_0116ef70 && DAT_0116efb0>=2)DAT_0116fd4a=!DAT_0116fd4a;return true;}
 }   // namespace f3m_00520310
 
 // @f3 0x0052fa80
 namespace f3m_0052fa80 {
 namespace Match2FA {
 struct Actor;struct Table {void* unk000;void* unk004;void* unk008;void* unk00c;void* unk010;void* unk014;void* unk018;void* unk01c;void* unk020;void* unk024;void* unk028;void* unk02c;void* unk030;void* unk034;void* unk038;void* unk03c;void* unk040;void* unk044;void* unk048;void* unk04c;void* unk050;void* unk054;void* unk058;void* unk05c;void* unk060;void* unk064;void* unk068;void* unk06c;void* unk070;void* unk074;void* unk078;void* unk07c;void* unk080;void* unk084;void* unk088;void* unk08c;void* unk090;void* unk094;void* unk098;void* unk09c;void* unk0a0;void* unk0a4;void* unk0a8;void* unk0ac;void* unk0b0;void* unk0b4;void* unk0b8;void* unk0bc;void* unk0c0;void* unk0c4;void* unk0c8;void* unk0cc;void* unk0d0;void* unk0d4;void* unk0d8;void* unk0dc;void* unk0e0;void* unk0e4;void* unk0e8;void* unk0ec;void* unk0f0;void* unk0f4;void* unk0f8;void* unk0fc;bool (__thiscall* Check)(Actor*);void* unk104;void* unk108;void* unk10c;void* unk110;void* unk114;void* unk118;void* unk11c;void* unk120;void* unk124;void* unk128;void* unk12c;void* unk130;void* unk134;void* unk138;void* unk13c;void* unk140;void* unk144;void* unk148;void* unk14c;void* unk150;void* unk154;void* unk158;void* unk15c;void* unk160;void* unk164;void* unk168;void* unk16c;void* unk170;void* unk174;void* unk178;void* unk17c;void* unk180;void* unk184;void* unk188;void* unk18c;void* unk190;void* unk194;void* unk198;void* unk19c;void* unk1a0;void* unk1a4;void* unk1a8;void* unk1ac;void* unk1b0;void* unk1b4;void* unk1b8;void* unk1bc;void* unk1c0;void* unk1c4;void* unk1c8;void* unk1cc;void* unk1d0;void* unk1d4;void* unk1d8;void* unk1dc;void* unk1e0;void* unk1e4;void* unk1e8;void* unk1ec;void* unk1f0;void* unk1f4;void* unk1f8;void* unk1fc;void* unk200;void* unk204;void* unk208;void* unk20c;void* unk210;void* unk214;void* unk218;void* unk21c;void* unk220;void* unk224;void* unk228;void* unk22c;void* unk230;void* unk234;void* unk238;void* unk23c;void* unk240;void* unk244;void* unk248;void* unk24c;void* unk250;void* unk254;void* unk258;void* unk25c;void* unk260;void* unk264;void* unk268;void* unk26c;void* unk270;void* unk274;void* unk278;void* unk27c;void* unk280;void* unk284;void* unk288;void* unk28c;void* unk290;void* unk294;void* unk298;void* unk29c;void* unk2a0;void* unk2a4;void* unk2a8;void* unk2ac;void* unk2b0;void* unk2b4;void* unk2b8;void* unk2bc;void* unk2c0;void* unk2c4;void* unk2c8;void* unk2cc;void* unk2d0;void* unk2d4;void* unk2d8;void* unk2dc;void* unk2e0;void* unk2e4;void* unk2e8;void* unk2ec;void* unk2f0;void* unk2f4;void* unk2f8;void* unk2fc;void* unk300;void* unk304;void* unk308;void* unk30c;void* unk310;void* unk314;void* unk318;void (__thiscall* Set)(Actor*,bool);};struct Actor {Table* table;};
-bool __cdecl FUN_00517950(void*,void*,void*,Actor*,void*,void*,void*,int*);
+bool __cdecl Script_ParseParameters(void*,void*,void*,Actor*,void*,void*,void*,int*);
 // pdb: Script::IgnoreCrimeFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052fa80(void* a1,void* a2,Actor* actor,void* a4,void* a5,void* a6,void* result,void* a8){int value=0;if(!FUN_00517950(a1,a2,a8,actor,a4,a5,a6,&value))return false;if(actor && actor->table->Check(actor)){if(value>0)actor->table->Set(actor,true);else actor->table->Set(actor,false);}return true;}
+bool __cdecl Script_IgnoreCrimeFunction(void* a1,void* a2,Actor* actor,void* a4,void* a5,void* a6,void* result,void* a8){int value=0;if(!Script_ParseParameters(a1,a2,a8,actor,a4,a5,a6,&value))return false;if(actor && actor->table->Check(actor)){if(value>0)actor->table->Set(actor,true);else actor->table->Set(actor,false);}return true;}
 }
 }   // namespace f3m_0052fa80
 
 // @f3 0x00527470
 namespace f3m_00527470 {
 struct Event5274 {bool FUN_00518430(unsigned,unsigned);};
-extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,Event5274*,unsigned*);
+extern bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,Event5274*,unsigned*);
 // pdb: Script::OnPackageStartFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00527470(void* a,void* b,void* reference,void* d,void* e,Event5274* event,double* result,void* offset){unsigned value=0;if(!FUN_00517950(a,b,offset,reference,d,e,event,&value))return false;*result=0.0;if(reference&&event&&event->FUN_00518430(value,0x200))*result=1.0;return true;}
+bool __cdecl Script_OnPackageStartFunction(void* a,void* b,void* reference,void* d,void* e,Event5274* event,double* result,void* offset){unsigned value=0;if(!Script_ParseParameters(a,b,offset,reference,d,e,event,&value))return false;*result=0.0;if(reference&&event&&event->FUN_00518430(value,0x200))*result=1.0;return true;}
 }   // namespace f3m_00527470
 
 // @f3 0x0052ea70
 namespace f3m_0052ea70 {
-void __cdecl FUN_005136b0(void*,int,int,void*);
+void __cdecl Script_GetActorFactionPlayerEnemyConditionFunction(void*,int,int,void*);
 // pdb: Script::GetActorFactionPlayerEnemyFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-void __cdecl FUN_0052ea70(void* a,void* b,void* target,void* d,void* e,void* f,void* context) { FUN_005136b0(target,0,0,context); }
+void __cdecl Script_GetActorFactionPlayerEnemyFunction(void* a,void* b,void* target,void* d,void* e,void* f,void* context) { Script_GetActorFactionPlayerEnemyConditionFunction(target,0,0,context); }
 }   // namespace f3m_0052ea70
 
 // @f3 0x0052d5a0
 namespace f3m_0052d5a0 {
 namespace Command189{
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,...);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,...);
 bool __cdecl Script_GetFactionCombatReactionConditionFunction(void*,unsigned int,unsigned int,double*);
 // pdb: Script::GetFactionCombatReactionFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052d5a0(void* param,void* data,void* actor,void* container,void* script,void* events,double* result,void* offset){
+bool __cdecl Script_GetFactionCombatReactionFunction(void* param,void* data,void* actor,void* container,void* script,void* events,double* result,void* offset){
  unsigned int first=0,second=0;
- if(!FUN_00517950(param,data,offset,actor,container,script,events,&first,&second))return false;
+ if(!Script_ParseParameters(param,data,offset,actor,container,script,events,&first,&second))return false;
  return Script_GetFactionCombatReactionConditionFunction(actor,first,second,result);
 }
 }
@@ -11470,14 +11479,14 @@ bool __cdecl FUN_0052d5a0(void* param,void* data,void* actor,void* container,voi
 
 // @f3 0x0052f5a0
 namespace f3m_0052f5a0 {
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
-struct PlayerSetting {void FUN_0076e070(bool);};
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,int*);
+struct PlayerSetting {void PlayerCharacter_SetPCYoung(bool);};
 
 // pdb: Script::SetPCYoungFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|objrun_sim) + skyrim(objrun_sim), high
 bool __cdecl Script_SetPCYoungFunction(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void*,void* a8) {
  int requested=0;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&requested)) return false;
- reinterpret_cast<PlayerSetting*>(DAT_0107a104)->FUN_0076e070(requested!=0);
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&requested)) return false;
+ reinterpret_cast<PlayerSetting*>(DAT_0107a104)->PlayerCharacter_SetPCYoung(requested!=0);
  return true;
 }
 
@@ -11485,29 +11494,29 @@ bool __cdecl Script_SetPCYoungFunction(void* a1,void* a2,void* a3,void* a4,void*
 
 // @f3 0x005217c0
 namespace f3m_005217c0 {
-extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
+extern bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
 extern bool __cdecl Script_GetPermanentActorValueConditionFunction(void*,void*,int,double*);
 // pdb: Script::GetPermanentActorValueFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005217c0(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset){void* target=0;if(!FUN_00517950(a,b,offset,reference,d,e,f,&target))return false;return Script_GetPermanentActorValueConditionFunction(reference,target,0,result);}
+bool __cdecl Script_GetPermanentActorValueFunction(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset){void* target=0;if(!Script_ParseParameters(a,b,offset,reference,d,e,f,&target))return false;return Script_GetPermanentActorValueConditionFunction(reference,target,0,result);}
 }   // namespace f3m_005217c0
 
 // @f3 0x00524e50
 namespace f3m_00524e50 {
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl Script_GetQuestCompletedConditionFunction(void*,void*,int,void*);
 // pdb: Script::GetQuestCompleted | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
-bool __cdecl Script_GetQuestCompleted(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){void* result=0;if(!FUN_00517950(a,b,h,c,d,e,f,&result))return false;return Script_GetQuestCompletedConditionFunction(c,result,0,g);}
+bool __cdecl Script_GetQuestCompleted(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){void* result=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,&result))return false;return Script_GetQuestCompletedConditionFunction(c,result,0,g);}
 }   // namespace f3m_00524e50
 
 // @f3 0x00531910
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*,int*);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,int*,int*);
 struct SelectionResult {};
-struct SelectionWorld {SelectionResult* TESWorldSpace_GetCellFromCellCoord(int,int);SelectionResult* FUN_00503ea0(int,int);};
-struct SelectionManager {SelectionWorld* FUN_00b35640();};
+struct SelectionWorld {SelectionResult* TESWorldSpace_GetCellFromCellCoord(int,int);SelectionResult* TESWorldSpace_LoadCell(int,int);};
+struct SelectionManager {SelectionWorld* TES_GetWorldSpace();};
 struct SelectionContext {unsigned unk00,unk04,unk08;SelectionWorld* world;SelectionResult* TESDataHandler_NewCell(int,int,int,SelectionWorld*);};
 extern SelectionContext* DAT_0106cdcc;
-struct SelectionCleanup {void FUN_004c1be0();};
+struct SelectionCleanup {void ExteriorCellLoader_CancelAllCellLoads();};
 extern SelectionCleanup* DAT_01070b50;
 void __cdecl FUN_00619660();
 struct SelectionPlayer {
@@ -11624,19 +11633,19 @@ struct SelectionPlayer {
  unsigned unk1B8;
  unsigned unk1BC;
  unsigned short unk1C0;bool active;
- void FUN_00783100(int,SelectionResult*);
+ void PlayerCharacter_CenterOnCell(int,SelectionResult*);
 };
 // pdb: Script::CenterOnExteriorFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00531910(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void*,void* a8) {
+bool __cdecl Script_CenterOnExteriorFunction(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void*,void* a8) {
  int first=0,second=0;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&first,&second))return false;
- SelectionWorld* world=reinterpret_cast<SelectionManager*>(DAT_0107a0d8)->FUN_00b35640();
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&first,&second))return false;
+ SelectionWorld* world=reinterpret_cast<SelectionManager*>(DAT_0107a0d8)->TES_GetWorldSpace();
  if(!world) {world=DAT_0106cdcc->world;if(!world)return false;}
- if(DAT_01070b50)DAT_01070b50->FUN_004c1be0();
+ if(DAT_01070b50)DAT_01070b50->ExteriorCellLoader_CancelAllCellLoads();
  SelectionResult* result=world->TESWorldSpace_GetCellFromCellCoord(first,second);
- if(!result) {result=world->FUN_00503ea0(first,second);if(!result)result=DAT_0106cdcc->TESDataHandler_NewCell(0,first,second,world);}
- if(result) {FUN_00619660();reinterpret_cast<SelectionPlayer*>(DAT_0107a104)->FUN_00783100(0,result);}
+ if(!result) {result=world->TESWorldSpace_LoadCell(first,second);if(!result)result=DAT_0106cdcc->TESDataHandler_NewCell(0,first,second,world);}
+ if(result) {FUN_00619660();reinterpret_cast<SelectionPlayer*>(DAT_0107a104)->PlayerCharacter_CenterOnCell(0,result);}
  reinterpret_cast<SelectionPlayer*>(DAT_0107a104)->active=true;
  return true;
 }
@@ -11645,11 +11654,11 @@ bool __cdecl FUN_00531910(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
 namespace f3m_00526eb0 {
 namespace match526eb0 {
 struct Owner {bool FUN_00518430(void*,unsigned);};
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,Owner*,void**);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,Owner*,void**);
 // pdb: Script::OnUnequipFunction | TESScriptFunctions.obj | tesv_win, objrun, medium
-bool FUN_00526eb0(void* a1,void* a2,void* reference,void* a4,void* a5,Owner* owner,double* result,void* a8){
+bool Script_OnUnequipFunction(void* a1,void* a2,void* reference,void* a4,void* a5,Owner* owner,double* result,void* a8){
  void* value=0;
- if(!FUN_00517950(a1,a2,a8,reference,a4,a5,owner,&value))return false;
+ if(!Script_ParseParameters(a1,a2,a8,reference,a4,a5,owner,&value))return false;
  *result=0;
  if(reference&&owner&&owner->FUN_00518430(value,8))*result=1;
  return true;
@@ -11659,18 +11668,18 @@ bool FUN_00526eb0(void* a1,void* a2,void* reference,void* a4,void* a5,Owner* own
 
 // @f3 0x00528240
 namespace f3m_00528240 {
-bool __cdecl FUN_005118f0(void*,unsigned,unsigned,void*);
+bool __cdecl Script_GetTrespassWarningLevelConditionFunction(void*,unsigned,unsigned,void*);
 // pdb: Script::GetTrespassWarningLevelFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + skyrim(objrun), high
-bool __cdecl Script_GetTrespassWarningLevelFunction(void*,void*,void* object,void*,void*,void*,void* result){if(object)return FUN_005118f0(object,0,0,result);return true;}
+bool __cdecl Script_GetTrespassWarningLevelFunction(void*,void*,void* object,void*,void*,void*,void* result){if(object)return Script_GetTrespassWarningLevelConditionFunction(object,0,0,result);return true;}
 }   // namespace f3m_00528240
 
 // @f3 0x00527b10
 namespace f3m_00527b10 {
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl Script_GetHeadingAngleConditionFunction(void*,void*,int,void*);
 // pdb: Script::GetHeadingAngleFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetHeadingAngleFunction(void* a,void* b,void* object,void* d,void* e,void* f,void* context,void* h) {
- void* result=0; if(!FUN_00517950(a,b,h,object,d,e,f,&result)) return false;
+ void* result=0; if(!Script_ParseParameters(a,b,h,object,d,e,f,&result)) return false;
  if(object && result) return Script_GetHeadingAngleConditionFunction(object,result,0,context);
  return true;
 }
@@ -11678,22 +11687,22 @@ bool __cdecl Script_GetHeadingAngleFunction(void* a,void* b,void* object,void* d
 
 // @f3 0x00521460
 namespace f3m_00521460 {
-struct ParamInfo;class ScriptEventList;struct Script5214{void* TESForm_GetFile(int);};struct Object5214{void FUN_005e5500();};
-bool __cdecl FUN_00517950(ParamInfo*,void*,unsigned*,TESObjectREFR*,TESObjectREFR*,Script5214*,ScriptEventList*,...);
+struct ParamInfo;class ScriptEventList;struct Script5214{void* TESForm_GetFile(int);};struct Object5214{void NavMeshObstacleManager_EnableNavMesh();};
+bool __cdecl Script_ParseParameters(ParamInfo*,void*,unsigned*,TESObjectREFR*,TESObjectREFR*,Script5214*,ScriptEventList*,...);
 int __cdecl FUN_00c04515(const char*,const char*,...);void __cdecl TESForm_AddCompileIndex(unsigned*,void*);Object5214* __stdcall FUN_005e9ad0(unsigned);
 // pdb: Script::EnableNavMesh | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00521460(ParamInfo*a1,void*a2,TESObjectREFR*a3,TESObjectREFR*a4,Script5214*script,ScriptEventList*a6,double*,unsigned*a8){char text[512];if(!FUN_00517950(a1,a2,a8,a3,a4,script,a6,text))return false;unsigned id=0;FUN_00c04515(text,"%x",&id);if(id){if(script&&script->TESForm_GetFile(-1))TESForm_AddCompileIndex(&id,script->TESForm_GetFile(-1));FUN_005e9ad0(id)->FUN_005e5500();}return true;}
+bool __cdecl Script_EnableNavMesh(ParamInfo*a1,void*a2,TESObjectREFR*a3,TESObjectREFR*a4,Script5214*script,ScriptEventList*a6,double*,unsigned*a8){char text[512];if(!Script_ParseParameters(a1,a2,a8,a3,a4,script,a6,text))return false;unsigned id=0;FUN_00c04515(text,"%x",&id);if(id){if(script&&script->TESForm_GetFile(-1))TESForm_AddCompileIndex(&id,script->TESForm_GetFile(-1));FUN_005e9ad0(id)->NavMeshObstacleManager_EnableNavMesh();}return true;}
 }   // namespace f3m_00521460
 
 // @f3 0x005208f0
 extern float DAT_0107bb94;
 namespace f3m_005208f0 {
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,float*);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,float*);
 // pdb: Script::SetUFOCamSpeedMult | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005208f0(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h) {
- float result; if(!FUN_00517950(a,b,h,c,d,e,f,&result)) return false;
+bool __cdecl Script_SetUFOCamSpeedMult(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h) {
+ float result; if(!Script_ParseParameters(a,b,h,c,d,e,f,&result)) return false;
  DAT_0107bb94=result; return true;
 }
 }   // namespace f3m_005208f0
@@ -11708,23 +11717,23 @@ bool __cdecl FUN_0052daf0(void* a,void* b,void* c,void* d,void* e,void* f,void* 
 
 // @f3 0x0052f360
 namespace f3m_0052f360 {
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
 void __cdecl TutorialMenu_Create(void*,int);
 // pdb: Script::ShowTutorialMenu | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052f360(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){void* result=0;FUN_00517950(a,b,h,c,d,e,f,&result);TutorialMenu_Create(result,0);return true;}
+bool __cdecl FUN_0052f360(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){void* result=0;Script_ParseParameters(a,b,h,c,d,e,f,&result);TutorialMenu_Create(result,0);return true;}
 }   // namespace f3m_0052f360
 
 // @f3 0x005276f0
 namespace f3m_005276f0 {
 namespace match5276f0 {
 struct Owner {bool FUN_00518430(void*,unsigned);};
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,Owner*,void**);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,Owner*,void**);
 // pdb: Script::OnTriggerFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_005276f0(void* a1,void* a2,void* reference,void* a4,void* a5,Owner* owner,double* result,void* a8){
+bool Script_OnTriggerFunction(void* a1,void* a2,void* reference,void* a4,void* a5,Owner* owner,double* result,void* a8){
  void* value=0;
- if(!FUN_00517950(a1,a2,a8,reference,a4,a5,owner,&value))return false;
+ if(!Script_ParseParameters(a1,a2,a8,reference,a4,a5,owner,&value))return false;
  *result=0;
  if(reference&&owner&&owner->FUN_00518430(value,0x10000000))*result=1;
  return true;
@@ -11737,16 +11746,16 @@ namespace f3m_0052f700 {
 namespace match52f700 {
 struct State {int unk00;unsigned char unk04;unsigned char flags;};
 struct Record {int unk00;State* state;};
-Record* FUN_0044a380(void*);
+Record* BGSDestructibleObjectForm_GetDestructionForm(void*);
 struct Owner {int unk00;int unk04;unsigned char unk08;unsigned char unk09;unsigned char unk0A;unsigned char flags;int unk0C;int unk10;int unk14;int unk18;void* base;void FUN_00454110(bool);};
-bool FUN_00517950(void*,void*,void*,Owner*,void*,void*,void*,int*);
+bool Script_ParseParameters(void*,void*,void*,Owner*,void*,void*,void*,int*);
 // pdb: Script::SetVATSTargetFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + skyrim(objrun), high
 bool Script_SetVATSTargetFunction(void* a1,void* a2,Owner* owner,void* a4,void* a5,void* a6,void* a7,void* a8){
  int value=0;
- if(!FUN_00517950(a1,a2,a8,owner,a4,a5,a6,&value))return false;
+ if(!Script_ParseParameters(a1,a2,a8,owner,a4,a5,a6,&value))return false;
  if(owner->flags&1){
  bool desired=value!=0;
- void* base=owner->base;bool existing=false;Record* record=FUN_0044a380(base);
+ void* base=owner->base;bool existing=false;Record* record=BGSDestructibleObjectForm_GetDestructionForm(base);
  if(record&&record->state)existing=(record->state->flags&1)!=0;
  if(existing==desired){owner->FUN_00454110(false);return true;}
  owner->FUN_00454110(true);
@@ -11761,10 +11770,10 @@ bool Script_SetVATSTargetFunction(void* a1,void* a2,Owner* owner,void* a4,void* 
 namespace f3m_0053a2f0 {
 namespace Match53a2 {
 extern const char DAT_00dd900c[];extern void (__stdcall *DAT_00dd9014)(void*);
-struct Pool53a2 {void FUN_0086ba60(void*);};extern Pool53a2 DAT_01090a78;
-struct Owner53a2 {const void* unk00;void* unk04;int unk08,unk0C;Owner53a2* FUN_0053a2f0(unsigned);};
+struct Pool53a2 {void MemoryManager_Deallocate(void*);};extern Pool53a2 DAT_01090a78;
+struct Owner53a2 {const void* unk00;void* unk04;int unk08,unk0C;Owner53a2* BSSimpleArray_ScalarDeletingDestructor_4(unsigned);};
 // pdb: BSSimpleArray<TESNPC *,1024>::`scalar deleting destructor' | TESScriptFunctions.obj | fnv360_0822_retail, vtable, medium
-Owner53a2* Owner53a2::FUN_0053a2f0(unsigned flags){unk00=DAT_00dd900c;if(unk04){DAT_00dd9014(unk04);unk04=0;unk0C=0;unk08=0;}if(flags&1)DAT_01090a78.FUN_0086ba60(this);return this;}
+Owner53a2* Owner53a2::BSSimpleArray_ScalarDeletingDestructor_4(unsigned flags){unk00=DAT_00dd900c;if(unk04){DAT_00dd9014(unk04);unk04=0;unk0C=0;unk08=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 
 }
 }   // namespace f3m_0053a2f0
@@ -11773,28 +11782,28 @@ Owner53a2* Owner53a2::FUN_0053a2f0(unsigned flags){unk00=DAT_00dd900c;if(unk04){
 namespace f3m_0052f080 {
 namespace Match2F0 {
 struct Object;struct Table {void* unk00;void* unk04;void* unk08;void* unk0c;void* unk10;void* unk14;void* unk18;void* unk1c;void* unk20;void* unk24;void* unk28;void* unk2c;void* unk30;void* unk34;void* unk38;void* unk3c;void* unk40;void* unk44;void (__thiscall* Update)(Object*,unsigned);};struct Object {Table* table;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;float value;};
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Object**,float*);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,Object**,float*);
 // pdb: Script::SetQuestDelayFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
-bool __cdecl Script_SetQuestDelayFunction(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* result,void* a8){Object* object=0;float value=0.0f;if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&object,&value))return false;if(object){object->value=value;object->table->Update(object,4);}return true;}
+bool __cdecl Script_SetQuestDelayFunction(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* result,void* a8){Object* object=0;float value=0.0f;if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&object,&value))return false;if(object){object->value=value;object->table->Update(object,4);}return true;}
 }
 }   // namespace f3m_0052f080
 
 // @f3 0x00524c90
 namespace f3m_00524c90 {
-bool __cdecl FUN_0050fa70(void*,int,int,void*);
+bool __cdecl Script_GetFurnitureMarkerIDConditionFunction(void*,int,int,void*);
 // pdb: Script::GetFurnitureMarkerID | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00524c90(void*,void*,void* reference,void*,void*,void*,void* result) {return FUN_0050fa70(reference,0,0,result);}
+bool __cdecl Script_GetFurnitureMarkerID(void*,void*,void* reference,void*,void*,void*,void* result) {return Script_GetFurnitureMarkerIDConditionFunction(reference,0,0,result);}
 }   // namespace f3m_00524c90
 
 // @f3 0x00528be0
 namespace f3m_00528be0 {
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl Script_GetIsCurrentPackageConditionFunction(void*,void*,int,void*);
 // pdb: Script::GetIsCurrentPackageFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetIsCurrentPackageFunction(void* a1,void* a2,void* reference,void* a4,void* a5,void* a6,void* result,void* a8) {
  void* target=0;
- if(!FUN_00517950(a1,a2,a8,reference,a4,a5,a6,&target))return false;
+ if(!Script_ParseParameters(a1,a2,a8,reference,a4,a5,a6,&target))return false;
  if(reference&&target)return Script_GetIsCurrentPackageConditionFunction(reference,target,0,result);
  return true;
 }
@@ -11817,7 +11826,7 @@ public:
     void FUN_00457430(TESObjectREFR* owner, unsigned int key, int flag, void* data, int extra);
 };
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj,
     ScriptEventList* eventList, TESObjectREFR** ref, void** data, unsigned int* key);
 
@@ -11831,7 +11840,7 @@ bool __cdecl FUN_00530740(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
     void* data = 0;
     unsigned int key = 0;
     *result = 0.0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj,
             eventList, &ref, &data, &key))
         return false;
     if (ref && data)
@@ -11842,48 +11851,48 @@ bool __cdecl FUN_00530740(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 
 // @f3 0x005233d0
 namespace f3m_005233d0 {
-struct Sequence5233 {void**table;};struct Controller5233 {void**table;void FUN_006adab0();};
+struct Sequence5233 {void**table;};struct Controller5233 {void**table;void MagicCaster_InterruptCast();};
 struct Actor5233 {void**table;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;int unk24;int unk28;int unk2C;int unk30;int unk34;int unk38;void*cell;};
 namespace Global5233 {struct Manager{bool TES_IsCellLoaded(void*,int);};extern Manager* DAT_0107a0d8;}
-bool __cdecl FUN_00517950(int,int,int,Actor5233*,int,int,int,Sequence5233**);
+bool __cdecl Script_ParseParameters(int,int,int,Actor5233*,int,int,int,Sequence5233**);
 // pdb: Script::CastImmediateOnSelfFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(objrun_open), high
-bool __cdecl Script_CastImmediateOnSelfFunction(int a1,int a2,Actor5233*actor,int a4,int a5,int a6,double*,int a8){Sequence5233*value=0;if(!FUN_00517950(a1,a2,a8,actor,a4,a5,a6,&value))return false;if(actor&&value&&((int(__thiscall*)(Sequence5233*))value->table[6])(value)!=4){Controller5233*controller=((Controller5233*(__thiscall*)(Actor5233*))actor->table[102])(actor);void*other=((void*(__thiscall*)(Actor5233*))actor->table[103])(actor);controller->FUN_006adab0();void*cell=actor->cell;if(cell&&Global5233::DAT_0107a0d8->TES_IsCellLoaded(cell,1)&&Global5233::DAT_0107a0d8->TES_IsCellLoaded(cell,0))((void(__thiscall*)(Controller5233*,Sequence5233*,int,void*,float,int))controller->table[3])(controller,value,0,other,1.0f,0);}return true;}
+bool __cdecl Script_CastImmediateOnSelfFunction(int a1,int a2,Actor5233*actor,int a4,int a5,int a6,double*,int a8){Sequence5233*value=0;if(!Script_ParseParameters(a1,a2,a8,actor,a4,a5,a6,&value))return false;if(actor&&value&&((int(__thiscall*)(Sequence5233*))value->table[6])(value)!=4){Controller5233*controller=((Controller5233*(__thiscall*)(Actor5233*))actor->table[102])(actor);void*other=((void*(__thiscall*)(Actor5233*))actor->table[103])(actor);controller->MagicCaster_InterruptCast();void*cell=actor->cell;if(cell&&Global5233::DAT_0107a0d8->TES_IsCellLoaded(cell,1)&&Global5233::DAT_0107a0d8->TES_IsCellLoaded(cell,0))((void(__thiscall*)(Controller5233*,Sequence5233*,int,void*,float,int))controller->table[3])(controller,value,0,other,1.0f,0);}return true;}
 }   // namespace f3m_005233d0
 
 // @f3 0x0052b360
 namespace f3m_0052b360 {
 class TESObjectREFR;
-bool FUN_00512350(TESObjectREFR* ref, void* arg1, void* arg2, double* result);
+bool Script_IsTorchOutConditionFunction(TESObjectREFR* ref, void* arg1, void* arg2, double* result);
 // pdb: Script::IsTorchOutFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun_prop, low, conflict (skyrim: Script::IsHorseStolenFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool FUN_0052b360(void* paramInfo, void* scriptData, TESObjectREFR* thisObj, TESObjectREFR* containingObj, void* script, void* eventList, double* result, unsigned int* opcodeOffset) {
-    FUN_00512350(thisObj, 0, 0, result);
+    Script_IsTorchOutConditionFunction(thisObj, 0, 0, result);
     return true;
 }
 }   // namespace f3m_0052b360
 
 // @f3 0x0053a110
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 class Tile {public:struct Value;};
 template<>class BSSimpleArray<Tile::Value*,8>;typedef BSSimpleArray<Tile::Value*,8> Array53a1;
 extern void(__thiscall*DAT_00dd9000)(Array53a1*,void*);
-template<>class BSSimpleArray<Tile::Value*,8>{public:virtual __forceinline ~BSSimpleArray(){if(buffer){DAT_00dd9000(this,buffer);buffer=0;capacity=0;size=0;}}Tile::Value**buffer;unsigned size;unsigned capacity;void FUN_0053a110();};
-void Array53a1::FUN_0053a110(){this->BSSimpleArray::~BSSimpleArray();}
+template<>class BSSimpleArray<Tile::Value*,8>{public:virtual __forceinline ~BSSimpleArray(){if(buffer){DAT_00dd9000(this,buffer);buffer=0;capacity=0;size=0;}}Tile::Value**buffer;unsigned size;unsigned capacity;void Destructor();};
+void Array53a1::Destructor(){this->BSSimpleArray::~BSSimpleArray();}
 
 // @f3 0x0052b910
 extern unsigned char DAT_00f4ef39;extern void* DAT_01070c00;
 extern const char DAT_00f49898,DAT_00f46078;
 namespace f3m_0052b910 {
 namespace match52b910 {
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,float*);
-void* TESForm_GetFormByNumericID(unsigned);void* FUN_00c0050a(void*,int,const void*,const void*,int);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,float*);
+void* TESForm_GetFormByNumericID(unsigned);void* __RTDynamicCast_2(void*,int,const void*,const void*,int);
 void ImageSpaceModifierInstanceForm_Trigger(void*,float,int);
-inline void* Get(){if(!DAT_00f4ef39)return 0;if(!DAT_01070c00)DAT_01070c00=FUN_00c0050a(TESForm_GetFormByNumericID(0x162),0,&DAT_00f46078,&DAT_00f49898,0);return DAT_01070c00;}
+inline void* Get(){if(!DAT_00f4ef39)return 0;if(!DAT_01070c00)DAT_01070c00=__RTDynamicCast_2(TESForm_GetFormByNumericID(0x162),0,&DAT_00f46078,&DAT_00f49898,0);return DAT_01070c00;}
 // pdb: Script::TriggerHitShaderFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052b910(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7,void* a8){
+bool Script_TriggerHitShaderFunction(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7,void* a8){
  float value=1;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value))return false;
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&value))return false;
  ImageSpaceModifierInstanceForm_Trigger(Get(),value,0);return true;
 }
 }
@@ -11891,13 +11900,13 @@ bool FUN_0052b910(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7
 
 // @f3 0x005277f0
 namespace f3m_005277f0 {
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,unsigned*);
 struct EventGate {bool FUN_00518430(unsigned,unsigned);};
 // pdb: Script::OnTriggerLeaveFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005277f0(void* a1,void* a2,void* reference,void* a4,void* a5,EventGate* events,double* result,void* a8) {
+bool __cdecl Script_OnTriggerLeaveFunction(void* a1,void* a2,void* reference,void* a4,void* a5,EventGate* events,double* result,void* a8) {
  unsigned value=0;
- if(!FUN_00517950(a1,a2,a8,reference,a4,a5,events,&value))return false;
+ if(!Script_ParseParameters(a1,a2,a8,reference,a4,a5,events,&value))return false;
  *result=0.0;
  if(reference&&events&&events->FUN_00518430(value,0x40000000))*result=1.0;
  return true;
@@ -11919,17 +11928,17 @@ void Script_GetAlertFunction(int a1, int a2, void *obj, int a4, int a5, int a6, 
 // @f3 0x005271b0
 namespace f3m_005271b0 {
 struct Events5271 {bool FUN_00518430(int,unsigned);};
-bool __cdecl FUN_00517950(int,int,int,void*,int,int,Events5271*,int*);
+bool __cdecl Script_ParseParameters(int,int,int,void*,int,int,Events5271*,int*);
 // pdb: Script::OnHitFunction | TESScriptFunctions.obj | tesv_win, objrun_sim, low
-bool __cdecl FUN_005271b0(int a1,int a2,void*object,int a4,int a5,Events5271*events,double*out,int a8){int value=0;if(!FUN_00517950(a1,a2,a8,object,a4,a5,events,&value))return false;*out=0;if(object&&events&&events->FUN_00518430(value,0x80))*out=1;return true;}
+bool __cdecl FUN_005271b0(int a1,int a2,void*object,int a4,int a5,Events5271*events,double*out,int a8){int value=0;if(!Script_ParseParameters(a1,a2,a8,object,a4,a5,events,&value))return false;*out=0;if(object&&events&&events->FUN_00518430(value,0x80))*out=1;return true;}
 }   // namespace f3m_005271b0
 
 // @f3 0x0052e080
 namespace f3m_0052e080 {
-bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,int*);void __cdecl FUN_006c10e0(void*,bool);
+bool __cdecl Script_ParseParameters(int,int,int,void*,int,int,int,int*);void __cdecl FalloutRadio_SetBroadcastState(void*,bool);
 // pdb: Script::SetBroadcastState | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052e080(int a1,int a2,void*object,int a4,int a5,int a6,double*,int a8){int value=0;if(!FUN_00517950(a1,a2,a8,object,a4,a5,a6,&value))return false;FUN_006c10e0(object,value>0);return true;}
+bool __cdecl Script_SetBroadcastState(int a1,int a2,void*object,int a4,int a5,int a6,double*,int a8){int value=0;if(!Script_ParseParameters(a1,a2,a8,object,a4,a5,a6,&value))return false;FalloutRadio_SetBroadcastState(object,value>0);return true;}
 }   // namespace f3m_0052e080
 
 // @f3 0x005270f0
@@ -11939,7 +11948,7 @@ public:
     bool FUN_00518430(void* target, unsigned int eventMask);
 };
 // pdb: Script::OnReleaseFunction | TESScriptFunctions.obj | tesv_win, objrun, medium
-bool FUN_005270f0(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* script, ScriptEventList5270f0* eventList, double* result, unsigned int* opcodeOffset) {
+bool Script_OnReleaseFunction(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* script, ScriptEventList5270f0* eventList, double* result, unsigned int* opcodeOffset) {
     *result = 0.0;
     if (thisObj && eventList) {
         if (eventList->FUN_00518430(0, 0x100000)) {
@@ -11952,20 +11961,20 @@ bool FUN_005270f0(void* paramInfo, void* scriptData, void* thisObj, void* contai
 
 // @f3 0x0052da50
 namespace f3m_0052da50 {
-struct Target52da50 {void FUN_006b7520();};struct Object52da50 {void** table;};
+struct Target52da50 {void MagicTarget_EvaluateSpellConditions();};struct Object52da50 {void** table;};
 // pdb: Script::EvaluateSpellConditionsFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(objrun), high
-bool __cdecl Script_EvaluateSpellConditionsFunction(void* a,void* b,Object52da50* object){Target52da50* target=((Target52da50*(__thiscall*)(Object52da50*))object->table[103])(object);if(target)target->FUN_006b7520();return true;}
+bool __cdecl Script_EvaluateSpellConditionsFunction(void* a,void* b,Object52da50* object){Target52da50* target=((Target52da50*(__thiscall*)(Object52da50*))object->table[103])(object);if(target)target->MagicTarget_EvaluateSpellConditions();return true;}
 }   // namespace f3m_0052da50
 
 // @f3 0x00524cb0
 namespace f3m_00524cb0 {
 namespace match524cb0 {
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
 bool Script_IsCurrentFurnitureRefConditionFunction(void*,void*,void*,void*);
 // pdb: Script::IsCurrentFurnitureRef | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool Script_IsCurrentFurnitureRef(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7,void* a8){
  void* value=0;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value))return false;
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&value))return false;
  return Script_IsCurrentFurnitureRefConditionFunction(a3,value,0,a7);
 }
 }
@@ -11977,11 +11986,11 @@ class ScriptEventList526db0 {
 public:
     bool FUN_00518430(void* target, unsigned int eventMask);
 };
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned int* opcodeOffset, void* thisObj, void* containingObj, void* script, void* eventList, ...);
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned int* opcodeOffset, void* thisObj, void* containingObj, void* script, void* eventList, ...);
 // pdb: Script::OnSellFunction | TESScriptFunctions.obj | tesv_win, objrun, medium
-bool FUN_00526db0(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* script, ScriptEventList526db0* eventList, double* result, unsigned int* opcodeOffset) {
+bool Script_OnSellFunction(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* script, ScriptEventList526db0* eventList, double* result, unsigned int* opcodeOffset) {
     void* target = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &target)) {
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &target)) {
         return false;
     }
     *result = 0.0;
@@ -12019,14 +12028,14 @@ void Script_IsActorVictimFunction(int a1, int a2, int a3, int a4, int a5, int a6
 namespace f3m_00525a60 {
 // Script_GetIsUsedItemType - script opcode handler: read one bool from script data, then
 // store the derived value through Script_GetIsUsedItemTypeConditionFunction. Same argument permutation as
-// its siblings FUN_0052bb30 / FUN_0052fe90 (opcodeOffsetPtr is the 8th arg).
+// its siblings FUN_0052bb30 / Script_SetCritStageFunction (opcodeOffsetPtr is the 8th arg).
 
 struct ParamInfo;
 struct Script;
 struct ScriptEventList;
 struct TESObjectREFR;
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj,
     ScriptEventList* eventList, ...);
 
@@ -12038,7 +12047,7 @@ bool __cdecl Script_GetIsUsedItemType(ParamInfo* paramInfo, void* scriptData, TE
     double* result, unsigned int* opcodeOffsetPtr)
 {
     bool value;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj,
                       scriptObj, eventList, &value))
         return false;
     return Script_GetIsUsedItemTypeConditionFunction(thisObj, value, 0, result);
@@ -12048,11 +12057,11 @@ bool __cdecl Script_GetIsUsedItemType(ParamInfo* paramInfo, void* scriptData, TE
 // @f3 0x00520df0
 extern bool DAT_0107ac90;
 namespace f3m_00520df0 {
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,int*);
 // pdb: Script::SetAllVisible | TESScriptFunctions.obj | fnv360_0822_retail, udata, high
 bool __cdecl Script_SetAllVisible(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void*,void* a8) {
  int requested=0;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&requested))return false;
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&requested))return false;
  DAT_0107ac90=requested!=0;
  return true;
 }
@@ -12062,22 +12071,22 @@ bool __cdecl Script_SetAllVisible(void* a1,void* a2,void* a3,void* a4,void* a5,v
 namespace f3m_00532d80 {
 // pdb: Script::SetScaleFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: SkyrimScript::`anonymous namespace'::SetScaleFunctor::operator())
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-struct Ref532D;struct Vtable532D {void* unk000;void* unk004;void* unk008;void* unk00C;void* unk010;void* unk014;void* unk018;void* unk01C;void* unk020;void* unk024;void* unk028;void* unk02C;void* unk030;void* unk034;void* unk038;void* unk03C;void* unk040;void* unk044;void* unk048;void* unk04C;void* unk050;void* unk054;void* unk058;void* unk05C;void* unk060;void* unk064;void* unk068;void* unk06C;void* unk070;void* unk074;void* unk078;void* unk07C;void* unk080;void* unk084;void* unk088;void* unk08C;void* unk090;void* unk094;void* unk098;void* unk09C;void* unk0A0;void* unk0A4;void* unk0A8;void* unk0AC;void* unk0B0;void* unk0B4;void* unk0B8;void* unk0BC;void* unk0C0;void* unk0C4;void (__thiscall *Update)(Ref532D*,int);};struct Ref532D {Vtable532D* vtable;void TESObjectREFR_SetScale(float);};extern int DAT_0106cd30;extern void* DAT_0107a79c;bool __cdecl FUN_00517950(void*,void*,void*,Ref532D*,void*,void*,void*,float*);void __cdecl FUN_006f2050(void*,int,Ref532D*,double);bool __cdecl FUN_00532d80(void* a,void* b,Ref532D* ref,void* d,void* e,void* f,void* unused,void* g){float value=0.0f;if(!FUN_00517950(a,b,g,ref,d,e,f,&value))return false;if(DAT_0106cd30>1){FUN_006f2050(DAT_0107a79c,0x113c,ref,value);return true;}if(ref){ref->TESObjectREFR_SetScale(value);ref->vtable->Update(ref,1);}return true;}
+struct Ref532D;struct Vtable532D {void* unk000;void* unk004;void* unk008;void* unk00C;void* unk010;void* unk014;void* unk018;void* unk01C;void* unk020;void* unk024;void* unk028;void* unk02C;void* unk030;void* unk034;void* unk038;void* unk03C;void* unk040;void* unk044;void* unk048;void* unk04C;void* unk050;void* unk054;void* unk058;void* unk05C;void* unk060;void* unk064;void* unk068;void* unk06C;void* unk070;void* unk074;void* unk078;void* unk07C;void* unk080;void* unk084;void* unk088;void* unk08C;void* unk090;void* unk094;void* unk098;void* unk09C;void* unk0A0;void* unk0A4;void* unk0A8;void* unk0AC;void* unk0B0;void* unk0B4;void* unk0B8;void* unk0BC;void* unk0C0;void* unk0C4;void (__thiscall *Update)(Ref532D*,int);};struct Ref532D {Vtable532D* vtable;void TESObjectREFR_SetScale(float);};extern int DAT_0106cd30;extern void* DAT_0107a79c;bool __cdecl Script_ParseParameters(void*,void*,void*,Ref532D*,void*,void*,void*,float*);void __cdecl TaskQueueInterface_QueueScriptFunctionCall(void*,int,Ref532D*,double);bool __cdecl FUN_00532d80(void* a,void* b,Ref532D* ref,void* d,void* e,void* f,void* unused,void* g){float value=0.0f;if(!Script_ParseParameters(a,b,g,ref,d,e,f,&value))return false;if(DAT_0106cd30>1){TaskQueueInterface_QueueScriptFunctionCall(DAT_0107a79c,0x113c,ref,value);return true;}if(ref){ref->TESObjectREFR_SetScale(value);ref->vtable->Update(ref,1);}return true;}
 }   // namespace f3m_00532d80
 
 // @f3 0x00529380
 namespace f3m_00529380 {
 struct Context529380 {int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;int unk0A8;int unk0AC;int unk0B0;int unk0B4;int unk0B8;int unk0BC;int unk0C0;int unk0C4;int unk0C8;int unk0CC;int unk0D0;int unk0D4;int unk0D8;int unk0DC;int unk0E0;int unk0E4;int unk0E8;int unk0EC;int unk0F0;int unk0F4;int unk0F8;int unk0FC;int unk100;int unk104;int unk108;int unk10C;int unk110;int unk114;int unk118;int unk11C;int unk120;int unk124;int unk128;int unk12C;int unk130;int unk134;int unk138;int unk13C;int unk140;int unk144;int unk148;int unk14C;int unk150;int unk154;int unk158;int unk15C;int unk160;int unk164;int unk168;int unk16C;int unk170;int unk174;int unk178;int unk17C;int unk180;int unk184;int unk188;int unk18C;int unk190;int unk194;int unk198;int unk19C;int unk1A0;int unk1A4;int unk1A8;int unk1AC;int unk1B0;int unk1B4;int unk1B8;int unk1BC;int unk1C0;int unk1C4;int unk1C8;int unk1CC;int unk1D0;int unk1D4;int unk1D8;int unk1DC;int unk1E0;int unk1E4;int unk1E8;int unk1EC;int unk1F0;int unk1F4;int unk1F8;int unk1FC;int unk200;int unk204;int unk208;int unk20C;int unk210;int unk214;int unk218;int unk21C;int unk220;int unk224;int unk228;int unk22C;int unk230;int unk234;int unk238;int unk23C;int unk240;int unk244;int unk248;int unk24C;int unk250;int unk254;int unk258;int unk25C;int unk260;int unk264;int unk268;int unk26C;int unk270;int unk274;int unk278;int unk27C;int unk280;int unk284;int unk288;int unk28C;int unk290;int unk294;int unk298;int unk29C;int unk2A0;int unk2A4;int unk2A8;int unk2AC;int unk2B0;int unk2B4;int unk2B8;int unk2BC;int unk2C0;int unk2C4;int unk2C8;int unk2CC;int unk2D0;int unk2D4;int unk2D8;int unk2DC;int unk2E0;int unk2E4;int unk2E8;int unk2EC;int unk2F0;int unk2F4;int unk2F8;int unk2FC;int unk300;int unk304;int unk308;int unk30C;int unk310;int unk314;int unk318;int unk31C;int unk320;int unk324;int unk328;int unk32C;int unk330;int unk334;int unk338;int unk33C;int unk340;int unk344;int unk348;int unk34C;int unk350;int unk354;int unk358;int unk35C;int unk360;int unk364;int unk368;int unk36C;int unk370;int unk374;int unk378;int unk37C;int unk380;int unk384;int unk388;int unk38C;int unk390;int unk394;int unk398;int unk39C;int unk3A0;int unk3A4;int unk3A8;int unk3AC;int unk3B0;int unk3B4;int unk3B8;int unk3BC;int unk3C0;int unk3C4;int unk3C8;int unk3CC;int unk3D0;int unk3D4;int unk3D8;int unk3DC;int unk3E0;int unk3E4;int unk3E8;int unk3EC;int unk3F0;int unk3F4;int unk3F8;int unk3FC;int unk400;int unk404;int unk408;int unk40C;int unk410;int unk414;int unk418;int unk41C;int unk420;int unk424;int unk428;int unk42C;int unk430;int unk434;int unk438;int unk43C;int unk440;int unk444;int unk448;int unk44C;int unk450;int unk454;int unk458;int unk45C;int unk460;int unk464;int unk468;int unk46C;int unk470;int unk474;int unk478;int unk47C;int unk480;int unk484;int unk488;int unk48C;int unk490;int unk494;int unk498;int unk49C;int unk4A0;int unk4A4;int unk4A8;int unk4AC;int unk4B0;int unk4B4;int unk4B8;int unk4BC;int unk4C0;int unk4C4;int unk4C8;int unk4CC;int unk4D0;int unk4D4;int unk4D8;int unk4DC;int unk4E0;int unk4E4;int unk4E8;int unk4EC;int unk4F0;int unk4F4;int unk4F8;int unk4FC;int unk500;int unk504;int unk508;int unk50C;int unk510;int unk514;int unk518;int unk51C;int unk520;int unk524;int unk528;int unk52C;int unk530;int unk534;int unk538;int unk53C;int unk540;int unk544;int unk548;int unk54C;int unk550;int unk554;int unk558;int unk55C;int unk560;int unk564;int unk568;int unk56C;int unk570;int unk574;int unk578;int unk57C;int unk580;int unk584;int unk588;int unk58C;int unk590;int unk594;int unk598;int unk59C;int unk5A0;int unk5A4;int unk5A8;int unk5AC;int unk5B0; void* result;unsigned char pending;};
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
 // pdb: Script::SetPlayerSleepHours | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
-bool __cdecl Script_SetPlayerSleepHours(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){void* result=0;if(!FUN_00517950(a,b,h,c,d,e,f,&result))return false;Context529380* context=(Context529380*)DAT_0107a104;context->result=result;context->pending=1;return true;}
+bool __cdecl Script_SetPlayerSleepHours(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){void* result=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,&result))return false;Context529380* context=(Context529380*)DAT_0107a104;context->result=result;context->pending=1;return true;}
 }   // namespace f3m_00529380
 
 // @f3 0x00527670
 namespace f3m_00527670 {
 // pdb: Script::OnMagicEffectHitFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-struct Script5276 {bool FUN_00518430(unsigned,unsigned);};bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,Script5276*,unsigned*);bool __cdecl FUN_00527670(void* a,void* b,void* reference,void* d,void* e,Script5276* script,double* output,void* h){unsigned value=0;if(!FUN_00517950(a,b,h,reference,d,e,script,&value))return false;*output=0.0;if(reference && script && script->FUN_00518430(value,0x2000))*output=1.0;return true;}
+struct Script5276 {bool FUN_00518430(unsigned,unsigned);};bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,Script5276*,unsigned*);bool __cdecl Script_OnMagicEffectHitFunction(void* a,void* b,void* reference,void* d,void* e,Script5276* script,double* output,void* h){unsigned value=0;if(!Script_ParseParameters(a,b,h,reference,d,e,script,&value))return false;*output=0.0;if(reference && script && script->FUN_00518430(value,0x2000))*output=1.0;return true;}
 }   // namespace f3m_00527670
 
 // @f3 0x00528260
@@ -12111,19 +12120,19 @@ bool __cdecl Script_IsContinuingPackagePCNearFunction(int,int,void* object,int,i
 
 // @f3 0x0052eeb0
 namespace N52eeb0 {
-struct Player { void FUN_00770580(void* form); };
+struct Player { void PlayerCharacter_SetActiveQuest(void* form); };
 extern Player* DAT_0107a104;
 }
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned int* opcodeOffset, void* thisObj, void* containingObj, void* script, void* eventList, ...);
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned int* opcodeOffset, void* thisObj, void* containingObj, void* script, void* eventList, ...);
 // pdb: Script::ForceActiveQuestFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: Script::MatchFaceGeometryFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool FUN_0052eeb0(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* script, void* eventList, double* result, unsigned int* opcodeOffset) {
     void* form = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &form)) {
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &form)) {
         return false;
     }
     if (form) {
-        N52eeb0::DAT_0107a104->FUN_00770580(form);
+        N52eeb0::DAT_0107a104->PlayerCharacter_SetActiveQuest(form);
     }
     return true;
 }
@@ -12147,8 +12156,8 @@ int __cdecl Script_SameSexAsPC(void* a1, void* a2, void* a3, void* a4,
 
 // @f3 0x005294b0
 namespace f3m_005294b0 {
-// 0x005294b0 - script command wrapper around FUN_00517950.
-// Same shape as the matched siblings FUN_0052bb30 / FUN_0052fe90, but this one
+// 0x005294b0 - script command wrapper around Script_ParseParameters.
+// Same shape as the matched siblings FUN_0052bb30 / Script_SetCritStageFunction, but this one
 // asks the opcode evaluator for two outputs: an object pointer and a flag.
 
 class ParamInfo;
@@ -12156,7 +12165,7 @@ class TESObjectREFR;
 class Script;
 class ScriptEventList;
 
-// Object whose flag set is toggled (the first output of FUN_00517950).
+// Object whose flag set is toggled (the first output of Script_ParseParameters).
 class FlagOwner {
 public:
     char pad00[0x34];
@@ -12176,7 +12185,7 @@ struct PlayerLayout {
     PlayerSub* unk3c;
 };
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj,
     ScriptEventList* eventList, FlagOwner** outObj, unsigned int* outFlag);
 
@@ -12187,7 +12196,7 @@ bool __cdecl Script_SetPCExpelledFunction(ParamInfo* paramInfo, void* scriptData
 {
     FlagOwner* obj = 0;
     unsigned int flag = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj,
             scriptObj, eventList, &obj, &flag))
         return false;
     if (flag) {
@@ -12211,11 +12220,11 @@ bool __cdecl Script_GetWindSpeedFunction(void* a,void* b,void* c,void* d,void* e
 
 // @f3 0x00526080
 namespace f3m_00526080 {
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
-bool __cdecl FUN_00510960(void*,void*,int,void*);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
+bool __cdecl Script_GetDispositionConditionFunction(void*,void*,int,void*);
 // pdb: Script::GetDisposition | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00526080(void* a,void* b,void* object,void* d,void* e,void* f,void* context,void* h) {void* result=0;if(!FUN_00517950(a,b,h,object,d,e,f,&result))return false;return FUN_00510960(object,result,0,context);}
+bool __cdecl Script_GetDisposition(void* a,void* b,void* object,void* d,void* e,void* f,void* context,void* h) {void* result=0;if(!Script_ParseParameters(a,b,h,object,d,e,f,&result))return false;return Script_GetDispositionConditionFunction(object,result,0,context);}
 }   // namespace f3m_00526080
 
 // @f3 0x005252c0
@@ -12246,43 +12255,43 @@ bool __cdecl Script_ToggleTrees(){FUN_0059baa0(1)->enabled=!(unsigned char)Enabl
 // @f3 0x00527330
 namespace f3m_00527330 {
 // pdb: Script::OnMurderFunction | TESScriptFunctions.obj | tesv_win, objrun_sim, low
-struct Script5276 {bool FUN_00518430(unsigned,unsigned);};bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,Script5276*,unsigned*);bool __cdecl FUN_00527330(void* a,void* b,void* reference,void* d,void* e,Script5276* script,double* output,void* h){unsigned value=0;if(!FUN_00517950(a,b,h,reference,d,e,script,&value))return false;*output=0.0;if(reference && script && script->FUN_00518430(value,0x20))*output=1.0;return true;}
+struct Script5276 {bool FUN_00518430(unsigned,unsigned);};bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,Script5276*,unsigned*);bool __cdecl FUN_00527330(void* a,void* b,void* reference,void* d,void* e,Script5276* script,double* output,void* h){unsigned value=0;if(!Script_ParseParameters(a,b,h,reference,d,e,script,&value))return false;*output=0.0;if(reference && script && script->FUN_00518430(value,0x20))*output=1.0;return true;}
 }   // namespace f3m_00527330
 
 // @f3 0x00530440
 namespace f3m_00530440 {
 namespace Match304 {
 struct Player {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4;int unk1b8;int unk1bc;int unk1c0;int unk1c4;int unk1c8;int unk1cc;int unk1d0;int unk1d4;int unk1d8;int unk1dc;int unk1e0;int unk1e4;int unk1e8;int unk1ec;int unk1f0;int unk1f4;int unk1f8;int unk1fc;int unk200;int unk204;int unk208;int unk20c;int unk210;int unk214;int unk218;int unk21c;int unk220;int unk224;int unk228;int unk22c;int unk230;int unk234;int unk238;int unk23c;int unk240;int unk244;int unk248;int unk24c;int unk250;int unk254;int unk258;int unk25c;int unk260;int unk264;int unk268;int unk26c;int unk270;int unk274;int unk278;int unk27c;int unk280;int unk284;int unk288;int unk28c;int unk290;int unk294;int unk298;int unk29c;int unk2a0;int unk2a4;int unk2a8;int unk2ac;int unk2b0;int unk2b4;int unk2b8;int unk2bc;int unk2c0;int unk2c4;int unk2c8;int unk2cc;int unk2d0;int unk2d4;int unk2d8;int unk2dc;int unk2e0;int unk2e4;int unk2e8;int unk2ec;int unk2f0;int unk2f4;int unk2f8;int unk2fc;int unk300;int unk304;int unk308;int unk30c;int unk310;int unk314;int unk318;int unk31c;int unk320;int unk324;int unk328;int unk32c;int unk330;int unk334;int unk338;int unk33c;int unk340;int unk344;int unk348;int unk34c;int unk350;int unk354;int unk358;int unk35c;int unk360;int unk364;int unk368;int unk36c;int unk370;int unk374;int unk378;int unk37c;int unk380;int unk384;int unk388;int unk38c;int unk390;int unk394;int unk398;int unk39c;int unk3a0;int unk3a4;int unk3a8;int unk3ac;int unk3b0;int unk3b4;int unk3b8;int unk3bc;int unk3c0;int unk3c4;int unk3c8;int unk3cc;int unk3d0;int unk3d4;int unk3d8;int unk3dc;int unk3e0;int unk3e4;int unk3e8;int unk3ec;int unk3f0;int unk3f4;int unk3f8;int unk3fc;int unk400;int unk404;int unk408;int unk40c;int unk410;int unk414;int unk418;int unk41c;int unk420;int unk424;int unk428;int unk42c;int unk430;int unk434;int unk438;int unk43c;int unk440;int unk444;int unk448;int unk44c;int unk450;int unk454;int unk458;int unk45c;int unk460;int unk464;int unk468;int unk46c;int unk470;int unk474;int unk478;int unk47c;int unk480;int unk484;int unk488;int unk48c;int unk490;int unk494;int unk498;int unk49c;int unk4a0;int unk4a4;int unk4a8;int unk4ac;int unk4b0;int unk4b4;int unk4b8;int unk4bc;int unk4c0;int unk4c4;int unk4c8;int unk4cc;int unk4d0;int unk4d4;int unk4d8;int unk4dc;int unk4e0;int unk4e4;int unk4e8;int unk4ec;int unk4f0;int unk4f4;int unk4f8;int unk4fc;int unk500;int unk504;int unk508;int unk50c;int unk510;int unk514;int unk518;int unk51c;int unk520;int unk524;int unk528;int unk52c;int unk530;int unk534;int unk538;int unk53c;int unk540;int unk544;int unk548;int unk54c;int unk550;int unk554;int unk558;int unk55c;int unk560;int unk564;int unk568;int unk56c;int unk570;int unk574;int unk578;int unk57c;int unk580;int unk584;int unk588;int unk58c;int unk590;int unk594;int unk598;int unk59c;int unk5a0;int unk5a4;int unk5a8;int unk5ac;int unk5b0;int unk5b4;int unk5b8;int unk5bc;int unk5c0;int unk5c4;int unk5c8;int unk5cc;int unk5d0;int unk5d4;int unk5d8;int unk5dc;int unk5e0;int unk5e4;int unk5e8;int unk5ec;int unk5f0;int unk5f4;int unk5f8;int unk5fc;int unk600;int unk604;int unk608;int unk60c;int unk610;int unk614;int unk618;int unk61c;int unk620;int unk624;int unk628;int unk62c;int unk630;int unk634;int unk638;int unk63c;int unk640;int unk644;int unk648;int unk64c;int unk650;int unk654;int unk658;int unk65c;int unk660;int unk664;int unk668;int unk66c;int unk670;int unk674;int unk678;int unk67c;int unk680;int unk684;int unk688;int unk68c;int unk690;int unk694;int unk698;int unk69c;int unk6a0;int unk6a4;int unk6a8;int unk6ac;int unk6b0;int unk6b4;int unk6b8;int unk6bc;int unk6c0;int unk6c4;int unk6c8;int unk6cc;int unk6d0;int unk6d4;int unk6d8;int unk6dc;int unk6e0;int unk6e4;int unk6e8;int unk6ec;int unk6f0;int unk6f4;int unk6f8;int unk6fc;int unk700;int unk704;unsigned char unk708;unsigned char unk709;unsigned char unk70a;bool enabled;};extern Player* DAT_0107a104;
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,int*);
 // pdb: Script::SetPCCanUsePowerArmorFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00530440(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* result,void* a8){int value=0;if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value))return false;DAT_0107a104->enabled=value!=0;return true;}
+bool __cdecl FUN_00530440(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* result,void* a8){int value=0;if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&value))return false;DAT_0107a104->enabled=value!=0;return true;}
 }
 }   // namespace f3m_00530440
 
 // @f3 0x0052adb0
 namespace Match2AD {
-struct Process {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4;int unk1b8;int unk1bc;int unk1c0;int unk1c4;int unk1c8;int unk1cc;int unk1d0;int unk1d4;int unk1d8;int unk1dc;int unk1e0;int unk1e4;int unk1e8;int unk1ec;int unk1f0;int unk1f4;int unk1f8;int unk1fc;int unk200;int unk204;int unk208;int unk20c;int unk210;int unk214;int unk218;int unk21c;int unk220;int unk224;int unk228;int unk22c;int unk230;int unk234;int unk238;int unk23c;int unk240;int unk244;int unk248;int unk24c;int unk250;int unk254;int unk258;int unk25c;int unk260;int unk264;int unk268;int unk26c;int unk270;int unk274;int unk278;int unk27c;int unk280;int unk284;int unk288;int unk28c;int unk290;int unk294;int unk298;int unk29c;int unk2a0;int unk2a4;int unk2a8;int unk2ac;int unk2b0;int unk2b4;int unk2b8;int unk2bc;int unk2c0;int unk2c4;int unk2c8;int unk2cc;int unk2d0;int unk2d4;int unk2d8;int unk2dc;int unk2e0;int unk2e4;int unk2e8;int unk2ec;int unk2f0;int unk2f4;int unk2f8;int unk2fc;int unk300;int unk304;int unk308;int unk30c;int unk310;int unk314;int unk318;int unk31c;int unk320;int unk324;int unk328;int unk32c;int unk330;int unk334;int unk338;int unk33c;int unk340;int unk344;int unk348;int unk34c;int unk350;int unk354;int unk358;int unk35c;int unk360;int unk364;int unk368;int unk36c;int unk370;int unk374;int unk378;int unk37c;int unk380;int unk384;int unk388;int unk38c;int unk390;int unk394;int unk398;int unk39c;int unk3a0;int unk3a4;int unk3a8;int unk3ac;int unk3b0;int unk3b4;int unk3b8;int unk3bc;int unk3c0;int unk3c4;int unk3c8;int unk3cc;float value;};struct Actor {Process* FUN_00764ea0();};
+struct Process {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4;int unk1b8;int unk1bc;int unk1c0;int unk1c4;int unk1c8;int unk1cc;int unk1d0;int unk1d4;int unk1d8;int unk1dc;int unk1e0;int unk1e4;int unk1e8;int unk1ec;int unk1f0;int unk1f4;int unk1f8;int unk1fc;int unk200;int unk204;int unk208;int unk20c;int unk210;int unk214;int unk218;int unk21c;int unk220;int unk224;int unk228;int unk22c;int unk230;int unk234;int unk238;int unk23c;int unk240;int unk244;int unk248;int unk24c;int unk250;int unk254;int unk258;int unk25c;int unk260;int unk264;int unk268;int unk26c;int unk270;int unk274;int unk278;int unk27c;int unk280;int unk284;int unk288;int unk28c;int unk290;int unk294;int unk298;int unk29c;int unk2a0;int unk2a4;int unk2a8;int unk2ac;int unk2b0;int unk2b4;int unk2b8;int unk2bc;int unk2c0;int unk2c4;int unk2c8;int unk2cc;int unk2d0;int unk2d4;int unk2d8;int unk2dc;int unk2e0;int unk2e4;int unk2e8;int unk2ec;int unk2f0;int unk2f4;int unk2f8;int unk2fc;int unk300;int unk304;int unk308;int unk30c;int unk310;int unk314;int unk318;int unk31c;int unk320;int unk324;int unk328;int unk32c;int unk330;int unk334;int unk338;int unk33c;int unk340;int unk344;int unk348;int unk34c;int unk350;int unk354;int unk358;int unk35c;int unk360;int unk364;int unk368;int unk36c;int unk370;int unk374;int unk378;int unk37c;int unk380;int unk384;int unk388;int unk38c;int unk390;int unk394;int unk398;int unk39c;int unk3a0;int unk3a4;int unk3a8;int unk3ac;int unk3b0;int unk3b4;int unk3b8;int unk3bc;int unk3c0;int unk3c4;int unk3c8;int unk3cc;float value;};struct Actor {Process* MobileObject_GetCharController();};
 extern int DAT_00f47ac4;extern int DAT_00f47aa8;
-void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 // pdb: Script::ResetFallDamageTimerFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052adb0(void*,void*,void* input){Actor* actor=(Actor*)FUN_00c0050a(input,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor && actor->FUN_00764ea0())actor->FUN_00764ea0()->value=0.0f;return true;}
+bool __cdecl Script_ResetFallDamageTimerFunction(void*,void*,void* input){Actor* actor=(Actor*)__RTDynamicCast_2(input,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor && actor->MobileObject_GetCharController())actor->MobileObject_GetCharController()->value=0.0f;return true;}
 }
 
 // @f3 0x00526740
 namespace f3m_00526740 {
 // pdb: Script::GetPlantedExplosiveFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
-int __cdecl FUN_00513230(void*,int,int,void*);int __cdecl Script_GetPlantedExplosiveFunction(void*,void*,void* reference,void*,void*,void*,void* output){return FUN_00513230(reference,0,0,output);}
+int __cdecl Script_GetPlantedExplosiveConditionFunction(void*,int,int,void*);int __cdecl Script_GetPlantedExplosiveFunction(void*,void*,void* reference,void*,void*,void*,void* output){return Script_GetPlantedExplosiveConditionFunction(reference,0,0,output);}
 }   // namespace f3m_00526740
 
 // @f3 0x0052cb00
 namespace f3m_0052cb00 {
 struct Actor52cb{void**table;void FUN_006f8fb0(int,int);};
-bool __cdecl FUN_00517950(int,int,int,Actor52cb*,int,int,int,int*,int*);
+bool __cdecl Script_ParseParameters(int,int,int,Actor52cb*,int,int,int,int*,int*);
 // pdb: Script::AddFactionFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052cb00(int a1,int a2,Actor52cb*actor,int a4,int a5,int a6,double*,int a8){int value=0;int mode=-1;if(!FUN_00517950(a1,a2,a8,actor,a4,a5,a6,&value,&mode))return false;if(value&&((bool(__thiscall*)(Actor52cb*))actor->table[64])(actor))actor->FUN_006f8fb0(value,mode);return true;}
+bool __cdecl FUN_0052cb00(int a1,int a2,Actor52cb*actor,int a4,int a5,int a6,double*,int a8){int value=0;int mode=-1;if(!Script_ParseParameters(a1,a2,a8,actor,a4,a5,a6,&value,&mode))return false;if(value&&((bool(__thiscall*)(Actor52cb*))actor->table[64])(actor))actor->FUN_006f8fb0(value,mode);return true;}
 }   // namespace f3m_0052cb00
 
 // @f3 0x0052e8d0
@@ -12295,9 +12304,9 @@ bool Script_GetPlayerTeammateFunction(int a,int b,int c,int d,int e,int f,double
 // @f3 0x00521650
 namespace f3m_00521650 {
 namespace Action1650 {
-struct Object {void* TESWorldSpace_GetCellFromCellCoord(unsigned,unsigned);void* FUN_00503ea0(unsigned,unsigned);};
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Object**,unsigned*,unsigned*);
-struct Pending {void FUN_004c1be0();};extern Pending* DAT_01070b50;
+struct Object {void* TESWorldSpace_GetCellFromCellCoord(unsigned,unsigned);void* TESWorldSpace_LoadCell(unsigned,unsigned);};
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,Object**,unsigned*,unsigned*);
+struct Pending {void ExteriorCellLoader_CancelAllCellLoads();};extern Pending* DAT_01070b50;
 struct Controller {void* TESDataHandler_NewCell(int,unsigned,unsigned,Object*);};extern Controller* DAT_0106cdcc;
 void __cdecl FUN_00619660();
 struct Player {
@@ -12413,15 +12422,15 @@ unsigned unk1b0;
 unsigned unk1b4;
 unsigned unk1b8;
 unsigned unk1bc;
-unsigned char unk1c0,unk1c1,changed;void FUN_00783100(int,void*);};extern Player* DAT_0107a104;
+unsigned char unk1c0,unk1c1,changed;void PlayerCharacter_CenterOnCell(int,void*);};extern Player* DAT_0107a104;
 // pdb: Script::CenterOnWorldFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00521650(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h) {
+bool __cdecl Script_CenterOnWorldFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h) {
  Object* object=0;unsigned first=0;unsigned second=0;
- if(!FUN_00517950(a,b,h,c,d,e,f,&object,&first,&second))return false;if(!object)return false;
- if(DAT_01070b50)DAT_01070b50->FUN_004c1be0();
- void* target=object->TESWorldSpace_GetCellFromCellCoord(first,second);if(!target)target=object->FUN_00503ea0(first,second);if(!target)target=DAT_0106cdcc->TESDataHandler_NewCell(0,first,second,object);
- if(target){FUN_00619660();DAT_0107a104->FUN_00783100(0,target);} DAT_0107a104->changed=1;return true;
+ if(!Script_ParseParameters(a,b,h,c,d,e,f,&object,&first,&second))return false;if(!object)return false;
+ if(DAT_01070b50)DAT_01070b50->ExteriorCellLoader_CancelAllCellLoads();
+ void* target=object->TESWorldSpace_GetCellFromCellCoord(first,second);if(!target)target=object->TESWorldSpace_LoadCell(first,second);if(!target)target=DAT_0106cdcc->TESDataHandler_NewCell(0,first,second,object);
+ if(target){FUN_00619660();DAT_0107a104->PlayerCharacter_CenterOnCell(0,target);} DAT_0107a104->changed=1;return true;
 }
 }
 }   // namespace f3m_00521650
@@ -12429,22 +12438,22 @@ bool __cdecl FUN_00521650(void* a,void* b,void* c,void* d,void* e,void* f,void* 
 // @f3 0x00520e40
 namespace f3m_00520e40 {
 namespace Match520e {
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,...);extern bool DAT_010f3324;
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,...);extern bool DAT_010f3324;
 // pdb: Script::SetNoAvoidance | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00520e40(int a,int b,int c,int d,int e,int f,int g,int h){unsigned value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;DAT_010f3324=value!=0;return true;}
+bool Script_SetNoAvoidance(int a,int b,int c,int d,int e,int f,int g,int h){unsigned value=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,&value))return false;DAT_010f3324=value!=0;return true;}
 }
 }   // namespace f3m_00520e40
 
 // @f3 0x00524810
 namespace f3m_00524810 {
 namespace match524810 {
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
 bool Script_SameSexConditionFunction(void*,void*,void*,void*);
 // pdb: Script::SameSex | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool Script_SameSex(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7,void* a8){
  void* value=0;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value))return false;
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&value))return false;
  return Script_SameSexConditionFunction(a3,value,0,a7);
 }
 }
@@ -12452,34 +12461,34 @@ bool Script_SameSex(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* 
 
 // @f3 0x00521760
 namespace f3m_00521760 {
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
-bool __cdecl FUN_0050ef90(void*,void*,int,void*);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
+bool __cdecl Script_GetActorValueConditionFunction(void*,void*,int,void*);
 // pdb: Script::GetActorValueFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00521760(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){void* result=0;if(!FUN_00517950(a,b,h,c,d,e,f,&result))return false;return FUN_0050ef90(c,result,0,g);}
+bool __cdecl Script_GetActorValueFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){void* result=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,&result))return false;return Script_GetActorValueConditionFunction(c,result,0,g);}
 }   // namespace f3m_00521760
 
 // @f3 0x00525f10
 namespace f3m_00525f10 {
-struct Target525F{void TESFaction_ModFactionReaction(void*,unsigned);};bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Target525F**,void**,unsigned*);
+struct Target525F{void TESFaction_ModFactionReaction(void*,unsigned);};bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,Target525F**,void**,unsigned*);
 // pdb: Script::ModFactionReaction | TESScriptFunctions.obj | fnv360_0822_debug, objrun + skyrim(objrun_open), high
-bool __cdecl Script_ModFactionReaction(void* a,void* b,void* c,void* d,void* e,void* f,double* output,void* h){Target525F* target=0;void* value=0;unsigned flags=0;if(!FUN_00517950(a,b,h,c,d,e,f,&target,&value,&flags))return false;*output=0.0;if(value && target)target->TESFaction_ModFactionReaction(value,flags);return true;}
+bool __cdecl Script_ModFactionReaction(void* a,void* b,void* c,void* d,void* e,void* f,double* output,void* h){Target525F* target=0;void* value=0;unsigned flags=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,&target,&value,&flags))return false;*output=0.0;if(value && target)target->TESFaction_ModFactionReaction(value,flags);return true;}
 }   // namespace f3m_00525f10
 
 // @f3 0x0052e9b0
 namespace f3m_0052e9b0 {
 // pdb: Script::GetMajorCrimeCountFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-int __cdecl FUN_005137c0(void*,int,int,void*);int __cdecl FUN_0052e9b0(void*,void*,void* reference,void*,void*,void*,void* output){return FUN_005137c0(reference,0,0,output);}
+int __cdecl Script_GetMajorCrimeCountConditionFunction(void*,int,int,void*);int __cdecl Script_GetMajorCrimeCountFunction(void*,void*,void* reference,void*,void*,void*,void* output){return Script_GetMajorCrimeCountConditionFunction(reference,0,0,output);}
 }   // namespace f3m_0052e9b0
 
 // @f3 0x00523760
 namespace f3m_00523760 {
 // pdb: Script::StreamMusicFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00523760(ParamInfo* a1, void* a2, TESObjectREFR* a3, TESObjectREFR* a4, f3m_0052c840::Script* a5, ScriptEventList* a6, double* a7, unsigned int* a8) {
+bool __cdecl Script_StreamMusicFunction(ParamInfo* a1, void* a2, TESObjectREFR* a3, TESObjectREFR* a4, f3m_0052c840::Script* a5, ScriptEventList* a6, double* a7, unsigned int* a8) {
  char text[512];
- FUN_00517950(a1, a2, a8, a3, a4, a5, a6, text);
+ Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, text);
  return true;
 }
 }   // namespace f3m_00523760
@@ -12497,7 +12506,7 @@ public:
     virtual void Unk00();
 };
 
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8,
     Ref5272* a3, unsigned int a4, unsigned int a5, EventList5272* a6, unsigned int* result);
 
 // pdb: Script::OnStartCombatFunction | TESScriptFunctions.obj | tesv_win, objrun_sim, low
@@ -12505,7 +12514,7 @@ bool __cdecl FUN_005272b0(unsigned int a1, unsigned int a2, Ref5272* a3,
     unsigned int a4, unsigned int a5, EventList5272* a6, double* result, unsigned int a8)
 {
     unsigned int value = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &value))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &value))
         return false;
     *result = 0.0;
     if (a3 && a6 && a6->FUN_00518430(value, 0x8000))
@@ -12522,13 +12531,13 @@ namespace f3m_0052fa60 {
 
 struct CondObj;
 
-void __cdecl FUN_00514320(CondObj* obj, int unk04, int unk08, double* out);
+void __cdecl Script_GetIgnoreCrimeConditionFunction(CondObj* obj, int unk04, int unk08, double* out);
 
 // pdb: Script::GetIgnoreCrimeFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-void __cdecl FUN_0052fa60(int a1, int a2, CondObj* obj, int a4, int a5, int a6, double* out)
+void __cdecl Script_GetIgnoreCrimeFunction(int a1, int a2, CondObj* obj, int a4, int a5, int a6, double* out)
 {
-    FUN_00514320(obj, 0, 0, out);
+    Script_GetIgnoreCrimeConditionFunction(obj, 0, 0, out);
 }
 
 }
@@ -12539,18 +12548,18 @@ struct RunResult;
 
 class ResultMgr {
 public:
-    void FUN_004377c0(RunResult* result);
+    void TES_RunCellTest(RunResult* result);
 };
 
 // pdb: Script::RunCellTest | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052bf20(unsigned int a1, unsigned int a2, unsigned int a3,
+bool Script_RunCellTest(unsigned int a1, unsigned int a2, unsigned int a3,
     unsigned int a4, unsigned int a5, unsigned int a6, unsigned int unused, unsigned int a8)
 {
     RunResult* result = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &result))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result))
         return false;
-    ((ResultMgr*)DAT_0107a0d8)->FUN_004377c0(result);
+    ((ResultMgr*)DAT_0107a0d8)->TES_RunCellTest(result);
     return true;
 }
 
@@ -12588,7 +12597,7 @@ struct ParamResult {
     const char* text1C;
 };
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj,
     ScriptEventList* eventList, ...);
 
@@ -12600,7 +12609,7 @@ bool __cdecl FUN_00539c90(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 {
     NameForm* target = 0;
     ParamResult* result = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &target, &result))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &target, &result))
         return false;
     if (target && result) {
         const char* name = result->text1C;
@@ -12765,21 +12774,21 @@ struct Actor : public TESObjectREFR {
   int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38;
   Form* unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c;
   Ctrl* unk60;
-  void FUN_004eeae0(Vec3* p);
+  void TESObjectREFR_SetLocationOnReference(Vec3* p);
   void FUN_004e8750(float f);
-  void FUN_004e8710(float f);
+  void TESObjectREFR_SetAngleOnReferenceX(float f);
   Mat9* FUN_004e7c10(Mat9* m);
-  void FUN_00706310();
-  Obj2* FUN_00764ea0();
-  void FUN_006f8ce0();
-  void FUN_007882f0(Node* n);
+  void Actor_GetOutofFurnitureQuick();
+  Obj2* MobileObject_GetCharController();
+  void Actor_StopMoving();
+  void PlayerCharacter_RequestPositionPlayer(Node* n);
   void PlayerCharacter_CheckForQuestTargetUpdate(Actor* a);
-  void FUN_00709630(int a, int b);
+  void Actor_EvaluatePackage(int a, int b);
 };
 
 // pdb: Script::EvaluatePackageFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005265f0(int unusedFirst, int unusedSecond, TESObjectREFR* p)
+bool __cdecl Script_EvaluatePackageFunction(int unusedFirst, int unusedSecond, TESObjectREFR* p)
 {
     Actor* actor = dynamic_cast<Actor*>(p);
     if (actor) {
@@ -12787,7 +12796,7 @@ bool __cdecl FUN_005265f0(int unusedFirst, int unusedSecond, TESObjectREFR* p)
         bool a = (flags >> 11) & 1;
         bool b = (flags >> 5) & 1;
         if (!a && !b)
-            actor->FUN_00709630(0, 0);
+            actor->Actor_EvaluatePackage(0, 0);
     }
     return true;
 }
@@ -12795,11 +12804,11 @@ bool __cdecl FUN_005265f0(int unusedFirst, int unusedSecond, TESObjectREFR* p)
 
 // @f3 0x00520570
 namespace f3m_00520570 {
-void FUN_00689a90(float, float, float);
+void SurgeryMenu_SetSurgeryPlayer3DPosition(float, float, float);
 
 // pdb: Script::SetTerminalMenuPosFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00520570(f3m_0052fe90::f3m_0052fe90::ParamInfo* paramInfo, void* scriptData,
+bool __cdecl Script_SetTerminalMenuPosFunction(f3m_0052fe90::f3m_0052fe90::ParamInfo* paramInfo, void* scriptData,
     f3m_0052fe90::f3m_0052fe90::TESObjectREFR* thisObj,
     f3m_0052fe90::f3m_0052fe90::TESObjectREFR* containingObj,
     f3m_0052fe90::f3m_0052fe90::Script* scriptObj,
@@ -12810,10 +12819,10 @@ bool __cdecl FUN_00520570(f3m_0052fe90::f3m_0052fe90::ParamInfo* paramInfo, void
     float y = 0.0f;
     float z = 1.0f;
     float w;
-    if (!f3m_0052fe90::f3m_0052fe90::FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj,
+    if (!f3m_0052fe90::f3m_0052fe90::Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj,
             containingObj, scriptObj, eventList, &x, &y, &z, &w))
         return false;
-    FUN_00689a90(x, y, z);
+    SurgeryMenu_SetSurgeryPlayer3DPosition(x, y, z);
     return true;
 }
 }   // namespace f3m_00520570
@@ -12830,7 +12839,7 @@ bool FUN_0052c470(unsigned int a1, unsigned int a2, unsigned int a3, unsigned in
     unsigned int a5, unsigned int a6, unsigned int unused, unsigned int a8)
 {
     RunResult* result;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &result))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result))
         return false;
     if (result != 0) {
         DAT_0107a0f2 = 1;
@@ -12850,12 +12859,12 @@ bool __cdecl Script_GetHasNoteConditionFunction(unsigned int a1, RunResult* a2, 
 
 // pdb: Script::GetHasNoteFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052caa0(unsigned int paramInfo, unsigned int scriptData, unsigned int thisObj,
+bool __cdecl Script_GetHasNoteFunction(unsigned int paramInfo, unsigned int scriptData, unsigned int thisObj,
     unsigned int containingObj, unsigned int scriptObj, unsigned int eventList, double* result,
     unsigned int opcodeOffsetPtr)
 {
     RunResult* value = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
         return false;
     return Script_GetHasNoteConditionFunction(thisObj, value, 0, result);
 }
@@ -12870,7 +12879,7 @@ bool __cdecl Script_GetShouldAttack(unsigned int a1, unsigned int a2, unsigned i
     unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7, unsigned int a8)
 {
     RunResult* result = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &result))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result))
         return false;
     return Script_GetShouldAttackConditionFunction(a3, result, 0, a7);
 }
@@ -12882,17 +12891,17 @@ extern float DAT_01068000;
 namespace f3m_00526920 {
 
 
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8,
     unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6,
     float* f1, float* f2);
 
 // pdb: Script::StopLookFunction | TESScriptFunctions.obj | tesv_win, objrun, medium
-bool __cdecl FUN_00526920(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4,
+bool __cdecl Script_StopLookFunction(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4,
     unsigned int a5, unsigned int a6, unsigned int unused, unsigned int a8)
 {
     float f1 = 0.0f;
     float f2 = 0.0f;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &f1, &f2))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &f1, &f2))
         return false;
     f1 = (float)fabs(f1);
     DAT_0116ef80 = f1;
@@ -12911,12 +12920,12 @@ public:
 
 // pdb: Script::OnPackageEndFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005274f0(unsigned int a1, unsigned int a2, unsigned int a3,
+bool __cdecl Script_OnPackageEndFunction(unsigned int a1, unsigned int a2, unsigned int a3,
                           unsigned int a4, unsigned int a5, unsigned int a6,
                           double* result, unsigned int a8)
 {
     RunResult* obj = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &obj))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &obj))
         return false;
     *result = 0.0;
     if (a3 && a6 && ((LookupObj5274*)a6)->FUN_00518430(obj, 0x400))
@@ -12934,7 +12943,7 @@ struct Script;
 struct ScriptEventList;
 struct TESObjectREFR;
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptEventList* eventList, ...);
 
 bool __cdecl Script_SameRaceConditionFunction(TESObjectREFR* thisObj, unsigned int value, int unused, double* result);
@@ -12945,7 +12954,7 @@ bool __cdecl Script_SameRace(ParamInfo* paramInfo, void* scriptData, TESObjectRE
     unsigned int* opcodeOffsetPtr)
 {
     unsigned int value = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
         return false;
     return Script_SameRaceConditionFunction(thisObj, value, 0, result);
 }
@@ -12977,7 +12986,7 @@ bool Script_GetInWorldspace(unsigned int a1, unsigned int a2, unsigned int a3, u
                   unsigned int a5, unsigned int a6, unsigned int a7, unsigned int a8)
 {
     RunResult* result = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &result))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result))
         return false;
     return Script_GetInWorldspaceConditionFunction((FUN_005101b0_Obj*)a3, result, 0, (void*)a7);
 }
@@ -12987,7 +12996,7 @@ namespace f3m_005255a0 {
 namespace f3m_005255a0 {
 class Settable {
 public:
-    void FUN_0076cc00(bool value);
+    void PlayerCharacter_SetInChargen(bool value);
 };
 }
 
@@ -12997,12 +13006,12 @@ bool __cdecl FUN_005255a0(unsigned int a1, unsigned int a2, unsigned int a3,
     unsigned int a4, unsigned int a5, unsigned int a6, unsigned int unused, unsigned int a8)
 {
     RunResult* result = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &result))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result))
         return false;
     if (result)
-        ((f3m_005255a0::Settable*)DAT_0107a104)->FUN_0076cc00(true);
+        ((f3m_005255a0::Settable*)DAT_0107a104)->PlayerCharacter_SetInChargen(true);
     else
-        ((f3m_005255a0::Settable*)DAT_0107a104)->FUN_0076cc00(false);
+        ((f3m_005255a0::Settable*)DAT_0107a104)->PlayerCharacter_SetInChargen(false);
     return true;
 }
 }   // namespace f3m_005255a0
@@ -13016,7 +13025,7 @@ bool Script_GetThreatRatioFunction(unsigned int a1, unsigned int a2, unsigned in
                   unsigned int a5, unsigned int a6, unsigned int a7, unsigned int a8)
 {
     RunResult* value = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &value))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &value))
         return false;
     return Script_GetThreatRatioConditionFunction(a3, value, 0, a7);
 }
@@ -13024,13 +13033,13 @@ bool Script_GetThreatRatioFunction(unsigned int a1, unsigned int a2, unsigned in
 
 // @f3 0x0052a450
 namespace f3m_0052a450 {
-extern "C" void __cdecl FUN_00512360(int a1, int a2, int a3, double* a4);
+extern "C" void __cdecl Script_GetSandmanConditionFunction(int a1, int a2, int a3, double* a4);
 
 // pdb: Script::GetSandmanFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::GetVampireFeedFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 void FUN_0052a450(int a1, int a2, int a3, int a4, int a5, int a6, double* a7)
 {
-    FUN_00512360(a3, 0, 0, a7);
+    Script_GetSandmanConditionFunction(a3, 0, 0, a7);
 }
 }   // namespace f3m_0052a450
 
@@ -13061,7 +13070,7 @@ public:
 
 class Child530f90 {
 public:
-    void FUN_00449ac0(int a, int b);
+    void TESFile_OpenTES_2(int a, int b);
     void TESFile_FindForm(Owner530f90* owner);
 };
 
@@ -13087,7 +13096,7 @@ bool __cdecl Script_ReloadCurrentClimate(void* paramInfo, void* scriptData, void
     if (item)
     {
         Child530f90* child = item->TESFile_GetThreadSafeFile();
-        child->FUN_00449ac0(0, 0);
+        child->TESFile_OpenTES_2(0, 0);
         child->TESFile_FindForm(owner);
         owner->V018();
         owner->V020(child);
@@ -13117,7 +13126,7 @@ public:
     virtual void* s104(void* p); virtual void* s105(void* p); virtual void* s106(void* p); virtual void* s107(void* p); virtual void* s108(void* p); virtual void* s109(void* p); virtual void* s110(void* p);
 };
 
-bool __cdecl FUN_00517950(void* a1, void* a2, void* a8, void* a3, void* a4,
+bool __cdecl Script_ParseParameters(void* a1, void* a2, void* a8, void* a3, void* a4,
     void* a5, void* a6, ...);
 
 // pdb: Script::AddFaceAnimNoteFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
@@ -13125,7 +13134,7 @@ bool __cdecl Script_AddFaceAnimNoteFunction(void* a1, void* a2, void* a3, void* 
     void* a6, unsigned int a7, void* a8)
 {
     char buf[0x200];
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, buf))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, buf))
         return false;
     if (a3) {
         void* p = ((VT*)a3)->s110(0);
@@ -13146,7 +13155,7 @@ struct ScriptLocals;
 
 class TESObjectREFR;
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* eventList, ...);
 
 struct FriendMgr {
@@ -13157,7 +13166,7 @@ extern FriendMgr DAT_0107c0a0;
 }
 }
 
-void* __cdecl FUN_00c0050a(int inptr, int vfdelta, int srctype, int dsttype, int isReference);
+void* __cdecl __RTDynamicCast_2(int inptr, int vfdelta, int srctype, int dsttype, int isReference);
 
 // pdb: Script::GetCrimeKnownFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|objrun) + skyrim(objrun), high
 bool __cdecl Script_GetCrimeKnownFunction(f3m_00528090::f3m_00528090::ParamInfo* paramInfo, void* scriptData,
@@ -13169,11 +13178,11 @@ bool __cdecl Script_GetCrimeKnownFunction(f3m_00528090::f3m_00528090::ParamInfo*
     unsigned int level = 0;
     f3m_00528090::f3m_00528090::TESObjectREFR* refA = 0;
     f3m_00528090::f3m_00528090::TESObjectREFR* refB = 0;
-    if (!f3m_00528090::f3m_00528090::FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj,
+    if (!f3m_00528090::f3m_00528090::Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj,
             scriptObj, eventList, &level, &refA, &refB))
         return false;
     if (f3m_00528090::f3m_00528090::DAT_0107c0a0.ProcessLists_IsCrimeinGlobalCrimeList(refB, refA,
-            (f3m_00528090::f3m_00528090::TESObjectREFR*)FUN_00c0050a((int)thisObj, 0, 0xf47aa8, 0xf47ac4, 0),
+            (f3m_00528090::f3m_00528090::TESObjectREFR*)__RTDynamicCast_2((int)thisObj, 0, 0xf47aa8, 0xf47ac4, 0),
             level, 0, -1))
         *result = 1.0;
     return true;
@@ -13183,10 +13192,10 @@ bool __cdecl Script_GetCrimeKnownFunction(f3m_00528090::f3m_00528090::ParamInfo*
 namespace f3m_0052c6b0 {
 namespace f3m_0052c6b0 {
 
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8,
     void* a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int* result);
 
-void __stdcall FUN_004a7c10(unsigned int value);
+void __stdcall BGSTalkingActivator_SetTempRef(unsigned int value);
 
 class Form52c6b0 {
 public:
@@ -13213,30 +13222,30 @@ bool __cdecl Script_SetTalkingActivatorActorFunction(unsigned int a1, unsigned i
     unsigned int a4, unsigned int a5, unsigned int a6, unsigned int unused, unsigned int a8)
 {
     unsigned int value = 0;
-    f3m_0052c6b0::FUN_00517950(a1, a2, a8, thisObj, a4, a5, a6, &value);
+    f3m_0052c6b0::Script_ParseParameters(a1, a2, a8, thisObj, a4, a5, a6, &value);
     if (thisObj && thisObj->baseForm->type == 0x16)
-        f3m_0052c6b0::FUN_004a7c10(value);
+        f3m_0052c6b0::BGSTalkingActivator_SetTempRef(value);
     return true;
 }
 }   // namespace f3m_0052c6b0
 
 // @f3 0x00525470
 namespace f3m_00525470 {
-struct Target525470 {void FUN_004d3340(bool);};
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Target525470**,int*);
+struct Target525470 {void TESObjectCELL_SetPublic(bool);};
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,Target525470**,int*);
 // pdb: Script::SetCellPublicFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
-bool __cdecl Script_SetCellPublicFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){Target525470* target=0;int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&target,&value))return false;if(target)target->FUN_004d3340(value>0);return true;}
+bool __cdecl Script_SetCellPublicFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){Target525470* target=0;int value=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,&target,&value))return false;if(target)target->TESObjectCELL_SetPublic(value>0);return true;}
 }   // namespace f3m_00525470
 
 // @f3 0x00525800
 namespace match525800 {
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
 bool Script_GetIsRaceConditionFunction(void*,void*,void*,void*);
 extern void* DAT_0107a104;
 // pdb: Script::GetPCIsRace | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
 bool Script_GetPCIsRace(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7,void* a8){
  void* value=0;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value))return false;
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&value))return false;
  return Script_GetIsRaceConditionFunction(DAT_0107a104,value,0,a7);
 }
 }
@@ -13244,9 +13253,9 @@ bool Script_GetPCIsRace(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,vo
 // @f3 0x00529760
 namespace f3m_00529760 {
 struct Target529760 {void FUN_005512f0(unsigned,bool);};
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Target529760**,int*);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,Target529760**,int*);
 // pdb: Script::SetPCFactionAttackFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
-bool __cdecl Script_SetPCFactionAttackFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){Target529760* target=0;int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&target,&value))return false;if(value)target->FUN_005512f0(32,true);else target->FUN_005512f0(32,false);return true;}
+bool __cdecl Script_SetPCFactionAttackFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){Target529760* target=0;int value=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,&target,&value))return false;if(value)target->FUN_005512f0(32,true);else target->FUN_005512f0(32,false);return true;}
 }   // namespace f3m_00529760
 
 // @f3 0x00527d80
@@ -13258,8 +13267,8 @@ bool __cdecl Script_GetWeaponAnimTypeFunction(void*,void*,void* reference,void*,
 
 // @f3 0x00528ea0
 namespace f3m_00528ea0 {
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void*,int*);
-struct ExtractedFlags {void FUN_0044f750(unsigned,bool,bool);};
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void*,int*);
+struct ExtractedFlags {void TESActorBaseData_SetFlagBit(unsigned,bool,bool);};
 struct ExtractedForm {unsigned unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28,unk2C;ExtractedFlags flags;};
 // pdb: Script::SetEssentialFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: Script::GetEquippedShoutFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
@@ -13267,8 +13276,8 @@ bool __cdecl FUN_00528ea0(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
  *result=0.0;
  ExtractedForm* form=0;
  int value=0;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&form,&value))return false;
- if(form)form->flags.FUN_0044f750(2,value>0,true);
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&form,&value))return false;
+ if(form)form->flags.TESActorBaseData_SetFlagBit(2,value>0,true);
  return true;
 }
 }   // namespace f3m_00528ea0
@@ -13276,12 +13285,12 @@ bool __cdecl FUN_00528ea0(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
 // @f3 0x00527da0
 namespace f3m_00527da0 {
 namespace match527da0 {
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
 bool Script_IsWeaponSkillTypeConditionFunction(void*,void*,void*,void*);
 // pdb: Script::IsWeaponSkillTypeFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool Script_IsWeaponSkillTypeFunction(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7,void* a8){
  void* value=0;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value))return false;
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&value))return false;
  if(a3)return Script_IsWeaponSkillTypeConditionFunction(a3,value,0,a7);return true;
 }
 }
@@ -13303,7 +13312,7 @@ public:
 
 bool __cdecl Script_GetStageDoneConditionFunction(::TESObjectREFR* thisObj, void* a, void* b, double* result);
 
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned* opcodeOffset,
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned* opcodeOffset,
     ::TESObjectREFR* thisObj, ::TESObjectREFR* containingObj, void* script, void* eventList, ...);
 
 // pdb: Script::GetStageDone | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -13313,7 +13322,7 @@ bool __cdecl Script_GetStageDone(void* paramInfo, void* scriptData, ::TESObjectR
 {
     void* a = 0;
     void* b = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &a, &b))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &a, &b))
         return false;
     return Script_GetStageDoneConditionFunction(thisObj, a, b, result);
 }
@@ -13323,13 +13332,13 @@ bool __cdecl Script_GetStageDone(void* paramInfo, void* scriptData, ::TESObjectR
 extern void* DAT_00dd8ff8[];
 namespace f3m_0053a2a0 {
 extern void (__stdcall* DAT_00dd9000)(void*);
-struct ArrayFreeHeap {void FUN_0086ba60(void*);};
-struct DeletingArray {void** table;void* data;unsigned size,capacity;DeletingArray* FUN_0053a2a0(unsigned);};
+struct ArrayFreeHeap {void MemoryManager_Deallocate(void*);};
+struct DeletingArray {void** table;void* data;unsigned size,capacity;DeletingArray* BSSimpleArray_ScalarDeletingDestructor_3(unsigned);};
 // pdb: BSSimpleArray<Tile::Value *,8>::`scalar deleting destructor' | Interface.obj | fnv360_0822_retail, vtable, medium
-DeletingArray* DeletingArray::FUN_0053a2a0(unsigned flags) {
+DeletingArray* DeletingArray::BSSimpleArray_ScalarDeletingDestructor_3(unsigned flags) {
  void* storage=data;table=DAT_00dd8ff8;
  if(storage) {DAT_00dd9000(storage);data=0;capacity=0;size=0;}
- if(flags&1)reinterpret_cast<ArrayFreeHeap*>(&DAT_01090a78)->FUN_0086ba60(this);
+ if(flags&1)reinterpret_cast<ArrayFreeHeap*>(&DAT_01090a78)->MemoryManager_Deallocate(this);
  return this;
 }
 
@@ -13337,25 +13346,25 @@ DeletingArray* DeletingArray::FUN_0053a2a0(unsigned flags) {
 
 // @f3 0x0052da70
 namespace f3m_0052da70 {
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
-bool __cdecl FUN_00513200(void*,void*,int,void*);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
+bool __cdecl Script_ExistsConditionFunction(void*,void*,int,void*);
 // pdb: Script::ExistsFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052da70(void* a1,void* a2,void* reference,void* a4,void* a5,void* a6,void* result,void* a8) {
+bool __cdecl Script_ExistsFunction(void* a1,void* a2,void* reference,void* a4,void* a5,void* a6,void* result,void* a8) {
  void* target=0;
- if(!FUN_00517950(a1,a2,a8,reference,a4,a5,a6,&target))return false;
- return FUN_00513200(reference,target,0,result);
+ if(!Script_ParseParameters(a1,a2,a8,reference,a4,a5,a6,&target))return false;
+ return Script_ExistsConditionFunction(reference,target,0,result);
 }
 }   // namespace f3m_0052da70
 
 // @f3 0x00522240
 namespace f3m_00522240 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_IsLimbGoneConditionFunction(void*,int,int,double*);
 // pdb: Script::IsLimbGoneFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
 bool __cdecl Script_IsLimbGoneFunction(int a1,int a2,void* object,int a4,int a5,int a6,double* result,int a8) {
  int value=0;
- if(!FUN_00517950(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,(int)object,a4,a5,a6,&value)) return false;
  return Script_IsLimbGoneConditionFunction(object,value,0,result);
 }
 }   // namespace f3m_00522240
@@ -13369,17 +13378,17 @@ public:
     bool FUN_00518430(unsigned int value, unsigned int mask);
 };
 
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8,
     unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6,
     RunResult** result);
 
 // pdb: Script::ActorOnEquipFunction | TESScriptFunctions.obj | tesv_win, objrun, medium
-bool __cdecl FUN_00526e30(unsigned int a1, unsigned int a2, unsigned int a3,
+bool __cdecl Script_ActorOnEquipFunction(unsigned int a1, unsigned int a2, unsigned int a3,
     unsigned int a4, unsigned int a5, unsigned int a6, double* result,
     unsigned int a8)
 {
     RunResult* value = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &value))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &value))
         return false;
     *result = 0.0;
     if (a3 && a6 && ((ScriptEventList*)a6)->FUN_00518430((unsigned int)value, 2))
@@ -13390,28 +13399,28 @@ bool __cdecl FUN_00526e30(unsigned int a1, unsigned int a2, unsigned int a3,
 
 // @f3 0x0052ff00
 namespace f3m_0052ff00 {
-bool __cdecl FUN_00517950(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*);
+bool __cdecl Script_ParseParameters(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*);
 bool __cdecl Script_IsInCritStageConditionFunction(unsigned int, unsigned int, unsigned int, unsigned int);
 // pdb: Script::IsInCritStageFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
-bool Script_IsInCritStageFunction(unsigned int a1,unsigned int a2,unsigned int a3,unsigned int a4,unsigned int a5,unsigned int a6,unsigned int a7,unsigned int a8) { unsigned int value=0; if (!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value)) return false; return Script_IsInCritStageConditionFunction(a3,value,0,a7); }
+bool Script_IsInCritStageFunction(unsigned int a1,unsigned int a2,unsigned int a3,unsigned int a4,unsigned int a5,unsigned int a6,unsigned int a7,unsigned int a8) { unsigned int value=0; if (!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&value)) return false; return Script_IsInCritStageConditionFunction(a3,value,0,a7); }
 }   // namespace f3m_0052ff00
 
 // @f3 0x00538320
 namespace f3m_00538320 {
 extern char DAT_00db3438[];struct Object5383{int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;int unk24;int unk28;int unk2C;int unk30;const char*name;__forceinline const char*Name(){const char*text=name;return text?text:DAT_00db3438;}};
-namespace Global5383{struct Manager{void FUN_00bd0030(const char*,unsigned,Object5383*);};extern Manager*DAT_011790c8;extern Object5383*DAT_01079048;}
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,Object5383**);
+namespace Global5383{struct Manager{void BSAudio_Precache_3(const char*,unsigned,Object5383*);};extern Manager*DAT_011790c8;extern Object5383*DAT_01079048;}
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,Object5383**);
 // pdb: Script::SetNoActivationSound | TESScriptFunctions.obj | fnv360_0822_retail, uconst, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00538320(int a1,int a2,int a3,int a4,int a5,int a6,int,int a8){Object5383*object=0;if(FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&object)&&object){Global5383::DAT_011790c8->FUN_00bd0030(object->Name(),0x20000121,object);Global5383::DAT_011790c8->FUN_00bd0030(object->Name(),0x20000121,object);Global5383::DAT_011790c8->FUN_00bd0030(object->Name(),0x20000121,object);Global5383::DAT_01079048=object;}return true;}
+bool __cdecl FUN_00538320(int a1,int a2,int a3,int a4,int a5,int a6,int,int a8){Object5383*object=0;if(Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&object)&&object){Global5383::DAT_011790c8->BSAudio_Precache_3(object->Name(),0x20000121,object);Global5383::DAT_011790c8->BSAudio_Precache_3(object->Name(),0x20000121,object);Global5383::DAT_011790c8->BSAudio_Precache_3(object->Name(),0x20000121,object);Global5383::DAT_01079048=object;}return true;}
 }   // namespace f3m_00538320
 
 // @f3 0x00529680
 namespace f3m_00529680 {
 struct ToggleTarget { void FUN_005512f0(unsigned int,bool); };
-bool __cdecl FUN_00517950(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,ToggleTarget**,unsigned int*);
+bool __cdecl Script_ParseParameters(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,ToggleTarget**,unsigned int*);
 // pdb: Script::SetPlayerEnemyofFactionFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
-bool Script_SetPlayerEnemyofFactionFunction(unsigned int a1,unsigned int a2,unsigned int a3,unsigned int a4,unsigned int a5,unsigned int a6,unsigned int unused,unsigned int a8) { ToggleTarget* obj=0; unsigned int enabled=0; if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&obj,&enabled)) return false; if(enabled) { obj->FUN_005512f0(16,true); return true; } obj->FUN_005512f0(16,false); return true; }
+bool Script_SetPlayerEnemyofFactionFunction(unsigned int a1,unsigned int a2,unsigned int a3,unsigned int a4,unsigned int a5,unsigned int a6,unsigned int unused,unsigned int a8) { ToggleTarget* obj=0; unsigned int enabled=0; if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&obj,&enabled)) return false; if(enabled) { obj->FUN_005512f0(16,true); return true; } obj->FUN_005512f0(16,false); return true; }
 }   // namespace f3m_00529680
 
 // @f3 0x0052bb90
@@ -13439,7 +13448,7 @@ struct FUN_0052bb90_Ref {
     void TESForm_SetIgnoreFriendlyHits(bool b);
 };
 
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned* opcodeOffset,
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned* opcodeOffset,
     FUN_0052bb90_Ref* thisObj, FUN_0052bb90_Ref* containingObj, void* script, void* eventList, ...);
 
 // pdb: Script::SetIgnoreFriendlyHitsFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun_prop, low
@@ -13449,7 +13458,7 @@ bool __cdecl FUN_0052bb90(void* paramInfo, void* scriptData, FUN_0052bb90_Ref* t
     unsigned* opcodeOffset)
 {
     int value = -1;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &value))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &value))
         return false;
     if (value != -1) {
         thisObj->TESForm_SetIgnoreFriendlyHits(value != 0);
@@ -13460,6 +13469,7 @@ bool __cdecl FUN_0052bb90(void* paramInfo, void* scriptData, FUN_0052bb90_Ref* t
 }   // namespace f3m_0052bb90
 
 // @f3 0x0052de40
+// name: medium confidence, the symbol link and a separate reading agree
 extern char const DAT_00db3ab4[];
 namespace f3m_0052de40 {
 namespace task0265 {
@@ -13467,7 +13477,7 @@ class ScriptParameter;
 class TESObjectREFR;
 class Script;
 class ScriptLocals;
-bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
 
 class FalloutRadio
 {
@@ -13476,13 +13486,13 @@ public:
 };
 
 int __cdecl FUN_00c009eb(const char*, const char*);
-void __cdecl FUN_006c3a40(void*, bool);
+void __cdecl FalloutRadio_TunePipboyToStation(void*, bool);
 
 
 // @fnv 0x005d7fb0
 // pdb: Script::PipboyRadio | TESScriptFunctions.obj | fnv360_0822_retail, ustr, low, conflict (skyrim: hkbVariableBindingSet::addBinding)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052de40(
+bool __cdecl Script_PipboyRadio(
     const ScriptParameter* apParameters,
     const char* apCompiledParams,
     TESObjectREFR* apRefObject,
@@ -13497,7 +13507,7 @@ bool __cdecl FUN_0052de40(
     bool bfastOn;
     TESObjectREFR* pReferenceArgument = 0;
 
-    if (!FUN_00517950(
+    if (!Script_ParseParameters(
             apParameters,
             apCompiledParams,
             &auiOffset,
@@ -13519,7 +13529,7 @@ bool __cdecl FUN_0052de40(
         FUN_00c009eb(input, DAT_00db3ab4) == 0)
     {
         FalloutRadio::FUN_006c0d10(true);
-        FUN_006c3a40(pReferenceArgument, true);
+        FalloutRadio_TunePipboyToStation(pReferenceArgument, true);
     }
     else if (bfastOff ||
              FUN_00c009eb(input, "disable") == 0 ||
@@ -13529,7 +13539,7 @@ bool __cdecl FUN_0052de40(
     }
     else if (FUN_00c009eb(input, "tune") == 0)
     {
-        FUN_006c3a40(pReferenceArgument, true);
+        FalloutRadio_TunePipboyToStation(pReferenceArgument, true);
     }
 
     return true;
@@ -13538,19 +13548,20 @@ bool __cdecl FUN_0052de40(
 }   // namespace f3m_0052de40
 
 // @f3 0x00527870
+// name: medium confidence, the symbol link and a separate reading agree
 namespace task0289 {
 
 struct RunResult;
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8,
     unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6,
     unsigned int* r1, unsigned int* r2, unsigned int* r3, unsigned int* r4,
     unsigned int* r5, unsigned int* r6, unsigned int* r7);
-struct PlayerControls { void FUN_00784160(bool enabled, unsigned int flags); };
+struct PlayerControls { void PlayerCharacter_SetControlsDisabled_2(bool enabled, unsigned int flags); };
 extern PlayerControls* DAT_0107a104;
 
 // pdb: Script::EnablePlayerControlsFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00527870(unsigned int param_1, unsigned int param_2, unsigned int param_3,
+bool __cdecl Script_EnablePlayerControlsFunction(unsigned int param_1, unsigned int param_2, unsigned int param_3,
                          unsigned int param_4, unsigned int param_5, unsigned int param_6,
                          unsigned int param_7, unsigned int param_8)
 {
@@ -13563,7 +13574,7 @@ bool __cdecl FUN_00527870(unsigned int param_1, unsigned int param_2, unsigned i
     unsigned int r6 = 1;
     unsigned int r7 = 1;
 
-    if (!FUN_00517950(param_1, param_2, param_8, param_3, param_4, param_5, param_6,
+    if (!Script_ParseParameters(param_1, param_2, param_8, param_3, param_4, param_5, param_6,
                       &r1, &r2, &r3, &r4, &r5, &r6, &r7)) {
         return false;
     }
@@ -13576,7 +13587,7 @@ bool __cdecl FUN_00527870(unsigned int param_1, unsigned int param_2, unsigned i
     if (r6) zeroVal |= 0x20;
     if (r7) zeroVal |= 0x40;
 
-    DAT_0107a104->FUN_00784160(false, zeroVal);
+    DAT_0107a104->PlayerCharacter_SetControlsDisabled_2(false, zeroVal);
     return true;
 }
 
@@ -13584,18 +13595,19 @@ bool __cdecl FUN_00527870(unsigned int param_1, unsigned int param_2, unsigned i
 
 // @f3 0x0052fd70
 namespace f3m_0052fd70 {
-bool __cdecl FUN_00517950(int a1, int a2, int a8, int a3, int a4, int a5, int a6, int* out);
+bool __cdecl Script_ParseParameters(int a1, int a2, int a8, int a3, int a4, int a5, int a6, int* out);
 bool __cdecl Script_GetVATSLeftTargetVisibleConditionFunction(int a3, int v, int z, int a7);
 // pdb: Script::GetVATSLeftTargetVisibleFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetVATSLeftTargetVisibleFunction(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
 {
     int v = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &v)) return false;
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &v)) return false;
     return Script_GetVATSLeftTargetVisibleConditionFunction(a3, v, 0, a7);
 }
 }   // namespace f3m_0052fd70
 
 // @f3 0x00524a10
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" float DAT_00dd6a24;
 namespace f3m_00524a10 {
 struct ActorValueView
@@ -13690,12 +13702,12 @@ virtual void v61();
 virtual void v62();
 virtual void v63();
 virtual bool IsActor();
-void FUN_006f6120(int,float);
+void Actor_RestoreActorValue(int,float);
 };
 // @fnv 0x005c6b60
 // pdb: Script::ResetHealthFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00524a10(void*, void*, ActorRepair* actor)
+bool __cdecl Script_ResetHealthFunction(void*, void*, ActorRepair* actor)
 
 {
 
@@ -13713,21 +13725,21 @@ bool __cdecl FUN_00524a10(void*, void*, ActorRepair* actor)
 
         differenceVal = base - current;
 
-        localActor2->FUN_006f6120(16, differenceVal);
+        localActor2->Actor_RestoreActorValue(16, differenceVal);
 
-        localActor2->FUN_006f6120(29, DAT_00dd6a24);
+        localActor2->Actor_RestoreActorValue(29, DAT_00dd6a24);
 
-        localActor2->FUN_006f6120(30, DAT_00dd6a24);
+        localActor2->Actor_RestoreActorValue(30, DAT_00dd6a24);
 
-        localActor2->FUN_006f6120(27, DAT_00dd6a24);
+        localActor2->Actor_RestoreActorValue(27, DAT_00dd6a24);
 
-        localActor2->FUN_006f6120(28, DAT_00dd6a24);
+        localActor2->Actor_RestoreActorValue(28, DAT_00dd6a24);
 
-        localActor2->FUN_006f6120(25, DAT_00dd6a24);
+        localActor2->Actor_RestoreActorValue(25, DAT_00dd6a24);
 
-        localActor2->FUN_006f6120(26, DAT_00dd6a24);
+        localActor2->Actor_RestoreActorValue(26, DAT_00dd6a24);
 
-        localActor2->FUN_006f6120(31, DAT_00dd6a24);
+        localActor2->Actor_RestoreActorValue(31, DAT_00dd6a24);
 
     }
 
@@ -13743,12 +13755,12 @@ class ScriptParameter;
 class TESObjectREFR;
 class Script;
 class ScriptLocals;
-bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
 
 class BGSSaveLoadManager
 {
 public:
-    bool FUN_006d5750(char const*, int, bool, bool);
+    bool BGSSaveLoadManager_LoadGame(char const*, int, bool, bool);
 };
 
 extern void* DAT_010799fc;
@@ -13768,13 +13780,13 @@ bool FUN_00524160(const ScriptParameter* apParameters,
     int iflag = 0;
     char pfilename[512];
 
-    if (!FUN_00517950(apParameters, apCompiledParams, &auiOffset,
+    if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset,
                      apRefObject, apContainer, apScript, apScriptLocals,
                      pfilename, &iflag))
         return false;
 
     static_cast<BGSSaveLoadManager*>(DAT_010799fc)->
-        FUN_006d5750(pfilename, -1, iflag != 0, true);
+        BGSSaveLoadManager_LoadGame(pfilename, -1, iflag != 0, true);
 
     return true;
 }
@@ -13786,7 +13798,7 @@ namespace fo3_525e50 {
 class ScriptParameter; class TESObjectREFR; class Script; class ScriptLocals;
 namespace _FightReaction { enum Type { Neutral=0, Enemy=1 }; }
 class TESFaction { public: void FUN_005513c0(TESFaction*,_FightReaction::Type); };
-bool __cdecl FUN_00517950(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
 // @fnv 0x005c81f0
 // pdb: Script::SetEnemyFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun_open), high
 bool Script_SetEnemyFunction(const ScriptParameter* pParams, const char* pScriptData, TESObjectREFR* pThisObject, TESObjectREFR* pContainer, Script* pScript, ScriptLocals* pLocals, double& result, unsigned int& opcodeOffset)
@@ -13795,7 +13807,7 @@ bool Script_SetEnemyFunction(const ScriptParameter* pParams, const char* pScript
     TESFaction* pFaction = 0;
     TESFaction* pAlly = 0;
     TESFaction* pFriend = 0;
-    if (!FUN_00517950(pParams, pScriptData, &opcodeOffset, pThisObject, pContainer, pScript, pLocals, &pEnemy, &pFaction, &pAlly, &pFriend))
+    if (!Script_ParseParameters(pParams, pScriptData, &opcodeOffset, pThisObject, pContainer, pScript, pLocals, &pEnemy, &pFaction, &pAlly, &pFriend))
         return false;
     result = 0.0;
     if (pFaction && pEnemy)
@@ -13879,7 +13891,7 @@ virtual void v037();
 virtual void v038();
 virtual void v039();
 };
-bool __cdecl FUN_00517950(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
 template<int N>
 struct FUN_005d54a0_VTableChain;
 
@@ -13954,7 +13966,7 @@ struct FUN_005d54a0_VTableChain<221> : FUN_005d54a0_VTableChain<220>
 // @fnv 0x005d54a0
 // pdb: Script::SetDispositionFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052cc00(const ScriptParameter* scriptParameter,
+bool Script_SetDispositionFunction(const ScriptParameter* scriptParameter,
                  const char* scriptName,
                  TESObjectREFR* object,
                  TESObjectREFR* reference,
@@ -13971,7 +13983,7 @@ bool FUN_0052cc00(const ScriptParameter* scriptParameter,
     TESObjectREFR* uiCurrentDisposition = 0;
     int pTarget = 0;
 
-    if (!FUN_00517950(scriptParameter, scriptName, &flags, object, reference,
+    if (!Script_ParseParameters(scriptParameter, scriptName, &flags, object, reference,
                      script, scriptLocals, &uiCurrentDisposition, &pTarget))
         return false;
 
@@ -13995,8 +14007,8 @@ bool FUN_0052cc00(const ScriptParameter* scriptParameter,
 namespace f3m_00526140 {
 class TESObjectREFR { public: virtual ~TESObjectREFR(); };
 class ScriptParameter; class Script; class ScriptLocals;
-bool __cdecl FUN_00517950(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
-bool __cdecl FUN_00510960(TESObjectREFR*,void*,int,double&);
+bool __cdecl Script_ParseParameters(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
+bool __cdecl Script_GetDispositionConditionFunction(TESObjectREFR*,void*,int,double&);
 struct ActorVirtualAccess_005c8510 {
 virtual void V0();
 virtual void V1();
@@ -14278,14 +14290,14 @@ virtual void SetValue(void*,float); };
 // @fnv 0x005c8510
 // pdb: Script::ModDisposition | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00526140(const ScriptParameter* paramInfo, const char* scriptData, TESObjectREFR* ref, TESObjectREFR* container, Script* script, ScriptLocals* locals, double& result, unsigned int& opcodeOffset) {
+bool __cdecl Script_ModDisposition(const ScriptParameter* paramInfo, const char* scriptData, TESObjectREFR* ref, TESObjectREFR* container, Script* script, ScriptLocals* locals, double& result, unsigned int& opcodeOffset) {
     void* target = 0;
     int count = 0;
-    if (!FUN_00517950(paramInfo, scriptData, &opcodeOffset, ref, container, script, locals, &target, &count)) return false;
+    if (!Script_ParseParameters(paramInfo, scriptData, &opcodeOffset, ref, container, script, locals, &target, &count)) return false;
     Actor* actor = dynamic_cast<Actor*>(ref);
     if (actor && target) {
         reinterpret_cast<ActorVirtualAccess_005c8510*>(actor)->SetValue(target, (float)count);
-        return FUN_00510960(ref, target, 0, result);
+        return Script_GetDispositionConditionFunction(ref, target, 0, result);
     }
     return false;
 }
@@ -14294,17 +14306,17 @@ bool __cdecl FUN_00526140(const ScriptParameter* paramInfo, const char* scriptDa
 // @f3 0x0052d360
 namespace f3m_0052d360 {
 // Service near miss corrected using FNV recovery:7039.
-extern bool __cdecl FUN_00517950(int, int, int, int, int, int, int, int*, int*);
+extern bool __cdecl Script_ParseParameters(int, int, int, int, int, int, int, int*, int*);
 extern void __cdecl FUN_0061a0a0(int, int, unsigned char, unsigned char);
 
 // pdb: Script::SetTagSkills | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052d360(int a, int b, int c, int d, int e, int f, int g, int h)
+bool Script_SetTagSkills(int a, int b, int c, int d, int e, int f, int g, int h)
 {
     bool result = true;
     int value = 0;
     int mode = result;
-    if (!FUN_00517950(a, b, h, c, d, e, f, &value, &mode)) {
+    if (!Script_ParseParameters(a, b, h, c, d, e, f, &value, &mode)) {
         result = false;
     } else {
         FUN_0061a0a0(result, value, 0, mode == result);
@@ -14317,19 +14329,19 @@ bool FUN_0052d360(int a, int b, int c, int d, int e, int f, int g, int h)
 namespace f3m_0052d160 {
 // Service near miss corrected using FNV recovery:7270.
 namespace match52d160 {
-bool FUN_00517950(void*, void*, void*, void*, void*, void*, void*, int*, int*, int*);
+bool Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, int*, int*, int*);
 void FUN_0061a0a0(int, int, int, bool);
 
 // pdb: Script::ShowCharGenMenu | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052d160(void* a1, void* a2, void* a3, void* a4,
+bool Script_ShowCharGenMenu(void* a1, void* a2, void* a3, void* a4,
                   void* a5, void* a6, void* a7, void* a8)
 {
     bool result = true;
     int first = 0;
     int unused = 0;
     int second = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &first, &unused, &second)) {
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &first, &unused, &second)) {
         result = false;
     } else if (first > 0) {
         FUN_0061a0a0(0, first, 0, true);
@@ -14348,7 +14360,7 @@ class ScriptParameter;
 class TESObjectREFR;
 class Script;
 class ScriptLocals;
-bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
 void __cdecl FUN_0061a0a0(int, int, unsigned char, unsigned char);
 // @fnv 0x005d7150
 // pdb: Script::ShowCharGenMenuModValues | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -14359,7 +14371,7 @@ bool FUN_0052d200(const ScriptParameter* apParameters, const char* apCompiledPar
     int iAmount = 0;
     int iType = 0;
     int iChallenge = 0;
-    if (!FUN_00517950(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iAmount, &iType, &iChallenge))
+    if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iAmount, &iType, &iChallenge))
     {
         bResult = false;
     }
@@ -14385,7 +14397,7 @@ class ScriptParameter;
 class TESObjectREFR;
 class Script;
 class ScriptLocals;
-bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
 bool __cdecl Script_IsLastPlayedIdleConditionFunction(TESObjectREFR*, void*, void*, double&);
 // pdb: Script::IsLastPlayedIdleFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool Script_IsLastPlayedIdleFunction(const ScriptParameter* parameters,
@@ -14395,7 +14407,7 @@ bool Script_IsLastPlayedIdleFunction(const ScriptParameter* parameters,
                                         unsigned int& opcodeOffset)
 {
     unsigned int formID = 0;
-    if (!FUN_00517950(parameters, scriptData, &opcodeOffset, thisObject, container,
+    if (!Script_ParseParameters(parameters, scriptData, &opcodeOffset, thisObject, container,
                      script, locals, &formID))
         return false;
     if (thisObject && formID)
@@ -14412,7 +14424,7 @@ bool Script_IsLastPlayedIdleFunction(const ScriptParameter* parameters,
 namespace f3m_0052fb20 {
 namespace fo3_52fb20 {
 class ScriptParameter; class TESObjectREFR; class Script; class ScriptLocals;
-bool __cdecl FUN_00517950(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
 bool __cdecl Script_IsCombatTargetConditionFunction(TESObjectREFR*,void*,void*,double&);
 // @fnv 0x005c7010
 // pdb: Script::IsCombatTargetFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -14422,7 +14434,7 @@ bool Script_IsCombatTargetFunction(const ScriptParameter* parameters, const char
                                unsigned int& opcodeOffset)
 {
     unsigned int formID = 0;
-    if (!FUN_00517950(parameters, scriptData, &opcodeOffset, thisObject, container,
+    if (!Script_ParseParameters(parameters, scriptData, &opcodeOffset, thisObject, container,
                      script, locals, &formID))
         return false;
     return Script_IsCombatTargetConditionFunction(thisObject,
@@ -14434,17 +14446,17 @@ bool Script_IsCombatTargetFunction(const ScriptParameter* parameters, const char
 
 // @f3 0x0052d300
 namespace f3m_0052d300 {
-bool FUN_00517950(void* paramInfo, void* scriptData, void* opcodeOffset, void* thisObj,
+bool Script_ParseParameters(void* paramInfo, void* scriptData, void* opcodeOffset, void* thisObj,
                   void* containingObj, void* script, void* eventList, void* out);
 void FUN_0061a0a0(int a, void* form, int b, int c);
 
 // pdb: Script::AddSPECIALPoints | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052d300(void* paramInfo, void* scriptData, void* thisObj, void* containingObj,
+bool Script_AddSPECIALPoints(void* paramInfo, void* scriptData, void* thisObj, void* containingObj,
                   void* script, void* eventList, double* result, void* opcodeOffset) {
     bool ok = true;
     void* form = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script,
                       eventList, &form)) {
         ok = false;
     } else {
@@ -14461,7 +14473,7 @@ class ScriptParameter;
 class TESObjectREFR;
 class Script;
 class ScriptLocals;
-bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned int&, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int&, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
 bool __cdecl Script_GetCrimeConditionFunction(TESObjectREFR*, unsigned int, unsigned int, double&);
 // @fnv 0x005cc2f0
 // pdb: Script::GetCrimeFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -14475,7 +14487,7 @@ bool __cdecl Script_GetCrimeFunction(const ScriptParameter* parameters, const ch
     unsigned int lastIndex;
     lastIndex = 0xFFFFFFFF;
     firstIndex = 0;
-    if (!FUN_00517950(parameters, scriptData, opcodeOffset,
+    if (!Script_ParseParameters(parameters, scriptData, opcodeOffset,
         reference, container, script, locals, &firstIndex, &lastIndex))
         return false;
     if (reference)
@@ -14491,7 +14503,7 @@ namespace f3m_00529800 {
 namespace DestroyedCondition0315 {
 class ScriptParameter; class Script; class ScriptLocals;
 class TESObjectREFR { public: void TESForm_SetDestroyed(bool); };
-bool __cdecl FUN_00517950(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
 // @fnv 0x005ce2f0
 // pdb: Script::SetDestroyedFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun + skyrim(objrun), high
 bool Script_SetDestroyedFunction(const ScriptParameter* parameters, const char* scriptData,
@@ -14499,7 +14511,7 @@ bool Script_SetDestroyedFunction(const ScriptParameter* parameters, const char* 
     ScriptLocals* locals, double& result, unsigned int& opcodeOffset)
 {
     int destroyed = 0;
-    if (!FUN_00517950(parameters, scriptData, &opcodeOffset, thisObject, container,
+    if (!Script_ParseParameters(parameters, scriptData, &opcodeOffset, thisObject, container,
                      script, locals, &destroyed))
         return false;
     if (thisObject) {
@@ -14517,7 +14529,7 @@ bool Script_SetDestroyedFunction(const ScriptParameter* parameters, const char* 
 // @f3 0x0052d2a0
 namespace f3m_0052d2a0 {
 namespace ScriptAction0324 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 void __cdecl FUN_0061a0a0(int,int,int,int);
 // @fnv 0x005d73d0
 // pdb: Script::SetSPECIALPoints | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -14526,7 +14538,7 @@ bool __cdecl FUN_0052d2a0(int a1, int a2, int a3, int a4, int a5, int a6, int a7
 {
     bool success = true;
     int result = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &result)) {
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result)) {
         success = false;
     } else {
         FUN_0061a0a0(0, result, 0, 1);
@@ -14540,7 +14552,7 @@ bool __cdecl FUN_0052d2a0(int a1, int a2, int a3, int a4, int a5, int a6, int a7
 // @f3 0x0052d3e0
 namespace f3m_0052d3e0 {
 namespace ScriptAction0325 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*);
 void __cdecl FUN_0061a0a0(int,int,int,int);
 // @fnv 0x005d73d0
 // pdb: Script::AddTagSkills | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -14549,7 +14561,7 @@ bool __cdecl FUN_0052d3e0(int a1, int a2, int a3, int a4, int a5, int a6, int a7
 {
     bool success = true;
     int result = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &result)) {
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result)) {
         success = false;
     } else {
         FUN_0061a0a0(1, result, 1, 1);
@@ -14567,7 +14579,7 @@ class ScriptParameter;
 class TESObjectREFR;
 class Script;
 class ScriptLocals;
-bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
 bool __cdecl Script_GetEquippedConditionFunction(TESObjectREFR*, void*, void*, double&);
 // pdb: Script::GetEquippedFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetEquippedFunction(const ScriptParameter* parameters, const char* scriptData,
@@ -14575,7 +14587,7 @@ bool __cdecl Script_GetEquippedFunction(const ScriptParameter* parameters, const
     ScriptLocals* locals, double& result, unsigned int& opcodeOffset)
 {
     unsigned int formID = 0;
-    if (!FUN_00517950(parameters, scriptData, &opcodeOffset, thisObject,
+    if (!Script_ParseParameters(parameters, scriptData, &opcodeOffset, thisObject,
         container, script, locals, &formID))
         return false;
     return Script_GetEquippedConditionFunction(thisObject, reinterpret_cast<void*>(formID), 0, result);
@@ -14584,6 +14596,7 @@ bool __cdecl Script_GetEquippedFunction(const ScriptParameter* parameters, const
 }   // namespace f3m_00524bd0
 
 // @f3 0x00530600
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_0106642c;
 extern const char DAT_00dd7610[];
 namespace f3m_00530600 {
@@ -14592,16 +14605,16 @@ class ScriptParameter;
 class TESObjectREFR;
 class Script;
 class ScriptLocals;
-bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
 void __cdecl FUN_006195d0(const char*, ...);
 // pdb: Script::SetTaskThreadSleepFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, low, conflict (F3 string "BSTaskThread::sPauseSleepValue set to %d ms")
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00530600(const ScriptParameter* parameters, const char* scriptData,
+bool __cdecl Script_SetTaskThreadSleepFunction(const ScriptParameter* parameters, const char* scriptData,
     TESObjectREFR* thisObject, TESObjectREFR* container, Script* script,
     ScriptLocals* locals, double& result, unsigned int& opcodeOffset)
 {
     int value = 0;
-    if (!FUN_00517950(parameters, scriptData, &opcodeOffset, thisObject,
+    if (!Script_ParseParameters(parameters, scriptData, &opcodeOffset, thisObject,
         container, script, locals, &value))
         return false;
     DAT_0106642c = value;
@@ -14612,7 +14625,7 @@ bool __cdecl FUN_00530600(const ScriptParameter* parameters, const char* scriptD
 }   // namespace f3m_00530600
 
 // @f3 0x005311e0
-// 0x005311e0 - script command wrapper around FUN_00517950.
+// 0x005311e0 - script command wrapper around Script_ParseParameters.
 // Same shape as the matched siblings FUN_0052bb30 / Script_SetPCExpelledFunction, but this one
 // asks the opcode evaluator for a single float output and hands it to a sink
 // object (value at +0x58, a flag byte at +5).
@@ -14650,14 +14663,14 @@ public:
 
 extern GlobalRoot* DAT_0116ef9c;
 
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8,
     unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, float* result);
 
 bool __cdecl FUN_005311e0(unsigned int a1, unsigned int a2, unsigned int a3,
     unsigned int a4, unsigned int a5, unsigned int a6, unsigned int unused, unsigned int a8)
 {
     float value = 0.0f;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &value))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &value))
         return false;
     volatile float result = value;
     FloatSink* sink = DAT_0116ef9c->holder08->sink30;
@@ -14680,9 +14693,9 @@ void __cdecl FUN_00887da0(const char* fmt,...);
 }
 // pdb: Script::SetMinimalUseFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_005303a0(unsigned int a1,unsigned int a2,n530::Ref530* a3,unsigned int a4,n530::Named530* a5,unsigned int a6,unsigned int unused,unsigned int a8){
+bool Script_SetMinimalUseFunction(unsigned int a1,unsigned int a2,n530::Ref530* a3,unsigned int a4,n530::Named530* a5,unsigned int a6,unsigned int unused,unsigned int a8){
     RunResult* flag=0;
-    if(!FUN_00517950(a1,a2,a8,(unsigned int)a3,a4,(unsigned int)a5,a6,&flag))return false;
+    if(!Script_ParseParameters(a1,a2,a8,(unsigned int)a3,a4,(unsigned int)a5,a6,&flag))return false;
     if(a3&&a3->base&&a3->base->typeID==0x1c){
         a3->base->TESObjectDOOR_SetMinimalUse(flag!=0);
         n530::DAT_0107a104->PlayerCharacter_CheckForQuestTargetUpdate(n530::DAT_0107a104);
@@ -14819,8 +14832,8 @@ class TgtObj;
 TgtObj* __cdecl Tile_GetMenuByClass(int arg);
 class TgtObj {
 public:
-    TgtObj* FUN_00beab90();
-    void FUN_00638640();
+    TgtObj* Tile_GetMenu();
+    void ComputersMenu_DisplayPreviousTerminal();
 };
 
 // pdb: Script::ForceTerminalBackFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: `anonymous namespace'::ClearSayOnceFlagFunctor)
@@ -14829,9 +14842,9 @@ bool FUN_005302f0()
 {
     TgtObj* o = Tile_GetMenuByClass(0x421);
     if (o) {
-        TgtObj* p = o->FUN_00beab90();
+        TgtObj* p = o->Tile_GetMenu();
         if (p) {
-            p->FUN_00638640();
+            p->ComputersMenu_DisplayPreviousTerminal();
         }
     }
     return true;
@@ -14846,7 +14859,7 @@ class TESObjectREFR;
 class Script;
 class ScriptLocals;
 class TESForm;
-bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
 struct FUN_00408e30
 {
     void* vtable;
@@ -14854,7 +14867,7 @@ struct FUN_00408e30
     unsigned int unk08;
     FUN_00408e30();
     void FUN_004090f0(float);
-    static void* operator new(unsigned int size) { return ::DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned int size) { return ::DAT_01090a78.MemoryManager_Allocate(size); }
 };
 struct FileEntryList
 {
@@ -14862,7 +14875,7 @@ struct FileEntryList
 };
 // pdb: Script::AddItemToLeveledListFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_005307d0(const ScriptParameter* parameter, const char* functionName,
+bool Script_AddItemToLeveledListFunction(const ScriptParameter* parameter, const char* functionName,
     TESObjectREFR* reference, TESObjectREFR* reference2, Script* script,
     ScriptLocals* scriptLocals, double& result, unsigned int& resultCode)
 {
@@ -14872,7 +14885,7 @@ bool FUN_005307d0(const ScriptParameter* parameter, const char* functionName,
     unsigned int source = 0;
     float destination = 100.0f;
     result = 0.0;
-    if (!FUN_00517950(parameter, functionName, &resultCode, reference, reference2,
+    if (!Script_ParseParameters(parameter, functionName, &resultCode, reference, reference2,
             script, scriptLocals, &itemID, &textureID, &chance, &source, &destination))
         return false;
     if (itemID && textureID && source)
@@ -14892,13 +14905,13 @@ bool FUN_005307d0(const ScriptParameter* parameter, const char* functionName,
 namespace f3m_00530900 {
 void __cdecl FUN_00887da0(const char*,...);
 struct Form530900 {int unk00;unsigned char kind;void TESWaterForm_SetRemappedWaterForm(Form530900*);};
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,Form530900**,Form530900**);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,Form530900**,Form530900**);
 // pdb: Script::RemapWaterTypeFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00530900(int a1,int a2,int a3,int a4,int a5,int a6,double* out,int a8) {
+bool __cdecl Script_RemapWaterTypeFunction(int a1,int a2,int a3,int a4,int a5,int a6,double* out,int a8) {
  *out=0.0;
  Form530900* forms[2];forms[0]=0;forms[1]=0;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&forms[0],&forms[1])) return false;
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&forms[0],&forms[1])) return false;
  Form530900* water=*(Form530900* volatile*)&forms[0];
  if(!water || water->kind!=0x4e) {FUN_00887da0("Invalid water type for water to be remapped.");forms[0]=water=0;}
  if(!forms[1] || forms[1]->kind!=0x4e) {FUN_00887da0("Invalid water type for water to remap to.");forms[1]=0;}
@@ -14914,7 +14927,7 @@ struct Vec3i { int x, y, z; };
 
 class Globals {
 public:
-    void FUN_00727160(bool flag, Vec3i v, float x, float y);
+    void BSMultiBoundSphere_MakeDebugGeom(bool flag, Vec3i v, float x, float y);
     int unk000;
     int unk004;
     int unk008;
@@ -15045,19 +15058,19 @@ public:
 extern Globals* DAT_0116efb8;
 static bool DAT_01071d1a;
 
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8, unsigned int a3,
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8, unsigned int a3,
     unsigned int a4, unsigned int a5, unsigned int a6, float* f1, float* f2);
 
 // pdb: Script::ToggleTestLight | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00520940(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4,
+bool __cdecl Script_ToggleTestLight(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4,
     unsigned int a5, unsigned int a6, unsigned int unused, unsigned int a8)
 {
     float f1 = -1.0f;
     float f2 = -1.0f;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &f1, &f2))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &f1, &f2))
         return false;
-    DAT_0116efb8->FUN_00727160(DAT_01071d1a = (f1 <= 0.0f && f2 <= 0.0f) ? !DAT_01071d1a : true,
+    DAT_0116efb8->BSMultiBoundSphere_MakeDebugGeom(DAT_01071d1a = (f1 <= 0.0f && f2 <= 0.0f) ? !DAT_01071d1a : true,
         DAT_0116efb8->unk1F0, f1, f2);
     return true;
 }
@@ -15066,7 +15079,7 @@ bool __cdecl FUN_00520940(unsigned int a1, unsigned int a2, unsigned int a3, uns
 
 // @f3 0x0053d430
 namespace f3m_0053d430 {
-struct QHeap { void FUN_0086ba60(void* p); };
+struct QHeap { void MemoryManager_Deallocate(void* p); };
 extern QHeap DAT_01090a78;
 
 struct QString {
@@ -15077,22 +15090,22 @@ struct QString {
     ~QString()
     {
         if (data)
-            DAT_01090a78.FUN_0086ba60(data);
+            DAT_01090a78.MemoryManager_Deallocate(data);
     }
 };
 
-bool __cdecl FUN_00517950(void* a1, void* a2, unsigned int* a8, void* a3, void* a4,
+bool __cdecl Script_ParseParameters(void* a1, void* a2, unsigned int* a8, void* a3, void* a4,
     void* a5, void* a6, ...);
 bool __cdecl FUN_0053a370(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6,
     unsigned int a7, unsigned int* a8, char* text, QString* out);
 
 // pdb: Script::ShowWarningFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0053d430(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6,
+bool __cdecl Script_ShowWarningFunction(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6,
     unsigned int a7, unsigned int* a8)
 {
     char text[512];
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, text))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, text))
         return false;
     QString str;
     if (!FUN_0053a370(a1, a2, a3, a4, a5, a6, a7, a8, text, &str))
@@ -15105,7 +15118,7 @@ bool __cdecl FUN_0053d430(void* a1, void* a2, void* a3, void* a4, void* a5, void
 #include <stdio.h>
 #include <stdarg.h>
 namespace f3m_0053bb40 {
-struct QHeap { void FUN_0086ba60(void* memory); };
+struct QHeap { void MemoryManager_Deallocate(void* memory); };
 extern QHeap DAT_01090a78;
 extern float DAT_0116f270;
 extern float DAT_0116f274;
@@ -15116,7 +15129,7 @@ struct QStr {
     unsigned short sMaxLen;
     QStr() : pString(0), sLen(0), sMaxLen(0) {}
     QStr(const char* text) : pString(0), sLen(0), sMaxLen(0) { Set(text, 0); }
-    ~QStr() { if (pString) DAT_01090a78.FUN_0086ba60(pString); }
+    ~QStr() { if (pString) DAT_01090a78.MemoryManager_Deallocate(pString); }
     __declspec(noinline) bool Set(const char* text, unsigned int len) { pString = (char*)text; sLen = (unsigned short)len; return true; }
 };
 
@@ -15129,46 +15142,46 @@ __declspec(noinline) void __cdecl FUN_00403a00(QStr* str, const char* format, ..
     va_end(args);
     str->Set(buffer, 0);
 }
-__declspec(noinline) void __cdecl FUN_0061ce40(QStr text) {}
-bool __cdecl FUN_00517950(void* a1, void* a2, void* a8, void* a3, void* a4, void* a5, void* a6, ...);
+__declspec(noinline) void __cdecl Interface_PrintLine(QStr text) {}
+bool __cdecl Script_ParseParameters(void* a1, void* a2, void* a8, void* a3, void* a4, void* a5, void* a6, ...);
 
 // pdb: Script::SetTreeMipmapBias | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool __cdecl Script_SetTreeMipmapBias(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8)
 {
     float local = DAT_0116f270;
     float lod = DAT_0116f274;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &lod, &local))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &lod, &local))
         return false;
     float oldLocal = DAT_0116f270;
     float oldLod = DAT_0116f274;
     QStr str;
     FUN_00403a00(&str, "Old values:   [ Local Trees: %f | LOD Trees: %f ]", oldLod, oldLocal);
-    FUN_0061ce40(str.pString);
+    Interface_PrintLine(str.pString);
     DAT_0116f270 = local;
     DAT_0116f274 = lod;
     FUN_00403a00(&str, "New values:   [ Local Trees: %f | LOD Trees: %f ]", DAT_0116f274, DAT_0116f270);
-    FUN_0061ce40(str.pString);
+    Interface_PrintLine(str.pString);
     return true;
 }
 }
 
 // @f3 0x0052ea90
 namespace f3m_0052ea90 {
-bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, ...);
-struct Q54d4a0 { void FUN_0054d4a0(); };
+bool __cdecl Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, ...);
+struct Q54d4a0 { void TESClass_SetTagSkill(); };
 struct QPlayer { Q54d4a0* Actor_GetClass(unsigned int, unsigned int); };
 extern QPlayer* DAT_0107a104;
 
 // pdb: Script::SetPlayerTagSkillFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052ea90(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* scriptObj, void* eventList, double* result, unsigned int* opcodeOffsetPtr)
+bool __cdecl Script_SetPlayerTagSkillFunction(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* scriptObj, void* eventList, double* result, unsigned int* opcodeOffsetPtr)
 {
     unsigned int a = 0xffffffff;
     unsigned int b = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &a, &b))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &a, &b))
         return false;
     if (a >= 0x20 && a <= 0x2d && b <= 3)
-        DAT_0107a104->Actor_GetClass(b, a)->FUN_0054d4a0();
+        DAT_0107a104->Actor_GetClass(b, a)->TESClass_SetTagSkill();
     return true;
 }
 }
@@ -15176,19 +15189,19 @@ bool __cdecl FUN_0052ea90(void* paramInfo, void* scriptData, void* thisObj, void
 // @f3 0x005215a0
 namespace q5215 {
 struct ParamInfo; class ScriptEventList; class TESObjectREFR; struct Script;
-struct Player { void FUN_00783100(const char*, int); };
+struct Player { void PlayerCharacter_CenterOnCell(const char*, int); };
 extern Player* DAT_0107a104;
-bool __cdecl FUN_00517950(ParamInfo*, void*, unsigned*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptEventList*, ...);
+bool __cdecl Script_ParseParameters(ParamInfo*, void*, unsigned*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptEventList*, ...);
 void __cdecl FUN_00619660();
 // pdb: Script::CenterOnCellFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005215a0(ParamInfo* a1, void* a2, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptEventList* a6, double* result, unsigned* a8)
+bool __cdecl Script_CenterOnCellFunction(ParamInfo* a1, void* a2, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptEventList* a6, double* result, unsigned* a8)
 {
     char text[512];
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, text))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, text))
         return false;
     FUN_00619660();
-    DAT_0107a104->FUN_00783100(text, 0);
+    DAT_0107a104->PlayerCharacter_CenterOnCell(text, 0);
     return true;
 }
 }
@@ -15196,22 +15209,22 @@ bool __cdecl FUN_005215a0(ParamInfo* a1, void* a2, TESObjectREFR* a3, TESObjectR
 // @f3 0x0052f2b0
 namespace f3m_52f2b0 {
 struct Ref52F2 {};
-struct Item52F2 {int unk00;unsigned char type;void FUN_004be1a0(Ref52F2*);};
+struct Item52F2 {int unk00;unsigned char type;void TESObjectWEAP_Fire(Ref52F2*);};
 struct Script52F2 {void** table;const char* Name(){return ((const char*(__thiscall*)(Script52F2*))table[76])(this);}};
-struct Manager52F2 {void FUN_006f21a0(Item52F2*,Ref52F2*);};
+struct Manager52F2 {void TaskQueueInterface_QueueWeaponFire(Item52F2*,Ref52F2*);};
 extern Manager52F2* DAT_0107a79c;
-extern bool __cdecl FUN_00724400();
+extern bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
 extern char DAT_00dd7568[];
 extern void __cdecl FUN_00887da0(const char*,...);
-extern bool __cdecl FUN_00517950(void*,void*,void*,Ref52F2*,void*,Script52F2*,void*,Item52F2**);
+extern bool __cdecl Script_ParseParameters(void*,void*,void*,Ref52F2*,void*,Script52F2*,void*,Item52F2**);
 static __forceinline Item52F2* AsType28(Item52F2* t){if(t && t->type==0x28) return t; return 0;}
 // pdb: Script::FireWeaponFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052f2b0(void* a,void* b,Ref52F2* reference,void* d,Script52F2* script,void* f,double* result,void* offset){
+bool __cdecl Script_FireWeaponFunction(void* a,void* b,Ref52F2* reference,void* d,Script52F2* script,void* f,double* result,void* offset){
  Item52F2* item=0;
- if(!FUN_00517950(a,b,offset,reference,d,script,f,&item))return false;
+ if(!Script_ParseParameters(a,b,offset,reference,d,script,f,&item))return false;
  if(reference){ Item52F2* target=AsType28(item);
-  if(target){if(FUN_00724400())DAT_0107a79c->FUN_006f21a0(target,reference);else target->FUN_004be1a0(reference);}
+  if(target){if(AILinearTaskThreadManager_ShouldQueue3DTask())DAT_0107a79c->TaskQueueInterface_QueueWeaponFire(target,reference);else target->TESObjectWEAP_Fire(reference);}
   else {const char* name=script->Name();FUN_00887da0(DAT_00dd7568,name);}
  }
  return true;
@@ -15377,40 +15390,40 @@ public:
     int unk10; int unk14; int unk18;
     int unk1C;
 
-    void* FUN_004e78e0();
+    void* TESObjectREFR_GetEnableStateParent();
     void* TESForm_GetFormEditorIDLength();
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
     bool GetFlag11() const { return (flags >> 11) & 1; }
 };
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESForm* thisObj, TESForm* containingObj, TESForm* scriptObj, ScriptEventList* eventList, ...);
 void __cdecl FUN_00887da0(const char* format, ...);
-void __cdecl FUN_00519040(TESForm* ref);
+void __cdecl Script_RemoveDelayedScriptActionReference(TESForm* ref);
 void __cdecl Script_AddPendingEnabledReference(TESForm* ref);
 int __cdecl FUN_00434130(int value);
 
 // pdb: Script::EnableFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00523bd0(ParamInfo* paramInfo, void* scriptData, TESForm* thisObj,
+bool __cdecl Script_EnableFunction(ParamInfo* paramInfo, void* scriptData, TESForm* thisObj,
     TESForm* containingObj, TESForm* scriptObj, ScriptEventList* eventList, double* result,
     unsigned int* opcodeOffsetPtr)
 {
     int fadeIn = 1;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &fadeIn))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &fadeIn))
         return false;
     if (!fadeIn)
         thisObj->flags |= 0x8000000;
     if (thisObj) {
-        if (thisObj->FUN_004e78e0()) {
+        if (thisObj->TESObjectREFR_GetEnableStateParent()) {
             if (scriptObj && scriptObj->refID) {
-                const char* name = thisObj->TESForm_GetFormEditorIDLength() ? thisObj->GetName() : thisObj->FUN_004e9a10();
+                const char* name = thisObj->TESForm_GetFormEditorIDLength() ? thisObj->GetName() : thisObj->TESObjectREFR_GetFullName();
                 unsigned int scriptID = scriptObj->refID;
                 unsigned int refID = thisObj->refID;
                 FUN_00887da0("SCRIPTS: Enable is being called on reference %08X %s in script %08X %s even though it has an enable state parent.  This is not valid behavior and will be ignored.",
                     refID, name, scriptID, scriptObj->GetName());
             } else {
-                const char* name = thisObj->TESForm_GetFormEditorIDLength() ? thisObj->GetName() : thisObj->FUN_004e9a10();
+                const char* name = thisObj->TESForm_GetFormEditorIDLength() ? thisObj->GetName() : thisObj->TESObjectREFR_GetFullName();
                 unsigned int scriptID = scriptObj->refID;
                 unsigned int refID = thisObj->refID;
                 FUN_00887da0("SCRIPTS: Enable is being called on reference %08X %s in a results script even though it has an enable state parent.  This is not valid behavior and will be ignored.",
@@ -15418,7 +15431,7 @@ bool __cdecl FUN_00523bd0(ParamInfo* paramInfo, void* scriptData, TESForm* thisO
             }
             return true;
         }
-        FUN_00519040(thisObj);
+        Script_RemoveDelayedScriptActionReference(thisObj);
         if (thisObj->GetFlag11())
             Script_AddPendingEnabledReference(thisObj);
         StateSource* source = thisObj->GetStateSource();
@@ -15445,7 +15458,7 @@ extern const float g_fMaxFov;
 
 class FovMgr5338 {
 public:
-    void FUN_00aaeaf0(float value, int unk04, int unk08, int unk0c);
+    void BSSceneGraph_SetCameraFOV(float value, int unk04, int unk08, int unk0c);
 };
 extern FovMgr5338* DAT_0107a224;
 
@@ -15454,15 +15467,15 @@ public:
     static void SetFOV(float fov);
 };
 
-bool __cdecl FUN_00517950(int, int, int, int, int, int, int, float*, float*);
+bool __cdecl Script_ParseParameters(int, int, int, int, int, int, int, float*, float*);
 
 // pdb: Script::SetCameraFOV | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005338c0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
+bool __cdecl Script_SetCameraFOV(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
 {
     float value = 0.0f;
     float zoom = 0.0f;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &value, &zoom))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &value, &zoom))
         return false;
     if (!(g_fMaxFov > value)) value = g_fMaxFov;
     else if (value == 0.0f) value = 75.0f;
@@ -15470,7 +15483,7 @@ bool __cdecl FUN_005338c0(int a1, int a2, int a3, int a4, int a5, int a6, int a7
     else if (zoom == 0.0f) zoom = 75.0f;
     float fov = value > 0.0f ? value : 1.0f / -value;
     float ratio = zoom > 0.0f ? zoom : 1.0f / -zoom;
-    DAT_0107a224->FUN_00aaeaf0(fov, 0, 0, 0);
+    DAT_0107a224->BSSceneGraph_SetCameraFOV(fov, 0, 0, 0);
     BSShaderManager::SetFOV(fov);
     *(float*)((char*)DAT_0107a104 + 0x5d0) = fov;
     *(float*)((char*)DAT_0107a104 + 0x5d4) = ratio;
@@ -15482,22 +15495,22 @@ bool __cdecl FUN_005338c0(int a1, int a2, int a3, int a4, int a5, int a6, int a7
 // @f3 0x00524540
 extern long DAT_0116d6bc;
 extern const char DAT_00dd6a00[], DAT_00dd69f0[], DAT_00dd69cc[];
-extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,char*);
+extern bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,char*);
 extern void __cdecl FUN_00887da0(const char*);
 extern int __cdecl FUN_00403230(char*,unsigned int,const char*,...);
 struct File1121 {
     char data[0x158];
     void FUN_00bcd300(char*,int,int,int);
     void FUN_00bcd9b0();
-    void FUN_00bcde70(int,int);
-    void FUN_00bcd770();
+    void BSFile_Open(int,int);
+    void BSFile_Close();
     File1121(char* f,int a,int b,int c) { FUN_00bcd300(f,a,b,c); }
     ~File1121() { FUN_00bcd9b0(); }
 };
-struct Controller1121 { void FUN_0042fe30(File1121*,int); };
-struct Service1121 { void FUN_0058c860(File1121*); };
+struct Controller1121 { void ModelLoader_OutputModelMapContents(File1121*,int); };
+struct Service1121 { void BSFaceGenModelMap_OutputModelMapContents(File1121*); };
 extern Controller1121* DAT_0106ca70;
-extern Service1121* __cdecl FUN_0058a820();
+extern Service1121* __cdecl BSFaceGenManager_GetModelCache();
 inline void AdjustCounter1121(bool enter) {
     if(enter) InterlockedIncrement(&DAT_0116d6bc);
     else InterlockedDecrement(&DAT_0116d6bc);
@@ -15505,19 +15518,19 @@ inline void AdjustCounter1121(bool enter) {
 }
 // pdb: Script::DumpModelMap | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00524540(void* p1,void* p2,void* p3,void* p4,void* p5,void* p6,void* p7,void* p8) {
+bool __cdecl Script_DumpModelMap(void* p1,void* p2,void* p3,void* p4,void* p5,void* p6,void* p7,void* p8) {
     char filename[260];
     char buffer[512];
     buffer[0] = 0;
-    if(p1 && !FUN_00517950(p1,p2,p8,p3,p4,p5,p6,buffer)) return false;
+    if(p1 && !Script_ParseParameters(p1,p2,p8,p3,p4,p5,p6,buffer)) return false;
     AdjustCounter1121(true);
     FUN_00887da0(DAT_00dd6a00);
     FUN_00403230(filename,260,DAT_00dd69f0,buffer);
     File1121 stream(filename,1,0x2800,0);
-    stream.FUN_00bcde70(0,0);
-    if(DAT_0106ca70) DAT_0106ca70->FUN_0042fe30(&stream,0);
-    if(FUN_0058a820()) FUN_0058a820()->FUN_0058c860(&stream);
-    stream.FUN_00bcd770();
+    stream.BSFile_Open(0,0);
+    if(DAT_0106ca70) DAT_0106ca70->ModelLoader_OutputModelMapContents(&stream,0);
+    if(BSFaceGenManager_GetModelCache()) BSFaceGenManager_GetModelCache()->BSFaceGenModelMap_OutputModelMapContents(&stream);
+    stream.BSFile_Close();
     FUN_00887da0(DAT_00dd69cc);
     AdjustCounter1121(false);
     return true;
@@ -15528,7 +15541,7 @@ extern __declspec(thread) unsigned int tlsArr[0xb0];
 namespace f3m_0052bc60 {
 
 struct RunResult;
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8,
     unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, RunResult** result);
 
 class TESObject {
@@ -15552,7 +15565,7 @@ struct Ref {
     int unk14;
     int unk18;
     TESObject* unk1c;
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
 };
 }
 void __cdecl FUN_006195d0(const char* fmt, ...);
@@ -15563,14 +15576,14 @@ bool Script_SetItemValueFunction(unsigned int a1, unsigned int a2, f3m_0052bc60:
     unsigned int a4, unsigned int a5, unsigned int a6, unsigned int unused, unsigned int a8)
 {
     int value = 0;
-    if (!FUN_00517950(a1, a2, a8, (unsigned int)a3, a4, a5, a6, (RunResult**)&value))
+    if (!Script_ParseParameters(a1, a2, a8, (unsigned int)a3, a4, a5, a6, (RunResult**)&value))
         return false;
     if (a3 && a3->unk1c) {
         TESValueForm* form = dynamic_cast<TESValueForm*>(a3->unk1c);
         if (form) {
             form->TESValueForm_SetFormValue(value);
             if (*(unsigned char*)&tlsArr[0x94])
-                FUN_006195d0("%s has been set to a VALUE of %i", a3->FUN_004e9a10(), value);
+                FUN_006195d0("%s has been set to a VALUE of %i", a3->TESObjectREFR_GetFullName(), value);
             BarterMenu_ForceBarterUpdate(0);
         }
     }
@@ -15771,7 +15784,7 @@ bool enabled;
 extern char DAT_00f47aa8;
 extern char DAT_00f47ac4;
 extern const char DAT_00dd6d00[];
-extern void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+extern void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 extern void __cdecl FUN_006195d0(const char*,...);
 struct LocalState529c {
 int unk000;
@@ -15927,11 +15940,11 @@ bool console;
 extern __declspec(thread) LocalState529c state529c;
 // pdb: Script::SetForceRun | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool __cdecl Script_SetForceRun(unsigned int a1,unsigned int a2,void* object,unsigned int a4,unsigned int a5,unsigned int a6,double* result,unsigned int a8) {
-    Target529c* target = (Target529c*)FUN_00c0050a(object,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
+    Target529c* target = (Target529c*)__RTDynamicCast_2(object,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
     if (target) {
         *result = 1.0;
         RunResult* value = 0;
-        if (!FUN_00517950(a1,a2,a8,(unsigned int)object,a4,a5,a6,&value)) return false;
+        if (!Script_ParseParameters(a1,a2,a8,(unsigned int)object,a4,a5,a6,&value)) return false;
         target->enabled = value != 0;
         if (state529c.console) FUN_006195d0(DAT_00dd6d00,value);
     }
@@ -15942,7 +15955,7 @@ bool __cdecl Script_SetForceRun(unsigned int a1,unsigned int a2,void* object,uns
 // @f3 0x00531f60
 namespace f3m_00531f60 {
 extern float DAT_00dcfa84;
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,float*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,float*);
 struct State531f60 { float unk00; float unk04; float unk08; float unk0C; float unk10; float unk14; float unk18; };
 struct Target531f60 {
  int unk00;
@@ -16003,7 +16016,7 @@ struct Target531f60 {
  State531f60 state;
  int unkF8;
  float unkFC;
- void FUN_00839f90(State531f60*);
+ void NiCamera_SetViewFrustum(State531f60*);
 };
 struct Root531f60 {
  int unk00;
@@ -16075,7 +16088,7 @@ struct Mid531f60 {
 class FUN_0052f920_Obj;
 class FUN_0052f920_Mgr {
 public:
- FUN_0052f920_Obj* FUN_00b35640();
+ FUN_0052f920_Obj* TES_GetWorldSpace();
  int unk00;
  int unk04;
  int unk08;
@@ -16107,9 +16120,9 @@ public:
 extern FUN_0052f920_Mgr* DAT_0107a0d8;
 // pdb: Script::SetClipDistFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00531f60(int a1,int a2,int a3,int a4,int a5,int a6,int a7,int a8) {
+bool __cdecl Script_SetClipDistFunction(int a1,int a2,int a3,int a4,int a5,int a6,int a7,int a8) {
  float value=0.0f;
- if (!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value)) return false;
+ if (!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&value)) return false;
  bool flag=false;
  if (value<=0.0f) {flag=true; value=DAT_00dcfa84;}
  else if(value>DAT_00dcfa84) value=DAT_00dcfa84;
@@ -16119,7 +16132,7 @@ bool __cdecl FUN_00531f60(int a1,int a2,int a3,int a4,int a5,int a6,int a7,int a
  if(value!=state.unk14) {
  state.unk14=value;
  target->unkFC=value/state.unk10;
- target->FUN_00839f90(&state);
+ target->NiCamera_SetViewFrustum(&state);
  DAT_0107a0d8->next->next->flag=flag;
  }
  }
@@ -16293,7 +16306,7 @@ bool __cdecl Script_IsEssentialFunction(int,int,int a3,int,int,int,double* value
 
 // @f3 0x0052ccb0
 namespace f3m_0052ccb0 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,float*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,float*);
 void __cdecl FUN_006195d0(const char*,...);
 struct Timer52ccb0 { void BSTimer_SetGlobalTimeMultiplier(float,int); };
 extern Timer52ccb0 DAT_01090ba0;
@@ -16452,7 +16465,7 @@ __declspec(thread) Tls52ccb0 tls52ccb0={0};
 // pdb: Script::SetGlobalTimeMultiplierFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool __cdecl Script_SetGlobalTimeMultiplierFunction(int a1,int a2,int a3,int a4,int a5,int a6,int a7,int a8) {
  float value=1.0f;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&value)) return false;
  DAT_01090ba0.BSTimer_SetGlobalTimeMultiplier(value,1);
  if(tls52ccb0.enabled) FUN_006195d0("Global Time Multiplier >> '%0.2f'",value);
  return true;
@@ -16614,10 +16627,10 @@ int unk24C;
 int unk250;
 };
 __declspec(thread) LocalTlsD8 tlsD8 = {0};
-extern void __cdecl FUN_00513100(void*, int, int, double*);
+extern void __cdecl Script_GetIsMovingConditionFunction(void*, int, int, double*);
 extern void __cdecl FUN_006195d0(const char*, ...);
 // pdb: Script::GetIsMovingFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
-bool __cdecl Script_GetIsMovingFunction(int a, int b, void* c, int d, int e, int f, double* result) { FUN_00513100(c,0,0,result); if (*(unsigned char*)&tlsD8.unk250) FUN_006195d0(DAT_00dd73ac,*result); return true; }
+bool __cdecl Script_GetIsMovingFunction(int a, int b, void* c, int d, int e, int f, double* result) { Script_GetIsMovingConditionFunction(c,0,0,result); if (*(unsigned char*)&tlsD8.unk250) FUN_006195d0(DAT_00dd73ac,*result); return true; }
 }   // namespace f3m_0052d860
 
 // @f3 0x0052c060
@@ -16625,15 +16638,15 @@ extern char DAT_00dd7008[];
 extern char DAT_00dd7000[];
 extern char DAT_00dd6fec[];
 namespace f3m_0052c060 {
-bool __cdecl FUN_006199a0();
+bool __cdecl Interface_GetFogOfWarEnabled();
 void __cdecl FUN_006199d0(bool);
 void __cdecl FUN_006195d0(const char*,...);
 __declspec(thread) bool DAT_0117c250 = false;
 // pdb: Script::ToggleFogOfWar | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool __cdecl Script_ToggleFogOfWar() {
-    FUN_006199d0(!FUN_006199a0());
+    FUN_006199d0(!Interface_GetFogOfWarEnabled());
     if (DAT_0117c250) {
-        const char* state = !FUN_006199a0() ? DAT_00dd7008 : DAT_00dd7000;
+        const char* state = !Interface_GetFogOfWarEnabled() ? DAT_00dd7008 : DAT_00dd7000;
         FUN_006195d0(DAT_00dd6fec,state);
     }
     return true;
@@ -16815,10 +16828,10 @@ struct Table52b4 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk
 struct Target52b4 {Table52b4* unk00;};
 struct Actor52b4 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; Target52b4* unk60;};
 extern int DAT_00f47aa8,DAT_00f47ac4;extern char DAT_00dd6df0[];
-extern Actor52b4* __cdecl FUN_00c0050a(void*,int,void*,void*,int);extern bool __cdecl FUN_00517950(int,int,void*,int,int,int,int,float*);extern void __cdecl FUN_006195d0(const char*,...);
+extern Actor52b4* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);extern bool __cdecl Script_ParseParameters(int,int,void*,int,int,int,int,float*);extern void __cdecl FUN_006195d0(const char*,...);
 struct Thread52b4 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; bool unk250;}; extern __declspec(thread) Thread52b4 thread52b4;
 // pdb: Script::SetPackageDurationFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
-bool Script_SetPackageDurationFunction(int a,int b,void* c,int d,int e,int f,int g,int h){float value=0.0f;Actor52b4* actor=FUN_00c0050a(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(!FUN_00517950(a,b,(void*)h,(int)c,d,e,f,&value))return false;if(actor){Target52b4* target=actor->unk60;if(target)target->unk00->unk530(target,value);if(thread52b4.unk250)FUN_006195d0(DAT_00dd6df0,(double)value);}return true;}
+bool Script_SetPackageDurationFunction(int a,int b,void* c,int d,int e,int f,int g,int h){float value=0.0f;Actor52b4* actor=__RTDynamicCast_2(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(!Script_ParseParameters(a,b,(void*)h,(int)c,d,e,f,&value))return false;if(actor){Target52b4* target=actor->unk60;if(target)target->unk00->unk530(target,value);if(thread52b4.unk250)FUN_006195d0(DAT_00dd6df0,(double)value);}return true;}
 }   // namespace f3m_0052b400
 
 // @f3 0x0052dd90
@@ -16832,14 +16845,14 @@ struct CodexRecordDD9 {
     unsigned unk20;
 };
 struct CodexLookupDD9 { CodexRecordDD9* TESQuest_GetObjective(unsigned); };
-extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,CodexLookupDD9**,unsigned*,unsigned*);
+extern bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,CodexLookupDD9**,unsigned*,unsigned*);
 // pdb: Script::GetObjectiveDisplayedFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052dd90(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,double* result,void* a8) {
+bool __cdecl Script_GetObjectiveDisplayedFunction(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,double* result,void* a8) {
     CodexLookupDD9* owner;
     unsigned index;
     unsigned unused;
-    if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&owner,&index,&unused)) return false;
+    if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&owner,&index,&unused)) return false;
     if(owner) {
         CodexRecordDD9* record=owner->TESQuest_GetObjective(index);
         if(record) {
@@ -17007,15 +17020,15 @@ struct Tls5299f0 {
 __declspec(thread) Tls5299f0 tls={0};
 extern const char DAT_00dd6c84[];extern void* DAT_00f47ac4;extern void* DAT_00f47aa8;
 struct Form5299f0 {int unk00;int unk04;int unk08;unsigned id;};
-struct Object5299f0 {Form5299f0* FUN_006f55f0();};
-Object5299f0* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
-void FUN_00516790(unsigned*,double*);void FUN_006195d0(const char*,...);
+struct Object5299f0 {Form5299f0* Actor_GetCurrentPackageTarget();};
+Object5299f0* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
+void Script_PutNumericIDInDouble(unsigned*,double*);void FUN_006195d0(const char*,...);
 // pdb: Script::GetPackageTargetFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool Script_GetPackageTargetFunction(void* a,void* b,void* input,void* d,void* e,void* f,double* result) {
  *result=0.0;
- Object5299f0* object=FUN_00c0050a(input,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
+ Object5299f0* object=__RTDynamicCast_2(input,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
  unsigned id=0;
- if(object) {Form5299f0* form=object->FUN_006f55f0();if(form) {id=form->id;FUN_00516790(&id,result);}}
+ if(object) {Form5299f0* form=object->Actor_GetCurrentPackageTarget();if(form) {id=form->id;Script_PutNumericIDInDouble(&id,result);}}
  if(tls.print) FUN_006195d0(DAT_00dd6c84,id);
  return true;
 }
@@ -17024,11 +17037,11 @@ bool Script_GetPackageTargetFunction(void* a,void* b,void* input,void* d,void* e
 // @f3 0x0052e560
 namespace f3m_0052e560 {
 struct Field52e5 {int unk00;};
-struct Owner52e5 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; Field52e5 unk40;void FUN_004e8130(int);void FUN_004e6c50();};
-extern bool __cdecl FUN_00517950(int,int,int,Owner52e5*,int,int,int,int*);extern void __cdecl FUN_005166a0(Owner52e5*,Field52e5*);extern void __cdecl Script_SetActionFlag(int,Field52e5*,unsigned);extern __declspec(thread) int DAT_0117c278;
+struct Owner52e5 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; Field52e5 unk40;void FUN_004e8130(int);void TESObjectREFR_RunScript();};
+extern bool __cdecl Script_ParseParameters(int,int,int,Owner52e5*,int,int,int,int*);extern void __cdecl FUN_005166a0(Owner52e5*,Field52e5*);extern void __cdecl Script_SetActionFlag(int,Field52e5*,unsigned);extern __declspec(thread) int DAT_0117c278;
 // pdb: Script::TriggerEnterFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052e560(int a,int b,Owner52e5* c,int d,int e,int f,int g,int h){int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;if(c){Field52e5* field=&c->unk40;FUN_005166a0(c,field);Script_SetActionFlag(value,field,0x20000000);Script_SetActionFlag(value,field,0x10000000);c->FUN_004e8130(value);if(DAT_0117c278<5){++DAT_0117c278;c->FUN_004e6c50();--DAT_0117c278;}}return true;}
+bool FUN_0052e560(int a,int b,Owner52e5* c,int d,int e,int f,int g,int h){int value=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,&value))return false;if(c){Field52e5* field=&c->unk40;FUN_005166a0(c,field);Script_SetActionFlag(value,field,0x20000000);Script_SetActionFlag(value,field,0x10000000);c->FUN_004e8130(value);if(DAT_0117c278<5){++DAT_0117c278;c->TESObjectREFR_RunScript();--DAT_0117c278;}}return true;}
 }   // namespace f3m_0052e560
 
 // @f3 0x00520a20
@@ -17036,8 +17049,8 @@ namespace Script0A20 {
 struct Result { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; unsigned flags; };
 extern Result* DAT_01071d1c;
 extern void __cdecl ImageSpaceModifierInstance_Stop(Result*);
-extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,float*,float*,float*,float*,float*);
-extern Result* __cdecl FUN_004c2ac0(float,float,float,float,float,float*,float);
+extern bool __cdecl Script_ParseParameters(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,float*,float*,float*,float*,float*);
+extern Result* __cdecl ImageSpaceModifierInstanceRB_Constructor(float,float,float,float,float,float*,float);
 extern void __cdecl FUN_006195d0(const char*,...);
 extern const char DAT_00dd61d8[];
 extern float DAT_00dbe1e0;
@@ -17047,9 +17060,9 @@ bool Script_SetGlobalRadialBlur(unsigned a,unsigned b,unsigned c,unsigned d,unsi
 bool success=true;
 if(DAT_01071d1c) { ImageSpaceModifierInstance_Stop(DAT_01071d1c); DAT_01071d1c=0; }
 float f1,f2,f3,f4,f5;
-if(!FUN_00517950(a,b,h,c,d,e,f,&f1,&f2,&f3,&f4,&f5)) { if(*(unsigned char*)&tls.unk250) FUN_006195d0(DAT_00dd61d8); success=false; } else {
+if(!Script_ParseParameters(a,b,h,c,d,e,f,&f1,&f2,&f3,&f4,&f5)) { if(*(unsigned char*)&tls.unk250) FUN_006195d0(DAT_00dd61d8); success=false; } else {
 float range[2]; range[0]=DAT_00dbe1e0; range[1]=DAT_00dbe1e0;
-DAT_01071d1c=FUN_004c2ac0(f1,f2,f3,f4,f5,range,0);
+DAT_01071d1c=ImageSpaceModifierInstanceRB_Constructor(f1,f2,f3,f4,f5,range,0);
 if(DAT_01071d1c) DAT_01071d1c->flags|=success;
 }
 return success;
@@ -17059,12 +17072,12 @@ return success;
 // @f3 0x00521e30
 #include <math.h>
 namespace f3m_00521e30 {
-struct Actor521e {void FUN_006f6120(unsigned,float);};
+struct Actor521e {void Actor_RestoreActorValue(unsigned,float);};
 struct Info521e {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; unsigned unk44;bool Blocked(){return (unk44>>14)&1;}bool Negative(){return(unk44>>9)&1;}};extern Info521e* DAT_01073eb8[];extern int DAT_00f47aa8,DAT_00f47ac4;extern char DAT_00dd64e4[];extern __declspec(thread) bool DAT_0117c250;
-extern Actor521e* __cdecl FUN_00c0050a(void*,int,void*,void*,int);extern bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,unsigned*,float*);extern const char* __cdecl ActorValue_GetActorValueScriptName(unsigned);extern void __cdecl FUN_006195d0(const char*,...);
+extern Actor521e* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);extern bool __cdecl Script_ParseParameters(int,int,int,void*,int,int,int,unsigned*,float*);extern const char* __cdecl ActorValue_GetActorValueScriptName(unsigned);extern void __cdecl FUN_006195d0(const char*,...);
 // pdb: Script::RestoreActorValueFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::ModActorValueFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00521e30(int a,int b,void* c,int d,int e,int f,int g,int h){unsigned index=0;float value=0.0f;if(!FUN_00517950(a,b,h,c,d,e,f,&index,&value))return false;Actor521e* actor=FUN_00c0050a(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor){Info521e* info=DAT_01073eb8[index];if(!info->Blocked()){float amount=info->Negative()?-value:(float)fabs(value);actor->FUN_006f6120(index,amount);return true;}if(DAT_0117c250)FUN_006195d0(DAT_00dd64e4,ActorValue_GetActorValueScriptName(index));}return true;}
+bool FUN_00521e30(int a,int b,void* c,int d,int e,int f,int g,int h){unsigned index=0;float value=0.0f;if(!Script_ParseParameters(a,b,h,c,d,e,f,&index,&value))return false;Actor521e* actor=__RTDynamicCast_2(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor){Info521e* info=DAT_01073eb8[index];if(!info->Blocked()){float amount=info->Negative()?-value:(float)fabs(value);actor->Actor_RestoreActorValue(index,amount);return true;}if(DAT_0117c250)FUN_006195d0(DAT_00dd64e4,ActorValue_GetActorValueScriptName(index));}return true;}
 }   // namespace f3m_00521e30
 
 // @f3 0x00521c00
@@ -17481,15 +17494,15 @@ struct VTable521c00 {
  void (__thiscall *set)(Object521c00*,unsigned,int,int);
 };
 struct Object521c00 {VTable521c00* vtable;};
-Object521c00* FUN_00c0050a(void*,int,void*,void*,int);
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*,int*);
+Object521c00* __RTDynamicCast_2(void*,int,void*,void*,int);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,unsigned*,int*);
 const char* ActorValue_GetActorValueScriptName(unsigned);void FUN_006195d0(const char*,...);
 // pdb: Script::ModActorValueFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00521c00(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h) {
+bool Script_ModActorValueFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h) {
  unsigned index=0;int value=0;
- if(!FUN_00517950(a,b,h,c,d,e,f,&index,&value)) return false;
- Object521c00* object=FUN_00c0050a(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
+ if(!Script_ParseParameters(a,b,h,c,d,e,f,&index,&value)) return false;
+ Object521c00* object=__RTDynamicCast_2(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
  if(object) {
   if(!DAT_01073eb8[index]->Readonly()) {object->vtable->set(object,index,value,0);return true;}
   if(tls.print) FUN_006195d0(DAT_00dd64e4,ActorValue_GetActorValueScriptName(index));
@@ -17521,41 +17534,41 @@ bool __cdecl Script_ToggleWireframeFunction() {
 
 // @f3 0x00525bc0
 namespace f3m_00525bc0 {
-extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*,unsigned*);
-extern void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
+extern bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,unsigned*,unsigned*);
+extern void* __cdecl __RTDynamicCast_2(void*,int,const void*,const void*,int);
 extern void* DAT_00f47aa8;
 extern void* DAT_00f47ac4;
-struct CodexCast5BC { void FUN_0070b650(unsigned,unsigned); };
+struct CodexCast5BC { void Actor_SetFactionRank(unsigned,unsigned); };
 // pdb: Script::SetFactionRank | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00525bc0(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,double* result,void* a8) {
+bool __cdecl Script_SetFactionRank(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,double* result,void* a8) {
     unsigned first=0;
     unsigned second=0;
-    if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&first,&second)) return false;
+    if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&first,&second)) return false;
     *result=0.0;
-    CodexCast5BC* object=(CodexCast5BC*)FUN_00c0050a(a3,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
-    if(object && first) object->FUN_0070b650(first,second);
+    CodexCast5BC* object=(CodexCast5BC*)__RTDynamicCast_2(a3,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
+    if(object && first) object->Actor_SetFactionRank(first,second);
     return true;
 }
 }   // namespace f3m_00525bc0
 
 // @f3 0x00520f30
 namespace f3m_00520f30 {
-struct Actor520f;struct Member520f {Actor520f* FUN_0040b460();};struct Actor520f {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; Member520f unk40;const char* FUN_004e9a10();};extern int DAT_00f47aa8,DAT_00f47ac4;extern Actor520f* __cdecl FUN_00c0050a(void*,int,void*,void*,int);extern __declspec(thread) bool DAT_0117c250;extern char DAT_00dd62a0[],DAT_00dd6280[];extern void __cdecl FUN_006195d0(const char*,...);
+struct Actor520f;struct Member520f {Actor520f* ExtraDataList_GetHeadTrackTargetExtra();};struct Actor520f {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; Member520f unk40;const char* TESObjectREFR_GetFullName();};extern int DAT_00f47aa8,DAT_00f47ac4;extern Actor520f* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);extern __declspec(thread) bool DAT_0117c250;extern char DAT_00dd62a0[],DAT_00dd6280[];extern void __cdecl FUN_006195d0(const char*,...);
 // pdb: Script::ShowHeadTrackTarget | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
-bool Script_ShowHeadTrackTarget(int a,int b,void* input){Actor520f* actor=FUN_00c0050a(input,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor){Actor520f* child=actor->unk40.FUN_0040b460();if(DAT_0117c250){if(child){FUN_006195d0(DAT_00dd62a0,actor->FUN_004e9a10(),child->FUN_004e9a10());return true;}FUN_006195d0(DAT_00dd6280,actor->FUN_004e9a10());}}return true;}
+bool Script_ShowHeadTrackTarget(int a,int b,void* input){Actor520f* actor=__RTDynamicCast_2(input,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor){Actor520f* child=actor->unk40.ExtraDataList_GetHeadTrackTargetExtra();if(DAT_0117c250){if(child){FUN_006195d0(DAT_00dd62a0,actor->TESObjectREFR_GetFullName(),child->TESObjectREFR_GetFullName());return true;}FUN_006195d0(DAT_00dd6280,actor->TESObjectREFR_GetFullName());}}return true;}
 }   // namespace f3m_00520f30
 
 // @f3 0x0052b8c0
 extern char DAT_00dd6e84[];
 namespace f3m_0052b8c0 {
-bool __cdecl FUN_005129e0(void*,int,int,double*);
+bool __cdecl Script_GetWhichServiceConditionFunction(void*,int,int,double*);
 __declspec(thread) bool DAT_0117c250 = false;
 void __cdecl FUN_006195d0(const char*,...);
 // pdb: Script::GetWhichServiceFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052b8c0(int a,int b,void* object,int d,int e,int f,double* result) {
-    bool success=FUN_005129e0(object,0,0,result);
+bool __cdecl Script_GetWhichServiceFunction(int a,int b,void* object,int d,int e,int f,double* result) {
+    bool success=Script_GetWhichServiceConditionFunction(object,0,0,result);
     if (DAT_0117c250) FUN_006195d0(DAT_00dd6e84,*result);
     return success;
 }
@@ -17564,12 +17577,12 @@ bool __cdecl FUN_0052b8c0(int a,int b,void* object,int d,int e,int f,double* res
 // @f3 0x00524230
 namespace f3m_00524230 {
 extern bool DAT_01079b48;
-struct CodexAction423 { void FUN_006d45c0(); };
+struct CodexAction423 { void BGSSaveLoadManager_QueueAutosave(); };
 extern CodexAction423* DAT_010799fc;
 // pdb: Script::Autosave | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::GetDisease)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_00524230() {
-    if(DAT_01079b48) DAT_010799fc->FUN_006d45c0();
+    if(DAT_01079b48) DAT_010799fc->BGSSaveLoadManager_QueueAutosave();
     return true;
 }
 }   // namespace f3m_00524230
@@ -17591,20 +17604,20 @@ bool __cdecl Script_ToggleLowProcess() {
 // @f3 0x0052e030
 extern char DAT_00dd74b4[];
 namespace f3m_0052e030 {
-extern bool __cdecl FUN_006c1200(int);
+extern bool __cdecl FalloutRadio_GetBroadcastState(int);
 __declspec(thread) bool DAT_0117c250=false;
 extern void __cdecl FUN_006195d0(const char*,...);
 // pdb: Script::GetBroadcastState | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052e030(int a,int b,int c,int d,int e,int f,double* out) {
- *out=FUN_006c1200(c) ? 1.0:0.0;
+bool __cdecl Script_GetBroadcastState(int a,int b,int c,int d,int e,int f,double* out) {
+ *out=FalloutRadio_GetBroadcastState(c) ? 1.0:0.0;
  if(DAT_0117c250) FUN_006195d0(DAT_00dd74b4,*out);
  return true;
 }
 }   // namespace f3m_0052e030
 
 // @f3 0x00537d60
-// Proposed name (inferred, medium confidence): Script::ToggleDecalRendering
+// name: inferred, medium confidence: Script::ToggleDecalRendering
 namespace f3m_00537d60 {
 // 0x00537d60 - toggles decal rendering and logs the new state; always true.
 struct DecalOptions537d60 {
@@ -17620,7 +17633,7 @@ struct DecalHost537d60 {
 extern DecalHost537d60* DAT_0107a0d4;
 extern void __cdecl FUN_006195d0(const char* format, ...);
 
-bool __cdecl FUN_00537d60() {
+bool __cdecl Script_ToggleDecalRendering() {
     if (DAT_0107a0d4->options->decalRendering) {
         FUN_006195d0("Decal Rendering Off");
         DAT_0107a0d4->options->decalRendering = 0;
@@ -18016,20 +18029,21 @@ struct Object531aa0 {VTable531aa0* vtable;
  Context531aa0* context;void* Get(){if(this==tls.owner)return tls.cached;return context?context->value:0;}
 };
 extern void* DAT_00f47ac4;extern void* DAT_00f47aa8;
-Object531aa0* FUN_00c0050a(void*,int,void*,void*,int);
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
+Object531aa0* __RTDynamicCast_2(void*,int,void*,void*,int);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,int*);
 // pdb: Script::ResurrectActorFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00531aa0(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h) {
- Object531aa0* object=FUN_00c0050a(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
+bool Script_ResurrectActorFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h) {
+ Object531aa0* object=__RTDynamicCast_2(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
  int value=0;
- if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;
+ if(!Script_ParseParameters(a,b,h,c,d,e,f,&value))return false;
  if(object){void* context=object->Get();object->vtable->set(object,1,context!=0,value==1);}
  return true;
 }
 }
 
 // @f3 0x00539ff0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00539ff0 {
 namespace Open9FF0 {
 struct Tls { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; }; __declspec(thread) Tls tls={0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,59};
@@ -18037,17 +18051,17 @@ struct Scope { int old; Scope():old(tls.unk298) { tls.unk298=9; } ~Scope() { tls
 struct Owner;
 struct Table { void* unk00; void* unk04; void* unk08; void* unk0C; void* unk10; void* unk14; bool (__thiscall *Open)(Owner*,int); void (__thiscall *Finish)(Owner*); void* unk20; void (__thiscall *Notify)(Owner*); };
 extern int __cdecl FUN_00c007fc(char*,unsigned,const char*);
-struct Owner { Table* table; char path[260]; bool FUN_00539ff0(const char*); };
+struct Owner { Table* table; char path[260]; bool SettingCollection_ReadSettingsFromFile(const char*); };
 // pdb: SettingCollection<Setting>::ReadSettingsFromFile | XBlendSettings.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apFileName
-bool Owner::FUN_00539ff0(const char* name) { Scope scope; if(name) FUN_00c007fc(path,260,name); else path[0]=0; bool opened=table->Open(this,0); if(opened) { table->Notify(this); table->Finish(this); } return opened; }
+bool Owner::SettingCollection_ReadSettingsFromFile(const char* name) { Scope scope; if(name) FUN_00c007fc(path,260,name); else path[0]=0; bool opened=table->Open(this,0); if(opened) { table->Notify(this); table->Finish(this); } return opened; }
 }
 }   // namespace f3m_00539ff0
 
 // @f3 0x0052af20
 namespace f3m_0052af20 {
-extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,float*);
-extern void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
+extern bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,float*);
+extern void* __cdecl __RTDynamicCast_2(void*,int,const void*,const void*,int);
 extern void* DAT_00f47aa8;
 extern void* DAT_00f47ac4;
 struct CodexOwnerAF2;
@@ -18411,10 +18425,10 @@ struct CodexActorAF2 {
 };
 // pdb: Script::DamageWeaponFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052af20(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void*,void* a8) {
+bool __cdecl Script_DamageWeaponFunction(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void*,void* a8) {
     float value=0.0f;
-    if(FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value)) {
-        CodexActorAF2* actor=(CodexActorAF2*)FUN_00c0050a(a3,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
+    if(Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&value)) {
+        CodexActorAF2* actor=(CodexActorAF2*)__RTDynamicCast_2(a3,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
         if(actor) {
             CodexOwnerAF2* owner=actor->unk60;
             void* target=owner->table->unk148(owner);
@@ -18470,7 +18484,7 @@ struct Form {
 struct Actor {
     char pad00[0x1c];
     const char* name;
-    int FUN_00551350(Form* other);
+    int TESFaction_GetFactionReaction(Form* other);
 };
 }
 
@@ -18478,7 +18492,7 @@ inline const char* NameOf(const char* name) {
     return name ? name : "";
 }
 
-bool FUN_00517950(void* paramInfo, void* scriptData, void* opcodeOffset, void* thisObj,
+bool Script_ParseParameters(void* paramInfo, void* scriptData, void* opcodeOffset, void* thisObj,
                   void* containingObj, void* script, void* eventList, ...);
 void __cdecl FUN_006195d0(const char* fmt, ...);
 
@@ -18489,12 +18503,12 @@ bool Script_GetFactionReaction(void* paramInfo, void* scriptData, void* thisObj,
     *result = 0.0;
     S534140::Actor* actor = 0;
     form = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script,
                       eventList, &actor, &form)) {
         return false;
     }
     if (actor && form) {
-        *result = actor->FUN_00551350(form);
+        *result = actor->TESFaction_GetFactionReaction(form);
     }
     if (g_debug534140[0x250]) {
         FUN_006195d0("%.20s reaction to %.20s is %.1f", NameOf(actor->name), NameOf(form->name), *result);
@@ -18670,11 +18684,11 @@ bool __cdecl Script_GetLastHitCriticalFunction(int,int,int a3,int,int,int,double
 // @f3 0x0052cdd0
 extern char DAT_00dd718c[];
 namespace f3m_0052cdd0 {
-extern void __cdecl FUN_00512ec0(int,int,int,double*);
+extern void __cdecl Script_IsPC1stPersonConditionFunction(int,int,int,double*);
 __declspec(thread) bool DAT_0117c250=false;
 extern void __cdecl FUN_006195d0(const char*,...);
 // pdb: Script::IsPC1stPersonFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
-bool __cdecl Script_IsPC1stPersonFunction(int a,int b,int c,int d,int e,int f,double* out) { FUN_00512ec0(c,0,0,out); if(DAT_0117c250) FUN_006195d0(DAT_00dd718c,*out); return true; }
+bool __cdecl Script_IsPC1stPersonFunction(int a,int b,int c,int d,int e,int f,double* out) { Script_IsPC1stPersonConditionFunction(c,0,0,out); if(DAT_0117c250) FUN_006195d0(DAT_00dd718c,*out); return true; }
 }   // namespace f3m_0052cdd0
 
 // @f3 0x00520340
@@ -18835,7 +18849,7 @@ __declspec(thread) Tls520340 tls={0};
 extern bool DAT_0116ef97;extern const char DAT_00dd6004[],DAT_00dd6000[],DAT_00dd6190[];void FUN_006195d0(const char*,...);
 // pdb: Script::ToggleLiteBriteFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00520340() {DAT_0116ef97=!DAT_0116ef97;if(tls.print)FUN_006195d0(DAT_00dd6190,DAT_0116ef97?DAT_00dd6004:DAT_00dd6000);return true;}
+bool Script_ToggleLiteBriteFunction() {DAT_0116ef97=!DAT_0116ef97;if(tls.print)FUN_006195d0(DAT_00dd6190,DAT_0116ef97?DAT_00dd6004:DAT_00dd6000);return true;}
 }
 }   // namespace f3m_00520340
 
@@ -19045,21 +19059,21 @@ bool Script_IsPlayerMovingIntoNewSpaceFunction(void* a,void* b,void* c,void* d,v
 extern FUN_0052f920_Obj* DAT_0107a104;
 extern __declspec(thread) char g_tls_52a1b0[];
 namespace f3m_0052a1b0 {
-// FUN_0052a1b0: returns true; when the global object at DAT_0107a104 exists it
+// Script_ShowRaceMenu: returns true; when the global object at DAT_0107a104 exists it
 // notifies a sink with 0 if the per-thread debug flag (+0x250) is set, else 1.
 
-void __cdecl FUN_00619df0(int mode);
+void __cdecl Interface_CreateRaceSexMenu(int mode);
 
 // pdb: Script::ShowRaceMenu | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052a1b0()
+bool __cdecl Script_ShowRaceMenu()
 {
     if (DAT_0107a104) {
         if (g_tls_52a1b0[0x250]) {
-            FUN_00619df0(0);
+            Interface_CreateRaceSexMenu(0);
             return true;
         }
-        FUN_00619df0(1);
+        Interface_CreateRaceSexMenu(1);
     }
     return true;
 }
@@ -19076,7 +19090,7 @@ struct ActorValueInfo521ab0 {
 };
 extern ActorValueInfo521ab0* DAT_01073eb8[];
 const char* ActorValue_GetActorValueScriptName(int actorValue);
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned int* opcodeOffset, void* thisObj, void* containingObj, void* script, void* eventList, ...);
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned int* opcodeOffset, void* thisObj, void* containingObj, void* script, void* eventList, ...);
 class TESObjectREFR {
 public:
     virtual ~TESObjectREFR();
@@ -19315,10 +19329,10 @@ struct ActorValueSetter521ab0 {
 };
 // pdb: Script::SetActorValueFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00521ab0(void* paramInfo, void* scriptData, TESObjectREFR* thisObj, void* containingObj, void* script, void* eventList, double* result, unsigned int* opcodeOffset) {
+bool Script_SetActorValueFunction(void* paramInfo, void* scriptData, TESObjectREFR* thisObj, void* containingObj, void* script, void* eventList, double* result, unsigned int* opcodeOffset) {
     int actorValue = 0;
     int value = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &actorValue, &value)) {
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &actorValue, &value)) {
         return false;
     }
     Actor* actor = dynamic_cast<Actor*>(thisObj);
@@ -19488,9 +19502,9 @@ int unk248;
 int unk24C;
 bool enabled;};
 __declspec(thread) Tls52b9 tls52b9={0};
-bool __cdecl FUN_00512a00(void*,int,int,double*);void __cdecl FUN_006195d0(const char*,...);
+bool __cdecl Script_IsActorRidingHorseConditionFunction(void*,int,int,double*);void __cdecl FUN_006195d0(const char*,...);
 // pdb: Script::IsActorRidingHorseFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
-bool __cdecl Script_IsActorRidingHorseFunction(int a1,int a2,void*object,int a4,int a5,int a6,double*out,int a8){bool result=FUN_00512a00(object,0,0,out);if(tls52b9.enabled)FUN_006195d0("Is actor riding horse >> %0.2f",*out);return result;}
+bool __cdecl Script_IsActorRidingHorseFunction(int a1,int a2,void*object,int a4,int a5,int a6,double*out,int a8){bool result=Script_IsActorRidingHorseConditionFunction(object,0,0,out);if(tls52b9.enabled)FUN_006195d0("Is actor riding horse >> %0.2f",*out);return result;}
 }   // namespace f3m_0052b9a0
 
 // @f3 0x00529b50
@@ -19502,14 +19516,14 @@ class Ref529b50 {
 public:
     LinkedForm529b50* FUN_004e7800();
 };
-void FUN_00516790(unsigned int* refID, double* result);
+void Script_PutNumericIDInDouble(unsigned int* refID, double* result);
 // pdb: Script::GetLinkedRefFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool Script_GetLinkedRefFunction(void* paramInfo, void* scriptData, Ref529b50* thisObj, void* containingObj, void* script, void* eventList, double* result, unsigned int* opcodeOffset) {
     *result = 0.0;
     unsigned int refID = 0;
     if (thisObj && thisObj->FUN_004e7800()) {
         refID = thisObj->FUN_004e7800()->refID;
-        FUN_00516790(&refID, result);
+        Script_PutNumericIDInDouble(&refID, result);
     }
     if (g_debugFlags529b50[0x250]) {
         FUN_006195d0("GetLinkedRef >> (%08x)", refID);
@@ -19682,7 +19696,7 @@ namespace Toggle129{
 extern int DAT_00f47ac4,DAT_00f47aa8;
 extern const char DAT_00dd6004[],DAT_00dd6000[],DAT_00dd622c[];
 extern __declspec(thread) bool DAT_0117c250;
-void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,const void*,const void*,int);
 void __cdecl FUN_006195d0(const char*,...);
 struct Owner129{unsigned int unk00;
 unsigned int unk04;
@@ -19730,13 +19744,13 @@ unsigned int unka8;
 unsigned int unkac;
 unsigned int unkb0;
 bool enabled;
-const char* FUN_004e9a10();
+const char* TESObjectREFR_GetFullName();
 };
 // pdb: Script::ToggleActorAI | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_00520b70(int,int,void* object){
- Owner129* owner=static_cast<Owner129*>(FUN_00c0050a(object,0,&DAT_00f47aa8,&DAT_00f47ac4,0));
- if(owner){owner->enabled=!owner->enabled;if(DAT_0117c250)FUN_006195d0(DAT_00dd622c,owner->FUN_004e9a10(),owner->enabled?DAT_00dd6004:DAT_00dd6000);}
+ Owner129* owner=static_cast<Owner129*>(__RTDynamicCast_2(object,0,&DAT_00f47aa8,&DAT_00f47ac4,0));
+ if(owner){owner->enabled=!owner->enabled;if(DAT_0117c250)FUN_006195d0(DAT_00dd622c,owner->TESObjectREFR_GetFullName(),owner->enabled?DAT_00dd6004:DAT_00dd6000);}
  return true;
 }
 }
@@ -19745,7 +19759,7 @@ bool __cdecl FUN_00520b70(int,int,void* object){
 extern __declspec(thread) char g_debugFlags52cf70[];
 namespace f3m_0052cf70 {
 void FUN_006195d0(const char* format, ...);
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned int* opcodeOffset, void* thisObj, void* containingObj, void* script, void* eventList, ...);
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned int* opcodeOffset, void* thisObj, void* containingObj, void* script, void* eventList, ...);
 class TESObjectREFR {
 public:
     virtual ~TESObjectREFR();
@@ -19817,14 +19831,14 @@ public:
 struct ActorView52cf70 {
     char pad000[0xb4];
     bool processing; // +0xb4
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
 };
 // pdb: Script::SetActorsAIFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052cf70(void* paramInfo, void* scriptData, TESObjectREFR* thisObj, void* containingObj, void* script, void* eventList, double* result, unsigned int* opcodeOffset) {
+bool Script_SetActorsAIFunction(void* paramInfo, void* scriptData, TESObjectREFR* thisObj, void* containingObj, void* script, void* eventList, double* result, unsigned int* opcodeOffset) {
     if (thisObj->IsActor()) {
         int enable;
-        if (!FUN_00517950(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &enable)) {
+        if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &enable)) {
             return false;
         }
         Actor* actor = dynamic_cast<Actor*>(thisObj);
@@ -19836,7 +19850,7 @@ bool FUN_0052cf70(void* paramInfo, void* scriptData, TESObjectREFR* thisObj, voi
                 view->processing = true;
             }
             if (g_debugFlags52cf70[0x250]) {
-                FUN_006195d0("%s processing is  %s", view->FUN_004e9a10(), view->processing ? "On" : "Off");
+                FUN_006195d0("%s processing is  %s", view->TESObjectREFR_GetFullName(), view->processing ? "On" : "Off");
             }
         }
     }
@@ -19849,14 +19863,14 @@ extern __declspec(thread) bool DAT_0117c250;extern const char DAT_00dd745c[];
 namespace f3m_0052dce0 {
 namespace Command191{
 void __cdecl FUN_006195d0(const char*,...);
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,...);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,...);
 struct Info191{unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;int count;};
 struct Object191{Info191* TESQuest_GetObjective(unsigned int);};
 // pdb: Script::GetObjectiveCompletedFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052dce0(void* param,void* data,void* actor,void* container,void* script,void* events,double* result,void* offset){
+bool __cdecl Script_GetObjectiveCompletedFunction(void* param,void* data,void* actor,void* container,void* script,void* events,double* result,void* offset){
  Object191* object;unsigned int key,unused;
- if(!FUN_00517950(param,data,offset,actor,container,script,events,&object,&key,&unused))return false;
+ if(!Script_ParseParameters(param,data,offset,actor,container,script,events,&object,&key,&unused))return false;
  if(object){Info191* info=object->TESQuest_GetObjective(key);if(info){double value=info->count>1?1.0:0.0;*result=value;if(DAT_0117c250)FUN_006195d0(DAT_00dd745c,value);}}
  return true;
 }
@@ -20103,33 +20117,33 @@ bool __cdecl Script_GetForceSneak(void* a,void* b,void* input,void* d,void* e,vo
 // @f3 0x00523590
 namespace f3m_00523590 {
 struct String5235 {int unk00,unk04,unk08;const char* unk0C;};
-extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,...);
+extern bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,...);
 struct Value5235 {int unk00;char unk04;int unk08;Value5235(){} Value5235(const Value5235& other){unk00=other.unk00;unk04=other.unk04;unk08=other.unk08;}};
-struct Resource5235 {int unk00;char unk04;int unk08;Resource5235():unk00(-1),unk04(0),unk08(0){} Resource5235& operator=(const Value5235& other){unk00=other.unk00;unk04=other.unk04;unk08=other.unk08;return *this;} void FUN_00bd00c0(int);};
+struct Resource5235 {int unk00;char unk04;int unk08;Resource5235():unk00(-1),unk04(0),unk08(0){} Resource5235& operator=(const Value5235& other){unk00=other.unk00;unk04=other.unk04;unk08=other.unk08;return *this;} void BSSoundHandle_Play(int);};
 struct Manager5235 {Value5235* FUN_00bcfbb0(Value5235*,const char*,unsigned);};
 extern Manager5235* DAT_011790c8;
 __forceinline Value5235& GetResource5235(Value5235* temp,const char* path,unsigned flags){return *DAT_011790c8->FUN_00bcfbb0(temp,path,flags);}
 // pdb: Script::PlaySoundFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00523590(int a,int b,int c,int d,int e,int f,int g,int h){String5235* text=0;int mode=0;Resource5235 resource;if(FUN_00517950(a,b,h,c,d,e,f,&text,&mode)){Value5235 temp;resource=GetResource5235(&temp,text->unk0C,(mode>0?0x20:0x40000000)|0x101);resource.FUN_00bd00c0(0);}return true;}
+bool Script_PlaySoundFunction(int a,int b,int c,int d,int e,int f,int g,int h){String5235* text=0;int mode=0;Resource5235 resource;if(Script_ParseParameters(a,b,h,c,d,e,f,&text,&mode)){Value5235 temp;resource=GetResource5235(&temp,text->unk0C,(mode>0?0x20:0x40000000)|0x101);resource.BSSoundHandle_Play(0);}return true;}
 }   // namespace f3m_00523590
 
 // @f3 0x005240a0
 namespace f3m_005240a0 {
 struct Manager5240a0 {void BGSSaveLoadManager_SaveGame(const char*,int,bool);};
 extern Manager5240a0* DAT_010799fc;
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,char*,int*);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,char*,int*);
 // pdb: Script::SaveGame | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005240a0(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){char text[512];int mode=0;if(!FUN_00517950(a,b,h,c,d,e,f,text,&mode))return false;DAT_010799fc->BGSSaveLoadManager_SaveGame(text,-1,mode!=0);return true;}
+bool __cdecl Script_SaveGame(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){char text[512];int mode=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,text,&mode))return false;DAT_010799fc->BGSSaveLoadManager_SaveGame(text,-1,mode!=0);return true;}
 }   // namespace f3m_005240a0
 
 // @f3 0x00529d50
 namespace f3m_00529d50 {
-__declspec(thread) bool DAT_0117c250=false;extern char DAT_00f47aa8,DAT_00f47ac4;extern const char DAT_00dd6d30[];void* __cdecl FUN_00c0050a(void*,long,void*,void*,int);void __cdecl FUN_006195d0(const char*,...);bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
+__declspec(thread) bool DAT_0117c250=false;extern char DAT_00f47aa8,DAT_00f47ac4;extern const char DAT_00dd6d30[];void* __cdecl __RTDynamicCast_2(void*,long,void*,void*,int);void __cdecl FUN_006195d0(const char*,...);bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,int*);
 struct Actor529D {int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;int unk0A8;int unk0AC;int unk0B0;int unk0B4;int unk0B8;int unk0BC;int unk0C0;int unk0C4;int unk0C8;int unk0CC;int unk0D0;int unk0D4;int unk0D8;int unk0DC;int unk0E0;int unk0E4;int unk0E8;int unk0EC;int unk0F0;int unk0F4;int unk0F8;int unk0FC;int unk100;int unk104;int unk108;int unk10C;int unk110;int unk114;unsigned char unk118;bool enabled;};
 // pdb: Script::SetForceSneak | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
-bool __cdecl Script_SetForceSneak(void* a,void* b,void* reference,void* d,void* e,void* f,double* output,void* g){Actor529D* actor=(Actor529D*)FUN_00c0050a(reference,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor){*output=1.0;int value=0;if(!FUN_00517950(a,b,g,reference,d,e,f,&value))return false;actor->enabled=value!=0;if(DAT_0117c250)FUN_006195d0(DAT_00dd6d30,value);}return true;}
+bool __cdecl Script_SetForceSneak(void* a,void* b,void* reference,void* d,void* e,void* f,double* output,void* g){Actor529D* actor=(Actor529D*)__RTDynamicCast_2(reference,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor){*output=1.0;int value=0;if(!Script_ParseParameters(a,b,g,reference,d,e,f,&value))return false;actor->enabled=value!=0;if(DAT_0117c250)FUN_006195d0(DAT_00dd6d30,value);}return true;}
 }   // namespace f3m_00529d50
 
 // @f3 0x00529400
@@ -20138,12 +20152,12 @@ namespace N529400 {
 struct Player { char pad000[0x638]; int counter; };
 extern Player* DAT_0107a104;
 }
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned int* opcodeOffset, void* thisObj, void* containingObj, void* script, void* eventList, ...);
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned int* opcodeOffset, void* thisObj, void* containingObj, void* script, void* eventList, ...);
 // pdb: Script::ModAmountStolenSoldFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00529400(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* script, void* eventList, double* result, unsigned int* opcodeOffset) {
+bool Script_ModAmountStolenSoldFunction(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* script, void* eventList, double* result, unsigned int* opcodeOffset) {
     int amount = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &amount)) {
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &amount)) {
         return false;
     }
     N529400::DAT_0107a104->counter += amount;
@@ -20320,23 +20334,23 @@ bool Script_GetHitLocationFunction(void* a1,void* a2,void* owner,void* a4,void* 
 // @f3 0x00521b80
 namespace f3m_00521b80 {
 extern unsigned DAT_00f47ac4;extern unsigned DAT_00f47aa8;
-void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
-struct Target521b80 {void bhkCharacterController_SetSize(float);};struct Object521b80 {Target521b80* FUN_00764ea0();};
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,float*);
+void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
+struct Target521b80 {void bhkCharacterController_SetSize(float);};struct Object521b80 {Target521b80* MobileObject_GetCharController();};
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,float*);
 // pdb: Script::SetSizeFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(objrun_open), high
-bool __cdecl Script_SetSizeFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){float value=0.0f;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;Object521b80* object=(Object521b80*)FUN_00c0050a(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(object){Target521b80* target=object->FUN_00764ea0();if(target)target->bhkCharacterController_SetSize(value);}return true;}
+bool __cdecl Script_SetSizeFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){float value=0.0f;if(!Script_ParseParameters(a,b,h,c,d,e,f,&value))return false;Object521b80* object=(Object521b80*)__RTDynamicCast_2(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(object){Target521b80* target=object->MobileObject_GetCharController();if(target)target->bhkCharacterController_SetSize(value);}return true;}
 }   // namespace f3m_00521b80
 
 // @f3 0x00530030
 namespace f3m_00530030 {
 
 extern const float DAT_00db38b8; extern const double DAT_00dcd110,DAT_00dc2df0;
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,float*,int*);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,float*,int*);
 // pdb: Script::CosFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00530030(void* a,void* b,void* c,void* d,void* e,void* f,double* result,void* h) {
+bool __cdecl Script_CosFunction(void* a,void* b,void* c,void* d,void* e,void* f,double* result,void* h) {
  float value=0; int inverse=0;
- if(!FUN_00517950(a,b,h,c,d,e,f,&value,&inverse)) return false;
+ if(!Script_ParseParameters(a,b,h,c,d,e,f,&value,&inverse)) return false;
  if(inverse) { if(DAT_00db38b8>value) value=DAT_00db38b8; else if(value>1.0f) value=1.0f; float angle=(float)acos(value); *result=angle*DAT_00dcd110; }
  else {float angle=(float)(value*DAT_00dc2df0); float answer=(float)cos(angle); *result=answer;}
  return true;
@@ -20346,16 +20360,17 @@ bool __cdecl FUN_00530030(void* a,void* b,void* c,void* d,void* e,void* f,double
 // @f3 0x0052c2d0
 namespace f3m_0052c2d0 {
 extern unsigned DAT_00f47ac4;extern unsigned DAT_00f47aa8;
-void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 struct Object52c2d0 {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;void* target;};
 struct Target52c2d0 {void Actor_TrespassAlarm(Object52c2d0*,void*,int);};
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Target52c2d0**);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,Target52c2d0**);
 // pdb: Script::SendCrimeAlarmFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052c2d0(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){Target52c2d0* value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;Object52c2d0* object=(Object52c2d0*)FUN_00c0050a(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(value && object)value->Actor_TrespassAlarm(object,object->target,-1);return true;}
+bool __cdecl Script_SendCrimeAlarmFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){Target52c2d0* value=0;if(!Script_ParseParameters(a,b,h,c,d,e,f,&value))return false;Object52c2d0* object=(Object52c2d0*)__RTDynamicCast_2(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(value && object)value->Actor_TrespassAlarm(object,object->target,-1);return true;}
 }   // namespace f3m_0052c2d0
 
 // @f3 0x005334e0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005334e0 {
 extern char* DAT_0106cdcc;
 extern char DAT_00dd6000[];
@@ -20391,7 +20406,7 @@ struct StageObj
     char unk3d[0x23];
     unsigned char stage;    // 0x60
 
-    int FUN_0055c780();
+    int TESQuest_GetCurrentStage();
 };
 
 struct StageNode
@@ -20404,7 +20419,7 @@ void __cdecl FUN_006195d0(const char* fmt, ...);
 
 // pdb: Script::ShowQuestsFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, low, conflict (skyrim: `anonymous namespace'::ShowQuestsFunctor)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005334e0()
+bool __cdecl Script_ShowQuestsFunction()
 {
     StageNode* node = (StageNode*)(DAT_0106cdcc + 0xd4);
     if (node)
@@ -20417,7 +20432,7 @@ bool __cdecl FUN_005334e0()
             node = node->next;
             FUN_006195d0(DAT_00dd7cd4, obj->GetName(),
                          (obj->flags & 1) ? DAT_00dd6004 : DAT_00dd6000,
-                         obj->FUN_0055c780());
+                         obj->TESQuest_GetCurrentStage());
         } while (node);
     }
     return true;
@@ -20580,15 +20595,15 @@ struct Tls527b80 {
  unsigned char print;
 };
 __declspec(thread) Tls527b80 tls={0};
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,char*);
-void* TESForm_GetFormByEditorID(const char*);void* FUN_00c0050a(void*,int,const void*,const void*,int);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,char*);
+void* TESForm_GetFormByEditorID(const char*);void* __RTDynamicCast_2(void*,int,const void*,const void*,int);
 extern const char DAT_00dd6a7c[],DAT_00dd6a5c[];void FUN_006195d0(const char*,...);
 // pdb: Script::PlayVATSCamerasFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool Script_PlayVATSCamerasFunction(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7,void* a8){
  char text[512];
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,text))return false;
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,text))return false;
  void* found=TESForm_GetFormByEditorID(text);
- DAT_0108d008=FUN_00c0050a(found,0,&DAT_00f46078,&DAT_00f50750,0);
+ DAT_0108d008=__RTDynamicCast_2(found,0,&DAT_00f46078,&DAT_00f50750,0);
  if(tls.print){if(DAT_0108d008)FUN_006195d0(DAT_00dd6a7c,text);else FUN_006195d0(DAT_00dd6a5c,text);}
  return true;
 }
@@ -20653,17 +20668,17 @@ extern __declspec(thread) unsigned char tlsBlock[0x251];
 namespace f3m_00520390 {
 
 
-void FUN_0061aed0();
-bool FUN_00619310();
+void Interface_ToggleDebugTextVisible();
+bool Interface_IsDebugTextVisible();
 void __cdecl FUN_006195d0(const char* fmt, ...);
 
 // pdb: Script::ToggleDebugTextFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00520390()
+bool Script_ToggleDebugTextFunction()
 {
-    FUN_0061aed0();
+    Interface_ToggleDebugTextVisible();
     if (tlsBlock[0x250])
-        FUN_006195d0("Debug Text -> %s", FUN_00619310() ? "On" : "Off");
+        FUN_006195d0("Debug Text -> %s", Interface_IsDebugTextVisible() ? "On" : "Off");
     return true;
 }
 }   // namespace f3m_00520390
@@ -20775,7 +20790,7 @@ extern Element** DAT_0107c0a8;
 void Script_AddPendingDisabledReference(Element* a, int b);
 extern char TD_TESObjectREFR;
 extern char TD_Actor;
-int __cdecl FUN_00c0050a(int inptr, int vfdelta, int srctype, int targettype, int isRef);
+int __cdecl __RTDynamicCast_2(int inptr, int vfdelta, int srctype, int targettype, int isRef);
 
 }
 
@@ -20785,7 +20800,7 @@ bool __cdecl FUN_00533840(unsigned int unused1, unsigned int unused2, void* this
                           unsigned int unused3, unsigned int unused4, f3m_00533840::FlagOwner* owner)
 {
     using namespace f3m_00533840;
-    Element* found = (Element*)FUN_00c0050a((int)thisObj, 0, (int)&TD_TESObjectREFR, (int)&TD_Actor, 0);
+    Element* found = (Element*)__RTDynamicCast_2((int)thisObj, 0, (int)&TD_TESObjectREFR, (int)&TD_Actor, 0);
     for (unsigned int i = 0; i < DAT_0107c0d0; i++) {
         Element* e = DAT_0107c0a8[i];
         if (e && e->slot_064() && e != found && !HasFlag11(e->unk08)) {
@@ -20803,7 +20818,7 @@ class Node52ae0;
 
 class Ref52ae0 {
 public:
-    Node52ae0* FUN_004e78e0();
+    Node52ae0* TESObjectREFR_GetEnableStateParent();
 };
 
 class Node52ae0 {
@@ -20814,7 +20829,7 @@ public:
     int unk0C;
 };
 
-extern void __cdecl FUN_00516790(unsigned int* value, double* out);
+extern void __cdecl Script_PutNumericIDInDouble(unsigned int* value, double* out);
 extern void __cdecl FUN_006195d0(const char* format, ...);
 
 __declspec(thread) char g_GetParentRefDebug;
@@ -20824,9 +20839,9 @@ bool __cdecl Script_GetParentRefFunction(int a1, int a2, Ref52ae0* ref, int a4, 
 {
     *out = 0.0;
     unsigned int value = 0;
-    if (ref && ref->FUN_004e78e0()) {
-        value = (unsigned int)ref->FUN_004e78e0()->unk0C;
-        FUN_00516790(&value, out);
+    if (ref && ref->TESObjectREFR_GetEnableStateParent()) {
+        value = (unsigned int)ref->TESObjectREFR_GetEnableStateParent()->unk0C;
+        Script_PutNumericIDInDouble(&value, out);
     }
     if (g_GetParentRefDebug)
         FUN_006195d0("GetParentRef >> (%08x)", value);
@@ -20857,11 +20872,11 @@ bool __cdecl Script_IsActorFunction(int unused1, int unused2, void* thisObj,
 // @f3 0x00536960
 namespace f3m_00536960 {
 namespace Match5369 {
-struct Item5369 {void FUN_0055c690(int);};struct Node5369 {Item5369* item;Node5369* next;bool Empty(){return !next&&!item;}};
+struct Item5369 {void TESQuest_SetEnabled(int);};struct Node5369 {Item5369* item;Node5369* next;bool Empty(){return !next&&!item;}};
 struct Handler5369 {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;int unk24;int unk28;int unk2C;int unk30;int unk34;int unk38;int unk3C;int unk40;int unk44;int unk48;int unk4C;int unk50;int unk54;int unk58;int unk5C;int unk60;int unk64;int unk68;int unk6C;int unk70;int unk74;int unk78;int unk7C;int unk80;int unk84;int unk88;int unk8C;int unk90;int unk94;int unk98;int unk9C;int unkA0;int unkA4;int unkA8;int unkAC;int unkB0;int unkB4;int unkB8;int unkBC;int unkC0;int unkC4;int unkC8;int unkCC;int unkD0;Node5369 unkD4;};extern Handler5369* DAT_0106cdcc;
 extern __declspec(thread) bool DAT_0117c250;extern const char DAT_00dd888c[];extern void __cdecl FUN_006195d0(const char*,...);
 // pdb: Script::StartAllQuests | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
-bool Script_StartAllQuests(int a,int b,int c,int d,int e,int f,double* result,int h){for(Node5369* node=&DAT_0106cdcc->unkD4;node&&!node->Empty();node=node->next)node->item->FUN_0055c690(1);if(DAT_0117c250)FUN_006195d0(DAT_00dd888c,*result);return true;}
+bool Script_StartAllQuests(int a,int b,int c,int d,int e,int f,double* result,int h){for(Node5369* node=&DAT_0106cdcc->unkD4;node&&!node->Empty();node=node->next)node->item->TESQuest_SetEnabled(1);if(DAT_0117c250)FUN_006195d0(DAT_00dd888c,*result);return true;}
 }
 }   // namespace f3m_00536960
 
@@ -21044,8 +21059,8 @@ namespace f3m_005383d0 {
 class TESObjectREFR { public: virtual ~TESObjectREFR(); };
 struct NiAVObject;
 extern const float DAT_00dbe1e0;
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*,int*,int*);
-struct ActorProcessStub { void FUN_008e2af0(bool,bool,bool); };
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,int*,int*,int*);
+struct ActorProcessStub { void bhkRagdollController_UpdateDebugSkeleton(bool,bool,bool); };
 struct ActorView {
 int unk00;
 int unk04;
@@ -21088,16 +21103,16 @@ int unk94;
 int unk98;
 int unk9c;
 int unka0;
-ActorProcessStub* pProcess; NiAVObject* FUN_00424eb0(); void FUN_00703ab0(NiAVObject*,float); };
+ActorProcessStub* pProcess; NiAVObject* TESObjectREFR_Get3D(); void Actor_FadeSkins(NiAVObject*,float); };
 // @fnv 0x005db290
 // pdb: Script::DrawSkeleton | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005383d0(int paramInfo, int scriptData, TESObjectREFR* thisObj, int containingObj, int scriptObj, int locals, double& result, int opcodeOffsetPtr)
+bool __cdecl Script_DrawSkeleton(int paramInfo, int scriptData, TESObjectREFR* thisObj, int containingObj, int scriptObj, int locals, double& result, int opcodeOffsetPtr)
 {
     int c = 0;
     int b = 0;
     int a = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, (int)thisObj, containingObj, scriptObj, locals, &c, &b, &a))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, (int)thisObj, containingObj, scriptObj, locals, &c, &b, &a))
         return false;
     if (thisObj) {
         ActorView* actor = (ActorView*)dynamic_cast<Actor*>(thisObj);
@@ -21105,12 +21120,12 @@ bool __cdecl FUN_005383d0(int paramInfo, int scriptData, TESObjectREFR* thisObj,
         bool bC = b;
         bool bA = a;
         if (actor && actor->pProcess) {
-            NiAVObject* obj = actor->FUN_00424eb0();
+            NiAVObject* obj = actor->TESObjectREFR_Get3D();
             if (bB || bC || bA)
-                actor->FUN_00703ab0(obj, DAT_00dbe1e0);
+                actor->Actor_FadeSkins(obj, DAT_00dbe1e0);
             else
-                actor->FUN_00703ab0(obj, 1.0f);
-            actor->pProcess->FUN_008e2af0(bB, bC, bA);
+                actor->Actor_FadeSkins(obj, 1.0f);
+            actor->pProcess->bhkRagdollController_UpdateDebugSkeleton(bB, bC, bA);
         }
     }
     return true;
@@ -21124,13 +21139,13 @@ class ScriptParameter;
 class TESObjectREFR;
 class Script;
 class ScriptLocals;
-bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
-bool __cdecl FUN_00796010(const char*, float);
+bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
+bool __cdecl CombatAction_SetCombatActionCost(const char*, float);
 void __cdecl FUN_006195d0(const char*, ...);
 extern __declspec(thread) unsigned char DAT_0117c250;
 // pdb: Script::SetCombatActionCostFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052ce50(const ScriptParameter* apParameters,
+bool __cdecl Script_SetCombatActionCostFunction(const ScriptParameter* apParameters,
                          const char* apCompiledParams,
                          TESObjectREFR* apRefObject,
                          TESObjectREFR* apContainer,
@@ -21143,12 +21158,12 @@ bool __cdecl FUN_0052ce50(const ScriptParameter* apParameters,
     float fcost = 0.0f;
     bool bsuccess;
 
-    if (!FUN_00517950(apParameters, apCompiledParams, auiOffset,
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset,
                      apRefObject, apContainer, apScript, apScriptLocals,
                      &pactionName, &fcost))
         return false;
 
-    bsuccess = FUN_00796010(pactionName, fcost);
+    bsuccess = CombatAction_SetCombatActionCost(pactionName, fcost);
 
     if (DAT_0117c250)
     {
@@ -21167,7 +21182,7 @@ bool __cdecl FUN_0052ce50(const ScriptParameter* apParameters,
 namespace f3m_00520c70 {
 class TESObjectREFR { public: virtual ~TESObjectREFR(); };
 class ScriptParameter; class Script; class ScriptLocals;
-bool __cdecl FUN_00517950(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
 void __cdecl FUN_006195d0(const char*,...);
 struct ActorProcessState {
 unsigned int unk00;
@@ -21216,7 +21231,7 @@ unsigned int unka8;
 unsigned int unkac;
 unsigned int unkb0;
 bool enabled; };
-struct ActorProcessCalls { void FUN_006f4d30(); const char* FUN_004e9a10(); };
+struct ActorProcessCalls { void FUN_006f4d30(); const char* TESObjectREFR_GetFullName(); };
 struct ProcessReset { void ProcessLists_TurnOffMovementinHigh(); };
 extern bool DAT_0108c3e4;
 struct TLSData278 {
@@ -21374,12 +21389,12 @@ extern __declspec(thread) TLSData278 tlsData;
 // pdb: Script::ToggleAI | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool Script_ToggleAI(const ScriptParameter* params, const char* scriptData, TESObjectREFR* ref, TESObjectREFR* container, Script* script, ScriptLocals* locals, double& result, unsigned int& offset) {
  Actor* actor = 0;
- if (!FUN_00517950(params,scriptData,&offset,ref,container,script,locals,&actor)) return false;
+ if (!Script_ParseParameters(params,scriptData,&offset,ref,container,script,locals,&actor)) return false;
  if (!actor) actor = dynamic_cast<Actor*>(ref);
  if (actor) {
   ((ActorProcessState*)actor)->enabled = !((ActorProcessState*)actor)->enabled;
   ((ActorProcessCalls*)actor)->FUN_006f4d30();
-  if (tlsData.bConsoleEcho) FUN_006195d0("%s processing is  %s",((ActorProcessCalls*)actor)->FUN_004e9a10(),((ActorProcessState*)actor)->enabled ? "On" : "Off");
+  if (tlsData.bConsoleEcho) FUN_006195d0("%s processing is  %s",((ActorProcessCalls*)actor)->TESObjectREFR_GetFullName(),((ActorProcessState*)actor)->enabled ? "On" : "Off");
  } else {
   DAT_0108c3e4 = !DAT_0108c3e4;
   if (tlsData.bConsoleEcho) FUN_006195d0("All AI Processing is  %s",DAT_0108c3e4 ? "On" : "Off");
@@ -21441,7 +21456,7 @@ struct ActorLayout {
     int unkb0;
     bool processingDisabled;
 };
-struct ActorName { const char* FUN_004e9a10(); };
+struct ActorName { const char* TESObjectREFR_GetFullName(); };
 extern __declspec(thread) bool DAT_0117c250;
 void __cdecl FUN_006195d0(const char*, ...);
 // pdb: Script::IsActorsAIOff | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low
@@ -21456,7 +21471,7 @@ bool __cdecl FUN_00520bf0(void* parameters, const char* scriptData, ::TESObjectR
         else
             result = 0;
         if (DAT_0117c250)
-            FUN_006195d0("%s processing is  %s", ((ActorName*)actor)->FUN_004e9a10(), ((ActorLayout*)actor)->processingDisabled ? "On" : "Off");
+            FUN_006195d0("%s processing is  %s", ((ActorName*)actor)->TESObjectREFR_GetFullName(), ((ActorLayout*)actor)->processingDisabled ? "On" : "Off");
     }
     return true;
 }
@@ -21631,7 +21646,7 @@ bool __cdecl Script_ToggleCombatAI() {
 // @f3 0x0052b9f0
 namespace RumorCondition0334 {
 class ScriptParameter; class TESObjectREFR; class Script; class ScriptLocals;
-bool __cdecl FUN_00512350(TESObjectREFR*,void*,void*,double&);
+bool __cdecl Script_IsTorchOutConditionFunction(TESObjectREFR*,void*,void*,double&);
 void __cdecl FUN_006195d0(const char*,...);
 struct TLSState {
  unsigned unk000;
@@ -21789,7 +21804,7 @@ extern __declspec(thread) TLSState g_tls;
 // pdb: Script::IsPlayersLastRiddenHorseFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool Script_IsPlayersLastRiddenHorseFunction(const ScriptParameter* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, double& afReturnValue, unsigned int& auiOffset)
 {
-    bool bretval = FUN_00512350(apRefObject, 0, 0, afReturnValue);
+    bool bretval = Script_IsTorchOutConditionFunction(apRefObject, 0, 0, afReturnValue);
     if (g_tls.bDebug)
         FUN_006195d0("Actor players last ridden horse >> %0.2f", afReturnValue);
     return bretval;
@@ -21802,9 +21817,9 @@ namespace f3m_005369c0 {
 extern __declspec(thread) char g5369c0[];
 
 namespace n5369c0 {
-struct Stage { void FUN_00547860(int flag); };
+struct Stage { void BGSQuestObjective_SetState(int flag); };
 struct Quest;
-struct Target { void FUN_0055e8a0(Quest* quest, int flag); };
+struct Target { void TESQuestStage_SetDone_2(Quest* quest, int flag); };
 template <class T> struct QNode { T* data; QNode* next; };
 struct Quest {
     char pad[0x44];
@@ -21817,7 +21832,7 @@ struct Data {
 };
 extern Data* DAT_0106cdcc;
 char FUN_00516780();
-void __cdecl FUN_00516770(char v);
+void __cdecl Script_SetProcessScripts(char v);
 void __cdecl FUN_006195d0(const char* fmt, ...);
 
 }
@@ -21830,7 +21845,7 @@ bool __cdecl Script_CompleteAllQuestStages(ParamInfo* paramInfo, void* scriptDat
     unsigned int* opcodeOffsetPtr)
 {
     char old = FUN_00516780();
-    FUN_00516770(0);
+    Script_SetProcessScripts(0);
     for (QNode<Quest>* n = &n5369c0::DAT_0106cdcc->quests; n; n = n->next) {
         if (!n->next && !n->data)
             break;
@@ -21838,17 +21853,17 @@ bool __cdecl Script_CompleteAllQuestStages(ParamInfo* paramInfo, void* scriptDat
         for (QNode<Target>* t = &q->targets; t; t = t->next) {
             if (!t->next && !t->data)
                 break;
-            t->data->FUN_0055e8a0(q, 1);
+            t->data->TESQuestStage_SetDone_2(q, 1);
         }
         for (QNode<Stage>* s = &q->stages; s; s = s->next) {
             if (!s->next && !s->data)
                 break;
             Stage* st = s->data;
-            st->FUN_00547860(1);
-            st->FUN_00547860(3);
+            st->BGSQuestObjective_SetState(1);
+            st->BGSQuestObjective_SetState(3);
         }
     }
-    FUN_00516770(old);
+    Script_SetProcessScripts(old);
     if (g5369c0[0x250])
         FUN_006195d0("All Quest Stages Completed.", *result);
     return true;
@@ -21882,16 +21897,16 @@ class PlayerSlots
 
 void __cdecl FUN_006195d0(const char* fmt, ...);
 
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8,
     unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, int* result);
 
 // pdb: Script::IsPlayerTagSkillFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052eb10(unsigned int a1, unsigned int a2, unsigned int a3,
+bool __cdecl Script_IsPlayerTagSkillFunction(unsigned int a1, unsigned int a2, unsigned int a3,
     unsigned int a4, unsigned int a5, unsigned int a6, double* out, unsigned int a8)
 {
     int result = -1;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &result))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result))
         return false;
 
     unsigned int id = result;
@@ -21916,8 +21931,8 @@ bool __cdecl FUN_0052eb10(unsigned int a1, unsigned int a2, unsigned int a3,
 namespace f3m_00521f20 {
 
 extern char DAT_00f47aa8, DAT_00f47ac4;
-extern void* __cdecl FUN_00c0050a(void*, int, void*, void*, int);
-extern bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned* opcodeOffset,
+extern void* __cdecl __RTDynamicCast_2(void*, int, void*, void*, int);
+extern bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned* opcodeOffset,
     void* reference, void* containingReference, void* script, void* eventList, ...);
 extern const char* __cdecl ActorValue_GetActorValueScriptName(unsigned actorValue);
 extern const char DAT_00dd64e4[];
@@ -22220,16 +22235,16 @@ public:
 
 // pdb: Script::ForceActorValueFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00521f20(void* paramInfo, void* scriptData, void* reference,
+bool __cdecl Script_ForceActorValueFunction(void* paramInfo, void* scriptData, void* reference,
     void* containingReference, void* script, void* eventList, double* result, unsigned* opcodeOffset)
 {
     unsigned actorValue = 0;
     int amount = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffset, reference,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, reference,
             containingReference, script, eventList, &actorValue, &amount))
         return false;
 
-    Actor* actor = static_cast<Actor*>(FUN_00c0050a(
+    Actor* actor = static_cast<Actor*>(__RTDynamicCast_2(
         reference, 0, &DAT_00f47aa8, &DAT_00f47ac4, 0));
     if (actor) {
         if (!(static_cast<unsigned char>(DAT_01073eb8[actorValue]->flags44 >> 14) & 1)) {
@@ -22560,17 +22575,17 @@ struct ActorV
 struct AVInfo { int unk00[17]; unsigned int unk44; };
 extern AVInfo* DAT_01073eb8[];
 extern __declspec(thread) bool t_consoleOn250;
-bool __cdecl FUN_00517950(void*, void*, void*, TESObjectREFR*, void*, void*, void*, ...);
+bool __cdecl Script_ParseParameters(void*, void*, void*, TESObjectREFR*, void*, void*, void*, ...);
 const char* __cdecl ActorValue_GetActorValueScriptName(int);
 void __cdecl FUN_006195d0(const char* fmt, ...);
 // pdb: Script::DamageActorValueFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00521ce0(void* paramInfo, void* scriptData, TESObjectREFR* thisObj, void* containingObj,
+bool __cdecl Script_DamageActorValueFunction(void* paramInfo, void* scriptData, TESObjectREFR* thisObj, void* containingObj,
     void* scriptObj, void* eventList, double* result, void* opcodeOffsetPtr)
 {
     int av = 0;
     float value = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &av, &value))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &av, &value))
         return false;
     ActorV* actor = (ActorV*)dynamic_cast<Actor*>(thisObj);
     if (actor)
@@ -22606,7 +22621,7 @@ bool __cdecl FUN_00521ce0(void* paramInfo, void* scriptData, TESObjectREFR* this
 extern __declspec(thread) bool t_bConsole52aae0;
 namespace f3m_0052aae0 {
 class TESBoundObject { public: virtual ~TESBoundObject(); };
-struct QBarter52a { void FUN_0044f8e0(unsigned int); };
+struct QBarter52a { void TESActorBaseData_SetBarterGold(unsigned int); };
 class TESNPC : public TESBoundObject {
 public:
  int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C;
@@ -22614,12 +22629,12 @@ public:
 };
 class TESObjectREFR { public: virtual ~TESObjectREFR(); int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; TESBoundObject* baseForm; };
 namespace f3m_0052aae0 {
-bool __cdecl FUN_00517950(void*, void*, unsigned int*, TESObjectREFR*, TESObjectREFR*, void*, void*, ...);
+bool __cdecl Script_ParseParameters(void*, void*, unsigned int*, TESObjectREFR*, TESObjectREFR*, void*, void*, ...);
 void __cdecl FUN_006195d0(const char* fmt, ...);
 }
 // pdb: Script::SetBarterGoldFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052aae0(void* paramInfo, void* scriptData, TESObjectREFR* thisObj, TESObjectREFR* containingObj,
+bool __cdecl Script_SetBarterGoldFunction(void* paramInfo, void* scriptData, TESObjectREFR* thisObj, TESObjectREFR* containingObj,
                           void* scriptObj, void* eventList, double* result, unsigned int* opcodeOffsetPtr)
 {
     unsigned int gold = 0;
@@ -22628,9 +22643,9 @@ bool __cdecl FUN_0052aae0(void* paramInfo, void* scriptData, TESObjectREFR* this
         TESBoundObject* base = ((TESObjectREFR*)actor)->baseForm;
         TESNPC* npc = dynamic_cast<TESNPC*>(base);
         if (npc) {
-            if (!f3m_0052aae0::FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &gold))
+            if (!f3m_0052aae0::Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &gold))
                 return false;
-            npc->unk30.FUN_0044f8e0(gold);
+            npc->unk30.TESActorBaseData_SetBarterGold(gold);
         }
         if (t_bConsole52aae0)
             f3m_0052aae0::FUN_006195d0(" Actor's base barter gold is  %d ", npc->unk3A);
@@ -22644,7 +22659,7 @@ extern __declspec(thread) bool t_bConsole52c350;
 extern unsigned int DAT_01067b6c;
 namespace f3m_0052c350 {
 namespace f3m_0052c350 {
-bool __cdecl FUN_00517950(void*, void*, unsigned int*, void*, void*, void*, void*, ...);
+bool __cdecl Script_ParseParameters(void*, void*, unsigned int*, void*, void*, void*, void*, ...);
 void __cdecl FUN_006195d0(const char* fmt, ...);
 
 // pdb: Script::ToggleCastShadows | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
@@ -22652,7 +22667,7 @@ bool __cdecl Script_ToggleCastShadows(void* paramInfo, void* scriptData, void* t
                           void* scriptObj, void* eventList, double* result, unsigned int* opcodeOffsetPtr)
 {
     unsigned int type = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &type))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &type))
         return false;
     if (type <= 6) {
         unsigned int bit = 1 << type;
@@ -22677,11 +22692,11 @@ bool __cdecl Script_ToggleCastShadows(void* paramInfo, void* scriptData, void* t
 namespace f3m_00536b30 {
 struct Full536{int vt;const char* name;const char* Get(){if(name)return name;return "";}};__declspec(thread) bool DAT_0117c250=false;
 struct Perk536b30 {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;const char* name;int unk20;int unk24;int unk28;int unk2C;int unk30;int unk34;unsigned short unk38;unsigned char maxRank;const char* GetName(){const char* current=name;if(current)return current;return "";}};
-struct Actor536b30 {void** table;const char* FUN_004e9a10();};
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Perk536b30**);
+struct Actor536b30 {void** table;const char* TESObjectREFR_GetFullName();};
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,Perk536b30**);
 void __cdecl GetOrCreateQuestInfo(const char*,...);
 // pdb: Script::AddPerkFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
-bool __cdecl Script_AddPerkFunction(void* a,void* b,Actor536b30* actor,void* d,void* e,void* f,void* g,void* h){Perk536b30* perk=0;if(!FUN_00517950(a,b,h,actor,d,e,f,&perk))return false;if(perk && ((bool(__thiscall*)(Actor536b30*))actor->table[64])(actor)){unsigned char rank=((unsigned char(__thiscall*)(Actor536b30*,Perk536b30*))actor->table[292])(actor,perk);if(perk->maxRank>rank){((void(__thiscall*)(Actor536b30*,Perk536b30*,unsigned char))actor->table[290])(actor,perk,(unsigned char)(rank+1));if(DAT_0117c250){const char* name=((Full536*)&perk->unk18)->Get();GetOrCreateQuestInfo("Added Perk %s to %s with rank %i",name,actor->FUN_004e9a10(),rank+1);}}}return true;}
+bool __cdecl Script_AddPerkFunction(void* a,void* b,Actor536b30* actor,void* d,void* e,void* f,void* g,void* h){Perk536b30* perk=0;if(!Script_ParseParameters(a,b,h,actor,d,e,f,&perk))return false;if(perk && ((bool(__thiscall*)(Actor536b30*))actor->table[64])(actor)){unsigned char rank=((unsigned char(__thiscall*)(Actor536b30*,Perk536b30*))actor->table[292])(actor,perk);if(perk->maxRank>rank){((void(__thiscall*)(Actor536b30*,Perk536b30*,unsigned char))actor->table[290])(actor,perk,(unsigned char)(rank+1));if(DAT_0117c250){const char* name=((Full536*)&perk->unk18)->Get();GetOrCreateQuestInfo("Added Perk %s to %s with rank %i",name,actor->TESObjectREFR_GetFullName(),rank+1);}}}return true;}
 }   // namespace f3m_00536b30
 
 // @f3 0x00535100
@@ -22693,7 +22708,7 @@ void NiMemFree(void* p);
 namespace f3m_00535100 {
 
 void __cdecl FUN_006195d0(const char* fmt, ...);
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, void* opcodeOffsetPtr, void* thisObj,
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, void* opcodeOffsetPtr, void* thisObj,
                           void* containingObj, void* scriptObj, void* eventList, ...);
 
 struct QRef {
@@ -22829,7 +22844,7 @@ struct QRef {
     int unk34;
     int unk38;
     void* unk3C;
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
 };
 
 class FUN_006b5c50 {
@@ -22915,7 +22930,7 @@ public:
 };
 
 struct QMgr { bool TES_IsCellLoaded(void* form, int flag); };
-struct QList { void FUN_00793f90(FUN_006b5c50* effect); };
+struct QList { void ProcessLists_AddTempEffect(FUN_006b5c50* effect); };
 extern QMgr* DAT_0107a0d8;
 extern QRef* DAT_0107a104;
 extern QList DAT_0107c0a0;
@@ -22928,12 +22943,12 @@ struct QMemContext {
 
 // pdb: Script::PlayMagicShader | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00535100(void* paramInfo, void* scriptData, QRef* thisObj, void* containingObj,
+bool __cdecl Script_PlayMagicShader(void* paramInfo, void* scriptData, QRef* thisObj, void* containingObj,
                           void* scriptObj, void* eventList, double* result, void* opcodeOffsetPtr)
 {
     float duration = -1.0f;
     void* shader = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &shader, &duration))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &shader, &duration))
         return false;
     if (!thisObj)
         thisObj = DAT_0107a104;
@@ -22942,18 +22957,18 @@ bool __cdecl FUN_00535100(void* paramInfo, void* scriptData, QRef* thisObj, void
         QMemContext context(0x32);
         FUN_006b5c50* effect = new FUN_006b5c50(thisObj, shader, duration);
         if (effect->IsValid()) {
-            DAT_0107c0a0.FUN_00793f90(effect);
+            DAT_0107c0a0.ProcessLists_AddTempEffect(effect);
             if (DAT_0117c250) {
-                if (thisObj->FUN_004e9a10())
-                    FUN_006195d0("Shader effect has been applied to %s", thisObj->FUN_004e9a10());
+                if (thisObj->TESObjectREFR_GetFullName())
+                    FUN_006195d0("Shader effect has been applied to %s", thisObj->TESObjectREFR_GetFullName());
                 else
                     FUN_006195d0("Shader effect has been applied to reference");
             }
         } else {
             effect->Destroy(true);
             if (DAT_0117c250) {
-                if (thisObj->FUN_004e9a10())
-                    FUN_006195d0("Shader effect initialization failed for %s", thisObj->FUN_004e9a10());
+                if (thisObj->TESObjectREFR_GetFullName())
+                    FUN_006195d0("Shader effect initialization failed for %s", thisObj->TESObjectREFR_GetFullName());
                 else
                     FUN_006195d0("Shader effect initialization failed for reference");
             }
@@ -22979,12 +22994,12 @@ struct FloatOption {
     unsigned int type00;
     float value04;
     const char* name08;
-    float* FUN_00401eb0();
+    float* CombatController_SetActualMoveMode();
 };
 extern FloatOption DAT_0108cc08;
 extern __declspec(thread) bool DAT_0117c250;
 extern const char DAT_00db3438[];
-bool __cdecl FUN_00517950(void*,void*,unsigned int*,void*,void*,void*,void*,...);
+bool __cdecl Script_ParseParameters(void*,void*,unsigned int*,void*,void*,void*,void*,...);
 void __cdecl FUN_006195d0(const char*,...);
 extern BoolOption DAT_0108c738; // cover
 extern BoolOption DAT_0108c764; // covertext
@@ -23007,12 +23022,12 @@ extern BoolOption DAT_0108c6c4; // area
 
 // pdb: Script::ToggleCombatDebugFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00536ca0(void* paramInfo,void* scriptData,void* thisObject,void* containingObject,
+bool __cdecl Script_ToggleCombatDebugFunction(void* paramInfo,void* scriptData,void* thisObject,void* containingObject,
                          void* scriptObject,void* eventList,double* result,unsigned int* opcodeOffset)
 {
     char option[512];
     strcpy(option,DAT_00db3438);
-    if (!FUN_00517950(paramInfo,scriptData,opcodeOffset,thisObject,containingObject,scriptObject,eventList,option))
+    if (!Script_ParseParameters(paramInfo,scriptData,opcodeOffset,thisObject,containingObject,scriptObject,eventList,option))
         return false;
     if (!strlen(option)) {
         bool any=DAT_0108c738.value04 ||
@@ -23108,11 +23123,11 @@ bool __cdecl FUN_00536ca0(void* paramInfo,void* scriptData,void* thisObject,void
         if (DAT_0117c250)
             FUN_006195d0("Combat Debug Text color changed to %s",*DAT_0108cbd0.FUN_00405070()?"Dark":"Light");
     } else if (!_stricmp(option,"size")) {
-        DAT_0108cc08.value04=static_cast<float>(*DAT_0108cc08.FUN_00401eb0()-static_cast<double>(0.1f));
-        if (*DAT_0108cc08.FUN_00401eb0()<=static_cast<double>(0.05f))
+        DAT_0108cc08.value04=static_cast<float>(*DAT_0108cc08.CombatController_SetActualMoveMode()-static_cast<double>(0.1f));
+        if (*DAT_0108cc08.CombatController_SetActualMoveMode()<=static_cast<double>(0.05f))
             DAT_0108cc08.value04=1.0f;
         if (DAT_0117c250)
-            FUN_006195d0("Combat Debug Text size changed to %.2f",*DAT_0108cc08.FUN_00401eb0());
+            FUN_006195d0("Combat Debug Text size changed to %.2f",*DAT_0108cc08.CombatController_SetActualMoveMode());
     } else if (!_stricmp(option,"unreach") || !_stricmp(option,"unreachable")) {
         DAT_0108c6a8.value04=!*DAT_0108c6a8.FUN_00405070();
         if (DAT_0117c250)
@@ -23142,19 +23157,19 @@ extern __declspec(thread) bool DAT_0117c250;
 namespace f3m_0052e630 {
 namespace task0688 {
 struct ScriptParameter; struct TESObjectREFR; struct Script; struct ScriptLocals;
-bool __cdecl FUN_00517950(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
 struct Holder { void FUN_0062a7d0(const char*); };
-Holder* __cdecl FUN_0062b5d0(bool);
+Holder* __cdecl MenuConsole_Instance(bool);
 void __cdecl FUN_006195d0(const char*,...);
 // pdb: Script::SetConsoleOutputFileFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool __cdecl Script_SetConsoleOutputFileFunction(const ScriptParameter* parameters,const char* scriptData,TESObjectREFR* thisObject,TESObjectREFR* container,Script* script,ScriptLocals* locals,double& result,unsigned int& opcodeOffset) {
 char filename[260];
-if (!FUN_00517950(parameters,scriptData,&opcodeOffset,thisObject,container,script,locals,filename)) return false;
+if (!Script_ParseParameters(parameters,scriptData,&opcodeOffset,thisObject,container,script,locals,filename)) return false;
 if (filename[0]==0 || filename[0]=='0') {
 if(DAT_0117c250) FUN_006195d0("SetConsoleOutputFilename >> OUTPUT_DISABLED");
-FUN_0062b5d0(true)->FUN_0062a7d0(0);
+MenuConsole_Instance(true)->FUN_0062a7d0(0);
 } else {
-FUN_0062b5d0(true)->FUN_0062a7d0(filename);
+MenuConsole_Instance(true)->FUN_0062a7d0(filename);
 if(DAT_0117c250) FUN_006195d0("SetConsoleOutputFilename >> '%s'",filename);
 }
 return true;
@@ -23166,10 +23181,10 @@ return true;
 class ScriptParameter;class TESObjectREFR;class Script;class ScriptLocals;
 namespace task1163 {
 extern const char DAT_00dd6f88[];
-bool FUN_00517950(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,::Script*,ScriptLocals*,...);
+bool Script_ParseParameters(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,::Script*,ScriptLocals*,...);
 struct FUN_00791a20_ProcessLists
 {
-    void FUN_00791a20(int count);
+    void ProcessLists_FlushNonPersistentActors(int count);
 };
 
 extern FUN_00791a20_ProcessLists DAT_0107c0a0;
@@ -23181,7 +23196,7 @@ extern __declspec(thread) unsigned char tls_flag;
 
 // pdb: Script::FlushPersistantActors | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052bf80(const ScriptParameter* apParameters,
+bool Script_FlushPersistantActors(const ScriptParameter* apParameters,
                   const char* apCompiledParams,
                   TESObjectREFR* apRefObject,
                   TESObjectREFR* apContainer,
@@ -23192,14 +23207,14 @@ bool FUN_0052bf80(const ScriptParameter* apParameters,
 {
     int iCount = 0;
 
-    if (!FUN_00517950(apParameters, apCompiledParams, &auiOffset,
+    if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset,
                      apRefObject, apContainer, apScript, apScriptLocals,
                      &iCount))
     {
         return false;
     }
 
-    DAT_0107c0a0.FUN_00791a20(iCount);
+    DAT_0107c0a0.ProcessLists_FlushNonPersistentActors(iCount);
 
 // @fnv 0x005d4400
     if (tls_flag)
@@ -23278,14 +23293,14 @@ unsigned int unk10;
 unsigned int unk14;
 unsigned int unk18;
 LockDoorForm* baseForm;
-bool FUN_004e8040(int);
+bool TESObjectREFR_GetAction(int);
 void TESObjectREFR_AddLockChange();
 };
 struct LockRefr:TESObjectREFR {
 LockExtraData* TESObjectREFR_GetLock(); LockExtraData* TESObjectREFR_AddLock();
-ExtraLock* TESObjectREFR_GetTeleport(); const char* FUN_004e9a10();
+ExtraLock* TESObjectREFR_GetTeleport(); const char* TESObjectREFR_GetFullName();
 };
-bool __cdecl FUN_00517950(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
 bool __cdecl BGSOpenCloseForm_SetOpenState(TESObjectREFR*,bool,bool);
 void __cdecl FUN_004a8410(TESObjectREFR*,bool);
 void __cdecl FUN_006195d0(const char*,...);
@@ -23297,10 +23312,10 @@ bool Script_LockFunction(const ScriptParameter* parameters, const char* scriptDa
 
     int iLockLevel = 0;
     int iAsOwner = 0;
-    if (!FUN_00517950(parameters, scriptData, &opcodeOffset, thisObject, container, script, locals, &iLockLevel, &iAsOwner))
+    if (!Script_ParseParameters(parameters, scriptData, &opcodeOffset, thisObject, container, script, locals, &iLockLevel, &iAsOwner))
         return false;
 
-    if (thisObject->FUN_004e8040(4))
+    if (thisObject->TESObjectREFR_GetAction(4))
         BGSOpenCloseForm_SetOpenState(thisObject, false, true);
 
     LockExtraData* pLock = thisObject->TESObjectREFR_GetLock();
@@ -23336,7 +23351,7 @@ bool Script_LockFunction(const ScriptParameter* parameters, const char* scriptDa
     }
 
     if (consoleDebug)
-        FUN_006195d0("Locked %s with lock level %d", thisObject->FUN_004e9a10(), iLockLevel);
+        FUN_006195d0("Locked %s with lock level %d", thisObject->TESObjectREFR_GetFullName(), iLockLevel);
 
     return true;
 }
@@ -23349,8 +23364,8 @@ bool Script_LockFunction(const ScriptParameter* parameters, const char* scriptDa
 namespace task1349 {
 struct Player {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18; int fallback;};
 extern Player* DAT_0107a104;
-bool FUN_00517950(int,int,int,int,int,int,int,int*,int*);
-void FUN_005151d0(int,int,int,double*);
+bool Script_ParseParameters(int,int,int,int,int,int,int,int*,int*);
+void Script_GetCellOwnershipConditionFunction(int,int,int,double*);
 // pdb: Script::GetCellOwnershipFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::UseSkillFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool FUN_0052b250(int a,int b,int c,int d,int e,int f,double* result,int h) {
@@ -23360,9 +23375,9 @@ bool FUN_0052b250(int a,int b,int c,int d,int e,int f,double* result,int h) {
   int parsedValue;
   parsedValue=0;
   fallback=0;
-  if(!FUN_00517950(a,b,h,c,d,e,f,&parsedValue,&fallback))return false;
+  if(!Script_ParseParameters(a,b,h,c,d,e,f,&parsedValue,&fallback))return false;
   if(fallback==0)fallback=DAT_0107a104->fallback;
-  FUN_005151d0(c,parsedValue,fallback,result);
+  Script_GetCellOwnershipConditionFunction(c,parsedValue,fallback,result);
   return true;
  }
 }
@@ -23371,14 +23386,14 @@ bool FUN_0052b250(int a,int b,int c,int d,int e,int f,double* result,int h) {
 // @f3 0x00523830
 namespace audio1351 {
 struct ScriptParameter; struct TESObjectREFR; struct Script; struct ScriptLocals;
-bool __cdecl FUN_00517950(const ScriptParameter*,const char*,unsigned*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*,const char*,unsigned*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
 struct Audio {void BSAudio_MuteType(unsigned,unsigned,unsigned);};
 extern Audio* DAT_011790c8;
 // pdb: Script::FadeSFXFunction | TESScriptFunctions.obj | fnv360_0822_retail, uconst, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_00523830(const ScriptParameter* params,const char* data,TESObjectREFR* object,TESObjectREFR* actor,Script* script,ScriptLocals* locals,double& result,unsigned& offset) {
  float fadeTime=1.0f;
- if(FUN_00517950(params,data,&offset,object,actor,script,locals,&fadeTime)) {
+ if(Script_ParseParameters(params,data,&offset,object,actor,script,locals,&fadeTime)) {
   DAT_011790c8->BSAudio_MuteType(0x18002003,static_cast<unsigned>(fadeTime)*1000,6000);
  }
  return true;
@@ -23390,7 +23405,7 @@ extern const char* DAT_00f6381c;extern const char DAT_00dd6a28[];extern float DA
 namespace f3m_00526250 {
 namespace task1380 {
 struct Parameter;struct Script;struct Locals;
-struct Marker {bool FUN_00422810();void MapMarkerData_SetVisible(bool);bool FUN_00422840();void MapMarkerData_SetTravelLoc(bool);};
+struct Marker {bool MapMarkerData_GetVisible();void MapMarkerData_SetVisible(bool);bool MapMarkerData_GetTravelLoc();void MapMarkerData_SetTravelLoc(bool);};
 struct Ref {
 virtual void v0();
 virtual void v1();
@@ -23411,21 +23426,21 @@ virtual void v15();
 virtual void v16();
 virtual void v17();
 virtual void Mark(unsigned int);Marker* TESObjectREFR_GetMapMarkerData();};
-bool __cdecl FUN_00517950(const Parameter*,const char*,unsigned*,Ref*,Ref*,Script*,Locals*,...);
-bool __cdecl FUN_0061b850(const char*,int,const char*,const char*,float);
+bool __cdecl Script_ParseParameters(const Parameter*,const char*,unsigned*,Ref*,Ref*,Script*,Locals*,...);
+bool __cdecl Interface_ShowMessage(const char*,int,const char*,const char*,float);
 // pdb: Script::ShowMap | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00526250(const Parameter* params,const char* data,Ref* reference,Ref* container,Script* script,Locals* locals,double& result,unsigned* offset){
+bool Script_ShowMap(const Parameter* params,const char* data,Ref* reference,Ref* container,Script* script,Locals* locals,double& result,unsigned* offset){
  bool marker=false;
  Ref* travel=0;int changed=0;
- if(!FUN_00517950(params,data,offset,reference,container,script,locals,&travel,&changed))return false;
+ if(!Script_ParseParameters(params,data,offset,reference,container,script,locals,&travel,&changed))return false;
  if(travel && travel->TESObjectREFR_GetMapMarkerData()){
- if(!travel->TESObjectREFR_GetMapMarkerData()->FUN_00422810())marker=true;
+ if(!travel->TESObjectREFR_GetMapMarkerData()->MapMarkerData_GetVisible())marker=true;
  travel->TESObjectREFR_GetMapMarkerData()->MapMarkerData_SetVisible(true);
  travel->Mark(0x80000000);
- if(changed){if(!travel->TESObjectREFR_GetMapMarkerData()->FUN_00422840())marker=true;travel->TESObjectREFR_GetMapMarkerData()->MapMarkerData_SetTravelLoc(true);}
+ if(changed){if(!travel->TESObjectREFR_GetMapMarkerData()->MapMarkerData_GetTravelLoc())marker=true;travel->TESObjectREFR_GetMapMarkerData()->MapMarkerData_SetTravelLoc(true);}
  }
- if(marker)FUN_0061b850(DAT_00f6381c,0,DAT_00dd6a28,0,DAT_00dbcbd0);
+ if(marker)Interface_ShowMessage(DAT_00f6381c,0,DAT_00dd6a28,0,DAT_00dbcbd0);
  result=1.0;return true;
 }
 }
@@ -23435,11 +23450,11 @@ bool FUN_00526250(const Parameter* params,const char* data,Ref* reference,Ref* c
 namespace f3m_0052c9a0 {
 namespace script1431 {
 struct Params;struct Ref;struct Script;struct Locals;
-bool __cdecl FUN_00517950(const Params*,const char*,unsigned*,Ref*,Ref*,Script*,Locals*,...);
-struct Player {void FUN_0076ca80(int);};extern Player* DAT_0107a104;
+bool __cdecl Script_ParseParameters(const Params*,const char*,unsigned*,Ref*,Ref*,Script*,Locals*,...);
+struct Player {void PlayerCharacter_RewardKarma(int);};extern Player* DAT_0107a104;
 // pdb: Script::RewardKarmaFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052c9a0(const Params* a,const char* b,Ref* c,Ref* d,Script* e,Locals* f,double* result,unsigned* offset){int value=0;if(!FUN_00517950(a,b,offset,c,d,e,f,&value))return false;DAT_0107a104->FUN_0076ca80(value);return true;}
+bool __cdecl Script_RewardKarmaFunction(const Params* a,const char* b,Ref* c,Ref* d,Script* e,Locals* f,double* result,unsigned* offset){int value=0;if(!Script_ParseParameters(a,b,offset,c,d,e,f,&value))return false;DAT_0107a104->PlayerCharacter_RewardKarma(value);return true;}
 }
 }   // namespace f3m_0052c9a0
 
@@ -23447,7 +23462,7 @@ bool __cdecl FUN_0052c9a0(const Params* a,const char* b,Ref* c,Ref* d,Script* e,
 namespace f3m_0053a250 {
 extern void (__stdcall *DAT_00dd8fec)(void*);
 namespace task1428 {
-struct MemoryManager { void FUN_0086ba60(void*); };
+struct MemoryManager { void MemoryManager_Deallocate(void*); };
 }
 namespace task1428 { extern MemoryManager DAT_01090a78; }
 struct SsArr1428 {
@@ -23464,9 +23479,9 @@ struct SsArr1428 {
  unsigned int capacity;
 };
 // pdb: BSSimpleArray<NavMeshInfo const *,1024>::`scalar deleting destructor' | TESScriptFunctions.obj | fnv360_0822_retail, vtable, medium
-SsArr1428* __fastcall FUN_0053a250(SsArr1428* object, int, unsigned int flags) {
+SsArr1428* __fastcall BSSimpleArray_ScalarDeletingDestructor_2(SsArr1428* object, int, unsigned int flags) {
  object->SsArr1428::~SsArr1428();
- if (flags & 1) task1428::DAT_01090a78.FUN_0086ba60(object);
+ if (flags & 1) task1428::DAT_01090a78.MemoryManager_Deallocate(object);
  return object;
 }
 
@@ -23480,12 +23495,12 @@ namespace f3m_0052d610 {
 namespace task1514 {
 class ScriptParameter; class TESObjectREFR; class Script; class ScriptLocals;
 void __cdecl FUN_006195d0(const char*,...);
-bool __cdecl FUN_00517950(const ScriptParameter*,const char*,unsigned*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*,const char*,unsigned*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
 // pdb: Script::ToggleDecalDebug | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052d610(const ScriptParameter* paramInfo, const char* scriptData, TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, double& result, unsigned int& opcodeOffsetPtr) {
+bool Script_ToggleDecalDebug(const ScriptParameter* paramInfo, const char* scriptData, TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, double& result, unsigned int& opcodeOffsetPtr) {
     int val = -1;
-    if (!FUN_00517950(paramInfo, scriptData, &opcodeOffsetPtr, thisObj, containingObj, scriptObj, locals, &val)) {
+    if (!Script_ParseParameters(paramInfo, scriptData, &opcodeOffsetPtr, thisObj, containingObj, scriptObj, locals, &val)) {
         return false;
     }
     if (val != -1) {
@@ -23561,23 +23576,23 @@ class TESFullName {public:virtual ~TESFullName();const char* name;};
 class SpellItem:public TESForm,public TESFullName {public:const char* GetFullName(){return name?name:Task1516::DAT_00db3438;}};
 class TESObjectBOOK:public TESForm {};
 namespace Task1516 {
-struct Player {void FUN_0076f450(TESFullName*);void FUN_0076f4c0(TESObjectBOOK*);};
+struct Player {void PlayerCharacter_SetSelectedSpell(TESFullName*);void PlayerCharacter_SetSelectedScroll(TESObjectBOOK*);};
 extern Player* DAT_0107a104;
 struct TLS {char padding[0x250];bool debug;};
 __declspec(thread) TLS tls={0};
 extern const char DAT_00dbb4bc[],DAT_00db3438[],DAT_00dd8234[];
 void __cdecl FUN_006195d0(const char*,...);
-bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,...);
+bool __cdecl Script_ParseParameters(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,...);
 // pdb: Script::SelectPlayerSpellFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00534ed0(unsigned a1,unsigned a2,unsigned a3,unsigned a4,unsigned a5,unsigned a6,unsigned unused,unsigned a8){
+bool __cdecl Script_SelectPlayerSpellFunction(unsigned a1,unsigned a2,unsigned a3,unsigned a4,unsigned a5,unsigned a6,unsigned unused,unsigned a8){
  ::TESForm* form=0;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&form))return false;
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&form))return false;
  if(form){
   ::SpellItem* spell=dynamic_cast<::SpellItem*>(form);
   ::TESObjectBOOK* book=dynamic_cast<::TESObjectBOOK*>(form);
-  if(!book)Task1516::DAT_0107a104->FUN_0076f450(spell);
-  else Task1516::DAT_0107a104->FUN_0076f4c0(book);
+  if(!book)Task1516::DAT_0107a104->PlayerCharacter_SetSelectedSpell(spell);
+  else Task1516::DAT_0107a104->PlayerCharacter_SetSelectedScroll(book);
   if(Task1516::tls.debug){
    Task1516::FUN_006195d0(Task1516::DAT_00dd8234,!spell?Task1516::DAT_00dbb4bc:spell->GetFullName());
   }
@@ -23589,12 +23604,12 @@ bool __cdecl FUN_00534ed0(unsigned a1,unsigned a2,unsigned a3,unsigned a4,unsign
 // @f3 0x005203e0
 namespace Task1530 {
 struct ScriptParameter; struct Reference; struct Script; struct Locals;
-bool __cdecl FUN_00517950(const ScriptParameter*,const char*,unsigned*,Reference*,Reference*,Script*,Locals*,...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*,const char*,unsigned*,Reference*,Reference*,Script*,Locals*,...);
 void* __cdecl FUN_00c00610(void*,int,unsigned);
 int __cdecl FUN_00c007fc(char*,unsigned,const char*);
 int __cdecl FUN_00c00fcc(char*,unsigned,const char*);
 void __cdecl FUN_006195d0(const char*);
-struct DebugManager {void FUN_006a0170(void (__cdecl *)(const char*));void FUN_006a02b0(const char*,unsigned);};
+struct DebugManager {void FUN_006a0170(void (__cdecl *)(const char*));void DebugTextManager_SetScreenDebugPage(const char*,unsigned);};
 extern DebugManager* DAT_01077ae0;
 void __cdecl FUN_006a0440();
 extern char DAT_0116d880[];
@@ -23608,11 +23623,11 @@ bool __cdecl Script_SetDebugTextFunction(const ScriptParameter* p,const char* na
  debugText[0]=0;
  FUN_00c00610(debugText+1,0,511);
  value=0;
- if(!FUN_00517950(p,name,&offset,r,r2,script,locals,debugText,&value)) return false;
+ if(!Script_ParseParameters(p,name,&offset,r,r2,script,locals,debugText,&value)) return false;
  if(debugText[0]==0) {
   GetManager()->FUN_006a0170(FUN_006195d0);
  } else {
-  GetManager()->FUN_006a02b0(debugText,value);
+  GetManager()->DebugTextManager_SetScreenDebugPage(debugText,value);
   FUN_00c007fc(customIni,260,DAT_0116d880);
   FUN_00c00fcc(customIni,260,"Custom.ini");
   WritePrivateProfileStringA("Display","sDebugText",debugText,customIni);
@@ -23629,17 +23644,17 @@ struct ThreadData {int unk0;int unk4;int unk8;int unkc;int unk10;int unk14;int u
 extern __declspec(thread) ThreadData tls;
 struct Player{void PlayerCharacter_RemoveNote(Result*);};extern Player* DAT_0107a104;extern const char DAT_00dd88e0[],DAT_00db3438[];
 void FUN_006195d0(const char*,const char*);
-bool FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,Result**);
+bool Script_ParseParameters(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,Result**);
 inline void Print(Result* r){if(tls.console){const char* name=r->name;if(!name)name=DAT_00db3438;FUN_006195d0(DAT_00dd88e0,name);}}
 // pdb: Script::RemoveNoteFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
-bool Script_RemoveNoteFunction(unsigned a1,unsigned a2,unsigned a3,unsigned a4,unsigned a5,unsigned a6,unsigned a7,unsigned a8){Result* result=0;if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&result))return false;if(result)DAT_0107a104->PlayerCharacter_RemoveNote(result);Print(result);return true;}
+bool Script_RemoveNoteFunction(unsigned a1,unsigned a2,unsigned a3,unsigned a4,unsigned a5,unsigned a6,unsigned a7,unsigned a8){Result* result=0;if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&result))return false;if(result)DAT_0107a104->PlayerCharacter_RemoveNote(result);Print(result);return true;}
 }
 
 // @f3 0x0052a970
 namespace task1546 {
 extern void* DAT_0107a104;
 extern char DAT_00f47aa8[],DAT_00f47ac4[];
-void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 struct FUN_0052a970_Target {
     void FUN_00634f80(int a, float b);
 };
@@ -23913,21 +23928,21 @@ struct FUN_0052a970_ActorView {
     void* process;
 };
 
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned* opcodeOffset,
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned* opcodeOffset,
     void* thisObj, void* containingObj, void* script, void* eventList, ...);
 
 // pdb: Script::ForceTakeCoverFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052a970(void* paramInfo, void* scriptData, void* thisObj,
+bool __cdecl Script_ForceTakeCoverFunction(void* paramInfo, void* scriptData, void* thisObj,
     void* containingObj, void* script, void* eventList, double* result,
     unsigned* opcodeOffset)
 {
     int a = 0;
     int b = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &a, &b))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &a, &b))
         return false;
     if ((void*)thisObj != (void*)DAT_0107a104 && thisObj) {
-        void* actor = FUN_00c0050a(thisObj,0,DAT_00f47aa8,DAT_00f47ac4,0);
+        void* actor = __RTDynamicCast_2(thisObj,0,DAT_00f47aa8,DAT_00f47ac4,0);
         if (actor) {
             FUN_0052a970_ActorView* view = reinterpret_cast<FUN_0052a970_ActorView*>(actor);
             if (view->process) {
@@ -23949,8 +23964,8 @@ public:
 };
 
 struct Task1540Sub30 {
-    unsigned short FUN_0044f2e0();
-    void FUN_0044f850(unsigned short value);
+    unsigned short TESActorBaseData_GetLevel();
+    void TESActorBaseData_SetLevel(unsigned short value);
 };
 
 class TESNPC : public TESBoundObject {
@@ -23965,11 +23980,11 @@ public:
         unk120, unk124, unk128, unk12C;
     int unk130;
     void TESNPC_SetClass(int value);
-    void FUN_00554dc0(int value);
+    void TESNPC_InitValues(int value);
 };
 
 namespace Task1540 {
-bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,...);
+bool __cdecl Script_ParseParameters(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,...);
 struct RunResult {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18;
     ::TESBoundObject* unk1C;
@@ -24048,13 +24063,13 @@ public:
 
 // pdb: Script::DuplicateNPCStatsFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00524b00(unsigned int a1, unsigned int a2, ScriptRefObj* thisObj,
+bool __cdecl Script_DuplicateNPCStatsFunction(unsigned int a1, unsigned int a2, ScriptRefObj* thisObj,
     unsigned int a4, unsigned int a5, unsigned int a6, unsigned int unused7,
     unsigned int* opcodeOffsetPtr)
 {
     RunResult* result = 0;
     ::TESBoundObject* base = 0;
-    if (!FUN_00517950(a1, a2, (unsigned int)opcodeOffsetPtr, (unsigned int)thisObj,
+    if (!Script_ParseParameters(a1, a2, (unsigned int)opcodeOffsetPtr, (unsigned int)thisObj,
                       a4, a5, a6, &result))
         return false;
     if (thisObj && thisObj->slot_064() && result) {
@@ -24064,8 +24079,8 @@ bool __cdecl FUN_00524b00(unsigned int a1, unsigned int a2, ScriptRefObj* thisOb
         ::TESNPC* other = dynamic_cast<::TESNPC*>(base);
         if (npc && other) {
             npc->TESNPC_SetClass(other->unk130);
-            npc->sub30.FUN_0044f850(other->sub30.FUN_0044f2e0());
-            npc->FUN_00554dc0(0);
+            npc->sub30.TESActorBaseData_SetLevel(other->sub30.TESActorBaseData_GetLevel());
+            npc->TESNPC_InitValues(0);
         }
     }
     return true;
@@ -24075,7 +24090,7 @@ bool __cdecl FUN_00524b00(unsigned int a1, unsigned int a2, ScriptRefObj* thisOb
 
 // @f3 0x00529fe0
 namespace task1589 {
-struct Extra { void FUN_0040df20(); void FUN_0040dde0(); };
+struct Extra { void ExtraDataList_RemoveSavedAnimation(); void ExtraDataList_RemoveLastFinishedSequence(); };
 struct Ref {
 virtual void V0();
 virtual void V1();
@@ -24097,7 +24112,7 @@ virtual void V16();
 virtual void V17();
 virtual void ClearChanged(unsigned int);
 virtual void SetChanged(unsigned int);
-bool FUN_004e8040(int);
+bool TESObjectREFR_GetAction(int);
 void TESObjectREFR_SetAction(int);
 void TESObjectREFR_ClearAction(int);
 int unk04;
@@ -24121,19 +24136,19 @@ struct Flags { unsigned int bits; Flags(unsigned int v):bits(v){} };
 struct SaveGame { bool FUN_006ce610(Ref*,Flags); };
 extern SaveGame* DAT_01079858;
 bool __cdecl BGSOpenCloseForm_SetOpenState(Ref*,bool,bool);
-bool __cdecl FUN_00517950(void*,void*,unsigned int*,Ref*,Ref*,void*,void*,...);
+bool __cdecl Script_ParseParameters(void*,void*,unsigned int*,Ref*,Ref*,void*,void*,...);
 extern __declspec(thread) bool DAT_0117c250;
 void __cdecl FUN_006195d0(const char*,...);
 // pdb: Script::SetDefaultOpenFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool __cdecl Script_SetDefaultOpenFunction(void* params,void* compiled,Ref* ref,Ref* container,void* script,void* locals,double* result,unsigned int* offset) {
  int open=0;
- if(!FUN_00517950(params,compiled,offset,ref,container,script,locals,&open)) return false;
+ if(!Script_ParseParameters(params,compiled,offset,ref,container,script,locals,&open)) return false;
  if(ref) {
-  bool wasOpen=ref->FUN_004e8040(8);
+  bool wasOpen=ref->TESObjectREFR_GetAction(8);
   if(open) ref->TESObjectREFR_SetAction(8); else ref->TESObjectREFR_ClearAction(8);
-  bool isOpen=ref->FUN_004e8040(8);
-  ref->extra.FUN_0040df20();
-  ref->extra.FUN_0040dde0();
+  bool isOpen=ref->TESObjectREFR_GetAction(8);
+  ref->extra.ExtraDataList_RemoveSavedAnimation();
+  ref->extra.ExtraDataList_RemoveLastFinishedSequence();
   if(wasOpen!=isOpen) {
    if(DAT_01079858->FUN_006ce610(ref,0x400000)) ref->SetChanged(0x400000); else ref->ClearChanged(0x400000);
   }
@@ -24149,13 +24164,13 @@ bool __cdecl Script_SetDefaultOpenFunction(void* params,void* compiled,Ref* ref,
 extern float DAT_00dd75b0;
 namespace f3m_00530200 {
 namespace Task1602 {
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,...);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,...);
 // pdb: Script::LogFunction | TESScriptFunctions.obj | fnv360_0822_retail, uconst, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_00530200(void* a,void* b,void* c,void* d,void* e,void* f,double* result,void* offset) {
  float value=0.0f;
  float base=DAT_00dd75b0;
- if(!FUN_00517950(a,b,offset,c,d,e,f,&value,&base)) return false;
+ if(!Script_ParseParameters(a,b,offset,c,d,e,f,&value,&base)) return false;
  if(base==1.0) *result=0.0;
  else *result=logf(value)/logf(base);
  return true;
@@ -24229,7 +24244,7 @@ unsigned char type;
 int unk08,unk0c,unk10,unk14;
 unsigned int GetFormType() {return type;}
 };
-struct TESObjectREFR { unsigned int FUN_004ec070(bool); };
+struct TESObjectREFR { unsigned int TESObjectREFR_GetCalcLevel(bool); };
 struct AddItemReference : TESObjectREFR {};
 struct AddItemScript {
 virtual void v0();
@@ -24322,17 +24337,17 @@ struct TESContainer {
  unsigned int flags; TESForm* firstItem; void* nextItem;
  void FUN_00452710(); void FUN_00453510();
  TESContainer(){FUN_00452710();} ~TESContainer(){FUN_00453510();}
- void FUN_00452d70(TESForm*,int,ContainerItemExtra*);
+ void TESContainer_AddObject(TESForm*,int,ContainerItemExtra*);
  void FUN_00452920(float);
- void FUN_00453150(TESObjectREFR*,bool);
+ void TESContainer_AddContainerToReference(TESObjectREFR*,bool);
 };
-struct AddItemLeveledList {void FUN_00456ba0(unsigned short,unsigned short,TESContainer*,bool);};
+struct AddItemLeveledList {void TESLeveledList_CalculateCurrentFormList(unsigned short,unsigned short,TESContainer*,bool);};
 struct AddItemLeveledForm:TESForm {int unk18,unk1c,unk20,unk24,unk28,unk2c;AddItemLeveledList leveledList;};
-bool FUN_00517950(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
+bool Script_ParseParameters(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
 void FUN_00887da0(const char*,...);
 // pdb: Script::AddItemHealthPercentFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00537ef0(const ScriptParameter* parameters, const char* compiled,
+bool __cdecl Script_AddItemHealthPercentFunction(const ScriptParameter* parameters, const char* compiled,
     TESObjectREFR* reference, TESObjectREFR* container, Script* script,
     ScriptLocals* locals, double& result, unsigned int& offset)
 {
@@ -24347,11 +24362,11 @@ bool __cdecl FUN_00537ef0(const ScriptParameter* parameters, const char* compile
     count = 0;
     condition = 0.0f;
     silent = 0;
-    if (!FUN_00517950(parameters, compiled, &offset, reference, container, script, locals,
+    if (!Script_ParseParameters(parameters, compiled, &offset, reference, container, script, locals,
         &form, &count, &condition, &silent))
         return false;
     if (reference) {
-        unsigned int level = static_cast<AddItemReference*>(reference)->FUN_004ec070(false);
+        unsigned int level = static_cast<AddItemReference*>(reference)->TESObjectREFR_GetCalcLevel(false);
         {
         BGSListForm* list;
         {
@@ -24375,23 +24390,23 @@ bool __cdecl FUN_00537ef0(const ScriptParameter* parameters, const char* compile
             break;
         }
         if (leveled) {
-            leveled->leveledList.FUN_00456ba0((unsigned short)level, (unsigned short)count, &items, false);
+            leveled->leveledList.TESLeveledList_CalculateCurrentFormList((unsigned short)level, (unsigned short)count, &items, false);
         } else if (list && count) {
             BSSimpleList<TESForm*>* node = list->GetList();
             while (node && !node->IsEmpty()) {
                 TESForm* entry = node->GetItem();
                 node = node->GetNext();
                 if (entry->IsActor_InEditor())
-                    items.FUN_00452d70(entry, count, 0);
+                    items.TESContainer_AddObject(entry, count, 0);
             }
         } else if (object && count) {
-            items.FUN_00452d70(object, count, 0);
+            items.TESContainer_AddObject(object, count, 0);
         } else {
             FUN_00887da0("SCRIPTS: AddItem in script '%s' failed to generate an item.",
                 reinterpret_cast<AddItemScript*>(script)->GetName());
         }
         items.FUN_00452920(condition);
-        items.FUN_00453150(reference, silent == 1);
+        items.TESContainer_AddContainerToReference(reference, silent == 1);
         }
         }
         }
@@ -24407,6 +24422,7 @@ bool __cdecl FUN_00537ef0(const ScriptParameter* parameters, const char* compile
 }   // namespace f3m_00537ef0
 
 // @f3 0x00532550
+// name: medium confidence, the symbol link and a separate reading agree
 namespace task1629 {
 struct Form {
 virtual void v0();
@@ -24495,19 +24511,19 @@ extern Data* DAT_0106cdcc;
 extern int DAT_0106cd30;
 extern void* DAT_0107a79c;
 extern __declspec(thread) bool DAT_0117c250;
-bool FUN_00517950(void*,const char*,unsigned int*,Form*,Form*,Form*,void*,...);
+bool Script_ParseParameters(void*,const char*,unsigned int*,Form*,Form*,Form*,void*,...);
 extern const char DAT_00dd6ba0[];
 extern const char DAT_00dd6b40[];
 void FUN_006195d0(const char*,...);
 void FUN_00887da0(const char*,...);
-void FUN_006f2050(void*,int,Form*,...);
-void FUN_00522b50(Form*,unsigned char,float);
+void TaskQueueInterface_QueueScriptFunctionCall(void*,int,Form*,...);
+void Script_SetAngleBase(Form*,unsigned char,float);
 // pdb: Script::SetAngleFunction | TESScriptFunctions.obj | fnv360_0721_beta, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00532550(void* params,const char* compiled,Form* ref,Form* container,Form* script,void* locals,double& result,unsigned int& offset) {
+bool Script_SetAngleFunction(void* params,const char* compiled,Form* ref,Form* container,Form* script,void* locals,double& result,unsigned int& offset) {
  char axis;
  float value=0.0f;
- if(!FUN_00517950(params,compiled,&offset,ref,container,script,locals,&axis,&value)) return false;
+ if(!Script_ParseParameters(params,compiled,&offset,ref,container,script,locals,&axis,&value)) return false;
  if(ref && !ref->TESObjectREFR_CanBeMoved()) {
   if(DAT_0117c250) FUN_006195d0(DAT_00dd6ba0,ref->GetEditorID());
   if(!DAT_0106cdcc->TESDataHandler_IsFormIDCreated(script->GetID())) {
@@ -24515,8 +24531,8 @@ bool FUN_00532550(void* params,const char* compiled,Form* ref,Form* container,Fo
   }
   return true;
  }
- if(DAT_0106cd30>1) FUN_006f2050(DAT_0107a79c,0x1009,ref,axis,value);
- else FUN_00522b50(ref,axis,value);
+ if(DAT_0106cd30>1) TaskQueueInterface_QueueScriptFunctionCall(DAT_0107a79c,0x1009,ref,axis,value);
+ else Script_SetAngleBase(ref,axis,value);
  return true;
 }
 }
@@ -24546,18 +24562,18 @@ struct QForm {
 struct QHandler { bool TESDataHandler_IsFormIDCreated(unsigned int id); };
 extern QHandler* DAT_0106cdcc;
 extern __declspec(thread) bool DAT_0117c250;
-bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, ...);
+bool __cdecl Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, ...);
 void __cdecl FUN_006195d0(const char* fmt, ...);
 void __cdecl FUN_00887da0(const char* fmt, ...);
-void __cdecl FUN_006f2050(void*, unsigned int, QForm*, QForm*, double, double, double);
-void __cdecl FUN_00528730(QForm* a, QForm* b, float x, float y, float z);
+void __cdecl TaskQueueInterface_QueueScriptFunctionCall(void*, unsigned int, QForm*, QForm*, double, double, double);
+void __cdecl Script_MoveToFunctionBase(QForm* a, QForm* b, float x, float y, float z);
 
 // pdb: Script::MoveToFunction | TESScriptFunctions.obj | tesv_win, objrun, medium
-bool __cdecl FUN_00528a60(void* a1, void* a2, QForm* thisObj, void* a4, QForm* containingObj, void* a6, void* a7, void* a8)
+bool __cdecl Script_MoveToFunction(void* a1, void* a2, QForm* thisObj, void* a4, QForm* containingObj, void* a6, void* a7, void* a8)
 {
     QForm* target = 0;
     float x = 0, y = 0, z = 0;
-    if (!FUN_00517950(a1, a2, a8, thisObj, a4, containingObj, a6, &target, &x, &y, &z))
+    if (!Script_ParseParameters(a1, a2, a8, thisObj, a4, containingObj, a6, &target, &x, &y, &z))
         return false;
     if (thisObj && !thisObj->TESObjectREFR_CanBeMoved()) {
         if (DAT_0117c250)
@@ -24570,16 +24586,17 @@ bool __cdecl FUN_00528a60(void* a1, void* a2, QForm* thisObj, void* a4, QForm* c
         }
     } else if (target) {
         if (DAT_0106cd30 > 1) {
-            FUN_006f2050(DAT_0107a79c, 0x109e, thisObj, target, x, y, z);
+            TaskQueueInterface_QueueScriptFunctionCall(DAT_0107a79c, 0x109e, thisObj, target, x, y, z);
             return true;
         }
-        FUN_00528730(thisObj, target, x, y, z);
+        Script_MoveToFunctionBase(thisObj, target, x, y, z);
     }
     return true;
 }
 }
 
 // @f3 0x00532410
+// name: medium confidence, the symbol link and a separate reading agree
 namespace Native1630 {
 extern const char DAT_00dd6ba0[];
 extern const char DAT_00dd6b40[];
@@ -24820,17 +24837,17 @@ struct Registry {bool TESDataHandler_IsFormIDCreated(unsigned);};
 extern Registry* DAT_0106cdcc;
 extern int DAT_0106cd30;
 extern void* DAT_0107a79c;
-bool __cdecl FUN_00517950(const void*,const char*,unsigned*,Form*,Form*,Form*,void*,...);
+bool __cdecl Script_ParseParameters(const void*,const char*,unsigned*,Form*,Form*,Form*,void*,...);
 void __cdecl FUN_006195d0(const char*,...);
 void __cdecl FUN_00887da0(const char*,...);
-void __cdecl FUN_006f2050(void*,int,Form*,...);
-void __cdecl FUN_00522910(Form*,unsigned char,float);
+void __cdecl TaskQueueInterface_QueueScriptFunctionCall(void*,int,Form*,...);
+void __cdecl Script_SetPosBase(Form*,unsigned char,float);
 // pdb: Script::SetPosFunction | TESScriptFunctions.obj | fnv360_0721_beta, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00532410(const void* params,const char* data,Form* self,Form* container,Form* script,void* locals,double& result,unsigned& offset) {
+bool __cdecl Script_SetPosFunction(const void* params,const char* data,Form* self,Form* container,Form* script,void* locals,double& result,unsigned& offset) {
 char axis;
 float value=0.0f;
-if(!FUN_00517950(params,data,&offset,self,container,script,locals,&axis,&value)) return false;
+if(!Script_ParseParameters(params,data,&offset,self,container,script,locals,&axis,&value)) return false;
 if(self&&!self->TESObjectREFR_CanBeMoved()) {
 if(tls.console) FUN_006195d0(DAT_00dd6ba0,self->EditorID());
 if(!DAT_0106cdcc->TESDataHandler_IsFormIDCreated(script->GetID())) {
@@ -24838,8 +24855,8 @@ FUN_00887da0(DAT_00dd6b40,script->EditorID(),script->GetID(),self->EditorID(),se
 }
 return true;
 }
-if(DAT_0106cd30>1) FUN_006f2050(DAT_0107a79c,0x1007,self,axis,value);
-else FUN_00522910(self,axis,value);
+if(DAT_0106cd30>1) TaskQueueInterface_QueueScriptFunctionCall(DAT_0107a79c,0x1007,self,axis,value);
+else Script_SetPosBase(self,axis,value);
 return true;
 }
 }
@@ -24848,9 +24865,9 @@ return true;
 namespace task1647 {
 struct Actor;
 struct Data {
- void FUN_0044f850(unsigned short);void FUN_0044f7f0(unsigned short);void FUN_0044f810(unsigned short);
- void FUN_0044f750(unsigned int,bool,bool);
- void Calc(bool v){FUN_0044f750(0x80,v,true);}
+ void TESActorBaseData_SetLevel(unsigned short);void TESActorBaseData_SetCalcLevelMin(unsigned short);void TESActorBaseData_SetCalcLevelMax(unsigned short);
+ void TESActorBaseData_SetFlagBit(unsigned int,bool,bool);
+ void Calc(bool v){TESActorBaseData_SetFlagBit(0x80,v,true);}
 };
 struct Base {
 int unk00;
@@ -24867,10 +24884,10 @@ int unk28;
 int unk2c;
 Data baseData;
 };
-struct NPC {void FUN_00555db0(Actor*,bool,bool,bool,bool);void FUN_00554dc0(bool);};
+struct NPC {void TESNPC_InitDefaultWorn(Actor*,bool,bool,bool,bool);void TESNPC_InitValues(bool);};
 struct Creature {void TESCreature_InitDefaultWorn(Actor*,bool,bool,bool);};
-struct Inventory {void FUN_00487120(bool,void*);void FUN_00485660();void FUN_0047f350();};
-Inventory* FUN_0047e090(Actor*);
+struct Inventory {void InventoryChanges_RemoveAllObjectsWorn(bool,void*);void FUN_00485660();void InventoryChanges_InitLeveledItems();};
+Inventory* InventoryChanges_GetInventoryChanges(Actor*);
 struct Actor {
 virtual void v0();
 virtual void v1();
@@ -25096,9 +25113,9 @@ int unk14;
 int unk18;
 Base* base;
 Base* GetBase(){return base;}
-void* FUN_004e66c0();
+void* TESObjectREFR_HasContainer();
 };
-struct Progress {void FUN_0072a570(int);};
+struct Progress {void CharacterProgression_ForceLevel(int);};
 struct Player {
 int unk000;
 int unk004;
@@ -25597,34 +25614,34 @@ Progress* GetProgress(){return &progress;}
 };
 extern Player* DAT_0107a104;
 extern char DAT_00f47ac4,DAT_00f47aa8,DAT_00f47bbc,DAT_00f46b24,DAT_00f46b08,DAT_00f460fc;
-void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
-bool FUN_00517950(void*,const char*,unsigned int*,void*,void*,void*,void*,...);
+void* __cdecl __RTDynamicCast_2(void*,int,const void*,const void*,int);
+bool Script_ParseParameters(void*,const char*,unsigned int*,void*,void*,void*,void*,...);
 // pdb: Script::SetLevelFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052abc0(void* params,const char* compiled,void* ref,void* container,void* script,void* locals,double& result,unsigned int& offset){
+bool Script_SetLevelFunction(void* params,const char* compiled,void* ref,void* container,void* script,void* locals,double& result,unsigned int& offset){
  int level=0,useCalc=0,iMin=-1,iMax=-1;
- Actor* actor=(Actor*)FUN_00c0050a(ref,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
+ Actor* actor=(Actor*)__RTDynamicCast_2(ref,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
  if(actor){
   Base* base=actor->GetBase();
-  if(!FUN_00517950(params,compiled,&offset,ref,container,script,locals,&level,&useCalc,&iMin,&iMax))return false;
-  if(actor->IsPlayer()){Progress* thing=DAT_0107a104->GetProgress();thing->FUN_0072a570(level);}
+  if(!Script_ParseParameters(params,compiled,&offset,ref,container,script,locals,&level,&useCalc,&iMin,&iMax))return false;
+  if(actor->IsPlayer()){Progress* thing=DAT_0107a104->GetProgress();thing->CharacterProgression_ForceLevel(level);}
   else {
-   base->baseData.FUN_0044f850((unsigned short)level);
+   base->baseData.TESActorBaseData_SetLevel((unsigned short)level);
    if(useCalc)base->baseData.Calc(true);
-   if(iMin!=-1){base->baseData.FUN_0044f7f0((unsigned short)iMin);base->baseData.Calc(true);}
-   if(iMax!=-1){base->baseData.FUN_0044f810((unsigned short)iMax);base->baseData.Calc(true);}
-   void* pContainer=actor->FUN_004e66c0();
-   Inventory* inv=FUN_0047e090(actor);
+   if(iMin!=-1){base->baseData.TESActorBaseData_SetCalcLevelMin((unsigned short)iMin);base->baseData.Calc(true);}
+   if(iMax!=-1){base->baseData.TESActorBaseData_SetCalcLevelMax((unsigned short)iMax);base->baseData.Calc(true);}
+   void* pContainer=actor->TESObjectREFR_HasContainer();
+   Inventory* inv=InventoryChanges_GetInventoryChanges(actor);
    if(pContainer&&inv){
-    inv->FUN_00487120(false,0);inv->FUN_00485660();inv->FUN_0047f350();
-    NPC* npc=(NPC*)FUN_00c0050a(base,0,&DAT_00f47bbc,&DAT_00f46b24,0);
-    Creature* creature=(Creature*)FUN_00c0050a(base,0,&DAT_00f47bbc,&DAT_00f46b08,0);
-    if(npc)npc->FUN_00555db0(actor,true,true,false,true);
+    inv->InventoryChanges_RemoveAllObjectsWorn(false,0);inv->FUN_00485660();inv->InventoryChanges_InitLeveledItems();
+    NPC* npc=(NPC*)__RTDynamicCast_2(base,0,&DAT_00f47bbc,&DAT_00f46b24,0);
+    Creature* creature=(Creature*)__RTDynamicCast_2(base,0,&DAT_00f47bbc,&DAT_00f46b08,0);
+    if(npc)npc->TESNPC_InitDefaultWorn(actor,true,true,false,true);
     else if(creature)creature->TESCreature_InitDefaultWorn(actor,true,true,true);
    }
    if(actor->CheckActor()){
-    NPC* npc2=(NPC*)FUN_00c0050a(actor->GetBase(),0,&DAT_00f460fc,&DAT_00f46b24,0);
-    if(npc2)npc2->FUN_00554dc0(false);
+    NPC* npc2=(NPC*)__RTDynamicCast_2(actor->GetBase(),0,&DAT_00f460fc,&DAT_00f46b24,0);
+    if(npc2)npc2->TESNPC_InitValues(false);
    }
   }
  }
@@ -25722,7 +25739,7 @@ unsigned unk10;
 unsigned unk14;
 unsigned unk18;
 unsigned unk1C;
-unsigned char type; void FUN_005a4aa0(bool);
+unsigned char type; void TESPackage_SetWaiting(bool);
 };
 struct Process {
 virtual void slot000();
@@ -25912,22 +25929,22 @@ unsigned unk50;
 unsigned unk54;
 unsigned unk58;
 unsigned unk5C;
-Process* process; const char* FUN_004e9a10(); };
+Process* process; const char* TESObjectREFR_GetFullName(); };
 struct ActorView : ReferenceView { Package* Actor_GetPackageSetAsPcurrent(); };
-bool __cdecl FUN_00517950(void*,void*,unsigned*,TESObjectREFR*,TESObjectREFR*,void*,void*,...);
+bool __cdecl Script_ParseParameters(void*,void*,unsigned*,TESObjectREFR*,TESObjectREFR*,void*,void*,...);
 void __cdecl FUN_00887da0(const char*,...);
 // pdb: Script::WaitFunction | TESScriptFunctions.obj | fnv360_0822_debug, ustr_rel, medium, conflict (skyrim: Script::StopWaitingFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005290c0(void* params,void* compiled,TESObjectREFR* ref,TESObjectREFR* container,void* script,void* locals,double& result,unsigned& offset) {
+bool __cdecl Script_WaitFunction(void* params,void* compiled,TESObjectREFR* ref,TESObjectREFR* container,void* script,void* locals,double& result,unsigned& offset) {
  Package* package=0;
- if(!FUN_00517950(params,compiled,&offset,ref,container,script,locals,&package))return false;
+ if(!Script_ParseParameters(params,compiled,&offset,ref,container,script,locals,&package))return false;
  ActorView* actor=reinterpret_cast<ActorView*>(dynamic_cast< ::Actor*>(ref));
  if(actor && package) {
   if(actor->Actor_GetPackageSetAsPcurrent()==package || actor->holder.FUN_0040bdd0()==package) {
-   if(package->type==2) {package->FUN_005a4aa0(true);actor->process->SetPackageState(2);}
-   else if(package->type==7 || package->type==1)package->FUN_005a4aa0(true);
+   if(package->type==2) {package->TESPackage_SetWaiting(true);actor->process->SetPackageState(2);}
+   else if(package->type==7 || package->type==1)package->TESPackage_SetWaiting(true);
    else FUN_00887da0("PACKAGES: Package %s is not a follow or an escort. ",package->GetEditorID());
-  } else FUN_00887da0("PACKAGES: Package %s is not  %s current package",package->GetEditorID(),actor->FUN_004e9a10());
+  } else FUN_00887da0("PACKAGES: Package %s is not  %s current package",package->GetEditorID(),actor->TESObjectREFR_GetFullName());
  }
  return true;
 }
@@ -25936,6 +25953,7 @@ bool __cdecl FUN_005290c0(void* params,void* compiled,TESObjectREFR* ref,TESObje
 }   // namespace f3m_005290c0
 
 // @f3 0x0052b810
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0052b810 {
 struct RunResult;
 struct ParamInfo;
@@ -25954,7 +25972,7 @@ struct Node;
 class ExtraDataList
 {
 public:
-    void FUN_0040d2b0();
+    void ExtraDataList_ClearRumorsExtra();
     void FUN_0040d220(bool value);
 };
 
@@ -26115,20 +26133,20 @@ struct Actor : public TESObjectREFR {
   int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; ActorFlags* unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38;
   Form* unk3c; ExtraDataList unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c;
   Ctrl* unk60;
-  void FUN_004eeae0(Vec3* p);
+  void TESObjectREFR_SetLocationOnReference(Vec3* p);
   void FUN_004e8750(float f);
-  void FUN_004e8710(float f);
+  void TESObjectREFR_SetAngleOnReferenceX(float f);
   Mat9* FUN_004e7c10(Mat9* m);
-  void FUN_00706310();
-  Obj2* FUN_00764ea0();
-  void FUN_006f8ce0();
-  void FUN_007882f0(Node* n);
+  void Actor_GetOutofFurnitureQuick();
+  Obj2* MobileObject_GetCharController();
+  void Actor_StopMoving();
+  void PlayerCharacter_RequestPositionPlayer(Node* n);
   void PlayerCharacter_CheckForQuestTargetUpdate(Actor* a);
 };
 
 
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptEventList* eventList,
     RunResult** result);
 extern char DAT_00f47aa8;
@@ -26138,13 +26156,13 @@ extern "C" void* __cdecl __RTDynamicCast(void* inptr, long vfDelta, void* srcTyp
 
 // pdb: Script::SetNoRumorsFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052b810(f3m_0052b810::ParamInfo* paramInfo, void* scriptData,
+bool __cdecl Script_SetNoRumorsFunction(f3m_0052b810::ParamInfo* paramInfo, void* scriptData,
     f3m_0052b810::TESObjectREFR* thisObj, f3m_0052b810::TESObjectREFR* containingObj,
     f3m_0052b810::Script* scriptObj, f3m_0052b810::ScriptEventList* eventList, double* result,
     unsigned int* opcodeOffsetPtr)
 {
     f3m_0052b810::RunResult* runResult = 0;
-    if (!f3m_0052b810::FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj,
+    if (!f3m_0052b810::Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj,
             eventList, &runResult))
         return false;
     f3m_0052b810::Actor* actor = (f3m_0052b810::Actor*)__RTDynamicCast(thisObj, 0,
@@ -26155,7 +26173,7 @@ bool __cdecl FUN_0052b810(f3m_0052b810::ParamInfo* paramInfo, void* scriptData,
         if (runResult)
             bValue = true;
         if (bValue == (unsigned char)((actor->unk1c->flags >> 13) & 1))
-            actor->unk40.FUN_0040d2b0();
+            actor->unk40.ExtraDataList_ClearRumorsExtra();
         else
             actor->unk40.FUN_0040d220(bValue);
         actor->s017(0x80000000);
@@ -26244,7 +26262,7 @@ virtual void V73();
 virtual void V74();
 virtual void V75();
 virtual const char* GetEditorID();
-char pad04[0x1c];unsigned char kind; int GetPackType(){return kind;}void FUN_005a4aa0(bool);void SetWaiting(bool x){FUN_005a4aa0(x);}};
+char pad04[0x1c];unsigned char kind; int GetPackType(){return kind;}void TESPackage_SetWaiting(bool);void SetWaiting(bool x){TESPackage_SetWaiting(x);}};
 struct BaseProcess {
 virtual void V0();
 virtual void V1();
@@ -26409,25 +26427,25 @@ virtual void V159();
 virtual void SetPackageState(int);
 };
 struct PackageExtraStub {TESPackage* FUN_0040bdd0();TESPackage* GetPackageStub(){return FUN_0040bdd0();}};
-struct ActorStub {char pad00[0x40];PackageExtraStub extra;char pad41[0x1f];BaseProcess* process;TESPackage* Actor_GetPackageSetAsPcurrent();const char* FUN_004e9a10();TESPackage* GetCurrentPackageStub(){return Actor_GetPackageSetAsPcurrent();}PackageExtraStub* GetPackageHolderStub(){return &extra;}BaseProcess* GetCurrentProcess(){return process;}const char* GetFullName(){return FUN_004e9a10();}};
+struct ActorStub {char pad00[0x40];PackageExtraStub extra;char pad41[0x1f];BaseProcess* process;TESPackage* Actor_GetPackageSetAsPcurrent();const char* TESObjectREFR_GetFullName();TESPackage* GetCurrentPackageStub(){return Actor_GetPackageSetAsPcurrent();}PackageExtraStub* GetPackageHolderStub(){return &extra;}BaseProcess* GetCurrentProcess(){return process;}const char* GetFullName(){return TESObjectREFR_GetFullName();}};
 struct PlayerStub {bool FUN_00772c00(Actor*);int FUN_00780df0();};
 struct GameSettingInt {int* FUN_004241e0();};extern GameSettingInt DAT_00f5e838;
 extern PlayerStub* DAT_0107a104;extern const char* DAT_00f6546c;
 extern char DAT_00f47aa8[],DAT_00f47ac4[];extern char DAT_00dd6bd8[],DAT_00dd6c0c[];
-extern void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
-inline Actor* CastActor(TESObjectREFR* p){return (Actor*)FUN_00c0050a(p,0,DAT_00f47aa8,DAT_00f47ac4,0);}
-extern bool __cdecl FUN_00517950(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
+extern void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
+inline Actor* CastActor(TESObjectREFR* p){return (Actor*)__RTDynamicCast_2(p,0,DAT_00f47aa8,DAT_00f47ac4,0);}
+extern bool __cdecl Script_ParseParameters(const ScriptParameter*,const char*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
 extern void __cdecl FUN_00887da0(const char*,...);
-extern bool __cdecl FUN_0061b850(const char*,int,const char*,const char*,float);
+extern bool __cdecl Interface_ShowMessage(const char*,int,const char*,const char*,float);
 // pdb: Script::StopWaitingFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_005291d0(const ScriptParameter* paramInfo, const char* scriptData, TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, double& result, unsigned int& opcodeOffsetPtr)
+bool Script_StopWaitingFunction(const ScriptParameter* paramInfo, const char* scriptData, TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, double& result, unsigned int& opcodeOffsetPtr)
 {
     TESPackage* pPackage = 0;
-    if (!FUN_00517950(paramInfo, scriptData, &opcodeOffsetPtr, thisObj, containingObj, scriptObj, locals, &pPackage))
+    if (!Script_ParseParameters(paramInfo, scriptData, &opcodeOffsetPtr, thisObj, containingObj, scriptObj, locals, &pPackage))
         return false;
 
-    ActorStub* pActor_2 = (ActorStub*)(Actor*)FUN_00c0050a(thisObj,0,DAT_00f47aa8,DAT_00f47ac4,0);
+    ActorStub* pActor_2 = (ActorStub*)(Actor*)__RTDynamicCast_2(thisObj,0,DAT_00f47aa8,DAT_00f47ac4,0);
     if (pActor_2 && pPackage)
     {
         if (pActor_2->GetCurrentPackageStub() == pPackage || pActor_2->GetPackageHolderStub()->GetPackageStub() == pPackage)
@@ -26439,10 +26457,10 @@ bool FUN_005291d0(const ScriptParameter* paramInfo, const char* scriptData, TESO
             }
             else if (pPackage->GetPackType() == 7 || pPackage->GetPackType() == 1)
             {
-                Actor* pTarget = (Actor*)FUN_00c0050a(pActor_2->GetCurrentProcess()->GetTarget(),0,DAT_00f47aa8,DAT_00f47ac4,0);
+                Actor* pTarget = (Actor*)__RTDynamicCast_2(pActor_2->GetCurrentProcess()->GetTarget(),0,DAT_00f47aa8,DAT_00f47ac4,0);
                 if (pTarget == (Actor*)DAT_0107a104 && !((PlayerStub*)DAT_0107a104)->FUN_00772c00(pActor_2) && ((PlayerStub*)DAT_0107a104)->FUN_00780df0() > *DAT_00f5e838.FUN_004241e0())
                 {
-                    FUN_0061b850(DAT_00f6546c, 0, 0, 0, 2.0f);
+                    Interface_ShowMessage(DAT_00f6546c, 0, 0, 0, 2.0f);
                 }
                 else
                 {
@@ -27085,7 +27103,7 @@ virtual void v78C();
 virtual void v790();
 virtual void Add(Ref*);
 };
-struct ExtraList {unsigned unknown00,unknown04,unknown08,unknown0C,unknown10,unknown14,unknown18,unknown1C;void FUN_00410250(Ref*);};
+struct ExtraList {unsigned unknown00,unknown04,unknown08,unknown0C,unknown10,unknown14,unknown18,unknown1C;void ExtraDataList_SetHeadTrackTargetExtra(Ref*);};
 struct ActorView {
 virtual void v000();
 virtual void v004();
@@ -27123,20 +27141,20 @@ unsigned unknown38;
 unsigned unknown3C;
 ExtraList extras;Process* process;
 Process* GetProcess(){return process;}ExtraList* GetExtra(){return &extras;}
-void FUN_006f8de0(Point);
+void Actor_SetLookAtTarget(Point);
 };
-bool FUN_00517950(const void*,const char*,unsigned*,TESObjectREFR*,TESObjectREFR*,void*,void*,...);
+bool Script_ParseParameters(const void*,const char*,unsigned*,TESObjectREFR*,TESObjectREFR*,void*,void*,...);
 }
 // pdb: Script::LookFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_005267b0(const void* params,const char* data,TESObjectREFR* ref,TESObjectREFR* container,void* script,void* locals,double& result,unsigned& offset){
+bool Script_LookFunction(const void* params,const char* data,TESObjectREFR* ref,TESObjectREFR* container,void* script,void* locals,double& result,unsigned& offset){
  using namespace task1785;
  task1785::Ref* item=0;int flag=0;
- if(!FUN_00517950(params,data,&offset,ref,container,script,locals,&item,&flag)) return false;
+ if(!Script_ParseParameters(params,data,&offset,ref,container,script,locals,&item,&flag)) return false;
  if(ref && item){ActorView* actor=(ActorView*)dynamic_cast<Actor*>(ref);
  if(actor && actor->GetProcess()){
-  if(!flag){actor->GetProcess()->Remove(item);actor->GetExtra()->FUN_00410250(item);}
-  else {actor->FUN_006f8de0(*item->GetPos());actor->GetProcess()->Add(item);item->FUN_004e6a90(true);}
+  if(!flag){actor->GetProcess()->Remove(item);actor->GetExtra()->ExtraDataList_SetHeadTrackTargetExtra(item);}
+  else {actor->Actor_SetLookAtTarget(*item->GetPos());actor->GetProcess()->Add(item);item->FUN_004e6a90(true);}
   actor->MarkChanged(0x80000000);
  }}return true;
 }
@@ -27348,13 +27366,13 @@ struct Table {
  Actor*(__thiscall* actor)(Owner*);
 };
 struct Owner {Table* table;};
-bool __cdecl FUN_00517950(void*,void*,void*,Owner*,void*,void*,void*,int*,int*,int*);
+bool __cdecl Script_ParseParameters(void*,void*,void*,Owner*,void*,void*,void*,int*,int*,int*);
 // pdb: Script::ModifyWaterShaderShallowColor | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_005364c0(void* arg1,void* arg2,Owner* owner,void* arg4,void* arg5,void* arg6,void* arg7,void* arg8)
 {
  int red,green,blue;
- if(!FUN_00517950(arg1,arg2,arg8,owner,arg4,arg5,arg6,&red,&green,&blue))return false;
+ if(!Script_ParseParameters(arg1,arg2,arg8,owner,arg4,arg5,arg6,&red,&green,&blue))return false;
  Light* light=0;
  if(owner){Actor* actor=owner->table->actor(owner);Lights* lights=*actor->lights;light=lights->FUN_00826590(3);}
  if(red>=0&&green>=0&&blue>=0&&red<=255&&green<=255&&blue<=255){
@@ -27377,9 +27395,9 @@ extern unsigned DAT_01179af4;
 extern __declspec(thread) unsigned char consoleModeC10;
 namespace f3m_00538eb0 {
 struct QueueFlagsC10 {
-    bool FUN_00422870();
+    bool MapMarkerData_GetHidden();
     void MapMarkerData_SetVisible(bool);
-    bool FUN_00422840();
+    bool MapMarkerData_GetTravelLoc();
     void MapMarkerData_SetTravelLoc(bool);
 };
 struct QueueObjectC10;
@@ -27396,28 +27414,28 @@ struct QueueObjectC10 {
 struct QueueNodeC10 {
     QueueObjectC10* item;
     QueueNodeC10* next;
-    bool FUN_00645c20();
+    bool BSSimpleList_IsEmpty();
     void FUN_006c8220();
 };
-struct QueueEntryC10 { QueueNodeC10* FUN_00502110(unsigned); };
+struct QueueEntryC10 { QueueNodeC10* TESWorldSpace_BuildMapMarkerList(unsigned); };
 struct QueueOuterC10 { QueueEntryC10* item; QueueOuterC10* next; };
 struct QueueManagerC10 { int unk00; int unk04; int unk08; QueueOuterC10 list; };
 
-struct QueuePoolC10 { void FUN_0086ba60(void*); };
+struct QueuePoolC10 { void MemoryManager_Deallocate(void*); };
 void __cdecl FUN_006195d0(const char*,...);
 // pdb: Script::ToggleMapMarkersFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool __cdecl Script_ToggleMapMarkersFunction(::ParamInfo* parameters,void* data,::TESObjectREFR* self,
     ::TESObjectREFR* containing,::Script* script,::ScriptEventList* events,double*,unsigned* offset) {
     int enabled=1,apply=1,skip=1;
-    if(!FUN_00517950(parameters,data,offset,self,containing,script,events,&enabled,&apply,&skip)) return false;
+    if(!Script_ParseParameters(parameters,data,offset,self,containing,script,events,&enabled,&apply,&skip)) return false;
     QueueOuterC10* node=&reinterpret_cast<QueueManagerC10*>(DAT_0106cdcc)->list;
     if(node) do {
         if(!node->next && !node->item) break;
         QueueEntryC10* entry=node->item;
         node=node->next;
-        QueueNodeC10* pending=entry->FUN_00502110(0);
+        QueueNodeC10* pending=entry->TESWorldSpace_BuildMapMarkerList(0);
         if(pending) {
-            while(!pending->FUN_00645c20()) {
+            while(!pending->BSSimpleList_IsEmpty()) {
                 QueueNodeC10* following=pending->next;
                 QueueObjectC10* object=pending->item;
                 if(following) {
@@ -27425,22 +27443,22 @@ bool __cdecl Script_ToggleMapMarkersFunction(::ParamInfo* parameters,void* data,
                     pending->item=following->item;
                     following->next=0;
                     following->FUN_006c8220();
-                    reinterpret_cast<QueuePoolC10*>(&DAT_01090a78)->FUN_0086ba60(following);
+                    reinterpret_cast<QueuePoolC10*>(&DAT_01090a78)->MemoryManager_Deallocate(following);
                 } else pending->item=0;
                 QueueFlagsC10* flags=object->TESObjectREFR_GetMapMarkerData();
-                if(!(skip && flags->FUN_00422870())) {
+                if(!(skip && flags->MapMarkerData_GetHidden())) {
                     if(!enabled) {
                         flags->MapMarkerData_SetVisible(false);
                         flags->MapMarkerData_SetTravelLoc(false);
                     } else {
                         flags->MapMarkerData_SetVisible(true);
-                        if(!flags->FUN_00422840()) flags->MapMarkerData_SetTravelLoc(apply!=0);
+                        if(!flags->MapMarkerData_GetTravelLoc()) flags->MapMarkerData_SetTravelLoc(apply!=0);
                     }
                     object->table->changed(object,0x80000000u);
                 }
             }
             pending->FUN_006c8220();
-            reinterpret_cast<QueuePoolC10*>(&DAT_01090a78)->FUN_0086ba60(pending);
+            reinterpret_cast<QueuePoolC10*>(&DAT_01090a78)->MemoryManager_Deallocate(pending);
         }
     } while(node);
     if(consoleModeC10) ::FUN_006195d0(DAT_00dd8f40,enabled>0 ? DAT_00dd5ea4 : DAT_00dd5e9c);
@@ -27453,13 +27471,13 @@ extern const double DAT_00dba730;
 namespace f3m_005381d0 {
 namespace Health1826 {
 struct Actor; struct Entry; struct Form; struct Script; struct Locals; struct Param;
-extern bool __cdecl FUN_00517950(const Param*,const char*,unsigned*,Actor*,Actor*,Script*,Locals*,...);
+extern bool __cdecl Script_ParseParameters(const Param*,const char*,unsigned*,Actor*,Actor*,Script*,Locals*,...);
 extern unsigned __cdecl FUN_00456720(Form*);
 struct List { void* first; };
 struct Entry { List* list;
  List* GetList() {return list;} unsigned unk04; Form* form;
  Form* GetForm() {return form;}
- float FUN_0047cf30(bool); void FUN_0047ffd0(float,void*,void*,bool);
+ float ItemChange_GetItemHealth(bool); void ItemChange_SetItemHealth(float,void*,void*,bool);
 };
 struct Extras { void* FUN_0040ab00(); unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c; };
 struct Process {
@@ -27811,19 +27829,19 @@ struct Actor {
 };
 // pdb: Script::ModWeaponHealthPercFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005381d0(const Param* params,const char* data,Actor* actor,Actor* containing,Script* script,Locals* locals,double& result,unsigned& offset) {
+bool __cdecl Script_ModWeaponHealthPercFunction(const Param* params,const char* data,Actor* actor,Actor* containing,Script* script,Locals* locals,double& result,unsigned& offset) {
  float percentage=1.0f;
- if(!FUN_00517950(params,data,&offset,actor,containing,script,locals,&percentage)) return false;
+ if(!Script_ParseParameters(params,data,&offset,actor,containing,script,locals,&percentage)) return false;
  if(actor && actor->IsActor() && actor->GetProcess()) {
   Entry* entry=actor->GetProcess()->GetWeapon();
   if(entry) {
-   float sum=entry->FUN_0047cf30(true)+percentage;
+   float sum=entry->ItemChange_GetItemHealth(true)+percentage;
    percentage=(float)(sum/DAT_00dba730);
    if(percentage<0.0f) percentage=0.0f;
    float maximum=(float)FUN_00456720(entry->GetForm());
    float health=maximum*percentage;
-   float delta=(float)(health-entry->FUN_0047cf30(false));
-   if(delta>0.0f) entry->FUN_0047ffd0(health,actor->extras.FUN_0040ab00(),entry->GetList()->first,true);
+   float delta=(float)(health-entry->ItemChange_GetItemHealth(false));
+   if(delta>0.0f) entry->ItemChange_SetItemHealth(health,actor->extras.FUN_0040ab00(),entry->GetList()->first,true);
    else actor->Damage(entry,-delta,true);
   }
  }
@@ -28089,24 +28107,24 @@ virtual void slot3d8();
 virtual void slot3dc();
 
 virtual bool RemoveEffect(Item*);
-const char* FUN_004e9a10();
+const char* TESObjectREFR_GetFullName();
 };
-bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,Item**);
-Actor* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+bool __cdecl Script_ParseParameters(int,int,int,void*,int,int,int,Item**);
+Actor* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 void __cdecl FUN_006195d0(const char*,...);
 // pdb: Script::RemoveSpellFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00532e20(int a,int b,void* c,int d,int e,int f,double* result,int h){
+bool Script_RemoveSpellFunction(int a,int b,void* c,int d,int e,int f,double* result,int h){
  Item* item=0;
- if(!FUN_00517950(a,b,h,c,d,e,f,&item))return false;
+ if(!Script_ParseParameters(a,b,h,c,d,e,f,&item))return false;
  if(c){
-  Actor* actor=FUN_00c0050a(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
+  Actor* actor=__RTDynamicCast_2(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
   if(actor){
    if(actor->RemoveEffect(item)){
     *result=1.0;
-    FUN_006195d0(DAT_00dd7b8c,item->name.GetName(),actor->FUN_004e9a10());
+    FUN_006195d0(DAT_00dd7b8c,item->name.GetName(),actor->TESObjectREFR_GetFullName());
    }else{
-    FUN_006195d0(DAT_00dd7b68,item->name.GetName(),actor->FUN_004e9a10());
+    FUN_006195d0(DAT_00dd7b68,item->name.GetName(),actor->TESObjectREFR_GetFullName());
    }
   }
  }
@@ -28120,14 +28138,14 @@ extern char DAT_00db3438[],DAT_00dd6930[];
 namespace f3m_00524280 {
 namespace task1851 {
 struct Param;struct Ref;struct Script;struct Locals;
-bool __cdecl FUN_00517950(const Param*,const char*,unsigned*,Ref*,Ref*,Script*,Locals*,...);
+bool __cdecl Script_ParseParameters(const Param*,const char*,unsigned*,Ref*,Ref*,Script*,Locals*,...);
 struct Mode {void BGSSaveLoadManager_CopySaveGames(bool);};
 // pdb: Script::CopySaveGames | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00524280(const Param* params,const char* data,Ref* ref,Ref* container,Script* script,Locals* locals,double& result,unsigned& offset){
+bool __cdecl Script_CopySaveGames(const Param* params,const char* data,Ref* ref,Ref* container,Script* script,Locals* locals,double& result,unsigned& offset){
  char buffer[512];
  strcpy(buffer,DAT_00db3438);
- if(!FUN_00517950(params,data,&offset,ref,container,script,locals,buffer))return false;
+ if(!Script_ParseParameters(params,data,&offset,ref,container,script,locals,buffer))return false;
  if(DAT_010799fc){
  if(_stricmp(buffer,DAT_00dd6930)==0)((Mode*)DAT_010799fc)->BGSSaveLoadManager_CopySaveGames(true);
  else ((Mode*)DAT_010799fc)->BGSSaveLoadManager_CopySaveGames(false);
@@ -28202,14 +28220,14 @@ struct Table {
 };
 struct Owner { Table* table; };
 
-bool __cdecl FUN_00517950(void*, void*, void*, Owner*, void*, void*, void*, int*, int*, int*);
+bool __cdecl Script_ParseParameters(void*, void*, void*, Owner*, void*, void*, void*, int*, int*, int*);
 
 // pdb: Script::ModifyWaterShaderReflectionColor | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_00536740(void* arg1, void* arg2, Owner* owner, void* arg4, void* arg5, void* arg6, void* arg7, void* arg8)
 {
     int red, green, blue;
-    if (!FUN_00517950(arg1, arg2, arg8, owner, arg4, arg5, arg6, &red, &green, &blue)) return false;
+    if (!Script_ParseParameters(arg1, arg2, arg8, owner, arg4, arg5, arg6, &red, &green, &blue)) return false;
     Light* light = 0;
     if (owner) {
         Actor* actor = owner->table->actor(owner);
@@ -28234,13 +28252,13 @@ bool __cdecl FUN_00536740(void* arg1, void* arg2, Owner* owner, void* arg4, void
 // @f3 0x00530100
 #include <math.h>
 namespace f3m_00530100 {
-bool __cdecl FUN_00517950(int,int,int,int,int,int,int,float*,int*);
+bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,float*,int*);
 // pdb: Script::TanFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_00530100(int a,int b,int c,int d,int e,int f,double* result,int h) {
     float value=0.0f;
     int inverse=0;
-    if (!FUN_00517950(a,b,h,c,d,e,f,&value,&inverse)) return false;
+    if (!Script_ParseParameters(a,b,h,c,d,e,f,&value,&inverse)) return false;
     if (inverse) {
         float radians=(float)atan(value);
         *result=radians*57.2957763671875;
@@ -28410,12 +28428,12 @@ struct Tls529a70 {
 };
 __declspec(thread) Tls529a70 tls={0};
 struct Object529a70 {int unk00;int unk04;int unk08;unsigned id;};
-void FUN_00516790(unsigned*,double*);void FUN_006195d0(const char*,...);
+void Script_PutNumericIDInDouble(unsigned*,double*);void FUN_006195d0(const char*,...);
 // pdb: Script::GetContainerFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool Script_GetContainerFunction(void* a,void* b,int condition,Object529a70* object,void* e,void* f,double* result) {
  *result=0.0;
  unsigned id=0;
- if(condition && object) {id=object->id;FUN_00516790(&id,result);}
+ if(condition && object) {id=object->id;Script_PutNumericIDInDouble(&id,result);}
  if(tls.print) FUN_006195d0(DAT_00dd6ca0,id);
  return true;
 }
@@ -28501,13 +28519,13 @@ Owner53::Owner53()
 namespace f3m_00520120 {
 namespace w520120 {
 // pdb: Script::ToggleLookIK | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
-extern __declspec(thread) bool DAT_0117c250;extern unsigned char DAT_010f2ca0;extern char DAT_00f47aa8,DAT_00f47ac4;extern const char DAT_00dd6004[],DAT_00dd6000[],DAT_00dd616c[],DAT_00dd6158[];void* __cdecl FUN_00c0050a(void*,long,void*,void*,int);void __cdecl FUN_006195d0(const char*,...);struct Ref5201;struct Vtable5201 {void* unk000;void* unk004;void* unk008;void* unk00C;void* unk010;void* unk014;void* unk018;void* unk01C;void* unk020;void* unk024;void* unk028;void* unk02C;void* unk030;void* unk034;void* unk038;void* unk03C;void* unk040;void* unk044;void* unk048;void* unk04C;void* unk050;void* unk054;void* unk058;void* unk05C;void* unk060;void* unk064;void* unk068;void* unk06C;void* unk070;void* unk074;void* unk078;void* unk07C;void* unk080;void* unk084;void* unk088;void* unk08C;void* unk090;void* unk094;void* unk098;void* unk09C;void* unk0A0;void* unk0A4;void* unk0A8;void* unk0AC;void* unk0B0;void* unk0B4;void* unk0B8;void* unk0BC;void* unk0C0;void* unk0C4;void* unk0C8;void* unk0CC;void* unk0D0;void* unk0D4;void* unk0D8;void* unk0DC;void* unk0E0;void* unk0E4;void* unk0E8;void* unk0EC;void* unk0F0;void* unk0F4;void* unk0F8;void* unk0FC;void* unk100;void* unk104;void* unk108;void* unk10C;void* unk110;void* unk114;void* unk118;void* unk11C;void* unk120;void* unk124;void* unk128;void* unk12C;const char* (__thiscall *Name)(Ref5201*);};struct Ref5201{Vtable5201* vtable;};struct State5201 {int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;int unk0A8;int unk0AC;bool enabled;bool active;};struct Actor5201{int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;State5201* state;__forceinline void Toggle(){State5201* value=*(State5201* volatile*)&state;value->active=value->enabled && (value->active^1);}};bool __cdecl Script_ToggleLookIK(void*,void*,Ref5201* reference){if(!reference){DAT_010f2ca0^=1;if(DAT_0117c250)FUN_006195d0(DAT_00dd616c,DAT_010f2ca0?DAT_00dd6004:DAT_00dd6000);return true;}Actor5201* actor=(Actor5201*)FUN_00c0050a(reference,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor && actor->state){actor->Toggle();if(DAT_0117c250)FUN_006195d0(DAT_00dd6158,reference->vtable->Name(reference),actor->state->active?DAT_00dd6004:DAT_00dd6000);}return true;}
+extern __declspec(thread) bool DAT_0117c250;extern unsigned char DAT_010f2ca0;extern char DAT_00f47aa8,DAT_00f47ac4;extern const char DAT_00dd6004[],DAT_00dd6000[],DAT_00dd616c[],DAT_00dd6158[];void* __cdecl __RTDynamicCast_2(void*,long,void*,void*,int);void __cdecl FUN_006195d0(const char*,...);struct Ref5201;struct Vtable5201 {void* unk000;void* unk004;void* unk008;void* unk00C;void* unk010;void* unk014;void* unk018;void* unk01C;void* unk020;void* unk024;void* unk028;void* unk02C;void* unk030;void* unk034;void* unk038;void* unk03C;void* unk040;void* unk044;void* unk048;void* unk04C;void* unk050;void* unk054;void* unk058;void* unk05C;void* unk060;void* unk064;void* unk068;void* unk06C;void* unk070;void* unk074;void* unk078;void* unk07C;void* unk080;void* unk084;void* unk088;void* unk08C;void* unk090;void* unk094;void* unk098;void* unk09C;void* unk0A0;void* unk0A4;void* unk0A8;void* unk0AC;void* unk0B0;void* unk0B4;void* unk0B8;void* unk0BC;void* unk0C0;void* unk0C4;void* unk0C8;void* unk0CC;void* unk0D0;void* unk0D4;void* unk0D8;void* unk0DC;void* unk0E0;void* unk0E4;void* unk0E8;void* unk0EC;void* unk0F0;void* unk0F4;void* unk0F8;void* unk0FC;void* unk100;void* unk104;void* unk108;void* unk10C;void* unk110;void* unk114;void* unk118;void* unk11C;void* unk120;void* unk124;void* unk128;void* unk12C;const char* (__thiscall *Name)(Ref5201*);};struct Ref5201{Vtable5201* vtable;};struct State5201 {int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;int unk0A8;int unk0AC;bool enabled;bool active;};struct Actor5201{int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;State5201* state;__forceinline void Toggle(){State5201* value=*(State5201* volatile*)&state;value->active=value->enabled && (value->active^1);}};bool __cdecl Script_ToggleLookIK(void*,void*,Ref5201* reference){if(!reference){DAT_010f2ca0^=1;if(DAT_0117c250)FUN_006195d0(DAT_00dd616c,DAT_010f2ca0?DAT_00dd6004:DAT_00dd6000);return true;}Actor5201* actor=(Actor5201*)__RTDynamicCast_2(reference,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor && actor->state){actor->Toggle();if(DAT_0117c250)FUN_006195d0(DAT_00dd6158,reference->vtable->Name(reference),actor->state->active?DAT_00dd6004:DAT_00dd6000);}return true;}
 }
 }   // namespace f3m_00520120
 
 // @f3 0x0053e340
 namespace AssetArrays2066 {
-struct Heap {void FUN_0086ba60(void*);};
+struct Heap {void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
 void __cdecl FUN_0089e890(void*);
 struct Entry24 {unsigned int unk00;void* data;unsigned int unk08,unk0C,unk10,unk14;~Entry24();};
@@ -28515,7 +28533,7 @@ struct Model;struct Texture;
 struct TextureRef {
     void* object;
     ~TextureRef();
-    static void operator delete[](void* memory){DAT_01090a78.FUN_0086ba60(memory);}
+    static void operator delete[](void* memory){DAT_01090a78.MemoryManager_Deallocate(memory);}
 };
 template<class T> struct PrimitiveArray {
     T* GetData()const{return data;}
@@ -28552,7 +28570,7 @@ typedef f3m_00523bd0::f3m_00523bd0::StateHolder StateHolder;
 typedef f3m_00523bd0::f3m_00523bd0::TESForm TESForm;
 
 void __cdecl Script_AddPendingDisabledReference(TESForm*, bool);
-bool __cdecl FUN_00517950(ParamInfo*, void*, unsigned int*, TESForm*, TESForm*, TESForm*, ScriptEventList*, ...);
+bool __cdecl Script_ParseParameters(ParamInfo*, void*, unsigned int*, TESForm*, TESForm*, TESForm*, ScriptEventList*, ...);
 void __cdecl FUN_00887da0(const char*, ...);
 extern const char DAT_00dd6870[], DAT_00dd67c8[];
 
@@ -28561,22 +28579,22 @@ inline bool hasBit14(unsigned int flags) { return (flags >> 14) & 1; }
 
 // pdb: Script::DisableFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00523d40(ParamInfo* paramInfo, void* scriptData, TESForm* thisObj,
+bool __cdecl Script_DisableFunction(ParamInfo* paramInfo, void* scriptData, TESForm* thisObj,
     TESForm* containingObj, TESForm* scriptObj, ScriptEventList* eventList, double* result,
     unsigned int* opcodeOffsetPtr)
 {
     int value = 0;
-    if (!::f3m_00523d40::FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
+    if (!::f3m_00523d40::Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
         return false;
     if (thisObj && !hasBit11(thisObj->flags) && !hasBit14(thisObj->flags)) {
-        if (thisObj->FUN_004e78e0()) {
+        if (thisObj->TESObjectREFR_GetEnableStateParent()) {
             if (scriptObj && scriptObj->refID) {
-                const char* name = thisObj->TESForm_GetFormEditorIDLength() ? thisObj->GetName() : thisObj->FUN_004e9a10();
+                const char* name = thisObj->TESForm_GetFormEditorIDLength() ? thisObj->GetName() : thisObj->TESObjectREFR_GetFullName();
                 unsigned int scriptID = scriptObj->refID;
                 unsigned int refID = thisObj->refID;
                 ::f3m_00523d40::FUN_00887da0(DAT_00dd6870, refID, name, scriptID, scriptObj->GetName());
             } else {
-                const char* name = thisObj->TESForm_GetFormEditorIDLength() ? thisObj->GetName() : thisObj->FUN_004e9a10();
+                const char* name = thisObj->TESForm_GetFormEditorIDLength() ? thisObj->GetName() : thisObj->TESObjectREFR_GetFullName();
                 unsigned int scriptID = scriptObj->refID;
                 unsigned int refID = thisObj->refID;
                 ::f3m_00523d40::FUN_00887da0(DAT_00dd67c8, refID, name, scriptID, scriptObj->GetName());
@@ -28607,16 +28625,16 @@ using f3m_005381d0::Health1826::Entry;
 using f3m_005381d0::Health1826::Param;
 using f3m_005381d0::Health1826::Script;
 using f3m_005381d0::Health1826::Locals;
-using f3m_005381d0::Health1826::FUN_00517950;
+using f3m_005381d0::Health1826::Script_ParseParameters;
 using f3m_005381d0::Health1826::FUN_00456720;
 
 // pdb: Script::SetWeaponHealthPercFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005380a0(const Param* params, const char* data, Actor* actor, Actor* containing,
+bool __cdecl Script_SetWeaponHealthPercFunction(const Param* params, const char* data, Actor* actor, Actor* containing,
                           Script* script, Locals* locals, int unused, unsigned* offset)
 {
     float percentage = 1.0f;
-    if (!FUN_00517950(params, data, offset, actor, containing, script, locals, &percentage))
+    if (!Script_ParseParameters(params, data, offset, actor, containing, script, locals, &percentage))
         return false;
     if (actor && actor->IsActor() && actor->GetProcess()) {
         Entry* entry = actor->GetProcess()->GetWeapon();
@@ -28624,9 +28642,9 @@ bool __cdecl FUN_005380a0(const Param* params, const char* data, Actor* actor, A
             percentage = (float)(percentage / ::DAT_00dba730);
             float maximum = (float)FUN_00456720(entry->GetForm());
             float health = maximum * percentage;
-            float delta = (float)(health - entry->FUN_0047cf30(false));
+            float delta = (float)(health - entry->ItemChange_GetItemHealth(false));
             if (delta > 0.0f)
-                entry->FUN_0047ffd0(health, actor->extras.FUN_0040ab00(), entry->GetList()->first, true);
+                entry->ItemChange_SetItemHealth(health, actor->extras.FUN_0040ab00(), entry->GetList()->first, true);
             else
                 actor->Damage(entry, -delta, true);
         }
@@ -28640,7 +28658,7 @@ bool __cdecl FUN_005380a0(const Param* params, const char* data, Actor* actor, A
 // @f3 0x00529e00
 namespace f3m_00529e00 {
 struct RankSub00529e {
-    void FUN_0044f850(unsigned short value);
+    void TESActorBaseData_SetLevel(unsigned short value);
 };
 struct SubObj00529e {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C,
@@ -28656,10 +28674,10 @@ void __cdecl Interface_CreateLevelUpMenu();
 
 // pdb: Script::AdvanceLevelFunction | TESScriptFunctions.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00529e00(void) {
+bool __cdecl Script_AdvanceLevelFunction(void) {
     if (DAT_0107a104) {
         SubObj00529e* data = ((Player00529e*)DAT_0107a104)->p;
-        data->sub30.FUN_0044f850(((Player00529e*)DAT_0107a104)->Actor_GetLevel() + 1);
+        data->sub30.TESActorBaseData_SetLevel(((Player00529e*)DAT_0107a104)->Actor_GetLevel() + 1);
         Interface_CreateLevelUpMenu();
     }
     return true;
@@ -28670,13 +28688,13 @@ bool __cdecl FUN_00529e00(void) {
 namespace f3m_00527130 {
 namespace f3m_00527130 {
 struct Obj { bool FUN_00518430(int a, int flags); };
-bool __cdecl FUN_00517950(void* a1, void* a2, void* a8, void* a3, void* a4, void* a5, Obj* a6, int* outFlags);
+bool __cdecl Script_ParseParameters(void* a1, void* a2, void* a8, void* a3, void* a4, void* a5, Obj* a6, int* outFlags);
 // pdb: Script::OnDestructionStageChangeFunction | TESScriptFunctions.obj | tesv_win, objrun_prop, low
 bool __cdecl FUN_00527130(void* a1, void* a2, void* a3, void* a4, void* a5, Obj* a6, double* result, void* a8)
 {
     *result = 0.0;
     int flags = 0x80000000;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &flags))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &flags))
         return false;
     *result = 0.0;
     if (a3 && a6 && a6->FUN_00518430(0, 0x200000))
@@ -28700,7 +28718,7 @@ struct Objective0052dc00 {
     int unk18;
     int unk1c;
     int unk20;
-    void FUN_00547860(int value);
+    void BGSQuestObjective_SetState(int value);
 };
 
 struct Quest0052dc00 {
@@ -28748,20 +28766,20 @@ struct Quest0052dc00 {
     Objective0052dc00* TESQuest_GetObjective(unsigned int objectiveIndex);
 };
 
-extern bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+extern bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     void* thisObj, void* containingObj, void* scriptObj, void* eventList, ...);
 extern void __cdecl FUN_00887da0(const char* format, ...);
 
 // pdb: Script::SetObjectiveDisplayedFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052dc00(void* paramInfo, void* scriptData, void* thisObj, void* containingObj,
+bool __cdecl Script_SetObjectiveDisplayedFunction(void* paramInfo, void* scriptData, void* thisObj, void* containingObj,
     void* scriptObj, void* eventList, void* unused, unsigned int* opcodeOffsetPtr)
 {
     Quest0052dc00* quest;
     unsigned int objectiveIndex;
     unsigned int state;
 
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList,
                        &quest, &objectiveIndex, &state))
         return false;
 
@@ -28771,10 +28789,10 @@ bool __cdecl FUN_0052dc00(void* paramInfo, void* scriptData, void* thisObj, void
             if (!(quest->unk3c & 2)) {
                 if (state != 0) {
                     if (!(objective->unk20 & 1)) {
-                        objective->FUN_00547860(1);
+                        objective->BGSQuestObjective_SetState(1);
                     }
                 } else {
-                    objective->FUN_00547860(0);
+                    objective->BGSQuestObjective_SetState(0);
                 }
             }
         } else {
@@ -28793,8 +28811,8 @@ namespace f3m_0052a830 {
 extern void* DAT_0107a104;
 extern char DAT_00f47aa8[], DAT_00f47ac4[], DAT_00f47a74[], DAT_00f50c54[];
 extern float DAT_00db38b8;
-void* __cdecl FUN_00c0050a(void*, int, void*, void*, int);
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned* opcodeOffset,
+void* __cdecl __RTDynamicCast_2(void*, int, void*, void*, int);
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned* opcodeOffset,
     void* thisObj, void* containingObj, void* script, void* eventList, ...);
 
 struct Target {
@@ -29253,21 +29271,21 @@ struct Actor {
 
 // pdb: Script::ForceFleeFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052a830(void* paramInfo, void* scriptData, void* thisObj,
+bool __cdecl Script_ForceFleeFunction(void* paramInfo, void* scriptData, void* thisObj,
     void* containingObj, void* script, void* eventList, double* result,
     unsigned* opcodeOffset)
 {
     int b = 0;
     int a = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &a, &b))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &a, &b))
         return false;
     if (thisObj != DAT_0107a104 && thisObj) {
-        Actor* actor = (Actor*)FUN_00c0050a(thisObj, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
+        Actor* actor = (Actor*)__RTDynamicCast_2(thisObj, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
         if (actor && actor->unk60) {
             Target* t = actor->v263();
             if (t) {
                 t->FUN_00634f80(t->unkC0, 0);
-                Cast* cast = (Cast*)FUN_00c0050a(actor->unk60->v158(), 0, DAT_00f47a74, DAT_00f50c54, 0);
+                Cast* cast = (Cast*)__RTDynamicCast_2(actor->unk60->v158(), 0, DAT_00f47a74, DAT_00f50c54, 0);
                 if (cast) {
                     Inner2C* inner = cast->unk2C;
                     if (b) {
@@ -29644,15 +29662,15 @@ struct Actor {
     int unk30, unk34, unk38, unk3C, unk40, unk44, unk48, unk4C, unk50, unk54, unk58, unk5C;
     Process* unk60;
     Form* TESObjectREFR_GetOwner();
-    void FUN_00710e20(Actor* player, int b, int c);
+    void Actor_AttackAlarm(Actor* player, int b, int c);
 };
 struct Misc {
-    Actor* FUN_0078cd90(Form* form, int a, int b);
-    Actor* FUN_0078cd10(Form* form, int a);
+    Actor* ProcessLists_GetActorRefInHigh_2(Form* form, int a, int b);
+    Actor* ProcessLists_GetActorRefInHigh(Form* form, int a);
 };
 extern Misc DAT_0107c0a0;
 extern Actor* DAT_0107a104;
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned* opcodeOffset,
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned* opcodeOffset,
     void* thisObj, void* containingObj, void* script, void* eventList, ...);
 
 // pdb: Script::SendAssaultAlarmFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + skyrim(objrun), high
@@ -29662,37 +29680,37 @@ bool __cdecl Script_SendAssaultAlarmFunction(void* paramInfo, void* scriptData, 
 {
     Actor* x = 0;
     Form* y = 0;
-    FUN_00517950(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &x, &y);
+    Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, script, eventList, &x, &y);
     if (thisObj->v064()) {
         if (!x) {
             if (!y) {
-                thisObj->FUN_00710e20(DAT_0107a104, (int)y, 1);
+                thisObj->Actor_AttackAlarm(DAT_0107a104, (int)y, 1);
                 thisObj->unk60->v206(thisObj, DAT_0107a104, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
                 return true;
             }
         } else {
             if (x != DAT_0107a104) {
-                x->FUN_00710e20(DAT_0107a104, 0, 1);
+                x->Actor_AttackAlarm(DAT_0107a104, 0, 1);
                 x->unk60->v206(x, DAT_0107a104, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
                 return true;
             }
             if (!y) return true;
         }
-        x = DAT_0107c0a0.FUN_0078cd90(y, 1, 1);
+        x = DAT_0107c0a0.ProcessLists_GetActorRefInHigh_2(y, 1, 1);
         if (x) {
             if (x->v135()) {
                 if (x->TESObjectREFR_GetOwner()) {
                     Form* form = x->TESObjectREFR_GetOwner();
                     Actor* obj;
-                    if (form->type04 == 8) obj = DAT_0107c0a0.FUN_0078cd90(form, 0, 1);
-                    else obj = DAT_0107c0a0.FUN_0078cd10(form, 0);
+                    if (form->type04 == 8) obj = DAT_0107c0a0.ProcessLists_GetActorRefInHigh_2(form, 0, 1);
+                    else obj = DAT_0107c0a0.ProcessLists_GetActorRefInHigh(form, 0);
                     if (obj) {
-                        obj->FUN_00710e20(DAT_0107a104, 0, 1);
+                        obj->Actor_AttackAlarm(DAT_0107a104, 0, 1);
                         x->unk60->v206(x, DAT_0107a104, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
                     }
                 }
             } else {
-                x->FUN_00710e20(DAT_0107a104, 0, 1);
+                x->Actor_AttackAlarm(DAT_0107a104, 0, 1);
                 x->unk60->v206(x, DAT_0107a104, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
             }
         }
@@ -30021,7 +30039,7 @@ public:
 };
 
 extern Ref* DAT_0107a104;
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr, Ref* thisObj, Ref* containingObj, void* scriptObj, void* eventList, ...);
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr, Ref* thisObj, Ref* containingObj, void* scriptObj, void* eventList, ...);
 
 // pdb: Script::StartConversation | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
@@ -30039,7 +30057,7 @@ bool __cdecl FUN_00526360(void* paramInfo, void* scriptData, Ref* thisObj, Ref* 
     str2 = 0;
     v28 = true;
     v24 = false;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &target, &v20, &str1, &str2, &v28, &v24))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &target, &v20, &str1, &str2, &v28, &v24))
         return false;
     if (thisObj && target && !thisObj->IsDisabled() && !target->IsDisabled()) {
         Str* p1 = 0;
@@ -30091,22 +30109,22 @@ struct Geom {
 };
 struct Obj { int unk00; int unk04; int unk08; Geom* unk0C; Geom* Get() const { return unk0C; } };
 struct World { Obj* FUN_00501cc0(); };
-struct Manager { World* FUN_00b35640(); };
+struct Manager { World* TES_GetWorldSpace(); };
 extern Manager* DAT_0107a0d8;
 extern Geom* DAT_01075880;
 extern Geom* DAT_01075870;
 extern Geom* DAT_0107585c;
-bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, ...);
+bool __cdecl Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, ...);
 void __cdecl FUN_006195d0(const char*, ...);
 
 // pdb: Script::ToggleLODLandFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool __cdecl Script_ToggleLODLandFunction(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h) {
     char name[512];
     name[0] = 0;
-    if (a && !FUN_00517950(a, b, h, c, d, e, f, name)) {
+    if (a && !Script_ParseParameters(a, b, h, c, d, e, f, name)) {
         return false;
     }
-    Obj* obj = DAT_0107a0d8->FUN_00b35640()->FUN_00501cc0();
+    Obj* obj = DAT_0107a0d8->TES_GetWorldSpace()->FUN_00501cc0();
     if (obj) {
         bool objects = false;
         bool trees = false;
@@ -30157,11 +30175,12 @@ bool __cdecl Script_ToggleLODLandFunction(void* a, void* b, void* c, void* d, vo
 }
 
 // @f3 0x005269a0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005269a0 {
 
 struct Pool {
-    void* FUN_0086b930(unsigned int n);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int n);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Pool DAT_01090a78;
 
@@ -30171,7 +30190,7 @@ struct NiPoint3 {
     float z;
     NiPoint3() {}
     NiPoint3(float a, float b, float c) { x = a; y = b; z = c; }
-    static void* operator new[](unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
+    static void* operator new[](unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
 };
 
 struct NiColorA {
@@ -30181,8 +30200,8 @@ struct NiColorA {
     float a;
     NiColorA();
     NiColorA(float x, float y, float z, float w) { r = x; g = y; b = z; a = w; }
-    static void* operator new[](unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new[](unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete[](void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct Bound {
@@ -30392,13 +30411,13 @@ struct Ref {
 };
 
 struct Mgr {
-    void FUN_00433df0(NiLines* lines, float t);
+    void TES_AddTempDebugObject(NiLines* lines, float t);
 };
 extern Mgr* DAT_0107a0d8;
 
 // pdb: Script::ShowPivotFunction | TESScriptFunctions.obj | fnv360_0721_beta, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005269a0(void* paramInfo, void* scriptData, Ref* thisObj)
+bool __cdecl Script_ShowPivotFunction(void* paramInfo, void* scriptData, Ref* thisObj)
 {
     if (thisObj) {
         float r = 10.0f;
@@ -30410,7 +30429,7 @@ bool __cdecl FUN_005269a0(void* paramInfo, void* scriptData, Ref* thisObj)
         }
         NiPoint3* points = new NiPoint3[6];
         NiColorA* colors = new NiColorA[6];
-        bool* flags = (bool*)DAT_01090a78.FUN_0086b930(6);
+        bool* flags = (bool*)DAT_01090a78.MemoryManager_Allocate(6);
         flags[0] = true;
         flags[1] = false;
         flags[2] = true;
@@ -30431,7 +30450,7 @@ bool __cdecl FUN_005269a0(void* paramInfo, void* scriptData, Ref* thisObj)
         points[5] = NiPoint3(0.0f, 0.0f, r);
         NiLines* lines = new NiLines(6, points, colors, 0, 1, 0, flags);
         lines->unk58 = *thisObj->GetPos();
-        DAT_0107a0d8->FUN_00433df0(lines, 20.0f);
+        DAT_0107a0d8->TES_AddTempDebugObject(lines, 20.0f);
     }
     return true;
 }
@@ -30477,7 +30496,7 @@ struct Manager {
     Node list;
 };
 extern Manager* DAT_0107a0d8;
-bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, ...);
+bool __cdecl Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, ...);
 void __cdecl FUN_006195d0(const char*, ...);
 
 // pdb: Script::IsImageSpaceActiveFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
@@ -30485,7 +30504,7 @@ bool __cdecl Script_IsImageSpaceActiveFunction(void* a, void* b, void* c, void* 
     float strength = 1.0f;
     *result = 0.0;
     int id = 0;
-    if (!FUN_00517950(a, b, h, c, d, e, f, &id, &strength)) {
+    if (!Script_ParseParameters(a, b, h, c, d, e, f, &id, &strength)) {
         return false;
     }
     Node* node = &DAT_0107a0d8->list;
@@ -30513,8 +30532,8 @@ bool __cdecl Script_IsImageSpaceActiveFunction(void* a, void* b, void* c, void* 
 namespace f3m_0052ec90 {
 
 struct Pool {
-    void* FUN_0086b930(unsigned int n);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int n);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Pool DAT_01090a78;
 
@@ -30532,8 +30551,8 @@ struct Cell {
 };
 
 struct Sub30 {
-    bool FUN_0044f600();
-    void FUN_0044fd40(void* a);
+    bool TESActorBaseData_IsTemplateLeveled();
+    void TESActorBaseData_CalcTemplateForRef(void* a);
 };
 
 struct Form {
@@ -31015,10 +31034,10 @@ struct Actor {
     int unk19C;
     int unk1A0;
     int unk1A4;
-    void FUN_004e6dd0(void* p);
+    void TESObjectREFR_SetEncounterZone(void* p);
     void TESObjectREFR_SetObjectReference(Form* f);
-    static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct Character : Actor {
@@ -31032,12 +31051,12 @@ struct Creature : Actor {
 };
 
 struct Mgr {
-    void FUN_0043def0(int id, void* pos, Point* rot, Cell* cell, void* world, Actor* a, int b, int c);
+    void TESDataHandler_CreateReferenceAtLocation(int id, void* pos, Point* rot, Cell* cell, void* world, Actor* a, int b, int c);
 };
 extern Mgr* DAT_0106cdcc;
 
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr, Ref* thisObj, Ref* containingObj, void* scriptObj, void* eventList, ...);
-void __cdecl FUN_00516790(unsigned int* id, double* result);
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr, Ref* thisObj, Ref* containingObj, void* scriptObj, void* eventList, ...);
+void __cdecl Script_PutNumericIDInDouble(unsigned int* id, double* result);
 
 // pdb: Script::PlaceLeveledActorAtMeFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun + skyrim(objrun), high
 bool __cdecl Script_PlaceLeveledActorAtMeFunction(void* paramInfo, void* scriptData, Ref* thisObj, Ref* containingObj, void* scriptObj, void* eventList, double* result, unsigned int* opcodeOffsetPtr)
@@ -31046,7 +31065,7 @@ bool __cdecl Script_PlaceLeveledActorAtMeFunction(void* paramInfo, void* scriptD
     int count = 4;
     void* owner = 0;
     *result = 0.0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &form, &count, &owner))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &form, &count, &owner))
         return false;
     if (form && form->FUN_0f8() && thisObj) {
         Form* base = form;
@@ -31061,22 +31080,22 @@ bool __cdecl Script_PlaceLeveledActorAtMeFunction(void* paramInfo, void* scriptD
         }
         if (a) {
             if (owner)
-                a->FUN_004e6dd0(owner);
+                a->TESObjectREFR_SetEncounterZone(owner);
             a->unk40.ExtraDataList_SetLevCreaModifier(count);
             a->FUN_048(0x40000000);
             a->FUN_228(thisObj->unk3C);
             a->TESObjectREFR_SetObjectReference(base);
-            if (base->unk30.FUN_0044f600())
-                base->unk30.FUN_0044fd40(a);
+            if (base->unk30.TESActorBaseData_IsTemplateLeveled())
+                base->unk30.TESActorBaseData_CalcTemplateForRef(a);
             Cell* cell = thisObj->unk3C;
             if (cell && !(cell->unk24 & 1))
                 cell = 0;
             void* world = thisObj->FUN_004e8880();
             int n = a->unk1C;
-            DAT_0106cdcc->FUN_0043def0(n, thisObj->FUN_1f4(), &thisObj->unk20, cell, world, a, 0, 0);
+            DAT_0106cdcc->TESDataHandler_CreateReferenceAtLocation(n, thisObj->FUN_1f4(), &thisObj->unk20, cell, world, a, 0, 0);
             a->unk08 &= 0xffdfffff;
             unsigned int id = a->unk0C;
-            FUN_00516790(&id, result);
+            Script_PutNumericIDInDouble(&id, result);
         }
     }
     return true;
@@ -31092,7 +31111,7 @@ struct Matrix {
     float m10; float m11; float m12;
     float m20; float m21; float m22;
     void NiMatrix3_MakeZRotation(float angle);
-    Matrix FUN_00424020(const Matrix& other) const;
+    Matrix NiMatrix3_OperatorMultiply(const Matrix& other) const;
 };
 struct FUN_0046c0f0 {
     virtual void slot0();
@@ -31111,7 +31130,7 @@ struct Manager {
     int unk00;
     int unk04;
     List unk08;
-    void FUN_00ab40b0(FUN_0046c0f0* effect);
+    void BSPortalGraph_AddOccluder(FUN_0046c0f0* effect);
 };
 struct Globals {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC;
@@ -31133,7 +31152,7 @@ void __cdecl FreeBlock(void* p);
 void* FUN_0046c0f0::operator new(unsigned size) { return FUN_0089eb90(size); }
 void FUN_0046c0f0::operator delete(void* p) { FreeBlock(p); }
 FUN_0046c0f0::FUN_0046c0f0(const Point3& pos, const Point2& size, const Matrix& rot) { refs = 0; unk08 = (int)pos.x; unk0C = (int)pos.y; unk10 = (int)size.x; unk14 = (int)rot.m00; Setup(); }
-bool __cdecl FUN_00517950(unsigned a1, unsigned a2, unsigned a8, unsigned a3, unsigned a4, unsigned a5, unsigned a6, float* f1, float* f2);
+bool __cdecl Script_ParseParameters(unsigned a1, unsigned a2, unsigned a8, unsigned a3, unsigned a4, unsigned a5, unsigned a6, float* f1, float* f2);
 
 // pdb: Script::AddOcclusionPlane | TESScriptFunctions.obj | fnv360_0822_retail, uconst, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
@@ -31141,7 +31160,7 @@ bool __cdecl FUN_00539050(unsigned a1, unsigned a2, unsigned a3, unsigned a4, un
 {
     Point2 size;
     size.y = size.x = -1.0f;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &size.y, &size.x))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &size.y, &size.x))
         return false;
     if (size.x != 0.0f && size.y != 0.0f) {
         if (size.x <= 0.0f) size.x = 50.0f;
@@ -31151,9 +31170,9 @@ bool __cdecl FUN_00539050(unsigned a1, unsigned a2, unsigned a3, unsigned a4, un
         Matrix rot = cam->unk68;
         Matrix turn;
         turn.NiMatrix3_MakeZRotation(1.5707963f);
-        rot = rot.FUN_00424020(turn);
+        rot = rot.NiMatrix3_OperatorMultiply(turn);
         NiPointer<FUN_0046c0f0> effect = new FUN_0046c0f0(pos, size, rot);
-        DAT_0116efb8->unk1E0->FUN_00ab40b0(effect);
+        DAT_0116efb8->unk1E0->BSPortalGraph_AddOccluder(effect);
     } else {
         DAT_0116efb8->unk1E0->unk08.FUN_00bd12d0();
     }
@@ -31822,7 +31841,7 @@ struct Actor {
 };
 
 struct Ref {
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
 };
 
 struct TlsBlock {
@@ -31984,28 +32003,28 @@ extern int DAT_00f47ac4;
 extern unsigned char DAT_0116ef70;
 extern int DAT_0116efb0;
 
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr, Ref* thisObj, Ref* containingObj, void* scriptObj, void* eventList, ...);
-extern "C" Actor* __cdecl FUN_00c0050a(Ref* p, int a, void* from, void* to, int b);
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr, Ref* thisObj, Ref* containingObj, void* scriptObj, void* eventList, ...);
+extern "C" Actor* __cdecl __RTDynamicCast_2(Ref* p, int a, void* from, void* to, int b);
 void __cdecl FUN_006195d0(const char* fmt, ...);
 float __cdecl FUN_00401e20(float a, float b);
 float __cdecl FUN_0090d870(float a, float b);
 float __cdecl FUN_00407b60();
-float __cdecl FUN_00407b70();
+float __cdecl MagicSystem_GetChameleonMaxRefraction();
 float __cdecl FUN_00475740(float a, float b, float c, float d, float e);
 
 inline float Min(float a, float b) { return a < b ? a : b; }
 inline float Max(float a, float b) { return a > b ? a : b; }
 // pdb: Script::SetActorRefractionFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052bd20(void* paramInfo, void* scriptData, Ref* thisObj, Ref* containingObj, void* scriptObj, void* eventList, double* result, unsigned int* opcodeOffsetPtr)
+bool __cdecl Script_SetActorRefractionFunction(void* paramInfo, void* scriptData, Ref* thisObj, Ref* containingObj, void* scriptObj, void* eventList, double* result, unsigned int* opcodeOffsetPtr)
 {
     float v = 0.0f;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &v))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &v))
         return false;
     if (!thisObj)
         thisObj = DAT_0107a104;
     v = Max(Min(v, 10.0f), 0.0f);
-    Actor* a = FUN_00c0050a(thisObj, 0, &DAT_00f47aa8, &DAT_00f47ac4, 0);
+    Actor* a = __RTDynamicCast_2(thisObj, 0, &DAT_00f47aa8, &DAT_00f47ac4, 0);
     Sub60* p;
     if (a && (p = a->unk60)) {
         p->FUN_5b0(v);
@@ -32014,7 +32033,7 @@ bool __cdecl FUN_0052bd20(void* paramInfo, void* scriptData, Ref* thisObj, Ref* 
             if (t > 0.0f) {
                 a->FUN_410(1.0f);
                 float x = 1.0f - t / 100.0;
-                float y = FUN_00475740(FUN_00407b70(), FUN_00407b60(), 0.0f, 1.0f, x);
+                float y = FUN_00475740(MagicSystem_GetChameleonMaxRefraction(), FUN_00407b60(), 0.0f, 1.0f, x);
                 a->FUN_380(1, y);
             } else if (v > 0.0f) {
                 a->FUN_380(1, v);
@@ -32024,17 +32043,18 @@ bool __cdecl FUN_0052bd20(void* paramInfo, void* scriptData, Ref* thisObj, Ref* 
             }
         }
         if (g_tls.unk250)
-            FUN_006195d0("%s refraction has been set to %f", thisObj->FUN_004e9a10(), (double)v);
+            FUN_006195d0("%s refraction has been set to %f", thisObj->TESObjectREFR_GetFullName(), (double)v);
     }
     return true;
 }
 }
 
 // @f3 0x00522030
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00522030 {
 
 struct Pool {
-    void* FUN_0086b930(unsigned int n);
+    void* MemoryManager_Allocate(unsigned int n);
 };
 extern Pool DAT_01090a78;
 
@@ -32228,12 +32248,12 @@ struct Actor : Base0, Base8C {
     int unkF8;
     int unkFC;
     void Actor_SetLifeState(int a);
-    void FUN_0071ac50(int a, float b);
+    void Actor_Kill(int a, float b);
     void FUN_0071c280(int a, int b, int c);
 };
 
 struct Mgr {
-    void FUN_006f2910(Actor* a, float* t, Target* p);
+    void TaskQueueInterface_QueueActorKill(Actor* a, float* t, Target* p);
 };
 extern Mgr* DAT_0107a79c;
 
@@ -32241,41 +32261,41 @@ extern Actor* DAT_0107a104;
 extern int DAT_00f47aa8;
 extern int DAT_00f47ac4;
 
-bool __cdecl FUN_00724400();
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr, Ref* thisObj, Ref* containingObj, void* scriptObj, void* eventList, ...);
-extern "C" Actor* __cdecl FUN_00c0050a(Ref* p, int a, void* from, void* to, int b);
+bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr, Ref* thisObj, Ref* containingObj, void* scriptObj, void* eventList, ...);
+extern "C" Actor* __cdecl __RTDynamicCast_2(Ref* p, int a, void* from, void* to, int b);
 
 // pdb: Script::KillActorFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00522030(void* paramInfo, void* scriptData, Ref* thisObj, Ref* containingObj, void* scriptObj, void* eventList, double* result, unsigned int* opcodeOffsetPtr)
+bool __cdecl Script_KillActorFunction(void* paramInfo, void* scriptData, Ref* thisObj, Ref* containingObj, void* scriptObj, void* eventList, double* result, unsigned int* opcodeOffsetPtr)
 {
     int v1 = 0;
     int v0 = -1;
     int v2 = -1;
-    FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &v1, &v0, &v2);
-    Actor* a = FUN_00c0050a(thisObj, 0, &DAT_00f47aa8, &DAT_00f47ac4, 0);
+    Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &v1, &v0, &v2);
+    Actor* a = __RTDynamicCast_2(thisObj, 0, &DAT_00f47aa8, &DAT_00f47ac4, 0);
     if (a && !a->FUN_010()) {
         if (a == DAT_0107a104 && a->FUN_1a0(0))
             v0 = -1;
-        bool b = FUN_00724400();
+        bool b = AILinearTaskThreadManager_ShouldQueue3DTask();
         if (a->unkFC == 6)
             a->Actor_SetLifeState(0);
         if (!b) {
-            a->FUN_0071ac50(v1, 0.0f);
+            a->Actor_Kill(v1, 0.0f);
             if (v0 != -1)
                 a->FUN_0071c280(v2, v0, v1);
         } else {
             Target* p = 0;
             if (v0 != -1) {
-                p = (Target*)DAT_01090a78.FUN_0086b930(0xc);
+                p = (Target*)DAT_01090a78.MemoryManager_Allocate(0xc);
                 p->unk04 = v2;
                 p->unk00 = v0;
                 p->unk08 = v1;
             }
-            float* t = (float*)DAT_01090a78.FUN_0086b930(4);
+            float* t = (float*)DAT_01090a78.MemoryManager_Allocate(4);
             *t = 0.0f;
             a->unkB8 = v1;
-            DAT_0107a79c->FUN_006f2910(a, t, p);
+            DAT_0107a79c->TaskQueueInterface_QueueActorKill(a, t, p);
         }
     }
     return true;
@@ -32283,11 +32303,12 @@ bool __cdecl FUN_00522030(void* paramInfo, void* scriptData, Ref* thisObj, Ref* 
 }
 
 // @f3 0x00531250
+// name: inferred, medium confidence (two separate readings agree): Script::ShowSceneGraphFunction
 namespace f3m_00531250 {
 
 struct Pool {
-    void* FUN_0086b930(unsigned int n);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int n);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Pool DAT_01090a78;
 
@@ -32309,8 +32330,8 @@ struct SceneGraphWindow {
     int unk28;
     int unk2C;
     SceneGraphWindow(int a, int b, SceneNode* node, const char* title, int x, int y, int w, int h);
-    static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     void FUN_0048e9a0(SceneNode* node, const char* name);
 };
 
@@ -32432,7 +32453,7 @@ struct Ref {
     virtual void s114();
     virtual void s115();
     virtual SceneNode* FUN_1d0();
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
 };
 
 struct Player : Ref {
@@ -32821,7 +32842,7 @@ struct Player : Ref {
     int unk5F0;
     int unk5F4;
     SceneNode* unk5F8;
-    SceneNode* FUN_0076ff40(bool first);
+    SceneNode* PlayerCharacter_Get3D_2(bool first);
 };
 
 struct Host {
@@ -32891,12 +32912,12 @@ extern SceneNode* DAT_0116efbc;
 extern SceneNode* DAT_0116efc4;
 extern Splatter* DAT_0106fd24;
 
-inline SceneNode* Node(bool b) { return DAT_0107a104->FUN_0076ff40(b); }
-bool __cdecl FUN_00531250(void* paramInfo, void* scriptData, Ref* thisObj)
+inline SceneNode* Node(bool b) { return DAT_0107a104->PlayerCharacter_Get3D_2(b); }
+bool __cdecl Script_ShowSceneGraphFunction(void* paramInfo, void* scriptData, Ref* thisObj)
 {
     DAT_0106f478 = FUN_0048c7c0;
     if (thisObj && thisObj->FUN_1d0()) {
-        const char* name = thisObj->FUN_004e9a10();
+        const char* name = thisObj->TESObjectREFR_GetFullName();
         if (thisObj == DAT_0107a104) {
             SceneGraphWindow* w = new SceneGraphWindow(DAT_0107a0d4->Get0C(), DAT_0107a0d4->Get08(), thisObj->FUN_1d0(), DAT_0107a104->unk5A8 ? "Player 3rd Person" : "Player 1st Person", (int)0x80000000, (int)0x80000000, 800, 600);
             w->FUN_0048e9a0(Node(DAT_0107a104->unk5A8), DAT_0107a104->unk5A8 ? "Player 1st Person" : "Player 3rd Person");
@@ -32939,25 +32960,25 @@ struct Form {
     unsigned short unk06;
     int unk08;
     unsigned int unk0C;
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
     unsigned Id() const { return unk0C; }
     int Type() const { return unk04; }
 };
 struct Slot { float FUN_0051e030(); };
-struct Stack { void FUN_00bfb050(const char* text, float x, float y, int a, int b, float c, int d, int e); };
-Stack* __cdecl FUN_00bfb7c0(int kind);
+struct Stack { void DebugText_Print(const char* text, float x, float y, int a, int b, float c, int d, int e); };
+Stack* __cdecl DebugText_Instance(int kind);
 void __cdecl FUN_00403a00(FUN_00401b10* str, const char* format, ...);
-void __cdecl FUN_0061cbc0(Form* form);
+void __cdecl Interface_SetTargetREFR(Form* form);
 extern Slot** DAT_011796f8;
 extern int DAT_01179794;
-bool __cdecl FUN_00517950(void* a1, void* a2, void* a8, void* a3, void* a4, void* a5, void* a6, ...);
+bool __cdecl Script_ParseParameters(void* a1, void* a2, void* a8, void* a3, void* a4, void* a5, void* a6, ...);
 
 // pdb: Script::PickRefByIDFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0053b9f0(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8)
+bool __cdecl Script_PickRefByIDFunction(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8)
 {
     Form* form = 0;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &form))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &form))
         return false;
     if (form) {
         switch (form->Type()) {
@@ -32970,12 +32991,12 @@ bool __cdecl FUN_0053b9f0(void* a1, void* a2, void* a3, void* a4, void* a5, void
         case 0x40:
         {
         FUN_00401b10 str;
-        FUN_00403a00(&str, "\"%s\" (%08x)", form->FUN_004e9a10(), form->Id());
+        FUN_00403a00(&str, "\"%s\" (%08x)", form->TESObjectREFR_GetFullName(), form->Id());
         int i = DAT_01179794;
         int t = (int)(DAT_011796f8[i - 1]->FUN_0051e030() + 3.0);
         int y = t - 5;
-        FUN_00bfb7c0(1)->FUN_00bfb050(str.pString, 640.0f, (float)y, 2, -1, -1.0f, 0, 0);
-        FUN_0061cbc0(form);
+        DebugText_Instance(1)->DebugText_Print(str.pString, 640.0f, (float)y, 2, -1, -1.0f, 0, 0);
+        Interface_SetTargetREFR(form);
             break;
         }
         }
@@ -33028,7 +33049,7 @@ struct Seq {
     int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44;
     float unk48;
     const char* GetName() const { return name; }
-    void FUN_008aecd0(int a, int b, float c, float d, int e, int f);
+    void NiControllerSequence_Activate(int a, int b, float c, float d, int e, int f);
 };
 struct Ctrl {
     virtual void v00(); virtual void v04();
@@ -33174,7 +33195,7 @@ struct Form {
     virtual void v1cc();
     virtual Node* GetNode();
     int unk04; int unk08; unsigned int unk0C;
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
     unsigned int GetID() const { return unk0C; }
 };
 struct AnimEntry {
@@ -33188,7 +33209,7 @@ void __cdecl FUN_00887da0(const char*, ...);
 
 // pdb: Script::PlayExplosionFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00532a00(void* a, void* b, Form* ref) {
+bool __cdecl Script_PlayExplosionFunction(void* a, void* b, Form* ref) {
     if (ref) {
         Node* node = ref->GetNode();
         Model* model;
@@ -33207,17 +33228,17 @@ bool __cdecl FUN_00532a00(void* a, void* b, Form* ref) {
                                 other->Deactivate(0.0f, 0);
                             }
                         }
-                        seq->FUN_008aecd0(0, 0, 1.0f, 0.0f, 0, 0);
+                        seq->NiControllerSequence_Activate(0, 0, 1.0f, 0.0f, 0, 0);
                         seq->unk48 = -3.402823466e+38f;
                         mgr->flags |= 8;
                     } else {
-                        FUN_00887da0("ANIMATION: (PlayExplosion Error) Sequence '%s' not found for '%s' (%08X).", "SpecialIdle_AreaEffect", ref->FUN_004e9a10(), ref->GetID());
+                        FUN_00887da0("ANIMATION: (PlayExplosion Error) Sequence '%s' not found for '%s' (%08X).", "SpecialIdle_AreaEffect", ref->TESObjectREFR_GetFullName(), ref->GetID());
                     }
             } else {
-            FUN_00887da0("ANIMATION: (PlayExplosion Error) No NiControllerManager found for '%s' (%08X).", ref->FUN_004e9a10(), ref->GetID());
+            FUN_00887da0("ANIMATION: (PlayExplosion Error) No NiControllerManager found for '%s' (%08X).", ref->TESObjectREFR_GetFullName(), ref->GetID());
             }
         } else {
-            FUN_00887da0("ANIMATION: (PlayExplosion Error) No 3d or controllers found for '%s' (%08X).", ref->FUN_004e9a10(), ref->GetID());
+            FUN_00887da0("ANIMATION: (PlayExplosion Error) No 3d or controllers found for '%s' (%08X).", ref->TESObjectREFR_GetFullName(), ref->GetID());
         }
         ref->Finish(1);
     }
@@ -33228,7 +33249,7 @@ bool __cdecl FUN_00532a00(void* a, void* b, Form* ref) {
 // @f3 0x0053b5e0
 namespace f3m_0053b5e0 {
 extern void __cdecl FUN_006195d0(const char* fmt, ...);
-struct Pool { void* FUN_0086b930(unsigned int n); void FUN_0086ba60(void* p); };
+struct Pool { void* MemoryManager_Allocate(unsigned int n); void MemoryManager_Deallocate(void* p); };
 extern Pool DAT_01090a78;
 struct NiRTTI { const char* name; const NiRTTI* base; };
 extern const NiRTTI DAT_01092a48;
@@ -33236,8 +33257,8 @@ extern const NiRTTI DAT_01092a48;
 void* __cdecl Allocate(unsigned int n);
 class StringArray {
 public:
-    static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     StringArray(unsigned int maxSize, unsigned int growBy) {
         capacity = (unsigned short)maxSize;
         grow = (unsigned short)growBy;
@@ -33297,7 +33318,7 @@ public:
 };
 // pdb: Script::ShowViewerStringsFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0053b5e0(void* a1, void* a2, Ref* ref) {
+bool __cdecl Script_ShowViewerStringsFunction(void* a1, void* a2, Ref* ref) {
     if (ref && ref->Get3D()) {
         Viewer* v = ref->Get3D();
         StringList* list = new StringList;
@@ -33333,7 +33354,7 @@ bool __cdecl FUN_0053b5e0(void* a1, void* a2, Ref* ref) {
 
 // @f3 0x00536600
 namespace f3m_00536600 {
-extern bool __cdecl FUN_00517950(int a1, int a2, int a8, void* a3, int a4, int a5, int a6, int* r, int* g, int* b);
+extern bool __cdecl Script_ParseParameters(int a1, int a2, int a8, void* a3, int a4, int a5, int a6, int* r, int* g, int* b);
 struct Color { float r, g, b, a; };
 extern Color DAT_01175148;
 struct Target {
@@ -33353,9 +33374,9 @@ public:
 };
 // pdb: Script::ModifyWaterShaderDeepColor | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00536600(int a1, int a2, Ref* ref, int a4, int a5, int a6, int a7, int a8) {
+bool __cdecl Script_ModifyWaterShaderDeepColor(int a1, int a2, Ref* ref, int a4, int a5, int a6, int a7, int a8) {
     int r, g, b;
-    if (!FUN_00517950(a1, a2, a8, ref, a4, a5, a6, &r, &g, &b)) return false;
+    if (!Script_ParseParameters(a1, a2, a8, ref, a4, a5, a6, &r, &g, &b)) return false;
     Target* target = 0;
     if (ref) { Mesh* m = ref->Get3D()->children[0]; target = m->FUN_00826590(3); }
     if (r >= 0 && g >= 0 && b >= 0 && r <= 255 && g <= 255 && b <= 255) {
@@ -33377,10 +33398,10 @@ bool __cdecl FUN_00536600(int a1, int a2, Ref* ref, int a4, int a5, int a6, int 
 // @f3 0x00534c40
 namespace f3m_00534c40 {
 __declspec(thread) bool DAT_0117c250 = false;
-extern "C" void* __cdecl FUN_00c0050a(void*, int, const void*, const void*, int);
+extern "C" void* __cdecl __RTDynamicCast_2(void*, int, const void*, const void*, int);
 extern char DAT_00f47aa8[], DAT_00f47ac4[], DAT_00f46078[], DAT_00f49cf4[];
 extern void __cdecl FUN_006195d0(const char* fmt, ...);
-extern bool __cdecl FUN_00517950(void* a1, void* a2, void* a8, void* a3, void* a4, void* a5, void* a6, char* name);
+extern bool __cdecl Script_ParseParameters(void* a1, void* a2, void* a8, void* a3, void* a4, void* a5, void* a6, char* name);
 extern void* __cdecl TESForm_GetFormByEditorID(const char* name);
 struct Named {
     virtual void n000();virtual void n004();virtual void n008();virtual void n00c();virtual void n010();
@@ -33400,7 +33421,7 @@ struct Sub { int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20; int unk2
 struct Current { int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28; Idle* idle; };
 class Process {
 public:
-    bool FUN_0045e180();
+    bool Animation_SpecialIdleDonePlaying();
     int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;int unk0A8;int unk0AC;int unk0B0;int unk0B4;int unk0B8;int unk0BC;int unk0C0;int unk0C4;int unk0C8;int unk0CC;int unk0D0;int unk0D4;int unk0D8;int unk0DC;int unk0E0;int unk0E4;int unk0E8;int unk0EC;int unk0F0;int unk0F4;int unk0F8;int unk0FC;int unk100;int unk104;int unk108;int unk10C;int unk110;int unk114;
     Package* package;
     Current* current;
@@ -33421,18 +33442,18 @@ public:
 };
 // pdb: Script::PlayIdleFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00534c40(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8) {
+bool __cdecl Script_PlayIdleFunction(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8) {
     char name[0x200];
-    Actor* actor = (Actor*)FUN_00c0050a(a3, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, name)) return false;
+    Actor* actor = (Actor*)__RTDynamicCast_2(a3, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, name)) return false;
     if (actor && actor->controller) {
         void* form = TESForm_GetFormByEditorID(name);
-        Idle* idle = (Idle*)FUN_00c0050a(form, 0, DAT_00f46078, DAT_00f49cf4, 0);
+        Idle* idle = (Idle*)__RTDynamicCast_2(form, 0, DAT_00f46078, DAT_00f49cf4, 0);
         if (idle) {
             Process* process = actor->GetProcess();
             if (process) {
                 bool missing = false;
-                if (!process->FUN_0045e180()) missing = true;
+                if (!process->Animation_SpecialIdleDonePlaying()) missing = true;
                 if (process->current && process->current->idle == idle) return true;
                 if (missing) {
                     Package* package = process->package;
@@ -33460,7 +33481,7 @@ bool __cdecl FUN_00534c40(void* a1, void* a2, void* a3, void* a4, void* a5, void
 
 // @f3 0x00533540
 namespace f3m_00533540 {
-extern "C" void* __cdecl FUN_00c0050a(void*, int, const void*, const void*, int);
+extern "C" void* __cdecl __RTDynamicCast_2(void*, int, const void*, const void*, int);
 extern char DAT_00f47aa8[], DAT_00f47ac4[];
 extern void __cdecl FUN_006195d0(const char* fmt, ...);
 extern const char* DAT_00f6e52c[];
@@ -33474,13 +33495,13 @@ extern const char* DAT_00f5c728[];
 struct AnimGroupInfo { const char* name; int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20; };
 extern AnimGroupInfo DAT_00f5aca0[];
 extern int __cdecl TESAnimGroup_GetType(unsigned int id);
-extern int __cdecl FUN_0054b760(unsigned int id);
-extern int __cdecl FUN_0054b750(unsigned int id);
+extern int __cdecl TESAnimGroup_GetWeapon(unsigned int id);
+extern int __cdecl TESAnimGroup_GetMove(unsigned int id);
 class Form {
 public:
     virtual void v000();virtual void v004();virtual void v008();virtual void v00c();virtual void v010();virtual void v014();virtual void v018();virtual void v01c();virtual void v020();virtual void v024();virtual void v028();virtual void v02c();virtual void v030();virtual void v034();virtual void v038();virtual void v03c();virtual void v040();virtual void v044();virtual void v048();virtual void v04c();virtual void v050();virtual void v054();virtual void v058();virtual void v05c();virtual void v060();virtual void v064();virtual void v068();virtual void v06c();virtual void v070();virtual void v074();virtual void v078();virtual void v07c();virtual void v080();virtual void v084();virtual void v088();virtual void v08c();virtual void v090();virtual void v094();virtual void v098();virtual void v09c();virtual void v0a0();virtual void v0a4();virtual void v0a8();virtual void v0ac();virtual void v0b0();virtual void v0b4();virtual void v0b8();virtual void v0bc();virtual void v0c0();virtual void v0c4();virtual void v0c8();virtual void v0cc();virtual void v0d0();virtual void v0d4();virtual void v0d8();virtual void v0dc();virtual void v0e0();virtual void v0e4();virtual void v0e8();virtual void v0ec();virtual void v0f0();virtual void v0f4();virtual void v0f8();virtual void v0fc();virtual void v100();virtual void v104();virtual void v108();virtual void v10c();virtual void v110();virtual void v114();virtual void v118();virtual void v11c();virtual void v120();virtual void v124();virtual void v128();virtual void v12c();
     virtual const char* GetEditorId();
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
     unsigned int GetId() { return formId; }
     int unk04, unk08;
     unsigned int formId;
@@ -33518,8 +33539,8 @@ public:
     virtual void v38c();virtual void v390();virtual void v394();virtual void v398();virtual void v39c();virtual void v3a0();virtual void v3a4();virtual void v3a8();virtual void v3ac();virtual void v3b0();virtual void v3b4();virtual void v3b8();virtual void v3bc();virtual void v3c0();virtual void v3c4();virtual void v3c8();virtual void v3cc();virtual void v3d0();virtual void v3d4();virtual void v3d8();virtual void v3dc();virtual void v3e0();virtual void v3e4();virtual void v3e8();virtual void v3ec();virtual void v3f0();virtual void v3f4();virtual void v3f8();virtual void v3fc();virtual void v400();virtual void v404();virtual void v408();virtual void v40c();virtual void v410();virtual void v414();virtual void v418();virtual void v41c();
     virtual Form* GetCombatTarget();
     int FUN_007650b0();
-    int FUN_006f7370();
-    Form* FUN_006f55f0();
+    int Actor_GetAnimAction();
+    Form* Actor_GetCurrentPackageTarget();
     int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;
     Base* base;
     int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;int unk0A8;int unk0AC;int unk0B0;int unk0B4;int unk0B8;int unk0BC;int unk0C0;int unk0C4;int unk0C8;int unk0CC;int unk0D0;int unk0D4;int unk0D8;int unk0DC;int unk0E0;int unk0E4;int unk0E8;int unk0EC;int unk0F0;int unk0F4;
@@ -33536,25 +33557,25 @@ inline int SlotIndex(int i) {
 }
 // pdb: Script::ShowAnimFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00533540(void* a1, void* a2, Actor* ref) {
+bool __cdecl Script_ShowAnimFunction(void* a1, void* a2, Actor* ref) {
     if (ref && ref->GetProcess() && ref->IsReady()) {
-        Actor* actor = (Actor*)FUN_00c0050a(ref, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
+        Actor* actor = (Actor*)__RTDynamicCast_2(ref, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
         if (actor) {
             FUN_006195d0("--- Actor Variables -----------------------------");
             if (actor->FUN_007650b0() != -1)
                 FUN_006195d0("Process Level: %s", DAT_00f6e52c[actor->FUN_007650b0()]);
             Base* base = actor->base;
             FUN_006195d0("Wants Weapon Drawn %d, Weapon Drawn %d", base->GetWantsDrawn(), base->GetWeaponDrawn());
-            if (actor->FUN_006f7370() != -1)
-                FUN_006195d0("Animation Action: %s", DAT_00f6e64c[actor->FUN_006f7370()]);
+            if (actor->Actor_GetAnimAction() != -1)
+                FUN_006195d0("Animation Action: %s", DAT_00f6e64c[actor->Actor_GetAnimAction()]);
             FUN_006195d0("Life State: %s", DAT_00f50b94[actor->lifeState]);
             FUN_006195d0("Sit/Sleep State: %s", DAT_00f50bac[actor->base->GetSitSleepState()]);
             FUN_006195d0("Knock State: %s", DAT_00f50bd8[actor->base->GetKnockState()]);
             FUN_006195d0("Has RagDoll: %s", actor->HasRagDoll() ? "Yes" : "No");
             if (actor->inCombat && actor->GetCombatTarget())
-                FUN_006195d0("In Combat with \"%s\" (%08x)", actor->GetCombatTarget()->FUN_004e9a10(), actor->GetCombatTarget()->GetId());
-            if (actor->FUN_006f55f0())
-                FUN_006195d0("Current package target \"%s\" (%08x)", actor->FUN_006f55f0()->FUN_004e9a10(), actor->FUN_006f55f0()->GetId());
+                FUN_006195d0("In Combat with \"%s\" (%08x)", actor->GetCombatTarget()->TESObjectREFR_GetFullName(), actor->GetCombatTarget()->GetId());
+            if (actor->Actor_GetCurrentPackageTarget())
+                FUN_006195d0("Current package target \"%s\" (%08x)", actor->Actor_GetCurrentPackageTarget()->TESObjectREFR_GetFullName(), actor->Actor_GetCurrentPackageTarget()->GetId());
         }
         Process* process = ref->GetProcess();
         if (process) {
@@ -33563,7 +33584,7 @@ bool __cdecl FUN_00533540(void* a1, void* a2, Actor* ref) {
             for (int i = 0; i < 8; i++) {
                 if (process->slots[SlotIndex(i)]) {
                     unsigned int id = process->FUN_0041cb30(i);
-                    FUN_006195d0("%s -> %s/%s/%s", DAT_00f5c728[i], DAT_00f5ac5c[FUN_0054b750(id)], DAT_00f5ac6c[FUN_0054b760(id)], DAT_00f5aca0[TESAnimGroup_GetType(id)].name);
+                    FUN_006195d0("%s -> %s/%s/%s", DAT_00f5c728[i], DAT_00f5ac5c[TESAnimGroup_GetMove(id)], DAT_00f5ac6c[TESAnimGroup_GetWeapon(id)], DAT_00f5aca0[TESAnimGroup_GetType(id)].name);
                 }
             }
             Sequence* current = process->current;
@@ -33604,7 +33625,7 @@ struct Item {
     int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64;
     Value* unk68;
     Form* unk6c;
-    const char* FUN_0055e990(Form* form);
+    const char* TESQuestStageItem_GetLogEntry(Form* form);
 };
 struct Node {
     Item* data;
@@ -33617,24 +33638,24 @@ struct List {
     ~List() { FUN_006c8220(); }
     void FUN_006c8220();
 };
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj,
     ScriptEventList* eventList, ...);
-void __cdecl FUN_0055dff0(List* list, ParamResult* result, int a, int b, int c);
+void __cdecl TESQuest_GetQuestLog(List* list, ParamResult* result, int a, int b, int c);
 void* __cdecl FUN_00c00610(void* dest, int value, unsigned size);
 char* __cdecl FUN_00c04a03(char* dest, const char* source, unsigned size);
 void __cdecl FUN_006195d0(const char* fmt, ...);
 // pdb: Script::ShowFullQuestLogFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00539ad0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj,
+bool __cdecl Script_ShowFullQuestLogFunction(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj,
     TESObjectREFR* containingObj, Script* scriptObj, ScriptEventList* eventList,
     double* unusedResult, unsigned int* opcodeOffsetPtr)
 {
     ParamResult* result = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &result))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &result))
         return false;
     List list;
-    FUN_0055dff0(&list, result, 0, 0, 0);
+    TESQuest_GetQuestLog(&list, result, 0, 0, 0);
     Node* node = (Node*)&list;
     while (node && node->data) {
         Item* item = node->data;
@@ -33642,7 +33663,7 @@ bool __cdecl FUN_00539ad0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
         node = node->next;
         char buffer[260];
         FUN_00c00610(buffer, 0, 260);
-        const char* source = item->FUN_0055e990(form);
+        const char* source = item->TESQuestStageItem_GetLogEntry(form);
         FUN_00c04a03(buffer, source, 259);
         Value* value = item->unk68;
         FUN_006195d0("------------------------------------------------");
@@ -33686,7 +33707,7 @@ struct Item {
     int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64;
     Value* unk68;
     Form* unk6c;
-    const char* FUN_0055e990(Form* form);
+    const char* TESQuestStageItem_GetLogEntry(Form* form);
 };
 struct Node {
     Item* data;
@@ -33699,25 +33720,25 @@ struct List {
     ~List() { FUN_006c8220(); }
     void FUN_006c8220();
 };
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj,
     ScriptEventList* eventList, ...);
-void __cdecl FUN_0055dff0(List* list, int a, bool flag, int b, int c);
+void __cdecl TESQuest_GetQuestLog(List* list, int a, bool flag, int b, int c);
 void* __cdecl FUN_00c00610(void* dest, int value, unsigned size);
 char* __cdecl FUN_00c04a03(char* dest, const char* source, unsigned size);
 void __cdecl FUN_006195d0(const char* fmt, ...);
 // pdb: Script::ShowQuestLogFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00539900(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj,
+bool __cdecl Script_ShowQuestLogFunction(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj,
     TESObjectREFR* containingObj, Script* scriptObj, ScriptEventList* eventList,
     double* unusedResult, unsigned int* opcodeOffsetPtr)
 {
     int value = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &value))
         return false;
     bool flag = value != 0;
     List list;
-    FUN_0055dff0(&list, 0, flag, 0, 0);
+    TESQuest_GetQuestLog(&list, 0, flag, 0, 0);
     Node* node = (Node*)&list;
     while (node && node->data) {
         Item* item = node->data;
@@ -33725,7 +33746,7 @@ bool __cdecl FUN_00539900(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
         node = node->next;
         char buffer[260];
         FUN_00c00610(buffer, 0, 260);
-        const char* source = item->FUN_0055e990(form);
+        const char* source = item->TESQuestStageItem_GetLogEntry(form);
         FUN_00c04a03(buffer, source, 259);
         Value* value = item->unk68;
         FUN_006195d0("------------------------------------------------");
@@ -33745,6 +33766,7 @@ bool __cdecl FUN_00539900(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }
 
 // @f3 0x00522720
+// name: medium confidence, the symbol link and a separate reading agree
 extern float DAT_01090bac;
 extern double FUN_00dc2df0;
 extern double FUN_00dc0760;
@@ -33878,25 +33900,25 @@ struct Obj52 {
     virtual void s119();
     virtual void s120();
     virtual int s121();
-    void FUN_004e8710(float f);
+    void TESObjectREFR_SetAngleOnReferenceX(float f);
     void FUN_004e8730(float f);
     void FUN_004e8750(float f);
     Mat9* FUN_004e7c10(Mat9* m);
 };
 
-bool __cdecl FUN_00517950(void* a1, void* a2, unsigned int* opcodeOffsetPtr, void* thisObj,
+bool __cdecl Script_ParseParameters(void* a1, void* a2, unsigned int* opcodeOffsetPtr, void* thisObj,
                           void* containingObj, void* scriptObj, void* eventList,
                           char* outAxis, int* outValue);
 
 // pdb: Script::RotateFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00522720(void* paramInfo, void* scriptData, Obj52* thisObj,
+bool __cdecl Script_RotateFunction(void* paramInfo, void* scriptData, Obj52* thisObj,
                           void* containingObj, void* scriptObj, void* eventList, void* unused6,
                           unsigned int* opcodeOffsetPtr)
 {
     char axis;
     int value = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj,
                       eventList, &axis, &value))
         return false;
     if (!thisObj)
@@ -33917,7 +33939,7 @@ bool __cdecl FUN_00522720(void* paramInfo, void* scriptData, Obj52* thisObj,
     while (v < 0.0) v += FUN_00dc0760;
 
     switch (axis) {
-    case 'X': thisObj->FUN_004e8710(v); break;
+    case 'X': thisObj->TESObjectREFR_SetAngleOnReferenceX(v); break;
     case 'Y': thisObj->FUN_004e8730(v); break;
     case 'Z': thisObj->FUN_004e8750(v); break;
     }
@@ -34143,8 +34165,8 @@ struct ShadowItem_531b50 {
     void* identity;
 };
 struct ShadowList_531b50 {
-    ShadowItem_531b50* FUN_00ae1820();
-    ShadowItem_531b50* FUN_00ae1870();
+    ShadowItem_531b50* ShadowSceneNode_GetFirstShadowLight();
+    ShadowItem_531b50* ShadowSceneNode_GetNextShadowLight();
 };
 struct ShaderSystem_531b50 { void FUN_0047bc90(); };
 class FUN_0052f920_Mgr_531b50 {
@@ -34152,7 +34174,7 @@ public:
     unsigned int unk00;
     unsigned int unk04;
     ShaderSystem_531b50* shader;
-    FUN_0052f920_Obj* FUN_00b35640();
+    FUN_0052f920_Obj* TES_GetWorldSpace();
 };
 extern FUN_0052f920_Mgr_531b50* DAT_0107a0d8;
 extern int DAT_0116efa4;
@@ -34164,11 +34186,11 @@ extern bool DAT_0116f231;
 extern bool DAT_0106fac4;
 extern bool DAT_01067b4d;
 extern int DAT_01067b68;
-extern bool __cdecl FUN_00517950(void*, void*, void*, ConsoleTarget_531b50*, void*, void*, void*, char*);
+extern bool __cdecl Script_ParseParameters(void*, void*, void*, ConsoleTarget_531b50*, void*, void*, void*, char*);
 extern void __cdecl FUN_00ad5920(int);
 extern bool __cdecl FUN_00530bb0();
 extern void __cdecl FUN_0051de80(bool);
-extern void __cdecl FUN_00adbbd0();
+extern void __cdecl BSShaderManager_ReloadShaders();
 extern void __cdecl FUN_00434540(int);
 
 template<class T> __forceinline T lowerValue(T a, T b) { return a < b ? a : b; }
@@ -34177,11 +34199,11 @@ template<class T> __forceinline const T& lowerRef(const T& a, const T& b) { retu
 template<class T> __forceinline const T& upperRef(const T& a, const T& b) { return a > b ? a : b; }
 // pdb: Script::SetLightingPassesFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00531b50(void* arg1, void* arg2, ConsoleTarget_531b50* target,
+bool __cdecl Script_SetLightingPassesFunction(void* arg1, void* arg2, ConsoleTarget_531b50* target,
     void* arg4, void* arg5, void* arg6, void* unused, void* arg8)
 {
     char text[512];
-    bool success = FUN_00517950(arg1, arg2, arg8, target, arg4, arg5, arg6, text);
+    bool success = Script_ParseParameters(arg1, arg2, arg8, target, arg4, arg5, arg6, text);
     if (success) {
     unsigned short flags = 0;
     if (text[0] == '1') {
@@ -34219,7 +34241,7 @@ bool __cdecl FUN_00531b50(void* arg1, void* arg2, ConsoleTarget_531b50* target,
             int count = text[2] - '0';
             if (count == 1 || count == 2) count = 3;
             DAT_0116efa0 = upperValue(0, lowerValue(3, count));
-            FUN_00adbbd0();
+            BSShaderManager_ReloadShaders();
             flags = (unsigned short)(DAT_0116efc8 | 0x80);
         }
     } else if (!_strnicmp(DAT_00dd7964, text, 2)) {
@@ -34241,11 +34263,11 @@ bool __cdecl FUN_00531b50(void* arg1, void* arg2, ConsoleTarget_531b50* target,
     } else if (!_strnicmp(DAT_00dd795c, text, 3)) {
         if (target) {
             ShadowList_531b50* list = DAT_0116efb8;
-            ShadowItem_531b50* item = list->FUN_00ae1820();
+            ShadowItem_531b50* item = list->ShadowSceneNode_GetFirstShadowLight();
             while (item) {
                 void* identity = item->identity;
                 if (identity == target->identity()) item->enabled = !item->enabled;
-                item = list->FUN_00ae1870();
+                item = list->ShadowSceneNode_GetNextShadowLight();
             }
         }
         goto done;
@@ -34448,8 +34470,8 @@ struct Form {
 };
 struct Actor {
     unsigned short Actor_GetAnimGroup(int a, int b, int c, int d);
-    void FUN_006ff040(int a, int b);
-    int FUN_006f7370();
+    void Actor_SetAnimAction(int a, int b);
+    int Actor_GetAnimAction();
 };
 struct AnimEntry {
     const char* name;
@@ -34460,37 +34482,37 @@ inline const char* AnimName(int index) { return DAT_00f5aca0[index].name; }
 extern char DAT_00f47aa8[];
 extern char DAT_00f47ac4[];
 extern char DAT_01091f04[];
-extern "C" void* __cdecl FUN_00c0050a(void*, int, void*, void*, int);
+extern "C" void* __cdecl __RTDynamicCast_2(void*, int, void*, void*, int);
 extern "C" int __cdecl FUN_00c009eb(const char*, const char*);
-Controller* __cdecl FUN_00424d50(void* table, const char* key);
-bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, ...);
+Controller* __cdecl BSFaceGenMorphData_DynamicCast(void* table, const char* key);
+bool __cdecl Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, ...);
 void __cdecl FUN_00887da0(const char*, ...);
 
 // pdb: Script::PlayGroupFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00532690(void* a, void* b, Form* ref, void* d, Form* script, void* f, void* g, void* h) {
+bool __cdecl Script_PlayGroupFunction(void* a, void* b, Form* ref, void* d, Form* script, void* f, void* g, void* h) {
     int flag = 0;
     int group;
-    if (!FUN_00517950(a, b, h, ref, d, script, f, &group, &flag)) {
+    if (!Script_ParseParameters(a, b, h, ref, d, script, f, &group, &flag)) {
         return false;
     }
     if (ref) {
         ref->SetFlag(0x10000000);
         if (ref->GetChild() && ref->IsReady()) {
-            Actor* actor = (Actor*)FUN_00c0050a(ref, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
+            Actor* actor = (Actor*)__RTDynamicCast_2(ref, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
             ref->GetChild()->Animation_PlayGroup(actor->Actor_GetAnimGroup(group, 0, 0, 0), flag, -1, -1);
             if (group) {
-                actor->FUN_006ff040(0xe, ref->GetChild()->unkE4);
-            } else if (actor->FUN_006f7370() == 0xe) {
-                actor->FUN_006ff040(-1, 0);
+                actor->Actor_SetAnimAction(0xe, ref->GetChild()->unkE4);
+            } else if (actor->Actor_GetAnimAction() == 0xe) {
+                actor->Actor_SetAnimAction(-1, 0);
             }
         } else if (group != 0xff) {
             Node* node = ref->GetNode();
             Model* model;
             if (node && (model = node->GetModel()) != 0 && model->FUN_00434470(0)) {
-                Controller* ctrl = FUN_00424d50(DAT_01091f04, model->GetInner()->GetName());
+                Controller* ctrl = BSFaceGenMorphData_DynamicCast(DAT_01091f04, model->GetInner()->GetName());
                 if (!ctrl) {
-                    ctrl = FUN_00424d50(DAT_01091f04, model->GetName());
+                    ctrl = BSFaceGenMorphData_DynamicCast(DAT_01091f04, model->GetName());
                 }
                 if (ctrl) {
                     Seq* seq = ctrl->FUN_0044dbf0(Str(DAT_00f5aca0[group].name));
@@ -34672,7 +34694,7 @@ struct EffectReference {
  unsigned unk04,unk08,unk0c,unk10,unk14,unk18,unk1c; EffectVector rotation; unsigned unk2c,unk30,unk34,unk38; TESObjectCELL* cell;
  EffectVector& FUN_00430830(){return rotation;}
  TESObjectCELL* FUN_008d6f30(){return cell;}
- const char* FUN_004e9a10();
+ const char* TESObjectREFR_GetFullName();
 };
 struct EffectModel {
  virtual void v0(); virtual void v1(); virtual void v2();
@@ -34750,20 +34772,20 @@ struct FUN_006b29b0 {
  static void* operator new(unsigned int n){return FUN_0089eb90(n);} static void operator delete(void*, unsigned int);
  FUN_006b29b0(EffectReference*,void*,float);
 };
-struct EffectManager { void FUN_00793f90(FUN_006b29b0*); }; extern EffectManager DAT_0107c0a0;
-struct EffectInstance { void FUN_005b3be0(const char*); };
-bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned int*, EffectReference*, TESObjectREFR*, Script*, ScriptLocals*, EffectDefinition**, float*);
+struct EffectManager { void ProcessLists_AddTempEffect(FUN_006b29b0*); }; extern EffectManager DAT_0107c0a0;
+struct EffectInstance { void BSTempEffectParticle_PlaySequence(const char*); };
+bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, EffectReference*, TESObjectREFR*, Script*, ScriptLocals*, EffectDefinition**, float*);
 inline float FUN_005b9e80(float v){return (float)cos(v);}
 inline float FUN_005c53d0(float v){return (float)sin(v);}
-EffectInstance* FUN_005b4d20(TESObjectCELL*,float,void*,EffectVector,EffectVector,float,int,int);
+EffectInstance* BSTempEffectParticle_Spawn(TESObjectCELL*,float,void*,EffectVector,EffectVector,float,int,int);
 // @fnv 0x005352d0
 // pdb: Script::PlayMagicEffect | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_005352d0(const ScriptParameter* parameters, const char* scriptData, EffectReference* reference, TESObjectREFR* container, Script* script, ScriptLocals* locals, double& result, unsigned int& opcodeOffset)
+bool Script_PlayMagicEffect(const ScriptParameter* parameters, const char* scriptData, EffectReference* reference, TESObjectREFR* container, Script* script, ScriptLocals* locals, double& result, unsigned int& opcodeOffset)
 {
  EffectDefinition* applied = 0;
  float duration = -1.0f;
- if (!FUN_00517950(parameters,scriptData,&opcodeOffset,reference,container,script,locals,&applied,&duration))
+ if (!Script_ParseParameters(parameters,scriptData,&opcodeOffset,reference,container,script,locals,&applied,&duration))
   return false;
  if (!reference) reference = (EffectReference*)DAT_0107a104;
  TESObjectCELL* cell = reference->FUN_008d6f30();
@@ -34773,10 +34795,10 @@ bool FUN_005352d0(const ScriptParameter* parameters, const char* scriptData, Eff
   const EffectVector& angles = reference->v125();
   
   instance.FUN_00416870(-FUN_005c53d0(-instance.z),FUN_005b9e80(-instance.z),0.0f);
-  EffectInstance* position = FUN_005b4d20(reference->FUN_008d6f30(),1.0f,applied->model.v5(),instance,angles,1.0f,7,0);
-  position->FUN_005b3be0(DAT_00dd83b4);
+  EffectInstance* position = BSTempEffectParticle_Spawn(reference->FUN_008d6f30(),1.0f,applied->model.v5(),instance,angles,1.0f,7,0);
+  position->BSTempEffectParticle_PlaySequence(DAT_00dd83b4);
   if (g_tlsDebug.flag) {
-   if (reference->FUN_004e9a10()) FUN_006195d0(DAT_00dd8360,reference->FUN_004e9a10());
+   if (reference->TESObjectREFR_GetFullName()) FUN_006195d0(DAT_00dd8360,reference->TESObjectREFR_GetFullName());
    else FUN_006195d0(DAT_00dd8388);
   }
   return true;
@@ -34784,15 +34806,15 @@ bool FUN_005352d0(const ScriptParameter* parameters, const char* scriptData, Eff
  FUN_006b29b0* effect = 0;
  if (applied && applied->model.FUN_0045a840() > 0) effect = new FUN_006b29b0(reference,applied->model.v5(),duration);
  if (effect && effect->v48()) {
-  ((EffectManager*)&DAT_0107c0a0)->FUN_00793f90(effect);
+  ((EffectManager*)&DAT_0107c0a0)->ProcessLists_AddTempEffect(effect);
   if (g_tlsDebug.flag) {
-   if (reference->FUN_004e9a10()) FUN_006195d0(DAT_00dd8360,reference->FUN_004e9a10());
+   if (reference->TESObjectREFR_GetFullName()) FUN_006195d0(DAT_00dd8360,reference->TESObjectREFR_GetFullName());
    else FUN_006195d0(DAT_00dd8388);
   }
  } else {
   delete effect;
   if (g_tlsDebug.flag) {
-   if (reference->FUN_004e9a10()) FUN_006195d0(DAT_00dd8334,reference->FUN_004e9a10());
+   if (reference->TESObjectREFR_GetFullName()) FUN_006195d0(DAT_00dd8334,reference->TESObjectREFR_GetFullName());
    else FUN_006195d0(DAT_00dd8300);
   }
  }
@@ -34804,10 +34826,11 @@ bool FUN_005352d0(const ScriptParameter* parameters, const char* scriptData, Eff
 }   // namespace f3m_005352d0
 
 // @f3 0x0053f550
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0053f550 {
 namespace morph1985 {
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-struct Matrix {unsigned unk00,unk04,unk08,unk0c,unk10,unk14;Matrix();~Matrix();static void* operator new[](unsigned n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete[](void* p){DAT_01090a78.FUN_0086ba60(p);}};
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
+struct Matrix {unsigned unk00,unk04,unk08,unk0c,unk10,unk14;Matrix();~Matrix();static void* operator new[](unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete[](void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 struct Race {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;unsigned unk0a0;unsigned unk0a4;unsigned unk0a8;unsigned unk0ac;unsigned unk0b0;unsigned unk0b4;unsigned unk0b8;unsigned unk0bc;unsigned unk0c0;unsigned unk0c4;unsigned unk0c8;unsigned unk0cc;unsigned unk0d0;unsigned unk0d4;unsigned unk0d8;unsigned unk0dc;unsigned unk0e0;unsigned unk0e4;unsigned unk0e8;unsigned unk0ec;unsigned unk0f0;unsigned unk0f4;unsigned unk0f8;unsigned unk0fc;unsigned unk100;unsigned unk104;unsigned unk108;unsigned unk10c;unsigned unk110;unsigned unk114;unsigned unk118;unsigned unk11c;unsigned unk120;unsigned unk124;unsigned unk128;unsigned unk12c;unsigned unk130;unsigned unk134;unsigned unk138;unsigned unk13c;unsigned unk140;unsigned unk144;unsigned unk148;unsigned unk14c;unsigned unk150;unsigned unk154;unsigned unk158;unsigned unk15c;unsigned unk160;unsigned unk164;unsigned unk168;unsigned unk16c;unsigned unk170;unsigned unk174;unsigned unk178;unsigned unk17c;unsigned unk180;unsigned unk184;unsigned unk188;unsigned unk18c;unsigned unk190;unsigned unk194;unsigned unk198;unsigned unk19c;unsigned unk1a0;unsigned unk1a4;unsigned unk1a8;unsigned unk1ac;unsigned unk1b0;unsigned unk1b4;unsigned unk1b8;unsigned unk1bc;unsigned unk1c0;unsigned unk1c4;unsigned unk1c8;unsigned unk1cc;unsigned unk1d0;unsigned unk1d4;unsigned unk1d8;unsigned unk1dc;unsigned unk1e0;unsigned unk1e4;unsigned unk1e8;unsigned unk1ec;unsigned unk1f0;unsigned unk1f4;unsigned unk1f8;unsigned unk1fc;unsigned unk200;unsigned unk204;unsigned unk208;unsigned unk20c;unsigned unk210;unsigned unk214;unsigned unk218;unsigned unk21c;unsigned unk220;unsigned unk224;unsigned unk228;unsigned unk22c;unsigned unk230;unsigned unk234;unsigned unk238;unsigned unk23c;unsigned unk240;unsigned unk244;unsigned unk248;unsigned unk24c;unsigned unk250;unsigned unk254;unsigned unk258;unsigned unk25c;unsigned unk260;unsigned unk264;unsigned unk268;unsigned unk26c;unsigned unk270;unsigned unk274;unsigned unk278;unsigned unk27c;unsigned unk280;unsigned unk284;unsigned unk288;unsigned unk28c;unsigned unk290;unsigned unk294;unsigned unk298;unsigned unk29c;unsigned unk2a0;unsigned unk2a4;unsigned unk2a8;unsigned unk2ac;unsigned unk2b0;unsigned unk2b4;unsigned unk2b8;unsigned unk2bc;unsigned unk2c0;unsigned unk2c4;unsigned unk2c8;unsigned unk2cc;unsigned unk2d0;unsigned unk2d4;unsigned unk2d8;unsigned unk2dc;unsigned unk2e0;unsigned unk2e4;unsigned unk2e8;unsigned unk2ec;unsigned unk2f0;unsigned unk2f4;unsigned unk2f8;unsigned unk2fc;unsigned unk300;unsigned unk304;unsigned unk308;unsigned unk30c;unsigned unk310;unsigned unk314;unsigned unk318;unsigned unk31c;unsigned unk320;unsigned unk324;unsigned unk328;unsigned unk32c;unsigned unk330;unsigned unk334;unsigned unk338;unsigned unk33c;unsigned unk340;unsigned unk344;unsigned unk348;unsigned unk34c;unsigned unk350;unsigned unk354;unsigned unk358;unsigned unk35c;unsigned unk360;unsigned unk364;unsigned unk368;unsigned unk36c;unsigned unk370;unsigned unk374;unsigned unk378;unsigned unk37c;unsigned unk380;unsigned unk384;unsigned unk388;unsigned unk38c;unsigned unk390;unsigned unk394;unsigned unk398;unsigned unk39c;unsigned unk3a0;unsigned unk3a4;unsigned unk3a8;unsigned unk3ac;unsigned unk3b0;unsigned unk3b4;unsigned unk3b8;unsigned unk3bc;unsigned unk3c0;unsigned unk3c4;unsigned unk3c8;unsigned unk3cc;unsigned unk3d0;unsigned unk3d4;unsigned unk3d8;unsigned unk3dc;unsigned unk3e0;unsigned unk3e4;unsigned unk3e8;unsigned unk3ec;unsigned unk3f0;unsigned unk3f4;unsigned unk3f8;unsigned unk3fc;unsigned unk400;unsigned unk404;unsigned unk408;unsigned unk40c;unsigned unk410;unsigned unk414;unsigned unk418;unsigned unk41c;unsigned unk420;unsigned unk424;unsigned unk428;unsigned unk42c;unsigned unk430;unsigned unk434;unsigned unk438;unsigned unk43c;unsigned unk440;unsigned unk444;unsigned unk448;unsigned unk44c;unsigned unk450;unsigned unk454;Matrix morphs[4];Matrix* FUN_005d9fb0(int){return morphs;}};
 struct NPC {virtual void unknown000();
 virtual void unknown004();
@@ -34829,7 +34852,7 @@ virtual void unknown040();
 virtual void unknown044();
 virtual void MarkModified(unsigned);unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;unsigned unk0a0;unsigned unk0a4;unsigned unk0a8;unsigned unk0ac;unsigned unk0b0;unsigned unk0b4;unsigned unk0b8;unsigned unk0bc;unsigned unk0c0;unsigned unk0c4;unsigned unk0c8;unsigned unk0cc;unsigned unk0d0;unsigned unk0d4;unsigned unk0d8;unsigned unk0dc;unsigned unk0e0;unsigned unk0e4;unsigned unk0e8;unsigned unk0ec;unsigned unk0f0;unsigned unk0f4;unsigned unk0f8;unsigned unk0fc;unsigned unk100;unsigned unk104;unsigned unk108;unsigned unk10c;Race* race;unsigned unk114;unsigned unk118;unsigned unk11c;unsigned unk120;unsigned unk124;unsigned unk128;unsigned unk12c;unsigned unk130;unsigned unk134;unsigned unk138;unsigned unk13c;unsigned unk140;unsigned unk144;unsigned unk148;unsigned unk14c;unsigned unk150;unsigned unk154;unsigned unk158;unsigned unk15c;unsigned unk160;unsigned unk164;unsigned unk168;unsigned unk16c;unsigned unk170;unsigned unk174;unsigned unk178;unsigned unk17c;unsigned unk180;unsigned unk184;unsigned unk188;unsigned unk18c;unsigned unk190;Matrix* morph;
 int FUN_0054a930();Matrix* FUN_00554cb0();Race* GetRaceData(){return race;}Matrix* GetMorphData(){return morph;}void SetMorphData(Matrix* p){morph=p;}};
-struct FaceArray {virtual ~FaceArray(){Clear();} __forceinline void Clear(){if(data){FUN_005bb6e0(data);data=0;capacity=0;size=0;}}virtual void* FUN_005d2de0(unsigned);virtual void FUN_005bb6e0(void*);NPC** data;unsigned size,capacity;FaceArray():data(0),size(0),capacity(0){}NPC*& GetAt(unsigned i){return data[i];}};
+struct FaceArray {virtual ~FaceArray(){Clear();} __forceinline void Clear(){if(data){BSSimpleArray__Deallocate(data);data=0;capacity=0;size=0;}}virtual void* BSSimpleArray__Allocate(unsigned);virtual void BSSimpleArray__Deallocate(void*);NPC** data;unsigned size,capacity;FaceArray():data(0),size(0),capacity(0){}NPC*& GetAt(unsigned i){return data[i];}};
 struct Reference {virtual void unknown000();
 virtual void unknown004();
 virtual void unknown008();
@@ -34946,19 +34969,19 @@ virtual void unknown1c0();
 virtual void unknown1c4();
 virtual void unknown1c8();
 virtual void unknown1cc();
-virtual int Unk_1D0();unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;void* base;void* GetObjectReference(){return base;}void FUN_00729880();};
+virtual int Unk_1D0();unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;void* base;void* GetObjectReference(){return base;}void Character_Reset3D();};
 extern unsigned char DAT_00f460fc,DAT_00f46b24;extern "C" void* __cdecl __RTDynamicCast(void*,long,void*,void*,int);
-void __cdecl FUN_005595d0(Race*,int,FaceArray*);
-void __cdecl FUN_0058e510(void*,void*,void*,int);
+void __cdecl TESNPC_FillCharGenPresetList(Race*,int,FaceArray*);
+void __cdecl BSFaceGenManager_OffsetFaceGenCoord(void*,void*,void*,int);
 float __cdecl FUN_0058f580(void*,int,int);
 void __cdecl FUN_0058e100(void*);
 void __cdecl FUN_0058d6e0(float,void*,int);
-void __cdecl FUN_0058e230(void*,void*,void*,int,float);
-void __cdecl FUN_00592370(void*,int,int,float);
+void __cdecl BSFaceGenManager_MergeFaceGenCoord(void*,void*,void*,int,float);
+void __cdecl BSFaceGenManager_SetFaceCoordAttribute(void*,int,int,float);
 void __cdecl BSFaceGenManager_CopyFaceGenCoord(void*,void*,int,int);
 // pdb: Script::MatchFaceGeometryBase | TESScriptFunctions.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: apRef, apMatchActor, aiValue
-void __cdecl FUN_0053f550(Reference* apTarget, Reference* apSource, int aiPercent)
+void __cdecl Script_MatchFaceGeometryBase(Reference* apTarget, Reference* apSource, int aiPercent)
 {
     if (!apTarget || !apSource)
         return;
@@ -34969,7 +34992,7 @@ void __cdecl FUN_0053f550(Reference* apTarget, Reference* apSource, int aiPercen
     Matrix arr1_[4];
     Matrix arr2_[4];
     FaceArray faceArr;
-    FUN_005595d0(pSourceNPCC->GetRaceData(), pSourceNPCC->FUN_0054a930(), &faceArr);
+    TESNPC_FillCharGenPresetList(pSourceNPCC->GetRaceData(), pSourceNPCC->FUN_0054a930(), &faceArr);
     NPC* DefaultNPCY = 0;
     if (faceArr.GetAt(0))
         DefaultNPCY = faceArr.GetAt(0);
@@ -34986,16 +35009,16 @@ void __cdecl FUN_0053f550(Reference* apTarget, Reference* apSource, int aiPercen
     void* faceSourceB = pSourceNPCC->FUN_00554cb0();
     void* fgDefaultY = DefaultNPCY->FUN_00554cb0();
 
-    FUN_0058e510(fgDefaultY, faceSourceB, arr2_, 0);
+    BSFaceGenManager_OffsetFaceGenCoord(fgDefaultY, faceSourceB, arr2_, 0);
     float fscaleD = FUN_0058f580(fgTargetZ, 0, 0);
     FUN_0058e100(arr1_);
     FUN_0058d6e0(fPercentB, arr2_, 1);
-    FUN_0058e230(fgTargetZ, arr2_, arr1_, 1, 0.0f);
-    FUN_00592370(arr1_, 0, 0, fscaleD);
+    BSFaceGenManager_MergeFaceGenCoord(fgTargetZ, arr2_, arr1_, 1, 0.0f);
+    BSFaceGenManager_SetFaceCoordAttribute(arr1_, 0, 0, fscaleD);
 
     pmorphsData = new Matrix[4];
     FUN_0058e100(pmorphsData);
-    FUN_0058e510(pTargetNPC_->GetRaceData()->FUN_005d9fb0(0), arr1_, pmorphsData, 0);
+    BSFaceGenManager_OffsetFaceGenCoord(pTargetNPC_->GetRaceData()->FUN_005d9fb0(0), arr1_, pmorphsData, 0);
     BSFaceGenManager_CopyFaceGenCoord(fgTargetZ, pmorphsData, 0, 1);
     pTargetNPC_->SetMorphData(pmorphsData);
     pTargetNPC_->MarkModified(0x800);
@@ -35003,7 +35026,7 @@ void __cdecl FUN_0053f550(Reference* apTarget, Reference* apSource, int aiPercen
     if (((Reference*)apTarget)->Unk_1D0())
     {
         Reference* pChar3 = (Reference*)apTarget;
-        pChar3->FUN_00729880();
+        pChar3->Character_Reset3D();
     }
 }
 
@@ -35011,6 +35034,7 @@ void __cdecl FUN_0053f550(Reference* apTarget, Reference* apSource, int aiPercen
 }   // namespace f3m_0053f550
 
 // @f3 0x005282c0
+// name: medium confidence, the symbol link and a separate reading agree
 struct Form528 {
     int unk00;
     int unk04;
@@ -35020,7 +35044,7 @@ struct Form528 {
     int unk14;
     int unk18;
     void TESPackage_CalculateProcedureType(void* a);
-    void FUN_005a4a00(int a);
+    void TESPackage_SetScriptPackage(int a);
 };
 
 namespace f3m_005282c0 {
@@ -35631,18 +35655,18 @@ public:
 };
 
 struct Timer528 {
-    float FUN_006e2a90();
+    float Calendar_GetHour();
 };
 struct Mgr528 {
-    void FUN_0078bd00(Actor528* a, int b);
+    void ProcessLists_RemoveReference(Actor528* a, int b);
     void FUN_0078bce0(Actor528* a, int b, int c, int d, int e);
 };
 
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     Ref528* thisObj, void* containingObj, void* scriptObj, void* eventList, Form528** out);
 void __cdecl Script_SetActionFlag(Form528* a, Sub528* b, int c);
 
-Actor528* __cdecl FUN_00c0050a(Ref528* obj, int offset, void* srcType, void* dstType, int isRef);
+Actor528* __cdecl __RTDynamicCast_2(Ref528* obj, int offset, void* srcType, void* dstType, int isRef);
 extern char DAT_00f47aa8;
 extern char DAT_00f47ac4;
 extern Timer528 DAT_01079f68;
@@ -35652,16 +35676,16 @@ extern Actor528* DAT_0107a104;
 
 // pdb: Script::AddScriptPackageFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005282c0(void* paramInfo, void* scriptData, Ref528* thisObj,
+bool __cdecl Script_AddScriptPackageFunction(void* paramInfo, void* scriptData, Ref528* thisObj,
     void* containingObj, void* scriptObj, void* eventList, double* result,
     unsigned int* opcodeOffsetPtr)
 {
     Form528* form = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj,
             scriptObj, eventList, &form))
         return false;
 
-    Actor528* actor = FUN_00c0050a(thisObj, 0, &DAT_00f47aa8, &DAT_00f47ac4, 0);
+    Actor528* actor = __RTDynamicCast_2(thisObj, 0, &DAT_00f47aa8, &DAT_00f47ac4, 0);
     if (actor->MobileObject_IsinDialogue())
         actor->Vfunc288();
 
@@ -35682,13 +35706,13 @@ bool __cdecl FUN_005282c0(void* paramInfo, void* scriptData, Ref528* thisObj,
         int v3C = actor->unk3C;
         void* r = actor->Vfunc1f4(actor->unk28);
         actor->TESObjectREFR_SetPackageStartLocation(actor->FUN_004e8880(v3C, r));
-        form->FUN_005a4a00(1);
+        form->TESPackage_SetScriptPackage(1);
         actor->Vfunc2f4(form, 0, 0);
         Process528* proc = actor->unk60;
         if (proc && proc->unk28) {
-            proc->unk20 = DAT_01079f68.FUN_006e2a90() - 1.0;
+            proc->unk20 = DAT_01079f68.Calendar_GetHour() - 1.0;
             if (actor->unk60->unk28 == 1) {
-                DAT_0107c0a0.FUN_0078bd00(actor, 1);
+                DAT_0107c0a0.ProcessLists_RemoveReference(actor, 1);
                 DAT_0107c0a0.FUN_0078bce0(actor, actor->unk60->unk28, 0, 0, 0);
             }
         } else if (actor == DAT_0107a104) {
@@ -35871,7 +35895,7 @@ struct Group5377f0 {
     int unk18;
     int unk1C;
     unsigned int memberCount;
-    void FUN_007a3ca0(Strategy5377f0* strategy);
+    void CombatGroup_ForceCombatGroupStrategy(Strategy5377f0* strategy);
 };
 
 struct Ctrl5377f0 {
@@ -35913,29 +35937,29 @@ struct Ctrl5377f0 {
 struct Actor5377f0 {
     void** table;
     int TESForm_GetFormEditorIDLength();
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
     bool IsActor() { return ((bool(__thiscall*)(Actor5377f0*))table[64])(this); }
     const char* EditorName() { return ((const char*(__thiscall*)(Actor5377f0*))table[76])(this); }
     Ctrl5377f0* CombatCtrl() { return ((Ctrl5377f0*(__thiscall*)(Actor5377f0*))table[263])(this); }
 };
 
-extern bool __cdecl FUN_00517950(void* a, void* b, void* h, Actor5377f0* obj, void* d, void* e, void* f, ...);
+extern bool __cdecl Script_ParseParameters(void* a, void* b, void* h, Actor5377f0* obj, void* d, void* e, void* f, ...);
 extern char DAT_00db3438[];
 extern void __cdecl FUN_006195d0(const char* fmt, ...);
-extern Strategy5377f0* __cdecl FUN_007a66d0(const char* name);
+extern Strategy5377f0* __cdecl CombatGroupStrategy_GetCombatGroupStrategyByName(const char* name);
 
 // pdb: Script::ForceCombatGroupStrategyFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_005377f0(void* a, void* b, Actor5377f0* obj, void* d, void* e, void* f, void* g, void* h) {
+bool __cdecl Script_ForceCombatGroupStrategyFunction(void* a, void* b, Actor5377f0* obj, void* d, void* e, void* f, void* g, void* h) {
     char name[512];
     strcpy(name, DAT_00db3438);
-    if (!FUN_00517950(a, b, h, obj, d, e, f, name))
+    if (!Script_ParseParameters(a, b, h, obj, d, e, f, name))
         return false;
     if (!obj->IsActor()) {
         if (obj->TESForm_GetFormEditorIDLength())
             FUN_006195d0("%s is not an actor", obj->EditorName());
         else
-            FUN_006195d0("%s is not an actor", obj->FUN_004e9a10());
+            FUN_006195d0("%s is not an actor", obj->TESObjectREFR_GetFullName());
         return true;
     }
     Ctrl5377f0* ctrl = obj->CombatCtrl();
@@ -35943,7 +35967,7 @@ bool __cdecl FUN_005377f0(void* a, void* b, Actor5377f0* obj, void* d, void* e, 
         if (obj->TESForm_GetFormEditorIDLength())
             FUN_006195d0("%s is not in combat", obj->EditorName());
         else
-            FUN_006195d0("%s is not in combat", obj->FUN_004e9a10());
+            FUN_006195d0("%s is not in combat", obj->TESObjectREFR_GetFullName());
         return true;
     }
     Group5377f0* group = ctrl->group;
@@ -35952,14 +35976,14 @@ bool __cdecl FUN_005377f0(void* a, void* b, Actor5377f0* obj, void* d, void* e, 
         return true;
     }
     if (strlen(name) == 0) {
-        group->FUN_007a3ca0(0);
+        group->CombatGroup_ForceCombatGroupStrategy(0);
         if (g_tls5377f0.logging)
             FUN_006195d0("Group strategy cleared");
         return true;
     }
-    Strategy5377f0* strategy = FUN_007a66d0(name);
+    Strategy5377f0* strategy = CombatGroupStrategy_GetCombatGroupStrategyByName(name);
     if (strategy) {
-        group->FUN_007a3ca0(strategy);
+        group->CombatGroup_ForceCombatGroupStrategy(strategy);
         if (g_tls5377f0.logging)
             FUN_006195d0("Group strategy set to: %s", strategy->FUN_007a65e0());
     } else if (g_tls5377f0.logging) {
@@ -35970,11 +35994,11 @@ bool __cdecl FUN_005377f0(void* a, void* b, Actor5377f0* obj, void* d, void* e, 
 }
 
 // @f3 0x0053e440
-// Proposed name (inferred, medium confidence): Script::SaveIniFiles
+// name: inferred, medium confidence: Script::SaveIniFiles
 namespace f3m_0053e440 {
 
 struct Heap53e440 {
-    void* FUN_0086b930(unsigned size);
+    void* MemoryManager_Allocate(unsigned size);
 };
 extern Heap53e440 DAT_01090a78;
 extern int __cdecl FUN_00c007fc(char* dst, unsigned size, const char* src);
@@ -35984,7 +36008,7 @@ public:
     char fileName[260];
     void* handle;
     Collection53e440() : handle(0) { fileName[0] = 0; }
-    void* operator new(unsigned size) { return DAT_01090a78.FUN_0086b930(size); }
+    void* operator new(unsigned size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     void operator delete(void*) {}
     virtual void slot00();
     virtual void slot04();
@@ -36038,7 +36062,7 @@ public:
     }
 };
 
-bool __cdecl FUN_0053e440() {
+bool __cdecl Script_SaveIniFiles() {
     Ini53e440::Get()->Reset(Ini53e440::Get()->fileName);
     Pref53e440::Get()->Reset(Pref53e440::Get()->fileName);
     return true;
@@ -36046,6 +36070,7 @@ bool __cdecl FUN_0053e440() {
 }
 
 // @f3 0x0053e6e0
+// name: inferred, medium confidence (two separate readings agree): Script::GetINISettingFunction
 namespace f3m_0053e6e0 {
 namespace f3m_0053e6e0 {
 
@@ -36054,7 +36079,7 @@ struct Setting53e6e0 {
     int unk04;
     const char* name;
     int* FUN_004241e0();
-    float* FUN_00401eb0();
+    float* CombatController_SetActualMoveMode();
     bool* FUN_00405070();
 };
 
@@ -36063,14 +36088,14 @@ struct Collection53e6e0 {
 };
 
 extern Collection53e6e0* __cdecl FUN_004302c0();
-extern Collection53e6e0* __cdecl FUN_00491390();
-extern int __cdecl FUN_00a9d930(const char* name);
-extern bool __cdecl FUN_00517950(void* a, void* b, void* h, void* c, void* d, void* e, void* f, ...);
+extern Collection53e6e0* __cdecl INIPrefSettingCollection_QInstance();
+extern int __cdecl Setting_GetType(const char* name);
+extern bool __cdecl Script_ParseParameters(void* a, void* b, void* h, void* c, void* d, void* e, void* f, ...);
 extern void __cdecl FUN_006195d0(const char* fmt, ...);
 
-bool __cdecl FUN_0053e6e0(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h) {
+bool __cdecl Script_GetINISettingFunction(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h) {
     char name[512];
-    if (!FUN_00517950(a, b, h, c, d, e, f, name))
+    if (!Script_ParseParameters(a, b, h, c, d, e, f, name))
         return false;
     Setting53e6e0* found;
     Collection53e6e0* coll = FUN_004302c0();
@@ -36078,18 +36103,18 @@ bool __cdecl FUN_0053e6e0(void* a, void* b, void* c, void* d, void* e, void* f, 
     coll->FUN_005309c0(name, &found);
     Setting53e6e0* setting = *(Setting53e6e0* volatile*)&found;
     if (!setting) {
-        coll = FUN_00491390();
+        coll = INIPrefSettingCollection_QInstance();
         found = 0;
         coll->FUN_005309c0(name, &found);
         setting = *(Setting53e6e0* volatile*)&found;
     }
     if (setting) {
-    switch (FUN_00a9d930(setting->name)) {
+    switch (Setting_GetType(setting->name)) {
     case 3:
         FUN_006195d0("INISetting %s >> %i", name, *setting->FUN_004241e0());
         break;
     case 5:
-        FUN_006195d0("INISetting %s >> %.2f", name, *setting->FUN_00401eb0());
+        FUN_006195d0("INISetting %s >> %.2f", name, *setting->CombatController_SetActualMoveMode());
         break;
     case 6:
         FUN_006195d0("INISetting %s >> '%s'", name, *(const char**)setting->FUN_004241e0());
@@ -36211,8 +36236,8 @@ Owner53f390::Owner53f390() {
 namespace f3m_0052f7a0 {
 
 struct RunResult;
-class ResultOperation_L { public: void FUN_00be76f0(); };
-bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
+class ResultOperation_L { public: void XGamerProfile_RevokeCode(); };
+bool __cdecl Script_ParseParameters(unsigned int a1, unsigned int a2, unsigned int a8,
     unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6,
     RunResult** result, int* unk);
 
@@ -36224,7 +36249,7 @@ bool __cdecl Script_SetZoneRespawnsFunction(unsigned int param_1, unsigned int p
     RunResult* result = 0;
     int unk = 0;
 
-    if (!FUN_00517950(param_1, param_2, param_8, param_3, param_4, param_5, param_6, &result, &unk)) {
+    if (!Script_ParseParameters(param_1, param_2, param_8, param_3, param_4, param_5, param_6, &result, &unk)) {
         return false;
     }
 
@@ -36245,12 +36270,13 @@ bool __cdecl Script_SetZoneRespawnsFunction(unsigned int param_1, unsigned int p
 }   // namespace f3m_0052f7a0
 
 // @f3 0x0053d170
+// name: medium confidence, the symbol link and a separate reading agree
 extern const char* DAT_00f62dcc;extern const char DAT_00dd94b4[],DAT_00dc0c78[];
 namespace f3m_0053d170 {
 namespace task2045 {
 struct Form {};struct ScriptParameter {};struct Script {};struct ScriptLocals {};struct Ref {};
-struct Heap {void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-struct Alloc {static void* operator new(unsigned int n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
+struct Heap {void* MemoryManager_Allocate(unsigned int);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
+struct Alloc {static void* operator new(unsigned int n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 struct FUN_0040eda0:Alloc {
 unsigned int unk000;
 unsigned int unk004;
@@ -36264,7 +36290,7 @@ FUN_0040eda0();void ExtraDataList_SetCanNotWear(bool);
 struct List:Alloc {FUN_0040eda0* item;List* next;List():item(0),next(0){}List(FUN_0040eda0* value):item(value),next(0){}FUN_0040eda0* GetItem(){return item;}void FUN_0049fac0(FUN_0040eda0** value);void AddHead(FUN_0040eda0*& p){FUN_0049fac0(&p);}};
 void List::FUN_0049fac0(FUN_0040eda0** value){if(*value){if(item){List* node=new List(item);node->next=next;next=node;}item=*value;}}
 struct Holder:Alloc {List* entries;List* GetList(){return entries;}void FUN_0047fd30();~Holder(){FUN_0047fd30();}};
-struct Changes {FUN_0040eda0* InventoryChanges_WearingObject(Form*,int);Holder* InventoryChanges_GetInventoryItem(Form*,int);};Changes* FUN_0047e090(Ref*);
+struct Changes {FUN_0040eda0* InventoryChanges_WearingObject(Form*,int);Holder* InventoryChanges_GetInventoryItem(Form*,int);};Changes* InventoryChanges_GetInventoryChanges(Ref*);
 struct Process {
 virtual void slot000();
 virtual void slot004();
@@ -36644,26 +36670,26 @@ unsigned int unk054;
 unsigned int unk058;
 unsigned int unk05c;
 Process* process;Process* GetProcess(){return process;}void Actor_QueueUnEquipObject(Form*,int,int,int,bool,int);void PlayerCharacter_UpdatePlayer3d();};
-extern Actor* DAT_0107a104;extern char DAT_00f47ac4,DAT_00f47aa8;void* FUN_00c0050a(void*,int,const void*,const void*,int);
+extern Actor* DAT_0107a104;extern char DAT_00f47ac4,DAT_00f47aa8;void* __RTDynamicCast_2(void*,int,const void*,const void*,int);
 struct String {char* text;unsigned short length,capacity;String():text(0),length(0),capacity(0){}void FUN_00401b10();~String(){FUN_00401b10();}const char* Get(){return text;}};
-const char* TESFullName_GetFullName(Form*);void FUN_00403a00(String*,const char*,...);void FUN_0061b850(const char*,int,const char*,int,float);void Interface_UpdateInventory();
-bool FUN_00517950(const ScriptParameter*,const char*,unsigned int*,Ref*,Ref*,Script*,ScriptLocals*,...);
+const char* TESFullName_GetFullName(Form*);void FUN_00403a00(String*,const char*,...);void Interface_ShowMessage(const char*,int,const char*,int,float);void Interface_UpdateInventory();
+bool Script_ParseParameters(const ScriptParameter*,const char*,unsigned int*,Ref*,Ref*,Script*,ScriptLocals*,...);
 // @fnv 0x005d0300
 // pdb: Script::UnEquipItemFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0053d170(const ScriptParameter* param, const char* desc, Ref* obj, Ref* obj2,
+bool Script_UnEquipItemFunction(const ScriptParameter* param, const char* desc, Ref* obj, Ref* obj2,
                   Script* script, ScriptLocals* locals, double& result, unsigned int& opcode)
 {
     Form* pForm = 0;
     int iCount = 0;
     int iFlag = 0;
 
-    if (!FUN_00517950(param, desc, &opcode, obj, obj2, script, locals, &pForm, &iCount, &iFlag))
+    if (!Script_ParseParameters(param, desc, &opcode, obj, obj2, script, locals, &pForm, &iCount, &iFlag))
         return false;
 
     if (obj)
     {
-        Actor* pActor = static_cast<Actor*>(FUN_00c0050a(obj,0,&DAT_00f47aa8,&DAT_00f47ac4,0));
+        Actor* pActor = static_cast<Actor*>(__RTDynamicCast_2(obj,0,&DAT_00f47aa8,&DAT_00f47ac4,0));
         bool bSet = false;
         if (iCount > 0)
             bSet = true;
@@ -36672,7 +36698,7 @@ bool FUN_0053d170(const ScriptParameter* param, const char* desc, Ref* obj, Ref*
         {
             if (pActor)
             {
-                Changes* pChanges = FUN_0047e090(obj);
+                Changes* pChanges = InventoryChanges_GetInventoryChanges(obj);
                 if (pChanges)
                 {
                     FUN_0040eda0* pExtra = 0;
@@ -36686,7 +36712,7 @@ bool FUN_0053d170(const ScriptParameter* param, const char* desc, Ref* obj, Ref*
                             String str;
                             FUN_00403a00(&str, DAT_00dd94b4, TESFullName_GetFullName(pForm),
                                          DAT_00f62dcc);
-                            FUN_0061b850(str.Get(), 0,
+                            Interface_ShowMessage(str.Get(), 0,
                                                    DAT_00dc0c78,
                                                    0, 2.0f);
                             DAT_0107a104->PlayerCharacter_UpdatePlayer3d();
@@ -36699,7 +36725,7 @@ bool FUN_0053d170(const ScriptParameter* param, const char* desc, Ref* obj, Ref*
         }
         else
         {
-            Changes* pChanges2 = FUN_0047e090(obj);
+            Changes* pChanges2 = InventoryChanges_GetInventoryChanges(obj);
             if (pChanges2)
             {
                 Holder* pHolder = pChanges2->InventoryChanges_GetInventoryItem(pForm, 0);
@@ -36741,10 +36767,10 @@ bool FUN_0053d170(const ScriptParameter* param, const char* desc, Ref* obj, Ref*
 // @f3 0x0053cf40
 namespace equip2081 {
 struct Form;struct Ref;struct Script;struct Changes;struct Extra;
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct Extra {Changes* FUN_0040ab00();bool ExtraDataList_GetWorn(bool);void ExtraDataList_SetCanNotWear(bool);};
 struct Node {Extra* item;Node* next;Extra*& GetItem(){return item;}Node* GetNext(){return next;}};
-struct Entry {Node* extendData;void FUN_0047fd30();~Entry(){FUN_0047fd30();}Node* GetList(){return extendData;}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
+struct Entry {Node* extendData;void FUN_0047fd30();~Entry(){FUN_0047fd30();}Node* GetList(){return extendData;}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 struct Changes {Entry* InventoryChanges_GetInventoryItem(Form*,int);};
 struct Process {
 virtual void slot000();
@@ -37206,21 +37232,21 @@ virtual const char* GetEditorID();
 struct String {char* data;unsigned short length,capacity;String():data(0),length(0),capacity(0){}void FUN_00401b10();~String(){FUN_00401b10();}void FUN_00403a00(const char*,...);};
 extern const char* DAT_00f62db4;extern float DAT_00dbcbd0;
 extern int DAT_00f47aa8,DAT_00f47ac4;
-Actor* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
-bool __cdecl FUN_00517950(const void*,const char*,unsigned*,Ref*,Ref*,Script*,void*,...);
+Actor* __cdecl __RTDynamicCast_2(void*,int,const void*,const void*,int);
+bool __cdecl Script_ParseParameters(const void*,const char*,unsigned*,Ref*,Ref*,Script*,void*,...);
 const char* __cdecl TESFullName_GetFullName(Form*);
-bool __cdecl FUN_0061b850(const char*,int,const char*,const char*,float);
+bool __cdecl Interface_ShowMessage(const char*,int,const char*,const char*,float);
 void __cdecl Interface_UpdateInventory();void __cdecl FUN_00887da0(const char*,...);
 // pdb: Script::EquipItemFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0053cf40(const void* paramInfo,const char* argStr,Ref* thisObj,Ref* containerObj,Script* scriptObj,void* locals,double& result,unsigned& opcodeOffsetPtr){
+bool __cdecl Script_EquipItemFunction(const void* paramInfo,const char* argStr,Ref* thisObj,Ref* containerObj,Script* scriptObj,void* locals,double& result,unsigned& opcodeOffsetPtr){
  int silent;
  {
  Form* item;int lock;
  item=0;lock=0;silent=0;
- if(!FUN_00517950(paramInfo,argStr,&opcodeOffsetPtr,thisObj,containerObj,scriptObj,locals,&item,&lock,&silent))return false;
+ if(!Script_ParseParameters(paramInfo,argStr,&opcodeOffsetPtr,thisObj,containerObj,scriptObj,locals,&item,&lock,&silent))return false;
  if(thisObj){
-  Actor* actor=FUN_00c0050a(thisObj,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
+  Actor* actor=__RTDynamicCast_2(thisObj,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
   bool noUnequip=false;if(lock>0)noUnequip=true;
   if(item){
    if(actor){
@@ -37237,7 +37263,7 @@ bool __cdecl FUN_0053cf40(const void* paramInfo,const char* argStr,Ref* thisObj,
     if(equip){actor->Actor_QueueEquipObject(item,1,0,1,noUnequip,1);
      if(actor==DAT_0107a104 && !silent){
       String str;str.FUN_00403a00("%s %s.",TESFullName_GetFullName(item),DAT_00f62db4);
-      FUN_0061b850(str.data,0,"Interface\\Icons\\Message Icons\\glow_message_vaultboy_neutral.dds",0,DAT_00dbcbd0);
+      Interface_ShowMessage(str.data,0,"Interface\\Icons\\Message Icons\\glow_message_vaultboy_neutral.dds",0,DAT_00dbcbd0);
       DAT_0107a104->PlayerCharacter_UpdatePlayer3d();DAT_0107a104->process->Update(1,0,0);Interface_UpdateInventory();
      }
     }
@@ -37253,7 +37279,7 @@ bool __cdecl FUN_0053cf40(const void* paramInfo,const char* argStr,Ref* thisObj,
 namespace f3m_00522fc0 {
 namespace task2082 {
 struct Actor;struct Package {bool CombatController_IsActoraCombatTarget(Actor*);};
-struct Value {unsigned int field;};struct Part {unsigned int a,b,c;void FUN_006ad970(void*,Value*,int);};
+struct Value {unsigned int field;};struct Part {unsigned int a,b,c;void MagicCaster_CastSpell(void*,Value*,int);};
 struct Process {
 virtual void v000();
 virtual void v004();
@@ -38174,22 +38200,22 @@ unsigned int unk6f8;
 unsigned int unk6fc;
 unsigned int unk700;
 unsigned int unk704;
-bool field708;bool MobileObject_IsinDialogue();const char* FUN_004e9a10();bool FUN_0076c8e0();
+bool field708;bool MobileObject_IsinDialogue();const char* TESObjectREFR_GetFullName();bool PlayerCharacter_IsSleepingorResting();
 };
-struct Manager {void ProcessLists_RemoveActorFromTempChangeList(Actor*);};extern Manager DAT_0107c0a0;extern Actor* DAT_0107a104;extern char DAT_00f47aa8,DAT_00f47ac4;extern const char DAT_00dd6578[];void* FUN_00c0050a(void*,int,void*,void*,int);void FUN_00887da0(const char*,...);bool FUN_00517950(unsigned,unsigned,unsigned,void*,unsigned,unsigned,unsigned,...);
+struct Manager {void ProcessLists_RemoveActorFromTempChangeList(Actor*);};extern Manager DAT_0107c0a0;extern Actor* DAT_0107a104;extern char DAT_00f47aa8,DAT_00f47ac4;extern const char DAT_00dd6578[];void* __RTDynamicCast_2(void*,int,void*,void*,int);void FUN_00887da0(const char*,...);bool Script_ParseParameters(unsigned,unsigned,unsigned,void*,unsigned,unsigned,unsigned,...);
 // pdb: Script::StartCombatFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00522fc0(unsigned a1,unsigned a2,void* self,unsigned a4,unsigned a5,unsigned a6,unsigned unused,unsigned a8){
+bool Script_StartCombatFunction(unsigned a1,unsigned a2,void* self,unsigned a4,unsigned a5,unsigned a6,unsigned unused,unsigned a8){
 Actor* target=0;
-if(!FUN_00517950(a1,a2,a8,self,a4,a5,a6,&target))return false;
-if(self){Actor* actor=static_cast<Actor*>(FUN_00c0050a(self,0,&DAT_00f47aa8,&DAT_00f47ac4,0));
+if(!Script_ParseParameters(a1,a2,a8,self,a4,a5,a6,&target))return false;
+if(self){Actor* actor=static_cast<Actor*>(__RTDynamicCast_2(self,0,&DAT_00f47aa8,&DAT_00f47ac4,0));
 if(actor&&!actor->IsDead(0)&&target&&!target->IsDead(0)&&actor->process&&target->process){
-if(actor->MobileObject_IsinDialogue()&&target!=DAT_0107a104){FUN_00887da0(DAT_00dd6578,actor->FUN_004e9a10());return true;}
-if(target==DAT_0107a104&&DAT_0107a104->FUN_0076c8e0()){Actor* player=DAT_0107a104;player->field5b4=0;player->field5b8=true;DAT_0107c0a0.ProcessLists_RemoveActorFromTempChangeList(actor);}
+if(actor->MobileObject_IsinDialogue()&&target!=DAT_0107a104){FUN_00887da0(DAT_00dd6578,actor->TESObjectREFR_GetFullName());return true;}
+if(target==DAT_0107a104&&DAT_0107a104->PlayerCharacter_IsSleepingorResting()){Actor* player=DAT_0107a104;player->field5b4=0;player->field5b8=true;DAT_0107c0a0.ProcessLists_RemoveActorFromTempChangeList(actor);}
 bool force=false;if(!actor->IsReady())force=true;
 if((!actor->flag||(actor->GetPackage()&&!actor->GetPackage()->CombatController_IsActoraCombatTarget(target)))){Process* process=actor->process;if(process)process->Start(actor,target,1,1,0,0,0,force,0,1,0,1,0);}
 if(!force){DAT_0107a104->field708=true;actor->process->Finish(actor,target);}
-if(actor->GetPackage()&&actor->process->GetPackage()){actor->part.FUN_006ad970(actor->process->GetPackage(),&actor->value,0);}
+if(actor->GetPackage()&&actor->process->GetPackage()){actor->part.MagicCaster_CastSpell(actor->process->GetPackage(),&actor->value,0);}
 }}
 return true;
 }
@@ -38347,19 +38373,19 @@ unsigned unk204;
 unsigned unk208;
 unsigned unk20c;
 bool active;
-void FUN_005c8720(bool);void FUN_005c8890(bool);void FUN_005c9bf0(ModeCell*,bool);
+void FUN_005c8720(bool);void FUN_005c8890(bool);void NavMeshRender_AddDrawOnlyNavMeshes(ModeCell*,bool);
 };extern Manager* DAT_01074570;
 struct CellWorld {ModeCell* FUN_00435750();};extern CellWorld* DAT_0107a0d8;
 struct Setting {int* FUN_004241e0();};extern Setting DAT_0106e9c8;
-bool __cdecl FUN_00517950(const void*,const char*,unsigned*,void*,void*,void*,void*,...);
+bool __cdecl Script_ParseParameters(const void*,const char*,unsigned*,void*,void*,void*,void*,...);
 // pdb: Script::ToggleNavMeshFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00521160(const void* parameters, const char* scriptData,
+bool __cdecl Script_ToggleNavMeshFunction(const void* parameters, const char* scriptData,
     void* reference, void* container, void* script,
     void* locals, double& result, unsigned int& offset)
 {
     unsigned int uiMode = 4;
-    if (!FUN_00517950(parameters, scriptData, &offset, reference, container, script, locals, &uiMode))
+    if (!Script_ParseParameters(parameters, scriptData, &offset, reference, container, script, locals, &uiMode))
         return false;
     if (uiMode > 6)
         uiMode = 4;
@@ -38400,11 +38426,11 @@ bool __cdecl FUN_00521160(const void* parameters, const char* scriptData,
                     for (int x = cell->TESObjectCELL_GetDataX() - radius; x <= cell->TESObjectCELL_GetDataX() + radius; ++x) {
                         for (int y = cell->TESObjectCELL_GetDataY() - radius; y <= cell->TESObjectCELL_GetDataY() + radius; ++y) {
                             ModeCell* nearby = cell->FUN_004d3780(x, y)->TESWorldSpace_GetCellFromCellCoord();
-                            DAT_01074570->FUN_005c9bf0(nearby, false);
+                            DAT_01074570->NavMeshRender_AddDrawOnlyNavMeshes(nearby, false);
                         }
                     }
                 } else {
-                    DAT_01074570->FUN_005c9bf0(cell, false);
+                    DAT_01074570->NavMeshRender_AddDrawOnlyNavMeshes(cell, false);
                 }
             }
             DAT_01074570->FUN_005c8720(true);
@@ -38601,7 +38627,7 @@ struct TES533 {
     int currentGridY;
     int unk2c; int unk30;
     TESForm533* interiorCell;
-    TESForm533* FUN_00b35640();
+    TESForm533* TES_GetWorldSpace();
 };
 
 struct NiRTTI533 {
@@ -38714,7 +38740,7 @@ bool __cdecl Script_DumpTexturePalette(void* p1, void* p2, void* p3, void* p4, v
 {
     char filename[512];
     filename[0] = 0;
-    if (p1 && !FUN_00517950(p1, p2, p8, p3, p4, p5, p6, filename))
+    if (p1 && !Script_ParseParameters(p1, p2, p8, p3, p4, p5, p6, filename))
         return false;
     if (!filename[0])
     {
@@ -38723,7 +38749,7 @@ bool __cdecl Script_DumpTexturePalette(void* p1, void* p2, void* p3, void* p4, v
         {
             FUN_00403230(filename, 0x200, "%s-INT-%s.txt", "TexDump", cell->GetName());
         }
-        else if (TESForm533* world = N533a20::DAT_0107a0d8->FUN_00b35640())
+        else if (TESForm533* world = N533a20::DAT_0107a0d8->TES_GetWorldSpace())
         {
             FUN_00403230(filename, 0x200, "%s-%s.%i.%i.txt", "TexDump", world->GetName(), N533a20::DAT_0107a0d8->currentGridX, N533a20::DAT_0107a0d8->currentGridY);
         }
@@ -38737,7 +38763,7 @@ bool __cdecl Script_DumpTexturePalette(void* p1, void* p2, void* p3, void* p4, v
     AdjustCounter1121(true);
     N533a20::FUN_00887da0("TEXTURES: <<< DUMPTEXTUREPALETTE results");
     File1121 stream(filename, 1, 0x2800, 0);
-    stream.FUN_00bcde70(0, 0);
+    stream.BSFile_Open(0, 0);
     NiPointer<NiTexture533> textures[0x800];
     memset(textures, 0, sizeof(textures));
     unsigned int total = 0;
@@ -38823,7 +38849,7 @@ bool __cdecl Script_DumpTexturePalette(void* p1, void* p2, void* p3, void* p4, v
             ((FileWriter533*)&stream)->FUN_00bcd560(line, strlen(line) + 1);
         }
     }
-    stream.FUN_00bcd770();
+    stream.BSFile_Close();
     N533a20::FUN_00887da0("TEXTURES: >>> DUMPTEXTUREPALETTE results");
     AdjustCounter1121(false);
     return true;
@@ -38832,7 +38858,7 @@ bool __cdecl Script_DumpTexturePalette(void* p1, void* p2, void* p3, void* p4, v
 // @f3 0x005224e0
 namespace task2163 {
 struct ScriptParameter; struct ScriptReference; struct Script; struct ScriptLocals;
-bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned*, ScriptReference*, ScriptReference*, Script*, ScriptLocals*, ...);
+bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned*, ScriptReference*, ScriptReference*, Script*, ScriptLocals*, ...);
 void __cdecl FUN_006195d0(const char*, ...);
 struct File { void TESFile_CloseTES(); };
 struct FileManager {
@@ -39211,7 +39237,7 @@ bool __cdecl Script_ForceCloseFile(const ScriptParameter* parameters, const char
 {
     char filename[512];
     filename[0] = 0;
-    if (!FUN_00517950(parameters, scriptData, &opcodeOffset, thisObject, container, script, locals, filename))
+    if (!Script_ParseParameters(parameters, scriptData, &opcodeOffset, thisObject, container, script, locals, filename))
         return false;
     if (filename[0]) {
         File* file = DAT_0106cdcc->FUN_0043cc80(filename);
@@ -39282,14 +39308,14 @@ struct CommandInfo {
 extern CommandInfo DAT_00f52b70[];
 extern CommandInfo DAT_00f54b78[];
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptEventList* eventList, ...);
 void __cdecl FUN_006195d0(const char* fmt, ...);
-int __cdecl FUN_00475550(const char* text, const char* search);
+int __cdecl BSstristr(const char* text, const char* search);
 
 struct MemoryManager {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern MemoryManager DAT_01090a78;
 
@@ -39303,7 +39329,7 @@ public:
 
 class GameSettingCollection : public SettingCollection {
 public:
-    static void FUN_00403080();
+    static void GameSettingCollection_Constructor();
 };
 extern GameSettingCollection* DAT_010701a8;
 
@@ -39327,8 +39353,8 @@ public:
 
 class INISettingCollection : public IniCollectionList {
 public:
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
 extern INISettingCollection* DAT_0116d6f4;
 
@@ -39345,12 +39371,12 @@ bool __cdecl Script_HelpFunction(ParamInfo* paramInfo, void* scriptData, TESObje
     char search[512];
     search[0] = 0;
     unsigned int mode;
-    FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, search, &mode);
+    Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, search, &mode);
     FUN_006195d0("----CONSOLE COMMANDS--------------------");
     unsigned int i;
     for (i = 0; i < 204; i++) {
-        if (!search[0] || FUN_00475550(DAT_00f52b70[i].helpText, search) || FUN_00475550(DAT_00f52b70[i].longName, search) ||
-            FUN_00475550(DAT_00f52b70[i].shortName, search)) {
+        if (!search[0] || BSstristr(DAT_00f52b70[i].helpText, search) || BSstristr(DAT_00f52b70[i].longName, search) ||
+            BSstristr(DAT_00f52b70[i].shortName, search)) {
             if (DAT_00f52b70[i].helpText && strlen(DAT_00f52b70[i].helpText)) {
                 if (DAT_00f52b70[i].shortName && strlen(DAT_00f52b70[i].shortName))
                     FUN_006195d0("%s (%s) -> %s", DAT_00f52b70[i].longName, DAT_00f52b70[i].shortName, DAT_00f52b70[i].helpText);
@@ -39364,8 +39390,8 @@ bool __cdecl Script_HelpFunction(ParamInfo* paramInfo, void* scriptData, TESObje
     }
     FUN_006195d0("----SCRIPT FUNCTIONS--------------------");
     for (i = 0; i < 568; i++) {
-        if (!search[0] || FUN_00475550(DAT_00f54b78[i].helpText, search) || FUN_00475550(DAT_00f54b78[i].longName, search) ||
-            FUN_00475550(DAT_00f54b78[i].shortName, search)) {
+        if (!search[0] || BSstristr(DAT_00f54b78[i].helpText, search) || BSstristr(DAT_00f54b78[i].longName, search) ||
+            BSstristr(DAT_00f54b78[i].shortName, search)) {
             if (DAT_00f54b78[i].helpText && strlen(DAT_00f54b78[i].helpText)) {
                 if (DAT_00f54b78[i].shortName && strlen(DAT_00f54b78[i].shortName))
                     FUN_006195d0("%s (%s) -> %s", DAT_00f54b78[i].longName, DAT_00f54b78[i].shortName, DAT_00f54b78[i].helpText);
@@ -39380,15 +39406,15 @@ bool __cdecl Script_HelpFunction(ParamInfo* paramInfo, void* scriptData, TESObje
     if (search[0]) {
         FUN_006195d0("----GAME SETTINGS--------------------");
         CA4D780PrimitiveArray<CA4D780Object*> settings(0, 1);
-        GameSettingCollection::FUN_00403080();
+        GameSettingCollection::GameSettingCollection_Constructor();
         DAT_010701a8->GetSettingStrings(settings);
         unsigned int j;
         for (j = 0; j < settings.GetEffectiveSize(); j++) {
             char* text = settings.GetAt(j);
             if (text) {
-                if (j && FUN_00475550(text, search))
+                if (j && BSstristr(text, search))
                     FUN_006195d0("%s", text);
-                DAT_01090a78.FUN_0086ba60(text);
+                DAT_01090a78.MemoryManager_Deallocate(text);
             }
         }
         FUN_006195d0("----INI SETTINGS--------------------");
@@ -39397,9 +39423,9 @@ bool __cdecl Script_HelpFunction(ParamInfo* paramInfo, void* scriptData, TESObje
         for (j = 0; j < ini.GetEffectiveSize(); j++) {
             char* name = ini.GetAt(j);
             if (name) {
-                if (j && FUN_00475550(name, search))
+                if (j && BSstristr(name, search))
                     FUN_006195d0("%s", name);
-                DAT_01090a78.FUN_0086ba60(name);
+                DAT_01090a78.MemoryManager_Deallocate(name);
             }
         }
     }
@@ -39444,7 +39470,7 @@ struct Player {
         thirdPerson2 = b;
         thirdPerson = b;
     }
-    Node* FUN_0076ff40(bool firstPerson);
+    Node* PlayerCharacter_Get3D_2(bool firstPerson);
 };
 
 extern Player* DAT_0107a104;
@@ -39454,21 +39480,21 @@ bool __cdecl Script_Show1stPersonFunction()
 {
     if (DAT_0107a104->IsThirdPerson())
     {
-        if (DAT_0107a104->FUN_0076ff40(false)->IsAppCulled())
+        if (DAT_0107a104->PlayerCharacter_Get3D_2(false)->IsAppCulled())
         {
             DAT_0107a104->SetThirdPerson(false);
             if (g_debugTls.debug)
                 FUN_006195d0("Normal 1st person mode.");
         }
-        else if (!DAT_0107a104->FUN_0076ff40(true)->IsAppCulled())
+        else if (!DAT_0107a104->PlayerCharacter_Get3D_2(true)->IsAppCulled())
         {
-            DAT_0107a104->FUN_0076ff40(true)->SetAppCulled(true);
+            DAT_0107a104->PlayerCharacter_Get3D_2(true)->SetAppCulled(true);
             if (g_debugTls.debug)
                 FUN_006195d0("Normal 3rd person mode.");
         }
         else
         {
-            DAT_0107a104->FUN_0076ff40(true)->SetAppCulled(false);
+            DAT_0107a104->PlayerCharacter_Get3D_2(true)->SetAppCulled(false);
             if (g_debugTls.debug)
                 FUN_006195d0("Showing 1st and 3rd person models.");
         }
@@ -39497,7 +39523,7 @@ namespace f3m_00520030 {
 namespace f3m_00520030 {
 
 extern void __cdecl FUN_006195d0(const char* fmt, ...);
-extern void* __cdecl FUN_00c0050a(void* a, int b, void* c, void* d, int e);
+extern void* __cdecl __RTDynamicCast_2(void* a, int b, void* c, void* d, int e);
 extern "C" void _ReadWriteBarrier(void);
 
 struct Sub520030 {
@@ -39524,7 +39550,7 @@ bool __cdecl Script_ToggleGrabIK(int a, int b, void* input) {
         if (g_debug520030[0x250]) FUN_006195d0(DAT_00dd614c, DAT_010f2c94 ? DAT_00dd6004 : DAT_00dd6000);
         return true;
     }
-    Obj520030* object = (Obj520030*)FUN_00c0050a(input, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
+    Obj520030* object = (Obj520030*)__RTDynamicCast_2(input, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
     if (!object) return true;
     if (!object->unkA4) return true;
     _ReadWriteBarrier();
@@ -39610,7 +39636,7 @@ struct ActorV
     virtual void v240(); virtual void v241(); virtual void v242(); virtual void v243(); virtual void v244();
     virtual void v245(); virtual void v246();
     virtual bool AddSpell(SpellItem* spell);
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
 };
 
 struct BSStringT
@@ -39635,22 +39661,22 @@ extern GameSetting DAT_00f62d98;
 extern ActorV* DAT_0107a104;
 extern const char DAT_00dbab78[];
 
-bool __cdecl FUN_00517950(const ScriptParameter* paramInfo, const char* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(const ScriptParameter* paramInfo, const char* scriptData, unsigned int* opcodeOffsetPtr,
                           ::TESObjectREFR* thisObj, ::TESObjectREFR* containingObj, Script* scriptObj,
                           ScriptLocals* eventList, ...);
 void __cdecl FUN_006195d0(const char* fmt, ...);
 int __cdecl FUN_00403a00(BSStringT* str, const char* fmt, ...);
-void __cdecl FUN_0061b850(const char* message, int type, const char* icon, const char* sound, float duration);
+void __cdecl Interface_ShowMessage(const char* message, int type, const char* icon, const char* sound, float duration);
 }
 
 // pdb: Script::AddSpellFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0053bcb0(const f3m_0053bcb0::ScriptParameter* paramInfo, const char* scriptData,
+bool __cdecl Script_AddSpellFunction(const f3m_0053bcb0::ScriptParameter* paramInfo, const char* scriptData,
                           TESObjectREFR* thisObj, TESObjectREFR* containingObj, f3m_0053bcb0::Script* scriptObj,
                           f3m_0053bcb0::ScriptLocals* eventList, double* result, unsigned int* opcodeOffsetPtr)
 {
     f3m_0053bcb0::SpellItem* spell = 0;
-    if (!f3m_0053bcb0::FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &spell))
+    if (!f3m_0053bcb0::Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &spell))
         return false;
     if (thisObj)
     {
@@ -39660,7 +39686,7 @@ bool __cdecl FUN_0053bcb0(const f3m_0053bcb0::ScriptParameter* paramInfo, const 
             if (actor->AddSpell(spell))
             {
                 *result = 1.0;
-                f3m_0053bcb0::FUN_006195d0("Actor Effect '%s' added to %s", spell->GetFullName(), actor->FUN_004e9a10());
+                f3m_0053bcb0::FUN_006195d0("Actor Effect '%s' added to %s", spell->GetFullName(), actor->TESObjectREFR_GetFullName());
                 if (actor == f3m_0053bcb0::DAT_0107a104)
                 {
                     f3m_0053bcb0::BSStringT message;
@@ -39668,12 +39694,12 @@ bool __cdecl FUN_0053bcb0(const f3m_0053bcb0::ScriptParameter* paramInfo, const 
                     f3m_0053bcb0::FUN_00403a00(&message, "%s %s", spell->GetFullName(), added);
                     f3m_0053bcb0::BSStringT icon;
                     f3m_0053bcb0::FUN_00403a00(&icon, f3m_0053bcb0::DAT_00dbab78, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_very_happy.dds");
-                    f3m_0053bcb0::FUN_0061b850(message.CStr(), 0, icon.CStr(), 0, 2.0f);
+                    f3m_0053bcb0::Interface_ShowMessage(message.CStr(), 0, icon.CStr(), 0, 2.0f);
                 }
             }
             else
             {
-                f3m_0053bcb0::FUN_006195d0("Actor Effect '%s' not added to %s", spell->GetFullName(), actor->FUN_004e9a10());
+                f3m_0053bcb0::FUN_006195d0("Actor Effect '%s' not added to %s", spell->GetFullName(), actor->TESObjectREFR_GetFullName());
             }
         }
     }
@@ -39681,6 +39707,7 @@ bool __cdecl FUN_0053bcb0(const f3m_0053bcb0::ScriptParameter* paramInfo, const 
 }
 
 // @f3 0x00534fe0
+// name: medium confidence, the symbol link and a separate reading agree
 extern char DAT_00f47aa8[];
 extern char DAT_00f47ac4[];
 extern float DAT_00db38b8;
@@ -40475,15 +40502,15 @@ struct Actor {
     void FUN_00701080(int a);
     void FUN_006f4d30();
 };
-extern "C" void* __cdecl FUN_00c0050a(void*, int, void*, void*, int);
-bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, int*);
+extern "C" void* __cdecl __RTDynamicCast_2(void*, int, void*, void*, int);
+bool __cdecl Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, int*);
 // pdb: Script::SetUnconsciousFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00534fe0(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h) {
+bool __cdecl Script_SetUnconsciousFunction(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h) {
     int value = 0;
-    if (!FUN_00517950(a, b, h, c, d, e, f, &value)) return false;
+    if (!Script_ParseParameters(a, b, h, c, d, e, f, &value)) return false;
     if (c) {
-        Actor* actor = (Actor*)FUN_00c0050a(c, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
+        Actor* actor = (Actor*)__RTDynamicCast_2(c, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
         if (actor) {
             if (value) {
                 actor->SetFlag428(0);
@@ -40676,13 +40703,13 @@ extern FormTypeInfo523f30 g_formTypeInfo523f30[];
 struct FormData523f30 { int unk00; unsigned char unk04; };
 struct Form523f30 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; FormData523f30* unk1C; };
 void __cdecl FUN_006195d0(const char* fmt, ...);
-bool __cdecl FUN_00517950(void*,void*,unsigned*,Form523f30*,void*,void*,void*,...);
+bool __cdecl Script_ParseParameters(void*,void*,unsigned*,Form523f30*,void*,void*,void*,...);
 // pdb: Script::GetIsFormTypeFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool __cdecl Script_GetIsFormTypeFunction(void* a1,void* a2,Form523f30* obj,void* a4,void* a5,void* a6,double* result,unsigned* a8)
 {
  char name[512];
  *result = 0.0;
- if (!FUN_00517950(a1,a2,a8,obj,a4,a5,a6,name)) return false;
+ if (!Script_ParseParameters(a1,a2,a8,obj,a4,a5,a6,name)) return false;
  if (strcmp(g_formTypeInfo523f30[obj->unk1C->unk04].name, name) == 0) *result = 1.0;
  if (g_tlsBlock523f30.unk250) FUN_006195d0("Get Is Form Type >> %0.2f", *result);
  return true;
@@ -40690,6 +40717,7 @@ bool __cdecl Script_GetIsFormTypeFunction(void* a1,void* a2,Form523f30* obj,void
 }
 
 // @f3 0x0052f490
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0052f490 {
 namespace f3m_0052f490 {
 struct Node52f490 {
@@ -41213,15 +41241,15 @@ struct Vt52f490 {
 };
 struct Obj52f490 {
  Vt52f490* vtable; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; Base52f490* base;
- void FUN_00729880();
+ void Character_Reset3D();
 };
-void __cdecl FUN_0058aa00(Base52f490*);
-bool __cdecl FUN_00517950(int,int,int,Obj52f490*,int,int,int,...);
+void __cdecl BSFaceGenManager_ClearBodyTexturesFromPalette(Base52f490*);
+bool __cdecl Script_ParseParameters(int,int,int,Obj52f490*,int,int,int,...);
 // pdb: Script::MatchRaceFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052f490(int a1,int a2,Obj52f490* actor,int a4,int a5,int a6,int a7,int a8) {
+bool __cdecl Script_MatchRaceFunction(int a1,int a2,Obj52f490* actor,int a4,int a5,int a6,int a7,int a8) {
  Obj52f490* target=0;
- if(!FUN_00517950(a1,a2,a8,actor,a4,a5,a6,&target)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,actor,a4,a5,a6,&target)) return false;
  if(target && target->vtable->pred218(target) && actor && actor->vtable->pred218(actor)) {
   Node52f490* node=target->base->node;
   Base52f490* base=actor->base;
@@ -41230,9 +41258,9 @@ bool __cdecl FUN_0052f490(int a1,int a2,Obj52f490* actor,int a4,int a5,int a6,in
    for(Node52f490* n=base->node->parent;n;n=n->parent) depth++;
    while(node->parent) node=node->parent;
    while(node->child && depth) { node=node->child; depth--; }
-   FUN_0058aa00(base);
+   BSFaceGenManager_ClearBodyTexturesFromPalette(base);
    base->FUN_005556c0(node,0);
-   actor->FUN_00729880();
+   actor->Character_Reset3D();
   }
  }
  return true;
@@ -41366,7 +41394,7 @@ struct AnimHolder {
     int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114;
     IdleTarget* target;
     IdleRef* idleRef;
-    bool FUN_0045e180();
+    bool Animation_SpecialIdleDonePlaying();
 };
 
 struct AIProcess {
@@ -41967,14 +41995,14 @@ extern __declspec(thread) IdleTLS g_idleTLS;
 extern char DAT_00f47aa8[];
 extern char DAT_00f47ac4[];
 extern char DAT_00dd81c8[];
-extern "C" void* __cdecl FUN_00c0050a(void*, int, void*, void*, int);
+extern "C" void* __cdecl __RTDynamicCast_2(void*, int, void*, void*, int);
 void __cdecl FUN_006195d0(const char* fmt, ...);
 
 // pdb: Script::PickIdleFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00534b20(void* parameters, void* scriptData, void* thisObject)
+bool __cdecl Script_PickIdleFunction(void* parameters, void* scriptData, void* thisObject)
 {
-    Actor* actor = (Actor*)FUN_00c0050a(thisObject, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
+    Actor* actor = (Actor*)__RTDynamicCast_2(thisObject, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
     if (actor && actor->GetCurrentProcess()) {
         IdleForm* idle = DAT_010721b8->TESIdleManager_GetIdleToPlay(actor, actor->GetCurrentProcess()->GetValue128());
         if (idle) {
@@ -41983,7 +42011,7 @@ bool __cdecl FUN_00534b20(void* parameters, void* scriptData, void* thisObject)
                 return true;
             }
             bool bPlay = false;
-            if (!holder->FUN_0045e180()) {
+            if (!holder->Animation_SpecialIdleDonePlaying()) {
                 bPlay = true;
             }
             if (holder->idleRef && holder->idleRef->GetIdle() == idle) {
@@ -42144,13 +42172,13 @@ struct Vt523640 {
 };
 struct Actor523640 { Vt523640* vtable; };
 struct String523640 { int unk00; int unk04; int unk08; const char* unk0C; };
-extern bool __cdecl FUN_00517950(int,int,int,Actor523640*,int,int,int,...);
+extern bool __cdecl Script_ParseParameters(int,int,int,Actor523640*,int,int,int,...);
 struct Value523640 { int unk00; char unk04; int unk08; Value523640(){} Value523640(const Value523640& other){unk00=other.unk00;unk04=other.unk04;unk08=other.unk08;} };
 struct Resource523640 {
  int unk00; char unk04; int unk08;
  Resource523640():unk00(-1),unk04(0),unk08(0){}
  Resource523640& operator=(const Value523640& other){unk00=other.unk00;unk04=other.unk04;unk08=other.unk08;return *this;}
- void FUN_00bd00c0(int);
+ void BSSoundHandle_Play(int);
  void FUN_00bd0290(float,float,float);
  void FUN_00bd0470(int);
 };
@@ -42159,17 +42187,17 @@ extern Manager523640* DAT_011790c8;
 __forceinline Value523640& GetResource523640(Value523640* temp,const char* path,unsigned flags){return *DAT_011790c8->FUN_00bcfbb0(temp,path,flags);}
 // pdb: Script::PlaySound3DFunction | TESScriptFunctions.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00523640(int a,int b,Actor523640* actor,int d,int e,int f,int g,int h){
+bool Script_PlaySound3DFunction(int a,int b,Actor523640* actor,int d,int e,int f,int g,int h){
  String523640* text=0;
  Resource523640 resource;
  bool result=false;
- if(FUN_00517950(a,b,h,actor,d,e,f,&text)){
+ if(Script_ParseParameters(a,b,h,actor,d,e,f,&text)){
  if(actor && actor->vtable->fn1D0(actor)){
   { Value523640 temp; resource=GetResource523640(&temp,text->unk0C,0x102); }
   Point523640 pos=*actor->vtable->fn1F4(actor);
   resource.FUN_00bd0290(pos.x,pos.y,pos.z);
   resource.FUN_00bd0470(actor->vtable->fn1D0(actor));
-  resource.FUN_00bd00c0(0);
+  resource.BSSoundHandle_Play(0);
  }
  result=true;
  }
@@ -42300,7 +42328,7 @@ struct Vt5314d0 {
  int (__thiscall* fn1D0)(Ref5314d0*);
 };
 struct Ref5314d0 { Vt5314d0* vtable; };
-struct Pool5314d0 { void* FUN_0086b930(unsigned int n); void FUN_0086ba60(void* p); };
+struct Pool5314d0 { void* MemoryManager_Allocate(unsigned int n); void MemoryManager_Deallocate(void* p); };
 extern Pool5314d0 DAT_01090a78;
 struct Renderer5314d0 { int unk00; int unk04; int unk08; int unk0C; int Get08() const { return unk08; } int Get0C() const { return unk0C; } };
 extern Renderer5314d0* DAT_0107a0d4;
@@ -42314,8 +42342,8 @@ void __cdecl FUN_0048c7c0();
 extern void (__cdecl* DAT_0106f478)();
 struct Viewer5314d0 {
  int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C;
- static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
- static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+ static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+ static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
  Viewer5314d0(int a, int b, int c, const char* name, int x, int y, int width, int height);
  void FUN_0048cf30(int);
  void FUN_0048e9a0(void*, const char*);
@@ -42342,26 +42370,26 @@ namespace f3m_005298e0 {
 namespace Command98{
 extern void __cdecl FUN_006195d0(const char*,...);
 extern bool __cdecl FUN_00452690(unsigned int);
-extern void __cdecl FUN_00516790(unsigned int*,double*);
+extern void __cdecl Script_PutNumericIDInDouble(unsigned int*,double*);
 struct Type98{unsigned int unk00;unsigned char type;};
 struct Actor98{
  unsigned int unk00,unk04,unk08,id,unk10,unk14,unk18;
  Type98* form;
- bool FUN_004eb8f0();
+ bool TESObjectREFR_GetRefPersists();
 };
 // pdb: Script::GetSelfFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool __cdecl Script_GetSelfFunction(int,int,Actor98* actor,int,int,int,double* result){
  *result=0.0;
  unsigned int reference=0;
  if (actor) {
-     if (!actor->FUN_004eb8f0()) {
+     if (!actor->TESObjectREFR_GetRefPersists()) {
          const Type98* base = actor->form;
          unsigned type = base->type;
          if (FUN_00452690(type))
              goto echo;
      }
      reference = actor->id;
-     FUN_00516790(&reference,result);
+     Script_PutNumericIDInDouble(&reference,result);
  }
 echo:
  if(DAT_0117c250)FUN_006195d0(DAT_00dd6c54,reference);
@@ -42378,23 +42406,23 @@ struct Audio52b {
     bool enabled;
     void BSAudio_MuteType(unsigned id, unsigned a, unsigned b);
     void FUN_00bcf5b0(unsigned id, unsigned a);
-    void FUN_00bcfaf0(bool on);
+    void BSAudio_SetMultiThreaded(bool on);
 };
 struct Update52b {
     void FUN_00aa2820();
     void FUN_00aa2840();
 };
 struct Menu52b {
-    void FUN_007fb230(const char* name, bool a, bool b, bool c, bool d, bool e, bool f, bool g, bool h);
+    void MoviePlayer_Play(const char* name, bool a, bool b, bool c, bool d, bool e, bool f, bool g, bool h);
 };
 extern Audio52b* DAT_011790c8;
 extern Update52b* DAT_0116d138;
 extern Menu52b* DAT_0108ebbc;
-bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, ...);
+bool __cdecl Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, ...);
 
 // pdb: Script::PlayBinkFunction | TESScriptFunctions.obj | fnv360_0721_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052b0b0(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, double*, void* a8)
+bool __cdecl Script_PlayBinkFunction(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, double*, void* a8)
 {
     char text[512];
     int arg1 = 1;
@@ -42402,21 +42430,21 @@ bool __cdecl FUN_0052b0b0(void* a1, void* a2, void* a3, void* a4, void* a5, void
     int arg3 = 1;
     int arg2 = 0;
     bool enabled = DAT_011790c8->enabled;
-    if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, text, &arg2, &arg1, &arg4, &arg3))
+    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, text, &arg2, &arg1, &arg4, &arg3))
         return false;
     if (arg1)
         DAT_011790c8->BSAudio_MuteType(-1, 0, 6000);
     else if (!enabled)
-        DAT_011790c8->FUN_00bcfaf0(true);
+        DAT_011790c8->BSAudio_SetMultiThreaded(true);
     DAT_0116d138->FUN_00aa2820();
-    DAT_0108ebbc->FUN_007fb230(text, arg2 != 0, false, false, false, arg3 != 0, false, arg1 != 0, arg4 != 0);
+    DAT_0108ebbc->MoviePlayer_Play(text, arg2 != 0, false, false, false, arg3 != 0, false, arg1 != 0, arg4 != 0);
     DAT_0116d138->FUN_00aa2840();
     if (arg1) {
         DAT_011790c8->FUN_00bcf5b0(-1, 0);
         return true;
     }
     if (!enabled)
-        DAT_011790c8->FUN_00bcfaf0(false);
+        DAT_011790c8->BSAudio_SetMultiThreaded(false);
     return true;
 }
 }
@@ -42578,7 +42606,7 @@ struct TlsBlock53b7c0 {
 };
 extern __declspec(thread) TlsBlock53b7c0 g_tlsBlock53b7c0;
 struct Resource53b7c0 { int unk00; char unk04; int unk08; Resource53b7c0():unk00(-1),unk04(0),unk08(0){} };
-struct QHeap53b7c0 { void FUN_0086ba60(void* memory); };
+struct QHeap53b7c0 { void MemoryManager_Deallocate(void* memory); };
 extern QHeap53b7c0 DAT_01090a78;
 struct QStr53b7c0 {
  char* pString; unsigned short sLen; unsigned short sMaxLen;
@@ -42590,7 +42618,7 @@ struct QStr53b7c0 {
 void QStr53b7c0::FUN_00401b10()
 {
  if (pString)
-  DAT_01090a78.FUN_0086ba60(pString);
+  DAT_01090a78.MemoryManager_Deallocate(pString);
  pString = 0;
  sMaxLen = 0;
  sLen = 0;
@@ -42968,7 +42996,7 @@ struct Actor53b7c0 {
  int FUN_007650b0();
 };
 extern char DAT_00f47aa8, DAT_00f47ac4;
-void* __cdecl FUN_00c0050a(void*, int, void*, void*, int);
+void* __cdecl __RTDynamicCast_2(void*, int, void*, void*, int);
 int __cdecl FUN_00c007fc(char*, unsigned, const char*);
 void __cdecl FUN_00403a00(QStr53b7c0* str, const char* format, ...)
 {
@@ -42980,7 +43008,7 @@ void __cdecl FUN_00403a00(QStr53b7c0* str, const char* format, ...)
  str->Set(buffer, 0);
 }
 void __cdecl FUN_006195d0(const char* fmt, ...);
-bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, ...);
+bool __cdecl Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, ...);
 // pdb: Script::SpeakSoundFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool __cdecl Script_SpeakSoundFunction(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, double* result, void* a8)
 {
@@ -42990,10 +43018,10 @@ bool __cdecl Script_SpeakSoundFunction(void* a1, void* a2, void* a3, void* a4, v
  QStr53b7c0 text;
  int emotion = 0;
  int volume = 50;
- if (!FUN_00517950(a1, a2, a8, a3, a4, a5, a6, name, &emotion, &volume)) return false;
+ if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, name, &emotion, &volume)) return false;
  FUN_00c007fc(copy, 0x200, name);
  if (!a3) return false;
- Actor53b7c0* actor = (Actor53b7c0*)FUN_00c0050a(a3, 0, &DAT_00f47aa8, &DAT_00f47ac4, 0);
+ Actor53b7c0* actor = (Actor53b7c0*)__RTDynamicCast_2(a3, 0, &DAT_00f47aa8, &DAT_00f47ac4, 0);
  if (!actor || !actor->unk60 || actor->FUN_007650b0()) return false;
  if (emotion < 0 || emotion >= 8) emotion = 0;
  if (volume < 0) volume = 0;
@@ -43008,6 +43036,7 @@ bool __cdecl Script_SpeakSoundFunction(void* a1, void* a2, void* a3, void* a4, v
 }
 
 // @f3 0x00534210
+// name: medium confidence, the symbol link and a separate reading agree
 namespace NativeSay5342 {
 struct Topic;
 struct Ref;
@@ -43020,7 +43049,7 @@ struct SoundHandle {
     unsigned key;
     bool enabled;
     unsigned state;
-    void FUN_00bd0510(Completion, unsigned);
+    void BSSoundHandle_SetCompletionCallback(Completion, unsigned);
 };
 struct Process {
     virtual void Unk000();
@@ -43648,42 +43677,42 @@ struct Ref {
     unsigned unk0f8;
     int mode;
     void FUN_004e9050(Topic*);
-    void FUN_004e9020(unsigned);
+    void TESObjectREFR_SetSayToTopicInfo(unsigned);
 };
 struct Actor : Ref {
     void* FUN_007650b0();
-    bool FUN_006f4a10();
-    bool FUN_0076c8e0();
-    void FUN_004553b0();
+    bool Actor_GetEssential();
+    bool PlayerCharacter_IsSleepingorResting();
+    void TESForm_SetTemporary();
     void TESObjectREFR_SetObjectReference(ActorBase*);
-    void FUN_004eeae0(void*);
+    void TESObjectREFR_SetLocationOnReference(void*);
 };
 struct DialogueResponse {
     unsigned unk00, unk04, unk08;
     unsigned info;
-    void FUN_006c65c0();
-    void FUN_006c6fc0();
+    void DialogueItem_FirstResponse();
+    void DialogueItem_GetCurrentResponse();
     void FUN_006c6ee0(bool);
-    void FUN_006c7860();
+    void DialogueItem_Destructor();
 };
 struct Topic {
     DialogueResponse* TESTopic_CreateDialogueItem(Ref*, bool, bool, bool, bool);
 };
 struct Heap {
-    void FUN_0086ba60(void*);
+    void MemoryManager_Deallocate(void*);
 };
 extern Heap DAT_01090a78;
 extern Actor* DAT_0107a104;
 extern int DAT_00f5e380;
 extern const float DAT_00db38b8;
 extern const unsigned char DAT_00f47aa8[], DAT_00f47ac4[];
-void* __cdecl FUN_00c0050a(void*, int, const void*, const void*, int);
-bool __cdecl FUN_00517950(void*, const char*, unsigned*, Ref*, Ref*, void*, void*, ...);
+void* __cdecl __RTDynamicCast_2(void*, int, const void*, const void*, int);
+bool __cdecl Script_ParseParameters(void*, const char*, unsigned*, Ref*, Ref*, void*, void*, ...);
 void __cdecl Script_SetActionFlag(Topic*, void*, unsigned);
 Actor* __cdecl TESObjectREFR_CreateReference(unsigned, unsigned);
 // pdb: Script::SayFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00534210(void* parameters, const char* scriptData, Ref* subject, Ref* containing,
+bool __cdecl Script_SayFunction(void* parameters, const char* scriptData, Ref* subject, Ref* containing,
                            void* script, void* locals, double* result, unsigned* opcodeOffset)
 {
     *result = 0.0;
@@ -43692,7 +43721,7 @@ bool __cdecl FUN_00534210(void* parameters, const char* scriptData, Ref* subject
     ActorBase* actorBase = 0;
     int option3 = 0;
     int option4 = 0;
-    if (!FUN_00517950(parameters,scriptData,opcodeOffset,subject,containing,script,locals,
+    if (!Script_ParseParameters(parameters,scriptData,opcodeOffset,subject,containing,script,locals,
                       &topic,&option1,&actorBase,&option3,&option4))
         return false;
 
@@ -43705,7 +43734,7 @@ bool __cdecl FUN_00534210(void* parameters, const char* scriptData, Ref* subject
         firstFlag = true;
     if (option4 > 0)
         fourthFlag = true;
-    Actor* actor = static_cast<Actor*>(FUN_00c0050a(subject,0,DAT_00f47aa8,DAT_00f47ac4,0));
+    Actor* actor = static_cast<Actor*>(__RTDynamicCast_2(subject,0,DAT_00f47aa8,DAT_00f47ac4,0));
     int previous = DAT_00f5e380;
     DAT_00f5e380 = 0x7fffffff;
     if (!topic)
@@ -43728,25 +43757,25 @@ bool __cdecl FUN_00534210(void* parameters, const char* scriptData, Ref* subject
                     actor->FUN_004e9050(topic);
                     DialogueResponse* response = topic->TESTopic_CreateDialogueItem(actor,false,false,false,false);
                     if (response)
-                        subject->FUN_004e9020(response->info);
+                        subject->TESObjectREFR_SetSayToTopicInfo(response->info);
                     SoundHandle sound = actor->StartSpeech(topic,actor,thirdFlag,fourthFlag,false,false);
-                    sound.FUN_00bd0510(FUN_004e8eb0,subject->formId);
+                    sound.BSSoundHandle_SetCompletionCallback(FUN_004e8eb0,subject->formId);
                     return true;
                 }
             }
 
-            if (DAT_0107a104->FUN_0076c8e0() || actor->process->dialogueState ||
-                (actor->FUN_006f4a10() && actor->mode == 6)) {
+            if (DAT_0107a104->PlayerCharacter_IsSleepingorResting() || actor->process->dialogueState ||
+                (actor->Actor_GetEssential() && actor->mode == 6)) {
                 DialogueResponse* response = topic->TESTopic_CreateDialogueItem(actor,false,false,false,true);
                 if (!response)
                     goto finished;
-                response->FUN_006c65c0();
-                response->FUN_006c6fc0();
+                response->DialogueItem_FirstResponse();
+                response->DialogueItem_GetCurrentResponse();
                 response->FUN_006c6ee0(false);
                 response->FUN_006c6ee0(true);
                 Script_SetActionFlag(topic,&actor->unk040,0x40000);
-                response->FUN_006c7860();
-                DAT_01090a78.FUN_0086ba60(response);
+                response->DialogueItem_Destructor();
+                DAT_01090a78.MemoryManager_Deallocate(response);
                 DAT_00f5e380 = previous;
                 return true;
             }
@@ -43766,15 +43795,15 @@ bool __cdecl FUN_00534210(void* parameters, const char* scriptData, Ref* subject
 
     if (subject && actorBase) {
         Actor* temporary = TESObjectREFR_CreateReference(0x3b,0);
-        temporary->FUN_004553b0();
+        temporary->TESForm_SetTemporary();
         temporary->TESObjectREFR_SetObjectReference(actorBase);
-        temporary->FUN_004eeae0(subject->GetSpeechScene());
+        temporary->TESObjectREFR_SetLocationOnReference(subject->GetSpeechScene());
         subject->FUN_004e9050(topic);
         DialogueResponse* response = topic->TESTopic_CreateDialogueItem(temporary,false,false,false,false);
         if (response)
-            subject->FUN_004e9020(response->info);
+            subject->TESObjectREFR_SetSayToTopicInfo(response->info);
         SoundHandle sound = temporary->StartSpeech(topic,temporary,thirdFlag,fourthFlag,false,false);
-        sound.FUN_00bd0510(FUN_004e8eb0,subject->formId);
+        sound.BSSoundHandle_SetCompletionCallback(FUN_004e8eb0,subject->formId);
         temporary->ReleaseTemporary(1);
         DAT_00f5e380 = previous;
         return true;
@@ -43785,9 +43814,9 @@ bool __cdecl FUN_00534210(void* parameters, const char* scriptData, Ref* subject
         subject->FUN_004e9050(topic);
         DialogueResponse* response = topic->TESTopic_CreateDialogueItem(subject,false,false,false,false);
         if (response)
-            subject->FUN_004e9020(response->info);
+            subject->TESObjectREFR_SetSayToTopicInfo(response->info);
         SoundHandle sound = subject->StartSpeech(topic,0,thirdFlag,fourthFlag,false,false);
-        sound.FUN_00bd0510(FUN_004e8eb0,subject->formId);
+        sound.BSSoundHandle_SetCompletionCallback(FUN_004e8eb0,subject->formId);
     }
 
 finished:
@@ -43898,11 +43927,11 @@ int unk48;
 struct Var { unsigned int id; int unk04,unk08,unk0c; bool integer; int unk14; const char* name; __forceinline const char* GetName() {return name;} };
 struct Node { Var* item; Node* next; };
 struct ScriptType : Form { Node vars; };
-struct Locals { bool FUN_005169f0(unsigned int); double FUN_00516810(unsigned int, int); };
-struct ScriptEntry { ScriptType* FUN_0047d2a0(); Locals* FUN_0047d2d0(); };
-struct Container { int InventoryChanges_GetCount(int); ScriptEntry* FUN_00484430(int); };
-struct Object { ScriptType* FUN_004e6d60(); Locals* FUN_004e6d70(); void* FUN_004e66c0(); };
-extern Container* FUN_0047e090(Object*);
+struct Locals { bool FUN_005169f0(unsigned int); double ScriptLocals_GetVariable(unsigned int, int); };
+struct ScriptEntry { ScriptType* ItemChange_GetScript(); Locals* ItemChange_GetScriptLocals(); };
+struct Container { int InventoryChanges_GetCount(int); ScriptEntry* InventoryChanges_GetItembyIndex(int); };
+struct Object { ScriptType* TESObjectREFR_GetScriptPointer(); Locals* FUN_004e6d70(); void* TESObjectREFR_HasContainer(); };
+extern Container* InventoryChanges_GetInventoryChanges(Object*);
 extern void FUN_005167a0(unsigned int*, double*);
 extern void FUN_006195d0(const char*, ...);
 struct Global {
@@ -44047,13 +44076,13 @@ __forceinline void PrintVars(ScriptType* script, Locals* locals) {
    node = node->next;
    if (locals->FUN_005169f0(var->id)) {
     unsigned int ref=0;
-    double value=locals->FUN_00516810(var->id,0);
+    double value=locals->ScriptLocals_GetVariable(var->id,0);
     FUN_005167a0(&ref,&value);
     FUN_006195d0("%s->%s = (%08X)",script->Name(),var->GetName(),ref);
    } else if(var->integer) {
-    FUN_006195d0("%s->%s = %d",script->Name(),var->GetName(),(int)locals->FUN_00516810(var->id,0));
+    FUN_006195d0("%s->%s = %d",script->Name(),var->GetName(),(int)locals->ScriptLocals_GetVariable(var->id,0));
    } else {
-    FUN_006195d0("%s->%s = %0.4f",script->Name(),var->GetName(),locals->FUN_00516810(var->id,0));
+    FUN_006195d0("%s->%s = %0.4f",script->Name(),var->GetName(),locals->ScriptLocals_GetVariable(var->id,0));
    }
 
   }
@@ -44061,17 +44090,17 @@ __forceinline void PrintVars(ScriptType* script, Locals* locals) {
 }
 // pdb: Script::ShowVarsFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00532f00(void* p1,void* p2,Object* object) {
+bool Script_ShowVarsFunction(void* p1,void* p2,Object* object) {
  bool printGlobals=true;
  if(object) {
-  if(object->FUN_004e6d60()) { ScriptType* script=object->FUN_004e6d60(); Locals* locals=object->FUN_004e6d70(); PrintVars(script,locals); printGlobals=false; }
+  if(object->TESObjectREFR_GetScriptPointer()) { ScriptType* script=object->TESObjectREFR_GetScriptPointer(); Locals* locals=object->FUN_004e6d70(); PrintVars(script,locals); printGlobals=false; }
 
-  if(object->FUN_004e66c0()) {
-   Container* container=FUN_0047e090(object);
+  if(object->TESObjectREFR_HasContainer()) {
+   Container* container=InventoryChanges_GetInventoryChanges(object);
    int count=container->InventoryChanges_GetCount(1);
    for(int i=0;i<count;i++) {
-    ScriptEntry* entry=container->FUN_00484430(i);
-    if(entry && entry->FUN_0047d2a0()) { ScriptType* script=entry->FUN_0047d2a0(); Locals* locals=entry->FUN_0047d2d0(); PrintVars(script,locals); printGlobals=false; }
+    ScriptEntry* entry=container->InventoryChanges_GetItembyIndex(i);
+    if(entry && entry->ItemChange_GetScript()) { ScriptType* script=entry->ItemChange_GetScript(); Locals* locals=entry->ItemChange_GetScriptLocals(); PrintVars(script,locals); printGlobals=false; }
    }
   }
  }
@@ -44212,14 +44241,14 @@ struct FormList : Form {
 struct Script {
     bool FUN_00518430(Form*, unsigned);
 };
-extern bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, Script*, Form**);
+extern bool __cdecl Script_ParseParameters(void*, void*, void*, void*, void*, void*, Script*, Form**);
 
 // pdb: Script::OnHitWithFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00534a20(void* arg1, void* arg2, void* reference, void* arg4, void* arg5, Script* script, double* result, void* arg8)
+bool __cdecl Script_OnHitWithFunction(void* arg1, void* arg2, void* reference, void* arg4, void* arg5, Script* script, double* result, void* arg8)
 {
     Form* form = 0;
-    if (!FUN_00517950(arg1, arg2, arg8, reference, arg4, arg5, script, &form))
+    if (!Script_ParseParameters(arg1, arg2, arg8, reference, arg4, arg5, script, &form))
         return false;
     if (form && form->type == 0x55) {
         FormListNode* current = &static_cast<FormList*>(form)->entries;
@@ -44666,8 +44695,8 @@ unsigned int unk08c;
 unsigned int unk090;
 unsigned int unk094;
 unsigned int unk098;
-ValueInterface_005bd960 values; unsigned int FUN_004e9a10(); bool FUN_006f4a60(); };
-extern bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned int&, Actor_005bd960*, TESObjectREFR*, Script*, ScriptLocals*, int*);
+ValueInterface_005bd960 values; unsigned int TESObjectREFR_GetFullName(); bool Actor_IsAutoCalc(); };
+extern bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int&, Actor_005bd960*, TESObjectREFR*, Script*, ScriptLocals*, int*);
 extern const char* __cdecl ActorValue_GetActorValueScriptName(int);
 extern bool __cdecl ActorValue_GetDerivedActorValue(ValueInterface_005bd960*, int, float*);
 extern bool __cdecl FUN_00406d70(int, unsigned int);
@@ -44700,14 +44729,14 @@ bool __cdecl Script_GetActorValueInfoFunction(const ScriptParameter* paramInfo, 
                         Script* script, ScriptLocals* locals, double& result, unsigned int& offset)
 {
     int requestedValue2 = 0;
-    if (!FUN_00517950(paramInfo, scriptData, offset, actor, container, script, locals, &requestedValue2))
+    if (!Script_ParseParameters(paramInfo, scriptData, offset, actor, container, script, locals, &requestedValue2))
         return false;
     if (DAT_tls_0250 && actor && actor->IsActor() &&
         requestedValue2 >= 0 && requestedValue2 < 0x49) {
         Actor_005bd960* actorLocal = actor;
         int id4 = requestedValue2;
         float initial_2 = actorLocal->values.GetBase(id4);
-        FUN_006195d0(DAT_00dd64c8, ActorValue_GetActorValueScriptName(id4), actorLocal->FUN_004e9a10());
+        FUN_006195d0(DAT_00dd64c8, ActorValue_GetActorValueScriptName(id4), actorLocal->TESObjectREFR_GetFullName());
         FUN_006195d0(DAT_00dd649c, actorLocal->values.Apply(id4), (double)initial_2);
         float current4 = actorLocal->base->values.Apply(id4);
         float delta = 0.0f;
@@ -44716,10 +44745,10 @@ bool __cdecl Script_GetActorValueInfoFunction(const ScriptParameter* paramInfo, 
         float modifier = actorLocal->GetFloat(id4, &hasModifier);
         FUN_006195d0(DAT_00dd6480);
         FUN_006195d0(DAT_00dd643c, (double)current4,
-            actorLocal->FUN_006f4a60() ? DAT_00dd646c : (actorLocal->IsSpecial() ? DAT_00dd6460 : ""));
+            actorLocal->Actor_IsAutoCalc() ? DAT_00dd646c : (actorLocal->IsSpecial() ? DAT_00dd6460 : ""));
         if (hasDelta4) {
             FUN_006195d0(DAT_00dd6410, (double)delta,
-                ((!actorLocal->IsActorDebug() && !actorLocal->FUN_006f4a60() && DAT_01073eb8[id4]->Flag()) || actorLocal->IsSpecial()) ? DAT_00dd6430 : "");
+                ((!actorLocal->IsActorDebug() && !actorLocal->Actor_IsAutoCalc() && DAT_01073eb8[id4]->Flag()) || actorLocal->IsSpecial()) ? DAT_00dd6430 : "");
         }
         if (hasModifier) FUN_006195d0(DAT_00dd63f4, (double)modifier);
         FUN_006195d0(DAT_00dd63c0, (double)actorLocal->values.GetTemp(id4), (double)actorLocal->values.GetPerm(id4), (double)actorLocal->values.GetDamage(id4));
@@ -44822,20 +44851,20 @@ public:
 };
 class Manager {
 public:
-    bool FUN_00427200(const char* name, RefHandle& out);
-    void FUN_0042cac0(const char* name, int a, int b, int c, int d, int e, int f);
+    bool ModelLoader_FindModel(const char* name, RefHandle& out);
+    void ModelLoader_QueueModel_5(const char* name, int a, int b, int c, int d, int e, int f);
 };
 extern Manager* DAT_0106ca70;
-bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, Form**);
+bool __cdecl Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, Form**);
 // pdb: Script::PreloadMagicEffect | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_005356c0(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h) {
     Form* form = 0;
-    if (!FUN_00517950(a, b, h, c, d, e, f, &form)) return false;
+    if (!Script_ParseParameters(a, b, h, c, d, e, f, &form)) return false;
     if (form && form->fullName.Length() > 0) {
         RefHandle handle;
-        if (!DAT_0106ca70->FUN_00427200(form->fullName.GetName(), handle))
-            DAT_0106ca70->FUN_0042cac0(form->fullName.GetName(), 5, 0, 0, 1, 0, 0);
+        if (!DAT_0106ca70->ModelLoader_FindModel(form->fullName.GetName(), handle))
+            DAT_0106ca70->ModelLoader_QueueModel_5(form->fullName.GetName(), 5, 0, 0, 1, 0, 0);
     }
     return true;
 }
@@ -44848,7 +44877,7 @@ public: const char* value; NiFixedString(const char*); ~NiFixedString();
 };
 namespace W06_2232 {
 struct Ref; struct Animation; struct Model; struct Scene; struct Controller; struct Manager; struct Sequence;
-bool __cdecl FUN_00517950(int,int,int,Ref*,int,int,int,int*);
+bool __cdecl Script_ParseParameters(int,int,int,Ref*,int,int,int,int*);
 void __cdecl FUN_006195d0(const char*,...);
 extern __declspec(thread) bool DAT_00000250;
 struct Ref {
@@ -45283,7 +45312,7 @@ struct TLS {
 bool __cdecl Script_IsAnimPlayingFunction(int p0,int p1,Ref* ref,int p3,int p4,int p5,double& result,int p7)
 {
  int group=255;
- if (!FUN_00517950(p0,p1,p7,ref,p3,p4,p5,&group)) return false;
+ if (!Script_ParseParameters(p0,p1,p7,ref,p3,p4,p5,&group)) return false;
  result=0.0;
  if(ref) {
   if(ref->GetAnimation()) {
@@ -45377,7 +45406,7 @@ struct Param6880
 
 union HolderOrValue6880 { Holder6880* holder; float value; };
 // pdb: SetRBMass | TESScriptFunctions.obj | fnv360_0721_beta, objrun, medium
-void __cdecl FUN_00536880(HolderOrValue6880 argument, Param6880* apParam)
+void __cdecl SetRBMass(HolderOrValue6880 argument, Param6880* apParam)
 {
     Typed6880* pObj = argument.holder->m_pObj;
     if (!pObj)
@@ -45410,16 +45439,16 @@ struct Mgr { void FUN_007f9230(NiPoint3* pos, const char* text, NiColorA* color)
 struct Player { char pad[0x3c]; Mgr* mgr; Mgr* GetMgr() { return *(Mgr* volatile*)&mgr; } };
 extern Player* DAT_0107a104;
 extern NiColorA DAT_01066a98[10];
-bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, ...);
+bool __cdecl Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, ...);
 // pdb: Script::PlaceLocationMarkerFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052e240(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, double*, void* a8)
+bool __cdecl Script_PlaceLocationMarkerFunction(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, double*, void* a8)
 {
     float x, y, z;
     unsigned color;
     char text[512] = "";
     color = 0;
-    bool ok = FUN_00517950(a1, a2, a8, a3, a4, a5, a6, &z, &x, &y, text, &color);
+    bool ok = Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &z, &x, &y, text, &color);
     if (ok) {
         Player* player = DAT_0107a104;
         if (player->mgr) {
@@ -45439,19 +45468,20 @@ bool __cdecl FUN_0052e240(void* a1, void* a2, void* a3, void* a4, void* a5, void
 }
 
 // @f3 0x00522910
+// name: medium confidence, the symbol link and a separate reading agree
 namespace PositionUpdate5229 {
     struct MotionState {
-        int FUN_00919ef0();
+        int hkpCharacterContext_getState();
     };
 
     extern char DAT_00f47aa8;
     extern char DAT_00f47c40;
-    void* __cdecl FUN_00c0050a(void*, int, const void*, const void*, int);
+    void* __cdecl __RTDynamicCast_2(void*, int, const void*, const void*, int);
 }
 
 // pdb: Script::SetPosBase | TESScriptFunctions.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: apRefObject, acAxis, afValue
-void __cdecl FUN_00522910(Actor* reference, signed char axis, float coordinate)
+void __cdecl Script_SetPosBase(Actor* reference, signed char axis, float coordinate)
 {
     if (!reference)
         return;
@@ -45462,24 +45492,24 @@ void __cdecl FUN_00522910(Actor* reference, signed char axis, float coordinate)
         case 'Y': position.y = coordinate; break;
         case 'X': position.x = coordinate; break;
     }
-    reference->FUN_004eeae0(&position);
+    reference->TESObjectREFR_SetLocationOnReference(&position);
 
     using namespace PositionUpdate5229;
-    Actor* mobile = static_cast<Actor*>(PositionUpdate5229::FUN_00c0050a(
+    Actor* mobile = static_cast<Actor*>(PositionUpdate5229::__RTDynamicCast_2(
         reference, 0, &PositionUpdate5229::DAT_00f47aa8, &PositionUpdate5229::DAT_00f47c40, 0));
     if (mobile) {
-        Obj2* process = mobile->FUN_00764ea0();
+        Obj2* process = mobile->MobileObject_GetCharController();
         if (process) {
             MotionState* state = reinterpret_cast<MotionState*>(reinterpret_cast<char*>(process) + 0x260);
-            if (state->FUN_00919ef0() != 4)
-                process->FUN_004e6580(&position);
+            if (state->hkpCharacterContext_getState() != 4)
+                process->bhkCharacterController_SetPosition_2(&position);
         }
     }
 
     Hit* sceneObject = reference->v1d0();
     if (sceneObject) {
         sceneObject->unk58 = position;
-        FUN_008da3b0(sceneObject, 1);
+        bhkNiCollisionObject_ResetSim(sceneObject, 1);
         ZeroArg update;
         sceneObject->FUN_008264c0(&update);
     }
@@ -45492,7 +45522,7 @@ extern const char DAT_00dd7c14[], DAT_00dd7c08[], DAT_00dd7bf8[];
 namespace f3m_00533300 {
 namespace Q533300 {
 struct Node; struct Var; struct Events; struct Quest; struct Script;
-bool __cdecl FUN_00517950(void*,void*,unsigned int*,void*,void*,void*,void*,Quest**);
+bool __cdecl Script_ParseParameters(void*,void*,unsigned int*,void*,void*,void*,void*,Quest**);
 void __cdecl FUN_006195d0(const char*,...);
 void __cdecl FUN_005167a0(unsigned int*,double*);
 struct Var {
@@ -45610,7 +45640,7 @@ struct Script {
 };
 struct Events {
     bool FUN_005169f0(unsigned int);
-    double FUN_00516810(unsigned int,int);
+    double ScriptLocals_GetVariable(unsigned int,int);
 };
 struct QuestTable {
     void* slot000;
@@ -45723,7 +45753,7 @@ struct Quest {
     int unk58;
 
     Events* events;
-    unsigned int FUN_0055c780();
+    unsigned int TESQuest_GetCurrentStage();
     bool IsRunning() const { return (flags & 1)!=0; }
     unsigned int GetPriority() const { return priority; }
 };
@@ -45732,7 +45762,7 @@ bool __cdecl Script_ShowQuestVarsFunction(void* parameters, void* scriptData, vo
                         void* owner, void* script, void* callerLocals, double*, unsigned int* opcode)
 {
     Quest* selected = 0;
-    if (!FUN_00517950(parameters, scriptData, opcode, caller, owner, script, callerLocals, &selected))
+    if (!Script_ParseParameters(parameters, scriptData, opcode, caller, owner, script, callerLocals, &selected))
         return false;
 
     if (selected) {
@@ -45747,21 +45777,21 @@ bool __cdecl Script_ShowQuestVarsFunction(void* parameters, void* scriptData, vo
                     cursor = cursor->next;
                     if (locals->FUN_005169f0(variable->id)) {
                         unsigned int id = 0;
-                        double encoded = locals->FUN_00516810(variable->id, 0);
+                        double encoded = locals->ScriptLocals_GetVariable(variable->id, 0);
                         FUN_005167a0(&id, &encoded);
                         const char* label = variable->name;
                         FUN_006195d0(DAT_00dd7c14, questScript->table->GetName(questScript), label, id);
                     } else if(variable->type) {
-                        FUN_006195d0(DAT_00dd7c08, questScript->table->GetName(questScript), variable->GetName(), (int)locals->FUN_00516810(variable->id,0));
+                        FUN_006195d0(DAT_00dd7c08, questScript->table->GetName(questScript), variable->GetName(), (int)locals->ScriptLocals_GetVariable(variable->id,0));
                     } else {
-                        FUN_006195d0(DAT_00dd7bf8, questScript->table->GetName(questScript), variable->GetName(), locals->FUN_00516810(variable->id,0));
+                        FUN_006195d0(DAT_00dd7bf8, questScript->table->GetName(questScript), variable->GetName(), locals->ScriptLocals_GetVariable(variable->id,0));
                     }
                 }
             }
         }
         FUN_006195d0(DAT_00dd7c84);
         FUN_006195d0(DAT_00dd7c68, selected->IsRunning() ? DAT_00dd7c80 : DAT_00dd7c7c);
-        FUN_006195d0(DAT_00dd7c54, selected->FUN_0055c780());
+        FUN_006195d0(DAT_00dd7c54, selected->TESQuest_GetCurrentStage());
         FUN_006195d0(DAT_00dd7c40, selected->GetPriority());
     }
     return true;
@@ -45808,7 +45838,7 @@ extern const char DAT_00dd7ed4[]; // "L"
 extern const char DAT_00dd7ed0[]; // "H"
 extern const char DAT_00dd7e9c[]; // "TEXTURES: %d:\t%s\t%s\t%dx%d\t%d\t%s\trefcount %d\t%s\t%s\r\n"
 
-extern bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, char*);
+extern bool __cdecl Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, char*);
 
 struct DumpHelper {
     int unk00;
@@ -45834,7 +45864,7 @@ bool __cdecl Script_OutputMemStats(void* apParameters, void* apCompiledParams, v
         char buf11[0x200];
         buf11[0] = 0;
         memset(buf11 + 1, 0, 0x1ff);
-        if (!c538720::FUN_00517950(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, buf11))
+        if (!c538720::Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, buf11))
         {
             strcpy_s(buf11, 0x200, c538720::DAT_00dd5e04);
         }
@@ -45847,19 +45877,19 @@ bool __cdecl Script_OutputMemStats(void* apParameters, void* apCompiledParams, v
         c538720::DAT_01090a78.FUN_006a0250(&helper, 0);
         FUN_00403230(buf11, 0x200, c538720::DAT_00dd69f0, tmp);
         File1121 file41(buf11, true, 0x2800, false);
-        file41.FUN_00bcde70(0, 0);
+        file41.BSFile_Open(0, 0);
         if (DAT_0106ca70 != 0)
         {
-            DAT_0106ca70->FUN_0042fe30(&file41, 0);
+            DAT_0106ca70->ModelLoader_OutputModelMapContents(&file41, 0);
         }
-        if (FUN_0058a820() != 0)
+        if (BSFaceGenManager_GetModelCache() != 0)
         {
-            FUN_0058a820()->FUN_0058c860(&file41);
+            BSFaceGenManager_GetModelCache()->BSFaceGenModelMap_OutputModelMapContents(&file41);
         }
-        file41.FUN_00bcd770();
+        file41.BSFile_Close();
         FUN_00403230(buf11, 0x200, c538720::DAT_00dd8f1c, tmp);
         File1121 file33(buf11, true, 0x2800, false);
-        file33.FUN_00bcde70(0, 0);
+        file33.BSFile_Open(0, 0);
         NiPointer<NiTexture533> textures[0x800];
         memset(textures, 0, sizeof(textures));
         for (NiTexture533* tex = DAT_0108ee00; tex != 0; tex = tex->m_pkNext)
@@ -45965,7 +45995,7 @@ bool __cdecl Script_OutputMemStats(void* apParameters, void* apCompiledParams, v
                 ((FileWriter533*)&file33)->FUN_00bcd560(line, strlen(line) + 1);
             }
         }
-        file33.FUN_00bcd770();
+        file33.BSFile_Close();
         return true;
     }
 }
@@ -45973,19 +46003,19 @@ bool __cdecl Script_OutputMemStats(void* apParameters, void* apCompiledParams, v
 // @f3 0x0053d9c0
 #include <string.h>
 namespace f3m_0053d9c0 {
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern char DAT_01090a78;
 inline Heap* GetHeap() { return (Heap*)&DAT_01090a78; }
 struct TextData { char* data; unsigned short len; unsigned short cap; };
 struct Text : TextData {
     Text() { data = 0; len = 0; cap = 0; }
-    Text(const Text& o) { const char* s = o.data; data = 0; len = 0; cap = 0; FUN_004019c0(s, 0); }
-    ~Text() { if (data) GetHeap()->FUN_0086ba60(data); }
-    bool FUN_004019c0(const char* s, unsigned int n);
-    Text* FUN_00402540(const char* s);
+    Text(const Text& o) { const char* s = o.data; data = 0; len = 0; cap = 0; BSStringT_Set(s, 0); }
+    ~Text() { if (data) GetHeap()->MemoryManager_Deallocate(data); }
+    bool BSStringT_Set(const char* s, unsigned int n);
+    Text* BSStringT_OperatorAddAssign(const char* s);
 };
 
-bool Text::FUN_004019c0(const char* source, unsigned int requested) {
+bool Text::BSStringT_Set(const char* source, unsigned int requested) {
     unsigned int length = source ? strlen(source) : 0;
     if (requested < length) requested = length;
     if (requested <= cap) {
@@ -45993,32 +46023,32 @@ bool Text::FUN_004019c0(const char* source, unsigned int requested) {
             if (source) memcpy(data, source, length + 1);
             else data[0] = 0;
         } else {
-            if (data) GetHeap()->FUN_0086ba60(data);
+            if (data) GetHeap()->MemoryManager_Deallocate(data);
             data = 0;
             cap = 0;
         }
     } else {
         char* old = data;
-        data = (char*)GetHeap()->FUN_0086b930(requested + 1);
+        data = (char*)GetHeap()->MemoryManager_Allocate(requested + 1);
         if (source) memcpy(data, source, length + 1);
         else data[0] = 0;
-        if (old) GetHeap()->FUN_0086ba60(old);
+        if (old) GetHeap()->MemoryManager_Deallocate(old);
         cap = (unsigned short)(requested <= 0xffff ? requested : 0xffff);
     }
     len = (unsigned short)(length <= 0xffff ? length : 0xffff);
     return length != 0;
 }
-Text* Text::FUN_00402540(const char* source) {
+Text* Text::BSStringT_OperatorAddAssign(const char* source) {
     if (source) {
         if (data) {
             unsigned int appended = strlen(source);
             unsigned int length = len == 0xffff ? strlen(data) : len;
             unsigned int total = length + appended;
-            if (total > cap) FUN_004019c0(data, total);
+            if (total > cap) BSStringT_Set(data, total);
             length = len == 0xffff ? strlen(data) : len;
             memcpy(data + length, source, appended + 1);
             len = (unsigned short)(total <= 0xffff ? total : 0xffff);
-        } else FUN_004019c0(source, 0);
+        } else BSStringT_Set(source, 0);
     }
     return this;
 }
@@ -46047,9 +46077,9 @@ struct Quest {
 };
 struct ParamInfo; struct Ref; struct Script; struct EventList;
 extern __declspec(thread) bool tls_showStages;
-bool __cdecl FUN_00517950(ParamInfo* params, void* scriptData, unsigned int* opcode, Ref* thisObj, Ref* containingObj, Script* script, EventList* events, Quest** out);
+bool __cdecl Script_ParseParameters(ParamInfo* params, void* scriptData, unsigned int* opcode, Ref* thisObj, Ref* containingObj, Script* script, EventList* events, Quest** out);
 int __cdecl FUN_00403230(char* buf, unsigned int size, const char* fmt, ...);
-void __cdecl FUN_0061ce40(Text text);
+void __cdecl Interface_PrintLine(Text text);
 __forceinline void FormatStage(char* buf, unsigned char index, unsigned char flags)
 {
     FUN_00403230(buf, 0x1f, "Stage %d: %d ", index, flags != 0);
@@ -46062,7 +46092,7 @@ __forceinline void FormatItem(char* buf, unsigned char index, void* data)
 bool __cdecl Script_ShowQuestStagesFunction(ParamInfo* params, void* scriptData, Ref* thisObj, Ref* containingObj, Script* script, EventList* events, double* result, unsigned int* opcode)
 {
     Quest* quest = 0;
-    if (!FUN_00517950(params, scriptData, opcode, thisObj, containingObj, script, events, &quest)) return false;
+    if (!Script_ParseParameters(params, scriptData, opcode, thisObj, containingObj, script, events, &quest)) return false;
     Text text;
     if (tls_showStages) {
         for (StageNode* sn = &quest->stages; sn; sn = sn->next) {
@@ -46071,23 +46101,23 @@ bool __cdecl Script_ShowQuestStagesFunction(ParamInfo* params, void* scriptData,
                 break;
             char buf[32];
             FormatStage(buf, stage->index, stage->flags);
-            text.FUN_004019c0(buf, 0);
+            text.BSStringT_Set(buf, 0);
             ItemNode* in = &stage->items;
             if (in && stage->items.next) {
-                text.FUN_00402540(" (");
+                text.BSStringT_OperatorAddAssign(" (");
                 do {
                     Item* item = in->item;
                     if (!item)
                         break;
                     FormatItem(buf, item->index, item->data);
-                    text.FUN_00402540(buf);
+                    text.BSStringT_OperatorAddAssign(buf);
                     if (in->next)
-                        text.FUN_00402540(", ");
+                        text.BSStringT_OperatorAddAssign(", ");
                     in = in->next;
                 } while (in);
-                text.FUN_00402540(")");
+                text.BSStringT_OperatorAddAssign(")");
             }
-            FUN_0061ce40(text);
+            Interface_PrintLine(text);
         }
     }
     return true;
@@ -46113,10 +46143,10 @@ extern float DAT_00db99c8;
 extern double DAT_00db3e18;
 extern NiPoint3 DAT_00f73270;
 extern int DAT_00dc4dc0;
-bool __cdecl FUN_00517950(const ScriptParameter*,const char*,unsigned*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,int*,int*,int*);
+bool __cdecl Script_ParseParameters(const ScriptParameter*,const char*,unsigned*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,int*,int*,int*);
 void __cdecl FUN_006195d0(const char*,...);
 int __cdecl TESForm_GetFormByNumericID(int);
-int __cdecl FUN_0047a4e0(NiPoint3*,NiPoint3*,NiPoint3*,NiPoint3*,int);
+int __cdecl MakeLine(NiPoint3*,NiPoint3*,NiPoint3*,NiPoint3*,int);
 struct V16 { int m_00; NiPoint3 position; };
 struct S12 { unsigned char m_00; int m_04, m_08; };
 struct DoorArray {
@@ -46131,7 +46161,7 @@ public:
     DoorArray m_10;
     NiPoint3 start,finish;
     FUN_0060ffc0(); ~FUN_0060ffc0();
-    float FUN_0060fc40();
+    float TeleportPath_ComputeLength();
     S12* GetSpace(unsigned i) { return &spaces[i]; }
 };
 struct FUN_004aa0c0_stand {
@@ -46151,7 +46181,7 @@ public:
     void* GetAssociatedNavMesh();
     NiPoint3 GetLocation() const { return Location; }
 };
-bool __cdecl FUN_005f50d0(PathingLocation*,PathingLocation*,FUN_0060ffc0*,FUN_004aa0c0_stand*,int);
+bool __cdecl Pathing_BuildLowPath(PathingLocation*,PathingLocation*,FUN_0060ffc0*,FUN_004aa0c0_stand*,int);
 extern int DAT_00dd8fe4, DAT_00dd8fd0;
 struct PathBuilderDetailedPathInfosApi;
 struct S3e60;
@@ -46446,7 +46476,7 @@ struct ExtObj { bool FUN_004b7c30(); };
 struct RefExt { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18; ExtObj* data;
     ExtObj* GetExtraData() { return data; }
 };
-struct S59450 { void* FUN_004237e0(); };
+struct S59450 { void* DoorTeleportData_GetLinkedDoor(); };
 struct SharedForm { int unk00,unk04; unsigned flags;
     bool GetDisabled() { return (flags>>11)&1; }
 };
@@ -46580,17 +46610,17 @@ struct PathRef {
     int unk04,unk08; unsigned formID;
     unsigned GetFormID() { return formID; }
 };
-struct Mem { void FUN_0086ba60(void*); };
+struct Mem { void MemoryManager_Deallocate(void*); };
 extern Mem DAT_01090a78;
 template<class T> struct BSStringT {
     T* data; unsigned short length,capacity;
     BSStringT() : data(0),length(0),capacity(0) {}
-    ~BSStringT() { if(data) DAT_01090a78.FUN_0086ba60(data); data=0;capacity=0;length=0; }
-    __declspec(noalias) BSStringT& FUN_00402540(const T*);
-    BSStringT& operator+=(const T* s) { return FUN_00402540(s); }
+    ~BSStringT() { if(data) DAT_01090a78.MemoryManager_Deallocate(data); data=0;capacity=0;length=0; }
+    __declspec(noalias) BSStringT& BSStringT_OperatorAddAssign(const T*);
+    BSStringT& operator+=(const T* s) { return BSStringT_OperatorAddAssign(s); }
     const T* String() const { return data; }
 };
-struct ActivateObj { void FUN_00433df0(int,float); };
+struct ActivateObj { void TES_AddTempDebugObject(int,float); };
 struct SpeedObj { double Actor_GetCurrentSpeed(); };
 extern const char DAT_00dd93b0[];
 extern const char DAT_00dd9398[];
@@ -46614,13 +46644,13 @@ bool __cdecl Script_CalcLowPathToPointFunction(const ScriptParameter* apParamete
     int outA8 = 0;
     int outB4 = 0;
     int aAim = 0;
-    if (!FUN_00517950(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &outA8, &outB4, &aAim)) return false;
+    if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &outA8, &outB4, &aAim)) return false;
     FUN_0060ffc0 aBId;
     FUN_004aa0c0_stand wrap8;
     wrap8.FUN_004aa0c0((XActor*)DAT_0107a104);
     PathingLocation locA6(reinterpret_cast<TESObjectREFR*>(DAT_0107a104));
     PathingLocation aArr(reinterpret_cast<TESObjectREFR*>(apRefObject));
-    if (FUN_005f50d0(&locA6, &aArr, &aBId, &wrap8, outA8 != 0))
+    if (Pathing_BuildLowPath(&locA6, &aArr, &aBId, &wrap8, outA8 != 0))
     {
         unsigned int aD1x = 0;
         for (; aD1x < (unsigned int)aBId.m_10.GetSize(); ++aD1x)
@@ -46663,8 +46693,8 @@ bool __cdecl Script_CalcLowPathToPointFunction(const ScriptParameter* apParamete
             int aux3 = ((S004e74a0*)refr6)->TESObjectREFR_GetTeleport();
             BSStringT<char> strBuf_;
             if (((S004e74a0*)refr6)->TESObjectREFR_GetLock() && ((S004e74a0*)refr6)->TESObjectREFR_GetLock()->IsLocked()) strBuf_ += DAT_00dd92ac;
-            if (((SharedForm*)refr6)->GetDisabled() || ((SharedForm*)((S59450*)aux3)->FUN_004237e0())->GetDisabled()) strBuf_ += DAT_00dd92a0;
-            if (((RefExt*)refr6)->GetExtraData()->FUN_004b7c30() || ((RefExt*)((S59450*)aux3)->FUN_004237e0())->GetExtraData()->FUN_004b7c30()) strBuf_ += DAT_00dd9298;
+            if (((SharedForm*)refr6)->GetDisabled() || ((SharedForm*)((S59450*)aux3)->DoorTeleportData_GetLinkedDoor())->GetDisabled()) strBuf_ += DAT_00dd92a0;
+            if (((RefExt*)refr6)->GetExtraData()->FUN_004b7c30() || ((RefExt*)((S59450*)aux3)->DoorTeleportData_GetLinkedDoor())->GetExtraData()->FUN_004b7c30()) strBuf_ += DAT_00dd9298;
             FUN_006195d0(DAT_00dd9278, ((PathRef*)aBId.m_10.GetAt(aD1x).m_00)->EditorID(), ((PathRef*)aBId.m_10.GetAt(aD1x).m_00)->GetFormID(), strBuf_.String());
         }
             if (aBId.GetSpace(aD1x)->m_00)
@@ -46694,7 +46724,7 @@ bool __cdecl Script_CalcLowPathToPointFunction(const ScriptParameter* apParamete
             if (aBId.m_10.IsEmpty()) aE0x = (aBId.start - aBId.finish).Length();
             else aE0x = (aBId.m_10.GetAt(aD1x - 1).position - aBId.finish).Length();
             FUN_006195d0(DAT_00dd92b4, (double)aE0x);
-            float aBox = aBId.FUN_0060fc40();
+            float aBox = aBId.TeleportPath_ComputeLength();
             int aAll = TESForm_GetFormByNumericID(58);
             float ratio = aBox / ((SpeedObj*)DAT_0107a104)->Actor_GetCurrentSpeed();
             ratio = (float)(ratio / 3600.0);
@@ -46703,13 +46733,13 @@ bool __cdecl Script_CalcLowPathToPointFunction(const ScriptParameter* apParamete
             FUN_006195d0(DAT_00dd91bc, (double)ratio);
             if (!aBId.m_10.IsEmpty())
             {
-                int rr = FUN_0047a4e0(((PathRef*)DAT_0107a104)->Position(), &DAT_00f73270, ((PathRef*)aBId.m_10.GetAt(0).m_00)->Position(), &DAT_00f73270, 1);
-                ((ActivateObj*)DAT_0107a0d8)->FUN_00433df0(rr, DAT_00db99c8);
+                int rr = MakeLine(((PathRef*)DAT_0107a104)->Position(), &DAT_00f73270, ((PathRef*)aBId.m_10.GetAt(0).m_00)->Position(), &DAT_00f73270, 1);
+                ((ActivateObj*)DAT_0107a0d8)->TES_AddTempDebugObject(rr, DAT_00db99c8);
             }
             else
             {
-                int rr2 = FUN_0047a4e0(((PathRef*)DAT_0107a104)->Position(), &DAT_00f73270, ((PathRef*)apRefObject)->Position(), &DAT_00f73270, 1);
-                ((ActivateObj*)DAT_0107a0d8)->FUN_00433df0(rr2, DAT_00db99c8);
+                int rr2 = MakeLine(((PathRef*)DAT_0107a104)->Position(), &DAT_00f73270, ((PathRef*)apRefObject)->Position(), &DAT_00f73270, 1);
+                ((ActivateObj*)DAT_0107a0d8)->TES_AddTempDebugObject(rr2, DAT_00db99c8);
             }
     }
     else FUN_006195d0(DAT_00dd91ac);
@@ -46719,6 +46749,7 @@ bool __cdecl Script_CalcLowPathToPointFunction(const ScriptParameter* apParamete
 }
 
 // @f3 0x0053efa0
+// name: inferred, medium confidence (two separate readings agree): Script::GetGameSettingFunction
 namespace f3m_0053efa0 {
 extern __declspec(thread) bool DAT_0117c250;
 struct ParamInfo;
@@ -46726,19 +46757,19 @@ struct ScriptEventList;
 class TESObjectREFR;
 class Script;
 
-bool __cdecl FUN_00517950(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(ParamInfo* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptEventList* eventList, ...);
-void __cdecl FUN_00403080();
-int __cdecl FUN_00a9d930(const char* name);
+void __cdecl GameSettingCollection_Constructor();
+int __cdecl Setting_GetType(const char* name);
 void __cdecl FUN_006195d0(const char* fmt, ...);
 
 struct Setting {
     void* vtbl;
     union { int i; float f; char* s; } value;
     char* name;
-    int GetType() const { return FUN_00a9d930(name); }
+    int GetType() const { return Setting_GetType(name); }
     const char* GetName() const { return this ? name : 0; }
-    float* FUN_00401eb0();
+    float* CombatController_SetActualMoveMode();
     int* FUN_004241e0();
 };
 struct SettingMap { bool FUN_00bea7b0(const char* name, Setting*& out); };
@@ -46746,7 +46777,7 @@ struct SettingCollection { int unk000; int unk004; int unk008; int unk00c; int u
 extern SettingCollection* DAT_010701a8;
 
 inline Setting* Lookup(const char* name) {
-    FUN_00403080();
+    GameSettingCollection_Constructor();
     Setting* setting = 0;
     DAT_010701a8->map.FUN_00bea7b0(name,setting);
     return setting;
@@ -46754,13 +46785,13 @@ inline Setting* Lookup(const char* name) {
 
 inline bool IsConsoleMode() { return DAT_0117c250; }
 
-bool __cdecl FUN_0053efa0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj,
+bool __cdecl Script_GetGameSettingFunction(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj,
     TESObjectREFR* containingObj, Script* scriptObj, ScriptEventList* eventList, double* result,
     unsigned int* opcodeOffsetPtr)
 {
     char settingName[512];
     *result = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, settingName))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, settingName))
         return false;
     Setting* found = Lookup(settingName);
     if (found) {
@@ -46773,7 +46804,7 @@ bool __cdecl FUN_0053efa0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
         case 5:
             *result = found->value.f;
             if (IsConsoleMode())
-                FUN_006195d0("GameSetting %s >> %.2f", found->GetName(), *found->FUN_00401eb0());
+                FUN_006195d0("GameSetting %s >> %.2f", found->GetName(), *found->CombatController_SetActualMoveMode());
             break;
         case 6:
             if (IsConsoleMode())
@@ -46795,9 +46826,9 @@ bool __cdecl FUN_0053efa0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 // @f3 0x00531040
 namespace Command193{
 extern __declspec(thread) bool DAT_0117c250;
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,...);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,...);
 
-struct Context193{unsigned int unk00,unk04,unk08,unk0c;void* active;unsigned int unk14;int first,second;void Update(int,int);void FUN_0057acd0(bool);void FUN_0057dd70(int,bool);void Apply(int&,int&);};
+struct Context193{unsigned int unk00,unk04,unk08,unk0c;void* active;unsigned int unk14;int first,second;void Update(int,int);void Sky_SetAcceleration(bool);void FUN_0057dd70(int,bool);void Apply(int&,int&);};
 Context193* __cdecl Sky_GetInstance();
 struct Player193{unsigned int unk000;
 unsigned int unk004;
@@ -47236,10 +47267,10 @@ extern Player193* DAT_0107a104;
 inline void Context193::Update(int value,int useSecond){if(useSecond)second=value;else{first=value;DAT_0107a104->value=0;}}
 // pdb: Script::SetActiveWeather | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00531040(void* param,void* data,void* actor,void* container,void* script,void* events,double*,void* offset){
- int first=0,second=0;if(!FUN_00517950(param,data,offset,actor,container,script,events,&first,&second))return false;
+bool __cdecl Script_SetActiveWeather(void* param,void* data,void* actor,void* container,void* script,void* events,double*,void* offset){
+ int first=0,second=0;if(!Script_ParseParameters(param,data,offset,actor,container,script,events,&first,&second))return false;
  Context193* c=Sky_GetInstance();
- if(c->active){c->Update(first,second);if(!DAT_0117c250)c->FUN_0057acd0(true);}
+ if(c->active){c->Update(first,second);if(!DAT_0117c250)c->Sky_SetAcceleration(true);}
  else c->FUN_0057dd70(first,second!=0);
  return true;
 }
@@ -47255,7 +47286,7 @@ struct GrassVec { float x, y, z; };
 extern GrassVec DAT_0108ec68;
 struct GrassTarget { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; GrassVec position; };
 struct GrassManager { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; GrassTarget* target; };
-void __cdecl FUN_004fdb90(GrassVec, GrassVec, float);
+void __cdecl TESTerrainLODManager_UpdateGrass(GrassVec, GrassVec, float);
 
 // pdb: Script::ToggleGrassFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool Script_ToggleGrassFunction() {
@@ -47270,7 +47301,7 @@ bool Script_ToggleGrassFunction() {
             TallGrassShaderProperty::ClearCaches();
         } else {
             GrassTarget* t = ((GrassManager*)DAT_0107a224)->target;
-            if (t) FUN_004fdb90(t->position, DAT_0108ec68, 0.0f);
+            if (t) TESTerrainLODManager_UpdateGrass(t->position, DAT_0108ec68, 0.0f);
         }
         FUN_006195d0(DAT_00dd7728, !enabled ? DAT_00dd5f88 : DAT_00dd5f7c);
     }
@@ -47292,63 +47323,63 @@ namespace f3m_0053f850 {
 namespace z53f850 {
 
 struct Obj; struct Body; struct Cell; struct Process; struct Attach; struct Controller;
-struct Heap {void FUN_0086ba60(void*); void* FUN_0086b930(unsigned);}; extern Heap DAT_01090a78;
-struct Text {char* data; unsigned short len,capacity; Text():data(0),len(0),capacity(0){} Text(const char* p):data(0),len(0),capacity(0){FUN_004019c0(p,0);} Text(const Text& p); ~Text(); bool FUN_004019c0(const char*,unsigned); void FUN_004029b0(const Text*); Text& FUN_00402540(const char*);};
-void FUN_0061ce40(Text); void FUN_006195d0(const char*,...);
-struct InlineText {char* data; unsigned short len,capacity; InlineText():data(0),len(0),capacity(0){} InlineText(const char* p):data(0),len(0),capacity(0){FUN_004019c0(p,0);} InlineText(const InlineText& p){FUN_004029b0(&p);} ~InlineText(){if(data)DAT_01090a78.FUN_0086ba60(data);} bool FUN_004019c0(const char*,unsigned); void FUN_004029b0(const InlineText*); InlineText& FUN_00402540(const char*);};
-bool Text::FUN_004019c0(const char* text,unsigned reserve) {
+struct Heap {void MemoryManager_Deallocate(void*); void* MemoryManager_Allocate(unsigned);}; extern Heap DAT_01090a78;
+struct Text {char* data; unsigned short len,capacity; Text():data(0),len(0),capacity(0){} Text(const char* p):data(0),len(0),capacity(0){BSStringT_Set(p,0);} Text(const Text& p); ~Text(); bool BSStringT_Set(const char*,unsigned); void BSTCaseInsensitiveStringMap_KeyToHashIndex(const Text*); Text& BSStringT_OperatorAddAssign(const char*);};
+void Interface_PrintLine(Text); void FUN_006195d0(const char*,...);
+struct InlineText {char* data; unsigned short len,capacity; InlineText():data(0),len(0),capacity(0){} InlineText(const char* p):data(0),len(0),capacity(0){BSStringT_Set(p,0);} InlineText(const InlineText& p){BSTCaseInsensitiveStringMap_KeyToHashIndex(&p);} ~InlineText(){if(data)DAT_01090a78.MemoryManager_Deallocate(data);} bool BSStringT_Set(const char*,unsigned); void BSTCaseInsensitiveStringMap_KeyToHashIndex(const InlineText*); InlineText& BSStringT_OperatorAddAssign(const char*);};
+bool Text::BSStringT_Set(const char* text,unsigned reserve) {
  unsigned length=text?(unsigned)strlen(text):0;
  if(length>reserve)reserve=length;
  if(reserve<=capacity) {
   if(reserve) {if(text)memcpy(data,text,length+1);else data[0]=0;}
-  else {if(data)DAT_01090a78.FUN_0086ba60(data);data=0;capacity=0;}
+  else {if(data)DAT_01090a78.MemoryManager_Deallocate(data);data=0;capacity=0;}
  } else {
-  char* old=data;data=(char*)DAT_01090a78.FUN_0086b930(reserve+1);
+  char* old=data;data=(char*)DAT_01090a78.MemoryManager_Allocate(reserve+1);
   if(text)memcpy(data,text,length+1);else data[0]=0;
-  if(old)DAT_01090a78.FUN_0086ba60(old);
+  if(old)DAT_01090a78.MemoryManager_Deallocate(old);
   capacity=(unsigned short)(reserve>65535?65535:reserve);
  }
  len=(unsigned short)(length>65535?65535:length);return length!=0;
 }
-Text& Text::FUN_00402540(const char* text) {
+Text& Text::BSStringT_OperatorAddAssign(const char* text) {
  if(text) {
   if(data) {
    unsigned n=(unsigned)strlen(text);
    unsigned old=len==65535?(unsigned)strlen(data):len;
    unsigned total=old+n;
-   if(total>capacity)FUN_004019c0(data,total);
+   if(total>capacity)BSStringT_Set(data,total);
    old=len==65535?(unsigned)strlen(data):len;
    memcpy(data+old,text,n+1);
    len=(unsigned short)(total>65535?65535:total);
-  } else FUN_004019c0(text,0);
+  } else BSStringT_Set(text,0);
  }
  return *this;
 }
-bool InlineText::FUN_004019c0(const char* text,unsigned reserve) {
+bool InlineText::BSStringT_Set(const char* text,unsigned reserve) {
  unsigned length=text?(unsigned)strlen(text):0;
  if(length>reserve)reserve=length;
  if(reserve<=capacity) {
   if(reserve) {if(text)memcpy(data,text,length+1);else data[0]=0;}
-  else {if(data)DAT_01090a78.FUN_0086ba60(data);data=0;capacity=0;}
+  else {if(data)DAT_01090a78.MemoryManager_Deallocate(data);data=0;capacity=0;}
  } else {
-  char* old=data;data=(char*)DAT_01090a78.FUN_0086b930(reserve+1);
+  char* old=data;data=(char*)DAT_01090a78.MemoryManager_Allocate(reserve+1);
   if(text)memcpy(data,text,length+1);else data[0]=0;
-  if(old)DAT_01090a78.FUN_0086ba60(old);
+  if(old)DAT_01090a78.MemoryManager_Deallocate(old);
   capacity=(unsigned short)(reserve>65535?65535:reserve);
  }
  len=(unsigned short)(length>65535?65535:length);return length!=0;
 }
-InlineText& InlineText::FUN_00402540(const char* text) {
+InlineText& InlineText::BSStringT_OperatorAddAssign(const char* text) {
  if(text) {
   if(data) {
    unsigned n=(unsigned)strlen(text);
    unsigned old=len==65535?(unsigned)strlen(data):len;
    unsigned total=old+n;
-   if(total>capacity)FUN_004019c0(data,total);
+   if(total>capacity)BSStringT_Set(data,total);
    old=len==65535?(unsigned)strlen(data):len;
    memcpy(data+old,text,n+1);
    len=(unsigned short)(total>65535?65535:total);
-  } else FUN_004019c0(text,0);
+  } else BSStringT_Set(text,0);
  }
  return *this;
 }
@@ -48231,8 +48262,8 @@ unsigned unk108;
 unsigned unk10c;
 struct CellOp* op;
 CellOp* GetOp(){return op;}
-void FUN_00530bd0(); void FUN_005563f0(unsigned*,unsigned*); void FUN_005564a0(Obj*,void*,unsigned,unsigned);};
-struct CellOp {void FUN_00560dd0(Cell*,ResetState*,int,int);};
+void FUN_00530bd0(); void TESNPC_InitHead(unsigned*,unsigned*); void TESNPC_AttachHead(Obj*,void*,unsigned,unsigned);};
+struct CellOp {void TESRace_GetFaceGenData(Cell*,ResetState*,int,int);};
 struct Obj {
 virtual void v000();
 virtual void v004();
@@ -48395,7 +48426,7 @@ unsigned unk05c;
 Controller* controller;
 
 };
-void FUN_008388a0(Attach*,void*); bool FUN_00517950(void*,void*,void*,Obj*,void*,void*,void*,...);
+void FUN_008388a0(Attach*,void*); bool Script_ParseParameters(void*,void*,void*,Obj*,void*,void*,void*,...);
 inline const char* TableEntry(const char* const* table,int index){return table[index];}
 // pdb: Script::ModifyFaceGen | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool Script_ModifyFaceGen(void* params,void* scriptData,Obj* subject,void* containing,void* script,void* locals,void* result,void* offset) {
@@ -48403,7 +48434,7 @@ bool Script_ModifyFaceGen(void* params,void* scriptData,Obj* subject,void* conta
  float weights[17];
  int index=-1;
  int value=0;
- if(!FUN_00517950(params,scriptData,offset,subject,containing,script,locals,kind,&index,&value))return false;
+ if(!Script_ParseParameters(params,scriptData,offset,subject,containing,script,locals,kind,&index,&value))return false;
  if(!kind[0]) {FUN_006195d0(str_00dd982c);return true;}
  if(!subject)return true;
  Body* body=subject->GetBody(0);
@@ -48415,9 +48446,9 @@ bool Script_ModifyFaceGen(void* params,void* scriptData,Obj* subject,void* conta
    for(int i=0;i<15;i++) {
     if(i==14)sprintf_s(line,512,str_00dd9824,i,DAT_00f65a54);
     else sprintf_s(line,512,str_00dd9818,i,TableEntry(DAT_00f65a1c,i));
-    text.FUN_00402540(line);
+    text.BSStringT_OperatorAddAssign(line);
    }
-   FUN_0061ce40(text.data);
+   Interface_PrintLine(text.data);
   } else {float weight=(float)(value/100.0); body->SetValue(index,weight);}
  } else if(!_stricmp(kind,str_00dd9810)) {
 
@@ -48426,9 +48457,9 @@ bool Script_ModifyFaceGen(void* params,void* scriptData,Obj* subject,void* conta
    for(int i=0;i<16;i++) {
     if(i==15)sprintf_s(line,512,str_00dd9824,i,DAT_00f65adc);
     else sprintf_s(line,512,str_00dd9818,i,TableEntry(DAT_00f65aa0,i));
-    text.FUN_00402540(line);
+    text.BSStringT_OperatorAddAssign(line);
    }
-   FUN_0061ce40(text);
+   Interface_PrintLine(text);
   } else {
    memset(weights,0,16*sizeof(float));
    for(int i=0;i<16;i++) {if(i==index)weights[index]=(float)(value/100.0);else weights[i]=body->GetWeight(i);}
@@ -48441,9 +48472,9 @@ bool Script_ModifyFaceGen(void* params,void* scriptData,Obj* subject,void* conta
    for(int i=0;i<17;i++) {
     if(i==16)sprintf_s(line,512,str_00dd9824,i,DAT_00f65a98);
     else sprintf_s(line,512,str_00dd9818,i,TableEntry(DAT_00f65a58,i));
-    text.FUN_00402540(line);
+    text.BSStringT_OperatorAddAssign(line);
    }
-   FUN_0061ce40(text);
+   Interface_PrintLine(text);
   } else {
    DAT_01073a00=0; memset(weights,0,sizeof(weights));
    for(int i=0;i<17;i++) {if(i==index)weights[index]=(float)(value/100.0);else weights[i]=body->FUN_0051df30(i);}
@@ -48465,10 +48496,10 @@ bool Script_ModifyFaceGen(void* params,void* scriptData,Obj* subject,void* conta
     }
     subject->controller->Update();cell->FUN_00530bd0();
     unsigned second=0,first=0;
-    cell->FUN_005563f0(&first,&second);
-    cell->FUN_005564a0(subject,subject->GetData(),first,second);
+    cell->TESNPC_InitHead(&first,&second);
+    cell->TESNPC_AttachHead(subject,subject->GetData(),first,second);
     ResetState state;
-    cell->GetOp()->FUN_00560dd0(cell,&state,0,0);
+    cell->GetOp()->TESRace_GetFaceGenData(cell,&state,0,0);
     Options options; node->FUN_008264c0(&options);
    }
   } } else {Attach* a=subject->GetRight(0); a->owner=subject; a->flagEC=false; a->flagD4=false; a->flagE3=false;}
@@ -48479,9 +48510,10 @@ bool Script_ModifyFaceGen(void* params,void* scriptData,Obj* subject,void* conta
 }   // namespace f3m_0053f850
 
 // @f3 0x0053e880
+// name: inferred, medium confidence (two separate readings agree): Script::SetINISettingFunction
 #include <stdlib.h>
 namespace f3m_0053e880 {
-bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, ...);
+bool __cdecl Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, ...);
 void __cdecl FUN_006195d0(const char* fmt, ...);
 struct Setting {
     int unk00;
@@ -48489,15 +48521,15 @@ struct Setting {
     const char* name;
     bool* FUN_00405070();
     int* FUN_004241e0();
-    float* FUN_00401eb0();
-    void FUN_00a9da90(const char* text);
+    float* CombatController_SetActualMoveMode();
+    void Setting_OperatorAssign(const char* text);
 };
-int __cdecl FUN_00a9d930(const char* name);
+int __cdecl Setting_GetType(const char* name);
 struct Collection {
     void FUN_005309c0(const char* name, Setting** out);
 };
 Collection* __cdecl FUN_004302c0();
-Collection* __cdecl FUN_00491390();
+Collection* __cdecl INIPrefSettingCollection_QInstance();
 struct Tls53e { int unk[0x94]; unsigned char console; };
 extern __declspec(thread) Tls53e tls_53e880;
 __forceinline bool IsConsoleOutput()
@@ -48505,12 +48537,12 @@ __forceinline bool IsConsoleOutput()
     return tls_53e880.console != 0;
 }
 
-bool __cdecl FUN_0053e880(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* scriptObj,
+bool __cdecl Script_SetINISettingFunction(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* scriptObj,
                           void* eventList, void* result, unsigned int* opcodeOffsetPtr)
 {
     char name[0x200];
     char text[0x200];
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, name, text))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, name, text))
         return false;
     union { Setting* out; float f; } tmp;
     Collection* ini = FUN_004302c0();
@@ -48518,13 +48550,13 @@ bool __cdecl FUN_0053e880(void* paramInfo, void* scriptData, void* thisObj, void
     ini->FUN_005309c0(name, &tmp.out);
     Setting* setting = tmp.out;
     if (!setting) {
-        Collection* prefs = FUN_00491390();
+        Collection* prefs = INIPrefSettingCollection_QInstance();
         tmp.out = 0;
         prefs->FUN_005309c0(name, &tmp.out);
         setting = tmp.out;
     }
     if (setting) {
-    switch (FUN_00a9d930(setting->name)) {
+    switch (Setting_GetType(setting->name)) {
     case 0:
         setting->value.i = atoi(text);
         if (IsConsoleOutput())
@@ -48539,11 +48571,11 @@ bool __cdecl FUN_0053e880(void* paramInfo, void* scriptData, void* thisObj, void
         tmp.f = (float)atof(text);
         setting->value.f = tmp.f;
         if (IsConsoleOutput())
-            FUN_006195d0("INISetting %s >> %.2f", name, *setting->FUN_00401eb0());
+            FUN_006195d0("INISetting %s >> %.2f", name, *setting->CombatController_SetActualMoveMode());
         break;
     }
     case 6:
-        setting->FUN_00a9da90(text);
+        setting->Setting_OperatorAssign(text);
         if (IsConsoleOutput())
             FUN_006195d0("INISetting %s >> '%s'", name, *(char**)setting->FUN_004241e0());
         break;
@@ -48803,6 +48835,7 @@ bool FUN_00522c30(int unk04, int unk08, FUN_00522c30_Obj* p)
 }   // namespace f3m_00522c30
 
 // @f3 0x00530c50
+// name: medium confidence, the symbol link and a separate reading agree
 extern const char DAT_00dd76c8[];
 namespace f3m_00530c50 {
 struct Form530;
@@ -48815,8 +48848,8 @@ struct Collection530 {
     void FUN_00453510();
     Collection530() { FUN_00452710(); }
     ~Collection530() { FUN_00453510(); }
-    void FUN_00452d70(Form530*, int, int);
-    void FUN_00453150(Actor530*, bool);
+    void TESContainer_AddObject(Form530*, int, int);
+    void TESContainer_AddContainerToReference(Actor530*, bool);
 };
 struct FormComponent530 {
     void FUN_00559740(Actor530*, void*);
@@ -48830,7 +48863,7 @@ struct Actor530 {
     int unk14;
     int unk18;
     FormComponent530* base;
-    void* FUN_004ec070(int);
+    void* TESObjectREFR_GetCalcLevel(int);
     bool IsActor() {
         typedef bool(__thiscall* F)(Actor530*);
         return ((F)table[0x100 / 4])(this);
@@ -48849,7 +48882,7 @@ struct Node530 {
     Node530* next;
 };
 struct Component530 {
-    void FUN_00456ba0(void*, int, Collection530*, int);
+    void TESLeveledList_CalculateCurrentFormList(void*, int, Collection530*, int);
 };
 enum FormType530 {
     TypeList530 = 0x55,
@@ -48885,7 +48918,7 @@ void FUN_00887da0(const char*, const char*);
 
 // pdb: Script::AddItemFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00530c50(
+bool __cdecl Script_AddItemFunction(
     void* params,
     void* data,
     Actor530* actor,
@@ -48898,21 +48931,21 @@ bool __cdecl FUN_00530c50(
     Form530* form = 0;
     int value = 0;
     int flag = 0;
-    if (!FUN_00517950(params, data, offset, actor, containing, script, events, &form, &value, &flag))
+    if (!Script_ParseParameters(params, data, offset, actor, containing, script, events, &form, &value, &flag))
         return false;
     if (actor) {
-        void* context = actor->FUN_004ec070(0);
+        void* context = actor->TESObjectREFR_GetCalcLevel(0);
         Collection530 collection;
 
         bool ok = true;
         int t = form->type;
         if (t != TypeSpecial530 && t != TypeList530) {
             if (form->Eligible() && form && value)
-                collection.FUN_00452d70(form, value, 0);
+                collection.TESContainer_AddObject(form, value, 0);
             else
                 ok = false;
         } else if (t == TypeSpecial530) {
-            form->component.FUN_00456ba0(context, value, &collection, 0);
+            form->component.TESLeveledList_CalculateCurrentFormList(context, value, &collection, 0);
         } else if (!value) {
             ok = false;
         } else {
@@ -48924,14 +48957,14 @@ bool __cdecl FUN_00530c50(
                     Form530* item = node->value;
                     node = node->next;
                     if (item->Eligible())
-                        collection.FUN_00452d70(item, value, 0);
+                        collection.TESContainer_AddObject(item, value, 0);
                 } while (node);
             }
         }
         if (!ok)
             FUN_00887da0(DAT_00dd76c8, script->Name());
 
-        collection.FUN_00453150(actor, flag == 1);
+        collection.TESContainer_AddContainerToReference(actor, flag == 1);
         if (actor->IsActor() && (void*)actor != (void*)DAT_0107a104 && actor->CanUpdate()) {
             FormComponent530* base = actor->base;
             base->FUN_00559740(actor, actor->Extra(true));
@@ -49052,7 +49085,7 @@ extern const char DAT_00dd8ddc[];
 extern const char DAT_00dd8dc8[];
 extern char DAT_00f46078;
 extern char DAT_00f46134;
-void* __cdecl FUN_00c0050a(void* object, int zero, char* from, char* to, int isReference);
+void* __cdecl __RTDynamicCast_2(void* object, int zero, char* from, char* to, int isReference);
 
 
 __forceinline const char* GetNameZ(FormZ* form)
@@ -49069,7 +49102,7 @@ __forceinline const char* GetFullNameZ(FormZ* form)
         if ((text ? strlen(text) : 0) != 0)
             return form->GetNameZ();
     }
-    ::TESFullName* fullName = (::TESFullName*)FUN_00c0050a(form, 0, &DAT_00f46078, &DAT_00f46134, 0);
+    ::TESFullName* fullName = (::TESFullName*)__RTDynamicCast_2(form, 0, &DAT_00f46078, &DAT_00f46134, 0);
     const char* name = fullName ? fullName->name : 0;
     return name ? name : DAT_00db3438;
 }
@@ -49094,7 +49127,7 @@ struct ExtraZ {
 ExtraZ* __cdecl FUN_00449ee0(FormZ* form);
 
 struct HeapZ {
-    void FUN_0086ba60(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 
 
@@ -49104,9 +49137,9 @@ struct InvEntryZ {
     FormZ* item;
     ~InvEntryZ();
     bool ItemChange_GetWorn(int a);
-    float FUN_0047cf30(int a);
-    int FUN_007270f0();
-    static void operator delete(void* p) { ((HeapZ*)&DAT_01090a78)->FUN_0086ba60(p); }
+    float ItemChange_GetItemHealth(int a);
+    int BaseProcess_GetCurrentPackage();
+    static void operator delete(void* p) { ((HeapZ*)&DAT_01090a78)->MemoryManager_Deallocate(p); }
 };
 
 class ActorZ;
@@ -49115,7 +49148,7 @@ class RefZ : public FormZ {
 public:
     int TESObjectREFR_GetInventoryCount(int a, int b);
     InvEntryZ* TESObjectREFR_GetInventoryItem(int index, int b);
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
 };
 
 class ActorZ : public RefZ {
@@ -49132,7 +49165,7 @@ bool __cdecl Script_ShowInventoryFunction(void* paramInfo, void* scriptData, Ref
         actor = (ActorZ*)thisObj;
     int count = thisObj->TESObjectREFR_GetInventoryCount(0, 1);
     if (count > 0) {
-        const char* refName = thisObj->TESForm_GetFormEditorIDLength() ? thisObj->GetNameZ() : thisObj->FUN_004e9a10();
+        const char* refName = thisObj->TESForm_GetFormEditorIDLength() ? thisObj->GetNameZ() : thisObj->TESObjectREFR_GetFullName();
         FUN_006195d0(DAT_00dd8e60, refName, thisObj->refID, count);
         unsigned int i = 0;
         if ((unsigned int)count > 0) {
@@ -49147,8 +49180,8 @@ bool __cdecl Script_ShowInventoryFunction(void* paramInfo, void* scriptData, Ref
                     const char* worn = entry->ItemChange_GetWorn(0) ? DAT_00dd8e58 : DAT_00db3438;
                     const char* name = GetNameZ(item);
                     unsigned int refID = item->refID;
-                    FUN_006195d0(DAT_00dd8df0, entry->FUN_007270f0(), name, refID,
-                                 entry->FUN_0047cf30(0), entry->FUN_0047cf30(1), worn);
+                    FUN_006195d0(DAT_00dd8df0, entry->BaseProcess_GetCurrentPackage(), name, refID,
+                                 entry->ItemChange_GetItemHealth(0), entry->ItemChange_GetItemHealth(1), worn);
                     break;
                 }
                 case 0x28: {
@@ -49156,13 +49189,13 @@ bool __cdecl Script_ShowInventoryFunction(void* paramInfo, void* scriptData, Ref
                     const char* worn = entry->ItemChange_GetWorn(0) ? DAT_00dd8e58 : DAT_00db3438;
                     const char* name = GetNameZ(item);
                     unsigned int refID = item->refID;
-                    FUN_006195d0(DAT_00dd8e10, entry->FUN_007270f0(), name, refID,
-                                 entry->FUN_0047cf30(0), entry->FUN_0047cf30(1), worn, cannot);
+                    FUN_006195d0(DAT_00dd8e10, entry->BaseProcess_GetCurrentPackage(), name, refID,
+                                 entry->ItemChange_GetItemHealth(0), entry->ItemChange_GetItemHealth(1), worn, cannot);
                     break;
                 }
                 default: {
                     const char* worn = entry->ItemChange_GetWorn(0) ? DAT_00dd8e58 : DAT_00db3438;
-                    FUN_006195d0(DAT_00dd8e44, entry->FUN_007270f0(), GetNameZ(item), item->refID, worn);
+                    FUN_006195d0(DAT_00dd8e44, entry->BaseProcess_GetCurrentPackage(), GetNameZ(item), item->refID, worn);
                     break;
                 }
                 }
@@ -49190,6 +49223,7 @@ bool __cdecl Script_ShowInventoryFunction(void* paramInfo, void* scriptData, Ref
 }
 
 // @f3 0x00534660
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00534660 {
 
 struct Topic;
@@ -49203,7 +49237,7 @@ struct SoundHandle {
     unsigned key;
     bool enabled;
     unsigned state;
-    void FUN_00bd0510(Completion, unsigned);
+    void BSSoundHandle_SetCompletionCallback(Completion, unsigned);
 };
 
 struct Process {
@@ -49794,23 +49828,23 @@ struct Ref {
     unsigned unk0f0, unk0f4, unk0f8;
     int mode;
     void FUN_004e9050(Topic*);
-    void FUN_004e9020(unsigned);
+    void TESObjectREFR_SetSayToTopicInfo(unsigned);
 };
 
 struct Actor : Ref {
     void* FUN_007650b0();
-    bool FUN_006f4a10();
-    bool FUN_0076c8e0();
+    bool Actor_GetEssential();
+    bool PlayerCharacter_IsSleepingorResting();
     void MobileObject_StopCurrentDialogue();
 };
 
 struct DialogueResponse {
     unsigned unk00, unk04, unk08;
     unsigned info;
-    void FUN_006c65c0();
-    void FUN_006c6fc0();
+    void DialogueItem_FirstResponse();
+    void DialogueItem_GetCurrentResponse();
     void FUN_006c6ee0(bool);
-    void FUN_006c7860();
+    void DialogueItem_Destructor();
 };
 
 struct Topic {
@@ -49818,19 +49852,19 @@ struct Topic {
 };
 
 struct Heap {
-    void FUN_0086ba60(void*);
+    void MemoryManager_Deallocate(void*);
 };
 
 extern Heap DAT_01090a78;
 extern Actor* DAT_0107a104;
 extern int DAT_00f5e380;
 
-bool __cdecl FUN_00517950(void*, const char*, unsigned*, Ref*, Ref*, void*, void*, ...);
+bool __cdecl Script_ParseParameters(void*, const char*, unsigned*, Ref*, Ref*, void*, void*, ...);
 void __cdecl Script_SetActionFlag(Topic*, void*, unsigned);
 
 // pdb: Script::SayToFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00534660(void* parameters, const char* scriptData, Actor* subject, Ref* containing,
+bool __cdecl Script_SayToFunction(void* parameters, const char* scriptData, Actor* subject, Ref* containing,
                           void* script, void* locals, double* result, unsigned* opcodeOffset)
 {
     *result = 0.0;
@@ -49839,7 +49873,7 @@ bool __cdecl FUN_00534660(void* parameters, const char* scriptData, Actor* subje
     int option1 = 0;
     int option2 = 0;
     bool firstFlag = false;
-    if (!FUN_00517950(parameters, scriptData, opcodeOffset, subject, containing, script, locals,
+    if (!Script_ParseParameters(parameters, scriptData, opcodeOffset, subject, containing, script, locals,
                       &target, &topic, &option1, &option2))
         return false;
 
@@ -49863,20 +49897,20 @@ bool __cdecl FUN_00534660(void* parameters, const char* scriptData, Actor* subje
                 subject->process->ClearDialogueValue(0);
                 subject->process->SetDialogueValue(target);
             }
-            if (!DAT_0107a104->FUN_0076c8e0() && !subject->process->dialogueState &&
-                (!subject->FUN_006f4a10() || subject->mode != 6)) {
+            if (!DAT_0107a104->PlayerCharacter_IsSleepingorResting() && !subject->process->dialogueState &&
+                (!subject->Actor_GetEssential() || subject->mode != 6)) {
                 subject->lastSpeaker = target;
                 subject->process->SpeakThroughProcess(subject, topic, firstFlag, 0, true, true);
             } else {
                 DialogueResponse* response = topic->TESTopic_CreateDialogueItem(subject, target, false, false, true);
                 if (response) {
-                    response->FUN_006c65c0();
-                    response->FUN_006c6fc0();
+                    response->DialogueItem_FirstResponse();
+                    response->DialogueItem_GetCurrentResponse();
                     response->FUN_006c6ee0(false);
                     response->FUN_006c6ee0(true);
                     Script_SetActionFlag(topic, &subject->unk040, 0x40000);
-                    response->FUN_006c7860();
-                    DAT_01090a78.FUN_0086ba60(response);
+                    response->DialogueItem_Destructor();
+                    DAT_01090a78.MemoryManager_Deallocate(response);
                 }
             }
         }
@@ -49885,9 +49919,9 @@ bool __cdecl FUN_00534660(void* parameters, const char* scriptData, Actor* subje
             subject->FUN_004e9050(topic);
             DialogueResponse* response = topic->TESTopic_CreateDialogueItem(subject, 0, false, false, false);
             if (response)
-                subject->FUN_004e9020(response->info);
+                subject->TESObjectREFR_SetSayToTopicInfo(response->info);
             SoundHandle sound = subject->StartSpeech(topic, target, false, false, false, false);
-            sound.FUN_00bd0510(FUN_004e8eb0, subject->formId);
+            sound.BSSoundHandle_SetCompletionCallback(FUN_004e8eb0, subject->formId);
         }
     }
 
@@ -50043,7 +50077,7 @@ struct StrWork {
     unsigned short sMaxLen;
     StrWork():pString(0),sLen(0),sMaxLen(0){}
     ~StrWork();
-    __declspec(noalias) StrWork& FUN_00402540(const char* text);
+    __declspec(noalias) StrWork& BSStringT_OperatorAddAssign(const char* text);
     operator const char*(){return pString;}
 };
 void* __cdecl FUN_0089e810(unsigned);
@@ -50052,12 +50086,12 @@ struct MapStorage {void* vtable;unsigned size;void* slots;unsigned count;
 };
 struct FUN_00470420 {unsigned unused;MapStorage map;FUN_00470420(){} ~FUN_00470420();
 void FUN_004704a0(int,char);void BGSTextureUseMap_CollectTextureUseDataForLoadedArea(int);bool BGSTextureUseMap_WriteToFile(char*);unsigned FUN_0046ff60();};
-struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap{void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 }
-inline void __cdecl operator delete[](void* p){Task2019::DAT_01090a78.FUN_0086ba60(p);}
+inline void __cdecl operator delete[](void* p){Task2019::DAT_01090a78.MemoryManager_Deallocate(p);}
 namespace Task2019 {
-inline StrWork::~StrWork(){if (pString) DAT_01090a78.FUN_0086ba60(pString);}
-bool __cdecl FUN_00517950(const ScriptParameter* p0, const char* p1, unsigned int& offset, RefVirt* ref, TESObjectREFR* cont, Script* script, ScriptLocals* locals, char* buf);
+inline StrWork::~StrWork(){if (pString) DAT_01090a78.MemoryManager_Deallocate(pString);}
+bool __cdecl Script_ParseParameters(const ScriptParameter* p0, const char* p1, unsigned int& offset, RefVirt* ref, TESObjectREFR* cont, Script* script, ScriptLocals* locals, char* buf);
 // @fnv 0x005b6800
 // pdb: Script::OutputTextureUseMap | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool __cdecl Script_OutputTextureUseMap(const ScriptParameter* apParameters, const char* apCompiledParams, RefVirt* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, double& afReturnValue, unsigned int& auiOffset)
@@ -50066,7 +50100,7 @@ bool __cdecl Script_OutputTextureUseMap(const ScriptParameter* apParameters, con
     buf[0] = 0;
     memset(buf + 1, 0, 0x1ff);
     FUN_00c007fc(buf, 0x200, DAT_00dd95b0);
-    if (!FUN_00517950(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, buf))
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, buf))
         FUN_00c007fc(buf, 0x200, DAT_00dd95b0);
     FUN_00470420 coll;
     if (apRefObject && apRefObject->GetUse())
@@ -50089,7 +50123,7 @@ bool __cdecl Script_OutputTextureUseMap(const ScriptParameter* apParameters, con
         } else {
             str3.FUN_00403a00( DAT_00dd9560, totalSize);
         }
-    str3.FUN_00402540(DAT_00dd954c);
+    str3.BSStringT_OperatorAddAssign(DAT_00dd954c);
     FUN_006195d0(str3.pString);
     }
     return true;
@@ -50107,7 +50141,7 @@ extern char DAT_00dd6fd4;
 
 struct RefObjC {
     void** vtable;
-    char const* FUN_004e9a10();
+    char const* TESObjectREFR_GetFullName();
 };
 
 struct TlsBlockC {
@@ -50123,10 +50157,10 @@ typedef void (__thiscall *ReleaseC)(void* self, int mode);
 
 // pdb: Script::DeleteReference | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052c000(int first, int second, RefObjC* reference) {
+bool __cdecl Script_DeleteReference(int first, int second, RefObjC* reference) {
     if (tlsBlockC.flushEnabled != 0) {
         if (reference != 0) {
-            FUN_006195d0(&DAT_00dd6fd4, reference->FUN_004e9a10());
+            FUN_006195d0(&DAT_00dd6fd4, reference->TESObjectREFR_GetFullName());
         } else {
             FUN_006195d0(&DAT_00dd6fbc);
             return true;
@@ -50151,30 +50185,30 @@ namespace f3m_00521550 {
 namespace f3m_00521550 {
 
 struct ManagerC52 {
-    void FUN_006a02b0(char const* name, int flag);
+    void DebugTextManager_SetScreenDebugPage(char const* name, int flag);
 };
 
 extern unsigned char DAT_0107484c;
 extern ManagerC52* DAT_01077ae0;
 extern char DAT_00dd63a0;
 
-bool __cdecl FUN_00619310();
-void __cdecl FUN_0061aed0();
+bool __cdecl Interface_IsDebugTextVisible();
+void __cdecl Interface_ToggleDebugTextVisible();
 void __cdecl FUN_006a0440();
 
 // pdb: Script::TogglePathingInfoFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00521550() {
+bool __cdecl Script_TogglePathingInfoFunction() {
     if (DAT_0107484c == 0) {
         DAT_0107484c = 1;
 
-        if (!FUN_00619310())
-            FUN_0061aed0();
+        if (!Interface_IsDebugTextVisible())
+            Interface_ToggleDebugTextVisible();
 
         if (DAT_01077ae0 == 0)
             FUN_006a0440();
 
-        DAT_01077ae0->FUN_006a02b0(&DAT_00dd63a0, 0);
+        DAT_01077ae0->DebugTextManager_SetScreenDebugPage(&DAT_00dd63a0, 0);
         return true;
     }
 
@@ -50214,7 +50248,7 @@ void __cdecl FUN_006195d0(char const* format, ...);
 
 // pdb: Script::ToggleVATSLight | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00537dc0() {
+bool __cdecl Script_ToggleVATSLight() {
     if (DAT_0108d0cc != 0) {
         if ((DAT_0108d0cc->flags->flags30 & 1UL) != 0) {
             FUN_006195d0(&DAT_00dd8eb4);
@@ -50310,8 +50344,8 @@ struct Ref52 {
     virtual void s204(); virtual void s205(); virtual void s206(); virtual void s207();
     virtual void s208(); virtual void s209(); virtual void s210(); virtual void s211();
     virtual void s212(); virtual void s213(); virtual void s214(); virtual bool s215();
-    void FUN_00729880();
-    const char* FUN_004e9a10();
+    void Character_Reset3D();
+    const char* TESObjectREFR_GetFullName();
     int Actor_GetSex();
     unsigned GetID() const { return refID; }
     unsigned unk04;
@@ -50326,7 +50360,7 @@ struct Ref52 {
 struct Flags52 {
     unsigned unk00;
     unsigned bits;
-    void FUN_0044f750(unsigned mask, bool value, bool update);
+    void TESActorBaseData_SetFlagBit(unsigned mask, bool value, bool update);
 };
 
 struct Form52 {
@@ -50354,8 +50388,8 @@ struct Buf52 {
     unsigned size;
     unsigned capacity;
     Buf52() : vtable(DAT_00dd900c), data(0), size(0), capacity(0) {}
-    void FUN_0053a140();
-    ~Buf52() { FUN_0053a140(); }
+    void BSSimpleArray_Destructor();
+    ~Buf52() { BSSimpleArray_Destructor(); }
 };
 
 struct QStr52 {
@@ -50367,22 +50401,22 @@ struct QStr52 {
     ~QStr52() { FUN_00401b10(); }
 };
 
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr,
     Ref52* thisObj, void* containingObj, void* scriptObj, void* eventList, int* value,
     Form52** targetForm);
-void __cdecl FUN_005595d0(unsigned race, int sex, Buf52* list);
+void __cdecl TESNPC_FillCharGenPresetList(unsigned race, int sex, Buf52* list);
 void __cdecl FUN_00403a00(QStr52* str, const char* format, ...);
 void __cdecl FUN_006195d0(const char* msg);
 
 // pdb: Script::SexChange | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0053cae0(void* paramInfo, void* scriptData, Ref52* thisObj,
+bool __cdecl Script_SexChange(void* paramInfo, void* scriptData, Ref52* thisObj,
     void* containingObj, void* scriptObj, void* eventList, void* result,
     unsigned int* opcodeOffsetPtr)
 {
     int value = -1;
     Form52* targetForm = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj,
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj,
             scriptObj, eventList, &value, &targetForm))
         return false;
     Ref52* ref = DAT_0107a104;
@@ -50407,19 +50441,19 @@ bool __cdecl FUN_0053cae0(void* paramInfo, void* scriptData, Ref52* thisObj,
     }
     sex = 1;
 nosex:
-    form->flags.FUN_0044f750(1, sex == 1, true);
+    form->flags.TESActorBaseData_SetFlagBit(1, sex == 1, true);
     if (ref->s215() && targetForm) {
         Buf52 buf;
         // Fake match: the volatile read below only forces this value into a stack slot that
         // overlaps the string local; without it the value is spilled to a slot of its own.
         unsigned race = form->unk110;
-        FUN_005595d0(*(volatile unsigned*)&race, form->FUN_0054a930(), &buf);
+        TESNPC_FillCharGenPresetList(*(volatile unsigned*)&race, form->FUN_0054a930(), &buf);
         form->TESNPC_CopyHeadData(buf.data[0]);
     }
-    ref->FUN_00729880();
+    ref->Character_Reset3D();
     if (g_tlsFlag53cae0[0x250] != 0) {
         QStr52 str;
-        FUN_00403a00(&str, DAT_00dd93c8, ref->FUN_004e9a10(), ref->GetID(), DAT_00f5cab8[sex]);
+        FUN_00403a00(&str, DAT_00dd93c8, ref->TESObjectREFR_GetFullName(), ref->GetID(), DAT_00f5cab8[sex]);
         FUN_006195d0(str.pString);
     }
     return true;
@@ -50427,10 +50461,11 @@ nosex:
 }
 
 // @f3 0x00537e30
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00537e30 {
 
 struct Entry {
-    void FUN_00565d30();
+    void TESTopicInfo_ResetSaidOnceFlags();
 };
 
 struct InnerItem {
@@ -50485,27 +50520,27 @@ struct Manager {
 };
 
 struct Player {
-    void FUN_0076d210();
+    void PlayerCharacter_ResetPlayerGreetFlag();
 };
 
 extern Manager DAT_0107c0a0;
 extern Player* DAT_0107a104;
 extern DataHandler* DAT_0106cdcc;
 
-void __cdecl FUN_00563cf0(int a, int b);
-void __cdecl FUN_0063d430();
+void __cdecl TESTopic_GetTopic(int a, int b);
+void __cdecl DialogMenu_DebugResetSaidOnceFlags();
 
 // pdb: Script::ResetDialogueFlags | TESScriptFunctions.obj | fnv360_0822_retail, uvref, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00537e30()
+bool __cdecl Script_ResetDialogueFlags()
 {
     Pair pair;
     pair.b = 0;
     pair.a = 0xdd74d4;
     DAT_0107c0a0.FUN_0078c060(&pair);
-    DAT_0107a104->FUN_0076d210();
-    FUN_00563cf0(6, 0xc);
-    FUN_00563cf0(1, 0);
+    DAT_0107a104->PlayerCharacter_ResetPlayerGreetFlag();
+    TESTopic_GetTopic(6, 0xc);
+    TESTopic_GetTopic(1, 0);
     for (OuterNode* outer = &DAT_0106cdcc->listCC; outer; outer = outer->next) {
         OuterItem* item = outer->item;
         if (item) {
@@ -50516,13 +50551,13 @@ bool __cdecl FUN_00537e30()
                     for (unsigned int i = 0; i < count; ++i) {
                         Entry* entry = sub->entries08[i];
                         if (entry)
-                            entry->FUN_00565d30();
+                            entry->TESTopicInfo_ResetSaidOnceFlags();
                     }
                 }
             }
         }
     }
-    FUN_0063d430();
+    DialogMenu_DebugResetSaidOnceFlags();
     return true;
 }
 
@@ -50532,22 +50567,22 @@ bool __cdecl FUN_00537e30()
 namespace f3m_0052ca30 {
 
 struct Player {
-    void FUN_00780f40(void* arg, bool console);
+    void PlayerCharacter_AddNote(void* arg, bool console);
 };
 
 extern Player* DAT_0107a104;
 extern __declspec(thread) bool DAT_0117c250;
 
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, void* opcodeOffsetPtr, void* thisObj, void* containingObj, void* scriptObj, void* eventList, ...);
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, void* opcodeOffsetPtr, void* thisObj, void* containingObj, void* scriptObj, void* eventList, ...);
 
 // pdb: Script::AddNoteFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(objrun_open), high
 bool __cdecl Script_AddNoteFunction(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* scriptObj, void* eventList, double* result, void* opcodeOffsetPtr)
 {
     void* val = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &val))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &val))
         return false;
     if (val)
-        DAT_0107a104->FUN_00780f40(val, DAT_0117c250);
+        DAT_0107a104->PlayerCharacter_AddNote(val, DAT_0117c250);
     return true;
 }
 
@@ -50559,7 +50594,7 @@ namespace f3m_0052a6b0 {
 
 struct Target {
     void TESNPC_SetClass(int val);
-    void FUN_00554dc0(int val);
+    void TESNPC_InitValues(int val);
 };
 
 struct Ref {
@@ -50568,24 +50603,24 @@ struct Ref {
     void* unk1c;
 };
 
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, void* opcodeOffsetPtr, void* thisObj, void* containingObj, void* scriptObj, void* eventList, ...);
-void* __cdecl FUN_00c0050a(void* ptr, int offset, int fromType, int toType, int isRef);
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, void* opcodeOffsetPtr, void* thisObj, void* containingObj, void* scriptObj, void* eventList, ...);
+void* __cdecl __RTDynamicCast_2(void* ptr, int offset, int fromType, int toType, int isRef);
 
 // pdb: Script::SetClassFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0052a6b0(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* scriptObj, void* eventList, double* result, void* opcodeOffsetPtr)
+bool __cdecl Script_SetClassFunction(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* scriptObj, void* eventList, double* result, void* opcodeOffsetPtr)
 {
     int val = 0;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &val))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &val))
         return false;
     if (thisObj) {
-        Ref* ref = (Ref*)FUN_00c0050a(thisObj, 0, 0xf47aa8, 0xf47ac4, 0);
+        Ref* ref = (Ref*)__RTDynamicCast_2(thisObj, 0, 0xf47aa8, 0xf47ac4, 0);
         if (ref && val) {
             ref = (Ref*)ref->unk1c;
-            Target* target = (Target*)FUN_00c0050a(ref, 0, 0xf460fc, 0xf46b24, 0);
+            Target* target = (Target*)__RTDynamicCast_2(ref, 0, 0xf460fc, 0xf46b24, 0);
             if (target) {
                 target->TESNPC_SetClass(val);
-                target->FUN_00554dc0(0);
+                target->TESNPC_InitValues(0);
             }
         }
     }
@@ -50603,14 +50638,14 @@ struct Script {
     bool FUN_00518430(int arg, int flags);
 };
 
-bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, ...);
+bool __cdecl Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, ...);
 
 // pdb: Script::OnSayToDoneFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun + skyrim(objrun), high
 bool __cdecl Script_OnSayToDoneFunction(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* scriptObj,
                           Script* eventList, double* result, unsigned int* opcodeOffsetPtr)
 {
     int arg = 0;
-    FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &arg);
+    Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &arg);
     *result = 0.0;
     if (thisObj && eventList) {
         if (eventList->FUN_00518430(arg, 0x40000))
@@ -50629,17 +50664,17 @@ struct Actor52a780 {
     void FUN_006f4d30();
 };
 extern int DAT_00f47aa8, DAT_00f47ac4;
-bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, int*);
-Actor52a780* __cdecl FUN_00c0050a(void*, int, void*, void*, int);
+bool __cdecl Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, int*);
+Actor52a780* __cdecl __RTDynamicCast_2(void*, int, void*, void*, int);
 }
 
 // pdb: Script::SetRestrainedFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(objrun), high
 bool __cdecl Script_SetRestrainedFunction(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* scriptObj, void* eventList, double* result, void* opcodeOffsetPtr) {
     int val = 0;
-    if (!f3m_0052a780::FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &val))
+    if (!f3m_0052a780::Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &val))
         return false;
     if (thisObj) {
-        f3m_0052a780::Actor52a780* actor = f3m_0052a780::FUN_00c0050a(thisObj, 0, &f3m_0052a780::DAT_00f47aa8, &f3m_0052a780::DAT_00f47ac4, 0);
+        f3m_0052a780::Actor52a780* actor = f3m_0052a780::__RTDynamicCast_2(thisObj, 0, &f3m_0052a780::DAT_00f47aa8, &f3m_0052a780::DAT_00f47ac4, 0);
         if (actor) {
             if (val != 0) {
                 actor->Actor_SetRestrained(true);
@@ -50654,7 +50689,7 @@ bool __cdecl Script_SetRestrainedFunction(void* paramInfo, void* scriptData, voi
 
 // @f3 0x0052a230
 struct Reference;
-class BGSTalkingActivator { public: virtual ~BGSTalkingActivator(); Reference* FUN_004a7c60(); };
+class BGSTalkingActivator { public: virtual ~BGSTalkingActivator(); Reference* BGSTalkingActivator_GetTempRef(); };
 struct Reference {
     virtual void slot0();
     virtual void slot1();
@@ -50754,21 +50789,21 @@ struct Reference {
 };
 namespace ScriptAction {
 extern Reference* DAT_0107a104;
-bool FUN_00517950(void*, void*, void*, Reference*, void*, void*, void*, int*);
+bool Script_ParseParameters(void*, void*, void*, Reference*, void*, void*, void*, int*);
 void FUN_00619b10(Reference*, int);
 // pdb: Script::ShowSurgeryMenu | TESScriptFunctions.obj | fnv360_0822_debug, objrun, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool FUN_0052a230(void* p, void* s, Reference* self, void* owner, void* script, void* events, void* unused, void* offset) {
     int value = 0;
-    FUN_00517950(p,s,offset,self,owner,script,events,&value);
+    Script_ParseParameters(p,s,offset,self,owner,script,events,&value);
     if (self && self != DAT_0107a104) {
         Reference* actor = 0;
         if (!self->isActor()) {
             self = reinterpret_cast<Reference*>(self->base);
             BGSTalkingActivator* talking = dynamic_cast<BGSTalkingActivator*>(reinterpret_cast<TESBoundObject*>(self));
-            if (talking) actor = talking->FUN_004a7c60();
+            if (talking) actor = talking->BGSTalkingActivator_GetTempRef();
         } else if (self->isCreature()) actor = self;
-        else if (self->active) actor = reinterpret_cast<BGSTalkingActivator*>(self->linked->base)->FUN_004a7c60();
+        else if (self->active) actor = reinterpret_cast<BGSTalkingActivator*>(self->linked->base)->BGSTalkingActivator_GetTempRef();
         if (actor) FUN_00619b10(actor, value);
     }
     return true;
@@ -50779,7 +50814,7 @@ bool FUN_0052a230(void* p, void* s, Reference* self, void* owner, void* script, 
 extern const char DAT_00db379c[], DAT_00dbb710[];
 namespace f3m_0052a0f0 {
 namespace CommandToggle {
-struct ExtraData { void FUN_0040df20(); };
+struct ExtraData { void ExtraDataList_RemoveSavedAnimation(); };
 struct Ref {
     int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;
     int unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c;
@@ -50787,22 +50822,22 @@ struct Ref {
     void TESObjectREFR_Activate(int,int,int,int);
     void TESObjectREFR_SetLastFinishedSequence(const void*);
 };
-bool FUN_00517950(void*,void*,void*,Ref*,void*,void*,void*,int*);
+bool Script_ParseParameters(void*,void*,void*,Ref*,void*,void*,void*,int*);
 int BGSOpenCloseForm_GetOpenState(Ref*);
 // pdb: Script::SetOpenStateFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool Script_SetOpenStateFunction(void* p,void* s,Ref* self,void* owner,void* script,void* events,void* unused,void* offset) {
     int enabled=0;
-    if (!FUN_00517950(p,s,offset,self,owner,script,events,&enabled)) return false;
+    if (!Script_ParseParameters(p,s,offset,self,owner,script,events,&enabled)) return false;
     if (self) {
         if(enabled) {
             if(BGSOpenCloseForm_GetOpenState(self)>2) self->TESObjectREFR_Activate(0,0,0,1);
             self->TESObjectREFR_SetLastFinishedSequence(DAT_00db379c);
-            self->extra.FUN_0040df20();
+            self->extra.ExtraDataList_RemoveSavedAnimation();
             return true;
         }
         if(BGSOpenCloseForm_GetOpenState(self)<3) self->TESObjectREFR_Activate(0,0,0,1);
         self->TESObjectREFR_SetLastFinishedSequence(DAT_00dbb710);
-        self->extra.FUN_0040df20();
+        self->extra.ExtraDataList_RemoveSavedAnimation();
     }
     return true;
 }
@@ -50810,6 +50845,7 @@ bool Script_SetOpenStateFunction(void* p,void* s,Ref* self,void* owner,void* scr
 }   // namespace f3m_0052a0f0
 
 // @f3 0x00528de0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00528de0 {
 namespace ActorCommand {
 class TESObjectREFR { public: virtual void slot0(); };
@@ -51049,12 +51085,12 @@ class ActorLayout : public TESObjectREFR { public:
     unsigned char unk180, active;
     void FUN_006f7510(int);
 };
-bool FUN_00517950(void*,void*,void*,::TESObjectREFR*,void*,void*,void*,int*);
+bool Script_ParseParameters(void*,void*,void*,::TESObjectREFR*,void*,void*,void*,int*);
 // pdb: Script::SetCombatStyleFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00528de0(void* p,void* s,::TESObjectREFR* self,void* owner,void* script,void* events,void* unused,void* offset) {
+bool Script_SetCombatStyleFunction(void* p,void* s,::TESObjectREFR* self,void* owner,void* script,void* events,void* unused,void* offset) {
     int value=0;
-    if(!FUN_00517950(p,s,offset,self,owner,script,events,&value)) return false;
+    if(!Script_ParseParameters(p,s,offset,self,owner,script,events,&value)) return false;
     if(self) {
         ActorLayout* actor=reinterpret_cast<ActorLayout*>(dynamic_cast<::Actor*>(self));
         if(actor) {
@@ -51076,18 +51112,19 @@ bool FUN_00528de0(void* p,void* s,::TESObjectREFR* self,void* owner,void* script
 }   // namespace f3m_00528de0
 
 // @f3 0x0052aa40
+// name: medium confidence, the symbol link and a separate reading agree
 extern const char DAT_00dd6d88[];
 namespace f3m_0052aa40 {
 namespace ActorConsole {
 struct ActorView { int FUN_006f57f0(); };
-bool FUN_00517950(void*,void*,void*,TESObjectREFR*,void*,void*,void*,int*);
+bool Script_ParseParameters(void*,void*,void*,TESObjectREFR*,void*,void*,void*,int*);
 void FUN_006195d0(const char*,...);
 // pdb: Script::ModBarterGoldFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, low, conflict (skyrim: Script::ResetFallDamageTimerFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052aa40(void* p,void* s,TESObjectREFR* self,void* owner,void* script,void* events,void* unused,void* offset) {
+bool Script_ModBarterGoldFunction(void* p,void* s,TESObjectREFR* self,void* owner,void* script,void* events,void* unused,void* offset) {
     int value=0;
     ActorView* actor=reinterpret_cast<ActorView*>(dynamic_cast<Actor*>(self));
-    if(actor && !FUN_00517950(p,s,offset,self,owner,script,events,&value)) return false;
+    if(actor && !Script_ParseParameters(p,s,offset,self,owner,script,events,&value)) return false;
     if(t_bConsole52aae0) FUN_006195d0(DAT_00dd6d88,actor->FUN_006f57f0());
     return true;
 }
@@ -51141,13 +51178,13 @@ struct Player {
     void FUN_0076b7f0(unsigned int,int);
 };
 extern Player* DAT_0107a104;
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned int*,int*);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,unsigned int*,int*);
 // pdb: Script::ModPCAttributeFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052ae90(void* p,void* s,void* self,void* owner,void* script,void* events,void* unused,void* offset) {
+bool Script_ModPCAttributeFunction(void* p,void* s,void* self,void* owner,void* script,void* events,void* unused,void* offset) {
     unsigned int attribute=0;
     int amount=0;
-    if(!FUN_00517950(p,s,offset,self,owner,script,events,&attribute,&amount)) return false;
+    if(!Script_ParseParameters(p,s,offset,self,owner,script,events,&attribute,&amount)) return false;
     if(attribute>=5 && attribute<=11) {
         int value=DAT_0107a104->values.get(attribute);
         DAT_0107a104->FUN_0076b7f0(attribute,value+amount);
@@ -51160,11 +51197,11 @@ bool FUN_0052ae90(void* p,void* s,void* self,void* owner,void* script,void* even
 namespace f3m_00526d30 {
 namespace EventQuery {
 struct Events { bool FUN_00518430(int,int); };
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,Events*,int*);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,Events*,int*);
 // pdb: Script::OnAddFunction | TESScriptFunctions.obj | tesv_win, objrun, medium
-bool FUN_00526d30(void* p,void* s,void* self,void* owner,void* script,Events* events,double* result,void* offset) {
+bool Script_OnAddFunction(void* p,void* s,void* self,void* owner,void* script,Events* events,double* result,void* offset) {
     int value=0;
-    if(!FUN_00517950(p,s,offset,self,owner,script,events,&value)) return false;
+    if(!Script_ParseParameters(p,s,offset,self,owner,script,events,&value)) return false;
     *result=0.0;
     if(self && events && events->FUN_00518430(value,1)) *result=1.0;
     return true;
@@ -51178,7 +51215,7 @@ namespace f3m_00529870 {
 namespace RefQuery {
 struct Link { int unk00,unk04,unk08; unsigned id; };
 struct Ref { Link* TESObjectREFR_GetActionRef(); };
-void FUN_00516790(unsigned*,double*);
+void Script_PutNumericIDInDouble(unsigned*,double*);
 void FUN_006195d0(const char*,...);
 // pdb: Script::GetActionRefFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool Script_GetActionRefFunction(void* p,void* s,Ref* self,void* owner,void* script,void* events,double* result,void* offset) {
@@ -51186,7 +51223,7 @@ bool Script_GetActionRefFunction(void* p,void* s,Ref* self,void* owner,void* scr
     unsigned id=0;
     if(self && self->TESObjectREFR_GetActionRef()) {
         id=self->TESObjectREFR_GetActionRef()->id;
-        FUN_00516790(&id,result);
+        Script_PutNumericIDInDouble(&id,result);
     }
     if(t_bConsole52aae0) FUN_006195d0(DAT_00dd6c3c,id);
     return true;
@@ -51265,12 +51302,12 @@ virtual void slot63();
 virtual bool isActor();
 void FUN_006f9040(void*);
 };
-bool FUN_00517950(void*,void*,void*,Ref*,void*,void*,void*,void**);
+bool Script_ParseParameters(void*,void*,void*,Ref*,void*,void*,void*,void**);
 // pdb: Script::RemoveFactionFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052cb90(void* p,void* s,Ref* self,void* owner,void* script,void* events,void* unused,void* offset) {
+bool Script_RemoveFactionFunction(void* p,void* s,Ref* self,void* owner,void* script,void* events,void* unused,void* offset) {
     void* target=0;
-    if(!FUN_00517950(p,s,offset,self,owner,script,events,&target)) return false;
+    if(!Script_ParseParameters(p,s,offset,self,owner,script,events,&target)) return false;
     if(target && self->isActor()) self->FUN_006f9040(target);
     return true;
 }
@@ -51643,7 +51680,7 @@ Form* target;
 };
 extern Player* DAT_0107a104;
 extern const char DAT_00dd7544[];
-void FUN_00516790(unsigned*,double*);
+void Script_PutNumericIDInDouble(unsigned*,double*);
 void FUN_006195d0(const char*,...);
 // pdb: Script::GetPlayerGrabbedRefFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool Script_GetPlayerGrabbedRefFunction(void* a,void* b,void* c,void* d,void* e,void* f,double* result,void* h) {
@@ -51652,7 +51689,7 @@ bool Script_GetPlayerGrabbedRefFunction(void* a,void* b,void* c,void* d,void* e,
  Form* target=DAT_0107a104->target;
  if(target) {
   id=target->id;
-  FUN_00516790(&id,result);
+  Script_PutNumericIDInDouble(&id,result);
  }
  if(t_bConsole52aae0) FUN_006195d0(DAT_00dd7544,id);
  return true;
@@ -51663,12 +51700,12 @@ bool Script_GetPlayerGrabbedRefFunction(void* a,void* b,void* c,void* d,void* e,
 namespace f3m_0052e9d0 {
 namespace Command52e9d0 {
 struct Form { void FUN_005512f0(int,int); };
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Form**);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,Form**);
 // pdb: Script::ClearFactionPlayerEnemyFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052e9d0(void* p,void* s,void* self,void* owner,void* script,void* events,void* result,void* offset) {
+bool Script_ClearFactionPlayerEnemyFunction(void* p,void* s,void* self,void* owner,void* script,void* events,void* result,void* offset) {
  Form* form=0;
- if(!FUN_00517950(p,s,offset,self,owner,script,events,&form)) return false;
+ if(!Script_ParseParameters(p,s,offset,self,owner,script,events,&form)) return false;
  form->FUN_005512f0(16,0);
  return true;
 }
@@ -51679,12 +51716,12 @@ bool FUN_0052e9d0(void* p,void* s,void* self,void* owner,void* script,void* even
 extern const char DAT_00dd65e4[];
 namespace f3m_00523910 {
 namespace Command523910 {
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,float*);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,float*);
 void FUN_006195d0(const char*,...);
 // pdb: Script::ShowFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool Script_ShowFunction(void* p,void* s,void* self,void* owner,void* script,void* events,void* result,void* offset) {
  float value=0.0f;
- if(!FUN_00517950(p,s,offset,self,owner,script,events,&value)) return false;
+ if(!Script_ParseParameters(p,s,offset,self,owner,script,events,&value)) return false;
  FUN_006195d0(DAT_00dd65e4,value);
  return true;
 }
@@ -51976,7 +52013,7 @@ extern void* DAT_0107a104;
 extern int DAT_00f62124;
 // pdb: Script::FriendDispositionBoostFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_005222e0(void* p,void* s,Ref* self,void* owner,void* script,void* events,void* result,void* offset) {
+bool Script_FriendDispositionBoostFunction(void* p,void* s,Ref* self,void* owner,void* script,void* events,void* result,void* offset) {
  if(self && self->isActor()) {
  int value=self->getValue(DAT_0107a104,0);
  if(value<DAT_00f62124) self->setValue(DAT_0107a104,(float)(DAT_00f62124-value));
@@ -51989,12 +52026,12 @@ bool FUN_005222e0(void* p,void* s,Ref* self,void* owner,void* script,void* event
 extern bool DAT_00f4ef38;
 namespace f3m_0052d800 {
 namespace Command52d800 {
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,int*);
 // pdb: Script::SetImageSpaceModifiersEnable | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052d800(void* p,void* s,void* self,void* owner,void* script,void* events,void* result,void* offset) {
+bool Script_SetImageSpaceModifiersEnable(void* p,void* s,void* self,void* owner,void* script,void* events,void* result,void* offset) {
  int value=-1;
- if(!FUN_00517950(p,s,offset,self,owner,script,events,&value)) return false;
+ if(!Script_ParseParameters(p,s,offset,self,owner,script,events,&value)) return false;
  if(value==0) DAT_00f4ef38=false;
  else if(value==1) DAT_00f4ef38=true;
  return true;
@@ -52007,12 +52044,12 @@ extern const char DAT_00dd6d78[];
 namespace f3m_0052a610 {
 namespace Command52a610 {
 struct ActorView { void Actor_SetGhost(bool); };
-bool FUN_00517950(void*,void*,void*,TESObjectREFR*,void*,void*,void*,int*);
+bool Script_ParseParameters(void*,void*,void*,TESObjectREFR*,void*,void*,void*,int*);
 void FUN_006195d0(const char*,...);
 // pdb: Script::SetGhostFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool Script_SetGhostFunction(void* p,void* s,TESObjectREFR* self,void* owner,void* script,void* events,void* unused,void* offset) {
  int value=0;
- if(!FUN_00517950(p,s,offset,self,owner,script,events,&value)) return false;
+ if(!Script_ParseParameters(p,s,offset,self,owner,script,events,&value)) return false;
  ActorView* actor=reinterpret_cast<ActorView*>(dynamic_cast<Actor*>(self));
  if(actor) actor->Actor_SetGhost(value>0);
  if(t_bConsole52aae0) FUN_006195d0(DAT_00dd6d78,value);
@@ -52581,12 +52618,12 @@ int unk58;
 int unk5c;
 Process* process;
 };
-bool FUN_00517950(void*,void*,void*,Ref*,void*,void*,void*,Ref**);
+bool Script_ParseParameters(void*,void*,void*,Ref*,void*,void*,void*,Ref**);
 // pdb: Script::StartSandmanFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool FUN_0052a4b0(void* p,void* s,Ref* self,void* owner,void* script,void* events,void* result,void* offset) {
  Ref* target=0;
- if(!FUN_00517950(p,s,offset,self,owner,script,events,&target)) return false;
+ if(!Script_ParseParameters(p,s,offset,self,owner,script,events,&target)) return false;
  if(self->isActor() && target && target->isActor()) {
  Process* process=self->process;
  target->apply(self,process->getA(),process->getC(),process->getB());
@@ -52601,7 +52638,7 @@ namespace f3m_005234a0 {
 namespace Command5234a0 {
 struct ScriptList { bool FUN_004034a0(void*); };
 struct Form { int unk00,unk04,unk08; ScriptList scripts; };
-struct ActorState { void FUN_006b76e0(Form*,int,int); };
+struct ActorState { void MagicTarget_Dispel_5(Form*,int,int); };
 struct ActorView {
 int unk00;
 int unk04;
@@ -52640,17 +52677,17 @@ int unk84;
 int unk88;
 ActorState state;
 };
-bool FUN_00517950(void*,void*,void*,TESObjectREFR*,void*,void*,void*,Form**,int*);
+bool Script_ParseParameters(void*,void*,void*,TESObjectREFR*,void*,void*,void*,Form**,int*);
 // pdb: Script::DispelFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_005234a0(void* p,void* s,TESObjectREFR* self,void* owner,void* script,void* events,void* result,void* offset) {
+bool Script_DispelFunction(void* p,void* s,TESObjectREFR* self,void* owner,void* script,void* events,void* result,void* offset) {
  Form* form=0;
  int value=0;
- if(!FUN_00517950(p,s,offset,self,owner,script,events,&form,&value)) return false;
+ if(!Script_ParseParameters(p,s,offset,self,owner,script,events,&form,&value)) return false;
  if(self) {
  ActorView* actor=reinterpret_cast<ActorView*>(dynamic_cast<Actor*>(self));
  if(actor) {
- actor->state.FUN_006b76e0(form,0,0);
+ actor->state.MagicTarget_Dispel_5(form,0,0);
  if(form->scripts.FUN_004034a0(script)) return false;
  }
  }
@@ -52782,14 +52819,14 @@ virtual void slot114();
 virtual void slot115();
 virtual void* getObject();
 };
-bool FUN_00517950(void*,void*,void*,Ref*,void*,void*,void*,char*,float*);
-void FUN_00570a30(void*,Vector*,int);
+bool Script_ParseParameters(void*,void*,void*,Ref*,void*,void*,void*,char*,float*);
+void TESHavokUtilities_AddVelocity_2(void*,Vector*,int);
 // pdb: Script::SetVelFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool FUN_00520260(void* p,void* s,Ref* self,void* owner,void* script,void* events,void* result,void* offset) {
  char axis;
  float value=0.0f;
- if(!FUN_00517950(p,s,offset,self,owner,script,events,&axis,&value)) return false;
+ if(!Script_ParseParameters(p,s,offset,self,owner,script,events,&axis,&value)) return false;
  if(self) {
  Vector v={0.0f,0.0f,0.0f};
  switch(axis) {
@@ -52797,7 +52834,7 @@ bool FUN_00520260(void* p,void* s,Ref* self,void* owner,void* script,void* event
  case 'Y': v.y=value; break;
  case 'Z': v.z=value; break;
  }
- FUN_00570a30(self->getObject(),&v,1);
+ TESHavokUtilities_AddVelocity_2(self->getObject(),&v,1);
  }
  return true;
 }
@@ -52927,17 +52964,17 @@ virtual void slot115();
 virtual void* getObject();
 };
 
-struct Manager { int active; void FUN_0069e670(Ref*); void FUN_0069e770(Ref*); };
+struct Manager { int active; void FOVATSEffectManager_SetMultiTarget(Ref*); void FUN_0069e770(Ref*); };
 Manager* FUN_00619e50();
-bool FUN_00517950(void*,void*,void*,Ref*,void*,void*,void*,float*,float*,float*,float*);
+bool Script_ParseParameters(void*,void*,void*,Ref*,void*,void*,void*,float*,float*,float*,float*);
 // pdb: Script::HighlightAdditionalReferenceFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_005206a0(void* p,void* s,Ref* self,void* owner,void* script,void* events,void* result,void* offset) {
+bool Script_HighlightAdditionalReferenceFunction(void* p,void* s,Ref* self,void* owner,void* script,void* events,void* result,void* offset) {
  float duration=15.0f;
  float a,b,c;
- if(!FUN_00517950(p,s,offset,self,owner,script,events,&duration,&a,&b,&c)) return false;
+ if(!Script_ParseParameters(p,s,offset,self,owner,script,events,&duration,&a,&b,&c)) return false;
  if(self && self->getObject()) {
- FUN_00619e50()->FUN_0069e670(self);
+ FUN_00619e50()->FOVATSEffectManager_SetMultiTarget(self);
  FUN_00619e50()->FUN_0069e770(self);
  FUN_00619e50()->active=1;
  }
@@ -52949,17 +52986,17 @@ bool FUN_005206a0(void* p,void* s,Ref* self,void* owner,void* script,void* event
 // @f3 0x005237e0
 namespace f3m_005237e0 {
 namespace Command5237e0 {
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,int*);
 void FUN_006bdcd0(int);
-void FUN_006bebf0();
+void FalloutAudioMedia_MediaPlay();
 void FUN_006bf3a0();
 // pdb: Script::PlayMusicFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::RemoveMusicFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool FUN_005237e0(void* p,void* s,void* self,void* owner,void* script,void* events,void* result,void* offset) {
  int value;
- if(FUN_00517950(p,s,offset,self,owner,script,events,&value)) {
+ if(Script_ParseParameters(p,s,offset,self,owner,script,events,&value)) {
  FUN_006bdcd0(value);
- FUN_006bebf0();
+ FalloutAudioMedia_MediaPlay();
  FUN_006bf3a0();
  }
  return true;
@@ -53458,7 +53495,7 @@ virtual void slot483();
 virtual void slot484();
 virtual void setSecond(int);
 };
-struct State { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c; void FUN_00410250(int); };
+struct State { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c; void ExtraDataList_SetHeadTrackTargetExtra(int); };
 struct ActorView {
 int unk00;
 int unk04;
@@ -53478,7 +53515,7 @@ int unk38;
 int unk3c;
 State state;
 Process* process;
-void FUN_006f8e10();
+void Actor_ClearLookAtTarget();
 };
 // pdb: Script::StopLookFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
@@ -53486,11 +53523,11 @@ bool FUN_005268c0(void* p,void* s,TESObjectREFR* self,void* owner,void* script,v
  if(self) {
  ActorView* actor=reinterpret_cast<ActorView*>(dynamic_cast<Actor*>(self));
  if(actor) {
- actor->state.FUN_00410250(0);
+ actor->state.ExtraDataList_SetHeadTrackTargetExtra(0);
  Process* process=actor->process;
  if(process) {
  process->setFirst(1);
- actor->FUN_006f8e10();
+ actor->Actor_ClearLookAtTarget();
  actor->process->setSecond(0);
  }
  }
@@ -53624,7 +53661,7 @@ virtual void slot115();
 virtual void* getObject();
 };
 struct Query { int count; bool active; int type; float value; int unk10,unk14,unk18; };
-void FUN_00536880();
+void SetRBMass();
 void FUN_008d6200(void*,Query*,void(*)());
 // pdb: Script::SetRigidBodyMassBase | TESScriptFunctions.obj | fnv360_0822_retail, callee_sim, low, conflict (skyrim: PlayerCharacter::SetAIControlledPackage)
 // pdb params: apRefObject, afValue
@@ -53634,7 +53671,7 @@ void FUN_00536910(Object* object,float value) {
  query.type=18;
  query.active=true;
  query.value=value;
- FUN_008d6200(object->getObject(),&query,FUN_00536880);
+ FUN_008d6200(object->getObject(),&query,SetRBMass);
 }
 }
 
@@ -54001,13 +54038,13 @@ int unk584;
 Ref* target;
 };
 extern Player* DAT_0107a104;
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Ref**);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,Ref**);
 void FUN_0061ab50(void*);
 // pdb: Script::SetLastExtDoorActivated | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: Script::SetEmitterParticleMax)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool FUN_00530560(void* p,void* s,void* self,void* owner,void* script,void* events,void* result,void* offset) {
  Ref* reference=0;
- if(!FUN_00517950(p,s,offset,self,owner,script,events,&reference)) return false;
+ if(!Script_ParseParameters(p,s,offset,self,owner,script,events,&reference)) return false;
  DAT_0107a104->target=reference;
  if(reference && reference->FUN_004e8880()) FUN_0061ab50(reference->FUN_004e8880());
  return true;
@@ -54018,22 +54055,22 @@ bool FUN_00530560(void* p,void* s,void* self,void* owner,void* script,void* even
 namespace f3m_00534e00 {
 struct Target { void* TESQuestTarget_GetReference(int flag); };
 struct TargetNode { Target* item; TargetNode* next; };
-struct PlayerObj { int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc; int unk200; int unk204; int unk208; int unk20c; int unk210; int unk214; int unk218; int unk21c; int unk220; int unk224; int unk228; int unk22c; int unk230; int unk234; int unk238; int unk23c; int unk240; int unk244; int unk248; int unk24c; int unk250; int unk254; int unk258; int unk25c; int unk260; int unk264; int unk268; int unk26c; int unk270; int unk274; int unk278; int unk27c; int unk280; int unk284; int unk288; int unk28c; int unk290; int unk294; int unk298; int unk29c; int unk2a0; int unk2a4; int unk2a8; int unk2ac; int unk2b0; int unk2b4; int unk2b8; int unk2bc; int unk2c0; int unk2c4; int unk2c8; int unk2cc; int unk2d0; int unk2d4; int unk2d8; int unk2dc; int unk2e0; int unk2e4; int unk2e8; int unk2ec; int unk2f0; int unk2f4; int unk2f8; int unk2fc; int unk300; int unk304; int unk308; int unk30c; int unk310; int unk314; int unk318; int unk31c; int unk320; int unk324; int unk328; int unk32c; int unk330; int unk334; int unk338; int unk33c; int unk340; int unk344; int unk348; int unk34c; int unk350; int unk354; int unk358; int unk35c; int unk360; int unk364; int unk368; int unk36c; int unk370; int unk374; int unk378; int unk37c; int unk380; int unk384; int unk388; int unk38c; int unk390; int unk394; int unk398; int unk39c; int unk3a0; int unk3a4; int unk3a8; int unk3ac; int unk3b0; int unk3b4; int unk3b8; int unk3bc; int unk3c0; int unk3c4; int unk3c8; int unk3cc; int unk3d0; int unk3d4; int unk3d8; int unk3dc; int unk3e0; int unk3e4; int unk3e8; int unk3ec; int unk3f0; int unk3f4; int unk3f8; int unk3fc; int unk400; int unk404; int unk408; int unk40c; int unk410; int unk414; int unk418; int unk41c; int unk420; int unk424; int unk428; int unk42c; int unk430; int unk434; int unk438; int unk43c; int unk440; int unk444; int unk448; int unk44c; int unk450; int unk454; int unk458; int unk45c; int unk460; int unk464; int unk468; int unk46c; int unk470; int unk474; int unk478; int unk47c; int unk480; int unk484; int unk488; int unk48c; int unk490; int unk494; int unk498; int unk49c; int unk4a0; int unk4a4; int unk4a8; int unk4ac; int unk4b0; int unk4b4; int unk4b8; int unk4bc; int unk4c0; int unk4c4; int unk4c8; int unk4cc; int unk4d0; int unk4d4; int unk4d8; int unk4dc; int unk4e0; int unk4e4; int unk4e8; int unk4ec; int unk4f0; int unk4f4; int unk4f8; int unk4fc; int unk500; int unk504; int unk508; int unk50c; int unk510; int unk514; int unk518; int unk51c; int unk520; int unk524; int unk528; int unk52c; int unk530; int unk534; int unk538; int unk53c; int unk540; int unk544; int unk548; int unk54c; int unk550; int unk554; int unk558; int unk55c; int unk560; int unk564; int unk568; int unk56c; int unk570; int unk574; int unk578; int unk57c; int unk580; int unk584; int unk588; int unk58c; int unk590; int unk594; int unk598; int unk59c; int unk5a0; int unk5a4; int unk5a8; int unk5ac; int unk5b0; int unk5b4; int unk5b8; int unk5bc; int unk5c0; int unk5c4; int unk5c8; int unk5cc; int unk5d0; int unk5d4; int unk5d8; int unk5dc; int unk5e0; int unk5e4; int unk5e8; int unk5ec; int unk5f0; int unk5f4; int unk5f8; int unk5fc; int unk600; int unk604; int unk608; int unk60c; int unk610; void* unk614; TargetNode* FUN_0076cf30(); };
+struct PlayerObj { int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc; int unk200; int unk204; int unk208; int unk20c; int unk210; int unk214; int unk218; int unk21c; int unk220; int unk224; int unk228; int unk22c; int unk230; int unk234; int unk238; int unk23c; int unk240; int unk244; int unk248; int unk24c; int unk250; int unk254; int unk258; int unk25c; int unk260; int unk264; int unk268; int unk26c; int unk270; int unk274; int unk278; int unk27c; int unk280; int unk284; int unk288; int unk28c; int unk290; int unk294; int unk298; int unk29c; int unk2a0; int unk2a4; int unk2a8; int unk2ac; int unk2b0; int unk2b4; int unk2b8; int unk2bc; int unk2c0; int unk2c4; int unk2c8; int unk2cc; int unk2d0; int unk2d4; int unk2d8; int unk2dc; int unk2e0; int unk2e4; int unk2e8; int unk2ec; int unk2f0; int unk2f4; int unk2f8; int unk2fc; int unk300; int unk304; int unk308; int unk30c; int unk310; int unk314; int unk318; int unk31c; int unk320; int unk324; int unk328; int unk32c; int unk330; int unk334; int unk338; int unk33c; int unk340; int unk344; int unk348; int unk34c; int unk350; int unk354; int unk358; int unk35c; int unk360; int unk364; int unk368; int unk36c; int unk370; int unk374; int unk378; int unk37c; int unk380; int unk384; int unk388; int unk38c; int unk390; int unk394; int unk398; int unk39c; int unk3a0; int unk3a4; int unk3a8; int unk3ac; int unk3b0; int unk3b4; int unk3b8; int unk3bc; int unk3c0; int unk3c4; int unk3c8; int unk3cc; int unk3d0; int unk3d4; int unk3d8; int unk3dc; int unk3e0; int unk3e4; int unk3e8; int unk3ec; int unk3f0; int unk3f4; int unk3f8; int unk3fc; int unk400; int unk404; int unk408; int unk40c; int unk410; int unk414; int unk418; int unk41c; int unk420; int unk424; int unk428; int unk42c; int unk430; int unk434; int unk438; int unk43c; int unk440; int unk444; int unk448; int unk44c; int unk450; int unk454; int unk458; int unk45c; int unk460; int unk464; int unk468; int unk46c; int unk470; int unk474; int unk478; int unk47c; int unk480; int unk484; int unk488; int unk48c; int unk490; int unk494; int unk498; int unk49c; int unk4a0; int unk4a4; int unk4a8; int unk4ac; int unk4b0; int unk4b4; int unk4b8; int unk4bc; int unk4c0; int unk4c4; int unk4c8; int unk4cc; int unk4d0; int unk4d4; int unk4d8; int unk4dc; int unk4e0; int unk4e4; int unk4e8; int unk4ec; int unk4f0; int unk4f4; int unk4f8; int unk4fc; int unk500; int unk504; int unk508; int unk50c; int unk510; int unk514; int unk518; int unk51c; int unk520; int unk524; int unk528; int unk52c; int unk530; int unk534; int unk538; int unk53c; int unk540; int unk544; int unk548; int unk54c; int unk550; int unk554; int unk558; int unk55c; int unk560; int unk564; int unk568; int unk56c; int unk570; int unk574; int unk578; int unk57c; int unk580; int unk584; int unk588; int unk58c; int unk590; int unk594; int unk598; int unk59c; int unk5a0; int unk5a4; int unk5a8; int unk5ac; int unk5b0; int unk5b4; int unk5b8; int unk5bc; int unk5c0; int unk5c4; int unk5c8; int unk5cc; int unk5d0; int unk5d4; int unk5d8; int unk5dc; int unk5e0; int unk5e4; int unk5e8; int unk5ec; int unk5f0; int unk5f4; int unk5f8; int unk5fc; int unk600; int unk604; int unk608; int unk60c; int unk610; void* unk614; TargetNode* PlayerCharacter_GetCurrentTargetList(); };
 extern PlayerObj* DAT_0107a104;
-bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, ...);
+bool __cdecl Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, ...);
 void __cdecl FUN_006195d0(const char* fmt, ...);
-void FUN_00528730(PlayerObj* actor, void* target, float dx, float dy, float dz);
+void Script_MoveToFunctionBase(PlayerObj* actor, void* target, float dx, float dy, float dz);
 
 // pdb: Script::MoveToQuestTargetFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr_rel + bridge(ustr_rel|ustr_rel), high
 bool __cdecl Script_MoveToQuestTargetFunction(void* paramInfo, void* scriptData, void* thisObj, void* containingObj, void* scriptObj,
     void* eventList, double* result, void* opcodeOffsetPtr)
 {
     int index = 1;
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &index))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &index))
         return false;
     void* found = 0;
     if (DAT_0107a104->unk614) {
-        TargetNode* node = DAT_0107a104->FUN_0076cf30();
+        TargetNode* node = DAT_0107a104->PlayerCharacter_GetCurrentTargetList();
         if (!node)
             FUN_006195d0("No current targets");
         int i = 0;
@@ -54047,7 +54084,7 @@ bool __cdecl Script_MoveToQuestTargetFunction(void* paramInfo, void* scriptData,
         }
         if (!found)
             return true;
-        FUN_00528730(DAT_0107a104, found, 0.0f, 0.0f, 0.0f);
+        Script_MoveToFunctionBase(DAT_0107a104, found, 0.0f, 0.0f, 0.0f);
         return true;
     }
     FUN_006195d0("No active quest");
@@ -54167,7 +54204,7 @@ void __cdecl FUN_006195d0(const char* fmt, ...);
 
 // pdb: Script::PlayerSpellBook | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00530e30()
+bool __cdecl Script_PlayerSpellBook()
 {
     ListNode530e30* node = &DAT_0106cdcc->list3c;
     unsigned int count = 0;
@@ -54244,7 +54281,7 @@ struct EffectForm {
 };
 
 struct Reference5355c0 {
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
 };
 
 struct ProcessMgr {
@@ -54254,7 +54291,7 @@ struct ProcessMgr {
 extern Reference5355c0* DAT_0107a104;
 extern ProcessMgr DAT_0107c0a0;
 
-bool __cdecl FUN_00517950(void*, void*, void*, Reference5355c0*, void*, void*, void*, EffectForm**, float*);
+bool __cdecl Script_ParseParameters(void*, void*, void*, Reference5355c0*, void*, void*, void*, EffectForm**, float*);
 void __cdecl FUN_006195d0(const char*, ...);
 
 // pdb: Script::StopMagicEffect | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
@@ -54262,7 +54299,7 @@ bool __cdecl Script_StopMagicEffect(void* a, void* b, Reference5355c0* reference
 {
     EffectForm* target = 0;
     float duration = ::DAT_00db38b8;
-    if (!FUN_00517950(a, b, offset, reference, d, e, f, &target, &duration))
+    if (!Script_ParseParameters(a, b, offset, reference, d, e, f, &target, &duration))
         return false;
     if (!reference)
         reference = DAT_0107a104;
@@ -54270,8 +54307,8 @@ bool __cdecl Script_StopMagicEffect(void* a, void* b, Reference5355c0* reference
         DAT_0107c0a0.ProcessLists_FinishMagicModelHitEffect(reference, target->model18.v14());
 
     if (tls5355c0.enabled) {
-        if (reference->FUN_004e9a10())
-            FUN_006195d0("Visual effect has been removed from %s", reference->FUN_004e9a10());
+        if (reference->TESObjectREFR_GetFullName())
+            FUN_006195d0("Visual effect has been removed from %s", reference->TESObjectREFR_GetFullName());
         else
             FUN_006195d0("Visual effect has been removed from reference");
     }
@@ -54287,12 +54324,12 @@ extern int DAT_00f72684;
 extern const char DAT_00dd7014[];
 namespace f3m_0052c180 {
 namespace Command406 {
-bool __cdecl FUN_00517950(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,...);
+bool __cdecl Script_ParseParameters(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,...);
 void __cdecl FUN_006195d0(const char*,...);
 // pdb: Script::SetDepthOfField | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool __cdecl Script_SetDepthOfField(unsigned int a1,unsigned int a2,unsigned int a3,unsigned int a4,unsigned int a5,unsigned int a6,void* unused,unsigned int a8) {
  float value=0;
- if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value)) return false;
+ if(!Script_ParseParameters(a1,a2,a8,a3,a4,a5,a6,&value)) return false;
  int input=static_cast<int>(value);
  int selected;
  if(input<2) selected=1;
@@ -54379,16 +54416,16 @@ int unk10;
 int unk14;
 int unk18;
 Base* base;
-Lock* TESObjectREFR_GetLock(); void TESObjectREFR_AddLockChange(); Extra* TESObjectREFR_GetTeleport(); const char* FUN_004e9a10();
+Lock* TESObjectREFR_GetLock(); void TESObjectREFR_AddLockChange(); Extra* TESObjectREFR_GetTeleport(); const char* TESObjectREFR_GetFullName();
 };
-bool __cdecl FUN_00517950(void*,void*,void*,Ref*,void*,void*,void*,...);
+bool __cdecl Script_ParseParameters(void*,void*,void*,Ref*,void*,void*,void*,...);
 void __cdecl BGSTerminal_LockOut(Ref*,bool);
 void __cdecl FUN_006195d0(const char*,...);
 // pdb: Script::UnlockFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool __cdecl Script_UnlockFunction(void* parameters,void* scriptData,Ref* object,void* container,void* script,void* locals,void* result,void* offset) {
  if(!object) return false;
  int asOwner=0;
- if(!FUN_00517950(parameters,scriptData,offset,object,container,script,locals,&asOwner)) return false;
+ if(!Script_ParseParameters(parameters,scriptData,offset,object,container,script,locals,&asOwner)) return false;
  Lock* lock=object->TESObjectREFR_GetLock();
  if(lock) {
   lock->REFR_LOCK_SetLocked(false);
@@ -54401,7 +54438,7 @@ bool __cdecl Script_UnlockFunction(void* parameters,void* scriptData,Ref* object
  }
 
 
- if(::consoleDebug) FUN_006195d0(DAT_00dd6ad0,object->FUN_004e9a10());
+ if(::consoleDebug) FUN_006195d0(DAT_00dd6ad0,object->TESObjectREFR_GetFullName());
  return true;
 }
 }
@@ -54409,11 +54446,12 @@ bool __cdecl Script_UnlockFunction(void* parameters,void* scriptData,Ref* object
 }   // namespace f3m_00527fb0
 
 // @f3 0x00528490
+// name: medium confidence, the symbol link and a separate reading agree
 namespace Command413 {
 struct Actor;
-struct Script { bool FUN_005a49a0(); };
-struct Extra { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c; Script* FUN_0040bdd0(); void FUN_00411800(); };
-struct Handler { void FUN_00460090(); };
+struct Script { bool TESPackage_GetIsCreated(); };
+struct Extra { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c; Script* FUN_0040bdd0(); void ExtraDataList_RemovePackageExtra(); };
+struct Handler { void Animation_SpecialIdleFree(); };
 struct Process {
 virtual void slot000();
 virtual void slot004();
@@ -55258,25 +55296,25 @@ int unk6d8;
 int unk6dc;
 int unk6e0;
 unsigned char unk6e4,unk6e5,unk6e6,flag;
-Script* Actor_GetPackageSetAsPcurrent(); Handler* FUN_0076cce0(bool,bool,bool);
+Script* Actor_GetPackageSetAsPcurrent(); Handler* PlayerCharacter_GetAnimation_2(bool,bool,bool);
 };
 extern Actor* DAT_0107a104;
 extern const char DAT_00f47aa8[],DAT_00f47ac4[];
-void* __cdecl FUN_00c0050a(void*,long,const void*,const void*,int);
+void* __cdecl __RTDynamicCast_2(void*,long,const void*,const void*,int);
 void __cdecl Script_SetActionFlag(Script*,Extra*,int);
 // pdb: Script::RemoveScriptPackageFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00528490(void* p1,void* p2,void* reference) {
- Actor* actor=static_cast<Actor*>(FUN_00c0050a(reference,0,DAT_00f47aa8,DAT_00f47ac4,0));
+bool __cdecl Script_RemoveScriptPackageFunction(void* p1,void* p2,void* reference) {
+ Actor* actor=static_cast<Actor*>(__RTDynamicCast_2(reference,0,DAT_00f47aa8,DAT_00f47ac4,0));
  if(actor) {
   actor->setState(false);
   Script* script=actor->Actor_GetPackageSetAsPcurrent();
   if(script) {
-   if(script->FUN_005a49a0()) {
+   if(script->TESPackage_GetIsCreated()) {
     Extra* extra=&actor->extra;
     Script* saved=extra->FUN_0040bdd0();
     Script_SetActionFlag(saved,extra,1024);
-    extra->FUN_00411800();
+    extra->ExtraDataList_RemovePackageExtra();
    } else {
     Script_SetActionFlag(script,&actor->extra,1024);
     actor->process->reset();
@@ -55285,8 +55323,8 @@ bool __cdecl FUN_00528490(void* p1,void* p2,void* reference) {
   }
   if(actor==DAT_0107a104) {
    DAT_0107a104->flag=false;
-   DAT_0107a104->FUN_0076cce0(true,true,false)->FUN_00460090();
-   DAT_0107a104->FUN_0076cce0(false,true,false)->FUN_00460090();
+   DAT_0107a104->PlayerCharacter_GetAnimation_2(true,true,false)->Animation_SpecialIdleFree();
+   DAT_0107a104->PlayerCharacter_GetAnimation_2(false,true,false)->Animation_SpecialIdleFree();
   }
  }
  return true;
@@ -55298,21 +55336,21 @@ extern const char DAT_00dd639c[];
 namespace f3m_00521370 {
 namespace Command414 {
 struct Script { void* TESForm_GetFile(int); };
-struct Form { void FUN_005e5520(); };
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,Script*,void*,...);
+struct Form { void NavMeshObstacleManager_DisableNavMesh(); };
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,Script*,void*,...);
 int __cdecl FUN_00c04515(const char*,const char*,...);
 void __cdecl TESForm_AddCompileIndex(unsigned int*,void*);
 Form* __stdcall FUN_005e9ad0(unsigned int);
 // pdb: Script::DisableNavMesh | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_00521370(void* parameters,void* data,void* reference,void* container,Script* script,void* locals,void* result,void* offset) {
+bool __cdecl Script_DisableNavMesh(void* parameters,void* data,void* reference,void* container,Script* script,void* locals,void* result,void* offset) {
  char buffer[512];
- if(!FUN_00517950(parameters,data,offset,reference,container,script,locals,buffer)) return false;
+ if(!Script_ParseParameters(parameters,data,offset,reference,container,script,locals,buffer)) return false;
  unsigned int id=0;
  FUN_00c04515(buffer,DAT_00dd639c,&id);
  if(id) {
   if(script && script->TESForm_GetFile(-1)) TESForm_AddCompileIndex(&id,script->TESForm_GetFile(-1));
-  FUN_005e9ad0(id)->FUN_005e5520();
+  FUN_005e9ad0(id)->NavMeshObstacleManager_DisableNavMesh();
  }
  return true;
 }
@@ -55324,21 +55362,21 @@ bool __cdecl FUN_00521370(void* parameters,void* data,void* reference,void* cont
 namespace f3m_0053ca20 {
 namespace Command418 {
 struct Form { unsigned unk00,unk04,unk08,id; };
-bool FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,...);
+bool Script_ParseParameters(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,...);
 Form* FUN_00539280(unsigned,unsigned,unsigned,unsigned,unsigned,float);
-void FUN_00516790(unsigned*,double*);
+void Script_PutNumericIDInDouble(unsigned*,double*);
 // pdb: Script::PlaceAtMeFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0053ca20(unsigned a,unsigned b,unsigned owner,unsigned d,unsigned e,unsigned f,double* output,unsigned h) {
+bool Script_PlaceAtMeFunction(unsigned a,unsigned b,unsigned owner,unsigned d,unsigned e,unsigned f,double* output,unsigned h) {
 
  *output = 0;
  unsigned first = 0;
  unsigned second = 1;
  unsigned third = 0;
  unsigned result = 0;
- if(!FUN_00517950(a,b,h,owner,d,e,f,&first,&second,&third,&result)) return false;
+ if(!Script_ParseParameters(a,b,h,owner,d,e,f,&first,&second,&third,&result)) return false;
  Form* form = FUN_00539280(owner,first,second,third,result,1.0f);
- if(form) { unsigned id = form->id; FUN_00516790(&id,output); }
+ if(form) { unsigned id = form->id; Script_PutNumericIDInDouble(&id,output); }
  return true;
 }
 }
@@ -55349,9 +55387,9 @@ bool FUN_0053ca20(unsigned a,unsigned b,unsigned owner,unsigned d,unsigned e,uns
 namespace f3m_00539ed0 {
 namespace Command420 {
 struct Form { unsigned unk00,unk04,unk08,id; };
-bool FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,...);
+bool Script_ParseParameters(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,...);
 Form* FUN_00539280(unsigned,unsigned,unsigned,unsigned,unsigned,float);
-void FUN_00516790(unsigned*,double*);
+void Script_PutNumericIDInDouble(unsigned*,double*);
 // pdb: Script::SavePCFaceFunction | TESScriptFunctions.obj | tesv_win, objopen_prop, low
 bool FUN_00539ed0(unsigned a,unsigned b,unsigned owner,unsigned d,unsigned e,unsigned f,double* output,unsigned h) {
 
@@ -55361,9 +55399,9 @@ bool FUN_00539ed0(unsigned a,unsigned b,unsigned owner,unsigned d,unsigned e,uns
  unsigned second = 1;
  unsigned third = 0;
  unsigned result = 0;
- if(!FUN_00517950(a,b,h,owner,d,e,f,&first,&scale,&second,&third,&result)) return false;
+ if(!Script_ParseParameters(a,b,h,owner,d,e,f,&first,&scale,&second,&third,&result)) return false;
  Form* form = FUN_00539280(owner,first,second,third,result,scale);
- if(form) { unsigned id = form->id; FUN_00516790(&id,output); }
+ if(form) { unsigned id = form->id; Script_PutNumericIDInDouble(&id,output); }
  return true;
 }
 }
@@ -55594,15 +55632,15 @@ int unk58;
 int unk5c;
 Process* process;
 };
-bool FUN_00517950(void*,void*,void*,Ref*,void*,void*,void*,Ref**,int*,int*);
+bool Script_ParseParameters(void*,void*,void*,Ref*,void*,void*,void*,Ref**,int*,int*);
 // pdb: Script::CreateDetectionEventFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052f850(void* p,void* s,Ref* self,void* owner,void* script,void* events,void* result,void* offset) {
+bool Script_CreateDetectionEventFunction(void* p,void* s,Ref* self,void* owner,void* script,void* events,void* result,void* offset) {
  if(self) {
  Ref* target=0;
  int value=0;
  int mode=3;
- if(!FUN_00517950(p,s,offset,self,owner,script,events,&target,&value,&mode)) return false;
+ if(!Script_ParseParameters(p,s,offset,self,owner,script,events,&target,&value,&mode)) return false;
  if(target && target->isActor()) {
  Ref* actor=target;
  Process* process=actor->process;
@@ -55740,18 +55778,18 @@ virtual void slot1c8();
 virtual void slot1cc();
 virtual void* getNode();
 };
-struct Manager {int active;void FUN_0069e4e0(Ref*,int,int);void FUN_0069e7d0();};
+struct Manager {int active;void FOVATSEffectManager_SetTarget(Ref*,int,int);void FOVATSEffectManager_ClearMultiTargets();};
 Manager* FUN_00619e50();
-bool FUN_00517950(void*,void*,void*,Ref*,void*,void*,void*,...);
+bool Script_ParseParameters(void*,void*,void*,Ref*,void*,void*,void*,...);
 // pdb: Script::DeactivateAllHighlightsFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_00520740(void* params,void* data,Ref* self,void* container,void* script,void* locals,void* result,void* offset) {
+bool Script_DeactivateAllHighlightsFunction(void* params,void* data,Ref* self,void* container,void* script,void* locals,void* result,void* offset) {
  float value=15.0f;
  float x,y,z;
- if(!FUN_00517950(params,data,offset,self,container,script,locals,&value,&x,&y,&z)) return false;
+ if(!Script_ParseParameters(params,data,offset,self,container,script,locals,&value,&x,&y,&z)) return false;
  if(self && self->getNode()) {
-  FUN_00619e50()->FUN_0069e4e0(0,0,0);
-  FUN_00619e50()->FUN_0069e7d0();
+  FUN_00619e50()->FOVATSEffectManager_SetTarget(0,0,0);
+  FUN_00619e50()->FOVATSEffectManager_ClearMultiTargets();
   FUN_00619e50()->active=0;
  }
  return true;
@@ -55761,10 +55799,11 @@ bool FUN_00520740(void* params,void* data,Ref* self,void* container,void* script
 }   // namespace f3m_00520740
 
 // @f3 0x0052db10
+// name: medium confidence, the symbol link and a separate reading agree
 extern const char DAT_00dd741c[], DAT_00dd73ec[];
 namespace f3m_0052db10 {
 namespace Command52db10 {
-struct Entry { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c; int state; void FUN_00547860(int); };
+struct Entry { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c; int state; void BGSQuestObjective_SetState(int); };
 struct Form {
 virtual void slot0();
 virtual void slot1();
@@ -55862,22 +55901,22 @@ int unk38;
 unsigned char flags;
 Entry* TESQuest_GetObjective(int);
 };
-bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Form**,int*,int*);
+bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,Form**,int*,int*);
 void FUN_00887da0(const char*,...);
 // pdb: Script::SetObjectiveCompletedFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::SetObjectiveDisplayedFunction)
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool FUN_0052db10(void* p,void* s,void* self,void* owner,void* script,void* events,void* result,void* offset) {
+bool Script_SetObjectiveCompletedFunction(void* p,void* s,void* self,void* owner,void* script,void* events,void* result,void* offset) {
  Form* form;
  int stage;
  int enabled;
- if(!FUN_00517950(p,s,offset,self,owner,script,events,&form,&stage,&enabled)) return false;
+ if(!Script_ParseParameters(p,s,offset,self,owner,script,events,&form,&stage,&enabled)) return false;
  if(form) {
  Entry* entry=form->TESQuest_GetObjective(stage);
  if(entry) {
  if(!(form->flags&2)) {
  if(enabled) {
- if(entry->state<=1) entry->FUN_00547860(((unsigned char)entry->state&1)|2);
- } else entry->FUN_00547860(0);
+ if(entry->state<=1) entry->BGSQuestObjective_SetState(((unsigned char)entry->state&1)|2);
+ } else entry->BGSQuestObjective_SetState(0);
  }
  } else { unsigned id=form->id; FUN_00887da0(DAT_00dd741c,stage,form->name(),id); }
  } else { unsigned id=form->id; FUN_00887da0(DAT_00dd73ec,form->name(),id); }
@@ -55890,7 +55929,7 @@ bool FUN_0052db10(void* p,void* s,void* self,void* owner,void* script,void* even
 namespace f3m_00532060 {
 extern char DAT_00f47aa8[];
 extern char DAT_00f47ac4[];
-extern "C" void* __cdecl FUN_00c0050a(void*, int, void*, void*, int);
+extern "C" void* __cdecl __RTDynamicCast_2(void*, int, void*, void*, int);
 extern "C" double __cdecl FUN_00c00d40(double);
 extern "C" void _ReadWriteBarrier(void);
 
@@ -55920,13 +55959,13 @@ struct QImpactData {
     int unk4c; int unk50;
     float unk54; float unk58;
 };
-struct QImpactSet { QImpactData* FUN_0050a0f0(int material); };
+struct QImpactSet { QImpactData* BGSImpactDataSet_GetImpactData(int material); };
 struct QWeapon {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; int unke8; int unkec; int unkf0; int unkf4; int unkf8; int unkfc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4;
     QImpactSet* unk1f8;
     QImpactData* FUN_004bc720(int a);
 };
-struct QPlayer { QWeapon* FUN_006f6c90(); };
+struct QPlayer { QWeapon* Actor_GetCurrentWeapon(); };
 struct QRace { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; QSub30 unk30; };
 struct QActor { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; QRace* unk1c; bool FUN_006f95f0(); };
 struct QCell;
@@ -55937,7 +55976,7 @@ struct QRef {
 };
 struct QGlobal { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; QAVObj* unkac; };
 struct QMgr { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; void FUN_00435750(); };
-struct QRng { int FUN_0086c4b0(int a); };
+struct QRng { int BSRandom_UnsignedInt(int a); };
 QRng* FUN_0044a2d0();
 int __cdecl FUN_00509780(int a);
 extern QGlobal* DAT_0107a224;
@@ -55968,10 +56007,10 @@ struct QParams {
     int unk74; int unk78;
     QParams();
 };
-struct QDecalMgr { void FUN_0046ad40(QParams& params, int type, int a3); };
+struct QDecalMgr { void BGSDecalManager_AddDecal(QParams& params, int type, int a3); };
 QDecalMgr* __cdecl FUN_0046b690();
 
-__forceinline float QRandU() { QRng* r = FUN_0044a2d0(); return (float)(unsigned int)r->FUN_0086c4b0(-1); }
+__forceinline float QRandU() { QRng* r = FUN_0044a2d0(); return (float)(unsigned int)r->BSRandom_UnsignedInt(-1); }
 __forceinline float QRandRangeR(float max, float min) { return (float)(min + (max - min) * (double)QRandU() * 2.3283064365386963e-10); }
 
 // pdb: Script::AddDecal | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
@@ -55987,16 +56026,16 @@ bool __cdecl FUN_00532060(void* a1, void* a2, QRef* thisObj)
         if (thisObj->Get3D())
         {
             QNode* node = thisObj->Get3D();
-            QWeapon* weapon = DAT_0107a104->FUN_006f6c90();
+            QWeapon* weapon = DAT_0107a104->Actor_GetCurrentWeapon();
             QImpactData* data = 0;
             if (thisObj->IsActor())
             {
-                QActor* actor = (QActor*)FUN_00c0050a(thisObj, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
+                QActor* actor = (QActor*)__RTDynamicCast_2(thisObj, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
                 int material = actor->FUN_006f95f0() ? 4 : actor->unk1c->unk30.GetMaterial();
                 QImpactSet* set = weapon ? weapon->unk1f8 : 0;
                 _ReadWriteBarrier();
                 if (set)
-                    data = set->FUN_0050a0f0(material);
+                    data = set->BGSImpactDataSet_GetImpactData(material);
                 else
                     data = 0;
             }
@@ -56012,7 +56051,7 @@ bool __cdecl FUN_00532060(void* a1, void* a2, QRef* thisObj)
             if (!texture)
             {
                 QImpactSet* defSet = DAT_01071a24;
-                data = defSet->FUN_0050a0f0(FUN_00509780(6));
+                data = defSet->BGSImpactDataSet_GetImpactData(FUN_00509780(6));
                 if (data)
                     texture = data->unk48;
                 else
@@ -56036,14 +56075,14 @@ bool __cdecl FUN_00532060(void* a1, void* a2, QRef* thisObj)
                 params.m_pkNode = thisObj->Get3D();
                 if (!params.m_pkCell)
                     params.m_pkCell = cell;
-                FUN_0046b690()->FUN_0046ad40(params, 1, 1);
+                FUN_0046b690()->BGSDecalManager_AddDecal(params, 1, 1);
                 return true;
             }
             params.m_kDir = camera->m_kRotate.GetCol0();
             params.m_pkRef = thisObj;
             if (!params.m_pkCell)
                 params.m_pkCell = cell;
-            FUN_0046b690()->FUN_0046ad40(params, 2, 1);
+            FUN_0046b690()->BGSDecalManager_AddDecal(params, 2, 1);
         }
     }
     else if (DAT_0107a0d8->unk34)
@@ -56055,6 +56094,7 @@ bool __cdecl FUN_00532060(void* a1, void* a2, QRef* thisObj)
 }
 
 // @f3 0x0053f1a0
+// name: inferred, medium confidence (two separate readings agree): Script::SetGameSettingFunction
 extern const char DAT_00dd978c[];
 extern const char DAT_00dd9770[];
 extern const char DAT_00dd97bc[];
@@ -56067,28 +56107,28 @@ namespace f3m_0053f1a0 {
 namespace f3m_0053f1a0 {
 
 struct ParamInfo; struct TESObjectREFR; struct Script; struct ScriptEventList;
-bool __cdecl FUN_00517950(ParamInfo*, void*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptEventList*, ...);
-void __cdecl FUN_00403080();
+bool __cdecl Script_ParseParameters(ParamInfo*, void*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptEventList*, ...);
+void __cdecl GameSettingCollection_Constructor();
 void __cdecl FUN_006195d0(const char* fmt, ...);
-int __cdecl FUN_00a9d930(const char* name);
+int __cdecl Setting_GetType(const char* name);
 double __cdecl FUN_00c0468a(const char* s);
-int __cdecl FUN_00c047de(const char* s);
+int __cdecl crt_atol(const char* s);
 
 
 struct QSetting53f1a0 {
     void* vptr;
     union { int i; float f; char* s; } value;
     char* name;
-    int GetType() const { return FUN_00a9d930(name); }
+    int GetType() const { return Setting_GetType(name); }
     const char* GetName() const { return name; }
-    void FUN_00a9da90(const char* str);
-    float* FUN_00401eb0();
+    void Setting_OperatorAssign(const char* str);
+    float* CombatController_SetActualMoveMode();
     int* FUN_004241e0();
 };
 
 struct QSettingMap53f1a0 { bool FUN_00bea7b0(const char* name, QSetting53f1a0*& out); };
 
-bool __cdecl FUN_0053f1a0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj, TESObjectREFR* containingObj,
+bool __cdecl Script_SetGameSettingFunction(ParamInfo* paramInfo, void* scriptData, TESObjectREFR* thisObj, TESObjectREFR* containingObj,
     Script* scriptObj, ScriptEventList* eventList, double* result, unsigned int* opcodeOffsetPtr)
 {
     
@@ -56096,16 +56136,16 @@ bool __cdecl FUN_0053f1a0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
     LookupOrFloat found;
     char valueBuf[0x200];
     char nameBuf[0x200];
-    if (!FUN_00517950(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, nameBuf, valueBuf))
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, nameBuf, valueBuf))
         return false;
-    FUN_00403080();
+    GameSettingCollection_Constructor();
     found.ptr = 0;
     ((QSettingMap53f1a0*)(DAT_010701a8 + 0x10c))->FUN_00bea7b0(nameBuf, found.ptr);
     QSetting53f1a0* setting = *(QSetting53f1a0* volatile*)&found.ptr;
     if (setting) {
         switch (setting->GetType()) {
         case 6:
-            setting->FUN_00a9da90(valueBuf);
+            setting->Setting_OperatorAssign(valueBuf);
             if (DAT_0117c250)
                 FUN_006195d0(DAT_00dd97bc, setting->name, setting->value.s);
             break;
@@ -56114,11 +56154,11 @@ bool __cdecl FUN_0053f1a0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
             setting->value.f = found.f;
             if (DAT_0117c250) {
                 const char* n = setting->name;
-                FUN_006195d0(DAT_00dd97a4, n, *setting->FUN_00401eb0());
+                FUN_006195d0(DAT_00dd97a4, n, *setting->CombatController_SetActualMoveMode());
             }
             break;
         case 3:
-            setting->value.i = FUN_00c047de(valueBuf);
+            setting->value.i = crt_atol(valueBuf);
             if (DAT_0117c250) {
                 const char* n = setting->name;
                 FUN_006195d0(DAT_00dd978c, n, *setting->FUN_004241e0());
@@ -56138,6 +56178,7 @@ bool __cdecl FUN_0053f1a0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }   // namespace f3m_0053f1a0
 
 // @f3 0x0053ccf0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
 #include <stdarg.h>
 namespace QuestDiagnostic53cc {
@@ -56724,12 +56765,12 @@ namespace QuestDiagnostic53cc {
         unsigned unk60c;
         unsigned unk610;
         Quest* unk614;
-        Node* FUN_0076cf30();
+        Node* PlayerCharacter_GetCurrentTargetList();
         Quest* ActiveQuest() { return unk614; }
     };
     struct Heap {
-        void FUN_0086ba60(void*);
-        void* FUN_0086b930(unsigned int);
+        void MemoryManager_Deallocate(void*);
+        void* MemoryManager_Allocate(unsigned int);
     };
     extern Heap DAT_01090a78;
     extern Player* DAT_0107a104;
@@ -56744,17 +56785,17 @@ namespace QuestDiagnostic53cc {
         char* text;
         unsigned short size, capacity;
         DebugString() { Init(); }
-        ~DebugString() { FUN_004019c0(0, 0); }
+        ~DebugString() { BSStringT_Set(0, 0); }
         void Init() { text = 0; SetLength(0); SetMaxLength(0); }
         const char* String() const { return text; }
         unsigned int MaxLength() { return capacity; }
         void SetLength(unsigned int length) { size = length <= 0xffff ? (unsigned short)length : 0xffff; }
         void SetMaxLength(unsigned int length) { capacity = length <= 0xffff ? (unsigned short)length : 0xffff; }
-        bool FUN_004019c0(const char* source, unsigned int minimumCapacity);
-        int FUN_00403870(const char* format, va_list arguments);
+        bool BSStringT_Set(const char* source, unsigned int minimumCapacity);
+        int BSStringT_VSPrintF(const char* format, va_list arguments);
         int __cdecl FUN_00403a00(const char* format, ...);
     };
-    inline bool DebugString::FUN_004019c0(const char* source, unsigned int minimumCapacity)
+    inline bool DebugString::BSStringT_Set(const char* source, unsigned int minimumCapacity)
     {
         unsigned int length = source ? StringLength(source) : 0;
         unsigned int maximum = CapacityMaximum(length, minimumCapacity);
@@ -56766,46 +56807,46 @@ namespace QuestDiagnostic53cc {
                     text[0] = 0;
             } else {
                 if (text)
-                    DAT_01090a78.FUN_0086ba60(text);
+                    DAT_01090a78.MemoryManager_Deallocate(text);
                 text = 0;
                 maximum = 0;
                 SetMaxLength(maximum);
             }
         } else {
             char* previous = text;
-            text = (char*)DAT_01090a78.FUN_0086b930(maximum + 1);
+            text = (char*)DAT_01090a78.MemoryManager_Allocate(maximum + 1);
             if (source)
                 FUN_00bffa60(text, source, length + 1);
             else
                 text[0] = 0;
             if (previous)
-                DAT_01090a78.FUN_0086ba60(previous);
+                DAT_01090a78.MemoryManager_Deallocate(previous);
             SetMaxLength(maximum);
         }
         SetLength(length);
         return length != 0;
     }
-    inline int DebugString::FUN_00403870(const char* format, va_list arguments)
+    inline int DebugString::BSStringT_VSPrintF(const char* format, va_list arguments)
     {
         char buffer[1024];
         int result = FUN_00c010b9(buffer, format, arguments);
-        FUN_004019c0(buffer, 0);
+        BSStringT_Set(buffer, 0);
         return result;
     }
     inline int __cdecl DebugString::FUN_00403a00(const char* format, ...)
     {
         va_list arguments;
         va_start(arguments, format);
-        return FUN_00403870(format, arguments);
+        return BSStringT_VSPrintF(format, arguments);
     }
     void __cdecl FUN_006195d0(const char*, ...);
     // pdb: Script::ShowQuestTargetsFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, low, conflict (skyrim: `anonymous namespace'::ShowQuestTargetsFunctor::operator())
     // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-    bool __cdecl FUN_0053ccf0(const void* apParameters, const char* apCompiledParams, Ref* apRefObject, Ref* apContainer, void* apScript, void* apScriptLocals, double& afReturnValue, unsigned int& auiOffset)
+    bool __cdecl Script_ShowQuestTargetsFunction(const void* apParameters, const char* apCompiledParams, Ref* apRefObject, Ref* apContainer, void* apScript, void* apScriptLocals, double& afReturnValue, unsigned int& auiOffset)
     {
         if (DAT_0107a104->ActiveQuest()) {
             FUN_006195d0(DAT_00dd9460, DAT_0107a104->ActiveQuest()->GetName());
-            Node* list = DAT_0107a104->FUN_0076cf30();
+            Node* list = DAT_0107a104->PlayerCharacter_GetCurrentTargetList();
             if (!list)
                 FUN_006195d0(DAT_00dd8220);
             else
@@ -56816,7 +56857,7 @@ namespace QuestDiagnostic53cc {
                 list = list->GetNext();
                 DebugString referenceName;
                 DebugString doorName;
-                doorName.FUN_004019c0(DAT_00dd9438, 0);
+                doorName.BSStringT_Set(DAT_00dd9438, 0);
                 Ref* original = item->TESQuestTarget_GetReference(false);
                 Ref* target = item->TESQuestTarget_GetReference(true);
                 if (target && original) {
@@ -56843,7 +56884,7 @@ namespace QuestDiagnostic53cc {
 #include <math.h>
 
 namespace maptest {
-struct Heap { void* FUN_0086b930(unsigned); };
+struct Heap { void* MemoryManager_Allocate(unsigned); };
 extern Heap DAT_01090a78;
 void* __cdecl FUN_0089eb90(unsigned);
 void __cdecl FUN_0089ec40(void*);
@@ -56856,18 +56897,18 @@ struct Pt3 {
  Pt3(float a,float b,float c):x(a),y(b),z(c) {}
  Pt3& operator+=(const Pt3& p) { x += p.x; y += p.y; z += p.z; return *this; }
  Pt3 operator-(const Pt3& p) const { return Pt3(x-p.x,y-p.y,z-p.z); }
- static void* operator new[](unsigned n) { return DAT_01090a78.FUN_0086b930(n); }
+ static void* operator new[](unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); }
 };
 struct Pt2 {
  float x,y;
  Pt2() {}
  Pt2(float a,float b):x(a),y(b) {}
- static void* operator new[](unsigned n) { return DAT_01090a78.FUN_0086b930(n); }
+ static void* operator new[](unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); }
 };
 struct Rgba {
  float r,g,b,a;
  Rgba(float fr = 0.0f,float fg = 0.0f,float fb = 0.0f,float fa = 0.0f) { r = fr; g = fg; b = fb; a = fa; }
- static void* operator new[](unsigned n) { return DAT_01090a78.FUN_0086b930(n); }
+ static void* operator new[](unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); }
 };
 struct Mat3 {
  float m00,m01,m02,m10,m11,m12,m20,m21,m22;
@@ -56898,9 +56939,9 @@ template <class T> struct Ptr {
 struct Cell {
  void TESObjectCELL_AdjustCoordForNorthRotation(const Pt3*,Pt3*,bool);
  void* TESObjectCELL_GetIntSeenSection(int,int,int);
- void FUN_004df340(int,int,Ptr<Tex>*);
+ void TESObjectCELL_GetInteriorLocalMapTexture(int,int,Ptr<Tex>*);
  void* FUN_004d3db0();
- void FUN_004df240(Ptr<Tex>*);
+ void TESObjectCELL_GetExteriorLocalMapTexture(Ptr<Tex>*);
  float FUN_004d3ca0();
 };
 struct World { Cell* TESWorldSpace_GetCellFromCellCoord(int,int); };
@@ -57149,7 +57190,7 @@ struct AVObj {
  void SetRotate(const Mat3& r) { rotate = r; }
  static void* operator new(unsigned n) {return FUN_0089eb90(n);}
  static void operator delete(void* p) {FUN_0089ec40(p);}
- void FUN_004236f0(TexProp*);
+ void NiAVObject_AttachProperty(TexProp*);
  void FUN_008264c0(UpdateData&);
  void FUN_008268a0();
 };
@@ -57181,28 +57222,28 @@ struct TexProp {
  TexProp();
  static void* operator new(unsigned n) {return FUN_0089eb90(n);}
  static void operator delete(void* p) {FUN_0089ec40(p);}
- void FUN_00530a70(Tex*);
- void FUN_0049f050(int);
+ void NiTexturingProperty_SetBaseTexture(Tex*);
+ void NiTexturingProperty_SetBaseClampMode(int);
  void SetField(unsigned short value,unsigned mask,unsigned shift) { flags = (flags & ~(unsigned short)mask) | (value << (unsigned short)shift); }
  void SetApplyMode(unsigned short mode) { SetField(mode,0xe,1); }
 };
-struct Manager {void FUN_00433df0(Node*,float);};
+struct Manager {void TES_AddTempDebugObject(Node*,float);};
 extern Player* DAT_0107a104;
 extern Manager* DAT_0107a0d8;
 extern unsigned DAT_0106e9cc;
 extern Pt3 DAT_0108ec68;
 extern Rgba DAT_00f73220;
 extern Mat3 DAT_00f72574;
-bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
+bool __cdecl Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,int*);
 float __cdecl FUN_006f0300();
 int __cdecl TESObjectCELL_GetSeenValue(const Pt3*);
-AVObj* __cdecl FUN_0047a320(Pt3,Pt3,Pt3,const Rgba&,bool);
+AVObj* __cdecl MakeTriangle(Pt3,Pt3,Pt3,const Rgba&,bool);
 // pdb: Script::TestLocalMap | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0053a8b0(void* p1, void* p2, void* p3, void* p4, void* p5, void* p6, void* p7, void* p8)
+bool __cdecl Script_TestLocalMap(void* p1, void* p2, void* p3, void* p4, void* p5, void* p6, void* p7, void* p8)
 {
     int fog = 0;
-    if (!FUN_00517950(p1,p2,p8,p3,p4,p5,p6,&fog)) return false;
+    if (!Script_ParseParameters(p1,p2,p8,p3,p4,p5,p6,&fog)) return false;
     Node* node = new Node(0);
     Pt3 playerPos = *DAT_0107a104->GetPosition();
     playerPos.z += 10.0;
@@ -57234,7 +57275,7 @@ bool __cdecl FUN_0053a8b0(void* p1, void* p2, void* p3, void* p4, void* p5, void
                 int seenY = intSectionY + sectY - (mapSide >> 1);
                 sectOffset = Pt3(float(seenX * 4096 + 2048),float(seenY * 4096 + 2048),0);
                 seenData = seenCell->TESObjectCELL_GetIntSeenSection(seenX,seenY,0);
-                seenCell->FUN_004df340(seenX,seenY,&mapTex);
+                seenCell->TESObjectCELL_GetInteriorLocalMapTexture(seenX,seenY,&mapTex);
             }
         } else {
             World* world = DAT_0107a104->FUN_004e8880();
@@ -57244,7 +57285,7 @@ bool __cdecl FUN_0053a8b0(void* p1, void* p2, void* p3, void* p4, void* p5, void
             int cellY = cellSectionY + sectY - (mapSide >> 1);
             sectOffset = Pt3(float(cellX * 4096),float(cellY * 4096),0);
             if (world) seenCell = world->TESWorldSpace_GetCellFromCellCoord(cellX,cellY);
-            if (seenCell) { seenData = seenCell->FUN_004d3db0(); seenCell->FUN_004df240(&mapTex); }
+            if (seenCell) { seenData = seenCell->FUN_004d3db0(); seenCell->TESObjectCELL_GetExteriorLocalMapTexture(&mapTex); }
         }
         Pt3* verts = new Pt3[arraySize];
         Pt3* norm = new Pt3[arraySize];
@@ -57294,10 +57335,10 @@ bool __cdecl FUN_0053a8b0(void* p1, void* p2, void* p3, void* p4, void* p5, void
         shape->SetTranslate(float(mapSize * int(sectX)) + mapSize / 2.0 - seenSize / 2.0,float(mapSize * int(sectY)) + mapSize / 2.0 - seenSize / 2.0,0);
         if (mapTex) {
             TexProp* texProp = new TexProp;
-            texProp->FUN_00530a70(mapTex);
-            texProp->FUN_0049f050(0);
+            texProp->NiTexturingProperty_SetBaseTexture(mapTex);
+            texProp->NiTexturingProperty_SetBaseClampMode(0);
             texProp->SetApplyMode(2);
-            shape->FUN_004236f0(texProp);
+            shape->NiAVObject_AttachProperty(texProp);
             mapTex = 0;
         }
     }
@@ -57322,7 +57363,7 @@ bool __cdecl FUN_0053a8b0(void* p1, void* p2, void* p3, void* p4, void* p5, void
     Pt3 pointN(0,1.5f,1);
     Pt3 pointSE(0.5f,-0.5f,1);
     Pt3 pointSW(-0.5f,-0.5f,1);
-    AVObj* mark = FUN_0047a320(pointN,pointSE,pointSW,Rgba(1,0,0,0),1);
+    AVObj* mark = MakeTriangle(pointN,pointSE,pointSW,Rgba(1,0,0,0),1);
     mark->SetTranslate(playerOffset);
     Mat3 markRot = DAT_00f72574;
     markRot.MakeZRotation(float(DAT_0107a104->GetCell()->FUN_004d3ca0() + DAT_0107a104->GetRotation().z));
@@ -57332,7 +57373,7 @@ bool __cdecl FUN_0053a8b0(void* p1, void* p2, void* p3, void* p4, void* p5, void
     UpdateData updateData(0);
     node->FUN_008264c0(updateData);
     node->FUN_008268a0();
-    DAT_0107a0d8->FUN_00433df0(node,30.0f);
+    DAT_0107a0d8->TES_AddTempDebugObject(node,30.0f);
     return true;
 }
 
@@ -57342,7 +57383,7 @@ bool __cdecl FUN_0053a8b0(void* p1, void* p2, void* p3, void* p4, void* p5, void
 #include <stddef.h>
 #include <string.h>
 namespace showmsg {
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct Str {
  char* data; unsigned short len; unsigned short maxLen;
@@ -57356,13 +57397,13 @@ struct Str {
 void Str::FUN_00401b10()
 {
  if (data) {
-  DAT_01090a78.FUN_0086ba60(data);
+  DAT_01090a78.MemoryManager_Deallocate(data);
   data = 0;
   maxLen = 0;
   len = 0;
  }
 }
-struct Cond { int unk00; int unk04; bool FUN_005ade90(void* actor, int zeroA, bool* outFlag, int zeroB); };
+struct Cond { int unk00; int unk04; bool TESCondition_IsTrue(void* actor, int zeroA, bool* outFlag, int zeroB); };
 struct Button { Str text; Cond cond; };
 struct ButtonNode {
  Button* item; ButtonNode* next;
@@ -57394,15 +57435,15 @@ extern void* DAT_0107a104;
 void __cdecl FUN_0051e270();
 inline void ResetButton() { DAT_00f50b78 = 0xff; DAT_01071b80 = 0; }
 void __cdecl FUN_00619700(const char* text, int unused, const char* title, void (__cdecl* callback)(), int zero, int kind, ...);
-bool __cdecl FUN_0061b850(const char* text, int unused, const char* soundA, const char* soundB, float time);
+bool __cdecl Interface_ShowMessage(const char* text, int unused, const char* soundA, const char* soundB, float time);
 bool __cdecl FUN_0053a370(void* paramInfo, void* scriptData, Ref* thisObj, void* containingObj, Scr* scriptObj, void* eventList, void* result, unsigned* opcodeOffset, const char* text, Str* out);
-bool __cdecl FUN_00517950(void* paramInfo, void* scriptData, unsigned* opcodeOffset, Ref* thisObj, void* containingObj, Scr* scriptObj, void* eventList, Msg** out);
+bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned* opcodeOffset, Ref* thisObj, void* containingObj, Scr* scriptObj, void* eventList, Msg** out);
 // pdb: Script::MessageFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_0053dd40(void* paramInfo, void* scriptData, Ref* thisObj, void* containingObj, Scr* scriptObj, void* eventList, void* result, unsigned* opcodeOffset)
 {
  Msg* msg = 0;
- if (!FUN_00517950(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, eventList, &msg))
+ if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, eventList, &msg))
   return false;
  if (!msg)
   return false;
@@ -57423,7 +57464,7 @@ bool __cdecl FUN_0053dd40(void* paramInfo, void* scriptData, Ref* thisObj, void*
  memset(labels, 0, sizeof(labels));
  while (node && node->GetItem() && count < 10) {
   bool passed;
-  if (node->GetItem()->cond.FUN_005ade90(DAT_0107a104, 0, &passed, 0)) {
+  if (node->GetItem()->cond.TESCondition_IsTrue(DAT_0107a104, 0, &passed, 0)) {
    labels[count] = node->GetItem()->text.String();
    none = false;
   } else {
@@ -57437,7 +57478,7 @@ bool __cdecl FUN_0053dd40(void* paramInfo, void* scriptData, Ref* thisObj, void*
  if (msg->IsMessageBox()) {
   FUN_00619700(text.String(), 0, msg->fullName.GetName(), FUN_0051e270, 0, 23, labels[0], labels[1], labels[2], labels[3], labels[4], labels[5], labels[6], labels[7], labels[8], labels[9], 0);
  } else if (text.FUN_00402240()) {
-  FUN_0061b850(text.String(), 0, 0, 0, (float)msg->GetDisplayTime());
+  Interface_ShowMessage(text.String(), 0, 0, 0, (float)msg->GetDisplayTime());
  }
  return true;
 }
@@ -57620,8 +57661,8 @@ struct SpawnRef {
  int unk38;
  void* cell;
  void* FUN_004e8880();
- int FUN_004ec070(int);
- void FUN_004e7300(float);
+ int TESObjectREFR_GetCalcLevel(int);
+ void TESObjectREFR_SetHealth(float);
 };
 struct SpawnItem;
 struct SpawnEntry {int count;SpawnItem* item;};
@@ -57632,7 +57673,7 @@ struct SpawnList {
  void FUN_00452710();void FUN_00453510();
  SpawnList(){FUN_00452710();}~SpawnList(){FUN_00453510();}
 };
-struct LevelList {void FUN_00456ba0(int,int,SpawnList*,int);};
+struct LevelList {void TESLeveledList_CalculateCurrentFormList(int,int,SpawnList*,int);};
 struct SpawnItem {
  virtual void slot0();
  virtual void slot4();
@@ -57703,14 +57744,14 @@ struct SpawnItem {
  int unk24;
  int unk28;
  int unk2c;
- float FUN_004b2220();
+ float TESBoundObject_GetBoundSize();
 };
 // form types 0x2c and 0x2d: two leveled-list forms, each with its list after the base form
 struct LeveledCreatureItem : SpawnItem {LevelList list;};
 struct LeveledCharacterItem : SpawnItem {LevelList list;};
 struct BoundItem {virtual void a();virtual void b();virtual void c();virtual void d();virtual unsigned value();};
-BoundItem* FUN_004566c0(SpawnItem*);
-struct RandomState {unsigned FUN_0086c4b0(unsigned);};
+BoundItem* TESHealthForm_GetFormAsHealthForm(SpawnItem*);
+struct RandomState {unsigned BSRandom_UnsignedInt(unsigned);};
 RandomState* __stdcall FUN_0044a2d0();
 struct __declspec(align(16)) SpawnQuad { float x,y,z,w; };
 extern unsigned int DAT_01092a50;
@@ -57734,7 +57775,7 @@ struct FUN_00468f40 {
 typedef FUN_00468f40 SpawnQuery;
 struct CollisionManager {bool FUN_004330f0(SpawnPoint*);void FUN_0043b770(SpawnQuery*);};
 extern CollisionManager* DAT_0107a0d8;
-struct PlacementManager {SpawnRef* FUN_0043def0(SpawnItem*,SpawnPoint*,SpawnPoint*,void*,void*,int,int,int);};
+struct PlacementManager {SpawnRef* TESDataHandler_CreateReferenceAtLocation(SpawnItem*,SpawnPoint*,SpawnPoint*,void*,void*,int,int,int);};
 extern PlacementManager* DAT_0106cdcc;
 // pdb: Script::PlaceAtMeFunctionBase | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apPlaceAtRef, apObject, aiCount, aiDistance, aiDirection, afHealthPerc
@@ -57762,7 +57803,7 @@ SpawnRef* __cdecl FUN_00539280(SpawnRef* source,SpawnItem* item,int count,int di
  }
  SpawnPoint positions[9];positions[0]=position;
  RandomState* rng=FUN_0044a2d0();
- unsigned random=rng->FUN_0086c4b0(~0u);
+ unsigned random=rng->BSRandom_UnsignedInt(~0u);
  float randomFraction=(float)((float)random*2.3283064365386963e-10);
  float angle=(float)(randomFraction*0.7853981852531433);
  for(int n=1;n<9;++n){
@@ -57773,7 +57814,7 @@ SpawnRef* __cdecl FUN_00539280(SpawnRef* source,SpawnItem* item,int count,int di
  }
  if(item->type!=0x2c && item->type!=0x2d){
   if(item->placeable()){
-  BoundItem* bound=FUN_004566c0(item);
+  BoundItem* bound=TESHealthForm_GetFormAsHealthForm(item);
   bool bypass=false;
   if(!DAT_0107a0d8->FUN_004330f0(source->position()))bypass=true;
   int pointIndex=0;
@@ -57787,30 +57828,30 @@ SpawnRef* __cdecl FUN_00539280(SpawnRef* source,SpawnItem* item,int count,int di
     DAT_0107a0d8->FUN_0043b770(&query);
     if(query.hit){
      SpawnPoint delta=end-start;delta.FUN_00468d00();
-     float radius=item->FUN_004b2220();SpawnPoint scaled=delta*radius;
+     float radius=item->TESBoundObject_GetBoundSize();SpawnPoint scaled=delta*radius;
      position=end-scaled;
     }else position=end;
     position.z=source->position()->z;
    }else position=*source->position();
    void* cell=source->cell;
-   result=DAT_0106cdcc->FUN_0043def0(item,&position,&rotation,cell,source->FUN_004e8880(),0,0,0);
+   result=DAT_0106cdcc->TESDataHandler_CreateReferenceAtLocation(item,&position,&rotation,cell,source->FUN_004e8880(),0,0,0);
    if(!result)return 0;
-   if(bound)result->FUN_004e7300((float)(bound->value()*fraction));
+   if(bound)result->TESObjectREFR_SetHealth((float)(bound->value()*fraction));
    if(++pointIndex==9)pointIndex=0;
   }
   }
  }else{
-  int level=source->FUN_004ec070(0);
+  int level=source->TESObjectREFR_GetCalcLevel(0);
   SpawnList list;
-  if(item->type==0x2c)((LeveledCreatureItem*)item)->list.FUN_00456ba0(level,count,&list,0);
-  else ((LeveledCharacterItem*)item)->list.FUN_00456ba0(level,count,&list,0);
+  if(item->type==0x2c)((LeveledCreatureItem*)item)->list.TESLeveledList_CalculateCurrentFormList(level,count,&list,0);
+  else ((LeveledCharacterItem*)item)->list.TESLeveledList_CalculateCurrentFormList(level,count,&list,0);
   SpawnListNode* current=&list.head;
   while(current && (current->next || current->value)){
    SpawnEntry* entry=current->value;
    if(entry && entry->item && entry->count>0){
     do {
      void* cell=source->cell;
-     result=DAT_0106cdcc->FUN_0043def0(entry->item,&position,&rotation,cell,source->FUN_004e8880(),0,0,0);
+     result=DAT_0106cdcc->TESDataHandler_CreateReferenceAtLocation(entry->item,&position,&rotation,cell,source->FUN_004e8880(),0,0,0);
     }while(--entry->count>0);
    }
    current=current->next;

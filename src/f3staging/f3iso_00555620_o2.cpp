@@ -12,7 +12,7 @@ namespace f3m_00555620 {
 class TESFile
 {
 public:
-    bool FUN_00449ac0(int first, int second);
+    bool TESFile_OpenTES_2(int first, int second);
     bool TESFile_SetOffset(unsigned int fileOffset);
     unsigned int TESFile_GetTESForm();
     unsigned int currentFormId() const
@@ -38,7 +38,7 @@ public:
 // pdb: TESNPC::FindInFileFast | TESNPC.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(caller_sim), high
 bool TESNPC::TESNPC_FindInFileFast(TESFile* file) const
 {
-    if (file && savedRecordOffset() && file->FUN_00449ac0(0, 0)
+    if (file && savedRecordOffset() && file->TESFile_OpenTES_2(0, 0)
         && file->TESFile_SetOffset(savedRecordOffset()) && file->TESFile_GetTESForm() == DAT_00f4a940
         && file->currentFormId() == formId())
         return true;

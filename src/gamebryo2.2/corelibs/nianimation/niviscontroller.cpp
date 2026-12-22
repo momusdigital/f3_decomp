@@ -28,20 +28,21 @@ struct BSFadeNode
 
 struct FUN_00a57790_shell
 {
-    void __thiscall FUN_00a57790();
+    void __thiscall NiBoolInterpController_Constructor();
 };
 
 extern void* DAT_01097e8c;
 
 // Allocates a 0x38-byte BSFadeNode, runs its constructor, sets its vtable to DAT_01097e8c, and returns the pointer or 0 on allocation failure.
 // @fnv 0x00a44f10
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiUVData::CreateObject | NiUVData.obj | fnv360_0822_retail, objrun_open, low
-void* __cdecl FUN_00a44f10()
+void* __cdecl NiUVData_CreateObject()
 {
     void* mem = BSFadeNode::operator new(0x38);
     if (mem)
     {
-        reinterpret_cast<FUN_00a57790_shell*>(mem)->FUN_00a57790();
+        reinterpret_cast<FUN_00a57790_shell*>(mem)->NiBoolInterpController_Constructor();
         *reinterpret_cast<void**>(mem) = &DAT_01097e8c;
         return mem;
     }
@@ -72,11 +73,11 @@ struct NiStream
     void __thiscall ResetStreamState();
 };
 void __stdcall FUN_00a57c70(NiStream*);
-void __stdcall FUN_00a44d20(NiStream* pStream);
+void __stdcall NiPSysModifierBoolCtlr_LoadBinary(NiStream* pStream);
 // @fnv 0x00a44d20
 // pdb: NiPSysModifierBoolCtlr::LoadBinary | NiPSysModifierBoolCtlr.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-void __stdcall FUN_00a44d20(NiStream* pStream)
+void __stdcall NiPSysModifierBoolCtlr_LoadBinary(NiStream* pStream)
 {
     FUN_00a57c70(pStream);
     if (*(unsigned int*)((char*)pStream + 0xd8) < 0xa010068)
@@ -127,13 +128,13 @@ struct NiTimeController
 
 extern int DAT_0109ac54;
 
-struct FUN_00a57790 : NiTimeController
+struct NiBoolInterpController_Constructor : NiTimeController
 {
-    FUN_00a57790();
+    NiBoolInterpController_Constructor();
 };
 
 // @fnv 0x00a57790
-FUN_00a57790::FUN_00a57790()
+NiBoolInterpController_Constructor::NiBoolInterpController_Constructor()
 {
     SetControllerActive();
     *(int**)this = (int*)&DAT_0109ac54;
@@ -354,7 +355,7 @@ struct CtlA44 : FUN_00a57790_shell
     char m_auiShapeKeys[0x38];
     __forceinline CtlA44()
     {
-        FUN_00a57790();
+        NiBoolInterpController_Constructor();
         *(void***)this = &DAT_01097e8c;
     }
 };
@@ -364,17 +365,17 @@ inline void* __cdecl operator new(unsigned int, void* p)
 }
 struct OwnerA44
 {
-    void FUN_00a57620(CtlA44* pkCtl, unsigned int uiArg);
+    void NiBoolInterpController_CopyMembers(CtlA44* pkCtl, unsigned int uiArg);
     CtlA44* CreateCtlA44(unsigned int uiArg);
 };
-// Allocates a 0x38-byte CtlA44, constructs it in place, passes it with uiArg to FUN_00a57620, and returns it.
+// Allocates a 0x38-byte CtlA44, constructs it in place, passes it with uiArg to NiBoolInterpController_CopyMembers, and returns it.
 // @fnv 0x00a44ec0
 // pdb: NiVisController::CreateClone | NiVisController.obj | tesv_win, caller_sim, low
 CtlA44* OwnerA44::CreateCtlA44(unsigned int uiArg)
 {
     void* pMem = BSFaceGenMorphData::operator new(0x38);
     CtlA44* pkCtl = pMem ? new (pMem) CtlA44 : 0;
-    FUN_00a57620(pkCtl, uiArg);
+    NiBoolInterpController_CopyMembers(pkCtl, uiArg);
     return pkCtl;
 }
 
@@ -481,7 +482,7 @@ class NiVisControllerA44E
   public:
     virtual void vfn_00();
     bool NiTimeController_DontDoUpdate(float fTime);
-    void FUN_00a44e10(NiUpdateDataA44E& kUpdateData);
+    void NiVisController_Update(NiUpdateDataA44E& kUpdateData);
 
     bool GetManagerControlled() const
     {
@@ -505,9 +506,10 @@ class NiVisControllerA44E
 };
 
 // @fnv 0x00a44e10
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiVisController::Update | NiVisController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: UpdateData
-void NiVisControllerA44E::FUN_00a44e10(NiUpdateDataA44E& kUpdateData)
+void NiVisControllerA44E::NiVisController_Update(NiUpdateDataA44E& kUpdateData)
 {
     if (GetManagerControlled())
     {

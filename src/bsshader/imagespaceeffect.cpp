@@ -99,12 +99,12 @@ struct Holder
 {
     char _pad[0x38];
     NiTPrimitiveArray_int___ _arr;
-    void FUN_00ba3ba0(unsigned int, int, int, int, int, int, int);
+    void ImageSpaceEffect_SetEffectInputs(unsigned int, int, int, int, int, int, int);
 };
 // @fnv 0x00ba3ba0
 // pdb: ImageSpaceEffect::SetEffectInputs | ImageSpaceEffect.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiEffectIndex, aiInput1, aiInput2, aiInput3, aiFilterMode1, aiFilterMode2, aiFilterMode3
-void Holder::FUN_00ba3ba0(unsigned int auiIndex, int aiValue0, int aiValue1, int aiValue2, int aiValue3, int aiValue4,
+void Holder::ImageSpaceEffect_SetEffectInputs(unsigned int auiIndex, int aiValue0, int aiValue1, int aiValue2, int aiValue3, int aiValue4,
                           int aiValue5)
 {
     int* p = (int*)g_memoryManager.Allocate(24);

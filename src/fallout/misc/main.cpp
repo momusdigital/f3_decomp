@@ -69,13 +69,13 @@ __declspec(dllimport) void __stdcall ExitProcess(unsigned int);
 // Calls FUN_004da670 with pThis[2] and pThis[3]; on failure formats an error message with FUN_0086d580, shows a MessageBoxA and calls ExitProcess(0).
 // @f3 0x006e4240
 extern char DAT_0106f500[];
-int __cdecl FUN_00490420(int, int);
+int __cdecl Renderer_Init(int, int);
 
 // pdb: Main_InitArchive | Main.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: Main::InitRenderer)
 void __fastcall FUN_0086d500(int* pThis)
 {
     char buf[512];
-    if (!FUN_00490420(pThis[2], pThis[3]))
+    if (!Renderer_Init(pThis[2], pThis[3]))
     {
         sprintf(buf, "Failed to initialize renderer.\n%s", DAT_0106f500);
         MessageBoxA((void*)0, buf, "Fallout", 0);
@@ -1256,14 +1256,14 @@ extern NiPointer<NiNode> g_011d86bc;
 
 // Clears the three global objects by assigning null to g_011d86bc, g_011d86a8 and g_011d8690.
 // @f3 0x006e12f0
-struct Receiver799 { void FUN_006e1120(int index); };
+struct Receiver799 { void BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(int index); };
 // pdb: BGSSaveLoadQueuedSubBufferMap::LoadAllQueuedSubBuffers | BGSLoadGameSubBuffer.obj | fnv360_0822_retail, call_gap, low
 void __fastcall FUN_0086beb0(void* self)
 {
     Receiver799* receiver = static_cast<Receiver799*>(self);
-    receiver->FUN_006e1120(0);
-    receiver->FUN_006e1120(1);
-    receiver->FUN_006e1120(2);
+    receiver->BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(0);
+    receiver->BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(1);
+    receiver->BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(2);
 }
 
 
@@ -1381,7 +1381,7 @@ struct ProcessLists
 struct WaterZoneManager
 {
     int m_uiPathPointIndex;
-    void FUN_004e1bc0(BSFaceGenAnimationData* data, ShadowSceneNode* scene);
+    void TESObjectCELL_FindTeleportDoorsForLocation(BSFaceGenAnimationData* data, ShadowSceneNode* scene);
     static void FUN_00872930(int index);
 };
 struct TES
@@ -1400,9 +1400,9 @@ struct FUN_004e2190_shell
 struct MTRenderingSystem_Helper
 {
     void FUN_00ba30f0(int, int);
-    void FUN_00ba3130(int, int);
+    void MTRenderingSystem_WaitOnThreadStage(int, int);
 };
-BSFaceGenAnimationData* __cdecl FUN_00524c90();
+BSFaceGenAnimationData* __cdecl Script_GetFurnitureMarkerID();
 extern ProcessLists g_011c7adc;
 extern FUN_004e2190_shell* g_osGlobals;
 extern TES* g_TES;
@@ -2396,7 +2396,7 @@ struct Receiver86
     Receiver86* FUN_007005d0();
 
     void FUN_0066b0d0(int);
-    void FUN_00b6da10(int);
+    void BSTextureManager_ReturnRenderedTexture(int);
     void FUN_00448420();
     void FUN_008c73a0();
     Receiver86* FUN_008d8520();
@@ -2407,7 +2407,7 @@ struct Receiver86
     void* FUN_0086bf40(unsigned int);
     void FUN_006eb980();
     void* FUN_00717e50();
-    void FUN_005e01b0(void*);
+    void BSSimpleArray_ScalarDeletingDestructor(void*);
     void FUN_0086bb20(void*);
     void FUN_0086bc10(void*);
     int FUN_00aa47c0(void*, int);
@@ -2436,20 +2436,20 @@ struct Receiver86
     void FUN_0086e650();
     void FUN_00ad8740();
     void FUN_00ad8700();
-    void FUN_00ad7740(int);
+    void QueuedPlayer_QueueModels(int);
     unsigned int FUN_0044edb0();
     Receiver86* FUN_004e2190();
     void FUN_00b63620();
-    void FUN_004a4340();
+    void BGSDebris_Compare();
     void FUN_008026b0();
     bool FUN_005dc960();
     unsigned char FUN_00678ce0();
     void FUN_008774a0(int);
 
     void FUN_00b012f0(const char*, const char*);
-    void FUN_004a0370();
+    void TESRegionDataMap_GetMapName();
     void FUN_0086bbd0(void*, int);
-    void FUN_0086bae0(void*, int);
+    void MemoryManager_Reallocate(void*, int);
     void FUN_004a03c0();
     void FUN_00ec16d0(const char*, int, int, int, int, float);
     void FUN_0086cf20(Receiver86*);
@@ -2465,7 +2465,7 @@ struct Receiver86
     void FUN_004fb090(void*);
     void FUN_006ecd40(int(__cdecl*)(...));
     void FUN_006ff880(int);
-    void FUN_005e0200(const void*);
+    void BSSimpleArray_ScalarDeletingDestructor_2(const void*);
 };
 struct Setting86
 {
@@ -2491,7 +2491,7 @@ int __cdecl FUN_006ecd40(...);
 
 Receiver86* __cdecl FUN_006ff580();
 int __cdecl FUN_006ff880(...);
-int __cdecl FUN_005e0200(...);
+int __cdecl BSSimpleArray_ScalarDeletingDestructor_2(...);
 int __cdecl FUN_00403df0(...);
 int __cdecl FUN_00b012f0(...);
 
@@ -2500,9 +2500,9 @@ int __cdecl FUN_0086bda0(...);
 
 int __cdecl FUN_0086d500(...);
 Receiver86* __cdecl FUN_0043c4b0();
-int __cdecl FUN_004a0370(...);
+int __cdecl TESRegionDataMap_GetMapName(...);
 int __cdecl FUN_0086bbd0(...);
-int __cdecl FUN_0086bae0(...);
+int __cdecl MemoryManager_Reallocate(...);
 int __cdecl FUN_0086d590(...);
 int __cdecl FUN_00871c90(...);
 int __cdecl FUN_004a03c0(...);
@@ -2539,7 +2539,7 @@ int __cdecl FUN_0086ba90(...);
 int __cdecl FUN_0086e650(...);
 Receiver86* __cdecl FUN_00453a70();
 int __cdecl FUN_00ad8740(...);
-int __cdecl FUN_00ad7740(...);
+int __cdecl QueuedPlayer_QueueModels(...);
 unsigned char __cdecl FUN_00446e10();
 int __cdecl FUN_0044edb0(...);
 int __cdecl FUN_0078cfc0(...);
@@ -2547,7 +2547,7 @@ int __cdecl FUN_00ad8700(...);
 int __cdecl FUN_004e2190(...);
 int __cdecl FUN_00b63620(...);
 Receiver86* __cdecl FUN_0049fef0();
-int __cdecl FUN_004a4340(...);
+int __cdecl BGSDebris_Compare(...);
 Receiver86* __cdecl FUN_00705910();
 int __cdecl FUN_008026b0(...);
 int __cdecl FUN_005dc960(...);
@@ -2555,7 +2555,7 @@ int __cdecl FUN_00678ce0(...);
 int __cdecl FUN_008774a0(...);
 int __cdecl FUN_00706320(...);
 Receiver86* __cdecl FUN_004a0ea0();
-int __cdecl FUN_00b6da10(...);
+int __cdecl BSTextureManager_ReturnRenderedTexture(...);
 int __cdecl FUN_0066b0d0(...);
 int __cdecl FUN_00683a60(...);
 int __cdecl FUN_00448420(...);
@@ -2568,7 +2568,7 @@ int __cdecl FUN_006eb980(...);
 int __cdecl FUN_0086bf10(...);
 int __cdecl FUN_0086bf40(...);
 int __cdecl FUN_00717e50(...);
-int __cdecl FUN_005e01b0(...);
+int __cdecl BSSimpleArray_ScalarDeletingDestructor(...);
 int __cdecl FUN_0086bb20(...);
 int __cdecl FUN_0086bc10(...);
 int __cdecl FUN_00aa47c0(...);
@@ -2820,7 +2820,7 @@ struct Service
     void FUN_00851d90();
     void FUN_00c3dbf0();
     void FUN_00457d70(int, int, int);
-    void FUN_00b6dd00(Service*, bool);
+    void BSTextureManager_Update(Service*, bool);
     void FUN_007011d0(bool);
     bool FUN_00451530();
     bool FUN_0086ef70();
@@ -2868,7 +2868,7 @@ void* __cdecl FUN_00705990();
 Service* __cdecl FUN_004b7210();
 Service* __cdecl FUN_006ff580();
 bool __cdecl FUN_0070edf0();
-Service* __cdecl FUN_00524c90();
+Service* __cdecl Script_GetFurnitureMarkerID();
 Service* __cdecl FUN_004a0ea0();
 int __cdecl FUN_00683a60();
 Service* __cdecl FUN_0049fef0();
@@ -2914,7 +2914,7 @@ struct StrObj
 struct MTHelper
 {
     void FUN_00ba30f0(int a, int b);
-    void FUN_00ba3130(int a, int b);
+    void MTRenderingSystem_WaitOnThreadStage(int a, int b);
 };
 MTHelper* __cdecl FUN_004ea970();
 
@@ -2934,10 +2934,10 @@ struct FNode
     void FUN_004a0fd0(const char* s);
     void FUN_0041fd00(AnimData* a);
 };
-AnimData* __cdecl FUN_00524c90();
+AnimData* __cdecl Script_GetFurnitureMarkerID();
 struct SSN
 {
-    void FUN_00b5e870(FNode* n);
+    void ShadowSceneNode_PreOnVisible(FNode* n);
 };
 SSN* __cdecl FUN_00450b80(int);
 
@@ -2978,7 +2978,7 @@ struct ShadowNode
     bool FUN_00456610();
     void FUN_00450f90(bool);
     const ShadowVector& FUN_0045bb80();
-    void FUN_00a59c60(ShadowUpdate*);
+    void NiAVObject_Update(ShadowUpdate*);
 };
 struct ShadowView
 {
@@ -2989,10 +2989,10 @@ struct ShadowMap
 {
     ShadowNode* FUN_004e6540();
     ShadowNode* FUN_005bf820();
-    bool FUN_004e6580();
-    void FUN_00b9bb10(float, bool);
+    bool bhkCharacterController_SetPosition_2();
+    void ShadowSceneLight_SetFadeTarget(float, bool);
     void UpdateOutputLight(int, ShadowVector);
-    void FUN_00b9e970(ShadowView*);
+    void ShadowSceneLight_TestFrustumCull(ShadowView*);
     unsigned short FUN_004e6560();
     float GetFirstLightParameter();
     void UpdateShadow(ShadowView*, int);
@@ -3007,8 +3007,8 @@ struct ShadowSystem
     void FUN_00b5c3c0();
     void* FUN_00b5cbd0(ShadowNode*);
     void ShadowSceneNode_SortShadowLights(void*);
-    ShadowMap* FUN_00b5afc0();
-    ShadowMap* FUN_00b5b010();
+    ShadowMap* ShadowSceneNode_GetFirstShadowLight();
+    ShadowMap* ShadowSceneNode_GetNextShadowLight();
     void* FUN_00454b30();
     void FUN_00b5d300(ShadowMap*);
     void FUN_00b5b880(ShadowView*);
@@ -3020,7 +3020,7 @@ struct ShadowRenderer
 struct ShadowTarget
 {
     void FUN_00ba30f0();
-    void FUN_00ba3130();
+    void MTRenderingSystem_WaitOnThreadStage();
 };
 struct ShadowEnvironment
 {
@@ -3223,7 +3223,7 @@ struct RenderHolder
 extern RenderHolder DAT_011dec64;
 struct RenderTextureSource
 {
-    RenderNode* FUN_00b6e110();
+    RenderNode* BSTextureManager_BorrowRenderedTexture();
 };
 extern RenderTextureSource* __stdcall FUN_004a0ea0(void*, int, int, int, int);
 extern void* __cdecl FUN_0043c4b0();
@@ -3324,7 +3324,7 @@ struct NiRenderer
     virtual void slot48();
     virtual void slot49();
     virtual RenderSurface* Target();
-    void FUN_004a0370();
+    void TESRegionDataMap_GetMapName();
     void FUN_004a03c0();
 };
 NiRenderer* FUN_0043c4b0();
@@ -3333,7 +3333,7 @@ struct MTRenderer
     void FUN_00ba2f30();
     void FUN_00ba2fa0();
     void FUN_00ba30f0(int, int);
-    void FUN_00ba3130(int, int);
+    void MTRenderingSystem_WaitOnThreadStage(int, int);
 };
 MTRenderer* FUN_004ea970();
 struct MenuTarget
@@ -3350,8 +3350,8 @@ struct MenuTargetPointer
 extern MenuTargetPointer g_011ded3c;
 struct TextureMgr
 {
-    void FUN_00b6da10(MenuTarget*);
-    MenuTarget* FUN_00b6e110(NiRenderer*, int, int, int, int);
+    void BSTextureManager_ReturnRenderedTexture(MenuTarget*);
+    MenuTarget* BSTextureManager_BorrowRenderedTexture(NiRenderer*, int, int, int, int);
 };
 TextureMgr* __stdcall FUN_004a0ea0();
 extern bool DAT_011f9426;
@@ -3365,7 +3365,7 @@ struct Camera
 {
     void FUN_00712e60(const Rect&);
 };
-Camera* FUN_00524c90();
+Camera* Script_GetFurnitureMarkerID();
 extern Rect DAT_011ad840;
 struct Modifier;
 struct InterfaceManager
@@ -3445,7 +3445,7 @@ struct SceneObject
 };
 void* FUN_00450b80(int);
 void FUN_00b6bee0(void*, void*, BSCullingProcess*);
-void FUN_00b6c0d0(void*, MenuTarget*, int);
+void BSShaderUtil_RenderScene(void*, MenuTarget*, int);
 }  // namespace fnv_00871dc0
 
 extern const char str_010829c4[];
@@ -3513,7 +3513,7 @@ struct P1
 
 struct Mgr
 {
-    BSRenderedTexture* FUN_00b6e110();
+    BSRenderedTexture* BSTextureManager_BorrowRenderedTexture();
 };
 Mgr* __stdcall FUN_004a0ea0(P1* a, int b, int c, int d, int e);
 
@@ -3539,7 +3539,7 @@ struct _Cam_00712e60
 {
     void FUN_00712e60(const _Rect16_00712e60& r);
 };
-_Cam_00712e60* __cdecl FUN_00524c90();
+_Cam_00712e60* __cdecl Script_GetFurnitureMarkerID();
 
 namespace fnv_00874c10 {
 struct BSFaceGenNiNode;
@@ -3549,7 +3549,7 @@ struct BSFaceGenAnimationData
 {
     void FUN_00712e60(void*);
 };
-BSFaceGenAnimationData* __cdecl FUN_00524c90();
+BSFaceGenAnimationData* __cdecl Script_GetFurnitureMarkerID();
 
 struct NiUpdateData
 {
@@ -3791,11 +3791,11 @@ struct Scene
     void FUN_00450f90(bool);
     void FUN_007148c0(int, int);
     void FUN_00712e60(const Rect&);
-    void FUN_00a6faf0(void*);
+    void NiCamera_SetViewFrustum(void*);
     void FUN_007fae70(int);
     Scene* FUN_007fa950();
     Scene* FUN_00875bd0(int);
-    Scene* FUN_00a59d30(void*);
+    Scene* NiAVObject_GetProperty(void*);
     void FUN_0049ed90(int);
     Vec* FUN_0045bb80();
     void* FUN_0045bbe0();
@@ -3804,7 +3804,7 @@ struct Scene
     void FUN_00a29680();
     void* FUN_00b6b260();
     void FUN_00b64570(Scene*, Scene*);
-    void FUN_00a59c60(const Update&);
+    void NiAVObject_Update(const Update&);
     void FUN_00546780(int);
     VecRef* FUN_009611e0();
     void FUN_00870790(Vec);
@@ -3815,7 +3815,7 @@ struct Scene
     Context* FUN_008d80e0();
     Scene* FUN_006629f0();
     void FUN_00c52020(float, int, int, int);
-    void FUN_00ba3130(int, int);
+    void MTRenderingSystem_WaitOnThreadStage(int, int);
 };
 struct Output : Scene
 {
@@ -3969,10 +3969,10 @@ struct Output : Scene
     static __forceinline void operator delete(void*)
     {}
 };
-void* FUN_00aa13e0(unsigned int);
+void* NiMemObject_OperatorNew(unsigned int);
 __forceinline void* Output::operator new(unsigned int n)
 {
-    return FUN_00aa13e0(n);
+    return NiMemObject_OperatorNew(n);
 }
 struct Pointer
 {
@@ -4033,13 +4033,13 @@ bool FUN_007079b0();
 bool FUN_00705a00();
 void* FUN_0040df90();
 void FUN_00b6bee0(Scene*, Scene*, Context*);
-void FUN_00b6c0d0(Scene*, Scene*, int);
+void BSShaderUtil_RenderScene(Scene*, Scene*, int);
 void FUN_00b98380(int, int);
 void FUN_004eced0(int);
 bool FUN_005b9b00();
 void FUN_00b6b790();
 void FUN_00b6b8d0(int, void*);
-Scene* FUN_00524c90();
+Scene* Script_GetFurnitureMarkerID();
 Scene* FUN_00450b80(int);
 struct Main
 {
@@ -4121,7 +4121,7 @@ struct RenderedMenu
 RenderedMenu* __cdecl FUN_00707ad0();
 struct TextureReturnManager
 {
-    void FUN_00b6da10(BSShaderAccumulator*);
+    void BSTextureManager_ReturnRenderedTexture(BSShaderAccumulator*);
 };
 TextureReturnManager* __stdcall FUN_004a0ea0();
 struct ImageSpaceEffectParam
@@ -4136,7 +4136,7 @@ struct ViewportCamera
 {
     void FUN_00712e60(const ImageSpaceEffectParam&);
 };
-ViewportCamera* __cdecl FUN_00524c90();
+ViewportCamera* __cdecl Script_GetFurnitureMarkerID();
 
 }  // namespace fnv_00875fd0
 
@@ -4163,7 +4163,7 @@ struct Camera876
     bool FUN_00876810();
     T876* FUN_006a9540();
     void FUN_00440460(V876*);
-    void FUN_00a59c60(V876*);
+    void NiAVObject_Update(V876*);
     void FUN_00546780(bool);
     Camera876* FUN_009611e0();
     Camera876* FUN_006629f0();
@@ -4181,8 +4181,8 @@ struct Camera876
     void FUN_0049ed90(bool);
     void FUN_00439340(int);
     void FUN_00439390(int);
-    Camera876* FUN_00a59d30(void*);
-    void FUN_00a5a040();
+    Camera876* NiAVObject_GetProperty(void*);
+    void NiAVObject_UpdateProperties();
     Camera876* FUN_007fa950();
     void FUN_007fae70(void*);
     Camera876* FUN_00559450();
@@ -4208,9 +4208,9 @@ Camera876* FUN_00707ad0();
 Mode876* FUN_00705990();
 bool FUN_00705a00();
 void FUN_00b98380(int, int);
-void FUN_00b97e30(int, int);
+void BSRenderState_SetZWriteEnable(int, int);
 void FUN_00b6bee0(Camera876*, Camera876*, Camera876*);
-void FUN_00b6c0d0(Camera876*, Camera876*, int);
+void BSShaderUtil_RenderScene(Camera876*, Camera876*, int);
 void FUN_004eced0(int);
 void* FUN_0040df90();
 void FUN_00714a60(int);
@@ -4592,7 +4592,7 @@ struct FUN_00b631d0_obj
 
 FUN_00ad8780_audio* FUN_00453a70();
 FUN_006c09f0_mgr* GetNavMeshObstacleManager();
-FUN_00b631d0_obj* FUN_00b4f5c0();
+FUN_00b631d0_obj* BSShaderManager_GetAccumulator();
 void __cdecl FUN_0040fbe0();
 void FUN_00706320(int aiValue);
 void __cdecl FUN_007053f0();
@@ -4712,12 +4712,12 @@ struct ViewNode
     ViewList* FUN_007d6bb0();
     ViewNode* FUN_00457070();
     ViewNode* FUN_009d9f20();
-    unsigned int FUN_00c5b5d0();
-    ViewNode* FUN_00c5b5a0(int);
-    void FUN_00b5e870(ViewNode*);
+    unsigned int BSPortalGraph_GetAlwaysRenderArrayCount();
+    ViewNode* BSPortalGraph_GetAlwaysRenderAt(int);
+    void ShadowSceneNode_PreOnVisible(ViewNode*);
     ViewNode* FUN_00874670();
     void FUN_00c49850();
-    void FUN_004dc540(ViewNode*);
+    void BSSimpleList_RemoveAll(ViewNode*);
     void FUN_00a89af0(ViewNode*);
     void FUN_004fb0b0(bool);
     void FUN_00642860();
@@ -4741,7 +4741,7 @@ struct RenderSystem
 {
     void FUN_00ba3390(ViewNode*, ViewNode*, int, VisibleList*, int, ViewNode*, int, int, bool);
     void FUN_00ba30f0(int, int);
-    void FUN_00ba3130(int, int);
+    void MTRenderingSystem_WaitOnThreadStage(int, int);
 };
 struct InterfaceSystem
 {
@@ -4755,7 +4755,7 @@ RenderSystem* FUN_004ea970();
 InterfaceSystem* FUN_00705910();
 void* FUN_004a0e90();
 void FUN_00b6bee0(ViewNode*, ViewNode*, ViewNode*);
-void FUN_00b6c0d0(ViewNode*, ViewNode*, bool);
+void BSShaderUtil_RenderScene(ViewNode*, ViewNode*, bool);
 void FUN_00b98380(int, int);
 void FUN_004eced0(int);
 void FUN_008c80e0(int);
@@ -4798,7 +4798,7 @@ class NiNode
 {
   public:
     void Update(const NiUpdateData& data);
-    void FUN_00a5a040();
+    void NiAVObject_UpdateProperties();
     void AttachProperty(NiObject* p);
 };
 
@@ -4853,7 +4853,7 @@ typedef FUN_0049ec80_Property NiAlphaProperty;
 
 struct LightShell
 {
-    void FUN_00b5aac0(void* p);
+    void ShadowSceneNode_SetSunLight(void* p);
 };
 
 void FUN_0040fbe0(const char* s);
@@ -5059,7 +5059,7 @@ struct PlayerState86
 };
 struct Core86
 {
-    void FUN_004a0370();
+    void TESRegionDataMap_GetMapName();
     void FUN_005585e0();
     int FUN_004e9530();
     void FUN_004a03c0();
@@ -5102,7 +5102,7 @@ struct Sound86
 {
     void FUN_00ba2f30();
     void FUN_00ba30f0();
-    void FUN_00ba3130();
+    void MTRenderingSystem_WaitOnThreadStage();
     void FUN_00ba2fa0();
 };
 struct Receiver86;
@@ -5124,10 +5124,10 @@ extern int __stdcall FUN_004e3270(Core86*, int, int);
 extern void __cdecl RenderOrFallback(int, int);
 struct SwapMessage86
 {
-    void FUN_00b6da10();
+    void BSTextureManager_ReturnRenderedTexture();
 };
 extern SwapMessage86* __stdcall FUN_004a0ea0(int);
-extern void __cdecl FUN_00b6da10();
+extern void __cdecl BSTextureManager_ReturnRenderedTexture();
 extern bool __cdecl FUN_004dc310();
 extern int DAT_011e0e80;
 extern void __cdecl FUN_004da670();
@@ -5160,7 +5160,7 @@ struct Control86
 extern Control86* __stdcall FUN_007fdf30(int, int);
 struct Receiver86;
 extern Receiver86* __cdecl FUN_0043c4b0();
-extern void __cdecl FUN_00b6da10();
+extern void __cdecl BSTextureManager_ReturnRenderedTexture();
 extern void __cdecl FUN_00c51f20();
 }  // namespace fnv_0086ff70
 
@@ -5270,7 +5270,7 @@ struct ImageView
 {
     EffectView* FUN_004ebbc0(int);
     bool FUN_00b8b390(int);
-    void FUN_00b8b1e0(const NiPoint2&);
+    void ImageSpaceManager_SetSunPosition(const NiPoint2&);
 };
 struct SettingView
 {
@@ -5278,7 +5278,7 @@ struct SettingView
 };
 struct ToggleView
 {
-    void FUN_00ba3130();
+    void MTRenderingSystem_WaitOnThreadStage();
     void FUN_00ba30f0();
 };
 struct NiPoint2
@@ -5317,7 +5317,7 @@ struct RenderManager_ML
 {
     void FUN_00b631d0();
 };
-RenderManager_ML* __cdecl FUN_00b4f5c0();
+RenderManager_ML* __cdecl BSShaderManager_GetAccumulator();
 struct CellState_ML
 {
     int unk00;
@@ -5401,9 +5401,9 @@ bool FUN_00709bc0();
 extern bool DAT_011dea2b;
 struct RenderManager
 {
-    void FUN_00b655b0();
+    void BSShaderAccumulator_ClearAllBoundVolumes();
 };
-RenderManager* FUN_00b4f5c0();
+RenderManager* BSShaderManager_GetAccumulator();
 
 }  // namespace fnv_0086f940
 
@@ -5438,8 +5438,8 @@ struct ResourceObject
     void FUN_0070b760(int);
     void FUN_004a1020(void*);
     ResourceObject* FUN_00558310();
-    void FUN_00a5a040();
-    void FUN_00a59c60(void*);
+    void NiAVObject_UpdateProperties();
+    void NiAVObject_Update(void*);
     void AssignFixedString(const NiFixedString&);
     void FUN_005468d0(int);
     void FUN_005467c0(int);
@@ -5527,13 +5527,13 @@ struct ModuleRoot
 
 struct SceneObject : ModuleRoot
 {
-    SceneObject* FUN_00878610(const char*, int, int);
+    SceneObject* AssociatedItemEffect_Constructor(const char*, int, int);
     void FUN_0086e420(float, float, float, float, int);
 };
 struct DataObject : ModuleRoot
 {
     DataObject* FUN_00b5e0f0();
-    void FUN_004dc540(void*);
+    void BSSimpleList_RemoveAll(void*);
 };
 struct RenderSystem
 {
@@ -5591,10 +5591,10 @@ extern int DAT_011ad840;
 extern int FUN_00450b80(int);
 
 extern void FUN_004bc1f0();
-extern void* FUN_00b4f5c0();
+extern void* BSShaderManager_GetAccumulator();
 extern int FUN_004bc320(int);
 extern DataObject* FUN_0043c4b0();
-extern void* __cdecl FUN_00aa13e0(unsigned int);
+extern void* __cdecl NiMemObject_OperatorNew(unsigned int);
 struct FUN_00b5e0f0 : NiMemObject
 {
     FUN_00b5e0f0();
@@ -5769,9 +5769,9 @@ FORenderedMenu* FUN_00705990();
 extern unsigned char DAT_011f9426;
 extern S00875bf0_Color875 DAT_011ad840;
 void FUN_00b6bee0(S00875bf0_Cam875*, void*, S00875bf0_Scene875*);
-void FUN_00b97e30(unsigned int, unsigned int);
+void BSRenderState_SetZWriteEnable(unsigned int, unsigned int);
 void FUN_00b98380(int, int);
-void FUN_00b6c0d0(S00875bf0_Cam875*, void*, int);
+void BSShaderUtil_RenderScene(S00875bf0_Cam875*, void*, int);
 void FUN_004eced0(unsigned int);
 void FUN_00714a60(int);
 class ShadowSceneNode;

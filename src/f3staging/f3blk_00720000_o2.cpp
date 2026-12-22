@@ -61,7 +61,7 @@ void WorkerSet_724c90::FUN_00724c90()
 class TaskHeap
 {
 public:
-    void* FUN_0086b930(unsigned int bytes);
+    void* MemoryManager_Allocate(unsigned int bytes);
 };
 extern TaskHeap DAT_01090a78;
 
@@ -89,8 +89,8 @@ public:
     int unk48;
     int unk4C;
     FUN_00724b30(void* context);
-    static void* operator new(size_t bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
-    void FUN_0086ce90(unsigned int stackBytes, int mode);
+    static void* operator new(size_t bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
+    void BSThread_Initialize(unsigned int stackBytes, int mode);
     void FUN_0078c030(const void* value);
 };
 
@@ -99,17 +99,17 @@ class TaskThreadOwner
 public:
     FUN_00724b30* threads[3];
     int count;
-    void FUN_00724ba0(void* context);
+    void AITaskThreadManager_AddThread(void* context);
 };
 
 // pdb: AITaskThreadManager::AddThread | AITaskManager.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aiThread
-void TaskThreadOwner::FUN_00724ba0(void* context)
+void TaskThreadOwner::AITaskThreadManager_AddThread(void* context)
 {
     if (count < 3)
     {
         threads[count] = new FUN_00724b30(context);
-        threads[count]->FUN_0086ce90(0x10000, 0);
+        threads[count]->BSThread_Initialize(0x10000, 0);
         threads[count]->FUN_0078c030(context);
         threads[count]->FUN_0078c030("AI Task Thread");
         ++count;
@@ -126,10 +126,10 @@ public:
 class RequestHeap
 {
 public:
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern RequestHeap DAT_01090a78;
-void __cdecl FUN_006e3520(PendingRequest* request);
+void __cdecl GarbageCollector_Add_3(PendingRequest* request);
 class RequestOwner;
 extern RequestOwner* DAT_0107a104;
 class RequestOwner
@@ -251,11 +251,11 @@ void RequestOwner::Character_SetBiped(PendingRequest* replacement)
         if (previous == replacement)
             return;
         if (this != DAT_0107a104)
-            FUN_006e3520(previous);
+            GarbageCollector_Add_3(previous);
         else
         {
             previous->FUN_00472f60();
-            DAT_01090a78.FUN_0086ba60(previous);
+            DAT_01090a78.MemoryManager_Deallocate(previous);
         }
     }
     request = replacement;
@@ -412,7 +412,7 @@ void SceneOwner::FUN_0072aca0(char* source)
 class WeaponInfo;
 class AnimationDataView {
 public:
-    short FUN_0045d300(unsigned int group);
+    short Animation_GetGroupSpeed(unsigned int group);
 };
 class ActorProcess {
 public:
@@ -650,15 +650,15 @@ public:
     unsigned int unk5c;
     ActorProcess* process;
     unsigned short Actor_GetAnimGroup(unsigned int group, WeaponInfo* context, int first, int second);
-    float FUN_00729d40(unsigned int requested);
+    float Creature_GetMovementAnimationSpeed(unsigned int requested);
 };
 // pdb: Creature::GetMovementAnimationSpeed | Creature.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: aeMoveMode
-float AnimationOwner::FUN_00729d40(unsigned int requested) {
+float AnimationOwner::Creature_GetMovementAnimationSpeed(unsigned int requested) {
     if (!GetAnimData())
         return DAT_00dbeb38;
     unsigned int group = Actor_GetAnimGroup(requested, process->GetWeaponInfo(), 1, 0);
-    return static_cast<float>(GetAnimData()->FUN_0045d300(group));
+    return static_cast<float>(GetAnimData()->Animation_GetGroupSpeed(group));
 }
 
 // @f3 0x0072a4e0
@@ -667,7 +667,7 @@ struct State274 {
     unsigned int value04;
     unsigned char flag08;
 };
-unsigned int __cdecl FUN_005850f0(unsigned int kind);
+unsigned int __cdecl GamePlayFormulas_GetRequiredExperiencePoints(unsigned int kind);
 struct Owner274 {
     State274* state;
     void FUN_0072a4e0();
@@ -677,7 +677,7 @@ void Owner274::FUN_0072a4e0() {
     State274* current = state;
     if (current) {
         current->flag00 = 0;
-        current->value04 = FUN_005850f0(2);
+        current->value04 = GamePlayFormulas_GetRequiredExperiencePoints(2);
         current->flag08 = 0;
     }
 }
@@ -722,13 +722,13 @@ struct Owner353 {
     unsigned int unk14;
     unsigned int unk18;
     unsigned int source;
-    float FUN_006f6590();
-    int FUN_00729b50();
+    float Actor_GetFatiguePercentage();
+    int Creature_GetAttackDamage();
 };
 // pdb: Creature::GetAttackDamage | Creature.obj | fnv360_0822_retail, caller_sim, medium
-int Owner353::FUN_00729b50() {
+int Owner353::Creature_GetAttackDamage() {
     unsigned int index = FUN_004515d0(source);
-    return static_cast<int>(FUN_00582630(FUN_006f6590(), index));
+    return static_cast<int>(FUN_00582630(Actor_GetFatiguePercentage(), index));
 }
 
 // @f3 0x0072a200
@@ -959,17 +959,17 @@ struct Cls_0072a200 {
     char pad[0x9c - 4];
     Sub9c_0072a200 m_9c;
 
-    double FUN_00729d40(int a);
-    float FUN_0072a200();
+    double Creature_GetMovementAnimationSpeed(int a);
+    float Creature_CalculateWalkSpeed();
 };
 
 // pdb: Creature::CalculateWalkSpeed | Creature.obj | fnv360_0822_retail, objrun, medium
-float Cls_0072a200::FUN_0072a200()
+float Cls_0072a200::Creature_CalculateWalkSpeed()
 {
     float res = 0.0f;
     if (!IsDisabled()) {
         double val = (double)m_9c.GetVal(0x15) * 0.01;
-        res = (float)(FUN_00729d40(3) * val);
+        res = (float)(Creature_GetMovementAnimationSpeed(3) * val);
     }
     return res;
 }
@@ -1096,7 +1096,7 @@ struct SaveStream {
  void* trace;
  bool TESSaveLoadGame_UseSaveGameBlocks();
  void FUN_006db460(void*,unsigned int);
- void FUN_006defa0(void*,unsigned int);
+ void TESSaveLoadGame_SaveNumericID(void*,unsigned int);
 };
 extern SaveStream* DAT_01079ca4;
 extern bool DAT_01079d20;
@@ -1497,15 +1497,15 @@ struct ActorSave {
  unsigned int unk408;
  SaveRecord* unk40c;
  unsigned char unk410;
- void FUN_0075a650(unsigned int,void*);
- unsigned short FUN_00754f40(void*);
- void FUN_00754fc0(void*);
- void FUN_00738430(unsigned int flags,void* context);
+ void MiddleHighProcess_SaveGame(unsigned int,void*);
+ unsigned short MiddleHighProcess_GetCharControllerSaveSize(void*);
+ void MiddleHighProcess_SaveCharController(void*);
+ void HighProcess_SaveGame(unsigned int flags,void* context);
 };
 // pdb: HighProcess::SaveGame | HighProcess.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aiFlags, pmob
-void ActorSave::FUN_00738430(unsigned int flags,void* context) {
- FUN_0075a650(flags,context);
+void ActorSave::HighProcess_SaveGame(unsigned int flags,void* context) {
+ MiddleHighProcess_SaveGame(flags,context);
  unsigned int headerCount=0;
  unsigned int headerPosition=0;
  unsigned int start=DAT_01079ca4->unk14;
@@ -1559,13 +1559,13 @@ void ActorSave::FUN_00738430(unsigned int flags,void* context) {
  }
  unsigned int id304=0;
  if(unk304) id304=unk304->id;
- DAT_01079ca4->FUN_006defa0(&id304,4);
+ DAT_01079ca4->TESSaveLoadGame_SaveNumericID(&id304,4);
  unsigned int id29c=0;
  if(unk29c) id29c=unk29c->id;
- DAT_01079ca4->FUN_006defa0(&id29c,4);
+ DAT_01079ca4->TESSaveLoadGame_SaveNumericID(&id29c,4);
  unsigned int id3e4=0;
  if(unk3e4) id3e4=unk3e4->id;
- DAT_01079ca4->FUN_006defa0(&id3e4,4);
+ DAT_01079ca4->TESSaveLoadGame_SaveNumericID(&id3e4,4);
  unsigned int count=0;
  unsigned int listPosition=DAT_01079ca4->unk14;
  DAT_01079ca4->FUN_006db460(&count,2);
@@ -1574,7 +1574,7 @@ void ActorSave::FUN_00738430(unsigned int flags,void* context) {
    ListItem* item=node->item;
    unsigned int itemId=0;
    if(item->record) itemId=item->record->id;
-   DAT_01079ca4->FUN_006defa0(&itemId,4);
+   DAT_01079ca4->TESSaveLoadGame_SaveNumericID(&itemId,4);
    DAT_01079ca4->FUN_006db460(&item->unk04,4);
    DAT_01079ca4->FUN_006db460(&item->unk1e,1);
    DAT_01079ca4->FUN_006db460(&item->unk08,4);
@@ -1594,12 +1594,12 @@ void ActorSave::FUN_00738430(unsigned int flags,void* context) {
   }
   DAT_01079ca4->FUN_006db460(&index,1);
  }
- unsigned int equipmentCount=FUN_00754f40(context);
+ unsigned int equipmentCount=MiddleHighProcess_GetCharControllerSaveSize(context);
  DAT_01079ca4->FUN_006db460(&equipmentCount,2);
- if((unsigned short)equipmentCount) FUN_00754fc0(context);
+ if((unsigned short)equipmentCount) MiddleHighProcess_SaveCharController(context);
  if(DAT_01079ca4->version>=0x5a) {
   unsigned int id40c=0;if(unk40c) id40c=unk40c->id;
-  DAT_01079ca4->FUN_006defa0(&id40c,4);
+  DAT_01079ca4->TESSaveLoadGame_SaveNumericID(&id40c,4);
  DAT_01079ca4->FUN_006db460(&unk410,1);
  }
  if(DAT_01079ca4->version>=0x5d) {
@@ -1608,7 +1608,7 @@ void ActorSave::FUN_00738430(unsigned int flags,void* context) {
  }
  if(DAT_01079ca4->version>=0x6a) {
   unsigned int id368=0;if(unk368) id368=unk368->id;
-  DAT_01079ca4->FUN_006defa0(&id368,4);
+  DAT_01079ca4->TESSaveLoadGame_SaveNumericID(&id368,4);
  }
  if(DAT_01079ca4->version>=0x71) {
  DAT_01079ca4->FUN_006db460(&unk2be,1);
@@ -1651,11 +1651,11 @@ typedef void (__thiscall *VPI2)(void*, int, void*);
 class Obj731760 {
 public:
     int TESPackage_GetLocationWorld(void* a, float f, int z);
-    int FUN_005a52a0(void* a, int v);
-    void FUN_004e7e00(void* a);
+    int TESPackage_GetLocationCell(void* a, int v);
+    void TESObjectREFR_GetDistanceFromPoint(void* a);
     void Actor_SetPathfindingGoal(void* a, int v);
-    void FUN_0071ac50(void* a, float f);
-    void FUN_00710e20(void* a, int b, int c);
+    void Actor_Kill(void* a, float f);
+    void Actor_AttackAlarm(void* a, int b, int c);
     void FUN_0076bdf0();
 };
 
@@ -1678,7 +1678,7 @@ void Self731760::FUN_00731760(int p)
         ((VB0)((*(void***)*(void**)((char*)this + 0x40))[0x100 / 4]))(*(void**)((char*)this + 0x40)))
         ebp = (Obj731760*)*(void**)((char*)this + 0x40);
 
-    obj->FUN_004e7e00((char*)this + 0x148);
+    obj->TESObjectREFR_GetDistanceFromPoint((char*)this + 0x148);
     p = FUN_00c00690();
 
     if (!((float)p <= FUN_00e00d5c))
@@ -1687,7 +1687,7 @@ void Self731760::FUN_00731760(int p)
         {
             Obj731760* node = (Obj731760*)other;
             int r1 = node->TESPackage_GetLocationWorld(obj, FUN_00e00d5c, 0);
-            int r2 = node->FUN_005a52a0(obj, r1);
+            int r2 = node->TESPackage_GetLocationCell(obj, r1);
             obj->Actor_SetPathfindingGoal((char*)this + 0x148, r2);
             return;
         }
@@ -1712,9 +1712,9 @@ void Self731760::FUN_00731760(int p)
             {
                 float zero = 0.0f;
                 if (*(int*)((char*)DAT_0107a104 + 0x1b8) > 0)
-                    ebp->FUN_0071ac50(obj, zero);
+                    ebp->Actor_Kill(obj, zero);
                 else
-                    ebp->FUN_0071ac50((void*)0, zero);
+                    ebp->Actor_Kill((void*)0, zero);
             }
             ((VPI)((*(void***)this)[0x284 / 4]))(this, obj, 1);
             {
@@ -1738,7 +1738,7 @@ void Self731760::FUN_00731760(int p)
     }
     ((VI1)((*(void***)this)[0x4e4 / 4]))(this, 1);
     ((char*)DAT_0107a104)[0x6e7] = 0;
-    ebp->FUN_00710e20(obj, 0, 1);
+    ebp->Actor_AttackAlarm(obj, 0, 1);
 }
 }   // namespace f3m_00731760
 
@@ -1762,16 +1762,16 @@ struct FUN_007246b0_Obj {
     void FUN_006e48f0(void);
     void FUN_006f0c10(void);
     void FUN_006f0c30(void);
-    void FUN_007a74a0(int a);
+    void CombatManager_Update(int a);
     void FUN_0078c640(void);
     void ProcessLists_ParallelActorAnimationMovementUpdates(void);
     void FUN_004338d0(void);
     void CombatManager_UpdateCombatants(void);
     void FUN_0078e230(void);
-    void FUN_00792c80(float a, int b);
-    void FUN_00724500(int a, int b);
-    void FUN_0078c4b0(void);
-    void FUN_005e8fd0(void);
+    void ProcessLists_UpdateHighListPackages(float a, int b);
+    void AILinearTaskThreadManager_WaitOnThreadStage(int a, int b);
+    void ProcessLists_RunActorUpdates(void);
+    void NavMeshObstacleManager_Update(void);
 };
 
 extern void (__stdcall* FUN_00d9b088)(int, int, int);
@@ -1783,7 +1783,7 @@ void FUN_005167b0(void);
 void FUN_00516580(void);
 
 // pdb: AILinearTaskThreadManager::AIThread1TaskFunc | AILinearTaskThreadManager.obj | fnv360_0721_retail, objrun, medium
-void FUN_007246b0(void) {
+void AILinearTaskThreadManager_AIThread1TaskFunc(void) {
     ((FUN_007246b0_Obj*)DAT_0107a0d4)->FUN_006e48f0();
     void (__stdcall* pA)(int, int, int) = FUN_00d9b088;
     void (__stdcall* pB)(void*) = FUN_00d9b068;
@@ -1792,7 +1792,7 @@ void FUN_007246b0(void) {
         pB(DAT_0107afcc);
     }
     ((FUN_007246b0_Obj*)DAT_0107a79c)->FUN_006f0c10();
-    ((FUN_007246b0_Obj*)DAT_0108c988)->FUN_007a74a0(DAT_0107a0f5);
+    ((FUN_007246b0_Obj*)DAT_0108c988)->CombatManager_Update(DAT_0107a0f5);
     ((FUN_007246b0_Obj*)DAT_0107c0a0)->FUN_0078c640();
     ((FUN_007246b0_Obj*)DAT_0107c0a0)->ProcessLists_ParallelActorAnimationMovementUpdates();
     if (DAT_0107afb4 != 0) {
@@ -1814,14 +1814,14 @@ void FUN_007246b0(void) {
         pA(DAT_0107afd0, 1, 0);
         pB(DAT_0107afcc);
     }
-    ((FUN_007246b0_Obj*)DAT_0107c0a0)->FUN_00792c80(0.0f, 0);
+    ((FUN_007246b0_Obj*)DAT_0107c0a0)->ProcessLists_UpdateHighListPackages(0.0f, 0);
     if (DAT_0107afb4 != 0) {
         pA(DAT_0107afd0, 1, 0);
         pB(DAT_0107afcc);
     }
-    ((FUN_007246b0_Obj*)&DAT_0107afb4)->FUN_00724500(1, 1);
-    ((FUN_007246b0_Obj*)&DAT_0107afb4)->FUN_00724500(1, 3);
-    ((FUN_007246b0_Obj*)DAT_0107c0a0)->FUN_0078c4b0();
+    ((FUN_007246b0_Obj*)&DAT_0107afb4)->AILinearTaskThreadManager_WaitOnThreadStage(1, 1);
+    ((FUN_007246b0_Obj*)&DAT_0107afb4)->AILinearTaskThreadManager_WaitOnThreadStage(1, 3);
+    ((FUN_007246b0_Obj*)DAT_0107c0a0)->ProcessLists_RunActorUpdates();
     if (DAT_0107afb4 != 0) {
         pA(DAT_0107afd0, 1, 0);
         pB(DAT_0107afcc);
@@ -1831,7 +1831,7 @@ void FUN_007246b0(void) {
         pA(DAT_0107afd0, 1, 0);
         pB(DAT_0107afcc);
     }
-    ((FUN_007246b0_Obj*)&DAT_0107afb4)->FUN_00724500(1, 7);
+    ((FUN_007246b0_Obj*)&DAT_0107afb4)->AILinearTaskThreadManager_WaitOnThreadStage(1, 7);
     FUN_00d9b08c(DAT_0107aff8, -1);
     FUN_00d9b064(DAT_0107aff4);
     if (DAT_0107afb4 != 0) {
@@ -1840,7 +1840,7 @@ void FUN_007246b0(void) {
     }
     if (DAT_01074864 != 0) {
         void* p = FUN_005e9ad0();
-        ((FUN_007246b0_Obj*)p)->FUN_005e8fd0();
+        ((FUN_007246b0_Obj*)p)->NavMeshObstacleManager_Update();
     }
     FUN_005167b0();
     FUN_00516580();
@@ -1856,8 +1856,8 @@ struct Fo3Proc;
 struct Fo3Item;
 struct Fo3Ext { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; float unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; float unk48; };
 struct Fo3Form { int unk00; char unk04; };
-struct Fo3Clock { float FUN_007cf120(); };
-struct Fo3Time { unsigned int unk00; float FUN_0048bb10(unsigned int t); };
+struct Fo3Clock { float VATS_GetTargetUpdateMult(); };
+struct Fo3Time { unsigned int unk00; float LipSynchAnim_GetPuppetValue(unsigned int t); };
 struct Fo3Gen { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; };
 struct FUN_00720f20_cls;
 struct Fo3Item {
@@ -1924,9 +1924,9 @@ struct Fo3Item {
     int unkF0;
     bool FUN_0045d680(int id);
     void FUN_0045fba0(int a, int b, int c, float d, int e);
-    void FUN_00462020(FUN_00720f20_cls* who, float a, float b);
-    void FUN_0045f3c0(FUN_00720f20_cls* who);
-    void FUN_004617a0(float v);
+    void Animation_Update(FUN_00720f20_cls* who, float a, float b);
+    void Animation_UpdateMovement(FUN_00720f20_cls* who);
+    void Animation_SetLipTime(float v);
 };
 struct Fo3Proc {
     virtual void vf000();
@@ -2692,13 +2692,13 @@ struct FUN_00720f20_cls {
     int unk104;
     int unk108;
     char unk10C;
-    void FUN_004f5430();
-    void* FUN_00424eb0();
+    void TESObjectREFR_UpdateAnimation();
+    void* TESObjectREFR_Get3D();
     void Actor_SetLifeState(int a);
     void FUN_006fd3d0();
     void FUN_00702430(int a, Fo3Item* b);
-    void FUN_0070d7d0(Fo3Item* a, float f);
-    void FUN_0071f3c0(float a, float b);
+    void Actor_UpdateAnimationMovement(Fo3Item* a, float f);
+    void Actor_PickAnimations(float a, float b);
     void Actor_UpdateAnimation(float a1);
 };
 extern int DAT_0108d0a0;
@@ -2717,7 +2717,7 @@ void FUN_00720f20_cls::Actor_UpdateAnimation(float a1)
         return;
     if (!v1d0()->unk18)
         return;
-    FUN_004f5430();
+    TESObjectREFR_UpdateAnimation();
     unk60->v418(this);
     Fo3Item* item = v1e4();
     if (v21c() && item && item->FUN_0045d680(0xa6) && unk60 && unk60->v73c()) {
@@ -2731,44 +2731,44 @@ void FUN_00720f20_cls::Actor_UpdateAnimation(float a1)
             unsigned int t2 = (unsigned int)((double)g * -1000.0);
             ebx = (unsigned int)(-(int)now2 - t2) / 33;
         }
-        item->FUN_004617a0(unk60->v73c()->FUN_0048bb10(ebx));
+        item->Animation_SetLipTime(unk60->v73c()->LipSynchAnim_GetPuppetValue(ebx));
         if (ebx > unk60->v73c()->unk00) {
             unk60->v738(0);
             unk60->v740(0);
         }
     }
-    if (unk10C && unk60 && FUN_00424eb0() && unk1C->unk04 == 0x2b && !v388() && item && item->FUN_0045d680(0xa5)) {
+    if (unk10C && unk60 && TESObjectREFR_Get3D() && unk1C->unk04 == 0x2b && !v388() && item && item->FUN_0045d680(0xa5)) {
         Actor_SetLifeState(1);
         v2a0();
         item->FUN_0045fba0(0x14, 0xa5, -1, 0.0f, -1);
         Fo3Ext* e = item->unkE4;
         if (e) {
             e->unk48 = e->unk30;
-            item->FUN_00462020(this, 0.0f, e->unk30);
-            item->FUN_0045f3c0(this);
+            item->Animation_Update(this, 0.0f, e->unk30);
+            item->Animation_UpdateMovement(this);
         }
         FUN_006fd3d0();
         unk10C = 0;
     }
     if (unk60) {
         if (DAT_0108d0a0 == 4 && this == DAT_0108d014)
-            { float k = DAT_01090bac; unk60->v734(this, DAT_0108d098.FUN_007cf120() * k); }
+            { float k = DAT_01090bac; unk60->v734(this, DAT_0108d098.VATS_GetTargetUpdateMult() * k); }
         else
             unk60->v734(this, DAT_01090bac);
     }
     if (!v22c(0) && unk60->v450() && item && item->unkF0 == 0)
         FUN_00702430(0x11, item);
-    FUN_0070d7d0(item, a1);
+    Actor_UpdateAnimationMovement(item, a1);
     if (!v21c()) {
         if (unkF8) a1 = DAT_0108d750; else a1 = DAT_0108d764;
     } else {
         if (unkF8) a1 = DAT_0108d798; else a1 = DAT_0108d870;
     }
-    FUN_0071f3c0(1.0f, a1);
+    Actor_PickAnimations(1.0f, a1);
 }
 
 // @f3 0x0073bb90
-// Proposed name (inferred, medium confidence): HighProcess::GetRadiationDelta
+// name: inferred, medium confidence: HighProcess::GetRadiationDelta
 namespace f3m_0073bb90 {
 
 struct Cls_0073bb90 {
@@ -2777,19 +2777,19 @@ struct Cls_0073bb90 {
     char pad238[0x1f8];
     float unk430;
 
-    float FUN_0073bb90();
+    float HighProcess_GetRadiationDelta();
 };
 
-float Cls_0073bb90::FUN_0073bb90() {
+float Cls_0073bb90::HighProcess_GetRadiationDelta() {
     return (unk430 > unk234) ? unk430 : unk234;
 }
 }   // namespace f3m_0073bb90
 
 // @f3 0x0072a500
 namespace Reset72a500 {
-struct Player { unsigned short Actor_GetLevel(); void FUN_0077ea90(int); };
+struct Player { unsigned short Actor_GetLevel(); void PlayerCharacter_ExportProgressData(int); };
 extern Player* DAT_0107a104;
-struct Data { void FUN_0043bbe0(); };
+struct Data { void TESDataHandler_UpdateAutoCalcNPCs(); };
 extern Data* DAT_0106cdcc;
 struct Manager { void FUN_0078db00(); };
 extern Manager DAT_0107c0a0;
@@ -2811,10 +2811,10 @@ void Owner::FUN_0072a500() {
     State* current = state;
     if (!current->FUN_0072a480(DAT_0107a104->Actor_GetLevel() + 1)) {
         state->active = false;
-        DAT_0106cdcc->FUN_0043bbe0();
+        DAT_0106cdcc->TESDataHandler_UpdateAutoCalcNPCs();
         DAT_0107c0a0.FUN_0078db00();
         if (FUN_00be78d0()) FUN_00be78d0()->dirty = true;
-        if (DAT_0107bcb0) DAT_0107a104->FUN_0077ea90(0);
+        if (DAT_0107bcb0) DAT_0107a104->PlayerCharacter_ExportProgressData(0);
     }
 }
 }
@@ -2955,8 +2955,8 @@ struct Target {
 
 struct Request {
     int FUN_005ad6b0();
-    Form* FUN_005ad6d0();
-    int FUN_004a0890();
+    Form* PackageTarget_GetTargObject();
+    int BaseProcess_GetInstanceDataThatIsRunning();
 };
 
 struct Activity {
@@ -2992,7 +2992,7 @@ struct ItemQuery {
 };
 
 struct ComparisonSettings {
-    float FUN_006e2a90();
+    float Calendar_GetHour();
 };
 
 extern Form* DAT_0107a104;
@@ -3197,13 +3197,13 @@ void Actor::FUN_00731eb0(Target* target)
     const bool single = mode == 0 || mode == 3;
     const bool filtered = mode == 1;
     query.inventory = GetInventory();
-    query.filter = request->FUN_005ad6d0();
+    query.filter = request->PackageTarget_GetTargObject();
 
     InventoryEntry* entry = &query.inventory->first;
     while (entry && entry->form != DAT_0107a104)
         entry = entry->next;
     bool found = entry != 0;
-    int requested = single ? 1 : request->FUN_004a0890();
+    int requested = single ? 1 : request->BaseProcess_GetInstanceDataThatIsRunning();
 
     int missing = requested;
     if (filtered)
@@ -3234,7 +3234,7 @@ finishLoop:
     {
         const PositionData* position = UseAlternatePosition() ? &Field<PositionData>(0xe4) : &Field<PositionData>(4);
         const float current = position->position;
-        const float difference = DAT_01079f68.FUN_006e2a90() - current;
+        const float difference = DAT_01079f68.Calendar_GetHour() - current;
         const float magnitude = static_cast<float>(fabs(difference));
         if (magnitude >= FUN_00e00f1c || (Field<Form*>(0x40) && requested <= 0))
             Complete(target, true);
@@ -3268,8 +3268,8 @@ struct Activity {
 };
 
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* block);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* block);
 };
 extern Heap DAT_01090a78;
 extern Record* DAT_0107a104;
@@ -3282,12 +3282,12 @@ struct FUN_007f2a20 {
 
     static void* operator new(size_t size)
     {
-        return DAT_01090a78.FUN_0086b930(size);
+        return DAT_01090a78.MemoryManager_Allocate(size);
     }
 
     static void operator delete(void* block)
     {
-        DAT_01090a78.FUN_0086ba60(block);
+        DAT_01090a78.MemoryManager_Deallocate(block);
     }
 };
 
@@ -3752,7 +3752,7 @@ public:
 
     Record* MobileObject_GetCurrentPackage();
     bool MobileObject_IsinDialogue();
-    bool FUN_006f73e0(int mode);
+    bool Actor_ShouldSkipFallOutBehavior(int mode);
     void Actor_EndInterruptPackage(bool enabled);
     void FUN_00728300();
 };
@@ -3777,7 +3777,7 @@ void Actor::FUN_00728300()
         return;
     if (Mode() != 0 && Mode() != 4 && Mode() != 9)
         return;
-    if (FUN_006f73e0(2))
+    if (Actor_ShouldSkipFallOutBehavior(2))
         return;
     Actor* partner = Field<Actor*>(0x60);
     if (!partner || Disallowed(partner->FirstRecord()) || Disallowed(partner->SecondRecord()))
@@ -3830,7 +3830,7 @@ struct FlagData {
     int unk20;
     unsigned int flags;
 };
-struct PackageData { int FUN_004a0890(); int FUN_005ad6e0(); };
+struct PackageData { int BaseProcess_GetInstanceDataThatIsRunning(); int FUN_005ad6e0(); };
 struct Package { Object* FUN_005acd80(); };
 struct State {
     int unk00;
@@ -3844,7 +3844,7 @@ struct State {
     // pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
     bool hkClassMember_isNotOwner() const { return ((flags >> 21) & 1) != 0; }
     unsigned char mode;
-    bool FUN_005a49a0();
+    bool TESPackage_GetIsCreated();
 };
 struct ReferenceInfo {
     int unk00;
@@ -3853,10 +3853,10 @@ struct ReferenceInfo {
     int id;
 };
 struct Pair { Object* actor; int id; };
-struct Queue { Pair* item; Queue* next; void FUN_00421610(Pair** out); };
-struct Heap { void FUN_0086ba60(void* p); };
+struct Queue { Pair* item; Queue* next; void BSSimpleList_Remove(Pair** out); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
-struct Setting { float* FUN_00401eb0(); };
+struct Setting { float* CombatController_SetActualMoveMode(); };
 extern Setting DAT_00f5e868;
 extern float FUN_00f5e860;
 extern float FUN_00db38b8;
@@ -3957,12 +3957,12 @@ struct Context {
     Package* package;
     PackageData* data;
     int FUN_005a3d30();
-    float FUN_005a6550(Object*, int);
+    float TESPackage_GetPackageRadiusActorToRefTarget(Object*, int);
     int TESPackage_GetLocationWorld(Object*);
-    int FUN_005a52a0(Object*);
+    int TESPackage_GetLocationCell(Object*);
     Vec3* TESPackage_GetLocationCoord(Vec3*, Object*);
 };
-struct Form { void FUN_00555db0(Object*, int, bool, int, int); void TESCreature_InitDefaultWorn(Object*, int, bool, int); };
+struct Form { void TESNPC_InitDefaultWorn(Object*, int, bool, int, int); void TESCreature_InitDefaultWorn(Object*, int, bool, int); };
 struct Object {
     virtual void v000();
     virtual void v004();
@@ -4431,12 +4431,12 @@ struct Object {
     bool FUN_004e8530(int);
     bool FUN_006f8d70();
     Request* FUN_004e8ab0(int, int);
-    ReferenceInfo* FUN_0040bd70();
-    int FUN_004e66c0();
-    void FUN_0071a460(int, Object*, Object*, int, int);
+    ReferenceInfo* ExtraDataList_GetReferencePointer();
+    int TESObjectREFR_HasContainer();
+    void Actor_PutItemInReference(int, Object*, Object*, int, int);
     void FUN_006f4d30();
     void FUN_006f8cf0();
-    float FUN_004edbf0(Object*, int, int);
+    float TESObjectREFR_GetDistanceFromReference(Object*, int, int);
     void Actor_SetPathfindingGoal(const Vec3*, int, int, float, int);
     __forceinline bool ValidOwner(Object* source) { return owner && (owner->v100() || source->FUN_004e8530(owner->GetId())); }
     bool FUN_0073e030(Object* source, int unused);
@@ -4464,7 +4464,7 @@ bool Object::FUN_0073e030(Object* source, int unused)
     if (owner && owner->v100() && owner != source) {
         follow = true;
         State* state = ((Object*)owner->queue.next)->v228();
-        if (owner != DAT_0107a104 && (!state || (state->mode != 1 && !state->FUN_005a49a0()))) {
+        if (owner != DAT_0107a104 && (!state || (state->mode != 1 && !state->TESPackage_GetIsCreated()))) {
             v280(0);
             return false;
         }
@@ -4489,10 +4489,10 @@ bool Object::FUN_0073e030(Object* source, int unused)
     }
     float distance = 0.0f;
     if (follow) {
-        int radius = context->data->FUN_004a0890();
+        int radius = context->data->BaseProcess_GetInstanceDataThatIsRunning();
         if (radius <= 0) radius = 200;
         if (owner == DAT_0107a104) distance = (float)radius;
-        else if (source->flagData && (source->flagData->flags & 1)) distance = *DAT_00f5e868.FUN_00401eb0();
+        else if (source->flagData && (source->flagData->flags & 1)) distance = *DAT_00f5e868.CombatController_SetActualMoveMode();
         else distance = (float)radius * FUN_00f5e860;
     }
     if (context->package && context->v13c(source,0,FUN_00db38b8,0)) {
@@ -4504,12 +4504,12 @@ bool Object::FUN_0073e030(Object* source, int unused)
                 Object* requestOwner = 0;
                 if (request->owner) requestOwner = *request->owner;
                 int referenceId = 0;
-                if (requestOwner && requestOwner->FUN_0040bd70()) referenceId = requestOwner->FUN_0040bd70()->id;
+                if (requestOwner && requestOwner->ExtraDataList_GetReferencePointer()) referenceId = requestOwner->ExtraDataList_GetReferencePointer()->id;
                 Object* chosen = context->package->FUN_005acd80();
                 if (!chosen) chosen = target;
-                if (chosen && chosen->FUN_004e66c0()) {
+                if (chosen && chosen->TESObjectREFR_HasContainer()) {
                     int index = request->index;
-                    source->FUN_0071a460(index, requestOwner, chosen, context->FUN_005a3d30(), referenceId);
+                    source->Actor_PutItemInReference(index, requestOwner, chosen, context->FUN_005a3d30(), referenceId);
                 } else {
                     if (request->owner) requestOwner = *request->owner;
                     Vec3* point = 0;
@@ -4523,18 +4523,18 @@ bool Object::FUN_0073e030(Object* source, int unused)
                 }
                 changed = 0;
                 request->FUN_0047fd30();
-                DAT_01090a78.FUN_0086ba60(request);
+                DAT_01090a78.MemoryManager_Deallocate(request);
                 if (data->FUN_005ad6e0() == 12 || (data->FUN_005ad6e0() >= 19 && data->FUN_005ad6e0() <= 23)) {
                     while (queue.next || queue.item) {
                         pending = queue.item;
-                        queue.FUN_00421610(&pending);
+                        queue.BSSimpleList_Remove(&pending);
                         v12c(pending->actor);
                         Request* next = source->FUN_004e8ab0(pending->id,0);
-                        if (pending) DAT_01090a78.FUN_0086ba60(pending);
+                        if (pending) DAT_01090a78.MemoryManager_Deallocate(pending);
                         pending = 0;
-                        if (chosen && chosen->FUN_004e66c0()) {
+                        if (chosen && chosen->TESObjectREFR_HasContainer()) {
                             int index = next->index;
-                            source->FUN_0071a460(index,requestOwner,chosen,context->FUN_005a3d30(),referenceId);
+                            source->Actor_PutItemInReference(index,requestOwner,chosen,context->FUN_005a3d30(),referenceId);
                         } else {
                             if (next->owner) requestOwner = *next->owner;
                             Vec3* point = 0;
@@ -4547,12 +4547,12 @@ bool Object::FUN_0073e030(Object* source, int unused)
                             source->v3c8(next->index,requestOwner,count,point,0);
                         }
                         next->FUN_0047fd30();
-                        DAT_01090a78.FUN_0086ba60(next);
+                        DAT_01090a78.MemoryManager_Deallocate(next);
                     }
                     bool notify = true;
                     if (v228() && v228()->hkClassMember_isNotOwner()) notify = false;
                     if (source->v218()) {
-                        if (source->form) source->form->FUN_00555db0(source,1,notify,0,1);
+                        if (source->form) source->form->TESNPC_InitDefaultWorn(source,1,notify,0,1);
                     } else if (source->v21c()) {
                         if (source->form) source->form->TESCreature_InitDefaultWorn(source,1,notify,1);
                     }
@@ -4572,7 +4572,7 @@ finish:
                     Object* other = owner;
                     if (((Object*)other->queue.next)->v278()) {
                         ((Object*)other->queue.next)->v284(source,1);
-                        if (((State*)((Object*)other->queue.next)->v278())->FUN_005a49a0()) {
+                        if (((State*)((Object*)other->queue.next)->v278())->TESPackage_GetIsCreated()) {
                             ((Object*)other->queue.next)->v230();
                             if (other->FUN_006f8d70()) other->FUN_006f4d30();
                             v118(1);
@@ -4586,13 +4586,13 @@ finish:
         }
     }
     {
-        float range = context->FUN_005a6550(source,0);
+        float range = context->TESPackage_GetPackageRadiusActorToRefTarget(source,0);
         if (owner == DAT_0107a104) {
             source->FUN_006f8cf0();
             return false;
         }
-        if (!owner || !owner->v100() || source->FUN_004edbf0(owner,0,0) > range) {
-            source->Actor_SetPathfindingGoal(context->TESPackage_GetLocationCoord(&positions[1],source),context->FUN_005a52a0(source),context->TESPackage_GetLocationWorld(source),range,0);
+        if (!owner || !owner->v100() || source->TESObjectREFR_GetDistanceFromReference(owner,0,0) > range) {
+            source->Actor_SetPathfindingGoal(context->TESPackage_GetLocationCoord(&positions[1],source),context->TESPackage_GetLocationCell(source),context->TESPackage_GetLocationWorld(source),range,0);
         }
     }
     return false;
@@ -4606,7 +4606,7 @@ struct Reference;
 struct Node {
     Reference* reference;
     Node* next;
-    bool FUN_00645c20();
+    bool BSSimpleList_IsEmpty();
 };
 
 struct RelatedSet {
@@ -4617,7 +4617,7 @@ struct RelatedSet {
 struct RelatedOwner {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     RelatedSet* FUN_0040dd80();
-    void FUN_004175f0(Reference* reference);
+    void ExtraDataList_RemoveFollower(Reference* reference);
     void FUN_0040dd90();
 };
 
@@ -5003,29 +5003,29 @@ struct Reference {
     bool enabled;
     void* FUN_007650b0();
     bool FUN_007019e0();
-    bool FUN_0076c8e0();
-    void FUN_006fbd90(float value);
-    void FUN_006fbe50(float value);
-    bool FUN_006f9b70(Reference* reference);
+    bool PlayerCharacter_IsSleepingorResting();
+    void Actor_RestoreHealth(float value);
+    void Actor_RestoreFatigue(float value);
+    bool Actor_CouldBeFollowing(Reference* reference);
 };
 
 extern Reference* DAT_0107a104;
 extern const float DAT_00dbcbd0;
 struct RefHeap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* object);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* object);
 };
 extern RefHeap DAT_01090a78;
 struct List : Node {
     List() { reference = 0; next = 0; }
     __forceinline ~List() { FUN_006c8220(); }
-    static void* operator new(unsigned int bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
-    static void operator delete(void* object) { DAT_01090a78.FUN_0086ba60(object); }
+    static void* operator new(unsigned int bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
+    static void operator delete(void* object) { DAT_01090a78.MemoryManager_Deallocate(object); }
     void FUN_0061c430(Node* source);
     void FUN_0049fac0(Reference** reference);
     __forceinline void AppendIfUnrelated(Reference* candidate, Reference* actor)
     {
-        if (candidate != DAT_0107a104 && !candidate->FUN_006f9b70(actor))
+        if (candidate != DAT_0107a104 && !candidate->Actor_CouldBeFollowing(actor))
             FUN_0049fac0(&candidate);
     }
     void FUN_006c8220();
@@ -5049,12 +5049,12 @@ struct Updater {
     unsigned int unk38;
     unsigned int genericUpdates;
     unsigned int processUpdates;
-    void FUN_00726210(Reference* reference);
+    void PackageUpdateTaskData_HandleMobMessage(Reference* reference);
 };
 
 // pdb: PackageUpdateTaskData::HandleMobMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apMob
-void Updater::FUN_00726210(Reference* reference)
+void Updater::PackageUpdateTaskData_HandleMobMessage(Reference* reference)
 {
     if (!reference)
         return;
@@ -5085,9 +5085,9 @@ void Updater::FUN_00726210(Reference* reference)
         reference->Update(0.0f);
         ++genericUpdates;
     }
-    if (actor && DAT_0107a104->FUN_0076c8e0()) {
-        actor->FUN_006fbd90(DAT_00dbcbd0);
-        actor->FUN_006fbe50(DAT_00dbcbd0);
+    if (actor && DAT_0107a104->PlayerCharacter_IsSleepingorResting()) {
+        actor->Actor_RestoreHealth(DAT_00dbcbd0);
+        actor->Actor_RestoreFatigue(DAT_00dbcbd0);
     }
     if (reference->FUN_007650b0())
         active = 0;
@@ -5115,13 +5115,13 @@ void Updater::FUN_00726210(Reference* reference)
         }
     }
     for (Node* current = selected; current && current->reference; current = current->next)
-        owner->FUN_004175f0(current->reference);
+        owner->ExtraDataList_RemoveFollower(current->reference);
 
     selected->FUN_006c8220();
     delete selected;
     working->FUN_006c8220();
     delete working;
-    if (related->head->FUN_00645c20())
+    if (related->head->BSSimpleList_IsEmpty())
         owner->FUN_0040dd90();
 }
 
@@ -5152,7 +5152,7 @@ struct ShaderEntry {
 };
 
 struct SingletonTarget {
-    ShaderEntry* FUN_00429eb0(char* name, int a, int b, int c, int d, int e);
+    ShaderEntry* ModelLoader_LoadFile(char* name, int a, int b, int c, int d, int e);
 };
 
 extern "C" int __stdcall FUN_00bc7d50(char* path, int a, int b, int c);
@@ -5163,14 +5163,14 @@ extern void* volatile DAT_011785d0;
 extern SingletonTarget* g_011f42c0;
 
 // pdb: InitCameraShake | CameraShake.obj | fnv360_0822_retail, ustr, medium
-void __cdecl FUN_00727c60()
+void __cdecl InitCameraShake()
 {
     char buf[260];
     DAT_0107b344 = 0;
     sprintf_s(buf, 0x104, str_00e1433c, str_00dbe3e4);
     if (DAT_011785d0) {
         if (FUN_00bc7d50(buf, 0, 0, -1)) {
-            DAT_0107b344 = g_011f42c0->FUN_00429eb0(buf, 0, 1, 0, 0, 0);
+            DAT_0107b344 = g_011f42c0->ModelLoader_LoadFile(buf, 0, 1, 0, 0, 0);
             FixedStr name(FUN_00a5b690(buf));
             DAT_0107b344->SetName(name);
         }
@@ -5200,7 +5200,7 @@ struct Node395
 };
 struct Manager901
 {
-    Node395* FUN_007901b0(void* a, int b, int c);
+    Node395* ProcessLists_IsActorTargetingREFinPackage(void* a, int b, int c);
 };
 
 class Owner395
@@ -5235,7 +5235,7 @@ void Owner395::FUN_007395b0(void* param)
     }
     if (unk158 == (Player158*)DAT_0107a104)
     {
-        node = ((Manager901*)DAT_0107c0a0)->FUN_007901b0(DAT_0107a104, 0x12, 1);
+        node = ((Manager901*)DAT_0107c0a0)->ProcessLists_IsActorTargetingREFinPackage(DAT_0107a104, 0x12, 1);
         for (; node; node = node->next)
         {
             if (!node->item)
@@ -5257,21 +5257,21 @@ namespace n724 {
     extern float DAT_0107a0f8;
 }
 struct Steps724 {
-    void FUN_00724500(int a, int b);
+    void AILinearTaskThreadManager_WaitOnThreadStage(int a, int b);
     void FUN_006f0c10();
     void FUN_006f0c30();
-    void FUN_0078c170();
-    void FUN_0078c710(float a, int b, int c);
+    void ProcessLists_RunDetectionForAllActors();
+    void ProcessLists_UpdateActorsMovement(float a, int b, int c);
     void FUN_00634f80(float a, int b);
     void FUN_0078c590();
-    void FUN_00437290(float a);
+    void TES_UpdateCellAnimations(float a);
 };
 void BGSDestructibleObjectForm_UpdateDestructibleObjects();
 // pdb: AILinearTaskThreadManager::AIThread2TaskFunc | AILinearTaskThreadManager.obj | fnv360_0721_retail, objrun, medium
-void FUN_007248d0() {
-    ((Steps724*)&DAT_0107afb4)->FUN_00724500(0, 1);
+void AILinearTaskThreadManager_AIThread2TaskFunc() {
+    ((Steps724*)&DAT_0107afb4)->AILinearTaskThreadManager_WaitOnThreadStage(0, 1);
     ((Steps724*)DAT_0107a79c)->FUN_006f0c10();
-    ((Steps724*)DAT_0107c0a0)->FUN_0078c170();
+    ((Steps724*)DAT_0107c0a0)->ProcessLists_RunDetectionForAllActors();
     void (__stdcall* pA)(int, int, int) = f3m_007246b0::FUN_00d9b088;
     void (__stdcall* pB)(void*) = f3m_007246b0::FUN_00d9b068;
     if (n724::DAT_0107afb8 != 0) {
@@ -5282,8 +5282,8 @@ void FUN_007248d0() {
         pA(n724::DAT_0107afdc, 1, 0);
         pB(&n724::DAT_0107afd8);
     }
-    ((Steps724*)&DAT_0107afb4)->FUN_00724500(0, 2);
-    ((Steps724*)DAT_0107c0a0)->FUN_0078c710(0.0f, 0, 0);
+    ((Steps724*)&DAT_0107afb4)->AILinearTaskThreadManager_WaitOnThreadStage(0, 2);
+    ((Steps724*)DAT_0107c0a0)->ProcessLists_UpdateActorsMovement(0.0f, 0, 0);
     if (n724::DAT_0107afb8 != 0) {
         pA(n724::DAT_0107afdc, 1, 0);
         pB(&n724::DAT_0107afd8);
@@ -5299,22 +5299,22 @@ void FUN_007248d0() {
         pA(n724::DAT_0107afdc, 1, 0);
         pB(&n724::DAT_0107afd8);
     }
-    ((Steps724*)&DAT_0107afb4)->FUN_00724500(0, 4);
-    ((Steps724*)DAT_0107a0d8)->FUN_00437290(n724::DAT_0107a0f8);
+    ((Steps724*)&DAT_0107afb4)->AILinearTaskThreadManager_WaitOnThreadStage(0, 4);
+    ((Steps724*)DAT_0107a0d8)->TES_UpdateCellAnimations(n724::DAT_0107a0f8);
     if (n724::DAT_0107afb8 != 0) {
         pA(n724::DAT_0107afdc, 1, 0);
         pB(&n724::DAT_0107afd8);
     }
     ((Steps724*)DAT_0107a79c)->FUN_006f0c30();
-    ((Steps724*)&DAT_0107afb4)->FUN_00724500(0, 8);
+    ((Steps724*)&DAT_0107afb4)->AILinearTaskThreadManager_WaitOnThreadStage(0, 8);
     if (n724::DAT_0107afb8 != 0) {
         pA(n724::DAT_0107afdc, 1, 0);
         pB(&n724::DAT_0107afd8);
     }
     f3m_007246b0::FUN_005167b0();
     f3m_007246b0::FUN_00516580();
-    ((Steps724*)&DAT_0107afb4)->FUN_00724500(0, 9);
-    ((Steps724*)&DAT_0107afb4)->FUN_00724500(0, 10);
+    ((Steps724*)&DAT_0107afb4)->AILinearTaskThreadManager_WaitOnThreadStage(0, 9);
+    ((Steps724*)&DAT_0107afb4)->AILinearTaskThreadManager_WaitOnThreadStage(0, 10);
 }
 
 // @f3 0x00730780
@@ -5800,7 +5800,7 @@ struct CastingInterface {
     virtual void slot38();
     virtual void slot3c();
     virtual void SetCurrentSpellState(int item);
-    void FUN_006aff40(int);
+    void MagicCaster_ReleaseCast(int);
 };
 struct ActorConsumeShell {
     virtual void slot000();
@@ -5931,14 +5931,14 @@ struct ActorConsumeShell {
     int unk78;
     int unk7c;
     CastingInterface caster;
-    void FUN_007213f0(AlchemyItem*, int, int);
-    void FUN_007212f0(TESBoundObject*, int, int);
-    void FUN_007214b0(MagicItem*, bool);
+    void Actor_DrinkPotion(AlchemyItem*, int, int);
+    void Actor_Eat(TESBoundObject*, int, int);
+    void Actor_CastAlchemy(MagicItem*, bool);
 };
 
 // pdb: Actor::CastAlchemy | Actor_Magic.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apPotionIngredient, abLast
-void ActorConsumeShell::FUN_007214b0(MagicItem* pItem, bool bApply)
+void ActorConsumeShell::Actor_CastAlchemy(MagicItem* pItem, bool bApply)
 {
     if ((int)pItem->vfn_18() == 7 || (int)pItem->vfn_18() == 8)
     {
@@ -5948,17 +5948,17 @@ void ActorConsumeShell::FUN_007214b0(MagicItem* pItem, bool bApply)
             if ((int)pItem->vfn_18() == 7)
             {
                 AlchemyItem* pAlchemy = dynamic_cast<AlchemyItem*>(pItem);
-                FUN_007213f0(pAlchemy, 0, 1);
+                Actor_DrinkPotion(pAlchemy, 0, 1);
             }
             else
             {
-                FUN_007212f0(pObject, 0, 1);
+                Actor_Eat(pObject, 0, 1);
             }
         }
         else
         {
             caster.SetCurrentSpellState((int)pItem);
-            caster.FUN_006aff40(0);
+            caster.MagicCaster_ReleaseCast(0);
             RemoveItem(pObject, 0, 1, 0, 0, 0, 0, 0, 1, 0);
         }
     }
@@ -5990,7 +5990,7 @@ namespace f3m_00730bc0 {
 // FNV recovery:2023 CanBeTargeted, adapted to FO3 virtual slots and helpers.
 namespace Task0450 {
 class Process { public: bool FUN_005a6400(); };
-class Reference { public: bool FUN_006f73e0(int mode); };
+class Reference { public: bool Actor_ShouldSkipFallOutBehavior(int mode); };
 class Actor {
 public:
     virtual void Unk000();
@@ -6330,7 +6330,7 @@ public:
 // pdb params: apActor, apInitiatingActor
 bool Actor::FUN_00730bc0(Reference* reference, int unused)
 {
-    if (GetLock() || IsDead() || reference->FUN_006f73e0(1) ||
+    if (GetLock() || IsDead() || reference->Actor_ShouldSkipFallOutBehavior(1) ||
         (GetProcess() && GetProcess()->FUN_005a6400()))
         return false;
     return true;
@@ -7139,11 +7139,11 @@ struct Owner0073b3a0 {
     int unk184;
     int unk188;
     unsigned char unk18c;
-    unsigned char FUN_0073b3a0();
+    unsigned char MiddleHighProcess_GetAll3DUpdateFlags();
 };
 
 // pdb: MiddleHighProcess::GetAll3DUpdateFlags | HighProcess.obj | fnv360_0822_retail, vtable, medium
-unsigned char Owner0073b3a0::FUN_0073b3a0() {
+unsigned char Owner0073b3a0::MiddleHighProcess_GetAll3DUpdateFlags() {
     return unk18c;
 }
 }   // namespace f3m_0073b3a0
@@ -8137,12 +8137,12 @@ int* __cdecl FUN_005a2580(int actorValue, int& count);
 class ActorValueStore {
 public:
     CacheEntry cache[73];
-    void FUN_00723f40(int actorValue);
+    void ActorValueCache_SetRelatedActorValuesOutOfDate(int actorValue);
 };
 
 // pdb: ActorValueCache::SetRelatedActorValuesOutOfDate | ActorValueCache.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aiParent
-void ActorValueStore::FUN_00723f40(int actorValue)
+void ActorValueStore::ActorValueCache_SetRelatedActorValuesOutOfDate(int actorValue)
 {
     int numDependents = 0;
     int* arrayDependents = FUN_005a2580(actorValue, numDependents);
@@ -12236,10 +12236,10 @@ Field0073b670* Owner0073b670::FUN_0073b670() {
 namespace f3m_0072b630 {
 namespace ActorRefs0369 {
 struct Actor;
-struct Idle { int FUN_00552a10(); };
+struct Idle { int TESIdleForm_GetIdleAnimGroupSection(); };
 struct Animation {
- bool FUN_0045e240();
- void FUN_004649f0(Idle*,Actor*,int,int);
+ bool Animation_SpecialIdleWorking();
+ void Animation_SpecialIdleAuto(Idle*,Actor*,int,int);
 };
 struct Actor {
  virtual void v0();
@@ -13019,16 +13019,16 @@ struct Process {
  unsigned unk418;
  unsigned unk41c;
  int state;
- void FUN_0072b630(Actor*);
+ void HighProcess_FinishSetupSpecialIdle(Actor*);
 };
 // pdb: HighProcess::FinishSetupSpecialIdle | HighProcess.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apActor
-void Process::FUN_0072b630(Actor* actor) {
+void Process::HighProcess_FinishSetupSpecialIdle(Actor* actor) {
  Animation* animation=actor->GetAnimation();
  if(animation && idle) {
-  if(animation->FUN_0045e240()) SetFlags(16);
+  if(animation->Animation_SpecialIdleWorking()) SetFlags(16);
   else {
-   animation->FUN_004649f0(idle,actor,idle->FUN_00552a10(),state);
+   animation->Animation_SpecialIdleAuto(idle,actor,idle->TESIdleForm_GetIdleAnimGroupSection(),state);
    packageFlag=false;
    idle=0;
    state=2;
@@ -15499,15 +15499,15 @@ struct FUN_006b5c50 {
  FUN_006b5c50(Reference*,Shader*,float);
  static void* operator new(unsigned int size) { return FUN_0089eb90(size); }
 };
-struct ProcessLists { void FUN_00793f90(FUN_006b5c50*); };
+struct ProcessLists { void ProcessLists_AddTempEffect(FUN_006b5c50*); };
 extern ProcessLists DAT_0107c0a0;
-struct ActorPart { void FUN_00721d50(int,int); };
+struct ActorPart { void Actor_EffectReflected(int,int); };
 // pdb: Actor::EffectReflected | Actor_Magic.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCaster, apEffect
-void ActorPart::FUN_00721d50(int unused1,int unused2) {
+void ActorPart::Actor_EffectReflected(int unused1,int unused2) {
  Shader* shader=DAT_0106c860;
  FUN_006b5c50* effect=new FUN_006b5c50((Reference*)((char*)this-0x8c),shader,0.0f);
- if(effect->IsFinished()) DAT_0107c0a0.FUN_00793f90(effect);
+ if(effect->IsFinished()) DAT_0107c0a0.ProcessLists_AddTempEffect(effect);
  else delete effect;
 }
 }
@@ -15963,7 +15963,7 @@ int Owner0073bd70::FUN_0073bd70() {
 }   // namespace f3m_0073bd70
 
 // @f3 0x00739980
-// Proposed name (inferred, medium confidence): HighProcess::ClearCombatHeadTrackTarget
+// name: inferred, medium confidence: HighProcess::ClearCombatHeadTrackTarget
 namespace f3m_00739980 {
 // FNV recovery:1803 and HighProcess::RefreshTargetState.
 namespace Task0512 {
@@ -16244,10 +16244,10 @@ public:
             coordinate = target;
         }
     }
-    void FUN_00739980();
+    void ClearCombatHeadTrackTarget();
 };
 
-void HighProcess::FUN_00739980()
+void HighProcess::ClearCombatHeadTrackTarget()
 {
     recentReferences[3] = 0;
     referenceFlags[3] = false;
@@ -16257,6 +16257,7 @@ void HighProcess::FUN_00739980()
 }   // namespace f3m_00739980
 
 // @f3 0x00721c90
+// name: medium confidence, the symbol link and a separate reading agree
 struct TESObjectREFR;
 struct F3EffectShader;
 extern F3EffectShader* DAT_0106c864;
@@ -16343,16 +16344,16 @@ struct FUN_006b5c50 : F3HitEffectBase {
     unsigned int unk64;
     unsigned int unk68;
 };
-struct F3HitEffectLists {void FUN_00793f90(FUN_006b5c50* effect);};
+struct F3HitEffectLists {void ProcessLists_AddTempEffect(FUN_006b5c50* effect);};
 
-struct F3MagicReceiver {void FUN_00721c90(int unused1,int unused2);};
+struct F3MagicReceiver {void Actor_EffectAbsorbed(int unused1,int unused2);};
 // pdb: Actor::EffectAbsorbed | Actor_Magic.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: PlayerCharacter::ShowInsufficientChargeMessage)
 // pdb params: apCaster, apEffect
-void F3MagicReceiver::FUN_00721c90(int unused1,int unused2)
+void F3MagicReceiver::Actor_EffectAbsorbed(int unused1,int unused2)
 {
     F3EffectShader* shader=DAT_0106c864;
     FUN_006b5c50* effect=new FUN_006b5c50(reinterpret_cast<TESObjectREFR*>(reinterpret_cast<char*>(this)-0x8c),shader,0.0f);
-    if(effect->IsFinished()) reinterpret_cast<F3HitEffectLists*>(DAT_0107c0a0)->FUN_00793f90(effect);
+    if(effect->IsFinished()) reinterpret_cast<F3HitEffectLists*>(DAT_0107c0a0)->ProcessLists_AddTempEffect(effect);
     else delete effect;
 }
 
@@ -16363,15 +16364,15 @@ public:
     void FUN_006e1830(void* p, int size, int flag);
     void FUN_006e17e0(int value, int flag);
     int BGSSaveGameBuffer_StartVariableSizedValue();
-    void FUN_006e16e0(int a, int b);
+    void BGSSaveGameBuffer_SaveVariableSizedValue_2(int a, int b);
     int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;
 };
 class CObj {
 public:
-    void FUN_005fc040(void* arg);
-    void FUN_006c71a0(void* arg);
+    void PathingAvoidNode_SaveGame(void* arg);
+    void DialogueItem_SaveGame_2(void* arg);
     void FUN_0072b0b0(void* arg);
-    void FUN_007b7650(void* arg);
+    void CombatTimeStamp_SaveGame(void* arg);
     int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48,unk4c;
 };
 struct CItem { CObj* item; CItem* next; };
@@ -16426,17 +16427,17 @@ public:
     char unk434,unk435,unk436,unk437;
     int unk438,unk43c,unk440,unk444;
     char unk448,unk449,unk44a,unk44b;
-    void FUN_0075b130(void* arg);
-    void FUN_00755170(void* arg);
-    void FUN_00738b20(CArg* arg);
+    void MiddleHighProcess_SaveGame_2(void* arg);
+    void MiddleHighProcess_SaveCharController_2(void* arg);
+    void HighProcess_SaveGame_2(CArg* arg);
 };
 // pdb: HighProcess::SaveGame | HighProcess.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apSaveGameBuffer
-void C738b20::FUN_00738b20(CArg* arg)
+void C738b20::HighProcess_SaveGame_2(CArg* arg)
 {
     char flag;
     char flag2;
-    FUN_0075b130(arg);
+    MiddleHighProcess_SaveGame_2(arg);
     arg->FUN_006e1830(&unk324, 1, 0);
     arg->FUN_006e1830(&unk338, 1, 0);
     arg->FUN_006e1830(&unk36c, 1, 0);
@@ -16522,7 +16523,7 @@ void C738b20::FUN_00738b20(CArg* arg)
             arg->FUN_006e17e0(p->value, 0);
             n++;
         }
-    arg->FUN_006e16e0(n, v);
+    arg->BGSSaveGameBuffer_SaveVariableSizedValue_2(n, v);
     n = 0;
     v = arg->BGSSaveGameBuffer_StartVariableSizedValue();
     for (CNode* p = &list38c; p; p = p->next)
@@ -16531,7 +16532,7 @@ void C738b20::FUN_00738b20(CArg* arg)
             arg->FUN_006e17e0(p->value, 0);
             n++;
         }
-    arg->FUN_006e16e0(n, v);
+    arg->BGSSaveGameBuffer_SaveVariableSizedValue_2(n, v);
     n = 0;
     v = arg->BGSSaveGameBuffer_StartVariableSizedValue();
     for (CNode* p = (CNode*)unk25C; p; p = p->next)
@@ -16540,11 +16541,11 @@ void C738b20::FUN_00738b20(CArg* arg)
             arg->FUN_006e17e0(p->value, 0);
             n++;
         }
-    arg->FUN_006e16e0(n, v);
+    arg->BGSSaveGameBuffer_SaveVariableSizedValue_2(n, v);
     flag2 = unk360 != 0;
     arg->FUN_006e1830(&flag2, 1, 0);
     if (flag2)
-        ((CObj*)unk360)->FUN_006c71a0(arg);
+        ((CObj*)unk360)->DialogueItem_SaveGame_2(arg);
     v = 0;
     int v2 = arg->BGSSaveGameBuffer_StartVariableSizedValue();
     for (CItem* it = (CItem*)unk43c; it; it = it->next)
@@ -16552,7 +16553,7 @@ void C738b20::FUN_00738b20(CArg* arg)
         CObj* o = it->item;
         if (o)
         {
-            o->FUN_005fc040(arg);
+            o->PathingAvoidNode_SaveGame(arg);
             arg->FUN_006e1830(&o->unk24, 4, 0);
             arg->FUN_006e1830(&o->unk2c, 4, 0);
             arg->FUN_006e17e0(o->unk28, 0);
@@ -16560,7 +16561,7 @@ void C738b20::FUN_00738b20(CArg* arg)
             v++;
         }
     }
-    arg->FUN_006e16e0(v, v2);
+    arg->BGSSaveGameBuffer_SaveVariableSizedValue_2(v, v2);
     v = 0;
     v2 = arg->BGSSaveGameBuffer_StartVariableSizedValue();
     for (CItem* it = (CItem*)unk254; it; it = it->next)
@@ -16569,7 +16570,7 @@ void C738b20::FUN_00738b20(CArg* arg)
             it->item->FUN_0072b0b0(arg);
             v++;
         }
-    arg->FUN_006e16e0(v, v2);
+    arg->BGSSaveGameBuffer_SaveVariableSizedValue_2(v, v2);
     v = 0;
     v2 = arg->BGSSaveGameBuffer_StartVariableSizedValue();
     for (CItem* it = (CItem*)unk258; it; it = it->next)
@@ -16578,7 +16579,7 @@ void C738b20::FUN_00738b20(CArg* arg)
             it->item->FUN_0072b0b0(arg);
             v++;
         }
-    arg->FUN_006e16e0(v, v2);
+    arg->BGSSaveGameBuffer_SaveVariableSizedValue_2(v, v2);
     char flag3 = unk3d4 != 0;
     arg->FUN_006e1830(&flag3, 1, 0);
     if (flag3)
@@ -16586,14 +16587,14 @@ void C738b20::FUN_00738b20(CArg* arg)
         CObj* o = (CObj*)unk3d4;
         arg->FUN_006e1830(o, 4, 0);
         arg->FUN_006e1830((char*)o + 4, 12, 0);
-        ((CObj*)((char*)o + 0x10))->FUN_007b7650(arg);
+        ((CObj*)((char*)o + 0x10))->CombatTimeStamp_SaveGame(arg);
         arg->FUN_006e1830((char*)o + 0x14, 4, 0);
         arg->FUN_006e17e0(o->unk18, 0);
     }
     int r = arg->BGSSaveGameBuffer_StartVariableSizedValue();
     int before = arg->unk0c;
-    FUN_00755170(arg);
-    arg->FUN_006e16e0(arg->unk0c - before, r);
+    MiddleHighProcess_SaveCharController_2(arg);
+    arg->BGSSaveGameBuffer_SaveVariableSizedValue_2(arg->unk0c - before, r);
 }
 }   // namespace f3m_00738b20
 
@@ -16645,7 +16646,7 @@ unsigned char Standin_728220::FUN_00728220()
 namespace f3m_0072a410 {
 // pdb: CharacterProgression::GetSaveSize | FalloutCharacterProgression.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aiFlags
-unsigned short __stdcall FUN_0072a410(int)
+unsigned short __stdcall CharacterProgression_GetSaveSize(int)
 {
     return 5;
 }
@@ -16656,11 +16657,11 @@ namespace f3m_0072b250 {
 struct Foo {
     char pad[0x2e8];
     int value;
-    int FUN_0072b250();
+    int HighProcess_GetAnimActionAnimSeq();
 };
 
 // pdb: HighProcess::GetAnimActionAnimSeq | HighProcess.obj | fnv360_0822_retail, objrun, medium
-int Foo::FUN_0072b250() {
+int Foo::HighProcess_GetAnimActionAnimSeq() {
     return value;
 }
 }   // namespace f3m_0072b250
@@ -16741,15 +16742,15 @@ namespace f3m_00731510 {
 struct ActorSaveStub {
     unsigned char pad[0x3d4];
     unsigned int unk3d4;
-    void FUN_00731510();
+    void HighProcess_RemoveDetectionEvent();
 };
 // pdb: HighProcess::RemoveDetectionEvent | HighProcess.obj | fnv360_0822_retail, objrun, medium
-void ActorSaveStub::FUN_00731510()
+void ActorSaveStub::HighProcess_RemoveDetectionEvent()
 {
     unsigned int v = unk3d4;
     if (v != 0)
     {
-        f3m_00728ef0::DAT_01090a78.FUN_0086ba60((void*)v);
+        f3m_00728ef0::DAT_01090a78.MemoryManager_Deallocate((void*)v);
     }
     unk3d4 = 0;
 }
@@ -16933,11 +16934,11 @@ unsigned char Cls_0073b0c0::FUN_0073b0c0() {
 namespace f3m_0073b220 {
 struct Foo_73b220
 {
-    int FUN_0073b220();
+    int MiddleHighProcess_GetLastBoundWeapon();
 };
 
 // pdb: MiddleHighProcess::GetLastBoundWeapon | HighProcess.obj | fnv360_0822_retail, call_seq, medium
-int Foo_73b220::FUN_0073b220()
+int Foo_73b220::MiddleHighProcess_GetLastBoundWeapon()
 {
     return *(int*)((char*)this + 0x15c);
 }
@@ -17139,7 +17140,7 @@ float Standin_73ba30::FUN_0073ba30()
 // @f3 0x0073b340
 namespace f3m_0073b340 {
 // pdb: MiddleHighProcess::GetIsSummonedCreature | HighProcess.obj | fnv360_0822_retail, vtable, medium
-char __fastcall FUN_0073b340(char* self)
+char __fastcall MiddleHighProcess_GetIsSummonedCreature(char* self)
 {
     return self[0x18B];
 }
@@ -17683,11 +17684,11 @@ struct Owner0073b380 {
     int unk184;
     int unk188;
     bool unk18c;
-    void FUN_0073b380();
+    void MiddleHighProcess_ClearAll3DUpdateFlags();
 };
 
 // pdb: MiddleHighProcess::ClearAll3DUpdateFlags | HighProcess.obj | fnv360_0822_retail, objrun, medium
-void Owner0073b380::FUN_0073b380() {
+void Owner0073b380::MiddleHighProcess_ClearAll3DUpdateFlags() {
     unk18c = false;
 }
 }   // namespace f3m_0073b380
@@ -17987,11 +17988,11 @@ struct ProcessView {
     int state;
     float value;
     int resetValue;
-    void FUN_0072fd20(int unused, unsigned char flag);
+    void HighProcess_FadeIn(int unused, unsigned char flag);
 };
 // pdb: HighProcess::FadeIn | HighProcess.obj | fnv360_0721_retail, call_seq, medium
 // pdb params: apActor, abTeleport
-void ProcessView::FUN_0072fd20(int unused, unsigned char flag)
+void ProcessView::HighProcess_FadeIn(int unused, unsigned char flag)
 {
     if (state == 6 || state == 5)
         return;
@@ -18278,12 +18279,12 @@ public:
     char pad00[0x38];
     int field38;
 
-    void FUN_007255a0(int arg);
+    void MovementTaskData_HandleCountMessage(int arg);
 };
 
 // pdb: MovementTaskData::HandleCountMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: auiCount
-void Cls_7255a0::FUN_007255a0(int arg)
+void Cls_7255a0::MovementTaskData_HandleCountMessage(int arg)
 {
     field38 = 0;
     EnterCriticalSection(&DAT_0107b0ec);
@@ -18333,7 +18334,7 @@ struct Caster {
     virtual void SetActiveItem(MagicComponent* item);
     int unk04;
     int unk08;
-    void FUN_006aff40(int mode);
+    void MagicCaster_ReleaseCast(int mode);
 };
 struct ItemActor {
     virtual void v000();
@@ -18465,11 +18466,11 @@ struct ItemActor {
     int unk78;
     int unk7C;
     Caster caster;
-    bool FUN_007213f0(MagicItem* item, int count, bool force);
+    bool Actor_DrinkPotion(MagicItem* item, int count, bool force);
 };
 // pdb: Actor::DrinkPotion | Actor_Magic.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apPotion, pextra, abNow
-bool ItemActor::FUN_007213f0(MagicItem* item, int count, bool force)
+bool ItemActor::Actor_DrinkPotion(MagicItem* item, int count, bool force)
 {
     if (!item)
         return false;
@@ -18477,7 +18478,7 @@ bool ItemActor::FUN_007213f0(MagicItem* item, int count, bool force)
     if ((void*)this != (void*)DAT_0107a104 || force)
     {
         caster.SetActiveItem(item);
-        caster.FUN_006aff40(0);
+        caster.MagicCaster_ReleaseCast(0);
         if ((void*)this != (void*)DAT_0107a104)
             EquipItem(item, count, true, false, false, false, false, false, true, false);
     }
@@ -18851,7 +18852,7 @@ extern void (__stdcall *FUN_00d9b0a0)(void*);
 
 // pdb: MovementTaskData::HandleEndMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiThread
-void __stdcall FUN_007255c0(int unused)
+void __stdcall MovementTaskData_HandleEndMessage(int unused)
 {
     void (__stdcall *leaveCriticalSection)(void*) = FUN_00d9b0a0;
     leaveCriticalSection(&DAT_0107b0d0);
@@ -19131,7 +19132,7 @@ void Owner::FUN_00731980(Item* p)
 // @f3 0x00732b80
 namespace f3m_00732b80 {
 namespace Process0439 {
-struct Actor { void FUN_006f6f90(bool); bool FUN_0045e180(); };
+struct Actor { void FUN_006f6f90(bool); bool Animation_SpecialIdleDonePlaying(); };
 struct Virtuals {
     virtual void v0() {}
     virtual void v1() {}
@@ -19315,17 +19316,17 @@ struct Process {
     int unk3c;
     int field40;
     void HighProcess_FindSpecialIdletoPlay(Actor*,int,int);
-    void FUN_00732b80(Actor* actor);
+    void HighProcess_ProcessAlertBehavior(Actor* actor);
 };
 // pdb: HighProcess::ProcessAlertBehavior | HighProcess.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apActor
-void Process::FUN_00732b80(Actor* actor) {
+void Process::HighProcess_ProcessAlertBehavior(Actor* actor) {
     Actor* currentActor = reinterpret_cast<Virtuals*>(this)->v158();
     if (currentActor == 0) return;
     actor->FUN_006f6f90(true);
     if (field40 == 0) reinterpret_cast<Virtuals*>(this)->v35(actor);
     Actor* result2 = reinterpret_cast<Virtuals*>(actor)->v121();
-    if (result2 != 0 && result2->FUN_0045e180()) HighProcess_FindSpecialIdletoPlay(actor,0,0);
+    if (result2 != 0 && result2->Animation_SpecialIdleDonePlaying()) HighProcess_FindSpecialIdletoPlay(actor,0,0);
     reinterpret_cast<Virtuals*>(this)->v161(actor,true);
 }
 }
@@ -19355,8 +19356,8 @@ extern char DAT_00f47c40[], DAT_00f47ac4[];
 extern void* DAT_0107a104;
 namespace f3m_00727800 {
 namespace f3_0443 {
-void* __cdecl FUN_00c0050a(void*,int,char*,char*,int);
-struct Actor { void FUN_00709630(int,int); };
+void* __cdecl __RTDynamicCast_2(void*,int,char*,char*,int);
+struct Actor { void Actor_EvaluatePackage(int,int); };
 struct Owner {
     virtual void v000();
     virtual void v004();
@@ -19525,10 +19526,10 @@ struct Owner {
 // pdb params: aiFlags, aiOldFlags, pmob
 void Owner::FUN_00727800(int,int,void* p)
 {
-    void* t=FUN_00c0050a(p,0,DAT_00f47c40,DAT_00f47ac4,0);
+    void* t=__RTDynamicCast_2(p,0,DAT_00f47c40,DAT_00f47ac4,0);
     if(t != 0 && t != DAT_0107a104 && v228()==0 && v27c()==-1) {
         v280(0);
-        ((Actor*)t)->FUN_00709630(1,1);
+        ((Actor*)t)->Actor_EvaluatePackage(1,1);
     }
 }
 }
@@ -19537,19 +19538,19 @@ void Owner::FUN_00727800(int,int,void* p)
 // @f3 0x00721eb0
 namespace f3m_00721eb0 {
 namespace n721eb0 {
-struct ExtraList { void* FUN_0040ddb0(); };
+struct ExtraList { void* ExtraDataList_GetRefractionPropertyExtra(); };
 struct Ref {
     char pad[0x40];
     ExtraList extra;
-    bool FUN_00721eb0();
+    bool Actor_IsRefractive();
 };
 }
 
 // pdb: Actor::IsRefractive | Actor_Magic.obj | fnv360_0822_retail, call_seq, medium, conflict (skyrim: MagicTarget::QUpdating)
-bool n721eb0::Ref::FUN_00721eb0()
+bool n721eb0::Ref::Actor_IsRefractive()
 {
     ExtraList* list = &extra;
-    if (list && list->FUN_0040ddb0())
+    if (list && list->ExtraDataList_GetRefractionPropertyExtra())
         return true;
     return false;
 }
@@ -19814,14 +19815,14 @@ struct Creature {
     int unk94;
     int unk98;
     Values actorValues;
-    float FUN_00729d40(int group);
-    float FUN_0072a260();
+    float Creature_GetMovementAnimationSpeed(int group);
+    float CalculateRunSpeed();
 };
 // pdb: Creature::CalculateRunSpeed | Creature.obj | fnv360_0822_retail, objrun, medium
-float Creature::FUN_0072a260() {
+float Creature::CalculateRunSpeed() {
     float speed = 0.0f;
     if (!Overencumbered())
-        speed = actorValues.Current(21) * 0.01 * FUN_00729d40(7);
+        speed = actorValues.Current(21) * 0.01 * Creature_GetMovementAnimationSpeed(7);
     return speed;
 }
 }
@@ -19829,6 +19830,7 @@ float Creature::FUN_0072a260() {
 }   // namespace f3m_0072a260
 
 // @f3 0x007243b0
+// name: medium confidence, the symbol link and a separate reading agree
 extern char DAT_0107af89;
 namespace f3m_007243b0 {
 
@@ -19862,11 +19864,11 @@ public:
     WorkerSlot_724c90_L* slots[3];
     int count;
 
-    void FUN_007243b0();
+    void AILinearTaskThreadManager_WaitForThreads();
 };
 
 // pdb: AILinearTaskThreadManager::WaitForThreads | AILinearTaskThreadManager.obj | fnv360_0822_retail, call_gap_sim, low, conflict (bridge: AILinearTaskThreadManager::AILinearTaskThreadManager)
-void WorkerSet_724c90_L::FUN_007243b0()
+void WorkerSet_724c90_L::AILinearTaskThreadManager_WaitForThreads()
 {
     unsigned int i = 0;
     while (i < 2)
@@ -19888,7 +19890,7 @@ namespace f3m_0073bd80 {
 class Target_73bd80
 {
 public:
-    void __thiscall FUN_00421610(void* value);
+    void __thiscall BSSimpleList_Remove(void* value);
 };
 
 class FUN_0073bd80_Owner
@@ -20054,7 +20056,7 @@ public:
 // pdb params: apActor
 void __thiscall FUN_0073bd80_Owner::FUN_0073bd80(void* value)
 {
-    unk25C->FUN_00421610(&value);
+    unk25C->BSSimpleList_Remove(&value);
 }
 }   // namespace f3m_0073bd80
 
@@ -20246,7 +20248,7 @@ void n739900::Actor::FUN_00739900(bool on)
 extern const float DAT_00e010d8;
 namespace f3m_0072b710 {
 namespace Idle0539 {
-struct Animation { void FUN_00460090(bool,bool); };
+struct Animation { void Animation_SpecialIdleFree(bool,bool); };
 struct Face {
     virtual void v0();
     virtual void v1();
@@ -20434,14 +20436,14 @@ struct Actor {
     virtual int GetState();
     Face* Actor_GetFaceAnimationData();
 };
-struct Process { void FUN_0072b710(Actor*); };
+struct Process { void HighProcess_PostAnimFreeUpSpecialIdle(Actor*); };
 // pdb: HighProcess::PostAnimFreeUpSpecialIdle | HighProcess.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apActor
-void Process::FUN_0072b710(Actor* actor) {
+void Process::HighProcess_PostAnimFreeUpSpecialIdle(Actor* actor) {
     if (actor->GetState() != 0 && actor->GetState() != 4 && actor->GetState() != 9) return;
     struct { Face* face; Animation* animation; } locals;
     locals.animation = actor->GetAnimation();
-    if (locals.animation) locals.animation->FUN_00460090(true,false);
+    if (locals.animation) locals.animation->Animation_SpecialIdleFree(true,false);
     locals.face = actor->Actor_GetFaceAnimationData();
     if (locals.face) locals.face->Reset(DAT_00e010d8,true,true,true,true);
 }
@@ -20465,7 +20467,7 @@ public:
 
     long lockValue;
 
-    unsigned char FUN_0073a5d0(int value);
+    unsigned char BSTCommonMessageQueue_Pop(int value);
 };
 
 void Target73a5d0::vf08() {}
@@ -20477,7 +20479,7 @@ unsigned char Target73a5d0::vf18(int value)
 
 // pdb: BSTCommonMessageQueue<ActorPathingMessage>::Pop | HighProcess.obj | fnv360_0822_retail, vtable, high
 // pdb params: aMessage
-unsigned char Target73a5d0::FUN_0073a5d0(int value)
+unsigned char Target73a5d0::BSTCommonMessageQueue_Pop(int value)
 {
     long volatile* lock = &lockValue;
     CompareExchangeFn_73a5d0 compareExchange = FUN_00d9b06c;
@@ -20504,11 +20506,11 @@ struct List7277 {
 struct Wrapper7277 {
     int unk00;
     List7277 list;
-    void FUN_007277e0(int, int, int);
+    void BaseProcess_InitLoadGame(int, int, int);
 };
 // pdb: BaseProcess::InitLoadGame | BaseProcess.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiFlags, aiOldFlags, pmob
-void Wrapper7277::FUN_007277e0(int first, int second, int)
+void Wrapper7277::BaseProcess_InitLoadGame(int first, int second, int)
 {
     list.FUN_00723910(first, second);
 }
@@ -20895,12 +20897,12 @@ struct Record728a {
     unsigned int unk1a4;
     unsigned char unk1a8;
     unsigned char unk1a9;
-    void FUN_00709a40(Stream728a*);
+    void Actor_LoadGame_2(Stream728a*);
     void Character_LoadGame(Stream728a*);
 };
 // pdb: Character::LoadGame | Character.obj | fnv360_0822_retail, vtable_prefix + bridge(vtable_prefix|vtable_prefix), high
 void Record728a::Character_LoadGame(Stream728a* stream) {
-    FUN_00709a40(stream);
+    Actor_LoadGame_2(stream);
     union { unsigned char byte; unsigned int value; } old;
     if (stream->Version() < 9) {
         stream->FUN_006e0750(&old.byte, 1);
@@ -20923,7 +20925,7 @@ void __stdcall FUN_007279b0(SceneRefObject* object) { if(object) object->DecRefC
 
 // @f3 0x00731540
 namespace Expiry7315 {
-struct Heap {void FUN_0086ba60(void*);};
+struct Heap {void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
 extern float DAT_0108cba0;
 extern float DAT_00f5f340;
@@ -21175,14 +21177,14 @@ struct Owner {
     int unk3CC;
     int unk3D0;
     Record* record;
-    void FUN_00731540();
+    void HighProcess_CheckForExpiredDetectionEvent();
 };
 // pdb: HighProcess::CheckForExpiredDetectionEvent | HighProcess.obj | fnv360_0822_retail, objrun, medium
-void Owner::FUN_00731540() {
+void Owner::HighProcess_CheckForExpiredDetectionEvent() {
     if(record) {
         float elapsed=DAT_0108cba0-record->time;
         if(elapsed>DAT_00f5f340) {
-            DAT_01090a78.FUN_0086ba60(record);
+            DAT_01090a78.MemoryManager_Deallocate(record);
             record=0;
         }
     }
@@ -21197,26 +21199,26 @@ struct ValueOwner;
 struct ValueTable { int unk00; int unk04; int (__thiscall *get)(ValueOwner*,int); };
 struct ValueOwner { ValueTable* table; int Get(int id){return table->get(this,id);} };
 struct State { unsigned char unk00; int unk04; unsigned char unk08; };
-struct Level { void FUN_0044f850(int); };
+struct Level { void TESActorBaseData_SetLevel(int); };
 struct Base { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; Level level; };
 struct Actor { ActorTable* table; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; Base* unk1C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; ValueOwner values; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; int unk428; int unk42C; int unk430; int unk434; int unk438; int unk43C; int unk440; int unk444; int unk448; int unk44C; int unk450; int unk454; int unk458; int unk45C; int unk460; int unk464; int unk468; int unk46C; int unk470; int unk474; int unk478; int unk47C; int unk480; int unk484; int unk488; int unk48C; int unk490; int unk494; int unk498; int unk49C; int unk4A0; int unk4A4; int unk4A8; int unk4AC; int unk4B0; int unk4B4; int unk4B8; int unk4BC; int unk4C0; int unk4C4; int unk4C8; int unk4CC; int unk4D0; int unk4D4; int unk4D8; int unk4DC; int unk4E0; int unk4E4; int unk4E8; int unk4EC; int unk4F0; int unk4F4; int unk4F8; int unk4FC; int unk500; int unk504; int unk508; int unk50C; int unk510; int unk514; int unk518; int unk51C; int unk520; int unk524; int unk528; int unk52C; int unk530; int unk534; int unk538; int unk53C; int unk540; int unk544; int unk548; int unk54C; int unk550; int unk554; int unk558; int unk55C; int unk560; int unk564; int unk568; int unk56C; int unk570; int unk574; int unk578; int unk57C; int unk580; int unk584; int unk588; int unk58C; int unk590; int unk594; int unk598; int unk59C; int unk5A0; int unk5A4; int unk5A8; int unk5AC; int unk5B0; int unk5B4; int unk5B8; int unk5BC; int unk5C0; int unk5C4; int unk5C8; int unk5CC; int unk5D0; int unk5D4; int unk5D8; int unk5DC; int unk5E0; int unk5E4; int unk5E8; int unk5EC; int unk5F0; int unk5F4; int unk5F8; int unk5FC; int unk600; int unk604; int unk608; int unk60C; int unk610; int unk614; int unk618; int unk61C; int unk620; int unk624; int unk628; int unk62C; int unk630; int unk634; int unk638; int unk63C; int unk640; int unk644; int unk648; int unk64C; int unk650; int unk654; int unk658; int unk65C; int unk660; int unk664; int unk668; int unk66C; int unk670; int unk674; int unk678; int unk67C; int unk680; int unk684; int unk688; int unk68C; int unk690; int unk694; int unk698; int unk69C; int unk6A0; int unk6A4; int unk6A8; int unk6AC; int unk6B0; int unk6B4; int unk6B8; int unk6BC; int unk6C0; int unk6C4; int unk6C8; int unk6CC; int unk6D0; int unk6D4; int unk6D8; int unk6DC; int unk6E0; int unk6E4; int unk6E8; int unk6EC; int unk6F0; int unk6F4; int unk6F8; int unk6FC; int unk700; int unk704; int unk708; int unk70C; int unk710; int unk714; int unk718; int unk71C; int unk720; int unk724; int unk728; int unk72C; int unk730; int unk734; int unk738; int unk73C; int unk740; int unk744; int unk748; int unk74C; int unk750; int unk754; int unk758; int unk75C; int unk760; int unk764; int unk768; int unk76C; int unk770; int unk774; int unk778; int unk77C; int unk780; int unk784; int unk788; int unk78C; int unk790; int unk794; int unk798; int unk79C; int unk7A0; int unk7A4; int unk7A8; int unk7AC; State* unk7B0; unsigned short Actor_GetLevel(); void Modify(int delta) { table->modify(this,0x18,delta,0); } };
 extern Actor* DAT_0107a104;
-int __cdecl FUN_005850f0(int);
-void __cdecl FUN_006854e0(); void __cdecl FUN_006844f0();
-struct Owner { void FUN_0072a500(); void FUN_0072a570(int); };
+int __cdecl GamePlayFormulas_GetRequiredExperiencePoints(int);
+void __cdecl StatsMenu_UpdatePlayerName(); void __cdecl StatsMenu_UpdatePlayerTitle();
+struct Owner { void FUN_0072a500(); void CharacterProgression_ForceLevel(int); };
 // pdb: CharacterProgression::ForceLevel | FalloutCharacterProgression.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: aiLevel
-void Owner::FUN_0072a570(int level) {
+void Owner::CharacterProgression_ForceLevel(int level) {
  if(level != DAT_0107a104->Actor_GetLevel()) {
  State* state=DAT_0107a104->unk7B0;
  int oldValue=DAT_0107a104->values.Get(0x18);
- int delta=FUN_005850f0(level-1)-oldValue;
+ int delta=GamePlayFormulas_GetRequiredExperiencePoints(level-1)-oldValue;
  state->unk08=1;
  DAT_0107a104->Modify(delta);
  state->unk08=0; state->unk00=0;
- state->unk04=FUN_005850f0(level+1);
- DAT_0107a104->unk1C->level.FUN_0044f850(level);
- FUN_0072a500(); FUN_006854e0(); FUN_006844f0();
+ state->unk04=GamePlayFormulas_GetRequiredExperiencePoints(level+1);
+ DAT_0107a104->unk1C->level.TESActorBaseData_SetLevel(level);
+ FUN_0072a500(); StatsMenu_UpdatePlayerName(); StatsMenu_UpdatePlayerTitle();
  }
 }
 }
@@ -21509,12 +21511,12 @@ namespace f3m_00729ad0 {
 struct Foo {
     char unk[0x1a0];
     unsigned char unk1a0;
-    void FUN_00729ad0(unsigned char value);
+    void Creature_SetRagDoll(unsigned char value);
 };
 
 // pdb: Creature::SetRagDoll | Creature.obj | fnv360_0822_retail, objrun, medium
 // pdb params: abFound
-void Foo::FUN_00729ad0(unsigned char value) {
+void Foo::Creature_SetRagDoll(unsigned char value) {
     unk1a0 = value;
 }
 }   // namespace f3m_00729ad0
@@ -21569,12 +21571,12 @@ namespace f3m_00730ee0 {
 struct S_00730ee0 {
     int pad[0x414 / 4];
     int field;
-    void FUN_00730ee0(int value);
+    void HighProcess_AddPostAnimationAction(int value);
 };
 
 // pdb: HighProcess::AddPostAnimationAction | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aeAction
-void S_00730ee0::FUN_00730ee0(int value)
+void S_00730ee0::HighProcess_AddPostAnimationAction(int value)
 {
     field |= value;
 }
@@ -22082,12 +22084,12 @@ namespace f3m_0073b350 {
 struct SomeClass {
     unsigned char pad[0x18c];
     unsigned char flags;
-    void FUN_0073b350(unsigned char value);
+    void MiddleHighProcess_Set3DUpdateFlag(unsigned char value);
 };
 
 // pdb: MiddleHighProcess::Set3DUpdateFlag | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aeFlag
-void SomeClass::FUN_0073b350(unsigned char value) {
+void SomeClass::MiddleHighProcess_Set3DUpdateFlag(unsigned char value) {
     flags |= value;
 }
 }   // namespace f3m_0073b350
@@ -22829,7 +22831,7 @@ extern void (__cdecl *FUN_00d9b0a0)(void*);
 
 // pdb: ActorUpdateTaskData::HandleEndMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiThread
-void __cdecl FUN_007254e0(void* a)
+void __cdecl ActorUpdateTaskData_HandleEndMessage(void* a)
 {
     FUN_00d9b0a0(&DAT_0107b118);
 }
@@ -22882,11 +22884,11 @@ public:
 
 class C1_727210 {
 public:
-    void FUN_00727210();
+    void BaseProcess_Destructor();
 };
 
 // pdb: BaseProcess::~BaseProcess | BaseProcess.obj | fnv360_0721_beta, call_seq, medium
-void C1_727210::FUN_00727210() {
+void C1_727210::BaseProcess_Destructor() {
     *(int*)this = 0xe13a34;
     ((C2_723660*)((char*)this + 4))->FUN_00723660();
 }
@@ -23383,12 +23385,12 @@ class FUN_00727870_owner
 public:
     int unk00;
     FUN_00724b30 inner;
-    void FUN_00727870(const void* value, int unused);
+    void BaseProcess_Revert(const void* value, int unused);
 };
 
 // pdb: BaseProcess::Revert | BaseProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiFlags, pmob
-void FUN_00727870_owner::FUN_00727870(const void* value, int unused)
+void FUN_00727870_owner::BaseProcess_Revert(const void* value, int unused)
 {
     inner.FUN_0078c030(value);
 }
@@ -23399,12 +23401,12 @@ namespace f3m_0073b390 {
 struct Foo_0073b390 {
     signed char pad[0x18c];
     signed char unk18c;
-    signed char FUN_0073b390(signed char a);
+    signed char MiddleHighProcess_Get3DUpdateFlag(signed char a);
 };
 
 // pdb: MiddleHighProcess::Get3DUpdateFlag | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aeFlag
-signed char Foo_0073b390::FUN_0073b390(signed char a) {
+signed char Foo_0073b390::MiddleHighProcess_Get3DUpdateFlag(signed char a) {
     return (unk18c & a) != 0;
 }
 }   // namespace f3m_0073b390
@@ -24012,10 +24014,10 @@ struct ActorSave {
  unsigned int unk408;
  SaveRecord* unk40c;
  unsigned char unk410;
- void FUN_0075a650(unsigned int,void*);
- unsigned short FUN_00754f40(void*);
- void FUN_00754fc0(void*);
- void FUN_00738430(unsigned int flags,void* context);
+ void MiddleHighProcess_SaveGame(unsigned int,void*);
+ unsigned short MiddleHighProcess_GetCharControllerSaveSize(void*);
+ void MiddleHighProcess_SaveCharController(void*);
+ void HighProcess_SaveGame(unsigned int flags,void* context);
  void FUN_0073b840(float value);
 };
 
@@ -24714,10 +24716,10 @@ struct ActorSave {
  unsigned int unk408;
  SaveRecord* unk40c;
  unsigned char unk410;
- void FUN_0075a650(unsigned int,void*);
- unsigned short FUN_00754f40(void*);
- void FUN_00754fc0(void*);
- void FUN_00738430(unsigned int flags,void* context);
+ void MiddleHighProcess_SaveGame(unsigned int,void*);
+ unsigned short MiddleHighProcess_GetCharControllerSaveSize(void*);
+ void MiddleHighProcess_SaveCharController(void*);
+ void HighProcess_SaveGame(unsigned int flags,void* context);
  void FUN_0073b980(unsigned short a);
 };
 
@@ -24732,11 +24734,11 @@ namespace f3m_0072edd0 {
 struct Cls_0072edd0 {
     char pad[0x3b8];
     float unk3b8;
-    void FUN_0072edd0();
+    void HighProcess_ModDetectionModifierTimer();
 };
 
 // pdb: HighProcess::ModDetectionModifierTimer | HighProcess.obj | fnv360_0822_retail, objrun, medium
-void Cls_0072edd0::FUN_0072edd0() {
+void Cls_0072edd0::HighProcess_ModDetectionModifierTimer() {
     unk3b8 -= DAT_01090bac;
 }
 }   // namespace f3m_0072edd0
@@ -24744,12 +24746,12 @@ void Cls_0072edd0::FUN_0072edd0() {
 // @f3 0x0072b6f0
 namespace f3m_0072b6f0 {
 struct Foo_72b6f0 {
-    void FUN_0072b6f0(int x);
+    void HighProcess_FreeUpSpecialIdle(int x);
 };
 
 // pdb: HighProcess::FreeUpSpecialIdle | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor
-void Foo_72b6f0::FUN_0072b6f0(int x)
+void Foo_72b6f0::HighProcess_FreeUpSpecialIdle(int x)
 {
     void* vt = *(void**)this;
     void* fn = ((void**)vt)[0x60c / 4];
@@ -24966,11 +24968,11 @@ struct Owner72c500
     int unk2EC;
     float unk2F0;
 
-    void FUN_0072c500();
+    void HighProcess_ReduceDetectionTimer();
 };
 
 // pdb: HighProcess::ReduceDetectionTimer | HighProcess.obj | fnv360_0822_retail, objrun, medium
-void Owner72c500::FUN_0072c500()
+void Owner72c500::HighProcess_ReduceDetectionTimer()
 {
     unk2F0 = unk2F0 - FUN_01090bac;
 }
@@ -25401,10 +25403,10 @@ struct ActorSave {
  unsigned int unk408;
  SaveRecord* unk40c;
  unsigned char unk410;
- void FUN_0075a650(unsigned int,void*);
- unsigned short FUN_00754f40(void*);
- void FUN_00754fc0(void*);
- void FUN_00738430(unsigned int flags,void* context);
+ void MiddleHighProcess_SaveGame(unsigned int,void*);
+ unsigned short MiddleHighProcess_GetCharControllerSaveSize(void*);
+ void MiddleHighProcess_SaveCharController(void*);
+ void HighProcess_SaveGame(unsigned int flags,void* context);
  void FUN_0073b820(float a);
 };
 
@@ -25576,12 +25578,12 @@ struct Owner73deb0
     int unk258;
     Target73deb0* unk25C;
 
-    int FUN_0073deb0(char a2);
+    int HighProcess_AddTalkedtoActor(char a2);
 };
 
 // pdb: HighProcess::AddTalkedtoActor | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor
-int Owner73deb0::FUN_0073deb0(char a2)
+int Owner73deb0::HighProcess_AddTalkedtoActor(char a2)
 {
     return unk25C->FUN_0049fac0(&a2);
 }
@@ -25590,11 +25592,11 @@ int Owner73deb0::FUN_0073deb0(char a2)
 // @f3 0x00721980
 namespace f3m_00721980 {
 struct Foo_00721980 {
-    int FUN_00721980();
+    int Actor_GetCurrentSpell();
 };
 
 // pdb: Actor::GetCurrentSpell | Actor_Magic.obj | fnv360_0822_retail, vtable, medium
-int Foo_00721980::FUN_00721980() {
+int Foo_00721980::Actor_GetCurrentSpell() {
     void* p = *(void**)((char*)this - 0x20);
     if (p) {
         return ((int (__thiscall *)(void*))(*(void***)p)[0xF1])(p);
@@ -25618,6 +25620,7 @@ unsigned int Owner73b540::FUN_0073b540()
 }   // namespace f3m_0073b540
 
 // @f3 0x00721700
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00721700 {
 struct Inner_00721700 {
     virtual void v000();
@@ -25861,10 +25864,10 @@ struct Inner_00721700 {
 };
 
 struct Foo_00721700 {
-    int FUN_00721700();
+    int Actor_GetActiveEffectList();
 };
 // pdb: Actor::GetActiveEffectList | Actor_Magic.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: bhkRagdollController::QRagdollFeedbackActive)
-int Foo_00721700::FUN_00721700() {
+int Foo_00721700::Actor_GetActiveEffectList() {
     Inner_00721700* p = *(Inner_00721700**)((char*)this - 0x2c);
     if (p) {
         return p->Target();
@@ -25906,12 +25909,12 @@ void Owner73b470::FUN_0073b470(float a)
 namespace f3m_007219a0 {
 class Standin_7219a0 {
 public:
-    void FUN_007219a0(int a);
+    void Actor_SetCurrentSpell(int a);
 };
 
 // pdb: Actor::SetCurrentSpell | Actor_Magic.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCurrentSpell
-void Standin_7219a0::FUN_007219a0(int a) {
+void Standin_7219a0::Actor_SetCurrentSpell(int a) {
     void* p = *(void**)((char*)this - 0x20);
     if (p) {
         typedef void (__thiscall *Fn)(void*, int);
@@ -25926,11 +25929,11 @@ namespace f3m_007219c0 {
 class StandIn_7219c0
 {
 public:
-    int FUN_007219c0();
+    int Actor_GetDesiredTarget();
 };
 
 // pdb: Actor::GetDesiredTarget | Actor_Magic.obj | fnv360_0822_retail, vtable, medium
-int StandIn_7219c0::FUN_007219c0()
+int StandIn_7219c0::Actor_GetDesiredTarget()
 {
     void* p = *(void**)((char*)this - 0x20);
     if (p)
@@ -26032,10 +26035,10 @@ namespace N729FA0 { struct Attribute {
  int unk3c;
  int unk40;
 unsigned flags; bool Redirect() const { return (flags >> 10) & 1; } }; extern Attribute* DAT_01073eb8[1]; }
-struct Owner729FA0 { void FUN_006f5220(unsigned,float,int); void FUN_00729fa0(unsigned,float,int); };
+struct Owner729FA0 { void Actor_PermanentModActorValue(unsigned,float,int); void FUN_00729fa0(unsigned,float,int); };
 // pdb: Creature::PermanentModActorValue | Creature.obj | fnv360_0822_retail, objrun, low
 // pdb params: aiWhich, afValue, apAttacker
-void Owner729FA0::FUN_00729fa0(unsigned index,float value,int arg) { if(N729FA0::DAT_01073eb8[index]->Redirect()) index=45; FUN_006f5220(index,value,arg); }
+void Owner729FA0::FUN_00729fa0(unsigned index,float value,int arg) { if(N729FA0::DAT_01073eb8[index]->Redirect()) index=45; Actor_PermanentModActorValue(index,value,arg); }
 }   // namespace f3m_00729fa0
 
 // @f3 0x0073af50
@@ -26056,15 +26059,15 @@ void Owner0073af50::FUN_0073af50(unsigned char a)
 }   // namespace f3m_0073af50
 
 // @f3 0x0073af80
-// Proposed name (inferred, medium confidence): LowProcess::SetAlert
+// name: inferred, medium confidence: LowProcess::SetAlert
 namespace f3m_0073af80 {
 struct Owner0073af80
 {
     char pad[0x30];
     unsigned char flags;
-    void FUN_0073af80(unsigned char a);
+    void LowProcess_SetAlert(unsigned char a);
 };
-void Owner0073af80::FUN_0073af80(unsigned char a)
+void Owner0073af80::LowProcess_SetAlert(unsigned char a)
 {
     if ( a )
         flags |= 0x8;
@@ -26550,6 +26553,7 @@ Slot Owner::FUN_0073b6f0(unsigned int index){return slots[index];}
 }   // namespace f3m_0073b6f0
 
 // @f3 0x00723ff0
+// name: medium confidence, the symbol link and a separate reading agree
 extern void* DAT_010f3400;extern unsigned long DAT_010f3170;
 namespace f3m_00723ff0 {
 namespace SmallThreadMemory {
@@ -26763,11 +26767,11 @@ struct Object { Table* table;
  int unk32C;
  Object(void*,int); static void operator delete(void* p,int) { FUN_00723fe0(p); } static void* operator new(unsigned n,int alignment) throw() { return DAT_00f7b4cc(n,alignment); } };
 struct Memory { void* FUN_008f6f60(int,int); };
-void FUN_0092e8f0(Object*);
+void hkBaseSystem_initThread(Object*);
 struct System { void FUN_0043cc40(); }; extern System* DAT_0106cdcc;
 }
 // pdb: AILinearTaskThread::OnStartup | AILinearTaskThread.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: AILinearTaskThreadManager::AddThread)
-void FUN_00723ff0() { using namespace SmallThreadMemory; Object* p=new(16) Object(DAT_010f3400,16); FUN_0092e8f0(p); Memory* memory=(Memory*)DAT_00d9b080(DAT_010f3170); void* buffer=memory->FUN_008f6f60(0x32000,1); p->table->set(p,buffer,0x32000); DAT_0106cdcc->FUN_0043cc40(); }
+void AILinearTaskThread_OnStartup() { using namespace SmallThreadMemory; Object* p=new(16) Object(DAT_010f3400,16); hkBaseSystem_initThread(p); Memory* memory=(Memory*)DAT_00d9b080(DAT_010f3170); void* buffer=memory->FUN_008f6f60(0x32000,1); p->table->set(p,buffer,0x32000); DAT_0106cdcc->FUN_0043cc40(); }
 }   // namespace f3m_00723ff0
 
 // @f3 0x007397b0
@@ -27216,7 +27220,7 @@ struct ActorDispatch {
 struct Actor {ActorDispatch* table;Vector* Position(){return table->position(this);}};
 extern Actor* DAT_0107a104;
 extern int DAT_0108edc0;
-Object* __cdecl FUN_00424d50(void*,unsigned);
+Object* __cdecl BSFaceGenMorphData_DynamicCast(void*,unsigned);
 struct Owner {
     int unk00;
     int unk04;
@@ -27230,14 +27234,14 @@ struct Owner {
     int unk24;
     int unk28;
     unsigned id;int unk30;float radius;void (__cdecl* callback)(Object*);
-    void FUN_00727b20(int);
+    void BSPlayerDistanceCheckController_Update(int);
 };
 // pdb: BSPlayerDistanceCheckController::Update | BSPlayerDistanceCheckController.obj | fnv360_0822_retail, vtable, medium
 // pdb params: UpdateData
-void Owner::FUN_00727b20(int unused) {
+void Owner::BSPlayerDistanceCheckController_Update(int unused) {
     if(radius<0.0f) return;
     if(!callback || !DAT_0107a104) return;
-    Object* object=FUN_00424d50(&DAT_0108edc0,id);
+    Object* object=BSFaceGenMorphData_DynamicCast(&DAT_0108edc0,id);
     if(object) {
         Vector* position=DAT_0107a104->Position();
         Vector delta;
@@ -27342,20 +27346,21 @@ void Owner73bc::FUN_0073bca0(NiPointer<Ref73bc> incoming) { value=incoming; }
 // @f3 0x0072f8f0
 namespace f3m_0072f8f0 {
 struct Position8f0 { float x; float y; float z; }; struct Ref8f0; struct Table8f0 {void* unk000;void* unk004;void* unk008;void* unk00c;void* unk010;void* unk014;void* unk018;void* unk01c;void* unk020;void* unk024;void* unk028;void* unk02c;void* unk030;void* unk034;void* unk038;void* unk03c;void* unk040;void* unk044;void* unk048;void* unk04c;void* unk050;void* unk054;void* unk058;void* unk05c;void* unk060;void* unk064;void* unk068;void* unk06c;void* unk070;void* unk074;void* unk078;void* unk07c;void* unk080;void* unk084;void* unk088;void* unk08c;void* unk090;void* unk094;void* unk098;void* unk09c;void* unk0a0;void* unk0a4;void* unk0a8;void* unk0ac;void* unk0b0;void* unk0b4;void* unk0b8;void* unk0bc;void* unk0c0;void* unk0c4;void* unk0c8;void* unk0cc;void* unk0d0;void* unk0d4;void* unk0d8;void* unk0dc;void* unk0e0;void* unk0e4;void* unk0e8;void* unk0ec;void* unk0f0;void* unk0f4;void* unk0f8;void* unk0fc;void* unk100;void* unk104;void* unk108;void* unk10c;void* unk110;void* unk114;void* unk118;void* unk11c;void* unk120;void* unk124;void* unk128;void* unk12c;void* unk130;void* unk134;void* unk138;void* unk13c;void* unk140;void* unk144;void* unk148;void* unk14c;void* unk150;void* unk154;void* unk158;void* unk15c;void* unk160;void* unk164;void* unk168;void* unk16c;void* unk170;void* unk174;void* unk178;void* unk17c;void* unk180;void* unk184;void* unk188;void* unk18c;void* unk190;void* unk194;void* unk198;void* unk19c;void* unk1a0;void* unk1a4;void* unk1a8;void* unk1ac;void* unk1b0;void* unk1b4;void* unk1b8;void* unk1bc;void* unk1c0;void* unk1c4;void* unk1c8;void* unk1cc;void* unk1d0;void* unk1d4;void* unk1d8;void* unk1dc;void* unk1e0;void* unk1e4;void* unk1e8;void* unk1ec;void* unk1f0; Position8f0* (__thiscall* position)(Ref8f0*); }; struct Ref8f0 { Table8f0* table; };
-struct Owner8f0 {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;Ref8f0* unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8; Position8f0 position; void FUN_0072f8f0(); };
+struct Owner8f0 {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;Ref8f0* unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8; Position8f0 position; void HighProcess_SetLastSeenLocation(); };
 // pdb: HighProcess::SetLastSeenLocation | HighProcess.obj | fnv360_0822_retail, objrun, medium
-void Owner8f0::FUN_0072f8f0() { if(unk040) position=*unk040->table->position(unk040); }
+void Owner8f0::HighProcess_SetLastSeenLocation() { if(unk040) position=*unk040->table->position(unk040); }
 }   // namespace f3m_0072f8f0
 
 // @f3 0x0072a010
+// name: medium confidence, the symbol link and a separate reading agree
 namespace ValueRedirectA {
 struct Info {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;unsigned int flags;};
 extern Info* DAT_01073eb8[];
 static __forceinline unsigned char Bit10(unsigned int value){return (unsigned char)(value>>10)&1;}
-struct Owner {void FUN_006f5330(int,float,int);void FUN_0072a010(int,float,int);};
+struct Owner {void Actor_DamageModActorValue(int,float,int);void Creature_DamageModActorValue_2(int,float,int);};
 // pdb: Creature::DamageModActorValue | Creature.obj | fnv360_0822_retail, objrun, low
 // pdb params: aiWhich, afValue, apAttacker
-void Owner::FUN_0072a010(int id,float value,int flags){if(Bit10(DAT_01073eb8[id]->flags))id=0x2d;FUN_006f5330(id,value,flags);}
+void Owner::Creature_DamageModActorValue_2(int id,float value,int flags){if(Bit10(DAT_01073eb8[id]->flags))id=0x2d;Actor_DamageModActorValue(id,value,flags);}
 }
 
 // @f3 0x00728250
@@ -27421,8 +27426,8 @@ struct Owner; struct Actor;
 struct OwnerTable { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; void* (__thiscall *get)(Owner*); };
 struct ActorTable { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; int unk428; int unk42C; int unk430; int unk434; int unk438; int unk43C; int unk440; int unk444; int unk448; int unk44C; int unk450; int unk454; int unk458; int unk45C; int unk460; int unk464; int unk468; int unk46C; int unk470; int unk474; int unk478; int unk47C; int unk480; int unk484; int unk488; int unk48C; int unk490; int unk494; int unk498; int unk49C; int unk4A0; int unk4A4; int unk4A8; int unk4AC; int unk4B0; int unk4B4; int unk4B8; int unk4BC; int unk4C0; int unk4C4; int unk4C8; int unk4CC; int unk4D0; int unk4D4; int unk4D8; int unk4DC; int unk4E0; int unk4E4; int unk4E8; int unk4EC; int unk4F0; int unk4F4; int unk4F8; int unk4FC; int unk500; int unk504; int unk508; int unk50C; int unk510; int unk514; int unk518; int unk51C; int unk520; int unk524; int unk528; int unk52C; int unk530; int unk534; int unk538; int unk53C; int unk540; int unk544; int unk548; int unk54C; int unk550; int unk554; int unk558; int unk55C; int unk560; int unk564; int unk568; int unk56C; int unk570; int unk574; int unk578; int unk57C; int unk580; int unk584; int unk588; int unk58C; int unk590; int unk594; int unk598; int unk59C; int unk5A0; int unk5A4; int unk5A8; float (__thiscall *amount)(Actor*); };
 struct Actor { ActorTable* table; };
-struct Extras { void FUN_00412490(bool,float); };
-void __cdecl FUN_00aebb10(void*,bool,float,int,float,int);
+struct Extras { void ExtraDataList_SetRefractionPropertyExtra(bool,float); };
+void __cdecl BSShaderPPLightingProperty_SetRefractionRecurse(void*,bool,float,int,float,int);
 struct Owner { OwnerTable* table; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; Extras extras; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; Actor* actor; void FUN_00721e10(bool,float); };
 // pdb: Actor::SetRefraction | Actor_Magic.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: abEnable, afRefractionPower
@@ -27431,9 +27436,9 @@ void Owner::FUN_00721e10(bool active,float original) {
  if(active && amount<=0.0f) { Actor* current=actor; if(current) amount=current->table->amount(current); }
  bool enabled=active;
  if(active && amount<=0.0f) enabled=false;
- FUN_00aebb10(table->get(this),enabled,amount,0,0.0f,0);
+ BSShaderPPLightingProperty_SetRefractionRecurse(table->get(this),enabled,amount,0,0.0f,0);
  Extras* list=&extras;
- if(list) list->FUN_00412490(enabled,original);
+ if(list) list->ExtraDataList_SetRefractionPropertyExtra(enabled,original);
 }
 }
 }   // namespace f3m_00721e10
@@ -27441,17 +27446,17 @@ void Owner::FUN_00721e10(bool active,float original) {
 // @f3 0x00730440
 namespace f3m_00730440 {
 namespace lazy044 {
-struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
-struct FUN_00723fa0 { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; FUN_00723fa0(); void FUN_00723fc0(int); static void* operator new(unsigned int n){return DAT_01090a78.FUN_0086b930(n);} static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);} };
+struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78;
+struct FUN_00723fa0 { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; FUN_00723fa0(); void ActorValueCache_SetCachedActorValueOutOfDate(int); static void* operator new(unsigned int n){return DAT_01090a78.MemoryManager_Allocate(n);} static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);} };
 struct Data { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; unsigned int flags; bool Skip(){return (flags>>8)&1;} }; extern Data* DAT_01073eb8[];
-struct Owner { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; FUN_00723fa0* unk418; void FUN_00763bc0(void*,int,float); void FUN_00730440(void*,int,float); };
+struct Owner { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; FUN_00723fa0* unk418; void MiddleLowProcess_TempModActorValue(void*,int,float); void HighProcess_TempModActorValue_2(void*,int,float); };
 // pdb: HighProcess::TempModActorValue | HighProcess.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apActor, aiWhich, afValue
-void Owner::FUN_00730440(void* object,int id,float value) {
- FUN_00763bc0(object,id,value);
+void Owner::HighProcess_TempModActorValue_2(void* object,int id,float value) {
+ MiddleLowProcess_TempModActorValue(object,id,value);
  if(!DAT_01073eb8[id]->Skip()) {
  if(!unk418) unk418=new FUN_00723fa0;
- unk418->FUN_00723fc0(id);
+ unk418->ActorValueCache_SetCachedActorValueOutOfDate(id);
  }
 }
 }
@@ -27461,11 +27466,11 @@ void Owner::FUN_00730440(void* object,int id,float value) {
 namespace f3m_00727880 {
 namespace SmallRead {
 struct Stream { void FUN_006e1830(void*,int,int); };
-struct Member {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;void FUN_00723940(Stream*);};
-struct Owner {int unk00;Member member;int unk1C;int unk20;int unk24;void FUN_00727880(Stream*);};
+struct Member {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;void ActorPackage_SaveGame(Stream*);};
+struct Owner {int unk00;Member member;int unk1C;int unk20;int unk24;void BaseProcess_SaveGame_2(Stream*);};
 // pdb: BaseProcess::SaveGame | BaseProcess.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apSaveGameBuffer
-void Owner::FUN_00727880(Stream* stream) {stream->FUN_006e1830(&unk1C,4,0);stream->FUN_006e1830(&unk20,4,0);stream->FUN_006e1830(&unk24,4,0);member.FUN_00723940(stream);}
+void Owner::BaseProcess_SaveGame_2(Stream* stream) {stream->FUN_006e1830(&unk1C,4,0);stream->FUN_006e1830(&unk20,4,0);stream->FUN_006e1830(&unk24,4,0);member.ActorPackage_SaveGame(stream);}
 }
 }   // namespace f3m_00727880
 
@@ -27704,10 +27709,10 @@ float Owner721a::FUN_00721a80() { if(object && !object->unk028) return object->v
 // @f3 0x00729ea0
 namespace f3m_00729ea0 {
 namespace redirect9e { struct Data { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; unsigned int flags; bool Redirect(){return (flags>>10)&1;} }; extern Data* DAT_01073eb8[];
-struct Owner { int FUN_0076bbb0(int); int FUN_00729ea0(int); };
+struct Owner { int PlayerCharacter_SetActorValue(int); int Creature_SetActorValue(int); };
 // pdb: Creature::SetActorValue | Creature.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiWhich, aiValue
-int Owner::FUN_00729ea0(int id) { if(DAT_01073eb8[id]->Redirect()) id=0x2d; return FUN_0076bbb0(id); }
+int Owner::Creature_SetActorValue(int id) { if(DAT_01073eb8[id]->Redirect()) id=0x2d; return PlayerCharacter_SetActorValue(id); }
 }
 }   // namespace f3m_00729ea0
 
@@ -27838,7 +27843,7 @@ struct Dispatch {
 struct Form {Dispatch* table;const char* Name(){return table->name(this);}};
 Form* __cdecl TESForm_GetFormByNumericID(unsigned);
 void __cdecl FUN_00c24b70(const char*,...);
-struct Sub {unsigned short FUN_007237c0(int);};
+struct Sub {unsigned short ActorPackage_GetSaveSize(int);};
 struct Owner {
     int unk00;Sub sub;
     unsigned short FUN_00727450(int,int);
@@ -27848,7 +27853,7 @@ struct Owner {
 unsigned short Owner::FUN_00727450(int arg,int unused) {
     unsigned short result=0;
     if(DAT_01079ca4->TESSaveLoadGame_UseSaveGameBlocks()) result=6;
-    result+=(unsigned short)(sub.FUN_007237c0(arg)+4);
+    result+=(unsigned short)(sub.ActorPackage_GetSaveSize(arg)+4);
     if(DAT_01079d20) {
         Record* record=DAT_01079ca4->record;
         if(record) {
@@ -27875,11 +27880,11 @@ struct Message73a6 { int tag; NiPointer<Ref73a6> value; };
 struct Queue73a6 {
     void FUN_00607180(const Message73a6*);
     Queue73a6(const Message73a6& message) { FUN_00607180(&message); }
-    void FUN_0073a6e0(Message73a6);
+    void BSSimpleArray_Clear(Message73a6);
 };
 // pdb: BSSimpleArray<TESIdleForm *,1024>::Clear | HighProcess.obj | fnv360_0721_beta, objrun, medium
 // pdb params: abFreeMemory
-void Queue73a6::FUN_0073a6e0(Message73a6 message)
+void Queue73a6::BSSimpleArray_Clear(Message73a6 message)
 {
     new(this) Queue73a6(message);
 }
@@ -27887,9 +27892,9 @@ void Queue73a6::FUN_0073a6e0(Message73a6 message)
 
 // @f3 0x00726060
 namespace f3m_00726060 {
-namespace Delete6060 { struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78; extern int DAT_00e1396c; struct Object { void* table; void FUN_00725eb0(); Object* FUN_00726060(unsigned); };
+namespace Delete6060 { struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78; extern int DAT_00e1396c; struct Object { void* table; void FUN_00725eb0(); Object* ActorsScriptTaskData_ScalarDeletingDestructor(unsigned); };
 // pdb: ActorsScriptTaskData::`scalar deleting destructor' | AITaskManager.obj | fnv360_0822_retail, vtable, medium
-Object* Object::FUN_00726060(unsigned mode) { table=&DAT_00e1396c; FUN_00725eb0(); if(mode&1) DAT_01090a78.FUN_0086ba60(this); return this; } }
+Object* Object::ActorsScriptTaskData_ScalarDeletingDestructor(unsigned mode) { table=&DAT_00e1396c; FUN_00725eb0(); if(mode&1) DAT_01090a78.MemoryManager_Deallocate(this); return this; } }
 }   // namespace f3m_00726060
 
 // @f3 0x00725550
@@ -27897,10 +27902,10 @@ namespace LockAllA {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 struct Lock {void* debugInfo;long lockCount;long recursionCount;void* owner;void* semaphore;unsigned long spinCount;};
 extern Lock DAT_0107b118,DAT_0107b0ec,DAT_0107b0d0;
-struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;void* value;void FUN_00725550(int);};
+struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;void* value;void ActorsScriptTaskData_HandleCountMessage(int);};
 // pdb: ActorsScriptTaskData::HandleCountMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: auiCount
-void Owner::FUN_00725550(int unused){value=0;EnterCriticalSection(&DAT_0107b118);EnterCriticalSection(&DAT_0107b0ec);EnterCriticalSection(&DAT_0107b0d0);}
+void Owner::ActorsScriptTaskData_HandleCountMessage(int unused){value=0;EnterCriticalSection(&DAT_0107b118);EnterCriticalSection(&DAT_0107b0ec);EnterCriticalSection(&DAT_0107b0d0);}
 }
 
 // @f3 0x0073b720
@@ -28235,12 +28240,12 @@ void FUN_00722c20_Owner::FUN_00722c20(int value)
 // @f3 0x007337b0
 namespace f3m_007337b0 {
 
-void __stdcall FUN_0072edf0(int param_1, float param_2, int param_3);
+void __stdcall HighProcess_ProcessFollowOneHour(int param_1, float param_2, int param_3);
 
 // pdb: HighProcess::ProcessAccompanyOneHour | HighProcess.obj | fnv360_0822_debug, caller_sim, low
 // pdb params: apActor, fTimeDelta
 void __stdcall FUN_007337b0(int param_1, float param_2) {
-    FUN_0072edf0(param_1, param_2, 1);
+    HighProcess_ProcessFollowOneHour(param_1, param_2, 1);
 }
 }   // namespace f3m_007337b0
 
@@ -28248,9 +28253,9 @@ void __stdcall FUN_007337b0(int param_1, float param_2) {
 namespace f3m_00723f00 {
 namespace reset3f {
 struct Entry { bool enabled; float value; };
-struct Owner { Entry entries[73]; void FUN_00723f00(); };
+struct Owner { Entry entries[73]; void ActorValueCache_ResetCachedActorValues(); };
 // pdb: ActorValueCache::ResetCachedActorValues | ActorValueCache.obj | fnv360_0822_retail, call_seq, medium
-void Owner::FUN_00723f00() { for(int i=0;i<73;++i) { entries[i].value=0.0f; entries[i].enabled=true; } }
+void Owner::ActorValueCache_ResetCachedActorValues() { for(int i=0;i<73;++i) { entries[i].value=0.0f; entries[i].enabled=true; } }
 }
 }   // namespace f3m_00723f00
 
@@ -28543,19 +28548,19 @@ int Owner7309::FUN_00730970() { for(int index=5;index>=0;--index) if(flags[index
 // @f3 0x0072a750
 #include <new>
 namespace Allocate72a7 {
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
-void* __cdecl FUN_005850f0(int);
+void* __cdecl GamePlayFormulas_GetRequiredExperiencePoints(int);
 struct Object {
     bool first;unsigned char unk01;unsigned short unk02;void* handle;
     bool last;unsigned char unk09;unsigned short unk0A;
-    Object(){first=false;handle=FUN_005850f0(2);last=false;}
-    static void* operator new(size_t n){return DAT_01090a78.FUN_0086b930(n);}
-    static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}
+    Object(){first=false;handle=GamePlayFormulas_GetRequiredExperiencePoints(2);last=false;}
+    static void* operator new(size_t n){return DAT_01090a78.MemoryManager_Allocate(n);}
+    static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}
 };
-struct Owner {Object* object;void FUN_0072a750();};
+struct Owner {Object* object;void CharacterProgression_AllocateData();};
 // pdb: CharacterProgression::AllocateData | FalloutCharacterProgression.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-void Owner::FUN_0072a750() {object=new Object;}
+void Owner::CharacterProgression_AllocateData() {object=new Object;}
 }
 
 // @f3 0x00730e90
@@ -28734,14 +28739,14 @@ struct Table730e {
     void (__thiscall* apply)(Owner730e*,void*,void*,int,int,int,int);
 };
 struct Record730e { int unk00; int unk04; int unk08; int count; float value; };
-extern void* FUN_00563cf0(int,int);
+extern void* TESTopic_GetTopic(int,int);
 struct Owner730e { Table730e* table; void FUN_00730e90(void*,Record730e*); };
 // pdb: HighProcess::ProcessGuardWarn | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor, apData
 void Owner730e::FUN_00730e90(void* first,Record730e* record) {
     Existing730e* old=table->existing(this);
     if(old) old->TESObjectREFR_GetOwner();
-    void* created=FUN_00563cf0(2,20);
+    void* created=TESTopic_GetTopic(2,20);
     record->value=0.0f;
     ++record->count;
     table->apply(this,first,created,0,0,1,0);
@@ -28764,7 +28769,7 @@ void Target237e0::FUN_007237e0(unsigned int unused)
     unsigned int id = 0;
     if (record)
         id = record->id;
-    DAT_01079ca4->FUN_006defa0(&id, 4);
+    DAT_01079ca4->TESSaveLoadGame_SaveNumericID(&id, 4);
     if (id)
         DAT_01079ca4->FUN_006db460(&value0c, 4);
     DAT_01079ca4->FUN_006db460(&value10, 4);
@@ -28792,23 +28797,23 @@ namespace N729ED0 { struct Attribute {
  int unk3c;
  int unk40;
 unsigned flags; bool Redirect() const { return (flags >> 10) & 1; } }; extern Attribute* DAT_01073eb8[1]; }
-struct Owner729ED0 { void FUN_006f4fb0(unsigned,float); void FUN_00729ed0(unsigned,float); };
+struct Owner729ED0 { void Actor_SetActorValue(unsigned,float); void Creature_SetActorValue_2(unsigned,float); };
 // pdb: Creature::SetActorValue | Creature.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: aiWhich, afValue
-void Owner729ED0::FUN_00729ed0(unsigned index,float value) { if(N729ED0::DAT_01073eb8[index]->Redirect()) index=45; FUN_006f4fb0(index,value); }
+void Owner729ED0::Creature_SetActorValue_2(unsigned index,float value) { if(N729ED0::DAT_01073eb8[index]->Redirect()) index=45; Actor_SetActorValue(index,value); }
 }   // namespace f3m_00729ed0
 
 // @f3 0x00725f60
 namespace f3m_00725f60 {
-namespace AnimationDataHeapA {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
+namespace AnimationDataHeapA {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}
 class MobileObjectTaskletData {public:virtual ~MobileObjectTaskletData();};
 class AnimationTaskData:public MobileObjectTaskletData {
 public:
  virtual __forceinline ~AnimationTaskData(){}
- void* FUN_00725f60(unsigned int);
+ void* ScalarDeletingDestructor(unsigned int);
 };
 // pdb: AnimationTaskData::`scalar deleting destructor' | AITaskManager.obj | fnv360_0822_retail, vtable, medium
-void* AnimationTaskData::FUN_00725f60(unsigned int flags){this->AnimationTaskData::~AnimationTaskData();if(flags&1)AnimationDataHeapA::DAT_01090a78.FUN_0086ba60(this);return this;}
+void* AnimationTaskData::ScalarDeletingDestructor(unsigned int flags){this->AnimationTaskData::~AnimationTaskData();if(flags&1)AnimationDataHeapA::DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }   // namespace f3m_00725f60
 
 // @f3 0x00731a00
@@ -28820,10 +28825,10 @@ struct Ref;
 struct RefOps {void* unk00;void (__thiscall *Release)(Ref*);};
 struct Ref {RefOps* ops;long count;};
 struct Object {int unk00;int unk04;int unk08;int unk0c;int unk10;Ref ref;};
-struct Holder {Object* object;Holder& FUN_00731a00(Object*);};
+struct Holder {Object* object;Holder& NiPointer_OperatorAssign_3(Object*);};
 // pdb: NiPointer<ActorPathingMessageQueue>::operator= | HighProcess.obj | fnv360_0822_retail, call_seq, high
 // pdb params: pObject
-Holder& Holder::FUN_00731a00(Object* other){
+Holder& Holder::NiPointer_OperatorAssign_3(Object* other){
  if(object!=other){
   if(object){Ref* ref=&object->ref;if(InterlockedDecrement(&ref->count)==0)ref->ops->Release(ref);}
   object=other;
@@ -28835,15 +28840,15 @@ Holder& Holder::FUN_00731a00(Object* other){
 }   // namespace f3m_00731a00
 
 // @f3 0x007279e0
-// Proposed name (inferred, medium confidence): BaseProcess::ScalarDeletingDestructor
+// name: inferred, medium confidence: BaseProcess::ScalarDeletingDestructor
 namespace f3m_007279e0 {
-namespace Delete79e0 { struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78; extern int DAT_00e13a34; struct Sub { void FUN_00723660(); }; struct Owner { void* table; Sub sub; Owner* FUN_007279e0(unsigned); };
-Owner* Owner::FUN_007279e0(unsigned mode) { table=&DAT_00e13a34; sub.FUN_00723660(); if(mode&1) DAT_01090a78.FUN_0086ba60(this); return this; } }
+namespace Delete79e0 { struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78; extern int DAT_00e13a34; struct Sub { void FUN_00723660(); }; struct Owner { void* table; Sub sub; Owner* BaseProcess_ScalarDeletingDestructor(unsigned); };
+Owner* Owner::BaseProcess_ScalarDeletingDestructor(unsigned mode) { table=&DAT_00e13a34; sub.FUN_00723660(); if(mode&1) DAT_01090a78.MemoryManager_Deallocate(this); return this; } }
 }   // namespace f3m_007279e0
 
 // @f3 0x007282d0
 namespace f3m_007282d0 {
-struct Item7282 { int FUN_00483b80(void*,int); };
+struct Item7282 { int InventoryChanges_GetBestAmmo(void*,int); };
 struct Query7282 { Item7282* FUN_0040ab00(); };
 struct Owner7282 {
     int unk00;
@@ -28863,10 +28868,10 @@ struct Owner7282 {
     int unk38;
     int unk3c;
     Query7282 query;
-    int FUN_007282d0();
+    int Character_GetBestAmmo();
 };
 // pdb: Character::GetBestAmmo | Character.obj | fnv360_1110_retail, objrun, medium
-int Owner7282::FUN_007282d0() { int result=0; Item7282* item=query.FUN_0040ab00(); if(item){ void* argument=object; result=item->FUN_00483b80(argument,0); }return result; }
+int Owner7282::Character_GetBestAmmo() { int result=0; Item7282* item=query.FUN_0040ab00(); if(item){ void* argument=object; result=item->InventoryChanges_GetBestAmmo(argument,0); }return result; }
 }   // namespace f3m_007282d0
 
 // @f3 0x00739870
@@ -29173,22 +29178,22 @@ struct Object {
     int unk78;
     long refs;
 };
-struct Timer {float FUN_006e2a90();};
+struct Timer {float Calendar_GetHour();};
 extern Timer DAT_01079f68;
 int __cdecl ActorPackageData_CreateActorPackageData(int);
 struct Owner {
     Object* object;int handle;int context;int state;float time;
-    void FUN_00723670();
-    void FUN_00723710(Object*,int);
+    void ActorPackage_Clear();
+    void ActorPackage_InitFromPackage(Object*,int);
 };
 // pdb: ActorPackage::InitFromPackage | ActorPackage.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apPackage, apTarget
-void Owner::FUN_00723710(Object* value,int arg) {
+void Owner::ActorPackage_InitFromPackage(Object* value,int arg) {
     if(value!=object) {
-        FUN_00723670();
+        ActorPackage_Clear();
         if(value) {
             InterlockedIncrement(&value->refs);
-            time=DAT_01079f68.FUN_006e2a90();
+            time=DAT_01079f68.Calendar_GetHour();
             object=value;
             int type=value->type;
             handle=ActorPackageData_CreateActorPackageData(type);
@@ -29202,14 +29207,15 @@ void Owner::FUN_00723710(Object* value,int arg) {
 // @f3 0x00730250
 namespace f3m_00730250 {
 namespace RoundedQueryA {
-struct Owner {float (__thiscall **methods)(Owner*,int,int,int);int FUN_00730250(int,int,int);};
+struct Owner {float (__thiscall **methods)(Owner*,int,int,int);int HighProcess_GetActorValue(int,int,int);};
 // pdb: HighProcess::GetActorValue | HighProcess.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apActorBase, aiWhich, apActor
-int Owner::FUN_00730250(int a,int b,int c){float value=methods[0xe6](this,a,b,c);float integral=(float)(int)value;double result;if(!(value-integral>=0.0))result=integral-1.0;else result=integral;return (int)(float)result;}
+int Owner::HighProcess_GetActorValue(int a,int b,int c){float value=methods[0xe6](this,a,b,c);float integral=(float)(int)value;double result;if(!(value-integral>=0.0))result=integral-1.0;else result=integral;return (int)(float)result;}
 }
 }   // namespace f3m_00730250
 
 // @f3 0x00721c50
+// name: medium confidence, the symbol link and a separate reading agree
 #include <stddef.h>
 namespace f3m_00721c50 {
 namespace notify1c {
@@ -29219,12 +29225,12 @@ struct Actor { Table* table; };
 struct Name { int unk000; int unk004; int unk008; int unk00C; int unk010; const char* text; };
 struct Argument { int unk00; int unk04; int unk08; Name* name; };
 void* __cdecl FUN_00887da0(const char*);
-struct Subobject { Parent* Owner(); void FUN_00721c50(Argument*); };
+struct Subobject { Parent* Owner(); void Actor_EffectRemoved(Argument*); };
 struct Parent { Actor* actor; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; Subobject sub; };
 inline Parent* Subobject::Owner() {return (Parent*)((char*)this - offsetof(Parent,sub));}
 // pdb: Actor::EffectRemoved | Actor_Magic.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: PlayerCharacter::DeathMenu)
 // pdb params: apEffect
-void Subobject::FUN_00721c50(Argument* argument) {
+void Subobject::Actor_EffectRemoved(Argument* argument) {
  if(argument && Owner()->actor) { const char* text=argument->name->text; if(FUN_00887da0(text)) Owner()->actor->table->notify(Owner()->actor); }
 }
 }
@@ -29661,20 +29667,20 @@ int unk2fc;
 int unk300;
 int unk304;
 int unk308;
-Handle handle;bool FUN_0072f9c0(Actor*);};}
+Handle handle;bool HighProcess_IsTalking(Actor*);};}
 // pdb: HighProcess::IsTalking | HighProcess.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apActor
-bool N72F9C0::Owner::FUN_0072f9c0(Actor* actor){bool result=false;if(actor&&actor->MobileObject_IsinDialogue()){Form* form=table->query(this);if(form&&form->type==0x1c&&form->actor==actor)result=true;}else if(handle.BSSoundHandle_IsValid()||table->check(this))result=true;return result;}
+bool N72F9C0::Owner::HighProcess_IsTalking(Actor* actor){bool result=false;if(actor&&actor->MobileObject_IsinDialogue()){Form* form=table->query(this);if(form&&form->type==0x1c&&form->actor==actor)result=true;}else if(handle.BSSoundHandle_IsValid()||table->check(this))result=true;return result;}
 }   // namespace f3m_0072f9c0
 
 // @f3 0x0072a730
 namespace f3m_0072a730 {
 namespace reset2a7 {
-struct State { unsigned char flag; int value; }; int __cdecl FUN_005850f0(int);
+struct State { unsigned char flag; int value; }; int __cdecl GamePlayFormulas_GetRequiredExperiencePoints(int);
 struct Owner { State* state; void FUN_0072a730(int); };
 // pdb: CharacterProgression::Revert | FalloutCharacterProgression.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apLoadGameBuffer
-void Owner::FUN_0072a730(int) { State* current=state; current->flag=0; current->value=FUN_005850f0(2); }
+void Owner::FUN_0072a730(int) { State* current=state; current->flag=0; current->value=GamePlayFormulas_GetRequiredExperiencePoints(2); }
 }
 }   // namespace f3m_0072a730
 
@@ -29832,7 +29838,7 @@ void* unk16c;
 void* unk170;
 void* unk174;
 void* unk178;
-void(__thiscall* apply)(Owner*,Item*,int,int,int,int,int,int,int,int,int);};struct Caster {void FUN_006ad970(MagicItem*,int,int);};struct Owner {Table* table;
+void(__thiscall* apply)(Owner*,Item*,int,int,int,int,int,int,int,int,int);};struct Caster {void MagicCaster_CastSpell(MagicItem*,int,int);};struct Owner {Table* table;
 int unk04;
 int unk08;
 int unk0c;
@@ -29864,34 +29870,34 @@ int unk70;
 int unk74;
 int unk78;
 int unk7c;
-Caster caster;void FUN_0076f4c0(int);void FUN_00721280(Item*,int);};extern Owner* DAT_0107a104;}
+Caster caster;void PlayerCharacter_SetSelectedScroll(int);void FUN_00721280(Item*,int);};extern Owner* DAT_0107a104;}
 // pdb: Actor::CastScroll | Actor_Magic.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apScroll, apTarget
-void N721280::Owner::FUN_00721280(Item* item,int arg){if(item&&(item->flags&1)&&item->spell){table->apply(this,item,0,1,0,0,0,0,0,1,0);Spell* spell=item->spell;MagicItem* magic=spell?&spell->magic:0;caster.FUN_006ad970(magic,arg,0);if(this==DAT_0107a104)DAT_0107a104->FUN_0076f4c0(0);}}
+void N721280::Owner::FUN_00721280(Item* item,int arg){if(item&&(item->flags&1)&&item->spell){table->apply(this,item,0,1,0,0,0,0,0,1,0);Spell* spell=item->spell;MagicItem* magic=spell?&spell->magic:0;caster.MagicCaster_CastSpell(magic,arg,0);if(this==DAT_0107a104)DAT_0107a104->PlayerCharacter_SetSelectedScroll(0);}}
 }   // namespace f3m_00721280
 
 // @f3 0x00727a80
 namespace Queue727a {
-struct Manager {void FUN_00421610(void**);};
+struct Manager {void BSSimpleList_Remove(void**);};
 extern Manager DAT_0107b2ac;
 // pdb: BSDoorHavokController::ReleaseDoor | BSDoorHavokController.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apDoor
 void __cdecl FUN_00727a80(void* value) {
-    if(value) DAT_0107b2ac.FUN_00421610(&value);
+    if(value) DAT_0107b2ac.BSSimpleList_Remove(&value);
 }
 }
 
 // @f3 0x00725fe0
 namespace f3m_00725fe0 {
-namespace AnimationDataHeapA {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
+namespace AnimationDataHeapA {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}
 class MobileObjectTaskletData {public:virtual ~MobileObjectTaskletData();};
 class ActorUpdateTaskData:public MobileObjectTaskletData {
 public:
  virtual __forceinline ~ActorUpdateTaskData(){}
- void* FUN_00725fe0(unsigned int);
+ void* ActorUpdateTaskData_ScalarDeletingDestructor(unsigned int);
 };
 // pdb: ActorUpdateTaskData::`scalar deleting destructor' | AITaskManager.obj | fnv360_0822_retail, vtable, medium
-void* ActorUpdateTaskData::FUN_00725fe0(unsigned int flags){this->ActorUpdateTaskData::~ActorUpdateTaskData();if(flags&1)AnimationDataHeapA::DAT_01090a78.FUN_0086ba60(this);return this;}
+void* ActorUpdateTaskData::ActorUpdateTaskData_ScalarDeletingDestructor(unsigned int flags){this->ActorUpdateTaskData::~ActorUpdateTaskData();if(flags&1)AnimationDataHeapA::DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }   // namespace f3m_00725fe0
 
 // @f3 0x007289f0
@@ -30006,11 +30012,11 @@ struct Owner {
  unsigned int unk19c;
  unsigned int unk1a0;
  float cached;
- void FUN_0070fb50(void*);void FUN_007289f0(void*);
+ void Actor_Revert(void*);void Character_Revert(void*);
 };
 // pdb: Character::Revert | Character.obj | fnv360_0822_retail, vtable_prefix, high
 // pdb params: aiFlags
-void Owner::FUN_007289f0(void* arg){FUN_0070fb50(arg);if(DAT_01079ca4->mode==0)cached=DAT_00db38b8;}
+void Owner::Character_Revert(void* arg){Actor_Revert(arg);if(DAT_01079ca4->mode==0)cached=DAT_00db38b8;}
 }
 
 // @f3 0x007218d0
@@ -30105,7 +30111,7 @@ extern Flags44* DAT_01073eb8[];
 class FUN_00723fa0
 {
 public:
-    static void* operator new(unsigned int bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
+    static void* operator new(unsigned int bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
     int m_000;
     int m_004;
     int m_008;
@@ -30253,7 +30259,7 @@ public:
     int m_240;
     int m_244;
     FUN_00723fa0();
-    void FUN_00723fc0(int idx);
+    void ActorValueCache_SetCachedActorValueOutOfDate(int idx);
 };
 
 class Tgt7304f0
@@ -30522,21 +30528,21 @@ public:
     int m_410;
     int m_414;
     FUN_00723fa0* m_p418;
-    void FUN_00749e60(int a, int b, int c);
-    void FUN_007304f0(int a, int b, int c);
+    void LowProcess_DamageModActorValue(int a, int b, int c);
+    void HighProcess_DamageModActorValue(int a, int b, int c);
 };
 
 // pdb: HighProcess::DamageModActorValue | HighProcess.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apActor, aiWhich, aiValue
-void Tgt7304f0::FUN_007304f0(int a, int b, int c)
+void Tgt7304f0::HighProcess_DamageModActorValue(int a, int b, int c)
 {
-    FUN_00749e60(a, b, c);
+    LowProcess_DamageModActorValue(a, b, c);
     int vv = (int)(DAT_01073eb8[b]->m_44 >> 8);
     if ((vv & 1) == 0)
     {
         if (m_p418 == 0)
             m_p418 = new FUN_00723fa0;
-        m_p418->FUN_00723fc0(b);
+        m_p418->ActorValueCache_SetCachedActorValueOutOfDate(b);
     }
 }
 
@@ -31280,10 +31286,10 @@ void FUN_0072a620(N72A620::ActorValueOwner* valueOwner,unsigned code,int unused,
 namespace f3m_00723f20 {
 namespace ActorValueSet {
 struct Entry {bool pending;float value;};
-struct Values {Entry entries[73];void FUN_00723f20(unsigned int,float);};
+struct Values {Entry entries[73];void ActorValueCache_SetCachedActorValue(unsigned int,float);};
 // pdb: ActorValueCache::SetCachedActorValue | ActorValueCache.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiWhich, afValue
-void Values::FUN_00723f20(unsigned int index,float value){if(index<=72){entries[index].pending=false;entries[index].value=value;}}
+void Values::ActorValueCache_SetCachedActorValue(unsigned int index,float value){if(index<=72){entries[index].pending=false;entries[index].value=value;}}
 }
 }   // namespace f3m_00723f20
 
@@ -31367,7 +31373,7 @@ struct Target;struct Table{
  void* unknown0f8;
  void* unknown0fc;
  bool(__thiscall* enabled)(Target*);};
-struct Target{Table* table;__forceinline bool Enabled(){return table->enabled(this);}void FUN_004e6c50();};
+struct Target{Table* table;__forceinline bool Enabled(){return table->enabled(this);}void TESObjectREFR_RunScript();};
 bool FUN_00516780();
 struct Owner{
  int unknown00;
@@ -31385,11 +31391,11 @@ struct Owner{
  int unknown30;
  int unknown34;
  int unknown38;
- unsigned count;void FUN_00724ed0(Target*);};
+ unsigned count;void ActorsScriptTaskData_HandleMobMessage(Target*);};
 }
 // pdb: ActorsScriptTaskData::HandleMobMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apMob
-void N724ED0::Owner::FUN_00724ed0(Target* target){if(target&&target->Enabled()&&FUN_00516780()){target->FUN_004e6c50();++count;}}
+void N724ED0::Owner::ActorsScriptTaskData_HandleMobMessage(Target* target){if(target&&target->Enabled()&&FUN_00516780()){target->TESObjectREFR_RunScript();++count;}}
 }   // namespace f3m_00724ed0
 
 // @f3 0x0072fff0
@@ -31593,18 +31599,19 @@ struct Owner{
  int unknown300;
  int unknown304;
  int unknown308;
- Entry entries[1];void FUN_0072fff0(unsigned);};
+ Entry entries[1];void HighProcess_StopSoundHandle(unsigned);};
 }
 // pdb: HighProcess::StopSoundHandle | HighProcess.obj | fnv360_0822_debug, objrun, medium
 // pdb params: aeType
-void N72FFF0::Owner::FUN_0072fff0(unsigned index){entries[index].Reset();}
+void N72FFF0::Owner::HighProcess_StopSoundHandle(unsigned index){entries[index].Reset();}
 }   // namespace f3m_0072fff0
 
 // @f3 0x0073c230
+// name: medium confidence, the symbol link and a separate reading agree
 namespace fresh73 {
 struct Actor73; struct Record73;
 struct Node73 { Record73* data; Node73* next; };
-struct Heap73 { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
+struct Heap73 { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); };
 extern Heap73 DAT_01090a78;
 struct List73 {
  Record73* data; Node73* next;
@@ -31613,13 +31620,13 @@ struct List73 {
   List73* tail=this;
   while(tail->next) tail=(List73*)tail->next;
   if(tail->data) {
-   Node73* n=(Node73*)DAT_01090a78.FUN_0086b930(8);
+   Node73* n=(Node73*)DAT_01090a78.MemoryManager_Allocate(8);
    if(n) { n->data=value; n->next=0; } else n=0;
    tail->next=n;
   } else tail->data=value;
  }
 };
-struct Member73 { bool FUN_00450be0(void*); };
+struct Member73 { bool TESAIForm_SellBuysItem(void*); };
 struct Form73 {
  unsigned int unk000; unsigned char type;
 unsigned int unk008;
@@ -31660,10 +31667,10 @@ Member73 member;
 unsigned int unk094;
 };
 int __cdecl FUN_005a7160(Form73*);
-int __cdecl FUN_0045bd90(Form73*);
+int __cdecl TESValueForm_GetFormValue(Form73*);
 unsigned int __cdecl FUN_00c00690();
 extern void* DAT_01071684;
-struct Manager73 { Actor73* FUN_0078cd10(Form73*,int); };
+struct Manager73 { Actor73* ProcessLists_GetActorRefInHigh(Form73*,int); };
 extern Manager73 DAT_0107c0a0;
 struct Actor73 {
 virtual void v000();
@@ -31890,12 +31897,12 @@ unsigned char busy;
  Form73* TESObjectREFR_GetOwner();
  bool TESObjectREFR_IsAnOwner(Actor73*,int);
  int FUN_006f6480();
- void FUN_004edbf0(Actor73*,int,int);
+ void TESObjectREFR_GetDistanceFromReference(Actor73*,int,int);
  bool FUN_006f64a0(void*,int,int,int,unsigned int*);
  void* TESObjectREFR_GetLock();
  void FUN_004e6a90(int);
  void FUN_007585c0(); void FUN_00758630();
- void FUN_0073c230(Actor73*);
+ void HighProcess_EvaluateOrderAcquireList(Actor73*);
 };
 struct Record73 {
  Actor73* ref; Form73* form; bool bit10; bool bit9;
@@ -31913,7 +31920,7 @@ __forceinline bool decide73(Record73* rec, Actor73* actor, bool bit8, bool bit10
     else {
      Form73* base=ref->TESObjectREFR_GetOwner();
      if(!base || base->type!=0x2a) goto fallback;
-     current=DAT_0107c0a0.FUN_0078cd10(base,0);
+     current=DAT_0107c0a0.ProcessLists_GetActorRefInHigh(base,0);
     }
     if(!current || current->v22c(0)) {
      current=actor;
@@ -31923,9 +31930,9 @@ fallback:
     }
     if(bit8) {
     Form73* resolved=current->base;
-    if(resolved->member.FUN_00450be0(form)) {
-     if(FUN_005a7160(form)==0x12 || actor->FUN_006f6480()>=FUN_0045bd90(rec->form)) {
-      if(!actor->busy) { rec->state=2; actor->FUN_004edbf0(ref,0,0); rec->time=FUN_00c00690(); return true; }
+    if(resolved->member.TESAIForm_SellBuysItem(form)) {
+     if(FUN_005a7160(form)==0x12 || actor->FUN_006f6480()>=TESValueForm_GetFormValue(rec->form)) {
+      if(!actor->busy) { rec->state=2; actor->TESObjectREFR_GetDistanceFromReference(ref,0,0); rec->time=FUN_00c00690(); return true; }
       keep=false;
      }
     }
@@ -31951,13 +31958,13 @@ later:
     }
     rec->bit10=use10;rec->bit9=use9;
     return keep;
-    } else { actor->FUN_004edbf0(ref,0,0);rec->time=FUN_00c00690(); }
+    } else { actor->TESObjectREFR_GetDistanceFromReference(ref,0,0);rec->time=FUN_00c00690(); }
    }
  return true;
 }
 // pdb: HighProcess::EvaluateOrderAcquireList | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor
-void Actor73::FUN_0073c230(Actor73* actor) {
+void Actor73::HighProcess_EvaluateOrderAcquireList(Actor73* actor) {
  List73* head=&pending;
  List73* it=head;
  Form73* settings=v278();
@@ -31971,7 +31978,7 @@ void Actor73::FUN_0073c230(Actor73* actor) {
    if(decide73(rec,actor,bit8,bit10,bit9)) {
     rec->ref->FUN_004e6a90(1);
     saved.append(rec);
-   } else DAT_01090a78.FUN_0086ba60(rec);
+   } else DAT_01090a78.MemoryManager_Deallocate(rec);
    it=(List73*)it->next;
   } while(it);
  }
@@ -31985,11 +31992,11 @@ struct Type {const char* name;Type* parent;};
 extern Type DAT_010f2ee0;
 struct Object {void** methods;};
 typedef Type* (__thiscall *GetType)(Object*);
-Object* __cdecl FUN_00424fe0(void*);
+Object* __cdecl bhkCollisionObject_GetbhkCollisionObject(void*);
 static __forceinline bool IsKindOf(Object* object){Type* type=((GetType)object->methods[2])(object);while(type){if(type==&DAT_010f2ee0)return true;type=type->parent;}return false;}
 // pdb: bhkBlendCollisionObject::GetbhkBlendCollisionObject | ActorLook.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apObject
-Object* __cdecl FUN_007235f0(void* value){Object* object=FUN_00424fe0(value);if(!object)return 0;return IsKindOf(object)?object:0;}
+Object* __cdecl FUN_007235f0(void* value){Object* object=bhkCollisionObject_GetbhkCollisionObject(value);if(!object)return 0;return IsKindOf(object)?object:0;}
 }
 
 // @f3 0x00728c40
@@ -32026,10 +32033,10 @@ Element* Owner::FUN_00728c40(unsigned index) {
 
 // @f3 0x0072bb90
 namespace f3m_0072bb90 {
-struct Ownerbb90; struct Tablebb90 {void* unk000;void* unk004;void* unk008;void* unk00c;void* unk010;void* unk014;void* unk018;void* unk01c;void* unk020;void* unk024;void* unk028;void* unk02c;void* unk030;void* unk034;void* unk038;void* unk03c;void* unk040;void* unk044;void* unk048;void* unk04c;void* unk050;void* unk054;void* unk058;void* unk05c;void* unk060;void* unk064;void* unk068;void* unk06c;void* unk070;void* unk074;void* unk078;void* unk07c;void* unk080;void* unk084;void* unk088;void (__thiscall* initialize)(Ownerbb90*,void*);void* unk090;void* unk094;void* unk098;void* unk09c;void* unk0a0;void* unk0a4;void* unk0a8;void* unk0ac;void* unk0b0;void* unk0b4;void* unk0b8;void* unk0bc;void* unk0c0;void* unk0c4;void* unk0c8;void* unk0cc;void* unk0d0;void* unk0d4;void* unk0d8;void* unk0dc;void* unk0e0;void* unk0e4;void* unk0e8;void* unk0ec;void* unk0f0;void* unk0f4;void* unk0f8;void* unk0fc;void* unk100;void* unk104;void* unk108;void* unk10c;void* unk110;void* unk114;void* unk118;void* unk11c;void* unk120;void* unk124;void* unk128;void* unk12c;void* unk130;void* unk134;void* unk138;void* unk13c;void* unk140;void* unk144;void* unk148;void* unk14c;void* unk150;void* unk154;void* unk158;void* unk15c;void* unk160;void* unk164;void* unk168;void* unk16c;void* unk170;void* unk174;void* unk178;void* unk17c;void* unk180;void* unk184;void* unk188;void* unk18c;void* unk190;void* unk194;void* unk198;void* unk19c;void* unk1a0;void* unk1a4;void* unk1a8;void* unk1ac;void* unk1b0;void* unk1b4;void* unk1b8;void* unk1bc;void* unk1c0;void* unk1c4;void* unk1c8;void* unk1cc;void* unk1d0;void* unk1d4;void* unk1d8;void* unk1dc;void* unk1e0;void* unk1e4;void* unk1e8;void* unk1ec;void* unk1f0;void* unk1f4;void* unk1f8;void* unk1fc;void* unk200;void* unk204;void* unk208;void* unk20c;void* unk210;void* unk214;void* unk218;void* unk21c;void* unk220;void* unk224;void* unk228;void* unk22c;void* unk230;void* unk234;void* unk238;void* unk23c;void* unk240;void* unk244;void* unk248;void* unk24c;void* unk250;void* unk254;void* unk258;void* unk25c;void* unk260;void* unk264;void* unk268;void* unk26c;void* unk270;void* unk274;void* unk278;void* unk27c;void* unk280;void (__thiscall* set)(Ownerbb90*,void*,int);}; struct Ownerbb90 { Tablebb90* table;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40; void FUN_0072bb90(void*); };
+struct Ownerbb90; struct Tablebb90 {void* unk000;void* unk004;void* unk008;void* unk00c;void* unk010;void* unk014;void* unk018;void* unk01c;void* unk020;void* unk024;void* unk028;void* unk02c;void* unk030;void* unk034;void* unk038;void* unk03c;void* unk040;void* unk044;void* unk048;void* unk04c;void* unk050;void* unk054;void* unk058;void* unk05c;void* unk060;void* unk064;void* unk068;void* unk06c;void* unk070;void* unk074;void* unk078;void* unk07c;void* unk080;void* unk084;void* unk088;void (__thiscall* initialize)(Ownerbb90*,void*);void* unk090;void* unk094;void* unk098;void* unk09c;void* unk0a0;void* unk0a4;void* unk0a8;void* unk0ac;void* unk0b0;void* unk0b4;void* unk0b8;void* unk0bc;void* unk0c0;void* unk0c4;void* unk0c8;void* unk0cc;void* unk0d0;void* unk0d4;void* unk0d8;void* unk0dc;void* unk0e0;void* unk0e4;void* unk0e8;void* unk0ec;void* unk0f0;void* unk0f4;void* unk0f8;void* unk0fc;void* unk100;void* unk104;void* unk108;void* unk10c;void* unk110;void* unk114;void* unk118;void* unk11c;void* unk120;void* unk124;void* unk128;void* unk12c;void* unk130;void* unk134;void* unk138;void* unk13c;void* unk140;void* unk144;void* unk148;void* unk14c;void* unk150;void* unk154;void* unk158;void* unk15c;void* unk160;void* unk164;void* unk168;void* unk16c;void* unk170;void* unk174;void* unk178;void* unk17c;void* unk180;void* unk184;void* unk188;void* unk18c;void* unk190;void* unk194;void* unk198;void* unk19c;void* unk1a0;void* unk1a4;void* unk1a8;void* unk1ac;void* unk1b0;void* unk1b4;void* unk1b8;void* unk1bc;void* unk1c0;void* unk1c4;void* unk1c8;void* unk1cc;void* unk1d0;void* unk1d4;void* unk1d8;void* unk1dc;void* unk1e0;void* unk1e4;void* unk1e8;void* unk1ec;void* unk1f0;void* unk1f4;void* unk1f8;void* unk1fc;void* unk200;void* unk204;void* unk208;void* unk20c;void* unk210;void* unk214;void* unk218;void* unk21c;void* unk220;void* unk224;void* unk228;void* unk22c;void* unk230;void* unk234;void* unk238;void* unk23c;void* unk240;void* unk244;void* unk248;void* unk24c;void* unk250;void* unk254;void* unk258;void* unk25c;void* unk260;void* unk264;void* unk268;void* unk26c;void* unk270;void* unk274;void* unk278;void* unk27c;void* unk280;void (__thiscall* set)(Ownerbb90*,void*,int);}; struct Ownerbb90 { Tablebb90* table;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40; void HighProcess_ProcessNotify(void*); };
 // pdb: HighProcess::ProcessNotify | HighProcess.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apActor
-void Ownerbb90::FUN_0072bb90(void* value) { if(!unk40) table->initialize(this,value); table->set(this,value,1); }
+void Ownerbb90::HighProcess_ProcessNotify(void* value) { if(!unk40) table->initialize(this,value); table->set(this,value,1); }
 }   // namespace f3m_0072bb90
 
 // @f3 0x00727bc0
@@ -32044,16 +32051,16 @@ struct Controller : FUN_00837e10 {
  Controller(){value34=0.0f;table=DAT_00e1425c;value38=0;}
  static void* operator new(unsigned int size){return FUN_0089eb90(size);}
  static void operator delete(void* pointer,unsigned int size){FUN_0089ec10(pointer,size);}
- void FUN_00837bc0(Controller*,void*);
- Controller* FUN_00727bc0(void*);
+ void NiTimeController_CopyMembers(Controller*,void*);
+ Controller* BSPlayerDistanceCheckController_CreateClone(void*);
 };
 // pdb: BSPlayerDistanceCheckController::CreateClone | BSPlayerDistanceCheckController.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kCloning
-Controller* Controller::FUN_00727bc0(void* context) {
+Controller* Controller::BSPlayerDistanceCheckController_CreateClone(void* context) {
  Controller* result=new Controller;
  result->value38=value38;
  result->value34=value34;
- FUN_00837bc0(result,context);
+ NiTimeController_CopyMembers(result,context);
  return result;
 }
 }
@@ -32085,20 +32092,20 @@ struct Member7270 {
     int unk24;
     void FUN_00723640();
 };
-struct Owner7270 {void* table;Member7270 member;int state;Owner7270* FUN_00727020();};
+struct Owner7270 {void* table;Member7270 member;int state;Owner7270* BaseProcess_Constructor();};
 // pdb: BaseProcess::BaseProcess | BaseProcess.obj | fnv360_0721_beta, call_seq, medium
-Owner7270* Owner7270::FUN_00727020(){table=&G7270::DAT_00e13a34;member.FUN_00723640();state=0;return this;}
+Owner7270* Owner7270::BaseProcess_Constructor(){table=&G7270::DAT_00e13a34;member.FUN_00723640();state=0;return this;}
 }   // namespace f3m_00727020
 
 // @f3 0x00727410
 namespace f3m_00727410 {
 namespace QueueActorEntry {
-struct Object {unsigned int FUN_005a5100(void*);};
-struct Entries {void FUN_00723710(Object*,unsigned int);};
-struct Owner {int unk00;Entries entries;void FUN_00727410(Object*,void*);};
+struct Object {unsigned int TESPackage_ComputeInitialTarget(void*);};
+struct Entries {void ActorPackage_InitFromPackage(Object*,unsigned int);};
+struct Owner {int unk00;Entries entries;void BaseProcess_SetCurrentPackage(Object*,void*);};
 // pdb: BaseProcess::SetCurrentPackage | BaseProcess.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apNewPackage, apMob
-void Owner::FUN_00727410(Object* object,void* context){entries.FUN_00723710(object,object->FUN_005a5100(context));}
+void Owner::BaseProcess_SetCurrentPackage(Object* object,void* context){entries.ActorPackage_InitFromPackage(object,object->TESPackage_ComputeInitialTarget(context));}
 }
 }   // namespace f3m_00727410
 
@@ -32518,9 +32525,9 @@ namespace N730990 {struct Owner;struct Table{
  void*unknown668;
  void*unknown66c;
  void*unknown670;
- unsigned(__thiscall*mode)(Owner*);};struct Owner{Table*table;__forceinline unsigned Mode(){return table->mode(this);}const char* FUN_00730990();};}
+ unsigned(__thiscall*mode)(Owner*);};struct Owner{Table*table;__forceinline unsigned Mode(){return table->mode(this);}const char* HighProcess_GetCurrentHeadTrackTypeString();};}
 // pdb: HighProcess::GetCurrentHeadTrackTypeString | HighProcess.obj | fnv360_0822_debug, ustr, medium
-const char* N730990::Owner::FUN_00730990(){switch(Mode()){case 0:return "DEFAULT";case 1:return "ACTION";case 2:return "SCRIPT";case 3:return "COMBAT";case 4:return "DIALOG";default:return "NONE";}}
+const char* N730990::Owner::HighProcess_GetCurrentHeadTrackTypeString(){switch(Mode()){case 0:return "DEFAULT";case 1:return "ACTION";case 2:return "SCRIPT";case 3:return "COMBAT";case 4:return "DIALOG";default:return "NONE";}}
 }   // namespace f3m_00730990
 
 // @f3 0x00723770
@@ -32529,11 +32536,11 @@ namespace f3m_00723770 {
 namespace Transfer7237 {
 struct Owner {
     void* object;int handle;int context;int state;float time;
-    void FUN_00723770(Owner*);
+    void ActorPackage_MoveTo(Owner*);
 };
 // pdb: ActorPackage::MoveTo | ActorPackage.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apDestPackageInstance
-void Owner::FUN_00723770(Owner* output) {
+void Owner::ActorPackage_MoveTo(Owner* output) {
     output->object=object;
     output->handle=handle;
     output->state=state;
@@ -32548,10 +32555,10 @@ void Owner::FUN_00723770(Owner* output) {
 
 // @f3 0x0073a310
 namespace f3m_0073a310 {
-struct Itema310 {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c; void* key; }; struct Nodea310 { Itema310* value; Nodea310* next; }; struct Ownera310 {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4;int unk1b8;int unk1bc;int unk1c0;int unk1c4;int unk1c8;int unk1cc;int unk1d0;int unk1d4;int unk1d8;int unk1dc;int unk1e0;int unk1e4;int unk1e8;int unk1ec;int unk1f0;int unk1f4;int unk1f8;int unk1fc;int unk200;int unk204;int unk208;int unk20c;int unk210;int unk214;int unk218;int unk21c;int unk220;int unk224;int unk228;int unk22c;int unk230;int unk234;int unk238;int unk23c;int unk240;int unk244;int unk248;int unk24c;int unk250;int unk254;int unk258;int unk25c;int unk260;int unk264;int unk268;int unk26c;int unk270;int unk274;int unk278;int unk27c;int unk280;int unk284;int unk288;int unk28c;int unk290;int unk294;int unk298;int unk29c;int unk2a0;int unk2a4;int unk2a8;int unk2ac;int unk2b0;int unk2b4;int unk2b8;int unk2bc;int unk2c0;int unk2c4;int unk2c8;int unk2cc;int unk2d0;int unk2d4;int unk2d8;int unk2dc;int unk2e0;int unk2e4;int unk2e8;int unk2ec;int unk2f0;int unk2f4;int unk2f8;int unk2fc;int unk300;int unk304;int unk308;int unk30c;int unk310;int unk314;int unk318;int unk31c;int unk320;int unk324;int unk328;int unk32c;int unk330;int unk334;int unk338;int unk33c;int unk340;int unk344;int unk348;int unk34c;int unk350;int unk354;int unk358;int unk35c;int unk360;int unk364;int unk368;int unk36c;int unk370;int unk374;int unk378;int unk37c;int unk380;int unk384;int unk388;int unk38c;int unk390;int unk394;int unk398;int unk39c;int unk3a0;int unk3a4;int unk3a8;int unk3ac;int unk3b0;int unk3b4;int unk3b8;int unk3bc;int unk3c0;int unk3c4;int unk3c8;int unk3cc;int unk3d0;int unk3d4;int unk3d8;int unk3dc;int unk3e0;int unk3e4;int unk3e8;int unk3ec;int unk3f0;int unk3f4;int unk3f8;int unk3fc;int unk400;int unk404;int unk408;int unk40c;int unk410;int unk414;int unk418;int unk41c;int unk420;int unk424;int unk428;int unk42c;int unk430;int unk434;int unk438; Nodea310* head; bool FUN_0073a310(void*); };
+struct Itema310 {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c; void* key; }; struct Nodea310 { Itema310* value; Nodea310* next; }; struct Ownera310 {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4;int unk1b8;int unk1bc;int unk1c0;int unk1c4;int unk1c8;int unk1cc;int unk1d0;int unk1d4;int unk1d8;int unk1dc;int unk1e0;int unk1e4;int unk1e8;int unk1ec;int unk1f0;int unk1f4;int unk1f8;int unk1fc;int unk200;int unk204;int unk208;int unk20c;int unk210;int unk214;int unk218;int unk21c;int unk220;int unk224;int unk228;int unk22c;int unk230;int unk234;int unk238;int unk23c;int unk240;int unk244;int unk248;int unk24c;int unk250;int unk254;int unk258;int unk25c;int unk260;int unk264;int unk268;int unk26c;int unk270;int unk274;int unk278;int unk27c;int unk280;int unk284;int unk288;int unk28c;int unk290;int unk294;int unk298;int unk29c;int unk2a0;int unk2a4;int unk2a8;int unk2ac;int unk2b0;int unk2b4;int unk2b8;int unk2bc;int unk2c0;int unk2c4;int unk2c8;int unk2cc;int unk2d0;int unk2d4;int unk2d8;int unk2dc;int unk2e0;int unk2e4;int unk2e8;int unk2ec;int unk2f0;int unk2f4;int unk2f8;int unk2fc;int unk300;int unk304;int unk308;int unk30c;int unk310;int unk314;int unk318;int unk31c;int unk320;int unk324;int unk328;int unk32c;int unk330;int unk334;int unk338;int unk33c;int unk340;int unk344;int unk348;int unk34c;int unk350;int unk354;int unk358;int unk35c;int unk360;int unk364;int unk368;int unk36c;int unk370;int unk374;int unk378;int unk37c;int unk380;int unk384;int unk388;int unk38c;int unk390;int unk394;int unk398;int unk39c;int unk3a0;int unk3a4;int unk3a8;int unk3ac;int unk3b0;int unk3b4;int unk3b8;int unk3bc;int unk3c0;int unk3c4;int unk3c8;int unk3cc;int unk3d0;int unk3d4;int unk3d8;int unk3dc;int unk3e0;int unk3e4;int unk3e8;int unk3ec;int unk3f0;int unk3f4;int unk3f8;int unk3fc;int unk400;int unk404;int unk408;int unk40c;int unk410;int unk414;int unk418;int unk41c;int unk420;int unk424;int unk428;int unk42c;int unk430;int unk434;int unk438; Nodea310* head; bool HighProcess_IsAvoidAreaInAvoidPathingList(void*); };
 // pdb: HighProcess::IsAvoidAreaInAvoidPathingList | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apRef
-bool Ownera310::FUN_0073a310(void* key) { bool found=false; Nodea310* node=head; while(node) { Itema310* item=node->value; if(!item || found) break; node=node->next; if(item->key==key) found=true; } return found; }
+bool Ownera310::HighProcess_IsAvoidAreaInAvoidPathingList(void* key) { bool found=false; Nodea310* node=head; while(node) { Itema310* item=node->value; if(!item || found) break; node=node->next; if(item->key==key) found=true; } return found; }
 }   // namespace f3m_0073a310
 
 // @f3 0x00730130
@@ -33231,13 +33238,14 @@ void Owner::FUN_007399d0(bool apply){unsigned old=current;current=0;pending=fals
 
 // @f3 0x007254c0
 namespace f3m_007254c0 {
-namespace Lock54c0 { extern int DAT_0107b118; extern void (__stdcall* DAT_00d9b09c)(void*); struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38; void FUN_007254c0(void*); };
+namespace Lock54c0 { extern int DAT_0107b118; extern void (__stdcall* DAT_00d9b09c)(void*); struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38; void ActorUpdateTaskData_HandleCountMessage(void*); };
 // pdb: ActorUpdateTaskData::HandleCountMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiCount
-void Owner::FUN_007254c0(void*) { unk38=0; DAT_00d9b09c(&DAT_0107b118); } }
+void Owner::ActorUpdateTaskData_HandleCountMessage(void*) { unk38=0; DAT_00d9b09c(&DAT_0107b118); } }
 }   // namespace f3m_007254c0
 
 // @f3 0x00730190
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00730190 {
 namespace N730190 {struct Object{
  int unknown00;
@@ -34010,17 +34018,17 @@ namespace N730190 {struct Object{
  __forceinline void Update(){table->update(this);}
  __forceinline bool Blocked(){return table->blocked(this);}
  __forceinline void Clear(unsigned a){table->clear(this,a,0,0);}
- bool FUN_00756da0(unsigned a1,unsigned a2,unsigned a3,unsigned a4,unsigned a5,unsigned a6,unsigned a7,unsigned a8,unsigned a9,unsigned a10,unsigned a11,unsigned a12,unsigned a13);bool FUN_00730190(unsigned a1,unsigned a2,unsigned a3,unsigned a4,unsigned a5,unsigned a6,unsigned a7,unsigned a8,unsigned a9,unsigned a10,unsigned a11,unsigned a12,unsigned a13);};}
+ bool MiddleHighProcess_EnterCombat(unsigned a1,unsigned a2,unsigned a3,unsigned a4,unsigned a5,unsigned a6,unsigned a7,unsigned a8,unsigned a9,unsigned a10,unsigned a11,unsigned a12,unsigned a13);bool HighProcess_EnterCombat(unsigned a1,unsigned a2,unsigned a3,unsigned a4,unsigned a5,unsigned a6,unsigned a7,unsigned a8,unsigned a9,unsigned a10,unsigned a11,unsigned a12,unsigned a13);};}
 // pdb: HighProcess::EnterCombat | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor, apTarget, abCheckForAmbush, absendalarm, apGroup, abfleeing, abForceFlee, abIsAggressor, acTeam, bforcecombat, bIgnoreDefensivePackage, abCastSpell, apPackage
-bool N730190::Owner::FUN_00730190(unsigned a1,unsigned a2,unsigned a3,unsigned a4,unsigned a5,unsigned a6,unsigned a7,unsigned a8,unsigned a9,unsigned a10,unsigned a11,unsigned a12,unsigned a13){Object*object=Get();Update();if(Blocked()||(object&&object->type==16))return false;if(active){Clear(a1);active=false;timer=DAT_00f5ec08;}return FUN_00756da0(a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13);}
+bool N730190::Owner::HighProcess_EnterCombat(unsigned a1,unsigned a2,unsigned a3,unsigned a4,unsigned a5,unsigned a6,unsigned a7,unsigned a8,unsigned a9,unsigned a10,unsigned a11,unsigned a12,unsigned a13){Object*object=Get();Update();if(Blocked()||(object&&object->type==16))return false;if(active){Clear(a1);active=false;timer=DAT_00f5ec08;}return MiddleHighProcess_EnterCombat(a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13);}
 }   // namespace f3m_00730190
 
 // @f3 0x007233c0
 namespace f3m_007233c0 {
-namespace Clear33c0 { struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78; struct Node { void* value; Node* next; void FUN_006c8220(); }; struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;int unk8c;int unk90;int unk94;int unk98;int unk9c;int unka0;int unka4;int unka8;int unkac;int unkb0;int unkb4;int unkb8;int unkbc;int unkc0;int unkc4;int unkc8;int unkcc;int unkd0;int unkd4;int unkd8;int unkdc;int unke0;int unke4; Node head; Node* Head() { return &head; } void FUN_007233c0(); };
+namespace Clear33c0 { struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78; struct Node { void* value; Node* next; void FUN_006c8220(); }; struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;int unk8c;int unk90;int unk94;int unk98;int unk9c;int unka0;int unka4;int unka8;int unkac;int unkb0;int unkb4;int unkb8;int unkbc;int unkc0;int unkc4;int unkc8;int unkcc;int unkd0;int unkd4;int unkd8;int unkdc;int unke0;int unke4; Node head; Node* Head() { return &head; } void Actor_DeleteCastPowers(); };
 // pdb: Actor::DeleteCastPowers | Actor_Magic.obj | fnv360_0822_retail, call_gap, medium
-void Owner::FUN_007233c0() { Node* list=Head(); for(Node* node=Head();node;node=node->next) if(node->value) DAT_01090a78.FUN_0086ba60(node->value); list->FUN_006c8220(); } }
+void Owner::Actor_DeleteCastPowers() { Node* list=Head(); for(Node* node=Head();node;node=node->next) if(node->value) DAT_01090a78.MemoryManager_Deallocate(node->value); list->FUN_006c8220(); } }
 }   // namespace f3m_007233c0
 
 // @f3 0x00729960
@@ -34029,9 +34037,9 @@ extern unsigned int DAT_01073bd4;
 namespace f3m_00729960 {
 namespace InitializeActorHandles {
 struct Object {void** methods;};
-struct Actor {void** methods;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c; Object* object;void FUN_006fa560();void Character_PrecacheData();};
-void* __cdecl FUN_00aab440(void*,void*,bool);
-unsigned int __cdecl FUN_00424d50(unsigned int*,void*);
+struct Actor {void** methods;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c; Object* object;void Actor_PrecacheData();void Character_PrecacheData();};
+void* __cdecl BSUtilities_GetObjectByName_2(void*,void*,bool);
+unsigned int __cdecl BSFaceGenMorphData_DynamicCast(unsigned int*,void*);
 typedef float (__thiscall *GetFloat)(Actor*);
 typedef void* (__thiscall *GetRoot)(Actor*);
 typedef unsigned int (__thiscall *GetHandle)(Object*);
@@ -34039,11 +34047,11 @@ typedef void (__thiscall *SetHandle)(Object*,unsigned int);
 typedef void (__thiscall *SetObject)(Object*,void*);
 // pdb: Character::PrecacheData | Character.obj | fnv360_0822_retail, udata, high
 void Actor::Character_PrecacheData(){
- FUN_006fa560();((GetFloat)methods[268])(this);void* root=((GetRoot)methods[116])(this);
+ Actor_PrecacheData();((GetFloat)methods[268])(this);void* root=((GetRoot)methods[116])(this);
  if(root&&object){
-  if(!((GetHandle)object->methods[478])(object)){void* found=FUN_00aab440(root,DAT_0106e860,true);((SetHandle)object->methods[479])(object,FUN_00424d50(&DAT_01073bd4,found));}
-  if(!((GetHandle)object->methods[480])(object)){void* found=FUN_00aab440(root,DAT_0106e864,true);((SetHandle)object->methods[481])(object,FUN_00424d50(&DAT_01073bd4,found));}
-  if(!((GetHandle)object->methods[482])(object)){void* found=FUN_00aab440(root,DAT_0106e868,true);((SetObject)object->methods[483])(object,found);}
+  if(!((GetHandle)object->methods[478])(object)){void* found=BSUtilities_GetObjectByName_2(root,DAT_0106e860,true);((SetHandle)object->methods[479])(object,BSFaceGenMorphData_DynamicCast(&DAT_01073bd4,found));}
+  if(!((GetHandle)object->methods[480])(object)){void* found=BSUtilities_GetObjectByName_2(root,DAT_0106e864,true);((SetHandle)object->methods[481])(object,BSFaceGenMorphData_DynamicCast(&DAT_01073bd4,found));}
+  if(!((GetHandle)object->methods[482])(object)){void* found=BSUtilities_GetObjectByName_2(root,DAT_0106e868,true);((SetObject)object->methods[483])(object,found);}
  }
 }
 }
@@ -34058,9 +34066,10 @@ Vector __stdcall FUN_00727040(int) { return DAT_0108ec68; } }
 }   // namespace f3m_00727040
 
 // @f3 0x00735f80
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00735f80 {
 struct Object; struct State; struct Entry;
-struct Extra { void* FUN_0040bdd0(); State* FUN_0040bf60(); };
+struct Extra { void* FUN_0040bdd0(); State* ExtraDataList_GetTrespassPackage(); };
 struct Component { bool FUN_0054d490(); };
 struct Counter { int TESActorBaseData_GetFactionRank(void*, bool); };
 struct Base {
@@ -34112,7 +34121,7 @@ int unk74;
 int unk78;
 int unk7c;
 Node list;
-void FUN_007f3270(bool); };
+void TrespassPackage_ModWarning(bool); };
 struct Entry { int unk0; int mode; Object* form; Object* owner; int unk10,unk14,unk18,unk1c,unk20; Base* base; int unk28; bool handled; };
 struct Object {
 virtual void v0();
@@ -34761,11 +34770,11 @@ int unk5d0;
 int unk5d4;
 int unk5d8;
 int unk5dc;
-Component* Actor_GetClass(); Object* FUN_005ad6c0(); bool FUN_00710630(Object*,int,int*,int); void Actor_EndInterruptPackage(bool); void FUN_00735f80(Object* target); };
+Component* Actor_GetClass(); Object* FUN_005ad6c0(); bool Actor_GetShouldAttackActor(Object*,int,int*,int); void Actor_EndInterruptPackage(bool); void HighProcess_ProcessAlarm(Object* target); };
 
 // pdb: HighProcess::ProcessAlarm | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor
-void Object::FUN_00735f80(Object* target) {
+void Object::HighProcess_ProcessAlarm(Object* target) {
  State* st=state();
  bool hasSpecial=false;
  Object* owner=st->owner->FUN_005ad6c0();
@@ -34797,8 +34806,8 @@ void Object::FUN_00735f80(Object* target) {
      if(!success) {
        int temp=0;
        if(entry->mode>2) {
-         if(valid && target->FUN_00710630(owner,0,&temp,0)) success=true;
-       } else if(target->FUN_00710630(owner,0,&temp,0)) success=true;
+         if(valid && target->Actor_GetShouldAttackActor(owner,0,&temp,0)) success=true;
+       } else if(target->Actor_GetShouldAttackActor(owner,0,&temp,0)) success=true;
      }
    }
    node=node->next;
@@ -34808,8 +34817,8 @@ void Object::FUN_00735f80(Object* target) {
    if(hasSpecial) { notify(target,3); return; }
    if(owner->predicate()) {
      target->Actor_EndInterruptPackage(false);
-     State* s=owner->extra.FUN_0040bf60();
-     if(s) { s->FUN_007f3270(false); *(float*)&s->list.data += 0.0; }
+     State* s=owner->extra.ExtraDataList_GetTrespassPackage();
+     if(s) { s->TrespassPackage_ModWarning(false); *(float*)&s->list.data += 0.0; }
      target->activate(s); return;
    }
    notify(target,2); return;
@@ -35044,14 +35053,14 @@ namespace f3m_007267a0 {
 namespace Queue7267 {
 struct Triple{int x,y,z;};
 struct Node{int x,y,z;Node* next;Node(const Triple& t):x(t.x),y(t.y),z(t.z){}};
-struct Pool{bool FUN_00725da0(void**);};
-struct Queue{int unk00,unk04;Pool* pool;Node* head;Node** tail;bool FUN_007267a0(Triple*);};
+struct Pool{bool BSTFreeList_Allocate(void**);};
+struct Queue{int unk00,unk04;Pool* pool;Node* head;Node** tail;bool BSTCommonLLMessageQueue_DoTryPush(Triple*);};
 // pdb: BSTCommonLLMessageQueue<MobileObjectMessage>::DoTryPush | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aMessage
-bool Queue::FUN_007267a0(Triple* value){
+bool Queue::BSTCommonLLMessageQueue_DoTryPush(Triple* value){
  if(pool){
   Triple copy=*value;
-  if(pool->FUN_00725da0((void**)&value)){
+  if(pool->BSTFreeList_Allocate((void**)&value)){
    Node* node=(Node*)value; if(node){node->x=copy.x;node->y=copy.y;node->z=copy.z;}
    if(!head)tail=&head;
    *tail=node;node->next=0;tail=&node->next;
@@ -35405,11 +35414,11 @@ struct Obj {
  int unk17c;
  int unk180;
  Rot* rotation;
- bool FUN_004e8530(int); bool FUN_006f8d70(); bool FUN_006f8d80(); float FUN_004edbf0(Obj*,int,int); int FUN_006f58b0(); void FUN_006f8ca0(int); void Actor_SetPathfindingGoal(const Vec*,int,int,float,int); __forceinline int GetID() const { return unk00c; } __forceinline bool Disabled() const { return (unk008 >> 11) & 1; } void FUN_0072c020(Obj* source);
+ bool FUN_004e8530(int); bool FUN_006f8d70(); bool FUN_006f8d80(); float TESObjectREFR_GetDistanceFromReference(Obj*,int,int); int FUN_006f58b0(); void FUN_006f8ca0(int); void Actor_SetPathfindingGoal(const Vec*,int,int,float,int); __forceinline int GetID() const { return unk00c; } __forceinline bool Disabled() const { return (unk008 >> 11) & 1; } void HighProcess_ProcessAccompany(Obj* source);
 };
 // pdb: HighProcess::ProcessAccompany | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor
-void Obj::FUN_0072c020(Obj* source) {
+void Obj::HighProcess_ProcessAccompany(Obj* source) {
  Ctx* ctx=v278();
  if(ctx && !(*((unsigned char*)ctx+0x1e)&1)) {
   if((owner && owner->v100()) || (v08c(source), owner && (owner->v100() || source->FUN_004e8530(owner->GetID())))) {
@@ -35437,7 +35446,7 @@ void Obj::FUN_0072c020(Obj* source) {
  float sourceSq;
  if(source->FUN_006f8d70() && ((sourceSq=ds.FUN_0046c090()), ((float)dt.FUN_0046c090() > sourceSq || (float)posDiff.FUN_0046c090() < radiusSq))) {
    v290(source);
-   if(source->FUN_004edbf0(target,0,0)>radius+DAT_00e05510) v284(source,-1);
+   if(source->TESObjectREFR_GetDistanceFromReference(target,0,0)>radius+DAT_00e05510) v284(source,-1);
  } else if(!source->FUN_006f8d80() && angleSq>radiusSq) {
   v348(source,(float)sqrt(angleSq),radius,(float)(radius*DAT_00dc8050),0,0);
   source->FUN_006f8ca0(target->FUN_006f58b0());
@@ -35454,15 +35463,15 @@ void Obj::FUN_0072c020(Obj* source) {
 
 // @f3 0x007302c0
 namespace current730 {
-struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned); void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct Entry { bool dirty; float value; };
 struct FUN_00723fa0 {
  Entry entries[73];
  FUN_00723fa0();
- void FUN_00723f20(unsigned,float);
- static void* operator new(unsigned size) { return DAT_01090a78.FUN_0086b930(size); }
- static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+ void ActorValueCache_SetCachedActorValue(unsigned,float);
+ static void* operator new(unsigned size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+ static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct Actor {
 int unk000;
@@ -35728,14 +35737,14 @@ int unk40c;
 int unk410;
 int unk414;
 FUN_00723fa0* cache;
- float FUN_00763b20(int,unsigned,int);
- float FUN_007302c0(int,unsigned,int);
+ float MiddleLowProcess_GetActorFloatValue(int,unsigned,int);
+ float HighProcess_GetActorFloatValue(int,unsigned,int);
 };
 // pdb: HighProcess::GetActorFloatValue | HighProcess.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apActorBase, aiWhich, apActor
-float Actor::FUN_007302c0(int first,unsigned index,int third) {
+float Actor::HighProcess_GetActorFloatValue(int first,unsigned index,int third) {
  if(!cache) cache=new FUN_00723fa0;
- if(cache->entries[index].dirty) cache->FUN_00723f20(index,FUN_00763b20(first,index,third));
+ if(cache->entries[index].dirty) cache->ActorValueCache_SetCachedActorValue(index,MiddleLowProcess_GetActorFloatValue(first,index,third));
  return cache->entries[index].value;
 }
 }
@@ -36000,11 +36009,11 @@ struct Owner {
  int unk30;
  int unk34;
  int count;
- void FUN_00724e90(Receiver* receiver);
+ void ActorUpdateTaskData_HandleMobMessage(Receiver* receiver);
 };
 // pdb: ActorUpdateTaskData::HandleMobMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apMob
-void Owner::FUN_00724e90(Receiver* receiver) {
+void Owner::ActorUpdateTaskData_HandleMobMessage(Receiver* receiver) {
  if(receiver && receiver->table->isEligible(receiver)) {
   if(receiver->active) receiver->table->setValue(receiver,0.0f);
   ++count;
@@ -36022,13 +36031,14 @@ extern long (__stdcall *DAT_00d9b068)(long*);
 extern int (__stdcall *DAT_00d9b088)(void*,long,long*);
 struct Semaphore {long count;void* handle;int unk08;void Wait(){DAT_00d9b08c(handle,~0u);DAT_00d9b064(&count);}void Signal(){ReleaseSemaphore(handle,1,0);DAT_00d9b068(&count);}};
 struct Thread;struct Table {int unk00,unk04;void (__thiscall *start)(Thread*);void (__thiscall *stop)(Thread*);void (__thiscall *work)(Thread*);};
-struct Thread {Table* table;int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; Semaphore ready,done;bool quit;unsigned FUN_00724100();};
+struct Thread {Table* table;int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; Semaphore ready,done;bool quit;unsigned BSLinearTaskThread_ThreadProc();};
 // pdb: BSLinearTaskThread::ThreadProc | AILinearTaskThreadManager.obj | fnv360_0822_retail, vtable, medium
-unsigned Thread::FUN_00724100(){table->start(this);while(!quit){ready.Wait();if(quit)break;table->work(this);done.Signal();}table->stop(this);done.Signal();return 0;}
+unsigned Thread::BSLinearTaskThread_ThreadProc(){table->start(this);while(!quit){ready.Wait();if(quit)break;table->work(this);done.Signal();}table->stop(this);done.Signal();return 0;}
 }
 }   // namespace f3m_00724100
 
 // @f3 0x00729af0
+// name: medium confidence, the symbol link and a separate reading agree
 extern float DAT_00db38b8;
 extern void* DAT_00e14a7c[];
 extern void* DAT_00e14a70[];
@@ -36145,11 +36155,11 @@ struct Object {
  unsigned char active; unsigned char unk1A1; unsigned char unk1A2; unsigned char unk1A3;
  float value;
  void FUN_0070c750(void*);
- Object* FUN_00729af0(void*);
+ Object* Creature_Constructor(void*);
 };
 // pdb: Creature::Creature | Creature.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: abadd
-Object* Object::FUN_00729af0(void* argument) {
+Object* Object::Creature_Constructor(void* argument) {
  FUN_0070c750(argument);
  value=DAT_00db38b8;
  table0=DAT_00e14a7c;
@@ -36181,15 +36191,15 @@ namespace N725120 {struct Owner{
  int unknown2c;
  int unknown30;
  int unknown34;
- float value;unsigned count;void FUN_00725120(unsigned);};}
+ float value;unsigned count;void DetectionTaskData_HandleCountMessage(unsigned);};}
 // pdb: DetectionTaskData::HandleCountMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: auiCount
-void N725120::Owner::FUN_00725120(unsigned unused){value=0;count=0;EnterCriticalSection(&::DAT_0107b0ec);EnterCriticalSection(&::DAT_0107b0d0);}
+void N725120::Owner::DetectionTaskData_HandleCountMessage(unsigned unused){value=0;count=0;EnterCriticalSection(&::DAT_0107b0ec);EnterCriticalSection(&::DAT_0107b0d0);}
 }   // namespace f3m_00725120
 
 // @f3 0x00730040
 namespace f3m_00730040 {
-namespace Cached{struct Value{void*object;bool valid;void*extra;bool BSSoundHandle_IsValid();Value&operator=(const Value&other){object=other.object;valid=other.valid;extra=other.extra;return *this;}};struct Source{Value MobileObject_PlaySound(void*,bool,unsigned,bool);};struct Setting{unsigned unk00,unk04,unk08;void*value;void*Value(){return value;}};struct Manager{Setting*FUN_0043bcc0(const char*);};extern Manager*DAT_0106cdcc;extern const char DAT_00e150b8[];struct Owner{
+namespace Cached{struct Value{void*object;bool valid;void*extra;bool BSSoundHandle_IsValid();Value&operator=(const Value&other){object=other.object;valid=other.valid;extra=other.extra;return *this;}};struct Source{Value MobileObject_PlaySound(void*,bool,unsigned,bool);};struct Setting{unsigned unk00,unk04,unk08;void*value;void*Value(){return value;}};struct Manager{Setting*TESDataHandler_GetSound_2(const char*);};extern Manager*DAT_0106cdcc;extern const char DAT_00e150b8[];struct Owner{
 unsigned unk000;
 unsigned unk004;
 unsigned unk008;
@@ -36390,7 +36400,7 @@ unsigned unk310;
 unsigned unk314;
 // pdb: HighProcess::StartTorchSound | HighProcess.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apActor
-Value cached;void FUN_00730040(Source*);};void Owner::FUN_00730040(Source*source){if(!cached.BSSoundHandle_IsValid()){Setting*setting=DAT_0106cdcc->FUN_0043bcc0(DAT_00e150b8);if(source&&setting)cached=source->MobileObject_PlaySound(setting->Value(),true,2,true);}}}
+Value cached;void HighProcess_StartTorchSound(Source*);};void Owner::HighProcess_StartTorchSound(Source*source){if(!cached.BSSoundHandle_IsValid()){Setting*setting=DAT_0106cdcc->TESDataHandler_GetSound_2(DAT_00e150b8);if(source&&setting)cached=source->MobileObject_PlaySound(setting->Value(),true,2,true);}}}
 }   // namespace f3m_00730040
 
 // @f3 0x00723940
@@ -36401,7 +36411,7 @@ struct Form {void** methods;int unk04,unk08;void* id;int unk10,unk14,unk18,unk1c
 struct Extra {void** methods;};
 struct Registry {bool TESDataHandler_IsFormIDCreated(void*);};extern Registry* DAT_0106cdcc;
 static __forceinline bool Registered(void* id){return DAT_0106cdcc->TESDataHandler_IsFormIDCreated(id);}
-struct Entry {Form* form;Extra* extra;void* reference;unsigned int a,b,c;void FUN_00723940(Stream*);};
+struct Entry {Form* form;Extra* extra;void* reference;unsigned int a,b,c;void ActorPackage_SaveGame(Stream*);};
 typedef void* (__thiscall *GetContext)(Stream*);
 typedef bool (__thiscall *CanSave)(Form*,void*);
 typedef void (__thiscall *SaveForm)(Form*,Stream*);
@@ -36409,11 +36419,12 @@ typedef char (__thiscall *GetType)(Extra*);
 typedef void (__thiscall *SaveExtra)(Extra*,Stream*);
 // pdb: ActorPackage::SaveGame | ActorPackage.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: apSaveGameBuffer
-void Entry::FUN_00723940(Stream* stream){void* context=((GetContext)stream->methods[2])(stream);stream->FUN_006e17e0(form,0);if(form){if(Registered(form->id)){char type=form->type;if(!((CanSave)form->methods[87])(form,context))type=-1;stream->FUN_006e1830(&type,1,0);if(type!=-1)((SaveForm)form->methods[21])(form,stream);}char extraType=extra?((GetType)extra->methods[2])(extra):-1;stream->FUN_006e1830(&extraType,1,0);if(extraType!=-1)((SaveExtra)extra->methods[3])(extra,stream);stream->FUN_006e1830(&a,4,0);stream->FUN_006e1830(&b,4,0);stream->FUN_006e1830(&c,4,0);stream->FUN_006e17e0(reference,0);}}
+void Entry::ActorPackage_SaveGame(Stream* stream){void* context=((GetContext)stream->methods[2])(stream);stream->FUN_006e17e0(form,0);if(form){if(Registered(form->id)){char type=form->type;if(!((CanSave)form->methods[87])(form,context))type=-1;stream->FUN_006e1830(&type,1,0);if(type!=-1)((SaveForm)form->methods[21])(form,stream);}char extraType=extra?((GetType)extra->methods[2])(extra):-1;stream->FUN_006e1830(&extraType,1,0);if(extraType!=-1)((SaveExtra)extra->methods[3])(extra,stream);stream->FUN_006e1830(&a,4,0);stream->FUN_006e1830(&b,4,0);stream->FUN_006e1830(&c,4,0);stream->FUN_006e17e0(reference,0);}}
 }
 }   // namespace f3m_00723940
 
 // @f3 0x00721a00
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00721a00 {
 namespace N721A00 {struct Context;struct Table{
  void*unknown000;
@@ -36686,9 +36697,9 @@ namespace N721A00 {struct Context;struct Table{
  int unknown54;
  int unknown58;
  int unknown5c;
- Context*context;bool FUN_00721a00();};}
+ Context*context;bool Actor_GetShouldCheckMagicNode();};}
 // pdb: Actor::GetShouldCheckMagicNode | Actor_Magic.obj | fnv360_0822_retail, call_gap, low
-bool N721A00::Owner::FUN_00721a00(){if(context)return context->Get();return 0;}
+bool N721A00::Owner::Actor_GetShouldCheckMagicNode(){if(context)return context->Get();return 0;}
 }   // namespace f3m_00721a00
 
 // @f3 0x0072b610
@@ -36769,16 +36780,16 @@ struct Table {
  void* unk11C;
  void (__thiscall *setEnabled)(Receiver*,int);
 };
-struct Other {void FUN_006f8ce0();};
+struct Other {void Actor_StopMoving();};
 struct Receiver {
  Table* table;
- void FUN_0072b610(Other*);
+ void HighProcess_EndMoveMessage(Other*);
 };
 // pdb: HighProcess::EndMoveMessage | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor
-void Receiver::FUN_0072b610(Other* other) {
+void Receiver::HighProcess_EndMoveMessage(Other* other) {
  table->setEnabled(this,1);
- if(other) other->FUN_006f8ce0();
+ if(other) other->Actor_StopMoving();
 }
 }   // namespace f3m_0072b610
 
@@ -36787,12 +36798,12 @@ namespace Drain727a {
 struct Object;struct Table{int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; void (__thiscall* process)(Object*);};struct Object{Table* table;};
 struct Node{Object* value;Node* next;void FUN_006c8220();};
 extern Object* DAT_0107b2ac;extern Node* DAT_0107b2b0;
-struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap{void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 // pdb: BSDoorHavokController::ReenableDoors | BSDoorHavokController.obj | fnv360_0822_retail, objrun_open, low, conflict (bridge: PlayerCharacter::GetRecentAction)
 void __cdecl FUN_00727a10(){Node* node=DAT_0107b2b0;while(node||DAT_0107b2ac){
  DAT_0107b2ac->table->process(DAT_0107b2ac);
  node=DAT_0107b2b0;
- if(node){DAT_0107b2b0=node->next;DAT_0107b2ac=node->value;node->next=0;node->FUN_006c8220();DAT_01090a78.FUN_0086ba60(node);node=DAT_0107b2b0;}
+ if(node){DAT_0107b2b0=node->next;DAT_0107b2ac=node->value;node->next=0;node->FUN_006c8220();DAT_01090a78.MemoryManager_Deallocate(node);node=DAT_0107b2b0;}
  else DAT_0107b2ac=0;
 }}
 }
@@ -36953,7 +36964,7 @@ namespace f3m_00725580 {
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 // pdb: ActorsScriptTaskData::HandleEndMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiThread
-namespace Release7255 {extern int DAT_0107b0d0,DAT_0107b0ec,DAT_0107b118;struct Release{void FUN_00725580(int);};void Release::FUN_00725580(int unused){LeaveCriticalSection(&DAT_0107b0d0);LeaveCriticalSection(&DAT_0107b0ec);LeaveCriticalSection(&DAT_0107b118);}}
+namespace Release7255 {extern int DAT_0107b0d0,DAT_0107b0ec,DAT_0107b118;struct Release{void ActorsScriptTaskData_HandleEndMessage(int);};void Release::ActorsScriptTaskData_HandleEndMessage(int unused){LeaveCriticalSection(&DAT_0107b0d0);LeaveCriticalSection(&DAT_0107b0ec);LeaveCriticalSection(&DAT_0107b118);}}
 }   // namespace f3m_00725580
 
 // @f3 0x0073a610
@@ -36973,10 +36984,10 @@ void Queue::FUN_0073a610(Node** node){lock.Acquire();(*node)->next=head;head=*no
 namespace f3m_00723fc0 {
 namespace InvalidateActorValue {
 struct Entry {bool pending;float value;};
-struct Values {Entry entries[73];void FUN_00723f40(unsigned int);void FUN_00723fc0(unsigned int);};
+struct Values {Entry entries[73];void ActorValueCache_SetRelatedActorValuesOutOfDate(unsigned int);void ActorValueCache_SetCachedActorValueOutOfDate(unsigned int);};
 // pdb: ActorValueCache::SetCachedActorValueOutOfDate | ActorValueCache.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aiWhich
-void Values::FUN_00723fc0(unsigned int index){if(index<=72){entries[index].pending=true;FUN_00723f40(index);}}
+void Values::ActorValueCache_SetCachedActorValueOutOfDate(unsigned int index){if(index<=72){entries[index].pending=true;ActorValueCache_SetRelatedActorValuesOutOfDate(index);}}
 }
 }   // namespace f3m_00723fc0
 
@@ -36984,11 +36995,11 @@ void Values::FUN_00723fc0(unsigned int index){if(index<=72){entries[index].pendi
 namespace current727 {
 extern char DAT_00e1425c;
 extern void __cdecl FUN_0089ec10(void*,unsigned);
-struct Object { void* table; void FUN_00837e80(); Object* FUN_00727af0(unsigned); };
+struct Object { void* table; void NiTimeController_Destructor(); Object* BSPlayerDistanceCheckController_ScalarDeletingDestructor(unsigned); };
 // pdb: BSPlayerDistanceCheckController::`scalar deleting destructor' | BSPlayerDistanceCheckController.obj | fnv360_0822_retail, vtable, high
-Object* Object::FUN_00727af0(unsigned flags) {
+Object* Object::BSPlayerDistanceCheckController_ScalarDeletingDestructor(unsigned flags) {
  table=&DAT_00e1425c;
- FUN_00837e80();
+ NiTimeController_Destructor();
  if(flags&1) FUN_0089ec10(this,0x3c);
  return this;
 }
@@ -36997,11 +37008,11 @@ Object* Object::FUN_00727af0(unsigned flags) {
 // @f3 0x007319a0
 namespace f3m_007319a0 {
 namespace SetActorTarget {
-struct Actor {void** methods;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4;int unk1b8;int unk1bc; void* current;void FUN_007544d0(void*);void FUN_007319a0(void*);};
+struct Actor {void** methods;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4;int unk1b8;int unk1bc; void* current;void MiddleHighProcess_SetAnimation(void*);void FUN_007319a0(void*);};
 typedef void (__thiscall *Clear)(Actor*,int,void*);
 // pdb: HighProcess::SetAnimation | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apAnim
-void Actor::FUN_007319a0(void* target){if(current&&!target)((Clear)methods[250])(this,-1,target);FUN_007544d0(target);}
+void Actor::FUN_007319a0(void* target){if(current&&!target)((Clear)methods[250])(this,-1,target);MiddleHighProcess_SetAnimation(target);}
 }
 }   // namespace f3m_007319a0
 
@@ -37021,6 +37032,7 @@ bool Owner::FUN_0072a0b0(Object* object){bool result=false;if(!object)return fal
 }   // namespace f3m_0072a0b0
 
 // @f3 0x00726090
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
 namespace Init7260 {
 extern void* (__cdecl* DAT_00f7b4cc)(unsigned,unsigned);
@@ -37028,15 +37040,15 @@ extern void* DAT_010f3400;extern unsigned DAT_010f3170;
 void __cdecl FUN_00723fe0(void*);
 struct Object;struct Table{int unk00,unk04;void (__thiscall* attach)(Object*,void*,unsigned);};
 struct Object{Table* table;Object* FUN_008f6a50(void*,int);};
-void __cdecl FUN_0092e8f0(Object*);
+void __cdecl hkBaseSystem_initThread(Object*);
 struct Thread{void* FUN_008f6f60(unsigned,int);};
 struct Manager{void FUN_0043cc40();};extern Manager* DAT_0106cdcc;
 struct Allocation{void* ptr;Allocation(void* p):ptr(p){}~Allocation(){if(ptr)FUN_00723fe0(ptr);}};
 // pdb: AITaskThread::OnStartup | AITaskManager.obj | fnv360_0822_debug, callee_sim, low
-void __cdecl FUN_00726090(){
+void __cdecl AITaskThread_OnStartup(){
  Object* result;
  {void* memory=DAT_00f7b4cc(816,16);Allocation allocation(memory);result=0;if(memory)result=((Object*)memory)->FUN_008f6a50(DAT_010f3400,16);allocation.ptr=0;}
- FUN_0092e8f0(result);
+ hkBaseSystem_initThread(result);
  Thread* thread=(Thread*)TlsGetValue(DAT_010f3170);
  void* buffer=thread->FUN_008f6f60(92160,1);
  result->table->attach(result,buffer,92160);
@@ -37046,13 +37058,13 @@ void __cdecl FUN_00726090(){
 
 // @f3 0x00730650
 namespace n730650 {
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct FUN_00723fa0 {
     FUN_00723fa0();
-    void FUN_00723fc0(int a);
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    void ActorValueCache_SetCachedActorValueOutOfDate(int a);
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     char pad[0x248];
 };
 struct Owner {
@@ -37068,14 +37080,14 @@ void n730650::Owner::FUN_00730650(int a)
     if (!child)
         child = new FUN_00723fa0;
     if (child)
-        child->FUN_00723fc0(a);
+        child->ActorValueCache_SetCachedActorValueOutOfDate(a);
 }
 
 // @f3 0x007237c0
 namespace f3m_007237c0 {
 // pdb: ActorPackage::GetSaveSize | ActorPackage.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiFlags
-namespace Size{struct Owner{void*value;unsigned Payload(){unsigned result=4;if(value)result=8;return result;}unsigned FUN_007237c0(unsigned);};unsigned Owner::FUN_007237c0(unsigned unused){return Payload()+4;}}
+namespace Size{struct Owner{void*value;unsigned Payload(){unsigned result=4;if(value)result=8;return result;}unsigned ActorPackage_GetSaveSize(unsigned);};unsigned Owner::ActorPackage_GetSaveSize(unsigned unused){return Payload()+4;}}
 }   // namespace f3m_007237c0
 
 // @f3 0x007307b0
@@ -37110,9 +37122,9 @@ void n7307b0::Owner::FUN_007307b0()
 
 // @f3 0x0073bf50
 namespace ClearList {
-struct Heap {void FUN_0086ba60(void*);};
+struct Heap {void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
-struct List {void* item;void* next;void FUN_00421610(void**);};
+struct List {void* item;void* next;void BSSimpleList_Remove(void**);};
 struct Owner {
  int unk00;
  int unk04;
@@ -37138,15 +37150,15 @@ struct Owner {
  int unk54;
  int unk58;
  List list;
- void FUN_0073bf50();
+ void HighProcess_ClearAcquireList();
 };
 // pdb: HighProcess::ClearAcquireList | HighProcess.obj | fnv360_0822_retail, objrun, medium
-void Owner::FUN_0073bf50() {
+void Owner::HighProcess_ClearAcquireList() {
  List* entries=&list;
  while(entries->next || entries->item) {
   void* item=entries->item;
-  if(item) DAT_01090a78.FUN_0086ba60(item);
-  entries->FUN_00421610(&item);
+  if(item) DAT_01090a78.MemoryManager_Deallocate(item);
+  entries->BSSimpleList_Remove(&item);
  }
 }
 }
@@ -37171,10 +37183,10 @@ namespace N729F70 {struct Info{
  int unknown38;
  int unknown3c;
  int unknown40;
- unsigned flags;__forceinline bool Remap(){return (flags>>10)&1;}};extern Info*DAT_01073eb8[];struct Owner{void FUN_006fac20(unsigned,int);void FUN_00729f70(unsigned,int);};}
+ unsigned flags;__forceinline bool Remap(){return (flags>>10)&1;}};extern Info*DAT_01073eb8[];struct Owner{void Actor_PermanentModActorValue_2(unsigned,int);void Creature_PermanentModActorValue(unsigned,int);};}
 // pdb: Creature::PermanentModActorValue | Creature.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiWhich, aiValue, apAttacker
-void N729F70::Owner::FUN_00729f70(unsigned index,int delta){if(DAT_01073eb8[index]->Remap())index=45;FUN_006fac20(index,delta);}
+void N729F70::Owner::Creature_PermanentModActorValue(unsigned index,int delta){if(DAT_01073eb8[index]->Remap())index=45;Actor_PermanentModActorValue_2(index,delta);}
 }   // namespace f3m_00729f70
 
 // @f3 0x00736d90
@@ -37345,9 +37357,9 @@ bool N736D90::Owner::FUN_00736d90(unsigned key){bool found=false;for(Node*node=&
 namespace f3m_00728660 {
 namespace refresh660 {
 struct Owner;struct Source {bool FUN_004dac10(Owner*);};
-struct Owner {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; Source* source;int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; bool value;void FUN_00728660();};
+struct Owner {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; Source* source;int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; bool value;void Character_SetTresPassing();};
 // pdb: Character::SetTresPassing | Character.obj | fnv360_0721_beta, objrun, medium
-void Owner::FUN_00728660(){Source* receiver=source;bool result=receiver?receiver->FUN_004dac10(this):false;value=result;}
+void Owner::Character_SetTresPassing(){Source* receiver=source;bool result=receiver?receiver->FUN_004dac10(this):false;value=result;}
 }
 }   // namespace f3m_00728660
 
@@ -37716,7 +37728,7 @@ unsigned unk598;
 unsigned unk59c;
 unsigned unk5a0;
 unsigned unk5a4;
-bool mode;void FUN_00775430(bool);void FUN_006f8ce0();void FUN_0071f3c0(float,float);};extern Actor*DAT_0107a104;struct Owner{
+bool mode;void PlayerCharacter_SetFirstPerson(bool);void Actor_StopMoving();void Actor_PickAnimations(float,float);};extern Actor*DAT_0107a104;struct Owner{
 unsigned unk000;
 unsigned unk004;
 unsigned unk008;
@@ -37966,7 +37978,7 @@ unsigned unk3d4;
 unsigned unk3d8;
 // pdb: HighProcess::FadeAndDelete | HighProcess.obj | fnv360_0721_retail, call_seq, medium
 // pdb params: apActor
-unsigned state;float value;unsigned counter;void FUN_0072fdc0(Actor*);};void Owner::FUN_0072fdc0(Actor*actor){state=6;counter=0;if(value<=0.0f)value=1.0f;bool old=true;if(actor==DAT_0107a104){old=DAT_0107a104->mode;if(!old)DAT_0107a104->FUN_00775430(false);}actor->FUN_006f8ce0();actor->FUN_0071f3c0(1.0f,1.0f);if(!old)DAT_0107a104->FUN_00775430(true);}}
+unsigned state;float value;unsigned counter;void HighProcess_FadeAndDelete(Actor*);};void Owner::HighProcess_FadeAndDelete(Actor*actor){state=6;counter=0;if(value<=0.0f)value=1.0f;bool old=true;if(actor==DAT_0107a104){old=DAT_0107a104->mode;if(!old)DAT_0107a104->PlayerCharacter_SetFirstPerson(false);}actor->Actor_StopMoving();actor->Actor_PickAnimations(1.0f,1.0f);if(!old)DAT_0107a104->PlayerCharacter_SetFirstPerson(true);}}
 }   // namespace f3m_0072fdc0
 
 // @f3 0x00721aa0
@@ -38364,7 +38376,7 @@ Inner*inner;float FUN_00721aa0();};float Owner::FUN_00721aa0(){return inner?inne
 
 // @f3 0x00730e30
 namespace f3m_00730e30 {
-namespace ClearChild{struct Child{void FUN_007c6dd0();};struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;struct Owner{
+namespace ClearChild{struct Child{void FUN_007c6dd0();};struct Heap{void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;struct Owner{
 unsigned unk000;
 unsigned unk004;
 unsigned unk008;
@@ -38609,24 +38621,24 @@ unsigned unk3c0;
 unsigned unk3c4;
 unsigned unk3c8;
 // pdb: HighProcess::ClearMuzzleFlash | HighProcess.obj | fnv360_0822_retail, caller_sim, low
-Child*child;void FUN_00730e30();};void Owner::FUN_00730e30(){Child*saved=child;if(saved){saved->FUN_007c6dd0();DAT_01090a78.FUN_0086ba60(saved);}child=0;}}
+Child*child;void FUN_00730e30();};void Owner::FUN_00730e30(){Child*saved=child;if(saved){saved->FUN_007c6dd0();DAT_01090a78.MemoryManager_Deallocate(saved);}child=0;}}
 }   // namespace f3m_00730e30
 
 // @f3 0x0072a990
 namespace f3m_0072a990 {
-namespace N72A990 {struct Object{int unknown00,unknown04;void*resource;};extern Object*DAT_0107b4bc[12];extern void*DAT_0107b48c[12];struct Service{void FUN_00429640(void*,int,int);};extern Service*DAT_0106ca70;struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
+namespace N72A990 {struct Object{int unknown00,unknown04;void*resource;};extern Object*DAT_0107b4bc[12];extern void*DAT_0107b48c[12];struct Service{void ModelLoader_ReleaseModel(void*,int,int);};extern Service*DAT_0106ca70;struct Heap{void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}
 // pdb: FreeGunWobble | GunWobble.obj | fnv360_1110_retail, udata + bridge(udata|call_gap_sim), high
-void FreeGunWobble(){using namespace N72A990;for(int i=0;i<12;++i){if(N72A990::DAT_0107b4bc[i]){N72A990::DAT_0106ca70->FUN_00429640(N72A990::DAT_0107b4bc[i]->resource,1,1);N72A990::DAT_0107b4bc[i]=0;}if(N72A990::DAT_0107b48c[i]){N72A990::DAT_01090a78.FUN_0086ba60(N72A990::DAT_0107b48c[i]);N72A990::DAT_0107b48c[i]=0;}}}
+void FreeGunWobble(){using namespace N72A990;for(int i=0;i<12;++i){if(N72A990::DAT_0107b4bc[i]){N72A990::DAT_0106ca70->ModelLoader_ReleaseModel(N72A990::DAT_0107b4bc[i]->resource,1,1);N72A990::DAT_0107b4bc[i]=0;}if(N72A990::DAT_0107b48c[i]){N72A990::DAT_01090a78.MemoryManager_Deallocate(N72A990::DAT_0107b48c[i]);N72A990::DAT_0107b48c[i]=0;}}}
 }   // namespace f3m_0072a990
 
 // @f3 0x00730db0
 namespace n730db0 {
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct FUN_007c7160 {
     FUN_007c7160(int a, int b);
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     char pad[0x20];
 };
 struct Owner {
@@ -39217,10 +39229,10 @@ namespace N72FEE0 {struct Target{void Actor_UpdateAlpha();};struct Owner{
  int unknown3d0;
  int unknown3d4;
  int unknown3d8;
- int state;float value;void FUN_0072fee0(Target*);};}
+ int state;float value;void HighProcess_SkipFadeIn(Target*);};}
 // pdb: HighProcess::SkipFadeIn | HighProcess.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apActor
-void N72FEE0::Owner::FUN_0072fee0(Target*target){if(state==1||state==3){state=0;value=1.0f;target->Actor_UpdateAlpha();}}
+void N72FEE0::Owner::HighProcess_SkipFadeIn(Target*target){if(state==1||state==3){state=0;value=1.0f;target->Actor_UpdateAlpha();}}
 }   // namespace f3m_0072fee0
 
 // @f3 0x0073a590
@@ -39228,7 +39240,7 @@ namespace f3m_0073a590 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*,long,long);
 // pdb: BSTCommonMessageQueue<ActorPathingMessage>::Push | HighProcess.obj | fnv360_0822_retail, vtable, high
 // pdb params: aMessage
-namespace Locked{struct Owner;struct Table{void*unk00;void*unk04;void*unk08;void*unk0c;void*unk10;bool(__thiscall*Handle)(Owner*,void*);};struct Owner{Table*table;long lock;bool FUN_0073a590(void*);};bool Owner::FUN_0073a590(void*argument){while(InterlockedCompareExchange(&lock,1,0)!=0){}bool result=table->Handle(this,argument);InterlockedCompareExchange(&lock,0,1);return result;}}
+namespace Locked{struct Owner;struct Table{void*unk00;void*unk04;void*unk08;void*unk0c;void*unk10;bool(__thiscall*Handle)(Owner*,void*);};struct Owner{Table*table;long lock;bool BSTCommonMessageQueue_Push(void*);};bool Owner::BSTCommonMessageQueue_Push(void*argument){while(InterlockedCompareExchange(&lock,1,0)!=0){}bool result=table->Handle(this,argument);InterlockedCompareExchange(&lock,0,1);return result;}}
 }   // namespace f3m_0073a590
 
 // @f3 0x0072b260
@@ -39424,12 +39436,12 @@ public:
     unsigned short unk2E4;
     unsigned int unk2E8;
 
-    void FUN_0072b260(unsigned short value, unsigned int count);
+    void HighProcess_SetAnimAction(unsigned short value, unsigned int count);
 };
 
 // pdb: HighProcess::SetAnimAction | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aeAction, apAnimSeq
-void FUN_0072b260_Obj::FUN_0072b260(unsigned short value, unsigned int count)
+void FUN_0072b260_Obj::HighProcess_SetAnimAction(unsigned short value, unsigned int count)
 {
     unk2E4 = value;
     unk2E8 = count;
@@ -39448,12 +39460,12 @@ struct Manager {
     char pad[0x3c];
     int count;
     int index;
-    void FUN_007254f0(int unused);
+    void PackageUpdateTaskData_HandleCountMessage(int unused);
 };
 }
 // pdb: PackageUpdateTaskData::HandleCountMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: uiCount
-void n7254f0::Manager::FUN_007254f0(int unused)
+void n7254f0::Manager::PackageUpdateTaskData_HandleCountMessage(int unused)
 {
     count = 0;
     index = 0;
@@ -39482,13 +39494,13 @@ void Obj::FUN_0073b640(int x, int y, int z)
 // @f3 0x0072fe50
 namespace n72fe50 {
 struct Actor {
-    void FUN_006f8ce0();
-    void FUN_0071f3c0(float a, float b);
+    void Actor_StopMoving();
+    void Actor_PickAnimations(float a, float b);
 };
 struct Player : Actor {
     char pad[0x5a8];
     bool b5a8;
-    void FUN_00775430(int on);
+    void PlayerCharacter_SetFirstPerson(int on);
 };
 extern Player* DAT_0107a104;
 struct Package {
@@ -39511,12 +39523,12 @@ void Package::FUN_0072fe50(Actor* actor)
     {
         b = DAT_0107a104->b5a8;
         if (!b)
-            DAT_0107a104->FUN_00775430(0);
+            DAT_0107a104->PlayerCharacter_SetFirstPerson(0);
     }
-    actor->FUN_006f8ce0();
-    actor->FUN_0071f3c0(1.0f, 1.0f);
+    actor->Actor_StopMoving();
+    actor->Actor_PickAnimations(1.0f, 1.0f);
     if (!b)
-        DAT_0107a104->FUN_00775430(1);
+        DAT_0107a104->PlayerCharacter_SetFirstPerson(1);
 }
 }
 
@@ -39561,6 +39573,7 @@ Item* S::FUN_00722c80(void* key) {
 }   // namespace f3m_00722c80
 
 // @f3 0x007274f0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace n7274f0 {
 struct Info {
     virtual void v000();
@@ -39660,11 +39673,11 @@ struct Obj {
     Sub sub;
     char pad[0x1c - 8];
     int value;
-    void FUN_007274f0(int arg, int unused);
+    void BaseProcess_SaveGame(int arg, int unused);
 };
 // pdb: BaseProcess::SaveGame | BaseProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aiFlags, pmob
-void Obj::FUN_007274f0(int arg, int unused)
+void Obj::BaseProcess_SaveGame(int arg, int unused)
 {
     unsigned short size = 0;
     char* sizePos = 0;
@@ -40369,7 +40382,7 @@ void A11Ref::FUN_0072e5f0(int a)
 namespace f3m_00726570 {
 struct PoolEntry { int unk00; int unk04; int unk08; int unk0C; };
 struct PoolB {
-    void FUN_00725e10();
+    void BSTStaticFreeList_Constructor();
     PoolEntry entries[4096];
     int unk10000;
     int unk10004;
@@ -40402,7 +40415,7 @@ struct FUN_00726570 {
 FUN_00726570::FUN_00726570()
     : s0(&pool), s1(&pool), s2(&pool), s3(&pool), s4(&pool), s5(&pool)
 {
-    pool.FUN_00725e10();
+    pool.BSTStaticFreeList_Constructor();
     unk10180 = 0;
 }
 }   // namespace f3m_00726570
@@ -40421,11 +40434,11 @@ struct Ctrl {
 struct Actor {
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039(); virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059(); virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069(); virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079(); virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088(); virtual void v089(); virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094(); virtual void v095(); virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099(); virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119(); virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127(); virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139(); virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143(); virtual void v144(); virtual void v145(); virtual void v146(); virtual void v147(); virtual void v148(); virtual void v149(); virtual void v150(); virtual void v151(); virtual void v152(); virtual void v153(); virtual void v154(); virtual void v155(); virtual void v156(); virtual void v157(); virtual void v158(); virtual void v159(); virtual void v160(); virtual void v161(); virtual void v162(); virtual void v163(); virtual void v164(); virtual void v165(); virtual void v166(); virtual void v167(); virtual void v168(); virtual void v169(); virtual void v170(); virtual void v171(); virtual void v172(); virtual void v173(); virtual void v174(); virtual void v175(); virtual void v176(); virtual void v177(); virtual void v178(); virtual void v179(); virtual void v180(); virtual void v181(); virtual void v182(); virtual void v183(); virtual void v184(); virtual void v185(); virtual void v186(); virtual void v187(); virtual void v188(); virtual void v189(); virtual void v190(); virtual void v191(); virtual void v192(); virtual void v193(); virtual void v194(); virtual void v195(); virtual void v196(); virtual void v197(); virtual void v198(); virtual void v199(); virtual void v200(); virtual void v201(); virtual void v202(); virtual void v203(); virtual void v204(); virtual void v205(); virtual void v206(); virtual void v207(); virtual void v208(); virtual void v209(); virtual void v210(); virtual void v211(); virtual void v212(); virtual void v213(); virtual void v214(); virtual void v215(); virtual void v216(); virtual void v217(); virtual void v218(); virtual void v219(); virtual void v220(); virtual void v221(); virtual void v222(); virtual void v223(); virtual void v224(); virtual void v225(); virtual void v226(); virtual void v227(); virtual void v228(); virtual void v229(); virtual void v230(); virtual void v231(); virtual void v232(); virtual void v233(); virtual void v234(); virtual void v235(); virtual void v236(); virtual void v237(); virtual void v238(); virtual void v239(); virtual void v240(); virtual void v241(); virtual void v242(); virtual void v243(); virtual void v244(); virtual void v245(); virtual void v246(); virtual void v247(); virtual void v248(); virtual void v249(); virtual void v250(); virtual void v251(); virtual void v252(); virtual void v253(); virtual void v254(); virtual void v255(); virtual void v256(); virtual void v257(); virtual void v258(); virtual void v259(); virtual void v260(); virtual void v261(); virtual void v262(); virtual void v263(); virtual void v264(); virtual void v265(); virtual void v266(); virtual void v267(); virtual void v268(); virtual void v269(); virtual void v270(); virtual void v271(); virtual void v272(); virtual void v273(); virtual void v274(); virtual void v275(); virtual void v276(); virtual void v277(); virtual void v278(); virtual void v279(); virtual void v280(); virtual void v281(); virtual void v282(); virtual void v283(); virtual void v284(); virtual void v285(); virtual void v286(); virtual void v287(); virtual void v288(); virtual void v289(); virtual void v290(); virtual void v291(); virtual void v292(); virtual void v293(); virtual void v294(); virtual void v295(); virtual void v296(); virtual void v297(); virtual void v298(); virtual void v299(); virtual void v300(); virtual void v301(); virtual void v302(); virtual void v303(); virtual void v304(); virtual void v305(); virtual void v306(); virtual void v307(); virtual void v308(); virtual void v309(); virtual void v310(); virtual void v311(); virtual void v312(); virtual void v313(); virtual void v314(); virtual void v315(); virtual void v316(); virtual void v317(); virtual void v318(); virtual void v319(); virtual void v320(); virtual void v321(); virtual void v322(); virtual void v323(); virtual void v324(); virtual void v325(); virtual void v326(); virtual void v327(); virtual void v328(); virtual void v329(); virtual void v330(); virtual void v331(); virtual void v332(); virtual void v333(); virtual void v334(); virtual void v335(); virtual void v336(); virtual void v337(); virtual void v338(); virtual void v339(); virtual void v340(); virtual void v341(); virtual void v342(); virtual void v343(); virtual void v344(); virtual void v345(); virtual void v346(); virtual void v347(); virtual void v348(); virtual void v349(); virtual void v350(); virtual void v351(); virtual void v352(); virtual void v353(); virtual void v354(); virtual void v355(); virtual void v356(); virtual void v357(); virtual void v358(); virtual void v359(); virtual void v360(); virtual void v361(); virtual void v362(); virtual void v363(); virtual void v364(); virtual void v365(); virtual void v366(); virtual void v367(); virtual void v368(); virtual void v369(); virtual void v370(); virtual void v371(); virtual void v372(); virtual void v373(); virtual void v374(); virtual void v375(); virtual void v376(); virtual void v377(); virtual void v378(); virtual void v379(); virtual void v380(); virtual void v381(); virtual void v382(); virtual void v383(); virtual void v384(); virtual void v385(); virtual void v386(); virtual void v387(); virtual void v388(); virtual void v389(); virtual void v390(); virtual void v391(); virtual void v392(); virtual void v393(); virtual void v394(); virtual void v395(); virtual void v396(); virtual void v397(); virtual void v398(); virtual void v399(); virtual void v400(); virtual void v401(); virtual void v402(); virtual void v403(); virtual void v404(); virtual void v405(); virtual void v406(); virtual void v407(); virtual void v408(); virtual void v409(); virtual void v410(); virtual void v411(); virtual void v412(); virtual void v413(); virtual void v414(); virtual void v415(); virtual void v416(); virtual void v417(); virtual void v418(); virtual void v419(); virtual void v420(); virtual void v421(); virtual void v422(); virtual void v423(); virtual void v424(); virtual void v425(); virtual void v426(); virtual void v427(); virtual void v428(); virtual void v429(); virtual void v430(); virtual void v431(); virtual void v432(); virtual void v433(); virtual void v434(); virtual void v435(); virtual void v436(); virtual void v437(); virtual void v438(); virtual void v439(); virtual void v440(); virtual void v441(); virtual void v442(); virtual void v443(); virtual void v444(); virtual void v445(); virtual void v446(); virtual void v447(); virtual void v448(); virtual void v449(); virtual void v450(); virtual void v451(); virtual void v452(); virtual void v453(); virtual void v454(); virtual void v455(); virtual void v456(); virtual void v457(); virtual void v458(); virtual void v459(); virtual void v460(); virtual void v461(); virtual void v462(); virtual void v463(); virtual void v464(); virtual void v465(); virtual void v466(); virtual void v467(); virtual void v468(); virtual void v469(); virtual void v470(); virtual void v471(); virtual void v472(); virtual void v473(); virtual void v474(); virtual void v475(); virtual void v476(); virtual void v477(); virtual void v478(); virtual void v479(); virtual void v480(); virtual void v481(); virtual void v482(); virtual void v483(); virtual void v484(); virtual void v485(); virtual void v486(); virtual void v487(); virtual void v488(); virtual void v489(); virtual void v490(); virtual void v491(); 
     virtual bool v492(Ctrl* ctrl, int unk);
-    void FUN_0072e650(Ctrl* ctrl);
+    void HighProcess_ProcessPickPocket(Ctrl* ctrl);
 };
 // pdb: HighProcess::ProcessPickPocket | HighProcess.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apActor
-void Actor::FUN_0072e650(Ctrl* ctrl)
+void Actor::HighProcess_ProcessPickPocket(Ctrl* ctrl)
 {
     ctrl->busy = true;
     if (!(ctrl->FUN_006f58b0() & 0x400) || (ctrl->FUN_006f58b0() & 0x800))
@@ -40444,7 +40457,7 @@ void Actor::FUN_0072e650(Ctrl* ctrl)
 // @f3 0x00723910
 namespace f3m_00723910 {
 namespace n723910 {
-int __cdecl FUN_0078b910(int id);
+int __cdecl Procedure_GetProcedureCount(int id);
 struct Source { char pad[0x18]; int id; };
 struct Cursor {
     Source* source;
@@ -40458,7 +40471,7 @@ struct Cursor {
 void Cursor::FUN_00723910(int a, int b)
 {
     if (source) {
-        int count = FUN_0078b910(source->id);
+        int count = Procedure_GetProcedureCount(source->id);
         if (index >= count)
             index = count - 1;
     }
@@ -40478,13 +40491,13 @@ public:
     void* MobileObject_GetCurrentPackage();
 };
 
-extern int __cdecl FUN_00563cf0(int, int);
+extern int __cdecl TESTopic_GetTopic(int, int);
 
 // pdb: HighProcess::SayGoodBye | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor
 void __stdcall FUN_00730a00(void* self)
 {
-    int r = FUN_00563cf0(1, 2);
+    int r = TESTopic_GetTopic(1, 2);
     *(void**)((char*)self + 0x68) = DAT_0107a104;
     if (r != 0)
     {
@@ -40534,8 +40547,8 @@ float FloatHolder::FUN_0072b090()
 namespace f3m_00730390 {
 
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* object);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* object);
 };
 extern Heap DAT_01090a78;
 
@@ -40572,10 +40585,10 @@ struct CacheEntry {
 class FUN_00723fa0 {
 public:
     CacheEntry cache[73];
-    static void* operator new(unsigned int bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
-    static void operator delete(void* object) { DAT_01090a78.FUN_0086ba60(object); }
+    static void* operator new(unsigned int bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
+    static void operator delete(void* object) { DAT_01090a78.MemoryManager_Deallocate(object); }
     FUN_00723fa0();
-    void FUN_00723fc0(int actorValue);
+    void ActorValueCache_SetCachedActorValueOutOfDate(int actorValue);
 };
 
 class Owner {
@@ -40844,19 +40857,19 @@ public:
     int unk414;
     FUN_00723fa0* store418;
     void FUN_00763b90(int a, int index, int value);
-    void FUN_00730390(int a, int index, int value);
+    void HighProcess_TempModActorValue(int a, int index, int value);
 };
 
 // pdb: HighProcess::TempModActorValue | HighProcess.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apActor, aiWhich, aiValue
-void Owner::FUN_00730390(int a, int index, int value)
+void Owner::HighProcess_TempModActorValue(int a, int index, int value)
 {
     FUN_00763b90(a, index, value);
     if (static_cast<unsigned char>(DAT_01073eb8[index]->flags >> 8) & 1)
         return;
     if (!store418)
         store418 = new FUN_00723fa0;
-    store418->FUN_00723fc0(index);
+    store418->ActorValueCache_SetCachedActorValueOutOfDate(index);
 }
 
 }
@@ -40865,7 +40878,7 @@ void Owner::FUN_00730390(int a, int index, int value)
 namespace f3m_00721a20 {
 // pdb: Actor::CheckCast | Actor_Magic.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSpell, afEffectStrength, apReason, abUseBaseMagicka
-bool __stdcall FUN_00721a20(int unk, float* pf, int* pi, int unk2)
+bool __stdcall Actor_CheckCast(int unk, float* pf, int* pi, int unk2)
 {
     if (pi)
         *pi = 0;
@@ -40883,23 +40896,23 @@ namespace f3m_00725fa0 {
 
 struct Heap_725fa0
 {
-    void FUN_0086ba60(void* object);
+    void MemoryManager_Deallocate(void* object);
 };
 
 
 struct Cls_725fa0
 {
     void FUN_00725eb0();
-    void* FUN_00725fa0(unsigned int flags);
+    void* PackageUpdateTaskData_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // pdb: PackageUpdateTaskData::`scalar deleting destructor' | AITaskManager.obj | fnv360_0822_retail, vtable, medium
-void* Cls_725fa0::FUN_00725fa0(unsigned int flags)
+void* Cls_725fa0::PackageUpdateTaskData_ScalarDeletingDestructor(unsigned int flags)
 {
     *(int**)this = &DAT_00e1390c;
     FUN_00725eb0();
     if (flags & 1)
-        ((Heap_725fa0&)DAT_01090a78).FUN_0086ba60(this);
+        ((Heap_725fa0&)DAT_01090a78).MemoryManager_Deallocate(this);
     return this;
 }
 }   // namespace f3m_00725fa0
@@ -40922,12 +40935,12 @@ public:
     long m_lock;
     Node_73a650* m_head;
 
-    bool FUN_0073a650(Node_73a650** out);
+    bool BSTFreeList_Allocate_2(Node_73a650** out);
 };
 
 // pdb: BSTFreeList<PathingMessage>::Allocate<PathingMessage> | PathManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apResult, aP0
-bool ThreadList_73a650::FUN_0073a650(Node_73a650** out)
+bool ThreadList_73a650::BSTFreeList_Allocate_2(Node_73a650** out)
 {
     while (InterlockedCompareExchange(&m_lock, 1, 0) != 0)
         ;
@@ -40952,12 +40965,13 @@ bool ThreadList_73a650::FUN_0073a650(Node_73a650** out)
 }   // namespace f3m_0073a650
 
 // @f3 0x00724a80
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_0106cd30;
 extern int DAT_0107b02c;
 extern int DAT_0107b014;
 extern void* DAT_0107af80;
 namespace f3m_00724a80 {
-void FUN_00724550(void);
+void AILinearTaskThreadManager_AIThreadCombined(void);
 
 class TaskThreadSet_724a80
 {
@@ -40965,28 +40979,28 @@ public:
     void* threads[3];
     int count;
 
-    void FUN_00724220(int index, int context, void (*entry)(void), const char* name, unsigned int stackBytes);
-    void FUN_00724a80();
+    void AILinearTaskThreadManager_AddThread(int index, int context, void (*entry)(void), const char* name, unsigned int stackBytes);
+    void AILinearTaskThreadManager_CreateThreads();
 };
 
 // pdb: AILinearTaskThreadManager::CreateThreads | AILinearTaskThreadManager.obj | fnv360_0822_retail, ustr, low, conflict (skyrim: AILinearTaskThreadManager::Init)
-void TaskThreadSet_724a80::FUN_00724a80()
+void TaskThreadSet_724a80::AILinearTaskThreadManager_CreateThreads()
 {
     if (DAT_0106cd30 > 2)
     {
-        FUN_00724220(0, DAT_0107b02c, f3m_007246b0::FUN_007246b0, "AI Linear Task Thread 1", 0x10000);
-        FUN_00724220(1, DAT_0107b014, FUN_007248d0, "AI Linear Task Thread 2", 0x20000);
+        AILinearTaskThreadManager_AddThread(0, DAT_0107b02c, f3m_007246b0::AILinearTaskThreadManager_AIThread1TaskFunc, "AI Linear Task Thread 1", 0x10000);
+        AILinearTaskThreadManager_AddThread(1, DAT_0107b014, AILinearTaskThreadManager_AIThread2TaskFunc, "AI Linear Task Thread 2", 0x20000);
     }
     else
     {
-        FUN_00724220(0, DAT_0107b02c, FUN_00724550, "AI Linear Task Thread", 0x10000);
+        AILinearTaskThreadManager_AddThread(0, DAT_0107b02c, AILinearTaskThreadManager_AIThreadCombined, "AI Linear Task Thread", 0x10000);
     }
     DAT_0107af80 = *(void**)((char*)threads[0] + 0x24);
 }
 }   // namespace f3m_00724a80
 
 // @f3 0x00739830
-// Proposed name (inferred, medium confidence): HighProcess::SetDialogHeadTrackTarget
+// name: inferred, medium confidence: HighProcess::SetDialogHeadTrackTarget
 namespace f3m_00739830 {
 struct Reference
 {
@@ -41256,11 +41270,11 @@ struct Process
     Reference* coordinate;
     bool detectionFlag;
 
-    void FUN_00739830(Reference* target);
+    void HighProcess_SetDialogHeadTrackTarget(Reference* target);
     void RefreshTargetState();
 };
 
-void Process::FUN_00739830(Reference* target)
+void Process::HighProcess_SetDialogHeadTrackTarget(Reference* target)
 {
     references[4] = target;
     if (target)
@@ -41512,12 +41526,12 @@ public:
     int unk28;
     SearchUser* unk2C;
 
-    void FUN_00727960(unsigned int which);
+    void BaseProcess_Revert_2(unsigned int which);
 };
 
 // pdb: BaseProcess::Revert | BaseProcess.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apLoadGameBuffer
-void SearchOwner::FUN_00727960(unsigned int which)
+void SearchOwner::BaseProcess_Revert_2(unsigned int which)
 {
     unk20 = -1.0f;
     unk24 = 0;
@@ -41685,7 +41699,7 @@ public:
     FlagDataX* flagData;
     float TESObjectREFR_GetRelevantWaterHeight();
     InnerRes* FUN_004e8880();
-    void FUN_006f8ba0(LocalObj*, Vec3f*, FlagDataX*, InnerRes*, float, int);
+    void Actor_BuildRequest(LocalObj*, Vec3f*, FlagDataX*, InnerRes*, float, int);
     void FUN_00702d60(LocalObj*);
     void FUN_0072ecc0(Obj* source);
 };
@@ -41698,7 +41712,7 @@ void Obj::FUN_0072ecc0(Obj* source)
         point.z = source->TESObjectREFR_GetRelevantWaterHeight() + FUN_00de8060;
         LocalObj local;
         FlagDataX* fd = source->flagData;
-        source->FUN_006f8ba0(&local, &point, fd, source->FUN_004e8880(), FUN_00de20ac, 0);
+        source->Actor_BuildRequest(&local, &point, fd, source->FUN_004e8880(), FUN_00de20ac, 0);
         local.field70 = FUN_00de20ac;
         local.fieldA1 = 1;
         source->FUN_00702d60(&local);
@@ -41711,24 +41725,24 @@ void Obj::FUN_0072ecc0(Obj* source)
 namespace F3_72b200 {
 extern const char DAT_00f47ac4; extern const char DAT_00f46078;
 void* __cdecl TESForm_GetFormByNumericID(void*);
-int __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
+int __cdecl __RTDynamicCast_2(void*,int,const void*,const void*,int);
 struct Owner { void* p; void FUN_0072b200(); };
 // pdb: DetectionState::InitLoadGame | HighProcess.obj | fnv360_0822_retail, call_gap, low
-void Owner::FUN_0072b200() { p = p ? (void*)FUN_00c0050a(TESForm_GetFormByNumericID(p),0,&DAT_00f46078,&DAT_00f47ac4,0) : 0; }
+void Owner::FUN_0072b200() { p = p ? (void*)__RTDynamicCast_2(TESForm_GetFormByNumericID(p),0,&DAT_00f46078,&DAT_00f47ac4,0) : 0; }
 }
 
 // @f3 0x00727920
 namespace f3m_00727920 {
 struct Child727 { int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C; int unk40; };
-struct Part727 { void FUN_00723ba0(void*); };
+struct Part727 { void ActorPackage_InitLoadGame(void*); };
 struct Owner727 {
     int unk00; Part727 part; int unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28; Child727* child;
-    void FUN_00727920(void*);
+    void BaseProcess_InitLoadGame_2(void*);
 };
 // pdb: BaseProcess::InitLoadGame | BaseProcess.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apLoadGameBuffer
-void Owner727::FUN_00727920(void* arg) {
-    part.FUN_00723ba0(arg);
+void Owner727::BaseProcess_InitLoadGame_2(void* arg) {
+    part.ActorPackage_InitLoadGame(arg);
     Child727* c = child;
     if (c) c->unk40 = 0;
 }
@@ -41747,11 +41761,11 @@ void Obj::FUN_0073b110(float amount){value=(float)(value - amount*DAT_00dc2df0);
 namespace f3m_00731590 {
 namespace F3_731590 {
 struct Item { void** vtable; }; struct Info { char pad[0x18]; int type; }; struct Entry { Info* info; int x; int id; };
-struct Actor { void** vtable; bool FUN_00716fb0(Item*); };
+struct Actor { void** vtable; bool Actor_CanAttackActor(Item*); };
 struct Owner { void** vtable; Entry a; char pad[0xd4]; Entry b; void FUN_00731590(Actor*,Item*,int); };
 // pdb: HighProcess::NotifyGuardAboutActivation | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor, apActionRef, apActivated
-void Owner::FUN_00731590(Actor* actor,Item* item,int id) { if(!((bool (__thiscall*)(Item*))item->vtable[64])(item))return; if(actor==(Actor*)id)return; Entry* entries[2]={&b,&a}; for(int i=0;i<2;i++) { Entry* e=entries[i]; if(e->info && e->info->type==0x29 && e->id==id && actor->FUN_00716fb0(item)) { ((void (__thiscall*)(Owner*,Actor*,Item*,int,int,int,int,int,int,int,int,int,int,int))vtable[206])(this,actor,item,0,0,0,0,0,0,0,0,0,1,0); return; } } }
+void Owner::FUN_00731590(Actor* actor,Item* item,int id) { if(!((bool (__thiscall*)(Item*))item->vtable[64])(item))return; if(actor==(Actor*)id)return; Entry* entries[2]={&b,&a}; for(int i=0;i<2;i++) { Entry* e=entries[i]; if(e->info && e->info->type==0x29 && e->id==id && actor->Actor_CanAttackActor(item)) { ((void (__thiscall*)(Owner*,Actor*,Item*,int,int,int,int,int,int,int,int,int,int,int))vtable[206])(this,actor,item,0,0,0,0,0,0,0,0,0,1,0); return; } } }
 }
 }   // namespace f3m_00731590
 
@@ -42557,10 +42571,10 @@ public:
     int unk41C;
     int unk420;
     F3Ref_734870* unk424;
-    void FUN_00734870();
+    void HighProcess_RemovePhantom();
 };
 // pdb: HighProcess::RemovePhantom | HighProcess.obj | fnv360_0822_retail, call_seq, medium
-void C734870::FUN_00734870()
+void C734870::HighProcess_RemovePhantom()
 {
     if (unk424)
     {
@@ -42741,7 +42755,7 @@ struct Actor724 {
 };
 // pdb: AnimationTaskData::HandleMobMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apMob
-void __stdcall FUN_00724e50(Actor724* actor) {
+void __stdcall AnimationTaskData_HandleMobMessage(Actor724* actor) {
     if (actor) {
         if (actor->vfn100()) {
             if (actor->flagB4) actor->vfn268(0.0f);
@@ -43077,11 +43091,11 @@ struct Candidate {
     virtual void slot13d();
     virtual void slot13e();
     virtual Result* query(int, int);
-    int FUN_0072f8c0(int, int);
+    int HighProcess_GetDetectionActor(int, int);
 };
 // pdb: HighProcess::GetDetectionActor | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, abWhichList
-int Candidate::FUN_0072f8c0(int a, int b) {
+int Candidate::HighProcess_GetDetectionActor(int a, int b) {
     Result* result = query(a, b);
     if (result != 0) return result->value;
     return 0x7fffffff;
@@ -43090,35 +43104,36 @@ int Candidate::FUN_0072f8c0(int a, int b) {
 
 // @f3 0x00728140
 namespace f3m_00728140 {
-struct ActorBase728 {unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0c;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1c;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2c;unsigned int unk30;unsigned int unk34;unsigned int unk38;unsigned int unk3c;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4c;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5c;unsigned int unk60;unsigned int unk64;unsigned int unk68;unsigned int unk6c;unsigned int unk70;unsigned int unk74;unsigned int unk78;unsigned int unk7c;unsigned int unk80;unsigned int unk84;unsigned int unk88;unsigned int unk8c;unsigned int unk90;unsigned int unk94;unsigned int unk98;unsigned int unk9c;unsigned int unka0; void FUN_0070c9b0(); __forceinline ~ActorBase728() { FUN_0070c9b0(); } };
-struct FUN_00728140 : ActorBase728 { ~FUN_00728140(); void FUN_004fc020(int,int); bool flagSet() { return (*(volatile unsigned*)&unk08>>14)&1; } };
+struct ActorBase728 {unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0c;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1c;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2c;unsigned int unk30;unsigned int unk34;unsigned int unk38;unsigned int unk3c;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4c;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5c;unsigned int unk60;unsigned int unk64;unsigned int unk68;unsigned int unk6c;unsigned int unk70;unsigned int unk74;unsigned int unk78;unsigned int unk7c;unsigned int unk80;unsigned int unk84;unsigned int unk88;unsigned int unk8c;unsigned int unk90;unsigned int unk94;unsigned int unk98;unsigned int unk9c;unsigned int unka0; void Actor_Destructor(); __forceinline ~ActorBase728() { Actor_Destructor(); } };
+struct FUN_00728140 : ActorBase728 { ~FUN_00728140(); void TESObjectREFR_Set3D(int,int); bool flagSet() { return (*(volatile unsigned*)&unk08>>14)&1; } };
 // pdb: Character::~Character | Character.obj | fnv360_0822_retail, call_seq, medium
-FUN_00728140::~FUN_00728140() { *(void* volatile*)&unk00=&DAT_00e1447c; *(void* volatile*)&unk18=&DAT_00e14470; *(void* volatile*)&unk80=&DAT_00e1441c; *(void* volatile*)&unk8c=&DAT_00e143e8; *(void* volatile*)&unk9c=&DAT_00e143b8; *(void* volatile*)&unka0=&DAT_00e14374; if(!flagSet()) FUN_004fc020(0,0); }
+FUN_00728140::~FUN_00728140() { *(void* volatile*)&unk00=&DAT_00e1447c; *(void* volatile*)&unk18=&DAT_00e14470; *(void* volatile*)&unk80=&DAT_00e1441c; *(void* volatile*)&unk8c=&DAT_00e143e8; *(void* volatile*)&unk9c=&DAT_00e143b8; *(void* volatile*)&unka0=&DAT_00e14374; if(!flagSet()) TESObjectREFR_Set3D(0,0); }
 }   // namespace f3m_00728140
 
 // @f3 0x00723840
+// name: medium confidence, the symbol link and a separate reading agree
 namespace Restore7238 {
-struct Manager {bool FUN_006dcdd0(void*,unsigned);void FUN_006db490(void*,unsigned);void TESSaveLoadGame_AdvanceBuffer(unsigned);};
+struct Manager {bool TESSaveLoadGame_LoadNumericID(void*,unsigned);void FUN_006db490(void*,unsigned);void TESSaveLoadGame_AdvanceBuffer(unsigned);};
 extern Manager* DAT_01079ca4;
 extern int DAT_00f46078;
 extern int DAT_00f47a74;
 void* __cdecl TESForm_GetFormByNumericID(unsigned);
-void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 struct Object {void TESPackage_CalculateProcedureType(int);};
 struct Owner {
     Object* object;int handle;int context;int state;float time;
-    void FUN_00723670();void FUN_00723710(Object*,int);
-    void FUN_00723840(int,int);
+    void ActorPackage_Clear();void ActorPackage_InitFromPackage(Object*,int);
+    void ActorPackage_LoadGame(int,int);
 };
 // pdb: ActorPackage::LoadGame | ActorPackage.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aiFlags, aiCurrentFlags
-void Owner::FUN_00723840(int unused,int unused2) {
+void Owner::ActorPackage_LoadGame(int unused,int unused2) {
     unsigned id;
-    bool ok=DAT_01079ca4->FUN_006dcdd0(&id,4);
-    FUN_00723670();
+    bool ok=DAT_01079ca4->TESSaveLoadGame_LoadNumericID(&id,4);
+    ActorPackage_Clear();
     bool invalid=false;
     if(id) {
-        FUN_00723710((Object*)FUN_00c0050a(TESForm_GetFormByNumericID(id),0,&DAT_00f46078,&DAT_00f47a74,0),0);
+        ActorPackage_InitFromPackage((Object*)__RTDynamicCast_2(TESForm_GetFormByNumericID(id),0,&DAT_00f46078,&DAT_00f47a74,0),0);
         if(object) object->TESPackage_CalculateProcedureType(context);
         else invalid=true;
         DAT_01079ca4->FUN_006db490(&state,4);
@@ -43133,7 +43148,7 @@ void Owner::FUN_00723840(int unused,int unused2) {
 }
 
 // @f3 0x00739770
-// Proposed name (inferred, medium confidence): HighProcess::SetScriptHeadTrackTarget
+// name: inferred, medium confidence: HighProcess::SetScriptHeadTrackTarget
 namespace f3m_00739770 {
 struct Q739Obj {
     void FUN_004e6a90(bool set);
@@ -43398,9 +43413,9 @@ struct Q739Self {
     short unk400;
     char unk402;
     void FUN_007307b0();
-    void FUN_00739770(Q739Obj* o);
+    void HighProcess_SetScriptHeadTrackTarget(Q739Obj* o);
 };
-void Q739Self::FUN_00739770(Q739Obj* o)
+void Q739Self::HighProcess_SetScriptHeadTrackTarget(Q739Obj* o)
 {
     unk3f0 = o;
     if (o) {
@@ -43427,12 +43442,12 @@ public:
     virtual void v14();
     virtual bool v18(int arg);
     long volatile lock;
-    bool FUN_00725060(int arg);
+    bool BSTCommonMessageQueue_TryPop(int arg);
 };
 
 // pdb: BSTCommonMessageQueue<ActorPathingMessage>::TryPop | HighProcess.obj | fnv360_0822_retail, vtable, high
 // pdb params: aMessage
-bool FUN_00725060_Q::FUN_00725060(int arg)
+bool FUN_00725060_Q::BSTCommonMessageQueue_TryPop(int arg)
 {
     if (InterlockedCompareExchange(&lock, 1, 0) == 0) {
         bool result = v18(arg);
@@ -43445,7 +43460,7 @@ bool FUN_00725060_Q::FUN_00725060(int arg)
 
 // @f3 0x00731440
 namespace q90b {
-struct QHeap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct QHeap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern QHeap DAT_01090a78;
 struct QPos { float x, y, z; };
 extern const QPos DAT_0108ec68;
@@ -43463,7 +43478,7 @@ struct QAnchor {
  int unk14;
  QSink* unk18;
  QAnchor() { unk00 = 0; bound.center = DAT_0108ec68; bound.radius = -3.402823466e+38F; unk14 = -1; unk18 = 0; }
- static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
+ static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
 };
 struct QOwner {
  int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; int unke8; int unkec; int unkf0; int unkf4; int unkf8; int unkfc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc; int unk200; int unk204; int unk208; int unk20c; int unk210; int unk214; int unk218; int unk21c; int unk220; int unk224; int unk228; int unk22c; int unk230; int unk234; int unk238; int unk23c; int unk240; int unk244; int unk248; int unk24c; int unk250; int unk254; int unk258; int unk25c; int unk260; int unk264; int unk268; int unk26c; int unk270; int unk274; int unk278; int unk27c; int unk280; int unk284; int unk288; int unk28c; int unk290; int unk294; int unk298; int unk29c; int unk2a0; int unk2a4; int unk2a8; int unk2ac; int unk2b0; int unk2b4; int unk2b8; int unk2bc; int unk2c0; int unk2c4; int unk2c8; int unk2cc; int unk2d0; int unk2d4; int unk2d8; int unk2dc; int unk2e0; int unk2e4; int unk2e8; int unk2ec; int unk2f0; int unk2f4; int unk2f8; int unk2fc; int unk300; int unk304; int unk308; int unk30c; int unk310; int unk314; int unk318; int unk31c; int unk320; int unk324; int unk328; int unk32c; int unk330; int unk334; int unk338; int unk33c; int unk340; int unk344; int unk348; int unk34c; int unk350; int unk354; int unk358; int unk35c; int unk360; int unk364; int unk368; int unk36c; int unk370; int unk374; int unk378; int unk37c; int unk380; int unk384; int unk388; int unk38c; int unk390; int unk394; int unk398; int unk39c; int unk3a0; int unk3a4; int unk3a8; int unk3ac; int unk3b0; int unk3b4; int unk3b8; int unk3bc; int unk3c0; int unk3c4; int unk3c8; int unk3cc; int unk3d0;
@@ -43473,7 +43488,7 @@ struct QOwner {
 // pdb: HighProcess::SetActorsDetectionEvent | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor, aLocation, aiSoundLevel, aiDetectionEventType, apRef
 void QOwner::FUN_00731440(int a1, QPos pos, int ref, int a6, QSink* sink) {
- if (unk3d4) DAT_01090a78.FUN_0086ba60(unk3d4);
+ if (unk3d4) DAT_01090a78.MemoryManager_Deallocate(unk3d4);
  unk3d4 = new QAnchor;
  unk3d4->unk00 = ref;
  unk3d4->bound.center = pos;
@@ -43498,11 +43513,11 @@ struct QWaiter {
     int unk00, unk04, unk08;
     volatile unsigned int counts[3];
     QSlot slots[3];
-    void FUN_00724500(int index, unsigned int target);
+    void AILinearTaskThreadManager_WaitOnThreadStage(int index, unsigned int target);
 };
 // pdb: AILinearTaskThreadManager::WaitOnThreadStage | AILinearTaskThreadManager.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aiThreadIndex, aiStage
-void QWaiter::FUN_00724500(int index, unsigned int target) {
+void QWaiter::AILinearTaskThreadManager_WaitOnThreadStage(int index, unsigned int target) {
     if (counts[index] < target) {
         QSlot* s = &slots[index];
         do {
@@ -43524,14 +43539,14 @@ struct Q8b30 {
     char unk1A8;
     char unk1A9;
     float unk1AC;
-    void FUN_00710360(int a);
-    void FUN_00728b30(int a);
+    void Actor_Revert_2(int a);
+    void Character_Revert_2(int a);
 };
 // pdb: Character::Revert | Character.obj | fnv360_0822_retail, vtable_prefix, high
 // pdb params: apLoadGameBuffer
-void Q8b30::FUN_00728b30(int a)
+void Q8b30::Character_Revert_2(int a)
 {
-    FUN_00710360(a);
+    Actor_Revert_2(a);
     unk1A4 = -1.0f;
     unk1AC = -1.0f;
     unk1A8 = 0;
@@ -43541,6 +43556,7 @@ void Q8b30::FUN_00728b30(int a)
 }   // namespace f3m_00728b30
 
 // @f3 0x007382e0
+// name: medium confidence, the symbol link and a separate reading agree
 extern char str_00db4360[];
 namespace f3m_007382e0 {
 struct QNode { void* item; QNode* next; };
@@ -43695,14 +43711,14 @@ struct QActorSize {
  int unk24c;
  int unk250;
  QNode* unk254;
- unsigned short FUN_0075a4c0(unsigned int flags, void* context);
- unsigned short FUN_00754f40(void* context);
- unsigned short FUN_007382e0(unsigned int flags, void* context);
+ unsigned short MiddleHighProcess_GetSaveSize(unsigned int flags, void* context);
+ unsigned short MiddleHighProcess_GetCharControllerSaveSize(void* context);
+ unsigned short HighProcess_GetSaveSize(unsigned int flags, void* context);
 };
 // pdb: HighProcess::GetSaveSize | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aiFlags, pmob
-unsigned short QActorSize::FUN_007382e0(unsigned int flags, void* context) {
- unsigned short size = FUN_0075a4c0(flags, context);
+unsigned short QActorSize::HighProcess_GetSaveSize(unsigned int flags, void* context) {
+ unsigned short size = MiddleHighProcess_GetSaveSize(flags, context);
  unsigned short start = size;
  if (DAT_01079ca4->TESSaveLoadGame_UseSaveGameBlocks()) size += 6;
  size += 0x38;
@@ -43716,7 +43732,7 @@ unsigned short QActorSize::FUN_007382e0(unsigned int flags, void* context) {
   if (node->item) count++;
  size += count * 13;
  if (flags & 0x10000000) size += 1;
- size += FUN_00754f40(context) + 2;
+ size += MiddleHighProcess_GetCharControllerSaveSize(context) + 2;
  if (DAT_01079ca4->version >= 0x5a) size += 5;
  if (DAT_01079ca4->version >= 0x5d) size += 8;
  if (DAT_01079ca4->version >= 0x6a) size += 4;
@@ -44019,11 +44035,11 @@ struct QOwn920 {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
     QTgt920* unk40;
-    int FUN_0072f920(QAct920* actor, QTgt920* target);
+    int HighProcess_GetEmotionsDispostion(QAct920* actor, QTgt920* target);
 };
 // pdb: HighProcess::GetEmotionsDispostion | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, pRef
-int QOwn920::FUN_0072f920(QAct920* actor, QTgt920* target) {
+int QOwn920::HighProcess_GetEmotionsDispostion(QAct920* actor, QTgt920* target) {
     int result = 0x32;
     if (actor->vf134() && !target) {
         if (unk40 && unk40->vf064() && !(((unsigned char)(unk40->unk08 >> 11)) & 1))
@@ -44369,10 +44385,10 @@ virtual void o155();
 virtual void o156();
 virtual void o157();
 virtual Target236* GetTarget();
-bool FUN_0072ec80(void*,void*);};
+bool HighProcess_IsActorInsideAmbushArea(void*,void*);};
 // pdb: HighProcess::IsActorInsideAmbushArea | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, apTarget
-bool Owner236::FUN_0072ec80(void* a,void* b){Target236* target=GetTarget();if(target && target->Invoke(b,a,0,-1.0f,0))return true;return false;}
+bool Owner236::HighProcess_IsActorInsideAmbushArea(void* a,void* b){Target236* target=GetTarget();if(target && target->Invoke(b,a,0,-1.0f,0))return true;return false;}
 }
 }   // namespace f3m_0072ec80
 
@@ -44447,11 +44463,11 @@ FUN_00725cc0::~FUN_00725cc0()
 namespace f3m_0073b360 {
 namespace N73B360 {
 struct Obj73b { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; char value;
-    void FUN_0073b360(char mask);
+    void MiddleHighProcess_Clear3DUpdateFlag(char mask);
 };
 // pdb: MiddleHighProcess::Clear3DUpdateFlag | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aeFlag
-void Obj73b::FUN_0073b360(char mask) {
+void Obj73b::MiddleHighProcess_Clear3DUpdateFlag(char mask) {
     value *= ~mask;
 }
 }
@@ -44464,7 +44480,7 @@ struct Values72a { virtual void vfn00(); virtual void vfn04(); virtual int GetVa
 struct Player72a : Base72a, Values72a { unsigned short Actor_GetLevel(); };
 extern Player72a* DAT_0107a104;
 extern int DAT_00f62304;
-int __cdecl FUN_005850f0(int item);
+int __cdecl GamePlayFormulas_GetRequiredExperiencePoints(int item);
 struct Obj72a { bool done;
     bool FUN_0072a480(int item);
 };
@@ -44473,7 +44489,7 @@ struct Obj72a { bool done;
 bool Obj72a::FUN_0072a480(int item) {
     bool result = false;
     if (DAT_0107a104->Actor_GetLevel() >= DAT_00f62304) return false;
-    int cost = FUN_005850f0(item);
+    int cost = GamePlayFormulas_GetRequiredExperiencePoints(item);
     if (DAT_0107a104->GetValue(0x18) >= cost) {
         done = true;
         result = true;
@@ -44501,17 +44517,17 @@ struct Found72a { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk
 struct Map72a { int unk00; };
 extern Map72a DAT_010f3228;
 extern void* DAT_0107b48c[];
-Found72a* __cdecl FUN_00aab350(void* root, void* name, int flag);
-Node72a* __cdecl FUN_00424d50(Map72a* map, int key);
+Found72a* __cdecl BSUtilities_GetObjectByName(void* root, void* name, int flag);
+Node72a* __cdecl BSFaceGenMorphData_DynamicCast(Map72a* map, int key);
 // pdb: ClearGunWobble | GunWobble.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aeWeaponType, apRoot
 void FUN_0072ab10(int index, void* root) {
     void* name = DAT_0107b48c[index];
     if (!name) return;
-    Found72a* found = FUN_00aab350(root, name, 1);
+    Found72a* found = BSUtilities_GetObjectByName(root, name, 1);
     if (!found) return;
     int key = found->key;
-    Node72a* node = FUN_00424d50(&DAT_010f3228, key);
+    Node72a* node = BSFaceGenMorphData_DynamicCast(&DAT_010f3228, key);
     if (!node) return;
     node->rotate = DAT_00f72574;
 }
@@ -44559,11 +44575,11 @@ struct Self_724d00
     unsigned int unk30;
     unsigned int unk34;
 
-    void FUN_00724d00();
+    void MobileObjectTaskletData_Process();
 };
 
 // pdb: MobileObjectTaskletData::Process | AITaskManager.obj | fnv360_0822_retail, vtable, medium
-void Self_724d00::FUN_00724d00()
+void Self_724d00::MobileObjectTaskletData_Process()
 {
     Rec_724d00 rec = { 2, 0, 0 };
     while (iter.v010(&rec))
@@ -44587,6 +44603,7 @@ void Self_724d00::FUN_00724d00()
 }   // namespace f3m_00724d00
 
 // @f3 0x00723ba0
+// name: medium confidence, the symbol link and a separate reading agree
 class TESForm {
 public:
     virtual void vfn00();
@@ -44628,7 +44645,7 @@ public:
 };
 namespace N723BA0 {
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int id);
-int __cdecl FUN_0078b910(int procedure);
+int __cdecl Procedure_GetProcedureCount(int procedure);
 struct Remap723 { unsigned int BGSSaveLoadGame_GetChangedFormID(unsigned int id); };
 extern Remap723* DAT_01079858;
 struct Check723 { bool TESDataHandler_IsFormIDCreated(unsigned int id); };
@@ -44637,11 +44654,11 @@ struct Target723 { virtual void vfn00(); virtual void vfn04(); virtual void vfn0
     virtual void vfn14(void* arg); };
 struct Owner723 {
     TESPackage* package; Target723* target; TESObjectREFR* ref; int index; int unk10; unsigned char flags;
-    void FUN_00723ba0(void* arg);
+    void ActorPackage_InitLoadGame(void* arg);
 };
 // pdb: ActorPackage::InitLoadGame | ActorPackage.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apLoadGameBuffer
-void Owner723::FUN_00723ba0(void* arg) {
+void Owner723::ActorPackage_InitLoadGame(void* arg) {
     if (flags & 1) {
         unsigned int id = DAT_01079858->BGSSaveLoadGame_GetChangedFormID((unsigned int)package);
         package = id ? dynamic_cast<TESPackage*>(TESForm_GetFormByNumericID(id)) : 0;
@@ -44653,7 +44670,7 @@ void Owner723::FUN_00723ba0(void* arg) {
         if (package->procedure == -1) package->TESPackage_CalculateProcedureType(0);
         InterlockedIncrement(&package->refCount);
         int procedure = package->procedure;
-        int count = FUN_0078b910(procedure);
+        int count = Procedure_GetProcedureCount(procedure);
         if (index >= count) index = count - 1;
     }
     if (target) target->vfn14(arg);
@@ -44681,7 +44698,7 @@ namespace Toggle256{
 extern volatile bool DAT_0107af88;extern void* DAT_0107aff8;extern long DAT_0107aff4;
 // pdb: AILinearTaskThreadManager::SetMainRendering | AILinearTaskThreadManager.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: abVal
-void __cdecl FUN_007244b0(bool enabled){if(DAT_0107af88){if(!enabled){DAT_0107af88=enabled;ReleaseSemaphore(DAT_0107aff8,1,0);InterlockedIncrement(&DAT_0107aff4);}DAT_0107af88=enabled;}else DAT_0107af88=enabled;}
+void __cdecl AILinearTaskThreadManager_SetMainRendering(bool enabled){if(DAT_0107af88){if(!enabled){DAT_0107af88=enabled;ReleaseSemaphore(DAT_0107aff8,1,0);InterlockedIncrement(&DAT_0107aff4);}DAT_0107af88=enabled;}else DAT_0107af88=enabled;}
 }
 
 // @f3 0x0072b5a0
@@ -45322,11 +45339,11 @@ struct Obj72f {
     virtual void vfn4F4();
     virtual void vfn4F8();
     virtual Data72f* vfn4FC(int a, int b);
-    char FUN_0072f850(int unused, int a, int b);
+    char HighProcess_Get360LineSightonActor(int unused, int a, int b);
 };
 // pdb: HighProcess::Get360LineSightonActor | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, apTarget, abWhichList
-char Obj72f::FUN_0072f850(int unused, int a, int b) {
+char Obj72f::HighProcess_Get360LineSightonActor(int unused, int a, int b) {
     Data72f* d = vfn4FC(a, b);
     char result = 0;
     if (d) result = d->value;
@@ -45342,7 +45359,7 @@ struct Sub40_728290 {
 };
 
 struct Obj_728290 {
-    int FUN_004877e0(int a, float* f, int c, int d);
+    int InventoryChanges_GetBestWeapon(int a, float* f, int c, int d);
 };
 
 class Cls_728290 {
@@ -45362,7 +45379,7 @@ int Cls_728290::FUN_00728290(int arg)
     float f = 0.0f;
     if (p) {
         int v = unk1c;
-        r = p->FUN_004877e0(v, &f, arg, r);
+        r = p->InventoryChanges_GetBestWeapon(v, &f, arg, r);
     }
     return r;
 }
@@ -45402,14 +45419,14 @@ namespace N72A050 {
 struct Entry72a { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; unsigned int flags; bool IsFlag10() const { return (flags >> 10) & 1; } };
 extern Entry72a* DAT_01073eb8[];
 struct Owner72a {
-    int FUN_006f5430(int id);
-    int FUN_0072a050(int id);
+    int Actor_ModActorBaseValue(int id);
+    int Creature_ModActorBaseValue(int id);
 };
 // pdb: Creature::ModActorBaseValue | Creature.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiWhich, aiValue
-int Owner72a::FUN_0072a050(int id) {
+int Owner72a::Creature_ModActorBaseValue(int id) {
     if (DAT_01073eb8[id]->IsFlag10()) id = 0x2d;
-    return FUN_006f5430(id);
+    return Actor_ModActorBaseValue(id);
 }
 }
 
@@ -45522,9 +45539,9 @@ unsigned int unk198;
 unsigned int unk19c;
 unsigned int unk1a0;
 unsigned int unk1a4;
-unsigned char first,second;void FUN_00700bb0(Stream268*);void Character_SaveGame(Stream268*);};
+unsigned char first,second;void Actor_SaveGame_2(Stream268*);void Character_SaveGame(Stream268*);};
 // pdb: Character::SaveGame | Character.obj | fnv360_0822_retail, vtable_prefix + bridge(vtable_prefix|vtable_prefix), high
-void Owner268::Character_SaveGame(Stream268* stream){FUN_00700bb0(stream);stream->FUN_006e1830(&first,1,0);stream->FUN_006e1830(&second,1,0);}
+void Owner268::Character_SaveGame(Stream268* stream){Actor_SaveGame_2(stream);stream->FUN_006e1830(&first,1,0);stream->FUN_006e1830(&second,1,0);}
 }   // namespace f3m_00728a30
 
 // @f3 0x00739a10
@@ -45562,10 +45579,10 @@ void C739a10_Obj::FUN_00739a10(bool enable)
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 namespace Finish273{
 extern float DAT_01090bac;extern unsigned char DAT_0107b0d0;
-struct Manager273{void FUN_007923d0(float);};extern Manager273 DAT_0107c0a0;
+struct Manager273{void ProcessLists_DisableExcessDeadActors(float);};extern Manager273 DAT_0107c0a0;
 // pdb: PackageUpdateTaskData::HandleEndMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiThread
-void __stdcall FUN_00725520(void*){DAT_0107c0a0.FUN_007923d0(DAT_01090bac);LeaveCriticalSection(&DAT_0107b0d0);}
+void __stdcall PackageUpdateTaskData_HandleEndMessage(void*){DAT_0107c0a0.ProcessLists_DisableExcessDeadActors(DAT_01090bac);LeaveCriticalSection(&DAT_0107b0d0);}
 }
 
 // @f3 0x00726810
@@ -46446,7 +46463,7 @@ bool __cdecl FUN_0073cdd0(Ref_73cdd0* reference)
 namespace f3m_007254a0 {
 // pdb: AnimationTaskData::HandleEndMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiThread
-void __stdcall FUN_007254a0(int arg)
+void __stdcall AnimationTaskData_HandleEndMessage(int arg)
 {
     LeaveCriticalSection(&DAT_0107b0ec);
     LeaveCriticalSection(&DAT_0107b118);
@@ -46461,7 +46478,7 @@ struct QA167Sub18 {
     virtual void v10(); virtual void v14(); virtual int GetType();
 };
 struct QA167Item { int unk00, unk04, unk08, unk0c, unk10, unk14; QA167Sub18 sub18; };
-struct QA167List { bool FUN_0045add0(QA167Item* item); };
+struct QA167List { bool TESSpellList_AddSpell(QA167Item* item); };
 struct QA167Owner {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
@@ -46499,7 +46516,7 @@ struct QA167Owner {
     int unk74;
     int unk78;
     QA167List list7c;
-    bool HasItem(QA167Item* item) { return list7c.FUN_0045add0(item); }
+    bool HasItem(QA167Item* item) { return list7c.TESSpellList_AddSpell(item); }
 };
 struct QA167Set { bool MagicTarget_IsSpellTarget(QA167Sub18* key, int n); };
 struct QA167Listener {
@@ -46566,16 +46583,16 @@ struct ObjectTable {int unk000; int unk004; int unk008; int unk00C; int unk010; 
 struct Container {int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; Object* object;};struct Result {int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; Container* container;};
 struct Item {int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; unsigned int flags;};
 struct ParentTable {int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; void* (__thiscall *check)(Parent*);int unk1D4; int unk1D8; int unk1DC; int unk1E0; Result* (__thiscall *get)(Parent*);};
-struct Subobject {Parent* Owner();int FUN_00722780();};
-struct Parent {ParentTable* table;int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; Subobject sub;Item* FUN_0076ff40(int);Result* FUN_0076cce0(int);};
+struct Subobject {Parent* Owner();int Actor_GetMagicNode();};
+struct Parent {ParentTable* table;int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; Subobject sub;Item* PlayerCharacter_Get3D_2(int);Result* PlayerCharacter_GetAnimation_2(int);};
 extern Parent* DAT_0107a104;extern const char* DAT_0106e7dc;
 inline Parent* Subobject::Owner(){return (Parent*)((char*)this - offsetof(Parent,sub));}
 // pdb: Actor::GetMagicNode | Actor_Magic.obj | fnv360_0822_retail, vtable, medium
-int Subobject::FUN_00722780() {
+int Subobject::Actor_GetMagicNode() {
  Parent* parent=Owner();
  if(parent->table->check(parent)) {
  Result* result;
- if(Owner()==DAT_0107a104 && DAT_0107a104->FUN_0076ff40(0) && (DAT_0107a104->FUN_0076ff40(0)->flags&1)) result=DAT_0107a104->FUN_0076cce0(1);
+ if(Owner()==DAT_0107a104 && DAT_0107a104->PlayerCharacter_Get3D_2(0) && (DAT_0107a104->PlayerCharacter_Get3D_2(0)->flags&1)) result=DAT_0107a104->PlayerCharacter_GetAnimation_2(1);
  else result=parent->table->get(parent);
  if(result) {
  Container* container=result->container;
@@ -46593,7 +46610,7 @@ int Subobject::FUN_00722780() {
 }
 
 // @f3 0x00729c90
-// Proposed name (inferred, medium confidence): Creature::GetArmorRating
+// name: inferred, medium confidence: Creature::GetArmorRating
 namespace f3m_00729c90 {
 namespace CacheValueA {
 struct Actor;
@@ -46993,9 +47010,9 @@ struct Actor {
  unsigned int unk1a0;
  float cached;
  float GetBase(int id,bool* present){return GetBaseV(id,present);}
- float FUN_00729c90();
+ float Creature_GetArmorRating();
 };
-float Actor::FUN_00729c90(){
+float Actor::Creature_GetArmorRating(){
  if(cached>=0.0f) return cached;
  float base=0.0f;
  bool has=false;
@@ -47011,7 +47028,7 @@ float Actor::FUN_00729c90(){
 namespace f3m_00731320 {
 
 struct Q731320Sub {
-    int FUN_0040ad00(int a, int b);
+    int ExtraDataList_GetScriptLocals(int a, int b);
 };
 
 struct Q731320Arg {
@@ -47260,17 +47277,17 @@ struct Q731320Vtbl {
 class Q731320Self {
 public:
     Q731320Vtbl* vtbl;
-    void FUN_00731320(Q731320Arg* arg, Q731320Data* data);
+    void HighProcess_ChangePackage(Q731320Arg* arg, Q731320Data* data);
 };
 
 // pdb: HighProcess::ChangePackage | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, apPack
-void Q731320Self::FUN_00731320(Q731320Arg* arg, Q731320Data* data)
+void Q731320Self::HighProcess_ChangePackage(Q731320Arg* arg, Q731320Data* data)
 {
     if (data) {
         Q731320Obj* obj = data->unk70;
         if (obj && (obj->unk30 || obj->unk2C))
-            obj->Script_Run(arg, arg->unk40.FUN_0040ad00(0, 1));
+            obj->Script_Run(arg, arg->unk40.ExtraDataList_GetScriptLocals(0, 1));
         if (data->unk6C)
             vtbl->Vfn44(this, arg, data->unk6C, 2, 1, 0, 1);
         if (data->unk74)
@@ -47325,7 +47342,7 @@ Mgr723* Mgr723::FUN_00723fa0() { for (int i = 0; i < 0x49; i++) { e[i].flag = 1;
 
 // @f3 0x0072bb50
 namespace f3m_0072bb50 {
-namespace N72BB50 {struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;struct Item{void FUN_006c7860();~Item(){FUN_006c7860();}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};struct Owner{
+namespace N72BB50 {struct Heap{void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;struct Item{void DialogueItem_Destructor();~Item(){DialogueItem_Destructor();}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};struct Owner{
  int unknown000;
  int unknown004;
  int unknown008;
@@ -47607,21 +47624,21 @@ void N72BB50::Owner::FUN_0072bb50(){delete item;item=0;state=0;}
 // @f3 0x0072a3d0
 void __cdecl Interface_CreateLevelUpMenu();
 namespace f3m_0072a3d0 {
-struct Sub { void FUN_0044f850(unsigned short value); };
+struct Sub { void TESActorBaseData_SetLevel(unsigned short value); };
 struct Target { char pad[0x30]; Sub sub; };
 struct Player { char pad[0x1c]; Target* target; unsigned short Actor_GetLevel(); };
 struct Global { void BSAudio_Precache(unsigned int a, unsigned int b); };
 extern Global* DAT_011790c8;
 extern Player* DAT_0107a104;
 struct Flag { unsigned char value; };
-struct Obj { Flag* flag; void FUN_0072a3d0(); };
+struct Obj { Flag* flag; void CharacterProgression_BeginLevelUp(); };
 // pdb: CharacterProgression::BeginLevelUp | FalloutCharacterProgression.obj | fnv360_0721_beta, ustr_rel, medium
-void Obj::FUN_0072a3d0() {
+void Obj::CharacterProgression_BeginLevelUp() {
     if (*(unsigned char*)flag != 0) {
         DAT_011790c8->BSAudio_Precache(0xE03788, 0x121);
         Player* player = DAT_0107a104;
         Target* target = player->target;
-        target->sub.FUN_0044f850((unsigned short)(player->Actor_GetLevel() + 1));
+        target->sub.TESActorBaseData_SetLevel((unsigned short)(player->Actor_GetLevel() + 1));
         Interface_CreateLevelUpMenu();
     }
 }
@@ -47694,10 +47711,10 @@ struct Obj {
     char pad399[0x3d8 - 0x399];
     unsigned char unk3d8;
     void FUN_00752560();
-    void FUN_0072b540();
+    void HighProcess_SetupNewPackage();
 };
 // pdb: HighProcess::SetupNewPackage | HighProcess.obj | fnv360_0822_retail, objrun, medium
-void Obj::FUN_0072b540() {
+void Obj::HighProcess_SetupNewPackage() {
     FUN_00752560();
     unk2b4 = 0.0f;
     unk370 = 0.0f;
@@ -47800,6 +47817,7 @@ float Owner::FUN_00729bd0() {
 }   // namespace f3m_00729bd0
 
 // @f3 0x007396c0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007396c0 {
 namespace Task0617 {
 struct Reference { void FUN_004e6a90(bool); };
@@ -48067,11 +48085,11 @@ void Refresh() {
     }
     if(current!=selected) { changed=false; current=selected; }
 }
-void FUN_007396c0(Reference* target);
+void HighProcess_SetDefaultHeadTrackTarget(Reference* target);
 };
 // pdb: HighProcess::SetDefaultHeadTrackTarget | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apRef
-void Process::FUN_007396c0(Reference* target) {
+void Process::HighProcess_SetDefaultHeadTrackTarget(Reference* target) {
     values[0]=target;
     flags[0]=true;
     Refresh();
@@ -48083,7 +48101,7 @@ void Process::FUN_007396c0(Reference* target) {
 // @f3 0x00729da0
 namespace f3m_00729da0 {
 namespace f3m_00729da0 {
-void __stdcall FUN_004fc020(int a, int b);
+void __stdcall TESObjectREFR_Set3D(int a, int b);
 struct B0 { virtual ~B0(); int unk04; unsigned flags; int p0c, p10, p14; };
 struct S1 { virtual void vfS1(); char pad[0x68 - 4]; };
 struct S2 { virtual void vfS2(); char pad[0xc - 4]; };
@@ -48096,7 +48114,7 @@ struct FUN_00729da0 : B0, S1, S2, S3, S4, S5 {
 };
 // pdb: Creature::~Creature | Creature.obj | fnv360_0822_retail, call_seq, medium
 FUN_00729da0::~FUN_00729da0() {
-    if (!Flag()) FUN_004fc020(0, 0);
+    if (!Flag()) TESObjectREFR_Set3D(0, 0);
 }
 }
 }   // namespace f3m_00729da0
@@ -48113,11 +48131,11 @@ public:
  virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual Other* GetOther();
  virtual void w000(); virtual void w004(); virtual void w008(); virtual void w00c(); virtual void w010(); virtual void w014(); virtual void w018(); virtual void w01c(); virtual void w020(); virtual void w024(); virtual void w028(); virtual void w02c(); virtual void w030(); virtual void w034(); virtual void w038(); virtual void w03c(); virtual void w040(); virtual void w044(); virtual void w048(); virtual void w04c(); virtual void w050(); virtual void w054(); virtual void w058(); virtual void w05c(); virtual void w060(); virtual void w064(); virtual void w068(); virtual void w06c(); virtual void w070(); virtual void w074(); virtual void w078(); virtual void w07c(); virtual void w080(); virtual void w084(); virtual void w088(); virtual void w08c(); virtual void w090(); virtual void w094(); virtual void w098(); virtual void w09c(); virtual void w0a0(); virtual void w0a4(); virtual void w0a8(); virtual void w0ac(); virtual void w0b0(); virtual void w0b4(); virtual void w0b8(); virtual void w0bc(); virtual void w0c0(); virtual void w0c4(); virtual void w0c8(); virtual void w0cc(); virtual void w0d0(); virtual void w0d4(); virtual void w0d8(); virtual void w0dc(); virtual void w0e0(); virtual void w0e4(); virtual void w0e8(); virtual void w0ec(); virtual void w0f0(); virtual void w0f4(); virtual void w0f8(); virtual void w0fc(); virtual void w100(); virtual void w104(); virtual void w108(); virtual void w10c(); virtual void w110(); virtual void w114(); virtual void w118(); virtual void w11c(); virtual void w120(); virtual void w124(); virtual void w128(); virtual void w12c(); virtual void w130(); virtual void w134(); virtual void w138(); virtual void w13c(); virtual void w140(); virtual void w144(); virtual void w148(); virtual void w14c(); virtual void w150(); virtual void w154(); virtual void w158(); virtual void w15c(); virtual void w160(); virtual void w164(); virtual void w168(); virtual void w16c(); virtual void w170(); virtual void w174(); virtual void w178(); virtual void w17c(); virtual void w180(); virtual void w184(); virtual void w188(); virtual void w18c(); virtual void w190(); virtual void w194(); virtual void w198(); virtual void w19c(); virtual void w1a0(); virtual Holder* GetHolder();
     int Actor_GetSex(int i);
-    double FUN_006f5de0();
-    float FUN_004e6d80();
+    double Actor_GetHeight();
+    float TESObjectREFR_GetScale();
     bool Character_IsChild(bool skip);
 };
-int __cdecl FUN_00475550(const char* a, const char* b);
+int __cdecl BSstristr(const char* a, const char* b);
 // pdb: Character::IsChild | Character.obj | fnv360_0822_retail, vtable_prefix + bridge(vtable_prefix|vtable_prefix), high
 bool Obj::Character_IsChild(bool skip) {
     bool r = false;
@@ -48128,7 +48146,7 @@ bool Obj::Character_IsChild(bool skip) {
             int i = 0;
             while (i < 3) {
                 Node* n = h->FUN_0055f430(Actor_GetSex(i));
-                if (n) { const char* name = n->GetName(); r = FUN_00475550(name, DAT_00e14950) != 0; }
+                if (n) { const char* name = n->GetName(); r = BSstristr(name, DAT_00e14950) != 0; }
                 i++;
                 if (!r) continue;
                 break;
@@ -48137,8 +48155,8 @@ bool Obj::Character_IsChild(bool skip) {
     }
     if (!skip && !r) {
         if (GetOther()) {
-            double d = FUN_006f5de0();
-            float f = (float)(d / FUN_004e6d80());
+            double d = Actor_GetHeight();
+            float f = (float)(d / TESObjectREFR_GetScale());
             if (f < 110.0) return true;
         }
     }
@@ -48890,10 +48908,10 @@ void PrioritySlots::FUN_007307f0() {
 // @f3 0x0072a9e0
 namespace f3m_0072a9e0 {
 namespace batch14_06 {
-struct Matrix {float m[9];bool NiMatrix3_Inverse(Matrix*);Matrix* FUN_00424020(Matrix*,const Matrix*);};struct Update {float value;bool a,b,c,d,e;Update(float f):value(f),a(true),b(false),c(false),d(false),e(false){}};struct Inner {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;float value;};struct Object {unsigned unk000;unsigned unk004;unsigned unk008;Inner* inner;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;Matrix matrix;void FUN_008264c0(Update*);};extern Object* DAT_0107b4bc[12];extern void* DAT_0107b48c[12];extern Matrix DAT_00f72574;
+struct Matrix {float m[9];bool NiMatrix3_Inverse(Matrix*);Matrix* NiMatrix3_OperatorMultiply(Matrix*,const Matrix*);};struct Update {float value;bool a,b,c,d,e;Update(float f):value(f),a(true),b(false),c(false),d(false),e(false){}};struct Inner {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;float value;};struct Object {unsigned unk000;unsigned unk004;unsigned unk008;Inner* inner;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;Matrix matrix;void FUN_008264c0(Update*);};extern Object* DAT_0107b4bc[12];extern void* DAT_0107b48c[12];extern Matrix DAT_00f72574;
 // pdb: GetGunWobble | GunWobble.obj | fnv360_0822_debug, objrun, medium
 // pdb params: aeWeaponType, afTime, apReturnWobble
-void* FUN_0072a9e0(unsigned index,float value,Matrix* output){if(DAT_0107b4bc[index]&&DAT_0107b48c[index]){if(index){Update initial(DAT_0107b4bc[index]->inner->value);DAT_0107b4bc[index]->FUN_008264c0(&initial);}Matrix saved=DAT_0107b4bc[index]->matrix;Update update(value);DAT_0107b4bc[index]->FUN_008264c0(&update);Matrix* current=&DAT_0107b4bc[index]->matrix;Matrix inverse;if(!saved.NiMatrix3_Inverse(&inverse)){inverse.m[0]=0;inverse.m[3]=0;inverse.m[6]=0;inverse.m[1]=0;inverse.m[4]=0;inverse.m[7]=0;inverse.m[2]=0;inverse.m[5]=0;inverse.m[8]=0;}*output=*inverse.FUN_00424020(&saved,current);return DAT_0107b48c[index];}*output=DAT_00f72574;return 0;}
+void* GetGunWobble(unsigned index,float value,Matrix* output){if(DAT_0107b4bc[index]&&DAT_0107b48c[index]){if(index){Update initial(DAT_0107b4bc[index]->inner->value);DAT_0107b4bc[index]->FUN_008264c0(&initial);}Matrix saved=DAT_0107b4bc[index]->matrix;Update update(value);DAT_0107b4bc[index]->FUN_008264c0(&update);Matrix* current=&DAT_0107b4bc[index]->matrix;Matrix inverse;if(!saved.NiMatrix3_Inverse(&inverse)){inverse.m[0]=0;inverse.m[3]=0;inverse.m[6]=0;inverse.m[1]=0;inverse.m[4]=0;inverse.m[7]=0;inverse.m[2]=0;inverse.m[5]=0;inverse.m[8]=0;}*output=*inverse.NiMatrix3_OperatorMultiply(&saved,current);return DAT_0107b48c[index];}*output=DAT_00f72574;return 0;}
 }
 }   // namespace f3m_0072a9e0
 
@@ -48904,7 +48922,7 @@ class ArrowProjectile:public MobileObject {};
 extern MobileObject** DAT_0107c0a8;inline MobileObject* GetObject(unsigned i){return DAT_0107c0a8[i];}extern unsigned DAT_0107c0c4,DAT_0107c0c8;
 // pdb: ArrowProjectile::DeleteAttachedArrows | ArrowProjectile.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pAmmoType, aiCount, apTargetObject, abInstant, abAddedOnly
-void FUN_00726850(void* owner,int maximum,void* source,bool destroy,bool enabledOnly){int count=0;unsigned index=0;for(;count<maximum;++index){if(index>=DAT_0107c0c4)break;ArrowProjectile* p=dynamic_cast<ArrowProjectile*>(GetObject(index));if(p&&(p->source?p->source->owner:0)==source&&p->owner==owner&&(!enabledOnly||p->enabled)){if(destroy)p->Destroy(1);else p->mode=3;++count;}}for(index=DAT_0107c0c8;count<maximum;++index){if(index>=DAT_0107c0c8)break;ArrowProjectile* p=dynamic_cast<ArrowProjectile*>(GetObject(index));if(p&&(p->source?p->source->owner:0)==source&&p->owner==owner&&(!enabledOnly||p->enabled)){p->Destroy(1);++count;}}}
+void ArrowProjectile_DeleteAttachedArrows(void* owner,int maximum,void* source,bool destroy,bool enabledOnly){int count=0;unsigned index=0;for(;count<maximum;++index){if(index>=DAT_0107c0c4)break;ArrowProjectile* p=dynamic_cast<ArrowProjectile*>(GetObject(index));if(p&&(p->source?p->source->owner:0)==source&&p->owner==owner&&(!enabledOnly||p->enabled)){if(destroy)p->Destroy(1);else p->mode=3;++count;}}for(index=DAT_0107c0c8;count<maximum;++index){if(index>=DAT_0107c0c8)break;ArrowProjectile* p=dynamic_cast<ArrowProjectile*>(GetObject(index));if(p&&(p->source?p->source->owner:0)==source&&p->owner==owner&&(!enabledOnly||p->enabled)){p->Destroy(1);++count;}}}
 }   // namespace f3m_00726850
 
 // @f3 0x007275e0
@@ -48924,7 +48942,7 @@ struct SaveStream_x : public SaveStream {
 
 struct Standin_04 {
     int unk00;
-    void FUN_00723840(void* a2, void* a3);
+    void ActorPackage_LoadGame(void* a2, void* a3);
 };
 
 struct StandinProcess {
@@ -48937,12 +48955,12 @@ struct StandinProcess {
     int unk18;
     int unk1c;
 
-    void FUN_007275e0(void* a2, void* a3, void* a4);
+    void BaseProcess_LoadGame_2(void* a2, void* a3, void* a4);
 };
 
 // pdb: BaseProcess::LoadGame | BaseProcess.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aiFlags, aiCurrentFlags, pmob
-void StandinProcess::FUN_007275e0(void* a2, void* a3, void* a4) {
+void StandinProcess::BaseProcess_LoadGame_2(void* a2, void* a3, void* a4) {
     unsigned short blockSize = 0;
     unsigned int startOffset = 0;
     if (DAT_01079ca4->TESSaveLoadGame_UseSaveGameBlocks()) {
@@ -48958,7 +48976,7 @@ void StandinProcess::FUN_007275e0(void* a2, void* a3, void* a4) {
         startOffset = DAT_01079ca4->unk14;
         ((SaveStream_x*)DAT_01079ca4)->FUN_006db490(&blockSize, 2);
     }
-    unk04.FUN_00723840(a2, a3);
+    unk04.ActorPackage_LoadGame(a2, a3);
     ((SaveStream_x*)DAT_01079ca4)->FUN_006db490(&unk1c, 4);
     if (!DAT_01079ca4->TESSaveLoadGame_UseSaveGameBlocks()) {
         return;
@@ -49119,7 +49137,7 @@ struct Process {
     virtual void slot208();
     virtual void Notify20C(int reason, Actor* actor);
 };
-struct Form { bool FUN_0045e180(); };
+struct Form { bool Animation_SpecialIdleDonePlaying(); };
 struct Actor {
     virtual void slot000();
     virtual void slot004();
@@ -49423,8 +49441,8 @@ struct Actor {
     unsigned int unk5C;
     Process* process60;
     void FUN_006f7580(bool value);
-    void FUN_00710e20(Actor* other,int zero,int mode);
-    void FUN_00731640(Actor* other);
+    void Actor_AttackAlarm(Actor* other,int zero,int mode);
+    void HighProcess_ProcessCannibal(Actor* other);
 };
 struct Player : Actor {
     unsigned int unk064;
@@ -49850,7 +49868,7 @@ struct Player : Actor {
 extern Player* DAT_0107a104;
 // pdb: HighProcess::ProcessCannibal | HighProcess.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apActor
-void Actor::FUN_00731640(Actor* other) {
+void Actor::HighProcess_ProcessCannibal(Actor* other) {
     Prepare278();
     if (!owner40) SetOwner8C(other);
     if (Is450()) Set44C(false);
@@ -49863,10 +49881,10 @@ void Actor::FUN_00731640(Actor* other) {
         Set118(true);
         return;
     }
-    if (base->FUN_0045e180()) {
+    if (base->Animation_SpecialIdleDonePlaying()) {
         Set284(other,true);
         if (owner && owner->process60) {
-            owner->FUN_00710e20(other,0,1);
+            owner->Actor_AttackAlarm(other,0,1);
             owner->process60->Notify20C(0,owner);
         }
         other->process60->Notify20C(0,DAT_0107a104);
@@ -50015,11 +50033,11 @@ struct BaseProcessCopyVirtual {
  virtual void v20c();
  virtual void vfn_210();
 };
-struct MiddleHighProcessCall { void FUN_0073bda0(MiddleHighProcessCall*); };
-struct CopyCall00914c60 { void FUN_0075d440(CopyCall00914c60*); };
-struct CachedValuesCopyCall { void FUN_00763860(CachedValuesCopyCall*); };
-struct LowProcessCopyCall { void FUN_00749f00(LowProcessCopyCall*); };
-struct LowProcessCachedCopyCall { void FUN_006e2700(LowProcessCachedCopyCall*); };
+struct MiddleHighProcessCall { void HighProcess_HighCopy(MiddleHighProcessCall*); };
+struct CopyCall00914c60 { void MiddleHighProcess_MiddleHighCopy(CopyCall00914c60*); };
+struct CachedValuesCopyCall { void MiddleLowProcess_MiddleLowCopy(CachedValuesCopyCall*); };
+struct LowProcessCopyCall { void LowProcess_LowCopy(LowProcessCopyCall*); };
+struct LowProcessCachedCopyCall { void CachedValues_Copy(LowProcessCachedCopyCall*); };
 struct BaseProcess {
  int unk00;
  int unk04;
@@ -50033,11 +50051,11 @@ struct BaseProcess {
  int unk24;
  int unk28;
  void* m_pCachedValues;
- void FUN_00727220(BaseProcess*);
+ void BaseProcess_Copy(BaseProcess*);
 };
 // pdb: BaseProcess::Copy | BaseProcess.obj | fnv360_0822_retail, uvref, medium
 // pdb params: apProcess
-void BaseProcess::FUN_00727220(BaseProcess* source)
+void BaseProcess::BaseProcess_Copy(BaseProcess* source)
 {
     if (!source)
         return;
@@ -50075,18 +50093,18 @@ void BaseProcess::FUN_00727220(BaseProcess* source)
     }
     if (thisSecond && thisThird)
         reinterpret_cast<MiddleHighProcessCall*>(thisSecond)
-            ->FUN_0073bda0(reinterpret_cast<MiddleHighProcessCall*>(thisThird));
+            ->HighProcess_HighCopy(reinterpret_cast<MiddleHighProcessCall*>(thisThird));
     if (sourceSecond && sourceLow)
-        reinterpret_cast<CopyCall00914c60*>(sourceSecond)->FUN_0075d440(reinterpret_cast<CopyCall00914c60*>(sourceLow));
+        reinterpret_cast<CopyCall00914c60*>(sourceSecond)->MiddleHighProcess_MiddleHighCopy(reinterpret_cast<CopyCall00914c60*>(sourceLow));
     if (sourceThird && thisMiddleHigh)
         reinterpret_cast<CachedValuesCopyCall*>(sourceThird)
-            ->FUN_00763860(reinterpret_cast<CachedValuesCopyCall*>(thisMiddleHigh));
+            ->MiddleLowProcess_MiddleLowCopy(reinterpret_cast<CachedValuesCopyCall*>(thisMiddleHigh));
     if (thisLow && sourceMiddleHigh)
-        reinterpret_cast<LowProcessCopyCall*>(thisLow)->FUN_00749f00(
+        reinterpret_cast<LowProcessCopyCall*>(thisLow)->LowProcess_LowCopy(
             reinterpret_cast<LowProcessCopyCall*>(sourceMiddleHigh));
     if (m_pCachedValues && source->m_pCachedValues)
         reinterpret_cast<LowProcessCachedCopyCall*>(m_pCachedValues)
-            ->FUN_006e2700(reinterpret_cast<LowProcessCachedCopyCall*>(source->m_pCachedValues));
+            ->CachedValues_Copy(reinterpret_cast<LowProcessCachedCopyCall*>(source->m_pCachedValues));
 }
 
 }
@@ -50924,16 +50942,16 @@ struct Actor {
     unsigned int unkF0;
     unsigned int unkF4;
     bool blockedF8;
-    bool FUN_006f6ff0();
-    bool FUN_006f7060(bool);
+    bool Actor_IsAlarmed();
+    bool Actor_IsFleeing(bool);
     Form* MobileObject_GetCurrentPackage();
     void Actor_EndInterruptPackage(bool);
-    bool FUN_00728520(Reference* reference);
+    bool Character_InitiateTresPassPackage(Reference* reference);
 };
 // pdb: Character::InitiateTresPassPackage | Character.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apPack
-bool Actor::FUN_00728520(Reference* reference) {
-    if(!blockedF8 && !Is22C(false) && !FUN_006f6ff0() && !FUN_006f7060(false) && !Is438()
+bool Actor::Character_InitiateTresPassPackage(Reference* reference) {
+    if(!blockedF8 && !Is22C(false) && !Actor_IsAlarmed() && !Actor_IsFleeing(false) && !Is438()
         && (!reference || reference->count98<=1)
         && (Type214()==0 || Type214()==4 || Type214()==9) && reference) {
     process60->Reset210();
@@ -50956,7 +50974,7 @@ namespace ProcessCopyFast
 {
 struct Heap
 {
-    void* FUN_0086b930(unsigned int bytes);
+    void* MemoryManager_Allocate(unsigned int bytes);
 };
 extern Heap DAT_01090a78;
 struct Item;
@@ -50966,7 +50984,7 @@ struct List
     List* next;
     List(Item* const& value) : item(value), next(0) {}
     static void* operator new(unsigned int bytes) throw()
-    { return DAT_01090a78.FUN_0086b930(bytes); }
+    { return DAT_01090a78.MemoryManager_Allocate(bytes); }
     __forceinline void Append(Item* const& value)
     {
         List* tail=this;
@@ -51304,13 +51322,13 @@ public:
     unsigned char field449;
     unsigned char unk44A;
     unsigned char unk44B;
-    void FUN_0073bda0(const HighProcess* source);
+    void HighProcess_HighCopy(const HighProcess* source);
 };
 }
 
 // pdb: HighProcess::HighCopy | HighProcess.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apProcess
-void ProcessCopyFast::HighProcess::FUN_0073bda0(const HighProcess* source)
+void ProcessCopyFast::HighProcess::HighProcess_HighCopy(const HighProcess* source)
 {
     field2AC=source->field2AC;
     field2B0=source->field2B0;
@@ -52282,12 +52300,12 @@ struct Wrap_7219e0
     int unk18;
     int unk1C;
     int unk20;
-    void FUN_007219e0(int a);
+    void Actor_SetDesiredTarget(int a);
 };
 
 // pdb: Actor::SetDesiredTarget | Actor_Magic.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apDesiredTarget
-void Wrap_7219e0::FUN_007219e0(int a)
+void Wrap_7219e0::Actor_SetDesiredTarget(int a)
 {
     Obj_7219e0* o = ((Wrap_7219e0*)((char*)this - 0x20))->obj;
     if (o)
@@ -52453,16 +52471,16 @@ public:
     FlagDataX* flagData;
     bool FUN_006fa970();
     bool FUN_006f8d70();
-    void FUN_006f8ce0();
+    void Actor_StopMoving();
     float TESObjectREFR_GetRelevantWaterHeight();
     InnerRes* FUN_004e8880();
-    void FUN_006f8ba0(LocalObj*, Vec3f*, FlagDataX*, InnerRes*, float, int);
+    void Actor_BuildRequest(LocalObj*, Vec3f*, FlagDataX*, InnerRes*, float, int);
     void FUN_00702d60(LocalObj*);
-    void FUN_0072bef0(Obj* source);
+    void HighProcess_ProcessSurface(Obj* source);
 };
 // pdb: HighProcess::ProcessSurface | HighProcess.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apActor
-void Obj::FUN_0072bef0(Obj* source)
+void Obj::HighProcess_ProcessSurface(Obj* source)
 {
     if (!source)
         return;
@@ -52473,20 +52491,20 @@ void Obj::FUN_0072bef0(Obj* source)
         point.z = source->TESObjectREFR_GetRelevantWaterHeight() + FUN_00de8060;
         LocalObj local;
         FlagDataX* fd = source->flagData;
-        source->FUN_006f8ba0(&local, &point, fd, source->FUN_004e8880(), FUN_00de20ac, 0);
+        source->Actor_BuildRequest(&local, &point, fd, source->FUN_004e8880(), FUN_00de20ac, 0);
         local.field70 = FUN_00de20ac;
         local.fieldA1 = 1;
         source->FUN_00702d60(&local);
     } else {
         v210();
-        source->FUN_006f8ce0();
+        source->Actor_StopMoving();
     }
 }
 }
 }   // namespace f3m_0072bef0
 
 // @f3 0x00723a40
-struct Stream { bool FUN_006e06d0(void*); void FUN_006e0750(void*, unsigned int); };
+struct Stream { bool BGSLoadGameBuffer_LoadFormID_2(void*); void FUN_006e0750(void*, unsigned int); };
 struct Obj {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(Stream*);
     int a04; int a08; int unk0c;
@@ -52498,22 +52516,22 @@ struct Check { bool TESDataHandler_IsFormIDCreated(unsigned int); };
 extern Check* DAT_0106cdcc;
 struct Remap { void BGSSaveLoadGame_AddChangedFormID(unsigned int, unsigned int); };
 extern Remap* DAT_01079858;
-Obj* __cdecl FUN_005a9b40(int);
-void* __cdecl FUN_00c0050a(void*, int, void*, void*, int);
+Obj* __cdecl TESPackage_CreatePackage(int);
+void* __cdecl __RTDynamicCast_2(void*, int, void*, void*, int);
 Handle* __cdecl ActorPackageData_CreateActorPackageData(int);
 extern int DAT_00f46078;
 extern int DAT_00f47a74;
 struct Owner {
     Obj* object; Handle* handle; int unk08; int unk0c; int unk10; int unk14;
-    void FUN_00723670();
-    void FUN_00723a40(Stream* stream);
+    void ActorPackage_Clear();
+    void ActorPackage_LoadGame_2(Stream* stream);
 };
 // pdb: ActorPackage::LoadGame | ActorPackage.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apLoadGameBuffer
-void Owner::FUN_00723a40(Stream* stream) {
+void Owner::ActorPackage_LoadGame_2(Stream* stream) {
     int zero = 0;
     unsigned int id = zero;
-    bool ok = stream->FUN_006e06d0(&id);
+    bool ok = stream->BGSLoadGameBuffer_LoadFormID_2(&id);
     signed char type;
     signed char htype;
     if (id != zero || ok) {
@@ -52522,7 +52540,7 @@ void Owner::FUN_00723a40(Stream* stream) {
             type = 0;
             stream->FUN_006e0750(&type, 1);
             if (type != -1) {
-                object = FUN_005a9b40(type);
+                object = TESPackage_CreatePackage(type);
                 DAT_01079858->BGSSaveLoadGame_AddChangedFormID(id, object->unk0c);
                 object->v5c(stream);
             } else {
@@ -52530,7 +52548,7 @@ void Owner::FUN_00723a40(Stream* stream) {
                 flag = true;
             }
         } else {
-            object = id ? (Obj*)FUN_00c0050a(TESForm_GetFormByNumericID(id), zero, &DAT_00f46078, &DAT_00f47a74, zero) : (Obj*)zero;
+            object = id ? (Obj*)__RTDynamicCast_2(TESForm_GetFormByNumericID(id), zero, &DAT_00f46078, &DAT_00f47a74, zero) : (Obj*)zero;
         }
         htype = -1;
         stream->FUN_006e0750(&htype, 1);
@@ -52544,10 +52562,10 @@ void Owner::FUN_00723a40(Stream* stream) {
         stream->FUN_006e0750(&unk0c, 4);
         stream->FUN_006e0750(&unk10, 4);
         stream->FUN_006e0750(&unk14, 4);
-        stream->FUN_006e06d0(&unk08);
+        stream->BGSLoadGameBuffer_LoadFormID_2(&unk08);
         if (flag) unk14 |= 1;
     }
-    if (ok) FUN_00723670();
+    if (ok) ActorPackage_Clear();
 }
 
 // @f3 0x00723670
@@ -52590,7 +52608,7 @@ struct Ref {
  unsigned int unk78;
  long count;
  int Release(){return InterlockedDecrement(&count);}
- bool FUN_005a49a0();
+ bool TESPackage_GetIsCreated();
 };
 struct Player {
  unsigned int unk000;
@@ -52709,20 +52727,20 @@ struct Player {
  Ref* current;
 };
 extern Player* DAT_0107a104;
-struct File {bool FUN_008257f0();void FUN_006dcf30(void*);};
+struct File {bool FUN_008257f0();void TESSaveLoadGame_DeleteForm(void*);};
 extern File* DAT_01079ca4;
 struct Extra {virtual ~Extra();};
 struct Owner {
  Ref* ref;Extra* extra;unsigned int unk08;int unk0c;float value;unsigned int unk14;
- void FUN_00723670();
+ void ActorPackage_Clear();
 };
 // pdb: ActorPackage::Clear | ActorPackage.obj | fnv360_0721_beta, call_seq, medium
-void Owner::FUN_00723670(){
+void Owner::ActorPackage_Clear(){
  if(ref){
   if(ref==DAT_0107a104->current)DAT_0107a104->current=0;
-  if(!ref->Release()&&ref->FUN_005a49a0()){
+  if(!ref->Release()&&ref->TESPackage_GetIsCreated()){
    Ref* doomed=ref;ref=0;
-   if(DAT_01079ca4->FUN_008257f0())DAT_01079ca4->FUN_006dcf30(doomed);
+   if(DAT_01079ca4->FUN_008257f0())DAT_01079ca4->TESSaveLoadGame_DeleteForm(doomed);
    else delete doomed;
   }else ref=0;
  }
@@ -53056,11 +53074,11 @@ int unkf4;
 unsigned char type; char unkF9; short unkFA;
 int mode;
 __forceinline Process* GetProcess() const { return process; }
-float FUN_004edbf0(Actor39*,int,int); int FUN_007086f0(int,Actor39*,bool*,unsigned char,int,int,bool*); bool FUN_00710630(Actor39*,int,unsigned*,int); bool Actor_IsInCombatWithActor(Actor39*); void FUN_0077a0e0(Actor39*,bool,int); void FUN_0077a250(Actor39*); };
-struct Random { unsigned FUN_0086c4b0(unsigned); }; Random* FUN_0044a2d0();
+float TESObjectREFR_GetDistanceFromReference(Actor39*,int,int); int Actor_GetDetectionLevelAgainstActor(int,Actor39*,bool*,unsigned char,int,int,bool*); bool Actor_GetShouldAttackActor(Actor39*,int,unsigned*,int); bool Actor_IsInCombatWithActor(Actor39*); void PlayerCharacter_InsertPerceivedActor(Actor39*,bool,int); void PlayerCharacter_RemovePerceivedActor(Actor39*); };
+struct Random { unsigned BSRandom_UnsignedInt(unsigned); }; Random* FUN_0044a2d0();
 struct GlobalState { bool FUN_008257f0(); }; extern GlobalState* DAT_01079ca4;
-struct Setting { float FUN_00617c50(int); }; extern Setting* DAT_01075974;
-struct FloatSetting { float* FUN_00401eb0(); }; extern FloatSetting DAT_00f5ec94,DAT_00f62288;
+struct Setting { float FaderManager_GetFaderAlpha(int); }; extern Setting* DAT_01075974;
+struct FloatSetting { float* CombatController_SetActualMoveMode(); }; extern FloatSetting DAT_00f5ec94,DAT_00f62288;
 struct Queue { void FUN_0078bd90(Actor39*); }; extern Queue DAT_0107c0a0;
 extern Actor39* DAT_0107a104; extern float DAT_01090bac;
 struct Owner {
@@ -53080,34 +53098,34 @@ unsigned unk30;
 int unk34;
 int unk38;
 int unk3c;
-void FUN_00725180(Actor39* actor); };
+void DetectionTaskData_HandleMobMessage(Actor39* actor); };
 // pdb: DetectionTaskData::HandleMobMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apMob
-void Owner::FUN_00725180(Actor39* actor) {
+void Owner::DetectionTaskData_HandleMobMessage(Actor39* actor) {
  float chance = (float)unk30 * DAT_01090bac;
  if (!(chance < 5.0f)) chance = 5.0f;
  Random* random = FUN_0044a2d0();
- unsigned roll = random->FUN_0086c4b0(-1);
+ unsigned roll = random->BSRandom_UnsignedInt(-1);
  if(actor && actor->eligible()) {
   if(actor->enabled && !actor->process->state.state()) {
-   float distance = actor->FUN_004edbf0(DAT_0107a104,0,0);
+   float distance = actor->TESObjectREFR_GetDistanceFromReference(DAT_0107a104,0,0);
    if(actor != DAT_0107a104 && !DAT_01079ca4->FUN_008257f0()) {
     if(!(actor->value() < 0.0f) || actor->mode == 3 || actor->excluded(0)) {
-      if(actor->value() < 0.0f) DAT_0107a104->FUN_0077a250(actor);
+      if(actor->value() < 0.0f) DAT_0107a104->PlayerCharacter_RemovePerceivedActor(actor);
       actor->reset();
-    } else if(DAT_01075974->FUN_00617c50(1) <= 0.0f) {
+    } else if(DAT_01075974->FaderManager_GetFaderAlpha(1) <= 0.0f) {
       actor->adjust((float)(0.0f + (chance - 0.0f) * (float)roll * (1.0 / 4294967296.0)));
       if(actor->extra->eligible(actor)) {
        bool outA=false, outB=false;
        unsigned char type=actor->type;
-       int score=DAT_0107a104->FUN_007086f0(1,actor,&outA,type,0,0,&outB);
+       int score=DAT_0107a104->Actor_GetDetectionLevelAgainstActor(1,actor,&outA,type,0,0,&outB);
        bool good=false;
        unsigned status=0;
-       if(actor->FUN_00710630(DAT_0107a104,0,&status,0) || actor->Actor_IsInCombatWithActor(DAT_0107a104) || ((status==0 || status==1) && actor->GetProcess()->GetInventory().FUN_00450a10() && actor->GetProcess()->GetInventory().FUN_006b8970()>0)) good=true;
-       if(distance < *DAT_00f5ec94.FUN_00401eb0()) DAT_0107c0a0.FUN_0078bd90(actor);
-       if((float)score >= *DAT_00f62288.FUN_00401eb0()) DAT_0107a104->FUN_0077a0e0(actor,good,0);
-       else if(!outB && !outA) DAT_0107a104->FUN_0077a250(actor);
-       else DAT_0107a104->FUN_0077a0e0(actor,good,1);
+       if(actor->Actor_GetShouldAttackActor(DAT_0107a104,0,&status,0) || actor->Actor_IsInCombatWithActor(DAT_0107a104) || ((status==0 || status==1) && actor->GetProcess()->GetInventory().FUN_00450a10() && actor->GetProcess()->GetInventory().FUN_006b8970()>0)) good=true;
+       if(distance < *DAT_00f5ec94.CombatController_SetActualMoveMode()) DAT_0107c0a0.FUN_0078bd90(actor);
+       if((float)score >= *DAT_00f62288.CombatController_SetActualMoveMode()) DAT_0107a104->PlayerCharacter_InsertPerceivedActor(actor,good,0);
+       else if(!outB && !outA) DAT_0107a104->PlayerCharacter_RemovePerceivedActor(actor);
+       else DAT_0107a104->PlayerCharacter_InsertPerceivedActor(actor,good,1);
       }
     }
    }
@@ -53450,10 +53468,10 @@ public:
 
 
     // real member calls (resolved to their addresses)
-    bool FUN_0076e0a0();                 // 0x76e0a0, on DAT_0107a104
+    bool PlayerCharacter_IsImportantConversationRunning();                 // 0x76e0a0, on DAT_0107a104
     bool FUN_006faf20();                 // 0x6faf20
-    bool FUN_006f73e0(int mode);         // 0x6f73e0
-    bool FUN_006fc850(Actor* target);    // 0x6fc850
+    bool Actor_ShouldSkipFallOutBehavior(int mode);         // 0x6f73e0
+    bool Actor_ShouldTalkTo(Actor* target);    // 0x6fc850
     void Actor_GetPackageSetAsPcurrent();                 // 0x6f5580
 
     bool FUN_00730a80(Actor* param1, Actor* param2);
@@ -53640,16 +53658,16 @@ extern double DAT_00DBE1E8;
 // pdb params: apActor, apTalkToActor
 bool Actor::FUN_00730a80(Actor* param1, Actor* param2)
 {
-    if (DAT_0107a104->FUN_0076e0a0() || *(unsigned char*)((char*)DAT_0107a104 + 0x628))
+    if (DAT_0107a104->PlayerCharacter_IsImportantConversationRunning() || *(unsigned char*)((char*)DAT_0107a104 + 0x628))
         return false;
     if (!Unk278())
         return false;
     if (!param1->FUN_006faf20() || param1->unk19C == 9)
         return false;
-    if (unk2A0 > 0.0f || param1->FUN_006f73e0(1)
+    if (unk2A0 > 0.0f || param1->Actor_ShouldSkipFallOutBehavior(1)
         || param2 == param1 || param2 == DAT_0107a104
         || !param2->FUN_006faf20() || !param2->Unk1D0()
-        || !param2->FUN_006fc850(param1))
+        || !param2->Actor_ShouldTalkTo(param1))
         return false;
     param1->Actor_GetPackageSetAsPcurrent();
     param2->Actor_GetPackageSetAsPcurrent();
@@ -53706,8 +53724,8 @@ public:
     unsigned int unk38;
     TargetContext_72edf0* context;
 
-    bool FUN_00705930(int mode, Actor_72edf0* actor, bool check, bool force, bool reserved);
-    float FUN_004edbf0(Actor_72edf0* actor, int mode, int flags);
+    bool Actor_LineOfSight(int mode, Actor_72edf0* actor, bool check, bool force, bool reserved);
+    float TESObjectREFR_GetDistanceFromReference(Actor_72edf0* actor, int mode, int flags);
     bool FUN_006f8d80();
     void Actor_SetPathfindingGoal(const Position_72edf0& position, int location, int kind, float threshold, int flags);
 };
@@ -53715,7 +53733,7 @@ public:
 class Criteria_72edf0
 {
 public:
-    int FUN_005acce0();
+    int PackageLocation_GetLocType();
 };
 
 class State_72edf0
@@ -53826,12 +53844,12 @@ public:
     unsigned int unk28;
     Criteria_72edf0* criteria;
 
-    void FUN_005a4aa0(int value);
+    void TESPackage_SetWaiting(int value);
     void FUN_005a4a30(Actor_72edf0* actor, bool enabled);
-    bool FUN_005a49a0();
-    float FUN_005a6550(Target_72edf0* target, bool force);
+    bool TESPackage_GetIsCreated();
+    float TESPackage_GetPackageRadiusActorToRefTarget(Target_72edf0* target, bool force);
     int TESPackage_GetLocationWorld(Target_72edf0* target);
-    int FUN_005a52a0(Target_72edf0* target);
+    int TESPackage_GetLocationCell(Target_72edf0* target);
     Position_72edf0 TESPackage_GetLocationCoord(Target_72edf0* target);
 };
 
@@ -54172,7 +54190,7 @@ public:
     unsigned int unk3c;
     Actor_72edf0* current;
 
-    bool FUN_0072edf0(Target_72edf0* target, int unused, bool notify);
+    bool HighProcess_ProcessFollowOneHour(Target_72edf0* target, int unused, bool notify);
 };
 
 extern Actor_72edf0* DAT_0107a104;
@@ -54181,7 +54199,7 @@ extern float DAT_00db38b8;
 
 // pdb: HighProcess::ProcessFollowOneHour | HighProcess.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apActor, afTimeDelta, abInterateIndex
-bool Controller_72edf0::FUN_0072edf0(Target_72edf0* target, int, bool notify)
+bool Controller_72edf0::HighProcess_ProcessFollowOneHour(Target_72edf0* target, int, bool notify)
 {
     State_72edf0* state = GetState();
     if (!state)
@@ -54190,7 +54208,7 @@ bool Controller_72edf0::FUN_0072edf0(Target_72edf0* target, int, bool notify)
     {
         if (DAT_0107a104->FUN_00772c00(target) || DAT_0107a104->FUN_00780df0() >= DAT_00f5e83c)
             return false;
-        state->FUN_005a4aa0(0);
+        state->TESPackage_SetWaiting(0);
     }
     if (!current)
         InitActor(target);
@@ -54213,26 +54231,26 @@ bool Controller_72edf0::FUN_0072edf0(Target_72edf0* target, int, bool notify)
     else
         goto notifyTarget;
 
-    if (!current || (state->criteria && state->criteria->FUN_005acce0() < 2 &&
+    if (!current || (state->criteria && state->criteria->PackageLocation_GetLocType() < 2 &&
                      state->CheckTarget(target, false, DAT_00db38b8, false)))
     {
         if (notify)
             NotifyTarget(target, true);
-        if (state->FUN_005a49a0())
+        if (state->TESPackage_GetIsCreated())
         {
             ResetTarget();
             ApplyTarget(target, false);
             return false;
         }
     }
-    if (state->FUN_005a49a0())
+    if (state->TESPackage_GetIsCreated())
     {
         if (State_72edf0* alternate = GetAlternateState())
         {
             unsigned int flags = alternate->flags;
             TargetContext_72edf0* context = target->context;
             if ((static_cast<unsigned char>(flags >> 9) & 1) && alternate->stateFlags.enabled && context &&
-                context->TESObjectCELL_IsActorCellOwner(target) && target->FUN_00705930(0, current, true, false, false))
+                context->TESObjectCELL_IsActorCellOwner(target) && target->Actor_LineOfSight(0, current, true, false, false))
             {
                 SelectTarget(target);
                 return false;
@@ -54240,11 +54258,11 @@ bool Controller_72edf0::FUN_0072edf0(Target_72edf0* target, int, bool notify)
         }
     }
     {
-        float threshold = state->FUN_005a6550(target, false);
-        if (current && target->FUN_004edbf0(current, 0, 0) > threshold &&
+        float threshold = state->TESPackage_GetPackageRadiusActorToRefTarget(target, false);
+        if (current && target->TESObjectREFR_GetDistanceFromReference(current, 0, 0) > threshold &&
             (current != DAT_0107a104 || !target->FUN_006f8d80()))
         {
-            target->Actor_SetPathfindingGoal(state->TESPackage_GetLocationCoord(target), state->FUN_005a52a0(target),
+            target->Actor_SetPathfindingGoal(state->TESPackage_GetLocationCoord(target), state->TESPackage_GetLocationCell(target),
                                 state->TESPackage_GetLocationWorld(target), threshold, 0);
         }
     }
@@ -54259,14 +54277,14 @@ notifyTarget:
 
 // @f3 0x00725f20
 namespace n725 {
-struct Heap72{void FUN_0086ba60(void* p);};
+struct Heap72{void MemoryManager_Deallocate(void* p);};
 extern Heap72 DAT_01090a78;
 }
 struct FUN_00725f20{
     virtual ~FUN_00725f20();
     void FUN_00725eb0();
     // pdb: DetectionTaskData::`scalar deleting destructor' | AITaskManager.obj | fnv360_0822_retail, vtable, medium
-    static void operator delete(void* p){n725::DAT_01090a78.FUN_0086ba60(p);}
+    static void operator delete(void* p){n725::DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 FUN_00725f20::~FUN_00725f20(){FUN_00725eb0();}
 
@@ -54277,7 +54295,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITIC
 
 namespace n725150 {
 struct Player {
-    void FUN_007794b0();
+    void PlayerCharacter_UpdateAutoAimActor();
 };
 extern Player* DAT_0107a104;
 extern char DAT_0107b0ec[0x1c];
@@ -54287,9 +54305,9 @@ using namespace n725150;
 
 // pdb: DetectionTaskData::HandleEndMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiThread
-void __stdcall FUN_00725150(int unused)
+void __stdcall DetectionTaskData_HandleEndMessage(int unused)
 {
-    n725150::DAT_0107a104->FUN_007794b0();
+    n725150::DAT_0107a104->PlayerCharacter_UpdateAutoAimActor();
     LeaveCriticalSection((_RTL_CRITICAL_SECTION*)DAT_0107b0ec);
     LeaveCriticalSection((_RTL_CRITICAL_SECTION*)DAT_0107b0d0);
 }
@@ -54306,17 +54324,17 @@ extern QEntry_729f30* DAT_01073eb8[];
 
 class QOwner_729f30 {
 public:
-    int FUN_006f5120(int id, float value, int extra);
-    int FUN_00729f30(int id, float value, int extra);
+    int Actor_TempModActorValue(int id, float value, int extra);
+    int Creature_TempModActorValue(int id, float value, int extra);
 };
 
 // pdb: Creature::TempModActorValue | Creature.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiWhich, afValue, apAttacker
-int QOwner_729f30::FUN_00729f30(int id, float value, int extra)
+int QOwner_729f30::Creature_TempModActorValue(int id, float value, int extra)
 {
     if (((unsigned char)(DAT_01073eb8[id]->flags44 >> 10)) & 1)
         id = 0x2d;
-    return FUN_006f5120(id, value, extra);
+    return Actor_TempModActorValue(id, value, extra);
 }
 }   // namespace f3m_00729f30
 
@@ -54329,7 +54347,7 @@ struct Base726 {
 struct FUN_00726020 : Base726 {
     virtual ~FUN_00726020();
     // pdb: MovementTaskData::`scalar deleting destructor' | AITaskManager.obj | fnv360_0822_retail, vtable, medium
-    static void operator delete(void* p) { ActorAction::DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { ActorAction::DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 FUN_00726020::~FUN_00726020() {}
@@ -54345,23 +54363,23 @@ struct Entry729 {
 extern Entry729* DAT_01073eb8[];
 
 struct Owner729e70 {
-    void FUN_006f4f30(int value, int unused);
-    void FUN_00729e70(int index, int unused);
+    void Actor_GetActorFloatValue(int value, int unused);
+    void Creature_GetActorFloatValue(int index, int unused);
 };
 
 // pdb: Creature::GetActorFloatValue | Creature.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiWhich
-void Owner729e70::FUN_00729e70(int index, int unused) {
+void Owner729e70::Creature_GetActorFloatValue(int index, int unused) {
     if (static_cast<unsigned char>(DAT_01073eb8[index]->flags >> 10) & 1)
         index = 0x2d;
-    FUN_006f4f30(index, unused);
+    Actor_GetActorFloatValue(index, unused);
 }
 }   // namespace f3m_00729e70
 
 // @f3 0x007305a0
 namespace f3m_007305a0 {
 namespace f3m_007305a0 {
-struct Heap7305a0 { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap7305a0 { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap7305a0 DAT_01090a78;
 }
 class FUN_00723fa0 {
@@ -54513,9 +54531,9 @@ public:
     int unk240;
     int unk244;
     FUN_00723fa0();
-    static void* operator new(unsigned int bytes) { return f3m_007305a0::DAT_01090a78.FUN_0086b930(bytes); }
-    static void operator delete(void* p) { f3m_007305a0::DAT_01090a78.FUN_0086ba60(p); }
-    void FUN_00723fc0(int index);
+    static void* operator new(unsigned int bytes) { return f3m_007305a0::DAT_01090a78.MemoryManager_Allocate(bytes); }
+    static void operator delete(void* p) { f3m_007305a0::DAT_01090a78.MemoryManager_Deallocate(p); }
+    void ActorValueCache_SetCachedActorValueOutOfDate(int index);
 };
 namespace f3m_007305a0 {
 struct Mgr7305a0 { int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk40; unsigned int flags; };
@@ -54535,7 +54553,7 @@ void Owner7305a0::FUN_007305a0(int a, int index, float c) {
     if (!((unsigned char)(*(unsigned int*)&DAT_01073eb8[index]->flags >> 8) & 1)) {
         if (!taskRef())
             taskRef() = new FUN_00723fa0;
-        taskRef()->FUN_00723fc0(index);
+        taskRef()->ActorValueCache_SetCachedActorValueOutOfDate(index);
     }
 }
 }
@@ -54545,18 +54563,18 @@ void Owner7305a0::FUN_007305a0(int a, int index, float c) {
 namespace f3m_00729fe0 {
 struct Item729fe0 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; unsigned flags; bool Special() const { return (flags>>10)&1; } };
 extern Item729fe0* DAT_01073eb8[];
-struct Q729 { void FUN_006fad30(unsigned index); void FUN_00729fe0(unsigned index); };
+struct Q729 { void Actor_DamageModActorValue_2(unsigned index); void Creature_DamageModActorValue(unsigned index); };
 // pdb: Creature::DamageModActorValue | Creature.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiWhich, aiValue, apAttacker
-void Q729::FUN_00729fe0(unsigned index)
+void Q729::Creature_DamageModActorValue(unsigned index)
 {
     if (DAT_01073eb8[index]->Special()) index = 0x2d;
-    FUN_006fad30(index);
+    Actor_DamageModActorValue_2(index);
 }
 }   // namespace f3m_00729fe0
 
 // @f3 0x00725e10
-// Proposed name (inferred, medium confidence): BSTStaticFreeList::BSTStaticFreeList
+// name: inferred, medium confidence: BSTStaticFreeList::BSTStaticFreeList
 namespace f3m_00725e10 {
 struct FUN_00725110 { int unk00; int unk04; int unk08; int link; FUN_00725110(); ~FUN_00725110(); };
 struct FreeList725 {
@@ -54711,12 +54729,12 @@ struct Ref : RefVtbl {
 };
 struct Node { Ref* reference; Node* next; };
 struct List { Node* reference; Node* next; void FUN_006c8220(); };
-struct Alloc { void FUN_0086ba60(void* p); };
-struct Cmp { float FUN_006e2a90(); };
+struct Alloc { void MemoryManager_Deallocate(void* p); };
+struct Cmp { float Calendar_GetHour(); };
 extern int FUN_00f5e80c;
 extern Cmp DAT_01079f68;
 extern List DAT_0107b5d8;
-struct Mgr { Node* FUN_0078fe50(void* a, void* b); void FUN_0078bd00(void* a, int b); void FUN_0078bce0(void* a, int b, int c, int d, int e); };
+struct Mgr { Node* FUN_0078fe50(void* a, void* b); void ProcessLists_RemoveReference(void* a, int b); void FUN_0078bce0(void* a, int b, int c, int d, int e); };
 struct Obj109 { void TESDataHandler_EnumReferencesCloseToPoint(int a, int b); };
 extern Obj109* DAT_0106cdcc;
 char FUN_0073cdd0(void* a);
@@ -54744,14 +54762,14 @@ void __stdcall FUN_0073ce10(Ref* a, Ref* b) {
       cur = cur->next;
       if (ref && ref->FUN_007650b0()) {
         destBase = ref->unk60;
-        *(float*)((char*)destBase + 0x20) = DAT_01079f68.FUN_006e2a90() - 1.0f;
-        ((Mgr*)DAT_0107c0a0)->FUN_0078bd00(ref, ref->FUN_007650b0());
+        *(float*)((char*)destBase + 0x20) = DAT_01079f68.Calendar_GetHour() - 1.0f;
+        ((Mgr*)DAT_0107c0a0)->ProcessLists_RemoveReference(ref, ref->FUN_007650b0());
         ((Mgr*)DAT_0107c0a0)->FUN_0078bce0(ref, ref->FUN_007650b0(), 0, 0, 0);
       }
     }
     ((List*)saved)->FUN_006c8220();
     ((List*)saved)->FUN_006c8220();
-    ((Alloc*)&DAT_01090a78)->FUN_0086ba60(saved);
+    ((Alloc*)&DAT_01090a78)->MemoryManager_Deallocate(saved);
   }
   DAT_0107b5d8.FUN_006c8220();
 }
@@ -54784,8 +54802,8 @@ struct ProcessList1578
     ProcessList1578() : item(0), next(0) {}
     ~ProcessList1578() { FUN_004d2c90(); }
     void FUN_004d2c90();
-    static void* operator new(size_t size) { return ActorAction::DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* memory) { ActorAction::DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new(size_t size) { return ActorAction::DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* memory) { ActorAction::DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
 
 class BSSoundHandle
@@ -55276,6 +55294,7 @@ HighProcess::HighProcess()
 }   // namespace f3m_0073a860
 
 // @f3 0x0072ab60
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0072ab60 {
 namespace ActorCullerFast
 {
@@ -55357,6 +55376,7 @@ ActorCullerFast::HighActorCuller::~HighActorCuller()
 }   // namespace f3m_0072ab60
 
 // @f3 0x00725a00
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00725a00 {
 
 struct Rec_725a00 { int a; unsigned int b; int c; void SetItem(int value) { a=1; c=value; } };
@@ -55370,7 +55390,7 @@ struct Sub10_725a00 { int unk00, unk04, unk08; };
 struct SlotBase_725a00 {
     virtual void vr00();
     char unk04; int unk08; char flag; Sub10_725a00 sub10; Link_725a00 link;
-    void FUN_00724da0(int v);
+    void MobileObjectTaskletData_RunToCompletion(int v);
 };
 struct Slot0_725a00 : SlotBase_725a00 { float unk38; int unk3c; };
 struct Slot1_725a00 : SlotBase_725a00 {};
@@ -55382,7 +55402,7 @@ struct Owner_725a00 {
     Slot0_725a00 primary; Slot1_725a00 slot1; Slot2_725a00 slot2;
     Slot3_725a00 slot3; Slot4_725a00 slot4; Slot5_725a00 secondary;
     Pool_725a00 pool; unsigned char queued;
-    void FUN_00725a00();
+    void AITaskManager_StartTasksDuringRendering();
 };
 extern int DAT_0106cd30;
 extern unsigned char DAT_0107b150;
@@ -55414,7 +55434,7 @@ extern Sync_725a00* DAT_0107b110;
 
 
 // pdb: AITaskManager::StartTasksDuringRendering | AITaskManager.obj | fnv360_0822_retail, call_gap, low
-void Owner_725a00::FUN_00725a00()
+void Owner_725a00::AITaskManager_StartTasksDuringRendering()
 {
     if (DAT_0106cd30 != 1)
         return;
@@ -55477,9 +55497,9 @@ void Owner_725a00::FUN_00725a00()
         return;
     }
     if (DAT_0107b150)
-        primary.FUN_00724da0(0);
+        primary.MobileObjectTaskletData_RunToCompletion(0);
     if (DAT_0107b074)
-        secondary.FUN_00724da0(0);
+        secondary.MobileObjectTaskletData_RunToCompletion(0);
 }
 
 
@@ -55496,13 +55516,13 @@ void Signal_725a00::Signal() { ReleaseSemaphore(semaphore, 1, 0); InterlockedInc
 // @f3 0x007212f0
 namespace f3m_007212f0 {
 namespace Consume721 { struct Object; struct ObjTable{void* unk000; void* unk004; void* unk008; void* unk00c; void* unk010; void* unk014; void* unk018; void* unk01c; void* unk020; void* unk024; void* unk028; void* unk02c; void* unk030; void* unk034; void* unk038; void* unk03c; void* unk040; void* unk044; void* unk048; void* unk04c; void* unk050; void* unk054; void* unk058; void* unk05c; void* unk060; void* unk064; void* unk068; void* unk06c; void* unk070; void* unk074; void* unk078; void* unk07c; void* unk080; void* unk084; void* unk088; void* unk08c; void* unk090;bool (__thiscall* blocked)(Object*);void* unk098; void* unk09c; void* unk0a0; void* unk0a4; void* unk0a8; void* unk0ac; void* unk0b0; void* unk0b4; void* unk0b8; void* unk0bc; void* unk0c0; void* unk0c4; void* unk0c8; void* unk0cc; void* unk0d0; void* unk0d4; void* unk0d8; void* unk0dc; void* unk0e0; void* unk0e4; void* unk0e8;bool (__thiscall* effect)(Object*);}; struct Object{ObjTable* table;int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c;int effectData;};
-struct Caster;struct CastTable{void* unk000; void* unk004; void* unk008; void* unk00c; void* unk010; void* unk014; void* unk018; void* unk01c; void* unk020; void* unk024; void* unk028; void* unk02c; void* unk030; void* unk034; void* unk038; void* unk03c;void (__thiscall* apply)(Caster*,void*);};struct Caster{CastTable* table;void FUN_006aff40(int);};
+struct Caster;struct CastTable{void* unk000; void* unk004; void* unk008; void* unk00c; void* unk010; void* unk014; void* unk018; void* unk01c; void* unk020; void* unk024; void* unk028; void* unk02c; void* unk030; void* unk034; void* unk038; void* unk03c;void (__thiscall* apply)(Caster*,void*);};struct Caster{CastTable* table;void MagicCaster_ReleaseCast(int);};
 struct Owner;struct OwnerTable{void* unk000; void* unk004; void* unk008; void* unk00c; void* unk010; void* unk014; void* unk018; void* unk01c; void* unk020; void* unk024; void* unk028; void* unk02c; void* unk030; void* unk034; void* unk038; void* unk03c; void* unk040; void* unk044; void* unk048; void* unk04c; void* unk050; void* unk054; void* unk058; void* unk05c; void* unk060; void* unk064; void* unk068; void* unk06c; void* unk070; void* unk074; void* unk078; void* unk07c; void* unk080; void* unk084; void* unk088; void* unk08c; void* unk090; void* unk094; void* unk098; void* unk09c; void* unk0a0; void* unk0a4; void* unk0a8; void* unk0ac; void* unk0b0; void* unk0b4; void* unk0b8; void* unk0bc; void* unk0c0; void* unk0c4; void* unk0c8; void* unk0cc; void* unk0d0; void* unk0d4; void* unk0d8; void* unk0dc; void* unk0e0; void* unk0e4; void* unk0e8; void* unk0ec; void* unk0f0; void* unk0f4; void* unk0f8; void* unk0fc; void* unk100; void* unk104; void* unk108; void* unk10c; void* unk110; void* unk114; void* unk118; void* unk11c; void* unk120; void* unk124; void* unk128; void* unk12c; void* unk130; void* unk134; void* unk138; void* unk13c; void* unk140; void* unk144; void* unk148; void* unk14c; void* unk150; void* unk154; void* unk158; void* unk15c; void* unk160; void* unk164; void* unk168; void* unk16c; void* unk170; void* unk174; void* unk178;void (__thiscall* remove)(Owner*,Object*,int,int,int,int,int,int,int,int,int);};
-struct Manager{bool FUN_008257f0();};extern Manager* DAT_01079ca4;extern Owner* DAT_0107a104;extern int FUN_00f65460;extern float FUN_00dbcbd0;extern char DAT_00dc0c38[];extern void __cdecl FUN_0061b850(int,int,const char*,int,float);extern void __cdecl Script_SetActionFlag(void*,void*,int);
-struct Owner{OwnerTable* table;int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c;Caster caster;bool FUN_00777d40(void*);void FUN_007212f0(Object*,int,bool);};
+struct Manager{bool FUN_008257f0();};extern Manager* DAT_01079ca4;extern Owner* DAT_0107a104;extern int FUN_00f65460;extern float FUN_00dbcbd0;extern char DAT_00dc0c38[];extern void __cdecl Interface_ShowMessage(int,int,const char*,int,float);extern void __cdecl Script_SetActionFlag(void*,void*,int);
+struct Owner{OwnerTable* table;int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c;Caster caster;bool FUN_00777d40(void*);void Actor_Eat(Object*,int,bool);};
 // pdb: Actor::Eat | Actor_Magic.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: apfood, pextra, abNow
-void Owner::FUN_007212f0(Object* object,int count,bool special){if(!object)return;if(object->table->blocked(object)){if(this==DAT_0107a104)FUN_0061b850(FUN_00f65460,0,DAT_00dc0c38,0,FUN_00dbcbd0);return;}if(!DAT_01079ca4->FUN_008257f0()){Script_SetActionFlag(this,(void*)count,2);Script_SetActionFlag(object,&unk040,2);}void* effect=0;if(object->table->effect(object))effect=&object->effectData;if(this==DAT_0107a104 && !special){if(!DAT_0107a104->FUN_00777d40(effect))return;}else{caster.table->apply(&caster,effect);caster.FUN_006aff40(0);if(this==DAT_0107a104)return;}table->remove(this,object,count,1,0,0,0,0,0,1,0);}
+void Owner::Actor_Eat(Object* object,int count,bool special){if(!object)return;if(object->table->blocked(object)){if(this==DAT_0107a104)Interface_ShowMessage(FUN_00f65460,0,DAT_00dc0c38,0,FUN_00dbcbd0);return;}if(!DAT_01079ca4->FUN_008257f0()){Script_SetActionFlag(this,(void*)count,2);Script_SetActionFlag(object,&unk040,2);}void* effect=0;if(object->table->effect(object))effect=&object->effectData;if(this==DAT_0107a104 && !special){if(!DAT_0107a104->FUN_00777d40(effect))return;}else{caster.table->apply(&caster,effect);caster.MagicCaster_ReleaseCast(0);if(this==DAT_0107a104)return;}table->remove(this,object,count,1,0,0,0,0,0,1,0);}
 }
 }   // namespace f3m_007212f0
 
@@ -55514,14 +55534,14 @@ class TESBoundObject { public: virtual ~TESBoundObject(); };
 class TESObjectARMO : public TESBoundObject {};
 class TESObjectCLOT : public TESBoundObject {};
 namespace N7288C0 {
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct Request {
  int unknown00,unknown04;TESBoundObject* object;
  float FUN_0047d120();void FUN_0047fd30();
  ~Request(){FUN_0047fd30();}
- static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}
+ static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}
 };
-struct List {Request* FUN_00483eb0(int,int);};
+struct List {Request* InventoryChanges_GetWornItem(int,int);};
 struct Collection {List* FUN_0040ab00();};
 struct Owner {
  int unknown00;
@@ -55540,16 +55560,16 @@ struct Owner {
  int unknown34;
  int unknown38;
  int unknown3c;
- Collection collection;float FUN_007288c0();
+ Collection collection;float Character_GetClothingValue();
 };
 }
 // pdb: Character::GetClothingValue | Character.obj | fnv360_0822_retail, call_seq, medium
-float N7288C0::Owner::FUN_007288c0(){
+float N7288C0::Owner::Character_GetClothingValue(){
  float result=0;
  List* list=collection.FUN_0040ab00();
  if(list){
   for(int i=0;i<20;++i){
-   Request* request=list->FUN_00483eb0(i,0);
+   Request* request=list->InventoryChanges_GetWornItem(i,0);
    if(request){
     TESObjectARMO* armor=dynamic_cast<TESObjectARMO*>(request->object);
     TESBoundObject* secondObject=request->object;
@@ -55643,9 +55663,9 @@ struct Base7234 { BaseTable7234* table;
     int unk78;
     Predicate7234 predicate;
 };
-struct List7234 { bool MagicTarget_IsSpellTarget(Part7234*,bool); void FUN_006b76e0(Part7234*,int,int); };
-struct Deferred7234 { void FUN_00421610(void**); };
-struct Heap7234 { void FUN_0086ba60(void*); };
+struct List7234 { bool MagicTarget_IsSpellTarget(Part7234*,bool); void MagicTarget_Dispel_5(Part7234*,int,int); };
+struct Deferred7234 { void BSSimpleList_Remove(void**); };
+struct Heap7234 { void MemoryManager_Deallocate(void*); };
 namespace G7234 { extern Heap7234 DAT_01090a78; }
 struct Owner7234 {
     int unk00;
@@ -55708,11 +55728,11 @@ struct Owner7234 {
     int unke4;
     Deferred7234 deferred;
     void* FUN_00722c80(void*);
-    bool FUN_00723400(void*);
+    bool Actor_RemoveSpell(void*);
 };
 // pdb: Actor::RemoveSpell | Actor_Magic.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apSpellIn
-bool Owner7234::FUN_00723400(void* argument) {
+bool Owner7234::Actor_RemoveSpell(void* argument) {
     Item7234* item=(Item7234*)argument;
     bool changed=false;
     Base7234* first=base;
@@ -55725,12 +55745,12 @@ bool Owner7234::FUN_00723400(void* argument) {
     int type=part->Type();
     if(type==1 || type==4 || type==10) {
         List7234* target=&list;
-        if(target->MagicTarget_IsSpellTarget(part,true)) { target->FUN_006b76e0(part,0,0); changed=true; }
+        if(target->MagicTarget_IsSpellTarget(part,true)) { target->MagicTarget_Dispel_5(part,0,0); changed=true; }
     }
     if(part->Type()==2 && FUN_00722c80(item)) {
         void* old=FUN_00722c80(item);
         argument=old;
-        if(old) { deferred.FUN_00421610(&argument); G7234::DAT_01090a78.FUN_0086ba60(old); }
+        if(old) { deferred.BSSimpleList_Remove(&argument); G7234::DAT_01090a78.MemoryManager_Deallocate(old); }
         return true;
     }
     return changed;
@@ -55763,10 +55783,11 @@ unsigned flags;bool NeedsRemap(){return (flags>>10)&1;}};extern Entry* DAT_01073
 }   // namespace f3m_0072a080
 
 // @f3 0x00724fb0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00724fb0 {
 namespace Join724f {extern unsigned long (__stdcall* const DAT_00d9b08c)(void*,unsigned long);extern long (__stdcall* const DAT_00d9b064)(long*);struct WaitState{long refs;void* handle;void Join(){DAT_00d9b08c(handle,0xffffffffu);DAT_00d9b064(&refs);}};struct Worker{int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38;WaitState waiter;};extern Worker* DAT_0107b110;}
 // pdb: AITaskManager::WaitForTasksDuringRendering | AITaskManager.obj | fnv360_0822_retail, call_gap_sim, low
-void __fastcall FUN_00724fb0(f3m_00726570::FUN_00726570* owner,void*){if(owner->unk10180){Join724f::DAT_0107b110->waiter.Join();owner->unk10180=0;}}
+void __fastcall AITaskManager_WaitForTasksDuringRendering(f3m_00726570::FUN_00726570* owner,void*){if(owner->unk10180){Join724f::DAT_0107b110->waiter.Join();owner->unk10180=0;}}
 }   // namespace f3m_00724fb0
 
 // @f3 0x0073a4d0
@@ -55798,12 +55819,12 @@ FUN_0073a4d0::~FUN_0073a4d0() {
 
 // @f3 0x007313b0
 namespace f3m_007313b0 {
-namespace workerB7313b0 {struct Lookup{int FUN_0040ad00(int,int);};struct Hub{int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;Lookup lookup;};struct Sink{void Script_Run(Hub*,int);};
+namespace workerB7313b0 {struct Lookup{int ExtraDataList_GetScriptLocals(int,int);};struct Hub{int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;Lookup lookup;};struct Sink{void Script_Run(Hub*,int);};
 struct Target{int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;unsigned flags;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;void* first;Sink* sink;void* last;bool Flag(){return (flags>>2)&1;}};
-struct Owner{virtual void slot000();virtual void slot004();virtual void slot008();virtual void slot00c();virtual void slot010();virtual void slot014();virtual void slot018();virtual void slot01c();virtual void slot020();virtual void slot024();virtual void slot028();virtual void slot02c();virtual void slot030();virtual void slot034();virtual void slot038();virtual void slot03c();virtual void slot040();virtual void Apply(Hub*,void*,int,int,int,int);virtual void slot048();virtual void slot04c();virtual void slot050();virtual void slot054();virtual void slot058();virtual void slot05c();virtual void slot060();virtual void slot064();virtual void slot068();virtual void slot06c();virtual void slot070();virtual void slot074();virtual void slot078();virtual void slot07c();virtual void slot080();virtual void slot084();virtual void slot088();virtual void slot08c();virtual void slot090();virtual void slot094();virtual void slot098();virtual void slot09c();virtual void slot0a0();virtual void slot0a4();virtual void slot0a8();virtual void slot0ac();virtual void slot0b0();virtual void slot0b4();virtual void slot0b8();virtual void slot0bc();virtual void slot0c0();virtual void slot0c4();virtual void slot0c8();virtual void slot0cc();virtual void slot0d0();virtual void slot0d4();virtual void slot0d8();virtual void slot0dc();virtual void slot0e0();virtual void slot0e4();virtual void slot0e8();virtual void slot0ec();virtual void slot0f0();virtual void slot0f4();virtual void slot0f8();virtual void slot0fc();virtual void slot100();virtual void slot104();virtual void slot108();virtual void slot10c();virtual void slot110();virtual void slot114();virtual void slot118();virtual void slot11c();virtual void slot120();virtual void slot124();virtual void slot128();virtual void slot12c();virtual void slot130();virtual void slot134();virtual void slot138();virtual void slot13c();virtual void slot140();virtual void slot144();virtual void slot148();virtual void slot14c();virtual void slot150();virtual void slot154();virtual void slot158();virtual void slot15c();virtual void slot160();virtual void slot164();virtual void slot168();virtual void slot16c();virtual void slot170();virtual void slot174();virtual void slot178();virtual void slot17c();virtual void slot180();virtual void slot184();virtual void slot188();virtual void slot18c();virtual void slot190();virtual void slot194();virtual void slot198();virtual void slot19c();virtual void slot1a0();virtual void slot1a4();virtual void slot1a8();virtual void slot1ac();virtual void slot1b0();virtual void slot1b4();virtual void slot1b8();virtual void slot1bc();virtual void slot1c0();virtual void slot1c4();virtual void slot1c8();virtual void slot1cc();virtual void slot1d0();virtual void slot1d4();virtual void slot1d8();virtual void slot1dc();virtual void slot1e0();virtual void slot1e4();virtual void slot1e8();virtual void slot1ec();virtual void slot1f0();virtual void slot1f4();virtual void slot1f8();virtual void slot1fc();virtual void slot200();virtual void slot204();virtual void slot208();virtual void slot20c();virtual void slot210();virtual void slot214();virtual void slot218();virtual void slot21c();virtual void slot220();virtual void slot224();virtual void slot228();virtual void slot22c();virtual void slot230();virtual void slot234();virtual void slot238();virtual void slot23c();virtual void slot240();virtual void slot244();virtual void slot248();virtual void slot24c();virtual void slot250();virtual void slot254();virtual void slot258();virtual void slot25c();virtual void slot260();virtual void slot264();virtual void slot268();virtual void slot26c();virtual void slot270();virtual void slot274();virtual void slot278();virtual void slot27c();virtual void slot280();virtual void slot284();virtual void slot288();virtual void slot28c();virtual void slot290();virtual void slot294();virtual void slot298();virtual void slot29c();virtual void Last(Hub*,void*,int,int,int,int);virtual void slot2a4();virtual void slot2a8();virtual void slot2ac();virtual void slot2b0();virtual void slot2b4();virtual void slot2b8();virtual void slot2bc();virtual void slot2c0();virtual void slot2c4();virtual void slot2c8();virtual void slot2cc();virtual void slot2d0();virtual void slot2d4();virtual void slot2d8();virtual void slot2dc();virtual void slot2e0();virtual void slot2e4();virtual void slot2e8();virtual void slot2ec();virtual void slot2f0();virtual void slot2f4();virtual void slot2f8();virtual void slot2fc();virtual void slot300();virtual void slot304();virtual void slot308();virtual void slot30c();virtual void slot310();virtual void slot314();virtual void slot318();virtual void slot31c();virtual void slot320();virtual void slot324();virtual void slot328();virtual void slot32c();virtual void slot330();virtual void slot334();virtual void slot338();virtual void slot33c();virtual void slot340();virtual void slot344();virtual void slot348();virtual void slot34c();virtual void slot350();virtual void slot354();virtual void slot358();virtual void slot35c();virtual void slot360();virtual void slot364();virtual void slot368();virtual void slot36c();virtual void slot370();virtual void slot374();virtual void slot378();virtual void slot37c();virtual void slot380();virtual void slot384();virtual void slot388();virtual void slot38c();virtual void slot390();virtual void slot394();virtual void slot398();virtual void slot39c();virtual void slot3a0();virtual void slot3a4();virtual void slot3a8();virtual void slot3ac();virtual void slot3b0();virtual void slot3b4();virtual void slot3b8();virtual void slot3bc();virtual void slot3c0();virtual void slot3c4();virtual void slot3c8();virtual void slot3cc();virtual void slot3d0();virtual void slot3d4();virtual void slot3d8();virtual void slot3dc();virtual void slot3e0();virtual void slot3e4();virtual void slot3e8();virtual void slot3ec();virtual void slot3f0();virtual void slot3f4();virtual void slot3f8();virtual void slot3fc();virtual void slot400();virtual void slot404();virtual void slot408();virtual void slot40c();virtual void slot410();virtual void slot414();virtual void slot418();virtual void slot41c();virtual void slot420();virtual void slot424();virtual void slot428();virtual void slot42c();virtual void slot430();virtual void slot434();virtual void slot438();virtual void slot43c();virtual void slot440();virtual void slot444();virtual void slot448();virtual void slot44c();virtual void slot450();virtual void slot454();virtual void slot458();virtual void slot45c();virtual void slot460();virtual void slot464();virtual void slot468();virtual void slot46c();virtual void slot470();virtual void slot474();virtual void slot478();virtual void slot47c();virtual void slot480();virtual void slot484();virtual void slot488();virtual void slot48c();virtual void slot490();virtual void slot494();virtual void slot498();virtual void slot49c();virtual void slot4a0();virtual void slot4a4();virtual void slot4a8();virtual void slot4ac();virtual void slot4b0();virtual void slot4b4();virtual void slot4b8();virtual void slot4bc();virtual void slot4c0();virtual void slot4c4();virtual void slot4c8();virtual void slot4cc();virtual void slot4d0();virtual void slot4d4();virtual void slot4d8();virtual void slot4dc();virtual void slot4e0();virtual void slot4e4();virtual void slot4e8();virtual void slot4ec();virtual void slot4f0();virtual void slot4f4();virtual void slot4f8();virtual void slot4fc();virtual void slot500();virtual void slot504();virtual void slot508();virtual void slot50c();virtual void slot510();virtual void slot514();virtual void slot518();virtual void slot51c();virtual void slot520();virtual void slot524();virtual void slot528();virtual void slot52c();virtual void slot530();virtual void slot534();virtual void slot538();virtual void slot53c();virtual void slot540();virtual void slot544();virtual void slot548();virtual void slot54c();virtual void slot550();virtual void slot554();virtual void slot558();virtual void slot55c();virtual void slot560();virtual void slot564();virtual void slot568();virtual void slot56c();virtual void slot570();virtual void slot574();virtual void slot578();virtual void slot57c();virtual void slot580();virtual void slot584();virtual void Enable(int);void FUN_007313b0(Hub*,Target*);};
+struct Owner{virtual void slot000();virtual void slot004();virtual void slot008();virtual void slot00c();virtual void slot010();virtual void slot014();virtual void slot018();virtual void slot01c();virtual void slot020();virtual void slot024();virtual void slot028();virtual void slot02c();virtual void slot030();virtual void slot034();virtual void slot038();virtual void slot03c();virtual void slot040();virtual void Apply(Hub*,void*,int,int,int,int);virtual void slot048();virtual void slot04c();virtual void slot050();virtual void slot054();virtual void slot058();virtual void slot05c();virtual void slot060();virtual void slot064();virtual void slot068();virtual void slot06c();virtual void slot070();virtual void slot074();virtual void slot078();virtual void slot07c();virtual void slot080();virtual void slot084();virtual void slot088();virtual void slot08c();virtual void slot090();virtual void slot094();virtual void slot098();virtual void slot09c();virtual void slot0a0();virtual void slot0a4();virtual void slot0a8();virtual void slot0ac();virtual void slot0b0();virtual void slot0b4();virtual void slot0b8();virtual void slot0bc();virtual void slot0c0();virtual void slot0c4();virtual void slot0c8();virtual void slot0cc();virtual void slot0d0();virtual void slot0d4();virtual void slot0d8();virtual void slot0dc();virtual void slot0e0();virtual void slot0e4();virtual void slot0e8();virtual void slot0ec();virtual void slot0f0();virtual void slot0f4();virtual void slot0f8();virtual void slot0fc();virtual void slot100();virtual void slot104();virtual void slot108();virtual void slot10c();virtual void slot110();virtual void slot114();virtual void slot118();virtual void slot11c();virtual void slot120();virtual void slot124();virtual void slot128();virtual void slot12c();virtual void slot130();virtual void slot134();virtual void slot138();virtual void slot13c();virtual void slot140();virtual void slot144();virtual void slot148();virtual void slot14c();virtual void slot150();virtual void slot154();virtual void slot158();virtual void slot15c();virtual void slot160();virtual void slot164();virtual void slot168();virtual void slot16c();virtual void slot170();virtual void slot174();virtual void slot178();virtual void slot17c();virtual void slot180();virtual void slot184();virtual void slot188();virtual void slot18c();virtual void slot190();virtual void slot194();virtual void slot198();virtual void slot19c();virtual void slot1a0();virtual void slot1a4();virtual void slot1a8();virtual void slot1ac();virtual void slot1b0();virtual void slot1b4();virtual void slot1b8();virtual void slot1bc();virtual void slot1c0();virtual void slot1c4();virtual void slot1c8();virtual void slot1cc();virtual void slot1d0();virtual void slot1d4();virtual void slot1d8();virtual void slot1dc();virtual void slot1e0();virtual void slot1e4();virtual void slot1e8();virtual void slot1ec();virtual void slot1f0();virtual void slot1f4();virtual void slot1f8();virtual void slot1fc();virtual void slot200();virtual void slot204();virtual void slot208();virtual void slot20c();virtual void slot210();virtual void slot214();virtual void slot218();virtual void slot21c();virtual void slot220();virtual void slot224();virtual void slot228();virtual void slot22c();virtual void slot230();virtual void slot234();virtual void slot238();virtual void slot23c();virtual void slot240();virtual void slot244();virtual void slot248();virtual void slot24c();virtual void slot250();virtual void slot254();virtual void slot258();virtual void slot25c();virtual void slot260();virtual void slot264();virtual void slot268();virtual void slot26c();virtual void slot270();virtual void slot274();virtual void slot278();virtual void slot27c();virtual void slot280();virtual void slot284();virtual void slot288();virtual void slot28c();virtual void slot290();virtual void slot294();virtual void slot298();virtual void slot29c();virtual void Last(Hub*,void*,int,int,int,int);virtual void slot2a4();virtual void slot2a8();virtual void slot2ac();virtual void slot2b0();virtual void slot2b4();virtual void slot2b8();virtual void slot2bc();virtual void slot2c0();virtual void slot2c4();virtual void slot2c8();virtual void slot2cc();virtual void slot2d0();virtual void slot2d4();virtual void slot2d8();virtual void slot2dc();virtual void slot2e0();virtual void slot2e4();virtual void slot2e8();virtual void slot2ec();virtual void slot2f0();virtual void slot2f4();virtual void slot2f8();virtual void slot2fc();virtual void slot300();virtual void slot304();virtual void slot308();virtual void slot30c();virtual void slot310();virtual void slot314();virtual void slot318();virtual void slot31c();virtual void slot320();virtual void slot324();virtual void slot328();virtual void slot32c();virtual void slot330();virtual void slot334();virtual void slot338();virtual void slot33c();virtual void slot340();virtual void slot344();virtual void slot348();virtual void slot34c();virtual void slot350();virtual void slot354();virtual void slot358();virtual void slot35c();virtual void slot360();virtual void slot364();virtual void slot368();virtual void slot36c();virtual void slot370();virtual void slot374();virtual void slot378();virtual void slot37c();virtual void slot380();virtual void slot384();virtual void slot388();virtual void slot38c();virtual void slot390();virtual void slot394();virtual void slot398();virtual void slot39c();virtual void slot3a0();virtual void slot3a4();virtual void slot3a8();virtual void slot3ac();virtual void slot3b0();virtual void slot3b4();virtual void slot3b8();virtual void slot3bc();virtual void slot3c0();virtual void slot3c4();virtual void slot3c8();virtual void slot3cc();virtual void slot3d0();virtual void slot3d4();virtual void slot3d8();virtual void slot3dc();virtual void slot3e0();virtual void slot3e4();virtual void slot3e8();virtual void slot3ec();virtual void slot3f0();virtual void slot3f4();virtual void slot3f8();virtual void slot3fc();virtual void slot400();virtual void slot404();virtual void slot408();virtual void slot40c();virtual void slot410();virtual void slot414();virtual void slot418();virtual void slot41c();virtual void slot420();virtual void slot424();virtual void slot428();virtual void slot42c();virtual void slot430();virtual void slot434();virtual void slot438();virtual void slot43c();virtual void slot440();virtual void slot444();virtual void slot448();virtual void slot44c();virtual void slot450();virtual void slot454();virtual void slot458();virtual void slot45c();virtual void slot460();virtual void slot464();virtual void slot468();virtual void slot46c();virtual void slot470();virtual void slot474();virtual void slot478();virtual void slot47c();virtual void slot480();virtual void slot484();virtual void slot488();virtual void slot48c();virtual void slot490();virtual void slot494();virtual void slot498();virtual void slot49c();virtual void slot4a0();virtual void slot4a4();virtual void slot4a8();virtual void slot4ac();virtual void slot4b0();virtual void slot4b4();virtual void slot4b8();virtual void slot4bc();virtual void slot4c0();virtual void slot4c4();virtual void slot4c8();virtual void slot4cc();virtual void slot4d0();virtual void slot4d4();virtual void slot4d8();virtual void slot4dc();virtual void slot4e0();virtual void slot4e4();virtual void slot4e8();virtual void slot4ec();virtual void slot4f0();virtual void slot4f4();virtual void slot4f8();virtual void slot4fc();virtual void slot500();virtual void slot504();virtual void slot508();virtual void slot50c();virtual void slot510();virtual void slot514();virtual void slot518();virtual void slot51c();virtual void slot520();virtual void slot524();virtual void slot528();virtual void slot52c();virtual void slot530();virtual void slot534();virtual void slot538();virtual void slot53c();virtual void slot540();virtual void slot544();virtual void slot548();virtual void slot54c();virtual void slot550();virtual void slot554();virtual void slot558();virtual void slot55c();virtual void slot560();virtual void slot564();virtual void slot568();virtual void slot56c();virtual void slot570();virtual void slot574();virtual void slot578();virtual void slot57c();virtual void slot580();virtual void slot584();virtual void Enable(int);void HighProcess_PackageDone(Hub*,Target*);};
 // pdb: HighProcess::PackageDone | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, apPack
-void Owner::FUN_007313b0(Hub* hub,Target* target){if(target){Sink* sink=target->sink;if(sink)sink->Script_Run(hub,hub->lookup.FUN_0040ad00(0,1));if(target->first){Apply(hub,target->first,2,1,0,1);if(target->Flag())Enable(1);}void* last=target->last;if(last)Last(hub,last,0,0,1,1);}}
+void Owner::HighProcess_PackageDone(Hub* hub,Target* target){if(target){Sink* sink=target->sink;if(sink)sink->Script_Run(hub,hub->lookup.ExtraDataList_GetScriptLocals(0,1));if(target->first){Apply(hub,target->first,2,1,0,1);if(target->Flag())Enable(1);}void* last=target->last;if(last)Last(hub,last,0,0,1,1);}}
 }
 }   // namespace f3m_007313b0
 
@@ -55903,7 +55924,7 @@ return (actor->FUN_006f58b0()&0x200) ? (x<y ?0x101:0x201) : (x>z ?0x201:0x101);}
 // @f3 0x0072a300
 namespace f3m_0072a300 {
 // pdb: CharacterProgression::RewardExperience | FalloutCharacterProgression.obj | fnv360_0822_retail, ustr_rel + bridge(ustr_rel|ustr_rel), high
-namespace Batch6Increment{union Amount{int integer;float rounded;};struct Stat{void**methods;};struct Actor{void**methods;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;int unk8c;int unk90;int unk94;int unk98;Stat stat;unsigned short Actor_GetLevel();};extern Actor*DAT_0107a104;extern int DAT_00f62304;extern const char DAT_00e03788[];void __cdecl FUN_00543420(int,Actor*,float*);double __cdecl FUN_00c03f30(double);int __cdecl FUN_005850f0(int);struct Context{void BSAudio_Precache(const char*,int);};extern Context*DAT_011790c8;typedef int(__thiscall*Get)(Stat*,int);typedef void(__thiscall*Add)(Actor*,int,int,int);void __stdcall CharacterProgression_RewardExperience(int amount){float rounded;float adjustment;if(DAT_0107a104->Actor_GetLevel()<DAT_00f62304){adjustment=(float)amount;FUN_00543420(9,DAT_0107a104,&adjustment);DAT_011790c8->BSAudio_Precache(DAT_00e03788,289);rounded=(float)FUN_00c03f30(adjustment);int delta=(int)rounded;Stat*stats=&DAT_0107a104->stat;int sum=((Get)stats->methods[2])(stats,24)+delta;int maximum=FUN_005850f0(DAT_00f62304);if(sum>maximum)delta+=maximum-sum;Actor*actor=DAT_0107a104;((Add)actor->methods[233])(actor,24,delta,0);}}}
+namespace Batch6Increment{union Amount{int integer;float rounded;};struct Stat{void**methods;};struct Actor{void**methods;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;int unk8c;int unk90;int unk94;int unk98;Stat stat;unsigned short Actor_GetLevel();};extern Actor*DAT_0107a104;extern int DAT_00f62304;extern const char DAT_00e03788[];void __cdecl BGSEntryPoint_HandleEntryPoint(int,Actor*,float*);double __cdecl FUN_00c03f30(double);int __cdecl GamePlayFormulas_GetRequiredExperiencePoints(int);struct Context{void BSAudio_Precache(const char*,int);};extern Context*DAT_011790c8;typedef int(__thiscall*Get)(Stat*,int);typedef void(__thiscall*Add)(Actor*,int,int,int);void __stdcall CharacterProgression_RewardExperience(int amount){float rounded;float adjustment;if(DAT_0107a104->Actor_GetLevel()<DAT_00f62304){adjustment=(float)amount;BGSEntryPoint_HandleEntryPoint(9,DAT_0107a104,&adjustment);DAT_011790c8->BSAudio_Precache(DAT_00e03788,289);rounded=(float)FUN_00c03f30(adjustment);int delta=(int)rounded;Stat*stats=&DAT_0107a104->stat;int sum=((Get)stats->methods[2])(stats,24)+delta;int maximum=GamePlayFormulas_GetRequiredExperiencePoints(DAT_00f62304);if(sum>maximum)delta+=maximum-sum;Actor*actor=DAT_0107a104;((Add)actor->methods[233])(actor,24,delta,0);}}}
 }   // namespace f3m_0072a300
 
 // @f3 0x007216c0
@@ -55943,11 +55964,11 @@ int unk74;
 int unk78;
 int unk7c;
 };
-struct C721Caster {virtual ~C721Caster();virtual void slot04();virtual void slot08();virtual void slot0c();virtual void FUN_007216c0(int,int,int);int unk04;int unk08;};
-struct C721Actor:C721Mobile,C721Caster {void FUN_007216c0(int,int,int);};
+struct C721Caster {virtual ~C721Caster();virtual void slot04();virtual void slot08();virtual void slot0c();virtual void Actor_TransferDisease(int,int,int);int unk04;int unk08;};
+struct C721Actor:C721Mobile,C721Caster {void Actor_TransferDisease(int,int,int);};
 // pdb: Actor::TransferDisease | Actor_Magic.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSpell, apDesiredTarget, abLoadCast
-void C721Actor::FUN_007216c0(int a,int b,int c) {if(handler)handler->Dispatch(this,a,b,c);}
+void C721Actor::Actor_TransferDisease(int a,int b,int c) {if(handler)handler->Dispatch(this,a,b,c);}
 }   // namespace f3m_007216c0
 
 // @f3 0x00722f90
@@ -55959,8 +55980,8 @@ struct Entry { int unk00; int unk04; int unk08; void* unk0C; };
 struct GlobalMap { int unk00; };
 extern GlobalMap DAT_01091f04;
 extern unsigned int* DAT_0106e7e0;
-Holder* __cdecl FUN_00424d50(GlobalMap* map, void* key);
-struct Lock { void FUN_00aaab30(); };
+Holder* __cdecl BSFaceGenMorphData_DynamicCast(GlobalMap* map, void* key);
+struct Lock { void NiTArray_RemoveAll(); };
 
 class Target {
 public:
@@ -56453,7 +56474,7 @@ __forceinline Rec* Get(RecMap* map, unsigned int key)
 __forceinline Rec* Lookup(Entry* e)
 {
     if (e && e->unk0C) {
-        Holder* h = FUN_00424d50(&DAT_01091f04, e->unk0C);
+        Holder* h = BSFaceGenMorphData_DynamicCast(&DAT_01091f04, e->unk0C);
         if (h)
             return Get(&h->map, *DAT_0106e7e0);
     }
@@ -56491,7 +56512,7 @@ void Actor::FUN_00722f90()
     }
     if (target->active > 0) {
         if (!flag)
-            target->lock.FUN_00aaab30();
+            target->lock.NiTArray_RemoveAll();
         for (unsigned int i = 0; i < target->count; i++) {
             Entry* e = target->entries[i];
             Rec* r = e ? Lookup(e) : 0;
@@ -56529,20 +56550,20 @@ struct Obj724550 {
     void FUN_006e48f0(void);
     void FUN_006f0c10(void);
     void FUN_006f0c30(void);
-    void FUN_007a74a0(int a);
+    void CombatManager_Update(int a);
     void FUN_0078c640(void);
     void ProcessLists_ParallelActorAnimationMovementUpdates(void);
     void FUN_004338d0(void);
     void CombatManager_UpdateCombatants(void);
     void FUN_0078e230(void);
-    void FUN_00792c80(float a, int b);
-    void FUN_0078c170(void);
-    void FUN_0078c710(float a, int b, int c);
+    void ProcessLists_UpdateHighListPackages(float a, int b);
+    void ProcessLists_RunDetectionForAllActors(void);
+    void ProcessLists_UpdateActorsMovement(float a, int b, int c);
     void FUN_00634f80(float a, int b);
-    void FUN_0078c4b0(void);
+    void ProcessLists_RunActorUpdates(void);
     void FUN_0078c590(void);
-    void FUN_00437290(float a);
-    void FUN_005e8fd0(void);
+    void TES_UpdateCellAnimations(float a);
+    void NavMeshObstacleManager_Update(void);
 };
 
 extern void (__stdcall* FUN_00d9b088)(int, int, int);
@@ -56555,33 +56576,33 @@ void FUN_00516580(void);
 void BGSDestructibleObjectForm_UpdateDestructibleObjects(void);
 
 // pdb: AILinearTaskThreadManager::AIThreadCombined | AILinearTaskThreadManager.obj | fnv360_0721_retail, objrun, medium
-void __cdecl FUN_00724550(void) {
+void __cdecl AILinearTaskThreadManager_AIThreadCombined(void) {
     ((Obj724550*)DAT_0107a0d4)->FUN_006e48f0();
     if (DAT_0107afb4 != 0) {
         FUN_00d9b088(DAT_0107afd0, 1, 0);
         FUN_00d9b068(DAT_0107afcc);
     }
     ((Obj724550*)DAT_0107a79c)->FUN_006f0c10();
-    ((Obj724550*)DAT_0108c988)->FUN_007a74a0(DAT_0107a0f5);
+    ((Obj724550*)DAT_0108c988)->CombatManager_Update(DAT_0107a0f5);
     ((Obj724550*)DAT_0107c0a0)->FUN_0078c640();
     ((Obj724550*)DAT_0107c0a0)->ProcessLists_ParallelActorAnimationMovementUpdates();
     ((Obj724550*)DAT_0107a0d8)->FUN_004338d0();
     ((Obj724550*)DAT_0107c0a0)->FUN_0078e230();
     ((Obj724550*)DAT_0108c988)->CombatManager_UpdateCombatants();
-    ((Obj724550*)DAT_0107c0a0)->FUN_00792c80(0.0f, 0);
-    ((Obj724550*)DAT_0107c0a0)->FUN_0078c170();
-    ((Obj724550*)DAT_0107c0a0)->FUN_0078c710(0.0f, 0, 0);
+    ((Obj724550*)DAT_0107c0a0)->ProcessLists_UpdateHighListPackages(0.0f, 0);
+    ((Obj724550*)DAT_0107c0a0)->ProcessLists_RunDetectionForAllActors();
+    ((Obj724550*)DAT_0107c0a0)->ProcessLists_UpdateActorsMovement(0.0f, 0, 0);
     ((Obj724550*)DAT_0107c0a0)->FUN_00634f80(0.0f, 0);
-    ((Obj724550*)DAT_0107c0a0)->FUN_0078c4b0();
+    ((Obj724550*)DAT_0107c0a0)->ProcessLists_RunActorUpdates();
     ((Obj724550*)DAT_0107c0a0)->FUN_0078c590();
     BGSDestructibleObjectForm_UpdateDestructibleObjects();
-    ((Obj724550*)DAT_0107a0d8)->FUN_00437290(DAT_0107a0f8);
+    ((Obj724550*)DAT_0107a0d8)->TES_UpdateCellAnimations(DAT_0107a0f8);
     DAT_0107afc4 = 6;
     FUN_00d9b08c(DAT_0107aff8, -1);
     FUN_00d9b064(DAT_0107aff4);
     if (DAT_01074864 != 0) {
         void* p = FUN_005e9ad0();
-        ((Obj724550*)p)->FUN_005e8fd0();
+        ((Obj724550*)p)->NavMeshObstacleManager_Update();
     }
     ((Obj724550*)DAT_0107a79c)->FUN_006f0c30();
     FUN_005167b0();
@@ -56592,7 +56613,8 @@ void __cdecl FUN_00724550(void) {
 }   // namespace f3m_00724550
 
 // @f3 0x00728da0
-// Candidate for FUN_00728da0 (0x00728da0, 328 bytes) - unit_a526fb78b365.cpp
+// name: medium confidence, the symbol link and a separate reading agree
+// Candidate for Character_GetArmorRating (0x00728da0, 328 bytes) - unit_a526fb78b365.cpp
 // thiscall(this) -> float. If f1a4 > 0, resets it and walks 20 children of the
 // query result, accumulating f1a4 from unseen ids. Returns f1a4 clamped against
 // the global float DAT_00f61e90 when that global is negative.
@@ -56602,14 +56624,14 @@ namespace f3m_00728da0 {
 extern float DAT_00f61e90;
 extern char DAT_00f460fc[], DAT_00f46b3c[];
 
-int __cdecl FUN_00c0050a(void*, int, char*, char*, int);
+int __cdecl __RTDynamicCast_2(void*, int, char*, char*, int);
 
 struct Item728da0 {
     int unk00;
     int unk04;
     int unk08;
-    Item728da0* FUN_00483eb0(int index, int mode);
-    float FUN_0047d400(float* out);
+    Item728da0* InventoryChanges_GetWornItem(int index, int mode);
+    float ItemChange_GetModifiedArmorRating(float* out);
     void FUN_0047fd30();
 };
 
@@ -56618,7 +56640,7 @@ struct Query728da0 {
 };
 
 struct Heap728da0 {
-    void FUN_0086ba60(void* block);
+    void MemoryManager_Deallocate(void* block);
 };
 extern Heap728da0 DAT_01090a78;
 
@@ -56729,11 +56751,11 @@ struct Owner728da0 {
     int unk19c;
     int unk1a0;
     float f1a4;             // 0x1a4
-    float FUN_00728da0();
+    float Character_GetArmorRating();
 };
 
 // pdb: Character::GetArmorRating | Character.obj | fnv360_0721_retail, caller_sim, low
-float Owner728da0::FUN_00728da0() {
+float Owner728da0::Character_GetArmorRating() {
     int count = 0;
     int ids[20];
     ids[0] = 0;
@@ -56742,10 +56764,10 @@ float Owner728da0::FUN_00728da0() {
         Item728da0* base = query.FUN_0040ab00();
         if (base != 0) {
             for (int i = 0; i < 20; i++) {
-                Item728da0* child = base->FUN_00483eb0(i, 0);
+                Item728da0* child = base->InventoryChanges_GetWornItem(i, 0);
                 if (child != 0) {
                     int form = child->unk08;
-                    int id = FUN_00c0050a((void*)form, 0, DAT_00f460fc, DAT_00f46b3c, 0);
+                    int id = __RTDynamicCast_2((void*)form, 0, DAT_00f460fc, DAT_00f46b3c, 0);
                     if (id != 0) {
                         bool bFound = false;
                         if (count != 0) {
@@ -56755,12 +56777,12 @@ float Owner728da0::FUN_00728da0() {
                             }
                         }
                         if (!bFound) {
-                            f1a4 += child->FUN_0047d400(&f09c);
+                            f1a4 += child->ItemChange_GetModifiedArmorRating(&f09c);
                             ids[count++] = id;
                         }
                     }
                     child->FUN_0047fd30();
-                    DAT_01090a78.FUN_0086ba60(child);
+                    DAT_01090a78.MemoryManager_Deallocate(child);
                 }
             }
         }
@@ -57036,7 +57058,7 @@ public:
     float unkB0;
     FUN_00602d70();
     ~FUN_00602d70();
-    void FUN_00600aa0(Param* p);
+    void PathingRequest_SetOrigin(Param* p);
     void FUN_005f1490(int v);
 };
 struct This {
@@ -57488,7 +57510,7 @@ void This::FUN_0073a340(Param* p)
             unk40->V1f4();
             p->V1f4();
             FUN_00602d70 tmp;
-            tmp.FUN_00600aa0(p);
+            tmp.PathingRequest_SetOrigin(p);
             tmp.unk90 = p->V2bc(0);
             tmp.unkA0 = 1;
             if (p->V21c())
@@ -57576,22 +57598,22 @@ struct Wrapper {
     void FUN_0047fd30();
 };
 struct Context {
-    Wrapper* FUN_00483eb0(int value, int arg);
+    Wrapper* InventoryChanges_GetWornItem(int value, int arg);
 };
 namespace f3m_722340 {
 struct Heap {
-    void FUN_0086ba60(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 }
 extern int DAT_00f6e20c[];
 struct Owner;
-Context* __cdecl FUN_0047e090(Owner* owner);
+Context* __cdecl InventoryChanges_GetInventoryChanges(Owner* owner);
 TESForm* __cdecl FUN_00508e40(int index);
 
 struct Provider {
-    void FUN_006b76e0(Sub18* sub, int a, int b);
-    void FUN_006b71f0(void* obj, int a);
+    void MagicTarget_Dispel_5(Sub18* sub, int a, int b);
+    void MagicTarget_Dispel_4(void* obj, int a);
 };
 struct OwnerTable {
     int pad[0x378 / 4];
@@ -57651,7 +57673,7 @@ void Owner::Actor_DispelPermanentMagic()
             if (type == 1 || type == 4 || type == 10)
             {
                 if (!(item->flags40 & 4))
-                    provider.FUN_006b76e0(sub, 0, 0);
+                    provider.MagicTarget_Dispel_5(sub, 0, 0);
             }
         }
     }
@@ -57666,22 +57688,22 @@ void Owner::Actor_DispelPermanentMagic()
                 Sub18* sub = &item->sub;
                 int type = sub->vfn18();
                 if (type == 1 || type == 4 || type == 10)
-                    provider.FUN_006b76e0(sub, 0, 0);
+                    provider.MagicTarget_Dispel_5(sub, 0, 0);
             }
         }
     }
-    Context* ctx = FUN_0047e090(this);
+    Context* ctx = InventoryChanges_GetInventoryChanges(this);
     for (unsigned int i = 0; i < 0x14; i += 4)
     {
-        Wrapper* wrapper = ctx->FUN_00483eb0(*(int*)((char*)DAT_00f6e20c + i), 0);
+        Wrapper* wrapper = ctx->InventoryChanges_GetWornItem(*(int*)((char*)DAT_00f6e20c + i), 0);
         if (wrapper)
         {
             TESBoundObject* obj = wrapper->obj;
             TESEnchantableForm* casted = dynamic_cast<TESEnchantableForm*>(obj);
             if (casted && casted->field04)
-                provider.FUN_006b71f0(wrapper->obj, 0);
+                provider.MagicTarget_Dispel_4(wrapper->obj, 0);
             wrapper->FUN_0047fd30();
-            f3m_722340::DAT_01090a78.FUN_0086ba60(wrapper);
+            f3m_722340::DAT_01090a78.MemoryManager_Deallocate(wrapper);
         }
     }
     TESForm* form = FUN_00508e40(19);
@@ -57692,7 +57714,7 @@ void Owner::Actor_DispelPermanentMagic()
         {
             int type = spell->sub.vfn18();
             if (type == 1 || type == 4 || type == 10)
-                provider.FUN_006b76e0(&spell->sub, 0, 0);
+                provider.MagicTarget_Dispel_5(&spell->sub, 0, 0);
         }
     }
 }
@@ -57724,12 +57746,12 @@ void Owner::FUN_00724350() {
 // @f3 0x00722a10
 namespace f3m_00722a10 {
 namespace workerB722a10 {extern unsigned char DAT_0116ef70;extern int DAT_0116efb0;extern float DAT_00f6ea24;struct Owner;extern Owner* DAT_0107a104;
-struct Result{int unk00,unk04,unk08;float value;};struct Lookup{Result* FUN_0040ddb0();};
+struct Result{int unk00,unk04,unk08;float value;};struct Lookup{Result* ExtraDataList_GetRefractionPropertyExtra();};
 struct Child{virtual void slot000();virtual void slot004();virtual void slot008();virtual void slot00c();virtual void slot010();virtual void slot014();virtual void slot018();virtual void slot01c();virtual void slot020();virtual void slot024();virtual void slot028();virtual void slot02c();virtual void slot030();virtual void slot034();virtual void slot038();virtual void slot03c();virtual void slot040();virtual void slot044();virtual void slot048();virtual void slot04c();virtual void slot050();virtual void slot054();virtual void slot058();virtual void slot05c();virtual void slot060();virtual void slot064();virtual void slot068();virtual void slot06c();virtual void slot070();virtual void slot074();virtual void slot078();virtual void slot07c();virtual void slot080();virtual void slot084();virtual void slot088();virtual void slot08c();virtual void slot090();virtual void slot094();virtual void slot098();virtual void slot09c();virtual void slot0a0();virtual void slot0a4();virtual void slot0a8();virtual void slot0ac();virtual void slot0b0();virtual void slot0b4();virtual void slot0b8();virtual void slot0bc();virtual void slot0c0();virtual void slot0c4();virtual void slot0c8();virtual void slot0cc();virtual void slot0d0();virtual void slot0d4();virtual void slot0d8();virtual void slot0dc();virtual void slot0e0();virtual void slot0e4();virtual void slot0e8();virtual void slot0ec();virtual void slot0f0();virtual void slot0f4();virtual void slot0f8();virtual void slot0fc();virtual void slot100();virtual void slot104();virtual void slot108();virtual void slot10c();virtual void slot110();virtual void slot114();virtual void slot118();virtual void slot11c();virtual void slot120();virtual void slot124();virtual void slot128();virtual void slot12c();virtual void slot130();virtual void slot134();virtual void slot138();virtual void slot13c();virtual void slot140();virtual void slot144();virtual void slot148();virtual void slot14c();virtual void slot150();virtual void slot154();virtual void slot158();virtual void slot15c();virtual void slot160();virtual void slot164();virtual void slot168();virtual void slot16c();virtual void slot170();virtual void slot174();virtual void slot178();virtual void slot17c();virtual void slot180();virtual void slot184();virtual void slot188();virtual void slot18c();virtual void slot190();virtual void slot194();virtual void slot198();virtual void slot19c();virtual void slot1a0();virtual void slot1a4();virtual void slot1a8();virtual void slot1ac();virtual void slot1b0();virtual void slot1b4();virtual void slot1b8();virtual void slot1bc();virtual void slot1c0();virtual void slot1c4();virtual void slot1c8();virtual void slot1cc();virtual void slot1d0();virtual void slot1d4();virtual void slot1d8();virtual void slot1dc();virtual void slot1e0();virtual void slot1e4();virtual void slot1e8();virtual void slot1ec();virtual void slot1f0();virtual void slot1f4();virtual void slot1f8();virtual void slot1fc();virtual void slot200();virtual void slot204();virtual void slot208();virtual void slot20c();virtual void slot210();virtual void slot214();virtual void slot218();virtual void slot21c();virtual void slot220();virtual void slot224();virtual void slot228();virtual void slot22c();virtual void slot230();virtual void slot234();virtual void slot238();virtual void slot23c();virtual void slot240();virtual void slot244();virtual void slot248();virtual void slot24c();virtual void slot250();virtual void slot254();virtual void slot258();virtual void slot25c();virtual void slot260();virtual void slot264();virtual void slot268();virtual void slot26c();virtual void slot270();virtual void slot274();virtual void slot278();virtual void slot27c();virtual void slot280();virtual void slot284();virtual void slot288();virtual void slot28c();virtual void slot290();virtual void slot294();virtual void slot298();virtual void slot29c();virtual void slot2a0();virtual void slot2a4();virtual void slot2a8();virtual void slot2ac();virtual void slot2b0();virtual void slot2b4();virtual void slot2b8();virtual void slot2bc();virtual void slot2c0();virtual void slot2c4();virtual void slot2c8();virtual void slot2cc();virtual void slot2d0();virtual void slot2d4();virtual void slot2d8();virtual void slot2dc();virtual void slot2e0();virtual void slot2e4();virtual void slot2e8();virtual void slot2ec();virtual void slot2f0();virtual void slot2f4();virtual void slot2f8();virtual void slot2fc();virtual void slot300();virtual void slot304();virtual void slot308();virtual void slot30c();virtual void slot310();virtual void slot314();virtual void slot318();virtual void slot31c();virtual void slot320();virtual void slot324();virtual void slot328();virtual void slot32c();virtual void slot330();virtual void slot334();virtual void slot338();virtual void slot33c();virtual void slot340();virtual void slot344();virtual void slot348();virtual void slot34c();virtual void slot350();virtual void slot354();virtual void slot358();virtual void slot35c();virtual void slot360();virtual void slot364();virtual void slot368();virtual void slot36c();virtual void slot370();virtual void slot374();virtual void slot378();virtual void slot37c();virtual void slot380();virtual void slot384();virtual void slot388();virtual void slot38c();virtual void slot390();virtual void slot394();virtual void slot398();virtual void slot39c();virtual void slot3a0();virtual void slot3a4();virtual void slot3a8();virtual void slot3ac();virtual void slot3b0();virtual void slot3b4();virtual void slot3b8();virtual void slot3bc();virtual void slot3c0();virtual void slot3c4();virtual void slot3c8();virtual void slot3cc();virtual void slot3d0();virtual void slot3d4();virtual void slot3d8();virtual void slot3dc();virtual void slot3e0();virtual void slot3e4();virtual void slot3e8();virtual void slot3ec();virtual void slot3f0();virtual void slot3f4();virtual void slot3f8();virtual void slot3fc();virtual void slot400();virtual void slot404();virtual void slot408();virtual void slot40c();virtual void slot410();virtual void slot414();virtual void slot418();virtual void slot41c();virtual void slot420();virtual void slot424();virtual void slot428();virtual void slot42c();virtual void slot430();virtual void slot434();virtual void slot438();virtual void slot43c();virtual void slot440();virtual void slot444();virtual void slot448();virtual void slot44c();virtual void slot450();virtual void slot454();virtual void slot458();virtual void slot45c();virtual void slot460();virtual void slot464();virtual void slot468();virtual void slot46c();virtual void slot470();virtual void slot474();virtual void slot478();virtual void slot47c();virtual void slot480();virtual void slot484();virtual void slot488();virtual void slot48c();virtual void slot490();virtual void slot494();virtual void slot498();virtual void slot49c();virtual void slot4a0();virtual void slot4a4();virtual void slot4a8();virtual void slot4ac();virtual void slot4b0();virtual void slot4b4();virtual void slot4b8();virtual void slot4bc();virtual void slot4c0();virtual void slot4c4();virtual void slot4c8();virtual void slot4cc();virtual void slot4d0();virtual void slot4d4();virtual void slot4d8();virtual void slot4dc();virtual void slot4e0();virtual void slot4e4();virtual void slot4e8();virtual void slot4ec();virtual void slot4f0();virtual void slot4f4();virtual void slot4f8();virtual void slot4fc();virtual void slot500();virtual void slot504();virtual void slot508();virtual void slot50c();virtual void slot510();virtual void slot514();virtual void slot518();virtual void slot51c();virtual void slot520();virtual void slot524();virtual void slot528();virtual void slot52c();virtual void slot530();virtual void slot534();virtual void slot538();virtual void slot53c();virtual void slot540();virtual void slot544();virtual void slot548();virtual void slot54c();virtual void slot550();virtual void slot554();virtual void slot558();virtual void slot55c();virtual void slot560();virtual void slot564();virtual void slot568();virtual void slot56c();virtual void slot570();virtual void slot574();virtual void slot578();virtual void slot57c();virtual void slot580();virtual void slot584();virtual void slot588();virtual void slot58c();virtual void slot590();virtual void slot594();virtual void slot598();virtual void slot59c();virtual void slot5a0();virtual float Scale();virtual void slot5a8();virtual void slot5ac();virtual void slot5b0();virtual void slot5b4();virtual void slot5b8();virtual void slot5bc();virtual void slot5c0();virtual void slot5c4();virtual void slot5c8();virtual void slot5cc();virtual void slot5d0();virtual void slot5d4();virtual void slot5d8();virtual void slot5dc();virtual void slot5e0();virtual void slot5e4();virtual void slot5e8();virtual void slot5ec();virtual void slot5f0();virtual void slot5f4();virtual void slot5f8();virtual void slot5fc();virtual void slot600();virtual void slot604();virtual void Update();int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4;int unk1b8;int unk1bc;int unk1c0;int unk1c4;int unk1c8;int unk1cc;int unk1d0;int unk1d4;int unk1d8;int unk1dc;int unk1e0;int unk1e4;int unk1e8;int unk1ec;int unk1f0;int unk1f4;int unk1f8;int unk1fc;int unk200;int unk204;int unk208;int unk20c;int unk210;int unk214;int unk218;int unk21c;int unk220;int unk224;int unk228;int unk22c;int unk230;int unk234;int unk238;int unk23c;int unk240;int unk244;int unk248;int unk24c;int unk250;int unk254;int unk258;int unk25c;int unk260;int unk264;int unk268;int unk26c;int unk270;int unk274;int unk278;int unk27c;int unk280;int unk284;int unk288;int unk28c;int unk290;int unk294;int unk298;int unk29c;int unk2a0;int unk2a4;int unk2a8;int unk2ac;int unk2b0;int unk2b4;int unk2b8;int unk2bc;int unk2c0;int unk2c4;int unk2c8;int unk2cc;int unk2d0;int unk2d4;int unk2d8;int unk2dc;int unk2e0;int unk2e4;int unk2e8;int unk2ec;int unk2f0;int unk2f4;int unk2f8;int unk2fc;int unk300;int unk304;int unk308;int unk30c;int unk310;int unk314;int unk318;int unk31c;int unk320;int unk324;int unk328;int unk32c;int unk330;int unk334;int unk338;int unk33c;int unk340;int unk344;int unk348;int unk34c;int unk350;int unk354;int unk358;int unk35c;int unk360;int unk364;int unk368;int unk36c;int unk370;int unk374;int unk378;int unk37c;int unk380;int unk384;int unk388;int unk38c;int unk390;int unk394;int unk398;int unk39c;int unk3a0;int unk3a4;int unk3a8;int unk3ac;int unk3b0;int unk3b4;int unk3b8;int unk3bc;int unk3c0;int unk3c4;int unk3c8;int unk3cc;int unk3d0;int unk3d4;int unk3d8;int unk3dc;float multiplier;};
 struct Owner{virtual void slot000();virtual void slot004();virtual void slot008();virtual void slot00c();virtual void slot010();virtual void slot014();virtual void slot018();virtual void slot01c();virtual void slot020();virtual void slot024();virtual void slot028();virtual void slot02c();virtual void slot030();virtual void slot034();virtual void slot038();virtual void slot03c();virtual void slot040();virtual void slot044();virtual void slot048();virtual void slot04c();virtual void slot050();virtual void slot054();virtual void slot058();virtual void slot05c();virtual void slot060();virtual void slot064();virtual void slot068();virtual void slot06c();virtual void slot070();virtual void slot074();virtual void slot078();virtual void slot07c();virtual void slot080();virtual void slot084();virtual void slot088();virtual void slot08c();virtual void slot090();virtual void slot094();virtual void slot098();virtual void slot09c();virtual void slot0a0();virtual void slot0a4();virtual void slot0a8();virtual void slot0ac();virtual void slot0b0();virtual void slot0b4();virtual void slot0b8();virtual void slot0bc();virtual void slot0c0();virtual void slot0c4();virtual void slot0c8();virtual void slot0cc();virtual void slot0d0();virtual void slot0d4();virtual void slot0d8();virtual void slot0dc();virtual void slot0e0();virtual void slot0e4();virtual void slot0e8();virtual void slot0ec();virtual void slot0f0();virtual void slot0f4();virtual void slot0f8();virtual void slot0fc();virtual void slot100();virtual void slot104();virtual void slot108();virtual void slot10c();virtual void slot110();virtual void slot114();virtual void slot118();virtual void slot11c();virtual void slot120();virtual void slot124();virtual void slot128();virtual void slot12c();virtual void slot130();virtual void slot134();virtual void slot138();virtual void slot13c();virtual void slot140();virtual void slot144();virtual void slot148();virtual void slot14c();virtual void slot150();virtual void slot154();virtual void slot158();virtual void slot15c();virtual void slot160();virtual void slot164();virtual void slot168();virtual void slot16c();virtual void slot170();virtual void slot174();virtual void slot178();virtual void slot17c();virtual void slot180();virtual void slot184();virtual void slot188();virtual void slot18c();virtual void slot190();virtual void slot194();virtual void slot198();virtual void slot19c();virtual void slot1a0();virtual void slot1a4();virtual void slot1a8();virtual void slot1ac();virtual void slot1b0();virtual void slot1b4();virtual void slot1b8();virtual void slot1bc();virtual void slot1c0();virtual void slot1c4();virtual void slot1c8();virtual void slot1cc();virtual void slot1d0();virtual void slot1d4();virtual void slot1d8();virtual void slot1dc();virtual void slot1e0();virtual void slot1e4();virtual void slot1e8();virtual void slot1ec();virtual void slot1f0();virtual void slot1f4();virtual void slot1f8();virtual void slot1fc();virtual void slot200();virtual void slot204();virtual void slot208();virtual void slot20c();virtual void slot210();virtual void slot214();virtual void slot218();virtual void slot21c();virtual void slot220();virtual void slot224();virtual void slot228();virtual void slot22c();virtual void slot230();virtual void slot234();virtual void slot238();virtual void slot23c();virtual void slot240();virtual void slot244();virtual void slot248();virtual void slot24c();virtual void slot250();virtual void slot254();virtual void slot258();virtual void slot25c();virtual void slot260();virtual void slot264();virtual void slot268();virtual void slot26c();virtual void slot270();virtual void slot274();virtual void slot278();virtual void slot27c();virtual void slot280();virtual void slot284();virtual void slot288();virtual void slot28c();virtual void slot290();virtual void slot294();virtual void slot298();virtual void slot29c();virtual void slot2a0();virtual void slot2a4();virtual void slot2a8();virtual void slot2ac();virtual void slot2b0();virtual void slot2b4();virtual void slot2b8();virtual void slot2bc();virtual void slot2c0();virtual void slot2c4();virtual void slot2c8();virtual void slot2cc();virtual void slot2d0();virtual void slot2d4();virtual void slot2d8();virtual void slot2dc();virtual void slot2e0();virtual void slot2e4();virtual void slot2e8();virtual void slot2ec();virtual void slot2f0();virtual void slot2f4();virtual void slot2f8();virtual void slot2fc();virtual void slot300();virtual void slot304();virtual void slot308();virtual void slot30c();virtual void slot310();virtual void slot314();virtual void slot318();virtual void slot31c();virtual void slot320();virtual void slot324();virtual void slot328();virtual void slot32c();virtual void slot330();virtual void slot334();virtual void slot338();virtual void slot33c();virtual void slot340();virtual void slot344();virtual void slot348();virtual void slot34c();virtual void slot350();virtual void slot354();virtual void slot358();virtual void slot35c();virtual void slot360();virtual void slot364();virtual void slot368();virtual void slot36c();virtual void slot370();virtual void slot374();virtual void slot378();virtual void slot37c();virtual void Override(int,float);virtual void slot384();virtual void slot388();virtual void slot38c();virtual void slot390();virtual void slot394();virtual void slot398();virtual void slot39c();virtual void slot3a0();virtual void slot3a4();virtual void slot3a8();virtual void slot3ac();virtual void slot3b0();virtual void slot3b4();virtual void slot3b8();virtual void slot3bc();virtual void slot3c0();virtual void slot3c4();virtual void slot3c8();virtual void slot3cc();virtual void slot3d0();virtual void slot3d4();virtual void slot3d8();virtual void slot3dc();virtual void slot3e0();virtual void slot3e4();virtual void slot3e8();virtual void slot3ec();virtual void slot3f0();virtual void slot3f4();virtual void slot3f8();virtual void slot3fc();virtual void slot400();virtual void slot404();virtual void slot408();virtual void slot40c();virtual void Apply(float);int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;Lookup lookup;int unk44,unk48,unk4c,unk50,unk54,unk58,unk5c;Child* child;Lookup* GetLookup(){return &lookup;}void Actor_UpdateAlpha();};
 inline float Multiply(float a,float b){return a*b;}
 // pdb: Actor::UpdateAlpha | Actor_Magic.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
-void Owner::Actor_UpdateAlpha(){if(DAT_0116ef70&&DAT_0116efb0>=2){Lookup* l=GetLookup();if(l&&l->FUN_0040ddb0()){Override(1,l->FUN_0040ddb0()->value);return;}}float scale,multiplier;scale=multiplier=1.0f;if(child&&child->unk028==0){scale=child->Scale();multiplier=child->multiplier;child->Update();}if(this==DAT_0107a104){scale=(*(volatile float*)&scale)*multiplier;scale=DAT_00f6ea24*scale;}else{scale=(*(volatile float*)&scale)*multiplier;}Apply(scale);}
+void Owner::Actor_UpdateAlpha(){if(DAT_0116ef70&&DAT_0116efb0>=2){Lookup* l=GetLookup();if(l&&l->ExtraDataList_GetRefractionPropertyExtra()){Override(1,l->ExtraDataList_GetRefractionPropertyExtra()->value);return;}}float scale,multiplier;scale=multiplier=1.0f;if(child&&child->unk028==0){scale=child->Scale();multiplier=child->multiplier;child->Update();}if(this==DAT_0107a104){scale=(*(volatile float*)&scale)*multiplier;scale=DAT_00f6ea24*scale;}else{scale=(*(volatile float*)&scale)*multiplier;}Apply(scale);}
 }
 
 
@@ -57742,10 +57764,10 @@ namespace f3m_00723ca0 {
 namespace workerB723ca0 {
 struct Item{virtual void slot00();virtual void slot04();virtual void slot08();virtual void slot0c();virtual void slot10();virtual void slot14();virtual void slot18();virtual void slot1c();virtual void slot20();virtual void slot24();virtual void slot28();virtual void slot2c();virtual void slot30();virtual void slot34();virtual void slot38();virtual void slot3c();virtual void slot40();virtual void slot44();virtual void slot48();virtual void slot4c();virtual void slot50();virtual void slot54();virtual void slot58();virtual void slot5c();virtual void slot60();virtual void slot64();virtual void slot68();virtual void slot6c();virtual void slot70();virtual void slot74();virtual void slot78();virtual void slot7c();virtual void slot80();virtual void Process(void*); void Update(void* const volatile& arg){Process(arg);}virtual void slot88();virtual void slot8c();virtual void slot90();virtual void slot94();virtual void slot98();virtual void slot9c();virtual void slota0();virtual void slota4();virtual void slota8();virtual void slotac();virtual void slotb0();virtual void slotb4();virtual void slotb8();virtual void slotbc();virtual void slotc0();virtual void slotc4();virtual void slotc8();virtual void slotcc();virtual void slotd0();virtual void slotd4();virtual void slotd8();virtual void slotdc();virtual void slote0();virtual void slote4();virtual void slote8();virtual void slotec();virtual void slotf0();virtual void slotf4();virtual void slotf8();virtual void slotfc();virtual void slot100();virtual void slot104();virtual void slot108();virtual void slot10c();virtual void slot110();virtual void slot114();virtual void slot118();virtual void slot11c();virtual void slot120();virtual void slot124();virtual void slot128();virtual void slot12c();virtual const char* Name();int unk04,unk08;int data;int unk10,unk14,unk18,unk1c;signed char type;int Type(){return type;}};
 struct Handler{virtual ~Handler();virtual void slot04();virtual int Type();};
-struct Manager{bool TESDataHandler_IsFormIDCreated(int);};extern Manager* DAT_0106cdcc;extern const char* DAT_00f66798[];extern char DAT_00e13708[];void __cdecl FUN_006cd570(const char*,...);Handler* __cdecl ActorPackageData_CreateActorPackageData(int);
+struct Manager{bool TESDataHandler_IsFormIDCreated(int);};extern Manager* DAT_0106cdcc;extern const char* DAT_00f66798[];extern char DAT_00e13708[];void __cdecl BGSSaveLoadGame_SaveGameWarning(const char*,...);Handler* __cdecl ActorPackageData_CreateActorPackageData(int);
 struct Owner{Item* item;Handler* handler;int unk08,unk0c,unk10;unsigned flags;bool IsFlag(){return (flags&1)!=0;}void ClearFlag(){flags&=~1u;}Item* GetItem(){return item;}void ActorPackage_FinishLoadGame(void*);};
 // pdb: ActorPackage::FinishLoadGame | ActorPackage.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
-void Owner::ActorPackage_FinishLoadGame(void* arg){if(IsFlag())ClearFlag();else if(item&&DAT_0106cdcc->TESDataHandler_IsFormIDCreated(item->data))item->Update(arg);Handler* h=handler;if(h && item){if(item->Type()!=h->Type()){int newType=item->Type();int data=item->data;FUN_006cd570(DAT_00e13708,item->Name(),data,DAT_00f66798[handler->Type()],DAT_00f66798[newType]);delete handler;handler=ActorPackageData_CreateActorPackageData(item->Type());}}}
+void Owner::ActorPackage_FinishLoadGame(void* arg){if(IsFlag())ClearFlag();else if(item&&DAT_0106cdcc->TESDataHandler_IsFormIDCreated(item->data))item->Update(arg);Handler* h=handler;if(h && item){if(item->Type()!=h->Type()){int newType=item->Type();int data=item->data;BGSSaveLoadGame_SaveGameWarning(DAT_00e13708,item->Name(),data,DAT_00f66798[handler->Type()],DAT_00f66798[newType]);delete handler;handler=ActorPackageData_CreateActorPackageData(item->Type());}}}
 }
 
 
@@ -57757,7 +57779,7 @@ void Owner::ActorPackage_FinishLoadGame(void* arg){if(IsFlag())ClearFlag();else 
 // @f3 0x00729880
 namespace f3m_00729880 {
 // pdb: Character::Reset3D | Character.obj | fnv360_0822_retail, call_seq, medium
-__declspec(thread) void* DAT_0117c248=0;__declspec(thread) void* DAT_0117c24c=0;namespace Batch5Scene{struct Owner;struct Target{void**methods;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int count;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4;int unk1b8;int unk1bc;int unk1c0;int unk1c4;int unk1c8;int unk1cc;int unk1d0;int unk1d4;int unk1d8;int unk1dc;int unk1e0;int unk1e4;int unk1e8;int unk1ec;int unk1f0;int unk1f4;int unk1f8;int unk1fc;int unk200;int unk204;int unk208;int unk20c;int unk210;int unk214;int unk218;int unk21c;int unk220;int unk224;int unk228;int unk22c;int unk230;int unk234;int unk238;int unk23c;int unk240;int unk244;int unk248;int unk24c;int unk250;int unk254;int unk258;int unk25c;int unk260;int unk264;int unk268;int unk26c;int unk270;int unk274;int unk278;int unk27c;int unk280;int unk284;int unk288;int unk28c;int unk290;int unk294;int unk298;int unk29c;int unk2a0;int unk2a4;int unk2a8;int unk2ac;int unk2b0;int unk2b4;int unk2b8;int unk2bc;int unk2c0;int unk2c4;int unk2c8;int unk2cc;int unk2d0;int unk2d4;int unk2d8;int unk2dc;int unk2e0;int unk2e4;int unk2e8;int unk2ec;int unk2f0;int unk2f4;int unk2f8;int unk2fc;int unk300;int unk304;int unk308;int unk30c;int unk310;int unk314;int unk318;int unk31c;int unk320;int unk324;int unk328;int unk32c;int unk330;int unk334;int unk338;int unk33c;int unk340;int unk344;int unk348;int unk34c;int unk350;int unk354;int unk358;int unk35c;int unk360;int unk364;int unk368;int unk36c;int unk370;int unk374;int unk378;int unk37c;int unk380;int unk384;int unk388;int unk38c;int unk390;int unk394;int unk398;int unk39c;int unk3a0;int unk3a4;int unk3a8;int unk3ac;int unk3b0;int unk3b4;int unk3b8;int unk3bc;int unk3c0;int unk3c4;int unk3c8;int unk3cc;int unk3d0;int unk3d4;int unk3d8;int unk3dc;int unk3e0;int unk3e4;int unk3e8;int unk3ec;int unk3f0;int unk3f4;int unk3f8;int unk3fc;int unk400;int unk404;int unk408;int unk40c;int unk410;int unk414;int unk418;float value;};struct Data{int unk000;int unk004;int unk008;int unk00c;int unk010;void*selected;};struct Owner{int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;Data*data;Target*target;void*Selected(){if(this==DAT_0117c24c)return DAT_0117c248;Data*p=data;void*r;if(p)r=p->selected;else r=0;return r;}void FUN_00729880();};struct Service{void FUN_006f3280(Owner*);};extern Service*DAT_0107a79c;extern Owner*DAT_0107a104;struct Manager{void**methods;};bool __cdecl FUN_00724400();Manager* __cdecl Interface_GetPipboy();typedef void(__thiscall*ManagerCall)(Manager*);typedef void(__thiscall*TargetCall)(Target*,int);typedef void(__thiscall*SetOwner)(Target*,Owner*);void Owner::FUN_00729880(){void*selected=Selected();if(!selected)return;if(FUN_00724400()){DAT_0107a79c->FUN_006f3280(this);return;}if(this==DAT_0107a104){Manager*m=Interface_GetPipboy();((ManagerCall)m->methods[10])(m);}((TargetCall)target->methods[281])(target,1);((TargetCall)target->methods[281])(target,2);((TargetCall)target->methods[281])(target,4);((TargetCall)target->methods[281])(target,16);((SetOwner)target->methods[280])(target,this);if(this==DAT_0107a104){Manager*m=Interface_GetPipboy();((ManagerCall)m->methods[9])(m);}Target*t=target;if(!t->count)t->value=0.0f;}}
+__declspec(thread) void* DAT_0117c248=0;__declspec(thread) void* DAT_0117c24c=0;namespace Batch5Scene{struct Owner;struct Target{void**methods;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int count;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4;int unk1b8;int unk1bc;int unk1c0;int unk1c4;int unk1c8;int unk1cc;int unk1d0;int unk1d4;int unk1d8;int unk1dc;int unk1e0;int unk1e4;int unk1e8;int unk1ec;int unk1f0;int unk1f4;int unk1f8;int unk1fc;int unk200;int unk204;int unk208;int unk20c;int unk210;int unk214;int unk218;int unk21c;int unk220;int unk224;int unk228;int unk22c;int unk230;int unk234;int unk238;int unk23c;int unk240;int unk244;int unk248;int unk24c;int unk250;int unk254;int unk258;int unk25c;int unk260;int unk264;int unk268;int unk26c;int unk270;int unk274;int unk278;int unk27c;int unk280;int unk284;int unk288;int unk28c;int unk290;int unk294;int unk298;int unk29c;int unk2a0;int unk2a4;int unk2a8;int unk2ac;int unk2b0;int unk2b4;int unk2b8;int unk2bc;int unk2c0;int unk2c4;int unk2c8;int unk2cc;int unk2d0;int unk2d4;int unk2d8;int unk2dc;int unk2e0;int unk2e4;int unk2e8;int unk2ec;int unk2f0;int unk2f4;int unk2f8;int unk2fc;int unk300;int unk304;int unk308;int unk30c;int unk310;int unk314;int unk318;int unk31c;int unk320;int unk324;int unk328;int unk32c;int unk330;int unk334;int unk338;int unk33c;int unk340;int unk344;int unk348;int unk34c;int unk350;int unk354;int unk358;int unk35c;int unk360;int unk364;int unk368;int unk36c;int unk370;int unk374;int unk378;int unk37c;int unk380;int unk384;int unk388;int unk38c;int unk390;int unk394;int unk398;int unk39c;int unk3a0;int unk3a4;int unk3a8;int unk3ac;int unk3b0;int unk3b4;int unk3b8;int unk3bc;int unk3c0;int unk3c4;int unk3c8;int unk3cc;int unk3d0;int unk3d4;int unk3d8;int unk3dc;int unk3e0;int unk3e4;int unk3e8;int unk3ec;int unk3f0;int unk3f4;int unk3f8;int unk3fc;int unk400;int unk404;int unk408;int unk40c;int unk410;int unk414;int unk418;float value;};struct Data{int unk000;int unk004;int unk008;int unk00c;int unk010;void*selected;};struct Owner{int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;Data*data;Target*target;void*Selected(){if(this==DAT_0117c24c)return DAT_0117c248;Data*p=data;void*r;if(p)r=p->selected;else r=0;return r;}void Character_Reset3D();};struct Service{void TaskQueueInterface_QueueCharacterReset3D(Owner*);};extern Service*DAT_0107a79c;extern Owner*DAT_0107a104;struct Manager{void**methods;};bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();Manager* __cdecl Interface_GetPipboy();typedef void(__thiscall*ManagerCall)(Manager*);typedef void(__thiscall*TargetCall)(Target*,int);typedef void(__thiscall*SetOwner)(Target*,Owner*);void Owner::Character_Reset3D(){void*selected=Selected();if(!selected)return;if(AILinearTaskThreadManager_ShouldQueue3DTask()){DAT_0107a79c->TaskQueueInterface_QueueCharacterReset3D(this);return;}if(this==DAT_0107a104){Manager*m=Interface_GetPipboy();((ManagerCall)m->methods[10])(m);}((TargetCall)target->methods[281])(target,1);((TargetCall)target->methods[281])(target,2);((TargetCall)target->methods[281])(target,4);((TargetCall)target->methods[281])(target,16);((SetOwner)target->methods[280])(target,this);if(this==DAT_0107a104){Manager*m=Interface_GetPipboy();((ManagerCall)m->methods[9])(m);}Target*t=target;if(!t->count)t->value=0.0f;}}
 }   // namespace f3m_00729880
 
 // @f3 0x00721590
@@ -57845,7 +57867,7 @@ struct Object{
  int unknown14;
  int unknown18;
  int unknown1c;
- unsigned char type;void FUN_007f0c70(Point*,Actor*);};extern float DAT_01090bac;
+ unsigned char type;void SearchPackage_CalculateLocationToExamine(Point*,Actor*);};extern float DAT_01090bac;
 struct Owner{
  virtual void slot0();
  virtual void slot1();
@@ -58242,7 +58264,7 @@ struct Owner{
  void FUN_0072bbc0(Actor*);};}
 // pdb: HighProcess::ProcessSearchforTarget | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor
-void N72BBC0::Owner::FUN_0072bbc0(Actor* actor){Object* object=0;Object* initial=GetObject();if(!initial)return;if(initial->type==30)object=GetObject();if(!target)SetTarget(actor);actor->FUN_006f6f90(true);timer+=DAT_01090bac;Notify(actor,0x201,true);if(actor->FUN_006f8d70()){SetState(true);Point point;object->FUN_007f0c70(&point,actor);void* item=target->item;if(actor->Actor_SetPathfindingGoal(&point,item,target->FUN_004e8880(),0.0f,0))position=point;}}
+void N72BBC0::Owner::FUN_0072bbc0(Actor* actor){Object* object=0;Object* initial=GetObject();if(!initial)return;if(initial->type==30)object=GetObject();if(!target)SetTarget(actor);actor->FUN_006f6f90(true);timer+=DAT_01090bac;Notify(actor,0x201,true);if(actor->FUN_006f8d70()){SetState(true);Point point;object->SearchPackage_CalculateLocationToExamine(&point,actor);void* item=target->item;if(actor->Actor_SetPathfindingGoal(&point,item,target->FUN_004e8880(),0.0f,0))position=point;}}
 
 
 }   // namespace f3m_0072bbc0
@@ -58263,7 +58285,7 @@ struct Ref731 { Node731* GetNode() const { return holder ? holder->node : 0; }
 struct Tls731 { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; Node731* lastNode; Ref731* lastRef; };
 extern __declspec(thread) Tls731 DAT_tls731;
 extern int DAT_0106e7c4;
-Found731* __cdecl FUN_00aab440(Node731* node, int name, int flag);
+Found731* __cdecl BSUtilities_GetObjectByName_2(Node731* node, int name, int flag);
 inline Node731* LookupNode731(Ref731* ref) {
     if (ref == DAT_tls731.lastRef) return DAT_tls731.lastNode;
     Holder731* h = ref->holder;
@@ -58278,7 +58300,7 @@ void Obj731::HighProcess_InitBoneLOD(Ref731* ref) {
     found = 0;
     Node731* node; if (ref == DAT_tls731.lastRef) { node = DAT_tls731.lastNode; } else { Holder731* h = ref->holder; if (h) node = h->node; else node = 0; } _ReadWriteBarrier();
     if (node) {
-        Found731* f = FUN_00aab440(node, DAT_0106e7c4, 1);
+        Found731* f = BSUtilities_GetObjectByName_2(node, DAT_0106e7c4, 1);
         if (f) {
             for (Child731* c = f->first; c; c = c->next) {
                 if (c->IsExactKindOf(&DAT_0116da58)) { found = c; return; }
@@ -58749,10 +58771,10 @@ struct Owner72 {
     int unk58;
     int unk5C;
     Actor72* actor;
-    bool FUN_00722cc0();
+    bool Actor_CheckSummonedActor();
 };
 // pdb: Actor::CheckSummonedActor | Actor_Magic.obj | fnv360_0822_retail, uvref, medium
-bool Owner72::FUN_00722cc0() {
+bool Owner72::Actor_CheckSummonedActor() {
     bool changed=false;
     if (!actor || !actor->Get()) return false;
     Result72* result=actor->Get(); __assume(result != 0); List72* list=&static_cast<List72&>(*result);
@@ -58800,13 +58822,13 @@ namespace Concurrency
         class SchedulerBase
         {
         public:
-            IScheduler* FUN_0073b160() const;
+            IScheduler* BSTreeNode_GetBillboard() const;
         };
     }
 }
 
 // pdb: BSTreeNode::GetBillboard | BSTreeNode.obj | fnv360_0822_retail, vtable, medium
-Concurrency::IScheduler* Concurrency::details::SchedulerBase::FUN_0073b160() const
+Concurrency::IScheduler* Concurrency::details::SchedulerBase::BSTreeNode_GetBillboard() const
 {
     return *reinterpret_cast<IScheduler* const*>(reinterpret_cast<const char*>(this) + 0xF0);
 }
@@ -58852,10 +58874,10 @@ unsigned int unk40;
 
 unsigned int low:10;unsigned int remap:1;unsigned int remaining:21;};struct Holder262{Entry262* entry;bool NeedsRemap()const{return entry->remap!=0;}};extern Holder262 DAT_01073eb8[];inline bool NeedsRemap(unsigned int id){return DAT_01073eb8[id].NeedsRemap();}
 
-struct RemapOwner262 { void FUN_006f4f00(unsigned int); void FUN_00729e40(unsigned int id); };
+struct RemapOwner262 { void Actor_GetActorValue(unsigned int); void Creature_GetActorValue(unsigned int id); };
 // pdb: Creature::GetActorValue | Creature.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiWhich
-void RemapOwner262::FUN_00729e40(unsigned int id) { if(DAT_01073eb8[id].NeedsRemap()) id=45; FUN_006f4f00(id); }
+void RemapOwner262::Creature_GetActorValue(unsigned int id) { if(DAT_01073eb8[id].NeedsRemap()) id=45; Actor_GetActorValue(id); }
 }
 }   // namespace f3m_00729e40
 
@@ -58871,14 +58893,14 @@ struct Entry {
 };
 extern Entry* DAT_01073eb8[];
 struct Owner {
-    void FUN_006fab20(int index, int value, int flags);
+    void Actor_TempModActorValue_2(int index, int value, int flags);
     void FUN_00729f00(int index, int value, int flags);
 };
 // pdb: Creature::TempModActorValue | Creature.obj | fnv360_0822_retail, objrun, low
 // pdb params: aiWhich, aiValue, apAttacker
 void Owner::FUN_00729f00(int index, int value, int flags) {
     if (DAT_01073eb8[index]->Redirect()) index = 45;
-    FUN_006fab20(index, value, flags);
+    Actor_TempModActorValue_2(index, value, flags);
 }
 }
 
@@ -59181,7 +59203,7 @@ void MobileObject_GetCurrentPackage(); struct Prop* Actor_GetPackageSetAsPcurren
 
 struct Prop { int a,b,c,d,e,f; int index; bool FUN_005a49f0(); };
 
-struct Clock { float FUN_006e2a90(); }; extern Clock DAT_01079f68; extern int* DAT_00f6ee80[]; extern float DAT_01090bac; extern float DAT_00db8d0c;
+struct Clock { float Calendar_GetHour(); }; extern Clock DAT_01079f68; extern int* DAT_00f6ee80[]; extern float DAT_01090bac; extern float DAT_00db8d0c;
 
 struct Owner {
 
@@ -60239,11 +60261,11 @@ int unk2a8;
 
 float timer;
 
-bool FUN_007507f0(Arg*, bool); void FUN_00756290(Arg*); bool FUN_0072b390(Arg*, bool); };
+bool LowProcess_CheckforNewPackage(Arg*, bool); void MiddleHighProcess_ClearShootingAction(Arg*); bool HighProcess_CheckforNewPackage(Arg*, bool); };
 
 // pdb: HighProcess::CheckforNewPackage | HighProcess.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apActor, abFlag
-bool Owner::FUN_0072b390(Arg* arg, bool force) {
+bool Owner::HighProcess_CheckforNewPackage(Arg* arg, bool force) {
 
  if (arg->kind()!=0 && arg->kind()!=4 && arg->kind()!=9) return false;
 
@@ -60253,17 +60275,17 @@ bool Owner::FUN_0072b390(Arg* arg, bool force) {
 
  if (current() && current()->type != 0x1a) reset();
 
- arg->MobileObject_GetCurrentPackage(); float t=DAT_01079f68.FUN_006e2a90(); bool result=false;
+ arg->MobileObject_GetCurrentPackage(); float t=DAT_01079f68.Calendar_GetHour(); bool result=false;
 
  Prop* prop=arg->Actor_GetPackageSetAsPcurrent();
 
  if (prop && prop->FUN_005a49f0()) { int k=prop->index; if (DAT_00f6ee80[k][index()] != 0x35) return false; }
 
- if (force || !active() || timer <= 0.0f || cached != (int)t) { result=FUN_007507f0(arg, force); cached=(int)t; timer=20.0f; }
+ if (force || !active() || timer <= 0.0f || cached != (int)t) { result=LowProcess_CheckforNewPackage(arg, force); cached=(int)t; timer=20.0f; }
 
  timer -= DAT_01090bac;
 
- if (result) { Item* item=current(); active(); if(item && item->type != 0x1a) reset(); FUN_00756290(arg); }
+ if (result) { Item* item=current(); active(); if(item && item->type != 0x1a) reset(); MiddleHighProcess_ClearShootingAction(arg); }
 
  return result;
 
@@ -60276,13 +60298,13 @@ bool Owner::FUN_0072b390(Arg* arg, bool force) {
 // @f3 0x007234e0
 namespace f3m_007234e0 {
 namespace Task1656 {
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-struct Text {char* ptr;unsigned short len,cap;~Text(){if(ptr)Task1656::DAT_01090a78.FUN_0086ba60(ptr);}operator const char*()const{return ptr;}};
-struct Effects {int value;int FUN_004037f0();};
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
+struct Text {char* ptr;unsigned short len,cap;~Text(){if(ptr)Task1656::DAT_01090a78.MemoryManager_Deallocate(ptr);}operator const char*()const{return ptr;}};
+struct Effects {int value;int EffectItemList_GetAssociatedSkill();};
 struct Header {int unk00,unk04,unk08;};
-struct Item:Header,Effects {Text FUN_004073c0(int);};
-int __cdecl FUN_0044f5b0(int);
-void __cdecl FUN_0061b850(const char*,int,const char*,const char*,float);
+struct Item:Header,Effects {Text MagicItem_GetCannotCastString(int);};
+int __cdecl CombatProcedureMove_GetType(int);
+void __cdecl Interface_ShowMessage(const char*,int,const char*,const char*,float);
 struct Process {
 virtual void slot0();
 virtual void slot4();
@@ -60531,7 +60553,7 @@ virtual void slot3cc();
 virtual void slot3d0();
 virtual void slot3d4();
 virtual void Finish(int);};
-struct Player {void FUN_0076d910(int);};extern Player* DAT_0107a104;
+struct Player {void PlayerCharacter_PlayMagicFailureSound(int);};extern Player* DAT_0107a104;
 struct Actor {
 int unk00;
 int unk04;
@@ -60570,14 +60592,14 @@ virtual void slot1c();
 virtual void slot20();
 virtual void slot24();
 virtual bool CanCast(Item*,bool,int*,int);virtual void slot2c();virtual void slot30();virtual Item* GetQueuedItem();
-void FUN_007234e0();};
+void Actor_StartCast();};
 // pdb: Actor::StartCast | Actor_Magic.obj | fnv360_0822_retail, vtable, medium
-void Caster::FUN_007234e0(){
+void Caster::Actor_StartCast(){
  int effect;
  if(!CanCast(GetQueuedItem(),false,&effect,0)){
   if((char*)this-0x80==(char*)Task1656::DAT_0107a104){
-   Task1656::DAT_0107a104->FUN_0076d910(FUN_0044f5b0(GetQueuedItem()->FUN_004037f0()));
-   FUN_0061b850(GetQueuedItem()->FUN_004073c0(effect),0,0,0,2.0f);
+   Task1656::DAT_0107a104->PlayerCharacter_PlayMagicFailureSound(CombatProcedureMove_GetType(GetQueuedItem()->EffectItemList_GetAssociatedSkill()));
+   Interface_ShowMessage(GetQueuedItem()->MagicItem_GetCannotCastString(effect),0,0,0,2.0f);
   }
  }else {
   Process* process=((Actor*)((char*)this-0x80))->process;
@@ -60591,7 +60613,7 @@ void Caster::FUN_007234e0(){
 namespace f3m_0073ded0 {
 struct Ret3 { int a; int b; int c; };
 
-struct ObjT { bool FUN_005a7ce0(void* a0, float* a1); };
+struct ObjT { bool TESPackage_GetAcquireRadius(void* a0, float* a1); };
 
 struct SysT { void TESDataHandler_EnumReferencesCloseToPoint(void* a0, Ret3* a1, float a2, Ret3* a3, float a4, void* a5, void* a6); };
 extern SysT* DAT_0106cdcc;
@@ -60756,7 +60778,7 @@ struct EntryT {
     int mode;
     void* value;
     EntryT(void* v, int m);
-    static void* operator new(unsigned int bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
+    static void* operator new(unsigned int bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
     static void operator delete(void* object);
 };
 
@@ -61322,7 +61344,7 @@ void* OwnerT::FUN_0073ded0(RefT* param1, void* param2)
     float f14 = 0.0f;
     unk8c = param2;
     unk84 = 0;
-    if (!vfn138() || !vfn138()->FUN_005a7ce0(param1, &f14))
+    if (!vfn138() || !vfn138()->TESPackage_GetAcquireRadius(param1, &f14))
         f14 = DAT_00f5e584;
     DAT_0106cdcc->TESDataHandler_EnumReferencesCloseToPoint(k3c, &buf, f14, param1->vfn125(), f14, (void*)FUN_0074ed80, param1);
     unk8c = 0;
@@ -61342,35 +61364,35 @@ void* OwnerT::FUN_0073ded0(RefT* param1, void* param2)
 
 // @f3 0x00721720
 namespace task1830 {
-extern "C" void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
+extern "C" void* __cdecl __RTDynamicCast_2(void*,int,const void*,const void*,int);
 extern int DAT_00f460a8,DAT_00f460c0,DAT_00f46a7c,DAT_00f47ac4,DAT_00f6be5c;
-struct Effects {bool FUN_00403250();bool FUN_00403450();};
+struct Effects {bool EffectItemList_IsHostile();bool EffectItemList_CanBePoison();};
 struct Item {virtual void v0();virtual void v4();virtual void v8();virtual void vc();virtual void v10();virtual void v14();virtual int GetMagicType();unsigned unk04,unk08;Effects effects;};
 struct Alchemy {unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;Effects effects;};
 struct Ingredient {unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4c;unsigned unk50;unsigned unk54;unsigned unk58;unsigned unk5c;unsigned unk60;unsigned unk64;unsigned unk68;unsigned unk6c;unsigned unk70;unsigned unk74;unsigned unk78;unsigned unk7c;unsigned unk80;unsigned unk84;unsigned unk88;unsigned unk8c;unsigned unk90;unsigned unk94;unsigned unk98;unsigned unk9c;unsigned char food;};
 struct Value {unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4c;unsigned unk50;unsigned unk54;unsigned unk58;unsigned unk5c;unsigned unk60;unsigned unk64;int index;};
-struct EffectItem {unsigned unk00,unk04,unk08,unk0c,unk10;Value* value;bool FUN_004023b0();};
+struct EffectItem {unsigned unk00,unk04,unk08,unk0c,unk10;Value* value;bool EffectItem_IsHostile();};
 struct Effect {unsigned unk00,unk04,unk08;EffectItem* item;unsigned unk10,unk14,flags;bool Flagged() const{return ((flags>>8)&1)!=0;}};
 struct AV {virtual void v0();virtual void v4();virtual void v8();virtual float Get(int);};
 struct Actor {virtual void v0();virtual void v4();virtual void v8();virtual void vc();virtual void v10();virtual void v14();virtual void v18();virtual void v1c();virtual void v20();virtual void v24();virtual void v28();virtual void v2c();virtual void v30();virtual void v34();virtual void v38();virtual void v3c();virtual void v40();virtual void v44();virtual void v48();virtual void v4c();virtual void v50();virtual void v54();virtual void v58();virtual void v5c();virtual void v60();virtual void v64();virtual void v68();virtual void v6c();virtual void v70();virtual void v74();virtual void v78();virtual void v7c();virtual void v80();virtual void v84();virtual void v88();virtual void v8c();virtual void v90();virtual void v94();virtual void v98();virtual void v9c();virtual void va0();virtual void va4();virtual void va8();virtual void vac();virtual void vb0();virtual void vb4();virtual void vb8();virtual void vbc();virtual void vc0();virtual void vc4();virtual void vc8();virtual void vcc();virtual void vd0();virtual void vd4();virtual void vd8();virtual void vdc();virtual void ve0();virtual void ve4();virtual void ve8();virtual void vec();virtual void vf0();virtual void vf4();virtual void vf8();virtual void vfc();virtual void v100();virtual void v104();virtual void v108();virtual void v10c();virtual void v110();virtual void v114();virtual void v118();virtual void v11c();virtual void v120();virtual void v124();virtual void v128();virtual void v12c();virtual void v130();virtual void v134();virtual void v138();virtual void v13c();virtual void v140();virtual void v144();virtual void v148();virtual void v14c();virtual void v150();virtual void v154();virtual void v158();virtual void v15c();virtual void v160();virtual void v164();virtual void v168();virtual void v16c();virtual void v170();virtual void v174();virtual void v178();virtual void v17c();virtual void v180();virtual void v184();virtual void v188();virtual void v18c();virtual void v190();virtual void v194();virtual void v198();virtual void v19c();virtual void v1a0();virtual void v1a4();virtual void v1a8();virtual void v1ac();virtual void v1b0();virtual void v1b4();virtual void v1b8();virtual void v1bc();virtual void v1c0();virtual void v1c4();virtual void v1c8();virtual void v1cc();virtual void v1d0();virtual void v1d4();virtual void v1d8();virtual void v1dc();virtual void v1e0();virtual void v1e4();virtual void v1e8();virtual void v1ec();virtual void v1f0();virtual void v1f4();virtual void v1f8();virtual void v1fc();virtual void v200();virtual void v204();virtual void v208();virtual void v20c();virtual void v210();virtual void v214();virtual void v218();virtual void v21c();virtual void v220();virtual void v224();virtual void v228();virtual void v22c();virtual void v230();virtual void v234();virtual void v238();virtual void v23c();virtual void v240();virtual void v244();virtual void v248();virtual void v24c();virtual void v250();virtual void v254();virtual void v258();virtual void v25c();virtual void v260();virtual void v264();virtual void v268();virtual void v26c();virtual void v270();virtual void v274();virtual void v278();virtual void v27c();virtual void v280();virtual void v284();virtual void v288();virtual void v28c();virtual void v290();virtual void v294();virtual void v298();virtual void v29c();virtual void v2a0();virtual void v2a4();virtual void v2a8();virtual void v2ac();virtual void v2b0();virtual void v2b4();virtual void v2b8();virtual void v2bc();virtual void v2c0();virtual void v2c4();virtual void v2c8();virtual void v2cc();virtual void v2d0();virtual void v2d4();virtual void v2d8();virtual void v2dc();virtual void v2e0();virtual void v2e4();virtual void v2e8();virtual void v2ec();virtual void v2f0();virtual void v2f4();virtual void v2f8();virtual void v2fc();virtual void v300();virtual void v304();virtual void v308();virtual void v30c();virtual void v310();virtual void v314();virtual void v318();virtual void v31c();virtual void v320();virtual void v324();virtual void v328();virtual void v32c();virtual void v330();virtual void v334();virtual void v338();virtual void v33c();virtual void v340();virtual void v344();virtual void v348();virtual void v34c();virtual void v350();virtual void v354();virtual void v358();virtual bool Limited();unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4c;unsigned unk50;unsigned unk54;unsigned unk58;unsigned unk5c;unsigned unk60;unsigned unk64;unsigned unk68;unsigned unk6c;unsigned unk70;unsigned unk74;unsigned unk78;unsigned unk7c;unsigned unk80;unsigned unk84;unsigned unk88;unsigned unk8c;unsigned unk90;unsigned unk94;unsigned unk98;AV values;};
-struct Setting {unsigned name;float value;float* FUN_00401eb0();};extern Setting DAT_00f61e98;
-float __cdecl FUN_00585810(float,float);
-struct Target {unsigned unk00,unk04,unk08,unk0c;AV values;float FUN_00721720(void*,Item*,Effect*);};
+struct Setting {unsigned name;float value;float* CombatController_SetActualMoveMode();};extern Setting DAT_00f61e98;
+float __cdecl MagicFormulas_GetMagicTargetResistance(float,float);
+struct Target {unsigned unk00,unk04,unk08,unk0c;AV values;float Actor_CheckResistance(void*,Item*,Effect*);};
 // pdb: Actor::CheckResistance | Actor_Magic.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCaster, apSpell, apActiveEffect
-float Target::FUN_00721720(void* caster,Item* item,Effect* effect){
-if(!item->effects.FUN_00403250() || effect->Flagged())return 1.0f;
-Alchemy* source=item->GetMagicType()==7 ? (Alchemy*)FUN_00c0050a(item,0,&DAT_00f460a8,&DAT_00f460c0,0):0;
-bool result=source && source->effects.FUN_00403450();
-if(source && !result && !effect->item->FUN_004023b0())return 1.0f;
-if(item->GetMagicType()==8){Ingredient* ingredient=(Ingredient*)FUN_00c0050a(item,0,&DAT_00f460a8,&DAT_00f46a7c,0);if(ingredient && (ingredient->food&2))return 1.0f;}
-FUN_00c0050a(caster,0,&DAT_00f6be5c,&DAT_00f47ac4,0);
+float Target::Actor_CheckResistance(void* caster,Item* item,Effect* effect){
+if(!item->effects.EffectItemList_IsHostile() || effect->Flagged())return 1.0f;
+Alchemy* source=item->GetMagicType()==7 ? (Alchemy*)__RTDynamicCast_2(item,0,&DAT_00f460a8,&DAT_00f460c0,0):0;
+bool result=source && source->effects.EffectItemList_CanBePoison();
+if(source && !result && !effect->item->EffectItem_IsHostile())return 1.0f;
+if(item->GetMagicType()==8){Ingredient* ingredient=(Ingredient*)__RTDynamicCast_2(item,0,&DAT_00f460a8,&DAT_00f46a7c,0);if(ingredient && (ingredient->food&2))return 1.0f;}
+__RTDynamicCast_2(caster,0,&DAT_00f6be5c,&DAT_00f47ac4,0);
 Actor* owner=(Actor*)((char*)this-0x8c);
 float target=!result && item->GetMagicType()!=5 ? 0.0f: values.Get(19);
 float resistance=0.0f;
 if(owner){int index=effect->item->value->index;if(index!=-1 && target==0.0)resistance=owner->values.Get(index);
-if(owner->Limited() && resistance>DAT_00f61e98.value)resistance=*DAT_00f61e98.FUN_00401eb0();}
-return FUN_00585810(target,resistance);
+if(owner->Limited() && resistance>DAT_00f61e98.value)resistance=*DAT_00f61e98.CombatController_SetActualMoveMode();}
+return MagicFormulas_GetMagicTargetResistance(target,resistance);
 }
 }
 
@@ -61380,7 +61402,7 @@ struct Bound {float x,y,z,radius;};extern Bound DAT_0108edc8;
 struct Node {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;Bound* bound;Bound& GetBound(){return bound?*bound:DAT_0108edc8;}};
 struct Package {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;unsigned char type;int unk24,unk28,unk2c,unk30;void* previous;};
 struct Extra {Package* FUN_0040bdd0();};
-struct Anim {bool FUN_0045e240();bool FUN_0045e180();};
+struct Anim {bool Animation_SpecialIdleWorking();bool Animation_SpecialIdleDonePlaying();};
 struct Actor {
 virtual void v000();
 virtual void v004();
@@ -61539,9 +61561,9 @@ int unk30;
 int unk34;
 int unk38;
 int unk3c;
-Extra extra;float FUN_004edbf0(Actor*,bool,bool);bool FUN_006f7390();};
+Extra extra;float TESObjectREFR_GetDistanceFromReference(Actor*,bool,bool);bool FUN_006f7390();};
 extern Actor* DAT_0107a104;extern double DAT_00dc3af8;extern float DAT_00f5ec74,DAT_01090bac;
-struct Setting {float* FUN_00401eb0();};extern Setting DAT_00f5e700;
+struct Setting {float* CombatController_SetActualMoveMode();};extern Setting DAT_00f5e700;
 struct Process {
 virtual void p000();
 virtual void p004();
@@ -62117,20 +62139,21 @@ void Process::FUN_0072b790(Actor* actor){
  Package* package;Anim* animation;float value;
  package=GetPackage();animation=actor->GetAnim();
  if(package&&package->type==28)package=actor->extra.FUN_0040bdd0();
- if(GetState()&&!animation->FUN_0045e240()&&animation->FUN_0045e180())SetState(false);
+ if(GetState()&&!animation->Animation_SpecialIdleWorking()&&animation->Animation_SpecialIdleDonePlaying())SetState(false);
  value=actor->Get3D()->GetBound().radius;
- if(animationState||actor->FUN_004edbf0(DAT_0107a104,false,true)>DAT_00f5ec74*(float)(value*DAT_00dc3af8))return;
+ if(animationState||actor->TESObjectREFR_GetDistanceFromReference(DAT_0107a104,false,true)>DAT_00f5ec74*(float)(value*DAT_00dc3af8))return;
  if(package&&(package->previous||package->type==26))return;
- if(animation&&!animation->FUN_0045e240()&&animation->FUN_0045e180()&&GetAction()==-1&&!actor->FUN_006f7390()&&!actor->IsBusy()){
+ if(animation&&!animation->Animation_SpecialIdleWorking()&&animation->Animation_SpecialIdleDonePlaying()&&GetAction()==-1&&!actor->FUN_006f7390()&&!actor->IsBusy()){
  value=GetTimer();
- if(value<0.0&&*DAT_00f5e700.FUN_00401eb0()!=0.0){Play(actor,0,2,true,false,true);SetTimer(*DAT_00f5e700.FUN_00401eb0());}
+ if(value<0.0&&*DAT_00f5e700.CombatController_SetActualMoveMode()!=0.0){Play(actor,0,2,true,false,true);SetTimer(*DAT_00f5e700.CombatController_SetActualMoveMode());}
  else {value-=DAT_01090bac;SetTimer(value);}
  }
 }
 }
 
 // @f3 0x00721af0
-struct CasterEffectsList { bool FUN_00403250(); };
+// name: medium confidence, the symbol link and a separate reading agree
+struct CasterEffectsList { bool EffectItemList_IsHostile(); };
 
 class MagicItem {
 
@@ -62228,9 +62251,9 @@ public:
 
     virtual ~MagicCaster();
 
-    bool FUN_006b85b0(MagicCaster*,MagicItem*,CastOrigin*,bool);
+    bool MagicTarget_AddTarget(MagicCaster*,MagicItem*,CastOrigin*,bool);
 
-    bool FUN_00721af0(MagicCaster*,MagicItem*,CastOrigin*,bool);
+    bool Actor_AddTarget(MagicCaster*,MagicItem*,CastOrigin*,bool);
 
 };
 
@@ -62914,7 +62937,7 @@ class Actor : public CasterActorBase, public MagicCaster {
 
 public:
 
-    bool FUN_006f7ba0();
+    bool Actor_GetGhost();
 
 };
 
@@ -62924,7 +62947,7 @@ extern void* DAT_0107a104;
 
 void __cdecl Script_SetActionFlag(Actor*,void*,unsigned int);
 
-void __cdecl FUN_00619550(Actor*);
+void __cdecl Interface_SetEnemyActor(Actor*);
 
 }
 
@@ -62940,10 +62963,10 @@ __forceinline Actor& MagicCaster::ActorOwner() {
 
 // pdb: Actor::AddTarget | Actor_Magic.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: PlayerCharacter::SetRefraction)
 // pdb params: apCaster, apSpell, apActiveEffect, abAreaTarget
-bool MagicCaster::FUN_00721af0(MagicCaster* caster,MagicItem* item,CastOrigin* origin,bool allow) {
-    if(ActorOwner().FUN_006f7ba0() && item->GetType18()!=4) return false;
-    bool result=FUN_006b85b0(caster,item,origin,false);
-    if(item->effects0C.FUN_00403250()) {
+bool MagicCaster::Actor_AddTarget(MagicCaster* caster,MagicItem* item,CastOrigin* origin,bool allow) {
+    if(ActorOwner().Actor_GetGhost() && item->GetType18()!=4) return false;
+    bool result=MagicTarget_AddTarget(caster,item,origin,false);
+    if(item->effects0C.EffectItemList_IsHostile()) {
         int kind=item->GetType18();
         if(kind!=1 && kind!=4 && kind!=10) {
             Actor* other=dynamic_cast<Actor*>(caster);
@@ -62957,7 +62980,7 @@ bool MagicCaster::FUN_00721af0(MagicCaster* caster,MagicItem* item,CastOrigin* o
                     }
                 }
                 if(item->GetType18()!=7 && apply) ActorOwner().Notify4AC(other,origin);
-                if(static_cast<void*>(other)==caster_dispatch_fast_b::DAT_0107a104) caster_dispatch_fast_b::FUN_00619550(&ActorOwner());
+                if(static_cast<void*>(other)==caster_dispatch_fast_b::DAT_0107a104) caster_dispatch_fast_b::Interface_SetEnemyActor(&ActorOwner());
             }
         }
     }
@@ -62965,12 +62988,13 @@ bool MagicCaster::FUN_00721af0(MagicCaster* caster,MagicItem* item,CastOrigin* o
 }
 
 // @f3 0x0072f370
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0072f370 {
 namespace Task1888 {
 struct Actor104;struct Item104;
 struct Vec {float x,y,z;Vec(){} Vec FUN_004229a0(const Vec&)const;double FUN_00432bd0();};
 struct Setting{int* FUN_004241e0();};extern Setting DAT_00f5e934;
-struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap{void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct Actor104{
 virtual void unused000();
 virtual void unused004();
@@ -63478,7 +63502,7 @@ int unk5ac;
 int unk5b0;
 int control;
 bool controlFlag;
-bool FUN_006f8d70();bool Disabled(){return (flags>>5)&1;}bool Flag800(){return (flags>>11)&1;}void* TESObjectREFR_GetTeleport();const Vec& FUN_004e7580();int FUN_004e8880();void* Cell(){return cell;}void Actor_SetPathfindingGoal(const Vec&,void*,int,float,int);int FUN_007650b0();void TESObjectREFR_Activate(Actor104*,int,int,int);bool FUN_0076c8e0();void SetControl(int value,bool flag){control=value;controlFlag=flag;}
+bool FUN_006f8d70();bool Disabled(){return (flags>>5)&1;}bool Flag800(){return (flags>>11)&1;}void* TESObjectREFR_GetTeleport();const Vec& FUN_004e7580();int FUN_004e8880();void* Cell(){return cell;}void Actor_SetPathfindingGoal(const Vec&,void*,int,float,int);int FUN_007650b0();void TESObjectREFR_Activate(Actor104*,int,int,int);bool PlayerCharacter_IsSleepingorResting();void SetControl(int value,bool flag){control=value;controlFlag=flag;}
 };extern Actor104* DAT_0107a104;
 struct Package104{
 virtual void unused000();
@@ -63579,9 +63603,9 @@ int unk30;
 int unk34;
 int unk38;
 int packageCount;
-void FUN_005a4a30(Actor104*,bool);unsigned char Type(){return packageType;}float FUN_005a6550(Actor104*,int);bool Flag4(){return (flags>>2)&1;}int Kind(){return packageKind;}int Count(){return packageCount;}
+void FUN_005a4a30(Actor104*,bool);unsigned char Type(){return packageType;}float TESPackage_GetPackageRadiusActorToRefTarget(Actor104*,int);bool Flag4(){return (flags>>2)&1;}int Kind(){return packageKind;}int Count(){return packageCount;}
 };
-struct Item104{int unk00,value;bool flag8,flag9;short unk0a;int option;static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);}};
+struct Item104{int unk00,value;bool flag8,flag9;short unk0a;int option;static void operator delete(void*p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 struct Proc104{
 virtual void unused000();
 virtual void unused004();
@@ -63922,11 +63946,11 @@ int remaining;
 int unk5c;
 int unk60;
 Item104* item;
-bool FUN_007527c0(Actor104*);bool FUN_0072f370(Actor104*,int);
+bool MiddleHighProcess_DidPathingFail(Actor104*);bool HighProcess_ProcessActivateOneHour(Actor104*,int);
 };
 // pdb: HighProcess::ProcessActivateOneHour | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor, afTimeDelta
-bool Proc104::FUN_0072f370(Actor104* actor, int unused)
+bool Proc104::HighProcess_ProcessActivateOneHour(Actor104* actor, int unused)
 {
     Package104* pPackage = 0;
     bool bClose = false;
@@ -63964,7 +63988,7 @@ bool Proc104::FUN_0072f370(Actor104* actor, int unused)
         }
         else
             bClose = pPackage->v144(actor, 0);
-        if (!bClose && !FUN_007527c0(actor))
+        if (!bClose && !MiddleHighProcess_DidPathingFail(actor))
         {
             if (actor->v214())
                 v2ac(actor);
@@ -63975,7 +63999,7 @@ bool Proc104::FUN_0072f370(Actor104* actor, int unused)
             else
                 kPosition = target->FUN_004e7580();
             actor->Actor_SetPathfindingGoal(kPosition, target->Cell(),
-                                target->FUN_004e8880(), pPackage->FUN_005a6550(actor, 0), 0);
+                                target->FUN_004e8880(), pPackage->TESPackage_GetPackageRadiusActorToRefTarget(actor, 0), 0);
             if (!actor->FUN_007650b0())
             {
                 void* marker3 = target->TESObjectREFR_GetTeleport();
@@ -63991,7 +64015,7 @@ bool Proc104::FUN_0072f370(Actor104* actor, int unused)
             else
                 return false;
         }
-        if (bClose && (!FUN_007527c0(actor) || !pPackage->Flag4()))
+        if (bClose && (!MiddleHighProcess_DidPathingFail(actor) || !pPackage->Flag4()))
         {
             if (!target->v100())
             {
@@ -64003,7 +64027,7 @@ bool Proc104::FUN_0072f370(Actor104* actor, int unused)
                     {
                         Item104* pOldItem = item;
                         Item104* pReleaseItem = pOldItem;
-                        if(pReleaseItem) DAT_01090a78.FUN_0086ba60(pReleaseItem);
+                        if(pReleaseItem) DAT_01090a78.MemoryManager_Deallocate(pReleaseItem);
                     }
                     item = 0;
                     v12c(0);
@@ -64025,7 +64049,7 @@ bool Proc104::FUN_0072f370(Actor104* actor, int unused)
             }
             else
             {
-                if (target == DAT_0107a104 && (DAT_0107a104)->FUN_0076c8e0() &&
+                if (target == DAT_0107a104 && (DAT_0107a104)->PlayerCharacter_IsSleepingorResting() &&
                     !(DAT_0107a104)->mode)
                 {
                     (DAT_0107a104)->SetControl(0, true);
@@ -64041,7 +64065,7 @@ bool Proc104::FUN_0072f370(Actor104* actor, int unused)
                         {
                             Item104* old227 = item;
                             Item104* release25 = old227;
-                            if(release25) DAT_01090a78.FUN_0086ba60(release25);
+                            if(release25) DAT_01090a78.MemoryManager_Deallocate(release25);
                         }
                         item = 0;
                         v12c(0);
@@ -64067,6 +64091,7 @@ bool Proc104::FUN_0072f370(Actor104* actor, int unused)
 }   // namespace f3m_0072f370
 
 // @f3 0x0072dac0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace Interaction1889 {
 struct InteractionActor;
 struct InteractionProcess;
@@ -64074,11 +64099,11 @@ struct InteractionPackage;
 struct InteractionPoint;
 struct InteractionRange
 {
-    int FUN_004a0890();
+    int BaseProcess_GetInstanceDataThatIsRunning();
 };
 struct InteractionTarget
 {
-    bool FUN_004e7210();
+    bool TESObjectREFR_IsFurniture();
 };
 struct InteractionPoint
 {
@@ -64216,8 +64241,8 @@ struct InteractionPackage
     InteractionRange* FUN_00671d10(){return range;}
     bool FUN_0067a480(){return (flags>>13)&1;}
     bool FUN_0067a4f0(){return (flags>>17)&1;}
-    InteractionPackage* FUN_005a3ca0();
-    bool FUN_005a3ce0();
+    InteractionPackage* TESPackage_GetDialogueTopic();
+    bool TESPackage_GetDialogueNoHeadtrack();
     unsigned char FUN_0041ca90(){return type;}
     void FUN_005a4a30(InteractionActor*, int);
     InteractionActor* DialoguePackage_GetTargetOfConversation();
@@ -64225,7 +64250,7 @@ struct InteractionPackage
     bool FUN_008e9620(){return flagc2!=0;}
     void* FUN_0055b980(){return stateData;}
     int FUN_009611e0(){return packageType;}
-    bool FUN_008e95c0(){return flagbf!=0;}
+    bool bhkCharacterController_GetBumpedBody(){return flagbf!=0;}
     bool GetByteAtOffsetC0(){return flagc0!=0;}
     bool GetByteAtBD(){return flagbd!=0;}
     bool TESPackage_GetDialogueDoNotControlTarget();
@@ -64744,7 +64769,7 @@ struct InteractionProcess
     int unk38;
     int unk3c;
     InteractionActor* target;
-    bool FUN_0072dac0(InteractionActor* actor);
+    bool HighProcess_ProcessDialogueActivate(InteractionActor* actor);
 };
 struct InteractionActor
 {
@@ -65033,32 +65058,32 @@ struct InteractionActor
  unsigned int unk058;
  unsigned int unk05c;
  InteractionProcess* process;unsigned unk64;InteractionActor* interactionTarget;
-    float FUN_004edbf0(InteractionActor*, int, int);
+    float TESObjectREFR_GetDistanceFromReference(InteractionActor*, int, int);
     bool FUN_006f8d70();
     void FUN_006f8ca0(int);
     bool FUN_0045c200();
     void FUN_006f5b30();
-    void FUN_006f8ab0(InteractionActor*, float, int);
+    void Actor_SetPathfindingGoal_2(InteractionActor*, float, int);
     bool FUN_006f8d80();
     bool FUN_006f8da0();
-    bool FUN_00705930(int, InteractionActor*, int, int, int);
+    bool Actor_LineOfSight(int, InteractionActor*, int, int, int);
     InteractionProcess* FUN_008d8520(){return process;}
     void FUN_0057bd60(InteractionActor* p){interactionTarget=p;}
     InteractionPackage* Actor_GetPackageSetAsPcurrent();
     void Actor_EndInterruptPackage(int);
     InteractionPackage* MobileObject_GetCurrentPackage();
-    void FUN_006f8ce0();
+    void Actor_StopMoving();
     InteractionProcess* FUN_007af430(){return base;}
     void FUN_006f8b80(InteractionPoint*);
-    bool FUN_006fa5d0();
+    bool Actor_IsTryingToEnterFurniture();
 };
 extern InteractionActor* DAT_0107a104;
-InteractionPackage* __cdecl FUN_00563cf0(int, int);
+InteractionPackage* __cdecl TESTopic_GetTopic(int, int);
 // Advances the interaction process for actor: checks package state, distance and pairing, then approaches, finishes or updates packages accordingly.
 // @fnv 0x008e8600
 // pdb: HighProcess::ProcessDialogueActivate | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor
-bool InteractionProcess::FUN_0072dac0(InteractionActor* actor)
+bool InteractionProcess::HighProcess_ProcessDialogueActivate(InteractionActor* actor)
 {
     InteractionPackage* packageCurrent = GetAssignedPackage();
     if (!target)
@@ -65079,10 +65104,10 @@ bool InteractionProcess::FUN_0072dac0(InteractionActor* actor)
         {
             float range = 0.0f;
             if (packageCurrent->FUN_00671d10())
-                range = (float)packageCurrent->FUN_00671d10()->FUN_004a0890();
+                range = (float)packageCurrent->FUN_00671d10()->BaseProcess_GetInstanceDataThatIsRunning();
             if (range <= 0.0)
                 range = 120.0f;
-            if (actor->FUN_004edbf0(target, 0, 0) > range)
+            if (actor->TESObjectREFR_GetDistanceFromReference(target, 0, 0) > range)
             {
                 if (actor->GetState())
                 {
@@ -65099,7 +65124,7 @@ bool InteractionProcess::FUN_0072dac0(InteractionActor* actor)
                             actor->FUN_006f5b30();
                         actor->FUN_006f8ca0(0x400);
                     }
-                    actor->FUN_006f8ab0(target, range, 0);
+                    actor->Actor_SetPathfindingGoal_2(target, range, 0);
                 }
                 return true;
             }
@@ -65107,12 +65132,12 @@ bool InteractionProcess::FUN_0072dac0(InteractionActor* actor)
             {
                 Approach(actor);
             }
-            if ((actor->FUN_006f8d80() && !actor->FUN_006f8da0()) || !actor->FUN_00705930(0, DAT_0107a104, 1, 0, 0))
+            if ((actor->FUN_006f8d80() && !actor->FUN_006f8da0()) || !actor->Actor_LineOfSight(0, DAT_0107a104, 1, 0, 0))
                 return true;
-            InteractionPackage* fallback = packageCurrent->FUN_005a3ca0();
+            InteractionPackage* fallback = packageCurrent->TESPackage_GetDialogueTopic();
             if (!fallback)
-                fallback = FUN_00563cf0(1, 0);
-            if (contact && target != DAT_0107a104 && !packageCurrent->FUN_005a3ce0())
+                fallback = TESTopic_GetTopic(1, 0);
+            if (contact && target != DAT_0107a104 && !packageCurrent->TESPackage_GetDialogueNoHeadtrack())
             {
                 contact->FUN_008d8520()->ClearState(0);
                 contact->FUN_008d8520()->SetInteractionTarget(actor);
@@ -65168,7 +65193,7 @@ bool InteractionProcess::FUN_0072dac0(InteractionActor* actor)
         return false;
     }
     if (aDialog == GetCurrentPackage() && GetSecondaryPackage() && GetSecondaryPackage()->FUN_009611e0() == 37 &&
-        aDialog->FUN_005a4020() && aDialog->FUN_008e95c0() && !aDialog->GetByteAtOffsetC0() &&
+        aDialog->FUN_005a4020() && aDialog->bhkCharacterController_GetBumpedBody() && !aDialog->GetByteAtOffsetC0() &&
         !aDialog->CheckPair(speaker, recipientX, 0, -1.0f, 0))
     {
         actor->Actor_EndInterruptPackage(0);
@@ -65239,8 +65264,8 @@ bool InteractionProcess::FUN_0072dac0(InteractionActor* actor)
                 (aDialog->CheckPair(speaker, actor, 0, -1.0f, 1) && !aDialog->CheckState(actor, 0)))
             {
                 if (aDialog->FUN_008e9620() || !aDialog->TESPackage_GetLocationReference(actor) ||
-                    !aDialog->TESPackage_GetLocationReference(actor)->FUN_004e7210() ||
-                    (aDialog->TESPackage_GetLocationReference(actor)->FUN_004e7210() &&
+                    !aDialog->TESPackage_GetLocationReference(actor)->TESObjectREFR_IsFurniture() ||
+                    (aDialog->TESPackage_GetLocationReference(actor)->TESObjectREFR_IsFurniture() &&
                      (actor->GetState() == 4 || actor->GetState() == 9)))
                 {
                     aDialog->SetByteAtOffsetC2(1);
@@ -65254,7 +65279,7 @@ bool InteractionProcess::FUN_0072dac0(InteractionActor* actor)
             }
             else if (aDialog->FUN_005a4020() && aDialog->CheckPair(speaker, actor, 0, -1.0f, 1))
             {
-                actor->FUN_006f8ce0();
+                actor->Actor_StopMoving();
                 aDialog->SetByteAtOffsetC2(1);
                 actor->FUN_008d8520()->Notify(4, DAT_0107a104);
                 DAT_0107a104->FUN_007af430()->Request(DAT_0107a104, actor, 0, 0, 1);
@@ -65264,15 +65289,15 @@ bool InteractionProcess::FUN_0072dac0(InteractionActor* actor)
     }
     if (actor == speaker)
     {
-        if (aDialog->FUN_008e95c0())
+        if (aDialog->bhkCharacterController_GetBumpedBody())
         {
             float distance =
-                packageCurrent->FUN_00671d10() ? (float)packageCurrent->FUN_00671d10()->FUN_004a0890() : 0.0f;
+                packageCurrent->FUN_00671d10() ? (float)packageCurrent->FUN_00671d10()->BaseProcess_GetInstanceDataThatIsRunning() : 0.0f;
             distance = distance <= 0.0 ? 400.0f : distance;
             bool within = false;
             if (actor->FUN_006f8d70())
             {
-                within = actor->FUN_004edbf0(recipientX, 0, 0) > distance;
+                within = actor->TESObjectREFR_GetDistanceFromReference(recipientX, 0, 0) > distance;
             }
             else
             {
@@ -65282,7 +65307,7 @@ bool InteractionProcess::FUN_0072dac0(InteractionActor* actor)
                 within = point.FUN_0046c090() > 10000.0;
             }
             if (within)
-                actor->FUN_006f8ab0(recipientX, distance, 0);
+                actor->Actor_SetPathfindingGoal_2(recipientX, distance, 0);
         }
         else
         {
@@ -65319,13 +65344,13 @@ bool InteractionProcess::FUN_0072dac0(InteractionActor* actor)
         }
         else if (actor->GetState() != 0)
         {
-            if (actor->GetState() == 4 && aDialog->TESPackage_GetLocationReference(actor) && aDialog->TESPackage_GetLocationReference(actor)->FUN_004e7210())
+            if (actor->GetState() == 4 && aDialog->TESPackage_GetLocationReference(actor) && aDialog->TESPackage_GetLocationReference(actor)->TESObjectREFR_IsFurniture())
             {
                 if (aDialog == GetCurrentPackage())
                     Finish(actor, 2);
                 return false;
             }
-            else if (actor->GetState() == 4 || actor->GetState() == 9 || actor->FUN_006fa5d0())
+            else if (actor->GetState() == 4 || actor->GetState() == 9 || actor->Actor_IsTryingToEnterFurniture())
             {
                 if (aDialog == GetCurrentPackage())
                     Finish(actor, 2);
@@ -65343,6 +65368,7 @@ bool InteractionProcess::FUN_0072dac0(InteractionActor* actor)
 }
 
 // @f3 0x007362e0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007362e0 {
 namespace Task1894 {
 struct Actor63;struct Form63;
@@ -65409,9 +65435,9 @@ float minimum;
 float maximum;
 FUN_00601cc0();void FUN_00600ff0();~FUN_00601cc0(){FUN_00600ff0();}void AssignPathingLocation(const FUN_005fd4e0&l){location.FUN_005fc480(l);}void Minimum(float f){minimum=f;}void Maximum(float f){maximum=f;}};
 typedef FUN_005fd4e0 Location63;typedef FUN_00601cc0 Query63;
-struct Target63{Actor63* FUN_005acd80();int FUN_005acce0();};
+struct Target63{Actor63* FUN_005acd80();int PackageLocation_GetLocType();};
 struct Equipment63{int unk00,unk04;Form63* form;Form63* GetForm(){return form;}};
-struct Controller63{bool FUN_007dde60();};
+struct Controller63{bool ActorMover_IsPathingComplete();};
 struct Actor63{
 virtual void unused000();
 virtual void unused004();
@@ -65768,7 +65794,7 @@ int unk178;
 int unk17c;
 int unk180;
 Controller63* controller;
-Equipment63* FUN_006f6460();Form63* Form(){return form;}Vec63* Rotation(){return &rotation;}void FUN_00703490(float,int);bool FUN_006f8d70();Cell63* Cell(){return cell;}float FUN_004e7e00(const Vec63&);void* FUN_004e8880();bool Actor_SetPathfindingGoal(const Vec63&,Cell63*,void*,float,int);float FUN_006f6590();void* Actor_GetActorBaseEnergyLevel();const char* FUN_004e9a10();bool FUN_004e6e30(unsigned,int);
+Equipment63* Actor_GetBestFood();Form63* Form(){return form;}Vec63* Rotation(){return &rotation;}void FUN_00703490(float,int);bool FUN_006f8d70();Cell63* Cell(){return cell;}float TESObjectREFR_GetDistanceFromPoint(const Vec63&);void* FUN_004e8880();bool Actor_SetPathfindingGoal(const Vec63&,Cell63*,void*,float,int);float Actor_GetFatiguePercentage();void* Actor_GetActorBaseEnergyLevel();const char* TESObjectREFR_GetFullName();bool TESObjectREFR_GetMarkerUsed(unsigned,int);
 };
 struct Package63{
 virtual void unused000();
@@ -65865,7 +65891,7 @@ Target63* target;
 unsigned TESPackage_GetLocationRadius(Actor63*);unsigned Kind(){return kind;}int Type(){return type;}void TESPackage_GetLocationCoord(Vec63&,Actor63*);Target63* Target(){return target;}
 };
 struct CellMap63{Cell63* TESDataHandler_GetCellFromWorldCoord(float,float,void*,int);};extern CellMap63* DAT_0106cdcc;extern Form63* DAT_01071664;extern float DAT_01090bac;extern char DAT_00e15084[];
-void FUN_005f6700(Query63&,Vec63&);float FUN_0090d870(float,float);float AiFormulas_ComputeTimeTillNextWander(void*,float);Actor63* FUN_006193c0();extern "C" int __cdecl FUN_00c00b80(char*,const char*,...);void FUN_006195d0(const char*);
+void Pathing_FindClosePoint(Query63&,Vec63&);float FUN_0090d870(float,float);float AiFormulas_ComputeTimeTillNextWander(void*,float);Actor63* FUN_006193c0();extern "C" int __cdecl FUN_00c00b80(char*,const char*,...);void FUN_006195d0(const char*);
 struct Process63{
 virtual void unused000();
 virtual void unused004();
@@ -66392,11 +66418,11 @@ int unk318;
 int unk31c;
 int unk320;
 bool disabled;
-void FUN_00756470();void FUN_007362e0(Actor63*,const Vec63*,float);
+void FUN_00756470();void HighProcess_ProcessWander(Actor63*,const Vec63*,float);
 };
 // pdb: HighProcess::ProcessWander | HighProcess.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: apActor, apCenter, afRadius
-void Process63::FUN_007362e0(Actor63* actor, const Vec63* overridePosition, float distanceOverride)
+void Process63::HighProcess_ProcessWander(Actor63* actor, const Vec63* overridePosition, float distanceOverride)
 {
     if (disabled)
     {
@@ -66424,7 +66450,7 @@ void Process63::FUN_007362e0(Actor63* actor, const Vec63* overridePosition, floa
             }
             break;
         case 3: {
-            Equipment63* item = actor->FUN_006f6460();
+            Equipment63* item = actor->Actor_GetBestFood();
             if (!package19->Valid(actor, 0, -1.0f, 0))
             {
                 Reset(actor);
@@ -66475,7 +66501,7 @@ void Process63::FUN_007362e0(Actor63* actor, const Vec63* overridePosition, floa
     if (packageTarget31)
     {
         target3 = packageTarget31->FUN_005acd80();
-        if (!target3 && packageTarget31->FUN_005acce0() == 1)
+        if (!target3 && packageTarget31->PackageLocation_GetLocType() == 1)
         {
             atCurrent25 = true;
             destination16 = *actor->Position();
@@ -66512,7 +66538,7 @@ void Process63::FUN_007362e0(Actor63* actor, const Vec63* overridePosition, floa
         Apply(actor, 0x101, 1);
         return;
     }
-    if (actor->controller->FUN_007dde60() && (actor->State() == 4 || actor->State() == 0 || actor->State() == 9))
+    if (actor->controller->ActorMover_IsPathingComplete() && (actor->State() == 4 || actor->State() == 0 || actor->State() == 9))
     {
         Vec63 position18 = *actor->Position();
         Cell63* cell14 = actor->Cell();
@@ -66532,13 +66558,13 @@ void Process63::FUN_007362e0(Actor63* actor, const Vec63* overridePosition, floa
             if (atCurrent25)
                 range19 = 800.0f;
 
-            if (actor->FUN_004e7e00(position18) <= 20.0)
+            if (actor->TESObjectREFR_GetDistanceFromPoint(position18) <= 20.0)
             {
                 Query63 interiorQuery;
                 interiorQuery.AssignPathingLocation(Location63(destination16, cell14));
                 interiorQuery.Minimum(FUN_0090d870(32.0f, (float)(range19 * 0.75)));
                 interiorQuery.Maximum(range19);
-                FUN_005f6700(interiorQuery, position18);
+                Pathing_FindClosePoint(interiorQuery, position18);
             }
         }
         else
@@ -66550,10 +66576,10 @@ void Process63::FUN_007362e0(Actor63* actor, const Vec63* overridePosition, floa
                 exteriorQuery.AssignPathingLocation(Location63(destination16, cell14));
                 exteriorQuery.Minimum(FUN_0090d870(32.0f, (float)(range19 * 0.75)));
                 exteriorQuery.Maximum(range19);
-                FUN_005f6700(exteriorQuery, position18);
+                Pathing_FindClosePoint(exteriorQuery, position18);
             }
         }
-        if (actor->FUN_004e7e00(position18) <= 5.0)
+        if (actor->TESObjectREFR_GetDistanceFromPoint(position18) <= 5.0)
             timer = 0.0f;
         if (timer > 10.0)
         {
@@ -66571,7 +66597,7 @@ void Process63::FUN_007362e0(Actor63* actor, const Vec63* overridePosition, floa
                 correctionQuery.AssignPathingLocation(Location63(destination16, actor->Cell()));
                 correctionQuery.Minimum((float)(range19 / 2.0));
                 correctionQuery.Maximum(range19);
-                FUN_005f6700(correctionQuery, position18);
+                Pathing_FindClosePoint(correctionQuery, position18);
 
             }
             if (actor->State() != 0)
@@ -66583,14 +66609,14 @@ void Process63::FUN_007362e0(Actor63* actor, const Vec63* overridePosition, floa
             }
             if (!actor->Actor_SetPathfindingGoal(position18, actor->Cell(), actor->FUN_004e8880(), 50.0f, 0))
                 return;
-            if (actor->FUN_004e7e00(position18) < 50.0)
+            if (actor->TESObjectREFR_GetDistanceFromPoint(position18) < 50.0)
                 timer = 0.0f;
             else
-                timer = AiFormulas_ComputeTimeTillNextWander(actor->Actor_GetActorBaseEnergyLevel(), actor->FUN_006f6590());
+                timer = AiFormulas_ComputeTimeTillNextWander(actor->Actor_GetActorBaseEnergyLevel(), actor->Actor_GetFatiguePercentage());
             if (FUN_006193c0() == actor)
             {
                 char message[300];
-                FUN_00c00b80(message, DAT_00e15084, actor->FUN_004e9a10(), position18.x, position18.y);
+                FUN_00c00b80(message, DAT_00e15084, actor->TESObjectREFR_GetFullName(), position18.x, position18.y);
                 FUN_006195d0(message);
             }
         }
@@ -66605,15 +66631,15 @@ void Process63::FUN_007362e0(Actor63* actor, const Vec63* overridePosition, floa
             }
             if (!actor->Actor_SetPathfindingGoal(position18, actor->Cell(), actor->FUN_004e8880(), 50.0f, 0))
                 return;
-            if (actor->FUN_004e7e00(position18) < 50.0)
+            if (actor->TESObjectREFR_GetDistanceFromPoint(position18) < 50.0)
                 timer = 0.0f;
             else
-                timer = AiFormulas_ComputeTimeTillNextWander(actor->Actor_GetActorBaseEnergyLevel(), actor->FUN_006f6590());
+                timer = AiFormulas_ComputeTimeTillNextWander(actor->Actor_GetActorBaseEnergyLevel(), actor->Actor_GetFatiguePercentage());
         }
     }
     else if (!actor->FUN_006f8d70())
     {
-        if (furniture && furniture->FUN_004e6e30(furnitureIndex, 1))
+        if (furniture && furniture->TESObjectREFR_GetMarkerUsed(furnitureIndex, 1))
         {
             Reset(actor);
             timer = 0.0f;
@@ -66639,7 +66665,7 @@ void Process63::FUN_007362e0(Actor63* actor, const Vec63* overridePosition, floa
 extern double DAT_00dbb288;
 extern float DAT_00db5744;
 namespace f3m_0072c3a0 {
-struct RandomFE { unsigned int FUN_0086c4b0(int maxValue); };
+struct RandomFE { unsigned int BSRandom_UnsignedInt(int maxValue); };
 extern RandomFE* __cdecl FUN_0044a2d0();
 struct VectorFE {
     float x,y,z;
@@ -66653,12 +66679,12 @@ struct VectorFE {
 static __forceinline float RandomFractionFE()
 {
     RandomFE* generator=FUN_0044a2d0();
-    unsigned int value=generator->FUN_0086c4b0(-1);
+    unsigned int value=generator->BSRandom_UnsignedInt(-1);
     return (float)((float)value*DAT_00dbb288);
 }
 // pdb: HighProcess::ComputeRandomPoint | HighProcess.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aStartPoint, afMaxRadius, afMinRadius, bRandZ
-VectorFE* FUN_0072c3a0(VectorFE* output,VectorFE center,float rangeA,float rangeB,bool includeZ)
+VectorFE* HighProcess_ComputeRandomPoint(VectorFE* output,VectorFE center,float rangeA,float rangeB,bool includeZ)
 {
     float r0=RandomFractionFE();
     float r1=RandomFractionFE();
@@ -66683,11 +66709,11 @@ namespace ForwardCasterRequest {
 struct MagicCaster;
 struct Object {virtual void V000();virtual void V004();virtual void V008();virtual void V00C();virtual void V010();virtual void V014();virtual void V018();virtual void V01C();virtual void V020();virtual void V024();virtual void V028();virtual void V02C();virtual void V030();virtual void V034();virtual void V038();virtual void V03C();virtual void V040();virtual void V044();virtual void V048();virtual void V04C();virtual void V050();virtual void V054();virtual void V058();virtual void V05C();virtual void V060();virtual void V064();virtual void V068();virtual void V06C();virtual void V070();virtual void V074();virtual void V078();virtual void V07C();virtual void V080();virtual void V084();virtual void V088();virtual void V08C();virtual void V090();virtual void V094();virtual void V098();virtual void V09C();virtual void V0A0();virtual void V0A4();virtual void V0A8();virtual void V0AC();virtual void V0B0();virtual void V0B4();virtual void V0B8();virtual void V0BC();virtual void V0C0();virtual void V0C4();virtual void V0C8();virtual void V0CC();virtual void V0D0();virtual void V0D4();virtual void V0D8();virtual void V0DC();virtual void V0E0();virtual void V0E4();virtual void V0E8();virtual void V0EC();virtual void V0F0();virtual void V0F4();virtual void V0F8();virtual void V0FC();virtual void V100();virtual void V104();virtual void V108();virtual void V10C();virtual void V110();virtual void V114();virtual void V118();virtual void V11C();virtual void V120();virtual void V124();virtual void V128();virtual void V12C();virtual void V130();virtual void V134();virtual void V138();virtual void V13C();virtual void V140();virtual void V144();virtual void V148();virtual void V14C();virtual void V150();virtual void V154();virtual void V158();virtual void V15C();virtual void V160();virtual void V164();virtual void V168();virtual void V16C();virtual void V170();virtual void V174();virtual void V178();virtual void V17C();virtual void V180();virtual void V184();virtual void V188();virtual void V18C();virtual void V190();virtual void V194();virtual void V198();virtual void V19C();virtual void V1A0();virtual void V1A4();virtual void V1A8();virtual void V1AC();virtual void V1B0();virtual void V1B4();virtual void V1B8();virtual void V1BC();virtual void V1C0();virtual void V1C4();virtual void V1C8();virtual void V1CC();virtual void V1D0();virtual void V1D4();virtual void V1D8();virtual void V1DC();virtual void V1E0();virtual void V1E4();virtual void V1E8();virtual void V1EC();virtual void V1F0();virtual void V1F4();virtual void V1F8();virtual void V1FC();virtual void V200();virtual void V204();virtual void V208();virtual void V20C();virtual void V210();virtual void V214();virtual void V218();virtual void V21C();virtual void V220();virtual void V224();virtual void V228();virtual void V22C();virtual void V230();virtual void V234();virtual void V238();virtual void V23C();virtual void V240();virtual void V244();virtual void V248();virtual void V24C();virtual void V250();virtual void V254();virtual void V258();virtual void V25C();virtual void V260();virtual void V264();virtual void V268();virtual void V26C();virtual void V270();virtual void V274();virtual void V278();virtual void V27C();virtual void V280();virtual void V284();virtual void V288();virtual void V28C();virtual void V290();virtual void V294();virtual void V298();virtual void V29C();virtual void V2A0();virtual void V2A4();virtual void V2A8();virtual void V2AC();virtual void V2B0();virtual void V2B4();virtual void V2B8();virtual void V2BC();virtual void V2C0();virtual void V2C4();virtual void V2C8();virtual void V2CC();virtual void V2D0();virtual void V2D4();virtual void V2D8();virtual void V2DC();virtual void V2E0();virtual void V2E4();virtual void V2E8();virtual void V2EC();virtual void V2F0();virtual void V2F4();virtual void V2F8();virtual void V2FC();virtual void V300();virtual void V304();virtual void V308();virtual void V30C();virtual void V310();virtual void V314();virtual void V318();virtual void V31C();virtual void V320();virtual void V324();virtual void V328();virtual void V32C();virtual void V330();virtual void V334();virtual void V338();virtual void V33C();virtual void V340();virtual void V344();virtual void V348();virtual void V34C();virtual void V350();virtual void V354();virtual void V358();virtual void V35C();virtual void V360();virtual void V364();virtual void V368();virtual void V36C();virtual void V370();virtual void V374();virtual void V378();virtual void V37C();virtual void V380();virtual void V384();virtual void V388();virtual void V38C();virtual void V390();virtual void V394();virtual void V398();virtual void V39C();virtual void V3A0();virtual void V3A4();virtual void V3A8();virtual void V3AC();virtual void V3B0();virtual void V3B4();virtual void V3B8();virtual void Forward(MagicCaster*,void*,void*);};
 struct MobileObject {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;Object* object;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;};
-struct MagicCaster {void** methods;int unk04,unk08;void FUN_00721690(void*,void*);};
+struct MagicCaster {void** methods;int unk04,unk08;void Actor_CastAbility(void*,void*);};
 struct Actor:MobileObject,MagicCaster {};
 // pdb: Actor::CastAbility | Actor_Magic.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSpell, abLoadCast
-void MagicCaster::FUN_00721690(void* first,void* second){Object* object=reinterpret_cast<Actor*>(reinterpret_cast<char*>(this)-0x80)->object;if(object)object->Forward(reinterpret_cast<Actor*>(reinterpret_cast<char*>(this)-0x80),first,second);}
+void MagicCaster::Actor_CastAbility(void* first,void* second){Object* object=reinterpret_cast<Actor*>(reinterpret_cast<char*>(this)-0x80)->object;if(object)object->Forward(reinterpret_cast<Actor*>(reinterpret_cast<char*>(this)-0x80),first,second);}
 }
 }   // namespace f3m_00721690
 
@@ -66697,7 +66723,7 @@ extern unsigned DAT_00f46b08;
 namespace f3m_00729b80 {
 
 namespace f3m_00729b80 {
-void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 
 struct AnimationOwner_L_wrapper {
     virtual void vf00();
@@ -66739,7 +66765,7 @@ typedef int (__thiscall *VFunc_t)(void* thisPtr, int arg);
 
 // pdb: Creature::GetWeaponSkill | Creature.obj | fnv360_0822_retail, call_gap_sim, low
 float AnimationOwner_L_wrapper::FUN_00729b80() {
- void* result = FUN_00c0050a(*(void**)((char*)this + 0x1c), 0, &DAT_00f47bbc, &DAT_00f46b08, 0);
+ void* result = __RTDynamicCast_2(*(void**)((char*)this + 0x1c), 0, &DAT_00f47bbc, &DAT_00f46b08, 0);
  int val;
  if (result) {
   int** vt = *(int***)((char*)this + 0x9c);
@@ -66751,6 +66777,7 @@ float AnimationOwner_L_wrapper::FUN_00729b80() {
 }   // namespace f3m_00729b80
 
 // @f3 0x00727dd0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 
 extern float DAT_0107b34c, DAT_0107b350;
@@ -66758,7 +66785,7 @@ extern void* DAT_0107a0d4;
 
 namespace f3m_00727dd0 {
 
-struct Setting { unsigned name; float value; float* FUN_00401eb0(); };
+struct Setting { unsigned name; float value; float* CombatController_SetActualMoveMode(); };
 extern Setting DAT_00f62234, DAT_00f62240, DAT_00f62228, DAT_00f6221c, DAT_00f62204, DAT_00f61d30, DAT_00f61d3c;
 
 struct Point {
@@ -66788,11 +66815,11 @@ struct Input { Rumble* FUN_006e4eb0(); };
 
 extern int DAT_0107b344;
 extern Scene* DAT_0107a224;
-bool FUN_00619160();
+bool Interface_IsInMenuMode();
 
 // pdb: ShakeCamera | CameraShake.obj | fnv360_0822_retail, call_gap, low
 // pdb params: afMult, arPos
-void __cdecl FUN_00727dd0(float strength, Point* source)
+void __cdecl ShakeCamera(float strength, Point* source)
 {
     if (!DAT_0107b344 || !(strength > 0.0f))
         return;
@@ -66809,10 +66836,10 @@ void __cdecl FUN_00727dd0(float strength, Point* source)
     if (strength > 1.0f)
         strength = 1.0f;
     else if (strength < DAT_00f6221c.value)
-        strength = *DAT_00f6221c.FUN_00401eb0();
+        strength = *DAT_00f6221c.CombatController_SetActualMoveMode();
     DAT_0107b34c = strength;
     DAT_0107b350 = DAT_00f62204.value;
-    if (!FUN_00619160()) {
+    if (!Interface_IsInMenuMode()) {
         Rumble* rumble = ((Input*)DAT_0107a0d4)->FUN_006e4eb0();
         float power = DAT_00f61d30.value * DAT_0107b34c;
         rumble->FUN_00be9c50(power, power, (int)(DAT_0107b350 * 1000.0 * DAT_00f61d3c.value), 0, 0, 0, 0);
@@ -66831,7 +66858,7 @@ struct Vec { float x,y,z; Vec FUN_004229a0(const Vec&) const; float FUN_00432bd0
 
 struct Form; struct Actor; struct Ref; struct Control;
 
-struct Extra { void* FUN_0040d2d0(); void FUN_0040ff30(void*); };
+struct Extra { void* ExtraDataList_GetLevCreaOriginalBase(); void ExtraDataList_SetOwnership(void*); };
 
 struct Actor {
 
@@ -67859,15 +67886,15 @@ virtual bool v144(Actor*,int);
 
 struct Request { Ref* object; Form* form; int unk08; int multiplier; int unk10; int owner; };
 
-int FUN_0045bd90(Form*);
+int TESValueForm_GetFormValue(Form*);
 
 void Script_SetActionFlag(Ref*,int,int);
 
 struct Setting { int* FUN_004241e0(); }; extern Setting DAT_00f5e934;
 
-struct Manager { Ref* FUN_0078cd10(Form*,int); }; extern Manager DAT_0107c0a0;
+struct Manager { Ref* ProcessLists_GetActorRefInHigh(Form*,int); }; extern Manager DAT_0107c0a0;
 
-struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
+struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78;
 
 struct Process {
 
@@ -68345,13 +68372,13 @@ int unk60;
 
 Request* request;
 
-bool FUN_007527c0(Actor*); void FUN_0072c520(Actor*);
+bool MiddleHighProcess_DidPathingFail(Actor*); void HighProcess_ProcessBuyObject(Actor*);
 
 };
 
 // pdb: HighProcess::ProcessBuyObject | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor
-void Process::FUN_0072c520(Actor* actor) {
+void Process::HighProcess_ProcessBuyObject(Actor* actor) {
 
  Control* control=v278();
  int count=0;
@@ -68364,7 +68391,7 @@ void Process::FUN_0072c520(Actor* actor) {
 
  
 
- count=FUN_0045bd90(request->form)*request->multiplier;
+ count=TESValueForm_GetFormValue(request->form)*request->multiplier;
 
  if(!reference && request->form==request->object->base) { v12c(request->object); return; }
 
@@ -68380,11 +68407,11 @@ void Process::FUN_0072c520(Actor* actor) {
 
  } else allowed=control->v144(actor,0);
 
- if(allowed || FUN_007527c0(actor)) {
+ if(allowed || MiddleHighProcess_DidPathingFail(actor)) {
 
   if(!actor->FUN_006f8d70()) v290(actor);
 
-  if(FUN_007527c0(actor) && !allowed) { v12c(0); }
+  if(MiddleHighProcess_DidPathingFail(actor) && !allowed) { v12c(0); }
 
   else {
 
@@ -68398,15 +68425,15 @@ void Process::FUN_0072c520(Actor* actor) {
 
      f=request->object->TESObjectREFR_GetOwner();
 
-     if(f) object=DAT_0107c0a0.FUN_0078cd10(f,0);
+     if(f) object=DAT_0107c0a0.ProcessLists_GetActorRefInHigh(f,0);
 
     }
 
-    void* owner=actor->extra.FUN_0040d2d0();
+    void* owner=actor->extra.ExtraDataList_GetLevCreaOriginalBase();
 
     if(!owner) owner=actor->owner;
 
-    request->object->extra.FUN_0040ff30(owner);
+    request->object->extra.ExtraDataList_SetOwnership(owner);
 
     Script_SetActionFlag(object,request->owner,0x4000);
 
@@ -68426,7 +68453,7 @@ void Process::FUN_0072c520(Actor* actor) {
 
   }
 
-  if(request) DAT_01090a78.FUN_0086ba60(request);
+  if(request) DAT_01090a78.MemoryManager_Deallocate(request);
 
   request=0;
 
@@ -68464,6 +68491,7 @@ void Process::FUN_0072c520(Actor* actor) {
 }   // namespace f3m_0072c520
 
 // @f3 0x0073bf90
+// name: medium confidence, the symbol link and a separate reading agree
 namespace Task1961 {
 struct Actor;struct BSFaceGenAnimationData;
 unsigned int FUN_00456900();
@@ -68528,7 +68556,7 @@ struct Vd8 : Slots<54>
 };
 struct RefShell
 {
-    bool FUN_004ec110(bool);
+    bool TESObjectREFR_HasFreeMarker(bool);
     void* TESObjectREFR_GetOwner();
 };
 struct ListShell
@@ -68538,13 +68566,13 @@ struct ListShell
     bool FUN_008256d0() {return !next && !item;}
     unsigned FUN_0049fa20();
     RefShell** FUN_006815c0() {return &item;}
-    void FUN_00421610(RefShell**);
+    void BSSimpleList_Remove(RefShell**);
     ListShell* FUN_00726070() {return next;}
     void FUN_006c8220();
 };
 struct ActorShell
 {
-    void FUN_00706310();
+    void Actor_GetOutofFurnitureQuick();
     BSFaceGenAnimationData* Actor_GetFaceAnimationData();
 };
 extern "C" char DAT_00db8d0c;
@@ -68734,20 +68762,20 @@ unsigned int p25c_78;
     float timer;
     void FUN_00756470();
     void FUN_00762170(Actor*, int, int);
-    bool FUN_007527c0(Actor*);
-    void FUN_0073bf90(Actor* actor);
+    bool MiddleHighProcess_DidPathingFail(Actor*);
+    void HighProcess_ProcessSleep(Actor* actor);
 };
 // Updates the process's dialogue target from the list, handling actor states, timers and face animation data.
 // @fnv 0x008e26e0
 // pdb: HighProcess::ProcessSleep | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor
-void ProcessShell::FUN_0073bf90(Actor* actor)
+void ProcessShell::HighProcess_ProcessSleep(Actor* actor)
 {
     int unused = ((V27c*)this)->get();
     if (!target)
     {
         if (((V214*)actor)->get())
-            ((ActorShell*)actor)->FUN_00706310();
+            ((ActorShell*)actor)->Actor_GetOutofFurnitureQuick();
         FUN_00756470();
     }
     if (((V218*)actor)->get() && !((V4bc*)this)->get() && !target &&
@@ -68766,9 +68794,9 @@ void ProcessShell::FUN_0073bf90(Actor* actor)
         {
             target = *list.FUN_006815c0();
             FUN_00756470();
-            while (target && !target->FUN_004ec110(false))
+            while (target && !target->TESObjectREFR_HasFreeMarker(false))
             {
-                list.FUN_00421610(&target);
+                list.BSSimpleList_Remove(&target);
                 target = *list.FUN_006815c0();
                 FUN_00756470();
             }
@@ -68804,7 +68832,7 @@ void ProcessShell::FUN_0073bf90(Actor* actor)
         ((V288*)this)->get(actor, 1);
         return;
     }
-    else if (FUN_007527c0(actor))
+    else if (MiddleHighProcess_DidPathingFail(actor))
     {
         ((V84*)this)->get(actor);
         ((V294*)this)->get(actor);
@@ -68978,18 +69006,18 @@ public:
     int unk38;
     int unk3c;
     template <class T> T& Field(unsigned int offset) { return *reinterpret_cast<T*>(reinterpret_cast<unsigned char*>(this) + offset); }
-    bool FUN_006f62b0(Target* other);
+    bool Actor_Has360LineOfSight(Target* other);
     Record* MobileObject_GetCurrentPackage();
     float Actor_IsPointDeepUnderWater(float value, int index);
-    bool FUN_0072b280(Target* other);
+    bool HighProcess_CanForceGreet(Target* other);
 };
 // pdb: HighProcess::CanForceGreet | HighProcess.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apActor
-bool Target::FUN_0072b280(Target* other) {
+bool Target::HighProcess_CanForceGreet(Target* other) {
     float result;
     if (DAT_0108d0a0)
         return false;
-    if (!other->FUN_006f62b0((Target*)DAT_0107a104))
+    if (!other->Actor_Has360LineOfSight((Target*)DAT_0107a104))
         return false;
     if (((Target*)DAT_0107a104)->MobileObject_GetCurrentPackage()) {
         if (((Target*)DAT_0107a104)->MobileObject_GetCurrentPackage()->type == 6)
@@ -69029,6 +69057,7 @@ bool Target::FUN_0072b280(Target* other) {
 }   // namespace f3m_0072b280
 
 // @f3 0x0073d7f0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0073d7f0 {
 namespace task2002 {
 struct Actor17;struct Acquire17;struct Package17;struct Procedure17;
@@ -69076,7 +69105,7 @@ unsigned unk09c;
 unsigned unk0a0;
 unsigned unk0a4;
 unsigned flags;
-int FUN_00401170(){return type;}bool FUN_0046f070(){return (flags>>1)&1;}void FUN_00555db0(Actor17*,bool,bool,bool,bool);void TESCreature_InitDefaultWorn(Actor17*,bool,bool,bool);};
+int FUN_00401170(){return type;}bool FUN_0046f070(){return (flags>>1)&1;}void TESNPC_InitDefaultWorn(Actor17*,bool,bool,bool,bool);void TESCreature_InitDefaultWorn(Actor17*,bool,bool,bool);};
 struct Actor17 {
 virtual void v000();
 virtual void v004();
@@ -69444,9 +69473,9 @@ Procedure17* procedure;
 unsigned unk34;
 unsigned unk38;
 Rule17 rule;
-int FUN_005a3d30();Procedure17* FUN_00671d10(){return procedure;}unsigned char FUN_0041ca90(){return kind;}int FUN_009611e0(){return type;}Rule17* FUN_0041d8a0(){return &rule;}int FUN_005a4080();};
+int FUN_005a3d30();Procedure17* FUN_00671d10(){return procedure;}unsigned char FUN_0041ca90(){return kind;}int FUN_009611e0(){return type;}Rule17* FUN_0041d8a0(){return &rule;}int TESPackage_GetSearchLocation();};
 struct Acquire17 {Form17* form;unsigned unk04,unk08,unk0c,unk10,unk14;int type;unsigned flags;bool FUN_00441b00(){return (flags>>21)&1;}};
-struct AcquireList17 {Acquire17* head;void* next;bool FUN_00645c20();Acquire17** FUN_006815c0(){return &head;}void FUN_00421610(Acquire17* const&);};
+struct AcquireList17 {Acquire17* head;void* next;bool BSSimpleList_IsEmpty();Acquire17** FUN_006815c0(){return &head;}void BSSimpleList_Remove(Acquire17* const&);};
 int FUN_005a7160(Form17*);
 struct Process17 {
 virtual void slot000();
@@ -70035,10 +70064,10 @@ unsigned unk0fc;
 unsigned unk100;
 unsigned unk104;
 int currentProcedure;
-void FUN_0072e5f0(Actor17*);void FUN_0073d7f0(Actor17*);};
+void FUN_0072e5f0(Actor17*);void HighProcess_ProcessAcquire(Actor17*);};
 // pdb: HighProcess::ProcessAcquire | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor
-void Process17::FUN_0073d7f0(Actor17* actor)
+void Process17::HighProcess_ProcessAcquire(Actor17* actor)
 {
     Package17* p = 0;
     p = v27c();
@@ -70068,11 +70097,11 @@ void Process17::FUN_0073d7f0(Actor17* actor)
         v7c8(actor, true);
         if (v280() > 1)
         {
-            if (!objectList.FUN_00645c20())
+            if (!objectList.BSSimpleList_IsEmpty())
             {
                 v288(actor, -1);
                 acquire = *objectList.FUN_006815c0();
-                objectList.FUN_00421610(acquire);
+                objectList.BSSimpleList_Remove(acquire);
                 v12c(acquire->form);
             }
             else
@@ -70088,7 +70117,7 @@ void Process17::FUN_0073d7f0(Actor17* actor)
                     {
                         Form17* a = actor->FUN_007af430();
                         if (a)
-                            a->FUN_00555db0(actor, p, h, false, true);
+                            a->TESNPC_InitDefaultWorn(actor, p, h, false, true);
                     }
                     else if (actor->v21c())
                     {
@@ -70130,7 +70159,7 @@ void Process17::FUN_0073d7f0(Actor17* actor)
             if (p->FUN_0041ca90() == 8 || p->FUN_0041ca90() == 16)
             {
                 if (p->FUN_00671d10() && p->FUN_00671d10()->FUN_005ad6b0() && p->FUN_00671d10()->FUN_005ad6b0() != 3 &&
-                    !p->FUN_005a4080())
+                    !p->TESPackage_GetSearchLocation())
                 {
                     v12c(0);
                     v288(actor, 1);
@@ -70216,7 +70245,7 @@ void Process17::FUN_0073d7f0(Actor17* actor)
 namespace ActorRequirement {
 
 struct RelatedForm {
-    int FUN_004a0890();
+    int BaseProcess_GetInstanceDataThatIsRunning();
     void* FUN_005ad6c0();
 };
 
@@ -70240,7 +70269,7 @@ struct Base {
 };
 
 struct Eligibility {
-    bool FUN_0045e180();
+    bool Animation_SpecialIdleDonePlaying();
 };
 
 struct Actor {
@@ -70502,7 +70531,7 @@ struct Actor {
     virtual void Slot255();
     virtual void Slot256();
     virtual void ApplyRequirement(int stat, bool enable, bool notify, bool optionA, bool optionB, int secondaryStat, float threshold, float requirement);
-    float FUN_004edbf0(int stat, int optionA, int optionB);
+    float TESObjectREFR_GetDistanceFromReference(int stat, int optionA, int optionB);
     bool FUN_006f8d70();
 };
 
@@ -70877,13 +70906,13 @@ void Requirement::FUN_0072bcb0(Actor* actor)
     }
 
     const float required = static_cast<float>(base->TESPackage_GetLocationRadius(actor));
-    const float threshold = related ? static_cast<float>(related->FUN_004a0890()) : DAT_00db38b8;
+    const float threshold = related ? static_cast<float>(related->BaseProcess_GetInstanceDataThatIsRunning()) : DAT_00db38b8;
     bool passed;
     if (second) {
-        const float current = actor->FUN_004edbf0(second, 0, 0);
+        const float current = actor->TESObjectREFR_GetDistanceFromReference(second, 0, 0);
         passed = current > required;
     } else {
-        const float current = actor->FUN_004edbf0(first, 0, 0);
+        const float current = actor->TESObjectREFR_GetDistanceFromReference(first, 0, 0);
         passed = current < threshold;
     }
     if (passed) {
@@ -70894,7 +70923,7 @@ void Requirement::FUN_0072bcb0(Actor* actor)
     } else if (!actor->FUN_006f8d70()) {
         HandleFailure(actor);
         Eligibility* eligibility = actor->GetEligibility();
-        if (eligibility && eligibility->FUN_0045e180())
+        if (eligibility && eligibility->Animation_SpecialIdleDonePlaying())
             ApplyFallback(actor, 0, 2, 1, 0, 1);
     } else {
         const unsigned int flags = base->flags;
@@ -71228,13 +71257,13 @@ struct Fader739 {
     int state;
     float timer;
     TeleportRef739* flag;
-    void FUN_0072fd20(Actor739* a, int b);
-    bool FUN_007392e0(Actor739* a);
+    void HighProcess_FadeIn(Actor739* a, int b);
+    bool HighProcess_FadeUpdate(Actor739* a);
 };
 
 // pdb: HighProcess::FadeUpdate | HighProcess.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apActor
-bool Fader739::FUN_007392e0(Actor739* a)
+bool Fader739::HighProcess_FadeUpdate(Actor739* a)
 {
     if (state == 0) {
         if (timer >= 1.0f)
@@ -71284,7 +71313,7 @@ bool Fader739::FUN_007392e0(Actor739* a)
                 state = 0;
                 return true;
             }
-            FUN_0072fd20(a, 1);
+            HighProcess_FadeIn(a, 1);
         }
     } else if (st == 6) {
         timer = timer - step;
@@ -71320,13 +71349,13 @@ struct Scope7231 {
     Scope7231() : old(g_tlsMemContext) { g_tlsMemContext=50; }
     ~Scope7231() {g_tlsMemContext=old;}
 };
-struct Timer7231 {float FUN_0078bd10();};
-struct Scale7231 {float FUN_006e28a0();};
+struct Timer7231 {float ProcessLists_GetSystemTimeClock();};
+struct Scale7231 {float Calendar_GetTimeScale();};
 namespace Native7231 {extern Timer7231 DAT_0107c0a0;}
 extern Scale7231 DAT_01079f68;
 extern const double DAT_00db3e18;
 extern const float DAT_00db8b4c;
-struct Action7231 {int FUN_0054bef0();};
+struct Action7231 {int TESAnimGroup_GetType_2();};
 struct ActionOwner7231 {unsigned unknown_000;unsigned unknown_004;unsigned unknown_008;unsigned unknown_00c;unsigned unknown_010;unsigned unknown_014;unsigned unknown_018;unsigned unknown_01c;unsigned unknown_020;unsigned unknown_024;unsigned unknown_028;unsigned unknown_02c;unsigned unknown_030;unsigned unknown_034;unsigned unknown_038;unsigned unknown_03c;unsigned unknown_040;unsigned unknown_044;unsigned unknown_048;unsigned unknown_04c;unsigned unknown_050;unsigned unknown_054;unsigned unknown_058;unsigned unknown_05c;unsigned unknown_060;unsigned unknown_064;unsigned unknown_068;unsigned unknown_06c;unsigned unknown_070;Action7231* action;};
 struct Actor7231;
 struct Controller7231 {
@@ -71371,7 +71400,7 @@ struct Controller7231 {
 };
 struct SecondController7231 {
     unsigned int unknown;
-    void FUN_006b8190(float);
+    void MagicTarget_UpdateTarget(float);
 };
 struct RefFlags7231 {
     unsigned unknown_000;unsigned unknown_004;unsigned unknown_008;unsigned unknown_00c;unsigned unknown_010;unsigned unknown_014;unsigned unknown_018;unsigned unknown_01c;unsigned unknown_020;unsigned unknown_024;unsigned unknown_028;unsigned unknown_02c;unsigned unknown_030;unsigned unknown_034;unsigned unknown_038;unsigned unknown_03c;
@@ -72791,21 +72820,21 @@ struct Actor7231 {
     }
     void FUN_00722f90();
     void FUN_006fbf40(float);
-    void FUN_006fbd90(float);
-    void FUN_006fbe50(float);
-    void FUN_00723100(bool);
+    void Actor_RestoreHealth(float);
+    void Actor_RestoreFatigue(float);
+    void Actor_UpdateMagic(bool);
 };
 // pdb: Actor::UpdateMagic | Actor_Magic.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: abSleeping
-void Actor7231::FUN_00723100(bool force)
+void Actor7231::Actor_UpdateMagic(bool force)
 {
     if(Blocked())
         return;
     Scope7231 scope;
-    const float current=Native7231::DAT_0107c0a0.FUN_0078bd10();
+    const float current=Native7231::DAT_0107c0a0.ProcessLists_GetSystemTimeClock();
     float delta;
     if(force) {
-        delta=static_cast<float>(DAT_00db3e18/DAT_01079f68.FUN_006e28a0());
+        delta=static_cast<float>(DAT_00db3e18/DAT_01079f68.Calendar_GetTimeScale());
     } else {
         delta=current-lastTime;
         if(current<lastTime || lastTime<0.0f) {
@@ -72822,7 +72851,7 @@ void Actor7231::FUN_00723100(bool force)
     if(controller.GetState()) {
         ActionOwner7231* actionOwner=reference->GetActionOwner();
         if(actionOwner) {
-            switch(actionOwner->action->FUN_0054bef0()) {
+            switch(actionOwner->action->TESAnimGroup_GetType_2()) {
             case 26: case 29: case 32: case 35: case 38: case 41: case 44:
             case 47: case 50: case 53: case 56: case 59: case 62: case 65:
             case 68: case 71: case 74: case 77: case 92:
@@ -72836,14 +72865,14 @@ keepController:
         FUN_00722f90();
     if(controller.state)
         controller.FUN_006ad7e0(delta);
-    secondary.FUN_006b8190(delta);
+    secondary.MagicTarget_UpdateTarget(delta);
     if(!SkipUpdates(false)) {
         if(WantsFloatUpdate())
             FUN_006fbf40(delta);
         if(reference && reference->CachedFlag(29))
-            FUN_006fbd90(delta);
+            Actor_RestoreHealth(delta);
         if(reference && reference->CachedFlag(30))
-            FUN_006fbe50(delta);
+            Actor_RestoreFatigue(delta);
         FinishUpdate(delta);
     }
     lastTime=current;
@@ -72944,8 +72973,8 @@ namespace ActorPackageCommand {
 class Actor;
 struct Package;
 struct Heap {
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* object);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* object);
 };
 extern Heap DAT_01090a78;
 
@@ -72954,7 +72983,7 @@ class FUN_005acc50 {
 public:
     FUN_005acc50();
     ~FUN_005acc50();
-    static void* operator new(size_t size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(size_t size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     void FUN_005accf0(unsigned int type);
     void PackageLocation_SetLocReference(Actor* actor);
 };
@@ -72964,7 +72993,7 @@ class FUN_005ad690 {
 public:
     FUN_005ad690();
     ~FUN_005ad690();
-    static void* operator new(size_t size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(size_t size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     void PackageTarget_SetTargType(unsigned int type);
     void PackageTarget_SetTargReference(Actor* actor);
     void FUN_007f9240(unsigned int distance);
@@ -72987,7 +73016,7 @@ unsigned unk02c;
     void TESPackage_SetPackageLocation(FUN_005acc50* location);
     void TESPackage_SetPackageTarget(FUN_005ad690* newTarget);
 };
-Package* __cdecl FUN_005a9b40(unsigned int type);
+Package* __cdecl TESPackage_CreatePackage(unsigned int type);
 
 struct AssociatedObject {
     bool FUN_005a6400();
@@ -73001,7 +73030,7 @@ unsigned unk010;
 unsigned unk014;
 unsigned unk018;
 unsigned unk01c;
-    void FUN_004139e0(Package*, unsigned int, unsigned int, bool, bool, bool);
+    void ExtraDataList_SetPackageExtra(Package*, unsigned int, unsigned int, bool, bool, bool);
 };
 
 class Process {
@@ -73676,7 +73705,7 @@ void Actor::FUN_00728690(Actor* target, unsigned int first, unsigned int third, 
     if (MobileObject_GetCurrentPackage() && MobileObject_GetCurrentPackage()->FUN_005a6400())
         PreparePackage();
 
-    Package* package = FUN_005a9b40(0x25);
+    Package* package = TESPackage_CreatePackage(0x25);
     package->flags |= 6;
 
     FUN_005acc50* location = new FUN_005acc50;
@@ -73685,14 +73714,14 @@ void Actor::FUN_00728690(Actor* target, unsigned int first, unsigned int third, 
     package->TESPackage_SetPackageLocation(location);
     if (location) {
         location->~FUN_005acc50();
-        DAT_01090a78.FUN_0086ba60(location);
+        DAT_01090a78.MemoryManager_Deallocate(location);
     }
 
     FUN_005ad690* targetData = new FUN_005ad690;
     package->TESPackage_SetPackageTarget(targetData);
     if (targetData) {
         targetData->~FUN_005ad690();
-        DAT_01090a78.FUN_0086ba60(targetData);
+        DAT_01090a78.MemoryManager_Deallocate(targetData);
     }
 
     package->type = 0x1d;
@@ -73702,7 +73731,7 @@ void Actor::FUN_00728690(Actor* target, unsigned int first, unsigned int third, 
 
     GetProcess()->Refresh();
     if (process->GetPackage()) {
-            savedProcess.FUN_004139e0(process->GetPackage(), process->GetStateTwo(),
+            savedProcess.ExtraDataList_SetPackageExtra(process->GetPackage(), process->GetStateTwo(),
             process->GetStateThree(), process->GetStateFour(), process->GetStateFive(),
             process->GetStateSix());
     }
@@ -73717,14 +73746,14 @@ void Actor::FUN_00728690(Actor* target, unsigned int first, unsigned int third, 
 #include <stddef.h>
 namespace f3m_00728f50 {
 namespace native_728f50 { struct Owner; struct Request;
-struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
-struct FUN_005acc50 { int unk00,unk04,unk08; FUN_005acc50(); void FUN_005accd0(); ~FUN_005acc50() { FUN_005accd0(); } void FUN_005accf0(int); void PackageLocation_SetLocReference(Owner*); static void* operator new(size_t size) {return DAT_01090a78.FUN_0086b930(size);} static void operator delete(void* p) {DAT_01090a78.FUN_0086ba60(p);} };
-struct FUN_005ad690 { int unk00,unk04,unk08,unk0c; FUN_005ad690(); void FUN_00c24b70(); ~FUN_005ad690() {FUN_00c24b70();} static void* operator new(size_t size) {return DAT_01090a78.FUN_0086b930(size);} static void operator delete(void* p) {DAT_01090a78.FUN_0086ba60(p);} };
+struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78;
+struct FUN_005acc50 { int unk00,unk04,unk08; FUN_005acc50(); void FUN_005accd0(); ~FUN_005acc50() { FUN_005accd0(); } void FUN_005accf0(int); void PackageLocation_SetLocReference(Owner*); static void* operator new(size_t size) {return DAT_01090a78.MemoryManager_Allocate(size);} static void operator delete(void* p) {DAT_01090a78.MemoryManager_Deallocate(p);} };
+struct FUN_005ad690 { int unk00,unk04,unk08,unk0c; FUN_005ad690(); void FUN_00c24b70(); ~FUN_005ad690() {FUN_00c24b70();} static void* operator new(size_t size) {return DAT_01090a78.MemoryManager_Allocate(size);} static void operator delete(void* p) {DAT_01090a78.MemoryManager_Deallocate(p);} };
 struct Argument { void FUN_006f7540(); }; struct Activity { bool FUN_005a6400(); };
 struct Property { void PackageTarget_SetTargType(int); void PackageTarget_SetTargReference(Argument*); void FUN_007f9240(int); };
 struct Request { int unk00,unk04,unk08,unk0c,unk10,unk14; unsigned int type,flags; int unk20,unk24,unk28,unk2c; Property* property; void TESPackage_SetPackageLocation(FUN_005acc50*); void TESPackage_SetPackageTarget(FUN_005ad690*); };
-Request* FUN_005a9b40(unsigned int);
-struct Handle { void FUN_004139e0(void*,unsigned,unsigned,bool,bool,bool); };
+Request* TESPackage_CreatePackage(unsigned int);
+struct Handle { void ExtraDataList_SetPackageExtra(void*,unsigned,unsigned,bool,bool,bool); };
 struct Process {
 virtual void Slot0();
 virtual void Slot1();
@@ -74387,7 +74416,7 @@ void Owner::FUN_00728f50(Argument* argument) {
     process->Clear(0);
     process->State();
     if(MobileObject_GetCurrentPackage() && MobileObject_GetCurrentPackage()->FUN_005a6400()) ActivityChanged();
-    Request* request=FUN_005a9b40(0x26);
+    Request* request=TESPackage_CreatePackage(0x26);
     request->flags|=6;
     FUN_005acc50* task=new FUN_005acc50;
     task->FUN_005accf0(0);
@@ -74403,7 +74432,7 @@ void Owner::FUN_00728f50(Argument* argument) {
     request->property->FUN_007f9240(0);
     process->Prepare();
     if(process->State()) {
-        handle.FUN_004139e0(process->State(),process->StepC(),process->StepB(),process->StepA(),process->Transform(),process->GetValue());
+        handle.ExtraDataList_SetPackageExtra(process->State(),process->StepC(),process->StepB(),process->StepA(),process->Transform(),process->GetValue());
     }
     Dispatch(request,0,1);
     argument->FUN_006f7540();
@@ -74414,10 +74443,11 @@ void Owner::FUN_00728f50(Argument* argument) {
 }   // namespace f3m_00728f50
 
 // @f3 0x0073c620
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0073c620 {
 namespace native2102 {
 struct Ref2102;struct Form2102;struct Record2102;struct Package2102;struct Extra2102 {};struct Cell2102;struct Animation2102;struct Vec2102{float x,y,z;};
-struct ProcessEatListView {Ref2102* item;ProcessEatListView* next;Ref2102** FUN_006815c0(){return &item;}ProcessEatListView* FUN_00726070(){return next;}bool FUN_00645c20();int FUN_0049fa20();void FUN_00421610(Ref2102**);void FUN_006c8220();};
+struct ProcessEatListView {Ref2102* item;ProcessEatListView* next;Ref2102** FUN_006815c0(){return &item;}ProcessEatListView* FUN_00726070(){return next;}bool BSSimpleList_IsEmpty();int FUN_0049fa20();void BSSimpleList_Remove(Ref2102**);void FUN_006c8220();};
 struct Form2102 {
 unsigned unk000;
 unsigned char type;
@@ -74708,10 +74738,10 @@ unsigned unk034;
 unsigned unk038;
 unsigned unk03c;
 Extra2102 extra;
-bool IsDeleted(){return (flags>>5)&1;}Form2102* GetObjectReference(){return base;}Extra2102* FUN_005d43c0(){return &extra;}Form2102* TESObjectREFR_GetOwner();bool FUN_004ec110(bool);Record2102* FUN_006f6460();void FUN_007212f0(Form2102*,Extra2102*,bool);void Actor_QueueEquipObject(Form2102*,int,Extra2102*,bool,bool,bool);unsigned FUN_006f58b0();void FUN_006f8cd0(unsigned);void FUN_006f5b30();};
+bool IsDeleted(){return (flags>>5)&1;}Form2102* GetObjectReference(){return base;}Extra2102* FUN_005d43c0(){return &extra;}Form2102* TESObjectREFR_GetOwner();bool TESObjectREFR_HasFreeMarker(bool);Record2102* Actor_GetBestFood();void Actor_Eat(Form2102*,Extra2102*,bool);void Actor_QueueEquipObject(Form2102*,int,Extra2102*,bool,bool,bool);unsigned FUN_006f58b0();void FUN_006f8cd0(unsigned);void FUN_006f5b30();};
 struct Record2102 {ProcessEatListView* list;unsigned unk4;Form2102* weapon;Form2102* FUN_0044ddc0(){return weapon;}ProcessEatListView* FUN_00559450(){return list;}};
-struct Animation2102 {bool FUN_0045e180();};
-struct Allowed2102 {int FUN_005ad6b0();Form2102* FUN_005ad6d0();};
+struct Animation2102 {bool Animation_SpecialIdleDonePlaying();};
+struct Allowed2102 {int FUN_005ad6b0();Form2102* PackageTarget_GetTargObject();};
 struct Package2102 {
 virtual void slot0();
 virtual void slot4();
@@ -74805,7 +74835,7 @@ unsigned unk024;
 unsigned unk028;
 unsigned unk02c;
 Allowed2102* allowed;
-Allowed2102* FUN_00671d10(){return allowed;}unsigned FUN_009611e0(){return type;}Ref2102* TESPackage_GetLocationReference(Ref2102*);int FUN_005a4080();unsigned FUN_005a7dd0(Ref2102*);Cell2102* FUN_005a7d40(Ref2102*);void FUN_005a7d70(Vec2102*,Ref2102*);};
+Allowed2102* FUN_00671d10(){return allowed;}unsigned FUN_009611e0(){return type;}Ref2102* TESPackage_GetLocationReference(Ref2102*);int TESPackage_GetSearchLocation();unsigned FUN_005a7dd0(Ref2102*);Cell2102* TESPackage_GetSearchLocationCell(Ref2102*);void TESPackage_GetSearchLocationCoord(Vec2102*,Ref2102*);};
 struct Cell2102 {
 unsigned unk000;
 unsigned unk004;
@@ -74818,8 +74848,8 @@ unsigned unk01c;
 unsigned unk020;
 unsigned flags;
 };
-struct LocationManager2102{Ref2102* FUN_0078cd10(Form2102*,int);};extern LocationManager2102 DAT_0107c0a0;
-struct Setting2102{float* FUN_00401eb0();};extern Setting2102 DAT_00f5e580;
+struct LocationManager2102{Ref2102* ProcessLists_GetActorRefInHigh(Form2102*,int);};extern LocationManager2102 DAT_0107c0a0;
+struct Setting2102{float* CombatController_SetActualMoveMode();};extern Setting2102 DAT_00f5e580;
 struct World2102{void TESDataHandler_EnumReferencesCloseToPoint(Cell2102*,Vec2102*,float,Vec2102*,float,void(*)(),Ref2102*);};extern World2102* DAT_0106cdcc;static bool DAT_0107b564;extern float DAT_01090bac;
 void FUN_0074ed80();Form2102* FUN_00508e40(int);int FUN_004d32a0(int,int);unsigned FUN_00456900();void TESIdleManager_SetUsedItem(Form2102*);float FUN_0044a330(float,float);
 struct ProcessEatAcquireView {Ref2102* reference;int count,unknown08,active,unknown10,unknown14,type;};
@@ -75517,11 +75547,11 @@ unsigned unk2cc;
 unsigned unk2d0;
 unsigned unk2d4;
 float m_fAnimationTimer;
-void FUN_00762170(Ref2102*,int,Ref2102*);void FUN_00756470();bool FUN_007527c0(Ref2102*);void FUN_0073c620(Ref2102*,Ref2102*);};
+void FUN_00762170(Ref2102*,int,Ref2102*);void FUN_00756470();bool MiddleHighProcess_DidPathingFail(Ref2102*);void HighProcess_ProcessEat(Ref2102*,Ref2102*);};
 
 // pdb: HighProcess::ProcessEat | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor, apLocRef
-void ProcessEatProcess008e3140::FUN_0073c620(Ref2102* actor, Ref2102* preferred)
+void ProcessEatProcess008e3140::HighProcess_ProcessEat(Ref2102* actor, Ref2102* preferred)
 {
     Package2102* aShared = 0;
     aShared = ((ProcessEatProcess008e3140*)this)->package();
@@ -75539,13 +75569,13 @@ void ProcessEatProcess008e3140::FUN_0073c620(Ref2102* actor, Ref2102* preferred)
             ((Ref2102*)actor)->equip(current, 1, 0);
             m_pCurrentWeapon = current->GetObjectReference();
             ((Ref2102*)actor)
-                ->FUN_007212f0(current->GetObjectReference(), ((Ref2102*)current)->FUN_005d43c0(), true);
+                ->Actor_Eat(current->GetObjectReference(), ((Ref2102*)current)->FUN_005d43c0(), true);
             ((ProcessEatProcess008e3140*)this)->release(actor);
         }
         else if (!m_pCurrentWeapon)
         {
             Allowed2102* aAllowed = aShared->FUN_00671d10();
-            Form2102* aGlobal = aAllowed && aAllowed->FUN_005ad6b0() == 1 ? aAllowed->FUN_005ad6d0() : 0;
+            Form2102* aGlobal = aAllowed && aAllowed->FUN_005ad6b0() == 1 ? aAllowed->PackageTarget_GetTargObject() : 0;
             aGlobal = aGlobal ? aGlobal : FUN_00508e40(0x12);
             if (aGlobal)
             {
@@ -75575,7 +75605,7 @@ void ProcessEatProcess008e3140::FUN_0073c620(Ref2102* actor, Ref2102* preferred)
                 }
             }
         }
-        if (actor->vfn_1e4() && ((Animation2102*)actor->vfn_1e4())->FUN_0045e180())
+        if (actor->vfn_1e4() && ((Animation2102*)actor->vfn_1e4())->Animation_SpecialIdleDonePlaying())
         {
             float timer = vfn_334();
             if (timer <= 0.0)
@@ -75592,7 +75622,7 @@ void ProcessEatProcess008e3140::FUN_0073c620(Ref2102* actor, Ref2102* preferred)
         }
         return;
     }
-    Record2102* aProcess = ((Ref2102*)actor)->FUN_006f6460();
+    Record2102* aProcess = ((Ref2102*)actor)->Actor_GetBestFood();
     if (aProcess)
         m_pCurrentWeapon = aProcess->FUN_0044ddc0();
     if (aProcess || m_pCurrentWeapon)
@@ -75604,7 +75634,7 @@ void ProcessEatProcess008e3140::FUN_0073c620(Ref2102* actor, Ref2102* preferred)
         }
         Ref2102* selected = preferred ? preferred : aShared->TESPackage_GetLocationReference(actor);
         if (actor->vfn_214() == 0 && !m_pFurnitureReference &&
-            ((ProcessEatListView*)&m_kSecondaryReferenceList)->FUN_00645c20())
+            ((ProcessEatListView*)&m_kSecondaryReferenceList)->BSSimpleList_IsEmpty())
             FUN_00762170(actor, 1, selected);
         if (actor->vfn_214() != 4)
         {
@@ -75612,9 +75642,9 @@ void ProcessEatProcess008e3140::FUN_0073c620(Ref2102* actor, Ref2102* preferred)
             {
                 m_pFurnitureReference = *((ProcessEatListView*)&m_kSecondaryReferenceList)->FUN_006815c0();
                 FUN_00756470();
-                while (m_pFurnitureReference && !((Ref2102*)m_pFurnitureReference)->FUN_004ec110(false))
+                while (m_pFurnitureReference && !((Ref2102*)m_pFurnitureReference)->TESObjectREFR_HasFreeMarker(false))
                 {
-                    ((ProcessEatListView*)&m_kSecondaryReferenceList)->FUN_00421610(&m_pFurnitureReference);
+                    ((ProcessEatListView*)&m_kSecondaryReferenceList)->BSSimpleList_Remove(&m_pFurnitureReference);
                     m_pFurnitureReference = *((ProcessEatListView*)&m_kSecondaryReferenceList)->FUN_006815c0();
                     FUN_00756470();
                 }
@@ -75634,11 +75664,11 @@ void ProcessEatProcess008e3140::FUN_0073c620(Ref2102* actor, Ref2102* preferred)
             ((ProcessEatProcess008e3140*)this)->setFurniture(m_pFurnitureReference);
             Animation2102* aImpact = actor->vfn_1e4();
             if (m_pFurnitureReference &&
-                (!aImpact || ((Animation2102*)aImpact)->FUN_0045e180() || aShared->FUN_009611e0() == 0x25))
+                (!aImpact || ((Animation2102*)aImpact)->Animation_SpecialIdleDonePlaying() || aShared->FUN_009611e0() == 0x25))
                 ((ProcessEatProcess008e3140*)this)->useFurniture(actor, 0);
-            else if (aImpact && !((Animation2102*)aImpact)->FUN_0045e180())
+            else if (aImpact && !((Animation2102*)aImpact)->Animation_SpecialIdleDonePlaying())
                 ((ProcessEatProcess008e3140*)this)->release(actor);
-            if (!m_pFurnitureReference && ((ProcessEatListView*)&m_kSecondaryReferenceList)->FUN_00645c20())
+            if (!m_pFurnitureReference && ((ProcessEatListView*)&m_kSecondaryReferenceList)->BSSimpleList_IsEmpty())
             {
                 if (aProcess)
                 {
@@ -75649,7 +75679,7 @@ void ProcessEatProcess008e3140::FUN_0073c620(Ref2102* actor, Ref2102* preferred)
                 ((ProcessEatListView*)&m_kSecondaryReferenceList)->FUN_006c8220();
                 vfn_338(0.0f);
             }
-            if (FUN_007527c0(actor))
+            if (MiddleHighProcess_DidPathingFail(actor))
             {
                 ((ProcessEatProcess008e3140*)this)->update(actor);
                 ((ProcessEatProcess008e3140*)this)->clear(actor);
@@ -75666,8 +75696,8 @@ void ProcessEatProcess008e3140::FUN_0073c620(Ref2102* actor, Ref2102* preferred)
                 if (aProcess->FUN_00559450())
                     aData7 = (Extra2102*)*aProcess->FUN_00559450()->FUN_006815c0();
             }
-            if (!aImpact || ((Animation2102*)aImpact)->FUN_0045e180())
-                ((Ref2102*)actor)->FUN_007212f0(m_pCurrentWeapon, aData7, true);
+            if (!aImpact || ((Animation2102*)aImpact)->Animation_SpecialIdleDonePlaying())
+                ((Ref2102*)actor)->Actor_Eat(m_pCurrentWeapon, aData7, true);
             ((ProcessEatProcess008e3140*)this)->setReady(true);
             ((ProcessEatListView*)&m_kSecondaryReferenceList)->FUN_006c8220();
             vfn_338(0.0f);
@@ -75686,11 +75716,11 @@ void ProcessEatProcess008e3140::FUN_0073c620(Ref2102* actor, Ref2102* preferred)
     }
     if (!pTarget)
     {
-        if (!((ProcessEatListView*)&ReferenceListNode)->FUN_00645c20())
+        if (!((ProcessEatListView*)&ReferenceListNode)->BSSimpleList_IsEmpty())
         {
             m_pDetectionData60 = (ProcessEatAcquireView*)*((ProcessEatListView*)&ReferenceListNode)->FUN_006815c0();
             ((ProcessEatAcquireView*)m_pDetectionData60)->active = 1;
-            ((ProcessEatListView*)&ReferenceListNode)->FUN_00421610((Ref2102**)&m_pDetectionData60);
+            ((ProcessEatListView*)&ReferenceListNode)->BSSimpleList_Remove((Ref2102**)&m_pDetectionData60);
             if (((ProcessEatAcquireView*)m_pDetectionData60)->type == 2)
             {
                 if (((ProcessEatAcquireView*)m_pDetectionData60)->reference->vfn_100())
@@ -75707,7 +75737,7 @@ void ProcessEatProcess008e3140::FUN_0073c620(Ref2102* actor, Ref2102* preferred)
                         owner = base;
                     if (owner)
                         ((ProcessEatProcess008e3140*)this)
-                            ->setFurniture(DAT_0107c0a0.FUN_0078cd10(owner, 0));
+                            ->setFurniture(DAT_0107c0a0.ProcessLists_GetActorRefInHigh(owner, 0));
                 }
                 return;
             }
@@ -75719,15 +75749,15 @@ void ProcessEatProcess008e3140::FUN_0073c620(Ref2102* actor, Ref2102* preferred)
             return;
         }
         {
-            int hasLocation = aShared->FUN_005a4080();
+            int hasLocation = aShared->TESPackage_GetSearchLocation();
             if (hasLocation)
             {
                 unsigned int aOwnList = aShared->FUN_005a7dd0(actor);
-                Cell2102* aRegion = aShared->FUN_005a7d40(actor);
+                Cell2102* aRegion = aShared->TESPackage_GetSearchLocationCell(actor);
                 Vec2102 aCreated;
-                aShared->FUN_005a7d70(&aCreated, actor);
+                aShared->TESPackage_GetSearchLocationCoord(&aCreated, actor);
                 float aTotal = aOwnList > 0 ? (float)aOwnList
-                                            : ((aRegion->flags&1) ? 3.402823466e38f : *DAT_00f5e580.FUN_00401eb0());
+                                            : ((aRegion->flags&1) ? 3.402823466e38f : *DAT_00f5e580.CombatController_SetActualMoveMode());
                 DAT_0107b564 = true;
                 ((ProcessEatProcess008e3140*)this)->searchProcedure = 0x12;
                 // These fields belong to the package search state in the original process.
@@ -75738,10 +75768,10 @@ void ProcessEatProcess008e3140::FUN_0073c620(Ref2102* actor, Ref2102* preferred)
                 ((ProcessEatProcess008e3140*)this)->searchCount = 0;
                 ((ProcessEatProcess008e3140*)this)->finishLocation(actor);
             }
-            if (((ProcessEatListView*)&ReferenceListNode)->FUN_00645c20())
+            if (((ProcessEatListView*)&ReferenceListNode)->BSSimpleList_IsEmpty())
             {
                 Allowed2102* aAllowed = aShared->FUN_00671d10();
-                Form2102* aGlobal = aAllowed && aAllowed->FUN_005ad6b0() == 1 ? aAllowed->FUN_005ad6d0() : 0;
+                Form2102* aGlobal = aAllowed && aAllowed->FUN_005ad6b0() == 1 ? aAllowed->PackageTarget_GetTargObject() : 0;
                 aGlobal = aGlobal ? aGlobal : FUN_00508e40(0x12);
                 if (aGlobal)
                 {
@@ -76035,12 +76065,12 @@ struct GlobalObj {
     int unk030;
     void* field34;
     ListObj* FUN_004d5110();
-    BObj* FUN_00b35640();
+    BObj* TES_GetWorldSpace();
 };
 extern void* DAT_0107a0d8;
 
 struct Obj98 {
-    bool FUN_00aaa4e0(Struct12 s, void* a, void* b);
+    bool BSMultiBoundNode_VisibleAgainstActiveOccluders(Struct12 s, void* a, void* b);
 };
 
 struct ObjA0 {
@@ -76123,12 +76153,12 @@ struct Self {
     Obj98* obj98;
     int unk9c;
     ObjA0* objA0;
-    void FUN_0072aeb0(Arg* arg);
+    void HighActorCuller_Operate(Arg* arg);
 };
 
 // pdb: HighActorCuller::Operate | HighActorCuller.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apMob
-void Self::FUN_0072aeb0(Arg* arg)
+void Self::HighActorCuller_Operate(Arg* arg)
 {
     void* x;
     bool b;
@@ -76163,9 +76193,9 @@ void Self::FUN_0072aeb0(Arg* arg)
     if (f34) {
         result = ((GlobalObj*)f34)->FUN_004d5110();
     } else {
-        if (!((GlobalObj*)DAT_0107a0d8)->FUN_00b35640())
+        if (!((GlobalObj*)DAT_0107a0d8)->TES_GetWorldSpace())
             return;
-        result = (ListObj*)((GlobalObj*)DAT_0107a0d8)->FUN_00b35640()->FUN_0088ab80();
+        result = (ListObj*)((GlobalObj*)DAT_0107a0d8)->TES_GetWorldSpace()->FUN_0088ab80();
     }
     if (!result)
         return;
@@ -76177,7 +76207,7 @@ void Self::FUN_0072aeb0(Arg* arg)
         if (elem && elem->f40 == 1) {
             Obj14* o14 = obj14;
             Obj98* o98 = obj98;
-            if (!o98->FUN_00aaa4e0(o14->s8c, &m08, elem))
+            if (!o98->BSMultiBoundNode_VisibleAgainstActiveOccluders(o14->s8c, &m08, elem))
                 saved->flags30 |= 0x100000;
         }
     } while (node);
@@ -76208,17 +76238,17 @@ struct WobbleMesh {
     int unk00;
     int unk04;
     char* name;
-    void FUN_008245d0(const FixedStr& value);
+    void NiObjectNET_SetName(const FixedStr& value);
 };
 struct MeshLoader {
-    WobbleMesh* FUN_00429eb0(char* path, int a, int b, int c, int d, int e);
+    WobbleMesh* ModelLoader_LoadFile(char* path, int a, int b, int c, int d, int e);
 };
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 
 struct DATObj { int FUN_00bc7d50(char* path, int a, int b, int c); };
-void* FUN_008242a0(const char* text);
+void* NiGlobalStringTable_AddString(const char* text);
 
 extern Heap DAT_01090a78;
 extern MeshLoader* DAT_0106ca70;
@@ -76229,7 +76259,7 @@ extern char* DAT_0107b48c[12];
 extern bool DAT_00f4882c;
 
 // pdb: InitGunWobble | GunWobble.obj | fnv360_0822_retail, ustr, medium
-void __cdecl FUN_0072a7e0()
+void __cdecl InitGunWobble()
 {
     char path[260];
     memset(DAT_0107b4bc, 0, 12);
@@ -76241,13 +76271,13 @@ void __cdecl FUN_0072a7e0()
         else
             sprintf_s(path, 0x104, str_00e14f64, str_00dbe3e4, DAT_00f5ac6c[i]);
         if (DAT_011785d0 && DAT_011785d0->FUN_00bc7d50(path, 0, 6, 1)) {
-            DAT_0107b4bc[i] = DAT_0106ca70->FUN_00429eb0(path, 0, 1, 0, 0, 0);
+            DAT_0107b4bc[i] = DAT_0106ca70->ModelLoader_LoadFile(path, 0, 1, 0, 0, 0);
             unsigned int size = strlen(DAT_0107b4bc[i]->name) + 1;
-            DAT_0107b48c[i] = (char*)DAT_01090a78.FUN_0086b930(size);
+            DAT_0107b48c[i] = (char*)DAT_01090a78.MemoryManager_Allocate(size);
             char* nm = DAT_0107b4bc[i]->name;
             strcpy_s(DAT_0107b48c[i], size, nm);
-            FixedStr name(FUN_008242a0(path));
-            DAT_0107b4bc[i]->FUN_008245d0(name);
+            FixedStr name(NiGlobalStringTable_AddString(path));
+            DAT_0107b4bc[i]->NiObjectNET_SetName(name);
         }
     }
     DAT_00f4882c = true;
@@ -76269,7 +76299,7 @@ struct SubObj {
     virtual float s3(int);
 };
 struct PlayerLike {
-    void FUN_0076df50();
+    void PlayerCharacter_ReportRadiationChange();
 };
 struct Owner730ef0 {
     virtual void ov0();
@@ -76560,7 +76590,7 @@ struct Owner730ef0 {
     int unk428;
     float f42c;
     float f430;
-    void FUN_00730ef0(struct TargetObj* target, float delta);
+    void HighProcess_UpdateRadiation(struct TargetObj* target, float delta);
 };
 struct TargetObj {
     virtual void v0();
@@ -76840,11 +76870,11 @@ struct TargetObj {
 };
 // pdb: HighProcess::UpdateRadiation | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, afDelta
-void Owner730ef0::FUN_00730ef0(TargetObj* target, float delta) {
+void Owner730ef0::HighProcess_UpdateRadiation(TargetObj* target, float delta) {
     TargetObj* r = target;
     if (!r->v215() && !r->v135()) return;
     this->f42c += delta;
-    if (r == (TargetObj*)DAT_0107a104) ((PlayerLike*)DAT_0107a104)->FUN_0076df50();
+    if (r == (TargetObj*)DAT_0107a104) ((PlayerLike*)DAT_0107a104)->PlayerCharacter_ReportRadiationChange();
     float pObj = this->f42c;
     float y;
     y = DAT_00f620ac + 1.0;
@@ -76876,10 +76906,10 @@ typedef long (__stdcall *CasFn)(volatile long*, long, long);
 struct Node { int unk00, unk04, unk08; Node* next; };
 struct List { Node* head;
   __forceinline bool Pop(Node** out) { if (head) { *out = head; head = (*out)->next; (*out)->next = 0; return true; } return false; } };
-struct Owner { int unk00; long lock; List list; bool FUN_00725da0(Node** out); };
+struct Owner { int unk00; long lock; List list; bool BSTFreeList_Allocate(Node** out); };
 // pdb: BSTFreeList<MobileObjectMessage>::Allocate<MobileObjectMessage> | AITaskManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apResult, aP0
-bool Owner::FUN_00725da0(Node** out)
+bool Owner::BSTFreeList_Allocate(Node** out)
 {
     long* lp = &lock;
     CasFn cas = InterlockedCompareExchange;
@@ -77023,7 +77053,7 @@ virtual void s122();
 virtual void s123();
 virtual void s124();
 virtual void s125();
- bool FUN_0070e560(int); };
+ bool Actor_QueueAttack(int); };
 struct Context { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48,unk4c,unk50,unk54,unk58,unk5c,unk60,unk64,unk68,unk6c,unk70,unk74,unk78,unk7c,unk80,unk84,unk88,unk8c,unk90,unk94,unk98,unk9c,unka0,unka4,unka8,unkac,unkb0,unkb4,unkb8,unkbc,unkc0,unkc4,unkc8,unkcc,unkd0,unkd4,unkd8,unkdc,unke0,unke4,unke8,unkec,unkf0,unkf4,unkf8,unkfc; unsigned char flags; int FUN_004bc700(); };
 bool __cdecl FUN_0054bf30(unsigned short);
 struct Owner { virtual void v0();
@@ -77486,7 +77516,7 @@ void Owner::FUN_00731080(Subject* subject, Context* context) {
  if(PredA()) result=0x6d;
  else if(PredB()) result=0x61;
  else switch(data->FUN_0045d9e0()) { case 0x33: result=0x26;break; case 0x34: result=0x2c;break; case 0x35: result=0x32;break; case 0x36: result=0x38;break; case 0x37: result=0x3e;break; case 0x38: result=0x44;break; case 0x6c: result=0x1a;break; default: { int tmp = context->FUN_004bc700(); if (tmp != 0xff) result = context->FUN_004bc700(); else result = 0x20; } break; }
- if(subject->FUN_0070e560(result)) Apply((context->flags >> 1) & 1);
+ if(subject->Actor_QueueAttack(result)) Apply((context->flags >> 1) & 1);
 }
 }
 }   // namespace f3m_00731080
@@ -77500,13 +77530,13 @@ struct FUN_005fd4e0 { virtual ~FUN_005fd4e0() {} int unk04,unk08,unk0c,unk10,unk
 struct QueryLocation { void* vtable; int unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24; QueryLocation& FUN_005fc480(const FUN_005fd4e0&); };
 struct FUN_00601cc0 { int unk00,unk04,unk08; QueryLocation location; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; float min, max; FUN_00601cc0(); void FUN_00600ff0(); __forceinline ~FUN_00601cc0(){ FUN_00600ff0(); } };
 struct Source { int unk00,unk04,unk08,unk0c,unk10,unk14; enum Kind { kOne=1 }; Kind kind; __forceinline Kind GetKind() const { return kind; } Vec* TESPackage_GetLocationCoord(Vec*,Actor*); unsigned int TESPackage_GetLocationRadius(Actor*); };
-struct Actor { void** table; int unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38; Cell* cell; __forceinline Cell* GetCell() const { return cell; } int FUN_004e8880(); void Actor_SetPathfindingGoal(Vec*,Cell*,int,float,int); const char* FUN_004e9a10(); };
+struct Actor { void** table; int unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38; Cell* cell; __forceinline Cell* GetCell() const { return cell; } int FUN_004e8880(); void Actor_SetPathfindingGoal(Vec*,Cell*,int,float,int); const char* TESObjectREFR_GetFullName(); };
 struct World { Cell* TESDataHandler_GetCellFromWorldCoord(float,float,int,int); }; extern World* DAT_0106cdcc; extern float DAT_00dbeb38,DAT_00db5744,DAT_00dc0bc8; extern const char DAT_00e15084[];
-void __cdecl FUN_005f6700(FUN_00601cc0*,Vec*); Actor* FUN_006193c0(); void __cdecl FUN_006195d0(const char*);
-struct Owner { void** table; bool FUN_0072f170(Actor*,int); };
+void __cdecl Pathing_FindClosePoint(FUN_00601cc0*,Vec*); Actor* FUN_006193c0(); void __cdecl FUN_006195d0(const char*);
+struct Owner { void** table; bool HighProcess_ProcessWanderOneHour(Actor*,int); };
 // pdb: HighProcess::ProcessWanderOneHour | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, afTimeDelta
-bool Owner::FUN_0072f170(Actor* actor, int unused)
+bool Owner::HighProcess_ProcessWanderOneHour(Actor* actor, int unused)
 {
     if (!actor->GetCell())
         return false;
@@ -77525,14 +77555,14 @@ bool Owner::FUN_0072f170(Actor* actor, int unused)
     query.min = DAT_00dbeb38;
     unsigned int count = source->TESPackage_GetLocationRadius(actor);
     query.max = (float)count;
-    FUN_005f6700(&query, &position);
+    Pathing_FindClosePoint(&query, &position);
     if (((int(__thiscall*)(Actor*))actor->table[0x214/4])(actor))
         ((void(__thiscall*)(Owner*,Actor*))table[0x2a8/4])(this, actor);
     cell = actor->cell;
     actor->Actor_SetPathfindingGoal(&position, cell, actor->FUN_004e8880(), DAT_00dc0bc8, 0);
     if (FUN_006193c0() == actor) {
         char buffer[300];
-        sprintf(buffer, DAT_00e15084, actor->FUN_004e9a10(), position.x, position.y);
+        sprintf(buffer, DAT_00e15084, actor->TESObjectREFR_GetFullName(), position.x, position.y);
         FUN_006195d0(buffer);
     }
     return false;
@@ -77821,11 +77851,11 @@ struct T737140ActorI {
     virtual void w408();
     virtual void v40c();
 };
-struct T737140Heap { void FUN_0086ba60(void*); };
+struct T737140Heap { void MemoryManager_Deallocate(void*); };
 struct FUN_005ad690 {
     FUN_005ad690();
-    static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { ((T737140Heap*)&DAT_01090a78)->FUN_0086ba60(p); }
+    static void* operator new(unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { ((T737140Heap*)&DAT_01090a78)->MemoryManager_Deallocate(p); }
     void FUN_00c24b70();
     int unk00; int unk04; int unk08; int unk0c;
 };
@@ -77889,7 +77919,7 @@ void T737140Owner::FUN_00737140(T737140Actor* actor, bool mode)
 actor_block:
     if (((T737140ActorI*)actor)->v214())
         ((T737140ActorI*)actor)->v40c();
-    T737140Effect* result = (T737140Effect*)FUN_005a9b40(1);
+    T737140Effect* result = (T737140Effect*)TESPackage_CreatePackage(1);
     result->TESPackage_SetPackType(1);
     result->flags.raw |= 6;
     FUN_005ad690* temp = new FUN_005ad690();
@@ -77917,6 +77947,7 @@ actor_block:
 }   // namespace f3m_00737140
 
 // @f3 0x007224c0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007224c0 {
 class TESForm { public: virtual ~TESForm(); };
 class TESBoundObject : public TESForm {};
@@ -77926,7 +77957,7 @@ namespace n7224c0 {
 struct MagicItem {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
     virtual int GetType();
-    void FUN_00406400(int a);
+    void MagicItem_Preload(int a);
 };
 struct MagicForm { char pad[0x18]; MagicItem item; };
 struct Enchantable { void* vt; MagicForm* enchantment; };
@@ -77934,7 +77965,7 @@ __forceinline void StopEffect(MagicItem* item)
 {
     int type = item->GetType();
     if (type == 1 || type == 4 || type == 10)
-        item->FUN_00406400(0);
+        item->MagicItem_Preload(0);
 }
 struct Node { MagicForm* item; Node* next; };
 __forceinline void StopAll(Node* n)
@@ -77951,7 +77982,7 @@ struct Entry {
     static void operator delete(void* p);
     ~Entry() { FUN_0047fd30(); }
 };
-struct Changes { Entry* FUN_00483eb0(int slot, int a); };
+struct Changes { Entry* InventoryChanges_GetWornItem(int slot, int a); };
 __forceinline MagicForm* GetEnchantment(TESBoundObject* form)
 {
     TESEnchantableForm* e = dynamic_cast<TESEnchantableForm*>(form);
@@ -77960,31 +77991,31 @@ __forceinline MagicForm* GetEnchantment(TESBoundObject* form)
     return reinterpret_cast<Enchantable*>(e)->enchantment;
 }
 extern int DAT_00f6e20c[5];
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct Actor;
-Changes* __cdecl FUN_0047e090(Actor* actor);
+Changes* __cdecl InventoryChanges_GetInventoryChanges(Actor* actor);
 TESForm* __cdecl FUN_00508e40(int id);
 struct Actor {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79(); virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89(); virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94(); virtual void v95(); virtual void v96(); virtual void v97(); virtual void v98(); virtual void v99(); virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119(); virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127(); virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139(); virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143(); virtual void v144(); virtual void v145(); virtual void v146(); virtual void v147(); virtual void v148(); virtual void v149(); virtual void v150(); virtual void v151(); virtual void v152(); virtual void v153(); virtual void v154(); virtual void v155(); virtual void v156(); virtual void v157(); virtual void v158(); virtual void v159(); virtual void v160(); virtual void v161(); virtual void v162(); virtual void v163(); virtual void v164(); virtual void v165(); virtual void v166(); virtual void v167(); virtual void v168(); virtual void v169(); virtual void v170(); virtual void v171(); virtual void v172(); virtual void v173(); virtual void v174(); virtual void v175(); virtual void v176(); virtual void v177(); virtual void v178(); virtual void v179(); virtual void v180(); virtual void v181(); virtual void v182(); virtual void v183(); virtual void v184(); virtual void v185(); virtual void v186(); virtual void v187(); virtual void v188(); virtual void v189(); virtual void v190(); virtual void v191(); virtual void v192(); virtual void v193(); virtual void v194(); virtual void v195(); virtual void v196(); virtual void v197(); virtual void v198(); virtual void v199(); virtual void v200(); virtual void v201(); virtual void v202(); virtual void v203(); virtual void v204(); virtual void v205(); virtual void v206(); virtual void v207(); virtual void v208(); virtual void v209(); virtual void v210(); virtual void v211(); virtual void v212(); virtual void v213(); virtual void v214(); virtual void v215(); virtual void v216(); virtual void v217(); virtual void v218(); virtual void v219(); virtual void v220(); virtual void v221();
     virtual Lists30* v222();
     char pad4[0x18]; Lists80* m1c;
-    void FUN_007224c0();
+    void Actor_PreloadPermanentMagic();
 };
 }
-void n7224c0::Entry::operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+void n7224c0::Entry::operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 // pdb: Actor::PreloadPermanentMagic | Actor_Magic.obj | fnv360_0822_retail, call_gap, low
-void n7224c0::Actor::FUN_007224c0()
+void n7224c0::Actor::Actor_PreloadPermanentMagic()
 {
     StopAll(&m1c->list);
     if (v222())
         StopAll(&v222()->list);
-    Changes* changes = FUN_0047e090(this);
+    Changes* changes = InventoryChanges_GetInventoryChanges(this);
     for (unsigned int i = 0; i < 5; i++) {
-        Entry* entry = changes->FUN_00483eb0(DAT_00f6e20c[i], 0);
+        Entry* entry = changes->InventoryChanges_GetWornItem(DAT_00f6e20c[i], 0);
         MagicForm* ench = entry ? GetEnchantment(entry->form) : 0;
         if (ench)
-            ench->item.FUN_00406400(0);
+            ench->item.MagicItem_Preload(0);
         delete entry;
     }
     TESForm* form = FUN_00508e40(0x13);
@@ -77997,37 +78028,38 @@ void n7224c0::Actor::FUN_007224c0()
 }   // namespace f3m_007224c0
 
 // @f3 0x0072fa30
+// name: medium confidence, the symbol link and a separate reading agree
 #include <intrin.h>
 namespace f3m_0072fa30 {
 struct Vec { float x,y,z; Vec operator-(const Vec& rhs) const { Vec v; v.x=x-rhs.x; v.y=y-rhs.y; v.z=z-rhs.z; return v; } float LengthSquared() const { return x*x+y*y+z*z; } }; struct Subject; struct Item { int unk00; }; struct Resource { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48,unk4c,unk50,unk54,unk58,unk5c,unk60,unk64; float scale; };
-struct Context { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; int unke8; int unkec; int unkf0; int unkf4; int unkf8; int unkfc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; Resource* resource; int unk11c,unk120,unk124,unk128,unk12c,unk130,unk134,unk138,unk13c,unk140,unk144,unk148,unk14c,unk150,unk154,unk158,unk15c,unk160,unk164,unk168,unk16c; float radius; Vec FUN_004bd2d0(Subject*); };
-struct Subject { void** table; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; Context* FUN_006f6c90(); void FUN_006f8de0(Vec); void Actor_SetIronSights(bool,int,int); };
+struct Context { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; int unke8; int unkec; int unkf0; int unkf4; int unkf8; int unkfc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; Resource* resource; int unk11c,unk120,unk124,unk128,unk12c,unk130,unk134,unk138,unk13c,unk140,unk144,unk148,unk14c,unk150,unk154,unk158,unk15c,unk160,unk164,unk168,unk16c; float radius; Vec TESObjectWEAP_CalculateReleasePoint(Subject*); };
+struct Subject { void** table; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; Context* Actor_GetCurrentWeapon(); void Actor_SetLookAtTarget(Vec); void Actor_SetIronSights(bool,int,int); };
 extern float DAT_00f5f4b4,DAT_00f5f544,DAT_00e150b4; extern Vec DAT_0108ec68;
-Vec __cdecl FUN_007b7bf0(Subject*); Vec __cdecl FUN_007b9e10(Subject*,Item*,int,Resource*,float,bool); Vec __cdecl CombatUtilities_GetTargetFiringLocation(Item*,int); bool __cdecl FUN_007ba460(Subject*,Vec*,float,float); bool __cdecl CombatUtilities_IsTargetWithinStrikeAngle(Subject*,Item*,int);
-struct Owner { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; unsigned char unke0; unsigned char used; bool FUN_0072fa30(Subject*,Item*,bool); };
+Vec __cdecl CombatUtilities_GetAttackerFiringLocation(Subject*); Vec __cdecl CombatUtilities_GetProjectedPointForTarget_3(Subject*,Item*,int,Resource*,float,bool); Vec __cdecl CombatUtilities_GetTargetFiringLocation(Item*,int); bool __cdecl CombatUtilities_IsTargetWithinFiringArc(Subject*,Vec*,float,float); bool __cdecl CombatUtilities_IsTargetWithinStrikeAngle(Subject*,Item*,int);
+struct Owner { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; unsigned char unke0; unsigned char used; bool HighProcess_AimAtTarget(Subject*,Item*,bool); };
 // pdb: HighProcess::AimAtTarget | HighProcess.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apActor, apTarget, abHighArc
-bool Owner::FUN_0072fa30(Subject* subject, Item* item, bool mode) {
+bool Owner::HighProcess_AimAtTarget(Subject* subject, Item* item, bool mode) {
     if(!item) return false;
     Vec position = DAT_0108ec68;
-    Context* context = subject->FUN_006f6c90();
+    Context* context = subject->Actor_GetCurrentWeapon();
     Resource* resource = context ? context->resource : 0; _ReadWriteBarrier();
-    Vec preparation = context ? context->FUN_004bd2d0(subject) : FUN_007b7bf0(subject);
+    Vec preparation = context ? context->TESObjectWEAP_CalculateReleasePoint(subject) : CombatUtilities_GetAttackerFiringLocation(subject);
     if(resource) {
         float scale = mode ? DAT_00f5f4b4 : 1.0f;
         scale *= resource->scale;
-        position = FUN_007b9e10(subject, item, 0, resource, scale, mode);
+        position = CombatUtilities_GetProjectedPointForTarget_3(subject, item, 0, resource, scale, mode);
     } else {
         position = CombatUtilities_GetTargetFiringLocation(item, 1);
     }
-    subject->FUN_006f8de0(position);
+    subject->Actor_SetLookAtTarget(position);
     used = 1;
     if(context && *(unsigned char*)&context->unkf4 > 2) {
         float limit = context->radius * DAT_00f5f544;
         Vec difference = *(((Vec*(__thiscall*)(Subject*))subject->table[0x1f4/4])(subject)) - position;
         bool close = difference.LengthSquared() > limit * limit;
         subject->Actor_SetIronSights(close, 0, 0);
-        return FUN_007ba460(subject, &position, DAT_00e150b4, DAT_00e150b4);
+        return CombatUtilities_IsTargetWithinFiringArc(subject, &position, DAT_00e150b4, DAT_00e150b4);
     }
     return CombatUtilities_IsTargetWithinStrikeAngle(subject, item, 0);
 }
@@ -78041,7 +78073,7 @@ struct Item
     unsigned char type;
     char pad21[0x80 - 0x21];
     float charge;
-    void FUN_007f3270(bool flag);
+    void TrespassPackage_ModWarning(bool flag);
 };
 struct Process;
 struct Actor
@@ -78319,7 +78351,7 @@ struct Actor
     virtual bool CanUse();
     char pad04[0x5c];
     Process* process;
-    bool FUN_00710630(Actor* target, int a, int* out, int b);
+    bool Actor_GetShouldAttackActor(Actor* target, int a, int* out, int b);
     void Actor_EndInterruptPackage(bool enable);
 };
 struct Process
@@ -78671,11 +78703,11 @@ struct FUN_0072b980_Owner
 };
 struct Holder { char pad[0x3c]; struct Source* source; };
 struct Source { int TESObjectCELL_GetOwner(); };
-struct Setting72b980 { float* FUN_00401eb0(); };
+struct Setting72b980 { float* CombatController_SetActualMoveMode(); };
 extern Holder* DAT_0107a104;
 extern Setting72b980 DAT_00f5e940;
 extern __declspec(thread) int tls72b980[0x100];
-int __cdecl FUN_00563cf0(int a, int b);
+int __cdecl TESTopic_GetTopic(int a, int b);
 
 // pdb: HighProcess::ProcessWarning | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor
@@ -78699,7 +78731,7 @@ void FUN_0072b980_Owner::FUN_0072b980(Actor* actor)
         if (item->type == 0x22 || item->type == 0x23)
         {
             int out = 0;
-            if (actor->FUN_00710630(ready, 0, &out, 0))
+            if (actor->Actor_GetShouldAttackActor(ready, 0, &out, 0))
             {
                 actor->Actor_EndInterruptPackage(false);
                 actor->Use(ready, 0, 0, 0, 0, 0, 1, 0);
@@ -78711,14 +78743,14 @@ void FUN_0072b980_Owner::FUN_0072b980(Actor* actor)
         Source* src = DAT_0107a104->source;
         int* ctx = &tls72b980[0x9c];
         *ctx = src->TESObjectCELL_GetOwner();
-        int obj = FUN_00563cf0(2, 0x14);
+        int obj = TESTopic_GetTopic(2, 0x14);
         tls72b980[0x9c] = 0;
         if (!obj)
             return;
         Equip(actor, obj, 0, 0, 0, 0);
-        float add = *DAT_00f5e940.FUN_00401eb0();
+        float add = *DAT_00f5e940.CombatController_SetActualMoveMode();
         item->charge += add;
-        item->FUN_007f3270(true);
+        item->TrespassPackage_ModWarning(true);
         Finish(actor, -1);
     }
     else
@@ -78727,9 +78759,9 @@ void FUN_0072b980_Owner::FUN_0072b980(Actor* actor)
             return;
         int obj;
         if (item->type == 0x22)
-            obj = FUN_00563cf0(2, 9);
+            obj = TESTopic_GetTopic(2, 9);
         else
-            obj = FUN_00563cf0(2, 0xc);
+            obj = TESTopic_GetTopic(2, 0xc);
         actor->process->Equip(ready, obj, 0, 0, 1, 0);
         Finish(actor, 1);
     }
@@ -78752,7 +78784,7 @@ struct Process { int unk00, unk04; Form* weapon; };
 struct Package {
     void Actor_SetWantWeaponDrawn(int a);
     void Actor_QueueUnEquipObject(Form* w, int a, int b, int c, int d, int e);
-    void FUN_006f8e10();
+    void Actor_ClearLookAtTarget();
     void FUN_00765440(float f);
     void Actor_SetIronSights(int a, int b, int c);
     bool FUN_006f8d70();
@@ -79165,7 +79197,7 @@ struct Actor {
     virtual void vf64c(bool b);
     char pad[0x2bc - 4];
     short level;
-    void FUN_00756290(Package* p);
+    void MiddleHighProcess_ClearShootingAction(Package* p);
     void FUN_0072fc10(Package* p);
 };
 // pdb: HighProcess::CleanUpAfterProcessUseWeapon | HighProcess.obj | fnv360_0822_retail, call_gap, low
@@ -79183,12 +79215,12 @@ void Actor::FUN_0072fc10(Package* p)
             }
         }
     }
-    p->FUN_006f8e10();
+    p->Actor_ClearLookAtTarget();
     p->FUN_00765440(0.0f);
     p->Actor_SetIronSights(0, 0, 0);
     ((PackageData*)p)->b119 = false;
     vf390(p);
-    FUN_00756290(p);
+    MiddleHighProcess_ClearShootingAction(p);
     vf64c(true);
     if (!p->FUN_006f8d70())
         vf290(p);
@@ -79218,7 +79250,7 @@ bhkBoxShape::bhkBoxShape(const BoxInput73* value){table=(void**)&boxCounters73::
 // @f3 0x00736e00
 namespace f3m_00736e00 {
 struct Info {int unk00,unk04,unk08; float number;};
-struct Data40 { Info* FUN_0040ddb0(); int data; };
+struct Data40 { Info* ExtraDataList_GetRefractionPropertyExtra(); int data; };
 struct Obj; struct SceneNode;
 struct ActorAnimation {
 virtual void reserved000();
@@ -80127,14 +80159,14 @@ int unk5a4;
 bool flag;
 unsigned int GetID() const { return kind; }
 void HighProcess_Update3dModel(Obj* ref);
-void FUN_00530bd0(); void FUN_005563f0(int*,int*); void FUN_005564a0(Obj*,int,int,int); void FUN_00560c20();
-void FUN_00ae1a30(Obj*); void FUN_00ae5eb0(Obj*); void TESObjectREFR_ReplaceModel(); ActorAnimation* Actor_GetFaceAnimationData(); void FUN_0055ac50(Obj*);
-bool FUN_00721eb0(); Obj* FUN_0040ddb0(); void Actor_UpdateAlpha(); void FUN_00c24b70(); Obj* FUN_00434470(int);
-void FUN_00701b40(Obj*); void TESObjectREFR_SetScale(float); void FUN_00766590(int);
+void FUN_00530bd0(); void TESNPC_InitHead(int*,int*); void TESNPC_AttachHead(Obj*,int,int,int); void TESRace_KillEGTData();
+void ShadowSceneNode_RemoveObject(Obj*); void ShadowSceneNode_AddObject(Obj*); void TESObjectREFR_ReplaceModel(); ActorAnimation* Actor_GetFaceAnimationData(); void TESNPC_FixNPCNormals(Obj*);
+bool Actor_IsRefractive(); Obj* ExtraDataList_GetRefractionPropertyExtra(); void Actor_UpdateAlpha(); void FUN_00c24b70(); Obj* FUN_00434470(int);
+void Actor_InitLightingPropertyPtr(Obj*); void TESObjectREFR_SetScale(float); void FUN_00766590(int);
 };
 inline void ActorAnimation::Apply(Obj* ref) { SetState(ref->v22c(false),true); }
 extern Obj* DAT_0116efb8; extern Obj* DAT_0107a104; extern bool DAT_0106e30c;
-void FUN_008388a0(Obj*,void*); bool FUN_0051dea0(); bool FUN_00619a80(); void FUN_00478c40(Obj*,int);
+void FUN_008388a0(Obj*,void*); bool FUN_0051dea0(); bool Interface_GetInventoryMenuVisible(); void FUN_00478c40(Obj*,int);
 // pdb: HighProcess::Update3dModel | HighProcess.obj | fnv360_0822_retail, udata, high
 void Obj::HighProcess_Update3dModel(Obj* ref) {
  unsigned char flags=v474();
@@ -80156,32 +80188,32 @@ void Obj::HighProcess_Update3dModel(Obj* ref) {
     v058();
     int extra=ref->extra;
     int b=0,a=0;
-    base->FUN_005563f0(&a,&b);
-    base->FUN_005564a0(ref,extra,a,b);
-    if(base->kind==7) base->special->FUN_00560c20();
+    base->TESNPC_InitHead(&a,&b);
+    base->TESNPC_AttachHead(ref,extra,a,b);
+    if(base->kind==7) base->special->TESRace_KillEGTData();
    }
    if(flags&1) {
     Obj* manager1=DAT_0116efb8;
-    manager1->FUN_00ae1a30(ref->v1d0());
+    manager1->ShadowSceneNode_RemoveObject(ref->v1d0());
     bool changed=false;
     if((flags&2) && !DAT_0106e30c) { DAT_0106e30c=true; changed=true; }
     ref->TESObjectREFR_ReplaceModel();
     if(changed) DAT_0106e30c=false;
     Obj* manager2=DAT_0116efb8;
-    manager2->FUN_00ae5eb0(ref->v1d0());
+    manager2->ShadowSceneNode_AddObject(ref->v1d0());
     Obj* saved=0;
     if(ref->v218()) saved=ref->base;
     ActorAnimation* obj2=ref->Actor_GetFaceAnimationData();
     if(obj2) obj2->SetState(ref->v22c(false),true);
-    if(saved) saved->FUN_0055ac50(ref);
+    if(saved) saved->TESNPC_FixNPCNormals(ref);
     v578(1,1,0);
-    if(FUN_0051dea0() && ref->FUN_00721eb0()) ref->v380(1,ref->data.FUN_0040ddb0()->number);
+    if(FUN_0051dea0() && ref->Actor_IsRefractive()) ref->v380(1,ref->data.ExtraDataList_GetRefractionPropertyExtra()->number);
     else ref->Actor_UpdateAlpha();
-    if(ref==DAT_0107a104 && FUN_00619a80()) DAT_0107a104->FUN_00c24b70();
+    if(ref==DAT_0107a104 && Interface_GetInventoryMenuVisible()) DAT_0107a104->FUN_00c24b70();
     else {
      Obj* form=ref->v1d0();
      if(ref==DAT_0107a104 && !DAT_0107a104->flag) form=form->FUN_00434470(0);
-     ref->FUN_00701b40(form);
+     ref->Actor_InitLightingPropertyPtr(form);
      if(ref!=DAT_0107a104) FUN_00478c40(ref->v1d0(),ref->GetID());
     }
    }
@@ -80430,10 +80462,10 @@ class TESEnchantableForm { public: virtual void te0(); f3m_00722620::Item* item;
 class SpellItem : public TESForm { public: int unk10, unk14; f3m_00722620::ItemPart part; };
 namespace f3m_00722620 {
 extern const char DAT_00f460fc; extern const char DAT_00f46a4c; extern const char DAT_00f46078; extern const char DAT_00f46090;
-namespace ns722 { struct Heap { void FUN_0086ba60(void* p); }; extern Heap DAT_01090a78; }
-struct Req { int unk00, unk04; TESBoundObject* obj; TESBoundObject* GetObject() const { return obj; } void FUN_0047fd30(); ~Req() { FUN_0047fd30(); } static void operator delete(void* p) { ns722::DAT_01090a78.FUN_0086ba60(p); } };
-struct Mgr { Req* FUN_00483eb0(int a, int b); };
-Mgr* FUN_0047e090(Owner* o);
+namespace ns722 { struct Heap { void MemoryManager_Deallocate(void* p); }; extern Heap DAT_01090a78; }
+struct Req { int unk00, unk04; TESBoundObject* obj; TESBoundObject* GetObject() const { return obj; } void FUN_0047fd30(); ~Req() { FUN_0047fd30(); } static void operator delete(void* p) { ns722::DAT_01090a78.MemoryManager_Deallocate(p); } };
+struct Mgr { Req* InventoryChanges_GetWornItem(int a, int b); };
+Mgr* InventoryChanges_GetInventoryChanges(Owner* o);
 TESForm* FUN_00508e40(int id);
 extern int DAT_00f6e20c[5];
 __forceinline Item* GetEnchantment(TESBoundObject* obj) {
@@ -80462,9 +80494,9 @@ void Owner::Actor_UnloadPermanentMagic() {
             node2 = node2->next;
         } while (node2);
     }
-    Mgr* mgr = FUN_0047e090(this);
+    Mgr* mgr = InventoryChanges_GetInventoryChanges(this);
     for (unsigned int ofs = 0; ofs < 0x14; ofs += 4) {
-        Req* req = mgr->FUN_00483eb0(*(int*)((char*)DAT_00f6e20c + ofs), 0);
+        Req* req = mgr->InventoryChanges_GetWornItem(*(int*)((char*)DAT_00f6e20c + ofs), 0);
         TESEnchantableForm* enchantable = req ? dynamic_cast<TESEnchantableForm*>(req->GetObject()) : 0;
         Item* it = enchantable ? enchantable->GetItem() : 0;
         if (it) it->part.MagicItem_Unload(1);
@@ -81171,18 +81203,18 @@ public:
     int unk24C;
     int unk250;
     Node739* m_list;
-    float FUN_004edbf0(Obj739* a, int b, int c);
-    int FUN_004a0890();
+    float TESObjectREFR_GetDistanceFromReference(Obj739* a, int b, int c);
+    int BaseProcess_GetInstanceDataThatIsRunning();
     int TESObjectREFR_GetOwner();
     bool TESObjectREFR_IsAnOwner(Obj739* a, int b);
-    bool FUN_00710630(Obj739* a, int b, int* out, int c);
-    void FUN_00703430(Vec739 v, int z);
+    bool Actor_GetShouldAttackActor(Obj739* a, int b, int* out, int c);
+    void Actor_RequestRotate(Vec739 v, int z);
     void FUN_007ee280(Obj739*);
     void FUN_00730e90(Obj739* a, Obj739* b);
-    void FUN_006f8e10();
+    void Actor_ClearLookAtTarget();
     unsigned int TESPackage_GetLocationRadius(Obj739*);
     Obj739* FUN_005acd80();
-    int FUN_005acce0();
+    int PackageLocation_GetLocType();
     bool FUN_006f8d80();
     void FUN_00703490(float f, int b);
     void FUN_00739b20(Obj739* p1, Obj739* p2, bool p3);
@@ -81198,11 +81230,11 @@ void Obj739::FUN_00739b20(Obj739* p1, Obj739* p2, bool p3)
         a->v13c(p1, 0, -1.0f, 0);
     } else {
         Obj739* sub = a->m_sub;
-        p1->FUN_004edbf0(b, 0, 0);
-        sub->FUN_004a0890();
+        p1->TESObjectREFR_GetDistanceFromReference(b, 0, 0);
+        sub->BaseProcess_GetInstanceDataThatIsRunning();
     }
     Obj739* c = v278();
-    int dd = c->m_sub->FUN_004a0890();
+    int dd = c->m_sub->BaseProcess_GetInstanceDataThatIsRunning();
     float r2 = (float)dd;
     r2 = r2 * r2;
     Node739* node = m_list;
@@ -81238,7 +81270,7 @@ void Obj739::FUN_00739b20(Obj739* p1, Obj739* p2, bool p3)
             break;
         if (b->TESObjectREFR_GetOwner() != 0 && b->TESObjectREFR_IsAnOwner(obj, 1) != 0)
             continue;
-        if (p1->FUN_00710630(obj, 1, &disposition, 0))
+        if (p1->Actor_GetShouldAttackActor(obj, 1, &disposition, 0))
             break;
         }
         }
@@ -81246,7 +81278,7 @@ void Obj739::FUN_00739b20(Obj739* p1, Obj739* p2, bool p3)
     if (p3) {
         this->v290(p1);
         Vec739* e = obj->v1f4();
-        p1->FUN_00703430(*e, 0);
+        p1->Actor_RequestRotate(*e, 0);
     }
     p2->FUN_007ee280(obj);
     this->FUN_00730e90(p1, p2);
@@ -81255,7 +81287,7 @@ void Obj739::FUN_00739b20(Obj739* p1, Obj739* p2, bool p3)
 L_0283:
     v63c(0);
     v64c(0);
-    p1->FUN_006f8e10();
+    p1->Actor_ClearLookAtTarget();
     if (!p3)
         return;
     if (flag) {
@@ -81284,7 +81316,7 @@ L_0283:
     if (ebx->m_flags != DAT_01071664) {
         if (t2 == 0)
             return;
-        if (t2->FUN_005acce0() != 3)
+        if (t2->PackageLocation_GetLocType() != 3)
             return;
     }
     float height=ebx->m_fx;
@@ -81295,13 +81327,14 @@ L_0283:
 }   // namespace f3m_00739b20
 
 // @f3 0x00731cd0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00731cd0 {
 namespace task731cd0 {
 struct Subject; struct Target;
-struct Data { bool FUN_0045e180(); bool FUN_0045e240(); bool FUN_0045e1c0(Target*); };
+struct Data { bool Animation_SpecialIdleDonePlaying(); bool Animation_SpecialIdleWorking(); bool FUN_0045e1c0(Target*); };
 struct State { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18; unsigned char unk1c,unk1d,unk1e,flags; };
-struct Relationship { bool FUN_005ae140(Subject*,void*); }; struct Target { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c; Relationship relationship; Relationship* GetRelationship() {return &relationship;} };
-struct Subject { void** table; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; int unke8; int unkec; int unkf0; int unkf4; int unkf8; int unkfc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc; int unk200; int unk204; int unk208; int unk20c; int unk210; int unk214; int unk218; int unk21c; int unk220; int unk224; int unk228; int unk22c; int unk230; int unk234; int unk238; int unk23c; int unk240; int unk244; int unk248; int unk24c; int unk250; int unk254; int unk258; int unk25c; int unk260; int unk264; int unk268; int unk26c; int unk270; int unk274; int unk278; int unk27c; int unk280; int unk284; int unk288; int unk28c; int unk290; int unk294; int unk298; int unk29c; int unk2a0; int unk2a4; int unk2a8; int unk2ac; int unk2b0; int unk2b4; int unk2b8; int unk2bc; int unk2c0; int unk2c4; int unk2c8; int unk2cc; int unk2d0; int unk2d4; int unk2d8; int unk2dc; int unk2e0; int unk2e4; int unk2e8; int unk2ec; int unk2f0; int unk2f4; int unk2f8; int unk2fc; int unk300; int unk304; int unk308; int unk30c; int unk310; int unk314; int unk318; int unk31c; int unk320; int unk324; int unk328; int unk32c; int unk330; int unk334; int unk338; int unk33c; int unk340; int unk344; int unk348; int unk34c; int unk350; int unk354; int unk358; int unk35c; int unk360; int unk364; int unk368; int unk36c; int unk370; int unk374; int unk378; int unk37c; int unk380; int unk384; int unk388; int unk38c; int unk390; int unk394; int unk398; int unk39c; int unk3a0; int unk3a4; int unk3a8; int unk3ac; int unk3b0; int unk3b4; int unk3b8; int unk3bc; int unk3c0; int unk3c4; int unk3c8; int unk3cc; int unk3d0; int unk3d4; int unk3d8; int unk3dc; int unk3e0; int unk3e4; int unk3e8; int unk3ec; int unk3f0; int unk3f4; int unk3f8; int unk3fc; int unk400; int unk404; int unk408; int unk40c; int unk410; int unk414; int unk418; int unk41c; State* MobileObject_GetCurrentPackage(); bool FUN_00701f00(Target*); int FUN_006f7370(); };
+struct Relationship { bool TESCondition_IsTrue_2(Subject*,void*); }; struct Target { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c; Relationship relationship; Relationship* GetRelationship() {return &relationship;} };
+struct Subject { void** table; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; int unke8; int unkec; int unkf0; int unkf4; int unkf8; int unkfc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc; int unk200; int unk204; int unk208; int unk20c; int unk210; int unk214; int unk218; int unk21c; int unk220; int unk224; int unk228; int unk22c; int unk230; int unk234; int unk238; int unk23c; int unk240; int unk244; int unk248; int unk24c; int unk250; int unk254; int unk258; int unk25c; int unk260; int unk264; int unk268; int unk26c; int unk270; int unk274; int unk278; int unk27c; int unk280; int unk284; int unk288; int unk28c; int unk290; int unk294; int unk298; int unk29c; int unk2a0; int unk2a4; int unk2a8; int unk2ac; int unk2b0; int unk2b4; int unk2b8; int unk2bc; int unk2c0; int unk2c4; int unk2c8; int unk2cc; int unk2d0; int unk2d4; int unk2d8; int unk2dc; int unk2e0; int unk2e4; int unk2e8; int unk2ec; int unk2f0; int unk2f4; int unk2f8; int unk2fc; int unk300; int unk304; int unk308; int unk30c; int unk310; int unk314; int unk318; int unk31c; int unk320; int unk324; int unk328; int unk32c; int unk330; int unk334; int unk338; int unk33c; int unk340; int unk344; int unk348; int unk34c; int unk350; int unk354; int unk358; int unk35c; int unk360; int unk364; int unk368; int unk36c; int unk370; int unk374; int unk378; int unk37c; int unk380; int unk384; int unk388; int unk38c; int unk390; int unk394; int unk398; int unk39c; int unk3a0; int unk3a4; int unk3a8; int unk3ac; int unk3b0; int unk3b4; int unk3b8; int unk3bc; int unk3c0; int unk3c4; int unk3c8; int unk3cc; int unk3d0; int unk3d4; int unk3d8; int unk3dc; int unk3e0; int unk3e4; int unk3e8; int unk3ec; int unk3f0; int unk3f4; int unk3f8; int unk3fc; int unk400; int unk404; int unk408; int unk40c; int unk410; int unk414; int unk418; int unk41c; State* MobileObject_GetCurrentPackage(); bool Actor_CanUseIdle(Target*); int Actor_GetAnimAction(); };
 struct Search { Target* TESIdleManager_GetIdleToPlay(Subject*,void*); }; extern Search* DAT_010721b8; extern Subject* DAT_0107a104; extern int DAT_0108d0a0;
 struct Owner {
 virtual void slot000();
@@ -81753,10 +81786,10 @@ virtual void slot6f4();
 virtual void slot6f8();
 virtual void slot6fc();
 virtual void v700(Subject*);
- int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; int unke8; int unkec; int unkf0; int unkf4; int unkf8; int unkfc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc; int unk200; int unk204; int unk208; int unk20c; int unk210; int unk214; int unk218; int unk21c; int unk220; int unk224; int unk228; int unk22c; int unk230; int unk234; int unk238; int unk23c; int unk240; int unk244; int unk248; int unk24c; int unk250; int unk254; int unk258; int unk25c; int unk260; int unk264; int unk268; int unk26c; int unk270; int unk274; int unk278; int unk27c; int unk280; int unk284; int unk288; int unk28c; int unk290; int unk294; int unk298; int unk29c; int unk2a0; int unk2a4; int unk2a8; int unk2ac; int unk2b0; int unk2b4; int unk2b8; int unk2bc; int unk2c0; int unk2c4; int unk2c8; int unk2cc; int unk2d0; int unk2d4; int unk2d8; int unk2dc; int unk2e0; int unk2e4; int unk2e8; int unk2ec; int unk2f0; int unk2f4; int unk2f8; int unk2fc; int unk300; int unk304; int unk308; int unk30c; int unk310; int unk314; int unk318; int unk31c; int unk320; int unk324; int unk328; int unk32c; int unk330; int unk334; int unk338; int unk33c; int unk340; int unk344; Target* pendingIdle348; int unk34c; int unk350; int unk354; int unk358; int unk35c; int unk360; int unk364; int unk368; int unk36c; int unk370; int unk374; int unk378; int unk37c; int unk380; int unk384; int unk388; int unk38c; int unk390; int unk394; int unk398; int unk39c; int unk3a0; int unk3a4; int unk3a8; int unk3ac; int unk3b0; int unk3b4; int unk3b8; int unk3bc; int unk3c0; int unk3c4; int unk3c8; int unk3cc; int unk3d0; int unk3d4; int unk3d8; int unk3dc; int unk3e0; int unk3e4; int unk3e8; int unk3ec; int unk3f0; int unk3f4; int unk3f8; int unk3fc; int unk400; int unk404; int unk408; int unk40c; int unk410; int unk414; int unk418; int unk41c; int unk420; bool FUN_00731cd0(Subject*,Target*,int,bool,bool,bool); };
+ int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; int unke8; int unkec; int unkf0; int unkf4; int unkf8; int unkfc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc; int unk200; int unk204; int unk208; int unk20c; int unk210; int unk214; int unk218; int unk21c; int unk220; int unk224; int unk228; int unk22c; int unk230; int unk234; int unk238; int unk23c; int unk240; int unk244; int unk248; int unk24c; int unk250; int unk254; int unk258; int unk25c; int unk260; int unk264; int unk268; int unk26c; int unk270; int unk274; int unk278; int unk27c; int unk280; int unk284; int unk288; int unk28c; int unk290; int unk294; int unk298; int unk29c; int unk2a0; int unk2a4; int unk2a8; int unk2ac; int unk2b0; int unk2b4; int unk2b8; int unk2bc; int unk2c0; int unk2c4; int unk2c8; int unk2cc; int unk2d0; int unk2d4; int unk2d8; int unk2dc; int unk2e0; int unk2e4; int unk2e8; int unk2ec; int unk2f0; int unk2f4; int unk2f8; int unk2fc; int unk300; int unk304; int unk308; int unk30c; int unk310; int unk314; int unk318; int unk31c; int unk320; int unk324; int unk328; int unk32c; int unk330; int unk334; int unk338; int unk33c; int unk340; int unk344; Target* pendingIdle348; int unk34c; int unk350; int unk354; int unk358; int unk35c; int unk360; int unk364; int unk368; int unk36c; int unk370; int unk374; int unk378; int unk37c; int unk380; int unk384; int unk388; int unk38c; int unk390; int unk394; int unk398; int unk39c; int unk3a0; int unk3a4; int unk3a8; int unk3ac; int unk3b0; int unk3b4; int unk3b8; int unk3bc; int unk3c0; int unk3c4; int unk3c8; int unk3cc; int unk3d0; int unk3d4; int unk3d8; int unk3dc; int unk3e0; int unk3e4; int unk3e8; int unk3ec; int unk3f0; int unk3f4; int unk3f8; int unk3fc; int unk400; int unk404; int unk408; int unk40c; int unk410; int unk414; int unk418; int unk41c; int unk420; bool HighProcess_SetupSpecialIdle(Subject*,Target*,int,bool,bool,bool); };
 // pdb: HighProcess::SetupSpecialIdle | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apMobile, apIdle, aeType, abForce3rd, abChooseNewOne, abTestConditions
-bool Owner::FUN_00731cd0(Subject* subject,Target* target,int mode,bool action,bool required,bool relation) {
+bool Owner::HighProcess_SetupSpecialIdle(Subject* subject,Target* target,int mode,bool action,bool required,bool relation) {
  typedef bool (__thiscall *SPred)(Subject*); typedef int (__thiscall *SInt)(Subject*); typedef void* (__thiscall *OQuery)(Owner*);
  Data* data=((Data*(__thiscall*)(Subject*))subject->table[0x1e4/4])(subject);
  if(!((SPred)subject->table[0x100/4])(subject) || !data) return false;
@@ -81765,10 +81798,10 @@ bool Owner::FUN_00731cd0(Subject* subject,Target* target,int mode,bool action,bo
  if(subject->unkfc==5 && !target) return false;
  if(((SPred)subject->table[0x234/4])(subject) || ((SPred)subject->table[0x230/4])(subject)) return false;
  if(subject->MobileObject_GetCurrentPackage() && (subject->MobileObject_GetCurrentPackage()->flags&1)) return false;
- if(!data->FUN_0045e180() && !target && DAT_0107a104!=subject && !required) return false;
- if(relation && target && target->GetRelationship() && !target->GetRelationship()->FUN_005ae140(subject,v128())) target=0;
- if(target && !subject->FUN_00701f00(target)) target=0;
- if(!target && !data->FUN_0045e240() && (subject->FUN_006f7370()==-1 || mode==2)) target=DAT_010721b8->TESIdleManager_GetIdleToPlay(subject,v128());
+ if(!data->Animation_SpecialIdleDonePlaying() && !target && DAT_0107a104!=subject && !required) return false;
+ if(relation && target && target->GetRelationship() && !target->GetRelationship()->TESCondition_IsTrue_2(subject,v128())) target=0;
+ if(target && !subject->Actor_CanUseIdle(target)) target=0;
+ if(!target && !data->Animation_SpecialIdleWorking() && (subject->Actor_GetAnimAction()==-1 || mode==2)) target=DAT_010721b8->TESIdleManager_GetIdleToPlay(subject,v128());
  if(!target || data->FUN_0045e1c0(target)) return false;
  pendingIdle348=target; unk420=mode; v588(false);
  if(subject==DAT_0107a104) { if(action) v700(DAT_0107a104); pendingIdle348=0; }
@@ -81781,6 +81814,7 @@ bool Owner::FUN_00731cd0(Subject* subject,Target* target,int mode,bool action,bo
 }   // namespace f3m_00731cd0
 
 // @f3 0x0072c840
+// name: medium confidence, the symbol link and a separate reading agree
 namespace n72c840 {
 struct Ref; struct Actor; struct Package; struct Cell; struct Form; struct Item;
 struct Point
@@ -81811,12 +81845,12 @@ struct Form
 };
 struct AnimData
 {
-    bool FUN_0045e240();
-    bool FUN_0045e160();
+    bool Animation_SpecialIdleWorking();
+    bool Animation_SpecialIdlePlaying();
 };
 struct Target
 {
-    int FUN_005acce0();
+    int PackageLocation_GetLocType();
     Actor* FUN_005acd80();
 };
 struct Patrol
@@ -81835,7 +81869,7 @@ struct Item
     int unk00, unk04;
     void* object;
     void* FUN_0044ddc0() { return object; }
-    int FUN_007270f0();
+    int BaseProcess_GetCurrentPackage();
 };
 struct PathingRequest
 {
@@ -82174,21 +82208,21 @@ struct Ref
     Cell* FUN_008d6f30() { return parentCell; }
     Form* FUN_007af430() { return baseForm; }
     Point* FUN_00430830() { return &rot; }
-    bool FUN_004e7210();
-    bool FUN_004e6e30(int, bool);
-    bool FUN_004ec240(Point*, bool, bool, Marker*, int*, bool);
-    float FUN_004edbf0(Actor*, bool, bool);
+    bool TESObjectREFR_IsFurniture();
+    bool TESObjectREFR_GetMarkerUsed(int, bool);
+    bool TESObjectREFR_GetClosestFreeMarker(Point*, bool, bool, Marker*, int*, bool);
+    float TESObjectREFR_GetDistanceFromReference(Actor*, bool, bool);
     void* FUN_004e8880();
-    float FUN_004e7e00(const Point&);
+    float TESObjectREFR_GetDistanceFromPoint(const Point&);
 };
 struct Actor : Ref
 {
     bool FUN_006f8d70();
     bool FUN_006f8d80();
-    void FUN_006f8ce0();
-    void FUN_006f8ba0(PathingRequest*, const Point&, Cell*, void*, float, bool);
+    void Actor_StopMoving();
+    void Actor_BuildRequest(PathingRequest*, const Point&, Cell*, void*, float, bool);
     bool FUN_00702d60(PathingRequest&);
-    void* FUN_006f6460();
+    void* Actor_GetBestFood();
     void FUN_00703490(float, bool);
     void Actor_QueueUnEquipObject(int, int, int, int, int, bool);
 };
@@ -82306,17 +82340,17 @@ struct Package
     Point TESPackage_GetLocationCoord(Actor*);
     Target* FUN_005a4020();
     float FUN_005a6440(Actor*, bool);
-    Cell* FUN_005a52a0(Actor*);
+    Cell* TESPackage_GetLocationCell(Actor*);
     void* TESPackage_GetLocationWorld(Actor*);
-    Cell* FUN_005a4c70(Actor*);
-    void* FUN_005a4b00(Actor*);
+    Cell* TESPackage_GetSecondLocationCell(Actor*);
+    void* TESPackage_GetSecondLocationWorld(Actor*);
     bool FUN_005a3bb0();
-    bool FUN_005a3b90();
-    bool FUN_005a3ba0();
+    bool TESPackage_GetLockDoorsAtLocation();
+    bool TESPackage_GetUnlockDoorsAtLocation();
 };
-struct FloatSetting { float* FUN_00401eb0(); };
+struct FloatSetting { float* CombatController_SetActualMoveMode(); };
 struct IntSetting { int* FUN_004241e0(); };
-struct Calendar { unsigned char FUN_006e2a60(); };
+struct Calendar { unsigned char Calendar_GetDay(); };
 struct Handler { void TESDataHandler_EnumReferencesCloseToPoint(Cell*, const Point&, float, const Point&, float, void (*)(Actor*), Actor*); };
 extern FloatSetting DAT_00f5e5e0;
 extern FloatSetting DAT_00f5e844;
@@ -82333,7 +82367,7 @@ void FUN_0074b090(Actor*);
 void FUN_0074b130(Actor*);
 float __cdecl GetAngleDelta(float, float, float*);
 void __cdecl FUN_00726d90(Ref*, bool);
-int __cdecl FUN_0078b910(int);
+int __cdecl Procedure_GetProcedureCount(int);
 struct HighProcess
 {
     virtual void v000();
@@ -82933,15 +82967,15 @@ struct HighProcess
     bool GetFlag(unsigned char f) { return (flags30 & f) != 0; }
     bool FUN_008e7c00() { return GetFlag(0x40); }
     void FUN_00756470();
-    bool FUN_007527c0(Actor*);
-    void FUN_00754750(Actor*);
-    void FUN_0072c840(Actor* subject, bool force, bool update, unsigned int movement, bool location);
+    bool MiddleHighProcess_DidPathingFail(Actor*);
+    void MiddleHighProcess_AlignToFurnitureAndAddPostAnimSitSleep(Actor*);
+    void ProcessTravel(Actor* subject, bool force, bool update, unsigned int movement, bool location);
 };
 // Evaluates the current package's target/location, updates or clears the actor's path, and issues movement
 // requests based on arrival, furniture markers and distance (FNV HighProcess::UpdateActorStateWithOptions).
 // pdb: HighProcess::ProcessTravel | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor, abNewpackage, abInterateindex, aemovemode, abSecondLoc
-void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned int movement, bool location)
+void HighProcess::ProcessTravel(Actor* subject, bool force, bool update, unsigned int movement, bool location)
 {
     Package* package = 0;
     package = this->GetOneTimePackage();
@@ -82950,7 +82984,7 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
         return;
     int packageTypeLocal9 = package->FUN_0041ca90();
     AnimData* base5 = subject->GetAnimData();
-    if (FUN_008e7c00() && base5 && (base5->FUN_0045e240() || base5->FUN_0045e160()))
+    if (FUN_008e7c00() && base5 && (base5->Animation_SpecialIdleWorking() || base5->Animation_SpecialIdlePlaying()))
         return;
     bool allowMarker5 = packageTypeLocal9 != 12 && packageTypeLocal9 != 5;
     if (packageTypeLocal9 == 1)
@@ -82969,7 +83003,7 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
     else if (packageTypeLocal9 == 15 || packageTypeLocal9 == 28)
     {
         if (!package->FUN_0055b980() ||
-            (package->TESPackage_GetLocationReference(subject) == subject && package->FUN_0055b980()->FUN_005acce0() != 3))
+            (package->TESPackage_GetLocationReference(subject) == subject && package->FUN_0055b980()->PackageLocation_GetLocType() != 3))
         {
             this->SetProcessTarget(subject, true);
             return;
@@ -82977,9 +83011,9 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
     }
     float distanceA = 0.0f;
     if (location)
-        distanceA = subject->FUN_004e7e00(package->TESPackage_GetSecondLocationCoord(subject));
+        distanceA = subject->TESObjectREFR_GetDistanceFromPoint(package->TESPackage_GetSecondLocationCoord(subject));
     else
-        distanceA = subject->FUN_004e7e00(package->TESPackage_GetLocationCoord(subject));
+        distanceA = subject->TESObjectREFR_GetDistanceFromPoint(package->TESPackage_GetLocationCoord(subject));
     Actor* reference2_2 = 0;
     if (location && package->FUN_005a4020())
         reference2_2 = package->FUN_005a4020()->FUN_005acd80();
@@ -82990,7 +83024,7 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
     else
         m_pReference40 = 0;
     bool arrived5 = false;
-    if (allowMarker5 && reference2_2 && reference2_2->FUN_004e7210())
+    if (allowMarker5 && reference2_2 && reference2_2->TESObjectREFR_IsFurniture())
     {
         Point position = *subject->GetPos();
         int currentMarker4 = this->GetFurnitureMarkerIndex();
@@ -83004,7 +83038,7 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
             return;
         }
         else if (!subject->GetSitSleepState() && subject->FUN_006f8d70() && subject != DAT_0107a104 && m_pFurnitureReference &&
-                 m_pFurnitureReference->FUN_004e6e30(currentMarker4, true))
+                 m_pFurnitureReference->TESObjectREFR_GetMarkerUsed(currentMarker4, true))
         {
             if (update)
                 this->SetProcessTarget(subject, true);
@@ -83018,12 +83052,12 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
             return;
         }
     }
-    if (reference2_2 && reference2_2->FUN_004e7210() && !subject->FUN_006f8d70() && !m_pFurnitureReference && m_ucFurnitureMarkerIndex != 127)
+    if (reference2_2 && reference2_2->TESObjectREFR_IsFurniture() && !subject->FUN_006f8d70() && !m_pFurnitureReference && m_ucFurnitureMarkerIndex != 127)
         m_ucFurnitureMarkerIndex = 127;
     if (subject->FUN_006f8d70() || subject == DAT_0107a104 ||
-        (reference2_2 && m_pFurnitureReference != reference2_2 && reference2_2->FUN_004e7210()))
+        (reference2_2 && m_pFurnitureReference != reference2_2 && reference2_2->TESObjectREFR_IsFurniture()))
     {
-        if (reference2_2 && reference2_2->FUN_004e7210())
+        if (reference2_2 && reference2_2->TESObjectREFR_IsFurniture())
         {
             if (!m_pFurnitureReference)
             {
@@ -83035,13 +83069,13 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
             {
                 Point markerPosition6 = *subject->GetPos();
                 int nextMarker = 0;
-                if (m_pFurnitureReference->FUN_004ec240(&markerPosition6, true, true, &FurnitureMarker, &nextMarker, true))
+                if (m_pFurnitureReference->TESObjectREFR_GetClosestFreeMarker(&markerPosition6, true, true, &FurnitureMarker, &nextMarker, true))
                 {
                     if (subject == DAT_0107a104)
                     {
                         DAT_0107a104->SetPos(FurnitureMarker.FUN_006815c0());
                         DAT_0107a104->SetFurnitureHeading(FurnitureMarker.GetCurrentTargetDistance());
-                        DAT_0107a104->FUN_006f8ce0();
+                        DAT_0107a104->Actor_StopMoving();
                         m_ucFurnitureMarkerIndex = (unsigned char)nextMarker;
                     }
                     else
@@ -83051,8 +83085,8 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
                         float angle2 = GetAngleDelta(subject->GetCurrentTargetDistance(0), headingLocal22, &turnLocal11);
                         float tolerance7 = *DAT_00f5ead8.FUN_004241e0() * 0.01745329238474369;
                         PathingRequest pathRequestLocal8;
-                        subject->FUN_006f8ba0(&pathRequestLocal8, (*(Point*)&FurnitureMarker), m_pFurnitureReference->GetParentCell(),
-                                                m_pFurnitureReference->FUN_004e8880(), *DAT_00f5e5e0.FUN_00401eb0(), false);
+                        subject->Actor_BuildRequest(&pathRequestLocal8, (*(Point*)&FurnitureMarker), m_pFurnitureReference->GetParentCell(),
+                                                m_pFurnitureReference->FUN_004e8880(), *DAT_00f5e5e0.CombatController_SetActualMoveMode(), false);
                         pathRequestLocal8.SetTargetAngle(headingLocal22);
                         pathRequestLocal8.SetUseSoft(true);
                         if (!subject->FUN_00702d60(pathRequestLocal8))
@@ -83060,10 +83094,10 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
                         m_ucFurnitureMarkerIndex = (unsigned char)nextMarker;
                     }
                 }
-                else if (m_pFurnitureReference->FUN_004edbf0(subject, false, false) > DAT_00db8b00)
+                else if (m_pFurnitureReference->TESObjectREFR_GetDistanceFromReference(subject, false, false) > DAT_00db8b00)
                 {
                     PathingRequest fallbackRequest;
-                    subject->FUN_006f8ba0(&fallbackRequest, *m_pFurnitureReference->GetPos(), m_pFurnitureReference->GetParentCell(),
+                    subject->Actor_BuildRequest(&fallbackRequest, *m_pFurnitureReference->GetPos(), m_pFurnitureReference->GetParentCell(),
                                             m_pFurnitureReference->FUN_004e8880(), DAT_00dc216c, false);
                     fallbackRequest.SetUseSoft(false);
                     if (!subject->FUN_00702d60(fallbackRequest))
@@ -83097,7 +83131,7 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
             {
                 arrived5 = true;
             }
-            else if (!subject->GetSitSleepState() && m_ucFurnitureMarkerIndex != 127 && m_pFurnitureReference->FUN_004e6e30(m_ucFurnitureMarkerIndex, true) &&
+            else if (!subject->GetSitSleepState() && m_ucFurnitureMarkerIndex != 127 && m_pFurnitureReference->TESObjectREFR_GetMarkerUsed(m_ucFurnitureMarkerIndex, true) &&
                      !subject->FUN_006f8d70())
             {
                 this->ProcessFurniture(subject);
@@ -83128,17 +83162,17 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
         }
     }
     float radius7 = package->FUN_005a6440(subject, location);
-    if (package->FUN_0041ca90() == 5 && package->FUN_005a52a0(subject) &&
-        package->FUN_005a52a0(subject)->FUN_00425fd0())
+    if (package->FUN_0041ca90() == 5 && package->TESPackage_GetLocationCell(subject) &&
+        package->TESPackage_GetLocationCell(subject)->FUN_00425fd0())
         radius7 = DAT_00db8d0c;
     if (skip7)
         radius7 = 10.0f;
-    if ((arrived5 && subject->FUN_006f8d70()) || FUN_007527c0(subject))
+    if ((arrived5 && subject->FUN_006f8d70()) || MiddleHighProcess_DidPathingFail(subject))
     {
         m_fIdleAnimationTime = 0.0f;
-        if (package->FUN_0041ca90() == 3 && reference2_2 && reference2_2->FUN_004e7210() && arrived5)
+        if (package->FUN_0041ca90() == 3 && reference2_2 && reference2_2->TESObjectREFR_IsFurniture() && arrived5)
         {
-            int action = (int)subject->FUN_006f6460();
+            int action = (int)subject->Actor_GetBestFood();
             if (!action)
             {
                 this->SetProcessTarget(subject, true);
@@ -83152,7 +83186,7 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
             m_sFirstIndex = 0;
             m_sSecondIndex = -1;
         }
-        if (allowMarker5 && reference2_2 && reference2_2->FUN_004e7210() && arrived5)
+        if (allowMarker5 && reference2_2 && reference2_2->TESObjectREFR_IsFurniture() && arrived5)
         {
             if (!m_pFurnitureReference)
             {
@@ -83173,7 +83207,7 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
                     }
                     else
                     {
-                        FUN_00754750(subject);
+                        MiddleHighProcess_AlignToFurnitureAndAddPostAnimSitSleep(subject);
                     }
                 }
                 else
@@ -83188,12 +83222,12 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
         }
         else
         {
-            bool stoppedPackage = FUN_007527c0(subject);
+            bool stoppedPackage = MiddleHighProcess_DidPathingFail(subject);
             this->StopActorMovement(subject);
             if (!stoppedPackage &&
                 ((reference2_2 && reference2_2->FUN_007af430() == DAT_01071664) ||
-                 (package->FUN_0055b980() && package->FUN_0055b980()->FUN_005acce0() == 3)) &&
-                !FUN_007527c0(subject) && !subject->GetSitSleepState() && !this->IsCombatTargetValid())
+                 (package->FUN_0055b980() && package->FUN_0055b980()->PackageLocation_GetLocType() == 3)) &&
+                !MiddleHighProcess_DidPathingFail(subject) && !subject->GetSitSleepState() && !this->IsCombatTargetValid())
             {
                 float facing = 0.0f;
                 if (reference2_2)
@@ -83216,18 +83250,18 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
             if (package->FUN_005a3bb0() && (!package->FUN_0041d8a0() || !package->FUN_0041d8a0()->FUN_00726070()) &&
                 package->FUN_0041ca90() == 6)
             {
-                subject->vfn_28c(package, DAT_01079f68.FUN_006e2a60());
+                subject->vfn_28c(package, DAT_01079f68.Calendar_GetDay());
             }
             if (!this->IsAnimationStateActive())
             {
-                if (package->FUN_005a3b90())
+                if (package->TESPackage_GetLockDoorsAtLocation())
                 {
                     DAT_0106cdcc->TESDataHandler_EnumReferencesCloseToPoint(subject->FUN_008d6f30(), *subject->GetPos(), DAT_00e12730,
                                                *subject->GetPos(), DAT_00e12730, FUN_0074b090, subject);
                 }
                 this->SetAnimationStateActive(true);
             }
-            if (package->FUN_005a3ba0())
+            if (package->TESPackage_GetUnlockDoorsAtLocation())
             {
                 DAT_0106cdcc->TESDataHandler_EnumReferencesCloseToPoint(subject->FUN_008d6f30(), *subject->GetPos(), DAT_00e12730,
                                            *subject->GetPos(), DAT_00e12730, FUN_0074b130, subject);
@@ -83240,10 +83274,10 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
                     subject->Actor_QueueUnEquipObject((int)weapon3->FUN_0044ddc0(), (int)((void*)1), 0, 0, 0, true);
                 Item* ammo12 = this->GetCurrentAmmo();
                 if (ammo12)
-                    subject->Actor_QueueUnEquipObject((int)ammo12->FUN_0044ddc0(), (int)(ammo12->FUN_007270f0()), 0, 0, 0, true);
+                    subject->Actor_QueueUnEquipObject((int)ammo12->FUN_0044ddc0(), (int)(ammo12->BaseProcess_GetCurrentPackage()), 0, 0, 0, true);
             }
         }
-        if (!FUN_007527c0(subject) || !force)
+        if (!MiddleHighProcess_DidPathingFail(subject) || !force)
             return;
     }
     if (arrived5 && subject->FUN_006f8d70())
@@ -83254,32 +83288,32 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
     if (!arrived5 && subject->FUN_006f8d70() &&
         (location ? !package->IsActorNearOwnerPackageLocation(subject, subject, skip7, -1.0f, false)
                   : !package->IsActorWithinPackageRadius(subject, skip7, -1.0f, false)) &&
-        !FUN_007527c0(subject))
+        !MiddleHighProcess_DidPathingFail(subject))
     {
         if (subject->GetSitSleepState() == 4 || this->GetSitSleepState() == 9)
         {
             subject->Unk_106();
             return;
         }
-        if (reference2_2 && reference2_2->FUN_004e7210())
+        if (reference2_2 && reference2_2->TESObjectREFR_IsFurniture())
         {
             Point retryPositionLocal13 = *subject->GetPos();
             int retryMarkerLocal6 = 0;
             if (m_pFurnitureReference && !m_pFurnitureReference->GetNiNode())
             {
                 PathingRequest targetRequest;
-                subject->FUN_006f8ba0(&targetRequest, *m_pFurnitureReference->GetPos(), package->FUN_005a52a0(subject),
-                                        package->TESPackage_GetLocationWorld(subject), *DAT_00f5e5e0.FUN_00401eb0(), false);
+                subject->Actor_BuildRequest(&targetRequest, *m_pFurnitureReference->GetPos(), package->TESPackage_GetLocationCell(subject),
+                                        package->TESPackage_GetLocationWorld(subject), *DAT_00f5e5e0.CombatController_SetActualMoveMode(), false);
                 targetRequest.SetUseSoft(true);
                 if (!subject->FUN_00702d60(targetRequest))
                     return;
             }
             else if (m_pFurnitureReference && m_pFurnitureReference->GetNiNode() &&
-                     m_pFurnitureReference->FUN_004ec240(&retryPositionLocal13, true, true, &FurnitureMarker, &retryMarkerLocal6, true))
+                     m_pFurnitureReference->TESObjectREFR_GetClosestFreeMarker(&retryPositionLocal13, true, true, &FurnitureMarker, &retryMarkerLocal6, true))
             {
                 PathingRequest markerRequest;
-                subject->FUN_006f8ba0(&markerRequest, (*(Point*)&FurnitureMarker), package->FUN_005a52a0(subject),
-                                        package->TESPackage_GetLocationWorld(subject), *DAT_00f5e5e0.FUN_00401eb0(), false);
+                subject->Actor_BuildRequest(&markerRequest, (*(Point*)&FurnitureMarker), package->TESPackage_GetLocationCell(subject),
+                                        package->TESPackage_GetLocationWorld(subject), *DAT_00f5e5e0.CombatController_SetActualMoveMode(), false);
                 markerRequest.SetTargetAngle(FurnitureMarker.GetCurrentTargetDistance());
                 markerRequest.SetUseSoft(true);
                 if (!subject->FUN_00702d60(markerRequest))
@@ -83290,7 +83324,7 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
             else
             {
                 this->StopActorMovement(subject);
-                this->SetAnimationState((unsigned int)FUN_0078b910(package->GetProcedureType()) - 1);
+                this->SetAnimationState((unsigned int)Procedure_GetProcedureCount(package->GetProcedureType()) - 1);
                 return;
             }
         }
@@ -83298,11 +83332,11 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
         {
             PathingRequest locationRequest;
             if (location)
-                subject->FUN_006f8ba0(&locationRequest, package->TESPackage_GetSecondLocationCoord(subject),
-                                        package->FUN_005a4c70(subject), package->FUN_005a4b00(subject), radius7, false);
+                subject->Actor_BuildRequest(&locationRequest, package->TESPackage_GetSecondLocationCoord(subject),
+                                        package->TESPackage_GetSecondLocationCell(subject), package->TESPackage_GetSecondLocationWorld(subject), radius7, false);
             else
-                subject->FUN_006f8ba0(&locationRequest, package->TESPackage_GetLocationCoord(subject),
-                                        package->FUN_005a52a0(subject), package->TESPackage_GetLocationWorld(subject), radius7, false);
+                subject->Actor_BuildRequest(&locationRequest, package->TESPackage_GetLocationCoord(subject),
+                                        package->TESPackage_GetLocationCell(subject), package->TESPackage_GetLocationWorld(subject), radius7, false);
             if (reference2_2)
             {
                 Form* referenceBase = reference2_2->FUN_007af430();
@@ -83314,9 +83348,9 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
                 return;
         }
     }
-    if (FUN_007527c0(subject) && !package->FUN_008b1ff0() && !package->FUN_0067efd0())
+    if (MiddleHighProcess_DidPathingFail(subject) && !package->FUN_008b1ff0() && !package->FUN_0067efd0())
     {
-        this->SetAnimationState((unsigned int)FUN_0078b910(package->GetProcedureType()) - 1);
+        this->SetAnimationState((unsigned int)Procedure_GetProcedureCount(package->GetProcedureType()) - 1);
         return;
     }
     else if (!arrived5 && !subject->GetSitSleepState())
@@ -83334,10 +83368,10 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
         if (movingTarget3)
         {
             targetDistance5 = m_kPackageTargetPosition.FUN_004229a0(*movingTarget3->GetPos()).FUN_00432bd0();
-            if (targetDistance5 > *DAT_00f5e844.FUN_00401eb0() || (distanceA > radius7 && subject->FUN_006f8d70()))
+            if (targetDistance5 > *DAT_00f5e844.CombatController_SetActualMoveMode() || (distanceA > radius7 && subject->FUN_006f8d70()))
             {
                 PathingRequest movingRequest;
-                subject->FUN_006f8ba0(&movingRequest, *movingTarget3->GetPos(), movingTarget3->FUN_008d6f30(),
+                subject->Actor_BuildRequest(&movingRequest, *movingTarget3->GetPos(), movingTarget3->FUN_008d6f30(),
                                         (void*)movingTarget3->FUN_004e8880(), radius7, false);
                 movingRequest.SetUseSoft(false);
                 if (!subject->FUN_00702d60(movingRequest))
@@ -83363,12 +83397,12 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
             }
             this->SetActorDetectionState(subject, movement, true);
             Point movePosition = package->TESPackage_GetLocationCoord(subject);
-            if (reference2_2 && reference2_2->FUN_004e7210())
+            if (reference2_2 && reference2_2->TESObjectREFR_IsFurniture())
                 movePosition = (*(Point*)&FurnitureMarker);
         }
         else
         {
-            if (!reference2_2 || !reference2_2->FUN_004e7210())
+            if (!reference2_2 || !reference2_2->TESObjectREFR_IsFurniture())
                 subject->Unk_106();
         }
     }
@@ -83384,6 +83418,7 @@ void HighProcess::FUN_0072c840(Actor* subject, bool force, bool update, unsigned
 }
 
 // @f3 0x00732bf0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace n732bf0 {
 struct Actor;
 struct Process;
@@ -83406,7 +83441,7 @@ struct Cell
 };
 struct AnimData
 {
-    bool FUN_0045e180();
+    bool Animation_SpecialIdleDonePlaying();
 };
 struct Mover
 {
@@ -83459,13 +83494,13 @@ struct QueryLocation
 };
 struct PackageLocation
 {
-    int FUN_005acce0();
-    Cell* FUN_005acda0();
+    int PackageLocation_GetLocType();
+    Cell* PackageLocation_GetLocCell();
 };
 struct PackageTarget
 {
     Actor* FUN_005ad6c0();
-    int FUN_004a0890();
+    int BaseProcess_GetInstanceDataThatIsRunning();
 };
 struct Request
 {
@@ -83487,7 +83522,7 @@ struct Request
     ~Request() { FUN_00600ff0(); }
     void FUN_00602d70();
     void FUN_00600ff0();
-    void FUN_00600aa0(Actor*);
+    void PathingRequest_SetOrigin(Actor*);
     void FUN_005f1490(int);
     void SetCantOpenDoors(bool b) { unk98 = b; }
     void FUN_006d3b00(float f) { unk74 = f; }
@@ -83503,7 +83538,7 @@ struct Request
 };
 struct FloatSetting
 {
-    float* FUN_00401eb0();
+    float* CombatController_SetActualMoveMode();
 };
 struct IntSetting
 {
@@ -83518,10 +83553,10 @@ struct InlineSetting
 };
 struct Random
 {
-    int FUN_0086c4b0(int);
+    int BSRandom_UnsignedInt(int);
 };
 Random* FUN_0044a2d0();
-Topic* __cdecl FUN_00563cf0(int, int);
+Topic* __cdecl TESTopic_GetTopic(int, int);
 float __cdecl FUN_005829d0(float, float);
 float __cdecl FUN_0090d870(float, float);
 
@@ -84198,20 +84233,20 @@ struct Actor
     bool FUN_00493bb0() { return unkF8; }
     bool FUN_008defe0() { return unk628; }
     World* FUN_004e8880();
-    float FUN_004edbf0(Actor*, bool, bool);
+    float TESObjectREFR_GetDistanceFromReference(Actor*, bool, bool);
     Actor* TESObjectREFR_GetTeleport();
-    Actor* FUN_004237e0();
+    Actor* DoorTeleportData_GetLinkedDoor();
     V& FUN_00bd8090();
     void TESObjectREFR_Activate(Actor*, int, int, bool);
-    bool FUN_00710630(Actor*, int, int*, int);
-    void FUN_006f8ce0();
+    bool Actor_GetShouldAttackActor(Actor*, int, int*, int);
+    void Actor_StopMoving();
     bool FUN_006f8d60();
     bool FUN_006f8d70();
     bool FUN_006f8c60();
     bool FUN_006f9650(Request*);
-    bool FUN_006fae90();
+    bool Actor_CanMove();
     bool Actor_SetPathfindingGoal(const V&, Cell*, World*, float, bool);
-    bool FUN_0076e0a0();
+    bool PlayerCharacter_IsImportantConversationRunning();
 };
 struct Package
 {
@@ -84283,15 +84318,15 @@ struct Package
     Actor* FUN_005e3fc0() { return goal; }
     bool GetField0xA8() { return unkA8; }
     void FUN_00810530(bool b) { unk94 = b; }
-    void FUN_00898250(float f) { elapsed += f; }
+    void NiTStringTemplateMap_ScalarDeletingDestructor_6(float f) { elapsed += f; }
     void FUN_00994ef0(Actor* a) { goal = a; }
     void FUN_00500a20(Actor* a) { destination = a; }
     void FUN_007edb10(Process*);
     bool FUN_007ecfd0();
-    Actor* FUN_007ede60(Actor*);
+    Actor* FleePackage_GetClosestAvoidedRef(Actor*);
     unsigned int TESPackage_GetLocationRadius(Actor*);
-    int FUN_007edf30();
-    void FUN_007ecf20(Actor*, Actor*);
+    int FleePackage_CreateAvoidNodeArray();
+    void FleePackage_FindTeleportDoor(Actor*, Actor*);
 };
 struct Process
 {
@@ -84790,7 +84825,7 @@ struct Process
     int unk2a4;
     int unk2a8;
     float m_fAnimationBlendValue;
-    void FUN_00732bf0(Actor* actor);
+    void HighProcess_ProcessFlee(Actor* actor);
 };
 extern Actor* DAT_0107a104;
 extern InlineSetting DAT_00f6038c;
@@ -84805,7 +84840,7 @@ extern FloatSetting DAT_00f5e640;
 // package timers.
 // pdb: HighProcess::ProcessFlee | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor
-void Process::FUN_00732bf0(Actor* actor)
+void Process::HighProcess_ProcessFlee(Actor* actor)
 {
     Package* package38 = 0;
     Package* base16 = this->GetOneTimePackage();
@@ -84820,7 +84855,7 @@ void Process::FUN_00732bf0(Actor* actor)
     if (actor->Unk_D6())
     {
         package38->FUN_00810530(0);
-        package38->FUN_00898250(package38->GetField90Float() * -1.0);
+        package38->NiTStringTemplateMap_ScalarDeletingDestructor_6(package38->GetField90Float() * -1.0);
         return;
     }
     bool special24 = package38->FUN_00574900();
@@ -84828,7 +84863,7 @@ void Process::FUN_00732bf0(Actor* actor)
         fallback2 = package38->FUN_00671d10()->FUN_005ad6c0();
     int detected32 = 0;
     if (((!fallback2 || fallback2->IsActor()) && !isPlayer1 && !package38) ||
-        (package38->FUN_007ecfd0() && !actor->FUN_00710630(DAT_0107a104, 0, &detected32, 0)))
+        (package38->FUN_007ecfd0() && !actor->Actor_GetShouldAttackActor(DAT_0107a104, 0, &detected32, 0)))
     {
         this->SetProcessTarget(actor, 1);
         return;
@@ -84842,7 +84877,7 @@ void Process::FUN_00732bf0(Actor* actor)
     Cell* cell10 = actor->FUN_008d6f30();
     World* world30 = actor->FUN_004e8880();
     float timer4 = package38->GetField90Float();
-    Actor* target53 = package38->FUN_007ede60(actor);
+    Actor* target53 = package38->FleePackage_GetClosestAvoidedRef(actor);
     Actor* goal5 = package38->FUN_005e3fc0();
     bool blocked2 = package38->GetField0xA8();
     retry31 = false;
@@ -84851,36 +84886,36 @@ void Process::FUN_00732bf0(Actor* actor)
         target53 = fallback2;
     float range24 = cell10 && cell10->IsInterior() ? *DAT_00f6038c.FUN_00403e20() : *DAT_00f60380.FUN_00403e20();
     float radius41 = cell10 && cell10->IsInterior() ? *DAT_00f603a4.FUN_00403e20() : *DAT_00f60398.FUN_00403e20();
-    if (package38->FUN_00671d10() && package38->FUN_00671d10()->FUN_004a0890() > 0.0f)
-        radius41 = (float)package38->FUN_00671d10()->FUN_004a0890();
+    if (package38->FUN_00671d10() && package38->FUN_00671d10()->BaseProcess_GetInstanceDataThatIsRunning() > 0.0f)
+        radius41 = (float)package38->FUN_00671d10()->BaseProcess_GetInstanceDataThatIsRunning();
     if ((goal5 || !target53) && (package38->FUN_0067efd0() || package38->FUN_008b1ff0()))
     {
-        bool arrived = goal5 && !(actor->FUN_004edbf0(goal5, 0, 0) < package38->TESPackage_GetLocationRadius(actor)) ? 0 : 1;
+        bool arrived = goal5 && !(actor->TESObjectREFR_GetDistanceFromReference(goal5, 0, 0) < package38->TESPackage_GetLocationRadius(actor)) ? 0 : 1;
         if (arrived)
         {
             if (package38->FUN_008b1ff0())
                 m_fAnimationBlendValue = 0.0f;
-            actor->FUN_006f8ce0();
+            actor->Actor_StopMoving();
             package38->FUN_00810530(1);
             this->StopActorMovement(actor);
             AnimData* weapon = actor->GetAnimData();
-            if (weapon && weapon->FUN_0045e180())
+            if (weapon && weapon->Animation_SpecialIdleDonePlaying())
                 this->StartIdleAnimation(actor, 0, 2, 1, 0, 1);
-            if (m_fSecondDialogueValue <= 0.0 && !DAT_0107a104->FUN_0076e0a0() && !DAT_0107a104->FUN_008defe0())
+            if (m_fSecondDialogueValue <= 0.0 && !DAT_0107a104->PlayerCharacter_IsImportantConversationRunning() && !DAT_0107a104->FUN_008defe0())
             {
                 Random* random = FUN_0044a2d0();
-                int roll = random->FUN_0086c4b0(100);
+                int roll = random->BSRandom_UnsignedInt(100);
                 if (roll <= *DAT_00f5e688.FUN_004241e0())
                 {
-                    Topic* topic = FUN_00563cf0(2, 3);
+                    Topic* topic = TESTopic_GetTopic(2, 3);
                     if (topic)
                         this->ProcessDialogueTopic(actor, topic, 0, 0, 1, 0);
                 }
-                m_fSecondDialogueValue = FUN_005829d0(*DAT_00f5e640.FUN_00401eb0(), *DAT_00f5e64c.FUN_00401eb0());
+                m_fSecondDialogueValue = FUN_005829d0(*DAT_00f5e640.CombatController_SetActualMoveMode(), *DAT_00f5e64c.CombatController_SetActualMoveMode());
             }
             else
                 m_fSecondDialogueValue -= DAT_01090bac;
-            package38->FUN_00898250(DAT_01090bac);
+            package38->NiTStringTemplateMap_ScalarDeletingDestructor_6(DAT_01090bac);
             if (package38->GetField90Float() >= 5.0)
                 this->SetProcessTarget(actor, 1);
             return;
@@ -84894,11 +84929,11 @@ void Process::FUN_00732bf0(Actor* actor)
         package38->FUN_00994ef0(0);
         package38->FUN_00500a20(0);
         Request request;
-        request.FUN_00600aa0(actor);
+        request.PathingRequest_SetOrigin(actor);
         if (actor->IsCreature())
             request.SetCantOpenDoors(actor->FUN_004181e0()->ability.v28());
         request.FUN_006d3b00((float)package38->TESPackage_GetLocationRadius(actor));
-        request.FUN_006d61e0(package38->FUN_007edf30());
+        request.FUN_006d61e0(package38->FleePackage_CreateAvoidNodeArray());
         request.FUN_00507610(radius41);
         request.SetInitialPathHeading(actor->GetCurrentTargetDistance(0));
         if (package38->FUN_005e3fc0())
@@ -84912,11 +84947,11 @@ void Process::FUN_00732bf0(Actor* actor)
     {
         float reachDistance12 = 3.4028234663852886e38f;
         if (target53 && !target53->HasHealth(false) && !target53->FUN_00440da0())
-            reachDistance12 = actor->FUN_004edbf0(target53, 0, 0);
+            reachDistance12 = actor->TESObjectREFR_GetDistanceFromReference(target53, 0, 0);
         Actor* ref12 = package38->FUN_005e3fc0();
         Actor* creature8 = ref12 && ref12->IsActor() ? ref12 : 0;
         if ((ref12 && (ref12->HasHealth(false) || ref12->FUN_00440da0())) ||
-            (creature8 && (creature8->FUN_00493bb0() || !creature8->FUN_006fae90())))
+            (creature8 && (creature8->FUN_00493bb0() || !creature8->Actor_CanMove())))
         {
             ref12 = 0;
             package38->FUN_00994ef0(0);
@@ -84941,7 +84976,7 @@ void Process::FUN_00732bf0(Actor* actor)
                     cell10 = 0;
                     world30 = 0;
                     if (retry31)
-                        package38->FUN_007ecf20(actor, target53);
+                        package38->FleePackage_FindTeleportDoor(actor, target53);
                     else
                         package38->FUN_00500a20(0);
                 }
@@ -84955,13 +84990,13 @@ void Process::FUN_00732bf0(Actor* actor)
                                           actor->m_pActorMover->FUN_007dda50() < 128.0))
             {
                 Request move;
-                move.FUN_00600aa0(actor);
+                move.PathingRequest_SetOrigin(actor);
                 move.SetInitialPathHeading(actor->GetCurrentTargetDistance(0));
                 if (actor->IsCreature())
                     move.SetCantOpenDoors(actor->FUN_004181e0()->ability.v28());
                 move.FUN_006d3b00((float)package38->TESPackage_GetLocationRadius(actor));
                 move.FUN_00507610(radius41);
-                move.FUN_006d61e0(package38->FUN_007edf30());
+                move.FUN_006d61e0(package38->FleePackage_CreateAvoidNodeArray());
                 move.SetInitialPathHeading(actor->GetCurrentTargetDistance(0));
                 if (package38->FUN_005e3fc0())
                     move.FUN_006d1bc0(FUN_005fd450(package38->FUN_005e3fc0()));
@@ -84971,16 +85006,16 @@ void Process::FUN_00732bf0(Actor* actor)
                     return;
             }
             package38->FUN_00810530(0);
-            package38->FUN_00898250(package38->GetField90Float() * -1.0);
+            package38->NiTStringTemplateMap_ScalarDeletingDestructor_6(package38->GetField90Float() * -1.0);
         }
         else
         {
             if (!package38->FUN_008df040())
             {
                 PackageLocation* location = package38->FUN_0055b980();
-                if (location->FUN_005acce0() == 1)
-                    cell10 = location->FUN_005acda0();
-                else if (location->FUN_005acce0() == 0 || location->FUN_005acce0() == 6)
+                if (location->PackageLocation_GetLocType() == 1)
+                    cell10 = location->PackageLocation_GetLocCell();
+                else if (location->PackageLocation_GetLocType() == 0 || location->PackageLocation_GetLocType() == 6)
                 {
                     Actor* fallbackActor = this->GetActiveCombatTarget();
                     if (fallbackActor)
@@ -85012,8 +85047,8 @@ void Process::FUN_00732bf0(Actor* actor)
             float squared39 = 10000.f;
             Actor* handle32 = destination12->TESObjectREFR_GetTeleport();
             if (handle32)
-                squared39 = (handle32->FUN_004237e0()->TESObjectREFR_GetTeleport()->FUN_00bd8090().FUN_004229a0(*actor->GetPos())).FUN_00432bd0();
-            float distance19 = FUN_0090d870(squared39, actor->FUN_004edbf0(destination12, 0, 0));
+                squared39 = (handle32->DoorTeleportData_GetLinkedDoor()->TESObjectREFR_GetTeleport()->FUN_00bd8090().FUN_004229a0(*actor->GetPos())).FUN_00432bd0();
+            float distance19 = FUN_0090d870(squared39, actor->TESObjectREFR_GetDistanceFromReference(destination12, 0, 0));
             if (distance19 < 160.0)
             {
                 this->RefreshActorValues(actor);
@@ -85024,20 +85059,20 @@ void Process::FUN_00732bf0(Actor* actor)
             else if (handle32)
             {
                 Request move;
-                move.FUN_00600aa0(actor);
+                move.PathingRequest_SetOrigin(actor);
                 move.SetInitialPathHeading(actor->GetCurrentTargetDistance(0));
                 if (actor->IsCreature())
                     move.SetCantOpenDoors(actor->FUN_004181e0()->ability.v28());
                 move.FUN_006d3b00((float)package38->TESPackage_GetLocationRadius(actor));
                 move.FUN_00507610(radius41);
-                move.FUN_006d61e0(package38->FUN_007edf30());
-                move.FUN_006d1bc0(FUN_005fd4b0(handle32->FUN_004237e0()->TESObjectREFR_GetTeleport()->FUN_00bd8090(), destination12));
+                move.FUN_006d61e0(package38->FleePackage_CreateAvoidNodeArray());
+                move.FUN_006d1bc0(FUN_005fd4b0(handle32->DoorTeleportData_GetLinkedDoor()->TESObjectREFR_GetTeleport()->FUN_00bd8090(), destination12));
                 move.SetInitialPathHeading(actor->GetCurrentTargetDistance(0));
                 if (!actor->FUN_006f9650(&move))
                     return;
             }
         }
-        else if (follow && actor->FUN_004edbf0(follow, 0, 0) > 160.0)
+        else if (follow && actor->TESObjectREFR_GetDistanceFromReference(follow, 0, 0) > 160.0)
         {
             const V& position = *follow->GetPos();
             cell10 = follow->FUN_008d6f30();
@@ -85048,16 +85083,16 @@ void Process::FUN_00732bf0(Actor* actor)
         else
         {
             AnimData* weapon = actor->GetAnimData();
-            if (weapon && weapon->FUN_0045e180())
+            if (weapon && weapon->Animation_SpecialIdleDonePlaying())
                 this->StartIdleAnimation(actor, 0, 2, 1, 0, 1);
             package38->FUN_00810530(1);
-            package38->FUN_00898250(DAT_01090bac);
+            package38->NiTStringTemplateMap_ScalarDeletingDestructor_6(DAT_01090bac);
         }
     }
     else
     {
         AnimData* weapon = actor->GetAnimData();
-        if (weapon && !weapon->FUN_0045e180())
+        if (weapon && !weapon->Animation_SpecialIdleDonePlaying())
             this->RefreshActorValues(actor);
         this->SetActorDetectionState(actor, action12, 1);
     }
@@ -85095,7 +85130,7 @@ namespace n724 { extern long DAT_0107afd8; }
 static inline unsigned int SumA() { unsigned int c = *(volatile unsigned int*)&n724::DAT_0107afd8; c += *(volatile unsigned int*)&f3m_00722f90::DAT_0107afc4; return c; }
 static inline unsigned int SumB() { unsigned int c = *(volatile unsigned int*)f3m_00731760::DAT_0107afcc; c += *(volatile unsigned int*)&f3m_00722f90::DAT_0107afc0; return c; }
 // pdb: AILinearTaskThreadManager::ShouldQueue3DTask | AILinearTaskThreadManager.obj | fnv360_0822_retail, call_seq, medium
-bool __cdecl FUN_00724400()
+bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask()
 {
     bool result = false;
 
@@ -85124,6 +85159,7 @@ bool __cdecl FUN_00724400()
 }   // namespace f3m_00724400
 
 // @f3 0x0073f910
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace task2124 {
 struct ByteFlags {unsigned char value;bool Test(unsigned bit){return (value>>bit)&1;}};
@@ -85141,7 +85177,7 @@ struct List;
 struct Form
 {
     unsigned type;int FUN_00401170(){return type;}
-    bool FUN_004add30();
+    bool TESFurniture_CanSitOn();
 };
 struct List
 {
@@ -85150,20 +85186,20 @@ struct List
     int FUN_0049fa20();
     Ref** FUN_006815c0(){return &data;}
     List* FUN_00726070(){return next;}
-    void FUN_00421610(Ref**);
+    void BSSimpleList_Remove(Ref**);
     void FUN_006c8220();
 };
 struct TargetData
 {
     int FUN_005ad6b0();
-    Form* FUN_005ad6d0();
+    Form* PackageTarget_GetTargObject();
     int FUN_005ad6e0();
     Ref* FUN_005ad6c0();
 };
 struct PackageData
 {
     Ref* FUN_005acd80();
-    int FUN_005acce0();
+    int PackageLocation_GetLocType();
 };
 struct Package
 {
@@ -85384,12 +85420,12 @@ struct Ref
     virtual Vec* Position();
     unsigned unk04,unk08,unk0c,unk10,unk14,unk18;Form* base;Vec rotation;Form* FUN_007af430(){return base;}
     Vec* FUN_00430830(){return &rotation;}
-    bool FUN_004ec110(int);
+    bool TESObjectREFR_HasFreeMarker(int);
     int TESObjectREFR_GetOwner();
 };
 struct Anim
 {
-    bool FUN_0045e180();
+    bool Animation_SpecialIdleDonePlaying();
 };
 struct Actor
 {
@@ -85571,12 +85607,12 @@ struct Actor
     virtual float Heading(int);
     virtual void slot2c0();
     virtual void SetFurnitureHeading(float);
-    double FUN_004edbf0(Actor*, int, int);
+    double TESObjectREFR_GetDistanceFromReference(Actor*, int, int);
     void FUN_00703490(float, bool);
-    void FUN_006f8ce0();
-    void FUN_004eeae0(Vec*);
+    void Actor_StopMoving();
+    void TESObjectREFR_SetLocationOnReference(Vec*);
     Ref* FUN_004e7800();
-    int FUN_006f7370();
+    int Actor_GetAnimAction();
     bool FUN_006f8d70();
     void Actor_QueueEquipObject(Form*, int, int, int, int, int);
 };
@@ -85602,7 +85638,7 @@ extern Form* DAT_01071664;
 extern const float DAT_00db38b8;
 extern const double DAT_00dc2df0, DAT_00dbbcb0, DAT_00db8670;
 extern const char DAT_00e15a80[];
-void* FUN_0047e090(Actor*);
+void* InventoryChanges_GetInventoryChanges(Actor*);
 int FUN_005a7160(Form*);
 float GetAngleDelta(float, float, float*);
 inline float AbsAngle(float v){return (float)fabs(v);}
@@ -86301,25 +86337,25 @@ virtual bool CanUse(Actor*, int);
     short unk2c2;
     void FUN_00762170(Actor*, int, int);
     void FUN_00756470();
-    bool FUN_007527c0(Actor*);
-    void FUN_00756290(Actor*);
-    bool FUN_0073f910(Actor*);
+    bool MiddleHighProcess_DidPathingFail(Actor*);
+    void MiddleHighProcess_ClearShootingAction(Actor*);
+    bool HighProcess_ProcessUseItemAt(Actor*);
 };
 typedef void (__thiscall *TimerFunction)(Process*, float);
 // @fnv 0x0073f910
 // pdb: HighProcess::ProcessUseItemAt | HighProcess.obj | fnv360_0822_retail, ustr, low, conflict (skyrim: AIProcess::ProcessUseItemAt_High)
 // pdb params: apActor
-bool Process::FUN_0073f910(Actor* actor)
+bool Process::HighProcess_ProcessUseItemAt(Actor* actor)
 {
     Package* packageSlot2 = 0;
     packageSlot2 = GetAssignedPackage();
-    if (actor->FUN_004edbf0(DAT_0107a104, 0, 0) > DAT_00f5ec74)
+    if (actor->TESObjectREFR_GetDistanceFromReference(DAT_0107a104, 0, 0) > DAT_00f5ec74)
         return true;
     Form* formSlot25 = 0;
     Ref* reference = 0;
     int repetitionsSlot23 = 1;
     PackageData* dataSlot11 = packageSlot2->FUN_0055b980();
-    void* extraSlot11 = FUN_0047e090(actor);
+    void* extraSlot11 = InventoryChanges_GetInventoryChanges(actor);
     TargetData* targetDataSlot10 = packageSlot2->FUN_00671d10();
     if (dataSlot11 && dataSlot11->FUN_005acd80())
         reference = dataSlot11->FUN_005acd80();
@@ -86346,9 +86382,9 @@ bool Process::FUN_0073f910(Actor* actor)
         }
         else
         {
-            actor->FUN_006f8ce0();
+            actor->Actor_StopMoving();
             SetReady(1);
-            actor->FUN_004eeae0(reference->Position());
+            actor->TESObjectREFR_SetLocationOnReference(reference->Position());
             actor->SetFurnitureHeading(reference->FUN_00430830()->z);
             Reset(actor);
         }
@@ -86370,7 +86406,7 @@ bool Process::FUN_0073f910(Actor* actor)
         }
         else if (targetDataSlot10->FUN_005ad6b0() == 1)
         {
-            formSlot25 = targetDataSlot10->FUN_005ad6d0();
+            formSlot25 = targetDataSlot10->PackageTarget_GetTargObject();
             action = FUN_005a7160(formSlot25);
         }
         else if (targetDataSlot10->FUN_005ad6b0() == 2)
@@ -86401,7 +86437,7 @@ bool Process::FUN_0073f910(Actor* actor)
         if (pendingTarget)
         {
             Form* pendingForm = pendingTarget->FUN_007af430();
-            choose = !(pendingForm->FUN_004add30() && pendingTarget->FUN_004ec110(0));
+            choose = !(pendingForm->TESFurniture_CanSitOn() && pendingTarget->TESObjectREFR_HasFreeMarker(0));
         }
         if (choose)
         {
@@ -86410,9 +86446,9 @@ bool Process::FUN_0073f910(Actor* actor)
             {
                 pendingTarget = *targetList.FUN_006815c0();
                 FUN_00756470();
-                while (pendingTarget && !pendingTarget->FUN_004ec110(0))
+                while (pendingTarget && !pendingTarget->TESObjectREFR_HasFreeMarker(0))
                 {
-                    targetList.FUN_00421610(&pendingTarget);
+                    targetList.BSSimpleList_Remove(&pendingTarget);
                     pendingTarget = *targetList.FUN_006815c0();
                     FUN_00756470();
                 }
@@ -86438,7 +86474,7 @@ bool Process::FUN_0073f910(Actor* actor)
             Activate(actor, 0);
             SetTarget(0);
         }
-        if (FUN_007527c0(actor))
+        if (MiddleHighProcess_DidPathingFail(actor))
         {
             pendingTarget = 0;
             FUN_00756470();
@@ -86479,7 +86515,7 @@ bool Process::FUN_0073f910(Actor* actor)
                 return false;
             }
             if (useDataSlot0->FUN_005ad6b0() == 1)
-                useFormSlot0 = useDataSlot0->FUN_005ad6d0();
+                useFormSlot0 = useDataSlot0->PackageTarget_GetTargObject();
             else if (useDataSlot0->FUN_005ad6b0() == 0)
                 useFormSlot0 = useDataSlot0->FUN_005ad6c0()->FUN_007af430();
             else if (useDataSlot0->FUN_005ad6b0() == 3)
@@ -86493,8 +86529,8 @@ bool Process::FUN_0073f910(Actor* actor)
             }
         }
         case 1: {
-            if (repetitionsSlot23 > 0 && count >= repetitionsSlot23 && actor->FUN_006f7370() == -1 &&
-                actor->Animation()->FUN_0045e180())
+            if (repetitionsSlot23 > 0 && count >= repetitionsSlot23 && actor->Actor_GetAnimAction() == -1 &&
+                actor->Animation()->Animation_SpecialIdleDonePlaying())
             {
                 Finish(actor, 2);
                 ResetAction(actor);
@@ -86503,8 +86539,8 @@ bool Process::FUN_0073f910(Actor* actor)
                 return true;
             }
             if (((reference && reference->FUN_007af430() == DAT_01071664) ||
-                 (packageSlot2->FUN_0055b980() && packageSlot2->FUN_0055b980()->FUN_005acce0() == 3)) &&
-                !FUN_007527c0(actor) && actor->State() == 0 && !IsBusy())
+                 (packageSlot2->FUN_0055b980() && packageSlot2->FUN_0055b980()->PackageLocation_GetLocType() == 3)) &&
+                !MiddleHighProcess_DidPathingFail(actor) && actor->State() == 0 && !IsBusy())
             {
                 float headingSlot0 = 0.0f;
                 if (reference)
@@ -86530,19 +86566,19 @@ bool Process::FUN_0073f910(Actor* actor)
                     return false;
                 }
                 else
-                    actor->FUN_006f8ce0();
+                    actor->Actor_StopMoving();
                 if (Activate(actor, 1))
                     count++;
                 if (packageSlot2->FUN_005a3bb0() && !packageSlot2->list &&
-                    actor->Animation()->FUN_0045e180())
+                    actor->Animation()->Animation_SpecialIdleDonePlaying())
                 {
                     SetReady(1);
                     Finish(actor, 2);
                 }
-                if (repetitionsSlot23 > 0 && count >= repetitionsSlot23 && actor->FUN_006f7370() == -1)
+                if (repetitionsSlot23 > 0 && count >= repetitionsSlot23 && actor->Actor_GetAnimAction() == -1)
                 {
                     Finish(actor, 2);
-                    FUN_00756290(actor);
+                    MiddleHighProcess_ClearShootingAction(actor);
                     ResetAction(actor);
                     if (!actor->FUN_006f8d70())
                         Reset(actor);
@@ -86551,10 +86587,10 @@ bool Process::FUN_0073f910(Actor* actor)
                 else
                     timer -= DAT_01090bac;
                 if (packageSlot2->FUN_005a3bb0() && !packageSlot2->list &&
-                    actor->Animation()->FUN_0045e180())
+                    actor->Animation()->Animation_SpecialIdleDonePlaying())
                 {
                     Finish(actor, 2);
-                    FUN_00756290(actor);
+                    MiddleHighProcess_ClearShootingAction(actor);
                 }
             }
             break;
@@ -86562,19 +86598,19 @@ bool Process::FUN_0073f910(Actor* actor)
         default: {
             if (formSlot25)
                 SetForm(formSlot25);
-            if (usedForm && repetitionsSlot23 > 0 && count >= repetitionsSlot23 && actor->FUN_006f7370() == -1 &&
-                actor->Animation()->FUN_0045e180())
+            if (usedForm && repetitionsSlot23 > 0 && count >= repetitionsSlot23 && actor->Actor_GetAnimAction() == -1 &&
+                actor->Animation()->Animation_SpecialIdleDonePlaying())
             {
                 actor->Actor_QueueEquipObject(usedForm, 1, 0, 1, 0, 1);
                 Finish(actor, 2);
-                FUN_00756290(actor);
+                MiddleHighProcess_ClearShootingAction(actor);
                 ResetAction(actor);
                 if (!actor->FUN_006f8d70())
                     Reset(actor);
                 return true;
             }
             if ((reference && reference->FUN_007af430() == DAT_01071664) ||
-                (packageSlot2->FUN_0055b980() && packageSlot2->FUN_0055b980()->FUN_005acce0() == 3))
+                (packageSlot2->FUN_0055b980() && packageSlot2->FUN_0055b980()->PackageLocation_GetLocType() == 3))
             {
                 float headingSlot0 = 0.0f;
                 if (reference)
@@ -86593,7 +86629,7 @@ bool Process::FUN_0073f910(Actor* actor)
                 }
                 else
                 {
-                    actor->FUN_006f8ce0();
+                    actor->Actor_StopMoving();
                     SetReady(1);
                 }
             }
@@ -86603,7 +86639,7 @@ bool Process::FUN_0073f910(Actor* actor)
                 Finish(actor, -2);
                 return false;
             }
-            if ((usedForm || !action) && animation && animation->FUN_0045e180())
+            if ((usedForm || !action) && animation && animation->Animation_SpecialIdleDonePlaying())
             {
                 TESIdleManager_SetUsedItem(usedForm);
                 Use(actor, 0, 2, 1, 0, 1);
@@ -86611,15 +86647,15 @@ bool Process::FUN_0073f910(Actor* actor)
                 TESIdleManager_SetUsedItem(0);
                 count++;
             }
-            if (animation->FUN_0045e180())
+            if (animation->Animation_SpecialIdleDonePlaying())
             {
                 if (usedForm)
                     actor->Actor_QueueEquipObject(usedForm, 1, 0, 1, 0, 1);
                 if (packageSlot2->FUN_005a3bb0() && !packageSlot2->list &&
-                    animation->FUN_0045e180())
+                    animation->Animation_SpecialIdleDonePlaying())
                 {
                     Finish(actor, 2);
-                    FUN_00756290(actor);
+                    MiddleHighProcess_ClearShootingAction(actor);
                 }
             }
         }
@@ -86631,17 +86667,18 @@ bool Process::FUN_0073f910(Actor* actor)
 }
 
 // @f3 0x0072e6e0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace interaction1991 {
 struct Obj; struct Task;
 struct Vec { float x,y,z; Vec FUN_004229a0(const Vec&) const; };
-struct List { Task* FUN_0040bdd0(); void FUN_0040be50(int); };
-struct Base { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c; Base* FUN_004a7c60(); };
-struct Alloc {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Alloc DAT_01090a78;
-struct FUN_006c6550 {FUN_006c6550(Obj*,Base*,int);int unk00,unk04,unk08;static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
+struct List { Task* FUN_0040bdd0(); void ExtraDataList_SetPackageExtraActionComplete(int); };
+struct Base { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c; Base* BGSTalkingActivator_GetTempRef(); };
+struct Alloc {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Alloc DAT_01090a78;
+struct FUN_006c6550 {FUN_006c6550(Obj*,Base*,int);int unk00,unk04,unk08;static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 struct SettingView { int* FUN_004241e0(); }; extern SettingView DAT_00f5eacc,DAT_00f5ead8;
 extern Obj* DAT_0107a104; extern float DAT_01090bac; extern double DAT_00dc0770,DAT_00dc2df0;
-extern "C" float __cdecl FUN_00477b20(const Vec*); extern "C" float __cdecl GetAngleDelta(float,float,float*);
+extern "C" float __cdecl GetZAngleFromVector(const Vec*); extern "C" float __cdecl GetAngleDelta(float,float,float*);
 __forceinline float Absolute1991(float value){return (float)fabs(value);}
 struct Ref { unsigned soundId; bool looping; unsigned state; ~Ref() {} bool BSSoundHandle_IsValid(); };
 struct Task {
@@ -86693,7 +86730,7 @@ int unkb0;
 int unkb4;
 int unkb8;
 unsigned char unkbc,unkbd,unkbe,unkbf;
-Obj* DialoguePackage_GetTargetOfConversation(); Obj* DialoguePackage_GetActorStartedConversation(); int FUN_005a3ca0(); bool TESPackage_GetDialogueDoNotControlTarget(); void FUN_007ec020(int); };
+Obj* DialoguePackage_GetTargetOfConversation(); Obj* DialoguePackage_GetActorStartedConversation(); int TESPackage_GetDialogueTopic(); bool TESPackage_GetDialogueDoNotControlTarget(); void DialoguePackage_Speak(int); };
 struct Obj {
 virtual void v000();
 virtual void v004();
@@ -87157,61 +87194,62 @@ int unk2a0;
 int unk2a4;
 int unk2a8;
 float unk2ac;
-Task* MobileObject_GetCurrentPackage(); int FUN_006f58b0(); void FUN_00703430(Vec,int); void FUN_006f8ce0(); void FUN_0072e6e0(Obj*); };
+Task* MobileObject_GetCurrentPackage(); int FUN_006f58b0(); void Actor_RequestRotate(Vec,int); void Actor_StopMoving(); void HighProcess_ProcessDialogue(Obj*); };
 // pdb: HighProcess::ProcessDialogue | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor
-void Obj::FUN_0072e6e0(Obj* other) {
+void Obj::HighProcess_ProcessDialogue(Obj* other) {
  Task* const& task=GetTask();
  if(task->unk20!=0x1c) { SetTask(other,-2); return; }
  Task* active=other->unk40.FUN_0040bdd0();
- if(active && active->unk20==0xf) other->unk40.FUN_0040be50(1);
+ if(active && active->unk20==0xf) other->unk40.ExtraDataList_SetPackageExtraActionComplete(1);
  Obj* source=task->DialoguePackage_GetTargetOfConversation(); Obj* dest=task->DialoguePackage_GetActorStartedConversation();
  if(!source || !dest || !source->unk60 || !dest->unk60 ||
     (dest==DAT_0107a104 && source!=DAT_0107a104 && (dest->MobileObject_GetCurrentPackage()!=task || source->MobileObject_GetCurrentPackage()!=task))) {other->ClearTask();return;}
  if(source->unk79) source->unk60->SetTask(source,2);
  if(!task->unka4) {
-  int value=task->FUN_005a3ca0();
+  int value=task->TESPackage_GetDialogueTopic();
   if(source!=DAT_0107a104 && dest!=DAT_0107a104) {
    Base* base=(Base*)source;
-   if(source->unk79) {base=source->unk64; Base* form=(Base*)base->unk1c; if(form->FUN_004a7c60())base=form->FUN_004a7c60();}
+   if(source->unk79) {base=source->unk64; Base* form=(Base*)base->unk1c; if(form->BGSTalkingActivator_GetTempRef())base=form->BGSTalkingActivator_GetTempRef();}
    task->unka4=new FUN_006c6550(dest,base,value);
   }
  }
  if(!((unsigned char)((unsigned)task->unk1c >> 20) & 1)) {
   if(source->IsActor() && !task->TESPackage_GetDialogueDoNotControlTarget() && !source->IsBusy() && source!=other) {
    Vec delta=dest->GetPos()->FUN_004229a0(*source->GetPos());
-   float angle=FUN_00477b20(&delta); float direction=0;
+   float angle=GetZAngleFromVector(&delta); float direction=0;
    GetAngleDelta((float)(dest->GetAngle(0)+DAT_00dc0770),angle,&direction);
    DAT_00f5eacc.FUN_004241e0();
    if(source->FUN_006f58b0() & 0x30) DAT_00f5ead8.FUN_004241e0();
-   source->FUN_00703430(*dest->GetPos(),0);
+   source->Actor_RequestRotate(*dest->GetPos(),0);
   }
   if(dest->IsActor() && !dest->IsBusy() && dest!=source && !(dest->FUN_006f58b0()&0x30)) {
    Vec delta=source->GetPos()->FUN_004229a0(*dest->GetPos());
-   float angle=FUN_00477b20(&delta); float direction=0;
+   float angle=GetZAngleFromVector(&delta); float direction=0;
    float difference=(float)fabs((double)GetAngleDelta((float)(source->GetAngle(0)+DAT_00dc0770),angle,&direction));
    // Fake match: retain a second float rounding boundary.
     difference=(float)((double)difference*1.0);
-   if(difference > *DAT_00f5eacc.FUN_004241e0()*DAT_00dc2df0) dest->FUN_00703430(*source->GetPos(),0);
+   if(difference > *DAT_00f5eacc.FUN_004241e0()*DAT_00dc2df0) dest->Actor_RequestRotate(*source->GetPos(),0);
   }
  }
  if(task->unk90>0) task->unk90-=DAT_01090bac;
  else if(IsReady() && !GetRef(0).BSSoundHandle_IsValid()) {
   bool same=false; if(source->MobileObject_GetCurrentPackage()==dest->MobileObject_GetCurrentPackage())same=true;
-  if(!task->unkbf && !task->TESPackage_GetDialogueDoNotControlTarget() && source->IsActor())source->FUN_006f8ce0();
+  if(!task->unkbf && !task->TESPackage_GetDialogueDoNotControlTarget() && source->IsActor())source->Actor_StopMoving();
   if(same) {Obj* obj=dest!=other?dest:source; if(obj->unk60 && !obj->unk60->unk28)obj->unk60->unk2ac=0;}
   unk2ac=0; other->ClearTask();
- } else task->FUN_007ec020(1);
+ } else task->DialoguePackage_Speak(1);
 }
 
 }
 
 // @f3 0x00734b00
+// name: medium confidence, the symbol link and a separate reading agree
 namespace W06_2128 {
 extern const double DAT_00e133a0;
 extern const float DAT_00db8d0c;
 struct Arg8ee; struct Obj8804; extern Obj8804* DAT_01075974;extern Arg8ee* DAT_0107a104;extern float DAT_01090bac;extern int* DAT_00f6ee80[];
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct Pt3
 {
   float x;
@@ -87228,11 +87266,11 @@ struct Sub148
 };
 struct D8Obj8ee
 {
-  bool FUN_0045e180();
+  bool Animation_SpecialIdleDonePlaying();
 };
 struct Var88Obj
 {
-  bool FUN_004e7210();
+  bool TESObjectREFR_IsFurniture();
 };
 struct PackSub8ee
 {
@@ -87253,7 +87291,7 @@ struct MidObj8ee
 };
 struct Setting8ee
 {
-  float* FUN_00401eb0();
+  float* CombatController_SetActualMoveMode();
 };
 struct SettingI8ee
 {
@@ -87261,19 +87299,19 @@ struct SettingI8ee
 };
 struct G7b8Obj
 {
-  float FUN_006e2a90();
-  bool FUN_006e2a60();
+  float Calendar_GetHour();
+  bool Calendar_GetDay();
 };
 struct Obj8804
 {
-  float FUN_00617c50(int aX);
+  float FaderManager_GetFaderAlpha(int aX);
 };
 extern Setting8ee DAT_00f5e844;
 extern SettingI8ee DAT_00f5e934;
 extern G7b8Obj DAT_01079f68;
 extern int DAT_01071664;
 extern int DAT_01071660;
-int FUN_0078b910(int aX);
+int Procedure_GetProcedureCount(int aX);
 float FUN_0090d870(float aA, float aB);
 struct NativePathRequest
 {
@@ -87381,7 +87419,7 @@ unsigned char unk0c0,unk0c1;bool byteC2;unsigned char unk0c3;
   int FUN_0041ca90(){return packageType;}
   int FUN_004036b0(){return targetID;}
   void* TESPackage_GetLocationReference(Arg8ee* aA);
-  float FUN_005a6550(Arg8ee* aA, bool aB);
+  float TESPackage_GetPackageRadiusActorToRefTarget(Arg8ee* aA, bool aB);
   int FUN_009611e0(){return packageID;}
   PackSub8ee* FUN_0055b980(){return sub;}
   bool FUN_008e9620(){return byteC2;}
@@ -87390,7 +87428,7 @@ unsigned char unk0c0,unk0c1;bool byteC2;unsigned char unk0c3;
   bool FUN_0067efd0(){return (flags>>2)&1;}
   bool FUN_005a3bb0();
   ObjE8_8ee* FUN_0041d8a0(){return &objectE8;}
-  bool FUN_005a49a0();
+  bool TESPackage_GetIsCreated();
   virtual void vfn_000(), vfn_004(), vfn_008(), vfn_00c(), vfn_010(), vfn_014(), vfn_018(), vfn_01c(), vfn_020(),
     vfn_024(), vfn_028(), vfn_02c(), vfn_030(), vfn_034(), vfn_038(), vfn_03c();
   virtual void vfn_040(), vfn_044(), vfn_048(), vfn_04c(), vfn_050(), vfn_054(), vfn_058(), vfn_05c(), vfn_060(),
@@ -87823,26 +87861,26 @@ unsigned unk17c;
 unsigned char unk180;bool byte181;unsigned char unk182,unk183;
   void Actor_EndInterruptPackage(bool aB);
   bool FUN_006f8d70();
-  float FUN_004e7e00(const Pt3& aP);
+  float TESObjectREFR_GetDistanceFromPoint(const Pt3& aP);
   bool FUN_00440d80(){return (formFlags>>5)&1;}
   bool FUN_00440da0(){return (formFlags>>11)&1;}
   int FUN_007af430(){return baseForm;}
   void* TESObjectREFR_GetTeleport();
-  bool FUN_004e7210();
-  bool FUN_004e6e30(unsigned char aC, int aX);
+  bool TESObjectREFR_IsFurniture();
+  bool TESObjectREFR_GetMarkerUsed(unsigned char aC, int aX);
   void* FUN_008d6f30(){return cell;}
-  bool FUN_004ec240(Pt3* aP, int a1, int a2, Sub148* aS, int* aO, int a3);
+  bool TESObjectREFR_GetClosestFreeMarker(Pt3* aP, int a1, int a2, Sub148* aS, int* aO, int a3);
   bool FUN_006f8af0(Sub148* aS, void* aC, void* aW, float aF, float aG, int aX);
   void* FUN_004e8880();
   Pt3* FUN_004e7580();
   bool Actor_SetPathfindingGoal(Pt3* aP, void* aC, void* aW, float aF, int aX);
-  void FUN_006f8ba0(NativePathRequest* aR, Sub148* aS, void* aC, void* aW, float aF, int aX);
+  void Actor_BuildRequest(NativePathRequest* aR, Sub148* aS, void* aC, void* aW, float aF, int aX);
   bool FUN_00702d60(NativePathRequest* aR);
   RetObj8ee* FUN_008d8520(){return process;}
   bool FUN_006f8d60();
   Pt3* FUN_00430830(){return &rotation;}
   void FUN_00703490(float aF, int aX);
-  void FUN_00703430(Pt3 aP, int aX);
+  void Actor_RequestRotate(Pt3 aP, int aX);
   bool FUN_008d8220(){return byte118;}
   bool FUN_00493bb0(){return byteF8;}
   void FUN_006f8ca0(unsigned int aX);
@@ -87853,10 +87891,10 @@ unsigned char unk180;bool byte181;unsigned char unk182,unk183;
   unsigned char FUN_006f58b0();
   bool FUN_006f8da0();
   bool TESObjectREFR_Activate(Arg8ee* aA, bool aB, int a1, int a2);
-  bool FUN_006fa5d0();
+  bool Actor_IsTryingToEnterFurniture();
   Obj38* MobileObject_GetCurrentPackage();
   unsigned char FUN_006f8d80();
-  float FUN_004edbf0(Arg8ee* aA, int a1, int a2);
+  float TESObjectREFR_GetDistanceFromReference(Arg8ee* aA, int a1, int a2);
 virtual void nativeSlot000();
 virtual void nativeSlot004();
 virtual void nativeSlot008();
@@ -88127,7 +88165,7 @@ struct Node64
   ~Node64() {}
   static void operator delete(void* p);
 };
-inline void Node64::operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);}
+inline void Node64::operator delete(void*p){DAT_01090a78.MemoryManager_Deallocate(p);}
 struct This8e9
 {
   unsigned int unk004;
@@ -88350,11 +88388,11 @@ struct This8e9
   unsigned int unk370;
   unsigned char unk374;
   bool f375;
-  bool FUN_007527c0(Arg8ee* aA);
+  bool MiddleHighProcess_DidPathingFail(Arg8ee* aA);
   void FUN_00756470();
   bool HighProcess_FindSpecialIdletoPlay(Arg8ee* aA, int aX, Arg8ee* aB);
-  void FUN_00754750(Arg8ee* aA);
-  bool FUN_00734b00(Arg8ee* aArg, bool aB);
+  void MiddleHighProcess_AlignToFurnitureAndAddPostAnimSitSleep(Arg8ee* aA);
+  bool HighProcess_ProcessActivate(Arg8ee* aArg, bool aB);
 virtual void nativeSlot000();
 virtual void nativeSlot004();
 virtual void nativeSlot008();
@@ -88760,9 +88798,9 @@ virtual void vfn_644(int aX);
 // @fnv 0x008e9640
 // pdb: HighProcess::ProcessActivate | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor, abInterateindex
-bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
+bool This8e9::HighProcess_ProcessActivate(Arg8ee* aArg, bool aB)
 {
-  if (((Obj8804*)DAT_01075974)->FUN_00617c50(1) > 0.0 || (vfn_4bc() != 4 && vfn_4bc() != 0))
+  if (((Obj8804*)DAT_01075974)->FaderManager_GetFaderAlpha(1) > 0.0 || (vfn_4bc() != 4 && vfn_4bc() != 0))
     return false;
   Obj38* pPackage = 0;
   pPackage = vfn_27c();
@@ -88796,14 +88834,14 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
     Arg8ee* pOldTarget = f40;
     if (pPackage->FUN_0041ca90() == 0x1c)
     {
-      if (f40 == (Arg8ee*)DAT_0107a104 && vfn_2d8() && ((Arg8ee*)DAT_0107a104)->FUN_004edbf0(aArg, 0, 0) > DAT_00e133a0 &&
+      if (f40 == (Arg8ee*)DAT_0107a104 && vfn_2d8() && ((Arg8ee*)DAT_0107a104)->TESObjectREFR_GetDistanceFromReference(aArg, 0, 0) > DAT_00e133a0 &&
         ((Arg8ee*)DAT_0107a104)->FUN_006f8d70())
       {
         if (pPkgData != 0)
         {
           // Fake match: prefix selects the point portion of the shared trace-sized slot.
           struct { int unused; Pt3 point; } distanceScratch;
-          float fDistance = aArg->FUN_004e7e00(*pPkgData->TESPackage_GetLocationCoord(&distanceScratch.point, aArg));
+          float fDistance = aArg->TESObjectREFR_GetDistanceFromPoint(*pPkgData->TESPackage_GetLocationCoord(&distanceScratch.point, aArg));
           if (fDistance > 600.0)
           {
             aArg->Actor_EndInterruptPackage(false);
@@ -88819,7 +88857,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
       }
     }
     void* pRefTarget = pPackage->TESPackage_GetLocationReference(aArg);
-    if ((pRefTarget != 0 && ((Arg8ee*)pRefTarget)->FUN_004e7210()) || aArg->vfn_214() == 4)
+    if ((pRefTarget != 0 && ((Arg8ee*)pRefTarget)->TESObjectREFR_IsFurniture()) || aArg->vfn_214() == 4)
     {
       if (f40->FUN_007af430() == DAT_01071664 || f40->FUN_007af430() == DAT_01071660)
       {
@@ -88829,8 +88867,8 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
     }
     void* pCoverRef = f40->TESObjectREFR_GetTeleport();
     bool bReferencePresent = false;
-    float afValueAfterThirdFloat = pPackage->FUN_005a6550(aArg, false);
-    if (f40->FUN_004e7210())
+    float afValueAfterThirdFloat = pPackage->TESPackage_GetPackageRadiusActorToRefTarget(aArg, false);
+    if (f40->TESObjectREFR_IsFurniture())
     {
       if (f140 == 0 || f140 != f40)
       {
@@ -88844,7 +88882,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
       }
       if (aArg->vfn_214() != 0)
         bReferencePresent = true;
-      if (f140 != 0 && aArg->vfn_214() == 0 && f40->FUN_004e6e30(f144, 1) && !aArg->FUN_006f8d70())
+      if (f140 != 0 && aArg->vfn_214() == 0 && f40->TESObjectREFR_GetMarkerUsed(f144, 1) && !aArg->FUN_006f8d70())
       {
         f140 = 0;
         vfn_294(aArg);
@@ -88859,7 +88897,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
       {
         if (f144 != 0x7f || aArg->FUN_008d6f30() == f140->FUN_008d6f30())
         {
-          if (f40->FUN_004ec240(&trace.point, 1, 1, &f148, &trace.index, 1))
+          if (f40->TESObjectREFR_GetClosestFreeMarker(&trace.point, 1, 1, &f148, &trace.index, 1))
           {
             f140 = f40;
             if (!aArg->FUN_006f8af0(&f148, f40->FUN_008d6f30(), f40->FUN_004e8880(), DAT_00db8d0c,
@@ -88896,7 +88934,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
     {
       bReferencePresent = pPackage->vfn_144(aArg, 0);
     }
-    bool bFollow = FUN_007527c0(aArg);
+    bool bFollow = MiddleHighProcess_DidPathingFail(aArg);
     if (!bReferencePresent && !bFollow)
     {
       if ((vfn_20c() == 0 || vfn_20c()->FUN_0041ca90() != 0x1c) && (aArg->vfn_214() == 4 || vfn_4bc() == 9))
@@ -88907,7 +88945,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
           if (p58->FUN_0055b980() != 0 && p58->FUN_0055b980()->FUN_005acd80() != 0)
           {
             Var88Obj* p5c = p58->FUN_0055b980()->FUN_005acd80();
-            if (p5c->FUN_004e7210() && p58->FUN_008e9620())
+            if (p5c->TESObjectREFR_IsFurniture() && p58->FUN_008e9620())
               return false;
           }
         }
@@ -88920,7 +88958,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
         struct { int unused; Pt3 point; } deltaScratch;
         f54 = fFC.FUN_004229a0(&deltaScratch.point, *f40->vfn_1f4())->FUN_00432bd0();
       }
-      if (aArg->FUN_006f8d70() || f54 > FUN_0090d870(*DAT_00f5e844.FUN_00401eb0(), afValueAfterThirdFloat * 0.75))
+      if (aArg->FUN_006f8d70() || f54 > FUN_0090d870(*DAT_00f5e844.CombatController_SetActualMoveMode(), afValueAfterThirdFloat * 0.75))
       {
         void* p60 = f40->TESObjectREFR_GetTeleport();
         if (p60 != 0)
@@ -88929,19 +88967,19 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
                       afValueAfterThirdFloat, 0))
             return false;
         }
-        else if (f40->FUN_004e7210())
+        else if (f40->TESObjectREFR_IsFurniture())
         {
           int iIdx;
           bool foundPosition;
           {
             Pt3 kPos2 = *aArg->vfn_1f4();
             iIdx = 0;
-            foundPosition = f40->FUN_004ec240(&kPos2, 1, 1, &f148, &iIdx, 1);
+            foundPosition = f40->TESObjectREFR_GetClosestFreeMarker(&kPos2, 1, 1, &f148, &iIdx, 1);
           }
           if (foundPosition)
           {
             NativePathRequest req;
-            aArg->FUN_006f8ba0(&req, &f148, f40->FUN_008d6f30(), f40->FUN_004e8880(), 5.0f, 0);
+            aArg->Actor_BuildRequest(&req, &f148, f40->FUN_008d6f30(), f40->FUN_004e8880(), 5.0f, 0);
             req.SetUseSoft(true);
             if (!aArg->FUN_00702d60(&req))
               return false;
@@ -89001,7 +89039,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
       vfn_12c((int)pOldTarget);
       if (!aArg->FUN_006f8d60())
       {
-        if (f40->FUN_007af430() == DAT_01071664 && !FUN_007527c0(aArg))
+        if (f40->FUN_007af430() == DAT_01071664 && !MiddleHighProcess_DidPathingFail(aArg))
           aArg->FUN_00703490(f40->FUN_00430830()->z, 0);
         if (f40 != aArg && f40->vfn_100() && aArg->vfn_214() != 4)
         {
@@ -89010,7 +89048,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
             aArg->vfn_418();
             return true;
           }
-          aArg->FUN_00703430(*f40->vfn_1f4(), 0);
+          aArg->Actor_RequestRotate(*f40->vfn_1f4(), 0);
         }
       }
       bool b13d = true;
@@ -89024,7 +89062,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
         }
         if (!bFollow)
         {
-          if (f64 != 0 && !f40->FUN_004e7210() && !f40->vfn_0fc())
+          if (f64 != 0 && !f40->TESObjectREFR_IsFurniture() && !f40->vfn_0fc())
           {
             D8Obj8ee* p14c = aArg->vfn_1e4();
             vfn_628(f64->ref);
@@ -89062,7 +89100,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
                 f334 -= DAT_01090bac;
             }
           }
-          else if (!f40->vfn_0fc() && !f40->FUN_004e7210())
+          else if (!f40->vfn_0fc() && !f40->TESObjectREFR_IsFurniture())
           {
             D8Obj8ee* p150 = aArg->vfn_1e4();
             if (!f375)
@@ -89073,7 +89111,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
               HighProcess_FindSpecialIdletoPlay(aArg, f40->FUN_007af430(), f40);
               return false;
             }
-            else if (p150 == 0 || p150->FUN_0045e180())
+            else if (p150 == 0 || p150->Animation_SpecialIdleDonePlaying())
             {
               vfn_288(aArg, 1);
               if (f64 != 0)
@@ -89087,7 +89125,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
               f375 = false;
             }
           }
-          else if (f40->FUN_004e7210())
+          else if (f40->TESObjectREFR_IsFurniture())
           {
             if (aArg->vfn_214() != 4 && aArg->vfn_214() != 9)
             {
@@ -89100,7 +89138,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
                 return true;
               }
               else
-                FUN_00754750(aArg);
+                MiddleHighProcess_AlignToFurnitureAndAddPostAnimSitSleep(aArg);
             }
             else
             {
@@ -89113,22 +89151,22 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
           }
           else
           {
-            float f154 = DAT_01079f68.FUN_006e2a90();
+            float f154 = DAT_01079f68.Calendar_GetHour();
             f294 = f154;
             if (aArg->vfn_218() || !f40->vfn_218())
             {
               Arg8ee* p158 = 0;
               if (f40->vfn_100())
                 p158 = f40;
-              if (p158 == 0 || !p158->FUN_006fa5d0())
+              if (p158 == 0 || !p158->Actor_IsTryingToEnterFurniture())
               {
                 if (pPackage->FUN_009611e0() == 0x16 && pPackage->FUN_005a3bb0() &&
                   pPackage->FUN_0041d8a0() != 0 && pPackage->FUN_0041d8a0()->FUN_00726070() == 0)
                 {
                   vfn_288(aArg, 2);
-                  aArg->vfn_28c(pPackage, DAT_01079f68.FUN_006e2a60());
+                  aArg->vfn_28c(pPackage, DAT_01079f68.Calendar_GetDay());
                 }
-                if (!pPackage->FUN_005a49a0() && f40->vfn_22c(1) && f64 == 0)
+                if (!pPackage->TESPackage_GetIsCreated() && f40->vfn_22c(1) && f64 == 0)
                   pPackage->FUN_005a4a30(f40, 1);
                 f40->TESObjectREFR_Activate(aArg, true, 0, 1);
               }
@@ -89169,7 +89207,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
                 vfn_628(f40);
                 return false;
               }
-              else if ((p164 == 0 || p164->FUN_0045e180()) && f64 != 0)
+              else if ((p164 == 0 || p164->Animation_SpecialIdleDonePlaying()) && f64 != 0)
               {
                 if (!f40->TESObjectREFR_Activate(aArg, false, f64->unk4, f64->unkC))
                   vfn_12c(0);
@@ -89189,7 +89227,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
                 f375 = false;
                 vfn_644(1);
                 if (f64 != 0 && f58 <= 0)
-                  vfn_284(FUN_0078b910(pPackage->FUN_009611e0()) - 1);
+                  vfn_284(Procedure_GetProcedureCount(pPackage->FUN_009611e0()) - 1);
                 else if (f64 != 0)
                 {
                   vfn_12c(0);
@@ -89202,7 +89240,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
             {
               f375 = false;
               vfn_644(1);
-              if (f40->FUN_004e7210())
+              if (f40->TESObjectREFR_IsFurniture())
               {
                 Pt3* p168 = aArg->FUN_008d8520()->vfn_4d4();
                 aArg->Actor_SetPathfindingGoal(p168, f40->FUN_008d6f30(), f40->FUN_004e8880(), 0.0f, 0);
@@ -89210,7 +89248,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
               else
               {
                 if (f64 != 0 && f58 <= 0)
-                  vfn_284(FUN_0078b910(pPackage->FUN_009611e0()) - 1);
+                  vfn_284(Procedure_GetProcedureCount(pPackage->FUN_009611e0()) - 1);
                 else if (f64 != 0)
                 {
                   vfn_12c(0);
@@ -89228,7 +89266,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
           }
           else
           {
-            if (f40->FUN_004e7210())
+            if (f40->TESObjectREFR_IsFurniture())
             {
               Pt3* p16c = aArg->FUN_008d8520()->vfn_4d4();
               aArg->Actor_SetPathfindingGoal(p16c, f40->FUN_008d6f30(), f40->FUN_004e8880(), 0.0f, 0);
@@ -89236,7 +89274,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
             else
             {
               aArg->Actor_SetPathfindingGoal(f40->vfn_1f4(), f40->FUN_008d6f30(), f40->FUN_004e8880(),
-                       pPackage->FUN_005a6550(aArg, false), 0);
+                       pPackage->TESPackage_GetPackageRadiusActorToRefTarget(aArg, false), 0);
             }
             return false;
           }
@@ -89247,7 +89285,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
       {
         if (!bFollow)
         {
-          if (f40->FUN_004e7210())
+          if (f40->TESObjectREFR_IsFurniture())
           {
             if (aArg->vfn_214() != 4 && aArg->vfn_214() != 9)
             {
@@ -89260,7 +89298,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
                 return true;
               }
               else
-                FUN_00754750(aArg);
+                MiddleHighProcess_AlignToFurnitureAndAddPostAnimSitSleep(aArg);
             }
             else
             {
@@ -89279,7 +89317,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
               vfn_628(f40);
               return false;
             }
-            else if (p170 == 0 || p170->FUN_0045e180())
+            else if (p170 == 0 || p170->Animation_SpecialIdleDonePlaying())
             {
               if (!f40->TESObjectREFR_Activate(aArg, false, f64->unk4, f64->unkC))
                 vfn_12c(0);
@@ -89319,7 +89357,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
                 vfn_628(f40);
                 return false;
               }
-              else if (p174 != 0 && p174->FUN_0045e180())
+              else if (p174 != 0 && p174->Animation_SpecialIdleDonePlaying())
               {
                 vfn_644(1);
                 f40->TESObjectREFR_Activate(aArg, false, 0, 1);
@@ -89333,7 +89371,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
           if (pPackage->FUN_0067efd0())
           {
             aArg->Actor_SetPathfindingGoal(f40->vfn_1f4(), f40->FUN_008d6f30(), f40->FUN_004e8880(),
-                     pPackage->FUN_005a6550(aArg, false), 0);
+                     pPackage->TESPackage_GetPackageRadiusActorToRefTarget(aArg, false), 0);
             return false;
           }
           else if (pPackage->FUN_0041ca90() == 2)
@@ -89355,7 +89393,7 @@ bool This8e9::FUN_00734b00(Arg8ee* aArg, bool aB)
         }
       }
       D8Obj8ee* p144 = aArg->vfn_1e4();
-      if ((p144 == 0 || p144->FUN_0045e180()) && f64 != 0 && (f40 == 0 || !f40->FUN_004e7210()) &&
+      if ((p144 == 0 || p144->Animation_SpecialIdleDonePlaying()) && f64 != 0 && (f40 == 0 || !f40->TESObjectREFR_IsFurniture()) &&
         (b13d || !aArg->FUN_006f8d80()))
       {
         delete f64;
@@ -89626,8 +89664,8 @@ struct S73dd10_Actor {
     int unk198;
     int unk19c;
     bool TESObjectREFR_GetInterior();
-    bool FUN_006f6ff0();
-    bool FUN_00710630(S73dd10_Actor* owner, int a, int* result, int b);
+    bool Actor_IsAlarmed();
+    bool Actor_GetShouldAttackActor(S73dd10_Actor* owner, int a, int* result, int b);
 };
 struct S73dd10_Param {
     int unk000;
@@ -89648,20 +89686,20 @@ struct S73dd10_Node {
     S73dd10_Node* next;
     void FUN_006c8220();
 };
-struct S73dd10_Heap { void FUN_0086ba60(void* object); };
+struct S73dd10_Heap { void MemoryManager_Deallocate(void* object); };
 extern S73dd10_Heap DAT_01090a78;
 struct S73dd10_List : S73dd10_Node {
     __forceinline ~S73dd10_List() { FUN_006c8220(); }
-    static void operator delete(void* object) { DAT_01090a78.FUN_0086ba60(object); }
+    static void operator delete(void* object) { DAT_01090a78.MemoryManager_Deallocate(object); }
 };
-struct S73dd10_Search { S73dd10_List* FUN_00793d30(S73dd10_Param* param, S73dd10_Node* scratch); };
+struct S73dd10_Search { S73dd10_List* ProcessLists_SendActorsYellAlarm(S73dd10_Param* param, S73dd10_Node* scratch); };
 extern S73dd10_Search DAT_0107c0a0;
 extern S73dd10_Node DAT_0107b5d8;
 extern int DAT_00f5e80c;
 struct S73dd10_Grid { void TESDataHandler_EnumReferencesCloseToPoint(int cell, int a, float ra, int b, float rb, bool (__cdecl* filter)(S73dd10_Actor*), S73dd10_Param* param); };
 extern S73dd10_Grid* DAT_0106cdcc;
 bool __cdecl FUN_0073cdd0(S73dd10_Actor* actor);
-void __cdecl FUN_004e48e0(int cell, int a, float ra, int b, float rb, bool (__cdecl* filter)(S73dd10_Actor*), S73dd10_Param* param);
+void __cdecl TESObjectCELL_EnumReferencesCloseToPointFromInterior(int cell, int a, float ra, int b, float rb, bool (__cdecl* filter)(S73dd10_Actor*), S73dd10_Param* param);
 
 // pdb: HighProcess::CallforHelp | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor, pCriminal, pcrime
@@ -89677,10 +89715,10 @@ void __stdcall FUN_0073dd10(S73dd10_Actor* subject, S73dd10_Actor* owner, S73dd1
     bool near = subject->TESObjectREFR_GetInterior();
     int cell = subject->unk03c;
     if (near)
-        FUN_004e48e0(cell, subject->v1f4(), (float)DAT_00f5e80c, subject->v1f4(), (float)DAT_00f5e80c, FUN_0073cdd0, param);
+        TESObjectCELL_EnumReferencesCloseToPointFromInterior(cell, subject->v1f4(), (float)DAT_00f5e80c, subject->v1f4(), (float)DAT_00f5e80c, FUN_0073cdd0, param);
     else
         DAT_0106cdcc->TESDataHandler_EnumReferencesCloseToPoint(cell, subject->v1f4(), (float)DAT_00f5e80c, subject->v1f4(), (float)DAT_00f5e80c, FUN_0073cdd0, param);
-    S73dd10_List* list = DAT_0107c0a0.FUN_00793d30(param, &DAT_0107b5d8);
+    S73dd10_List* list = DAT_0107c0a0.ProcessLists_SendActorsYellAlarm(param, &DAT_0107b5d8);
     DAT_0107b5d8.FUN_006c8220();
     for (S73dd10_Node* node = list; node && node->item; ) {
         S73dd10_Actor* actor = 0;
@@ -89688,14 +89726,14 @@ void __stdcall FUN_0073dd10(S73dd10_Actor* subject, S73dd10_Actor* owner, S73dd1
             actor = node->item;
         node = node->next;
         int result = 0;
-        if (!actor || actor->FUN_006f6ff0() || actor->unk19c == 9 || actor->unk0f8)
+        if (!actor || actor->Actor_IsAlarmed() || actor->unk19c == 9 || actor->unk0f8)
             continue;
         if (actor->v304() && param->unk02c)
             continue;
         if (actor->v304() && !base->sub30.FUN_0044f6f0())
             continue;
         if (!actor->v304())
-            actor->FUN_00710630(owner, 0, &result, 0);
+            actor->Actor_GetShouldAttackActor(owner, 0, &result, 0);
     }
     if (list) {
         list->FUN_006c8220();
@@ -89766,13 +89804,13 @@ void SpellActor7110::Actor_CastPermanentMagic(bool rebuild)
     }
     else
     {
-        f3m_00722620::Mgr* mgr = f3m_00722620::FUN_0047e090(this);
+        f3m_00722620::Mgr* mgr = f3m_00722620::InventoryChanges_GetInventoryChanges(this);
         TESBoundObject* seen[20];
         for (int i = 0; i < 20; ++i)
             seen[i] = 0;
         for (int i = 0; i < 20; ++i)
         {
-            f3m_00722620::Req* req = mgr->FUN_00483eb0(i, false);
+            f3m_00722620::Req* req = mgr->InventoryChanges_GetWornItem(i, false);
             TESEnchantableForm* enchantable = req ? dynamic_cast<TESEnchantableForm*>(req->GetObject()) : 0;
             f3m_00722620::Item* it = enchantable ? enchantable->GetItem() : 0;
             if (it) {
@@ -89804,8 +89842,8 @@ struct Parsed;
 struct Target;
 struct Sequence;
 struct Heap {
-    void* FUN_0086b930(unsigned size);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned size);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap DAT_01090a78;
 extern unsigned char DAT_0107a0f2;
@@ -89858,7 +89896,7 @@ struct Record {
     }
 };
 struct Input {
-    Record* FUN_004060d0(unsigned index);
+    Record* MagicItem_GetAVEffect(unsigned index);
 };
 struct Parsed {
     unsigned unk000;
@@ -89866,9 +89904,9 @@ struct Parsed {
     unsigned unk008;
     void* key00c;
 };
-Parsed* __cdecl FUN_006b4240(Record* record);
+Parsed* __cdecl MagicProjectile_Clone3D_2(Record* record);
 struct Lock {
-    void FUN_00aaab30();
+    void NiTArray_RemoveAll();
 };
 struct Target {
     virtual void slot000();
@@ -89992,16 +90030,16 @@ struct FUN_006b2440 {
     unsigned unk014;
     unsigned unk018;
     FUN_006b2440(void* context, Target* target);
-    void FUN_006b21b0();
-    void FUN_006b1f80(bool flag, float duration);
+    void MagicLight_Destructor();
+    void MagicLight_Fade(bool flag, float duration);
     void MagicLight_Update(float value);
 
-    ~FUN_006b2440() { FUN_006b21b0(); }
+    ~FUN_006b2440() { MagicLight_Destructor(); }
     static void* operator new(unsigned size) {
-        return DAT_01090a78.FUN_0086b930(size);
+        return DAT_01090a78.MemoryManager_Allocate(size);
     }
     static void operator delete(void* memory) {
-        DAT_01090a78.FUN_0086ba60(memory);
+        DAT_01090a78.MemoryManager_Deallocate(memory);
     }
 };
 struct Sequence {
@@ -90024,7 +90062,7 @@ struct Sequence {
     unsigned unk040;
     unsigned unk044;
     float time048;
-    void FUN_008aecd0(unsigned priority, bool flag, float weight,
+    void NiControllerSequence_Activate(unsigned priority, bool flag, float weight,
                       float ease, Sequence* partner, bool finalFlag);
 };
 struct MapNode { MapNode* next; const char* key; Sequence* value; };
@@ -90069,7 +90107,7 @@ struct Holder {
 };
 struct GlobalMap { unsigned unk000; };
 extern GlobalMap DAT_01091f04;
-Holder* __cdecl FUN_00424d50(GlobalMap* map, void* key);
+Holder* __cdecl BSFaceGenMorphData_DynamicCast(GlobalMap* map, void* key);
 
 struct Owner {
     unsigned unk000;
@@ -90115,16 +90153,16 @@ void Owner::Actor_AttachCastingArt(Input* input)
     Parsed* parsed = 0;
     Record* record = 0;
     if (input) {
-        record = input->FUN_004060d0(0);
+        record = input->MagicItem_GetAVEffect(0);
         if (record && record->NameLength() > 0)
-            parsed = FUN_006b4240(record);
+            parsed = MagicProjectile_Clone3D_2(record);
     }
 
     Target* target = source080.GetTarget();
     if (!target || !parsed)
         return;
 
-    target->lock09c.FUN_00aaab30();
+    target->lock09c.NiTArray_RemoveAll();
     target->Apply(parsed, true);
 
     if (record->GetExtra() && !DAT_0107a0f2) {
@@ -90135,17 +90173,17 @@ void Owner::Actor_AttachCastingArt(Input* input)
     }
 
     void* holderKey = parsed->key00c;
-    Holder* holder = FUN_00424d50(&DAT_01091f04, holderKey);
+    Holder* holder = BSFaceGenMorphData_DynamicCast(&DAT_01091f04, holderKey);
     Sequence* sequence = holder ? holder->map050.Get(*DAT_0106e7e0) : 0;
     if (sequence) {
         holder->NiControllerManager_DeactivateAll(0.0f);
-        sequence->FUN_008aecd0(0, false, 1.0f, 0.0f, 0, false);
+        sequence->NiControllerSequence_Activate(0, false, 1.0f, 0.0f, 0, false);
         double initialTime = DAT_00db7260;
         holder->flags008 |= 8;
         sequence->time048 = initialTime;
         if (callback084) {
             float duration = (float)(sequence->duration030 * DAT_00dbe5e0);
-            callback084->FUN_006b1f80(true, duration);
+            callback084->MagicLight_Fade(true, duration);
         }
     }
     if (callback084)
@@ -90168,7 +90206,7 @@ struct TaskPort { virtual void Slot000(); virtual void Send(const TaskMessage& m
 struct TaskGroup {
  int unk00,unk04,unk08,unk0C,unk10,unk14,unk18;
  TaskPort port;
- void FUN_00724cd0(); void FUN_00724da0(int wait);
+ void FUN_00724cd0(); void MobileObjectTaskletData_RunToCompletion(int wait);
  void Reserve(unsigned n, TaskMessage& m) { m.operation=0; m.count=n; m.item=0; port.Send(m); }
  void Item(void* item) { TaskMessage m; m.SetItem(item); port.Send(m); }
  void SendMsg(TaskMessage& m) { port.Send(m); }
@@ -90270,9 +90308,9 @@ void TaskDispatcher::AITaskManager_UpdateTasks()
 {
     if (DAT_00f6e363) {
         if (DAT_0107b058) {
-            DAT_0107b108.FUN_00724ba0((void*)1);
-            DAT_0107b108.FUN_00724ba0((void*)3);
-            DAT_0107b108.FUN_00724ba0((void*)5);
+            DAT_0107b108.AITaskThreadManager_AddThread((void*)1);
+            DAT_0107b108.AITaskThreadManager_AddThread((void*)3);
+            DAT_0107b108.AITaskThreadManager_AddThread((void*)5);
         }
         DAT_00f6e363 = 0;
     }
@@ -90316,14 +90354,14 @@ void TaskDispatcher::AITaskManager_UpdateTasks()
                 ((WorkerStarter*)&DAT_0107b108)->FUN_00724c50();
                 ((WorkerSet_724c90*)&DAT_0107b108)->FUN_00724c90();
             } else {
-                if (!DAT_0107b150) primary.FUN_00724da0(0);
-                group78.FUN_00724da0(0);
-                groupf8.FUN_00724da0(0);
+                if (!DAT_0107b150) primary.MobileObjectTaskletData_RunToCompletion(0);
+                group78.MobileObjectTaskletData_RunToCompletion(0);
+                groupf8.MobileObjectTaskletData_RunToCompletion(0);
                 if (DAT_0106cd30 == 1) {
-                    secondary.FUN_00724da0(0);
-                    groupbc.FUN_00724da0(0);
+                    secondary.MobileObjectTaskletData_RunToCompletion(0);
+                    groupbc.MobileObjectTaskletData_RunToCompletion(0);
                 }
-                if (!DAT_0107b074) group138.FUN_00724da0(0);
+                if (!DAT_0107b074) group138.MobileObjectTaskletData_RunToCompletion(0);
             }
         }
     }
@@ -90451,12 +90489,12 @@ namespace f3m_00730160 {
 class Obj_00730160
 {
 public:
-    bool FUN_00730160(unsigned char* p);
+    bool HighProcess_ShouldRunPlayerDetection(unsigned char* p);
 };
 
 // pdb: HighProcess::ShouldRunPlayerDetection | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor
-bool Obj_00730160::FUN_00730160(unsigned char* p)
+bool Obj_00730160::HighProcess_ShouldRunPlayerDetection(unsigned char* p)
 {
     if (p[0xf8] != 0)
     {
@@ -90475,7 +90513,7 @@ namespace f3m_00725480 {
 
 // pdb: AnimationTaskData::HandleCountMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: uiCount
-void __stdcall FUN_00725480(void* unused)
+void __stdcall AnimationTaskData_HandleCountMessage(void* unused)
 {
     EnterCriticalSection(&g_aiLock0);
     EnterCriticalSection(&g_aiLock1);
@@ -90501,7 +90539,7 @@ struct Object_0107b344
 class CallTarget_00429640
 {
 public:
-    void FUN_00429640(int value, int arg2, int arg3);
+    void ModelLoader_ReleaseModel(int value, int arg2, int arg3);
 };
 
 extern CallTarget_00429640* DAT_0106ca70;
@@ -90511,7 +90549,7 @@ void FUN_00727d60()
 {
     if (DAT_0107b344)
     {
-        DAT_0106ca70->FUN_00429640(((Object_0107b344*)DAT_0107b344)->unk08, 1, 1);
+        DAT_0106ca70->ModelLoader_ReleaseModel(((Object_0107b344*)DAT_0107b344)->unk08, 1, 1);
         DAT_0107b344 = 0;
     }
 }
@@ -90526,7 +90564,7 @@ struct Stream {
 
 struct Sub18 {
     int unk00;
-    void FUN_007b7650(Stream* stream);
+    void CombatTimeStamp_SaveGame(Stream* stream);
 };
 
 struct Record {
@@ -90553,7 +90591,7 @@ void Record::FUN_0072b0b0(Stream* stream)
     stream->FUN_006e1830(&b, 1, 0);
     stream->FUN_006e1830(&f08, 4, 0);
     stream->FUN_006e1830(&f0c, 0xc, 0);
-    f18.FUN_007b7650(stream);
+    f18.CombatTimeStamp_SaveGame(stream);
     stream->FUN_006e1830(&f1e, 1, 0);
     stream->FUN_006e1830(&f1c, 1, 0);
     stream->FUN_006e1830(&f1d, 1, 0);
@@ -90566,8 +90604,8 @@ void Record::FUN_0072b0b0(Stream* stream)
 // @f3 0x00731250
 namespace f3m_00731250 {
 namespace f3m_00731250 {
-struct Anim { bool FUN_0045e180(); };
-struct Lookup { int FUN_0040ad00(int a, int b); };
+struct Anim { bool Animation_SpecialIdleDonePlaying(); };
+struct Lookup { int ExtraDataList_GetScriptLocals(int a, int b); };
 struct Hub {
     virtual void vfn_000();
     virtual void vfn_004();
@@ -91165,13 +91203,13 @@ void Owner::FUN_00731250(Hub* hub, Target* target)
     if (target) {
         Sink* sink = target->unk50;
         if (sink)
-            sink->Script_Run(hub, hub->lookup.FUN_0040ad00(0, 1));
+            sink->Script_Run(hub, hub->lookup.ExtraDataList_GetScriptLocals(0, 1));
         if (target->unk4c) {
             Apply(hub, target->unk4c, 2, 1, 0, 1);
             Vfn580(1);
         } else {
             unk110 = 1;
-            if (hub->vfn_1e4() && !hub->vfn_1e4()->FUN_0045e180())
+            if (hub->vfn_1e4() && !hub->vfn_1e4()->Animation_SpecialIdleDonePlaying())
                 Apply(hub, 0, 2, 0, 1, 1);
         }
         if (target->unk54)
@@ -91188,9 +91226,9 @@ namespace f3m_00731a70 {
 namespace Scale731a70 {
 struct Vec3 {float x,y,z;};extern Vec3 DAT_01092a50;extern double DAT_00db88e8;
 struct Data {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;Vec3 position;};
-struct Object {int unk00,unk04;Data* data;Vec3* FUN_00731a70(Vec3*);};
+struct Object {int unk00,unk04;Data* data;Vec3* bhkBoxShape_GetHalfExtents(Vec3*);};
 // pdb: bhkBoxShape::GetHalfExtents | HighProcess.obj | fnv360_0822_retail, call_seq, medium
-Vec3* Object::FUN_00731a70(Vec3* output){const Vec3* input=this&&data?&data->position:&DAT_01092a50;Vec3 scaled;scaled.x=input->x*DAT_00db88e8;scaled.y=input->y*DAT_00db88e8;scaled.z=input->z*DAT_00db88e8;*output=scaled;return output;}
+Vec3* Object::bhkBoxShape_GetHalfExtents(Vec3* output){const Vec3* input=this&&data?&data->position:&DAT_01092a50;Vec3 scaled;scaled.x=input->x*DAT_00db88e8;scaled.y=input->y*DAT_00db88e8;scaled.z=input->z*DAT_00db88e8;*output=scaled;return output;}
 }
 }   // namespace f3m_00731a70
 
@@ -91327,10 +91365,10 @@ Object* Object::FUN_00729a70() {
 // @f3 0x0072f050
 namespace f3m_0072f050 {
 namespace Act72f050 {
-struct Item {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void v1d0(); virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8(); virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual int type();};struct Handle {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual bool act(Item*,int,float,int);};struct Object {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void notify(int); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void v1d0(); virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8(); virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual void v214(); virtual void v218(); virtual void v21c(); virtual void v220(); virtual void v224(); virtual void v228(); virtual void v22c(); virtual void v230(); virtual void v234(); virtual void v238(); virtual void v23c(); virtual void v240(); virtual void v244(); virtual void v248(); virtual void v24c(); virtual void v250(); virtual void v254(); virtual void v258(); virtual void v25c(); virtual void v260(); virtual void v264(); virtual void v268(); virtual void v26c(); virtual void v270(); virtual void v274(); virtual Handle* get(); virtual void v27c(); virtual void clear(int); virtual void v284(); virtual void v288(); virtual void v28c(); virtual void set(Item*);bool FUN_0072f050(Item*,int);};
+struct Item {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void v1d0(); virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8(); virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual int type();};struct Handle {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual bool act(Item*,int,float,int);};struct Object {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void notify(int); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void v1d0(); virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8(); virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual void v214(); virtual void v218(); virtual void v21c(); virtual void v220(); virtual void v224(); virtual void v228(); virtual void v22c(); virtual void v230(); virtual void v234(); virtual void v238(); virtual void v23c(); virtual void v240(); virtual void v244(); virtual void v248(); virtual void v24c(); virtual void v250(); virtual void v254(); virtual void v258(); virtual void v25c(); virtual void v260(); virtual void v264(); virtual void v268(); virtual void v26c(); virtual void v270(); virtual void v274(); virtual Handle* get(); virtual void v27c(); virtual void clear(int); virtual void v284(); virtual void v288(); virtual void v28c(); virtual void set(Item*);bool HighProcess_ProcessSleepOneHour(Item*,int);};
 // pdb: HighProcess::ProcessSleepOneHour | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, afTimeDelta
-bool Object::FUN_0072f050(Item* item,int){Handle* h=get();if(h){set(item);if(h->act(item,0,-1.0f,0)||item->type()==9)notify(1);else clear(0);}return false;}
+bool Object::HighProcess_ProcessSleepOneHour(Item* item,int){Handle* h=get();if(h){set(item);if(h->act(item,0,-1.0f,0)||item->type()==9)notify(1);else clear(0);}return false;}
 }
 
 
@@ -91339,10 +91377,10 @@ bool Object::FUN_0072f050(Item* item,int){Handle* h=get();if(h){set(item);if(h->
 // @f3 0x0072f0e0
 namespace f3m_0072f0e0 {
 namespace Act275 {
-struct Item {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void v1d0(); virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8(); virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual int type();};struct Handle {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual bool act(Item*,int,float,int);};struct Object {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void notify(int); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void v1d0(); virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8(); virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual void v214(); virtual void v218(); virtual void v21c(); virtual void v220(); virtual void v224(); virtual void v228(); virtual void v22c(); virtual void v230(); virtual void v234(); virtual void v238(); virtual void v23c(); virtual void v240(); virtual void v244(); virtual void v248(); virtual void v24c(); virtual void v250(); virtual void v254(); virtual void v258(); virtual void v25c(); virtual void v260(); virtual void v264(); virtual void v268(); virtual void v26c(); virtual void v270(); virtual void v274(); virtual Handle* get(); virtual void v27c(); virtual void clear(int); virtual void v284(); virtual void v288(); virtual void v28c(); virtual void set(Item*);bool FUN_0072f0e0(Item*,int);};
+struct Item {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void v1d0(); virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8(); virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual int type();};struct Handle {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual bool act(Item*,int,float,int);};struct Object {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void notify(int); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void v1d0(); virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8(); virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual void v214(); virtual void v218(); virtual void v21c(); virtual void v220(); virtual void v224(); virtual void v228(); virtual void v22c(); virtual void v230(); virtual void v234(); virtual void v238(); virtual void v23c(); virtual void v240(); virtual void v244(); virtual void v248(); virtual void v24c(); virtual void v250(); virtual void v254(); virtual void v258(); virtual void v25c(); virtual void v260(); virtual void v264(); virtual void v268(); virtual void v26c(); virtual void v270(); virtual void v274(); virtual Handle* get(); virtual void v27c(); virtual void clear(int); virtual void v284(); virtual void v288(); virtual void v28c(); virtual void set(Item*);bool HighProcess_ProcessEatOneHour(Item*,int);};
 // pdb: HighProcess::ProcessEatOneHour | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, afTimeDelta
-bool Object::FUN_0072f0e0(Item* item,int){Handle* h=get();if(!h)return false;{set(item);if(h->act(item,0,-1.0f,0)||item->type()==4)notify(1);else {clear(0);return true;}}return false;}
+bool Object::HighProcess_ProcessEatOneHour(Item* item,int){Handle* h=get();if(!h)return false;{set(item);if(h->act(item,0,-1.0f,0)||item->type()==4)notify(1);else {clear(0);return true;}}return false;}
 }
 
 
@@ -91352,11 +91390,11 @@ bool Object::FUN_0072f0e0(Item* item,int){Handle* h=get();if(!h)return false;{se
 // @f3 0x00724f10
 namespace f3m_00724f10 {
 namespace Update343 {
-struct Manager{int FUN_0076c8e0();};extern Manager* DAT_0107a104;
-struct Actor{virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual bool isActor();virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void v1d0(); virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8(); virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual void v214(); virtual void v218(); virtual void v21c(); virtual bool isA();virtual bool isB();virtual void v228(); virtual void v22c(); virtual void v230(); virtual void v234(); virtual void v238(); virtual void v23c(); virtual void v240(); virtual void v244(); virtual void v248(); virtual void v24c(); virtual void v250(); virtual void v254(); virtual void v258(); virtual void v25c(); virtual void v260(); virtual void v264(); virtual void v268(); virtual void v26c(); virtual void v270(); virtual void v274(); virtual void v278(); virtual void v27c(); virtual void v280(); virtual void v284(); virtual void v288(); virtual void v28c(); virtual void v290(); virtual void v294(); virtual void v298(); virtual void v29c(); virtual void v2a0(); virtual void v2a4(); virtual void v2a8(); virtual void v2ac(); virtual void v2b0(); virtual void v2b4(); virtual void v2b8(); virtual void v2bc(); virtual void v2c0(); virtual void v2c4(); virtual void v2c8(); virtual void v2cc(); virtual void v2d0(); virtual void v2d4(); virtual void v2d8(); virtual void v2dc(); virtual void v2e0(); virtual void v2e4(); virtual void v2e8(); virtual void v2ec(); virtual void v2f0(); virtual void v2f4(); virtual void v2f8(); virtual void v2fc(); virtual void v300(); virtual void v304(); virtual void v308(); virtual void v30c(); virtual void v310(); virtual void v314(); virtual void v318(); virtual void v31c(); virtual void v320(); virtual void v324(); virtual void v328(); virtual void v32c(); virtual void v330(); virtual void v334(); virtual void v338(); virtual void v33c(); virtual void v340(); virtual void v344(); virtual void update(float,int);int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; unsigned char enabled;void FUN_007c7600(float);void FUN_007bbb00(float);};
+struct Manager{int PlayerCharacter_IsSleepingorResting();};extern Manager* DAT_0107a104;
+struct Actor{virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual bool isActor();virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void v1d0(); virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8(); virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual void v214(); virtual void v218(); virtual void v21c(); virtual bool isA();virtual bool isB();virtual void v228(); virtual void v22c(); virtual void v230(); virtual void v234(); virtual void v238(); virtual void v23c(); virtual void v240(); virtual void v244(); virtual void v248(); virtual void v24c(); virtual void v250(); virtual void v254(); virtual void v258(); virtual void v25c(); virtual void v260(); virtual void v264(); virtual void v268(); virtual void v26c(); virtual void v270(); virtual void v274(); virtual void v278(); virtual void v27c(); virtual void v280(); virtual void v284(); virtual void v288(); virtual void v28c(); virtual void v290(); virtual void v294(); virtual void v298(); virtual void v29c(); virtual void v2a0(); virtual void v2a4(); virtual void v2a8(); virtual void v2ac(); virtual void v2b0(); virtual void v2b4(); virtual void v2b8(); virtual void v2bc(); virtual void v2c0(); virtual void v2c4(); virtual void v2c8(); virtual void v2cc(); virtual void v2d0(); virtual void v2d4(); virtual void v2d8(); virtual void v2dc(); virtual void v2e0(); virtual void v2e4(); virtual void v2e8(); virtual void v2ec(); virtual void v2f0(); virtual void v2f4(); virtual void v2f8(); virtual void v2fc(); virtual void v300(); virtual void v304(); virtual void v308(); virtual void v30c(); virtual void v310(); virtual void v314(); virtual void v318(); virtual void v31c(); virtual void v320(); virtual void v324(); virtual void v328(); virtual void v32c(); virtual void v330(); virtual void v334(); virtual void v338(); virtual void v33c(); virtual void v340(); virtual void v344(); virtual void update(float,int);int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; unsigned char enabled;void Projectile_ProcessMovement(float);void Explosion_ProcessMovement(float);};
 // pdb: MovementTaskData::HandleMobMessage | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apMob
-struct Owner{int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int count;void FUN_00724f10(Actor*);};void Owner::FUN_00724f10(Actor* a){if(a&&a->isActor()){if(a->enabled){typedef void (__thiscall *Update)(Actor*,float,int);Update& method=*(Update*)(*(char**)a+0x348);method(a,0.0f,DAT_0107a104->FUN_0076c8e0());}}else if(a->isB())a->FUN_007c7600(0.0f);else if(a->isA())a->FUN_007bbb00(0.0f);++count;}
+struct Owner{int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int count;void MovementTaskData_HandleMobMessage(Actor*);};void Owner::MovementTaskData_HandleMobMessage(Actor* a){if(a&&a->isActor()){if(a->enabled){typedef void (__thiscall *Update)(Actor*,float,int);Update& method=*(Update*)(*(char**)a+0x348);method(a,0.0f,DAT_0107a104->PlayerCharacter_IsSleepingorResting());}}else if(a->isB())a->Projectile_ProcessMovement(0.0f);else if(a->isA())a->Explosion_ProcessMovement(0.0f);++count;}
 }
 
 }   // namespace f3m_00724f10
@@ -91366,10 +91404,10 @@ namespace f3m_00724da0 {
 namespace Events361 {
 struct Event{int type,a,b;Event():type(2),a(0),b(0){}};
 struct Source{virtual void v0();virtual void v4();virtual void v8();virtual bool next(Event*);};
-struct Owner{virtual void v0();virtual void v4();virtual void v8();virtual void vc();virtual void first(int);virtual void second(int);virtual void finish(int);int unk04,unk08,unk0c,unk10,unk14,unk18;Source source;int unk20,unk24,unk28,unk2c;int current,target;void FUN_00724da0(int);};
+struct Owner{virtual void v0();virtual void v4();virtual void v8();virtual void vc();virtual void first(int);virtual void second(int);virtual void finish(int);int unk04,unk08,unk0c,unk10,unk14,unk18;Source source;int unk20,unk24,unk28,unk2c;int current,target;void MobileObjectTaskletData_RunToCompletion(int);};
 // pdb: MobileObjectTaskletData::RunToCompletion | AITaskManager.obj | fnv360_0822_retail, caller, medium
 // pdb params: aiThread
-void Owner::FUN_00724da0(int value){target=value;Event event;while(source.next(&event)){switch(event.type){case 0:current=event.a;first(event.a);break;case 1:second(event.b);break;case 2:finish(value);return;}}}
+void Owner::MobileObjectTaskletData_RunToCompletion(int value){target=value;Event event;while(source.next(&event)){switch(event.type){case 0:current=event.a;first(event.a);break;case 1:second(event.b);break;case 2:finish(value);return;}}}
 }
 
 }   // namespace f3m_00724da0
@@ -91378,7 +91416,7 @@ void Owner::FUN_00724da0(int value){target=value;Event event;while(source.next(&
 namespace f3m_007278d0 {
 struct Stream727 { virtual unsigned char Version();
                       void FUN_006e0750(void* destination, unsigned int size); };
-struct SubAt04 { void FUN_00723a40(struct Stream727* stream); };
+struct SubAt04 { void ActorPackage_LoadGame_2(struct Stream727* stream); };
 class Owner727 { public: char padTo04[0x04];
                       struct SubAt04 subAt04;
                       char padTo1C[0x14];
@@ -91393,7 +91431,7 @@ void Owner727::BaseProcess_LoadGame(struct Stream727* stream) {   // ORIG: 'mov 
         stream->FUN_006e0750(&this->field20, 4);
         stream->FUN_006e0750(&this->field24, 4);
     }                                                  
-    this->subAt04.FUN_00723a40(stream);
+    this->subAt04.ActorPackage_LoadGame_2(stream);
 }
 }   // namespace f3m_007278d0
 
@@ -91418,7 +91456,7 @@ extern int (__stdcall* DAT_00d9b088)(void* handle, long count, long* previous);
 extern void (__stdcall* DAT_00d9b09c)(void* section);
 extern void (__stdcall* DAT_00d9b0a0)(void* section);
 
-void __cdecl FUN_00726090();
+void __cdecl AITaskThread_OnStartup();
 void __cdecl FUN_0092e920();
 
 struct Semaphore
@@ -91432,7 +91470,7 @@ struct Semaphore
 
 struct TaskGroup
 {
-    void FUN_00724da0(int wait);
+    void MobileObjectTaskletData_RunToCompletion(int wait);
 };
 
 struct TaskRing
@@ -91468,19 +91506,19 @@ struct Worker
     bool quit;
     int unk4c;
 
-    int FUN_00726140();
+    int AITaskThread_ThreadProc();
 };
 
 // pdb: AITaskThread::ThreadProc | AITaskManager.obj | fnv360_0822_retail, vtable, medium
-int Worker::FUN_00726140()
+int Worker::AITaskThread_ThreadProc()
 {
-    FUN_00726090();
+    AITaskThread_OnStartup();
     ready.Wait();
     while (!quit)
     {
         TaskGroup* group;
         while ((group = DAT_0107b080.Pop()) != 0)
-            group->FUN_00724da0(unk4c);
+            group->MobileObjectTaskletData_RunToCompletion(unk4c);
         done.Signal();
         ready.Wait();
     }
@@ -91732,7 +91770,7 @@ struct Actor
     virtual void vf221();
     virtual void vf222();
     virtual float vf223();
-    float FUN_006fa060();
+    float Actor_GetEyeLevel_2();
 };
 
 struct Owner
@@ -91766,7 +91804,7 @@ bool Owner::HighProcess_FindSpecialIdletoPlay(Actor* actor, Form* form, Actor* t
     int result = 0;
     if (target)
     {
-        float difference = actor->vf125()->unk08 + actor->FUN_006fa060() - actor->vf223();
+        float difference = actor->vf125()->unk08 + actor->Actor_GetEyeLevel_2() - actor->vf223();
         if (target->vf125()->unk08 > difference || target->vf134())
             result = 1;
     }
@@ -92049,13 +92087,13 @@ namespace f3m_0072b160 {
 namespace f3m_0072b160 {
 struct Stream160 {
     virtual unsigned char GetVersion();
-    bool FUN_006e06d0(void* out);
+    bool BGSLoadGameBuffer_LoadFormID_2(void* out);
     void FUN_006e0750(void* out, unsigned int size);
 };
 struct Point160 { float x, y, z; };
 struct Sub160 {
     int unk00;
-    void FUN_007b76a0(Stream160* stream);
+    void CombatTimeStamp_LoadGame(Stream160* stream);
 };
 struct Data160 {
     unsigned int formID;
@@ -92068,20 +92106,20 @@ struct Data160 {
     unsigned char unk1e;
     unsigned char unk1f;
     int unk20;
-    void FUN_0072b160(Stream160* stream);
+    void DetectionState_LoadGame(Stream160* stream);
 };
 
 // pdb: DetectionState::LoadGame | HighProcess.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apLoadGameBuffer
-void Data160::FUN_0072b160(Stream160* stream)
+void Data160::DetectionState_LoadGame(Stream160* stream)
 {
-    stream->FUN_006e06d0(&formID);
+    stream->BGSLoadGameBuffer_LoadFormID_2(&formID);
     signed char value = 0;
     stream->FUN_006e0750(&value, 1);
     type = value;
     stream->FUN_006e0750(&unk08, 4);
     stream->FUN_006e0750(&point, 0xc);
-    sub.FUN_007b76a0(stream);
+    sub.CombatTimeStamp_LoadGame(stream);
     stream->FUN_006e0750(&unk1e, 1);
     stream->FUN_006e0750(&unk1c, 1);
     stream->FUN_006e0750(&unk1d, 1);
@@ -92099,9 +92137,9 @@ namespace f3m_00732110 {
 struct Ref732; struct Owner732; struct Package732; struct Payload732;
 struct Vec732 { float x,y,z; };
 struct Event732 { unsigned int value; unsigned char enabled; unsigned int state;
-Event732& operator=(const Event732& other) {value=other.value;enabled=other.enabled;state=other.state;return *this;} bool FUN_00bd0160(); void FUN_00bd0510(void (__cdecl*)(unsigned int,unsigned int),unsigned int); };
-void __cdecl FUN_007664d0(unsigned int,unsigned int); void __cdecl FUN_00766430(unsigned int,unsigned int);
-struct AudioManager732; AudioManager732* __cdecl FUN_00bd6800();
+Event732& operator=(const Event732& other) {value=other.value;enabled=other.enabled;state=other.state;return *this;} bool FUN_00bd0160(); void BSSoundHandle_SetCompletionCallback(void (__cdecl*)(unsigned int,unsigned int),unsigned int); };
+void __cdecl MobileObject_SayToCallBack(unsigned int,unsigned int); void __cdecl MobileObject_SoundFileCallBack(unsigned int,unsigned int);
+struct AudioManager732; AudioManager732* __cdecl BSAudioManager_QInstance();
 struct Extra732 { unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c; void ExtraDataList_RemoveSayToInfoExtra(); };
 void __cdecl Script_SetActionFlag(void*,Extra732*,unsigned int);
 struct Item732 { unsigned int unk00,unk04,unk08; unsigned int id; unsigned int GetID() {return id;} };
@@ -92110,10 +92148,10 @@ struct Payload732 {
 String732 name; int arg08; int arg0c; const char* text10; unsigned int unk14; void* arg18; void* arg1c; Item732* item20; unsigned char mode24;
 String732* GetName(){return &name;} int Get08(){return arg08;} int Get0c(){return arg0c;} void* Get18(){return arg18;} void* Get1c(){return arg1c;} const char* Text(){return text10;}
 };
-struct Package732 { unsigned int unk00,unk04,unk08; void* arg0c; void* arg10; void FUN_006c7860(); void FUN_006c6ee0(int); bool FUN_006c65c0(); Payload732* FUN_006c6fc0(); };
+struct Package732 { unsigned int unk00,unk04,unk08; void* arg0c; void* arg10; void DialogueItem_Destructor(); void FUN_006c6ee0(int); bool DialogueItem_FirstResponse(); Payload732* DialogueItem_GetCurrentResponse(); };
 struct Factory732 { Package732* TESTopic_CreateDialogueItem(Ref732*,Ref732*,int,int,int); };
-struct Memory732 { void FUN_0086ba60(void*); }; extern Memory732 DAT_01090a78;
-struct Setting732 { float* FUN_00401eb0(); }; extern Setting732 DAT_00f5e8e0;
+struct Memory732 { void MemoryManager_Deallocate(void*); }; extern Memory732 DAT_01090a78;
+struct Setting732 { float* CombatController_SetActualMoveMode(); }; extern Setting732 DAT_00f5e8e0;
 struct Source732 {
 unsigned int unk00,unk04,unk08,unk0c,unk10,unk14; unsigned int kind18; unsigned int unk1c; unsigned char type20; unsigned char unk21,unk22,unk23; unsigned int unk24,unk28,unk2c,unk30; void* guard34;
 bool FUN_005a3c80();
@@ -92337,8 +92375,8 @@ unsigned int unk0f0;
 unsigned int unk0f4;
 unsigned char flagf8; unsigned char unkf9,unkfa,unkfb;
 void ClearTarget() {target68=0;}
-void FUN_006f4d30(); bool FUN_00708bf0(Ref732*); unsigned char FUN_006f58b0(); bool FUN_006f8d80(); void FUN_00703430(Vec732,int); Ref732* FUN_006f6ee0(); void MobileObject_StopCurrentDialogue();
-Event732 MobileObject_PlaySound(unsigned int,bool,unsigned int,bool); void FUN_004e9050(void*); void FUN_004e9020(void*);
+void FUN_006f4d30(); bool FUN_00708bf0(Ref732*); unsigned char FUN_006f58b0(); bool FUN_006f8d80(); void Actor_RequestRotate(Vec732,int); Ref732* FUN_006f6ee0(); void MobileObject_StopCurrentDialogue();
+Event732 MobileObject_PlaySound(unsigned int,bool,unsigned int,bool); void FUN_004e9050(void*); void TESObjectREFR_SetSayToTopicInfo(void*);
 };
 struct Owner732 {
 virtual void v000();
@@ -93030,7 +93068,7 @@ unsigned int unk43c;
 unsigned int unk440;
 Package732* package444;
 unsigned char unk448; bool flag449; unsigned char unk44a,unk44b;
-void FUN_00732110(Ref732*,Factory732*,int,bool,bool,bool);
+void HighProcess_ProcessGreet(Ref732*,Factory732*,int,bool,bool,bool);
 };
 struct Player732 : Ref732 {
 unsigned int unk0fc;
@@ -93365,11 +93403,11 @@ unsigned int unk61c;
 unsigned int unk620;
 unsigned int unk624;
 bool flag628; unsigned char unk629,unk62a,unk62b;
-void FUN_0076d210();
+void PlayerCharacter_ResetPlayerGreetFlag();
 }; extern Player732* DAT_0107a104;
 // pdb: HighProcess::ProcessGreet | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, apGreetTopic, abForceSub, abStop, abQue, abSayCallBack
-void Owner732::FUN_00732110(Ref732* input,Factory732* factory,int unused,bool mode,bool reuse,bool transition)
+void Owner732::HighProcess_ProcessGreet(Ref732* input,Factory732* factory,int unused,bool mode,bool reuse,bool transition)
 {
     Ref732* actor=input;
     flag398=mode;
@@ -93393,28 +93431,28 @@ void Owner732::FUN_00732110(Ref732* input,Factory732* factory,int unused,bool mo
             actor->MobileObject_StopCurrentDialogue();
             if(!reuse) {
                 package=package360;
-                if(package) {package->FUN_006c7860(); DAT_01090a78.FUN_0086ba60(package);package360=0;package444=0;}
+                if(package) {package->DialogueItem_Destructor(); DAT_01090a78.MemoryManager_Deallocate(package);package360=0;package444=0;}
                 package=factory->TESTopic_CreateDialogueItem(actor,target,0,0,1);
                 package360=package; package444=package;
             } else package=package360;
             if(package360) package360->FUN_006c6ee0(0);
             if(package) {
             if(target && !(static_cast<unsigned char>(target->flags08>>11)&1)) target->process60->v484(actor);
-            package->FUN_006c65c0(); payload=package->FUN_006c6fc0();
+            package->DialogueItem_FirstResponse(); payload=package->DialogueItem_GetCurrentResponse();
             if(!payload) {goto clear_target;}
             bool playText=true;
             if(payload->item20 && actor->active77) {
                 actor->MobileObject_PlaySound(payload->item20->GetID(),false,0x40000102,true);
-                FUN_00bd6800();
-                if(transition) {actor->FUN_004e9050(factory);actor->FUN_004e9020(package->arg0c);event30c.FUN_00bd0510(FUN_007664d0,actor->id0c);flag295=false;}
-                else event30c.FUN_00bd0510(FUN_00766430,actor->id0c);
+                BSAudioManager_QInstance();
+                if(transition) {actor->FUN_004e9050(factory);actor->TESObjectREFR_SetSayToTopicInfo(package->arg0c);event30c.BSSoundHandle_SetCompletionCallback(MobileObject_SayToCallBack,actor->id0c);flag295=false;}
+                else event30c.BSSoundHandle_SetCompletionCallback(MobileObject_SoundFileCallBack,actor->id0c);
                 actor->active77=false;playText=false;Script_SetActionFlag(factory,&actor->extra40,0x40000);actor->FUN_004e9050(0);actor->extra40.ExtraDataList_RemoveSayToInfoExtra();v088(0);
             }
             actor->mode7e=payload->mode24;
             if(playText && actor->active77) {
                 
                 timer308=actor->v284(payload->Text(),&event30c,payload->Get08(),payload->Get0c(),payload->GetName()->FUN_00402240(),payload->Get18(),payload->Get1c(),target,1,0,0,1,apply);
-                if(flag295) {event30c.FUN_00bd0510(FUN_007664d0,actor->id0c);actor->FUN_004e9050(package->arg10);actor->FUN_004e9020(package->arg0c);flag295=false;actor->active78=false;}
+                if(flag295) {event30c.BSSoundHandle_SetCompletionCallback(MobileObject_SayToCallBack,actor->id0c);actor->FUN_004e9050(package->arg10);actor->TESObjectREFR_SetSayToTopicInfo(package->arg0c);flag295=false;actor->active78=false;}
             }
             if(apply) v044(actor,0,2,1,0,1);
             if(timer308<=0.0f) completed=true;
@@ -93424,7 +93462,7 @@ void Owner732::FUN_00732110(Ref732* input,Factory732* factory,int unused,bool mo
             v620(target);
             if(!actor->v214() && target && actor->FUN_00708bf0(target)) v67c(1);
             timer308-=DAT_01090bac;
-            if(target) duration328=*DAT_00f5e8e0.FUN_00401eb0();
+            if(target) duration328=*DAT_00f5e8e0.CombatController_SetActualMoveMode();
             goto completion_test;
             } else {
                 if(transition) {Script_SetActionFlag(factory,&actor->extra40,0x40000);actor->FUN_004e9050(0);actor->extra40.ExtraDataList_RemoveSayToInfoExtra();v088(0);}
@@ -93433,19 +93471,19 @@ void Owner732::FUN_00732110(Ref732* input,Factory732* factory,int unused,bool mo
         } else {
             package=factory->TESTopic_CreateDialogueItem(actor,target,0,0,1);
             Package732* old=package360;
-            if(old) {old->FUN_006c7860();DAT_01090a78.FUN_0086ba60(old);package444=0;package360=0;}
+            if(old) {old->DialogueItem_Destructor();DAT_01090a78.MemoryManager_Deallocate(old);package444=0;package360=0;}
             package360=package;package444=package;target368=target;
             if(package) {
                 if(target && !(static_cast<unsigned char>(target->flags08>>11)&1)) target->process60->v484(actor);
-                package->FUN_006c65c0();payload=package->FUN_006c6fc0();
+                package->DialogueItem_FirstResponse();payload=package->DialogueItem_GetCurrentResponse();
                 if(payload) {
                     bool playText=true;
                     if(payload->item20 && actor->active77) {
                         if(actor->v1e4() && payload->arg18) v044(actor,payload->arg18,3,0,1,1);
                         if(target && target!=actor && (target->v0fc()||target->v100()) && payload->arg1c) target->process60->v044(target,payload->arg1c,3,0,1,1);
                         event30c=actor->MobileObject_PlaySound(payload->item20->GetID(),false,0x40000102,true);
-                        if(transition) {actor->FUN_004e9050(factory);actor->FUN_004e9020(package->arg0c);event30c.FUN_00bd0510(FUN_007664d0,actor->id0c);flag295=false;}
-                        else event30c.FUN_00bd0510(FUN_00766430,actor->id0c);
+                        if(transition) {actor->FUN_004e9050(factory);actor->TESObjectREFR_SetSayToTopicInfo(package->arg0c);event30c.BSSoundHandle_SetCompletionCallback(MobileObject_SayToCallBack,actor->id0c);flag295=false;}
+                        else event30c.BSSoundHandle_SetCompletionCallback(MobileObject_SoundFileCallBack,actor->id0c);
                         actor->active77=false;playText=false;
                     }
                     if(flag398 && !flagged) v290(actor);
@@ -93453,7 +93491,7 @@ void Owner732::FUN_00732110(Ref732* input,Factory732* factory,int unused,bool mo
                         actor->mode7e=payload->mode24;
                         
                         timer308=actor->v284(payload->Text(),&event30c,payload->Get08(),payload->Get0c(),payload->GetName()->FUN_00402240(),payload->Get18(),payload->Get1c(),target,1,0,1,1,apply);flag324=true;
-                        if(flag295 && !flag3c8) {event30c.FUN_00bd0510(FUN_007664d0,actor->id0c);actor->FUN_004e9050(factory);actor->FUN_004e9020(package->arg0c);flag295=false;actor->active78=false;}
+                        if(flag295 && !flag3c8) {event30c.BSSoundHandle_SetCompletionCallback(MobileObject_SayToCallBack,actor->id0c);actor->FUN_004e9050(factory);actor->TESObjectREFR_SetSayToTopicInfo(package->arg0c);flag295=false;actor->active78=false;}
                     }
                     if(package360 && !flag3c8) package360->FUN_006c6ee0(0);
                 }
@@ -93475,20 +93513,20 @@ void Owner732::FUN_00732110(Ref732* input,Factory732* factory,int unused,bool mo
             if(!flagged && source) {unsigned int kind=source->kind18;if(DAT_00f6ee80[kind][v27c()]==1) actor->FUN_006f4d30();}
             if((v680() || (mode && actor->FUN_00708bf0(0) && !flagged && !actor->v214() && !(actor->FUN_006f58b0()&0x30) && !actor->FUN_006f8d80() && (!source || (source->type20!=6 && source->type20!=2 && source->type20!=1 && source->type20!=7 && source->type20!=13 && source->type20!=8 && source->type20!=16 && source->type20!=3 && source->type20!=12)))) && actor->FUN_00708bf0(0)) {
                 v620(target);
-                actor->FUN_00703430(*target->v1f4(),0);
+                actor->Actor_RequestRotate(*target->v1f4(),0);
             }
         }
     }
 completion_test:
         if(completed && !flag3c8 && !event30c.FUN_00bd0160()) {
             package=package360;
-            if(package) { package->FUN_006c7860(); DAT_01090a78.FUN_0086ba60(package); }
+            if(package) { package->DialogueItem_Destructor(); DAT_01090a78.MemoryManager_Deallocate(package); }
             package360=0; target368=0; v490(0); flag398=false; flag324=false;
             source=v278();
             if(source && source->type20==15 && owner40==DAT_0107a104 && source->FUN_005a3c80()) {
                 v284(actor,3);
             }
-            DAT_0107a104->FUN_0076d210();
+            DAT_0107a104->PlayerCharacter_ResetPlayerGreetFlag();
                 Ref732* other=actor->FUN_006f6ee0();
                 if(other && other->v100()) {Owner732* process=other->process60;if(process && other!=DAT_0107a104) {process->v484(0);other->process60->v63c(1);}}
                 v63c(1);
@@ -93587,7 +93625,7 @@ public:
     unsigned char flagsA0;
 
 };
-class AlchemyItem { public: virtual ~AlchemyItem(); bool FUN_0047cb20(); };
+class AlchemyItem { public: virtual ~AlchemyItem(); bool AlchemyItem_IsFood(); };
 namespace f3m_00722ae0_current {
 class Actor;
 struct EffectSetting {
@@ -93642,7 +93680,7 @@ struct EffectSetting {
 
 };
 
-struct EffectItem { unsigned int unk00,unk04,unk08,unk0C,unk10; EffectSetting* setting14; bool FUN_004023b0(); };
+struct EffectItem { unsigned int unk00,unk04,unk08,unk0C,unk10; EffectSetting* setting14; bool EffectItem_IsHostile(); };
 
 struct CastEvent { unsigned int unk00,unk04; MagicItem* item08; EffectItem* effect0C; unsigned int unk10,unk14,flags18,unk1C,unk20,unk24,unk28; int kind2C; };
 
@@ -93658,7 +93696,7 @@ public:
 
     virtual void* Resolve08(void*);
 
-    void FUN_00722ae0(CastEvent*);
+    void Actor_EffectAdded(CastEvent*);
 
 };
 
@@ -94484,7 +94522,7 @@ public:
 
 };
 
-class Actor : public CasterActorBase, public MagicCaster { public: void FUN_006ff9e0(bool,bool); };
+class Actor : public CasterActorBase, public MagicCaster { public: void Actor_TriggerPain(bool,bool); };
 __forceinline Actor& MagicCaster::ActorOwner() { return static_cast<Actor&>(*this); }
 
 
@@ -94492,7 +94530,7 @@ namespace caster_event_fast_b {
 
 void* __cdecl FUN_00887da0(EffectSetting*);
 
-struct ProcessLists { bool FUN_00791300(Actor*,void*); };
+struct ProcessLists { bool ProcessLists_FlareHitEffect(Actor*,void*); };
 
 extern ProcessLists DAT_0107c0a0;
 
@@ -94500,7 +94538,7 @@ extern ProcessLists DAT_0107c0a0;
 
 // pdb: Actor::EffectAdded | Actor_Magic.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apEffect
-void MagicCaster::FUN_00722ae0(CastEvent* ev) {
+void MagicCaster::Actor_EffectAdded(CastEvent* ev) {
     CastEvent* event = *(CastEvent* volatile*)&ev;
     if(!event || !*(CasterProcess**)((char*)this-0x2c)) return;
     EffectSetting* setting=event->effect0C->setting14;
@@ -94508,7 +94546,7 @@ void MagicCaster::FUN_00722ae0(CastEvent* ev) {
     if(effect && !(*(CasterProcess**)((char*)this-0x2c))->Contains5C0(Resolve08(effect))) (*(CasterProcess**)((char*)this-0x2c))->Reset5C4();
     setting=event->effect0C->setting14;
     effect=caster_event_fast_b::FUN_00887da0(setting);
-    if(effect && (*(CasterProcess**)((char*)this-0x2c))->Contains5C0(Resolve08(effect)) && caster_event_fast_b::DAT_0107c0a0.FUN_00791300((Actor*)((char*)this-0x8c),effect)) event->flags18|=6;
+    if(effect && (*(CasterProcess**)((char*)this-0x2c))->Contains5C0(Resolve08(effect)) && caster_event_fast_b::DAT_0107c0a0.ProcessLists_FlareHitEffect((Actor*)((char*)this-0x8c),effect)) event->flags18|=6;
     bool blocked=false;
     MagicItem* item=event->item08;
     IngredientItem* ingredient=dynamic_cast<IngredientItem*>(item);
@@ -94516,20 +94554,21 @@ void MagicCaster::FUN_00722ae0(CastEvent* ev) {
     else {
         MagicItem* item2=event->item08;
         AlchemyItem* alchemy=dynamic_cast<AlchemyItem*>(item2);
-        if(alchemy) blocked=alchemy->FUN_0047cb20();
+        if(alchemy) blocked=alchemy->AlchemyItem_IsFood();
     }
-    if(event->effect0C->FUN_004023b0() && event->kind2C!=4 && !(event->effect0C->setting14->flags5B&1) && !blocked) ((Actor*)((char*)this-0x8c))->FUN_006ff9e0(true,true);
+    if(event->effect0C->EffectItem_IsHostile() && event->kind2C!=4 && !(event->effect0C->setting14->flags5B&1) && !blocked) ((Actor*)((char*)this-0x8c))->Actor_TriggerPain(true,true);
 }
 
 }
 
 // @f3 0x00737320
+// name: medium confidence, the symbol link and a separate reading agree
 extern __declspec(thread) void* DAT_0117c248;
 extern __declspec(thread) void* DAT_0117c24c;
 namespace f3m_00737320 {
 struct Inner { unsigned int unk000; unsigned int unk004; unsigned int unk008; unsigned int unk00c; unsigned int unk010; void* f14; };
 struct Param;
-struct Mem40 { unsigned int unk000; unsigned int unk004; unsigned int unk008; unsigned int unk00c; unsigned int unk010; unsigned int unk014; unsigned int unk018; void FUN_00411950(Param* p); };
+struct Mem40 { unsigned int unk000; unsigned int unk004; unsigned int unk008; unsigned int unk00c; unsigned int unk010; unsigned int unk014; unsigned int unk018; void ExtraDataList_SetRagDollData(Param* p); };
 struct Param {
     virtual void v000();
     virtual void v001();
@@ -94652,10 +94691,10 @@ struct Param {
 };
 struct Obj74;
 struct ObjE4 { unsigned int unk000; unsigned int unk004; unsigned int unk008; unsigned int unk00c; unsigned int unk010; unsigned int unk014; unsigned int unk018; unsigned int unk01c; unsigned int unk020; unsigned int unk024; unsigned int unk028; unsigned int unk02c; unsigned int unk030; unsigned int unk034; unsigned int unk038; unsigned int unk03c; unsigned int unk040; unsigned int unk044; unsigned int unk048; unsigned int unk04c; unsigned int unk050; unsigned int unk054; unsigned int unk058; unsigned int unk05c; unsigned int unk060; unsigned int unk064; unsigned int unk068; unsigned int unk06c; unsigned int unk070; Obj74* o74; };
-struct R { unsigned int unk000; unsigned int unk004; unsigned int unk008; unsigned int unk00c; unsigned int unk010; unsigned int unk014; unsigned int unk018; unsigned int unk01c; unsigned int unk020; unsigned int unk024; unsigned int unk028; unsigned int unk02c; unsigned int unk030; unsigned int unk034; unsigned int unk038; unsigned int unk03c; unsigned int unk040; unsigned int unk044; unsigned int unk048; unsigned int unk04c; unsigned int unk050; unsigned int unk054; unsigned int unk058; unsigned int unk05c; unsigned int unk060; unsigned int unk064; unsigned int unk068; unsigned int unk06c; unsigned int unk070; unsigned int unk074; unsigned int unk078; unsigned int unk07c; unsigned int unk080; unsigned int unk084; unsigned int unk088; unsigned int unk08c; unsigned int unk090; unsigned int unk094; unsigned int unk098; unsigned int unk09c; unsigned int unk0a0; unsigned int unk0a4; unsigned int unk0a8; unsigned int unk0ac; unsigned int unk0b0; unsigned int unk0b4; unsigned int unk0b8; unsigned int unk0bc; unsigned int unk0c0; unsigned int unk0c4; unsigned int unk0c8; unsigned int unk0cc; unsigned int unk0d0; unsigned int unk0d4; unsigned int unk0d8; unsigned int unk0dc; unsigned int unk0e0; ObjE4* e4; void FUN_00462020(Param* p, float v, float limit); };
-float __cdecl FUN_0045c3c0(ObjE4* e);
-struct Obj74 { int FUN_0054bef0(); };
-struct DATObj { float FUN_006e2a90(); float FUN_006e28a0(); };
+struct R { unsigned int unk000; unsigned int unk004; unsigned int unk008; unsigned int unk00c; unsigned int unk010; unsigned int unk014; unsigned int unk018; unsigned int unk01c; unsigned int unk020; unsigned int unk024; unsigned int unk028; unsigned int unk02c; unsigned int unk030; unsigned int unk034; unsigned int unk038; unsigned int unk03c; unsigned int unk040; unsigned int unk044; unsigned int unk048; unsigned int unk04c; unsigned int unk050; unsigned int unk054; unsigned int unk058; unsigned int unk05c; unsigned int unk060; unsigned int unk064; unsigned int unk068; unsigned int unk06c; unsigned int unk070; unsigned int unk074; unsigned int unk078; unsigned int unk07c; unsigned int unk080; unsigned int unk084; unsigned int unk088; unsigned int unk08c; unsigned int unk090; unsigned int unk094; unsigned int unk098; unsigned int unk09c; unsigned int unk0a0; unsigned int unk0a4; unsigned int unk0a8; unsigned int unk0ac; unsigned int unk0b0; unsigned int unk0b4; unsigned int unk0b8; unsigned int unk0bc; unsigned int unk0c0; unsigned int unk0c4; unsigned int unk0c8; unsigned int unk0cc; unsigned int unk0d0; unsigned int unk0d4; unsigned int unk0d8; unsigned int unk0dc; unsigned int unk0e0; ObjE4* e4; void Animation_Update(Param* p, float v, float limit); };
+float __cdecl Animation_GetDuration(ObjE4* e);
+struct Obj74 { int TESAnimGroup_GetType_2(); };
+struct DATObj { float Calendar_GetHour(); float Calendar_GetTimeScale(); };
 extern DATObj DAT_01079f68;
 extern "C" bool __cdecl bhkWorld_IsActive(void* a, int b, int c);
 extern const double FUN_00dee870;
@@ -94774,7 +94813,7 @@ struct ThisCls {
     virtual R* v1b4();
     unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1c;
     float f20;
-    void FUN_00737320(Param* p);
+    void HighProcess_FinishDying(Param* p);
 };
 __forceinline void* Param::GetNode() {
     if (this == DAT_0117c24c) return DAT_0117c248;
@@ -94785,27 +94824,27 @@ __forceinline void* Param::GetNode() {
 }
 // pdb: HighProcess::FinishDying | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor
-void ThisCls::FUN_00737320(Param* p) {
+void ThisCls::HighProcess_FinishDying(Param* p) {
     bool b = bhkWorld_IsActive(p->GetNode(), 1, 0);
     if (b) {
         float cur = f20;
-        float now = DAT_01079f68.FUN_006e2a90();
+        float now = DAT_01079f68.Calendar_GetHour();
         float diff;
         if (now < cur) diff = cur + FUN_00dd28c0 - now;
         else diff = now - cur;
-        b = diff < DAT_01079f68.FUN_006e28a0() * FUN_00dee870;
+        b = diff < DAT_01079f68.Calendar_GetTimeScale() * FUN_00dee870;
     }
     if (v1b4()) {
         R* r = v1b4();
         ObjE4* e = r->e4;
-        if (e && e->o74->FUN_0054bef0() == 0xa5)
-            r->FUN_00462020(p, FUN_0045c3c0(e), FUN_00db38b8);
+        if (e && e->o74->TESAnimGroup_GetType_2() == 0xa5)
+            r->Animation_Update(p, Animation_GetDuration(e), FUN_00db38b8);
     }
     if (!b) {
         p->Actor_DoDeathStuff();
         p->v1c0();
         p->v0d4(1);
-        p->m40.FUN_00411950(p);
+        p->m40.ExtraDataList_SetRagDollData(p);
     }
 }
 
@@ -94985,11 +95024,11 @@ struct Entry {
     Source* source;
     Source* GetSource() { return source; }
     Extra* FUN_0047d1d0();
-    void FUN_0047d230();
+    void ItemChange_RemovePoison();
 };
 
 struct PackageId {
-    unsigned int FUN_0054bef0();
+    unsigned int TESAnimGroup_GetType_2();
 };
 struct Package {
     int unk00;
@@ -95175,7 +95214,7 @@ public:
     virtual void Attach(ComponentData* component);
     virtual void Slot044();
     virtual void SetTarget(ComponentData* target);
-    void FUN_006aff40(void* source);
+    void MagicCaster_ReleaseCast(void* source);
 };
 
 class Owner {
@@ -95280,7 +95319,7 @@ bool Owner::FUN_00721ed0(Entry* entry, Target* target, Actor* actor, bool* flag)
             if (GetProcess()) {
                 if (GetProcess()->GetPackage()) {
                     if (GetProcess()->GetPackage()->id) {
-                        if (GetProcess()->GetPackage()->id->FUN_0054bef0() == (unsigned int)required)
+                        if (GetProcess()->GetPackage()->id->TESAnimGroup_GetType_2() == (unsigned int)required)
                             matches = true;
                     }
                 }
@@ -95290,21 +95329,21 @@ bool Owner::FUN_00721ed0(Entry* entry, Target* target, Actor* actor, bool* flag)
         if (matches) {
             attachment.Attach(baseComponent);
             attachment.SetTarget(target ? &target->component : 0);
-            attachment.FUN_006aff40(savedBase);
+            attachment.MagicCaster_ReleaseCast(savedBase);
         }
     }
     if (resolved) {
         attachment.Attach(&resolved->component);
         attachment.SetTarget(target ? &target->component : 0);
-        attachment.FUN_006aff40(source);
+        attachment.MagicCaster_ReleaseCast(source);
     }
     if (extra) {
         attachment.Attach(&extra->component);
         attachment.SetTarget(target ? &target->component : 0);
-        attachment.FUN_006aff40(source);
+        attachment.MagicCaster_ReleaseCast(source);
         item = *(Entry* volatile*)&entry;
         if (item)
-            item->FUN_0047d230();
+            item->ItemChange_RemovePoison();
     }
     return true;
 }
@@ -95400,7 +95439,7 @@ struct NiAVObjectArray {
 };
 
 struct ShapeCollection {
-    int FUN_00aae090();
+    int BSPortal_AnyRoomsVisible();
 };
 
 struct CountHolder {
@@ -95594,7 +95633,7 @@ public:
     virtual void Slot1ec();
     virtual void Slot1f0();
     virtual const NiPoint3* GetPos() const;
-    float FUN_004e6d80();
+    float TESObjectREFR_GetScale();
 };
 
 class BoneLODController {
@@ -95615,7 +95654,7 @@ public:
     int unk34;
     int m_iField38;
     int GetField38() const { return m_iField38; }
-    void FUN_00aaf610(int iLOD);
+    void NiBSBoneLODController_SetBoneLOD(int iLOD);
 };
 
 extern Actor* DAT_0107a104;
@@ -96333,7 +96372,7 @@ public:
 void HighProcess::HighProcess_EvaluateBoneLod(Actor* pkActor)
 {
     NiPoint3 kDelta = *pkActor->GetPos() - GetSceneGraph()->GetAt(0)->GetTranslate();
-    NiPoint3 kScaled = kDelta / pkActor->FUN_004e6d80();
+    NiPoint3 kScaled = kDelta / pkActor->TESObjectREFR_GetScale();
     int iLOD = (int)(12.0 * fabs(kScaled.Length()) * GetSceneGraph()->GetCamera()->GetField110() /
                      (DAT_00f5e38c * DAT_01067b00));
     if (iLOD >= m_pBoneLODController->GetField38())
@@ -96347,13 +96386,13 @@ void HighProcess::HighProcess_EvaluateBoneLod(Actor* pkActor)
         if (pkParent && NiIsExactKindOf(&DAT_0116d12c, pkParent))
             bSingle = static_cast<TypedNodeA*>(pkParent)->GetOwner()->GetHolder()->m_iCount == 1;
         else if (pkParent && NiIsExactKindOf(&DAT_0116d9a8, pkParent))
-            bSingle = static_cast<TypedNodeB*>(pkParent)->GetShapes()->FUN_00aae090() == 1;
+            bSingle = static_cast<TypedNodeB*>(pkParent)->GetShapes()->BSPortal_AnyRoomsVisible() == 1;
         if (!bSingle && !m_bSpellState)
             iLOD = -1;
     }
     if (iLOD != m_iAnimationGroup)
     {
-        m_pBoneLODController->FUN_00aaf610(iLOD);
+        m_pBoneLODController->NiBSBoneLODController_SetBoneLOD(iLOD);
         NiAVObject* pkFirst = Get778();
         NiAVObject* pkSecond = Get780();
         NiAVObject* pkThird = Get788();
@@ -96694,8 +96733,8 @@ struct MagicTarget
     int unk04;
     int unk08;
     int unk0c;
-    void FUN_006b76e0(MagicItem* item, int a, int b);
-    void FUN_006b8190(float f);
+    void MagicTarget_Dispel_5(MagicItem* item, int a, int b);
+    void MagicTarget_UpdateTarget(float f);
 };
 
 struct ActorValueOwner
@@ -96712,7 +96751,7 @@ struct Actor : MobileObject, MagicCaster, MagicTarget, ActorValueOwner
 
 struct PlayerCharacter : Actor
 {
-    void FUN_0076df50();
+    void PlayerCharacter_ReportRadiationChange();
 };
 
 extern PlayerCharacter* DAT_0107a104;
@@ -96722,7 +96761,7 @@ extern Setting DAT_00f655c4;
 extern Setting DAT_00f655d0;
 
 Stage* __cdecl FUN_0050c4b0(float f);
-bool __cdecl FUN_0061b850(const char* text, int a, const char* icon, const char* sound, float time);
+bool __cdecl Interface_ShowMessage(const char* text, int a, const char* icon, const char* sound, float time);
 }
 
 // pdb: Actor::CheckRadiationLevelChange | Actor_Magic.obj | fnv360_0822_retail, caller_sim, low
@@ -96738,19 +96777,19 @@ void FUN_00722d80(N722d80::ActorValueOwner* owner, int actorValue, float oldValu
     using N722d80::DAT_00f655c4;
     using N722d80::DAT_00f655d0;
     using N722d80::FUN_0050c4b0;
-    using N722d80::FUN_0061b850;
+    using N722d80::Interface_ShowMessage;
     Actor* actor = static_cast<Actor*>(owner);
     if (!actor || !actor->IsPlayerRef())
         return;
     float value = actor->GetCurrentActorValue(actorValue);
     if (actor->IsPlayerRef() && delta != 0.0)
-        DAT_0107a104->FUN_0076df50();
+        DAT_0107a104->PlayerCharacter_ReportRadiationChange();
     Stage* oldStage = FUN_0050c4b0(oldValue);
     Stage* newStage = FUN_0050c4b0(value);
     if (oldStage != newStage)
     {
         if (oldStage)
-            actor->FUN_006b76e0(static_cast<MagicItem*>(oldStage->GetSpell()), 0, 0);
+            actor->MagicTarget_Dispel_5(static_cast<MagicItem*>(oldStage->GetSpell()), 0, 0);
         if (newStage)
             actor->CastSpell(newStage->GetSpell(), false);
         if (actor == DAT_0107a104)
@@ -96759,24 +96798,24 @@ void FUN_00722d80(N722d80::ActorValueOwner* owner, int actorValue, float oldValu
             if (delta > 0.0)
             {
                 sprintf(buffer, DAT_00f655ac.GetString());
-                FUN_0061b850(buffer, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_in_pain.dds", 0, 2.0f);
+                Interface_ShowMessage(buffer, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_in_pain.dds", 0, 2.0f);
             }
             else
             {
                 sprintf(buffer, DAT_00f655b8.GetString());
-                FUN_0061b850(buffer, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_very_happy.dds", 0, 2.0f);
+                Interface_ShowMessage(buffer, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_very_happy.dds", 0, 2.0f);
             }
             if (newStage)
             {
                 sprintf(buffer, "%s %s", DAT_00f655c4.GetString(), newStage->GetSpell()->GetFullName());
-                FUN_0061b850(buffer, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_in_pain.dds", 0, 2.0f);
+                Interface_ShowMessage(buffer, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_in_pain.dds", 0, 2.0f);
             }
             else
             {
                 sprintf(buffer, DAT_00f655d0.GetString());
-                FUN_0061b850(buffer, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_very_happy.dds", 0, 2.0f);
+                Interface_ShowMessage(buffer, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_very_happy.dds", 0, 2.0f);
             }
-            actor->FUN_006b8190(0.0f);
+            actor->MagicTarget_UpdateTarget(0.0f);
         }
     }
 }
@@ -97149,7 +97188,7 @@ struct TESActorBaseData {
 struct TESCreature : TESForm, TESActorBaseData {
 };
 
-void __cdecl FUN_00570580(NiAVObject* obj);
+void __cdecl TESHavokUtilities_RemoveHavokFromSceneGraph(NiAVObject* obj);
 
 struct Creature {
     virtual void va00();
@@ -97295,17 +97334,17 @@ void Creature::Creature_CheckMissingLimbs()
         if (pCreature->GetNoLeftArm())
         {
             NiAVObject* pObject = pPalette->FindAVObject(*GetLeftArmName());
-            FUN_00570580(pObject);
+            TESHavokUtilities_RemoveHavokFromSceneGraph(pObject);
         }
         if (pCreature->GetNoRightArm())
         {
             NiAVObject* pObject = pPalette->FindAVObject(*GetRightArmName());
-            FUN_00570580(pObject);
+            TESHavokUtilities_RemoveHavokFromSceneGraph(pObject);
         }
         if (pCreature->GetNoHead())
         {
             NiAVObject* pObject = pPalette->FindAVObject(*GetHeadName());
-            FUN_00570580(pObject);
+            TESHavokUtilities_RemoveHavokFromSceneGraph(pObject);
         }
     }
 }
@@ -97313,8 +97352,8 @@ void Creature::Creature_CheckMissingLimbs()
 }
 
 // @f3 0x007337d0
-// Proposed name (inferred, low confidence): HighProcess::ProcessFollow
-// FUN_007337d0: follow-package update of the high process (twin: FNV 0x008e0f80).
+// name: inferred, medium confidence (two separate readings agree): HighProcess::ProcessFollow
+// HighProcess_ProcessFollow: follow-package update of the high process (twin: FNV 0x008e0f80).
 // Stand-in declarations are inherited from the earlier draft; the body is a fresh port.
 
 #include <float.h>
@@ -97347,7 +97386,7 @@ struct Vec3 {
 // Only the opaque unk60 inline subobjects retain sparse field views.
 struct p { bool TESObjectCELL_IsActorCellOwner(unk60*); };
 struct ExtraList {
-    void* FUN_0040bd70();
+    void* ExtraDataList_GetReferencePointer();
     unk38* FUN_0040e760();
 };
 struct handle {
@@ -97370,10 +97409,10 @@ struct y {
     unsigned& Flags() { return flags1c; }
     unsigned char& LowFlags() { return *reinterpret_cast<unsigned char*>(&flags1c); }
 };
-struct Package { int FUN_005acce0(); };
+struct Package { int PackageLocation_GetLocType(); };
 struct PackageData { int FUN_005ad6b0(); };
 struct IntSetting { int* FUN_004241e0(); };
-struct FloatSetting { float* FUN_00401eb0(); };
+struct FloatSetting { float* CombatController_SetActualMoveMode(); };
 inline float Sqrt7337(float value) { return (float)sqrt(value); }
 // 0x00432bd0 is the vector length helper: an inline header function that the original emitted out of line.
 // Its real body is given here (it compiles to the same instructions as the image's copy) because the compiler
@@ -97390,9 +97429,9 @@ extern const float DAT_00dc27f8 = 10000.0f;
 float FUN_00401e20(float, float); // implementation at 00401e20
 float FUN_0090d870(float, float); // implementation at 0090d870
 float FUN_00581bf0(unk60*, unk60*);
-float FUN_005819e0(float);
+float AiFormulas_GetFollowRadiusStop(float);
 float FUN_00581a50(float);
-float FUN_00581a60(float);
+float AiFormulas_GetFollowRadiusStartMoving(float);
 inline float Abs7337(float value) { return (float)fabs(value); }
 class Context {
 public:
@@ -97535,12 +97574,12 @@ public:
     Package*& CurrentPackage() { return currentPackage2c; }
     PackageData*& Data() { return data30; }
     unk60*& ContextTarget() { return contextTargetc0; }
-    bool FUN_005a49a0();
+    bool TESPackage_GetIsCreated();
     void FUN_005a4a30(unk60*, int);
-    float FUN_005a6550(unk60*, int);
+    float TESPackage_GetPackageRadiusActorToRefTarget(unk60*, int);
     float FUN_0072b090();
 };
-struct AssociatedExtra { void* FUN_00919ef0(); };
+struct AssociatedExtra { void* hkpCharacterContext_getState(); };
 class unk60 {
 public:
     virtual void v000();
@@ -97940,33 +97979,33 @@ public:
     bool FUN_00770860(unk60*);
     void FUN_006f9af0(unk60*);
     void Actor_EndInterruptPackage(int);
-    void FUN_00709630(int, int);
-    bool FUN_006f49e0();
-    bool FUN_006f59a0();
-    bool FUN_006f4ab0();
+    void Actor_EvaluatePackage(int, int);
+    bool Actor_DoesSwim();
+    bool Actor_IsAllowedToSwim();
+    bool Actor_SwimsOnly();
     int FUN_007650b0();
     bool FUN_006f7f80(int);
     void* FUN_004e8880();
-    void FUN_0070a070(Vec3*, float, p*, void*, bool, bool);
-    bool FUN_00705930(int, unk60*, int, int, int);
+    void Actor_MoveActorAndFollowers_2(Vec3*, float, p*, void*, bool, bool);
+    bool Actor_LineOfSight(int, unk60*, int, int, int);
     unsigned FUN_006f58b0();
-    bool FUN_006f8d90();
+    bool Actor_IsWaitingOnPath();
     bool FUN_006f8d70();
-    void FUN_004e7e60(Vec3*, float);
-    float FUN_006f5de0();
+    void TESObjectREFR_GetDeltaForAngle(Vec3*, float);
+    float Actor_GetHeight();
     float TESObjectREFR_GetRelevantWaterHeight();
-    unk60* FUN_00764ea0();
-    bool FUN_006f49f0();
+    unk60* MobileObject_GetCharController();
+    bool Actor_DoesFly();
     bool FUN_006f8da0();
     void FUN_006f8cf0();
     void FUN_006f8bf0(struct Cell*,const Vec3*,void*,float,bool);
-    void FUN_006f8ba0(struct Cell*,const Vec3*,p*,void*,float,bool);
+    void Actor_BuildRequest(struct Cell*,const Vec3*,p*,void*,float,bool);
     bool Actor_SetPathfindingGoal(Vec3*,p*,void*,float,bool);
     void FUN_00702d60(struct Cell*);
     unsigned FUN_006fb0f0(unsigned,float,float);
     void FUN_006f8ca0(unsigned);
-    void FUN_00704d80(float*,float,float);
-    void FUN_006f5b90(float); void FUN_006f5b60(float);
+    void Actor_AdjustSpeedForFollowing(float*,float,float);
+    void Actor_SetRunSpeed(float); void Actor_SetWalkSpeed(float);
     bool Actor_IsContinuingPackageforPC(); void FUN_006f4d30();
     Item*& item60() { return itemAt60; }
     unk60*& target68() { return targetAt68; }
@@ -98432,7 +98471,7 @@ public:
     unk60*& Target() { return target40; }
     Vec3& DesiredPosition() { return desiredPositionfc; }
     float& accumulatorD8() { return accumulatord8; }
-    void FUN_007337d0(unk60*, bool, int, bool);
+    void HighProcess_ProcessFollow(unk60*, bool, int, bool);
 };
 struct unk90 {
     unsigned unk00; // +0x00
@@ -98787,7 +98826,7 @@ struct PathRecord : Vec3 {
 struct unk38 {
     bool FUN_00421500(unsigned,Vec3,unsigned);
     PathRecord* FUN_004c0140();
-    void FUN_004214b0();
+    void ExtraFollowerSwimBreadcrumbs_RemoveFirstCrumb();
 };
 extern unsigned DAT_00dc4dc0;
 struct LocationContext {
@@ -98797,9 +98836,9 @@ struct LocationContext {
     void* record;
     unsigned unk18,Movement,unk20,form;
     void FUN_005fd450(unk60*);
-    bool FUN_005fda30(bool);
-    bool FUN_005fcc10();
-    unsigned* FUN_005fcbf0();
+    bool PathingLocation_ResolveNavMeshInfo(bool);
+    bool PathingLocation_ResolveToClosestNavmeshAndTriangle();
+    unsigned* PathingLocation_GetBestNavMeshInfo();
     __forceinline LocationContext(unk60* a) { FUN_005fd450(a); }
     // Fake match: the destructor body is a dead vtable store. It only gives the object an EH state
     // without a destructor call at scope exit, as the target shows.
@@ -98814,18 +98853,18 @@ struct PathHandle {
     __forceinline ~PathHandle() { FUN_0040eb10(); }
 };
 struct PathData {
-    p* FUN_005b8480();
+    p* NavMesh_GetParentCell();
     void* FUN_005b8490();
 };
 struct Form {
     struct PathForm* FUN_005bb2e0();
 };
 struct PathForm { __declspec(noalias) void FUN_005bd090(PathHandle*); };
-struct Registry { Form* FUN_00433ff0(unsigned); };
+struct Registry { Form* TES_GetNavMeshInfoMap(unsigned); };
 extern Registry* DAT_0107a0d8;
-struct Setting { float* FUN_00401eb0(); };
+struct Setting { float* CombatController_SetActualMoveMode(); };
 extern Setting DAT_00f5e850;
-void* __cdecl FUN_00563cf0(unsigned,unsigned);
+void* __cdecl TESTopic_GetTopic(unsigned,unsigned);
 struct Cell {
     unsigned range;
     unsigned unk10;
@@ -98875,7 +98914,7 @@ struct Cell {
     __forceinline Cell() { FUN_00600eb0(); }
     __forceinline ~Cell() { FUN_00600ff0(); }
 };
-void mode::FUN_007337d0(unk60* actor, bool complete, int direction, bool retry)
+void mode::HighProcess_ProcessFollow(unk60* actor, bool complete, int direction, bool retry)
 {
     Vec3 targetPos;
     Context* package = actor->v41c();
@@ -98898,7 +98937,7 @@ void mode::FUN_007337d0(unk60* actor, bool complete, int direction, bool retry)
         target = target40;
     }
     if (target && !target->IsDisabled()) {
-        if ((target->IsDeleted() && !target->Extras().FUN_0040bd70()) || target->IsDisabled()) {
+        if ((target->IsDeleted() && !target->Extras().ExtraDataList_GetReferencePointer()) || target->IsDisabled()) {
             if (target->IsDeleted())
                 package->FUN_005a4a30(target, 1);
             if (complete)
@@ -98906,9 +98945,9 @@ void mode::FUN_007337d0(unk60* actor, bool complete, int direction, bool retry)
             return;
         }
         if (target->v22c(1)) {
-            if (package->FUN_005a49a0()) {
+            if (package->TESPackage_GetIsCreated()) {
                 actor->Actor_EndInterruptPackage(0);
-                actor->FUN_00709630(0, 0);
+                actor->Actor_EvaluatePackage(0, 0);
             } else if (package->data30->FUN_005ad6b0() && package->data30->FUN_005ad6b0() != 3) {
                 v12c(0);
                 v280(0);
@@ -98926,12 +98965,12 @@ void mode::FUN_007337d0(unk60* actor, bool complete, int direction, bool retry)
         if (targetActor) {
             targetWater = targetActor->specialActorMode141;
             if (targetWater) {
-                if (!actor->FUN_006f49e0() || !actor->FUN_006f59a0()) {
+                if (!actor->Actor_DoesSwim() || !actor->Actor_IsAllowedToSwim()) {
                     v290(actor);
                     return;
                 }
             } else {
-                if (actor->FUN_006f4ab0()) {
+                if (actor->Actor_SwimsOnly()) {
                     v290(actor);
                     return;
                 }
@@ -98940,22 +98979,22 @@ void mode::FUN_007337d0(unk60* actor, bool complete, int direction, bool retry)
                 targetActor != actor && targetActor != DAT_0107a104 &&
                 (!targetActor->v1d0() || !targetActor->FUN_006f7f80(7)) &&
                 (!actor->v1d0() || !actor->FUN_006f7f80(7))) {
-                actor->FUN_0070a070(targetActor->v1f4(), targetActor->angle28, targetActor->GetParentCell(),
+                actor->Actor_MoveActorAndFollowers_2(targetActor->v1f4(), targetActor->angle28, targetActor->GetParentCell(),
                                     targetActor->FUN_004e8880(), true, true);
                 return;
             }
         }
         bool forceMove = false;
-        if (package->FUN_005a49a0()) {
+        if (package->TESPackage_GetIsCreated()) {
             y* current = v228();
             if (current && (static_cast<unsigned char>(current->flags1c >> 9) & 1) && (current->LowFlags() & 1) &&
                 actor->parentCell3c && actor->parentCell3c->TESObjectCELL_IsActorCellOwner(actor)) {
                 v620(DAT_0107a104);
-                if (actor->FUN_00705930(0, target, 1, 0, 0) || !v4fc(target, 0)) {
+                if (actor->Actor_LineOfSight(0, target, 1, 0, 0) || !v4fc(target, 0)) {
                     if (!actor->FUN_006f8d70())
                         v290(actor);
                     return;
-                } else if (!(actor->FUN_006f58b0() & 0xf) && !actor->FUN_006f8d90()) {
+                } else if (!(actor->FUN_006f58b0() & 0xf) && !actor->Actor_IsWaitingOnPath()) {
                     forceMove = true;
                 } else if (actor->v214() == 9 || actor->v214() == 4) {
                     actor->v40c();
@@ -98972,16 +99011,16 @@ void mode::FUN_007337d0(unk60* actor, bool complete, int direction, bool retry)
         bool specialTarget = targetActor && (targetActor->FUN_006f58b0() & 0xf);
         float radius = 0.0f;
         if (target == DAT_0107a104 || package->data30)
-            radius = package->FUN_005a6550(actor, 0);
+            radius = package->TESPackage_GetPackageRadiusActorToRefTarget(actor, 0);
         if (radius < 1.0)
             radius = (float)*DAT_00f5e934.FUN_004241e0();
         radius += FUN_00581bf0(actor, targetActor);
-        float nearDistance = FUN_005819e0(radius);
+        float nearDistance = AiFormulas_GetFollowRadiusStop(radius);
         float moveDistance = specialTarget ? nearDistance : FUN_00581a50(radius);
         float minMove = moveDistance * 0.75;
         bool queued = false;
         bool withinRadius = package->mode20 == 1 && package->currentPackage2c &&
-                            (package->currentPackage2c->FUN_005acce0() < 2 || package->currentPackage2c->FUN_005acce0() == 6) &&
+                            (package->currentPackage2c->PackageLocation_GetLocType() < 2 || package->currentPackage2c->PackageLocation_GetLocType() == 6) &&
                             package->v13c(actor, 0, -1.0f, 0);
         if (!withinRadius)
         {
@@ -98990,56 +99029,56 @@ void mode::FUN_007337d0(unk60* actor, bool complete, int direction, bool retry)
                 float predictionTime = actorPackage->FUN_0072b090();
                 if (predictionTime > 0.0) {
                     Vec3 prediction;
-                    target->FUN_004e7e60(&prediction, predictionTime);
+                    target->TESObjectREFR_GetDeltaForAngle(&prediction, predictionTime);
                     prediction *= 250.0f;
                     targetPos += prediction;
                 }
             }
             if (targetActor && (targetWater || targetActor->otherActorMode140)) {
-                targetPos.z += targetActor->FUN_006f5de0();
+                targetPos.z += targetActor->Actor_GetHeight();
                 targetPos.z = FUN_0090d870(targetPos.z, targetActor->TESObjectREFR_GetRelevantWaterHeight());
             }
-            if (*DAT_00f5e844.FUN_00401eb0() < minMove)
-                minMove = *DAT_00f5e844.FUN_00401eb0();
+            if (*DAT_00f5e844.CombatController_SetActualMoveMode() < minMove)
+                minMove = *DAT_00f5e844.CombatController_SetActualMoveMode();
             float extraDistance = actorPackage ? 0.0f : 50.0f;
-            float stopDistance = FUN_00581a60(radius);
+            float stopDistance = AiFormulas_GetFollowRadiusStartMoving(radius);
             if (targetActor && targetActor == DAT_0107a104) {
                 unk38* queue = actor->Extras().FUN_0040e760();
                 if (queue) {
                     actor->v048(0x80000000u);
                     LocationContext targetLocation(targetActor);
-                    bool validLocation = targetLocation.FUN_005fda30(0);
+                    bool validLocation = targetLocation.PathingLocation_ResolveNavMeshInfo(0);
                     if (!validLocation)
-                        validLocation = targetLocation.FUN_005fcc10();
+                        validLocation = targetLocation.PathingLocation_ResolveToClosestNavmeshAndTriangle();
                     if (validLocation) {
                         int pathMode = 0;
                         if (targetWater || targetActor->otherActorMode140) {
                             pathMode = 2;
                         } else {
-                            unk60* physics = targetActor->FUN_00764ea0();
-                            if (physics && !physics->Extra260().FUN_00919ef0())
+                            unk60* physics = targetActor->MobileObject_GetCharController();
+                            if (physics && !physics->Extra260().hkpCharacterContext_getState())
                                 pathMode = 1;
                         }
-                        unsigned* meshPointer = targetLocation.FUN_005fcbf0();
+                        unsigned* meshPointer = targetLocation.PathingLocation_GetBestNavMeshInfo();
                         unsigned targetMesh = meshPointer ? *meshPointer : 0;
                         Vec3 location = targetLocation.position;
                         bool added = queue->FUN_00421500(pathMode, location, targetMesh);
                         if (added)
                             v290(actor);
                         if (queue->FUN_004c0140() &&
-                            (actor->FUN_006f49f0() ||
+                            (actor->Actor_DoesFly() ||
                              (pathMode == 2 && (actor->specialActorMode141 || actor->otherActorMode140)) ||
-                             (pathMode == 1 && actor->FUN_00764ea0() &&
-                              !actor->FUN_00764ea0()->Extra260().FUN_00919ef0()))) {
+                             (pathMode == 1 && actor->MobileObject_GetCharController() &&
+                              !actor->MobileObject_GetCharController()->Extra260().hkpCharacterContext_getState()))) {
                             LocationContext actorLocation(actor);
-                            if (actorLocation.FUN_005fda30(0) || actorLocation.FUN_005fcc10()) {
-                                unsigned* actorMeshPointer = actorLocation.FUN_005fcbf0();
+                            if (actorLocation.PathingLocation_ResolveNavMeshInfo(0) || actorLocation.PathingLocation_ResolveToClosestNavmeshAndTriangle()) {
+                                unsigned* actorMeshPointer = actorLocation.PathingLocation_GetBestNavMeshInfo();
                                 unsigned actorMesh = actorMeshPointer ? *actorMeshPointer : 0;
                                 if (actorMesh == targetMesh) {
                                     v290(actor);
                                     queued = false;
                                     while (queue->FUN_004c0140())
-                                        queue->FUN_004214b0();
+                                        queue->ExtraFollowerSwimBreadcrumbs_RemoveFirstCrumb();
                                 }
                             }
                         }
@@ -99049,27 +99088,27 @@ void mode::FUN_007337d0(unk60* actor, bool complete, int direction, bool retry)
                         queued = true;
                         if (actor->FUN_006f8d70()) {
                             PathHandle mesh;
-                            PathForm* lookup = DAT_0107a0d8->FUN_00433ff0(node->formId)->FUN_005bb2e0();
+                            PathForm* lookup = DAT_0107a0d8->TES_GetNavMeshInfoMap(node->formId)->FUN_005bb2e0();
                             if (lookup)
                                 lookup->FUN_005bd090(&mesh);
-                            if ((!mesh.value || mesh.value->FUN_005b8480() == actor->GetParentCell()) &&
+                            if ((!mesh.value || mesh.value->NavMesh_GetParentCell() == actor->GetParentCell()) &&
                                 actor->v1f4()->FUN_004229a0(*node).SqrLength2D() < 10000.0f &&
                                 Abs7337(actor->v1f4()->z - node->z) < 100.0) {
                                 actor->FUN_006f8cf0();
                                 actor->movement184->FUN_007ddbc0(&node->rotation);
-                                if (!actor->FUN_006f49f0()) {
+                                if (!actor->Actor_DoesFly()) {
                                     unk90* path = v288();
                                     if (path)
                                         path->SetMove(node->mode20 ? 2 : 0);
                                 }
-                                queue->FUN_004214b0();
+                                queue->ExtraFollowerSwimBreadcrumbs_RemoveFirstCrumb();
                                 queued = queue->FUN_004c0140() != 0;
                             } else {
                                 Cell request;
                                 if (mesh.value)
                                     actor->FUN_006f8bf0(&request, node, mesh.value->FUN_005b8490(), 100.0f, false);
                                 else
-                                    actor->FUN_006f8ba0(&request, node, actor->GetParentCell(),
+                                    actor->Actor_BuildRequest(&request, node, actor->GetParentCell(),
                                                         actor->FUN_004e8880(), 100.0f, false);
                                 actor->FUN_00702d60(&request);
                                 targetPos = *node;
@@ -99083,10 +99122,10 @@ void mode::FUN_007337d0(unk60* actor, bool complete, int direction, bool retry)
                  (((targetActor && (targetActor->FUN_006f58b0() & 0xf)) ||
                    !actor->v2cc(&targetPos, moveDistance + extraDistance, 0, 0)) &&
                   (actor->FUN_006f8d70() ||
-                   (!actor->FUN_006f8d90() && actor->movement184->FUN_007dda10() > 0.5f))))) {
+                   (!actor->Actor_IsWaitingOnPath() && actor->movement184->FUN_007dda10() > 0.5f))))) {
                 if (retry) {
-                    if (distance > *DAT_00f5e850.FUN_00401eb0()) {
-                        if (!actor->FUN_00705930(0, target, 1, 0, 0)) {
+                    if (distance > *DAT_00f5e850.CombatController_SetActualMoveMode()) {
+                        if (!actor->Actor_LineOfSight(0, target, 1, 0, 0)) {
                             accumulatord8 += 1.0;
                             if (accumulatord8 >= 30.0) {
                                 if (actor->hasContextTargetf8) {
@@ -99122,7 +99161,7 @@ void mode::FUN_007337d0(unk60* actor, bool complete, int direction, bool retry)
                     if (package->mode20 == 0x15 || package->mode20 == 0x12)
                         specialPackage = true;
                     bool computeDirection = true;
-                    if (package->FUN_005a49a0()) {
+                    if (package->TESPackage_GetIsCreated()) {
                         y* currentDirectionPackage = v228();
                         if (currentDirectionPackage &&
                             (static_cast<unsigned char>(currentDirectionPackage->flags1c >> 9) & 1) &&
@@ -99142,7 +99181,7 @@ void mode::FUN_007337d0(unk60* actor, bool complete, int direction, bool retry)
         } else {
             if (complete) {
                 v284(actor, 1);
-                if (package->FUN_005a49a0()) {
+                if (package->TESPackage_GetIsCreated()) {
                     if (v208())
                         v210();
                     else
@@ -99163,21 +99202,21 @@ void mode::FUN_007337d0(unk60* actor, bool complete, int direction, bool retry)
         bool adjustX = !running || noMovement;
         if (adjustZ) {
             float angleZ = actor->v44c();
-            actor->FUN_00704d80(&angleZ, radius, distance);
-            actor->FUN_006f5b90(angleZ);
+            actor->Actor_AdjustSpeedForFollowing(&angleZ, radius, distance);
+            actor->Actor_SetRunSpeed(angleZ);
         }
         if (adjustX) {
             float angleX = actor->v448();
-            actor->FUN_00704d80(&angleX, radius, distance);
-            actor->FUN_006f5b60(angleX);
+            actor->Actor_AdjustSpeedForFollowing(&angleX, radius, distance);
+            actor->Actor_SetWalkSpeed(angleX);
         }
         if (!queued && distance < nearDistance &&
-            (target != DAT_0107a104 || actor->FUN_00705930(0, target, 1, 0, 0)) && !actor->FUN_006f8d70() &&
+            (target != DAT_0107a104 || actor->Actor_LineOfSight(0, target, 1, 0, 0)) && !actor->FUN_006f8d70() &&
             !actor->FUN_006f8da0()) {
             Item* process = 0;
             if (actor->itemAt60 && !actor->itemAt60->unk28)
                 process = actor->itemAt60;
-            void* form = FUN_00563cf0(6, 2);
+            void* form = TESTopic_GetTopic(6, 2);
             if (actor->Actor_IsContinuingPackageforPC() && process) {
                 actor->targetAt68 = DAT_0107a104;
                 if (form)
@@ -99241,7 +99280,7 @@ struct __declspec(align(16)) Vector4
         w = o.w;
         return *this;
     }
-    void FUN_008d2970(const Transform& t, const Vector4& v);
+    void hkVector4_setTransformedInversePos(const Transform& t, const Vector4& v);
 };
 struct Quaternion
 {
@@ -99581,7 +99620,7 @@ struct SceneNode : SceneObject
         return children[i];
     }
 };
-extern CollisionObject* __cdecl FUN_00424fe0(SceneObject* object);
+extern CollisionObject* __cdecl bhkCollisionObject_GetbhkCollisionObject(SceneObject* object);
 // Scene point to physics vector: scales the three coordinates into physics units. Defined here with its
 // real body because the compiler must see that it does not keep the address of its result: the caller
 // then shares the result's stack slot with the temporary that holds direction * length.
@@ -99594,16 +99633,16 @@ inline Vector4 __cdecl FUN_00468f10(const Point3& in)
     return out;
 }
 extern bool __cdecl FUN_00424d20(const void* rtti, const void* object);
-extern void __cdecl FUN_004e5e40(Transform& out, const WorldTransform& in);
+extern void __cdecl NI2HK_3(Transform& out, const WorldTransform& in);
 
 // pdb: ArrowProjectile::PickSceneGraph | ArrowProjectile.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apObject, aPickFrom, aDirection, afPickLength, abIgnoreHead
-SceneObject* __cdecl FUN_00726970(SceneObject* object, Point3 start, Point3 direction, float* length, bool ignore)
+SceneObject* __cdecl ArrowProjectile_PickSceneGraph(SceneObject* object, Point3 start, Point3 direction, float* length, bool ignore)
 {
     bool hit = false;
     if (object)
     {
-        CollisionObject* collision = FUN_00424fe0(object);
+        CollisionObject* collision = bhkCollisionObject_GetbhkCollisionObject(object);
         if (collision)
         {
             WorldObject* world = collision->GetWorldObject();
@@ -99628,7 +99667,7 @@ SceneObject* __cdecl FUN_00726970(SceneObject* object, Point3 start, Point3 dire
                                     CollisionObject* blend = collision;
                                     if (!world->FUN_00726810() || blend->GetScale() == 1.0f)
                                     {
-                                        FUN_004e5e40(transform, object->GetWorldTransform());
+                                        NI2HK_3(transform, object->GetWorldTransform());
                                         if (FUN_00424d20(&DAT_010f33b4, world))
                                         {
                                             TransformedBody* body = (TransformedBody*)world;
@@ -99646,8 +99685,8 @@ SceneObject* __cdecl FUN_00726970(SceneObject* object, Point3 start, Point3 dire
                                 {
                                     world->GetTransform(transform);
                                 }
-                                input.from.FUN_008d2970(transform, from);
-                                input.to.FUN_008d2970(transform, to);
+                                input.from.hkVector4_setTransformedInversePos(transform, from);
+                                input.to.hkVector4_setTransformedInversePos(transform, to);
                                 shape->GetPhysShape()->CastRay(input, output);
                                 if (output.FUN_005740c0())
                                 {
@@ -99667,7 +99706,7 @@ SceneObject* __cdecl FUN_00726970(SceneObject* object, Point3 start, Point3 dire
             for (i = 0; i < node->GetArrayCount(); i++)
             {
                 SceneObject* child = node->GetAt(i);
-                SceneObject* found = FUN_00726970(child, start, direction, length, ignore);
+                SceneObject* found = ArrowProjectile_PickSceneGraph(child, start, direction, length, ignore);
                 if (found)
                     return found;
             }
@@ -99690,7 +99729,7 @@ struct Matrix {
     float m[3][3];
     bool NiMatrix3_Inverse(Matrix& inv) const;
     Matrix FUN_00475490() const;
-    Matrix FUN_00424020(const Matrix& b) const;
+    Matrix NiMatrix3_OperatorMultiply(const Matrix& b) const;
 };
 // Inverse into `inv`; false when the determinant is (nearly) zero.
 // pdb: NiMatrix3::Inverse | GlobalFunc.obj | fnv360_0822_retail, call_seq + bridge(call_seq|call_seq) + skyrim(caller), high
@@ -99727,7 +99766,7 @@ inline Matrix Matrix::FUN_00475490() const
     return inv;
 }
 // Matrix product.
-inline Matrix Matrix::FUN_00424020(const Matrix& b) const
+inline Matrix Matrix::NiMatrix3_OperatorMultiply(const Matrix& b) const
 {
     Matrix prd;
     prd.m[0][0] = m[0][0] * b.m[0][0] + m[0][1] * b.m[1][0] + m[0][2] * b.m[2][0];
@@ -99761,7 +99800,7 @@ struct Object {
 struct Setting {
     int unk00;
     float value;
-    float* FUN_00401eb0();
+    float* CombatController_SetActualMoveMode();
 };
 extern Object* DAT_0107b344;
 extern float DAT_0107b34c;
@@ -99779,13 +99818,13 @@ float __cdecl FUN_00727fb0(float value, Matrix* output)
         Matrix saved = DAT_0107b344->GetMatrix();
         Update update(value);
         DAT_0107b344->FUN_008264c0(&update);
-        *output = saved.FUN_00475490().FUN_00424020(DAT_0107b344->GetMatrix());
+        *output = saved.FUN_00475490().NiMatrix3_OperatorMultiply(DAT_0107b344->GetMatrix());
         DAT_0107b350 -= DAT_01090bac;
         if (DAT_0107b350 < 0.0f) {
             DAT_0107b350 = 0.0f;
             DAT_0107b34c = 0.0f;
         } else if (DAT_0107b350 < DAT_00f62210.value) {
-            float* limit = DAT_00f62210.FUN_00401eb0();
+            float* limit = DAT_00f62210.CombatController_SetActualMoveMode();
             float r = DAT_0107b350 * DAT_0107b34c / *limit;
             return r;
         }
@@ -99801,7 +99840,7 @@ float __cdecl FUN_00727fb0(float value, Matrix* output)
 namespace f3m_0073f410 {
 
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 extern Heap DAT_01090a78;
 
@@ -99956,7 +99995,7 @@ struct Item {
     int u20;
 
     static void* operator new(unsigned int size) {
-        return DAT_01090a78.FUN_0086b930(size);
+        return DAT_01090a78.MemoryManager_Allocate(size);
     }
 
     __forceinline void Init(double f) {
@@ -100146,12 +100185,12 @@ struct Manager {
     List* list260;
     List* list264;
 
-    Item* FUN_0073f410(Actor* a1, int a2, bool a3, int a4, int a5, bool a6, bool a7);
+    Item* HighProcess_InsertIntoDetectionList(Actor* a1, int a2, bool a3, int a4, int a5, bool a6, bool a7);
 };
 
 // pdb: HighProcess::InsertIntoDetectionList | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, aedetect, abLineSight, aiLevel, abWhichList, ab360view, abcombat
-Item* Manager::FUN_0073f410(Actor* a1, int a2, bool a3, int a4, int a5, bool a6, bool a7)
+Item* Manager::HighProcess_InsertIntoDetectionList(Actor* a1, int a2, bool a3, int a4, int a5, bool a6, bool a7)
 {
     Item* item = new Item;
     if (!a5) {
@@ -100176,15 +100215,15 @@ Item* Manager::FUN_0073f410(Actor* a1, int a2, bool a3, int a4, int a5, bool a6,
 }
 
 // @f3 0x00725f90
-// Proposed name (inferred, medium confidence): PackageUpdateTaskData::~PackageUpdateTaskData
+// name: inferred, medium confidence: PackageUpdateTaskData::~PackageUpdateTaskData
 extern int DAT_00e1390c;
 namespace f3m_00725f90 {
 namespace f3m_00725f90 {
 struct Cls_725f90 {
     void FUN_00725eb0();
-    void FUN_00725f90();
+    void PackageUpdateTaskData_Destructor();
 };
-void Cls_725f90::FUN_00725f90() {
+void Cls_725f90::PackageUpdateTaskData_Destructor() {
     *(int**)this = &DAT_00e1390c;
     FUN_00725eb0();
 }
@@ -100192,7 +100231,7 @@ void Cls_725f90::FUN_00725f90() {
 }   // namespace f3m_00725f90
 
 // @f3 0x00725f50
-// Proposed name (inferred, medium confidence): AnimationTaskData::~AnimationTaskData
+// name: inferred, medium confidence: AnimationTaskData::~AnimationTaskData
 extern void* const DAT_00e138ec;
 namespace f3m_00725f50 {
 
@@ -100200,10 +100239,10 @@ namespace f3_00725f50 {
 struct Obj {
     const void* vftable;
     void FUN_00725eb0();
-    void FUN_00725f50();
+    void AnimationTaskData_Destructor();
 };
 
-void Obj::FUN_00725f50() {
+void Obj::AnimationTaskData_Destructor() {
     vftable = &DAT_00e138ec;
     FUN_00725eb0();
 }
@@ -100211,17 +100250,17 @@ void Obj::FUN_00725f50() {
 }   // namespace f3m_00725f50
 
 // @f3 0x00725f10
-// Proposed name (inferred, medium confidence): DetectionTaskData::~DetectionTaskData
+// name: inferred, medium confidence: DetectionTaskData::~DetectionTaskData
 extern const void* DAT_00e138cc;
 namespace f3m_00725f10 {
 namespace f3_00725f10 {
 struct Obj {
     const void* vftable;
     void FUN_00725eb0();
-    void FUN_00725f10();
+    void DetectionTaskData_Destructor();
 };
 
-void Obj::FUN_00725f10() {
+void Obj::DetectionTaskData_Destructor() {
     vftable = &DAT_00e138cc;
     FUN_00725eb0();
 }
@@ -100232,12 +100271,12 @@ void Obj::FUN_00725f10() {
 namespace f3m_00729a50 {
 namespace f3m_00729a50 {
 struct FUN_00729a50 {
-    void FUN_0072a750();
+    void CharacterProgression_AllocateData();
     FUN_00729a50();
 };
 // pdb: CharacterProgression::CharacterProgression | CharacterProgression.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 FUN_00729a50::FUN_00729a50() {
-    FUN_0072a750();
+    CharacterProgression_AllocateData();
 }
 }
 }   // namespace f3m_00729a50
@@ -100304,27 +100343,27 @@ void Owner::FUN_00726050()
 
 // @f3 0x0073f7f0
 namespace ns_0073f7f0 {
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct Item73f7f0 {
     void* key;
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct Node73f7f0 {
     Item73f7f0* item;
     Node73f7f0* next;
     ~Node73f7f0() { FUN_006c8220(); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     __declspec(noinline) void FUN_006c8220() {
         while (next) {
             Node73f7f0* n = next;
             next = n->next;
             n->next = 0;
-            DAT_01090a78.FUN_0086ba60(n);
+            DAT_01090a78.MemoryManager_Deallocate(n);
         }
         item = 0;
     }
-    __declspec(noinline) void FUN_00421610(Item73f7f0* const& target) {
+    __declspec(noinline) void BSSimpleList_Remove(Item73f7f0* const& target) {
         if (!target) return;
         Node73f7f0* curr = this;
         Node73f7f0* prev = 0;
@@ -100337,7 +100376,7 @@ struct Node73f7f0 {
             prev->next = curr->next;
             curr->next = 0;
             curr->FUN_006c8220();
-            DAT_01090a78.FUN_0086ba60(curr);
+            DAT_01090a78.MemoryManager_Deallocate(curr);
         }
     }
 };
@@ -100354,11 +100393,11 @@ struct Owner73f7f0 {
     int unk240,unk244,unk248,unk24C,unk250;
     Node73f7f0* head254;
     Node73f7f0* head258;
-    void FUN_0073f7f0(void* key, int mode);
+    void HighProcess_RemoveDetectionActor(void* key, int mode);
 };
 // pdb: HighProcess::RemoveDetectionActor | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, abWhichList
-void Owner73f7f0::FUN_0073f7f0(void* key, int mode)
+void Owner73f7f0::HighProcess_RemoveDetectionActor(void* key, int mode)
 {
     bool again = false;
     Node73f7f0* node = 0;
@@ -100384,7 +100423,7 @@ void Owner73f7f0::FUN_0073f7f0(void* key, int mode)
         {
             if (x)
             {
-                x->FUN_00421610(item);
+                x->BSSimpleList_Remove(item);
                 node = x->next;
             }
             else
@@ -100463,7 +100502,7 @@ bool __stdcall FUN_00721a40(int p0, int p1, int p2, int p3)
 namespace f3m_00721a50 {
 // pdb: Actor::GetMagicEffectivenessModifier | Actor_Magic.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: abJustArmor, afUseThisFatigue
-float __stdcall FUN_00721a50(int p0, int p1)
+float __stdcall Actor_GetMagicEffectivenessModifier(int p0, int p1)
 {
     return 1.0f;
 }
@@ -100503,7 +100542,7 @@ char S_0072a3c0::FUN_0072a3c0()
 
 // @f3 0x0073f310
 namespace f3m_0073f310 {
-struct Heap { void* FUN_0086b930(unsigned int size); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); };
 extern Heap DAT_01090a78;
 struct Vec3 { int x, y, z; };
 extern int DAT_0108ec68;
@@ -100546,7 +100585,7 @@ struct Entry {
 
     static __forceinline Entry* Create() {
         Entry* res = 0;
-        void* mem = DAT_01090a78.FUN_0086b930(sizeof(Entry));
+        void* mem = DAT_01090a78.MemoryManager_Allocate(sizeof(Entry));
         if (mem)
             res = new (mem) Entry();
         return res;
@@ -100558,7 +100597,7 @@ struct Node {
     Node* next;
     __forceinline Node() : item(0), next(0) {}
     __forceinline Node(Entry* e) : item(e), next(0) {}
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     __forceinline void AddHead(Entry* entry) {
         if (item == 0)
             item = entry;
@@ -100583,12 +100622,12 @@ struct Owner {
     int u200,u204,u208,u20c,u210,u214,u218,u21c,u220,u224,u228,u22c,u230,u234,u238,u23c;
     int u240,u244,u248,u24c,u250,u254;
     Node* unk258;
-    Node* FUN_0073f310(int unused);
+    Node* HighProcess_GetWhoDetectsMe(int unused);
 };
 
 // pdb: HighProcess::GetWhoDetectsMe | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor
-Node* Owner::FUN_0073f310(int unused) {
+Node* Owner::HighProcess_GetWhoDetectsMe(int unused) {
     Node* source = unk258;
     Node* list = new Node;
     while (source && source->item) {
@@ -100605,8 +100644,8 @@ Node* Owner::FUN_0073f310(int unused) {
 // @f3 0x0073f500
 namespace f3m_0073f500 {
 struct Heap {
-    void* FUN_0086b930(unsigned bytes);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned bytes);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap DAT_01090a78;
 struct Vector { int x, y, z; };
@@ -100640,9 +100679,9 @@ struct Entry {
     {
         Init(FUN_00db7260);
     }
-    static void* operator new(unsigned bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
+    static void* operator new(unsigned bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
     static void* operator new(unsigned, void* place) { return place; }
-    static void operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+    static void operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
     void Copy(Entry* p)
     {
         key = p->key;
@@ -100664,7 +100703,7 @@ struct Node {
     Entry* item;
     Node* next;
     __forceinline Node(Entry* p) : item(p), next(0) {}
-    static void* operator new(unsigned bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
+    static void* operator new(unsigned bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
     void Add(Entry* p)
     {
         if (p)
@@ -100760,7 +100799,7 @@ struct Owner {
     unsigned k25c;
     Node* pending1;
     Node* pending2;
-    void FUN_0073f500(Owner* actor);
+    void HighProcess_ReconcileDetectionData(Owner* actor);
 };
 struct Iter {
     Node* cur;
@@ -100771,7 +100810,7 @@ struct Iter {
 };
 // pdb: HighProcess::ReconcileDetectionData | HighProcess.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apActor
-void Owner::FUN_0073f500(Owner* actor)
+void Owner::HighProcess_ReconcileDetectionData(Owner* actor)
 {
     Node* n = pending1;
     bool changed = false;
@@ -100817,14 +100856,15 @@ void Owner::FUN_0073f500(Owner* actor)
 }
 
 // @f3 0x00739f10
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 extern unsigned int DAT_01071664;
 extern float DAT_01090bac;
 float __cdecl FUN_00bff9a0();
-struct Setting739 {float* FUN_00401eb0();};
+struct Setting739 {float* CombatController_SetActualMoveMode();};
 extern Setting739 DAT_00f5ed0c,DAT_00f5e700,DAT_00f5ecdc;
 namespace ns_00739f10 {
-struct Control739 { bool FUN_0045e180(); void FUN_00460090(int,int); };
+struct Control739 { bool Animation_SpecialIdleDonePlaying(); void Animation_SpecialIdleFree(int,int); };
 struct Obj739; struct State739; struct Limits739 {int unk0,unk4,limit;};
 struct Vec739 { float x; float y; float z; Vec739* FUN_004229a0(Vec739*, const Vec739*); float FUN_0046c090(); };
 struct Entry739 { Obj739* m_obj; int unk04; int m_count; };
@@ -101574,24 +101614,24 @@ public:
     int unk358;
     int unk35c;
     int mode360;
-    float FUN_004edbf0(Obj739* a, int b, int c);
-    int FUN_004a0890();
+    float TESObjectREFR_GetDistanceFromReference(Obj739* a, int b, int c);
+    int BaseProcess_GetInstanceDataThatIsRunning();
     int TESObjectREFR_GetOwner();
     bool TESObjectREFR_IsAnOwner(Obj739* a, int b);
-    bool FUN_00710630(Obj739* a, int b, int* out, int c);
-    void FUN_00703430(Vec739 v, int z);
+    bool Actor_GetShouldAttackActor(Obj739* a, int b, int* out, int c);
+    void Actor_RequestRotate(Vec739 v, int z);
     void FUN_007ee280(Obj739*);
     void FUN_00730e90(Obj739* a, State739* b);
-    void FUN_006f8e10();
+    void Actor_ClearLookAtTarget();
     unsigned int TESPackage_GetLocationRadius(Obj739*);
     Obj739* FUN_005acd80();
-    int FUN_005acce0();
+    int PackageLocation_GetLocType();
     bool FUN_006f8d80();
     void FUN_00703490(float f, int b);
-    void FUN_00739f10(Obj739*,State739*);
-    void FUN_0072fa30(Obj739*,Obj739*,int);
-    bool FUN_0045e180(); void FUN_00460090(int,int);
-    bool FUN_006f6c70(); void Actor_SetWantWeaponDrawn(int); Obj739* FUN_006f6c90(); Limits739* FUN_005a50e0();
+    void HighProcess_ProcessGuardWaitToAttack(Obj739*,State739*);
+    void HighProcess_AimAtTarget(Obj739*,Obj739*,int);
+    bool Animation_SpecialIdleDonePlaying(); void Animation_SpecialIdleFree(int,int);
+    bool Actor_IsWeaponDrawn(); void Actor_SetWantWeaponDrawn(int); Obj739* Actor_GetCurrentWeapon(); Limits739* FUN_005a50e0();
 };
 
 
@@ -101608,7 +101648,7 @@ struct ElapsedValue {
 };
 // pdb: HighProcess::ProcessGuardWaitToAttack | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor, apData
-void Obj739::FUN_00739f10(Obj739* actor,State739* state) {
+void Obj739::HighProcess_ProcessGuardWaitToAttack(Obj739* actor,State739* state) {
  Obj739* target=state->target;
  bool special=false;
  if(mode360) {special=true;if(actor->v4a4() && target)v2a0(target,0,0,0,0,0);}
@@ -101616,8 +101656,8 @@ void Obj739::FUN_00739f10(Obj739* actor,State739* state) {
  if(!reference) {state->status=0;v7e0(actor,state);state->elapsed=0.0f;state->attempts=0;return;}
  if(!target || target->v22c(0)||target->v2e8()||target->v230()||target->v234()||target->m_kind==3)goto reset;
  {
- float radius=(float)v278()->m_sub->FUN_004a0890();
- float threshold=*DAT_00f5ed0c.FUN_00401eb0()*radius;
+ float radius=(float)v278()->m_sub->BaseProcess_GetInstanceDataThatIsRunning();
+ float threshold=*DAT_00f5ed0c.CombatController_SetActualMoveMode()*radius;
  bool selected=false;
  bool near=false;
  Vec739 difference;
@@ -101629,16 +101669,16 @@ void Obj739::FUN_00739f10(Obj739* actor,State739* state) {
  Obj739* choice;
  if(distance<radiusSquared){selected=true;float thresholdSquared=threshold*threshold;near=distance<thresholdSquared;choice=target;}else choice=reference;
  v620(choice);
- if(selected) FUN_0072fa30(actor,target,0);
- else actor->FUN_006f8e10();
+ if(selected) HighProcess_AimAtTarget(actor,target,0);
+ else actor->Actor_ClearLookAtTarget();
  if(selected) {
   Control739* context=v1b4();
-  v334(*DAT_00f5e700.FUN_00401eb0());
-  if(!context->FUN_0045e180())context->FUN_00460090(1,0);
+  v334(*DAT_00f5e700.CombatController_SetActualMoveMode());
+  if(!context->Animation_SpecialIdleDonePlaying())context->Animation_SpecialIdleFree(1,0);
   working=1;
-  if(!actor->FUN_006f6c70())actor->Actor_SetWantWeaponDrawn(1);
-  if(actor->FUN_006f6c90() && actor->FUN_006f6c70()) {
-   unsigned char kind=static_cast<unsigned char>(actor->FUN_006f6c90()->unkF4);
+  if(!actor->Actor_IsWeaponDrawn())actor->Actor_SetWantWeaponDrawn(1);
+  if(actor->Actor_GetCurrentWeapon() && actor->Actor_IsWeaponDrawn()) {
+   unsigned char kind=static_cast<unsigned char>(actor->Actor_GetCurrentWeapon()->unkF4);
    if(SpecialKind(kind))v3fc(1);
   }
   v630(choice);
@@ -101646,7 +101686,7 @@ void Obj739::FUN_00739f10(Obj739* actor,State739* state) {
   ElapsedValue elapsed(state,DAT_01090bac);
   bool retry=near;
   bool update=false;
-  if(!near && elapsed.get()>=*DAT_00f5ecdc.FUN_00401eb0()) {
+  if(!near && elapsed.get()>=*DAT_00f5ecdc.CombatController_SetActualMoveMode()) {
    Obj739* process=v278(); Limits739* limits=process?process->FUN_005a50e0():0;
    int limit=limits?limits->limit:2;
    retry=state->attempts>limit;update=!retry;
@@ -101672,6 +101712,7 @@ reset:
 }
 
 // @f3 0x0073e740
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace f3m_0073e740 {
 extern const float DAT_00e12730;
@@ -101682,14 +101723,14 @@ struct Vec124
     float x, y, z;
     Vec124() {}
 };
-struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
-struct Deleted124 { static __forceinline void operator delete(void* p){if(p) DAT_01090a78.FUN_0086ba60(p);} };
+struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78;
+struct Deleted124 { static __forceinline void operator delete(void* p){if(p) DAT_01090a78.MemoryManager_Deallocate(p);} };
 struct List124
 {
     int first, last;
     bool FUN_008256d0(){return last==0 && first==0;}
     Deleted124** FUN_006815c0(){return (Deleted124**)&first;}
-    void FUN_00421610(Deleted124*&);
+    void BSSimpleList_Remove(Deleted124*&);
     void FUN_006c8220();
 };
 struct Obj124
@@ -102440,34 +102481,34 @@ struct Obj124
     unsigned char unk36d,unk36e,unk36f;
     float f378;
     void Actor_DoDeathStuff();
-    void FUN_0076d210();
+    void PlayerCharacter_ResetPlayerGreetFlag();
     void FUN_007307f0();
-    bool FUN_004eb8f0();
+    bool TESObjectREFR_GetRefPersists();
     Obj124* FUN_0055b980(){return target;}
     bool FUN_005a3bb0();
     int FUN_005a3d30();
     int FUN_009611e0(){return unk18;}
     Obj124* FUN_005acd80();
     void* FUN_007af430(){return (void*)unk1c;}
-    int FUN_005acce0();
-    bool FUN_007527c0(Obj124*);
+    int PackageLocation_GetLocType();
+    bool MiddleHighProcess_DidPathingFail(Obj124*);
     Vec124& FUN_00430830(){return *(Vec124*)&unk20;}
     bool FUN_006f8d70();
     Obj124* MobileObject_GetCurrentPackage();
     float FUN_005a6440(Obj124*,int);
     int TESPackage_GetLocationWorld(Obj124*);
-    int FUN_005a52a0(Obj124*);
+    int TESPackage_GetLocationCell(Obj124*);
     Vec124 TESPackage_GetLocationCoord(Obj124*);
     void Actor_SetPathfindingGoal(const Vec124&, int, int, float, int);
     Obj124* FUN_008d8520(){return (Obj124*)list5c.last;}
     void* FUN_0045cd60(){return (void*)unk28;}
-    bool FUN_005a3b90();
-    bool FUN_005a3ba0();
+    bool TESPackage_GetLockDoorsAtLocation();
+    bool TESPackage_GetUnlockDoorsAtLocation();
     Obj124* FUN_008d6f30(){return ownerOrEnd;}
     unsigned int TESPackage_GetLocationRadius(Obj124*);
     void FUN_007337b0(Obj124*, float);
     void FUN_0074b5e0(Obj124*, int, int, int);
-    void FUN_0074a680(Obj124*);
+    void LowProcess_ProcessAcquire(Obj124*);
     void FUN_0072ecc0(Obj124*);
     int FUN_0041ca90(){return (signed char)unk20;}
     int FUN_00780df0();
@@ -102475,20 +102516,20 @@ struct Obj124
     bool FUN_00440da0(){return (unk8>>11)&1;}
     void FUN_005a4a30(Obj124*, int);
     void FUN_00731eb0(Obj124*);
-    void FUN_0072f170(Obj124*, float);
-    bool FUN_0072f050(Obj124*, float);
-    bool FUN_0072f0e0(Obj124*, float);
-    bool FUN_0072edf0(Obj124*, float, int);
+    void HighProcess_ProcessWanderOneHour(Obj124*, float);
+    bool HighProcess_ProcessSleepOneHour(Obj124*, float);
+    bool HighProcess_ProcessEatOneHour(Obj124*, float);
+    bool HighProcess_ProcessFollowOneHour(Obj124*, float, int);
     bool FUN_0073e030(Obj124*, float);
-    void FUN_0074ff20(Obj124*);
+    void LowProcess_ProcessPatrol(Obj124*);
     int FUN_007650b0();
     Obj124* FUN_0041d8a0();
     void* FUN_00726070(){return ownerOrEnd;}
-    bool FUN_005a49a0();
+    bool TESPackage_GetIsCreated();
     bool FUN_005a6400();
     bool FUN_008b1ff0(){return (unk1c>>1)&1;}
     bool FUN_0067efd0(){return (unk1c>>2)&1;}
-    void FUN_0073e740(Obj124*, float);
+    void HighProcess_Update(Obj124*, float);
 };
 struct RefFull124
 {
@@ -102640,8 +102681,8 @@ struct Audio124
 extern Audio124* DAT_011790c8;
 struct Clock124
 {
-    float FUN_006e2a90();
-    bool FUN_006e2a60();
+    float Calendar_GetHour();
+    bool Calendar_GetDay();
 };
 extern Clock124 DAT_01079f68;
 struct Setting124
@@ -102663,7 +102704,7 @@ void FUN_0074b130(Obj124*);
 // @fnv 0x008f4020
 // pdb: HighProcess::Update | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apRef, afTimeDelta
-void Obj124::FUN_0073e740(Obj124* ref, float time)
+void Obj124::HighProcess_Update(Obj124* ref, float time)
 {
     if (!ref)
         return;
@@ -102683,10 +102724,10 @@ void Obj124::FUN_0073e740(Obj124* ref, float time)
         actor18->Actor_DoDeathStuff();
         v354(actor18);
     }
-    ((Obj124*)DAT_0107a104)->FUN_0076d210();
+    ((Obj124*)DAT_0107a104)->PlayerCharacter_ResetPlayerGreetFlag();
     bool again11 = true;
     FUN_007307f0();
-    if (actor18->FUN_004eb8f0())
+    if (actor18->TESObjectREFR_GetRefPersists())
     {
         Obj124* location5 = 0;
         if (v22c())
@@ -102695,7 +102736,7 @@ void Obj124::FUN_0073e740(Obj124* ref, float time)
         bool elapsed22 = false;
         if (f378 != 0.0)
         {
-            float now37 = DAT_01079f68.FUN_006e2a90();
+            float now37 = DAT_01079f68.Calendar_GetHour();
             float age11 = FUN_00408840(now37 - startTime) * 100.0;
             if (age11 >= f378)
             {
@@ -102703,7 +102744,7 @@ void Obj124::FUN_0073e740(Obj124* ref, float time)
                 elapsed22 = true;
                 v288(actor18, 3);
                 if (package14 && package14->FUN_005a3bb0())
-                    actor18->v28c(package14, DAT_01079f68.FUN_006e2a60());
+                    actor18->v28c(package14, DAT_01079f68.Calendar_GetDay());
             }
         }
         bool changed1 = v24(actor18, elapsed22);
@@ -102730,8 +102771,8 @@ void Obj124::FUN_0073e740(Obj124* ref, float time)
                         v288(actor18, 1);
                         again11 = false;
                         if ((target20 && target20->FUN_007af430() == DAT_01071664) ||
-                            (package14->FUN_0055b980() && package14->FUN_0055b980()->FUN_005acce0() == 3 &&
-                             !FUN_007527c0(actor18)))
+                            (package14->FUN_0055b980() && package14->FUN_0055b980()->PackageLocation_GetLocType() == 3 &&
+                             !MiddleHighProcess_DidPathingFail(actor18)))
                         {
                             float height = 0.f;
                             if (target20)
@@ -102750,25 +102791,25 @@ void Obj124::FUN_0073e740(Obj124* ref, float time)
                             goal = f44;
                         if (actor18->v214() && !actor18->MobileObject_GetCurrentPackage()->v13c(actor18, 0, -1.f, 0))
                             v2ac(actor18);
-                        actor18->Actor_SetPathfindingGoal(package14->TESPackage_GetLocationCoord(actor18), package14->FUN_005a52a0(actor18),
+                        actor18->Actor_SetPathfindingGoal(package14->TESPackage_GetLocationCoord(actor18), package14->TESPackage_GetLocationCell(actor18),
                                               package14->TESPackage_GetLocationWorld(actor18), package14->FUN_005a6440(actor18, 0), 0);
                         again11 = false;
                         if (!actor18->FUN_008d8520()->FUN_0045cd60() && package14->v13c(actor18, 0, -1.f, 0))
                         {
                             if (!v1bc())
                             {
-                                if (package14 && package14->FUN_005a3b90())
+                                if (package14 && package14->TESPackage_GetLockDoorsAtLocation())
                                     DAT_0106cdcc->TESDataHandler_EnumReferencesCloseToPoint(actor18->FUN_008d6f30(), actor18->v1f4(DAT_00e12730),
                                                                actor18->v1f4(DAT_00e12730), FUN_0074b090, actor18);
                                 v1c0(1);
                             }
-                            if (package14 && package14->FUN_005a3ba0())
+                            if (package14 && package14->TESPackage_GetUnlockDoorsAtLocation())
                                 DAT_0106cdcc->TESDataHandler_EnumReferencesCloseToPoint(actor18->FUN_008d6f30(), actor18->v1f4(DAT_00e12730),
                                                            actor18->v1f4(DAT_00e12730), FUN_0074b130, actor18);
                             v288(actor18, 1);
                             if (((goal && goal->FUN_007af430() == DAT_01071664) ||
-                                 (package14->FUN_0055b980() && package14->FUN_0055b980()->FUN_005acce0() == 3)) &&
-                                !FUN_007527c0(actor18))
+                                 (package14->FUN_0055b980() && package14->FUN_0055b980()->PackageLocation_GetLocType() == 3)) &&
+                                !MiddleHighProcess_DidPathingFail(actor18))
                             {
                                 float height2 = 0.f;
                                 if (goal)
@@ -102827,7 +102868,7 @@ void Obj124::FUN_0073e740(Obj124* ref, float time)
                 case 3: {
                     if (actor18->v214())
                         v2ac(actor18);
-                    FUN_0074a680(actor18);
+                    LowProcess_ProcessAcquire(actor18);
                     again11 = false;
                     break;
                 }
@@ -102915,22 +102956,22 @@ void Obj124::FUN_0073e740(Obj124* ref, float time)
                     break;
                 }
                 case 1: {
-                    FUN_0072f170(actor18, time);
+                    HighProcess_ProcessWanderOneHour(actor18, time);
                     again11 = false;
                     break;
                 }
                 case 4: {
-                    again11 = FUN_0072f050(actor18, time);
+                    again11 = HighProcess_ProcessSleepOneHour(actor18, time);
                     break;
                 }
                 case 5: {
-                    again11 = FUN_0072f0e0(actor18, time);
+                    again11 = HighProcess_ProcessEatOneHour(actor18, time);
                     break;
                 }
                 case 6: {
                     if (actor18->v214())
                         v2ac(actor18);
-                    again11 = FUN_0072edf0(actor18, time, 1);
+                    again11 = HighProcess_ProcessFollowOneHour(actor18, time, 1);
                     break;
                 }
                 case 7: {
@@ -102963,7 +103004,7 @@ void Obj124::FUN_0073e740(Obj124* ref, float time)
                 case 44: {
                     if (actor18->v214())
                         v2ac(actor18);
-                    FUN_0074ff20(actor18);
+                    LowProcess_ProcessPatrol(actor18);
                     again11 = false;
                     break;
                 }
@@ -103011,13 +103052,13 @@ void Obj124::FUN_0073e740(Obj124* ref, float time)
                 return;
             }
             if (current && current->FUN_005a3bb0())
-                actor18->v28c(current, DAT_01079f68.FUN_006e2a60());
+                actor18->v28c(current, DAT_01079f68.Calendar_GetDay());
             if (!current->FUN_00726070())
             {
                 v12c(0);
                 if (v20c() && !v4e0())
                     ProcessClear();
-                else if (v22c()->FUN_005a49a0())
+                else if (v22c()->TESPackage_GetIsCreated())
                 {
                     if (v22c()->FUN_005a6400())
                         v714(actor18);
@@ -103035,7 +103076,7 @@ void Obj124::FUN_0073e740(Obj124* ref, float time)
                 {
                     Deleted124* item = *list5c.FUN_006815c0();
                     delete item;
-                    list5c.FUN_00421610(item);
+                    list5c.BSSimpleList_Remove(item);
                 }
                 f294 = 0.f;
                 f44 = 0;
@@ -103050,6 +103091,7 @@ void Obj124::FUN_0073e740(Obj124* ref, float time)
 }  // namespace f3m_0073e740
 
 // @f3 0x00737460
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 #include <stdio.h>
 
@@ -103338,7 +103380,7 @@ struct Ref
     float rotX;
     float rotY;
     float rotZ;
-    float FUN_004edbf0(Ref* other, int a, int b);
+    float TESObjectREFR_GetDistanceFromReference(Ref* other, int a, int b);
 };
 struct Actor : Ref
 {
@@ -103418,21 +103460,21 @@ struct Actor : Ref
     char unk142;
     char unk143;
     void FUN_00703490(float heading, int b);
-    void FUN_006f8ce0();
+    void Actor_StopMoving();
     unsigned int FUN_006f58b0();
     Ref* FUN_004e7800();
     void Actor_QueueEquipObject(Form* item, int count, int b, bool c, bool d, bool e);
     bool FUN_006f7770();
     void Actor_SetWantWeaponDrawn(bool on);
     void Actor_QueueUnEquipObject(Form* item, int count, int b, bool c, bool d, bool e);
-    void FUN_006f7750();
-    int FUN_006f7370();
+    void QueueReload();
+    int Actor_GetAnimAction();
     bool FUN_006f8d70();
-    void FUN_00707830(bool on);
+    void Actor_SetBlock(bool on);
     unsigned short Actor_GetAnimGroup(int group, int a, int b, int c);
     bool FUN_0045c200();
     bool FUN_006fcb00();
-    bool FUN_0070e560(int group);
+    bool Actor_QueueAttack(int group);
 };
 
 struct Sequence
@@ -103531,17 +103573,17 @@ struct Anim
     int unk110;
     short unk114;
     unsigned short reloadAnim;
-    void FUN_0045e4c0(int group, bool b);
+    void Animation_BlendOut(int group, bool b);
     unsigned short GetGroup4() { return group4; }
     unsigned short GetGroup0() { return group0; }
-    bool FUN_0045e180();
+    bool Animation_SpecialIdleDonePlaying();
 };
 struct PackageTarget
 {
     int unk000;
     int FUN_005ad6b0();
     Ref* FUN_005ad6c0();
-    Form* FUN_005ad6d0();
+    Form* PackageTarget_GetTargObject();
     int FUN_005ad6e0();
 };
 struct PackageLocation
@@ -103673,7 +103715,7 @@ struct ItemEntry
     int unk000;
     int unk004;
     Form* object;
-    int FUN_007270f0();
+    int BaseProcess_GetCurrentPackage();
     void FUN_0047fd30();
 };
 struct RefEntry
@@ -103709,7 +103751,7 @@ struct DetectionNode
 {
     DetectionData* item;
     DetectionNode* next;
-    bool FUN_00645c20();
+    bool BSSimpleList_IsEmpty();
 };
 struct Setting
 {
@@ -103717,25 +103759,25 @@ struct Setting
 };
 struct Heap
 {
-    void FUN_0086ba60(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 struct Random
 {
-    unsigned int FUN_0086c4b0(int max);
+    unsigned int BSRandom_UnsignedInt(int max);
 };
 Random* FUN_0044a2d0();
-Inventory* FUN_0047e090(Actor* actor);
+Inventory* InventoryChanges_GetInventoryChanges(Actor* actor);
 float GetAngleDelta(float a, float b, float* delta);
 int FUN_005a7160(Form* form);
 bool FUN_005a72a0(Form* form, int type);
 int FUN_004d32a0(int lo, int hi);
 float FUN_0044a330(float lo, float hi);
 int TESAnimGroup_GetType(unsigned short group);
-int FUN_0054b750(unsigned short group);
-float FUN_00477b20(Point3* v);
+int TESAnimGroup_GetMove(unsigned short group);
+float GetZAngleFromVector(Point3* v);
 unsigned int FUN_00456900();
 bool FUN_0054bf00(unsigned short group);
-bool FUN_007996e0(Actor* actor, int group, Point3* out);
+bool CombatController_GetPowerAttackDelta(Actor* actor, int group, Point3* out);
 
 extern Actor* DAT_0107a104;
 extern float DAT_00f5ec80;
@@ -104480,15 +104522,15 @@ struct Proc737
     char unk342;
     char unk343;
     void FUN_0072fc10(Actor* actor);
-    bool FUN_0072fa30(Actor* actor, Ref* target, bool force);
-    void FUN_00756290(Actor* actor);
+    bool HighProcess_AimAtTarget(Actor* actor, Ref* target, bool force);
+    void MiddleHighProcess_ClearShootingAction(Actor* actor);
     void FUN_00731080(Actor* actor, Weapon* weapon);
-    bool FUN_00737460(Actor* actor);
+    bool HighProcess_ProcessUseWeapon(Actor* actor);
 };
 inline unsigned int DialogueRandom()
 {
     Random* r = FUN_0044a2d0();
-    return r->FUN_0086c4b0(-1);
+    return r->BSRandom_UnsignedInt(-1);
 }
 
 inline float FloatAbs(float f)
@@ -104498,10 +104540,10 @@ inline float FloatAbs(float f)
 
 // pdb: HighProcess::ProcessUseWeapon | HighProcess.obj | fnv360_0822_retail, ustr, low, conflict (skyrim: AIProcess::ProcessUseWeapon_High)
 // pdb params: apActor
-bool Proc737::FUN_00737460(Actor* actor)
+bool Proc737::HighProcess_ProcessUseWeapon(Actor* actor)
 {
     Package* package = v278();
-    if (actor->FUN_004edbf0(DAT_0107a104, 0, 0) > DAT_00f5ec80)
+    if (actor->TESObjectREFR_GetDistanceFromReference(DAT_0107a104, 0, 0) > DAT_00f5ec80)
         return true;
 
     DialogueRandom();
@@ -104509,7 +104551,7 @@ bool Proc737::FUN_00737460(Actor* actor)
     Form* useObject = 0;
     Ref* locRef = 0;
     PackageLocation* location3 = package->location;
-    Inventory* pInventoryB = FUN_0047e090(actor);
+    Inventory* pInventoryB = InventoryChanges_GetInventoryChanges(actor);
     PackageTarget* target = package->target;
     UseWeaponData* kData = package->FUN_005a50b0();
     v08c(actor);
@@ -104539,7 +104581,7 @@ bool Proc737::FUN_00737460(Actor* actor)
         }
         else
         {
-            actor->FUN_006f8ce0();
+            actor->Actor_StopMoving();
             v63c(true);
             actor->v2c4(locRef->rotZ);
             v290(actor);
@@ -104547,7 +104589,7 @@ bool Proc737::FUN_00737460(Actor* actor)
     }
     else if (actor->FUN_006f58b0() & 0xf)
     {
-        actor->FUN_006f8ce0();
+        actor->Actor_StopMoving();
         v290(actor);
     }
 
@@ -104595,7 +104637,7 @@ bool Proc737::FUN_00737460(Actor* actor)
         }
         else if (target->FUN_005ad6b0() == 1)
         {
-            useObject = target->FUN_005ad6d0();
+            useObject = target->PackageTarget_GetTargObject();
             m_ePackageObjectType = FUN_005a7160(useObject);
         }
         else if (target->FUN_005ad6b0() == 2)
@@ -104649,9 +104691,9 @@ bool Proc737::FUN_00737460(Actor* actor)
         switch (target->FUN_005ad6b0())
         {
         case 1:
-            if (weapon != target->FUN_005ad6d0())
+            if (weapon != target->PackageTarget_GetTargObject())
             {
-                actor->Actor_QueueEquipObject(target->FUN_005ad6d0(), 1, 0, true, false, true);
+                actor->Actor_QueueEquipObject(target->PackageTarget_GetTargObject(), 1, 0, true, false, true);
                 return true;
             }
             break;
@@ -104714,31 +104756,31 @@ bool Proc737::FUN_00737460(Actor* actor)
     {
         Anim* animation = actor->v1e4();
         ItemEntry* ammo2 = v14c();
-        bool needReloadA = ammo2 && ammo2->FUN_007270f0() <= 1 && weapon && weapon->ammoPerShot > 0;
+        bool needReloadA = ammo2 && ammo2->BaseProcess_GetCurrentPackage() <= 1 && weapon && weapon->ammoPerShot > 0;
         bool reloading = actor->FUN_006f7770() || (animation && animation->reloadAnim != 0xff);
         int groupType2 = TESAnimGroup_GetType(animation->GetGroup4());
         bool attacking = groupType2 >= 0x18 && groupType2 <= 0x8a;
         bool crouchTmp = !attacking && (needReloadA || reloading);
-        bool idle = FUN_0054b750(animation->GetGroup0()) == 1;
+        bool idle = TESAnimGroup_GetMove(animation->GetGroup0()) == 1;
         actor->forceSneak = crouchTmp;
         if (needReloadA)
         {
             if (attacking)
             {
-                animation->FUN_0045e4c0(4, false);
+                animation->Animation_BlendOut(4, false);
             }
             else if (idle && !reloading)
             {
                 Sequence* sequence = animation->sequence0;
                 bool sequenceDone = sequence && sequence->state == 1;
                 if (sequenceDone)
-                    actor->FUN_006f7750();
+                    actor->QueueReload();
             }
         }
         if (crouchTmp || idle || (needReloadA && attacking))
         {
             if (combatTarget2)
-                FUN_0072fa30(actor, combatTarget2, false);
+                HighProcess_AimAtTarget(actor, combatTarget2, false);
             if (combatTarget2)
                 v630(combatTarget2);
             return false;
@@ -104747,7 +104789,7 @@ bool Proc737::FUN_00737460(Actor* actor)
 
     if (!package->v13c(actor, 0, -1.0f, 0))
     {
-        FUN_00756290(actor);
+        MiddleHighProcess_ClearShootingAction(actor);
         v284(actor, -1);
         return false;
     }
@@ -104793,7 +104835,7 @@ bool Proc737::FUN_00737460(Actor* actor)
         {
             actor->Actor_QueueEquipObject(entry3->object, 1, 0, true, false, true);
             entry3->FUN_0047fd30();
-            DAT_01090a78.FUN_0086ba60(entry3);
+            DAT_01090a78.MemoryManager_Deallocate(entry3);
         }
         return true;
     }
@@ -104806,7 +104848,7 @@ bool Proc737::FUN_00737460(Actor* actor)
         return true;
     }
     if (canFire3 && combatTarget2 && locRef != combatTarget2)
-        canFire3 = FUN_0072fa30(actor, combatTarget2, false);
+        canFire3 = HighProcess_AimAtTarget(actor, combatTarget2, false);
     if (canFire3 && package->FUN_005a4020() && combatTarget2)
     {
         if (combatTarget2->vfc())
@@ -104821,10 +104863,10 @@ bool Proc737::FUN_00737460(Actor* actor)
 
     if (canFire3 && kData->holdFire)
     {
-        float targetDistSqr = actor->FUN_004edbf0(combatTarget2, 0, 0);
+        float targetDistSqr = actor->TESObjectREFR_GetDistanceFromReference(combatTarget2, 0, 0);
         targetDistSqr = targetDistSqr * targetDistSqr;
         DetectionNode* node2 = pDetectionEventList;
-        while (node2 && !node2->FUN_00645c20())
+        while (node2 && !node2->BSSimpleList_IsEmpty())
         {
             DetectionData* detected = node2->item;
             node2 = node2->next;
@@ -104840,7 +104882,7 @@ bool Proc737::FUN_00737460(Actor* actor)
             iOffset.FUN_00432ba0(*actor->v1f4());
             if (iOffset.FUN_0046c090() >= targetDistSqr)
                 continue;
-            float angle_ = FUN_00477b20(&iOffset);
+            float angle_ = GetZAngleFromVector(&iOffset);
             float delta;
             float aDiff = GetAngleDelta(actor->v2bc(0), angle_, &delta);
             if (FloatAbs(aDiff) < DAT_00e09584)
@@ -104878,9 +104920,9 @@ bool Proc737::FUN_00737460(Actor* actor)
                 if (combatTarget2 && combatTarget2->v100())
                 {
                     Actor* opponent = (Actor*)combatTarget2;
-                    if (attackRoll >= 40 && (opponent->FUN_006f7370() == 2 || opponent->FUN_006f7370() == 4))
+                    if (attackRoll >= 40 && (opponent->Actor_GetAnimAction() == 2 || opponent->Actor_GetAnimAction() == 4))
                     {
-                        actor->FUN_00707830(true);
+                        actor->Actor_SetBlock(true);
                         m_fSecondAnimationValue = DAT_00db9220;
                         return false;
                     }
@@ -104909,13 +104951,13 @@ bool Proc737::FUN_00737460(Actor* actor)
                     }
                 }
                 Point3 powerDelta;
-                if (attackGroupA != -1 && FUN_007996e0(actor, attackGroupA, &powerDelta) && powerDelta.y != 0.0)
+                if (attackGroupA != -1 && CombatController_GetPowerAttackDelta(actor, attackGroupA, &powerDelta) && powerDelta.y != 0.0)
                     attackGroupA = attackRoll <= 20 ? 0x1a : 0x20;
                 if (actor->FUN_0045c200() && !v1b0() && !actor->swimming)
                     attackGroupA = 0x5c;
                 if (!actor->FUN_006fcb00())
                 {
-                    if (attackGroupA != -1 && actor->FUN_0070e560(attackGroupA))
+                    if (attackGroupA != -1 && actor->Actor_QueueAttack(attackGroupA))
                         m_fSecondAnimationValue = 0.8f;
                 }
                 else
@@ -104925,7 +104967,7 @@ bool Proc737::FUN_00737460(Actor* actor)
             }
             else if (actor->FUN_006fcb00())
             {
-                actor->FUN_00707830(false);
+                actor->Actor_SetBlock(false);
             }
         }
     }
@@ -104934,8 +104976,8 @@ bool Proc737::FUN_00737460(Actor* actor)
         v390(actor);
         v430(false);
         if (combatTarget2)
-            FUN_0072fa30(actor, combatTarget2, false);
-        if (!package->v13c(actor, 0, -1.0f, 0) && actor->FUN_006f7370() == -1 && actor->v1e4()->FUN_0045e180())
+            HighProcess_AimAtTarget(actor, combatTarget2, false);
+        if (!package->v13c(actor, 0, -1.0f, 0) && actor->Actor_GetAnimAction() == -1 && actor->v1e4()->Animation_SpecialIdleDonePlaying())
             v284(actor, -1);
         if (m_fFirstAnimationValue <= 0.0)
             m_fSecondAnimationValue -= DAT_01090bac;
@@ -104983,8 +105025,8 @@ struct Cell0073CF {
 struct Crime0073CF { unsigned key; Vec0073CF position; unsigned unk10,unk14; Actor0073CF* subject; };
 struct Record0073CF { unsigned unk00,unk04; int severity; Vec0073CF position; float time; void Stamp(float t){*(unsigned*)&time=*(unsigned*)&t;} unsigned short unk1c; unsigned char alarm; unsigned char unk1f; int calculated; };
 struct List0073CF { unsigned first,second; void FUN_006c8220(); };
-struct Setting0073CF { float* FUN_00401eb0(); int* FUN_004241e0(); };
-struct World0073CF { float FUN_00617c50(int); };
+struct Setting0073CF { float* CombatController_SetActualMoveMode(); int* FUN_004241e0(); };
+struct World0073CF { float FaderManager_GetFaderAlpha(int); };
 struct Values0073CF { unsigned unk00; int FUN_005a29a0(int); };
 struct Process73CF {
  virtual void unknownVirtual000();
@@ -106145,17 +106187,17 @@ struct Actor0073CF : Mobile73CF {
  unsigned unknown580;
  unsigned char player584;
  void FUN_0073cf20(Actor0073CF* source,float delta);
- bool FUN_006f7ba0();
- float FUN_004edbf0(Actor0073CF*,int,int);
+ bool Actor_GetGhost();
+ float TESObjectREFR_GetDistanceFromReference(Actor0073CF*,int,int);
  bool Actor_IsInCombatWithActor(Actor0073CF*);
- bool FUN_00710630(Actor0073CF*,int,unsigned*,int);
+ bool Actor_GetShouldAttackActor(Actor0073CF*,int,unsigned*,int);
  bool FUN_00739520(Actor0073CF*,Actor0073CF*);
  bool FUN_00730130(Actor0073CF*,Actor0073CF*);
- int FUN_007086f0(int,Actor0073CF*,unsigned char*,unsigned char,int,unsigned char,unsigned char*);
- bool FUN_007060d0(const Vec0073CF*,int,int);
+ int Actor_GetDetectionLevelAgainstActor(int,Actor0073CF*,unsigned char*,unsigned char,int,unsigned char,unsigned char*);
+ bool Actor_LineOfSight_2(const Vec0073CF*,int,int);
  bool FUN_006f6220(const Vec0073CF*,float);
  bool Actor_GetAlert();
- float FUN_004e7e00(const Vec0073CF*);
+ float TESObjectREFR_GetDistanceFromPoint(const Vec0073CF*);
  unsigned char FUN_0076d1f0(bool*);
 };
 extern Actor0073CF* DAT_0107a104;
@@ -106168,17 +106210,17 @@ extern unsigned DAT_0107c0c4;
 extern unsigned char DAT_0108c3e5;
 extern const float DAT_00eaad58=0.0f,DAT_00e129e0=8192.0f,DAT_00dbcbd0=2.0f; extern float DAT_00f61794; extern float DAT_0108cba0,DAT_00f5e1f4;
 extern Setting0073CF DAT_00f5e34c,DAT_00f5e2e0,DAT_00f5e340,DAT_00f60a7c;
-int __cdecl FUN_00580d50(int,int,float,int,int,bool,bool,unsigned char,unsigned,int,bool);
+int __cdecl AiFormulas_GetDetectedEvent(int,int,float,int,int,bool,bool,unsigned char,unsigned,int,bool);
 
 // pdb: HighProcess::RunDetection | HighProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor, fnumber
 void Actor0073CF::FUN_0073cf20(Actor0073CF* source,float delta)
 {
  list384.FUN_006c8220(); list38C.FUN_006c8220();
- if(DAT_01075974->FUN_00617c50(1)>DAT_00eaad58) return;
+ if(DAT_01075974->FaderManager_GetFaderAlpha(1)>DAT_00eaad58) return;
  if(source->Disabled()) return;
- if(source->kindFC==4 && source->FUN_006f7ba0()) return;
- if(source->FUN_004edbf0(DAT_0107a104,0,0)>=DAT_00e129e0) return;
+ if(source->kindFC==4 && source->Actor_GetGhost()) return;
+ if(source->TESObjectREFR_GetDistanceFromReference(DAT_0107a104,0,0)>=DAT_00e129e0) return;
  if(!DAT_0108c3e5) return;
  reset2BE=0;
  DAT_0107b5ec.FUN_006c8220();
@@ -106198,24 +106240,24 @@ void Actor0073CF::FUN_0073cf20(Actor0073CF* source,float delta)
   unsigned detectDistance=0;
   bool detected=false;
   if(sourceMode && source->Actor_IsInCombatWithActor(player)) detected=true;
-  else if(source->FUN_00710630(player,0,&detectDistance,1)) detected=true;
+  else if(source->Actor_GetShouldAttackActor(player,0,&detectDistance,1)) detected=true;
   if(sourceMode && !FUN_00739520(source,player)) {
    Clear(DAT_0107a104,0); player->GetProcess()->Clear(source,1);
   } else {
 
-   score=source->FUN_007086f0(1,player,&alarm,playerMode,0,sourceMode,&mode);
+   score=source->Actor_GetDetectionLevelAgainstActor(1,player,&alarm,playerMode,0,sourceMode,&mode);
    int calculated=-100;
-   if((float)score<=*DAT_00f5e34c.FUN_00401eb0() && player->GetProcess()->Crime(player) && detected && (!sourceMode || FUN_00730130(source,player))) {
+   if((float)score<=*DAT_00f5e34c.CombatController_SetActualMoveMode() && player->GetProcess()->Crime(player) && detected && (!sourceMode || FUN_00730130(source,player))) {
     Crime0073CF* crime=player->GetProcess()->Crime(player);
     int rounded=static_cast<int>(source->GetProcess()->RoundedValue());
     bool cellFlag=true;
     if(crime && crime->subject && crime->subject->cell) cellFlag=!(crime->subject->cell->flags24&1);
     const Vec0073CF* position=&crime->position;
-    bool relation=source->FUN_007060d0(position,1,1);
-    bool close=false; if(relation && source->FUN_006f6220(position,*DAT_00f5e2e0.FUN_00401eb0()))close=true;
+    bool relation=source->Actor_LineOfSight_2(position,1,1);
+    bool close=false; if(relation && source->FUN_006f6220(position,*DAT_00f5e2e0.CombatController_SetActualMoveMode()))close=true;
     unsigned char currentMode=source->modeF8; bool special=source->state19C==9;
-    calculated=FUN_00580d50(source->values.FUN_005a29a0(0x2a),relation,source->FUN_004e7e00(position),0,rounded,special,source->Actor_GetAlert(),currentMode,crime->key,close,cellFlag);
-    if(calculated>score && (float)calculated>*DAT_00f5e340.FUN_00401eb0()) score=static_cast<int>(*DAT_00f5e340.FUN_00401eb0())+1;
+    calculated=AiFormulas_GetDetectedEvent(source->values.FUN_005a29a0(0x2a),relation,source->TESObjectREFR_GetDistanceFromPoint(position),0,rounded,special,source->Actor_GetAlert(),currentMode,crime->key,close,cellFlag);
+    if(calculated>score && (float)calculated>*DAT_00f5e340.CombatController_SetActualMoveMode()) score=static_cast<int>(*DAT_00f5e340.CombatController_SetActualMoveMode())+1;
    }
    Vec0073CF position=*player->Position();
    Record0073CF* record=CreateRecord(player,0,alarm,score,0,mode,sourceMode);
@@ -106237,32 +106279,32 @@ void Actor0073CF::FUN_0073cf20(Actor0073CF* source,float delta)
   if(candidate->CandidateFlags()&1) continue;
   if(!candidate->IsActor()) continue;
   if(candidate==source) continue;
-   float distance=source->FUN_004edbf0(candidate,0,0);
+   float distance=source->TESObjectREFR_GetDistanceFromReference(candidate,0,0);
    if(!sourceMode || source==DAT_0107a104 || FUN_00739520(source,candidate)) {
-    if(distance<=range && candidate->FUN_004edbf0(DAT_0107a104,0,0)<=DAT_00e129e0) {
+    if(distance<=range && candidate->TESObjectREFR_GetDistanceFromReference(DAT_0107a104,0,0)<=DAT_00e129e0) {
      unsigned char alarm=0; bool relation=false;
      unsigned char candidateMode=(candidate==DAT_0107a104)?DAT_0107a104->FUN_0076d1f0(&relation):candidate->State(1);
      unsigned char mode=sourceMode;
      int calculated=-100;
      if(distance<=DAT_00dbcbd0) {score=100;alarm=1;mode=1;}
-     else score=source->FUN_007086f0(1,candidate,&alarm,candidateMode,0,0,&mode);
+     else score=source->Actor_GetDetectionLevelAgainstActor(1,candidate,&alarm,candidateMode,0,0,&mode);
      unsigned detectionDistance=0;
-     if((float)score<=*DAT_00f5e34c.FUN_00401eb0() && candidate->GetProcess()->Crime(candidate)) {
+     if((float)score<=*DAT_00f5e34c.CombatController_SetActualMoveMode() && candidate->GetProcess()->Crime(candidate)) {
 
-      if((sourceMode && source->Actor_IsInCombatWithActor(candidate) || source->FUN_00710630(candidate,0,&detectionDistance,1)) && (!sourceMode || FUN_00730130(source,candidate))) {
+      if((sourceMode && source->Actor_IsInCombatWithActor(candidate) || source->Actor_GetShouldAttackActor(candidate,0,&detectionDistance,1)) && (!sourceMode || FUN_00730130(source,candidate))) {
        Crime0073CF* crime=candidate->GetProcess()->Crime(candidate);
        int rounded=static_cast<int>(source->GetProcess()->RoundedValue());
        bool cellFlag=true;
        if(crime && crime->subject && crime->subject->cell) cellFlag=!(crime->subject->cell->flags24&1);
        const Vec0073CF* position=&crime->position;
-       bool passed=source->FUN_007060d0(position,1,1);
-       bool close=false; if(passed && source->FUN_006f6220(position,*DAT_00f5e2e0.FUN_00401eb0()))close=true;
+       bool passed=source->Actor_LineOfSight_2(position,1,1);
+       bool close=false; if(passed && source->FUN_006f6220(position,*DAT_00f5e2e0.CombatController_SetActualMoveMode()))close=true;
        unsigned char currentMode=source->modeF8; bool special=source->state19C==9;
-       calculated=FUN_00580d50(source->values.FUN_005a29a0(0x2a),passed,source->FUN_004e7e00(position),0,rounded,special,source->Actor_GetAlert(),currentMode,crime->key,close,cellFlag);
-       if(calculated>score && (float)calculated>*DAT_00f5e340.FUN_00401eb0()) score=static_cast<int>(*DAT_00f5e340.FUN_00401eb0())+1;
+       calculated=AiFormulas_GetDetectedEvent(source->values.FUN_005a29a0(0x2a),passed,source->TESObjectREFR_GetDistanceFromPoint(position),0,rounded,special,source->Actor_GetAlert(),currentMode,crime->key,close,cellFlag);
+       if(calculated>score && (float)calculated>*DAT_00f5e340.CombatController_SetActualMoveMode()) score=static_cast<int>(*DAT_00f5e340.CombatController_SetActualMoveMode())+1;
       }
      }
-     int level=0; if((float)score>*DAT_00f5e34c.FUN_00401eb0())level=3;
+     int level=0; if((float)score>*DAT_00f5e34c.CombatController_SetActualMoveMode())level=3;
      Record0073CF* record=CreateRecord(candidate,level,alarm,score,0,mode,sourceMode);
      if(score>0) candidate->GetProcess()->CreateRecord(source,level,alarm,score,1,mode,candidateMode);
      else candidate->GetProcess()->Clear(source,1);
@@ -106341,7 +106383,7 @@ class PtrA : public Ptr<RefA>
 {
 public:
     using Ptr<RefA>::operator=;
-    PtrA& FUN_008e9600(const PtrA& other);
+    PtrA& NiPointer_OperatorAssign_4(const PtrA& other);
     PtrA& FUN_008e9650(RefA* object);
 };
 class PtrB : public Ptr<RefB>
@@ -106574,7 +106616,7 @@ void Process::FUN_00736c60(RefA* a, RefB* b)
 {
     if (!a && !b)
     {
-        unk34c.FUN_008e9600(unk350);
+        unk34c.NiPointer_OperatorAssign_4(unk350);
         unk354 = unk358;
         unk350.FUN_008e9650(0);
         unk358 = 0;
@@ -106595,16 +106637,16 @@ void Process::FUN_00736c60(RefA* a, RefB* b)
 
 // @f3 0x0072a2e0
 namespace f3m_0072a2e0 {
-struct MemoryManager { void FUN_0086ba60(void*); };
+struct MemoryManager { void MemoryManager_Deallocate(void*); };
 extern MemoryManager DAT_01090a78;
 struct Obj {
     void* data;
-    void FUN_0072a2e0();
+    void CharacterProgression_DeleteData();
 };
 // pdb: CharacterProgression::DeleteData | FalloutCharacterProgression.obj | fnv360_0822_retail, call_seq, medium
-void Obj::FUN_0072a2e0() {
+void Obj::CharacterProgression_DeleteData() {
     if (data) {
-        DAT_01090a78.FUN_0086ba60(data);
+        DAT_01090a78.MemoryManager_Deallocate(data);
         data = 0;
     }
 }
@@ -106619,10 +106661,10 @@ struct MemoryHeap {
 };
 struct Target {
     ~Target();
-    void* FUN_0072a2c0(unsigned int flags);
+    void* Creature_ScalarDeletingDestructor(unsigned int flags);
 };
 // pdb: Creature::`scalar deleting destructor' | Creature.obj | fnv360_0822_retail, vtable_prefix, high
-void* Target::FUN_0072a2c0(unsigned int flags) {
+void* Target::Creature_ScalarDeletingDestructor(unsigned int flags) {
     this->~Target();
     if (flags & 1) {
         reinterpret_cast<MemoryHeap&>(g_heap_0072a2c0).Free(this);
@@ -106910,8 +106952,8 @@ struct Character {
     void Actor_Update(float);
     void Character_Update(float);
 };
-FaceRoot* __cdecl FUN_00aab440(FaceRoot*, void*, bool);
-FaceNode* __cdecl FUN_00424d50(const unsigned int*, FaceRoot*);
+FaceRoot* __cdecl BSUtilities_GetObjectByName_2(FaceRoot*, void*, bool);
+FaceNode* __cdecl BSFaceGenMorphData_DynamicCast(const unsigned int*, FaceRoot*);
 bool __cdecl FUN_004343e0(const unsigned int*, void*);
 
 // pdb: Character::Update | Character.obj | fnv360_0822_retail, vtable_prefix + bridge(vtable_prefix|vtable_prefix), high
@@ -106929,17 +106971,17 @@ void Character::Character_Update(float afDelta)
     FaceRoot* animRoot = process->GetRoot();
     if (!head)
     {
-        head = FUN_00424d50(&DAT_01073bd4, FUN_00aab440(scene, DAT_0106e860, true));
+        head = BSFaceGenMorphData_DynamicCast(&DAT_01073bd4, BSUtilities_GetObjectByName_2(scene, DAT_0106e860, true));
         process->SetHead(head);
     }
     if (!skinned)
     {
-        skinned = FUN_00424d50(&DAT_01073bd4, FUN_00aab440(scene, DAT_0106e864, true));
+        skinned = BSFaceGenMorphData_DynamicCast(&DAT_01073bd4, BSUtilities_GetObjectByName_2(scene, DAT_0106e864, true));
         process->SetSkinnedHead(skinned);
     }
     if (!animRoot)
     {
-        animRoot = FUN_00aab440(scene, DAT_0106e868, true);
+        animRoot = BSUtilities_GetObjectByName_2(scene, DAT_0106e868, true);
         process->SetRoot(animRoot);
     }
     if (head && !head->GetSelectiveUpdate())
@@ -107240,11 +107282,11 @@ struct Obj {
     int unk00; int unk04;
     Pool* pool;
     Node* head;
-    bool FUN_00726530(Data* out);
+    bool BSTCommonLLMessageQueue_DoTryPop(Data* out);
 };
 // pdb: BSTCommonLLMessageQueue<MobileObjectMessage>::DoTryPop | AITaskManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aMessage
-bool Obj::FUN_00726530(Data* out) {
+bool Obj::BSTCommonLLMessageQueue_DoTryPop(Data* out) {
     Node* n = head;
     if (n) {
         *out = n->data;

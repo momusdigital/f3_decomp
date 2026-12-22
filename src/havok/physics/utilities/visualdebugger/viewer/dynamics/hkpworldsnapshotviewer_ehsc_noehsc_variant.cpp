@@ -50,7 +50,7 @@ struct FUN_00c7be20_arr
     unsigned int m_capFlags;
 };
 void* __cdecl FUN_00c85750() throw();
-void __cdecl FUN_00c908c0(void* allocator, FUN_00c7be20_arr* self, unsigned int newCap, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* allocator, FUN_00c7be20_arr* self, unsigned int newCap, int elemSize);
 struct FUN_00c7be20_cls
 {
     int unk00;
@@ -157,7 +157,7 @@ struct NineIntegerRecord
 void* __cdecl FUN_00c85750() throw();
 
 struct FUN_00c7be20_arr;
-void __cdecl FUN_00c908c0(void* allocator, FUN_00c7be20_arr* self, unsigned int newCap, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* allocator, FUN_00c7be20_arr* self, unsigned int newCap, int elemSize);
 
 inline hkMemoryAllocator& containerHeap()
 {
@@ -201,7 +201,7 @@ struct hkCharArray
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, (FUN_00c7be20_arr*)this, newSize, 1);
+            InitSetting_iMaxArrowsInQuiver(&alloc, (FUN_00c7be20_arr*)this, newSize, 1);
         }
     }
     void SetSizeAndGrow(int n)
@@ -238,7 +238,7 @@ extern int DAT_01268fc4;
 
 struct hkpWorld;
 
-hkBool __cdecl FUN_00cc0d60(hkpWorld* world, hkArrayStreamWriter* writer, hkBool binary,
+hkBool __cdecl hkpHavokSnapshot_save_2(hkpWorld* world, hkArrayStreamWriter* writer, hkBool binary,
                             const StructureLayoutRules* rules, int aiFlags);
 
 struct hkDisplaySerializeOStream
@@ -246,7 +246,7 @@ struct hkDisplaySerializeOStream
     void hkOArchive_write32u(int n);
     void hkOArchive_write8u(unsigned int b);
     void WriteInt(int n);
-    void FUN_00d607b0(const char* buf, int n);
+    void hkOArchive_writeRaw(const char* buf, int n);
 };
 
 struct hkProcessHandler
@@ -314,7 +314,7 @@ struct FUN_00d63040_cls
     hkpPhysicsContext* m_iValueAtOffset0C;
     hkBool m_convertToPC;
 
-    void FUN_00d63040(float frameTimeInMs);
+    void hkpWorldSnapshotViewer_step(float frameTimeInMs);
 };
 
 // @f3 0x009ef520
@@ -327,12 +327,12 @@ struct Heap {
     int unk38, unk3C, unk40, unk44;
     void* head2;
     int count2;
-    void FUN_008f6d90(void* p, int bytes, int tag);
-    void FUN_008f6890(int row, void* p, int tag);
+    void hkThreadMemory_deallocateChunk(void* p, int bytes, int tag);
+    void hkThreadMemory_onRowFull(int row, void* p, int tag);
 };
 __declspec(dllimport) Heap* __stdcall FUN_00d9b080(int) throw();
 struct CharArray;
-void __cdecl FUN_00901e90(CharArray* arr, int newCap, int elemSize);
+void __cdecl hkArrayUtil__reserve(CharArray* arr, int newCap, int elemSize);
 struct CharArray {
     char* m_data;
     int m_size;
@@ -342,7 +342,7 @@ struct CharArray {
         if ((m_cap & 0x80000000) == 0) {
             int bytes = m_cap & 0x3fffffff;
             Heap* h = FUN_00d9b080(DAT_010f3170);
-            h->FUN_008f6d90(m_data, bytes, 0x17);
+            h->hkThreadMemory_deallocateChunk(m_data, bytes, 0x17);
         }
     }
     int getCapacity() const { return m_cap & 0x3fffffff; }
@@ -350,14 +350,14 @@ struct CharArray {
         int cap = getCapacity();
         if (cap < n) {
             int cap2 = 2 * cap;
-            FUN_00901e90(this, (n < cap2) ? cap2 : n, 1);
+            hkArrayUtil__reserve(this, (n < cap2) ? cap2 : n, 1);
         }
     }
     void setSize(int n) { reserve(n); m_size = n; }
     void operator delete(void* p) {
         Heap* h = FUN_00d9b080(DAT_010f3170);
         if (*(volatile int*)&h->count2 >= h->limit)
-            h->FUN_008f6890(2, p, 0x17);
+            h->hkThreadMemory_onRowFull(2, p, 0x17);
         else {
             void* head = h->head2;
             ++h->count2;
@@ -383,13 +383,13 @@ public:
     }
 };
 namespace q2 {
-hkBool __cdecl FUN_00cc0d60(hkpWorld* world, FUN_00943bb0* writer, hkBool binary,
+hkBool __cdecl hkpHavokSnapshot_save_2(hkpWorld* world, FUN_00943bb0* writer, hkBool binary,
                             const StructureLayoutRules* rules, int aiFlags);
 }
 
 // pdb: hkpWorldSnapshotViewer::step | hkpWorldSnapshotViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: frameTimeInMs
-void FUN_00d63040_cls::FUN_00d63040(float frameTimeInMs)
+void FUN_00d63040_cls::hkpWorldSnapshotViewer_step(float frameTimeInMs)
 {
     int wi = 0;
     if (m_pDisplayStream)
@@ -402,7 +402,7 @@ void FUN_00d63040_cls::FUN_00d63040(float frameTimeInMs)
         for (; wi < m_iValueAtOffset0C->getNumWorlds(); ++wi)
         {
             storage.setSize(0);
-            q2::FUN_00cc0d60(m_iValueAtOffset0C->getWorld(wi), &sw, true, &rules, 0);
+            q2::hkpHavokSnapshot_save_2(m_iValueAtOffset0C->getWorld(wi), &sw, true, &rules, 0);
             int length = storage.m_size;
             if (length >= 1)
             {
@@ -413,7 +413,7 @@ void FUN_00d63040_cls::FUN_00d63040(float frameTimeInMs)
                 m_pDisplayStream->hkOArchive_write8u(rules.m_bReusePaddingOptimization);
                 m_pDisplayStream->hkOArchive_write8u(rules.m_bEmptyBaseClassOptimization);
                 m_pDisplayStream->WriteInt(length);
-                m_pDisplayStream->FUN_00d607b0(storage.m_data, length);
+                m_pDisplayStream->hkOArchive_writeRaw(storage.m_data, length);
             }
         }
     }

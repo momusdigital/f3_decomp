@@ -3,11 +3,11 @@
 
 struct FUN_00ca86c0_class
 {
-    unsigned char __thiscall FUN_00ca86c0();
+    unsigned char __thiscall NiTask_Clear();
 };
 // @f3 0x005af1d0
 // pdb: NiTask::Clear | BSTECreateTask.obj | fnv360_0822_retail, vtable, medium
-unsigned char FUN_00ca86c0_class::FUN_00ca86c0()
+unsigned char FUN_00ca86c0_class::NiTask_Clear()
 {
     unsigned int kind = *(unsigned int*)((char*)this + 8);
     if (kind == 4u || kind == 3u)
@@ -262,8 +262,8 @@ struct FUN_00ca8800_Class
     AudioInterface interfaceE0;
     void hkpRigidBody_setPosition(int value);
 };
-extern "C" void __cdecl FUN_00ca8700(FUN_00ca8800_Class* self);
-// Calls the interface's dispatch with value, then invokes FUN_00ca8700 on this object.
+extern "C" void __cdecl hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(FUN_00ca8800_Class* self);
+// Calls the interface's dispatch with value, then invokes hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody on this object.
 // @f3 0x0090d5f0
 struct FUN_00ca8800_ClassOrig
 {
@@ -282,7 +282,7 @@ void FUN_00ca8800_Class::hkpRigidBody_setPosition(int value)
 {
     FUN_00ca8800_ClassOrig* self = (FUN_00ca8800_ClassOrig*)this;
     self->interface.vtbl->dispatch(&self->interface, value);
-    FUN_00ca8700(this);
+    hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(this);
 }
 
 
@@ -306,7 +306,7 @@ struct CA8830Member
 
 struct CA8830Object;
 
-void __cdecl FUN_00ca8700(CA8830Object* obj);
+void __cdecl hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(CA8830Object* obj);
 
 struct CA8830Object
 {
@@ -344,7 +344,7 @@ struct SubObject
     SubObjectVtbl* m_pVtbl;
 };
 
-void __cdecl FUN_00ca8700(void* apOwner);
+void __cdecl hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(void* apOwner);
 
 struct FUN_00ca8860_cls
 {
@@ -408,7 +408,7 @@ struct FUN_00ca8860_cls
     void hkpRigidBody_setPositionAndRotation(int aiFirst, int aiSecond);
 };
 
-// Calls the sub-object's Do virtual with aiFirst and aiSecond, then invokes FUN_00ca8700 on this.
+// Calls the sub-object's Do virtual with aiFirst and aiSecond, then invokes hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody on this.
 // @f3 0x0090d650
 struct FUN_00ca8860_body
 {
@@ -472,7 +472,7 @@ void FUN_00ca8860_cls::hkpRigidBody_setPositionAndRotation(int aiFirst, int aiSe
 {
     FUN_00ca8860_body* body = (FUN_00ca8860_body*)this;
     body->m_sub.m_pVtbl->Do(&body->m_sub, aiFirst, aiSecond);
-    FUN_00ca8700(this);
+    hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(this);
 }
 
 
@@ -493,6 +493,7 @@ struct FUN_00ca9270 : BaseRecord
 
 // Constructs the object by forwarding apFirst and apSecond to BaseRecord with flag 0, then sets m_c08 to 2.
 // @fnv 0x00ca9270
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpSphereMotion::hkpSphereMotion | hkpRigidBody.obj | tesv_win, hash, low
 FUN_00ca9270::FUN_00ca9270(void* apFirst, void* apSecond) : BaseRecord(apFirst, apSecond, 0)
 {
@@ -785,7 +786,7 @@ struct S_00ca8630_Class
     unsigned int unkd8;
     unsigned int unkdc;
     S_00ca8630_Sub unke0;
-    void FUN_00ca8630(bool f);
+    void hkpRigidBody_enableDeactivation(bool f);
 };
 // @f3 0x0090c670
 namespace n90c670 {
@@ -1062,7 +1063,7 @@ void View::Apply(int mode)
 
 // pdb: hkpRigidBody::enableDeactivation | hkpRigidBody.obj | fnv360_0822_retail, call_gap, medium, conflict (bridge: hkpMotion::enableDeactivation)
 // pdb params: _enableDeactivation
-void S_00ca8630_Class::FUN_00ca8630(bool f)
+void S_00ca8630_Class::hkpRigidBody_enableDeactivation(bool f)
 {
     reinterpret_cast<n90c670::View*>(this)->Apply(*(int*)&f);
 }
@@ -1090,7 +1091,7 @@ struct CA8890Member
 
 struct CA8890Object;
 
-void __cdecl FUN_00ca8700(CA8890Object* obj);
+void __cdecl hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(CA8890Object* obj);
 
 struct CA8890Object
 {
@@ -1172,7 +1173,7 @@ struct CA92A0MemoryRouter
 };
 
 extern "C" CA92A0MemoryRouter& __cdecl FUN_00c85750();
-void __cdecl FUN_00c908c0(CA92A0Allocator* alloc, void* array, int numElements, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(CA92A0Allocator* alloc, void* array, int numElements, int sizeElem);
 
 struct CA92A0Element
 {
@@ -1205,7 +1206,7 @@ struct CA92A0Array
         {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(CA92A0Element));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(CA92A0Element));
         }
     }
 
@@ -1458,7 +1459,7 @@ struct S_00ca84b0_Op
 
 struct S_00ca84b0_World
 {
-    void FUN_00c91160(const S_00ca84b0_Op& op);
+    void hkpWorld_queueOperation(const S_00ca84b0_Op& op);
     void FUN_00c91120();
     void FUN_00c91140();
 
@@ -1593,7 +1594,7 @@ struct S_00ca84b0_WorldStub
 
 {
 
-    void FUN_00902570(const S_00ca84b0_Op& op);
+    void hkpWorld_queueOperation(const S_00ca84b0_Op& op);
 
     void FUN_00902550();
 
@@ -1655,7 +1656,7 @@ int S_00ca84b0_Entity::hkpRigidBody_setShape(S_00ca84b0_Shape* shape)
 
         op.m_pCollisionShape = shape;
 
-        ((S_00ca84b0_WorldStub*)m_pOwningWorld)->FUN_00902570(op);
+        ((S_00ca84b0_WorldStub*)m_pOwningWorld)->hkpWorld_queueOperation(op);
 
         return 0;
 
@@ -1984,8 +1985,8 @@ struct S_00ca8f50_Src
 // Copies fields from this S_00ca8f50_Src into the given S_00ca8f50_Info, including vectors, a transform, and lookup-table values.
 // @f3 0x0090d210
 extern float DAT_00e35180[];
-struct SrcMethodC9 { bool FUN_0090c700(); };
-struct SubMethodC9 { float FUN_008f8410(); };
+struct SrcMethodC9 { bool hkpRigidBody_isDeactivationEnabled(); };
+struct SubMethodC9 { float hkpMotion_getMass_2(); };
 static __forceinline void copyFloatC9(char* out,int od,const char* in,int sd)
 {
     *(float*)(out+od) = *(const float*)(in+sd);
@@ -2001,7 +2002,7 @@ void S_00ca8f50_Src::hkpRigidBody_getCinfo(S_00ca8f50_Info* info)
     *(unsigned char*)(dst+0xb4) = *(const unsigned char*)(src+0xbc);
     *(unsigned char*)(dst+0xb5) = *(const unsigned char*)(src+0xbd);
     *(unsigned short*)(dst+0x0a) = *(const unsigned short*)(src+0x96);
-    *(unsigned char*)(dst+0xb1) = ((SrcMethodC9*)this)->FUN_0090c700();
+    *(unsigned char*)(dst+0xb1) = ((SrcMethodC9*)this)->hkpRigidBody_isDeactivationEnabled();
     copyFloatC9(dst,0x9c,src,0x84);
     *(unsigned char*)(dst+8) = *(const unsigned char*)(src+0x80);
     copyFloatC9(dst,0xa0,src,0x88);
@@ -2016,7 +2017,7 @@ void S_00ca8f50_Src::hkpRigidBody_getCinfo(S_00ca8f50_Info* info)
     copyFloatC9(dst,0x48,src,0x1b8);
     copyFloatC9(dst,0x4c,src,0x1bc);
     S_00ca8f50_Sub* sub=(S_00ca8f50_Sub*)((char*)this+0xd0);
-    info->m90=((SubMethodC9*)sub)->FUN_008f8410();
+    info->m90=((SubMethodC9*)sub)->hkpMotion_getMass_2();
     sub->getTransform(info->m50);
     *(unsigned char*)(dst+0xb0)=*(const unsigned char*)(src+0xd8);
     *(unsigned char*)(dst+0xb2)=*(const unsigned char*)(src+0x18e);
@@ -2164,7 +2165,7 @@ struct World
     unsigned char unk_d4;
     unsigned char unk_d5;
     unsigned char m_d6;
-    void __thiscall FUN_00c91160(void* op);
+    void __thiscall hkpWorld_queueOperation(void* op);
     void __thiscall FUN_00c91120();
     void __thiscall FUN_00c91140();
 };
@@ -2240,12 +2241,12 @@ struct Op
     void* entity;
 };
 
-extern void __cdecl FUN_00cf9c60(void* ents, int count, World* world);
+extern void __cdecl hkpSimulation_collideEntitiesBroadPhaseDiscrete(void* ents, int count, World* world);
 extern void __cdecl NotifyEntityRemoved(World* world, Entity* entity);
 
 // Processes an entity by dispatching an operation, updating the world manager, and handling post-processing callbacks based on world state.
 // @f3 0x0090d520
-// Proposed name (inferred, medium confidence): hkpRigidBody::updateBroadphaseAndResetCollisionInformationOfWarpedBody
+// name: inferred, medium confidence: hkpRigidBody::updateBroadphaseAndResetCollisionInformationOfWarpedBody
 struct ManagerFix;
 struct FlagByte
 {
@@ -2277,7 +2278,7 @@ struct WorldFix
     int unkc0;
     unsigned char unkc4, unkc5;
     unsigned char m_c6;
-    void __thiscall FUN_00c91160(void* op);
+    void __thiscall hkpWorld_queueOperation(void* op);
     void __thiscall FUN_00c91120();
 };
 struct ManagerFix
@@ -2293,7 +2294,7 @@ struct ManagerFix
     virtual void v8(void* ents, int count, WorldFix* world, FlagByte flags);
 };
 
-void __cdecl FUN_00ca8700(Entity* apEntity)
+void __cdecl hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(Entity* apEntity)
 {
     Op op;
     Entity* ents[1];
@@ -2307,7 +2308,7 @@ void __cdecl FUN_00ca8700(Entity* apEntity)
     {
         op.type = 0x15;
         op.entity = apEntity;
-        world->FUN_00c91160(&op);
+        world->hkpWorld_queueOperation(&op);
         return;
     }
 
@@ -2317,7 +2318,7 @@ void __cdecl FUN_00ca8700(Entity* apEntity)
         world->m_8->v8(ents, 1, world, FlagByte());
 
         if (apEntity->m_10 != 0)
-            FUN_00cf9c60(ents, 1, (World*)world);
+            hkpSimulation_collideEntitiesBroadPhaseDiscrete(ents, 1, (World*)world);
     }
 
     {

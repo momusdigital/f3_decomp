@@ -100,9 +100,9 @@ struct LodShaderBase
     char pad1[0x7c - 0x2c];
     LodObj* setA[4];
     LodObj* setB[2];
-    void FUN_00e814b0();
+    void NiD3DShader_RecreateRendererData();
 };
-// Releases the objects in setA when field28 is set, releases the objects in setB, then calls FUN_00e814b0 on the shader.
+// Releases the objects in setA when field28 is set, releases the objects in setB, then calls NiD3DShader_RecreateRendererData on the shader.
 // @fnv 0x00bd4ed0
 // pdb: DistantLODShader::RecreateRendererData | DistantLODShader.obj | fnv360_0822_retail, objrun_prop, medium
 void __fastcall ReleaseLodObjects(LodShaderBase* shader, int)
@@ -123,7 +123,7 @@ void __fastcall ReleaseLodObjects(LodShaderBase* shader, int)
         if (pObj)
             pObj->Release34();
     }
-    shader->FUN_00e814b0();
+    shader->NiD3DShader_RecreateRendererData();
 }
 
 extern "C" void* g_012023c8;
@@ -354,7 +354,7 @@ extern unsigned int _data_011c16bc;
 
 // @fnv 0x00bd5920
 // pdb: DistantLODShader::CreateShader | DistantLODShader.obj | fnv360_0822_retail, call_gap, medium
-FUN_00bd5670* FUN_00bd5920()
+FUN_00bd5670* DistantLODShader_CreateShader()
 {
     NiD3DVertexDeclaration* declaration = NiD3DVertexDeclaration::Create((NiRenderer*)DAT_011f9508, 4, 1);
 
@@ -478,12 +478,12 @@ struct BSShaderStandin
     unsigned char pad04[0x68];
     unsigned int field6c;
 
-    void FUN_00bd5320();
+    void DistantLODShader_ClearPassStages();
 };
 
 // @fnv 0x00bd5320
 // pdb: DistantLODShader::ClearPassStages | DistantLODShader.obj | fnv360_0822_retail, objrun, medium
-void BSShaderStandin::FUN_00bd5320()
+void BSShaderStandin::DistantLODShader_ClearPassStages()
 {
     vfn_74(field6c);
 }
@@ -504,7 +504,7 @@ struct FUN_00b66f20
 };
 struct MM_011f6238
 {
-    void FUN_00aa4060(void* ptr);
+    void MemoryManager_Deallocate(void* ptr);
 };
 extern MM_011f6238 DAT_011f6238;
 struct FUN_00bd5330 : FUN_00be0f10
@@ -569,7 +569,7 @@ FUN_00bd5330::~FUN_00bd5330()
     }
     void* allocated = instance94;
     count98 = 0;
-    DAT_011f6238.FUN_00aa4060(allocated);
+    DAT_011f6238.MemoryManager_Deallocate(allocated);
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* apValue);
@@ -849,8 +849,8 @@ struct LodCompiler
     NiPointer<NiRefObject> vertex[4];
     NiPointer<NiRefObject> pixel[2];
     void CompileDistanceLodShaders();
-    NiRefObject* FUN_00be0fe0(void*, void*, const char*, const char*);
-    NiRefObject* FUN_00be1750(void*, void*, unsigned int, const char*);
+    NiRefObject* BSShader_CompileVertexShaderHLSL(void*, void*, const char*, const char*);
+    NiRefObject* BSShader_CompilePixelShaderHLSL(void*, void*, unsigned int, const char*);
 };
 extern unsigned int DAT_011f91c0;
 extern "C" unsigned int __cdecl FUN_00bd5460(unsigned int);
@@ -901,11 +901,11 @@ void LodCompiler::CompileDistanceLodShaders()
         {
             FUN_00be0c00(vert[i].name, scratch);
             FUN_00406d00(name, 260, "DISTLOD1%03i.vso", i);
-            vertex[i] = FUN_00be0fe0(scratch, &vert[i].shader, "vs_1_1", name);
+            vertex[i] = BSShader_CompileVertexShaderHLSL(scratch, &vert[i].shader, "vs_1_1", name);
         }
         FUN_00be0c00(pix[0].name, scratch);
         FUN_00406d00(name, 260, "DISTLOD1%03i.pso", 0);
-        pixel[0] = FUN_00be1750(scratch, &pix[0].shader, uiShaderProfile, name);
+        pixel[0] = BSShader_CompilePixelShaderHLSL(scratch, &pix[0].shader, uiShaderProfile, name);
     }
     else
     {
@@ -913,11 +913,11 @@ void LodCompiler::CompileDistanceLodShaders()
         {
             FUN_00be0c00(vert[i].name, scratch);
             FUN_00406d00(name, 260, "DISTLOD2%03i.vso", i);
-            vertex[i] = FUN_00be0fe0(scratch, &vert[i].shader, "vs_2_0", name);
+            vertex[i] = BSShader_CompileVertexShaderHLSL(scratch, &vert[i].shader, "vs_2_0", name);
         }
         FUN_00be0c00(pix[1].name, scratch);
         FUN_00406d00(name, 260, "DISTLOD2%03i.pso", 1);
-        pixel[1] = FUN_00be1750(scratch, &pix[1].shader, uiShaderProfile, name);
+        pixel[1] = BSShader_CompilePixelShaderHLSL(scratch, &pix[1].shader, uiShaderProfile, name);
     }
 }
 

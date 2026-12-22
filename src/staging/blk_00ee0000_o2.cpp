@@ -259,13 +259,13 @@ void __cdecl FUN_00ee6dda()
     __imp__D3DXMatrixInverse();
 }
 
-// FUN_00ee6de0: 6-byte 'jmp [IAT]' forwarder to d3dx9_38 D3DXMatrixMultiply (stdcall, 3 args).
+// D3DXCreateBuffer: 6-byte 'jmp [IAT]' forwarder to d3dx9_38 D3DXMatrixMultiply (stdcall, 3 args).
 extern "C" __declspec(dllimport) void* __stdcall D3DXMatrixMultiply(void* pOut, const void* pM1, const void* pM2);
 
 // @fnv 0x00ee6de0
 // pdb: D3DXCreateBuffer | cbuffer.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: cBytes, ppBuffer
-void* __stdcall FUN_00ee6de0(void* pOut, const void* pM1, const void* pM2)
+void* __stdcall D3DXCreateBuffer(void* pOut, const void* pM1, const void* pM2)
 {
     return D3DXMatrixMultiply(pOut, pM1, pM2);
 }
@@ -285,13 +285,13 @@ int __stdcall FUN_00ee6de6(void* pDestSurface, const void* pDestPalette, const v
                                       ColorKey);
 }
 
-// FUN_00ee6dec: 6-byte jmp [IAT] stub forwarding to stdcall d3dx9_38 D3DXVec3Normalize.
+// D3DXGetShaderConstantTable: 6-byte jmp [IAT] stub forwarding to stdcall d3dx9_38 D3DXVec3Normalize.
 extern "C" __declspec(dllimport) void* __stdcall D3DXVec3Normalize(void* pOut, const void* pV);
 
 // @fnv 0x00ee6dec
 // pdb: D3DXGetShaderConstantTable | d3dx9shader.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pFunction, ppConstantTable
-void* __stdcall FUN_00ee6dec(void* pOut, const void* pV)
+void* __stdcall D3DXGetShaderConstantTable(void* pOut, const void* pV)
 {
     return D3DXVec3Normalize(pOut, pV);
 }
@@ -329,7 +329,7 @@ extern "C" __declspec(dllimport) D3DXMATRIX* __stdcall D3DXMatrixMultiplyTranspo
 // @fnv 0x00ee6dfe
 // pdb: D3DXAssembleShaderFromFileA | d3dx9shader.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: pSrcFile, pDefines, pInclude, Flags, ppShader, ppErrorMsgs
-D3DXMATRIX* __stdcall FUN_00ee6dfe(D3DXMATRIX* output, const D3DXMATRIX* first, const D3DXMATRIX* second)
+D3DXMATRIX* __stdcall D3DXAssembleShaderFromFileA(D3DXMATRIX* output, const D3DXMATRIX* first, const D3DXMATRIX* second)
 {
     return D3DXMatrixMultiplyTranspose(output, first, second);
 }
@@ -350,7 +350,7 @@ extern "C" __declspec(dllimport) long __stdcall DirectInput8Create(void* hinst, 
 
 // @fnv 0x00ee7f10
 // pdb: WSAAsyncSelect | WSOCK32.dll | tesv_win, call_seq, medium
-long __stdcall FUN_00ee7f10(void* hinst, unsigned long dwVersion, const void* riidltf, void** ppvOut, void* punkOuter)
+long __stdcall crt_WSAAsyncSelect(void* hinst, unsigned long dwVersion, const void* riidltf, void** ppvOut, void* punkOuter)
 {
     return DirectInput8Create(hinst, dwVersion, riidltf, ppvOut, punkOuter);
 }
@@ -658,7 +658,7 @@ FUN_00eea580::FUN_00eea580()
 class ItemEE88
 {
   public:
-    unsigned short FUN_00eea4e0();
+    unsigned short NiMaterialNodeLibrary_GetVersion();
 };
 
 class FUN_00ee8850_C
@@ -677,7 +677,7 @@ class FUN_00ee8850_C
     unsigned int GetTotalValue(int iType);
 };
 
-// Returns a base value from m_usValue0 or m_usValue2 shifted left by 16, plus the sum of FUN_00eea4e0 over all m_ppItems.
+// Returns a base value from m_usValue0 or m_usValue2 shifted left by 16, plus the sum of NiMaterialNodeLibrary_GetVersion over all m_ppItems.
 // @fnv 0x00ee8850
 // pdb: NiFragmentMaterial::GetProgramVersion | NiFragmentMaterial.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: eType
@@ -697,14 +697,14 @@ unsigned int FUN_00ee8850_C::GetTotalValue(int iType)
     {
         ItemEE88* pkItem = m_ppItems[i];
         if (pkItem)
-            uiResult += pkItem->FUN_00eea4e0();
+            uiResult += pkItem->NiMaterialNodeLibrary_GetVersion();
     }
     return uiResult;
 }
 
 // @fnv 0x00eea4e0
 // pdb: NiMaterialNodeLibrary::GetVersion | NiMaterialNodeLibrary.obj | fnv360_0822_retail, call_seq, medium
-unsigned short __fastcall FUN_00eea4e0(char* self, int edx)
+unsigned short __fastcall NiMaterialNodeLibrary_GetVersion(char* self, int edx)
 {
     return *reinterpret_cast<unsigned short*>(self + 0x18);
 }
@@ -716,7 +716,7 @@ extern "C" __declspec(dllimport) D3DXVECTOR4* __stdcall D3DXVec4Transform(D3DXVE
 
 // @fnv 0x00ee6e34
 // pdb: recv | WSOCK32.dll | tesv_win, objrun, medium
-D3DXVECTOR4* __stdcall FUN_00ee6e34(D3DXVECTOR4* output, const D3DXVECTOR4* input, const D3DXMATRIX* matrix)
+D3DXVECTOR4* __stdcall crt_recv(D3DXVECTOR4* output, const D3DXVECTOR4* input, const D3DXMATRIX* matrix)
 {
     return D3DXVec4Transform(output, input, matrix);
 }

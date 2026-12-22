@@ -973,7 +973,7 @@ class NiSkinInstance : public NiObject
     void SetBone(unsigned int, NiAVObject*);
 };
 const NiFixedString& FUN_004ab220();
-NiAVObject* FUN_004ade00(NiNode*, const NiFixedString&);
+NiAVObject* TESFurniture_Activate(NiNode*, const NiFixedString&);
 void TESFurniture_GetMarkerEnabled(char*, const char*, unsigned int);
 int FUN_00404dc0(const char*, const char*);
 extern "C" int __cdecl _strnicmp(const char*, const char*, unsigned int);
@@ -997,7 +997,7 @@ class ShadowSceneNode
 };
 ShadowSceneNode* FUN_00450b80(int);
 void FUN_00572220(bool);
-int FUN_00408b20(const char*, const char*);
+int SpellItem_InitializeData(const char*, const char*);
 class VATS
 {
 };
@@ -1005,7 +1005,7 @@ extern VATS DAT_011f2250;
 class TESDataHandler
 {
   public:
-    bool FUN_004226e0();
+    bool ExtraDismemberedLimbs_ScalarDeletingDestructor();
 };
 extern TESDataHandler* g_dataHandler;
 class BGSListForm;
@@ -1156,7 +1156,7 @@ class BSShaderPPLightingProperty
 const char* FUN_00464f30(const char*, bool);
 extern const char* DAT_01199e8c[2];
 void FUN_00b4f5e0(char*, const char*, const char*, bool);
-void FUN_00b55840(const char*, bool, NiPointer<NiTexture>&, bool, bool);
+void BSShaderManager_GetTexture(const char*, bool, NiPointer<NiTexture>&, bool, bool);
 NiTexture* FUN_004af8a0();
 class TESBipedModelForm
 {

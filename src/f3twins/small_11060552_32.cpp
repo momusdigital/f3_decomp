@@ -26,7 +26,7 @@ void FUN_008d5950(O_008d5950* p)
 
 // ---- family f258
 
-struct O_008f9b90 { void FUN_008f9b90(void*); };
+struct O_008f9b90 { void bhkWorldObject_SetCollisionGroup(void*); };
 
 struct A_008d5aa0 { char pad[0x10]; O_008f9b90* f10; };
 struct B_008d5aa0 { char pad[0xc]; void* fc; };
@@ -35,51 +35,52 @@ struct B_008d5aa0 { char pad[0xc]; void* fc; };
 void FUN_008d5aa0(A_008d5aa0* a, B_008d5aa0* b)
 {
     O_008f9b90* o = a->f10;
-    if (o) o->FUN_008f9b90(b->fc);
+    if (o) o->bhkWorldObject_SetCollisionGroup(b->fc);
 }
 
 // ---- family f259
 
 struct T_008d61d0 { void* a[100]; };
 extern T_008d61d0 DAT_00f79480;
-void __cdecl FUN_008d5790(int, void*, void*);
+void __cdecl bhkWorld_DoObjectRec(int, void*, void*);
 
 struct S_008d61d0 { char p[8]; int f8; };
 // pdb: bhkWorld::StartBatchingAdds | bhkWorld.obj | tesv_win, objopen_prop, low
 void FUN_008d61d0(int a, S_008d61d0* b)
 {
     void* h = DAT_00f79480.a[b->f8];
-    if (h) FUN_008d5790(a, b, h);
+    if (h) bhkWorld_DoObjectRec(a, b, h);
 }
 
 // ---- family f263
 
-struct X_008da1d0 { int FUN_0082a280(); };
+struct X_008da1d0 { int NiStream_GetObjectFromLinkID(); };
 
 struct Y_008da1d0 { char p[0x30]; unsigned f; };
-struct C_008da1d0 { int a0; int a4; Y_008da1d0* y; void FUN_0084a750(X_008da1d0*); void FUN_008da000(int); void FUN_008da1d0_(X_008da1d0* a); };
+struct C_008da1d0 { int a0; int a4; Y_008da1d0* y; void FUN_0084a750(X_008da1d0*); void bhkNiCollisionObject_SetWorldObject(int); void FUN_008da1d0_(X_008da1d0* a); };
 // pdb: bhkNiCollisionObject::LinkObject | bhkNiCollisionObject.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
+// name: medium confidence, the symbol link and a separate reading agree
 void C_008da1d0::FUN_008da1d0_(X_008da1d0* a)
 {
     FUN_0084a750(a);
     Y_008da1d0* t = y;
     if (t) t->f = (t->f & 0xffffffef) | 6;
-    FUN_008da000(a->FUN_0082a280());
+    bhkNiCollisionObject_SetWorldObject(a->NiStream_GetObjectFromLinkID());
 }
 
 // ---- family f269
 
-struct P_0086ba60 { void FUN_0086ba60(void*); };
+struct P_0086ba60 { void MemoryManager_Deallocate(void*); };
 extern P_0086ba60 DAT_01090a78;
 extern char DAT_00e329f4;
 
-struct C_008db3f0 { void* FUN_008db3f0(unsigned char f); };
-// Proposed name (inferred, medium confidence): bhkCharacterListener::ScalarDeletingDestructor
-void* C_008db3f0::FUN_008db3f0(unsigned char f)
+struct C_008db3f0 { void* bhkCharacterListener_ScalarDeletingDestructor(unsigned char f); };
+// name: inferred, medium confidence: bhkCharacterListener::ScalarDeletingDestructor
+void* C_008db3f0::bhkCharacterListener_ScalarDeletingDestructor(unsigned char f)
 {
     *(void**)this = &DAT_00e329f4;
-    if (f & 1) DAT_01090a78.FUN_0086ba60((char*)this - ((unsigned char*)this)[-1]);
+    if (f & 1) DAT_01090a78.MemoryManager_Deallocate((char*)this - ((unsigned char*)this)[-1]);
     return this;
 }
 

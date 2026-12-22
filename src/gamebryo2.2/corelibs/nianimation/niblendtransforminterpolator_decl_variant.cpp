@@ -31,7 +31,7 @@ class FUN_00a40980 : public FUN_00a40980_base
     FUN_00a40980(int a, float b, int c);
     virtual ~FUN_00a40980();
 };
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct NiBlendObject_b9169
 {
     virtual void Update();
@@ -43,7 +43,7 @@ struct NiBlendObjectDerived_b9169 : NiBlendObject_b9169
     virtual void Update();
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 struct NiUpdateOwner_b9169
@@ -135,7 +135,7 @@ class QuatBlockArg
     unsigned int m_1C;
     void Apply(FUN_00a40ab0_obj* apObj);
 };
-void __stdcall FUN_00a40ab0(FUN_00a40ab0_obj* a1);
+void __stdcall NiBlendTransformInterpolator_LoadBinary(FUN_00a40ab0_obj* a1);
 template <class T> class AGPrimArray
 {
   public:
@@ -163,8 +163,8 @@ template <class T> class AGPrimArray
 typedef AGPrimArray<const char*> AGViewerStrings;
 extern "C" const char* DAT_011f3e64;
 void __stdcall FUN_00a38080(AGViewerStrings* pkStrings);
-const char* __cdecl FUN_00a7d330(const char* pcText);
-void __stdcall FUN_00a41170(AGViewerStrings* pkStrings);
+const char* __cdecl NiGetViewerString_2(const char* pcText);
+void __stdcall NiVertWeightsExtraData_GetViewerStrings(AGViewerStrings* pkStrings);
 
 extern const float DAT_01015f5c;
 extern const float DAT_0109696c;
@@ -176,7 +176,7 @@ __forceinline void Invalidate850(NiQuatTransform& value)
 // @fnv 0x00a40b30
 // pdb: NiBlendTransformInterpolator::StoreSingleValue | NiBlendTransformInterpolator.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: fTime, pkInterpTarget, kValue
-bool NiBlendTransformInterpolator::FUN_00a40b30(float time, NiObjectNET* object, NiQuatTransform& value)
+bool NiBlendTransformInterpolator::StoreSingleValue(float time, NiObjectNET* object, NiQuatTransform& value)
 {
     if (m_uiObjectFlags & 1)
         time = m_fSingleInterpolatorTime;

@@ -1,7 +1,7 @@
 #include "f3_common.h"
 // src/havok/physics/dynamics/constraint/contact/hkpsimplecontactconstraintdata.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/contact/hkpsimplecontactconstraintdata.cpp)
 
-extern "C" void __cdecl FUN_00d21a60(void* atom, unsigned short index, unsigned int arg);
+extern "C" void __cdecl hkpConstraintData_getConstraintInfoUtil(void* atom, unsigned short index, unsigned int arg);
 // hkpSimpleContactConstraintAtom: m_sizeOfAllAtoms at +0x02 (New Vegas Xbox 360 PDB).
 struct D927B0Atom
 {
@@ -13,19 +13,20 @@ struct FUN_00d927b0_class
 {
     char unk00[0x28];
     D927B0Atom* m_atom;
-    void FUN_00d927b0(unsigned int arg);
+    void hkpSimpleContactConstraintData_getConstraintInfo(unsigned int arg);
 };
 // @fnv 0x00d927b0
 // pdb: hkpSimpleContactConstraintData::getConstraintInfo | hkpSimpleContactConstraintData.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: infoOut
-void FUN_00d927b0_class::FUN_00d927b0(unsigned int arg)
+void FUN_00d927b0_class::hkpSimpleContactConstraintData_getConstraintInfo(unsigned int arg)
 {
-    FUN_00d21a60(m_atom, m_atom->m_sizeOfAllAtoms, arg);
+    hkpConstraintData_getConstraintInfoUtil(m_atom, m_atom->m_sizeOfAllAtoms, arg);
 }
 
 // @fnv 0x00d927d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpSimpleContactConstraintData::getRuntimeInfo | hkpSimpleContactConstraintData.obj | tesv_win, objrun_open, low
-void __stdcall FUN_00d927d0(int, int* paiValues)
+void __stdcall hkpSimpleContactConstraintData_getRuntimeInfo(int, int* paiValues)
 {
     paiValues[0] = 0;
     paiValues[1] = 0;
@@ -64,16 +65,16 @@ struct S_00d92690
 S_00d92690* hkpSimpleContactConstraintAtomUtil_allocateAtom(int cap, int a, int b, int maxCap);
 
 // @f3 0x00a26b70
-// Proposed name (inferred, medium confidence): hkpSimpleContactConstraintAtomUtil::expandOne
+// name: inferred, medium confidence: hkpSimpleContactConstraintAtomUtil::expandOne
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 struct HeapD926F3
 {
-    void FUN_008f6d90(void* p, unsigned int bytes, unsigned int tag);
+    void hkThreadMemory_deallocateChunk(void* p, unsigned int bytes, unsigned int tag);
 };
-S_00d92690* FUN_00a269d0(int cap, int a, int b, int maxCap);
+S_00d92690* hkpSimpleContactConstraintAtomUtil_allocateAtom_2(int cap, int a, int b, int maxCap);
 void hkpSimpleContactConstraintAtomUtil_copyContents(S_00d92690* dst, S_00d92690* src);
-S_00d92690* FUN_00d92690(S_00d92690* apContainer, bool* grew)
+S_00d92690* hkpSimpleContactConstraintAtomUtil_expandOne(S_00d92690* apContainer, bool* grew)
 {
     S_00d92690* result = apContainer;
     S_00d92690* pContainer = apContainer;
@@ -84,10 +85,10 @@ S_00d92690* FUN_00d92690(S_00d92690* apContainer, bool* grew)
         iNewCapacity *= 2;
         if (iNewCapacity >= apContainer->maxCapacity)
             iNewCapacity = apContainer->maxCapacity;
-        result = FUN_00a269d0(iNewCapacity, apContainer->unk8, apContainer->unk9, apContainer->maxCapacity);
+        result = hkpSimpleContactConstraintAtomUtil_allocateAtom_2(iNewCapacity, apContainer->unk8, apContainer->unk9, apContainer->maxCapacity);
         hkpSimpleContactConstraintAtomUtil_copyContents(result, apContainer);
         HeapD926F3* heap = (HeapD926F3*)TlsGetValue(DAT_010f3170);
-        heap->FUN_008f6d90(apContainer, apContainer->unk2, 4);
+        heap->hkThreadMemory_deallocateChunk(apContainer, apContainer->unk2, 4);
         pContainer = result;
         *grew = true;
     }
@@ -101,8 +102,9 @@ S_00d92690* FUN_00d92690(S_00d92690* apContainer, bool* grew)
 
 
 // @fnv 0x00d92810
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpSimpleContactConstraintData::getType | hkpSimpleContactConstraintData.obj | tesv_win, objrun_open, low
-int __cdecl FUN_00d92810()
+int __cdecl hkpSimpleContactConstraintData_getType()
 {
     return 11;
 }
@@ -194,9 +196,9 @@ struct S_00d92fd0_Atom
     int unk04, unk08, unk0c, unk10;
     S_00d92fd0_Atom* next;
     void FUN_00d21d00(int a, float b, int c, int d, int e, int f);
-    void FUN_00d21d10(int a, float b, int c, int d, int e, int f);
+    void InitHkClass_hkbSequenceStringData(int a, float b, int c, int d, int e, int f);
     void FUN_00d21fc0(int a, float b, int c, int d, int e, int f);
-    void FUN_00d22260(int a, float b, int c, int d, int e, int f);
+    void InitHkClass_hkbVariableSetTarget(int a, float b, int c, int d, int e, int f);
 };
 struct S_00d92fd0_Arr
 {
@@ -224,7 +226,7 @@ struct FUN_00d93140_cls
 };
 
 // @f3 0x00a26970
-void __cdecl FUN_00901f10(void* array, int sizeOfElement);
+void __cdecl hkArrayUtil__reserveMore(void* array, int sizeOfElement);
 
 // pdb: hkpDynamicsCpIdMgr::newId | hkpSimpleContactConstraintData.obj | fnv360_0822_retail, call_seq, high
 // pdb params: value
@@ -243,7 +245,7 @@ unsigned int FUN_00d93140_cls::hkpDynamicsCpIdMgr_newId(unsigned char value)
     }
     if (m_len == (m_cap & 0x3fffffff))
     {
-        FUN_00901f10(this, 1);
+        hkArrayUtil__reserveMore(this, 1);
     }
     m_data[m_len] = value;
     m_len++;
@@ -333,7 +335,7 @@ class hkBool
         return m_cBooleanValue != 0;
     }
 };
-hkpSimpleContactConstraintAtom* FUN_00d92690(hkpSimpleContactConstraintAtom* atom, hkBool* atomReallocated);
+hkpSimpleContactConstraintAtom* hkpSimpleContactConstraintAtomUtil_expandOne(hkpSimpleContactConstraintAtom* atom, hkBool* atomReallocated);
 void __cdecl hkpWorldConstraintUtil_updateFatherOfMovedAtom(void* constraint, hkpSimpleContactConstraintAtom* oldAtom,
                           hkpSimpleContactConstraintAtom* newAtom, int newSize);
 
@@ -383,13 +385,13 @@ struct hkpSimpleContactConstraintData
     hkpSimpleContactConstraintAtom* m_pAtom;
     int m_iAtomSize;
 
-    int FUN_00d92df0(hkpConstraintOwner& constraintOwner, hkContactPoint** cpOut, PhysicsMaterial** cpPropsOut);
+    int hkpSimpleContactConstraintData_allocateContactPoint(hkpConstraintOwner& constraintOwner, hkContactPoint** cpOut, PhysicsMaterial** cpPropsOut);
 };
 
 // Adds a contact point at index size, initializes its properties, updates constraint stats, and reallocates the atom if needed.
 // @fnv 0x00d92df0
-// Proposed name (inferred, medium confidence): hkpSimpleContactConstraintData::allocateContactPoint
-int hkpSimpleContactConstraintData::FUN_00d92df0(hkpConstraintOwner& constraintOwner, hkContactPoint** cpOut,
+// name: inferred, medium confidence: hkpSimpleContactConstraintData::allocateContactPoint
+int hkpSimpleContactConstraintData::hkpSimpleContactConstraintData_allocateContactPoint(hkpConstraintOwner& constraintOwner, hkContactPoint** cpOut,
                                                  PhysicsMaterial** cpPropsOut)
 {
     hkpSimpleContactConstraintAtom* atom = m_pAtom;
@@ -398,7 +400,7 @@ int hkpSimpleContactConstraintData::FUN_00d92df0(hkpConstraintOwner& constraintO
 
     hkpSimpleContactConstraintAtom* oldAtom = m_pAtom;
     hkBool atomReallocated = false;
-    m_pAtom = FUN_00d92690(m_pAtom, &atomReallocated);
+    m_pAtom = hkpSimpleContactConstraintAtomUtil_expandOne(m_pAtom, &atomReallocated);
     hkpSimpleContactConstraintAtom* localAtom = m_pAtom;
 
     hkContactPoint* cp = &localAtom->getContactPoints()[size];

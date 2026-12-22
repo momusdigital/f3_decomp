@@ -4,6 +4,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x008d2b00
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_008d2b00 {
 namespace f3m_008d2b00 {
 
@@ -46,7 +47,7 @@ struct __declspec(align(16)) hkVector4
     __forceinline void setRotatedDir(const hkQuaternion& quat, const hkVector4& direction);
     __forceinline void setCross(const hkVector4& v1, const hkVector4& v2)
     { const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1); const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2); const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0); set(nx, ny, nz, 0.0f); }
-    void FUN_008d2b00(const hkQsTransform& a, const hkVector4& b);
+    void hkVector4_setTransformedPos_2(const hkQsTransform& a, const hkVector4& b);
 };
 
 struct hkQuaternion
@@ -83,7 +84,7 @@ struct hkQsTransform
 
 // pdb: hkVector4::setTransformedPos | hkVector4.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low, conflict (skyrim: hkaSkeletonUtils::getBoneChain)
 // pdb params: t, v
-void hkVector4::FUN_008d2b00(const hkQsTransform& a, const hkVector4& b)
+void hkVector4::hkVector4_setTransformedPos_2(const hkQsTransform& a, const hkVector4& b)
 {
     hkVector4 scaled;
     scaled.setMul4(a.m_scale, b);

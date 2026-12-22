@@ -47,11 +47,11 @@ struct Node_452cd0 {
 struct FUN_007ffe00_Class {
     int unk00;
     FUN_00cbc810_cls m_map;
-    void FUN_007ffe00(void* p);
+    void TESContainer_RemoveContainerObject(void* p);
 };
 // pdb: TESContainer::RemoveContainerObject | TESContainer.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apCObj
-void FUN_007ffe00_Class::FUN_007ffe00(void* p) {
+void FUN_007ffe00_Class::TESContainer_RemoveContainerObject(void* p) {
     Node_452cd0* node = (Node_452cd0*)p;
     if (node) {
         m_map.RemoveKey((unsigned int*)&p);

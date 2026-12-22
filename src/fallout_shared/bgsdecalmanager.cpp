@@ -217,7 +217,7 @@ bool Fake_FUN_004a2020::GetFlag(unsigned int aiFlag) const
 struct __declspec(align(16)) VectorComponentValue
 {
     char pad[16];
-    float FUN_004586d0(void) const;
+    float TESModelList_ClearDataComponent(void) const;
 };
 
 struct hkVector4
@@ -408,7 +408,7 @@ struct Self16c
 
 // pdb: TESDataHandler::GetInteriorCellByIndex | TESDataHandler.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: aiIndex
-unsigned int __fastcall FUN_004a3f70(char* self, Flt f)
+unsigned int __fastcall TESDataHandler_GetInteriorCellByIndex(char* self, Flt f)
 {
     ((f3m_0043ec40::Sub168*)(self + 0x168))->Reset();
     return ((f3m_0043ec40::Self16c*)(self + 0x16c))->m_pValues[*(unsigned int*)&f];
@@ -797,7 +797,7 @@ struct NiGeometryData
 struct NiGeometry
 {
     NiGeometryData* FUN_005495f0();
-    void FUN_004a1ff0();
+    void TESRegionList_Clear();
 };
 
 namespace fnv_004a2c00 {
@@ -848,7 +848,7 @@ extern unsigned int DAT_011c57f4;
 extern float DAT_0101b268, DAT_0101e2bc, DAT_01018f5c;
 extern double DAT_01011590, DAT_0101e2c0;
 extern char DAT_0101e298, DAT_0101e274, DAT_0101e24c, DAT_0101e1f8;
-void FUN_005b5e40(const char*, ...);
+void hkpAabbPhantom_getMotionState(const char*, ...);
 }
 
 struct TESForm
@@ -869,7 +869,7 @@ struct DecalBoolSetting
 extern DecalBoolSetting DAT_011c5904;
 extern unsigned int DAT_011c57f0;
 
-int __cdecl FUN_005b5e40(const char* apFormat, ...);
+int __cdecl hkpAabbPhantom_getMotionState(const char* apFormat, ...);
 
 static const char s_szSourceFile[] = "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\BGSDecalManager.cpp";
 static const char s_szSimpleDecal[] = "DECAL: Simple Decal Instantiated";
@@ -883,7 +883,7 @@ static const char s_szSkinLimit[] = "DECAL: Reached Max Skin Decal Limit! : %d";
 extern "C" char DAT_011c5874;
 extern "C" char DAT_011c7d34[];
 
-int FUN_005b5e40(const char* fmt, ...);
+int hkpAabbPhantom_getMotionState(const char* fmt, ...);
 
 struct XObj
 {
@@ -919,7 +919,7 @@ struct XNode
     XNet* FUN_0050d100();
     unsigned int FUN_0043b480();
     XNode* GetAt(unsigned int idx);
-    unsigned short FUN_004a1ff0();
+    unsigned short TESRegionList_Clear();
     XList* GetTESPackageList();
     char pad4[0xac - 4];
     XList* m_ac;
@@ -1038,7 +1038,7 @@ struct DObj
     virtual void Virtualdc(DObj*, bool);
     CStringProvider* FUN_00413f40();
     bool FUN_00456610();
-    DProp* FUN_00a59d30(unsigned);
+    DProp* NiAVObject_GetProperty(unsigned);
     void* FUN_004030b0();
     void* FUN_0043fad0();
     DArray* FUN_009611e0();
@@ -1046,7 +1046,7 @@ struct DObj
     int FUN_0059e300();
     void AssignGo(DObj*);
     void AssignFixedString(CStringProvider*);
-    void FUN_00a59c60(DUpdate&);
+    void NiAVObject_Update(DUpdate&);
 };
 struct CStringProvider
 {
@@ -1332,5 +1332,5 @@ extern int DAT_011c57e8, DAT_011c57f0;
 extern unsigned DAT_011f444c, DAT_011c7d34;
 bool FUN_0043b300(const void*, DObj*);
 bool FUN_0045bad0(const void*, DObj*);
-void FUN_005b5e40(const char*, ...);
+void hkpAabbPhantom_getMotionState(const char*, ...);
 }  // namespace fnv_004a2070

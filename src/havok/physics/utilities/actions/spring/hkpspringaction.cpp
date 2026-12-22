@@ -182,7 +182,7 @@ struct hkVector4D4D3
 {
     __m128 m_vComponents;
 
-    void FUN_00c7f690(const hkTransformD4D3& kT, const hkVector4D4D3& kV);
+    void hkVector4_setTransformedInversePos(const hkTransformD4D3& kT, const hkVector4D4D3& kV);
     void setSub4(const hkVector4D4D3& a, const hkVector4D4D3& b)
     {
         m_vComponents = _mm_sub_ps(a.m_vComponents, b.m_vComponents);
@@ -245,7 +245,7 @@ struct hkVector4D4D41
     {
         m_vComponents = v.m_vComponents;
     }
-    void FUN_00c7f640(const hkTransformD4D41& kT, const hkVector4D4D41& kV);
+    void hkVector4_setTransformedPos_3(const hkTransformD4D41& kT, const hkVector4D4D41& kV);
     void setSub4(const hkVector4D4D41& a, const hkVector4D4D41& b)
     {
         m_vComponents = _mm_sub_ps(a.m_vComponents, b.m_vComponents);

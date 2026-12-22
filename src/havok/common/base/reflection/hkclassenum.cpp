@@ -3,16 +3,16 @@
 
 #include "havok/hkClassEnum.h"
 
-extern "C" int __cdecl FUN_00d86980();
+extern "C" int __cdecl hkClassMember_getSizeInBytes();
 
-// Reads a signed char, short or int from p depending on the size returned by FUN_00d86980, defaulting to 0.
+// Reads a signed char, short or int from p depending on the size returned by hkClassMember_getSizeInBytes, defaulting to 0.
 // @fnv 0x00d86b80
 // pdb: hkClassMember::getEnumValue | hkClassMember.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: memberAddress
 int __stdcall ReadSignedValueBySize(const void* apData)
 {
     int r = 0;
-    switch (FUN_00d86980())
+    switch (hkClassMember_getSizeInBytes())
     {
     case 1:
         r = *(const signed char*)apData;
@@ -63,17 +63,18 @@ struct FUN_00db7870 : public FUN_00db7860
 
 struct hkObjDB76
 {
-    void FUN_00db7600(FUN_00db7860* p) throw();
-    void FUN_00db76c0();
+    void hkClassEnum_writeSignature(FUN_00db7860* p) throw();
+    void hkClassEnum_getSignature();
 };
 
-// Constructs a temporary FUN_00db7870 with 0 and passes it to FUN_00db7600.
+// Constructs a temporary FUN_00db7870 with 0 and passes it to hkClassEnum_writeSignature.
 // @fnv 0x00db76c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkClassEnum::getSignature | hkClassEnum.obj | fnv360_0822_retail, caller_sim, low
-void hkObjDB76::FUN_00db76c0()
+void hkObjDB76::hkClassEnum_getSignature()
 {
     FUN_00db7870 tmp(0);
-    FUN_00db7600(&tmp);
+    hkClassEnum_writeSignature(&tmp);
 }
 
 template <int SIZE> __forceinline void memCpyOneAlignedXdb76f0(void* dst, const void* src)
@@ -139,7 +140,7 @@ class hkOwnerXdb76f0
 
 // Iterates m_entries in reverse, adds entries whose m_flags are a subset of flags to out, and stores the unmatched bits in remaining.
 // @f3 0x009b2470
-void FUN_00901f10(void* arr, int elemSize);
+void hkArrayUtil__reserveMore(void* arr, int elemSize);
 
 // pdb: hkClassEnum::decomposeFlags | hkClassEnum.obj | fnv360_0721_beta, call_gap_sim, high
 // pdb params: flagValue, bitsOut, bitsOver
@@ -154,7 +155,7 @@ bool hkOwnerXdb76f0::CollectMatchingEntries(unsigned int flags, hkArrayXdb76f0<v
         {
             void* value = e.m_uiFilterValue;
             if (out.m_iElementCount == out.getCapacity())
-                FUN_00901f10(&out, sizeof(void*));
+                hkArrayUtil__reserveMore(&out, sizeof(void*));
             out.m_data[out.m_iElementCount] = value;
             out.m_iElementCount++;
             flags &= ~f;

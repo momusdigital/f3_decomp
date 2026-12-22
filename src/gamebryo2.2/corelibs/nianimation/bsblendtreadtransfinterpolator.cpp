@@ -37,7 +37,7 @@ struct CloneOwner
 {
     char _pad0[0x30];
     float m_fValueAtOffset30;
-    void __thiscall FUN_00a37510(void* pkObject, void* kCloning);
+    void __thiscall NiBlendInterpolator_CopyMembers(void* pkObject, void* kCloning);
     void* __thiscall Clone(void* kCloning);
 };
 // @fnv 0x00a42ff0
@@ -57,7 +57,7 @@ void* __thiscall CloneOwner::Clone(void* kCloning)
     {
         pkObject = 0;
     }
-    FUN_00a37510(pkObject, kCloning);
+    NiBlendInterpolator_CopyMembers(pkObject, kCloning);
     pkObject->m_fValueAtOffset30 = m_fValueAtOffset30;
     return pkObject;
 }
@@ -116,9 +116,10 @@ class NiInterpolator
 };
 
 // @fnv 0x00a39100
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBlendTransformInterpolator::InterpolatorIsCorrectType | NiBlendTransformInterpolator.obj | fnv360_0721_beta, objrun_sim, low
 // pdb params: pkInterpolator
-bool __stdcall FUN_00a39100(NiInterpolator* pkInterpolator)
+bool __stdcall NiBlendTransformInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
     return pkInterpolator->IsCorrectType();
 }
@@ -245,12 +246,12 @@ bool BSBlendInterpClass::BlendInterpolators(float time, NiObjectNET* object, NiQ
 }
 }  // namespace fnv_00a43160
 
-void __cdecl FUN_00a36f80();
+void __cdecl TESTexture_Destructor();
 // @fnv 0x00a40a00
 // Only jumps to 0x0045bd00.
 void __cdecl FUN_00a40a00()
 {
-    FUN_00a36f80();
+    TESTexture_Destructor();
 }
 
 void __cdecl FUN_00a37ec0();
@@ -261,23 +262,23 @@ void __cdecl FUN_00a40a10()
     FUN_00a37ec0();
 }
 
-void __cdecl FUN_00a37980();
+void __cdecl TESForm_Save();
 
 // @fnv 0x00a42fc0
 // pdb: Script::SaveEdit | TESScript.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pFile
-void __cdecl FUN_00a42fc0()
+void __cdecl Script_SaveEdit()
 {
-    FUN_00a37980();
+    TESForm_Save();
 }
 
-void __cdecl FUN_00a36fd0();
+void __cdecl TESModel_Destructor();
 
 // @fnv 0x00a42fd0
 // Only jumps to TESModel::~TESModel (0x00458160).
 void __cdecl FUN_00a42fd0()
 {
-    FUN_00a36fd0();
+    TESModel_Destructor();
 }
 
 extern float DAT_0109696c;
@@ -391,10 +392,10 @@ class InterpolatorStorage
     void* m_ppVirtualMethodTable;
     unsigned int m_uiRefCount;
     float m_fLastTime;
-    void FUN_00a56ff0();
+    void NiInterpolator_Constructor();
     InterpolatorStorage()
     {
-        FUN_00a56ff0();
+        NiInterpolator_Constructor();
     }
 };
 

@@ -17,7 +17,7 @@ class NiPoint3
     float ComputeMagnitude() const;
     float GetLengthSquared();
     NiPoint3 CrossProduct(const NiPoint3& kPoint) const;
-    NiPoint3 FUN_0053d280(float fScalar) const;
+    NiPoint3 NiPoint3_OperatorDivide(float fScalar) const;
 };
 
 FNV_STATIC_ASSERT(sizeof(NiPoint3) == 0xC);

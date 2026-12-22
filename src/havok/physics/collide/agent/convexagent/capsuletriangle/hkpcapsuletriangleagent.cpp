@@ -1,29 +1,29 @@
 #include "f3_common.h"
 // src/havok/physics/collide/agent/convexagent/capsuletriangle/hkpcapsuletriangleagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/capsuletriangle/hkpcapsuletriangleagent.cpp)
 
-void FUN_00d3a8c0();
-void FUN_00d3a280();
-void FUN_00daf8e0();
+void hkpCapsuleTriangleAgent_staticGetPenetrations();
+void hkpCapsuleTriangleAgent_staticGetClosestPoints();
+void hkpIterativeLinearCastAgent_staticLinearCast();
 
 void __cdecl CreateAllocatedObject();
-void __cdecl FUN_00d3ac80();
-void __cdecl FUN_00d3b1a0();
-void __cdecl FUN_00d3b220();
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_5();
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations();
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints();
 
 // @fnv 0x00d3ab90
 // pdb: hkpCapsuleTriangleAgent::initAgentFuncInverse | hkpCapsuleTriangleAgent.obj | fnv360_0822_retail, objrun + bridge(call_gap|objrun) + skyrim(call_seq), high
 void __cdecl hkpCapsuleTriangleAgent_initAgentFuncInverse(void** apTable)
 {
     apTable[0] = (void*)&CreateAllocatedObject;
-    apTable[1] = (void*)&FUN_00d3b1a0;
-    apTable[2] = (void*)&FUN_00d3b220;
-    apTable[3] = (void*)&FUN_00d3ac80;
+    apTable[1] = (void*)&hkpSymmetricAgentLinearCast_staticGetPenetrations;
+    apTable[2] = (void*)&hkpSymmetricAgentLinearCast_staticGetClosestPoints;
+    apTable[3] = (void*)&hkpSymmetricAgentLinearCast_staticLinearCast_5;
     ((unsigned char*)apTable)[0x10] = 1;
     ((unsigned char*)apTable)[0x11] = 0;
 }
 
-void __cdecl FUN_00d3ac80();
-void __cdecl FUN_00daf8e0();
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_5();
+void __cdecl hkpIterativeLinearCastAgent_staticLinearCast();
 
 typedef void (__cdecl *S_00d389f0_Func)();
 
@@ -68,20 +68,20 @@ struct CallbackState {
     int m_iValue;
 };
 
-void __cdecl FUN_00d3a280(void* apFirst, void* apSecond, void* apThird,
+void __cdecl hkpCapsuleTriangleAgent_staticGetClosestPoints(void* apFirst, void* apSecond, void* apThird,
                           CallbackState* apState);
 
-// Builds a CallbackState with a max float, the given value and a constant pointer, then passes it to FUN_00d3a280 with the three pointers reordered.
+// Builds a CallbackState with a max float, the given value and a constant pointer, then passes it to hkpCapsuleTriangleAgent_staticGetClosestPoints with the three pointers reordered.
 // @fnv 0x00d3b220
 // pdb: hkpSymmetricAgentLinearCast<hkpCapsuleTriangleAgent>::staticGetClosestPoints | hkpCapsuleTriangleAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl FUN_00d3b220(void* apOne, void* apTwo, void* apThree, int aiValue)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints(void* apOne, void* apTwo, void* apThree, int aiValue)
 {
     CallbackState kState;
     kState.m_fFirstLightParameter = 3.40282e+38f;
     kState.m_iValue = aiValue;
     kState.m_pIntegerValue = &DAT_010ce7fc;
-    FUN_00d3a280(apTwo, apOne, apThree, &kState);
+    hkpCapsuleTriangleAgent_staticGetClosestPoints(apTwo, apOne, apThree, &kState);
 }
 
 struct AllocIface {
@@ -203,13 +203,13 @@ extern "C" float DAT_0104da48;
 extern "C" const __m128 DAT_010c44d0;
 extern "C" unsigned char UNK_010ce80c;
 
-extern "C" void __cdecl FUN_00daf8e0(unsigned int second, unsigned int first,
+extern "C" void __cdecl hkpIterativeLinearCastAgent_staticLinearCast(unsigned int second, unsigned int first,
                             MotionPacket* packet, MotionCallData* primary,
                             MotionCallData* secondary);
 
-// Copies the input packet, XORs its direction with DAT_010c44d0, builds primary/secondary MotionCallData and calls FUN_00daf8e0.
+// Copies the input packet, XORs its direction with DAT_010c44d0, builds primary/secondary MotionCallData and calls hkpIterativeLinearCastAgent_staticLinearCast.
 // @fnv 0x00d3ac80
-void __cdecl FUN_00d3ac80(unsigned int first, unsigned int second,
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_5(unsigned int first, unsigned int second,
                            const MotionPacket* apPacket, unsigned int mode,
                            unsigned int optionalMode)
 {
@@ -228,9 +228,9 @@ void __cdecl FUN_00d3ac80(unsigned int first, unsigned int second,
         secondary.scale = DAT_0104da48;
         secondary.direction = apPacket->direction.words;
         secondary.mode = optionalMode;
-        FUN_00daf8e0(second, first, &packetCopy, &primary, &secondary);
+        hkpIterativeLinearCastAgent_staticLinearCast(second, first, &packetCopy, &primary, &secondary);
     } else {
-        FUN_00daf8e0(second, first, &packetCopy, &primary, 0);
+        hkpIterativeLinearCastAgent_staticLinearCast(second, first, &packetCopy, &primary, 0);
     }
 }
 
@@ -238,14 +238,14 @@ extern char DAT_010ce81c;
 struct FUN_00d3b160_tmp { const void* vt; unsigned char flag; unsigned int a4; };
 struct CallbackHost_d3b160 {
     void hkpCapsuleTriangleAgent_getPenetrations(void*, void*, void*, void*);
-    void FUN_00d3b160(void*, void*, void*, unsigned int);
+    void hkpSymmetricAgentLinearCast_getPenetrations(void*, void*, void*, unsigned int);
 };
 
 // Builds a temporary object holding a4 and a cleared flag with a vtable, then calls hkpCapsuleTriangleAgent_getPenetrations with a2, a1, a3 and that object.
 // @fnv 0x00d3b160
 // pdb: hkpSymmetricAgentLinearCast<hkpCapsuleTriangleAgent>::getPenetrations | hkpCapsuleTriangleAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void CallbackHost_d3b160::FUN_00d3b160(void* a1, void* a2, void* a3, unsigned int a4)
+void CallbackHost_d3b160::hkpSymmetricAgentLinearCast_getPenetrations(void* a1, void* a2, void* a3, unsigned int a4)
 {
     FUN_00d3b160_tmp t;
     t.a4 = a4;
@@ -624,15 +624,15 @@ struct LocalState_d3b1a0 {
 
 typedef void (__cdecl *Call_d3a8c0)(int, int, int, LocalState_d3b1a0*);
 
-// Initialises a LocalState_d3b1a0 with param4, a zero flag and a pointer to DAT_010ce81c, then calls FUN_00d3a8c0 with param2, param1, param3 and the state.
+// Initialises a LocalState_d3b1a0 with param4, a zero flag and a pointer to DAT_010ce81c, then calls hkpCapsuleTriangleAgent_staticGetPenetrations with param2, param1, param3 and the state.
 // @fnv 0x00d3b1a0
-void __cdecl FUN_00d3b1a0(int param1, int param2, int param3, int aiValue) {
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations(int param1, int param2, int param3, int aiValue) {
     LocalState_d3b1a0 state;
     state.m_iValue = aiValue;
     state.m_bZero = 0;
     state.m_pIntegerValue = &DAT_010ce81c;
 
-    Call_d3a8c0 call = (Call_d3a8c0)FUN_00d3a8c0;
+    Call_d3a8c0 call = (Call_d3a8c0)hkpCapsuleTriangleAgent_staticGetPenetrations;
     call(param2, param1, param3, &state);
 }
 }  // namespace fnv_00d3b1a0
@@ -642,20 +642,20 @@ struct CpuCallData { void* descriptor; float bound; unsigned int value; };
 extern float DAT_0104da48;
 extern unsigned char DAT_010ce7fc;
 struct CpuObject {
-    void FUN_00d39ef0(void*, void*, unsigned int, CpuCallData*);
-    void FUN_00d3b1e0(void*, void*, unsigned int, unsigned int);
+    void hkpCapsuleTriangleAgent_getClosestPoints(void*, void*, unsigned int, CpuCallData*);
+    void hkpSymmetricAgentLinearCast_getClosestPoints(void*, void*, unsigned int, unsigned int);
 };
-// Builds a CpuCallData from fourth, DAT_0104da48 and &DAT_010ce7fc, then calls FUN_00d39ef0 with second, first, third and that data.
+// Builds a CpuCallData from fourth, DAT_0104da48 and &DAT_010ce7fc, then calls hkpCapsuleTriangleAgent_getClosestPoints with second, first, third and that data.
 // @fnv 0x00d3b1e0
 // pdb: hkpSymmetricAgentLinearCast<hkpCapsuleTriangleAgent>::getClosestPoints | hkpCapsuleTriangleAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void CpuObject::FUN_00d3b1e0(void* first, void* second, unsigned int third, unsigned int fourth)
+void CpuObject::hkpSymmetricAgentLinearCast_getClosestPoints(void* first, void* second, unsigned int third, unsigned int fourth)
 {
     CpuCallData data;
     data.value = fourth;
     data.bound = DAT_0104da48;
     data.descriptor = &DAT_010ce7fc;
-    FUN_00d39ef0(second, first, third, &data);
+    hkpCapsuleTriangleAgent_getClosestPoints(second, first, third, &data);
 }
 }  // namespace fnv_00d3b1e0
 
@@ -711,10 +711,10 @@ struct ContactResults { ContactRecord points[3]; };
 void __cdecl FUN_00cd6520(hkVector4*,float,hkVector4*,float,void*,float,int,ContactResults*,CacheRecord*);
 struct CollisionAgent {
     unsigned int unk00,unk04,unk08,unk0c,unk10,cache14;
-    void FUN_00d39ef0(const BodyRecord& a,const BodyRecord& b,const CollisionInput& input,Collector* output);
+    void hkpCapsuleTriangleAgent_getClosestPoints(const BodyRecord& a,const BodyRecord& b,const CollisionInput& input,Collector* output);
 };
 // @fnv 0x00d39ef0
-void CollisionAgent::FUN_00d39ef0(const BodyRecord& a,const BodyRecord& b,const CollisionInput& input,Collector* output) {
+void CollisionAgent::hkpCapsuleTriangleAgent_getClosestPoints(const BodyRecord& a,const BodyRecord& b,const CollisionInput& input,Collector* output) {
     {
         MonitorStream* stream=(MonitorStream*)TlsGetValue(DAT_0126835c);
         if(stream->cursor < stream->end) {
@@ -824,7 +824,7 @@ static __forceinline void mytransform2(Vec4* out, const Shape* shape, int count,
 namespace f3m_009c3cc0 {
 struct DeadFloats { float f0; float f1; __forceinline void operator=(const DeadFloats& o) { f0 = o.f0; f1 = o.f1; } };
 struct NativeCollisionInput { int unk00; float tolerance; };
-extern "C" void __cdecl FUN_0096fd30(const void*, void*);
+extern "C" void __cdecl hkpCollideTriangleUtil_setupPointTriangleDistanceCache(const void*, void*);
 extern "C" void __cdecl FUN_0096e450(const void*, float, const void*, float, void*, float, int, HitRec*);
 struct __declspec(align(16)) NativeFloat4 {
     float x, y, z, w;
@@ -892,7 +892,7 @@ NativeTransformPoints(*reinterpret_cast<const NativeTransform*>(bodyA->matrix), 
 }
 // pdb: hkpCapsuleTriangleAgent::staticGetPenetrations | hkpCapsuleTriangleAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl FUN_00d3a8c0(Body* apBodyA, Body* apBodyB, Input* input, PenetrationCollector* collector)
+void __cdecl hkpCapsuleTriangleAgent_staticGetPenetrations(Body* apBodyA, Body* apBodyB, Input* input, PenetrationCollector* collector)
 {
     using namespace f3m_009c3cc0;
     {
@@ -912,7 +912,7 @@ void __cdecl FUN_00d3a8c0(Body* apBodyA, Body* apBodyB, Input* input, Penetratio
     }
 
     Cache cache;
-    FUN_0096fd30(apBodyB->shape->vertices, &cache);
+    hkpCollideTriangleUtil_setupPointTriangleDistanceCache(apBodyB->shape->vertices, &cache);
     HitRec hit;
     ProcessCapsuleTriangle(apBodyA, apBodyB, input, &cache, &hit);
 

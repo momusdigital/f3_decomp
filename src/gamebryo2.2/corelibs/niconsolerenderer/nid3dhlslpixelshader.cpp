@@ -46,18 +46,18 @@ unsigned int FUN_00e96d40_Class::FUN_00e96d40(unsigned int a)
 
 struct FUN_00e898d0_shell
 {
-    void __thiscall FUN_00e898d0();
+    void __thiscall hkConstraintCinfo_GetViewerStrings();
 };
 struct FUN_00e96d00_Class
 {
-    void __thiscall FUN_00e96d00();
+    void __thiscall hkBallAndSocketConstraintCinfo_GetViewerStrings();
 };
 // @fnv 0x00e96d00
 // pdb: hkBallAndSocketConstraintCinfo::GetViewerStrings | bhkBallAndSocketConstraint.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apStrings
-void __thiscall FUN_00e96d00_Class::FUN_00e96d00()
+void __thiscall FUN_00e96d00_Class::hkBallAndSocketConstraintCinfo_GetViewerStrings()
 {
-    ((FUN_00e898d0_shell*)this)->FUN_00e898d0();
+    ((FUN_00e898d0_shell*)this)->hkConstraintCinfo_GetViewerStrings();
 }
 
 #include <stddef.h>
@@ -127,7 +127,7 @@ struct __declspec(align(16)) Matrix16
 };
 
 Matrix16* __stdcall FUN_00ee6dd4(Matrix16* pOut, const Matrix16* pM);
-void __cdecl FUN_00a29680(const char* pcFormat, ...);
+void __cdecl TESFullName_ClearDataComponent(const char* pcFormat, ...);
 
 struct NiShaderConstantMapEntry
 {
@@ -146,7 +146,7 @@ struct NiShaderConstantMapEntry
     void* m_pConstantData;
     unsigned char unk34;
     bool m_bFlag1;
-    __declspec(noalias) void FUN_00e81c60(const NiFixedString& kName);
+    __declspec(noalias) void NiFixedString_OperatorAssign(const NiFixedString& kName);
 };
 
 struct Device;
@@ -1395,14 +1395,14 @@ struct HLSLPixelShader
     {
         return m_pShaderObject->m_pkDevice;
     }
-    bool FUN_00e96fb0(NiShaderConstantMapEntry* pkEntry, const void* pvDataSource, unsigned int uiNumEntries,
+    bool NiD3DHLSLPixelShader_SetShaderConstantArray(NiShaderConstantMapEntry* pkEntry, const void* pvDataSource, unsigned int uiNumEntries,
                       unsigned int uiRegistersPerEntry, const unsigned short* pusReorderArray);
 };
 
 // Resolves the constant register for pkEntry and uploads uiNumEntries matrix blocks from pvDataSource to the pixel shader via SetPixelShaderConstantF.
 // @fnv 0x00e96fb0
-// Proposed name (inferred, low confidence): NiD3DHLSLPixelShader::SetShaderConstantArray
-bool HLSLPixelShader::FUN_00e96fb0(NiShaderConstantMapEntry* pkEntry, const void* pvDataSource,
+// name: inferred, medium confidence (two separate readings agree): NiD3DHLSLPixelShader::SetShaderConstantArray
+bool HLSLPixelShader::NiD3DHLSLPixelShader_SetShaderConstantArray(NiShaderConstantMapEntry* pkEntry, const void* pvDataSource,
                                    unsigned int uiNumEntries, unsigned int uiRegistersPerEntry,
                                    const unsigned short* pusReorderArray)
 {
@@ -1422,7 +1422,7 @@ bool HLSLPixelShader::FUN_00e96fb0(NiShaderConstantMapEntry* pkEntry, const void
         if (!kVariableName.Exists())
         {
             kVariableName.FUN_0043ba10(pkEntry->m_kControlPoint);
-            pkEntry->FUN_00e81c60(kVariableName);
+            pkEntry->NiFixedString_OperatorAssign(kVariableName);
         }
 
         const char* hConstant = m_pShaderConstantTable->FindConstantByName(NULL, kVariableName);
@@ -1437,7 +1437,7 @@ bool HLSLPixelShader::FUN_00e96fb0(NiShaderConstantMapEntry* pkEntry, const void
         }
         else
         {
-            FUN_00a29680("NiD3DHLSLPixelShader::SetShaderConstantArray - %s - variable %s not found\n", m_pcName,
+            TESFullName_ClearDataComponent("NiD3DHLSLPixelShader::SetShaderConstantArray - %s - variable %s not found\n", m_pcName,
                          (const char*)kVariableName);
             kVariableName.Release();
             return false;
@@ -1493,7 +1493,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 extern char* DAT_0109b220;
 extern int DAT_011f5fc4[];
 extern char DAT_010f13f0[];
-void FUN_00a29680(const char* format, ...);
+void TESFullName_ClearDataComponent(const char* format, ...);
 void __stdcall FUN_00ee6dd4(void* value, int source);
 
 struct String
@@ -2790,14 +2790,14 @@ struct Entry
     int m_uiFormID;
     bool unk34;
     bool m_resolved;
-    __declspec(noalias) void FUN_00e81c60(const String& name);
+    __declspec(noalias) void NiFixedString_OperatorAssign(const String& name);
     __forceinline char* AcquireName()
     {
         String name(m_name);
         if (name.IsEmpty())
         {
             name = m_path;
-            FUN_00e81c60(name);
+            NiFixedString_OperatorAssign(name);
         }
         return name.m_p;
     }
@@ -2821,13 +2821,13 @@ struct Player
     int unk34;
     Library* m_library;
 
-    bool FUN_00e96da0(Entry* entry, int arg, int extra);
+    bool NiD3DHLSLPixelShader_SetShaderConstant(Entry* entry, int arg, int extra);
 };
 
 // Resolves an Entry's sound info via m_library if needed, then dispatches playback through m_handler based on the entry's type.
 // @fnv 0x00e96da0
-// Proposed name (inferred, low confidence): NiD3DHLSLPixelShader::SetShaderConstant
-bool Player::FUN_00e96da0(Entry* entry, int arg, int extra)
+// name: inferred, medium confidence (two separate readings agree): NiD3DHLSLPixelShader::SetShaderConstant
+bool Player::NiD3DHLSLPixelShader_SetShaderConstant(Entry* entry, int arg, int extra)
 {
     SoundInfo info;
     if (m_library == 0 || m_pPointerAt20 == 0)
@@ -2840,7 +2840,7 @@ bool Player::FUN_00e96da0(Entry* entry, int arg, int extra)
         if (name.IsEmpty())
         {
             name = entry->m_path;
-            entry->FUN_00e81c60(name);
+            entry->NiFixedString_OperatorAssign(name);
         }
         char* text = name;
         int handle = m_library->Find(0, text);
@@ -2855,7 +2855,7 @@ bool Player::FUN_00e96da0(Entry* entry, int arg, int extra)
         }
         else
         {
-            FUN_00a29680(DAT_010f13f0, m_pName, text);
+            TESFullName_ClearDataComponent(DAT_010f13f0, m_pName, text);
             ReleaseString(text);
             return false;
         }

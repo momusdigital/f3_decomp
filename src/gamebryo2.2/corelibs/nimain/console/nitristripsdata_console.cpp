@@ -25,7 +25,7 @@ class NiPoint3_S
     }
 };
 
-__declspec(noalias) void FUN_00525340(NiPoint3_S& kPt);
+__declspec(noalias) void NiPoint3_UnitizeVector(NiPoint3_S& kPt);
 void NormalizePoints(NiPoint3_S* pkV, unsigned int uiElementCount, unsigned int uiStride);
 
 class S_00a8ab40_NiTriStripsData
@@ -55,7 +55,7 @@ class S_00a8ab40_NiTriStripsData
     unsigned short* m_pusStripLists;    // 0x4c
 
     void NiGeometryData_CreateNormals(int aiNumVertices);
-    void FUN_00a67090(int aiNumVertices);
+    void NiGeometryData_MarkAsChanged(int aiNumVertices);
     void NiTriStripsData_CalculateNormals();
 };
 
@@ -94,7 +94,7 @@ void S_00a8ab40_NiTriStripsData::NiTriStripsData_CalculateNormals()
             NiPoint3_S kEdge1 = kVertex1 - kVertex0;
             NiPoint3_S kEdge2 = kVertex2 - kVertex1;
             NiPoint3_S kNormal = kEdge1.Cross(kEdge2);
-            FUN_00525340(kNormal);
+            NiPoint3_UnitizeVector(kNormal);
 
             m_pkNormal[usIndex0] += kNormal;
             m_pkNormal[usIndex1] += kNormal;
@@ -104,5 +104,5 @@ void S_00a8ab40_NiTriStripsData::NiTriStripsData_CalculateNormals()
     }
 
     NormalizePoints(m_pkNormal, m_usVertices, sizeof(NiPoint3_S));
-    FUN_00a67090(2);
+    NiGeometryData_MarkAsChanged(2);
 }

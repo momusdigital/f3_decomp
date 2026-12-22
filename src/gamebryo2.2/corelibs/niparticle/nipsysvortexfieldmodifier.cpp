@@ -81,13 +81,14 @@ struct NiPSysModifier
 };
 struct NiPSysAirFieldModifier_00c2c110 : NiPSysModifier
 {
-    void FUN_00c2c110(CloningProcess&);
+    void NiPSysAirFieldModifier_ProcessClone(CloningProcess&);
 };
 // Calls NiPSysModifier::ProcessClone, then remaps the object at offset 0x18 through the clone map, falling back to the original pointer.
 // @fnv 0x00c2c110
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysAirFieldModifier::ProcessClone | NiPSysAirFieldModifier.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: kCloning
-void NiPSysAirFieldModifier_00c2c110::FUN_00c2c110(CloningProcess& aCloneProcess)
+void NiPSysAirFieldModifier_00c2c110::NiPSysAirFieldModifier_ProcessClone(CloningProcess& aCloneProcess)
 {
     NiPSysModifier::ProcessClone(aCloneProcess);
     ShaderBufferRecord* pMappedObject = 0;
@@ -118,16 +119,16 @@ struct StrArr
 
 struct NiPoint3
 {
-    char* FUN_00a59af0(char const*);
+    char* NiPoint3_GetViewerString(char const*);
 };
 
-char* __cdecl _FUN_00a7d330(void*);
+char* __cdecl NiGetViewerString_4(void*);
 
 extern void* _g_01202688;
 
 struct C27A30Base
 {
-    void FUN_00c322b0(StrArr*);
+    void NiPSysFieldModifier_GetViewerStrings(StrArr*);
 };
 
 struct FUN_00c27060_shell : C27A30Base
@@ -140,13 +141,13 @@ struct FUN_00c27060_shell : C27A30Base
 // pdb params: pkStrings
 void FUN_00c27060_shell::AppendNameAndDirection(StrArr* pkStrings)
 {
-    FUN_00c322b0(pkStrings);
-    char* pcStr = _FUN_00a7d330(_g_01202688);
+    NiPSysFieldModifier_GetViewerStrings(pkStrings);
+    char* pcStr = NiGetViewerString_4(_g_01202688);
     unsigned int uiIdx = pkStrings->m_usSize;
     if (uiIdx >= pkStrings->m_usCapacity)
         pkStrings->SetSize(pkStrings->m_usGrowBy + uiIdx);
     pkStrings->SetAt(uiIdx, pcStr);
-    pcStr = ((NiPoint3*)((char*)this + 0x30))->FUN_00a59af0("Direction");
+    pcStr = ((NiPoint3*)((char*)this + 0x30))->NiPoint3_GetViewerString("Direction");
     uiIdx = pkStrings->m_usSize;
     if (uiIdx >= pkStrings->m_usCapacity)
         pkStrings->SetSize(pkStrings->m_usGrowBy + uiIdx);
@@ -184,17 +185,17 @@ struct CloneHost
 {
     char _pad_0[0x30];
     CloneVec3 m_30;
-    void FUN_00c32020(CloneItem* pItem, int a);
+    void NiPSysFieldModifier_CopyMembers(CloneItem* pItem, int a);
     CloneItem* NiPSysVortexFieldModifier_CreateClone(int a);
 };
 
-// Allocates a CloneItem, passes it with a to FUN_00c32020, copies m_30 into the item's m_30, and returns it.
+// Allocates a CloneItem, passes it with a to NiPSysFieldModifier_CopyMembers, copies m_30 into the item's m_30, and returns it.
 // @fnv 0x00c26940
 // pdb: NiPSysVortexFieldModifier::CreateClone | NiPSysVortexFieldModifier.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
 CloneItem* CloneHost::NiPSysVortexFieldModifier_CreateClone(int a)
 {
     CloneItem* pItem = new CloneItem;
-    this->FUN_00c32020(pItem, a);
+    this->NiPSysFieldModifier_CopyMembers(pItem, a);
     pItem->m_30 = m_30;
     return pItem;
 }
@@ -225,7 +226,7 @@ struct Pt_c268
         return x * o.x + y * o.y + z * o.z;
     }
     // The game helper forms the unit cross product with this vector as receiver.
-    Pt_c268 FUN_0053d1a0(const Pt_c268& value) const;
+    Pt_c268 NiPoint3_UnitCross(const Pt_c268& value) const;
     Pt_c268& operator-=(const Pt_c268& o)
     {
         x -= o.x;
@@ -246,7 +247,7 @@ Pt_c268 __stdcall FUN_00c26820(const Pt_c268& origin, const Pt_c268& direction, 
     vDifference -= direction * dot;
     if (vDifference.x == _NiPoint3_ZERO.x && vDifference.y == _NiPoint3_ZERO.y && vDifference.z == _NiPoint3_ZERO.z)
         return vDifference;
-    return direction.FUN_0053d1a0(vDifference);
+    return direction.NiPoint3_UnitCross(vDifference);
 }
 
 #include <math.h>
@@ -379,14 +380,14 @@ struct VortexModifier
     Vec3 m_kLightVector;
 
     Vec3 FUN_00c26820(const Vec3& akStart, const Vec3& kDirection, const Vec3& kPoint);
-    void FUN_00c269b0(float fTime, PSysData* pkData);
+    void NiPSysVortexFieldModifier_UpdateNoAttenuation(float fTime, PSysData* pkData);
 };
 
 // For each active particle with nonzero time delta, adds a scaled vector to its velocity when distance is at most m_fDistanceLimit squared.
 // @fnv 0x00c269b0
 // pdb: NiPSysVortexFieldModifier::UpdateNoAttenuation | NiPSysVortexFieldModifier.obj | fnv360_0822_retail, objrun, medium
 // pdb params: fTime, pkData
-void VortexModifier::FUN_00c269b0(float fTime, PSysData* pkData)
+void VortexModifier::NiPSysVortexFieldModifier_UpdateNoAttenuation(float fTime, PSysData* pkData)
 {
     NiTransform kField = m_pkFieldObject->m_kWorldSpaceTransform;
     NiTransform kInvPSys;
@@ -623,7 +624,7 @@ struct NiTransform
     float scale;
     void FUN_004b4880(NiTransform& result);
     void FUN_0062c250(NiTransform& result, const NiTransform& right) const;
-    AirVector FUN_004b4500(const AirVector&);
+    AirVector NiMatrix3_OperatorMultiply_3(const AirVector&);
 };
 struct AirNode
 {
@@ -667,13 +668,13 @@ struct AirField
     AirNode* field;
     AirVector direction;
     float magnitude, nearDistance, farDistance;
-    void FUN_00c2c170(float time, const AirParticles* data);
+    void NiPSysDragModifier_Update(float time, const AirParticles* data);
 };
 // Updates each particle's velocity along the normalized axis, with distance falloff above nearDistance and a time-based scale.
 // @fnv 0x00c2c170
 // pdb: NiPSysDragModifier::Update | NiPSysDragModifier.obj | fnv360_0721_beta, objrun, medium
 // pdb params: fTime, pkData
-void AirField::FUN_00c2c170(float time, const AirParticles* apParticles)
+void AirField::NiPSysDragModifier_Update(float time, const AirParticles* apParticles)
 {
     if (!(magnitude > 0.0f))
         return;
@@ -687,7 +688,7 @@ void AirField::FUN_00c2c170(float time, const AirParticles* apParticles)
     transform.FUN_004b4880(inverse);
     inverse.FUN_0062c250(transform, fieldWorld);
     AirVector axis;
-    axis = transform.FUN_004b4500(direction);
+    axis = transform.NiMatrix3_OperatorMultiply_3(direction);
     axis.FUN_004a0c10();
     float axisSquared = axis.SquaredLength();
     float range = farDistance - nearDistance;

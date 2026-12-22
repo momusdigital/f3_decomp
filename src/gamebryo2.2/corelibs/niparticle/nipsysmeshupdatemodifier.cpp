@@ -45,12 +45,12 @@ class NiPSysMeshUpdateModifier : public NiPSysModifier
     class NiAVObject** m_ppkMeshes;
     unsigned short m_usPad;
     unsigned short m_usNumMeshes;
-    void FUN_00c20f30(class CloningProcess&);
+    void NiPSysMeshUpdateModifier_ProcessClone(class CloningProcess&);
 };
 // Calls the base modifier's ProcessClone, then clones each non-null mesh in m_ppkMeshes up to m_usNumMeshes.
 // @fnv 0x00c20f30
-// Proposed name (inferred, medium confidence): NiPSysMeshUpdateModifier::ProcessClone
-void NiPSysMeshUpdateModifier::FUN_00c20f30(class CloningProcess& kCloning)
+// name: inferred, medium confidence: NiPSysMeshUpdateModifier::ProcessClone
+void NiPSysMeshUpdateModifier::NiPSysMeshUpdateModifier_ProcessClone(class CloningProcess& kCloning)
 {
     NiPSysModifier::ProcessClone(kCloning);
     unsigned int ui;
@@ -95,7 +95,7 @@ struct NiAVObject
 };
 struct Holder31670
 {
-    bool FUN_00c31670(NiStream&);
+    bool NiPSysModifier_RegisterStreamables(NiStream&);
 };
 struct NiPSysMeshUpdateModifier
 {
@@ -109,7 +109,7 @@ struct NiPSysMeshUpdateModifier
 // pdb: NiPSysMeshUpdateModifier::RegisterStreamables | NiPSysMeshUpdateModifier.obj | fnv360_0721_beta, objrun + bridge(vtable|objopen_prop) + skyrim(caller_sim), high
 bool NiPSysMeshUpdateModifier::NiPSysMeshUpdateModifier_RegisterStreamables(NiStream& kStream)
 {
-    if (!((Holder31670*)this)->FUN_00c31670(kStream))
+    if (!((Holder31670*)this)->NiPSysModifier_RegisterStreamables(kStream))
         return false;
     unsigned int ui;
     NiAVObject* pkMesh;
@@ -124,10 +124,10 @@ bool NiPSysMeshUpdateModifier::NiPSysMeshUpdateModifier_RegisterStreamables(NiSt
 }  // namespace fnv_00c20f80
 
 extern int DAT_0101fbcc;
-void __cdecl FUN_004b0220(void*);
+void __cdecl NiTNewInterface_Deallocate(void*);
 struct Holder31750
 {
-    void FUN_00c31750();
+    void NiPSysModifier_Destructor();
 };
 void __cdecl _delete(void*, unsigned int);
 struct Unk21730
@@ -144,8 +144,8 @@ void* Unk21730::DestroyIfFlagged(unsigned int auiFlags)
 {
     void* tmp = b;
     a = &DAT_0101fbcc;
-    FUN_004b0220(tmp);
-    ((Holder31750*)this)->FUN_00c31750();
+    NiTNewInterface_Deallocate(tmp);
+    ((Holder31750*)this)->NiPSysModifier_Destructor();
     if (auiFlags & 1)
         _delete(this, 0x28);
     return this;
@@ -164,7 +164,7 @@ struct StrArr
 };
 struct BaseMod
 {
-    void FUN_00c319e0(StrArr*);
+    void bhkShapePhantom_GetViewerStrings(StrArr*);
 };
 struct NiPSysMeshUpdateModifier : BaseMod
 {
@@ -246,7 +246,7 @@ class FUN_00c212b0_item
   public:
     char unk00[8];
     unsigned short m_usElementCount;
-    void FUN_004b0310(unsigned int, void**);
+    void NiTArray_SetAt(unsigned int, void**);
 };
 
 class FUN_00c212b0_cls
@@ -277,7 +277,7 @@ void FUN_00c212b0_cls::NiMeshPSysData_FillPool(unsigned int uiIndex, FUN_00c212b
                 {
                     InterlockedIncrement(&p->m_iRefCount);
                 }
-                item->FUN_004b0310(i, &out);
+                item->NiTArray_SetAt(i, &out);
                 if (p != 0)
                 {
                     if (InterlockedDecrement(&p->m_iRefCount) == 0)
@@ -326,7 +326,7 @@ struct CloneHandle
             pointer = 0;
         }
     }
-    CloneHandle& __thiscall FUN_006e5cc0(const CloneHandle& other) throw();
+    CloneHandle& __thiscall NiPointer_OperatorAssign(const CloneHandle& other) throw();
 };
 struct MeshLookup
 {
@@ -387,7 +387,7 @@ void MeshLookup::NiMeshPSysData_RemoveFromPool(unsigned int index, CloneHandle* 
         result->Clear();
         return;
     }
-    result->FUN_006e5cc0(meshes[index]->PopBack());
+    result->NiPointer_OperatorAssign(meshes[index]->PopBack());
 }
 
 class C217F0Object
@@ -525,14 +525,15 @@ class BC21890Node : public BC21890AVObject
     virtual ~BC21890Node();
 
     void CopyMemberData(BC21890Node* pkDest, BC21890CloningProcess& kCloning);
-    BC21890Node* FUN_00c21890(BC21890CloningProcess& kCloning);
+    BC21890Node* NiPSysMeshUpdateModifier_CreateClone(BC21890CloningProcess& kCloning);
 
     BC21890ObjectArray m_kChildList;
 };
 
 // @fnv 0x00c21890
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysMeshUpdateModifier::CreateClone | NiPSysMeshUpdateModifier.obj | tesv_win, caller_sim, low
-BC21890Node* BC21890Node::FUN_00c21890(BC21890CloningProcess& kCloning)
+BC21890Node* BC21890Node::NiPSysMeshUpdateModifier_CreateClone(BC21890CloningProcess& kCloning)
 {
     BC21890Node* pkClone = new BC21890Node;
     CopyMemberData(pkClone, kCloning);
@@ -764,8 +765,8 @@ struct ReferenceSource
 };
 struct ReferenceArray
 {
-    void FUN_0060bef0(unsigned int count);
-    void FUN_004b0310(unsigned int index, NiRefObject** pointer);
+    void NiTArray_SetSize(unsigned int count);
+    void NiTArray_SetAt(unsigned int index, NiRefObject** pointer);
 };
 struct ReferenceContainer
 {
@@ -776,7 +777,7 @@ struct ReferenceContainer
     int unk10;
     int unk14;
     ReferenceArray array;
-    void FUN_00c31650(ReferenceSource* source);
+    void NiPSysModifier_LinkObject(ReferenceSource* source);
     void NiPSysMeshUpdateModifier_LinkObject(ReferenceSource* source);
 };
 // Resizes the array to the source's count, then copies each referenced object into the array while adjusting its reference count.
@@ -786,17 +787,17 @@ struct ReferenceContainer
 // pdb: NiPSysMeshUpdateModifier::LinkObject | NiPSysMeshUpdateModifier.obj | fnv360_0822_retail, caller_sim, high (was: CopyReferencesFromSource)
 void ReferenceContainer::NiPSysMeshUpdateModifier_LinkObject(ReferenceSource* source)
 {
-    FUN_00c31650(source);
+    NiPSysModifier_LinkObject(source);
     unsigned int count = source->NiStream_GetNumberOfLinkIDs();
     ReferenceArray* array = &this->array;
-    array->FUN_0060bef0(count);
+    array->NiTArray_SetSize(count);
     for (unsigned int index = 0; index < count; ++index)
     {
         NiRefObject* object = source->FUN_00a63430();
         NiRefObject* handle = object;
         if (object != 0)
             InterlockedIncrement(&object->refCount);
-        array->FUN_004b0310(index, &handle);
+        array->NiTArray_SetAt(index, &handle);
         if (object != 0 && InterlockedDecrement(&object->refCount) == 0)
             object->DeleteThis();
     }
@@ -835,7 +836,7 @@ class NiPSysModifierC212 : public NiObjectC212
 {
   public:
     int unk04, unk08, unk0C, unk10, unk14;
-    bool FUN_00c31830(NiObjectC212* pkObject);
+    bool NiPSysModifier_IsEqual(NiObjectC212* pkObject);
 };
 
 template <class T> class NiTPrimitiveArrayC212
@@ -871,7 +872,7 @@ class NiPSysMeshUpdateModifierC212 : public NiPSysModifierC212
 // pdb: NiPSysMeshUpdateModifier::IsEqual | NiPSysMeshUpdateModifier.obj | fnv360_0822_retail, objrun + bridge(vtable|objrun_open) + skyrim(objrun_open), high
 bool NiPSysMeshUpdateModifierC212::NiPSysMeshUpdateModifier_IsEqual(NiObjectC212* pkObject)
 {
-    if (!FUN_00c31830(pkObject))
+    if (!NiPSysModifier_IsEqual(pkObject))
     {
         return false;
     }
@@ -1337,18 +1338,18 @@ class S_c21770_Mod
     virtual ~S_c21770_Mod() throw();
     int unk04, unk08, unk0C, unk10, unk14;
     MyMeshPtrArray m_kSceneObjects;
-    void FUN_00c31780(S_c21770_Mod* pkDest, NiCloningProcess_c217& kCloning) throw();
+    void NiPSysModifier_CopyMembers(S_c21770_Mod* pkDest, NiCloningProcess_c217& kCloning) throw();
     void SetMeshAt(unsigned int uiIndex, MyMeshObj* pkMesh, OldSlot& spOld) throw();
     void NiPSysMeshUpdateModifier_CopyMembers(S_c21770_Mod* pkDest, NiCloningProcess_c217& kCloning);
 };
-// Calls FUN_00c31780 on pkDest, then clones each non-null entry of m_kSceneObjects via MakeClone and stores it in pkDest with SetMeshAt.
+// Calls NiPSysModifier_CopyMembers on pkDest, then clones each non-null entry of m_kSceneObjects via MakeClone and stores it in pkDest with SetMeshAt.
 // @fnv 0x00c21770
 // pdb: NiPSysMeshUpdateModifier::CopyMembers | NiPSysMeshUpdateModifier.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: pkDest, kCloning
 // pdb: NiPSysMeshUpdateModifier::CopyMembers | NiPSysMeshUpdateModifier.obj | fnv360_0822_retail, caller_sim, high (was: CloneInto)
 void S_c21770_Mod::NiPSysMeshUpdateModifier_CopyMembers(S_c21770_Mod* pkDest, NiCloningProcess_c217& kCloning)
 {
-    FUN_00c31780(pkDest, kCloning);
+    NiPSysModifier_CopyMembers(pkDest, kCloning);
     for (unsigned int ui = 0; ui < m_kSceneObjects.GetSize(); ui++)
     {
         MyMeshObj* pkMesh = m_kSceneObjects.GetAt(ui).m_pObject;

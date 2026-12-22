@@ -209,14 +209,14 @@ struct NiSkinInstanceStub : NiObjectBaseStub
 
     bool IsCloneable(NiCloningProcessStub& kCloning);
     void CopyMemberData(NiSkinInstanceStub* pkDest, NiCloningProcessStub& kCloning);
-    NiSkinInstanceStub* FUN_00a86830(NiCloningProcessStub& kCloning);
+    NiSkinInstanceStub* NiSkinInstance_CreateClone(NiCloningProcessStub& kCloning);
 };
 
 // Clones the skin instance when cloneable, remapping the skin root and bone objects through the cloning map and copying the bone pointer array.
 // @fnv 0x00a86830
 // pdb: NiSkinInstance::CreateClone | NiSkinInstance.obj | fnv360_0822_retail, objrun, medium
 // pdb params: kCloning
-NiSkinInstanceStub* NiSkinInstanceStub::FUN_00a86830(NiCloningProcessStub& kCloning)
+NiSkinInstanceStub* NiSkinInstanceStub::NiSkinInstance_CreateClone(NiCloningProcessStub& kCloning)
 {
     if (!IsCloneable(kCloning))
         return this;
@@ -422,7 +422,7 @@ extern void __stdcall ClearStrings(Strings*);
 extern char* globalName;
 char* CopyName(char*);
 char* Label(const char*, const char*);
-char* FUN_00a7d510(const char*, unsigned int);
+char* NiGetViewerString_7(const char*, unsigned int);
 void* NiMalloc(unsigned int);
 void NiFree(void*);
 int FUN_00a86280(const void*, const void*);
@@ -448,13 +448,13 @@ struct Skin
     Root* partition;
     Named* parent;
     BonePtr* bones;
-    void FUN_00a86920(Strings*);
+    void NiSkinInstance_GetViewerStrings(Strings*);
 };
 // Adds skin and parent labels, hardware partition and bone count values, sorted bone labels, then calls partition->Describe.
 // @fnv 0x00a86920
 // pdb: NiSkinInstance::GetViewerStrings | NiSkinInstance.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void Skin::FUN_00a86920(Strings* apStrings)
+void Skin::NiSkinInstance_GetViewerStrings(Strings* apStrings)
 {
     ClearStrings(apStrings);
     apStrings->Add(CopyName(globalName));
@@ -466,9 +466,9 @@ void Skin::FUN_00a86920(Strings* apStrings)
         unsigned int partitions = (unsigned int)partition;
         if (partitions)
             partitions = (unsigned int)partition->name;
-        apStrings->Add(FUN_00a7d510("Hardware partitions", partitions));
+        apStrings->Add(NiGetViewerString_7("Hardware partitions", partitions));
         unsigned int uiBoneCount = pPartition->bones;
-        apStrings->Add(FUN_00a7d510("Bone Count", uiBoneCount));
+        apStrings->Add(NiGetViewerString_7("Bone Count", uiBoneCount));
         char** ppBoneNames = (char**)NiMalloc(uiBoneCount * sizeof(char*));
         char szBoneName[1000];
         for (unsigned int index = 0; index < uiBoneCount; ++index)

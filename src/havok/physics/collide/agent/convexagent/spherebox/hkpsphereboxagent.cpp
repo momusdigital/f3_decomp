@@ -1,26 +1,26 @@
 #include "f3_common.h"
 // src/havok/physics/collide/agent/convexagent/spherebox/hkpsphereboxagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/spherebox/hkpsphereboxagent.cpp)
 
-extern void __cdecl FUN_00d3c440(int a, int b, int c, int d);
+extern void __cdecl InitHkClass_hkbAttributeModifierAssignment_6(int a, int b, int c, int d);
 // @fnv 0x00d3c590
 void __stdcall ForwardToD3C440(int a, int b, int c, int d)
 {
-    FUN_00d3c440(a, b, c, d);
+    InitHkClass_hkbAttributeModifierAssignment_6(a, b, c, d);
 }
 
 void FlipAndDispatchCollector();
-void FUN_00d3c440();
-void FUN_00d3cc00();
+void InitHkClass_hkbAttributeModifierAssignment_6();
+void hkpSphereBoxAgent_staticGetClosestPoints();
 
 extern float DAT_0104da48;
-extern void __cdecl FUN_00d3cc00(void*, void*, int, void*);
+extern void __cdecl hkpSphereBoxAgent_staticGetClosestPoints(void*, void*, int, void*);
 struct hkpSymmetricAgentFlipCollector
 {
     virtual void unk00();
     float unk04;
     int unk08;
 };
-// Builds a hkpSymmetricAgentFlipCollector from DAT_0104da48 and arg4, then calls FUN_00d3cc00 with arg2, arg1, arg3 and the collector.
+// Builds a hkpSymmetricAgentFlipCollector from DAT_0104da48 and arg4, then calls hkpSphereBoxAgent_staticGetClosestPoints with arg2, arg1, arg3 and the collector.
 // @fnv 0x00d3d040
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereBoxAgent>::staticGetClosestPoints | hkpSphereBoxAgent.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: bodyA, bodyB, input, collector
@@ -29,7 +29,7 @@ void __cdecl FlipAndDispatchCollector(void* arg1, void* arg2, int arg3, int arg4
     hkpSymmetricAgentFlipCollector local;
     local.unk04 = DAT_0104da48;
     local.unk08 = arg4;
-    FUN_00d3cc00(arg2, arg1, arg3, &local);
+    hkpSphereBoxAgent_staticGetClosestPoints(arg2, arg1, arg3, &local);
 }
 
 struct S_00d3c3c0_Holder
@@ -96,7 +96,7 @@ void D3CF80Agent::CollectFilteredEvents(void* pkA, void* pkB, void* pkInput, int
     ForwardToD3C440(pkB, pkA, pkInput, &kCollector);
 }
 
-extern void __cdecl FUN_00d3c440(int a, int b, int c, int d);
+extern void __cdecl InitHkClass_hkbAttributeModifierAssignment_6(int a, int b, int c, int d);
 
 struct CpuCallData
 {
@@ -108,20 +108,20 @@ extern float DAT_0104da48;
 extern unsigned char DAT_010ce7fc;
 struct CpuObject
 {
-    void FUN_00d3c910(void*, void*, unsigned int, CpuCallData*);
-    void FUN_00d3d000(void*, void*, unsigned int, unsigned int);
+    void hkpSphereBoxAgent_getClosestPoints(void*, void*, unsigned int, CpuCallData*);
+    void hkpSymmetricAgentLinearCast_getClosestPoints(void*, void*, unsigned int, unsigned int);
 };
-// Builds a CpuCallData from fourth, DAT_0104da48 and DAT_010ce7fc, then forwards second, first, third and the data to FUN_00d3c910.
+// Builds a CpuCallData from fourth, DAT_0104da48 and DAT_010ce7fc, then forwards second, first, third and the data to hkpSphereBoxAgent_getClosestPoints.
 // @fnv 0x00d3d000
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereBoxAgent>::getClosestPoints | hkpSphereBoxAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void CpuObject::FUN_00d3d000(void* first, void* second, unsigned int third, unsigned int fourth)
+void CpuObject::hkpSymmetricAgentLinearCast_getClosestPoints(void* first, void* second, unsigned int third, unsigned int fourth)
 {
     CpuCallData callData;
     callData.value = fourth;
     callData.bound = DAT_0104da48;
     callData.descriptor = &DAT_010ce7fc;
-    FUN_00d3c910(second, first, third, &callData);
+    hkpSphereBoxAgent_getClosestPoints(second, first, third, &callData);
 }
 
 union __declspec(intrin_type) __declspec(align(16)) __m128

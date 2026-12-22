@@ -41,7 +41,7 @@ void NiPSysEmitterSpeedCtlr::FUN_00c29fa0(float fValue)
 }
 }  // namespace fnv_00c29fa0
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int);
 extern char DAT_010bf654[];
 
 struct CtorBase_cls
@@ -54,16 +54,17 @@ struct FUN_00c2b380_cls
     void* m_vtbl;
     unsigned int unk04;
     unsigned int unk08;
-    void FUN_00c32de0(void* obj, unsigned int a1);
-    void* FUN_00c2b380(unsigned int a1);
+    void NiPSysModifierBoolCtlr_CopyMembers(void* obj, unsigned int a1);
+    void* NiPSysEmitterSpeedCtlr_CreateClone(unsigned int a1);
 };
 
-// Allocates a 0x40-byte object, runs its base constructor and sets its vtable, then passes it to FUN_00c32de0 with a1 and returns it.
+// Allocates a 0x40-byte object, runs its base constructor and sets its vtable, then passes it to NiPSysModifierBoolCtlr_CopyMembers with a1 and returns it.
 // @fnv 0x00c2b380
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysEmitterSpeedCtlr::CreateClone | NiPSysEmitterSpeedCtlr.obj | tesv_win, caller_sim, low
-void* FUN_00c2b380_cls::FUN_00c2b380(unsigned int a1)
+void* FUN_00c2b380_cls::NiPSysEmitterSpeedCtlr_CreateClone(unsigned int a1)
 {
-    FUN_00c2b380_cls* p = (FUN_00c2b380_cls*)FUN_00aa13e0(0x40);
+    FUN_00c2b380_cls* p = (FUN_00c2b380_cls*)NiMemObject_OperatorNew(0x40);
     if (p != 0)
     {
         ((CtorBase_cls*)p)->ctorBase();
@@ -73,6 +74,6 @@ void* FUN_00c2b380_cls::FUN_00c2b380(unsigned int a1)
     {
         p = 0;
     }
-    this->FUN_00c32de0(p, a1);
+    this->NiPSysModifierBoolCtlr_CopyMembers(p, a1);
     return p;
 }

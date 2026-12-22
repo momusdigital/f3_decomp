@@ -55,7 +55,7 @@ struct FUN_00a471d0_Stream
 // @fnv 0x00a471d0
 // pdb: NiStreamLoadBinary<char> | NiStringPalette.obj | fnv360_0721_beta, caller, medium
 // pdb params: kStream, pValue, uiNumEls
-void FUN_00a471d0(FUN_00a471d0_Stream* kStream, unsigned char* pBuffer, unsigned int uiNumEls)
+void NiStreamLoadBinary_2(FUN_00a471d0_Stream* kStream, unsigned char* pBuffer, unsigned int uiNumEls)
 {
     FUN_00a471d0_Input* __restrict input = kStream->input;
     unsigned int size = 1;
@@ -118,16 +118,17 @@ void S_00a47210::WriteToStream(NiStream& kStream)
 struct S_00a470c0 : S_00a47190
 {
     bool IsSameAs(S_00a470c0* other);
-    bool FUN_00a470c0(S_00a470c0* other);
+    bool NiStringPalette_IsEqual(S_00a470c0* other);
 };
 
 // Compares this object with another: checks the base comparison, matching m_0C and m_10, then byte-compares m_0C bytes at m_08; returns true if all match.
 // @f3 0x008c1250
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
 
 // pdb: NiStringPalette::IsEqual | NiStringPalette.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: pkObject
-bool S_00a470c0::FUN_00a470c0(S_00a470c0* other)
+bool S_00a470c0::NiStringPalette_IsEqual(S_00a470c0* other)
 {
     if (IsSameAs(other) && other->m_0C == m_0C && other->m_10 == m_10 && ((unsigned int)m_0C <= 0 || memcmp(other->m_08, m_08, m_0C) == 0))
         return true;
@@ -158,7 +159,7 @@ struct S_00a47150_Obj : S_00a47150_Base
 // Allocates and constructs a new S_00a47150_Obj via its operator new and returns the pointer.
 // @fnv 0x00a47150
 // pdb: NiStringPalette::CreateObject | NiStringPalette.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-S_00a47150_Obj* __cdecl FUN_00a47150()
+S_00a47150_Obj* __cdecl NiStringPalette_CreateObject()
 {
     return new S_00a47150_Obj;
 }

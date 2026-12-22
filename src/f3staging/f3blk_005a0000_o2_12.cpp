@@ -83,7 +83,7 @@ struct TypedForm { void* vtbl; unsigned char typeID; };
 struct Owner {
     int FUN_005ad6b0();
     Form* FUN_005ad6c0();
-    TypedForm* FUN_005ad6d0();
+    TypedForm* PackageTarget_GetTargObject();
     unsigned int FUN_005ad6e0();
 };
 class Ref { public: Form* FUN_004e7800(); };
@@ -91,12 +91,12 @@ class Condition {
 public:
     char pad00[0x30];
     Owner* owner; // +0x30
-    bool FUN_005a68a0(Ref* ref);
+    bool TESPackage_IsTargetAnActor(Ref* ref);
 };
 }
 // pdb: TESPackage::IsTargetAnActor | Package.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apActor
-bool N5a68a0::Condition::FUN_005a68a0(Ref* ref) {
+bool N5a68a0::Condition::TESPackage_IsTargetAnActor(Ref* ref) {
     bool result = false;
     Owner* current = owner;
     if (!current) {
@@ -114,7 +114,7 @@ bool N5a68a0::Condition::FUN_005a68a0(Ref* ref) {
         }
         break;
     case 1: {
-        unsigned char type = current->FUN_005ad6d0()->typeID;
+        unsigned char type = current->PackageTarget_GetTargObject()->typeID;
         if (type == 0x2a || type == 0x2b) {
             result = true;
         }
@@ -642,12 +642,12 @@ public:
     char pad40[0x20];
     Process* process;
     Located* FUN_004e7800();
-    void* FUN_004e7920();
+    void* TESObjectREFR_GetPackageStartLocationInteriorCell();
 };
 extern TESObjectREFR* DAT_0107a104;
 struct Target {
-    int FUN_005acce0();
-    void* FUN_005acda0();
+    int PackageLocation_GetLocType();
+    void* PackageLocation_GetLocCell();
     Located* FUN_005acd80();
 };
 class Quest {
@@ -657,19 +657,19 @@ public:
     char pad21[0x7b];
     Located* unk9C;
     Target* FUN_005a4020();
-    void* FUN_005a4c70(TESObjectREFR* ref);
+    void* TESPackage_GetSecondLocationCell(TESObjectREFR* ref);
 };
 
 // pdb: TESPackage::GetSecondLocationCell | Package.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apActor
-void* Quest::FUN_005a4c70(TESObjectREFR* ref)
+void* Quest::TESPackage_GetSecondLocationCell(TESObjectREFR* ref)
 {
     void* result = 0;
     Target* target = FUN_005a4020();
-    if (target && target->FUN_005acce0() != 2) {
-        switch (target->FUN_005acce0()) {
+    if (target && target->PackageLocation_GetLocType() != 2) {
+        switch (target->PackageLocation_GetLocType()) {
         case 1:
-            result = target->FUN_005acda0();
+            result = target->PackageLocation_GetLocCell();
             break;
         case 0:
             if (target->FUN_005acd80())
@@ -698,7 +698,7 @@ void* Quest::FUN_005a4c70(TESObjectREFR* ref)
             break;
         }
     } else if (ref) {
-        result = ref->FUN_004e7920();
+        result = ref->TESObjectREFR_GetPackageStartLocationInteriorCell();
     }
     return result;
 }

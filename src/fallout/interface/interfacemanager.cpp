@@ -154,7 +154,7 @@ struct S5
 struct S4
 {
     S5* FUN_004ebbc0(int, unsigned char);
-    void FUN_004019c0(unsigned int, int);
+    void BSStringT_Set(unsigned int, int);
     void FUN_00617750();
     void FUN_007123a0(unsigned char);
     S4* FUN_007123a0(unsigned int);
@@ -165,7 +165,7 @@ struct S4
 // pdb params: element
 S4* S4::FUN_007123a0(unsigned int value)
 {
-    FUN_004019c0(value, 0);
+    BSStringT_Set(value, 0);
     FUN_00617750();
     return this;
 }
@@ -404,7 +404,7 @@ bool __cdecl FUN_009a3830(NavMesh* const&, NavMesh* const&);
 struct S148c0
 {
     void** vt;
-    bool FUN_004a0e10(const char*, int);
+    bool TESRegionDataSound_ScalarDeletingDestructor(const char*, int);
     void FUN_007148c0(int a, int b);
 };
 typedef void(__thiscall* Fn148c0)(S148c0*, int, int);
@@ -1542,7 +1542,7 @@ struct ThreeByThreeMatrix
     float m_afEntries[3][3];
     ThreeByThreeMatrix();
     ThreeByThreeMatrix operator*(const ThreeByThreeMatrix&) const;
-    void FUN_004a0c90(float);
+    void NiMatrix3_MakeZRotation(float);
     void FUN_00524ac0(float);
     void FUN_00439f50(unsigned int, Vec3&);
 };
@@ -1553,7 +1553,7 @@ struct CollisionFilter
     CollisionFilter(int);
     void FUN_004a39f0(int);
     unsigned int FUN_004a3a20();
-    void FUN_0059ce80(unsigned int);
+    void BSTreeModel_CreateLeafGeometry(unsigned int);
 };
 
 struct NiPickRecord
@@ -1786,7 +1786,7 @@ struct PlayerCharacter
     virtual void Unk174();
     virtual float GetCurrentTargetDistance(int);
     Vec3* GetFieldAtOffsetDD4();
-    float FUN_0070c3b0();
+    float Actor_PickpocketAlarm();
     float GetScale();
     bool Script_IsCurrentFurnitureObj();
     Vec3 GetPosition();
@@ -2655,7 +2655,7 @@ struct PlayerCharacter
 extern PlayerCharacter* g_thePlayer;
 struct TESAnimGroup
 {
-    float FUN_005f3780(int);
+    float BSSimpleArray_Destructor_9(int);
 };
 struct BSAnimGroupSequence
 {
@@ -3579,7 +3579,7 @@ struct AVObject_007134d0
 struct MTRenderingSystem_Helper
 {
     void FUN_00ba30f0(int, int);
-    void FUN_00ba3130(int, int);
+    void MTRenderingSystem_WaitOnThreadStage(int, int);
 };
 struct Flt_Helper
 {
@@ -4294,7 +4294,7 @@ struct Refr
     ExtraObj* FUN_005d43c0();
     FormObj* FUN_00567790();
     unsigned char FUN_00568680();
-    int FUN_00572d10();
+    int NiTMap_DeleteItem();
     unsigned char FUN_00568500(int, Obj50*);
     unsigned char FUN_00567f80(int, int);
     LockObj* FUN_00569160();
@@ -4907,7 +4907,7 @@ struct SceneNode
     virtual void v54();
     virtual void AttachChildInAvailableSlot(SceneNode*, bool);
     void FUN_004bc1f0(float, float, float);
-    void FUN_00a5a040();
+    void NiAVObject_UpdateProperties();
     void Update(NiUpdateDataH&);
     void SetAppCulled(bool);
 };
@@ -5008,7 +5008,7 @@ class FUN_006815c0
   public:
     float x, y, z;
     FUN_006815c0();
-    bool FUN_00439090(const FUN_006815c0& arPoint);
+    bool NiPoint3_OperatorNotEquals(const FUN_006815c0& arPoint);
 };
 
 class FUN_0043d410
@@ -5331,7 +5331,7 @@ class PickProperty
 class PickAVObject
 {
   public:
-    PickProperty* FUN_00a59d30(int iType);
+    PickProperty* NiAVObject_GetProperty(int iType);
 };
 class PickNode
 {
@@ -5549,7 +5549,7 @@ struct NodeX
     void FUN_00450f90(int a);
     Pt3* FUN_0043c490();
     void FUN_00440460(Pt3* p);
-    void FUN_00a59c60(NiUpdateData* r);
+    void NiAVObject_Update(NiUpdateData* r);
 };
 
 struct TileX
@@ -5647,7 +5647,7 @@ struct UpdateData
 };
 struct Model
 {
-    void FUN_00a59c60(const UpdateData&);
+    void NiAVObject_Update(const UpdateData&);
 };
 struct TileView
 {

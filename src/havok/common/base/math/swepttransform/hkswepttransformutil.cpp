@@ -408,7 +408,7 @@ struct S_00cf10f0_Router
 S_00cf10f0_Router* FUN_00c85750() throw();
 
 struct S_00cf10f0_Arr4;
-void __cdecl FUN_00c908c0(S_00cf10f0_Heap* heap, S_00cf10f0_Arr4* arr, int n, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_00cf10f0_Heap* heap, S_00cf10f0_Arr4* arr, int n, int elemSize);
 
 struct S_00cf10f0_Arr4
 {
@@ -420,7 +420,7 @@ struct S_00cf10f0_Arr4
         S_00cf10f0_Heap& h = FUN_00c85750()->heap();
         int cap = m_cap & 0x3fffffff;
         if (cap < n)
-            FUN_00c908c0(&h, this, (n < cap * 2) ? cap * 2 : n, 4);
+            InitSetting_iMaxArrowsInQuiver(&h, this, (n < cap * 2) ? cap * 2 : n, 4);
     }
     __forceinline void SetSizeAndGrow(int n) throw()
     {
@@ -444,16 +444,16 @@ extern long (__stdcall* DAT_00d9b080)(unsigned long);
 extern unsigned long DAT_010f3170;
 struct S_00cf10f0_TlsHeap
 {
-    void FUN_008f6d90(int* p, unsigned int bytes, int tag);
+    void hkThreadMemory_deallocateChunk(int* p, unsigned int bytes, int tag);
 };
-void __cdecl FUN_00901e90(S_00cf10f0_Arr4* arr, int n, int elemSize);
+void __cdecl hkArrayUtil__reserve(S_00cf10f0_Arr4* arr, int n, int elemSize);
 
 __forceinline void LoadIntArray_SetSize(S_00cf10f0_Arr4* a, int n)
 {
     int cap = a->m_cap & 0x3fffffff;
     if (cap < n)
     {
-        FUN_00901e90(a, (n < cap * 2) ? cap * 2 : n, 4);
+        hkArrayUtil__reserve(a, (n < cap * 2) ? cap * 2 : n, 4);
     }
     a->m_iElementCount = n;
 }
@@ -468,7 +468,7 @@ int __cdecl LoadIntArray(S_00cf10f0_Stream* kStream, S_00cf10f0_Arr4* pArray)
     {
         unsigned int count = pArray->m_cap & 0x3fffffffu;
         S_00cf10f0_TlsHeap* h = (S_00cf10f0_TlsHeap*)DAT_00d9b080(DAT_010f3170);
-        h->FUN_008f6d90(pArray->m_data, count * 4u, 0x17);
+        h->hkThreadMemory_deallocateChunk(pArray->m_data, count * 4u, 0x17);
     }
     pArray->m_cap = (pArray->m_cap & 0xc0000000u) | 0x80000000u;
     pArray->m_data = 0;
@@ -545,7 +545,7 @@ inline AudioMgr* audio()
     return (AudioMgr*)FUN_00c85750();
 }
 
-__declspec(nothrow) void __cdecl FUN_00c908c0(hkMemoryAllocator& alloc, void* arr, int numElem, int sizeElem);
+__declspec(nothrow) void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocator& alloc, void* arr, int numElem, int sizeElem);
 
 struct NiBinaryStreamStandIn
 {
@@ -606,7 +606,7 @@ struct ByteArray
         if (getCapacity() < n)
         {
             int cap = 2 * getCapacity();
-            FUN_00c908c0(alloc, this, n < cap ? cap : n, sizeof(char));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, n < cap ? cap : n, sizeof(char));
         }
         m_iElementCount = n;
     }
@@ -636,12 +636,13 @@ struct BlobObject
 
 }  // namespace fnv_00cf1270
 
-int __cdecl FUN_00cf1f80(int, int, int);
+int __cdecl hkSweptTransformUtil_warpTo(int, int, int);
 // @fnv 0x00cf2160
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkSweptTransformUtil::warpToRotation | hkSweptTransformUtil.obj | tesv_win, caller_sim, low
-int __cdecl FUN_00cf2160(unsigned int uiValue, unsigned int arg1)
+int __cdecl hkSweptTransformUtil_warpToRotation(unsigned int uiValue, unsigned int arg1)
 {
-    unsigned int callResult0 = (unsigned int)FUN_00cf1f80((int)(arg1 + 48u), (int)uiValue, (int)arg1);
+    unsigned int callResult0 = (unsigned int)hkSweptTransformUtil_warpTo((int)(arg1 + 48u), (int)uiValue, (int)arg1);
     return (int)callResult0;
 }
 
@@ -670,7 +671,7 @@ struct FUN_008cd6a0_Class
     V4 rot0;
     V4 rot1;
     V4 comLocal;
-    void __thiscall FUN_00cb2d90(void*);
+    void __thiscall hkRotation_set_2(void*);
 };
 
 void FUN_00cf1480(float a, float b, int* c);
@@ -715,17 +716,17 @@ struct Obj_t
     __m128 m80;
     __m128 m90;
 
-    void FUN_00cb2d90(const __m128& value);
+    void hkRotation_set_2(const __m128& value);
 };
 
 // Applies a 3x3 matrix (m00, m10, m20) times a vector (m80) plus translation (first) to produce m40 and m50, preserving the w component of m40.
 // @fnv 0x00cf1f80
-void __cdecl FUN_00cf1f80(const __m128& apTranslation, const __m128& second, Obj_t* obj)
+void __cdecl hkSweptTransformUtil_warpTo(const __m128& apTranslation, const __m128& second, Obj_t* obj)
 {
     obj->m90 = _mm_setzero_ps();
     obj->m60 = second;
     obj->m70 = second;
-    obj->FUN_00cb2d90(second);
+    obj->hkRotation_set_2(second);
     {
         __m128& t = obj->m30;
         t = apTranslation;

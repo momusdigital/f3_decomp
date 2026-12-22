@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 struct FUN_00d4d980_Class : hkpDashpotAction
 {
-    FUN_00d4d980_Class* FUN_00d4d980(int entityA, int entityB, int name);
+    FUN_00d4d980_Class* hkpDashpotAction_Constructor(int entityA, int entityB, int name);
 };
 // Calls FUN_00cf4d80, sets m_fSpringStrength and m_fMotorDamping from globals, sets the vtable pointer, zeroes both m_kPoint entries and returns this.
 // @f3 0x009da570
@@ -19,7 +19,7 @@ struct DashBaseCall7
 };
 // pdb: hkpDashpotAction::hkpDashpotAction | hkpDashpotAction.obj | fnv360_0822_retail, call_seq, high
 // pdb params: entityA, entityB, userData
-FUN_00d4d980_Class* FUN_00d4d980_Class::FUN_00d4d980(int entityA, int entityB, int name)
+FUN_00d4d980_Class* FUN_00d4d980_Class::hkpDashpotAction_Constructor(int entityA, int entityB, int name)
 {
     reinterpret_cast<DashBaseCall7*>(this)->FUN_00979e40(entityA, entityB, name);
     m_fSpringStrength = FUN_00dbe8fc;

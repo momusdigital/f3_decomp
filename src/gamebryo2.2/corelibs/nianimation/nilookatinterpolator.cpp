@@ -24,17 +24,17 @@ struct NiLookAtInterpolator
     NiFixedString m_kLookAtName;  // src: FNV360_PDB +0x14
     float m_kTransformValue[8];  // src: FNV360_PDB +0x18 (NiQuatTransform)
     void* m_aspInterpolators[3];  // src: FNV360_PDB +0x38
-    void* __thiscall FUN_00a4c5c0(unsigned int flags);
+    void* __thiscall PathingSolution_ScalarDeletingDestructor(unsigned int flags);
 };
 
-extern "C" void __cdecl FUN_00a4be20();
+extern "C" void __cdecl PathingSolution_Destructor();
 extern "C" void __cdecl __Dummy_00b6fef0(void* p, unsigned int flags);
 
 // @fnv 0x00a4c5c0
 // pdb: PathingSolution::`scalar deleting destructor' | PathingSolution.obj | fnv360_0822_retail, vtable, medium
-void* __thiscall NiLookAtInterpolator::FUN_00a4c5c0(unsigned int flags)
+void* __thiscall NiLookAtInterpolator::PathingSolution_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00a4be20();
+    PathingSolution_Destructor();
     if (flags & 1)
     {
         __Dummy_00b6fef0(this, 0x44);
@@ -83,12 +83,13 @@ struct NiObject
 };
 struct Host_00a4bb80 : NiLookAtInterpolator
 {
-    void __thiscall FUN_00a4bb80(CloningProcess&);
+    void __thiscall NiLookAtInterpolator_ProcessClone(CloningProcess&);
 };
 // @fnv 0x00a4bb80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiLookAtInterpolator::ProcessClone | NiLookAtInterpolator.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kCloning
-void __thiscall Host_00a4bb80::FUN_00a4bb80(CloningProcess& kCloning)
+void __thiscall Host_00a4bb80::NiLookAtInterpolator_ProcessClone(CloningProcess& kCloning)
 {
     bool bCloned;
     NiObject* pkClone;
@@ -143,7 +144,7 @@ struct ObjType
 };
 struct BaseInterp
 {
-    bool __thiscall FUN_00a81fe0(NiStream*);
+    bool __thiscall BSNodeReferences_RegisterStreamables(NiStream*);
 };
 struct MyInterp : NiLookAtInterpolator
 {
@@ -154,7 +155,7 @@ struct MyInterp : NiLookAtInterpolator
 bool __thiscall MyInterp::NiLookAtInterpolator_RegisterStreamables(NiStream* kStream)
 {
     unsigned int ui;
-    if (!((BaseInterp*)this)->FUN_00a81fe0(kStream))
+    if (!((BaseInterp*)this)->BSNodeReferences_RegisterStreamables(kStream))
         return false;
     for (ui = 0; ui < 3; ++ui)
     {
@@ -237,12 +238,12 @@ struct FUN_00a4b900_V
 };
 struct FUN_00a4b900_Holder : NiLookAtInterpolator
 {
-    void FUN_00a4b900();
+    void NiLookAtInterpolator_Collapse();
 };
 // Iterates three pointers starting at offset 0x38 and calls v47 on each non-null one.
 // @fnv 0x00a4b900
-// Proposed name (inferred, medium confidence): NiLookAtInterpolator::Collapse
-void FUN_00a4b900_Holder::FUN_00a4b900()
+// name: inferred, medium confidence: NiLookAtInterpolator::Collapse
+void FUN_00a4b900_Holder::NiLookAtInterpolator_Collapse()
 {
     unsigned int ui;
     FUN_00a4b900_V** pp = (FUN_00a4b900_V**)m_aspInterpolators;
@@ -595,7 +596,7 @@ bool A4BC40Data::NiLookAtInterpolator_IsEqual(A4BC40Object* pkObject)
 
 struct Builder
 {
-    void FUN_00a4c4b0(BSFadeNode*, unsigned int);
+    void NiLookAtInterpolator_CopyMembers(BSFadeNode*, unsigned int);
     BSFadeNode* CreateFadeNode(unsigned int);
 };
 // @fnv 0x00a4c5e0
@@ -605,7 +606,7 @@ BSFadeNode* Builder::CreateFadeNode(unsigned int flags)
 {
     BSFadeNode* allocated = static_cast<BSFadeNode*>(BSFadeNode::operator new(0x44));
     BSFadeNode* node = allocated ? static_cast<BSFadeNode*>(allocated->FUN_00a4bcf0(0, 0, 0)) : 0;
-    FUN_00a4c4b0(node, flags);
+    NiLookAtInterpolator_CopyMembers(node, flags);
     return node;
 }
 
@@ -617,13 +618,13 @@ struct Arg_b9286
     unsigned short m0a;
     unsigned short m0c;
     unsigned short m0e;
-    void __thiscall FUN_0096ad30(unsigned int n);
-    void __thiscall FUN_0096ae90(unsigned int n, void** out);
+    void __thiscall NiTArray_SetSize_3(unsigned int n);
+    void __thiscall NiTArray_SetAt(unsigned int n, void** out);
 };
 
 struct Holder_b9286
 {
-    void __thiscall FUN_00a38cb0(Arg_b9286* a);
+    void __thiscall NiQuatTransform_GetViewerStrings(Arg_b9286* a);
 };
 
 struct Obj_b9286
@@ -656,8 +657,8 @@ struct Obj_b9286
 };
 
 extern "C" void* g_011f3f90;
-extern "C" void* __cdecl FUN_00a7d330(void* p);
-extern "C" void* __cdecl FUN_00a7d5a0(const char* s, void* p);
+extern "C" void* __cdecl NiGetViewerString_2(void* p);
+extern "C" void* __cdecl NiGetViewerString(const char* s, void* p);
 
 struct FUN_00a4c780_cls
 {
@@ -679,34 +680,34 @@ struct FUN_00a4c780_cls
     Obj_b9286* m3c;
     Obj_b9286* m40;
 
-    void __thiscall FUN_00a570b0(Arg_b9286* a);
+    void __thiscall NiInterpolator_GetViewerStrings(Arg_b9286* a);
 
-    void FUN_00a4c780(Arg_b9286* a);
+    void NiLookAtInterpolator_GetViewerStrings(Arg_b9286* a);
 };
 
 // @f3 0x008c66c0
 // pdb: NiLookAtInterpolator::GetViewerStrings | NiLookAtInterpolator.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void FUN_00a4c780_cls::FUN_00a4c780(Arg_b9286* a)
+void FUN_00a4c780_cls::NiLookAtInterpolator_GetViewerStrings(Arg_b9286* a)
 {
-    FUN_00a570b0(a);
-    void* p = FUN_00a7d330(g_011f3f90);
+    NiInterpolator_GetViewerStrings(a);
+    void* p = NiGetViewerString_2(g_011f3f90);
     unsigned int b = a->m0a;
     unsigned int c = a->m08;
     if (b >= c)
     {
-        a->FUN_0096ad30((unsigned int)a->m0e + b);
+        a->NiTArray_SetSize_3((unsigned int)a->m0e + b);
     }
-    a->FUN_0096ae90(b, &p);
-    p = FUN_00a7d5a0("m_pkLookAt", m10);
+    a->NiTArray_SetAt(b, &p);
+    p = NiGetViewerString("m_pkLookAt", m10);
     b = a->m0a;
     c = a->m08;
     if (b >= c)
     {
-        a->FUN_0096ad30((unsigned int)a->m0e + b);
+        a->NiTArray_SetSize_3((unsigned int)a->m0e + b);
     }
-    a->FUN_0096ae90(b, &p);
-    reinterpret_cast<Holder_b9286*>(&unk18)->FUN_00a38cb0(a);
+    a->NiTArray_SetAt(b, &p);
+    reinterpret_cast<Holder_b9286*>(&unk18)->NiQuatTransform_GetViewerStrings(a);
     Obj_b9286** pp = &m38;
     for (unsigned int i = 3; i != 0; --i)
     {
@@ -1232,7 +1233,7 @@ struct Interpolator341
     virtual ~Interpolator341();
     unsigned int referenceCount;
     float lastTime;
-    void FUN_00a724d0(Stream341*);
+    void CombatProcedureUseCombatItem_InitLoadGame(Stream341*);
 };
 struct LookAt341 : Interpolator341
 {
@@ -1249,7 +1250,7 @@ struct LookAt341 : Interpolator341
 // pdb params: kStream
 void LookAt341::SaveToStream(Stream341* stream)
 {
-    FUN_00a724d0(stream);
+    CombatProcedureUseCombatItem_InitLoadGame(stream);
     SaveBinary341(*stream->output, flags);
     stream->SaveLink(target);
     stream->NiStream_SaveFixedString(&targetName);
@@ -1361,16 +1362,16 @@ struct S_00a4ba30_Cls
     int unk30;
     int unk34;
     S_00a4ba30_Ptr unk38[3];
-    S_00a4ba30_Cls* __thiscall FUN_00a57050(float a, float b);
+    S_00a4ba30_Cls* __thiscall NiInterpolator_GetSequenceInterpolator(float a, float b);
     S_00a4ba30_Cls* __thiscall NiLookAtInterpolator_GetSequenceInterpolator(float a, float b);
 };
 
-// Calls FUN_00a57050 with the two floats, then assigns each non-null unk38[i] entry's v50 result to the corresponding entry in r.
+// Calls NiInterpolator_GetSequenceInterpolator with the two floats, then assigns each non-null unk38[i] entry's v50 result to the corresponding entry in r.
 // @fnv 0x00a4ba30
 // pdb: NiLookAtInterpolator::GetSequenceInterpolator | NiLookAtInterpolator.obj | fnv360_0822_retail, caller_sim + bridge(vtable|objrun_open) + skyrim(caller_sim), high
 S_00a4ba30_Cls* __thiscall S_00a4ba30_Cls::NiLookAtInterpolator_GetSequenceInterpolator(float a, float b)
 {
-    S_00a4ba30_Cls* pResult = FUN_00a57050(a, b);
+    S_00a4ba30_Cls* pResult = NiInterpolator_GetSequenceInterpolator(a, b);
     for (int i = 0; i < 3; i++)
     {
         if (unk38[i])
@@ -1558,10 +1559,10 @@ struct LookVector
 struct LookMatrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    LookVector FUN_004b4500(const LookVector&) const;
-    LookMatrix FUN_00a588a0(const LookMatrix&) const;
-    LookMatrix FUN_0043f8d0(const LookMatrix&) const;
-    void FUN_004a0c90(float);
+    LookVector NiMatrix3_OperatorMultiply_3(const LookVector&) const;
+    LookMatrix NiMatrix3_TransposeTimes(const LookMatrix&) const;
+    LookMatrix NiMatrix3_OperatorMultiply_2(const LookMatrix&) const;
+    void NiMatrix3_MakeZRotation(float);
     void Identity()
     {
         m00 = 1.0f;
@@ -1596,7 +1597,7 @@ struct LookMatrix
 struct LookQuaternion
 {
     float w, x, y, z;
-    void FUN_00a6df40(const LookMatrix&);
+    void NiQuaternion_FromRotation(const LookMatrix&);
 };
 struct LookTransform
 {
@@ -1730,7 +1731,7 @@ bool LookAt::Update(float time, LookNode* apNode, LookTransform& apTransform)
     {
         mParentRotation = parent->worldRotation;
         float parentScale = parent->worldScale;
-        worldPosition = parent->worldPosition + mParentRotation.FUN_004b4500(localPosition) * parentScale;
+        worldPosition = parent->worldPosition + mParentRotation.NiMatrix3_OperatorMultiply_3(localPosition) * parentScale;
     }
     else
     {
@@ -1782,7 +1783,7 @@ bool LookAt::Update(float time, LookNode* apNode, LookTransform& apTransform)
             rotation.Column2(vDirection);
             break;
         }
-        rotation = mParentRotation.FUN_00a588a0(rotation);
+        rotation = mParentRotation.NiMatrix3_TransposeTimes(rotation);
         if (roll)
         {
             float angle;
@@ -1792,12 +1793,12 @@ bool LookAt::Update(float time, LookNode* apNode, LookTransform& apTransform)
                 return false;
             }
             LookMatrix mRollRotation;
-            mRollRotation.FUN_004a0c90(-angle);
-            rotation = rotation.FUN_0043f8d0(mRollRotation);
+            mRollRotation.NiMatrix3_MakeZRotation(-angle);
+            rotation = rotation.NiMatrix3_OperatorMultiply_2(mRollRotation);
         }
     }
     LookQuaternion qRotation;
-    qRotation.FUN_00a6df40(rotation);
+    qRotation.NiQuaternion_FromRotation(rotation);
     value.rotation = qRotation;
     _ReadWriteBarrier();
     if (scale)
@@ -1884,11 +1885,11 @@ struct S_00a4c4b0_Obj
     S_00a4c4b0_Xform m_kObjectTransform;
     S_00a4c4b0_Ptr m_ptr[3];
     void __thiscall FUN_00aa1000(S_00a4c4b0_Obj* dest, S_00a4c4b0_Cloning& c);
-    void __thiscall FUN_00a4c4b0(S_00a4c4b0_Obj* dest, S_00a4c4b0_Cloning& c);
+    void __thiscall NiLookAtInterpolator_CopyMembers(S_00a4c4b0_Obj* dest, S_00a4c4b0_Cloning& c);
 };
 // Copies flags, unk10, m_name, m_kObjectTransform, and m_ptr entries from this object to dest after calling FUN_00aa1000.
 // @fnv 0x00a4c4b0
-void __thiscall S_00a4c4b0_Obj::FUN_00a4c4b0(S_00a4c4b0_Obj* dest, S_00a4c4b0_Cloning& c)
+void __thiscall S_00a4c4b0_Obj::NiLookAtInterpolator_CopyMembers(S_00a4c4b0_Obj* dest, S_00a4c4b0_Cloning& c)
 {
     FUN_00aa1000(dest, c);
     unsigned int f = m_flags.w;

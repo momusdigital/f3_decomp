@@ -5,7 +5,7 @@
 
 struct FUN_00cb0c00_class
 {
-    void __thiscall FUN_00cb0c00();
+    void __thiscall ShadowLightShader_RecreateRendererData();
 };
 
 struct hkReferencedObject
@@ -139,8 +139,9 @@ extern int DAT_0102e368;
 extern int DAT_010d0a64;
 
 // @fnv 0x00dfc700
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: cleanupLoadedObjecthkpSerializedDisplayMarker | hkpSerializedDisplayMarkerClass.obj | fnv360_0721_beta, objrun_open, low
-void __cdecl FUN_00dfc700(void* p)
+void __cdecl cleanupLoadedObjecthkpSerializedDisplayMarker(void* p)
 {
     ((void(__thiscall*)(void*, int))(*(void**)*(void**)p))(p, 0);
 }
@@ -329,7 +330,7 @@ struct FUN_00de8550_t
 struct FUN_00620d30_cls
 {
     bool bEnabled;
-    void __thiscall FUN_00620d30(FUN_00de8550_t* pObject);
+    void __thiscall InterfaceManager_ToggleSafeZone(FUN_00de8550_t* pObject);
 };
 extern FUN_00620d30_cls* DAT_01075b24;
 
@@ -338,7 +339,7 @@ extern FUN_00620d30_cls* DAT_01075b24;
 void __cdecl FUN_00de8550(FUN_00de8550_t* pObject, int iValue)
 {
     if (DAT_01075b24 && DAT_01075b24->bEnabled)
-        DAT_01075b24->FUN_00620d30(pObject);
+        DAT_01075b24->InterfaceManager_ToggleSafeZone(pObject);
 }
 
 
@@ -383,7 +384,7 @@ struct FUN_00dfb890_vt
 };
 // @fnv 0x00dfb890
 // pdb: cleanupLoadedObjecthkpPoweredChainData | hkpDynamicshkpPoweredChainDataReflections.obj | tesv_win, objrun, medium
-void __cdecl FUN_00dfb890(FUN_00dfb890_vt* p)
+void __cdecl cleanupLoadedObjecthkpPoweredChainData(FUN_00dfb890_vt* p)
 {
     p->v0(0);
 }
@@ -440,20 +441,21 @@ void __cdecl FUN_00dfbcd0(void* p)
 typedef void(__thiscall* VFunc1)(void*, int);
 // @fnv 0x00dfbdd0
 // pdb: cleanupLoadedObjecthkpBallSocketChainData | hkpDynamicsReflections.obj | tesv_win, objrun, medium
-void __cdecl FUN_00dfbdd0(void* p)
+void __cdecl cleanupLoadedObjecthkpBallSocketChainData(void* p)
 {
     ((VFunc1*)*(void**)p)[0](p, 0);
 }
 
 struct FUN_00dfc040_vt
 {
-    virtual void __thiscall FUN_00dfc040(int);
+    virtual void __thiscall cleanupLoadedObjecthkpSimpleMeshShape(int);
 };
 // @fnv 0x00dfc040
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: cleanupLoadedObjecthkpSimpleMeshShape | hkpSimpleMeshShapeClass.obj | fnv360_0822_retail, objrun_open, low
-void __cdecl FUN_00dfc040(FUN_00dfc040_vt* p)
+void __cdecl cleanupLoadedObjecthkpSimpleMeshShape(FUN_00dfc040_vt* p)
 {
-    p->FUN_00dfc040(0);
+    p->cleanupLoadedObjecthkpSimpleMeshShape(0);
 }
 
 typedef void(__thiscall* V00dfc790)(void*, int);
@@ -482,8 +484,9 @@ void __cdecl FUN_00dfc8d0(void** p)
 
 typedef void(__thiscall* Vfn_00dfcb60)(void*, int);
 // @fnv 0x00dfcb60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: cleanupLoadedObjecthkpConstrainedSystemFilter | hkpConstrainedSystemFilterClass.obj | fnv360_0822_retail, objrun_open, low
-void __cdecl FUN_00dfcb60(void* p)
+void __cdecl cleanupLoadedObjecthkpConstrainedSystemFilter(void* p)
 {
     Vfn_00dfcb60 fn = ((Vfn_00dfcb60*)*(void**)p)[0];
     fn(p, 0);
@@ -494,8 +497,9 @@ struct FUN_00dfcc30_vt
     virtual void v0(int);
 };
 // @fnv 0x00dfcc30
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: cleanupLoadedObjecthkpRigidBody | hkpDynamicsReflections.obj | tesv_win, objrun_open, low
-void __cdecl FUN_00dfcc30(FUN_00dfcc30_vt* p)
+void __cdecl cleanupLoadedObjecthkpRigidBody(FUN_00dfcc30_vt* p)
 {
     p->v0(0);
 }
@@ -653,7 +657,7 @@ struct FUN_00dfec30_vt
 };
 // @fnv 0x00dfec30
 // pdb: cleanupLoadedObjecthkpRemoveTerminalsMoppModifier | hkpRemoveTerminalsMoppModifierClass.obj | fnv360_1110_retail, objrun, medium
-void __cdecl FUN_00dfec30(FUN_00dfec30_vt* p)
+void __cdecl cleanupLoadedObjecthkpRemoveTerminalsMoppModifier(FUN_00dfec30_vt* p)
 {
     p->m0(0);
 }
@@ -674,8 +678,9 @@ struct FUN_00dfede0_vt
     virtual void v0(int);
 };
 // @fnv 0x00dfede0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: cleanupLoadedObjecthkpGroupFilter | hkpGroupFilterClass.obj | fnv360_0822_retail, objrun_open, low
-void __cdecl FUN_00dfede0(FUN_00dfede0_vt* p)
+void __cdecl cleanupLoadedObjecthkpGroupFilter(FUN_00dfede0_vt* p)
 {
     p->v0(0);
 }
@@ -704,8 +709,9 @@ struct FUN_00dff1d0_vt
     virtual void m0(int);
 };
 // @fnv 0x00dff1d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: cleanupLoadedObjecthkpCollisionFilterList | hkpCollisionFilterListClass.obj | fnv360_0822_retail, objrun_open, low
-void __cdecl FUN_00dff1d0(FUN_00dff1d0_vt* p)
+void __cdecl cleanupLoadedObjecthkpCollisionFilterList(FUN_00dff1d0_vt* p)
 {
     p->m0(0);
 }
@@ -822,12 +828,12 @@ class FUN_00de3090_cls
     int m_04;
     int m_08;
     int m_0c;
-    void FUN_00de3090();
+    void hkpConvexRadiusBuilder_resetCurrentRawGeometry();
 };
 
 // @fnv 0x00de3090
 // pdb: hkpConvexRadiusBuilder::resetCurrentRawGeometry | hkpConvexRadiusBuilder.obj | fnv360_0822_debug, objrun, medium
-void FUN_00de3090_cls::FUN_00de3090()
+void FUN_00de3090_cls::hkpConvexRadiusBuilder_resetCurrentRawGeometry()
 {
     m_0c = 0;
 }
@@ -1201,12 +1207,12 @@ struct FUN_00de4910_cls
     int m_94;
     int m_98;
     int m_9c;
-    int FUN_00de4910();
+    int TESWorldSpace_GetMusicType();
 };
 
 // @fnv 0x00de4910
 // pdb: TESWorldSpace::GetMusicType | TESWorldSpace.obj | fnv360_0822_retail, call_seq, medium
-int FUN_00de4910_cls::FUN_00de4910()
+int FUN_00de4910_cls::TESWorldSpace_GetMusicType()
 {
     return m_9c;
 }
@@ -1395,11 +1401,11 @@ struct CpuObject
     unsigned int unk80;
     unsigned int unk84;
     float value;
-    float FUN_00de5340();
+    float TESObjectTREE_GetRustleSpeed();
 };
 // @fnv 0x00de5340
 // pdb: TESObjectTREE::GetRustleSpeed | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
-float CpuObject::FUN_00de5340()
+float CpuObject::TESObjectTREE_GetRustleSpeed()
 {
     return value;
 }
@@ -1441,11 +1447,12 @@ struct FUN_00de5350_cls
     int unk7C;
     int unk80;
     float m_84;
-    float FUN_00de5350();
+    float TESObjectTREE_GetRockSpeed();
 };
 // @fnv 0x00de5350
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: TESObjectTREE::GetRockSpeed | TESObjectTREE.obj | fnv360_0822_retail, vtable, low
-float FUN_00de5350_cls::FUN_00de5350()
+float FUN_00de5350_cls::TESObjectTREE_GetRockSpeed()
 {
     return m_84;
 }
@@ -1493,8 +1500,9 @@ void* FUN_00de8190()
 extern int g_unk01269d78;
 
 // @fnv 0x00de81d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: getVtablehkpConvexVerticesConnectivity | hkpConvexVerticesConnectivityClass.obj | fnv360_0822_retail, objrun_open, low
-void* __cdecl FUN_00de81d0()
+void* __cdecl getVtablehkpConvexVerticesConnectivity()
 {
     return &g_unk01269d78;
 }
@@ -1570,7 +1578,7 @@ class GlobalObjectO2_00d472a0;
 extern GlobalObjectO2_00d472a0 g_01269ef8;
 // @fnv 0x00de82d0
 // pdb: LowProcess::GetTarget | HighProcess.obj | fnv360_0822_retail, vtable, high
-GlobalObjectO2_00d472a0* __cdecl FUN_00de82d0()
+GlobalObjectO2_00d472a0* __cdecl LowProcess_GetTarget()
 {
     return &g_01269ef8;
 }
@@ -1588,7 +1596,7 @@ extern int g_unkGlobal01269f58;
 
 // @fnv 0x00de8310
 // pdb: BSMultiBoundRoom::GetRTTI | BSMultiBoundRoom.obj | fnv360_0822_retail, vtable_prefix, medium
-void* __cdecl FUN_00de8310()
+void* __cdecl BSMultiBoundRoom_GetRTTI()
 {
     return &g_unkGlobal01269f58;
 }
@@ -1614,7 +1622,7 @@ extern int DAT_0126a018;
 
 // @fnv 0x00de8390
 // pdb: BSXFlags::GetRTTI | BSXFlags.obj | fnv360_0822_retail, vtable, medium
-void* __cdecl FUN_00de8390()
+void* __cdecl BSXFlags_GetRTTI()
 {
     return &DAT_0126a018;
 }
@@ -1640,7 +1648,7 @@ extern int DAT_0126a0a8;
 
 // @fnv 0x00de83f0
 // pdb: BSValueNode::GetRTTI | BSValueNode.obj | fnv360_0822_retail, vtable, medium
-void* __cdecl FUN_00de83f0()
+void* __cdecl BSValueNode_GetRTTI()
 {
     return &DAT_0126a0a8;
 }
@@ -1657,7 +1665,7 @@ void* __cdecl BSRangeNode_GetRTTI()
 extern int DAT_0126a108;
 // @fnv 0x00de8430
 // pdb: BSMultiBoundNode::GetRTTI | BSMultiBoundNode.obj | fnv360_0822_retail, vtable, medium
-int* __cdecl FUN_00de8430()
+int* __cdecl BSMultiBoundNode_GetRTTI()
 {
     return &DAT_0126a108;
 }
@@ -1675,7 +1683,7 @@ extern int DAT_0126a168;
 
 // @fnv 0x00de8470
 // pdb: BSBlastNode::GetRTTI | BSBlastNode.obj | fnv360_0822_retail, vtable, medium
-void* __cdecl FUN_00de8470()
+void* __cdecl BSBlastNode_GetRTTI()
 {
     return &DAT_0126a168;
 }
@@ -1684,7 +1692,7 @@ extern int DAT_0126a198;
 
 // @fnv 0x00de8490
 // pdb: BSDebrisNode::GetRTTI | BSDebrisNode.obj | fnv360_0822_retail, vtable, medium
-int* __cdecl FUN_00de8490()
+int* __cdecl BSDebrisNode_GetRTTI()
 {
     return &DAT_0126a198;
 }
@@ -1693,7 +1701,7 @@ extern int DAT_0126a1c8;
 
 // @fnv 0x00de84b0
 // pdb: BSDamageStage::GetRTTI | BSDamageStage1.obj | fnv360_0822_retail, vtable, medium
-void* __cdecl FUN_00de84b0()
+void* __cdecl BSDamageStage_GetRTTI()
 {
     return &DAT_0126a1c8;
 }
@@ -1707,13 +1715,13 @@ FUN_00de87c0_class* __cdecl BSMultiBoundShape_GetRTTI()
     return &DAT_0126a1f8;
 }
 
-// FUN_00de84f0 : returns the address of a global data object.
+// BSPortalSharedNode_GetRTTI : returns the address of a global data object.
 // Original: mov eax, offset DAT_0126a228 ; ret
 extern int DAT_0126a228;
 
 // @fnv 0x00de84f0
 // pdb: BSPortalSharedNode::GetRTTI | BSPortal.obj | fnv360_0822_retail, vtable, medium
-int* __cdecl FUN_00de84f0()
+int* __cdecl BSPortalSharedNode_GetRTTI()
 {
     return &DAT_0126a228;
 }
@@ -1740,7 +1748,7 @@ extern int DAT_0126a378;
 
 // @fnv 0x00de8750
 // pdb: NiBSBoneLODController::GetRTTI | NiBSBoneLODController.obj | fnv360_0822_retail, vtable, medium
-void* __cdecl FUN_00de8750()
+void* __cdecl NiBSBoneLODController_GetRTTI()
 {
     return &DAT_0126a378;
 }
@@ -1749,7 +1757,7 @@ extern int g_unk126a3a8;
 
 // @fnv 0x00de8770
 // pdb: BSFurnitureMarker::GetRTTI | BSFurnitureMarker.obj | fnv360_0822_retail, vtable, medium
-void* __cdecl FUN_00de8770()
+void* __cdecl BSFurnitureMarker_GetRTTI()
 {
     return &g_unk126a3a8;
 }
@@ -1915,7 +1923,7 @@ extern int g_0126a430;
 
 // @fnv 0x00df6490
 // pdb: BSBound::GetRTTI | BSBound.obj | fnv360_0822_retail, vtable, medium
-int* __cdecl FUN_00df6490()
+int* __cdecl BSBound_GetRTTI()
 {
     return &g_0126a430;
 }
@@ -1924,7 +1932,7 @@ extern int DAT_0126a478;
 
 // @fnv 0x00df64b0
 // pdb: BSPSysMultiTargetEmitterCtlr::GetRTTI | BSPSysMultiTargetEmitterCtlr.obj | fnv360_0822_retail, vtable, medium
-void* __cdecl FUN_00df64b0()
+void* __cdecl BSPSysMultiTargetEmitterCtlr_GetRTTI()
 {
     return &DAT_0126a478;
 }
@@ -1933,7 +1941,7 @@ extern "C" int DAT_0126a4a8;
 
 // @fnv 0x00df64c0
 // pdb: BSScissorTriShape::GetRTTI | BSScissorTriShape.obj | fnv360_0822_retail, udata, medium, conflict (skyrim: BSLODTriShape::GetRTTI)
-extern "C" void* __cdecl FUN_00df64c0()
+extern "C" void* __cdecl BSScissorTriShape_GetRTTI()
 {
     return &DAT_0126a4a8;
 }
@@ -1961,11 +1969,11 @@ struct C004552a0
 };
 struct C006dcd50
 {
-    void __thiscall FUN_006dcd50(void* p, int v);
+    void __thiscall TESSaveLoadGame_RemoveChanges(void* p, int v);
 };
 struct C006ce6f0
 {
-    void __thiscall FUN_006ce6f0(void* p);
+    void __thiscall BGSSaveLoadGame_RemoveChanges(void* p);
 };
 extern C006dcd50* DAT_01079ca4;
 extern C006ce6f0* DAT_01079858;
@@ -1975,9 +1983,9 @@ void __thiscall FUN_00df7a60_class::TESForm_SetTemporary()
 {
     ((C004552a0*)this)->TESForm_RemoveFromDataStructures();
     if (DAT_01079ca4)
-        DAT_01079ca4->FUN_006dcd50(this, 0);
+        DAT_01079ca4->TESSaveLoadGame_RemoveChanges(this, 0);
     if (DAT_01079858)
-        DAT_01079858->FUN_006ce6f0(this);
+        DAT_01079858->BGSSaveLoadGame_RemoveChanges(this);
     unk08 |= 0x4000;
 }
 
@@ -2026,7 +2034,7 @@ extern int g_unk0126aa18;
 
 // @fnv 0x00dfb280
 // pdb: BSPSysStripUpdateModifier::GetRTTI | BSPSysStripUpdateModifier.obj | fnv360_0822_retail, vtable, medium
-int* __cdecl FUN_00dfb280()
+int* __cdecl BSPSysStripUpdateModifier_GetRTTI()
 {
     return &g_unk0126aa18;
 }
@@ -2035,7 +2043,7 @@ extern int DAT_0126aac0;
 
 // @fnv 0x00dfb360
 // pdb: BSPSysSimpleColorModifier::GetRTTI | BSPSysSimpleColorModifier.obj | fnv360_0822_retail, vtable, medium
-int* __cdecl FUN_00dfb360()
+int* __cdecl BSPSysSimpleColorModifier_GetRTTI()
 {
     return &DAT_0126aac0;
 }
@@ -2044,7 +2052,7 @@ extern int DAT_0126aaf0;
 
 // @fnv 0x00dfb380
 // pdb: BSMultiBoundCapsule::GetRTTI | BSMultiBoundCapsule.obj | fnv360_0822_retail, vtable, medium
-void* __cdecl FUN_00dfb380()
+void* __cdecl BSMultiBoundCapsule_GetRTTI()
 {
     return &DAT_0126aaf0;
 }
@@ -2053,7 +2061,7 @@ extern int DAT_0126abe0;
 
 // @fnv 0x00dfb3c0
 // pdb: BSMasterParticleSystem::GetRTTI | BSMasterParticleSystem.obj | fnv360_0822_retail, vtable, medium
-int* __cdecl FUN_00dfb3c0(void)
+int* __cdecl BSMasterParticleSystem_GetRTTI(void)
 {
     return &DAT_0126abe0;
 }
@@ -2062,7 +2070,7 @@ extern unsigned char DAT_0126ac10;
 
 // @fnv 0x00dfb420
 // pdb: BSWArray::GetRTTI | BSWArray.obj | fnv360_0822_retail, vtable, medium
-void* __cdecl FUN_00dfb420()
+void* __cdecl BSWArray_GetRTTI()
 {
     return &DAT_0126ac10;
 }
@@ -2070,7 +2078,7 @@ void* __cdecl FUN_00dfb420()
 extern "C" int DAT_0126ac58;
 // @fnv 0x00dfb480
 // pdb: BSPSysArrayEmitter::GetRTTI | BSPSysArrayEmitter.obj | fnv360_0822_retail, vtable, medium
-int* __cdecl FUN_00dfb480(void)
+int* __cdecl BSPSysArrayEmitter_GetRTTI(void)
 {
     return &DAT_0126ac58;
 }
@@ -2079,7 +2087,7 @@ extern int DAT_0126acd0;
 
 // @fnv 0x00dfb4d0
 // pdb: BSParentVelocityModifier::GetRTTI | BSParentVelocityModifier.obj | fnv360_0822_retail, vtable, medium
-int __cdecl FUN_00dfb4d0()
+int __cdecl BSParentVelocityModifier_GetRTTI()
 {
     return reinterpret_cast<int>(&DAT_0126acd0);
 }
@@ -2096,7 +2104,7 @@ extern int DAT_0126ad30;
 
 // @fnv 0x00dfb510
 // pdb: BSTextureData::GetRTTI | BSTextureData.obj | fnv360_0822_retail, vtable, medium
-void* __cdecl FUN_00dfb510()
+void* __cdecl BSTextureData_GetRTTI()
 {
     return &DAT_0126ad30;
 }
@@ -2127,7 +2135,7 @@ extern int DAT_0126ad90;
 
 // @fnv 0x00dfb560
 // pdb: NiPSysEmitterCtlr::GetRTTI | NiPSysEmitterCtlr.obj | fnv360_0822_retail, objrun, medium
-int* __cdecl FUN_00dfb560()
+int* __cdecl NiPSysEmitterCtlr_GetRTTI()
 {
     return &DAT_0126ad90;
 }
@@ -2235,7 +2243,7 @@ int* __cdecl FUN_00dfb970()
 
 struct FUN_00ce5370_cls
 {
-    void __thiscall FUN_00ce5370();
+    void __thiscall hkpSerializedTrack1nInfo_Destructor();
 };
 
 // @fnv 0x00dfb980
@@ -2243,7 +2251,7 @@ struct FUN_00ce5370_cls
 // pdb params: alloc, index, p, numtoinsert
 void __cdecl FUN_00dfb980(FUN_00ce5370_cls* p)
 {
-    p->FUN_00ce5370();
+    p->hkpSerializedTrack1nInfo_Destructor();
 }
 
 extern int DAT_0126af10;
@@ -2296,7 +2304,7 @@ extern int g_unk0126afb8;
 
 // @fnv 0x00dfbaa0
 // pdb: BSStripParticleSystem::GetRTTI | BSStripParticleSystem.obj | fnv360_0822_retail, objrun_open, medium
-void* __cdecl FUN_00dfbaa0()
+void* __cdecl BSStripParticleSystem_GetRTTI()
 {
     return &g_unk0126afb8;
 }
@@ -2361,7 +2369,7 @@ extern "C" int DAT_0126b078;
 
 // @fnv 0x00dfbc10
 // pdb: NiPSysModifierCtlr::GetRTTI | NiPSysModifierCtlr.obj | fnv360_0822_retail, udata, high
-extern "C" void* __cdecl FUN_00dfbc10()
+extern "C" void* __cdecl NiPSysModifierCtlr_GetRTTI()
 {
     return &DAT_0126b078;
 }
@@ -2379,7 +2387,7 @@ extern int DAT_0126b0d8;
 
 // @fnv 0x00dfbc60
 // pdb: NiPSysVortexFieldModifier::GetRTTI | NiPSysVortexFieldModifier.obj | fnv360_0822_retail, objrun, medium
-int* __cdecl FUN_00dfbc60()
+int* __cdecl NiPSysVortexFieldModifier_GetRTTI()
 {
     return &DAT_0126b0d8;
 }
@@ -2432,7 +2440,7 @@ extern int DAT_0126b180;
 
 // @fnv 0x00dfbdc0
 // pdb: NiPSysResetOnLoopCtlr::GetRTTI | NiPSysResetOnLoopCtlr.obj | fnv360_0822_retail, objrun, medium
-void* __cdecl FUN_00dfbdc0()
+void* __cdecl NiPSysResetOnLoopCtlr_GetRTTI()
 {
     return &DAT_0126b180;
 }
@@ -2567,8 +2575,9 @@ void __thiscall S_00dfc110_vt::m0(int)
 {}
 
 // @fnv 0x00dfc110
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: cleanupLoadedObjecthkpMultiRayShape | hkpMultiRayShapeClass.obj | fnv360_0721_beta, objrun_open, low
-void __cdecl FUN_00dfc110(void* p)
+void __cdecl cleanupLoadedObjecthkpMultiRayShape(void* p)
 {
     ((S_00dfc110_vt*)p)->m0(0);
 }
@@ -2700,14 +2709,14 @@ void* NiPSysDragModifier_GetRTTI()
 
 struct FUN_00e05c20_class
 {
-    void __thiscall FUN_00e05c20();
+    void __thiscall hkpGenericConstraintDataScheme_Destructor();
 };
 
 // @fnv 0x00dfc3a0
 // pdb: cleanupLoadedObjecthkpBallSocketChainData | hkpBallSocketChainDataClass.obj | fnv360_0822_debug, objrun_open, low, conflict (bridge: cleanupLoadedObjecthkpGenericConstraintDataScheme)
 void __cdecl FUN_00dfc3a0(FUN_00e05c20_class* p)
 {
-    p->FUN_00e05c20();
+    p->hkpGenericConstraintDataScheme_Destructor();
 }
 
 // NiPSysDragFieldModifier_GetRTTI : a one-line function - getter
@@ -2772,7 +2781,7 @@ extern int DAT_0126b600;
 
 // @fnv 0x00dfc510
 // pdb: NiPSysAirFieldModifier::GetRTTI | NiPSysAirFieldModifier.obj | fnv360_0822_retail, objrun, medium
-int* __cdecl FUN_00dfc510()
+int* __cdecl NiPSysAirFieldModifier_GetRTTI()
 {
     return &DAT_0126b600;
 }
@@ -2885,7 +2894,7 @@ extern int DAT_0126b810;
 
 // @fnv 0x00dfc6a0
 // pdb: ShadowSceneNode::GetRTTI | ShadowSceneNode.obj | fnv360_0822_retail, udata, medium, conflict (skyrim: BSShaderAccumulator::FinishAccumulating_ScreenSplatter)
-void* __cdecl FUN_00dfc6a0()
+void* __cdecl ShadowSceneNode_GetRTTI()
 {
     return &DAT_0126b810;
 }
@@ -2921,7 +2930,7 @@ extern int DAT_010d0aac;
 
 // @fnv 0x00dfc740
 // pdb: BSShaderNoLightingProperty::GetRTTI | BSShaderNoLightingProperty.obj | fnv360_0822_retail, objrun, medium
-int* __cdecl FUN_00dfc740()
+int* __cdecl BSShaderNoLightingProperty_GetRTTI()
 {
     return &DAT_010d0aac;
 }
@@ -3041,7 +3050,7 @@ extern int DAT_0126ba68;
 
 // @fnv 0x00dfc950
 // pdb: ParticleShaderProperty::GetRTTI | ParticleShaderProperty.obj | fnv360_0822_retail, objrun, medium
-void* __cdecl FUN_00dfc950()
+void* __cdecl ParticleShaderProperty_GetRTTI()
 {
     return &DAT_0126ba68;
 }
@@ -3179,7 +3188,7 @@ int* __cdecl SpeedTreeShaderLightingProperty_GetRTTI()
 extern int DAT_0126bc18;
 // @fnv 0x00dfcb30
 // pdb: SpeedTreeBranchShaderProperty::GetRTTI | SpeedTreeBranchShaderProperty.obj | fnv360_0822_retail, udata, medium
-void* __cdecl FUN_00dfcb30()
+void* __cdecl SpeedTreeBranchShaderProperty_GetRTTI()
 {
     return &DAT_0126bc18;
 }
@@ -3403,7 +3412,7 @@ extern int DAT_0126bf78;
 
 // @fnv 0x00dfce70
 // pdb: BSShaderNoLighting::GetRTTI | BSShaderNoLighting.obj | fnv360_0822_retail, objrun, medium
-void* __cdecl FUN_00dfce70()
+void* __cdecl BSShaderNoLighting_GetRTTI()
 {
     return &DAT_0126bf78;
 }
@@ -3429,7 +3438,7 @@ extern int DAT_0126bff0;
 
 // @fnv 0x00dfcef0
 // pdb: ParallaxShader::GetRTTI | ParallaxShader.obj | fnv360_0822_retail, objrun, medium
-void* __cdecl FUN_00dfcef0()
+void* __cdecl ParallaxShader_GetRTTI()
 {
     return &DAT_0126bff0;
 }
@@ -3438,7 +3447,7 @@ extern int DAT_0126c020;
 
 // @fnv 0x00dfcf10
 // pdb: SkinShader::GetRTTI | SkinShader.obj | fnv360_0822_retail, objrun, medium
-void* __cdecl FUN_00dfcf10()
+void* __cdecl SkinShader_GetRTTI()
 {
     return &DAT_0126c020;
 }
@@ -3570,7 +3579,7 @@ extern int DAT_0126c1d0;
 
 // @fnv 0x00dfd2a0
 // pdb: Random::Name | RobertDavies_Random.obj | fnv360_0822_retail, vtable, medium
-int* __cdecl FUN_00dfd2a0()
+int* __cdecl Random_Name()
 {
     return &DAT_0126c1d0;
 }
@@ -3579,7 +3588,7 @@ extern int DAT_0126c200;
 
 // @fnv 0x00dfd2c0
 // pdb: Uniform::Name | RobertDavies_Random.obj | fnv360_0822_retail, vtable, medium
-int* __cdecl FUN_00dfd2c0()
+int* __cdecl Uniform_Name()
 {
     return &DAT_0126c200;
 }
@@ -3588,7 +3597,7 @@ class GlobalObjectO2_00d472a0;
 extern GlobalObjectO2_00d472a0 g_0126c230;
 // @fnv 0x00dfd2d0
 // pdb: Normal::Name | RobertDavies_Random.obj | fnv360_0822_retail, vtable, medium
-GlobalObjectO2_00d472a0* __cdecl FUN_00dfd2d0()
+GlobalObjectO2_00d472a0* __cdecl Normal_Name()
 {
     return &g_0126c230;
 }
@@ -3605,11 +3614,11 @@ void __cdecl FUN_00dfd2e0(FUN_00dfd2e0_Class* param_1)
     param_1->VF00(0);
 }
 
-// FUN_00dfd2f0 : a one-line function - getter
+// PosGen_Name : a one-line function - getter
 extern int g_target_00dfd2f0;
 // @fnv 0x00dfd2f0
 // pdb: PosGen::Name | RobertDavies_Random.obj | fnv360_0822_retail, vtable, medium
-void* FUN_00dfd2f0()
+void* PosGen_Name()
 {
     return &g_target_00dfd2f0;
 }
@@ -3636,7 +3645,7 @@ struct CpuOpaque;
 extern CpuOpaque DAT_0126c308;
 // @fnv 0x00dfd540
 // pdb: DebugTextExtraData::GetRTTI | DebugText.obj | fnv360_0721_beta, vtable, medium
-CpuOpaque* __cdecl FUN_00dfd540()
+CpuOpaque* __cdecl DebugTextExtraData_GetRTTI()
 {
     return &DAT_0126c308;
 }
@@ -3685,17 +3694,18 @@ AllocHolder* __cdecl FUN_00c85750();
 extern int DAT_0126c398;
 
 // @fnv 0x00dfd5f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: __daylight | timeset.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: _set_daylight)
-int __cdecl FUN_00dfd5f0()
+int __cdecl crt_daylight()
 {
     return reinterpret_cast<int>(&DAT_0126c398);
 }
 
-// FUN_00dfd650 : a one-line function - getter
+// crt_dstbias : a one-line function - getter
 extern int g_target_00dfd650;
 // @fnv 0x00dfd650
 // pdb: __dstbias | timeset.obj | fnv360_0822_retail, udata, medium, conflict (skyrim: _set_dstbias)
-void* FUN_00dfd650()
+void* crt_dstbias()
 {
     return &g_target_00dfd650;
 }
@@ -3703,8 +3713,9 @@ void* FUN_00dfd650()
 extern int DAT_0126c410;
 
 // @fnv 0x00dfd790
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: __timezone | timeset.obj | fnv360_0822_retail, objrun_prop, low, conflict (skyrim: _set_timezone)
-int* __cdecl FUN_00dfd790()
+int* __cdecl crt_timezone()
 {
     return &DAT_0126c410;
 }
@@ -3712,8 +3723,9 @@ int* __cdecl FUN_00dfd790()
 extern int DAT_0126c440;
 
 // @fnv 0x00dfd7b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: __tzname | timeset.obj | tesv_win, call_gap, low
-void* __cdecl FUN_00dfd7b0()
+void* __cdecl crt_tzname()
 {
     return &DAT_0126c440;
 }
@@ -3837,7 +3849,7 @@ struct ArrayStorage
             int remaining = length;
             do
             {
-                reinterpret_cast<FUN_00cb0c00_class*>(current)->FUN_00cb0c00();
+                reinterpret_cast<FUN_00cb0c00_class*>(current)->ShadowLightShader_RecreateRendererData();
                 ++current;
             } while (--remaining != 0);
         }
@@ -4754,7 +4766,7 @@ struct Header
     float scale, a, b;
 };
 // @f3 0x00a7cbc0
-void FUN_00a7bcf0(int, FourFloatVector*, Matrix64*, void*, void*, void*, void*, void*, int);
+void hkPoweredChain_BuildConstraintMatrixAndLuDecomposition(int, FourFloatVector*, Matrix64*, void*, void*, void*, void*, void*, int);
 // pdb: hkPoweredChainBuildJacobian | hkpPoweredChainSolverUtil.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: params, in, out
 void WriteInputHeader(Input* input, void*, Header** ppCursor)
@@ -4782,7 +4794,7 @@ void WriteInputHeader(Input* input, void*, Header** ppCursor)
         *matrixDst++ = *matrices++;
     header->scale = input->scale;
     header->flags = input->flags;
-    FUN_00a7bcf0(input->count, &input->vector, input->matrices, (char*)*ppCursor + 0x20,
+    hkPoweredChain_BuildConstraintMatrixAndLuDecomposition(input->count, &input->vector, input->matrices, (char*)*ppCursor + 0x20,
                  (char*)*ppCursor + 0x20 + count * 0x90, (char*)header + 0x40 + header->count * 0x4f0, input->source,
                  (char*)header + 0x20 + header->count * 0xf0, count * 0x3c0);
     *ppCursor = (Header*)((char*)*ppCursor + header->size);
@@ -4965,18 +4977,20 @@ char* FnvCpu_FUN_00de1160_CpuObject::FUN_00de1160()
 
 struct FnvCpu_FUN_00de4de0_CpuObject
 {
-    char* FUN_00de4de0();
+    char* hkDisplayPlane_getNormal();
 };
 // @fnv 0x00de4de0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkDisplayPlane::getNormal | hkDisplayPlane.obj | fnv360_0822_retail, objrun_open, low
-char* FnvCpu_FUN_00de4de0_CpuObject::FUN_00de4de0()
+char* FnvCpu_FUN_00de4de0_CpuObject::hkDisplayPlane_getNormal()
 {
     return reinterpret_cast<char*>(this) + 96;
 }
 
 // @fnv 0x00de4df0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkDisplayPlane::getCenter | hkDisplayPlane.obj | fnv360_0822_retail, objrun_open, low
-void* __fastcall FUN_00de4df0(char* self, int)
+void* __fastcall hkDisplayPlane_getCenter(char* self, int)
 {
     return self + 0x70;
 }
@@ -5195,9 +5209,9 @@ struct ElemDFB5A0
 {
     int unk00;
     FUN_00cb0c00_class m_04;
-    void FUN_00cb0c00()
+    void ShadowLightShader_RecreateRendererData()
     {
-        m_04.FUN_00cb0c00();
+        m_04.ShadowLightShader_RecreateRendererData();
     }
 };
 
@@ -6348,14 +6362,14 @@ DFB0B0_Entry* DFB0B0_Owner::GetNearestEntry()
     return best;
 }
 
-// Calls FUN_00c905b0 on m_pSub if set, clears m_pSub, then calls FUN_00cb0c00 on p.
+// Calls FUN_00c905b0 on m_pSub if set, clears m_pSub, then calls ShadowLightShader_RecreateRendererData on p.
 // @f3 0x007985d0
 namespace f3m_007985d0 {
 namespace c_007985d0 {
 
 struct Thing
 {
-    int FUN_004bcca0();
+    int TESObjectWEAP_GetCombatWeaponType();
 };
 
 struct Table
@@ -6378,7 +6392,7 @@ struct Owner
 // pdb: CombatController::CheckCurrentWeapon | CombatController.obj | fnv360_0822_retail, caller_sim, low
 void Owner::FUN_007985d0()
 {
-    if (current && table->entries[current->FUN_004bcca0()] != current)
+    if (current && table->entries[current->TESObjectWEAP_GetCombatWeaponType()] != current)
         current = 0;
 }
 
@@ -7441,13 +7455,14 @@ struct LeafCursor
 // @f3twin 0x00a6abc0 of 0x005010f0
 struct F3Twin_00a6abc0 : public FUN_00de4910_cls { int F3_FUN_00a6abc0() ; };
 // pdb: hkDisplaySemiCircle::getNumSegments | hkDisplaySemiCircle.obj | fnv360_0822_retail, objrun_open, low
+// name: medium confidence, the symbol link and a separate reading agree
 int F3Twin_00a6abc0::F3_FUN_00a6abc0() 
 {
     return m_9c;
 }
 
 // @f3 0x00a66dc0
-// Proposed name (inferred, medium confidence): hkpShapeDisplayBuilder::addObjectToDebugDisplay
+// name: inferred, medium confidence: hkpShapeDisplayBuilder::addObjectToDebugDisplay
 extern int DAT_010f3170;
 extern int DAT_010f323c;
 extern int DAT_00d9b080;
@@ -7455,17 +7470,17 @@ namespace f3m_00a66dc0 {
 namespace f3m_00a66dc0 {
 namespace na66dc0 {
 typedef void* (__stdcall* TlsGetValueFn)(unsigned long index);
-struct Heap { void FUN_008f6d90(void* p, int bytes, int type); };
+struct Heap { void hkThreadMemory_deallocateChunk(void* p, int bytes, int type); };
 struct Elem { virtual ~Elem(); };
 struct ElemArray
 {
     Elem** data;
     int count;
     int capacityAndFlags;
-    ElemArray* FUN_00a655a0();
+    ElemArray* hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_Constructor();
 };
 // 0x00a655a0: file-local initialiser; its body is here so the compiler knows it keeps ecx
-__declspec(noinline) ElemArray* ElemArray::FUN_00a655a0()
+__declspec(noinline) ElemArray* ElemArray::hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_Constructor()
 {
     *(int*)&data = 8;
     count = 8;
@@ -7478,17 +7493,17 @@ struct Collector
     int f08;
     int f0c;
     int f10;
-    void FUN_00a655b0(ElemArray* arr);
+    void hkpShapeDisplayBuilder_Constructor(ElemArray* arr);
     void FUN_00a66d50(void* arg, ElemArray* arr);
 };
 struct World { void FUN_00909150(ElemArray* arr, int a2, void* a3, int zero, void* a1); };
 }
-void FUN_00a66dc0(void* a1, int a2, void* a3)
+void hkpShapeDisplayBuilder_addObjectToDebugDisplay(void* a1, int a2, void* a3)
 {
     na66dc0::ElemArray arr;
-    arr.FUN_00a655a0();
+    arr.hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_Constructor();
     na66dc0::Collector collector;
-    collector.FUN_00a655b0(&arr);
+    collector.hkpShapeDisplayBuilder_Constructor(&arr);
     arr.data = 0;
     arr.count = 0;
     arr.capacityAndFlags = 0x80000000;
@@ -7505,7 +7520,7 @@ void FUN_00a66dc0(void* a1, int a2, void* a3)
     {
         const int allocated = arr.capacityAndFlags & 0x3fffffff;
         na66dc0::Heap* heap = (na66dc0::Heap*)(*(na66dc0::TlsGetValueFn*)&DAT_00d9b080)(*(unsigned long*)&DAT_010f3170);
-        heap->FUN_008f6d90(arr.data, allocated * 4, 0x17);
+        heap->hkThreadMemory_deallocateChunk(arr.data, allocated * 4, 0x17);
     }
 }
 }
@@ -7548,18 +7563,18 @@ struct Shape;
 struct Collector {
     int fields[4];
     int count;
-    void FUN_00a65740(Shape* shape, const Transform& transform, Points& output);
+    void hkpShapeDisplayBuilder_buildShapeDisplay(Shape* shape, const Transform& transform, Points& output);
     void FUN_00a66d50(Shape* shape, Points& output);
 };
-__declspec(noinline) void __fastcall FUN_00a655e0(Collector* collector) { collector->count = 0; }
+__declspec(noinline) void __fastcall hkpShapeDisplayBuilder_resetCurrentRawGeometry(Collector* collector) { collector->count = 0; }
 // pdb: hkpShapeDisplayBuilder::buildDisplayGeometries | hkpShapeDisplayBuilder.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: shape, displayGeometries
 void Collector::FUN_00a66d50(Shape* shape, Points& output) {
     Transform transform;
     transform.setIdentity();
-    FUN_00a655e0(this);
+    hkpShapeDisplayBuilder_resetCurrentRawGeometry(this);
     output.size = 0;
-    FUN_00a65740(shape, transform, output);
+    hkpShapeDisplayBuilder_buildShapeDisplay(shape, transform, output);
 }
 }
 }   // namespace f3m_00a66d50

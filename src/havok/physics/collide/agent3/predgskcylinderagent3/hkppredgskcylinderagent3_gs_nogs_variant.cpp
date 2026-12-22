@@ -3485,8 +3485,8 @@ extern const double FUN_00e7f380;
 extern char DAT_00e7f388, DAT_00e32798;
 
 extern "C" void FUN_009cc140(void*, void*, void*, void*);
-extern "C" float FUN_009cb280(LocalSource*, void*, FNVFlags*);
-extern "C" void FUN_00a433d0(Pair*, float, float, float, Cache*, Vec*, Output*);
+extern "C" float separatingDistanceUsingCapsuleRepresentations(LocalSource*, void*, FNVFlags*);
+extern "C" void hk4dGskCollideCalcToi(Pair*, float, float, float, Cache*, Vec*, Output*);
 extern "C" void FUN_00a38200(unsigned char*, VertexData*, int, Output*, void*);
 extern "C" void hkGskAgentUtil_processCollisionNoTim(Pair*, State*, Cache*, Feature*, unsigned char*, Vec*, Output*);
 
@@ -3558,8 +3558,8 @@ namespace fn_009cb440
 
     struct ShapeOps
     {
-        float FUN_009e5240();
-        Node* FUN_009a2610(Vec*, Vec*, float);
+        float hkpCylinderShape_getCylinderRadius();
+        Node* hkpCapsuleShape_Constructor(Vec*, Vec*, float);
     };
 
     struct VectorView
@@ -3766,7 +3766,7 @@ Cache* __cdecl hkPredGskCylinderAgent3_process(Pair* pairInput, State* state, Ca
             float magnitude = absReal(dotValue);
             if (active[i])
             {
-                if (magnitude > double(0.1f) && FUN_009cb280((LocalSource*)pairInput, state, (FNVFlags*)cache) < 0)
+                if (magnitude > double(0.1f) && separatingDistanceUsingCapsuleRepresentations((LocalSource*)pairInput, state, (FNVFlags*)cache) < 0)
                 {
                     active[i] = 0;
                     cache->feature.flags &= ~(4 << i);
@@ -3775,7 +3775,7 @@ Cache* __cdecl hkPredGskCylinderAgent3_process(Pair* pairInput, State* state, Ca
                 }
             }
             else if (magnitude < 0.05000000074505806 ||
-                     FUN_009cb280((LocalSource*)pairInput, state, (FNVFlags*)cache) > 0.01f)
+                     separatingDistanceUsingCapsuleRepresentations((LocalSource*)pairInput, state, (FNVFlags*)cache) > 0.01f)
             {
                 active[i] = 1;
                 cache->feature.flags |= 4 << i;
@@ -3795,7 +3795,7 @@ Cache* __cdecl hkPredGskCylinderAgent3_process(Pair* pairInput, State* state, Ca
         if (!(len >= threshold))
         {
             float other = smaller(radius * settings->toiSeparation, depth + radius * settings->toiExtraSeparation);
-            FUN_00a433d0(pairInput, radius, threshold, other, cache, normal, output);
+            hk4dGskCollideCalcToi(pairInput, radius, threshold, other, cache, normal, output);
             goto distant;
         }
     }
@@ -3813,9 +3813,9 @@ Cache* __cdecl hkPredGskCylinderAgent3_process(Pair* pairInput, State* state, Ca
                 Node* node = mgr->FUN_008f6d30(64, 0x27);
                 node->unk04 = 64;
                 float radius = record->unk10;
-                float inflated = (float)(reinterpret_cast<ShapeOps*>(record)->FUN_009e5240() + radius + FUN_00e7f380);
+                float inflated = (float)(reinterpret_cast<ShapeOps*>(record)->hkpCylinderShape_getCylinderRadius() + radius + FUN_00e7f380);
                 Shape* shape =
-                    (Shape*)reinterpret_cast<ShapeOps*>(node)->FUN_009a2610(&((Shape*)record)->minBound, &((Shape*)record)->maxBound, inflated);
+                    (Shape*)reinterpret_cast<ShapeOps*>(node)->hkpCapsuleShape_Constructor(&((Shape*)record)->minBound, &((Shape*)record)->maxBound, inflated);
                 new (&frames[j]) CdBodyProxy(*slot);
                 frames[j].shape = shape;
                 frames[j].key = -1;
@@ -3872,9 +3872,9 @@ distant:
                 Node* node = mgr->FUN_008f6d30(64, 0x27);
                 node->unk04 = 64;
                 float radius = record->unk10;
-                float inflated = (float)(reinterpret_cast<ShapeOps*>(record)->FUN_009e5240() + radius + FUN_00e7f380);
+                float inflated = (float)(reinterpret_cast<ShapeOps*>(record)->hkpCylinderShape_getCylinderRadius() + radius + FUN_00e7f380);
                 Shape* shape =
-                    (Shape*)reinterpret_cast<ShapeOps*>(node)->FUN_009a2610(&((Shape*)record)->minBound, &((Shape*)record)->maxBound, inflated);
+                    (Shape*)reinterpret_cast<ShapeOps*>(node)->hkpCapsuleShape_Constructor(&((Shape*)record)->minBound, &((Shape*)record)->maxBound, inflated);
                 new (&frames[k]) CdBodyProxy(*slot);
                 frames[k].shape = shape;
                 frames[k].key = -1;

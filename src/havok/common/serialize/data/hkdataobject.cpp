@@ -569,9 +569,9 @@ struct FUN_00dbaa30_cls
 };
 
 // @f3 0x006e0620
-struct Heap936 { void* FUN_0086b930(unsigned int size); };
+struct Heap936 { void* MemoryManager_Allocate(unsigned int size); };
 extern Heap936 DAT_01090a78;
-struct Stream936 { void FUN_006cde00(void* output, unsigned int size); };
+struct Stream936 { void BGSSaveLoadFile_Read(void* output, unsigned int size); };
 struct Buffer936 {
     FUN_00dbaa30_target* target;
     void* data;
@@ -582,8 +582,8 @@ struct Buffer936 {
 void __thiscall FUN_00dbaa30_cls::FUN_00dbaa30(int source, void* size) {
     Buffer936* buffer = (Buffer936*)this;
     buffer->size = (unsigned int)size;
-    buffer->data = DAT_01090a78.FUN_0086b930(buffer->size);
-    ((Stream936*)source)->FUN_006cde00(buffer->data, buffer->size);
+    buffer->data = DAT_01090a78.MemoryManager_Allocate(buffer->size);
+    ((Stream936*)source)->BGSSaveLoadFile_Read(buffer->data, buffer->size);
 }
 
 
@@ -648,7 +648,7 @@ struct S_Router
     }
 };
 S_Router* FUN_00c85750();
-void FUN_00c908c0(S_Alloc& a, void* arr, int n, int esz);
+void InitSetting_iMaxArrowsInQuiver(S_Alloc& a, void* arr, int n, int esz);
 
 struct S_Obj
 {
@@ -700,7 +700,7 @@ struct S_Arr
         if (c < n)
         {
             int c2 = c + c;
-            FUN_00c908c0(a, this, (n < c2) ? c2 : n, 16);
+            InitSetting_iMaxArrowsInQuiver(a, this, (n < c2) ? c2 : n, 16);
         }
     }
     void SetSizeAndGrow(int n)

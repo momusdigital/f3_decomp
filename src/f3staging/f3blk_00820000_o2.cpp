@@ -61,7 +61,7 @@ struct Ptr {
 struct Node { Node* next; Node* previous; Ptr data; };
 inline Ptr& GetNext(Node*& node) { Ptr* element = &node->data; node = node->next; return *element; }
 struct Set { Set* FUN_00854b80(Set* source); };
-struct Heap { void* FUN_0086b930(unsigned int size); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); };
 extern Heap DAT_01090a78;
 struct Lock {
     volatile long owner;
@@ -74,16 +74,16 @@ struct Container {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
     Node* head;
     unsigned int unk28, count;
-    void FUN_008269d0(Set* source, bool allocate, Set** output);
+    void NiAVObject_PushLocalProperties(Set* source, bool allocate, Set** output);
 };
 // pdb: NiAVObject::PushLocalProperties | NiAVObject.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pkParentState, bCopyOnChange, aspPropertyState
-void Container::FUN_008269d0(Set* source, bool allocate, Set** output) {
+void Container::NiAVObject_PushLocalProperties(Set* source, bool allocate, Set** output) {
     if (!count) { Set* original = source; Set** target = *(Set** volatile*)&output; *target = original; return; }
     DAT_0108ede0.FUN_00409a80(0);
     Set* result;
     if (allocate) {
-        void* p = DAT_01090a78.FUN_0086b930(0x1c);
+        void* p = DAT_01090a78.MemoryManager_Allocate(0x1c);
         result = p ? ((Set*)p)->FUN_00854b80(source) : 0;
     } else result = source;
     Ptr* slots = (Ptr*)result;
@@ -109,19 +109,20 @@ FUN_00829a60::FUN_00829a60() { value = 8; }
 
 // @f3 0x00824200
 namespace f3m_00824200 {
-namespace f3m_00824200 { struct Heap { void FUN_0086ba60(void* p); }; extern Heap DAT_01090a78; struct O { ~O(); static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); } }; extern O* DAT_0108ec74; }
+namespace f3m_00824200 { struct Heap { void MemoryManager_Deallocate(void* p); }; extern Heap DAT_01090a78; struct O { ~O(); static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); } }; extern O* DAT_0108ec74; }
 // pdb: NiGlobalStringTable::_SDMShutdown | NiGlobalStringTable.obj | fnv360_0822_retail, call_seq, medium, conflict (bridge: NiStaticDataManager::SetRootLibrary)
-void __cdecl FUN_00824200() { delete f3m_00824200::DAT_0108ec74; f3m_00824200::DAT_0108ec74 = 0; }
+void __cdecl NiGlobalStringTable__SDMShutdown() { delete f3m_00824200::DAT_0108ec74; f3m_00824200::DAT_0108ec74 = 0; }
 }   // namespace f3m_00824200
 
 // @f3 0x00829af0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00829af0 {
 void* __cdecl FUN_0089eb90(unsigned int n) throw();
 struct B00829af0 { virtual ~B00829af0(); virtual void v4(); int pad[5]; B00829af0() throw(); };
 struct D00829af0 : B00829af0 { unsigned short value; virtual ~D00829af0(); static void* operator new(unsigned int n) throw() { return FUN_0089eb90(n); } D00829af0() throw(); };
 D00829af0::D00829af0() throw() { value = 8; }
 // pdb: NiVertexColorProperty::CreateObject | NiVertexColorProperty.obj | fnv360_0822_retail, objopen_prop, low
-D00829af0* __cdecl FUN_00829af0() { return new D00829af0(); }
+D00829af0* __cdecl NiVertexColorProperty_CreateObject() { return new D00829af0(); }
 }   // namespace f3m_00829af0
 
 // @f3 0x0083f8e0
@@ -135,24 +136,24 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void FUN_00555790(unsigned int);
-    void FUN_005b3880(unsigned int,void* const&);
+    void NiTArray_SetSize_4(unsigned int);
+    void NiTArray_SetAt_5(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) FUN_00555790(index+growBy);
-        FUN_005b3880(index,value);
+        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
+        NiTArray_SetAt_5(index,value);
     }
 };
-void* FUN_00847b50(const char*);
+void* NiGetViewerString_3(const char*);
 struct Object {
-    void FUN_0084ba30(NameArray*);
+    void NiGeometry_GetViewerStrings(NameArray*);
     void FUN_0083f8e0(NameArray*);
 };
 // pdb: NiLines::GetViewerStrings | NiLines.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkStrings
 void Object::FUN_0083f8e0(NameArray* names) {
-    FUN_0084ba30(names);
-    void* value=FUN_00847b50(DAT_0108f448);
+    NiGeometry_GetViewerStrings(names);
+    void* value=NiGetViewerString_3(DAT_0108f448);
     names->Append(value);
 }
 }
@@ -170,24 +171,24 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void FUN_00555790(unsigned int);
-    void FUN_005b3880(unsigned int,void* const&);
+    void NiTArray_SetSize_4(unsigned int);
+    void NiTArray_SetAt_5(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) FUN_00555790(index+growBy);
-        FUN_005b3880(index,value);
+        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
+        NiTArray_SetAt_5(index,value);
     }
 };
-void* FUN_00847b50(const char*);
+void* NiGetViewerString_3(const char*);
 struct Object {
     void FUN_00855450(NameArray*);
-    void FUN_0083f700(NameArray*);
+    void NiTriShape_GetViewerStrings(NameArray*);
 };
 // pdb: NiTriShape::GetViewerStrings | NiTriShape.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pkStrings
-void Object::FUN_0083f700(NameArray* names) {
+void Object::NiTriShape_GetViewerStrings(NameArray* names) {
     FUN_00855450(names);
-    void* value=FUN_00847b50(DAT_0108f440);
+    void* value=NiGetViewerString_3(DAT_0108f440);
     names->Append(value);
 }
 }
@@ -205,15 +206,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void FUN_00555790(unsigned int);
-    void FUN_005b3880(unsigned int,void* const&);
+    void NiTArray_SetSize_4(unsigned int);
+    void NiTArray_SetAt_5(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) FUN_00555790(index+growBy);
-        FUN_005b3880(index,value);
+        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
+        NiTArray_SetAt_5(index,value);
     }
 };
-void* FUN_00847b50(const char*);
+void* NiGetViewerString_3(const char*);
 struct Object {
     void FUN_00855450(NameArray*);
     void FUN_0083c250(NameArray*);
@@ -222,7 +223,7 @@ struct Object {
 // pdb params: pkStrings
 void Object::FUN_0083c250(NameArray* names) {
     FUN_00855450(names);
-    void* value=FUN_00847b50(DAT_0108f414);
+    void* value=NiGetViewerString_3(DAT_0108f414);
     names->Append(value);
 }
 }
@@ -305,11 +306,11 @@ FUN_008340f0::FUN_008340f0(unsigned int max,unsigned int grow):Base(max,grow) {}
 #include <string.h>
 namespace Task1100 {
 struct HeapEA0 {
- void* FUN_0086b930(unsigned int);
- void FUN_0086ba60(void*);
+ void* MemoryManager_Allocate(unsigned int);
+ void MemoryManager_Deallocate(void*);
 };
 extern HeapEA0 DAT_01090a78;
-struct AllocEA0 {  static void* operator new[](unsigned int n){return DAT_01090a78.FUN_0086b930(n);} };
+struct AllocEA0 {  static void* operator new[](unsigned int n){return DAT_01090a78.MemoryManager_Allocate(n);} };
 struct Point3EA0 : AllocEA0 { Point3EA0() {}
  float x,y,z;
 };
@@ -483,8 +484,8 @@ struct StreamEA0 {
  int unk244;
  int unk248;
  IoEA0* io;
- void* FUN_0082a330(int);
- void FUN_0082b560();
+ void* NiStream_GetGroupFromID(int);
+ void NiStream_ReadLinkID_2();
 };
 extern void* DAT_0108f280;
 struct ObjEA0 {
@@ -522,9 +523,9 @@ struct ObjEA0 {
  virtual void vf1f();
  virtual BuffEA0* GetBuffData();
  int unk04;
- void FUN_00825ad0(StreamEA0&);
+ void NiObject_LoadBinary(StreamEA0&);
 };
-struct BoundEA0 {float x,y,z,r; void FUN_008181c0(StreamEA0&);};
+struct BoundEA0 {float x,y,z,r; void NiSphere_LoadBinary(StreamEA0&);};
 struct GeomEA0: ObjEA0 {
  unsigned short m_usVertices;
  unsigned short unk0a;
@@ -540,7 +541,7 @@ struct GeomEA0: ObjEA0 {
  unsigned short unk3a;
  bool m_bVerticesDirty;
  unsigned short GetTextureCount() const { return m_usTrianglePoints & 0x1f; }
- void FUN_008321d0(StreamEA0&);
+ void NiGeometryData_LoadBinary(StreamEA0&);
 };
 static __forceinline void ReadEA0(StreamEA0& s,void* dest,int bytes,int width) {
  IoEA0* io=s.io;
@@ -548,20 +549,20 @@ static __forceinline void ReadEA0(StreamEA0& s,void* dest,int bytes,int width) {
 }
 static __forceinline void ReadNormalEA0(StreamEA0& s, void* p,int count){IoEA0* io=s.io;io->ReadWrapped(p,count*12,4);}
 static __forceinline void ReadPoint2EA0(StreamEA0& s, void* p,unsigned count){IoEA0* io=s.io;for(unsigned i=0;i<3;++i) count+=count;io->BinaryRead(p,count,4);}
-extern void __cdecl FUN_00831dd0(StreamEA0&,Point2EA0*,unsigned);
+extern void __cdecl NiPoint2_LoadBinary(StreamEA0&,Point2EA0*,unsigned);
 extern void __cdecl FUN_00c24b70(const void*,const void*,unsigned);
 extern char DAT_00e217c8[];
 // pdb: NiGeometryData::LoadBinary | NiGeometryData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: kStream
-void GeomEA0::FUN_008321d0(StreamEA0& kStream)
+void GeomEA0::NiGeometryData_LoadBinary(StreamEA0& kStream)
 {
     void* pvCur;
-    ObjEA0::FUN_00825ad0(kStream);
+    ObjEA0::NiObject_LoadBinary(kStream);
     if (kStream.m_uiFileVersion >= 0x0a010072)
     {
         int pkBuff;
         ReadEA0(kStream, &pkBuff, 4, 4);
-        DAT_0108f280 = kStream.FUN_0082a330(pkBuff);
+        DAT_0108f280 = kStream.NiStream_GetGroupFromID(pkBuff);
     }
     ReadEA0(kStream, &m_usVertices, 2, 2);
     if (kStream.m_uiFileVersion >= 0x0a000110)
@@ -633,7 +634,7 @@ void GeomEA0::FUN_008321d0(StreamEA0& kStream)
         if (kStream.m_uiUserVersion < 0x13 || m_bVerticesDirty)
             ReadNormalEA0(kStream, m_pkNormal, iNormalCount);
     }
-    m_kBound.FUN_008181c0(kStream);
+    m_kBound.NiSphere_LoadBinary(kStream);
     bool bHasColor;
     if (kStream.m_uiFileVersion < 0x04010000)
     {
@@ -710,8 +711,8 @@ void GeomEA0::FUN_008321d0(StreamEA0& kStream)
             {
                 unsigned int uiExtraCount = ((unsigned short)uiTextureFlags - 1) * m_usVertices;
                 Point2EA0* pkTemp = new Point2EA0[uiExtraCount];
-                FUN_00831dd0(kStream, pkTemp, uiExtraCount);
-                DAT_01090a78.FUN_0086ba60(pkTemp);
+                NiPoint2_LoadBinary(kStream, pkTemp, uiExtraCount);
+                DAT_01090a78.MemoryManager_Deallocate(pkTemp);
                 FUN_00c24b70(DAT_00e217c8, &kStream.m_cName, (uiExtraCount * 8) >> 10);
             }
         }
@@ -719,7 +720,7 @@ void GeomEA0::FUN_008321d0(StreamEA0& kStream)
     if (kStream.m_uiFileVersion >= 0x0500000a)
         ReadEA0(kStream, &m_usDirtyFlags, 2, 2);
     if (kStream.m_uiFileVersion >= 0x0a030007)
-        kStream.FUN_0082b560();
+        kStream.NiStream_ReadLinkID_2();
 }
 }
 
@@ -741,9 +742,9 @@ struct Ref {
     ~Ref() throw() { if(value && !InterlockedDecrement(&value->references)) value->Dispose(); }
 };
 struct ObjectArray { int unk00; Object** data; unsigned int size; unsigned int used, count;
- void FUN_0082b0b0(unsigned int i,const Ref& value) throw();
+ void NiTLargeArray_SetAt(unsigned int i,const Ref& value) throw();
 };
-void ObjectArray::FUN_0082b0b0(unsigned int i,const Ref& value) throw(){
+void ObjectArray::NiTLargeArray_SetAt(unsigned int i,const Ref& value) throw(){
  if(i>=used){used=i+1;if(value.value)++count;}
  else if(value.value){if(!data[i])++count;}else if(data[i])--count;
  Object* old=data[i];
@@ -987,9 +988,9 @@ int unk3ac;
 int unk3b0;
 int unk3b4;
 unsigned int error;
-char errorText[260]; bool FUN_0082c870(); };
+char errorText[260]; bool NiStream_LoadRTTI(); };
 // pdb: NiStream::LoadRTTI | NiStream.obj | fnv360_0822_retail, ustr, medium
-bool Reader::FUN_0082c870() {
+bool Reader::NiStream_LoadRTTI() {
     unsigned short typeCount;
     stream->Read(&typeCount);
     Factory* factories=static_cast<Factory*>(FUN_0089e810(typeCount*sizeof(Factory)));
@@ -1023,10 +1024,10 @@ bool Reader::FUN_0082c870() {
         if(create) create=true;
         if(!create) {
             if(!allowNull) { FUN_0089e890(factories); return false; }
-            objects.FUN_0082b0b0(i,static_cast<Object*>(0));
+            objects.NiTLargeArray_SetAt(i,static_cast<Object*>(0));
         } else {
             Ref retained(factories[index]());
-            objects.FUN_0082b0b0(i,retained);
+            objects.NiTLargeArray_SetAt(i,retained);
         }
     }
     FUN_0089e890(factories);
@@ -1127,7 +1128,7 @@ struct FUN_00827350_list
 // Fallout 3 task 0001: adapted from the packet starting draft.
 // pdb: NiAVObject::CloneProperties | NiAVObject.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: pkDest, pkList, kCloning
-void __stdcall FUN_00827350(FUN_00827350_owner* apOwner, void* apList, void* apContext)
+void __stdcall NiAVObject_CloneProperties(FUN_00827350_owner* apOwner, void* apList, void* apContext)
 {
     DAT_0108ede0.FUN_00409a80(0);
     FUN_00827350_node* node = ((FUN_00827350_list*)apList)->m_pFirstNode;
@@ -1182,22 +1183,22 @@ struct ThreadedTableEntry {
     int unk08;
     short flag;
     short unk0e;
-    void FUN_00801c20(const char** key);
+    void NiTArray_AddFirstEmpty(const char** key);
 };
 
 struct ThreadedTable {
-    unsigned int FUN_00823f30(const char* key, unsigned int flags);
-    void FUN_00824170(const char** key, unsigned int flags);
+    unsigned int NiGlobalStringTable_HashFunction(const char* key, unsigned int flags);
+    void NiGlobalStringTable_InsertString(const char** key, unsigned int flags);
 };
 
 // pdb: NiGlobalStringTable::InsertString | NiGlobalStringTable.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: kHandle, stLen
-void ThreadedTable::FUN_00824170(const char** key, unsigned int flags)
+void ThreadedTable::NiGlobalStringTable_InsertString(const char** key, unsigned int flags)
 {
     unsigned int previousMode = g_threadContext.mode;
     g_threadContext.mode = 8;
 
-    unsigned int index = FUN_00823f30(*key, flags);
+    unsigned int index = NiGlobalStringTable_HashFunction(*key, flags);
     void* criticalSection = (char*)this + 0x2080;
     EnterCriticalSection(criticalSection);
 
@@ -1205,7 +1206,7 @@ void ThreadedTable::FUN_00824170(const char** key, unsigned int flags)
     if (*(short*)((char*)this + entryOffset + 0xc) != 0)
         ++DAT_0108ec7c;
 
-    ((ThreadedTableEntry*)((char*)this + entryOffset))->FUN_00801c20(key);
+    ((ThreadedTableEntry*)((char*)this + entryOffset))->NiTArray_AddFirstEmpty(key);
     ++DAT_0108ec78;
     LeaveCriticalSection(criticalSection);
     g_threadContext.mode = previousMode;
@@ -1234,7 +1235,7 @@ extern SpinLock82a730 DAT_0106e5a0;
 extern Node82a730* DAT_0106e588;
 
 // pdb: NiTPointerMap<char const *,unsigned short>::DeleteItem | NiStream.obj | tesv_win, vtable, medium
-void __stdcall FUN_0082a730(Node82a730* node) {
+void __stdcall NiTPointerMap_DeleteItem(Node82a730* node) {
     node->unk08 = 0;
     DAT_0106e5a0.FUN_00409a80(0);
     node->unk04 = 0;
@@ -1267,7 +1268,7 @@ struct Array838e30 {
 };
 
 struct Owner838e30;
-void __cdecl FUN_00838830(void* source, Owner838e30* owner);
+void __cdecl RecurseAndAddObjectsToPalette(void* source, Owner838e30* owner);
 
 struct Owner838e30 {
     const void* table;
@@ -1293,14 +1294,14 @@ Owner838e30* Owner838e30::FUN_00838e30(void* source, int count) {
     unk18 = source;
     if (source) {
         unk08.FUN_00838790();
-        FUN_00838830(unk18, this);
+        RecurseAndAddObjectsToPalette(unk18, this);
     }
     return this;
 }
 }   // namespace f3m_00838e30
 
 // @f3 0x0083a9d0
-// Proposed name (inferred, medium confidence): NiCamera::ScreenSpaceBoundBound
+// name: inferred, medium confidence: NiCamera::ScreenSpaceBoundBound
 namespace f3m_0083a9d0 {
 class NiPoint3
 {
@@ -1419,10 +1420,10 @@ __forceinline const NiPoint3& Pass(const NiPoint3& p)
 
 struct CameraBound_0083a9d0 : public NiCamera
 {
-    void FUN_0083a9d0(const NiBound& bound, NiPoint3& kMin, NiPoint3& kMax, float fTolerance);
+    void NiCamera_ScreenSpaceBoundBound(const NiBound& bound, NiPoint3& kMin, NiPoint3& kMax, float fTolerance);
 };
 
-void CameraBound_0083a9d0::FUN_0083a9d0(const NiBound& bound, NiPoint3& kMin, NiPoint3& kMax, float fTolerance)
+void CameraBound_0083a9d0::NiCamera_ScreenSpaceBoundBound(const NiBound& bound, NiPoint3& kMin, NiPoint3& kMax, float fTolerance)
 {
     NiPoint3 kCenter = bound.m_kCenter;
     float fRadius = bound.m_fRadius;
@@ -1537,7 +1538,7 @@ extern int DAT_00f73164;
 namespace f3m_0083ec20 {
 
 // pdb: NiProcessorSpecificCode::SetVectorTransformFunction | NiProcessor.obj | tesv_win, call_seq, medium
-void FUN_0083ec20(int value)
+void NiProcessorSpecificCode_SetVectorTransformFunction(int value)
 {
     DAT_00f73164 = value;
 }
@@ -1548,7 +1549,7 @@ extern int DAT_00f73168;
 namespace f3m_0083ec30 {
 
 // pdb: NiProcessorSpecificCode::SetPointTransformFunction | NiProcessor.obj | tesv_win, call_seq, medium
-void FUN_0083ec30(int value)
+void NiProcessorSpecificCode_SetPointTransformFunction(int value)
 {
     DAT_00f73168 = value;
 }
@@ -1562,7 +1563,7 @@ namespace Dtor_00839f80
 
 struct Owner
 {
-    void FUN_00826b80();
+    void NiAVObject_Destructor();
     void FUN_00839f80();
 };
 
@@ -1570,12 +1571,13 @@ struct Owner
 void Owner::FUN_00839f80()
 {
     *(int*)this = (int)&FUN_00e22464;
-    FUN_00826b80();
+    NiAVObject_Destructor();
 }
 }
 }   // namespace f3m_00839f80
 
 // @f3 0x00836650
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00836650 {
 namespace f3m_00836650 {
 void* __cdecl FUN_0089eb90(unsigned int size);
@@ -1587,19 +1589,19 @@ struct Item {
 struct Obj {
     int unk00; int unk04; int unk08;
     int unk0c;
-    void FUN_00835b50(Item* item, int arg);
-    void FUN_008258b0(Obj* self, int arg);
-    void* FUN_00836650(int arg);
+    void NiTexturingProperty_CopyMembers(Item* item, int arg);
+    void NiObject_CopyMembers(Obj* self, int arg);
+    void* NiTexturingProperty_CreateClone(int arg);
 };
 // pdb: NiTexturingProperty::CreateClone | NiTexturingProperty.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kCloning
-void* Obj::FUN_00836650(int arg) {
+void* Obj::NiTexturingProperty_CreateClone(int arg) {
     if (unk0c) {
         Item* item = new Item;
-        FUN_00835b50(item, arg);
+        NiTexturingProperty_CopyMembers(item, arg);
         return item;
     }
-    FUN_008258b0(this, arg);
+    NiObject_CopyMembers(this, arg);
     return this;
 }
 }

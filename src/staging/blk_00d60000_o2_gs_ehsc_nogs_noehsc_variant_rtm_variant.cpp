@@ -114,12 +114,12 @@ class hkReferencedObjectD605
     short m_sReferenceCount;
 };
 extern int DAT_010d14f8;
-char* __cdecl FUN_00cb1130(char* pcHaystack, const char* pcNeedle);
+char* __cdecl BSBlendTreadTransfInterpolator_SaveBinary(char* pcHaystack, const char* pcNeedle);
 inline char toLowerD614(char c)
 {
     return (c >= 'A' && c <= 'Z') ? c - 'A' + 'a' : c;
 }
-int __cdecl FUN_00cb1130(int a1, int a2);
+int __cdecl BSBlendTreadTransfInterpolator_SaveBinary(int a1, int a2);
 inline char toLowerD615(char c)
 {
     return (c >= 'A' && c <= 'Z') ? c - 'A' + 'a' : c;
@@ -166,7 +166,7 @@ struct hkMemoryRouterD61B
         return *m_pTemp;
     }
 };
-void __cdecl FUN_00c908c0(hkMemoryAllocatorD61B& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocatorD61B& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
 void __cdecl FUN_00cb1260(void* pvDst, const void* pvSrc, int iNumBytes) throw();
 template <class T, int N> class hkInplaceArrayD61B
 {
@@ -198,7 +198,7 @@ template <class T, int N> class hkInplaceArrayD61B
         {
             int iCap2 = 2 * iCap;
             int iNewCap = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewCap, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewCap, sizeof(T));
         }
     }
     __forceinline void SetSizeAndGrow(int n)
@@ -223,7 +223,7 @@ struct hkMemoryRouterD61E
 };
 int __cdecl hkString_strLen(const char* pcString) throw();
 void __cdecl FUN_00cb1260(void* pvDst, const void* pvSrc, int iNumBytes) throw();
-void __cdecl FUN_00c908c0(hkMemoryAllocatorD61E& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocatorD61E& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
 class hkStringBufD61E
 {
   public:
@@ -242,7 +242,7 @@ class hkStringBufD61E
         if (iCap < n)
         {
             int iNewCap = 2 * iCap;
-            FUN_00c908c0(kAlloc, this, n < iNewCap ? iNewCap : n, 1);
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, n < iNewCap ? iNewCap : n, 1);
         }
         m_iElementCount = n;
     }
@@ -266,7 +266,7 @@ struct hkMemoryRouterD620
 namespace hkRouterD620 {
 extern "C" hkMemoryRouterD620& __cdecl FUN_00c85750() throw();
 }
-void __cdecl FUN_00c908c0(hkMemoryAllocatorD620& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocatorD620& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
 void __cdecl FUN_00d2caa0(void* pvDst, void* pvSrc, unsigned int uiNumBytes);
 class hkStringBufD620
 {
@@ -286,7 +286,7 @@ class hkStringBufD620
         {
             int iCap2 = 2 * iCap;
             int iNewCap = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewCap, sizeof(char));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewCap, sizeof(char));
         }
     }
     __forceinline void SetSizeAndGrow(int n)
@@ -299,7 +299,7 @@ class hkStringBufD620
 };
 int __cdecl hkString_strLen(int value);
 void* __cdecl FUN_00c85750();
-void __cdecl FUN_00c908c0(int value1, int value2, int value3, int value4);
+void __cdecl InitSetting_iMaxArrowsInQuiver(int value1, int value2, int value3, int value4);
 void __cdecl FUN_00d2caa0(void* value1, unsigned int value2, unsigned int value3);
 extern int __cdecl hkString_strLen(int value);
 struct hkStringPtr
@@ -455,7 +455,7 @@ class hkOstreamD734
 
     void FUN_00cb1600(void* pvBuffer, int iSize) throw();
     void FUN_00cc00e0() throw();
-    hkOstreamD734& FUN_00cc01c0(const char* pcString) throw();
+    hkOstreamD734& hkOstream_OperatorShiftLeft_2(const char* pcString) throw();
     hkOstreamD734& WriteInt(int i) throw();
 
     hkOstreamD734(void* pvBuffer, int iSize)
@@ -551,12 +551,12 @@ struct FUN_00d61a50_cls
     int m_iElementCount;
     int m_iCapacityState;
 
-    int* FUN_00d61a50(int value);
+    int* InitHkClass_hkListShape(int value);
 };
 namespace fnvc_adapt {
 char* __cdecl hkString_strLen(int value);
 }
-void __cdecl FUN_00c908c0(int allocator, FUN_00d61a50_cls* array, int capacity, int value);
+void __cdecl InitSetting_iMaxArrowsInQuiver(int allocator, FUN_00d61a50_cls* array, int capacity, int value);
 void __cdecl FUN_00cb1260(int* data, int value, char* source);
 class hkMemoryAllocatorD61B8
 {
@@ -640,7 +640,7 @@ struct hkMemoryRouterD61F
 namespace hkRouterD61F {
 extern "C" hkMemoryRouterD61F& __cdecl FUN_00c85750() throw();
 }
-void __cdecl FUN_00c908c0(hkMemoryAllocatorD61F& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocatorD61F& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
 template <class T> class hkArrayD61F
 {
   public:
@@ -659,7 +659,7 @@ template <class T> class hkArrayD61F
         {
             int iCap2 = 2 * iCap;
             int iNewCap = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewCap, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewCap, sizeof(T));
         }
     }
     __forceinline void SetSizeAndGrow(int n)
@@ -777,7 +777,7 @@ inline hkMemoryRouterD624* getRouterD624()
 {
     return (hkMemoryRouterD624*)FUN_00c85750();
 }
-void __cdecl FUN_00c908c0(hkAllocatorD624& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkAllocatorD624& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
 template <typename T> struct hkArrayD624
 {
     T* m_data;
@@ -803,7 +803,7 @@ template <typename T> struct hkArrayD624
         {
             int iCap2 = 2 * iCapacity;
             int iNewSize = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewSize, sizeof(T));
         }
     }
     __forceinline void SetSizeAndGrow(int n)

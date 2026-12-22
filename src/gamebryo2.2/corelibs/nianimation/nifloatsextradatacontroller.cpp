@@ -15,7 +15,7 @@ struct BSFadeNode
 
 // @fnv 0x00a4f000
 // pdb: NiFloatsExtraDataController::CreateObject | NiFloatsExtraDataController.obj | fnv360_0721_retail, objrun, medium
-int* __cdecl FUN_00a4f000()
+int* __cdecl NiFloatsExtraDataController_CreateObject()
 {
     int* p = static_cast<int*>(BSFadeNode::operator new(0x48));
     if (p)
@@ -69,13 +69,13 @@ struct NiFloatsExtraDataController : NiPSysModifierCtlr
     void* m_pVtbl;
     int m_iFloatsExtraDataIndex;
     int m_kCtlrID;
-    NiFloatsExtraDataController* FUN_00a4efb0(CloningProcess&);
+    NiFloatsExtraDataController* CreateClone(CloningProcess&);
 };
 // Allocates and constructs a NiFloatsExtraDataController copy, runs the clone helper, then copies the extra data index from this object.
 // @fnv 0x00a4efb0
 // pdb: NiFloatsExtraDataController::CreateClone | NiFloatsExtraDataController.obj | fnv360_0721_retail, objrun, medium
 // pdb params: kCloning
-NiFloatsExtraDataController* NiFloatsExtraDataController::FUN_00a4efb0(CloningProcess& kCloning)
+NiFloatsExtraDataController* NiFloatsExtraDataController::CreateClone(CloningProcess& kCloning)
 {
     NiFloatsExtraDataController* pkObject = static_cast<NiFloatsExtraDataController*>(BSFadeNode::operator new(0x48));
     if (pkObject)
@@ -112,20 +112,20 @@ struct NiStream
 struct Base00
 {
     char _00[0x40];
-    void FUN_00a57130(NiStream&);
+    void NiPSysModifierCtlr_SaveBinary(NiStream&);
 };
 struct NiFloatsExtraDataController : Base00
 {
     float m_fCurrentValue;
-    void FUN_00a4f1a0(NiStream&);
+    void SaveBinary(NiStream&);
 };
 // Calls the base loader, then reads a 4-byte float from the stream into the controller's float field and advances the stream position.
 // @fnv 0x00a4f1a0
 // pdb: NiFloatsExtraDataController::SaveBinary | NiFloatsExtraDataController.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-void NiFloatsExtraDataController::FUN_00a4f1a0(NiStream& stream)
+void NiFloatsExtraDataController::SaveBinary(NiStream& stream)
 {
-    FUN_00a57130(stream);
+    NiPSysModifierCtlr_SaveBinary(stream);
     NiBinaryStream* __restrict input = stream.m_pBackingStream;
     unsigned int size = 4;
     input->position += input->read(input, &m_fCurrentValue, 4, &size, 1);
@@ -182,12 +182,13 @@ struct NiPSysModifierCtlr
 struct NiFloatsExtraDataController : NiPSysModifierCtlr
 {
     float m_fValue;
-    void FUN_00a4f150(NiStream&);
+    void NiFloatsExtraDataController_LoadBinary(NiStream&);
 };
 // @fnv 0x00a4f150
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiFloatsExtraDataController::LoadBinary | NiFloatsExtraDataController.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void NiFloatsExtraDataController::FUN_00a4f150(NiStream& kStream)
+void NiFloatsExtraDataController::NiFloatsExtraDataController_LoadBinary(NiStream& kStream)
 {
     NiPSysModifierCtlr::LoadBinary(kStream);
     kStream.m_pUnderlyingStream->ReadFloat(m_fValue);
@@ -387,14 +388,14 @@ struct NiFloatsExtraDataController : NiTransformController
 {
     char m_ucUnknownByte[0x38];
     NiFixedString m_kName;
-    void FUN_00c312f0(NiFloatsExtraDataController* pkDest, void* kCloning);
+    void NiPSysModifierCtlr_CopyMembers(NiFloatsExtraDataController* pkDest, void* kCloning);
 };
 
 // Copies NiTransformController member data and transfers the NiFixedString name reference count between pkDest and the source.
 // @fnv 0x00c312f0
 // pdb: NiPSysModifierCtlr::CopyMembers | NiPSysModifierCtlr.obj | fnv360_1110_retail, objrun, high
 // pdb params: pkDest, kCloning
-void NiFloatsExtraDataController::FUN_00c312f0(NiFloatsExtraDataController* pkDest, void* kCloning)
+void NiFloatsExtraDataController::NiPSysModifierCtlr_CopyMembers(NiFloatsExtraDataController* pkDest, void* kCloning)
 {
     NiTransformController::CopyMemberData(pkDest, kCloning);
     char* pcName = m_kName.m_kHandle;
@@ -456,15 +457,15 @@ struct MyController : BaseController
 
     unsigned char* volatile sharedStorage;
 
-    MyController* FUN_00a4f040(unsigned int destroyFlag);
+    MyController* NiFloatsExtraDataController_ScalarDeletingDestructor(unsigned int destroyFlag);
 };
 
-void __cdecl FUN_00aa1460(void*, unsigned int);
+void __cdecl NiMemObject_OperatorDelete(void*, unsigned int);
 
 // Releases shared storage, calls FUN_00a572d0, and frees this when destroyFlag bit 0 is set.
 // @fnv 0x00a4f040
 // pdb: NiFloatsExtraDataController::`scalar deleting destructor' | NiFloatsExtraDataController.obj | fnv360_0721_retail, objrun, medium, conflict (bridge: NiColorExtraDataController::`scalar deleting destructor')
-MyController* MyController::FUN_00a4f040(unsigned int destroyFlag)
+MyController* MyController::NiFloatsExtraDataController_ScalarDeletingDestructor(unsigned int destroyFlag)
 {
 
     this->vtable = &DAT_0109928c;
@@ -482,7 +483,7 @@ MyController* MyController::FUN_00a4f040(unsigned int destroyFlag)
     if ((destroyFlag & 1) != 0)
     {
 
-        FUN_00aa1460(this, sizeof(*this));
+        NiMemObject_OperatorDelete(this, sizeof(*this));
     }
 
     return this;

@@ -112,13 +112,13 @@ struct hkProcessFactory
 };
 extern hkProcessFactory* FUN_00dd9380;
 extern void* DAT_0126901c;
-void FUN_00d699c0();
+void hkpBroadphaseViewer_create();
 // @fnv 0x00d69a00
 // pdb: hkpBroadphaseViewer::registerViewer | hkpBroadphaseViewer.obj | fnv360_0822_retail, udata, high
 // pdb: hkpBroadphaseViewer::registerViewer | hkpBroadphaseViewer.obj | fnv360_0822_retail, udata, high (was: RegisterConstraintsProcessFactory)
 void hkpBroadphaseViewer_registerViewer()
 {
-    DAT_0126901c = FUN_00dd9380->FUN_00dd9380("Constraints", (void*)&FUN_00d699c0);
+    DAT_0126901c = FUN_00dd9380->FUN_00dd9380("Constraints", (void*)&hkpBroadphaseViewer_create);
 }
 
 struct S_00d69a20_Base
@@ -207,14 +207,14 @@ struct FUN_00d69200_cls
     int unk18;
     int unk1C;
 
-    void FUN_00d69200(SpawnedTarget* target);
+    void hkpMidphaseViewer_worldAddedCallback(SpawnedTarget* target);
 };
 
 // Passes a pointer derived from this (this+8, or null when this-0x20 is null) to target->FUN_00c93920.
 // @fnv 0x00d69200
 // pdb: hkpMidphaseViewer::worldAddedCallback | hkpMidphaseViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void FUN_00d69200_cls::FUN_00d69200(SpawnedTarget* target)
+void FUN_00d69200_cls::hkpMidphaseViewer_worldAddedCallback(SpawnedTarget* target)
 {
     target->FUN_00c93920(((char*)this - 0x20) != 0 ? (char*)this + 8 : 0);
 }
@@ -317,7 +317,7 @@ struct SpawnedObject
 
 // Allocates a 0x38-byte object from the audio allocator, sets its size, initializes it from apSource, and returns a pointer offset by 8 on success.
 // @fnv 0x00d699c0
-void* __cdecl FUN_00d699c0(void* apSource)
+void* __cdecl hkpBroadphaseViewer_create(void* apSource)
 {
     AudioHolder* pHolder = FUN_00c85750();
     AudioAllocator* pAllocator = pHolder->m_pAllocator;
@@ -462,24 +462,24 @@ struct FUN_00d69af0_MemoryRouter
 
 extern "C" FUN_00d69af0_MemoryRouter& __cdecl FUN_00c85750();
 
-struct FUN_00d69af0
+struct InitHkClass_hkConstraintChainData_3
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    FUN_00d69af0();
-    virtual ~FUN_00d69af0();
+    InitHkClass_hkConstraintChainData_3();
+    virtual ~InitHkClass_hkConstraintChainData_3();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
-        FUN_00d69af0* b = static_cast<FUN_00d69af0*>(p);
+        InitHkClass_hkConstraintChainData_3* b = static_cast<InitHkClass_hkConstraintChainData_3*>(p);
         FUN_00c85750().heap().ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
 
 // Constructor with an empty body; the class has a vtable, m_usMemSizeAndFlags and m_sReferenceCount.
 // @fnv 0x00d69af0
-FUN_00d69af0::FUN_00d69af0()
+InitHkClass_hkConstraintChainData_3::InitHkClass_hkConstraintChainData_3()
 {}
 }  // namespace fnv_00d69af0
 
@@ -691,7 +691,7 @@ struct World
 
 struct ConstraintListener
 {
-    virtual void FUN_00d69730(World* world);
+    virtual void hkpConstraintViewer_postSimulationCallback(World* world);
 };
 
 struct ViewerBase
@@ -711,7 +711,7 @@ struct ViewerBase
 struct ConstraintViewer : public ViewerBase, public ConstraintListener
 {
     void FUN_00d69260(int constraint, Entity* e, int tag);
-    virtual void FUN_00d69730(World* world);
+    virtual void hkpConstraintViewer_postSimulationCallback(World* world);
 };
 
 // Iterates active and inactive simulation islands, calling FUN_00d69260 for each entity's constraint masters, with timing entries.
@@ -726,12 +726,12 @@ struct F3EntityView
 
 struct F3ViewerOps
 {
-    void FUN_009f5c10(int constraint, int operationType);
+    void hkpConstraintViewer_draw(int constraint, int operationType);
 };
 
 // pdb: hkpConstraintViewer::postSimulationCallback | hkpConstraintViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void ConstraintViewer::FUN_00d69730(World* world)
+void ConstraintViewer::hkpConstraintViewer_postSimulationCallback(World* world)
 {
     int second_i;
     {
@@ -757,7 +757,7 @@ void ConstraintViewer::FUN_00d69730(World* world)
                 for (int c = 0; c < masters.GetLogicalSize(); c++)
                 {
                     const ConstraintInternal& ci = masters[c];
-                    ((F3ViewerOps*)(ViewerBase*)this)->FUN_009f5c10(ci.m_pHavokConstraint, m_ucOperationType);
+                    ((F3ViewerOps*)(ViewerBase*)this)->hkpConstraintViewer_draw(ci.m_pHavokConstraint, m_ucOperationType);
                 }
             }
         }
@@ -773,7 +773,7 @@ void ConstraintViewer::FUN_00d69730(World* world)
                 for (int c = 0; c < masters.GetLogicalSize(); c++)
                 {
                     const ConstraintInternal& ci = masters[c];
-                    ((F3ViewerOps*)(ViewerBase*)this)->FUN_009f5c10(ci.m_pHavokConstraint, m_ucOperationType);
+                    ((F3ViewerOps*)(ViewerBase*)this)->hkpConstraintViewer_draw(ci.m_pHavokConstraint, m_ucOperationType);
                 }
             }
         }
@@ -809,7 +809,7 @@ struct Shape
     int unk10;
     int unk14;
     Shape* child;
-    Shape* FUN_00cdf6c0();
+    Shape* hkpMalleableConstraintData_getWrappedConstraintData();
 };
 struct Collidable
 {

@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0096bca0
+// name: medium confidence, the symbol link and a separate reading agree
 class __declspec(align(16)) Vec4
 {
 public:
@@ -355,19 +356,19 @@ struct S96bca0_Ctrl : S96bca0_CtrlBase {
     unsigned int unk404;
     float f408;
 
-    void FUN_008e8900();
+    void bhkCharacterController_UpdateState();
     void FUN_008e9380();
     unsigned TestFlag(unsigned bit) const { return static_cast<unsigned char>(flags294 >> bit) & 1; }
     bool GetFlag(unsigned int bit) const { return (*(unsigned int*)&flags294 >> bit) & 1; }
 };
-void __cdecl FUN_00a062a0(S96bca0_Input* input, Vec4* vel);
+void __cdecl hkpCharacterMovementUtil_calculateMovement(S96bca0_Input* input, Vec4* vel);
 extern S96bca0_Src DAT_01092a50;
 extern const double DAT_00e7c718;
 
 
 // pdb: bhkCharacterStateSwimming::Update | bhkCharacterStateSwimming.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: arInput
-void __stdcall FUN_0096bca0(S96bca0_Ctrl* c)
+void __stdcall bhkCharacterStateSwimming_Update(S96bca0_Ctrl* c)
 {
     S96bca0_Input in;
     in.f00 = 1.0f;
@@ -384,7 +385,7 @@ void __stdcall FUN_0096bca0(S96bca0_Ctrl* c)
         in.q30 = c->q2d0;
     else
         in.q30 = c->q360;
-    FUN_00a062a0(&in, &c->vel390);
+    hkpCharacterMovementUtil_calculateMovement(&in, &c->vel390);
 
     S96bca0_Src* src = c->unk08 ? c->unk08->FUN_0091dd60() : &DAT_01092a50;
     float t = src->f08 - c->f408;
@@ -398,7 +399,7 @@ void __stdcall FUN_0096bca0(S96bca0_Ctrl* c)
 
     if (t > c->f3c8) {
         if (c->state350 == 1) {
-            c->FUN_008e8900();
+            c->bhkCharacterController_UpdateState();
         } else {
             if (c->vel390(2) > 0.0f)
                 c->vel390(2) = 0.0f;
@@ -407,7 +408,7 @@ void __stdcall FUN_0096bca0(S96bca0_Ctrl* c)
         }
     } else if (c->f3ec < 0.5f) {
         if (c->state350 == 1 && c->GetFlag(10)) {
-            c->FUN_008e8900();
+            c->bhkCharacterController_UpdateState();
         } else if (c->f3c8 - DAT_00e7c718 > t) {
             v.mul4(c->f3d8);
             c->vel390.setAddMul4(c->vel390, v, -c->f388);
@@ -418,5 +419,5 @@ void __stdcall FUN_0096bca0(S96bca0_Ctrl* c)
     }
     c->FUN_008e9380();
     if (c->state350 == 0)
-        c->FUN_008e8900();
+        c->bhkCharacterController_UpdateState();
 }

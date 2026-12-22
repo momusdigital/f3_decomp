@@ -12,6 +12,7 @@ struct FUN_00a5c200 : ::NiObject
     FUN_00a5c200();
 };
 // @fnv 0x00a5c200
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiObjectNET::NiObjectNET | NiObjectNET.obj | fnv360_0822_retail, call_dedup, low, conflict (bridge: NiStencilProperty::NiStencilProperty)
 FUN_00a5c200::FUN_00a5c200()
 {
@@ -88,7 +89,7 @@ class Manager
 // @fnv 0x00aa1460
 // pdb: NiMemObject::operator delete | NiMemObject.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pvMem, stElementSize
-void FUN_00aa1460(void* memory, unsigned int size)
+void NiMemObject_OperatorDelete(void* memory, unsigned int size)
 {
     if (memory)
         SizedDeleteDetail::Manager::Current().Deallocate(memory, size);

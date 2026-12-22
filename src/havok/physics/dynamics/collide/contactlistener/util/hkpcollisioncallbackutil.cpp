@@ -24,10 +24,11 @@ struct FUN_00d0ae30_cls
     int unk04;
     SubEntry m_08;
 
-    void FUN_00d0ae30(CallbackTarget* apTarget);
+    void bhkTelekinesisListener_entityDeletedCallback(CallbackTarget* apTarget);
 };
 
 // @f3 0x006a37a0
+// name: medium confidence, the symbol link and a separate reading agree
 struct Interface401 { unsigned int value; };
 struct Outer401 {
     virtual void slot00();
@@ -40,16 +41,16 @@ struct Outer401 {
 };
 struct Target401 {
     void FUN_0090b020(Outer401* object);
-    void FUN_0090b960(Interface401* object);
+    void hkpEntity_removeEntityListener(Interface401* object);
     void hkpEntity_removeEntityActivationListener(Interface401* object);
 };
 // pdb: bhkTelekinesisListener::entityDeletedCallback | bhkTelekinesisListener.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: hkpTriggerVolume::entityDeletedCallback)
 // pdb params: apEntity
-void FUN_00d0ae30_cls::FUN_00d0ae30(CallbackTarget* target) {
+void FUN_00d0ae30_cls::bhkTelekinesisListener_entityDeletedCallback(CallbackTarget* target) {
     Outer401* outer = reinterpret_cast<Outer401*>(reinterpret_cast<char*>(this) - 4);
     Target401* receiver = reinterpret_cast<Target401*>(target);
     receiver->FUN_0090b020(outer);
-    receiver->FUN_0090b960(outer ? &outer->first : 0);
+    receiver->hkpEntity_removeEntityListener(outer ? &outer->first : 0);
     receiver->hkpEntity_removeEntityActivationListener(outer ? &outer->second : 0);
     if (outer)
         outer->Destroy(1);
@@ -90,21 +91,21 @@ AdjDerived::AdjDerived()
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0xc).
 struct PrimaryBase
 {
-    virtual void FUN_00d0b1d0();
+    virtual void InitHkClass_hkbFaceTargetModifier_2();
     int unk04;
     int unk08;
 };
 
 struct SecondaryBase
 {
-    virtual void FUN_00d0b1d0();
+    virtual void InitHkClass_hkbFaceTargetModifier_2();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d0b1d0
-    virtual void FUN_00d0b1d0();
+    virtual void InitHkClass_hkbFaceTargetModifier_2();
 };
 
 Derived::Derived()

@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x009214d0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_009214d0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -45,7 +46,7 @@ typedef char fnv_check_hkpRootCdPoint[(sizeof(hkpRootCdPoint) == 64) ? 1 : -1];
 class hkThreadMemory
 {
   public:
-    void FUN_008f6d90(void* p, int nbytes, int cl) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int cl) throw();
     static inline hkThreadMemory& getInstance();
 };
 
@@ -88,7 +89,7 @@ class hkArray
     void releaseMemory()
     {
         if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            hkThreadMemory::getInstance().FUN_008f6d90(m_data, getCapacity() * sizeof(T), 0x17);
+            hkThreadMemory::getInstance().hkThreadMemory_deallocateChunk(m_data, getCapacity() * sizeof(T), 0x17);
     }
 
     T* m_data;
@@ -141,11 +142,11 @@ class hkpCharacterProxy
     void hkpCharacterProxy_integrateImplementation(const hkStepInfo& stepInfo, const hkVector4& gravity,
                       hkpAllCdPointCollector& castCollector,
                       hkpAllCdPointCollector& startPointCollector) throw();
-    void FUN_009214d0(const hkStepInfo& stepInfo, const hkVector4& worldGravity);
+    void integrate(const hkStepInfo& stepInfo, const hkVector4& worldGravity);
 };
 
 // pdb: hkpCharacterProxy::integrate | hkpCharacterProxy.obj | tesv_win, caller_sim, low
-void hkpCharacterProxy::FUN_009214d0(const hkStepInfo& stepInfo, const hkVector4& worldGravity)
+void hkpCharacterProxy::integrate(const hkStepInfo& stepInfo, const hkVector4& worldGravity)
 {
     hkpAllCdPointCollector castCollector;
     hkpAllCdPointCollector startPointCollector;

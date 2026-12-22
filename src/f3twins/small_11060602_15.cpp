@@ -4,14 +4,14 @@
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct RC_00b530e0 { virtual void V0(); virtual void Release(); long refs; };
-struct R_00b530e0 { char pad[0x64]; int refs; void FUN_00888c10(); };
-struct C_00b530e0 { char pad[0x8c]; RC_00b530e0* a1[26]; RC_00b530e0* a2[13]; void FUN_00b58540(); bool SkinShader_Initialize(); };
+struct R_00b530e0 { char pad[0x64]; int refs; void NiPointer_OperatorAssign(); };
+struct C_00b530e0 { char pad[0x8c]; RC_00b530e0* a1[26]; RC_00b530e0* a2[13]; void BSShader_Initialize(); bool SkinShader_Initialize(); };
 extern R_00b530e0* DAT_01178060[26];
 
 // pdb: SkinShader::Initialize | SkinShader.obj | fnv360_0822_retail, objrun + bridge(hash|objrun), high
 bool C_00b530e0::SkinShader_Initialize()
 {
-    FUN_00b58540();
+    BSShader_Initialize();
     for (int i = 0; i < 26; i++) {
         RC_00b530e0* p = a1[i];
         if (p) {
@@ -32,7 +32,7 @@ bool C_00b530e0::SkinShader_Initialize()
         R_00b530e0* r = DAT_01178060[j];
         if (r) {
             if (--r->refs == 0)
-                r->FUN_00888c10();
+                r->NiPointer_OperatorAssign();
             DAT_01178060[j] = 0;
         }
     }
@@ -44,7 +44,7 @@ bool C_00b530e0::SkinShader_Initialize()
 
 
 struct V_00b53b10 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); };
-struct T_00af4700 { void FUN_00af4700(); };
+struct T_00af4700 { void ShadowLightShader_RecreateRendererData(); };
 struct C_00b53b10
 {
     char pad0[0x28];
@@ -54,10 +54,10 @@ struct C_00b53b10
     V_00b53b10* c[3];
     V_00b53b10* b[7];
     V_00b53b10* d[3];
-    void FUN_00b53b10();
+    void HairShader_RecreateRendererData();
 };
 // pdb: HairShader::RecreateRendererData | HairShader.obj | fnv360_0822_retail, objrun_prop, medium
-void C_00b53b10::FUN_00b53b10()
+void C_00b53b10::HairShader_RecreateRendererData()
 {
     if (f28)
     {
@@ -71,20 +71,20 @@ void C_00b53b10::FUN_00b53b10()
         { V_00b53b10* p = c[i]; if (p) p->v34(); }
         { V_00b53b10* p = d[i]; if (p) p->v34(); }
     }
-    ((T_00af4700*)this)->FUN_00af4700();
+    ((T_00af4700*)this)->ShadowLightShader_RecreateRendererData();
 }
 
 // ---- family f442
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct RC { virtual void V0(); virtual void Release(); long refs; };
-struct R { char pad[0x64]; int refs; void FUN_00888c10(); };
-struct C_00b545f0 { char pad[0x8c]; R* rs[2]; RC* a[7]; RC* b[3]; RC* c[7]; RC* e[3]; void FUN_00b58540(); bool FUN_00b545f0(); };
+struct R { char pad[0x64]; int refs; void NiPointer_OperatorAssign(); };
+struct C_00b545f0 { char pad[0x8c]; R* rs[2]; RC* a[7]; RC* b[3]; RC* c[7]; RC* e[3]; void BSShader_Initialize(); bool HairShader_Initialize(); };
 
-// Proposed name (inferred, medium confidence): HairShader::Initialize
-bool C_00b545f0::FUN_00b545f0()
+// name: inferred, medium confidence: HairShader::Initialize
+bool C_00b545f0::HairShader_Initialize()
 {
-    FUN_00b58540();
+    BSShader_Initialize();
     for (int i = 0; i < 7; i++) {
         RC* p = a[i];
         if (p) {
@@ -121,7 +121,7 @@ bool C_00b545f0::FUN_00b545f0()
         R* r = rs[j];
         if (r) {
             if (--r->refs == 0)
-                r->FUN_00888c10();
+                r->NiPointer_OperatorAssign();
             rs[j] = 0;
         }
     }

@@ -316,7 +316,7 @@ struct Flt
 
 struct DH
 {
-    bool FUN_004226e0();
+    bool ExtraDismemberedLimbs_ScalarDeletingDestructor();
 };
 
 DH* g_dataHandler;
@@ -325,24 +325,24 @@ class FUN_00401150_cls
 {
   public:
     void FUN_00401170();
-    void FUN_00401150();
+    void ExtraLock_Destructor();
 };
 
 // @f3 0x0041ce60
 struct FUN_0086ba60_cls
 {
-    void FUN_0086ba60(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern FUN_0086ba60_cls DAT_01090a78;
 extern int DAT_00db582c;
 extern int DAT_00db5760;
 
 // pdb: ExtraLock::~ExtraLock | ExtraDataObjects.obj | fnv360_0822_retail, call_seq, high
-void FUN_00401150_cls::FUN_00401150()
+void FUN_00401150_cls::ExtraLock_Destructor()
 {
     void* p = *(void**)((char*)this + 0xc);
     *(int*)this = (int)&DAT_00db582c;
-    DAT_01090a78.FUN_0086ba60(p);
+    DAT_01090a78.MemoryManager_Deallocate(p);
     *(int*)this = (int)&DAT_00db5760;
 }
 
@@ -627,7 +627,7 @@ struct ActivationRef
 extern ActivationRef* DAT_011dea3c;
 void FUN_00600900(ActivationRef*);
 void FUN_00600940(int);
-void FUN_00600920(int);
+void PathingNode_Constructor(int);
 
 struct PackageLike
 {
@@ -1126,13 +1126,13 @@ struct ActivateReference;
 struct LockScript
 {
     int FUN_004309e0(ActivateReference*);
-    bool FUN_00430ae0();
+    bool ModelLoader_CancelReferencesForCell();
 };
 struct ActivateExtra
 {
     int unk00, unk04, unk08;
     LockScript* script;
-    void FUN_00517360();
+    void Script_CompareResultScripts();
 };
 struct KeyName
 {
@@ -1491,7 +1491,7 @@ void DispatchMessageToSink(const char*, int, const char*, int, float, int);
 void FUN_005e58f0(int, ActivateActor*, float*);
 void FUN_00600900(ActivateKey*);
 void FUN_00600940(int);
-void FUN_00600920(int);
+void PathingNode_Constructor(int);
 int GridCellArray_Set(ActivateReference*);
 void FUN_0047a560(ActivateReference*, ActivateActor*, int);
 
@@ -1550,7 +1550,7 @@ struct AAPackageData
 struct AAInventory
 {
     AAEntry* FUN_0041cb10();
-    int FUN_0041cb70(int iA, int iB, int iC);
+    int ExtraAnim_Constructor(int iA, int iB, int iC);
     void FUN_0041c930(AAEntry* pkEntryCur, int iA, int iCount);
 };
 

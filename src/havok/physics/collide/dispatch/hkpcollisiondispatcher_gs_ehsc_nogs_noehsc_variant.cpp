@@ -4090,7 +4090,7 @@ struct CFBF60Dispatcher
     CFBF60InheritanceArray m_pShapeInheritance;
 
     void updateShapeInheritance(int primaryType, int alternateType, bool recurse);
-    void FUN_00cfbf60(int primaryType, int alternateType);
+    void hkpCollisionDispatcher_registerAlternateShapeType(int primaryType, int alternateType);
 };
 extern "C" int DAT_010cc7c0;
 extern "C" int DAT_0102e388;
@@ -4202,7 +4202,7 @@ struct hkOstream : DispatcherReferencedObject
     hkOstream(void*, int);
     virtual ~hkOstream();
     void GridCellArray_MoveItem(const InlineStorageString&);
-    void FUN_00cc01c0(const char*);
+    void hkOstream_OperatorShiftLeft_2(const char*);
 };
 struct DispatcherAgentFuncs
 {
@@ -4280,12 +4280,12 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 namespace dispatch_debug_1585 {
 extern unsigned long DAT_010f3170;
 extern hkError* DAT_010f3364;
-int __cdecl FUN_009233f0(const char*);
+int __cdecl hkString_strLen_2(const char*);
 void __cdecl FUN_009234e0(void*,const void*,int);
-void __cdecl FUN_00901e90(void*,int,int);
+void __cdecl hkArrayUtil__reserve(void*,int,int);
 
 struct TempAllocator {
-    void FUN_008f6d90(void*,int,int);
+    void hkThreadMemory_deallocateChunk(void*,int,int);
 };
 
 struct StringBuffer {
@@ -4293,11 +4293,11 @@ struct StringBuffer {
     int size04;
     int capacity08;
     __forceinline StringBuffer(const char* text) : data00(0),size04(0),capacity08(0x80000000) {
-        int length=FUN_009233f0(text)+1;
+        int length=hkString_strLen_2(text)+1;
         int capacity=capacity08&0x3fffffff;
         if (capacity<length) {
             int doubled=capacity+capacity;
-            FUN_00901e90(this,length<doubled?doubled:length,1);
+            hkArrayUtil__reserve(this,length<doubled?doubled:length,1);
         }
         size04=length;
         FUN_009234e0(data00,text,length);
@@ -4306,7 +4306,7 @@ struct StringBuffer {
         if ((static_cast<unsigned int>(capacity08)&0x80000000u)==0) {
             int capacity=capacity08&0x3fffffff;
             TempAllocator* allocator=static_cast<TempAllocator*>(TlsGetValue(DAT_010f3170));
-            allocator->FUN_008f6d90(data00,capacity,0x17);
+            allocator->hkThreadMemory_deallocateChunk(data00,capacity,0x17);
         }
     }
     StringBuffer FUN_00923c20(const char*) const;
@@ -4319,7 +4319,7 @@ struct OutputStream {
     void FUN_00923070(void*,int);
     void FUN_00943a60();
     OutputStream& FUN_00943b80(const StringBuffer&);
-    OutputStream& FUN_00943710(const char*);
+    OutputStream& hkOstream_OperatorShiftLeft_3(const char*);
     __forceinline OutputStream(void* buffer,int length) { FUN_00923070(buffer,length); }
     __forceinline ~OutputStream() { FUN_00943a60(); }
 };
@@ -4357,7 +4357,7 @@ void DebugTableDispatcher::hkpCollisionDispatcher_debugPrintTable()
                     const char* agentB=GetHavokShapeTypeName(entry->m_iAgentTypeB);
                     hkString_snprintf(buffers.entry,255,"vs %30s <%i:%s-%s>",shape,entry->m_priority,agentA,agentB);
                     OutputStream stream(buffers.output,sizeof(buffers.output));
-                    stream.FUN_00943710(buffers.entry);
+                    stream.hkOstream_OperatorShiftLeft_3(buffers.entry);
                     DAT_010f3364->message(0,-1,buffers.output,".\\Dispatch\\hkpCollisionDispatcher.cpp",0x231);
                 }
             }
@@ -4377,7 +4377,7 @@ void DebugTableDispatcher::hkpCollisionDispatcher_debugPrintTable()
                     const char* agentB=GetHavokShapeTypeName(entry->m_iAgentTypeB);
                     hkString_snprintf(buffers.entry,255,"vs %30s <%i:%s-%s>",shape,entry->m_priority,agentA,agentB);
                     OutputStream stream(buffers.output,sizeof(buffers.output));
-                    stream.FUN_00943710(buffers.entry);
+                    stream.hkOstream_OperatorShiftLeft_3(buffers.entry);
                     DAT_010f3364->message(0,-1,buffers.output,".\\Dispatch\\hkpCollisionDispatcher.cpp",0x248);
                 }
             }

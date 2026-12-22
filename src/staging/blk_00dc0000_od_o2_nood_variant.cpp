@@ -172,8 +172,9 @@ class __declspec(align(16)) S00dced70_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00dced70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: getVtablehkpBreakableConstraintData | hkpDynamicsReflections.obj | tesv_win, caller_sim, low
-const void* __cdecl FUN_00dced70()
+const void* __cdecl getVtablehkpBreakableConstraintData()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
@@ -433,18 +434,18 @@ struct PairArray {
     void add(const Pair_00dd6c10& p);
     void clearAndFree();
 };
-void __cdecl FUN_00901f10(PairArray*, int);
-struct ScalarAlloc { void FUN_008f6d90(void*, int, int); };
+void __cdecl hkArrayUtil__reserveMore(PairArray*, int);
+struct ScalarAlloc { void hkThreadMemory_deallocateChunk(void*, int, int); };
 
 void PairArray::add(const Pair_00dd6c10& p) {
-    if (size == (capacity & 0x3fffffff)) FUN_00901f10(this, 8);
+    if (size == (capacity & 0x3fffffff)) hkArrayUtil__reserveMore(this, 8);
     data[size].first = p.first; data[size].second = p.second; ++size;
 }
 void PairArray::clearAndFree() {
     if ((capacity & 0x80000000) == 0) {
         int cap = (capacity & 0x3fffffff);
         ScalarAlloc* a = static_cast<ScalarAlloc*>(DAT_00d9b080(DAT_010f3170));
-        a->FUN_008f6d90(data, cap * 8, 0x17);
+        a->hkThreadMemory_deallocateChunk(data, cap * 8, 0x17);
     }
 }
 

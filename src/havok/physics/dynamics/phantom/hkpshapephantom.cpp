@@ -39,7 +39,7 @@ void FreeListenerArrays();
 // @fnv 0x00c9e820
 // pdb: NiKeyBasedInterpolator::LoadBinary | NiKeyBasedInterpolator.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: kStream
-void FUN_00c9e820()
+void NiKeyBasedInterpolator_LoadBinary()
 {
     FreeListenerArrays();
 }
@@ -96,10 +96,10 @@ struct hkBoolD4CE
     }
 };
 
-class FUN_00c9ea40
+class InitSetting_fWeatherFlashAmbient
 {
   public:
-    virtual ~FUN_00c9ea40() throw();
+    virtual ~InitSetting_fWeatherFlashAmbient() throw();
     hkUint16 m_usMemSizeAndFlags;
     hkInt16 m_sReferenceCount;
     void* m_pOwningWorld;
@@ -107,7 +107,7 @@ class FUN_00c9ea40
     hkpCollidableD4CE m_kCollidable;
     char m_pad80[0xe0];
 
-    FUN_00c9ea40(const hkpShapeD4CE* pkShape, const hkTransformD4CE& kTransform) throw();
+    InitSetting_fWeatherFlashAmbient(const hkpShapeD4CE* pkShape, const hkTransformD4CE& kTransform) throw();
 };
 
 struct hkpCollisionDetailD4CE
@@ -116,7 +116,7 @@ struct hkpCollisionDetailD4CE
     void* m_pCollisionAgent;
 };
 
-class FUN_00d4ce10 : public FUN_00c9ea40
+class FUN_00d4ce10 : public InitSetting_fWeatherFlashAmbient
 {
   public:
     hkArrayD4CE<hkpCollisionDetailD4CE> m_kCollisionDetails;
@@ -133,7 +133,7 @@ typedef char fnv_check_d4ce10[(sizeof(FUN_00d4ce10) == 0x170) ? 1 : -1];
 // @fnv 0x00d4ce10
 FUN_00d4ce10::FUN_00d4ce10(const hkpShapeD4CE* pkShape, const hkTransformD4CE& kTransform,
                            hkUint32 uiCollisionFilterInfo) throw()
-    : FUN_00c9ea40(pkShape, kTransform)
+    : InitSetting_fWeatherFlashAmbient(pkShape, kTransform)
 {
     m_bOrderDirty = false;
     m_kCollidable.SetUserInfo(uiCollisionFilterInfo);
@@ -200,7 +200,7 @@ struct S00c9e830_Owner
     unsigned char unkA3;
     int unkA4;
 
-    void FUN_00c91160(S00c9e830_Operation* operation);
+    void hkpWorld_queueOperation(S00c9e830_Operation* operation);
     void FUN_00c91120();
     void FUN_00c91140();
     __forceinline void unlockAndAttemptToExecutePendingOperations()
@@ -222,7 +222,7 @@ struct S00c9e830_Shape
     void FUN_00c905b0();
 };
 
-extern "C" void __cdecl FUN_00cb5d00(S00c9e830_Owner* owner, void* object);
+extern "C" void __cdecl hkpWorldOperationUtil_removePhantomBP(S00c9e830_Owner* owner, void* object);
 
 struct S00c9e830_Obj
 {
@@ -263,7 +263,7 @@ struct S00c9e830_Queue
     char m_pad88[4];
     hkUint8 m_bLocked;
 
-    void FUN_00902570(S00c9e830_Operation* operation);
+    void hkpWorld_queueOperation(S00c9e830_Operation* operation);
     void FUN_00902550();
 
     void unlock()
@@ -274,7 +274,7 @@ struct S00c9e830_Queue
 };
 struct S00c9e830_Notifier
 {
-    void FUN_009898a0();
+    void hkpPhantom_firePhantomShapeSet();
 };
 extern "C" void __cdecl hkpWorldCallbackUtil_firePhantomShapeSet(void* owner, void* object);
 extern "C" void __cdecl hkpWorldOperationUtil_addPhantomBP(void* owner, void* object);
@@ -288,14 +288,14 @@ unsigned int S00c9e830_Obj::hkpShapePhantom_setShape(S00c9e830_Shape* apShape)
         operation.type = 5;
         operation.object = this;
         operation.parameter = reinterpret_cast<unsigned int>(apShape);
-        reinterpret_cast<S00c9e830_Queue*>(unk08)->FUN_00902570(&operation);
+        reinterpret_cast<S00c9e830_Queue*>(unk08)->hkpWorld_queueOperation(&operation);
         return 0;
     }
 
     if (unk08 != 0)
     {
         ++reinterpret_cast<S00c9e830_Queue*>(unk08)->m_iPendingOperationCount;
-        FUN_00cb5d00(unk08, this);
+        hkpWorldOperationUtil_removePhantomBP(unk08, this);
     }
 
     reinterpret_cast<S00c9e830_RefCounted*>(apShape)->addReference();
@@ -308,7 +308,7 @@ unsigned int S00c9e830_Obj::hkpShapePhantom_setShape(S00c9e830_Shape* apShape)
     if (unk08 != 0)
         hkpWorldCallbackUtil_firePhantomShapeSet(unk08, this);
 
-    reinterpret_cast<S00c9e830_Notifier*>(this)->FUN_009898a0();
+    reinterpret_cast<S00c9e830_Notifier*>(this)->hkpPhantom_firePhantomShapeSet();
 
     if (unk08 != 0)
     {
@@ -609,7 +609,7 @@ struct FUN_00c9e990_cls
 // @f3 0x0090dda0
 struct FUN_00989c00_stand
 {
-    void FUN_00989c00(void* a);
+    void hkpPhantom_updateBroadPhase_2(void* a);
 };
 struct __declspec(align(16)) FUN_00c9e990_LocalA
 {
@@ -637,7 +637,7 @@ void FUN_00c9e990_cls::hkpShapePhantom_setPosition(__m128* a, float b)
         float scaled = *(float*)(m_08->unk6C + 4) * 0.5;
         float sum = scaled + b;
         m_10->M7((void*)&unkA0, sum, (void*)&local);
-        ((FUN_00989c00_stand*)this)->FUN_00989c00((void*)&local);
+        ((FUN_00989c00_stand*)this)->hkpPhantom_updateBroadPhase_2((void*)&local);
     }
 }
 

@@ -7,24 +7,24 @@ extern "C" void __cdecl SetMotionState(void*, void*);
 
 struct FUN_00c86400_Class : public hkpMotion
 {
-    void __thiscall FUN_00c86400(void* a);
+    void __thiscall hkpMotion_setTransform(void* a);
 };
 
 // @fnv 0x00c86400
 // pdb: hkpMotion::setTransform | hkpMotion.obj | tesv_win, objrun, medium
-void __thiscall FUN_00c86400_Class::FUN_00c86400(void* a)
+void __thiscall FUN_00c86400_Class::hkpMotion_setTransform(void* a)
 {
     SetMotionState(a, &m_kMotionState);
 }
 
 struct FUN_00c86420_Class : public hkpMotion
 {
-    void __thiscall FUN_00c86420(char a);
+    void __thiscall hkpMotion_setDeactivationClass(char a);
 };
 // @fnv 0x00c86420
 // pdb: hkpMotion::setDeactivationClass | hkpMotion.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: deactivationClass
-void __thiscall FUN_00c86420_Class::FUN_00c86420(char a)
+void __thiscall FUN_00c86420_Class::hkpMotion_setDeactivationClass(char a)
 {
     m_kMotionState.m_uiDeactivationClass = a;
 }
@@ -42,14 +42,14 @@ void __thiscall FUN_00c86480_Class::FUN_00c86480(float v)
 
 struct FUN_00c86330_Class
 {
-    void __thiscall FUN_00c86330(float mass);
+    void __thiscall hkpMotion_setMass(float mass);
 };
 
 // Computes the inverse of mass (0 if mass is 0) and passes it to the virtual function at vtable slot 4.
 // @fnv 0x00c86330
 // pdb: hkpMotion::setMass | hkpMotion.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: mass
-void __thiscall FUN_00c86330_Class::FUN_00c86330(float mass)
+void __thiscall FUN_00c86330_Class::hkpMotion_setMass(float mass)
 {
     float invMass;
     if (mass == 0.0f)
@@ -65,45 +65,46 @@ void __thiscall FUN_00c86330_Class::FUN_00c86330(float mass)
     fn(this, invMass);
 }
 
-extern "C" void __cdecl FUN_00cf20d0(void*, void*);
+extern "C" void __cdecl hkSweptTransformUtil_warpToPosition(void*, void*);
 struct FUN_00c863a0_Class : public hkpMotion
 {
-    void __thiscall FUN_00c863a0(void* a);
+    void __thiscall hkpMotion_setPosition(void* a);
 };
 // @fnv 0x00c863a0
 // pdb: hkpMotion::setPosition | hkpMotion.obj | tesv_win, objrun, medium
-void __thiscall FUN_00c863a0_Class::FUN_00c863a0(void* a)
+void __thiscall FUN_00c863a0_Class::hkpMotion_setPosition(void* a)
 {
-    FUN_00cf20d0(a, &m_kMotionState);
+    hkSweptTransformUtil_warpToPosition(a, &m_kMotionState);
 }
 
-extern "C" void __cdecl FUN_00cf2160(void*, void*);
+extern "C" void __cdecl hkSweptTransformUtil_warpToRotation(void*, void*);
 
 struct FUN_00c863c0_Class : public hkpMotion
 {
-    void __thiscall FUN_00c863c0(void* a);
+    void __thiscall hkpMotion_setRotation(void* a);
 };
 
 // @fnv 0x00c863c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpMotion::setRotation | hkpMotion.obj | tesv_win, caller_sim, low
-void __thiscall FUN_00c863c0_Class::FUN_00c863c0(void* a)
+void __thiscall FUN_00c863c0_Class::hkpMotion_setRotation(void* a)
 {
-    FUN_00cf2160(a, &m_kMotionState);
+    hkSweptTransformUtil_warpToRotation(a, &m_kMotionState);
 }
 
-extern void __cdecl FUN_00cf1f80(void*, void*, void*);
+extern void __cdecl hkSweptTransformUtil_warpTo(void*, void*, void*);
 
 struct FUN_00c863e0_Class : public hkpMotion
 {
-    void __thiscall FUN_00c863e0(void* param1, void* param2);
+    void __thiscall hkpMotion_setPositionAndRotation(void* param1, void* param2);
 };
 
 // @fnv 0x00c863e0
 // pdb: hkpMotion::setPositionAndRotation | hkpMotion.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: position, rotation
-void FUN_00c863e0_Class::FUN_00c863e0(void* pFirst, void* pSecond)
+void FUN_00c863e0_Class::hkpMotion_setPositionAndRotation(void* pFirst, void* pSecond)
 {
-    FUN_00cf1f80(pFirst, pSecond, &m_kMotionState);
+    hkSweptTransformUtil_warpTo(pFirst, pSecond, &m_kMotionState);
 }
 
 struct FUN_00cf22d0_Class
@@ -130,7 +131,7 @@ void FUN_00c86490_Class::SweepTransform(float value, void* result)
 int __cdecl ApplyDelta(int, int);
 // @fnv 0x00c86380
 // pdb: hkpMotion::setCenterOfMassInLocal | hkpMotion.obj | tesv_win, objrun, medium
-int __fastcall FUN_00c86380(unsigned int registerArg0, unsigned int registerArg1, unsigned int arg0)
+int __fastcall hkpMotion_setCenterOfMassInLocal(unsigned int registerArg0, unsigned int registerArg1, unsigned int arg0)
 {
     unsigned int callResult0 = (unsigned int)ApplyDelta((int)arg0, (int)(registerArg0 + 16u));
     return (int)callResult0;

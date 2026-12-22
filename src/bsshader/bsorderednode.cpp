@@ -29,13 +29,14 @@ struct NiBound
     {
         return c0 == b.c0 && c1 == b.c1 && c2 == b.c2 && c3 == b.c3;
     }
-    bool FUN_00a926b0(const NiBound& b);
+    bool NiColorA_OperatorNotEquals(const NiBound& b);
 };
 // Returns true when this NiBound differs from b, i.e. the negation of operator==.
 // @fnv 0x00a926b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiColorA::operator!= | BGSPrimitive.obj | fnv360_0822_retail, call_gap, low, conflict (bridge: NiBound::operator!=)
 // pdb params: c
-bool NiBound::FUN_00a926b0(const NiBound& b)
+bool NiBound::NiColorA_OperatorNotEquals(const NiBound& b)
 {
     return !(*this == b);
 }
@@ -95,7 +96,7 @@ class NiTransform
     void* unk24;             // +0x24
     unsigned char unk28[8];  // +0x28
     float scale;             // +0x30
-    void FUN_00524c40(NiPoint3* centre, const NiSphere* sphere);
+    void NiTransform_OperatorMultiply(NiPoint3* centre, const NiSphere* sphere);
 };
 
 // The accumulator of the culling process.
@@ -145,7 +146,7 @@ void DummyNode::UpdateCullingBound(NiCullingProcess* culling)
     if (staticBound)
     {
         NiPoint3 centre;
-        xform.FUN_00524c40(&centre, &bound.sphere);
+        xform.NiTransform_OperatorMultiply(&centre, &bound.sphere);
 
         NiBoundOverlay out;
         out.centre = centre;
@@ -164,7 +165,7 @@ void DummyNode::UpdateCullingBound(NiCullingProcess* culling)
     accum->DispatchBatchRenderer();
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct SpawnedObject
 {
@@ -177,7 +178,7 @@ struct SpawnedObject
 
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 
     SpawnedObject();
@@ -211,7 +212,7 @@ struct LoadBoundSphere
     unsigned int unk08;
     unsigned int unk0c;
 
-    void FUN_00eb5410(NiStream& aStream);
+    void NiSphere_SaveBinary(NiStream& aStream);
 };
 
 struct LoadBinaryStreamView
@@ -240,7 +241,7 @@ struct FUN_00bc2ee0_cls : NiNode
     LoadBoundSphere bound;
     bool staticBound;
 
-    void FUN_00a5e880(NiStream& aStream);
+    void NiNode_SaveBinary(NiStream& aStream);
     void LoadBoundSphereAndStaticBound(NiStream& aStream);
 };
 
@@ -250,8 +251,8 @@ struct FUN_00bc2ee0_cls : NiNode
 // pdb params: kStream
 void FUN_00bc2ee0_cls::LoadBoundSphereAndStaticBound(NiStream& aStream)
 {
-    FUN_00a5e880(aStream);
-    bound.FUN_00eb5410(aStream);
+    NiNode_SaveBinary(aStream);
+    bound.NiSphere_SaveBinary(aStream);
 
     LoadStreamView& view = (LoadStreamView&)aStream;
     view.m_pInput->Read(&staticBound, 1);
@@ -265,8 +266,8 @@ struct S_00bc2f30_Arr
     unsigned short esize;
     unsigned short unk0c;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, char*&);
+    void NiTArray_SetSize_3(unsigned int);
+    void NiTArray_SetAt(unsigned int, char*&);
 };
 struct S_00bc2f30_Vec
 {
@@ -280,20 +281,20 @@ struct S_00bc2f30_Bound
     int y;
     int z;
     float w;
-    char* FUN_00a7fb20(const char* name);
+    char* NiBound_GetViewerString(const char* name);
 };
 struct S_00bc2f30_Xf
 {
     int xf0;
-    void FUN_00524c40(S_00bc2f30_Vec* out, void* in);
+    void NiTransform_OperatorMultiply(S_00bc2f30_Vec* out, void* in);
 };
 struct S_00bc2f30_Base
 {
-    void FUN_00a5ea70(S_00bc2f30_Arr* a);
+    void NiNode_GetViewerStrings(S_00bc2f30_Arr* a);
 };
 extern const char* DAT_01201f84;
-char* __cdecl FUN_00a7d330(const char* s);
-char* __cdecl FUN_00a7d370(const char* fmt, ...);
+char* __cdecl NiGetViewerString_2(const char* s);
+char* __cdecl NiGetViewerString(const char* fmt, ...);
 struct S_00bc2f30_Cls : S_00bc2f30_Base
 {
     int unk00;
@@ -350,23 +351,23 @@ __forceinline void S_00bc2f30_Add(S_00bc2f30_Arr* a, char* s)
 {
     unsigned int i = a->esize;
     if (i >= a->size)
-        a->FUN_0096ad30(i + a->growBy);
-    a->FUN_0096ae90(i, s);
+        a->NiTArray_SetSize_3(i + a->growBy);
+    a->NiTArray_SetAt(i, s);
 }
 // @fnv 0x00bc2f30
 // pdb: BSOrderedNode::GetViewerStrings | BSOrderedNode.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void S_00bc2f30_Cls::AppendAlphaSortBound(S_00bc2f30_Arr* a)
 {
-    FUN_00a5ea70(a);
-    S_00bc2f30_Add(a, FUN_00a7d330(DAT_01201f84));
-    S_00bc2f30_Add(a, FUN_00a7d370("bHasStaticBound", mBC));
+    NiNode_GetViewerStrings(a);
+    S_00bc2f30_Add(a, NiGetViewerString_2(DAT_01201f84));
+    S_00bc2f30_Add(a, NiGetViewerString("bHasStaticBound", mBC));
     S_00bc2f30_Vec sortVec;
-    m68.FUN_00524c40(&sortVec, &unkAC);
+    m68.NiTransform_OperatorMultiply(&sortVec, &unkAC);
     S_00bc2f30_Bound b;
     b.w = mB8 * m98;
     b.x = sortVec.x;
     b.y = sortVec.y;
     b.z = sortVec.z;
-    S_00bc2f30_Add(a, b.FUN_00a7fb20("Alpha Sort Bound"));
+    S_00bc2f30_Add(a, b.NiBound_GetViewerString("Alpha Sort Bound"));
 }

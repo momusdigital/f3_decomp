@@ -4,7 +4,7 @@
 #include "bsmultitargettreadtransfcontroller_decls.h"
 struct FUN_00a35950_shell : public BSMultiTargetTreadTransfController
 {
-    void* FUN_00a35950();
+    void* TESTexture_GetDefaultPath();
 };
 extern int g_011f36e4;
 struct FUN_00a35e90_shell : public BSMultiTargetTreadTransfController
@@ -116,7 +116,7 @@ struct Ctrl00a358b0
     char _0[52];
     Interp00a358b0* m_base;
     unsigned short m_num;
-    void __thiscall FUN_00a358b0(float afStartTime, float afEndTime);
+    void __thiscall BSMultiTargetTreadTransfController_GuaranteeTimeRange(float afStartTime, float afEndTime);
 };
 // Stand-in for NiInterpolator: the virtual used at vtable offset 0xB8 (index 46)
 // takes no stack arguments (this-> in ecx only).
@@ -170,7 +170,7 @@ struct InterpStub_00a2fac0
     virtual void v45() = 0;
     virtual bool IsCorrectType() = 0;  // +0xB8
 };
-bool __stdcall FUN_00a2fac0(InterpStub_00a2fac0* apInterpolator, unsigned short ausIndex);
+bool __stdcall NiTransformController_InterpolatorIsCorrectType(InterpStub_00a2fac0* apInterpolator, unsigned short ausIndex);
 // FUN_00a35900 : BSMultiTargetTreadTransfController entry getter.
 // Returns &m_pEntries[usIndex]; the stride is sizeof(TreadEntry) = 0x34.
 struct FUN_00a35900_cls
@@ -192,7 +192,7 @@ struct FUN_00a35900_cls
     TreadEntry* FUN_00a35900(unsigned short usIndex, int aParam1, int aParam2, int aParam3, int aParam4);
 };
 extern char DAT_01096694;
-void* __cdecl FUN_00aa13e0(unsigned int size) throw();
+void* __cdecl NiMemObject_OperatorNew(unsigned int size) throw();
 struct FUN_00a2f8c0
 {
     void* vtable;
@@ -221,7 +221,7 @@ struct TreadInterpolator : FUN_00a2f8c0
 
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     TreadInterpolator() throw()
     {
@@ -292,7 +292,7 @@ struct FUN_00a35fe0_shell
     Entry_00a35fe0** unk3C;
     unsigned short unk40;
 
-    unsigned short __thiscall FUN_00a35fe0(Target_00a35fe0* target, unsigned short id, void* value);
+    unsigned short __thiscall BSMultiTargetTreadTransfController_AddInterpolatorTarget(Target_00a35fe0* target, unsigned short id, void* value);
 };
 extern unsigned short DAT_01096320;
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
@@ -365,7 +365,7 @@ struct Holder
     Entry* m_14;
     Entry2* m_18;
     void AssignInterpolatorRef(unsigned int idx, SmartPtr<RefObj>& out) throw();
-    void FUN_00a32b80(unsigned int idx);
+    void NiControllerManager_RemoveSequence(unsigned int idx);
 };
 struct NiStream;
 extern void __cdecl LoadBinary(NiStream*);
@@ -395,7 +395,7 @@ class NiQuaternion
   public:
     float w, x, y, z;
     void Slerp(float, const NiQuaternion&, const NiQuaternion&);
-    void FUN_004f0180(Mat112*);
+    void NiQuaternion_ToRotation(Mat112*);
 };
 extern Vec112 DAT_011a8400;
 extern NiQuaternion DAT_011f3704;

@@ -131,8 +131,8 @@ struct FUN_00a8aab0_shell
 };
 
 extern char const* const g_011f4a70_arg1;
-char* __cdecl _FUN_00a7d330(char const* pString);
-char* __cdecl FUN_00a7d490(char const* pString, unsigned short usValue);
+char* __cdecl NiGetViewerString_4(char const* pString);
+char* __cdecl NiGetViewerString_5(char const* pString, unsigned short usValue);
 
 // Calls RegisterFields, then appends a string from g_011f4a70_arg1 and a formatted m_usTriangles entry to pkStrings, growing it when full.
 // @fnv 0x00a8aab0
@@ -140,7 +140,7 @@ void FUN_00a8aab0_shell::AppendTrianglesInfo(NiTPrimitiveArray<char*>* pkStrings
 {
     RegisterFields(pkStrings);
 
-    char* pString = _FUN_00a7d330(g_011f4a70_arg1);
+    char* pString = NiGetViewerString_4(g_011f4a70_arg1);
 
     unsigned int uiSize = pkStrings->m_uiSize;
     unsigned int uiCapacity = pkStrings->m_uiCapacity;
@@ -152,7 +152,7 @@ void FUN_00a8aab0_shell::AppendTrianglesInfo(NiTPrimitiveArray<char*>* pkStrings
 
     pkStrings->SetAt(uiSize, pString);
 
-    pString = FUN_00a7d490("m_usTriangles", m_usTriangles);
+    pString = NiGetViewerString_5("m_usTriangles", m_usTriangles);
 
     uiSize = pkStrings->m_uiSize;
     uiCapacity = pkStrings->m_uiCapacity;
@@ -220,7 +220,7 @@ unsigned char S_00a8a9c0::NiTriBasedGeomData_IsEqual(const S_00a8a9c0_Base* pkOb
 
 extern int DAT_0109f2f4;
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
 struct FUN_00a8aa00_cls
 {
@@ -247,7 +247,7 @@ struct FUN_00a8aa00_cls
     FUN_00a8aa00_cls* Destroy(unsigned char acFlags);
 };
 
-// Sets the vtable pointer, calls BaseCleanup, and frees the object with FUN_00aa1460 when acFlags bit 0 is set; returns this.
+// Sets the vtable pointer, calls BaseCleanup, and frees the object with NiMemObject_OperatorDelete when acFlags bit 0 is set; returns this.
 // @fnv 0x00a8aa00
 // pdb: NiTriBasedGeomData::`scalar deleting destructor' | NiTriBasedGeomData.obj | fnv360_0822_retail, objrun, high
 FUN_00a8aa00_cls* FUN_00a8aa00_cls::Destroy(unsigned char acFlags)
@@ -256,17 +256,17 @@ FUN_00a8aa00_cls* FUN_00a8aa00_cls::Destroy(unsigned char acFlags)
     BaseCleanup();
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x44);
+        NiMemObject_OperatorDelete(this, 0x44);
     }
     return this;
 }
 
-struct FUN_00a8a9b0 : NiGeometryData
+struct ValueModifierEffect_FinishInitLoadGame : NiGeometryData
 {
     virtual bool RegisterStreamables(NiStream&);
 };
 // @fnv 0x00a8a9b0
-bool FUN_00a8a9b0::RegisterStreamables(NiStream& kStream)
+bool ValueModifierEffect_FinishInitLoadGame::RegisterStreamables(NiStream& kStream)
 {
     return NiGeometryData::RegisterStreamables(kStream);
 }
@@ -277,10 +277,10 @@ bool FUN_00a8a9b0::RegisterStreamables(NiStream& kStream)
 void __stdcall FUN_00d3dd00(int a, int b, int c, int d)
 {}
 
-void FUN_00a677e0();
+void QueuedHelmet_Attach();
 // @fnv 0x00a8a9a0
 // pdb: QueuedHelmet::PostProcess | ModelLoader.obj | fnv360_0822_retail, vtable, medium
-void FUN_00a8a9a0()
+void QueuedHelmet_PostProcess()
 {
-    FUN_00a677e0();
+    QueuedHelmet_Attach();
 }

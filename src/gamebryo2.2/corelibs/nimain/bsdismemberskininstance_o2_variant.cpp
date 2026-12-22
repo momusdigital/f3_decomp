@@ -70,13 +70,13 @@ struct S00a6c720
     bool m_bStateFlag;
 
     void NiSkinInstance_CopyMembers(S00a6c720* pkDest, void* kCloning);
-    void FUN_00a6c720(S00a6c720* pkDest, void* kCloning);
+    void BSDismemberSkinInstance_CopyMembers(S00a6c720* pkDest, void* kCloning);
 };
 
 // @fnv 0x00a6c720
 // pdb: BSDismemberSkinInstance::CopyMembers | BSDismemberSkinInstance.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pkDest, kCloning
-void S00a6c720::FUN_00a6c720(S00a6c720* pkDest, void* kCloning)
+void S00a6c720::BSDismemberSkinInstance_CopyMembers(S00a6c720* pkDest, void* kCloning)
 {
     NiSkinInstance_CopyMembers(pkDest, kCloning);
 
@@ -142,8 +142,8 @@ struct S00a6c7c0 : _Call_a5d3a0
         return BSFadeNode::operator new(size);
     }
 
-    void FUN_00a6c720(S00a6c7c0* pkDest, CloningProcess& kCloning);
-    S00a6c7c0* FUN_00a6c7c0(CloningProcess& kCloning);
+    void BSDismemberSkinInstance_CopyMembers(S00a6c7c0* pkDest, CloningProcess& kCloning);
+    S00a6c7c0* BSDismemberSkinInstance_CreateClone(CloningProcess& kCloning);
 };
 
 S00a6c7c0::S00a6c7c0() throw()
@@ -158,10 +158,10 @@ S00a6c7c0::S00a6c7c0() throw()
 // @fnv 0x00a6c7c0
 // pdb: BSDismemberSkinInstance::CreateClone | BSDismemberSkinInstance.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kCloning
-S00a6c7c0* S00a6c7c0::FUN_00a6c7c0(CloningProcess& kCloning)
+S00a6c7c0* S00a6c7c0::BSDismemberSkinInstance_CreateClone(CloningProcess& kCloning)
 {
     S00a6c7c0* pkSkinInstance = new S00a6c7c0();
-    FUN_00a6c720(pkSkinInstance, kCloning);
+    BSDismemberSkinInstance_CopyMembers(pkSkinInstance, kCloning);
 
     void* pkClone = 0;
     pkSkinInstance->m_spRootParent = kCloning.m_pCloneMap->GetAt(m_spRootParent, pkClone) ? pkClone : m_spRootParent;
@@ -409,13 +409,13 @@ class A6C900Skin : public A6C900SkinBase
     A6C900Partition* m_pPartitions;
     unsigned char m_ucFlags;
 
-    void FUN_00a6c900(A6C900Stream& kStream);
+    void BSDismemberSkinInstance_LoadBinary(A6C900Stream& kStream);
 };
 
 // @fnv 0x00a6c900
 // pdb: BSDismemberSkinInstance::LoadBinary | BSDismemberSkinInstance.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kStream
-void A6C900Skin::FUN_00a6c900(A6C900Stream& kStream)
+void A6C900Skin::BSDismemberSkinInstance_LoadBinary(A6C900Stream& kStream)
 {
     A6C900SkinBase::LoadBinary(kStream);
     A6C900LoadBinary(kStream, m_uiPartitionCount);
@@ -511,13 +511,13 @@ struct BSDismemberSkinInstanceStub : NiSkinInstanceStub
     BodyPartData* m_pEntries;
     bool m_bStateFlag;
 
-    void FUN_00a6cac0(NiTPrimitiveArray<char*>* pkStrings);
+    void BSDismemberSkinInstance_GetViewerStrings(NiTPrimitiveArray<char*>* pkStrings);
 };
 
 // @fnv 0x00a6cac0
 // pdb: BSDismemberSkinInstance::GetViewerStrings | BSDismemberSkinInstance.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkStrings
-void BSDismemberSkinInstanceStub::FUN_00a6cac0(NiTPrimitiveArray<char*>* pkStrings)
+void BSDismemberSkinInstanceStub::BSDismemberSkinInstance_GetViewerStrings(NiTPrimitiveArray<char*>* pkStrings)
 {
     NiSkinInstanceStub::GetViewerStrings(pkStrings);
 
@@ -722,12 +722,12 @@ static inline void Swap32(BodyPartData& value)
 struct DismemberOutput : BSDismemberSkinInstanceStub
 {
     void SaveSkinInstance(OutputStream&);
-    void FUN_00a6c9c0(OutputStream&);
+    void BSDismemberSkinInstance_SaveBinary(OutputStream&);
 };
 // @fnv 0x00a6c9c0
 // pdb: BSDismemberSkinInstance::SaveBinary | BSDismemberSkinInstance.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kStream
-void DismemberOutput::FUN_00a6c9c0(OutputStream& stream)
+void DismemberOutput::BSDismemberSkinInstance_SaveBinary(OutputStream& stream)
 {
     SaveSkinInstance(stream);
     {

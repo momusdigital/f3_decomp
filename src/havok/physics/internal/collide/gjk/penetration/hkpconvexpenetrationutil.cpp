@@ -168,18 +168,18 @@ struct S00dfa940_Solver
     const hkVector4* m_68;
     int m_6c;
 
-    int FUN_00dfa940(int a1);
-    int FUN_00df9fe0(int a1, int* out);
+    int hkpConvexPenetrationUtil_calculatePenetrationDepth(int a1);
+    int hkpConvexPenetrationUtil_builtTetrahedron(int a1, int* out);
     void FUN_00df9b50(int idx, S00dfa940_Entry* e);
     int FUN_00df9c90(S00dfa940_Simplex* o, int idx, S00dfa940_Entry* e, int* out);
     void FUN_00df9d90(S00dfa940_Simplex* o, int idx, int a1);
 };
 
-// Loops building simplex entries until FUN_00df9fe0/FUN_00df9c90 give a result; on result 3 retries up to 0x14 times, adding an offset to m_30; returns status.
+// Loops building simplex entries until hkpConvexPenetrationUtil_builtTetrahedron/FUN_00df9c90 give a result; on result 3 retries up to 0x14 times, adding an offset to m_30; returns status.
 // @f3 0x00a7f4f0
 // pdb: hkpConvexPenetrationUtil::calculatePenetrationDepth | hkpConvexPenetrationUtil.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: output
-int S00dfa940_Solver::FUN_00dfa940(int a1)
+int S00dfa940_Solver::hkpConvexPenetrationUtil_calculatePenetrationDepth(int a1)
 {
     S00dfa940_Simplex simplex;
     volatile hkVector4 tmp;
@@ -191,7 +191,7 @@ int S00dfa940_Solver::FUN_00dfa940(int a1)
     for (;;)
     {
         res = 0;
-        if (FUN_00df9fe0(a1, &res) == 1)
+        if (hkpConvexPenetrationUtil_builtTetrahedron(a1, &res) == 1)
         {
             ret = res;
             if (ret != 3)
@@ -309,7 +309,7 @@ struct __declspec(align(16)) S_00dfaac0_Penetration
 {
     int unk00;
     S_00dfaac0_Penetration(int a, int b, const S_00dfaac0_Transform& t, float f, int c, int d, int e, int g);
-    int FUN_00dfa940(int out);
+    int hkpConvexPenetrationUtil_calculatePenetrationDepth(int out);
     int unk04;
     int unk08;
     int unk0C;
@@ -339,9 +339,9 @@ struct __declspec(align(16)) S_00dfaac0_Penetration
     int unk6C;
 };
 
-int __cdecl FUN_00e2db70(int a, int b, const S_00dfaac0_Transform& t, int c, int d, int out);
+int __cdecl hkpCvxCvxDistByHeuristicSampling(int a, int b, const S_00dfaac0_Transform& t, int c, int d, int out);
 
-// Constructs a Penetration object and calls FUN_00dfa940; if it returns 3, calls FUN_00e2db70 and returns 1, otherwise returns the original result.
+// Constructs a Penetration object and calls hkpConvexPenetrationUtil_calculatePenetrationDepth; if it returns 3, calls hkpCvxCvxDistByHeuristicSampling and returns 1, otherwise returns the original result.
 // @f3 0x00a7f6b0
 struct TransformCopyA7 { void FUN_008fda60(const S_00dfaac0_Transform&); };
 __forceinline S_00dfaac0_Penetration::S_00dfaac0_Penetration(int a, int b, const S_00dfaac0_Transform& t, float f, int c, int d, int e, int g)
@@ -369,10 +369,10 @@ int __cdecl hkCalculatePenetrationDepth(int a, int b, const S_00dfaac0_Transform
 {
     S_00dfaac0_MonitorStream::GetMonitorStream().timer("TtPenetration");
     S_00dfaac0_Penetration pen(a, b, t, f, c, d, e, g);
-    int res = pen.FUN_00dfa940(out);
+    int res = pen.hkpConvexPenetrationUtil_calculatePenetrationDepth(out);
     if (res == 3)
     {
-        FUN_00e2db70(a, b, t, c, d, out);
+        hkpCvxCvxDistByHeuristicSampling(a, b, t, c, d, out);
         res = 1;
     }
     S_00dfaac0_MonitorStream::GetMonitorStream().timer("Et");
@@ -485,7 +485,7 @@ struct Item
         m_unk6C = u6c;
     }
 
-    int FUN_00df9fe0(LocalStruct70* s, int* arr);
+    int hkpConvexPenetrationUtil_builtTetrahedron(LocalStruct70* s, int* arr);
     void FUN_00df9b50(int field2ff0, Entry* entry);
     int FUN_00df9c90(const WorkObject& obj, int field2ff0, Entry* entry, int* arr);
     void FUN_00df9d90(WorkObject* obj, int field2ff0, LocalStruct70* s);

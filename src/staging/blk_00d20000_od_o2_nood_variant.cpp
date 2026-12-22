@@ -343,7 +343,7 @@ struct AgentBase
 
 struct Agent : AgentBase
 {
-    void FUN_00d32850(int a, int b, int c, Simplex* s);
+    void InitHkClass_hkMotionState_4(int a, int b, int c, Simplex* s);
 };
 
 }  // namespace fnv_00d32850
@@ -357,7 +357,7 @@ struct SortPair
 // @fnv 0x00d36520
 // pdb: hkAlgorithm::quickSortRecursive<hkShapeKeyPair,hkAlgorithm::less<hkShapeKeyPair> > | hkpCollectionCollectionAgent3.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb params: pArr, d, h, cmpLess
-extern "C" void FUN_00d36520(SortPair* arr, int lo, int hi, unsigned int extra)
+extern "C" void hkAlgorithm_quickSortRecursive(SortPair* arr, int lo, int hi, unsigned int extra)
 {
     int i;
     int j;
@@ -394,7 +394,7 @@ extern "C" void FUN_00d36520(SortPair* arr, int lo, int hi, unsigned int extra)
         } while (i <= j);
         if (lo < j)
         {
-            FUN_00d36520(arr, lo, j, extra);
+            hkAlgorithm_quickSortRecursive(arr, lo, j, extra);
         }
         if (i >= hi)
         {
@@ -630,22 +630,22 @@ void InsertIntoSlotArray();
 
 // @f3 0x009c29f0
 void hkCapsuleTriangleAgent3_process();
-void FUN_009c2240();
+void hkCapsuleTriangleAgent3_sepNormal();
 void FUN_009c2190();
-void FUN_009c2220();
+void hkCapsuleTriangleAgent3_destroy();
 // pdb: hkCapsuleTriangleAgent3::registerAgent3 | hkpCapsuleTriangleAgent3.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: dispatcher
-void __cdecl FUN_00d39840(hkpCollisionDispatcherD398* pkDispatcher)
+void __cdecl hkCapsuleTriangleAgent3_registerAgent3(hkpCollisionDispatcherD398* pkDispatcher)
 {
     __declspec(align(16)) hkpAgent3FuncsD398 kFuncs;
     kFuncs.m_pCreateFunc = InitOutputDefaults;
     kFuncs.m_setCollisionQualityFunc = hkCapsuleTriangleAgent3_process;
-    kFuncs.m_pAgentFunction11 = FUN_009c2240;
+    kFuncs.m_pAgentFunction11 = hkCapsuleTriangleAgent3_sepNormal;
     kFuncs.m_pAgentFunction3 = ReleaseHandles;
     kFuncs.m_pAgentFunction4 = RemoveKeyFromTable;
     kFuncs.m_pAgentFunction5 = InsertIntoSlotArray;
     kFuncs.m_createZeroContactFunc = FUN_009c2190;
-    kFuncs.m_pAgent3DestroyFuncs = FUN_009c2220;
+    kFuncs.m_pAgent3DestroyFuncs = hkCapsuleTriangleAgent3_destroy;
     pkDispatcher->AddEntry(kFuncs, 6, 4);
 }
 
@@ -706,12 +706,12 @@ struct Simplex
 
 struct AgentBase
 {
-    void FUN_00d3f080(int a, int b, int c, Simplex* s);
+    void InitHkClass_hkConeLimitConstraintAtom_6(int a, int b, int c, Simplex* s);
 };
 
 struct Agent : AgentBase
 {
-    void FUN_00d3f500(int a, int b, int c, Simplex* s);
+    void InitHkClass_hkHingeConstraintDataAtoms_6(int a, int b, int c, Simplex* s);
 };
 
 }  // namespace fnv_00d3f500

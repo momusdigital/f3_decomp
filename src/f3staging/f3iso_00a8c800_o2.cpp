@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a8c800
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00a8c800 {
 namespace Sa8c800_ {
 
@@ -25,10 +26,10 @@ struct Owner
     int count;
 };
 
-int __cdecl FUN_00cb0fa0(const char*, const char*);
+int __cdecl hkString_strCmp(const char*, const char*);
 
 // pdb: hkFindNextChildByName | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, call_gap_sim, low
-static Entry* __cdecl FUN_00a8c800(Owner* ownerHandle, Entry* keyHandle, const char* name)
+static Entry* __cdecl hkFindNextChildByName(Owner* ownerHandle, Entry* keyHandle, const char* name)
 {
     Owner* owner = ownerHandle;
     Entry* key = keyHandle;
@@ -47,7 +48,7 @@ static Entry* __cdecl FUN_00a8c800(Owner* ownerHandle, Entry* keyHandle, const c
     do
     {
         Entry** slot = &owner->entries[index];
-        if (!FUN_00cb0fa0(name, (*slot)->name))
+        if (!hkString_strCmp(name, (*slot)->name))
             return owner->entries[index];
         ++index;
     } while (index < owner->count);
@@ -57,7 +58,7 @@ static Entry* __cdecl FUN_00a8c800(Owner* ownerHandle, Entry* keyHandle, const c
 
 Entry* __cdecl EmitTarget(Owner* owner, Entry* key, const char* name)
 {
-    return FUN_00a8c800(owner, key, name);
+    return hkFindNextChildByName(owner, key, name);
 }
 
 }

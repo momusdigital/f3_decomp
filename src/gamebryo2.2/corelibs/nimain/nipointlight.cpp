@@ -370,7 +370,7 @@ struct NiStream
 
 struct NiPointLightSave : NiPointLightLayout
 {
-    void FUN_00a72080(NiStream* stream);
+    void NiLight_LoadBinary(NiStream* stream);
     void SaveToStream(NiStream* stream);
 };
 
@@ -379,7 +379,7 @@ struct NiPointLightSave : NiPointLightLayout
 // pdb params: stream
 void NiPointLightSave::SaveToStream(NiStream* stream)
 {
-    this->FUN_00a72080(stream);
+    this->NiLight_LoadBinary(stream);
 
     // One block per light radius.  The out value of the callback lives in an
     // inner scope: that is what makes the compiler keep the callback in EDX
@@ -638,25 +638,25 @@ struct S_00a7d960_arg
     unsigned short m_0a;
     unsigned short unk0c;
     unsigned short m_0e;
-    void FUN_0096ad30(unsigned int n);
-    void FUN_0096ae90(unsigned int idx, char* const& v);
+    void NiTArray_SetSize_3(unsigned int n);
+    void NiTArray_SetAt(unsigned int idx, char* const& v);
 };
 
 extern unsigned int DAT_011f4a98;
 extern const char str_0109de00[];
 extern const char str_0109ddf4[];
 extern const char str_0109dde8[];
-char* __cdecl FUN_00a7d330(unsigned int v);
-char* __cdecl FUN_00a7d550(const char* fmt, float v);
+char* __cdecl NiGetViewerString_2(unsigned int v);
+char* __cdecl NiGetViewerString_8(const char* fmt, float v);
 
 inline void S_Push(S_00a7d960_arg* p, char* s)
 {
     unsigned int n = p->m_0a;
     if (n >= p->m_08)
     {
-        p->FUN_0096ad30(n + p->m_0e);
+        p->NiTArray_SetSize_3(n + p->m_0e);
     }
-    p->FUN_0096ae90(n, s);
+    p->NiTArray_SetAt(n, s);
 }
 
 struct S_00a7d960_base : NiPointLightLayout
@@ -666,19 +666,19 @@ struct S_00a7d960_base : NiPointLightLayout
 
 struct FUN_00a7d960_cls : S_00a7d960_base
 {
-    void FUN_00a7d960(S_00a7d960_arg* p);
+    void NiPointLight_GetViewerStrings(S_00a7d960_arg* p);
 };
 
 // @fnv 0x00a7d960
 // pdb: NiPointLight::GetViewerStrings | NiPointLight.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pStrings
-void FUN_00a7d960_cls::FUN_00a7d960(S_00a7d960_arg* pBuffer)
+void FUN_00a7d960_cls::NiPointLight_GetViewerStrings(S_00a7d960_arg* pBuffer)
 {
     AppendEffectProperties(pBuffer);
-    S_Push(pBuffer, FUN_00a7d330(DAT_011f4a98));
-    S_Push(pBuffer, FUN_00a7d550(str_0109de00, unkF0));
-    S_Push(pBuffer, FUN_00a7d550(str_0109ddf4, unkF4));
-    S_Push(pBuffer, FUN_00a7d550(str_0109dde8, unkF8));
+    S_Push(pBuffer, NiGetViewerString_2(DAT_011f4a98));
+    S_Push(pBuffer, NiGetViewerString_8(str_0109de00, unkF0));
+    S_Push(pBuffer, NiGetViewerString_8(str_0109ddf4, unkF4));
+    S_Push(pBuffer, NiGetViewerString_8(str_0109dde8, unkF8));
 }
 
 void __cdecl FUN_00a71f50();
@@ -695,17 +695,17 @@ void __cdecl FUN_00a720f0(int param1, int param2);
 // @fnv 0x00a9b370
 // pdb: Explosion::FinishLoadGame | Explosion.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void __cdecl FUN_00a9b370(int param1, int param2)
+void __cdecl Explosion_FinishLoadGame(int param1, int param2)
 {
     FUN_00a720f0(param1, param2);
 }
 
-extern void __cdecl FUN_00a72160();
+extern void __cdecl Projectile_LoadGame();
 
 // @fnv 0x00a9b380
 // pdb: GrenadeProjectile::LoadGame | GrenadeProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void __cdecl FUN_00a9b380()
+void __cdecl GrenadeProjectile_LoadGame()
 {
-    FUN_00a72160();
+    Projectile_LoadGame();
 }

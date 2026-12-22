@@ -132,10 +132,10 @@ struct __declspec(align(16)) Base_e9f0
     int unkB4;
     int m_count;
 };
-void __cdecl FUN_009f90f0(const Plane_e9f0* plane, void* out, int arg);
+void __cdecl hk1dAngularLimitBuildJacobian(const Plane_e9f0* plane, void* out, int arg);
 // pdb: hkpGenericConstraintData::setConeLimitW | hkpGenericConstraintData.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: currentCommand, currentData, scheme, vars, in, out
-void __stdcall FUN_009de9f0(const int** pIdx, const Vec4_e9f0** pSrc, int unused, Base_e9f0* base, void* out, int arg)
+void __stdcall hkpGenericConstraintData_setConeLimitW(const int** pIdx, const Vec4_e9f0** pSrc, int unused, Base_e9f0* base, void* out, int arg)
 {
     Plane_e9f0 p;
     int idx = *++(*pIdx);
@@ -150,7 +150,7 @@ void __stdcall FUN_009de9f0(const int** pIdx, const Vec4_e9f0** pSrc, int unused
     p.m_dist = a.dot3(b);
     p.m_f40 = src->operator()(0);
     p.m_f44 = src->operator()(1);
-    FUN_009f90f0(&p, out, arg);
+    hk1dAngularLimitBuildJacobian(&p, out, arg);
     base->m_count++;
 }
 
@@ -819,11 +819,11 @@ public:
 };
 
 // setupPointTriangleDistanceCache: precomputes the triangle's edge and normal lengths
-void __cdecl FUN_0096fd30(const hkVector4* triVertices, hkpCollideTriangleUtil::PointTriangleDistanceCache& cache);
+void __cdecl hkpCollideTriangleUtil_setupPointTriangleDistanceCache(const hkVector4* triVertices, hkpCollideTriangleUtil::PointTriangleDistanceCache& cache);
 
 // pdb: hkpCapsuleTriangleAgent::staticGetClosestPoints | hkpCapsuleTriangleAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl FUN_009c3590(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, hkpCdPointCollector& collector)
+void __cdecl hkpCapsuleTriangleAgent_staticGetClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, hkpCdPointCollector& collector)
 {
     {
         hkMonitorStream& mStream = hkMonitorStream::getInstance();
@@ -839,7 +839,7 @@ void __cdecl FUN_009c3590(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const 
     hkpCollideTriangleUtil::PointTriangleDistanceCache cache;
     {
         const hkpTriangleShape* triB = static_cast<const hkpTriangleShape*>(bodyB.getShape());
-        FUN_0096fd30(triB->getVertices(), cache);
+        hkpCollideTriangleUtil_setupPointTriangleDistanceCache(triB->getVertices(), cache);
     }
 
     hkpCdPoint event(bodyA, bodyB);
@@ -1476,7 +1476,7 @@ enum hkResult
 
 // the closest points between two capsules given by their end points and radii; fails when they are farther apart
 // than the tolerance
-hkResult __cdecl FUN_0096e0d0(const hkVector4* capsAPoints, hkReal capsARadius, const hkVector4* capsBPoints, hkReal capsBRadius, hkReal collisionTolerance, hkContactPoint& contactOut);
+hkResult __cdecl hkCollideCapsuleUtilClostestPointCapsVsCaps(const hkVector4* capsAPoints, hkReal capsARadius, const hkVector4* capsBPoints, hkReal capsBRadius, hkReal collisionTolerance, hkContactPoint& contactOut);
 
 // the contact between the two capsules, when they are within tolerance
 static __forceinline hkBool getClosestPoint(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, hkContactPoint& contact)
@@ -1489,7 +1489,7 @@ static __forceinline hkBool getClosestPoint(const hkpCdBody& bodyA, const hkpCdB
     hkVector4 pB[2];
     transformPoints(bodyB.getTransform(), capsB->getVertices(), 2, &pB[0]);
 
-    hkResult res = FUN_0096e0d0(pA, capsA->getRadius(), pB, capsB->getRadius(), input.getTolerance(), contact);
+    hkResult res = hkCollideCapsuleUtilClostestPointCapsVsCaps(pA, capsA->getRadius(), pB, capsB->getRadius(), input.getTolerance(), contact);
     return res == HK_SUCCESS;
 }
 
@@ -2175,7 +2175,7 @@ namespace hkLineSegmentUtil
 }
 
 // closestPointLineSeg: the point on the segment B..B2 closest to A
-void __cdecl FUN_0096fa60(const hkVector4& A, const hkVector4& B, const hkVector4& B2, hkLineSegmentUtil::ClosestPointLineSegResult& result);
+void __cdecl hkLineSegmentUtil_closestPointLineSeg(const hkVector4& A, const hkVector4& B, const hkVector4& B2, hkLineSegmentUtil::ClosestPointLineSegResult& result);
 
 // a vector at right angles to the given one: the cross product with the axis of its smallest component
 __forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVector4& biVectorOut)
@@ -2227,7 +2227,7 @@ static __forceinline ClosestPointResult getClosestPointInl(const hkpCdBody& body
     transformPoints(bodyB.getTransform(), capsuleB->getVertices(), 2, capsB);
 
     hkLineSegmentUtil::ClosestPointLineSegResult result;
-    FUN_0096fa60(posA, capsB[0], capsB[1], result);
+    hkLineSegmentUtil_closestPointLineSeg(posA, capsB[0], capsB[1], result);
 
     hkVector4 aMinusB;
     aMinusB.setSub4(posA, result.m_pointOnEdge);

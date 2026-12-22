@@ -8,7 +8,7 @@ struct FUN_00cb7460_class
 };
 void ClearSlotReference(int* thisPtr, int* p);
 void FUN_00d27ac0(int first, int second);
-void FUN_00d00960(int first, int second);
+void hkpWorldCallbackUtil_fireConstraintAdded(int first, int second);
 void FUN_00cb3c80(int first, int second);
 struct FUN_00cb3ca0_object
 {
@@ -61,7 +61,7 @@ struct FUN_00cb3ca0_object
     void __thiscall FUN_00c91140();
 };
 void __cdecl FUN_00d27ac0(FUN_00cb3ca0_object* object, int* value);
-void __cdecl FUN_00d00960(FUN_00cb3ca0_object* object, int* value);
+void __cdecl hkpWorldCallbackUtil_fireConstraintAdded(FUN_00cb3ca0_object* object, int* value);
 int* __cdecl hkpWorldOperationUtil_addConstraintImmediately(FUN_00cb3ca0_object* object, int* value, int shouldNotify);
 struct S_00cb3da0_Ctx
 {
@@ -648,7 +648,7 @@ struct S_00cb5d00_Query
     int unk20;
     int unk24;
 };
-void FUN_00cb5d00(S_00cb5d00_Owner* owner, S_00cb5d00_Query* query);
+void hkpWorldOperationUtil_removePhantomBP(S_00cb5d00_Owner* owner, S_00cb5d00_Query* query);
 struct Object
 {
     int unk00;
@@ -739,7 +739,7 @@ class S_00dd7d00_Bool
 };
 struct S_00dd7d00_Item;
 typedef S_00dd7d00_Bool(__cdecl* S_00dd7d00_Less)(S_00dd7d00_Item* a, S_00dd7d00_Item* b);
-void FUN_00dd7d00(S_00dd7d00_Item** apItems, int aiLow, int aiHigh, S_00dd7d00_Less apfnLess);
+void hkAlgorithm_quickSortRecursive(S_00dd7d00_Item** apItems, int aiLow, int aiHigh, S_00dd7d00_Less apfnLess);
 struct S_00c6aca0_Tls
 {
     int unk000;
@@ -1012,7 +1012,7 @@ struct S_00c6aca0_Cont
 };
 struct S_00c6aca0_Mm
 {
-    void FUN_00aa4060(int p);
+    void MemoryManager_Deallocate(int p);
 };
 extern S_00c6aca0_Mm DAT_011f6238;
 extern int DAT_012677a4;
@@ -1069,7 +1069,7 @@ struct S_00c6aca0_Base
         vfn_94();
     }
 };
-struct FUN_00c6aca0 : S_00c6aca0_Base
+struct bhkWorld_Destructor : S_00c6aca0_Base
 {
     S_00c6aca0_Ref* unk10;
     int unk14;
@@ -1100,7 +1100,7 @@ struct FUN_00c6aca0 : S_00c6aca0_Base
     int unk88;
     int unk8c;
     S_00c6aca0_Cont unk90;
-    ~FUN_00c6aca0();
+    ~bhkWorld_Destructor();
 };
 struct S_00cb3f90_Bool
 {
@@ -1233,7 +1233,7 @@ struct ObjA
     int unk8C;
     int unk90;
     int m_94;
-    void FUN_00c91160(void* p);
+    void hkpWorld_queueOperation(void* p);
 };
 struct ObjB
 {
@@ -1296,7 +1296,7 @@ struct FUN_00cb5570_arg
     ObjB* owner;
     ObjB* other;
 };
-void __cdecl FUN_00cb4c60(ObjA* a1, int a2, int a3);
+void __cdecl hkpWorldOperationUtil_internalMergeTwoIslands(ObjA* a1, int a2, int a3);
 void __cdecl hkpWorldOperationUtil_mergeIslands(ObjA* apObjA, ObjB* apOwner, ObjB* apOther);
 // Stand-in model for the objects the original touches.
 // The polymorphic target: vtable slots 0x10 / 0x1c / 0x20 are used.
@@ -2411,7 +2411,7 @@ struct hkBool
     hkBool(const hkBool& other) : value(other.value)
     {}
 };
-void __cdecl FUN_00c908c0(void*, void*, int, int);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void*, void*, int, int);
 void __cdecl ResizeAudioStream(void*, void*, int);
 template <class T> struct hkArrayNative
 {
@@ -2430,7 +2430,7 @@ template <class T> struct hkArrayNative
         {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&a, this, newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&a, this, newSize, sizeof(T));
         }
     }
     void AddBack(const T& t)
@@ -2558,7 +2558,7 @@ struct hkpSimulationIsland
     hkArrayNative<hkpEntity*> entities;
     int unk54;
     int unk58;
-    void FUN_00d07120();
+    void Init_hkpAngConstraintAtomClass();
     void MergeFrom(hkpSimulationIsland*);
 };
 struct hkpWorld
@@ -2605,7 +2605,7 @@ struct hkpWorld
 };
 void __cdecl hkpWorldOperationUtil_internalActivateIsland(hkpWorld*, hkpSimulationIsland*, hkBool);
 void __cdecl FUN_00cff290(void*, void*);
-void __cdecl FUN_00c908c0(void*, void*, int, int);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void*, void*, int, int);
 void __cdecl ResizeAudioStream(void*, void*, int);
 void __cdecl ClearSlotReference(hkpWorld*, hkpSimulationIsland*);
 static inline int GrowCap(int cap, int need)
@@ -2615,7 +2615,7 @@ static inline int GrowCap(int cap, int need)
         nc = need;
     return nc;
 }
-void __cdecl FUN_00cb4c60(hkpWorld* a1, hkpSimulationIsland* P, hkpSimulationIsland* Q);
+void __cdecl hkpWorldOperationUtil_internalMergeTwoIslands(hkpWorld* a1, hkpSimulationIsland* P, hkpSimulationIsland* Q);
 struct IslandList
 {
     struct IslandNode** items;
@@ -4043,7 +4043,7 @@ struct CallInner
     void FUN_00c91140();
 };
 void FUN_00cf9c60(void* p, int a, void* b);
-void FUN_00cb5000(MotionObj* a0, void* b);
+void InitSetting_fArmorRatingMult(MotionObj* a0, void* b);
 void CollectActorEntries(Inner* s, MotionObj* a0, void* a);
 void CollectProducers(Inner* s, MotionObj* a0, void* a);
 void hkpWorldOperationUtil_removeEntitySI(Inner* s, MotionObj* a0);
@@ -4133,7 +4133,7 @@ static __forceinline void FreeVec(void** dataP, int* sizeP, int* capP, int elem)
     *dataP = 0;
     *capP = (int)0x80000000;
 }
-void FUN_00cb6f70(MotionObj* a0, int mode, int a2, MotionObj* a3, int a4, int a5, int a6, int a7, int a8);
+void InitSetting_fPerkHeavyArmorNoviceDamageMult(MotionObj* a0, int mode, int a2, MotionObj* a3, int a4, int a5, int a6, int a7, int a8);
 struct S00cb4230_Vec4
 {
     float& operator()(int a)
@@ -4408,7 +4408,7 @@ struct MotionBase : RefHeader31
     void FUN_00c905b0();
     void FUN_00d1dff0();
     void hkpMotion_setWorldSelectFlagsNeg(int a, int b, int c);
-    void FUN_00c86610(MotionBase* p);
+    void Init_bLoadTheMap(MotionBase* p);
     float hkpMotion_getMass();
     __forceinline static void* operator new(unsigned int nbytes)
     {
@@ -4789,14 +4789,14 @@ struct Node4
     char m_305;
     char m_306;
     char m_307;
-    float FUN_00c91020();
+    float hkpWorld_getCurrentTime();
 };
 void __cdecl FUN_00cb1280(void* p, int a, int b);
 template <typename T> __forceinline T* __cdecl S00cb4230_AddByteOffset(T* base, long offset)
 {
     return reinterpret_cast<T*>(reinterpret_cast<char*>(base) + offset);
 }
-void __cdecl FUN_00ca8240(int mode, const S00cb4230_Vec4* p40, const S00cb4230_Quat* p80, float fret,
+void __cdecl hkpRigidBody_createDynamicRigidMotion(int mode, const S00cb4230_Vec4* p40, const S00cb4230_Quat* p80, float fret,
                           const InertiaTensor* out, const S00cb4230_Vec4* p90, float f0, float f1, MotionBase* motion);
 void __cdecl UpdateRotationInterpolation(float f, S00cb4230_MotionStateData* p);
 void __cdecl FUN_00cb4230(ThisObj* self, S00cb4230_MotionType mode, MotionFlag31 flagA, MotionFlag31 flagB,
@@ -5096,7 +5096,7 @@ struct S55Array
         m_iElementCount = n;
     }
 };
-void __cdecl FUN_00c908c0(S_00c6aca0_Heap& a, void* array, int reqCapacity, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_00c6aca0_Heap& a, void* array, int reqCapacity, int sizeElem);
 template <typename T>
 
 __forceinline void S55Array<T>::GrowArrayCapacity(S_00c6aca0_Heap& a, int n)
@@ -5112,7 +5112,7 @@ __forceinline void S55Array<T>::GrowArrayCapacity(S_00c6aca0_Heap& a, int n)
 
         int newSize = (n < cap2) ? cap2 : n;
 
-        FUN_00c908c0(a, this, newSize, sizeof(T));
+        InitSetting_iMaxArrowsInQuiver(a, this, newSize, sizeof(T));
     }
 }
 struct S55Item
@@ -5300,7 +5300,7 @@ __forceinline int* SplitIsland_cursor()
     return &FUN_00c85750()->unk00;
 }
 void FUN_00cb1280(void* p, int a, int b);
-void FUN_00c908c0(void* alloc, void* vec, int cap, int elemsz);
+void InitSetting_iMaxArrowsInQuiver(void* alloc, void* vec, int cap, int elemsz);
 void ResizeAudioStream(void* alloc, void* vec, int elemsz);
 void FUN_00c909d0(void* alloc, void* vec, int elemsz, void* p, int n);
 struct SplitIsland_AllocB
@@ -5327,7 +5327,7 @@ struct SplitIsland_Vec48
     {
         SplitIsland_CursorObj* router = (SplitIsland_CursorObj*)SplitIsland_cursor();
         if ((cap & 0x3fffffff) < n)
-            FUN_00c908c0(router->alloc, this, n, 4);
+            InitSetting_iMaxArrowsInQuiver(router->alloc, this, n, 4);
     }
     __forceinline void SplitIsland_append(int value)
     {
@@ -6278,7 +6278,7 @@ class hkThreadMemory
 {
 public:
 void* FUN_008f6d30( int nbytes, HK_MEMORY_CLASS cl );
-void FUN_008f6d90(void*, int nbytes, HK_MEMORY_CLASS );
+void hkThreadMemory_deallocateChunk(void*, int nbytes, HK_MEMORY_CLASS );
 __forceinline void* allocateStack(int nbytes);
 __forceinline void deallocateStack(void* p);
 virtual void* alignedAllocate(int alignment, int nbytes, HK_MEMORY_CLASS cl);
@@ -6365,8 +6365,8 @@ mutable hkInt16 m_referenceCount;
 };
 namespace hkArrayUtil
 {
-void __cdecl FUN_00901e90(void*, int numElem, int sizeElem);
-void __cdecl FUN_00901f10(void* array, int sizeElem);
+void __cdecl hkArrayUtil__reserve(void*, int numElem, int sizeElem);
+void __cdecl hkArrayUtil__reserveMore(void* array, int sizeElem);
 void __cdecl hkArrayUtil__reduce(void* array, int sizeElem, char* inplaceMem, int requestedCapacity);
 }
 template <typename T>
@@ -6453,7 +6453,7 @@ __forceinline void hkArray<T>::releaseMemory()
 {
 	if( (m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
 	{
-		hkThreadMemory::getInstance().FUN_008f6d90( m_data, getCapacity() * int(sizeof(T)), HK_MEMORY_CLASS_ARRAY);
+		hkThreadMemory::getInstance().hkThreadMemory_deallocateChunk( m_data, getCapacity() * int(sizeof(T)), HK_MEMORY_CLASS_ARRAY);
 	}
 }
 template <typename T>
@@ -6473,7 +6473,7 @@ __forceinline void hkArray<T>::reserveExactly(int n)
 {
 	if(getCapacity() < n)
 	{
-		hkArrayUtil::FUN_00901e90(this, n, sizeof(T));
+		hkArrayUtil::hkArrayUtil__reserve(this, n, sizeof(T));
 	}
 }
 template <typename T>
@@ -6481,7 +6481,7 @@ __forceinline void hkArray<T>::pushBack(const T& t)
 {
 	if(m_size == getCapacity())
 	{
-		hkArrayUtil::FUN_00901f10( this, sizeof(T) );
+		hkArrayUtil::hkArrayUtil__reserveMore( this, sizeof(T) );
 	}
 	m_data[m_size++] = t;
 }
@@ -7535,7 +7535,7 @@ public:
 hkUnionFind( IntArray& parents, int numElements );
 void FUN_009ad3a0( hkArray<int>& elementsPerGroup );
 void FUN_009ad510( const hkFixedArray<int>& newIndices, int numNewGroups, hkArray<int>& elementsPerGroup );
-int FUN_009ad420( hkArray<int>& elementsPerGroup );
+int moveBiggestGroupToIndexZero( hkArray<int>& elementsPerGroup );
 public:
 IntArray&	m_parents;
 int m_numNodes;
@@ -7575,7 +7575,7 @@ inline void hkpAction::setSimulationIsland( hkpSimulationIsland* isl )
 }
 extern "C"
 {
-void __cdecl FUN_00998ba0(hkpAgentNnTrack& track, hkpAgentNnEntry* entry);
+void __cdecl hkAgentNnMachine_InternalDeallocateEntry(hkpAgentNnTrack& track, hkpAgentNnEntry* entry);
 hkpAgentNnEntry* __cdecl hkAgentNnMachine_CopyAndRelinkAgentEntry( hkpAgentNnTrack& destTrack, hkpAgentNnEntry* entry );
 }
 static __forceinline void __cdecl identifyDeactivatedSubgroups( hkUnionFind& checker, const hkArray<hkpEntity*>& entities, const hkpWorld* world, hkArray<int>& groupsSizes, hkFixedArray<hkInt8>& groupSparse )
@@ -7744,7 +7744,7 @@ void hkpWorldOperationUtil_splitSimulationIsland(SplitIsland_Arg0* a0, SplitIsla
 	using hk550::hkGetByteOffset;
 	using hk550::hkThreadMemory;
 	using hk550::hkAgentNnMachine_CopyAndRelinkAgentEntry;
-	using hk550::FUN_00998ba0;
+	using hk550::hkAgentNnMachine_InternalDeallocateEntry;
 	using hk550::HK_MEMORY_CLASS_CDINFO;
 	using hk550::identifyDeactivatedSubgroups;
 	using hk550::mergeSmallSubgroups;
@@ -7787,7 +7787,7 @@ void hkpWorldOperationUtil_splitSimulationIsland(SplitIsland_Arg0* a0, SplitIsla
 		hkString::FUN_00923500( groupSparse.begin(), 0, groupsSizes.getSize()+1 );
 	}
 	{
-		int index = checker.FUN_009ad420( groupsSizes );
+		int index = checker.moveBiggestGroupToIndexZero( groupsSizes );
 		hkInt8 h = groupSparse[0];
 		groupSparse[0] = groupSparse[index];
 		groupSparse[index] = h;
@@ -7904,7 +7904,7 @@ void hkpWorldOperationUtil_splitSimulationIsland(SplitIsland_Arg0* a0, SplitIsla
 				{
 					hkUlong entryOffset = hkGetByteOffset( currentSector, entry );
 					hkAgentNnMachine_CopyAndRelinkAgentEntry( newIsland->m_agentTrack, entry );
-					FUN_00998ba0( track, entry );
+					hkAgentNnMachine_InternalDeallocateEntry( track, entry );
 					if ( sectorIndex >= track.m_sectors.getSize() )
 					{
 						break;
@@ -7943,7 +7943,7 @@ void hkpWorldOperationUtil_splitSimulationIsland(SplitIsland_Arg0* a0, SplitIsla
 				}
 				hkAgentNnMachine_CopyAndRelinkAgentEntry( newIsland->m_agentTrack, entry );
 			}
-			hkThreadMemory::getInstance().FUN_008f6d90( currentSector, 512, HK_MEMORY_CLASS_CDINFO );
+			hkThreadMemory::getInstance().hkThreadMemory_deallocateChunk( currentSector, 512, HK_MEMORY_CLASS_CDINFO );
 		}
 		track.m_sectors.clear();
 	}

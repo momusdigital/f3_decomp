@@ -5,7 +5,7 @@ extern "C" void* g_011f3ef0;
 
 // @fnv 0x00a44350
 // pdb: NiFloatData::GetRTTI | TESImageSpaceModifier.obj | fnv360_0822_retail, vtable, medium
-void* __cdecl FUN_00a44350()
+void* __cdecl NiFloatData_GetRTTI()
 {
     return &g_011f3ef0;
 }
@@ -91,7 +91,7 @@ struct NiStream;
 
 struct BSAnimNote_shell
 {
-    char __thiscall FUN_00a84c70(NiStream&);
+    char __thiscall NiExtraData_IsEqual(NiStream&);
 };
 
 struct FUN_00a43f10_shell : BSAnimNote_shell
@@ -103,7 +103,7 @@ struct FUN_00a43f10_shell : BSAnimNote_shell
 // pdb: NiVertWeightsExtraData::IsEqual | NiVertWeightsExtraData.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
 bool FUN_00a43f10_shell::NiVertWeightsExtraData_IsEqual(NiStream& arStream)
 {
-    return BSAnimNote_shell::FUN_00a84c70(arStream);
+    return BSAnimNote_shell::NiExtraData_IsEqual(arStream);
 }
 
 struct CloningProcess;
@@ -384,7 +384,7 @@ void FUN_00a445c0_cls::ReadFromStream(StreamOwner* stream)
 }
 
 char* NiGetViewerStr(const char* pcName, const char* pcValue);
-char* FUN_00a7d550(const char* pcName, float fValue);
+char* NiGetViewerString_8(const char* pcName, float fValue);
 
 struct ViewerStrings
 {
@@ -420,14 +420,15 @@ struct ArmNote : ArmNoteBase
     unsigned int m_eArm;
     float m_fGain;
     unsigned int m_eAnimationState;
-    void FUN_00a44650(ViewerStrings* pkStrings);
+    void BSGrabIKNote_GetViewerStrings(ViewerStrings* pkStrings);
 };
 
 // Appends the arm, gain and state viewer strings to pkStrings after the base viewer strings.
 // @fnv 0x00a44650
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSGrabIKNote::GetViewerStrings | BSGrabIKNote.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apStrings
-void ArmNote::FUN_00a44650(ViewerStrings* pkStrings)
+void ArmNote::BSGrabIKNote_GetViewerStrings(ViewerStrings* pkStrings)
 {
     BaseGetViewerStrings(pkStrings);
     switch (m_eArm)
@@ -439,7 +440,7 @@ void ArmNote::FUN_00a44650(ViewerStrings* pkStrings)
     default:
         pkStrings->Add(NiGetViewerStr("Arm", ""));
     }
-    pkStrings->Add(FUN_00a7d550("Gain", m_fGain));
+    pkStrings->Add(NiGetViewerString_8("Gain", m_fGain));
     switch (m_eAnimationState)
     {
     case 1:
@@ -459,7 +460,7 @@ struct S00a44430_Str
 {
     int m_kHandle;
     void AssignString(const char* apStr);
-    bool FUN_00a88c00(float* apOut);
+    bool NiString_ToFloat(float* apOut);
     void ReleaseHandle();
 };
 int FUN_00ec8a19(const char*, const char*, int);
@@ -503,7 +504,7 @@ bool S00a44430_Obj::BSGrabIKNote_ParseTextKey(const char* apTextKey)
             FUN_00ecc7b0((char*)gainBuf, ptext, 4);
             S00a44430_Str gainStr;
             gainStr.AssignString((const char*)gainBuf);
-            if (!gainStr.FUN_00a88c00(&m_14))
+            if (!gainStr.NiString_ToFloat(&m_14))
                 bret = false;
             ptext += 4;
             gainStr.ReleaseHandle();

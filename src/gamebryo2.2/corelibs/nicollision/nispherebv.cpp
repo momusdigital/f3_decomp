@@ -43,13 +43,13 @@ struct NiSphere
 struct NiSphereBV : NiBoundingVolume
 {
     NiSphere m_kBoundingSphere;
-    void FUN_00eab880(NiStream&);
+    void NiColorKey_LoadBinary(NiStream&);
 };
 
 // @fnv 0x00eab880
 // pdb: NiColorKey::LoadBinary | NiColorKey.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: stream
-void NiSphereBV::FUN_00eab880(NiStream& kStream)
+void NiSphereBV::NiColorKey_LoadBinary(NiStream& kStream)
 {
     NiBoundingVolume::SaveBinary(kStream);
     ((NiSphere*)((char*)this + 4))->SaveBinary(kStream);
@@ -99,19 +99,19 @@ struct NiBoundingVolume
 };
 struct Q
 {
-    bool FUN_00a92660(Q const&) const;
+    bool NiColorA_OperatorEquals(Q const&) const;
 };
 struct MyBV
 {
     void* _vf;
     Q m_kBoundingSphere;
-    int FUN_00eab820(const NiBoundingVolume& kABV);
+    int NiSphereBV_OperatorEquals(const NiBoundingVolume& kABV);
 };
 // @fnv 0x00eab820
-// Proposed name (inferred, medium confidence): NiSphereBV::operator==
-int MyBV::FUN_00eab820(const NiBoundingVolume& kABV)
+// name: inferred, medium confidence: NiSphereBV::operator==
+int MyBV::NiSphereBV_OperatorEquals(const NiBoundingVolume& kABV)
 {
-    return kABV.f3() == 0 && ((Q const*)((char const*)&kABV + 4))->FUN_00a92660(m_kBoundingSphere);
+    return kABV.f3() == 0 && ((Q const*)((char const*)&kABV + 4))->NiColorA_OperatorEquals(m_kBoundingSphere);
 }
 
 extern int DAT_010f1854;
@@ -151,9 +151,10 @@ struct FUN_00eac170_Ret
     float r;
 };
 // @fnv 0x00eac170
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSphereBV::CreateFromStream | NiSphereBV.obj | fnv360_1110_retail, objrun, low
 // pdb params: kStream
-FUN_00eac170_Ret* FUN_00eac170(NiStream& kStream)
+FUN_00eac170_Ret* NiSphereBV_CreateFromStream(NiStream& kStream)
 {
     void* mem = g_memoryManager.Allocate(20);
     FUN_00eac170_Ret* p;
@@ -404,12 +405,12 @@ struct Stream0
     unsigned short size0a;
     unsigned short unk0c;
     unsigned short grow0e;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, char**);
+    void NiTArray_SetSize_3(unsigned int);
+    void NiTArray_SetAt(unsigned int, char**);
 };
 struct StringPart0
 {
-    char* FUN_00a59af0(const char*);
+    char* NiPoint3_GetViewerString(const char*);
 };
 struct Display0
 {
@@ -432,21 +433,21 @@ void Display0::AppendFormattedText(char* text, Stream0* out)
     FUN_00a305b0(text, bytes, str_010f18a4, original);
     unsigned int size = out->size0a;
     if (size >= out->capacity08)
-        out->FUN_0096ad30(size + out->grow0e);
-    out->FUN_0096ae90(size, &text);
-    text = child04.FUN_00a59af0(str_010f1898);
+        out->NiTArray_SetSize_3(size + out->grow0e);
+    out->NiTArray_SetAt(size, &text);
+    text = child04.NiPoint3_GetViewerString(str_010f1898);
     size = out->size0a;
     if (size >= out->capacity08)
-        out->FUN_0096ad30(size + out->grow0e);
-    out->FUN_0096ae90(size, &text);
+        out->NiTArray_SetSize_3(size + out->grow0e);
+    out->NiTArray_SetAt(size, &text);
     bytes = strlen(original) + 30;
     text = (char*)FUN_00aa1070(bytes);
     int scaled = (int)(rate10 * DAT_01017a40);
     FUN_00a305b0(text, bytes, str_010f1884, (float)scaled / DAT_01017a40);
     size = out->size0a;
     if (size >= out->capacity08)
-        out->FUN_0096ad30(size + out->grow0e);
-    out->FUN_0096ae90(size, &text);
+        out->NiTArray_SetSize_3(size + out->grow0e);
+    out->NiTArray_SetAt(size, &text);
 }
 
 struct Triangle3
@@ -481,7 +482,7 @@ inline bool operator!=(const Point3Lite& a, const NiPoint3& b)
     return !(a == b);
 }
 
-float FUN_00eb1d20(const Segment3&, const Triangle3&, float*, float*, float*);
+float NiSqrDistance_Compute_3(const Segment3&, const Triangle3&, float*, float*, float*);
 float GetSquaredDistanceToTriangle(const Point3Lite&, const Triangle3&, float*, float*);
 
 // Builds a triangle from three points and tests whether the sphere's center swept along kV0-kV1 over fTime comes within the sphere radius of the triangle.
@@ -509,7 +510,7 @@ bool SphereTriangleSweepTest(float fTime, const SphereBVLite& kBV0, const Point3
         seg.m_kLightVector = kDelta * fTime;
 
         float fSegP;
-        fSqrDistance = FUN_00eb1d20(seg, kTriangle, &fSegP, &fTriP0, &fTriP1);
+        fSqrDistance = NiSqrDistance_Compute_3(seg, kTriangle, &fSegP, &fTriP0, &fTriP1);
     }
     else
     {
@@ -1004,9 +1005,9 @@ struct Isect
     float unk68;
     void FUN_00eb5e30(Sphere const&, Pt3 const&, Pt3 const&, Pt3 const&, float, float, float, int);
     void Solve(Pt3 const&, Pt3 const&);
-    float FUN_00eae6f0();
+    float NiIntersector_GetContactTime();
     int FUN_00be0aa0();
-    void FUN_00eae6d0();
+    void NiIntersector_Destructor();
     Pt3 const& FUN_00eae700();
     Pt3 const& FUN_00eae710();
 };
@@ -1084,10 +1085,10 @@ bool __cdecl SphereTriangleCollision(float time, Sphere const& sphere, Pt3 const
     Isect intersection;
     intersection.FUN_00eb5e30(sphere, v0, v1, v2, time, 0.001f, 0.0001f, 32);
     intersection.Solve(sphereVelocity, triangleVelocity);
-    contactTime = intersection.FUN_00eae6f0();
+    contactTime = intersection.NiIntersector_GetContactTime();
     if (intersection.FUN_00be0aa0() != 3 && intersection.FUN_00be0aa0() != 2)
     {
-        intersection.FUN_00eae6d0();
+        intersection.NiIntersector_Destructor();
         return false;
     }
     contactPoint = intersection.FUN_00eae700();
@@ -1096,7 +1097,7 @@ bool __cdecl SphereTriangleCollision(float time, Sphere const& sphere, Pt3 const
         sphereNormal = intersection.FUN_00eae710();
         triangleNormal = -sphereNormal;
     }
-    intersection.FUN_00eae6d0();
+    intersection.NiIntersector_Destructor();
     return true;
 }
 

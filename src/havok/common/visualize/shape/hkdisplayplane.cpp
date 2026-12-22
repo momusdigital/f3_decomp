@@ -89,7 +89,7 @@ __declspec(align(16)) struct VecTemp4
     unsigned int m_30, m_34, m_38, m_3c;
 };
 
-extern "C" void __cdecl FUN_00c908c0(unsigned int a1, VecBuf* v, int cap, int elem);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(unsigned int a1, VecBuf* v, int cap, int elem);
 
 struct S_00de5110_Heap
 {
@@ -111,7 +111,7 @@ struct S_00de5110_Router
 };
 
 S_00de5110_Router& FUN_00c85750() throw();
-void FUN_00c908c0(S_00de5110_Heap& alloc, void* array, int numElements, int sizeElem) throw();
+void InitSetting_iMaxArrowsInQuiver(S_00de5110_Heap& alloc, void* array, int numElements, int sizeElem) throw();
 
 template <typename T> struct S_00de5110_Array
 {
@@ -142,7 +142,7 @@ template <typename T> struct S_00de5110_Array
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(a, this, newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(a, this, newSize, sizeof(T));
         }
     }
     __forceinline void _setSize(S_00de5110_Heap& a, int n) throw()

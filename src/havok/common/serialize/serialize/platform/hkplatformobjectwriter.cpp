@@ -25,11 +25,11 @@ struct OffsetView
     int unk00;
     int unk04;
     char* unk08;
-    char* FUN_00e02a70();
+    char* hkPlatformObjectWriter_getLayout();
 };
 // @fnv 0x00e02a70
 // pdb: hkPlatformObjectWriter::getLayout | hkPlatformObjectWriter.obj | fnv360_0822_debug, objrun, medium
-char* OffsetView::FUN_00e02a70()
+char* OffsetView::hkPlatformObjectWriter_getLayout()
 {
     return unk08 + 12;
 }
@@ -59,8 +59,8 @@ struct FUN_00e02bb0_cls
     void* m_p08;
     void* m_p0c;
 
-    char* FUN_00e02a70();
-    FUN_00e02bb0_cls* FUN_00e02bb0(int a1);
+    char* hkPlatformObjectWriter_getLayout();
+    FUN_00e02bb0_cls* hkPlatformObjectWriter_Constructor(int a1);
 };
 
 // Sets the vtable and flag, allocates and initialises a blob from a key and a1, and conditionally allocates a small object whose Make result is stored in m_p0c.
@@ -76,7 +76,7 @@ struct ThreadAllocator
     Cache* freeHead;
     int freeCount;
     void* FUN_008f6d30(int bytes, int category) throw();
-    Cache* FUN_008f6800(int sizeClass, int category) throw();
+    Cache* hkThreadMemory_onRowEmpty(int sizeClass, int category) throw();
     Cache* AllocateCache() throw()
     {
         Cache* node = freeHead;
@@ -85,7 +85,7 @@ struct ThreadAllocator
             freeHead = *reinterpret_cast<Cache**>(node);
             return node;
         }
-        return FUN_008f6800(4, 5);
+        return hkThreadMemory_onRowEmpty(4, 5);
     }
 };
 extern ThreadAllocator* (__stdcall *DAT_00d9b080)(unsigned long);
@@ -110,7 +110,7 @@ struct Buffer
     unsigned short allocationSize;
     unsigned short unk06;
     int unk08, unk0c, unk10, unk14;
-    Buffer* FUN_009b3190(Layout*, int stream, WriteMode mode) throw();
+    Buffer* hkObjectCopier_Constructor(Layout*, int stream, WriteMode mode) throw();
 };
 struct PointerMap
 {
@@ -137,7 +137,7 @@ struct Cache
 
 // pdb: hkPlatformObjectWriter::hkPlatformObjectWriter | hkPlatformObjectWriter.obj | fnv360_0822_retail, call_seq, high
 // pdb params: layout
-FUN_00e02bb0_cls* FUN_00e02bb0_cls::FUN_00e02bb0(int stream)
+FUN_00e02bb0_cls* FUN_00e02bb0_cls::hkPlatformObjectWriter_Constructor(int stream)
 {
     using namespace NativePlatformWriter;
     ThreadAllocator* (__stdcall *lookupAllocator)(unsigned long) = DAT_00d9b080;
@@ -148,9 +148,9 @@ FUN_00e02bb0_cls* FUN_00e02bb0_cls::FUN_00e02bb0(int stream)
     storage->allocationSize = sizeof(Buffer);
     Layout targetLayout;
     targetLayout.FUN_009b2540(&DAT_01061524);
-    m_p08 = storage->FUN_009b3190(&targetLayout, stream, WriteMode(2));
+    m_p08 = storage->hkObjectCopier_Constructor(&targetLayout, stream, WriteMode(2));
 
-    const unsigned char* layout = (const unsigned char*)FUN_00e02a70();
+    const unsigned char* layout = (const unsigned char*)hkPlatformObjectWriter_getLayout();
     const unsigned char* native = reinterpret_cast<const unsigned char*>(&DAT_01061524);
     // a cache is needed only when the stream's byte layout differs from the native one
     m_p0c = (layout[0] != native[0] || layout[1] != native[1] || layout[2] != native[2] || layout[3] != native[3])
@@ -253,31 +253,31 @@ extern int DAT_0116a994;
 
 struct FUN_00922820_cls
 {
-    int FUN_00922820(const char* pcName, hkObjectE02** ppkOut);
+    int hkMapBase_get(const char* pcName, hkObjectE02** ppkOut);
 };
 
 struct FUN_009b2a50_cls
 {
-    void FUN_009b2a50(hkObjectE02* pkObject, void* pvOwner);
+    void hkStructureLayout_computeMemberOffsetsInplace_2(hkObjectE02* pkObject, void* pvOwner);
 };
 
-void __cdecl FUN_00901f10(void* pArray, int iElemSize);
+void __cdecl hkArrayUtil__reserveMore(void* pArray, int iElemSize);
 
 // pdb: hkPlatformObjectWriter::Cache::get | hkPlatformObjectWriter.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: klass, layout
 hkObjectE02* hkLoaderE02::GetOrCreateObject(const char* pcName, hkTrackerE02* pkTracker)
 {
     hkObjectE02* pkObject;
-    if (reinterpret_cast<FUN_00922820_cls*>(this)->FUN_00922820(pcName, &pkObject) == HK_SUCCESS_E02)
+    if (reinterpret_cast<FUN_00922820_cls*>(this)->hkMapBase_get(pcName, &pkObject) == HK_SUCCESS_E02)
         return pkObject;
 
     hkObjectE02* pkNew = CreateObjectE02(pcName, reinterpret_cast<hkRegistryE02*>(&DAT_0116a994), this, 0, 0, hkFlagsE02(0));
     hkArrayE02<hkObjectE02*>* pkArray = &m_kThirdFollowingStreamField;
     if (pkArray->m_iElementCount == pkArray->getCapacity())
-        FUN_00901f10(pkArray, 4);
+        hkArrayUtil__reserveMore(pkArray, 4);
     pkArray->m_data[pkArray->m_iElementCount] = pkNew;
     pkArray->m_iElementCount++;
-    reinterpret_cast<FUN_009b2a50_cls*>(pkTracker)->FUN_009b2a50(pkNew, &m_kOwner);
+    reinterpret_cast<FUN_009b2a50_cls*>(pkTracker)->hkStructureLayout_computeMemberOffsetsInplace_2(pkNew, &m_kOwner);
     return pkNew;
 }
 
@@ -372,11 +372,11 @@ struct Obj004e0ca0_Target {
 };
 struct Sub28 {
     int unk00;
-    Obj004e0ca0_Target* FUN_00410f00();
-    void FUN_00410e20(void*);
+    Obj004e0ca0_Target* ExtraDataList_GetbhkWorld();
+    void ExtraDataList_SetbhkWorld(void*);
 };
 struct GlobalMgr {
-    void FUN_0056ada0(void*);
+    void FOIslandActivationListener_RemoveFromWorld(void*);
 };
 extern GlobalMgr* DAT_01071528;
 struct Owner004e0ca0 {
@@ -391,18 +391,18 @@ struct Owner004e0ca0 {
     int unka4;
     int unka8, unkac, unkb0, unkb4, unkb8, unkbc, unkc0, unkc4, unkc8, unkcc;
     unsigned char unkd0, unkd1, unkd2, unkd3;
-    void FUN_004e0b30();
+    void TESObjectCELL_FreeLoadedData();
     void FUN_004e0ca0();
 };
 // pdb: TESObjectCELL::Clear3D | TESObjectCELL.obj | fnv360_0822_retail, call_gap, low
 void Owner004e0ca0::FUN_004e0ca0() {
-    Obj004e0ca0_Target* target = unk28.FUN_00410f00();
+    Obj004e0ca0_Target* target = unk28.ExtraDataList_GetbhkWorld();
     if (target && DAT_01071528) {
-        DAT_01071528->FUN_0056ada0(target->v98());
+        DAT_01071528->FOIslandActivationListener_RemoveFromWorld(target->v98());
     }
     unk26 = 1;
-    FUN_004e0b30();
-    unk28.FUN_00410e20(0);
+    TESObjectCELL_FreeLoadedData();
+    unk28.ExtraDataList_SetbhkWorld(0);
     unka4 = 0;
     unka0 = 0;
     unk26 = 0;
@@ -458,17 +458,17 @@ FUN_00e02e40::FUN_00e02e40()
 
 struct E02A80LayoutView : OffsetView
 {
-    char* FUN_00e02a70();
+    char* hkPlatformObjectWriter_getLayout();
 };
 
-__declspec(noinline) char* E02A80LayoutView::FUN_00e02a70()
+__declspec(noinline) char* E02A80LayoutView::hkPlatformObjectWriter_getLayout()
 {
     return unk08 + 12;
 }
 
 extern const char str_010d66fc[];
 
-int __cdecl FUN_00cb0fa0(const char* name, const char* s);
+int __cdecl hkString_strCmp(const char* name, const char* s);
 
 struct E02A80Helper
 {
@@ -554,7 +554,7 @@ int E02A80_cls::hkPlatformObjectWriter_writeObject(E02A80Arg* apArg, int aiValue
     E02A80Helper* pHelper = m_cache;
     if (pHelper != 0)
     {
-        pResolvedHelper = pHelper->Resolve(apHelper, reinterpret_cast<E02A80LayoutView*>(this)->FUN_00e02a70());
+        pResolvedHelper = pHelper->Resolve(apHelper, reinterpret_cast<E02A80LayoutView*>(this)->hkPlatformObjectWriter_getLayout());
     }
     else
     {
@@ -563,9 +563,9 @@ int E02A80_cls::hkPlatformObjectWriter_writeObject(E02A80Arg* apArg, int aiValue
     E02A80Local a;
     void* b;
     E02A80Arg* e;
-    if (m_cache != 0 && FUN_00cb0fa0(pResolvedHelper->Name(), str_010d66fc) == 0)
+    if (m_cache != 0 && hkString_strCmp(pResolvedHelper->Name(), str_010d66fc) == 0)
     {
-        b = m_cache->Resolve(reinterpret_cast<void*>(aiValue), reinterpret_cast<E02A80LayoutView*>(this)->FUN_00e02a70());
+        b = m_cache->Resolve(reinterpret_cast<void*>(aiValue), reinterpret_cast<E02A80LayoutView*>(this)->hkPlatformObjectWriter_getLayout());
         e = apArg;
         a.Seek(e->tell(), 0);
         E02A80Box box;

@@ -386,7 +386,7 @@ struct Vec3f
 extern float DAT_011a946c;
 extern float DAT_011a9478;
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 class SpawnedObject
 {
@@ -411,18 +411,18 @@ class SpawnedObject
     Vec3f m_v44;
 
     SpawnedObject* Init(float a, int b, int c, int d, int e, float f, float g, Vec3f first, Vec3f second);
-    void FUN_00c32510(SpawnedObject* obj, void* param);
+    void NiPSysCollider_CopyMembers(SpawnedObject* obj, void* param);
     SpawnedObject* CreateAndCopy(void* param);
 };
 
-// Allocates a 0x100-byte SpawnedObject, initialises it, passes it to FUN_00c32510, then copies m_f30..m_v44 from this into it and returns it.
+// Allocates a 0x100-byte SpawnedObject, initialises it, passes it to NiPSysCollider_CopyMembers, then copies m_f30..m_v44 from this into it and returns it.
 // @fnv 0x00c29a30
 // pdb: NiPSysPlanarCollider::CreateClone | NiPSysPlanarCollider.obj | fnv360_0822_retail, objrun, high
 // pdb params: kCloning
 SpawnedObject* SpawnedObject::CreateAndCopy(void* param)
 {
     SpawnedObject* obj;
-    void* mem = FUN_00aa13e0(0x100);
+    void* mem = NiMemObject_OperatorNew(0x100);
     if (mem != 0)
     {
         obj = reinterpret_cast<SpawnedObject*>(mem)->Init(1.0f, 0, 0, 0, 0, 1.0f, 1.0f,
@@ -433,7 +433,7 @@ SpawnedObject* SpawnedObject::CreateAndCopy(void* param)
     {
         obj = 0;
     }
-    FUN_00c32510(obj, param);
+    NiPSysCollider_CopyMembers(obj, param);
     obj->m_f30 = m_f30;
     obj->m_f34 = m_f34;
     obj->m_u38 = m_u38;
@@ -452,19 +452,19 @@ extern Vector3f _DAT_011a946c;
 extern Vector3f _DAT_011a9478;
 struct CollisionHelper
 {
-    int __thiscall FUN_00c29900(float, unsigned int, unsigned int, unsigned int, unsigned int, float, float, Vector3f,
+    int __thiscall NiPSysPlanarCollider_Constructor(float, unsigned int, unsigned int, unsigned int, unsigned int, float, float, Vector3f,
                                 Vector3f);
 };
-extern CollisionHelper* __cdecl FUN_00aa13e0(unsigned int);
+extern CollisionHelper* __cdecl NiMemObject_OperatorNew(unsigned int);
 
 // @fnv 0x00c29af0
 // pdb: NiPSysPlanarCollider::CreateObject | NiPSysPlanarCollider.obj | fnv360_0822_retail, objrun + bridge(hash|objrun) + skyrim(caller_sim), high
 int __cdecl NiPSysPlanarCollider_CreateObject()
 {
-    CollisionHelper* helper = FUN_00aa13e0(0x100);
+    CollisionHelper* helper = NiMemObject_OperatorNew(0x100);
     if (helper)
     {
-        return helper->FUN_00c29900(1.0f, 0, 0, 0, 0, 1.0f, 1.0f, _DAT_011a946c, _DAT_011a9478);
+        return helper->NiPSysPlanarCollider_Constructor(1.0f, 0, 0, 0, 0, 1.0f, 1.0f, _DAT_011a946c, _DAT_011a9478);
     }
     return 0;
 }
@@ -499,9 +499,9 @@ struct GlobalObjectO2_00a7b610
 };
 extern GlobalObjectO2_00a7b610 g_012026c8;
 
-char* FUN_00a7d330(const char* pcText);
+char* NiGetViewerString_2(const char* pcText);
 char* FUN_00a7d5e0(const char* pcPrefix, const char* pcValue);
-char* FUN_00a7d550(const char* pcPrefix, float fValue);
+char* NiGetViewerString_8(const char* pcPrefix, float fValue);
 
 struct NiViewerStringsArray
 {
@@ -546,21 +546,21 @@ struct NiPSysColliderView : public NiPSysCollider
 
 struct NiPSysPlanarColliderView : public NiPSysPlanarCollider
 {
-    void FUN_00c29b70(NiViewerStringsArray* pkStrings);
+    void NiPSysPlanarCollider_GetViewerStrings(NiViewerStringsArray* pkStrings);
 };
 
 // Appends the base collider strings plus collider object name, width, height and X/Y axis strings to pkStrings.
 // @f3 0x00ac9fe0
 // pdb: NiPSysPlanarCollider::GetViewerStrings | NiPSysPlanarCollider.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void NiPSysPlanarColliderView::FUN_00c29b70(NiViewerStringsArray* pkStrings)
+void NiPSysPlanarColliderView::NiPSysPlanarCollider_GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     static_cast<NiPSysColliderView*>(static_cast<NiPSysCollider*>(this))->GetViewerStrings(pkStrings);
-    pkStrings->Add(FUN_00a7d330(g_012026c8.m_pcName));
+    pkStrings->Add(NiGetViewerString_2(g_012026c8.m_pcName));
     NiAVObjectView* pkObj = reinterpret_cast<NiAVObjectView*>(m_pkColliderObject);
     pkStrings->Add(FUN_00a7d5e0("Collider Object", pkObj ? pkObj->m_kName : "None"));
-    pkStrings->Add(FUN_00a7d550("Width", m_fOriginX));
-    pkStrings->Add(FUN_00a7d550("Height", m_fOriginZ));
+    pkStrings->Add(NiGetViewerString_8("Width", m_fOriginX));
+    pkStrings->Add(NiGetViewerString_8("Height", m_fOriginZ));
     pkStrings->Add(static_cast<NiPoint3View&>(m_kFirstVector).FormatToBuffer("X-Axis"));
     pkStrings->Add(static_cast<NiPoint3View&>(m_kSecondPlaneVector).FormatToBuffer("Y-Axis"));
 }
@@ -626,18 +626,18 @@ bool Coll::NiPSysPlanarCollider_IsEqual(Coll* p)
 
 struct FUN_00c32680_Obj
 {
-    bool FUN_00c32680(void* a1);
+    bool NiInterpolator_CopyMembers(void* a1);
 };
 struct FUN_00c28d00_cls
 {
-    bool FUN_00c28d00(void* a1);
+    bool NiKeyBasedInterpolator_CopyMembers(void* a1);
 };
 // @fnv 0x00c28d00
 // pdb: NiKeyBasedInterpolator::CopyMembers | NiKeyBasedInterpolator.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: pkDest, kCloning
-bool FUN_00c28d00_cls::FUN_00c28d00(void* a1)
+bool FUN_00c28d00_cls::NiKeyBasedInterpolator_CopyMembers(void* a1)
 {
-    return reinterpret_cast<FUN_00c32680_Obj*>(this)->FUN_00c32680(a1);
+    return reinterpret_cast<FUN_00c32680_Obj*>(this)->NiInterpolator_CopyMembers(a1);
 }
 
 struct PlaneVector : NiPoint3
@@ -738,7 +738,7 @@ struct DummyTransform
 // @fnv 0x00c29900
 // pdb: NiPSysPlanarCollider::NiPSysPlanarCollider | NiPSysPlanarCollider.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: fBounce, bSpawnOnCollide, bDieOnCollide, pkSpawnModifier, pkColliderObj, fWidth, fHeight, kXAxis, kYAxis
-void* __fastcall FUN_00c29900(void* this_ptr, int, float fBounce, int bSpawnOnCollide, int bDieOnCollide,
+void* __fastcall NiPSysPlanarCollider_Constructor(void* this_ptr, int, float fBounce, int bSpawnOnCollide, int bDieOnCollide,
                               void* pkSpawnModifier, void* pkColliderObj, float m_fGlyphWidthInPixels, float m_fGlyphExtent, NiPoint3 kXAxis,
                               NiPoint3 kYAxis)
 {

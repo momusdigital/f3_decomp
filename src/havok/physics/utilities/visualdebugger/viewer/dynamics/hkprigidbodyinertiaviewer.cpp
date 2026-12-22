@@ -23,7 +23,7 @@ struct Arg {
     SubObject** m_34;
     int m_38;
 
-    void FUN_00c93820(void* p);
+    void hkpWorld_addEntityListener(void* p);
     void FUN_00c93920(void* p);
 };
 
@@ -44,7 +44,7 @@ struct FUN_00d67020_class {
 // pdb: hkpRigidBodyInertiaViewer::addWorld | hkpRigidBodyInertiaViewer.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: world
 void FUN_00d67020_class::VisitSubObjects(Arg* arg) {
-    arg->FUN_00c93820(this ? &field28 : 0);
+    arg->hkpWorld_addEntityListener(this ? &field28 : 0);
     arg->FUN_00c93920(this ? &field2c : 0);
 
     for (int i = 0; i < arg->m_2c; ++i) {
@@ -105,7 +105,7 @@ struct Prefix32 {
     int unk10; int unk14; int unk18; int unk1C;
 };
 struct SecondaryBase {
-    void FUN_00d67160();
+    void hkpRigidBodyCentreOfMassViewer_worldRemovedCallback();
 };
 struct CompleteObject : Prefix32, SecondaryBase {
     void VisitSubObjects();
@@ -114,7 +114,7 @@ struct CompleteObject : Prefix32, SecondaryBase {
 // @fnv 0x00d67160
 // pdb: hkpRigidBodyCentreOfMassViewer::worldRemovedCallback | hkpRigidBodyCentreOfMassViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void SecondaryBase::FUN_00d67160() {
+void SecondaryBase::hkpRigidBodyCentreOfMassViewer_worldRemovedCallback() {
     CompleteObject* pCompleteObject = reinterpret_cast<CompleteObject*>(reinterpret_cast<char*>(this) - sizeof(Prefix32));
     pCompleteObject->VisitSubObjects();
 }
@@ -199,7 +199,7 @@ struct FUN_00d66f30_params {
     int unk48;
     int unk4c;
 
-    void FUN_00c917a0(void* apTarget);
+    void hkpWorld_removeEntityListener(void* apTarget);
     void ClearValue(void* apTarget);
 };
 
@@ -225,7 +225,7 @@ struct FUN_00d66f30_cls {
 // pdb params: world
 void FUN_00d66f30_cls::FUN_00d66f30(FUN_00d66f30_params* apParams)
 {
-    apParams->FUN_00c917a0(this != 0 ? &m_kInner : 0);
+    apParams->hkpWorld_removeEntityListener(this != 0 ? &m_kInner : 0);
     apParams->ClearValue(this != 0 ? &m_iN : 0);
 
     for (int i = 0; i < apParams->m_iItemCount; i++) {
@@ -255,13 +255,13 @@ struct Outer {
 };
 
 struct TargetClass {
-    void __thiscall FUN_00d67150(void* arg);
+    void __thiscall hkpPhantomDisplayViewer_worldAddedCallback(void* arg);
 };
 
 // @fnv 0x00d67150
 // pdb: hkpPhantomDisplayViewer::worldAddedCallback | hkpPhantomDisplayViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void TargetClass::FUN_00d67150(void* arg) {
+void TargetClass::hkpPhantomDisplayViewer_worldAddedCallback(void* arg) {
     ((Outer*)((char*)this - 0x20))->FUN_00d66f30(arg);
 }
 
@@ -541,7 +541,7 @@ struct __declspec(align(16)) Vec {
     __forceinline Vec(float a, float b, float c, float d) { set(_mm_setr_ps(a,b,c,d)); }
     __forceinline Vec(const Vec& other) { set(other.get()); }
     __forceinline Vec& operator=(const Vec& other) { set(other.get()); return *this; }
-    void FUN_00c7f700(const struct Transform* transform, const Vec* value);
+    void hkVector4_setRotatedDir_2(const struct Transform* transform, const Vec* value);
 };
 struct Transform {
     Vec x,y,z,translation;
@@ -667,7 +667,7 @@ struct Shape {
     void FUN_00de1fc0();
     void FUN_00de2010(const Vec* dimensions, const Transform* transform);
 };
-void __cdecl FUN_00c908c0(void* allocator, void* array, int capacity, int elementSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* allocator, void* array, int capacity, int elementSize);
 struct FreeAllocator {
     virtual void v00();
     virtual void v04();
@@ -687,7 +687,7 @@ template<class T> struct LocalArray {
         if (capacity < n) {
             int twice = capacity * 2;
             int next = n < twice ? twice : n;
-            FUN_00c908c0(&allocator, this, next, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&allocator, this, next, sizeof(T));
         }
     }
 };
@@ -731,7 +731,7 @@ struct ViewerPart {
     int bodyCount;
     int bodyCapacity;
     ShapeArray shapes;
-    void FUN_00d67340(float unused);
+    void hkpRigidBodyInertiaViewer_postSimulationCallback(float unused);
 };
 struct ViewerPrefix {
     virtual void v00();
@@ -742,7 +742,7 @@ struct Viewer : ViewerPrefix, ViewerPart {};
 // @f3 0x009f4270
 #include <new>
 extern unsigned long DAT_010f3170;
-void FUN_00901e90(void*, int, int);
+void hkArrayUtil__reserve(void*, int, int);
 extern char DAT_00e32798[], DAT_00e80f40[];
 extern char DAT_00e80f58[], DAT_00e80f4c[];
 extern int DAT_01169818;
@@ -779,7 +779,7 @@ struct RigidMotion : MotionHeader {
     int unk88;
     int unk8c;
     Vec centerOfMass;
-    float FUN_008f8410();
+    float hkpMotion_getMass_2();
 };
 struct BoxVec4 {float x,y,z,w;};
 struct BoxTransform {BoxVec4 x,y,z,translation;};
@@ -793,7 +793,7 @@ struct DisplayShape {
     int type;
     int unk54, unk58, unk5c;
     BoxVec4 halfExtents;
-    void FUN_00a67db0();
+    void hkDisplayBox_Constructor_2();
     void FUN_00a67de0(const Vec* dimensions, const Transform* transform);
 };
 struct RigidBody {
@@ -852,7 +852,7 @@ struct RigidBody {
     RigidMotion motion;
     __forceinline RigidMotion* getRigidMotion() { return &motion; }
     __forceinline const RigidMotion* getRigidMotionC() const { return &motion; }
-    __forceinline float GetMassValue() { return getRigidMotion()->FUN_008f8410(); }
+    __forceinline float GetMassValue() { return getRigidMotion()->hkpMotion_getMass_2(); }
     __forceinline void GetInverseScaleMatrix(Inertia& m) { getRigidMotion()->getInertia(&m); }
     __forceinline const Transform& getTransform() const { return motion.transform; }
     __forceinline const Vec& getCenterOfMassLocal() const { return motion.centerOfMass; }
@@ -889,7 +889,7 @@ struct ScalarTransform {
         x=a;y=b;z=c;translation=d;
     }
 };
-struct ViewerAllocator { void FUN_008f6d90(void*, int, int); };
+struct ViewerAllocator { void hkThreadMemory_deallocateChunk(void*, int, int); };
 struct BoxArray {
     DisplayShape* data; int count; int capacityAndFlags;
     int getCapacity() const {return capacityAndFlags&0x3fffffff;}
@@ -919,7 +919,7 @@ inline void destroyShapes(DisplayShape* begin, int count) {
 __forceinline void releaseViewerStorage(BoxArray& a) {
     if ((a.capacityAndFlags & 0x80000000)==0) {
         ViewerAllocator* heap=static_cast<ViewerAllocator*>(TlsGetValue(DAT_010f3170));
-        heap->FUN_008f6d90(a.data,(a.capacityAndFlags&0x3fffffff)*sizeof(DisplayShape),0x17);
+        heap->hkThreadMemory_deallocateChunk(a.data,(a.capacityAndFlags&0x3fffffff)*sizeof(DisplayShape),0x17);
     }
 }
 __forceinline void resizeViewerShapes(BoxArray& a, int n) {
@@ -933,7 +933,7 @@ __forceinline void resizeViewerShapes(BoxArray& a, int n) {
             old.data=0;old.count=0;old.capacityAndFlags=0x80000000;
             old.FUN_00a82280(&a);
             capacity=a.getCapacity();
-            if(capacity<next) FUN_00901e90(&a,next<capacity*2?capacity*2:next,sizeof(DisplayShape));
+            if(capacity<next) hkArrayUtil__reserve(&a,next<capacity*2?capacity*2:next,sizeof(DisplayShape));
             DisplayShape* destination=a.data;
             for(int k=0;k<oldCount;++k) {
                 hkDisplayBox* p=reinterpret_cast<hkDisplayBox*>(destination+k);
@@ -944,7 +944,7 @@ __forceinline void resizeViewerShapes(BoxArray& a, int n) {
             releaseViewerStorage(old);
         }
         DisplayShape* destination=a.data;
-        for(int k=oldCount;k<n;++k) { DisplayShape* p=destination+k; if(p) p->FUN_00a67db0(); }
+        for(int k=oldCount;k<n;++k) { DisplayShape* p=destination+k; if(p) p->hkDisplayBox_Constructor_2(); }
     }
     a.count=n;
 }
@@ -953,14 +953,14 @@ __forceinline void reservePointers(LocalArray<DisplayShape*>& array, int request
     if(capacity<request) {
         int twice=capacity*2;
         int next=request<twice?twice:request;
-        FUN_00901e90(&array,next,sizeof(DisplayShape*));
+        hkArrayUtil__reserve(&array,next,sizeof(DisplayShape*));
     }
 }
 }
 
 // pdb: hkpRigidBodyInertiaViewer::postSimulationCallback | hkpRigidBodyInertiaViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void ViewerPart::FUN_00d67340(float unused) {
+void ViewerPart::hkpRigidBodyInertiaViewer_postSimulationCallback(float unused) {
     recordEvent(DAT_00e80f58);
     recordEvent(DAT_00e80f4c);
     n9f4270::resizeViewerShapes(reinterpret_cast<n9f4270::BoxArray&>(shapes),bodyCount);
@@ -1008,6 +1008,6 @@ void ViewerPart::FUN_00d67340(float unused) {
     if ((pointers.capacityAndFlags & 0x80000000)==0) {
         int capacity=pointers.capacityAndFlags&0x3fffffff;
         n9f4270::ViewerAllocator* heap=static_cast<n9f4270::ViewerAllocator*>(TlsGetValue(DAT_010f3170));
-        heap->FUN_008f6d90(pointers.data,capacity*sizeof(n9f4270::DisplayShape*),0x17);
+        heap->hkThreadMemory_deallocateChunk(pointers.data,capacity*sizeof(n9f4270::DisplayShape*),0x17);
     }
 }

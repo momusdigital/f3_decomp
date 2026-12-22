@@ -8,8 +8,8 @@ class NiGlobalStringTable
   public:
     void AddString();
     static char* AddString(const char*);
-    char* FUN_00a5b300(const char*, unsigned);
-    void FUN_00a5b5a0(char**, unsigned);
+    char* NiGlobalStringTable_FindString(const char*, unsigned);
+    void NiGlobalStringTable_InsertString(char**, unsigned);
     unsigned char padding[0x68];
     unsigned m_uiLockCount;
 };

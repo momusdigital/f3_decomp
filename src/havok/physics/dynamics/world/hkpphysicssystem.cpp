@@ -5,7 +5,7 @@
 
 // @fnv 0x00cb0020
 // pdb: hkpConstraintData::isBuildJacobianCallbackRequired | bhkMalleableConstraint.obj | fnv360_0822_retail, vtable, high
-void __stdcall FUN_00cb0020(unsigned char* output)
+void __stdcall hkpConstraintData_isBuildJacobianCallbackRequired(unsigned char* output)
 {
     *output = 0;
 }
@@ -108,6 +108,7 @@ class FUN_00d065e0 : public hkRefObjD065
 
 // Initializes the object's name, m_3c to 0 and m_40 to true, leaving the four arrays default-constructed.
 // @f3 0x009b02d0
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned long DAT_010f3170;
 namespace f3m_009b02d0 {
 extern void* (__stdcall* DAT_00d9b080)(unsigned long index);
@@ -137,7 +138,7 @@ class Object9b : public hkRefObjD065 {
 
 // pdb: hkTypeInfoRegistry::hkTypeInfoRegistry | hkBuiltinTypeRegistry.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: finishFlag
-Object9b* __cdecl FUN_009b02d0() {
+Object9b* __cdecl hkTypeInfoRegistry_Constructor() {
     Flag9b flag(false);
     return new Object9b(flag);
 }
@@ -546,7 +547,7 @@ hkMemoryRouterD& __cdecl FUN_00c85750() throw();
 
 struct hkArrayUtilD
 {
-    static void __cdecl FUN_00c908c0(hkMemoryAllocatorD& kAlloc, void* apvArray, int iNumElements,
+    static void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocatorD& kAlloc, void* apvArray, int iNumElements,
                                      int iSizeElement) throw();
 };
 
@@ -589,7 +590,7 @@ template <typename T> class hkArrayBaseD
         {
             int iCapCur = 2 * iCap;
             int iNewSize = (n < iCapCur) ? iCapCur : n;
-            hkArrayUtilD::FUN_00c908c0(kAlloc, this, iNewSize, sizeof(T));
+            hkArrayUtilD::InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewSize, sizeof(T));
         }
     }
     void _setSize(hkMemoryAllocatorD& kAlloc, int n) throw()

@@ -26,11 +26,11 @@ struct FUN_009cc220 : FUN_009ca6c0_shell
 
 struct FUN_008b3ab0_shell
 {
-    void FUN_008b3ab0();
+    void Actor_StopMoving();
 };
 struct FUN_00894cc0_shell
 {
-    bool FUN_00894cc0(bool);
+    bool Actor_SetBlock(bool);
 };
 struct CombatProcedure
 {
@@ -48,8 +48,8 @@ void FUN_009cc4d0_shell::RunCombatProcedure()
 {
     Actor* pattacker = FUN_00996de0();
     RunProcedure();
-    ((FUN_008b3ab0_shell*)pattacker)->FUN_008b3ab0();
-    ((FUN_00894cc0_shell*)pattacker)->FUN_00894cc0(false);
+    ((FUN_008b3ab0_shell*)pattacker)->Actor_StopMoving();
+    ((FUN_00894cc0_shell*)pattacker)->Actor_SetBlock(false);
 }
 
 
@@ -93,7 +93,7 @@ struct FUN_009cdde0_shell
 namespace fnv_009cfc60 {
 struct FUN_008b3ab0_shell
 {
-    void FUN_008b3ab0();
+    void Actor_StopMoving();
 };
 }  // namespace fnv_009cfc60
 
@@ -1937,7 +1937,7 @@ struct ZActor
     bool FUN_008b3840(B006815c0*);
     bool FUN_008b3bb0();
     bool FUN_00894d60();
-    void FUN_00894cc0(bool);
+    void Actor_SetBlock(bool);
 };
 void __cdecl FUN_009a68b0(ZPoint*, ZActor*, ZActor*, const ZPoint&, float);
 float __cdecl FUN_009a6770(ZActor*, ZActor*);

@@ -145,7 +145,7 @@ S9ed140_Bool S9ed140_TransformShape::hkpConvexTransformShape_castRayImpl(const S
 }   // namespace f3m_009ed140
 
 // @f3 0x009ec920
-// Proposed name (inferred, medium confidence): hkpGeometryUtility::calcObb
+// name: inferred, medium confidence: hkpGeometryUtility::calcObb
 extern unsigned long DAT_010f3170;
 namespace f3m_009ec920 {
 
@@ -238,7 +238,7 @@ struct hkThreadMemory
 
     void* allocateChunk(int nbytes, int cl) throw();
     void deallocateChunk(void* p, int nbytes, int cl) throw();
-    void FUN_008f6d90(void* p, int nbytes, int cl) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int cl) throw();
     void* allocate(int nbytes, int cl) throw();
     void deallocate(void* p) throw();
 
@@ -283,7 +283,7 @@ template <class T> struct hkArray
     __forceinline void releaseMemory()
     {
         if ((m_capacityAndFlags & 0x80000000) == 0)
-            hkThreadMemory::getInstance().FUN_008f6d90(m_data, getCapacity() * sizeof(T), 0x17);
+            hkThreadMemory::getInstance().hkThreadMemory_deallocateChunk(m_data, getCapacity() * sizeof(T), 0x17);
     }
     __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
     __forceinline int getSize() const { return m_size; }
@@ -344,7 +344,7 @@ struct hkGeometry
 };
 
 void __cdecl FUN_009ec800(const void* shape, hkGeometry* geometryOut, int flags) throw();
-bool __cdecl FUN_009eb8c0(const hkGeometry* geometry, hkVector4* halfExtents, hkTransform* transform, float tolerance) throw();
+bool __cdecl getIsBoxGeometry(const hkGeometry* geometry, hkVector4* halfExtents, hkTransform* transform, float tolerance) throw();
 void __cdecl FUN_009e91d0(char* ok, const hkRotation* m, hkVector4* e0, hkVector4* e1, hkVector4* e2) throw();
 float __cdecl FUN_009ea230(const float* data, int count, int stride, int steps) throw();
 float __cdecl FUN_00954b60() throw();
@@ -711,7 +711,7 @@ static void FUN_009e93b0(const float* verts, int count, int stride, Vec& extents
 }
 
 // 0x009e97e0: volume of the box spanned by the first two axes (third from their cross product).
-static float FUN_009e97e0(const float* verts, int count, int stride, const Vec* axes)
+static float getVolumeFromAxes(const float* verts, int count, int stride, const Vec* axes)
 {
     Vec tmp[3];
     tmp[0] = axes[0];
@@ -749,10 +749,10 @@ static float FUN_009e9ee0(const float* apVertices, int numVertices, int aiStride
     float fb = 0;
     float fc = 0;
     float a = 0;
-    float fa = FUN_009e97e0(apVertices, numVertices, aiStride, (const Vec*)axes);
+    float fa = getVolumeFromAxes(apVertices, numVertices, aiStride, (const Vec*)axes);
     Vec tempAxes[3];
     FUN_009e9c60((const Vec*)axes, (Vec*)direction, afStep, tempAxes);
-    float fTempVol = FUN_009e97e0(apVertices, numVertices, aiStride, tempAxes);
+    float fTempVol = getVolumeFromAxes(apVertices, numVertices, aiStride, tempAxes);
     float b, c;
     if (fTempVol < fa)
     {
@@ -763,7 +763,7 @@ static float FUN_009e9ee0(const float* apVertices, int numVertices, int aiStride
         {
             c *= double(1.2f);
             FUN_009e9c60((const Vec*)axes, (Vec*)direction, c, tempAxes);
-            fc = FUN_009e97e0(apVertices, numVertices, aiStride, tempAxes);
+            fc = getVolumeFromAxes(apVertices, numVertices, aiStride, tempAxes);
             if (fb < fc)
                 break;
             else
@@ -784,7 +784,7 @@ static float FUN_009e9ee0(const float* apVertices, int numVertices, int aiStride
         {
             b = (a + b) * 0.5;
             FUN_009e9c60((const Vec*)axes, (Vec*)direction, b, tempAxes);
-            fb = FUN_009e97e0(apVertices, numVertices, aiStride, tempAxes);
+            fb = getVolumeFromAxes(apVertices, numVertices, aiStride, tempAxes);
             if (fb < fa && fb < fc)
                 break;
             if (i == maxIter - 1)
@@ -803,7 +803,7 @@ static float FUN_009e9ee0(const float* apVertices, int numVertices, int aiStride
         {
             x = b - goldenRatio * lenLeft;
             FUN_009e9c60((const Vec*)axes, (Vec*)direction, x, tempAxes);
-            fx = FUN_009e97e0(apVertices, numVertices, aiStride, tempAxes);
+            fx = getVolumeFromAxes(apVertices, numVertices, aiStride, tempAxes);
             if (fx < fb)
             {
                 c = b;
@@ -821,7 +821,7 @@ static float FUN_009e9ee0(const float* apVertices, int numVertices, int aiStride
         {
             x = b + goldenRatio * lenRight;
             FUN_009e9c60((const Vec*)axes, (Vec*)direction, x, tempAxes);
-            fx = FUN_009e97e0(apVertices, numVertices, aiStride, tempAxes);
+            fx = getVolumeFromAxes(apVertices, numVertices, aiStride, tempAxes);
             if (fx < fb)
             {
                 a = b;
@@ -841,20 +841,20 @@ static float FUN_009e9ee0(const float* apVertices, int numVertices, int aiStride
 
 // 0x009e9a70: numerical gradient of the box volume with respect to the first two axes,
 // negated, and scaled down to unit length when longer.
-static void FUN_009e9a70(const float* verts, int count, int stride, const Vec* axes, float delta,
+static void getVolumeGradient(const float* verts, int count, int stride, const Vec* axes, float delta,
                                               Vec* direction)
 {
     Vec tmp[2];
     tmp[0] = axes[0];
     tmp[1] = axes[1];
-    float volume = FUN_009e97e0(verts, count, stride, axes);
+    float volume = getVolumeFromAxes(verts, count, stride, axes);
     float inverse = 1.0f / delta;
     for (int i = 0; i < 2; ++i)
     {
         for (int j = 0; j < 3; ++j)
         {
             tmp[i](j) += delta;
-            direction[i](j) = (FUN_009e97e0(verts, count, stride, tmp) - volume) * inverse;
+            direction[i](j) = (getVolumeFromAxes(verts, count, stride, tmp) - volume) * inverse;
             tmp[i](j) = axes[i](j);
         }
         direction[i].mul4(-1.0f);
@@ -873,7 +873,7 @@ static float FUN_009ea230(const float* verts, int count, int stride, int maxIter
                                                const Vec* initialAxes, Vec* resultAxes)
 {
     float step = 0.001f;
-    float volume = FUN_009e97e0(verts, count, stride, initialAxes);
+    float volume = getVolumeFromAxes(verts, count, stride, initialAxes);
     resultAxes[0] = initialAxes[0];
     resultAxes[1] = initialAxes[1];
     resultAxes[2] = initialAxes[2];
@@ -884,13 +884,13 @@ static float FUN_009ea230(const float* verts, int count, int stride, int maxIter
         previous[1] = resultAxes[1];
         previous[2] = resultAxes[2];
         Vec direction[2];
-        FUN_009e9a70(verts, count, stride, resultAxes, 0.0001f, direction);
+        getVolumeGradient(verts, count, stride, resultAxes, 0.0001f, direction);
         step = FUN_009e9ee0(verts, count, stride, resultAxes, step, direction, maxIterations);
         if (step < 0.0f)
             break;
         FUN_009e9c60(resultAxes, direction, step, resultAxes);
         float lastVolume = volume;
-        volume = FUN_009e97e0(verts, count, stride, resultAxes);
+        volume = getVolumeFromAxes(verts, count, stride, resultAxes);
         if (lastVolume < volume)
         {
             volume = lastVolume;
@@ -910,7 +910,7 @@ static float FUN_009ea230(const float* verts, int count, int stride, int maxIter
 
 using namespace N9ec920;
 
-void __cdecl FUN_009ec920(const void* shape, hkVector4* halfExtentsOut, hkTransform* transformOut, int mode)
+void __cdecl hkpGeometryUtility_calcObb(const void* shape, hkVector4* halfExtentsOut, hkTransform* transformOut, int mode)
 {
     hkGeometry geom;
     FUN_009ec800(shape, &geom, 1);
@@ -924,7 +924,7 @@ void __cdecl FUN_009ec920(const void* shape, hkVector4* halfExtentsOut, hkTransf
         verts[i * 3 + 2] = geom.m_vertices[geom.m_triangles[i].m_c];
     }
 
-    if (FUN_009eb8c0(&geom, halfExtentsOut, transformOut, 0.01f))
+    if (getIsBoxGeometry(&geom, halfExtentsOut, transformOut, 0.01f))
     {
         verts.release();
         geom.release();

@@ -171,7 +171,7 @@ enum { TYPE_MODIFIER_IGNORE_CONSTRAINT = 0x1b };
 // The pack declares this function as EnableConstraintsAndZeroArrays(CE0020Target*, CE0020Subject*); its stand-in
 // classes do not have the member offsets of this build, so the two objects are used as what they are in Havok terms:
 // the constraint instance and the constraint owner.
-void __cdecl FUN_009a9400(f3repair_0095af90_native::hkpConstraintInstance*, f3repair_0095af90_native::hkpConstraintOwner&, int);
+void __cdecl hkpWorldConstraintUtil_removeAndDeleteModifier(f3repair_0095af90_native::hkpConstraintInstance*, f3repair_0095af90_native::hkpConstraintOwner&, int);
 
 // pdb: hkpResponseModifier::enableConstraint | hkpResponseModifier.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 void __cdecl hkpResponseModifier_enableConstraint(f3repair_0095af90_native::hkpConstraintInstance* instance, f3repair_0095af90_native::hkpConstraintOwner& constraintOwner)
@@ -193,7 +193,7 @@ void __cdecl hkpResponseModifier_enableConstraint(f3repair_0095af90_native::hkpC
         }
     }
 
-    ::FUN_009a9400(instance, constraintOwner, TYPE_MODIFIER_IGNORE_CONSTRAINT);
+    ::hkpWorldConstraintUtil_removeAndDeleteModifier(instance, constraintOwner, TYPE_MODIFIER_IGNORE_CONSTRAINT);
 
     // the solver results start from zero again
     hkpConstraintRuntime* runtime = instance->getRuntime();

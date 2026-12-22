@@ -115,8 +115,9 @@ extern double DAT_0109c9d0;
 extern double DAT_0109c9d8;
 
 // @fnv 0x00a6dc30
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiQuaternion::CounterWarp | NiQuaternion.obj | tesv_win, hash, low
-float FUN_00a6dc30(float t, float fCos)
+float NiQuaternion_CounterWarp(float t, float fCos)
 {
     float fFactor = 1.0f - DAT_0109c9d8 * fCos;
     fFactor *= fFactor;
@@ -324,15 +325,15 @@ struct Quaternion
     float w, x, y, z;
     Quaternion* FUN_00a2bcf0(Quaternion* out, const Quaternion* right);
 };
-Quaternion* __cdecl FUN_00a6dc90(Quaternion* out, const Quaternion* in);
-void __cdecl FUN_00a88970(Quaternion* out, const Quaternion* in);
+Quaternion* __cdecl NiQuaternion_Log(Quaternion* out, const Quaternion* in);
+void __cdecl NiQuaternion_Exp(Quaternion* out, const Quaternion* in);
 extern const double DAT_0109c9e0;
 
-// Combines two results from FUN_00a6dc90, scales their sum, passes it to FUN_00a88970, then multiplies by current.
+// Combines two results from NiQuaternion_Log, scales their sum, passes it to NiQuaternion_Exp, then multiplies by current.
 // @fnv 0x00a6dd50
 // pdb: NiQuaternion::Intermediate | NiQuaternion.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: q0, q1, q2
-Quaternion* __cdecl FUN_00a6dd50(Quaternion* output, const Quaternion* previous, Quaternion* current,
+Quaternion* __cdecl NiQuaternion_Intermediate(Quaternion* output, const Quaternion* previous, Quaternion* current,
                                  const Quaternion* next)
 {
     Quaternion inverse;
@@ -343,11 +344,11 @@ Quaternion* __cdecl FUN_00a6dd50(Quaternion* output, const Quaternion* previous,
 
     Quaternion qProductNext;
     Quaternion qLogNext;
-    volatile Quaternion* pLogNext = FUN_00a6dc90(&qLogNext, inverse.FUN_00a2bcf0(&qProductNext, next));
+    volatile Quaternion* pLogNext = NiQuaternion_Log(&qLogNext, inverse.FUN_00a2bcf0(&qProductNext, next));
 
     Quaternion qProductPrev;
     Quaternion qLogPrev;
-    Quaternion* pLogPrev = FUN_00a6dc90(&qLogPrev, inverse.FUN_00a2bcf0(&qProductPrev, previous));
+    Quaternion* pLogPrev = NiQuaternion_Log(&qLogPrev, inverse.FUN_00a2bcf0(&qProductPrev, previous));
 
     inverse.w = pLogNext->w + pLogPrev->w;
     inverse.x = pLogNext->x + pLogPrev->x;
@@ -361,7 +362,7 @@ Quaternion* __cdecl FUN_00a6dd50(Quaternion* output, const Quaternion* previous,
     qScaled.z = (float)(DAT_0109c9e0 * inverse.z);
 
     Quaternion qExponential;
-    FUN_00a88970(&qExponential, &qScaled);
+    NiQuaternion_Exp(&qExponential, &qScaled);
     current->FUN_00a2bcf0(output, &qExponential);
     return output;
 }
@@ -396,9 +397,10 @@ inline float NiAbs(float fValue)
 
 // Sets vector x to zero and scales the other vector components and scalar part by a coefficient derived from arccosine of vector x.
 // @fnv 0x00a6dc90
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiQuaternion::Log | NiQuaternion.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: q
-NiQuaternion __cdecl FUN_00a6dc90(const NiQuaternion& q)
+NiQuaternion __cdecl NiQuaternion_Log(const NiQuaternion& q)
 {
     // q = cos(A)+sin(A)*(x*i+y*j+z*k), log(q) = A*(x*i+y*j+z*k)
     float fAngleDifference = NiACos(q.m_fVectorX);
@@ -455,14 +457,14 @@ struct FUN_00a6e190_shell
     float f4;
     float f8;
     float fc;
-    char* __thiscall FUN_00a6e190(const char* pcPrefix);
+    char* __thiscall NiQuaternion_GetViewerString(const char* pcPrefix);
 };
 
 // Allocates a buffer and writes pcPrefix and f0, f4, f8, and fc using the shown format string.
 // @fnv 0x00a6e190
 // pdb: NiQuaternion::GetViewerString | NiQuaternion.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pcPrefix
-char* __thiscall FUN_00a6e190_shell::FUN_00a6e190(const char* pcPrefix)
+char* __thiscall FUN_00a6e190_shell::NiQuaternion_GetViewerString(const char* pcPrefix)
 {
     unsigned int uiLen = strlen(pcPrefix) + 0x80;
     char* pcString = (char*)_NiMalloc(uiLen);

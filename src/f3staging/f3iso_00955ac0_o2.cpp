@@ -6,7 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00955ac0
-// Proposed name (inferred, low confidence): hkaPose::enforceSkeletonConstraintsLocalSpace
+// name: inferred, medium confidence (two separate readings agree): hkaPose::enforceSkeletonConstraintsLocalSpace
 namespace f3m_00955ac0 {
 namespace pose_constraints {
 typedef float hkReal;
@@ -180,9 +180,9 @@ public:
 
     void hkaPose_syncLocalSpace() const;
     void hkaPose_syncModelSpace() const;
-    hkArray<hkQsTransform>& FUN_00954fc0();
+    hkArray<hkQsTransform>& hkaPose_accessUnsyncedPoseModelSpace();
     hkArray<hkQsTransform>& FUN_00955ab0();
-    void FUN_00955ac0();
+    void enforceSkeletonConstraintsLocalSpace();
 
     inline unsigned flagged(int index, unsigned flag) const {
         return m_boneFlags[index] & flag;
@@ -197,7 +197,7 @@ public:
     }
 };
 }
-void pose_constraints::hkaPose::FUN_00955ac0()
+void pose_constraints::hkaPose::enforceSkeletonConstraintsLocalSpace()
 {
     const int count = m_skeleton->m_numBones;
     hkaPose_syncLocalSpace();

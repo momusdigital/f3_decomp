@@ -2,10 +2,10 @@
 
 #include "f3_common.h"
 // src/havok/physics/collide/agent/convexagent/gjk/hkpgskfagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/gjk/hkpgskfagent.cpp)
-void __cdecl FUN_00dacc00();
+void __cdecl hkpGskfAgent_createGskfAgent_2();
 void __cdecl hkpGskBaseAgent_staticGetPenetrations();
 void __cdecl FUN_00dac450();
-void __cdecl FUN_00daf8e0();
+void __cdecl hkpIterativeLinearCastAgent_staticLinearCast();
 struct FUN_00dacc70_vt
 {
     void (*m_pVirtualFunction0)();
@@ -30,10 +30,10 @@ struct FUN_00dacaf0
     char field30[0x10];   // +0x30
     void cleanup(void* arg);
 };
-void __cdecl FUN_00dae340(void*, int);
+void __cdecl hkGskManifold_removePoint(void*, int);
 struct hkpGskfAgent
 {
-    void FUN_00dacb20(unsigned short id);
+    void hkpGskfAgent_removePoint(unsigned short id);
 };
 struct FUN_00dacb60_class
 {
@@ -351,7 +351,7 @@ struct GskInputS
 };
 struct GskAgentCall
 {
-    void __thiscall FUN_00a35820(const hkCdBodyS& a, const hkCdBodyS& b, const hkInputS& input, void* result);
+    void __thiscall hkpGskfAgent_processCollisionNoTim_2(const hkCdBodyS& a, const hkCdBodyS& b, const hkInputS& input, void* result);
 };
 
 static __forceinline void CalcT(const hkMotionStateS& ms0, const hkMotionStateS& ms1, hkVector4S& timInfo, float& fa, float& fb)
@@ -424,7 +424,7 @@ void __thiscall hkGskAgentS::hkpGskfAgent_processCollision(const hkCdBodyS& a, c
         }
     }
     m_fFloatValue = input.m_fEndTime;
-    reinterpret_cast<GskAgentCall*>(this)->FUN_00a35820(a, b, input, result);
+    reinterpret_cast<GskAgentCall*>(this)->hkpGskfAgent_processCollisionNoTim_2(a, b, input, result);
     getter = (Getter00a3)DAT_00fdf044;
 END: {
         hkMonitorStreamS& s = *(hkMonitorStreamS*)getter(DAT_0126835c);

@@ -32,7 +32,7 @@ struct NiGeometryData;
 struct NiSkinInstance;
 struct FUN_00e88fa0_shell : public NiD3DGeometryGroupManager
 {
-    bool FUN_00e88fa0(NiGeometryGroup*, NiGeometryData*, NiSkinInstance*, bool, unsigned int, unsigned int);
+    bool NiD3DGeometryGroupManager_AddObjectToGroup_2(NiGeometryGroup*, NiGeometryData*, NiSkinInstance*, bool, unsigned int, unsigned int);
 };
 
 bool __fastcall NiD3DGeometryGroupManager_AddObjectToGroup(void*, int, NiGeometryGroup*, NiGeometryData*, NiSkinInstance*, bool, unsigned int,
@@ -48,8 +48,9 @@ struct FUN_00e88dc0_caller
 
 // Forwards the geometry group, data and skin instance to NiD3DGeometryGroupManager_AddObjectToGroup along with the bool at pThis+0x18 and two zero arguments.
 // @fnv 0x00e88fa0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DGeometryGroupManager::AddObjectToGroup | NiD3DGeometryGroupManager.obj | tesv_win, hash, low
-bool __fastcall FUN_00e88fa0(void* pThis, int, NiGeometryGroup* pkGroup, NiGeometryData* pkData,
+bool __fastcall NiD3DGeometryGroupManager_AddObjectToGroup_2(void* pThis, int, NiGeometryGroup* pkGroup, NiGeometryData* pkData,
                              NiSkinInstance* pkSkinInstance)
 {
     typedef bool(__thiscall * Fn)(void*, NiGeometryGroup*, NiGeometryData*, NiSkinInstance*, bool, unsigned int,
@@ -59,12 +60,13 @@ bool __fastcall FUN_00e88fa0(void* pThis, int, NiGeometryGroup* pkGroup, NiGeome
 
 struct FUN_00e88c90_shell : public NiD3DGeometryGroupManager
 {
-    bool FUN_00e88c90(NiGeometryGroup*);
+    bool NiD3DGeometryGroupManager_IsGroupEmpty(NiGeometryGroup*);
 };
 
 // @fnv 0x00e88c90
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DGeometryGroupManager::IsGroupEmpty | NiD3DGeometryGroupManager.obj | tesv_win, objrun_open, low
-bool FUN_00e88c90_shell::FUN_00e88c90(NiGeometryGroup* pkGroup)
+bool FUN_00e88c90_shell::NiD3DGeometryGroupManager_IsGroupEmpty(NiGeometryGroup* pkGroup)
 {
     return *(unsigned int*)((char*)pkGroup + 4) == 0;
 }
@@ -154,7 +156,7 @@ struct Holder
     int _08;
     unsigned int cnt;
     Rel3* p;
-    void FUN_00a7f820();
+    void NiGeometryGroupManager_Destructor();
     void FUN_00e88d60();
 };
 void __cdecl FUN_00e94290();
@@ -176,7 +178,7 @@ void Holder::FUN_00e88d60()
     if (p)
         p->g2();
     _NiFreeAlias(arr);
-    FUN_00a7f820();
+    NiGeometryGroupManager_Destructor();
 }
 
 void __cdecl _delete(void*, unsigned int);

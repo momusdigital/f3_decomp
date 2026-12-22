@@ -38,7 +38,7 @@ NiPointer_NiGPUProgram_& Unknown_00bb62b0::FUN_00bb62b0(int a)
     }
 }
 
-void __cdecl FUN_00b98480(int, int);
+void __cdecl BSRenderState_SetWireframeEnable(int, int);
 struct S_00bb6b60_a
 {
     char _0[0x24];
@@ -56,20 +56,20 @@ void __stdcall FUN_00bb6b60(S_00bb6b60_b* p)
 {
     S_00bb6b60_a* pFlagHolder = p->m_C;
     if (pFlagHolder && ((pFlagHolder->m_24 & 0x10000) > 0))
-        FUN_00b98480(0, 0);
+        BSRenderState_SetWireframeEnable(0, 0);
 }
 
 void __cdecl _delete(void*, unsigned int);
 struct Struct00bb6e00
 {
     void FUN_00bb6300();
-    void* FUN_00bb6e00(unsigned int);
+    void* NiPointLight_LoadBinary(unsigned int);
 };
 // Calls FUN_00bb6300, then deletes this with size 0xfc when flags has bit 0 set, and returns this.
 // @fnv 0x00bb6e00
 // pdb: NiPointLight::LoadBinary | NiPointLight.obj | fnv360_0822_debug, objrun, medium
 // pdb params: stream
-void* Struct00bb6e00::FUN_00bb6e00(unsigned int flags)
+void* Struct00bb6e00::NiPointLight_LoadBinary(unsigned int flags)
 {
     FUN_00bb6300();
     if (flags & 1)
@@ -203,7 +203,7 @@ struct TreePass
     unsigned int unk5C;
     unsigned int unk60;
     unsigned int refCount;
-    void FUN_00e80190();
+    void NiPointer_OperatorAssign();
     void IncRefCount()
     {
         ++refCount;
@@ -211,7 +211,7 @@ struct TreePass
     void DecRefCount()
     {
         if (--refCount == 0)
-            FUN_00e80190();
+            NiPointer_OperatorAssign();
     }
 };
 struct TreeShaderBase : BSShader
@@ -534,7 +534,7 @@ struct TreeVertexDecl
 };
 
 TreeVertexDecl* FUN_00e76700(void*, int, bool);
-void* FUN_00aa13e0(unsigned int);
+void* NiMemObject_OperatorNew(unsigned int);
 struct FUN_00bb6c30
 {
     virtual void Slot0();
@@ -673,7 +673,7 @@ struct FUN_00bb6c30
     int unkf8;
     static void* operator new(unsigned int bytes)
     {
-        return FUN_00aa13e0(bytes);
+        return NiMemObject_OperatorNew(bytes);
     }
     FUN_00bb6c30(TreeVertexDecl*);
     void FUN_00bb6060();
@@ -1113,9 +1113,9 @@ struct ZSky
     int unk150;
     ZColor unk154;
 };
-ZFog* __cdecl FUN_00b55520(int);
-ZRenderer* __cdecl FUN_00b4f5c0();
-ZSky* __cdecl FUN_00b4f5d0();
+ZFog* __cdecl BSShaderManager_GetFogProperty(int);
+ZRenderer* __cdecl BSShaderManager_GetAccumulator();
+ZSky* __cdecl BSShaderManager_GetCurrentAccumulator();
 extern unsigned char DAT_011f91c4;
 extern unsigned int DAT_011f91b8;
 extern ZColor DAT_011a9bd0;
@@ -1165,7 +1165,7 @@ struct ZTree
 // pdb params: auiCurrentPass
 void ZTree::UpdateLighting(int arg)
 {
-    ZFog* fog = FUN_00b55520(DAT_011f91c4);
+    ZFog* fog = BSShaderManager_GetFogProperty(DAT_011f91c4);
     if (fog)
     {
         float fFogStart = fog->unk2C;
@@ -1185,12 +1185,12 @@ void ZTree::UpdateLighting(int arg)
     }
     if (DAT_011f91b8 == 15)
     {
-        unkAC = FUN_00b4f5d0()->unk154;
+        unkAC = BSShaderManager_GetCurrentAccumulator()->unk154;
         unkCC = DAT_011a9bd0;
         unkBC = DAT_011a9bd0;
         return;
     }
-    ZLight* light = FUN_00b4f5c0()->unk194->unkE0->unkF8;
+    ZLight* light = BSShaderManager_GetAccumulator()->unk194->unkE0->unkF8;
     if (light)
     {
         ZVec lightDir = light->unkF0;
@@ -1357,6 +1357,7 @@ struct BSDistantTreeShaderPasses : public BSDistantTreeShader
 
 // Creates two D3D passes, configures a beam texture stage for each, and assigns the tree vertex and pixel shader variants to the pass data.
 // @fnv 0x00bb64a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSDistantTreeShader::LoadStagesAndPasses | BSDistantTreeShader.obj | fnv360_0822_debug, call_seq, low
 bool BSDistantTreeShaderPasses::FUN_00bb64a0()
 {
@@ -1364,7 +1365,7 @@ bool BSDistantTreeShaderPasses::FUN_00bb64a0()
     NiPointer<TreeTextureStage> spStage;
     BeamStage::CreateNewStage((NiPointer<BeamStage>&)spStage);
     ConfigureBeamStage(spStage, 0, 3, 2, true);
-    spStage->FUN_00e7def0(1);
+    spStage->NiD3DTextureStage_SetFilterMode(1);
     spRenderPass[0]->FUN_00e802b0(GetPassData(0)->m_uiField14, spStage);
     GetPassData(0)->m_spVertexShaderObject = (NiD3DVertexShader*)m_spTreeVertexShader;
     GetPassData(0)->m_spPixelShaderObject = (NiD3DPixelShader*)m_spPixelShaderVariants[0];
@@ -1373,7 +1374,7 @@ bool BSDistantTreeShaderPasses::FUN_00bb64a0()
     spStage = 0;
     BeamStage::CreateNewStage((NiPointer<BeamStage>&)spStage);
     ConfigureBeamStage(spStage, 0, 3, 2, true);
-    spStage->FUN_00e7def0(1);
+    spStage->NiD3DTextureStage_SetFilterMode(1);
     spRenderPass[1]->FUN_00e802b0(GetPassData(1)->m_uiField14, spStage);
     GetPassData(1)->m_spVertexShaderObject = (NiD3DVertexShader*)m_spTreeVertexShader;
     GetPassData(1)->m_spPixelShaderObject = (NiD3DPixelShader*)m_spPixelShaderVariants[1];
@@ -1500,7 +1501,7 @@ struct GeomRenderer
 };
 struct GeomPass
 {
-    void FUN_00e6fbb0(int* p, int b);
+    void NiDX9Renderer_SetModelTransform(int* p, int b);
 };
 struct GeomSettings
 {
@@ -1640,7 +1641,7 @@ void GeomShader::RenderGeometry(int arg)
     int b8 = geom->unkB8->unk34;
     int bc = geom->unkBC;
     SetupGeometry(arg);
-    unk18->FUN_00e6fbb0(bound, 0);
+    unk18->NiDX9Renderer_SetModelTransform(bound, 0);
     GeomRenderer* r = unk30;
     if (r)
     {

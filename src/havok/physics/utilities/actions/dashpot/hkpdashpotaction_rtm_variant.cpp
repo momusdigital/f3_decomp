@@ -24,7 +24,7 @@ struct S00d4da60_Transform;
 struct __declspec(align(16)) DashpotApplyVector
 {
     float x, y, z, w;
-    void FUN_00c7f640(const S00d4da60_Transform* transform, const DashpotApplyVector* point);
+    void hkVector4_setTransformedPos_3(const S00d4da60_Transform* transform, const DashpotApplyVector* point);
 };
 
 struct S00d4da60_Transform

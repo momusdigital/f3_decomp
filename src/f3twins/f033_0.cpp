@@ -98,7 +98,7 @@ void FUN_00d015b0()
 }
 
 // pdb: `dynamic initializer for 'bhkNiCollisionObject::KeyframeCrit'' | bhkNiCollisionObject.obj | fnv360_0822_debug, objrun, medium
-void FUN_00d020e0()
+void Init_bhkNiCollisionObject_KeyframeCrit()
 {
     DAT_010f2c40 = 0;
     DAT_010f2c44 = 0;

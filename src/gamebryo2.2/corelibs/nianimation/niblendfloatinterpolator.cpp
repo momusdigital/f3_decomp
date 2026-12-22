@@ -107,7 +107,7 @@ bool NiBlendFloatInterpolator::UpdateSingleInterpolator(float time, NiObjectNET*
 
 struct FUN_00a40560_shell : public NiBlendFloatInterpolator
 {
-    bool FUN_00a40560(NiInterpolator*);
+    bool NiBlendFloatInterpolator_InterpolatorIsCorrectType(NiInterpolator*);
 };
 
 struct Vtable_00a40560
@@ -118,9 +118,10 @@ struct Vtable_00a40560
 
 // Calls the function pointer at offset 0xa8 in pkInterpolator's vtable and returns its bool result.
 // @fnv 0x00a40560
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBlendFloatInterpolator::InterpolatorIsCorrectType | NiBlendFloatInterpolator.obj | fnv360_0721_beta, objrun_sim, low
 // pdb params: pkInterpolator
-bool FUN_00a40560_shell::FUN_00a40560(NiInterpolator* pkInterpolator)
+bool FUN_00a40560_shell::NiBlendFloatInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
     return (**(Vtable_00a40560**)pkInterpolator).fn(pkInterpolator);
 }
@@ -167,16 +168,16 @@ struct M76Obj
 {
     char pad[0x30];
     float m_fFloatValue;
-    bool FUN_00a36fd0(M76Obj*);
+    bool NiBlendInterpolator_IsEqual(M76Obj*);
     bool IsFloatValueEqual(M76Obj*);
 };
-// Returns true if FUN_00a36fd0 succeeds and this object's m_fFloatValue equals the passed object's m_fFloatValue.
+// Returns true if NiBlendInterpolator_IsEqual succeeds and this object's m_fFloatValue equals the passed object's m_fFloatValue.
 // @fnv 0x00a405b0
 // pdb: NiBlendFloatInterpolator::IsEqual | NiBlendFloatInterpolator.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: pkObject
 bool M76Obj::IsFloatValueEqual(M76Obj* pkObject)
 {
-    if (!FUN_00a36fd0(pkObject))
+    if (!NiBlendInterpolator_IsEqual(pkObject))
         return false;
     M76Obj* pkDest = pkObject;
     if (m_fFloatValue != pkDest->m_fFloatValue)
@@ -211,7 +212,7 @@ struct M76Stream
 };
 struct M76Obj
 {
-    void FUN_00a37ec0(M76Stream*);
+    void NiBlendInterpolator_SaveBinary(M76Stream*);
     char pad[0x30 - 0];
     void NiBlendFloatInterpolator_SaveBinary(M76Stream*);
 };
@@ -219,7 +220,7 @@ struct M76Obj
 // pdb: NiBlendFloatInterpolator::SaveBinary | NiBlendFloatInterpolator.obj | fnv360_0822_retail, objrun + bridge(vtable|objrun) + skyrim(objrun_open), high
 void __fastcall NiBlendFloatInterpolator_SaveBinary(M76Obj* self, int, M76Stream* stream)
 {
-    self->FUN_00a37ec0(stream);
+    self->NiBlendInterpolator_SaveBinary(stream);
     M76Bin* __restrict out = stream->output;
     unsigned int size = 4;
     out->position += out->write(out, reinterpret_cast<char*>(self) + 0x30, 4, &size, 1);
@@ -249,48 +250,48 @@ struct M76Obj
 {
     char pad[0x30];
     float m_fFloatValue;
-    void FUN_00a38080(M76Arr*);
+    void NiBlendInterpolator_GetViewerStrings(M76Arr*);
 };
 struct M76Glob
 {
     int pad;
 };
 extern M76Glob* g_011f3e58;
-char* __cdecl FUN_00a7d330(M76Glob*);
-char* __cdecl FUN_00a7d550(const char*, float);
-// Calls FUN_00a38080 on self, then appends the result of FUN_00a7d330(g_011f3e58) and a formatted "m_fFloatValue" string to pkStrings.
+char* __cdecl NiGetViewerString_2(M76Glob*);
+char* __cdecl NiGetViewerString_8(const char*, float);
+// Calls NiBlendInterpolator_GetViewerStrings on self, then appends the result of NiGetViewerString_2(g_011f3e58) and a formatted "m_fFloatValue" string to pkStrings.
 // @fnv 0x00a408f0
 // pdb: NiBlendFloatInterpolator::GetViewerStrings | NiBlendFloatInterpolator.obj | fnv360_0822_retail, ustr_rel, medium
 // pdb params: pkStrings
 void __fastcall AppendFloatValueStrings(M76Obj* self, int, M76Arr* pkStrings)
 {
-    self->FUN_00a38080(pkStrings);
-    pkStrings->Add(FUN_00a7d330(g_011f3e58));
-    pkStrings->Add(FUN_00a7d550("m_fFloatValue", self->m_fFloatValue));
+    self->NiBlendInterpolator_GetViewerStrings(pkStrings);
+    pkStrings->Add(NiGetViewerString_2(g_011f3e58));
+    pkStrings->Add(NiGetViewerString_8("m_fFloatValue", self->m_fFloatValue));
 }
 }  // namespace fnv_00a408f0
 
-extern void* __cdecl FUN_00aa13e0(unsigned int size);
+extern void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct CopyMembersArguments
 {
     NiBlendFloatInterpolator* destination;
     void* cloningProcess;
 };
-extern "C" void __fastcall FUN_00a37510(void* source, CopyMembersArguments args);
+extern "C" void __fastcall NiBlendInterpolator_CopyMembers(void* source, CopyMembersArguments args);
 
 struct BlendFloatSource : NiBlendFloatInterpolator
 {
     NiBlendFloatInterpolator* __thiscall FUN_00a405f0(void* cloning);
 };
 
-// Allocates a NiBlendFloatInterpolator, initialises it, copies members from this via FUN_00a37510, and returns the clone.
+// Allocates a NiBlendFloatInterpolator, initialises it, copies members from this via NiBlendInterpolator_CopyMembers, and returns the clone.
 // @fnv 0x00a405f0
 // pdb: NiBlendFloatInterpolator::InterpolatorIsCorrectType | NiBlendFloatInterpolator.obj | fnv360_0822_debug, objrun, low, conflict (skyrim: NiBlendFloatInterpolator::CreateClone)
 // pdb params: pkInterpolator
 NiBlendFloatInterpolator* BlendFloatSource::FUN_00a405f0(void* pCloningProcess)
 {
     NiBlendFloatInterpolator* copy =
-        static_cast<NiBlendFloatInterpolator*>(FUN_00aa13e0(sizeof(NiBlendFloatInterpolator)));
+        static_cast<NiBlendFloatInterpolator*>(NiMemObject_OperatorNew(sizeof(NiBlendFloatInterpolator)));
     if (copy)
     {
         FUN_00a36890(copy);
@@ -302,7 +303,7 @@ NiBlendFloatInterpolator* BlendFloatSource::FUN_00a405f0(void* pCloningProcess)
         copy = 0;
     }
     CopyMembersArguments args = {copy, pCloningProcess};
-    FUN_00a37510(this, args);
+    NiBlendInterpolator_CopyMembers(this, args);
     copy->m_fFloatValue = m_fFloatValue;
     return copy;
 }

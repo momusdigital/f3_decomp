@@ -8,7 +8,7 @@ struct StrArr
 };
 
 extern "C" void __stdcall FUN_00a390a0(StrArr*);
-extern "C" char* __cdecl FUN_00a7d330(const char*);
+extern "C" char* __cdecl NiGetViewerString_2(const char*);
 extern "C" const char* const g_011f3ec8_arg1;
 
 template <class T> class NiTMallocInterface
@@ -25,12 +25,13 @@ template <class T, class M> class NiTPrimitiveArray : public StrArr
 typedef NiTPrimitiveArray<char*, NiTMallocInterface<char*> > NiTPrimitiveArray_char;
 
 // @fnv 0x00a576c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTextureTransformController::GetViewerStrings | NiTextureTransformController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkStrings
-void __stdcall FUN_00a576c0(NiTPrimitiveArray_char* pkStrings)
+void __stdcall NiTextureTransformController_GetViewerStrings(NiTPrimitiveArray_char* pkStrings)
 {
     FUN_00a390a0(pkStrings);
-    char* pStr = FUN_00a7d330(g_011f3ec8_arg1);
+    char* pStr = NiGetViewerString_2(g_011f3ec8_arg1);
     unsigned int idx = *(reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pkStrings) + 0x0a));
     unsigned int cnt = *(reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pkStrings) + 0x08));
     if (idx >= cnt)

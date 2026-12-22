@@ -22,7 +22,8 @@ extern const float DAT_0101e2bc;   // 0.1f
 extern const double DAT_0106b9e8;  // 0.9
 extern const float DAT_010177e8;   // 0.9f
 // @f3 0x00a417e0
-void FUN_00a41610(void* a, float t, Sample* out);
+// name: medium confidence, the symbol link and a separate reading agree
+void hk4dGskCollideInitMatrices(void* a, float t, Sample* out);
 extern const double FUN_00dc2f10;
 extern const double FUN_00dc0ac8;
 extern const float FUN_00dbe8fc;
@@ -94,7 +95,7 @@ static __forceinline float SampleFloat(unsigned int bits){ScalarBits word;word.b
 
 // pdb: hk4dGskCollidePointWithPlaneFinal | hkpContinuousGsk.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: input, tol, vertexA, startRt, endRt, distance0, distance1, velocity, out
-float FUN_00db4ca0(void* a, const float* target, const __m128* origin, float A, float B, float C, float D, int unused, Out* res)
+float hk4dGskCollidePointWithPlaneFinal(void* a, const float* target, const __m128* origin, float A, float B, float C, float D, int unused, Out* res)
 {
 
     float t = A;
@@ -112,7 +113,7 @@ float FUN_00db4ca0(void* a, const float* target, const __m128* origin, float A, 
         }
         NativeSample s;
         t = (1.0f - t) * A + B * t;
-        FUN_00a41610(a, t, &s.raw);
+        hk4dGskCollideInitMatrices(a, t, &s.raw);
 
 
         NativeVector4 dv;

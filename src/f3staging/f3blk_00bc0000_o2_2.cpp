@@ -110,13 +110,13 @@ int unk24;
 int unk28;
 int position; File* file;
 };
-File* FUN_00bc7fc0(const char*,int,int,int);
+File* FileFinder_GetFile(const char*,int,int,int);
 void FUN_00887da0(const char*);
 // pdb: BSFile::Read | BSFile.obj | tesv_win, caller_sim, low
 int __stdcall FUN_00bdb8f0(State* state,unsigned op,void* data,int size) {
 switch(op) {
 case 3: {
-File* file=FUN_00bc7fc0((const char*)data,0,0x2800,8);
+File* file=FileFinder_GetFile((const char*)data,0,0x2800,8);
 if(!file || !file->valid) {
 if(file) delete file;
 return 0x101;
@@ -356,12 +356,12 @@ struct FUN_00bd7a00_Obj
     int unk174;
     int unk178;
 
-    void FUN_00bd7a00();
+    void BSGameSound_Init();
 };
 
 
 // pdb: BSGameSound::Init | BSGameSound.obj | fnv360_0822_retail, objrun, medium
-void FUN_00bd7a00_Obj::FUN_00bd7a00()
+void FUN_00bd7a00_Obj::BSGameSound_Init()
 {
     unk24 = 1.0f;
     unk04 = 0;

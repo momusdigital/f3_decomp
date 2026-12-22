@@ -113,14 +113,14 @@ struct FUN_00c9bfa0_Class
 
 // If m_08 and m_10 are set, calls FUN_00d1a330 with m_08->m_78, a pointer to this, and 1.
 // @f3 0x0090af70
-void __cdecl FUN_0099a2d0(int a1, int* a2, int a3);
+void __cdecl hkpEntityAabbUtil_entityBatchRecalcAabb(int a1, int* a2, int a3);
 // pdb: hkpEntity::updateCachedAabb | hkpEntity.obj | fnv360_0822_debug, caller_sim, low
 void FUN_00c9bfa0_Class::FUN_00c9bfa0()
 {
     if (m_08 && m_10)
     {
         FUN_00c9bfa0_Class* self = this;
-        FUN_0099a2d0(m_08->unk6C, (int*)&self, 1);
+        hkpEntityAabbUtil_entityBatchRecalcAabb(m_08->unk6C, (int*)&self, 1);
     }
 }
 
@@ -188,7 +188,7 @@ class hkpWorldC9C3
     {
         return m_iCriticalOperationsLockCount != 0;
     }
-    void FUN_00c91160(const hkWorldOperationBaseC9C3& kOperation) throw();
+    void hkpWorld_queueOperation(const hkWorldOperationBaseC9C3& kOperation) throw();
 };
 
 class hkpEntityC9C3
@@ -207,7 +207,7 @@ struct WorldF3
 {
     int unk[0x21];
     int m_iCriticalOperationsLockCount;
-    void FUN_00902570(const hkWorldOperationBaseC9C3& kOperation);
+    void hkpWorld_queueOperation(const hkWorldOperationBaseC9C3& kOperation);
 };
 struct EntityF3 { void FUN_0090b110(); };
 
@@ -218,7 +218,7 @@ void hkpEntityC9C3::FUN_00c9c300()
     {
         hkWorldOperationC9C3 kOp;
         kOp.m_pEntity = this;
-        world->FUN_00902570(kOp);
+        world->hkpWorld_queueOperation(kOp);
         return;
     }
     ((EntityF3*)this)->FUN_0090b110();
@@ -227,7 +227,7 @@ void hkpEntityC9C3::FUN_00c9c300()
 
 struct FUN_00c9c240_holder : public hkpEntity
 {
-    void FUN_00c9c240();
+    void hkpEntity_deactivate();
     void FUN_00c9c340();
 };
 
@@ -526,7 +526,7 @@ class hkOwnerC9C5
 
 // Finds the first null entry in m_slots and replaces it with p, or appends p if no null entry exists.
 // @f3 0x0090b490
-namespace f3m_0090b490 { void __cdecl FUN_0098a9f0(void* array, int elemSize); }
+namespace f3m_0090b490 { void __cdecl hkSmallArrayUtil__reserveMore_2(void* array, int elemSize); }
 // pdb: hkpEntity::addContactListener | hkpEntity.obj | fnv360_0822_retail, call_seq, high
 // pdb params: cl
 // pdb: hkpEntity::addContactListener | hkpEntity.obj | fnv360_0822_retail, call_seq, high (was: AddSlot)
@@ -535,7 +535,7 @@ void hkOwnerC9C5::hkpEntity_addContactListener(void* p) {
  int i=((hkOwnerC9C5*)((char*)this-0x10))->m_slots.indexOf(0);
  if(i>=0) slots.m_data[i]=p;
  else {
-  if(slots.m_iElementCount==slots.getCapacity()) f3m_0090b490::FUN_0098a9f0(&slots,sizeof(void*));
+  if(slots.m_iElementCount==slots.getCapacity()) f3m_0090b490::hkSmallArrayUtil__reserveMore_2(&slots,sizeof(void*));
   slots.m_data[slots.m_iElementCount++]=p;
  }
 }
@@ -606,16 +606,16 @@ template <class T> struct hkRefPtrC9CC
     {}
 };
 
-class FUN_00cd2ce0 : public hkpWorldObject
+class InitSetting_sRadioVolume : public hkpWorldObject
 {
   public:
-    FUN_00cd2ce0(const hkpShape* pkShape, int iType) throw();
+    InitSetting_sRadioVolume(const hkpShape* pkShape, int iType) throw();
 };
 
-class __declspec(novtable) hkpEntityBaseC9CC : public FUN_00cd2ce0
+class __declspec(novtable) hkpEntityBaseC9CC : public InitSetting_sRadioVolume
 {
   public:
-    hkpEntityBaseC9CC(const hkpShape* pkShape) throw() : FUN_00cd2ce0(pkShape, hkpWorldObject::BROAD_PHASE_ENTITY)
+    hkpEntityBaseC9CC(const hkpShape* pkShape) throw() : InitSetting_sRadioVolume(pkShape, hkpWorldObject::BROAD_PHASE_ENTITY)
     {
         *(const int**)this = &DAT_010c6f7c;
     }
@@ -738,18 +738,18 @@ template <typename T> class hkSmallArrayC9D3
     }
 };
 
-class FUN_00c9d340
+class Init_BlendHit_fMinHeirGain
 {
   public:
     hkSmallArrayC9D3<void*> m_pHeadNode;
     hkSmallArrayC9D3<void*> m_iSecondInteger;
 
-    ~FUN_00c9d340() throw();
+    ~Init_BlendHit_fMinHeirGain() throw();
 };
 
 // Destructor for a pair of small arrays; the body is empty because the member arrays free themselves.
 // @fnv 0x00c9d340
-FUN_00c9d340::~FUN_00c9d340() throw()
+Init_BlendHit_fMinHeirGain::~Init_BlendHit_fMinHeirGain() throw()
 {}
 
 namespace fnv_00c9d460 {
@@ -1033,7 +1033,7 @@ struct ShapeTypeTableC9C0
 
 struct FUN_008f6d90_Holder
 {
-    void FUN_008f6d90(void* p, unsigned int size, int flags);
+    void hkThreadMemory_deallocateChunk(void* p, unsigned int size, int flags);
 };
 
 struct FUN_008f6d30_Holder
@@ -1051,7 +1051,7 @@ void hkpEntityC9C0::UpdateBoundingVolume(const hkpWorldC9C0* pkWorld, const hkpS
         unsigned long g = DAT_010f3170;
         unsigned int oldCount = *(unsigned short*)(p + 0x50);
         FUN_008f6d90_Holder* alloc = (FUN_008f6d90_Holder*)DAT_00d9b080(g);
-        alloc->FUN_008f6d90((void*)oldData, oldCount << 5, 2);
+        alloc->hkThreadMemory_deallocateChunk((void*)oldData, oldCount << 5, 2);
         *(unsigned short*)(p + 0x50) = 0;
         *(int*)(p + 0x54) = 0;
     }
@@ -1831,14 +1831,15 @@ class HostC9C6
     int unk210;
     ListenersC9C6* m_pkListeners;
 
-    void FUN_00c9c670(void* pvListener);
+    void hkpEntity_removeEntityListener(void* pvListener);
 };
 
 // Ensures m_pkListeners is allocated, then nulls the entry for pvListener in m_pkListeners->m_iSecondInteger.
 // @f3 0x0090b960
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
-extern "C" void* __stdcall FUN_008f6800(int, int);
+extern "C" void* __stdcall hkThreadMemory_onRowEmpty(int, int);
 struct Tls_w152_f3
 {
     int unk00;
@@ -1924,7 +1925,7 @@ struct Host_w152_f3
 };
 // pdb: hkpEntity::removeEntityListener | hkpEntity.obj | fnv360_0822_retail, call_gap, low
 // pdb params: el
-void HostC9C6::FUN_00c9c670(void* pvListener)
+void HostC9C6::hkpEntity_removeEntityListener(void* pvListener)
 {
     Host_w152_f3* self = (Host_w152_f3*)this;
     if (!self->m_pkListeners)
@@ -1938,7 +1939,7 @@ void HostC9C6::FUN_00c9c670(void* pvListener)
         }
         else
         {
-            mem = FUN_008f6800(2, 4);
+            mem = hkThreadMemory_onRowEmpty(2, 4);
         }
         Listeners_w152_f3* p = (Listeners_w152_f3*)mem;
         if (mem)
@@ -1977,7 +1978,7 @@ struct hkMemoryRouterC9C7
 namespace fnvc_adapt {
 extern "C" hkMemoryRouterC9C7& __cdecl FUN_00c85750() throw();
 }
-void __cdecl FUN_00c908c0(hkMemoryAllocatorC9C7& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocatorC9C7& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
 
 template <class T> class hkArrayC9C7
 {
@@ -1997,7 +1998,7 @@ template <class T> class hkArrayC9C7
         {
             int iCap2 = 2 * iCap;
             int iNewCap = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewCap, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewCap, sizeof(T));
         }
     }
     __forceinline void SetSizeAndGrow(int n)
@@ -2075,10 +2076,10 @@ class FUN_00c9d1f0
   public:
     FUN_00c9d1f0(int flag) throw();
 };
-class FUN_00c9d220
+class Init_iMaxViewCasterPicksHavok
 {
   public:
-    FUN_00c9d220(int flag) throw();
+    Init_iMaxViewCasterPicksHavok(int flag) throw();
 };
 class FUN_00cd2c50 : public hkpWorldObject
 {
@@ -2170,10 +2171,10 @@ struct MotionCtorBase : public hkpMotion
         }
     }
 };
-struct FUN_00c9d220 : public MotionCtorBase
+struct Init_iMaxViewCasterPicksHavok : public MotionCtorBase
 {
-    virtual ~FUN_00c9d220();
-    FUN_00c9d220(int flag);
+    virtual ~Init_iMaxViewCasterPicksHavok();
+    Init_iMaxViewCasterPicksHavok(int flag);
 };
 }  // namespace fnv_00c9d220
 
@@ -2362,16 +2363,16 @@ struct FUN_00c9c700_Class
     int unk210;
     FUN_00c9c700_Array* unk214;
 
-    void __thiscall FUN_00c9c700(int value);
+    void __thiscall hkpEntity_addEntityActivationListener(int value);
 };
 
 // Initializes the internal array if needed, then inserts value into the first empty slot or appends it, growing capacity when full.
 // @f3 0x0090ba10
-// Proposed name (inferred, medium confidence): hkpEntity::addEntityActivationListener
+// name: inferred, medium confidence: hkpEntity::addEntityActivationListener
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
-extern "C" void* __stdcall FUN_008f6800(int a, int b);
-extern "C" void __cdecl FUN_0098a9f0(void* array, int elemSize);
+extern "C" void* __stdcall hkThreadMemory_onRowEmpty(int a, int b);
+extern "C" void __cdecl hkSmallArrayUtil__reserveMore_2(void* array, int elemSize);
 struct FUN_00c9c700_Pool
 {
     unsigned int unk00;
@@ -2395,7 +2396,7 @@ struct FUN_00c9c700_Pool
     void* unk48;
     int unk4C;
 };
-void FUN_00c9c700_Class::FUN_00c9c700(int value)
+void FUN_00c9c700_Class::hkpEntity_addEntityActivationListener(int value)
 {
     if (unkCC == 0)
     {
@@ -2408,7 +2409,7 @@ void FUN_00c9c700_Class::FUN_00c9c700(int value)
         }
         else
         {
-            array = (FUN_00c9c700_Array*)FUN_008f6800(2, 4);
+            array = (FUN_00c9c700_Array*)hkThreadMemory_onRowEmpty(2, 4);
         }
         if (array != 0)
         {
@@ -2450,7 +2451,7 @@ void FUN_00c9c700_Class::FUN_00c9c700(int value)
     }
 
     if (array->m_iElementCount == (array->m_iCapacityState & 0x3fff))
-        FUN_0098a9f0(array, 4);
+        hkSmallArrayUtil__reserveMore_2(array, 4);
 
     array->m_data[array->m_iElementCount] = value;
     ++array->m_iElementCount;
@@ -2525,6 +2526,7 @@ void __cdecl PropagateStateToChildren(FUN_00c9c3c0_Class* world, hkpSimulationIs
 void __cdecl AddItemToContainer(FUN_00c9c3c0_Class* world, hkpSimulationIslandQ* island);
 // If the island is active: runs PropagateStateToChildren when split-check or sparse is set, sets each entity's reference position w to FLT_MAX, then calls AddItemToContainer.
 // @f3 0x0090b110
+// name: medium confidence, the symbol link and a separate reading agree
 struct EntityView
 {
     int m_unk000;
@@ -2650,7 +2652,7 @@ struct EntityView
 };
 
 // pdb: hkpEntity::deactivate | hkpEntity.obj | fnv360_0822_retail, caller_sim, low
-void FUN_00c9c240_holder::FUN_00c9c240()
+void FUN_00c9c240_holder::hkpEntity_deactivate()
 {
     EntityView* self = (EntityView*)this;
     hkpSimulationIslandQ* island = (hkpSimulationIslandQ*)self->m_pSimulationIsland;
@@ -2969,10 +2971,10 @@ template <class T> struct hkRefPtrC9CF
     }
 };
 
-class FUN_00c9d340
+class Init_BlendHit_fMinHeirGain
 {
   public:
-    ~FUN_00c9d340() throw();
+    ~Init_BlendHit_fMinHeirGain() throw();
     static void operator delete(void* p, unsigned int uiNumBytes)
     {
         FUN_00c85750()->heap().ReleaseBlock(p, uiNumBytes);
@@ -3037,7 +3039,7 @@ template <class T> class hkArrayC9D3
     }
 };
 
-namespace FUN_00cb0c00 {
+namespace ShadowLightShader_RecreateRendererData {
 class hkStringPtr
 {
   public:
@@ -3093,7 +3095,7 @@ class hkpWorldObject : public hkC9D3::hkReferencedObject
     hkArrayC9D3<hkC9D3::hkpLinkedCollidableEntryC9D3> m_kCollisionEntries;
     int m_uiThreadId;
     int m_usMarkedForWrite;
-    FUN_00cb0c00::hkStringPtr m_name;
+    ShadowLightShader_RecreateRendererData::hkStringPtr m_name;
     hkArrayC9D3<hkC9D3::hkpPropertyC9D3> m_kProperties;
     hkC9D3::hkReferencedObject* m_kNextStreamField;
 };

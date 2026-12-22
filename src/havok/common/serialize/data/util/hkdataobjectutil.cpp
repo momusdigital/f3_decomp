@@ -66,7 +66,7 @@ struct S_00dc3ce0_Array
 };
 
 // @f3 0x00934540
-// Proposed name (inferred, medium confidence): hkDataObjectUtil::toObjectWithRegistry
+// name: inferred, medium confidence: hkDataObjectUtil::toObjectWithRegistry
 extern int DAT_00e31f48;
 struct Pair_934540 { int x; int y; };
 struct Vec_934540
@@ -90,7 +90,7 @@ static int FUN_009344d0(Vec_934540* q, Vec_934540* p, void* c)
     return FUN_00934440(&b, &a, c);
 }
 
-int __cdecl FUN_00dc32c0(void* a1, void* a2, void* a3)
+int __cdecl hkDataObjectUtil_toObjectWithRegistry(void* a1, void* a2, void* a3)
 {
     Vec_934540 o1;
     Vec_934540 o2;
@@ -109,9 +109,9 @@ struct GlobalObj_cls
 
 extern GlobalObj_cls* DAT_01268b08;
 
-extern "C" int __cdecl FUN_00dc32c0(int a1, int a2, int a3);
+extern "C" int __cdecl hkDataObjectUtil_toObjectWithRegistry(int a1, int a2, int a3);
 
-// Calls v0c on DAT_01268b08, then passes a1, obj->v10() and that result to FUN_00dc32c0 and returns its result.
+// Calls v0c on DAT_01268b08, then passes a1, obj->v10() and that result to hkDataObjectUtil_toObjectWithRegistry and returns its result.
 // @f3 0x006103a0
 class LandscapeForm {
 public:
@@ -197,7 +197,7 @@ extern const char DAT_00e02a3c[];
 int __cdecl FUN_00403230(char*,unsigned,const char*,...);
 // pdb: BGSDistantObjectBlock::BuildBlockFileName | BGSDistantObjectBlock.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apOutput, apWorld, aiLevel, asCellX, asCellY
-int __cdecl FUN_00dc3500(char* buffer,LandscapeForm* form,int level,short x,short y){
+int __cdecl BGSDistantObjectBlock_BuildBlockFileName(char* buffer,LandscapeForm* form,int level,short x,short y){
  return FUN_00403230(buffer,260,DAT_00e02a3c,form->GetName(),form->GetName(),level,x,y);
 }
 
@@ -206,15 +206,15 @@ namespace fnv_00dc3530 {
 extern int DAT_01268b08;
 
 // @f3 0x00a498d0
-// Proposed name (inferred, medium confidence): hkPackfileReader::isVersionUpToDate
+// name: inferred, medium confidence: hkPackfileReader::isVersionUpToDate
 extern "C" int __cdecl hkString_strCmp(int key, int* table);
-int* __cdecl FUN_0093e470();
+int* __cdecl hkVersionUtil_getCurrentVersion();
 struct Owner;
-int __fastcall FUN_00dc3530(Owner* owner);
-namespace fnv_00dc3530 { struct Owner; int __fastcall FUN_00dc3530(Owner* owner); }
-int __fastcall ::fnv_00dc3530::FUN_00dc3530(::fnv_00dc3530::Owner* owner)
+int __fastcall hkPackfileReader_isVersionUpToDate(Owner* owner);
+namespace fnv_00dc3530 { struct Owner; int __fastcall hkPackfileReader_isVersionUpToDate(Owner* owner); }
+int __fastcall ::fnv_00dc3530::hkPackfileReader_isVersionUpToDate(::fnv_00dc3530::Owner* owner)
 {
-    return hkString_strCmp(*(int*)((char*)owner + 0x14), FUN_0093e470()) == 0;
+    return hkString_strCmp(*(int*)((char*)owner + 0x14), hkVersionUtil_getCurrentVersion()) == 0;
 }
 
 }  // namespace fnv_00dc3530
@@ -616,7 +616,7 @@ struct StringHolder
     StringArray m_pStringFunctions;
 };
 
-extern "C" char* __cdecl FUN_00cb1410(const char*) throw();
+extern "C" char* __cdecl hkString_strDup(const char*) throw();
 
 namespace fnv_00dc4fa0 {
 typedef union __declspec(intrin_type) __declspec(align(16)) __m128
@@ -663,7 +663,7 @@ struct StringHolder
     StringArray m_pStringFunctions;
 };
 
-extern "C" char* __cdecl FUN_00cb1410(const char*) throw();
+extern "C" char* __cdecl hkString_strDup(const char*) throw();
 
 }  // namespace fnv_00dc4fa0
 
@@ -696,7 +696,7 @@ struct DCArray
     int cap;
     void reserve(void*, int);
 };
-void __cdecl FUN_00c908c0(void*, DCArray*, int, int);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void*, DCArray*, int, int);
 void __cdecl ResizeAudioStream(void*, DCArray*, int);
 
 struct DWC_Allocator;
@@ -721,7 +721,7 @@ struct DWC_Allocator
     virtual void vf3() throw();
     virtual void ReturnMemory(void* p, int numBytes) throw();
 };
-void FUN_00c908c0(DWC_Allocator& alloc, void* array, int numElem, int sizeElem) throw();
+void InitSetting_iMaxArrowsInQuiver(DWC_Allocator& alloc, void* array, int numElem, int sizeElem) throw();
 
 struct DWC_ClassImpl;
 struct DWC_ClassSource
@@ -788,7 +788,7 @@ struct DWC_MemberArray
         {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(alloc, this, newSize, sizeof(DWC_MemberInfo));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, newSize, sizeof(DWC_MemberInfo));
         }
     }
     __forceinline void _setSize(DWC_Allocator& alloc, int n) throw()
@@ -1514,12 +1514,12 @@ class hkPairMap64
     int m_hashMod;
 
     void resizeTable(int newCap);
-    void FUN_00922910(unsigned __int64 key, unsigned __int64 val);
+    void hkMapBase_insert_2(unsigned __int64 key, unsigned __int64 val);
 };
 
 // pdb: hkMapBase<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64> >::insert | hkMap.obj | fnv360_0822_retail, call_gap, high
 // pdb params: alloc, key, val
-void hkPairMap64::FUN_00922910(unsigned __int64 key, unsigned __int64 val)
+void hkPairMap64::hkMapBase_insert_2(unsigned __int64 key, unsigned __int64 val)
 {
     if ((m_numElems & 0x7fffffff) * 2 > m_hashMod)
         resizeTable(m_hashMod + m_hashMod + 2);

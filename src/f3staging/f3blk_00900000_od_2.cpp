@@ -5,6 +5,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00918e70
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00918e70 {
 namespace f3m_00918e70 {
 
@@ -335,7 +336,7 @@ const hkArray<hkpWorldRayCastOutput>& hkpAllRayHitCollector::getHits() const
 class hkpWorld
 {
 public:
-    void FUN_009787c0(const hkpWorldRayCastInput& input, hkpRayHitCollector& collector) const;
+    void hkpAabbPhantom_castRay_2(const hkpWorldRayCastInput& input, hkpRayHitCollector& collector) const;
 };
 
 class CollisionFilterInfo
@@ -356,12 +357,12 @@ struct RayCaster
     int unk10;
     int m_layerGroup;
 
-    hkBool FUN_00918e70(hkpWorld* world, const hkVector4& from, const hkVector4& to, hkVector4& outPos, hkVector4& outNormal);
+    hkBool bhkRagdollPenetrationUtil_castRay(hkpWorld* world, const hkVector4& from, const hkVector4& to, hkVector4& outPos, hkVector4& outNormal);
 };
 
 // pdb: bhkRagdollPenetrationUtil::castRay | bhkRagdollPenetrationUtil.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: phantomIn, fromWS, toWS, hitPointWS, hitNormalWS
-hkBool RayCaster::FUN_00918e70(hkpWorld* world, const hkVector4& from, const hkVector4& to, hkVector4& outPos, hkVector4& outNormal)
+hkBool RayCaster::bhkRagdollPenetrationUtil_castRay(hkpWorld* world, const hkVector4& from, const hkVector4& to, hkVector4& outPos, hkVector4& outNormal)
 {
     bool found = false;
     hkpWorldRayCastInput input;
@@ -372,7 +373,7 @@ hkBool RayCaster::FUN_00918e70(hkpWorld* world, const hkVector4& from, const hkV
     input.m_to = to;
     input.m_filterInfo = filterInfo;
     collector.reset();
-    world->FUN_009787c0(input, collector);
+    world->hkpAabbPhantom_castRay_2(input, collector);
     for (int i = 0; i < collector.getHits().getSize() && !found; i++)
     {
         hkpWorldRayCastOutput hit = collector.getHits()[i];
@@ -396,7 +397,7 @@ hkBool RayCaster::FUN_00918e70(hkpWorld* world, const hkVector4& from, const hkV
         input.m_filterInfo = filterInfo;
         input.m_enableShapeCollectionFilter = true;
         collector.reset();
-        world->FUN_009787c0(input, collector);
+        world->hkpAabbPhantom_castRay_2(input, collector);
         for (int i = 0; i < collector.getHits().getSize() && !found; i++)
         {
             hkpWorldRayCastOutput hit = collector.getHits()[i];

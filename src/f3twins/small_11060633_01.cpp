@@ -143,13 +143,13 @@ int C_00886240::f(int a1, int a2, T_00886240* a3, int a4, int a5, int a6, int a7
 
 extern unsigned char DAT_01091964;
 void __cdecl FUN_0088d210(int);
-void __cdecl FUN_00890410();
+void __cdecl NiD3DRenderStateGroup_InitializePools();
 void __cdecl FUN_0088ecf0();
 void __cdecl FUN_0088d410();
-void __cdecl FUN_0087e580();
+void __cdecl NiD3DShaderDeclaration__SDMInit();
 void __cdecl FUN_0089bff0();
-void __cdecl FUN_00898990();
-void __cdecl FUN_0088d000();
+void __cdecl NiD3DShaderProgramFactory__SDMInit();
+void __cdecl NiD3DShaderProgramCreatorAsm_Create();
 void __cdecl FUN_0088d050();
 void __cdecl FUN_0088cfb0();
 void __cdecl FUN_0088def0();
@@ -164,13 +164,13 @@ void FUN_0088d280()
         FUN_0088d210(0x19);
         FUN_0088d210(0x18);
         FUN_0088d210(0x17);
-        FUN_00890410();
+        NiD3DRenderStateGroup_InitializePools();
         FUN_0088ecf0();
         FUN_0088d410();
-        FUN_0087e580();
+        NiD3DShaderDeclaration__SDMInit();
         FUN_0089bff0();
-        FUN_00898990();
-        FUN_0088d000();
+        NiD3DShaderProgramFactory__SDMInit();
+        NiD3DShaderProgramCreatorAsm_Create();
         FUN_0088d050();
         FUN_0088cfb0();
         FUN_0088def0();

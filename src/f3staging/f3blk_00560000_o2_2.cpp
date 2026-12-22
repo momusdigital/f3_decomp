@@ -422,7 +422,7 @@ int unk94;
 int unk98;
 int unk9C; Value** items; unsigned short unkA4; unsigned short count; Value* get(){if(count<=0)return 0; return items[0];} };
 extern Values* DAT_0107a224;
-struct Timer { float FUN_006e2a90(); unsigned FUN_006e2ac0(); };
+struct Timer { float Calendar_GetHour(); unsigned Calendar_GetDaysPassed(); };
 extern Timer DAT_01079f68;
 extern unsigned DAT_01090bb0;
 extern float DAT_00f5dff4;
@@ -454,9 +454,9 @@ int unk5C;
 int unk60;
 int unk64;
 int unk68; int state; };
-struct Other { void FUN_00579dc0(float); };
-bool FUN_00576ba0(Obj*);
-void FUN_0048fd80(void*);
+struct Other { void Precipitation_Update(float); };
+bool Moon_UpdatePhase(Obj*);
+void Renderer_SetBackgroundColor(void*);
 struct Manager2 { double TESObjectREFR_GetRelevantWaterHeight(); };
 __forceinline bool checkThreshold(){ double limit=DAT_0107a224->get()->value; return ((Manager2*)DAT_0107a104)->TESObjectREFR_GetRelevantWaterHeight()>limit; }
 struct Obj { int unk0;
@@ -530,30 +530,30 @@ int unk10C;
 int unk110;
 int unk114;
 unsigned flags;
-void FUN_0057c650(float); void Sky_HandleClimateChange(); void Sky_UpdateWeather(); void FUN_0057b700(); void FUN_0057bac0(); void FUN_0057aaa0(); void FUN_0057cae0();
+void Sky_UpdateInterior(float); void Sky_HandleClimateChange(); void Sky_UpdateWeather(); void Sky_UpdateColors(); void Sky_UpdateFog(); void Sky_UpdateWind(); void Sky_UpdateSound();
 void Sky_Update(float dt);
 };
 // pdb: Sky::Update | Sky.obj | fnv360_0822_retail, call_seq + bridge(call_gap|caller), high
 void Obj::Sky_Update(float dt) {
  Context context(33);
  if(DAT_0107a104->unk3C) {
- time=DAT_01079f68.FUN_006e2a90();
+ time=DAT_01079f68.Calendar_GetHour();
  if(DAT_0107a104 && DAT_0107a104->unk3C && checkThreshold()) flags|=4; else flags&=~4;
- if(mode==1 && !DAT_01079858->active()) FUN_0057c650(dt);
+ if(mode==1 && !DAT_01079858->active()) Sky_UpdateInterior(dt);
  else {
  Sky_HandleClimateChange();
  if(DAT_01079858->active()) flags|=1;
- Sky_UpdateWeather(); FUN_0057b700(); FUN_0057bac0(); FUN_0057aaa0(); FUN_0057cae0();
+ Sky_UpdateWeather(); Sky_UpdateColors(); Sky_UpdateFog(); Sky_UpdateWind(); Sky_UpdateSound();
  if(c20)c20->update(this,dt); if(c24)c24->update(this,dt); if(c2c)c2c->update(this,dt); if(c28)c28->update(this,dt);
- if(((flags&0x20) && stamp<DAT_01079f68.FUN_006e2ac0()) || DAT_01079858->active()) {
- bool ok=FUN_00576ba0(this);
+ if(((flags&0x20) && stamp<DAT_01079f68.Calendar_GetDaysPassed()) || DAT_01079858->active()) {
+ bool ok=Moon_UpdatePhase(this);
  if(c30 && ok && c30->state==0) c30->state=DAT_01079858->active()?2:1;
  if(c34 && ok && c34->state==0) c34->state=DAT_01079858->active()?2:1;
- stamp=DAT_01079f68.FUN_006e2ac0();
+ stamp=DAT_01079f68.Calendar_GetDaysPassed();
  }
- if(c30)c30->update(this,dt); if(c34)c34->update(this,dt); if(c38)c38->FUN_00579dc0(dt);
+ if(c30)c30->update(this,dt); if(c34)c34->update(this,dt); if(c38)c38->Precipitation_Update(dt);
  if(fade>0.0f) fade=1.0-(float)(DAT_01090bb0-start)/(DAT_00f5dff4*1000.0); if(fade<0.0f)fade=0.0f;
- FUN_0048fd80(&unk48); flags&=~3;
+ Renderer_SetBackgroundColor(&unk48); flags&=~3;
  }
  }
 }
@@ -577,22 +577,23 @@ State578210::State578210()
 }   // namespace f3m_00578210
 
 // @f3 0x0056fc20
+// name: medium confidence, the symbol link and a separate reading agree
 extern const float DAT_00f62004,DAT_00f62010,DAT_00f6201c,DAT_00f62028,DAT_00f62034,DAT_00f62040,DAT_00f6204c;
 namespace f3m_0056fc20 {
 struct Properties56 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; unsigned unk1C;};
-struct Metric56 {float FUN_008f8410();};
+struct Metric56 {float hkpMotion_getMass_2();};
 struct Body56 {int unk00; int unk04; int unk08; int unk0C; Properties56 unk10; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; Metric56 unkD0; Properties56* Properties(){return &unk10;} unsigned Type(){Properties56* p=Properties();return p?p->unk1C:0;}};
 struct Input56 {int unk00,unk04;Body56* unk08;};
 // pdb: TESHavokUtilities::ScaleGameplayImpulseForce | TEShavokUtilities.obj | fnv360_0822_retail, call_gap_sim, low, conflict (bridge: hkpVehicleDefaultSuspension::calcSuspension)
 // pdb params: afBaseForce, apPushedBody, abUseMinMass
-float FUN_0056fc20(float scale,Input56* input,bool adjust){if(!input)return scale;Body56* body=input->unk08;unsigned type=body?body->Type():0;float value;switch(type&0x7f){case 14:value=DAT_00f62010;break;case 8:case 29:value=DAT_00f6201c;break;case 10:value=DAT_00f62028;break;case 20:value=DAT_00f6204c;break;default:value=DAT_00f62034;break;}if(adjust){float metric=body?body->unkD0.FUN_008f8410():0.0f;if(metric<DAT_00f62040)value=value*(metric/DAT_00f62040);}value=DAT_00f62004*value;value=value*scale;return value;}
+float TESHavokUtilities_ScaleGameplayImpulseForce(float scale,Input56* input,bool adjust){if(!input)return scale;Body56* body=input->unk08;unsigned type=body?body->Type():0;float value;switch(type&0x7f){case 14:value=DAT_00f62010;break;case 8:case 29:value=DAT_00f6201c;break;case 10:value=DAT_00f62028;break;case 20:value=DAT_00f6204c;break;default:value=DAT_00f62034;break;}if(adjust){float metric=body?body->unkD0.hkpMotion_getMass_2():0.0f;if(metric<DAT_00f62040)value=value*(metric/DAT_00f62040);}value=DAT_00f62004*value;value=value*scale;return value;}
 }   // namespace f3m_0056fc20
 
 // @f3 0x00573570
 extern int DAT_0106e9cc;
 namespace f3m_00573570 {
-namespace waterAlloc573 {struct Heap {void* FUN_0086b930(unsigned int);};extern Heap DAT_01090a78;}
-struct WaterScalar573 {float value;static void* operator new[](unsigned int size){return waterAlloc573::DAT_01090a78.FUN_0086b930(size);}};
+namespace waterAlloc573 {struct Heap {void* MemoryManager_Allocate(unsigned int);};extern Heap DAT_01090a78;}
+struct WaterScalar573 {float value;static void* operator new[](unsigned int size){return waterAlloc573::DAT_01090a78.MemoryManager_Allocate(size);}};
 struct bhkWaterListener {virtual ~bhkWaterListener();int unk04,unk08,unk0C,unk10;bhkWaterListener();};
 struct BGSZoneTargetListener {virtual ~BGSZoneTargetListener();int unk04;BGSZoneTargetListener();};
 struct WaterList573 {int first,count,capacity;WaterList573(){capacity=0;first=0;count=0;}~WaterList573();};
@@ -650,7 +651,7 @@ struct Thing : GameAllocator {
 };
 
 struct TlsObj {
-    void FUN_008f6d90(void* storage, unsigned int size, int pool);
+    void hkThreadMemory_deallocateChunk(void* storage, unsigned int size, int pool);
 };
 
 struct __declspec(align(16)) Info {
@@ -713,7 +714,7 @@ Info::~Info()
     if ((static_cast<unsigned int>(count) >> 31) == 0) {
         int entryCount = GetCapacity();
         TlsObj* tl = static_cast<TlsObj*>(TlsGetValue(DAT_010f3170));
-        tl->FUN_008f6d90(unk0c, entryCount * sizeof(__int64), 0x17);
+        tl->hkThreadMemory_deallocateChunk(unk0c, entryCount * sizeof(__int64), 0x17);
     }
 }
 
@@ -728,12 +729,12 @@ struct Item : RefObj, GameAllocator {
 struct C {
     NiPointer<Item> m_p0;
     NiPointer<Item> m_p1;
-    void FUN_005688b0(float f, int n);
+    void CameraCaster_Init(float f, int n);
 };
 
 // pdb: CameraCaster::Init | CameraCaster.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afRadius, aiGroup
-void C::FUN_005688b0(float f, int n)
+void C::CameraCaster_Init(float f, int n)
 {
     Thing* t = new Thing(f, 1);
     Info a;
@@ -775,10 +776,10 @@ struct Box {
     Vec4 min;
     Vec4 max;
 };
-struct Child { void FUN_0056cb70(Box* out); };
+struct Child { void bhkAabbPhantom_GetAabb(Box* out); };
 struct Target;
 struct Mgr;
-struct Sub28 { Mgr* FUN_00410f00(); };
+struct Sub28 { Mgr* ExtraDataList_GetbhkWorld(); };
 struct Obj20 { int u00, u04, u08, u0c, u10, u14, u18, u1c, u20; unsigned char flags24; unsigned char b25, b26, b27; Sub28 sub28; };
 
 // Layouts inferred from the two local callees; names remain descriptive stand-ins.
@@ -792,21 +793,21 @@ template<class T> struct ArrayView {
     int size;
     int capacityAndFlags;
 };
-void __cdecl FUN_00901f10(void* array, int elementSize);
+void __cdecl hkArrayUtil__reserveMore(void* array, int elementSize);
 struct Heap {
-    void FUN_008f6d90(void* memory, int bytes, int category);
+    void hkThreadMemory_deallocateChunk(void* memory, int bytes, int category);
 };
 extern unsigned long DAT_010f3170;
 template<class T> struct LocalArray : ArrayView<T> {
     LocalArray() { this->data=0; this->size=0; this->capacityAndFlags=(int)0x80000000u; }
     ~LocalArray() {
         if (this->capacityAndFlags >= 0)
-            static_cast<Heap*>(TlsGetValue(DAT_010f3170))->FUN_008f6d90(
+            static_cast<Heap*>(TlsGetValue(DAT_010f3170))->hkThreadMemory_deallocateChunk(
                 this->data, (this->capacityAndFlags & 0x3fffffff)*sizeof(T), 0x17);
     }
     void append(const T& value) {
         if (this->size == (this->capacityAndFlags & 0x3fffffff))
-            FUN_00901f10(this,sizeof(T));
+            hkArrayUtil__reserveMore(this,sizeof(T));
         this->data[this->size]=value;
         ++this->size;
     }
@@ -918,7 +919,7 @@ struct GameObject {
     virtual void v0fc();
     virtual bool v100();
 };
-GameObject* __cdecl FUN_0056fbf0(Collidable* collision);
+GameObject* __cdecl TESHavokUtilities_FindCollidableRef(Collidable* collision);
 struct Group {
     int unk00, unk04, unk08, unk0c, unk10, unk14;
     Target* target18;
@@ -947,9 +948,9 @@ struct Owner {
     Child* children[6];
     Obj20* obj20;
     void FUN_0056d930(Box* box, ArrayView<CollisionNode*>* a, Target* t);
-    void FUN_0056e770(Box* box, ArrayView<Group*>* a);
-    void FUN_0056d6f0(GameObject* object);
-    void FUN_0056dba0(void* object, LocalArray<Body*>* output);
+    void LoadedAreaBound_SetBodiesMotionOutsideAABB(Box* box, ArrayView<Group*>* a);
+    void LoadedAreaBound_WarpActor(GameObject* object);
+    void LoadedAreaBound_WarpBody(void* object, LocalArray<Body*>* output);
     void FUN_0056ec10();
 };
 
@@ -983,12 +984,12 @@ void Owner::FUN_0056d930(
         t->transform54->v38(&collision->bounds14, &bounds);
         if (KeepsBounds(*box,bounds)) continue;
         if ((collision->flags1c & 0x7f) != 0x1e) continue;
-        GameObject* object=FUN_0056fbf0(collision);
-        if (object && object->v100()) FUN_0056d6f0(object);
+        GameObject* object=TESHavokUtilities_FindCollidableRef(collision);
+        if (object && object->v100()) LoadedAreaBound_WarpActor(object);
     }
 }
 
-void Owner::FUN_0056e770(Box* box, ArrayView<Group*>* a)
+void Owner::LoadedAreaBound_SetBodiesMotionOutsideAABB(Box* box, ArrayView<Group*>* a)
 {
     LocalArray<Body*> candidates;
     for (int i=0; i<a->size; ++i) {
@@ -1013,7 +1014,7 @@ void Owner::FUN_0056e770(Box* box, ArrayView<Group*>* a)
         Body* body=candidates.data[i];
         if (processed.find(body) != -1) continue;
         LocalArray<Body*> related;
-        FUN_0056dba0(body ? body->object0c : 0, &related);
+        LoadedAreaBound_WarpBody(body ? body->object0c : 0, &related);
         for (int j=0; j<related.size; ++j) processed.append(related.data[j]);
     }
 }
@@ -1026,7 +1027,7 @@ void Owner::FUN_0056ec10()
     cur.min.x = FUN_00de6e60; cur.min.y = FUN_00de6e60; cur.min.z = FUN_00de6e60; cur.min.w = FUN_00de6e60;
     for (int i = 0; i < 6; i++) {
         Box b;
-        children[i]->FUN_0056cb70(&b);
+        children[i]->bhkAabbPhantom_GetAabb(&b);
         cur.max.x = MaxF(cur.max.x, b.max.x);
         cur.max.y = MaxF(cur.max.y, b.max.y);
         cur.max.z = MaxF(cur.max.z, b.max.z);
@@ -1040,15 +1041,15 @@ void Owner::FUN_0056ec10()
         Box box = cur;
         Mgr* m;
         if (obj20->flags24 & 1)
-            m = obj20->sub28.FUN_00410f00();
+            m = obj20->sub28.ExtraDataList_GetbhkWorld();
         else
             m = DAT_01071564;
         if (m) {
             Target* t = m->v98();
             if (t) {
                 FUN_0056d930(&box, &t->subE4, t);
-                FUN_0056e770(&box, &t->p28);
-                FUN_0056e770(&box, &t->p34);
+                LoadedAreaBound_SetBodiesMotionOutsideAABB(&box, &t->p28);
+                LoadedAreaBound_SetBodiesMotionOutsideAABB(&box, &t->p34);
             }
         }
     }
@@ -1058,6 +1059,7 @@ void Owner::FUN_0056ec10()
 }   // namespace f3m_0056ec10
 
 // @f3 0x0056edf0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0056edf0 {
 
 
@@ -1709,12 +1711,12 @@ public:
 class Actor : public TESObjectREFR
 {
 public:
-    bhkCharacterController* FUN_00764ea0();   // the actor's character controller, or 0
+    bhkCharacterController* MobileObject_GetCharController();   // the actor's character controller, or 0
 };
 
 namespace TESHavokUtilities
 {
-TESObjectREFR* __cdecl FUN_0056fbf0(const hkpCollidable* apCollidable);   // FindCollidableRef
+TESObjectREFR* __cdecl TESHavokUtilities_FindCollidableRef(const hkpCollidable* apCollidable);   // FindCollidableRef
 }
 
 class TESObjectCELL
@@ -1736,23 +1738,23 @@ public:
     unsigned int unk34, unk38, unk3c;
     float m_fDistance;
 
-    bool FUN_0056d2d0(TESObjectCELL* apCell, GridCellArray* apCellGrid, hkAabb* arBound);   // GetBoundFromCell
+    bool LoadedAreaBound_GetBoundFromCell(TESObjectCELL* apCell, GridCellArray* apCellGrid, hkAabb* arBound);   // GetBoundFromCell
     void FUN_0056e2d0(TESObjectCELL* apCell, hkAabb* arBound);                             // Create
     void FUN_0056ec10();                                                                    // CheckForDynamicBodiesOutsideBound
-    void FUN_0056ccd0(Actor* apActor, const NiPoint3& arCurLoc, NiPoint3& arWarpLoc);
-    void FUN_0056cc80();                                                                    // Clear
-    void FUN_0056dba0(bhkRigidBody* apBody, hkArray<hkpRigidBody*>* apBodies);             // collect child bodies
-    void FUN_0056edf0(TESObjectCELL* apCell, GridCellArray* apCellGrid);                   // Update
+    void LoadedAreaBound_FindWarpLocation(Actor* apActor, const NiPoint3& arCurLoc, NiPoint3& arWarpLoc);
+    void LoadedAreaBound_Clear();                                                                    // Clear
+    void LoadedAreaBound_WarpBody(bhkRigidBody* apBody, hkArray<hkpRigidBody*>* apBodies);             // collect child bodies
+    void LoadedAreaBound_Update(TESObjectCELL* apCell, GridCellArray* apCellGrid);                   // Update
 };
 
 // pdb: LoadedAreaBound::Update | LoadedAreaBound.obj | fnv360_1110_retail, objrun_prop, low
 // pdb params: apCell, apCellGrid
-void LoadedAreaBound::FUN_0056edf0(TESObjectCELL* apCell, GridCellArray* apCellGrid)
+void LoadedAreaBound::LoadedAreaBound_Update(TESObjectCELL* apCell, GridCellArray* apCellGrid)
 {
     if (apCell != m_pCell && apCell)
     {
         hkAabb loadedAreaAABB;
-        if (!FUN_0056d2d0(apCell, apCellGrid, &loadedAreaAABB))
+        if (!LoadedAreaBound_GetBoundFromCell(apCell, apCellGrid, &loadedAreaAABB))
             return;
         FUN_0056e2d0(apCell, &loadedAreaAABB);
         m_pCell = apCell;
@@ -1761,7 +1763,7 @@ void LoadedAreaBound::FUN_0056edf0(TESObjectCELL* apCell, GridCellArray* apCellG
     if (!apCell)
     {
         m_pCell = apCell;
-        FUN_0056cc80();
+        LoadedAreaBound_Clear();
         return;
     }
     unsigned short uscurrentFlag = 1;
@@ -1794,15 +1796,15 @@ void LoadedAreaBound::FUN_0056edf0(TESObjectCELL* apCell, GridCellArray* apCellG
                 if (buseWarp)
                 {
                     CFilter filter(phantomA[i]->getCollidable()->getCollisionFilterInfo());
-                    TESObjectREFR* pref = TESHavokUtilities::FUN_0056fbf0(phantomA[i]->getCollidable());
+                    TESObjectREFR* pref = TESHavokUtilities::TESHavokUtilities_FindCollidableRef(phantomA[i]->getCollidable());
                     if (filter.GetLayer() == 30 && pref && pref->IsActor())
                     {
                         Actor* pactor = (Actor*)pref;
                         NiPoint3 warpLoc;
-                        FUN_0056ccd0(pactor, *pactor->GetPos(), warpLoc);
+                        LoadedAreaBound_FindWarpLocation(pactor, *pactor->GetPos(), warpLoc);
                         pactor->SetPos(&warpLoc);
-                        if (pactor->FUN_00764ea0())
-                            ((bhkCharacterListener*)((char*)pactor->FUN_00764ea0() + 0x290))->SetStuckQuadruped(false);
+                        if (pactor->MobileObject_GetCharController())
+                            ((bhkCharacterListener*)((char*)pactor->MobileObject_GetCharController() + 0x290))->SetStuckQuadruped(false);
                     }
                 }
             }
@@ -1812,7 +1814,7 @@ void LoadedAreaBound::FUN_0056edf0(TESObjectCELL* apCell, GridCellArray* apCellG
                 hkpRigidBody* prb = bodyA[i];
                 if (warpedBodies.indexOf(prb) == -1)
                 {
-                    TESObjectREFR* pref = TESHavokUtilities::FUN_0056fbf0(prb->getCollidable());
+                    TESObjectREFR* pref = TESHavokUtilities::TESHavokUtilities_FindCollidableRef(prb->getCollidable());
                     if (prb && prb->getMotionType() != hkpMotion::MOTION_KEYFRAMED && prb->getMotionType() != hkpMotion::MOTION_FIXED && prb->getMotionType() != hkpMotion::MOTION_CHARACTER)
                     {
                         bhkRigidBody* pbhkRb = (bhkRigidBody*)prb->getUserData();
@@ -1837,7 +1839,7 @@ void LoadedAreaBound::FUN_0056edf0(TESObjectCELL* apCell, GridCellArray* apCellG
                         else
                         {
                             hkArray<hkpRigidBody*> warpedChildBodies;
-                            FUN_0056dba0(pbhkRb, &warpedChildBodies);
+                            LoadedAreaBound_WarpBody(pbhkRb, &warpedChildBodies);
                             for (int j = 0; j < warpedChildBodies.getSize(); j++)
                                 warpedBodies.pushBack(warpedChildBodies[j]);
                         }

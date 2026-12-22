@@ -45,7 +45,7 @@ NiSourceTexture* NiSourceTexture::Create(const NiFixedString& name, NiTexture__F
         filename->m_kHandle = newHandle;
     }
     FUN_00a57500(filename);
-    FUN_00a76960(filename, &texture->m_kDeviceFilename);
+    NiImageConverter_ConvertFilenameToPlatformSpecific(filename, &texture->m_kDeviceFilename);
 
     if (DAT_011a9594 && !reinterpret_cast<NiSourceTextureVCall*>(texture)->vfn_0ac())
     {

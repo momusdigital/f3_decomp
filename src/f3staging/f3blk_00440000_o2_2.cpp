@@ -14,7 +14,7 @@ extern unsigned short DAT_00f4a1b8;
 }
 class FUN_0044f520 {
 public:
-    virtual void FUN_0044f140();
+    virtual void TESActorBaseData_InitializeDataComponent();
     virtual void ClearData();
     virtual void CopyData(const void* other);
     unsigned int flags04;
@@ -25,7 +25,7 @@ public:
     FUN_0044f520();
 };
 // pdb: TESActorBaseData::InitializeDataComponent | TESActorBaseData.obj | fnv360_0822_retail, vtable, medium
-void FUN_0044f520::FUN_0044f140() {
+void FUN_0044f520::TESActorBaseData_InitializeDataComponent() {
     flags04 = 0;
     value08 = static_cast<unsigned short>(ActorDefaults232::DAT_00f4a194);
     value0A = 0;
@@ -42,17 +42,17 @@ void FUN_0044f520::FUN_0044f140() {
     value28 = 0;
 }
 FUN_0044f520::FUN_0044f520() : value2C(0), value30(0) {
-    FUN_0044f140();
+    TESActorBaseData_InitializeDataComponent();
 }
 }   // namespace f3m_0044f140
 
 // @f3 0x0045c010
-// Proposed name (inferred, medium confidence): TESWeightForm::GetFormWeight
+// name: inferred, medium confidence: TESWeightForm::GetFormWeight
 extern float DAT_00db38b8;
 namespace f3m_0045c010 {
 
 
-float __cdecl FUN_0045c010(int param_1) {
+float __cdecl TESWeightForm_GetFormWeight(int param_1) {
     if (param_1 != 0) {
         unsigned char index = *(unsigned char*)(param_1 + 4);
         int adjusted_param = param_1;
@@ -233,12 +233,12 @@ class Owner45f320 {
 public:
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk40, unk44, unk48, unk4C, unk50, unk54, unk58, unk5C, unk60, unk64, unk68, unk6C, unk70, unk74, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90, unk94, unk98, unk9C, unkA0, unkA4, unkA8, unkAC, unkB0, unkB4, unkB8, unkBC, unkC0, unkC4, unkC8, unkCC, unkD0, unkD4, unkD8, unkDC, unkE0, unkE4, unkE8, unkEC, unkF0, unkF4, unkF8, unkFC, unk100;
     Lock45f320 m_lock;  // at +0x104
-    void FUN_0045f320(Arg45f320* a);
+    void Animation_QueueReplacementAnimation(Arg45f320* a);
 };
 
 // pdb: Animation::QueueReplacementAnimation | Animation.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apKFModel
-void Owner45f320::FUN_0045f320(Arg45f320* a)
+void Owner45f320::Animation_QueueReplacementAnimation(Arg45f320* a)
 {
     Arg45f320* arg = *(Arg45f320* volatile*)&a;
     NiPointer45f320<RefObject45f320> hold(arg->unk08);
@@ -284,11 +284,11 @@ struct Holder {
     }
 };
 
-unsigned int __stdcall FUN_0041a4b0(Node** out);
+unsigned int __stdcall BSSimpleArray_Add(Node** out);
 
 // pdb: NavMeshArray::AddNavMesh | TESDataHandler.obj | fnv360_0822_retail, call_seq + skyrim(call_gap), high
 unsigned int __stdcall NavMeshArray_AddNavMesh(Holder h) {
-    unsigned int r = FUN_0041a4b0(&h.node);
+    unsigned int r = BSSimpleArray_Add(&h.node);
     return r;
 }
 }   // namespace f3m_00442e50

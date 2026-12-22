@@ -14,17 +14,17 @@ const GlobalObjectO2_00a7b610* NiDynamicEffect_GetRTTI()
 }
 
 extern "C" unsigned int DAT_0109ed94;
-extern "C" void __fastcall FUN_00a80580(::NiGeometry*);
-extern "C" void __cdecl FUN_00aa1460(void*, unsigned int);
+extern "C" void __fastcall NiTriBasedGeom_Destructor(::NiGeometry*);
+extern "C" void __cdecl NiMemObject_OperatorDelete(void*, unsigned int);
 
 // @fnv 0x00a89790
 // pdb: NiScreenElements::`scalar deleting destructor' | NiScreenElements.obj | fnv360_0822_retail, objrun, high
-extern "C" ::NiGeometry* __fastcall FUN_00a89790(::NiGeometry* geometry, void*, unsigned int flags)
+extern "C" ::NiGeometry* __fastcall NiScreenElements_ScalarDeletingDestructor(::NiGeometry* geometry, void*, unsigned int flags)
 {
     *reinterpret_cast<void**>(geometry) = &DAT_0109ed94;
-    FUN_00a80580(geometry);
+    NiTriBasedGeom_Destructor(geometry);
     if (flags & 1u)
-        FUN_00aa1460(geometry, sizeof(*geometry));
+        NiMemObject_OperatorDelete(geometry, sizeof(*geometry));
     return geometry;
 }
 
@@ -37,7 +37,7 @@ struct NiUpdateData
 };
 struct FUN_00a59f90_holder
 {
-    void __thiscall FUN_00a59f90(NiUpdateData& data, unsigned int value);
+    void __thiscall NiAVObject_UpdateDownwardPass(NiUpdateData& data, unsigned int value);
 };
 struct ParticleDownwardPassReceiver
 {
@@ -88,12 +88,13 @@ struct ParticleDownwardPassReceiver
     virtual void slot44();
     virtual void slot45();
     virtual void dispatch(void* data);
-    void __thiscall FUN_00c1ad90(void* data, unsigned int value);
+    void __thiscall NiParticleSystem_UpdateDownwardPass(void* data, unsigned int value);
 };
 // @fnv 0x00c1ad90
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiParticleSystem::UpdateDownwardPass | NiParticleSystem.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: UpdateData, uFlags
-void ParticleDownwardPassReceiver::FUN_00c1ad90(void* data, unsigned int value)
+void ParticleDownwardPassReceiver::NiParticleSystem_UpdateDownwardPass(void* data, unsigned int value)
 {
     NiUpdateData* update = (NiUpdateData*)data;
     if (update->deferUpdate != 0)
@@ -102,31 +103,31 @@ void ParticleDownwardPassReceiver::FUN_00c1ad90(void* data, unsigned int value)
         return;
     }
     dispatch(data);
-    ((FUN_00a59f90_holder*)this)->FUN_00a59f90(*(NiUpdateData*)data, value);
+    ((FUN_00a59f90_holder*)this)->NiAVObject_UpdateDownwardPass(*(NiUpdateData*)data, value);
 }
 
 class NiStream;
 class ParticleLinkEndpoint : public NiGeometry
 {
   public:
-    void FUN_00a80b50(NiStream&);
+    void MagicHitEffect_InitLoadGame(NiStream&);
 // @fnv 0x00a74780
     // pdb: MagicShaderHitEffect::InitLoadGame | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
     // pdb params: apEffect, apTarget
-    void FUN_00a74780(NiStream& input)
+    void MagicShaderHitEffect_InitLoadGame(NiStream& input)
     {
-        FUN_00a80b50(input);
+        MagicHitEffect_InitLoadGame(input);
     }
 };
 
-void (ParticleLinkEndpoint::*linkEndpoint)(NiStream&) = &ParticleLinkEndpoint::FUN_00a74780;
+void (ParticleLinkEndpoint::*linkEndpoint)(NiStream&) = &ParticleLinkEndpoint::MagicShaderHitEffect_InitLoadGame;
 
 class GlobalObjectO2_00a7b610;
 extern GlobalObjectO2_00a7b610 g_011f5b70;
 
 // @fnv 0x00a89780
 // pdb: NiCollisionObject::GetRTTI | NiCollisionObject.obj | fnv360_0822_retail, objrun, high
-extern "C" GlobalObjectO2_00a7b610* __cdecl FUN_00a89780()
+extern "C" GlobalObjectO2_00a7b610* __cdecl NiCollisionObject_GetRTTI()
 {
     return &g_011f5b70;
 }
@@ -142,30 +143,31 @@ struct EntryArray
     unsigned short occupied;
     unsigned short growBy;
 
-    void FUN_0096ad30(unsigned int size);
-    void FUN_0096ae90(unsigned int position, char* const& entry);
+    void NiTArray_SetSize_3(unsigned int size);
+    void NiTArray_SetAt(unsigned int position, char* const& entry);
 
     void Append(char* const& entry)
     {
         const unsigned int position = end;
         if (position >= capacity)
-            FUN_0096ad30(position + growBy);
-        FUN_0096ae90(position, entry);
+            NiTArray_SetSize_3(position + growBy);
+        NiTArray_SetAt(position, entry);
     }
 };
 
 extern const char* const g_011f4a20_arg1;
-void __stdcall FUN_00a80e70(EntryArray*);
-char* __cdecl FUN_00a7d330(const char*);
+void __stdcall NiBSplineFloatInterpolator_GetViewerStrings(EntryArray*);
+char* __cdecl NiGetViewerString_2(const char*);
 }
 
 // @fnv 0x00a897c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBSplineCompFloatInterpolator::GetViewerStrings | NiBSplineCompFloatInterpolator.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkStrings
-void __stdcall FUN_00a897c0(TriGeomViewerDetail::EntryArray* entries)
+void __stdcall NiBSplineCompFloatInterpolator_GetViewerStrings(TriGeomViewerDetail::EntryArray* entries)
 {
-    TriGeomViewerDetail::FUN_00a80e70(entries);
-    char* label = TriGeomViewerDetail::FUN_00a7d330(TriGeomViewerDetail::g_011f4a20_arg1);
+    TriGeomViewerDetail::NiBSplineFloatInterpolator_GetViewerStrings(entries);
+    char* label = TriGeomViewerDetail::NiGetViewerString_2(TriGeomViewerDetail::g_011f4a20_arg1);
     entries->Append(label);
 }
 
@@ -174,16 +176,16 @@ class BinaryDataRecord;
 class LineReceiver : public ::NiGeometry
 {
   public:
-    void FUN_00a80bf0(BinaryDataRecord& stream);
-    void FUN_00a9b180(BinaryDataRecord& stream);
+    void Projectile_SaveGame(BinaryDataRecord& stream);
+    void GrenadeProjectile_SaveGame(BinaryDataRecord& stream);
 };
 
 // @fnv 0x00a9b180
 // pdb: GrenadeProjectile::SaveGame | GrenadeProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void LineReceiver::FUN_00a9b180(BinaryDataRecord& stream)
+void LineReceiver::GrenadeProjectile_SaveGame(BinaryDataRecord& stream)
 {
-    FUN_00a80bf0(stream);
+    Projectile_SaveGame(stream);
 }
 }
 
@@ -192,14 +194,14 @@ class NiGeometryData;
 class ParticleDataEndpoint : public ::NiGeometry
 {
   public:
-    void FUN_00a80680(NiGeometryData*);
-    virtual void FUN_00c1ad80(NiGeometryData*);
+    void NiGeometry_IsEqual(NiGeometryData*);
+    virtual void NiLines_IsEqual(NiGeometryData*);
 };
 
 // @fnv 0x00c1ad80
 // pdb: NiLines::IsEqual | NiLines.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: pkObject
-void ParticleDataEndpoint::FUN_00c1ad80(NiGeometryData* replacement)
+void ParticleDataEndpoint::NiLines_IsEqual(NiGeometryData* replacement)
 {
-    FUN_00a80680(replacement);
+    NiGeometry_IsEqual(replacement);
 }

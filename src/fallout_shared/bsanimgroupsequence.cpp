@@ -35,7 +35,7 @@ struct TargetClass
     char _pad[0x40];
     NiControllerManager* field40;
     int NiControllerSequence_ResolveTransformInterpolators(int, int);
-    int FUN_004eedd0(int, int);
+    int PathingLocation_Constructor(int, int);
 };
 // Returns the result of NiControllerSequence_ResolveTransformInterpolators with a1 and the value GetStringAtOffset returns for a2 on field40.
 // @f3 0x005fd4b0
@@ -70,7 +70,7 @@ extern int DAT_00dc4dc0;
 
 // pdb: PathingLocation::PathingLocation | PathingLocation.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aLocation, apRef
-int TargetClass::FUN_004eedd0(int a, int b)
+int TargetClass::PathingLocation_Constructor(int a, int b)
 {
     ArgumentObjectView6* p = (ArgumentObjectView6*)b;
     TargetTableView6* self = reinterpret_cast<TargetTableView6*>(this);

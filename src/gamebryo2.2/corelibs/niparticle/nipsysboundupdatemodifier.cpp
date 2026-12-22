@@ -4,21 +4,22 @@
 struct NiParticleSystem;
 struct NiPSysModifier_shell
 {
-    void FUN_00c31640(NiParticleSystem*);
-    void FUN_00c2dc70(NiParticleSystem* system);
+    void BaseProcess_SetCurrentProcedureIndex(NiParticleSystem*);
+    void NiPSysBoundUpdateModifier_SetSystemPointer(NiParticleSystem* system);
 };
-// Clears the flag at offset 0xd9 on the previously attached system, sets it on the new system, then calls FUN_00c31640.
+// Clears the flag at offset 0xd9 on the previously attached system, sets it on the new system, then calls BaseProcess_SetCurrentProcedureIndex.
 // @fnv 0x00c2dc70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysBoundUpdateModifier::SetSystemPointer | NiPSysBoundUpdateModifier.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkTarget
-void NiPSysModifier_shell::FUN_00c2dc70(NiParticleSystem* system)
+void NiPSysModifier_shell::NiPSysBoundUpdateModifier_SetSystemPointer(NiParticleSystem* system)
 {
     NiParticleSystem* pOldSystem = *(NiParticleSystem**)((char*)this + 0x10);
     if (pOldSystem)
         ((char*)pOldSystem)[0xd9] = 0;
     if (system)
         ((char*)system)[0xd9] = 1;
-    FUN_00c31640(system);
+    BaseProcess_SetCurrentProcedureIndex(system);
 }
 
 struct MM
@@ -33,10 +34,10 @@ struct NiPSysBoundUpdateModifier
     void* _vptr;
     char _pad[0x18];
     void* m_pkBounds;
-    void FUN_00c31750();
+    void NiPSysModifier_Destructor();
     void* Destroy(unsigned int);
 };
-// Restores the vtable, frees the stored pointer via the memory manager, calls FUN_00c31750, and optionally deletes this with size 0x20.
+// Restores the vtable, frees the stored pointer via the memory manager, calls NiPSysModifier_Destructor, and optionally deletes this with size 0x20.
 // @fnv 0x00c2dca0
 // pdb: NiPSysBoundUpdateModifier::`scalar deleting destructor' | NiPSysBoundUpdateModifier.obj | fnv360_0822_retail, objrun, high
 void* NiPSysBoundUpdateModifier::Destroy(unsigned int auiFlags)
@@ -44,7 +45,7 @@ void* NiPSysBoundUpdateModifier::Destroy(unsigned int auiFlags)
     void* p = m_pkBounds;
     *(void**)this = (void*)&DAT_010c0134;
     g_memoryManager._DeallocateAlias(p);
-    FUN_00c31750();
+    NiPSysModifier_Destructor();
     if (auiFlags & 1)
         _delete(this, 0x20);
     return this;
@@ -119,12 +120,12 @@ struct NiPSysModifier
 struct NiPSysBoundUpdateModifier : NiPSysModifier
 {
     short m_s;
-    void FUN_00c2e3f0(NiStream&);
+    void SaveBinary(NiStream&);
 };
 // @fnv 0x00c2e3f0
 // pdb: NiPSysBoundUpdateModifier::SaveBinary | NiPSysBoundUpdateModifier.obj | fnv360_0822_retail, objrun, medium, conflict (bridge: NiPSysColliderManager::SaveBinary)
 // pdb params: kStream
-void NiPSysBoundUpdateModifier::FUN_00c2e3f0(NiStream& stream)
+void NiPSysBoundUpdateModifier::SaveBinary(NiStream& stream)
 {
     FUN_00c31950(stream);
     NiBinaryStream* __restrict out = stream.m_pBackingStream;
@@ -380,25 +381,25 @@ struct NiStrTable
 struct StrArr;
 struct Base00c319e0
 {
-    void FUN_00c319e0(StrArr* arr);
+    void NiPSysModifier_GetViewerStrings(StrArr* arr);
 };
 
-extern "C" char* __cdecl FUN_00a7d330(char* s);
-extern "C" char* __cdecl FUN_00a7d450(const char* key, unsigned short value);
+extern "C" char* __cdecl NiGetViewerString_2(char* s);
+extern "C" char* __cdecl NiGetViewerString_4(const char* key, unsigned short value);
 
 struct FUN_00c2e430_shell : Base00c319e0, NiPSysBoundUpdateModifier
 {
-    void FUN_00c2e430(NiStream& stream);
+    void NiPSysBoundUpdateModifier_GetViewerStrings(NiStream& stream);
 };
 
 // @fnv 0x00c2e430
 // pdb: NiPSysBoundUpdateModifier::GetViewerStrings | NiPSysBoundUpdateModifier.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void FUN_00c2e430_shell::FUN_00c2e430(NiStream& stream)
+void FUN_00c2e430_shell::NiPSysBoundUpdateModifier_GetViewerStrings(NiStream& stream)
 {
-    Base00c319e0::FUN_00c319e0(reinterpret_cast<StrArr*>(&stream));
-    reinterpret_cast<NiStrTable&>(stream).Add(FUN_00a7d330((char*)g_01202788));
-    reinterpret_cast<NiStrTable&>(stream).Add(FUN_00a7d450("Update Skip", *(unsigned short*)((char*)this + 0x18)));
+    Base00c319e0::NiPSysModifier_GetViewerStrings(reinterpret_cast<StrArr*>(&stream));
+    reinterpret_cast<NiStrTable&>(stream).Add(NiGetViewerString_2((char*)g_01202788));
+    reinterpret_cast<NiStrTable&>(stream).Add(NiGetViewerString_4("Update Skip", *(unsigned short*)((char*)this + 0x18)));
 }
 
 class NiPoint3
@@ -530,14 +531,14 @@ struct ModifierHost
     NiBound* m_pkBounds;
 
     void FUN_00c2d720(short count);
-    void FUN_00c2dce0(float fTime, NiParticleSystem* pkTarget);
+    void NiPSysBoundUpdateModifier_UpdateMeshBounds(float fTime, NiParticleSystem* pkTarget);
 };
 
 // Merges particle bounds into the current bound slot, resets the remaining slots, and advances m_usCurrentBound cyclically.
 // @fnv 0x00c2dce0
 // pdb: NiPSysBoundUpdateModifier::UpdateMeshBounds | NiPSysBoundUpdateModifier.obj | fnv360_0822_retail, objrun, medium
 // pdb params: fTime, pkMeshData
-void ModifierHost::FUN_00c2dce0(float fTime, NiParticleSystem* pkTarget)
+void ModifierHost::NiPSysBoundUpdateModifier_UpdateMeshBounds(float fTime, NiParticleSystem* pkTarget)
 {
     unsigned short usNumParticles = pkTarget->m_usNumParticles;
     BoundDataBlock* pkData = pkTarget->m_pUserData;
@@ -630,7 +631,7 @@ struct BoundPoint : NiPoint3
 };
 struct FUN_00c25db0_shell
 {
-    unsigned short FUN_00c25db0(unsigned short);
+    unsigned short BSStripPSysData_GetPointCount(unsigned short);
 };
 struct FUN_00c25e40_shell
 {
@@ -664,13 +665,13 @@ struct BoundUpdater
     short m_usUpdateSkip;
     unsigned short m_usCurrentBound;
     NiBound* m_pkBounds;
-    void FUN_00c2d880(float, TESBoundObjectBounds*);
+    void NiPSysBoundUpdateModifier_UpdateStripBounds(float, TESBoundObjectBounds*);
 };
 // Computes the bounding sphere for the current bound slot from position and radius data, merges it into the overall bound, and advances the current bound index.
 // @fnv 0x00c2d880
 // pdb: NiPSysBoundUpdateModifier::UpdateStripBounds | NiPSysBoundUpdateModifier.obj | fnv360_0822_retail, objrun, medium
 // pdb params: fTime, pkStripData
-void BoundUpdater::FUN_00c2d880(float time, TESBoundObjectBounds* apBounds)
+void BoundUpdater::NiPSysBoundUpdateModifier_UpdateStripBounds(float time, TESBoundObjectBounds* apBounds)
 {
     unsigned short count = apBounds->count;
     if (m_usUpdateSkip == -1)
@@ -685,7 +686,7 @@ void BoundUpdater::FUN_00c2d880(float time, TESBoundObjectBounds* apBounds)
     float fMaxZ = fMinZ;
     for (int i = m_usCurrentBound; i < count; i += stride)
     {
-        unsigned short n = ((FUN_00c25db0_shell*)apBounds)->FUN_00c25db0((unsigned short)i);
+        unsigned short n = ((FUN_00c25db0_shell*)apBounds)->BSStripPSysData_GetPointCount((unsigned short)i);
         for (unsigned short j = 0; j < n; ++j)
         {
             NiPoint3* p = apBounds->GetSlotData((unsigned short)i, j);
@@ -817,8 +818,8 @@ struct BoundUpdateModifier
     LocalBound* m_pkBounds;
     void UpdateBounds(float fTime, NiPSysData* pkData);
     void FUN_00c2d720(int iCount);
-    void FUN_00c2dce0(float fTime, NiPSysData* pkData);
-    void FUN_00c2d880(float fTime, NiPSysData* pkData);
+    void NiPSysBoundUpdateModifier_UpdateMeshBounds(float fTime, NiPSysData* pkData);
+    void NiPSysBoundUpdateModifier_UpdateStripBounds(float fTime, NiPSysData* pkData);
 };
 // Computes the particle system's bounding sphere from sampled positions and radii, merging previous samples and storing the result in pkData->m_kBound.
 // @fnv 0x00c2df20
@@ -836,12 +837,12 @@ void BoundUpdateModifier::UpdateBounds(float fTime, NiPSysData* pkData)
     }
     if (pkData->IsKindOfType(&g_012027c0))
     {
-        FUN_00c2dce0(fTime, pkData);
+        NiPSysBoundUpdateModifier_UpdateMeshBounds(fTime, pkData);
         return;
     }
     if (pkData->IsKindOfType(&g_01202680))
     {
-        FUN_00c2d880(fTime, pkData);
+        NiPSysBoundUpdateModifier_UpdateStripBounds(fTime, pkData);
         return;
     }
     if (m_usUpdateSkip == -1)

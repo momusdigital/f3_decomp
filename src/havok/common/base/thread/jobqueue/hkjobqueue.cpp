@@ -10,7 +10,7 @@ struct Bucket
     int unk08;
     int unk0C;
     int unk10;
-    void FUN_00d056d0(int);
+    void hkQueue_setCapacity(int);
 };
 struct Registry
 {
@@ -143,7 +143,7 @@ struct Owner
     int count;
     Registry* FUN_00d04400(RequestContext*);
     void FUN_00d04420(Registry*);
-    void FUN_00d04a80(int, int);
+    void InitHkClass_hkbVariableSetTarget(int, int);
 };
 
 struct Item
@@ -425,7 +425,7 @@ struct __declspec(align(16)) D049D0LockInfo
     int unk16C;
 };
 
-extern "C" void __cdecl FUN_00cb1260(void* dst, const void* src, int nbytes);
+extern "C" void __cdecl hkString_memCpy(void* dst, const void* src, int nbytes);
 
 struct __declspec(align(16)) D04B90Object
 {
@@ -592,7 +592,7 @@ struct hkQueue128
     int m_pTail;
     int m_iNodeCount;
 
-    void FUN_00d056d0(int n);
+    void hkQueue_setCapacity(int n);
 };
 
 // Grows the underlying element array to at least n slots, copying existing nodes and resetting the ring indices.
@@ -602,13 +602,13 @@ extern void* (__stdcall* DAT_00d9b080)(void* allocator);
 struct S_00d056a0_Heap
 {
     S_00d056a0_Elem* FUN_008f6d30(int numBytes, int tag);
-    void FUN_008f6d90(S_00d056a0_Elem* p, int numBytes, int tag);
+    void hkThreadMemory_deallocateChunk(S_00d056a0_Elem* p, int numBytes, int tag);
 };
 extern "C" void __cdecl FUN_009234e0(void* dst, const void* src, int nbytes);
 
 // pdb: hkQueue<hkJobQueue::JobQueueEntry>::setCapacity | hkJobQueue.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: n
-void hkQueue128::FUN_00d056d0(int aiMinCapacity)
+void hkQueue128::hkQueue_setCapacity(int aiMinCapacity)
 {
     if (m_pRayCursor < aiMinCapacity)
     {
@@ -644,7 +644,7 @@ void hkQueue128::FUN_00d056d0(int aiMinCapacity)
         if (oldCapacity) {
             S_00d056a0_Elem* oldData = m_data;
             S_00d056a0_Heap* oldHeap = (S_00d056a0_Heap*)DAT_00d9b080(DAT_010f3170);
-            oldHeap->FUN_008f6d90(oldData, oldCapacity * (int)sizeof(S_00d056a0_Elem), 0x17);
+            oldHeap->hkThreadMemory_deallocateChunk(oldData, oldCapacity * (int)sizeof(S_00d056a0_Elem), 0x17);
         }
 
         m_data = newData;
@@ -657,7 +657,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" const char str_010c41f8[];
 
 extern unsigned long DAT_0126835c;
-extern "C" void __cdecl FUN_00cb1260(void* dst, const void* src, int nbytes);
+extern "C" void __cdecl hkString_memCpy(void* dst, const void* src, int nbytes);
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -705,14 +705,14 @@ struct S_00d05020_Queue
     int m_pTail;
     int m_iNodeCount;
 
-    void FUN_00d056d0(int capacity);
+    void hkQueue_setCapacity(int capacity);
 
     void increaseCapacity()
     {
         if (m_pRayCursor == 0)
-            FUN_00d056d0(8);
+            hkQueue_setCapacity(8);
         else
-            FUN_00d056d0(m_pRayCursor * 2);
+            hkQueue_setCapacity(m_pRayCursor * 2);
     }
 
     void enqueueInFront(const S_00d05020_Job& element)

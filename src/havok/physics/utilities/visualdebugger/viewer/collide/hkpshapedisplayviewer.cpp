@@ -3,7 +3,7 @@
 
 struct FUN_00d65970_stub
 {
-    void FUN_00d65970(int);
+    void hkpShapeDisplayViewer_addWorld(int);
 };
 struct FUN_00d65f70_class
 {
@@ -15,17 +15,17 @@ struct FUN_00d65f70_class
     int m_14;
     int m_18;
     int m_1c;
-    void FUN_00d65f70();
+    void hkpShapeDisplayViewer_init();
 };
-// If m_1c is set, iterates its count at offset 0x70 and calls FUN_00d65970 on each entry from the array at 0x6c.
+// If m_1c is set, iterates its count at offset 0x70 and calls hkpShapeDisplayViewer_addWorld on each entry from the array at 0x6c.
 // @fnv 0x00d65f70
 // pdb: hkpShapeDisplayViewer::init | hkpShapeDisplayViewer.obj | fnv360_0822_retail, vtable, medium
-void FUN_00d65f70_class::FUN_00d65f70()
+void FUN_00d65f70_class::hkpShapeDisplayViewer_init()
 {
     if (m_1c)
     {
         for (int i = 0; i < *(int*)(m_1c + 0x70); ++i)
-            ((FUN_00d65970_stub*)((char*)this - 8))->FUN_00d65970(*(*(int**)(m_1c + 0x6c) + i));
+            ((FUN_00d65970_stub*)((char*)this - 8))->hkpShapeDisplayViewer_addWorld(*(*(int**)(m_1c + 0x6c) + i));
     }
 }
 
@@ -183,16 +183,16 @@ struct BSAudio
 void* __cdecl FUN_00c85750();
 struct FUN_00d657d0_class
 {
-    FUN_00d657d0_class* FUN_00d657d0(int);
+    FUN_00d657d0_class* InitHkClass_hkNullCollisionFilter_2(int);
 };
 // Allocates a 0x74-byte object from the audio allocator, initializes it with context, and returns a pointer 8 bytes into it, or null on failure.
 // @fnv 0x00d65910
-void* __cdecl FUN_00d65910(void* context)
+void* __cdecl hkpMousePickingViewer_create(void* context)
 {
     BSAudio* audio = (BSAudio*)FUN_00c85750();
     FUN_00d657d0_class* result = (FUN_00d657d0_class*)audio->allocator->allocate(0x74);
     *(unsigned short*)((char*)result + 4) = 0x74;
-    result = result->FUN_00d657d0((int)context);
+    result = result->InitHkClass_hkNullCollisionFilter_2((int)context);
     if (result)
         return (char*)result + 8;
     return 0;
@@ -210,31 +210,31 @@ struct GlobalObjectO2_00d472a0
 };
 extern hkProcessFactory* FUN_00dd9380;
 extern GlobalObjectO2_00d472a0 g_01268f2c;
-extern void* __cdecl FUN_00d65910(void*);
+extern void* __cdecl hkpMousePickingViewer_create(void*);
 
 // @fnv 0x00d65950
 // pdb: hkpMousePickingViewer::registerViewer | hkpMousePickingViewer.obj | fnv360_0822_debug, udata, high
 // pdb: hkpMousePickingViewer::registerViewer | hkpMousePickingViewer.obj | fnv360_0822_debug, udata, high (was: RegisterShapesProcess)
 void hkpMousePickingViewer_registerViewer()
 {
-    void* process = FUN_00dd9380->FUN_00dd9380("Shapes", (void*)&FUN_00d65910);
+    void* process = FUN_00dd9380->FUN_00dd9380("Shapes", (void*)&hkpMousePickingViewer_create);
     *(void**)((char*)&g_01268f2c + 0xB4) = process;
 }
 
 struct Target
 {
-    void FUN_00d65970();
+    void hkpShapeDisplayViewer_addWorld();
 };
 struct Adjustor
 {
-    void FUN_00d65fb0();
+    void hkpShapeDisplayViewer_worldAddedCallback();
 };
 // @fnv 0x00d65fb0
 // pdb: hkpShapeDisplayViewer::worldAddedCallback | hkpShapeDisplayViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void Adjustor::FUN_00d65fb0()
+void Adjustor::hkpShapeDisplayViewer_worldAddedCallback()
 {
-    ((Target*)((char*)this - 0x20))->FUN_00d65970();
+    ((Target*)((char*)this - 0x20))->hkpShapeDisplayViewer_addWorld();
 }
 
 extern int g_D661D0Value;
@@ -259,13 +259,13 @@ struct FUN_00d652a0_cls
     int m_10;
     int m_14;
     int m_18;
-    void FUN_00d652a0(int arg);
+    void hkpShapeDisplayViewer_synchronizeTransforms(int arg);
 };
 
 // @fnv 0x00d652a0
 // pdb: hkpShapeDisplayViewer::synchronizeTransforms | hkpShapeDisplayViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void FUN_00d652a0_cls::FUN_00d652a0(int arg)
+void FUN_00d652a0_cls::hkpShapeDisplayViewer_synchronizeTransforms(int arg)
 {
     v10(m_18, arg);
 }
@@ -284,7 +284,7 @@ struct BSAudio;
 struct OwnerObject
 {
     int FindItemIndex(int);
-    void FUN_00d65fc0(int);
+    void hkpShapeDisplayViewer_removeWorld(int);
 };
 
 struct FUN_00d66160_cls
@@ -297,20 +297,20 @@ struct FUN_00d66160_cls
     int m_14;
     int m_18;
     int m_1c;
-    void FUN_00d66160(int arg);
+    void hkpShapeDisplayViewer_worldRemovedCallback(int arg);
 };
 
-// Calls FindItemIndex on the owner object at this-0x20 and, if the result is non-negative, passes it to FUN_00d65fc0.
+// Calls FindItemIndex on the owner object at this-0x20 and, if the result is non-negative, passes it to hkpShapeDisplayViewer_removeWorld.
 // @fnv 0x00d66160
 // pdb: hkpShapeDisplayViewer::worldRemovedCallback | hkpShapeDisplayViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void FUN_00d66160_cls::FUN_00d66160(int arg)
+void FUN_00d66160_cls::hkpShapeDisplayViewer_worldRemovedCallback(int arg)
 {
     OwnerObject* pOwner = (OwnerObject*)((char*)this - 0x20);
     int result = pOwner->FindItemIndex(arg);
     if (result >= 0)
     {
-        pOwner->FUN_00d65fc0(result);
+        pOwner->hkpShapeDisplayViewer_removeWorld(result);
     }
 }
 
@@ -498,33 +498,33 @@ struct FUN_00d64650_cls
     int m_2c;
     SpawnList m_30;
 
-    void FUN_00d64650(SpawnOwner* a1);
+    void hkpSweptTransformDisplayViewer_addWorld(SpawnOwner* a1);
 };
 
 // @f3 0x009f1190
 extern "C" void* DAT_010f3170;
 extern "C" void* (__stdcall* DAT_00d9b080)(void*);
-struct PoolD64650 { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44; void* free48; int count4c; void* FUN_008f6800(int sizeClass, int type); };
+struct PoolD64650 { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44; void* free48; int count4c; void* hkThreadMemory_onRowEmpty(int sizeClass, int type); };
 inline void* operator new(unsigned int, PoolD64650* pool) throw()
 {
     void* r = pool->free48;
     if (r) { --pool->count4c; pool->free48 = *(void**)r; return r; }
-    return pool->FUN_008f6800(2, 0x35);
+    return pool->hkThreadMemory_onRowEmpty(2, 0x35);
 }
-struct SpawnOwnerD64650 { void FUN_00903ae0(void*); void FUN_00903be0(void*); };
-extern "C" void __cdecl FUN_00901f10(SpawnList*, int);
+struct SpawnOwnerD64650 { void hkpWorld_addEntityListener(void*); void FUN_00903be0(void*); };
+extern "C" void __cdecl hkArrayUtil__reserveMore(SpawnList*, int);
 // pdb: hkpSweptTransformDisplayViewer::addWorld | hkpSweptTransformDisplayViewer.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: world
-void FUN_00d64650_cls::FUN_00d64650(SpawnOwner* owner)
+void FUN_00d64650_cls::hkpSweptTransformDisplayViewer_addWorld(SpawnOwner* owner)
 {
-    ((SpawnOwnerD64650*)owner)->FUN_00903ae0(this ? (char*)this + 0x28 : 0);
+    ((SpawnOwnerD64650*)owner)->hkpWorld_addEntityListener(this ? (char*)this + 0x28 : 0);
     ((SpawnOwnerD64650*)owner)->FUN_00903be0(this ? (char*)this + 0x2c : 0);
     PoolD64650* pool = (PoolD64650*)DAT_00d9b080(DAT_010f3170);
     PendingNode* node = ::new (pool) PendingNode();
     node->m_pSharedOwner = owner;
     SpawnList* list = &m_30;
     if (list->m_uiItemCount == (list->m_capBits & 0x3fffffff))
-        FUN_00901f10(list, 4);
+        hkArrayUtil__reserveMore(list, 4);
     list->m_data[list->m_uiItemCount++] = node;
     for (int i = 0; i < owner->m_2c; ++i)
     {
@@ -561,11 +561,11 @@ struct D65610Prim
 };
 struct D65610Sec
 {
-    virtual void FUN_00d65610(D66180Entity* e);
+    virtual void hkpShapeDisplayViewer_inactiveEntityMovedCallback(D66180Entity* e);
 };
 struct D65610Self : D65610Prim, D65610Sec
 {
-    void FUN_00d65610(D66180Entity* e);
+    void hkpShapeDisplayViewer_inactiveEntityMovedCallback(D66180Entity* e);
 };
 
 // Calls v10 on the stored object with the entity's offset 0xf0 pointer, the result of GetProperty1134(e), and DAT_01268fe0.
@@ -573,7 +573,7 @@ struct D65610Self : D65610Prim, D65610Sec
 extern int DAT_01269cd8;
 // pdb: hkpShapeDisplayViewer::inactiveEntityMovedCallback | hkpShapeDisplayViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: entity
-void D65610Self::FUN_00d65610(D66180Entity* pEntity)
+void D65610Self::hkpShapeDisplayViewer_inactiveEntityMovedCallback(D66180Entity* pEntity)
 {
     D65610Obj* obj = m_pEntryObject;
     char* p = (char*)pEntity;
@@ -650,12 +650,12 @@ struct FUN_00d657d0_cls
     int m_70;
 
     void FUN_00ddccb0(ShapeList* a1);
-    FUN_00d657d0_cls* FUN_00d657d0(ShapeList* a1);
+    FUN_00d657d0_cls* InitHkClass_hkNullCollisionFilter_2(ShapeList* a1);
 };
 
 // Initializes vtables, ShapeSub members, and flags, then searches a1 for a ShapeDisplayViewerOptions item to set m_60.
 // @fnv 0x00d657d0
-FUN_00d657d0_cls* FUN_00d657d0_cls::FUN_00d657d0(ShapeList* apShapes)
+FUN_00d657d0_cls* FUN_00d657d0_cls::InitHkClass_hkNullCollisionFilter_2(ShapeList* apShapes)
 {
     int i;
     FUN_00ddccb0(apShapes);
@@ -792,7 +792,7 @@ struct Watch2_d65f
 
 struct Agent_d65f
 {
-    void FUN_00c917a0(Listener_d65f* listener);
+    void hkpWorld_removeEntityListener(Listener_d65f* listener);
     void ClearValue(Watch2_d65f* watch);
 };
 
@@ -821,14 +821,14 @@ struct Phantom_d65f : Base_d65f, Listener_d65f, Watch2_d65f
 {
     hkArray_d65f<Node_d65f*> m_kNodeCollection;
     void FUN_00d65750(int index);
-    void FUN_00d65fc0(int index);
+    void hkpShapeDisplayViewer_removeWorld(int index);
 };
 
-// Calls FUN_00c917a0 and ClearValue on the node's collision agent with this, calls FUN_00d65750, then deletes the node and removes it from m_kNodeCollection.
+// Calls hkpWorld_removeEntityListener and ClearValue on the node's collision agent with this, calls FUN_00d65750, then deletes the node and removes it from m_kNodeCollection.
 // @fnv 0x00d65fc0
-void Phantom_d65f::FUN_00d65fc0(int index)
+void Phantom_d65f::hkpShapeDisplayViewer_removeWorld(int index)
 {
-    m_kNodeCollection[index]->m_pCollisionAgent->FUN_00c917a0(this);
+    m_kNodeCollection[index]->m_pCollisionAgent->hkpWorld_removeEntityListener(this);
     m_kNodeCollection[index]->m_pCollisionAgent->ClearValue(this);
     FUN_00d65750(index);
     delete m_kNodeCollection[index];
@@ -883,7 +883,7 @@ struct TtShapeDisplayInner
     bool m_flag34;
 
     TtShapeDisplayOuter* GetOuter();
-    void FUN_00d65520(int arg);
+    void hkpShapeDisplayViewer_postSimulationCallback(int arg);
 };
 
 struct TtShapeDisplayOuter : TtShapeDisplayBase, TtShapeDisplayInner
@@ -913,7 +913,7 @@ static void __forceinline TtPushEvent(const char* name)
 // @fnv 0x00d65520
 // pdb: hkpShapeDisplayViewer::postSimulationCallback | hkpShapeDisplayViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void TtShapeDisplayInner::FUN_00d65520(int arg)
+void TtShapeDisplayInner::hkpShapeDisplayViewer_postSimulationCallback(int arg)
 {
     TtPushEvent("TthkpShapeDisplayViewer");
     if (!m_flag34)
@@ -925,23 +925,23 @@ void TtShapeDisplayInner::FUN_00d65520(int arg)
     TtPushEvent("Et");
 }
 
-// sub ecx,8; jmp FUN_00d661f0: adjustor thunk from multiple inheritance.
+// sub ecx,8; jmp InitHkClass_hkConstraintInstance_2: adjustor thunk from multiple inheritance.
 struct PrimaryBase
 {
-    virtual void FUN_00d661f0();
+    virtual void InitHkClass_hkConstraintInstance_2();
     int unk04;
 };
 
 struct SecondaryBase
 {
-    virtual void FUN_00d661f0();
+    virtual void InitHkClass_hkConstraintInstance_2();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d661f0
-    virtual void FUN_00d661f0();
+    virtual void InitHkClass_hkConstraintInstance_2();
 };
 
 Derived::Derived()
@@ -1209,7 +1209,7 @@ struct Node
     int unk24;
     Group** m_28;
     int m_2c;
-    float FUN_00c91020();
+    float hkpWorld_getCurrentTime();
 };
 
 class S00d653f0_Obj
@@ -1242,16 +1242,16 @@ class S00d653f0_Obj
     int unk60;
     int unk64;
     float m_68;
-    void FUN_00d653f0(Visitor* a1, Node* a2);
+    void hkpShapeDisplayViewer_synchronizeTransforms_2(Visitor* a1, Node* a2);
 };
 
-// Calls a1->v04 with each item's SweepTransform result and property pointer, using m_68 (or a2->FUN_00c91020() if m_68 is not positive), between v18 and v19.
+// Calls a1->v04 with each item's SweepTransform result and property pointer, using m_68 (or a2->hkpWorld_getCurrentTime() if m_68 is not positive), between v18 and v19.
 // @f3 0x009f2350
 // The pack's Item carries three more dwords than this image's item, and the
 // float->vec sweep sub-object sits at 0xd0 here. ItemFix restates the image layout.
 struct CpuObject
 {
-    float FUN_00c91020();
+    float hkpWorld_getCurrentTime();
 };
 
 struct ItemFix
@@ -1285,9 +1285,9 @@ struct ItemFix
 
 // pdb: hkpShapeDisplayViewer::synchronizeTransforms | hkpShapeDisplayViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: displayHandler, world
-void S00d653f0_Obj::FUN_00d653f0(Visitor* apVisitor, Node* apNode)
+void S00d653f0_Obj::hkpShapeDisplayViewer_synchronizeTransforms_2(Visitor* apVisitor, Node* apNode)
 {
-    float f = (m_68 > 0.0f) ? m_68 : ((CpuObject*)apNode)->FUN_00c91020();
+    float f = (m_68 > 0.0f) ? m_68 : ((CpuObject*)apNode)->hkpWorld_getCurrentTime();
     apVisitor->v16();
     int i = 0;
     if (apNode->m_2c > 0)
@@ -1352,7 +1352,7 @@ struct Singleton
 
 extern void* g_01268fe0;
 Singleton* __cdecl FUN_00c85750();
-void __cdecl FUN_00c908c0(void* a, ArrayStruct* arr, int sz, int elem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* a, ArrayStruct* arr, int sz, int elem);
 
 struct Shell
 {
@@ -1388,7 +1388,7 @@ void Shell::FUN_00d65750(int index)
     int iCapacity = arr->m_iCapacity & 0x3fffffff;
     if (iCapacity < 0)
     {
-        FUN_00c908c0(pContext, arr, (iCapacity * 2) > 0 ? iCapacity * 2 : 0, 4);
+        InitSetting_iMaxArrowsInQuiver(pContext, arr, (iCapacity * 2) > 0 ? iCapacity * 2 : 0, 4);
     }
     arr->m_iArrayLength = 0;
 }
@@ -1409,14 +1409,14 @@ struct AudioVoiceHost
 // The channel that owns a playback buffer.
 struct AudioChannel
 {
-    void FUN_00cb1fb0(int iResult);
+    void hkMapBase_remove(int iResult);
 };
 // The playback buffer itself.
 struct AudioBuffer
 {
     int LookupHashEntry(int iResult, int iUnused);
     void FUN_00cb1870(AudioAllocator* pAlloc, int iResult, int iCount);
-    void FUN_00cb1fb0(int iResult);
+    void hkMapBase_remove(int iResult);
 };
 // One list of played items.
 struct AudioItemList
@@ -1478,7 +1478,7 @@ struct AudioNodeSub
     unsigned char unk38;
     unsigned char m_bPlayed;
 
-    void FUN_00d65640(AudioParam* pParam);
+    void hkpShapeDisplayViewer_entityRemovedCallback(AudioParam* pParam);
 };
 struct DisplayPrimary
 {
@@ -1531,40 +1531,40 @@ struct List {
     }
 };
 struct Finder {
-    int FUN_009f2550(int key);
+    int hkpShapeDisplayViewer_findWorld(int key);
 };
 struct Map {
-    int FUN_009227d0(int key, int defaultValue);
-    void FUN_00922710(int key, int count);
+    int hkMapBase_getWithDefault(int key, int defaultValue);
+    void hkMapBase_insert(int key, int count);
     void FUN_00922d30(int key);
 };
-int __cdecl FUN_009f3010(AudioParam* param);
+int __cdecl hkpShapeDisplayViewer_getId(AudioParam* param);
 extern int DAT_011697fc;
 }
 
 // pdb: hkpShapeDisplayViewer::entityRemovedCallback | hkpShapeDisplayViewer.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: entity
-void AudioNodeSub::FUN_00d65640(AudioParam* pParam)
+void AudioNodeSub::hkpShapeDisplayViewer_entityRemovedCallback(AudioParam* pParam)
 {
     using namespace Native933;
     void* propPtr = reinterpret_cast<FUN_00477900_stub*>(pParam)->FUN_00477900(0x1135).m_ptr;
     if (!propPtr && !pParam->m_i10)
         return;
-    int index = reinterpret_cast<Finder*>(GetDisplayOuter(this))->FUN_009f2550(pParam->m_i08);
+    int index = reinterpret_cast<Finder*>(GetDisplayOuter(this))->hkpShapeDisplayViewer_findWorld(pParam->m_i08);
     if (index < 0)
         return;
     List* list = reinterpret_cast<List*>(m_pItemLists[index]);
     int value = propPtr ? (int)propPtr : pParam->m_i10;
-    int key = FUN_009f3010(pParam);
+    int key = hkpShapeDisplayViewer_getId(pParam);
     GetDisplayOuter(this)->m_display->v14(key, DAT_011697fc, value);
     if (m_bPlayed) {
         Map* counts = reinterpret_cast<Map*>(&m_buffer);
-        int count = counts->FUN_009227d0(value, 0) - 1;
+        int count = counts->hkMapBase_getWithDefault(value, 0) - 1;
         if (count == 0) {
             reinterpret_cast<Map*>(&m_channel)->FUN_00922d30(value);
             counts->FUN_00922d30(value);
         } else {
-            counts->FUN_00922710(value, count);
+            counts->hkMapBase_insert(value, count);
         }
     }
     int i = list->Find(key);
@@ -1703,14 +1703,14 @@ struct S_00d65970_B2c
 struct S_00d65970_Obj : S_00d65970_Base0, S_00d65970_B28, S_00d65970_B2c
 {
     S_00d65970_NodeArray nodes;
-    void FUN_00d65970(S_00d65970_Arg* arg);
+    void hkpShapeDisplayViewer_addWorld(S_00d65970_Arg* arg);
 };
 
 // Creates a node from arg, appends it to the nodes array, and calls vfn1 on all items in arg's element arrays.
 // @f3 0x009f2870
 struct Slot7RegistrationView
 {
-    void FUN_00903ae0(S_00d65970_B28* listener);
+    void hkpWorld_addEntityListener(S_00d65970_B28* listener);
     void FUN_00903be0(S_00d65970_B2c* listener);
 };
 struct Slot7HavokFreeCell
@@ -1739,15 +1739,15 @@ struct Slot7HavokThreadMemory
     int unk44;
     Slot7HavokFreeCell* freeHead;
     int freeCount;
-    void* FUN_008f6800(int a, int b);
+    void* hkThreadMemory_onRowEmpty(int a, int b);
 };
-void __cdecl FUN_00901f10(void* arr, int n);
+void __cdecl hkArrayUtil__reserveMore(void* arr, int n);
 
 // pdb: hkpShapeDisplayViewer::addWorld | hkpShapeDisplayViewer.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: world
-void S_00d65970_Obj::FUN_00d65970(S_00d65970_Arg* arg)
+void S_00d65970_Obj::hkpShapeDisplayViewer_addWorld(S_00d65970_Arg* arg)
 {
-    reinterpret_cast<Slot7RegistrationView*>(arg)->FUN_00903ae0(this);
+    reinterpret_cast<Slot7RegistrationView*>(arg)->hkpWorld_addEntityListener(this);
     reinterpret_cast<Slot7RegistrationView*>(arg)->FUN_00903be0(this);
     Slot7HavokThreadMemory* tm = (Slot7HavokThreadMemory*)TlsGetValue((unsigned long)DAT_010f3170);
     void* mem;
@@ -1760,13 +1760,13 @@ void S_00d65970_Obj::FUN_00d65970(S_00d65970_Arg* arg)
     }
     else
     {
-        mem = tm->FUN_008f6800(2, 0x35);
+        mem = tm->hkThreadMemory_onRowEmpty(2, 0x35);
     }
     S_00d65970_Node* node = new (mem) S_00d65970_Node;
     node->arg = arg;
     S_00d65970_NodeArray& arr = nodes;
     if (arr.size == (arr.capacityAndFlags & 0x3fffffff))
-        FUN_00901f10(&arr, 4);
+        hkArrayUtil__reserveMore(&arr, 4);
     arr.data[arr.size] = node;
     arr.size++;
     for (int i = 0; i < arg->unk2c; i++)

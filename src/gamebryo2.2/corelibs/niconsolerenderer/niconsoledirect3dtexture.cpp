@@ -11,7 +11,7 @@ const char* const* __cdecl FUN_00a5fc00()
 
 struct RgbaColor
 {
-    bool __thiscall FUN_004a4cc0(RgbaColor const&) const;
+    bool __thiscall NiColorA_OperatorEquals(RgbaColor const&) const;
 };
 struct Helper
 {
@@ -19,14 +19,14 @@ struct Helper
     RgbaColor _4;
 };
 bool __cdecl AreFloatsEqual(Helper const*, Helper const*);
-// Returns false if AreFloatsEqual(a, b) is false, otherwise returns the result of a->_4.FUN_004a4cc0(b->_4).
+// Returns false if AreFloatsEqual(a, b) is false, otherwise returns the result of a->_4.NiColorA_OperatorEquals(b->_4).
 // @fnv 0x00a299c0
 // pdb: NiColorKey::Equal | NiColorKey.obj | tesv_win, hash, low
 bool __cdecl CompareHelpers(Helper const* apLeft, Helper const* apRight)
 {
     if (!AreFloatsEqual(apLeft, apRight))
         return false;
-    return apLeft->_4.FUN_004a4cc0(apRight->_4);
+    return apLeft->_4.NiColorA_OperatorEquals(apRight->_4);
 }
 
 struct RendererData

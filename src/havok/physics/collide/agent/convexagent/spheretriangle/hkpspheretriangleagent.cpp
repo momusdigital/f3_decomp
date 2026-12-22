@@ -52,7 +52,7 @@ void __cdecl FUN_00d3d8c0(int a, int b, int c, Functor_d3e110* f);
 // @fnv 0x00d3e110
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>::staticGetClosestPoints | hkpSphereTriangleAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl FUN_00d3e110(int a, int b, int aiArg3, int d)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_3(int a, int b, int aiArg3, int d)
 {
     Functor_d3e110 f;
     f.m_fHitFraction = 3.40282e+38f;
@@ -115,7 +115,7 @@ struct hkThreadMemory
     }
 };
 
-extern "C" void __cdecl FUN_00cd7160(void* src, void* dst);
+extern "C" void __cdecl hkpCollideTriangleUtil_setupClosestPointTriangleCache(void* src, void* dst);
 extern "C" const void* DAT_010cf060;
 extern "C" const void* DAT_010cf09c;
 
@@ -134,7 +134,7 @@ struct TargetAgent
     {
         vtable = &DAT_010cf060;
         void* triangle = *(void**)bodyA;
-        FUN_00cd7160((char*)triangle + 0x20, m_pAccessManager);
+        hkpCollideTriangleUtil_setupClosestPointTriangleCache((char*)triangle + 0x20, m_pAccessManager);
         vtable = &DAT_010cf09c;
     }
 };
@@ -145,7 +145,7 @@ extern "C" unsigned long DAT_010f3170;
 extern "C" const char DAT_00e7f064[];
 extern "C" const char DAT_00e7f0a0[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-void __cdecl FUN_0096fd30(void*, void*);
+void __cdecl hkpCollideTriangleUtil_setupPointTriangleDistanceCache(void*, void*);
 
 struct CapsuleThreadMemorySlot3
 {
@@ -181,7 +181,7 @@ void* __cdecl CreateTargetAgent(void* bodyA, void* bodyB, void* input, void* man
     agent->referenceCount = 1;
     agent->vtable = DAT_00e7f064;
     void* triangle = *static_cast<void**>(bodyA);
-    FUN_0096fd30(static_cast<char*>(triangle) + 0x20, &agent->cache14);
+    hkpCollideTriangleUtil_setupPointTriangleDistanceCache(static_cast<char*>(triangle) + 0x20, &agent->cache14);
     agent->vtable = DAT_00e7f0a0;
     return agent;
 }
@@ -198,16 +198,16 @@ struct D3DD10Data
 
 struct D3DD10Object
 {
-    void __thiscall FUN_00d3d2a0(unsigned int a1, unsigned int a2, unsigned int a3, D3DD10Data* data);
+    void __thiscall hkpSphereTriangleAgent_getPenetrations(unsigned int a1, unsigned int a2, unsigned int a3, D3DD10Data* data);
 
-    void __thiscall FUN_00d3dd10(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int p3);
+    void __thiscall hkpSymmetricAgentLinearCast_getPenetrations(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int p3);
 };
 
-// Builds a D3DD10Data with value p3, flag 0 and vt DAT_010ce81c, then calls FUN_00d3d2a0 with p1, p0, p2 and that data.
+// Builds a D3DD10Data with value p3, flag 0 and vt DAT_010ce81c, then calls hkpSphereTriangleAgent_getPenetrations with p1, p0, p2 and that data.
 // @fnv 0x00d3dd10
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>::getPenetrations | hkpSphereTriangleAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void __thiscall D3DD10Object::FUN_00d3dd10(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int uiValue)
+void __thiscall D3DD10Object::hkpSymmetricAgentLinearCast_getPenetrations(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int uiValue)
 {
     D3DD10Data data;
 
@@ -215,7 +215,7 @@ void __thiscall D3DD10Object::FUN_00d3dd10(unsigned int p0, unsigned int p1, uns
     data.flag = 0;
     data.vt = &DAT_010ce81c[0];
 
-    this->FUN_00d3d2a0(p1, p0, p2, &data);
+    this->hkpSphereTriangleAgent_getPenetrations(p1, p0, p2, &data);
 }
 
 union __declspec(intrin_type) __declspec(align(16)) __m128
@@ -330,7 +330,7 @@ struct Sink
     virtual void addCdBodyPair(BodyHolderB& a, BodyHolderB& b);
 };
 
-extern void __cdecl FUN_00cd7850(Vec4* v, void* tri, float* f, Res* out, void* flag);
+extern void __cdecl hkpCollideTriangleUtil_closestPointTriangle_2(Vec4* v, void* tri, float* f, Res* out, void* flag);
 
 // non-POD 1-dword wrapper params: block the entry-enregister pass so the
 // params are read lazily from their incoming arg slots (see e2fbc0)
@@ -353,18 +353,18 @@ class SphereTriAgent
   public:
     int unk00, unk04, unk08, unk0C;
     float unk10;
-    void FUN_00d3d2a0(BodyHolderB* a, BodyHolderB* b, int c_, Sink* sink);
+    void hkpSphereTriangleAgent_getPenetrations(BodyHolderB* a, BodyHolderB* b, int c_, Sink* sink);
 };
 
 // Tests sphere-triangle collision between two bodies and calls the sink if the distance is within the combined radii.
 // @f3 0x009c6fd0
-// Proposed name (inferred, medium confidence): hkpSphereTriangleAgent::getPenetrations
+// name: inferred, medium confidence: hkpSphereTriangleAgent::getPenetrations
 extern DWORD DAT_0116913c;
 extern char DAT_00e7f23c, DAT_00e32798;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD);
 extern void __cdecl hkpCollideTriangleUtil_closestPointTriangle(Vec4* projected, void* shape, const hkVector4q* axis, Res* result);
 
-void SphereTriAgent::FUN_00d3d2a0(BodyHolderB* a, BodyHolderB* b, int c_, Sink* sink)
+void SphereTriAgent::hkpSphereTriangleAgent_getPenetrations(BodyHolderB* a, BodyHolderB* b, int c_, Sink* sink)
 {
     BodyB* sphere;
     BodyB* tri;
@@ -460,8 +460,8 @@ struct __declspec(align(16)) S_00d3d3e0_Out
     float f10;
 };
 
-void __cdecl FUN_00cd7160(void* a, S_00d3d3e0_V4* out);
-void __cdecl FUN_00cd7850(S_00d3d3e0_V4* a, void* b, S_00d3d3e0_V4* c, S_00d3d3e0_Out* d, bool* e);
+void __cdecl hkpCollideTriangleUtil_setupClosestPointTriangleCache(void* a, S_00d3d3e0_V4* out);
+void __cdecl hkpCollideTriangleUtil_closestPointTriangle_2(S_00d3d3e0_V4* a, void* b, S_00d3d3e0_V4* c, S_00d3d3e0_Out* d, bool* e);
 
 struct S_00d3d3e0_P1P
 {
@@ -489,19 +489,19 @@ struct S_00d3d3e0_P3P
 };
 
 // @f3 0x009c7130
-void __cdecl FUN_00cd7850(S_00d3d3e0_V4* a, void* b, S_00d3d3e0_V4* c, S_00d3d3e0_Out* d);
+void __cdecl hkpCollideTriangleUtil_closestPointTriangle_2(S_00d3d3e0_V4* a, void* b, S_00d3d3e0_V4* c, S_00d3d3e0_Out* d);
 extern DWORD DAT_0116913c;
 
 // pdb: hkpSphereTriangleAgent::staticGetPenetrations | hkpSphereTriangleAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void FUN_00d3d3e0(S_00d3d3e0_P1P a1, S_00d3d3e0_P2P a2, int unused, S_00d3d3e0_P3P a3)
+void hkpSphereTriangleAgent_staticGetPenetrations(S_00d3d3e0_P1P a1, S_00d3d3e0_P2P a2, int unused, S_00d3d3e0_P3P a3)
 {
     HK_TIMER_BEGIN("SphereTri", HK_NULL);
     S_00d3d3e0_P1* p1 = a1.val();
     S_00d3d3e0_Shape* shape = p1->shape;
     S_00d3d3e0_Obj* obj = a2.val()->obj;
     S_00d3d3e0_V4 q;
-    FUN_00cd7160(&obj->unk20, &q);
+    hkpCollideTriangleUtil_setupClosestPointTriangleCache(&obj->unk20, &q);
     S_00d3d3e0_Mat* m1 = p1->mat;
     S_00d3d3e0_Mat* m2 = a2.val()->mat;
     const S_00d3d3e0_V4& t1 = m1->t;
@@ -514,7 +514,7 @@ void FUN_00d3d3e0(S_00d3d3e0_P1P a1, S_00d3d3e0_P2P a2, int unused, S_00d3d3e0_P
     v.z = m2->r2.x * dx + m2->r2.y * dy + m2->r2.z * dz;
     v.w = 0.0f;
     S_00d3d3e0_Out out;
-    FUN_00cd7850(&v, &obj->unk20, &q, &out);
+    hkpCollideTriangleUtil_closestPointTriangle_2(&v, &obj->unk20, &q, &out);
     float sum = obj->f10 + shape->f10;
     if (out.f10 < sum)
         a3.val()->v1(p1, a2.val());
@@ -534,13 +534,13 @@ extern unsigned char DAT_010ce7fc;
 struct CpuObject
 {
     void hkpSphereTriangleAgent_getClosestPoints(void*, void*, unsigned int, CpuCallData*);
-    void FUN_00d3e0d0(void*, void*, unsigned int, unsigned int);
+    void hkpSymmetricAgentLinearCast_getClosestPoints(void*, void*, unsigned int, unsigned int);
 };
 // Fills a CpuCallData with fourth, DAT_0104da48 and &DAT_010ce7fc, then calls hkpSphereTriangleAgent_getClosestPoints with second, first, third and the data pointer.
 // @fnv 0x00d3e0d0
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>::getClosestPoints | hkpSphereTriangleAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void CpuObject::FUN_00d3e0d0(void* first, void* second, unsigned int third, unsigned int uiValue)
+void CpuObject::hkpSymmetricAgentLinearCast_getClosestPoints(void* first, void* second, unsigned int third, unsigned int uiValue)
 {
     CpuCallData data;
     data.value = uiValue;

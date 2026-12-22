@@ -37,8 +37,9 @@ namespace Construct61b9 {extern void* DAT_00e0356c;struct Object{void* table;int
 }   // namespace f3m_0061b990
 
 // @f3 0x0060b790
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0060b790 {
-struct ArrOps60B790 { void FUN_00cb9930(unsigned* destination, unsigned* source, unsigned count); };
+struct ArrOps60B790 { void BSSimpleArray__MoveItems(unsigned* destination, unsigned* source, unsigned count); };
 struct Arr60B790 {
     virtual void Slot0();
     virtual void** Allocate(unsigned count);
@@ -47,11 +48,11 @@ struct Arr60B790 {
     unsigned size;
     unsigned capacity;
     unsigned FUN_005e5350();
-    void FUN_0060b790(unsigned index, void** item);
+    void BSSimpleArray_Insert_2(unsigned index, void** item);
 };
 // pdb: BSSimpleArray<MessageMenu::MessageMenuEntry *,1024>::Insert | MessageMenu.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: aiIndex, aValue
-void Arr60B790::FUN_0060b790(unsigned index, void** item) {
+void Arr60B790::BSSimpleArray_Insert_2(unsigned index, void** item) {
     if (index == size) {
         unsigned slot = FUN_005e5350();
         void** destination = data;
@@ -62,15 +63,15 @@ void Arr60B790::FUN_0060b790(unsigned index, void** item) {
     if (size == capacity) {
         unsigned nextCapacity = capacity > 0x400 ? capacity + 0x400 : capacity * 2;
         void** nextData = Allocate(nextCapacity);
-        ((ArrOps60B790*)this)->FUN_00cb9930((unsigned*)nextData, (unsigned*)data, index);
+        ((ArrOps60B790*)this)->BSSimpleArray__MoveItems((unsigned*)nextData, (unsigned*)data, index);
         unsigned offset = index * 4;
-        ((ArrOps60B790*)this)->FUN_00cb9930((unsigned*)((char*)nextData + offset + 4), (unsigned*)((char*)data + offset), size - index);
+        ((ArrOps60B790*)this)->BSSimpleArray__MoveItems((unsigned*)((char*)nextData + offset + 4), (unsigned*)((char*)data + offset), size - index);
         Free(data);
         data = nextData;
         capacity = nextCapacity;
     } else {
         unsigned offset = index * 4;
-        ((ArrOps60B790*)this)->FUN_00cb9930((unsigned*)((char*)data + offset + 4), (unsigned*)((char*)data + offset), size - index);
+        ((ArrOps60B790*)this)->BSSimpleArray__MoveItems((unsigned*)((char*)data + offset + 4), (unsigned*)((char*)data + offset), size - index);
     }
     ++size;
     data[index] = *item;
@@ -91,10 +92,10 @@ struct Owner {
     int unk020, unk024, unk028, unk02c, unk030, unk034, unk038, unk03c;
     int unk040, unk044, unk048, unk04c, unk050, unk054;
     unsigned mode;
-    Point* FUN_00616350(Point* out);
+    Point* BGSTerrainNode_GetOffsetFromParent(Point* out);
 };
 // pdb: BGSTerrainNode::GetOffsetFromParent | BGSTerrainNode.obj | fnv360_0822_retail, call_seq, medium
-Point* Owner::FUN_00616350(Point* out)
+Point* Owner::BGSTerrainNode_GetOffsetFromParent(Point* out)
 {
     volatile float v, w;
     switch (mode) {

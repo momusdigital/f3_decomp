@@ -254,7 +254,7 @@ extern int DAT_010f3170;
 extern "C" void* (__stdcall* const DAT_00fdf044)(unsigned long);
 
 // pdb: hk4dGskCollPInputInitialize | hkpContinuousGsk.obj | tesv_win, objrun, medium
-static void FUN_00db53f0(In* in, Out* out)
+static void hk4dGskCollPInputInitialize(In* in, Out* out)
 {
     ns_00a42140::MyIn* mi = (ns_00a42140::MyIn*)in;
     ns_00a42140::MyOut* mo = (ns_00a42140::MyOut*)out;
@@ -290,7 +290,7 @@ static void FUN_00db53f0(In* in, Out* out)
 namespace ns_00a42140 {
 extern In* volatile gIn_00a42140;
 extern Out* volatile gOut_00a42140;
-void caller_00a42140() { FUN_00db53f0(gIn_00a42140, gOut_00a42140); }
+void caller_00a42140() { hk4dGskCollPInputInitialize(gIn_00a42140, gOut_00a42140); }
 }
 
 
@@ -298,5 +298,5 @@ extern In* volatile inputIn;
 extern Out* volatile inputOut;
 void emit_function()
 {
-    FUN_00db53f0(inputIn, inputOut);
+    hk4dGskCollPInputInitialize(inputIn, inputOut);
 }

@@ -8,8 +8,9 @@ struct BSFadeNode
 };
 extern int DAT_010bdd84;
 // @fnv 0x00c21e90
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiParticleSystem::CreateObject | NiParticleSystem.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-void* __cdecl FUN_00c21e90()
+void* __cdecl NiParticleSystem_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x118);
     if (p)
@@ -38,12 +39,13 @@ struct NiParticleSystem
 struct NiMeshParticleSystem : NiParticleSystem
 {
     float m_f110;
-    void __thiscall FUN_00c21910(NiUpdateData&, unsigned int);
+    void __thiscall UpdateSelectedDownwardPass(NiUpdateData&, unsigned int);
 };
 // @fnv 0x00c21910
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMeshParticleSystem::UpdateSelectedDownwardPass | NiMeshParticleSystem.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: UpdateData, uFlags
-void __thiscall NiMeshParticleSystem::FUN_00c21910(NiUpdateData& UpdateData, unsigned int uFlags)
+void __thiscall NiMeshParticleSystem::UpdateSelectedDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags)
 {
     if (UpdateData.m_bRender)
     {
@@ -241,7 +243,7 @@ struct NiMeshParticleSystem
 {
     char _pad[0xC8];
     NiTPointerListBase m_kNode;
-    void __thiscall FUN_00a80580();
+    void __thiscall NiGeometry_Destructor();
     void* __thiscall Destroy(unsigned int);
 };
 // @fnv 0x00c21ed0
@@ -249,7 +251,7 @@ struct NiMeshParticleSystem
 void* __thiscall NiMeshParticleSystem::Destroy(unsigned int flags)
 {
     m_kNode.RemoveAll();
-    this->FUN_00a80580();
+    this->NiGeometry_Destructor();
     if (flags & 1)
         _delete(this, 0x118);
     return this;
@@ -290,15 +292,16 @@ struct CloningProcess;
 struct NiMeshParticleSystemClone : NiMeshParticleSystem
 {
     static void* __cdecl operator new(unsigned int);
-    void __thiscall FUN_00c1b6f0(NiMeshParticleSystemClone*, CloningProcess&);
-    NiMeshParticleSystemClone* __thiscall FUN_00c21e20(CloningProcess&);
+    void __thiscall NiParticleSystem_CopyMembers(NiMeshParticleSystemClone*, CloningProcess&);
+    NiMeshParticleSystemClone* __thiscall NiMeshParticleSystem_CreateClone(CloningProcess&);
     char _pad114[4];
 };
 // Allocates and constructs a NiMeshParticleSystemClone, copies m_f110 and the byte at offset 0x114 from this, and returns it.
 // @fnv 0x00c21e20
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMeshParticleSystem::CreateClone | NiMeshParticleSystem.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: kCloning
-NiMeshParticleSystemClone* __thiscall NiMeshParticleSystemClone::FUN_00c21e20(CloningProcess& process)
+NiMeshParticleSystemClone* __thiscall NiMeshParticleSystemClone::NiMeshParticleSystem_CreateClone(CloningProcess& process)
 {
     NiMeshParticleSystemClone* result = new NiMeshParticleSystemClone;
     if (result)
@@ -310,7 +313,7 @@ NiMeshParticleSystemClone* __thiscall NiMeshParticleSystemClone::FUN_00c21e20(Cl
     }
     else
         result = 0;
-    FUN_00c1b6f0(result, process);
+    NiParticleSystem_CopyMembers(result, process);
     result->m_f110 = m_f110;
     *(unsigned char*)((char*)result + 0x114) = *(unsigned char*)((char*)this + 0x114);
     return result;
@@ -330,7 +333,7 @@ extern void(__cdecl* DAT_011ac2ac)(char* buffer, const char* message, int value)
 struct FUN_00c21960_shell
 {
     void __thiscall CheckUnsupportedMeshParticle(NiStream& stream);
-    void __thiscall FUN_00c1b3a0(NiStream& stream);
+    void __thiscall NiParticleSystem_LoadBinary(NiStream& stream);
 };
 
 // @fnv 0x00c21960
@@ -371,7 +374,7 @@ void __thiscall FUN_00c21960_shell::CheckUnsupportedMeshParticle(NiStream& strea
         }
     }
 
-    FUN_00c1b3a0(stream);
+    NiParticleSystem_LoadBinary(stream);
 }
 
 class C21A10Object
@@ -829,7 +832,7 @@ struct NiObject
     }
     void __thiscall NiMeshPSysData_PurgeRendererDataForPools(unsigned int);
     void __thiscall NiGeometry_PurgeRendererData(unsigned int);
-    void __thiscall FUN_00c21cb0(unsigned int);
+    void __thiscall NiMeshParticleSystem_PurgeRendererData(unsigned int);
 };
 struct NiObjectNode
 {
@@ -844,9 +847,10 @@ struct NiObjectNode
     }
 };
 // @fnv 0x00c21cb0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMeshParticleSystem::PurgeRendererData | NiMeshParticleSystem.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: pkRenderer
-void __thiscall NiObject::FUN_00c21cb0(unsigned int value)
+void __thiscall NiObject::NiMeshParticleSystem_PurgeRendererData(unsigned int value)
 {
     NiGeometry_PurgeRendererData(value);
     NiObject* pLinkedObject = *(NiObject**)((char*)this + 0xb8);
@@ -1249,14 +1253,15 @@ void FUN_00c21a80_cls::NiMeshParticleSystem_UpdateDownwardPass(NiUpdateData& aUp
     m_b114 = aUpdateData._pad04;
 }
 
-extern "C" __declspec(noreturn) void __cdecl FUN_00c1ad80();
+extern "C" __declspec(noreturn) void __cdecl NiCamera_IsEqual();
 
 // @fnv 0x00c21900
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiScreenSpaceCamera::IsEqual | NiOldScreenSpace.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: pkObject
-__declspec(noreturn) void __cdecl FUN_00c21900()
+__declspec(noreturn) void __cdecl NiScreenSpaceCamera_IsEqual()
 {
-    FUN_00c1ad80();
+    NiCamera_IsEqual();
 }
 
 #include <math.h>
@@ -1339,7 +1344,7 @@ struct Ps21Node
     char _pad9c[0x1c];
     Ps21Owner* m_b8;
 
-    void FUN_00c1add0(unsigned int a1);
+    void NiParticleSystem_UpdateWorldData(unsigned int a1);
     void NiMeshParticleSystem_UpdateWorldData(unsigned int a1);
 };
 
@@ -1350,7 +1355,7 @@ struct Ps21Node
 // pdb: NiMeshParticleSystem::UpdateWorldData | NiMeshParticleSystem.obj | fnv360_0822_retail, objrun, high (was: CopyFromNode)
 void Ps21Node::NiMeshParticleSystem_UpdateWorldData(unsigned int a1)
 {
-    FUN_00c1add0(a1);
+    NiParticleSystem_UpdateWorldData(a1);
     Ps21Owner* owner = m_b8;
     owner->m_7c->m_34 = m_68;
     Ps21Target* y = owner->m_7c;

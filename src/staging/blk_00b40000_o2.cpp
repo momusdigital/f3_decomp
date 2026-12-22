@@ -55,14 +55,14 @@ extern int DAT_011f9168;
 struct FUN_00b58110_Class
 {
     void FUN_00b57ff0();
-    void* __thiscall FUN_00b58110(int flags);
+    void* __thiscall ObstacleData_ScalarDeletingDestructor(int flags);
 };
 
 void __cdecl _delete(void* p, unsigned int size);
 
 // @fnv 0x00b58110
 // pdb: ObstacleData::`scalar deleting destructor' | NavMeshObstacleManager.obj | fnv360_0822_retail, vtable, medium
-void* __thiscall FUN_00b58110_Class::FUN_00b58110(int flags)
+void* __thiscall FUN_00b58110_Class::ObstacleData_ScalarDeletingDestructor(int flags)
 {
     FUN_00b57ff0();
     if (flags & 1)
@@ -78,11 +78,11 @@ extern MemoryManager g_memoryManager;
 void __cdecl FUN_00b580a0(void);
 struct FUN_00b58400_class
 {
-    void* __thiscall FUN_00b58400(int flag);
+    void* __thiscall StatsMenu_StatusDataList_ScalarDeletingDestructor(int flag);
 };
 // @fnv 0x00b58400
 // pdb: StatsMenu::StatusDataList::`scalar deleting destructor' | EffectItemList.obj | fnv360_0822_debug, vtable, medium
-void* __thiscall FUN_00b58400_class::FUN_00b58400(int flag)
+void* __thiscall FUN_00b58400_class::StatsMenu_StatusDataList_ScalarDeletingDestructor(int flag)
 {
     FUN_00b580a0();
     if ((flag & 1))
@@ -92,19 +92,19 @@ void* __thiscall FUN_00b58400_class::FUN_00b58400(int flag)
 
 extern "C" void __cdecl operator delete(void*, unsigned int);
 
-void __cdecl FUN_00b581c0(void);
+void __cdecl NiBSplineInterpolator_Destructor(void);
 
 struct BGSDecalNode
 {
-    BGSDecalNode* FUN_00b584c0(unsigned int flags);
+    BGSDecalNode* NiBSplineColorInterpolator_ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00b581c0, deletes this with size 0x34 when flags has bit 0 set, and returns this.
+// Calls NiBSplineInterpolator_Destructor, deletes this with size 0x34 when flags has bit 0 set, and returns this.
 // @fnv 0x00b584c0
 // pdb: NiBSplineColorInterpolator::`scalar deleting destructor' | NiBSplineColorInterpolator.obj | fnv360_0721_retail, objrun, medium
-BGSDecalNode* BGSDecalNode::FUN_00b584c0(unsigned int flags)
+BGSDecalNode* BGSDecalNode::NiBSplineColorInterpolator_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00b581c0();
+    NiBSplineInterpolator_Destructor();
     if (flags & 1)
         operator delete(this, 0x34);
     return this;
@@ -135,11 +135,11 @@ extern MemoryManager g_memoryManager;
 void __cdecl FUN_00b59c20();
 struct FUN_00b5a480_Class
 {
-    void* FUN_00b5a480(unsigned char flag);
+    void* EffectSetting_ScalarDeletingDestructor(unsigned char flag);
 };
 // @fnv 0x00b5a480
 // pdb: EffectSetting::`scalar deleting destructor' | EffectSetting.obj | fnv360_0822_retail, vtable, medium
-void* FUN_00b5a480_Class::FUN_00b5a480(unsigned char flag)
+void* FUN_00b5a480_Class::EffectSetting_ScalarDeletingDestructor(unsigned char flag)
 {
     FUN_00b59c20();
     if (flag & 1)
@@ -176,13 +176,14 @@ void __cdecl FUN_00b5e5a0();
 
 struct FUN_00b5f980_class
 {
-    void* __thiscall FUN_00b5f980(bool flag);
+    void* __thiscall ShadowSceneNode_ScalarDeletingDestructor(bool flag);
 };
 
 // Calls FUN_00b5e5a0, then deletes this with size 0x200 when flag's low bit is set, and returns this.
 // @fnv 0x00b5f980
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: ShadowSceneNode::`scalar deleting destructor' | ShadowSceneNode.obj | fnv360_0721_beta, objrun, low, conflict (skyrim: BSShaderAccumulator::FinishAccumulating_WaterDepth)
-void* __thiscall FUN_00b5f980_class::FUN_00b5f980(bool abDelete)
+void* __thiscall FUN_00b5f980_class::ShadowSceneNode_ScalarDeletingDestructor(bool abDelete)
 {
     FUN_00b5e5a0();
     if (abDelete & 1)
@@ -192,12 +193,12 @@ void* __thiscall FUN_00b5f980_class::FUN_00b5f980(bool abDelete)
 
 struct FUN_00b57fe0_class
 {
-    void __thiscall FUN_00b57fe0(int value);
+    void __thiscall DistantLODShaderProperty_SetClampNI(int value);
 };
 // @fnv 0x00b57fe0
 // pdb: DistantLODShaderProperty::SetClampNI | DistantLODShaderProperty.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aClampMode
-void __thiscall FUN_00b57fe0_class::FUN_00b57fe0(int value)
+void __thiscall FUN_00b57fe0_class::DistantLODShaderProperty_SetClampNI(int value)
 {
     *(int*)((char*)this + 0x84) = value;
 }
@@ -208,13 +209,13 @@ struct NodePoolView
 };
 struct FUN_00b58570_Class
 {
-    void* __thiscall FUN_00b58570(void* source);
+    void* __thiscall NiTPointerListBase_AddTail_2(void* source);
 };
 // Allocates a node from the pool at this+8, links it after the current tail (this+4) or as the first node, and returns it.
 // @fnv 0x00b58570
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,NiAVObject *>::AddTail | Main.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: element
-void* __thiscall FUN_00b58570_Class::FUN_00b58570(void* source)
+void* __thiscall FUN_00b58570_Class::NiTPointerListBase_AddTail_2(void* source)
 {
     void* node = ((NodePoolView*)((char*)this + 8))->AddHead();
     *(void**)((char*)node + 8) = *(void**)source;
@@ -262,14 +263,14 @@ struct FUN_00b584e0_Class
     void* pHead;
     FUN_00b584e0_Node* pTail;
     unsigned int ItemUpdateArray;
-    FUN_00b584e0_Node* FUN_00b584e0(void* pData);
+    FUN_00b584e0_Node* NiTPointerListBase_AddTail(void* pData);
 };
 
 // Allocates a 12-byte node, stores the value pointed to by pData, links it before pTail, and updates pHead/pTail and the count.
 // @fnv 0x00b584e0
 // pdb: NiTPointerListBase<DFALL<NiTListItem<TESObjectCELL *> >,TESObjectCELL *>::AddTail | TESObjectCELL.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: element
-FUN_00b584e0_Node* FUN_00b584e0_Class::FUN_00b584e0(void* pData)
+FUN_00b584e0_Node* FUN_00b584e0_Class::NiTPointerListBase_AddTail(void* pData)
 {
     FUN_00b584e0_Node* pNewNode =
         static_cast<FUN_00b584e0_Node*>(reinterpret_cast<P03MM*>(&g_memoryManager)->Allocate(0xc));
@@ -480,7 +481,7 @@ extern int DAT_011f95ec;
 
 // @fnv 0x00b4f5c0
 // pdb: BSShaderManager::GetAccumulator | BSShaderManager.obj | fnv360_0822_retail, call_seq, medium
-int FUN_00b4f5c0()
+int BSShaderManager_GetAccumulator()
 {
     return DAT_011f95ec;
 }
@@ -488,12 +489,12 @@ int FUN_00b4f5c0()
 struct FUN_00b54620_This
 {
     int unk00;
-    void __thiscall FUN_00b54620();
+    void __thiscall DoorTeleportData_Destructor();
 };
 
 // @fnv 0x00b54620
 // pdb: DoorTeleportData::~DoorTeleportData | TeleportData.obj | fnv360_0721_beta, call_seq, medium
-void FUN_00b54620_This::FUN_00b54620()
+void FUN_00b54620_This::DoorTeleportData_Destructor()
 {
     this->unk00 = 0;
 }
@@ -628,12 +629,12 @@ struct S_00b57e70_Class
     int unk04;
     int unk08;
 
-    S_00b57e70_Class* __thiscall FUN_00b57e70();
+    S_00b57e70_Class* __thiscall DistantLODShaderProperty_DistantLODParam_Constructor();
 };
 
 // @fnv 0x00b57e70
 // pdb: DistantLODShaderProperty::DistantLODParam::DistantLODParam | DistantLODShaderProperty.obj | fnv360_0822_retail, call_seq, medium
-S_00b57e70_Class* __thiscall S_00b57e70_Class::FUN_00b57e70()
+S_00b57e70_Class* __thiscall S_00b57e70_Class::DistantLODShaderProperty_DistantLODParam_Constructor()
 {
     unk08 = 0;
     unk04 = 0;
@@ -810,11 +811,11 @@ FUN_00b57f90::FUN_00b57f90() : FUN_00b7c000_Base()
     m_i07 = 2;
 }
 
-// FUN_00b57fd0 : a one-line function - getter
+// NiColorExtraData_GetRTTI : a one-line function - getter
 extern int g_target_00b57fd0;
 // @fnv 0x00b57fd0
 // pdb: NiColorExtraData::GetRTTI | NiColorExtraData.obj | fnv360_0822_retail, udata, medium
-void* FUN_00b57fd0()
+void* NiColorExtraData_GetRTTI()
 {
     return &g_target_00b57fd0;
 }
@@ -1063,14 +1064,14 @@ struct FUN_00b58140_Class
     ReferenceObject* reference80;
     unsigned int copiedValue84;
     unsigned int copiedValue88;
-    void __thiscall FUN_00b702b0(FUN_00b58140_Class* destination, unsigned int flags);
+    void __thiscall BSShaderLightingProperty_CopyMembers(FUN_00b58140_Class* destination, unsigned int flags);
     void __thiscall CopyTo(FUN_00b58140_Class* destination, unsigned int flags);
 };
 
 // @fnv 0x00b58140
 void FUN_00b58140_Class::CopyTo(FUN_00b58140_Class* destination, unsigned int flags)
 {
-    FUN_00b702b0(destination, flags);
+    BSShaderLightingProperty_CopyMembers(destination, flags);
     if (destination->reference80 != reference80)
     {
         if (destination->reference80)
@@ -1146,7 +1147,7 @@ void PointerMap::InsertOrAssign(unsigned int key, NiPointer<MapRefObject> value)
     ++count;
 }
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int size);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct BlobBase
 {
@@ -1200,7 +1201,7 @@ struct BlobObj : public BlobBase
 
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     static void operator delete(void* p) throw()
     {}
@@ -1817,8 +1818,8 @@ class BB5F0C0Node : public BB5F0C0Object
 class BB5F0C0Visitor
 {
   public:
-    void FUN_00b5eed0(BB5F0C0Object* pkGeometry);
-    void FUN_00b5c940(BB5F0C0Object* pkGeometry, bool bFlag);
+    void ShadowSceneNode_RemoveLight(BB5F0C0Object* pkGeometry);
+    void ShadowSceneNode_AddLight(BB5F0C0Object* pkGeometry, bool bFlag);
     void VisitNodeChildren(BB5F0C0Node* pkNode, bool bAttach);
 };
 
@@ -1836,9 +1837,9 @@ void BB5F0C0Visitor::VisitNodeChildren(BB5F0C0Node* pkNode, bool bAttach)
             if (BB5F0C0IsKindOf(&g_kB5F0C0GeometryRTTI, pkChild))
             {
                 if (bAttach)
-                    FUN_00b5eed0(pkChild);
+                    ShadowSceneNode_RemoveLight(pkChild);
                 else
-                    FUN_00b5c940(pkChild, true);
+                    ShadowSceneNode_AddLight(pkChild, true);
             }
             else if (pkChild->IsSceneNode())
             {
@@ -1876,7 +1877,7 @@ extern int DAT_011f95f0;
 
 // @fnv 0x00b4f5d0
 // pdb: TESLevCreature::GetMaxLevelDifference | TESLevCreature.obj | fnv360_0822_retail, vtable, medium
-int FUN_00b4f5d0()
+int TESLevCreature_GetMaxLevelDifference()
 {
     return DAT_011f95f0;
 }
@@ -1917,7 +1918,7 @@ extern float DAT_011f9190;
 extern float DAT_011f918c;
 extern float DAT_011f9188;
 extern float DAT_011f9184;
-void __cdecl FUN_00b4f2e0();
+void __cdecl BSShaderManager_DefaultFileCreateFunc();
 extern void(__cdecl* DAT_011f91f8)();
 void __cdecl FUN_00b54000(float);
 extern NiPointer<B57FF0RefObject> DAT_011f9548[35];
@@ -1950,7 +1951,7 @@ FUN_00b54280::FUN_00b54280()
     DAT_011f91de = true;
     DAT_011f91dd = false;
     DAT_011f91d8 = 47;
-    DAT_011f91f8 = FUN_00b4f2e0;
+    DAT_011f91f8 = BSShaderManager_DefaultFileCreateFunc;
     DAT_011f91f0 = 0;
     DAT_011f91ec = 0;
     DAT_011f91c7 = true;
@@ -2102,7 +2103,7 @@ template <class T> struct Values
     unsigned int unk00;
     T** values;
     unsigned int unk08, unk0c;
-    void FUN_00ba3aa0(int, T**);
+    void NiTArray_SetAt(int, T**);
 };
 struct FUN_00ba3d30
 {
@@ -2119,7 +2120,7 @@ struct FUN_00b5a110 : FUN_00ba3d30
     FUN_00ba3a00 storageB4[2];
     virtual ~FUN_00b5a110();
 };
-// Destructor that deletes the item at index 2 and the params at indices 1 and 0, clearing each slot via FUN_00ba3aa0.
+// Destructor that deletes the item at index 2 and the params at indices 1 and 0, clearing each slot via NiTArray_SetAt.
 // @fnv 0x00b5a110
 // pdb: ImageSpaceEffectDepthRadialBlur::~ImageSpaceEffectDepthRadialBlur | ImageSpaceEffectRadialBlur.obj | fnv360_0822_retail, objrun, medium
 FUN_00b5a110::~FUN_00b5a110()
@@ -2128,19 +2129,19 @@ FUN_00b5a110::~FUN_00b5a110()
     {
         delete items.values[2];
         FUN_00ba3a00* p = 0;
-        items.FUN_00ba3aa0(2, &p);
+        items.NiTArray_SetAt(2, &p);
     }
     if (params.values[1])
     {
         delete params.values[1];
         Param* p = 0;
-        params.FUN_00ba3aa0(1, &p);
+        params.NiTArray_SetAt(1, &p);
     }
     if (params.values[0])
     {
         delete params.values[0];
         Param* p = 0;
-        params.FUN_00ba3aa0(0, &p);
+        params.NiTArray_SetAt(0, &p);
     }
 }
 
@@ -2268,6 +2269,7 @@ class __declspec(novtable) FUN_00b581c0_cls : public SpawnedBase_b581c0
 };
 
 // @fnv 0x00b581c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: DistantLODShaderProperty::CachedGeometry::~CachedGeometry | DistantLODShaderProperty.obj | fnv360_0822_retail, objrun_open, low
 FUN_00b581c0_cls::~FUN_00b581c0_cls()
 {}
@@ -2276,7 +2278,7 @@ void FUN_00b4df30();
 // @fnv 0x00b4e140
 // pdb: NiSequenceStreamHelper::LinkObject | NiSequenceStreamHelper.obj | fnv360_0822_retail, call_seq, high
 // pdb params: stream
-void FUN_00b4e140()
+void NiSequenceStreamHelper_LinkObject()
 {
     FUN_00b4df30();
 }
@@ -2287,12 +2289,12 @@ struct FUN_00b58530_Obj
 };
 struct FUN_00b595a0_cls
 {
-    void FUN_00b595a0();
+    void NiSequenceStreamHelper_SaveBinary();
 };
 // @fnv 0x00b595a0
 // pdb: NiSequenceStreamHelper::SaveBinary | NiSequenceStreamHelper.obj | fnv360_0822_retail, call_seq, high
 // pdb params: stream
-void FUN_00b595a0_cls::FUN_00b595a0()
+void FUN_00b595a0_cls::NiSequenceStreamHelper_SaveBinary()
 {
     reinterpret_cast<FUN_00b58530_Obj*>(this)->FUN_00b58530();
 }
@@ -2355,7 +2357,7 @@ struct EffectArray480
     virtual void Method();
     void* data;
     unsigned short capacity, size, effectiveSize, growBy;
-    void FUN_00a90180(unsigned size);
+    void NiTArray_SetSize_2(unsigned size);
 };
 struct FUN_00ba4080
 {
@@ -2375,7 +2377,7 @@ struct FUN_00b5a410 : FUN_00ba4080
 // pdb: ImageSpaceEffectRadialBlur::ImageSpaceEffectRadialBlur | ImageSpaceEffectRadialBlur.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 FUN_00b5a410::FUN_00b5a410()
 {
-    array28.FUN_00a90180(2);
+    array28.NiTArray_SetSize_2(2);
     amount6c = 0.5f;
     amount70 = 0.5f;
 }
@@ -2383,7 +2385,7 @@ FUN_00b5a410::FUN_00b5a410()
 // @fnv 0x00b5a8c0
 // pdb: BSMultiBoundSphere::MakeDebugGeom | BSMultiBoundSphere.obj | fnv360_0721_beta, vtable_prefix, medium
 // pdb params: apLines, apShape, akBaseColor
-void __stdcall FUN_00b5a8c0(int, int, int, int, int, int)
+void __stdcall BSMultiBoundSphere_MakeDebugGeom(int, int, int, int, int, int)
 {}
 
 struct FUN_00b59c20 : FUN_00ba3d30
@@ -2394,7 +2396,7 @@ struct FUN_00b59c20 : FUN_00ba3d30
         Param** values;
         unsigned int unk08;
         unsigned int unk0c;
-        void __thiscall FUN_00ba3aa0(int, Param* const&) throw();
+        void __thiscall NiTArray_SetAt(int, Param* const&) throw();
     } params;
     virtual ~FUN_00b59c20();
 };
@@ -2407,7 +2409,7 @@ __thiscall FUN_00b59c20::~FUN_00b59c20()
     if (params.values[0])
     {
         delete params.values[0];
-        params.FUN_00ba3aa0(0, 0);
+        params.NiTArray_SetAt(0, 0);
     }
 }
 
@@ -2593,7 +2595,7 @@ struct List_b9fcc0
     TextureNode* head;
     TextureNode* tail;
     unsigned int count;
-    RefPtr_b9fcc0 FUN_00b9fcc0(const RefPtr_b9fcc0& value);
+    RefPtr_b9fcc0 NiTPointerListBase_Remove(const RefPtr_b9fcc0& value);
     TextureNode* Find(const RefPtr_b9fcc0& value)
     {
         TextureNode* pos = head;
@@ -2729,11 +2731,12 @@ struct TextureOwner
     int unk1E0;
 
     void RemoveLightFromNode(const RefPtr_b9fcc0& value, TextureNode** pos);
-    void FUN_00b5ef90(const RefPtr_b9fcc0& value);
+    void ShadowSceneNode_RemoveQueuedLight(const RefPtr_b9fcc0& value);
 };
 
 // If value.ptr->unk240 differs from unk1E0 adds value to m_c0 or m_b4, otherwise finds it there and calls RemoveLightFromNode; unkEC picks the list.
 // @f3 0x00ae5f90
+// name: medium confidence, the symbol link and a separate reading agree
 static __forceinline TextureNode* QFindTextureNode(List_b9fcc0& list, const RefPtr_b9fcc0& value)
 {
     TextureNode* pos = list.head;
@@ -2750,15 +2753,15 @@ static __forceinline TextureNode* QFindTextureNode(List_b9fcc0& list, const RefP
 
 // pdb: ShadowSceneNode::RemoveQueuedLight | ShadowSceneNode.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apSSLight
-void TextureOwner::FUN_00b5ef90(const RefPtr_b9fcc0& value)
+void TextureOwner::ShadowSceneNode_RemoveQueuedLight(const RefPtr_b9fcc0& value)
 {
     TextureDesc* desc = value.ptr;
     if (desc->unk240 != unk1E0)
     {
         if (desc->unkEC)
-            m_c0.FUN_00b9fcc0(value);
+            m_c0.NiTPointerListBase_Remove(value);
         else
-            m_b4.FUN_00b9fcc0(value);
+            m_b4.NiTPointerListBase_Remove(value);
     }
     else
     {
@@ -2799,8 +2802,9 @@ struct Map_00b585c0 : MapBase_00b585c0
 };
 // Returns a pointer to a static Map_00b585c0 instance initialized with a hash size of 37.
 // @fnv 0x00b585c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: DistantLODShaderProperty::GetDistantLODMap | DistantLODShaderProperty.obj | fnv360_0822_retail, call_dedup, low
-Map_00b585c0* __cdecl FUN_00b585c0()
+Map_00b585c0* __cdecl DistantLODShaderProperty_GetDistantLODMap()
 {
     static Map_00b585c0 map(37);
     return &map;
@@ -3248,7 +3252,7 @@ struct World
     Link* head;
     int unk018;
     int unk01c;
-    void FUN_00b5c6e0(Region*);
+    void BSPortalGraph_AddRoomToAccumList(Region*);
 };
 struct Traversal
 {
@@ -3342,7 +3346,7 @@ struct QueueLockCalls { void FUN_00409a80(const char*); };
 extern Link* DAT_0106e588;
 extern unsigned int DAT_0106e5a4;
 extern int (__stdcall *DAT_00d9b06c)(volatile int*, int, int);
-void FUN_00422ab0();
+void NiTAbstractPoolAllocator_CreateFreeMem();
 struct VisibilityQueue
 {
     Link* head;
@@ -3373,7 +3377,7 @@ struct VisibilityQueue
             n = DAT_0106e588;
             if (!n)
             {
-                FUN_00422ab0();
+                NiTAbstractPoolAllocator_CreateFreeMem();
                 n = DAT_0106e588;
             }
             DAT_0106e588 = n->next;
@@ -3433,20 +3437,20 @@ void VisibilityQueue::FUN_00bd12d0() throw()
     tail = 0;
 }
 struct FrustumCalls {
- void FUN_00aa8700();
- void FUN_00aa8780();
- void FUN_00aa8910(Portal*);
+ void BSCompoundFrustum_StartGroupIntersection();
+ void BSCompoundFrustum_EndGroup();
+ void BSCompoundFrustum_AddOcclusionPlane(Portal*);
  void FUN_00aa91e0();
  bool FUN_00aa7e80(Portal*);
  void FUN_00aa8f50();
- void FUN_00aa8e30(Frustum*);
- void FUN_00aa87c0(Portal*, int);
- void FUN_00aa9020(Frustum*, Portal*);
+ void BSCompoundFrustum_AddCompoundFrustum(Frustum*);
+ void BSCompoundFrustum_AddPortal(Portal*, int);
+ void BSCompoundFrustum_BuildForPortal(Frustum*, Portal*);
  void FUN_00aa8280() throw();
 };
 struct PortalCalls { bool BSOcclusionPlane_WithinFrustumDistFirst(int, Position*); int FUN_00aa7c10(); };
-struct RegionCalls { void FUN_004344f0(Frustum*); };
-struct WorldCalls { void FUN_00ae2f10(Region*); };
+struct RegionCalls { void BSMultiBoundRoom_FreeCompoundFrustum(Frustum*); };
+struct WorldCalls { void BSPortalGraph_AddRoomToAccumList(Region*); };
 __forceinline Frustum::~Frustum() throw() { reinterpret_cast<FrustumCalls*>(this)->FUN_00aa8280(); }
 
 // pdb: ShadowSceneNode::UpdateRoomAndPortalVisibility | ShadowSceneNode.obj | fnv360_0822_retail, call_gap_sim, low
@@ -3477,14 +3481,14 @@ void Traversal::UpdateVisibility(Region* start, View* view, int arg, bool reset)
                 {
                     if (!begun)
                     {
-                        reinterpret_cast<FrustumCalls*>(&frustum)->FUN_00aa8700();
+                        reinterpret_cast<FrustumCalls*>(&frustum)->BSCompoundFrustum_StartGroupIntersection();
                         begun = true;
                     }
-                    reinterpret_cast<FrustumCalls*>(&frustum)->FUN_00aa8910(portal);
+                    reinterpret_cast<FrustumCalls*>(&frustum)->BSCompoundFrustum_AddOcclusionPlane(portal);
                 }
             }
             if (begun)
-                reinterpret_cast<FrustumCalls*>(&frustum)->FUN_00aa8780();
+                reinterpret_cast<FrustumCalls*>(&frustum)->BSCompoundFrustum_EndGroup();
         }
         {
             Link* n = pending.alloc.AddHead();
@@ -3508,15 +3512,15 @@ void Traversal::UpdateVisibility(Region* start, View* view, int arg, bool reset)
             {
                 if (!begun)
                 {
-                    reinterpret_cast<FrustumCalls*>(f)->FUN_00aa8700();
+                    reinterpret_cast<FrustumCalls*>(f)->BSCompoundFrustum_StartGroupIntersection();
                     begun = true;
                 }
-                reinterpret_cast<FrustumCalls*>(f)->FUN_00aa8910(portal);
+                reinterpret_cast<FrustumCalls*>(f)->BSCompoundFrustum_AddOcclusionPlane(portal);
             }
         }
         if (begun)
-            reinterpret_cast<FrustumCalls*>(f)->FUN_00aa8780();
-        reinterpret_cast<RegionCalls*>(start)->FUN_004344f0(f);
+            reinterpret_cast<FrustumCalls*>(f)->BSCompoundFrustum_EndGroup();
+        reinterpret_cast<RegionCalls*>(start)->BSMultiBoundRoom_FreeCompoundFrustum(f);
         {
             Link* n = pending.alloc.AddHead();
             n->data = start;
@@ -3530,7 +3534,7 @@ void Traversal::UpdateVisibility(Region* start, View* view, int arg, bool reset)
     do
     {
         Region* current = pending.pop();
-        reinterpret_cast<WorldCalls*>(world)->FUN_00ae2f10(current);
+        reinterpret_cast<WorldCalls*>(world)->BSPortalGraph_AddRoomToAccumList(current);
         Frustum* active;
         Link** source;
         if (current)
@@ -3576,20 +3580,20 @@ void Traversal::UpdateVisibility(Region* start, View* view, int arg, bool reset)
                         reinterpret_cast<FrustumCalls*>(pTargetFrustum)->FUN_00aa8f50();
                         if ((active && active->count) || dest->count)
                         {
-                            reinterpret_cast<FrustumCalls*>(pTargetFrustum)->FUN_00aa8700();
+                            reinterpret_cast<FrustumCalls*>(pTargetFrustum)->BSCompoundFrustum_StartGroupIntersection();
                             if (active && active->count)
-                                reinterpret_cast<FrustumCalls*>(pTargetFrustum)->FUN_00aa8e30(active);
+                                reinterpret_cast<FrustumCalls*>(pTargetFrustum)->BSCompoundFrustum_AddCompoundFrustum(active);
                         }
-                        reinterpret_cast<FrustumCalls*>(pTargetFrustum)->FUN_00aa87c0(portal, 0);
+                        reinterpret_cast<FrustumCalls*>(pTargetFrustum)->BSCompoundFrustum_AddPortal(portal, 0);
                         for (Link* it = dest->portals; it;)
                         {
                             Portal* other = (Portal*)Next(it);
                             if (other && reinterpret_cast<FrustumCalls*>(active)->FUN_00aa7e80(other))
-                                reinterpret_cast<FrustumCalls*>(pTargetFrustum)->FUN_00aa8910(other);
+                                reinterpret_cast<FrustumCalls*>(pTargetFrustum)->BSCompoundFrustum_AddOcclusionPlane(other);
                         }
-                        reinterpret_cast<FrustumCalls*>(pTargetFrustum)->FUN_00aa8780();
+                        reinterpret_cast<FrustumCalls*>(pTargetFrustum)->BSCompoundFrustum_EndGroup();
                         if ((active && active->count) || dest->count)
-                            reinterpret_cast<FrustumCalls*>(pTargetFrustum)->FUN_00aa8780();
+                            reinterpret_cast<FrustumCalls*>(pTargetFrustum)->BSCompoundFrustum_EndGroup();
                     }
                     else
                     {
@@ -3602,34 +3606,34 @@ void Traversal::UpdateVisibility(Region* start, View* view, int arg, bool reset)
                             active = 0;
                         if ((active && active->count) || dest->count)
                         {
-                            reinterpret_cast<FrustumCalls*>(pTargetFrustum)->FUN_00aa8700();
+                            reinterpret_cast<FrustumCalls*>(pTargetFrustum)->BSCompoundFrustum_StartGroupIntersection();
                             if (active && active->count)
                             {
                                 Frustum temp;
-                                reinterpret_cast<FrustumCalls*>(&temp)->FUN_00aa9020(active, portal);
-                                reinterpret_cast<FrustumCalls*>(pTargetFrustum)->FUN_00aa8e30(&temp);
+                                reinterpret_cast<FrustumCalls*>(&temp)->BSCompoundFrustum_BuildForPortal(active, portal);
+                                reinterpret_cast<FrustumCalls*>(pTargetFrustum)->BSCompoundFrustum_AddCompoundFrustum(&temp);
                             }
                         }
-                        reinterpret_cast<FrustumCalls*>(pTargetFrustum)->FUN_00aa87c0(portal, 0);
+                        reinterpret_cast<FrustumCalls*>(pTargetFrustum)->BSCompoundFrustum_AddPortal(portal, 0);
                         for (Link* it = dest->portals; it;)
                         {
                             Portal* other;
                             other = (Portal*)Next(it);
                             if (other && (!active || reinterpret_cast<FrustumCalls*>(active)->FUN_00aa7e80(other)))
-                                reinterpret_cast<FrustumCalls*>(pTargetFrustum)->FUN_00aa8910(other);
+                                reinterpret_cast<FrustumCalls*>(pTargetFrustum)->BSCompoundFrustum_AddOcclusionPlane(other);
                         }
                         if ((active && active->count) || dest->count)
                         {
                             if (pTargetFrustum->count == 1)
                                 pTargetFrustum->InitFromArg(view);
                             else
-                                reinterpret_cast<FrustumCalls*>(pTargetFrustum)->FUN_00aa8780();
+                                reinterpret_cast<FrustumCalls*>(pTargetFrustum)->BSCompoundFrustum_EndGroup();
                         }
                         if (!active || active->special || (!active->count && reinterpret_cast<PortalCalls*>(portal)->FUN_00aa7c10() == 15))
                             pTargetFrustum->special = true;
                         active = pSavedFrustum;
                         if (dest->frustum == 0)
-                            reinterpret_cast<RegionCalls*>(dest)->FUN_004344f0(pTargetFrustum);
+                            reinterpret_cast<RegionCalls*>(dest)->BSMultiBoundRoom_FreeCompoundFrustum(pTargetFrustum);
                     }
                 }
                 else
@@ -3639,23 +3643,23 @@ void Traversal::UpdateVisibility(Region* start, View* view, int arg, bool reset)
                     {
                         if ((active && active->count) || portals->count)
                         {
-                            reinterpret_cast<FrustumCalls*>(&frustum)->FUN_00aa8700();
+                            reinterpret_cast<FrustumCalls*>(&frustum)->BSCompoundFrustum_StartGroupIntersection();
                             if (active && active->count)
                             {
                                 Frustum temp2;
-                                reinterpret_cast<FrustumCalls*>(&temp2)->FUN_00aa9020(active, portal);
-                                reinterpret_cast<FrustumCalls*>(&frustum)->FUN_00aa8e30(&temp2);
+                                reinterpret_cast<FrustumCalls*>(&temp2)->BSCompoundFrustum_BuildForPortal(active, portal);
+                                reinterpret_cast<FrustumCalls*>(&frustum)->BSCompoundFrustum_AddCompoundFrustum(&temp2);
                             }
                         }
-                        reinterpret_cast<FrustumCalls*>(&frustum)->FUN_00aa87c0(portal, 0);
+                        reinterpret_cast<FrustumCalls*>(&frustum)->BSCompoundFrustum_AddPortal(portal, 0);
                         for (Link* it = portals->head; it;)
                         {
                             Portal* other = (Portal*)Next(it);
                             if (other && reinterpret_cast<FrustumCalls*>(active)->FUN_00aa7e80(other))
-                                reinterpret_cast<FrustumCalls*>(&frustum)->FUN_00aa8910(other);
+                                reinterpret_cast<FrustumCalls*>(&frustum)->BSCompoundFrustum_AddOcclusionPlane(other);
                         }
                         if ((active && active->count) || portals->count)
-                            reinterpret_cast<FrustumCalls*>(&frustum)->FUN_00aa8780();
+                            reinterpret_cast<FrustumCalls*>(&frustum)->BSCompoundFrustum_EndGroup();
                         if (!active || (!active->count && reinterpret_cast<PortalCalls*>(portal)->FUN_00aa7c10() == 15))
                             frustum.special = true;
                     }
@@ -3664,20 +3668,20 @@ void Traversal::UpdateVisibility(Region* start, View* view, int arg, bool reset)
                         reinterpret_cast<FrustumCalls*>(&frustum)->FUN_00aa8f50();
                         if ((active && active->count) || portals->count)
                         {
-                            reinterpret_cast<FrustumCalls*>(&frustum)->FUN_00aa8700();
+                            reinterpret_cast<FrustumCalls*>(&frustum)->BSCompoundFrustum_StartGroupIntersection();
                             if (active && active->count)
-                                reinterpret_cast<FrustumCalls*>(&frustum)->FUN_00aa8e30(active);
+                                reinterpret_cast<FrustumCalls*>(&frustum)->BSCompoundFrustum_AddCompoundFrustum(active);
                         }
-                        reinterpret_cast<FrustumCalls*>(&frustum)->FUN_00aa87c0(portal, 0);
+                        reinterpret_cast<FrustumCalls*>(&frustum)->BSCompoundFrustum_AddPortal(portal, 0);
                         for (Link* it = portals->head; it;)
                         {
                             Portal* other = (Portal*)Next(it);
                             if (other && reinterpret_cast<FrustumCalls*>(active)->FUN_00aa7e80(other))
-                                reinterpret_cast<FrustumCalls*>(&frustum)->FUN_00aa8910(other);
+                                reinterpret_cast<FrustumCalls*>(&frustum)->BSCompoundFrustum_AddOcclusionPlane(other);
                         }
-                        reinterpret_cast<FrustumCalls*>(&frustum)->FUN_00aa8780();
+                        reinterpret_cast<FrustumCalls*>(&frustum)->BSCompoundFrustum_EndGroup();
                         if ((active && active->count) || portals->count)
-                            reinterpret_cast<FrustumCalls*>(&frustum)->FUN_00aa8780();
+                            reinterpret_cast<FrustumCalls*>(&frustum)->BSCompoundFrustum_EndGroup();
                     }
                 }
             }
@@ -3800,7 +3804,7 @@ struct MapObj596a
     __declspec(noalias) bool __thiscall FUN_00a53c30(void* key, void*& out);
     void __thiscall InsertOrUpdate(void* key, void* val);
 };
-extern "C" RTTexture* __cdecl FUN_00b587c0(RTKey* key);
+extern "C" RTTexture* __cdecl DistantLODShaderProperty_GetCachedGeometry(RTKey* key);
 
 struct RTRenderer
 {
@@ -3868,7 +3872,7 @@ extern int DAT_011f963c;
 static __forceinline bool Lookup(int k, RTEntry*& found)
 {
     found = 0;
-    return ((MapObj596a*)FUN_00b585c0())->FUN_00a53c30((void*)k, (void*&)found);
+    return ((MapObj596a*)DistantLODShaderProperty_GetDistantLODMap())->FUN_00a53c30((void*)k, (void*&)found);
 }
 
 // Finds or creates an RTItem for key using a snapped position value, stores it in *out and returns usTotal minus usUsed.
@@ -3894,19 +3898,19 @@ unsigned short __cdecl GetOrCreateItem(RTKey* key, unsigned int pos, RTItem** pp
         snap |= hi;
     }
     *ppItem = 0;
-    RTTexture* tex = FUN_00b587c0(key);
+    RTTexture* tex = DistantLODShaderProperty_GetCachedGeometry(key);
     if (!tex)
         return 0;
     RTEntry* entry;
     {
         RTEntry* found;
         found = 0;
-        if (!((MapObj596a*)FUN_00b585c0())->FUN_00a53c30((void*)(unsigned int)key->unk08, (void*&)found))
+        if (!((MapObj596a*)DistantLODShaderProperty_GetDistantLODMap())->FUN_00a53c30((void*)(unsigned int)key->unk08, (void*&)found))
         {
             entry = new RTEntry;
             entry->tex = tex;
             entry->key = *key;
-            ((MapObj596a*)FUN_00b585c0())->InsertOrUpdate((void*)(unsigned int)key->unk08, entry);
+            ((MapObj596a*)DistantLODShaderProperty_GetDistantLODMap())->InsertOrUpdate((void*)(unsigned int)key->unk08, entry);
         }
         else
         {

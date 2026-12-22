@@ -11,9 +11,9 @@ namespace f3m_00635750 {
 namespace task1716 {
 struct TileItem
 {
-    TileItem* FUN_00bed3c0(int);
-    bool FUN_00becf80(int);
-    void FUN_00bed970(int);
+    TileItem* Tile_GetChildByID(int);
+    bool Tile_IsTrue(int);
+    void Tile_PlayTileSound(int);
 };
 
 struct SubList
@@ -63,13 +63,13 @@ struct CharGenInputMenu
     int unk54;
     SubList list;
 
-    bool FUN_00635750(int a1, float amount);
+    bool CharGenMenu_DoGamepad(int a1, float amount);
 };
 
 // @fnv 0x00754150
 // pdb: CharGenMenu::DoGamepad | CharGenMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiButton, afValue
-bool CharGenInputMenu::FUN_00635750(int a1, float amount)
+bool CharGenInputMenu::CharGenMenu_DoGamepad(int a1, float amount)
 {
     bool result = false;
 
@@ -80,10 +80,10 @@ bool CharGenInputMenu::FUN_00635750(int a1, float amount)
         if (this->unk28 == 0 && this->list.Selected())
         {
             int var_8 = (a1 != 4) + 10;
-            TileItem* var_c = this->list.Selected()->FUN_00bed3c0(var_8);
-            if (var_c && var_c->FUN_00becf80(0xfa3))
+            TileItem* var_c = this->list.Selected()->Tile_GetChildByID(var_8);
+            if (var_c && var_c->Tile_IsTrue(0xfa3))
             {
-                var_c->FUN_00bed970(0xfcb);
+                var_c->Tile_PlayTileSound(0xfcb);
                 this->HandleClick(var_8, var_c);
             }
             result = true;
@@ -122,8 +122,8 @@ namespace f3m_0062ec80 {
 namespace Task1947 {
 struct NavigationTile
 {
-    float FUN_00becf40(int trait);
-    bool FUN_00becf80(int trait);
+    float Tile_GetFloat(int trait);
+    bool Tile_IsTrue(int trait);
 };
 struct NavigationItem
 {
@@ -152,15 +152,15 @@ struct NavigationList : NavigationBase, NavigationNode
     NavigationTile* scrollbar;
     const char* templateName;
     unsigned short count;
-    bool FUN_0062ebe0();
-    NavigationTile* FUN_0062ec80(unsigned int action);
+    bool ListBox_IsEnabled_3();
+    NavigationTile* ListBox_GetHighlightTarget(unsigned int action);
 };
-float __cdecl FUN_0047ca30(float value, float step);
-int FUN_00bea9e0(const char*);int FUN_00becd70(const char*,int);
+float __cdecl BSRoundToNearest(float value, float step);
+int FUN_00bea9e0(const char*);int Tile_AddUserTrait(const char*,int);
 // @fnv 0x007214b0
 // pdb: ListBox<enum MiscStatManager::MiscStatID>::GetHighlightTarget | MenuManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeButton
-NavigationTile* NavigationList::FUN_0062ec80(unsigned int action)
+NavigationTile* NavigationList::ListBox_GetHighlightTarget(unsigned int action)
 {
     NavigationTile* result = 0;
     int delta = 0;
@@ -174,18 +174,18 @@ NavigationTile* NavigationList::FUN_0062ec80(unsigned int action)
         break;
     case 15:
         delta = container
-                    ? (int)FUN_0047ca30(
-                          (float)((double)-container->FUN_00becf40(0xfb0) / container->FUN_00becf40(FUN_00bea9e0(DAT_00e03f9c))), 1.0f)
+                    ? (int)BSRoundToNearest(
+                          (float)((double)-container->Tile_GetFloat(0xfb0) / container->Tile_GetFloat(FUN_00bea9e0(DAT_00e03f9c))), 1.0f)
                     : 0;
         break;
     case 16:
         delta = container
-                    ? (int)FUN_0047ca30(
-                          (float)((double)container->FUN_00becf40(0xfb0) / container->FUN_00becf40(FUN_00bea9e0(DAT_00e03f9c))), 1.0f)
+                    ? (int)BSRoundToNearest(
+                          (float)((double)container->Tile_GetFloat(0xfb0) / container->Tile_GetFloat(FUN_00bea9e0(DAT_00e03f9c))), 1.0f)
                     : 0;
         break;
     }
-    if (FUN_0062ebe0() && delta && count)
+    if (ListBox_IsEnabled_3() && delta && count)
     {
         int last = count - 1;
         int current;
@@ -193,7 +193,7 @@ NavigationTile* NavigationList::FUN_0062ec80(unsigned int action)
         NavigationNode* node;
         if (selected)
         {
-            index = (int)selected->FUN_00becf40(0xfac);
+            index = (int)selected->Tile_GetFloat(0xfac);
             if ((current = index + delta) < 0)
                 current = 0;
             else if (current > last)
@@ -210,16 +210,16 @@ NavigationTile* NavigationList::FUN_0062ec80(unsigned int action)
         {
             for (node = this; !result && node && *node->FUN_006815c0(); node = node->FUN_00726070())
             {
-                if ((*node->FUN_006815c0())->tile->FUN_00becf40(0xfac) == current)
+                if ((*node->FUN_006815c0())->tile->Tile_GetFloat(0xfac) == current)
                     result = (*node->FUN_006815c0())->tile;
             }
-            if (result && !result->FUN_00becf80(FUN_00becd70(DAT_00e04758, -1)))
+            if (result && !result->Tile_IsTrue(Tile_AddUserTrait(DAT_00e04758, -1)))
             {
                 result = 0;
                 if (delta > 0 && ++current > last)
                 {
                     current = last - 1;
-                    while ((!result || !result->FUN_00becf80(FUN_00becd70(DAT_00e04758, -1))) && current >= 0)
+                    while ((!result || !result->Tile_IsTrue(Tile_AddUserTrait(DAT_00e04758, -1))) && current >= 0)
                     {
                         result = GetAt(current--, false);
                     }
@@ -228,7 +228,7 @@ NavigationTile* NavigationList::FUN_0062ec80(unsigned int action)
                 else if (delta < 0 && --current < 0)
                 {
                     current = 1;
-                    while ((!result || !result->FUN_00becf80(FUN_00becd70(DAT_00e04758, -1))) && current <= last)
+                    while ((!result || !result->Tile_IsTrue(Tile_AddUserTrait(DAT_00e04758, -1))) && current <= last)
                     {
                         result = GetAt(current++, false);
                     }

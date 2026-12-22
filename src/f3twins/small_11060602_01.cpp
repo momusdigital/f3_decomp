@@ -35,7 +35,7 @@ C_00883f60::C_00883f60(int a, Ob_00883f60* b)
 extern char DAT_00e2a31c;
 extern char DAT_00e2a194;
 extern char* DAT_00e207a8;
-void __fastcall FUN_0088d4b0(void*);
+void __fastcall NiD3DShader_Destructor(void*);
 void FUN_0089ec10(void*, int);
 extern "C" __declspec(dllimport) void __stdcall IMP_00d9b064(void*);
 
@@ -45,17 +45,18 @@ struct C_00886e40
     char pad[0x38];
     void* m3c;
     char* m40;
-    void* FUN_00886e40(unsigned char);
+    void* NiD3DShader_ScalarDeletingDestructor(unsigned char);
 };
 // pdb: NiD3DShader::`scalar deleting destructor' | NiXenonFragmentShader.obj | fnv360_0721_beta, objopen_prop, low
-void* C_00886e40::FUN_00886e40(unsigned char f)
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_00886e40::NiD3DShader_ScalarDeletingDestructor(unsigned char f)
 {
     m0 = &DAT_00e2a31c;
     _ReadWriteBarrier();
     if (m40 != DAT_00e207a8)
         IMP_00d9b064(m40 - 8);
     m3c = &DAT_00e2a194;
-    FUN_0088d4b0(this);
+    NiD3DShader_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 84);
     return this;
 }

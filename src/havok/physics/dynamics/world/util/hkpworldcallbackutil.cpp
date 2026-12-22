@@ -214,7 +214,7 @@ struct D00370Array
 // Iterates cleanupArray backwards and removes every null element via removeAtAndCopy.
 // @f3 0x00988440
 // pdb: worldCallbackUtil_cleanupNullPointers | hkpWorldCallbackUtil.obj | fnv360_0822_retail, call_seq, high
-static void FUN_00d00370(D00370Array& array)
+static void worldCallbackUtil_cleanupNullPointers(D00370Array& array)
 {
     for (int index = array.m_iElementCount - 1; index >= 0; --index)
     {
@@ -231,15 +231,15 @@ D00370Array g_d00370arr;
 
 void caller_of_FUN_00d00370(D00370Array& arr)
 {
-    FUN_00d00370(arr);
+    worldCallbackUtil_cleanupNullPointers(arr);
 }
 
 
 // Callers so the file-static helper is emitted with its register calling convention.
 void D00370CleanupBoth(D00370Array* a, D00370Array* b)
 {
-    FUN_00d00370(*a);
-    FUN_00d00370(*b);
+    worldCallbackUtil_cleanupNullPointers(*a);
+    worldCallbackUtil_cleanupNullPointers(*b);
 }
 
 // RemoveZeroEntries - removes the NULL entries of a small array.
@@ -377,7 +377,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static void FUN_00d00370(Array833& listeners)
+static void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -425,7 +425,7 @@ void __cdecl NotifyActionAdded(World833* world, hkpAction* action)
             TimerEvent833("Et", endTicks);
         }
     }
-    FUN_00d00370(listeners);
+    worldCallbackUtil_cleanupNullPointers(listeners);
 }
 
 namespace fnv_00d00500 {
@@ -541,7 +541,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static void FUN_00d00370(Array833& listeners)
+static void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -589,7 +589,7 @@ void __cdecl NotifyEntityAdded(World833* world, hkpEntity* entity)
             TimerEvent833("Et", endTicks);
         }
     }
-    FUN_00d00370(listeners);
+    worldCallbackUtil_cleanupNullPointers(listeners);
 }
 }  // namespace fnv_00d00500
 
@@ -706,7 +706,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static void FUN_00d00370(Array833& listeners)
+static void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -737,7 +737,7 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
         stream->end = command + 1;
     }
 }
-// Invokes entitySetMotionTypeCallback on each non-null listener in world->entityListeners, then compacts the listener array via FUN_00d00370.
+// Invokes entitySetMotionTypeCallback on each non-null listener in world->entityListeners, then compacts the listener array via worldCallbackUtil_cleanupNullPointers.
 // @fnv 0x00d006e0
 void __cdecl NotifyEntitySetMotionType(World833* world, hkpEntity* entity)
 {
@@ -754,7 +754,7 @@ void __cdecl NotifyEntitySetMotionType(World833* world, hkpEntity* entity)
             TimerEvent833("Et", endTicks);
         }
     }
-    FUN_00d00370(listeners);
+    worldCallbackUtil_cleanupNullPointers(listeners);
 }
 }  // namespace fnv_00d006e0
 
@@ -873,7 +873,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static void FUN_00d00370(Array833& listeners)
+static void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -904,7 +904,7 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
         stream->end = command + 1;
     }
 }
-// Invokes PhantomAddedCallback on each non-null hkpPhantomListener in world->phantomListeners, then removes null entries via FUN_00d00370.
+// Invokes PhantomAddedCallback on each non-null hkpPhantomListener in world->phantomListeners, then removes null entries via worldCallbackUtil_cleanupNullPointers.
 // @fnv 0x00d00780
 void __cdecl NotifyPhantomAdded(World833* world, hkpPhantom* phantom)
 {
@@ -921,7 +921,7 @@ void __cdecl NotifyPhantomAdded(World833* world, hkpPhantom* phantom)
             TimerEvent833("Et", endTicks);
         }
     }
-    FUN_00d00370(listeners);
+    worldCallbackUtil_cleanupNullPointers(listeners);
 }
 }  // namespace fnv_00d00780
 
@@ -972,7 +972,7 @@ struct ListenerOwner
     D00370Array m_kNode;
 };
 
-// Iterates the listener list in apOwner in reverse, calling OnEvent on each non-null item with tracing, then calls FUN_00d00370 on the list.
+// Iterates the listener list in apOwner in reverse, calling OnEvent on each non-null item with tracing, then calls worldCallbackUtil_cleanupNullPointers on the list.
 // @fnv 0x00d00bf0
 void __cdecl FUN_00d00bf0(ListenerOwner* apOwner, void* apParam)
 {
@@ -1014,7 +1014,7 @@ void __cdecl FUN_00d00bf0(ListenerOwner* apOwner, void* apParam)
             }
         } while (--i >= 0);
     }
-    FUN_00d00370(*state.list);
+    worldCallbackUtil_cleanupNullPointers(*state.list);
 }
 
 struct D00CA0TimerCommand
@@ -1182,7 +1182,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static void FUN_00d00370(Array833& listeners)
+static void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -1230,7 +1230,7 @@ void __cdecl DispatchCollisionEvents(World833* world, CollisionEvent* simulation
             TimerEvent833("Et", endTicks);
         }
     }
-    FUN_00d00370(listeners);
+    worldCallbackUtil_cleanupNullPointers(listeners);
 }
 }  // namespace fnv_00d00d40
 
@@ -1508,7 +1508,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static void FUN_00d00370(Array833& listeners)
+static void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -1539,7 +1539,7 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
         stream->end = command + 1;
     }
 }
-// Invokes WorldDeletedCallback on each non-null entry in world->worldDeletionListeners, then compacts the array via FUN_00d00370.
+// Invokes WorldDeletedCallback on each non-null entry in world->worldDeletionListeners, then compacts the array via worldCallbackUtil_cleanupNullPointers.
 // @fnv 0x00d00f30
 void __cdecl NotifyWorldDeleted(World833* world)
 {
@@ -1556,7 +1556,7 @@ void __cdecl NotifyWorldDeleted(World833* world)
             TimerEvent833("Et", endTicks);
         }
     }
-    FUN_00d00370(listeners);
+    worldCallbackUtil_cleanupNullPointers(listeners);
 }
 }  // namespace fnv_00d00f30
 
@@ -1684,7 +1684,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static void FUN_00d00370(Array833& listeners)
+static void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -1715,9 +1715,9 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
         stream->end = command + 1;
     }
 }
-// Iterates postSimulationListeners, calling postSimulationCallback on each non-null entry, then compacts the array via FUN_00d00370.
+// Iterates postSimulationListeners, calling postSimulationCallback on each non-null entry, then compacts the array via worldCallbackUtil_cleanupNullPointers.
 // @fnv 0x00d01380
-void __cdecl FUN_00d01380(World833* world)
+void __cdecl hkpWorldCallbackUtil_firePostSimulationCallback(World833* world)
 {
     unsigned beginTicks;
     unsigned endTicks;
@@ -1739,7 +1739,7 @@ void __cdecl FUN_00d01380(World833* world)
             TimerEvent833("Et", endTicks);
         }
     }
-    FUN_00d00370(listeners);
+    worldCallbackUtil_cleanupNullPointers(listeners);
 }
 }  // namespace fnv_00d01380
 
@@ -1870,7 +1870,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static void FUN_00d00370(Array833& listeners)
+static void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -1919,7 +1919,7 @@ void __cdecl FUN_00d01440(World833* world, void* stepInfo)
             TimerEvent833("Et", endTicks);
         }
     }
-    FUN_00d00370(listeners);
+    worldCallbackUtil_cleanupNullPointers(listeners);
 }
 }  // namespace fnv_00d01440
 
@@ -2319,7 +2319,7 @@ struct StringCursor
     char* m_pRayCursor;
 };
 
-static void FUN_00d00370(ListenerArray* arr)
+static void worldCallbackUtil_cleanupNullPointers(ListenerArray* arr)
 {
     for (int i = arr->m_iElementCount - 1; i >= 0; --i)
     {
@@ -2370,7 +2370,7 @@ void __cdecl FUN_00d01700(hkpWorld* world, void* a1, void* a2)
             }
         }
     }
-    FUN_00d00370(arr);
+    worldCallbackUtil_cleanupNullPointers(arr);
 }
 
 struct D017B0TimerCommand
@@ -2475,7 +2475,7 @@ struct WorldA
     int m_100, m_104, m_108, m_10c, m_110, m_114, m_118;
     D00370Array m_kActionListeners;
 };
-// Iterates world->m_kActionListeners in reverse, calling ActionRemovedCallback on each non-null listener, then calls FUN_00d00370 on the array.
+// Iterates world->m_kActionListeners in reverse, calling ActionRemovedCallback on each non-null listener, then calls worldCallbackUtil_cleanupNullPointers on the array.
 // @fnv 0x00d00460
 void __cdecl NotifyActionRemoved(WorldA* world, void* action)
 {
@@ -2491,7 +2491,7 @@ void __cdecl NotifyActionRemoved(WorldA* world, void* action)
             TimerWriteV(DAT_010c41f8, t2);
         }
     }
-    FUN_00d00370(listen);
+    worldCallbackUtil_cleanupNullPointers(listen);
 }
 
 struct D005A0TimerCommand
@@ -2645,7 +2645,7 @@ __forceinline void ProfMark(const char* name, volatile DWORD& outTick)
         pBuf->cur = pRec + 1;
     }
 }
-// Iterates m_kTargets in reverse, calling v2 on each non-null ProfTarget with a2, then calls FUN_00d00370 on the array.
+// Iterates m_kTargets in reverse, calling v2 on each non-null ProfTarget with a2, then calls worldCallbackUtil_cleanupNullPointers on the array.
 // @fnv 0x00d00a00
 void __cdecl NotifyTargets(ProfOwner* pOwner, DWORD a2)
 {
@@ -2664,7 +2664,7 @@ void __cdecl NotifyTargets(ProfOwner* pOwner, DWORD a2)
             }
         } while (--i >= 0);
     }
-    FUN_00d00370(targets);
+    worldCallbackUtil_cleanupNullPointers(targets);
 }
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -2695,7 +2695,7 @@ struct OwnerD
     int m_120, m_124, m_128, m_12c, m_130, m_134, m_138, m_13c;
     D00370Array m_kListeners;
 };
-// Iterates owner's m_kListeners in reverse, calling v10 with a2 on each non-null listener between timer samples, then calls FUN_00d00370 on the array.
+// Iterates owner's m_kListeners in reverse, calling v10 with a2 on each non-null listener between timer samples, then calls worldCallbackUtil_cleanupNullPointers on the array.
 // @fnv 0x00d00aa0
 void __cdecl FUN_00d00aa0(OwnerD* owner, int a2)
 {
@@ -2711,7 +2711,7 @@ void __cdecl FUN_00d00aa0(OwnerD* owner, int a2)
             TimerWriteV(DAT_010c41f8, t2);
         }
     }
-    FUN_00d00370(listen);
+    worldCallbackUtil_cleanupNullPointers(listen);
 }
 
 extern "C" void _ReadWriteBarrier(void);
@@ -3047,7 +3047,7 @@ void __cdecl ProcessSceneCallbacks(Game* game, Scene* scene)
             }
         }
     }
-    FUN_00d00370(*pSlots);
+    worldCallbackUtil_cleanupNullPointers(*pSlots);
     for (int i = 0; i < scene->field4c; ++i)
     {
         Entity* ent = scene->field48[i];
@@ -3132,9 +3132,9 @@ struct WorldD
     int m_180, m_184, m_188, m_18c, m_190, m_194, m_198, m_19c;
     D00370Array m_kContactListeners;
 };
-// Iterates world->m_kContactListeners in reverse, calling HandleContactEvent(&event) on each non-null listener between timer samples, then calls FUN_00d00370.
+// Iterates world->m_kContactListeners in reverse, calling HandleContactEvent(&event) on each non-null listener between timer samples, then calls worldCallbackUtil_cleanupNullPointers.
 // @fnv 0x00d01900
-void __cdecl FUN_00d01900(WorldD* world, RemovedEvent& event)
+void __cdecl hkpWorldCallbackUtil_fireContactPointRemoved_2(WorldD* world, RemovedEvent& event)
 {
     D00370Array& listen = world->m_kContactListeners;
     event.m_iUnknownValue = 0;
@@ -3149,11 +3149,11 @@ void __cdecl FUN_00d01900(WorldD* world, RemovedEvent& event)
             TimerWriteV(DAT_010c41f8, t2);
         }
     }
-    FUN_00d00370(listen);
+    worldCallbackUtil_cleanupNullPointers(listen);
 }
 
 extern void*(__stdcall* DAT_00fdf044)(unsigned long);
-// Iterates pOwner's listener array, profiling each call to v05(a2), then calls FUN_00d00370 on the array.
+// Iterates pOwner's listener array, profiling each call to v05(a2), then calls worldCallbackUtil_cleanupNullPointers on the array.
 // @f3 0x00908a00
 #include <windows.h>
 
@@ -3170,7 +3170,7 @@ extern int (__stdcall* DAT_00d9b108)(void*);
 extern int (__stdcall* DAT_00d9b09c)(void*);
 extern const char DAT_00e34b90[];
 extern const char FUN_00e32798[];
-unsigned __int64 FUN_00984b00();
+unsigned __int64 hkThread_getMyThreadId();
 
 struct S00908a00Rec
 {
@@ -3230,7 +3230,7 @@ void S_00908a00::FUN_00908a00()
             DAT_00d9b09c(this);
         }
     }
-    m_ui64Time = FUN_00984b00();
+    m_ui64Time = hkThread_getMyThreadId();
 }
 
 } // namespace f3m_00908a00
@@ -3355,11 +3355,12 @@ struct S00d01850_Owner
     unsigned unk19c;
     D00370Array m_kNode;
 };
-// Zeroes pOut->unk0C, calls vtbl10(pOut) on each non-null list item from the end with profiler records, then calls FUN_00d00370 on the list.
+// Zeroes pOut->unk0C, calls vtbl10(pOut) on each non-null list item from the end with profiler records, then calls worldCallbackUtil_cleanupNullPointers on the list.
 struct S00d01850_Owner;
 struct S00d01850_Out;
-void __cdecl FUN_00d00370(D00370Array*);
+void __cdecl worldCallbackUtil_cleanupNullPointers(D00370Array*);
 // @f3 0x00988bb0
+// name: medium confidence, the symbol link and a separate reading agree
 struct FUN_00d01850_Owner
 {
     int unk000;
@@ -3473,7 +3474,7 @@ static void FUN_00988440(D00370Array& cleanupArray)
 }
 // pdb: hkpWorldCallbackUtil::fireContactPointAdded | hkpWorldCallbackUtil.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: world, event
-void __cdecl FUN_00d01850(S00d01850_Owner* pOwner, S00d01850_Out* pOut)
+void __cdecl hkpWorldCallbackUtil_fireContactPointAdded(S00d01850_Owner* pOwner, S00d01850_Out* pOut)
 {
     FUN_00d01850_Owner* owner = (FUN_00d01850_Owner*)pOwner;
     D00370Array* pCallbacks = &owner->m_kNode;
@@ -3821,7 +3822,7 @@ void __cdecl FUN_00d011b0(S011b0_World* apWorld, S011b0_Island* apIsland)
                 }
             }
         }
-        ::FUN_00d00370(list);
+        ::worldCallbackUtil_cleanupNullPointers(list);
     }
     for (int iEntity = 0; iEntity < apIsland->m_nEnts; iEntity++)
     {
@@ -3872,9 +3873,9 @@ struct D00960Listener
     virtual void method1(void* arg);
 };
 
-// Iterates owner->m_kTargets, records TtconAddCb/Et profiler ticks around each D00960Listener::method1 call, then calls FUN_00d00370 on the list.
+// Iterates owner->m_kTargets, records TtconAddCb/Et profiler ticks around each D00960Listener::method1 call, then calls worldCallbackUtil_cleanupNullPointers on the list.
 // @fnv 0x00d00960
-void __cdecl FUN_00d00960(::ProfOwner* owner, void* arg)
+void __cdecl hkpWorldCallbackUtil_fireConstraintAdded(::ProfOwner* owner, void* arg)
 {
     unsigned long uiEndTick;
     volatile unsigned long* pEndTick = &uiEndTick;
@@ -3910,5 +3911,5 @@ void __cdecl FUN_00d00960(::ProfOwner* owner, void* arg)
             }
         }
     }
-    ::FUN_00d00370(*list);
+    ::worldCallbackUtil_cleanupNullPointers(*list);
 }

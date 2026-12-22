@@ -724,7 +724,7 @@ struct CloningProcess
 };
 struct NiCullingProperty
 {
-    void FUN_00a5d7a0(NiCullingProperty*, CloningProcess&);
+    void NiProperty_CopyMembers(NiCullingProperty*, CloningProcess&);
 };
 struct NiShadeProperty : NiProperty
 {
@@ -732,16 +732,17 @@ struct NiShadeProperty : NiProperty
     unsigned short m_uiObjectFlags;
     char _pad1[2];
     int m_iShaderType;
-    NiObject* FUN_00a81480(CloningProcess&);
+    NiObject* CreateClone(CloningProcess&);
 };
 inline void* __cdecl operator new(unsigned int, void* p)
 {
     return p;
 }
 // @fnv 0x00a81480
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiShadeProperty::CreateClone | NiShadeProperty.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: kCloning
-NiObject* NiShadeProperty::FUN_00a81480(CloningProcess& kCloning)
+NiObject* NiShadeProperty::CreateClone(CloningProcess& kCloning)
 {
     NiShadeProperty* pkObject = (NiShadeProperty*)BSFadeNode::operator new(32);
     if (pkObject)
@@ -755,7 +756,7 @@ NiObject* NiShadeProperty::FUN_00a81480(CloningProcess& kCloning)
     {
         pkObject = 0;
     }
-    ((NiCullingProperty*)this)->FUN_00a5d7a0((NiCullingProperty*)pkObject, kCloning);
+    ((NiCullingProperty*)this)->NiProperty_CopyMembers((NiCullingProperty*)pkObject, kCloning);
     pkObject->m_uiObjectFlags = m_uiObjectFlags;
     return (NiObject*)pkObject;
 }
@@ -776,7 +777,7 @@ struct NiStream
 struct BaseSave
 {
     char _0[0x18];
-    void FUN_00a5d7b0(NiStream&);
+    void NiSequenceStreamHelper_SaveBinary(NiStream&);
 };
 struct NiShadeProperty : BaseSave
 {
@@ -789,7 +790,7 @@ struct NiShadeProperty : BaseSave
 // pdb params: kStream
 void NiShadeProperty::SaveToStream(NiStream& kStream)
 {
-    FUN_00a5d7b0(kStream);
+    NiSequenceStreamHelper_SaveBinary(kStream);
     NiBinaryStream* __restrict pkOstr = kStream.m_pBackingStream;
     unsigned int size = 2;
     pkOstr->position += pkOstr->pfn(pkOstr, &m_us, 2, &size, 1);
@@ -827,12 +828,12 @@ struct NiShadeProperty : NiProperty
 {
     char _pad0[0x17];
     unsigned short m_uiObjectFlags;
-    void FUN_00a95190(NiStream&);
+    void NiDitherProperty_LoadBinary(NiStream&);
 };
 // @fnv 0x00a95190
 // pdb: NiDitherProperty::LoadBinary | NiDitherProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: kStream
-void NiShadeProperty::FUN_00a95190(NiStream& kStream)
+void NiShadeProperty::NiDitherProperty_LoadBinary(NiStream& kStream)
 {
     ((NiPropertyHelper*)this)->LoadBinary(kStream);
     if (kStream.m_uiNifVersion < 0x0A000102)
@@ -854,7 +855,7 @@ struct NiObject
 };
 struct EqBase : NiObject
 {
-    bool FUN_00a62140(NiObject*);
+    bool NiSequenceStreamHelper_IsEqual(NiObject*);
 };
 struct NiShadeProperty : EqBase
 {
@@ -865,7 +866,7 @@ struct NiShadeProperty : EqBase
 // pdb params: os, value
 bool NiShadeProperty::FUN_00a9a5b0(NiObject* pkObject)
 {
-    if (!EqBase::FUN_00a62140(pkObject))
+    if (!EqBase::NiSequenceStreamHelper_IsEqual(pkObject))
         return false;
     NiShadeProperty* pkShade = (NiShadeProperty*)pkObject;
     unsigned char n = pkShade->_b18;
@@ -878,7 +879,7 @@ bool NiShadeProperty::FUN_00a9a5b0(NiObject* pkObject)
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 
 struct RefCountedProperty
 {
@@ -929,7 +930,7 @@ extern PropertyHolder DAT_011f5ae8;
 // pdb: NiShadeProperty::_SDMInit | NiShadeProperty.obj | fnv360_0822_retail, call_gap + bridge(call_seq|call_dedup) + skyrim(call_gap_sim), high
 void __cdecl NiShadeProperty__SDMInit()
 {
-    void* allocation = FUN_00aa13e0(32);
+    void* allocation = NiMemObject_OperatorNew(32);
     RefCountedProperty* replacement;
     if (allocation != 0)
     {
@@ -975,8 +976,8 @@ void FUN_00a81590()
 }  // namespace fnv_00a81590
 
 extern void* DAT_011f5ae0;
-void* __cdecl FUN_00a7d330(void* p);
-void* __cdecl FUN_00a7d370(const char* name, bool value);
+void* __cdecl NiGetViewerString_2(void* p);
+void* __cdecl NiGetViewerString(const char* name, bool value);
 struct NiArr
 {
     unsigned int m_00;
@@ -985,14 +986,14 @@ struct NiArr
     unsigned short m_0a;
     unsigned short m_0c;
     unsigned short m_0e;
-    void FUN_0096ad30(unsigned int n);
-    void FUN_0096ae90(unsigned int idx, void** out);
+    void NiTArray_SetSize_3(unsigned int n);
+    void NiTArray_SetAt(unsigned int idx, void** out);
     void Add(void* x)
     {
         unsigned int i = m_0a;
         if (i >= m_08)
-            FUN_0096ad30(i + m_0e);
-        FUN_0096ae90(i, &x);
+            NiTArray_SetSize_3(i + m_0e);
+        NiTArray_SetAt(i, &x);
     }
 };
 struct FUN_00a81600_cls
@@ -1009,7 +1010,7 @@ struct FUN_00a81600_cls
 void FUN_00a81600_cls::WriteToArray(NiArr* a)
 {
     AppendString(a);
-    a->Add(FUN_00a7d330(DAT_011f5ae0));
+    a->Add(NiGetViewerString_2(DAT_011f5ae0));
     bool b = (m_18 & 1) != 0;
-    a->Add(FUN_00a7d370("m_bSmooth", b));
+    a->Add(NiGetViewerString("m_bSmooth", b));
 }

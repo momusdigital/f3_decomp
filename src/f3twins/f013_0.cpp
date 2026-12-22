@@ -404,81 +404,81 @@ void C_0059afa0::FUN_0059afa0()
     FUN_0089e890(f8);
 }
 
-struct C_005b8ea0 { void* vt; int f4; void* f8; void FUN_005b8ea0(); };
-// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
-void C_005b8ea0::FUN_005b8ea0()
+struct C_005b8ea0 { void* vt; int f4; void* f8; void NiTMapBase_Destructor(); };
+// name: inferred, medium confidence: NiTMapBase::~NiTMapBase
+void C_005b8ea0::NiTMapBase_Destructor()
 {
     vt = &DAT_00dffe10;
     FUN_006bd950(this);
     FUN_0089e890(f8);
 }
 
-struct C_005b8f70 { void* vt; int f4; void* f8; void FUN_005b8f70(); };
-// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
-void C_005b8f70::FUN_005b8f70()
+struct C_005b8f70 { void* vt; int f4; void* f8; void NiTMapBase_Destructor_2(); };
+// name: inferred, medium confidence: NiTMapBase::~NiTMapBase
+void C_005b8f70::NiTMapBase_Destructor_2()
 {
     vt = &DAT_00dffe30;
     FUN_006bd950(this);
     FUN_0089e890(f8);
 }
 
-struct C_005be740 { void* vt; int f4; void* f8; void FUN_005be740(); };
-// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
-void C_005be740::FUN_005be740()
+struct C_005be740 { void* vt; int f4; void* f8; void NiTMapBase_Destructor_3(); };
+// name: inferred, medium confidence: NiTMapBase::~NiTMapBase
+void C_005be740::NiTMapBase_Destructor_3()
 {
     vt = &DAT_00e00d00;
     FUN_006bd950(this);
     FUN_0089e890(f8);
 }
 
-struct C_005c8a50 { void* vt; int f4; void* f8; void FUN_005c8a50(); };
-// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
-void C_005c8a50::FUN_005c8a50()
+struct C_005c8a50 { void* vt; int f4; void* f8; void NiTMapBase_Destructor_4(); };
+// name: inferred, medium confidence: NiTMapBase::~NiTMapBase
+void C_005c8a50::NiTMapBase_Destructor_4()
 {
     vt = &DAT_00e00f74;
     FUN_006bd950(this);
     FUN_0089e890(f8);
 }
 
-struct C_005c8ae0 { void* vt; int f4; void* f8; void FUN_005c8ae0(); };
-// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
-void C_005c8ae0::FUN_005c8ae0()
+struct C_005c8ae0 { void* vt; int f4; void* f8; void NiTMapBase_Destructor_5(); };
+// name: inferred, medium confidence: NiTMapBase::~NiTMapBase
+void C_005c8ae0::NiTMapBase_Destructor_5()
 {
     vt = &DAT_00e00f94;
     FUN_006bd950(this);
     FUN_0089e890(f8);
 }
 
-struct C_005d9c90 { void* vt; int f4; void* f8; void FUN_005d9c90(); };
-// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
-void C_005d9c90::FUN_005d9c90()
+struct C_005d9c90 { void* vt; int f4; void* f8; void NiTMapBase_Destructor_6(); };
+// name: inferred, medium confidence: NiTMapBase::~NiTMapBase
+void C_005d9c90::NiTMapBase_Destructor_6()
 {
     vt = &DAT_00e013dc;
     FUN_006bd950(this);
     FUN_0089e890(f8);
 }
 
-struct C_005d9d20 { void* vt; int f4; void* f8; void FUN_005d9d20(); };
-// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
-void C_005d9d20::FUN_005d9d20()
+struct C_005d9d20 { void* vt; int f4; void* f8; void NiTMapBase_Destructor_7(); };
+// name: inferred, medium confidence: NiTMapBase::~NiTMapBase
+void C_005d9d20::NiTMapBase_Destructor_7()
 {
     vt = &DAT_00e013fc;
     FUN_006bd950(this);
     FUN_0089e890(f8);
 }
 
-struct C_005d9db0 { void* vt; int f4; void* f8; void FUN_005d9db0(); };
-// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
-void C_005d9db0::FUN_005d9db0()
+struct C_005d9db0 { void* vt; int f4; void* f8; void NiTMapBase_Destructor_8(); };
+// name: inferred, medium confidence: NiTMapBase::~NiTMapBase
+void C_005d9db0::NiTMapBase_Destructor_8()
 {
     vt = &DAT_00e0141c;
     FUN_006bd950(this);
     FUN_0089e890(f8);
 }
 
-struct C_005e4d90 { void* vt; int f4; void* f8; void FUN_005e4d90(); };
-// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
-void C_005e4d90::FUN_005e4d90()
+struct C_005e4d90 { void* vt; int f4; void* f8; void NiTMapBase_Destructor_9(); };
+// name: inferred, medium confidence: NiTMapBase::~NiTMapBase
+void C_005e4d90::NiTMapBase_Destructor_9()
 {
     vt = &DAT_00e01b84;
     FUN_006bd950(this);

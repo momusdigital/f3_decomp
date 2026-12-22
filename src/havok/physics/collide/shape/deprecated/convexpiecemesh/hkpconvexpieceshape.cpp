@@ -100,13 +100,14 @@ struct FUN_00e60730_cls {
     int unk1c;
     Holder* m_p20;
     void** m_p24;
-    void FUN_00e60730(const unsigned short* apIndices, int aiCount, Vec4* apOut);
+    void hkpConvexPieceShape_convertVertexIdsToVerticesImpl(const unsigned short* apIndices, int aiCount, Vec4* apOut);
 };
 
 // @f3 0x00a978b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpConvexPieceShape::convertVertexIdsToVerticesImpl | hkpConvexPieceShape.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: ids, numIds, verticesOut
-void FUN_00e60730_cls::FUN_00e60730(const unsigned short* apIndices, int aiCount, Vec4* apOut)
+void FUN_00e60730_cls::hkpConvexPieceShape_convertVertexIdsToVerticesImpl(const unsigned short* apIndices, int aiCount, Vec4* apOut)
 {
     Scratch scratch;
     for (int i = aiCount - 1; i >= 0; i--)
@@ -239,14 +240,15 @@ struct S_00e609c0_ConvexPieceShape : S_00e609c0_Shape {
     unsigned int* m_keys;
     int m_numKeys;
 
-    S_00e609c0_Bool FUN_00e609c0(const S_00e609c0_RayInput& input, S_00e609c0_RayOutput& results) const;
+    S_00e609c0_Bool hkpConvexPieceShape_castRayImpl(const S_00e609c0_RayInput& input, S_00e609c0_RayOutput& results) const;
 };
 
 // Ray-casts each child shape whose filter allows it and, if any hit, sets results' key to the last hit index; returns whether any child was hit.
 // @fnv 0x00e609c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpConvexPieceShape::castRayImpl | hkpConvexPieceShape.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: input, results
-S_00e609c0_Bool S_00e609c0_ConvexPieceShape::FUN_00e609c0(const S_00e609c0_RayInput& input, S_00e609c0_RayOutput& results) const
+S_00e609c0_Bool S_00e609c0_ConvexPieceShape::hkpConvexPieceShape_castRayImpl(const S_00e609c0_RayInput& input, S_00e609c0_RayOutput& results) const
 {
     int hitIndex;
     S_00e609c0_Timer("TtrcConvxPiece", hitIndex);

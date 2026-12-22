@@ -5,8 +5,9 @@
 
 // Sets b[0] and b[1] to 8 and 1 when a is nonzero, otherwise to 0 and 0.
 // @fnv 0x00d84780
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpPulleyConstraintData::getRuntimeInfo | hkpPulleyConstraintData.obj | tesv_win, objrun_open, low
-void __stdcall FUN_00d84780(unsigned char a, int* pData)
+void __stdcall hkpPulleyConstraintData_getRuntimeInfo(unsigned char a, int* pData)
 {
     if (a)
     {
@@ -20,7 +21,7 @@ void __stdcall FUN_00d84780(unsigned char a, int* pData)
     }
 }
 
-extern "C" void* __cdecl FUN_00d21a60(void*, int, int);
+extern "C" void* __cdecl hkpConstraintData_getConstraintInfoUtil(void*, int, int);
 
 struct FUN_00d84760 : public hkpPointToPlaneConstraintData
 {
@@ -32,7 +33,7 @@ struct FUN_00d84760 : public hkpPointToPlaneConstraintData
 // pdb params: infoOut
 void* FUN_00d84760::PopulateInfo(int a)
 {
-    return FUN_00d21a60(&m_kBridgeAtoms, m_kBridgeAtoms.getSizeOfAllAtoms(), a);
+    return hkpConstraintData_getConstraintInfoUtil(&m_kBridgeAtoms, m_kBridgeAtoms.getSizeOfAllAtoms(), a);
 }
 
 // @fnv 0x00d847b0

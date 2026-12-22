@@ -48,22 +48,23 @@ struct NiKeyBasedInterpolator
 struct NiQuaternionInterpolator : NiKeyBasedInterpolator
 {
     NiPointer<NiRotData> m_spQuaternionData;
-    void FUN_00a48960(float m_fStartTime, float m_fMaximumDistance);
+    void GuaranteeTimeRange(float m_fStartTime, float m_fMaximumDistance);
 };
 
 struct NiRotData
 {
-    void FUN_00a48f70(float, float);
+    void NiPosData_GuaranteeKeysAtStartAndEnd(float, float);
 };
 
 // @fnv 0x00a48960
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiQuaternionInterpolator::GuaranteeTimeRange | NiQuaternionInterpolator.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: fStartTime, fEndTime
-void NiQuaternionInterpolator::FUN_00a48960(float m_fStartTime, float m_fMaximumDistance)
+void NiQuaternionInterpolator::GuaranteeTimeRange(float m_fStartTime, float m_fMaximumDistance)
 {
     NiRotData* p = *(NiRotData**)((char*)this + 0x1c);
     if (p)
-        p->FUN_00a48f70(m_fStartTime, m_fMaximumDistance);
+        p->NiPosData_GuaranteeKeysAtStartAndEnd(m_fStartTime, m_fMaximumDistance);
 }
 }  // namespace fnv_00a48960
 
@@ -126,7 +127,7 @@ struct NiStream
 };
 struct FUN_00a95ca0_helper
 {
-    void FUN_00a95ca0(NiStream*);
+    void TESCreature_Revert(NiStream*);
 };
 struct QVal
 {
@@ -145,7 +146,7 @@ struct TargetWrap
 // pdb params: kStream
 void TargetWrap::SaveToStream(NiStream* kStream)
 {
-    ((FUN_00a95ca0_helper*)this)->FUN_00a95ca0(kStream);
+    ((FUN_00a95ca0_helper*)this)->TESCreature_Revert(kStream);
     _q.NiQuaternion_SaveBinary(kStream);
     kStream->SaveLink(_p);
 }
@@ -200,7 +201,7 @@ class NiBound
     float m_fVectorZ;
     float m_fScalarPart;
     float m_fBoundRadius;
-    bool __thiscall FUN_00a92660(const NiBound& other);
+    bool __thiscall NiColorA_OperatorEquals(const NiBound& other);
 };
 
 // The default bound every interpolator is compared against.
@@ -222,7 +223,7 @@ bool NiQuaternionInterpolatorStandIn::FUN_00a48800(unsigned int nTime)
 {
     if (m_pKeyData != 0)
         return false;
-    bool bIsDefault = !m_bound.FUN_00a92660(g_NiBoundDefault);
+    bool bIsDefault = !m_bound.NiColorA_OperatorEquals(g_NiBoundDefault);
     return bIsDefault;
 }
 
@@ -449,7 +450,7 @@ struct FUN_00a48bc0_cls
     RefObj* m_1c;
     int m_20;
 
-    FUN_00a48bc0_cls* FUN_00a57050(float a, float b);
+    FUN_00a48bc0_cls* NiInterpolator_GetSequenceInterpolator(float a, float b);
     FUN_00a48bc0_cls* Interpolate(float a, float b);
 };
 
@@ -481,7 +482,7 @@ inline void Assign(RefObj*& dst, RefObj* src)
 // pdb params: fStartTime, fEndTime
 FUN_00a48bc0_cls* FUN_00a48bc0_cls::Interpolate(float a, float b)
 {
-    FUN_00a48bc0_cls* pResult = FUN_00a57050(a, b);
+    FUN_00a48bc0_cls* pResult = NiInterpolator_GetSequenceInterpolator(a, b);
     if (m_1c)
     {
         RefObj* pInterp = 0;
@@ -506,14 +507,14 @@ struct Quat48c
     {}
     Quat48c(float w, float x, float y, float z) : m_fVectorX(w), m_fVectorY(x), m_fVectorZ(y), m_fScalarPart(z)
     {}
-    bool FUN_00a92660(const Quat48c& q) const;
+    bool NiColorA_OperatorEquals(const Quat48c& q) const;
     bool operator==(const Quat48c& q) const
     {
-        return FUN_00a92660(q);
+        return NiColorA_OperatorEquals(q);
     }
     bool operator!=(const Quat48c& q) const
     {
-        return !FUN_00a92660(q);
+        return !NiColorA_OperatorEquals(q);
     }
 };
 struct RotKey48c
@@ -678,7 +679,7 @@ struct A48E20_Color
     float r, g, b, a;
 };
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct A48E20_Base
 {
     void FUN_00a3ca10() throw();
@@ -694,7 +695,7 @@ struct A48E20_Object : A48E20_Base
 
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     A48E20_Object()
     {

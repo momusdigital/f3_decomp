@@ -6,12 +6,13 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0074bd90
+// name: medium confidence, the symbol link and a separate reading agree
 extern int* DAT_00f6ee80[];
 namespace f3m_0074bd90 {
 namespace task1801 {
-struct Count { unsigned FUN_004a0890(); };
+struct Count { unsigned BaseProcess_GetInstanceDataThatIsRunning(); };
 struct Proc { int unk00,unk04,unk08,unk0c,unk10,unk14; int type; int unk1c,unk20; unsigned char flags; int unk28; void* item; Count* count;
-float FUN_005a6440(int,int); unsigned TESPackage_GetLocationRadius(int); float FUN_005a6550(int,int);
+float FUN_005a6440(int,int); unsigned TESPackage_GetLocationRadius(int); float TESPackage_GetPackageRadiusActorToRefTarget(int,int);
 bool IsFlag4Clear(){return ((flags>>2)&1)==0;}
 };
 struct Actor {
@@ -175,11 +176,11 @@ virtual void v270();
 virtual void v274();
 virtual void v278();
 virtual int GetIndex();
-float FUN_0074bd90(int);
+float LowProcess_GetCurrentDestinationRadius(int);
 };
 // pdb: LowProcess::GetCurrentDestinationRadius | LowProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor
-float Actor::FUN_0074bd90(int arg) {
+float Actor::LowProcess_GetCurrentDestinationRadius(int arg) {
  float result=128.0f;
  if(!GetProc()) return result;
  switch(DAT_00f6ee80[GetProc()->type][GetIndex()]) {
@@ -187,12 +188,12 @@ float Actor::FUN_0074bd90(int arg) {
  if(GetProc()->item) result=GetProc()->FUN_005a6440(arg,0); break;
  case 47: {
  Count* count=GetProc()->count;
- float unused=(GetProc()->IsFlag4Clear() && GetProc()->item) ? (float)GetProc()->TESPackage_GetLocationRadius(arg) : (count ? (float)count->FUN_004a0890() : 30.0f); break;
+ float unused=(GetProc()->IsFlag4Clear() && GetProc()->item) ? (float)GetProc()->TESPackage_GetLocationRadius(arg) : (count ? (float)count->BaseProcess_GetInstanceDataThatIsRunning() : 30.0f); break;
  }
  case 1:case 2:case 3:case 8:case 14:case 15:
- if(GetProc()->count) result=GetProc()->FUN_005a6550(arg,0);break;
+ if(GetProc()->count) result=GetProc()->TESPackage_GetPackageRadiusActorToRefTarget(arg,0);break;
  case 6:case 7:case 13:case 30:
- if(GetProc()->count) result=GetProc()->FUN_005a6550(arg,0);break;
+ if(GetProc()->count) result=GetProc()->TESPackage_GetPackageRadiusActorToRefTarget(arg,0);break;
  }
  return result;
 }
@@ -200,18 +201,19 @@ float Actor::FUN_0074bd90(int arg) {
 }   // namespace f3m_0074bd90
 
 // @f3 0x00750eb0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00750eb0 {
 
 namespace task1891 {
 struct Actor; struct LowProcess; struct TESPackage; struct Date;
 struct NiPoint3 {float x,y,z;};
 struct Cell {unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20; unsigned char flags; bool IsCellInterior(){return (flags&1)!=0;}};
-struct Heap {void FUN_0086ba60(void*);};
+struct Heap {void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
-struct Date {static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);}};
-struct List {Date* item;List* next;bool FUN_00645c20();void FUN_00421610(Date*const&);bool IsEmpty(){return FUN_00645c20();} Date* GetItem(){return item;}void Remove(Date*const&p){FUN_00421610(p);}};
-struct PackageTargetRecord {int FUN_005ad6b0();unsigned FUN_004a0890();int GetTargetKind(){return FUN_005ad6b0();}unsigned GetSize(){return FUN_004a0890();}};
-struct LocationDescriptor {int FUN_005acce0();int GetLocType(){return FUN_005acce0();}};
+struct Date {static void operator delete(void*p){DAT_01090a78.MemoryManager_Deallocate(p);}};
+struct List {Date* item;List* next;bool BSSimpleList_IsEmpty();void BSSimpleList_Remove(Date*const&);bool IsEmpty(){return BSSimpleList_IsEmpty();} Date* GetItem(){return item;}void Remove(Date*const&p){BSSimpleList_Remove(p);}};
+struct PackageTargetRecord {int FUN_005ad6b0();unsigned BaseProcess_GetInstanceDataThatIsRunning();int GetTargetKind(){return FUN_005ad6b0();}unsigned GetSize(){return BaseProcess_GetInstanceDataThatIsRunning();}};
+struct LocationDescriptor {int PackageLocation_GetLocType();int GetLocType(){return PackageLocation_GetLocType();}};
 struct HighProcess {
 virtual void unknown_000();
 virtual void unknown_004();
@@ -235,9 +237,9 @@ unsigned int unk20;
 unsigned int unk24;
 int level; int GetProcessLevel(){return level;} };
 struct Value {union {int i;float f;};};
-struct Setting {Value* FUN_004241e0();Value* FUN_00401eb0();Value* Int(){return FUN_004241e0();}Value* Float(){return FUN_00401eb0();}};
+struct Setting {Value* FUN_004241e0();Value* CombatController_SetActualMoveMode();Value* Int(){return FUN_004241e0();}Value* Float(){return CombatController_SetActualMoveMode();}};
 extern Setting DAT_00f5e838,DAT_00f5e868,DAT_00f5e85c;
-struct Calendar {float FUN_006e2a90();unsigned char FUN_006e2a60();float GetGameTime(){return FUN_006e2a90();}unsigned char GetGameHour(){return FUN_006e2a60();}};
+struct Calendar {float Calendar_GetHour();unsigned char Calendar_GetDay();float GetGameTime(){return Calendar_GetHour();}unsigned char GetGameHour(){return Calendar_GetDay();}};
 extern Calendar DAT_01079f68;
 extern Actor* DAT_0107a104;
 extern void* DAT_01071664;
@@ -538,8 +540,8 @@ unsigned int unk58;
 unsigned int unk5c;
 HighProcess* process;
 Cell* GetParentCell(){return cell;} void* GetObjectReference(){return base;}HighProcess* GetProcess(){return process;}void* GetExtraData(){return &unk40;}bool IsDeleted(){return (unk08>>5)&1;}
-void FUN_007001e0();bool FUN_006f8d60();bool FUN_006f8d70();bool Actor_SetPathfindingGoal(const NiPoint3&,Cell*,void*,float,int);void Actor_EndInterruptPackage(bool);bool FUN_0076c8e0();bool FUN_00772c00(Actor*);int FUN_00780df0();float FUN_004edbf0(Actor*,bool,bool);int FUN_007650b0();bool FUN_006f8d90();const char* FUN_004e9a10();
-void RefreshCurrentPackage(){FUN_007001e0();}bool IsActorEssential(){return FUN_006f8d60();}bool FUN_008b3bb0(){return FUN_006f8d70();}bool IsAtPosition(const NiPoint3&p,Cell*c,void*w,float f,int i){return Actor_SetPathfindingGoal(p,c,w,f,i);}void SetSpeakingState(bool b){Actor_EndInterruptPackage(b);}bool IsSleepingOrResting(){return FUN_0076c8e0();}bool IsActorInCombatWithPlayer(Actor*a){return FUN_00772c00(a);}int GetCharacterLevel(){return FUN_00780df0();}float GetDistanceToReference(Actor*a,bool b,bool c){return FUN_004edbf0(a,b,c);}int GetCurrentProcessLevel(){return FUN_007650b0();}bool HasBoundObject(){return FUN_006f8d90();}const char* GetFullName(){return FUN_004e9a10();}
+void FUN_007001e0();bool FUN_006f8d60();bool FUN_006f8d70();bool Actor_SetPathfindingGoal(const NiPoint3&,Cell*,void*,float,int);void Actor_EndInterruptPackage(bool);bool PlayerCharacter_IsSleepingorResting();bool FUN_00772c00(Actor*);int FUN_00780df0();float TESObjectREFR_GetDistanceFromReference(Actor*,bool,bool);int FUN_007650b0();bool Actor_IsWaitingOnPath();const char* TESObjectREFR_GetFullName();
+void RefreshCurrentPackage(){FUN_007001e0();}bool IsActorEssential(){return FUN_006f8d60();}bool FUN_008b3bb0(){return FUN_006f8d70();}bool IsAtPosition(const NiPoint3&p,Cell*c,void*w,float f,int i){return Actor_SetPathfindingGoal(p,c,w,f,i);}void SetSpeakingState(bool b){Actor_EndInterruptPackage(b);}bool IsSleepingOrResting(){return PlayerCharacter_IsSleepingorResting();}bool IsActorInCombatWithPlayer(Actor*a){return FUN_00772c00(a);}int GetCharacterLevel(){return FUN_00780df0();}float GetDistanceToReference(Actor*a,bool b,bool c){return TESObjectREFR_GetDistanceFromReference(a,b,c);}int GetCurrentProcessLevel(){return FUN_007650b0();}bool HasBoundObject(){return Actor_IsWaitingOnPath();}const char* GetFullName(){return TESObjectREFR_GetFullName();}
 };
 struct TESPackage {
 virtual void unknown_000();
@@ -639,8 +641,8 @@ unsigned int unk34;
 unsigned int unk38;
 void* next;
 PackageTargetRecord* GetTarget(){return target;}int GetProcedureType(){return procedure;}bool HasEssentialStatus(){return (unk1c>>16)&1;}int GetPackType(){return type;}
-int FUN_005a3d30();bool FUN_005a3b90();bool FUN_005a3ba0();bool FUN_005a3bb0();bool FUN_005a49a0();void FUN_005a4aa0(bool);void* TESPackage_GetLocationWorld(Actor*);Cell* FUN_005a52a0(Actor*);NiPoint3 TESPackage_GetLocationCoord(Actor*);void* FUN_005a4020();
-int GetPackageTargetType(){return FUN_005a3d30();}bool FUN_00670f40(){return FUN_005a3b90();}bool FUN_00670f60(){return FUN_005a3ba0();}bool IsMustReachLocation(){return FUN_005a3bb0();}bool IsMustComplete(){return FUN_005a49a0();}void SetWaiting(bool b){FUN_005a4aa0(b);}void* GetPackageWorldSpace(Actor*a){return TESPackage_GetLocationWorld(a);}Cell* GetPackageLocationCell(Actor*a){return FUN_005a52a0(a);}NiPoint3 GetPackageLocationPosition(Actor*a){return TESPackage_GetLocationCoord(a);}void* GetPackageSecondLocation(){return FUN_005a4020();}
+int FUN_005a3d30();bool TESPackage_GetLockDoorsAtLocation();bool TESPackage_GetUnlockDoorsAtLocation();bool FUN_005a3bb0();bool TESPackage_GetIsCreated();void TESPackage_SetWaiting(bool);void* TESPackage_GetLocationWorld(Actor*);Cell* TESPackage_GetLocationCell(Actor*);NiPoint3 TESPackage_GetLocationCoord(Actor*);void* FUN_005a4020();
+int GetPackageTargetType(){return FUN_005a3d30();}bool FUN_00670f40(){return TESPackage_GetLockDoorsAtLocation();}bool FUN_00670f60(){return TESPackage_GetUnlockDoorsAtLocation();}bool IsMustReachLocation(){return FUN_005a3bb0();}bool IsMustComplete(){return TESPackage_GetIsCreated();}void SetWaiting(bool b){TESPackage_SetWaiting(b);}void* GetPackageWorldSpace(Actor*a){return TESPackage_GetLocationWorld(a);}Cell* GetPackageLocationCell(Actor*a){return TESPackage_GetLocationCell(a);}NiPoint3 GetPackageLocationPosition(Actor*a){return TESPackage_GetLocationCoord(a);}void* GetPackageSecondLocation(){return FUN_005a4020();}
 };
 struct LowProcess {
 virtual void unknown_000();
@@ -1195,14 +1197,14 @@ unsigned int unka4;
 unsigned int unka8;
 unsigned int unkac;
 bool m_bHasBoundObject;unsigned char unkb1,unkb2,unkb3;
-void FUN_0074acb0();float FUN_00749cc0(Actor*);bool FUN_0074a030(Actor*);void UpdateTargetFromPackage(){FUN_0074acb0();}float GetActorTimeDelta(Actor*a){return FUN_00749cc0(a);}bool SelectNextPackage(Actor*a){return FUN_0074a030(a);}void FUN_00750eb0(Actor*);
+void FUN_0074acb0();float LowProcess_GetTimeDelta(Actor*);bool FUN_0074a030(Actor*);void UpdateTargetFromPackage(){FUN_0074acb0();}float GetActorTimeDelta(Actor*a){return LowProcess_GetTimeDelta(a);}bool SelectNextPackage(Actor*a){return FUN_0074a030(a);}void LowProcess_Update(Actor*);
 };
 void Script_SetActionFlag(TESPackage*,void*,int);
 struct Script {static void GetLocalData(TESPackage*p,void*d,int f){Script_SetActionFlag(p,d,f);}};
 inline const char* PackageName(TESPackage*p){return DAT_00f66798[p->GetPackType()];}
 // pdb: LowProcess::Update | LowProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apRef
-void LowProcess::FUN_00750eb0(Actor* mobile)
+void LowProcess::LowProcess_Update(Actor* mobile)
 {
     if (!mobile)
         return;
@@ -1217,7 +1219,7 @@ void LowProcess::FUN_00750eb0(Actor* mobile)
         update.actor = static_cast<Actor*>(mobile);
     if (update.actor)
     {
-        if (update.actor->vfn_274(true) && DAT_0107a104->FUN_0076c8e0())
+        if (update.actor->vfn_274(true) && DAT_0107a104->PlayerCharacter_IsSleepingorResting())
             update.actor->vfn_434(false);
         struct PackageState
         {
@@ -1258,19 +1260,19 @@ void LowProcess::FUN_00750eb0(Actor* mobile)
                     if (update.actor->FUN_006f8d70())
                     {
                         if (!update.actor->Actor_SetPathfindingGoal(GetCurrentPackage()->TESPackage_GetLocationCoord(update.actor),
-                                                        GetCurrentPackage()->FUN_005a52a0(update.actor),
+                                                        GetCurrentPackage()->TESPackage_GetLocationCell(update.actor),
                                                         GetCurrentPackage()->TESPackage_GetLocationWorld(update.actor), -1.0f,
                                                         0))
                             return;
                     }
-                    float delta = FUN_00749cc0(update.actor);
+                    float delta = LowProcess_GetTimeDelta(update.actor);
                     if (update.actor->GetProcess()
                                 ->GetProcessLevel() == 3 &&
                         GetCurrentPackage()->IsPackageRunningForActor(update.actor, 0, -1.0f, false))
                     {
                         if (!vfn_1bc())
                         {
-                            if (GetCurrentPackage()->FUN_005a3b90())
+                            if (GetCurrentPackage()->TESPackage_GetLockDoorsAtLocation())
                                 DAT_0106cdcc->TESDataHandler_EnumReferencesCloseToPoint(
                                     update.actor->GetParentCell(), *update.actor->GetPos(),
                                     DAT_00e12730, *update.actor->GetPos(),
@@ -1278,7 +1280,7 @@ void LowProcess::FUN_00750eb0(Actor* mobile)
                                     reinterpret_cast<long>(update.actor));
                             vfn_1c0(true);
                         }
-                        if (GetCurrentPackage()->FUN_005a3ba0())
+                        if (GetCurrentPackage()->TESPackage_GetUnlockDoorsAtLocation())
                             DAT_0106cdcc->TESDataHandler_EnumReferencesCloseToPoint(update.actor->GetParentCell(), *update.actor->GetPos(),
                                                                DAT_00e12730, *update.actor->GetPos(),
                                                                DAT_00e12730, FUN_0074b130,
@@ -1287,7 +1289,7 @@ void LowProcess::FUN_00750eb0(Actor* mobile)
                         if ((state.location && state.location->GetObjectReference() == DAT_01071664) ||
                             (GetCurrentPackage()->location &&
                              GetCurrentPackage()->location
-                                     ->FUN_005acce0() == 3))
+                                     ->PackageLocation_GetLocType() == 3))
                         {
                             float rotation = 0.0f;
                             if (state.location)
@@ -1302,14 +1304,14 @@ void LowProcess::FUN_00750eb0(Actor* mobile)
                 {
                     if (!vfn_1bc())
                     {
-                        if (GetCurrentPackage()->FUN_005a3b90())
+                        if (GetCurrentPackage()->TESPackage_GetLockDoorsAtLocation())
                             DAT_0106cdcc->TESDataHandler_EnumReferencesCloseToPoint(
                                 update.actor->GetParentCell(), *update.actor->GetPos(), DAT_00e12730,
                                 *update.actor->GetPos(), DAT_00e12730, FUN_0074b090,
                                 reinterpret_cast<long>(update.actor));
                         vfn_1c0(true);
                     }
-                    if (GetCurrentPackage()->FUN_005a3ba0())
+                    if (GetCurrentPackage()->TESPackage_GetUnlockDoorsAtLocation())
                         DAT_0106cdcc->TESDataHandler_EnumReferencesCloseToPoint(update.actor->GetParentCell(), *update.actor->GetPos(),
                                                            DAT_00e12730, *update.actor->GetPos(),
                                                            DAT_00e12730, FUN_0074b130,
@@ -1317,7 +1319,7 @@ void LowProcess::FUN_00750eb0(Actor* mobile)
                     if ((state.location && state.location->GetObjectReference() == DAT_01071664) ||
                         (GetCurrentPackage()->location &&
                          GetCurrentPackage()->location
-                                 ->FUN_005acce0() == 3))
+                                 ->PackageLocation_GetLocType() == 3))
                     {
                         float completedRotation = 0.0f;
                         if (state.location)
@@ -1406,7 +1408,7 @@ void LowProcess::FUN_00750eb0(Actor* mobile)
             case 4:
                 if (FUN_006193c0() == update.actor)
                 {
-                    sprintf(message, "%s is sleeping with %s", update.actor->FUN_004e9a10(),
+                    sprintf(message, "%s is sleeping with %s", update.actor->TESObjectREFR_GetFullName(),
                             PackageName(GetCurrentPackage()));
                     FUN_006195d0(message);
                 }
@@ -1414,7 +1416,7 @@ void LowProcess::FUN_00750eb0(Actor* mobile)
             case 5:
                 if (FUN_006193c0() == update.actor)
                 {
-                    sprintf(message, "%s is eating with %s", update.actor->FUN_004e9a10(),
+                    sprintf(message, "%s is eating with %s", update.actor->TESObjectREFR_GetFullName(),
                             PackageName(GetCurrentPackage()));
                     FUN_006195d0(message);
                 }
@@ -1440,14 +1442,14 @@ void LowProcess::FUN_00750eb0(Actor* mobile)
                 {
                     if (!DAT_0107a104->FUN_00772c00(update.actor) &&
                         DAT_0107a104->FUN_00780df0() < DAT_00f5e838.Int()->i)
-                        GetCurrentPackage()->FUN_005a4aa0(false);
+                        GetCurrentPackage()->TESPackage_SetWaiting(false);
                 }
                 else if (package->GetPackType() != 28 && !package->HasEssentialStatus())
                 {
                     if (package->GetPackType() == 1)
                     {
-                        float distance = static_cast<float>(static_cast<int>(package->GetTarget()->FUN_004a0890()));
-                        if (update.actor->FUN_004edbf0(pTarget, false, false) <= distance)
+                        float distance = static_cast<float>(static_cast<int>(package->GetTarget()->BaseProcess_GetInstanceDataThatIsRunning()));
+                        if (update.actor->TESObjectREFR_GetDistanceFromReference(pTarget, false, false) <= distance)
                             SetProcessTarget(update.actor, 1);
                     }
                     else
@@ -1458,7 +1460,7 @@ void LowProcess::FUN_00750eb0(Actor* mobile)
                             float distanceLimit;
                         } follow;
                         follow.distanceLimit = 0.0f;
-                        follow.targetCount = static_cast<int>(package->GetTarget()->FUN_004a0890());
+                        follow.targetCount = static_cast<int>(package->GetTarget()->BaseProcess_GetInstanceDataThatIsRunning());
                         if (follow.targetCount <= 0)
                             follow.targetCount = 200;
                         if (follow.distanceLimit == 0.0 && update.actor->GetParentCell() &&
@@ -1509,21 +1511,21 @@ void LowProcess::FUN_00750eb0(Actor* mobile)
                     return;
                 }
                 if (GetCurrentPackage() && GetCurrentPackage()->FUN_005a3bb0())
-                    update.actor->vfn_28c(GetCurrentPackage(), DAT_01079f68.FUN_006e2a60());
-                if (GetCurrentPackage() && GetCurrentPackage()->FUN_005a49a0())
+                    update.actor->vfn_28c(GetCurrentPackage(), DAT_01079f68.Calendar_GetDay());
+                if (GetCurrentPackage() && GetCurrentPackage()->TESPackage_GetIsCreated())
                     update.actor->Actor_EndInterruptPackage(false);
                 if (FUN_006193c0() == update.actor)
                 {
-                    sprintf(message, "%s is done with %s", update.actor->FUN_004e9a10(),
+                    sprintf(message, "%s is done with %s", update.actor->TESObjectREFR_GetFullName(),
                             PackageName(GetCurrentPackage()));
                     FUN_006195d0(message);
                 }
-                if (m_pDetectionData60) DAT_01090a78.FUN_0086ba60(m_pDetectionData60);
+                if (m_pDetectionData60) DAT_01090a78.MemoryManager_Deallocate(m_pDetectionData60);
                 m_pDetectionData60 = 0;
                 while (!ReferenceListNode.IsEmpty())
                 {
                     Date* item = ReferenceListNode.GetItem();
-                    if (item) DAT_01090a78.FUN_0086ba60(item);
+                    if (item) DAT_01090a78.MemoryManager_Deallocate(item);
                     ReferenceListNode
                         .Remove(item);
                 }
@@ -1538,7 +1540,7 @@ void LowProcess::FUN_00750eb0(Actor* mobile)
                 }
             }
         }
-        if (!update.actor->FUN_006f8d90() || bPathingFailed)
+        if (!update.actor->Actor_IsWaitingOnPath() || bPathingFailed)
         {
             mobile->GetProcess()->Update();
             m_bHasBoundObject = false;

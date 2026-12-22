@@ -118,7 +118,7 @@ struct KdopEntry
     hkReal m_extents[13][2];
 };
 
-void __cdecl FUN_00901f10(void* array, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(void* array, int elemSize);
 
 struct KdopArray
 {
@@ -129,7 +129,7 @@ struct KdopArray
     __forceinline KdopEntry& expandOne()
     {
         if (m_size == (m_capacityAndFlags & 0x3fffffff))
-            FUN_00901f10(this, sizeof(KdopEntry));
+            hkArrayUtil__reserveMore(this, sizeof(KdopEntry));
         return m_data[m_size++];
     }
 };

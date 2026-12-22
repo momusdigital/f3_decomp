@@ -6,15 +6,15 @@
 
 // @f3 0x00cf4f80
 struct FUN_006ed270_Stand {
-    void FUN_006ed270(const char* name, const char* def);
+    void SettingT_Constructor(const char* name, const char* def);
 };
 extern FUN_006ed270_Stand g_settings;
 extern char g_d973b0;
 void FUN_00ec658f(void* p);
 
 // pdb: `dynamic initializer for 'sBasePathS'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf4f80() {
-    g_settings.FUN_006ed270("sBasePath", ".\\");
+void Init_sBasePathS() {
+    g_settings.SettingT_Constructor("sBasePath", ".\\");
     FUN_00ec658f(&g_d973b0);
 }
 
@@ -31,7 +31,7 @@ void __cdecl FUN_00d97950();
 }
 
 // pdb: `dynamic initializer for 'ConflictingPick'' | PlayerCharacter.obj | fnv360_0822_retail, objopen_prop, medium
-void __cdecl FUN_00cf9440()
+void __cdecl Init_ConflictingPick()
 {
     f3m_00cf9440::DAT_0107bd18.FUN_007fbb00(0, 8);
     atexit(f3m_00cf9440::FUN_00d97950);
@@ -43,22 +43,22 @@ namespace f3m_00ce02f0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f66100;
-void __cdecl FUN_00d94b40();
+void __cdecl DestroySetting_fUpdateInterval();
 
 // pdb: `dynamic initializer for 'fUpdateInterval'' | BSTreeNode.obj | fnv360_0822_debug, objrun, medium
-void __cdecl FUN_00ce02f0()
+void __cdecl Init_fUpdateInterval()
 {
     DAT_00f66100.Setting::Setting();
-    atexit(FUN_00d94b40);
+    atexit(DestroySetting_fUpdateInterval);
 }
 }
 
@@ -76,7 +76,7 @@ void __cdecl FUN_00d959c0();
 }
 
 // pdb: `dynamic initializer for 'iConsoleFont'' | MenuConsole.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00ce6ef0()
+void __cdecl Init_iConsoleFont()
 {
     f3m_00ce6ef0::DAT_01075d54.FUN_0043b7f0("iConsoleFont:Menu", 2);
     atexit(f3m_00ce6ef0::FUN_00d959c0);
@@ -96,34 +96,34 @@ void __cdecl FUN_00d97370();
 }
 
 // pdb: `dynamic initializer for 'iDebugTextTopBottomOffset'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4e90()
+void __cdecl Init_iDebugTextTopBottomOffset()
 {
     f3m_00cf4e90::DAT_0107a254.FUN_0043b7f0("iDebugTextTopBottomOffset:Display", 10);
     atexit(f3m_00cf4e90::FUN_00d97370);
 }
 
 // @f3 0x00ce2220
-// Start-up code: registers the setting "iXPLevelPickLockHard".
+// name: invented. Start-up code: registers the setting "iXPLevelPickLockHard".
 #include <stdlib.h>
 namespace f3m_00ce2220 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f666a8;
-void __cdecl FUN_00d94fa0();
+void __cdecl DestroySetting_iXPLevelPickLockHard();
 
-void __cdecl FUN_00ce2220()
+void __cdecl InitSetting_iXPLevelPickLockHard()
 {
     DAT_00f666a8.Setting::Setting();
-    atexit(FUN_00d94fa0);
+    atexit(DestroySetting_iXPLevelPickLockHard);
 }
 }
 
@@ -141,7 +141,7 @@ void __cdecl FUN_00d959f0();
 }
 
 // pdb: `dynamic initializer for 'iConsoleLineSpacing'' | MenuConsole.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00ce6f50()
+void __cdecl Init_iConsoleLineSpacing()
 {
     f3m_00ce6f50::DAT_01075d44.FUN_0043b7f0("iConsoleLineSpacing:Menu", 35);
     atexit(f3m_00ce6f50::FUN_00d959f0);
@@ -153,22 +153,22 @@ namespace f3m_00cf4fa0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f6dddc;
-void __cdecl FUN_00d97440();
+void __cdecl DestroySetting_sYesText();
 
 // pdb: `dynamic initializer for 'pYesText'' | Main.obj | tesv_win, objrun, medium
-void __cdecl FUN_00cf4fa0()
+void __cdecl Init_pYesText()
 {
     DAT_00f6dddc.Setting::Setting();
-    atexit(FUN_00d97440);
+    atexit(DestroySetting_sYesText);
 }
 }
 
@@ -186,7 +186,7 @@ void __cdecl FUN_00d97ad0();
 }
 
 // pdb: `dynamic initializer for 'iJoystickLookUpDown'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00cf8e10()
+void __cdecl Init_iJoystickLookUpDown()
 {
     f3m_00cf8e10::DAT_0107bd4c.FUN_0043b7f0("iJoystickLookUpDown:Controls", 6);
     atexit(f3m_00cf8e10::FUN_00d97ad0);
@@ -206,34 +206,34 @@ void __cdecl FUN_00d96ba0();
 }
 
 // pdb: `dynamic initializer for 'BGSMoviePlayer::sMainMenuMovieIntro'' | BGSMoviePlayer.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf3f00()
+void __cdecl Init_BGSMoviePlayer_sMainMenuMovieIntro()
 {
     f3m_00cf3f00::DAT_01079f04.FUN_0043b7f0("sMainMenuMovieIntro:General", "");
     atexit(f3m_00cf3f00::FUN_00d96ba0);
 }
 
 // @f3 0x00cfb7a0
-// Start-up code: registers the setting "iMolotovTest".
+// name: invented. Start-up code: registers the setting "iMolotovTest".
 #include <stdlib.h>
 namespace f3m_00cfb7a0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f707dc;
-void __cdecl FUN_00d97f20();
+void __cdecl DestroySetting_iMolotovTest();
 
-void __cdecl FUN_00cfb7a0()
+void __cdecl InitSetting_iMolotovTest()
 {
     DAT_00f707dc.Setting::Setting();
-    atexit(FUN_00d97f20);
+    atexit(DestroySetting_iMolotovTest);
 }
 }
 
@@ -266,7 +266,7 @@ void __cdecl FUN_00d956e0();
 }
 
 // pdb: `dynamic initializer for 'uTerrainTextureFadeTime'' | BGSTerrainNode.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00ce61f0()
+void __cdecl Init_uTerrainTextureFadeTime()
 {
     f3m_00ce61f0::DAT_010758f8.FUN_0043b7f0("uTerrainTextureFadeTime:TerrainManager", 1000u);
     atexit(f3m_00ce61f0::FUN_00d956e0);
@@ -286,7 +286,7 @@ void __cdecl FUN_00d96fb0();
 }
 
 // pdb: `dynamic initializer for 'sUnessentialFileCacheList'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4620()
+void __cdecl Init_sUnessentialFileCacheList()
 {
     f3m_00cf4620::DAT_0107a3b0.FUN_0043b7f0("sUnessentialFileCacheList:General", "Data\\Fallout - Meshes.bsa, Data\\Fallout - Textures.bsa");
     atexit(f3m_00cf4620::FUN_00d96fb0);
@@ -318,64 +318,64 @@ namespace f3m_00ce0290 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f660f4;
-void __cdecl FUN_00d94b30();
+void __cdecl DestroySetting_iUpdateGroups();
 
 // pdb: `dynamic initializer for 'iNumGroups'' | BSTreeNode.obj | fnv360_0822_debug, objrun, medium
-void __cdecl FUN_00ce0290()
+void __cdecl Init_iNumGroups()
 {
     DAT_00f660f4.Setting::Setting();
-    atexit(FUN_00d94b30);
+    atexit(DestroySetting_iUpdateGroups);
 }
 }
 
 // @f3 0x00ce0ac0
-// Start-up code: registers the setting "sActionPointsPunch".
+// name: invented. Start-up code: registers the setting "sActionPointsPunch".
 #include <stdlib.h>
 struct Manager2 { virtual void v00(); virtual void Register(void* setting); };
 extern Manager2* DAT_010701a8;
-void __cdecl FUN_00403080();
+void __cdecl GameSettingCollection_Constructor();
 struct Cleanup2 { void FUN_00403170(); __forceinline ~Cleanup2() { FUN_00403170(); } };
-struct Setting2 : Cleanup2 { __forceinline Setting2() { FUN_00403080(); DAT_010701a8->Register(this); } };
+struct Setting2 : Cleanup2 { __forceinline Setting2() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); } };
 extern Setting2 DAT_00f66334;
-void __cdecl FUN_00d94c40();
+void __cdecl DestroySetting_sActionPointsPunch();
 
-void FUN_00ce0ac0()
+void InitSetting_sActionPointsPunch()
 {
     DAT_00f66334.Setting2::Setting2();
-    atexit(FUN_00d94c40);
+    atexit(DestroySetting_sActionPointsPunch);
 }
 
 // @f3 0x00ce1e00
-// Start-up code: registers the setting "iXPLevelHackComputerAverage".
+// name: invented. Start-up code: registers the setting "iXPLevelHackComputerAverage".
 #include <stdlib.h>
 namespace f3m_00ce1e00 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f66624;
-void __cdecl FUN_00d94ef0();
+void __cdecl DestroySetting_iXPLevelHackComputerAverage();
 
-void __cdecl FUN_00ce1e00()
+void __cdecl InitSetting_iXPLevelHackComputerAverage()
 {
     DAT_00f66624.Setting::Setting();
-    atexit(FUN_00d94ef0);
+    atexit(DestroySetting_iXPLevelHackComputerAverage);
 }
 }
 
@@ -383,87 +383,87 @@ void __cdecl FUN_00ce1e00()
 #include <stdlib.h>
 struct DebugTextStandIn { void FUN_0043b7f0(const char* name, const char* value); };
 extern DebugTextStandIn DAT_0107a38c;
-void __cdecl FUN_00d97350();
+void __cdecl Destroy_sDebugText();
 
 // pdb: `dynamic initializer for 'sDebugText'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf4e50()
+void Init_sDebugText()
 {
     DAT_0107a38c.FUN_0043b7f0("sDebugText:Display", "VATS");
-    atexit(FUN_00d97350);
+    atexit(Destroy_sDebugText);
 }
 
 // @f3 0x00ce0b80
-// Start-up code: registers the setting "sActionPointsThrow".
+// name: invented. Start-up code: registers the setting "sActionPointsThrow".
 #include <stdlib.h>
 namespace f3m_00ce0b80 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f6634c;
-void __cdecl FUN_00d94c60();
+void __cdecl DestroySetting_sActionPointsThrow();
 
-void __cdecl FUN_00ce0b80()
+void __cdecl InitSetting_sActionPointsThrow()
 {
     DAT_00f6634c.Setting::Setting();
-    atexit(FUN_00d94c60);
+    atexit(DestroySetting_sActionPointsThrow);
 }
 }
 
 // @f3 0x00ce2bb0
-// Start-up code: registers the setting "sCrimeTypeTrespass".
+// name: invented. Start-up code: registers the setting "sCrimeTypeTrespass".
 #include <stdlib.h>
 namespace f3m_00ce2bb0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f668d8;
-void __cdecl FUN_00d950f0();
+void __cdecl DestroySetting_sCrimeTypeTrespass();
 
-void __cdecl FUN_00ce2bb0()
+void __cdecl InitSetting_sCrimeTypeTrespass()
 {
     DAT_00f668d8.Setting::Setting();
-    atexit(FUN_00d950f0);
+    atexit(DestroySetting_sCrimeTypeTrespass);
 }
 }
 
 // @f3 0x00ce2c70
-// Start-up code: registers the setting "sCrimeTypeMurder".
+// name: invented. Start-up code: registers the setting "sCrimeTypeMurder".
 #include <stdlib.h>
 namespace f3m_00ce2c70 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f668f0;
-void __cdecl FUN_00d95110();
+void __cdecl DestroySetting_sCrimeTypeMurder();
 
-void __cdecl FUN_00ce2c70()
+void __cdecl InitSetting_sCrimeTypeMurder()
 {
     DAT_00f668f0.Setting::Setting();
-    atexit(FUN_00d95110);
+    atexit(DestroySetting_sCrimeTypeMurder);
 }
 }
 
@@ -477,38 +477,38 @@ struct Setting
     void FUN_0043b7f0(const char* a0, const char* a1);
 };
 extern Setting DAT_0107bc54;
-void __cdecl FUN_00d97a00();
+void __cdecl Destroy_sTrackProgressPath();
 }
 
 // pdb: `dynamic initializer for 'sTrackProgressPath'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf8be0()
+void __cdecl Init_sTrackProgressPath()
 {
     f3m_00cf8be0::DAT_0107bc54.FUN_0043b7f0("sTrackProgressPath:GamePlay", "\\\\vault2\\Fallout\\LevelData\\");
-    atexit(f3m_00cf8be0::FUN_00d97a00);
+    atexit(f3m_00cf8be0::Destroy_sTrackProgressPath);
 }
 
 // @f3 0x00ce0be0
-// Start-up code: registers the setting "sActionPointsDrop".
+// name: invented. Start-up code: registers the setting "sActionPointsDrop".
 #include <stdlib.h>
 namespace f3m_00ce0be0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f66358;
-void __cdecl FUN_00d94c70();
+void __cdecl DestroySetting_sActionPointsDrop();
 
-void __cdecl FUN_00ce0be0()
+void __cdecl InitSetting_sActionPointsDrop()
 {
     DAT_00f66358.Setting::Setting();
-    atexit(FUN_00d94c70);
+    atexit(DestroySetting_sActionPointsDrop);
 }
 }
 
@@ -516,39 +516,39 @@ void __cdecl FUN_00ce0be0()
 extern char DAT_01078b3c;
 namespace f3m_00cf0890 {
 namespace f3m_00cf0890 {
-void __cdecl FUN_006ba560();
+void __cdecl ShieldEffect_Instantiate();
 char __cdecl FUN_00401db0(int id, void (__cdecl* fn)());
 }
 
 void __cdecl FUN_00cf0890()
 {
     using namespace f3m_00cf0890;
-    DAT_01078b3c = FUN_00401db0(5, FUN_006ba560);
+    DAT_01078b3c = FUN_00401db0(5, ShieldEffect_Instantiate);
 }
 }   // namespace f3m_00cf0890
 
 // @f3 0x00ce0dc0
-// Start-up code: registers the setting "sActionPointsSwitchWeapon".
+// name: invented. Start-up code: registers the setting "sActionPointsSwitchWeapon".
 #include <stdlib.h>
 namespace f3m_00ce0dc0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f66394;
-void __cdecl FUN_00d94cc0();
+void __cdecl DestroySetting_sActionPointsSwitchWeapon();
 
-void __cdecl FUN_00ce0dc0()
+void __cdecl InitSetting_sActionPointsSwitchWeapon()
 {
     DAT_00f66394.Setting::Setting();
-    atexit(FUN_00d94cc0);
+    atexit(DestroySetting_sActionPointsSwitchWeapon);
 }
 }
 
@@ -562,14 +562,14 @@ struct Setting
     void FUN_0043b7f0(const char* a0, int a1);
 };
 extern Setting DAT_0107bc90;
-void __cdecl FUN_00d979c0();
+void __cdecl Destroy_iActorsDismemberedPerFrame();
 }
 
 // pdb: `dynamic initializer for 'iActorsDismemberedPerFrame'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf8b60()
+void __cdecl Init_iActorsDismemberedPerFrame()
 {
     f3m_00cf8b60::DAT_0107bc90.FUN_0043b7f0("iActorsDismemberedPerFrame:GamePlay", 2);
-    atexit(f3m_00cf8b60::FUN_00d979c0);
+    atexit(f3m_00cf8b60::Destroy_iActorsDismemberedPerFrame);
 }
 
 // @f3 0x00ced910
@@ -588,52 +588,52 @@ void __cdecl FUN_00ced910()
 }   // namespace f3m_00ced910
 
 // @f3 0x00ce0520
-// Start-up code: registers the setting "fActionPointsAttackUnarmed".
+// name: invented. Start-up code: registers the setting "fActionPointsAttackUnarmed".
 #include <stdlib.h>
 namespace f3m_00ce0520 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f66280;
-void __cdecl FUN_00d94b50();
+void __cdecl DestroySetting_fActionPointsAttackUnarmed();
 
-void __cdecl FUN_00ce0520()
+void __cdecl InitSetting_fActionPointsAttackUnarmed()
 {
     DAT_00f66280.Setting::Setting();
-    atexit(FUN_00d94b50);
+    atexit(DestroySetting_fActionPointsAttackUnarmed);
 }
 }
 
 // @f3 0x00ce0a00
-// Start-up code: registers the setting "fActionPointsToggleWeaponDrawn".
+// name: invented. Start-up code: registers the setting "fActionPointsToggleWeaponDrawn".
 #include <stdlib.h>
 namespace f3m_00ce0a00 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f6631c;
-void __cdecl FUN_00d94c20();
+void __cdecl DestroySetting_fActionPointsToggleWeaponDrawn();
 
-void __cdecl FUN_00ce0a00()
+void __cdecl InitSetting_fActionPointsToggleWeaponDrawn()
 {
     DAT_00f6631c.Setting::Setting();
-    atexit(FUN_00d94c20);
+    atexit(DestroySetting_fActionPointsToggleWeaponDrawn);
 }
 }
 
@@ -666,7 +666,7 @@ void __cdecl FUN_00d95900();
 }
 
 // pdb: `dynamic initializer for 'iSafeZoneX'' | InterfaceManager.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00ce6c50()
+void __cdecl Init_iSafeZoneX()
 {
     f3m_00ce6c50::DAT_01075c50.FUN_0043b7f0("iSafeZoneX:Interface", 15);
     atexit(f3m_00ce6c50::FUN_00d95900);
@@ -682,63 +682,63 @@ struct Setting
     void FUN_0043b7f0(const char* a0, const char* a1);
 };
 extern Setting DAT_0107a1b4;
-void __cdecl FUN_00d97160();
+void __cdecl Destroy_sCameraPathDir();
 }
 
 // pdb: `dynamic initializer for 'sCameraPathDir'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4980()
+void __cdecl Init_sCameraPathDir()
 {
     f3m_00cf4980::DAT_0107a1b4.FUN_0043b7f0("sDirectoryName:CameraPath", "TestCameraPath");
-    atexit(f3m_00cf4980::FUN_00d97160);
+    atexit(f3m_00cf4980::Destroy_sCameraPathDir);
 }
 
 // @f3 0x00ce0b20
-// Start-up code: registers the setting "sActionPointsShoot".
+// name: invented. Start-up code: registers the setting "sActionPointsShoot".
 #include <stdlib.h>
 namespace f3m_00ce0b20 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f66340;
-void __cdecl FUN_00d94c50();
+void __cdecl DestroySetting_sActionPointsShoot();
 
-void __cdecl FUN_00ce0b20()
+void __cdecl InitSetting_sActionPointsShoot()
 {
     DAT_00f66340.Setting::Setting();
-    atexit(FUN_00d94c50);
+    atexit(DestroySetting_sActionPointsShoot);
 }
 }
 
 // @f3 0x00ce31e0
-// Start-up code: registers the setting "sSkillLevelJourneyman".
+// name: invented. Start-up code: registers the setting "sSkillLevelJourneyman".
 #include <stdlib.h>
 namespace f3m_00ce31e0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f66bd4;
-void __cdecl FUN_00d95140();
+void __cdecl DestroySetting_sSkillLevelJourneyman();
 
-void __cdecl FUN_00ce31e0()
+void __cdecl InitSetting_sSkillLevelJourneyman()
 {
     DAT_00f66bd4.Setting::Setting();
-    atexit(FUN_00d95140);
+    atexit(DestroySetting_sSkillLevelJourneyman);
 }
 }
 
@@ -763,102 +763,102 @@ void __cdecl FUN_00cf6cf0()
 }
 
 // @f3 0x00cea620
-// Start-up code: registers the setting "iVatsTargetAngle".
+// name: invented. Start-up code: registers the setting "iVatsTargetAngle".
 #include <stdlib.h>
 namespace f3m_00cea620 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f6b6a8;
-void __cdecl FUN_00d96230();
+void __cdecl DestroySetting_iVatsTargetAngle();
 
-void __cdecl FUN_00cea620()
+void __cdecl InitSetting_iVatsTargetAngle()
 {
     DAT_00f6b6a8.Setting::Setting();
-    atexit(FUN_00d96230);
+    atexit(DestroySetting_iVatsTargetAngle);
 }
 }
 
 // @f3 0x00ce1d40
-// Start-up code: registers the setting "iXPLevelHackComputerVeryEasy".
+// name: invented. Start-up code: registers the setting "iXPLevelHackComputerVeryEasy".
 #include <stdlib.h>
 namespace f3m_00ce1d40 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f6660c;
-void __cdecl FUN_00d94ed0();
+void __cdecl DestroySetting_iXPLevelHackComputerVeryEasy();
 
-void __cdecl FUN_00ce1d40()
+void __cdecl InitSetting_iXPLevelHackComputerVeryEasy()
 {
     DAT_00f6660c.Setting::Setting();
-    atexit(FUN_00d94ed0);
+    atexit(DestroySetting_iXPLevelHackComputerVeryEasy);
 }
 }
 
 // @f3 0x00cfe050
-// Start-up code: registers the setting "fPathPointZDistanceAllowance".
+// name: invented. Start-up code: registers the setting "fPathPointZDistanceAllowance".
 #include <stdlib.h>
 namespace f3m_00cfe050 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f70e00;
-void __cdecl FUN_00d98020();
+void __cdecl DestroySetting_fPathPointZDistanceAllowance();
 
-void __cdecl FUN_00cfe050()
+void __cdecl InitSetting_fPathPointZDistanceAllowance()
 {
     DAT_00f70e00.Setting::Setting();
-    atexit(FUN_00d98020);
+    atexit(DestroySetting_fPathPointZDistanceAllowance);
 }
 }
 
 // @f3 0x00ce08e0
-// Start-up code: registers the setting "fActionPointsCrouch".
+// name: invented. Start-up code: registers the setting "fActionPointsCrouch".
 #include <stdlib.h>
 namespace f3m_00ce08e0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f662f8;
-void __cdecl FUN_00d94bf0();
+void __cdecl DestroySetting_fActionPointsCrouch();
 
-void __cdecl FUN_00ce08e0()
+void __cdecl InitSetting_fActionPointsCrouch()
 {
     DAT_00f662f8.Setting::Setting();
-    atexit(FUN_00d94bf0);
+    atexit(DestroySetting_fActionPointsCrouch);
 }
 }
 
@@ -876,7 +876,7 @@ void __cdecl FUN_00d959e0();
 }
 
 // pdb: `dynamic initializer for 'iConsoleTextYPos'' | MenuConsole.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00ce6f30()
+void __cdecl Init_iConsoleTextYPos()
 {
     f3m_00ce6f30::DAT_01075d34.FUN_0043b7f0("iConsoleTextYPos:Menu", 940);
     atexit(f3m_00ce6f30::FUN_00d959e0);
@@ -898,27 +898,27 @@ void __cdecl FUN_00ce1550()
 }
 
 // @f3 0x00ce09a0
-// Start-up code: registers the setting "fActionPointsSwitchWeapon".
+// name: invented. Start-up code: registers the setting "fActionPointsSwitchWeapon".
 #include <stdlib.h>
 namespace f3m_00ce09a0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f66310;
-void __cdecl FUN_00d94c10();
+void __cdecl DestroySetting_fActionPointsSwitchWeapon();
 
-void __cdecl FUN_00ce09a0()
+void __cdecl InitSetting_fActionPointsSwitchWeapon()
 {
     DAT_00f66310.Setting::Setting();
-    atexit(FUN_00d94c10);
+    atexit(DestroySetting_fActionPointsSwitchWeapon);
 }
 }
 
@@ -932,14 +932,14 @@ struct Setting
     void FUN_0043b7f0(const char* a0, const char* a1);
 };
 extern Setting DAT_0107a500;
-void __cdecl FUN_00d970a0();
+void __cdecl Destroy_sStartingCellX();
 }
 
 // pdb: `dynamic initializer for 'sStartingCellX'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4800()
+void __cdecl Init_sStartingCellX()
 {
     f3m_00cf4800::DAT_0107a500.FUN_0043b7f0("sStartingCellX:General", "");
-    atexit(f3m_00cf4800::FUN_00d970a0);
+    atexit(f3m_00cf4800::Destroy_sStartingCellX);
 }
 
 // @f3 0x00cf11a0
@@ -971,7 +971,7 @@ void __cdecl FUN_00d95ba0();
 }
 
 // pdb: `dynamic initializer for 'LoadingMenu::sTitleMusic'' | LoadingMenu.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00ce87a0()
+void __cdecl Init_LoadingMenu_sTitleMusic()
 {
     f3m_00ce87a0::DAT_010769e0.FUN_0043b7f0("sTitleMusic:Loading", "MainTitle");
     atexit(f3m_00ce87a0::FUN_00d95ba0);
@@ -991,34 +991,34 @@ void __cdecl FUN_00d96b10();
 }
 
 // pdb: `dynamic initializer for 'sSaveGameSafeMarkerID'' | BGSSaveLoadManager.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf3280()
+void __cdecl Init_sSaveGameSafeMarkerID()
 {
     f3m_00cf3280::DAT_01079b20.FUN_0043b7f0("sSaveGameSafeMarkerID:SaveGame", "32D4");
     atexit(f3m_00cf3280::FUN_00d96b10);
 }
 
 // @f3 0x00ce0f40
-// Start-up code: registers the setting "fActionPointsFOVBase".
+// name: invented. Start-up code: registers the setting "fActionPointsFOVBase".
 #include <stdlib.h>
 namespace f3m_00ce0f40 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f663c4;
-void __cdecl FUN_00d94d00();
+void __cdecl DestroySetting_fActionPointsFOVBase();
 
-void __cdecl FUN_00ce0f40()
+void __cdecl InitSetting_fActionPointsFOVBase()
 {
     DAT_00f663c4.Setting::Setting();
-    atexit(FUN_00d94d00);
+    atexit(DestroySetting_fActionPointsFOVBase);
 }
 }
 
@@ -1038,77 +1038,77 @@ void __cdecl FUN_00ced000()
 }   // namespace f3m_00ced000
 
 // @f3 0x00ce2460
-// Start-up code: registers the setting "iXPRewardPickLockVeryHard".
+// name: invented. Start-up code: registers the setting "iXPRewardPickLockVeryHard".
 #include <stdlib.h>
 namespace f3m_00ce2460 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f666f0;
-void __cdecl FUN_00d95000();
+void __cdecl DestroySetting_iXPRewardPickLockVeryHard();
 
-void __cdecl FUN_00ce2460()
+void __cdecl InitSetting_iXPRewardPickLockVeryHard()
 {
     DAT_00f666f0.Setting::Setting();
-    atexit(FUN_00d95000);
+    atexit(DestroySetting_iXPRewardPickLockVeryHard);
 }
 }
 
 // @f3 0x00ce1c20
-// Start-up code: registers the setting "iXPRewardKillNPCAverage".
+// name: invented. Start-up code: registers the setting "iXPRewardKillNPCAverage".
 #include <stdlib.h>
 namespace f3m_00ce1c20 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f665e8;
-void __cdecl FUN_00d94ea0();
+void __cdecl DestroySetting_iXPRewardKillNPCAverage();
 
-void __cdecl FUN_00ce1c20()
+void __cdecl InitSetting_iXPRewardKillNPCAverage()
 {
     DAT_00f665e8.Setting::Setting();
-    atexit(FUN_00d94ea0);
+    atexit(DestroySetting_iXPRewardKillNPCAverage);
 }
 }
 
 // @f3 0x00ce26a0
-// Start-up code: registers the setting "iXPRewardSpeechChallengeVeryEasy".
+// name: invented. Start-up code: registers the setting "iXPRewardSpeechChallengeVeryEasy".
 #include <stdlib.h>
 namespace f3m_00ce26a0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f66738;
-void __cdecl FUN_00d95060();
+void __cdecl DestroySetting_iXPRewardSpeechChallengeVeryEasy();
 
-void __cdecl FUN_00ce26a0()
+void __cdecl InitSetting_iXPRewardSpeechChallengeVeryEasy()
 {
     DAT_00f66738.Setting::Setting();
-    atexit(FUN_00d95060);
+    atexit(DestroySetting_iXPRewardSpeechChallengeVeryEasy);
 }
 }
 
@@ -1122,14 +1122,14 @@ struct Setting
     void FUN_0043b7f0(const char* a0, const char* a1);
 };
 extern Setting DAT_0107a528;
-void __cdecl FUN_00d972a0();
+void __cdecl Destroy_sCopyProtectionMessage();
 }
 
 // pdb: `dynamic initializer for 'sCopyProtectionMessage'' | Main.obj | tesv_win, ustr, medium
-void __cdecl FUN_00cf4ce0()
+void __cdecl Init_sCopyProtectionMessage()
 {
     f3m_00cf4ce0::DAT_0107a528.FUN_0043b7f0("sCopyProtectionMessage:CopyProtectionStrings", "Unable to find a CD-ROM/DVD drive on this computer.");
-    atexit(f3m_00cf4ce0::FUN_00d972a0);
+    atexit(f3m_00cf4ce0::Destroy_sCopyProtectionMessage);
 }
 
 // @f3 0x00cf6070
@@ -1142,63 +1142,63 @@ struct Setting
     void FUN_0043b7f0(const char* a0, int a1);
 };
 extern Setting DAT_0107adcc;
-void __cdecl FUN_00d97640();
+void __cdecl Destroy_iDetectionPicks();
 }
 
 // pdb: `dynamic initializer for 'iDetectionPicks'' | Actor.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf6070()
+void __cdecl Init_iDetectionPicks()
 {
     f3m_00cf6070::DAT_0107adcc.FUN_0043b7f0("iDetectionPicks:GamePlay", 21);
-    atexit(f3m_00cf6070::FUN_00d97640);
+    atexit(f3m_00cf6070::Destroy_iDetectionPicks);
 }
 
 // @f3 0x00ce0820
-// Start-up code: registers the setting "fActionPointsAttackMine".
+// name: invented. Start-up code: registers the setting "fActionPointsAttackMine".
 #include <stdlib.h>
 namespace f3m_00ce0820 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f662e0;
-void __cdecl FUN_00d94bd0();
+void __cdecl DestroySetting_fActionPointsAttackMine();
 
-void __cdecl FUN_00ce0820()
+void __cdecl InitSetting_fActionPointsAttackMine()
 {
     DAT_00f662e0.Setting::Setting();
-    atexit(FUN_00d94bd0);
+    atexit(DestroySetting_fActionPointsAttackMine);
 }
 }
 
 // @f3 0x00ce2700
-// Start-up code: registers the setting "iXPRewardSpeechChallengeEasy".
+// name: invented. Start-up code: registers the setting "iXPRewardSpeechChallengeEasy".
 #include <stdlib.h>
 namespace f3m_00ce2700 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f66744;
-void __cdecl FUN_00d95070();
+void __cdecl DestroySetting_iXPRewardSpeechChallengeEasy();
 
-void __cdecl FUN_00ce2700()
+void __cdecl InitSetting_iXPRewardSpeechChallengeEasy()
 {
     DAT_00f66744.Setting::Setting();
-    atexit(FUN_00d95070);
+    atexit(DestroySetting_iXPRewardSpeechChallengeEasy);
 }
 }
 
@@ -1218,52 +1218,52 @@ void __cdecl FUN_00ced950()
 }   // namespace f3m_00ced950
 
 // @f3 0x00cfbf80
-// Start-up code: registers the setting "fProjectileReorientTracerMin".
+// name: invented. Start-up code: registers the setting "fProjectileReorientTracerMin".
 #include <stdlib.h>
 namespace f3m_00cfbf80 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f70928;
-void __cdecl FUN_00d97f50();
+void __cdecl DestroySetting_fProjectileReorientTracerMin();
 
-void __cdecl FUN_00cfbf80()
+void __cdecl InitSetting_fProjectileReorientTracerMin()
 {
     DAT_00f70928.Setting::Setting();
-    atexit(FUN_00d97f50);
+    atexit(DestroySetting_fProjectileReorientTracerMin);
 }
 }
 
 // @f3 0x00ce2400
-// Start-up code: registers the setting "iXPRewardPickLockHard".
+// name: invented. Start-up code: registers the setting "iXPRewardPickLockHard".
 #include <stdlib.h>
 namespace f3m_00ce2400 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f666e4;
-void __cdecl FUN_00d94ff0();
+void __cdecl DestroySetting_iXPRewardPickLockHard();
 
-void __cdecl FUN_00ce2400()
+void __cdecl InitSetting_iXPRewardPickLockHard()
 {
     DAT_00f666e4.Setting::Setting();
-    atexit(FUN_00d94ff0);
+    atexit(DestroySetting_iXPRewardPickLockHard);
 }
 }
 
@@ -1276,43 +1276,43 @@ extern int DAT_01076b6c;
 extern int DAT_01076b70;
 namespace f3m_00ce8ad0 {
 namespace f3m_00ce8ad0 {
-int __cdecl FUN_0041cdf0(int index);
+int __cdecl REFR_LOCK_EnumToNumericValue(int index);
 
 // pdb: `dynamic initializer for 'LockPickMenu::ciMinSkillRequiredA'' | LockPickMenu.obj | fnv360_0822_retail, objrun_prop, low
 void __cdecl FUN_00ce8ad0()
 {
-    DAT_01076b5c = FUN_0041cdf0(0);
-    DAT_01076b60 = FUN_0041cdf0(1);
-    DAT_01076b64 = FUN_0041cdf0(2);
-    DAT_01076b68 = FUN_0041cdf0(3);
-    DAT_01076b6c = FUN_0041cdf0(4);
+    DAT_01076b5c = REFR_LOCK_EnumToNumericValue(0);
+    DAT_01076b60 = REFR_LOCK_EnumToNumericValue(1);
+    DAT_01076b64 = REFR_LOCK_EnumToNumericValue(2);
+    DAT_01076b68 = REFR_LOCK_EnumToNumericValue(3);
+    DAT_01076b6c = REFR_LOCK_EnumToNumericValue(4);
     DAT_01076b70 = 0x65;
 }
 }
 }   // namespace f3m_00ce8ad0
 
 // @f3 0x00ce2b50
-// Start-up code: registers the setting "sCrimeTypePickpocket".
+// name: invented. Start-up code: registers the setting "sCrimeTypePickpocket".
 #include <stdlib.h>
 namespace f3m_00ce2b50 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f668cc;
-void __cdecl FUN_00d950e0();
+void __cdecl DestroySetting_sCrimeTypePickpocket();
 
-void __cdecl FUN_00ce2b50()
+void __cdecl InitSetting_sCrimeTypePickpocket()
 {
     DAT_00f668cc.Setting::Setting();
-    atexit(FUN_00d950e0);
+    atexit(DestroySetting_sCrimeTypePickpocket);
 }
 }
 
@@ -1320,14 +1320,14 @@ void __cdecl FUN_00ce2b50()
 extern char DAT_0107825c;
 namespace f3m_00cee090 {
 namespace f3m_00cee090 {
-void __cdecl FUN_006a76a0();
+void __cdecl DisintegrateArmorEffect_Instantiate();
 char __cdecl FUN_00401db0(int id, void (__cdecl* fn)());
 }
 
 void __cdecl FUN_00cee090()
 {
     using namespace f3m_00cee090;
-    DAT_0107825c = FUN_00401db0(22, FUN_006a76a0);
+    DAT_0107825c = FUN_00401db0(22, DisintegrateArmorEffect_Instantiate);
 }
 }   // namespace f3m_00cee090
 
@@ -1347,6 +1347,7 @@ void __cdecl FUN_00cee260()
 }   // namespace f3m_00cee260
 
 // @f3 0x00ce9bb0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <stdlib.h>
 namespace f3m_00ce9bb0 {
 struct Setting
@@ -1360,59 +1361,59 @@ void __cdecl FUN_00d95f60();
 }
 
 // pdb: `dynamic initializer for 'sCharGenQuest'' | StartMenu.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'sCharGenQuest_G'')
-void __cdecl FUN_00ce9bb0()
+void __cdecl Init_sCharGenQuest()
 {
     f3m_00ce9bb0::DAT_01077188.FUN_0043b7f0("sCharGenQuest:General", "00014E85");
     atexit(f3m_00ce9bb0::FUN_00d95f60);
 }
 
 // @f3 0x00ce2280
-// Start-up code: registers the setting "iXPLevelPickLockVeryHard".
+// name: invented. Start-up code: registers the setting "iXPLevelPickLockVeryHard".
 #include <stdlib.h>
 namespace f3m_00ce2280 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f666b4;
-void __cdecl FUN_00d94fb0();
+void __cdecl DestroySetting_iXPLevelPickLockVeryHard();
 
-void __cdecl FUN_00ce2280()
+void __cdecl InitSetting_iXPLevelPickLockVeryHard()
 {
     DAT_00f666b4.Setting::Setting();
-    atexit(FUN_00d94fb0);
+    atexit(DestroySetting_iXPLevelPickLockVeryHard);
 }
 }
 
 // @f3 0x00ce0940
-// Start-up code: registers the setting "fActionPointsStand".
+// name: invented. Start-up code: registers the setting "fActionPointsStand".
 #include <stdlib.h>
 namespace f3m_00ce0940 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f66304;
-void __cdecl FUN_00d94c00();
+void __cdecl DestroySetting_fActionPointsStand();
 
-void __cdecl FUN_00ce0940()
+void __cdecl InitSetting_fActionPointsStand()
 {
     DAT_00f66304.Setting::Setting();
-    atexit(FUN_00d94c00);
+    atexit(DestroySetting_fActionPointsStand);
 }
 }
 
@@ -1432,52 +1433,52 @@ void __cdecl FUN_00cf0c30()
 }   // namespace f3m_00cf0c30
 
 // @f3 0x00ce1b00
-// Start-up code: registers the setting "iXPRewardKillOpponentVeryHard".
+// name: invented. Start-up code: registers the setting "iXPRewardKillOpponentVeryHard".
 #include <stdlib.h>
 namespace f3m_00ce1b00 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f665c4;
-void __cdecl FUN_00d94e70();
+void __cdecl DestroySetting_iXPRewardKillOpponentVeryHard();
 
-void __cdecl FUN_00ce1b00()
+void __cdecl InitSetting_iXPRewardKillOpponentVeryHard()
 {
     DAT_00f665c4.Setting::Setting();
-    atexit(FUN_00d94e70);
+    atexit(DestroySetting_iXPRewardKillOpponentVeryHard);
 }
 }
 
 // @f3 0x00ce0e80
-// Start-up code: registers the setting "sActionPointsHeal".
+// name: invented. Start-up code: registers the setting "sActionPointsHeal".
 #include <stdlib.h>
 namespace f3m_00ce0e80 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f663ac;
-void __cdecl FUN_00d94ce0();
+void __cdecl DestroySetting_sActionPointsHeal();
 
-void __cdecl FUN_00ce0e80()
+void __cdecl InitSetting_sActionPointsHeal()
 {
     DAT_00f663ac.Setting::Setting();
-    atexit(FUN_00d94ce0);
+    atexit(DestroySetting_sActionPointsHeal);
 }
 }
 
@@ -1495,109 +1496,109 @@ void __cdecl FUN_00d97380();
 }
 
 // pdb: `dynamic initializer for 'iDebugTextLeftRightOffset'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4eb0()
+void __cdecl Init_iDebugTextLeftRightOffset()
 {
     f3m_00cf4eb0::DAT_0107a534.FUN_0043b7f0("iDebugTextLeftRightOffset:Display", 10);
     atexit(f3m_00cf4eb0::FUN_00d97380);
 }
 
 // @f3 0x00ce15c0
-// Start-up code: registers the setting "iXPLevelKillCreatureVeryEasy".
+// name: invented. Start-up code: registers the setting "iXPLevelKillCreatureVeryEasy".
 #include <stdlib.h>
 namespace f3m_00ce15c0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f6651c;
-void __cdecl FUN_00d94d90();
+void __cdecl DestroySetting_iXPLevelKillCreatureVeryEasy();
 
-void __cdecl FUN_00ce15c0()
+void __cdecl InitSetting_iXPLevelKillCreatureVeryEasy()
 {
     DAT_00f6651c.Setting::Setting();
-    atexit(FUN_00d94d90);
+    atexit(DestroySetting_iXPLevelKillCreatureVeryEasy);
 }
 }
 
 // @f3 0x00ce16e0
-// Start-up code: registers the setting "iXPLevelKillCreatureHard".
+// name: invented. Start-up code: registers the setting "iXPLevelKillCreatureHard".
 #include <stdlib.h>
 namespace f3m_00ce16e0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f66540;
-void __cdecl FUN_00d94dc0();
+void __cdecl DestroySetting_iXPLevelKillCreatureHard();
 
-void __cdecl FUN_00ce16e0()
+void __cdecl InitSetting_iXPLevelKillCreatureHard()
 {
     DAT_00f66540.Setting::Setting();
-    atexit(FUN_00d94dc0);
+    atexit(DestroySetting_iXPLevelKillCreatureHard);
 }
 }
 
 // @f3 0x00cfbf20
-// Start-up code: registers the setting "fProjectileDefaultTracerRange".
+// name: invented. Start-up code: registers the setting "fProjectileDefaultTracerRange".
 #include <stdlib.h>
 namespace f3m_00cfbf20 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f7091c;
-void __cdecl FUN_00d97f40();
+void __cdecl DestroySetting_fProjectileDefaultTracerRange();
 
-void __cdecl FUN_00cfbf20()
+void __cdecl InitSetting_fProjectileDefaultTracerRange()
 {
     DAT_00f7091c.Setting::Setting();
-    atexit(FUN_00d97f40);
+    atexit(DestroySetting_fProjectileDefaultTracerRange);
 }
 }
 
 // @f3 0x00ce1f80
-// Start-up code: registers the setting "iXPRewardHackComputerEasy".
+// name: invented. Start-up code: registers the setting "iXPRewardHackComputerEasy".
 #include <stdlib.h>
 namespace f3m_00ce1f80 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f66654;
-void __cdecl FUN_00d94f30();
+void __cdecl DestroySetting_iXPRewardHackComputerEasy();
 
-void __cdecl FUN_00ce1f80()
+void __cdecl InitSetting_iXPRewardHackComputerEasy()
 {
     DAT_00f66654.Setting::Setting();
-    atexit(FUN_00d94f30);
+    atexit(DestroySetting_iXPRewardHackComputerEasy);
 }
 }
 
@@ -1605,39 +1606,39 @@ void __cdecl FUN_00ce1f80()
 extern char DAT_01078ae4;
 namespace f3m_00cf06c0 {
 namespace f3m_00cf06c0 {
-void __cdecl FUN_006b9eb0();
+void __cdecl ScriptEffect_Instantiate();
 char __cdecl FUN_00401db0(int id, void (__cdecl* fn)());
 }
 
 void __cdecl FUN_00cf06c0()
 {
     using namespace f3m_00cf06c0;
-    DAT_01078ae4 = FUN_00401db0(1, FUN_006b9eb0);
+    DAT_01078ae4 = FUN_00401db0(1, ScriptEffect_Instantiate);
 }
 }   // namespace f3m_00cf06c0
 
 // @f3 0x00ce2160
-// Start-up code: registers the setting "iXPLevelPickLockEasy".
+// name: invented. Start-up code: registers the setting "iXPLevelPickLockEasy".
 #include <stdlib.h>
 namespace f3m_00ce2160 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f66690;
-void __cdecl FUN_00d94f80();
+void __cdecl DestroySetting_iXPLevelPickLockEasy();
 
-void __cdecl FUN_00ce2160()
+void __cdecl InitSetting_iXPLevelPickLockEasy()
 {
     DAT_00f66690.Setting::Setting();
-    atexit(FUN_00d94f80);
+    atexit(DestroySetting_iXPLevelPickLockEasy);
 }
 }
 
@@ -1651,14 +1652,14 @@ struct Setting
     void FUN_0043b7f0(const char* a0, const char* a1);
 };
 extern Setting DAT_01079ee4;
-void __cdecl FUN_00d96bb0();
+void __cdecl Destroy_BGSMoviePlayer_sIntroMovie();
 }
 
 // pdb: `dynamic initializer for 'BGSMoviePlayer::sIntroMovie'' | BGSMoviePlayer.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf3f20()
+void __cdecl Init_BGSMoviePlayer_sIntroMovie()
 {
     f3m_00cf3f20::DAT_01079ee4.FUN_0043b7f0("sIntroMovie:General", "");
-    atexit(f3m_00cf3f20::FUN_00d96bb0);
+    atexit(f3m_00cf3f20::Destroy_BGSMoviePlayer_sIntroMovie);
 }
 
 // @f3 0x00cf47e0
@@ -1671,14 +1672,14 @@ struct Setting
     void FUN_0043b7f0(const char* a0, const char* a1);
 };
 extern Setting DAT_0107a1f0;
-void __cdecl FUN_00d97090();
+void __cdecl Destroy_sStartingWorld();
 }
 
 // pdb: `dynamic initializer for 'sStartingWorld'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf47e0()
+void __cdecl Init_sStartingWorld()
 {
     f3m_00cf47e0::DAT_0107a1f0.FUN_0043b7f0("sStartingWorld:General", "");
-    atexit(f3m_00cf47e0::FUN_00d97090);
+    atexit(f3m_00cf47e0::Destroy_sStartingWorld);
 }
 
 // @f3 0x00cefee0
@@ -1700,39 +1701,39 @@ void __cdecl FUN_00cefee0()
 extern char DAT_01078c4c;
 namespace f3m_00cf0e00 {
 namespace f3m_00cf0e00 {
-void __cdecl FUN_006bbd90();
+void __cdecl TelekinesisEffect_Instantiate();
 char __cdecl FUN_00401db0(int id, void (__cdecl* fn)());
 }
 
 void __cdecl FUN_00cf0e00()
 {
     using namespace f3m_00cf0e00;
-    DAT_01078c4c = FUN_00401db0(21, FUN_006bbd90);
+    DAT_01078c4c = FUN_00401db0(21, TelekinesisEffect_Instantiate);
 }
 }   // namespace f3m_00cf0e00
 
 // @f3 0x00ce0880
-// Start-up code: registers the setting "fActionPointsReload".
+// name: invented. Start-up code: registers the setting "fActionPointsReload".
 #include <stdlib.h>
 namespace f3m_00ce0880 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f662ec;
-void __cdecl FUN_00d94be0();
+void __cdecl DestroySetting_fActionPointsReload();
 
-void __cdecl FUN_00ce0880()
+void __cdecl InitSetting_fActionPointsReload()
 {
     DAT_00f662ec.Setting::Setting();
-    atexit(FUN_00d94be0);
+    atexit(DestroySetting_fActionPointsReload);
 }
 }
 
@@ -1750,34 +1751,34 @@ void __cdecl FUN_00d95920();
 }
 
 // pdb: `dynamic initializer for 'iSafeZoneXWide'' | InterfaceManager.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00ce6c90()
+void __cdecl Init_iSafeZoneXWide()
 {
     f3m_00ce6c90::DAT_01075c74.FUN_0043b7f0("iSafeZoneXWide:Interface", 15);
     atexit(f3m_00ce6c90::FUN_00d95920);
 }
 
 // @f3 0x00ce2c10
-// Start-up code: registers the setting "sCrimeTypeAttack".
+// name: invented. Start-up code: registers the setting "sCrimeTypeAttack".
 #include <stdlib.h>
 namespace f3m_00ce2c10 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f668e4;
-void __cdecl FUN_00d95100();
+void __cdecl DestroySetting_sCrimeTypeAttack();
 
-void __cdecl FUN_00ce2c10()
+void __cdecl InitSetting_sCrimeTypeAttack()
 {
     DAT_00f668e4.Setting::Setting();
-    atexit(FUN_00d95100);
+    atexit(DestroySetting_sCrimeTypeAttack);
 }
 }
 
@@ -1790,38 +1791,38 @@ struct Obj {
 };
 extern Obj DAT_0107a26c;
 void __cdecl FUN_00db3438();
-void __cdecl FUN_00d970b0();
+void __cdecl Destroy_sStartingCellY();
 }
 // pdb: `dynamic initializer for 'sStartingCellY'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4820()
+void __cdecl Init_sStartingCellY()
 {
     f3m_00cf4820::DAT_0107a26c.FUN_0043b7f0(0xe118a8, f3m_00cf4820::FUN_00db3438);
-    atexit(f3m_00cf4820::FUN_00d970b0);
+    atexit(f3m_00cf4820::Destroy_sStartingCellY);
 }
 
 // @f3 0x00ce1000
-// Start-up code: registers the setting "fActionPointsPowerAttackMult".
+// name: invented. Start-up code: registers the setting "fActionPointsPowerAttackMult".
 #include <stdlib.h>
 namespace f3m_00ce1000 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f663dc;
-void __cdecl FUN_00d94d20();
+void __cdecl DestroySetting_fActionPointsPowerAttackMult();
 }
 
-void __cdecl FUN_00ce1000()
+void __cdecl InitSetting_fActionPointsPowerAttackMult()
 {
     f3m_00ce1000::DAT_00f663dc.f3m_00ce1000::Setting::Setting();
-    atexit(f3m_00ce1000::FUN_00d94d20);
+    atexit(f3m_00ce1000::DestroySetting_fActionPointsPowerAttackMult);
 }
 
 // @f3 0x00cf92f0
@@ -1851,13 +1852,13 @@ struct Obj { int unk00; void FUN_0043b7f0(const char* a, const char* b); };
 extern Obj DAT_0107a308;
 extern const char DAT_00e11e24[];
 extern const char DAT_00e11e40[];
-void __cdecl FUN_00d97320();
+void __cdecl Destroy_sArchiveInvalidationFile();
 }
 // pdb: `dynamic initializer for 'sArchiveInvalidationFile'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4df0()
+void __cdecl Init_sArchiveInvalidationFile()
 {
     f3m_00cf4df0::DAT_0107a308.FUN_0043b7f0(f3m_00cf4df0::DAT_00e11e24, f3m_00cf4df0::DAT_00e11e40);
-    atexit(f3m_00cf4df0::FUN_00d97320);
+    atexit(f3m_00cf4df0::Destroy_sArchiveInvalidationFile);
 }
 
 // @f3 0x00cf02b0
@@ -1884,7 +1885,7 @@ extern char DAT_00e04530;
 void __cdecl FUN_00d959b0();
 }
 // pdb: `dynamic initializer for 'iConsoleVisibleLines'' | MenuConsole.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00ce6ed0()
+void __cdecl Init_iConsoleVisibleLines()
 {
     f3m_00ce6ed0::DAT_01075d28.FUN_0043b7f0(&f3m_00ce6ed0::DAT_00e04530, 15);
     atexit(f3m_00ce6ed0::FUN_00d959b0);
@@ -1902,42 +1903,42 @@ void __cdecl FUN_00cee600()
 }   // namespace f3m_00cee600
 
 // @f3 0x00ce1980
-// Start-up code: registers the setting "iXPRewardKillOpponentVeryEasy".
+// name: invented. Start-up code: registers the setting "iXPRewardKillOpponentVeryEasy".
 #include <stdlib.h>
 namespace f3m_00ce1980 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f66594;
-void __cdecl FUN_00d94e30();
+void __cdecl DestroySetting_iXPRewardKillOpponentVeryEasy();
 }
-void __cdecl FUN_00ce1980()
+void __cdecl InitSetting_iXPRewardKillOpponentVeryEasy()
 {
     using namespace f3m_00ce1980;
     DAT_00f66594.Setting::Setting();
-    atexit(FUN_00d94e30);
+    atexit(DestroySetting_iXPRewardKillOpponentVeryEasy);
 }
 
 // @f3 0x00cfb800
-// Start-up code: registers the setting "iExplosionDebug".
+// name: invented. Start-up code: registers the setting "iExplosionDebug".
 extern Setting2 DAT_00f707e8;
 namespace f3m_00cfb800 {
 
 void FUN_00c00d1f(void (*fn)()) throw();
-void FUN_00d97f30();
+void DestroySetting_iExplosionDebug();
 
-void __cdecl FUN_00cfb800()
+void __cdecl InitSetting_iExplosionDebug()
 {
     DAT_00f707e8.Setting2::Setting2();
-    FUN_00c00d1f(FUN_00d97f30);
+    FUN_00c00d1f(DestroySetting_iExplosionDebug);
 }
 }   // namespace f3m_00cfb800
 
@@ -1947,37 +1948,37 @@ namespace f3m_00cf46c0 {
 struct Obj { int unk00; void FUN_0043b7f0(int a, void (__cdecl *fn)()); };
 extern Obj DAT_0107a510;
 void __cdecl FUN_00db3438();
-void __cdecl FUN_00d97000();
+void __cdecl Destroy_sTestFile4();
 }
 // pdb: `dynamic initializer for 'sTestFile4'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf46c0()
+void __cdecl Init_sTestFile4()
 {
     f3m_00cf46c0::DAT_0107a510.FUN_0043b7f0(0xe117b4, f3m_00cf46c0::FUN_00db3438);
-    atexit(f3m_00cf46c0::FUN_00d97000);
+    atexit(f3m_00cf46c0::Destroy_sTestFile4);
 }
 
 // @f3 0x00ce2af0
-// Start-up code: registers the setting "sCrimeTypeSteal".
+// name: invented. Start-up code: registers the setting "sCrimeTypeSteal".
 #include <stdlib.h>
 namespace f3m_00ce2af0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f668c0;
-void __cdecl FUN_00d950d0();
+void __cdecl DestroySetting_sCrimeTypeSteal();
 }
-void __cdecl FUN_00ce2af0()
+void __cdecl InitSetting_sCrimeTypeSteal()
 {
     f3m_00ce2af0::DAT_00f668c0.f3m_00ce2af0::Setting::Setting();
-    atexit(f3m_00ce2af0::FUN_00d950d0);
+    atexit(f3m_00ce2af0::DestroySetting_sCrimeTypeSteal);
 }
 
 // @f3 0x00ce0170
@@ -1986,22 +1987,22 @@ namespace f3m_00ce0170 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f660d0;
-void __cdecl FUN_00d94b00();
+void __cdecl DestroySetting_iCollFreq();
 
 // pdb: `dynamic initializer for 'iCollFreq'' | BSTreeNode.obj | fnv360_0822_debug, objrun, medium
-void __cdecl FUN_00ce0170()
+void __cdecl Init_iCollFreq()
 {
     DAT_00f660d0.Setting::Setting();
-    atexit(FUN_00d94b00);
+    atexit(DestroySetting_iCollFreq);
 }
 }
 
@@ -2011,22 +2012,22 @@ namespace f3m_ce01d0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f660dc;
-void __cdecl FUN_00d94b10();
+void __cdecl DestroySetting_iLowDamp();
 
 // pdb: `dynamic initializer for 'iLowDamp'' | BSTreeNode.obj | fnv360_0822_debug, objrun, medium
-void __cdecl FUN_00ce01d0()
+void __cdecl Init_iLowDamp()
 {
     DAT_00f660dc.Setting::Setting();
-    atexit(FUN_00d94b10);
+    atexit(DestroySetting_iLowDamp);
 }
 }
 
@@ -2038,13 +2039,13 @@ struct Obj {
 };
 extern Obj DAT_0107a398;
 void __cdecl FUN_00db3438();
-void __cdecl FUN_00d97030();
+void __cdecl Destroy_sTestFile7();
 
 // pdb: `dynamic initializer for 'sTestFile7'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4720()
+void __cdecl Init_sTestFile7()
 {
     DAT_0107a398.FUN_0043b7f0(0xe117f0, FUN_00db3438);
-    atexit(FUN_00d97030);
+    atexit(Destroy_sTestFile7);
 }
 
 // @f3 0x00cf5120
@@ -2058,37 +2059,37 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6de0c;
-void __cdecl FUN_00d97480();
+void __cdecl DestroySetting_sRetryText();
 }
 
 // pdb: `dynamic initializer for 'pRetryText'' | Main.obj | tesv_win, objrun, medium
-void __cdecl FUN_00cf5120()
+void __cdecl Init_pRetryText()
 {
     using namespace f3m_00cf5120;
     DAT_00f6de0c.Setting::Setting();
-    atexit(FUN_00d97480);
+    atexit(DestroySetting_sRetryText);
 }
 
 // @f3 0x00ce1da0
-// Start-up code: registers the setting "iXPLevelHackComputerEasy".
+// name: invented. Start-up code: registers the setting "iXPLevelHackComputerEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce1da0 {
@@ -2099,32 +2100,32 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66618;
-void __cdecl FUN_00d94ee0();
+void __cdecl DestroySetting_iXPLevelHackComputerEasy();
 }
 
-void __cdecl FUN_00ce1da0()
+void __cdecl InitSetting_iXPLevelHackComputerEasy()
 {
     using namespace f3m_00ce1da0;
     DAT_00f66618.Setting::Setting();
-    atexit(FUN_00d94ee0);
+    atexit(DestroySetting_iXPLevelHackComputerEasy);
 }
 
 // @f3 0x00cf4d20
@@ -2134,17 +2135,17 @@ struct Obj { int unk00; void FUN_0043b7f0(const char* a, const char* b); };
 extern Obj DAT_0107a260;
 extern char DAT_00e11d24[];
 extern char DAT_00e11d54[];
-void __cdecl FUN_00d972c0();
+void __cdecl Destroy_sCopyProtectionMessage2();
 }
 // pdb: `dynamic initializer for 'sCopyProtectionMessage2'' | Main.obj | tesv_win, ustr, medium
-void __cdecl FUN_00cf4d20()
+void __cdecl Init_sCopyProtectionMessage2()
 {
     f3m_00cf4d20::DAT_0107a260.FUN_0043b7f0(f3m_00cf4d20::DAT_00e11d24, f3m_00cf4d20::DAT_00e11d54);
-    atexit(f3m_00cf4d20::FUN_00d972c0);
+    atexit(f3m_00cf4d20::Destroy_sCopyProtectionMessage2);
 }
 
 // @f3 0x00ce0760
-// Start-up code: registers the setting "fActionPointsAttackLauncher".
+// name: invented. Start-up code: registers the setting "fActionPointsAttackLauncher".
 #include <stdlib.h>
 
 namespace f3m_00ce0760 {
@@ -2155,32 +2156,32 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f662c8;
-void __cdecl FUN_00d94bb0();
+void __cdecl DestroySetting_fActionPointsAttackLauncher();
 }
 
-void __cdecl FUN_00ce0760()
+void __cdecl InitSetting_fActionPointsAttackLauncher()
 {
     using namespace f3m_00ce0760;
     DAT_00f662c8.Setting::Setting();
-    atexit(FUN_00d94bb0);
+    atexit(DestroySetting_fActionPointsAttackLauncher);
 }
 
 // @f3 0x00cf47a0
@@ -2190,13 +2191,13 @@ struct Obj { int unk00; void FUN_0043b7f0(const char* a, void (__cdecl* b)()); }
 extern Obj DAT_0107a3dc;
 extern char DAT_00e11840[];
 void __cdecl FUN_00db3438();
-void __cdecl FUN_00d97070();
+void __cdecl Destroy_sStartingCell();
 }
 // pdb: `dynamic initializer for 'sStartingCell'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf47a0()
+void __cdecl Init_sStartingCell()
 {
     f3m_00cf47a0::DAT_0107a3dc.FUN_0043b7f0(f3m_00cf47a0::DAT_00e11840, f3m_00cf47a0::FUN_00db3438);
-    atexit(f3m_00cf47a0::FUN_00d97070);
+    atexit(f3m_00cf47a0::Destroy_sStartingCell);
 }
 
 // @f3 0x00ce6cb0
@@ -2209,14 +2210,14 @@ extern "C" void FUN_00c00d1f(void (*fn)());
 void __cdecl FUN_00d95930();
 
 // pdb: `dynamic initializer for 'iSafeZoneYWide'' | InterfaceManager.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00ce6cb0()
+void __cdecl Init_iSafeZoneYWide()
 {
     DAT_01075c38.FUN_0043b7f0("iSafeZoneYWide:Interface", 15);
     FUN_00c00d1f(FUN_00d95930);
 }
 
 // @f3 0x00ce0d60
-// Start-up code: registers the setting "sActionPointsStand".
+// name: invented. Start-up code: registers the setting "sActionPointsStand".
 #include <stdlib.h>
 
 namespace f3m_00ce0d60 {
@@ -2227,32 +2228,32 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66388;
-void __cdecl FUN_00d94cb0();
+void __cdecl DestroySetting_sActionPointsStand();
 }
 
-void __cdecl FUN_00ce0d60()
+void __cdecl InitSetting_sActionPointsStand()
 {
     using namespace f3m_00ce0d60;
     DAT_00f66388.Setting::Setting();
-    atexit(FUN_00d94cb0);
+    atexit(DestroySetting_sActionPointsStand);
 }
 
 // @f3 0x00cedcf0
@@ -2278,14 +2279,14 @@ extern char DAT_0107801d;
 namespace f3m_00ced720 {
 
 namespace f3m_00ced720 {
-void __cdecl FUN_006a6740();
+void __cdecl ConcussionEffect_Instantiate();
 char __cdecl FUN_00401db0(int a1, const void* a2);
 }
 
 void __cdecl FUN_00ced720()
 {
     using namespace f3m_00ced720;
-    DAT_0107801d = FUN_00401db0(33, (const void*)FUN_006a6740);
+    DAT_0107801d = FUN_00401db0(33, (const void*)ConcussionEffect_Instantiate);
 }
 }   // namespace f3m_00ced720
 
@@ -2295,18 +2296,19 @@ extern char DAT_01078434;
 namespace f3m_00cee9a0 {
 
 namespace f3m_00cee9a0 {
-void __cdecl FUN_006a8a50();
+void __cdecl LightEffect_Instantiate();
 char __cdecl FUN_00401db0(int a1, const void* a2);
 }
 
 void __cdecl FUN_00cee9a0()
 {
     using namespace f3m_00cee9a0;
-    DAT_01078434 = FUN_00401db0(13, (const void*)FUN_006a8a50);
+    DAT_01078434 = FUN_00401db0(13, (const void*)LightEffect_Instantiate);
 }
 }   // namespace f3m_00cee9a0
 
 // @f3 0x00cf69c0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <stdlib.h>
 
 namespace f3m_00cf69c0 {
@@ -2321,7 +2323,7 @@ void __cdecl FUN_00d97770();
 }
 
 // pdb: `dynamic initializer for 'iAIThread1HWThread'' | AILinearTaskThreadManager.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: AILinearTaskThreadManager::`dynamic initializer for 'iAIThread1HWThread'')
-void __cdecl FUN_00cf69c0()
+void __cdecl Init_iAIThread1HWThread()
 {
     using namespace f3m_00cf69c0;
     DAT_0107b028.FUN_0043b7f0(DAT_00e1381c, 3);
@@ -2329,7 +2331,7 @@ void __cdecl FUN_00cf69c0()
 }
 
 // @f3 0x00cf65e0
-// Start-up code: registers the setting "fActorLookForce".
+// name: invented. Start-up code: registers the setting "fActorLookForce".
 #include <stdlib.h>
 
 namespace f3m_00cf65e0 {
@@ -2340,31 +2342,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6e234;
-void __cdecl FUN_00d97730();
+void __cdecl DestroySetting_fActorLookForce();
 }
 
-void __cdecl FUN_00cf65e0()
+void __cdecl InitSetting_fActorLookForce()
 {
     f3m_00cf65e0::DAT_00f6e234.Setting::Setting();
-    atexit(f3m_00cf65e0::FUN_00d97730);
+    atexit(f3m_00cf65e0::DestroySetting_fActorLookForce);
 }
 
 // @f3 0x00cf5180
@@ -2378,36 +2380,36 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6de18;
-void __cdecl FUN_00d97490();
+void __cdecl DestroySetting_sIgnoreText();
 }
 
 // pdb: `dynamic initializer for 'pIgnoreText'' | Main.obj | tesv_win, objrun, medium
-void __cdecl FUN_00cf5180()
+void __cdecl Init_pIgnoreText()
 {
     f3m_00cf5180::DAT_00f6de18.Setting::Setting();
-    atexit(f3m_00cf5180::FUN_00d97490);
+    atexit(f3m_00cf5180::DestroySetting_sIgnoreText);
 }
 
 // @f3 0x00ce1060
-// Start-up code: registers the setting "fActionPointsRunAndGunMult".
+// name: invented. Start-up code: registers the setting "fActionPointsRunAndGunMult".
 #include <stdlib.h>
 
 namespace f3m_00ce1060 {
@@ -2418,35 +2420,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f663e8;
-void __cdecl FUN_00d94d30();
+void __cdecl DestroySetting_fActionPointsRunAndGunMult();
 }
 
-void __cdecl FUN_00ce1060()
+void __cdecl InitSetting_fActionPointsRunAndGunMult()
 {
     f3m_00ce1060::DAT_00f663e8.Setting::Setting();
-    atexit(f3m_00ce1060::FUN_00d94d30);
+    atexit(f3m_00ce1060::DestroySetting_fActionPointsRunAndGunMult);
 }
 
 // @f3 0x00cfe0b0
-// Start-up code: registers the setting "fPathPointTurningSpeed".
+// name: invented. Start-up code: registers the setting "fPathPointTurningSpeed".
 #include <stdlib.h>
 
 namespace f3m_00cfe0b0 {
@@ -2457,35 +2459,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f70e0c;
-void __cdecl FUN_00d98030();
+void __cdecl DestroySetting_fPathPointTurningSpeed();
 }
 
-void __cdecl FUN_00cfe0b0()
+void __cdecl InitSetting_fPathPointTurningSpeed()
 {
     f3m_00cfe0b0::DAT_00f70e0c.Setting::Setting();
-    atexit(f3m_00cfe0b0::FUN_00d98030);
+    atexit(f3m_00cfe0b0::DestroySetting_fPathPointTurningSpeed);
 }
 
 // @f3 0x00ce17a0
-// Start-up code: registers the setting "iXPLevelKillNPCVeryEasy".
+// name: invented. Start-up code: registers the setting "iXPLevelKillNPCVeryEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce17a0 {
@@ -2496,31 +2498,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66558;
-void __cdecl FUN_00d94de0();
+void __cdecl DestroySetting_iXPLevelKillNPCVeryEasy();
 }
 
-void __cdecl FUN_00ce17a0()
+void __cdecl InitSetting_iXPLevelKillNPCVeryEasy()
 {
     f3m_00ce17a0::DAT_00f66558.Setting::Setting();
-    atexit(f3m_00ce17a0::FUN_00d94de0);
+    atexit(f3m_00ce17a0::DestroySetting_iXPLevelKillNPCVeryEasy);
 }
 
 // @f3 0x00cebb30
@@ -2538,7 +2540,7 @@ void __cdecl FUN_00d966f0();
 }
 
 // pdb: `dynamic initializer for 'iVATSDistortMaxInterval'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00cebb30()
+void __cdecl Init_iVATSDistortMaxInterval()
 {
     f3m_00cebb30::DAT_01077a50.FUN_0043b7f0(f3m_00cebb30::DAT_00e09a04, 0x1194);
     atexit(f3m_00cebb30::FUN_00d966f0);
@@ -2548,12 +2550,12 @@ void __cdecl FUN_00cebb30()
 extern char DAT_01077dfc;
 namespace f3m_00cecc60 {
 
-void __cdecl FUN_006a44e0();
+void __cdecl BoundItemEffect_Instantiate();
 char __cdecl FUN_00401db0(int id, void (__cdecl* fn)());
 
 void __cdecl FUN_00cecc60()
 {
-    DAT_01077dfc = FUN_00401db0(0x12, FUN_006a44e0);
+    DAT_01077dfc = FUN_00401db0(0x12, BoundItemEffect_Instantiate);
 }
 }   // namespace f3m_00cecc60
 
@@ -2564,14 +2566,14 @@ namespace f3m_00cec510 {
 
 namespace f3m_00cec510 {
 namespace f3m_00cec510 {
-void __cdecl FUN_006a07d0();
+void __cdecl AbsorbEffect_Instantiate();
 char __cdecl FUN_00401db0(int id, void (__cdecl* fn)());
 }
 
 void __cdecl FUN_00cec510()
 {
     using namespace f3m_00cec510;
-    DAT_01077c48 = FUN_00401db0(4, FUN_006a07d0);
+    DAT_01077c48 = FUN_00401db0(4, AbsorbEffect_Instantiate);
 }
 }
 }   // namespace f3m_00cec510
@@ -2628,7 +2630,7 @@ void __cdecl FUN_00ced550()
 }   // namespace f3m_00ced550
 
 // @f3 0x00ce32a0
-// Start-up code: registers the setting "sSkillLevelMaster".
+// name: invented. Start-up code: registers the setting "sSkillLevelMaster".
 #include <stdlib.h>
 
 namespace f3m_00ce32a0 {
@@ -2639,31 +2641,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66bec;
-void __cdecl FUN_00d95160();
+void __cdecl DestroySetting_sSkillLevelMaster();
 }
 
-void __cdecl FUN_00ce32a0()
+void __cdecl InitSetting_sSkillLevelMaster()
 {
     f3m_00ce32a0::DAT_00f66bec.Setting::Setting();
-    atexit(f3m_00ce32a0::FUN_00d95160);
+    atexit(f3m_00ce32a0::DestroySetting_sSkillLevelMaster);
 }
 
 // @f3 0x00ce0020
@@ -2681,7 +2683,7 @@ void __cdecl FUN_00d94a20();
 }
 
 // pdb: `dynamic initializer for 'BSTreeManager::iCanopyShadowScale'' | BSTreeManager.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00ce0020()
+void __cdecl Init_BSTreeManager_iCanopyShadowScale()
 {
     f3m_00ce0020::DAT_01073cf8.FUN_0043b7f0(f3m_00ce0020::DAT_00dfcc14, 0x200);
     atexit(f3m_00ce0020::FUN_00d94a20);
@@ -2699,18 +2701,18 @@ struct InitTarget
     void FUN_0043b7f0(const void* a1, const void* a2);
 };
 extern InitTarget DAT_0107a4bc;
-void __cdecl FUN_00d97040();
+void __cdecl Destroy_sTestFile8();
 }
 
 // pdb: `dynamic initializer for 'sTestFile8'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4740()
+void __cdecl Init_sTestFile8()
 {
     f3m_00cf4740::DAT_0107a4bc.FUN_0043b7f0(f3m_00cf4740::DAT_00e11804, f3m_00cf4740::DAT_00db3438);
-    atexit(f3m_00cf4740::FUN_00d97040);
+    atexit(f3m_00cf4740::Destroy_sTestFile8);
 }
 
 // @f3 0x00ce1ce0
-// Start-up code: registers the setting "iXPRewardKillNPCVeryHard".
+// name: invented. Start-up code: registers the setting "iXPRewardKillNPCVeryHard".
 #include <stdlib.h>
 
 namespace f3m_00ce1ce0 {
@@ -2721,35 +2723,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66600;
-void __cdecl FUN_00d94ec0();
+void __cdecl DestroySetting_iXPRewardKillNPCVeryHard();
 }
 
-void __cdecl FUN_00ce1ce0()
+void __cdecl InitSetting_iXPRewardKillNPCVeryHard()
 {
     f3m_00ce1ce0::DAT_00f66600.Setting::Setting();
-    atexit(f3m_00ce1ce0::FUN_00d94ec0);
+    atexit(f3m_00ce1ce0::DestroySetting_iXPRewardKillNPCVeryHard);
 }
 
 // @f3 0x00ce0fa0
-// Start-up code: registers the setting "fActionPointsAimAdjustment".
+// name: invented. Start-up code: registers the setting "fActionPointsAimAdjustment".
 #include <stdlib.h>
 
 namespace f3m_00ce0fa0 {
@@ -2760,35 +2762,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f663d0;
-void __cdecl FUN_00d94d10();
+void __cdecl DestroySetting_fActionPointsAimAdjustment();
 }
 
-void __cdecl FUN_00ce0fa0()
+void __cdecl InitSetting_fActionPointsAimAdjustment()
 {
     f3m_00ce0fa0::DAT_00f663d0.Setting::Setting();
-    atexit(f3m_00ce0fa0::FUN_00d94d10);
+    atexit(f3m_00ce0fa0::DestroySetting_fActionPointsAimAdjustment);
 }
 
 // @f3 0x00ce1740
-// Start-up code: registers the setting "iXPLevelKillCreatureVeryHard".
+// name: invented. Start-up code: registers the setting "iXPLevelKillCreatureVeryHard".
 #include <stdlib.h>
 
 namespace f3m_00ce1740 {
@@ -2799,31 +2801,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6654c;
-void __cdecl FUN_00d94dd0();
+void __cdecl DestroySetting_iXPLevelKillCreatureVeryHard();
 }
 
-void __cdecl FUN_00ce1740()
+void __cdecl InitSetting_iXPLevelKillCreatureVeryHard()
 {
     f3m_00ce1740::DAT_00f6654c.Setting::Setting();
-    atexit(f3m_00ce1740::FUN_00d94dd0);
+    atexit(f3m_00ce1740::DestroySetting_iXPLevelKillCreatureVeryHard);
 }
 
 // @f3 0x00cf4660
@@ -2838,18 +2840,18 @@ struct InitTarget
     void FUN_0043b7f0(const void* a1, const void* a2);
 };
 extern InitTarget DAT_0107a294;
-void __cdecl FUN_00d96fd0();
+void __cdecl Destroy_sTestFile1();
 }
 
 // pdb: `dynamic initializer for 'sTestFile1'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4660()
+void __cdecl Init_sTestFile1()
 {
     f3m_00cf4660::DAT_0107a294.FUN_0043b7f0(f3m_00cf4660::DAT_00e11768, f3m_00cf4660::DAT_00e1177c);
-    atexit(f3m_00cf4660::FUN_00d96fd0);
+    atexit(f3m_00cf4660::Destroy_sTestFile1);
 }
 
 // @f3 0x00ce2760
-// Start-up code: registers the setting "iXPRewardSpeechChallengeAverage".
+// name: invented. Start-up code: registers the setting "iXPRewardSpeechChallengeAverage".
 #include <stdlib.h>
 
 namespace f3m_00ce2760 {
@@ -2860,35 +2862,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66750;
-void __cdecl FUN_00d95080();
+void __cdecl DestroySetting_iXPRewardSpeechChallengeAverage();
 }
 
-void __cdecl FUN_00ce2760()
+void __cdecl InitSetting_iXPRewardSpeechChallengeAverage()
 {
     f3m_00ce2760::DAT_00f66750.Setting::Setting();
-    atexit(f3m_00ce2760::FUN_00d95080);
+    atexit(f3m_00ce2760::DestroySetting_iXPRewardSpeechChallengeAverage);
 }
 
 // @f3 0x00ce23a0
-// Start-up code: registers the setting "iXPRewardPickLockAverage".
+// name: invented. Start-up code: registers the setting "iXPRewardPickLockAverage".
 #include <stdlib.h>
 
 namespace f3m_00ce23a0 {
@@ -2899,35 +2901,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f666d8;
-void __cdecl FUN_00d94fe0();
+void __cdecl DestroySetting_iXPRewardPickLockAverage();
 }
 
-void __cdecl FUN_00ce23a0()
+void __cdecl InitSetting_iXPRewardPickLockAverage()
 {
     f3m_00ce23a0::DAT_00f666d8.Setting::Setting();
-    atexit(f3m_00ce23a0::FUN_00d94fe0);
+    atexit(f3m_00ce23a0::DestroySetting_iXPRewardPickLockAverage);
 }
 
 // @f3 0x00ce2520
-// Start-up code: registers the setting "iXPLevelSpeechChallengeEasy".
+// name: invented. Start-up code: registers the setting "iXPLevelSpeechChallengeEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce2520 {
@@ -2938,35 +2940,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66708;
-void __cdecl FUN_00d95020();
+void __cdecl DestroySetting_iXPLevelSpeechChallengeEasy();
 }
 
-void __cdecl FUN_00ce2520()
+void __cdecl InitSetting_iXPLevelSpeechChallengeEasy()
 {
     f3m_00ce2520::DAT_00f66708.Setting::Setting();
-    atexit(f3m_00ce2520::FUN_00d95020);
+    atexit(f3m_00ce2520::DestroySetting_iXPLevelSpeechChallengeEasy);
 }
 
 // @f3 0x00ce33c0
-// Start-up code: registers the setting "iSkillExpertMin".
+// name: invented. Start-up code: registers the setting "iSkillExpertMin".
 #include <stdlib.h>
 
 namespace f3m_00ce33c0 {
@@ -2977,31 +2979,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66c10;
-void __cdecl FUN_00d95190();
+void __cdecl DestroySetting_iSkillExpertMin();
 }
 
-void __cdecl FUN_00ce33c0()
+void __cdecl InitSetting_iSkillExpertMin()
 {
     f3m_00ce33c0::DAT_00f66c10.Setting::Setting();
-    atexit(f3m_00ce33c0::FUN_00d95190);
+    atexit(f3m_00ce33c0::DestroySetting_iSkillExpertMin);
 }
 
 // @f3 0x00cf4760
@@ -3016,14 +3018,14 @@ struct InitTarget
     void FUN_0043b7f0(const void* a1, const void* a2);
 };
 extern InitTarget DAT_0107a134;
-void __cdecl FUN_00d97050();
+void __cdecl Destroy_sTestFile9();
 }
 
 // pdb: `dynamic initializer for 'sTestFile9'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4760()
+void __cdecl Init_sTestFile9()
 {
     f3m_00cf4760::DAT_0107a134.FUN_0043b7f0(f3m_00cf4760::DAT_00e11818, f3m_00cf4760::DAT_00db3438);
-    atexit(f3m_00cf4760::FUN_00d97050);
+    atexit(f3m_00cf4760::Destroy_sTestFile9);
 }
 
 // @f3 0x00cf1c20
@@ -3041,7 +3043,7 @@ void __cdecl FUN_00d968f0();
 }
 
 // pdb: `dynamic initializer for 'iRadioUpdateInterval'' | FalloutRadio.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00cf1c20()
+void __cdecl Init_iRadioUpdateInterval()
 {
     f3m_00cf1c20::DAT_0107934c.FUN_0043b7f0(f3m_00cf1c20::DAT_00e0c9fc, 75);
     atexit(f3m_00cf1c20::FUN_00d968f0);
@@ -3062,14 +3064,14 @@ void __cdecl FUN_00d97cf0();
 }
 
 // pdb: `dynamic initializer for 'iLowProcessingMilliseconds'' | ProcessLists.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00cf97c0()
+void __cdecl Init_iLowProcessingMilliseconds()
 {
     f3m_00cf97c0::DAT_0107c078.FUN_0043b7f0(f3m_00cf97c0::DAT_00e19518, 2);
     atexit(f3m_00cf97c0::FUN_00d97cf0);
 }
 
 // @f3 0x00ce06a0
-// Start-up code: registers the setting "fActionPointsAttackRifle".
+// name: invented. Start-up code: registers the setting "fActionPointsAttackRifle".
 #include <stdlib.h>
 
 namespace f3m_00ce06a0 {
@@ -3080,31 +3082,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f662b0;
-void __cdecl FUN_00d94b90();
+void __cdecl DestroySetting_fActionPointsAttackRifle();
 }
 
-void __cdecl FUN_00ce06a0()
+void __cdecl InitSetting_fActionPointsAttackRifle()
 {
     f3m_00ce06a0::DAT_00f662b0.Setting::Setting();
-    atexit(f3m_00ce06a0::FUN_00d94b90);
+    atexit(f3m_00ce06a0::DestroySetting_fActionPointsAttackRifle);
 }
 
 // @f3 0x00cf92d0
@@ -3140,14 +3142,14 @@ struct InitTarget
     void FUN_0043b7f0(const void* a1, const void* a2);
 };
 extern InitTarget DAT_0107a380;
-void __cdecl FUN_00d96ff0();
+void __cdecl Destroy_sTestFile3();
 }
 
 // pdb: `dynamic initializer for 'sTestFile3'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf46a0()
+void __cdecl Init_sTestFile3()
 {
     f3m_00cf46a0::DAT_0107a380.FUN_0043b7f0(f3m_00cf46a0::DAT_00e117a0, f3m_00cf46a0::DAT_00db3438);
-    atexit(f3m_00cf46a0::FUN_00d96ff0);
+    atexit(f3m_00cf46a0::Destroy_sTestFile3);
 }
 
 // @f3 0x00cf91b0
@@ -3165,14 +3167,14 @@ void __cdecl FUN_00d97c20();
 }
 
 // pdb: `dynamic initializer for 'iHoursToSleep'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00cf91b0()
+void __cdecl Init_iHoursToSleep()
 {
     f3m_00cf91b0::DAT_0107bd0c.FUN_0043b7f0(f3m_00cf91b0::DAT_00e18e5c, 3);
     atexit(f3m_00cf91b0::FUN_00d97c20);
 }
 
 // @f3 0x00ce1c80
-// Start-up code: registers the setting "iXPRewardKillNPCHard".
+// name: invented. Start-up code: registers the setting "iXPRewardKillNPCHard".
 #include <stdlib.h>
 
 namespace f3m_00ce1c80 {
@@ -3183,31 +3185,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f665f4;
-void __cdecl FUN_00d94eb0();
+void __cdecl DestroySetting_iXPRewardKillNPCHard();
 }
 
-void __cdecl FUN_00ce1c80()
+void __cdecl InitSetting_iXPRewardKillNPCHard()
 {
     f3m_00ce1c80::DAT_00f665f4.Setting::Setting();
-    atexit(f3m_00ce1c80::FUN_00d94eb0);
+    atexit(f3m_00ce1c80::DestroySetting_iXPRewardKillNPCHard);
 }
 
 // @f3 0x00cf5060
@@ -3221,36 +3223,36 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6ddf4;
-void __cdecl FUN_00d97460();
+void __cdecl DestroySetting_sYesToAllText();
 }
 
 // pdb: `dynamic initializer for 'pYesToAllText'' | Main.obj | tesv_win, objrun, medium
-void __cdecl FUN_00cf5060()
+void __cdecl Init_pYesToAllText()
 {
     f3m_00cf5060::DAT_00f6ddf4.Setting::Setting();
-    atexit(f3m_00cf5060::FUN_00d97460);
+    atexit(f3m_00cf5060::DestroySetting_sYesToAllText);
 }
 
 // @f3 0x00ce2a90
-// Start-up code: registers the setting "fTargetSearchRadius".
+// name: invented. Start-up code: registers the setting "fTargetSearchRadius".
 #include <stdlib.h>
 
 namespace f3m_00ce2a90 {
@@ -3261,35 +3263,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f668b4;
-void __cdecl FUN_00d950c0();
+void __cdecl DestroySetting_fTargetSearchRadius();
 }
 
-void __cdecl FUN_00ce2a90()
+void __cdecl InitSetting_fTargetSearchRadius()
 {
     f3m_00ce2a90::DAT_00f668b4.Setting::Setting();
-    atexit(f3m_00ce2a90::FUN_00d950c0);
+    atexit(f3m_00ce2a90::DestroySetting_fTargetSearchRadius);
 }
 
 // @f3 0x00ce0700
-// Start-up code: registers the setting "fActionPointsAttackHandle".
+// name: invented. Start-up code: registers the setting "fActionPointsAttackHandle".
 #include <stdlib.h>
 
 namespace f3m_00ce0700 {
@@ -3300,31 +3302,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f662bc;
-void __cdecl FUN_00d94ba0();
+void __cdecl DestroySetting_fActionPointsAttackHandle();
 }
 
-void __cdecl FUN_00ce0700()
+void __cdecl InitSetting_fActionPointsAttackHandle()
 {
     f3m_00ce0700::DAT_00f662bc.Setting::Setting();
-    atexit(f3m_00ce0700::FUN_00d94ba0);
+    atexit(f3m_00ce0700::DestroySetting_fActionPointsAttackHandle);
 }
 
 // @f3 0x00cf4680
@@ -3339,18 +3341,18 @@ struct InitTarget
     void FUN_0043b7f0(const void* a1, const void* a2);
 };
 extern InitTarget DAT_0107a230;
-void __cdecl FUN_00d96fe0();
+void __cdecl Destroy_sTestFile2();
 }
 
 // pdb: `dynamic initializer for 'sTestFile2'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4680()
+void __cdecl Init_sTestFile2()
 {
     f3m_00cf4680::DAT_0107a230.FUN_0043b7f0(f3m_00cf4680::DAT_00e1178c, f3m_00cf4680::DAT_00db3438);
-    atexit(f3m_00cf4680::FUN_00d96fe0);
+    atexit(f3m_00cf4680::Destroy_sTestFile2);
 }
 
 // @f3 0x00ce2340
-// Start-up code: registers the setting "iXPRewardPickLockEasy".
+// name: invented. Start-up code: registers the setting "iXPRewardPickLockEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce2340 {
@@ -3361,35 +3363,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f666cc;
-void __cdecl FUN_00d94fd0();
+void __cdecl DestroySetting_iXPRewardPickLockEasy();
 }
 
-void __cdecl FUN_00ce2340()
+void __cdecl InitSetting_iXPRewardPickLockEasy()
 {
     f3m_00ce2340::DAT_00f666cc.Setting::Setting();
-    atexit(f3m_00ce2340::FUN_00d94fd0);
+    atexit(f3m_00ce2340::DestroySetting_iXPRewardPickLockEasy);
 }
 
 // @f3 0x00ce1ec0
-// Start-up code: registers the setting "iXPLevelHackComputerVeryHard".
+// name: invented. Start-up code: registers the setting "iXPLevelHackComputerVeryHard".
 #include <stdlib.h>
 
 namespace f3m_00ce1ec0 {
@@ -3400,31 +3402,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6663c;
-void __cdecl FUN_00d94f10();
+void __cdecl DestroySetting_iXPLevelHackComputerVeryHard();
 }
 
-void __cdecl FUN_00ce1ec0()
+void __cdecl InitSetting_iXPLevelHackComputerVeryHard()
 {
     f3m_00ce1ec0::DAT_00f6663c.Setting::Setting();
-    atexit(f3m_00ce1ec0::FUN_00d94f10);
+    atexit(f3m_00ce1ec0::DestroySetting_iXPLevelHackComputerVeryHard);
 }
 
 // @f3 0x00cee430
@@ -3442,7 +3444,7 @@ void __cdecl FUN_00cee430()
 }
 
 // @f3 0x00ce0ca0
-// Start-up code: registers the setting "sActionPointsReload".
+// name: invented. Start-up code: registers the setting "sActionPointsReload".
 #include <stdlib.h>
 
 namespace f3m_00ce0ca0 {
@@ -3453,31 +3455,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66370;
-void __cdecl FUN_00d94c90();
+void __cdecl DestroySetting_sActionPointsReload();
 }
 
-void __cdecl FUN_00ce0ca0()
+void __cdecl InitSetting_sActionPointsReload()
 {
     f3m_00ce0ca0::DAT_00f66370.Setting::Setting();
-    atexit(f3m_00ce0ca0::FUN_00d94c90);
+    atexit(f3m_00ce0ca0::DestroySetting_sActionPointsReload);
 }
 
 // @f3 0x00cf0fd0
@@ -3505,36 +3507,36 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6de30;
-void __cdecl FUN_00d974b0();
+void __cdecl DestroySetting_sContinueText();
 }
 
 // pdb: `dynamic initializer for 'pContinueText'' | Main.obj | tesv_win, objrun, medium
-void __cdecl FUN_00cf5240()
+void __cdecl Init_pContinueText()
 {
     f3m_00cf5240::DAT_00f6de30.Setting::Setting();
-    atexit(f3m_00cf5240::FUN_00d974b0);
+    atexit(f3m_00cf5240::DestroySetting_sContinueText);
 }
 
 // @f3 0x00ce24c0
-// Start-up code: registers the setting "iXPLevelSpeechChallengeVeryEasy".
+// name: invented. Start-up code: registers the setting "iXPLevelSpeechChallengeVeryEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce24c0 {
@@ -3545,35 +3547,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f666fc;
-void __cdecl FUN_00d95010();
+void __cdecl DestroySetting_iXPLevelSpeechChallengeVeryEasy();
 }
 
-void __cdecl FUN_00ce24c0()
+void __cdecl InitSetting_iXPLevelSpeechChallengeVeryEasy()
 {
     f3m_00ce24c0::DAT_00f666fc.Setting::Setting();
-    atexit(f3m_00ce24c0::FUN_00d95010);
+    atexit(f3m_00ce24c0::DestroySetting_iXPLevelSpeechChallengeVeryEasy);
 }
 
 // @f3 0x00ce1a40
-// Start-up code: registers the setting "iXPRewardKillOpponentAverage".
+// name: invented. Start-up code: registers the setting "iXPRewardKillOpponentAverage".
 #include <stdlib.h>
 
 namespace f3m_00ce1a40 {
@@ -3584,31 +3586,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f665ac;
-void __cdecl FUN_00d94e50();
+void __cdecl DestroySetting_iXPRewardKillOpponentAverage();
 }
 
-void __cdecl FUN_00ce1a40()
+void __cdecl InitSetting_iXPRewardKillOpponentAverage()
 {
     f3m_00ce1a40::DAT_00f665ac.Setting::Setting();
-    atexit(f3m_00ce1a40::FUN_00d94e50);
+    atexit(f3m_00ce1a40::DestroySetting_iXPRewardKillOpponentAverage);
 }
 
 // @f3 0x00cf4d00
@@ -3623,14 +3625,14 @@ struct InitTarget
     void FUN_0043b7f0(const void* a1, const void* a2);
 };
 extern InitTarget DAT_0107a2a0;
-void __cdecl FUN_00d972b0();
+void __cdecl Destroy_sCopyProtectionTitle2();
 }
 
 // pdb: `dynamic initializer for 'sCopyProtectionTitle2'' | Main.obj | tesv_win, ustr, medium
-void __cdecl FUN_00cf4d00()
+void __cdecl Init_sCopyProtectionTitle2()
 {
     f3m_00cf4d00::DAT_0107a2a0.FUN_0043b7f0(f3m_00cf4d00::DAT_00e11ce0, f3m_00cf4d00::DAT_00e11d0c);
-    atexit(f3m_00cf4d00::FUN_00d972b0);
+    atexit(f3m_00cf4d00::Destroy_sCopyProtectionTitle2);
 }
 
 // @f3 0x00cebd90
@@ -3649,14 +3651,14 @@ void __cdecl FUN_00d967c0();
 }
 
 // pdb: `dynamic initializer for 'sVATSScanlinesTexture'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00cebd90()
+void __cdecl Init_sVATSScanlinesTexture()
 {
     f3m_00cebd90::DAT_01077a38.FUN_0043b7f0(f3m_00cebd90::DAT_00e09b44, f3m_00cebd90::DAT_00e09544);
     atexit(f3m_00cebd90::FUN_00d967c0);
 }
 
 // @f3 0x00ce1e60
-// Start-up code: registers the setting "iXPLevelHackComputerHard".
+// name: invented. Start-up code: registers the setting "iXPLevelHackComputerHard".
 #include <stdlib.h>
 
 namespace f3m_00ce1e60 {
@@ -3667,35 +3669,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66630;
-void __cdecl FUN_00d94f00();
+void __cdecl DestroySetting_iXPLevelHackComputerHard();
 }
 
-void __cdecl FUN_00ce1e60()
+void __cdecl InitSetting_iXPLevelHackComputerHard()
 {
     f3m_00ce1e60::DAT_00f66630.Setting::Setting();
-    atexit(f3m_00ce1e60::FUN_00d94f00);
+    atexit(f3m_00ce1e60::DestroySetting_iXPLevelHackComputerHard);
 }
 
 // @f3 0x00ce0e20
-// Start-up code: registers the setting "sActionPointsToggleWeaponDrawn".
+// name: invented. Start-up code: registers the setting "sActionPointsToggleWeaponDrawn".
 #include <stdlib.h>
 
 namespace f3m_00ce0e20 {
@@ -3706,35 +3708,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f663a0;
-void __cdecl FUN_00d94cd0();
+void __cdecl DestroySetting_sActionPointsToggleWeaponDrawn();
 }
 
-void __cdecl FUN_00ce0e20()
+void __cdecl InitSetting_sActionPointsToggleWeaponDrawn()
 {
     f3m_00ce0e20::DAT_00f663a0.Setting::Setting();
-    atexit(f3m_00ce0e20::FUN_00d94cd0);
+    atexit(f3m_00ce0e20::DestroySetting_sActionPointsToggleWeaponDrawn);
 }
 
 // @f3 0x00ce1180
-// Start-up code: registers the setting "fActionPointsRestoreRate".
+// name: invented. Start-up code: registers the setting "fActionPointsRestoreRate".
 #include <stdlib.h>
 
 namespace f3m_00ce1180 {
@@ -3745,35 +3747,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6640c;
-void __cdecl FUN_00d94d60();
+void __cdecl DestroySetting_fActionPointsRestoreRate();
 }
 
-void __cdecl FUN_00ce1180()
+void __cdecl InitSetting_fActionPointsRestoreRate()
 {
     f3m_00ce1180::DAT_00f6640c.Setting::Setting();
-    atexit(f3m_00ce1180::FUN_00d94d60);
+    atexit(f3m_00ce1180::DestroySetting_fActionPointsRestoreRate);
 }
 
 // @f3 0x00ce0580
-// Start-up code: registers the setting "fActionPointsAttackOneHandMelee".
+// name: invented. Start-up code: registers the setting "fActionPointsAttackOneHandMelee".
 #include <stdlib.h>
 
 namespace f3m_00ce0580 {
@@ -3784,31 +3786,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6628c;
-void __cdecl FUN_00d94b60();
+void __cdecl DestroySetting_fActionPointsAttackOneHandMelee();
 }
 
-void __cdecl FUN_00ce0580()
+void __cdecl InitSetting_fActionPointsAttackOneHandMelee()
 {
     f3m_00ce0580::DAT_00f6628c.Setting::Setting();
-    atexit(f3m_00ce0580::FUN_00d94b60);
+    atexit(f3m_00ce0580::DestroySetting_fActionPointsAttackOneHandMelee);
 }
 
 // @f3 0x00cf46e0
@@ -3823,18 +3825,18 @@ struct InitTarget
     void FUN_0043b7f0(const void* a1, const void* a2);
 };
 extern InitTarget DAT_0107a2d4;
-void __cdecl FUN_00d97010();
+void __cdecl Destroy_sTestFile5();
 }
 
 // pdb: `dynamic initializer for 'sTestFile5'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf46e0()
+void __cdecl Init_sTestFile5()
 {
     f3m_00cf46e0::DAT_0107a2d4.FUN_0043b7f0(f3m_00cf46e0::DAT_00e117c8, f3m_00cf46e0::DAT_00db3438);
-    atexit(f3m_00cf46e0::FUN_00d97010);
+    atexit(f3m_00cf46e0::Destroy_sTestFile5);
 }
 
 // @f3 0x00ce3180
-// Start-up code: registers the setting "sSkillLevelApprentice".
+// name: invented. Start-up code: registers the setting "sSkillLevelApprentice".
 #include <stdlib.h>
 
 namespace f3m_00ce3180 {
@@ -3845,35 +3847,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66bc8;
-void __cdecl FUN_00d95130();
+void __cdecl DestroySetting_sSkillLevelApprentice();
 }
 
-void __cdecl FUN_00ce3180()
+void __cdecl InitSetting_sSkillLevelApprentice()
 {
     f3m_00ce3180::DAT_00f66bc8.Setting::Setting();
-    atexit(f3m_00ce3180::FUN_00d95130);
+    atexit(f3m_00ce3180::DestroySetting_sSkillLevelApprentice);
 }
 
 // @f3 0x00ce1aa0
-// Start-up code: registers the setting "iXPRewardKillOpponentHard".
+// name: invented. Start-up code: registers the setting "iXPRewardKillOpponentHard".
 #include <stdlib.h>
 
 namespace f3m_00ce1aa0 {
@@ -3884,31 +3886,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f665b8;
-void __cdecl FUN_00d94e60();
+void __cdecl DestroySetting_iXPRewardKillOpponentHard();
 }
 
-void __cdecl FUN_00ce1aa0()
+void __cdecl InitSetting_iXPRewardKillOpponentHard()
 {
     f3m_00ce1aa0::DAT_00f665b8.Setting::Setting();
-    atexit(f3m_00ce1aa0::FUN_00d94e60);
+    atexit(f3m_00ce1aa0::DestroySetting_iXPRewardKillOpponentHard);
 }
 
 // @f3 0x00cf42f0
@@ -3944,14 +3946,14 @@ struct InitTarget
     void FUN_0043b7f0(const void* a1, const void* a2);
 };
 extern InitTarget DAT_0107a23c;
-void __cdecl FUN_00d96fc0();
+void __cdecl Destroy_sMasterArchiveList();
 }
 
 // pdb: `dynamic initializer for 'sMasterArchiveList'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4640()
+void __cdecl Init_sMasterArchiveList()
 {
     f3m_00cf4640::DAT_0107a23c.FUN_0043b7f0(f3m_00cf4640::DAT_00e11704, f3m_00cf4640::DAT_00e11720);
-    atexit(f3m_00cf4640::FUN_00d96fc0);
+    atexit(f3m_00cf4640::Destroy_sMasterArchiveList);
 }
 
 // @f3 0x00cffcc0
@@ -3969,7 +3971,7 @@ void __cdecl FUN_00d98250();
 }
 
 // pdb: `dynamic initializer for 'iIntroSequencePriority'' | MoviePlayer.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cffcc0()
+void __cdecl Init_iIntroSequencePriority()
 {
     f3m_00cffcc0::DAT_0108ebd8.FUN_0043b7f0(f3m_00cffcc0::DAT_00e20248, 3);
     atexit(f3m_00cffcc0::FUN_00d98250);
@@ -3990,7 +3992,7 @@ void __cdecl FUN_00d974f0();
 }
 
 // pdb: `dynamic initializer for 'iNumBitsForFullySeen'' | SeenData.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf59b0()
+void __cdecl Init_iNumBitsForFullySeen()
 {
     f3m_00cf59b0::DAT_0107a78c.FUN_0043b7f0(f3m_00cf59b0::DAT_00e12570, 248);
     atexit(f3m_00cf59b0::FUN_00d974f0);
@@ -4000,19 +4002,19 @@ void __cdecl FUN_00cf59b0()
 extern char DAT_01078d78;
 namespace f3m_00cf1370 {
 namespace f3m_00cf1370 {
-void __cdecl FUN_006bca20();
+void __cdecl ValueModifierEffect_Instantiate();
 char __cdecl FUN_00401db0(int id, void (__cdecl* fn)());
 }
 
 void __cdecl FUN_00cf1370()
 {
     using namespace f3m_00cf1370;
-    DAT_01078d78 = FUN_00401db0(0, FUN_006bca20);
+    DAT_01078d78 = FUN_00401db0(0, ValueModifierEffect_Instantiate);
 }
 }   // namespace f3m_00cf1370
 
 // @f3 0x00ce1b60
-// Start-up code: registers the setting "iXPRewardKillNPCVeryEasy".
+// name: invented. Start-up code: registers the setting "iXPRewardKillNPCVeryEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce1b60 {
@@ -4023,31 +4025,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f665d0;
-void __cdecl FUN_00d94e80();
+void __cdecl DestroySetting_iXPRewardKillNPCVeryEasy();
 }
 
-void __cdecl FUN_00ce1b60()
+void __cdecl InitSetting_iXPRewardKillNPCVeryEasy()
 {
     f3m_00ce1b60::DAT_00f665d0.Setting::Setting();
-    atexit(f3m_00ce1b60::FUN_00d94e80);
+    atexit(f3m_00ce1b60::DestroySetting_iXPRewardKillNPCVeryEasy);
 }
 
 // @f3 0x00cf6090
@@ -4061,18 +4063,18 @@ struct InitTarget
     void FUN_0043b7f0(const void* a1, int a2);
 };
 extern InitTarget DAT_0107acec;
-void __cdecl FUN_00d97650();
+void __cdecl Destroy_iDetectionHighNumPicks();
 }
 
 // pdb: `dynamic initializer for 'iDetectionHighNumPicks'' | Actor.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf6090()
+void __cdecl Init_iDetectionHighNumPicks()
 {
     f3m_00cf6090::DAT_0107acec.FUN_0043b7f0(f3m_00cf6090::DAT_00e134f0, 40);
-    atexit(f3m_00cf6090::FUN_00d97650);
+    atexit(f3m_00cf6090::Destroy_iDetectionHighNumPicks);
 }
 
 // @f3 0x00ce2640
-// Start-up code: registers the setting "iXPLevelSpeechChallengeVeryHard".
+// name: invented. Start-up code: registers the setting "iXPLevelSpeechChallengeVeryHard".
 #include <stdlib.h>
 
 namespace f3m_00ce2640 {
@@ -4083,31 +4085,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6672c;
-void __cdecl FUN_00d95050();
+void __cdecl DestroySetting_iXPLevelSpeechChallengeVeryHard();
 }
 
-void __cdecl FUN_00ce2640()
+void __cdecl InitSetting_iXPLevelSpeechChallengeVeryHard()
 {
     f3m_00ce2640::DAT_00f6672c.Setting::Setting();
-    atexit(f3m_00ce2640::FUN_00d95050);
+    atexit(f3m_00ce2640::DestroySetting_iXPLevelSpeechChallengeVeryHard);
 }
 
 // @f3 0x00cf4700
@@ -4122,18 +4124,18 @@ struct InitTarget
     void FUN_0043b7f0(const void* a1, const void* a2);
 };
 extern InitTarget DAT_0107a480;
-void __cdecl FUN_00d97020();
+void __cdecl Destroy_sTestFile6();
 }
 
 // pdb: `dynamic initializer for 'sTestFile6'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4700()
+void __cdecl Init_sTestFile6()
 {
     f3m_00cf4700::DAT_0107a480.FUN_0043b7f0(f3m_00cf4700::DAT_00e117dc, f3m_00cf4700::DAT_00db3438);
-    atexit(f3m_00cf4700::FUN_00d97020);
+    atexit(f3m_00cf4700::Destroy_sTestFile6);
 }
 
 // @f3 0x00ce1fe0
-// Start-up code: registers the setting "iXPRewardHackComputerAverage".
+// name: invented. Start-up code: registers the setting "iXPRewardHackComputerAverage".
 #include <stdlib.h>
 
 namespace f3m_00ce1fe0 {
@@ -4144,35 +4146,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66660;
-void __cdecl FUN_00d94f40();
+void __cdecl DestroySetting_iXPRewardHackComputerAverage();
 }
 
-void __cdecl FUN_00ce1fe0()
+void __cdecl InitSetting_iXPRewardHackComputerAverage()
 {
     f3m_00ce1fe0::DAT_00f66660.Setting::Setting();
-    atexit(f3m_00ce1fe0::FUN_00d94f40);
+    atexit(f3m_00ce1fe0::DestroySetting_iXPRewardHackComputerAverage);
 }
 
 // @f3 0x00ce1bc0
-// Start-up code: registers the setting "iXPRewardKillNPCEasy".
+// name: invented. Start-up code: registers the setting "iXPRewardKillNPCEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce1bc0 {
@@ -4183,31 +4185,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f665dc;
-void __cdecl FUN_00d94e90();
+void __cdecl DestroySetting_iXPRewardKillNPCEasy();
 }
 
-void __cdecl FUN_00ce1bc0()
+void __cdecl InitSetting_iXPRewardKillNPCEasy()
 {
     f3m_00ce1bc0::DAT_00f665dc.Setting::Setting();
-    atexit(f3m_00ce1bc0::FUN_00d94e90);
+    atexit(f3m_00ce1bc0::DestroySetting_iXPRewardKillNPCEasy);
 }
 
 // @f3 0x00cf4600
@@ -4226,14 +4228,14 @@ void __cdecl FUN_00d96fa0();
 }
 
 // pdb: `dynamic initializer for 'sEssentialFileCacheList'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4600()
+void __cdecl Init_sEssentialFileCacheList()
 {
     f3m_00cf4600::DAT_0107a4ec.FUN_0043b7f0(f3m_00cf4600::DAT_00e1151c, f3m_00cf4600::DAT_00e11540);
     atexit(f3m_00cf4600::FUN_00d96fa0);
 }
 
 // @f3 0x00ce2100
-// Start-up code: registers the setting "iXPLevelPickLockVeryEasy".
+// name: invented. Start-up code: registers the setting "iXPLevelPickLockVeryEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce2100 {
@@ -4244,31 +4246,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66684;
-void __cdecl FUN_00d94f70();
+void __cdecl DestroySetting_iXPLevelPickLockVeryEasy();
 }
 
-void __cdecl FUN_00ce2100()
+void __cdecl InitSetting_iXPLevelPickLockVeryEasy()
 {
     f3m_00ce2100::DAT_00f66684.Setting::Setting();
-    atexit(f3m_00ce2100::FUN_00d94f70);
+    atexit(f3m_00ce2100::DestroySetting_iXPLevelPickLockVeryEasy);
 }
 
 // @f3 0x00ce6c70
@@ -4286,7 +4288,7 @@ void __cdecl FUN_00d95910();
 }
 
 // pdb: `dynamic initializer for 'iSafeZoneY'' | InterfaceManager.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00ce6c70()
+void __cdecl Init_iSafeZoneY()
 {
     f3m_00ce6c70::DAT_01075c68.FUN_0043b7f0(f3m_00ce6c70::DAT_00e03e18, 15);
     atexit(f3m_00ce6c70::FUN_00d95910);
@@ -4296,14 +4298,14 @@ void __cdecl FUN_00ce6c70()
 #include <stdlib.h>
 
 namespace f3m_00cf0a60 {
-void __cdecl FUN_006bab90();
+void __cdecl SummonCreatureEffect_Instantiate();
 char __cdecl FUN_00401db0(int a1, const void* a2);
 extern char DAT_01078b94;
 }
 
 void __cdecl FUN_00cf0a60()
 {
-    f3m_00cf0a60::DAT_01078b94 = f3m_00cf0a60::FUN_00401db0(19, (const void*)f3m_00cf0a60::FUN_006bab90);
+    f3m_00cf0a60::DAT_01078b94 = f3m_00cf0a60::FUN_00401db0(19, (const void*)f3m_00cf0a60::SummonCreatureEffect_Instantiate);
 }
 
 // @f3 0x00cf5920
@@ -4329,7 +4331,7 @@ void __cdecl FUN_00cf5920()
 }
 
 // @f3 0x00ce1620
-// Start-up code: registers the setting "iXPLevelKillCreatureEasy".
+// name: invented. Start-up code: registers the setting "iXPLevelKillCreatureEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce1620 {
@@ -4340,31 +4342,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66528;
-void __cdecl FUN_00d94da0();
+void __cdecl DestroySetting_iXPLevelKillCreatureEasy();
 }
 
-void __cdecl FUN_00ce1620()
+void __cdecl InitSetting_iXPLevelKillCreatureEasy()
 {
     f3m_00ce1620::DAT_00f66528.Setting::Setting();
-    atexit(f3m_00ce1620::FUN_00d94da0);
+    atexit(f3m_00ce1620::DestroySetting_iXPLevelKillCreatureEasy);
 }
 
 // @f3 0x00cf5000
@@ -4378,36 +4380,36 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6dde8;
-void __cdecl FUN_00d97450();
+void __cdecl DestroySetting_sNoText();
 }
 
 // pdb: `dynamic initializer for 'pNoText'' | Main.obj | tesv_win, objrun, medium
-void __cdecl FUN_00cf5000()
+void __cdecl Init_pNoText()
 {
     f3m_00cf5000::DAT_00f6dde8.Setting::Setting();
-    atexit(f3m_00cf5000::FUN_00d97450);
+    atexit(f3m_00cf5000::DestroySetting_sNoText);
 }
 
 // @f3 0x00ce0c40
-// Start-up code: registers the setting "sActionPointsAttack".
+// name: invented. Start-up code: registers the setting "sActionPointsAttack".
 #include <stdlib.h>
 
 namespace f3m_00ce0c40 {
@@ -4418,35 +4420,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66364;
-void __cdecl FUN_00d94c80();
+void __cdecl DestroySetting_sActionPointsAttack();
 }
 
-void __cdecl FUN_00ce0c40()
+void __cdecl InitSetting_sActionPointsAttack()
 {
     f3m_00ce0c40::DAT_00f66364.Setting::Setting();
-    atexit(f3m_00ce0c40::FUN_00d94c80);
+    atexit(f3m_00ce0c40::DestroySetting_sActionPointsAttack);
 }
 
 // @f3 0x00ce19e0
-// Start-up code: registers the setting "iXPRewardKillOpponentEasy".
+// name: invented. Start-up code: registers the setting "iXPRewardKillOpponentEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce19e0 {
@@ -4457,35 +4459,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f665a0;
-void __cdecl FUN_00d94e40();
+void __cdecl DestroySetting_iXPRewardKillOpponentEasy();
 }
 
-void __cdecl FUN_00ce19e0()
+void __cdecl InitSetting_iXPRewardKillOpponentEasy()
 {
     f3m_00ce19e0::DAT_00f665a0.Setting::Setting();
-    atexit(f3m_00ce19e0::FUN_00d94e40);
+    atexit(f3m_00ce19e0::DestroySetting_iXPRewardKillOpponentEasy);
 }
 
 // @f3 0x00ce2880
-// Start-up code: registers the setting "iXPDeathRewardHealthThreshold".
+// name: invented. Start-up code: registers the setting "iXPDeathRewardHealthThreshold".
 #include <stdlib.h>
 
 namespace f3m_00ce2880 {
@@ -4496,31 +4498,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66774;
-void __cdecl FUN_00d950b0();
+void __cdecl DestroySetting_iXPDeathRewardHealthThreshold();
 }
 
-void __cdecl FUN_00ce2880()
+void __cdecl InitSetting_iXPDeathRewardHealthThreshold()
 {
     f3m_00ce2880::DAT_00f66774.Setting::Setting();
-    atexit(f3m_00ce2880::FUN_00d950b0);
+    atexit(f3m_00ce2880::DestroySetting_iXPDeathRewardHealthThreshold);
 }
 
 // @f3 0x00cedec0
@@ -4538,7 +4540,7 @@ void __cdecl FUN_00cedec0()
 }
 
 // @f3 0x00ce0d00
-// Start-up code: registers the setting "sActionPointsCrouch".
+// name: invented. Start-up code: registers the setting "sActionPointsCrouch".
 #include <stdlib.h>
 
 namespace f3m_00ce0d00 {
@@ -4549,35 +4551,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6637c;
-void __cdecl FUN_00d94ca0();
+void __cdecl DestroySetting_sActionPointsCrouch();
 }
 
-void __cdecl FUN_00ce0d00()
+void __cdecl InitSetting_sActionPointsCrouch()
 {
     f3m_00ce0d00::DAT_00f6637c.Setting::Setting();
-    atexit(f3m_00ce0d00::FUN_00d94ca0);
+    atexit(f3m_00ce0d00::DestroySetting_sActionPointsCrouch);
 }
 
 // @f3 0x00ce05e0
-// Start-up code: registers the setting "fActionPointsAttackTwoHandMelee".
+// name: invented. Start-up code: registers the setting "fActionPointsAttackTwoHandMelee".
 #include <stdlib.h>
 
 namespace f3m_00ce05e0 {
@@ -4588,31 +4590,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66298;
-void __cdecl FUN_00d94b70();
+void __cdecl DestroySetting_fActionPointsAttackTwoHandMelee();
 }
 
-void __cdecl FUN_00ce05e0()
+void __cdecl InitSetting_fActionPointsAttackTwoHandMelee()
 {
     f3m_00ce05e0::DAT_00f66298.Setting::Setting();
-    atexit(f3m_00ce05e0::FUN_00d94b70);
+    atexit(f3m_00ce05e0::DestroySetting_fActionPointsAttackTwoHandMelee);
 }
 
 // @f3 0x00ceb340
@@ -4631,14 +4633,14 @@ void __cdecl FUN_00d96550();
 }
 
 // pdb: `dynamic initializer for 'sInterfaceScanlinesTexture'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00ceb340()
+void __cdecl Init_sInterfaceScanlinesTexture()
 {
     f3m_00ceb340::DAT_01077704.FUN_0043b7f0(f3m_00ceb340::DAT_00e09524, f3m_00ceb340::DAT_00e09544);
     atexit(f3m_00ceb340::FUN_00d96550);
 }
 
 // @f3 0x00ce3300
-// Start-up code: registers the setting "iSkillApprenticeMin".
+// name: invented. Start-up code: registers the setting "iSkillApprenticeMin".
 #include <stdlib.h>
 
 namespace f3m_00ce3300 {
@@ -4649,35 +4651,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66bf8;
-void __cdecl FUN_00d95170();
+void __cdecl DestroySetting_iSkillApprenticeMin();
 }
 
-void __cdecl FUN_00ce3300()
+void __cdecl InitSetting_iSkillApprenticeMin()
 {
     f3m_00ce3300::DAT_00f66bf8.Setting::Setting();
-    atexit(f3m_00ce3300::FUN_00d95170);
+    atexit(f3m_00ce3300::DestroySetting_iSkillApprenticeMin);
 }
 
 // @f3 0x00ce2040
-// Start-up code: registers the setting "iXPRewardHackComputerHard".
+// name: invented. Start-up code: registers the setting "iXPRewardHackComputerHard".
 #include <stdlib.h>
 
 namespace f3m_00ce2040 {
@@ -4688,35 +4690,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6666c;
-void __cdecl FUN_00d94f50();
+void __cdecl DestroySetting_iXPRewardHackComputerHard();
 }
 
-void __cdecl FUN_00ce2040()
+void __cdecl InitSetting_iXPRewardHackComputerHard()
 {
     f3m_00ce2040::DAT_00f6666c.Setting::Setting();
-    atexit(f3m_00ce2040::FUN_00d94f50);
+    atexit(f3m_00ce2040::DestroySetting_iXPRewardHackComputerHard);
 }
 
 // @f3 0x00ce1860
-// Start-up code: registers the setting "iXPLevelKillNPCAverage".
+// name: invented. Start-up code: registers the setting "iXPLevelKillNPCAverage".
 #include <stdlib.h>
 
 namespace f3m_00ce1860 {
@@ -4727,35 +4729,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66570;
-void __cdecl FUN_00d94e00();
+void __cdecl DestroySetting_iXPLevelKillNPCAverage();
 }
 
-void __cdecl FUN_00ce1860()
+void __cdecl InitSetting_iXPLevelKillNPCAverage()
 {
     f3m_00ce1860::DAT_00f66570.Setting::Setting();
-    atexit(f3m_00ce1860::FUN_00d94e00);
+    atexit(f3m_00ce1860::DestroySetting_iXPLevelKillNPCAverage);
 }
 
 // @f3 0x00ce3420
-// Start-up code: registers the setting "iSkillMasterMin".
+// name: invented. Start-up code: registers the setting "iSkillMasterMin".
 #include <stdlib.h>
 
 namespace f3m_00ce3420 {
@@ -4766,49 +4768,49 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66c1c;
-void __cdecl FUN_00d951a0();
+void __cdecl DestroySetting_iSkillMasterMin();
 }
 
-void __cdecl FUN_00ce3420()
+void __cdecl InitSetting_iSkillMasterMin()
 {
     f3m_00ce3420::DAT_00f66c1c.Setting::Setting();
-    atexit(f3m_00ce3420::FUN_00d951a0);
+    atexit(f3m_00ce3420::DestroySetting_iSkillMasterMin);
 }
 
 // @f3 0x00cf0650
 #include <stdlib.h>
 
 namespace f3m_00cf0650 {
-void __cdecl FUN_006b97f0();
+void __cdecl ReanimateEffect_Instantiate();
 char __cdecl FUN_00401db0(int a1, const void* a2);
 extern char DAT_01078aac;
 }
 
 void __cdecl FUN_00cf0650()
 {
-    f3m_00cf0650::DAT_01078aac = f3m_00cf0650::FUN_00401db0(25, (const void*)f3m_00cf0650::FUN_006b97f0);
+    f3m_00cf0650::DAT_01078aac = f3m_00cf0650::FUN_00401db0(25, (const void*)f3m_00cf0650::ReanimateEffect_Instantiate);
 }
 
 // @f3 0x00ce1680
-// Start-up code: registers the setting "iXPLevelKillCreatureAverage".
+// name: invented. Start-up code: registers the setting "iXPLevelKillCreatureAverage".
 #include <stdlib.h>
 
 namespace f3m_00ce1680 {
@@ -4819,31 +4821,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66534;
-void __cdecl FUN_00d94db0();
+void __cdecl DestroySetting_iXPLevelKillCreatureAverage();
 }
 
-void __cdecl FUN_00ce1680()
+void __cdecl InitSetting_iXPLevelKillCreatureAverage()
 {
     f3m_00ce1680::DAT_00f66534.Setting::Setting();
-    atexit(f3m_00ce1680::FUN_00d94db0);
+    atexit(f3m_00ce1680::DestroySetting_iXPLevelKillCreatureAverage);
 }
 
 // @f3 0x00cf4780
@@ -4858,14 +4860,14 @@ struct InitTarget
     void FUN_0043b7f0(const void* a1, const void* a2);
 };
 extern InitTarget DAT_0107a3c8;
-void __cdecl FUN_00d97060();
+void __cdecl Destroy_sTestFile10();
 }
 
 // pdb: `dynamic initializer for 'sTestFile10'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4780()
+void __cdecl Init_sTestFile10()
 {
     f3m_00cf4780::DAT_0107a3c8.FUN_0043b7f0(f3m_00cf4780::DAT_00e1182c, f3m_00cf4780::DAT_00db3438);
-    atexit(f3m_00cf4780::FUN_00d97060);
+    atexit(f3m_00cf4780::Destroy_sTestFile10);
 }
 
 // @f3 0x00cf8dd0
@@ -4883,7 +4885,7 @@ void __cdecl FUN_00d97ab0();
 }
 
 // pdb: `dynamic initializer for 'iJoystickMoveFrontBack'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00cf8dd0()
+void __cdecl Init_iJoystickMoveFrontBack()
 {
     f3m_00cf8dd0::DAT_0107bca0.FUN_0043b7f0(f3m_00cf8dd0::DAT_00e18ba0, 2);
     atexit(f3m_00cf8dd0::FUN_00d97ab0);
@@ -4904,14 +4906,14 @@ void __cdecl FUN_00d959a0();
 }
 
 // pdb: `dynamic initializer for 'iConsoleHistorySize'' | MenuConsole.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00ce6eb0()
+void __cdecl Init_iConsoleHistorySize()
 {
     f3m_00ce6eb0::DAT_01075d1c.FUN_0043b7f0(f3m_00ce6eb0::DAT_00e04514, 50);
     atexit(f3m_00ce6eb0::FUN_00d959a0);
 }
 
 // @f3 0x00ce07c0
-// Start-up code: registers the setting "fActionPointsAttackGrenade".
+// name: invented. Start-up code: registers the setting "fActionPointsAttackGrenade".
 #include <stdlib.h>
 
 namespace f3m_00ce07c0 {
@@ -4922,31 +4924,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f662d4;
-void __cdecl FUN_00d94bc0();
+void __cdecl DestroySetting_fActionPointsAttackGrenade();
 }
 
-void __cdecl FUN_00ce07c0()
+void __cdecl InitSetting_fActionPointsAttackGrenade()
 {
     f3m_00ce07c0::DAT_00f662d4.Setting::Setting();
-    atexit(f3m_00ce07c0::FUN_00d94bc0);
+    atexit(f3m_00ce07c0::DestroySetting_fActionPointsAttackGrenade);
 }
 
 // @f3 0x00cf9410
@@ -4962,7 +4964,7 @@ void FUN_00cf9410()
 }
 
 // @f3 0x00ce2820
-// Start-up code: registers the setting "iXPRewardSpeechChallengeVeryHard".
+// name: invented. Start-up code: registers the setting "iXPRewardSpeechChallengeVeryHard".
 #include <stdlib.h>
 
 namespace f3m_00ce2820 {
@@ -4973,35 +4975,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66768;
-void __cdecl FUN_00d950a0();
+void __cdecl DestroySetting_iXPRewardSpeechChallengeVeryHard();
 }
 
-void __cdecl FUN_00ce2820()
+void __cdecl InitSetting_iXPRewardSpeechChallengeVeryHard()
 {
     f3m_00ce2820::DAT_00f66768.Setting::Setting();
-    atexit(f3m_00ce2820::FUN_00d950a0);
+    atexit(f3m_00ce2820::DestroySetting_iXPRewardSpeechChallengeVeryHard);
 }
 
 // @f3 0x00ce10c0
-// Start-up code: registers the setting "fActionPointsSustainedFireMult".
+// name: invented. Start-up code: registers the setting "fActionPointsSustainedFireMult".
 #include <stdlib.h>
 
 namespace f3m_00ce10c0 {
@@ -5012,31 +5014,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f663f4;
-void __cdecl FUN_00d94d40();
+void __cdecl DestroySetting_fActionPointsSustainedFireMult();
 }
 
-void __cdecl FUN_00ce10c0()
+void __cdecl InitSetting_fActionPointsSustainedFireMult()
 {
     f3m_00ce10c0::DAT_00f663f4.Setting::Setting();
-    atexit(f3m_00ce10c0::FUN_00d94d40);
+    atexit(f3m_00ce10c0::DestroySetting_fActionPointsSustainedFireMult);
 }
 
 // @f3 0x00ce8800
@@ -5054,14 +5056,14 @@ void __cdecl FUN_00d95bd0();
 }
 
 // pdb: `dynamic initializer for 'LoadingMenu::iMaxScreens_MainMenu'' | LoadingMenu.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00ce8800()
+void __cdecl Init_LoadingMenu_iMaxScreens_MainMenu()
 {
     f3m_00ce8800::DAT_01076a10.FUN_0043b7f0(f3m_00ce8800::DAT_00e064a0, 20);
     atexit(f3m_00ce8800::FUN_00d95bd0);
 }
 
 // @f3 0x00ce21c0
-// Start-up code: registers the setting "iXPLevelPickLockAverage".
+// name: invented. Start-up code: registers the setting "iXPLevelPickLockAverage".
 #include <stdlib.h>
 
 namespace f3m_00ce21c0 {
@@ -5072,35 +5074,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6669c;
-void __cdecl FUN_00d94f90();
+void __cdecl DestroySetting_iXPLevelPickLockAverage();
 }
 
-void __cdecl FUN_00ce21c0()
+void __cdecl InitSetting_iXPLevelPickLockAverage()
 {
     f3m_00ce21c0::DAT_00f6669c.Setting::Setting();
-    atexit(f3m_00ce21c0::FUN_00d94f90);
+    atexit(f3m_00ce21c0::DestroySetting_iXPLevelPickLockAverage);
 }
 
 // @f3 0x00ce3240
-// Start-up code: registers the setting "sSkillLevelExpert".
+// name: invented. Start-up code: registers the setting "sSkillLevelExpert".
 #include <stdlib.h>
 
 namespace f3m_00ce3240 {
@@ -5111,35 +5113,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66be0;
-void __cdecl FUN_00d95150();
+void __cdecl DestroySetting_sSkillLevelExpert();
 }
 
-void __cdecl FUN_00ce3240()
+void __cdecl InitSetting_sSkillLevelExpert()
 {
     f3m_00ce3240::DAT_00f66be0.Setting::Setting();
-    atexit(f3m_00ce3240::FUN_00d95150);
+    atexit(f3m_00ce3240::DestroySetting_sSkillLevelExpert);
 }
 
 // @f3 0x00ce22e0
-// Start-up code: registers the setting "iXPRewardPickLockVeryEasy".
+// name: invented. Start-up code: registers the setting "iXPRewardPickLockVeryEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce22e0 {
@@ -5150,31 +5152,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f666c0;
-void __cdecl FUN_00d94fc0();
+void __cdecl DestroySetting_iXPRewardPickLockVeryEasy();
 }
 
-void __cdecl FUN_00ce22e0()
+void __cdecl InitSetting_iXPRewardPickLockVeryEasy()
 {
     f3m_00ce22e0::DAT_00f666c0.Setting::Setting();
-    atexit(f3m_00ce22e0::FUN_00d94fc0);
+    atexit(f3m_00ce22e0::DestroySetting_iXPRewardPickLockVeryEasy);
 }
 
 // @f3 0x00ce87c0
@@ -5193,14 +5195,14 @@ void __cdecl FUN_00d95bb0();
 }
 
 // pdb: `dynamic initializer for 'LoadingMenu::sInitialSound'' | LoadingMenu.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00ce87c0()
+void __cdecl Init_LoadingMenu_sInitialSound()
 {
     f3m_00ce87c0::DAT_01076a60.FUN_0043b7f0(f3m_00ce87c0::DAT_00e06440, f3m_00ce87c0::DAT_00e06458);
     atexit(f3m_00ce87c0::FUN_00d95bb0);
 }
 
 // @f3 0x00cf4f20
-// Start-up code: registers the setting "fHavokTauRatio".
+// name: invented. Start-up code: registers the setting "fHavokTauRatio".
 #include <stdlib.h>
 
 namespace f3m_00cf4f20 {
@@ -5211,35 +5213,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6ddc4;
-void __cdecl FUN_00d97430();
+void __cdecl DestroySetting_fHavokTauRatio();
 }
 
-void __cdecl FUN_00cf4f20()
+void __cdecl InitSetting_fHavokTauRatio()
 {
     f3m_00cf4f20::DAT_00f6ddc4.Setting::Setting();
-    atexit(f3m_00cf4f20::FUN_00d97430);
+    atexit(f3m_00cf4f20::DestroySetting_fHavokTauRatio);
 }
 
 // @f3 0x00ce1f20
-// Start-up code: registers the setting "iXPRewardHackComputerVeryEasy".
+// name: invented. Start-up code: registers the setting "iXPRewardHackComputerVeryEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce1f20 {
@@ -5250,31 +5252,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66648;
-void __cdecl FUN_00d94f20();
+void __cdecl DestroySetting_iXPRewardHackComputerVeryEasy();
 }
 
-void __cdecl FUN_00ce1f20()
+void __cdecl InitSetting_iXPRewardHackComputerVeryEasy()
 {
     f3m_00ce1f20::DAT_00f66648.Setting::Setting();
-    atexit(f3m_00ce1f20::FUN_00d94f20);
+    atexit(f3m_00ce1f20::DestroySetting_iXPRewardHackComputerVeryEasy);
 }
 
 // @f3 0x00ce0230
@@ -5288,36 +5290,36 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f660e8;
-void __cdecl FUN_00d94b20();
+void __cdecl DestroySetting_iHighDamp();
 }
 
 // pdb: `dynamic initializer for 'iHighDamp'' | BSTreeNode.obj | fnv360_0822_debug, objrun, medium
-void __cdecl FUN_00ce0230()
+void __cdecl Init_iHighDamp()
 {
     f3m_00ce0230::DAT_00f660e8.Setting::Setting();
-    atexit(f3m_00ce0230::FUN_00d94b20);
+    atexit(f3m_00ce0230::DestroySetting_iHighDamp);
 }
 
 // @f3 0x00ce0ee0
-// Start-up code: registers the setting "fActionPointsFOVMult".
+// name: invented. Start-up code: registers the setting "fActionPointsFOVMult".
 #include <stdlib.h>
 
 namespace f3m_00ce0ee0 {
@@ -5328,31 +5330,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f663b8;
-void __cdecl FUN_00d94cf0();
+void __cdecl DestroySetting_fActionPointsFOVMult();
 }
 
-void __cdecl FUN_00ce0ee0()
+void __cdecl InitSetting_fActionPointsFOVMult()
 {
     f3m_00ce0ee0::DAT_00f663b8.Setting::Setting();
-    atexit(f3m_00ce0ee0::FUN_00d94cf0);
+    atexit(f3m_00ce0ee0::DestroySetting_fActionPointsFOVMult);
 }
 
 // @f3 0x00cf4cc0
@@ -5367,18 +5369,18 @@ struct InitTarget
     void FUN_0043b7f0(const void* a1, const void* a2);
 };
 extern InitTarget DAT_0107a278;
-void __cdecl FUN_00d97290();
+void __cdecl Destroy_sCopyProtectionTitle();
 }
 
 // pdb: `dynamic initializer for 'sCopyProtectionTitle'' | Main.obj | tesv_win, ustr, medium
-void __cdecl FUN_00cf4cc0()
+void __cdecl Init_sCopyProtectionTitle()
 {
     f3m_00cf4cc0::DAT_0107a278.FUN_0043b7f0(f3m_00cf4cc0::DAT_00e11c38, f3m_00cf4cc0::DAT_00e11c64);
-    atexit(f3m_00cf4cc0::FUN_00d97290);
+    atexit(f3m_00cf4cc0::Destroy_sCopyProtectionTitle);
 }
 
 // @f3 0x00ce25e0
-// Start-up code: registers the setting "iXPLevelSpeechChallengeHard".
+// name: invented. Start-up code: registers the setting "iXPLevelSpeechChallengeHard".
 #include <stdlib.h>
 
 namespace f3m_00ce25e0 {
@@ -5389,31 +5391,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66720;
-void __cdecl FUN_00d95040();
+void __cdecl DestroySetting_iXPLevelSpeechChallengeHard();
 }
 
-void __cdecl FUN_00ce25e0()
+void __cdecl InitSetting_iXPLevelSpeechChallengeHard()
 {
     f3m_00ce25e0::DAT_00f66720.Setting::Setting();
-    atexit(f3m_00ce25e0::FUN_00d95040);
+    atexit(f3m_00ce25e0::DestroySetting_iXPLevelSpeechChallengeHard);
 }
 
 // @f3 0x00cedb20
@@ -5441,32 +5443,32 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6de24;
-void __cdecl FUN_00d974a0();
+void __cdecl DestroySetting_sOKText();
 }
 
 // pdb: `dynamic initializer for 'pOKText'' | Main.obj | tesv_win, objrun, medium
-void __cdecl FUN_00cf51e0()
+void __cdecl Init_pOKText()
 {
     f3m_00cf51e0::DAT_00f6de24.Setting::Setting();
-    atexit(f3m_00cf51e0::FUN_00d974a0);
+    atexit(f3m_00cf51e0::DestroySetting_sOKText);
 }
 
 // @f3 0x00ceb320
@@ -5484,7 +5486,7 @@ void __cdecl FUN_00d96540();
 }
 
 // pdb: `dynamic initializer for 'iDefaultDistortMaxInterval'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00ceb320()
+void __cdecl Init_iDefaultDistortMaxInterval()
 {
     f3m_00ceb320::DAT_01077818.FUN_0043b7f0(f3m_00ceb320::DAT_00e09504, 0x1194);
     atexit(f3m_00ceb320::FUN_00d96540);
@@ -5505,14 +5507,14 @@ void __cdecl FUN_00d96900();
 }
 
 // pdb: `dynamic initializer for 'iRadioStationTimeout'' | FalloutRadio.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00cf1c40()
+void __cdecl Init_iRadioStationTimeout()
 {
     f3m_00cf1c40::DAT_0107938c.FUN_0043b7f0(f3m_00cf1c40::DAT_00e0ca18, 0x3e8);
     atexit(f3m_00cf1c40::FUN_00d96900);
 }
 
 // @f3 0x00ce3120
-// Start-up code: registers the setting "sSkillLevelNovice".
+// name: invented. Start-up code: registers the setting "sSkillLevelNovice".
 #include <stdlib.h>
 
 namespace f3m_00ce3120 {
@@ -5523,31 +5525,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66bbc;
-void __cdecl FUN_00d95120();
+void __cdecl DestroySetting_sSkillLevelNovice();
 }
 
-void __cdecl FUN_00ce3120()
+void __cdecl InitSetting_sSkillLevelNovice()
 {
     f3m_00ce3120::DAT_00f66bbc.Setting::Setting();
-    atexit(f3m_00ce3120::FUN_00d95120);
+    atexit(f3m_00ce3120::DestroySetting_sSkillLevelNovice);
 }
 
 // @f3 0x00cffca0
@@ -5565,7 +5567,7 @@ void __cdecl FUN_00d98240();
 }
 
 // pdb: `dynamic initializer for 'iPreloadSizeLimit'' | MoviePlayer.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cffca0()
+void __cdecl Init_iPreloadSizeLimit()
 {
     f3m_00cffca0::DAT_0108ebcc.FUN_0043b7f0(f3m_00cffca0::DAT_00e2022c, 0x1900000);
     atexit(f3m_00cffca0::FUN_00d98240);
@@ -5586,7 +5588,7 @@ void __cdecl FUN_00d97ae0();
 }
 
 // pdb: `dynamic initializer for 'iJoystickLookLeftRight'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00cf8e30()
+void __cdecl Init_iJoystickLookLeftRight()
 {
     f3m_00cf8e30::DAT_0107bad0.FUN_0043b7f0(f3m_00cf8e30::DAT_00e18c00, 3);
     atexit(f3m_00cf8e30::FUN_00d97ae0);
@@ -5607,7 +5609,7 @@ void __cdecl FUN_00cf1540()
 }
 
 // @f3 0x00ce1120
-// Start-up code: registers the setting "fActionPointsVATSMeleeMult".
+// name: invented. Start-up code: registers the setting "fActionPointsVATSMeleeMult".
 #include <stdlib.h>
 
 namespace f3m_00ce1120 {
@@ -5618,35 +5620,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66400;
-void __cdecl FUN_00d94d50();
+void __cdecl DestroySetting_fActionPointsVATSMeleeMult();
 }
 
-void __cdecl FUN_00ce1120()
+void __cdecl InitSetting_fActionPointsVATSMeleeMult()
 {
     f3m_00ce1120::DAT_00f66400.Setting::Setting();
-    atexit(f3m_00ce1120::FUN_00d94d50);
+    atexit(f3m_00ce1120::DestroySetting_fActionPointsVATSMeleeMult);
 }
 
 // @f3 0x00ce1800
-// Start-up code: registers the setting "iXPLevelKillNPCEasy".
+// name: invented. Start-up code: registers the setting "iXPLevelKillNPCEasy".
 #include <stdlib.h>
 
 namespace f3m_00ce1800 {
@@ -5657,35 +5659,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66564;
-void __cdecl FUN_00d94df0();
+void __cdecl DestroySetting_iXPLevelKillNPCEasy();
 }
 
-void __cdecl FUN_00ce1800()
+void __cdecl InitSetting_iXPLevelKillNPCEasy()
 {
     f3m_00ce1800::DAT_00f66564.Setting::Setting();
-    atexit(f3m_00ce1800::FUN_00d94df0);
+    atexit(f3m_00ce1800::DestroySetting_iXPLevelKillNPCEasy);
 }
 
 // @f3 0x00ce18c0
-// Start-up code: registers the setting "iXPLevelKillNPCHard".
+// name: invented. Start-up code: registers the setting "iXPLevelKillNPCHard".
 #include <stdlib.h>
 
 namespace f3m_00ce18c0 {
@@ -5696,31 +5698,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6657c;
-void __cdecl FUN_00d94e10();
+void __cdecl DestroySetting_iXPLevelKillNPCHard();
 }
 
-void __cdecl FUN_00ce18c0()
+void __cdecl InitSetting_iXPLevelKillNPCHard()
 {
     f3m_00ce18c0::DAT_00f6657c.Setting::Setting();
-    atexit(f3m_00ce18c0::FUN_00d94e10);
+    atexit(f3m_00ce18c0::DestroySetting_iXPLevelKillNPCHard);
 }
 
 // @f3 0x00cf50c0
@@ -5734,32 +5736,32 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f6de00;
-void __cdecl FUN_00d97470();
+void __cdecl DestroySetting_sAbortText();
 }
 
 // pdb: `dynamic initializer for 'pAbortText'' | Main.obj | tesv_win, objrun, medium
-void __cdecl FUN_00cf50c0()
+void __cdecl Init_pAbortText()
 {
     f3m_00cf50c0::DAT_00f6de00.Setting::Setting();
-    atexit(f3m_00cf50c0::FUN_00d97470);
+    atexit(f3m_00cf50c0::DestroySetting_sAbortText);
 }
 
 // @f3 0x00cf3ee0
@@ -5778,14 +5780,14 @@ void __cdecl FUN_00d96b90();
 }
 
 // pdb: `dynamic initializer for 'BGSMoviePlayer::sIntroSequence'' | BGSMoviePlayer.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf3ee0()
+void __cdecl Init_BGSMoviePlayer_sIntroSequence()
 {
     f3m_00cf3ee0::DAT_01079ef4.FUN_0043b7f0(f3m_00cf3ee0::DAT_00e10db8, f3m_00cf3ee0::DAT_00db3438);
     atexit(f3m_00cf3ee0::FUN_00d96b90);
 }
 
 // @f3 0x00ce3360
-// Start-up code: registers the setting "iSkillJourneymanMin".
+// name: invented. Start-up code: registers the setting "iSkillJourneymanMin".
 #include <stdlib.h>
 
 namespace f3m_00ce3360 {
@@ -5796,31 +5798,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66c04;
-void __cdecl FUN_00d95180();
+void __cdecl DestroySetting_iSkillJourneymanMin();
 }
 
-void __cdecl FUN_00ce3360()
+void __cdecl InitSetting_iSkillJourneymanMin()
 {
     f3m_00ce3360::DAT_00f66c04.Setting::Setting();
-    atexit(f3m_00ce3360::FUN_00d95180);
+    atexit(f3m_00ce3360::DestroySetting_iSkillJourneymanMin);
 }
 
 // @f3 0x00cf1a10
@@ -5838,14 +5840,14 @@ void __cdecl FUN_00d96870();
 }
 
 // pdb: `dynamic initializer for 'FalloutAudio::iMusicTransitionInMS'' | FalloutAudio.obj | fnv360_0822_debug, ustr, medium
-void __cdecl FUN_00cf1a10()
+void __cdecl Init_FalloutAudio_iMusicTransitionInMS()
 {
     f3m_00cf1a10::DAT_0107912c.FUN_0043b7f0(f3m_00cf1a10::DAT_00e0c828, 0x3e8);
     atexit(f3m_00cf1a10::FUN_00d96870);
 }
 
 // @f3 0x00ce4630
-// Start-up code: registers the setting "fPathingLargeActorRadius".
+// name: invented. Start-up code: registers the setting "fPathingLargeActorRadius".
 #include <stdlib.h>
 
 namespace f3m_00ce4630 {
@@ -5856,31 +5858,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f67adc;
-void __cdecl FUN_00d952a0();
+void __cdecl DestroySetting_fPathingLargeActorRadius();
 }
 
-void __cdecl FUN_00ce4630()
+void __cdecl InitSetting_fPathingLargeActorRadius()
 {
     f3m_00ce4630::DAT_00f67adc.Setting::Setting();
-    atexit(f3m_00ce4630::FUN_00d952a0);
+    atexit(f3m_00ce4630::DestroySetting_fPathingLargeActorRadius);
 }
 
 // @f3 0x00cf4960
@@ -5894,18 +5896,18 @@ struct InitTarget
     void FUN_0043b7f0(const void* a1, int a2);
 };
 extern InitTarget DAT_0107a474;
-void __cdecl FUN_00d97150();
+void __cdecl Destroy_iCameraPathFPS();
 }
 
 // pdb: `dynamic initializer for 'iCameraPathFPS'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4960()
+void __cdecl Init_iCameraPathFPS()
 {
     f3m_00cf4960::DAT_0107a474.FUN_0043b7f0(f3m_00cf4960::DAT_00e119d8, 60);
-    atexit(f3m_00cf4960::FUN_00d97150);
+    atexit(f3m_00cf4960::Destroy_iCameraPathFPS);
 }
 
 // @f3 0x00ce0a60
-// Start-up code: registers the setting "fActionPointsHeal".
+// name: invented. Start-up code: registers the setting "fActionPointsHeal".
 #include <stdlib.h>
 
 namespace f3m_00ce0a60 {
@@ -5916,35 +5918,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66328;
-void __cdecl FUN_00d94c30();
+void __cdecl DestroySetting_fActionPointsHeal();
 }
 
-void __cdecl FUN_00ce0a60()
+void __cdecl InitSetting_fActionPointsHeal()
 {
     f3m_00ce0a60::DAT_00f66328.Setting::Setting();
-    atexit(f3m_00ce0a60::FUN_00d94c30);
+    atexit(f3m_00ce0a60::DestroySetting_fActionPointsHeal);
 }
 
 // @f3 0x00ce0640
-// Start-up code: registers the setting "fActionPointsAttackPistol".
+// name: invented. Start-up code: registers the setting "fActionPointsAttackPistol".
 #include <stdlib.h>
 
 namespace f3m_00ce0640 {
@@ -5955,35 +5957,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f662a4;
-void __cdecl FUN_00d94b80();
+void __cdecl DestroySetting_fActionPointsAttackPistol();
 }
 
-void __cdecl FUN_00ce0640()
+void __cdecl InitSetting_fActionPointsAttackPistol()
 {
     f3m_00ce0640::DAT_00f662a4.Setting::Setting();
-    atexit(f3m_00ce0640::FUN_00d94b80);
+    atexit(f3m_00ce0640::DestroySetting_fActionPointsAttackPistol);
 }
 
 // @f3 0x00ce1920
-// Start-up code: registers the setting "iXPLevelKillNPCVeryHard".
+// name: invented. Start-up code: registers the setting "iXPLevelKillNPCVeryHard".
 #include <stdlib.h>
 
 namespace f3m_00ce1920 {
@@ -5994,34 +5996,35 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66588;
-void __cdecl FUN_00d94e20();
+void __cdecl DestroySetting_iXPLevelKillNPCVeryHard();
 }
 
-void __cdecl FUN_00ce1920()
+void __cdecl InitSetting_iXPLevelKillNPCVeryHard()
 {
     f3m_00ce1920::DAT_00f66588.Setting::Setting();
-    atexit(f3m_00ce1920::FUN_00d94e20);
+    atexit(f3m_00ce1920::DestroySetting_iXPLevelKillNPCVeryHard);
 }
 
 // @f3 0x00cf2350
+// name: medium confidence, the symbol link and a separate reading agree
 struct Obj_cf2350
 {
     int unk00;
@@ -6032,7 +6035,7 @@ extern const char DAT_00e0d35c[];
 void __cdecl FUN_00d96ad0();
 
 // pdb: `dynamic initializer for 'ImpactMixer::iMaxImpactSoundCount'' | ImpactMixer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `anonymous namespace'::`dynamic initializer for 'NPCFootPool'')
-void __cdecl FUN_00cf2350()
+void __cdecl Init_ImpactMixer_iMaxImpactSoundCount()
 {
     DAT_010796a8.FUN_0043b7f0(DAT_00e0d35c, 0x20);
     atexit(FUN_00d96ad0);
@@ -6050,18 +6053,18 @@ struct InitTarget
     void FUN_0043b7f0(const void* a1, const void* a2);
 };
 extern InitTarget DAT_0107a4a4;
-void __cdecl FUN_00d97140();
+void __cdecl Destroy_sCameraPathNif();
 }
 
 // pdb: `dynamic initializer for 'sCameraPathNif'' | Main.obj | fnv360_0822_debug, ustr, high
-void __cdecl FUN_00cf4940()
+void __cdecl Init_sCameraPathNif()
 {
     f3m_00cf4940::DAT_0107a4a4.FUN_0043b7f0(f3m_00cf4940::DAT_00e119b4, f3m_00cf4940::DAT_00e119c4);
-    atexit(f3m_00cf4940::FUN_00d97140);
+    atexit(f3m_00cf4940::Destroy_sCameraPathNif);
 }
 
 // @f3 0x00ce20a0
-// Start-up code: registers the setting "iXPRewardHackComputerVeryHard".
+// name: invented. Start-up code: registers the setting "iXPRewardHackComputerVeryHard".
 #include <stdlib.h>
 
 namespace f3m_00ce20a0 {
@@ -6072,31 +6075,31 @@ struct SettingManager
     virtual void Register(Setting* setting);
 };
 extern SettingManager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 
 struct SettingBase
 {
-    void FUN_00401e90();
-    __forceinline ~SettingBase() { FUN_00401e90(); }
+    void Setting_Destructor();
+    __forceinline ~SettingBase() { Setting_Destructor(); }
 };
 
 struct Setting : SettingBase
 {
     __forceinline Setting()
     {
-        FUN_00403080();
+        GameSettingCollection_Constructor();
         DAT_010701a8->Register(this);
     }
 };
 
 extern Setting DAT_00f66678;
-void __cdecl FUN_00d94f60();
+void __cdecl DestroySetting_iXPRewardHackComputerVeryHard();
 }
 
-void __cdecl FUN_00ce20a0()
+void __cdecl InitSetting_iXPRewardHackComputerVeryHard()
 {
     f3m_00ce20a0::DAT_00f66678.Setting::Setting();
-    atexit(f3m_00ce20a0::FUN_00d94f60);
+    atexit(f3m_00ce20a0::DestroySetting_iXPRewardHackComputerVeryHard);
 }
 
 // @f3 0x00cf8ba0
@@ -6114,7 +6117,7 @@ void __cdecl FUN_00d979e0();
 }
 
 // pdb: `dynamic initializer for 'iDifficultySetting_G'' | PlayerCharacter.obj | tesv_win, ustr, medium
-void __cdecl FUN_00cf8ba0()
+void __cdecl Init_iDifficultySetting_G()
 {
     f3m_00cf8ba0::DAT_0107bbc4.FUN_006f00a0(f3m_00cf8ba0::DAT_00e18a08, 2);
     atexit(f3m_00cf8ba0::FUN_00d979e0);
@@ -6140,15 +6143,16 @@ void __cdecl FUN_00ceeb70()
 extern char DAT_01078a48;
 namespace f3m_00cf0480 {
 int FUN_00401db0(int size, void (*init)());
-void FUN_006b9120();
+void ParalysisEffect_Instantiate();
 
 void FUN_00cf0480()
 {
-    DAT_01078a48 = (char)FUN_00401db0(0x18, FUN_006b9120);
+    DAT_01078a48 = (char)FUN_00401db0(0x18, ParalysisEffect_Instantiate);
 }
 }   // namespace f3m_00cf0480
 
 // @f3 0x00cf1f40
+// name: medium confidence, the symbol link and a separate reading agree
 #include <stdlib.h>
 
 namespace f3m_00cf1f40 {
@@ -6163,62 +6167,62 @@ extern char DAT_00e0d0ec[];
 void __cdecl FUN_00d96970();
 }
 // pdb: `dynamic initializer for 'ImpactMixer::iCollisionSoundTimeDelta'' | ImpactMixer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'iCollisionSoundTimeDelta'')
-void __cdecl FUN_00cf1f40()
+void __cdecl Init_ImpactMixer_iCollisionSoundTimeDelta()
 {
     f3m_00cf1f40::DAT_01079608.FUN_0043b7f0(f3m_00cf1f40::DAT_00e0d0ec, 0x14d);
     atexit(f3m_00cf1f40::FUN_00d96970);
 }
 
 // @f3 0x00ce27c0
-// Start-up code: registers the setting "iXPRewardSpeechChallengeHard".
+// name: invented. Start-up code: registers the setting "iXPRewardSpeechChallengeHard".
 #include <stdlib.h>
 
 namespace f3m_00ce27c0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f6675c;
-void __cdecl FUN_00d95090();
+void __cdecl DestroySetting_iXPRewardSpeechChallengeHard();
 
-void __cdecl FUN_00ce27c0()
+void __cdecl InitSetting_iXPRewardSpeechChallengeHard()
 {
     DAT_00f6675c.Setting::Setting();
-    atexit(FUN_00d95090);
+    atexit(DestroySetting_iXPRewardSpeechChallengeHard);
 }
 }
 
 // @f3 0x00ce2580
-// Start-up code: registers the setting "iXPLevelSpeechChallengeAverage".
+// name: invented. Start-up code: registers the setting "iXPLevelSpeechChallengeAverage".
 #include <stdlib.h>
 namespace f3m_00ce2580 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
 extern Manager* DAT_010701a8;
-void FUN_00403080();
+void GameSettingCollection_Constructor();
 struct Cleanup {
     void FUN_00403170();
     __forceinline ~Cleanup() { FUN_00403170(); }
 };
 struct Setting : Cleanup {
-    __forceinline Setting() { FUN_00403080(); DAT_010701a8->Register(this); }
+    __forceinline Setting() { GameSettingCollection_Constructor(); DAT_010701a8->Register(this); }
 };
 extern Setting DAT_00f66714;
-void __cdecl FUN_00d95030();
+void __cdecl DestroySetting_iXPLevelSpeechChallengeAverage();
 }
 
-void __cdecl FUN_00ce2580()
+void __cdecl InitSetting_iXPLevelSpeechChallengeAverage()
 {
     using namespace f3m_00ce2580;
     DAT_00f66714.Setting::Setting();
-    atexit(FUN_00d95030);
+    atexit(DestroySetting_iXPLevelSpeechChallengeAverage);
 }
 
 // @f3 0x00ced8f0
@@ -6465,12 +6469,12 @@ void FUN_00ce5620()
 // @f3 0x00cf4520
 namespace f3m_00cf4520 {
 namespace register_cf4520 {
-void __cdecl FUN_00d96dc0();
+void __cdecl Destroy_Main_spSkyRoot();
 int __cdecl FUN_00c00d1f(void (__cdecl* cleanup)());
 }
 void FUN_00cf4520()
 {
-    register_cf4520::FUN_00c00d1f(register_cf4520::FUN_00d96dc0);
+    register_cf4520::FUN_00c00d1f(register_cf4520::Destroy_Main_spSkyRoot);
 }
 }   // namespace f3m_00cf4520
 
@@ -6611,10 +6615,10 @@ void __cdecl FUN_00ceed30() { DAT_0107851c.FUN_008a8440(); }
 #include <stdlib.h>
 namespace f3m_00ce8100 {
 
-void __cdecl FUN_00d95aa0();
+void __cdecl Destroy_HUDMainMenu_spScopeModel();
 
 void __cdecl FUN_00ce8100() {
-    atexit(FUN_00d95aa0);
+    atexit(Destroy_HUDMainMenu_spScopeModel);
 }
 }   // namespace f3m_00ce8100
 
@@ -6622,22 +6626,22 @@ void __cdecl FUN_00ce8100() {
 #include <stdlib.h>
 namespace f3m_00ce9270 {
 
-void __cdecl FUN_00d95d30();
+void __cdecl Destroy_RaceSexMenu_strNextCaps();
 
 void __cdecl FUN_00ce9270() {
-    atexit(FUN_00d95d30);
+    atexit(Destroy_RaceSexMenu_strNextCaps);
 }
 }   // namespace f3m_00ce9270
 
 // @f3 0x00ce5f20
 namespace f3m_00ce5f20 {
 namespace register_ce5f20 {
-void __cdecl FUN_00d955b0();
+void __cdecl Destroy_BGSTerrainManager_spLODObjectRoot();
 int __cdecl FUN_00c00d1f(void (__cdecl* cleanup)());
 }
 void FUN_00ce5f20()
 {
-    register_ce5f20::FUN_00c00d1f(register_ce5f20::FUN_00d955b0);
+    register_ce5f20::FUN_00c00d1f(register_ce5f20::Destroy_BGSTerrainManager_spLODObjectRoot);
 }
 }   // namespace f3m_00ce5f20
 
@@ -6795,10 +6799,10 @@ void __cdecl FUN_00cf7da0() {
 #include <stdlib.h>
 namespace f3m_00cf1d60 {
 
-void __cdecl FUN_00d968e0();
+void __cdecl Destroy_FalloutRadio_DiscoveredStationList();
 
 void __cdecl FUN_00cf1d60() {
-    atexit(FUN_00d968e0);
+    atexit(Destroy_FalloutRadio_DiscoveredStationList);
 }
 }   // namespace f3m_00cf1d60
 
@@ -7010,12 +7014,12 @@ void __cdecl FUN_00cf1d20() { FUN_00c00d1f(FUN_00d96890); }
 // @f3 0x00cf4590
 namespace f3m_00cf4590 {
 namespace register_cf4590 {
-void __cdecl FUN_00d96f10();
+void __cdecl Destroy_Main_spMenuBGGeometry();
 int __cdecl FUN_00c00d1f(void (__cdecl* cleanup)());
 }
 void FUN_00cf4590()
 {
-    register_cf4590::FUN_00c00d1f(register_cf4590::FUN_00d96f10);
+    register_cf4590::FUN_00c00d1f(register_cf4590::Destroy_Main_spMenuBGGeometry);
 }
 }   // namespace f3m_00cf4590
 
@@ -7324,9 +7328,9 @@ void __cdecl FUN_00cf7690() {
 // @f3 0x00cffde0
 #include <stdlib.h>
 namespace f3m_00cffde0 {
-void FUN_00d98280();
+void Destroy_NiAlphaProperty_ms_spDefault();
 // pdb: `dynamic initializer for 'NiAlphaProperty::ms_spDefault'' | NiAlphaProperty.obj | tesv_win, objrun_open, low
-void FUN_00cffde0() { atexit(FUN_00d98280); }
+void FUN_00cffde0() { atexit(Destroy_NiAlphaProperty_ms_spDefault); }
 }   // namespace f3m_00cffde0
 
 // @f3 0x00cfdb30
@@ -7350,10 +7354,10 @@ void __cdecl FUN_00cfa410() { DAT_0108c800.FUN_008a8440(); }
 #include <stdlib.h>
 namespace f3m_00ce6d50 {
 
-void __cdecl FUN_00d957d0();
+void __cdecl Destroy_InterfaceManager_xTileUpdateList();
 
 void __cdecl FUN_00ce6d50() {
-    atexit(FUN_00d957d0);
+    atexit(Destroy_InterfaceManager_xTileUpdateList);
 }
 }   // namespace f3m_00ce6d50
 
@@ -8849,29 +8853,29 @@ void FUN_00cffc70()
 // @f3 0x00cffd70
 struct Obj0108ed84
 {
-    void FUN_00854b50();
+    void NiMainSDM_Constructor();
 };
 
 extern Obj0108ed84 DAT_0108ed84;
 
 // pdb: `dynamic initializer for 'NiMainSDMObject'' | NiObject.obj | fnv360_0822_retail, caller_sim, high
-void FUN_00cffd70()
+void Init_NiMainSDMObject()
 {
-    DAT_0108ed84.FUN_00854b50();
+    DAT_0108ed84.NiMainSDM_Constructor();
 }
 
 // @f3 0x00cffea0
 struct Obj0108ef00
 {
-    void FUN_008474b0();
+    void NiPixelFormat_Constructor();
 };
 
 extern Obj0108ef00 DAT_0108ef00;
 
 // pdb: `dynamic initializer for 'NiTexture::RendererData::ms_kReplacementFormat'' | NiTexture.obj | fnv360_0822_retail, caller_sim, high
-void FUN_00cffea0()
+void Init_NiTexture_RendererData_ms_kReplacementFormat()
 {
-    DAT_0108ef00.FUN_008474b0();
+    DAT_0108ef00.NiPixelFormat_Constructor();
 }
 
 // @f3 0x00cea370
@@ -8932,10 +8936,10 @@ void __cdecl FUN_00cf42d0() {
 #include <stdlib.h>
 namespace f3m_00cea680 {
 
-void __cdecl FUN_00d96210();
+void __cdecl Destroy_VATSMenu_Destructibles();
 
 void __cdecl FUN_00cea680() {
-    atexit(FUN_00d96210);
+    atexit(Destroy_VATSMenu_Destructibles);
 }
 }   // namespace f3m_00cea680
 
@@ -8943,10 +8947,10 @@ void __cdecl FUN_00cea680() {
 #include <stdlib.h>
 namespace f3m_00cf9430 {
 
-void __cdecl FUN_00d97970();
+void __cdecl Destroy_ConflictingObjects();
 
 void __cdecl FUN_00cf9430() {
-    atexit(FUN_00d97970);
+    atexit(Destroy_ConflictingObjects);
 }
 }   // namespace f3m_00cf9430
 
@@ -8954,10 +8958,10 @@ void __cdecl FUN_00cf9430() {
 #include <stdlib.h>
 namespace f3m_00cf4510 {
 
-void __cdecl FUN_00d96d90();
+void __cdecl Destroy_Main_sp3DMenuRoot();
 
 void __cdecl FUN_00cf4510() {
-    atexit(FUN_00d96d90);
+    atexit(Destroy_Main_sp3DMenuRoot);
 }
 }   // namespace f3m_00cf4510
 
@@ -8976,10 +8980,10 @@ void __cdecl FUN_00ce6d40() {
 #include <stdlib.h>
 namespace f3m_00cf4580 {
 
-void __cdecl FUN_00d96ee0();
+void __cdecl Destroy_Main_spVATSTex();
 
 void __cdecl FUN_00cf4580() {
-    atexit(FUN_00d96ee0);
+    atexit(Destroy_Main_spVATSTex);
 }
 }   // namespace f3m_00cf4580
 
@@ -8987,10 +8991,10 @@ void __cdecl FUN_00cf4580() {
 #include <stdlib.h>
 namespace f3m_00ce5c50 {
 
-void __cdecl FUN_00d954a0();
+void __cdecl Destroy_BGSDistantTreeBlock_spSharedAlpha();
 
 void __cdecl FUN_00ce5c50() {
-    atexit(FUN_00d954a0);
+    atexit(Destroy_BGSDistantTreeBlock_spSharedAlpha);
 }
 }   // namespace f3m_00ce5c50
 
@@ -8998,11 +9002,11 @@ void __cdecl FUN_00ce5c50() {
 #include <stdlib.h>
 namespace f3m_00ce8ab0 {
 
-void __cdecl FUN_00d95c40();
+void __cdecl Destroy_LockPickMenu_spLockModel();
 
 // pdb: `dynamic initializer for 'LockPickMenu::spLockModel'' | LockPickMenu.obj | fnv360_0822_retail, objopen_prop, low
 void __cdecl FUN_00ce8ab0() {
-    atexit(FUN_00d95c40);
+    atexit(Destroy_LockPickMenu_spLockModel);
 }
 }   // namespace f3m_00ce8ab0
 
@@ -9043,10 +9047,10 @@ void __cdecl FUN_00ce9e00() {
 #include <stdlib.h>
 namespace f3m_00cf4530 {
 
-void __cdecl FUN_00d96df0();
+void __cdecl Destroy_Main_spWeatherRoot();
 
 void __cdecl FUN_00cf4530() {
-    atexit(FUN_00d96df0);
+    atexit(Destroy_Main_spWeatherRoot);
 }
 }   // namespace f3m_00cf4530
 
@@ -9054,10 +9058,10 @@ void __cdecl FUN_00cf4530() {
 #include <stdlib.h>
 namespace f3m_00cf7db0 {
 
-void __cdecl FUN_00d97820();
+void __cdecl Destroy_DoorRefListCrime();
 
 void __cdecl FUN_00cf7db0() {
-    atexit(FUN_00d97820);
+    atexit(Destroy_DoorRefListCrime);
 }
 }   // namespace f3m_00cf7db0
 
@@ -9076,10 +9080,10 @@ void __cdecl FUN_00ce5c40() {
 #include <stdlib.h>
 namespace f3m_00ce1390 {
 
-void __cdecl FUN_00d94d70();
+void __cdecl Destroy_ActorCause_kCauseList();
 
 void __cdecl FUN_00ce1390() {
-    atexit(FUN_00d94d70);
+    atexit(Destroy_ActorCause_kCauseList);
 }
 }   // namespace f3m_00ce1390
 
@@ -9087,10 +9091,10 @@ void __cdecl FUN_00ce1390() {
 #include <stdlib.h>
 namespace f3m_00cf4540 {
 
-void __cdecl FUN_00d96e20();
+void __cdecl Destroy_Main_spParticleSystemManager();
 
 void __cdecl FUN_00cf4540() {
-    atexit(FUN_00d96e20);
+    atexit(Destroy_Main_spParticleSystemManager);
 }
 }   // namespace f3m_00cf4540
 
@@ -9120,10 +9124,10 @@ void __cdecl FUN_00ce5c30() {
 #include <stdlib.h>
 namespace f3m_00cf4550 {
 
-void __cdecl FUN_00d96e50();
+void __cdecl Destroy_Main_spFog();
 
 void __cdecl FUN_00cf4550() {
-    atexit(FUN_00d96e50);
+    atexit(Destroy_Main_spFog);
 }
 }   // namespace f3m_00cf4550
 
@@ -9169,11 +9173,11 @@ void FUN_00cecaa0()
 #include <stdlib.h>
 namespace f3m_00ce5bd0 {
 namespace f3m_00ce5bd0 {
-void __cdecl FUN_00d95430();
+void __cdecl Destroy_BGSDistantObjectBlock_BlocksLoaded();
 }
 void __cdecl FUN_00ce5bd0()
 {
-    atexit(f3m_00ce5bd0::FUN_00d95430);
+    atexit(f3m_00ce5bd0::Destroy_BGSDistantObjectBlock_BlocksLoaded);
 }
 }   // namespace f3m_00ce5bd0
 
@@ -9229,11 +9233,11 @@ void __cdecl FUN_00ce8110()
 #include <stdlib.h>
 namespace f3m_00ce9280 {
 namespace f3m_00ce9280 {
-void __cdecl FUN_00d95d70();
+void __cdecl Destroy_RaceSexMenu_strDoneCaps();
 }
 void __cdecl FUN_00ce9280()
 {
-    atexit(f3m_00ce9280::FUN_00d95d70);
+    atexit(f3m_00ce9280::Destroy_RaceSexMenu_strDoneCaps);
 }
 }   // namespace f3m_00ce9280
 
@@ -9337,11 +9341,11 @@ void __cdecl FUN_00cf40f0()
 #include <stdlib.h>
 namespace f3m_00cf44f0 {
 namespace f3m_00cf44f0 {
-void __cdecl FUN_00d96d30();
+void __cdecl Destroy_Main_spWorldRoot();
 }
 void __cdecl FUN_00cf44f0()
 {
-    atexit(f3m_00cf44f0::FUN_00d96d30);
+    atexit(f3m_00cf44f0::Destroy_Main_spWorldRoot);
 }
 }   // namespace f3m_00cf44f0
 
@@ -9349,11 +9353,11 @@ void __cdecl FUN_00cf44f0()
 #include <stdlib.h>
 namespace f3m_00cf4500 {
 namespace f3m_00cf4500 {
-void __cdecl FUN_00d96d60();
+void __cdecl Destroy_Main_spMenuRoot();
 }
 void __cdecl FUN_00cf4500()
 {
-    atexit(f3m_00cf4500::FUN_00d96d60);
+    atexit(f3m_00cf4500::Destroy_Main_spMenuRoot);
 }
 }   // namespace f3m_00cf4500
 
@@ -9361,11 +9365,11 @@ void __cdecl FUN_00cf4500()
 #include <stdlib.h>
 namespace f3m_00cf4560 {
 namespace f3m_00cf4560 {
-void __cdecl FUN_00d96e80();
+void __cdecl Destroy_Main_spMenuBGTexture();
 }
 void __cdecl FUN_00cf4560()
 {
-    atexit(f3m_00cf4560::FUN_00d96e80);
+    atexit(f3m_00cf4560::Destroy_Main_spMenuBGTexture);
 }
 }   // namespace f3m_00cf4560
 

@@ -270,7 +270,7 @@ struct S_00cc10b0_WorldF3
     int unk070;
     int m_74;
 };
-void __cdecl FUN_00999390(int* p, S_00cc10b0_Agent* agent, int w, S_00cc10b0_Island* island);
+void __cdecl hkAgentNnMachine_DestroyAgent(int* p, S_00cc10b0_Agent* agent, int w, S_00cc10b0_Island* island);
 // pdb: hkpWorldAgentUtil::removeAgent | hkpWorldAgentUtil.obj | fnv360_0822_retail, call_seq + bridge(call_seq|call_seq) + skyrim(call_seq), high
 void __cdecl hkpWorldAgentUtil_removeAgent(S_00cc10b0_Agent* agent)
 {
@@ -299,7 +299,7 @@ void __cdecl hkpWorldAgentUtil_removeAgent(S_00cc10b0_Agent* agent)
         entityB->m_pCurrentSimulationIsland->markForCheck();
     }
     S_00cc10b0_Listener* listener = agent->m_kListener;
-    FUN_00999390(&island->m_58, agent, ((S_00cc10b0_WorldF3*)island->m_pOwningWorld)->m_74, island);
+    hkAgentNnMachine_DestroyAgent(&island->m_58, agent, ((S_00cc10b0_WorldF3*)island->m_pOwningWorld)->m_74, island);
     listener->v24();
 }
 
@@ -402,11 +402,11 @@ struct Owner
 void __cdecl hkpWorldAgentUtil_removeAgent(Owner* owner);
 // Calls Invoke on the interface object reached through root's displacement-indexed entry, then calls hkpWorldAgentUtil_removeAgent.
 // @f3 0x009447d0
-void __cdecl FUN_00944730(Owner* owner);
+void __cdecl hkpWorldAgentUtil_removeAgent_2(Owner* owner);
 
 // pdb: hkpWorldAgentUtil::removeAgentAndItsToiEvents | hkpWorldAgentUtil.obj | fnv360_0822_retail, caller, medium
 // pdb params: agent
-void __cdecl FUN_00cc1160(Owner* owner)
+void __cdecl hkpWorldAgentUtil_removeAgentAndItsToiEvents(Owner* owner)
 {
     Owner* pOwner = owner;
     char* pRootBase = (char*)pOwner->root;
@@ -415,7 +415,7 @@ void __cdecl FUN_00cc1160(Owner* owner)
     Holder* holder = entry->holder;
     Interface* pInterface = holder->interfaceObject;
     pInterface->Invoke(pOwner);
-    FUN_00944730(pOwner);
+    hkpWorldAgentUtil_removeAgent_2(pOwner);
 }
 
 
@@ -568,7 +568,7 @@ struct Ent7a6d70 { int key; void* item; };
 struct Ctx7a6d70 { char pad[0x1c]; Ent7a6d70* entries; int count; };
 // pdb: CombatGroupStrategyAdvance::Execute | CombatGroupStrategy.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apGroup, apGroupData
-void __stdcall FUN_00cc0ea0(ItemOwner* pOwner, void* pContext)
+void __stdcall CombatGroupStrategyAdvance_Execute(ItemOwner* pOwner, void* pContext)
 {
     Ctx7a6d70* c = (Ctx7a6d70*)pContext;
     for (int i = 0; i < c->count; ++i)

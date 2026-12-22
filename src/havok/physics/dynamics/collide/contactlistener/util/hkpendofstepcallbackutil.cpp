@@ -8,6 +8,7 @@ struct FUN_00d9ec10_cls
 
 // Swaps the first three ints of this object with the first three ints of the given array.
 // @fnv 0x00d9ec10
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkArray<class hkpEntity *,struct hkContainerHeapAllocator>::swap | hkpWorldOperationUtil.obj | tesv_win, hash, low
 void FUN_00d9ec10_cls::SwapThreeInts(int* paiValues)
 {
@@ -265,7 +266,7 @@ struct S_00d9ea80_Router
         return *m_pStreamAllocator;
     }
 };
-void __cdecl FUN_00c908c0(S_00d9ea80_Heap*, void* arr, int n, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_00d9ea80_Heap*, void* arr, int n, int elemSize);
 
 struct S_00d9ea80_Info
 {
@@ -323,7 +324,7 @@ struct S_00d9ea80_EntryArray
         if (cap < n)
         {
             int c2 = cap * 2;
-            FUN_00c908c0(&a, this, (n < c2) ? c2 : n, sizeof(S_00d9ea80_Entry));
+            InitSetting_iMaxArrowsInQuiver(&a, this, (n < c2) ? c2 : n, sizeof(S_00d9ea80_Entry));
         }
     }
 };
@@ -435,7 +436,7 @@ struct hkMemRouterD9E
         return *static_cast<hkMemRouterD9E*>(FUN_00c85750());
     }
 };
-void __cdecl FUN_00c908c0(hkMemAllocatorD9E* alloc, void* array, int reqNumElems, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemAllocatorD9E* alloc, void* array, int reqNumElems, int sizeElem);
 
 static __forceinline StripCollisionD9E* bufAllocD9E(hkMemAllocatorD9E* alloc, int& n)
 {
@@ -512,7 +513,7 @@ struct ElemArrayD9E
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(StripCollisionD9E));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(StripCollisionD9E));
         }
         m_iElementCount = n;
     }
@@ -617,7 +618,7 @@ static __forceinline S_00d9e3f0_Item* makeAllocation(BatchHeap* heap, int& size)
     return result;
 }
 struct BatchBuffer;
-extern "C" void __cdecl FUN_00c908c0(BatchHeap*, BatchBuffer*, int, int);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(BatchHeap*, BatchBuffer*, int, int);
 struct BatchBuffer : BatchArrayView<S_00d9e3f0_Item>
 {
     __forceinline BatchBuffer(int size) : BatchArrayView<S_00d9e3f0_Item>()
@@ -636,7 +637,7 @@ struct BatchBuffer : BatchArrayView<S_00d9e3f0_Item>
         BatchHeap* heap = context->heap;
         int cap = capacity & 0x3fffffff;
         if (cap < size)
-            FUN_00c908c0(heap, this, size < 2 * cap ? 2 * cap : size, 16);
+            InitSetting_iMaxArrowsInQuiver(heap, this, size < 2 * cap ? 2 * cap : size, 16);
         count = size;
     }
     __forceinline void clear()

@@ -39,14 +39,14 @@ void ImageSpaceEffectMultiTexture::Setup(ImageSpaceManager* manager, ImageSpaceE
 
 struct Unknown
 {
-    void FUN_00bc0360();
+    void ExtraReflectedRefs_Destructor();
     void* DestroyIfFlagged(unsigned int);
 };
 // @fnv 0x00bc06a0
 // pdb: ExtraReflectedRefs::`scalar deleting destructor' | ExtraDataList.obj | fnv360_0822_retail, vtable, medium
 void* Unknown::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00bc0360();
+    ExtraReflectedRefs_Destructor();
     if (flags & 1)
         g_memoryManager.Deallocate(this);
     return this;

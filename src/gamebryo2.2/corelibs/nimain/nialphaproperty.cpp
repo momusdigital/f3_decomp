@@ -22,7 +22,7 @@ void NiAlphaProperty::LoadBinary(NiStream& stream)
 struct NiObject;
 struct EqBase
 {
-    bool FUN_00a62140(NiObject*);
+    bool NiSequenceStreamHelper_IsEqual(NiObject*);
 };
 // @fnv 0x00a5cb10
 // pdb: NiAlphaProperty::IsEqual | NiAlphaProperty.obj | fnv360_0822_debug, vtable, medium, conflict (bridge: NiZBufferProperty::IsEqual)
@@ -30,7 +30,7 @@ struct EqBase
 unsigned char __fastcall IsAlphaPropertyEqual(NiAlphaProperty* self, int, NiObject* pkObject)
 {
     NiAlphaProperty* pkAlpha = reinterpret_cast<NiAlphaProperty*>(pkObject);
-    return reinterpret_cast<EqBase*>(self)->FUN_00a62140(pkObject) &&
+    return reinterpret_cast<EqBase*>(self)->NiSequenceStreamHelper_IsEqual(pkObject) &&
            ((unsigned char)pkAlpha->m_uiObjectFlags & 1) == ((unsigned char)self->m_uiObjectFlags & 1) &&
            (self->m_uiObjectFlags & 0x1e) == (pkAlpha->m_uiObjectFlags & 0x1e) &&
            (self->m_uiObjectFlags & 0x1e0) == (pkAlpha->m_uiObjectFlags & 0x1e0) &&
@@ -121,7 +121,7 @@ struct BSFadeNode
 };
 struct NiPropertyCtorStub
 {
-    void FUN_00a9a640();
+    void NiObjectNET_Constructor();
 };
 extern unsigned char vftable_NiAlphaProperty[];
 __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -134,7 +134,7 @@ void NiAlphaProperty__SDMInit()
     char* pAlphaProperty = (char*)BSFadeNode::operator new(0x1c);
     if (pAlphaProperty)
     {
-        ((NiPropertyCtorStub*)pAlphaProperty)->FUN_00a9a640();
+        ((NiPropertyCtorStub*)pAlphaProperty)->NiObjectNET_Constructor();
         unsigned short usFlags = 0xec;
         *(const void**)pAlphaProperty = vftable_NiAlphaProperty;
         *(unsigned short*)(pAlphaProperty + 0x18) = usFlags;
@@ -168,7 +168,7 @@ NiAlphaProperty* __cdecl CreateNiAlphaProperty()
     NiAlphaProperty* p = (NiAlphaProperty*)A51BF0Base::operator new(0x24);
     if (p)
     {
-        ((NiPropertyCtorStub*)p)->FUN_00a9a640();
+        ((NiPropertyCtorStub*)p)->NiObjectNET_Constructor();
         *(void**)p = &DAT_0101e07c;
         *(int*)((unsigned char*)p + 0x1c) = 0;
         *(int*)((unsigned char*)p + 0x20) = -1;
@@ -371,7 +371,7 @@ class A5D020Base
     int unk10;
     int unk14;
 
-    void FUN_00a5d7b0(A5D020Stream& kStream);
+    void NiSequenceStreamHelper_SaveBinary(A5D020Stream& kStream);
 };
 
 class A5D020Property : public A5D020Base
@@ -390,7 +390,7 @@ class A5D020Property : public A5D020Base
 // pdb params: kStream
 void A5D020Property::SaveToStream(A5D020Stream& kStream)
 {
-    FUN_00a5d7b0(kStream);
+    NiSequenceStreamHelper_SaveBinary(kStream);
     A5D020SaveBinary(kStream, m_usFlags);
     A5D020SaveBinary(kStream, m_ucMode);
 }
@@ -401,9 +401,9 @@ struct GlobalObjectO2_00a7b610
 };
 extern GlobalObjectO2_00a7b610 g_011f4408;
 
-char* __cdecl FUN_00a7d330(const char*);
-char* __cdecl FUN_00a7d370(const char*, bool);
-char* __cdecl FUN_00a7d410(const char*, unsigned char);
+char* __cdecl NiGetViewerString_2(const char*);
+char* __cdecl NiGetViewerString(const char*, bool);
+char* __cdecl NiGetViewerString_3(const char*, unsigned char);
 char* __cdecl GetAlphaBlendFuncName(const char*, unsigned int);
 char* __cdecl FormatTestCondition(const char*, unsigned int);
 
@@ -489,14 +489,14 @@ struct FUN_00a81600_cls
 void A5D080Property::AppendPropertyStrings(StrArr* pkStrings)
 {
     ((FUN_00a81600_cls*)this)->AppendString((NiArr*)pkStrings);
-    pkStrings->Add(FUN_00a7d330(g_011f4408.m_name));
-    pkStrings->Add(FUN_00a7d370("m_bAlpha", GetAlphaBlending()));
+    pkStrings->Add(NiGetViewerString_2(g_011f4408.m_name));
+    pkStrings->Add(NiGetViewerString("m_bAlpha", GetAlphaBlending()));
     pkStrings->Add(GetAlphaBlendFuncName("m_eSrcBlend", GetSrcBlend()));
     pkStrings->Add(GetAlphaBlendFuncName("m_eDestBlend", GetDestBlend()));
-    pkStrings->Add(FUN_00a7d370("m_bAlphaTest", GetAlphaTesting()));
+    pkStrings->Add(NiGetViewerString("m_bAlphaTest", GetAlphaTesting()));
     pkStrings->Add(FormatTestCondition("m_eTestMode", GetTestMode()));
-    pkStrings->Add(FUN_00a7d410("m_ucTestRef", GetTestRef()));
-    pkStrings->Add(FUN_00a7d370("m_bNoSorter", GetNoSorter()));
+    pkStrings->Add(NiGetViewerString_3("m_ucTestRef", GetTestRef()));
+    pkStrings->Add(NiGetViewerString("m_bNoSorter", GetNoSorter()));
 }
 
 
@@ -512,7 +512,7 @@ void __cdecl FUN_00a99e40()
 
 extern char DAT_011f4404;
 extern int DAT_010162dc;
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct S00a5ce30_cls
 {
@@ -525,7 +525,7 @@ struct S00a5ce30_cls
     unsigned short unk18;
     unsigned char unk1a;
     void FUN_00a5c200();
-    void FUN_00a5d7a0(S00a5ce30_cls* dst, int proc);
+    void NiProperty_CopyMembers(S00a5ce30_cls* dst, int proc);
     S00a5ce30_cls* NiAlphaProperty_CreateClone(int a0);
 };
 void __stdcall CreateVertexBufferSet(S00a5ce30_cls* self, int proc);
@@ -539,7 +539,7 @@ S00a5ce30_cls* S00a5ce30_cls::NiAlphaProperty_CreateClone(int a0)
         CreateVertexBufferSet(this, a0);
         return this;
     }
-    S00a5ce30_cls* n = (S00a5ce30_cls*)FUN_00aa13e0(0x1c);
+    S00a5ce30_cls* n = (S00a5ce30_cls*)NiMemObject_OperatorNew(0x1c);
     if (n)
     {
         n->FUN_00a5c200();
@@ -551,7 +551,7 @@ S00a5ce30_cls* S00a5ce30_cls::NiAlphaProperty_CreateClone(int a0)
     {
         n = 0;
     }
-    FUN_00a5d7a0(n, a0);
+    NiProperty_CopyMembers(n, a0);
     n->unk18 = unk18;
     n->unk1a = unk1a;
     return n;

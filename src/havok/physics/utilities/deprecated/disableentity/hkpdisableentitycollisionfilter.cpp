@@ -20,7 +20,7 @@ void __stdcall FUN_00e46780(unsigned char* flag, int p2, int p3, int p4, int p5,
 // @fnv 0x00e46790
 // pdb: hkpNullCollisionFilter::isCollisionEnabled | hkpWorld.obj | fnv360_0721_beta, vtable, high
 // pdb params: aInput, bShape, bContainer, bKey
-void __stdcall FUN_00e46790(char* flag, int a, int b, int c, int d)
+void __stdcall hkpNullCollisionFilter_isCollisionEnabled(char* flag, int a, int b, int c, int d)
 {
     *flag = 1;
 }
@@ -94,14 +94,14 @@ class hkpProjectileGunE467
     hkReal m_fTimeSinceLastShot;
     hkArrayE467<hkpRigidBodyE467*> m_kRigidBodies;
 
-    hkBoolE467 FUN_00e467d0(const hkpCollidableE467& kA, const hkpCollidableE467& kB) const;
+    hkBoolE467 hkpDisableEntityCollisionFilter_isCollisionEnabled(const hkpCollidableE467& kA, const hkpCollidableE467& kB) const;
 };
 
 // Returns false if either collidable is found among the rigid bodies' collidables in the array, otherwise true.
 // @fnv 0x00e467d0
 // pdb: hkpDisableEntityCollisionFilter::isCollisionEnabled | hkpDisableEntityCollisionFilter.obj | fnv360_0822_retail, vtable, high
 // pdb params: a, b
-hkBoolE467 hkpProjectileGunE467::FUN_00e467d0(const hkpCollidableE467& kA, const hkpCollidableE467& kB) const
+hkBoolE467 hkpProjectileGunE467::hkpDisableEntityCollisionFilter_isCollisionEnabled(const hkpCollidableE467& kA, const hkpCollidableE467& kB) const
 {
     for (int i = 0; i < m_kRigidBodies.GetLogicalSize(); i++)
     {
@@ -154,7 +154,7 @@ class hkpEntityListenerE46;
 class hkpEntityE46
 {
   public:
-    void FUN_00c9c670(hkpEntityListenerE46* listener);
+    void hkpEntity_removeEntityListener(hkpEntityListenerE46* listener);
 };
 
 class hkpCollisionFilterE46
@@ -188,7 +188,7 @@ class hkpDisableEntityCollisionFilterE46 : public hkpCollisionFilterE46, public 
     virtual void hkpDisableEntityCollisionFilter_entityRemovedCallback(hkpEntityE46* entity);
 };
 
-// If entity is non-null, calls hkpDisableEntityCollisionFilter_removeEntityFromFilter(entity) and then FUN_00c9c670(this) on the entity.
+// If entity is non-null, calls hkpDisableEntityCollisionFilter_removeEntityFromFilter(entity) and then hkpEntity_removeEntityListener(this) on the entity.
 // @f3 0x00a74040
 // pdb: hkpDisableEntityCollisionFilter::entityRemovedCallback | hkpDisableEntityCollisionFilter.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
 void hkpDisableEntityCollisionFilterE46::hkpDisableEntityCollisionFilter_entityRemovedCallback(hkpEntityE46* entity)
@@ -196,7 +196,7 @@ void hkpDisableEntityCollisionFilterE46::hkpDisableEntityCollisionFilter_entityR
     if (entity)
     {
         hkpDisableEntityCollisionFilter_removeEntityFromFilter(entity);
-        entity->FUN_00c9c670(this);
+        entity->hkpEntity_removeEntityListener(this);
     }
 }
 

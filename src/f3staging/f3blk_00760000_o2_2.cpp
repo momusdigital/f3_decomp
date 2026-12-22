@@ -9,7 +9,7 @@
 // @f3 0x00765230
 extern double DAT_00dc0778;
 namespace f3m_00765230 {
-float __cdecl FUN_00475910(float);
+float __cdecl ClampAngle_2(float);
 struct Base1385 {bool FUN_0054a910();};
 struct Process1385 {
 virtual void unused000();
@@ -487,11 +487,11 @@ int unk5c;
 Process1385* process;
 void FUN_004e8730(float);
 void FUN_004e8750(float);
-void FUN_00765230(float);
+void MobileObject_SetHeading(float);
 };
 // pdb: MobileObject::SetHeading | MobileObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afAngle
-void Actor1385::FUN_00765230(float afAngle)
+void Actor1385::MobileObject_SetHeading(float afAngle)
 {
     if (process)
     {
@@ -510,7 +510,7 @@ void Actor1385::FUN_00765230(float afAngle)
         }
     }
 
-    afAngle = FUN_00475910(afAngle);
+    afAngle = ClampAngle_2(afAngle);
     if (this->v100() && base->FUN_0054a910())
     {
         afAngle = afAngle - heading;
@@ -528,6 +528,7 @@ void Actor1385::FUN_00765230(float afAngle)
 }   // namespace f3m_00765230
 
 // @f3 0x00769230
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00769230 {
 
 struct Scene;
@@ -540,7 +541,7 @@ struct Extra {
  int FUN_0040c2e0();
 };
 struct Small {
- void* FUN_00410f00();
+ void* ExtraDataList_GetbhkWorld();
 };
 struct Child { unsigned char kind; };
 struct Children {
@@ -1258,27 +1259,27 @@ struct Scene {
  unsigned int unk420;
  Scene* unk424;
 
- void FUN_00769230();
- void FUN_004f3e40(int);
- bool FUN_00700a80(int);
- Scene* FUN_00424eb0();
+ void MobileObject_InitHavok();
+ void TESObjectREFR_RemoveFromAllWater(int);
+ bool Actor_CheckShouldSaveHavokData(int);
+ Scene* TESObjectREFR_Get3D();
  bool FUN_0054de90();
  bool FUN_0054dea0();
- float FUN_004e6d80();
+ float TESObjectREFR_GetScale();
  void FUN_0056cc60(unsigned int,unsigned int);
  void FUN_008e9e90(int,Scene*);
  Pair* FUN_00424270(Pair*);
- Pair* FUN_0061f4f0(Pair*);
+ Pair* bhkCharacterController_GetCollisionFilter(Pair*);
  void FUN_0056c440(unsigned int);
- Pair* FUN_00766b00(Pair*);
+ Pair* MobileObject_GetCollisionFilter(Pair*);
  void bhkRagdollPenetrationUtil_Initialize(int,int);
- Scene* FUN_008f9c90(int);
- void FUN_004e94e0(Scene*);
+ Scene* bhkWorldObject_GetAVObject(int);
+ void bhkCharacterController_SetNiObject(Scene*);
  Scene* FUN_006a8fb0();
- void FUN_00711770(Scene*,int,int,int);
+ void Actor_CreateRagdollInstance(Scene*,int,int,int);
  bool FUN_0054a910();
  bool FUN_007348c0();
- void FUN_00745d10(Scene*);
+ void HighProcess_SetupPhantom(Scene*);
 
 };
 struct ActorView : Scene {};
@@ -1290,11 +1291,11 @@ struct ScenePtr {
 };
 extern void* DAT_00e207a8;
 extern void* DAT_00f5a4a0[];
-extern void* __cdecl FUN_008242a0(void*);
+extern void* __cdecl NiGlobalStringTable_AddString(void*);
 class NiFixedString {
 public:
  void* text;
- NiFixedString(void* p) { if(!p) text=DAT_00e207a8; else text=FUN_008242a0(p); }
+ NiFixedString(void* p) { if(!p) text=DAT_00e207a8; else text=NiGlobalStringTable_AddString(p); }
  ~NiFixedString() { if(text!=DAT_00e207a8) release(); }
  __forceinline void release() { LONG* count=((LONG*)text)-2; InterlockedDecrement(count); }
 };
@@ -1305,12 +1306,12 @@ extern double DAT_00dbe7c0;
 extern float DAT_00db38b8;
 
 extern void __cdecl FUN_008da5d0(Scene*);
-extern void __cdecl FUN_008d7a40(Scene*,int,int,int);
-extern void __cdecl FUN_00aeeca0(Scene*,int);
-extern void __cdecl FUN_008d7b90(Scene*,int,int,int,int);
+extern void __cdecl bhkWorld_SetDisabled(Scene*,int,int,int);
+extern void __cdecl BSShaderUtil_RecursiveSetPropertyWireframe(Scene*,int);
+extern void __cdecl bhkWorld_SetMotion_2(Scene*,int,int,int,int);
 struct Vec3 { float x,y,z; Vec3(float a,float b,float c):x(a),y(b),z(c) {} };
-extern void __cdecl FUN_00570a30(Scene*,Vec3*,int);
-struct Heap { void* FUN_0086b930(unsigned int); };
+extern void __cdecl TESHavokUtilities_AddVelocity_2(Scene*,Vec3*,int);
+struct Heap { void* MemoryManager_Allocate(unsigned int); };
 extern Heap DAT_01090a78;
 struct __declspec(align(16)) Init {
  float unk00;
@@ -1414,7 +1415,7 @@ struct FUN_008f1290 : Scene {
  unsigned int unk4dc;
  FUN_008f1290(Init&);
  static void* operator new(unsigned int n) {
-  char* memory=(char*)DAT_01090a78.FUN_0086b930(n+16);
+  char* memory=(char*)DAT_01090a78.MemoryManager_Allocate(n+16);
   unsigned char adjust=16-((unsigned)memory&15);
   memory+=adjust;
   memory[-1]=adjust;
@@ -1575,21 +1576,21 @@ struct TLSState {
 extern __declspec(thread) TLSState DAT_TLS;
 __forceinline Scene* Parent(Scene* s) { return s==DAT_TLS.unk24c ? DAT_TLS.unk248 : (s->unk5c ? (Scene*)s->unk5c->unk14 : 0); }
 // pdb: MobileObject::InitHavok | MobileObject.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: Actor::InitHavok)
-void Scene::FUN_00769230() {
- FUN_004f3e40(0);
+void Scene::MobileObject_InitHavok() {
+ TESObjectREFR_RemoveFromAllWater(0);
  if (!unk60 || (unk60->unk28!=0 && unk60->unk28!=1)) return;
  Scene* owner=unk3c;
  Scene* base = unk60->unk28==0 ? unk60 : 0;
  if(owner) {
   if(owner->unk26!=6 && owner->unk26!=5) return;
-  owner=(Scene*)((owner->unk24&1) ? ((Small*)&owner->unk28)->FUN_00410f00() : DAT_01071564);
+  owner=(Scene*)((owner->unk24&1) ? ((Small*)&owner->unk28)->ExtraDataList_GetbhkWorld() : DAT_01071564);
  } else owner=0;
  ActorView* actor=IsActor()?(ActorView*)this:0;
  bool special;
  if(actor) {
   switch(actor->unk100) { case 2: case 4: return; }
-  special=actor->unkfc==2 || actor->FUN_00700a80(-1);
-  FUN_008da5d0(FUN_00424eb0());
+  special=actor->unkfc==2 || actor->Actor_CheckShouldSaveHavokData(-1);
+  FUN_008da5d0(TESObjectREFR_Get3D());
  } else special=false;
  Extra* extra=(Extra*)&unk40;
  Children* children=(Children*)extra->FUN_0040e570();
@@ -1604,7 +1605,7 @@ void Scene::FUN_00769230() {
     if(node && node->unk08==(unsigned)str.text) { continue; }
     for(unsigned j=0;j<((unsigned short*)&part->unkA4)[1];++j) {
      Scene* p=part->unka0[j];
-     if(p) FUN_008d7a40(p,1,1,1);
+     if(p) bhkWorld_SetDisabled(p,1,1,1);
     }
    }
   }
@@ -1623,50 +1624,50 @@ void Scene::FUN_00769230() {
   if(actor && unk1c && actor->HasFace()) {
    init.unk97=actor->unk1c->FUN_0054de90();
    *(unsigned char*)&init.unk98=actor->unk1c->FUN_0054dea0();
-   init.unkac=FUN_004e6d80();
+   init.unkac=TESObjectREFR_GetScale();
   } else init.unk96=1;
   scene=new FUN_008f1290(init);
   active=actor;
   if(active && unk1c) ((Scene*)&scene->unk290)->FUN_0056cc60(0x10004000,(unsigned char)(*(unsigned*)&unk1c->unk34>>27)&0xffffff01);
   unk60->SetScene(ScenePtr(scene));
   scene->FUN_008e9e90(1000,this);
-  float scale=FUN_004e6d80(); *(float*)&scene->unk3e8=scale;
+  float scale=TESObjectREFR_GetScale(); *(float*)&scene->unk3e8=scale;
   if(DAT_0107a0f2) scene->unk294|=0x100000; else scene->unk294&=~0x100000;
   scene->unk294|=0x200000;
   if(base) {
    Scene* target=base->unk424;
    if(target) {
    Pair p,q; target->FUN_00424270(&p);
-   Pair* result=scene->FUN_0061f4f0(&q);
+   Pair* result=scene->bhkCharacterController_GetCollisionFilter(&q);
    target->FUN_0056c440((unsigned(result->high)<<16)|p.low);
    }
    active=actor;
   }
  } else if(actor) active=actor; else active=0;
  if(owner && owner->unk20>0) scene->unk294|=(1<<22);
- if(active && special) { Pair p; int h=active->FUN_00766b00(&p)->high; active->unka8->bhkRagdollPenetrationUtil_Initialize(active->GetNode(),h); }
- Scene* current=scene->unk424?scene->unk424->FUN_008f9c90(0):0;
+ if(active && special) { Pair p; int h=active->MobileObject_GetCollisionFilter(&p)->high; active->unka8->bhkRagdollPenetrationUtil_Initialize(active->GetNode(),h); }
+ Scene* current=scene->unk424?scene->unk424->bhkWorldObject_GetAVObject(0):0;
  actor=(ActorView*)Parent(this);
  if(current!=actor) {
-  scene->FUN_004e94e0(actor);
+  scene->bhkCharacterController_SetNiObject(actor);
   if(unk3c) {
-   Scene* o=(Scene*)((unk3c->unk24&1)?((Small*)&unk3c->unk28)->FUN_00410f00():DAT_01071564);
-   if(o && ((unsigned char*)&o->unk1c)[2]) { scene->SetVisible(0); FUN_00aeeca0(scene->FUN_006a8fb0(),1); }
+   Scene* o=(Scene*)((unk3c->unk24&1)?((Small*)&unk3c->unk28)->ExtraDataList_GetbhkWorld():DAT_01071564);
+   if(o && ((unsigned char*)&o->unk1c)[2]) { scene->SetVisible(0); BSShaderUtil_RecursiveSetPropertyWireframe(scene->FUN_006a8fb0(),1); }
   }
-  FUN_008d7b90(actor,special?1:6,1,0,0);
+  bhkWorld_SetMotion_2(actor,special?1:6,1,0,0);
   if(active && !active->IsDisabled(0)) {
-   active->FUN_00711770(actor,1,1,0);
+   active->Actor_CreateRagdollInstance(actor,1,1,0);
    if(this==DAT_0107a104 && active->unkA4) {
     *(unsigned char*)&active->unkA4->unk224=0;
     ((unsigned char*)&active->unkA4->unk240)[1]=1;
    }
   }
  }
- if(unk60 && unk60->unk28==0 && this!=DAT_0107a104 && active && active->unk1c && !active->unk1c->FUN_0054a910()) { Scene* baseObject=unk60; if(!baseObject->FUN_007348c0()) baseObject->FUN_00745d10(active); }
+ if(unk60 && unk60->unk28==0 && this!=DAT_0107a104 && active && active->unk1c && !active->unk1c->FUN_0054a910()) { Scene* baseObject=unk60; if(!baseObject->FUN_007348c0()) baseObject->HighProcess_SetupPhantom(active); }
  Update(0);
  if(special && !extra->FUN_0040dff0() && !extra->FUN_0040c2e0()) {
   Vec3 v(0,0,DAT_00db38b8);
-  FUN_00570a30(actor,&v,1);
+  TESHavokUtilities_AddVelocity_2(actor,&v,1);
  }
 }
 }   // namespace f3m_00769230
@@ -1689,7 +1690,7 @@ struct NiPoint3 {
 
 struct NiMatrix3 {
     float m[3][3];
-    NiMatrix3 FUN_00424020(const NiMatrix3& o) const;
+    NiMatrix3 NiMatrix3_OperatorMultiply(const NiMatrix3& o) const;
     void SetZRot(float angle)
     {
         float sn, cs;
@@ -2092,7 +2093,7 @@ struct S7794_Y {
 struct S7794_X;
 
 struct S7794_Bip {
-    S7794_Y* FUN_00542a00(S7794_X* x);
+    S7794_Y* BGSBodyPartData_GetBodyPart(S7794_X* x);
 };
 
 struct S7794_HB {
@@ -2984,15 +2985,15 @@ struct S7794_Ref {
     int unk990;
     NiPoint3 eyePos;
     int FUN_007650b0();
-    S7794_Rel* FUN_007747a0(S7794_Ref* r);
-    bool FUN_00705930(int a, S7794_Ref* r, int b, int c, int d);
+    S7794_Rel* PlayerCharacter_IsActorPerceived(S7794_Ref* r);
+    bool Actor_LineOfSight(int a, S7794_Ref* r, int b, int c, int d);
     float FUN_00765430();
-    void FUN_00766b00(int* out);
-    S7794_Mid* FUN_006f6c90();
+    void MobileObject_GetCollisionFilter(int* out);
+    S7794_Mid* Actor_GetCurrentWeapon();
     S7794_X* FUN_006f8e30(int form);
-    void FUN_00773160();
-    void FUN_00773290();
-    void FUN_007794b0();
+    void PlayerCharacter_UpdateImageSpaceIronsights();
+    void PlayerCharacter_UpdateImageSpaceVATS();
+    void PlayerCharacter_UpdateAutoAimActor();
 };
 
 struct S7794_Cam {
@@ -3023,7 +3024,7 @@ struct S7794_Cam {
     int unk060;
     int unk064;
     NiMatrix3 rot;
-    void FUN_0083a9d0(const NiBound& b, NiPoint3& p1, NiPoint3& p2, float tol);
+    void NiCamera_ScreenSpaceBoundBound(const NiBound& b, NiPoint3& p1, NiPoint3& p2, float tol);
     void FUN_0083b460(int x, int y, NiPoint3& origin, NiPoint3& dir, int unk);
 };
 
@@ -3116,8 +3117,8 @@ extern bool DAT_01075cac;
 extern int DAT_00f70a50;
 
 void FUN_008d3140(bool b);
-S7794_Ref* FUN_004e7b90(S7794_Hit* h);
-S7794_Hit* FUN_00726970(S7794_Node* n, NiPoint3 origin, NiPoint3 dir, float* range, int unk);
+S7794_Ref* TESObjectREFR_FindReferenceFor3D(S7794_Hit* h);
+S7794_Hit* ArrowProjectile_PickSceneGraph(S7794_Node* n, NiPoint3 origin, NiPoint3 dir, float* range, int unk);
 void FUN_006911a0(S7794_X* x);
 
 
@@ -3138,7 +3139,7 @@ float NiPoint3::FUN_00432bd0() const
 {
     return sqrtf(x * x + y * y + z * z);
 }
-NiMatrix3 NiMatrix3::FUN_00424020(const NiMatrix3& o) const
+NiMatrix3 NiMatrix3::NiMatrix3_OperatorMultiply(const NiMatrix3& o) const
 {
     NiMatrix3 r;
     for (int i = 0; i < 3; i++)
@@ -3147,7 +3148,7 @@ NiMatrix3 NiMatrix3::FUN_00424020(const NiMatrix3& o) const
     return r;
 }
 struct S7794_PNode { S7794_Rel* item; S7794_PNode* next; };
-S7794_Rel* S7794_Ref::FUN_007747a0(S7794_Ref* r)
+S7794_Rel* S7794_Ref::PlayerCharacter_IsActorPerceived(S7794_Ref* r)
 {
     S7794_PNode* n = *(S7794_PNode**)&unk900;
     while (n) {
@@ -3167,7 +3168,7 @@ struct S7794_Span {
 };
 
 // pdb: PlayerCharacter::UpdateAutoAimActor | PlayerCharacter.obj | fnv360_0822_retail, call_dedup, medium
-void S7794_Ref::FUN_007794b0()
+void S7794_Ref::PlayerCharacter_UpdateAutoAimActor()
 {
     if (!Get3D())
         return;
@@ -3178,7 +3179,7 @@ void S7794_Ref::FUN_007794b0()
     for (unsigned int i = 0; i < DAT_0107c0c4; ++i) {
         S7794_Ref* actor = DAT_0107c0a8[i];
         if (actor && actor->IsUsable() && !actor->IsDead(0) && !actor->FUN_007650b0() && actor->Get3D() &&
-            DAT_0107a104->FUN_007747a0(actor) && DAT_0107a104->FUN_007747a0(actor)->flag04) {
+            DAT_0107a104->PlayerCharacter_IsActorPerceived(actor) && DAT_0107a104->PlayerCharacter_IsActorPerceived(actor)->flag04) {
             S7794_Ref* cur = actor;
             NiPoint3 toActor = cur->GetPos()->FUN_004229a0(*GetPos());
             float len = toActor.FUN_00432bd0();
@@ -3186,10 +3187,10 @@ void S7794_Ref::FUN_007794b0()
                 NiPoint3 b1, b2, a1, a2;
                 NiBound* pb = actor->Get3D()->bound;
                 NiBound bound = pb ? *pb : DAT_0108edc8;
-                cam->FUN_0083a9d0(bound, a1, a2, 1e-5f);
+                cam->NiCamera_ScreenSpaceBoundBound(bound, a1, a2, 1e-5f);
                 NiPoint3 tmp;
                 bound.radius = *cur->GetRadius(&tmp.x);
-                cam->FUN_0083a9d0(bound, b1, b2, 1e-5f);
+                cam->NiCamera_ScreenSpaceBoundBound(bound, b1, b2, 1e-5f);
                 bool vis = true;
                 if (b1.x == -1.0f && b2.x == 1.0f)
                     vis = false;
@@ -3203,7 +3204,7 @@ void S7794_Ref::FUN_007794b0()
                     vis = false;
                 else if (a1.y > span.hi && a2.y > span.hi)
                     vis = false;
-                if (vis && DAT_0107a104->FUN_00705930(0, cur, 1, 0, 0)) {
+                if (vis && DAT_0107a104->Actor_LineOfSight(0, cur, 1, 0, 0)) {
                     best = cur;
                     bestDist = len;
                 }
@@ -3222,7 +3223,7 @@ void S7794_Ref::FUN_007794b0()
         NiMatrix3 rot, rx;
         rot.SetZRot(GetHeading(0));
         rx.SetXRot(FUN_00765430());
-        rot = rot.FUN_00424020(rx);
+        rot = rot.NiMatrix3_OperatorMultiply(rx);
         end = rot * end + pos;
     } else {
         NiMatrix3 src = cam->rot;
@@ -3240,13 +3241,13 @@ void S7794_Ref::FUN_007794b0()
     pick.SetSource(pos);
     pick.FUN_00469bd0(end);
     int srcFlt;
-    FUN_00766b00(&srcFlt);
+    MobileObject_GetCollisionFilter(&srcFlt);
     pick.filterInfo = (srcFlt & 0xFFFF0000) | 0x25;
     bool saved = DAT_010f2a63;
     FUN_008d3140(true);
     S7794_Hit* picked = DAT_0107a0d8->FUN_0043b770(pick);
     FUN_008d3140(saved);
-    S7794_Ref* pickedRef = picked ? FUN_004e7b90(picked) : 0;
+    S7794_Ref* pickedRef = picked ? TESObjectREFR_FindReferenceFor3D(picked) : 0;
     hitObj = picked;
     hitPos = pos + (end - pos) * pick.hitFraction;
     S7794_ProcData* pd = proc->GetData();
@@ -3256,9 +3257,9 @@ void S7794_Ref::FUN_007794b0()
         float range = DAT_00f5fc70;
         NiPoint3 o, dir;
         DAT_0107a224->cam->FUN_0083b460((int)DAT_01075b24->unk38, (int)DAT_01075b24->unk40, o, dir, 0);
-        S7794_Hit* r = FUN_00726970(n, o, dir, &range, 0);
+        S7794_Hit* r = ArrowProjectile_PickSceneGraph(n, o, dir, &range, 0);
         if (r) {
-            S7794_Ref* ref = FUN_004e7b90(r);
+            S7794_Ref* ref = TESObjectREFR_FindReferenceFor3D(r);
             if (ref && ref->IsUsable())
                 lookRef = ref;
         }
@@ -3267,9 +3268,9 @@ void S7794_Ref::FUN_007794b0()
         float range = (DAT_0108d014->Get3D()->GetWorldPos() - DAT_0107a104->Get3D()->GetWorldPos()).FUN_00432bd0() + 128.0;
         NiPoint3 o, dir;
         DAT_0107a224->cam->FUN_0083b460((int)DAT_01075b24->unk38, (int)DAT_01075b24->unk40, o, dir, 0);
-        S7794_Hit* r = FUN_00726970(n, o, dir, &range, 0);
+        S7794_Hit* r = ArrowProjectile_PickSceneGraph(n, o, dir, &range, 0);
         if (r) {
-            S7794_Ref* ref = FUN_004e7b90(r);
+            S7794_Ref* ref = TESObjectREFR_FindReferenceFor3D(r);
             DAT_00f70a50 = -1;
             if (ref->IsUsable()) {
                 S7794_Ref* who = ref;
@@ -3281,20 +3282,20 @@ void S7794_Ref::FUN_007794b0()
                 FUN_006911a0(bodyLoc);
                 S7794_Bip* bip = who->unk1c->GetBip();
                 if (bip) {
-                    S7794_Y* y = bip->FUN_00542a00(bodyLoc);
+                    S7794_Y* y = bip->BGSBodyPartData_GetBodyPart(bodyLoc);
                     if (y)
                         DAT_00f70a50 = y->unk63;
                 }
             }
         }
     }
-    if (pickedRef && pickedRef == best && FUN_006f6c90() && FUN_006f6c90()->unkf4 > 2)
+    if (pickedRef && pickedRef == best && Actor_GetCurrentWeapon() && Actor_GetCurrentWeapon()->unkf4 > 2)
         best = 0;
     lookTarget = best;
     NiPoint3 d;
     float dist;
     farHit = pickedRef ? ((d = *pickedRef->GetPos() - pos, dist = sqrtf(d.x * d.x + d.y * d.y + d.z * d.z)) > DAT_01075b24->unk18 ? 1 : 0) : 0;
-    FUN_00773160();
-    FUN_00773290();
+    PlayerCharacter_UpdateImageSpaceIronsights();
+    PlayerCharacter_UpdateImageSpaceVATS();
 }
 }   // namespace f3m_007794b0

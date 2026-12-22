@@ -1820,7 +1820,7 @@ struct Shape {
     virtual void GetAabb(const Transform& transform,float tolerance,Aabb& result) const;
 };
 
-namespace g2403 { void __cdecl FUN_00901e90(void* array,int capacity,int elementBytes); }
+namespace g2403 { void __cdecl hkArrayUtil__reserve(void* array,int capacity,int elementBytes); }
 
 template<class T> struct Array {
     T* data;
@@ -1832,7 +1832,7 @@ template<class T> struct Array {
         if (capacity<needed) {
             int grown=capacity*2;
             int target=(needed<grown)?grown:needed;
-            g2403::FUN_00901e90(this,target,sizeof(T));
+            g2403::hkArrayUtil__reserve(this,target,sizeof(T));
         }
     }
     __forceinline void Resize(int count) {Reserve(count);size=count;}

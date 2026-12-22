@@ -24,15 +24,15 @@ public:
     long m_lCount;
 };
 
-void FUN_00422ab0();
+void NiTAbstractPoolAllocator_CreateFreeMem();
 
 extern char DAT_00e05280[];
 
 struct Tile
 {
-    float FUN_00becf40(int trait);
+    float Tile_GetFloat(int trait);
     void FUN_00bee190(int trait, float value, int update);
-    void FUN_00bf11a0(int trait, char* text, int update);
+    void Tile_Set(int trait, char* text, int update);
 };
 
 struct Node
@@ -69,7 +69,7 @@ struct MenuOwner
     Node* m_pkTail;
     unsigned int m_uiCount;
     Tile* Menu_RenderTemplate(void* parent, char* name, int flags);
-    void FUN_00640b80(unsigned int count, char** texts);
+    void HackingMenu_ScrollLog(unsigned int count, char** texts);
 };
 
 typedef PoolAllocatorBase<unsigned int> Pool;
@@ -82,7 +82,7 @@ static __forceinline Node* NewNode()
         entry = Pool::ms_pFreeList;
     else
     {
-        FUN_00422ab0();
+        NiTAbstractPoolAllocator_CreateFreeMem();
         entry = Pool::ms_pFreeList;
     }
     Pool::ms_pFreeList = entry->m_pkNext;
@@ -107,7 +107,7 @@ static __forceinline void AddTail(MenuOwner* list, Tile* tile)
 
 // pdb: HackingMenu::ScrollLog | HackingMenu.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aiTicks, pNewEntries
-void MenuOwner::FUN_00640b80(unsigned int count, char** texts)
+void MenuOwner::HackingMenu_ScrollLog(unsigned int count, char** texts)
 {
     Iterator it(this->m_pkHead);
     if (it.node)
@@ -116,7 +116,7 @@ void MenuOwner::FUN_00640b80(unsigned int count, char** texts)
         do
         {
             Tile* tile = it.Next();
-            tile->FUN_00bee190(0xfac, acc + tile->FUN_00becf40(0xfac), 1);
+            tile->FUN_00bee190(0xfac, acc + tile->Tile_GetFloat(0xfac), 1);
         } while (it.node);
     }
 
@@ -124,7 +124,7 @@ void MenuOwner::FUN_00640b80(unsigned int count, char** texts)
     {
         Tile* tile = Menu_RenderTemplate(this->unk118, DAT_00e05280, 0);
         tile->FUN_00bee190(0xfac, (float)(count - i - 1), 1);
-        tile->FUN_00bf11a0(0xfc4, texts[i], 1);
+        tile->Tile_Set(0xfc4, texts[i], 1);
         AddTail(this, tile);
     }
 }

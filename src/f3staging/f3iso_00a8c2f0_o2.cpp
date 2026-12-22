@@ -44,7 +44,7 @@ struct ThreadMemory {
     int rowToSize[17];
     char smallSizeToRow[513];
     int largeSizeToRow[8];
-    void* FUN_008f6800(int sizeClass, MemoryClass category) throw();
+    void* hkThreadMemory_onRowEmpty(int sizeClass, MemoryClass category) throw();
     void* allocateMonitorNode() {
         Bucket& bucket = buckets[6];
         if (bucket.first) {
@@ -53,7 +53,7 @@ struct ThreadMemory {
             bucket.first = result->next;
             return result;
         }
-        return FUN_008f6800(6, MEMORY_CLASS_MONITOR);
+        return hkThreadMemory_onRowEmpty(6, MEMORY_CLASS_MONITOR);
     }
 };
 
@@ -87,7 +87,7 @@ struct FUN_00a8d060 {
 typedef FUN_00a8d060 MonitorNode;
 
 // pdb: findChildWithHint | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, objrun, medium, conflict (skyrim: hkDefaultMemoryTracker::ClassAlloc::operator==)
-static bool FUN_00a8c2f0(const char* name, int& hint, const MonitorNode* parent)
+static bool findChildWithHint(const char* name, int& hint, const MonitorNode* parent)
 {
     if (parent->children.size > hint && hkString_strCmp(parent->children[hint]->name, name) == 0)
         return true;
@@ -100,7 +100,7 @@ static bool FUN_00a8c2f0(const char* name, int& hint, const MonitorNode* parent)
     return false;
 }
 
-void __cdecl FUN_00a8d1f0(MonitorNode* destination, MonitorNode* source,
+void __cdecl mergeSubTree(MonitorNode* destination, MonitorNode* source,
                           int hint, int sourceTimer, float blend)
 {
     int timer = hint;
@@ -114,7 +114,7 @@ void __cdecl FUN_00a8d1f0(MonitorNode* destination, MonitorNode* source,
         do {
             MonitorNode* sourceChild = source->children[i];
             MonitorNode* result;
-            if (!FUN_00a8c2f0(source->children[i]->name, hint, destination)) {
+            if (!findChildWithHint(source->children[i]->name, hint, destination)) {
                 void* storage = MonitorNode::operator new(sizeof(MonitorNode));
                 if (storage) {
                     MonitorNode::NodeType kind = static_cast<MonitorNode::NodeType>(sourceChild->type);
@@ -127,7 +127,7 @@ void __cdecl FUN_00a8d1f0(MonitorNode* destination, MonitorNode* source,
             }
             result->values[timer] = static_cast<float>(sourceChild->values[sourceTimer] * weight + result->values[timer]);
             result->counts[timer] = sourceChild->counts[sourceTimer];
-            FUN_00a8d1f0(result, sourceChild, timer, sourceTimer, blend);
+            mergeSubTree(result, sourceChild, timer, sourceTimer, blend);
             size = source->children.size;
             if (hint < size - 1)
                 ++hint;

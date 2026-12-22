@@ -598,7 +598,7 @@ struct LBTile;
 struct LBTileValue
 {
     void RemoveFromReactions();
-    void FUN_00a09130(int aiOperator, LBTile* apTile, int aiID);
+    void finishLoadedObjecthkpBvShape(int aiOperator, LBTile* apTile, int aiID);
     void AppendFloatAction(int aiOperator, float afValue);
     void FUN_00a09410(int aiFlag);
 };
@@ -732,7 +732,7 @@ struct OpenTile
 struct HighlightTile;
 struct HighlightValue
 {
-    void FUN_00a09130(int trait, HighlightTile* tile, int sourceTrait);
+    void finishLoadedObjecthkpBvShape(int trait, HighlightTile* tile, int sourceTrait);
     void FUN_00a09410(int mode);
 };
 struct HighlightTile
@@ -741,7 +741,7 @@ struct HighlightTile
     bool GetSpeechChallengeFailure();
     HighlightTile* FUN_00a03da0(const char* name);
     void FUN_0071aa60(bool visible);
-    void FUN_00a07530(int flags);
+    void cleanupLoadedObjecthkpMultiRayShape(int flags);
     void FUN_00700320(const char* trait, int value);
 };
 
@@ -883,13 +883,14 @@ int __cdecl FUN_00406f60(StrMem*, const char*, ...);
 }  // namespace fnv_00758ad0
 
 // @f3 0x004a5280
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004a5280 {
 int __cdecl FUN_00509780(void* a);
 
 class S_0050a0f0
 {
 public:
-    int __thiscall FUN_0050a0f0(int aiValue);
+    int __thiscall BGSImpactDataSet_GetImpactData(int aiValue);
 };
 
 class BGSExplosion
@@ -933,17 +934,17 @@ class BGSExplosion
     S_0050a0f0* unk90;
 
 public:
-    int __thiscall FUN_004a5280(void* a);
+    int __thiscall BGSExplosion_GetImpactData(void* a);
 };
 
 // pdb: BGSExplosion::GetImpactData | BGSExplosion.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aehkMatType
-int __thiscall BGSExplosion::FUN_004a5280(void* a)
+int __thiscall BGSExplosion::BGSExplosion_GetImpactData(void* a)
 {
     int r = 0;
     S_0050a0f0* p = unk90;
     if (p)
-        r = p->FUN_0050a0f0(FUN_00509780(a));
+        r = p->BGSImpactDataSet_GetImpactData(FUN_00509780(a));
     return r;
 }
 

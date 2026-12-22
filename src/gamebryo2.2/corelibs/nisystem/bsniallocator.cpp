@@ -76,7 +76,7 @@ void* BSNiAllocator::Destroy(unsigned int flags)
 
 struct SpawnHeap_cls
 {
-    char* __thiscall FUN_00aa4150(char* pBase, int iSize);
+    char* __thiscall MemoryManager_Reallocate(char* pBase, int iSize);
     char* __thiscall FUN_00aa4200(char* pBlock, int a2, int a3, int a4, int a5);
 };
 
@@ -97,7 +97,7 @@ char* __stdcall ResizeHeapBlock(char* pBlock, int* pSize, unsigned char* pAdjust
         {
             unsigned char ucHeader = (unsigned char)pBlock[-1];
             char* base = pBlock - ucHeader;
-            char* r = heap->FUN_00aa4150(base, ucAdjust + sz);
+            char* r = heap->MemoryManager_Reallocate(base, ucAdjust + sz);
             unsigned char adj = ucAdjust - (unsigned char)((ucAdjust - 1) & (unsigned char)(unsigned long)r);
             r += adj;
             r[-1] = (char)adj;
@@ -204,7 +204,7 @@ extern BAA2420MemoryManager g_kAA2420MemoryManager;
 
 // @fnv 0x00aa2420
 // pdb: BSNiAllocator::ReallocateExternal | BSNiAllocator.obj | tesv_win, vtable, medium
-void* __stdcall FUN_00aa2420(void* pvMem, unsigned int& uiSize, unsigned char& ucAlignment, int aiAllocationType,
+void* __stdcall BSNiAllocator_ReallocateExternal(void* pvMem, unsigned int& uiSize, unsigned char& ucAlignment, int aiAllocationType,
                              bool bProvideSize, unsigned int uiCurrentSize, const char* pcFile, int iLine,
                              const char* pcFunction)
 {

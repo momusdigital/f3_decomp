@@ -29,13 +29,13 @@ class BSAudioManager
 public:
     typedef void (__cdecl *SoundCallback)(void*);
     bool SetCompletionCallback(unsigned int soundHandle, SoundCallback callback, void* userData);
-    void FUN_00bd24f0(unsigned int command, unsigned int soundHandle, void* userData,
+    void BSAudioManager_ComposeMessage(unsigned int command, unsigned int soundHandle, void* userData,
                       SoundCallback callback, NiPointer<NiAVObject> object, NiPoint3 position);
 };
 
 // pdb: BSAudioManager::SetCompletionCallback | BSAudioManager.obj | fnv360_1110_retail, call_seq + bridge(call_gap|call_gap), high
 bool BSAudioManager::SetCompletionCallback(unsigned int soundHandle, SoundCallback callback, void* userData)
 {
-    FUN_00bd24f0(0x3a, soundHandle, userData, callback, static_cast<NiAVObject*>(0), FNV_NiPoint3Zero);
+    BSAudioManager_ComposeMessage(0x3a, soundHandle, userData, callback, static_cast<NiAVObject*>(0), FNV_NiPoint3Zero);
     return true;
 }

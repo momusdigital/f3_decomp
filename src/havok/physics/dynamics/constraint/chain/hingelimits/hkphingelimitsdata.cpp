@@ -3,17 +3,17 @@
 
 #include "havok/hkpHingeLimitsData.h"
 
-extern "C" void __cdecl FUN_00d21a60(void* a, int b, int c);
+extern "C" void __cdecl hkpConstraintData_getConstraintInfoUtil(void* a, int b, int c);
 struct hkPhingeLimitsData : public hkpHingeLimitsData
 {
-    void __thiscall FUN_00d52f10(int arg);
+    void __thiscall hkpHingeLimitsData_getConstraintInfo(int arg);
 };
 // @fnv 0x00d52f10
 // pdb: hkpHingeLimitsData::getConstraintInfo | hkpHingeLimitsData.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: infoOut
-void __thiscall hkPhingeLimitsData::FUN_00d52f10(int arg)
+void __thiscall hkPhingeLimitsData::hkpHingeLimitsData_getConstraintInfo(int arg)
 {
-    FUN_00d21a60(&m_kBridgeAtoms, 0x84, arg);
+    hkpConstraintData_getConstraintInfoUtil(&m_kBridgeAtoms, 0x84, arg);
 }
 
 struct hkHingeLimitsData
@@ -74,12 +74,12 @@ class hkpConstraintFramesD52F
     hkRotationD52F m_kRotationA;
     hkRotationD52F m_kRotationB;
 
-    hkBoolD52F FUN_00d52f50() const;
+    hkBoolD52F hkpHingeLimitsData_isValid() const;
 };
 
 // @fnv 0x00d52f50
-// Proposed name (inferred, medium confidence): hkpHingeLimitsData::isValid
-hkBoolD52F hkpConstraintFramesD52F::FUN_00d52f50() const
+// name: inferred, medium confidence: hkpHingeLimitsData::isValid
+hkBoolD52F hkpConstraintFramesD52F::hkpHingeLimitsData_isValid() const
 {
     return m_kRotationA.IsOrthonormal(0.001f) && m_kRotationB.IsOrthonormal(0.001f);
 }

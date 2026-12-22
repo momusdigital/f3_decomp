@@ -212,13 +212,13 @@ struct FUN_00d1ecc0_Class
     unsigned char m_Padding[0xc0];
     float m_InertiaLocal;
 
-    void FUN_00d1ecc0(FUN_00d1ecc0_Matrix& inertia) const;
+    void hkpSphereMotion_getInertiaLocal(FUN_00d1ecc0_Matrix& inertia) const;
 };
 
 // Writes to inertia three rows of four floats with 1/m_InertiaLocal at indices 0, 5 and 10 and zeros elsewhere.
 // @f3 0x0099d440
-// Proposed name (inferred, medium confidence): hkpSphereMotion::getInertiaLocal
-void FUN_00d1ecc0_Class::FUN_00d1ecc0(FUN_00d1ecc0_Matrix& inertia) const
+// name: inferred, medium confidence: hkpSphereMotion::getInertiaLocal
+void FUN_00d1ecc0_Class::hkpSphereMotion_getInertiaLocal(FUN_00d1ecc0_Matrix& inertia) const
 {
     const float value = 1.0f / m_InertiaLocal;
     const __m128 zero = _mm_setzero_ps();

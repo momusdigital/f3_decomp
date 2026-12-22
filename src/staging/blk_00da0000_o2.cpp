@@ -37,13 +37,13 @@ extern int DAT_010d6014;
 
 struct FUN_00db7ab0_class
 {
-    void* __thiscall FUN_00db7ab0(void* a, void* b, void* c);
+    void* __thiscall hkStaticClassNameRegistry_Constructor(void* a, void* b, void* c);
 };
 
 // @fnv 0x00db7ab0
 // pdb: hkStaticClassNameRegistry::hkStaticClassNameRegistry | hkStaticClassNameRegistry.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: classes, classVersion, name
-void* __thiscall FUN_00db7ab0_class::FUN_00db7ab0(void* a, void* b, void* c)
+void* __thiscall FUN_00db7ab0_class::hkStaticClassNameRegistry_Constructor(void* a, void* b, void* c)
 {
     *(short*)((char*)this + 6) = 1;
     *(int*)((char*)this + 12) = (int)a;
@@ -93,19 +93,20 @@ int __cdecl Crc32ShiftRight8(unsigned int uiValue)
     return uiValue;
 }
 
-void __cdecl FUN_00da6dc0(void*);
-void __cdecl FUN_00da6de0(void*);
-void __cdecl FUN_00da6e30(void*);
-void __cdecl FUN_00da6e60(void*);
+void __cdecl hkListAgent3_destroy(void*);
+void __cdecl hkListAgent3_calcStatistics(void*);
+void __cdecl hkListAgent3_warpTime(void*);
+void __cdecl hkListAgent3_updateFilter(void*);
 void __cdecl BuildEventIndex(void);
 void* __cdecl InitAndReturnTail(void* a, void* b, void* c);
-void* __cdecl FUN_00da6e10(void* a, void* b, void* c);
+void* __cdecl hkListAgent3_invalidateTim(void* a, void* b, void* c);
 
 // Fills the object at p with function pointers at fixed offsets, zeroes several pointer slots and sets the byte at offset 0x30 to 1.
 // @fnv 0x00da6fd0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkListAgent3::initAgentFunc | hkpListAgent3.obj | fnv360_0822_retail, objrun_prop, low, conflict (skyrim: hkpCollectionAgent3::initAgentFunc)
 // pdb params: f
-void __cdecl FUN_00da6fd0(void* apObject)
+void __cdecl hkListAgent3_initAgentFunc(void* apObject)
 {
     char* b = (char*)apObject;
     *(void**)(b + 0) = &InitAndReturnTail;
@@ -115,11 +116,11 @@ void __cdecl FUN_00da6fd0(void* apObject)
     *(void**)(b + 0xc) = 0;
     *(void**)(b + 0x10) = 0;
     *(void**)(b + 0x14) = 0;
-    *(void**)(b + 0x18) = &FUN_00da6e60;
-    *(void**)(b + 0x1c) = &FUN_00da6de0;
-    *(void**)(b + 0x20) = &FUN_00da6e10;
-    *(void**)(b + 0x24) = &FUN_00da6e30;
-    *(void**)(b + 0x4) = &FUN_00da6dc0;
+    *(void**)(b + 0x18) = &hkListAgent3_updateFilter;
+    *(void**)(b + 0x1c) = &hkListAgent3_calcStatistics;
+    *(void**)(b + 0x20) = &hkListAgent3_invalidateTim;
+    *(void**)(b + 0x24) = &hkListAgent3_warpTime;
+    *(void**)(b + 0x4) = &hkListAgent3_destroy;
     *(unsigned char*)(b + 0x30) = 1;
 }
 
@@ -176,8 +177,9 @@ struct FUN_00da0720_Class
 };
 
 // @fnv 0x00da0720
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: cleanupLoadedObjecthkpPoweredChainMapper | hkpPoweredChainMapperClass.obj | fnv360_0822_retail, objrun_open, low
-void __cdecl FUN_00da0720(FUN_00da0720_Class* param_1)
+void __cdecl cleanupLoadedObjecthkpPoweredChainMapper(FUN_00da0720_Class* param_1)
 {
     param_1->vf00(0);
 }
@@ -453,8 +455,9 @@ void* __cdecl FUN_00da0970()
 extern void* DAT_012697cc;
 
 // @fnv 0x00da09a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: getVtablehkpSimulation | hkpDynamicsReflections.obj | tesv_win, objrun_open, low
-void* FUN_00da09a0()
+void* getVtablehkpSimulation()
 {
     return &DAT_012697cc;
 }
@@ -495,11 +498,12 @@ void* __cdecl FUN_00da0a20()
     return &DAT_0126988c;
 }
 
-// FUN_00da0a40 : a one-line function - getter
+// getVtablehkpLinearParametricCurve : a one-line function - getter
 extern int g_target_00da0a40;
 // @fnv 0x00da0a40
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: getVtablehkpLinearParametricCurve | hkpLinearParametricCurveClass.obj | fnv360_0822_retail, objrun_open, low
-void* FUN_00da0a40()
+void* getVtablehkpLinearParametricCurve()
 {
     return &g_target_00da0a40;
 }
@@ -557,7 +561,7 @@ struct FUN_00da0af0_Class
 
 // @fnv 0x00da0af0
 // pdb: cleanupLoadedObjecthkpStiffSpringChainData | hkpDynamicsReflections.obj | tesv_win, objrun, medium
-void __cdecl FUN_00da0af0(FUN_00da0af0_Class* param_1)
+void __cdecl cleanupLoadedObjecthkpStiffSpringChainData(FUN_00da0af0_Class* param_1)
 {
     param_1->vf00(0);
 }
@@ -668,12 +672,12 @@ class FUN_00db78a0_cls
     virtual void vSlot04();
     virtual void vSlot08();
     virtual void vSlot0c(void* field, void* item);
-    void FUN_00db78a0(FUN_00db78a0_item** a, void** b);
+    void hkVtableClassRegistry_registerList(FUN_00db78a0_item** a, void** b);
 };
 
 // @fnv 0x00db78a0
 // pdb: hkVtableClassRegistry::registerList | hkVtableClassRegistry.obj | tesv_win, call_seq, medium
-void FUN_00db78a0_cls::FUN_00db78a0(FUN_00db78a0_item** apItems, void** apValues)
+void FUN_00db78a0_cls::hkVtableClassRegistry_registerList(FUN_00db78a0_item** apItems, void** apValues)
 {
     FUN_00db78a0_item** p = apItems;
     if (*p == 0)
@@ -962,8 +966,9 @@ void __cdecl hkAgent1nMachine_VisitAllAgents(int a, int b, void* pvCallback);
 void __cdecl ProcessCollisionEntry();
 
 // @fnv 0x00da4900
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkAgentNmMachine_UpdateShapeCollectionFilter | hkpAgent1nMachine.obj | tesv_win, caller_sim, low
-void __cdecl FUN_00da4900(int a, int b)
+void __cdecl hkAgentNmMachine_UpdateShapeCollectionFilter(int a, int b)
 {
     hkAgent1nMachine_VisitAllAgents(a, b, reinterpret_cast<void*>(&ProcessCollisionEntry));
 }
@@ -972,7 +977,7 @@ void* __cdecl hkAgent1nMachine_InvalidateTim(void*, void*);
 // @fnv 0x00da6e10
 // pdb: hkListAgent3::invalidateTim | hkpListAgent3.obj | fnv360_0822_retail, objrun, medium
 // pdb params: entry, agentData, input
-void* __cdecl FUN_00da6e10(void* apUnused, void* b, void* c)
+void* __cdecl hkListAgent3_invalidateTim(void* apUnused, void* b, void* c)
 {
     return hkAgent1nMachine_InvalidateTim(b, c);
 }
@@ -1040,8 +1045,9 @@ void __cdecl FUN_00db7c00(FUN_00db7c00_obj* p)
 extern int DAT_01269b28;
 
 // @fnv 0x00db7c10
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: getVtablehkpTriangleShape | hkpCollideReflections.obj | tesv_win, objrun_open, low
-int* FUN_00db7c10()
+int* getVtablehkpTriangleShape()
 {
     return &DAT_01269b28;
 }
@@ -1224,12 +1230,12 @@ struct FUN_00db7c80_class
     int unk04;
     int unk08;
     int m_0c;
-    int* FUN_00db7c80();
+    int* NiMaterialResource_GetSemantic();
 };
 
 // @fnv 0x00db7c80
 // pdb: NiMaterialResource::GetSemantic | NiMaterialResource.obj | fnv360_0822_retail, call_gap_sim, medium
-int* FUN_00db7c80_class::FUN_00db7c80()
+int* FUN_00db7c80_class::NiMaterialResource_GetSemantic()
 {
     return &m_0c;
 }
@@ -1244,8 +1250,9 @@ void __cdecl hkAgent1nMachine_Destroy(void* a, void* b, void* c, void* d);
 
 // Calls hkAgent1nMachine_Destroy with arg2, arg5, arg3 and arg4; arg1 is unused.
 // @fnv 0x00da6dc0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkListAgent3::destroy | hkpListAgent3.obj | tesv_win, caller_sim, low
-void __cdecl FUN_00da6dc0(void* aUnused, void* arg2, void* arg3, void* arg4, void* arg5)
+void __cdecl hkListAgent3_destroy(void* aUnused, void* arg2, void* arg3, void* arg4, void* arg5)
 {
     hkAgent1nMachine_Destroy(arg2, arg5, arg3, arg4);
 }
@@ -1310,12 +1317,12 @@ struct DBBCBC0Target
     int unk20;
     int unk24;
 
-    int FUN_00dbbc00();
+    int NavMesh_GetParentCell();
 };
 
 // @fnv 0x00dbbc00
 // pdb: NavMesh::GetParentCell | NavMesh.obj | fnv360_0822_retail, call_seq, medium
-int DBBCBC0Target::FUN_00dbbc00()
+int DBBCBC0Target::NavMesh_GetParentCell()
 {
     return unk24;
 }

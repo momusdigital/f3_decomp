@@ -10,7 +10,7 @@ class hkCustomAttributes;
 class hkClassEnum
 {
   public:
-    void FUN_00db7600(class hkStreamWriter* writer) const;  // declared for the original code (decl_variants.py)
+    void hkClassEnum_writeSignature(class hkStreamWriter* writer) const;  // declared for the original code (decl_variants.py)
 
   public:
     enum FlagValues

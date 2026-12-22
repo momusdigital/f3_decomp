@@ -44,7 +44,7 @@ extern int DAT_01075fdc;
 extern int DAT_01075f70;
 // pdb: CharGenMenu::TagSkillsFunc | CharGenMenu.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apTile, aeIndex
-void __cdecl FUN_00754530(Tile* tile, ActorValue::Index index)
+void __cdecl CharGenMenu_TagSkillsFunc(Tile* tile, ActorValue::Index index)
 {
     if (((TGF*)tile)->GetFloat(0xfac) == 0.0f)
         DAT_01075fdc = 0;

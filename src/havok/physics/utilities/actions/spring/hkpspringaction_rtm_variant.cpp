@@ -137,7 +137,7 @@ struct hkVector4D4D3
 {
     __m128 m_vComponents;
 
-    void FUN_00c7f690(const hkTransformD4D3& kT, const hkVector4D4D3& kV);
+    void hkVector4_setTransformedInversePos(const hkTransformD4D3& kT, const hkVector4D4D3& kV);
     void setSub4(const hkVector4D4D3& a, const hkVector4D4D3& b)
     {
         m_vComponents = _mm_sub_ps(a.m_vComponents, b.m_vComponents);
@@ -196,7 +196,7 @@ struct __declspec(align(16)) SpringVector
     {
         q = v;
     }
-    void __thiscall FUN_00c7f640(const void* transform, const hkVector4* local);
+    void __thiscall hkVector4_setTransformedPos_3(const void* transform, const hkVector4* local);
 };
 struct SpringMotion
 {
@@ -360,7 +360,7 @@ struct NativeSpringBody {
     char unknownD4[0xc];
     hkTransform transform;
 
-    void FUN_00917120(const NativeSpringVector* point, NativeSpringVector* velocity);
+    void hkpRigidBody_getPointVelocity(const NativeSpringVector* point, NativeSpringVector* velocity);
     void FUN_0090b500();
     void ApplyForce(float delta, const hkVector4& force, const NativeSpringVector& point)
     {
@@ -394,8 +394,8 @@ void SpringAction::hkpSpringAction_applyAction(const SpringStep& step)
         return;
     if (!m_bElastic && length > m_fRestLength)
         return;
-    a->FUN_00917120(&pointA, &velocityA);
-    b->FUN_00917120(&pointB, &velocityB);
+    a->hkpRigidBody_getPointVelocity(&pointA, &velocityA);
+    b->hkpRigidBody_getPointVelocity(&pointB, &velocityB);
     NativeSpringVector velocity;
     velocity.SetDifference(velocityB, velocityA);
     float force = (length - m_fRestLength) * m_fSpringStrength

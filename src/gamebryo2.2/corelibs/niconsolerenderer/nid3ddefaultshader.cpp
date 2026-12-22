@@ -60,14 +60,15 @@ struct ShaderStandIn
 {
     unsigned int CreateShaderPass(void* pkGeometry, void* pkSkin, void* pkRendererData, void* pkState, void* pkEffects,
                                   void* kWorld, void* kWorldBound);
-    unsigned int FUN_00e7cc10(void* pkGeometry, void* pkSkin, void* pkRendererData, void* pkState, void* pkEffects,
+    unsigned int NiD3DDefaultShader_UpdatePipeline(void* pkGeometry, void* pkSkin, void* pkRendererData, void* pkState, void* pkEffects,
                               void* kWorld, void* kWorldBound);
 };
 // Calls the virtual function at vtable slot 59 on this, then forwards all arguments to CreateShaderPass and returns its result.
 // @fnv 0x00e7cc10
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DDefaultShader::UpdatePipeline | NiD3DDefaultShader.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkGeometry, pkSkin, pkRendererData, pkState, pkEffects, kWorld, kWorldBound
-unsigned int ShaderStandIn::FUN_00e7cc10(void* pkGeometry, void* pkSkin, void* pkRendererData, void* pkState,
+unsigned int ShaderStandIn::NiD3DDefaultShader_UpdatePipeline(void* pkGeometry, void* pkSkin, void* pkRendererData, void* pkState,
                                          void* pkEffects, void* kWorld, void* kWorldBound)
 {
     ((void(__thiscall*)(ShaderStandIn*))(*(void***)this)[59])(this);
@@ -787,13 +788,14 @@ struct S_00e7c720_Shader
     int unk48;
     unsigned int unk4c;
     unsigned int FUN_00e81170(void*, void*, void*, S_00e7c720_State*, void*, void*, void*);
-    unsigned int FUN_00e7c720(void*, void*, void*, S_00e7c720_State*, void*, void*, void*);
+    unsigned int NiD3DDefaultShader_PreProcessPipeline(void*, void*, void*, S_00e7c720_State*, void*, void*, void*);
 };
 // Calls f02 on unk1c, invokes ApplyRenderModes on unk18->unk8c8 with a5 and a4->unk14, runs FUN_00e81170, stores unk1c->f27(0x89) in unk4c and returns its result.
 // @fnv 0x00e7c720
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DDefaultShader::PreProcessPipeline | NiD3DDefaultShader.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: pkGeometry, pkSkin, pkRendererData, pkState, pkEffects, kWorld, kWorldBound
-unsigned int S_00e7c720_Shader::FUN_00e7c720(void* apArg1, void* apArg2, void* apArg3, S_00e7c720_State* apState,
+unsigned int S_00e7c720_Shader::NiD3DDefaultShader_PreProcessPipeline(void* apArg1, void* apArg2, void* apArg3, S_00e7c720_State* apState,
                                              void* apArg5, void* apArg6, void* apArg7)
 {
     unk1c->f02(apState);

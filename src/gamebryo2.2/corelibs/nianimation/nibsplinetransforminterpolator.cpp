@@ -173,7 +173,7 @@ struct FUN_00a50090_obj
 // @fnv 0x00a50090
 // pdb: NiBSplineTransformInterpolator::GetChannelPosed | NiBSplineTransformInterpolator.obj | fnv360_0822_retail, objrun, medium
 // pdb params: usChannel
-bool __fastcall FUN_00a50090(FUN_00a50090_obj* self, int, unsigned short usChannel)
+bool __fastcall NiBSplineTransformInterpolator_GetChannelPosed(FUN_00a50090_obj* self, int, unsigned short usChannel)
 {
     switch (usChannel)
     {
@@ -262,9 +262,10 @@ struct FUN_00a501b0_obj
 };
 // Returns true if the object passes NiBSplineInterpolator_IsEqual, its quaternion matches, and the trans, rot and scale CP handles all match the other object's.
 // @fnv 0x00a501b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBSplineTransformInterpolator::IsEqual | NiBSplineTransformInterpolator.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkObject
-bool __fastcall FUN_00a501b0(FUN_00a501b0_obj* self, int, FUN_00a501b0_obj* pkObject)
+bool __fastcall NiBSplineTransformInterpolator_IsEqual(FUN_00a501b0_obj* self, int, FUN_00a501b0_obj* pkObject)
 {
     if (self->NiBSplineInterpolator_IsEqual(pkObject) && self->m_kDefaultTransform.Equals(&pkObject->m_kDefaultTransform) &&
         pkObject->m_kTransCPHandle == self->m_kTransCPHandle && pkObject->m_kRotCPHandle == self->m_kRotCPHandle &&
@@ -273,7 +274,7 @@ bool __fastcall FUN_00a501b0(FUN_00a501b0_obj* self, int, FUN_00a501b0_obj* pkOb
     return false;
 }
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
 struct FUN_00a50070_cls
 {
@@ -291,7 +292,7 @@ FUN_00a50070_cls* FUN_00a50070_cls::Destroy(unsigned char acFlags)
     BaseCleanup();
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x48);
+        NiMemObject_OperatorDelete(this, 0x48);
     }
     return this;
 }
@@ -325,7 +326,7 @@ struct SplineTransform
 };
 struct SplineData
 {
-    void FUN_00a52550(float, float*, unsigned, void*, unsigned);
+    void NiBSplineData_GetValueDegree3(float, float*, unsigned, void*, unsigned);
 };
 struct SplineWork
 {
@@ -355,19 +356,19 @@ bool SplineWork::NiBSplineTransformInterpolator_Update(float time, void*, Spline
     float values[4];
     if (translationHandle != 0xffff)
     {
-        data->FUN_00a52550(ratio, values, 3, basis, translationHandle);
+        data->NiBSplineData_GetValueDegree3(ratio, values, 3, basis, translationHandle);
         transform.translation = SplineVector(values[0], values[1], values[2]);
     }
     if (rotationHandle != 0xffff)
     {
-        data->FUN_00a52550(ratio, values, 4, basis, rotationHandle);
+        data->NiBSplineData_GetValueDegree3(ratio, values, 4, basis, rotationHandle);
         SplineQuaternion quat(values[0], values[1], values[2], values[3]);
         quat.NormalizeQuaternion();
         transform.rotation = quat;
     }
     if (scaleHandle != 0xffff)
     {
-        data->FUN_00a52550(ratio, values, 1, basis, scaleHandle);
+        data->NiBSplineData_GetValueDegree3(ratio, values, 1, basis, scaleHandle);
         transform.scale = values[0];
     }
     output = transform;
@@ -614,8 +615,8 @@ extern unsigned int _DAT_011f3fe4;
 extern unsigned char _DAT_010996bc;
 extern unsigned char _DAT_010996ac;
 extern unsigned char _DAT_01099698;
-unsigned int __cdecl FUN_00a7d330(unsigned int);
-unsigned int __cdecl FUN_00a7d510(const unsigned char*, unsigned int);
+unsigned int __cdecl NiGetViewerString_2(unsigned int);
+unsigned int __cdecl NiGetViewerString_7(const unsigned char*, unsigned int);
 
 struct BinaryStreamPosition
 {
@@ -625,16 +626,16 @@ struct BinaryStreamPosition
     unsigned short unk0A;
     unsigned short unk0C;
     unsigned short unk0E;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, unsigned int*);
+    void NiTArray_SetSize_3(unsigned int);
+    void NiTArray_SetAt(unsigned int, unsigned int*);
 };
 struct BSplineBaseCalls : NiBSplineInterpolator
 {
-    void FUN_00a58200(NiStream&);
+    void NiBSplineInterpolator_GetViewerStrings(NiStream&);
 };
 struct QuatLoadCalls : NiQuatTransform
 {
-    void FUN_00a38cb0(NiStream&);
+    void NiQuatTransform_GetViewerStrings(NiStream&);
 };
 struct BSplineTransformLoad : NiBSplineTransformInterpolator
 {
@@ -646,32 +647,32 @@ struct BSplineTransformLoad : NiBSplineTransformInterpolator
 // pdb params: pkStrings
 void BSplineTransformLoad::LoadBSplineTransform(NiStream& stream)
 {
-    reinterpret_cast<BSplineBaseCalls*>(this)->FUN_00a58200(stream);
+    reinterpret_cast<BSplineBaseCalls*>(this)->NiBSplineInterpolator_GetViewerStrings(stream);
     BinaryStreamPosition& pos = reinterpret_cast<BinaryStreamPosition&>(stream);
-    unsigned int value = FUN_00a7d330(_DAT_011f3fe4);
+    unsigned int value = NiGetViewerString_2(_DAT_011f3fe4);
     unsigned int index = pos.unk0A;
     if (index >= pos.unk08)
-        pos.FUN_0096ad30(index + pos.unk0E);
-    pos.FUN_0096ae90(index, &value);
+        pos.NiTArray_SetSize_3(index + pos.unk0E);
+    pos.NiTArray_SetAt(index, &value);
 
-    reinterpret_cast<QuatLoadCalls&>(m_kTransform).FUN_00a38cb0(stream);
-    value = FUN_00a7d510(&_DAT_010996bc, m_uiTranslationHandle);
+    reinterpret_cast<QuatLoadCalls&>(m_kTransform).NiQuatTransform_GetViewerStrings(stream);
+    value = NiGetViewerString_7(&_DAT_010996bc, m_uiTranslationHandle);
     index = pos.unk0A;
     if (index >= pos.unk08)
-        pos.FUN_0096ad30(index + pos.unk0E);
-    pos.FUN_0096ae90(index, &value);
+        pos.NiTArray_SetSize_3(index + pos.unk0E);
+    pos.NiTArray_SetAt(index, &value);
 
-    value = FUN_00a7d510(&_DAT_010996ac, m_uiRotationHandle);
+    value = NiGetViewerString_7(&_DAT_010996ac, m_uiRotationHandle);
     index = pos.unk0A;
     if (index >= pos.unk08)
-        pos.FUN_0096ad30(index + pos.unk0E);
-    pos.FUN_0096ae90(index, &value);
+        pos.NiTArray_SetSize_3(index + pos.unk0E);
+    pos.NiTArray_SetAt(index, &value);
 
-    value = FUN_00a7d510(&_DAT_01099698, m_uiScaleHandle);
+    value = NiGetViewerString_7(&_DAT_01099698, m_uiScaleHandle);
     index = pos.unk0A;
     if (index >= pos.unk08)
-        pos.FUN_0096ad30(index + pos.unk0E);
-    pos.FUN_0096ae90(index, &value);
+        pos.NiTArray_SetSize_3(index + pos.unk0E);
+    pos.NiTArray_SetAt(index, &value);
 }
 
 extern float g_fInitA;
@@ -694,13 +695,13 @@ struct FUN_00a57f20_cls
     void* m_14;
     void* m_18;
 
-    FUN_00a57f20_cls* FUN_00a57f20(void* a, void* b);
+    FUN_00a57f20_cls* NiBSplineInterpolator_Constructor(void* a, void* b);
 };
 
 // @fnv 0x00a57f20
 // pdb: NiBSplineInterpolator::NiBSplineInterpolator | NiBSplineInterpolator.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: pkData, pkBasisData
-FUN_00a57f20_cls* FUN_00a57f20_cls::FUN_00a57f20(void* pFirst, void* pSecond)
+FUN_00a57f20_cls* FUN_00a57f20_cls::NiBSplineInterpolator_Constructor(void* pFirst, void* pSecond)
 {
     reinterpret_cast<FUN_00a57f20_base*>(this)->Init();
     m_0c = g_fInitA;
@@ -739,7 +740,7 @@ struct FUN_00a57fd0_fields
     float value10;
     FUN_00a57fd0_ref* object14;
     FUN_00a57fd0_ref* object18;
-    void FUN_00aa1000(FUN_00a50110_obj*, FUN_00a50110_proc&);
+    void NiInterpolator_CopyMembers(FUN_00a50110_obj*, FUN_00a50110_proc&);
 };
 
 // @fnv 0x00a57fd0
@@ -748,7 +749,7 @@ void FUN_00a50110_obj::NiBSplineInterpolator_CopyMembers(FUN_00a50110_obj* desti
 {
     FUN_00a57fd0_fields* source = reinterpret_cast<FUN_00a57fd0_fields*>(this);
     FUN_00a57fd0_fields* target = reinterpret_cast<FUN_00a57fd0_fields*>(destination);
-    source->FUN_00aa1000(destination, cloning);
+    source->NiInterpolator_CopyMembers(destination, cloning);
     target->value10 = source->value10;
     target->value0c = source->value0c;
 

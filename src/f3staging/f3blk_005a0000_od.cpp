@@ -101,9 +101,9 @@ struct ThisObj {
     CompDesc description;
     CompTexture icon;
     BSStringT<char> animName;
-    void FUN_00454410(FileObj* file);
+    void TESForm_LoadForm_2(FileObj* file);
     void TESForm_SetInitialized(char flag);
-    bool FUN_005a2aa0(FileObj* file);
+    bool ActorValueInfo_Load(FileObj* file);
 };
 
 struct FileObj {
@@ -262,21 +262,21 @@ struct FileObj {
     char TESFile_GetTESForm();
     int TESFile_GetTESChunk();
     char TESFile_NextChunk();
-    void FUN_00447d60(char* buf, int len);
+    void TESFile_GetChunkData_2(char* buf, int len);
 };
 
 void FUN_00453570(CompDesc* desc, FileObj* file);
-void FUN_00456560(CompFullName* name, FileObj* file);
+void TESFullName_LoadFullNameChunk(CompFullName* name, FileObj* file);
 void TESTexture_LoadTextureChunk(CompTexture* icon, FileObj* file);
 
 // pdb: ActorValueInfo::Load | ActorValue.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool ThisObj::FUN_005a2aa0(FileObj* file)
+bool ThisObj::ActorValueInfo_Load(FileObj* file)
 {
     if (file->TESFile_GetTESForm() != 'Y')
         return false;
 
-    FUN_00454410(file);
+    TESForm_LoadForm_2(file);
     TESForm_SetInitialized(0);
 
     int type = file->TESFile_GetTESChunk();
@@ -288,7 +288,7 @@ bool ThisObj::FUN_005a2aa0(FileObj* file)
                 break;
             case 0x44494445: {
                 char* buf = (char*)_alloca(file->unk25c);
-                file->FUN_00447d60(buf, 0x200);
+                file->TESFile_GetChunkData_2(buf, 0x200);
                 v77(buf);
                 break;
             }
@@ -296,7 +296,7 @@ bool ThisObj::FUN_005a2aa0(FileObj* file)
                 FUN_00453570(this ? &description : 0, file);
                 break;
             case 0x4c4c5546:
-                FUN_00456560(this ? &fullName : 0, file);
+                TESFullName_LoadFullNameChunk(this ? &fullName : 0, file);
                 break;
             case 0x4e4f4349:
                 TESTexture_LoadTextureChunk(this ? &icon : 0, file);
@@ -304,7 +304,7 @@ bool ThisObj::FUN_005a2aa0(FileObj* file)
             case 0x4d414e41:
                 if (file->unk25c) {
                     char* p = (char*)_alloca(file->unk25c);
-                    file->FUN_00447d60(p, 0);
+                    file->TESFile_GetChunkData_2(p, 0);
                     animName.Set(p, 0);
                 } else
                     animName.Set("", 0);

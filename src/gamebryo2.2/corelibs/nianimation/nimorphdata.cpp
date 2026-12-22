@@ -25,11 +25,11 @@ struct NiMorphData
 {
     char _pad[16];
     void* m_pMorphTargets;
-    void* FUN_00a41a00(unsigned int);
+    void* NiMorphData_ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x00a41a00
 // pdb: NiMorphData::`scalar deleting destructor' | NiMorphData.obj | fnv360_0822_retail, objrun, high
-void* NiMorphData::FUN_00a41a00(unsigned int auiFlags)
+void* NiMorphData::NiMorphData_ScalarDeletingDestructor(unsigned int auiFlags)
 {
     void* p = m_pMorphTargets;
     *(void**)this = (void*)&DAT_010976fc;
@@ -72,13 +72,14 @@ struct NiMorphData : NiObject
     unsigned int m_uiNumTargets;
     unsigned int _pad0C;
     MorphTarget* m_pMorphTargets;
-    bool __thiscall FUN_00a41710(NiStream& kStream);
+    bool __thiscall NiMorphData_RegisterStreamables(NiStream& kStream);
 };
 // Registers the base object's streamables, then streams the _04 field of each morph target, returning false if registration fails.
 // @fnv 0x00a41710
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMorphData::RegisterStreamables | NiMorphData.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: stream
-bool __thiscall NiMorphData::FUN_00a41710(NiStream& kStream)
+bool __thiscall NiMorphData::NiMorphData_RegisterStreamables(NiStream& kStream)
 {
     if (!NiObject::RegisterStreamables(kStream))
         return false;
@@ -108,13 +109,13 @@ struct NiStream
 
 struct FUN_00a57850_shell
 {
-    void FUN_00a57850(NiStream& kStream);
+    void NiTextKey_RegisterStreamables(NiStream& kStream);
 };
 
 // @fnv 0x00a57850
 // pdb: NiTextKey::RegisterStreamables | NiTextKey.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: stream
-void FUN_00a57850_shell::FUN_00a57850(NiStream& kStream)
+void FUN_00a57850_shell::NiTextKey_RegisterStreamables(NiStream& kStream)
 {
     kStream.RegisterStreamable((void*)((char*)this + 4));
 }
@@ -145,7 +146,7 @@ extern void* DAT_00fdf1c4;
 
 struct GlobalMgr_b9415
 {
-    void FUN_00aa4060(int key);
+    void MemoryManager_Deallocate(int key);
 };
 
 struct RefItem_b9415
@@ -172,7 +173,7 @@ class FUN_00a41610_cls
 // pdb params: aMorphTargets, uiNumTargets, uiNumVertsPerTarget
 void FUN_00a41610_cls::ReleaseResources()
 {
-    ((GlobalMgr_b9415*)&DAT_011f6238)->FUN_00aa4060(m_00);
+    ((GlobalMgr_b9415*)&DAT_011f6238)->MemoryManager_Deallocate(m_00);
     ReleaseFn_b9415 pfnRelease = (ReleaseFn_b9415)DAT_00fdf1c4;
     RefItem_b9415* pRefItem = m_0c;
     if (pRefItem != 0)
@@ -187,7 +188,7 @@ void FUN_00a41610_cls::ReleaseResources()
 namespace fnv_00a41660 {
 struct MemoryManager_00a41660
 {
-    void __thiscall FUN_00aa4060(void*);
+    void __thiscall MemoryManager_Deallocate(void*);
 };
 extern MemoryManager_00a41660 DAT_011f6238;
 extern char* DAT_0109b220;
@@ -222,7 +223,7 @@ void* __thiscall Owner_00a41660::FUN_00a41660(unsigned char flags)
         while (--count >= 0)
         {
             --pEntry;
-            DAT_011f6238.FUN_00aa4060(pEntry->allocation);
+            DAT_011f6238.MemoryManager_Deallocate(pEntry->allocation);
             Reference_00a41660* ref = pEntry->reference;
             if (ref)
             {
@@ -235,12 +236,12 @@ void* __thiscall Owner_00a41660::FUN_00a41660(unsigned char flags)
         }
         void* header = (char*)this - 4;
         if (flags & 1)
-            DAT_011f6238.FUN_00aa4060(header);
+            DAT_011f6238.MemoryManager_Deallocate(header);
         return header;
     }
     ReleaseResources();
     if (flags & 1)
-        DAT_011f6238.FUN_00aa4060(this);
+        DAT_011f6238.MemoryManager_Deallocate(this);
     return this;
 }
 }  // namespace fnv_00a41660
@@ -600,8 +601,8 @@ struct MorphTarget
 
 extern "C" void* g_011f3e74;
 
-char* FUN_00a7d330(const char* pcName);
-char* FUN_00a7d510(const char* pcPrefix, unsigned int uiValue);
+char* NiGetViewerString_2(const char* pcName);
+char* NiGetViewerString_7(const char* pcPrefix, unsigned int uiValue);
 char* FUN_00a7d5e0(const char* pcPrefix, const char* pcValue);
 
 struct NiObjectBase
@@ -630,10 +631,10 @@ struct NiMorphDataV : NiObjectBase
 void NiMorphDataV::AppendToStrings(ViewerStrings* pkStrings)
 {
     NiObjectBase::AppendCameraPathEntries(pkStrings);
-    pkStrings->Add(FUN_00a7d330((const char*)g_011f3e74));
-    pkStrings->Add(FUN_00a7d510("m_uiNumTargets", m_uiNumTargets));
-    pkStrings->Add(FUN_00a7d510("m_uiNumVertsPerTarget", m_uiNumVertsPerTarget));
-    pkStrings->Add(FUN_00a7d330("MorphTargets"));
+    pkStrings->Add(NiGetViewerString_2((const char*)g_011f3e74));
+    pkStrings->Add(NiGetViewerString_7("m_uiNumTargets", m_uiNumTargets));
+    pkStrings->Add(NiGetViewerString_7("m_uiNumVertsPerTarget", m_uiNumVertsPerTarget));
+    pkStrings->Add(NiGetViewerString_2("MorphTargets"));
     for (unsigned int i = 0; i < m_uiNumTargets; i++)
         pkStrings->AddInl(FUN_00a7d5e0("m_pcName", GetTarget(i)->GetName()));
 }

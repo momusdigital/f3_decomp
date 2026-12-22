@@ -26,7 +26,7 @@ struct PointerChainNode
 namespace fnv_00dd7510 {
 struct PointerChainNode
 {
-    void FUN_00dd7200();
+    void CSpeedTreeRT_STextures_Destructor();
     void FUN_00dd74b0(int, int, int, int);
     void FUN_00dd7510(int a, int b, int c, int d);
 };
@@ -47,19 +47,19 @@ struct hkFreeListAllocator
 
 struct FUN_00dd7200_hkFreeList : PointerChainNode
 {
-    void FUN_00dd7200();
+    void CSpeedTreeRT_STextures_Destructor();
 };
 
 // @f3 0x00ba1250
 struct FreeReceiver {
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern FreeReceiver DAT_01090a78;
 // pdb: CSpeedTreeRT::STextures::~STextures | SpeedTreeRT.obj | fnv360_0822_retail, call_gap, medium
-void FUN_00dd7200_hkFreeList::FUN_00dd7200() {
-    DAT_01090a78.FUN_0086ba60(m_next);
+void FUN_00dd7200_hkFreeList::CSpeedTreeRT_STextures_Destructor() {
+    DAT_01090a78.MemoryManager_Deallocate(m_next);
     m_next = 0;
-    DAT_01090a78.FUN_0086ba60(m_pFreeBlocks);
+    DAT_01090a78.MemoryManager_Deallocate(m_pFreeBlocks);
     m_pFreeBlocks = 0;
     m_data = 0;
     m_field5 = 0;
@@ -118,7 +118,7 @@ struct HavokBool
 // Walks the linked list from pNode and sums the counter's count for each node, returning the total.
 // @f3 0x0050a800
 namespace f3m_0050a800 {
-void __cdecl FUN_00454890(unsigned int tag, int value);
+void __cdecl TESForm_AddChunk(unsigned int tag, int value);
 
 struct hkItem50a800 {
     int unk00;
@@ -136,20 +136,20 @@ struct Shader447 {
     int unk00, unk04, unk08, unk0c, unk10, unk14;
     hkListNode50a800 list18;
 
-    void FUN_00b874f0();
+    void TESForm_StartForm();
     bool InitPasses();
-    bool FUN_0050a800();
+    bool BGSListForm_Save();
 };
 
 // pdb: BGSListForm::Save | BGSListForm.obj | fnv360_0822_retail, vtable, medium
-bool Shader447::FUN_0050a800()
+bool Shader447::BGSListForm_Save()
 {
-    FUN_00b874f0();
+    TESForm_StartForm();
     hkListNode50a800* node = &list18;
     while (node) {
         if (node->next == 0 && node->item == 0)
             break;
-        FUN_00454890(0x4d414e4c, node->item->unk0C);
+        TESForm_AddChunk(0x4d414e4c, node->item->unk0C);
         node = node->next;
     }
     return InitPasses();
@@ -174,7 +174,7 @@ class hkBoolDD72
 typedef void(__cdecl* hkMemoryWalkCallbackDD72)(void* start, int size, hkBoolDD72 allocated, int pool, void* param);
 
 bool __cdecl CompareLessThan(const hkFreeListNode* pkA, const hkFreeListNode* pkB);
-void __cdecl FUN_00dd7d00(hkFreeListNode** ppArray, int iLow, int iHigh,
+void __cdecl hkAlgorithm_quickSortRecursive(hkFreeListNode** ppArray, int iLow, int iHigh,
                           bool(__cdecl* pfnLess)(const hkFreeListNode*, const hkFreeListNode*));
 
 struct hkBoolDD7C
@@ -198,7 +198,7 @@ struct hkBool
 typedef void(__cdecl* hkMemoryWalkCallback)(void* start, unsigned int size, hkBool allocated, int pool, void* param);
 
 bool __cdecl CompareLessThan(void* a, void* b);
-void __cdecl FUN_00dd7d00(void** arr, int lo, int hi, bool(__cdecl* cmpLess)(void*, void*));
+void __cdecl hkAlgorithm_quickSortRecursive(void** arr, int lo, int hi, bool(__cdecl* cmpLess)(void*, void*));
 
 namespace fnv_00dd74b0 {
 

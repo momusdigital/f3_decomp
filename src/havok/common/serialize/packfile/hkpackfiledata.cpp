@@ -65,7 +65,7 @@ struct hkMemoryRouterE054
         return *m_pkHeap;
     }
 };
-void __cdecl FUN_00c908c0(hkAllocatorE054& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkAllocatorE054& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
 
 inline void* __cdecl operator new(unsigned int, void* p) throw()
 {
@@ -108,7 +108,7 @@ template <typename T> struct hkArrayE054
         {
             int iCap2 = 2 * iCapacity;
             int iNewSize = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewSize, sizeof(T));
         }
     }
     __forceinline void _copyFromArray(hkAllocatorE054& kAlloc, const hkArrayE054<T>& a)
@@ -170,7 +170,7 @@ struct hkPointerMapE055 : public FUN_00e05950_class
 extern "C" const void* DAT_010ea51c;
 
 void* FUN_00c85750();
-void __cdecl FUN_00c856c0(void* heap, void* ptr);
+void __cdecl InitSetting_fLeveledActorMultHard(void* heap, void* ptr);
 
 struct hkMemoryAllocator
 {
@@ -276,11 +276,11 @@ struct Crux53_HkRouter
     void* heap;
 };
 void* FUN_00c85750();
-void __cdecl FUN_00c856c0(void* heap, void* ptr);
+void __cdecl InitSetting_fLeveledActorMultHard(void* heap, void* ptr);
 inline void Crux53_FreeName(char* existing)
 {
     Crux53_HkRouter* router = (Crux53_HkRouter*)FUN_00c85750();
-    FUN_00c856c0(router->heap, existing);
+    InitSetting_fLeveledActorMultHard(router->heap, existing);
 }
 struct Crux53_Named
 {
@@ -296,7 +296,7 @@ namespace NameHeap366 {
 extern unsigned long DAT_010f3170;
 struct Heap { void FUN_008f6f90(void* memory); };
 }
-char* __cdecl FUN_00923640(const char* text);
+char* __cdecl hkString_strDup(const char* text);
 struct NamedLayout366 {
     unsigned int unk00;
     unsigned int unk04;
@@ -310,7 +310,7 @@ void Crux53_Named::SetName(const char* newName) {
     char* previous = actual->name;
     NameHeap366::Heap* heap = static_cast<NameHeap366::Heap*>(DAT_00d9b080(NameHeap366::DAT_010f3170));
     heap->FUN_008f6f90(previous);
-    actual->name = FUN_00923640(newName);
+    actual->name = hkString_strDup(newName);
 }
 
 

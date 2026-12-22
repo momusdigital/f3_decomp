@@ -63,7 +63,7 @@ struct S_Out
     void WriteInt(unsigned v);
     void WriteUInt16(unsigned v);
     void FUN_00d607b0(const void* p, int n);
-    void FUN_00d60590();
+    void hkOArchive_Destructor();
 };
 struct S_Str : S_Arr
 {
@@ -110,39 +110,39 @@ extern int DAT_011b5dbc;
 struct Buffer569 {char* data;int size;unsigned int capacity;};
 struct Writer569 {
     int unk00,unk04,unk08,unk0c;
-    void FUN_00a62350(Buffer569*);
-    void FUN_009ee560(int);
-    void FUN_009ee8d0(unsigned int);
-    void FUN_009ee8b0(int);
-    void FUN_009ee740(const void*,int);
-    void FUN_00a62560(const char*);
+    void hkDisplaySerializeOStream_Constructor_2(Buffer569*);
+    void hkOArchive_write8u_2(int);
+    void hkOArchive_write32(unsigned int);
+    void hkOArchive_write16u(int);
+    void hkOArchive_writeRaw(const void*,int);
+    void hkDisplaySerializeOStream_Constructor(const char*);
     void FUN_009ee850();
 };
-struct Heap569 {void FUN_008f6d90(void*,unsigned int,int);};
+struct Heap569 {void hkThreadMemory_deallocateChunk(void*,unsigned int,int);};
 extern unsigned long DAT_010f3170;
 extern Heap569* (__stdcall* DAT_00d9b080)(unsigned long);
 extern unsigned int DAT_01063010,DAT_0106300c;
 extern char DAT_00e8097c;
-int __cdecl FUN_009233f0(const char*);
+int __cdecl hkString_strLen_2(const char*);
 // pdb: hkVersionReporter::sendVersionInformation | hkVersionReporter.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: connection
 int __cdecl WriteCompilerInfo(const char* name){
     Buffer569 buffer;
     buffer.data=0;buffer.size=0;buffer.capacity=0x80000000;
     Writer569 output;
-    output.FUN_00a62350(&buffer);
-    output.FUN_009ee560(0x90);
-    output.FUN_009ee8d0(DAT_01063010);output.FUN_009ee8d0(DAT_0106300c);
-    int size=FUN_009233f0(&DAT_00e8097c);
+    output.hkDisplaySerializeOStream_Constructor_2(&buffer);
+    output.hkOArchive_write8u_2(0x90);
+    output.hkOArchive_write32(DAT_01063010);output.hkOArchive_write32(DAT_0106300c);
+    int size=hkString_strLen_2(&DAT_00e8097c);
     if(size>65535)size=65535;
-    output.FUN_009ee8b0(size);output.FUN_009ee740(&DAT_00e8097c,size);
+    output.hkOArchive_write16u(size);output.hkOArchive_writeRaw(&DAT_00e8097c,size);
     Writer569 file;
-    file.FUN_00a62560(name);file.FUN_009ee8d0(buffer.size);file.FUN_009ee740(buffer.data,buffer.size);
+    file.hkDisplaySerializeOStream_Constructor(name);file.hkOArchive_write32(buffer.size);file.hkOArchive_writeRaw(buffer.data,buffer.size);
     file.FUN_009ee850();output.FUN_009ee850();
     if((buffer.capacity & 0x80000000u)==0){
         unsigned int capacity=buffer.capacity & 0x3fffffff;
         Heap569* heap=DAT_00d9b080(DAT_010f3170);
-        heap->FUN_008f6d90(buffer.data,capacity,23);
+        heap->hkThreadMemory_deallocateChunk(buffer.data,capacity,23);
     }
     return 0;
 }
